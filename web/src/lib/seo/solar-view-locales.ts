@@ -234,11 +234,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
   },
   "nl": {
     "intro": {
-      "lead": "De zonnevoorspelling zet de nieuwste instralingsmodellen om in wat een PV-eigenaar echt nodig heeft om te plannen: hoeveel een dakinstallatie vandaag opwekt, hoeveel de wolken kosten ten opzichte van een heldere hemel, en de uren waarrond het loont om grote verbruikers te timen. Elk cijfer is genormaliseerd per kWp, zodat het schaalt naar elke installatie, en komt live van Open-Meteo — wereldwijde voorspelmodellen overal, aangevuld met EUMETSAT/JMA-satellietinstraling waar beschikbaar. Drie thema's:",
+      "lead": "De zonnevoorspelling zet de nieuwste instralingsmodellen om in wat een PV-eigenaar echt nodig heeft om te plannen: hoeveel een dakinstallatie vandaag opwekt, hoeveel de wolken kosten ten opzichte van een heldere hemel, en de uren waarrond het loont om grote verbruikers te timen. Elk cijfer is genormaliseerd per kWp, zodat het schaalt naar elke installatie, en komt live van Open-Meteo – wereldwijde voorspelmodellen overal, aangevuld met EUMETSAT/JMA-satellietinstraling waar beschikbaar. Drie thema's:",
       "groups": [
         {
           "label": "Opbrengst & verliezen",
-          "text": "De verwachte productie van vandaag per kWp, het onderliggende potentieel bij heldere hemel en het percentage dat de wolken eraf halen — het ene getal dat je vertelt of het vandaag een goede zonnedag is."
+          "text": "De verwachte productie van vandaag per kWp, het onderliggende potentieel bij heldere hemel en het percentage dat de wolken eraf halen – het ene getal dat je vertelt of het vandaag een goede zonnedag is."
         },
         {
           "label": "Eigenverbruik",
@@ -253,7 +253,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Hoeveel elektriciteit wekken mijn zonnepanelen vandaag op?",
-        "a": "De pagina toont de verwachte opbrengst van vandaag als kWh per kWp geïnstalleerd vermogen — het standaardcijfer voor de “specifieke opbrengst”. Vermenigvuldig het met de grootte van je installatie (bijv. een dak van 6 kWp) om je kWh te schatten. Het is gemodelleerd op basis van live instraling voor een optimaal georiënteerde vaste installatie bij een typische prestatieverhouding, dus beschouw het als een goed onderbouwde schatting, niet als een meterstand."
+        "a": "De pagina toont de verwachte opbrengst van vandaag als kWh per kWp geïnstalleerd vermogen – het standaardcijfer voor de “specifieke opbrengst”. Vermenigvuldig het met de grootte van je installatie (bijv. een dak van 6 kWp) om je kWh te schatten. Het is gemodelleerd op basis van live instraling voor een optimaal georiënteerde vaste installatie bij een typische prestatieverhouding, dus beschouw het als een goed onderbouwde schatting, niet als een meterstand."
       },
       {
         "q": "Wat is de helderhemelindex en het wolkenverlies?",
@@ -261,7 +261,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Wanneer kun je vandaag het best zonne-energie gebruiken?",
-        "a": "Het beste-venster-cijfer benadrukt de aaneengesloten uren met piekvermogen — de periode om een EV-lader, vaatwasser, wasmachine of warmwaterboiler rechtstreeks op je panelen te laten draaien en je eigenverbruik te maximaliseren in plaats van van het net af te nemen."
+        "a": "Het beste-venster-cijfer benadrukt de aaneengesloten uren met piekvermogen – de periode om een EV-lader, vaatwasser, wasmachine of warmwaterboiler rechtstreeks op je panelen te laten draaien en je eigenverbruik te maximaliseren in plaats van van het net af te nemen."
       },
       {
         "q": "Waar komen de zonnegegevens vandaan?",
@@ -271,11 +271,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
   },
   "sv": {
     "intro": {
-      "lead": "Solprognosen omvandlar de senaste instrålningsmodellerna till det en solcellsägare faktiskt behöver för att planera: hur mycket en takanläggning producerar idag, hur mycket molnen kostar jämfört med en klar himmel och de timmar det lönar sig att styra tunga laster till. Varje siffra är normaliserad per kWp så att den skalar till valfri anläggning, och kommer i realtid från Open-Meteo — globala prognosmodeller överallt, kompletterade med EUMETSAT/JMA-satellitinstrålning där sådan finns. Tre teman:",
+      "lead": "Solprognosen omvandlar de senaste instrålningsmodellerna till det en solcellsägare faktiskt behöver för att planera: hur mycket en takanläggning producerar idag, hur mycket molnen kostar jämfört med en klar himmel och de timmar det lönar sig att styra tunga laster till. Varje siffra är normaliserad per kWp så att den skalar till valfri anläggning, och kommer i realtid från Open-Meteo – globala prognosmodeller överallt, kompletterade med EUMETSAT/JMA-satellitinstrålning där sådan finns. Tre teman:",
       "groups": [
         {
           "label": "Produktion & förluster",
-          "text": "Dagens förväntade produktion per kWp, den bakomliggande potentialen vid klar himmel och den procentandel molnen tar bort — den enda siffra som talar om ifall idag är en bra soldag."
+          "text": "Dagens förväntade produktion per kWp, den bakomliggande potentialen vid klar himmel och den procentandel molnen tar bort – den enda siffra som talar om ifall idag är en bra soldag."
         },
         {
           "label": "Egenförbrukning",
@@ -290,7 +290,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Hur mycket el producerar mina solpaneler idag?",
-        "a": "Sidan visar dagens förväntade produktion som kWh per kWp installerad effekt — standardmåttet ”specifik produktion”. Multiplicera det med din anläggnings storlek (t.ex. ett tak på 6 kWp) för att uppskatta dina kWh. Det modelleras från instrålning i realtid för en optimalt orienterad fast anläggning vid en typisk prestandakvot, så betrakta det som en välgrundad uppskattning, inte en mätaravläsning."
+        "a": "Sidan visar dagens förväntade produktion som kWh per kWp installerad effekt – standardmåttet ”specifik produktion”. Multiplicera det med din anläggnings storlek (t.ex. ett tak på 6 kWp) för att uppskatta dina kWh. Det modelleras från instrålning i realtid för en optimalt orienterad fast anläggning vid en typisk prestandakvot, så betrakta det som en välgrundad uppskattning, inte en mätaravläsning."
       },
       {
         "q": "Vad är klarhimmelsindex och molnförlust?",
@@ -298,7 +298,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "När är det bäst att använda solel idag?",
-        "a": "Siffran för bästa fönstret lyfter fram de sammanhängande timmarna med toppeffekt — perioden att köra en elbilsladdare, diskmaskin, tvättmaskin eller varmvattenberedare direkt på dina paneler och maximera egenförbrukningen i stället för att ta el från elnätet."
+        "a": "Siffran för bästa fönstret lyfter fram de sammanhängande timmarna med toppeffekt – perioden att köra en elbilsladdare, diskmaskin, tvättmaskin eller varmvattenberedare direkt på dina paneler och maximera egenförbrukningen i stället för att ta el från elnätet."
       },
       {
         "q": "Varifrån kommer soldata?",
@@ -308,11 +308,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
   },
   "da": {
     "intro": {
-      "lead": "Solprognosen omsætter de nyeste indstrålingsmodeller til det, en solcelleejer reelt har brug for at planlægge efter: hvor meget et taganlæg producerer i dag, hvor meget skyerne koster i forhold til en klar himmel, og de timer det betaler sig at time tunge forbrugere efter. Hvert tal er normaliseret per kWp, så det skalerer til ethvert anlæg, og kommer i realtid fra Open-Meteo — globale prognosemodeller overalt, suppleret med EUMETSAT/JMA-satellitindstråling hvor den findes. Tre temaer:",
+      "lead": "Solprognosen omsætter de nyeste indstrålingsmodeller til det, en solcelleejer reelt har brug for at planlægge efter: hvor meget et taganlæg producerer i dag, hvor meget skyerne koster i forhold til en klar himmel, og de timer det betaler sig at time tunge forbrugere efter. Hvert tal er normaliseret per kWp, så det skalerer til ethvert anlæg, og kommer i realtid fra Open-Meteo – globale prognosemodeller overalt, suppleret med EUMETSAT/JMA-satellitindstråling hvor den findes. Tre temaer:",
       "groups": [
         {
           "label": "Udbytte & tab",
-          "text": "Dagens forventede produktion per kWp, det bagvedliggende potentiale ved klar himmel og den procentdel, skyerne trækker fra — det ene tal, der fortæller dig, om i dag er en god soldag."
+          "text": "Dagens forventede produktion per kWp, det bagvedliggende potentiale ved klar himmel og den procentdel, skyerne trækker fra – det ene tal, der fortæller dig, om i dag er en god soldag."
         },
         {
           "label": "Egetforbrug",
@@ -327,7 +327,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Hvor meget strøm producerer mine solpaneler i dag?",
-        "a": "Siden viser dagens forventede udbytte som kWh per kWp installeret kapacitet — standardtallet „specifikt udbytte“. Gang det med dit anlægs størrelse (f.eks. et tag på 6 kWp) for at estimere dine kWh. Det modelleres ud fra indstråling i realtid for et optimalt orienteret fast anlæg ved et typisk ydelsesforhold, så betragt det som et velunderbygget estimat, ikke en måleraflæsning."
+        "a": "Siden viser dagens forventede udbytte som kWh per kWp installeret kapacitet – standardtallet „specifikt udbytte“. Gang det med dit anlægs størrelse (f.eks. et tag på 6 kWp) for at estimere dine kWh. Det modelleres ud fra indstråling i realtid for et optimalt orienteret fast anlæg ved et typisk ydelsesforhold, så betragt det som et velunderbygget estimat, ikke en måleraflæsning."
       },
       {
         "q": "Hvad er klarhimmelsindeks og skytab?",
@@ -335,7 +335,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Hvornår er det bedst at bruge solstrøm i dag?",
-        "a": "Tallet for bedste vindue fremhæver de sammenhængende timer med spidseffekt — perioden til at køre en elbilslader, opvaskemaskine, vaskemaskine eller varmtvandsbeholder direkte på dine paneler og maksimere egetforbruget i stedet for at trække strøm fra nettet."
+        "a": "Tallet for bedste vindue fremhæver de sammenhængende timer med spidseffekt – perioden til at køre en elbilslader, opvaskemaskine, vaskemaskine eller varmtvandsbeholder direkte på dine paneler og maksimere egetforbruget i stedet for at trække strøm fra nettet."
       },
       {
         "q": "Hvor kommer soldataene fra?",
@@ -345,11 +345,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
   },
   "nb": {
     "intro": {
-      "lead": "Solprognosen gjør de nyeste innstrålingsmodellene om til det en solcelleeier faktisk trenger for å planlegge: hvor mye et takanlegg produserer i dag, hvor mye skyene koster sammenlignet med en klar himmel, og timene det lønner seg å time tunge forbrukere etter. Hvert tall er normalisert per kWp så det skalerer til ethvert anlegg, og kommer i sanntid fra Open-Meteo — globale varslingsmodeller overalt, supplert med EUMETSAT/JMA-satellittinnstråling der den finnes. Tre temaer:",
+      "lead": "Solprognosen gjør de nyeste innstrålingsmodellene om til det en solcelleeier faktisk trenger for å planlegge: hvor mye et takanlegg produserer i dag, hvor mye skyene koster sammenlignet med en klar himmel, og timene det lønner seg å time tunge forbrukere etter. Hvert tall er normalisert per kWp så det skalerer til ethvert anlegg, og kommer i sanntid fra Open-Meteo – globale varslingsmodeller overalt, supplert med EUMETSAT/JMA-satellittinnstråling der den finnes. Tre temaer:",
       "groups": [
         {
           "label": "Produksjon & tap",
-          "text": "Dagens forventede produksjon per kWp, det bakenforliggende potensialet ved klar himmel og prosentandelen skyene trekker fra — det ene tallet som forteller deg om i dag er en god soldag."
+          "text": "Dagens forventede produksjon per kWp, det bakenforliggende potensialet ved klar himmel og prosentandelen skyene trekker fra – det ene tallet som forteller deg om i dag er en god soldag."
         },
         {
           "label": "Egenforbruk",
@@ -364,7 +364,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Hvor mye strøm produserer solcellepanelene mine i dag?",
-        "a": "Siden viser dagens forventede produksjon som kWh per kWp installert kapasitet — standardtallet «spesifikk produksjon». Multipliser det med størrelsen på anlegget ditt (f.eks. et tak på 6 kWp) for å estimere dine kWh. Det modelleres fra innstråling i sanntid for et optimalt orientert fast anlegg ved et typisk ytelsesforhold, så betrakt det som et godt fundert estimat, ikke en måleravlesning."
+        "a": "Siden viser dagens forventede produksjon som kWh per kWp installert kapasitet – standardtallet «spesifikk produksjon». Multipliser det med størrelsen på anlegget ditt (f.eks. et tak på 6 kWp) for å estimere dine kWh. Det modelleres fra innstråling i sanntid for et optimalt orientert fast anlegg ved et typisk ytelsesforhold, så betrakt det som et godt fundert estimat, ikke en måleravlesning."
       },
       {
         "q": "Hva er klarhimmelindeks og skytap?",
@@ -372,7 +372,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Når er det best å bruke solstrøm i dag?",
-        "a": "Tallet for beste vindu fremhever de sammenhengende timene med toppeffekt — perioden for å kjøre en elbillader, oppvaskmaskin, vaskemaskin eller varmtvannsbereder direkte på panelene dine og maksimere egenforbruket i stedet for å trekke strøm fra nettet."
+        "a": "Tallet for beste vindu fremhever de sammenhengende timene med toppeffekt – perioden for å kjøre en elbillader, oppvaskmaskin, vaskemaskin eller varmtvannsbereder direkte på panelene dine og maksimere egenforbruket i stedet for å trekke strøm fra nettet."
       },
       {
         "q": "Hvor kommer soldataene fra?",
@@ -382,11 +382,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
   },
   "is": {
     "intro": {
-      "lead": "Sólarspáin breytir nýjustu geislunarlíkönum í það sem eigandi sólarrafhlaðna þarf í raun til að skipuleggja: hversu mikið þakkerfi framleiðir í dag, hversu mikið skýin kosta miðað við heiðskíran himin, og þær klukkustundir sem borgar sig að tímasetja orkufreka notkun eftir. Hver tala er stöðluð á hvert kWp svo hún skalast að hvaða kerfi sem er, og kemur í rauntíma frá Open-Meteo — hnattrænum spálíkönum alls staðar, auk EUMETSAT/JMA-gervihnattageislunar þar sem hún er fáanleg. Þrjú þemu:",
+      "lead": "Sólarspáin breytir nýjustu geislunarlíkönum í það sem eigandi sólarrafhlaðna þarf í raun til að skipuleggja: hversu mikið þakkerfi framleiðir í dag, hversu mikið skýin kosta miðað við heiðskíran himin, og þær klukkustundir sem borgar sig að tímasetja orkufreka notkun eftir. Hver tala er stöðluð á hvert kWp svo hún skalast að hvaða kerfi sem er, og kemur í rauntíma frá Open-Meteo – hnattrænum spálíkönum alls staðar, auk EUMETSAT/JMA-gervihnattageislunar þar sem hún er fáanleg. Þrjú þemu:",
       "groups": [
         {
           "label": "Framleiðsla & tap",
-          "text": "Væntanleg framleiðsla dagsins á hvert kWp, mögulega framleiðslan við heiðskíran himin að baki henni og hlutfallið sem skýin draga frá — eina talan sem segir þér hvort dagurinn í dag sé góður sóldagur."
+          "text": "Væntanleg framleiðsla dagsins á hvert kWp, mögulega framleiðslan við heiðskíran himin að baki henni og hlutfallið sem skýin draga frá – eina talan sem segir þér hvort dagurinn í dag sé góður sóldagur."
         },
         {
           "label": "Eigin notkun",
@@ -401,7 +401,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Hversu mikið rafmagn framleiða sólarrafhlöðurnar mínar í dag?",
-        "a": "Síðan sýnir væntanlega framleiðslu dagsins sem kWh á hvert kWp uppsetts afls — stöðluðu „sértæku framleiðslu“ töluna. Margfaldaðu hana með stærð kerfisins þíns (t.d. 6 kWp þak) til að áætla þínar kWh. Hún er líkanuð út frá rauntímageislun fyrir fasta einingu með ákjósanlega stefnu við dæmigert nýtnihlutfall, svo líttu á hana sem vel rökstutt mat, ekki mælaálestur."
+        "a": "Síðan sýnir væntanlega framleiðslu dagsins sem kWh á hvert kWp uppsetts afls – stöðluðu „sértæku framleiðslu“ töluna. Margfaldaðu hana með stærð kerfisins þíns (t.d. 6 kWp þak) til að áætla þínar kWh. Hún er líkanuð út frá rauntímageislun fyrir fasta einingu með ákjósanlega stefnu við dæmigert nýtnihlutfall, svo líttu á hana sem vel rökstutt mat, ekki mælaálestur."
       },
       {
         "q": "Hvað er heiðskírsstuðull og skýjatap?",
@@ -409,7 +409,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Hvenær er best að nota sólarorku í dag?",
-        "a": "Besti glugginn dregur fram samfelldu klukkustundirnar með hámarksafli — tímabilið til að keyra hleðslutæki rafbíls, uppþvottavél, þvottavél eða vatnshitara beint á rafhlöðunum þínum og hámarka eigin notkun í stað þess að draga rafmagn af kerfinu."
+        "a": "Besti glugginn dregur fram samfelldu klukkustundirnar með hámarksafli – tímabilið til að keyra hleðslutæki rafbíls, uppþvottavél, þvottavél eða vatnshitara beint á rafhlöðunum þínum og hámarka eigin notkun í stað þess að draga rafmagn af kerfinu."
       },
       {
         "q": "Hvaðan koma sólargögnin?",
@@ -419,11 +419,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
   },
   "fi": {
     "intro": {
-      "lead": "Aurinkoennuste muuntaa uusimmat säteilymallit siihen, mitä aurinkosähkön omistaja todella tarvitsee suunnitteluun: kuinka paljon kattojärjestelmä tuottaa tänään, kuinka paljon pilvet maksavat selkeään taivaaseen verrattuna, ja tunnit, joiden ympärille suuret kuormat kannattaa ajoittaa. Jokainen luku on normalisoitu per kWp, joten se skaalautuu mihin tahansa järjestelmään, ja tulee reaaliaikaisesti Open-Meteosta — maailmanlaajuiset ennustemallit kaikkialla, täydennettynä EUMETSAT/JMA-satelliittisäteilyllä siellä missä sitä on saatavilla. Kolme teemaa:",
+      "lead": "Aurinkoennuste muuntaa uusimmat säteilymallit siihen, mitä aurinkosähkön omistaja todella tarvitsee suunnitteluun: kuinka paljon kattojärjestelmä tuottaa tänään, kuinka paljon pilvet maksavat selkeään taivaaseen verrattuna, ja tunnit, joiden ympärille suuret kuormat kannattaa ajoittaa. Jokainen luku on normalisoitu per kWp, joten se skaalautuu mihin tahansa järjestelmään, ja tulee reaaliaikaisesti Open-Meteosta – maailmanlaajuiset ennustemallit kaikkialla, täydennettynä EUMETSAT/JMA-satelliittisäteilyllä siellä missä sitä on saatavilla. Kolme teemaa:",
       "groups": [
         {
           "label": "Tuotto & häviöt",
-          "text": "Päivän odotettu tuotanto per kWp, sen taustalla oleva selkeän taivaan potentiaali ja prosenttiosuus, jonka pilvet vievät — se yksi luku, joka kertoo, onko tänään hyvä aurinkopäivä."
+          "text": "Päivän odotettu tuotanto per kWp, sen taustalla oleva selkeän taivaan potentiaali ja prosenttiosuus, jonka pilvet vievät – se yksi luku, joka kertoo, onko tänään hyvä aurinkopäivä."
         },
         {
           "label": "Omakäyttö",
@@ -438,7 +438,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Kuinka paljon sähköä aurinkopaneelini tuottavat tänään?",
-        "a": "Sivu näyttää päivän odotetun tuoton muodossa kWh asennettua kWp:tä kohti — vakiomuotoinen ”ominaistuotto”-luku. Kerro se järjestelmäsi koolla (esim. 6 kWp:n katto) arvioidaksesi kWh-määräsi. Se on mallinnettu reaaliaikaisesta säteilystä optimaalisesti suunnatulle kiinteälle järjestelmälle tyypillisellä suoritussuhteella, joten pidä sitä hyvin perusteltuna arviona, ei mittarilukemana."
+        "a": "Sivu näyttää päivän odotetun tuoton muodossa kWh asennettua kWp:tä kohti – vakiomuotoinen ”ominaistuotto”-luku. Kerro se järjestelmäsi koolla (esim. 6 kWp:n katto) arvioidaksesi kWh-määräsi. Se on mallinnettu reaaliaikaisesta säteilystä optimaalisesti suunnatulle kiinteälle järjestelmälle tyypillisellä suoritussuhteella, joten pidä sitä hyvin perusteltuna arviona, ei mittarilukemana."
       },
       {
         "q": "Mitä ovat selkeän taivaan indeksi ja pilvihäviö?",
@@ -446,7 +446,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Milloin aurinkosähköä kannattaa käyttää tänään?",
-        "a": "Parhaan ikkunan luku korostaa yhtenäiset huipputehon tunnit — jakson, jolloin kannattaa ajaa sähköauton laturia, astianpesukonetta, pesukonetta tai lämminvesivaraajaa suoraan paneeleillasi ja maksimoida omakäyttö verkosta ottamisen sijaan."
+        "a": "Parhaan ikkunan luku korostaa yhtenäiset huipputehon tunnit – jakson, jolloin kannattaa ajaa sähköauton laturia, astianpesukonetta, pesukonetta tai lämminvesivaraajaa suoraan paneeleillasi ja maksimoida omakäyttö verkosta ottamisen sijaan."
       },
       {
         "q": "Mistä aurinkotiedot ovat peräisin?",
@@ -456,11 +456,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
   },
   "pl": {
     "intro": {
-      "lead": "Prognoza fotowoltaiczna przekłada najnowsze modele nasłonecznienia na to, czego właściciel instalacji PV naprawdę potrzebuje do planowania: ile instalacja dachowa wyprodukuje dzisiaj, ile kosztują chmury w porównaniu z czystym niebem oraz w których godzinach warto uruchamiać urządzenia o dużym poborze. Każda wartość jest znormalizowana na kWp, więc skaluje się do dowolnej instalacji, i pochodzi na żywo z Open-Meteo — globalne modele prognostyczne wszędzie, z nałożonym nasłonecznieniem satelitarnym EUMETSAT/JMA tam, gdzie jest dostępne. Trzy obszary:",
+      "lead": "Prognoza fotowoltaiczna przekłada najnowsze modele nasłonecznienia na to, czego właściciel instalacji PV naprawdę potrzebuje do planowania: ile instalacja dachowa wyprodukuje dzisiaj, ile kosztują chmury w porównaniu z czystym niebem oraz w których godzinach warto uruchamiać urządzenia o dużym poborze. Każda wartość jest znormalizowana na kWp, więc skaluje się do dowolnej instalacji, i pochodzi na żywo z Open-Meteo – globalne modele prognostyczne wszędzie, z nałożonym nasłonecznieniem satelitarnym EUMETSAT/JMA tam, gdzie jest dostępne. Trzy obszary:",
       "groups": [
         {
           "label": "Uzysk i straty",
-          "text": "Dzisiejsza oczekiwana produkcja na kWp, stojący za nią potencjał przy czystym niebie oraz procent, który odbierają chmury — jedna liczba, która mówi, czy dziś jest dobry dzień dla fotowoltaiki."
+          "text": "Dzisiejsza oczekiwana produkcja na kWp, stojący za nią potencjał przy czystym niebie oraz procent, który odbierają chmury – jedna liczba, która mówi, czy dziś jest dobry dzień dla fotowoltaiki."
         },
         {
           "label": "Autokonsumpcja",
@@ -475,7 +475,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Ile energii elektrycznej wyprodukują moje panele słoneczne dzisiaj?",
-        "a": "Strona pokazuje dzisiejszy oczekiwany uzysk jako kWh na kWp mocy zainstalowanej — standardowy wskaźnik „uzysku właściwego”. Pomnóż go przez wielkość swojej instalacji (np. dach 6 kWp), aby oszacować liczbę kWh. Jest modelowany na podstawie nasłonecznienia na żywo dla optymalnie zorientowanej instalacji stałej przy typowym współczynniku wydajności, więc traktuj go jako dobrze uzasadnione oszacowanie, a nie odczyt licznika."
+        "a": "Strona pokazuje dzisiejszy oczekiwany uzysk jako kWh na kWp mocy zainstalowanej – standardowy wskaźnik „uzysku właściwego”. Pomnóż go przez wielkość swojej instalacji (np. dach 6 kWp), aby oszacować liczbę kWh. Jest modelowany na podstawie nasłonecznienia na żywo dla optymalnie zorientowanej instalacji stałej przy typowym współczynniku wydajności, więc traktuj go jako dobrze uzasadnione oszacowanie, a nie odczyt licznika."
       },
       {
         "q": "Czym jest wskaźnik czystego nieba i straty od zachmurzenia?",
@@ -483,7 +483,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Kiedy jest najlepszy czas na korzystanie z energii słonecznej dzisiaj?",
-        "a": "Wartość najlepszego okna wskazuje ciągłe godziny mocy szczytowej — okres, w którym warto uruchomić ładowarkę EV, zmywarkę, pralkę lub bojler bezpośrednio z paneli i zmaksymalizować autokonsumpcję zamiast pobierać energię z sieci."
+        "a": "Wartość najlepszego okna wskazuje ciągłe godziny mocy szczytowej – okres, w którym warto uruchomić ładowarkę EV, zmywarkę, pralkę lub bojler bezpośrednio z paneli i zmaksymalizować autokonsumpcję zamiast pobierać energię z sieci."
       },
       {
         "q": "Skąd pochodzą dane o energii słonecznej?",
@@ -567,11 +567,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
   },
   "cs": {
     "intro": {
-      "lead": "Solární předpověď převádí nejnovější modely ozáření na to, co majitel FVE opravdu potřebuje k plánování: kolik střešní instalace dnes vyrobí, kolik stojí oblačnost oproti jasné obloze a které hodiny se vyplatí využít pro energeticky náročné spotřebiče. Každá hodnota je normalizována na kWp, takže se škáluje na libovolnou instalaci, a přichází živě z Open-Meteo — globální předpovědní modely všude, s vrstvou satelitního ozáření EUMETSAT/JMA tam, kde je dostupné. Tři témata:",
+      "lead": "Solární předpověď převádí nejnovější modely ozáření na to, co majitel FVE opravdu potřebuje k plánování: kolik střešní instalace dnes vyrobí, kolik stojí oblačnost oproti jasné obloze a které hodiny se vyplatí využít pro energeticky náročné spotřebiče. Každá hodnota je normalizována na kWp, takže se škáluje na libovolnou instalaci, a přichází živě z Open-Meteo – globální předpovědní modely všude, s vrstvou satelitního ozáření EUMETSAT/JMA tam, kde je dostupné. Tři témata:",
       "groups": [
         {
           "label": "Výnos a ztráty",
-          "text": "Dnešní očekávaná výroba na kWp, potenciál za jasné oblohy, který za ní stojí, a procento, které ubírá oblačnost — jediné číslo, jež řekne, zda je dnes dobrý solární den."
+          "text": "Dnešní očekávaná výroba na kWp, potenciál za jasné oblohy, který za ní stojí, a procento, které ubírá oblačnost – jediné číslo, jež řekne, zda je dnes dobrý solární den."
         },
         {
           "label": "Vlastní spotřeba",
@@ -586,7 +586,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Kolik elektřiny dnes moje solární panely vyrobí?",
-        "a": "Stránka ukazuje dnešní očekávaný výnos jako kWh na kWp instalovaného výkonu — standardní údaj „měrného výnosu\". Vynásobte jej velikostí své instalace (např. střecha 6 kWp) pro odhad svých kWh. Je modelován z ozáření v reálném čase pro optimálně orientovanou pevnou instalaci při typickém výkonnostním poměru, berte jej tedy jako dobře podložený odhad, nikoli odečet z elektroměru."
+        "a": "Stránka ukazuje dnešní očekávaný výnos jako kWh na kWp instalovaného výkonu – standardní údaj „měrného výnosu\". Vynásobte jej velikostí své instalace (např. střecha 6 kWp) pro odhad svých kWh. Je modelován z ozáření v reálném čase pro optimálně orientovanou pevnou instalaci při typickém výkonnostním poměru, berte jej tedy jako dobře podložený odhad, nikoli odečet z elektroměru."
       },
       {
         "q": "Co je index jasné oblohy a ztráta oblačností?",
@@ -594,7 +594,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Kdy je dnes nejlepší čas využívat solární energii?",
-        "a": "Údaj nejlepšího okna zvýrazňuje souvislé hodiny špičkového výkonu — úsek, kdy lze provozovat nabíječku EV, myčku, pračku nebo ohřev vody přímo z vašich panelů a maximalizovat vlastní spotřebu místo odběru ze sítě."
+        "a": "Údaj nejlepšího okna zvýrazňuje souvislé hodiny špičkového výkonu – úsek, kdy lze provozovat nabíječku EV, myčku, pračku nebo ohřev vody přímo z vašich panelů a maximalizovat vlastní spotřebu místo odběru ze sítě."
       },
       {
         "q": "Odkud pocházejí solární data?",
@@ -604,11 +604,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
   },
   "sk": {
     "intro": {
-      "lead": "Solárna predpoveď premieňa najnovšie modely ožiarenia na to, čo majiteľ FVE naozaj potrebuje na plánovanie: koľko strešná inštalácia dnes vyrobí, koľko stojí oblačnosť oproti jasnej oblohe a ktoré hodiny sa oplatí využiť pre energeticky náročné spotrebiče. Každá hodnota je normalizovaná na kWp, takže sa škáluje na ľubovoľnú inštaláciu, a prichádza naživo z Open-Meteo — globálne predpovedné modely všade, s vrstvou satelitného ožiarenia EUMETSAT/JMA tam, kde je dostupné. Tri témy:",
+      "lead": "Solárna predpoveď premieňa najnovšie modely ožiarenia na to, čo majiteľ FVE naozaj potrebuje na plánovanie: koľko strešná inštalácia dnes vyrobí, koľko stojí oblačnosť oproti jasnej oblohe a ktoré hodiny sa oplatí využiť pre energeticky náročné spotrebiče. Každá hodnota je normalizovaná na kWp, takže sa škáluje na ľubovoľnú inštaláciu, a prichádza naživo z Open-Meteo – globálne predpovedné modely všade, s vrstvou satelitného ožiarenia EUMETSAT/JMA tam, kde je dostupné. Tri témy:",
       "groups": [
         {
           "label": "Výnos a straty",
-          "text": "Dnešná očakávaná výroba na kWp, potenciál za jasnej oblohy, ktorý za ňou stojí, a percento, ktoré uberá oblačnosť — jediné číslo, ktoré povie, či je dnes dobrý solárny deň."
+          "text": "Dnešná očakávaná výroba na kWp, potenciál za jasnej oblohy, ktorý za ňou stojí, a percento, ktoré uberá oblačnosť – jediné číslo, ktoré povie, či je dnes dobrý solárny deň."
         },
         {
           "label": "Vlastná spotreba",
@@ -623,7 +623,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Koľko elektriny dnes moje solárne panely vyrobia?",
-        "a": "Stránka ukazuje dnešný očakávaný výnos ako kWh na kWp inštalovaného výkonu — štandardný údaj „merného výnosu“. Vynásobte ho veľkosťou svojej inštalácie (napr. strecha 6 kWp) na odhad svojich kWh. Je modelovaný z ožiarenia v reálnom čase pre optimálne orientovanú pevnú inštaláciu pri typickom výkonnostnom pomere, berte ho teda ako dobre podložený odhad, nie odčítanie z elektromeru."
+        "a": "Stránka ukazuje dnešný očakávaný výnos ako kWh na kWp inštalovaného výkonu – štandardný údaj „merného výnosu“. Vynásobte ho veľkosťou svojej inštalácie (napr. strecha 6 kWp) na odhad svojich kWh. Je modelovaný z ožiarenia v reálnom čase pre optimálne orientovanú pevnú inštaláciu pri typickom výkonnostnom pomere, berte ho teda ako dobre podložený odhad, nie odčítanie z elektromeru."
       },
       {
         "q": "Čo je index jasnej oblohy a strata oblačnosťou?",
@@ -631,7 +631,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Kedy je dnes najlepší čas využívať solárnu energiu?",
-        "a": "Údaj najlepšieho okna zvýrazňuje súvislé hodiny špičkového výkonu — úsek, keď možno prevádzkovať nabíjačku EV, umývačku, práčku alebo ohrev vody priamo z vašich panelov a maximalizovať vlastnú spotrebu namiesto odberu zo siete."
+        "a": "Údaj najlepšieho okna zvýrazňuje súvislé hodiny špičkového výkonu – úsek, keď možno prevádzkovať nabíjačku EV, umývačku, práčku alebo ohrev vody priamo z vašich panelov a maximalizovať vlastnú spotrebu namiesto odberu zo siete."
       },
       {
         "q": "Odkiaľ pochádzajú solárne údaje?",
@@ -641,11 +641,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
   },
   "sl": {
     "intro": {
-      "lead": "Sončna napoved pretvori najnovejše modele obsevanosti v to, kar lastnik SE resnično potrebuje za načrtovanje: koliko bo strešna naprava danes proizvedla, koliko stanejo oblaki v primerjavi z jasnim nebom in katere ure se splača izkoristiti za porabnike z veliko močjo. Vsaka številka je normirana na kWp, zato se prilagaja kateri koli napravi, in prihaja v živo iz Open-Meteo — globalni napovedni modeli povsod, s prekrivno satelitsko obsevanostjo EUMETSAT/JMA, kjer je na voljo. Tri teme:",
+      "lead": "Sončna napoved pretvori najnovejše modele obsevanosti v to, kar lastnik SE resnično potrebuje za načrtovanje: koliko bo strešna naprava danes proizvedla, koliko stanejo oblaki v primerjavi z jasnim nebom in katere ure se splača izkoristiti za porabnike z veliko močjo. Vsaka številka je normirana na kWp, zato se prilagaja kateri koli napravi, in prihaja v živo iz Open-Meteo – globalni napovedni modeli povsod, s prekrivno satelitsko obsevanostjo EUMETSAT/JMA, kjer je na voljo. Tri teme:",
       "groups": [
         {
           "label": "Donos in izgube",
-          "text": "Današnja pričakovana proizvodnja na kWp, potencial ob jasnem nebu, ki stoji za njo, in odstotek, ki ga odvzemajo oblaki — edina številka, ki pove, ali je danes dober sončni dan."
+          "text": "Današnja pričakovana proizvodnja na kWp, potencial ob jasnem nebu, ki stoji za njo, in odstotek, ki ga odvzemajo oblaki – edina številka, ki pove, ali je danes dober sončni dan."
         },
         {
           "label": "Lastna poraba",
@@ -660,7 +660,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Koliko električne energije bodo moji sončni paneli proizvedli danes?",
-        "a": "Stran prikazuje današnji pričakovani donos kot kWh na kWp nazivne moči — standardni podatek „specifičnega donosa“. Pomnožite ga z velikostjo svoje naprave (npr. streha 6 kWp), da ocenite svoje kWh. Modeliran je iz obsevanosti v realnem času za optimalno usmerjeno fiksno napravo pri značilnem faktorju učinkovitosti, zato ga obravnavajte kot dobro utemeljeno oceno in ne kot odčitek števca."
+        "a": "Stran prikazuje današnji pričakovani donos kot kWh na kWp nazivne moči – standardni podatek „specifičnega donosa“. Pomnožite ga z velikostjo svoje naprave (npr. streha 6 kWp), da ocenite svoje kWh. Modeliran je iz obsevanosti v realnem času za optimalno usmerjeno fiksno napravo pri značilnem faktorju učinkovitosti, zato ga obravnavajte kot dobro utemeljeno oceno in ne kot odčitek števca."
       },
       {
         "q": "Kaj sta indeks jasnega neba in izguba zaradi oblačnosti?",
@@ -668,7 +668,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Kdaj je danes najboljši čas za uporabo sončne energije?",
-        "a": "Podatek najboljšega okna izpostavi zvezne ure konične moči — obdobje za poganjanje polnilnika EV, pomivalnega stroja, pralnega stroja ali grelnika vode neposredno z vaših panelov in kar najbolj poveča lastno porabo namesto odjema iz omrežja."
+        "a": "Podatek najboljšega okna izpostavi zvezne ure konične moči – obdobje za poganjanje polnilnika EV, pomivalnega stroja, pralnega stroja ali grelnika vode neposredno z vaših panelov in kar najbolj poveča lastno porabo namesto odjema iz omrežja."
       },
       {
         "q": "Od kod prihajajo sončni podatki?",
@@ -678,11 +678,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
   },
   "hr": {
     "intro": {
-      "lead": "Solarna prognoza pretvara najnovije modele ozračenja u ono što vlasnik SE zaista treba za planiranje: koliko će krovna instalacija danas proizvesti, koliko koštaju oblaci u odnosu na vedro nebo i u kojim se satima isplati pokretati velike potrošače. Svaka je brojka normirana po kWp pa se prilagođava bilo kojoj instalaciji i stiže uživo iz Open-Meteo — globalni prognostički modeli posvuda, uz satelitsko ozračenje EUMETSAT/JMA gdje je dostupno. Tri teme:",
+      "lead": "Solarna prognoza pretvara najnovije modele ozračenja u ono što vlasnik SE zaista treba za planiranje: koliko će krovna instalacija danas proizvesti, koliko koštaju oblaci u odnosu na vedro nebo i u kojim se satima isplati pokretati velike potrošače. Svaka je brojka normirana po kWp pa se prilagođava bilo kojoj instalaciji i stiže uživo iz Open-Meteo – globalni prognostički modeli posvuda, uz satelitsko ozračenje EUMETSAT/JMA gdje je dostupno. Tri teme:",
       "groups": [
         {
           "label": "Prinos i gubici",
-          "text": "Današnja očekivana proizvodnja po kWp, potencijal pri vedrom nebu koji stoji iza nje i postotak koji oduzimaju oblaci — jedini broj koji govori je li danas dobar solarni dan."
+          "text": "Današnja očekivana proizvodnja po kWp, potencijal pri vedrom nebu koji stoji iza nje i postotak koji oduzimaju oblaci – jedini broj koji govori je li danas dobar solarni dan."
         },
         {
           "label": "Vlastita potrošnja",
@@ -697,7 +697,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Koliko će električne energije moji solarni paneli proizvesti danas?",
-        "a": "Stranica prikazuje današnji očekivani prinos kao kWh po kWp instalirane snage — standardni pokazatelj „specifičnog prinosa”. Pomnožite ga s veličinom svoje instalacije (npr. krov od 6 kWp) da procijenite svoje kWh. Modeliran je iz ozračenja u stvarnom vremenu za optimalno orijentiranu fiksnu instalaciju pri tipičnom faktoru učinkovitosti, pa ga shvatite kao dobro utemeljenu procjenu, a ne očitanje brojila."
+        "a": "Stranica prikazuje današnji očekivani prinos kao kWh po kWp instalirane snage – standardni pokazatelj „specifičnog prinosa”. Pomnožite ga s veličinom svoje instalacije (npr. krov od 6 kWp) da procijenite svoje kWh. Modeliran je iz ozračenja u stvarnom vremenu za optimalno orijentiranu fiksnu instalaciju pri tipičnom faktoru učinkovitosti, pa ga shvatite kao dobro utemeljenu procjenu, a ne očitanje brojila."
       },
       {
         "q": "Što su indeks vedrog neba i gubitak zbog naoblake?",
@@ -705,7 +705,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Kada je danas najbolje vrijeme za korištenje solarne energije?",
-        "a": "Podatak najboljeg prozora ističe neprekidne sate vršne snage — razdoblje za pokretanje punjača EV-a, perilice posuđa, perilice rublja ili grijača vode izravno s vaših panela i maksimiziranje vlastite potrošnje umjesto uzimanja iz mreže."
+        "a": "Podatak najboljeg prozora ističe neprekidne sate vršne snage – razdoblje za pokretanje punjača EV-a, perilice posuđa, perilice rublja ili grijača vode izravno s vaših panela i maksimiziranje vlastite potrošnje umjesto uzimanja iz mreže."
       },
       {
         "q": "Odakle dolaze solarni podaci?",
@@ -715,11 +715,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
   },
   "bg": {
     "intro": {
-      "lead": "Слънчевата прогноза превръща най-новите модели за облъчване в това, от което собственикът на ФЕЦ наистина се нуждае за планиране: колко ще произведе покривната инсталация днес, колко струват облаците спрямо ясно небе и кои часове си струва да се използват за мощни потребители. Всяка стойност е нормирана на kWp, така че се мащабира до всяка инсталация, и идва на живо от Open-Meteo — глобални прогностични модели навсякъде, с наслоено сателитно облъчване EUMETSAT/JMA, където е налично. Три теми:",
+      "lead": "Слънчевата прогноза превръща най-новите модели за облъчване в това, от което собственикът на ФЕЦ наистина се нуждае за планиране: колко ще произведе покривната инсталация днес, колко струват облаците спрямо ясно небе и кои часове си струва да се използват за мощни потребители. Всяка стойност е нормирана на kWp, така че се мащабира до всяка инсталация, и идва на живо от Open-Meteo – глобални прогностични модели навсякъде, с наслоено сателитно облъчване EUMETSAT/JMA, където е налично. Три теми:",
       "groups": [
         {
           "label": "Добив и загуби",
-          "text": "Очакваното днешно производство на kWp, стоящият зад него потенциал при ясно небе и процентът, който отнемат облаците — единственото число, което казва дали днес е добър слънчев ден."
+          "text": "Очакваното днешно производство на kWp, стоящият зад него потенциал при ясно небе и процентът, който отнемат облаците – единственото число, което казва дали днес е добър слънчев ден."
         },
         {
           "label": "Собствено потребление",
@@ -734,7 +734,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Колко електроенергия ще произведат слънчевите ми панели днес?",
-        "a": "Страницата показва очаквания днешен добив като kWh на kWp инсталирана мощност — стандартният показател „специфичен добив“. Умножете го по размера на инсталацията си (напр. покрив от 6 kWp), за да оцените своите kWh. Той е моделиран от облъчване в реално време за оптимално ориентирана фиксирана инсталация при типичен коефициент на производителност, затова го приемайте като добре обоснована оценка, а не като показание на електромер."
+        "a": "Страницата показва очаквания днешен добив като kWh на kWp инсталирана мощност – стандартният показател „специфичен добив“. Умножете го по размера на инсталацията си (напр. покрив от 6 kWp), за да оцените своите kWh. Той е моделиран от облъчване в реално време за оптимално ориентирана фиксирана инсталация при типичен коефициент на производителност, затова го приемайте като добре обоснована оценка, а не като показание на електромер."
       },
       {
         "q": "Какво са индексът на ясно небе и загубата от облачност?",
@@ -742,7 +742,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Кога днес е най-доброто време за използване на слънчева енергия?",
-        "a": "Стойността на най-добрия прозорец откроява непрекъснатите часове на пикова мощност — периодът за захранване на зарядно за EV, съдомиялна, пералня или бойлер директно от панелите ви и максимизиране на собственото потребление вместо теглене от мрежата."
+        "a": "Стойността на най-добрия прозорец откроява непрекъснатите часове на пикова мощност – периодът за захранване на зарядно за EV, съдомиялна, пералня или бойлер директно от панелите ви и максимизиране на собственото потребление вместо теглене от мрежата."
       },
       {
         "q": "Откъде идват слънчевите данни?",
@@ -752,11 +752,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
   },
   "lv": {
     "intro": {
-      "lead": "Saules prognoze pārvērš jaunākos starojuma modeļus tajā, kas PV īpašniekam patiešām jāzina plānošanai: cik daudz jumta sistēma saražos šodien, cik mākoņi izmaksā salīdzinājumā ar skaidrām debesīm un kuras stundas ir vērts izmantot lieliem patērētājiem. Katrs rādītājs ir normalizēts uz kWp, tāpēc tas piemērojams jebkurai sistēmai, un nāk tiešsaistē no Open-Meteo — globāliem prognožu modeļiem visur, ar EUMETSAT/JMA satelīta starojumu, kur tas pieejams. Trīs tēmas:",
+      "lead": "Saules prognoze pārvērš jaunākos starojuma modeļus tajā, kas PV īpašniekam patiešām jāzina plānošanai: cik daudz jumta sistēma saražos šodien, cik mākoņi izmaksā salīdzinājumā ar skaidrām debesīm un kuras stundas ir vērts izmantot lieliem patērētājiem. Katrs rādītājs ir normalizēts uz kWp, tāpēc tas piemērojams jebkurai sistēmai, un nāk tiešsaistē no Open-Meteo – globāliem prognožu modeļiem visur, ar EUMETSAT/JMA satelīta starojumu, kur tas pieejams. Trīs tēmas:",
       "groups": [
         {
           "label": "Raža un zudumi",
-          "text": "Šodien gaidāmā ražošana uz kWp, tās pamatā esošais skaidru debesu potenciāls un procenti, ko mākoņi noņem — viens skaitlis, kas parāda, vai šodiena ir laba saules diena."
+          "text": "Šodien gaidāmā ražošana uz kWp, tās pamatā esošais skaidru debesu potenciāls un procenti, ko mākoņi noņem – viens skaitlis, kas parāda, vai šodiena ir laba saules diena."
         },
         {
           "label": "Pašpatēriņš",
@@ -771,7 +771,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Cik daudz elektrības manas saules baterijas saražos šodien?",
-        "a": "Lapā redzama šodien gaidāmā raža kā kWh uz katru uzstādīto kWp — standarta „specifiskās ražas” rādītājs. Reiziniet to ar savas sistēmas jaudu (piemēram, 6 kWp jumts), lai aplēstu savas kWh. Tā ir modelēta no tieša starojuma optimāli orientētai fiksētai sistēmai ar tipisku veiktspējas koeficientu, tāpēc uztveriet to kā pamatotu aplēsi, nevis skaitītāja rādījumu."
+        "a": "Lapā redzama šodien gaidāmā raža kā kWh uz katru uzstādīto kWp – standarta „specifiskās ražas” rādītājs. Reiziniet to ar savas sistēmas jaudu (piemēram, 6 kWp jumts), lai aplēstu savas kWh. Tā ir modelēta no tieša starojuma optimāli orientētai fiksētai sistēmai ar tipisku veiktspējas koeficientu, tāpēc uztveriet to kā pamatotu aplēsi, nevis skaitītāja rādījumu."
       },
       {
         "q": "Kas ir skaidru debesu indekss un mākoņu zudumi?",
@@ -779,7 +779,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Kad šodien ir labākais laiks izmantot saules enerģiju?",
-        "a": "Labākā loga rādītājs izceļ nepārtrauktās maksimālās jaudas stundas — posmu, kad darbināt EV lādētāju, trauku mazgājamo mašīnu, veļas mašīnu vai ūdens sildītāju tieši no paneļiem un maksimizēt pašpatēriņu, nevis ņemt no tīkla."
+        "a": "Labākā loga rādītājs izceļ nepārtrauktās maksimālās jaudas stundas – posmu, kad darbināt EV lādētāju, trauku mazgājamo mašīnu, veļas mašīnu vai ūdens sildītāju tieši no paneļiem un maksimizēt pašpatēriņu, nevis ņemt no tīkla."
       },
       {
         "q": "No kurienes nāk saules dati?",
@@ -789,11 +789,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
   },
   "et": {
     "intro": {
-      "lead": "Päikeseprognoos muudab uusimad kiirgusmudelid selleks, mida PV-omanik plaanimiseks tegelikult vajab: kui palju katusesüsteem täna toodab, kui palju pilved maksavad võrreldes selge taevaga ja millised tunnid tasub suurte tarbijate jaoks ära kasutada. Iga näitaja on normeeritud kWp kohta, nii et see skaleerub igale süsteemile, ja tuleb reaalajas Open-Meteost — globaalsed prognoosimudelid kõikjal, EUMETSAT/JMA satelliidi kiirgusega seal, kus see on saadaval. Kolm teemat:",
+      "lead": "Päikeseprognoos muudab uusimad kiirgusmudelid selleks, mida PV-omanik plaanimiseks tegelikult vajab: kui palju katusesüsteem täna toodab, kui palju pilved maksavad võrreldes selge taevaga ja millised tunnid tasub suurte tarbijate jaoks ära kasutada. Iga näitaja on normeeritud kWp kohta, nii et see skaleerub igale süsteemile, ja tuleb reaalajas Open-Meteost – globaalsed prognoosimudelid kõikjal, EUMETSAT/JMA satelliidi kiirgusega seal, kus see on saadaval. Kolm teemat:",
       "groups": [
         {
           "label": "Saagis ja kaod",
-          "text": "Tänane oodatav toodang kWp kohta, selle taga olev selge taeva potentsiaal ja protsent, mille pilved maha võtavad — ainus arv, mis ütleb, kas täna on hea päikesepäev."
+          "text": "Tänane oodatav toodang kWp kohta, selle taga olev selge taeva potentsiaal ja protsent, mille pilved maha võtavad – ainus arv, mis ütleb, kas täna on hea päikesepäev."
         },
         {
           "label": "Omatarve",
@@ -808,7 +808,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Kui palju elektrit toodavad mu päikesepaneelid täna?",
-        "a": "Leht näitab tänast oodatavat saagist kWh-des iga paigaldatud kWp kohta — standardne „spetsiifilise saagise” näitaja. Korruta see oma süsteemi suurusega (nt 6 kWp katus), et hinnata oma kWh. See on modelleeritud reaalajas kiirgusest optimaalselt suunatud fikseeritud süsteemi jaoks tüüpilise jõudlusteguriga, seega käsitle seda hästi põhjendatud hinnanguna, mitte arvesti näiduna."
+        "a": "Leht näitab tänast oodatavat saagist kWh-des iga paigaldatud kWp kohta – standardne „spetsiifilise saagise” näitaja. Korruta see oma süsteemi suurusega (nt 6 kWp katus), et hinnata oma kWh. See on modelleeritud reaalajas kiirgusest optimaalselt suunatud fikseeritud süsteemi jaoks tüüpilise jõudlusteguriga, seega käsitle seda hästi põhjendatud hinnanguna, mitte arvesti näiduna."
       },
       {
         "q": "Mis on selge taeva indeks ja pilvekadu?",
@@ -816,7 +816,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Millal on täna parim aeg päikeseenergiat kasutada?",
-        "a": "Parima akna näitaja toob esile katkematud tippvõimsuse tunnid — lõigu, mil käivitada elektriauto laadija, nõudepesumasin, pesumasin või veeboiler otse paneelidest ja maksimeerida omatarvet, mitte võtta võrgust."
+        "a": "Parima akna näitaja toob esile katkematud tippvõimsuse tunnid – lõigu, mil käivitada elektriauto laadija, nõudepesumasin, pesumasin või veeboiler otse paneelidest ja maksimeerida omatarvet, mitte võtta võrgust."
       },
       {
         "q": "Kust pärinevad päikeseandmed?",
@@ -826,11 +826,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
   },
   "lt": {
     "intro": {
-      "lead": "Saulės prognozė paverčia naujausius apšvitos modelius tuo, ko PV savininkui iš tikrųjų reikia planuojant: kiek stogo sistema pagamins šiandien, kiek debesys kainuoja palyginti su giedru dangumi ir kurias valandas verta skirti galingiems vartotojams. Kiekvienas rodiklis normalizuotas vienam kWp, todėl tinka bet kuriai sistemai, ir gaunamas tiesiogiai iš Open-Meteo — pasauliniai prognozės modeliai visur, su EUMETSAT/JMA palydovine apšvita ten, kur ji prieinama. Trys temos:",
+      "lead": "Saulės prognozė paverčia naujausius apšvitos modelius tuo, ko PV savininkui iš tikrųjų reikia planuojant: kiek stogo sistema pagamins šiandien, kiek debesys kainuoja palyginti su giedru dangumi ir kurias valandas verta skirti galingiems vartotojams. Kiekvienas rodiklis normalizuotas vienam kWp, todėl tinka bet kuriai sistemai, ir gaunamas tiesiogiai iš Open-Meteo – pasauliniai prognozės modeliai visur, su EUMETSAT/JMA palydovine apšvita ten, kur ji prieinama. Trys temos:",
       "groups": [
         {
           "label": "Našumas ir nuostoliai",
-          "text": "Šiandien laukiama gamyba vienam kWp, už jos esantis giedro dangaus potencialas ir procentas, kurį nuima debesys — vienas skaičius, parodantis, ar šiandien gera saulės diena."
+          "text": "Šiandien laukiama gamyba vienam kWp, už jos esantis giedro dangaus potencialas ir procentas, kurį nuima debesys – vienas skaičius, parodantis, ar šiandien gera saulės diena."
         },
         {
           "label": "Savivarta",
@@ -845,7 +845,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Kiek elektros šiandien pagamins mano saulės plokštės?",
-        "a": "Puslapyje rodomas šiandien laukiamas našumas kWh vienam įrengtam kWp — standartinis „savitojo našumo” rodiklis. Padauginkite jį iš savo sistemos dydžio (pvz., 6 kWp stogas), kad įvertintumėte savo kWh. Jis modeliuojamas iš tiesioginės apšvitos optimaliai orientuotai fiksuotai sistemai su tipišku našumo koeficientu, todėl laikykite jį pagrįstu įverčiu, o ne skaitiklio rodmeniu."
+        "a": "Puslapyje rodomas šiandien laukiamas našumas kWh vienam įrengtam kWp – standartinis „savitojo našumo” rodiklis. Padauginkite jį iš savo sistemos dydžio (pvz., 6 kWp stogas), kad įvertintumėte savo kWh. Jis modeliuojamas iš tiesioginės apšvitos optimaliai orientuotai fiksuotai sistemai su tipišku našumo koeficientu, todėl laikykite jį pagrįstu įverčiu, o ne skaitiklio rodmeniu."
       },
       {
         "q": "Kas yra giedro dangaus indeksas ir debesų nuostoliai?",
@@ -853,7 +853,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Kada šiandien geriausias laikas naudoti saulės energiją?",
-        "a": "Geriausio lango rodiklis išryškina ištisines didžiausios galios valandas — laikotarpį, kada paleisti EV įkroviklį, indaplovę, skalbimo mašiną ar vandens šildytuvą tiesiai iš plokščių ir maksimaliai padidinti savivartą, o ne imti iš tinklo."
+        "a": "Geriausio lango rodiklis išryškina ištisines didžiausios galios valandas – laikotarpį, kada paleisti EV įkroviklį, indaplovę, skalbimo mašiną ar vandens šildytuvą tiesiai iš plokščių ir maksimaliai padidinti savivartą, o ne imti iš tinklo."
       },
       {
         "q": "Iš kur gaunami saulės duomenys?",
@@ -937,11 +937,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
   },
   "tr": {
     "intro": {
-      "lead": "Güneş tahmini, en güncel ışınım modellerini bir PV sahibinin planlama için gerçekten ihtiyaç duyduğu bilgiye dönüştürür: bir çatı sistemi bugün ne kadar üretecek, bulutlar açık bir gökyüzüne kıyasla ne kadara mal oluyor ve büyük yükleri hangi saatlere denk getirmeye değer. Her değer kWp başına normalize edilmiştir, böylece her sisteme ölçeklenir ve canlı olarak Open-Meteo'dan gelir — her yerde küresel tahmin modelleri, mevcut olan yerlerde EUMETSAT/JMA uydu ışınımıyla birlikte. Üç tema:",
+      "lead": "Güneş tahmini, en güncel ışınım modellerini bir PV sahibinin planlama için gerçekten ihtiyaç duyduğu bilgiye dönüştürür: bir çatı sistemi bugün ne kadar üretecek, bulutlar açık bir gökyüzüne kıyasla ne kadara mal oluyor ve büyük yükleri hangi saatlere denk getirmeye değer. Her değer kWp başına normalize edilmiştir, böylece her sisteme ölçeklenir ve canlı olarak Open-Meteo'dan gelir – her yerde küresel tahmin modelleri, mevcut olan yerlerde EUMETSAT/JMA uydu ışınımıyla birlikte. Üç tema:",
       "groups": [
         {
           "label": "Verim ve kayıplar",
-          "text": "Bugün kWp başına beklenen üretim, arkasındaki açık gökyüzü potansiyeli ve bulutların kırptığı yüzde — bugünün iyi bir güneş günü olup olmadığını söyleyen tek sayı."
+          "text": "Bugün kWp başına beklenen üretim, arkasındaki açık gökyüzü potansiyeli ve bulutların kırptığı yüzde – bugünün iyi bir güneş günü olup olmadığını söyleyen tek sayı."
         },
         {
           "label": "Öz tüketim",
@@ -956,7 +956,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Güneş panellerim bugün ne kadar elektrik üretecek?",
-        "a": "Sayfa, bugünkü beklenen verimi kurulu her kWp başına kWh olarak gösterir — standart “özgül verim” değeri. Kendi kWh'nizi tahmin etmek için bunu sistem boyutunuzla çarpın (örneğin 6 kWp'lik bir çatı). Tipik bir performans oranında optimum yönlendirilmiş sabit bir sistem için canlı ışınımdan modellenir, dolayısıyla bunu bir sayaç okuması değil, sağlam temellere dayanan bir tahmin olarak değerlendirin."
+        "a": "Sayfa, bugünkü beklenen verimi kurulu her kWp başına kWh olarak gösterir – standart “özgül verim” değeri. Kendi kWh'nizi tahmin etmek için bunu sistem boyutunuzla çarpın (örneğin 6 kWp'lik bir çatı). Tipik bir performans oranında optimum yönlendirilmiş sabit bir sistem için canlı ışınımdan modellenir, dolayısıyla bunu bir sayaç okuması değil, sağlam temellere dayanan bir tahmin olarak değerlendirin."
       },
       {
         "q": "Açık gökyüzü endeksi ve bulut kaybı nedir?",
@@ -964,7 +964,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Bugün güneş enerjisini kullanmak için en iyi zaman ne zaman?",
-        "a": "En iyi aralık değeri, kesintisiz tepe güç saatlerini vurgular — bir EV şarj cihazını, bulaşık makinesini, çamaşır makinesini veya su ısıtıcısını doğrudan panellerinizden çalıştırıp şebekeden çekmek yerine öz tüketimi en üst düzeye çıkaracağınız dilim."
+        "a": "En iyi aralık değeri, kesintisiz tepe güç saatlerini vurgular – bir EV şarj cihazını, bulaşık makinesini, çamaşır makinesini veya su ısıtıcısını doğrudan panellerinizden çalıştırıp şebekeden çekmek yerine öz tüketimi en üst düzeye çıkaracağınız dilim."
       },
       {
         "q": "Güneş verileri nereden geliyor?",

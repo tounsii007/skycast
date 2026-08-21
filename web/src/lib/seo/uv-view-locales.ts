@@ -136,7 +136,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
   },
   "nl": {
     "intro": {
-      "lead": "De UV-index geeft aan hoe sterk de ultraviolette straling van de zon is — het deel dat huid en ogen verbrandt — op een schaal waarop 3 en hoger al bescherming vraagt en 8 en hoger intens is. Deze weergave leest de UV-index nu, de referentie bij heldere hemel, de piek van vandaag en wanneer die valt, de uren waarop je je huid moet beschermen, en de dagmaxima van de komende week, alles op de WHO-kleurschaal. Alles van Open-Meteo, wereldwijd. Drie dingen om te checken:",
+      "lead": "De UV-index geeft aan hoe sterk de ultraviolette straling van de zon is – het deel dat huid en ogen verbrandt – op een schaal waarop 3 en hoger al bescherming vraagt en 8 en hoger intens is. Deze weergave leest de UV-index nu, de referentie bij heldere hemel, de piek van vandaag en wanneer die valt, de uren waarop je je huid moet beschermen, en de dagmaxima van de komende week, alles op de WHO-kleurschaal. Alles van Open-Meteo, wereldwijd. Drie dingen om te checken:",
       "groups": [
         {
           "label": "UV nu en categorie",
@@ -144,7 +144,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
         },
         {
           "label": "Piek en beschermingsvenster",
-          "text": "De hoogste UV van vandaag en het lokale tijdstip waarop die wordt bereikt, en het beschermingsvenster — de reeks uren waarin de UV op 3 of hoger zit, wanneer schaduw, zonnebrandcrème, een hoed en een zonnebril de moeite waard zijn."
+          "text": "De hoogste UV van vandaag en het lokale tijdstip waarop die wordt bereikt, en het beschermingsvenster – de reeks uren waarin de UV op 3 of hoger zit, wanneer schaduw, zonnebrandcrème, een hoed en een zonnebril de moeite waard zijn."
         },
         {
           "label": "7-daagse verwachting",
@@ -155,21 +155,21 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
     "faq": [
       {
         "q": "Bij welke UV-index heb ik zonbescherming nodig?",
-        "a": "Vanaf UV 3 (matig) adviseert WHO bescherming: schaduw rond het middaguur, zonnebrandcrème, een hoed en een zonnebril. Bij 6–7 (hoog) en zeker bij 8+ (zeer hoog tot extreem) kan onbeschermde huid snel verbranden, dus beperk de middagzon. De pagina markeert het beschermingsvenster — de uren waarop de UV vandaag 3 of hoger is."
+        "a": "Vanaf UV 3 (matig) adviseert WHO bescherming: schaduw rond het middaguur, zonnebrandcrème, een hoed en een zonnebril. Bij 6–7 (hoog) en zeker bij 8+ (zeer hoog tot extreem) kan onbeschermde huid snel verbranden, dus beperk de middagzon. De pagina markeert het beschermingsvenster – de uren waarop de UV vandaag 3 of hoger is."
       },
       {
         "q": "Waarom is de UV-index hoog terwijl het koel aanvoelt?",
-        "a": "UV hangt af van de zonshoogte en de ozonlaag, niet van de temperatuur. Een koele, heldere lentedag in de bergen of aan de kust kan een hogere UV-index hebben dan een warme, heiige middag — daarom is UV, en niet de warmte, de juiste maatstaf voor zonbescherming. Ook sneeuw, zand en water weerkaatsen UV en verhogen de blootstelling."
+        "a": "UV hangt af van de zonshoogte en de ozonlaag, niet van de temperatuur. Een koele, heldere lentedag in de bergen of aan de kust kan een hogere UV-index hebben dan een warme, heiige middag – daarom is UV, en niet de warmte, de juiste maatstaf voor zonbescherming. Ook sneeuw, zand en water weerkaatsen UV en verhogen de blootstelling."
       },
       {
         "q": "Wat is de UV-waarde bij heldere hemel?",
-        "a": "Dat is de UV-index die de hemel zou geven zonder enige bewolking. Door die te vergelijken met de werkelijke UV zie je hoeveel de bewolking hem nu vermindert — een groot verschil betekent dat de bewolking de scherpte eraf haalt, terwijl op een heldere dag beide gelijk zijn en de volledige UV de grond bereikt."
+        "a": "Dat is de UV-index die de hemel zou geven zonder enige bewolking. Door die te vergelijken met de werkelijke UV zie je hoeveel de bewolking hem nu vermindert – een groot verschil betekent dat de bewolking de scherpte eraf haalt, terwijl op een heldere dag beide gelijk zijn en de volledige UV de grond bereikt."
       }
     ]
   },
   "pl": {
     "intro": {
-      "lead": "Indeks UV mówi, jak silne jest promieniowanie ultrafioletowe słońca — ta jego część, która poparza skórę i oczy — w skali, w której wartość 3+ już wymaga ochrony, a 8+ jest intensywna. Ten widok odczytuje indeks UV teraz, wartość przy bezchmurnym niebie, dzisiejszy szczyt i godzinę jego wystąpienia, godziny, w których warto chronić skórę, oraz dobowe maksima na nadchodzący tydzień, wszystko w barwnej skali WHO. Wszystko z Open-Meteo, na całym świecie. Trzy rzeczy do sprawdzenia:",
+      "lead": "Indeks UV mówi, jak silne jest promieniowanie ultrafioletowe słońca – ta jego część, która poparza skórę i oczy – w skali, w której wartość 3+ już wymaga ochrony, a 8+ jest intensywna. Ten widok odczytuje indeks UV teraz, wartość przy bezchmurnym niebie, dzisiejszy szczyt i godzinę jego wystąpienia, godziny, w których warto chronić skórę, oraz dobowe maksima na nadchodzący tydzień, wszystko w barwnej skali WHO. Wszystko z Open-Meteo, na całym świecie. Trzy rzeczy do sprawdzenia:",
       "groups": [
         {
           "label": "UV teraz i pasmo",
@@ -177,7 +177,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
         },
         {
           "label": "Szczyt i okno ochrony",
-          "text": "Dzisiejsza najwyższa wartość UV i godzina lokalna, o której zostaje osiągnięta, oraz okno ochrony — przedział godzin, w których UV wynosi 3 lub więcej, gdy warto sięgnąć po cień, krem z filtrem, kapelusz i okulary przeciwsłoneczne."
+          "text": "Dzisiejsza najwyższa wartość UV i godzina lokalna, o której zostaje osiągnięta, oraz okno ochrony – przedział godzin, w których UV wynosi 3 lub więcej, gdy warto sięgnąć po cień, krem z filtrem, kapelusz i okulary przeciwsłoneczne."
         },
         {
           "label": "Prognoza na 7 dni",
@@ -188,15 +188,15 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
     "faq": [
       {
         "q": "Przy jakim indeksie UV potrzebna jest ochrona przeciwsłoneczna?",
-        "a": "Od UV 3 (umiarkowany) wzwyż WHO zaleca ochronę: cień w okolicach południa, krem z filtrem, kapelusz i okulary przeciwsłoneczne. Przy 6–7 (wysoki), a zwłaszcza 8+ (od bardzo wysokiego do ekstremalnego) nieosłonięta skóra może szybko ulec poparzeniu, więc ogranicz przebywanie na słońcu w południe. Strona zaznacza okno ochrony — godziny, w których UV wynosi dziś 3 lub więcej."
+        "a": "Od UV 3 (umiarkowany) wzwyż WHO zaleca ochronę: cień w okolicach południa, krem z filtrem, kapelusz i okulary przeciwsłoneczne. Przy 6–7 (wysoki), a zwłaszcza 8+ (od bardzo wysokiego do ekstremalnego) nieosłonięta skóra może szybko ulec poparzeniu, więc ogranicz przebywanie na słońcu w południe. Strona zaznacza okno ochrony – godziny, w których UV wynosi dziś 3 lub więcej."
       },
       {
         "q": "Dlaczego indeks UV jest wysoki, nawet gdy jest chłodno?",
-        "a": "UV zależy od kąta padania słońca i warstwy ozonowej, a nie od temperatury. Chłodny, bezchmurny wiosenny dzień w górach lub nad morzem może nieść wyższy indeks UV niż zamglone, gorące popołudnie — dlatego to UV, a nie ciepło, jest właściwym wyznacznikiem ochrony przeciwsłonecznej. Śnieg, piasek i woda również odbijają UV i zwiększają ekspozycję."
+        "a": "UV zależy od kąta padania słońca i warstwy ozonowej, a nie od temperatury. Chłodny, bezchmurny wiosenny dzień w górach lub nad morzem może nieść wyższy indeks UV niż zamglone, gorące popołudnie – dlatego to UV, a nie ciepło, jest właściwym wyznacznikiem ochrony przeciwsłonecznej. Śnieg, piasek i woda również odbijają UV i zwiększają ekspozycję."
       },
       {
         "q": "Czym jest wartość UV przy bezchmurnym niebie?",
-        "a": "To indeks UV, jaki dałoby niebo całkowicie pozbawione chmur. Porównanie go z rzeczywistym UV pokazuje, ile chmury obecnie go obniżają — duża różnica oznacza, że chmury zbijają jego siłę, natomiast w bezchmurny dzień obie wartości są zgodne i pełne UV dociera do ziemi."
+        "a": "To indeks UV, jaki dałoby niebo całkowicie pozbawione chmur. Porównanie go z rzeczywistym UV pokazuje, ile chmury obecnie go obniżają – duża różnica oznacza, że chmury zbijają jego siłę, natomiast w bezchmurny dzień obie wartości są zgodne i pełne UV dociera do ziemi."
       }
     ]
   },
@@ -334,7 +334,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
   },
   "cs": {
     "intro": {
-      "lead": "UV index vám říká, jak silné je ultrafialové záření slunce — ta jeho část, která spaluje kůži a oči — na škále, kde 3+ už vyžaduje ochranu a 8+ je intenzivní. Tento pohled načítá UV index nyní, referenci za jasné oblohy, dnešní vrchol a čas, kdy nastává, hodiny, kdy byste měli chránit pokožku, a denní maxima na nadcházející týden, vše na barevné škále WHO. Vše z Open-Meteo, po celém světě. Tři věci ke kontrole:",
+      "lead": "UV index vám říká, jak silné je ultrafialové záření slunce – ta jeho část, která spaluje kůži a oči – na škále, kde 3+ už vyžaduje ochranu a 8+ je intenzivní. Tento pohled načítá UV index nyní, referenci za jasné oblohy, dnešní vrchol a čas, kdy nastává, hodiny, kdy byste měli chránit pokožku, a denní maxima na nadcházející týden, vše na barevné škále WHO. Vše z Open-Meteo, po celém světě. Tři věci ke kontrole:",
       "groups": [
         {
           "label": "UV nyní a pásmo",
@@ -342,7 +342,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
         },
         {
           "label": "Vrchol a okno ochrany",
-          "text": "Dnešní nejvyšší UV a místní čas, kdy je dosažen, a okno ochrany — rozpětí hodin, kdy UV drží na 3 nebo výše, kdy se vyplatí stín, opalovací krém, klobouk a sluneční brýle."
+          "text": "Dnešní nejvyšší UV a místní čas, kdy je dosažen, a okno ochrany – rozpětí hodin, kdy UV drží na 3 nebo výše, kdy se vyplatí stín, opalovací krém, klobouk a sluneční brýle."
         },
         {
           "label": "Předpověď na 7 dní",
@@ -353,21 +353,21 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
     "faq": [
       {
         "q": "Jaký UV index znamená, že potřebuji ochranu před sluncem?",
-        "a": "Od UV 3 (střední) výše WHO doporučuje ochranu: stín kolem poledne, opalovací krém, klobouk a sluneční brýle. Při 6–7 (vysoký) a zejména 8+ (velmi vysoký až extrémní) se nechráněná pokožka může rychle spálit, proto omezte polední slunce. Stránka označuje okno ochrany — hodiny, kdy UV drží dnes na 3 nebo výše."
+        "a": "Od UV 3 (střední) výše WHO doporučuje ochranu: stín kolem poledne, opalovací krém, klobouk a sluneční brýle. Při 6–7 (vysoký) a zejména 8+ (velmi vysoký až extrémní) se nechráněná pokožka může rychle spálit, proto omezte polední slunce. Stránka označuje okno ochrany – hodiny, kdy UV drží dnes na 3 nebo výše."
       },
       {
         "q": "Proč je UV index vysoký, i když je chladno?",
-        "a": "UV závisí na úhlu slunce a ozonové vrstvě, nikoli na teplotě. Chladný jasný jarní den ve výškách nebo na pobřeží může nést vyšší UV index než zamlžené horké odpoledne — proto je UV, nikoli teplo, správným vodítkem pro ochranu před sluncem. Sníh, písek a voda rovněž odrážejí UV a zvyšují expozici."
+        "a": "UV závisí na úhlu slunce a ozonové vrstvě, nikoli na teplotě. Chladný jasný jarní den ve výškách nebo na pobřeží může nést vyšší UV index než zamlžené horké odpoledne – proto je UV, nikoli teplo, správným vodítkem pro ochranu před sluncem. Sníh, písek a voda rovněž odrážejí UV a zvyšují expozici."
       },
       {
         "q": "Co je hodnota UV za jasné oblohy?",
-        "a": "Je to UV index, který by obloha dala zcela bez oblačnosti. Jeho porovnání se skutečným UV ukazuje, o kolik jej oblačnost nyní snižuje — velký rozdíl znamená, že oblačnost bere hrany, zatímco za jasného dne se obě hodnoty shodují a plné UV dopadá na zem."
+        "a": "Je to UV index, který by obloha dala zcela bez oblačnosti. Jeho porovnání se skutečným UV ukazuje, o kolik jej oblačnost nyní snižuje – velký rozdíl znamená, že oblačnost bere hrany, zatímco za jasného dne se obě hodnoty shodují a plné UV dopadá na zem."
       }
     ]
   },
   "sk": {
     "intro": {
-      "lead": "UV index vám hovorí, aké silné je ultrafialové žiarenie slnka — tá jeho časť, ktorá spaľuje kožu a oči — na škále, kde 3+ už vyžaduje ochranu a 8+ je intenzívne. Tento pohľad načítava UV index teraz, referenciu za jasnej oblohy, dnešný vrchol a čas, kedy nastáva, hodiny, kedy by ste mali chrániť pokožku, a denné maximá na nadchádzajúci týždeň, všetko na farebnej škále WHO. Všetko z Open-Meteo, na celom svete. Tri veci na kontrolu:",
+      "lead": "UV index vám hovorí, aké silné je ultrafialové žiarenie slnka – tá jeho časť, ktorá spaľuje kožu a oči – na škále, kde 3+ už vyžaduje ochranu a 8+ je intenzívne. Tento pohľad načítava UV index teraz, referenciu za jasnej oblohy, dnešný vrchol a čas, kedy nastáva, hodiny, kedy by ste mali chrániť pokožku, a denné maximá na nadchádzajúci týždeň, všetko na farebnej škále WHO. Všetko z Open-Meteo, na celom svete. Tri veci na kontrolu:",
       "groups": [
         {
           "label": "UV teraz a pásmo",
@@ -375,7 +375,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
         },
         {
           "label": "Vrchol a okno ochrany",
-          "text": "Dnešné najvyššie UV a miestny čas, kedy je dosiahnuté, a okno ochrany — rozpätie hodín, keď UV drží na 3 alebo vyššie, kedy sa oplatí tieň, opaľovací krém, klobúk a slnečné okuliare."
+          "text": "Dnešné najvyššie UV a miestny čas, kedy je dosiahnuté, a okno ochrany – rozpätie hodín, keď UV drží na 3 alebo vyššie, kedy sa oplatí tieň, opaľovací krém, klobúk a slnečné okuliare."
         },
         {
           "label": "Predpoveď na 7 dní",
@@ -386,21 +386,21 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
     "faq": [
       {
         "q": "Aký UV index znamená, že potrebujem ochranu pred slnkom?",
-        "a": "Od UV 3 (stredný) vyššie WHO odporúča ochranu: tieň okolo poludnia, opaľovací krém, klobúk a slnečné okuliare. Pri 6–7 (vysoký) a najmä 8+ (veľmi vysoký až extrémny) sa nechránená pokožka môže rýchlo spáliť, preto obmedzte poludňajšie slnko. Stránka označuje okno ochrany — hodiny, keď UV drží dnes na 3 alebo vyššie."
+        "a": "Od UV 3 (stredný) vyššie WHO odporúča ochranu: tieň okolo poludnia, opaľovací krém, klobúk a slnečné okuliare. Pri 6–7 (vysoký) a najmä 8+ (veľmi vysoký až extrémny) sa nechránená pokožka môže rýchlo spáliť, preto obmedzte poludňajšie slnko. Stránka označuje okno ochrany – hodiny, keď UV drží dnes na 3 alebo vyššie."
       },
       {
         "q": "Prečo je UV index vysoký, aj keď je chladno?",
-        "a": "UV závisí od uhla slnka a ozónovej vrstvy, nie od teploty. Chladný jasný jarný deň vo výškach alebo na pobreží môže niesť vyšší UV index než zahmlené horúce popoludnie — preto je UV, nie teplo, správnym vodidlom pre ochranu pred slnkom. Sneh, piesok a voda tiež odrážajú UV a zvyšujú expozíciu."
+        "a": "UV závisí od uhla slnka a ozónovej vrstvy, nie od teploty. Chladný jasný jarný deň vo výškach alebo na pobreží môže niesť vyšší UV index než zahmlené horúce popoludnie – preto je UV, nie teplo, správnym vodidlom pre ochranu pred slnkom. Sneh, piesok a voda tiež odrážajú UV a zvyšujú expozíciu."
       },
       {
         "q": "Čo je hodnota UV za jasnej oblohy?",
-        "a": "Je to UV index, ktorý by obloha dala úplne bez oblačnosti. Jeho porovnanie so skutočným UV ukazuje, o koľko ho oblačnosť teraz znižuje — veľký rozdiel znamená, že oblačnosť uberá na sile, zatiaľ čo za jasného dňa sa obe hodnoty zhodujú a plné UV dopadá na zem."
+        "a": "Je to UV index, ktorý by obloha dala úplne bez oblačnosti. Jeho porovnanie so skutočným UV ukazuje, o koľko ho oblačnosť teraz znižuje – veľký rozdiel znamená, že oblačnosť uberá na sile, zatiaľ čo za jasného dňa sa obe hodnoty zhodujú a plné UV dopadá na zem."
       }
     ]
   },
   "hu": {
     "intro": {
-      "lead": "Az UV-index megmutatja, milyen erős a nap ultraibolya sugárzása — az a rész, amely megégeti a bőrt és a szemet — egy olyan skálán, ahol a 3+ már védelmet igényel, a 8+ pedig intenzív. Ez a nézet leolvassa az UV-indexet most, a derült égbolti referenciaértéket, a mai csúcsot és annak időpontját, azokat az órákat, amikor védenie kell a bőrét, valamint a következő hét napi maximumait, mindezt a WHO színskáláján. Mindez az Open-Meteótól, világszerte. Három dolog, amit érdemes ellenőrizni:",
+      "lead": "Az UV-index megmutatja, milyen erős a nap ultraibolya sugárzása – az a rész, amely megégeti a bőrt és a szemet – egy olyan skálán, ahol a 3+ már védelmet igényel, a 8+ pedig intenzív. Ez a nézet leolvassa az UV-indexet most, a derült égbolti referenciaértéket, a mai csúcsot és annak időpontját, azokat az órákat, amikor védenie kell a bőrét, valamint a következő hét napi maximumait, mindezt a WHO színskáláján. Mindez az Open-Meteótól, világszerte. Három dolog, amit érdemes ellenőrizni:",
       "groups": [
         {
           "label": "UV most és sáv",
@@ -408,7 +408,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
         },
         {
           "label": "Csúcs és védelmi idősáv",
-          "text": "A mai legmagasabb UV és a helyi időpont, amikor eléri, valamint a védelmi idősáv — azok az órák, amikor az UV 3 vagy annál magasabb, amikor megéri az árnyék, a fényvédő, a kalap és a napszemüveg."
+          "text": "A mai legmagasabb UV és a helyi időpont, amikor eléri, valamint a védelmi idősáv – azok az órák, amikor az UV 3 vagy annál magasabb, amikor megéri az árnyék, a fényvédő, a kalap és a napszemüveg."
         },
         {
           "label": "7 napos kitekintés",
@@ -419,21 +419,21 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
     "faq": [
       {
         "q": "Milyen UV-indexnél van szükségem napvédelemre?",
-        "a": "UV 3-tól (mérsékelt) felfelé a WHO védelmet ajánl: árnyékot dél körül, fényvédőt, kalapot és napszemüveget. 6–7 (magas) és különösen 8+ (nagyon magas – extrém) esetén a védtelen bőr gyorsan leéghet, ezért korlátozza a déli napozást. Az oldal megjelöli a védelmi idősávot — azokat az órákat, amikor az UV ma 3 vagy annál magasabb."
+        "a": "UV 3-tól (mérsékelt) felfelé a WHO védelmet ajánl: árnyékot dél körül, fényvédőt, kalapot és napszemüveget. 6–7 (magas) és különösen 8+ (nagyon magas – extrém) esetén a védtelen bőr gyorsan leéghet, ezért korlátozza a déli napozást. Az oldal megjelöli a védelmi idősávot – azokat az órákat, amikor az UV ma 3 vagy annál magasabb."
       },
       {
         "q": "Miért magas az UV-index akkor is, amikor hűvös van?",
-        "a": "Az UV a nap magasságától és az ózonrétegtől függ, nem a hőmérséklettől. Egy hűvös, derült tavaszi nap a hegyekben vagy a tengerparton magasabb UV-indexet hordozhat, mint egy párás, forró délután — ezért az UV, nem a meleg a helyes iránymutató a napvédelemhez. A hó, a homok és a víz szintén visszaveri az UV-t, és növeli a sugárterhelést."
+        "a": "Az UV a nap magasságától és az ózonrétegtől függ, nem a hőmérséklettől. Egy hűvös, derült tavaszi nap a hegyekben vagy a tengerparton magasabb UV-indexet hordozhat, mint egy párás, forró délután – ezért az UV, nem a meleg a helyes iránymutató a napvédelemhez. A hó, a homok és a víz szintén visszaveri az UV-t, és növeli a sugárterhelést."
       },
       {
         "q": "Mi a derült égbolti UV-érték?",
-        "a": "Ez az az UV-index, amelyet az ég teljesen felhőtlenül adna. Az aktuális UV-vel összehasonlítva látható, mennyit csökkent belőle éppen a felhőzet — a nagy különbség azt jelenti, hogy a felhők tompítják, míg derült napon a kettő megegyezik, és a teljes UV-sugárzás eléri a talajt."
+        "a": "Ez az az UV-index, amelyet az ég teljesen felhőtlenül adna. Az aktuális UV-vel összehasonlítva látható, mennyit csökkent belőle éppen a felhőzet – a nagy különbség azt jelenti, hogy a felhők tompítják, míg derült napon a kettő megegyezik, és a teljes UV-sugárzás eléri a talajt."
       }
     ]
   },
   "sv": {
     "intro": {
-      "lead": "UV-indexet visar hur stark solens ultravioletta strålning är — den del som bränner hud och ögon — på en skala där 3+ redan motiverar skydd och 8+ är intensivt. Den här vyn läser av UV-indexet just nu, referensen vid klar himmel, dagens topp och när den inträffar, timmarna då du bör skydda huden och den kommande veckans dagliga maxvärden, allt på WHO:s färgskala. Allt från Open-Meteo, världen över. Tre saker att kontrollera:",
+      "lead": "UV-indexet visar hur stark solens ultravioletta strålning är – den del som bränner hud och ögon – på en skala där 3+ redan motiverar skydd och 8+ är intensivt. Den här vyn läser av UV-indexet just nu, referensen vid klar himmel, dagens topp och när den inträffar, timmarna då du bör skydda huden och den kommande veckans dagliga maxvärden, allt på WHO:s färgskala. Allt från Open-Meteo, världen över. Tre saker att kontrollera:",
       "groups": [
         {
           "label": "UV nu och band",
@@ -441,7 +441,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
         },
         {
           "label": "Topp och skyddsfönster",
-          "text": "Dagens högsta UV och den lokala tid då det nås, samt skyddsfönstret — de timmar då UV ligger på 3 eller högre, då skugga, solskyddsmedel, hatt och solglasögon är värt besväret."
+          "text": "Dagens högsta UV och den lokala tid då det nås, samt skyddsfönstret – de timmar då UV ligger på 3 eller högre, då skugga, solskyddsmedel, hatt och solglasögon är värt besväret."
         },
         {
           "label": "7-dygnsutsikt",
@@ -452,21 +452,21 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
     "faq": [
       {
         "q": "Vilket UV-index betyder att jag behöver solskydd?",
-        "a": "Från UV 3 (måttligt) och uppåt rekommenderar WHO skydd: skugga mitt på dagen, solskyddsmedel, hatt och solglasögon. Vid 6–7 (högt) och särskilt 8+ (mycket högt till extremt) kan oskyddad hud brännas snabbt, så begränsa solen mitt på dagen. Sidan markerar skyddsfönstret — de timmar då UV ligger på 3 eller högre idag."
+        "a": "Från UV 3 (måttligt) och uppåt rekommenderar WHO skydd: skugga mitt på dagen, solskyddsmedel, hatt och solglasögon. Vid 6–7 (högt) och särskilt 8+ (mycket högt till extremt) kan oskyddad hud brännas snabbt, så begränsa solen mitt på dagen. Sidan markerar skyddsfönstret – de timmar då UV ligger på 3 eller högre idag."
       },
       {
         "q": "Varför är UV-indexet högt även när det känns svalt?",
-        "a": "UV beror på solens höjd och ozonlagret, inte på temperaturen. En sval, klar vårdag på hög höjd eller vid kusten kan ha ett högre UV-index än en disig, het eftermiddag — därför är UV, inte värmen, rätt vägledning för solskydd. Snö, sand och vatten reflekterar dessutom UV och ökar exponeringen."
+        "a": "UV beror på solens höjd och ozonlagret, inte på temperaturen. En sval, klar vårdag på hög höjd eller vid kusten kan ha ett högre UV-index än en disig, het eftermiddag – därför är UV, inte värmen, rätt vägledning för solskydd. Snö, sand och vatten reflekterar dessutom UV och ökar exponeringen."
       },
       {
         "q": "Vad är UV-värdet vid klar himmel?",
-        "a": "Det är det UV-index som himlen skulle ge helt utan moln. Att jämföra det med det faktiska UV-värdet visar hur mycket molnen just nu dämpar det — en stor skillnad betyder att molnen tar udden av strålningen, medan de två på en klar dag stämmer överens och hela UV-strålningen når marken."
+        "a": "Det är det UV-index som himlen skulle ge helt utan moln. Att jämföra det med det faktiska UV-värdet visar hur mycket molnen just nu dämpar det – en stor skillnad betyder att molnen tar udden av strålningen, medan de två på en klar dag stämmer överens och hela UV-strålningen når marken."
       }
     ]
   },
   "da": {
     "intro": {
-      "lead": "UV-indekset fortæller, hvor stærk solens ultraviolette stråling er — den del, der forbrænder hud og øjne — på en skala, hvor 3+ allerede kræver beskyttelse, og 8+ er intenst. Denne visning aflæser UV-indekset nu, referencen ved klar himmel, dagens top og hvornår den indtræffer, de timer hvor du bør beskytte huden, og den kommende uges daglige maksima, alt sammen på WHO's farveskala. Alt fra Open-Meteo, verden over. Tre ting at tjekke:",
+      "lead": "UV-indekset fortæller, hvor stærk solens ultraviolette stråling er – den del, der forbrænder hud og øjne – på en skala, hvor 3+ allerede kræver beskyttelse, og 8+ er intenst. Denne visning aflæser UV-indekset nu, referencen ved klar himmel, dagens top og hvornår den indtræffer, de timer hvor du bør beskytte huden, og den kommende uges daglige maksima, alt sammen på WHO's farveskala. Alt fra Open-Meteo, verden over. Tre ting at tjekke:",
       "groups": [
         {
           "label": "UV nu og bånd",
@@ -474,7 +474,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
         },
         {
           "label": "Top og beskyttelsesvindue",
-          "text": "Dagens højeste UV og det lokale tidspunkt, det nås, samt beskyttelsesvinduet — de timer hvor UV ligger på 3 eller derover, hvor skygge, solcreme, hat og solbriller er umagen værd."
+          "text": "Dagens højeste UV og det lokale tidspunkt, det nås, samt beskyttelsesvinduet – de timer hvor UV ligger på 3 eller derover, hvor skygge, solcreme, hat og solbriller er umagen værd."
         },
         {
           "label": "7-dages udsigt",
@@ -485,21 +485,21 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
     "faq": [
       {
         "q": "Hvilket UV-indeks betyder, at jeg har brug for solbeskyttelse?",
-        "a": "Fra UV 3 (moderat) og opefter anbefaler WHO beskyttelse: skygge midt på dagen, solcreme, hat og solbriller. Ved 6–7 (højt) og især 8+ (meget højt til ekstremt) kan ubeskyttet hud hurtigt blive forbrændt, så begræns solen midt på dagen. Siden markerer beskyttelsesvinduet — de timer hvor UV ligger på 3 eller derover i dag."
+        "a": "Fra UV 3 (moderat) og opefter anbefaler WHO beskyttelse: skygge midt på dagen, solcreme, hat og solbriller. Ved 6–7 (højt) og især 8+ (meget højt til ekstremt) kan ubeskyttet hud hurtigt blive forbrændt, så begræns solen midt på dagen. Siden markerer beskyttelsesvinduet – de timer hvor UV ligger på 3 eller derover i dag."
       },
       {
         "q": "Hvorfor er UV-indekset højt, selv når det føles køligt?",
-        "a": "UV afhænger af solens højde og ozonlaget, ikke af temperaturen. En kølig, klar forårsdag i højden eller ved kysten kan have et højere UV-indeks end en diset, varm eftermiddag — derfor er UV, ikke varmen, den rette rettesnor for solbeskyttelse. Sne, sand og vand reflekterer også UV og øger eksponeringen."
+        "a": "UV afhænger af solens højde og ozonlaget, ikke af temperaturen. En kølig, klar forårsdag i højden eller ved kysten kan have et højere UV-indeks end en diset, varm eftermiddag – derfor er UV, ikke varmen, den rette rettesnor for solbeskyttelse. Sne, sand og vand reflekterer også UV og øger eksponeringen."
       },
       {
         "q": "Hvad er UV-værdien ved klar himmel?",
-        "a": "Det er det UV-indeks, himlen ville give helt uden skyer. Ved at sammenligne det med det faktiske UV ses, hvor meget skyerne i øjeblikket reducerer det — en stor forskel betyder, at skyerne tager toppen af, mens de to på en klar dag stemmer overens, og hele UV-strålingen når jorden."
+        "a": "Det er det UV-indeks, himlen ville give helt uden skyer. Ved at sammenligne det med det faktiske UV ses, hvor meget skyerne i øjeblikket reducerer det – en stor forskel betyder, at skyerne tager toppen af, mens de to på en klar dag stemmer overens, og hele UV-strålingen når jorden."
       }
     ]
   },
   "fi": {
     "intro": {
-      "lead": "UV-indeksi kertoo, kuinka voimakasta auringon ultraviolettisäteily on — se osa, joka polttaa ihoa ja silmiä — asteikolla, jolla 3+ vaatii jo suojausta ja 8+ on voimakas. Tämä näkymä lukee UV-indeksin juuri nyt, pilvettömän taivaan vertailuarvon, päivän huipun ja sen ajankohdan, tunnit joina ihoa kannattaa suojata, sekä tulevan viikon päivittäiset maksimit, kaikki WHO:n väriasteikolla. Kaikki Open-Meteosta, maailmanlaajuisesti. Kolme tarkistettavaa asiaa:",
+      "lead": "UV-indeksi kertoo, kuinka voimakasta auringon ultraviolettisäteily on – se osa, joka polttaa ihoa ja silmiä – asteikolla, jolla 3+ vaatii jo suojausta ja 8+ on voimakas. Tämä näkymä lukee UV-indeksin juuri nyt, pilvettömän taivaan vertailuarvon, päivän huipun ja sen ajankohdan, tunnit joina ihoa kannattaa suojata, sekä tulevan viikon päivittäiset maksimit, kaikki WHO:n väriasteikolla. Kaikki Open-Meteosta, maailmanlaajuisesti. Kolme tarkistettavaa asiaa:",
       "groups": [
         {
           "label": "UV nyt ja luokka",
@@ -507,7 +507,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
         },
         {
           "label": "Huippu ja suojausikkuna",
-          "text": "Päivän korkein UV ja paikallinen kellonaika, jolloin se saavutetaan, sekä suojausikkuna — ne tunnit, joina UV on 3 tai enemmän ja jolloin varjo, aurinkovoide, hattu ja aurinkolasit kannattavat."
+          "text": "Päivän korkein UV ja paikallinen kellonaika, jolloin se saavutetaan, sekä suojausikkuna – ne tunnit, joina UV on 3 tai enemmän ja jolloin varjo, aurinkovoide, hattu ja aurinkolasit kannattavat."
         },
         {
           "label": "7 päivän näkymä",
@@ -518,21 +518,21 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
     "faq": [
       {
         "q": "Mikä UV-indeksi tarkoittaa, että tarvitsen auringonsuojausta?",
-        "a": "Arvosta UV 3 (kohtalainen) ylöspäin WHO suosittelee suojausta: varjoa keskipäivällä, aurinkovoidetta, hattua ja aurinkolaseja. Arvoilla 6–7 (korkea) ja etenkin 8+ (hyvin korkea – erittäin korkea) suojaamaton iho voi palaa nopeasti, joten rajoita keskipäivän aurinkoa. Sivu merkitsee suojausikkunan — ne tunnit, joina UV on tänään 3 tai enemmän."
+        "a": "Arvosta UV 3 (kohtalainen) ylöspäin WHO suosittelee suojausta: varjoa keskipäivällä, aurinkovoidetta, hattua ja aurinkolaseja. Arvoilla 6–7 (korkea) ja etenkin 8+ (hyvin korkea – erittäin korkea) suojaamaton iho voi palaa nopeasti, joten rajoita keskipäivän aurinkoa. Sivu merkitsee suojausikkunan – ne tunnit, joina UV on tänään 3 tai enemmän."
       },
       {
         "q": "Miksi UV-indeksi on korkea, vaikka tuntuu viileältä?",
-        "a": "UV riippuu auringon korkeudesta ja otsonikerroksesta, ei lämpötilasta. Viileä ja kirkas kevätpäivä vuoristossa tai rannikolla voi sisältää korkeamman UV-indeksin kuin utuinen ja kuuma iltapäivä — siksi juuri UV, ei lämpö, on oikea opas auringonsuojaukseen. Myös lumi, hiekka ja vesi heijastavat UV-säteilyä ja lisäävät altistumista."
+        "a": "UV riippuu auringon korkeudesta ja otsonikerroksesta, ei lämpötilasta. Viileä ja kirkas kevätpäivä vuoristossa tai rannikolla voi sisältää korkeamman UV-indeksin kuin utuinen ja kuuma iltapäivä – siksi juuri UV, ei lämpö, on oikea opas auringonsuojaukseen. Myös lumi, hiekka ja vesi heijastavat UV-säteilyä ja lisäävät altistumista."
       },
       {
         "q": "Mikä on pilvettömän taivaan UV-arvo?",
-        "a": "Se on UV-indeksi, jonka taivas antaisi täysin ilman pilviä. Vertaamalla sitä todelliseen UV-arvoon näkee, kuinka paljon pilvet parhaillaan sitä vähentävät — suuri ero tarkoittaa, että pilvet vaimentavat säteilyä, kun taas kirkkaana päivänä nämä kaksi vastaavat toisiaan ja koko UV-säteily yltää maahan."
+        "a": "Se on UV-indeksi, jonka taivas antaisi täysin ilman pilviä. Vertaamalla sitä todelliseen UV-arvoon näkee, kuinka paljon pilvet parhaillaan sitä vähentävät – suuri ero tarkoittaa, että pilvet vaimentavat säteilyä, kun taas kirkkaana päivänä nämä kaksi vastaavat toisiaan ja koko UV-säteily yltää maahan."
       }
     ]
   },
   "nb": {
     "intro": {
-      "lead": "UV-indeksen forteller hvor sterk solens ultrafiolette stråling er — den delen som brenner hud og øyne — på en skala der 3+ allerede krever beskyttelse og 8+ er intenst. Denne visningen leser av UV-indeksen nå, referansen ved klar himmel, dagens topp og når den inntreffer, timene du bør beskytte huden, og den kommende ukens daglige maksima, alt på WHOs fargeskala. Alt fra Open-Meteo, verden over. Tre ting å sjekke:",
+      "lead": "UV-indeksen forteller hvor sterk solens ultrafiolette stråling er – den delen som brenner hud og øyne – på en skala der 3+ allerede krever beskyttelse og 8+ er intenst. Denne visningen leser av UV-indeksen nå, referansen ved klar himmel, dagens topp og når den inntreffer, timene du bør beskytte huden, og den kommende ukens daglige maksima, alt på WHOs fargeskala. Alt fra Open-Meteo, verden over. Tre ting å sjekke:",
       "groups": [
         {
           "label": "UV nå og bånd",
@@ -540,7 +540,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
         },
         {
           "label": "Topp og beskyttelsesvindu",
-          "text": "Dagens høyeste UV og det lokale tidspunktet den nås, samt beskyttelsesvinduet — de timene UV ligger på 3 eller høyere, når skygge, solkrem, hatt og solbriller er verdt det."
+          "text": "Dagens høyeste UV og det lokale tidspunktet den nås, samt beskyttelsesvinduet – de timene UV ligger på 3 eller høyere, når skygge, solkrem, hatt og solbriller er verdt det."
         },
         {
           "label": "7-dagersutsikt",
@@ -551,21 +551,21 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
     "faq": [
       {
         "q": "Hvilken UV-indeks betyr at jeg trenger solbeskyttelse?",
-        "a": "Fra UV 3 (moderat) og oppover anbefaler WHO beskyttelse: skygge midt på dagen, solkrem, hatt og solbriller. Ved 6–7 (høy) og særlig 8+ (svært høy til ekstrem) kan ubeskyttet hud raskt bli solbrent, så begrens soling midt på dagen. Siden markerer beskyttelsesvinduet — timene UV ligger på 3 eller høyere i dag."
+        "a": "Fra UV 3 (moderat) og oppover anbefaler WHO beskyttelse: skygge midt på dagen, solkrem, hatt og solbriller. Ved 6–7 (høy) og særlig 8+ (svært høy til ekstrem) kan ubeskyttet hud raskt bli solbrent, så begrens soling midt på dagen. Siden markerer beskyttelsesvinduet – timene UV ligger på 3 eller høyere i dag."
       },
       {
         "q": "Hvorfor er UV-indeksen høy selv når det føles kjølig?",
-        "a": "UV avhenger av solens høyde og ozonlaget, ikke av temperaturen. En kjølig, klar vårdag i høyden eller ved kysten kan ha en høyere UV-indeks enn en disig, varm ettermiddag — derfor er UV, ikke varmen, den riktige rettesnoren for solbeskyttelse. Snø, sand og vann reflekterer også UV og øker eksponeringen."
+        "a": "UV avhenger av solens høyde og ozonlaget, ikke av temperaturen. En kjølig, klar vårdag i høyden eller ved kysten kan ha en høyere UV-indeks enn en disig, varm ettermiddag – derfor er UV, ikke varmen, den riktige rettesnoren for solbeskyttelse. Snø, sand og vann reflekterer også UV og øker eksponeringen."
       },
       {
         "q": "Hva er UV-verdien ved klar himmel?",
-        "a": "Det er UV-indeksen himmelen ville gitt helt uten skyer. Ved å sammenligne den med den faktiske UV-en ser man hvor mye skyene for øyeblikket reduserer den — en stor forskjell betyr at skyene tar av for det verste, mens de to på en klar dag stemmer overens og hele UV-strålingen når bakken."
+        "a": "Det er UV-indeksen himmelen ville gitt helt uten skyer. Ved å sammenligne den med den faktiske UV-en ser man hvor mye skyene for øyeblikket reduserer den – en stor forskjell betyr at skyene tar av for det verste, mens de to på en klar dag stemmer overens og hele UV-strålingen når bakken."
       }
     ]
   },
   "bg": {
     "intro": {
-      "lead": "UV индексът показва колко силно е ултравиолетовото лъчение на слънцето — онази негова част, която изгаря кожата и очите — по скала, в която 3+ вече изисква защита, а 8+ е силно. Този изглед отчита UV индекса сега, еталона при ясно небе, днешния пик и часа, в който настъпва, часовете, в които трябва да пазите кожата си, и дневните максимуми за идната седмица — всичко по цветовата скала на СЗО. Всичко от Open-Meteo, по целия свят. Три неща за проверка:",
+      "lead": "UV индексът показва колко силно е ултравиолетовото лъчение на слънцето – онази негова част, която изгаря кожата и очите – по скала, в която 3+ вече изисква защита, а 8+ е силно. Този изглед отчита UV индекса сега, еталона при ясно небе, днешния пик и часа, в който настъпва, часовете, в които трябва да пазите кожата си, и дневните максимуми за идната седмица – всичко по цветовата скала на СЗО. Всичко от Open-Meteo, по целия свят. Три неща за проверка:",
       "groups": [
         {
           "label": "UV сега и диапазон",
@@ -573,7 +573,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
         },
         {
           "label": "Пик и прозорец за защита",
-          "text": "Днешният най-висок UV и местното време, когато се достига, и прозорецът за защита — интервалът от часове, в които UV е 3 или повече, когато си струват сянка, слънцезащитен крем, шапка и очила."
+          "text": "Днешният най-висок UV и местното време, когато се достига, и прозорецът за защита – интервалът от часове, в които UV е 3 или повече, когато си струват сянка, слънцезащитен крем, шапка и очила."
         },
         {
           "label": "Прогноза за 7 дни",
@@ -584,21 +584,21 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
     "faq": [
       {
         "q": "Какъв UV индекс означава, че се нуждая от защита от слънцето?",
-        "a": "От UV 3 (умерен) нагоре WHO съветва защита: сянка около обяд, слънцезащитен крем, шапка и очила. При 6–7 (висок) и особено 8+ (от много висок до екстремен) незащитената кожа може да изгори бързо, затова ограничете обедното слънце. Страницата отбелязва прозореца за защита — часовете, в които UV днес е 3 или повече."
+        "a": "От UV 3 (умерен) нагоре WHO съветва защита: сянка около обяд, слънцезащитен крем, шапка и очила. При 6–7 (висок) и особено 8+ (от много висок до екстремен) незащитената кожа може да изгори бързо, затова ограничете обедното слънце. Страницата отбелязва прозореца за защита – часовете, в които UV днес е 3 или повече."
       },
       {
         "q": "Защо UV индексът е висок, дори когато е прохладно?",
-        "a": "UV зависи от ъгъла на слънцето и озоновия слой, а не от температурата. Прохладен ясен пролетен ден във височините или на брега може да носи по-висок UV индекс от мъглив горещ следобед — затова UV, а не топлината, е правилният ориентир за защита от слънцето. Снегът, пясъкът и водата също отразяват UV и повишават излагането."
+        "a": "UV зависи от ъгъла на слънцето и озоновия слой, а не от температурата. Прохладен ясен пролетен ден във височините или на брега може да носи по-висок UV индекс от мъглив горещ следобед – затова UV, а не топлината, е правилният ориентир за защита от слънцето. Снегът, пясъкът и водата също отразяват UV и повишават излагането."
       },
       {
         "q": "Каква е стойността на UV при ясно небе?",
-        "a": "Това е UV индексът, който небето би дало съвсем без облаци. Сравнението му с реалния UV показва колко го намаляват облаците в момента — голямата разлика означава, че облаците смекчават силата му, докато в ясен ден двете стойности съвпадат и пълният UV достига земята."
+        "a": "Това е UV индексът, който небето би дало съвсем без облаци. Сравнението му с реалния UV показва колко го намаляват облаците в момента – голямата разлика означава, че облаците смекчават силата му, докато в ясен ден двете стойности съвпадат и пълният UV достига земята."
       }
     ]
   },
   "hr": {
     "intro": {
-      "lead": "UV indeks govori vam koliko je jako ultraljubičasto zračenje sunca — onaj dio koji peče kožu i oči — na ljestvici na kojoj 3+ već zahtijeva zaštitu, a 8+ je intenzivno. Ovaj prikaz čita UV indeks sada, referencu pri vedrom nebu, današnji vrhunac i vrijeme kada nastupa, sate u kojima biste trebali štititi kožu te dnevne maksimume za nadolazeći tjedan, sve na ljestvici boja WHO-a. Sve iz Open-Meteo, diljem svijeta. Tri stvari za provjeriti:",
+      "lead": "UV indeks govori vam koliko je jako ultraljubičasto zračenje sunca – onaj dio koji peče kožu i oči – na ljestvici na kojoj 3+ već zahtijeva zaštitu, a 8+ je intenzivno. Ovaj prikaz čita UV indeks sada, referencu pri vedrom nebu, današnji vrhunac i vrijeme kada nastupa, sate u kojima biste trebali štititi kožu te dnevne maksimume za nadolazeći tjedan, sve na ljestvici boja WHO-a. Sve iz Open-Meteo, diljem svijeta. Tri stvari za provjeriti:",
       "groups": [
         {
           "label": "UV sada i pojas",
@@ -606,7 +606,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
         },
         {
           "label": "Vrhunac i razdoblje zaštite",
-          "text": "Današnji najviši UV i lokalno vrijeme kada se dostiže te razdoblje zaštite — raspon sati u kojima je UV 3 ili više, kada se isplate hlad, krema za sunčanje, šešir i sunčane naočale."
+          "text": "Današnji najviši UV i lokalno vrijeme kada se dostiže te razdoblje zaštite – raspon sati u kojima je UV 3 ili više, kada se isplate hlad, krema za sunčanje, šešir i sunčane naočale."
         },
         {
           "label": "Prognoza za 7 dana",
@@ -617,21 +617,21 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
     "faq": [
       {
         "q": "Koji UV indeks znači da mi je potrebna zaštita od sunca?",
-        "a": "Od UV 3 (umjeren) naviše WHO savjetuje zaštitu: hlad oko podneva, kremu za sunčanje, šešir i sunčane naočale. Pri 6–7 (visok), a osobito 8+ (od vrlo visokog do ekstremnog) nezaštićena koža može brzo izgorjeti, pa ograničite podnevno sunce. Stranica označava razdoblje zaštite — sate u kojima je UV danas 3 ili više."
+        "a": "Od UV 3 (umjeren) naviše WHO savjetuje zaštitu: hlad oko podneva, kremu za sunčanje, šešir i sunčane naočale. Pri 6–7 (visok), a osobito 8+ (od vrlo visokog do ekstremnog) nezaštićena koža može brzo izgorjeti, pa ograničite podnevno sunce. Stranica označava razdoblje zaštite – sate u kojima je UV danas 3 ili više."
       },
       {
         "q": "Zašto je UV indeks visok čak i kad je svježe?",
-        "a": "UV ovisi o kutu sunca i ozonskom sloju, a ne o temperaturi. Svjež, vedar proljetni dan u planinama ili na obali može nositi viši UV indeks od sumaglicom prekrivenog vrućeg poslijepodneva — zato je UV, a ne toplina, pravi vodič za zaštitu od sunca. Snijeg, pijesak i voda također odbijaju UV i povećavaju izloženost."
+        "a": "UV ovisi o kutu sunca i ozonskom sloju, a ne o temperaturi. Svjež, vedar proljetni dan u planinama ili na obali može nositi viši UV indeks od sumaglicom prekrivenog vrućeg poslijepodneva – zato je UV, a ne toplina, pravi vodič za zaštitu od sunca. Snijeg, pijesak i voda također odbijaju UV i povećavaju izloženost."
       },
       {
         "q": "Što je vrijednost UV-a pri vedrom nebu?",
-        "a": "To je UV indeks koji bi nebo dalo posve bez oblaka. Usporedba sa stvarnim UV-om pokazuje koliko ga oblaci trenutačno smanjuju — velika razlika znači da oblaci ublažavaju njegovu jačinu, dok se za vedra dana obje vrijednosti podudaraju i puni UV dopire do tla."
+        "a": "To je UV indeks koji bi nebo dalo posve bez oblaka. Usporedba sa stvarnim UV-om pokazuje koliko ga oblaci trenutačno smanjuju – velika razlika znači da oblaci ublažavaju njegovu jačinu, dok se za vedra dana obje vrijednosti podudaraju i puni UV dopire do tla."
       }
     ]
   },
   "sl": {
     "intro": {
-      "lead": "UV indeks pove, kako močno je ultravijolično sevanje sonca — tisti del, ki ožge kožo in oči — na lestvici, kjer 3+ že zahteva zaščito, 8+ pa je močno. Ta pogled prebere UV indeks zdaj, referenco pri jasnem nebu, današnji vrh in čas, ko nastopi, ure, ko bi morali zaščititi kožo, ter dnevne maksimume za prihodnji teden, vse na barvni lestvici WHO. Vse iz Open-Meteo, po vsem svetu. Tri stvari, ki jih velja preveriti:",
+      "lead": "UV indeks pove, kako močno je ultravijolično sevanje sonca – tisti del, ki ožge kožo in oči – na lestvici, kjer 3+ že zahteva zaščito, 8+ pa je močno. Ta pogled prebere UV indeks zdaj, referenco pri jasnem nebu, današnji vrh in čas, ko nastopi, ure, ko bi morali zaščititi kožo, ter dnevne maksimume za prihodnji teden, vse na barvni lestvici WHO. Vse iz Open-Meteo, po vsem svetu. Tri stvari, ki jih velja preveriti:",
       "groups": [
         {
           "label": "UV zdaj in pas",
@@ -639,7 +639,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
         },
         {
           "label": "Vrh in okno zaščite",
-          "text": "Današnji najvišji UV in lokalni čas, ko je dosežen, ter okno zaščite — razpon ur, ko je UV 3 ali več, ko se splačajo senca, krema za sončenje, klobuk in sončna očala."
+          "text": "Današnji najvišji UV in lokalni čas, ko je dosežen, ter okno zaščite – razpon ur, ko je UV 3 ali več, ko se splačajo senca, krema za sončenje, klobuk in sončna očala."
         },
         {
           "label": "7-dnevna napoved",
@@ -650,21 +650,21 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
     "faq": [
       {
         "q": "Kateri UV indeks pomeni, da potrebujem zaščito pred soncem?",
-        "a": "Od UV 3 (zmeren) navzgor WHO svetuje zaščito: senco okoli poldneva, kremo za sončenje, klobuk in sončna očala. Pri 6–7 (visok) in zlasti 8+ (od zelo visokega do ekstremnega) lahko nezaščitena koža hitro zgori, zato omejite opoldansko sonce. Stran označi okno zaščite — ure, ko je UV danes 3 ali več."
+        "a": "Od UV 3 (zmeren) navzgor WHO svetuje zaščito: senco okoli poldneva, kremo za sončenje, klobuk in sončna očala. Pri 6–7 (visok) in zlasti 8+ (od zelo visokega do ekstremnega) lahko nezaščitena koža hitro zgori, zato omejite opoldansko sonce. Stran označi okno zaščite – ure, ko je UV danes 3 ali več."
       },
       {
         "q": "Zakaj je UV indeks visok, tudi kadar je hladno?",
-        "a": "UV je odvisen od kota sonca in ozonske plasti, ne od temperature. Hladen, jasen pomladni dan v gorah ali na obali lahko nosi višji UV indeks kot soparno vroče popoldne — zato je UV, ne toplota, pravo vodilo za zaščito pred soncem. Sneg, pesek in voda prav tako odbijajo UV in povečujejo izpostavljenost."
+        "a": "UV je odvisen od kota sonca in ozonske plasti, ne od temperature. Hladen, jasen pomladni dan v gorah ali na obali lahko nosi višji UV indeks kot soparno vroče popoldne – zato je UV, ne toplota, pravo vodilo za zaščito pred soncem. Sneg, pesek in voda prav tako odbijajo UV in povečujejo izpostavljenost."
       },
       {
         "q": "Kaj je vrednost UV pri jasnem nebu?",
-        "a": "To je UV indeks, ki bi ga nebo dalo povsem brez oblakov. Primerjava z dejanskim UV pokaže, koliko ga oblaki trenutno znižujejo — velika razlika pomeni, da oblaki blažijo njegovo moč, medtem ko se ob jasnem dnevu obe vrednosti ujemata in poln UV doseže tla."
+        "a": "To je UV indeks, ki bi ga nebo dalo povsem brez oblakov. Primerjava z dejanskim UV pokaže, koliko ga oblaki trenutno znižujejo – velika razlika pomeni, da oblaki blažijo njegovo moč, medtem ko se ob jasnem dnevu obe vrednosti ujemata in poln UV doseže tla."
       }
     ]
   },
   "lt": {
     "intro": {
-      "lead": "UV indeksas nurodo, kokia stipri saulės ultravioletinė spinduliuotė — ta dalis, kuri degina odą ir akis — skalėje, kurioje jau 3+ verčia saugotis, o 8+ yra intensyvu. Šis rodinys pateikia UV indeksą dabar, giedro dangaus atskaitą, šiandienos piką ir jo laiką, valandas, kada reikia saugoti odą, bei ateinančios savaitės paros maksimumus — viską PSO spalvų skalėje. Visi duomenys iš Open-Meteo, visame pasaulyje. Trys dalykai, kuriuos verta pasitikrinti:",
+      "lead": "UV indeksas nurodo, kokia stipri saulės ultravioletinė spinduliuotė – ta dalis, kuri degina odą ir akis – skalėje, kurioje jau 3+ verčia saugotis, o 8+ yra intensyvu. Šis rodinys pateikia UV indeksą dabar, giedro dangaus atskaitą, šiandienos piką ir jo laiką, valandas, kada reikia saugoti odą, bei ateinančios savaitės paros maksimumus – viską PSO spalvų skalėje. Visi duomenys iš Open-Meteo, visame pasaulyje. Trys dalykai, kuriuos verta pasitikrinti:",
       "groups": [
         {
           "label": "UV dabar ir juosta",
@@ -672,7 +672,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
         },
         {
           "label": "Pikas ir apsaugos langas",
-          "text": "Šiandienos aukščiausias UV ir vietinis laikas, kada jis pasiekiamas, bei apsaugos langas — valandų tarpsnis, kai UV yra 3 arba daugiau ir verta ieškoti pavėsio, teptis kremu nuo saulės, dėvėti skrybėlę ir akinius nuo saulės."
+          "text": "Šiandienos aukščiausias UV ir vietinis laikas, kada jis pasiekiamas, bei apsaugos langas – valandų tarpsnis, kai UV yra 3 arba daugiau ir verta ieškoti pavėsio, teptis kremu nuo saulės, dėvėti skrybėlę ir akinius nuo saulės."
         },
         {
           "label": "7 dienų apžvalga",
@@ -683,21 +683,21 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
     "faq": [
       {
         "q": "Koks UV indeksas reiškia, kad reikia apsaugos nuo saulės?",
-        "a": "Nuo UV 3 (vidutinis) ir aukščiau PSO pataria saugotis: pavėsis apie vidurdienį, kremas nuo saulės, skrybėlė ir akiniai nuo saulės. Esant 6–7 (aukštas) ir ypač 8+ (labai aukštas iki ekstremalaus) neapsaugota oda gali greitai nudegti, todėl venkite vidurdienio saulės. Puslapyje pažymėtas apsaugos langas — valandos, kai UV šiandien yra 3 arba daugiau."
+        "a": "Nuo UV 3 (vidutinis) ir aukščiau PSO pataria saugotis: pavėsis apie vidurdienį, kremas nuo saulės, skrybėlė ir akiniai nuo saulės. Esant 6–7 (aukštas) ir ypač 8+ (labai aukštas iki ekstremalaus) neapsaugota oda gali greitai nudegti, todėl venkite vidurdienio saulės. Puslapyje pažymėtas apsaugos langas – valandos, kai UV šiandien yra 3 arba daugiau."
       },
       {
         "q": "Kodėl UV indeksas aukštas net kai vėsu?",
-        "a": "UV priklauso nuo saulės kampo ir ozono sluoksnio, o ne nuo temperatūros. Vėsi giedra pavasario diena kalnuose ar pajūryje gali turėti aukštesnį UV indeksą nei drėgna karšta popietė — todėl apsaugą nuo saulės teisingiau lemia UV, o ne šiluma. Sniegas, smėlis ir vanduo taip pat atspindi UV ir didina apšvitą."
+        "a": "UV priklauso nuo saulės kampo ir ozono sluoksnio, o ne nuo temperatūros. Vėsi giedra pavasario diena kalnuose ar pajūryje gali turėti aukštesnį UV indeksą nei drėgna karšta popietė – todėl apsaugą nuo saulės teisingiau lemia UV, o ne šiluma. Sniegas, smėlis ir vanduo taip pat atspindi UV ir didina apšvitą."
       },
       {
         "q": "Kas yra giedro dangaus UV reikšmė?",
-        "a": "Tai UV indeksas, kurį dangus duotų visiškai be debesų. Palyginus jį su tikruoju UV, matyti, kiek debesys šiuo metu jį mažina — didelis skirtumas reiškia, kad debesys slopina saulę, o giedrą dieną abi reikšmės sutampa ir visas UV pasiekia žemę."
+        "a": "Tai UV indeksas, kurį dangus duotų visiškai be debesų. Palyginus jį su tikruoju UV, matyti, kiek debesys šiuo metu jį mažina – didelis skirtumas reiškia, kad debesys slopina saulę, o giedrą dieną abi reikšmės sutampa ir visas UV pasiekia žemę."
       }
     ]
   },
   "lv": {
     "intro": {
-      "lead": "UV indekss norāda, cik spēcīgs ir saules ultravioletais starojums — tā daļa, kas apdedzina ādu un acis — skalā, kur 3+ jau prasa aizsardzību, bet 8+ ir intensīvs. Šis skats nolasa UV indeksu tagad, skaidru debesu atsauces vērtību, šodienas maksimumu un kad tas iestājas, stundas, kad jāaizsargā āda, un nākamās nedēļas dienas maksimumus, visu WHO krāsu skalā. Viss no Open-Meteo, visā pasaulē. Trīs lietas, ko pārbaudīt:",
+      "lead": "UV indekss norāda, cik spēcīgs ir saules ultravioletais starojums – tā daļa, kas apdedzina ādu un acis – skalā, kur 3+ jau prasa aizsardzību, bet 8+ ir intensīvs. Šis skats nolasa UV indeksu tagad, skaidru debesu atsauces vērtību, šodienas maksimumu un kad tas iestājas, stundas, kad jāaizsargā āda, un nākamās nedēļas dienas maksimumus, visu WHO krāsu skalā. Viss no Open-Meteo, visā pasaulē. Trīs lietas, ko pārbaudīt:",
       "groups": [
         {
           "label": "UV tagad un josla",
@@ -705,7 +705,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
         },
         {
           "label": "Maksimums un aizsardzības logs",
-          "text": "Šodienas augstākais UV un vietējais laiks, kad tas tiek sasniegts, kā arī aizsardzības logs — tās stundas, kad UV ir 3 vai augstāks un kad ēna, pretiedeguma krēms, cepure un saulesbrilles ir tā vērtas."
+          "text": "Šodienas augstākais UV un vietējais laiks, kad tas tiek sasniegts, kā arī aizsardzības logs – tās stundas, kad UV ir 3 vai augstāks un kad ēna, pretiedeguma krēms, cepure un saulesbrilles ir tā vērtas."
         },
         {
           "label": "7 dienu pārskats",
@@ -716,21 +716,21 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
     "faq": [
       {
         "q": "Kāds UV indekss nozīmē, ka man nepieciešama aizsardzība pret sauli?",
-        "a": "No UV 3 (mērens) un augstāk WHO iesaka aizsardzību: ēnu ap pusdienlaiku, pretiedeguma krēmu, cepuri un saulesbrilles. Pie 6–7 (augsts) un īpaši 8+ (ļoti augsts līdz ekstremāls) neaizsargāta āda var ātri apdegt, tāpēc ierobežojiet pusdienlaika sauli. Lapa atzīmē aizsardzības logu — stundas, kad UV šodien ir 3 vai augstāks."
+        "a": "No UV 3 (mērens) un augstāk WHO iesaka aizsardzību: ēnu ap pusdienlaiku, pretiedeguma krēmu, cepuri un saulesbrilles. Pie 6–7 (augsts) un īpaši 8+ (ļoti augsts līdz ekstremāls) neaizsargāta āda var ātri apdegt, tāpēc ierobežojiet pusdienlaika sauli. Lapa atzīmē aizsardzības logu – stundas, kad UV šodien ir 3 vai augstāks."
       },
       {
         "q": "Kāpēc UV indekss ir augsts pat tad, kad ir vēss?",
-        "a": "UV ir atkarīgs no saules augstuma un ozona slāņa, nevis no temperatūras. Vēsa, skaidra pavasara diena kalnos vai piekrastē var nest augstāku UV indeksu nekā dūmakaina, karsta pēcpusdiena — tāpēc tieši UV, nevis siltums ir pareizais orientieris aizsardzībai pret sauli. Arī sniegs, smiltis un ūdens atstaro UV un palielina starojuma devu."
+        "a": "UV ir atkarīgs no saules augstuma un ozona slāņa, nevis no temperatūras. Vēsa, skaidra pavasara diena kalnos vai piekrastē var nest augstāku UV indeksu nekā dūmakaina, karsta pēcpusdiena – tāpēc tieši UV, nevis siltums ir pareizais orientieris aizsardzībai pret sauli. Arī sniegs, smiltis un ūdens atstaro UV un palielina starojuma devu."
       },
       {
         "q": "Kas ir UV vērtība skaidrās debesīs?",
-        "a": "Tas ir UV indekss, ko debesis dotu pilnīgi bez mākoņiem. Salīdzinot to ar faktisko UV, redzams, cik daudz mākoņi to pašlaik samazina — liela starpība nozīmē, ka mākoņi noņem asumu, savukārt skaidrā dienā abas vērtības sakrīt un viss UV starojums sasniedz zemi."
+        "a": "Tas ir UV indekss, ko debesis dotu pilnīgi bez mākoņiem. Salīdzinot to ar faktisko UV, redzams, cik daudz mākoņi to pašlaik samazina – liela starpība nozīmē, ka mākoņi noņem asumu, savukārt skaidrā dienā abas vērtības sakrīt un viss UV starojums sasniedz zemi."
       }
     ]
   },
   "et": {
     "intro": {
-      "lead": "UV-indeks näitab, kui tugev on päikese ultraviolettkiirgus — see osa, mis põletab nahka ja silmi — skaalal, kus 3+ nõuab juba kaitset ja 8+ on tugev. See vaade loeb UV-indeksi praegu, selge taeva võrdlusväärtuse, tänase tipu ja selle kellaaja, tunnid, mil peaksid nahka kaitsma, ning eelseisva nädala päevased maksimumid, kõik WHO värviskaalal. Kõik Open-Meteost, üle kogu maailma. Kolm asja, mida vaadata:",
+      "lead": "UV-indeks näitab, kui tugev on päikese ultraviolettkiirgus – see osa, mis põletab nahka ja silmi – skaalal, kus 3+ nõuab juba kaitset ja 8+ on tugev. See vaade loeb UV-indeksi praegu, selge taeva võrdlusväärtuse, tänase tipu ja selle kellaaja, tunnid, mil peaksid nahka kaitsma, ning eelseisva nädala päevased maksimumid, kõik WHO värviskaalal. Kõik Open-Meteost, üle kogu maailma. Kolm asja, mida vaadata:",
       "groups": [
         {
           "label": "UV praegu ja vahemik",
@@ -738,7 +738,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
         },
         {
           "label": "Tipp ja kaitseaken",
-          "text": "Tänane kõrgeim UV ja kohalik kellaaeg, mil see saavutatakse, ning kaitseaken — need tunnid, mil UV on 3 või kõrgem ja mil vari, päikesekaitsekreem, müts ja päikeseprillid on end õigustavad."
+          "text": "Tänane kõrgeim UV ja kohalik kellaaeg, mil see saavutatakse, ning kaitseaken – need tunnid, mil UV on 3 või kõrgem ja mil vari, päikesekaitsekreem, müts ja päikeseprillid on end õigustavad."
         },
         {
           "label": "7 päeva ülevaade",
@@ -749,15 +749,15 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
     "faq": [
       {
         "q": "Milline UV-indeks tähendab, et vajan päikesekaitset?",
-        "a": "Alates UV 3-st (mõõdukas) soovitab WHO kaitset: varju keskpäeval, päikesekaitsekreemi, mütsi ja päikeseprille. 6–7 (kõrge) ja eriti 8+ (väga kõrge kuni ekstreemne) korral võib kaitsmata nahk kiiresti põleda, seega piira keskpäevast päikest. Leht märgib kaitseakna — tunnid, mil UV on täna 3 või kõrgem."
+        "a": "Alates UV 3-st (mõõdukas) soovitab WHO kaitset: varju keskpäeval, päikesekaitsekreemi, mütsi ja päikeseprille. 6–7 (kõrge) ja eriti 8+ (väga kõrge kuni ekstreemne) korral võib kaitsmata nahk kiiresti põleda, seega piira keskpäevast päikest. Leht märgib kaitseakna – tunnid, mil UV on täna 3 või kõrgem."
       },
       {
         "q": "Miks on UV-indeks kõrge isegi siis, kui tundub jahe?",
-        "a": "UV sõltub päikese kõrgusest ja osoonikihist, mitte temperatuurist. Jahe ja selge kevadpäev mägedes või rannikul võib kanda kõrgemat UV-indeksit kui udune ja kuum pärastlõuna — seepärast on õige juhis päikesekaitseks UV, mitte soojus. Ka lumi, liiv ja vesi peegeldavad UV-kiirgust ja suurendavad kiirgusdoosi."
+        "a": "UV sõltub päikese kõrgusest ja osoonikihist, mitte temperatuurist. Jahe ja selge kevadpäev mägedes või rannikul võib kanda kõrgemat UV-indeksit kui udune ja kuum pärastlõuna – seepärast on õige juhis päikesekaitseks UV, mitte soojus. Ka lumi, liiv ja vesi peegeldavad UV-kiirgust ja suurendavad kiirgusdoosi."
       },
       {
         "q": "Mis on selge taeva UV-väärtus?",
-        "a": "See on UV-indeks, mille taevas annaks täiesti pilvedeta. Selle võrdlemine tegeliku UV-ga näitab, kui palju pilved seda praegu vähendavad — suur vahe tähendab, et pilved võtavad teravuse maha, samas kui selgel päeval need kaks langevad kokku ja kogu UV-kiirgus jõuab maapinnale."
+        "a": "See on UV-indeks, mille taevas annaks täiesti pilvedeta. Selle võrdlemine tegeliku UV-ga näitab, kui palju pilved seda praegu vähendavad – suur vahe tähendab, et pilved võtavad teravuse maha, samas kui selgel päeval need kaks langevad kokku ja kogu UV-kiirgus jõuab maapinnale."
       }
     ]
   },
@@ -796,7 +796,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
   },
   "is": {
     "intro": {
-      "lead": "UV-vísitalan segir til um hversu sterk útfjólublá geislun sólar er — sá hluti sem brennir húð og augu — á kvarða þar sem 3+ kallar þegar á vörn og 8+ er sterk. Þessi sýn les UV-vísitöluna núna, viðmiðið við heiðskíran himin, hámark dagsins og hvenær það verður, klukkustundirnar sem þú ættir að verja húðina, og daglegt hámark komandi viku, allt á WHO-litakvarðanum. Allt frá Open-Meteo, um allan heim. Þrennt til að athuga:",
+      "lead": "UV-vísitalan segir til um hversu sterk útfjólublá geislun sólar er – sá hluti sem brennir húð og augu – á kvarða þar sem 3+ kallar þegar á vörn og 8+ er sterk. Þessi sýn les UV-vísitöluna núna, viðmiðið við heiðskíran himin, hámark dagsins og hvenær það verður, klukkustundirnar sem þú ættir að verja húðina, og daglegt hámark komandi viku, allt á WHO-litakvarðanum. Allt frá Open-Meteo, um allan heim. Þrennt til að athuga:",
       "groups": [
         {
           "label": "UV núna og flokkur",
@@ -804,7 +804,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
         },
         {
           "label": "Hámark og varnargluggi",
-          "text": "Hæsta UV dagsins og staðartíminn þegar því er náð, ásamt varnarglugganum — þeim klukkustundum þegar UV er 3 eða hærra, þegar skuggi, sólarvörn, hattur og sólgleraugu borga sig."
+          "text": "Hæsta UV dagsins og staðartíminn þegar því er náð, ásamt varnarglugganum – þeim klukkustundum þegar UV er 3 eða hærra, þegar skuggi, sólarvörn, hattur og sólgleraugu borga sig."
         },
         {
           "label": "7 daga spá",
@@ -815,21 +815,21 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
     "faq": [
       {
         "q": "Hvaða UV-vísitala þýðir að ég þurfi sólarvörn?",
-        "a": "Frá UV 3 (miðlungs) og upp úr mælir WHO með vörn: skugga um miðjan dag, sólarvörn, hatt og sólgleraugu. Við 6–7 (há) og einkum 8+ (mjög há til öfgahá) getur óvarin húð brunnið fljótt, svo takmarkaðu sól um miðjan dag. Síðan merkir varnargluggann — þær klukkustundir þegar UV er 3 eða hærra í dag."
+        "a": "Frá UV 3 (miðlungs) og upp úr mælir WHO með vörn: skugga um miðjan dag, sólarvörn, hatt og sólgleraugu. Við 6–7 (há) og einkum 8+ (mjög há til öfgahá) getur óvarin húð brunnið fljótt, svo takmarkaðu sól um miðjan dag. Síðan merkir varnargluggann – þær klukkustundir þegar UV er 3 eða hærra í dag."
       },
       {
         "q": "Af hverju er UV-vísitalan há jafnvel þegar það er svalt?",
-        "a": "UV veltur á hæð sólar og ósonlaginu, ekki hitastigi. Svalur, heiðskír vordagur í hæð eða við ströndina getur borið hærri UV-vísitölu en móðukennt, heitt síðdegi — þess vegna er UV, ekki hlýindin, rétta viðmiðið fyrir sólarvörn. Snjór, sandur og vatn endurkasta einnig UV og auka geislun."
+        "a": "UV veltur á hæð sólar og ósonlaginu, ekki hitastigi. Svalur, heiðskír vordagur í hæð eða við ströndina getur borið hærri UV-vísitölu en móðukennt, heitt síðdegi – þess vegna er UV, ekki hlýindin, rétta viðmiðið fyrir sólarvörn. Snjór, sandur og vatn endurkasta einnig UV og auka geislun."
       },
       {
         "q": "Hvað er UV-gildið við heiðskíran himin?",
-        "a": "Það er UV-vísitalan sem himinninn myndi gefa alveg án skýja. Með því að bera það saman við raunverulegt UV sést hversu mikið skýin draga úr því núna — mikill munur þýðir að skýin taka mesta broddinn af, en á heiðskírum degi falla gildin tvö saman og öll UV-geislunin nær til jarðar."
+        "a": "Það er UV-vísitalan sem himinninn myndi gefa alveg án skýja. Með því að bera það saman við raunverulegt UV sést hversu mikið skýin draga úr því núna – mikill munur þýðir að skýin taka mesta broddinn af, en á heiðskírum degi falla gildin tvö saman og öll UV-geislunin nær til jarðar."
       }
     ]
   },
   "tr": {
     "intro": {
-      "lead": "UV indeksi, güneşin ultraviyole ışınımının — cildi ve gözleri yakan kısmının — ne kadar güçlü olduğunu, 3+ değerin bile korunmayı gerektirdiği ve 8+ değerin şiddetli olduğu bir ölçekte gösterir. Bu görünüm şu anki UV indeksini, açık gökyüzü referansını, bugünün zirvesini ve saatini, cildinizi korumanız gereken saatleri ve önümüzdeki haftanın günlük en yüksek değerlerini DSÖ renk ölçeğinde okur. Tümü Open-Meteo'dan, dünya genelinde. Bakılacak üç şey:",
+      "lead": "UV indeksi, güneşin ultraviyole ışınımının – cildi ve gözleri yakan kısmının – ne kadar güçlü olduğunu, 3+ değerin bile korunmayı gerektirdiği ve 8+ değerin şiddetli olduğu bir ölçekte gösterir. Bu görünüm şu anki UV indeksini, açık gökyüzü referansını, bugünün zirvesini ve saatini, cildinizi korumanız gereken saatleri ve önümüzdeki haftanın günlük en yüksek değerlerini DSÖ renk ölçeğinde okur. Tümü Open-Meteo'dan, dünya genelinde. Bakılacak üç şey:",
       "groups": [
         {
           "label": "Şu anki UV ve bant",
@@ -837,7 +837,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
         },
         {
           "label": "Zirve ve korunma penceresi",
-          "text": "Bugünün en yüksek UV'si ve ulaşıldığı yerel saat ile korunma penceresi — UV'nin 3 ve üzerinde olduğu, gölge, güneş kremi, şapka ve güneş gözlüğünün gerekli olduğu saat aralığı."
+          "text": "Bugünün en yüksek UV'si ve ulaşıldığı yerel saat ile korunma penceresi – UV'nin 3 ve üzerinde olduğu, gölge, güneş kremi, şapka ve güneş gözlüğünün gerekli olduğu saat aralığı."
         },
         {
           "label": "7 günlük görünüm",
@@ -848,15 +848,15 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
     "faq": [
       {
         "q": "Hangi UV indeksi güneşten korunmam gerektiği anlamına gelir?",
-        "a": "UV 3 (orta) ve üzerinden itibaren DSÖ korunmayı önerir: öğle saatlerinde gölge, güneş kremi, şapka ve güneş gözlüğü. 6–7 (yüksek) ve özellikle 8+ (çok yüksekten aşırıya) değerlerde korunmasız cilt çabucak yanabilir, bu yüzden öğle güneşini sınırlayın. Sayfa korunma penceresini işaretler — bugün UV'nin 3 ve üzerinde olduğu saatler."
+        "a": "UV 3 (orta) ve üzerinden itibaren DSÖ korunmayı önerir: öğle saatlerinde gölge, güneş kremi, şapka ve güneş gözlüğü. 6–7 (yüksek) ve özellikle 8+ (çok yüksekten aşırıya) değerlerde korunmasız cilt çabucak yanabilir, bu yüzden öğle güneşini sınırlayın. Sayfa korunma penceresini işaretler – bugün UV'nin 3 ve üzerinde olduğu saatler."
       },
       {
         "q": "Hava serin hissettirse bile UV indeksi neden yüksek?",
-        "a": "UV, sıcaklığa değil güneşin açısına ve ozon tabakasına bağlıdır. Yüksek rakımda ya da kıyıda serin, açık bir bahar günü, puslu sıcak bir öğleden sonradan daha yüksek bir UV indeksi taşıyabilir — işte bu yüzden güneşten korunma için doğru rehber sıcaklık değil UV'dir. Kar, kum ve su da UV'yi yansıtarak maruziyeti artırır."
+        "a": "UV, sıcaklığa değil güneşin açısına ve ozon tabakasına bağlıdır. Yüksek rakımda ya da kıyıda serin, açık bir bahar günü, puslu sıcak bir öğleden sonradan daha yüksek bir UV indeksi taşıyabilir – işte bu yüzden güneşten korunma için doğru rehber sıcaklık değil UV'dir. Kar, kum ve su da UV'yi yansıtarak maruziyeti artırır."
       },
       {
         "q": "Açık gökyüzü UV değeri nedir?",
-        "a": "Gökyüzünün hiç bulut olmadan vereceği UV indeksidir. Gerçek UV ile karşılaştırıldığında, bulutların şu anda onu ne kadar azalttığını gösterir — büyük bir fark bulutların güneşin şiddetini kırdığı, açık bir günde ise ikisinin eşleştiği ve UV'nin tamamının yere ulaştığı anlamına gelir."
+        "a": "Gökyüzünün hiç bulut olmadan vereceği UV indeksidir. Gerçek UV ile karşılaştırıldığında, bulutların şu anda onu ne kadar azalttığını gösterir – büyük bir fark bulutların güneşin şiddetini kırdığı, açık bir günde ise ikisinin eşleştiği ve UV'nin tamamının yere ulaştığı anlamına gelir."
       }
     ]
   },

@@ -65,7 +65,7 @@ const EN: EventHubStrings = {
 
 const L10N: Record<string, EventHubStrings> = {
   de: {
-    metaTitle: "Event-Wetter — von Oktoberfest bis Wimbledon",
+    metaTitle: "Event-Wetter – von Oktoberfest bis Wimbledon",
     metaDesc: "Wetter für die größten wiederkehrenden Veranstaltungen der Welt: genaue Termine, das zu erwartende Klima und eine Live-Prognose, sobald der Termin näher rückt.",
     heading: "Event-Wetter",
   },
@@ -90,32 +90,32 @@ const L10N: Record<string, EventHubStrings> = {
     heading: "Tempo em eventos",
   },
   nl: {
-    metaTitle: "Evenementenweer — Oktoberfest, Wimbledon…",
+    metaTitle: "Evenementenweer – Oktoberfest, Wimbledon…",
     metaDesc: "Het weer bij de grootste terugkerende evenementen ter wereld: exacte data, het te verwachten klimaat en een live verwachting zodra de editie nadert.",
     heading: "Evenementenweer",
   },
   pl: {
-    metaTitle: "Pogoda na wydarzeniach — Oktoberfest, Wimbledon",
+    metaTitle: "Pogoda na wydarzeniach – Oktoberfest, Wimbledon",
     metaDesc: "Pogoda na największych cyklicznych wydarzeniach świata: dokładne terminy, spodziewany klimat i prognoza na żywo, gdy zbliża się dana edycja.",
     heading: "Pogoda na wydarzeniach",
   },
   cs: {
-    metaTitle: "Počasí na akcích — Oktoberfest, Wimbledon",
+    metaTitle: "Počasí na akcích – Oktoberfest, Wimbledon",
     metaDesc: "Počasí na největších pravidelných akcích světa: přesné termíny, očekávané klima a živá předpověď, jakmile se termín blíží.",
     heading: "Počasí na akcích",
   },
   sk: {
-    metaTitle: "Počasie na podujatiach — Oktoberfest, Wimbledon",
+    metaTitle: "Počasie na podujatiach – Oktoberfest, Wimbledon",
     metaDesc: "Počasie na najväčších pravidelných podujatiach sveta: presné termíny, očakávané podnebie a živá predpoveď, len čo sa termín priblíži.",
     heading: "Počasie na podujatiach",
   },
   sl: {
-    metaTitle: "Vreme na dogodkih — Oktoberfest, Wimbledon…",
+    metaTitle: "Vreme na dogodkih – Oktoberfest, Wimbledon…",
     metaDesc: "Vreme na največjih ponavljajočih se dogodkih na svetu: točni datumi, pričakovano podnebje in napoved v živo, ko se termin približa.",
     heading: "Vreme na dogodkih",
   },
   hr: {
-    metaTitle: "Vrijeme na događajima — Oktoberfest, Wimbledon",
+    metaTitle: "Vrijeme na događajima – Oktoberfest, Wimbledon",
     metaDesc: "Vrijeme na najvećim ponavljajućim događajima svijeta: točni datumi, klima koju treba očekivati i prognoza uživo kako se termin bliži.",
     heading: "Vrijeme na događajima",
   },
@@ -130,7 +130,7 @@ const L10N: Record<string, EventHubStrings> = {
     heading: "Погода на подіях",
   },
   bg: {
-    metaTitle: "Времето на събития — Октоберфест, Уимбълдън",
+    metaTitle: "Времето на събития – Октоберфест, Уимбълдън",
     metaDesc: "Времето на най-големите повтарящи се събития в света: точни дати, очакван климат и прогноза на живо, щом датата наближи.",
     heading: "Времето на събития",
   },
@@ -145,42 +145,42 @@ const L10N: Record<string, EventHubStrings> = {
     heading: "Καιρός εκδηλώσεων",
   },
   hu: {
-    metaTitle: "Rendezvényidőjárás — Oktoberfest, Wimbledon",
+    metaTitle: "Rendezvényidőjárás – Oktoberfest, Wimbledon",
     metaDesc: "A világ legnagyobb visszatérő rendezvényeinek időjárása: pontos időpontok, a várható éghajlat és élő előrejelzés, ahogy közeledik az esemény.",
     heading: "Rendezvényidőjárás",
   },
   sv: {
-    metaTitle: "Evenemangsväder — Oktoberfest, Wimbledon m.fl.",
+    metaTitle: "Evenemangsväder – Oktoberfest, Wimbledon m.fl.",
     metaDesc: "Vädret vid världens största återkommande evenemang: exakta datum, klimatet att vänta sig och en live-prognos när tillfället närmar sig.",
     heading: "Evenemangsväder",
   },
   da: {
-    metaTitle: "Begivenhedsvejr — Oktoberfest, Wimbledon m.fl.",
+    metaTitle: "Begivenhedsvejr – Oktoberfest, Wimbledon m.fl.",
     metaDesc: "Vejret ved verdens største tilbagevendende begivenheder: præcise datoer, det klima man kan forvente, og en live-prognose når datoen nærmer sig.",
     heading: "Begivenhedsvejr",
   },
   nb: {
-    metaTitle: "Arrangementsvær — Oktoberfest, Wimbledon m.fl.",
+    metaTitle: "Arrangementsvær – Oktoberfest, Wimbledon m.fl.",
     metaDesc: "Været ved verdens største tilbakevendende arrangementer: nøyaktige datoer, klimaet du kan vente deg, og et live varsel når datoen nærmer seg.",
     heading: "Arrangementsvær",
   },
   fi: {
-    metaTitle: "Tapahtumasää — Oktoberfest, Wimbledon ja muut",
+    metaTitle: "Tapahtumasää – Oktoberfest, Wimbledon ja muut",
     metaDesc: "Sää maailman suurimmissa toistuvissa tapahtumissa: tarkat päivämäärät, odotettavissa oleva ilmasto ja reaaliaikainen ennuste ajankohdan lähestyessä.",
     heading: "Tapahtumasää",
   },
   et: {
-    metaTitle: "Ürituste ilm — Oktoberfest, Wimbledon ja teised",
+    metaTitle: "Ürituste ilm – Oktoberfest, Wimbledon ja teised",
     metaDesc: "Ilm maailma suurimatel korduvatel üritustel: täpsed kuupäevad, oodatav kliima ja reaalajas prognoos, kui kuupäev läheneb.",
     heading: "Ürituste ilm",
   },
   lv: {
-    metaTitle: "Pasākumu laikapstākļi — Oktoberfest, Vimbldona",
+    metaTitle: "Pasākumu laikapstākļi – Oktoberfest, Vimbldona",
     metaDesc: "Laikapstākļi pasaules lielākajos regulārajos pasākumos: precīzi datumi, sagaidāmais klimats un tiešraides prognoze, tuvojoties norisei.",
     heading: "Pasākumu laikapstākļi",
   },
   lt: {
-    metaTitle: "Renginių orai — Oktoberfest, Vimbldonas ir kt.",
+    metaTitle: "Renginių orai – Oktoberfest, Vimbldonas ir kt.",
     metaDesc: "Orai didžiausiuose pasaulio pasikartojančiuose renginiuose: tikslios datos, laukiamas klimatas ir tiesioginė prognozė artėjant datai.",
     heading: "Renginių orai",
   },
@@ -190,13 +190,13 @@ const L10N: Record<string, EventHubStrings> = {
     heading: "El temps als esdeveniments",
   },
   is: {
-    metaTitle: "Viðburðaveður — Oktoberfest, Wimbledon o.fl.",
+    metaTitle: "Viðburðaveður – Oktoberfest, Wimbledon o.fl.",
     metaDesc: "Veðrið á stærstu endurteknu viðburðum heims: nákvæmar dagsetningar, væntanlegt veðurfar og bein spá þegar nær dregur.",
     heading: "Viðburðaveður",
   },
   tr: {
-    // "Etkinlik havası" would read as the mood of the event, not its weather — "hava durumu".
-    metaTitle: "Etkinlik hava durumu — Oktoberfest, Wimbledon",
+    // "Etkinlik havası" would read as the mood of the event, not its weather – "hava durumu".
+    metaTitle: "Etkinlik hava durumu – Oktoberfest, Wimbledon",
     metaDesc: "Dünyanın en büyük düzenli etkinliklerinde hava durumu: kesin tarihler, beklenen iklim ve tarih yaklaştıkça canlı tahmin.",
     heading: "Etkinlik hava durumu",
   },

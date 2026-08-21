@@ -62,9 +62,9 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         ],
       },
       de: {
-        lead: "Die Solar-Prognose übersetzt die neuesten Einstrahlungsmodelle in das, was PV-Betreiber wirklich zum Planen brauchen: wie viel eine Dachanlage heute erzeugt, wie viel die Wolken gegenüber einem klaren Himmel kosten und in welchen Stunden sich der Eigenverbrauch großer Lasten lohnt. Jede Kennzahl ist pro kWp normiert und skaliert damit auf jede Anlagengröße; alle Werte kommen live von Open-Meteo — weltweit aus Vorhersagemodellen, ergänzt um EUMETSAT/JMA-Satelliteneinstrahlung, wo verfügbar. Drei Themen:",
+        lead: "Die Solar-Prognose übersetzt die neuesten Einstrahlungsmodelle in das, was PV-Betreiber wirklich zum Planen brauchen: wie viel eine Dachanlage heute erzeugt, wie viel die Wolken gegenüber einem klaren Himmel kosten und in welchen Stunden sich der Eigenverbrauch großer Lasten lohnt. Jede Kennzahl ist pro kWp normiert und skaliert damit auf jede Anlagengröße; alle Werte kommen live von Open-Meteo – weltweit aus Vorhersagemodellen, ergänzt um EUMETSAT/JMA-Satelliteneinstrahlung, wo verfügbar. Drei Themen:",
         groups: [
-          { label: "Ertrag & Verluste", text: "Heute erwartete Produktion pro kWp, das dahinterliegende Klarhimmel-Potenzial und der Prozentsatz, den die Wolken abziehen — die eine Zahl, die verrät, ob heute ein guter Solartag ist." },
+          { label: "Ertrag & Verluste", text: "Heute erwartete Produktion pro kWp, das dahinterliegende Klarhimmel-Potenzial und der Prozentsatz, den die Wolken abziehen – die eine Zahl, die verrät, ob heute ein guter Solartag ist." },
           { label: "Eigenverbrauch", text: "Die Stunde mit der Spitzenleistung und das beste zusammenhängende Zeitfenster, um E-Auto, Waschmaschine oder Warmwasser direkt aus der Sonne statt aus dem Netz zu betreiben." },
           { label: "Nowcast & Ausblick", text: "Ein satellitengestützter Beobachtet-vs-Prognose-Wert, wo abgedeckt, plus ein 7-Tage-Produktionsausblick, damit sonnige und trübe Tage auf einen Blick sichtbar sind." },
         ],
@@ -109,10 +109,10 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         ],
       },
       de: {
-        lead: "Bergwetter dreht sich vor allem um die Höhe: Im Tal kann es mild sein, während am Gipfel ein Schneesturm tobt. Diese Ansicht liest die Nullgradgrenze (0-°C-Isotherme), eine modellierte Schneefallgrenze sowie Temperatur und Wind je Höhenband über dem Ort — jede Höhe stammt aus der geopotentiellen Höhe des Modells, ist also das reale Niveau statt einer festen Annahme. Alles von Open-Meteo, weltweit. Drei Dinge zum Prüfen:",
+        lead: "Bergwetter dreht sich vor allem um die Höhe: Im Tal kann es mild sein, während am Gipfel ein Schneesturm tobt. Diese Ansicht liest die Nullgradgrenze (0-°C-Isotherme), eine modellierte Schneefallgrenze sowie Temperatur und Wind je Höhenband über dem Ort – jede Höhe stammt aus der geopotentiellen Höhe des Modells, ist also das reale Niveau statt einer festen Annahme. Alles von Open-Meteo, weltweit. Drei Dinge zum Prüfen:",
         groups: [
-          { label: "Null- & Schneefallgrenze", text: "Die Höhe der 0-°C-Grenze und die Höhe, in der Niederschlag in Schnee übergeht — die zwei Zahlen, die entscheiden, ob es oben regnet oder schneit, und wo die Schneegrenze heute liegt." },
-          { label: "Bedingungen nach Höhe", text: "Temperatur und Wind je Band von der Ortshöhe bis in hochalpine Lagen — so liest du die Bedingungen genau in der Höhe, in die du willst." },
+          { label: "Null- & Schneefallgrenze", text: "Die Höhe der 0-°C-Grenze und die Höhe, in der Niederschlag in Schnee übergeht – die zwei Zahlen, die entscheiden, ob es oben regnet oder schneit, und wo die Schneegrenze heute liegt." },
+          { label: "Bedingungen nach Höhe", text: "Temperatur und Wind je Band von der Ortshöhe bis in hochalpine Lagen – so liest du die Bedingungen genau in der Höhe, in die du willst." },
           { label: "Schneefall-Ausblick", text: "Ein 7-Tage-Schneefall- und Temperatur-Ausblick, damit anrückender Schnee und Kälteeinbrüche auf einen Blick sichtbar sind." },
         ],
       },
@@ -154,10 +154,10 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         ],
       },
       de: {
-        lead: "Ein Regen-Nowcast beantwortet eine sehr praktische Frage: Brauche ich in der nächsten Stunde oder zwei einen Regenschirm? Diese Ansicht liest die 15-Minuten-Niederschlagsreihe von Open-Meteo und zeigt, ob es gerade regnet, wann Regen etwa beginnt oder aufhört, wie stark er wird und die stündliche Regenwahrscheinlichkeit danach. Weltweit — und wo die feinen Daten fehlen, greift die Stundenprognose. Drei Dinge zum Prüfen:",
+        lead: "Ein Regen-Nowcast beantwortet eine sehr praktische Frage: Brauche ich in der nächsten Stunde oder zwei einen Regenschirm? Diese Ansicht liest die 15-Minuten-Niederschlagsreihe von Open-Meteo und zeigt, ob es gerade regnet, wann Regen etwa beginnt oder aufhört, wie stark er wird und die stündliche Regenwahrscheinlichkeit danach. Weltweit – und wo die feinen Daten fehlen, greift die Stundenprognose. Drei Dinge zum Prüfen:",
         groups: [
-          { label: "Regnet es jetzt?", text: "Ein klarer Status für diesen Moment, mit der aktuellen Intensität — leicht, mäßig oder stark — und der Niederschlagsrate in mm/h." },
-          { label: "Beginn & Ende", text: "Die 15-Minuten-Zeitleiste zeigt, wann der nächste Regen einsetzen und wann er nachlassen soll — mit Markern an den Balken, damit die Zeit auf einen Blick sichtbar ist." },
+          { label: "Regnet es jetzt?", text: "Ein klarer Status für diesen Moment, mit der aktuellen Intensität – leicht, mäßig oder stark – und der Niederschlagsrate in mm/h." },
+          { label: "Beginn & Ende", text: "Die 15-Minuten-Zeitleiste zeigt, wann der nächste Regen einsetzen und wann er nachlassen soll – mit Markern an den Balken, damit die Zeit auf einen Blick sichtbar ist." },
           { label: "Stündliche Regenwahrscheinlichkeit", text: "Ein stündlicher Ausblick auf die Regenwahrscheinlichkeit, der das Bild weiter in den Tag verlängert, sobald das 2-Stunden-Nowcast-Fenster endet." },
         ],
       },
@@ -199,10 +199,10 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         ],
       },
       de: {
-        lead: "Beim Streckenfliegen zählt die aufsteigende Luft. Diese Ansicht liest die Höhe der konvektiven Grenzschicht — wie hoch die Thermik einen Segelflieger oder Gleitschirm trägt, bevor der Aufwind endet — zusammen mit der Instabilität der Luft (CAPE und Lifted Index), der Cumulus-Wolkenbasis, die das nutzbare Band deckelt, und dem Wind auf den tatsächlichen Flugniveaus. Alles live aus Open-Meteo berechnet, weltweit. Drei Dinge zum Prüfen:",
+        lead: "Beim Streckenfliegen zählt die aufsteigende Luft. Diese Ansicht liest die Höhe der konvektiven Grenzschicht – wie hoch die Thermik einen Segelflieger oder Gleitschirm trägt, bevor der Aufwind endet – zusammen mit der Instabilität der Luft (CAPE und Lifted Index), der Cumulus-Wolkenbasis, die das nutzbare Band deckelt, und dem Wind auf den tatsächlichen Flugniveaus. Alles live aus Open-Meteo berechnet, weltweit. Drei Dinge zum Prüfen:",
         groups: [
           { label: "Thermik-Obergrenze & Stärke", text: "Die Grenzschichthöhe ist die Decke, bis zu der die Thermik trägt; zusammen mit der Instabilität ergibt sie eine schnelle Einschätzung von schwach bis stark, wie hoch und kräftig der Aufwind heute wird." },
-          { label: "Bestes Fenster", text: "Thermik baut sich mit der Erwärmung des Bodens auf und lässt gegen Abend nach — die Seite hebt das beste zusammenhängende Tagesfenster samt Maximalhöhe hervor, damit sich der Start planen lässt." },
+          { label: "Bestes Fenster", text: "Thermik baut sich mit der Erwärmung des Bodens auf und lässt gegen Abend nach – die Seite hebt das beste zusammenhängende Tagesfenster samt Maximalhöhe hervor, damit sich der Start planen lässt." },
           { label: "Höhenwind", text: "Wind am Boden und auf den Niveaus 925 und 850 hPa, um Versatz einzuschätzen und ob der Tag fliegbar oder in der Höhe zu windig ist." },
         ],
       },
@@ -244,11 +244,11 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         ],
       },
       de: {
-        lead: "Hitze ist weniger wegen der Zahl auf dem Thermometer gefährlich als wegen ihrer Wirkung auf den Körper — und die hängt von der Luftfeuchte ab. Diese Ansicht liest die gefühlte Temperatur und die Feuchtkugeltemperatur, die Kennzahl dafür, wie gut Schwitzen noch kühlen kann, und fasst beides zu einem WBGT-nahen Hitzestress-Grad von kein bis extrem zusammen. Alles von Open-Meteo, weltweit. Drei Dinge zum Prüfen:",
+        lead: "Hitze ist weniger wegen der Zahl auf dem Thermometer gefährlich als wegen ihrer Wirkung auf den Körper – und die hängt von der Luftfeuchte ab. Diese Ansicht liest die gefühlte Temperatur und die Feuchtkugeltemperatur, die Kennzahl dafür, wie gut Schwitzen noch kühlen kann, und fasst beides zu einem WBGT-nahen Hitzestress-Grad von kein bis extrem zusammen. Alles von Open-Meteo, weltweit. Drei Dinge zum Prüfen:",
         groups: [
-          { label: "Gefühlt vs. Feuchtkugel", text: "Die gefühlte Temperatur berücksichtigt Feuchte, Wind und Sonne; die Feuchtkugeltemperatur ist die harte physiologische Grenze — der Punkt, ab dem Schwitzen den Körper nicht mehr kühlen kann. Zusammen zeigen sie, wie sich die Hitze wirklich anfühlt und wie riskant sie ist." },
-          { label: "Grad je Stunde", text: "Ein farbcodierter Hitzestress-Grad für jede Stunde des Tages, damit sichtbar wird, wann er von mäßig in hoch oder extrem wechselt — und Aktivitäten um die kühleren Fenster gelegt werden können." },
-          { label: "Ausblick & Rat", text: "Ein 5-Tage-Ausblick des täglichen Hitzestress-Höchstwerts plus auf jeden Grad abgestimmte Gesundheitshinweise — Trinken, Schatten und wann man drinnen bleiben sollte." },
+          { label: "Gefühlt vs. Feuchtkugel", text: "Die gefühlte Temperatur berücksichtigt Feuchte, Wind und Sonne; die Feuchtkugeltemperatur ist die harte physiologische Grenze – der Punkt, ab dem Schwitzen den Körper nicht mehr kühlen kann. Zusammen zeigen sie, wie sich die Hitze wirklich anfühlt und wie riskant sie ist." },
+          { label: "Grad je Stunde", text: "Ein farbcodierter Hitzestress-Grad für jede Stunde des Tages, damit sichtbar wird, wann er von mäßig in hoch oder extrem wechselt – und Aktivitäten um die kühleren Fenster gelegt werden können." },
+          { label: "Ausblick & Rat", text: "Ein 5-Tage-Ausblick des täglichen Hitzestress-Höchstwerts plus auf jeden Grad abgestimmte Gesundheitshinweise – Trinken, Schatten und wann man drinnen bleiben sollte." },
         ],
       },
     },
@@ -289,10 +289,10 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         ],
       },
       de: {
-        lead: "Agrarwetter dreht sich um die Wurzelzone, nicht nur um den Himmel: wie warm und wie feucht der Boden ist und ob der Regen mit dem Schritt hält, was die Kultur verdunstet. Diese Ansicht liest Bodentemperatur und -feuchte in mehreren Tiefen, die Referenzverdunstung (ET0, den Wasserbedarf der Pflanzen) und den Niederschlag und berechnet daraus die 7-Tage-Wasserbilanz — alles von Open-Meteo, weltweit. Drei Dinge zum Prüfen:",
+        lead: "Agrarwetter dreht sich um die Wurzelzone, nicht nur um den Himmel: wie warm und wie feucht der Boden ist und ob der Regen mit dem Schritt hält, was die Kultur verdunstet. Diese Ansicht liest Bodentemperatur und -feuchte in mehreren Tiefen, die Referenzverdunstung (ET0, den Wasserbedarf der Pflanzen) und den Niederschlag und berechnet daraus die 7-Tage-Wasserbilanz – alles von Open-Meteo, weltweit. Drei Dinge zum Prüfen:",
         groups: [
-          { label: "Bodenprofil", text: "Bodentemperatur und -feuchte von der Oberfläche bis 81 cm — so siehst du, ob das Saatbett warm genug zum Säen ist und wie gut die Wurzelzone mit Wasser gefüllt ist." },
-          { label: "Wasserbilanz", text: "Referenz-ET0 gegenüber Niederschlag in den nächsten 7 Tagen — die Bilanz aus Regen minus Bedarf, die entscheidet, ob der Boden austrocknet und Bewässerung nötig ist oder die Felder nass bleiben." },
+          { label: "Bodenprofil", text: "Bodentemperatur und -feuchte von der Oberfläche bis 81 cm – so siehst du, ob das Saatbett warm genug zum Säen ist und wie gut die Wurzelzone mit Wasser gefüllt ist." },
+          { label: "Wasserbilanz", text: "Referenz-ET0 gegenüber Niederschlag in den nächsten 7 Tagen – die Bilanz aus Regen minus Bedarf, die entscheidet, ob der Boden austrocknet und Bewässerung nötig ist oder die Felder nass bleiben." },
           { label: "Spritzen & Frost", text: "Ein grobes Spritz- und Feldarbeitsfenster aus Wind und Regen sowie eine Frostwache für die kommenden Nächte, damit Abdrift, Abwaschung und Kälteschäden auf einen Blick sichtbar sind." },
         ],
       },
@@ -336,7 +336,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       de: {
         lead: "Die Surf-Vorhersage liest das Marine-Modell für eine Küste und trennt die Teile des Seegangs, die für Surfer zählen: die saubere langperiodische Dünung, die reitbare Wellen macht, die lokale Windsee-Kabbelung darüber und die Wassertemperatur, die über den Neoprenanzug entscheidet. Alle Werte kommen live aus dem Open-Meteo-Marine-Modell, weltweit entlang der Küsten. Drei Dinge zum Prüfen:",
         groups: [
-          { label: "Wellen & Qualität", text: "Signifikante Wellenhöhe und -periode plus eine grobe Surf-Qualitäts-Einschätzung — langperiodische Dünung mittlerer Höhe schneidet am besten ab, flaches Wasser oder kurze Windkabbelung am schlechtesten." },
+          { label: "Wellen & Qualität", text: "Signifikante Wellenhöhe und -periode plus eine grobe Surf-Qualitäts-Einschätzung – langperiodische Dünung mittlerer Höhe schneidet am besten ab, flaches Wasser oder kurze Windkabbelung am schlechtesten." },
           { label: "Dünung vs. Windsee", text: "Höhe und Periode der Grunddünung, getrennt von der lokal windgetriebenen Welle, damit du sauberen Surf auf einen Blick von zerblasener Kabbelung unterscheidest." },
           { label: "Richtung & Temperatur", text: "Wellenrichtung auf dem Kompass und die Wassertemperatur, dazu ein 5-Tage-Wellen-Ausblick, damit anrückende Dünung frühzeitig sichtbar ist." },
         ],
@@ -381,7 +381,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       de: {
         lead: "Windenergie hängt am Wind in Nabenhöhe, nicht am Boden: Der Rotor einer modernen Anlage sitzt in 100–180 m Höhe, wo der Wind stärker und stetiger weht als die Brise, die man am Boden spürt. Diese Ansicht liest Windgeschwindigkeit und -richtung in 10, 80, 120 und 180 m und schickt den Nabenhöhen-Wind durch die Leistungskurve einer generischen Onshore-Anlage, um einen Kapazitätsfaktor zu schätzen. Alle Werte kommen live von Open-Meteo, weltweit. Drei Dinge zum Prüfen:",
         groups: [
-          { label: "Windprofil nach Höhe", text: "Windgeschwindigkeit je Ebene von 10 m bis 180 m — die vertikale Scherung, die zeigt, warum Anlagen so hoch sind und um wie viel stärker der Wind am Rotor als am Boden weht." },
+          { label: "Windprofil nach Höhe", text: "Windgeschwindigkeit je Ebene von 10 m bis 180 m – die vertikale Scherung, die zeigt, warum Anlagen so hoch sind und um wie viel stärker der Wind am Rotor als am Boden weht." },
           { label: "Leistungskurve & Kapazitätsfaktor", text: "Wo der aktuelle Nabenhöhen-Wind auf der Leistungskurve liegt: nichts unterhalb der Einschaltgeschwindigkeit, ein steiler kubischer Anstieg zur Nennleistung, volle Leistung auf dem Plateau und Abschaltung oberhalb der Abschaltgeschwindigkeit." },
           { label: "Ertrags-Ausblick", text: "Ein 7-Tage-Ausblick auf den täglichen mittleren Kapazitätsfaktor und Nabenwind, damit windige Ertragsphasen und Flauten auf einen Blick sichtbar sind." },
         ],
@@ -424,11 +424,11 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         ],
       },
       de: {
-        lead: "Jede Vorhersage ist eine beste Schätzung — an manchen Tagen eine sicherere als an anderen. Statt eines einzelnen Modelllaufs liest diese Ansicht ein ganzes Ensemble von Membern — leicht unterschiedliche Startpunkte, parallel gerechnet — und misst, wie stark sie übereinstimmen. Liegen die Member eng beieinander, ist die Vorhersage verlässlich; fächern sie auf, ist Vorsicht geboten. Alles aus dem Open-Meteo-GEFS-Ensemble, weltweit. Drei Dinge zum Prüfen:",
+        lead: "Jede Vorhersage ist eine beste Schätzung – an manchen Tagen eine sicherere als an anderen. Statt eines einzelnen Modelllaufs liest diese Ansicht ein ganzes Ensemble von Membern – leicht unterschiedliche Startpunkte, parallel gerechnet – und misst, wie stark sie übereinstimmen. Liegen die Member eng beieinander, ist die Vorhersage verlässlich; fächern sie auf, ist Vorsicht geboten. Alles aus dem Open-Meteo-GEFS-Ensemble, weltweit. Drei Dinge zum Prüfen:",
         groups: [
-          { label: "Konfidenz & Streuung", text: "Eine Hoch/Mittel/Niedrig-Konfidenz für die kommenden Tage, aus der Streuung zwischen den Membern — dem p10–p90-Bereich der Tageshöchsttemperatur. Ein enger Bereich heißt Übereinstimmung; ein weiter echte Unsicherheit." },
-          { label: "Temperatur-Unsicherheitskorridor", text: "Die mediane Tageshöchst- und Tiefsttemperatur mit einem schattierten Band für den p10–p90-Member-Bereich — so sieht man genau, welche Tage feststehen und welche noch offen sind." },
-          { label: "Regen-Übereinstimmung", text: "Der Anteil der Member, die einen nassen Tag erzeugen — eine Wahrscheinlichkeit direkt aus der Modellübereinstimmung statt aus einem Einzellauf, plus der vom Ensemble erwartete mediane Niederschlag." },
+          { label: "Konfidenz & Streuung", text: "Eine Hoch/Mittel/Niedrig-Konfidenz für die kommenden Tage, aus der Streuung zwischen den Membern – dem p10–p90-Bereich der Tageshöchsttemperatur. Ein enger Bereich heißt Übereinstimmung; ein weiter echte Unsicherheit." },
+          { label: "Temperatur-Unsicherheitskorridor", text: "Die mediane Tageshöchst- und Tiefsttemperatur mit einem schattierten Band für den p10–p90-Member-Bereich – so sieht man genau, welche Tage feststehen und welche noch offen sind." },
+          { label: "Regen-Übereinstimmung", text: "Der Anteil der Member, die einen nassen Tag erzeugen – eine Wahrscheinlichkeit direkt aus der Modellübereinstimmung statt aus einem Einzellauf, plus der vom Ensemble erwartete mediane Niederschlag." },
         ],
       },
     },
@@ -469,9 +469,9 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         ],
       },
       de: {
-        lead: "Waldbrände entstehen und breiten sich aus, wenn vier Dinge zusammenkommen: Hitze, trockene Luft, Wind und Vegetation, die länger keinen Regen gesehen hat. Dafür gibt es keinen fertigen Einzelindex, daher fasst diese Ansicht diese Zutaten zu einem verständlichen 0–100-Waldbrandgefahr-Wert für jeden Ort zusammen, zeigt jede Zutat dahinter und projiziert die Gefahr über die kommende Woche. Es ist modellgestützte Orientierung zum Verständnis der Lage — keine amtliche Warnung. Drei Dinge zum Prüfen:",
+        lead: "Waldbrände entstehen und breiten sich aus, wenn vier Dinge zusammenkommen: Hitze, trockene Luft, Wind und Vegetation, die länger keinen Regen gesehen hat. Dafür gibt es keinen fertigen Einzelindex, daher fasst diese Ansicht diese Zutaten zu einem verständlichen 0–100-Waldbrandgefahr-Wert für jeden Ort zusammen, zeigt jede Zutat dahinter und projiziert die Gefahr über die kommende Woche. Es ist modellgestützte Orientierung zum Verständnis der Lage – keine amtliche Warnung. Drei Dinge zum Prüfen:",
         groups: [
-          { label: "Waldbrandgefahr-Wert", text: "Ein 0–100-Wert mit benannten Stufen von gering bis extrem, gebildet aus Hitze, niedriger Luftfeuchte, Wind und Trockenheit, die das Brandverhalten treiben — so sagt eine Zahl, wie angespannt die Lage heute ist." },
+          { label: "Waldbrandgefahr-Wert", text: "Ein 0–100-Wert mit benannten Stufen von gering bis extrem, gebildet aus Hitze, niedriger Luftfeuchte, Wind und Trockenheit, die das Brandverhalten treiben – so sagt eine Zahl, wie angespannt die Lage heute ist." },
           { label: "Die Zutaten", text: "Die Werte hinter dem Score: Temperatur, die Tages-Mindestfeuchte, die Spitzenwindgeschwindigkeit, das Sättigungsdefizit (wie trocken die Luft ist) und wie viele Tage seit nennenswertem Regen vergangen sind." },
           { label: "7-Tage-Ausblick", text: "Der Waldbrandgefahr-Wert über die kommende Woche projiziert, mit fortgeschriebener Trockenheit, damit eine aufbauende Brandwetter-Phase sichtbar wird, bevor sie ihren Höhepunkt erreicht." },
         ],
@@ -514,10 +514,10 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         ],
       },
       de: {
-        lead: "Der UV-Index sagt, wie stark die ultraviolette Sonnenstrahlung ist — der Teil, der Haut und Augen verbrennt — auf einer Skala, auf der bereits ab 3 Schutz nötig ist und ab 8 die Strahlung intensiv wird. Diese Ansicht liest den UV-Index jetzt, den Klarhimmel-Wert, das Tagesmaximum und wann es erreicht wird, die Stunden, in denen du deine Haut schützen solltest, und die Tagesmaxima der kommenden Woche — alles auf der WHO-Farbskala. Alles von Open-Meteo, weltweit. Drei Dinge zum Prüfen:",
+        lead: "Der UV-Index sagt, wie stark die ultraviolette Sonnenstrahlung ist – der Teil, der Haut und Augen verbrennt – auf einer Skala, auf der bereits ab 3 Schutz nötig ist und ab 8 die Strahlung intensiv wird. Diese Ansicht liest den UV-Index jetzt, den Klarhimmel-Wert, das Tagesmaximum und wann es erreicht wird, die Stunden, in denen du deine Haut schützen solltest, und die Tagesmaxima der kommenden Woche – alles auf der WHO-Farbskala. Alles von Open-Meteo, weltweit. Drei Dinge zum Prüfen:",
         groups: [
           { label: "UV jetzt & Stufe", text: "Der aktuelle UV-Index mit seiner WHO-Stufe (gering → extrem) und dem passenden Sonnenschutz-Hinweis, plus dem Klarhimmel-Wert, damit du siehst, wie viel die Wolken gerade wegnehmen." },
-          { label: "Maximum & Schutzfenster", text: "Das heutige UV-Maximum und die Ortszeit, zu der es erreicht wird, sowie das Schutzfenster — die Zeitspanne, in der der UV-Index bei 3 oder darüber liegt und Schatten, Sonnencreme, Hut und Sonnenbrille lohnen." },
+          { label: "Maximum & Schutzfenster", text: "Das heutige UV-Maximum und die Ortszeit, zu der es erreicht wird, sowie das Schutzfenster – die Zeitspanne, in der der UV-Index bei 3 oder darüber liegt und Schatten, Sonnencreme, Hut und Sonnenbrille lohnen." },
           { label: "7-Tage-Ausblick", text: "Das tägliche UV-Maximum der kommenden Woche auf der Farbskala, damit sich eine Phase intensiver Sonne leicht einplanen lässt." },
         ],
       },
@@ -558,9 +558,9 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         ],
       },
       de: {
-        lead: "Die Flugwetter-Ansicht verdichtet die Vorhersage für einen Flugplatz oder beliebige Koordinaten auf die Signale, die ein Pilot vor dem Flug durchgeht — die Flugkategorie, ihre Ursache und den Wind, in dem tatsächlich gelandet wird. Jeder Wert wird live aus dem neuesten Modelllauf über Open-Meteo berechnet und in drei Themen gruppiert:",
+        lead: "Die Flugwetter-Ansicht verdichtet die Vorhersage für einen Flugplatz oder beliebige Koordinaten auf die Signale, die ein Pilot vor dem Flug durchgeht – die Flugkategorie, ihre Ursache und den Wind, in dem tatsächlich gelandet wird. Jeder Wert wird live aus dem neuesten Modelllauf über Open-Meteo berechnet und in drei Themen gruppiert:",
         groups: [
-          { label: "Flugkategorie", text: "VFR, MVFR, IFR oder LIFR aus geschätzter Wolkenuntergrenze und Sicht — angezeigt wird stets der einschränkendere der beiden Werte." },
+          { label: "Flugkategorie", text: "VFR, MVFR, IFR oder LIFR aus geschätzter Wolkenuntergrenze und Sicht – angezeigt wird stets der einschränkendere der beiden Werte." },
           { label: "Untergrenze & Sicht", text: "Wolkenbasis-Höhe und horizontale Sicht, die beiden Größen, die über Sicht- oder Instrumentenflug entscheiden." },
           { label: "Wind & Druck", text: "Bodenwind und Böen mit Seitenwind-Kontext für die Piste, dazu QNH-Druck für die Höhenmesser-Einstellung." },
         ],
@@ -607,10 +607,10 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         ],
       },
       de: {
-        lead: "Die Klima-Ansicht zeigt die langfristigen Mittelwerte eines Orts — wie ein typischer Monat aussieht, nicht nur die nächsten Tage. Sie ist der Hintergrund, der verrät, ob es heute ungewöhnlich warm, nass oder ruhig ist, und beruht auf Jahrzehnten von Reanalyse-Daten. Drei Themen:",
+        lead: "Die Klima-Ansicht zeigt die langfristigen Mittelwerte eines Orts – wie ein typischer Monat aussieht, nicht nur die nächsten Tage. Sie ist der Hintergrund, der verrät, ob es heute ungewöhnlich warm, nass oder ruhig ist, und beruht auf Jahrzehnten von Reanalyse-Daten. Drei Themen:",
         groups: [
-          { label: "Temperatur-Normalwerte", text: "Durchschnittliche monatliche Höchst- und Tiefsttemperaturen übers Jahr — die saisonale Form eines Orts auf einen Blick." },
-          { label: "Niederschlag & nasse Monate", text: "Typischer Niederschlag pro Monat und welche Monate am trockensten bzw. nassesten sind — wichtig für Reisen und Arbeiten im Freien." },
+          { label: "Temperatur-Normalwerte", text: "Durchschnittliche monatliche Höchst- und Tiefsttemperaturen übers Jahr – die saisonale Form eines Orts auf einen Blick." },
+          { label: "Niederschlag & nasse Monate", text: "Typischer Niederschlag pro Monat und welche Monate am trockensten bzw. nassesten sind – wichtig für Reisen und Arbeiten im Freien." },
           { label: "Beste Monate", text: "Wärmster, kältester und nassester Monat direkt hervorgehoben, damit die Extreme des Jahres ohne Diagramm ersichtlich sind." },
         ],
       },
@@ -651,10 +651,10 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         ],
       },
       de: {
-        lead: "Die Klimarisiko-Ansicht ist ein vorausschauendes Profil für eine Stadt: nicht die letzten Jahrzehnte, sondern wie sich das Alltagsklima bis 2050 voraussichtlich verändert. Sie vergleicht eine Referenzperiode 1991–2020 mit einer Projektion 2021–2050 aus einem herunterskalierten CMIP6-Klimamodell und bewertet jeden Indikator — für Reisende, Immobilieninteressenten, Gartenbesitzer, Energieplanung und Städtevergleiche. Drei Themen:",
+        lead: "Die Klimarisiko-Ansicht ist ein vorausschauendes Profil für eine Stadt: nicht die letzten Jahrzehnte, sondern wie sich das Alltagsklima bis 2050 voraussichtlich verändert. Sie vergleicht eine Referenzperiode 1991–2020 mit einer Projektion 2021–2050 aus einem herunterskalierten CMIP6-Klimamodell und bewertet jeden Indikator – für Reisende, Immobilieninteressenten, Gartenbesitzer, Energieplanung und Städtevergleiche. Drei Themen:",
         groups: [
-          { label: "Hitze & Komfort", text: "Hitzetage, Tropennächte und Kühl- gegenüber Heizbedarf — wie viel heißer es wird und wie die saisonale Energiebilanz vom Heizen zum Kühlen kippt." },
-          { label: "Wasser & Trockenheit", text: "Jahresniederschlag, längste Trockenperiode, Starkregentage und Bodenfeuchte — das Pendeln zwischen zu wenig und zu viel Wasser." },
+          { label: "Hitze & Komfort", text: "Hitzetage, Tropennächte und Kühl- gegenüber Heizbedarf – wie viel heißer es wird und wie die saisonale Energiebilanz vom Heizen zum Kühlen kippt." },
+          { label: "Wasser & Trockenheit", text: "Jahresniederschlag, längste Trockenperiode, Starkregentage und Bodenfeuchte – das Pendeln zwischen zu wenig und zu viel Wasser." },
           { label: "Frost & Vegetation", text: "Frosttage und die Länge der Vegetationsperiode, die beiden Verschiebungen, die Garten, Landwirtschaft und Schädlinge am stärksten verändern." },
         ],
       },
@@ -697,9 +697,9 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         ],
       },
       de: {
-        lead: "Die Verlaufs-Ansicht blickt auf die jüngsten Wochen Wetter eines Orts zurück — die tatsächlich eingetretenen Höchst-, Tiefstwerte und Niederschläge, mit den herausragenden wärmsten, kältesten und nassesten Tagen. Sie liefert den Kontext, ob die vergangene Phase ungewöhnlich war und worauf die Vorhersage aufbaut. Drei Themen:",
+        lead: "Die Verlaufs-Ansicht blickt auf die jüngsten Wochen Wetter eines Orts zurück – die tatsächlich eingetretenen Höchst-, Tiefstwerte und Niederschläge, mit den herausragenden wärmsten, kältesten und nassesten Tagen. Sie liefert den Kontext, ob die vergangene Phase ungewöhnlich war und worauf die Vorhersage aufbaut. Drei Themen:",
         groups: [
-          { label: "Höchst- & Tiefstwerte", text: "Der jüngste Verlauf täglicher Höchst- und Tiefsttemperaturen für Ihren genauen Ort — die letzten Wochen auf einen Blick." },
+          { label: "Höchst- & Tiefstwerte", text: "Der jüngste Verlauf täglicher Höchst- und Tiefsttemperaturen für Ihren genauen Ort – die letzten Wochen auf einen Blick." },
           { label: "Niederschlag", text: "Wie viel Regen im Zeitraum tatsächlich fiel, um eine nasse oder trockene Phase einzuschätzen." },
           { label: "Auffällige Tage", text: "Die wärmsten, kältesten und nassesten Tage des Zeitraums direkt hervorgehoben, ohne ein Diagramm zu durchsuchen." },
         ],
@@ -740,10 +740,10 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         ],
       },
       de: {
-        lead: "Die Stunden-Ansicht schlüsselt die nächsten 48 Stunden Stunde für Stunde auf — die Auflösung, die man braucht, um Pendeln, Laufen oder Arbeiten im Freien um Regen und Wind herum zu timen. Ein kompakter Streifen führt für den schnellen Blick; eine vollständige, exportierbare Tabelle folgt mit allen Feldern. Drei Themen:",
+        lead: "Die Stunden-Ansicht schlüsselt die nächsten 48 Stunden Stunde für Stunde auf – die Auflösung, die man braucht, um Pendeln, Laufen oder Arbeiten im Freien um Regen und Wind herum zu timen. Ein kompakter Streifen führt für den schnellen Blick; eine vollständige, exportierbare Tabelle folgt mit allen Feldern. Drei Themen:",
         groups: [
-          { label: "Temperatur je Stunde", text: "Tatsächliche und gefühlte Temperatur für jede der nächsten 48 Stunden — so sehen Sie genau, wann es wärmer oder kühler wird." },
-          { label: "Regen-Timing", text: "Regenwahrscheinlichkeit und -menge Stunde für Stunde — der Unterschied zwischen Nasswerden und zehn Minuten warten." },
+          { label: "Temperatur je Stunde", text: "Tatsächliche und gefühlte Temperatur für jede der nächsten 48 Stunden – so sehen Sie genau, wann es wärmer oder kühler wird." },
+          { label: "Regen-Timing", text: "Regenwahrscheinlichkeit und -menge Stunde für Stunde – der Unterschied zwischen Nasswerden und zehn Minuten warten." },
           { label: "Wind & Export", text: "Windgeschwindigkeit, Böen und Richtung pro Stunde, dazu ein CSV-Export der vollständigen Tabelle für eigene Auswertungen." },
         ],
       },
@@ -784,9 +784,9 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         ],
       },
       de: {
-        lead: "Die Langzeit-Ansicht erweitert den Ausblick auf 35 Tage für Ihren Ort mithilfe eines Ensembles — vieler Modellläufe zugleich — und zeigt entscheidend, wie sicher er ist. Ein sich weitender Konfidenz-Trichter macht klar, dass das ferne Ende ein Signal ist, kein Versprechen, sodass Sie planen können, ohne den letzten Wochen zu sehr zu vertrauen. Drei Themen:",
+        lead: "Die Langzeit-Ansicht erweitert den Ausblick auf 35 Tage für Ihren Ort mithilfe eines Ensembles – vieler Modellläufe zugleich – und zeigt entscheidend, wie sicher er ist. Ein sich weitender Konfidenz-Trichter macht klar, dass das ferne Ende ein Signal ist, kein Versprechen, sodass Sie planen können, ohne den letzten Wochen zu sehr zu vertrauen. Drei Themen:",
         groups: [
-          { label: "35-Tage-Trend", text: "Ensemble-Temperaturtrend bis 35 Tage — so sehen Sie die Form der kommenden Wochen statt einer einzelnen deterministischen Linie." },
+          { label: "35-Tage-Trend", text: "Ensemble-Temperaturtrend bis 35 Tage – so sehen Sie die Form der kommenden Wochen statt einer einzelnen deterministischen Linie." },
           { label: "Niederschlags-Ausblick", text: "Die Nass-/Trocken-Tendenz über den Zeitraum, um länger anhaltende Regen- oder ruhige Phasen früh zu erkennen." },
           { label: "Konfidenz", text: "Ein Trichter, der mit der Vorlaufzeit breiter wird und ehrlich zeigt, wo der Ausblick belastbar ist und wo nur ein Trend." },
         ],
@@ -828,10 +828,10 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         ],
       },
       de: {
-        lead: "Die Wetterkarte legt animiertes Niederschlagsradar sowie Wind-, Temperatur- und Wolkenschichten auf eine interaktive, weltweite Grundkarte, die Sie verschieben und zoomen können. Kartenstil und Wetter-Overlay sind unabhängig, und jede Ansicht ist ein teilbarer Link — schicken Sie jemandem genau die Karte, die Sie sehen. Drei Themen:",
+        lead: "Die Wetterkarte legt animiertes Niederschlagsradar sowie Wind-, Temperatur- und Wolkenschichten auf eine interaktive, weltweite Grundkarte, die Sie verschieben und zoomen können. Kartenstil und Wetter-Overlay sind unabhängig, und jede Ansicht ist ein teilbarer Link – schicken Sie jemandem genau die Karte, die Sie sehen. Drei Themen:",
         groups: [
           { label: "Overlays", text: "Animiertes Niederschlagsradar sowie Wind-, Temperatur- und Wolkenschichten, die Sie über jede Region einschalten können, um das Muster zu sehen, nicht nur einen Punkt." },
-          { label: "Städte", text: "Städte-Marker mit Live-Bedingungen — so dient die Karte zugleich als schneller Mehr-Städte-Blick." },
+          { label: "Städte", text: "Städte-Marker mit Live-Bedingungen – so dient die Karte zugleich als schneller Mehr-Städte-Blick." },
           { label: "Teilbare Ansichten", text: "Stil, Overlay und markierte Städte stehen in der URL, sodass jeder Kartenzustand als Lesezeichen gespeichert oder geteilt werden kann." },
         ],
       },
@@ -876,7 +876,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         lead: "Die Luftqualitäts-Ansicht macht aus rohen Schadstoffwerten einen einzigen, gesundheitsorientierten Index, damit du auf einen Blick entscheidest, ob du lüften, joggen oder empfindliche Familienmitglieder drinnen lassen solltest. Sie führt mit dem Gesamtindex, dann dem treibenden Schadstoff. Drei Dinge zum Prüfen:",
         groups: [
           { label: "Der Gesamtindex", text: "Der Europäische Luftqualitätsindex stuft die Luft von gut bis extrem schlecht ein und fasst alle wichtigen Schadstoffe zu einer handlungsrelevanten Zahl zusammen." },
-          { label: "Der dominante Schadstoff", text: "Der einzelne Schadstoff, der den Index am höchsten treibt — meist Feinstaub PM2.5, Ozon oder Stickstoffdioxid — damit du weißt, was du tatsächlich einatmest." },
+          { label: "Der dominante Schadstoff", text: "Der einzelne Schadstoff, der den Index am höchsten treibt – meist Feinstaub PM2.5, Ozon oder Stickstoffdioxid – damit du weißt, was du tatsächlich einatmest." },
           { label: "Der 24-Stunden-Trend", text: "Wie sich die Luft im letzten Tag verändert hat, sodass du erkennst, ob es besser oder schlechter wird." },
         ],
       },
@@ -916,11 +916,11 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         ],
       },
       de: {
-        lead: "Die Hochwasserrisiko-Ansicht übersetzt das GloFAS-Hydrologiemodell in eine klare Aussage über den Fluss eines Ortes: wie hoch er gerade führt, wie das im Vergleich zu seiner Geschichte ist und ob die Ensemble-Prognose auf Hochwasserniveaus zusteuert. Es ist eine modellgestützte Orientierung zur Früherkennung — niemals ein Ersatz für eine amtliche Warnung. Drei Dinge zum Prüfen:",
+        lead: "Die Hochwasserrisiko-Ansicht übersetzt das GloFAS-Hydrologiemodell in eine klare Aussage über den Fluss eines Ortes: wie hoch er gerade führt, wie das im Vergleich zu seiner Geschichte ist und ob die Ensemble-Prognose auf Hochwasserniveaus zusteuert. Es ist eine modellgestützte Orientierung zur Früherkennung – niemals ein Ersatz für eine amtliche Warnung. Drei Dinge zum Prüfen:",
         groups: [
-          { label: "Wo der Fluss steht", text: "Der aktuelle simulierte Abfluss gegenüber dem saisonalen Mittel und der gesamten historischen Spanne — auf einen Blick erkennbar, ob der Fluss niedrig, normal oder hoch führt." },
+          { label: "Wo der Fluss steht", text: "Der aktuelle simulierte Abfluss gegenüber dem saisonalen Mittel und der gesamten historischen Spanne – auf einen Blick erkennbar, ob der Fluss niedrig, normal oder hoch führt." },
           { label: "Wohin er sich entwickelt", text: "Der 7-, 30- und 90-Tage-Trend sowie die Spanne des 50-köpfigen Ensembles, sodass ein steigender Fluss und eine wachsende Unsicherheit beide sichtbar werden." },
-          { label: "Der Hochwasser-Kontext", text: "Das saisonale Hochwasserrisiko gemessen an den aus der Modellgeschichte geschätzten 2-, 5- und 20-jährlichen Wiederkehrniveaus — amtliche Warnungen bleiben klar getrennt und vorrangig." },
+          { label: "Der Hochwasser-Kontext", text: "Das saisonale Hochwasserrisiko gemessen an den aus der Modellgeschichte geschätzten 2-, 5- und 20-jährlichen Wiederkehrniveaus – amtliche Warnungen bleiben klar getrennt und vorrangig." },
         ],
       },
     },
@@ -959,11 +959,11 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         ],
       },
       de: {
-        lead: "Die Flusswetter-Ansicht zeigt, wie voll der Fluss eines Ortes führt und wie das im Vergleich zu seinem normalen Jahresrhythmus ist. Sie liest das GloFAS-Hydrologiemodell — dieselben Daten wie die Hochwasser-Ansicht —, jedoch auf den alltäglichen Abfluss statt auf das Hochwasserrisiko ausgerichtet. Drei Dinge zum Prüfen:",
+        lead: "Die Flusswetter-Ansicht zeigt, wie voll der Fluss eines Ortes führt und wie das im Vergleich zu seinem normalen Jahresrhythmus ist. Sie liest das GloFAS-Hydrologiemodell – dieselben Daten wie die Hochwasser-Ansicht —, jedoch auf den alltäglichen Abfluss statt auf das Hochwasserrisiko ausgerichtet. Drei Dinge zum Prüfen:",
         groups: [
-          { label: "Wie voll er führt", text: "Der aktuelle Abfluss in Kubikmetern pro Sekunde gegenüber dem saisonalen Mittel — ein durch Regen angeschwollener oder durch Dürre abgesenkter Fluss ist sofort erkennbar." },
+          { label: "Wie voll er führt", text: "Der aktuelle Abfluss in Kubikmetern pro Sekunde gegenüber dem saisonalen Mittel – ein durch Regen angeschwollener oder durch Dürre abgesenkter Fluss ist sofort erkennbar." },
           { label: "Trend & Ausblick", text: "Der 7-, 30- und 90-Tage-Trend und die Ensemble-Prognosespanne zeigen, ob der Abfluss steigt, fällt oder gleich bleibt und wie sicher das Modell ist." },
-          { label: "Der Jahresrhythmus", text: "Der monatliche Abflussverlauf aus der historischen Aufzeichnung — wann Hoch- und Niedrigwassersaison für genau diesen Fluss liegen." },
+          { label: "Der Jahresrhythmus", text: "Der monatliche Abflussverlauf aus der historischen Aufzeichnung – wann Hoch- und Niedrigwassersaison für genau diesen Fluss liegen." },
         ],
       },
     },
@@ -1005,8 +1005,8 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         lead: "Der Pollenflug zeigt, wie viel Pollen der wichtigsten Allergiepflanzen in der Luft ist, damit Heuschnupfen-Geplagte den Tag nach der Belastung planen können, statt überrascht zu werden. Er deckt Europa über das CAMS-Luftqualitätsmodell ab. Drei Dinge zum Prüfen:",
         groups: [
           { label: "Welcher Pollen ist hoch", text: "Gräser-, Birken-, Erlen-, Beifuß-, Ambrosia- und Olivenpollen werden getrennt erfasst, sodass du genau siehst, welches Allergen deine Symptome heute treibt." },
-          { label: "Heutige Risikostufe", text: "Jede Pollenart wird von niedrig bis sehr hoch eingestuft — rohe Pollenzahlen werden zu einem klaren Allergierisiko auf einen Blick." },
-          { label: "Die nächsten Tage", text: "Ein Mehrtages-Ausblick zeigt, ob die Belastung steigt oder nachlässt — ideal, um Medikamente, Wäsche und Outdoor-Pläne zu timen." },
+          { label: "Heutige Risikostufe", text: "Jede Pollenart wird von niedrig bis sehr hoch eingestuft – rohe Pollenzahlen werden zu einem klaren Allergierisiko auf einen Blick." },
+          { label: "Die nächsten Tage", text: "Ein Mehrtages-Ausblick zeigt, ob die Belastung steigt oder nachlässt – ideal, um Medikamente, Wäsche und Outdoor-Pläne zu timen." },
         ],
       },
     },
@@ -1047,10 +1047,10 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         ],
       },
       de: {
-        lead: "Die Vorhersage-Karte zeigt das Wetter eines ganzen Landes auf einer interaktiven Karte — wechseln Sie zwischen Temperatur, Niederschlag, Wolken und Wind, blättern Sie durch heute, morgen und übermorgen und lesen Sie darunter die Drei-Tage-Vorhersage für das Land. Jedes Land und jeder Tag hat eine eigene teilbare URL. Drei Themen:",
+        lead: "Die Vorhersage-Karte zeigt das Wetter eines ganzen Landes auf einer interaktiven Karte – wechseln Sie zwischen Temperatur, Niederschlag, Wolken und Wind, blättern Sie durch heute, morgen und übermorgen und lesen Sie darunter die Drei-Tage-Vorhersage für das Land. Jedes Land und jeder Tag hat eine eigene teilbare URL. Drei Themen:",
         groups: [
           { label: "Landeskarte & Ebenen", text: "Das ganze Land als eine Karte, mit umschaltbaren Ebenen für Temperatur, Regen, Wolken und Wind, sodass das Muster auf einen Blick sichtbar wird." },
-          { label: "Drei-Tage-Vorhersage", text: "Höchst-, Tiefstwerte, Bedingungen und Regenchance für heute, morgen und übermorgen — Karte und Kacheln wechseln gemeinsam, wenn Sie den Tag ändern." },
+          { label: "Drei-Tage-Vorhersage", text: "Höchst-, Tiefstwerte, Bedingungen und Regenchance für heute, morgen und übermorgen – Karte und Kacheln wechseln gemeinsam, wenn Sie den Tag ändern." },
           { label: "Teilbare Links", text: "Jedes Land und jeder Tag hat eine eigene URL (z. B. /weather-map-forecast/<land>/tomorrow), sodass eine bestimmte Karte gespeichert oder gesendet werden kann." },
         ],
       },
@@ -1094,7 +1094,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         lead: "Die Unwetter-Ansicht bündelt amtliche Warnungen nationaler Wetterdienste und eine modellbasierte Risiko-Einschätzung für Ihren Ort, sodass ein Blick genügt, um zu wissen, ob die kommenden Stunden Aufmerksamkeit brauchen. Sie führt mit aktiven Warnungen, dann das zugrunde liegende Sturm-, Wind- und Hitzerisiko. Drei Themen:",
         groups: [
           { label: "Amtliche Warnungen", text: "Aktive Warnungen von nationalen Diensten (DWD, NWS, JMA sowie MeteoAlarm in Europa), mit Schwere und dem abgedeckten Zeitfenster." },
-          { label: "Sturm- & Windrisiko", text: "Eine modellbasierte Einschätzung von Gewitterenergie und Sturmschadenpotenzial — so sehen Sie Risiko wachsen, bevor eine Warnung ergeht." },
+          { label: "Sturm- & Windrisiko", text: "Eine modellbasierte Einschätzung von Gewitterenergie und Sturmschadenpotenzial – so sehen Sie Risiko wachsen, bevor eine Warnung ergeht." },
           { label: "Hitze & mehr", text: "Hitzestress und weitere Gefahrensignale, die die amtlichen Warnungen zu einem vollständigeren Bild ergänzen." },
         ],
       },
@@ -1142,7 +1142,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         lead: "Die Reise-Ansicht beantwortet eine andere Frage als eine normale Vorhersage: nicht, wie das Wetter hier ist, sondern wo es gerade gut ist. Sie rankt Städte, Strände und Skigebiete nach Live-Bedingungen und lässt Sie Kandidaten vergleichen, sodass das Ziel zu Ihnen kommt. Drei Themen:",
         groups: [
           { label: "Gerade am besten", text: "Live-Schnellauswahl „bestes Wetter heute“ über Städte, Strände und Skigebiete, sodass ein Schönwetter-Ziel sofort auftaucht." },
-          { label: "Vergleichen", text: "Kandidaten-Ziele nebeneinander bei den Größen, die für eine Reise zählen — Wärme, Sonne und Regen." },
+          { label: "Vergleichen", text: "Kandidaten-Ziele nebeneinander bei den Größen, die für eine Reise zählen – Wärme, Sonne und Regen." },
           { label: "In der Nähe & entdecken", text: "Entdecken Sie Orte nahe einem Interessenpunkt, gerankt danach, wie angenehm das Wetter für draußen ist." },
         ],
       },
@@ -1183,11 +1183,11 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         ],
       },
       de: {
-        lead: "Der Wetter-Copilot lässt Sie in normaler Sprache nach der Vorhersage fragen — „brauche ich heute Nachmittag einen Schirm?“, „bester Tag diese Woche zum Zaunstreichen?“ — und antwortet aus Live-Modelldaten, statt Sie ein Diagramm lesen zu lassen. Neben Antworten zeigt er praktische Empfehlungen für Ihren Tag. Drei Themen:",
+        lead: "Der Wetter-Copilot lässt Sie in normaler Sprache nach der Vorhersage fragen – „brauche ich heute Nachmittag einen Schirm?“, „bester Tag diese Woche zum Zaunstreichen?“ – und antwortet aus Live-Modelldaten, statt Sie ein Diagramm lesen zu lassen. Neben Antworten zeigt er praktische Empfehlungen für Ihren Tag. Drei Themen:",
         groups: [
           { label: "Alles fragen", text: "Fragen in natürlicher Sprache zu Temperatur, Regen, Wind oder dem besten Zeitpunkt für eine Aktivität, direkt beantwortet." },
           { label: "Fundierte Antworten", text: "Antworten beruhen auf denselben Live-Wettermodell-Daten wie der Rest der App, nicht auf Raten." },
-          { label: "Empfehlungen", text: "Praktische Vorschläge für den Tag — wann losgehen, was mitnehmen — aus der aktuellen Vorhersage abgeleitet." },
+          { label: "Empfehlungen", text: "Praktische Vorschläge für den Tag – wann losgehen, was mitnehmen – aus der aktuellen Vorhersage abgeleitet." },
         ],
       },
     },

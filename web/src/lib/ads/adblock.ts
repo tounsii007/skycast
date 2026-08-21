@@ -156,14 +156,14 @@ const STRINGS: Record<string, AdblockStrings> = {
   },
   nl: {
     title: "Advertenties houden {brand} gratis",
-    body: "Het lijkt erop dat een adblocker onze advertenties verbergt. Ze zijn licht en zitten nooit in de weg — ze toestaan voor deze site houdt de app gratis voor iedereen.",
+    body: "Het lijkt erop dat een adblocker onze advertenties verbergt. Ze zijn licht en zitten nooit in de weg – ze toestaan voor deze site houdt de app gratis voor iedereen.",
     dismiss: "Begrepen",
     how: "Advertenties toestaan",
     howBody: "Klik op het icoon van je adblocker in de werkbalk, kies “Pauzeren” of “Advertenties op deze site toestaan” en herlaad de pagina.",
   },
   pl: {
     title: "Reklamy utrzymują {brand} za darmo",
-    body: "Wygląda na to, że bloker reklam ukrywa nasze reklamy. Są lekkie i nigdy nie przeszkadzają — zezwolenie na nie w tej witrynie utrzymuje aplikację darmową dla wszystkich.",
+    body: "Wygląda na to, że bloker reklam ukrywa nasze reklamy. Są lekkie i nigdy nie przeszkadzają – zezwolenie na nie w tej witrynie utrzymuje aplikację darmową dla wszystkich.",
     dismiss: "Rozumiem",
     how: "Jak zezwolić na reklamy",
     howBody: "Kliknij ikonę blokera reklam na pasku narzędzi, wybierz „Wstrzymaj” lub „Zezwól na reklamy w tej witrynie” i odśwież stronę.",
@@ -184,7 +184,7 @@ const STRINGS: Record<string, AdblockStrings> = {
   },
   tr: {
     title: "Reklamlar {brand} uygulamasını ücretsiz tutar",
-    body: "Bir reklam engelleyici reklamlarımızı gizliyor gibi görünüyor. Reklamlarımız hafiftir ve asla rahatsız etmez — bu siteye izin vermek uygulamayı herkes için ücretsiz tutar.",
+    body: "Bir reklam engelleyici reklamlarımızı gizliyor gibi görünüyor. Reklamlarımız hafiftir ve asla rahatsız etmez – bu siteye izin vermek uygulamayı herkes için ücretsiz tutar.",
     dismiss: "Anladım",
     how: "Reklamlara nasıl izin verilir",
     howBody: "Araç çubuğundaki reklam engelleyici simgesine tıklayın, “Duraklat” veya “Bu sitede reklamlara izin ver” seçeneğini seçin ve sayfayı yeniden yükleyin.",

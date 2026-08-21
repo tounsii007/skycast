@@ -9,7 +9,7 @@ export const DIST_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   de: {
     "dist.hourly.heading": `Stündliche Vorhersage nach Stadt`,
     "dist.hourly.intro": `Springen Sie direkt zur stündlichen Vorhersage für eine große Stadt.`,
-    "dist.travel.heading": `Beste Reisezeit — beliebte Reiseziele`,
+    "dist.travel.heading": `Beste Reisezeit – beliebte Reiseziele`,
     "dist.travel.intro": `Entdecken Sie die besten Monate für einen Besuch dieser beliebten Reiseziele.`,
     "dist.region.europe": `Europa`,
     "dist.region.northAmerica": `Nordamerika`,
@@ -69,7 +69,7 @@ export const DIST_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   nl: {
     "dist.hourly.heading": `Uurverwachting per stad`,
     "dist.hourly.intro": `Ga direct naar de uur-tot-uurverwachting voor een grote stad.`,
-    "dist.travel.heading": `Beste reistijd — populaire bestemmingen`,
+    "dist.travel.heading": `Beste reistijd – populaire bestemmingen`,
     "dist.travel.intro": `Ontdek de beste maanden om deze populaire bestemmingen te bezoeken.`,
     "dist.region.europe": `Europa`,
     "dist.region.northAmerica": `Noord-Amerika`,
@@ -81,7 +81,7 @@ export const DIST_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   pl: {
     "dist.hourly.heading": `Prognoza godzinowa według miast`,
     "dist.hourly.intro": `Przejdź od razu do prognozy godzinowej dla dużego miasta.`,
-    "dist.travel.heading": `Najlepszy czas na podróż — popularne kierunki`,
+    "dist.travel.heading": `Najlepszy czas na podróż – popularne kierunki`,
     "dist.travel.intro": `Odkryj najlepsze miesiące na odwiedzenie tych popularnych kierunków.`,
     "dist.region.europe": `Europa`,
     "dist.region.northAmerica": `Ameryka Północna`,
@@ -141,7 +141,7 @@ export const DIST_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   cs: {
     "dist.hourly.heading": `Hodinová předpověď podle měst`,
     "dist.hourly.intro": `Přejděte rovnou na hodinovou předpověď pro velké město.`,
-    "dist.travel.heading": `Nejlepší čas na návštěvu — oblíbené destinace`,
+    "dist.travel.heading": `Nejlepší čas na návštěvu – oblíbené destinace`,
     "dist.travel.intro": `Objevte nejlepší měsíce pro návštěvu těchto oblíbených destinací.`,
     "dist.region.europe": `Evropa`,
     "dist.region.northAmerica": `Severní Amerika`,
@@ -153,7 +153,7 @@ export const DIST_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   sk: {
     "dist.hourly.heading": `Hodinová predpoveď podľa miest`,
     "dist.hourly.intro": `Prejdite rovno na hodinovú predpoveď pre veľké mesto.`,
-    "dist.travel.heading": `Najlepší čas na návštevu — obľúbené destinácie`,
+    "dist.travel.heading": `Najlepší čas na návštevu – obľúbené destinácie`,
     "dist.travel.intro": `Objavte najlepšie mesiace na návštevu týchto obľúbených destinácií.`,
     "dist.region.europe": `Európa`,
     "dist.region.northAmerica": `Severná Amerika`,
@@ -165,7 +165,7 @@ export const DIST_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   hu: {
     "dist.hourly.heading": `Óránkénti előrejelzés városok szerint`,
     "dist.hourly.intro": `Ugrás közvetlenül egy nagyváros óráról órára szóló előrejelzéséhez.`,
-    "dist.travel.heading": `Legjobb utazási időszak — népszerű úti célok`,
+    "dist.travel.heading": `Legjobb utazási időszak – népszerű úti célok`,
     "dist.travel.intro": `Fedezze fel, mely hónapokban érdemes felkeresni ezeket a népszerű úti célokat.`,
     "dist.region.europe": `Európa`,
     "dist.region.northAmerica": `Észak-Amerika`,
@@ -177,7 +177,7 @@ export const DIST_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   sv: {
     "dist.hourly.heading": `Timprognos per stad`,
     "dist.hourly.intro": `Gå direkt till timme-för-timme-prognosen för en storstad.`,
-    "dist.travel.heading": `Bästa restid — populära resmål`,
+    "dist.travel.heading": `Bästa restid – populära resmål`,
     "dist.travel.intro": `Upptäck de bästa månaderna att besöka dessa populära resmål.`,
     "dist.region.europe": `Europa`,
     "dist.region.northAmerica": `Nordamerika`,
@@ -189,7 +189,7 @@ export const DIST_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   da: {
     "dist.hourly.heading": `Timeprognose efter by`,
     "dist.hourly.intro": `Gå direkte til time-for-time-prognosen for en storby.`,
-    "dist.travel.heading": `Bedste rejsetid — populære destinationer`,
+    "dist.travel.heading": `Bedste rejsetid – populære destinationer`,
     "dist.travel.intro": `Opdag de bedste måneder at besøge disse populære destinationer.`,
     "dist.region.europe": `Europa`,
     "dist.region.northAmerica": `Nordamerika`,
@@ -201,7 +201,7 @@ export const DIST_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   fi: {
     "dist.hourly.heading": `Tuntiennuste kaupungeittain`,
     "dist.hourly.intro": `Siirry suoraan suurkaupungin tunneittaiseen ennusteeseen.`,
-    "dist.travel.heading": `Paras matkustusaika — suositut kohteet`,
+    "dist.travel.heading": `Paras matkustusaika – suositut kohteet`,
     "dist.travel.intro": `Selvitä, mitkä ovat parhaat kuukaudet vierailla näissä suosituissa kohteissa.`,
     "dist.region.europe": `Eurooppa`,
     "dist.region.northAmerica": `Pohjois-Amerikka`,
@@ -213,7 +213,7 @@ export const DIST_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   nb: {
     "dist.hourly.heading": `Timesvarsel etter by`,
     "dist.hourly.intro": `Gå rett til time-for-time-varselet for en storby.`,
-    "dist.travel.heading": `Beste reisetid — populære reisemål`,
+    "dist.travel.heading": `Beste reisetid – populære reisemål`,
     "dist.travel.intro": `Oppdag de beste månedene å besøke disse populære reisemålene.`,
     "dist.region.europe": `Europa`,
     "dist.region.northAmerica": `Nord-Amerika`,
@@ -225,7 +225,7 @@ export const DIST_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   bg: {
     "dist.hourly.heading": `Почасова прогноза по градове`,
     "dist.hourly.intro": `Преминете направо към почасовата прогноза за голям град.`,
-    "dist.travel.heading": `Най-добро време за пътуване — популярни дестинации`,
+    "dist.travel.heading": `Най-добро време за пътуване – популярни дестинации`,
     "dist.travel.intro": `Открийте кои са най-добрите месеци за посещение на тези популярни дестинации.`,
     "dist.region.europe": `Европа`,
     "dist.region.northAmerica": `Северна Америка`,
@@ -237,7 +237,7 @@ export const DIST_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   hr: {
     "dist.hourly.heading": `Prognoza po satima za gradove`,
     "dist.hourly.intro": `Prijeđite izravno na prognozu po satima za veliki grad.`,
-    "dist.travel.heading": `Najbolje vrijeme za posjet — popularne destinacije`,
+    "dist.travel.heading": `Najbolje vrijeme za posjet – popularne destinacije`,
     "dist.travel.intro": `Otkrijte najbolje mjesece za posjet ovim popularnim destinacijama.`,
     "dist.region.europe": `Europa`,
     "dist.region.northAmerica": `Sjeverna Amerika`,
@@ -249,7 +249,7 @@ export const DIST_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   sl: {
     "dist.hourly.heading": `Urna napoved po mestih`,
     "dist.hourly.intro": `Pojdite naravnost na urno napoved za veliko mesto.`,
-    "dist.travel.heading": `Najboljši čas za obisk — priljubljene destinacije`,
+    "dist.travel.heading": `Najboljši čas za obisk – priljubljene destinacije`,
     "dist.travel.intro": `Odkrijte najboljše mesece za obisk teh priljubljenih destinacij.`,
     "dist.region.europe": `Evropa`,
     "dist.region.northAmerica": `Severna Amerika`,
@@ -261,7 +261,7 @@ export const DIST_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   lt: {
     "dist.hourly.heading": `Valandinė prognozė pagal miestus`,
     "dist.hourly.intro": `Pereikite tiesiai prie didmiesčio valandinės orų prognozės.`,
-    "dist.travel.heading": `Geriausias laikas keliauti — populiarios kryptys`,
+    "dist.travel.heading": `Geriausias laikas keliauti – populiarios kryptys`,
     "dist.travel.intro": `Sužinokite, kuriais mėnesiais geriausia aplankyti šias populiarias kryptis.`,
     "dist.region.europe": `Europa`,
     "dist.region.northAmerica": `Šiaurės Amerika`,
@@ -273,7 +273,7 @@ export const DIST_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   lv: {
     "dist.hourly.heading": `Stundu prognoze pa pilsētām`,
     "dist.hourly.intro": `Pārejiet tieši uz lielpilsētas stundu prognozi.`,
-    "dist.travel.heading": `Labākais laiks apmeklējumam — populāri galamērķi`,
+    "dist.travel.heading": `Labākais laiks apmeklējumam – populāri galamērķi`,
     "dist.travel.intro": `Uzziniet, kuri mēneši ir vislabākie, lai apmeklētu šos populāros galamērķus.`,
     "dist.region.europe": `Eiropa`,
     "dist.region.northAmerica": `Ziemeļamerika`,
@@ -285,7 +285,7 @@ export const DIST_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   et: {
     "dist.hourly.heading": `Tunniprognoos linnade kaupa`,
     "dist.hourly.intro": `Liigu otse suurlinna tunnipõhise prognoosi juurde.`,
-    "dist.travel.heading": `Parim reisiaeg — populaarsed sihtkohad`,
+    "dist.travel.heading": `Parim reisiaeg – populaarsed sihtkohad`,
     "dist.travel.intro": `Avasta, millised kuud sobivad kõige paremini nende populaarsete sihtkohtade külastamiseks.`,
     "dist.region.europe": `Euroopa`,
     "dist.region.northAmerica": `Põhja-Ameerika`,
@@ -309,7 +309,7 @@ export const DIST_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   is: {
     "dist.hourly.heading": `Klukkustundaspá eftir borgum`,
     "dist.hourly.intro": `Farðu beint í spá fyrir hverja klukkustund í stórborg.`,
-    "dist.travel.heading": `Besti tíminn til að heimsækja — vinsælir áfangastaðir`,
+    "dist.travel.heading": `Besti tíminn til að heimsækja – vinsælir áfangastaðir`,
     "dist.travel.intro": `Uppgötvaðu bestu mánuðina til að heimsækja þessa vinsælu áfangastaði.`,
     "dist.region.europe": `Evrópa`,
     "dist.region.northAmerica": `Norður-Ameríka`,
@@ -321,7 +321,7 @@ export const DIST_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   tr: {
     "dist.hourly.heading": `Şehre göre saatlik tahmin`,
     "dist.hourly.intro": `Büyük bir şehrin saatlik hava tahminine doğrudan gidin.`,
-    "dist.travel.heading": `Gezmek için en iyi zaman — popüler destinasyonlar`,
+    "dist.travel.heading": `Gezmek için en iyi zaman – popüler destinasyonlar`,
     "dist.travel.intro": `Bu popüler destinasyonları ziyaret etmek için en iyi ayları keşfedin.`,
     "dist.region.europe": `Avrupa`,
     "dist.region.northAmerica": `Kuzey Amerika`,

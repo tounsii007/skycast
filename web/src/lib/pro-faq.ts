@@ -357,7 +357,7 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
     groups: [
       { label: "Solar- & Windenergie", text: "Kurzwellige Solarstrahlung und eine PV-Ertragsschätzung, dazu Böen und 80-m-Wind für Turbinen- und Dachplanung." },
       { label: "Luftfahrt", text: "Flugkategorien VFR / MVFR / IFR / LIFR aus Wolkenuntergrenze und Sicht, dazu Gewitterenergie (CAPE), gedämpft durch die Regenwahrscheinlichkeit." },
-      { label: "Landwirtschaft & Boden", text: "Bodenfeuchte im Wurzelraum, Bodentemperatur in 6 cm, Referenz-Verdunstung (ET₀) und Dampfdruckdefizit (VPD) — mit klaren Hinweisen zu Gießen, Aussaat und Mähen." },
+      { label: "Landwirtschaft & Boden", text: "Bodenfeuchte im Wurzelraum, Bodentemperatur in 6 cm, Referenz-Verdunstung (ET₀) und Dampfdruckdefizit (VPD) – mit klaren Hinweisen zu Gießen, Aussaat und Mähen." },
       { label: "Marine", text: "Wellen- und Dünungshöhe für Küsten- und Offenwasser-Bedingungen." },
       { label: "Komfort & Atmosphäre", text: "Gefühlte Temperatur, Luftfeuchte, Luftdruck, Sichtweite und ein Waldbrand-Risikowert." },
     ],

@@ -136,11 +136,11 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
   },
   "nl": {
     "intro": {
-      "lead": "Elke verwachting is een beste gok, en de ene dag is die gok zekerder dan de andere. In plaats van één modelrun leest deze weergave een heel ensemble van leden — iets verschillende beginpunten die parallel worden gedraaid — en meet hoezeer ze het eens zijn. Als de leden dicht bij elkaar liggen, is de verwachting betrouwbaar; als ze uitwaaieren, behandel haar dan met voorzichtigheid. Alles uit het GEFS-ensemble van Open-Meteo, wereldwijd. Drie dingen om te controleren:",
+      "lead": "Elke verwachting is een beste gok, en de ene dag is die gok zekerder dan de andere. In plaats van één modelrun leest deze weergave een heel ensemble van leden – iets verschillende beginpunten die parallel worden gedraaid – en meet hoezeer ze het eens zijn. Als de leden dicht bij elkaar liggen, is de verwachting betrouwbaar; als ze uitwaaieren, behandel haar dan met voorzichtigheid. Alles uit het GEFS-ensemble van Open-Meteo, wereldwijd. Drie dingen om te controleren:",
       "groups": [
         {
           "label": "Betrouwbaarheid en spreiding",
-          "text": "Een betrouwbaarheidsbeoordeling hoog/gemiddeld/laag voor de komende dagen, op basis van de spreiding tussen de ensembleleden — het p10–p90-bereik van de dagelijkse maximumtemperatuur. Een smal bereik betekent dat de modellen het eens zijn; een breed bereik betekent echte onzekerheid."
+          "text": "Een betrouwbaarheidsbeoordeling hoog/gemiddeld/laag voor de komende dagen, op basis van de spreiding tussen de ensembleleden – het p10–p90-bereik van de dagelijkse maximumtemperatuur. Een smal bereik betekent dat de modellen het eens zijn; een breed bereik betekent echte onzekerheid."
         },
         {
           "label": "Onzekerheidskegel voor temperatuur",
@@ -148,7 +148,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Overeenstemming over regen",
-          "text": "Het aandeel leden dat een natte dag oplevert — een kans rechtstreeks uit de overeenstemming tussen de modellen in plaats van uit één enkele run, plus de mediane neerslag die het ensemble verwacht."
+          "text": "Het aandeel leden dat een natte dag oplevert – een kans rechtstreeks uit de overeenstemming tussen de modellen in plaats van uit één enkele run, plus de mediane neerslag die het ensemble verwacht."
         }
       ]
     },
@@ -159,21 +159,21 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Hoe moet ik de betrouwbaarheidsscore lezen?",
-        "a": "Hij komt uit de spreiding van de dagelijkse maximumtemperatuur tussen de ensembleleden — het p10–p90-bereik. Een spreiding onder ongeveer 2,5 °C is hoge betrouwbaarheid, tot ongeveer 5 °C is gemiddeld, en breder dan dat is laag. Een hoge betrouwbaarheid betekent dat het cijfer te vertrouwen is; een lage betekent dat je de hoofdverwachting als een van meerdere plausibele uitkomsten moet behandelen."
+        "a": "Hij komt uit de spreiding van de dagelijkse maximumtemperatuur tussen de ensembleleden – het p10–p90-bereik. Een spreiding onder ongeveer 2,5 °C is hoge betrouwbaarheid, tot ongeveer 5 °C is gemiddeld, en breder dan dat is laag. Een hoge betrouwbaarheid betekent dat het cijfer te vertrouwen is; een lage betekent dat je de hoofdverwachting als een van meerdere plausibele uitkomsten moet behandelen."
       },
       {
         "q": "Is de regenkans hetzelfde als op een normale verwachting?",
-        "a": "Hij wordt op de eerlijke manier afgeleid: het aandeel ensembleleden dat een natte dag oplevert op deze locatie. Een kans van 70% betekent dat ongeveer 7 op de 10 leden regen geven — een directe maat voor de overeenstemming tussen de modellen, niet het ja/nee van één enkele run. De mediane verwachte neerslag wordt ernaast getoond."
+        "a": "Hij wordt op de eerlijke manier afgeleid: het aandeel ensembleleden dat een natte dag oplevert op deze locatie. Een kans van 70% betekent dat ongeveer 7 op de 10 leden regen geven – een directe maat voor de overeenstemming tussen de modellen, niet het ja/nee van één enkele run. De mediane verwachte neerslag wordt ernaast getoond."
       }
     ]
   },
   "pl": {
     "intro": {
-      "lead": "Każda prognoza to najlepsze przypuszczenie, a w niektóre dni jest ono pewniejsze niż w inne. Zamiast jednego przebiegu modelu ten widok odczytuje cały zespół członków — nieco różne punkty startowe uruchamiane równolegle — i mierzy, na ile są ze sobą zgodni. Gdy członkowie skupiają się ciasno, prognoza jest wiarygodna; gdy się rozchodzą, traktuj ją ostrożnie. Wszystko z zespołu GEFS od Open-Meteo, na całym świecie. Trzy rzeczy do sprawdzenia:",
+      "lead": "Każda prognoza to najlepsze przypuszczenie, a w niektóre dni jest ono pewniejsze niż w inne. Zamiast jednego przebiegu modelu ten widok odczytuje cały zespół członków – nieco różne punkty startowe uruchamiane równolegle – i mierzy, na ile są ze sobą zgodni. Gdy członkowie skupiają się ciasno, prognoza jest wiarygodna; gdy się rozchodzą, traktuj ją ostrożnie. Wszystko z zespołu GEFS od Open-Meteo, na całym świecie. Trzy rzeczy do sprawdzenia:",
       "groups": [
         {
           "label": "Wiarygodność i rozrzut",
-          "text": "Odczyt wiarygodności — wysoka, średnia lub niska — na najbliższe dni, na podstawie rozrzutu między członkami zespołu, czyli zakresu p10–p90 dziennej temperatury maksymalnej. Wąski zakres oznacza zgodność modeli; szeroki — realną niepewność."
+          "text": "Odczyt wiarygodności – wysoka, średnia lub niska – na najbliższe dni, na podstawie rozrzutu między członkami zespołu, czyli zakresu p10–p90 dziennej temperatury maksymalnej. Wąski zakres oznacza zgodność modeli; szeroki – realną niepewność."
         },
         {
           "label": "Stożek niepewności temperatury",
@@ -181,7 +181,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Zgodność co do opadów",
-          "text": "Odsetek członków, u których wypada dzień z opadem — prawdopodobieństwo wprost ze zgodności modeli, a nie z pojedynczego przebiegu, plus mediana opadów, jakich spodziewa się zespół."
+          "text": "Odsetek członków, u których wypada dzień z opadem – prawdopodobieństwo wprost ze zgodności modeli, a nie z pojedynczego przebiegu, plus mediana opadów, jakich spodziewa się zespół."
         }
       ]
     },
@@ -192,11 +192,11 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Jak odczytywać ocenę wiarygodności?",
-        "a": "Wynika ona z rozrzutu dziennej temperatury maksymalnej między członkami zespołu — zakresu p10–p90. Rozrzut poniżej ~2,5 °C to wysoka wiarygodność, do ~5 °C — średnia, a większy — niska. Wysoka wiarygodność oznacza, że liczbie można ufać; niska — że główną prognozę należy traktować jako jeden z kilku prawdopodobnych wyników."
+        "a": "Wynika ona z rozrzutu dziennej temperatury maksymalnej między członkami zespołu – zakresu p10–p90. Rozrzut poniżej ~2,5 °C to wysoka wiarygodność, do ~5 °C – średnia, a większy – niska. Wysoka wiarygodność oznacza, że liczbie można ufać; niska – że główną prognozę należy traktować jako jeden z kilku prawdopodobnych wyników."
       },
       {
         "q": "Czy prawdopodobieństwo opadów jest takie samo jak w zwykłej prognozie?",
-        "a": "Jest wyliczane uczciwie: to odsetek członków zespołu, u których w danym miejscu wypada dzień z opadem. Prawdopodobieństwo 70% oznacza, że opady występują u mniej więcej 7 na 10 członków — bezpośrednia miara zgodności modeli, a nie odpowiedź „tak/nie” pojedynczego przebiegu. Obok pokazana jest mediana spodziewanych opadów."
+        "a": "Jest wyliczane uczciwie: to odsetek członków zespołu, u których w danym miejscu wypada dzień z opadem. Prawdopodobieństwo 70% oznacza, że opady występują u mniej więcej 7 na 10 członków – bezpośrednia miara zgodności modeli, a nie odpowiedź „tak/nie” pojedynczego przebiegu. Obok pokazana jest mediana spodziewanych opadów."
       }
     ]
   },
@@ -334,11 +334,11 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
   },
   "cs": {
     "intro": {
-      "lead": "Každá předpověď je nejlepší odhad a v některé dny je jistější než jindy. Místo jediného běhu modelu tento pohled čte celý ansámbl členů — mírně odlišné počáteční body spuštěné paralelně — a měří, nakolik se shodují. Když se členové těsně shlukují, předpověď je spolehlivá; když se rozbíhají, berte ji s opatrností. Vše z ansámblu GEFS od Open-Meteo, po celém světě. Tři věci ke kontrole:",
+      "lead": "Každá předpověď je nejlepší odhad a v některé dny je jistější než jindy. Místo jediného běhu modelu tento pohled čte celý ansámbl členů – mírně odlišné počáteční body spuštěné paralelně – a měří, nakolik se shodují. Když se členové těsně shlukují, předpověď je spolehlivá; když se rozbíhají, berte ji s opatrností. Vše z ansámblu GEFS od Open-Meteo, po celém světě. Tři věci ke kontrole:",
       "groups": [
         {
           "label": "Spolehlivost a rozptyl",
-          "text": "Odhad spolehlivosti — vysoká, střední, nebo nízká — pro nadcházející dny podle rozptylu mezi členy ansámblu, tedy rozsahu p10–p90 denního maxima. Úzký rozsah znamená shodu modelů; široký reálnou nejistotu."
+          "text": "Odhad spolehlivosti – vysoká, střední, nebo nízká – pro nadcházející dny podle rozptylu mezi členy ansámblu, tedy rozsahu p10–p90 denního maxima. Úzký rozsah znamená shodu modelů; široký reálnou nejistotu."
         },
         {
           "label": "Kužel nejistoty teploty",
@@ -346,7 +346,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Shoda ohledně srážek",
-          "text": "Podíl členů, u nichž vychází den se srážkami — pravděpodobnost přímo ze shody modelů, nikoli z jediného běhu, plus medián srážek, který ansámbl očekává."
+          "text": "Podíl členů, u nichž vychází den se srážkami – pravděpodobnost přímo ze shody modelů, nikoli z jediného běhu, plus medián srážek, který ansámbl očekává."
         }
       ]
     },
@@ -357,21 +357,21 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Jak číst hodnocení spolehlivosti?",
-        "a": "Vychází z rozptylu denního maxima mezi členy ansámblu — rozsahu p10–p90. Rozptyl pod ~2,5 °C je vysoká spolehlivost, do ~5 °C střední a širší nízká. Vysoká spolehlivost znamená, že číslu lze věřit; nízká, že hlavní předpověď je třeba brát jako jeden z několika pravděpodobných výsledků."
+        "a": "Vychází z rozptylu denního maxima mezi členy ansámblu – rozsahu p10–p90. Rozptyl pod ~2,5 °C je vysoká spolehlivost, do ~5 °C střední a širší nízká. Vysoká spolehlivost znamená, že číslu lze věřit; nízká, že hlavní předpověď je třeba brát jako jeden z několika pravděpodobných výsledků."
       },
       {
         "q": "Je pravděpodobnost srážek stejná jako u běžné předpovědi?",
-        "a": "Je odvozena poctivě: je to podíl členů ansámblu, u nichž v daném místě vychází den se srážkami. Pravděpodobnost 70 % znamená, že prší zhruba u 7 z 10 členů — přímá míra shody modelů, nikoli odpověď „ano/ne“ jediného běhu. Vedle je zobrazen medián očekávaných srážek."
+        "a": "Je odvozena poctivě: je to podíl členů ansámblu, u nichž v daném místě vychází den se srážkami. Pravděpodobnost 70 % znamená, že prší zhruba u 7 z 10 členů – přímá míra shody modelů, nikoli odpověď „ano/ne“ jediného běhu. Vedle je zobrazen medián očekávaných srážek."
       }
     ]
   },
   "sk": {
     "intro": {
-      "lead": "Každá predpoveď je najlepší odhad a v niektoré dni je istejšia než inokedy. Namiesto jediného behu modelu tento pohľad číta celý ansámbel členov — mierne odlišné počiatočné body spustené paralelne — a meria, nakoľko sa zhodujú. Keď sa členovia tesne zhlukujú, predpoveď je spoľahlivá; keď sa rozbiehajú, berte ju s opatrnosťou. Všetko z ansámblu GEFS od Open-Meteo, po celom svete. Tri veci na kontrolu:",
+      "lead": "Každá predpoveď je najlepší odhad a v niektoré dni je istejšia než inokedy. Namiesto jediného behu modelu tento pohľad číta celý ansámbel členov – mierne odlišné počiatočné body spustené paralelne – a meria, nakoľko sa zhodujú. Keď sa členovia tesne zhlukujú, predpoveď je spoľahlivá; keď sa rozbiehajú, berte ju s opatrnosťou. Všetko z ansámblu GEFS od Open-Meteo, po celom svete. Tri veci na kontrolu:",
       "groups": [
         {
           "label": "Spoľahlivosť a rozptyl",
-          "text": "Odhad spoľahlivosti — vysoká, stredná alebo nízka — na nadchádzajúce dni podľa rozptylu medzi členmi ansámblu, teda rozsahu p10–p90 denného maxima. Úzky rozsah znamená zhodu modelov; široký reálnu neistotu."
+          "text": "Odhad spoľahlivosti – vysoká, stredná alebo nízka – na nadchádzajúce dni podľa rozptylu medzi členmi ansámblu, teda rozsahu p10–p90 denného maxima. Úzky rozsah znamená zhodu modelov; široký reálnu neistotu."
         },
         {
           "label": "Kužeľ neistoty teploty",
@@ -379,7 +379,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Zhoda ohľadom zrážok",
-          "text": "Podiel členov, u ktorých vychádza deň so zrážkami — pravdepodobnosť priamo zo zhody modelov, nie z jediného behu, plus medián zrážok, ktorý ansámbel očakáva."
+          "text": "Podiel členov, u ktorých vychádza deň so zrážkami – pravdepodobnosť priamo zo zhody modelov, nie z jediného behu, plus medián zrážok, ktorý ansámbel očakáva."
         }
       ]
     },
@@ -390,21 +390,21 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Ako čítať hodnotenie spoľahlivosti?",
-        "a": "Vychádza z rozptylu denného maxima medzi členmi ansámblu — rozsahu p10–p90. Rozptyl pod ~2,5 °C je vysoká spoľahlivosť, do ~5 °C stredná a širší nízka. Vysoká spoľahlivosť znamená, že číslu možno veriť; nízka, že hlavnú predpoveď treba brať ako jeden z niekoľkých pravdepodobných výsledkov."
+        "a": "Vychádza z rozptylu denného maxima medzi členmi ansámblu – rozsahu p10–p90. Rozptyl pod ~2,5 °C je vysoká spoľahlivosť, do ~5 °C stredná a širší nízka. Vysoká spoľahlivosť znamená, že číslu možno veriť; nízka, že hlavnú predpoveď treba brať ako jeden z niekoľkých pravdepodobných výsledkov."
       },
       {
         "q": "Je pravdepodobnosť zrážok rovnaká ako pri bežnej predpovedi?",
-        "a": "Je odvodená poctivo: je to podiel členov ansámblu, u ktorých v danom mieste vychádza deň so zrážkami. Pravdepodobnosť 70 % znamená, že prší zhruba u 7 z 10 členov — priama miera zhody modelov, nie odpoveď „áno/nie“ jediného behu. Vedľa je zobrazený medián očakávaných zrážok."
+        "a": "Je odvodená poctivo: je to podiel členov ansámblu, u ktorých v danom mieste vychádza deň so zrážkami. Pravdepodobnosť 70 % znamená, že prší zhruba u 7 z 10 členov – priama miera zhody modelov, nie odpoveď „áno/nie“ jediného behu. Vedľa je zobrazený medián očakávaných zrážok."
       }
     ]
   },
   "hu": {
     "intro": {
-      "lead": "Minden előrejelzés egy megalapozott tipp, és egyes napokon biztosabb, mint máskor. Egyetlen modellfuttatás helyett ez a nézet egy egész ensemble-t olvas be tagokból — kissé eltérő kiindulási pontokat párhuzamosan futtatva —, és megméri, mennyire értenek egyet. Amikor a tagok szorosan összetömörülnek, az előrejelzés megbízható; amikor szétterülnek, kezelje óvatosan. Mindezt az Open-Meteo GEFS ensemble-ből, világszerte. Három dolgot érdemes megnézni:",
+      "lead": "Minden előrejelzés egy megalapozott tipp, és egyes napokon biztosabb, mint máskor. Egyetlen modellfuttatás helyett ez a nézet egy egész ensemble-t olvas be tagokból – kissé eltérő kiindulási pontokat párhuzamosan futtatva —, és megméri, mennyire értenek egyet. Amikor a tagok szorosan összetömörülnek, az előrejelzés megbízható; amikor szétterülnek, kezelje óvatosan. Mindezt az Open-Meteo GEFS ensemble-ből, világszerte. Három dolgot érdemes megnézni:",
       "groups": [
         {
           "label": "Megbízhatóság és szórás",
-          "text": "Magas/közepes/alacsony megbízhatósági értékelés a következő napokra, az ensemble tagjai közötti szórásból — a napi maximum p10–p90 tartományából. A szűk tartomány azt jelenti, hogy a modellek egyetértenek; a széles valódi bizonytalanságot jelent."
+          "text": "Magas/közepes/alacsony megbízhatósági értékelés a következő napokra, az ensemble tagjai közötti szórásból – a napi maximum p10–p90 tartományából. A szűk tartomány azt jelenti, hogy a modellek egyetértenek; a széles valódi bizonytalanságot jelent."
         },
         {
           "label": "Hőmérsékleti bizonytalansági tölcsér",
@@ -412,7 +412,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Csapadék-egyetértés",
-          "text": "Azon tagok aránya, amelyek csapadékos napot adnak — valószínűség közvetlenül a modellek egyetértéséből, nem egyetlen futtatásból, valamint az ensemble által várt medián csapadék."
+          "text": "Azon tagok aránya, amelyek csapadékos napot adnak – valószínűség közvetlenül a modellek egyetértéséből, nem egyetlen futtatásból, valamint az ensemble által várt medián csapadék."
         }
       ]
     },
@@ -423,21 +423,21 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Hogyan értelmezzem a megbízhatósági besorolást?",
-        "a": "A napi maximum ensemble tagok közötti szórásából származik — a p10–p90 tartományból. A körülbelül 2,5 °C alatti szórás magas megbízhatóság, körülbelül 5 °C-ig közepes, ennél szélesebb alacsony. A magas megbízhatóság azt jelenti, hogy a szám megbízható; az alacsony azt, hogy a fő előrejelzést tekintse több lehetséges kimenet egyikének."
+        "a": "A napi maximum ensemble tagok közötti szórásából származik – a p10–p90 tartományból. A körülbelül 2,5 °C alatti szórás magas megbízhatóság, körülbelül 5 °C-ig közepes, ennél szélesebb alacsony. A magas megbízhatóság azt jelenti, hogy a szám megbízható; az alacsony azt, hogy a fő előrejelzést tekintse több lehetséges kimenet egyikének."
       },
       {
         "q": "A csapadékvalószínűség ugyanaz, mint egy normál előrejelzésen?",
-        "a": "Becsületes módon származtatjuk: azon ensemble tagok aránya, amelyek csapadékos napot adnak ezen a helyen. A 70%-os valószínűség azt jelenti, hogy nagyjából 10 tagból 7 ad esőt — a modellek egyetértésének közvetlen mértéke, nem egyetlen futtatás igen/nem válasza. A várható medián csapadék mellette látható."
+        "a": "Becsületes módon származtatjuk: azon ensemble tagok aránya, amelyek csapadékos napot adnak ezen a helyen. A 70%-os valószínűség azt jelenti, hogy nagyjából 10 tagból 7 ad esőt – a modellek egyetértésének közvetlen mértéke, nem egyetlen futtatás igen/nem válasza. A várható medián csapadék mellette látható."
       }
     ]
   },
   "sv": {
     "intro": {
-      "lead": "Varje prognos är en kvalificerad gissning, och vissa dagar är gissningen säkrare än andra. I stället för en enda modellkörning läser den här vyn en hel ensemble av medlemmar — något olika utgångspunkter körda parallellt — och mäter hur mycket de är överens. När medlemmarna samlas tätt är prognosen tillförlitlig; när de sprider ut sig, hantera den med försiktighet. Allt från Open-Meteo GEFS-ensemblen, världen över. Tre saker att kontrollera:",
+      "lead": "Varje prognos är en kvalificerad gissning, och vissa dagar är gissningen säkrare än andra. I stället för en enda modellkörning läser den här vyn en hel ensemble av medlemmar – något olika utgångspunkter körda parallellt – och mäter hur mycket de är överens. När medlemmarna samlas tätt är prognosen tillförlitlig; när de sprider ut sig, hantera den med försiktighet. Allt från Open-Meteo GEFS-ensemblen, världen över. Tre saker att kontrollera:",
       "groups": [
         {
           "label": "Säkerhet och spridning",
-          "text": "En säkerhetsbedömning hög/medel/låg för de kommande dagarna, från spridningen mellan ensemblemedlemmarna — p10–p90-intervallet av dygnets högsta. Ett smalt intervall betyder att modellerna är överens; ett brett betyder verklig osäkerhet."
+          "text": "En säkerhetsbedömning hög/medel/låg för de kommande dagarna, från spridningen mellan ensemblemedlemmarna – p10–p90-intervallet av dygnets högsta. Ett smalt intervall betyder att modellerna är överens; ett brett betyder verklig osäkerhet."
         },
         {
           "label": "Osäkerhetskon för temperaturen",
@@ -445,7 +445,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Regnöverensstämmelse",
-          "text": "Andelen medlemmar som ger en regndag — en sannolikhet direkt från modellöverensstämmelse snarare än en enda körning, plus mediannederbörden som ensemblen förväntar sig."
+          "text": "Andelen medlemmar som ger en regndag – en sannolikhet direkt från modellöverensstämmelse snarare än en enda körning, plus mediannederbörden som ensemblen förväntar sig."
         }
       ]
     },
@@ -456,21 +456,21 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Hur ska jag tolka säkerhetsbedömningen?",
-        "a": "Den kommer från spridningen av dygnets högsta mellan ensemblemedlemmarna — p10–p90-intervallet. En spridning under ~2,5 °C är hög säkerhet, upp till ~5 °C är medel, och bredare än så är låg. Hög säkerhet betyder att siffran är pålitlig; låg betyder att du bör betrakta huvudprognosen som ett av flera rimliga utfall."
+        "a": "Den kommer från spridningen av dygnets högsta mellan ensemblemedlemmarna – p10–p90-intervallet. En spridning under ~2,5 °C är hög säkerhet, upp till ~5 °C är medel, och bredare än så är låg. Hög säkerhet betyder att siffran är pålitlig; låg betyder att du bör betrakta huvudprognosen som ett av flera rimliga utfall."
       },
       {
         "q": "Är regnsannolikheten densamma som på en vanlig prognos?",
-        "a": "Den härleds på det ärliga sättet: andelen ensemblemedlemmar som ger en regndag på den här platsen. En sannolikhet på 70 % betyder att ungefär 7 av 10 medlemmar ger regn — ett direkt mått på modellöverensstämmelse, inte en enda körnings ja/nej. Den förväntade mediannederbörden visas bredvid."
+        "a": "Den härleds på det ärliga sättet: andelen ensemblemedlemmar som ger en regndag på den här platsen. En sannolikhet på 70 % betyder att ungefär 7 av 10 medlemmar ger regn – ett direkt mått på modellöverensstämmelse, inte en enda körnings ja/nej. Den förväntade mediannederbörden visas bredvid."
       }
     ]
   },
   "da": {
     "intro": {
-      "lead": "Enhver prognose er et kvalificeret gæt, og nogle dage er gættet mere sikkert end andre. I stedet for én modelkørsel læser denne visning et helt ensemble af medlemmer — lidt forskellige udgangspunkter kørt parallelt — og måler, hvor meget de er enige. Når medlemmerne samler sig tæt, er prognosen pålidelig; når de spreder sig, skal den behandles med forsigtighed. Alt sammen fra Open-Meteo GEFS-ensemblet, verden over. Tre ting at tjekke:",
+      "lead": "Enhver prognose er et kvalificeret gæt, og nogle dage er gættet mere sikkert end andre. I stedet for én modelkørsel læser denne visning et helt ensemble af medlemmer – lidt forskellige udgangspunkter kørt parallelt – og måler, hvor meget de er enige. Når medlemmerne samler sig tæt, er prognosen pålidelig; når de spreder sig, skal den behandles med forsigtighed. Alt sammen fra Open-Meteo GEFS-ensemblet, verden over. Tre ting at tjekke:",
       "groups": [
         {
           "label": "Sikkerhed og spredning",
-          "text": "En sikkerhedsvurdering høj/middel/lav for de kommende dage, ud fra spredningen mellem ensemblemedlemmerne — p10–p90-intervallet af dagens højeste. Et smalt interval betyder, at modellerne er enige; et bredt betyder reel usikkerhed."
+          "text": "En sikkerhedsvurdering høj/middel/lav for de kommende dage, ud fra spredningen mellem ensemblemedlemmerne – p10–p90-intervallet af dagens højeste. Et smalt interval betyder, at modellerne er enige; et bredt betyder reel usikkerhed."
         },
         {
           "label": "Usikkerhedskegle for temperaturen",
@@ -478,7 +478,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Regnenighed",
-          "text": "Andelen af medlemmer, der giver en regndag — en sandsynlighed direkte fra modelenighed frem for en enkelt kørsel, plus den mediannedbør, ensemblet forventer."
+          "text": "Andelen af medlemmer, der giver en regndag – en sandsynlighed direkte fra modelenighed frem for en enkelt kørsel, plus den mediannedbør, ensemblet forventer."
         }
       ]
     },
@@ -489,21 +489,21 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Hvordan skal jeg læse sikkerhedsvurderingen?",
-        "a": "Den stammer fra spredningen af dagens højeste mellem ensemblemedlemmerne — p10–p90-intervallet. En spredning under ~2,5 °C er høj sikkerhed, op til ~5 °C er middel, og bredere end det er lav. Høj sikkerhed betyder, at tallet er troværdigt; lav betyder, at du skal betragte hovedprognosen som ét af flere sandsynlige udfald."
+        "a": "Den stammer fra spredningen af dagens højeste mellem ensemblemedlemmerne – p10–p90-intervallet. En spredning under ~2,5 °C er høj sikkerhed, op til ~5 °C er middel, og bredere end det er lav. Høj sikkerhed betyder, at tallet er troværdigt; lav betyder, at du skal betragte hovedprognosen som ét af flere sandsynlige udfald."
       },
       {
         "q": "Er regnsandsynligheden den samme som på en normal prognose?",
-        "a": "Den udledes på den ærlige måde: andelen af ensemblemedlemmer, der giver en regndag på dette sted. En sandsynlighed på 70 % betyder, at cirka 7 ud af 10 medlemmer giver regn — et direkte mål for modelenighed, ikke en enkelt kørsels ja/nej. Den forventede mediannedbør vises ved siden af."
+        "a": "Den udledes på den ærlige måde: andelen af ensemblemedlemmer, der giver en regndag på dette sted. En sandsynlighed på 70 % betyder, at cirka 7 ud af 10 medlemmer giver regn – et direkte mål for modelenighed, ikke en enkelt kørsels ja/nej. Den forventede mediannedbør vises ved siden af."
       }
     ]
   },
   "fi": {
     "intro": {
-      "lead": "Jokainen ennuste on valistunut arvaus, ja joinakin päivinä arvaus on varmempi kuin toisina. Yhden malliajon sijaan tämä näkymä lukee kokonaisen parvellisen jäseniä — hieman erilaisista lähtökohdista rinnakkain ajettuina — ja mittaa, kuinka yksimielisiä ne ovat. Kun jäsenet keskittyvät tiiviisti, ennuste on luotettava; kun ne hajaantuvat, suhtaudu siihen varauksella. Kaikki Open-Meteon GEFS-parviennusteesta, maailmanlaajuisesti. Kolme tarkistettavaa asiaa:",
+      "lead": "Jokainen ennuste on valistunut arvaus, ja joinakin päivinä arvaus on varmempi kuin toisina. Yhden malliajon sijaan tämä näkymä lukee kokonaisen parvellisen jäseniä – hieman erilaisista lähtökohdista rinnakkain ajettuina – ja mittaa, kuinka yksimielisiä ne ovat. Kun jäsenet keskittyvät tiiviisti, ennuste on luotettava; kun ne hajaantuvat, suhtaudu siihen varauksella. Kaikki Open-Meteon GEFS-parviennusteesta, maailmanlaajuisesti. Kolme tarkistettavaa asiaa:",
       "groups": [
         {
           "label": "Varmuus ja hajonta",
-          "text": "Korkea/kohtalainen/matala varmuusarvio tuleville päiville, joka perustuu parvijäsenten väliseen hajontaan — päivän ylimmän lämpötilan p10–p90-vaihteluväliin. Kapea väli tarkoittaa, että mallit ovat yksimielisiä; leveä tarkoittaa todellista epävarmuutta."
+          "text": "Korkea/kohtalainen/matala varmuusarvio tuleville päiville, joka perustuu parvijäsenten väliseen hajontaan – päivän ylimmän lämpötilan p10–p90-vaihteluväliin. Kapea väli tarkoittaa, että mallit ovat yksimielisiä; leveä tarkoittaa todellista epävarmuutta."
         },
         {
           "label": "Lämpötilan epävarmuuskeila",
@@ -511,7 +511,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Sateen yksimielisyys",
-          "text": "Niiden jäsenten osuus, jotka tuottavat sadepäivän — todennäköisyys suoraan mallien yksimielisyydestä yhden ajon sijaan, sekä parviennusteen odottama sademäärän mediaani."
+          "text": "Niiden jäsenten osuus, jotka tuottavat sadepäivän – todennäköisyys suoraan mallien yksimielisyydestä yhden ajon sijaan, sekä parviennusteen odottama sademäärän mediaani."
         }
       ]
     },
@@ -522,21 +522,21 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Miten varmuusluokitusta tulkitaan?",
-        "a": "Se perustuu päivän ylimmän lämpötilan hajontaan parvijäsenten kesken — p10–p90-vaihteluväliin. Alle noin 2,5 °C:n hajonta on korkea varmuus, noin 5 °C:een asti keskitaso, ja sitä leveämpi on matala. Korkea varmuus tarkoittaa, että luku on luotettava; matala tarkoittaa, että päällimmäistä ennustetta kannattaa pitää yhtenä useasta mahdollisesta lopputuloksesta."
+        "a": "Se perustuu päivän ylimmän lämpötilan hajontaan parvijäsenten kesken – p10–p90-vaihteluväliin. Alle noin 2,5 °C:n hajonta on korkea varmuus, noin 5 °C:een asti keskitaso, ja sitä leveämpi on matala. Korkea varmuus tarkoittaa, että luku on luotettava; matala tarkoittaa, että päällimmäistä ennustetta kannattaa pitää yhtenä useasta mahdollisesta lopputuloksesta."
       },
       {
         "q": "Onko sateen todennäköisyys sama kuin tavallisessa ennusteessa?",
-        "a": "Se johdetaan rehellisellä tavalla: niiden parvijäsenten osuutena, jotka tuottavat sadepäivän tässä paikassa. 70 %:n todennäköisyys tarkoittaa, että noin 7 jäsentä 10:stä tuottaa sadetta — suora mallien yksimielisyyden mittari, ei yhden ajon kyllä/ei. Odotettu sademäärän mediaani näytetään vieressä."
+        "a": "Se johdetaan rehellisellä tavalla: niiden parvijäsenten osuutena, jotka tuottavat sadepäivän tässä paikassa. 70 %:n todennäköisyys tarkoittaa, että noin 7 jäsentä 10:stä tuottaa sadetta – suora mallien yksimielisyyden mittari, ei yhden ajon kyllä/ei. Odotettu sademäärän mediaani näytetään vieressä."
       }
     ]
   },
   "nb": {
     "intro": {
-      "lead": "Enhver prognose er et kvalifisert gjett, og noen dager er gjettet sikrere enn andre. I stedet for én modellkjøring leser denne visningen et helt ensemble av medlemmer — litt ulike utgangspunkter kjørt parallelt — og måler hvor enige de er. Når medlemmene samler seg tett, er prognosen pålitelig; når de sprer seg, bør den behandles med forsiktighet. Alt fra Open-Meteo GEFS-ensemblet, verden over. Tre ting å sjekke:",
+      "lead": "Enhver prognose er et kvalifisert gjett, og noen dager er gjettet sikrere enn andre. I stedet for én modellkjøring leser denne visningen et helt ensemble av medlemmer – litt ulike utgangspunkter kjørt parallelt – og måler hvor enige de er. Når medlemmene samler seg tett, er prognosen pålitelig; når de sprer seg, bør den behandles med forsiktighet. Alt fra Open-Meteo GEFS-ensemblet, verden over. Tre ting å sjekke:",
       "groups": [
         {
           "label": "Sikkerhet og spredning",
-          "text": "En sikkerhetsvurdering høy/middels/lav for de kommende dagene, ut fra spredningen mellom ensemblemedlemmene — p10–p90-intervallet av dagens høyeste. Et smalt intervall betyr at modellene er enige; et bredt betyr reell usikkerhet."
+          "text": "En sikkerhetsvurdering høy/middels/lav for de kommende dagene, ut fra spredningen mellom ensemblemedlemmene – p10–p90-intervallet av dagens høyeste. Et smalt intervall betyr at modellene er enige; et bredt betyr reell usikkerhet."
         },
         {
           "label": "Usikkerhetskjegle for temperaturen",
@@ -544,7 +544,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Nedbørsenighet",
-          "text": "Andelen medlemmer som gir en nedbørsdag — en sannsynlighet direkte fra modellenighet i stedet for en enkelt kjøring, pluss mediannedbøren ensemblet forventer."
+          "text": "Andelen medlemmer som gir en nedbørsdag – en sannsynlighet direkte fra modellenighet i stedet for en enkelt kjøring, pluss mediannedbøren ensemblet forventer."
         }
       ]
     },
@@ -555,21 +555,21 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Hvordan skal jeg lese sikkerhetsvurderingen?",
-        "a": "Den kommer fra spredningen av dagens høyeste mellom ensemblemedlemmene — p10–p90-intervallet. En spredning under ~2,5 °C er høy sikkerhet, opptil ~5 °C er middels, og bredere enn det er lav. Høy sikkerhet betyr at tallet er til å stole på; lav betyr at du bør se på hovedprognosen som ett av flere sannsynlige utfall."
+        "a": "Den kommer fra spredningen av dagens høyeste mellom ensemblemedlemmene – p10–p90-intervallet. En spredning under ~2,5 °C er høy sikkerhet, opptil ~5 °C er middels, og bredere enn det er lav. Høy sikkerhet betyr at tallet er til å stole på; lav betyr at du bør se på hovedprognosen som ett av flere sannsynlige utfall."
       },
       {
         "q": "Er nedbørssannsynligheten den samme som på en vanlig prognose?",
-        "a": "Den utledes på den ærlige måten: andelen ensemblemedlemmer som gir en nedbørsdag på dette stedet. En sannsynlighet på 70 % betyr at rundt 7 av 10 medlemmer gir nedbør — et direkte mål på modellenighet, ikke en enkelt kjørings ja/nei. Den forventede mediannedbøren vises ved siden av."
+        "a": "Den utledes på den ærlige måten: andelen ensemblemedlemmer som gir en nedbørsdag på dette stedet. En sannsynlighet på 70 % betyr at rundt 7 av 10 medlemmer gir nedbør – et direkte mål på modellenighet, ikke en enkelt kjørings ja/nei. Den forventede mediannedbøren vises ved siden av."
       }
     ]
   },
   "bg": {
     "intro": {
-      "lead": "Всяка прогноза е най-доброто предположение, а в някои дни е по-сигурно, отколкото в други. Вместо едно изпълнение на модела този изглед чете цял ансамбъл от членове — леко различни начални точки, изпълнени паралелно — и измерва доколко са съгласни. Когато членовете се струпват плътно, прогнозата е надеждна; когато се разпръскват, приемайте я предпазливо. Всичко от ансамбъла GEFS на Open-Meteo, по целия свят. Три неща за проверка:",
+      "lead": "Всяка прогноза е най-доброто предположение, а в някои дни е по-сигурно, отколкото в други. Вместо едно изпълнение на модела този изглед чете цял ансамбъл от членове – леко различни начални точки, изпълнени паралелно – и измерва доколко са съгласни. Когато членовете се струпват плътно, прогнозата е надеждна; когато се разпръскват, приемайте я предпазливо. Всичко от ансамбъла GEFS на Open-Meteo, по целия свят. Три неща за проверка:",
       "groups": [
         {
           "label": "Надеждност и разсейване",
-          "text": "Оценка на надеждността — висока, средна или ниска — за следващите дни според разсейването между членовете на ансамбъла, тоест диапазона p10–p90 на дневния максимум. Тесен диапазон означава съгласие на моделите; широк — реална неопределеност."
+          "text": "Оценка на надеждността – висока, средна или ниска – за следващите дни според разсейването между членовете на ансамбъла, тоест диапазона p10–p90 на дневния максимум. Тесен диапазон означава съгласие на моделите; широк – реална неопределеност."
         },
         {
           "label": "Конус на неопределеност на температурата",
@@ -577,7 +577,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Съгласие за валежите",
-          "text": "Делът на членовете, при които се получава ден с валеж — вероятност направо от съгласието на моделите, а не от едно изпълнение, плюс медианата на валежа, който ансамбълът очаква."
+          "text": "Делът на членовете, при които се получава ден с валеж – вероятност направо от съгласието на моделите, а не от едно изпълнение, плюс медианата на валежа, който ансамбълът очаква."
         }
       ]
     },
@@ -588,21 +588,21 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Как да разчитам оценката за надеждност?",
-        "a": "Тя идва от разсейването на дневния максимум между членовете на ансамбъла — диапазона p10–p90. Разсейване под ~2,5 °C е висока надеждност, до ~5 °C — средна, а по-широко — ниска. Висока надеждност означава, че на числото може да се вярва; ниска — че основната прогноза трябва да се приема като един от няколко правдоподобни резултата."
+        "a": "Тя идва от разсейването на дневния максимум между членовете на ансамбъла – диапазона p10–p90. Разсейване под ~2,5 °C е висока надеждност, до ~5 °C – средна, а по-широко – ниска. Висока надеждност означава, че на числото може да се вярва; ниска – че основната прогноза трябва да се приема като един от няколко правдоподобни резултата."
       },
       {
         "q": "Същата ли е вероятността за валеж като при обикновена прогноза?",
-        "a": "Тя е изведена по честния начин: това е делът на членовете на ансамбъла, при които на това място се получава ден с валеж. Вероятност от 70% означава, че вали при приблизително 7 от 10 членове — пряка мярка за съгласието на моделите, а не отговор „да/не“ на едно изпълнение. До нея е показана медианата на очаквания валеж."
+        "a": "Тя е изведена по честния начин: това е делът на членовете на ансамбъла, при които на това място се получава ден с валеж. Вероятност от 70% означава, че вали при приблизително 7 от 10 членове – пряка мярка за съгласието на моделите, а не отговор „да/не“ на едно изпълнение. До нея е показана медианата на очаквания валеж."
       }
     ]
   },
   "hr": {
     "intro": {
-      "lead": "Svaka je prognoza najbolja procjena, a nekih je dana sigurnija nego drugih. Umjesto jednog prolaza modela, ovaj prikaz čita cijeli ansambl članova — malo drukčije početne točke pokrenute paralelno — i mjeri koliko se slažu. Kada se članovi usko grupiraju, prognoza je pouzdana; kada se razilaze, uzmite je s oprezom. Sve iz ansambla GEFS putem Open-Meteo, diljem svijeta. Tri stvari za provjeru:",
+      "lead": "Svaka je prognoza najbolja procjena, a nekih je dana sigurnija nego drugih. Umjesto jednog prolaza modela, ovaj prikaz čita cijeli ansambl članova – malo drukčije početne točke pokrenute paralelno – i mjeri koliko se slažu. Kada se članovi usko grupiraju, prognoza je pouzdana; kada se razilaze, uzmite je s oprezom. Sve iz ansambla GEFS putem Open-Meteo, diljem svijeta. Tri stvari za provjeru:",
       "groups": [
         {
           "label": "Pouzdanost i rasap",
-          "text": "Procjena pouzdanosti — visoka, srednja ili niska — za nadolazeće dane prema rasapu među članovima ansambla, odnosno rasponu p10–p90 dnevnog maksimuma. Uski raspon znači slaganje modela; široki stvarnu nesigurnost."
+          "text": "Procjena pouzdanosti – visoka, srednja ili niska – za nadolazeće dane prema rasapu među članovima ansambla, odnosno rasponu p10–p90 dnevnog maksimuma. Uski raspon znači slaganje modela; široki stvarnu nesigurnost."
         },
         {
           "label": "Stožac nesigurnosti temperature",
@@ -610,7 +610,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Slaganje o oborini",
-          "text": "Udio članova kod kojih ispada kišni dan — vjerojatnost izravno iz slaganja modela, a ne iz jednog prolaza, plus medijan oborine koji ansambl očekuje."
+          "text": "Udio članova kod kojih ispada kišni dan – vjerojatnost izravno iz slaganja modela, a ne iz jednog prolaza, plus medijan oborine koji ansambl očekuje."
         }
       ]
     },
@@ -621,21 +621,21 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Kako čitati ocjenu pouzdanosti?",
-        "a": "Proizlazi iz rasapa dnevnog maksimuma među članovima ansambla — raspona p10–p90. Rasap ispod ~2,5 °C visoka je pouzdanost, do ~5 °C srednja, a širi niska. Visoka pouzdanost znači da se broju može vjerovati; niska da glavnu prognozu treba shvatiti kao jedan od nekoliko vjerojatnih ishoda."
+        "a": "Proizlazi iz rasapa dnevnog maksimuma među članovima ansambla – raspona p10–p90. Rasap ispod ~2,5 °C visoka je pouzdanost, do ~5 °C srednja, a širi niska. Visoka pouzdanost znači da se broju može vjerovati; niska da glavnu prognozu treba shvatiti kao jedan od nekoliko vjerojatnih ishoda."
       },
       {
         "q": "Je li vjerojatnost oborine ista kao u uobičajenoj prognozi?",
-        "a": "Izvedena je pošteno: to je udio članova ansambla kod kojih na ovom mjestu ispada kišni dan. Vjerojatnost od 70% znači da kiša pada kod otprilike 7 od 10 članova — izravna mjera slaganja modela, a ne odgovor „da/ne“ jednog prolaza. Uz nju je prikazan medijan očekivane oborine."
+        "a": "Izvedena je pošteno: to je udio članova ansambla kod kojih na ovom mjestu ispada kišni dan. Vjerojatnost od 70% znači da kiša pada kod otprilike 7 od 10 članova – izravna mjera slaganja modela, a ne odgovor „da/ne“ jednog prolaza. Uz nju je prikazan medijan očekivane oborine."
       }
     ]
   },
   "sl": {
     "intro": {
-      "lead": "Vsaka napoved je najboljša ocena, nekatere dni pa je zanesljivejša kot druge. Namesto enega samega zagona modela ta pogled bere celoten ansambel članov — nekoliko različne začetne točke, izvedene vzporedno — in meri, koliko se ujemajo. Ko se člani tesno združijo, je napoved zanesljiva; ko se razpršijo, jo jemljite previdno. Vse iz ansambla GEFS prek Open-Meteo, po vsem svetu. Tri stvari za preverjanje:",
+      "lead": "Vsaka napoved je najboljša ocena, nekatere dni pa je zanesljivejša kot druge. Namesto enega samega zagona modela ta pogled bere celoten ansambel članov – nekoliko različne začetne točke, izvedene vzporedno – in meri, koliko se ujemajo. Ko se člani tesno združijo, je napoved zanesljiva; ko se razpršijo, jo jemljite previdno. Vse iz ansambla GEFS prek Open-Meteo, po vsem svetu. Tri stvari za preverjanje:",
       "groups": [
         {
           "label": "Zanesljivost in razpršenost",
-          "text": "Ocena zanesljivosti — visoka, srednja ali nizka — za prihodnje dni glede na razpršenost med člani ansambla, torej razpon p10–p90 dnevnega maksimuma. Ozek razpon pomeni ujemanje modelov; širok resnično negotovost."
+          "text": "Ocena zanesljivosti – visoka, srednja ali nizka – za prihodnje dni glede na razpršenost med člani ansambla, torej razpon p10–p90 dnevnega maksimuma. Ozek razpon pomeni ujemanje modelov; širok resnično negotovost."
         },
         {
           "label": "Stožec negotovosti temperature",
@@ -643,7 +643,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Ujemanje glede padavin",
-          "text": "Delež članov, pri katerih nastopi dan s padavinami — verjetnost neposredno iz ujemanja modelov, ne iz enega samega zagona, poleg tega mediana padavin, ki jih pričakuje ansambel."
+          "text": "Delež članov, pri katerih nastopi dan s padavinami – verjetnost neposredno iz ujemanja modelov, ne iz enega samega zagona, poleg tega mediana padavin, ki jih pričakuje ansambel."
         }
       ]
     },
@@ -654,21 +654,21 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Kako naj berem oceno zanesljivosti?",
-        "a": "Izhaja iz razpršenosti dnevnega maksimuma med člani ansambla — razpona p10–p90. Razpršenost pod ~2,5 °C je visoka zanesljivost, do ~5 °C srednja, širša pa nizka. Visoka zanesljivost pomeni, da je številki mogoče zaupati; nizka, da je treba glavno napoved razumeti kot enega od več verjetnih izidov."
+        "a": "Izhaja iz razpršenosti dnevnega maksimuma med člani ansambla – razpona p10–p90. Razpršenost pod ~2,5 °C je visoka zanesljivost, do ~5 °C srednja, širša pa nizka. Visoka zanesljivost pomeni, da je številki mogoče zaupati; nizka, da je treba glavno napoved razumeti kot enega od več verjetnih izidov."
       },
       {
         "q": "Je verjetnost padavin enaka kot pri običajni napovedi?",
-        "a": "Izpeljana je pošteno: je delež članov ansambla, pri katerih na tem mestu nastopi dan s padavinami. Verjetnost 70 % pomeni, da dežuje pri približno 7 od 10 članov — neposredna mera ujemanja modelov, ne odgovor „da/ne“ enega samega zagona. Ob njej je prikazana mediana pričakovanih padavin."
+        "a": "Izpeljana je pošteno: je delež članov ansambla, pri katerih na tem mestu nastopi dan s padavinami. Verjetnost 70 % pomeni, da dežuje pri približno 7 od 10 članov – neposredna mera ujemanja modelov, ne odgovor „da/ne“ enega samega zagona. Ob njej je prikazana mediana pričakovanih padavin."
       }
     ]
   },
   "lt": {
     "intro": {
-      "lead": "Kiekviena prognozė yra geriausias spėjimas, o kai kuriomis dienomis tas spėjimas tikresnis nei kitomis. Užuot rėmusis vienu modelio paleidimu, šis rodinys skaito visą narių ansamblį — šiek tiek skirtingus pradinius taškus, paleistus lygiagrečiai — ir matuoja, kiek jie sutaria. Kai nariai glaudžiai susitelkia, prognozė patikima; kai jie išsiskiria, vertinkite ją atsargiai. Viskas iš Open-Meteo GEFS ansamblio, visame pasaulyje. Trys dalykai, kuriuos verta patikrinti:",
+      "lead": "Kiekviena prognozė yra geriausias spėjimas, o kai kuriomis dienomis tas spėjimas tikresnis nei kitomis. Užuot rėmusis vienu modelio paleidimu, šis rodinys skaito visą narių ansamblį – šiek tiek skirtingus pradinius taškus, paleistus lygiagrečiai – ir matuoja, kiek jie sutaria. Kai nariai glaudžiai susitelkia, prognozė patikima; kai jie išsiskiria, vertinkite ją atsargiai. Viskas iš Open-Meteo GEFS ansamblio, visame pasaulyje. Trys dalykai, kuriuos verta patikrinti:",
       "groups": [
         {
           "label": "Patikimumas ir sklaida",
-          "text": "Aukšto/vidutinio/žemo patikimumo įvertis artimiausioms dienoms pagal sklaidą tarp ansamblio narių — dienos maksimumo p10–p90 diapazoną. Siauras diapazonas reiškia, kad modeliai sutaria; platus — tikrą neapibrėžtumą."
+          "text": "Aukšto/vidutinio/žemo patikimumo įvertis artimiausioms dienoms pagal sklaidą tarp ansamblio narių – dienos maksimumo p10–p90 diapazoną. Siauras diapazonas reiškia, kad modeliai sutaria; platus – tikrą neapibrėžtumą."
         },
         {
           "label": "Temperatūros neapibrėžtumo kūgis",
@@ -676,7 +676,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Lietaus sutarimas",
-          "text": "Narių, prognozuojančių lietingą dieną, dalis — tikimybė tiesiai iš modelių sutarimo, o ne iš vieno paleidimo, plius mediana kritulių, kurios tikisi ansamblis."
+          "text": "Narių, prognozuojančių lietingą dieną, dalis – tikimybė tiesiai iš modelių sutarimo, o ne iš vieno paleidimo, plius mediana kritulių, kurios tikisi ansamblis."
         }
       ]
     },
@@ -687,21 +687,21 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Kaip skaityti patikimumo įvertį?",
-        "a": "Jis kyla iš dienos maksimumo sklaidos tarp ansamblio narių — p10–p90 diapazono. Sklaida iki maždaug 2,5 °C yra aukštas patikimumas, iki maždaug 5 °C — vidutinis, o platesnė už tai — žemas. Aukštas patikimumas reiškia, kad skaičius patikimas; žemas — kad pagrindinę prognozę vertinkite kaip vieną iš kelių tikėtinų baigčių."
+        "a": "Jis kyla iš dienos maksimumo sklaidos tarp ansamblio narių – p10–p90 diapazono. Sklaida iki maždaug 2,5 °C yra aukštas patikimumas, iki maždaug 5 °C – vidutinis, o platesnė už tai – žemas. Aukštas patikimumas reiškia, kad skaičius patikimas; žemas – kad pagrindinę prognozę vertinkite kaip vieną iš kelių tikėtinų baigčių."
       },
       {
         "q": "Ar lietaus tikimybė yra tokia pati kaip įprastoje prognozėje?",
-        "a": "Ji išvesta sąžiningu būdu: kaip ansamblio narių, prognozuojančių lietingą dieną šioje vietoje, dalis. 70 % tikimybė reiškia, kad maždaug 7 iš 10 narių prognozuoja lietų — tiesioginis modelių sutarimo matas, o ne vieno paleidimo taip/ne. Greta parodoma mediana tikėtinų kritulių."
+        "a": "Ji išvesta sąžiningu būdu: kaip ansamblio narių, prognozuojančių lietingą dieną šioje vietoje, dalis. 70 % tikimybė reiškia, kad maždaug 7 iš 10 narių prognozuoja lietų – tiesioginis modelių sutarimo matas, o ne vieno paleidimo taip/ne. Greta parodoma mediana tikėtinų kritulių."
       }
     ]
   },
   "lv": {
     "intro": {
-      "lead": "Katra prognoze ir pamatots minējums, un dažās dienās minējums ir drošāks nekā citās. Viena modeļa palaidiena vietā šis skats nolasa veselu ansambli no locekļiem — nedaudz atšķirīgus sākumpunktus, kas palaisti paralēli — un mēra, cik lielā mērā tie saskan. Kad locekļi cieši sakopojas, prognoze ir uzticama; kad tie izkliedējas, izturieties pret to piesardzīgi. Viss no Open-Meteo GEFS ansambļa, visā pasaulē. Trīs lietas, ko pārbaudīt:",
+      "lead": "Katra prognoze ir pamatots minējums, un dažās dienās minējums ir drošāks nekā citās. Viena modeļa palaidiena vietā šis skats nolasa veselu ansambli no locekļiem – nedaudz atšķirīgus sākumpunktus, kas palaisti paralēli – un mēra, cik lielā mērā tie saskan. Kad locekļi cieši sakopojas, prognoze ir uzticama; kad tie izkliedējas, izturieties pret to piesardzīgi. Viss no Open-Meteo GEFS ansambļa, visā pasaulē. Trīs lietas, ko pārbaudīt:",
       "groups": [
         {
           "label": "Ticamība un izkliede",
-          "text": "Augstas/vidējas/zemas ticamības novērtējums tuvākajām dienām, no izkliedes starp ansambļa locekļiem — dienas maksimuma p10–p90 diapazona. Šaurs diapazons nozīmē, ka modeļi saskan; plats nozīmē reālu nenoteiktību."
+          "text": "Augstas/vidējas/zemas ticamības novērtējums tuvākajām dienām, no izkliedes starp ansambļa locekļiem – dienas maksimuma p10–p90 diapazona. Šaurs diapazons nozīmē, ka modeļi saskan; plats nozīmē reālu nenoteiktību."
         },
         {
           "label": "Temperatūras nenoteiktības konuss",
@@ -709,7 +709,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Lietus saskaņa",
-          "text": "To locekļu īpatsvars, kas dod lietainu dienu — varbūtība tieši no modeļu saskaņas, nevis no viena palaidiena, kā arī nokrišņu mediāna, ko ansamblis sagaida."
+          "text": "To locekļu īpatsvars, kas dod lietainu dienu – varbūtība tieši no modeļu saskaņas, nevis no viena palaidiena, kā arī nokrišņu mediāna, ko ansamblis sagaida."
         }
       ]
     },
@@ -720,21 +720,21 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Kā man vajadzētu interpretēt ticamības vērtējumu?",
-        "a": "Tas nāk no dienas maksimuma izkliedes starp ansambļa locekļiem — p10–p90 diapazona. Izkliede zem aptuveni 2,5 °C ir augsta ticamība, līdz aptuveni 5 °C ir vidēja, bet plašāka par to ir zema. Augsta ticamība nozīmē, ka skaitlis ir uzticams; zema nozīmē, ka galveno prognozi vajadzētu uzskatīt par vienu no vairākiem iespējamiem iznākumiem."
+        "a": "Tas nāk no dienas maksimuma izkliedes starp ansambļa locekļiem – p10–p90 diapazona. Izkliede zem aptuveni 2,5 °C ir augsta ticamība, līdz aptuveni 5 °C ir vidēja, bet plašāka par to ir zema. Augsta ticamība nozīmē, ka skaitlis ir uzticams; zema nozīmē, ka galveno prognozi vajadzētu uzskatīt par vienu no vairākiem iespējamiem iznākumiem."
       },
       {
         "q": "Vai lietus varbūtība ir tāda pati kā parastā prognozē?",
-        "a": "Tā tiek atvasināta godīgā veidā: to ansambļa locekļu īpatsvars, kas dod lietainu dienu šajā vietā. 70% varbūtība nozīmē, ka aptuveni 7 no 10 locekļiem dod lietu — tiešs modeļu saskaņas mērs, nevis viena palaidiena jā/nē. Sagaidāmā nokrišņu mediāna ir parādīta blakus."
+        "a": "Tā tiek atvasināta godīgā veidā: to ansambļa locekļu īpatsvars, kas dod lietainu dienu šajā vietā. 70% varbūtība nozīmē, ka aptuveni 7 no 10 locekļiem dod lietu – tiešs modeļu saskaņas mērs, nevis viena palaidiena jā/nē. Sagaidāmā nokrišņu mediāna ir parādīta blakus."
       }
     ]
   },
   "et": {
     "intro": {
-      "lead": "Iga prognoos on põhjendatud oletus ja mõnel päeval on oletus kindlam kui teisel. Ühe mudelijooksu asemel loeb see vaade terve ansambli liikmeid — veidi erinevad lähtepunktid, mis jooksevad paralleelselt — ja mõõdab, kui üksmeelsed nad on. Kui liikmed koonduvad tihedalt, on prognoos usaldusväärne; kui nad hajuvad, suhtu sellesse ettevaatusega. Kõik Open-Meteo GEFS-ansamblist, üle maailma. Kolm asja, mida vaadata:",
+      "lead": "Iga prognoos on põhjendatud oletus ja mõnel päeval on oletus kindlam kui teisel. Ühe mudelijooksu asemel loeb see vaade terve ansambli liikmeid – veidi erinevad lähtepunktid, mis jooksevad paralleelselt – ja mõõdab, kui üksmeelsed nad on. Kui liikmed koonduvad tihedalt, on prognoos usaldusväärne; kui nad hajuvad, suhtu sellesse ettevaatusega. Kõik Open-Meteo GEFS-ansamblist, üle maailma. Kolm asja, mida vaadata:",
       "groups": [
         {
           "label": "Kindlus ja hajuvus",
-          "text": "Kõrge/keskmise/madala kindluse hinnang lähipäevadeks, ansambli liikmete vahelisest hajuvusest — päeva maksimumi p10–p90 vahemikust. Kitsas vahemik tähendab, et mudelid on üksmeelsed; lai tähendab tõelist ebakindlust."
+          "text": "Kõrge/keskmise/madala kindluse hinnang lähipäevadeks, ansambli liikmete vahelisest hajuvusest – päeva maksimumi p10–p90 vahemikust. Kitsas vahemik tähendab, et mudelid on üksmeelsed; lai tähendab tõelist ebakindlust."
         },
         {
           "label": "Temperatuuri ebakindluse koonus",
@@ -742,7 +742,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Saju üksmeel",
-          "text": "Nende liikmete osakaal, kes annavad sajuse päeva — tõenäosus otse mudelite üksmeelest, mitte üksikjooksust, pluss mediaansademed, mida ansambel ootab."
+          "text": "Nende liikmete osakaal, kes annavad sajuse päeva – tõenäosus otse mudelite üksmeelest, mitte üksikjooksust, pluss mediaansademed, mida ansambel ootab."
         }
       ]
     },
@@ -753,11 +753,11 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Kuidas peaksin kindluse hinnangut lugema?",
-        "a": "See tuleneb päeva maksimumi hajuvusest ansambli liikmete lõikes — p10–p90 vahemikust. Hajuvus alla umbes 2,5 °C on kõrge kindlus, kuni umbes 5 °C on keskmine ja sellest laiem on madal. Kõrge kindlus tähendab, et arv on usaldusväärne; madal tähendab, et suhtu põhiprognoosi kui ühte mitmest tõenäolisest tulemusest."
+        "a": "See tuleneb päeva maksimumi hajuvusest ansambli liikmete lõikes – p10–p90 vahemikust. Hajuvus alla umbes 2,5 °C on kõrge kindlus, kuni umbes 5 °C on keskmine ja sellest laiem on madal. Kõrge kindlus tähendab, et arv on usaldusväärne; madal tähendab, et suhtu põhiprognoosi kui ühte mitmest tõenäolisest tulemusest."
       },
       {
         "q": "Kas saju tõenäosus on sama mis tavalisel prognoosil?",
-        "a": "See tuletatakse ausal viisil: nende ansambli liikmete osakaaluna, kes annavad selles kohas sajuse päeva. 70% tõenäosus tähendab, et ligikaudu 7 liiget 10-st annab vihma — mudelite üksmeele otsene mõõt, mitte üksikjooksu jah/ei. Oodatav mediaansademe hulk on näidatud kõrval."
+        "a": "See tuletatakse ausal viisil: nende ansambli liikmete osakaaluna, kes annavad selles kohas sajuse päeva. 70% tõenäosus tähendab, et ligikaudu 7 liiget 10-st annab vihma – mudelite üksmeele otsene mõõt, mitte üksikjooksu jah/ei. Oodatav mediaansademe hulk on näidatud kõrval."
       }
     ]
   },
@@ -796,11 +796,11 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
   },
   "is": {
     "intro": {
-      "lead": "Sérhver spá er upplýst ágiskun, og suma daga er ágiskunin öruggari en aðra. Í stað einnar líkanakeyrslu les þessi sýn heila safnspá af stökum — örlítið ólíka upphafsstaði keyrða samhliða — og mælir hversu sammála þau eru. Þegar stökin þjappast þétt saman er spáin áreiðanleg; þegar þau dreifast skaltu taka henni með varúð. Allt úr Open-Meteo GEFS-safnspánni, um allan heim. Þrennt til að skoða:",
+      "lead": "Sérhver spá er upplýst ágiskun, og suma daga er ágiskunin öruggari en aðra. Í stað einnar líkanakeyrslu les þessi sýn heila safnspá af stökum – örlítið ólíka upphafsstaði keyrða samhliða – og mælir hversu sammála þau eru. Þegar stökin þjappast þétt saman er spáin áreiðanleg; þegar þau dreifast skaltu taka henni með varúð. Allt úr Open-Meteo GEFS-safnspánni, um allan heim. Þrennt til að skoða:",
       "groups": [
         {
           "label": "Vissa og dreifing",
-          "text": "Mat á vissu — mikil/miðlungs/lítil — fyrir næstu daga, út frá dreifingunni milli spástakanna — p10–p90-bili hámarkshita dagsins. Þröngt bil þýðir að líkönin eru sammála; breitt þýðir raunverulega óvissu."
+          "text": "Mat á vissu – mikil/miðlungs/lítil – fyrir næstu daga, út frá dreifingunni milli spástakanna – p10–p90-bili hámarkshita dagsins. Þröngt bil þýðir að líkönin eru sammála; breitt þýðir raunverulega óvissu."
         },
         {
           "label": "Óvissukeila fyrir hita",
@@ -808,7 +808,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Úrkomusamræmi",
-          "text": "Hlutfall stakanna sem gefa úrkomudag — líkur beint út frá samræmi líkana frekar en einni keyrslu, auk miðgildis úrkomu sem safnspáin gerir ráð fyrir."
+          "text": "Hlutfall stakanna sem gefa úrkomudag – líkur beint út frá samræmi líkana frekar en einni keyrslu, auk miðgildis úrkomu sem safnspáin gerir ráð fyrir."
         }
       ]
     },
@@ -819,21 +819,21 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Hvernig á ég að lesa vissumatið?",
-        "a": "Það kemur frá dreifingu hámarkshita dagsins milli spástakanna — p10–p90-bilinu. Dreifing undir um 2,5 °C er mikil vissa, allt að um 5 °C er miðlungs, og breiðari en það er lítil. Mikil vissa þýðir að talan er traust; lítil þýðir að þú ættir að líta á aðalspána sem eina af nokkrum líklegum niðurstöðum."
+        "a": "Það kemur frá dreifingu hámarkshita dagsins milli spástakanna – p10–p90-bilinu. Dreifing undir um 2,5 °C er mikil vissa, allt að um 5 °C er miðlungs, og breiðari en það er lítil. Mikil vissa þýðir að talan er traust; lítil þýðir að þú ættir að líta á aðalspána sem eina af nokkrum líklegum niðurstöðum."
       },
       {
         "q": "Eru líkur á úrkomu þær sömu og á venjulegri spá?",
-        "a": "Þær eru leiddar á heiðarlegan hátt: hlutfall spástaka sem gefa úrkomudag á þessum stað. 70 % líkur þýða að um það bil 7 af hverjum 10 stökum gefa úrkomu — bein mæling á samræmi líkana, ekki já/nei einnar keyrslu. Væntanlegt miðgildi úrkomu er sýnt við hliðina."
+        "a": "Þær eru leiddar á heiðarlegan hátt: hlutfall spástaka sem gefa úrkomudag á þessum stað. 70 % líkur þýða að um það bil 7 af hverjum 10 stökum gefa úrkomu – bein mæling á samræmi líkana, ekki já/nei einnar keyrslu. Væntanlegt miðgildi úrkomu er sýnt við hliðina."
       }
     ]
   },
   "tr": {
     "intro": {
-      "lead": "Her tahmin bir en iyi tahmindir ve bazı günler bu tahmin diğerlerinden daha kesindir. Bu görünüm, tek bir model çalıştırması yerine tüm bir üye kümesini — paralel çalıştırılan, biraz farklı başlangıç noktalarını — okur ve bunların ne kadar uyuştuğunu ölçer. Üyeler sıkıca kümelendiğinde tahmin güvenilirdir; ayrıştıklarında temkinli yaklaşın. Tümü Open-Meteo GEFS kümesinden, dünya genelinde. Kontrol edilecek üç şey:",
+      "lead": "Her tahmin bir en iyi tahmindir ve bazı günler bu tahmin diğerlerinden daha kesindir. Bu görünüm, tek bir model çalıştırması yerine tüm bir üye kümesini – paralel çalıştırılan, biraz farklı başlangıç noktalarını – okur ve bunların ne kadar uyuştuğunu ölçer. Üyeler sıkıca kümelendiğinde tahmin güvenilirdir; ayrıştıklarında temkinli yaklaşın. Tümü Open-Meteo GEFS kümesinden, dünya genelinde. Kontrol edilecek üç şey:",
       "groups": [
         {
           "label": "Güvenilirlik ve yayılım",
-          "text": "Önümüzdeki günler için, küme üyeleri arasındaki yayılımdan — günlük en yüksek sıcaklığın p10–p90 aralığından — gelen yüksek/orta/düşük bir güvenilirlik değeri. Dar bir aralık modellerin uyuştuğu, geniş bir aralık ise gerçek belirsizlik anlamına gelir."
+          "text": "Önümüzdeki günler için, küme üyeleri arasındaki yayılımdan – günlük en yüksek sıcaklığın p10–p90 aralığından – gelen yüksek/orta/düşük bir güvenilirlik değeri. Dar bir aralık modellerin uyuştuğu, geniş bir aralık ise gerçek belirsizlik anlamına gelir."
         },
         {
           "label": "Sıcaklık belirsizlik konisi",
@@ -841,7 +841,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Yağmur uyumu",
-          "text": "Yağmurlu bir gün üreten üyelerin oranı — tek bir çalıştırmadan değil, doğrudan model uyumundan gelen bir olasılık, ayrıca kümenin beklediği medyan yağış."
+          "text": "Yağmurlu bir gün üreten üyelerin oranı – tek bir çalıştırmadan değil, doğrudan model uyumundan gelen bir olasılık, ayrıca kümenin beklediği medyan yağış."
         }
       ]
     },
@@ -852,11 +852,11 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Güvenilirlik derecesini nasıl okumalıyım?",
-        "a": "Günlük en yüksek sıcaklığın küme üyeleri arasındaki yayılımından — p10–p90 aralığından — gelir. Yaklaşık 2,5 °C altındaki bir yayılım yüksek güvenilirlik, yaklaşık 5 °C'ye kadar orta, bundan daha geniş olan ise düşüktür. Yüksek güvenilirlik sayının güvenilir olduğu, düşük ise ana tahmini birkaç olası sonuçtan biri olarak değerlendirmeniz gerektiği anlamına gelir."
+        "a": "Günlük en yüksek sıcaklığın küme üyeleri arasındaki yayılımından – p10–p90 aralığından – gelir. Yaklaşık 2,5 °C altındaki bir yayılım yüksek güvenilirlik, yaklaşık 5 °C'ye kadar orta, bundan daha geniş olan ise düşüktür. Yüksek güvenilirlik sayının güvenilir olduğu, düşük ise ana tahmini birkaç olası sonuçtan biri olarak değerlendirmeniz gerektiği anlamına gelir."
       },
       {
         "q": "Yağmur olasılığı normal bir tahmindekiyle aynı mı?",
-        "a": "Dürüst yolla türetilir: bu konumda yağmurlu bir gün üreten küme üyelerinin oranı. %70 olasılık, kabaca 10 üyeden 7'sinin yağmur ürettiği anlamına gelir — tek bir çalıştırmanın evet/hayır'ı değil, doğrudan model uyumunun bir ölçüsü. Beklenen medyan yağış yanında gösterilir."
+        "a": "Dürüst yolla türetilir: bu konumda yağmurlu bir gün üreten küme üyelerinin oranı. %70 olasılık, kabaca 10 üyeden 7'sinin yağmur ürettiği anlamına gelir – tek bir çalıştırmanın evet/hayır'ı değil, doğrudan model uyumunun bir ölçüsü. Beklenen medyan yağış yanında gösterilir."
       }
     ]
   },

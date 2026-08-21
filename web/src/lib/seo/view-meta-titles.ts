@@ -25,11 +25,11 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flight: "Aviation Weather — METAR, TAF & Flight Category",
   },
   de: {
-    hourly: "Stündliches Wetter — 48 Stunden im Überblick",
-    copilot: "KI-Wetter-Copilot — Fragen zum Wetter stellen",
-    pro: "Profi-Wetter — Solar, Landwirtschaft & Marine",
-    severe: "Unwetter & Warnungen — aktuelle Sturmwarnungen",
-    flight: "Flugwetter — METAR, TAF & Flugkategorie",
+    hourly: "Stündliches Wetter – 48 Stunden im Überblick",
+    copilot: "KI-Wetter-Copilot – Fragen zum Wetter stellen",
+    pro: "Profi-Wetter – Solar, Landwirtschaft & Marine",
+    severe: "Unwetter & Warnungen – aktuelle Sturmwarnungen",
+    flight: "Flugwetter – METAR, TAF & Flugkategorie",
   },
   fr: {
     hourly: "Météo heure par heure — les 48 prochaines heures",

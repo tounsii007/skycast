@@ -27,8 +27,8 @@ export const COMPARE_CONTEXT_DATA: Partial<Record<PageLang, CompareContextDict>>
   },
   de: {
     oppositeHemisphere: [
-      "{a} und {b} liegen auf gegenüberliegenden Erdhalbkugeln, rund {km} km voneinander entfernt: Hochsommer am einen Ort ist Hochwinter am anderen — die Tabelle unten vergleicht also zwei entgegengesetzte Jahreshälften.",
-      "Entgegengesetzte Erdhalbkugeln, etwa {km} km auseinander — die Jahreszeiten in {a} und {b} laufen gegeneinander, und deshalb kann der eine Ort gerade seinen wärmsten Monat haben, während der andere in seinem kältesten steckt.",
+      "{a} und {b} liegen auf gegenüberliegenden Erdhalbkugeln, rund {km} km voneinander entfernt: Hochsommer am einen Ort ist Hochwinter am anderen – die Tabelle unten vergleicht also zwei entgegengesetzte Jahreshälften.",
+      "Entgegengesetzte Erdhalbkugeln, etwa {km} km auseinander – die Jahreszeiten in {a} und {b} laufen gegeneinander, und deshalb kann der eine Ort gerade seinen wärmsten Monat haben, während der andere in seinem kältesten steckt.",
     ],
     sameLatitude: [
       "{a} und {b} liegen bis auf {latDiff}° auf derselben geografischen Breite, rund {km} km voneinander entfernt. Über beiden nimmt die Sonne denselben Lauf; was unten abweicht, kommt von Luftmassen, Höhenlage und Meer und nicht von der Geometrie.",
@@ -36,13 +36,13 @@ export const COMPARE_CONTEXT_DATA: Partial<Record<PageLang, CompareContextDict>>
     ],
     latitudeGap: [
       "{near} liegt {latDiff}° näher am Äquator als {far}, rund {km} km entfernt, und das schlägt sich in einem flacheren Jahresgang nieder: Die Tageslänge in {near} schwankt zwischen dem längsten und dem kürzesten Tag um {nearSwing} Stunden, in {far} dagegen um {farSwing} Stunden.",
-      "Zwischen beiden liegen rund {km} km und {latDiff}° geografische Breite — genug, dass die Mittagssonne zur Sommersonnenwende über {near} auf {nearMaxElev}° steigt, über {far} aber nur auf {farMaxElev}°, und dass das Jahr am einen Ort um {nearSwing} Stunden Tageslicht schwankt, am anderen um {farSwing} Stunden.",
+      "Zwischen beiden liegen rund {km} km und {latDiff}° geografische Breite – genug, dass die Mittagssonne zur Sommersonnenwende über {near} auf {nearMaxElev}° steigt, über {far} aber nur auf {farMaxElev}°, und dass das Jahr am einen Ort um {nearSwing} Stunden Tageslicht schwankt, am anderen um {farSwing} Stunden.",
     ],
   },
   nl: {
     oppositeHemisphere: [
       "{a} en {b} liggen op tegenovergestelde halfronden, ongeveer {km} km uit elkaar: hoogzomer op de ene plek is hartje winter op de andere, dus de tabel hieronder vergelijkt twee tegenovergestelde helften van het jaar.",
-      "Tegenovergestelde halfronden, ruwweg {km} km uit elkaar — de seizoenen in {a} en {b} lopen tegen elkaar in, en daarom kan het op de ene plek de warmste maand van het jaar zijn terwijl het op de andere de koudste is.",
+      "Tegenovergestelde halfronden, ruwweg {km} km uit elkaar – de seizoenen in {a} en {b} lopen tegen elkaar in, en daarom kan het op de ene plek de warmste maand van het jaar zijn terwijl het op de andere de koudste is.",
     ],
     sameLatitude: [
       "{a} en {b} liggen op {latDiff}° na op dezelfde breedtegraad, ongeveer {km} km uit elkaar. De zon beschrijft boven allebei dezelfde baan; wat hieronder verschilt, komt van luchtmassa's, hoogteligging en de zee, niet van de geometrie.",
@@ -50,13 +50,13 @@ export const COMPARE_CONTEXT_DATA: Partial<Record<PageLang, CompareContextDict>>
     ],
     latitudeGap: [
       "{near} ligt {latDiff}° dichter bij de evenaar dan {far}, op zo'n {km} km afstand, en dat levert een vlakker jaar op: de daglengte in {near} scheelt {nearSwing} uur tussen de langste en de kortste dag, tegen {farSwing} uur in {far}.",
-      "De twee liggen zo'n {km} km en {latDiff}° breedte uit elkaar — genoeg om de middagzon midden in de zomer boven {near} tot {nearMaxElev}° te laten klimmen en boven {far} tot niet meer dan {farMaxElev}°, en om de daglengte op de ene plek {nearSwing} uur te laten schelen over het jaar, tegen {farSwing} uur op de andere.",
+      "De twee liggen zo'n {km} km en {latDiff}° breedte uit elkaar – genoeg om de middagzon midden in de zomer boven {near} tot {nearMaxElev}° te laten klimmen en boven {far} tot niet meer dan {farMaxElev}°, en om de daglengte op de ene plek {nearSwing} uur te laten schelen over het jaar, tegen {farSwing} uur op de andere.",
     ],
   },
   sv: {
     oppositeHemisphere: [
       "{a} och {b} ligger på var sitt halvklot, ungefär {km} km från varandra: högsommar på den ena platsen är midvinter på den andra, så tabellen nedan jämför två motsatta halvor av året.",
-      "Motsatta halvklot, runt {km} km isär — årstiderna i {a} och {b} löper åt motsatta håll, och därför kan den ena platsen befinna sig i sin varmaste månad medan den andra är i sin kallaste.",
+      "Motsatta halvklot, runt {km} km isär – årstiderna i {a} och {b} löper åt motsatta håll, och därför kan den ena platsen befinna sig i sin varmaste månad medan den andra är i sin kallaste.",
     ],
     sameLatitude: [
       "{a} och {b} ligger på samma breddgrad så när som på {latDiff}°, ungefär {km} km från varandra. Solen går samma bana över båda, så det som skiljer dem nedan kommer från luftmassor, höjdläge och havet snarare än från geometrin.",
@@ -64,41 +64,41 @@ export const COMPARE_CONTEXT_DATA: Partial<Record<PageLang, CompareContextDict>>
     ],
     latitudeGap: [
       "{near} ligger {latDiff}° närmare ekvatorn än {far}, på runt {km} km avstånd, och det visar sig som ett flackare år: dagslängden i {near} varierar med {nearSwing} timmar mellan den längsta och den kortaste dagen, mot {farSwing} timmar i {far}.",
-      "Mellan de två ligger runt {km} km och {latDiff}° i breddgrad — nog för att middagssolen vid midsommar ska klättra till {nearMaxElev}° över {near} men bara {farMaxElev}° över {far}, och för att året ska pendla med {nearSwing} timmar dagsljus på den ena platsen mot {farSwing} timmar på den andra.",
+      "Mellan de två ligger runt {km} km och {latDiff}° i breddgrad – nog för att middagssolen vid midsommar ska klättra till {nearMaxElev}° över {near} men bara {farMaxElev}° över {far}, och för att året ska pendla med {nearSwing} timmar dagsljus på den ena platsen mot {farSwing} timmar på den andra.",
     ],
   },
   da: {
     oppositeHemisphere: [
       "{a} og {b} ligger på hver sin halvkugle, omkring {km} km fra hinanden: når det er midsommer det ene sted, er det midvinter det andet, så tabellen nedenfor sammenligner modsatte halvdele af året.",
-      "Modsatte halvkugler og cirka {km} km imellem — årstiderne i {a} og {b} er modsatrettede, og derfor kan det ene sted være i sin varmeste måned, mens det andet er i sin koldeste.",
+      "Modsatte halvkugler og cirka {km} km imellem – årstiderne i {a} og {b} er modsatrettede, og derfor kan det ene sted være i sin varmeste måned, mens det andet er i sin koldeste.",
     ],
     sameLatitude: [
-      "{a} og {b} ligger på stort set samme breddegrad — kun {latDiff}° skiller dem — og omkring {km} km fra hinanden. Solen gør det samme over dem begge, så det, der adskiller dem nedenfor, kommer fra luftmasser, højde og hav og ikke fra geometrien.",
+      "{a} og {b} ligger på stort set samme breddegrad – kun {latDiff}° skiller dem – og omkring {km} km fra hinanden. Solen gør det samme over dem begge, så det, der adskiller dem nedenfor, kommer fra luftmasser, højde og hav og ikke fra geometrien.",
       "Der er kun {latDiff}° breddeforskel mellem {a} og {b}, selv om afstanden er omkring {km} km. Dagene er lige lange begge steder året igennem; alt, hvad der adskiller dem nedenfor, er vejr og ikke astronomi.",
     ],
     latitudeGap: [
       "{near} ligger {latDiff}° tættere på ækvator end {far}, med omkring {km} km imellem dem, og det giver et fladere år: daglængden i {near} svinger med {nearSwing} timer mellem årets længste og korteste dag, mod {farSwing} timer i {far}.",
-      "De to steder ligger cirka {km} km og {latDiff}° i breddegrad fra hinanden — nok til at midsommerens middagssol stiger til {nearMaxElev}° over {near}, men kun {farMaxElev}° over {far}, og til at året svinger med {nearSwing} timers dagslys det ene sted mod {farSwing} det andet.",
+      "De to steder ligger cirka {km} km og {latDiff}° i breddegrad fra hinanden – nok til at midsommerens middagssol stiger til {nearMaxElev}° over {near}, men kun {farMaxElev}° over {far}, og til at året svinger med {nearSwing} timers dagslys det ene sted mod {farSwing} det andet.",
     ],
   },
   nb: {
     oppositeHemisphere: [
       "{a} og {b} ligger på hver sin halvkule, omtrent {km} km fra hverandre: når det er midtsommer det ene stedet, er det midtvinter det andre, så tabellen under sammenligner motsatte halvdeler av året.",
-      "Motsatte halvkuler og rundt {km} km imellom — årstidene i {a} og {b} går motsatt vei, og derfor kan det ene stedet være i sin varmeste måned, mens det andre er i sin kaldeste.",
+      "Motsatte halvkuler og rundt {km} km imellom – årstidene i {a} og {b} går motsatt vei, og derfor kan det ene stedet være i sin varmeste måned, mens det andre er i sin kaldeste.",
     ],
     sameLatitude: [
-      "{a} og {b} ligger på så godt som samme breddegrad — bare {latDiff}° skiller dem — og omtrent {km} km fra hverandre. Solen gjør det samme over dem begge, så det som skiller dem nedenfor, kommer fra luftmasser, høyde og hav og ikke fra geometrien.",
+      "{a} og {b} ligger på så godt som samme breddegrad – bare {latDiff}° skiller dem – og omtrent {km} km fra hverandre. Solen gjør det samme over dem begge, så det som skiller dem nedenfor, kommer fra luftmasser, høyde og hav og ikke fra geometrien.",
       "Det er bare {latDiff}° breddeforskjell mellom {a} og {b}, selv om avstanden er rundt {km} km. Dagene er like lange begge steder gjennom hele året; alt som skiller dem nedenfor, er vær og ikke astronomi.",
     ],
     latitudeGap: [
       "{near} ligger {latDiff}° nærmere ekvator enn {far}, med rundt {km} km imellom, og det gir et flatere år: daglengden i {near} svinger med {nearSwing} timer mellom årets lengste og korteste dag, mot {farSwing} timer i {far}.",
-      "De to stedene ligger rundt {km} km og {latDiff}° i breddegrad fra hverandre — nok til at middagssolen midtsommers klatrer til {nearMaxElev}° over {near}, men bare {farMaxElev}° over {far}, og til at året svinger med {nearSwing} timer dagslys det ene stedet mot {farSwing} det andre.",
+      "De to stedene ligger rundt {km} km og {latDiff}° i breddegrad fra hverandre – nok til at middagssolen midtsommers klatrer til {nearMaxElev}° over {near}, men bare {farMaxElev}° over {far}, og til at året svinger med {nearSwing} timer dagslys det ene stedet mot {farSwing} det andre.",
     ],
   },
   is: {
     oppositeHemisphere: [
       "{a} og {b} eru sitt á hvoru jarðarhveli, með um {km} km á milli: þegar hásumar er á öðrum staðnum, er hávetur á hinum, og taflan hér að neðan ber því saman gagnstæða helminga ársins.",
-      "Gagnstæð jarðarhvel og um {km} km á milli — árstíðirnar í {a} og {b} eru andstæðar, og þess vegna getur annar staðurinn verið í heitasta mánuði sínum meðan hinn er í þeim kaldasta.",
+      "Gagnstæð jarðarhvel og um {km} km á milli – árstíðirnar í {a} og {b} eru andstæðar, og þess vegna getur annar staðurinn verið í heitasta mánuði sínum meðan hinn er í þeim kaldasta.",
     ],
     sameLatitude: [
       "{a} og {b} eru nánast á sömu breiddargráðu, með aðeins {latDiff}° þar á milli og um {km} km í fjarlægð. Sólin gerir það sama yfir þeim báðum, svo það sem er ólíkt hér að neðan kemur frá loftmössum, hæð og hafi en ekki frá rúmfræðinni.",
@@ -106,13 +106,13 @@ export const COMPARE_CONTEXT_DATA: Partial<Record<PageLang, CompareContextDict>>
     ],
     latitudeGap: [
       "{near} er {latDiff}° nær miðbaugi en {far}, með um {km} km á milli, og það birtist sem jafnara ár: daglengdin í {near} sveiflast um {nearSwing} klukkustundir milli lengsta og stysta dags, á móti {farSwing} klukkustundum í {far}.",
-      "Staðirnir tveir eru um {km} km og {latDiff}° í breidd hvor frá öðrum, og munurinn er nógu mikill til að hádegissólin um hásumar nái {nearMaxElev}° yfir {near} en aðeins {farMaxElev}° yfir {far} — og til að árið sveiflist um {nearSwing} klukkustundir af dagsbirtu á öðrum staðnum á móti {farSwing} á hinum.",
+      "Staðirnir tveir eru um {km} km og {latDiff}° í breidd hvor frá öðrum, og munurinn er nógu mikill til að hádegissólin um hásumar nái {nearMaxElev}° yfir {near} en aðeins {farMaxElev}° yfir {far} – og til að árið sveiflist um {nearSwing} klukkustundir af dagsbirtu á öðrum staðnum á móti {farSwing} á hinum.",
     ],
   },
   fi: {
     oppositeHemisphere: [
       "{a} ja {b} ovat vastakkaisilla pallonpuoliskoilla, noin {km} km:n päässä toisistaan: kun toisessa on keskikesä, toisessa on keskitalvi, joten alla oleva taulukko vertailee vuoden vastakkaisia puoliskoja.",
-      "Vastakkaiset pallonpuoliskot ja noin {km} km:n välimatka — vuodenajat kulkevat kohteissa {a} ja {b} vastakkain, ja siksi toisessa voi olla vuoden lämpimin kuukausi silloin, kun toisessa on kylmin.",
+      "Vastakkaiset pallonpuoliskot ja noin {km} km:n välimatka – vuodenajat kulkevat kohteissa {a} ja {b} vastakkain, ja siksi toisessa voi olla vuoden lämpimin kuukausi silloin, kun toisessa on kylmin.",
     ],
     sameLatitude: [
       "{a} ja {b} ovat käytännössä samalla leveysasteella: eroa on {latDiff}°, ja välimatkaa noin {km} km. Aurinko kulkee molempien yllä samaa rataa, joten alla näkyvät erot johtuvat ilmamassoista, korkeudesta ja merestä eivätkä geometriasta.",
@@ -120,27 +120,27 @@ export const COMPARE_CONTEXT_DATA: Partial<Record<PageLang, CompareContextDict>>
     ],
     latitudeGap: [
       "{near} on {latDiff}° lähempänä päiväntasaajaa kuin {far}, ja niiden välillä on noin {km} km. Se näkyy tasaisempana vuotena: kohteessa {near} päivän pituus vaihtelee pisimmän ja lyhimmän päivän välillä {nearSwing} tuntia, kohteessa {far} taas {farSwing} tuntia.",
-      "Näitä kahta erottaa noin {km} km, ja leveysasteissa eroa on {latDiff}° — sen verran, että keskikesän keskipäivänä auringon korkeus on kohteen {near} yllä {nearMaxElev}° mutta kohteen {far} yllä vain {farMaxElev}°, ja että päivänvalo vaihtelee vuoden mittaan toisessa {nearSwing} tuntia ja toisessa {farSwing} tuntia.",
+      "Näitä kahta erottaa noin {km} km, ja leveysasteissa eroa on {latDiff}° – sen verran, että keskikesän keskipäivänä auringon korkeus on kohteen {near} yllä {nearMaxElev}° mutta kohteen {far} yllä vain {farMaxElev}°, ja että päivänvalo vaihtelee vuoden mittaan toisessa {nearSwing} tuntia ja toisessa {farSwing} tuntia.",
     ],
   },
   et: {
     oppositeHemisphere: [
       "{a} ja {b} asuvad eri poolkeradel, teineteisest umbes {km} km kaugusel: kui ühes on kesksuvi, on teises kesktalv, nii et allolev tabel võrdleb aasta vastandlikke pooli.",
-      "Eri poolkerad ja umbes {km} km vahemaad — {a} ja {b} on aastaaegades teineteise vastandid: ühes võib olla aasta soojeim kuu just siis, kui teises on kõige külmem.",
+      "Eri poolkerad ja umbes {km} km vahemaad – {a} ja {b} on aastaaegades teineteise vastandid: ühes võib olla aasta soojeim kuu just siis, kui teises on kõige külmem.",
     ],
     sameLatitude: [
-      "{a} ja {b} asuvad peaaegu ühel ja samal laiuskraadil — vahet on {latDiff}° — ja teineteisest umbes {km} km kaugusel. Päike käib mõlema kohal sama teed, nii et allolevad erinevused tulevad õhumassidest, kõrgusest ja merest, mitte geomeetriast.",
+      "{a} ja {b} asuvad peaaegu ühel ja samal laiuskraadil – vahet on {latDiff}° – ja teineteisest umbes {km} km kaugusel. Päike käib mõlema kohal sama teed, nii et allolevad erinevused tulevad õhumassidest, kõrgusest ja merest, mitte geomeetriast.",
       "{a} ja {b} erinevad laiuskraadilt vaid {latDiff}° võrra ja neid lahutab umbes {km} km. Nende päevad on aasta läbi ühepikkused; kõik, mis allpool erineb, on ilm, mitte astronoomia.",
     ],
     latitudeGap: [
       "{near} asub ekvaatorile {latDiff}° võrra lähemal kui {far} ning nende vahemaa on umbes {km} km; see teeb aasta ühtlasemaks: pikima ja lühima päeva vahe on kohas {near} {nearSwing} tundi, kohas {far} aga {farSwing} tundi.",
-      "Neid lahutab umbes {km} km ja laiuskraadides {latDiff}° — küllalt selleks, et kesksuvine keskpäevane päike tõuseb kohas {near} {nearMaxElev}° kõrgusele, kohas {far} aga vaid {farMaxElev}°, ja et päevavalgus kõigub aasta jooksul ühes {nearSwing} tundi, teises {farSwing} tundi.",
+      "Neid lahutab umbes {km} km ja laiuskraadides {latDiff}° – küllalt selleks, et kesksuvine keskpäevane päike tõuseb kohas {near} {nearMaxElev}° kõrgusele, kohas {far} aga vaid {farMaxElev}°, ja et päevavalgus kõigub aasta jooksul ühes {nearSwing} tundi, teises {farSwing} tundi.",
     ],
   },
   hu: {
     oppositeHemisphere: [
       "{a} és {b} ellentétes féltekéken fekszik, nagyjából {km} km távolságra egymástól: amikor az egyikben a nyár dereka van, a másikban a télé, így az alábbi táblázat az év két ellentétes felét veti össze.",
-      "Ellentétes féltekék, nagyjából {km} km távolság — {a} és {b} évszakai egymással szemben járnak, ezért lehet az egyikben az év legmelegebb hónapja akkor, amikor a másikban a leghidegebb.",
+      "Ellentétes féltekék, nagyjából {km} km távolság – {a} és {b} évszakai egymással szemben járnak, ezért lehet az egyikben az év legmelegebb hónapja akkor, amikor a másikban a leghidegebb.",
     ],
     sameLatitude: [
       "{a} és {b} ugyanarra a szélességi körre esik, {latDiff}° eltéréssel, és nagyjából {km} km választja el őket. A nap mindkettő fölött ugyanazt az utat járja be, így ami alább eltér, az a légtömegekből, a magasságból és a tengerből ered, nem a geometriából.",
@@ -148,7 +148,7 @@ export const COMPARE_CONTEXT_DATA: Partial<Record<PageLang, CompareContextDict>>
     ],
     latitudeGap: [
       "{near} {latDiff}°-kal közelebb van az Egyenlítőhöz, mint a nagyjából {km} km-re fekvő {far}, és ez egyenletesebb évet jelent: a nappal hossza {near} esetében {nearSwing} órát ingadozik a leghosszabb és a legrövidebb nap között, {far} esetében {farSwing} órát.",
-      "A kettőt nagyjából {km} km és {latDiff}° szélességkülönbség választja el — épp elég ahhoz, hogy a nyár közepén a déli nap {near} fölött {nearMaxElev}°-ig emelkedjen, {far} fölött viszont csak {farMaxElev}°-ig, és hogy a nappali fény évi ingadozása az egyik helyen {nearSwing} óra, a másikon {farSwing} óra.",
+      "A kettőt nagyjából {km} km és {latDiff}° szélességkülönbség választja el – épp elég ahhoz, hogy a nyár közepén a déli nap {near} fölött {nearMaxElev}°-ig emelkedjen, {far} fölött viszont csak {farMaxElev}°-ig, és hogy a nappali fény évi ingadozása az egyik helyen {nearSwing} óra, a másikon {farSwing} óra.",
     ],
   },
   es: {
@@ -238,21 +238,21 @@ export const COMPARE_CONTEXT_DATA: Partial<Record<PageLang, CompareContextDict>>
   pl: {
     oppositeHemisphere: [
       "{a} i {b} leżą na przeciwnych półkulach, w odległości około {km} km od siebie: pełnia lata w jednym z tych miejsc jest pełnią zimy w drugim, więc tabela poniżej porównuje przeciwne połowy roku.",
-      "Przeciwne półkule, mniej więcej {km} km od siebie — {a} i {b} mają pory roku odwrócone względem siebie, dlatego jedno z tych miejsc może być w swoim najcieplejszym miesiącu, gdy drugie jest w najzimniejszym.",
+      "Przeciwne półkule, mniej więcej {km} km od siebie – {a} i {b} mają pory roku odwrócone względem siebie, dlatego jedno z tych miejsc może być w swoim najcieplejszym miesiącu, gdy drugie jest w najzimniejszym.",
     ],
     sameLatitude: [
       "{a} i {b} leżą na tej samej szerokości geograficznej z dokładnością do {latDiff}°, w odległości około {km} km. Słońce zachowuje się nad nimi tak samo, więc to, co się poniżej różni, bierze się z mas powietrza, wysokości nad poziomem morza i z samego morza, a nie z geometrii.",
       "{a} i {b} różnią się szerokością geograficzną tylko o {latDiff}°, choć dzieli je jakieś {km} km. Dni w obu miejscach są przez cały rok tak samo długie; wszystko, co się poniżej różni, to pogoda, a nie astronomia.",
     ],
     latitudeGap: [
-      "{near} leży o {latDiff}° bliżej równika niż {far}, dzieli je jakieś {km} km i widać to po bardziej wyrównanym przebiegu roku: {near} ma między swoim najdłuższym a najkrótszym dniem różnicę {nearSwing} godziny, {far} — {farSwing} godziny.",
-      "Te dwa miejsca dzieli jakieś {km} km i {latDiff}° szerokości geograficznej — dość, by w pełni lata południowe słońce stało nad nimi na innej wysokości: {near} ma je {nearMaxElev}° nad horyzontem, {far} tylko {farMaxElev}°. Długość dnia waha się w ciągu roku odpowiednio o {nearSwing} i {farSwing} godziny.",
+      "{near} leży o {latDiff}° bliżej równika niż {far}, dzieli je jakieś {km} km i widać to po bardziej wyrównanym przebiegu roku: {near} ma między swoim najdłuższym a najkrótszym dniem różnicę {nearSwing} godziny, {far} – {farSwing} godziny.",
+      "Te dwa miejsca dzieli jakieś {km} km i {latDiff}° szerokości geograficznej – dość, by w pełni lata południowe słońce stało nad nimi na innej wysokości: {near} ma je {nearMaxElev}° nad horyzontem, {far} tylko {farMaxElev}°. Długość dnia waha się w ciągu roku odpowiednio o {nearSwing} i {farSwing} godziny.",
     ],
   },
   cs: {
     oppositeHemisphere: [
       "{a} a {b} leží na opačných polokoulích, zhruba {km} km od sebe: vrcholné léto na jednom místě je vrcholnou zimou na druhém, takže tabulka níže srovnává opačné poloviny roku.",
-      "Opačné polokoule, zhruba {km} km od sebe — {a} a {b} mají roční období obrácená proti sobě, a proto může být jedno z těchto míst ve svém nejteplejším měsíci, zatímco druhé je v nejchladnějším.",
+      "Opačné polokoule, zhruba {km} km od sebe – {a} a {b} mají roční období obrácená proti sobě, a proto může být jedno z těchto míst ve svém nejteplejším měsíci, zatímco druhé je v nejchladnějším.",
     ],
     sameLatitude: [
       "{a} a {b} leží na stejné zeměpisné šířce s odchylkou do {latDiff}°, zhruba {km} km od sebe. Slunce se nad oběma chová stejně, takže to, co se níže liší, plyne ze vzduchových hmot, nadmořské výšky a moře, ne z geometrie.",
@@ -260,13 +260,13 @@ export const COMPARE_CONTEXT_DATA: Partial<Record<PageLang, CompareContextDict>>
     ],
     latitudeGap: [
       "{near} leží o {latDiff}° blíž k rovníku než {far}, dělí je zhruba {km} km a projevuje se to vyrovnanějším průběhem roku: {near} má mezi svým nejdelším a nejkratším dnem rozdíl {nearSwing} hodiny, {far} pak {farSwing} hodiny.",
-      "Ta dvě místa dělí nějakých {km} km a {latDiff}° zeměpisné šířky — dost na to, aby polední slunce stálo o vrcholném létě jinak vysoko: {near} ho má {nearMaxElev}° nad obzorem, {far} jen {farMaxElev}°. Délka dne se přitom během roku mění o {nearSwing}, respektive {farSwing} hodiny.",
+      "Ta dvě místa dělí nějakých {km} km a {latDiff}° zeměpisné šířky – dost na to, aby polední slunce stálo o vrcholném létě jinak vysoko: {near} ho má {nearMaxElev}° nad obzorem, {far} jen {farMaxElev}°. Délka dne se přitom během roku mění o {nearSwing}, respektive {farSwing} hodiny.",
     ],
   },
   sk: {
     oppositeHemisphere: [
       "{a} a {b} ležia na opačných pologuliach, zhruba {km} km od seba: vrcholné leto na jednom mieste je vrcholnou zimou na druhom, takže tabuľka nižšie porovnáva opačné polovice roka.",
-      "Opačné pologule, zhruba {km} km od seba — {a} a {b} majú ročné obdobia obrátené proti sebe, a preto môže byť jedno z týchto miest vo svojom najteplejšom mesiaci, zatiaľ čo druhé je v najchladnejšom.",
+      "Opačné pologule, zhruba {km} km od seba – {a} a {b} majú ročné obdobia obrátené proti sebe, a preto môže byť jedno z týchto miest vo svojom najteplejšom mesiaci, zatiaľ čo druhé je v najchladnejšom.",
     ],
     sameLatitude: [
       "{a} a {b} ležia na rovnakej zemepisnej šírke s odchýlkou do {latDiff}°, zhruba {km} km od seba. Slnko sa nad oboma správa rovnako, takže to, čo sa nižšie líši, vyplýva zo vzduchových hmôt, nadmorskej výšky a mora, nie z geometrie.",
@@ -274,13 +274,13 @@ export const COMPARE_CONTEXT_DATA: Partial<Record<PageLang, CompareContextDict>>
     ],
     latitudeGap: [
       "{near} leží o {latDiff}° bližšie k rovníku ako {far}, delí ich zhruba {km} km a prejavuje sa to vyrovnanejším priebehom roka: {near} má medzi svojím najdlhším a najkratším dňom rozdiel {nearSwing} hodiny, {far} potom {farSwing} hodiny.",
-      "Tie dve miesta delí nejakých {km} km a {latDiff}° zemepisnej šírky — dosť na to, aby poludňajšie slnko stálo vo vrcholnom lete inak vysoko: {near} ho má {nearMaxElev}° nad obzorom, {far} len {farMaxElev}°. Dĺžka dňa sa pritom počas roka mení o {nearSwing}, respektíve {farSwing} hodiny.",
+      "Tie dve miesta delí nejakých {km} km a {latDiff}° zemepisnej šírky – dosť na to, aby poludňajšie slnko stálo vo vrcholnom lete inak vysoko: {near} ho má {nearMaxElev}° nad obzorom, {far} len {farMaxElev}°. Dĺžka dňa sa pritom počas roka mení o {nearSwing}, respektíve {farSwing} hodiny.",
     ],
   },
   sl: {
     oppositeHemisphere: [
       "{a} in {b} ležita na nasprotnih poloblah, približno {km} km narazen: ko je na eni sredina poletja, je na drugi sredina zime, zato spodnja preglednica primerja nasprotni polovici leta.",
-      "Nasprotni polobli, okrog {km} km narazen — letni časi v krajih {a} in {b} tečejo v nasprotnih smereh, zato je lahko en kraj v svojem najtoplejšem mesecu ravno takrat, ko je drugi v najhladnejšem.",
+      "Nasprotni polobli, okrog {km} km narazen – letni časi v krajih {a} in {b} tečejo v nasprotnih smereh, zato je lahko en kraj v svojem najtoplejšem mesecu ravno takrat, ko je drugi v najhladnejšem.",
     ],
     sameLatitude: [
       "{a} in {b} ležita na skoraj isti zemljepisni širini, razlika znaša {latDiff}°, med njima pa je približno {km} km. Sonce se nad obema giblje enako, zato razlike spodaj izhajajo iz zračnih mas, nadmorske višine in morja in ne iz geometrije.",
@@ -288,13 +288,13 @@ export const COMPARE_CONTEXT_DATA: Partial<Record<PageLang, CompareContextDict>>
     ],
     latitudeGap: [
       "{near} leži {latDiff}° bliže ekvatorju kot {far}, med njima pa je približno {km} km, in to se pozna v bolj izenačenem letu: dolžina dneva v kraju {near} niha za {nearSwing} ure med najdaljšim in najkrajšim dnem, v kraju {far} pa za {farSwing} ure.",
-      "{near} in {far} sta narazen kakih {km} km, po zemljepisni širini pa {latDiff}° — dovolj, da se opoldansko sonce sredi poletja nad krajem {near} dvigne na {nearMaxElev}°, nad krajem {far} pa le na {farMaxElev}°, in da dolžina dneva čez leto pri prvem niha za {nearSwing} ure, pri drugem pa za {farSwing} ure.",
+      "{near} in {far} sta narazen kakih {km} km, po zemljepisni širini pa {latDiff}° – dovolj, da se opoldansko sonce sredi poletja nad krajem {near} dvigne na {nearMaxElev}°, nad krajem {far} pa le na {farMaxElev}°, in da dolžina dneva čez leto pri prvem niha za {nearSwing} ure, pri drugem pa za {farSwing} ure.",
     ],
   },
   hr: {
     oppositeHemisphere: [
       "{a} i {b} leže na suprotnim polutkama, a dijeli ih oko {km} km: kada je na jednoj sredina ljeta, na drugoj je sredina zime, pa donja tablica uspoređuje suprotne polovice godine.",
-      "Suprotne polutke, otprilike {km} km razmaka — godišnja doba u mjestima {a} i {b} teku u suprotnom smjeru, pa jedno mjesto može biti u svojem najtoplijem mjesecu dok je drugo u najhladnijem.",
+      "Suprotne polutke, otprilike {km} km razmaka – godišnja doba u mjestima {a} i {b} teku u suprotnom smjeru, pa jedno mjesto može biti u svojem najtoplijem mjesecu dok je drugo u najhladnijem.",
     ],
     sameLatitude: [
       "{a} i {b} nalaze se na gotovo istoj zemljopisnoj širini, razlika je {latDiff}°, a dijeli ih oko {km} km. Sunce se nad njima ponaša jednako, pa ono što se dolje razlikuje proizlazi iz zračnih masa, nadmorske visine i mora, a ne iz geometrije.",
@@ -302,13 +302,13 @@ export const COMPARE_CONTEXT_DATA: Partial<Record<PageLang, CompareContextDict>>
     ],
     latitudeGap: [
       "{near} leži {latDiff}° bliže ekvatoru nego {far}, a dijeli ih oko {km} km, i to se očituje u ujednačenijoj godini: duljina dana u mjestu {near} mijenja se za {nearSwing} sata između najduljeg i najkraćeg dana, naspram {farSwing} sata u mjestu {far}.",
-      "Nekih {km} km i {latDiff}° zemljopisne širine dovoljno je da se podnevno sunce usred ljeta nad mjestom {near} popne na {nearMaxElev}°, a nad mjestom {far} samo na {farMaxElev}° — i da duljina dana kroz godinu kod prvoga varira za {nearSwing} sata, a kod drugoga za {farSwing} sata.",
+      "Nekih {km} km i {latDiff}° zemljopisne širine dovoljno je da se podnevno sunce usred ljeta nad mjestom {near} popne na {nearMaxElev}°, a nad mjestom {far} samo na {farMaxElev}° – i da duljina dana kroz godinu kod prvoga varira za {nearSwing} sata, a kod drugoga za {farSwing} sata.",
     ],
   },
   bg: {
     oppositeHemisphere: [
       "{a} и {b} са в противоположни полукълба, на около {km} км едно от друго: когато в едното е разгарът на лятото, в другото е разгарът на зимата, така че таблицата по-долу сравнява противоположни половини на годината.",
-      "Противоположни полукълба, на приблизително {km} км разстояние — сезоните в {a} и {b} вървят един срещу друг, затова едното място може да е в най-топлия си месец, докато другото е в най-студения.",
+      "Противоположни полукълба, на приблизително {km} км разстояние – сезоните в {a} и {b} вървят един срещу друг, затова едното място може да е в най-топлия си месец, докато другото е в най-студения.",
     ],
     sameLatitude: [
       "{a} и {b} лежат на почти една и съща географска ширина, разликата е {latDiff}°, а помежду им има около {km} км. Слънцето се движи еднакво над двете места, така че разликите по-долу идват от въздушните маси, надморската височина и морето, а не от геометрията.",
@@ -316,7 +316,7 @@ export const COMPARE_CONTEXT_DATA: Partial<Record<PageLang, CompareContextDict>>
     ],
     latitudeGap: [
       "{near} е с {latDiff}° по-близо до екватора от {far}, а между тях има около {km} км, и това се изразява в по-изравнена година: продължителността на деня в {near} се променя с {nearSwing} часа между най-дългия и най-късия ден, срещу {farSwing} часа в {far}.",
-      "Някакви {km} км и {latDiff}° географска ширина делят {near} и {far} — достатъчно, за да се издигне обедното слънце в разгара на лятото до {nearMaxElev}° над {near}, но само до {farMaxElev}° над {far}, и за да се променя дневната светлина през годината с {nearSwing} часа при първото място и с {farSwing} часа при второто.",
+      "Някакви {km} км и {latDiff}° географска ширина делят {near} и {far} – достатъчно, за да се издигне обедното слънце в разгара на лятото до {nearMaxElev}° над {near}, но само до {farMaxElev}° над {far}, и за да се променя дневната светлина през годината с {nearSwing} часа при първото място и с {farSwing} часа при второто.",
     ],
   },
   ru: {
@@ -364,35 +364,35 @@ export const COMPARE_CONTEXT_DATA: Partial<Record<PageLang, CompareContextDict>>
   lv: {
     oppositeHemisphere: [
       "{a} un {b} atrodas pretējās puslodēs, apmēram {km} km attālumā: kad vienā ir vasaras vidus, otrā ir ziemas vidus, tāpēc zemāk redzamā tabula salīdzina pretējas gada puses.",
-      "Pretējas puslodes, attālums aptuveni {km} km: {a} un {b} gadalaikus piedzīvo pretējā secībā, tāpēc vienā vietā var būt gada siltākais mēnesis, kamēr otrā — aukstākais.",
+      "Pretējas puslodes, attālums aptuveni {km} km: {a} un {b} gadalaikus piedzīvo pretējā secībā, tāpēc vienā vietā var būt gada siltākais mēnesis, kamēr otrā – aukstākais.",
     ],
     sameLatitude: [
-      "{a} un {b} atrodas gandrīz vienā ģeogrāfiskajā platumā — starpība ir {latDiff}°, attālums apmēram {km} km. Saule pār abām vietām veic vienu un to pašu ceļu, tāpēc viss, kas zemāk atšķiras, nāk no gaisa masām, augstuma un jūras, nevis no ģeometrijas.",
-      "{a} un {b} ir gandrīz vienā un tajā pašā platuma līnijā — starpība tikai {latDiff}°, bet ceļš starp tām kādi {km} km. Jebkurā gada laikā diena abās ir vienlīdz gara; viss, kas zemāk atšķiras, ir laikapstākļi, nevis astronomija.",
+      "{a} un {b} atrodas gandrīz vienā ģeogrāfiskajā platumā – starpība ir {latDiff}°, attālums apmēram {km} km. Saule pār abām vietām veic vienu un to pašu ceļu, tāpēc viss, kas zemāk atšķiras, nāk no gaisa masām, augstuma un jūras, nevis no ģeometrijas.",
+      "{a} un {b} ir gandrīz vienā un tajā pašā platuma līnijā – starpība tikai {latDiff}°, bet ceļš starp tām kādi {km} km. Jebkurā gada laikā diena abās ir vienlīdz gara; viss, kas zemāk atšķiras, ir laikapstākļi, nevis astronomija.",
     ],
     latitudeGap: [
-      "{near} atrodas par {latDiff}° tuvāk ekvatoram nekā {far}, un abas šķir aptuveni {km} km; tuvāk ekvatoram gads ir vienmērīgāks. Starpība starp garāko un īsāko dienu: {near} — {nearSwing} stundas, {far} — {farSwing} stundas.",
-      "Abas vietas šķir kādi {km} km un {latDiff}° platuma — ar to pietiek, lai vasaras vidus pusdienas saule paceltos nevienādā augstumā: {near} — {nearMaxElev}°, {far} — tikai {farMaxElev}°. Tikpat nevienāda ir dienas gaismas svārstība gada gaitā: vienā {nearSwing} stundas, otrā — {farSwing}.",
+      "{near} atrodas par {latDiff}° tuvāk ekvatoram nekā {far}, un abas šķir aptuveni {km} km; tuvāk ekvatoram gads ir vienmērīgāks. Starpība starp garāko un īsāko dienu: {near} – {nearSwing} stundas, {far} – {farSwing} stundas.",
+      "Abas vietas šķir kādi {km} km un {latDiff}° platuma – ar to pietiek, lai vasaras vidus pusdienas saule paceltos nevienādā augstumā: {near} – {nearMaxElev}°, {far} – tikai {farMaxElev}°. Tikpat nevienāda ir dienas gaismas svārstība gada gaitā: vienā {nearSwing} stundas, otrā – {farSwing}.",
     ],
   },
   lt: {
     oppositeHemisphere: [
-      "{a} ir {b} yra priešinguose pusrutuliuose, o atstumas tarp jų — apie {km} km: kai viename vidurvasaris, kitame — viduržiemis, todėl žemiau esanti lentelė lygina priešingas metų puses.",
-      "Priešingi pusrutuliai, atstumas maždaug {km} km: {a} ir {b} metų laikus išgyvena priešinga tvarka, todėl vienoje vietoje gali būti šilčiausias metų mėnuo tuo metu, kai kitoje — šalčiausias.",
+      "{a} ir {b} yra priešinguose pusrutuliuose, o atstumas tarp jų – apie {km} km: kai viename vidurvasaris, kitame – viduržiemis, todėl žemiau esanti lentelė lygina priešingas metų puses.",
+      "Priešingi pusrutuliai, atstumas maždaug {km} km: {a} ir {b} metų laikus išgyvena priešinga tvarka, todėl vienoje vietoje gali būti šilčiausias metų mėnuo tuo metu, kai kitoje – šalčiausias.",
     ],
     sameLatitude: [
-      "{a} ir {b} yra beveik toje pačioje platumoje — skirtumas {latDiff}°, atstumas apie {km} km. Saulė virš jų abiejų elgiasi vienodai, todėl visa, kas žemiau skiriasi, kyla iš oro masių, aukščio ir jūros, o ne iš geometrijos.",
-      "{a} ir {b} yra beveik vienoje platumos linijoje: skirtumas — vos {latDiff}°, o kelias tarp jų — kokie {km} km. Bet kuriuo metų laiku diena abiejose vietose trunka vienodai ilgai; visa, kas žemiau skiriasi, yra orai, o ne astronomija.",
+      "{a} ir {b} yra beveik toje pačioje platumoje – skirtumas {latDiff}°, atstumas apie {km} km. Saulė virš jų abiejų elgiasi vienodai, todėl visa, kas žemiau skiriasi, kyla iš oro masių, aukščio ir jūros, o ne iš geometrijos.",
+      "{a} ir {b} yra beveik vienoje platumos linijoje: skirtumas – vos {latDiff}°, o kelias tarp jų – kokie {km} km. Bet kuriuo metų laiku diena abiejose vietose trunka vienodai ilgai; visa, kas žemiau skiriasi, yra orai, o ne astronomija.",
     ],
     latitudeGap: [
-      "{near} yra {latDiff}° arčiau pusiaujo nei {far}, o atstumas tarp jų — apie {km} km; arčiau pusiaujo ir metai tolygesni. Skirtumas tarp ilgiausios ir trumpiausios dienos: {near} — {nearSwing} valandos, {far} — {farSwing} valandos.",
-      "Abi vietas skiria kokie {km} km ir {latDiff}° platumos — tiek, kad vidurvasario vidudienio saulė pakiltų nevienodai aukštai: {near} — iki {nearMaxElev}°, {far} — tik iki {farMaxElev}°. Tiek pat nevienodas ir metinis dienos šviesos svyravimas: vienoje {nearSwing} valandos, kitoje — {farSwing}.",
+      "{near} yra {latDiff}° arčiau pusiaujo nei {far}, o atstumas tarp jų – apie {km} km; arčiau pusiaujo ir metai tolygesni. Skirtumas tarp ilgiausios ir trumpiausios dienos: {near} – {nearSwing} valandos, {far} – {farSwing} valandos.",
+      "Abi vietas skiria kokie {km} km ir {latDiff}° platumos – tiek, kad vidurvasario vidudienio saulė pakiltų nevienodai aukštai: {near} – iki {nearMaxElev}°, {far} – tik iki {farMaxElev}°. Tiek pat nevienodas ir metinis dienos šviesos svyravimas: vienoje {nearSwing} valandos, kitoje – {farSwing}.",
     ],
   },
   tr: {
     oppositeHemisphere: [
       "{a} ile {b} karşıt yarıkürelerde, birbirinden yaklaşık {km} km uzakta yer alır: birinde yaz ortasıyken ötekinde kış ortasıdır, dolayısıyla aşağıdaki tablo yılın karşıt yarılarını karşılaştırır.",
-      "Karşıt yarıküreler, aradaki mesafe kabaca {km} km — {a} ile {b} mevsimleri ters sırayla yaşar; bu yüzden biri en sıcak ayındayken öteki en soğuk ayında olabilir.",
+      "Karşıt yarıküreler, aradaki mesafe kabaca {km} km – {a} ile {b} mevsimleri ters sırayla yaşar; bu yüzden biri en sıcak ayındayken öteki en soğuk ayında olabilir.",
     ],
     sameLatitude: [
       "{a} ile {b} neredeyse aynı enlemde; aralarında {latDiff}° enlem farkı ve yaklaşık {km} km mesafe var. Güneş ikisinin üzerinde de aynı yolu izler; dolayısıyla aşağıda ayrışan ne varsa geometriden değil, hava kütlelerinden, yükseltiden ve denizden gelir.",
@@ -400,7 +400,7 @@ export const COMPARE_CONTEXT_DATA: Partial<Record<PageLang, CompareContextDict>>
     ],
     latitudeGap: [
       "{near}, {far} ile kıyaslandığında ekvatora {latDiff}° daha yakın; aradaki mesafe yaklaşık {km} km. Bu da yılın daha az salınması demek: en uzun ve en kısa gün arasındaki fark {near} için {nearSwing} saat, {far} için ise {farSwing} saat.",
-      "İkisi arasında yaklaşık {km} km ve {latDiff}° enlem farkı var; bu kadarı, yaz ortasında öğle güneşinin {near} üzerinde {nearMaxElev}°, {far} üzerinde ise yalnızca {farMaxElev}° yüksekliğe çıkmasına yetiyor — gün ışığı da yıl içinde birinde {nearSwing} saat, ötekinde {farSwing} saat salınıyor.",
+      "İkisi arasında yaklaşık {km} km ve {latDiff}° enlem farkı var; bu kadarı, yaz ortasında öğle güneşinin {near} üzerinde {nearMaxElev}°, {far} üzerinde ise yalnızca {farMaxElev}° yüksekliğe çıkmasına yetiyor – gün ışığı da yıl içinde birinde {nearSwing} saat, ötekinde {farSwing} saat salınıyor.",
     ],
   },
   ar: {

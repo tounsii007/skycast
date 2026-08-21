@@ -23,19 +23,19 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
     ]
   },
   "bg": {
-    "lead": "Изгледът за климатичен риск е прогнозен профил на един град: вместо последните десетилетия той показва как всекидневният климат се очаква да се промени до 2050 г. Сравнява референтен период 1991–2020 г. с проекция за 2021–2050 г. от регионализиран (downscaled) климатичен модел CMIP6 и оценява всеки показател — за пътуващи, купувачи на жилища, градинари, енергийно планиране и сравнения между градове. Три теми:",
+    "lead": "Изгледът за климатичен риск е прогнозен профил на един град: вместо последните десетилетия той показва как всекидневният климат се очаква да се промени до 2050 г. Сравнява референтен период 1991–2020 г. с проекция за 2021–2050 г. от регионализиран (downscaled) климатичен модел CMIP6 и оценява всеки показател – за пътуващи, купувачи на жилища, градинари, енергийно планиране и сравнения между градове. Три теми:",
     "groups": [
       {
         "label": "Топлина и комфорт",
-        "text": "Горещи дни, тропически нощи и потребност от охлаждане спрямо отопление — с колко ще стане по-горещо и как сезонният енергиен баланс се измества от отопление към охлаждане."
+        "text": "Горещи дни, тропически нощи и потребност от охлаждане спрямо отопление – с колко ще стане по-горещо и как сезонният енергиен баланс се измества от отопление към охлаждане."
       },
       {
         "label": "Вода и засуха",
-        "text": "Годишни валежи, най-дългият сух период, дни с проливен дъжд и влажност на повърхностния почвен слой — колебанието между твърде малко и твърде много вода."
+        "text": "Годишни валежи, най-дългият сух период, дни с проливен дъжд и влажност на повърхностния почвен слой – колебанието между твърде малко и твърде много вода."
       },
       {
         "label": "Мраз и вегетационен период",
-        "text": "Дни с мраз и продължителността на вегетационния период — двете промени, които най-силно засягат градинарството, земеделието и вредителите."
+        "text": "Дни с мраз и продължителността на вегетационния период – двете промени, които най-силно засягат градинарството, земеделието и вредителите."
       }
     ]
   },
@@ -57,15 +57,15 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
     ]
   },
   "cs": {
-    "lead": "Pohled na klimatická rizika je výhledový profil města: místo posledních desetiletí ukazuje, jak se každodenní klima pravděpodobně změní do roku 2050. Porovnává referenční období 1991–2020 s projekcí 2021–2050 z downscalovaného klimatického modelu CMIP6 a hodnotí každý ukazatel — pro cestovatele, zájemce o nemovitosti, zahrádkáře, energetické plánování a srovnávání měst. Tři témata:",
+    "lead": "Pohled na klimatická rizika je výhledový profil města: místo posledních desetiletí ukazuje, jak se každodenní klima pravděpodobně změní do roku 2050. Porovnává referenční období 1991–2020 s projekcí 2021–2050 z downscalovaného klimatického modelu CMIP6 a hodnotí každý ukazatel – pro cestovatele, zájemce o nemovitosti, zahrádkáře, energetické plánování a srovnávání měst. Tři témata:",
     "groups": [
       {
         "label": "Horko a komfort",
-        "text": "Tropické dny, tropické noci a potřeba chlazení oproti vytápění — o kolik bude tepleji a jak se sezónní energetická bilance překlápí od vytápění k chlazení."
+        "text": "Tropické dny, tropické noci a potřeba chlazení oproti vytápění – o kolik bude tepleji a jak se sezónní energetická bilance překlápí od vytápění k chlazení."
       },
       {
         "label": "Voda a sucho",
-        "text": "Roční úhrn srážek, nejdelší období sucha, dny s přívalovými srážkami a vlhkost svrchní vrstvy půdy — kolísání mezi nedostatkem a přebytkem vody."
+        "text": "Roční úhrn srážek, nejdelší období sucha, dny s přívalovými srážkami a vlhkost svrchní vrstvy půdy – kolísání mezi nedostatkem a přebytkem vody."
       },
       {
         "label": "Mráz a vegetační období",
@@ -74,15 +74,15 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
     ]
   },
   "da": {
-    "lead": "Klimarisiko-visningen er en fremadskuende profil for en by: i stedet for de seneste årtier viser den, hvordan hverdagsklimaet forventes at ændre sig frem mod 2050. Den sammenligner en referenceperiode 1991–2020 med en fremskrivning for 2021–2050 fra en nedskaleret CMIP6-klimamodel og giver hver indikator en karakter — for rejsende, boligkøbere, havefolk, energiplanlægning og sammenligning af byer. Tre temaer:",
+    "lead": "Klimarisiko-visningen er en fremadskuende profil for en by: i stedet for de seneste årtier viser den, hvordan hverdagsklimaet forventes at ændre sig frem mod 2050. Den sammenligner en referenceperiode 1991–2020 med en fremskrivning for 2021–2050 fra en nedskaleret CMIP6-klimamodel og giver hver indikator en karakter – for rejsende, boligkøbere, havefolk, energiplanlægning og sammenligning af byer. Tre temaer:",
     "groups": [
       {
         "label": "Varme & komfort",
-        "text": "Varme dage, tropenætter og køle- kontra varmebehov — hvor meget varmere det bliver, og hvordan den sæsonmæssige energibalance tipper fra opvarmning mod køling."
+        "text": "Varme dage, tropenætter og køle- kontra varmebehov – hvor meget varmere det bliver, og hvordan den sæsonmæssige energibalance tipper fra opvarmning mod køling."
       },
       {
         "label": "Vand & tørke",
-        "text": "Årsnedbør, den længste tørkeperiode, kraftig regn-dage og fugtighed i det øverste jordlag — udsvinget mellem for lidt og for meget vand."
+        "text": "Årsnedbør, den længste tørkeperiode, kraftig regn-dage og fugtighed i det øverste jordlag – udsvinget mellem for lidt og for meget vand."
       },
       {
         "label": "Frost & vækstsæson",
@@ -125,19 +125,19 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
     ]
   },
   "et": {
-    "lead": "Kliimariski vaade on linna tulevikku suunatud profiil: viimaste aastakümnete asemel näitab see, kuidas igapäevane kliima 2050. aastaks eeldatavasti muutub. See võrdleb võrdlusperioodi 1991–2020 projektsiooniga 2021–2050, mis pärineb allamastaabitud CMIP6 kliimamudelist, ning hindab iga näitajat — reisijate, kinnisvarahuviliste, aednike, energiaplaneerimise ja linnade võrdluse tarbeks. Kolm teemat:",
+    "lead": "Kliimariski vaade on linna tulevikku suunatud profiil: viimaste aastakümnete asemel näitab see, kuidas igapäevane kliima 2050. aastaks eeldatavasti muutub. See võrdleb võrdlusperioodi 1991–2020 projektsiooniga 2021–2050, mis pärineb allamastaabitud CMIP6 kliimamudelist, ning hindab iga näitajat – reisijate, kinnisvarahuviliste, aednike, energiaplaneerimise ja linnade võrdluse tarbeks. Kolm teemat:",
     "groups": [
       {
         "label": "Kuumus ja mugavus",
-        "text": "Kuumad päevad, troopilised ööd ning jahutus- võrreldes kütmisvajadusega — kui palju kuumemaks läheb ja kuidas hooajaline energiabilanss kütmiselt jahutamisele kaldub."
+        "text": "Kuumad päevad, troopilised ööd ning jahutus- võrreldes kütmisvajadusega – kui palju kuumemaks läheb ja kuidas hooajaline energiabilanss kütmiselt jahutamisele kaldub."
       },
       {
         "label": "Vesi ja põud",
-        "text": "Aastane sademehulk, pikim põuaperiood, paduvihmapäevad ja pinnase pealmise kihi niiskus — kõikumine liiga vähese ja liiga suure veehulga vahel."
+        "text": "Aastane sademehulk, pikim põuaperiood, paduvihmapäevad ja pinnase pealmise kihi niiskus – kõikumine liiga vähese ja liiga suure veehulga vahel."
       },
       {
         "label": "Külm ja kasvuperiood",
-        "text": "Külmapäevad ja kasvuperioodi pikkus — kaks nihet, mis muudavad aiandust, põllumajandust ja kahjureid kõige enam."
+        "text": "Külmapäevad ja kasvuperioodi pikkus – kaks nihet, mis muudavad aiandust, põllumajandust ja kahjureid kõige enam."
       }
     ]
   },
@@ -159,15 +159,15 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
     ]
   },
   "fi": {
-    "lead": "Ilmastoriskinäkymä on kaupungin tulevaisuuteen katsova profiili: viime vuosikymmenten sijaan se näyttää, miten arjen ilmaston ennustetaan muuttuvan vuoteen 2050 mennessä. Se vertaa vertailujaksoa 1991–2020 alaskaalatun CMIP6-ilmastomallin projektioon 2021–2050 ja arvioi jokaisen indikaattorin — matkailijoille, asunnonostajille, puutarhureille, energiasuunnitteluun ja kaupunkien vertailuun. Kolme teemaa:",
+    "lead": "Ilmastoriskinäkymä on kaupungin tulevaisuuteen katsova profiili: viime vuosikymmenten sijaan se näyttää, miten arjen ilmaston ennustetaan muuttuvan vuoteen 2050 mennessä. Se vertaa vertailujaksoa 1991–2020 alaskaalatun CMIP6-ilmastomallin projektioon 2021–2050 ja arvioi jokaisen indikaattorin – matkailijoille, asunnonostajille, puutarhureille, energiasuunnitteluun ja kaupunkien vertailuun. Kolme teemaa:",
     "groups": [
       {
         "label": "Helle ja mukavuus",
-        "text": "Hellepäivät, trooppiset yöt sekä jäähdytys- ja lämmitystarve — kuinka paljon kuumemmaksi käy ja miten kausittainen energiatase kallistuu lämmityksestä jäähdytykseen."
+        "text": "Hellepäivät, trooppiset yöt sekä jäähdytys- ja lämmitystarve – kuinka paljon kuumemmaksi käy ja miten kausittainen energiatase kallistuu lämmityksestä jäähdytykseen."
       },
       {
         "label": "Vesi ja kuivuus",
-        "text": "Vuotuinen sademäärä, pisin poutajakso, rankkasadepäivät ja pintamaan kosteus — vaihtelu liian vähäisen ja liian runsaan veden välillä."
+        "text": "Vuotuinen sademäärä, pisin poutajakso, rankkasadepäivät ja pintamaan kosteus – vaihtelu liian vähäisen ja liian runsaan veden välillä."
       },
       {
         "label": "Halla ja kasvukausi",
@@ -193,15 +193,15 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
     ]
   },
   "hr": {
-    "lead": "Prikaz klimatskog rizika je profil grada usmjeren u budućnost: umjesto proteklih desetljeća pokazuje kako će se svakodnevna klima predvidivo promijeniti do 2050. Uspoređuje referentno razdoblje 1991.–2020. s projekcijom 2021.–2050. iz razmjerno smanjenog (downscaled) CMIP6 klimatskog modela i ocjenjuje svaki pokazatelj — za putnike, kupce nekretnina, vrtlare, energetsko planiranje i usporedbu gradova. Tri teme:",
+    "lead": "Prikaz klimatskog rizika je profil grada usmjeren u budućnost: umjesto proteklih desetljeća pokazuje kako će se svakodnevna klima predvidivo promijeniti do 2050. Uspoređuje referentno razdoblje 1991.–2020. s projekcijom 2021.–2050. iz razmjerno smanjenog (downscaled) CMIP6 klimatskog modela i ocjenjuje svaki pokazatelj – za putnike, kupce nekretnina, vrtlare, energetsko planiranje i usporedbu gradova. Tri teme:",
     "groups": [
       {
         "label": "Toplina i udobnost",
-        "text": "Vrući dani, tropske noći te potreba za hlađenjem naspram grijanja — koliko će biti toplije i kako se sezonska energetska bilanca preokreće s grijanja prema hlađenju."
+        "text": "Vrući dani, tropske noći te potreba za hlađenjem naspram grijanja – koliko će biti toplije i kako se sezonska energetska bilanca preokreće s grijanja prema hlađenju."
       },
       {
         "label": "Voda i suša",
-        "text": "Godišnja količina oborina, najduže sušno razdoblje, dani s obilnom kišom i vlažnost površinskog sloja tla — kolebanje između premalo i previše vode."
+        "text": "Godišnja količina oborina, najduže sušno razdoblje, dani s obilnom kišom i vlažnost površinskog sloja tla – kolebanje između premalo i previše vode."
       },
       {
         "label": "Mraz i vegetacijsko razdoblje",
@@ -210,32 +210,32 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
     ]
   },
   "hu": {
-    "lead": "A klímakockázati nézet egy előretekintő profil egy városról: nem az elmúlt évtizedeket mutatja, hanem azt, hogyan változik előreláthatóan a hétköznapi éghajlat 2050-ig. Egy 1991–2020-as referencia-időszakot vet össze egy 2021–2050-es projekcióval, amely egy leskálázott CMIP6 klímamodellből származik, és minden mutatót osztályoz — utazóknak, ingatlanvásárlóknak, kertészeknek, energiatervezéshez és városok összehasonlításához. Három téma:",
+    "lead": "A klímakockázati nézet egy előretekintő profil egy városról: nem az elmúlt évtizedeket mutatja, hanem azt, hogyan változik előreláthatóan a hétköznapi éghajlat 2050-ig. Egy 1991–2020-as referencia-időszakot vet össze egy 2021–2050-es projekcióval, amely egy leskálázott CMIP6 klímamodellből származik, és minden mutatót osztályoz – utazóknak, ingatlanvásárlóknak, kertészeknek, energiatervezéshez és városok összehasonlításához. Három téma:",
     "groups": [
       {
         "label": "Hőség és komfort",
-        "text": "Hőségnapok, trópusi éjszakák, valamint a hűtési és fűtési igény — mennyivel lesz melegebb, és hogyan billen át a szezonális energiamérleg a fűtésről a hűtésre."
+        "text": "Hőségnapok, trópusi éjszakák, valamint a hűtési és fűtési igény – mennyivel lesz melegebb, és hogyan billen át a szezonális energiamérleg a fűtésről a hűtésre."
       },
       {
         "label": "Víz és aszály",
-        "text": "Éves csapadékmennyiség, a leghosszabb száraz időszak, a heves esőzéses napok és a felső talajréteg nedvessége — az ingadozás a túl kevés és a túl sok víz között."
+        "text": "Éves csapadékmennyiség, a leghosszabb száraz időszak, a heves esőzéses napok és a felső talajréteg nedvessége – az ingadozás a túl kevés és a túl sok víz között."
       },
       {
         "label": "Fagy és vegetációs időszak",
-        "text": "Fagyos napok és a vegetációs időszak hossza — ez az a két eltolódás, amely a legjobban átalakítja a kertészkedést, a mezőgazdaságot és a kártevők helyzetét."
+        "text": "Fagyos napok és a vegetációs időszak hossza – ez az a két eltolódás, amely a legjobban átalakítja a kertészkedést, a mezőgazdaságot és a kártevők helyzetét."
       }
     ]
   },
   "is": {
-    "lead": "Loftslagsáhættu-yfirlitið er framsýnt snið fyrir borg: í stað síðustu áratuga sýnir það hvernig spáð er að hversdagsloftslagið breytist fram til 2050. Það ber saman viðmiðunartímabilið 1991–2020 við spá fyrir 2021–2050 úr niðurkvörðuðu CMIP6-loftslagslíkani og gefur hverjum mælikvarða einkunn — fyrir ferðalanga, húsnæðiskaupendur, garðyrkjufólk, orkuáætlanir og samanburð borga. Þrjú viðfangsefni:",
+    "lead": "Loftslagsáhættu-yfirlitið er framsýnt snið fyrir borg: í stað síðustu áratuga sýnir það hvernig spáð er að hversdagsloftslagið breytist fram til 2050. Það ber saman viðmiðunartímabilið 1991–2020 við spá fyrir 2021–2050 úr niðurkvörðuðu CMIP6-loftslagslíkani og gefur hverjum mælikvarða einkunn – fyrir ferðalanga, húsnæðiskaupendur, garðyrkjufólk, orkuáætlanir og samanburð borga. Þrjú viðfangsefni:",
     "groups": [
       {
         "label": "Hiti og vellíðan",
-        "text": "Hitadagar, hitabeltisnætur og kæli- á móti kyndiþörf — hversu miklu heitara verður og hvernig árstíðabundið orkujafnvægi hallast frá kyndingu yfir í kælingu."
+        "text": "Hitadagar, hitabeltisnætur og kæli- á móti kyndiþörf – hversu miklu heitara verður og hvernig árstíðabundið orkujafnvægi hallast frá kyndingu yfir í kælingu."
       },
       {
         "label": "Vatn og þurrkar",
-        "text": "Ársúrkoma, lengsta þurrkatímabil, ákafarigningardagar og jarðvegsraki í efsta lagi — sveiflan milli of lítils og of mikils vatns."
+        "text": "Ársúrkoma, lengsta þurrkatímabil, ákafarigningardagar og jarðvegsraki í efsta lagi – sveiflan milli of lítils og of mikils vatns."
       },
       {
         "label": "Frost og sprettutími",
@@ -295,36 +295,36 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
     ]
   },
   "lt": {
-    "lead": "Klimato rizikos rodinys yra į ateitį orientuotas miesto profilis: vietoj pastarųjų dešimtmečių jis rodo, kaip kasdienis klimatas, prognozuojama, pasikeis iki 2050 m. Jis palygina 1991–2020 m. bazinį laikotarpį su 2021–2050 m. projekcija iš detalizuoto (angl. downscaled) CMIP6 klimato modelio ir įvertina kiekvieną rodiklį — keliautojams, būsto pirkėjams, sodininkams, energetikos planavimui ir miestų palyginimams. Trys temos:",
+    "lead": "Klimato rizikos rodinys yra į ateitį orientuotas miesto profilis: vietoj pastarųjų dešimtmečių jis rodo, kaip kasdienis klimatas, prognozuojama, pasikeis iki 2050 m. Jis palygina 1991–2020 m. bazinį laikotarpį su 2021–2050 m. projekcija iš detalizuoto (angl. downscaled) CMIP6 klimato modelio ir įvertina kiekvieną rodiklį – keliautojams, būsto pirkėjams, sodininkams, energetikos planavimui ir miestų palyginimams. Trys temos:",
     "groups": [
       {
         "label": "Karštis ir komfortas",
-        "text": "Karštos dienos, tropinės naktys ir vėsinimo bei šildymo poreikis — kiek karščiau bus ir kaip sezoninis energijos balansas persislenka nuo šildymo link vėsinimo."
+        "text": "Karštos dienos, tropinės naktys ir vėsinimo bei šildymo poreikis – kiek karščiau bus ir kaip sezoninis energijos balansas persislenka nuo šildymo link vėsinimo."
       },
       {
         "label": "Vanduo ir sausra",
-        "text": "Metinis kritulių kiekis, ilgiausias sausas laikotarpis, gausių liūčių dienos ir viršutinio dirvožemio drėgmė — svyravimas tarp per mažo ir per didelio vandens kiekio."
+        "text": "Metinis kritulių kiekis, ilgiausias sausas laikotarpis, gausių liūčių dienos ir viršutinio dirvožemio drėgmė – svyravimas tarp per mažo ir per didelio vandens kiekio."
       },
       {
         "label": "Šalna ir vegetacijos sezonas",
-        "text": "Šalnų dienos ir vegetacijos sezono trukmė — du poslinkiai, kurie labiausiai keičia sodininkystę, žemės ūkį ir kenkėjų plitimą."
+        "text": "Šalnų dienos ir vegetacijos sezono trukmė – du poslinkiai, kurie labiausiai keičia sodininkystę, žemės ūkį ir kenkėjų plitimą."
       }
     ]
   },
   "lv": {
-    "lead": "Klimata riska skats ir uz nākotni vērsts pilsētas profils: nevis pēdējās desmitgades, bet gan tas, kā ikdienas klimats prognozēti mainīsies līdz 2050. gadam. Tas salīdzina 1991.–2020. gada atsauces periodu ar 2021.–2050. gada projekciju no lejupmērogota CMIP6 klimata modeļa un novērtē katru rādītāju — ceļotājiem, nekustamā īpašuma pircējiem, dārzkopjiem, enerģētikas plānošanai un pilsētu salīdzināšanai. Trīs tēmas:",
+    "lead": "Klimata riska skats ir uz nākotni vērsts pilsētas profils: nevis pēdējās desmitgades, bet gan tas, kā ikdienas klimats prognozēti mainīsies līdz 2050. gadam. Tas salīdzina 1991.–2020. gada atsauces periodu ar 2021.–2050. gada projekciju no lejupmērogota CMIP6 klimata modeļa un novērtē katru rādītāju – ceļotājiem, nekustamā īpašuma pircējiem, dārzkopjiem, enerģētikas plānošanai un pilsētu salīdzināšanai. Trīs tēmas:",
     "groups": [
       {
         "label": "Karstums un komforts",
-        "text": "Karstās dienas, tropiskās naktis un dzesēšanas pieprasījums pret apkures pieprasījumu — cik daudz karstāks kļūs un kā sezonālais enerģijas bilances līdzsvars nosveras no apkures uz dzesēšanu."
+        "text": "Karstās dienas, tropiskās naktis un dzesēšanas pieprasījums pret apkures pieprasījumu – cik daudz karstāks kļūs un kā sezonālais enerģijas bilances līdzsvars nosveras no apkures uz dzesēšanu."
       },
       {
         "label": "Ūdens un sausums",
-        "text": "Gada nokrišņu daudzums, garākais sausuma periods, stipru lietavu dienas un augsnes virskārtas mitrums — svārstības starp pārāk maz un pārāk daudz ūdens."
+        "text": "Gada nokrišņu daudzums, garākais sausuma periods, stipru lietavu dienas un augsnes virskārtas mitrums – svārstības starp pārāk maz un pārāk daudz ūdens."
       },
       {
         "label": "Salna un veģetācijas periods",
-        "text": "Salnas dienas un veģetācijas perioda ilgums — abas pārmaiņas, kas visvairāk ietekmē dārzkopību, lauksaimniecību un kaitēkļus."
+        "text": "Salnas dienas un veģetācijas perioda ilgums – abas pārmaiņas, kas visvairāk ietekmē dārzkopību, lauksaimniecību un kaitēkļus."
       }
     ]
   },
@@ -346,15 +346,15 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
     ]
   },
   "nl": {
-    "lead": "De klimaatrisico-weergave is een vooruitblikkend profiel voor een stad: niet de afgelopen decennia, maar hoe het dagelijkse klimaat naar verwachting tot 2050 verandert. Ze vergelijkt een referentieperiode 1991–2020 met een projectie 2021–2050 uit een neergeschaald CMIP6-klimaatmodel en beoordeelt elke indicator — voor reizigers, woningkopers, tuinliefhebbers, energieplanning en stedenvergelijkingen. Drie thema's:",
+    "lead": "De klimaatrisico-weergave is een vooruitblikkend profiel voor een stad: niet de afgelopen decennia, maar hoe het dagelijkse klimaat naar verwachting tot 2050 verandert. Ze vergelijkt een referentieperiode 1991–2020 met een projectie 2021–2050 uit een neergeschaald CMIP6-klimaatmodel en beoordeelt elke indicator – voor reizigers, woningkopers, tuinliefhebbers, energieplanning en stedenvergelijkingen. Drie thema's:",
     "groups": [
       {
         "label": "Hitte & comfort",
-        "text": "Hete dagen, tropennachten en koel- versus verwarmingsbehoefte — hoeveel warmer het wordt en hoe de seizoensgebonden energiebalans van verwarmen naar koelen omslaat."
+        "text": "Hete dagen, tropennachten en koel- versus verwarmingsbehoefte – hoeveel warmer het wordt en hoe de seizoensgebonden energiebalans van verwarmen naar koelen omslaat."
       },
       {
         "label": "Water & droogte",
-        "text": "Jaarlijkse neerslag, de langste droge periode, dagen met zware regen en bodemvocht in de toplaag — het schommelen tussen te weinig en te veel water."
+        "text": "Jaarlijkse neerslag, de langste droge periode, dagen met zware regen en bodemvocht in de toplaag – het schommelen tussen te weinig en te veel water."
       },
       {
         "label": "Vorst & groeiseizoen",
@@ -363,19 +363,19 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
     ]
   },
   "pl": {
-    "lead": "Widok ryzyka klimatycznego to prognostyczny profil miasta: zamiast ostatnich dekad pokazuje, jak codzienny klimat ma się zmienić do roku 2050. Porównuje okres bazowy 1991–2020 z projekcją 2021–2050 pochodzącą z regionalnie zdynamizowanego modelu klimatycznego CMIP6 i ocenia każdy wskaźnik — z myślą o podróżnych, kupujących nieruchomości, ogrodnikach, planowaniu energetycznym i porównaniach miast. Trzy obszary:",
+    "lead": "Widok ryzyka klimatycznego to prognostyczny profil miasta: zamiast ostatnich dekad pokazuje, jak codzienny klimat ma się zmienić do roku 2050. Porównuje okres bazowy 1991–2020 z projekcją 2021–2050 pochodzącą z regionalnie zdynamizowanego modelu klimatycznego CMIP6 i ocenia każdy wskaźnik – z myślą o podróżnych, kupujących nieruchomości, ogrodnikach, planowaniu energetycznym i porównaniach miast. Trzy obszary:",
     "groups": [
       {
         "label": "Upał i komfort",
-        "text": "Dni upalne, noce tropikalne oraz zapotrzebowanie na chłodzenie w porównaniu z ogrzewaniem — o ile będzie cieplej i jak sezonowy bilans energetyczny przechyla się od ogrzewania ku chłodzeniu."
+        "text": "Dni upalne, noce tropikalne oraz zapotrzebowanie na chłodzenie w porównaniu z ogrzewaniem – o ile będzie cieplej i jak sezonowy bilans energetyczny przechyla się od ogrzewania ku chłodzeniu."
       },
       {
         "label": "Woda i susza",
-        "text": "Roczna suma opadów, najdłuższy okres bezopadowy, dni z ulewnym deszczem i wilgotność wierzchniej warstwy gleby — wahania między niedoborem a nadmiarem wody."
+        "text": "Roczna suma opadów, najdłuższy okres bezopadowy, dni z ulewnym deszczem i wilgotność wierzchniej warstwy gleby – wahania między niedoborem a nadmiarem wody."
       },
       {
         "label": "Mróz i okres wegetacyjny",
-        "text": "Dni z przymrozkiem i długość okresu wegetacyjnego — dwie zmiany, które najsilniej wpływają na ogrodnictwo, rolnictwo i szkodniki."
+        "text": "Dni z przymrozkiem i długość okresu wegetacyjnego – dwie zmiany, które najsilniej wpływają na ogrodnictwo, rolnictwo i szkodniki."
       }
     ]
   },
@@ -431,15 +431,15 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
     ]
   },
   "sk": {
-    "lead": "Zobrazenie klimatického rizika je výhľadový profil mesta: namiesto posledných desaťročí ukazuje, ako sa má bežná klíma pravdepodobne zmeniť do roku 2050. Porovnáva referenčné obdobie 1991 – 2020 s projekciou 2021 – 2050 zo štatisticky spresneného (downscaled) klimatického modelu CMIP6 a hodnotí každý ukazovateľ — pre cestovateľov, záujemcov o kúpu nehnuteľnosti, záhradkárov, energetické plánovanie a porovnávanie miest. Tri okruhy:",
+    "lead": "Zobrazenie klimatického rizika je výhľadový profil mesta: namiesto posledných desaťročí ukazuje, ako sa má bežná klíma pravdepodobne zmeniť do roku 2050. Porovnáva referenčné obdobie 1991 – 2020 s projekciou 2021 – 2050 zo štatisticky spresneného (downscaled) klimatického modelu CMIP6 a hodnotí každý ukazovateľ – pre cestovateľov, záujemcov o kúpu nehnuteľnosti, záhradkárov, energetické plánovanie a porovnávanie miest. Tri okruhy:",
     "groups": [
       {
         "label": "Horúčava a komfort",
-        "text": "Horúce dni, tropické noci a potreba chladenia oproti vykurovaniu — o koľko bude teplejšie a ako sa sezónna energetická bilancia prekláňa od vykurovania k chladeniu."
+        "text": "Horúce dni, tropické noci a potreba chladenia oproti vykurovaniu – o koľko bude teplejšie a ako sa sezónna energetická bilancia prekláňa od vykurovania k chladeniu."
       },
       {
         "label": "Voda a sucho",
-        "text": "Ročné zrážky, najdlhšie suché obdobie, dni s prívalovým dažďom a vlhkosť vrchnej vrstvy pôdy — kolísanie medzi nedostatkom a nadbytkom vody."
+        "text": "Ročné zrážky, najdlhšie suché obdobie, dni s prívalovým dažďom a vlhkosť vrchnej vrstvy pôdy – kolísanie medzi nedostatkom a nadbytkom vody."
       },
       {
         "label": "Mráz a vegetačné obdobie",
@@ -448,15 +448,15 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
     ]
   },
   "sl": {
-    "lead": "Pogled na podnebno tveganje je v prihodnost usmerjen profil mesta: namesto zadnjih desetletij prikazuje, kako naj bi se vsakdanje podnebje predvidoma spremenilo do leta 2050. Primerja referenčno obdobje 1991–2020 s projekcijo 2021–2050 iz prostorsko razčlenjenega (downscaled) podnebnega modela CMIP6 in oceni vsak kazalnik — za popotnike, kupce nepremičnin, vrtnarje, načrtovanje energije in primerjave med mesti. Tri teme:",
+    "lead": "Pogled na podnebno tveganje je v prihodnost usmerjen profil mesta: namesto zadnjih desetletij prikazuje, kako naj bi se vsakdanje podnebje predvidoma spremenilo do leta 2050. Primerja referenčno obdobje 1991–2020 s projekcijo 2021–2050 iz prostorsko razčlenjenega (downscaled) podnebnega modela CMIP6 in oceni vsak kazalnik – za popotnike, kupce nepremičnin, vrtnarje, načrtovanje energije in primerjave med mesti. Tri teme:",
     "groups": [
       {
         "label": "Vročina in udobje",
-        "text": "Vroči dnevi, tropske noči ter potreba po hlajenju v primerjavi z ogrevanjem — koliko bolj vroče bo in kako se sezonska energijska bilanca prevesi z ogrevanja na hlajenje."
+        "text": "Vroči dnevi, tropske noči ter potreba po hlajenju v primerjavi z ogrevanjem – koliko bolj vroče bo in kako se sezonska energijska bilanca prevesi z ogrevanja na hlajenje."
       },
       {
         "label": "Voda in suša",
-        "text": "Letne padavine, najdaljše sušno obdobje, dnevi z močnim dežjem in vlažnost površinske plasti tal — nihanje med premalo in preveč vode."
+        "text": "Letne padavine, najdaljše sušno obdobje, dnevi z močnim dežjem in vlažnost površinske plasti tal – nihanje med premalo in preveč vode."
       },
       {
         "label": "Zmrzal in rastna doba",
@@ -465,15 +465,15 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
     ]
   },
   "sv": {
-    "lead": "Klimatriskvyn är en framåtblickande profil för en stad: i stället för de senaste decennierna visar den hur vardagsklimatet väntas förändras fram till 2050. Den jämför en referensperiod 1991–2020 med en projektion för 2021–2050 från en nedskalad CMIP6-klimatmodell och betygsätter varje indikator — för resenärer, bostadsköpare, trädgårdsodlare, energiplanering och jämförelser mellan städer. Tre teman:",
+    "lead": "Klimatriskvyn är en framåtblickande profil för en stad: i stället för de senaste decennierna visar den hur vardagsklimatet väntas förändras fram till 2050. Den jämför en referensperiod 1991–2020 med en projektion för 2021–2050 från en nedskalad CMIP6-klimatmodell och betygsätter varje indikator – för resenärer, bostadsköpare, trädgårdsodlare, energiplanering och jämförelser mellan städer. Tre teman:",
     "groups": [
       {
         "label": "Värme & komfort",
-        "text": "Varma dagar, tropiska nätter och kyl- kontra värmebehov — hur mycket varmare det blir och hur den säsongsmässiga energibalansen tippar från uppvärmning mot kylning."
+        "text": "Varma dagar, tropiska nätter och kyl- kontra värmebehov – hur mycket varmare det blir och hur den säsongsmässiga energibalansen tippar från uppvärmning mot kylning."
       },
       {
         "label": "Vatten & torka",
-        "text": "Årsnederbörd, längsta torrperiod, skyfallsdagar och markfuktighet i ytskiktet — pendlingen mellan för lite och för mycket vatten."
+        "text": "Årsnederbörd, längsta torrperiod, skyfallsdagar och markfuktighet i ytskiktet – pendlingen mellan för lite och för mycket vatten."
       },
       {
         "label": "Frost & växtsäsong",
@@ -482,15 +482,15 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
     ]
   },
   "tr": {
-    "lead": "İklim riski görünümü, bir şehir için ileriye dönük bir profildir: son birkaç on yıl yerine, günlük iklimin 2050'ye kadar nasıl değişeceğinin öngörüsünü gösterir. 1991–2020 referans dönemini, aşağı ölçeklendirilmiş bir CMIP6 iklim modelinden elde edilen 2021–2050 projeksiyonuyla karşılaştırır ve her göstergeyi notlandırır — gezginler, ev alacaklar, bahçıvanlar, enerji planlaması ve şehir karşılaştırmaları için. Üç tema:",
+    "lead": "İklim riski görünümü, bir şehir için ileriye dönük bir profildir: son birkaç on yıl yerine, günlük iklimin 2050'ye kadar nasıl değişeceğinin öngörüsünü gösterir. 1991–2020 referans dönemini, aşağı ölçeklendirilmiş bir CMIP6 iklim modelinden elde edilen 2021–2050 projeksiyonuyla karşılaştırır ve her göstergeyi notlandırır – gezginler, ev alacaklar, bahçıvanlar, enerji planlaması ve şehir karşılaştırmaları için. Üç tema:",
     "groups": [
       {
         "label": "Sıcaklık ve konfor",
-        "text": "Sıcak günler, tropikal geceler ve soğutma ile ısıtma talebi — ne kadar daha sıcak olacağı ve mevsimlik enerji dengesinin ısıtmadan soğutmaya nasıl kaydığı."
+        "text": "Sıcak günler, tropikal geceler ve soğutma ile ısıtma talebi – ne kadar daha sıcak olacağı ve mevsimlik enerji dengesinin ısıtmadan soğutmaya nasıl kaydığı."
       },
       {
         "label": "Su ve kuraklık",
-        "text": "Yıllık yağış, en uzun kurak dönem, şiddetli yağış günleri ve üst toprak nemi — çok az ile çok fazla su arasındaki gidiş geliş."
+        "text": "Yıllık yağış, en uzun kurak dönem, şiddetli yağış günleri ve üst toprak nemi – çok az ile çok fazla su arasındaki gidiş geliş."
       },
       {
         "label": "Don ve yetişme mevsimi",

@@ -136,11 +136,11 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
   },
   "nl": {
     "intro": {
-      "lead": "Natuurbranden ontstaan en verspreiden zich wanneer vier dingen samenvallen: hitte, droge lucht, wind en vegetatie die al een tijd geen regen heeft gezien. Er is geen enkele kant-en-klare index voor, dus deze weergave combineert die ingrediënten tot een interpreteerbare index voor natuurbrandgevaar van 0–100 voor elke locatie, toont elk ingrediënt erachter en projecteert het gevaar over de komende week. Het is een modelrichtlijn om de omstandigheden te begrijpen — geen officiële brandwaarschuwing. Drie dingen om te controleren:",
+      "lead": "Natuurbranden ontstaan en verspreiden zich wanneer vier dingen samenvallen: hitte, droge lucht, wind en vegetatie die al een tijd geen regen heeft gezien. Er is geen enkele kant-en-klare index voor, dus deze weergave combineert die ingrediënten tot een interpreteerbare index voor natuurbrandgevaar van 0–100 voor elke locatie, toont elk ingrediënt erachter en projecteert het gevaar over de komende week. Het is een modelrichtlijn om de omstandigheden te begrijpen – geen officiële brandwaarschuwing. Drie dingen om te controleren:",
       "groups": [
         {
           "label": "Index voor natuurbrandgevaar",
-          "text": "Een index van 0–100 met benoemde categorieën, van laag tot extreem, opgebouwd uit de hitte, lage luchtvochtigheid, wind en droogte die het brandgedrag bepalen — zo vertelt één getal je hoe vatbaar de omstandigheden vandaag zijn."
+          "text": "Een index van 0–100 met benoemde categorieën, van laag tot extreem, opgebouwd uit de hitte, lage luchtvochtigheid, wind en droogte die het brandgedrag bepalen – zo vertelt één getal je hoe vatbaar de omstandigheden vandaag zijn."
         },
         {
           "label": "De ingrediënten",
@@ -155,7 +155,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
     "faq": [
       {
         "q": "Hoe wordt de index voor natuurbrandgevaar berekend?",
-        "a": "Hij combineert de ingrediënten die het gedrag van natuurbranden bepalen tot een index van 0–100: lage relatieve luchtvochtigheid, sterke wind, hoge temperatuur en voorafgaande droogte (dagen sinds noemenswaardige regen), waarbij een natte dag hem sterk verlaagt. Het is een transparante, interpreteerbare maat — met meer gewicht op luchtvochtigheid en wind — en geen officiële index van een instantie."
+        "a": "Hij combineert de ingrediënten die het gedrag van natuurbranden bepalen tot een index van 0–100: lage relatieve luchtvochtigheid, sterke wind, hoge temperatuur en voorafgaande droogte (dagen sinds noemenswaardige regen), waarbij een natte dag hem sterk verlaagt. Het is een transparante, interpreteerbare maat – met meer gewicht op luchtvochtigheid en wind – en geen officiële index van een instantie."
       },
       {
         "q": "Is dit een officiële brandwaarschuwing?",
@@ -163,17 +163,17 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
       },
       {
         "q": "Waarom zijn «dagen zonder regen» zo belangrijk?",
-        "a": "De vochtigheid van de brandstof bepaalt of de vegetatie ontvlamt en het vuur voortdraagt. Een lange droge periode droogt gras, struikgewas en strooisel uit, ongeacht het weer van de dag, zodat het gevaar blijft stijgen zelfs op een windstille dag — daarom draagt de index de droogte (dagen zonder regen) mee door het hele vooruitzicht."
+        "a": "De vochtigheid van de brandstof bepaalt of de vegetatie ontvlamt en het vuur voortdraagt. Een lange droge periode droogt gras, struikgewas en strooisel uit, ongeacht het weer van de dag, zodat het gevaar blijft stijgen zelfs op een windstille dag – daarom draagt de index de droogte (dagen zonder regen) mee door het hele vooruitzicht."
       }
     ]
   },
   "pl": {
     "intro": {
-      "lead": "Pożary powstają i rozprzestrzeniają się, gdy zbiegają się cztery czynniki: upał, suche powietrze, wiatr i roślinność, która od jakiegoś czasu nie widziała deszczu. Nie istnieje jeden gotowy indeks do tego, więc ten widok łączy te składniki w czytelny wskaźnik zagrożenia pożarowego 0–100 dla dowolnego miejsca, pokazuje każdy z jego składników i rzutuje zagrożenie na nadchodzący tydzień. To wskazówki modelowe do zrozumienia warunków — a nie oficjalne ostrzeżenie przed pożarem. Trzy rzeczy, które warto sprawdzić:",
+      "lead": "Pożary powstają i rozprzestrzeniają się, gdy zbiegają się cztery czynniki: upał, suche powietrze, wiatr i roślinność, która od jakiegoś czasu nie widziała deszczu. Nie istnieje jeden gotowy indeks do tego, więc ten widok łączy te składniki w czytelny wskaźnik zagrożenia pożarowego 0–100 dla dowolnego miejsca, pokazuje każdy z jego składników i rzutuje zagrożenie na nadchodzący tydzień. To wskazówki modelowe do zrozumienia warunków – a nie oficjalne ostrzeżenie przed pożarem. Trzy rzeczy, które warto sprawdzić:",
       "groups": [
         {
           "label": "Wskaźnik zagrożenia pożarowego",
-          "text": "Wskaźnik 0–100 z nazwanymi przedziałami od niskiego do ekstremalnego, zbudowany z upału, niskiej wilgotności, wiatru i suszy, które napędzają zachowanie ognia — tak że jedna liczba mówi, jak bardzo warunki sprzyjają dziś pożarowi."
+          "text": "Wskaźnik 0–100 z nazwanymi przedziałami od niskiego do ekstremalnego, zbudowany z upału, niskiej wilgotności, wiatru i suszy, które napędzają zachowanie ognia – tak że jedna liczba mówi, jak bardzo warunki sprzyjają dziś pożarowi."
         },
         {
           "label": "Składniki",
@@ -188,7 +188,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
     "faq": [
       {
         "q": "Jak wyliczany jest wskaźnik zagrożenia pożarowego?",
-        "a": "Łączy on składniki napędzające zachowanie pożarów we wskaźnik 0–100: niską wilgotność względną, silny wiatr, wysoką temperaturę i wcześniejszą suszę (dni od znaczącego deszczu), przy czym dzień z opadem gwałtownie go obniża. To przejrzysta, czytelna miara — z większą wagą dla wilgotności i wiatru — a nie oficjalny indeks jakiejkolwiek służby."
+        "a": "Łączy on składniki napędzające zachowanie pożarów we wskaźnik 0–100: niską wilgotność względną, silny wiatr, wysoką temperaturę i wcześniejszą suszę (dni od znaczącego deszczu), przy czym dzień z opadem gwałtownie go obniża. To przejrzysta, czytelna miara – z większą wagą dla wilgotności i wiatru – a nie oficjalny indeks jakiejkolwiek służby."
       },
       {
         "q": "Czy to oficjalne ostrzeżenie przed pożarem?",
@@ -196,7 +196,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
       },
       {
         "q": "Dlaczego „dni od deszczu” mają tak duże znaczenie?",
-        "a": "To wilgotność materiału palnego decyduje o tym, czy roślinność się zapali i podtrzyma ogień. Długa susza wysusza trawę, zarośla i ściółkę niezależnie od pogody danego dnia, więc zagrożenie rośnie nawet w spokojny dzień — dlatego wskaźnik przenosi suszę mierzoną dniami od deszczu przez całą prognozę."
+        "a": "To wilgotność materiału palnego decyduje o tym, czy roślinność się zapali i podtrzyma ogień. Długa susza wysusza trawę, zarośla i ściółkę niezależnie od pogody danego dnia, więc zagrożenie rośnie nawet w spokojny dzień – dlatego wskaźnik przenosi suszę mierzoną dniami od deszczu przez całą prognozę."
       }
     ]
   },
@@ -334,11 +334,11 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
   },
   "cs": {
     "intro": {
-      "lead": "Lesní požáry vznikají a šíří se, když se sejdou čtyři věci: horko, suchý vzduch, vítr a vegetace, kterou už delší dobu nesmočil déšť. Neexistuje pro to jediný hotový index, a tak tento pohled spojuje tyto složky do srozumitelného indexu požárního nebezpečí 0–100 pro libovolné místo, ukazuje každou složku za ním a promítá nebezpečí do nadcházejícího týdne. Je to modelové vodítko k pochopení podmínek — nikoli oficiální požární výstraha. Tři věci, které stojí za kontrolu:",
+      "lead": "Lesní požáry vznikají a šíří se, když se sejdou čtyři věci: horko, suchý vzduch, vítr a vegetace, kterou už delší dobu nesmočil déšť. Neexistuje pro to jediný hotový index, a tak tento pohled spojuje tyto složky do srozumitelného indexu požárního nebezpečí 0–100 pro libovolné místo, ukazuje každou složku za ním a promítá nebezpečí do nadcházejícího týdne. Je to modelové vodítko k pochopení podmínek – nikoli oficiální požární výstraha. Tři věci, které stojí za kontrolu:",
       "groups": [
         {
           "label": "Index požárního nebezpečí",
-          "text": "Skóre 0–100 s pojmenovanými pásmy od nízkého po extrémní, sestavené z horka, nízké vlhkosti, větru a sucha, které řídí chování ohně — takže jediné číslo vám řekne, jak jsou dnes podmínky připravené na požár."
+          "text": "Skóre 0–100 s pojmenovanými pásmy od nízkého po extrémní, sestavené z horka, nízké vlhkosti, větru a sucha, které řídí chování ohně – takže jediné číslo vám řekne, jak jsou dnes podmínky připravené na požár."
         },
         {
           "label": "Složky",
@@ -353,7 +353,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
     "faq": [
       {
         "q": "Jak se index požárního nebezpečí počítá?",
-        "a": "Spojuje složky, které řídí chování lesních požárů, do skóre 0–100: nízkou relativní vlhkost, silný vítr, vysokou teplotu a předchozí sucho (dny od posledního vydatnějšího deště), přičemž deštivý den ho prudce snižuje. Je to průhledné, srozumitelné měřítko — s větší váhou na vlhkost a vítr — nikoli oficiální index nějakého úřadu."
+        "a": "Spojuje složky, které řídí chování lesních požárů, do skóre 0–100: nízkou relativní vlhkost, silný vítr, vysokou teplotu a předchozí sucho (dny od posledního vydatnějšího deště), přičemž deštivý den ho prudce snižuje. Je to průhledné, srozumitelné měřítko – s větší váhou na vlhkost a vítr – nikoli oficiální index nějakého úřadu."
       },
       {
         "q": "Je to oficiální požární výstraha?",
@@ -361,17 +361,17 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
       },
       {
         "q": "Proč tolik záleží na „dnech bez deště“?",
-        "a": "Právě vlhkost hořlavého materiálu rozhoduje, zda vegetace vzplane a ponese oheň. Dlouhé sucho vysušuje trávu, křoví a hrabanku bez ohledu na počasí daného dne, takže nebezpečí stále stoupá i za klidného dne — proto index přenáší sucho měřené počtem dní bez deště skrz celý výhled."
+        "a": "Právě vlhkost hořlavého materiálu rozhoduje, zda vegetace vzplane a ponese oheň. Dlouhé sucho vysušuje trávu, křoví a hrabanku bez ohledu na počasí daného dne, takže nebezpečí stále stoupá i za klidného dne – proto index přenáší sucho měřené počtem dní bez deště skrz celý výhled."
       }
     ]
   },
   "sk": {
     "intro": {
-      "lead": "Lesné požiare vznikajú a šíria sa, keď sa zídu štyri veci: horúčava, suchý vzduch, vietor a vegetácia, ktorú už dlhší čas nezmáčal dážď. Neexistuje na to jediný hotový index, a tak tento pohľad spája tieto zložky do zrozumiteľného indexu požiarneho nebezpečenstva 0–100 pre ľubovoľné miesto, ukazuje každú zložku za ním a premieta nebezpečenstvo do nadchádzajúceho týždňa. Je to modelové usmernenie na pochopenie podmienok — nie oficiálna požiarna výstraha. Tri veci, ktoré stojí za to skontrolovať:",
+      "lead": "Lesné požiare vznikajú a šíria sa, keď sa zídu štyri veci: horúčava, suchý vzduch, vietor a vegetácia, ktorú už dlhší čas nezmáčal dážď. Neexistuje na to jediný hotový index, a tak tento pohľad spája tieto zložky do zrozumiteľného indexu požiarneho nebezpečenstva 0–100 pre ľubovoľné miesto, ukazuje každú zložku za ním a premieta nebezpečenstvo do nadchádzajúceho týždňa. Je to modelové usmernenie na pochopenie podmienok – nie oficiálna požiarna výstraha. Tri veci, ktoré stojí za to skontrolovať:",
       "groups": [
         {
           "label": "Index požiarneho nebezpečenstva",
-          "text": "Skóre 0–100 s pomenovanými pásmami od nízkeho po extrémne, zostavené z horúčavy, nízkej vlhkosti, vetra a sucha, ktoré riadia správanie ohňa — takže jediné číslo vám povie, ako sú dnes podmienky pripravené na požiar."
+          "text": "Skóre 0–100 s pomenovanými pásmami od nízkeho po extrémne, zostavené z horúčavy, nízkej vlhkosti, vetra a sucha, ktoré riadia správanie ohňa – takže jediné číslo vám povie, ako sú dnes podmienky pripravené na požiar."
         },
         {
           "label": "Zložky",
@@ -386,7 +386,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
     "faq": [
       {
         "q": "Ako sa index požiarneho nebezpečenstva počíta?",
-        "a": "Spája zložky, ktoré riadia správanie lesných požiarov, do skóre 0–100: nízku relatívnu vlhkosť, silný vietor, vysokú teplotu a predchádzajúce sucho (dni od posledného výdatnejšieho dažďa), pričom daždivý deň ho prudko znižuje. Je to priehľadné, zrozumiteľné meradlo — s väčšou váhou na vlhkosť a vietor — nie oficiálny index nejakého úradu."
+        "a": "Spája zložky, ktoré riadia správanie lesných požiarov, do skóre 0–100: nízku relatívnu vlhkosť, silný vietor, vysokú teplotu a predchádzajúce sucho (dni od posledného výdatnejšieho dažďa), pričom daždivý deň ho prudko znižuje. Je to priehľadné, zrozumiteľné meradlo – s väčšou váhou na vlhkosť a vietor – nie oficiálny index nejakého úradu."
       },
       {
         "q": "Je to oficiálna požiarna výstraha?",
@@ -394,17 +394,17 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
       },
       {
         "q": "Prečo tak veľmi záleží na „dňoch bez dažďa“?",
-        "a": "Práve vlhkosť horľavého materiálu rozhoduje, či vegetácia vzplanie a ponesie oheň. Dlhé sucho vysušuje trávu, kroviny a lístie bez ohľadu na počasie daného dňa, takže nebezpečenstvo stále stúpa aj za pokojného dňa — preto index prenáša sucho merané počtom dní bez dažďa cez celý výhľad."
+        "a": "Práve vlhkosť horľavého materiálu rozhoduje, či vegetácia vzplanie a ponesie oheň. Dlhé sucho vysušuje trávu, kroviny a lístie bez ohľadu na počasie daného dňa, takže nebezpečenstvo stále stúpa aj za pokojného dňa – preto index prenáša sucho merané počtom dní bez dažďa cez celý výhľad."
       }
     ]
   },
   "hu": {
     "intro": {
-      "lead": "A vegetációtüzek akkor keletkeznek és terjednek, amikor négy dolog egybeesik: hőség, száraz levegő, szél és olyan növényzet, amely egy ideje nem látott esőt. Erre nincs egyetlen kész index, ezért ez a nézet ezeket az összetevőket egyetlen értelmezhető, 0–100 pontos tűzveszélyességi pontszámmá vonja össze bármely helyre, megmutatja a mögötte álló összes összetevőt, és a következő hétre vetíti a veszélyt. Ez modellalapú tájékoztatás a körülmények megértéséhez — nem hivatalos tűzveszély-figyelmeztetés. Három dolgot érdemes ellenőrizni:",
+      "lead": "A vegetációtüzek akkor keletkeznek és terjednek, amikor négy dolog egybeesik: hőség, száraz levegő, szél és olyan növényzet, amely egy ideje nem látott esőt. Erre nincs egyetlen kész index, ezért ez a nézet ezeket az összetevőket egyetlen értelmezhető, 0–100 pontos tűzveszélyességi pontszámmá vonja össze bármely helyre, megmutatja a mögötte álló összes összetevőt, és a következő hétre vetíti a veszélyt. Ez modellalapú tájékoztatás a körülmények megértéséhez – nem hivatalos tűzveszély-figyelmeztetés. Három dolgot érdemes ellenőrizni:",
       "groups": [
         {
           "label": "Tűzveszélyességi pontszám",
-          "text": "0–100 közötti pontszám elnevezett sávokkal az alacsonytól a szélsőségesig, a tűz viselkedését hajtó hőség, alacsony páratartalom, szél és szárazság alapján — így egyetlen szám elárulja, mennyire előkészítettek ma a körülmények."
+          "text": "0–100 közötti pontszám elnevezett sávokkal az alacsonytól a szélsőségesig, a tűz viselkedését hajtó hőség, alacsony páratartalom, szél és szárazság alapján – így egyetlen szám elárulja, mennyire előkészítettek ma a körülmények."
         },
         {
           "label": "Az összetevők",
@@ -419,7 +419,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
     "faq": [
       {
         "q": "Hogyan számítjuk ki a tűzveszélyességi pontszámot?",
-        "a": "A vegetációtűz viselkedését hajtó összetevőket egyetlen 0–100 pontos pontszámmá vonja össze: alacsony relatív páratartalom, erős szél, magas hőmérséklet és megelőző szárazság (az érdemi eső óta eltelt napok), miközben egy csapadékos nap élesen csökkenti. Ez átlátható, értelmezhető mérőszám — nagyobb súllyal a páratartalmon és a szélen —, nem pedig hivatalos hatósági index."
+        "a": "A vegetációtűz viselkedését hajtó összetevőket egyetlen 0–100 pontos pontszámmá vonja össze: alacsony relatív páratartalom, erős szél, magas hőmérséklet és megelőző szárazság (az érdemi eső óta eltelt napok), miközben egy csapadékos nap élesen csökkenti. Ez átlátható, értelmezhető mérőszám – nagyobb súllyal a páratartalmon és a szélen —, nem pedig hivatalos hatósági index."
       },
       {
         "q": "Ez hivatalos tűzveszély-figyelmeztetés?",
@@ -427,17 +427,17 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
       },
       {
         "q": "Miért számít ennyire az »utolsó eső óta eltelt napok«?",
-        "a": "A tüzelőanyag nedvessége dönti el, hogy a növényzet meggyullad-e és tovább viszi-e a tüzet. A hosszú száraz időszak a nap időjárásától függetlenül kiszárítja a füvet, a bozótot és az avart, így a veszély még nyugodt napon is tovább nő — ezért görgeti a pontszám az utolsó eső óta eltelt napok szárazságát végig a kilátáson."
+        "a": "A tüzelőanyag nedvessége dönti el, hogy a növényzet meggyullad-e és tovább viszi-e a tüzet. A hosszú száraz időszak a nap időjárásától függetlenül kiszárítja a füvet, a bozótot és az avart, így a veszély még nyugodt napon is tovább nő – ezért görgeti a pontszám az utolsó eső óta eltelt napok szárazságát végig a kilátáson."
       }
     ]
   },
   "sv": {
     "intro": {
-      "lead": "Skogsbränder uppstår och sprids när fyra saker sammanfaller: värme, torr luft, vind och vegetation som inte sett regn på ett tag. Det finns inget enskilt färdigt index för det, så den här vyn kombinerar ingredienserna till en tolkbar brandriskpoäng 0–100 för valfri plats, visar varje ingrediens bakom den och projicerar faran över den kommande veckan. Det är modellvägledning för att förstå förhållandena — inte en officiell brandvarning. Tre saker att kontrollera:",
+      "lead": "Skogsbränder uppstår och sprids när fyra saker sammanfaller: värme, torr luft, vind och vegetation som inte sett regn på ett tag. Det finns inget enskilt färdigt index för det, så den här vyn kombinerar ingredienserna till en tolkbar brandriskpoäng 0–100 för valfri plats, visar varje ingrediens bakom den och projicerar faran över den kommande veckan. Det är modellvägledning för att förstå förhållandena – inte en officiell brandvarning. Tre saker att kontrollera:",
       "groups": [
         {
           "label": "Brandriskpoäng",
-          "text": "En poäng 0–100 med namngivna band från låg till extrem, byggd på värme, låg luftfuktighet, vind och torka som driver brandbeteendet — så att en enda siffra talar om hur laddade förhållandena är idag."
+          "text": "En poäng 0–100 med namngivna band från låg till extrem, byggd på värme, låg luftfuktighet, vind och torka som driver brandbeteendet – så att en enda siffra talar om hur laddade förhållandena är idag."
         },
         {
           "label": "Ingredienserna",
@@ -452,7 +452,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
     "faq": [
       {
         "q": "Hur beräknas brandriskpoängen?",
-        "a": "Den kombinerar ingredienserna som driver skogsbrandsbeteende till en poäng 0–100: låg relativ luftfuktighet, stark vind, hög temperatur och föregående torka (dagar sedan meningsfullt regn), där en blöt dag sänker den kraftigt. Det är ett transparent, tolkbart mått — med tyngre vikt på luftfuktighet och vind — snarare än ett officiellt myndighetsindex."
+        "a": "Den kombinerar ingredienserna som driver skogsbrandsbeteende till en poäng 0–100: låg relativ luftfuktighet, stark vind, hög temperatur och föregående torka (dagar sedan meningsfullt regn), där en blöt dag sänker den kraftigt. Det är ett transparent, tolkbart mått – med tyngre vikt på luftfuktighet och vind – snarare än ett officiellt myndighetsindex."
       },
       {
         "q": "Är detta en officiell brandvarning?",
@@ -460,17 +460,17 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
       },
       {
         "q": "Varför spelar 'dagar sedan regn' så stor roll?",
-        "a": "Bränslefukten avgör om vegetationen antänds och bär elden vidare. En lång torrperiod torkar ut gräs, sly och förna oavsett dagens väder, så faran fortsätter att stiga även en lugn dag — vilket är varför poängen bär torkan i form av dagar sedan regn vidare genom prognosen."
+        "a": "Bränslefukten avgör om vegetationen antänds och bär elden vidare. En lång torrperiod torkar ut gräs, sly och förna oavsett dagens väder, så faran fortsätter att stiga även en lugn dag – vilket är varför poängen bär torkan i form av dagar sedan regn vidare genom prognosen."
       }
     ]
   },
   "da": {
     "intro": {
-      "lead": "Naturbrande opstår og spreder sig, når fire ting falder sammen: varme, tør luft, vind og vegetation, der ikke har set regn i et stykke tid. Der findes ikke ét enkelt færdigt indeks for det, så denne visning kombinerer ingredienserne til en fortolkelig brandfarescore på 0–100 for ethvert sted, viser hver ingrediens bag den og fremskriver faren over den kommende uge. Det er modelvejledning til at forstå forholdene — ikke en officiel brandadvarsel. Tre ting at tjekke:",
+      "lead": "Naturbrande opstår og spreder sig, når fire ting falder sammen: varme, tør luft, vind og vegetation, der ikke har set regn i et stykke tid. Der findes ikke ét enkelt færdigt indeks for det, så denne visning kombinerer ingredienserne til en fortolkelig brandfarescore på 0–100 for ethvert sted, viser hver ingrediens bag den og fremskriver faren over den kommende uge. Det er modelvejledning til at forstå forholdene – ikke en officiel brandadvarsel. Tre ting at tjekke:",
       "groups": [
         {
           "label": "Brandfarescore",
-          "text": "En score på 0–100 med navngivne bånd fra lav til ekstrem, baseret på varme, lav luftfugtighed, vind og tørke, der driver brandadfærden — så ét tal fortæller dig, hvor optændt forholdene er i dag."
+          "text": "En score på 0–100 med navngivne bånd fra lav til ekstrem, baseret på varme, lav luftfugtighed, vind og tørke, der driver brandadfærden – så ét tal fortæller dig, hvor optændt forholdene er i dag."
         },
         {
           "label": "Ingredienserne",
@@ -485,7 +485,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
     "faq": [
       {
         "q": "Hvordan beregnes brandfarescoren?",
-        "a": "Den kombinerer de ingredienser, der driver naturbrandadfærd, til en score på 0–100: lav relativ luftfugtighed, stærk vind, høj temperatur og forudgående tørke (dage siden nævneværdig regn), hvor en våd dag sænker den markant. Det er et gennemsigtigt, fortolkeligt mål — med større vægt på luftfugtighed og vind — snarere end et officielt myndighedsindeks."
+        "a": "Den kombinerer de ingredienser, der driver naturbrandadfærd, til en score på 0–100: lav relativ luftfugtighed, stærk vind, høj temperatur og forudgående tørke (dage siden nævneværdig regn), hvor en våd dag sænker den markant. Det er et gennemsigtigt, fortolkeligt mål – med større vægt på luftfugtighed og vind – snarere end et officielt myndighedsindeks."
       },
       {
         "q": "Er dette en officiel brandadvarsel?",
@@ -493,17 +493,17 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
       },
       {
         "q": "Hvorfor betyder 'dage siden regn' så meget?",
-        "a": "Brændselsfugten afgør, om vegetationen antændes og fører ilden videre. En lang tør periode udtørrer græs, krat og førne uanset dagens vejr, så faren bliver ved med at stige selv på en rolig dag — hvilket er grunden til, at scoren fører tørken i form af dage siden regn videre gennem udsigten."
+        "a": "Brændselsfugten afgør, om vegetationen antændes og fører ilden videre. En lang tør periode udtørrer græs, krat og førne uanset dagens vejr, så faren bliver ved med at stige selv på en rolig dag – hvilket er grunden til, at scoren fører tørken i form af dage siden regn videre gennem udsigten."
       }
     ]
   },
   "fi": {
     "intro": {
-      "lead": "Maastopalot syttyvät ja leviävät, kun neljä asiaa osuu yhteen: kuumuus, kuiva ilma, tuuli ja kasvillisuus, joka ei ole nähnyt sadetta hetkeen. Tälle ei ole yhtä valmista indeksiä, joten tämä näkymä yhdistää nämä tekijät tulkittavaksi palovaaran pistemääräksi 0–100 mille tahansa paikalle, näyttää jokaisen sen taustalla olevan tekijän ja ennustaa vaaran tulevan viikon yli. Se on malliohjeistus olosuhteiden ymmärtämiseen — ei virallinen palovaroitus. Kolme tarkistettavaa asiaa:",
+      "lead": "Maastopalot syttyvät ja leviävät, kun neljä asiaa osuu yhteen: kuumuus, kuiva ilma, tuuli ja kasvillisuus, joka ei ole nähnyt sadetta hetkeen. Tälle ei ole yhtä valmista indeksiä, joten tämä näkymä yhdistää nämä tekijät tulkittavaksi palovaaran pistemääräksi 0–100 mille tahansa paikalle, näyttää jokaisen sen taustalla olevan tekijän ja ennustaa vaaran tulevan viikon yli. Se on malliohjeistus olosuhteiden ymmärtämiseen – ei virallinen palovaroitus. Kolme tarkistettavaa asiaa:",
       "groups": [
         {
           "label": "Palovaaran pistemäärä",
-          "text": "Pistemäärä 0–100 nimetyin luokin vähäisestä äärimmäiseen, muodostettuna kuumuudesta, matalasta kosteudesta, tuulesta ja kuivuudesta, jotka ajavat palokäyttäytymistä — niin että yksi luku kertoo, kuinka altistavat olosuhteet tänään ovat."
+          "text": "Pistemäärä 0–100 nimetyin luokin vähäisestä äärimmäiseen, muodostettuna kuumuudesta, matalasta kosteudesta, tuulesta ja kuivuudesta, jotka ajavat palokäyttäytymistä – niin että yksi luku kertoo, kuinka altistavat olosuhteet tänään ovat."
         },
         {
           "label": "Tekijät",
@@ -518,7 +518,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
     "faq": [
       {
         "q": "Miten palovaaran pistemäärä lasketaan?",
-        "a": "Se yhdistää maastopalon käyttäytymistä ajavat tekijät pistemääräksi 0–100: matala suhteellinen kosteus, voimakas tuuli, korkea lämpötila ja edeltävä kuivuus (päiviä merkittävästä sateesta), ja sateinen päivä laskee sitä jyrkästi. Se on läpinäkyvä, tulkittava mittari — kosteudella ja tuulella on suurempi paino — eikä virallinen viranomaisindeksi."
+        "a": "Se yhdistää maastopalon käyttäytymistä ajavat tekijät pistemääräksi 0–100: matala suhteellinen kosteus, voimakas tuuli, korkea lämpötila ja edeltävä kuivuus (päiviä merkittävästä sateesta), ja sateinen päivä laskee sitä jyrkästi. Se on läpinäkyvä, tulkittava mittari – kosteudella ja tuulella on suurempi paino – eikä virallinen viranomaisindeksi."
       },
       {
         "q": "Onko tämä virallinen palovaroitus?",
@@ -526,17 +526,17 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
       },
       {
         "q": "Miksi 'päiviä sateesta' on niin tärkeää?",
-        "a": "Palavan aineksen kosteus ratkaisee, syttyykö kasvillisuus ja kantaako se paloa. Pitkä kuiva jakso kuivattaa ruohon, pensaikon ja karikkeen päivän säästä riippumatta, joten vaara jatkaa nousuaan jopa tyynenä päivänä — siksi pistemäärä kantaa sateesta kuluneiden päivien kuivuutta eteenpäin ennusteen läpi."
+        "a": "Palavan aineksen kosteus ratkaisee, syttyykö kasvillisuus ja kantaako se paloa. Pitkä kuiva jakso kuivattaa ruohon, pensaikon ja karikkeen päivän säästä riippumatta, joten vaara jatkaa nousuaan jopa tyynenä päivänä – siksi pistemäärä kantaa sateesta kuluneiden päivien kuivuutta eteenpäin ennusteen läpi."
       }
     ]
   },
   "nb": {
     "intro": {
-      "lead": "Skogbranner starter og sprer seg når fire ting faller sammen: varme, tørr luft, vind og vegetasjon som ikke har sett regn på en stund. Det finnes ingen enkelt ferdig indeks for det, så denne visningen kombinerer ingrediensene til en tolkbar brannfarescore på 0–100 for et hvilket som helst sted, viser hver ingrediens bak den og fremskriver faren over den kommende uken. Det er modellveiledning for å forstå forholdene — ikke en offisiell brannvarsling. Tre ting å sjekke:",
+      "lead": "Skogbranner starter og sprer seg når fire ting faller sammen: varme, tørr luft, vind og vegetasjon som ikke har sett regn på en stund. Det finnes ingen enkelt ferdig indeks for det, så denne visningen kombinerer ingrediensene til en tolkbar brannfarescore på 0–100 for et hvilket som helst sted, viser hver ingrediens bak den og fremskriver faren over den kommende uken. Det er modellveiledning for å forstå forholdene – ikke en offisiell brannvarsling. Tre ting å sjekke:",
       "groups": [
         {
           "label": "Brannfarescore",
-          "text": "En score på 0–100 med navngitte bånd fra lav til ekstrem, bygget på varmen, den lave luftfuktigheten, vinden og tørken som driver brannatferden — slik at ett tall forteller deg hvor tent forholdene er i dag."
+          "text": "En score på 0–100 med navngitte bånd fra lav til ekstrem, bygget på varmen, den lave luftfuktigheten, vinden og tørken som driver brannatferden – slik at ett tall forteller deg hvor tent forholdene er i dag."
         },
         {
           "label": "Ingrediensene",
@@ -551,7 +551,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
     "faq": [
       {
         "q": "Hvordan beregnes brannfarescoren?",
-        "a": "Den kombinerer ingrediensene som driver skogbrannatferd til en score på 0–100: lav relativ luftfuktighet, sterk vind, høy temperatur og forutgående tørke (dager siden nevneverdig regn), der en våt dag senker den kraftig. Det er et transparent, tolkbart mål — med tyngre vekt på luftfuktighet og vind — snarere enn en offisiell myndighetsindeks."
+        "a": "Den kombinerer ingrediensene som driver skogbrannatferd til en score på 0–100: lav relativ luftfuktighet, sterk vind, høy temperatur og forutgående tørke (dager siden nevneverdig regn), der en våt dag senker den kraftig. Det er et transparent, tolkbart mål – med tyngre vekt på luftfuktighet og vind – snarere enn en offisiell myndighetsindeks."
       },
       {
         "q": "Er dette en offisiell brannvarsling?",
@@ -559,17 +559,17 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
       },
       {
         "q": "Hvorfor betyr 'dager siden regn' så mye?",
-        "a": "Brenselfuktigheten avgjør om vegetasjonen antenner og fører ilden videre. En lang tørkeperiode tørker ut gress, kratt og strøfall uansett dagens vær, så faren fortsetter å stige selv på en rolig dag — som er grunnen til at scoren fører tørken i form av dager siden regn videre gjennom utsikten."
+        "a": "Brenselfuktigheten avgjør om vegetasjonen antenner og fører ilden videre. En lang tørkeperiode tørker ut gress, kratt og strøfall uansett dagens vær, så faren fortsetter å stige selv på en rolig dag – som er grunnen til at scoren fører tørken i form av dager siden regn videre gjennom utsikten."
       }
     ]
   },
   "bg": {
     "intro": {
-      "lead": "Горските пожари възникват и се разпространяват, когато съвпаднат четири неща: жега, сух въздух, вятър и растителност, която отдавна не е виждала дъжд. Няма единен готов индекс за това, затова този изглед обединява тези съставки в разбираем индекс на пожарна опасност 0–100 за всяко място, показва всяка съставка зад него и проектира опасността за идната седмица. Това е моделно указание за разбиране на условията — а не официално предупреждение за пожар. Три неща, които си струва да проверите:",
+      "lead": "Горските пожари възникват и се разпространяват, когато съвпаднат четири неща: жега, сух въздух, вятър и растителност, която отдавна не е виждала дъжд. Няма единен готов индекс за това, затова този изглед обединява тези съставки в разбираем индекс на пожарна опасност 0–100 за всяко място, показва всяка съставка зад него и проектира опасността за идната седмица. Това е моделно указание за разбиране на условията – а не официално предупреждение за пожар. Три неща, които си струва да проверите:",
       "groups": [
         {
           "label": "Индекс на пожарна опасност",
-          "text": "Оценка 0–100 с именувани диапазони от ниска до екстремна, изградена от жегата, ниската влажност, вятъра и сушата, които определят поведението на огъня — така че едно число ви казва колко подготвени за пожар са условията днес."
+          "text": "Оценка 0–100 с именувани диапазони от ниска до екстремна, изградена от жегата, ниската влажност, вятъра и сушата, които определят поведението на огъня – така че едно число ви казва колко подготвени за пожар са условията днес."
         },
         {
           "label": "Съставките",
@@ -584,7 +584,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
     "faq": [
       {
         "q": "Как се изчислява индексът на пожарна опасност?",
-        "a": "Той обединява съставките, които определят поведението на горските пожари, в оценка 0–100: ниска относителна влажност, силен вятър, висока температура и предшестваща суша (дни от последния значим дъжд), като дъждовен ден рязко я понижава. Това е прозрачна, разбираема мярка — с по-голяма тежест върху влажността и вятъра — а не официален индекс на някоя служба."
+        "a": "Той обединява съставките, които определят поведението на горските пожари, в оценка 0–100: ниска относителна влажност, силен вятър, висока температура и предшестваща суша (дни от последния значим дъжд), като дъждовен ден рязко я понижава. Това е прозрачна, разбираема мярка – с по-голяма тежест върху влажността и вятъра – а не официален индекс на някоя служба."
       },
       {
         "q": "Това официално предупреждение за пожар ли е?",
@@ -592,17 +592,17 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
       },
       {
         "q": "Защо „дните без дъжд“ са толкова важни?",
-        "a": "Именно влажността на горимия материал решава дали растителността ще се възпламени и ще пренесе огъня. Дългата суша изсушава тревата, храстите и постелята независимо от времето през деня, така че опасността продължава да расте дори в спокоен ден — затова индексът пренася сушата, измерена в дни без дъжд, през цялата прогноза."
+        "a": "Именно влажността на горимия материал решава дали растителността ще се възпламени и ще пренесе огъня. Дългата суша изсушава тревата, храстите и постелята независимо от времето през деня, така че опасността продължава да расте дори в спокоен ден – затова индексът пренася сушата, измерена в дни без дъжд, през цялата прогноза."
       }
     ]
   },
   "hr": {
     "intro": {
-      "lead": "Šumski požari nastaju i šire se kad se poklope četiri stvari: vrućina, suh zrak, vjetar i vegetacija koju već neko vrijeme nije smočila kiša. Za to ne postoji jedinstven gotov indeks, pa ovaj prikaz spaja te sastojke u razumljiv indeks opasnosti od požara 0–100 za bilo koje mjesto, prikazuje svaki sastojak iza njega i projicira opasnost za nadolazeći tjedan. To je modelska smjernica za razumijevanje uvjeta — a ne službeno upozorenje na požar. Tri stvari koje vrijedi provjeriti:",
+      "lead": "Šumski požari nastaju i šire se kad se poklope četiri stvari: vrućina, suh zrak, vjetar i vegetacija koju već neko vrijeme nije smočila kiša. Za to ne postoji jedinstven gotov indeks, pa ovaj prikaz spaja te sastojke u razumljiv indeks opasnosti od požara 0–100 za bilo koje mjesto, prikazuje svaki sastojak iza njega i projicira opasnost za nadolazeći tjedan. To je modelska smjernica za razumijevanje uvjeta – a ne službeno upozorenje na požar. Tri stvari koje vrijedi provjeriti:",
       "groups": [
         {
           "label": "Indeks opasnosti od požara",
-          "text": "Ocjena 0–100 s imenovanim razredima od niske do ekstremne, sastavljena od vrućine, niske vlage, vjetra i suše koji pokreću ponašanje vatre — pa vam jedan broj govori koliko su uvjeti danas spremni za požar."
+          "text": "Ocjena 0–100 s imenovanim razredima od niske do ekstremne, sastavljena od vrućine, niske vlage, vjetra i suše koji pokreću ponašanje vatre – pa vam jedan broj govori koliko su uvjeti danas spremni za požar."
         },
         {
           "label": "Sastojci",
@@ -617,7 +617,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
     "faq": [
       {
         "q": "Kako se izračunava indeks opasnosti od požara?",
-        "a": "Spaja sastojke koji pokreću ponašanje šumskih požara u ocjenu 0–100: nisku relativnu vlažnost, jak vjetar, visoku temperaturu i prethodnu sušu (dani od posljednje značajnije kiše), pri čemu je kišni dan naglo snižava. To je transparentna, razumljiva mjera — s većom težinom na vlazi i vjetru — a ne službeni indeks neke službe."
+        "a": "Spaja sastojke koji pokreću ponašanje šumskih požara u ocjenu 0–100: nisku relativnu vlažnost, jak vjetar, visoku temperaturu i prethodnu sušu (dani od posljednje značajnije kiše), pri čemu je kišni dan naglo snižava. To je transparentna, razumljiva mjera – s većom težinom na vlazi i vjetru – a ne službeni indeks neke službe."
       },
       {
         "q": "Je li ovo službeno upozorenje na požar?",
@@ -625,17 +625,17 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
       },
       {
         "q": "Zašto su „dani bez kiše“ toliko važni?",
-        "a": "Upravo vlažnost gorivog materijala odlučuje hoće li se vegetacija zapaliti i prenijeti vatru. Duga suša isušuje travu, grmlje i listinac bez obzira na vrijeme toga dana, pa opasnost i dalje raste čak i mirnog dana — zato indeks prenosi sušu mjerenu danima bez kiše kroz cijelu prognozu."
+        "a": "Upravo vlažnost gorivog materijala odlučuje hoće li se vegetacija zapaliti i prenijeti vatru. Duga suša isušuje travu, grmlje i listinac bez obzira na vrijeme toga dana, pa opasnost i dalje raste čak i mirnog dana – zato indeks prenosi sušu mjerenu danima bez kiše kroz cijelu prognozu."
       }
     ]
   },
   "sl": {
     "intro": {
-      "lead": "Gozdni požari nastanejo in se širijo, ko se ujamejo štiri stvari: vročina, suh zrak, veter in rastlinje, ki ga že nekaj časa ni zmočil dež. Za to ni enotnega že pripravljenega indeksa, zato ta pogled združi te sestavine v razumljiv indeks požarne nevarnosti 0–100 za katero koli mesto, prikaže vsako sestavino za njim in projicira nevarnost za prihajajoči teden. To je modelsko vodilo za razumevanje razmer — ne uradno požarno opozorilo. Tri stvari, ki jih velja preveriti:",
+      "lead": "Gozdni požari nastanejo in se širijo, ko se ujamejo štiri stvari: vročina, suh zrak, veter in rastlinje, ki ga že nekaj časa ni zmočil dež. Za to ni enotnega že pripravljenega indeksa, zato ta pogled združi te sestavine v razumljiv indeks požarne nevarnosti 0–100 za katero koli mesto, prikaže vsako sestavino za njim in projicira nevarnost za prihajajoči teden. To je modelsko vodilo za razumevanje razmer – ne uradno požarno opozorilo. Tri stvari, ki jih velja preveriti:",
       "groups": [
         {
           "label": "Indeks požarne nevarnosti",
-          "text": "Ocena 0–100 s poimenovanimi razredi od nizke do ekstremne, sestavljena iz vročine, nizke vlage, vetra in suše, ki poganjajo vedenje ognja — tako da vam eno število pove, kako pripravljene na požar so razmere danes."
+          "text": "Ocena 0–100 s poimenovanimi razredi od nizke do ekstremne, sestavljena iz vročine, nizke vlage, vetra in suše, ki poganjajo vedenje ognja – tako da vam eno število pove, kako pripravljene na požar so razmere danes."
         },
         {
           "label": "Sestavine",
@@ -650,7 +650,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
     "faq": [
       {
         "q": "Kako se izračuna indeks požarne nevarnosti?",
-        "a": "Združi sestavine, ki poganjajo vedenje gozdnih požarov, v oceno 0–100: nizko relativno vlažnost, močan veter, visoko temperaturo in predhodno sušo (dni od zadnjega izdatnejšega dežja), pri čemer jo deževen dan močno zniža. To je pregledna, razumljiva mera — z večjo težo na vlagi in vetru — ne uradni indeks kake službe."
+        "a": "Združi sestavine, ki poganjajo vedenje gozdnih požarov, v oceno 0–100: nizko relativno vlažnost, močan veter, visoko temperaturo in predhodno sušo (dni od zadnjega izdatnejšega dežja), pri čemer jo deževen dan močno zniža. To je pregledna, razumljiva mera – z večjo težo na vlagi in vetru – ne uradni indeks kake službe."
       },
       {
         "q": "Ali je to uradno požarno opozorilo?",
@@ -658,17 +658,17 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
       },
       {
         "q": "Zakaj so „dnevi brez dežja“ tako pomembni?",
-        "a": "Prav vlažnost gorljivega materiala odloča, ali se rastlinje vname in ponese ogenj. Dolga suša izsuši travo, grmovje in listje ne glede na vreme tistega dne, zato nevarnost še naprej narašča tudi ob mirnem dnevu — zato indeks prenaša sušo, merjeno v dneh brez dežja, skozi vso napoved."
+        "a": "Prav vlažnost gorljivega materiala odloča, ali se rastlinje vname in ponese ogenj. Dolga suša izsuši travo, grmovje in listje ne glede na vreme tistega dne, zato nevarnost še naprej narašča tudi ob mirnem dnevu – zato indeks prenaša sušo, merjeno v dneh brez dežja, skozi vso napoved."
       }
     ]
   },
   "lt": {
     "intro": {
-      "lead": "Miško gaisrai kyla ir plinta, kai sutampa keturi dalykai: karštis, sausas oras, vėjas ir augalija, kuri ilgą laiką nematė lietaus. Vieno paruošto indekso tam nėra, todėl šis rodinys sujungia šiuos veiksnius į interpretuojamą 0–100 gaisro pavojaus balą bet kuriai vietai, parodo kiekvieną už jo esantį veiksnį ir prognozuoja pavojų ateinančiai savaitei. Tai modelio gairės sąlygoms suprasti — ne oficialus gaisro įspėjimas. Trys dalykai, kuriuos verta patikrinti:",
+      "lead": "Miško gaisrai kyla ir plinta, kai sutampa keturi dalykai: karštis, sausas oras, vėjas ir augalija, kuri ilgą laiką nematė lietaus. Vieno paruošto indekso tam nėra, todėl šis rodinys sujungia šiuos veiksnius į interpretuojamą 0–100 gaisro pavojaus balą bet kuriai vietai, parodo kiekvieną už jo esantį veiksnį ir prognozuoja pavojų ateinančiai savaitei. Tai modelio gairės sąlygoms suprasti – ne oficialus gaisro įspėjimas. Trys dalykai, kuriuos verta patikrinti:",
       "groups": [
         {
           "label": "Gaisro pavojaus balas",
-          "text": "0–100 balas su įvardytomis juostomis nuo mažo iki ekstremalaus, sudarytas iš karščio, žemos drėgmės, vėjo ir sausumo, kurie lemia gaisro elgseną — kad vienas skaičius pasakytų, kiek sąlygos paruoštos gaisrui šiandien."
+          "text": "0–100 balas su įvardytomis juostomis nuo mažo iki ekstremalaus, sudarytas iš karščio, žemos drėgmės, vėjo ir sausumo, kurie lemia gaisro elgseną – kad vienas skaičius pasakytų, kiek sąlygos paruoštos gaisrui šiandien."
         },
         {
           "label": "Veiksniai",
@@ -683,7 +683,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
     "faq": [
       {
         "q": "Kaip apskaičiuojamas gaisro pavojaus balas?",
-        "a": "Jis sujungia veiksnius, lemiančius miško gaisrų elgseną, į 0–100 balą: žemą santykinį drėgnį, stiprų vėją, aukštą temperatūrą ir ankstesnį sausumą (dienos nuo reikšmingo lietaus), o lietinga diena jį smarkiai sumažina. Tai skaidrus, interpretuojamas matas — didesnis svoris drėgmei ir vėjui — o ne oficialus agentūros indeksas."
+        "a": "Jis sujungia veiksnius, lemiančius miško gaisrų elgseną, į 0–100 balą: žemą santykinį drėgnį, stiprų vėją, aukštą temperatūrą ir ankstesnį sausumą (dienos nuo reikšmingo lietaus), o lietinga diena jį smarkiai sumažina. Tai skaidrus, interpretuojamas matas – didesnis svoris drėgmei ir vėjui – o ne oficialus agentūros indeksas."
       },
       {
         "q": "Ar tai oficialus gaisro įspėjimas?",
@@ -691,17 +691,17 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
       },
       {
         "q": "Kodėl „dienos nuo lietaus“ tokios svarbios?",
-        "a": "Degiųjų medžiagų drėgnis lemia, ar augalija užsidegs ir palaikys gaisrą. Ilga sausra išdžiovina žolę, krūmus ir nuokritas nepriklausomai nuo dienos oro, todėl pavojus vis auga net ir ramią dieną — štai kodėl balas per visą prognozę perkelia dienų nuo lietaus sausumą."
+        "a": "Degiųjų medžiagų drėgnis lemia, ar augalija užsidegs ir palaikys gaisrą. Ilga sausra išdžiovina žolę, krūmus ir nuokritas nepriklausomai nuo dienos oro, todėl pavojus vis auga net ir ramią dieną – štai kodėl balas per visą prognozę perkelia dienų nuo lietaus sausumą."
       }
     ]
   },
   "lv": {
     "intro": {
-      "lead": "Dabas ugunsgrēki izceļas un izplatās, kad sakrīt četras lietas: karstums, sauss gaiss, vējš un veģetācija, kas kādu laiku nav redzējusi lietu. Tam nav viena gatava indeksa, tāpēc šis skats apvieno šīs sastāvdaļas interpretējamā ugunsbīstamības rādītājā 0–100 jebkurai vietai, parāda katru aiz tā esošo sastāvdaļu un prognozē bīstamību nākamajai nedēļai. Tā ir modeļa norāde apstākļu izpratnei — nevis oficiāls ugunsgrēka brīdinājums. Trīs lietas, ko pārbaudīt:",
+      "lead": "Dabas ugunsgrēki izceļas un izplatās, kad sakrīt četras lietas: karstums, sauss gaiss, vējš un veģetācija, kas kādu laiku nav redzējusi lietu. Tam nav viena gatava indeksa, tāpēc šis skats apvieno šīs sastāvdaļas interpretējamā ugunsbīstamības rādītājā 0–100 jebkurai vietai, parāda katru aiz tā esošo sastāvdaļu un prognozē bīstamību nākamajai nedēļai. Tā ir modeļa norāde apstākļu izpratnei – nevis oficiāls ugunsgrēka brīdinājums. Trīs lietas, ko pārbaudīt:",
       "groups": [
         {
           "label": "Ugunsbīstamības rādītājs",
-          "text": "Rādītājs 0–100 ar nosauktām joslām no zema līdz ekstremālam, veidots no karstuma, zema mitruma, vēja un sausuma, kas virza uguns uzvedību — tā viens skaitlis pasaka, cik sagatavoti apstākļi ir šodien."
+          "text": "Rādītājs 0–100 ar nosauktām joslām no zema līdz ekstremālam, veidots no karstuma, zema mitruma, vēja un sausuma, kas virza uguns uzvedību – tā viens skaitlis pasaka, cik sagatavoti apstākļi ir šodien."
         },
         {
           "label": "Sastāvdaļas",
@@ -716,7 +716,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
     "faq": [
       {
         "q": "Kā tiek aprēķināts ugunsbīstamības rādītājs?",
-        "a": "Tas apvieno sastāvdaļas, kas virza dabas ugunsgrēku uzvedību, vienā rādītājā 0–100: zems relatīvais mitrums, stiprs vējš, augsta temperatūra un iepriekšējais sausums (dienas kopš nozīmīga lietus), turklāt lietaina diena to strauji pazemina. Tas ir caurskatāms, interpretējams mērs — ar lielāku svaru mitrumam un vējam —, nevis oficiāls iestādes indekss."
+        "a": "Tas apvieno sastāvdaļas, kas virza dabas ugunsgrēku uzvedību, vienā rādītājā 0–100: zems relatīvais mitrums, stiprs vējš, augsta temperatūra un iepriekšējais sausums (dienas kopš nozīmīga lietus), turklāt lietaina diena to strauji pazemina. Tas ir caurskatāms, interpretējams mērs – ar lielāku svaru mitrumam un vējam —, nevis oficiāls iestādes indekss."
       },
       {
         "q": "Vai šis ir oficiāls ugunsgrēka brīdinājums?",
@@ -724,17 +724,17 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
       },
       {
         "q": "Kāpēc 'dienas kopš lietus' ir tik būtiskas?",
-        "a": "Degmateriāla mitrums nosaka, vai veģetācija aizdegas un pārnes uguni. Ilgs sauss periods izžāvē zāli, krūmājus un nobiras neatkarīgi no dienas laikapstākļiem, tāpēc bīstamība turpina augt pat mierīgā dienā — tieši tāpēc rādītājs pārnes dienu kopš lietus sausumu uz priekšu cauri prognozei."
+        "a": "Degmateriāla mitrums nosaka, vai veģetācija aizdegas un pārnes uguni. Ilgs sauss periods izžāvē zāli, krūmājus un nobiras neatkarīgi no dienas laikapstākļiem, tāpēc bīstamība turpina augt pat mierīgā dienā – tieši tāpēc rādītājs pārnes dienu kopš lietus sausumu uz priekšu cauri prognozei."
       }
     ]
   },
   "et": {
     "intro": {
-      "lead": "Maastikupõlengud saavad alguse ja levivad, kui neli asja langevad kokku: kuumus, kuiv õhk, tuul ja taimestik, mis pole tükk aega vihma näinud. Selleks pole ühtainsat valmis indeksit, seega ühendab see vaade need koostisosad tõlgendatavaks tuleohu skooriks 0–100 mis tahes asukohale, näitab iga selle taga olevat koostisosa ja prognoosib ohtu üle tuleva nädala. See on mudelipõhine juhis tingimuste mõistmiseks — mitte ametlik tuleohu hoiatus. Kolm asja, mida kontrollida:",
+      "lead": "Maastikupõlengud saavad alguse ja levivad, kui neli asja langevad kokku: kuumus, kuiv õhk, tuul ja taimestik, mis pole tükk aega vihma näinud. Selleks pole ühtainsat valmis indeksit, seega ühendab see vaade need koostisosad tõlgendatavaks tuleohu skooriks 0–100 mis tahes asukohale, näitab iga selle taga olevat koostisosa ja prognoosib ohtu üle tuleva nädala. See on mudelipõhine juhis tingimuste mõistmiseks – mitte ametlik tuleohu hoiatus. Kolm asja, mida kontrollida:",
       "groups": [
         {
           "label": "Tuleohu skoor",
-          "text": "Skoor 0–100 nimetatud vahemikega väikesest äärmuslikuni, koostatuna kuumusest, madalast õhuniiskusest, tuulest ja kuivusest, mis juhivad tule käitumist — nii et üksainus arv ütleb, kui valmis on tingimused täna."
+          "text": "Skoor 0–100 nimetatud vahemikega väikesest äärmuslikuni, koostatuna kuumusest, madalast õhuniiskusest, tuulest ja kuivusest, mis juhivad tule käitumist – nii et üksainus arv ütleb, kui valmis on tingimused täna."
         },
         {
           "label": "Koostisosad",
@@ -749,7 +749,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
     "faq": [
       {
         "q": "Kuidas tuleohu skoor välja arvutatakse?",
-        "a": "See ühendab maastikupõlengu käitumist juhtivad koostisosad skooriks 0–100: madal suhteline õhuniiskus, tugev tuul, kõrge temperatuur ja eelnev kuivus (päevi märkimisväärsest vihmast), kusjuures vihmane päev langetab seda järsult. See on läbipaistev, tõlgendatav näitaja — suurema kaaluga õhuniiskusel ja tuulel — mitte ametlik asutuse indeks."
+        "a": "See ühendab maastikupõlengu käitumist juhtivad koostisosad skooriks 0–100: madal suhteline õhuniiskus, tugev tuul, kõrge temperatuur ja eelnev kuivus (päevi märkimisväärsest vihmast), kusjuures vihmane päev langetab seda järsult. See on läbipaistev, tõlgendatav näitaja – suurema kaaluga õhuniiskusel ja tuulel – mitte ametlik asutuse indeks."
       },
       {
         "q": "Kas see on ametlik tuleohu hoiatus?",
@@ -757,7 +757,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
       },
       {
         "q": "Miks on 'päevi vihmast' nii oluline?",
-        "a": "Põlevmaterjali niiskus otsustab, kas taimestik süttib ja kannab tuld edasi. Pikk kuiv periood kuivatab rohu, võsa ja kõdu olenemata päeva ilmast, nii et oht kasvab isegi vaiksel päeval — seepärast kannab skoor vihmast möödunud päevade kuivust edasi läbi väljavaate."
+        "a": "Põlevmaterjali niiskus otsustab, kas taimestik süttib ja kannab tuld edasi. Pikk kuiv periood kuivatab rohu, võsa ja kõdu olenemata päeva ilmast, nii et oht kasvab isegi vaiksel päeval – seepärast kannab skoor vihmast möödunud päevade kuivust edasi läbi väljavaate."
       }
     ]
   },
@@ -796,11 +796,11 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
   },
   "is": {
     "intro": {
-      "lead": "Gróðureldar kvikna og breiðast út þegar fjórir þættir falla saman: hiti, þurrt loft, vindur og gróður sem hefur ekki séð rigningu um hríð. Enginn einn tilbúinn stuðull er til fyrir þetta, svo þessi sýn sameinar þættina í túlkanlegt gróðureldahættustig á kvarðanum 0–100 fyrir hvaða stað sem er, sýnir hvern þátt að baki því og varpar hættunni yfir komandi viku. Þetta er líkanleiðsögn til að skilja aðstæður — ekki opinber gróðureldaviðvörun. Þrennt til að athuga:",
+      "lead": "Gróðureldar kvikna og breiðast út þegar fjórir þættir falla saman: hiti, þurrt loft, vindur og gróður sem hefur ekki séð rigningu um hríð. Enginn einn tilbúinn stuðull er til fyrir þetta, svo þessi sýn sameinar þættina í túlkanlegt gróðureldahættustig á kvarðanum 0–100 fyrir hvaða stað sem er, sýnir hvern þátt að baki því og varpar hættunni yfir komandi viku. Þetta er líkanleiðsögn til að skilja aðstæður – ekki opinber gróðureldaviðvörun. Þrennt til að athuga:",
       "groups": [
         {
           "label": "Gróðureldahættustig",
-          "text": "Kvarði 0–100 með nefndum flokkum frá lítilli upp í gífurlega, byggður á hita, lágum raka, vindi og þurrki sem knýja hegðun eldsins — svo ein tala segir þér hversu tilbúnar aðstæðurnar eru í dag."
+          "text": "Kvarði 0–100 með nefndum flokkum frá lítilli upp í gífurlega, byggður á hita, lágum raka, vindi og þurrki sem knýja hegðun eldsins – svo ein tala segir þér hversu tilbúnar aðstæðurnar eru í dag."
         },
         {
           "label": "Þættirnir",
@@ -815,7 +815,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
     "faq": [
       {
         "q": "Hvernig er gróðureldahættustigið reiknað?",
-        "a": "Það sameinar þættina sem knýja hegðun gróðurelda í stig á kvarðanum 0–100: lágan hlutfallslegan raka, sterkan vind, háan hita og undanfarandi þurrk (daga frá merkjanlegri rigningu), þar sem votur dagur lækkar það verulega. Þetta er gagnsær, túlkanlegur mælikvarði — með meiri vægi á raka og vind — frekar en opinber stuðull yfirvalda."
+        "a": "Það sameinar þættina sem knýja hegðun gróðurelda í stig á kvarðanum 0–100: lágan hlutfallslegan raka, sterkan vind, háan hita og undanfarandi þurrk (daga frá merkjanlegri rigningu), þar sem votur dagur lækkar það verulega. Þetta er gagnsær, túlkanlegur mælikvarði – með meiri vægi á raka og vind – frekar en opinber stuðull yfirvalda."
       },
       {
         "q": "Er þetta opinber gróðureldaviðvörun?",
@@ -823,17 +823,17 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
       },
       {
         "q": "Hvers vegna skiptir 'dagar frá rigningu' svona miklu máli?",
-        "a": "Raki eldsmatarins ræður því hvort gróður kviknar og ber eldinn áfram. Langur þurrkakafli þurrkar gras, kjarr og sinu óháð veðri dagsins, svo hættan heldur áfram að aukast jafnvel á lygnum degi — og þess vegna ber stigið þurrkinn í formi daga frá rigningu áfram í gegnum horfurnar."
+        "a": "Raki eldsmatarins ræður því hvort gróður kviknar og ber eldinn áfram. Langur þurrkakafli þurrkar gras, kjarr og sinu óháð veðri dagsins, svo hættan heldur áfram að aukast jafnvel á lygnum degi – og þess vegna ber stigið þurrkinn í formi daga frá rigningu áfram í gegnum horfurnar."
       }
     ]
   },
   "tr": {
     "intro": {
-      "lead": "Orman yangınları dört şey bir araya geldiğinde çıkar ve yayılır: sıcaklık, kuru hava, rüzgar ve bir süredir yağmur görmemiş bitki örtüsü. Bunun için tek bir hazır endeks yoktur; bu nedenle bu görünüm, söz konusu bileşenleri herhangi bir konum için yorumlanabilir bir 0–100 yangın tehlike puanında birleştirir, arkasındaki her bileşeni gösterir ve tehlikeyi önümüzdeki hafta boyunca öngörür. Bu, koşulları anlamaya yönelik model rehberliğidir — resmi bir yangın uyarısı değildir. Kontrol edilecek üç şey:",
+      "lead": "Orman yangınları dört şey bir araya geldiğinde çıkar ve yayılır: sıcaklık, kuru hava, rüzgar ve bir süredir yağmur görmemiş bitki örtüsü. Bunun için tek bir hazır endeks yoktur; bu nedenle bu görünüm, söz konusu bileşenleri herhangi bir konum için yorumlanabilir bir 0–100 yangın tehlike puanında birleştirir, arkasındaki her bileşeni gösterir ve tehlikeyi önümüzdeki hafta boyunca öngörür. Bu, koşulları anlamaya yönelik model rehberliğidir – resmi bir yangın uyarısı değildir. Kontrol edilecek üç şey:",
       "groups": [
         {
           "label": "Yangın tehlike puanı",
-          "text": "Düşükten aşırıya kadar adlandırılmış bantlara sahip 0–100 puan; yangın davranışını yönlendiren sıcaklık, düşük nem, rüzgar ve kuruluktan oluşturulur — böylece tek bir sayı bugün koşulların ne kadar hazır olduğunu söyler."
+          "text": "Düşükten aşırıya kadar adlandırılmış bantlara sahip 0–100 puan; yangın davranışını yönlendiren sıcaklık, düşük nem, rüzgar ve kuruluktan oluşturulur – böylece tek bir sayı bugün koşulların ne kadar hazır olduğunu söyler."
         },
         {
           "label": "Bileşenler",
@@ -848,7 +848,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
     "faq": [
       {
         "q": "Yangın tehlike puanı nasıl hesaplanır?",
-        "a": "Orman yangını davranışını yönlendiren bileşenleri 0–100 puanda birleştirir: düşük bağıl nem, güçlü rüzgar, yüksek sıcaklık ve önceki kuruluk (kayda değer yağmurdan bu yana geçen günler); yağışlı bir gün puanı belirgin şekilde düşürür. Bu, resmi bir kurum endeksinden çok şeffaf, yorumlanabilir bir ölçüdür — nem ve rüzgara daha fazla ağırlık verir."
+        "a": "Orman yangını davranışını yönlendiren bileşenleri 0–100 puanda birleştirir: düşük bağıl nem, güçlü rüzgar, yüksek sıcaklık ve önceki kuruluk (kayda değer yağmurdan bu yana geçen günler); yağışlı bir gün puanı belirgin şekilde düşürür. Bu, resmi bir kurum endeksinden çok şeffaf, yorumlanabilir bir ölçüdür – nem ve rüzgara daha fazla ağırlık verir."
       },
       {
         "q": "Bu resmi bir yangın uyarısı mı?",
@@ -856,7 +856,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
       },
       {
         "q": "'Yağmurdan bu yana geçen gün' neden bu kadar önemli?",
-        "a": "Bitki örtüsünün tutuşup tutuşmayacağını ve yangını taşıyıp taşımayacağını yakıt nemi belirler. Uzun bir kurak dönem, günün havasından bağımsız olarak otu, çalıyı ve ölü örtüyü kurutur; bu yüzden tehlike sakin bir günde bile artmaya devam eder — puanın yağmurdan bu yana geçen gün kuruluğunu görünüm boyunca taşımasının nedeni budur."
+        "a": "Bitki örtüsünün tutuşup tutuşmayacağını ve yangını taşıyıp taşımayacağını yakıt nemi belirler. Uzun bir kurak dönem, günün havasından bağımsız olarak otu, çalıyı ve ölü örtüyü kurutur; bu yüzden tehlike sakin bir günde bile artmaya devam eder – puanın yağmurdan bu yana geçen gün kuruluğunu görünüm boyunca taşımasının nedeni budur."
       }
     ]
   },

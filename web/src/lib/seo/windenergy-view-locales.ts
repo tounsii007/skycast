@@ -140,7 +140,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       "groups": [
         {
           "label": "Windprofiel per hoogte",
-          "text": "Windsnelheid op elk niveau, van 10 m tot 180 m — de verticale windschering die laat zien waarom turbines hoog zijn en hoeveel sterker de wind bij de rotor is dan aan het grondniveau."
+          "text": "Windsnelheid op elk niveau, van 10 m tot 180 m – de verticale windschering die laat zien waarom turbines hoog zijn en hoeveel sterker de wind bij de rotor is dan aan het grondniveau."
         },
         {
           "label": "Vermogenscurve en capaciteitsfactor",
@@ -159,11 +159,11 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Waarom de wind op 120 m gebruiken in plaats van aan het grondniveau?",
-        "a": "De rotor van een turbine bestrijkt ruwweg 100–180 m hoogte, waar de wind duidelijk sterker is dan op het niveau van 10 m dat een weerapp meestal toont — omdat wrijving met de grond de wind aan het grondniveau afremt. Windvermogen schaalt met de derde macht van de snelheid, dus dat verschil is doorslaggevend, en daarom leest deze weergave de wind op ashoogte."
+        "a": "De rotor van een turbine bestrijkt ruwweg 100–180 m hoogte, waar de wind duidelijk sterker is dan op het niveau van 10 m dat een weerapp meestal toont – omdat wrijving met de grond de wind aan het grondniveau afremt. Windvermogen schaalt met de derde macht van de snelheid, dus dat verschil is doorslaggevend, en daarom leest deze weergave de wind op ashoogte."
       },
       {
         "q": "Is dit gekoppeld aan een specifiek windpark?",
-        "a": "Nee — het is de vermogenscurve van een generieke moderne onshore windturbine, toegepast op de gemodelleerde wind op deze locatie, dus het is een indicatieve capaciteitsfactor en niet de opwekking van een specifieke machine. De turbines, de ashoogte en de locatie van een echt park zouden de cijfers verschuiven, maar het profiel en de verwachting laten nog steeds zien wanneer de wind goed is."
+        "a": "Nee – het is de vermogenscurve van een generieke moderne onshore windturbine, toegepast op de gemodelleerde wind op deze locatie, dus het is een indicatieve capaciteitsfactor en niet de opwekking van een specifieke machine. De turbines, de ashoogte en de locatie van een echt park zouden de cijfers verschuiven, maar het profiel en de verwachting laten nog steeds zien wanneer de wind goed is."
       }
     ]
   },
@@ -173,7 +173,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       "groups": [
         {
           "label": "Profil wiatru według wysokości",
-          "text": "Prędkość wiatru na każdym poziomie od 10 m aż do 180 m — pionowy uskok wiatru, który pokazuje, dlaczego turbiny są wysokie i o ile silniejszy jest wiatr przy wirniku niż przy powierzchni."
+          "text": "Prędkość wiatru na każdym poziomie od 10 m aż do 180 m – pionowy uskok wiatru, który pokazuje, dlaczego turbiny są wysokie i o ile silniejszy jest wiatr przy wirniku niż przy powierzchni."
         },
         {
           "label": "Krzywa mocy i współczynnik wykorzystania mocy",
@@ -192,11 +192,11 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Dlaczego używa się wiatru na 120 m zamiast przy powierzchni?",
-        "a": "Wirnik turbiny zakreśla obszar mniej więcej 100–180 m nad ziemią, gdzie wiatr jest wyraźnie silniejszy niż na poziomie 10 m, który zwykle pokazuje aplikacja pogodowa — ponieważ tarcie o podłoże spowalnia wiatr przy powierzchni. Moc wiatru rośnie z sześcianem prędkości, więc ta różnica jest decydująca i dlatego ten widok odczytuje wiatr na wysokości piasty."
+        "a": "Wirnik turbiny zakreśla obszar mniej więcej 100–180 m nad ziemią, gdzie wiatr jest wyraźnie silniejszy niż na poziomie 10 m, który zwykle pokazuje aplikacja pogodowa – ponieważ tarcie o podłoże spowalnia wiatr przy powierzchni. Moc wiatru rośnie z sześcianem prędkości, więc ta różnica jest decydująca i dlatego ten widok odczytuje wiatr na wysokości piasty."
       },
       {
         "q": "Czy jest to powiązane z konkretną farmą wiatrową?",
-        "a": "Nie — to typowa krzywa mocy nowoczesnej turbiny lądowej zastosowana do modelowego wiatru w tej lokalizacji, więc jest to orientacyjny współczynnik wykorzystania mocy, a nie produkcja konkretnej maszyny. Turbiny, wysokość piasty i lokalizacja rzeczywistej farmy zmieniłyby te liczby, ale profil i prognoza wciąż pokazują, kiedy wiatr jest dobry."
+        "a": "Nie – to typowa krzywa mocy nowoczesnej turbiny lądowej zastosowana do modelowego wiatru w tej lokalizacji, więc jest to orientacyjny współczynnik wykorzystania mocy, a nie produkcja konkretnej maszyny. Turbiny, wysokość piasty i lokalizacja rzeczywistej farmy zmieniłyby te liczby, ale profil i prognoza wciąż pokazują, kiedy wiatr jest dobry."
       }
     ]
   },
@@ -338,7 +338,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       "groups": [
         {
           "label": "Profil větru podle výšky",
-          "text": "Rychlost větru na každé úrovni od 10 m až do 180 m — vertikální střih větru, který ukazuje, proč jsou turbíny vysoké a o kolik silnější je vítr u rotoru než u povrchu."
+          "text": "Rychlost větru na každé úrovni od 10 m až do 180 m – vertikální střih větru, který ukazuje, proč jsou turbíny vysoké a o kolik silnější je vítr u rotoru než u povrchu."
         },
         {
           "label": "Výkonová křivka a kapacitní faktor",
@@ -357,11 +357,11 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Proč se používá vítr ve 120 m místo u povrchu?",
-        "a": "Rotor turbíny opisuje plochu zhruba 100–180 m vysoko, kde je vítr výrazně silnější než na úrovni 10 m, kterou obvykle ukazuje aplikace počasí — protože tření o zem zpomaluje přízemní vítr. Výkon větru roste s třetí mocninou rychlosti, takže tento rozdíl je rozhodující, a proto tento pohled čte vítr ve výšce náboje."
+        "a": "Rotor turbíny opisuje plochu zhruba 100–180 m vysoko, kde je vítr výrazně silnější než na úrovni 10 m, kterou obvykle ukazuje aplikace počasí – protože tření o zem zpomaluje přízemní vítr. Výkon větru roste s třetí mocninou rychlosti, takže tento rozdíl je rozhodující, a proto tento pohled čte vítr ve výšce náboje."
       },
       {
         "q": "Je to vázáno na konkrétní větrnou farmu?",
-        "a": "Ne — jde o běžnou výkonovou křivku moderní pevninské turbíny použitou na modelový vítr v tomto místě, takže je to orientační kapacitní faktor, nikoli výkon konkrétního stroje. Turbíny, výška náboje a umístění skutečné farmy by čísla posunuly, ale profil a výhled přesto ukazují, kdy je vítr dobrý."
+        "a": "Ne – jde o běžnou výkonovou křivku moderní pevninské turbíny použitou na modelový vítr v tomto místě, takže je to orientační kapacitní faktor, nikoli výkon konkrétního stroje. Turbíny, výška náboje a umístění skutečné farmy by čísla posunuly, ale profil a výhled přesto ukazují, kdy je vítr dobrý."
       }
     ]
   },
@@ -371,7 +371,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       "groups": [
         {
           "label": "Profil vetra podľa výšky",
-          "text": "Rýchlosť vetra na každej úrovni od 10 m až do 180 m — vertikálny strih vetra, ktorý ukazuje, prečo sú turbíny vysoké a o koľko silnejší je vietor pri rotore než pri povrchu."
+          "text": "Rýchlosť vetra na každej úrovni od 10 m až do 180 m – vertikálny strih vetra, ktorý ukazuje, prečo sú turbíny vysoké a o koľko silnejší je vietor pri rotore než pri povrchu."
         },
         {
           "label": "Výkonová krivka a kapacitný faktor",
@@ -390,11 +390,11 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Prečo sa používa vietor v 120 m namiesto pri povrchu?",
-        "a": "Rotor turbíny opisuje plochu zhruba 100–180 m vysoko, kde je vietor výrazne silnejší než na úrovni 10 m, ktorú zvyčajne ukazuje aplikácia počasia — pretože trenie o zem spomaľuje prízemný vietor. Výkon vetra rastie s treťou mocninou rýchlosti, takže tento rozdiel je rozhodujúci, a preto tento pohľad číta vietor vo výške náboja."
+        "a": "Rotor turbíny opisuje plochu zhruba 100–180 m vysoko, kde je vietor výrazne silnejší než na úrovni 10 m, ktorú zvyčajne ukazuje aplikácia počasia – pretože trenie o zem spomaľuje prízemný vietor. Výkon vetra rastie s treťou mocninou rýchlosti, takže tento rozdiel je rozhodujúci, a preto tento pohľad číta vietor vo výške náboja."
       },
       {
         "q": "Je to viazané na konkrétnu veternú farmu?",
-        "a": "Nie — ide o bežnú výkonovú krivku modernej pevninskej turbíny použitú na modelový vietor v tomto mieste, takže je to orientačný kapacitný faktor, nie výkon konkrétneho stroja. Turbíny, výška náboja a umiestnenie skutočnej farmy by čísla posunuli, ale profil a výhľad napriek tomu ukazujú, kedy je vietor dobrý."
+        "a": "Nie – ide o bežnú výkonovú krivku modernej pevninskej turbíny použitú na modelový vietor v tomto mieste, takže je to orientačný kapacitný faktor, nie výkon konkrétneho stroja. Turbíny, výška náboja a umiestnenie skutočnej farmy by čísla posunuli, ale profil a výhľad napriek tomu ukazujú, kedy je vietor dobrý."
       }
     ]
   },
@@ -404,7 +404,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       "groups": [
         {
           "label": "Szélprofil magasság szerint",
-          "text": "Szélsebesség minden szinten 10 m-től 180 m-ig — a függőleges szélnyírás, amely megmutatja, miért magasak a turbinák, és mennyivel erősebb a szél a rotornál, mint a felszínen."
+          "text": "Szélsebesség minden szinten 10 m-től 180 m-ig – a függőleges szélnyírás, amely megmutatja, miért magasak a turbinák, és mennyivel erősebb a szél a rotornál, mint a felszínen."
         },
         {
           "label": "Teljesítménygörbe és kapacitástényező",
@@ -423,11 +423,11 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Miért a 120 m-es szelet használjuk a felszín helyett?",
-        "a": "Egy turbina rotorja nagyjából 100–180 m magasan söpör, ahol a szél érezhetően erősebb, mint a 10 m-es szinten, amelyet egy időjárás-alkalmazás általában mutat — mert a talajjal való súrlódás lelassítja a felszíni szelet. A szélteljesítmény a sebesség köbével arányos, ezért ez a különbség döntő, és ezért olvassa ez a nézet a szelet agymagasságban."
+        "a": "Egy turbina rotorja nagyjából 100–180 m magasan söpör, ahol a szél érezhetően erősebb, mint a 10 m-es szinten, amelyet egy időjárás-alkalmazás általában mutat – mert a talajjal való súrlódás lelassítja a felszíni szelet. A szélteljesítmény a sebesség köbével arányos, ezért ez a különbség döntő, és ezért olvassa ez a nézet a szelet agymagasságban."
       },
       {
         "q": "Egy konkrét szélparkhoz kötődik ez?",
-        "a": "Nem — ez egy általános, modern szárazföldi turbina teljesítménygörbéje, amelyet az ezen a helyen modellezett szélre alkalmazunk, így tájékoztató jellegű kapacitástényező, nem egy konkrét gép teljesítménye. Egy valódi park turbinái, agymagassága és elhelyezése módosítanák a számokat, de a profil és az előrejelzés így is megmutatja, mikor jó a szél."
+        "a": "Nem – ez egy általános, modern szárazföldi turbina teljesítménygörbéje, amelyet az ezen a helyen modellezett szélre alkalmazunk, így tájékoztató jellegű kapacitástényező, nem egy konkrét gép teljesítménye. Egy valódi park turbinái, agymagassága és elhelyezése módosítanák a számokat, de a profil és az előrejelzés így is megmutatja, mikor jó a szél."
       }
     ]
   },
@@ -437,7 +437,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       "groups": [
         {
           "label": "Vindprofil efter höjd",
-          "text": "Vindhastighet på varje nivå från 10 m upp till 180 m — den vertikala vindskjuvning som visar varför turbiner är höga och hur mycket starkare vinden är vid rotorn än vid marken."
+          "text": "Vindhastighet på varje nivå från 10 m upp till 180 m – den vertikala vindskjuvning som visar varför turbiner är höga och hur mycket starkare vinden är vid rotorn än vid marken."
         },
         {
           "label": "Effektkurva och kapacitetsfaktor",
@@ -456,11 +456,11 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Varför använda vinden på 120 m i stället för vid marken?",
-        "a": "En turbins rotor sveper ungefär 100–180 m upp, där vinden är märkbart starkare än på 10 m-nivån som en väderapp vanligtvis visar — eftersom friktionen mot marken bromsar ytvinden. Vindeffekten skalar med hastigheten i kubik, så den skillnaden är avgörande, vilket är varför den här vyn läser vinden på navhöjd."
+        "a": "En turbins rotor sveper ungefär 100–180 m upp, där vinden är märkbart starkare än på 10 m-nivån som en väderapp vanligtvis visar – eftersom friktionen mot marken bromsar ytvinden. Vindeffekten skalar med hastigheten i kubik, så den skillnaden är avgörande, vilket är varför den här vyn läser vinden på navhöjd."
       },
       {
         "q": "Är detta kopplat till en specifik vindkraftpark?",
-        "a": "Nej — det är en generisk modern landbaserad turbineffektkurva tillämpad på modellvinden på denna plats, så det är en vägledande kapacitetsfaktor, inte effekten från en viss maskin. En verklig parks turbiner, navhöjd och placering skulle förskjuta siffrorna, men profilen och prognosen visar ändå när vinden är bra."
+        "a": "Nej – det är en generisk modern landbaserad turbineffektkurva tillämpad på modellvinden på denna plats, så det är en vägledande kapacitetsfaktor, inte effekten från en viss maskin. En verklig parks turbiner, navhöjd och placering skulle förskjuta siffrorna, men profilen och prognosen visar ändå när vinden är bra."
       }
     ]
   },
@@ -470,7 +470,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       "groups": [
         {
           "label": "Vindprofil efter højde",
-          "text": "Vindhastighed på hvert niveau fra 10 m op til 180 m — den vertikale vindforskydning, der viser, hvorfor turbiner er høje, og hvor meget stærkere vinden er ved rotoren end ved jordoverfladen."
+          "text": "Vindhastighed på hvert niveau fra 10 m op til 180 m – den vertikale vindforskydning, der viser, hvorfor turbiner er høje, og hvor meget stærkere vinden er ved rotoren end ved jordoverfladen."
         },
         {
           "label": "Effektkurve og kapacitetsfaktor",
@@ -489,11 +489,11 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Hvorfor bruge vinden i 120 m frem for ved jordoverfladen?",
-        "a": "En turbines rotor fejer cirka 100–180 m op, hvor vinden er markant stærkere end i de 10 m, en vejrapp normalt viser — fordi friktionen med jorden bremser overfladevinden. Vindeffekten skalerer med hastigheden i tredje potens, så den forskel er afgørende, og derfor aflæser denne visning vinden i navhøjde."
+        "a": "En turbines rotor fejer cirka 100–180 m op, hvor vinden er markant stærkere end i de 10 m, en vejrapp normalt viser – fordi friktionen med jorden bremser overfladevinden. Vindeffekten skalerer med hastigheden i tredje potens, så den forskel er afgørende, og derfor aflæser denne visning vinden i navhøjde."
       },
       {
         "q": "Er dette knyttet til en bestemt vindmøllepark?",
-        "a": "Nej — det er en generisk moderne landbaseret turbineeffektkurve anvendt på modelvinden på dette sted, så det er en vejledende kapacitetsfaktor, ikke effekten fra en bestemt maskine. En rigtig parks turbiner, navhøjde og placering ville rykke tallene, men profilen og udsigten viser stadig, hvornår vinden er god."
+        "a": "Nej – det er en generisk moderne landbaseret turbineeffektkurve anvendt på modelvinden på dette sted, så det er en vejledende kapacitetsfaktor, ikke effekten fra en bestemt maskine. En rigtig parks turbiner, navhøjde og placering ville rykke tallene, men profilen og udsigten viser stadig, hvornår vinden er god."
       }
     ]
   },
@@ -503,7 +503,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       "groups": [
         {
           "label": "Tuuliprofiili korkeuden mukaan",
-          "text": "Tuulen nopeus kullakin tasolla 10 m:stä 180 m:iin — pystysuuntainen tuuligradientti, joka näyttää, miksi turbiinit ovat korkeita ja kuinka paljon voimakkaampaa tuuli on roottorilla kuin maanpinnalla."
+          "text": "Tuulen nopeus kullakin tasolla 10 m:stä 180 m:iin – pystysuuntainen tuuligradientti, joka näyttää, miksi turbiinit ovat korkeita ja kuinka paljon voimakkaampaa tuuli on roottorilla kuin maanpinnalla."
         },
         {
           "label": "Tehokäyrä ja kapasiteettikerroin",
@@ -522,11 +522,11 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Miksi käyttää tuulta 120 m:ssä eikä maanpinnalla?",
-        "a": "Turbiinin roottori pyyhkii noin 100–180 m ylhäällä, missä tuuli on selvästi voimakkaampaa kuin 10 m:n tasolla, jonka sääsovellus yleensä näyttää — koska kitka maan kanssa hidastaa maanpinnan tuulta. Tuuliteho kasvaa nopeuden kolmannessa potenssissa, joten tuo ero on ratkaiseva, minkä vuoksi tämä näkymä lukee tuulen napakorkeudella."
+        "a": "Turbiinin roottori pyyhkii noin 100–180 m ylhäällä, missä tuuli on selvästi voimakkaampaa kuin 10 m:n tasolla, jonka sääsovellus yleensä näyttää – koska kitka maan kanssa hidastaa maanpinnan tuulta. Tuuliteho kasvaa nopeuden kolmannessa potenssissa, joten tuo ero on ratkaiseva, minkä vuoksi tämä näkymä lukee tuulen napakorkeudella."
       },
       {
         "q": "Onko tämä sidottu tiettyyn tuulipuistoon?",
-        "a": "Ei — se on yleinen modernin maatuuliturbiinin tehokäyrä, jota sovelletaan mallituuleen tässä paikassa, joten se on suuntaa antava kapasiteettikerroin, ei tietyn koneen tuotanto. Todellisen puiston turbiinit, napakorkeus ja sijoitus muuttaisivat lukuja, mutta profiili ja ennuste näyttävät silti, milloin tuuli on hyvä."
+        "a": "Ei – se on yleinen modernin maatuuliturbiinin tehokäyrä, jota sovelletaan mallituuleen tässä paikassa, joten se on suuntaa antava kapasiteettikerroin, ei tietyn koneen tuotanto. Todellisen puiston turbiinit, napakorkeus ja sijoitus muuttaisivat lukuja, mutta profiili ja ennuste näyttävät silti, milloin tuuli on hyvä."
       }
     ]
   },
@@ -536,7 +536,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       "groups": [
         {
           "label": "Vindprofil etter høyde",
-          "text": "Vindhastighet på hvert nivå fra 10 m opp til 180 m — det vertikale vindskjæret som viser hvorfor turbiner er høye og hvor mye sterkere vinden er ved rotoren enn ved bakken."
+          "text": "Vindhastighet på hvert nivå fra 10 m opp til 180 m – det vertikale vindskjæret som viser hvorfor turbiner er høye og hvor mye sterkere vinden er ved rotoren enn ved bakken."
         },
         {
           "label": "Effektkurve og kapasitetsfaktor",
@@ -555,11 +555,11 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Hvorfor bruke vinden i 120 m i stedet for ved bakken?",
-        "a": "En turbins rotor feier omtrent 100–180 m opp, der vinden er merkbart sterkere enn i 10 m-nivået en værapp vanligvis viser — fordi friksjonen mot bakken bremser bakkevinden. Vindeffekten skalerer med hastigheten i tredje potens, så den forskjellen er avgjørende, og derfor leser denne visningen vinden i navhøyde."
+        "a": "En turbins rotor feier omtrent 100–180 m opp, der vinden er merkbart sterkere enn i 10 m-nivået en værapp vanligvis viser – fordi friksjonen mot bakken bremser bakkevinden. Vindeffekten skalerer med hastigheten i tredje potens, så den forskjellen er avgjørende, og derfor leser denne visningen vinden i navhøyde."
       },
       {
         "q": "Er dette knyttet til en bestemt vindpark?",
-        "a": "Nei — det er en generisk moderne landbasert turbineffektkurve brukt på modellvinden på dette stedet, så det er en veiledende kapasitetsfaktor, ikke effekten fra en bestemt maskin. En ekte parks turbiner, navhøyde og plassering ville flyttet tallene, men profilen og utsikten viser fortsatt når vinden er god."
+        "a": "Nei – det er en generisk moderne landbasert turbineffektkurve brukt på modellvinden på dette stedet, så det er en veiledende kapasitetsfaktor, ikke effekten fra en bestemt maskin. En ekte parks turbiner, navhøyde og plassering ville flyttet tallene, men profilen og utsikten viser fortsatt når vinden er god."
       }
     ]
   },
@@ -569,7 +569,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       "groups": [
         {
           "label": "Профил на вятъра по височина",
-          "text": "Скорост на вятъра на всяко ниво от 10 m до 180 m — вертикалният срез на вятъра, който показва защо турбините са високи и колко по-силен е вятърът при ротора, отколкото при повърхността."
+          "text": "Скорост на вятъра на всяко ниво от 10 m до 180 m – вертикалният срез на вятъра, който показва защо турбините са високи и колко по-силен е вятърът при ротора, отколкото при повърхността."
         },
         {
           "label": "Крива на мощността и коефициент на използване на мощността",
@@ -588,11 +588,11 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Защо се използва вятърът на 120 m вместо при повърхността?",
-        "a": "Роторът на турбината обхваща площ приблизително на 100–180 m нагоре, където вятърът е значително по-силен, отколкото на нивото от 10 m, което обикновено показва приложение за времето — защото триенето в земята забавя приземния вятър. Мощността на вятъра нараства с куба на скоростта, така че тази разлика е решаваща, затова този изглед отчита вятъра на височина на главината."
+        "a": "Роторът на турбината обхваща площ приблизително на 100–180 m нагоре, където вятърът е значително по-силен, отколкото на нивото от 10 m, което обикновено показва приложение за времето – защото триенето в земята забавя приземния вятър. Мощността на вятъра нараства с куба на скоростта, така че тази разлика е решаваща, затова този изглед отчита вятъра на височина на главината."
       },
       {
         "q": "Свързано ли е това с конкретен вятърен парк?",
-        "a": "Не — това е стандартна крива на мощността на модерна сухоземна турбина, приложена към моделния вятър на това място, така че е ориентировъчен коефициент на използване на мощността, а не производството на конкретна машина. Турбините, височината на главината и разположението на реален парк биха изместили числата, но профилът и прогнозата все пак показват кога вятърът е добър."
+        "a": "Не – това е стандартна крива на мощността на модерна сухоземна турбина, приложена към моделния вятър на това място, така че е ориентировъчен коефициент на използване на мощността, а не производството на конкретна машина. Турбините, височината на главината и разположението на реален парк биха изместили числата, но профилът и прогнозата все пак показват кога вятърът е добър."
       }
     ]
   },
@@ -602,7 +602,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       "groups": [
         {
           "label": "Profil vjetra po visini",
-          "text": "Brzina vjetra na svakoj razini od 10 m do 180 m — vertikalno smicanje vjetra koje pokazuje zašto su turbine visoke i koliko je vjetar jači na rotoru nego pri tlu."
+          "text": "Brzina vjetra na svakoj razini od 10 m do 180 m – vertikalno smicanje vjetra koje pokazuje zašto su turbine visoke i koliko je vjetar jači na rotoru nego pri tlu."
         },
         {
           "label": "Krivulja snage i faktor kapaciteta",
@@ -621,11 +621,11 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Zašto se koristi vjetar na 120 m umjesto pri tlu?",
-        "a": "Rotor turbine opisuje površinu otprilike 100–180 m u vis, gdje je vjetar znatno jači nego na razini od 10 m koju vremenska aplikacija obično prikazuje — jer trenje o tlo usporava prizemni vjetar. Snaga vjetra raste s trećom potencijom brzine, pa je ta razlika presudna, zbog čega ovaj prikaz očitava vjetar na visini glavčine."
+        "a": "Rotor turbine opisuje površinu otprilike 100–180 m u vis, gdje je vjetar znatno jači nego na razini od 10 m koju vremenska aplikacija obično prikazuje – jer trenje o tlo usporava prizemni vjetar. Snaga vjetra raste s trećom potencijom brzine, pa je ta razlika presudna, zbog čega ovaj prikaz očitava vjetar na visini glavčine."
       },
       {
         "q": "Je li ovo vezano uz određenu vjetroelektranu?",
-        "a": "Ne — riječ je o tipičnoj krivulji snage moderne kopnene turbine primijenjenoj na modelski vjetar na ovoj lokaciji, pa je to okvirni faktor kapaciteta, a ne proizvodnja određenog stroja. Turbine, visina glavčine i smještaj stvarne elektrane pomaknuli bi brojke, ali profil i izgled i dalje pokazuju kada je vjetar dobar."
+        "a": "Ne – riječ je o tipičnoj krivulji snage moderne kopnene turbine primijenjenoj na modelski vjetar na ovoj lokaciji, pa je to okvirni faktor kapaciteta, a ne proizvodnja određenog stroja. Turbine, visina glavčine i smještaj stvarne elektrane pomaknuli bi brojke, ali profil i izgled i dalje pokazuju kada je vjetar dobar."
       }
     ]
   },
@@ -635,7 +635,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       "groups": [
         {
           "label": "Profil vetra po višini",
-          "text": "Hitrost vetra na vsaki ravni od 10 m do 180 m — vertikalno striženje vetra, ki kaže, zakaj so turbine visoke in koliko močnejši je veter pri rotorju kot pri tleh."
+          "text": "Hitrost vetra na vsaki ravni od 10 m do 180 m – vertikalno striženje vetra, ki kaže, zakaj so turbine visoke in koliko močnejši je veter pri rotorju kot pri tleh."
         },
         {
           "label": "Krivulja moči in faktor izkoriščenosti",
@@ -654,25 +654,25 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Zakaj se uporablja veter na 120 m namesto pri tleh?",
-        "a": "Rotor turbine opiše površino približno 100–180 m visoko, kjer je veter znatno močnejši kot na ravni 10 m, ki jo vremenska aplikacija običajno prikazuje — ker trenje ob tla zavira prizemni veter. Moč vetra narašča s tretjo potenco hitrosti, zato je ta razlika odločilna, in prav zato ta pogled bere veter na višini pesta."
+        "a": "Rotor turbine opiše površino približno 100–180 m visoko, kjer je veter znatno močnejši kot na ravni 10 m, ki jo vremenska aplikacija običajno prikazuje – ker trenje ob tla zavira prizemni veter. Moč vetra narašča s tretjo potenco hitrosti, zato je ta razlika odločilna, in prav zato ta pogled bere veter na višini pesta."
       },
       {
         "q": "Je to vezano na določeno vetrno elektrarno?",
-        "a": "Ne — gre za tipično krivuljo moči sodobne kopenske turbine, uporabljeno na modelskem vetru na tej lokaciji, zato je to okvirni faktor izkoriščenosti, ne pa proizvodnja določenega stroja. Turbine, višina pesta in umestitev resnične elektrarne bi premaknili številke, a profil in napoved še vedno kažeta, kdaj je veter dober."
+        "a": "Ne – gre za tipično krivuljo moči sodobne kopenske turbine, uporabljeno na modelskem vetru na tej lokaciji, zato je to okvirni faktor izkoriščenosti, ne pa proizvodnja določenega stroja. Turbine, višina pesta in umestitev resnične elektrarne bi premaknili številke, a profil in napoved še vedno kažeta, kdaj je veter dober."
       }
     ]
   },
   "lt": {
     "intro": {
-      "lead": "Vėjo energijoje svarbiausia yra vėjas stebulės aukštyje, o ne prie žemės: modernios turbinos rotorius yra 100–180 m aukštyje, kur vėjas stipresnis ir pastovesnis nei tas, kurį jaučiate. Šiame rodinyje nuskaitomas vėjo greitis ir kryptis 10, 80, 120 ir 180 m aukštyje, o tada vėjas stebulės aukštyje paleidžiamas per tipinės sausumos turbinos galios kreivę, kad būtų įvertintas apkrovos koeficientas. Visi rodikliai — tiesiogiai iš Open-Meteo, visame pasaulyje. Trys dalykai, kuriuos verta patikrinti:",
+      "lead": "Vėjo energijoje svarbiausia yra vėjas stebulės aukštyje, o ne prie žemės: modernios turbinos rotorius yra 100–180 m aukštyje, kur vėjas stipresnis ir pastovesnis nei tas, kurį jaučiate. Šiame rodinyje nuskaitomas vėjo greitis ir kryptis 10, 80, 120 ir 180 m aukštyje, o tada vėjas stebulės aukštyje paleidžiamas per tipinės sausumos turbinos galios kreivę, kad būtų įvertintas apkrovos koeficientas. Visi rodikliai – tiesiogiai iš Open-Meteo, visame pasaulyje. Trys dalykai, kuriuos verta patikrinti:",
       "groups": [
         {
           "label": "Vėjo profilis pagal aukštį",
-          "text": "Vėjo greitis kiekviename lygyje nuo 10 m iki 180 m — vertikalus vėjo poslinkis, parodantis, kodėl turbinos yra aukštos ir kiek stipresnis vėjas prie rotoriaus nei prie žemės."
+          "text": "Vėjo greitis kiekviename lygyje nuo 10 m iki 180 m – vertikalus vėjo poslinkis, parodantis, kodėl turbinos yra aukštos ir kiek stipresnis vėjas prie rotoriaus nei prie žemės."
         },
         {
           "label": "Galios kreivė ir apkrovos koeficientas",
-          "text": "Kur dabartinis vėjas stebulės aukštyje yra turbinos galios kreivėje: iki įsijungimo greičio — nieko, tada status kubinis kilimas iki vardinės galios, pilna galia plokštumoje ir sustabdymas virš išsijungimo greičio."
+          "text": "Kur dabartinis vėjas stebulės aukštyje yra turbinos galios kreivėje: iki įsijungimo greičio – nieko, tada status kubinis kilimas iki vardinės galios, pilna galia plokštumoje ir sustabdymas virš išsijungimo greičio."
         },
         {
           "label": "Gamybos prognozė",
@@ -683,15 +683,15 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Kas yra apkrovos koeficientas?",
-        "a": "Tai vardinės turbinos galios dalis, kurią ji faktiškai pagamina esant tam tikram vėjui. Esant 40 % turbina gamina 40 % savo maksimalios galios. Jis gaunamas vėją stebulės aukštyje paleidžiant per tipinę galios kreivę: žemiau ~3 m/s — nieko, tada galia status kyla iki vardinės ties ~12 m/s, o virš ~25 m/s turbina išsijungia, kad apsisaugotų."
+        "a": "Tai vardinės turbinos galios dalis, kurią ji faktiškai pagamina esant tam tikram vėjui. Esant 40 % turbina gamina 40 % savo maksimalios galios. Jis gaunamas vėją stebulės aukštyje paleidžiant per tipinę galios kreivę: žemiau ~3 m/s – nieko, tada galia status kyla iki vardinės ties ~12 m/s, o virš ~25 m/s turbina išsijungia, kad apsisaugotų."
       },
       {
         "q": "Kodėl imamas vėjas 120 m aukštyje, o ne prie žemės?",
-        "a": "Turbinos rotorius apima maždaug 100–180 m aukštį, kur vėjas pastebimai stipresnis nei 10 m lygyje, kurį paprastai rodo orų programėlės — nes trintis su žeme stabdo paviršinį vėją. Vėjo galia proporcinga greičio kubui, todėl šis skirtumas lemiamas, dėl to šiame rodinyje vėjas nuskaitomas stebulės aukštyje."
+        "a": "Turbinos rotorius apima maždaug 100–180 m aukštį, kur vėjas pastebimai stipresnis nei 10 m lygyje, kurį paprastai rodo orų programėlės – nes trintis su žeme stabdo paviršinį vėją. Vėjo galia proporcinga greičio kubui, todėl šis skirtumas lemiamas, dėl to šiame rodinyje vėjas nuskaitomas stebulės aukštyje."
       },
       {
         "q": "Ar tai susieta su konkrečiu vėjo parku?",
-        "a": "Ne — tai tipinės modernios sausumos turbinos galios kreivė, pritaikyta modeliuojamam vėjui šioje vietoje, todėl tai orientacinis apkrovos koeficientas, o ne konkrečios mašinos gamyba. Realaus parko turbinos, stebulės aukštis ir vieta pakeistų skaičius, tačiau profilis ir prognozė vis tiek parodo, kada vėjas geras."
+        "a": "Ne – tai tipinės modernios sausumos turbinos galios kreivė, pritaikyta modeliuojamam vėjui šioje vietoje, todėl tai orientacinis apkrovos koeficientas, o ne konkrečios mašinos gamyba. Realaus parko turbinos, stebulės aukštis ir vieta pakeistų skaičius, tačiau profilis ir prognozė vis tiek parodo, kada vėjas geras."
       }
     ]
   },
@@ -701,7 +701,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       "groups": [
         {
           "label": "Vēja profils pēc augstuma",
-          "text": "Vēja ātrums katrā līmenī no 10 m līdz 180 m — vertikālā vēja bīde, kas parāda, kāpēc turbīnas ir augstas un cik daudz spēcīgāks ir vējš pie rotora nekā pie zemes virsmas."
+          "text": "Vēja ātrums katrā līmenī no 10 m līdz 180 m – vertikālā vēja bīde, kas parāda, kāpēc turbīnas ir augstas un cik daudz spēcīgāks ir vējš pie rotora nekā pie zemes virsmas."
         },
         {
           "label": "Jaudas līkne un jaudas koeficients",
@@ -720,11 +720,11 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Kāpēc izmantot vēju 120 m augstumā, nevis pie virsmas?",
-        "a": "Turbīnas rotors aptver aptuveni 100–180 m augstumā, kur vējš ir jūtami spēcīgāks nekā 10 m līmenī, ko laikapstākļu lietotne parasti rāda — jo berze ar zemi palēnina virsmas vēju. Vēja jauda pieaug proporcionāli ātruma kubam, tāpēc šī atšķirība ir izšķiroša, un tāpēc šis skats nolasa vēju rumbas augstumā."
+        "a": "Turbīnas rotors aptver aptuveni 100–180 m augstumā, kur vējš ir jūtami spēcīgāks nekā 10 m līmenī, ko laikapstākļu lietotne parasti rāda – jo berze ar zemi palēnina virsmas vēju. Vēja jauda pieaug proporcionāli ātruma kubam, tāpēc šī atšķirība ir izšķiroša, un tāpēc šis skats nolasa vēju rumbas augstumā."
       },
       {
         "q": "Vai tas ir saistīts ar konkrētu vēja parku?",
-        "a": "Nē — tā ir parasta mūsdienu sauszemes turbīnas jaudas līkne, kas piemērota modeļa vējam šajā vietā, tāpēc tas ir orientējošs jaudas koeficients, nevis konkrētas iekārtas izstrāde. Reāla parka turbīnas, rumbas augstums un izvietojums mainītu skaitļus, taču profils un prognoze joprojām parāda, kad vējš ir labs."
+        "a": "Nē – tā ir parasta mūsdienu sauszemes turbīnas jaudas līkne, kas piemērota modeļa vējam šajā vietā, tāpēc tas ir orientējošs jaudas koeficients, nevis konkrētas iekārtas izstrāde. Reāla parka turbīnas, rumbas augstums un izvietojums mainītu skaitļus, taču profils un prognoze joprojām parāda, kad vējš ir labs."
       }
     ]
   },
@@ -734,7 +734,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       "groups": [
         {
           "label": "Tuuleprofiil kõrguse järgi",
-          "text": "Tuule kiirus igal tasandil 10 m-st kuni 180 m-ni — vertikaalne tuulenihe, mis näitab, miks turbiinid on kõrged ja kui palju tugevam on tuul rootori juures kui maapinnal."
+          "text": "Tuule kiirus igal tasandil 10 m-st kuni 180 m-ni – vertikaalne tuulenihe, mis näitab, miks turbiinid on kõrged ja kui palju tugevam on tuul rootori juures kui maapinnal."
         },
         {
           "label": "Võimsuskõver ja võimsustegur",
@@ -753,11 +753,11 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Miks kasutada tuult 120 m kõrgusel, mitte maapinnal?",
-        "a": "Turbiini rootor pühib umbes 100–180 m kõrgusel, kus tuul on märgatavalt tugevam kui 10 m tasandil, mida ilmarakendus tavaliselt näitab — sest hõõrdumine maapinnaga aeglustab maapinna tuult. Tuule võimsus kasvab kiiruse kuubis, seega on see erinevus otsustav, mistõttu loeb see vaade tuult rummukõrgusel."
+        "a": "Turbiini rootor pühib umbes 100–180 m kõrgusel, kus tuul on märgatavalt tugevam kui 10 m tasandil, mida ilmarakendus tavaliselt näitab – sest hõõrdumine maapinnaga aeglustab maapinna tuult. Tuule võimsus kasvab kiiruse kuubis, seega on see erinevus otsustav, mistõttu loeb see vaade tuult rummukõrgusel."
       },
       {
         "q": "Kas see on seotud konkreetse tuulepargiga?",
-        "a": "Ei — see on üldise kaasaegse maismaaturbiini võimsuskõver, mida rakendatakse selle asukoha mudeltuulele, seega on see soovituslik võimsustegur, mitte konkreetse masina väljund. Reaalse pargi turbiinid, rummukõrgus ja paigutus muudaksid numbreid, kuid profiil ja prognoos näitavad ikkagi, millal tuul on hea."
+        "a": "Ei – see on üldise kaasaegse maismaaturbiini võimsuskõver, mida rakendatakse selle asukoha mudeltuulele, seega on see soovituslik võimsustegur, mitte konkreetse masina väljund. Reaalse pargi turbiinid, rummukõrgus ja paigutus muudaksid numbreid, kuid profiil ja prognoos näitavad ikkagi, millal tuul on hea."
       }
     ]
   },
@@ -800,7 +800,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       "groups": [
         {
           "label": "Vindsnið eftir hæð",
-          "text": "Vindhraði á hverju stigi frá 10 m upp í 180 m — lóðrétta vindsniðið sem sýnir hvers vegna vindmyllur eru háar og hversu miklu sterkari vindurinn er við spaðana en við yfirborðið."
+          "text": "Vindhraði á hverju stigi frá 10 m upp í 180 m – lóðrétta vindsniðið sem sýnir hvers vegna vindmyllur eru háar og hversu miklu sterkari vindurinn er við spaðana en við yfirborðið."
         },
         {
           "label": "Aflferill og nýtingarstuðull",
@@ -819,11 +819,11 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Hvers vegna nota vindinn í 120 m frekar en við yfirborð?",
-        "a": "Spaðar vindmyllu sópa um það bil 100–180 m upp, þar sem vindurinn er umtalsvert sterkari en í 10 m sem veðurapp sýnir venjulega — því núningur við jörðu hægir á yfirborðsvindinum. Vindafl vex með þriðja veldi hraðans, svo sá munur er afgerandi, og þess vegna les þessi sýn vindinn í nafhæð."
+        "a": "Spaðar vindmyllu sópa um það bil 100–180 m upp, þar sem vindurinn er umtalsvert sterkari en í 10 m sem veðurapp sýnir venjulega – því núningur við jörðu hægir á yfirborðsvindinum. Vindafl vex með þriðja veldi hraðans, svo sá munur er afgerandi, og þess vegna les þessi sýn vindinn í nafhæð."
       },
       {
         "q": "Er þetta tengt tilteknum vindorkugarði?",
-        "a": "Nei — þetta er almennur aflferill nútíma landvindmyllu sem beitt er á líkanvindinn á þessum stað, svo það er nýtingarstuðull til viðmiðunar, ekki afköst tiltekinnar vélar. Vindmyllur raunverulegs garðs, nafhæð og staðsetning myndu breyta tölunum, en sniðið og spáin sýna samt hvenær vindurinn er góður."
+        "a": "Nei – þetta er almennur aflferill nútíma landvindmyllu sem beitt er á líkanvindinn á þessum stað, svo það er nýtingarstuðull til viðmiðunar, ekki afköst tiltekinnar vélar. Vindmyllur raunverulegs garðs, nafhæð og staðsetning myndu breyta tölunum, en sniðið og spáin sýna samt hvenær vindurinn er góður."
       }
     ]
   },
@@ -833,7 +833,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       "groups": [
         {
           "label": "Yüksekliğe göre rüzgar profili",
-          "text": "10 m'den 180 m'ye kadar her seviyedeki rüzgar hızı — türbinlerin neden yüksek olduğunu ve rüzgarın rotorda yüzeydekine göre ne kadar güçlü olduğunu gösteren dikey rüzgar kesmesi."
+          "text": "10 m'den 180 m'ye kadar her seviyedeki rüzgar hızı – türbinlerin neden yüksek olduğunu ve rüzgarın rotorda yüzeydekine göre ne kadar güçlü olduğunu gösteren dikey rüzgar kesmesi."
         },
         {
           "label": "Güç eğrisi ve kapasite faktörü",
@@ -852,11 +852,11 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Neden yüzey yerine 120 m'deki rüzgar kullanılıyor?",
-        "a": "Bir türbinin rotoru kabaca 100–180 m yükseğe kadar süpürür; burada rüzgar, bir hava durumu uygulamasının genellikle gösterdiği 10 m seviyesindekinden belirgin biçimde güçlüdür — çünkü yerle sürtünme yüzey rüzgarını yavaşlatır. Rüzgar gücü hızın küpüyle ölçeklenir, dolayısıyla bu fark belirleyicidir; bu yüzden bu görünüm rüzgarı göbek yüksekliğinde okur."
+        "a": "Bir türbinin rotoru kabaca 100–180 m yükseğe kadar süpürür; burada rüzgar, bir hava durumu uygulamasının genellikle gösterdiği 10 m seviyesindekinden belirgin biçimde güçlüdür – çünkü yerle sürtünme yüzey rüzgarını yavaşlatır. Rüzgar gücü hızın küpüyle ölçeklenir, dolayısıyla bu fark belirleyicidir; bu yüzden bu görünüm rüzgarı göbek yüksekliğinde okur."
       },
       {
         "q": "Bu, belirli bir rüzgar santraline mi bağlı?",
-        "a": "Hayır — bu, bu konumdaki model rüzgarına uygulanan tipik bir modern kara türbini güç eğrisidir, dolayısıyla belirli bir makinenin çıkışı değil, gösterge niteliğinde bir kapasite faktörüdür. Gerçek bir santralin türbinleri, göbek yüksekliği ve konumlandırması sayıları değiştirir, ancak profil ve görünüm rüzgarın ne zaman iyi olduğunu yine de gösterir."
+        "a": "Hayır – bu, bu konumdaki model rüzgarına uygulanan tipik bir modern kara türbini güç eğrisidir, dolayısıyla belirli bir makinenin çıkışı değil, gösterge niteliğinde bir kapasite faktörüdür. Gerçek bir santralin türbinleri, göbek yüksekliği ve konumlandırması sayıları değiştirir, ancak profil ve görünüm rüzgarın ne zaman iyi olduğunu yine de gösterir."
       }
     ]
   },

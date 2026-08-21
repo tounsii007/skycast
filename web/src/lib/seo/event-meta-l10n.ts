@@ -13,12 +13,12 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
     oktDescTpl: "طقس أوكتوبرفست {year} يومًا بيوم في ساحة تيريزينفيزه بميونخ ({dates}): درجة الحرارة والمطر والرياح لكل يوم من أيام المهرجان.",
   },
   bg: {
-    titleTpl: "Времето на {name} — прогноза и климат",
-    descTpl: "Времето на {name} в {city}, {country} ({dates}): прогноза при наближаване, иначе — типичният климат за периода.",
+    titleTpl: "Времето на {name} – прогноза и климат",
+    descTpl: "Времето на {name} в {city}, {country} ({dates}): прогноза при наближаване, иначе – типичният климат за периода.",
     crumbTpl: "Времето на {name}",
     datasetTpl: "Времето по дни на {name}",
     datasetDescTpl: "Типични и прогнозни стойности за времето (максимална и минимална температура, валежи, вятър и облачност) за всеки ден от {name} в {city}, {country}.",
-    oktTitleTpl: "Октоберфест {year} — времето по дни и какво да вземете",
+    oktTitleTpl: "Октоберфест {year} – времето по дни и какво да вземете",
     oktDescTpl: "Времето на Октоберфест {year} в Мюнхен на Терезиенвизе, ден по ден ({dates}): температура, дъжд и вятър за всеки ден от фестивала.",
   },
   ca: {
@@ -76,12 +76,12 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
     oktDescTpl: "El tiempo en el Oktoberfest {year}, día a día en la Theresienwiese de Múnich ({dates}): temperatura, lluvia y viento para cada jornada de la fiesta.",
   },
   et: {
-    titleTpl: "{name} ilm — prognoos ja mida oodata",
-    descTpl: "{name} ilm — {city}, {country} ({dates}): otseprognoos prognoosiaknas, muidu tavapärane kliima.",
+    titleTpl: "{name} ilm – prognoos ja mida oodata",
+    descTpl: "{name} ilm – {city}, {country} ({dates}): otseprognoos prognoosiaknas, muidu tavapärane kliima.",
     crumbTpl: "{name} ilm",
     datasetTpl: "{name} ilm päeva kaupa",
     datasetDescTpl: "Tavapärane ja prognoositav ilm (maksimum- ja miinimumtemperatuur, sademed, tuul ja pilvisus) sündmuse {name} iga päeva kohta ({city}, {country}).",
-    oktTitleTpl: "Oktoberfest {year} ilm — prognoos ja mida kaasa võtta",
+    oktTitleTpl: "Oktoberfest {year} ilm – prognoos ja mida kaasa võtta",
     oktDescTpl: "Oktoberfest {year} ilm päev-päevalt Müncheni Theresienwiesel ({dates}): temperatuur, vihm ja tuul festivali iga päeva kohta.",
   },
   fa: {
@@ -265,12 +265,12 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
     oktDescTpl: "Vädret på Oktoberfest {year} dag för dag på Theresienwiese i München ({dates}): temperatur, regn och vind för varje dag av festen.",
   },
   tr: {
-    titleTpl: "{name} Hava Durumu — Tahmin ve İklim",
-    descTpl: "{name} hava durumu — {city}, {country} ({dates}): tarih yaklaşınca canlı tahmin, öncesinde tipik iklim.",
+    titleTpl: "{name} Hava Durumu – Tahmin ve İklim",
+    descTpl: "{name} hava durumu – {city}, {country} ({dates}): tarih yaklaşınca canlı tahmin, öncesinde tipik iklim.",
     crumbTpl: "{name} hava durumu",
     datasetTpl: "{name} günlük hava durumu",
     datasetDescTpl: "{city}, {country} şehrindeki {name} etkinliğinin her günü için tipik ve tahmini hava durumu değerleri (en yüksek/en düşük sıcaklık, yağış, rüzgâr ve bulutluluk).",
-    oktTitleTpl: "Oktoberfest {year} Hava Durumu — Günlük Tahmin ve Giyim",
+    oktTitleTpl: "Oktoberfest {year} Hava Durumu – Günlük Tahmin ve Giyim",
     oktDescTpl: "Oktoberfest {year} hava durumu, Münih'teki Theresienwiese'de gün gün ({dates}): festivalin her günü için sıcaklık, yağış ve rüzgâr tahmini.",
   },
   uk: {
