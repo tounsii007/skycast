@@ -17,6 +17,7 @@ import { fmtNum } from "@/lib/units";
 import { localizedMountainName } from "@/lib/seo/mountains-l10n";
 import { localizedCountry } from "@/lib/place-i18n";
 import { regionHubLd } from "@/lib/seo/jsonld";
+import { FaqList } from "@/components/seo/FaqList";
 import type { RelatedHubs } from "@/lib/seo/region-related";
 
 export interface PeakSeed {
@@ -67,6 +68,14 @@ export function MountainRegionHub({
   );
   const filtered = q ? rows.filter((r) => r.label.toLowerCase().includes(q) || r.countryLabel.toLowerCase().includes(q)) : rows;
 
+  // Three region-specific questions, rendered on the page AND fed to the FAQPage node below.
+  // Every question interpolates the region, so the hub for Spain and the hub for Portugal do
+  // not repeat the same three sentences under two URLs.
+  const faqs = ([1, 2, 3] as const).map((i) => ({
+    q: ps(lang, `rhub.mountain.faqQ${i}`, { region: regionName }),
+    a: ps(lang, `rhub.mountain.faqA${i}`, { region: regionName }),
+  }));
+
   // ItemList + BreadcrumbList JSON-LD — the crawlable structured record of this region's peaks.
   const ld = regionHubLd({
     homeLabel: ps(lang, "common.weatherForecast"),
@@ -76,6 +85,7 @@ export function MountainRegionHub({
     regionName,
     listName: p("regionH1", { region: regionName }),
     items: peaks.map((pk) => ({ name: localizedMountainName(pk.slug, pk.name, lang), url: `${prefix}/mountains/${pk.slug}` })),
+    faqs,
   });
 
   return (
@@ -173,6 +183,8 @@ export function MountainRegionHub({
           )}
         </section>
       )}
+
+      <FaqList faqs={faqs} lang={lang} />
 
       <Link href={`${prefix}/mountains`} className="inline-block px-1 text-[12px] text-ink-dim transition hover:text-ink-soft">← {p("hubH1")}</Link>
     </div>

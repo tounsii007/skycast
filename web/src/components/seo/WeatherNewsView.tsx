@@ -26,7 +26,8 @@ import { ogCityImage } from "@/lib/seo/og-url";
 import { cityWeatherPath } from "@/lib/slug";
 import { dewPoint } from "@/lib/units";
 import { CONTENT_EPOCH } from "@/lib/seo/lastmod";
-import { trailLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { FaqList } from "@/components/seo/FaqList";
 import { METRIC_CFG, type NewsMetric } from "@/lib/seo/news-metrics";
 import { NewsRanking } from "@/app/(en)/weather-news/[slug]/NewsRanking";
 import { NewsHeader } from "@/app/(en)/weather-news/[slug]/NewsHeader";
@@ -395,6 +396,15 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
     if (ranked[0]) lead = p(`${def.key}.lead`, { city: ranked[0].name, value: round(ranked[0].value), count: ranked.length });
   }
 
+  // The topic template carried no FAQ. Three questions, each naming the topic — the same three
+  // generic questions across ~20 news URLs would be near-duplicate content, and the topic label is
+  // already localized, so interpolating it costs nothing.
+  const topicLabel = bl ? bundeslandCopy(bl, lang).label : def ? p(`${def.key}.label`) : p("news.weather.label");
+  const faqs = ([1, 2, 3] as const).map((i) => ({
+    q: p(`news.faqQ${i}`, { topic: topicLabel }),
+    a: p(`news.faqA${i}`, { topic: topicLabel }),
+  }));
+
   const nowIso = new Date().toISOString();
   const publishedIso = `${CONTENT_EPOCH}T00:00:00.000Z`;
   const topicImage = ogCityImage(title, "", heroLang ?? "en", title, { eyebrow: ogLabel, kind: "news" })[0].url;
@@ -413,6 +423,9 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
       author: { "@type": "Organization", name: "Weathervio", url: SITE_URL },
       publisher: { "@type": "Organization", name: "Weathervio", logo: { "@type": "ImageObject", url: `${SITE_URL}/pwa-icon.svg` } },
     },
+    // Only on the indexable, data-backed state — a topic whose ranking is down is noindex, and a
+    // FAQPage node on a noindex page is structured data nobody will ever read.
+    ...(ranked.length > 0 ? [faqLd(faqs)] : []),
   ]);
 
   // Explainer prose (national data topics only — a Bundesland ranking carries no explainer copy).
@@ -454,6 +467,8 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
           <p className="mt-2 text-sm leading-relaxed text-ink-soft">{explainBody}</p>
         </section>
       )}
+
+      {ranked.length > 0 && <FaqList faqs={faqs} lang={lang} />}
 
       {/* Only carry an ad on the indexable, data-backed ranking. The generic "weather"
           topic and any data-down topic render just the onward-links blocks and are

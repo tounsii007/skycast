@@ -17,6 +17,8 @@ import { seoDict, isRtlLang, BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { fmtNum } from "@/lib/units";
 import { regionHubLd } from "@/lib/seo/jsonld";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import { FaqList } from "@/components/seo/FaqList";
 import type { BestTimeSeed } from "@/lib/seo/besttime-region";
 import type { RelatedHubs } from "@/lib/seo/region-related";
 
@@ -63,6 +65,14 @@ export function BestTimeRegionHub({
   );
   const filtered = q ? rows.filter((r) => r.label.toLowerCase().includes(q) || r.countryLabel.toLowerCase().includes(q)) : rows;
 
+  // Three region-specific questions, rendered on the page AND fed to the FAQPage node below.
+  // Every question interpolates the region, so the hub for Spain and the hub for Portugal do
+  // not repeat the same three sentences under two URLs.
+  const faqs = ([1, 2, 3] as const).map((i) => ({
+    q: ps(lang, `rhub.besttime.faqQ${i}`, { region: regionName }),
+    a: ps(lang, `rhub.besttime.faqA${i}`, { region: regionName }),
+  }));
+
   const ld = regionHubLd({
     homeLabel: t("home"),
     homeUrl: prefix || "/",
@@ -71,6 +81,7 @@ export function BestTimeRegionHub({
     regionName,
     listName: tv("bt.regionH1", { region: regionName }),
     items: dests.map((d) => ({ name: localizedCity(d.name, lang), url: `${prefix}/best-time-to-visit/${d.slug}` })),
+    faqs,
   });
 
   return (
@@ -166,6 +177,8 @@ export function BestTimeRegionHub({
           )}
         </section>
       )}
+
+      <FaqList faqs={faqs} lang={lang} />
 
       <Link href={`${prefix}/best-time-to-visit`} className="inline-block px-1 text-[12px] text-ink-dim transition hover:text-ink-soft">← {t("bt.crumb")}</Link>
     </div>

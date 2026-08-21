@@ -38,6 +38,8 @@ import { CONFIDENCE_PS_LOCALES } from "./confidence-locales";
 import { FIRE_PS_LOCALES } from "./fire-locales";
 import { UV_PS_LOCALES } from "./uv-locales";
 import { I18N_GAPFILL_LOCALES } from "./i18n-gapfill-locales";
+import { REGION_HUB_FAQ_LOCALES } from "./region-hub-faq-locales";
+import { RECORDS_NEWS_FAQ_LOCALES } from "./records-news-faq-locales";
 
 const EN: Record<string, string> = {
   "home.metaTitle": "Weathervio — Live Weather, Radar & 15-Day Forecast Worldwide",
@@ -1202,6 +1204,59 @@ const EN: Record<string, string> = {
   "river.h1River": "River Weather for the {river}",
   "river.faqQ1River": "What are the river conditions on the {river}?",
   "river.faqA1River": "The {river} is flowing at about {flow} m³/s, {stand}. Flow status is {risk}. Figures are simulated by the GloFAS hydrological model and updated daily.",
+
+  // Region-hub FAQ (beach/ski/surf/mountain/best-time continent + country hubs). Every
+  // question names the region so the same three questions are not repeated verbatim across
+  // ~900 URLs; the answers explain the curation rule, how to read the list and the season.
+  "rhub.beach.faqQ1": "Which beaches in {region} are listed here?",
+  "rhub.beach.faqA1": "This page lists the beaches in {region} that have a full marine record — sea temperature, wave height and UV alongside the ordinary forecast. It is a curated list rather than every stretch of sand: a beach earns a page when the marine model resolves its water properly, which coastal grid cells do not always do for small bays.",
+  "rhub.beach.faqQ2": "Where is the best beach weather in {region} right now?",
+  "rhub.beach.faqA2": "Open any beach in the list for its live swim-comfort score, which blends air and sea temperature with sunshine and wave height into a single 0–100 reading. Comparing two or three scores is the quickest way to pick a day out, because a warm air temperature can sit above water that is still too cold to enjoy.",
+  "rhub.beach.faqQ3": "When is beach season in {region}?",
+  "rhub.beach.faqA3": "It depends on latitude, and each beach page states its own window. As a rule the sea lags the air by several weeks: late summer swims warmer than early summer at the same air temperature, and the first warm days of the year usually arrive well before the water is comfortable.",
+  "rhub.ski.faqQ1": "Which ski resorts in {region} are listed here?",
+  "rhub.ski.faqA1": "This page lists the ski areas in {region} that the mountain forecast resolves properly — enough altitude for the model to separate the base from the summit, and a snow record worth reporting. It is a curated list rather than every lift in the region.",
+  "rhub.ski.faqQ2": "Which resort in {region} has the best snow right now?",
+  "rhub.ski.faqA2": "Open any resort for its live snow depth, the fresh snow forecast for the next seven days, the wind and the altitude of the freezing level. Depth and fresh snow together tell you more than either alone: a deep base survives a thaw, while fresh snow on a thin base disappears with it.",
+  "rhub.ski.faqQ3": "When does the ski season run in {region}?",
+  "rhub.ski.faqA3": "Each resort page gives its own window, set by latitude and altitude rather than by a fixed date. The edges move with the year: a warm autumn pushes the opening back, and a cold spring keeps the upper pistes running long after the valley runs have gone.",
+  "rhub.surf.faqQ1": "Which surf spots in {region} are listed here?",
+  "rhub.surf.faqA1": "This page lists the breaks in {region} that the marine model resolves properly — swell, wind and sea temperature at the break itself rather than at the nearest port. It is a curated list of named spots, not every peak on the coast.",
+  "rhub.surf.faqQ2": "Where is the best surf in {region} right now?",
+  "rhub.surf.faqA2": "Open any break for its live wave height, swell period and wind direction relative to the shore. Period matters as much as height: a long-period groundswell at one metre is a better wave than wind-chop at one and a half.",
+  "rhub.surf.faqQ3": "How current is the surf forecast for {region}?",
+  "rhub.surf.faqA3": "Wave, swell, wind and sea-surface temperature refresh through the day from the marine model, so what you read is the current sea state rather than a seasonal average. Each spot page also carries its break type and the skill level it suits.",
+  "rhub.mountain.faqQ1": "Which mountains in {region} are listed here?",
+  "rhub.mountain.faqA1": "This page lists the named summits in {region} that the forecast resolves at altitude — a model grid point high enough to describe the peak rather than the valley below it. It is a curated list, not every named top in the range.",
+  "rhub.mountain.faqQ2": "How is a summit forecast in {region} different from the valley forecast?",
+  "rhub.mountain.faqA2": "Temperature falls roughly 6 °C for every 1,000 m of ascent, and wind strengthens sharply above the ridge line. A summit page estimates conditions at the top rather than at the nearest town, which is where the two forecasts usually part company.",
+  "rhub.mountain.faqQ3": "Can I use the {region} mountain pages to plan a climb?",
+  "rhub.mountain.faqA3": "Use them to see the weather, not to judge the mountain. They carry no avalanche bulletin, no route condition and no local knowledge — always read the official mountain-safety report for the range before setting out.",
+  "rhub.besttime.faqQ1": "Which destinations in {region} are listed here?",
+  "rhub.besttime.faqA1": "This page lists the destinations in {region} with a full ten-year climate record — monthly temperature, rainfall and sunshine — so the best-time recommendation rests on a decade rather than on last season.",
+  "rhub.besttime.faqQ2": "When is the best time to visit {region}?",
+  "rhub.besttime.faqA2": "It varies by destination, and each page names its own months. Open two or three to compare: within one region the ideal window can shift by weeks between the coast and the interior, or by months across a mountain range.",
+  "rhub.besttime.faqQ3": "Is the best time to visit {region} based on weather alone?",
+  "rhub.besttime.faqA3": "Yes — it ranks months by climate comfort, weighing temperature, rainfall and sunshine. Crowds, prices and local events matter too, so treat this as the climate half of the decision and the live forecast as the check before you travel.",
+
+  // /weather-records hub FAQ. One global URL, so the questions do not need an entity — what
+  // they must do is separate this hub (live extremes, hourly) from the climate pages'
+  // all-time records, which is the confusion the two page types otherwise invite.
+  "records.hub.faqQ1": "What does this weather extremes hub show?",
+  "records.hub.faqA1": "It lists every country for which Weathervio tracks live extremes. Open one and you get its hottest, coldest, windiest and wettest major city at this moment, ranked — computed from the current forecast, not from a historical archive.",
+  "records.hub.faqQ2": "How often do these rankings update?",
+  "records.hub.faqA2": "On the live forecast cadence, roughly hourly. A country's hottest city can change between morning and afternoon, and in spring and autumn it usually does, so the ranking is worth reopening rather than remembering.",
+  "records.hub.faqQ3": "Where do I find all-time records instead of today's?",
+  "records.hub.faqA3": "Open the climate page of any city: it lists the hottest, coldest and wettest days ever recorded there, drawn from decades of ERA5 reanalysis. This hub deliberately answers a different question — what is extreme right now.",
+
+  // /weather-news/<slug> FAQ. Shared across every topic, so each question interpolates the
+  // topic label — otherwise ~20 news URLs would carry the same three questions verbatim.
+  "news.faqQ1": "What does the {topic} ranking show?",
+  "news.faqA1": "It ranks the tracked cities by the one measurement that defines this topic, taken from the current forecast rather than from an archive. The city at the top is leading right now, and the gap back to the rest of the list usually says more than the leading number on its own.",
+  "news.faqQ2": "How often is {topic} updated?",
+  "news.faqA2": "On the live forecast cadence, roughly hourly. The leader can change between morning and afternoon, so this is a live tracker rather than an article written once and left standing.",
+  "news.faqQ3": "Where does the data behind {topic} come from?",
+  "news.faqA3": "From the same numerical weather models that drive every forecast on Weathervio: the major global models delivered through Open-Meteo, plus MET Norway's high-resolution model where it covers the area. Every city is computed at its own coordinates, so no neighbouring town's station report is being reused.",
 };
 
 // Per-language overrides (populated from the seo-secondary-i18n workflow). Any key
@@ -4093,5 +4148,16 @@ for (const [lang, m] of Object.entries(UV_PS_LOCALES)) {
 // Parity gap-fill: 6 shared hydro.* strings + common.worldwide (ja/zh/ko/vi) that the ps() audit
 // found still falling back to English. Merged last so it augments every locale.
 for (const [lang, m] of Object.entries(I18N_GAPFILL_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
+
+// Region-hub FAQ (rhub.*) - authored per language rather than per vertical, so the beach, ski,
+// surf, mountain and best-time regional hubs all answer their three questions natively.
+for (const [lang, m] of Object.entries(REGION_HUB_FAQ_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
+
+// records.hub.* + news.faq* — the two families that shipped with no FAQ at all.
+for (const [lang, m] of Object.entries(RECORDS_NEWS_FAQ_LOCALES)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }

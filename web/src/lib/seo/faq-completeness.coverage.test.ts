@@ -81,6 +81,9 @@ describe("FAQ copy is natively translated in every SEO language", () => {
       quality: "good", skill: "intermediate", spot: "Nazaré", spread: "3.4", strength: "moderate",
       summitTemp: "-4 °C", valleyTemp: "6 °C", wave: "1.2", wetT: "24 °C", wet: "12",
       windT: "18 °C", window: "11:00–15:00", windy: "yes", yield: "4.2", summary: "Test summary",
+      // The news topic template interpolates its localized topic label; the region hubs their
+      // localized continent/country name.
+      topic: "Heatwave in Europe",
       placeholder: "x",
     };
     const leaks: string[] = [];

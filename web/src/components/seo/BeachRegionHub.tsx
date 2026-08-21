@@ -15,6 +15,8 @@ import { seoDict, isRtlLang, BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { fmtNum } from "@/lib/units";
 import { regionHubLd } from "@/lib/seo/jsonld";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import { FaqList } from "@/components/seo/FaqList";
 import type { RelatedHubs } from "@/lib/seo/region-related";
 
 export interface BeachSeed {
@@ -69,6 +71,14 @@ export function BeachRegionHub({
   );
   const filtered = q ? rows.filter((r) => r.label.toLowerCase().includes(q) || r.countryLabel.toLowerCase().includes(q)) : rows;
 
+  // Three region-specific questions, rendered on the page AND fed to the FAQPage node below.
+  // Every question interpolates the region, so the hub for Spain and the hub for Portugal do
+  // not repeat the same three sentences under two URLs.
+  const faqs = ([1, 2, 3] as const).map((i) => ({
+    q: ps(lang, `rhub.beach.faqQ${i}`, { region: regionName }),
+    a: ps(lang, `rhub.beach.faqA${i}`, { region: regionName }),
+  }));
+
   // ItemList + BreadcrumbList JSON-LD — the crawlable structured record of this region's beaches
   // (localizedCity is a static map, so it is deterministic on SSR — no hydration concern).
   const ld = regionHubLd({
@@ -79,6 +89,7 @@ export function BeachRegionHub({
     regionName,
     listName: tv("beach.regionH1", { region: regionName }),
     items: beaches.map((b) => ({ name: localizedCity(b.name, lang), url: `${prefix}/beach-weather/${b.slug}` })),
+    faqs,
   });
 
   return (
@@ -176,6 +187,8 @@ export function BeachRegionHub({
           )}
         </section>
       )}
+
+      <FaqList faqs={faqs} lang={lang} />
 
       <Link href={`${prefix}/beach-weather`} className="inline-block px-1 text-[12px] text-ink-dim transition hover:text-ink-soft">← {t("beach.h1")}</Link>
     </div>

@@ -16,6 +16,8 @@ import { seoDict, isRtlLang, BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { fmtNum } from "@/lib/units";
 import { regionHubLd } from "@/lib/seo/jsonld";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import { FaqList } from "@/components/seo/FaqList";
 import type { ResortSeed } from "@/components/seo/SkiHubView";
 import type { RelatedHubs } from "@/lib/seo/region-related";
 
@@ -63,6 +65,14 @@ export function SkiRegionHub({
   );
   const filtered = q ? rows.filter((r) => r.label.toLowerCase().includes(q) || r.countryLabel.toLowerCase().includes(q)) : rows;
 
+  // Three region-specific questions, rendered on the page AND fed to the FAQPage node below.
+  // Every question interpolates the region, so the hub for Spain and the hub for Portugal do
+  // not repeat the same three sentences under two URLs.
+  const faqs = ([1, 2, 3] as const).map((i) => ({
+    q: ps(lang, `rhub.ski.faqQ${i}`, { region: regionName }),
+    a: ps(lang, `rhub.ski.faqA${i}`, { region: regionName }),
+  }));
+
   // ItemList + BreadcrumbList JSON-LD — the crawlable structured record of this region's resorts.
   const ld = regionHubLd({
     homeLabel: t("home"),
@@ -72,6 +82,7 @@ export function SkiRegionHub({
     regionName,
     listName: tv("ski.regionH1", { region: regionName }),
     items: resorts.map((r) => ({ name: localizedCity(r.name, lang), url: `${prefix}/ski-weather/${r.slug}` })),
+    faqs,
   });
 
   return (
@@ -169,6 +180,8 @@ export function SkiRegionHub({
           )}
         </section>
       )}
+
+      <FaqList faqs={faqs} lang={lang} />
 
       <Link href={`${prefix}/ski-weather`} className="inline-block px-1 text-[12px] text-ink-dim transition hover:text-ink-soft">← {t("ski.h1")}</Link>
     </div>

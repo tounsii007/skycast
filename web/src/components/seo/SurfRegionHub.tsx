@@ -11,6 +11,7 @@ import { Flag } from "@/components/ui/Flag";
 import { SurfSpotSearch } from "@/components/seo/SurfSpotSearch";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { regionHubLd } from "@/lib/seo/jsonld";
+import { FaqList } from "@/components/seo/FaqList";
 import { isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { localizedCountry } from "@/lib/place-i18n";
 import type { SurfSeed } from "@/lib/seo/surf-region";
@@ -35,6 +36,14 @@ export function SurfRegionHub({
   const prefix = lang === "en" ? "" : `/${lang}`;
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, k, vars);
 
+  // Three region-specific questions, rendered on the page AND fed to the FAQPage node below.
+  // Every question interpolates the region, so the hub for Spain and the hub for Portugal do
+  // not repeat the same three sentences under two URLs.
+  const faqs = ([1, 2, 3] as const).map((i) => ({
+    q: ps(lang, `rhub.surf.faqQ${i}`, { region: regionName }),
+    a: ps(lang, `rhub.surf.faqA${i}`, { region: regionName }),
+  }));
+
   // ItemList + BreadcrumbList JSON-LD — the crawlable structured record of this region's breaks.
   const ld = regionHubLd({
     homeLabel: ps(lang, "common.weatherForecast"),
@@ -44,6 +53,7 @@ export function SurfRegionHub({
     regionName,
     listName: p("surfspot.regionH1", { region: regionName }),
     items: spots.map((s) => ({ name: s.name, url: `${prefix}${HUB_PATH}/${s.slug}` })),
+    faqs,
   });
 
   return (
@@ -112,6 +122,8 @@ export function SurfRegionHub({
           )}
         </section>
       )}
+
+      <FaqList faqs={faqs} lang={lang} />
 
       <Link href={`${prefix}${HUB_PATH}`} className="inline-block px-1 text-[12px] text-ink-dim transition hover:text-ink-soft">← {p("surfspot.hubH1")}</Link>
     </div>

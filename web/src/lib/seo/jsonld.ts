@@ -284,6 +284,9 @@ export function regionHubLd(opts: {
   regionUrl?: string;
   listName: string;
   items: Array<{ name: string; url: string }>;
+  /** Optional on-page FAQ. When present it is emitted as a third FAQPage node so the
+   *  region hub answers its own questions in structured data, not only in the DOM. */
+  faqs?: Array<{ q: string; a: string }>;
 }): string {
   const abs = (u: string) => (u.startsWith("http") ? u : `${SITE_URL}${u}`);
   const crumbs: Array<{ name: string; url?: string }> = [
@@ -301,7 +304,8 @@ export function regionHubLd(opts: {
       ...(c.url ? { item: abs(c.url) } : {}),
     })),
   };
-  return jsonLdScript([breadcrumb, itemListLd(opts.listName, opts.items)]);
+  const faq = opts.faqs?.length ? [faqLd(opts.faqs)] : [];
+  return jsonLdScript([breadcrumb, itemListLd(opts.listName, opts.items), ...faq]);
 }
 
 /** Generic BreadcrumbList from an explicit trail. Each url is relative ("/x") and

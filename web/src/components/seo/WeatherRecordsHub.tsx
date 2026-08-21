@@ -8,6 +8,9 @@ import { tstr } from "@/lib/i18n-server";
 import { localizedHreflang } from "@/lib/seo/i18n-seo";
 import { hasWeatherRecordsLocale } from "@/lib/seo/weather-records-i18n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import { faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { FaqList } from "@/components/seo/FaqList";
 import { continentOf } from "@/lib/travel";
 import { continentAccent } from "@/lib/seo/continent-accent";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
@@ -81,8 +84,17 @@ export async function WeatherRecordsHub({ lang }: { lang: string }) {
     items: byRegion.get(r)!,
   }));
 
+  // The hub answered no questions of its own: it is the page people reach when they search for
+  // "weather records", and the one thing they most often want is the distinction between the live
+  // extremes ranked here and the all-time records that live on the climate pages.
+  const faqs = ([1, 2, 3] as const).map((i) => ({
+    q: ps(lang as never, `records.hub.faqQ${i}`),
+    a: ps(lang as never, `records.hub.faqA${i}`),
+  }));
+
   return (
     <div className="space-y-5 pb-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript([faqLd(faqs)]) }} />
       <ViewBreadcrumb titleKey="nav.records" lang={lang === "en" ? undefined : lang} />
 
       {/* Hero — warm records/podium gradient with an award glyph. */}
@@ -129,6 +141,8 @@ export async function WeatherRecordsHub({ lang }: { lang: string }) {
           </div>
         </section>
       ))}
+
+      <FaqList faqs={faqs} lang={lang} />
 
       <AdBanner />
       <AdMobileBanner />
