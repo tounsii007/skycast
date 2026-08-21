@@ -80,12 +80,6 @@ const en: LegalDict = {
   "privacy.contactH": "Contact",
   "privacy.contactBody": "For any privacy question or request, please use the contact details in the Imprint.",
 
-  // ── Cookie consent banner ────────────────────────────────────────────────────
-  "cookie.title": "Privacy & cookies",
-  "cookie.msg": "Weathervio keeps your settings on your device and doesn't track you. Only with your consent do we and Google use cookies for personalised ads — otherwise you still see non-personalised ones. Change this anytime.",
-  "cookie.accept": "Accept all",
-  "cookie.reject": "Only essential",
-  "cookie.learnMore": "Privacy Policy",
 };
 
 const de: LegalDict = {
@@ -142,12 +136,7 @@ const de: LegalDict = {
   "privacy.changesH": "Änderungen dieser Erklärung",
   "privacy.changesBody": "Wir können diese Erklärung anpassen, wenn sich der Dienst weiterentwickelt. Das oben genannte Datum weist die jeweils aktuelle Fassung aus.",
   "privacy.contactH": "Kontakt",
-  "privacy.contactBody": "Für Datenschutzfragen oder -anliegen nutzen Sie bitte die Kontaktdaten im Impressum.",
-  "cookie.title": "Datenschutz & Cookies",
-  "cookie.msg": "Weathervio speichert Ihre Einstellungen auf Ihrem Gerät und trackt Sie nicht. Nur mit Ihrer Einwilligung setzen wir und Google Cookies für personalisierte Werbung – sonst sehen Sie nicht-personalisierte Anzeigen. Jederzeit änderbar.",
-  "cookie.accept": "Alle akzeptieren",
-  "cookie.reject": "Nur notwendige",
-  "cookie.learnMore": "Datenschutz"
+  "privacy.contactBody": "Für Datenschutzfragen oder -anliegen nutzen Sie bitte die Kontaktdaten im Impressum."
 };
 
 const fr: LegalDict = {
@@ -204,12 +193,7 @@ const fr: LegalDict = {
   "privacy.changesH": "Modifications de cette politique",
   "privacy.changesBody": "Nous pouvons mettre à jour cette politique à mesure que le service évolue. La date ci-dessus indique la dernière version.",
   "privacy.contactH": "Contact",
-  "privacy.contactBody": "Pour toute question ou demande de confidentialité, utilisez les coordonnées des mentions légales.",
-  "cookie.title": "Confidentialité et cookies",
-  "cookie.msg": "Weathervio conserve vos réglages sur votre appareil et ne vous piste pas. Ce n'est qu'avec votre consentement que Google et nous utilisons des cookies à des fins de publicité personnalisée ; à défaut, vous voyez des publicités non personnalisées. Vous pouvez modifier ce choix à tout moment.",
-  "cookie.accept": "Tout accepter",
-  "cookie.reject": "Uniquement l’essentiel",
-  "cookie.learnMore": "Confidentialité"
+  "privacy.contactBody": "Pour toute question ou demande de confidentialité, utilisez les coordonnées des mentions légales."
 };
 
 const es: LegalDict = {
@@ -266,12 +250,7 @@ const es: LegalDict = {
   "privacy.changesH": "Cambios en esta política",
   "privacy.changesBody": "Podemos actualizar esta política a medida que el servicio evoluciona. La fecha que figura más arriba indica la versión más reciente.",
   "privacy.contactH": "Contacto",
-  "privacy.contactBody": "Para cualquier consulta o solicitud en materia de privacidad, utilice los datos de contacto que figuran en el Aviso legal.",
-  "cookie.title": "Su privacidad nos importa",
-  "cookie.msg": "Weathervio guarda sus ajustes en su dispositivo y no le rastrea. Solo con su consentimiento, Google y nosotros utilizamos cookies para mostrar anuncios personalizados; de lo contrario, verá anuncios no personalizados. Puede cambiar su elección en cualquier momento.",
-  "cookie.accept": "Aceptar todo",
-  "cookie.reject": "Solo esenciales",
-  "cookie.learnMore": "Privacidad"
+  "privacy.contactBody": "Para cualquier consulta o solicitud en materia de privacidad, utilice los datos de contacto que figuran en el Aviso legal."
 };
 
 const it: LegalDict = {
@@ -328,12 +307,7 @@ const it: LegalDict = {
   "privacy.changesH": "Modifiche a questa informativa",
   "privacy.changesBody": "Potremo aggiornare la presente informativa con l'evolversi del servizio. La data sopra riportata indica l'ultima versione.",
   "privacy.contactH": "Contatti",
-  "privacy.contactBody": "Per qualsiasi domanda o richiesta in materia di privacy, utilizza i recapiti indicati nelle Note legali.",
-  "cookie.title": "Privacy e cookie",
-  "cookie.msg": "Weathervio conserva le tue impostazioni sul tuo dispositivo e non ti traccia. Solo con il tuo consenso noi e Google utilizziamo cookie per la pubblicità personalizzata; in caso contrario continui a vedere annunci non personalizzati. Puoi modificare questa scelta in qualsiasi momento.",
-  "cookie.accept": "Accetta tutto",
-  "cookie.reject": "Solo essenziali",
-  "cookie.learnMore": "Informativa sulla privacy"
+  "privacy.contactBody": "Per qualsiasi domanda o richiesta in materia di privacy, utilizza i recapiti indicati nelle Note legali."
 };
 
 const pt: LegalDict = {
@@ -390,12 +364,7 @@ const pt: LegalDict = {
   "privacy.changesH": "Alterações a esta política",
   "privacy.changesBody": "Podemos atualizar esta política à medida que o serviço evolui. A data acima indica a versão mais recente.",
   "privacy.contactH": "Contacto",
-  "privacy.contactBody": "Para qualquer questão ou pedido de privacidade, use os contactos da informação legal.",
-  "cookie.title": "Privacidade e cookies",
-  "cookie.msg": "A Weathervio guarda as suas definições no seu dispositivo e não o rastreia. Só com o seu consentimento é que nós e a Google utilizamos cookies para anúncios personalizados — caso contrário, continua a ver anúncios não personalizados. Pode alterar esta escolha a qualquer momento.",
-  "cookie.accept": "Aceitar tudo",
-  "cookie.reject": "Apenas essenciais",
-  "cookie.learnMore": "Política de privacidade"
+  "privacy.contactBody": "Para qualquer questão ou pedido de privacidade, use os contactos da informação legal."
 };
 
 const nl: LegalDict = {
@@ -452,12 +421,7 @@ const nl: LegalDict = {
   "privacy.changesH": "Wijzigingen in dit beleid",
   "privacy.changesBody": "Wij kunnen dit beleid aanpassen naarmate de dienst zich verder ontwikkelt. De datum hierboven geeft de meest recente versie aan.",
   "privacy.contactH": "Contact",
-  "privacy.contactBody": "Gebruik voor privacyvragen of -verzoeken de contactgegevens in het colofon.",
-  "cookie.title": "Privacy en cookies",
-  "cookie.msg": "Weathervio bewaart uw instellingen op uw apparaat en volgt u niet. Alleen met uw toestemming gebruiken wij en Google cookies voor gepersonaliseerde advertenties — anders krijgt u nog steeds niet-gepersonaliseerde advertenties te zien. U kunt dit altijd wijzigen.",
-  "cookie.accept": "Alles accepteren",
-  "cookie.reject": "Alleen essentiële",
-  "cookie.learnMore": "Privacybeleid"
+  "privacy.contactBody": "Gebruik voor privacyvragen of -verzoeken de contactgegevens in het colofon."
 };
 
 const pl: LegalDict = {
@@ -514,12 +478,7 @@ const pl: LegalDict = {
   "privacy.changesH": "Zmiany tej polityki",
   "privacy.changesBody": "Możemy aktualizować tę politykę wraz z rozwojem usługi. Data powyżej wskazuje najnowszą wersję.",
   "privacy.contactH": "Kontakt",
-  "privacy.contactBody": "We wszelkich sprawach dotyczących prywatności prosimy korzystać z danych kontaktowych podanych w nocie prawnej.",
-  "cookie.title": "Twoja prywatność jest ważna",
-  "cookie.msg": "Weathervio przechowuje Twoje ustawienia na Twoim urządzeniu i Cię nie śledzi. Wyłącznie za Twoją zgodą my oraz Google stosujemy pliki cookie do wyświetlania reklam spersonalizowanych — w przeciwnym razie nadal widzisz reklamy niespersonalizowane. Możesz zmienić ten wybór w dowolnej chwili.",
-  "cookie.accept": "Akceptuj wszystko",
-  "cookie.reject": "Tylko niezbędne",
-  "cookie.learnMore": "Polityka prywatności"
+  "privacy.contactBody": "We wszelkich sprawach dotyczących prywatności prosimy korzystać z danych kontaktowych podanych w nocie prawnej."
 };
 
 const ru: LegalDict = {
@@ -576,12 +535,7 @@ const ru: LegalDict = {
   "privacy.changesH": "Изменения политики",
   "privacy.changesBody": "Мы можем обновлять настоящую политику по мере развития сервиса. Указанная выше дата отражает последнюю версию.",
   "privacy.contactH": "Контакты",
-  "privacy.contactBody": "По любым вопросам или запросам, связанным с конфиденциальностью, воспользуйтесь контактными данными, указанными в выходных данных.",
-  "cookie.title": "Конфиденциальность и файлы cookie",
-  "cookie.msg": "Weathervio хранит ваши настройки на вашем устройстве и не отслеживает вас. Только с вашего согласия мы и Google используем файлы cookie для показа персонализированной рекламы — в противном случае вы всё равно видите неперсонализированную. Вы можете изменить это в любой момент.",
-  "cookie.accept": "Принять все",
-  "cookie.reject": "Только необходимые",
-  "cookie.learnMore": "Конфиденциальность"
+  "privacy.contactBody": "По любым вопросам или запросам, связанным с конфиденциальностью, воспользуйтесь контактными данными, указанными в выходных данных."
 };
 
 const uk: LegalDict = {
@@ -638,12 +592,7 @@ const uk: LegalDict = {
   "privacy.changesH": "Зміни політики",
   "privacy.changesBody": "Ми можемо оновлювати цю політику в міру розвитку сервісу. Дата вище показує останню версію.",
   "privacy.contactH": "Контакти",
-  "privacy.contactBody": "З будь-яких питань чи запитів щодо конфіденційності скористайтеся контактними реквізитами, наведеними в розділі «Правова інформація».",
-  "cookie.title": "Ваша конфіденційність важлива",
-  "cookie.msg": "Weathervio зберігає ваші налаштування на вашому пристрої й не відстежує вас. Лише за вашою згодою ми та Google використовуємо файли cookie для персоналізованої реклами — інакше ви бачите неперсоналізовану. Ви можете змінити цей вибір будь-коли.",
-  "cookie.accept": "Прийняти все",
-  "cookie.reject": "Лише необхідні",
-  "cookie.learnMore": "Конфіденційність"
+  "privacy.contactBody": "З будь-яких питань чи запитів щодо конфіденційності скористайтеся контактними реквізитами, наведеними в розділі «Правова інформація»."
 };
 
 const ro: LegalDict = {
@@ -700,12 +649,7 @@ const ro: LegalDict = {
   "privacy.changesH": "Modificări ale acestei politici",
   "privacy.changesBody": "Putem actualiza această politică pe măsură ce serviciul evoluează. Data de mai sus arată cea mai recentă versiune.",
   "privacy.contactH": "Contact",
-  "privacy.contactBody": "Pentru orice întrebare sau solicitare privind confidențialitatea, vă rugăm să folosiți datele de contact din secțiunea Date legale.",
-  "cookie.title": "Confidențialitate și cookie-uri",
-  "cookie.msg": "Weathervio păstrează setările dvs. pe dispozitivul dvs. și nu vă urmărește. Numai cu consimțământul dvs. folosim, împreună cu Google, cookie-uri pentru reclame personalizate — în caz contrar veți vedea în continuare reclame nepersonalizate. Vă puteți schimba alegerea în orice moment.",
-  "cookie.accept": "Acceptă tot",
-  "cookie.reject": "Doar esențiale",
-  "cookie.learnMore": "Confidențialitate"
+  "privacy.contactBody": "Pentru orice întrebare sau solicitare privind confidențialitatea, vă rugăm să folosiți datele de contact din secțiunea Date legale."
 };
 
 const el: LegalDict = {
@@ -762,12 +706,7 @@ const el: LegalDict = {
   "privacy.changesH": "Αλλαγές σε αυτή την πολιτική",
   "privacy.changesBody": "Ενδέχεται να επικαιροποιήσουμε αυτή την πολιτική καθώς εξελίσσεται η υπηρεσία. Η παραπάνω ημερομηνία δείχνει την πιο πρόσφατη έκδοση.",
   "privacy.contactH": "Επικοινωνία",
-  "privacy.contactBody": "Για οποιοδήποτε ερώτημα ή αίτημα απορρήτου, χρησιμοποιήστε τα στοιχεία επικοινωνίας στα νομικά στοιχεία.",
-  "cookie.title": "Απόρρητο και cookies",
-  "cookie.msg": "Το Weathervio διατηρεί τις ρυθμίσεις σας στη συσκευή σας και δεν σας παρακολουθεί. Μόνο με τη συγκατάθεσή σας χρησιμοποιούμε, εμείς και η Google, cookies για εξατομικευμένες διαφημίσεις — διαφορετικά εξακολουθείτε να βλέπετε μη εξατομικευμένες. Μπορείτε να το αλλάξετε οποιαδήποτε στιγμή.",
-  "cookie.accept": "Αποδοχή όλων",
-  "cookie.reject": "Μόνο απαραίτητα",
-  "cookie.learnMore": "Πολιτική απορρήτου"
+  "privacy.contactBody": "Για οποιοδήποτε ερώτημα ή αίτημα απορρήτου, χρησιμοποιήστε τα στοιχεία επικοινωνίας στα νομικά στοιχεία."
 };
 
 const cs: LegalDict = {
@@ -824,12 +763,7 @@ const cs: LegalDict = {
   "privacy.changesH": "Změny těchto zásad",
   "privacy.changesBody": "Tyto zásady můžeme s dalším vývojem služby aktualizovat. Datum uvedené výše označuje nejnovější verzi.",
   "privacy.contactH": "Kontakt",
-  "privacy.contactBody": "S jakýmkoli dotazem nebo žádostí týkající se ochrany osobních údajů se na nás obraťte prostřednictvím kontaktních údajů uvedených v tiráži.",
-  "cookie.title": "Na vašem soukromí záleží",
-  "cookie.msg": "Vaše nastavení uchováváme ve vašem zařízení a nesledujeme vás. Pouze s vaším souhlasem používáme my i Google soubory cookie k zobrazování personalizovaných reklam — jinak se vám i tak zobrazují nepersonalizované. Volbu můžete kdykoli změnit.",
-  "cookie.accept": "Přijmout vše",
-  "cookie.reject": "Jen nezbytné",
-  "cookie.learnMore": "Soukromí"
+  "privacy.contactBody": "S jakýmkoli dotazem nebo žádostí týkající se ochrany osobních údajů se na nás obraťte prostřednictvím kontaktních údajů uvedených v tiráži."
 };
 
 const sk: LegalDict = {
@@ -886,12 +820,7 @@ const sk: LegalDict = {
   "privacy.changesH": "Zmeny týchto zásad",
   "privacy.changesBody": "Tieto zásady môžeme s vývojom služby aktualizovať. Dátum uvedený vyššie označuje najnovšiu verziu.",
   "privacy.contactH": "Kontakt",
-  "privacy.contactBody": "V prípade akejkoľvek otázky alebo žiadosti týkajúcej sa ochrany súkromia použite kontaktné údaje uvedené v tiráži.",
-  "cookie.title": "Na vašom súkromí záleží",
-  "cookie.msg": "Pre vaše nastavenia používame lokálne úložisko. S vaším súhlasom my a Google používame aj cookies na zobrazovanie personalizovaných reklám a ich meranie. Voľbu môžete kedykoľvek zmeniť.",
-  "cookie.accept": "Prijať všetko",
-  "cookie.reject": "Len nevyhnutné",
-  "cookie.learnMore": "Súkromie"
+  "privacy.contactBody": "V prípade akejkoľvek otázky alebo žiadosti týkajúcej sa ochrany súkromia použite kontaktné údaje uvedené v tiráži."
 };
 
 const hu: LegalDict = {
@@ -948,12 +877,7 @@ const hu: LegalDict = {
   "privacy.changesH": "A tájékoztató módosításai",
   "privacy.changesBody": "A szolgáltatás fejlődésével frissíthetjük e tájékoztatót. A fenti dátum a legújabb verziót jelzi.",
   "privacy.contactH": "Kapcsolat",
-  "privacy.contactBody": "Bármilyen adatvédelmi kérdéshez vagy kérelemhez használja az impresszum elérhetőségeit.",
-  "cookie.title": "Adatvédelem és sütik",
-  "cookie.msg": "A Weathervio a beállításait az Ön eszközén tárolja, és nem követi Önt nyomon. Sütiket kizárólag az Ön hozzájárulásával használunk — mi és a Google — személyre szabott hirdetésekhez; ennek hiányában is csak nem személyre szabott hirdetéseket lát. Választását bármikor módosíthatja.",
-  "cookie.accept": "Összes elfogadása",
-  "cookie.reject": "Csak a szükségesek",
-  "cookie.learnMore": "Adatvédelem"
+  "privacy.contactBody": "Bármilyen adatvédelmi kérdéshez vagy kérelemhez használja az impresszum elérhetőségeit."
 };
 
 const sv: LegalDict = {
@@ -1010,12 +934,7 @@ const sv: LegalDict = {
   "privacy.changesH": "Ändringar i policyn",
   "privacy.changesBody": "Vi kan komma att uppdatera denna policy i takt med att tjänsten utvecklas. Datumet ovan anger den senaste versionen.",
   "privacy.contactH": "Kontakt",
-  "privacy.contactBody": "Vid frågor eller ärenden som rör integritet, använd kontaktuppgifterna på informationssidan.",
-  "cookie.title": "Din integritet är viktig",
-  "cookie.msg": "Weathervio sparar dina inställningar på din enhet och spårar dig inte. Endast med ditt samtycke använder vi och Google cookies för personanpassade annonser — i annat fall ser du fortfarande icke-personanpassade annonser. Du kan ändra detta när som helst.",
-  "cookie.accept": "Acceptera alla",
-  "cookie.reject": "Endast nödvändiga",
-  "cookie.learnMore": "Integritet"
+  "privacy.contactBody": "Vid frågor eller ärenden som rör integritet, använd kontaktuppgifterna på informationssidan."
 };
 
 const da: LegalDict = {
@@ -1072,12 +991,7 @@ const da: LegalDict = {
   "privacy.changesH": "Ændringer i denne politik",
   "privacy.changesBody": "Vi kan opdatere politikken, efterhånden som tjenesten udvikler sig. Datoen ovenfor viser den seneste version.",
   "privacy.contactH": "Kontakt",
-  "privacy.contactBody": "Har du spørgsmål eller anmodninger vedrørende privatliv, bedes du benytte kontaktoplysningerne i kolofonen.",
-  "cookie.title": "Dit privatliv er vigtigt",
-  "cookie.msg": "Weathervio gemmer dine indstillinger på din enhed og sporer dig ikke. Kun med dit samtykke bruger vi og Google cookies til personaliserede annoncer — ellers ser du fortsat ikke-personaliserede annoncer. Du kan ændre dette når som helst.",
-  "cookie.accept": "Accepter alle",
-  "cookie.reject": "Kun nødvendige",
-  "cookie.learnMore": "Privatliv"
+  "privacy.contactBody": "Har du spørgsmål eller anmodninger vedrørende privatliv, bedes du benytte kontaktoplysningerne i kolofonen."
 };
 
 const fi: LegalDict = {
@@ -1134,12 +1048,7 @@ const fi: LegalDict = {
   "privacy.changesH": "Muutokset tähän selosteeseen",
   "privacy.changesBody": "Voimme päivittää tätä selostetta palvelun kehittyessä. Yllä oleva päivämäärä osoittaa uusimman version.",
   "privacy.contactH": "Yhteystiedot",
-  "privacy.contactBody": "Kaikissa tietosuojaa koskevissa kysymyksissä ja pyynnöissä pyydämme sinua käyttämään julkaisutiedoissa ilmoitettuja yhteystietoja.",
-  "cookie.title": "Tietosuoja ja evästeet",
-  "cookie.msg": "Weathervio säilyttää asetuksesi laitteellasi eikä seuraa toimintaasi. Vain suostumuksellasi me ja Google käytämme evästeitä personoituihin mainoksiin – muutoin näet ei-personoituja mainoksia. Voit muuttaa valintaasi milloin tahansa.",
-  "cookie.accept": "Hyväksy kaikki",
-  "cookie.reject": "Vain välttämättömät",
-  "cookie.learnMore": "Tietosuojaseloste"
+  "privacy.contactBody": "Kaikissa tietosuojaa koskevissa kysymyksissä ja pyynnöissä pyydämme sinua käyttämään julkaisutiedoissa ilmoitettuja yhteystietoja."
 };
 
 const nb: LegalDict = {
@@ -1196,12 +1105,7 @@ const nb: LegalDict = {
   "privacy.changesH": "Endringer i denne erklæringen",
   "privacy.changesBody": "Vi kan oppdatere erklæringen etter hvert som tjenesten utvikler seg. Datoen over viser den nyeste versjonen.",
   "privacy.contactH": "Kontakt",
-  "privacy.contactBody": "Har du spørsmål eller forespørsler om personvern, ber vi deg bruke kontaktopplysningene i kolofonen.",
-  "cookie.title": "Personvern og informasjonskapsler",
-  "cookie.msg": "Weathervio lagrer innstillingene dine på enheten din og sporer deg ikke. Kun med ditt samtykke bruker vi og Google informasjonskapsler til persontilpassede annonser — ellers ser du fortsatt ikke-persontilpassede annonser. Du kan endre dette når som helst.",
-  "cookie.accept": "Godta alle",
-  "cookie.reject": "Kun nødvendige",
-  "cookie.learnMore": "Personvern"
+  "privacy.contactBody": "Har du spørsmål eller forespørsler om personvern, ber vi deg bruke kontaktopplysningene i kolofonen."
 };
 
 const bg: LegalDict = {
@@ -1258,12 +1162,7 @@ const bg: LegalDict = {
   "privacy.changesH": "Промени в тази политика",
   "privacy.changesBody": "Може да актуализираме политиката с развитието на услугата. Датата по-горе показва най-новата версия.",
   "privacy.contactH": "Контакт",
-  "privacy.contactBody": "За всеки въпрос или искане относно поверителността използвайте данните за контакт в информацията за доставчика.",
-  "cookie.title": "Поверителността ви е важна",
-  "cookie.msg": "Weathervio съхранява настройките ви на вашето устройство и не ви проследява. Само с вашето съгласие ние и Google използваме бисквитки за персонализирани реклами — в противен случай виждате неперсонализирани. Можете да промените избора си по всяко време.",
-  "cookie.accept": "Приемане на всички",
-  "cookie.reject": "Само необходими",
-  "cookie.learnMore": "Поверителност"
+  "privacy.contactBody": "За всеки въпрос или искане относно поверителността използвайте данните за контакт в информацията за доставчика."
 };
 
 const hr: LegalDict = {
@@ -1320,12 +1219,7 @@ const hr: LegalDict = {
   "privacy.changesH": "Izmjene ove politike",
   "privacy.changesBody": "Ova Pravila možemo ažurirati kako se usluga razvija. Datum naveden gore označava najnoviju verziju.",
   "privacy.contactH": "Kontakt",
-  "privacy.contactBody": "Za sva pitanja ili zahtjeve u vezi s privatnošću koristite kontaktne podatke navedene u Impresumu.",
-  "cookie.title": "Vaša privatnost nam je važna",
-  "cookie.msg": "Weathervio pohranjuje vaše postavke na vašem uređaju i ne prati vas. Samo uz vašu privolu mi i Google koristimo kolačiće za personalizirane oglase — u suprotnom i dalje vidite nepersonalizirane. Ovaj izbor možete promijeniti u bilo kojem trenutku.",
-  "cookie.accept": "Prihvati sve",
-  "cookie.reject": "Samo nužni",
-  "cookie.learnMore": "Pravila o privatnosti"
+  "privacy.contactBody": "Za sva pitanja ili zahtjeve u vezi s privatnošću koristite kontaktne podatke navedene u Impresumu."
 };
 
 const sl: LegalDict = {
@@ -1382,12 +1276,7 @@ const sl: LegalDict = {
   "privacy.changesH": "Spremembe te politike",
   "privacy.changesBody": "Politiko lahko posodabljamo z razvojem storitve. Zgornji datum prikazuje najnovejšo različico.",
   "privacy.contactH": "Stik",
-  "privacy.contactBody": "Za vsa vprašanja ali zahteve glede zasebnosti uporabite kontaktne podatke iz pravnih informacij.",
-  "cookie.title": "Vaša zasebnost je pomembna",
-  "cookie.msg": "Vaše nastavitve hranimo v lokalni shrambi vaše naprave. Le z vašo privolitvijo mi in Google uporabljamo piškotke za prikazovanje in merjenje prilagojenih oglasov; sicer še vedno vidite neprilagojene oglase. Izbiro lahko kadar koli spremenite.",
-  "cookie.accept": "Sprejmi vse",
-  "cookie.reject": "Samo nujni",
-  "cookie.learnMore": "Zasebnost"
+  "privacy.contactBody": "Za vsa vprašanja ali zahteve glede zasebnosti uporabite kontaktne podatke iz pravnih informacij."
 };
 
 const lt: LegalDict = {
@@ -1444,12 +1333,7 @@ const lt: LegalDict = {
   "privacy.changesH": "Šios politikos pakeitimai",
   "privacy.changesBody": "Galime atnaujinti šią politiką paslaugai tobulėjant. Data viršuje rodo naujausią versiją.",
   "privacy.contactH": "Kontaktai",
-  "privacy.contactBody": "Visais privatumo klausimais ar prašymais naudokite teisinės informacijos kontaktus.",
-  "cookie.title": "Jūsų privatumas svarbus",
-  "cookie.msg": "Jūsų nustatymai saugomi jūsų įrenginyje ir mes jūsų nesekame. Tik gavę jūsų sutikimą mes ir Google naudojame slapukus suasmenintai reklamai — priešingu atveju vis tiek matysite nesuasmenintą reklamą. Šį pasirinkimą galite bet kada pakeisti.",
-  "cookie.accept": "Priimti viską",
-  "cookie.reject": "Tik būtini",
-  "cookie.learnMore": "Privatumas"
+  "privacy.contactBody": "Visais privatumo klausimais ar prašymais naudokite teisinės informacijos kontaktus."
 };
 
 const lv: LegalDict = {
@@ -1506,12 +1390,7 @@ const lv: LegalDict = {
   "privacy.changesH": "Izmaiņas šajā politikā",
   "privacy.changesBody": "Mēs varam atjaunināt šo politiku, pakalpojumam attīstoties. Datums augšā norāda jaunāko versiju.",
   "privacy.contactH": "Kontakti",
-  "privacy.contactBody": "Visos privātuma jautājumos vai pieprasījumos izmantojiet juridiskās informācijas kontaktus.",
-  "cookie.title": "Privātums un sīkdatnes",
-  "cookie.msg": "Jūsu iestatījumiem izmantojam lokālo krātuvi. Ar jūsu piekrišanu mēs un Google izmantojam arī sīkdatnes, lai rādītu personalizētas reklāmas un tās mērītu. Savu izvēli varat jebkurā laikā mainīt.",
-  "cookie.accept": "Pieņemt visu",
-  "cookie.reject": "Tikai nepieciešamie",
-  "cookie.learnMore": "Privātuma politika"
+  "privacy.contactBody": "Visos privātuma jautājumos vai pieprasījumos izmantojiet juridiskās informācijas kontaktus."
 };
 
 const et: LegalDict = {
@@ -1568,12 +1447,7 @@ const et: LegalDict = {
   "privacy.changesH": "Selle poliitika muudatused",
   "privacy.changesBody": "Võime seda poliitikat teenuse arenedes ajakohastada. Ülaltoodud kuupäev näitab kõige uuemat versiooni.",
   "privacy.contactH": "Kontakt",
-  "privacy.contactBody": "Kõigi privaatsusalaste küsimuste või taotluste korral kasutage impressumis toodud kontaktandmeid.",
-  "cookie.title": "Teie privaatsus on oluline",
-  "cookie.msg": "Weathervio hoiab teie seadeid teie seadmes ega jälgi teid. Ainult teie nõusolekul kasutame meie ja Google küpsiseid isikupärastatud reklaamide jaoks — vastasel juhul näete siiski isikupärastamata reklaame. Saate seda valikut igal ajal muuta.",
-  "cookie.accept": "Nõustu kõigega",
-  "cookie.reject": "Ainult vajalikud",
-  "cookie.learnMore": "Privaatsus"
+  "privacy.contactBody": "Kõigi privaatsusalaste küsimuste või taotluste korral kasutage impressumis toodud kontaktandmeid."
 };
 
 const ca: LegalDict = {
@@ -1630,12 +1504,7 @@ const ca: LegalDict = {
   "privacy.changesH": "Canvis en aquesta política",
   "privacy.changesBody": "Podem actualitzar aquesta política a mesura que el servei evoluciona. La data que consta més amunt indica la versió més recent.",
   "privacy.contactH": "Contacte",
-  "privacy.contactBody": "Per a qualsevol consulta o sol·licitud de privadesa, feu servir les dades de contacte de l'avís legal.",
-  "cookie.title": "La vostra privadesa és important",
-  "cookie.msg": "Fem servir l'emmagatzematge local per desar la vostra configuració i no us fem cap seguiment. Només amb el vostre consentiment, nosaltres i Google utilitzem galetes per mostrar anuncis personalitzats i mesurar-los; en cas contrari, veureu igualment anuncis no personalitzats. Podeu modificar la vostra elecció en qualsevol moment.",
-  "cookie.accept": "Accepta-ho tot",
-  "cookie.reject": "Només essencials",
-  "cookie.learnMore": "Política de privadesa"
+  "privacy.contactBody": "Per a qualsevol consulta o sol·licitud de privadesa, feu servir les dades de contacte de l'avís legal."
 };
 
 const is_: LegalDict = {
@@ -1692,12 +1561,7 @@ const is_: LegalDict = {
   "privacy.changesH": "Breytingar á þessari stefnu",
   "privacy.changesBody": "Við gætum uppfært þessa stefnu eftir því sem þjónustan þróast. Dagsetningin að ofan sýnir nýjustu útgáfuna.",
   "privacy.contactH": "Hafa samband",
-  "privacy.contactBody": "Vegna hvers kyns persónuverndarspurninga eða beiðna, notaðu tengiliðaupplýsingarnar í lögboðnum upplýsingum.",
-  "cookie.title": "Persónuvernd og vafrakökur",
-  "cookie.msg": "Við notum staðbundna geymslu fyrir stillingar þínar. Með samþykki þínu notum við og Google einnig kökur til að birta sérsniðnar auglýsingar og mæla þær. Þú getur breytt vali þínu hvenær sem er.",
-  "cookie.accept": "Samþykkja allt",
-  "cookie.reject": "Aðeins nauðsynlegar",
-  "cookie.learnMore": "Persónuvernd"
+  "privacy.contactBody": "Vegna hvers kyns persónuverndarspurninga eða beiðna, notaðu tengiliðaupplýsingarnar í lögboðnum upplýsingum."
 };
 
 const tr: LegalDict = {
@@ -1754,12 +1618,7 @@ const tr: LegalDict = {
   "privacy.changesH": "Bu politikadaki değişiklikler",
   "privacy.changesBody": "Hizmet geliştikçe bu politikayı güncelleyebiliriz. Yukarıdaki tarih en son sürümü gösterir.",
   "privacy.contactH": "İletişim",
-  "privacy.contactBody": "Her türlü gizlilik sorusu veya talebi için künyedeki iletişim bilgilerini kullanın.",
-  "cookie.title": "Gizlilik ve çerezler",
-  "cookie.msg": "Weathervio ayarlarınızı cihazınızda tutar ve sizi takip etmez. Yalnızca onayınızla, biz ve Google kişiselleştirilmiş reklamlar için çerez kullanırız; aksi takdirde yine kişiselleştirilmemiş reklamlar görürsünüz. Bunu istediğiniz zaman değiştirebilirsiniz.",
-  "cookie.accept": "Tümünü kabul et",
-  "cookie.reject": "Yalnızca gerekli",
-  "cookie.learnMore": "Gizlilik Politikası"
+  "privacy.contactBody": "Her türlü gizlilik sorusu veya talebi için künyedeki iletişim bilgilerini kullanın."
 };
 
 const ar: LegalDict = {
@@ -1816,12 +1675,7 @@ const ar: LegalDict = {
   "privacy.changesH": "تغييرات هذه السياسة",
   "privacy.changesBody": "قد نحدّث هذه السياسة مع تطوّر الخدمة. ويشير التاريخ المذكور أعلاه إلى أحدث إصدار منها.",
   "privacy.contactH": "اتصل بنا",
-  "privacy.contactBody": "لأي استفسار أو طلب يتعلق بالخصوصية، يُرجى استخدام بيانات الاتصال الواردة في بيانات الناشر.",
-  "cookie.title": "خصوصيتك تهمّنا",
-  "cookie.msg": "نحفظ إعداداتك على جهازك ولا نتعقّبك. ولا نستخدم نحن وGoogle ملفات تعريف الارتباط لعرض إعلانات مخصّصة إلا بموافقتك — وفيما عدا ذلك ستظل ترى إعلانات غير مخصّصة. ويمكنك تغيير هذا الاختيار في أي وقت.",
-  "cookie.accept": "قبول الكل",
-  "cookie.reject": "الضرورية فقط",
-  "cookie.learnMore": "الخصوصية"
+  "privacy.contactBody": "لأي استفسار أو طلب يتعلق بالخصوصية، يُرجى استخدام بيانات الاتصال الواردة في بيانات الناشر."
 };
 
 const fa: LegalDict = {
@@ -1878,12 +1732,7 @@ const fa: LegalDict = {
   "privacy.changesH": "تغییرات این سیاست",
   "privacy.changesBody": "ممکن است این سیاست را همگام با تحول این خدمت به‌روزرسانی کنیم. تاریخ مندرج در بالا، جدیدترین نسخه را نشان می‌دهد.",
   "privacy.contactH": "تماس",
-  "privacy.contactBody": "برای هرگونه پرسش یا درخواست درباره حریم خصوصی، لطفاً از اطلاعات تماس مندرج در اطلاعات ناشر استفاده کنید.",
-  "cookie.title": "حریم خصوصی و کوکی‌ها",
-  "cookie.msg": "Weathervio تنظیمات شما را روی دستگاه خودتان نگه می‌دارد و شما را ردیابی نمی‌کند. تنها با رضایت شما، ما و Google از کوکی‌ها برای نمایش تبلیغات شخصی‌سازی‌شده استفاده می‌کنیم — در غیر این صورت همچنان تبلیغات غیرشخصی می‌بینید. می‌توانید این انتخاب را هر زمان تغییر دهید.",
-  "cookie.accept": "پذیرش همه",
-  "cookie.reject": "فقط ضروری",
-  "cookie.learnMore": "سیاست حریم خصوصی"
+  "privacy.contactBody": "برای هرگونه پرسش یا درخواست درباره حریم خصوصی، لطفاً از اطلاعات تماس مندرج در اطلاعات ناشر استفاده کنید."
 };
 
 /** Per-locale dictionaries. English is complete and the fallback for everything. (30/30) */
@@ -1891,7 +1740,7 @@ export const LEGAL: Record<string, LegalDict> = {
   en, de, fr, es, it, pt, nl, pl, ru, uk, ro, el, cs, sk, hu, sv, da, fi, nb, bg,
   hr, sl, lt, lv, et, ca, is: is_, tr, ar, fa,
   // en-US reuses US English's legal copy (= English).
-  "en-US": en,
+  "en-US": en
 };
 
 // Machine-first languages (ja, zh, ko, vi, …) from the i18n-locales modules.
