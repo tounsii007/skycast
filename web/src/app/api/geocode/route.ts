@@ -7,8 +7,10 @@
 import { withApiCounter } from "@/lib/api-stats";
 import { OM, jsonError, proxyJson, safeLang } from "../_upstream";
 import { INTERNAL_ACCEPT_HEADERS, INTERNAL_API_CONFIGURED } from "@/lib/api/internal-auth";
+import { geoQueryAliases } from "@/lib/geo-query-alias";
 
 const MAX_Q = 120; // cap the query length (CWE-1284) before any upstream work.
+const CACHE_1H = "public, max-age=3600, s-maxage=3600";
 
 const BACKEND = (process.env.WEATHERVIO_BACKEND_ORIGIN ?? "").trim().replace(/\/+$/, "");
 // The backend validates q against this set (letters, combining marks, space and . , ' -); a query
@@ -79,9 +81,11 @@ function toOmResult(p: BackendGeo) {
   };
 }
 
-/** Try the DB-backed backend geocoder. Returns a mapped Response, or null to fall through to
- *  Open-Meteo (backend unset/unreachable/non-200, non-array body, or a query it would reject). */
-async function fromBackend(q: string, signal?: AbortSignal): Promise<Response | null> {
+/** Raw rows from the DB-backed backend geocoder, or null to fall through to Open-Meteo
+ *  (backend unset/unreachable/non-200, non-array body, or a query it would reject). An EMPTY
+ *  array is a valid answer (genuinely no match) and is NOT a fall-through — the Open-Meteo
+ *  geocoder shares the same GeoNames-derived data, so asking it again only spends rate limit. */
+async function backendRows(q: string, signal?: AbortSignal): Promise<BackendGeo[] | null> {
   if (!BACKEND || !INTERNAL_API_CONFIGURED || !BACKEND_Q.test(q)) return null;
   try {
     const r = await fetch(`${BACKEND}/api/v1/geocode?q=${encodeURIComponent(q)}`, {
@@ -90,16 +94,78 @@ async function fromBackend(q: string, signal?: AbortSignal): Promise<Response | 
     });
     if (!r.ok) return null;
     const body = (await r.json()) as unknown;
-    if (!Array.isArray(body)) return null;
-    // An empty array is a VALID answer (genuinely no match) — return it rather than falling back to
-    // the rate-limited Open-Meteo geocoder, which shares the same GeoNames-derived data anyway.
-    return Response.json(
-      { results: rankBackendGeo(body as BackendGeo[]).map(toOmResult) },
-      { headers: { "cache-control": "public, max-age=3600, s-maxage=3600" } },
-    );
+    return Array.isArray(body) ? (body as BackendGeo[]) : null;
   } catch {
     return null; // network/abort/parse — fall through to the fallback
   }
+}
+
+/** An Open-Meteo geocoding row, in the snake_case shape the client mapper reads. */
+type OmResult = ReturnType<typeof toOmResult>;
+
+/** Identity of a place across two result sets: its geoname id when present, else its
+ *  coordinate. Two lookups for the same city ("Rome" and "Roma") return the SAME row, and
+ *  it must appear once. */
+function placeKey(r: OmResult): string {
+  return r.id != null ? `id:${r.id}` : `at:${r.latitude?.toFixed(4)},${r.longitude?.toFixed(4)}`;
+}
+
+/** Effective population of an Open-Meteo row — same admin-seat floor as {@link rankPop}. */
+function rankPopOm(r: OmResult): number {
+  const pop = r.population ?? 0;
+  if (pop > 0) return pop;
+  return (r.feature_code && ADMIN_POP_FLOOR[r.feature_code]) || 0;
+}
+
+/**
+ * Merge the result sets of the alias lookups and the user's own words into one list.
+ *
+ * Ranked by effective population rather than concatenated, because concatenation would only
+ * move the problem: putting the alias hits first would bury a good literal match, putting them
+ * last would leave Rome below a Lesotho village. Population is what actually separates
+ * "the city they meant" from "a hamlet that shares the spelling" — Rome 2.7 M vs Roma/LS 14 k.
+ * Applied ONLY on the merged path; a query with no alias keeps its upstream order byte for byte.
+ */
+function mergeRanked(sets: OmResult[][], count: number): OmResult[] {
+  const seen = new Set<string>();
+  const merged: OmResult[] = [];
+  for (const set of sets) {
+    for (const row of set) {
+      const key = placeKey(row);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      merged.push(row);
+    }
+  }
+  return merged
+    .map((r, i) => ({ r, i }))
+    .sort((a, b) => rankPopOm(b.r) - rankPopOm(a.r) || a.i - b.i)
+    .map((x) => x.r)
+    .slice(0, count);
+}
+
+/** One Open-Meteo lookup, parsed. Returns [] on any upstream failure so a broken alias lookup
+ *  can never take down the user's own query — the merged path degrades to whichever half worked. */
+async function omRows(q: string, count: number, lang: string, signal?: AbortSignal): Promise<OmResult[]> {
+  const upstream =
+    `${OM.geocode}?name=${encodeURIComponent(q)}&count=${count}` +
+    `&language=${encodeURIComponent(lang)}&format=json`;
+  const res = await proxyJson(upstream, CACHE_1H, signal);
+  if (!res.ok) return [];
+  try {
+    const body = (await res.json()) as { results?: OmResult[] };
+    return Array.isArray(body.results) ? body.results : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Rows for ONE query string, backend-first with the Open-Meteo fallback — the same precedence
+ *  the single-query path uses, applied per lookup so an alias never silently changes source. */
+async function rowsFor(q: string, count: number, lang: string, signal?: AbortSignal): Promise<OmResult[]> {
+  const backend = await backendRows(q, signal);
+  if (backend) return backend.map(toOmResult);
+  return omRows(q, count, lang, signal);
 }
 
 async function __GET(req: Request): Promise<Response> {
@@ -108,21 +174,38 @@ async function __GET(req: Request): Promise<Response> {
   if (q.length < 2) return jsonError("query_too_short", 400);
   if (q.length > MAX_Q) return jsonError("query_too_long", 400);
   const lang = safeLang(url.searchParams.get("lang"));
-
-  // PRIMARY: the local place DB (no rate limit). Only when it is unavailable do we hit Open-Meteo.
-  const backend = await fromBackend(q, req.signal);
-  if (backend) return backend;
-
-  // FALLBACK: Open-Meteo geocoding (free tier — rate-limited; used only if the backend is down).
-  // The country-scoped city search asks for many more than 10, because it filters the results down
-  // to ONE country afterwards; keep honoring an explicit count here.
+  // The country-scoped city search asks for many more than 10, because it filters the results
+  // down to ONE country afterwards; keep honoring an explicit count here.
   const countParam = url.searchParams.get("count");
   const countRaw = countParam != null ? Number(countParam) : NaN;
   const count = Number.isFinite(countRaw) && countRaw >= 1 ? Math.min(100, Math.round(countRaw)) : 10;
+
+  // The user may have typed their OWN language's name for a foreign city ("Roma", "Firenze",
+  // "東京", "Москва"). The upstream geocoder matches on the `name` column alone, so those either
+  // find the wrong place or nothing at all — ask for the canonical spelling too and merge.
+  const aliases = geoQueryAliases(q);
+  if (aliases.length > 0) {
+    const sets = await Promise.all(
+      [...aliases, q].map((term) => rowsFor(term, count, lang, req.signal)),
+    );
+    return Response.json({ results: mergeRanked(sets, count) }, { headers: { "cache-control": CACHE_1H } });
+  }
+
+  // PRIMARY: the local place DB (no rate limit). Only when it is unavailable do we hit Open-Meteo.
+  const backend = await backendRows(q, req.signal);
+  if (backend) {
+    return Response.json(
+      { results: rankBackendGeo(backend).map(toOmResult) },
+      { headers: { "cache-control": CACHE_1H } },
+    );
+  }
+
+  // FALLBACK: Open-Meteo geocoding (free tier — rate-limited; used only if the backend is down).
+  // Streamed VERBATIM (not re-serialised) so the client mapper sees exactly the upstream body.
   const upstream =
     `${OM.geocode}?name=${encodeURIComponent(q)}&count=${count}` +
     `&language=${encodeURIComponent(lang)}&format=json`;
-  return proxyJson(upstream, "public, max-age=3600, s-maxage=3600", req.signal);
+  return proxyJson(upstream, CACHE_1H, req.signal);
 }
 
 // API call counters (per endpoint + method) — see src/lib/api-stats.ts
