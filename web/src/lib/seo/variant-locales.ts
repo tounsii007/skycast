@@ -26,7 +26,7 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "faqA.tomorrow": "Tomorrow in {c} brings {cond}, {range}, with a {p}% chance of precipitation. A one-day-ahead forecast is the most reliable a model produces, so this is the number to plan around — and the hourly breakdown below shows where in the day the rain risk and the warmth actually sit.",
   "faqA.weekend": "This weekend in {c}: {days}. Weekend forecasts firm up from about Wednesday; before that the day-to-day detail can still shift even when the broad picture holds. The cards below give each day its own conditions, temperature range and rain chance rather than one figure for both.",
   "faqA.14-days": "The 14-day outlook for {c} runs from {lo}°C to {hi}°C across the fortnight. Read the first week day by day and the second as a trend: models stay genuinely predictive to about 14 days, and the further out a day sits, the more its numbers will move before it arrives.",
-  "faqA.hourly": "Right now it is {temp} and {cond} in {c}, and the strip below carries that forward hour by hour for the next 24. Hourly detail is where a daily forecast stops being useful — the same day can hold a dry morning and a wet evening behind a single rain-chance figure.",
+  "faqA.hourly": "Right now it is {temp} and {cond} in {c}, and the strip below carries that forward hour by hour for the next 24 hours. Hourly detail is where a daily forecast stops being useful — the same day can hold a dry morning and a wet evening behind a single rain-chance figure.",
   "detail.14-days": "Over the next two weeks, daytime highs range from {lo} to {hi}°C. The warmest day is {hiDay} near {hiTemp}°C and the coolest is {loDay}. {wet} of the coming days carry a real chance of rain.",
  },
  "ar": {
