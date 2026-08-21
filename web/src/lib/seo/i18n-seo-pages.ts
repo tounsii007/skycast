@@ -1239,6 +1239,13 @@ const EN: Record<string, string> = {
   "rhub.besttime.faqQ3": "Is the best time to visit {region} based on weather alone?",
   "rhub.besttime.faqA3": "Yes — it ranks months by climate comfort, weighing temperature, rainfall and sunshine. Crowds, prices and local events matter too, so treat this as the climate half of the decision and the live forecast as the check before you travel.",
 
+  "rhub.event.faqQ1": "Which events in {region} are listed here?",
+  "rhub.event.faqA1": "This page lists the recurring events in {region} that hold a fixed enough place in the calendar to forecast for — festivals, races, carnivals and markets that come back every year. Each has its own page with the exact dates of the current edition and, as it draws nearer, a live forecast.",
+  "rhub.event.faqQ2": "What is the weather usually like for events in {region}?",
+  "rhub.event.faqA2": "That depends entirely on the date, which is why each event page carries its own climate record instead of a regional average: a February carnival and an August festival in the same city are different weather questions. Open an event to see the temperature and rainfall its dates normally bring, drawn from a decade of records.",
+  "rhub.event.faqQ3": "How far ahead can I see the forecast for an event in {region}?",
+  "rhub.event.faqA3": "A real forecast begins about two weeks out. Before that the event page shows the climate normals for its dates, which is the honest answer to what it is usually like. The page switches from normals to a live forecast by itself once the dates come into model range.",
+
   // /weather-records hub FAQ. One global URL, so the questions do not need an entity — what
   // they must do is separate this hub (live extremes, hourly) from the climate pages'
   // all-time records, which is the confusion the two page types otherwise invite.

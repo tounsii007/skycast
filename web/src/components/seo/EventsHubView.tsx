@@ -20,6 +20,9 @@ import type { EventPhase } from "@/lib/seo/event-schedule";
 import type { EventTheme } from "@/lib/seo/event-theme";
 import { AdInArticle, AdMobileBanner } from "@/components/ads";
 import { FaqList } from "@/components/seo/FaqList";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import { isSeoLang, type PageLang } from "@/lib/seo/i18n-seo";
+import { regionHubLd } from "@/lib/seo/jsonld";
 
 // Theme → a representative icon + accent colour, so every hub card carries a small visual cue
 // matching its event page's hero scene. Purely presentational (no i18n).
@@ -173,6 +176,32 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
   // have no prefixed route.
   const langPrefix = code === "en" || code === "en-US" ? "" : `/${code}`;
 
+  // The region sub-hubs answered nothing: the FAQ below was gated on `!regionName`, and the four
+  // region routes pass regionName, so ~1,300 indexable URLs shipped a list and no prose. They get
+  // the same three region-named questions as the beach/ski/surf/mountain/best-time region hubs,
+  // through the same ps() keys and the same regionHubLd, so the event vertical stops being the
+  // odd one out. The main hub keeps its route-supplied copy and its route-emitted JSON-LD.
+  const psLang: PageLang = isSeoLang(code.split("-")[0]) ? (code.split("-")[0] as PageLang) : "en";
+  const regionFaqs = regionName
+    ? ([1, 2, 3] as const).map((i) => ({
+        q: ps(psLang, `rhub.event.faqQ${i}`, { region: regionName }),
+        a: ps(psLang, `rhub.event.faqA${i}`, { region: regionName }),
+      }))
+    : undefined;
+  const faqItems = faq ?? regionFaqs;
+  const regionLd = regionName
+    ? regionHubLd({
+        homeLabel: ps(psLang, "common.weatherForecast"),
+        homeUrl: langPrefix || "/",
+        hubLabel: t("evh.heading"),
+        hubUrl: `${langPrefix}/event-weather`,
+        regionName,
+        listName: interp(t("evh.regionH1"), { region: regionName }),
+        items: cards.map((c) => ({ name: c.name, url: `${langPrefix}/event-weather/${c.slug}` })),
+        faqs: regionFaqs,
+      })
+    : null;
+
   // Region sub-hub cross-links (top events by continent / by top country), from the cards. Only
   // shown on the main hub (not the region sub-hubs, which pass regionName).
   const regionCounts = new Map<string, number>();
@@ -220,8 +249,9 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
 
   return (
     <motion.div className="space-y-5 pb-6" variants={container} initial="hidden" animate="show">
+      {regionLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: regionLd }} />}
       <motion.nav variants={item} className="text-xs text-ink-dim" aria-label={t("lbl.breadcrumb")}>
-        <Link href="/" className="transition hover:text-ink">{t("ev.home")}</Link>
+        <Link href={langPrefix || "/"} className="transition hover:text-ink">{t("ev.home")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
         {regionName ? (
           <>
@@ -404,10 +434,11 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
         </motion.section>
       )}
 
-      {/* FAQ — main hub only. Rendered from route-supplied localized copy (event-hub-i18n) and
-          mirrored as FAQPage JSON-LD in the route, via the shared FaqList. */}
-      {faq && faq.length > 0 && !regionName && (
-        <FaqList faqs={faq} heading={faqHeading ?? t("evh.heading")} />
+      {/* FAQ. The main hub renders route-supplied copy (event-hub-i18n), mirrored as FAQPage
+          JSON-LD in the route; a region sub-hub renders its own region-named questions and
+          carries the matching JSON-LD itself, since its route emits none. */}
+      {faqItems && faqItems.length > 0 && (
+        <FaqList faqs={faqItems} lang={psLang} heading={faqHeading} />
       )}
 
       {children && <motion.div variants={item}>{children}</motion.div>}

@@ -8,13 +8,13 @@ import { regionHubLd } from "./jsonld";
 // A question that names no entity ranks for nothing and reads as near-duplicate content.
 //
 // These families are the ones where one question text is rendered on the most URLs:
-//   rhub.*  — five verticals × (continent | country) hubs, ~900 URLs
+//   rhub.*  — six verticals × (continent | country) hubs, ~2,200 URLs
 //   news.*  — one topic template, ~20 slugs
 // so their questions MUST interpolate the entity. This gate proves the entity survives into the
 // rendered string in every SEO language — a translator dropping "{region}" is exactly the kind of
 // silent regression the copy itself cannot flag.
 
-const VERTICALS = ["beach", "ski", "surf", "mountain", "besttime"] as const;
+const VERTICALS = ["beach", "ski", "surf", "mountain", "besttime", "event"] as const;
 const REGION = "⁣Testregion⁣"; // invisible separators: cannot collide with real copy
 const TOPIC = "⁣Testtopic⁣";
 
