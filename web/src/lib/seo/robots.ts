@@ -154,8 +154,26 @@ export const MICRO_NICHE_MIN_POP = 300_000;
 export function microNicheRobots(
   city: { pop: number; shadowed?: boolean },
   hasData: boolean,
+  /**
+   * The language the page renders in. English uses MICRO_NICHE_MIN_POP; every localized twin
+   * additionally has to clear LOCALIZED_SECONDARY_MIN_POP, exactly as the ordinary secondary
+   * verticals do (cityDataRobotsLang).
+   *
+   * WHY THIS EXISTS. The micro-niche routes were the last per-city family with NO language gate:
+   * a 300k city was indexable in all 34 languages, which is a LOWER bar than the 500k the much
+   * broader secondary verticals apply to their twins. Measured in GSC, ~88% of the
+   * "Crawled - currently not indexed" bucket is localized twins, and a Japanese page about the
+   * ensemble spread over a 300k European city is the archetype: the English page can rank, the
+   * translation has no in-language demand to rank for. Aligning the two floors is the smaller
+   * change — it removes the inconsistency rather than inventing a new policy.
+   *
+   * The TRAVEL verticals (beach / ski / surf / best-time-to-visit) are deliberately NOT treated
+   * this way: "beste Reisezeit Bali" is a real query in German, so their twins earn their crawl.
+   */
+  lang = "en",
 ): Metadata["robots"] {
   if (city.shadowed || !(city.pop >= MICRO_NICHE_MIN_POP)) return { index: false, follow: true };
+  if (lang !== "en" && !(city.pop >= LOCALIZED_SECONDARY_MIN_POP)) return { index: false, follow: true };
   return hasData ? undefined : { index: false, follow: true };
 }
 

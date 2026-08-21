@@ -577,12 +577,16 @@ const SECONDARY_HUB_VIEW: Record<string, string> = {
   "/soaring-weather": "soaring",
 };
 
-// Per-city vertical prefixes whose LOCALIZED twin carries the 500k floor (cityDataRobotsLang)
-// while the English page indexes from 50k. `/soaring-weather/` and `/forecast-confidence/` are
-// deliberately ABSENT even though they are per-city verticals: microNicheRobots applies the same
-// 300k floor to English and every /<lang>/ twin alike, and their sitemap lists are already built
-// from topMicroCities — so their clusters are reciprocal as they stand.
+// Per-city vertical prefixes whose LOCALIZED twin carries the 500k floor while the English page
+// indexes from a lower one. The MICRO-NICHE families joined this list on 21.08.2026: they used to
+// apply the same 300k floor to English and every /<lang>/ twin alike, which made their twins a
+// LOWER bar than the 500k the far broader secondary verticals apply — the inconsistency behind a
+// large share of the "Crawled - currently not indexed" bucket. microNicheRobots now takes the
+// language, so the sitemap has to collapse their clusters at the same point the page does.
 const LOCALIZED_FLOOR_CITY_VERTICALS = [
+  "/soaring-weather/",
+  "/forecast-confidence/",
+  "/air-quality-history/",
   "/surf-weather/",
   "/rain-nowcast/",
   "/air-quality/",

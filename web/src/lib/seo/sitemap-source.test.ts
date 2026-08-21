@@ -223,11 +223,21 @@ describe("sitemapHreflang — routes each path to the RIGHT locale gate", () => 
     expect(h["x-default"]).toBe(`${URL}${path}`);
   });
 
-  // The micro-niche pair is EXCLUDED from the localized floor on purpose: microNicheRobots gates
-  // English and every twin at the same 300k, so their clusters were already reciprocal. Guard the
-  // exclusion — folding them into the floor would silently strip alternates that do resolve.
-  it.each(["/soaring-weather/romania/secu", "/forecast-confidence/romania/secu"])(
-    "%s keeps its cluster (micro-niche floor is language-blind)",
+  // The micro-niche families USED to be excluded from the localized floor, because
+  // microNicheRobots gated English and every twin at the same 300k. That made their twins a LOWER
+  // bar than the 500k the far broader secondary verticals apply — the inconsistency behind a large
+  // share of the "Crawled - currently not indexed" bucket. Since 21.08.2026 microNicheRobots takes
+  // the language, so their clusters must collapse at the same point as everyone else's.
+  it.each(["/soaring-weather/romania/secu", "/forecast-confidence/romania/secu", "/air-quality-history/romania/secu"])(
+    "%s below the localized floor collapses to the English self-reference",
+    async (path) => {
+      const h = (await sitemapHreflang(path, URL))!;
+      expect(Object.keys(h).sort()).toEqual(["en", "x-default"]);
+    },
+  );
+
+  it.each(["/soaring-weather/germany/berlin", "/forecast-confidence/germany/berlin"])(
+    "%s above the localized floor keeps its full cluster",
     async (path) => {
       const h = (await sitemapHreflang(path, URL))!;
       expect(h["de"]).toBe(`${URL}/de${path}`);
