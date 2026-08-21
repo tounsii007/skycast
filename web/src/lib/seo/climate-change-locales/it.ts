@@ -27,6 +27,8 @@ export const it: ClimateChangeDict = {
   method: {
     title: "Come vengono elaborate queste proiezioni",
     body: "I valori confrontano il periodo futuro 2031–2050 con il periodo di riferimento WMO 1991–2020, utilizzando un insieme di {models} modelli climatici CMIP6 ad alta risoluzione, ridotti di scala statisticamente a circa 10 km e corretti per il bias rispetto a ERA5-Land. Ogni indicatore è calcolato separatamente per ciascun modello e poi la variazione modello per modello viene mediata: calcolare prima la differenza annulla il bias sistematico di ogni modello, così la variazione proiettata è molto più robusta del valore assoluto di un singolo modello. L'\"intervallo dei modelli\" mostrato su ciascuna scheda è la dispersione tra i singoli modelli, una misura onesta dell'incertezza; la \"concordanza\" indica quanti di essi concordano sulla direzione del cambiamento. Le proiezioni descrivono un clima di metà secolo plausibile, non una previsione per un anno specifico.",
+    summary: "I valori confrontano il periodo 2031–2050 con il periodo di riferimento WMO 1991–2020, utilizzando un insieme di {models} modelli climatici CMIP6 ridotti di scala. Le proiezioni descrivono un clima di metà secolo plausibile, non una previsione per un anno specifico.",
+    readMore: "Metodologia completa",
   },
   explore: { title: "Esplora {city}", currentClimate: "Clima attuale e record", forecast: "Previsioni meteo", bestTime: "Periodo migliore per la visita" },
   footer: {
@@ -55,12 +57,13 @@ export const it: ClimateChangeDict = {
   future: {
     h1: "Cambiamento climatico a {city} entro il 2050",
     lead: "Entro il 2031–2050, {city}, {country} dovrebbe riscaldarsi di circa {delta} °C rispetto al riferimento 1991–2020 — riscaldamento {category} — con {hotDays} giorni caldi in più all'anno e una variazione delle precipitazioni annuali di circa {precipPct}. Basato su un insieme climatico di {models} modelli.",
+    context: ["Il cambiamento non si distribuisce in modo uniforme nell'anno: la stagione che si scalda di più è {season}, con {seasonDelta} °C, mentre le notti di gelo variano di {frostDelta} all'anno. Il fabbisogno di raffrescamento cambia del {cddPct} e quello di riscaldamento del {hddPct}: insieme sono ciò che un edificio a {city} percepisce davvero.", "Sotto il dato annuale, {city} si sposta stagione per stagione: {seasonDelta} °C in {season}, {tropDelta} notti tropicali e {frostDelta} notti di gelo all'anno. Il fabbisogno di raffrescamento cambia del {cddPct}, quello di riscaldamento del {hddPct}.", "La temperatura è solo metà della storia: le precipitazioni annue passano da circa {precipBase} mm a {precipFut} mm, mentre i giorni caldi passano da {hotBase} a {hotFut} all’anno. A {city} le due grandezze si muovono insieme, ed è questa combinazione a rendere percepibile il riscaldamento.", "Due numeri decidono il lato energetico: il fabbisogno di raffrescamento cambia di {cddPct} e quello di riscaldamento di {hddPct}. Dietro di essi ci sono {hotBase} giorni caldi all’anno che salgono a {hotFut}, e una variazione di {frostDelta} notti di gelo."],
     headlineWarming: "Riscaldamento proiettato entro il 2031–2050",
     vsBaseline: "rispetto al 1991–2020",
     modelRangeLine: "Intervallo dei modelli da {low}°C a {high}°C · {pct}% dei {models} modelli concordano · riscaldamento {category}",
     whatChanges: "Cosa cambia a {city}",
     trajectoryTitle: "Temperatura annuale, 1991 → 2050",
-    trajectoryNote: "Le linee tratteggiate indicano la media di riferimento 1991–2020 ({baseline}°C) e la media proiettata 2031–2050 ({future}°C). Il decennio 2021–2030 è omesso affinché il confronto sia un netto contrasto riferimento-futuro.",
+    trajectoryNote: "Le linee tratteggiate indicano la media di riferimento 1991–2020 ({baseline} °C) e la media proiettata 2031–2050 ({future} °C) per {city}: i {delta} °C tra le due sono il tema di questa pagina. Il decennio 2021–2030 è omesso affinché il confronto sia un netto contrasto riferimento-futuro.",
     seasonTitle: "Quale stagione si riscalda di più",
     faq: [
       { q: "{city} diventerà più calda entro il 2050?", a: "Sì. Entro il 2031–2050, la temperatura media annuale a {city} dovrebbe aumentare di circa {delta} °C rispetto al riferimento 1991–2020 (intervallo dei modelli da {low} a {high} °C), sulla base di un insieme climatico di {models} modelli — riscaldamento {category}." },
@@ -72,6 +75,7 @@ export const it: ClimateChangeDict = {
   temperature: {
     h1: "Quanto più calda diventerà {city}?",
     lead: "Entro il 2031–2050, {city}, {country} dovrebbe essere circa {delta} °C più calda del riferimento 1991–2020 — riscaldamento {category}, con l'aumento più marcato in {season}. Basato su un insieme climatico di {models} modelli.",
+    context: ["In termini assoluti la media annua passa da {baseAbs} °C a {futAbs} °C. È l'estremità fredda dell'anno a cedere per prima: {frostDelta} notti di gelo e {iceDelta} giorni di ghiaccio all'anno, contro {hotDelta} giornate calde.", "Si tratta di uno spostamento dell'intero anno e non solo di un'estate più calda: da {baseAbs} °C a {futAbs} °C nella media annua, con {frostDelta} notti di gelo, {iceDelta} giorni di ghiaccio e {hotDelta} giornate calde all'anno.", "La stagione che si muove di più è {season}, da circa {seasonBase} °C a {seasonFut} °C — uno scarto di {seasonDelta} °C in quella sola stagione. La media annua di {futAbs} °C livella esattamente questo tipo di disomogeneità.", "Sui {models} modelli il valore annuo si colloca tra {low} °C e {high} °C, e questa dispersione è la parte onesta della risposta. A entrambi gli estremi, a {city} le notti di gelo cambiano di {frostDelta} all’anno e i giorni caldi di {hotDelta}."],
     headline: "Riscaldamento annuale entro il 2031–2050",
     agreeLine: "{pct}% dei {models} modelli concordano · riscaldamento {category}",
     stripesNote: "Ogni striscia = un anno rispetto alla media 1991–2020",
@@ -91,6 +95,7 @@ export const it: ClimateChangeDict = {
   heatRisk: {
     h1: "Rischio caldo futuro a {city}",
     lead: "Entro il 2031–2050, {city}, {country} dovrebbe registrare circa {hotFut} giorni caldi (sopra i 30 °C) e {tropFut} notti tropicali (sopra i 20 °C) all'anno — rispetto a {hotBase} e {tropBase} nel riferimento 1991–2020. Esposizione al caldo proiettata: {heatClass}. Basato su un insieme di {models} modelli.",
+    context: ["Il carico grava sulle notti quanto sui giorni, ed è per questo che il fabbisogno di raffrescamento cambia del {cddPct} mentre quello di riscaldamento si sposta del {hddPct}. Le notti di gelo variano di {frostDelta} all'anno e i giorni di ghiaccio di {iceDelta}: la stagione fredda smette di compensare quella calda.", "A rendere pesante questo livello di esposizione sono le notti: {cddPct} di fabbisogno di raffrescamento contro {hddPct} di riscaldamento e {frostDelta} notti di gelo all'anno — l'anno a {city} perde la sua zavorra fredda mentre la metà calda si allarga.", "I due conteggi vanno letti insieme: i giorni caldi passano da {hotBase} a {hotFut} all’anno, le notti tropicali da {tropBase} a {tropFut}. È il secondo numero a decidere se un’ondata di caldo a {city} si attenua dopo il tramonto.", "I {models} modelli collocano la variazione dei giorni caldi tra {low} e {high} all’anno, ed è l’ampiezza onesta di questa stima. Accanto a essa, le notti tropicali cambiano di {tropDelta} all’anno e le notti di gelo di {frostDelta}."],
     exposureLabel: "Esposizione al caldo proiettata entro il 2031–2050",
     exposureIn: "A {city}, {note}.",
     hotDaysUnit: "giorni caldi / anno",
@@ -98,7 +103,7 @@ export const it: ClimateChangeDict = {
     typicalYear: "Un anno tipico a {city}: oggi e a metà secolo",
     indicators: "Indicatori di caldo e freddo",
     agreeTitle: "Quanto concordano i modelli sui giorni caldi?",
-    agreeBody: "Tra i {models} modelli, la variazione dei giorni caldi all'anno va da {low} a {high}. La barra mostra tale dispersione con la media d'insieme evidenziata.",
+    agreeBody: "Sui {models} modelli, la variazione dei giorni caldi a {city} va da {low} a {high} all’anno, con una media d’insieme di {hotDelta}. La barra mostra quella dispersione.",
     faq: [
       { q: "Quanti giorni caldi avrà {city} entro il 2050?", a: "{city} dovrebbe raggiungere circa {hotFut} giorni caldi all'anno (sopra i 30 °C) entro il 2031–2050, rispetto a {hotBase} nel riferimento 1991–2020 — una variazione di {hotDelta} all'anno (intervallo dei modelli da {low} a {high})." },
       { q: "Le notti diventeranno più calde a {city}?", a: "Sì. Le notti tropicali (che restano sopra i 20 °C) dovrebbero variare di circa {tropDelta} all'anno, da {tropBase} a {tropFut} — le notti calde danno al corpo meno possibilità di recuperare durante le ondate di calore." },
@@ -109,13 +114,14 @@ export const it: ClimateChangeDict = {
   rainfall: {
     h1: "{city} diventerà più piovosa o più secca?",
     lead: "Entro il 2031–2050, {city}, {country} dovrebbe diventare {direction}: le precipitazioni annuali variano di circa {annPct} ({base} → {fut} mm/anno), mentre i giorni di forti rovesci variano di {heavyDelta} all'anno. L'equilibrio stagionale si sposta anche dove il totale annuale cambia appena. Basato su un insieme di {models} modelli.",
+    context: ["Quando cade la pioggia dell'anno conta quanto la sua quantità: {seasonList}. Il giorno più piovoso dell'anno cambia di {rxDelta} mm, così un totale annuo simile può arrivare in episodi meno numerosi ma più violenti.", "La ripartizione stagionale di {city} è {seasonList} — e poiché il giorno più piovoso dell'anno cambia di {rxDelta} mm, l'intensità si muove in modo indipendente dal totale.", "Totali e rovesci si muovono qui in modo indipendente: il dato annuo passa da circa {base} mm a {fut} mm, mentre i giorni con 20 mm o più cambiano di {heavyDelta} all’anno. Un totale piatto può comunque nascondere un giorno di punta più piovoso.", "I {models} modelli racchiudono la variazione annua tra {low} e {high} mm, perciò la direzione pesa più del valore esatto. I giorni di pioggia intensa a {city} cambiano di {heavyDelta} all’anno e il giorno più piovoso dell’anno di {rxDelta} mm."],
     headline: "Precipitazioni annuali entro il 2031–2050",
     directionLine: "{direction} · {pct}% dei {models} modelli concordano sulla direzione",
     seasonShift: "Spostamento stagionale delle precipitazioni",
-    seasonShiftNote: "Blu = più piovoso, ambra = più secco. Uno spostamento verso inverni più piovosi ed estati più secche (o viceversa) ridisegna l'approvvigionamento idrico e il rischio di siccità anche quando il totale annuale sembra invariato.",
+    seasonShiftNote: "Blu = più piovoso, ambra = più secco. A {city} il trimestre che si sposta di più è {shiftSeason}, con {shiftPct}, a fronte di una variazione annua di {annPct}: è così che la distribuzione cambia mentre il totale resta quasi fermo.",
     indicators: "Indicatori di precipitazioni e intensità",
     totalVsIntensity: "Totale e intensità",
-    totalVsIntensityNote: "Anche quando il totale annuale cambia appena, la pioggia può cadere in rovesci meno numerosi e più intensi. Confrontando l'anno tipico di oggi e di metà secolo:",
+    totalVsIntensityNote: "{city} passa da circa {base} mm di pioggia all’anno a {fut} mm, mentre il suo giorno più piovoso cambia di {rxDelta} mm. L’anno tipico oggi e a metà secolo a confronto:",
     wetter: "più piovosa", drier: "più secca", aboutSame: "complessivamente altrettanto piovosa",
     faq: [
       { q: "{city} diventerà più piovosa o più secca entro il 2050?", a: "{city} dovrebbe diventare {direction} — le precipitazioni annuali variano di circa {annPct} entro il 2031–2050, da circa {base} mm a {fut} mm all'anno (intervallo dei modelli da {low} a {high} mm)." },

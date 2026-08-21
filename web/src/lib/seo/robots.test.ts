@@ -92,6 +92,24 @@ describe("microNicheRobots — hard crawl-budget floor for the thin-demand route
     expect(microNicheRobots({ pop: 299_999 }, true)).toEqual({ index: false, follow: true });
   });
 
+  it("holds a LOCALIZED twin to the same 500k floor as the secondary verticals", () => {
+    // Until 21.08.2026 the micro-niche twins were gated at 300k in every language — a LOWER bar
+    // than the 500k the far broader secondary verticals apply to theirs, which is backwards.
+    const midsize = { pop: 350_000 };
+    expect(microNicheRobots(midsize, true, "en"), "English is unchanged").toBeUndefined();
+    expect(microNicheRobots(midsize, true, "de")).toEqual({ index: false, follow: true });
+    expect(microNicheRobots(midsize, true, "ja")).toEqual({ index: false, follow: true });
+    // Above the localized floor every language indexes again.
+    expect(microNicheRobots({ pop: 500_000 }, true, "de")).toBeUndefined();
+    // The default stays English, so an un-migrated caller cannot silently de-index itself.
+    expect(microNicheRobots(midsize, true)).toBeUndefined();
+  });
+
+  it("still applies the English floor first, whatever the language", () => {
+    expect(microNicheRobots({ pop: 200_000 }, true, "de")).toEqual({ index: false, follow: true });
+    expect(microNicheRobots({ pop: 200_000 }, true, "en")).toEqual({ index: false, follow: true });
+  });
+
   it("gates a substantial 50k+ city that the secondary routes WOULD index", () => {
     // Deliberately stricter: a city big enough for /air-quality is still too small for a
     // micro-niche page, so crawl equity stays on the strong pages.

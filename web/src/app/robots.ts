@@ -5,10 +5,16 @@ import { SITE_URL } from "@/lib/site";
 // SSR render each) yet send ZERO referral traffic and no ranking value — they only harvest content
 // for model training. They honor robots.txt, so a blanket Disallow makes them back off within days
 // and frees a large share of the frontend/SSR load at NO cost in real visitors. The nginx aibots
-// throttle stays as a backstop for any that ignore this. NOTE: `Google-Extended` and
-// `Applebot-Extended` are the AI-TRAINING agents — distinct from `Googlebot`/`Applebot` (search).
-// `Googlebot` is deliberately NOT blocked, so Google SEARCH indexing is unaffected; `Applebot` is
-// blocked, but separately and for a different reason — see BLOCKED_SEARCH_CRAWLERS below.
+// throttle stays as a backstop for any that ignore this. NOTE: `Applebot-Extended` is the
+// AI-TRAINING agent — distinct from `Applebot` (search), which is blocked separately and for a
+// different reason, see BLOCKED_SEARCH_CRAWLERS below.
+//
+// NO GOOGLE AGENT BELONGS IN THIS LIST — standing operator decision, 2026-08-21. `Google-Extended`
+// was removed from it, and `Google-CloudVertexBot` is whitelisted in nginx's $heavy_bot rather than
+// throttled. Every Google crawler may crawl, training agents included, which is a deliberate
+// exception: every other vendor's training agent stays disallowed. The consequence was stated when
+// the call was made — our pages may feed Gemini and Vertex AI training, and anything already
+// ingested stays in those models whatever we do later.
 const AI_CRAWLERS = [
   "GPTBot",
   "ChatGPT-User",
@@ -20,7 +26,6 @@ const AI_CRAWLERS = [
   "Amazonbot",
   "Amzn-SearchBot",
   "CCBot",
-  "Google-Extended",
   "Applebot-Extended",
   "PerplexityBot",
   "Perplexity-User",

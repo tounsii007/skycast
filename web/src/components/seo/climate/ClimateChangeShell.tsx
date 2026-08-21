@@ -71,6 +71,7 @@ export function ClimateChangeShell({
   active,
   h1,
   lead,
+  context,
   modelCount,
   computedAt,
   ld,
@@ -84,6 +85,9 @@ export function ClimateChangeShell({
   active: SubSeg;
   h1: string;
   lead: string;
+  /** The per-city context paragraph (buildContent). Optional so the data-less fallback shell,
+   *  which has no projection to interpret, can leave it out. */
+  context?: string;
   modelCount: number;
   computedAt?: string;
   ld: string;
@@ -117,6 +121,7 @@ export function ClimateChangeShell({
       <header>
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{h1}</h1>
         <p className="mt-2 text-sm text-ink-soft">{lead}</p>
+        {context && <p className="mt-2 text-sm leading-relaxed text-ink-soft">{context}</p>}
       </header>
 
       {/* sub-navigation across the climate-change set — only when indexable (below the 50k gate
@@ -150,7 +155,13 @@ export function ClimateChangeShell({
 
       <section className="rounded-3xl glass p-5" aria-label={d.method.title}>
         <h2 className="text-sm font-semibold text-ink">{d.method.title}</h2>
-        <p className="mt-1 text-sm text-ink-soft">{fmt(d.method.body, { models: modelCount })}</p>
+        {/* The full 113-word methodology lives once, on the /climate hub, and is linked from
+            here. Repeating it verbatim on every city × sub-page was the largest single block of
+            duplicate text on the site; the summary keeps the E-E-A-T signal on the page. */}
+        <p className="mt-1 text-sm text-ink-soft">
+          {fmt(d.method.summary, { models: modelCount })}{" "}
+          <Link href={`${p}/climate#methodology`} className="underline decoration-white/25 underline-offset-2 transition hover:text-ink">{d.method.readMore}</Link>
+        </p>
       </section>
 
       <section className="rounded-3xl glass p-5">

@@ -28,6 +28,7 @@ import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
+import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { CitySuggestions } from "@/components/seo/CitySuggestions";
 import { ShuffledDestinations } from "@/components/seo/ShuffledDestinations";
 import { worldDestinations } from "@/lib/seo/travel-destinations";
@@ -144,6 +145,8 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
   const t = bestTimeStrings(lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const dir = isRtlLang(lang) ? "rtl" : "ltr";
+  // Evergreen, per-destination context (place-sun-geometry.ts) — see city-vertical-context.ts.
+  const sunContext = cityVerticalContext("besttime", lang as never, { name: p.name, lat: p.lat, countryCode: p.countryCode });
   // DECOUPLED render path (latency-audit rec.): the heavy climate + forecast pulls (multi-decade
   // ERA5 climatology) now stream inside a Suspense boundary, so the shell — breadcrumb + H1 —
   // flushes immediately and TTFB no longer waits on the upstream hop. The body still SERVER-renders
@@ -165,6 +168,10 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
           <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("h1", { name: p.name })}</h1>
         </div>
       </header>
+      {/* Evergreen, per-destination geometry — how sharply this latitude divides the year into
+          seasons, which is the question the page exists to answer. Rendered OUTSIDE the Suspense
+          boundary so it is in the first HTML byte a crawler sees, not only in the streamed body. */}
+      {sunContext && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{sunContext}</p>}
       <Suspense fallback={<BestTimeSkeleton />}>
         <BestTimeBody p={p} lang={lang} />
       </Suspense>

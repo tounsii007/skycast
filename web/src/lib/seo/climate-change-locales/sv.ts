@@ -27,6 +27,8 @@ export const sv: ClimateChangeDict = {
   method: {
     title: "Så tas dessa projektioner fram",
     body: "Siffrorna jämför en framtidsperiod 2031–2050 med WMO-referensen 1991–2020, med hjälp av en ensemble av {models} högupplösta CMIP6-klimatmodeller som statistiskt nedskalats till omkring 10 km och biaskorrigerats mot ERA5-Land. Varje indikator beräknas separat för varje modell och därefter medelvärdesbildas förändringen modell för modell — genom att först ta differensen upphävs varje modells systematiska bias, så den projicerade förändringen är betydligt mer robust än något enskilt modellvärde. Det ”modellintervall” som visas på varje kort är spridningen mellan de enskilda modellerna, ett ärligt mått på osäkerheten; ”samstämmighet” anger hur många av dem som är eniga om förändringens riktning. Projektioner beskriver ett troligt klimat kring mitten av seklet, inte en prognos för ett enskilt år.",
+    summary: "Siffrorna jämför perioden 2031–2050 med WMO-referensen 1991–2020, med hjälp av en ensemble av {models} nedskalade CMIP6-klimatmodeller. Projektioner beskriver ett troligt klimat kring mitten av seklet, inte en prognos för ett enskilt år.",
+    readMore: "Fullständig metod",
   },
   explore: { title: "Utforska {city}", currentClimate: "Nuvarande klimat & rekord", forecast: "Väderprognos", bestTime: "Bästa tiden att besöka" },
   footer: {
@@ -55,12 +57,13 @@ export const sv: ClimateChangeDict = {
   future: {
     h1: "Klimatförändringen i {city} fram till 2050",
     lead: "Fram till 2031–2050 väntas {city}, {country} bli omkring {delta} °C varmare jämfört med referensperioden 1991–2020 — {category} uppvärmning — med {hotDays} fler varma dagar per år och en förändring av årsnederbörden på ungefär {precipPct}. Baserat på en klimatensemble med {models} modeller.",
+    context: ["Förändringen fördelar sig inte jämnt över året: {season} värms mest, med {seasonDelta} °C, medan antalet frostnätter ändras med {frostDelta} per år. Kylbehovet ändras med {cddPct} och värmebehovet med {hddPct} — tillsammans är det detta en byggnad i {city} faktiskt känner av.", "Under årssiffran förskjuts {city} säsong för säsong: {seasonDelta} °C under {season}, {tropDelta} tropiska nätter och {frostDelta} frostnätter per år. Kylbehovet ändras med {cddPct}, värmebehovet med {hddPct}.", "Temperaturen är bara halva saken: årsnederbörden flyttar sig från omkring {precipBase} mm till {precipFut} mm, medan antalet varma dagar går från {hotBase} till {hotFut} per år. I {city} rör sig de två tillsammans, och det är den kombinationen som gör uppvärmningen märkbar.", "Två tal avgör energisidan: kylbehovet ändras med {cddPct} och värmebehovet med {hddPct}. Bakom dem ligger {hotBase} varma dagar per år som stiger till {hotFut}, och en förändring på {frostDelta} frostnätter."],
     headlineWarming: "Projicerad uppvärmning till 2031–2050",
     vsBaseline: "jämfört med 1991–2020",
     modelRangeLine: "Modellintervall {low} °C till {high} °C · {pct}% av {models} modeller eniga · {category} uppvärmning",
     whatChanges: "Vad som förändras i {city}",
     trajectoryTitle: "Årstemperatur, 1991 → 2050",
-    trajectoryNote: "De streckade linjerna markerar referensmedelvärdet för 1991–2020 ({baseline} °C) och det projicerade medelvärdet för 2031–2050 ({future} °C). Decenniet 2021–2030 utelämnas så att jämförelsen blir en ren kontrast mellan referens och framtid.",
+    trajectoryNote: "De streckade linjerna markerar referensmedelvärdet 1991–2020 ({baseline} °C) och det projicerade medelvärdet 2031–2050 ({future} °C) för {city} — de {delta} °C däremellan är vad den här sidan handlar om. Decenniet 2021–2030 utelämnas så att jämförelsen blir en ren kontrast mellan referens och framtid.",
     seasonTitle: "Vilken årstid som blir varmast",
     faq: [
       { q: "Kommer {city} att bli varmare till 2050?", a: "Ja. Fram till 2031–2050 väntas årsmedeltemperaturen i {city} stiga med omkring {delta} °C jämfört med referensperioden 1991–2020 (modellintervall {low} till {high} °C), baserat på en klimatensemble med {models} modeller — {category} uppvärmning." },
@@ -72,6 +75,7 @@ export const sv: ClimateChangeDict = {
   temperature: {
     h1: "Hur mycket varmare blir {city}?",
     lead: "Fram till 2031–2050 väntas {city}, {country} bli omkring {delta} °C varmare än referensperioden 1991–2020 — {category} uppvärmning, med den kraftigaste ökningen under {season}. Baserat på en klimatensemble med {models} modeller.",
+    context: ["I absoluta tal går årsmedelvärdet från {baseAbs} °C till {futAbs} °C. Årets kalla ände viker snabbast: {frostDelta} frostnätter och {iceDelta} isdagar per år, mot {hotDelta} heta dagar.", "Detta är en förskjutning av hela året, inte bara en hetare sommar — {baseAbs} °C till {futAbs} °C i årsmedel, med {frostDelta} frostnätter, {iceDelta} isdagar och {hotDelta} heta dagar per år.", "Den årstid som rör sig mest är {season}, från omkring {seasonBase} °C till {seasonFut} °C — alltså {seasonDelta} °C enbart under den årstiden. Årsmedelvärdet på {futAbs} °C jämnar ut precis den sortens ojämnhet.", "Över de {models} modellerna hamnar årssiffran mellan {low} °C och {high} °C, och den spridningen är det ärliga i svaret. I båda ändarna ändras frostnätterna i {city} med {frostDelta} per år och de varma dagarna med {hotDelta}."],
     headline: "Årlig uppvärmning till 2031–2050",
     agreeLine: "{pct}% av {models} modeller eniga · {category} uppvärmning",
     stripesNote: "Varje rand = ett år jämfört med medelvärdet för 1991–2020",
@@ -91,6 +95,7 @@ export const sv: ClimateChangeDict = {
   heatRisk: {
     h1: "Framtida värmerisk i {city}",
     lead: "Fram till 2031–2050 väntas {city}, {country} få omkring {hotFut} varma dagar (över 30 °C) och {tropFut} tropiska nätter (över 20 °C) per år — en ökning från {hotBase} och {tropBase} under referensperioden 1991–2020. Projicerad värmeexponering: {heatClass}. Baserat på en ensemble med {models} modeller.",
+    context: ["Belastningen ligger lika mycket på nätterna som på dagarna, och därför ändras kylbehovet med {cddPct} medan värmebehovet rör sig {hddPct}. Frostnätterna ändras med {frostDelta} per år och isdagarna med {iceDelta}, så den kalla årstiden väger inte längre upp den varma.", "Det som gör den här exponeringsnivån tung är nätterna: kylbehov på {cddPct} mot värmebehov på {hddPct}, och {frostDelta} frostnätter per år — året i {city} förlorar sin kalla barlast medan dess heta halva växer.", "De två räkningarna hör ihop: varma dagar går från {hotBase} till {hotFut} per år, tropiska nätter från {tropBase} till {tropFut}. Det är den andra siffran som avgör om en värmeperiod i {city} över huvud taget släpper efter mörkrets inbrott.", "De {models} modellerna lägger förändringen i varma dagar mellan {low} och {high} per år, vilket är den ärliga bredden på skattningen. Vid sidan av det ändras tropiska nätter med {tropDelta} per år och frostnätter med {frostDelta}."],
     exposureLabel: "Projicerad värmeexponering till 2031–2050",
     exposureIn: "I {city} — {note}.",
     hotDaysUnit: "varma dagar / år",
@@ -98,7 +103,7 @@ export const sv: ClimateChangeDict = {
     typicalYear: "Ett typiskt år i {city}: nu jämfört med mitten av seklet",
     indicators: "Indikatorer för värme & kyla",
     agreeTitle: "Hur eniga är modellerna om varma dagar?",
-    agreeBody: "Mellan de {models} modellerna spänner förändringen i varma dagar per år från {low} till {high}. Stapeln visar den spridningen med ensemblemedelvärdet markerat.",
+    agreeBody: "Över de {models} modellerna sträcker sig förändringen i varma dagar för {city} från {low} till {high} per år, med ett ensemblemedelvärde på {hotDelta}. Stapeln visar den spridningen.",
     faq: [
       { q: "Hur många varma dagar får {city} till 2050?", a: "{city} väntas nå omkring {hotFut} varma dagar per år (över 30 °C) fram till 2031–2050, en ökning från {hotBase} under referensperioden 1991–2020 — en förändring på {hotDelta} per år (modellintervall {low} till {high})." },
       { q: "Blir nätterna varmare i {city}?", a: "Ja. Tropiska nätter (som förblir över 20 °C) väntas förändras med omkring {tropDelta} per år, från {tropBase} till {tropFut} — varma nätter ger kroppen mindre chans att återhämta sig under värmeböljor." },
@@ -109,13 +114,14 @@ export const sv: ClimateChangeDict = {
   rainfall: {
     h1: "Blir {city} blötare eller torrare?",
     lead: "Fram till 2031–2050 väntas {city}, {country} bli {direction}: årsnederbörden förändras med omkring {annPct} ({base} → {fut} mm/år), medan antalet skyfallsdagar förändras med {heavyDelta} per år. Den säsongsmässiga balansen förskjuts även där årssumman knappt rör sig. Baserat på en ensemble med {models} modeller.",
+    context: ["När på året regnet faller betyder lika mycket som hur mycket det regnar: {seasonList}. Årets blötaste dag ändras med {rxDelta} mm, så samma årssumma kan komma i färre men hårdare skurar.", "Säsongsfördelningen för {city} är {seasonList} — och när årets blötaste dag ändras med {rxDelta} mm rör sig intensiteten oberoende av totalsumman.", "Summa och skyfall rör sig här oberoende av varandra: årssiffran går från omkring {base} mm till {fut} mm, medan dagar med 20 mm eller mer ändras med {heavyDelta} per år. En oförändrad summa kan ändå dölja en blötare toppdag.", "De {models} modellerna ramar in årsförändringen mellan {low} och {high} mm, så riktningen väger tyngre än den exakta siffran. Dagarna med kraftigt regn i {city} ändras med {heavyDelta} per år och årets blötaste dag med {rxDelta} mm."],
     headline: "Årsnederbörd till 2031–2050",
     directionLine: "{direction} · {pct}% av {models} modeller eniga om riktningen",
     seasonShift: "Säsongsmässig nederbördsförskjutning",
-    seasonShiftNote: "Blått = blötare, gult = torrare. En förskjutning mot blötare vintrar och torrare somrar (eller tvärtom) omformar vattentillgång och torkrisk även när årssumman ser oförändrad ut.",
+    seasonShiftNote: "Blått = blötare, gult = torrare. I {city} flyttar sig kvartalet {shiftSeason} mest, med {shiftPct}, mot en årsförändring på {annPct} — så kan fördelningen förskjutas medan summan knappt rör sig.",
     indicators: "Indikatorer för nederbörd & intensitet",
     totalVsIntensity: "Totalmängd jämfört med intensitet",
-    totalVsIntensityNote: "Även när årssumman knappt rör sig kan regnet falla i färre och kraftigare skurar. Jämförelse mellan ett typiskt år nu och kring mitten av seklet:",
+    totalVsIntensityNote: "{city} går från omkring {base} mm regn per år till {fut} mm, medan dess blötaste enskilda dag ändras med {rxDelta} mm. Det typiska året nu och vid mitten av seklet, jämförda:",
     wetter: "blötare", drier: "torrare", aboutSame: "ungefär lika blött totalt sett",
     faq: [
       { q: "Blir {city} blötare eller torrare till 2050?", a: "{city} väntas bli {direction} — årsnederbörden förändras med omkring {annPct} fram till 2031–2050, från ungefär {base} mm till {fut} mm per år (modellintervall {low} till {high} mm)." },

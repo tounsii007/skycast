@@ -27,6 +27,8 @@ export const es: ClimateChangeDict = {
   method: {
     title: "Cómo se elaboran estas proyecciones",
     body: "Las cifras comparan un periodo futuro de 2031–2050 con la referencia de la OMM de 1991–2020, utilizando un conjunto de {models} modelos climáticos CMIP6 de alta resolución reducidos estadísticamente a unos 10 km y corregidos de sesgo respecto a ERA5-Land. Cada indicador se calcula por separado para cada modelo y luego se promedia el cambio modelo por modelo: calcular primero la diferencia cancela el sesgo sistemático de cada modelo, de modo que el cambio proyectado es mucho más robusto que el valor absoluto de cualquier modelo individual. El «rango de modelos» que se muestra en cada tarjeta es la dispersión entre los distintos modelos, una medida honesta de la incertidumbre; el «acuerdo» indica cuántos de ellos coinciden en la dirección del cambio. Las proyecciones describen un clima plausible de mediados de siglo, no un pronóstico para un año concreto.",
+    summary: "Las cifras comparan el periodo 2031–2050 con la referencia de la OMM de 1991–2020 mediante un conjunto de {models} modelos climáticos CMIP6 reducidos de escala. Las proyecciones describen un clima plausible de mediados de siglo, no un pronóstico para un año concreto.",
+    readMore: "Metodología completa",
   },
   explore: { title: "Explorar {city}", currentClimate: "Clima y registros actuales", forecast: "Previsión meteorológica", bestTime: "Mejor época para visitar" },
   footer: {
@@ -55,12 +57,13 @@ export const es: ClimateChangeDict = {
   future: {
     h1: "El cambio climático en {city} para 2050",
     lead: "Para 2031–2050, se proyecta que {city}, {country} se caliente unos {delta} °C respecto a la referencia de 1991–2020 —un calentamiento {category}— con {hotDays} días de calor más al año y un cambio en la precipitación anual de alrededor de {precipPct}. Basado en un conjunto climático de {models} modelos.",
+    context: ["El cambio no se reparte por igual a lo largo del año: la estación que más se calienta es {season}, con {seasonDelta} °C, mientras que las noches de helada varían en {frostDelta} al año. La demanda de refrigeración cambia un {cddPct} y la de calefacción un {hddPct}: juntas son lo que de verdad nota un edificio en {city}.", "Bajo la cifra anual, {city} se desplaza estación a estación: {seasonDelta} °C en {season}, {tropDelta} noches tropicales y {frostDelta} noches de helada al año. La demanda de refrigeración cambia un {cddPct} y la de calefacción un {hddPct}.", "La temperatura es solo la mitad del asunto: la precipitación anual pasa de unos {precipBase} mm a {precipFut} mm, mientras que los días de calor pasan de {hotBase} a {hotFut} al año. En {city} ambas magnitudes se mueven juntas, y es esa combinación la que hace perceptible el calentamiento.", "Dos cifras deciden el lado energético: la demanda de refrigeración cambia un {cddPct} y la de calefacción un {hddPct}. Detrás están {hotBase} días de calor al año que suben a {hotFut}, y un cambio de {frostDelta} noches de helada."],
     headlineWarming: "Calentamiento proyectado para 2031–2050",
     vsBaseline: "frente a 1991–2020",
     modelRangeLine: "Rango de modelos de {low}°C a {high}°C · {pct}% de {models} modelos coinciden · calentamiento {category}",
     whatChanges: "Qué cambia en {city}",
     trajectoryTitle: "Temperatura anual, 1991 → 2050",
-    trajectoryNote: "Las líneas discontinuas marcan la media de referencia de 1991–2020 ({baseline}°C) y la media proyectada de 2031–2050 ({future}°C). La década de 2021–2030 se omite para que la comparación sea un contraste limpio entre la referencia y el futuro.",
+    trajectoryNote: "Las líneas discontinuas marcan la media de referencia 1991–2020 ({baseline} °C) y la media proyectada 2031–2050 ({future} °C) de {city}: los {delta} °C que las separan son el asunto de esta página. La década de 2021–2030 se omite para que la comparación sea un contraste limpio entre la referencia y el futuro.",
     seasonTitle: "Qué estación se calienta más",
     faq: [
       { q: "¿Hará más calor en {city} para 2050?", a: "Sí. Para 2031–2050, se proyecta que la temperatura media anual en {city} aumente unos {delta} °C respecto a la referencia de 1991–2020 (rango de modelos de {low} a {high} °C), basado en un conjunto climático de {models} modelos: un calentamiento {category}." },
@@ -72,6 +75,7 @@ export const es: ClimateChangeDict = {
   temperature: {
     h1: "¿Cuánto más calor hará en {city}?",
     lead: "Para 2031–2050, se proyecta que {city}, {country} sea unos {delta} °C más cálido que la referencia de 1991–2020 —un calentamiento {category}, con el mayor aumento en {season}. Basado en un conjunto climático de {models} modelos.",
+    context: ["En términos absolutos, la media anual pasa de {baseAbs} °C a {futAbs} °C. El extremo frío del año es el que antes cede: {frostDelta} noches de helada y {iceDelta} días de hielo al año, frente a {hotDelta} días calurosos.", "Es un desplazamiento de todo el año y no solo un verano más caluroso: de {baseAbs} °C a {futAbs} °C en la media anual, con {frostDelta} noches de helada, {iceDelta} días de hielo y {hotDelta} días calurosos al año.", "La estación que más se mueve es {season}, de unos {seasonBase} °C a {seasonFut} °C — un salto de {seasonDelta} °C solo en esa estación. La media anual de {futAbs} °C promedia justo ese tipo de desigualdad.", "En los {models} modelos la cifra anual queda entre {low} °C y {high} °C, y esa horquilla es la parte honesta de la respuesta. En ambos extremos, en {city} las noches de helada cambian en {frostDelta} al año y los días de calor en {hotDelta}."],
     headline: "Calentamiento anual para 2031–2050",
     agreeLine: "{pct}% de {models} modelos coinciden · calentamiento {category}",
     stripesNote: "Cada franja = un año frente a la media de 1991–2020",
@@ -91,6 +95,7 @@ export const es: ClimateChangeDict = {
   heatRisk: {
     h1: "Riesgo de calor futuro en {city}",
     lead: "Para 2031–2050, se proyecta que {city}, {country} registre unos {hotFut} días de calor (por encima de 30 °C) y {tropFut} noches tropicales (por encima de 20 °C) al año, frente a {hotBase} y {tropBase} en la referencia de 1991–2020. Exposición al calor proyectada: {heatClass}. Basado en un conjunto de {models} modelos.",
+    context: ["La carga recae tanto en las noches como en los días, y por eso la demanda de refrigeración cambia un {cddPct} mientras la de calefacción se mueve un {hddPct}. Las noches de helada varían en {frostDelta} al año y los días de hielo en {iceDelta}, de modo que la estación fría deja de compensar a la cálida.", "Lo que hace duro este nivel de exposición son las noches: una demanda de refrigeración del {cddPct} frente a una de calefacción del {hddPct}, y {frostDelta} noches de helada al año; el año en {city} pierde su lastre frío mientras crece su mitad calurosa.", "Los dos recuentos se leen juntos: los días de calor pasan de {hotBase} a {hotFut} al año y las noches tropicales de {tropBase} a {tropFut}. Es la segunda cifra la que decide si un episodio cálido en {city} afloja al caer la noche.", "Los {models} modelos sitúan el cambio de los días de calor entre {low} y {high} al año, que es la amplitud honesta de esta estimación. Junto a ello, las noches tropicales cambian en {tropDelta} al año y las noches de helada en {frostDelta}."],
     exposureLabel: "Exposición al calor proyectada para 2031–2050",
     exposureIn: "En {city}, {note}.",
     hotDaysUnit: "días de calor / año",
@@ -98,7 +103,7 @@ export const es: ClimateChangeDict = {
     typicalYear: "Un año típico en {city}: ahora frente a mediados de siglo",
     indicators: "Indicadores de calor y frío",
     agreeTitle: "¿Cuánto coinciden los modelos en los días de calor?",
-    agreeBody: "Entre los {models} modelos, el cambio en los días de calor al año abarca de {low} a {high}. La barra muestra esa dispersión con la media del conjunto marcada.",
+    agreeBody: "En los {models} modelos, el cambio de los días de calor en {city} va de {low} a {high} al año, con una media de conjunto de {hotDelta}. La barra muestra esa amplitud.",
     faq: [
       { q: "¿Cuántos días de calor tendrá {city} para 2050?", a: "Se proyecta que {city} alcance unos {hotFut} días de calor al año (por encima de 30 °C) para 2031–2050, frente a {hotBase} en la referencia de 1991–2020: un cambio de {hotDelta} al año (rango de modelos de {low} a {high})." },
       { q: "¿Las noches serán más cálidas en {city}?", a: "Sí. Se proyecta que las noches tropicales (que se mantienen por encima de 20 °C) cambien en unos {tropDelta} al año, de {tropBase} a {tropFut}: las noches cálidas dan al cuerpo menos oportunidad de recuperarse durante las olas de calor." },
@@ -109,13 +114,14 @@ export const es: ClimateChangeDict = {
   rainfall: {
     h1: "¿{city} será más húmedo o más seco?",
     lead: "Para 2031–2050, se proyecta que {city}, {country} se vuelva {direction}: la precipitación anual cambia alrededor de {annPct} ({base} → {fut} mm/año), mientras que los días de aguaceros intensos cambian en {heavyDelta} al año. El equilibrio estacional se desplaza incluso allí donde el total anual apenas varía. Basado en un conjunto de {models} modelos.",
+    context: ["Cuándo cae la lluvia del año importa tanto como cuánta cae: {seasonList}. El día más lluvioso del año cambia en {rxDelta} mm, así que un total anual parecido puede llegar en menos episodios, pero más intensos.", "El reparto estacional de {city} es {seasonList}, y como el día más lluvioso del año cambia en {rxDelta} mm, la intensidad se mueve al margen del total.", "Aquí el total y los chubascos se mueven por separado: la cifra anual pasa de unos {base} mm a {fut} mm, mientras que los días con 20 mm o más cambian en {heavyDelta} al año. Un total plano todavía puede ocultar un día punta más lluvioso.", "Los {models} modelos acotan el cambio anual entre {low} y {high} mm, de modo que la dirección pesa más que la cifra exacta. Los días de lluvia intensa en {city} cambian en {heavyDelta} al año, y el día más lluvioso del año en {rxDelta} mm."],
     headline: "Precipitación anual para 2031–2050",
     directionLine: "{direction} · {pct}% de {models} modelos coinciden en la dirección",
     seasonShift: "Desplazamiento estacional de la precipitación",
-    seasonShiftNote: "Azul = más húmedo, ámbar = más seco. Un desplazamiento hacia inviernos más húmedos y veranos más secos (o a la inversa) reconfigura el suministro de agua y el riesgo de sequía incluso cuando el total anual parece inalterado.",
+    seasonShiftNote: "Azul = más húmedo, ámbar = más seco. En {city} el trimestre que más se desplaza es {shiftSeason}, con {shiftPct}, frente a un cambio anual de {annPct}: así se desplaza el reparto mientras el total apenas se mueve.",
     indicators: "Indicadores de precipitación e intensidad",
     totalVsIntensity: "Total frente a intensidad",
-    totalVsIntensityNote: "Aunque el total anual apenas varíe, la lluvia puede caer en episodios menos frecuentes y más intensos. Comparando el año típico ahora y a mediados de siglo:",
+    totalVsIntensityNote: "{city} pasa de unos {base} mm de lluvia al año a {fut} mm, mientras que su día más lluvioso cambia en {rxDelta} mm. El año típico de hoy y el de mediados de siglo, comparados:",
     wetter: "más húmedo", drier: "más seco", aboutSame: "en conjunto igual de húmedo",
     faq: [
       { q: "¿{city} será más húmedo o más seco para 2050?", a: "Se proyecta que {city} se vuelva {direction}: la precipitación anual cambia alrededor de {annPct} para 2031–2050, de aproximadamente {base} mm a {fut} mm al año (rango de modelos de {low} a {high} mm)." },

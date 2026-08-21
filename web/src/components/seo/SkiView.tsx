@@ -13,10 +13,12 @@ import { localizedHreflang, OG_LOCALE, seoDict, isRtlLang, type PageLang } from 
 import { skiStrings, hasSkiLocale } from "@/lib/seo/ski-i18n";
 import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
 import { localizedBlurb } from "@/lib/seo/blurb-i18n";
+import { skiDescOverride } from "@/lib/seo/ski-desc-overrides";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { trailLd, faqLd, geoPlaceLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { ogCityImage } from "@/lib/seo/og-url";
+import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { FaqList } from "@/components/seo/FaqList";
@@ -148,6 +150,8 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
   const sw = skiSeasonWindow(r.lat);
   const monthName = (m: number) => new Intl.DateTimeFormat(lang, { month: "long" }).format(new Date(Date.UTC(2021, (m - 1 + 12) % 12, 1)));
   const seasonText = t("season", { name, from: monthName(sw.from), to: monthName(sw.to) });
+  // Evergreen, per-resort context: midwinter daylight and sun angle — see city-vertical-context.ts.
+  const sunContext = cityVerticalContext("ski", lang as never, { name, lat: r.lat, countryCode: r.countryCode });
   // FAQ — the snow-depth answer used to be the page summary verbatim; it now reads the depth
   // AND says what that depth means for the pistes, which is the part a visitor cannot get from
   // the number alone. Same for fresh snow and the snow line.
@@ -162,7 +166,11 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
   // Unique per-resort descriptions for the structured data (mirrors BeachView): the curated blurb
   // describes the PLACE, the meta description (blurb + template) describes the PAGE.
   const locBlurb = r.blurb ? localizedBlurb(r.blurb, lang) : "";
-  const placeDesc = r.blurb ? t("blurbLead", { name, blurb: locBlurb }) : undefined;
+  // Flagship resorts carry a hand-written lead instead of the two-word "known for" template;
+  // everything else keeps the template. See ski-desc-overrides.ts.
+  const descOverride = skiDescOverride(slug, lang, name);
+  const leadSentence = descOverride ?? (r.blurb ? t("blurbLead", { name, blurb: locBlurb }) : undefined);
+  const placeDesc = leadSentence;
   const metaDescription = t("metaDesc", { name, country });
   const pageDesc = r.blurb ? `${locBlurb} — ${metaDescription}` : metaDescription;
   const ld = jsonLdScript([
@@ -208,9 +216,12 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
         </div>
       </section>
 
-      {r.blurb && <p className="text-sm font-medium text-ink">{t("blurbLead", { name, blurb: locBlurb })}</p>}
+      {leadSentence && <p className="text-sm font-medium text-ink">{leadSentence}</p>}
       <p className="text-sm text-ink-soft">{summary}</p>
       <p className="text-sm text-ink-soft">{seasonText}</p>
+      {/* Evergreen, per-resort daylight geometry — the only text on this page that is about THIS
+          resort and does not change with the snow report. See city-vertical-context.ts. */}
+      {sunContext && <p className="text-sm leading-relaxed text-ink-soft">{sunContext}</p>}
 
       {/* Single native in-article unit right after the hero + intro — the only ad on
           this SEO landing page (keeps the animated hero uncluttered). */}

@@ -27,6 +27,8 @@ export const ja: ClimateChangeDict = {
   method: {
     title: "これらの予測の作成方法",
     body: "数値は、{models}個の高解像度CMIP6気候モデルのアンサンブルを用い、2031–2050年の将来期間を1991–2020年のWMO基準期間と比較したものです。各モデルは統計的ダウンスケーリングにより約10kmまで細分化し、ERA5-Landでバイアス補正しています。各指標はモデルごとに個別に計算し、その後モデル別の変化量を平均します。先に差分をとることで各モデルの系統的バイアスが相殺されるため、予測される変化量は単一モデルの絶対値よりもはるかに頑健になります。各カードに示す「モデル範囲」は個々のモデル間のばらつきであり、不確実性を正直に表す指標です。「一致度」は変化の方向についてどれだけのモデルが合致しているかを示します。予測は特定の年の予報ではなく、あり得る21世紀半ばの気候を示すものです。",
+    summary: "数値は、{models}個のダウンスケーリングしたCMIP6気候モデルのアンサンブルを用い、2031–2050年を1991–2020年のWMO基準期間と比較したものです。予測は特定の年の予報ではなく、あり得る21世紀半ばの気候を示すものです。",
+    readMore: "詳しい算出方法",
   },
   explore: { title: "{city}を探る", currentClimate: "現在の気候と記録", forecast: "天気予報", bestTime: "訪れるのに最適な時期" },
   footer: {
@@ -55,12 +57,13 @@ export const ja: ClimateChangeDict = {
   future: {
     h1: "2050年までの{city}の気候変動",
     lead: "2031–2050年までに、{country}の{city}は1991–2020年の基準期間と比べて約{delta}°Cの昇温が予測されており（{category}な昇温）、真夏日は年間{hotDays}日増加し、年間降水量は約{precipPct}変化します。{models}個のモデルによる気候アンサンブルに基づきます。",
+    context: ["変化は一年に均等には配分されません。最も暖まるのは{season}で{seasonDelta} °C、一方で霜の夜は年間{frostDelta}変わります。冷房需要は{cddPct}、暖房需要は{hddPct}動き、この二つを合わせたものが{city}の建物が実際に感じる変化です。", "年間の数字の裏で、{city}は季節ごとに姿を変えます。{season}に{seasonDelta} °C、年間で熱帯夜{tropDelta}、霜の夜{frostDelta}。冷房需要は{cddPct}、暖房需要は{hddPct}変化します。", "気温だけが問題ではありません。年間降水量は約{precipBase} mmから{precipFut} mmへ移り、真夏日は年間{hotBase}日から{hotFut}日へと変わります。{city}ではこの二つが同時に動き、その組み合わせこそが温暖化の実感を決めます。", "エネルギー面を決めるのは二つの数字です。冷房需要は{cddPct}、暖房需要は{hddPct}変化します。その背後には年間{hotBase}日から{hotFut}日へ増える真夏日と、{frostDelta}日という冬日の変化があります。"],
     headlineWarming: "2031–2050年までの予測昇温",
     vsBaseline: "1991–2020年比",
     modelRangeLine: "モデル範囲 {low}°C〜{high}°C · {models}モデル中{pct}%が一致 · {category}な昇温",
     whatChanges: "{city}で変わること",
     trajectoryTitle: "年間気温、1991 → 2050",
-    trajectoryNote: "破線は1991–2020年の基準平均（{baseline}°C）と2031–2050年の予測平均（{future}°C）を示します。比較を基準期間対将来のクリーンな対比とするため、2021–2030年の10年間は省いています。",
+    trajectoryNote: "破線は{city}の1991–2020年の基準平均（{baseline} °C）と2031–2050年の予測平均（{future} °C）を示し、その差の{delta} °Cがこのページの主題です。比較を基準期間対将来のクリーンな対比とするため、2021–2030年の10年間は省いています。",
     seasonTitle: "最も昇温する季節",
     faq: [
       { q: "{city}は2050年までに暑くなりますか？", a: "はい。2031–2050年までに、{city}の年平均気温は1991–2020年の基準期間と比べて約{delta}°C上昇すると予測されます（モデル範囲{low}〜{high}°C）。{models}個のモデルによる気候アンサンブルに基づき、{category}な昇温です。" },
@@ -72,6 +75,7 @@ export const ja: ClimateChangeDict = {
   temperature: {
     h1: "{city}はどれくらい暖かくなりますか？",
     lead: "2031–2050年までに、{country}の{city}は1991–2020年の基準期間より約{delta}°C暖かくなると予測されます。{category}な昇温で、上昇が最も大きいのは{season}です。{models}個のモデルによる気候アンサンブルに基づきます。",
+    context: ["絶対値では、年平均気温が{baseAbs} °Cから{futAbs} °Cへ移ります。最も速く後退するのは一年の寒い側で、年間の霜の夜が{frostDelta}、真冬日が{iceDelta}、これに対して猛暑日は{hotDelta}です。", "これは夏が暑くなるだけでなく、一年全体がずれる変化です。年平均は{baseAbs} °Cから{futAbs} °Cへ、年間で霜の夜{frostDelta}、真冬日{iceDelta}、猛暑日{hotDelta}となります。", "最も動く季節は{season}で、約{seasonBase} °Cから{seasonFut} °Cへ——この季節だけで{seasonDelta} °Cの差です。{futAbs} °Cという年平均は、まさにこうした偏りをならした値です。", "{models}個のモデル全体では年間の値は{low} °Cから{high} °Cの間に収まり、この幅こそが答えの正直な部分です。どちらの端であっても、{city}では冬日が年間{frostDelta}日、真夏日が{hotDelta}日変化します。"],
     headline: "2031–2050年までの年間昇温",
     agreeLine: "{models}モデル中{pct}%が一致 · {category}な昇温",
     stripesNote: "各ストライプ = 1991–2020年平均に対する1年分",
@@ -91,6 +95,7 @@ export const ja: ClimateChangeDict = {
   heatRisk: {
     h1: "{city}の将来の高温リスク",
     lead: "2031–2050年までに、{country}の{city}では真夏日（30°C超）が年間約{hotFut}日、熱帯夜（20°C超）が{tropFut}日になると予測されます。1991–2020年の基準期間の{hotBase}日と{tropBase}日からの増加です。予測される高温曝露: {heatClass}。{models}個のモデルによるアンサンブルに基づきます。",
+    context: ["負荷は昼と同じだけ夜にもかかります。だからこそ冷房需要は{cddPct}変わり、暖房需要は{hddPct}動きます。霜の夜は年間{frostDelta}、真冬日は{iceDelta}変化し、寒い季節が暑い季節を相殺しなくなります。", "この水準の負荷を重くしているのは夜です。冷房需要{cddPct}に対して暖房需要{hddPct}、年間{frostDelta}の霜の夜——{city}の一年は、暑い半分が広がる一方で冷たい重しを失っていきます。", "二つの数は合わせて読みます。真夏日は年間{hotBase}日から{hotFut}日へ、熱帯夜は{tropBase}夜から{tropFut}夜へ動きます。{city}の暑い時期が日没後に和らぐかどうかを決めるのは、後者の数字です。", "{models}個のモデルは真夏日の変化を年間{low}日から{high}日の間に置いており、これがこの推定の正直な幅です。あわせて熱帯夜は年間{tropDelta}夜、冬日は{frostDelta}日変化します。"],
     exposureLabel: "2031–2050年までの予測高温曝露",
     exposureIn: "{city}では、{note}。",
     hotDaysUnit: "真夏日 / 年",
@@ -98,7 +103,7 @@ export const ja: ClimateChangeDict = {
     typicalYear: "{city}の平年の姿: 現在対21世紀半ば",
     indicators: "高温・低温指標",
     agreeTitle: "真夏日についてモデルはどれくらい一致していますか？",
-    agreeBody: "{models}個のモデル間で、真夏日の年間変化量は{low}から{high}に及びます。バーはそのばらつきを示し、アンサンブル平均に印を付けています。",
+    agreeBody: "{models}個のモデル全体で、{city}の真夏日の変化は年間{low}日から{high}日にわたり、アンサンブル平均は{hotDelta}日です。バーはこのばらつきを示します。",
     faq: [
       { q: "{city}は2050年までに真夏日が何日になりますか？", a: "{city}では、2031–2050年までに真夏日（30°C超）が年間約{hotFut}日に達すると予測され、1991–2020年の基準期間の{hotBase}日からの増加です。変化量は年間{hotDelta}です（モデル範囲{low}〜{high}）。" },
       { q: "{city}では夜も暑くなりますか？", a: "はい。熱帯夜（20°Cを超えたままの夜）は年間約{tropDelta}変化し、{tropBase}から{tropFut}になると予測されます。暖かい夜は、熱波の間に体が回復する機会を減らします。" },
@@ -109,13 +114,14 @@ export const ja: ClimateChangeDict = {
   rainfall: {
     h1: "{city}は多雨になりますか、少雨になりますか？",
     lead: "2031–2050年までに、{country}の{city}は{direction}になると予測されます。年間降水量は約{annPct}変化し（{base} → {fut} mm/年）、大雨日は年間{heavyDelta}変化します。年間合計がほとんど動かない場合でも、季節ごとのバランスは変化します。{models}個のモデルによるアンサンブルに基づきます。",
+    context: ["一年のどの時期に雨が降るかは、降る量と同じくらい重要です：{seasonList}。年間で最も雨の多い日は{rxDelta} mm変わるため、同程度の年降水量でも、より少なく激しい降り方で到達することがあります。", "{city}の季節配分は{seasonList}です。年間で最も雨の多い日が{rxDelta} mm変わるため、強度は総量とは別に動きます。", "ここでは総量と豪雨は別々に動きます。年間の値は約{base} mmから{fut} mmへ移り、20 mm以上の降水日は年間{heavyDelta}日変化します。総量が横ばいでも、最も雨の多い日はより激しくなり得ます。", "{models}個のモデルは年間変化を{low} mmから{high} mmの間に収めるため、正確な数値よりも方向のほうが重みを持ちます。{city}の大雨日は年間{heavyDelta}日、年間最大日降水量は{rxDelta} mm変化します。"],
     headline: "2031–2050年までの年間降水量",
     directionLine: "{direction} · {models}モデル中{pct}%が方向で一致",
     seasonShift: "季節降水量の変化",
-    seasonShiftNote: "青 = 多雨、アンバー = 少雨。冬がより多雨で夏がより少雨（またはその逆）への変化は、年間合計が変わらないように見えても、水供給と干ばつリスクを作り替えます。",
+    seasonShiftNote: "青 = 多雨、アンバー = 少雨。{city}で最も動くのは{shiftSeason}の四半期で{shiftPct}、年間の変化は{annPct}です。年間合計がほとんど動かなくても、配分はこうして移り変わります。",
     indicators: "降水量・強度指標",
     totalVsIntensity: "合計対強度",
-    totalVsIntensityNote: "年間合計がほとんど動かない場合でも、雨はより少なく、より激しいまとまりで降ることがあります。現在と21世紀半ばの平年を比較します:",
+    totalVsIntensityNote: "{city}は年間約{base} mmの雨から{fut} mmへ移り、最も雨の多い一日は{rxDelta} mm変化します。現在と21世紀半ばの典型的な一年の比較：",
     wetter: "多雨", drier: "少雨", aboutSame: "全体としてほぼ同程度",
     faq: [
       { q: "{city}は2050年までに多雨になりますか、少雨になりますか？", a: "{city}は{direction}になると予測されます。年間降水量は2031–2050年までに約{annPct}変化し、年間およそ{base} mmから{fut} mmになります（モデル範囲{low}〜{high} mm）。" },

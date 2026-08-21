@@ -27,6 +27,8 @@ export const lv: ClimateChangeDict = {
   method: {
     title: "Kā šīs prognozes tiek veidotas",
     body: "Rādītāji salīdzina 2031.–2050. gada nākotnes periodu ar 1991.–2020. gada PMO bāzlīniju, izmantojot {models} augstas izšķirtspējas CMIP6 klimata modeļu ansambli, kas statistiski lejupmērogots līdz aptuveni 10 km un nobīdes koriģēts pret ERA5-Land. Katrs rādītājs tiek aprēķināts atsevišķi katram modelim, un pēc tam izmaiņas tiek vidējotas pa modeļiem — vispirms aprēķinot starpību, tiek dzēsta katra modeļa sistemātiskā nobīde, tāpēc prognozētās izmaiņas ir daudz noturīgākas nekā jebkura atsevišķa modeļa absolūtā vērtība. Katrā kartītē parādītais “modeļu diapazons” ir izkliede starp atsevišķiem modeļiem — godīgs nenoteiktības mērs; “saskaņa” ir tas, cik daudzi no tiem saskan par izmaiņu virzienu. Prognozes apraksta ticamu gadsimta vidus klimatu, nevis prognozi kādam konkrētam gadam.",
+    summary: "Rādītāji salīdzina 2031.–2050. gada periodu ar 1991.–2020. gada PMO bāzlīniju, izmantojot {models} lejupmērogotu CMIP6 klimata modeļu ansambli. Prognozes apraksta ticamu gadsimta vidus klimatu, nevis prognozi kādam konkrētam gadam.",
+    readMore: "Pilnā metodika",
   },
   explore: { title: "Iepazīsti {city}", currentClimate: "Pašreizējais klimats un rekordi", forecast: "Laika prognoze", bestTime: "Labākais apmeklējuma laiks" },
   footer: {
@@ -55,12 +57,13 @@ export const lv: ClimateChangeDict = {
   future: {
     h1: "Klimata pārmaiņas pilsētā {city} līdz 2050. gadam",
     lead: "Līdz 2031.–2050. gadam prognozēts, ka {city}, {country} sasils par aptuveni {delta} °C salīdzinājumā ar 1991.–2020. gada bāzlīniju — {category} sasilšana — ar {hotDays} papildu karstajām dienām gadā un gada nokrišņu izmaiņām aptuveni {precipPct}. Balstīts uz {models} modeļu klimata ansambli.",
+    context: ["Pārmaiņas gada laikā nesadalās vienmērīgi: visvairāk sasilst {season}, par {seasonDelta} °C, savukārt salnu nakšu skaits mainās par {frostDelta} gadā. Dzesēšanas pieprasījums mainās par {cddPct} un apkures pieprasījums par {hddPct} — kopā tas ir tieši tas, ko ēka pilsētā {city} patiešām izjūt.", "Zem gada rādītāja {city} nobīdās sezonu pēc sezonas: {seasonDelta} °C periodā {season}, {tropDelta} tropiskās naktis un {frostDelta} salnu naktis gadā. Dzesēšanas pieprasījums mainās par {cddPct}, apkures — par {hddPct}.", "Temperatūra ir tikai puse no stāsta: gada nokrišņu daudzums pārvietojas no aptuveni {precipBase} mm uz {precipFut} mm, bet karsto dienu skaits no {hotBase} uz {hotFut} gadā. Pilsētā {city} abi rādītāji virzās kopā, un tieši šī kombinācija padara sasilšanu jūtamu.", "Enerģijas pusi izšķir divi skaitļi: dzesēšanas pieprasījums mainās par {cddPct}, bet apkures pieprasījums par {hddPct}. Aiz tiem stāv {hotBase} karstās dienas gadā, kas pieaug līdz {hotFut}, un {frostDelta} salnas nakšu izmaiņa."],
     headlineWarming: "Prognozētā sasilšana līdz 2031.–2050. gadam",
     vsBaseline: "pret 1991–2020",
     modelRangeLine: "Modeļu diapazons no {low}°C līdz {high}°C · {pct}% no {models} modeļiem saskan · {category} sasilšana",
     whatChanges: "Kas mainās pilsētā {city}",
     trajectoryTitle: "Gada temperatūra, 1991 → 2050",
-    trajectoryNote: "Punktētās līnijas atzīmē 1991.–2020. gada bāzlīnijas vidējo ({baseline}°C) un 2031.–2050. gada prognozēto vidējo ({future}°C). 2021.–2030. gada dekāde ir izlaista, lai salīdzinājums būtu tīrs bāzlīnijas–nākotnes kontrasts.",
+    trajectoryNote: "Punktētās līnijas atzīmē pilsētas {city} 1991.–2020. gada bāzes vidējo ({baseline} °C) un prognozēto 2031.–2050. gada vidējo ({future} °C) — {delta} °C starp tām ir šīs lapas tēma. 2021.–2030. gada dekāde ir izlaista, lai salīdzinājums būtu tīrs bāzlīnijas–nākotnes kontrasts.",
     seasonTitle: "Kura sezona sasilst visvairāk",
     faq: [
       { q: "Vai {city} līdz 2050. gadam kļūs karstāka?", a: "Jā. Līdz 2031.–2050. gadam prognozēts, ka gada vidējā temperatūra pilsētā {city} pieaugs par aptuveni {delta} °C salīdzinājumā ar 1991.–2020. gada bāzlīniju (modeļu diapazons no {low} līdz {high} °C), balstoties uz {models} modeļu klimata ansambli — {category} sasilšana." },
@@ -72,6 +75,7 @@ export const lv: ClimateChangeDict = {
   temperature: {
     h1: "Cik daudz siltāka kļūs {city}?",
     lead: "Līdz 2031.–2050. gadam prognozēts, ka {city}, {country} būs aptuveni {delta} °C siltāka nekā 1991.–2020. gada bāzlīnija — {category} sasilšana, ar spēcīgāko pieaugumu sezonā {season}. Balstīts uz {models} modeļu klimata ansambli.",
+    context: ["Absolūtos skaitļos gada vidējā temperatūra paaugstinās no {baseAbs} °C līdz {futAbs} °C. Visātrāk atkāpjas gada aukstais gals: {frostDelta} salnu naktis un {iceDelta} ledus dienas gadā pret {hotDelta} karstajām dienām.", "Tā ir visa gada nobīde, nevis tikai karstāka vasara — no {baseAbs} °C līdz {futAbs} °C gada vidējā vērtībā, ar {frostDelta} salnu naktīm, {iceDelta} ledus dienām un {hotDelta} karstajām dienām gadā.", "Visvairāk pārvietojas {season}: no aptuveni {seasonBase} °C uz {seasonFut} °C — tas ir {seasonDelta} °C tikai šajā sezonā vien. Gada vidējais rādītājs {futAbs} °C izlīdzina tieši šādu nevienmērību.", "{models} modeļu griezumā gada rādītājs iekļaujas starp {low} °C un {high} °C, un šī izkliede ir godīgā atbildes daļa. Abos galos pilsētā {city} salnas naktis mainās par {frostDelta} gadā, bet karstās dienas par {hotDelta}."],
     headline: "Gada sasilšana līdz 2031.–2050. gadam",
     agreeLine: "{pct}% no {models} modeļiem saskan · {category} sasilšana",
     stripesNote: "Katra svītra = viens gads pret 1991.–2020. gada vidējo",
@@ -91,6 +95,7 @@ export const lv: ClimateChangeDict = {
   heatRisk: {
     h1: "Nākotnes karstuma risks pilsētā {city}",
     lead: "Līdz 2031.–2050. gadam prognozēts, ka {city}, {country} būs aptuveni {hotFut} karsto dienu (virs 30 °C) un {tropFut} tropisko nakšu (virs 20 °C) gadā — pieaugot no {hotBase} un {tropBase} 1991.–2020. gada bāzlīnijā. Prognozētā karstuma iedarbība: {heatClass}. Balstīts uz {models} modeļu ansambli.",
+    context: ["Slodze gulstas uz naktīm tikpat lielā mērā kā uz dienām, tāpēc dzesēšanas pieprasījums mainās par {cddPct}, kamēr apkures pieprasījums nobīdās par {hddPct}. Salnu naktis mainās par {frostDelta} gadā un ledus dienas par {iceDelta}, tāpēc aukstā sezona vairs neizlīdzina silto.", "Šo slodzes līmeni smagu padara tieši naktis: dzesēšanas pieprasījums {cddPct} pret {hddPct} apkurei un {frostDelta} salnu naktis gadā — gads pilsētā {city} zaudē savu auksto balastu, kamēr tā karstā puse aug.", "Abi skaitļi lasāmi kopā: karstās dienas iet no {hotBase} uz {hotFut} gadā, tropiskās naktis no {tropBase} uz {tropFut}. Tieši otrais izšķir, vai karstuma vilnis pilsētā {city} pēc tumsas iestāšanās vispār atlaižas.", "{models} modeļi karsto dienu izmaiņu novieto starp {low} un {high} gadā, kas ir šī novērtējuma godīgais platums. Blakus tam tropiskās naktis mainās par {tropDelta} gadā, bet salnas naktis par {frostDelta}."],
     exposureLabel: "Prognozētā karstuma iedarbība līdz 2031.–2050. gadam",
     exposureIn: "Pilsētā {city} {note}.",
     hotDaysUnit: "karstās dienas / gadā",
@@ -98,7 +103,7 @@ export const lv: ClimateChangeDict = {
     typicalYear: "Tipisks gads pilsētā {city}: tagad pret gadsimta vidu",
     indicators: "Karstuma un aukstuma rādītāji",
     agreeTitle: "Cik lielā mērā modeļi saskan par karstajām dienām?",
-    agreeBody: "Starp {models} modeļiem karsto dienu izmaiņas gadā ir no {low} līdz {high}. Josla parāda šo izkliedi ar atzīmētu ansambļa vidējo.",
+    agreeBody: "{models} modeļu griezumā karsto dienu izmaiņa pilsētā {city} sniedzas no {low} līdz {high} gadā, ar ansambļa vidējo {hotDelta}. Josla parāda šo izkliedi.",
     faq: [
       { q: "Cik karsto dienu būs pilsētā {city} līdz 2050. gadam?", a: "Prognozēts, ka {city} līdz 2031.–2050. gadam sasniegs aptuveni {hotFut} karsto dienu gadā (virs 30 °C), pieaugot no {hotBase} 1991.–2020. gada bāzlīnijā — izmaiņas par {hotDelta} gadā (modeļu diapazons no {low} līdz {high})." },
       { q: "Vai naktis pilsētā {city} kļūs karstākas?", a: "Jā. Prognozēts, ka tropiskās naktis (paliekot virs 20 °C) mainīsies par aptuveni {tropDelta} gadā, no {tropBase} līdz {tropFut} — siltas naktis dod ķermenim mazāk iespēju atgūties karstuma viļņu laikā." },
@@ -109,13 +114,14 @@ export const lv: ClimateChangeDict = {
   rainfall: {
     h1: "Vai {city} kļūs mitrāka vai sausāka?",
     lead: "Līdz 2031.–2050. gadam prognozēts, ka {city}, {country} kļūs {direction}: gada nokrišņi mainās par aptuveni {annPct} ({base} → {fut} mm/gadā), savukārt stipru lietavu dienas mainās par {heavyDelta} gadā. Sezonālais līdzsvars mainās pat tur, kur gada kopsumma gandrīz nemainās. Balstīts uz {models} modeļu ansambli.",
+    context: ["Tas, kad gada laikā līst, ir tikpat svarīgi kā tas, cik daudz nolīst: {seasonList}. Gada lietainākā diena mainās par {rxDelta} mm, tāpēc līdzīgs gada kopapjoms var atnākt mazākā skaitā, toties spēcīgākās lietusgāzēs.", "Sezonālais sadalījums pilsētai {city} ir šāds: {seasonList} — un, tā kā gada lietainākā diena mainās par {rxDelta} mm, intensitāte mainās neatkarīgi no kopapjoma.", "Kopsumma un stiprās lietusgāzes šeit virzās neatkarīgi: gada rādītājs iet no aptuveni {base} mm uz {fut} mm, savukārt dienas ar 20 mm vai vairāk mainās par {heavyDelta} gadā. Nemainīga kopsumma joprojām var slēpt mitrāku maksimuma dienu.", "{models} modeļi gada izmaiņu ierāmē starp {low} un {high} mm, tāpēc virziens sver vairāk nekā precīzs skaitlis. Stiprā lietus dienas pilsētā {city} mainās par {heavyDelta} gadā, bet gada mitrākā diena par {rxDelta} mm."],
     headline: "Gada nokrišņi līdz 2031.–2050. gadam",
     directionLine: "{direction} · {pct}% no {models} modeļiem saskan par virzienu",
     seasonShift: "Sezonālā nokrišņu nobīde",
-    seasonShiftNote: "Zils = mitrāks, dzintarkrāsa = sausāks. Nobīde uz mitrākām ziemām un sausākām vasarām (vai otrādi) pārveido ūdens apgādi un sausuma risku pat tad, kad gada kopsumma šķiet nemainīga.",
+    seasonShiftNote: "Zils = mitrāks, dzintarkrāsa = sausāks. Pilsētā {city} visvairāk pārvietojas ceturksnis {shiftSeason} — par {shiftPct}, pretstatā gada izmaiņai {annPct}; tā sadalījums pārbīdās, kamēr kopsumma gandrīz nemainās.",
     indicators: "Nokrišņu un intensitātes rādītāji",
     totalVsIntensity: "Kopsumma pret intensitāti",
-    totalVsIntensityNote: "Pat tad, kad gada kopsumma gandrīz nemainās, nokrišņi var izkrist retākās, spēcīgākās lietusgāzēs. Salīdzinot tipisku gadu tagad un gadsimta vidū:",
+    totalVsIntensityNote: "{city} pāriet no aptuveni {base} mm nokrišņu gadā uz {fut} mm, bet tās mitrākā atsevišķā diena mainās par {rxDelta} mm. Tipiskais gads tagad un gadsimta vidū salīdzinājumā:",
     wetter: "mitrāka", drier: "sausāka", aboutSame: "kopumā aptuveni tikpat mitra",
     faq: [
       { q: "Vai {city} līdz 2050. gadam kļūs mitrāka vai sausāka?", a: "Prognozēts, ka {city} kļūs {direction} — gada nokrišņi mainās par aptuveni {annPct} līdz 2031.–2050. gadam, no aptuveni {base} mm līdz {fut} mm gadā (modeļu diapazons no {low} līdz {high} mm)." },

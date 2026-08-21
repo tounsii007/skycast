@@ -46,7 +46,10 @@ export interface ClimateChangeDict {
     wetter: string; drier: string; // precip legend
   };
   /** methodology + footer */
-  method: { title: string; body: string };
+  /** body is rendered ONCE, on the /climate hub (#methodology). The four per-city
+   *  sub-pages carry summary + a link there instead — 113 identical words on 7.9k pages
+   *  was the single largest block of duplicate text on the site. */
+  method: { title: string; body: string; summary: string; readMore: string };
   explore: { title: string; currentClimate: string; forecast: string; bestTime: string };
   footer: { sources: string; computed: string };
   /** metric card labels + sub-labels (shared across pages) */
@@ -72,12 +75,19 @@ export interface ClimateChangeDict {
   /** the four pages */
   future: {
     h1: string; lead: string;
+    /** Two variants of the per-city CONTEXT paragraph shown under the lead. Required, so a new
+     *  language cannot ship without it: these four paragraphs are what separates one city's
+     *  climate sub-page from the next (measured 21.08.2026: 0.81-0.85 sibling similarity, the
+     *  highest of any content view on the site). Each variant must state facts the lead does
+     *  NOT already carry. */
+    context: [string, string, string, string];
     headlineWarming: string; vsBaseline: string; modelRangeLine: string;
     whatChanges: string; trajectoryTitle: string; trajectoryNote: string; seasonTitle: string;
     faq: Array<{ q: string; a: string }>;
   };
   temperature: {
     h1: string; lead: string;
+    context: [string, string, string, string];
     headline: string; agreeLine: string; stripesNote: string;
     trajectoryTitle: string; seasonTitle: string; seasonTable: string;
     agreeTitle: string; agreeBody: string; bringsTitle: string;
@@ -85,12 +95,14 @@ export interface ClimateChangeDict {
   };
   heatRisk: {
     h1: string; lead: string;
+    context: [string, string, string, string];
     exposureLabel: string; exposureIn: string; hotDaysUnit: string; nightsUnit: string;
     typicalYear: string; indicators: string; agreeTitle: string; agreeBody: string;
     faq: Array<{ q: string; a: string }>;
   };
   rainfall: {
     h1: string; lead: string;
+    context: [string, string, string, string];
     headline: string; directionLine: string; seasonShift: string; seasonShiftNote: string;
     indicators: string; totalVsIntensity: string; totalVsIntensityNote: string;
     wetter: string; drier: string; aboutSame: string;
@@ -127,6 +139,8 @@ export const EN_DICT: ClimateChangeDict = {
   method: {
     title: "How these projections are made",
     body: "Figures compare a 2031–2050 future period with the 1991–2020 WMO baseline, using an ensemble of {models} high-resolution CMIP6 climate models statistically downscaled to about 10 km and bias-corrected to ERA5-Land. Each indicator is computed separately for every model and then the model-by-model change is averaged — taking the difference first cancels each model’s systematic bias, so the projected change is far more robust than any single model’s absolute value. The “model range” shown on each card is the spread across the individual models, an honest measure of uncertainty; “agreement” is how many of them concur on the direction of change. Projections describe a plausible mid-century climate, not a forecast for any particular year.",
+    summary: "Figures compare 2031–2050 with the 1991–2020 WMO baseline across an ensemble of {models} downscaled CMIP6 climate models. They describe a plausible mid-century climate, not a forecast for any particular year.",
+    readMore: "Full methodology",
   },
   explore: { title: "Explore {city}", currentClimate: "Current climate & records", forecast: "Weather forecast", bestTime: "Best time to visit" },
   footer: {
@@ -155,12 +169,13 @@ export const EN_DICT: ClimateChangeDict = {
   future: {
     h1: "Climate change in {city} by 2050",
     lead: "By 2031–2050, {city}, {country} is projected to warm by about {delta} °C versus the 1991–2020 baseline — {category} warming — with {hotDays} more hot days a year and an annual rainfall change of about {precipPct}. Based on a {models}-model climate ensemble.",
+    context: ["The change is not spread evenly through the year: {season} warms most, by {seasonDelta} °C, while frost nights change by {frostDelta} a year. Cooling demand moves by {cddPct} and heating demand by {hddPct} — together, those two are what a building in {city} actually feels.", "Underneath the annual figure, {city} shifts season by season: {seasonDelta} °C in {season}, {tropDelta} tropical nights and {frostDelta} frost nights a year. Cooling demand changes by {cddPct}, heating demand by {hddPct}.", "Temperature is only half of it: annual rainfall moves from about {precipBase} mm to {precipFut} mm, while the count of hot days goes from {hotBase} to {hotFut} a year. In {city} the two shift together, and that combination is what the warming actually feels like.", "Two numbers decide the energy side of this: cooling demand changes by {cddPct} and heating demand by {hddPct}. Behind them sit {hotBase} hot days a year rising to {hotFut}, and a change of {frostDelta} frost nights."],
     headlineWarming: "Projected warming by 2031–2050",
     vsBaseline: "vs 1991–2020",
     modelRangeLine: "Model range {low}°C to {high}°C · {pct}% of {models} models agree · {category} warming",
     whatChanges: "What changes in {city}",
     trajectoryTitle: "Annual temperature, 1991 → 2050",
-    trajectoryNote: "Dashed lines mark the 1991–2020 baseline mean ({baseline}°C) and the 2031–2050 projected mean ({future}°C). The 2021–2030 decade is omitted so the comparison is a clean baseline-vs-future contrast.",
+    trajectoryNote: "Dashed lines mark {city}'s 1991–2020 baseline mean ({baseline} °C) and its 2031–2050 projected mean ({future} °C) — the {delta} °C between them is what this page is about. The 2021–2030 decade is left out so the contrast stays baseline-vs-future.",
     seasonTitle: "Which season warms most",
     faq: [
       { q: "Will {city} get hotter by 2050?", a: "Yes. By 2031–2050, the annual mean temperature in {city} is projected to rise by about {delta} °C compared with the 1991–2020 baseline (model range {low} to {high} °C), based on a {models}-model climate ensemble — {category} warming." },
@@ -172,6 +187,7 @@ export const EN_DICT: ClimateChangeDict = {
   temperature: {
     h1: "How much warmer will {city} get?",
     lead: "By 2031–2050, {city}, {country} is projected to be about {delta} °C warmer than the 1991–2020 baseline — {category} warming, with the strongest rise in {season}. Based on a {models}-model climate ensemble.",
+    context: ["In absolute terms the annual mean moves from {baseAbs} °C to {futAbs} °C. The cold end of the year gives way fastest: {frostDelta} frost nights and {iceDelta} ice days a year, against {hotDelta} hot days.", "This is a shift of the whole year rather than a hotter summer alone — {baseAbs} °C to {futAbs} °C in the annual mean, with {frostDelta} frost nights, {iceDelta} ice days and {hotDelta} hot days a year.", "The season that moves most is {season}, from about {seasonBase} °C to {seasonFut} °C — a step of {seasonDelta} °C in that season alone. The annual mean of {futAbs} °C averages over exactly this kind of unevenness.", "Across the {models} models the annual figure lands between {low} °C and {high} °C, and that spread is the honest part of the answer. At either end, {city} sees frost nights change by {frostDelta} a year and hot days by {hotDelta}."],
     headline: "Annual warming by 2031–2050",
     agreeLine: "{pct}% of {models} models agree · {category} warming",
     stripesNote: "Each stripe = one year vs the 1991–2020 mean",
@@ -191,6 +207,7 @@ export const EN_DICT: ClimateChangeDict = {
   heatRisk: {
     h1: "Future heat risk in {city}",
     lead: "By 2031–2050, {city}, {country} is projected to see about {hotFut} hot days (above 30 °C) and {tropFut} tropical nights (above 20 °C) a year — up from {hotBase} and {tropBase} in the 1991–2020 baseline. Projected heat exposure: {heatClass}. Based on a {models}-model ensemble.",
+    context: ["The strain falls on the nights as much as the days, which is why cooling demand changes by {cddPct} while heating demand moves {hddPct}. Frost nights change by {frostDelta} a year and ice days by {iceDelta}, so the cold season stops offsetting the warm one.", "What makes this level of exposure hard is the nights: cooling demand at {cddPct} against heating demand at {hddPct}, and {frostDelta} frost nights a year — the year in {city} loses its cold ballast as its hot half grows.", "Read the two counts together: hot days go from {hotBase} to {hotFut} a year, tropical nights from {tropBase} to {tropFut}. It is the second number that decides whether a hot spell in {city} ever lets up after dark.", "The {models} models put the change in hot days between {low} and {high} a year, which is the honest width of this estimate. Alongside it, tropical nights change by {tropDelta} a year and frost nights by {frostDelta}."],
     exposureLabel: "Projected heat exposure by 2031–2050",
     exposureIn: "In {city}, {note}.",
     hotDaysUnit: "hot days / yr",
@@ -198,7 +215,7 @@ export const EN_DICT: ClimateChangeDict = {
     typicalYear: "A typical year in {city}: now vs mid-century",
     indicators: "Heat & cold indicators",
     agreeTitle: "How much do the models agree on hot days?",
-    agreeBody: "Across the {models} models, the change in hot days per year spans {low} to {high}. The bar shows that spread with the ensemble mean marked.",
+    agreeBody: "Across the {models} models, the change in hot days for {city} spans {low} to {high} a year, with the ensemble mean at {hotDelta}. The bar shows that spread.",
     faq: [
       { q: "How many hot days will {city} have by 2050?", a: "{city} is projected to reach about {hotFut} hot days a year (above 30 °C) by 2031–2050, up from {hotBase} in the 1991–2020 baseline — a change of {hotDelta} per year (model range {low} to {high})." },
       { q: "Will nights get hotter in {city}?", a: "Yes. Tropical nights (staying above 20 °C) are projected to change by about {tropDelta} per year, from {tropBase} to {tropFut} — warm nights give the body less chance to recover during heatwaves." },
@@ -209,13 +226,14 @@ export const EN_DICT: ClimateChangeDict = {
   rainfall: {
     h1: "Will {city} get wetter or drier?",
     lead: "By 2031–2050, {city}, {country} is projected to become {direction}: annual rainfall changes by about {annPct} ({base} → {fut} mm/yr), while heavy-downpour days change by {heavyDelta} per year. The seasonal balance shifts even where the annual total barely moves. Based on a {models}-model ensemble.",
+    context: ["Where the year's rain falls matters as much as how much of it there is: {seasonList}. The wettest day of the year changes by {rxDelta} mm, so a similar annual total can arrive in fewer, harder bursts.", "The seasonal split for {city} runs {seasonList} — and with the wettest day of the year changing by {rxDelta} mm, intensity moves independently of the total.", "Totals and downpours move independently here: the annual figure goes from about {base} mm to {fut} mm, while days with 20 mm or more change by {heavyDelta} a year. A flat total can still hide a wetter worst day.", "The {models} models bracket the annual change between {low} and {high} mm, so the direction carries more weight than the exact figure. Heavy-rain days change by {heavyDelta} a year in {city}, and the wettest day of the year by {rxDelta} mm."],
     headline: "Annual rainfall by 2031–2050",
     directionLine: "{direction} · {pct}% of {models} models agree on the direction",
     seasonShift: "Seasonal rainfall shift",
-    seasonShiftNote: "Blue = wetter, amber = drier. A shift toward wetter winters and drier summers (or the reverse) reshapes water supply and drought risk even when the annual total looks unchanged.",
+    seasonShiftNote: "Blue = wetter, amber = drier. {city}'s largest seasonal move is the {shiftSeason} quarter at {shiftPct}, against an annual change of {annPct} — which is how the balance can shift while the total barely does.",
     indicators: "Rainfall & intensity indicators",
     totalVsIntensity: "Total vs intensity",
-    totalVsIntensityNote: "Even when the yearly total barely moves, rain can fall in fewer, heavier bursts. Comparing the typical year now and mid-century:",
+    totalVsIntensityNote: "{city} goes from about {base} mm of rain a year to {fut} mm, while its wettest single day changes by {rxDelta} mm. Comparing the typical year now and mid-century:",
     wetter: "wetter", drier: "drier", aboutSame: "about as wet overall",
     faq: [
       { q: "Will {city} get wetter or drier by 2050?", a: "{city} is projected to become {direction} — annual rainfall changes by about {annPct} by 2031–2050, from roughly {base} mm to {fut} mm a year (model range {low} to {high} mm)." },

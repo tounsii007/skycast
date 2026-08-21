@@ -27,6 +27,8 @@ export const de: ClimateChangeDict = {
   method: {
     title: "Wie diese Projektionen entstehen",
     body: "Die Werte vergleichen den Zukunftszeitraum 2031–2050 mit dem WMO-Referenzzeitraum 1991–2020, auf Basis eines Ensembles aus {models} hochauflösenden CMIP6-Klimamodellen, die statistisch auf etwa 10 km herunterskaliert und an ERA5-Land bias-korrigiert wurden. Jeder Indikator wird für jedes Modell einzeln berechnet und anschließend die modellweise Änderung gemittelt — indem zuerst die Differenz gebildet wird, hebt sich der systematische Bias jedes Modells auf, sodass die projizierte Änderung weit robuster ist als der Absolutwert eines einzelnen Modells. Die auf jeder Karte gezeigte „Modellspanne“ ist die Streuung über die einzelnen Modelle, ein ehrliches Maß der Unsicherheit; „Übereinstimmung“ gibt an, wie viele von ihnen sich über die Richtung der Änderung einig sind. Projektionen beschreiben ein plausibles Klima der Jahrhundertmitte, keine Vorhersage für ein bestimmtes Jahr.",
+    summary: "Die Werte vergleichen den Zeitraum 2031–2050 mit dem WMO-Referenzzeitraum 1991–2020, auf Basis eines Ensembles aus {models} herunterskalierten CMIP6-Klimamodellen. Projektionen beschreiben ein plausibles Klima der Jahrhundertmitte, keine Vorhersage für ein bestimmtes Jahr.",
+    readMore: "Vollständige Methodik",
   },
   explore: { title: "{city} entdecken", currentClimate: "Aktuelles Klima & Rekorde", forecast: "Wettervorhersage", bestTime: "Beste Reisezeit" },
   footer: {
@@ -55,12 +57,13 @@ export const de: ClimateChangeDict = {
   future: {
     h1: "Klimawandel in {city} bis 2050",
     lead: "Bis 2031–2050 wird sich {city}, {country} voraussichtlich um etwa {delta} °C gegenüber dem Referenzzeitraum 1991–2020 erwärmen — {category} Erwärmung — mit {hotDays} zusätzlichen heißen Tagen pro Jahr und einer Änderung des Jahresniederschlags von etwa {precipPct}. Basierend auf einem Klimaensemble aus {models} Modellen.",
+    context: ["Die Veränderung verteilt sich nicht gleichmäßig über das Jahr: Am stärksten erwärmt sich {season}, um {seasonDelta} °C, während sich die Frostnächte um {frostDelta} pro Jahr verschieben. Der Kühlbedarf ändert sich um {cddPct}, der Heizbedarf um {hddPct} — zusammen ist das, was ein Gebäude in {city} tatsächlich spürt.", "Unter dem Jahreswert verschiebt sich {city} Saison für Saison: {seasonDelta} °C in {season}, {tropDelta} Tropennächte und {frostDelta} Frostnächte pro Jahr. Der Kühlbedarf ändert sich um {cddPct}, der Heizbedarf um {hddPct}.", "Die Temperatur ist nur die halbe Geschichte: Der Jahresniederschlag verschiebt sich von etwa {precipBase} mm auf {precipFut} mm, während die Zahl der heißen Tage von {hotBase} auf {hotFut} pro Jahr geht. In {city} bewegen sich beide gemeinsam, und genau diese Kombination macht die Erwärmung spürbar.", "Zwei Zahlen entscheiden die Energieseite: Der Kühlbedarf ändert sich um {cddPct}, der Heizbedarf um {hddPct}. Dahinter stehen {hotBase} heiße Tage pro Jahr, die auf {hotFut} steigen, und eine Änderung von {frostDelta} Frostnächten."],
     headlineWarming: "Projizierte Erwärmung bis 2031–2050",
     vsBaseline: "gegenüber 1991–2020",
     modelRangeLine: "Modellspanne {low} °C bis {high} °C · {pct}% von {models} Modellen einig · {category} Erwärmung",
     whatChanges: "Was sich in {city} ändert",
     trajectoryTitle: "Jahrestemperatur, 1991 → 2050",
-    trajectoryNote: "Gestrichelte Linien markieren das Mittel des Referenzzeitraums 1991–2020 ({baseline} °C) und das projizierte Mittel 2031–2050 ({future} °C). Das Jahrzehnt 2021–2030 wird ausgelassen, damit der Vergleich ein sauberer Kontrast zwischen Referenzzeitraum und Zukunft bleibt.",
+    trajectoryNote: "Die gestrichelten Linien markieren den Referenzmittelwert 1991–2020 ({baseline} °C) und den projizierten Mittelwert 2031–2050 ({future} °C) für {city} — die {delta} °C dazwischen sind das Thema dieser Seite. Das Jahrzehnt 2021–2030 wird ausgelassen, damit der Vergleich ein sauberer Kontrast zwischen Referenzzeitraum und Zukunft bleibt.",
     seasonTitle: "Welche Jahreszeit sich am stärksten erwärmt",
     faq: [
       { q: "Wird es in {city} bis 2050 heißer?", a: "Ja. Bis 2031–2050 wird die Jahresmitteltemperatur in {city} voraussichtlich um etwa {delta} °C gegenüber dem Referenzzeitraum 1991–2020 steigen (Modellspanne {low} bis {high} °C), basierend auf einem Klimaensemble aus {models} Modellen — {category} Erwärmung." },
@@ -72,6 +75,7 @@ export const de: ClimateChangeDict = {
   temperature: {
     h1: "Wie viel wärmer wird {city}?",
     lead: "Bis 2031–2050 wird {city}, {country} voraussichtlich etwa {delta} °C wärmer sein als im Referenzzeitraum 1991–2020 — {category} Erwärmung, mit dem stärksten Anstieg im {season}. Basierend auf einem Klimaensemble aus {models} Modellen.",
+    context: ["In absoluten Zahlen steigt das Jahresmittel von {baseAbs} °C auf {futAbs} °C. Das kalte Ende des Jahres gibt am schnellsten nach: {frostDelta} Frostnächte und {iceDelta} Eistage pro Jahr, gegenüber {hotDelta} heißen Tagen.", "Das ist eine Verschiebung des gesamten Jahres und nicht bloß ein heißerer Sommer — {baseAbs} °C auf {futAbs} °C im Jahresmittel, mit {frostDelta} Frostnächten, {iceDelta} Eistagen und {hotDelta} heißen Tagen pro Jahr.", "Am stärksten bewegt sich {season}: von etwa {seasonBase} °C auf {seasonFut} °C — ein Schritt von {seasonDelta} °C allein in dieser Jahreszeit. Der Jahresmittelwert von {futAbs} °C mittelt genau über diese Ungleichmäßigkeit hinweg.", "Über die {models} Modelle hinweg liegt der Jahreswert zwischen {low} °C und {high} °C, und diese Spanne ist der ehrliche Teil der Antwort. An beiden Enden ändern sich in {city} die Frostnächte um {frostDelta} pro Jahr und die heißen Tage um {hotDelta}."],
     headline: "Jährliche Erwärmung bis 2031–2050",
     agreeLine: "{pct}% von {models} Modellen einig · {category} Erwärmung",
     stripesNote: "Jeder Streifen = ein Jahr im Vergleich zum Mittel 1991–2020",
@@ -91,6 +95,7 @@ export const de: ClimateChangeDict = {
   heatRisk: {
     h1: "Künftiges Hitzerisiko in {city}",
     lead: "Bis 2031–2050 sind in {city}, {country} voraussichtlich etwa {hotFut} heiße Tage (über 30 °C) und {tropFut} Tropennächte (über 20 °C) pro Jahr zu erwarten — gegenüber {hotBase} und {tropBase} im Referenzzeitraum 1991–2020. Projizierte Hitzebelastung: {heatClass}. Basierend auf einem Ensemble aus {models} Modellen.",
+    context: ["Die Belastung liegt ebenso auf den Nächten wie auf den Tagen; deshalb ändert sich der Kühlbedarf um {cddPct}, während der Heizbedarf um {hddPct} nachgibt. Die Frostnächte verschieben sich um {frostDelta} pro Jahr, die Eistage um {iceDelta} — die kalte Jahreszeit gleicht die warme nicht mehr aus.", "Schwer erträglich macht dieses Belastungsniveau vor allem die Nacht: Kühlbedarf {cddPct} gegenüber Heizbedarf {hddPct} und {frostDelta} Frostnächte pro Jahr — dem Jahr in {city} geht der kalte Ballast verloren, während seine heiße Hälfte wächst.", "Beide Zahlen gehören zusammen gelesen: Heiße Tage gehen von {hotBase} auf {hotFut} pro Jahr, Tropennächte von {tropBase} auf {tropFut}. Die zweite entscheidet darüber, ob eine Hitzeperiode in {city} nach Einbruch der Dunkelheit überhaupt nachlässt.", "Die {models} Modelle setzen die Änderung der heißen Tage zwischen {low} und {high} pro Jahr an — das ist die ehrliche Breite dieser Schätzung. Daneben ändern sich die Tropennächte um {tropDelta} pro Jahr und die Frostnächte um {frostDelta}."],
     exposureLabel: "Projizierte Hitzebelastung bis 2031–2050",
     exposureIn: "In {city} gilt: {note}.",
     hotDaysUnit: "heiße Tage / Jahr",
@@ -98,7 +103,7 @@ export const de: ClimateChangeDict = {
     typicalYear: "Ein typisches Jahr in {city}: heute vs. Jahrhundertmitte",
     indicators: "Hitze- & Kälteindikatoren",
     agreeTitle: "Wie einig sind sich die Modelle bei den heißen Tagen?",
-    agreeBody: "Über die {models} Modelle reicht die Änderung der heißen Tage pro Jahr von {low} bis {high}. Der Balken zeigt diese Streuung mit markiertem Ensemble-Mittel.",
+    agreeBody: "Über die {models} Modelle hinweg reicht die Änderung der heißen Tage für {city} von {low} bis {high} pro Jahr, bei einem Ensemblemittel von {hotDelta}. Der Balken zeigt diese Spanne.",
     faq: [
       { q: "Wie viele heiße Tage wird {city} bis 2050 haben?", a: "In {city} sind bis 2031–2050 voraussichtlich etwa {hotFut} heiße Tage pro Jahr (über 30 °C) zu erwarten, gegenüber {hotBase} im Referenzzeitraum 1991–2020 — eine Änderung von {hotDelta} pro Jahr (Modellspanne {low} bis {high})." },
       { q: "Werden die Nächte in {city} heißer?", a: "Ja. Tropennächte (durchgehend über 20 °C) ändern sich voraussichtlich um etwa {tropDelta} pro Jahr, von {tropBase} auf {tropFut} — warme Nächte geben dem Körper während Hitzewellen weniger Gelegenheit zur Erholung." },
@@ -109,13 +114,14 @@ export const de: ClimateChangeDict = {
   rainfall: {
     h1: "Wird {city} feuchter oder trockener?",
     lead: "Bis 2031–2050 wird {city}, {country} voraussichtlich {direction}: Der Jahresniederschlag ändert sich um etwa {annPct} ({base} → {fut} mm/Jahr), während sich Starkregentage um {heavyDelta} pro Jahr ändern. Die saisonale Verteilung verschiebt sich selbst dort, wo sich die Jahressumme kaum bewegt. Basierend auf einem Ensemble aus {models} Modellen.",
+    context: ["Wann der Regen im Jahr fällt, zählt ebenso viel wie seine Menge: {seasonList}. Der nasseste Tag des Jahres ändert sich um {rxDelta} mm, sodass eine ähnliche Jahressumme in weniger, dafür härteren Schüben ankommen kann.", "Die saisonale Verteilung für {city} lautet {seasonList} — und da sich der nasseste Tag des Jahres um {rxDelta} mm ändert, bewegt sich die Intensität unabhängig von der Gesamtmenge.", "Menge und Starkregen bewegen sich hier unabhängig voneinander: Die Jahressumme geht von etwa {base} mm auf {fut} mm, während sich Tage mit 20 mm oder mehr um {heavyDelta} pro Jahr ändern. Eine gleichbleibende Summe kann trotzdem einen nasseren Spitzentag verbergen.", "Die {models} Modelle fassen die Jahresänderung zwischen {low} und {high} mm ein, weshalb die Richtung mehr wiegt als der genaue Wert. Die Starkregentage in {city} ändern sich um {heavyDelta} pro Jahr, der nasseste Tag des Jahres um {rxDelta} mm."],
     headline: "Jahresniederschlag bis 2031–2050",
     directionLine: "{direction} · {pct}% von {models} Modellen einig über die Richtung",
     seasonShift: "Saisonale Niederschlagsverschiebung",
-    seasonShiftNote: "Blau = feuchter, Bernstein = trockener. Eine Verschiebung hin zu feuchteren Wintern und trockeneren Sommern (oder umgekehrt) verändert Wasserversorgung und Dürrerisiko, selbst wenn die Jahressumme unverändert wirkt.",
+    seasonShiftNote: "Blau = feuchter, Bernstein = trockener. Am stärksten verschiebt sich in {city} das Quartal {shiftSeason} mit {shiftPct}, gegenüber einer Jahresänderung von {annPct} — so kann sich die Verteilung verschieben, während die Summe kaum nachgibt.",
     indicators: "Niederschlags- & Intensitätsindikatoren",
     totalVsIntensity: "Summe vs. Intensität",
-    totalVsIntensityNote: "Selbst wenn sich die Jahressumme kaum bewegt, kann Regen in weniger, dafür heftigeren Schüben fallen. Vergleich des typischen Jahres heute und zur Jahrhundertmitte:",
+    totalVsIntensityNote: "{city} geht von etwa {base} mm Regen pro Jahr auf {fut} mm, während sich der nasseste einzelne Tag um {rxDelta} mm ändert. Das typische Jahr heute und zur Jahrhundertmitte im Vergleich:",
     wetter: "feuchter", drier: "trockener", aboutSame: "insgesamt etwa gleich feucht",
     faq: [
       { q: "Wird {city} bis 2050 feuchter oder trockener?", a: "{city} wird voraussichtlich {direction} — der Jahresniederschlag ändert sich bis 2031–2050 um etwa {annPct}, von rund {base} mm auf {fut} mm pro Jahr (Modellspanne {low} bis {high} mm)." },

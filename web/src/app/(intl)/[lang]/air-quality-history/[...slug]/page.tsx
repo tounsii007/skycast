@@ -6,6 +6,7 @@ import { microNicheRobots } from "@/lib/seo/robots";
 import { getAirHistoryCached } from "@/lib/seo/air-cached";
 import { hasAirHistoryData } from "@/lib/seo/data-quality";
 import { SITE_URL } from "@/lib/site";
+import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { aht, airHistoryLanguages, isAirHistoryTranslated } from "@/lib/seo/air-history-i18n";
 import { isSeoLang, OG_LOCALE, altLocales, type PageLang } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
@@ -38,12 +39,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const translated = isAirHistoryTranslated(lang);
   const canonical = translated ? `${SITE_URL}/${lang}${path}` : enUrl;
   const h = await getAirHistoryCached(city.lat, city.lon);
-  const robots = microNicheRobots(city, hasAirHistoryData(h));
+  const robots = microNicheRobots(city, hasAirHistoryData(h), lang);
   return {
     robots,
     title,
     description,
-    alternates: !robots && translated ? { canonical, languages: airHistoryLanguages(path, SITE_URL) } : { canonical },
+    alternates: !robots && translated ? { canonical, languages: cityHreflang(airHistoryLanguages(path, SITE_URL), city) } : { canonical },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang as PageLang], alternateLocale: altLocales(lang as PageLang), type: "website", images: ogCityImage(city.name, country, lang as PageLang, title, { kind: "airHistory", cc: city.countryCode }) },
     twitter: { card: "summary_large_image", title, description, images: ogCityImage(city.name, country, lang as PageLang, title, { kind: "airHistory", cc: city.countryCode }) },
   };

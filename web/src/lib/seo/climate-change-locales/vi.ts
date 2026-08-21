@@ -27,6 +27,8 @@ export const vi: ClimateChangeDict = {
   method: {
     title: "Các dự tính này được xây dựng như thế nào",
     body: "Các số liệu so sánh giai đoạn tương lai 2031–2050 với nền tham chiếu WMO 1991–2020, sử dụng một tổ hợp gồm {models} mô hình khí hậu CMIP6 độ phân giải cao được hạ quy mô thống kê xuống khoảng 10 km và hiệu chỉnh sai lệch theo ERA5-Land. Mỗi chỉ số được tính riêng cho từng mô hình, sau đó lấy trung bình mức thay đổi của từng mô hình — việc lấy hiệu số trước sẽ triệt tiêu sai lệch hệ thống của mỗi mô hình, nên mức thay đổi dự tính vững chắc hơn nhiều so với giá trị tuyệt đối của bất kỳ mô hình đơn lẻ nào. “Khoảng mô hình” hiển thị trên mỗi thẻ là độ phân tán giữa các mô hình riêng lẻ, một thước đo trung thực về mức độ bất định; “mức đồng thuận” cho biết bao nhiêu mô hình nhất trí về hướng thay đổi. Các dự tính mô tả một khí hậu giữa thế kỷ hợp lý, không phải là dự báo cho một năm cụ thể nào.",
+    summary: "Các số liệu so sánh giai đoạn 2031–2050 với nền tham chiếu WMO 1991–2020, sử dụng một tổ hợp gồm {models} mô hình khí hậu CMIP6 đã hạ quy mô. Các dự tính mô tả một khí hậu giữa thế kỷ hợp lý, không phải là dự báo cho một năm cụ thể nào.",
+    readMore: "Phương pháp đầy đủ",
   },
   explore: { title: "Khám phá {city}", currentClimate: "Khí hậu hiện tại & kỷ lục", forecast: "Dự báo thời tiết", bestTime: "Thời điểm lý tưởng để ghé thăm" },
   footer: {
@@ -55,12 +57,13 @@ export const vi: ClimateChangeDict = {
   future: {
     h1: "Biến đổi khí hậu tại {city} đến năm 2050",
     lead: "Đến giai đoạn 2031–2050, {city}, {country} được dự tính ấm lên khoảng {delta} °C so với nền tham chiếu 1991–2020 — mức ấm lên {category} — với thêm {hotDays} ngày nóng mỗi năm và lượng mưa năm thay đổi khoảng {precipPct}. Dựa trên một tổ hợp khí hậu gồm {models} mô hình.",
+    context: ["Mức thay đổi không trải đều trong năm: ấm lên nhiều nhất là {season}, với {seasonDelta} °C, trong khi số đêm sương giá đổi {frostDelta} mỗi năm. Nhu cầu làm mát đổi {cddPct} và nhu cầu sưởi đổi {hddPct} — cộng lại, đó mới là điều một tòa nhà ở {city} thực sự cảm nhận.", "Dưới con số cả năm, {city} dịch chuyển theo từng mùa: {seasonDelta} °C vào {season}, {tropDelta} đêm nhiệt đới và {frostDelta} đêm sương giá mỗi năm. Nhu cầu làm mát đổi {cddPct}, nhu cầu sưởi đổi {hddPct}.", "Nhiệt độ mới chỉ là một nửa câu chuyện: lượng mưa năm dịch từ khoảng {precipBase} mm sang {precipFut} mm, còn số ngày nóng đi từ {hotBase} lên {hotFut} mỗi năm. Ở {city}, hai đại lượng này dịch chuyển cùng nhau, và chính sự kết hợp đó khiến sự nóng lên trở nên rõ rệt.", "Mặt năng lượng do hai con số quyết định: nhu cầu làm mát thay đổi {cddPct} và nhu cầu sưởi ấm thay đổi {hddPct}. Đứng sau chúng là {hotBase} ngày nóng mỗi năm tăng lên {hotFut}, cùng mức thay đổi {frostDelta} đêm băng giá."],
     headlineWarming: "Mức ấm lên dự tính đến 2031–2050",
     vsBaseline: "so với 1991–2020",
     modelRangeLine: "Khoảng mô hình {low}°C đến {high}°C · {pct}% trong số {models} mô hình đồng thuận · mức ấm lên {category}",
     whatChanges: "Điều gì thay đổi tại {city}",
     trajectoryTitle: "Nhiệt độ năm, 1991 → 2050",
-    trajectoryNote: "Các đường nét đứt đánh dấu trung bình nền tham chiếu 1991–2020 ({baseline}°C) và trung bình dự tính 2031–2050 ({future}°C). Thập niên 2021–2030 được lược bỏ để phép so sánh là sự tương phản gọn gàng giữa nền tham chiếu và tương lai.",
+    trajectoryNote: "Các đường nét đứt đánh dấu mức trung bình nền 1991–2020 ({baseline} °C) và mức trung bình dự tính 2031–2050 ({future} °C) của {city} — {delta} °C giữa hai mốc chính là chủ đề của trang này. Thập niên 2021–2030 được lược bỏ để phép so sánh là sự tương phản gọn gàng giữa nền tham chiếu và tương lai.",
     seasonTitle: "Mùa nào ấm lên nhiều nhất",
     faq: [
       { q: "{city} có nóng hơn vào năm 2050 không?", a: "Có. Đến giai đoạn 2031–2050, nhiệt độ trung bình năm tại {city} được dự tính tăng khoảng {delta} °C so với nền tham chiếu 1991–2020 (khoảng mô hình {low} đến {high} °C), dựa trên một tổ hợp khí hậu gồm {models} mô hình — mức ấm lên {category}." },
@@ -72,6 +75,7 @@ export const vi: ClimateChangeDict = {
   temperature: {
     h1: "{city} sẽ ấm lên bao nhiêu?",
     lead: "Đến giai đoạn 2031–2050, {city}, {country} được dự tính ấm hơn nền tham chiếu 1991–2020 khoảng {delta} °C — mức ấm lên {category}, với mức tăng mạnh nhất vào {season}. Dựa trên một tổ hợp khí hậu gồm {models} mô hình.",
+    context: ["Xét theo giá trị tuyệt đối, nhiệt độ trung bình năm đi từ {baseAbs} °C lên {futAbs} °C. Đầu lạnh của năm lùi nhanh nhất: {frostDelta} đêm sương giá và {iceDelta} ngày băng giá mỗi năm, so với {hotDelta} ngày nắng nóng.", "Đây là sự dịch chuyển của cả năm chứ không chỉ một mùa hè nóng hơn — từ {baseAbs} °C lên {futAbs} °C ở trung bình năm, với {frostDelta} đêm sương giá, {iceDelta} ngày băng giá và {hotDelta} ngày nắng nóng mỗi năm.", "Mùa dịch chuyển mạnh nhất là {season}, từ khoảng {seasonBase} °C lên {seasonFut} °C — tức {seasonDelta} °C chỉ riêng trong mùa đó. Mức trung bình năm {futAbs} °C chính là kết quả san bằng kiểu chênh lệch này.", "Trên {models} mô hình, giá trị năm nằm giữa {low} °C và {high} °C, và độ tản đó là phần trung thực của câu trả lời. Ở cả hai đầu, {city} thấy số đêm băng giá thay đổi {frostDelta} mỗi năm và số ngày nóng thay đổi {hotDelta}."],
     headline: "Mức ấm lên năm đến 2031–2050",
     agreeLine: "{pct}% trong số {models} mô hình đồng thuận · mức ấm lên {category}",
     stripesNote: "Mỗi vạch = một năm so với trung bình 1991–2020",
@@ -91,6 +95,7 @@ export const vi: ClimateChangeDict = {
   heatRisk: {
     h1: "Rủi ro nắng nóng tương lai tại {city}",
     lead: "Đến giai đoạn 2031–2050, {city}, {country} được dự tính có khoảng {hotFut} ngày nóng (trên 30 °C) và {tropFut} đêm nhiệt đới (trên 20 °C) mỗi năm — tăng từ {hotBase} và {tropBase} trong nền tham chiếu 1991–2020. Mức phơi nhiễm nắng nóng dự tính: {heatClass}. Dựa trên một tổ hợp gồm {models} mô hình.",
+    context: ["Gánh nặng đè lên ban đêm không kém ban ngày, vì thế nhu cầu làm mát đổi {cddPct} trong khi nhu cầu sưởi dịch {hddPct}. Đêm sương giá đổi {frostDelta} mỗi năm và ngày băng giá đổi {iceDelta}, nên mùa lạnh không còn bù lại cho mùa nóng.", "Điều khiến mức phơi nhiễm này trở nên nặng nề là ban đêm: nhu cầu làm mát {cddPct} so với nhu cầu sưởi {hddPct}, cùng {frostDelta} đêm sương giá mỗi năm — năm ở {city} mất đi phần đối trọng lạnh trong khi nửa nóng của nó lớn dần.", "Hai con số phải đọc cùng nhau: ngày nóng đi từ {hotBase} lên {hotFut} mỗi năm, đêm nhiệt đới từ {tropBase} lên {tropFut}. Chính con số thứ hai quyết định một đợt nóng ở {city} có dịu đi sau khi trời tối hay không.", "{models} mô hình đặt mức thay đổi ngày nóng trong khoảng {low} đến {high} mỗi năm, và đó là bề rộng trung thực của ước tính này. Bên cạnh đó, đêm nhiệt đới thay đổi {tropDelta} mỗi năm và đêm băng giá thay đổi {frostDelta}."],
     exposureLabel: "Mức phơi nhiễm nắng nóng dự tính đến 2031–2050",
     exposureIn: "Tại {city}, {note}.",
     hotDaysUnit: "ngày nóng / năm",
@@ -98,7 +103,7 @@ export const vi: ClimateChangeDict = {
     typicalYear: "Một năm điển hình tại {city}: hiện nay so với giữa thế kỷ",
     indicators: "Các chỉ số nóng & lạnh",
     agreeTitle: "Các mô hình đồng thuận đến mức nào về số ngày nóng?",
-    agreeBody: "Trên {models} mô hình, mức thay đổi số ngày nóng mỗi năm trải từ {low} đến {high}. Thanh biểu thị độ phân tán đó với trung bình tổ hợp được đánh dấu.",
+    agreeBody: "Trên {models} mô hình, mức thay đổi số ngày nóng của {city} trải từ {low} đến {high} mỗi năm, với trung bình tổ hợp là {hotDelta}. Thanh biểu thị độ trải đó.",
     faq: [
       { q: "{city} sẽ có bao nhiêu ngày nóng vào năm 2050?", a: "{city} được dự tính đạt khoảng {hotFut} ngày nóng mỗi năm (trên 30 °C) đến 2031–2050, tăng từ {hotBase} trong nền tham chiếu 1991–2020 — mức thay đổi {hotDelta} mỗi năm (khoảng mô hình {low} đến {high})." },
       { q: "Các đêm tại {city} có nóng hơn không?", a: "Có. Số đêm nhiệt đới (giữ trên 20 °C) được dự tính thay đổi khoảng {tropDelta} mỗi năm, từ {tropBase} lên {tropFut} — những đêm ấm khiến cơ thể ít có cơ hội hồi phục trong các đợt nắng nóng." },
@@ -109,13 +114,14 @@ export const vi: ClimateChangeDict = {
   rainfall: {
     h1: "{city} sẽ ẩm hơn hay khô hơn?",
     lead: "Đến giai đoạn 2031–2050, {city}, {country} được dự tính trở nên {direction}: lượng mưa năm thay đổi khoảng {annPct} ({base} → {fut} mm/năm), trong khi số ngày mưa xối xả thay đổi {heavyDelta} mỗi năm. Cán cân theo mùa dịch chuyển ngay cả ở nơi tổng lượng mưa năm gần như không đổi. Dựa trên một tổ hợp gồm {models} mô hình.",
+    context: ["Mưa rơi vào lúc nào trong năm cũng quan trọng như lượng mưa: {seasonList}. Ngày mưa lớn nhất năm đổi {rxDelta} mm, nên một tổng lượng năm tương tự có thể đến bằng ít trận hơn nhưng dữ dội hơn.", "Phân bố theo mùa của {city} là {seasonList} — và vì ngày mưa lớn nhất năm đổi {rxDelta} mm, cường độ dịch chuyển độc lập với tổng lượng.", "Ở đây tổng lượng và những trận mưa lớn dịch chuyển độc lập: giá trị năm đi từ khoảng {base} mm sang {fut} mm, trong khi số ngày mưa từ 20 mm trở lên thay đổi {heavyDelta} mỗi năm. Tổng lượng đứng yên vẫn có thể che giấu một ngày mưa đỉnh dữ dội hơn.", "{models} mô hình khuôn mức thay đổi năm vào giữa {low} và {high} mm, nên hướng thay đổi có sức nặng hơn con số chính xác. Số ngày mưa lớn ở {city} thay đổi {heavyDelta} mỗi năm, còn ngày mưa nhiều nhất năm thay đổi {rxDelta} mm."],
     headline: "Lượng mưa năm đến 2031–2050",
     directionLine: "{direction} · {pct}% trong số {models} mô hình đồng thuận về hướng thay đổi",
     seasonShift: "Dịch chuyển lượng mưa theo mùa",
-    seasonShiftNote: "Xanh = ẩm hơn, hổ phách = khô hơn. Sự dịch chuyển sang mùa đông ẩm hơn và mùa hè khô hơn (hoặc ngược lại) định hình lại nguồn cung nước và rủi ro hạn hán ngay cả khi tổng lượng mưa năm trông có vẻ không đổi.",
+    seasonShiftNote: "Xanh = ẩm hơn, hổ phách = khô hơn. Ở {city}, quý {shiftSeason} dịch chuyển mạnh nhất, ở mức {shiftPct}, so với mức thay đổi năm là {annPct} — đó là cách phân bố dịch đi trong khi tổng lượng gần như đứng yên.",
     indicators: "Các chỉ số lượng mưa & cường độ",
     totalVsIntensity: "Tổng lượng so với cường độ",
-    totalVsIntensityNote: "Ngay cả khi tổng lượng năm gần như không đổi, mưa có thể trút xuống trong ít đợt hơn nhưng dữ dội hơn. So sánh một năm điển hình hiện nay và giữa thế kỷ:",
+    totalVsIntensityNote: "{city} đi từ khoảng {base} mm mưa mỗi năm sang {fut} mm, trong khi ngày mưa nhiều nhất của nó thay đổi {rxDelta} mm. So sánh một năm điển hình hiện nay và giữa thế kỷ:",
     wetter: "ẩm hơn", drier: "khô hơn", aboutSame: "ẩm ngang mức cũ về tổng thể",
     faq: [
       { q: "{city} sẽ ẩm hơn hay khô hơn vào năm 2050?", a: "{city} được dự tính trở nên {direction} — lượng mưa năm thay đổi khoảng {annPct} đến 2031–2050, từ khoảng {base} mm lên {fut} mm mỗi năm (khoảng mô hình {low} đến {high} mm)." },

@@ -27,6 +27,8 @@ export const is: ClimateChangeDict = {
   method: {
     title: "Hvernig þessar spár eru gerðar",
     body: "Tölurnar bera framtíðartímabilið 2031–2050 saman við WMO-grunnviðmiðið 1991–2020, með safni {models} háupplausnar CMIP6-loftslagslíkana sem eru tölfræðilega niðursköluð í um 10 km og skekkjuleiðrétt við ERA5-Land. Hver vísir er reiknaður sérstaklega fyrir hvert líkan og síðan er tekið meðaltal af breytingunni milli líkana — með því að taka mismuninn fyrst núllast kerfisbundin skekkja hvers líkans út, þannig að spáða breytingin er mun traustari en algildi nokkurs eins líkans. „Líkanabilið“ sem sýnt er á hverju spjaldi er dreifingin milli einstakra líkana, heiðarlegur mælikvarði á óvissu; „samhljómur“ er hversu mörg þeirra eru sammála um breytingarstefnuna. Spár lýsa líklegu loftslagi um miðja öldina, ekki veðurspá fyrir tiltekið ár.",
+    summary: "Tölurnar bera tímabilið 2031–2050 saman við WMO-grunnviðmiðið 1991–2020, með safni {models} niðurskalaðra CMIP6-loftslagslíkana. Spár lýsa líklegu loftslagi um miðja öldina, ekki veðurspá fyrir tiltekið ár.",
+    readMore: "Öll aðferðafræðin",
   },
   explore: { title: "Kanna {city}", currentClimate: "Núverandi loftslag og met", forecast: "Veðurspá", bestTime: "Besti tími til að heimsækja" },
   footer: {
@@ -55,12 +57,13 @@ export const is: ClimateChangeDict = {
   future: {
     h1: "Loftslagsbreytingar í {city} fyrir 2050",
     lead: "Fyrir 2031–2050 er spáð að {city}, {country} hlýni um það bil {delta} °C miðað við grunnviðmiðið 1991–2020 — {category} hlýnun — með {hotDays} fleiri heitum dögum á ári og breytingu á ársúrkomu upp á um {precipPct}. Byggt á loftslagssafni {models} líkana.",
+    context: ["Breytingin dreifist ekki jafnt yfir árið: {season} hlýnar mest, um {seasonDelta} °C, á meðan frostnóttum fjölgar eða fækkar um {frostDelta} á ári. Kæliþörfin breytist um {cddPct} og hitaþörfin um {hddPct} — saman er það þetta sem bygging í {city} finnur raunverulega fyrir.", "Undir ársgildinu færist {city} til árstíð fyrir árstíð: {seasonDelta} °C að {season}, {tropDelta} hitabeltisnætur og {frostDelta} frostnætur á ári. Kæliþörfin breytist um {cddPct}, hitaþörfin um {hddPct}.", "Hitastigið er aðeins hálf sagan: ársúrkoman færist úr um {precipBase} mm í {precipFut} mm, en fjöldi heitra daga fer úr {hotBase} í {hotFut} á ári. Í {city} hreyfast bæði saman, og það er einmitt þessi samsetning sem gerir hlýnunina áþreifanlega.", "Tvær tölur ráða orkuhliðinni: kæliþörfin breytist um {cddPct} og hitunarþörfin um {hddPct}. Að baki þeim standa {hotBase} heitir dagar á ári sem hækka í {hotFut}, og breyting um {frostDelta} frostnætur."],
     headlineWarming: "Spáð hlýnun fyrir 2031–2050",
     vsBaseline: "miðað við 1991–2020",
     modelRangeLine: "Líkanabil {low}°C til {high}°C · {pct}% af {models} líkönum sammála · {category} hlýnun",
     whatChanges: "Hvað breytist í {city}",
     trajectoryTitle: "Árshiti, 1991 → 2050",
-    trajectoryNote: "Brotalínurnar merkja grunnviðmiðsmeðaltalið 1991–2020 ({baseline}°C) og spáða meðaltalið 2031–2050 ({future}°C). Áratugurinn 2021–2030 er sleppt svo samanburðurinn sé hreinn andstæðumunur grunnviðmiðs og framtíðar.",
+    trajectoryNote: "Brotalínurnar sýna grunnmeðaltalið 1991–2020 ({baseline} °C) og spáða meðaltalið 2031–2050 ({future} °C) fyrir {city} — {delta} °C þar á milli er efni þessarar síðu. Áratugurinn 2021–2030 er sleppt svo samanburðurinn sé hreinn andstæðumunur grunnviðmiðs og framtíðar.",
     seasonTitle: "Hvaða árstíð hlýnar mest",
     faq: [
       { q: "Verður {city} heitari fyrir 2050?", a: "Já. Fyrir 2031–2050 er spáð að ársmeðalhiti í {city} hækki um það bil {delta} °C miðað við grunnviðmiðið 1991–2020 (líkanabil {low} til {high} °C), byggt á loftslagssafni {models} líkana — {category} hlýnun." },
@@ -72,6 +75,7 @@ export const is: ClimateChangeDict = {
   temperature: {
     h1: "Hversu mikið hlýnar {city}?",
     lead: "Fyrir 2031–2050 er spáð að {city}, {country} verði um það bil {delta} °C hlýrri en grunnviðmiðið 1991–2020 — {category} hlýnun, með mestu hækkuninni á {season}. Byggt á loftslagssafni {models} líkana.",
+    context: ["Í raungildum fer ársmeðaltalið úr {baseAbs} °C í {futAbs} °C. Kaldi endi ársins lætur fyrst undan: {frostDelta} frostnætur og {iceDelta} frostdagar á ári, á móti {hotDelta} heitum dögum.", "Þetta er tilfærsla alls ársins en ekki aðeins heitara sumar — {baseAbs} °C í {futAbs} °C í ársmeðaltali, með {frostDelta} frostnóttum, {iceDelta} frostdögum og {hotDelta} heitum dögum á ári.", "Mest hreyfist {season}: úr um {seasonBase} °C í {seasonFut} °C — það eru {seasonDelta} °C á þessari einu árstíð. Ársmeðaltalið {futAbs} °C jafnar einmitt slíkt misræmi út.", "Yfir {models} líkönin lendir árstalan á milli {low} °C og {high} °C, og þessi dreifing er heiðarlegi hluti svarsins. Í báðum endum breytast frostnætur í {city} um {frostDelta} á ári og heitir dagar um {hotDelta}."],
     headline: "Árshlýnun fyrir 2031–2050",
     agreeLine: "{pct}% af {models} líkönum sammála · {category} hlýnun",
     stripesNote: "Hver rönd = eitt ár borið saman við meðaltal 1991–2020",
@@ -91,6 +95,7 @@ export const is: ClimateChangeDict = {
   heatRisk: {
     h1: "Framtíðarhitaáhætta í {city}",
     lead: "Fyrir 2031–2050 er spáð að {city}, {country} sjái um það bil {hotFut} heita daga (yfir 30 °C) og {tropFut} hitabeltisnætur (yfir 20 °C) á ári — upp frá {hotBase} og {tropBase} í grunnviðmiðinu 1991–2020. Spáð hitaálag: {heatClass}. Byggt á safni {models} líkana.",
+    context: ["Álagið liggur ekki síður á nóttunum en dögunum og því breytist kæliþörfin um {cddPct} á meðan hitaþörfin færist um {hddPct}. Frostnætur breytast um {frostDelta} á ári og frostdagar um {iceDelta}, svo kalda árstíðin vegur ekki lengur upp á móti þeirri hlýju.", "Það sem gerir þetta álagsstig þungt eru næturnar: kæliþörf upp á {cddPct} á móti hitaþörf upp á {hddPct} og {frostDelta} frostnætur á ári — árið í {city} missir kalda kjölfestu sína um leið og heiti helmingurinn stækkar.", "Tölurnar tvær eru lesnar saman: heitir dagar fara úr {hotBase} í {hotFut} á ári og hitabeltisnætur úr {tropBase} í {tropFut}. Það er seinni talan sem ræður því hvort hitakafli í {city} slaki nokkuð á eftir að dimmir.", "{models} líkönin setja breytinguna á heitum dögum á milli {low} og {high} á ári, sem er heiðarleg breidd þessa mats. Samhliða því breytast hitabeltisnætur um {tropDelta} á ári og frostnætur um {frostDelta}."],
     exposureLabel: "Spáð hitaálag fyrir 2031–2050",
     exposureIn: "Í {city}, {note}.",
     hotDaysUnit: "heitir dagar / ári",
@@ -98,7 +103,7 @@ export const is: ClimateChangeDict = {
     typicalYear: "Dæmigert ár í {city}: nú miðað við miðja öld",
     indicators: "Hita- og kuldavísar",
     agreeTitle: "Hversu sammála eru líkönin um heita daga?",
-    agreeBody: "Milli {models} líkananna spannar breytingin á heitum dögum á ári {low} til {high}. Súlan sýnir þá dreifingu með safnmeðaltalið merkt.",
+    agreeBody: "Yfir {models} líkönin nær breytingin á heitum dögum fyrir {city} frá {low} til {high} á ári, með safnmeðaltal upp á {hotDelta}. Súlan sýnir þá dreifingu.",
     faq: [
       { q: "Hversu marga heita daga fær {city} fyrir 2050?", a: "Spáð er að {city} nái um það bil {hotFut} heitum dögum á ári (yfir 30 °C) fyrir 2031–2050, upp frá {hotBase} í grunnviðmiðinu 1991–2020 — breyting upp á {hotDelta} á ári (líkanabil {low} til {high})." },
       { q: "Verða nætur heitari í {city}?", a: "Já. Spáð er að hitabeltisnætur (haldast yfir 20 °C) breytist um um það bil {tropDelta} á ári, úr {tropBase} í {tropFut} — heitar nætur gefa líkamanum minni tíma til að jafna sig í hitabylgjum." },
@@ -109,13 +114,14 @@ export const is: ClimateChangeDict = {
   rainfall: {
     h1: "Verður {city} blautara eða þurrara?",
     lead: "Fyrir 2031–2050 er spáð að {city}, {country} verði {direction}: ársúrkoma breytist um um það bil {annPct} ({base} → {fut} mm/ári), á meðan stórrigningardagar breytast um {heavyDelta} á ári. Árstíðajafnvægið breytist jafnvel þar sem ársheildin hreyfist varla. Byggt á safni {models} líkana.",
+    context: ["Hvenær ársins rigningin fellur skiptir ekki minna máli en hversu mikil hún er: {seasonList}. Blautasti dagur ársins breytist um {rxDelta} mm, svo svipuð ársúrkoma getur komið í færri en harðari skúrum.", "Árstíðaskiptingin fyrir {city} er {seasonList} — og þar sem blautasti dagur ársins breytist um {rxDelta} mm hreyfist ákefðin óháð heildarmagninu.", "Heildarmagn og úrhelli hreyfast hér óháð hvort öðru: árstalan fer úr um {base} mm í {fut} mm, en dagar með 20 mm eða meira breytast um {heavyDelta} á ári. Óbreytt heildarmagn getur samt falið blautari toppdag.", "{models} líkönin ramma ársbreytinguna inn á milli {low} og {high} mm, svo stefnan vegur þyngra en nákvæma talan. Dagar með mikilli rigningu í {city} breytast um {heavyDelta} á ári og blautasti dagur ársins um {rxDelta} mm."],
     headline: "Ársúrkoma fyrir 2031–2050",
     directionLine: "{direction} · {pct}% af {models} líkönum sammála um stefnuna",
     seasonShift: "Árstíðabundin úrkomubreyting",
-    seasonShiftNote: "Blátt = blautara, gulbrúnt = þurrara. Breyting í átt að blautari vetrum og þurrari sumrum (eða öfugt) endurmótar vatnsbúskap og þurrkaáhættu jafnvel þegar ársheildin virðist óbreytt.",
+    seasonShiftNote: "Blátt = blautara, gulbrúnt = þurrara. Í {city} færist ársfjórðungurinn {shiftSeason} mest, um {shiftPct}, á móti ársbreytingu upp á {annPct} — þannig færist dreifingin til þótt heildarmagnið hreyfist varla.",
     indicators: "Úrkomu- og ákafavísar",
     totalVsIntensity: "Heild miðað við ákafa",
-    totalVsIntensityNote: "Jafnvel þegar ársheildin hreyfist varla getur rigningin fallið í færri en ákafari skotum. Samanburður á dæmigerðu ári nú og um miðja öld:",
+    totalVsIntensityNote: "{city} fer úr um {base} mm af rigningu á ári í {fut} mm, á meðan blautasti staki dagurinn breytist um {rxDelta} mm. Dæmigert ár núna og um miðja öld, borið saman:",
     wetter: "blautara", drier: "þurrara", aboutSame: "svipað blautt í heildina",
     faq: [
       { q: "Verður {city} blautara eða þurrara fyrir 2050?", a: "Spáð er að {city} verði {direction} — ársúrkoma breytist um um það bil {annPct} fyrir 2031–2050, úr um það bil {base} mm í {fut} mm á ári (líkanabil {low} til {high} mm)." },

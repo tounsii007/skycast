@@ -27,6 +27,8 @@ export const pl: ClimateChangeDict = {
   method: {
     title: "Jak powstają te projekcje",
     body: "Wartości porównują okres przyszły 2031–2050 z okresem bazowym WMO 1991–2020, wykorzystując zespół {models} wysokorozdzielczych modeli klimatycznych CMIP6 poddanych statystycznemu downscalingowi do około 10 km i skorygowanych względem ERA5-Land. Każdy wskaźnik jest obliczany osobno dla każdego modelu, a następnie uśrednia się zmiany model po modelu — dzięki temu, że najpierw obliczana jest różnica, znosi się systematyczne obciążenie każdego modelu, przez co prognozowana zmiana jest znacznie bardziej wiarygodna niż wartość bezwzględna z pojedynczego modelu. „Zakres modeli” pokazany na każdej karcie to rozrzut między poszczególnymi modelami — rzetelna miara niepewności; „zgodność” to liczba modeli, które są zgodne co do kierunku zmiany. Projekcje opisują prawdopodobny klimat połowy stulecia, a nie prognozę na konkretny rok.",
+    summary: "Wartości porównują okres 2031–2050 z okresem bazowym WMO 1991–2020, wykorzystując zespół {models} modeli klimatycznych CMIP6 poddanych downscalingowi. Projekcje opisują prawdopodobny klimat połowy stulecia, a nie prognozę na konkretny rok.",
+    readMore: "Pełna metodyka",
   },
   explore: { title: "Poznaj miasto {city}", currentClimate: "Obecny klimat i rekordy", forecast: "Prognoza pogody", bestTime: "Najlepszy czas na wizytę" },
   footer: {
@@ -55,12 +57,13 @@ export const pl: ClimateChangeDict = {
   future: {
     h1: "Zmiana klimatu w mieście {city} do 2050 roku",
     lead: "Do lat 2031–2050 miasto {city}, {country} ma się ocieplić o około {delta} °C względem okresu bazowego 1991–2020 — {category} ocieplenie — z {hotDays} dodatkowymi dniami upalnymi w roku i zmianą rocznej sumy opadów o około {precipPct}. Na podstawie zespołu {models} modeli klimatycznych.",
+    context: ["Zmiana nie rozkłada się równomiernie w ciągu roku: najbardziej ociepla się {season}, o {seasonDelta} °C, podczas gdy liczba nocy z przymrozkiem zmienia się o {frostDelta} rocznie. Zapotrzebowanie na chłodzenie zmienia się o {cddPct}, a na ogrzewanie o {hddPct} — razem to właśnie odczuwa budynek w {city}.", "Pod rocznym wskaźnikiem {city} przesuwa się sezon po sezonie: {seasonDelta} °C w okresie {season}, {tropDelta} nocy tropikalnych i {frostDelta} nocy z przymrozkiem rocznie. Zapotrzebowanie na chłodzenie zmienia się o {cddPct}, na ogrzewanie o {hddPct}.", "Temperatura to tylko połowa sprawy: roczna suma opadów przesuwa się z około {precipBase} mm na {precipFut} mm, a liczba dni upalnych z {hotBase} na {hotFut} rocznie. W mieście {city} obie wielkości poruszają się razem i to właśnie ta kombinacja sprawia, że ocieplenie staje się odczuwalne.", "O stronie energetycznej decydują dwie liczby: zapotrzebowanie na chłodzenie zmienia się o {cddPct}, a na ogrzewanie o {hddPct}. Za nimi stoi {hotBase} dni upalnych rocznie rosnących do {hotFut} oraz zmiana o {frostDelta} nocy z przymrozkiem."],
     headlineWarming: "Prognozowane ocieplenie do lat 2031–2050",
     vsBaseline: "względem 1991–2020",
     modelRangeLine: "Zakres modeli od {low}°C do {high}°C · {pct}% z {models} modeli jest zgodnych · {category} ocieplenie",
     whatChanges: "Co się zmienia w mieście {city}",
     trajectoryTitle: "Temperatura roczna, 1991 → 2050",
-    trajectoryNote: "Linie przerywane oznaczają średnią okresu bazowego 1991–2020 ({baseline}°C) oraz prognozowaną średnią okresu 2031–2050 ({future}°C). Dekada 2021–2030 została pominięta, aby porównanie było czystym zestawieniem okresu bazowego z przyszłością.",
+    trajectoryNote: "Linie przerywane oznaczają średnią bazową 1991–2020 ({baseline} °C) i średnią prognozowaną 2031–2050 ({future} °C) dla miasta {city} — {delta} °C między nimi to temat tej strony. Dekada 2021–2030 została pominięta, aby porównanie było czystym zestawieniem okresu bazowego z przyszłością.",
     seasonTitle: "Która pora roku ociepla się najbardziej",
     faq: [
       { q: "Czy w mieście {city} będzie cieplej do 2050 roku?", a: "Tak. Do lat 2031–2050 roczna średnia temperatura w mieście {city} ma wzrosnąć o około {delta} °C w porównaniu z okresem bazowym 1991–2020 (zakres modeli od {low} do {high} °C), na podstawie zespołu {models} modeli klimatycznych — {category} ocieplenie." },
@@ -72,6 +75,7 @@ export const pl: ClimateChangeDict = {
   temperature: {
     h1: "O ile cieplej będzie w mieście {city}?",
     lead: "Do lat 2031–2050 miasto {city}, {country} ma być cieplejsze o około {delta} °C od okresu bazowego 1991–2020 — {category} ocieplenie, z najsilniejszym wzrostem w miesiącach {season}. Na podstawie zespołu {models} modeli klimatycznych.",
+    context: ["W wartościach bezwzględnych średnia roczna rośnie z {baseAbs} °C do {futAbs} °C. Najszybciej ustępuje chłodny kraniec roku: {frostDelta} nocy z przymrozkiem i {iceDelta} dni mroźnych rocznie, wobec {hotDelta} dni upalnych.", "To przesunięcie całego roku, a nie tylko gorętsze lato — z {baseAbs} °C do {futAbs} °C w średniej rocznej, z {frostDelta} nocami z przymrozkiem, {iceDelta} dniami mroźnymi i {hotDelta} dniami upalnymi rocznie.", "Najbardziej przesuwa się {season}: z około {seasonBase} °C na {seasonFut} °C — to {seasonDelta} °C w samej tej porze roku. Średnia roczna {futAbs} °C uśrednia dokładnie taką nierównomierność.", "W {models} modelach wartość roczna mieści się między {low} °C a {high} °C i ten rozrzut jest uczciwą częścią odpowiedzi. Na obu krańcach w mieście {city} noce z przymrozkiem zmieniają się o {frostDelta} rocznie, a dni upalne o {hotDelta}."],
     headline: "Roczne ocieplenie do lat 2031–2050",
     agreeLine: "{pct}% z {models} modeli jest zgodnych · {category} ocieplenie",
     stripesNote: "Każdy pasek = jeden rok względem średniej z lat 1991–2020",
@@ -91,6 +95,7 @@ export const pl: ClimateChangeDict = {
   heatRisk: {
     h1: "Przyszłe ryzyko upałów w mieście {city}",
     lead: "Do lat 2031–2050 w mieście {city}, {country} prognozuje się około {hotFut} dni upalnych (powyżej 30 °C) i {tropFut} nocy tropikalnych (powyżej 20 °C) rocznie — w porównaniu z {hotBase} i {tropBase} w okresie bazowym 1991–2020. Prognozowana ekspozycja na upały: {heatClass}. Na podstawie zespołu {models} modeli.",
+    context: ["Obciążenie spada na noce tak samo jak na dni, dlatego zapotrzebowanie na chłodzenie zmienia się o {cddPct}, a na ogrzewanie o {hddPct}. Nocy z przymrozkiem ubywa lub przybywa o {frostDelta} rocznie, a dni mroźnych o {iceDelta}, więc chłodna pora roku przestaje równoważyć ciepłą.", "Ten poziom narażenia ciążą przede wszystkim noce: zapotrzebowanie na chłodzenie {cddPct} wobec {hddPct} na ogrzewanie i {frostDelta} nocy z przymrozkiem rocznie — rok w {city} traci swój chłodny balast, podczas gdy jego upalna połowa rośnie.", "Obie liczby czyta się razem: dni upalne przechodzą z {hotBase} na {hotFut} rocznie, a noce tropikalne z {tropBase} na {tropFut}. To ta druga rozstrzyga, czy fala upałów w mieście {city} w ogóle odpuszcza po zmroku.", "W {models} modelach zmiana liczby dni upalnych mieści się między {low} a {high} rocznie — to uczciwa szerokość tego szacunku. Obok tego noce tropikalne zmieniają się o {tropDelta} rocznie, a noce z przymrozkiem o {frostDelta}."],
     exposureLabel: "Prognozowana ekspozycja na upały do lat 2031–2050",
     exposureIn: "W mieście {city} {note}.",
     hotDaysUnit: "dni upalne / rok",
@@ -98,7 +103,7 @@ export const pl: ClimateChangeDict = {
     typicalYear: "Typowy rok w mieście {city}: obecnie a w połowie stulecia",
     indicators: "Wskaźniki ciepła i chłodu",
     agreeTitle: "Na ile modele są zgodne co do dni upalnych?",
-    agreeBody: "Wśród {models} modeli zmiana liczby dni upalnych rocznie mieści się w zakresie od {low} do {high}. Słupek pokazuje ten rozrzut z zaznaczoną średnią zespołu.",
+    agreeBody: "W {models} modelach zmiana liczby dni upalnych w mieście {city} sięga od {low} do {high} rocznie, przy średniej zespołu {hotDelta}. Pasek pokazuje ten rozrzut.",
     faq: [
       { q: "Ile dni upalnych będzie w mieście {city} do 2050 roku?", a: "W mieście {city} prognozuje się około {hotFut} dni upalnych rocznie (powyżej 30 °C) do lat 2031–2050, wobec {hotBase} w okresie bazowym 1991–2020 — zmiana o {hotDelta} rocznie (zakres modeli od {low} do {high})." },
       { q: "Czy noce w mieście {city} będą cieplejsze?", a: "Tak. Noce tropikalne (utrzymujące się powyżej 20 °C) mają zmienić się o około {tropDelta} rocznie, z {tropBase} do {tropFut} — ciepłe noce dają organizmowi mniej możliwości regeneracji podczas fal upałów." },
@@ -109,13 +114,14 @@ export const pl: ClimateChangeDict = {
   rainfall: {
     h1: "Czy w mieście {city} będzie więcej, czy mniej opadów?",
     lead: "Do lat 2031–2050 miasto {city}, {country} ma stać się {direction}: roczna suma opadów zmienia się o około {annPct} ({base} → {fut} mm/rok), podczas gdy liczba dni z ulewami zmienia się o {heavyDelta} rocznie. Bilans sezonowy przesuwa się nawet tam, gdzie suma roczna niemal się nie zmienia. Na podstawie zespołu {models} modeli.",
+    context: ["Kiedy w roku pada deszcz, liczy się tak samo jak to, ile go spada: {seasonList}. Najbardziej mokry dzień roku zmienia się o {rxDelta} mm, więc podobna suma roczna może przyjść w mniejszej liczbie, ale gwałtowniejszych ulew.", "Rozkład sezonowy dla {city} wygląda tak: {seasonList} — a skoro najbardziej mokry dzień roku zmienia się o {rxDelta} mm, intensywność zmienia się niezależnie od sumy.", "Suma i ulewy poruszają się tu niezależnie: wartość roczna przechodzi z około {base} mm na {fut} mm, a dni z opadem 20 mm lub większym zmieniają się o {heavyDelta} rocznie. Płaska suma wciąż może ukrywać bardziej mokry dzień szczytowy.", "W {models} modelach zmiana roczna mieści się w przedziale od {low} do {high} mm, więc kierunek waży więcej niż dokładna liczba. Dni z ulewnym deszczem w mieście {city} zmieniają się o {heavyDelta} rocznie, a najbardziej deszczowy dzień roku o {rxDelta} mm."],
     headline: "Roczna suma opadów do lat 2031–2050",
     directionLine: "{direction} · {pct}% z {models} modeli jest zgodnych co do kierunku",
     seasonShift: "Sezonowe przesunięcie opadów",
-    seasonShiftNote: "Niebieski = więcej opadów, bursztynowy = mniej opadów. Przesunięcie w stronę wilgotniejszych zim i suchszych lat (lub odwrotnie) przekształca zasoby wodne i ryzyko suszy nawet wtedy, gdy suma roczna wydaje się niezmieniona.",
+    seasonShiftNote: "Niebieski = więcej opadów, bursztynowy = mniej opadów. W mieście {city} najbardziej przesuwa się kwartał {shiftSeason}, o {shiftPct}, wobec rocznej zmiany {annPct} — tak właśnie przesuwa się rozkład, choć suma niemal się nie rusza.",
     indicators: "Wskaźniki opadów i intensywności",
     totalVsIntensity: "Suma a intensywność",
-    totalVsIntensityNote: "Nawet gdy suma roczna niemal się nie zmienia, deszcz może padać w rzadszych, gwałtowniejszych ulewach. Porównanie typowego roku obecnie i w połowie stulecia:",
+    totalVsIntensityNote: "{city} przechodzi z około {base} mm opadu rocznie na {fut} mm, a najbardziej deszczowy pojedynczy dzień zmienia się o {rxDelta} mm. Typowy rok dziś i w połowie stulecia w zestawieniu:",
     wetter: "wilgotniejsze", drier: "suchsze", aboutSame: "mniej więcej tak samo wilgotne",
     faq: [
       { q: "Czy w mieście {city} będzie więcej, czy mniej opadów do 2050 roku?", a: "Miasto {city} ma stać się {direction} — roczna suma opadów zmienia się o około {annPct} do lat 2031–2050, z około {base} mm do {fut} mm rocznie (zakres modeli od {low} do {high} mm)." },

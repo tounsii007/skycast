@@ -24,6 +24,7 @@ import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { ViewHero } from "@/components/seo/ViewHero";
+import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 
@@ -119,6 +120,8 @@ export async function FarmingWeather({ city, lang, slug }: { city: City; lang: P
   const et0Days = data.days.filter((d) => d.et0 != null || d.precipSum != null);
   const maxFlow = Math.max(1, ...et0Days.map((d) => Math.max(d.et0 ?? 0, d.precipSum ?? 0)));
 
+  // Evergreen, per-place context (place-sun-geometry.ts) — see city-vertical-context.ts.
+  const sunContext = cityVerticalContext("farming", lang as never, city);
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
     <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
@@ -134,6 +137,10 @@ export async function FarmingWeather({ city, lang, slug }: { city: City; lang: P
       </nav>
 
       <ViewHero view="farming" eyebrow={p("breadcrumb")} title={p("h1", { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+
+      {/* Evergreen per-place paragraph — derived from latitude, so it is exact everywhere,
+          stable across crawls and genuinely about THIS city. */}
+      {sunContext && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{sunContext}</p>}
 
       {/* ── Now: soil temp, soil moisture, ET0 & rain today ─────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>

@@ -38,10 +38,13 @@ describe("buildContent — no placeholder survives (EN)", () => {
     expect(proj).toBeTruthy();
     for (const seg of SEGS) {
       const c = buildContent(seg, city, "Germany", proj, EN_DICT, "en");
-      const blob = [c.h1, c.lead, ...c.faqs.flatMap((f) => [f.q, f.a])].join(" ⋄ ");
+      const blob = [c.h1, c.lead, c.context, ...c.faqs.flatMap((f) => [f.q, f.a])].join(" ⋄ ");
       expect(hasLeftoverToken(blob), `${seg}: leftover {token} in "${blob}"`).toBe(false);
       expect(c.h1.length).toBeGreaterThan(3);
       expect(c.faqs.length).toBe(4);
+      // The context paragraph is the per-city uniqueness signal on these pages — it must be real
+      // prose, not an empty slot, on every sub-page.
+      expect(c.context.length, `${seg}: empty context paragraph`).toBeGreaterThan(80);
     }
   });
 });
@@ -54,7 +57,7 @@ describe("shared component templates fill cleanly (EN)", () => {
       fmt(EN_DICT.footer.sources, { models: 3 }),
       fmt(EN_DICT.footer.computed, { when: "1 Jan 2050" }),
       fmt(EN_DICT.future.modelRangeLine, { low: "+2", high: "+3", pct: 100, models: 3, category: "strong" }),
-      fmt(EN_DICT.future.trajectoryNote, { baseline: "10.0", future: "12.0" }),
+      fmt(EN_DICT.future.trajectoryNote, { city: "X", baseline: "10.0", future: "12.0", delta: "+2.0" }),
       fmt(EN_DICT.ui.stripesCaption, { baseline: "1991–2020" }),
       fmt(EN_DICT.metrics.seasonTotal, { months: "Jun–Aug" }),
       fmt(EN_DICT.ui.agree, { pct: 80 }),
@@ -96,5 +99,136 @@ describe("translation dictionaries stay structurally identical to EN", () => {
     expect(hasClimateLocale("en")).toBe(false); // en is the source, not a CLIMATE_CHANGE_DICT entry
     const zz = getClimateDict("zz");
     expect(zz).toBe(EN_DICT);
+  });
+});
+
+describe("climate sub-pages carry per-city context prose", () => {
+  // These four sub-pages were the most duplicated content views on the site (sibling similarity
+  // 0.81-0.85, measured live 21.08.2026): ~500 text units per page of which only 40-50 differed,
+  // and those only by an interpolated number. The context paragraph is the fix — two variants per
+  // sub-page and language, selected from the city name, each stating facts the lead does not.
+  const cityOf = (name: string, cc = "DE") =>
+    ({ name, countryCode: cc, lat: 52.5, lon: 13.4, pop: 100000 }) as unknown as City;
+
+  it("uses all four variants across a realistic set of cities", () => {
+    for (const seg of SEGS) {
+      const seen = new Set<string>();
+      for (let i = 0; i < 200; i++) {
+        const c = buildContent(seg, cityOf(`City${i}`), "Germany", proj, EN_DICT, "en");
+        // Strip the interpolated values so what is compared is the VARIANT, not the numbers.
+        seen.add(c.context.replace(/[\d.,+−%°]+/g, "#").replace(/City\d+/g, "§"));
+      }
+      expect(seen.size, `${seg}: not every context variant is reachable`).toBe(4);
+    }
+  });
+
+  it("keeps the variant stable for a given city", () => {
+    for (const seg of SEGS) {
+      const a = buildContent(seg, cityOf("Bremen"), "Germany", proj, EN_DICT, "en").context;
+      const b = buildContent(seg, cityOf("Bremen"), "Germany", proj, EN_DICT, "en").context;
+      expect(a).toBe(b);
+    }
+  });
+
+  it("never repeats the lead verbatim", () => {
+    for (const seg of SEGS) {
+      const c = buildContent(seg, cityOf("Bremen"), "Germany", proj, EN_DICT, "en");
+      expect(c.context).not.toBe(c.lead);
+    }
+  });
+});
+
+describe("the methodology text lives once, not on every city page", () => {
+  // The 113-word method block used to be rendered verbatim on every /climate/<city>/<sub> page
+  // in every language — ~7.9k pages of identical prose, the single largest block of duplicate
+  // text on the site (measured: removing it drops sibling similarity 0.784 -> 0.747). It now
+  // sits once on the /climate hub; the sub-pages carry `summary` plus a link. These guards keep
+  // a future translation batch from quietly re-inflating the summary back into a second body.
+  const entries: Array<[string, ClimateChangeDict]> = [
+    ["en", EN_DICT],
+    ...(Object.entries(CLIMATE_CHANGE_DICT) as Array<[string, ClimateChangeDict]>),
+  ];
+
+  it("every language's summary is a fraction of the full body", () => {
+    for (const [lang, d] of entries) {
+      expect(d.method.summary.length, lang).toBeLessThan(d.method.body.length * 0.5);
+      expect(d.method.summary.length, lang).toBeGreaterThan(60);
+    }
+  });
+
+  it("every summary keeps the framing the page would otherwise lose", () => {
+    for (const [lang, d] of entries) {
+      // The ensemble size, the future period and the WMO baseline are the E-E-A-T claims; a
+      // summary that drops one of them is a worse page, not a shorter one.
+      expect(d.method.summary, lang).toContain("{models}");
+      expect(d.method.summary, lang).toContain("2031");
+      expect(d.method.summary, lang).toContain("1991");
+    }
+  });
+
+  it("readMore is a link label, not a sentence", () => {
+    for (const [lang, d] of entries) {
+      expect(d.method.readMore.trim().length, lang).toBeGreaterThan(2);
+      expect(d.method.readMore.length, lang).toBeLessThan(45);
+      expect(d.method.readMore, lang).not.toMatch(/[.!?]$/);
+    }
+  });
+});
+
+describe("every translated context variant interpolates cleanly", () => {
+  // 264 hand-authored strings landed here across 33 languages; a single mistyped token
+  // ({precipbase} for {precipBase}) would ship a literal brace to a crawler on ~7.9k pages.
+  // Rendering every variant of every language against a synthetic projection catches that.
+  const city = { name: "Testville", countryCode: "DE", lat: 52.5, lon: 13.4, pop: 100000 } as unknown as City;
+
+  it("fills every token in all four variants of all four sub-pages", () => {
+    for (const [lang, dict] of Object.entries(CLIMATE_CHANGE_DICT) as Array<[string, ClimateChangeDict]>) {
+      for (const seg of SEGS) {
+        // buildContent picks ONE variant per city, so vary the name until all four are seen.
+        const seen = new Set<string>();
+        for (let i = 0; i < 200 && seen.size < 4; i++) {
+          const c = buildContent(seg, { ...city, name: `City${i}` } as City, "Germany", proj, dict, lang);
+          expect(hasLeftoverToken(c.context), `${lang}/${seg}: leftover {token} in "${c.context}"`).toBe(false);
+          // zh/ja pack a whole paragraph into ~58 characters, so this floor only catches an
+          // empty or one-clause slot — it is not a word-count check.
+          expect(c.context.length, `${lang}/${seg}: empty context paragraph`).toBeGreaterThan(40);
+          seen.add(c.context.replace(/[\d.,+−%°]+/g, "#").replace(/City\d+/g, "§"));
+        }
+        expect(seen.size, `${lang}/${seg}: not every context variant is reachable`).toBe(4);
+      }
+    }
+  });
+});
+
+describe("the chart captions name the city they sit under", () => {
+  // These four were the last fully generic paragraphs on the climate sub-pages: the same
+  // sentences under every city's chart in every language. They now interpolate the values the
+  // chart above them actually shows, which is why the var sets below mirror render.tsx exactly —
+  // a caption that names {shiftSeason} but is rendered without it would print an empty gap.
+  const VARS: Record<string, Record<string, string | number>> = {
+    "future.trajectoryNote": { city: "Testville", baseline: "10.0", future: "12.0", delta: "+2.0" },
+    "heatRisk.agreeBody": { models: 7, city: "Testville", low: "+4", high: "+31", hotDelta: "+18" },
+    "rainfall.seasonShiftNote": { city: "Testville", shiftSeason: "Jun–Aug", shiftPct: "+7 %", annPct: "+2 %" },
+    "rainfall.totalVsIntensityNote": { city: "Testville", base: "620", fut: "640", rxDelta: "+4.1" },
+  };
+  const pick = (d: ClimateChangeDict, path: string): string => {
+    const [section, key] = path.split(".");
+    return (d as unknown as Record<string, Record<string, string>>)[section][key];
+  };
+
+  it("fills cleanly and mentions the city in every language", () => {
+    const entries: Array<[string, ClimateChangeDict]> = [
+      ["en", EN_DICT],
+      ...(Object.entries(CLIMATE_CHANGE_DICT) as Array<[string, ClimateChangeDict]>),
+    ];
+    for (const [lang, d] of entries) {
+      for (const [path, vars] of Object.entries(VARS)) {
+        const raw = pick(d, path);
+        expect(raw, `${lang}/${path}: caption is not place-aware`).toContain("{city}");
+        const out = fmt(raw, vars);
+        expect(hasLeftoverToken(out), `${lang}/${path}: leftover {token} in "${out}"`).toBe(false);
+        expect(out).toContain("Testville");
+      }
+    }
   });
 });

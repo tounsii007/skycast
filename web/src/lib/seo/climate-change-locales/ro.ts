@@ -27,6 +27,8 @@ export const ro: ClimateChangeDict = {
   method: {
     title: "Cum sunt realizate aceste proiecții",
     body: "Cifrele compară perioada viitoare 2031–2050 cu perioada de referință OMM 1991–2020, folosind un ansamblu de {models} modele climatice CMIP6 de înaltă rezoluție, reduse statistic la scară de aproximativ 10 km și corectate pentru bias față de ERA5-Land. Fiecare indicator este calculat separat pentru fiecare model, iar apoi variația model cu model este mediată — calcularea diferenței mai întâi anulează biasul sistematic al fiecărui model, astfel încât schimbarea proiectată este mult mai robustă decât valoarea absolută a oricărui model individual. „Intervalul modelelor” afișat pe fiecare card reprezintă dispersia dintre modelele individuale, o măsură onestă a incertitudinii; „acordul” arată câte dintre ele concordă asupra direcției schimbării. Proiecțiile descriu o climă plauzibilă la mijlocul secolului, nu o prognoză pentru un anumit an.",
+    summary: "Cifrele compară perioada 2031–2050 cu perioada de referință OMM 1991–2020, folosind un ansamblu de {models} modele climatice CMIP6 reduse la scară. Proiecțiile descriu o climă plauzibilă la mijlocul secolului, nu o prognoză pentru un anumit an.",
+    readMore: "Metodologia completă",
   },
   explore: { title: "Explorează {city}", currentClimate: "Clima și recordurile actuale", forecast: "Prognoză meteo", bestTime: "Cea mai bună perioadă de vizitat" },
   footer: {
@@ -55,12 +57,13 @@ export const ro: ClimateChangeDict = {
   future: {
     h1: "Schimbările climatice în {city} până în 2050",
     lead: "Până în 2031–2050, {city}, {country} este proiectat să se încălzească cu aproximativ {delta} °C față de perioada de referință 1991–2020 — încălzire {category} — cu {hotDays} zile caniculare în plus pe an și o variație a precipitațiilor anuale de aproximativ {precipPct}. Bazat pe un ansamblu climatic de {models} modele.",
+    context: ["Schimbarea nu se distribuie uniform de-a lungul anului: cel mai mult se încălzește {season}, cu {seasonDelta} °C, în timp ce nopțile cu îngheț variază cu {frostDelta} pe an. Necesarul de răcire se modifică cu {cddPct}, iar cel de încălzire cu {hddPct} — împreună, asta simte de fapt o clădire din {city}.", "Sub cifra anuală, {city} se deplasează anotimp cu anotimp: {seasonDelta} °C în {season}, {tropDelta} nopți tropicale și {frostDelta} nopți cu îngheț pe an. Necesarul de răcire se modifică cu {cddPct}, cel de încălzire cu {hddPct}.", "Temperatura este doar jumătate din poveste: precipitațiile anuale trec de la circa {precipBase} mm la {precipFut} mm, în timp ce zilele caniculare trec de la {hotBase} la {hotFut} pe an. La {city} cele două se mișcă împreună, iar tocmai această combinație face încălzirea perceptibilă.", "Două cifre decid latura energetică: necesarul de răcire se modifică cu {cddPct}, iar cel de încălzire cu {hddPct}. În spatele lor stau {hotBase} zile caniculare pe an care urcă la {hotFut} și o schimbare de {frostDelta} nopți cu îngheț."],
     headlineWarming: "Încălzire proiectată până în 2031–2050",
     vsBaseline: "față de 1991–2020",
     modelRangeLine: "Interval de modele de la {low}°C la {high}°C · {pct}% dintre cele {models} modele sunt de acord · încălzire {category}",
     whatChanges: "Ce se schimbă în {city}",
     trajectoryTitle: "Temperatura anuală, 1991 → 2050",
-    trajectoryNote: "Liniile întrerupte marchează media perioadei de referință 1991–2020 ({baseline}°C) și media proiectată pentru 2031–2050 ({future}°C). Deceniul 2021–2030 este omis, astfel încât comparația să fie un contrast clar între referință și viitor.",
+    trajectoryNote: "Liniile întrerupte marchează media de referință 1991–2020 ({baseline} °C) și media proiectată 2031–2050 ({future} °C) pentru {city} — cele {delta} °C dintre ele sunt subiectul acestei pagini. Deceniul 2021–2030 este omis, astfel încât comparația să fie un contrast clar între referință și viitor.",
     seasonTitle: "Ce sezon se încălzește cel mai mult",
     faq: [
       { q: "Va deveni {city} mai cald până în 2050?", a: "Da. Până în 2031–2050, temperatura medie anuală în {city} este proiectată să crească cu aproximativ {delta} °C față de perioada de referință 1991–2020 (interval de modele de la {low} la {high} °C), bazat pe un ansamblu climatic de {models} modele — încălzire {category}." },
@@ -72,6 +75,7 @@ export const ro: ClimateChangeDict = {
   temperature: {
     h1: "Cu cât mai cald va deveni {city}?",
     lead: "Până în 2031–2050, {city}, {country} este proiectat să fie cu aproximativ {delta} °C mai cald decât perioada de referință 1991–2020 — încălzire {category}, cu cea mai puternică creștere în {season}. Bazat pe un ansamblu climatic de {models} modele.",
+    context: ["În termeni absoluți, media anuală trece de la {baseAbs} °C la {futAbs} °C. Capătul rece al anului cedează cel mai repede: {frostDelta} nopți cu îngheț și {iceDelta} zile de îngheț permanent pe an, față de {hotDelta} zile caniculare.", "Este o deplasare a întregului an, nu doar o vară mai fierbinte: de la {baseAbs} °C la {futAbs} °C în media anuală, cu {frostDelta} nopți cu îngheț, {iceDelta} zile de îngheț permanent și {hotDelta} zile caniculare pe an.", "Anotimpul care se mișcă cel mai mult este {season}, de la circa {seasonBase} °C la {seasonFut} °C — un salt de {seasonDelta} °C doar în acel anotimp. Media anuală de {futAbs} °C netezește exact acest gen de neuniformitate.", "Pe cele {models} modele, valoarea anuală se situează între {low} °C și {high} °C, iar această plajă este partea onestă a răspunsului. La oricare dintre capete, la {city} nopțile cu îngheț se modifică cu {frostDelta} pe an, iar zilele caniculare cu {hotDelta}."],
     headline: "Încălzire anuală până în 2031–2050",
     agreeLine: "{pct}% dintre cele {models} modele sunt de acord · încălzire {category}",
     stripesNote: "Fiecare dungă = un an față de media 1991–2020",
@@ -91,6 +95,7 @@ export const ro: ClimateChangeDict = {
   heatRisk: {
     h1: "Riscul viitor de caniculă în {city}",
     lead: "Până în 2031–2050, {city}, {country} este proiectat să aibă aproximativ {hotFut} zile caniculare (peste 30 °C) și {tropFut} nopți tropicale (peste 20 °C) pe an — în creștere de la {hotBase} și {tropBase} în perioada de referință 1991–2020. Expunere proiectată la căldură: {heatClass}. Bazat pe un ansamblu de {models} modele.",
+    context: ["Solicitarea apasă la fel de mult pe nopți ca pe zile și de aceea necesarul de răcire se modifică cu {cddPct}, în timp ce cel de încălzire se mișcă cu {hddPct}. Nopțile cu îngheț variază cu {frostDelta} pe an, iar zilele de îngheț permanent cu {iceDelta}, așa că sezonul rece nu mai compensează sezonul cald.", "Ce face greu acest nivel de expunere sunt nopțile: {cddPct} necesar de răcire față de {hddPct} necesar de încălzire și {frostDelta} nopți cu îngheț pe an — anul din {city} își pierde balastul rece în timp ce jumătatea lui fierbinte crește.", "Cele două numărători se citesc împreună: zilele caniculare trec de la {hotBase} la {hotFut} pe an, iar nopțile tropicale de la {tropBase} la {tropFut}. A doua cifră decide dacă un episod cald la {city} mai cedează după lăsarea serii.", "Cele {models} modele plasează schimbarea zilelor caniculare între {low} și {high} pe an, ceea ce reprezintă lățimea onestă a acestei estimări. Alături, nopțile tropicale se modifică cu {tropDelta} pe an, iar nopțile cu îngheț cu {frostDelta}."],
     exposureLabel: "Expunere proiectată la căldură până în 2031–2050",
     exposureIn: "În {city}, {note}.",
     hotDaysUnit: "zile caniculare / an",
@@ -98,7 +103,7 @@ export const ro: ClimateChangeDict = {
     typicalYear: "Un an tipic în {city}: acum față de mijlocul secolului",
     indicators: "Indicatori de căldură și frig",
     agreeTitle: "Cât de mult concordă modelele privind zilele caniculare?",
-    agreeBody: "Între cele {models} modele, variația zilelor caniculare pe an se întinde de la {low} la {high}. Bara arată această dispersie, cu media ansamblului marcată.",
+    agreeBody: "Pe cele {models} modele, schimbarea zilelor caniculare la {city} merge de la {low} la {high} pe an, cu o medie de ansamblu de {hotDelta}. Bara arată această amplitudine.",
     faq: [
       { q: "Câte zile caniculare va avea {city} până în 2050?", a: "{city} este proiectat să atingă aproximativ {hotFut} zile caniculare pe an (peste 30 °C) până în 2031–2050, în creștere de la {hotBase} în perioada de referință 1991–2020 — o variație de {hotDelta} pe an (interval de modele de la {low} la {high})." },
       { q: "Vor deveni nopțile mai calde în {city}?", a: "Da. Nopțile tropicale (care rămân peste 20 °C) sunt proiectate să varieze cu aproximativ {tropDelta} pe an, de la {tropBase} la {tropFut} — nopțile calde oferă organismului mai puține șanse de a se reface în timpul valurilor de caniculă." },
@@ -109,13 +114,14 @@ export const ro: ClimateChangeDict = {
   rainfall: {
     h1: "Va deveni {city} mai umed sau mai uscat?",
     lead: "Până în 2031–2050, {city}, {country} este proiectat să devină {direction}: precipitațiile anuale variază cu aproximativ {annPct} ({base} → {fut} mm/an), în timp ce zilele cu averse abundente variază cu {heavyDelta} pe an. Echilibrul sezonier se modifică chiar și acolo unde totalul anual abia se schimbă. Bazat pe un ansamblu de {models} modele.",
+    context: ["Când cade ploaia anului contează la fel de mult ca și cantitatea ei: {seasonList}. Cea mai ploioasă zi a anului se modifică cu {rxDelta} mm, așa că un total anual asemănător poate veni în episoade mai puține, dar mai violente.", "Repartiția sezonieră pentru {city} este {seasonList} — și, cum cea mai ploioasă zi a anului se modifică cu {rxDelta} mm, intensitatea se mișcă independent de total.", "Aici totalurile și aversele se mișcă independent: valoarea anuală trece de la circa {base} mm la {fut} mm, în timp ce zilele cu 20 mm sau mai mult se modifică cu {heavyDelta} pe an. Un total plat poate ascunde totuși o zi de vârf mai ploioasă.", "Cele {models} modele încadrează schimbarea anuală între {low} și {high} mm, așa că direcția cântărește mai mult decât cifra exactă. Zilele cu ploi abundente la {city} se modifică cu {heavyDelta} pe an, iar cea mai ploioasă zi a anului cu {rxDelta} mm."],
     headline: "Precipitații anuale până în 2031–2050",
     directionLine: "{direction} · {pct}% dintre cele {models} modele sunt de acord asupra direcției",
     seasonShift: "Deplasarea sezonieră a precipitațiilor",
-    seasonShiftNote: "Albastru = mai umed, chihlimbariu = mai uscat. O deplasare către ierni mai umede și veri mai uscate (sau invers) remodelează alimentarea cu apă și riscul de secetă chiar și atunci când totalul anual pare neschimbat.",
+    seasonShiftNote: "Albastru = mai umed, chihlimbariu = mai uscat. La {city}, trimestrul care se deplasează cel mai mult este {shiftSeason}, cu {shiftPct}, față de o schimbare anuală de {annPct} — așa se mută repartiția în timp ce totalul aproape nu se clintește.",
     indicators: "Indicatori de precipitații și intensitate",
     totalVsIntensity: "Total față de intensitate",
-    totalVsIntensityNote: "Chiar și atunci când totalul anual abia se schimbă, ploaia poate cădea în averse mai puține și mai intense. Comparând anul tipic de acum și de la mijlocul secolului:",
+    totalVsIntensityNote: "{city} trece de la circa {base} mm de ploaie pe an la {fut} mm, în timp ce cea mai ploioasă zi a sa se modifică cu {rxDelta} mm. Anul tipic de acum și cel de la mijlocul secolului, comparate:",
     wetter: "mai umed", drier: "mai uscat", aboutSame: "cam la fel de umed în ansamblu",
     faq: [
       { q: "Va deveni {city} mai umed sau mai uscat până în 2050?", a: "{city} este proiectat să devină {direction} — precipitațiile anuale variază cu aproximativ {annPct} până în 2031–2050, de la aproximativ {base} mm la {fut} mm pe an (interval de modele de la {low} la {high} mm)." },

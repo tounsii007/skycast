@@ -23,6 +23,7 @@ import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { OutdoorBoard, type OutdoorItem } from "@/components/seo/OutdoorBoard";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 
@@ -73,6 +74,8 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   // Same-name places carry their region in the HEADING here too, exactly as the /weather page
   // does — "UV Index in Friedberg" is as ambiguous as "Weather in Friedberg" was.
   const cityLabel = cityLabelWithRegion(cityName, city, lang);
+  // Evergreen per-place paragraph (city-vertical-context.ts) — the daylight window.
+  const outdoorContext = cityVerticalContext("outdoor", lang, city);
   const basePath = cityPath(city);
   const outdoorPath = basePath.replace("/weather/", "/outdoor-weather/");
   const bandLabel = (b: string) => p(`outdoor.band.${b}`);
@@ -186,6 +189,10 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
       <header className="animate-rise">
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("outdoor.h1", { city: cityLabel, country })}</h1>
         <p className="mt-2 text-sm text-ink-soft">{summary}</p>
+        {/* Evergreen per-place paragraph — the daylight window, which bounds an outdoor plan
+            before any forecast does and is the same every year. This was the thinnest page
+            measured on the site (491 words) and carried no place-specific prose at all. */}
+        {outdoorContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{outdoorContext}</p>}
         {/* Best-activity status chip — traffic-light headline driven by the top-scoring activity. */}
         <div
           className="mt-3 inline-flex items-center gap-3 rounded-2xl px-3.5 py-2 ring-1"

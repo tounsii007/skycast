@@ -31,6 +31,7 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
+import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 
 export type RiverFloodVariant = "flood" | "river";
 
@@ -205,6 +206,8 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
     </section>
   );
 
+  // Evergreen, per-place context (place-sun-geometry.ts) — see city-vertical-context.ts.
+  const sunContext = cityVerticalContext("flood", lang as never, city);
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
     <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
@@ -230,6 +233,10 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
       </nav>
 
       <ViewHero view={variant} eyebrow={pv("breadcrumb")} title={h1Text} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+
+      {/* Evergreen per-place paragraph: the circulation belt whose rainfall regime feeds this
+          river, which is the slow half of what the discharge figures show. */}
+      {sunContext && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{sunContext}</p>}
       {data.snapDistanceKm >= 1 ? (
         <p className="px-1 text-xs text-ink-dim">{h("snapNote", { km: dnum(data.snapDistanceKm, bcp) })}</p>
       ) : (

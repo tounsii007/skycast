@@ -22,27 +22,50 @@ export function monthRange(lang: string): Record<"DJF" | "MAM" | "JJA" | "SON", 
 export interface Content {
   h1: string;
   lead: string;
+  /** The per-city CONTEXT paragraph shown under the lead. Two variants exist per sub-page and
+   *  language; which one a city gets is seeded from its name, so two neighbouring cities on the
+   *  same page type rarely read alike. Every variant states facts the lead does not repeat. */
+  context: string;
   faqs: Array<{ q: string; a: string }>;
   variables: string[];
 }
 
 /** Build the localised SEO text (H1, lead, FAQ, dataset variables) for a sub-page. Shared by
  *  metadata (lead → meta description), the JSON-LD and the rendered body, so all three agree. */
+/** Stable string hash — the same one the city-intro builders use, so variant selection is
+ *  deterministic per city (a page must not change wording between renders). */
+function hash(s: string): number {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return h;
+}
+
+/** Pick one of the context variants for this city + sub-page. Four per section: with two,
+ *  half of all sibling pairs collided on the same wording (measured live). */
+const pickContext = (variants: readonly string[], city: City, seg: SubSeg): string =>
+  variants[hash(`${city.name}|${city.countryCode}|${seg}`) % variants.length];
+
 export function buildContent(seg: SubSeg, city: City, country: string, proj: ClimateProjection, d: ClimateChangeDict, lang: string): Content {
   const models = proj.models.length;
   const sl = monthRange(lang);
   switch (seg) {
     case "future": {
       const cat = d.warming[warmingCategory(proj.meanTemp.delta).key];
+      const warmestSeason = [...proj.seasons].sort((a, b) => b.tempDelta - a.tempDelta)[0];
       const v = {
         city: city.name, country, models, category: cat,
         delta: signed(proj.meanTemp.delta), low: signed(proj.meanTemp.deltaLow), high: signed(proj.meanTemp.deltaHigh),
         hotDays: signed(proj.hotDays.delta, 0), hotDelta: signed(proj.hotDays.delta, 0), hotBase: round(proj.hotDays.baseline), hotFut: round(proj.hotDays.future),
         tropDelta: signed(proj.tropicalNights.delta, 0),
         precipPct: pctStr(proj.annualPrecip.pctChange ?? 0), precipBase: round(proj.annualPrecip.baseline), precipFut: round(proj.annualPrecip.future),
+        // Context-only values — deliberately NOT in the lead, so the paragraph adds information
+        // instead of restating it.
+        season: sl[warmestSeason.season], seasonDelta: signed(warmestSeason.tempDelta),
+        frostDelta: signed(proj.frostDays.delta, 0),
+        cddPct: pctStr(proj.cdd.pctChange ?? 0), hddPct: pctStr(proj.hdd.pctChange ?? 0),
       };
       return {
-        h1: fmt(d.future.h1, v), lead: fmt(d.future.lead, v),
+        h1: fmt(d.future.h1, v), lead: fmt(d.future.lead, v), context: fmt(pickContext(d.future.context, city, seg), v),
         faqs: d.future.faq.map((f) => ({ q: fmt(f.q, v), a: fmt(f.a, v) })),
         variables: ["Mean temperature change (°C)", "Hot days per year", "Tropical nights per year", "Annual precipitation change (%)"],
       };
@@ -56,9 +79,11 @@ export function buildContent(seg: SubSeg, city: City, country: string, proj: Cli
         delta: signed(proj.meanTemp.delta), low: signed(proj.meanTemp.deltaLow), high: signed(proj.meanTemp.deltaHigh),
         seasonDelta: signed(warmest.tempDelta), seasonBase: oneDp(warmest.tempBaseline), seasonFut: oneDp(warmest.tempFuture),
         hotDelta: signed(proj.hotDays.delta, 0), frostDelta: signed(proj.frostDays.delta, 0),
+        // Context-only: the absolute means and the ice-day count, which the lead never states.
+        baseAbs: oneDp(proj.meanTemp.baseline), futAbs: oneDp(proj.meanTemp.future), iceDelta: signed(proj.iceDays.delta, 0),
       };
       return {
-        h1: fmt(d.temperature.h1, v), lead: fmt(d.temperature.lead, v),
+        h1: fmt(d.temperature.h1, v), lead: fmt(d.temperature.lead, v), context: fmt(pickContext(d.temperature.context, city, seg), v),
         faqs: d.temperature.faq.map((f) => ({ q: fmt(f.q, v), a: fmt(f.a, v) })),
         variables: ["Annual mean temperature change (°C)", "Seasonal temperature change (°C)"],
       };
@@ -75,7 +100,7 @@ export function buildContent(seg: SubSeg, city: City, country: string, proj: Cli
         frostDelta: signed(proj.frostDays.delta, 0), iceDelta: signed(proj.iceDays.delta, 0),
       };
       return {
-        h1: fmt(d.heatRisk.h1, v), lead: fmt(d.heatRisk.lead, v),
+        h1: fmt(d.heatRisk.h1, v), lead: fmt(d.heatRisk.lead, v), context: fmt(pickContext(d.heatRisk.context, city, seg), v),
         faqs: d.heatRisk.faq.map((f) => ({ q: fmt(f.q, v), a: fmt(f.a, v) })),
         variables: ["Hot days per year", "Tropical nights per year", "Cooling degree-days change (%)"],
       };
@@ -91,7 +116,7 @@ export function buildContent(seg: SubSeg, city: City, country: string, proj: Cli
         heavyDelta: signed(proj.heavyRainDays.delta, 0), rxDelta: signed(proj.maxDailyPrecip.delta),
       };
       return {
-        h1: fmt(d.rainfall.h1, v), lead: fmt(d.rainfall.lead, v),
+        h1: fmt(d.rainfall.h1, v), lead: fmt(d.rainfall.lead, v), context: fmt(pickContext(d.rainfall.context, city, seg), v),
         faqs: d.rainfall.faq.map((f) => ({ q: fmt(f.q, v), a: fmt(f.a, v) })),
         variables: ["Annual precipitation change (%)", "Seasonal precipitation change (%)", "Heavy-rain days per year", "Wettest-day precipitation (mm)"],
       };

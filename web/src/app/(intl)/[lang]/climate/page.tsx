@@ -8,6 +8,7 @@ import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
+import { ClimateMethodology } from "@/components/seo/climate/ClimateMethodology";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 
@@ -35,6 +36,9 @@ export default async function LocalizedClimatePage({ params }: { params: Promise
       <ViewIntro view="climate" lang={lang} />
       <AdRectangle />
       <AdMobileBanner />
+      {/* Canonical home of the CMIP6 methodology — the per-city sub-pages link here
+          instead of repeating the full text. */}
+      <ClimateMethodology lang={lang} />
       <ViewExplore view="climate" lang={lang} />
       <AdBanner visibilityClassName="hidden lg:block" />
     </div>

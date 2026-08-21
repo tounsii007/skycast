@@ -27,6 +27,8 @@ export const sk: ClimateChangeDict = {
   method: {
     title: "Ako vznikajú tieto projekcie",
     body: "Hodnoty porovnávajú budúce obdobie 2031–2050 s referenčným obdobím WMO 1991–2020, pričom využívajú ansámbel {models} klimatických modelov CMIP6 s vysokým rozlíšením, štatisticky zjemnených na približne 10 km a korigovaných na skreslenie voči ERA5-Land. Každý ukazovateľ sa počíta zvlášť pre každý model a následne sa spriemeruje zmena model po modeli — tým, že sa najprv vypočíta rozdiel, sa vyruší systematické skreslenie každého modelu, takže projektovaná zmena je oveľa spoľahlivejšia než absolútna hodnota ktoréhokoľvek jednotlivého modelu. „Rozsah modelov“ zobrazený na každej karte je rozptyl medzi jednotlivými modelmi, úprimné vyjadrenie neistoty; „zhoda“ udáva, koľko z nich sa zhoduje na smere zmeny. Projekcie opisujú pravdepodobnú klímu polovice storočia, nie predpoveď na konkrétny rok.",
+    summary: "Hodnoty porovnávajú obdobie 2031–2050 s referenčným obdobím WMO 1991–2020, pričom využívajú ansámbel {models} zjemnených klimatických modelov CMIP6. Projekcie opisujú pravdepodobnú klímu polovice storočia, nie predpoveď na konkrétny rok.",
+    readMore: "Úplná metodika",
   },
   explore: { title: "Preskúmajte {city}", currentClimate: "Aktuálna klíma a rekordy", forecast: "Predpoveď počasia", bestTime: "Najlepší čas na návštevu" },
   footer: {
@@ -55,12 +57,13 @@ export const sk: ClimateChangeDict = {
   future: {
     h1: "Klimatická zmena v meste {city} do roku 2050",
     lead: "Do obdobia 2031–2050 sa predpokladá, že {city}, {country} sa oteplí približne o {delta} °C oproti referenčnému obdobiu 1991–2020 — {category} oteplenie — s {hotDays} horúcimi dňami navyše ročne a ročnou zmenou zrážok približne {precipPct}. Na základe klimatického ansámblu {models} modelov.",
+    context: ["Zmena sa počas roka nerozkladá rovnomerne: najviac sa otepľuje {season}, o {seasonDelta} °C, zatiaľ čo počet mrazivých nocí sa mení o {frostDelta} za rok. Potreba chladenia sa mení o {cddPct} a potreba vykurovania o {hddPct} — spolu je to presne to, čo budova v {city} skutočne pocíti.", "Pod ročným číslom sa {city} posúva sezónu po sezóne: {seasonDelta} °C v období {season}, {tropDelta} tropických nocí a {frostDelta} mrazivých nocí za rok. Potreba chladenia sa mení o {cddPct}, potreba vykurovania o {hddPct}.", "Teplota je len polovica veci: ročný úhrn zrážok sa posúva z asi {precipBase} mm na {precipFut} mm, zatiaľ čo počet horúcich dní ide z {hotBase} na {hotFut} za rok. V meste {city} sa oboje pohybuje spoločne a práve táto kombinácia robí otepľovanie citeľným.", "Energetickú stránku rozhodujú dve čísla: potreba chladenia sa mení o {cddPct} a potreba vykurovania o {hddPct}. Za nimi stojí {hotBase} horúcich dní ročne stúpajúcich na {hotFut} a zmena o {frostDelta} mrazových nocí."],
     headlineWarming: "Projektované oteplenie do obdobia 2031–2050",
     vsBaseline: "voči 1991–2020",
     modelRangeLine: "Rozsah modelov {low} °C až {high} °C · {pct} % z {models} modelov sa zhoduje · {category} oteplenie",
     whatChanges: "Čo sa mení v meste {city}",
     trajectoryTitle: "Ročná teplota, 1991 → 2050",
-    trajectoryNote: "Prerušované čiary označujú priemer referenčného obdobia 1991–2020 ({baseline} °C) a projektovaný priemer obdobia 2031–2050 ({future} °C). Desaťročie 2021–2030 je vynechané, aby bolo porovnanie čistým kontrastom referenčné obdobie verzus budúcnosť.",
+    trajectoryNote: "Prerušované čiary označujú referenčný priemer 1991–2020 ({baseline} °C) a projektovaný priemer 2031–2050 ({future} °C) pre mesto {city} — {delta} °C medzi nimi je témou tejto stránky. Desaťročie 2021–2030 je vynechané, aby bolo porovnanie čistým kontrastom referenčné obdobie verzus budúcnosť.",
     seasonTitle: "Ktorá sezóna sa otepľuje najviac",
     faq: [
       { q: "Bude v meste {city} do roku 2050 teplejšie?", a: "Áno. Do obdobia 2031–2050 sa predpokladá nárast ročnej priemernej teploty v meste {city} približne o {delta} °C oproti referenčnému obdobiu 1991–2020 (rozsah modelov {low} až {high} °C), na základe klimatického ansámblu {models} modelov — {category} oteplenie." },
@@ -72,6 +75,7 @@ export const sk: ClimateChangeDict = {
   temperature: {
     h1: "O koľko teplejšie bude v meste {city}?",
     lead: "Do obdobia 2031–2050 sa predpokladá, že {city}, {country} bude približne o {delta} °C teplejšie než v referenčnom období 1991–2020 — {category} oteplenie, s najvýraznejším nárastom v sezóne {season}. Na základe klimatického ansámblu {models} modelov.",
+    context: ["V absolútnych číslach stúpa ročný priemer z {baseAbs} °C na {futAbs} °C. Najrýchlejšie ustupuje chladný koniec roka: {frostDelta} mrazivých nocí a {iceDelta} ľadových dní za rok, oproti {hotDelta} horúcim dňom.", "Ide o posun celého roka, nielen o teplejšie leto — z {baseAbs} °C na {futAbs} °C v ročnom priemere, s {frostDelta} mrazivými nocami, {iceDelta} ľadovými dňami a {hotDelta} horúcimi dňami za rok.", "Najviac sa posúva {season}: z asi {seasonBase} °C na {seasonFut} °C — teda {seasonDelta} °C v samotnom tomto období. Ročný priemer {futAbs} °C priemeruje presne takúto nerovnomernosť.", "Naprieč {models} modelmi leží ročná hodnota medzi {low} °C a {high} °C a tento rozptyl je poctivou časťou odpovede. Na oboch koncoch sa v meste {city} mrazové noci menia o {frostDelta} ročne a horúce dni o {hotDelta}."],
     headline: "Ročné oteplenie do obdobia 2031–2050",
     agreeLine: "{pct} % z {models} modelov sa zhoduje · {category} oteplenie",
     stripesNote: "Každý pruh = jeden rok voči priemeru 1991–2020",
@@ -91,6 +95,7 @@ export const sk: ClimateChangeDict = {
   heatRisk: {
     h1: "Budúce riziko horúčav v meste {city}",
     lead: "Do obdobia 2031–2050 sa predpokladá, že {city}, {country} zaznamená približne {hotFut} horúcich dní (nad 30 °C) a {tropFut} tropických nocí (nad 20 °C) ročne — oproti {hotBase} a {tropBase} v referenčnom období 1991–2020. Projektovaná expozícia horúčavám: {heatClass}. Na základe ansámblu {models} modelov.",
+    context: ["Záťaž dopadá na noci rovnako ako na dni, a preto sa potreba chladenia mení o {cddPct}, zatiaľ čo potreba vykurovania sa posúva o {hddPct}. Mrazivé noci sa menia o {frostDelta} za rok a ľadové dni o {iceDelta}, takže chladná časť roka prestáva vyvažovať tú teplú.", "Túto mieru záťaže robia ťažkou práve noci: potreba chladenia {cddPct} proti {hddPct} pri vykurovaní a {frostDelta} mrazivých nocí za rok — rok v {city} stráca svoj chladný balast, zatiaľ čo jeho horúca polovica rastie.", "Obe čísla patria k sebe: horúce dni idú z {hotBase} na {hotFut} ročne, tropické noci z {tropBase} na {tropFut}. Práve druhé z nich rozhoduje, či horúca vlna v meste {city} po zotmení vôbec poľaví.", "Naprieč {models} modelmi leží zmena počtu horúcich dní medzi {low} a {high} ročne — to je poctivá šírka tohto odhadu. Popri tom sa tropické noci menia o {tropDelta} ročne a mrazové noci o {frostDelta}."],
     exposureLabel: "Projektovaná expozícia horúčavám do obdobia 2031–2050",
     exposureIn: "V meste {city} {note}.",
     hotDaysUnit: "horúce dni / rok",
@@ -98,7 +103,7 @@ export const sk: ClimateChangeDict = {
     typicalYear: "Typický rok v meste {city}: teraz verzus polovica storočia",
     indicators: "Ukazovatele horúčav a chladu",
     agreeTitle: "Nakoľko sa modely zhodujú v horúcich dňoch?",
-    agreeBody: "Naprieč {models} modelmi sa zmena počtu horúcich dní za rok pohybuje od {low} do {high}. Stĺpec zobrazuje tento rozptyl s vyznačeným priemerom ansámblu.",
+    agreeBody: "Naprieč {models} modelmi siaha zmena počtu horúcich dní v meste {city} od {low} do {high} ročne, pri ansámblovom priemere {hotDelta}. Pruh ukazuje tento rozptyl.",
     faq: [
       { q: "Koľko horúcich dní bude mať {city} do roku 2050?", a: "V meste {city} sa predpokladá približne {hotFut} horúcich dní ročne (nad 30 °C) do obdobia 2031–2050, oproti {hotBase} v referenčnom období 1991–2020 — zmena o {hotDelta} ročne (rozsah modelov {low} až {high})." },
       { q: "Budú noci v meste {city} teplejšie?", a: "Áno. Tropické noci (nad 20 °C) sa podľa projekcií zmenia približne o {tropDelta} ročne, z {tropBase} na {tropFut} — teplé noci dávajú telu počas horúčav menej príležitosti na zotavenie." },
@@ -109,13 +114,14 @@ export const sk: ClimateChangeDict = {
   rainfall: {
     h1: "Bude v meste {city} vlhkejšie alebo suchšie?",
     lead: "Do obdobia 2031–2050 sa predpokladá, že {city}, {country} bude {direction}: ročné zrážky sa zmenia približne o {annPct} ({base} → {fut} mm/rok), zatiaľ čo dni s prívalovými lejakmi sa zmenia o {heavyDelta} ročne. Sezónna rovnováha sa posúva aj tam, kde sa ročný úhrn takmer nemení. Na základe ansámblu {models} modelov.",
+    context: ["Kedy počas roka prší, váži rovnako ako to, koľko spadne: {seasonList}. Najdaždivejší deň v roku sa mení o {rxDelta} mm, takže podobný ročný úhrn môže prísť v menšom počte, zato prudších prívaloch.", "Sezónne rozdelenie pre {city} vyzerá takto: {seasonList} — a keďže sa najdaždivejší deň v roku mení o {rxDelta} mm, intenzita sa pohybuje nezávisle od úhrnu.", "Úhrn a prívalové zrážky sa tu pohybujú nezávisle: ročná hodnota ide z asi {base} mm na {fut} mm, zatiaľ čo dni s 20 mm a viac sa menia o {heavyDelta} ročne. Nezmenený úhrn môže napriek tomu skrývať vlhkejší vrcholový deň.", "Naprieč {models} modelmi leží ročná zmena medzi {low} a {high} mm, takže smer váži viac než presné číslo. Dni s výdatným dažďom sa v meste {city} menia o {heavyDelta} ročne a najdaždivejší deň roka o {rxDelta} mm."],
     headline: "Ročné zrážky do obdobia 2031–2050",
     directionLine: "{direction} · {pct} % z {models} modelov sa zhoduje na smere",
     seasonShift: "Sezónny posun zrážok",
-    seasonShiftNote: "Modrá = vlhkejšie, jantárová = suchšie. Posun smerom k vlhkejším zimám a suchším letám (alebo naopak) mení zásobovanie vodou a riziko sucha aj vtedy, keď sa ročný úhrn zdá nezmenený.",
+    seasonShiftNote: "Modrá = vlhkejšie, jantárová = suchšie. V meste {city} sa najviac posúva štvrťrok {shiftSeason}, a to o {shiftPct}, oproti ročnej zmene {annPct} — tak sa rozloženie posunie, aj keď sa úhrn sotva pohne.",
     indicators: "Ukazovatele zrážok a intenzity",
     totalVsIntensity: "Úhrn verzus intenzita",
-    totalVsIntensityNote: "Aj keď sa ročný úhrn takmer nemení, dážď môže spadnúť v menšom počte silnejších lejakov. Porovnanie typického roka teraz a v polovici storočia:",
+    totalVsIntensityNote: "{city} ide z asi {base} mm zrážok ročne na {fut} mm, zatiaľ čo najdaždivejší jednotlivý deň sa mení o {rxDelta} mm. Typický rok dnes a v polovici storočia v porovnaní:",
     wetter: "vlhkejšie", drier: "suchšie", aboutSame: "celkovo približne rovnako vlhko",
     faq: [
       { q: "Bude v meste {city} do roku 2050 vlhkejšie alebo suchšie?", a: "V meste {city} sa predpokladá, že bude {direction} — ročné zrážky sa zmenia približne o {annPct} do obdobia 2031–2050, zhruba z {base} mm na {fut} mm ročne (rozsah modelov {low} až {high} mm)." },

@@ -6,6 +6,7 @@ import { microNicheRobots } from "@/lib/seo/robots";
 import { getEnsembleCached } from "@/lib/seo/ensemble-cached";
 import { hasEnsembleData } from "@/lib/seo/data-quality";
 import { SITE_URL } from "@/lib/site";
+import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
@@ -35,12 +36,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const path = cityPath(city).replace("/weather/", "/forecast-confidence/");
   const canonical = `${SITE_URL}/${lang}${path}`;
   const data = await getEnsembleCached(city.lat, city.lon);
-  const robots = microNicheRobots(city, hasEnsembleData(data));
+  const robots = microNicheRobots(city, hasEnsembleData(data), lang);
   return {
     robots,
     title,
     description,
-    alternates: robots ? { canonical } : { canonical, languages: pathHreflang(path, SITE_URL) },
+    alternates: robots ? { canonical } : { canonical, languages: cityHreflang(pathHreflang(path, SITE_URL), city) },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website", images: ogCityImage(city.name, country, lang, title, { kind: "confidence", cc: city.countryCode }) },
     twitter: { card: "summary_large_image", title, description, images: ogCityImage(city.name, country, lang, title, { kind: "confidence", cc: city.countryCode }) },
   };

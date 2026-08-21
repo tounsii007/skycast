@@ -27,6 +27,8 @@ export const lt: ClimateChangeDict = {
   method: {
     title: "Kaip parengiamos šios projekcijos",
     body: "Skaičiai lygina 2031–2050 m. ateities laikotarpį su 1991–2020 m. PMO baziniu laikotarpiu, naudojant {models} didelės raiškos CMIP6 klimato modelių ansamblį, statistiškai detalizuotą iki maždaug 10 km ir sistemingai koreguotą pagal ERA5-Land. Kiekvienas rodiklis apskaičiuojamas atskirai kiekvienam modeliui, o tada suvidurkinamas kiekvieno modelio pokytis — pirmiausia imant skirtumą panaikinama kiekvieno modelio sisteminė paklaida, todėl prognozuojamas pokytis yra kur kas patikimesnis nei bet kurio pavienio modelio absoliuti reikšmė. Kiekvienoje kortelėje rodomas „modelių intervalas“ yra atskirų modelių sklaida — sąžiningas neapibrėžtumo matas; „sutarimas“ rodo, kiek jų sutaria dėl pokyčio krypties. Projekcijos apibūdina tikėtiną amžiaus vidurio klimatą, o ne konkrečių metų prognozę.",
+    summary: "Skaičiai lygina 2031–2050 m. laikotarpį su 1991–2020 m. PMO baziniu laikotarpiu, naudojant {models} detalizuotų CMIP6 klimato modelių ansamblį. Projekcijos apibūdina tikėtiną amžiaus vidurio klimatą, o ne konkrečių metų prognozę.",
+    readMore: "Visa metodika",
   },
   explore: { title: "Susipažinkite su {city}", currentClimate: "Dabartinis klimatas ir rekordai", forecast: "Orų prognozė", bestTime: "Geriausias laikas apsilankyti" },
   footer: {
@@ -55,12 +57,13 @@ export const lt: ClimateChangeDict = {
   future: {
     h1: "Klimato kaita mieste {city} iki 2050 m.",
     lead: "Prognozuojama, kad iki 2031–2050 m. {city} ({country}) atšils maždaug {delta} °C palyginti su 1991–2020 m. baziniu laikotarpiu — {category} atšilimas — su {hotDays} daugiau karštų dienų per metus ir metinių kritulių pokyčiu apie {precipPct}. Remiantis {models} modelių klimato ansambliu.",
+    context: ["Pokytis per metus pasiskirsto netolygiai: labiausiai šyla {season}, {seasonDelta} °C, o šalnų naktų skaičius keičiasi {frostDelta} per metus. Vėsinimo poreikis kinta {cddPct}, o šildymo — {hddPct}; kartu tai ir yra tai, ką pastatas mieste {city} iš tikrųjų pajunta.", "Po metiniu skaičiumi {city} slenka sezonas po sezono: {seasonDelta} °C laikotarpiu {season}, {tropDelta} tropinės naktys ir {frostDelta} šalnų naktys per metus. Vėsinimo poreikis kinta {cddPct}, šildymo — {hddPct}.", "Temperatūra — tik pusė istorijos: metinis kritulių kiekis pasislenka nuo maždaug {precipBase} mm iki {precipFut} mm, o karštų dienų skaičius nuo {hotBase} iki {hotFut} per metus. Mieste {city} abu dydžiai juda kartu, ir būtent šis derinys daro atšilimą juntamą.", "Energetinę pusę lemia du skaičiai: vėsinimo poreikis keičiasi {cddPct}, o šildymo poreikis {hddPct}. Už jų stovi {hotBase} karštos dienos per metus, kylančios iki {hotFut}, ir {frostDelta} šalnų naktų pokytis."],
     headlineWarming: "Prognozuojamas atšilimas iki 2031–2050 m.",
     vsBaseline: "palyginti su 1991–2020",
     modelRangeLine: "Modelių intervalas nuo {low} °C iki {high} °C · sutaria {pct} % iš {models} modelių · {category} atšilimas",
     whatChanges: "Kas keičiasi mieste {city}",
     trajectoryTitle: "Metinė temperatūra, 1991 → 2050",
-    trajectoryNote: "Brūkšninės linijos žymi 1991–2020 m. bazinį vidurkį ({baseline} °C) ir 2031–2050 m. prognozuojamą vidurkį ({future} °C). 2021–2030 m. dešimtmetis praleistas, kad palyginimas būtų aiškus bazinio laikotarpio ir ateities kontrastas.",
+    trajectoryNote: "Brūkšninės linijos žymi miesto {city} 1991–2020 m. bazinį vidurkį ({baseline} °C) ir prognozuojamą 2031–2050 m. vidurkį ({future} °C) — {delta} °C tarp jų ir yra šio puslapio tema. 2021–2030 m. dešimtmetis praleistas, kad palyginimas būtų aiškus bazinio laikotarpio ir ateities kontrastas.",
     seasonTitle: "Kuris sezonas atšyla labiausiai",
     faq: [
       { q: "Ar {city} iki 2050 m. taps karštesnis?", a: "Taip. Prognozuojama, kad iki 2031–2050 m. vidutinė metinė temperatūra mieste {city} pakils maždaug {delta} °C palyginti su 1991–2020 m. baziniu laikotarpiu (modelių intervalas nuo {low} iki {high} °C), remiantis {models} modelių klimato ansambliu — {category} atšilimas." },
@@ -72,6 +75,7 @@ export const lt: ClimateChangeDict = {
   temperature: {
     h1: "Kiek šilčiau taps mieste {city}?",
     lead: "Prognozuojama, kad iki 2031–2050 m. {city} ({country}) bus maždaug {delta} °C šilčiau nei 1991–2020 m. baziniu laikotarpiu — {category} atšilimas, stipriausiai kylant temperatūrai sezono {season} metu. Remiantis {models} modelių klimato ansambliu.",
+    context: ["Absoliučiais skaičiais metinis vidurkis pakyla nuo {baseAbs} °C iki {futAbs} °C. Greičiausiai traukiasi šaltasis metų galas: {frostDelta} šalnų naktų ir {iceDelta} ledo dienų per metus, palyginti su {hotDelta} karštomis dienomis.", "Tai viso meto poslinkis, o ne tik karštesnė vasara — nuo {baseAbs} °C iki {futAbs} °C metiniu vidurkiu, su {frostDelta} šalnų naktimis, {iceDelta} ledo dienomis ir {hotDelta} karštomis dienomis per metus.", "Labiausiai pasislenka {season}: nuo maždaug {seasonBase} °C iki {seasonFut} °C — tai {seasonDelta} °C vien šiuo metų laiku. Metinis vidurkis {futAbs} °C išlygina būtent tokį netolygumą.", "{models} modelių pjūviu metinė reikšmė patenka tarp {low} °C ir {high} °C, ir ši sklaida yra sąžininga atsakymo dalis. Abiejuose galuose mieste {city} šalnų naktys keičiasi {frostDelta} per metus, o karštos dienos {hotDelta}."],
     headline: "Metinis atšilimas iki 2031–2050 m.",
     agreeLine: "sutaria {pct} % iš {models} modelių · {category} atšilimas",
     stripesNote: "Kiekviena juostelė = vieni metai palyginti su 1991–2020 m. vidurkiu",
@@ -91,6 +95,7 @@ export const lt: ClimateChangeDict = {
   heatRisk: {
     h1: "Būsima karščio rizika mieste {city}",
     lead: "Prognozuojama, kad iki 2031–2050 m. {city} ({country}) patirs maždaug {hotFut} karštų dienų (virš 30 °C) ir {tropFut} tropinių naktų (virš 20 °C) per metus — palyginti su {hotBase} ir {tropBase} 1991–2020 m. baziniu laikotarpiu. Prognozuojama karščio ekspozicija: {heatClass}. Remiantis {models} modelių ansambliu.",
+    context: ["Našta gula ant naktų ne mažiau nei ant dienų, todėl vėsinimo poreikis kinta {cddPct}, o šildymo — {hddPct}. Šalnų naktys kinta {frostDelta} per metus, ledo dienos — {iceDelta}, tad šaltasis sezonas nebeatsveria šiltojo.", "Šį apkrovos lygį sunkų daro būtent naktys: vėsinimo poreikis {cddPct} prieš {hddPct} šildymui ir {frostDelta} šalnų naktų per metus — metai mieste {city} netenka savo šaltojo balasto, o karštoji jų pusė auga.", "Abu skaičiai skaitomi kartu: karštos dienos eina nuo {hotBase} iki {hotFut} per metus, tropinės naktys — nuo {tropBase} iki {tropFut}. Būtent antrasis lemia, ar karščio banga mieste {city} po sutemų apskritai atlėgsta.", "{models} modeliai karštų dienų pokytį deda tarp {low} ir {high} per metus, ir tai yra sąžiningas šio vertinimo plotis. Šalia to tropinės naktys keičiasi {tropDelta} per metus, o šalnų naktys {frostDelta}."],
     exposureLabel: "Prognozuojama karščio ekspozicija iki 2031–2050 m.",
     exposureIn: "Mieste {city} {note}.",
     hotDaysUnit: "karštos dienos / m.",
@@ -98,7 +103,7 @@ export const lt: ClimateChangeDict = {
     typicalYear: "Tipiniai metai mieste {city}: dabar ir amžiaus vidurys",
     indicators: "Karščio ir šalčio rodikliai",
     agreeTitle: "Kiek modeliai sutaria dėl karštų dienų?",
-    agreeBody: "Pagal {models} modelius karštų dienų per metus pokytis svyruoja nuo {low} iki {high}. Juosta rodo šią sklaidą su pažymėtu ansamblio vidurkiu.",
+    agreeBody: "{models} modelių pjūviu karštų dienų pokytis mieste {city} siekia nuo {low} iki {high} per metus, kai ansamblio vidurkis yra {hotDelta}. Juosta rodo šią sklaidą.",
     faq: [
       { q: "Kiek karštų dienų turės {city} iki 2050 m.?", a: "Prognozuojama, kad {city} iki 2031–2050 m. pasieks maždaug {hotFut} karštų dienų per metus (virš 30 °C), palyginti su {hotBase} 1991–2020 m. baziniu laikotarpiu — pokytis {hotDelta} per metus (modelių intervalas nuo {low} iki {high})." },
       { q: "Ar naktys mieste {city} taps karštesnės?", a: "Taip. Prognozuojama, kad tropinių naktų (išliekančių virš 20 °C) skaičius pasikeis maždaug {tropDelta} per metus, nuo {tropBase} iki {tropFut} — šiltos naktys suteikia kūnui mažiau galimybių atsigauti karščio bangų metu." },
@@ -109,13 +114,14 @@ export const lt: ClimateChangeDict = {
   rainfall: {
     h1: "Ar {city} taps drėgnesnis, ar sausesnis?",
     lead: "Prognozuojama, kad iki 2031–2050 m. {city} ({country}) taps {direction}: metiniai krituliai keičiasi maždaug {annPct} ({base} → {fut} mm/m.), o gausių liūčių dienų skaičius keičiasi {heavyDelta} per metus. Sezoninis balansas kinta net ten, kur metinė suma beveik nesikeičia. Remiantis {models} modelių ansambliu.",
+    context: ["Kada per metus lyja, svarbu ne mažiau nei kiek prilyja: {seasonList}. Lietingiausia metų diena kinta {rxDelta} mm, todėl panaši metinė suma gali ateiti mažesniu skaičiumi, bet smarkesnių liūčių.", "Sezoninis pasiskirstymas miestui {city} atrodo taip: {seasonList} — o kadangi lietingiausia metų diena kinta {rxDelta} mm, intensyvumas juda nepriklausomai nuo sumos.", "Bendra suma ir liūtys čia juda nepriklausomai: metinė reikšmė eina nuo maždaug {base} mm iki {fut} mm, o dienos su 20 mm ar daugiau keičiasi {heavyDelta} per metus. Nepakitusi suma vis tiek gali slėpti lietingesnę piko dieną.", "{models} modeliai metinį pokytį įrėmina tarp {low} ir {high} mm, todėl kryptis sveria daugiau nei tikslus skaičius. Smarkaus lietaus dienos mieste {city} keičiasi {heavyDelta} per metus, o lietingiausia metų diena {rxDelta} mm."],
     headline: "Metiniai krituliai iki 2031–2050 m.",
     directionLine: "{direction} · sutaria {pct} % iš {models} modelių dėl krypties",
     seasonShift: "Sezoninis kritulių poslinkis",
-    seasonShiftNote: "Mėlyna = drėgniau, gintarinė = sausiau. Poslinkis link drėgnesnių žiemų ir sausesnių vasarų (arba atvirkščiai) pertvarko vandens tiekimą ir sausros riziką net tada, kai metinė suma atrodo nepakitusi.",
+    seasonShiftNote: "Mėlyna = drėgniau, gintarinė = sausiau. Mieste {city} labiausiai pasislenka ketvirtis {shiftSeason} — {shiftPct}, esant metiniam pokyčiui {annPct}; taip pasiskirstymas pasislenka, nors suma beveik nejuda.",
     indicators: "Kritulių ir intensyvumo rodikliai",
     totalVsIntensity: "Suma prieš intensyvumą",
-    totalVsIntensityNote: "Net kai metinė suma beveik nesikeičia, lietus gali kristi rečiau, bet stipresnėmis liūtimis. Lyginant tipinius metus dabar ir amžiaus viduryje:",
+    totalVsIntensityNote: "{city} pereina nuo maždaug {base} mm kritulių per metus prie {fut} mm, o lietingiausia atskira diena keičiasi {rxDelta} mm. Tipiniai metai dabar ir amžiaus viduryje palyginti:",
     wetter: "drėgnesnis", drier: "sausesnis", aboutSame: "bendrai maždaug toks pat drėgnas",
     faq: [
       { q: "Ar {city} taps drėgnesnis, ar sausesnis iki 2050 m.?", a: "Prognozuojama, kad {city} taps {direction} — metiniai krituliai keičiasi maždaug {annPct} iki 2031–2050 m., nuo maždaug {base} mm iki {fut} mm per metus (modelių intervalas nuo {low} iki {high} mm)." },

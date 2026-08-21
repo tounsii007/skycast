@@ -16,6 +16,7 @@ import { beachStrings, hasBeachLocale } from "@/lib/seo/beach-i18n";
 import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
 import { localizedBlurb } from "@/lib/seo/blurb-i18n";
 import { beachDescOverride } from "@/lib/seo/beach-desc-overrides";
+import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { trailLd, faqLd, geoPlaceLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -206,6 +207,8 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   const locBlurb = r.blurb ? localizedBlurb(r.blurb, lang) : "";
   // A hand-written lead sentence (per beach, per language) reads more naturally than the generic
   // "{name} is known for {blurb}." template; fall back to that template when there's no override.
+  // Evergreen, per-beach context: sun angle, daylight — see city-vertical-context.ts.
+  const sunContext = cityVerticalContext("beach", lang as never, { name, lat: r.lat, countryCode: r.countryCode });
   const descOverride = beachDescOverride(slug, lang, name);
   const leadSentence = descOverride ?? (r.blurb ? t("blurbLead", { name, blurb: locBlurb, country }) : undefined);
   const placeDesc = leadSentence;
@@ -257,6 +260,9 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
       {leadSentence && <p className="text-sm font-medium text-ink">{leadSentence}</p>}
       <p className="text-sm text-ink-soft">{summary}</p>
       <p className="text-sm text-ink-soft">{seasonText}</p>
+      {/* Evergreen, per-beach sun geometry. The hand-written lead sentence above covers 1,213 of
+          the 2,405 curated beaches; this covers ALL of them and never repeats the live numbers. */}
+      {sunContext && <p className="text-sm leading-relaxed text-ink-soft">{sunContext}</p>}
 
       {/* Single native in-article unit right after the hero + intro — the only ad on
           this SEO landing page (keeps the animated hero uncluttered). */}

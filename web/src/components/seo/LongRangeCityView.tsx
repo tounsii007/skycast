@@ -25,6 +25,7 @@ import { DayRangeChart } from "@/components/seo/DayRangeChart";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
+import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 
 const round = (n: number) => Math.round(n);
 const dShort = (iso: string, bcp: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { day: "numeric", month: "short", timeZone: "UTC" });
@@ -131,6 +132,8 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
     faqLd(faqs),
   ]);
 
+  // Evergreen, per-place context (place-sun-geometry.ts) — see city-vertical-context.ts.
+  const sunContext = cityVerticalContext("longrange", lang as never, city);
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
@@ -147,6 +150,9 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
       <header>
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{s("h1", { city: cityLoc })}</h1>
         <p className="mt-2 text-sm text-ink-soft">{summary}</p>
+        {/* Evergreen, per-place paragraph: how much of a 35-day outlook is simply the season
+            turning at this latitude. Derived from geometry — see city-vertical-context.ts. */}
+        {sunContext && <p className="mt-2 text-sm leading-relaxed text-ink-soft">{sunContext}</p>}
       </header>
 
       <section className="rounded-3xl glass p-5" aria-label={s("dayByDay")}>

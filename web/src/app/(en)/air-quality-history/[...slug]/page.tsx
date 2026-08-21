@@ -8,6 +8,7 @@ import { microNicheRobots } from "@/lib/seo/robots";
 import { getAirHistoryCached } from "@/lib/seo/air-cached";
 import { hasAirHistoryData } from "@/lib/seo/data-quality";
 import { SITE_URL } from "@/lib/site";
+import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { aht, airHistoryLanguages } from "@/lib/seo/air-history-i18n";
 import { OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     robots,
     title,
     description,
-    alternates: robots ? { canonical } : { canonical, languages: airHistoryLanguages(path, SITE_URL) },
+    alternates: robots ? { canonical } : { canonical, languages: cityHreflang(airHistoryLanguages(path, SITE_URL), city) },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(city.name, country, "en", title, { kind: "airHistory", cc: city.countryCode }) },
     twitter: { card: "summary_large_image", title, description, images: ogCityImage(city.name, country, "en", title, { kind: "airHistory", cc: city.countryCode }) },
   };

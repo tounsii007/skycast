@@ -27,6 +27,8 @@ export const tr: ClimateChangeDict = {
   method: {
     title: "Bu projeksiyonlar nasıl hazırlanıyor",
     body: "Değerler, {models} adet yüksek çözünürlüklü CMIP6 iklim modelinden oluşan bir topluluk kullanılarak 2031–2050 gelecek dönemini 1991–2020 WMO referans dönemiyle karşılaştırır; modeller yaklaşık 10 km'ye istatistiksel olarak ölçek küçültülmüş ve ERA5-Land'e göre sapma düzeltmesi yapılmıştır. Her gösterge her model için ayrı ayrı hesaplanır ve ardından model bazındaki değişim ortalanır — önce farkın alınması her modelin sistematik sapmasını yok eder, dolayısıyla öngörülen değişim tek bir modelin mutlak değerinden çok daha sağlamdır. Her kartta gösterilen “model aralığı”, tekil modeller arasındaki yayılımdır ve belirsizliğin dürüst bir ölçüsüdür; “uyum” ise kaç modelin değişimin yönünde hemfikir olduğudur. Projeksiyonlar, belirli bir yıla dönük bir tahmin değil, akla yatkın bir yüzyıl ortası iklimini tanımlar.",
+    summary: "Değerler, {models} adet ölçeği küçültülmüş CMIP6 iklim modelinden oluşan bir topluluk kullanılarak 2031–2050 dönemini 1991–2020 WMO referans dönemiyle karşılaştırır. Projeksiyonlar, belirli bir yıla dönük bir tahmin değil, akla yatkın bir yüzyıl ortası iklimini tanımlar.",
+    readMore: "Yöntemin tamamı",
   },
   explore: { title: "{city} şehrini keşfedin", currentClimate: "Güncel iklim ve rekorlar", forecast: "Hava tahmini", bestTime: "Ziyaret için en iyi zaman" },
   footer: {
@@ -55,12 +57,13 @@ export const tr: ClimateChangeDict = {
   future: {
     h1: "2050'ye kadar {city} şehrinde iklim değişikliği",
     lead: "2031–2050'ye kadar {country} ülkesindeki {city} şehrinin, 1991–2020 referansına kıyasla yaklaşık {delta} °C ısınması öngörülüyor — {category} bir ısınma — yılda {hotDays} daha fazla sıcak gün ve yaklaşık {precipPct} yıllık yağış değişimiyle birlikte. {models} modelli bir iklim topluluğuna dayanmaktadır.",
+    context: ["Değişim yıl içine eşit dağılmaz: en çok {season} ısınır, {seasonDelta} °C kadar; don geceleri ise yılda {frostDelta} değişir. Soğutma talebi {cddPct}, ısıtma talebi {hddPct} oranında değişir — ikisi birlikte, {city} şehrindeki bir binanın gerçekten hissettiği şeydir.", "Yıllık rakamın altında {city} mevsim mevsim kayar: {season} döneminde {seasonDelta} °C, yılda {tropDelta} tropikal gece ve {frostDelta} don gecesi. Soğutma talebi {cddPct}, ısıtma talebi {hddPct} oranında değişir.", "Sıcaklık işin yalnızca yarısı: yıllık yağış yaklaşık {precipBase} mm'den {precipFut} mm'ye kayarken, sıcak gün sayısı yılda {hotBase} günden {hotFut} güne çıkıyor. {city} şehrinde ikisi birlikte hareket ediyor ve ısınmayı hissedilir kılan tam da bu birleşim.", "Enerji tarafını iki sayı belirliyor: soğutma ihtiyacı {cddPct}, ısıtma ihtiyacı ise {hddPct} değişiyor. Arkalarında yılda {hotBase} sıcak gün var; bu sayı {hotFut} güne çıkıyor ve don geceleri {frostDelta} değişiyor."],
     headlineWarming: "2031–2050'ye kadar öngörülen ısınma",
     vsBaseline: "1991–2020'ye göre",
     modelRangeLine: "Model aralığı {low}°C ila {high}°C · {models} modelin %{pct} kadarı hemfikir · {category} ısınma",
     whatChanges: "{city} şehrinde neler değişiyor",
     trajectoryTitle: "Yıllık sıcaklık, 1991 → 2050",
-    trajectoryNote: "Kesikli çizgiler, 1991–2020 referans ortalamasını ({baseline}°C) ve 2031–2050 öngörülen ortalamasını ({future}°C) gösterir. Karşılaştırmanın net bir referans-gelecek kıyaslaması olması için 2021–2030 on yılı çıkarılmıştır.",
+    trajectoryNote: "Kesik çizgiler {city} için 1991–2020 referans ortalamasını ({baseline} °C) ve 2031–2050 öngörülen ortalamasını ({future} °C) gösterir; aradaki {delta} °C bu sayfanın konusudur. Karşılaştırmanın net bir referans-gelecek kıyaslaması olması için 2021–2030 on yılı çıkarılmıştır.",
     seasonTitle: "En çok hangi mevsim ısınıyor",
     faq: [
       { q: "{city} 2050'ye kadar daha mı sıcak olacak?", a: "Evet. 2031–2050'ye kadar {city} şehrinde yıllık ortalama sıcaklığın, 1991–2020 referansına kıyasla yaklaşık {delta} °C yükselmesi öngörülüyor (model aralığı {low} ila {high} °C); {models} modelli bir iklim topluluğuna dayanır — {category} bir ısınma." },
@@ -72,6 +75,7 @@ export const tr: ClimateChangeDict = {
   temperature: {
     h1: "{city} ne kadar daha sıcak olacak?",
     lead: "2031–2050'ye kadar {country} ülkesindeki {city} şehrinin, 1991–2020 referansına kıyasla yaklaşık {delta} °C daha sıcak olması öngörülüyor — {category} bir ısınma, en güçlü artış ise {season} mevsiminde. {models} modelli bir iklim topluluğuna dayanmaktadır.",
+    context: ["Mutlak değerlerle yıllık ortalama {baseAbs} °C'den {futAbs} °C'ye çıkar. Yılın soğuk ucu en hızlı geriler: yılda {frostDelta} don gecesi ve {iceDelta} buzlu gün, buna karşılık {hotDelta} sıcak gün.", "Bu, yalnızca daha sıcak bir yaz değil, tüm yılın kaymasıdır — yıllık ortalamada {baseAbs} °C'den {futAbs} °C'ye, yılda {frostDelta} don gecesi, {iceDelta} buzlu gün ve {hotDelta} sıcak günle.", "En çok {season} kayıyor: yaklaşık {seasonBase} °C'den {seasonFut} °C'ye — yani yalnızca bu mevsimde {seasonDelta} °C. {futAbs} °C'lik yıllık ortalama tam da bu tür bir dengesizliği ortalıyor.", "{models} model boyunca yıllık değer {low} °C ile {high} °C arasında kalıyor ve bu yayılım yanıtın dürüst kısmı. Her iki uçta da {city} şehrinde don geceleri yılda {frostDelta}, sıcak günler ise {hotDelta} değişiyor."],
     headline: "2031–2050'ye kadar yıllık ısınma",
     agreeLine: "{models} modelin %{pct} kadarı hemfikir · {category} ısınma",
     stripesNote: "Her şerit = bir yılın 1991–2020 ortalamasına göre değeri",
@@ -91,6 +95,7 @@ export const tr: ClimateChangeDict = {
   heatRisk: {
     h1: "{city} şehrinde gelecekteki sıcaklık riski",
     lead: "2031–2050'ye kadar {country} ülkesindeki {city} şehrinin, yılda yaklaşık {hotFut} sıcak gün (30 °C üzeri) ve {tropFut} tropik gece (20 °C üzeri) görmesi öngörülüyor — 1991–2020 referansındaki {hotBase} ve {tropBase} değerlerinden artarak. Öngörülen sıcaklık maruziyeti: {heatClass}. {models} modelli bir topluluğa dayanmaktadır.",
+    context: ["Yük gündüzler kadar geceleri de zorlar; bu yüzden soğutma talebi {cddPct} değişirken ısıtma talebi {hddPct} oranında hareket eder. Don geceleri yılda {frostDelta}, buzlu günler {iceDelta} değişir; böylece soğuk mevsim sıcak mevsimi dengelemeyi bırakır.", "Bu maruziyet düzeyini ağırlaştıran şey gecelerdir: {hddPct} ısıtma talebine karşılık {cddPct} soğutma talebi ve yılda {frostDelta} don gecesi — {city} şehrinin yılı, sıcak yarısı büyürken soğuk safrasını yitirir.", "İki sayı birlikte okunur: sıcak günler yılda {hotBase} günden {hotFut} güne, tropik geceler {tropBase} geceden {tropFut} geceye gidiyor. {city} şehrindeki bir sıcak dönemin karanlık bastıktan sonra gevşeyip gevşemeyeceğine ikinci sayı karar veriyor.", "{models} model, sıcak günlerdeki değişimi yılda {low} ile {high} arasına yerleştiriyor; bu, tahminin dürüst genişliği. Bunun yanında tropik geceler yılda {tropDelta}, don geceleri ise {frostDelta} değişiyor."],
     exposureLabel: "2031–2050'ye kadar öngörülen sıcaklık maruziyeti",
     exposureIn: "{city} şehrinde {note}.",
     hotDaysUnit: "sıcak gün / yıl",
@@ -98,7 +103,7 @@ export const tr: ClimateChangeDict = {
     typicalYear: "{city} şehrinde tipik bir yıl: şimdi ve yüzyıl ortası",
     indicators: "Sıcak ve soğuk göstergeleri",
     agreeTitle: "Modeller sıcak günler konusunda ne kadar hemfikir?",
-    agreeBody: "{models} model arasında yıllık sıcak gün değişimi {low} ila {high} aralığındadır. Çubuk, bu yayılımı topluluk ortalaması işaretlenmiş olarak gösterir.",
+    agreeBody: "{models} model boyunca {city} şehri için sıcak günlerdeki değişim yılda {low} ile {high} arasında uzanır; topluluk ortalaması {hotDelta}. Çubuk bu yayılımı gösterir.",
     faq: [
       { q: "{city} 2050'ye kadar kaç sıcak güne sahip olacak?", a: "{city} şehrinin 2031–2050'ye kadar yılda yaklaşık {hotFut} sıcak güne (30 °C üzeri) ulaşması öngörülüyor; 1991–2020 referansındaki {hotBase} değerinden artarak — yılda {hotDelta}'lik bir değişim (model aralığı {low} ila {high})." },
       { q: "{city} şehrinde geceler daha mı sıcak olacak?", a: "Evet. Tropik gecelerin (20 °C üzerinde kalan) yılda yaklaşık {tropDelta} kadar, {tropBase}'den {tropFut}'a değişmesi öngörülüyor — sıcak geceler, sıcak hava dalgaları sırasında bedene toparlanma şansını daha az veriyor." },
@@ -109,13 +114,14 @@ export const tr: ClimateChangeDict = {
   rainfall: {
     h1: "{city} daha mı yağışlı yoksa daha mı kurak olacak?",
     lead: "2031–2050'ye kadar {country} ülkesindeki {city} şehrinin {direction} olması öngörülüyor: yıllık yağış yaklaşık {annPct} değişirken ({base} → {fut} mm/yıl), şiddetli sağanak günleri yılda {heavyDelta} kadar değişiyor. Yıllık toplam neredeyse hiç değişmese bile mevsimsel denge kayıyor. {models} modelli bir topluluğa dayanmaktadır.",
+    context: ["Yılın yağmurunun ne zaman düştüğü, ne kadar düştüğü kadar önemlidir: {seasonList}. Yılın en yağışlı günü {rxDelta} mm değişir; böylece benzer bir yıllık toplam, daha az ama daha sert sağanaklarla gelebilir.", "{city} için mevsimsel dağılım şöyledir: {seasonList} — ve yılın en yağışlı günü {rxDelta} mm değiştiği için şiddet, toplamdan bağımsız hareket eder.", "Toplam ile sağanaklar burada birbirinden bağımsız hareket ediyor: yıllık değer yaklaşık {base} mm'den {fut} mm'ye giderken, 20 mm ve üzeri yağışlı günler yılda {heavyDelta} değişiyor. Değişmeyen bir toplam yine de daha yağışlı bir zirve günü gizleyebilir.", "{models} model yıllık değişimi {low} ile {high} mm arasına çerçeveliyor; bu yüzden yön, kesin sayıdan daha fazla ağırlık taşıyor. {city} şehrinde şiddetli yağışlı günler yılda {heavyDelta}, yılın en yağışlı günü ise {rxDelta} mm değişiyor."],
     headline: "2031–2050'ye kadar yıllık yağış",
     directionLine: "{direction} · {models} modelin %{pct} kadarı yön konusunda hemfikir",
     seasonShift: "Mevsimsel yağış kayması",
-    seasonShiftNote: "Mavi = daha yağışlı, kehribar = daha kurak. Daha yağışlı kışlara ve daha kurak yazlara (ya da tersine) doğru bir kayma, yıllık toplam değişmemiş görünse bile su tedariğini ve kuraklık riskini yeniden biçimlendirir.",
+    seasonShiftNote: "Mavi = daha yağışlı, kehribar = daha kurak. {city} şehrinde en çok {shiftSeason} çeyreği kayar, {shiftPct} ile; yıllık değişim ise {annPct}. Toplam neredeyse yerinde dururken dağılım böyle kayabilir.",
     indicators: "Yağış ve yoğunluk göstergeleri",
     totalVsIntensity: "Toplam ve yoğunluk",
-    totalVsIntensityNote: "Yıllık toplam neredeyse hiç değişmese bile yağmur daha az ama daha şiddetli sağanaklar hâlinde düşebilir. Tipik yılı şimdi ve yüzyıl ortasında karşılaştırırsak:",
+    totalVsIntensityNote: "{city} yılda yaklaşık {base} mm yağıştan {fut} mm'ye geçerken, en yağışlı tek günü {rxDelta} mm değişir. Bugünün ve yüzyıl ortasının tipik yılı karşılaştırmalı:",
     wetter: "daha yağışlı", drier: "daha kurak", aboutSame: "genel olarak aşağı yukarı aynı yağışlılıkta",
     faq: [
       { q: "{city} 2050'ye kadar daha mı yağışlı yoksa daha mı kurak olacak?", a: "{city} şehrinin {direction} olması öngörülüyor — yıllık yağış 2031–2050'ye kadar yaklaşık {annPct} değişiyor, yılda kabaca {base} mm'den {fut} mm'ye (model aralığı {low} ila {high} mm)." },

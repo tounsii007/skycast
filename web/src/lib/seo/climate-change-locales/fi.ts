@@ -27,6 +27,8 @@ export const fi: ClimateChangeDict = {
   method: {
     title: "Miten nämä projektiot on tehty",
     body: "Luvut vertaavat tulevaisuuden jaksoa 2031–2050 WMO:n vertailukauteen 1991–2020 käyttäen ensembleä, jossa on {models} korkearesoluutioista CMIP6-ilmastomallia, jotka on tilastollisesti alaskaalattu noin 10 km:n tarkkuuteen ja harhakorjattu ERA5-Land-aineistoon. Jokainen indikaattori lasketaan erikseen kullekin mallille, minkä jälkeen mallikohtainen muutos keskiarvoistetaan — erotuksen laskeminen ensin kumoaa kunkin mallin systemaattisen harhan, joten projisoitu muutos on paljon vankempi kuin yhdenkään yksittäisen mallin absoluuttinen arvo. Kussakin kortissa näkyvä ”mallien vaihteluväli” on yksittäisten mallien välinen hajonta, rehellinen epävarmuuden mitta; ”yksimielisyys” kertoo, kuinka moni niistä on samaa mieltä muutoksen suunnasta. Projektiot kuvaavat uskottavaa vuosisadan puolivälin ilmastoa, eivät minkään yksittäisen vuoden ennustetta.",
+    summary: "Luvut vertaavat jaksoa 2031–2050 WMO:n vertailukauteen 1991–2020 käyttäen ensembleä, jossa on {models} alaskaalattua CMIP6-ilmastomallia. Projektiot kuvaavat uskottavaa vuosisadan puolivälin ilmastoa, eivät minkään yksittäisen vuoden ennustetta.",
+    readMore: "Koko menetelmä",
   },
   explore: { title: "Tutustu kohteeseen {city}", currentClimate: "Nykyilmasto ja ennätykset", forecast: "Sääennuste", bestTime: "Paras matkustusaika" },
   footer: {
@@ -55,12 +57,13 @@ export const fi: ClimateChangeDict = {
   future: {
     h1: "Ilmastonmuutos kaupungissa {city} vuoteen 2050 mennessä",
     lead: "Vuosiin 2031–2050 mennessä {city}, {country} lämpenee ennusteiden mukaan noin {delta} °C verrattuna vertailukauteen 1991–2020 — {category} lämpeneminen — jolloin hellepäiviä on {hotDays} enemmän vuodessa ja vuosisademäärä muuttuu noin {precipPct}. Perustuu {models} mallin ilmastoensembleen.",
+    context: ["Muutos ei jakaudu tasaisesti vuoden yli: eniten lämpenee {season}, {seasonDelta} °C, kun taas pakkasöiden määrä muuttuu {frostDelta} vuodessa. Jäähdytystarve muuttuu {cddPct} ja lämmitystarve {hddPct} — yhdessä juuri tämän rakennus kohteessa {city} todella tuntee.", "Vuosiluvun alla {city} siirtyy vuodenaika kerrallaan: {seasonDelta} °C {season}, {tropDelta} trooppista yötä ja {frostDelta} pakkasyötä vuodessa. Jäähdytystarve muuttuu {cddPct}, lämmitystarve {hddPct}.", "Lämpötila on vain puolet asiasta: vuosisadanta siirtyy noin {precipBase} millimetristä {precipFut} millimetriin, ja hellepäivien määrä {hotBase} päivästä {hotFut} päivään vuodessa. Kaupungissa {city} molemmat liikkuvat yhdessä, ja juuri tuo yhdistelmä tekee lämpenemisestä tuntuvan.", "Energiapuolen ratkaisee kaksi lukua: jäähdytystarve muuttuu {cddPct} ja lämmitystarve {hddPct}. Niiden takana on {hotBase} hellepäivää vuodessa, jotka nousevat {hotFut} päivään, sekä {frostDelta} pakkasyön muutos."],
     headlineWarming: "Projisoitu lämpeneminen vuosiin 2031–2050 mennessä",
     vsBaseline: "vs. 1991–2020",
     modelRangeLine: "Mallien vaihteluväli {low} °C – {high} °C · {pct} % {models} mallista samaa mieltä · {category} lämpeneminen",
     whatChanges: "Mikä muuttuu kaupungissa {city}",
     trajectoryTitle: "Vuoden lämpötila, 1991 → 2050",
-    trajectoryNote: "Katkoviivat osoittavat vertailukauden 1991–2020 keskiarvon ({baseline} °C) ja jakson 2031–2050 projisoidun keskiarvon ({future} °C). Vuosikymmen 2021–2030 jätetään pois, jotta vertailu on selkeä vertailukauden ja tulevaisuuden vastakkainasettelu.",
+    trajectoryNote: "Katkoviivat merkitsevät vertailukauden 1991–2020 keskiarvon ({baseline} °C) ja projisoidun 2031–2050 keskiarvon ({future} °C) kaupungille {city} — niiden välinen {delta} °C on tämän sivun aihe. Vuosikymmen 2021–2030 jätetään pois, jotta vertailu on selkeä vertailukauden ja tulevaisuuden vastakkainasettelu.",
     seasonTitle: "Mikä vuodenaika lämpenee eniten",
     faq: [
       { q: "Lämpeneekö {city} vuoteen 2050 mennessä?", a: "Kyllä. Vuosiin 2031–2050 mennessä kaupungin {city} vuoden keskilämpötila nousee ennusteiden mukaan noin {delta} °C verrattuna vertailukauteen 1991–2020 (mallien vaihteluväli {low}–{high} °C), perustuen {models} mallin ilmastoensembleen — {category} lämpeneminen." },
@@ -72,6 +75,7 @@ export const fi: ClimateChangeDict = {
   temperature: {
     h1: "Kuinka paljon lämpimämmäksi {city} muuttuu?",
     lead: "Vuosiin 2031–2050 mennessä {city}, {country} on ennusteiden mukaan noin {delta} °C lämpimämpi kuin vertailukaudella 1991–2020 — {category} lämpeneminen, ja voimakkain nousu kaudella {season}. Perustuu {models} mallin ilmastoensembleen.",
+    context: ["Absoluuttisesti vuosikeskiarvo nousee {baseAbs} °C:sta {futAbs} °C:seen. Vuoden kylmä pää antaa nopeimmin periksi: {frostDelta} pakkasyötä ja {iceDelta} jääpäivää vuodessa, kun kuumia päiviä on {hotDelta}.", "Kyse on koko vuoden siirtymästä eikä pelkästään kuumemmasta kesästä — {baseAbs} °C:sta {futAbs} °C:seen vuosikeskiarvossa, {frostDelta} pakkasyötä, {iceDelta} jääpäivää ja {hotDelta} kuumaa päivää vuodessa.", "Eniten liikkuu {season}: noin {seasonBase} °C:sta {seasonFut} °C:seen — eli {seasonDelta} °C pelkästään tuona vuodenaikana. Vuosikeskiarvo {futAbs} °C tasoittaa juuri tällaisen epätasaisuuden.", "{models} mallin joukossa vuosiluku asettuu välille {low} °C – {high} °C, ja tuo hajonta on vastauksen rehellinen osa. Kummassakin päässä pakkasyöt muuttuvat kaupungissa {city} {frostDelta} vuodessa ja hellepäivät {hotDelta}."],
     headline: "Vuotuinen lämpeneminen vuosiin 2031–2050 mennessä",
     agreeLine: "{pct} % {models} mallista samaa mieltä · {category} lämpeneminen",
     stripesNote: "Jokainen raita = yksi vuosi verrattuna kauden 1991–2020 keskiarvoon",
@@ -91,6 +95,7 @@ export const fi: ClimateChangeDict = {
   heatRisk: {
     h1: "Tuleva helleriski kaupungissa {city}",
     lead: "Vuosiin 2031–2050 mennessä {city}, {country} saa ennusteiden mukaan noin {hotFut} hellepäivää (yli 30 °C) ja {tropFut} trooppista yötä (yli 20 °C) vuodessa — kun vertailukaudella 1991–2020 niitä oli {hotBase} ja {tropBase}. Projisoitu helteelle altistuminen: {heatClass}. Perustuu {models} mallin ensembleen.",
+    context: ["Rasitus kohdistuu yhtä lailla öihin kuin päiviin, ja siksi jäähdytystarve muuttuu {cddPct} lämmitystarpeen liikkuessa {hddPct}. Pakkasyöt muuttuvat {frostDelta} vuodessa ja jääpäivät {iceDelta}, joten kylmä vuodenaika ei enää tasapainota lämmintä.", "Tämän altistustason raskaaksi tekevät yöt: jäähdytystarve {cddPct} lämmitystarvetta {hddPct} vasten ja {frostDelta} pakkasyötä vuodessa — vuosi kohteessa {city} menettää kylmän painolastinsa samalla kun sen kuuma puolisko kasvaa.", "Kaksi lukua luetaan yhdessä: hellepäivät kulkevat {hotBase} päivästä {hotFut} päivään vuodessa ja trooppiset yöt {tropBase} yöstä {tropFut} yöhön. Jälkimmäinen ratkaisee, hellittääkö helle kaupungissa {city} lainkaan pimeän tultua.", "{models} mallia asettaa hellepäivien muutoksen välille {low}–{high} vuodessa, mikä on arvion rehellinen leveys. Sen rinnalla trooppiset yöt muuttuvat {tropDelta} vuodessa ja pakkasyöt {frostDelta}."],
     exposureLabel: "Projisoitu helteelle altistuminen vuosiin 2031–2050 mennessä",
     exposureIn: "Kaupungissa {city} {note}.",
     hotDaysUnit: "hellepäivää / v",
@@ -98,7 +103,7 @@ export const fi: ClimateChangeDict = {
     typicalYear: "Tyypillinen vuosi kaupungissa {city}: nyt vs. vuosisadan puoliväli",
     indicators: "Helle- ja kylmyysindikaattorit",
     agreeTitle: "Kuinka yksimielisiä mallit ovat hellepäivistä?",
-    agreeBody: "{models} mallin välillä hellepäivien vuotuinen muutos vaihtelee {low}:sta {high}:een. Palkki näyttää tämän hajonnan ja ensemblen keskiarvon merkittynä.",
+    agreeBody: "{models} mallin joukossa hellepäivien muutos kaupungissa {city} ulottuu välille {low}–{high} vuodessa, ensemblekeskiarvon ollessa {hotDelta}. Palkki näyttää tuon hajonnan.",
     faq: [
       { q: "Kuinka monta hellepäivää kaupungissa {city} on vuonna 2050?", a: "Kaupunki {city} yltää ennusteiden mukaan noin {hotFut} hellepäivään vuodessa (yli 30 °C) vuosiin 2031–2050 mennessä, kun vertailukaudella 1991–2020 niitä oli {hotBase} — muutos on {hotDelta} vuodessa (mallien vaihteluväli {low}–{high})." },
       { q: "Muuttuvatko yöt lämpimämmiksi kaupungissa {city}?", a: "Kyllä. Trooppisten öiden (pysyvät yli 20 °C:ssa) määrä muuttuu ennusteiden mukaan noin {tropDelta} vuodessa, {tropBase}:sta {tropFut}:ään — lämpimät yöt antavat elimistölle vähemmän mahdollisuuksia toipua hellejaksojen aikana." },
@@ -109,13 +114,14 @@ export const fi: ClimateChangeDict = {
   rainfall: {
     h1: "Muuttuuko {city} sateisemmaksi vai kuivemmaksi?",
     lead: "Vuosiin 2031–2050 mennessä {city}, {country} muuttuu ennusteiden mukaan {direction}: vuosisademäärä muuttuu noin {annPct} ({base} → {fut} mm/v), samalla kun rankkasadepäivät muuttuvat {heavyDelta} vuodessa. Kausittainen tasapaino muuttuu silloinkin, kun vuosisumma tuskin liikkuu. Perustuu {models} mallin ensembleen.",
+    context: ["Se, milloin vuoden sade tulee, painaa yhtä paljon kuin sen määrä: {seasonList}. Vuoden sateisin päivä muuttuu {rxDelta} mm, joten sama vuosisumma voi tulla harvempina mutta rajumpina ryöppyinä.", "Kohteen {city} kausijakauma on {seasonList} — ja kun vuoden sateisin päivä muuttuu {rxDelta} mm, voimakkuus liikkuu kokonaismäärästä riippumatta.", "Kokonaissumma ja rankkasateet liikkuvat täällä toisistaan riippumatta: vuosiluku kulkee noin {base} millimetristä {fut} millimetriin, ja päivät joina sataa vähintään 20 mm muuttuvat {heavyDelta} vuodessa. Muuttumaton summa voi silti kätkeä märemmän huippupäivän.", "{models} mallia rajaa vuosimuutoksen välille {low}–{high} mm, joten suunta painaa enemmän kuin tarkka luku. Rankkasadepäivät muuttuvat kaupungissa {city} {heavyDelta} vuodessa ja vuoden sateisin päivä {rxDelta} mm."],
     headline: "Vuosisademäärä vuosiin 2031–2050 mennessä",
     directionLine: "{direction} · {pct} % {models} mallista samaa mieltä suunnasta",
     seasonShift: "Kausittainen sademäärän muutos",
-    seasonShiftNote: "Sininen = sateisempi, keltainen = kuivempi. Siirtymä kohti sateisempia talvia ja kuivempia kesiä (tai päinvastoin) muokkaa vesihuoltoa ja kuivuusriskiä silloinkin, kun vuosisumma näyttää muuttumattomalta.",
+    seasonShiftNote: "Sininen = sateisempi, keltainen = kuivempi. Kaupungissa {city} eniten siirtyy vuosineljännes {shiftSeason}, {shiftPct}, kun vuosimuutos on {annPct} — näin jakauma siirtyy, vaikka kokonaissumma tuskin liikkuu.",
     indicators: "Sademäärä- ja intensiteetti-indikaattorit",
     totalVsIntensity: "Kokonaismäärä vs. intensiteetti",
-    totalVsIntensityNote: "Vaikka vuosisumma tuskin liikkuisi, sade voi tulla harvempina ja rankempina purkauksina. Verrataan tyypillistä vuotta nyt ja vuosisadan puolivälissä:",
+    totalVsIntensityNote: "{city} siirtyy noin {base} millimetristä sadetta vuodessa {fut} millimetriin, ja sen sateisin yksittäinen päivä muuttuu {rxDelta} mm. Tyypillinen vuosi nyt ja vuosisadan puolivälissä vertailussa:",
     wetter: "sateisemmaksi", drier: "kuivemmaksi", aboutSame: "kokonaisuudessaan suunnilleen yhtä sateiseksi",
     faq: [
       { q: "Muuttuuko {city} sateisemmaksi vai kuivemmaksi vuoteen 2050 mennessä?", a: "Kaupunki {city} muuttuu ennusteiden mukaan {direction} — vuosisademäärä muuttuu noin {annPct} vuosiin 2031–2050 mennessä, noin {base} mm:stä {fut} mm:iin vuodessa (mallien vaihteluväli {low}–{high} mm)." },

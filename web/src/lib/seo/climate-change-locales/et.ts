@@ -27,6 +27,8 @@ export const et: ClimateChangeDict = {
   method: {
     title: "Kuidas need prognoosid koostatakse",
     body: "Arvud võrdlevad tulevikuperioodi 2031–2050 WMO baasperioodiga 1991–2020, kasutades {models} kõrge lahutusvõimega CMIP6 kliimamudeli ansamblit, mis on statistiliselt allaskaleeritud umbes 10 km lahutusvõimeni ja süstemaatilise vea suhtes ERA5-Landi järgi korrigeeritud. Iga näitaja arvutatakse eraldi igale mudelile ning seejärel keskmistatakse mudelipõhine muutus — erinevuse võtmine tühistab kõigepealt iga mudeli süstemaatilise nihke, mistõttu prognoositav muutus on palju usaldusväärsem kui ükski üksikmudeli absoluutväärtus. Igal kaardil kuvatav „mudelivahemik“ näitab üksikmudelite hajumist, mis on aus ebakindluse mõõt; „nõustumine“ näitab, kui paljud neist ühtivad muutuse suunas. Prognoosid kirjeldavad usutavat sajandikeskpaiga kliimat, mitte ilmaennustust ühegi kindla aasta kohta.",
+    summary: "Arvud võrdlevad perioodi 2031–2050 WMO baasperioodiga 1991–2020, kasutades {models} allaskaleeritud CMIP6 kliimamudeli ansamblit. Prognoosid kirjeldavad usutavat sajandikeskpaiga kliimat, mitte ilmaennustust ühegi kindla aasta kohta.",
+    readMore: "Täielik metoodika",
   },
   explore: { title: "Avasta {city}", currentClimate: "Praegune kliima ja rekordid", forecast: "Ilmaprognoos", bestTime: "Parim külastusaeg" },
   footer: {
@@ -55,12 +57,13 @@ export const et: ClimateChangeDict = {
   future: {
     h1: "Kliimamuutused linnas {city} 2050. aastaks",
     lead: "Aastateks 2031–2050 prognoositakse, et {city}, {country} soojeneb võrreldes 1991–2020 baasperioodiga umbes {delta} °C ({category} soojenemine), aastas lisandub umbes {hotDays} kuuma päeva ning aastaste sademete muutus on umbes {precipPct}. Põhineb {models}-mudelilisel kliimaansamblil.",
+    context: ["Muutus ei jaotu aasta lõikes ühtlaselt: kõige rohkem soojeneb {season}, {seasonDelta} °C, samal ajal kui külmakraadidega ööde arv muutub {frostDelta} aastas. Jahutusvajadus muutub {cddPct} ja küttevajadus {hddPct} — koos on see see, mida hoone linnas {city} tegelikult tunneb.", "Aastanäitaja all nihkub {city} hooaeg haaval: {seasonDelta} °C ajal {season}, {tropDelta} troopilist ööd ja {frostDelta} külmaööd aastas. Jahutusvajadus muutub {cddPct}, küttevajadus {hddPct}.", "Temperatuur on ainult pool lugu: aastane sademete hulk nihkub umbes {precipBase} millimeetrilt {precipFut} millimeetrile, kuumade päevade arv aga {hotBase} pealt {hotFut} peale aastas. Linnas {city} liiguvad mõlemad koos ja just see kombinatsioon teeb soojenemise tuntavaks.", "Energiapoole otsustavad kaks arvu: jahutusvajadus muutub {cddPct} ja küttevajadus {hddPct}. Nende taga on {hotBase} kuuma päeva aastas, mis tõusevad {hotFut} peale, ning {frostDelta} külmaöö muutus."],
     headlineWarming: "Prognoositav soojenemine 2031–2050",
     vsBaseline: "võrreldes 1991–2020",
     modelRangeLine: "Mudelivahemik {low}°C kuni {high}°C · {pct}% {models} mudelist nõustub · {category} soojenemine",
     whatChanges: "Mis muutub linnas {city}",
     trajectoryTitle: "Aastane temperatuur, 1991 → 2050",
-    trajectoryNote: "Katkendjooned tähistavad 1991–2020 baasperioodi keskmist ({baseline}°C) ja 2031–2050 prognoositavat keskmist ({future}°C). Aastakümme 2021–2030 on välja jäetud, et võrdlus oleks selge baasperioodi ja tuleviku vastandus.",
+    trajectoryNote: "Katkendjooned tähistavad linna {city} baasperioodi 1991–2020 keskmist ({baseline} °C) ja prognoositud 2031–2050 keskmist ({future} °C) — nende vaheline {delta} °C ongi selle lehe teema. Aastakümme 2021–2030 on välja jäetud, et võrdlus oleks selge baasperioodi ja tuleviku vastandus.",
     seasonTitle: "Milline hooaeg soojeneb kõige enam",
     faq: [
       { q: "Kas {city} muutub 2050. aastaks kuumemaks?", a: "Jah. Aastateks 2031–2050 prognoositakse, et {city} aasta keskmine temperatuur tõuseb umbes {delta} °C võrra võrreldes 1991–2020 baasperioodiga (mudelivahemik {low} kuni {high} °C), põhinedes {models}-mudelilisel kliimaansamblil — {category} soojenemine." },
@@ -72,6 +75,7 @@ export const et: ClimateChangeDict = {
   temperature: {
     h1: "Kui palju soojemaks {city} muutub?",
     lead: "Aastateks 2031–2050 prognoositakse, et {city}, {country} on umbes {delta} °C soojem kui 1991–2020 baasperioodil — {category} soojenemine, kõige tugevama tõusuga hooajal {season}. Põhineb {models}-mudelilisel kliimaansamblil.",
+    context: ["Absoluutarvudes liigub aasta keskmine {baseAbs} °C-lt {futAbs} °C-le. Aasta külm ots annab kõige kiiremini järele: {frostDelta} külmaööd ja {iceDelta} jääpäeva aastas, {hotDelta} kuuma päeva vastu.", "See on kogu aasta nihe, mitte üksnes kuumem suvi — {baseAbs} °C-lt {futAbs} °C-le aasta keskmises, {frostDelta} külmaööd, {iceDelta} jääpäeva ja {hotDelta} kuuma päeva aastas.", "Kõige rohkem nihkub {season}: umbes {seasonBase} °C pealt {seasonFut} °C peale — see on {seasonDelta} °C ainuüksi selles aastaajas. Aasta keskmine {futAbs} °C tasandab just sellist ebaühtlust.", "{models} mudeli lõikes jääb aastanäitaja {low} °C ja {high} °C vahele ning see hajuvus on vastuse aus osa. Mõlemas otsas muutuvad linnas {city} külmaööd {frostDelta} aastas ja kuumad päevad {hotDelta}."],
     headline: "Aastane soojenemine 2031–2050",
     agreeLine: "{pct}% {models} mudelist nõustub · {category} soojenemine",
     stripesNote: "Iga triip = üks aasta võrreldes 1991–2020 keskmisega",
@@ -91,6 +95,7 @@ export const et: ClimateChangeDict = {
   heatRisk: {
     h1: "Tulevane kuumarisk linnas {city}",
     lead: "Aastateks 2031–2050 prognoositakse linnas {city}, {country} umbes {hotFut} kuuma päeva (üle 30 °C) ja {tropFut} troopilist ööd (üle 20 °C) aastas — rohkem kui {hotBase} ja {tropBase} 1991–2020 baasperioodil. Prognoositav kuumakoormus: {heatClass}. Põhineb {models}-mudelilisel ansamblil.",
+    context: ["Koormus langeb sama palju öödele kui päevadele ning just seetõttu muutub jahutusvajadus {cddPct}, samal ajal kui küttevajadus liigub {hddPct}. Külmaööd muutuvad {frostDelta} aastas ja jääpäevad {iceDelta}, nii et külm aastaaeg ei tasakaalusta enam sooja.", "Selle koormustaseme teevad raskeks ööd: jahutusvajadus {cddPct} küttevajaduse {hddPct} vastu ja {frostDelta} külmaööd aastas — aasta linnas {city} kaotab oma külma ballasti, samal ajal kui selle kuum pool kasvab.", "Kaks arvu käivad kokku: kuumad päevad lähevad {hotBase} pealt {hotFut} peale aastas, troopilised ööd {tropBase} pealt {tropFut} peale. Just teine neist otsustab, kas kuumalaine linnas {city} pärast pimeduse saabumist üldse järele annab.", "{models} mudelit paigutab kuumade päevade muutuse {low} ja {high} vahele aastas — see on selle hinnangu aus laius. Kõrval muutuvad troopilised ööd {tropDelta} aastas ja külmaööd {frostDelta}."],
     exposureLabel: "Prognoositav kuumakoormus aastateks 2031–2050",
     exposureIn: "Linnas {city} {note}.",
     hotDaysUnit: "kuuma päeva / a",
@@ -98,7 +103,7 @@ export const et: ClimateChangeDict = {
     typicalYear: "Tavapärane aasta linnas {city}: praegu vs sajandikeskpaik",
     indicators: "Kuuma- ja külmanäitajad",
     agreeTitle: "Kui palju mudelid kuumade päevade osas nõustuvad?",
-    agreeBody: "{models} mudeli lõikes ulatub kuumade päevade muutus aastas {low}-st {high}-ni. Riba näitab seda hajumist koos märgitud ansambli keskmisega.",
+    agreeBody: "{models} mudeli lõikes ulatub kuumade päevade muutus linnas {city} vahemikku {low}–{high} aastas, ansambli keskmisega {hotDelta}. Riba näitab seda hajuvust.",
     faq: [
       { q: "Kui palju kuumasid päevi tuleb linnas {city} 2050. aastaks?", a: "Prognoositakse, et {city} jõuab aastateks 2031–2050 umbes {hotFut} kuuma päevani aastas (üle 30 °C), võrreldes {hotBase} päevaga 1991–2020 baasperioodil — muutus {hotDelta} aastas (mudelivahemik {low} kuni {high})." },
       { q: "Kas ööd muutuvad linnas {city} kuumemaks?", a: "Jah. Troopiliste ööde (püsivad üle 20 °C) arv muutub prognoosi kohaselt umbes {tropDelta} võrra aastas, {tropBase}-lt {tropFut}-le — soojad ööd annavad kehale kuumalainete ajal vähem võimalust taastuda." },
@@ -109,13 +114,14 @@ export const et: ClimateChangeDict = {
   rainfall: {
     h1: "Kas {city} muutub märjemaks või kuivemaks?",
     lead: "Aastateks 2031–2050 prognoositakse, et {city}, {country} muutub {direction}: aastased sademed muutuvad umbes {annPct} võrra ({base} → {fut} mm/a), samal ajal kui tugeva paduvihma päevade arv muutub {heavyDelta} võrra aastas. Hooajaline tasakaal nihkub isegi seal, kus aastasumma vaevu muutub. Põhineb {models}-mudelilisel ansamblil.",
+    context: ["See, millal aasta vihm sajab, loeb sama palju kui selle hulk: {seasonList}. Aasta sajusem päev muutub {rxDelta} mm võrra, nii et sarnane aastasumma võib saabuda vähemate, kuid kõvemate hoogudena.", "Linna {city} hooajaline jaotus on {seasonList} — ja kuna aasta sajusem päev muutub {rxDelta} mm võrra, liigub intensiivsus kogusummast sõltumatult.", "Kogusumma ja hoovihmad liiguvad siin teineteisest sõltumatult: aastanäitaja läheb umbes {base} millimeetrilt {fut} millimeetrile, samas kui 20 mm või enama sajuga päevad muutuvad {heavyDelta} aastas. Muutumatu kogusumma võib ikkagi peita märjema tipppäeva.", "{models} mudelit raamib aastase muutuse {low} ja {high} mm vahele, nii et suund kaalub rohkem kui täpne arv. Tugeva vihmaga päevad muutuvad linnas {city} {heavyDelta} aastas ja aasta kõige sajusem päev {rxDelta} mm."],
     headline: "Aastased sademed 2031–2050",
     directionLine: "{direction} · {pct}% {models} mudelist nõustub suunaga",
     seasonShift: "Hooajaline sademete nihe",
-    seasonShiftNote: "Sinine = märjem, merevaigukollane = kuivem. Nihe märjemate talvede ja kuivemate suvede poole (või vastupidi) kujundab ümber veevarustuse ja põuariski isegi siis, kui aastasumma näib muutumatuna.",
+    seasonShiftNote: "Sinine = märjem, merevaigukollane = kuivem. Linnas {city} nihkub kõige rohkem kvartal {shiftSeason}, {shiftPct} võrra, aastase muutuse {annPct} juures — nii nihkub jaotus, kuigi kogusumma vaevu liigub.",
     indicators: "Sademete ja intensiivsuse näitajad",
     totalVsIntensity: "Kogus vs intensiivsus",
-    totalVsIntensityNote: "Isegi kui aastasumma vaevu muutub, võib vihm sadada vähemate ja tugevamate hoogudena. Tavapärase aasta võrdlus praegu ja sajandikeskpaigas:",
+    totalVsIntensityNote: "{city} läheb umbes {base} millimeetrilt sademeid aastas {fut} millimeetrile, samas kui selle kõige sajusem üksik päev muutub {rxDelta} mm. Tüüpiline aasta praegu ja sajandi keskel kõrvuti:",
     wetter: "märjemaks", drier: "kuivemaks", aboutSame: "üldjoontes sama märjaks",
     faq: [
       { q: "Kas {city} muutub 2050. aastaks märjemaks või kuivemaks?", a: "Prognoositakse, et {city} muutub {direction} — aastased sademed muutuvad umbes {annPct} võrra aastateks 2031–2050, umbes {base} mm-lt {fut} mm-le aastas (mudelivahemik {low} kuni {high} mm)." },

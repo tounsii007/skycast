@@ -27,6 +27,8 @@ export const ko: ClimateChangeDict = {
   method: {
     title: "이 전망은 어떻게 산출되었나",
     body: "수치는 {models}개의 고해상도 CMIP6 기후 모델 앙상블을 약 10km로 통계적으로 상세화하고 ERA5-Land에 편의 보정한 결과를 사용하여, 2031–2050년 미래 기간을 1991–2020년 WMO 기준선과 비교한 것입니다. 각 지표는 모델별로 개별 산출한 뒤 모델별 변화량을 평균했습니다 — 차이를 먼저 계산하면 각 모델의 체계적 편의가 상쇄되므로, 전망된 변화량은 어느 단일 모델의 절대값보다 훨씬 견고합니다. 각 카드에 표시된 “모델 범위”는 개별 모델 간의 분포로, 불확실성을 솔직하게 나타낸 척도입니다. “일치도”는 그 가운데 몇 개가 변화 방향에 동의하는지를 나타냅니다. 전망은 특정 연도에 대한 예보가 아니라 개연성 있는 21세기 중반 기후를 서술합니다.",
+    summary: "수치는 {models}개의 상세화된 CMIP6 기후 모델 앙상블을 사용하여 2031–2050년을 1991–2020년 WMO 기준선과 비교한 것입니다. 전망은 특정 연도에 대한 예보가 아니라 개연성 있는 21세기 중반 기후를 서술합니다.",
+    readMore: "전체 산출 방법",
   },
   explore: { title: "{city} 둘러보기", currentClimate: "현재 기후 및 기록", forecast: "날씨 예보", bestTime: "여행하기 좋은 시기" },
   footer: {
@@ -55,12 +57,13 @@ export const ko: ClimateChangeDict = {
   future: {
     h1: "2050년까지 {city}의 기후변화",
     lead: "2031–2050년까지 {country} {city} 지역은 1991–2020년 기준선 대비 약 {delta} °C 상승할 것으로 전망됩니다 — {category} 온난화 — 연중 폭염일이 {hotDays}일 늘고 연간 강수량은 약 {precipPct} 변합니다. {models}개 모델 기후 앙상블 기반.",
+    context: ["변화는 한 해에 고르게 퍼지지 않습니다. 가장 많이 오르는 것은 {season}으로 {seasonDelta} °C이며, 서리 밤은 연간 {frostDelta} 변합니다. 냉방 수요는 {cddPct}, 난방 수요는 {hddPct} 움직이는데, 이 둘을 합친 것이 {city}의 건물이 실제로 체감하는 변화입니다.", "연간 수치 아래에서 {city}은(는) 계절마다 달라집니다. {season}에 {seasonDelta} °C, 연간 열대야 {tropDelta}회와 서리 밤 {frostDelta}회. 냉방 수요는 {cddPct}, 난방 수요는 {hddPct} 변합니다.", "기온만의 문제가 아닙니다. 연간 강수량은 약 {precipBase} mm에서 {precipFut} mm로 이동하고, 폭염일은 연간 {hotBase}일에서 {hotFut}일로 바뀝니다. {city} 지역에서는 이 둘이 함께 움직이며, 온난화를 체감하게 만드는 것은 바로 이 조합입니다.", "에너지 측면은 두 숫자가 결정합니다. 냉방 수요는 {cddPct}, 난방 수요는 {hddPct} 변합니다. 그 뒤에는 연간 {hotBase}일에서 {hotFut}일로 늘어나는 폭염일과 {frostDelta}일의 서리일 변화가 있습니다."],
     headlineWarming: "2031–2050년까지 전망된 온난화",
     vsBaseline: "1991–2020 대비",
     modelRangeLine: "모델 범위 {low}°C ~ {high}°C · {models}개 모델 중 {pct}% 일치 · {category} 온난화",
     whatChanges: "{city}에서 달라지는 것",
     trajectoryTitle: "연간 기온, 1991 → 2050",
-    trajectoryNote: "점선은 1991–2020년 기준선 평균({baseline}°C)과 2031–2050년 전망 평균({future}°C)을 나타냅니다. 2021–2030년 10년은 생략하여 기준선과 미래를 명확히 대비했습니다.",
+    trajectoryNote: "점선은 {city}의 1991–2020년 기준 평균({baseline} °C)과 2031–2050년 전망 평균({future} °C)을 나타내며, 그 사이의 {delta} °C가 이 페이지의 주제입니다. 2021–2030년 10년은 생략하여 기준선과 미래를 명확히 대비했습니다.",
     seasonTitle: "가장 크게 더워지는 계절",
     faq: [
       { q: "2050년까지 {city} 지역은 더 더워질까요?", a: "그렇습니다. 2031–2050년까지 {city}의 연평균 기온은 {models}개 모델 기후 앙상블을 기반으로 1991–2020년 기준선 대비 약 {delta} °C 상승할 것으로 전망됩니다(모델 범위 {low} ~ {high} °C) — {category} 온난화입니다." },
@@ -72,6 +75,7 @@ export const ko: ClimateChangeDict = {
   temperature: {
     h1: "{city} 지역은 얼마나 더 더워질까요?",
     lead: "2031–2050년까지 {country} {city} 지역은 1991–2020년 기준선보다 약 {delta} °C 더 더워질 것으로 전망됩니다 — {category} 온난화이며, {season}에 가장 크게 상승합니다. {models}개 모델 기후 앙상블 기반.",
+    context: ["절대값으로 보면 연평균 기온이 {baseAbs} °C에서 {futAbs} °C로 이동합니다. 가장 빨리 물러나는 쪽은 한 해의 추운 끝입니다. 연간 서리 밤 {frostDelta}회, 결빙일 {iceDelta}회에 견주어 폭염일은 {hotDelta}회입니다.", "이는 더 더운 여름이 아니라 한 해 전체가 이동하는 변화입니다. 연평균 {baseAbs} °C에서 {futAbs} °C로, 연간 서리 밤 {frostDelta}회, 결빙일 {iceDelta}회, 폭염일 {hotDelta}회.", "가장 크게 움직이는 계절은 {season}으로, 약 {seasonBase} °C에서 {seasonFut} °C까지 — 그 계절 하나만으로 {seasonDelta} °C의 차이입니다. {futAbs} °C라는 연평균은 바로 이런 불균등을 평균낸 값입니다.", "{models}개 모델 전체에서 연간 값은 {low} °C와 {high} °C 사이에 놓이며, 이 폭이 답의 정직한 부분입니다. 어느 쪽 끝이든 {city} 지역의 서리일은 연간 {frostDelta}일, 폭염일은 {hotDelta}일 변합니다."],
     headline: "2031–2050년까지 연간 온난화",
     agreeLine: "{models}개 모델 중 {pct}% 일치 · {category} 온난화",
     stripesNote: "각 줄무늬 = 1991–2020년 평균 대비 한 해",
@@ -91,6 +95,7 @@ export const ko: ClimateChangeDict = {
   heatRisk: {
     h1: "{city}의 미래 폭염 위험",
     lead: "2031–2050년까지 {country} {city} 지역은 연중 약 {hotFut}일의 폭염일(30 °C 초과)과 {tropFut}일의 열대야(20 °C 초과)를 겪을 것으로 전망됩니다 — 1991–2020년 기준선의 {hotBase}일과 {tropBase}일에서 증가한 수치입니다. 전망된 폭염 노출: {heatClass}. {models}개 모델 앙상블 기반.",
+    context: ["부담은 낮 못지않게 밤에 실립니다. 그래서 냉방 수요가 {cddPct} 변하는 동안 난방 수요는 {hddPct} 움직입니다. 서리 밤은 연간 {frostDelta}, 결빙일은 {iceDelta} 변해 추운 계절이 더 이상 더운 계절을 상쇄하지 못합니다.", "이 노출 수준을 버겁게 만드는 것은 밤입니다. 난방 수요 {hddPct}에 맞선 냉방 수요 {cddPct}, 그리고 연간 {frostDelta}회의 서리 밤 — {city}의 한 해는 더운 절반이 커지는 동안 차가운 균형추를 잃습니다.", "두 수치는 함께 읽어야 합니다. 폭염일은 연간 {hotBase}일에서 {hotFut}일로, 열대야는 {tropBase}일에서 {tropFut}일로 갑니다. {city} 지역의 더위가 해가 진 뒤 누그러지는지를 결정하는 것은 두 번째 숫자입니다.", "{models}개 모델은 폭염일 변화를 연간 {low}일에서 {high}일 사이에 두며, 이것이 이 추정의 정직한 폭입니다. 이와 함께 열대야는 연간 {tropDelta}일, 서리일은 {frostDelta}일 변합니다."],
     exposureLabel: "2031–2050년까지 전망된 폭염 노출",
     exposureIn: "{city}에서는 {note}.",
     hotDaysUnit: "폭염일 / 년",
@@ -98,7 +103,7 @@ export const ko: ClimateChangeDict = {
     typicalYear: "{city}의 평년: 현재 대 21세기 중반",
     indicators: "더위 및 추위 지표",
     agreeTitle: "폭염일에 대한 모델 간 일치도는 얼마나 되나요?",
-    agreeBody: "{models}개 모델에 걸쳐 연간 폭염일 변화량은 {low}에서 {high}까지 분포합니다. 막대는 그 분포와 함께 앙상블 평균을 표시합니다.",
+    agreeBody: "{models}개 모델 전체에서 {city} 지역의 폭염일 변화는 연간 {low}일에서 {high}일에 걸쳐 있으며, 앙상블 평균은 {hotDelta}일입니다. 막대는 이 폭을 보여줍니다.",
     faq: [
       { q: "2050년까지 {city}에는 폭염일이 며칠이나 될까요?", a: "{city} 지역은 2031–2050년까지 연중 약 {hotFut}일의 폭염일(30 °C 초과)에 이를 것으로 전망되며, 이는 1991–2020년 기준선의 {hotBase}일에서 증가한 것으로 연중 {hotDelta}일의 변화입니다(모델 범위 {low} ~ {high})." },
       { q: "{city} 지역은 밤도 더 더워질까요?", a: "그렇습니다. 열대야(20 °C 초과 유지)는 연중 약 {tropDelta} 변할 것으로 전망되며, {tropBase}일에서 {tropFut}일로 늘어납니다 — 따뜻한 밤은 폭염 기간 동안 신체가 회복할 기회를 줄입니다." },
@@ -109,13 +114,14 @@ export const ko: ClimateChangeDict = {
   rainfall: {
     h1: "{city} 지역은 더 습해질까요, 건조해질까요?",
     lead: "2031–2050년까지 {country} {city} 지역은 {direction} 것으로 전망됩니다: 연간 강수량은 약 {annPct} 변하고({base} → {fut} mm/년), 집중호우일은 연중 {heavyDelta} 변합니다. 연간 총량이 거의 변하지 않는 곳에서도 계절별 균형은 이동합니다. {models}개 모델 앙상블 기반.",
+    context: ["한 해의 비가 언제 내리는지는 얼마나 내리는지 못지않게 중요합니다: {seasonList}. 연중 가장 비가 많은 날은 {rxDelta} mm 변하므로, 비슷한 연간 총량도 더 적지만 더 거센 호우로 도착할 수 있습니다.", "{city}의 계절 분포는 {seasonList}입니다 — 연중 가장 비가 많은 날이 {rxDelta} mm 변하는 만큼, 강도는 총량과 따로 움직입니다.", "여기서는 총량과 호우가 따로 움직입니다. 연간 값은 약 {base} mm에서 {fut} mm로 이동하고, 20 mm 이상 내리는 날은 연간 {heavyDelta}일 변합니다. 총량이 그대로여도 가장 비가 많은 날은 더 거세질 수 있습니다.", "{models}개 모델은 연간 변화를 {low}에서 {high} mm 사이로 좁히므로, 정확한 수치보다 방향이 더 무게를 가집니다. {city} 지역의 집중호우일은 연간 {heavyDelta}일, 연중 최다 강수일은 {rxDelta} mm 변합니다."],
     headline: "2031–2050년까지 연간 강수량",
     directionLine: "{direction} 추세 · {models}개 모델 중 {pct}%가 변화 방향에 일치",
     seasonShift: "계절별 강수 변화",
-    seasonShiftNote: "파랑 = 더 습함, 황색 = 더 건조함. 더 습한 겨울과 더 건조한 여름(또는 그 반대)으로의 이동은 연간 총량이 그대로 보여도 물 공급과 가뭄 위험을 재편합니다.",
+    seasonShiftNote: "파랑 = 더 습함, 황색 = 더 건조함. {city} 지역에서 가장 크게 움직이는 것은 {shiftSeason} 분기로 {shiftPct}이며, 연간 변화는 {annPct}입니다. 총량이 거의 그대로여도 분포는 이렇게 이동합니다.",
     indicators: "강수 및 강도 지표",
     totalVsIntensity: "총량 대 강도",
-    totalVsIntensityNote: "연간 총량이 거의 변하지 않아도, 비는 더 적은 횟수에 더 세차게 내릴 수 있습니다. 현재와 21세기 중반의 평년을 비교하면:",
+    totalVsIntensityNote: "{city} 지역은 연간 약 {base} mm의 비에서 {fut} mm로 이동하고, 가장 비가 많은 하루는 {rxDelta} mm 변합니다. 현재와 21세기 중반의 전형적인 한 해 비교:",
     wetter: "더 습해질", drier: "더 건조해질", aboutSame: "전체적으로 비슷할",
     faq: [
       { q: "2050년까지 {city} 지역은 더 습해질까요, 건조해질까요?", a: "{city} 지역은 {direction} 것으로 전망됩니다 — 연간 강수량은 2031–2050년까지 약 {annPct} 변하며, 연간 약 {base} mm에서 {fut} mm로 바뀝니다(모델 범위 {low} ~ {high} mm)." },

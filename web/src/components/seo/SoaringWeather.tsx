@@ -24,6 +24,7 @@ import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { ViewHero } from "@/components/seo/ViewHero";
+import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 import type { SoaringHour } from "@/lib/soaring-server";
@@ -138,6 +139,8 @@ export async function SoaringWeather({ city, lang, slug }: { city: City; lang: P
     { key: "l850", label: p("wind850"), v: chartHours.length ? avg(chartHours.map((h) => h.wind850)) : null, note: "850 hPa · ~1500 m" },
   ];
 
+  // Evergreen, per-place context (place-sun-geometry.ts) — see city-vertical-context.ts.
+  const sunContext = cityVerticalContext("soaring", lang as never, city);
   return (
     <AdsAllowedProvider value={cityMicroNicheIndexable(city)}>
     <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
@@ -153,6 +156,10 @@ export async function SoaringWeather({ city, lang, slug }: { city: City; lang: P
       </nav>
 
       <ViewHero view="soaring" eyebrow={p("breadcrumb")} title={p("h1", { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+
+      {/* Evergreen per-place paragraph — derived from latitude, so it is exact everywhere,
+          stable across crawls and genuinely about THIS city. */}
+      {sunContext && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{sunContext}</p>}
 
       {/* ── Now: thermal top, strength, energy, wind ────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>

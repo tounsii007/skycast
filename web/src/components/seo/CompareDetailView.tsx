@@ -22,6 +22,7 @@ import { SHOWCASE_PAIRS, SHOWCASE_CANONICAL, isIndexableComparePair, holidayComp
 import { getClimateDirectCached } from "@/lib/seo/climate-cached";
 import { hasClimateData } from "@/lib/seo/climate-quality";
 import { countryCcsFromSlug } from "@/lib/seo/country-slug";
+import { compareContext } from "@/lib/seo/compare-context";
 import { CompareView, type CompareSide } from "@/components/seo/CompareView";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
@@ -276,11 +277,19 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
   const holidayPool = await holidayComparePool();
   const holidayInitial = sampleHolidayCompare(holidayPool, 20, isrRotationSeed());
 
+  // The one thing a comparison can say that neither city page can, and that no live reading can
+  // change: how the two places sit relative to each other and to the sun. See compare-context.ts.
+  const compareGeometry = compareContext(inLanguage as PageLang, { name: aLoc, lat: a.lat, lon: a.lon }, { name: bLoc, lat: b.lat, lon: b.lon });
+
   return (
     <AdsAllowedProvider value={compareIndexable}>
     <>
       <SetPagePlace name={a.name} countryCode={a.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+      {/* Evergreen comparison geometry — distance, latitude gap, hemisphere and the seasonal
+          swing that follows from them. Server-rendered, so it is in the crawlable HTML: the
+          CompareView below is a client component whose SSR output is mostly chrome. */}
+      {compareGeometry && <p className="mb-4 px-1 text-[13px] leading-relaxed text-ink-soft">{compareGeometry}</p>}
       <CompareView a={mkSide(a, ba, sa, parentOf(a, ra))} b={mkSide(b, bb, sb, parentOf(b, rb))} countryCities={countryCities} lang={viewLang} holidayPool={holidayPool} holidayInitial={holidayInitial} monthly={monthly} />
       <FreshnessNote lang={inLanguage} />
     </>
