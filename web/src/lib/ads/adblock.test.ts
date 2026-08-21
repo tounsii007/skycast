@@ -26,17 +26,26 @@ describe("adblockNoticeSnoozed — fail-closed snooze window", () => {
     localStorage.setItem(KEY, "not-a-number");
     expect(adblockNoticeSnoozed()).toBe(false);
   });
+  // Both storage-failure cases spy on Storage.prototype, not on the localStorage instance.
+  // jsdom's localStorage has NO own properties — getItem/setItem live on the prototype — so
+  // vi.spyOn(localStorage, …) installs a spy nothing ever reaches. It fails silently: the spy
+  // reports zero calls, the real method runs, and the test measures the wrong path. That is
+  // what made the first of these two red (real getItem returned null, so nothing threw and the
+  // fail-closed branch was never entered) and the second falsely green (a write that never
+  // threw cannot prove snoozeAdblockNotice() swallows one).
   it("FAILS CLOSED (snoozed=true) when localStorage throws — never nag when we can't remember", () => {
-    vi.spyOn(localStorage, "getItem").mockImplementation(() => {
+    const spy = vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
       throw new Error("SecurityError");
     });
     expect(adblockNoticeSnoozed()).toBe(true);
+    expect(spy, "the spy never intercepted — this assertion proved nothing").toHaveBeenCalled();
   });
   it("snooze survives a storage write failure without throwing", () => {
-    vi.spyOn(localStorage, "setItem").mockImplementation(() => {
+    const spy = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
       throw new Error("QuotaExceeded");
     });
     expect(() => snoozeAdblockNotice()).not.toThrow();
+    expect(spy, "the spy never intercepted — this assertion proved nothing").toHaveBeenCalled();
   });
 });
 
