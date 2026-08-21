@@ -1,4 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
+import { surfCoveragePaths } from "./surf-coverage";
 
 // sitemap-source now streams its category source arrays from the Java-primary lib/db/seo.
 // Mock it with small fixtures: these tests verify the category/chunk MATHS + hreflang routing,
@@ -245,10 +246,27 @@ describe("sitemapHreflang — routes each path to the RIGHT locale gate", () => 
     expect(await sitemapHreflang("/climate-risk/city0", URL)).toBeNull();
   });
 
-  // surf-weather is coverage-gated (inland cells noindex) and its sitemap list is unfiltered, so it
-  // must NOT get a blanket cluster — that would advertise alternates the noindex pages never emit.
-  it("surf-weather per-city stays null (coverage-gated, unfiltered sitemap list)", async () => {
-    expect(await sitemapHreflang("/surf-weather/austria/vienna", URL)).toBeNull();
+  // surf-weather used to be excluded from every hreflang family because its sitemap list was an
+  // unfiltered rewrite of all top-city paths (~92% noindex live). The list is now pre-filtered to
+  // the coastal-proximity set, so it joins the global-vertical rule — and the localized floor
+  // applies to it exactly as it does to its siblings. The two halves of that contract:
+  it("surf-weather per-city now carries the same cluster as its sibling verticals", async () => {
+    const big = await sitemapHreflang("/surf-weather/germany/berlin", URL);
+    expect(big!["de"]).toBe(`${URL}/de/surf-weather/germany/berlin`);
+    expect(big!["en"]).toBe(`${URL}/surf-weather/germany/berlin`);
+    // Between the English floor and the localized one: English only, like every other vertical.
+    const small = await sitemapHreflang("/surf-weather/romania/secu", URL);
+    expect(Object.keys(small!).sort()).toEqual(["en", "x-default"]);
+  });
+
+  // …and the reason that is safe: an inland city never reaches sitemapHreflang, because the
+  // coastal filter removed it from the surf list upstream.
+  it("the coastal filter keeps inland cities out of the surf list entirely", () => {
+    const coastal = surfCoveragePaths();
+    expect(coastal.has("/weather/austria/vienna")).toBe(false);
+    expect(coastal.has("/weather/germany/passau")).toBe(false);
+    expect(coastal.has("/weather/portugal/lisbon")).toBe(true);
+    expect(coastal.has("/weather/australia/sydney")).toBe(true);
   });
 
   // Guard the prefix boundaries: the global-vertical rule must not swallow the more-specific

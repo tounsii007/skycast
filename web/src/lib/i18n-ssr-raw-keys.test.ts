@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { PAGE_EN_DICT, shellString } from "@/lib/i18n-shell";
 import { EXTRA } from "@/lib/i18n-extra";
@@ -24,6 +24,33 @@ const SSR_EXPOSED_VIEWS = [
   // own literal, "cmp.title" included, so the H1 of the entire English compare pool read
   // "cmp.title" and Google left those pages crawled-but-not-indexed.
   "components/seo/CompareView.tsx",
+  // The un-prefixed HOMEPAGE dashboard. Metrics + TodayInsights render inside AppShell on "/",
+  // which has no route dictionary either — measured live on 2026-08-21: "m.rain" appeared in the
+  // sun-panel chip row and "hum.dry" in the humidity metric of the English homepage (the /de and
+  // /ja homepages were clean, because the localized layout seeds the COMPLETE dict).
+  "components/dashboard/Metrics.tsx",
+  "components/dashboard/TodayInsights.tsx",
+  // /weather-map-forecast/<cc> — 221 indexable country pages whose visible text carried
+  // "page.outlookTitle" (breadcrumb), "map.layerTemp|Precip|Clouds|Wind" (layer tabs) and
+  // "outlook.today|tomorrow|dayAfter" (day tabs) as literal keys.
+  "components/outlook/OutlookView.tsx",
+  "components/outlook/OutlookStrip.tsx",
+  "components/outlook/CountryPicker.tsx",
+  "components/outlook/CountryMap.tsx",
+  "components/outlook/DaySelector.tsx",
+  "components/map/WeatherMap.tsx",
+];
+
+/**
+ * Keys these views render INDIRECTLY — through a table rather than a literal t("…") call, which
+ * the scan above cannot see. Both sources were live offenders, so they are checked explicitly:
+ *   • lib/outlook-layers.ts   `labelKey: "map.layerTemp"` → rendered as t(layerSpec(l).labelKey)
+ *   • the day-label arrays in CountryMap/DaySelector
+ * Adding a new layer or day label means its key must be seeded too.
+ */
+const INDIRECT_KEY_SOURCES: { file: string; re: RegExp }[] = [
+  { file: "lib/outlook-layers.ts", re: /labelKey: "([a-zA-Z0-9]+\.[a-zA-Z0-9]+)"/g },
+  { file: "components/outlook/CountryMap.tsx", re: /"(outlook\.(?:today|tomorrow|dayAfter))"/g },
 ];
 
 function keysIn(file: string): string[] {
@@ -58,5 +85,40 @@ describe("views rendered without a route dictionary never SSR a raw i18n key", (
     const keys = [...src.matchAll(/\bt\("([a-zA-Z0-9]+\.[a-zA-Z0-9]+)"\)/g)].map((m) => m[1]);
     const missing = keys.filter((k) => !(k in { ...EXTRA.en, ...STRINGS.en }));
     expect(missing, `not in the app dictionary: ${missing.join(", ")}`).toEqual([]);
+  });
+
+  it("resolves the keys those views render through a lookup table", () => {
+    for (const { file, re } of INDIRECT_KEY_SOURCES) {
+      const src = readFileSync(join(ROOT, file), "utf8");
+      const keys = [...src.matchAll(re)].map((m) => m[1]);
+      expect(keys.length, `no indirect keys found — did ${file} move?`).toBeGreaterThan(0);
+      const unresolved = keys.filter((k) => !PAGE_EN_DICT[k] && !shellString("en", k));
+      expect(unresolved, `add to PAGE_EN_DICT in i18n-shell.ts: ${unresolved.join(", ")}`).toEqual([]);
+    }
+  });
+
+  // The un-prefixed app-view pages pass a titleKey/descKey PROP to PageHeading / ViewBreadcrumb,
+  // so the key literal lives in the ROUTE file, not in the component the scan above reads.
+  // /weather-map-forecast shipped "page.outlookTitle" as its visible breadcrumb for exactly this
+  // reason. Scan the English route tree for those props and require every one of them to resolve.
+  it("every titleKey/descKey passed by an English route resolves on the server", () => {
+    const routes = join(ROOT, "app", "(en)");
+    const files: string[] = [];
+    const walk = (dir: string) => {
+      for (const e of readdirSync(dir, { withFileTypes: true })) {
+        const p = join(dir, e.name);
+        if (e.isDirectory()) walk(p);
+        else if (/\.tsx$/.test(e.name) && !/\.test\./.test(e.name)) files.push(p);
+      }
+    };
+    walk(routes);
+    const keys = new Set<string>();
+    for (const f of files) {
+      const src = readFileSync(f, "utf8");
+      for (const m of src.matchAll(/(?:titleKey|descKey)="([a-zA-Z0-9]+\.[a-zA-Z0-9]+)"/g)) keys.add(m[1]);
+    }
+    expect(keys.size, "no titleKey/descKey props found — did the English route tree move?").toBeGreaterThan(0);
+    const unresolved = [...keys].filter((k) => !PAGE_EN_DICT[k] && !shellString("en", k));
+    expect(unresolved, `add to PAGE_EN_DICT in i18n-shell.ts: ${unresolved.join(", ")}`).toEqual([]);
   });
 });

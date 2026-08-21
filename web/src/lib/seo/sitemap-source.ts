@@ -15,6 +15,7 @@ import {
 import { cityPath, citySlug, REGION_HUB_MIN_CITIES } from "@/lib/seo/place-format";
 import { SECONDARY_CITY_MIN_POP, MICRO_NICHE_MIN_POP, LOCALIZED_SECONDARY_MIN_POP } from "@/lib/seo/robots";
 import { isPollenCoverage } from "@/lib/pollen-region";
+import { surfCoveragePaths } from "@/lib/seo/surf-coverage";
 import { allAirportPaths } from "@/lib/seo/airports";
 import { skiSlugs, beachSlugs, vacationSlugs } from "@/lib/seo/curated";
 import { surfSpotSlugs } from "@/lib/seo/surf-spots";
@@ -250,8 +251,15 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   const soaring = topMicroCities.map((p) => p.replace("/weather/", "/soaring-weather/"));
   const heatstress = topCities.map((p) => p.replace("/weather/", "/heat-stress/"));
   const farming = topCities.map((p) => p.replace("/weather/", "/farming-weather/"));
-  // Surf is coastal-only in practice; page-level robots noindex inland cells (hasSurfData).
-  const surf = topCities.map((p) => p.replace("/weather/", "/surf-weather/"));
+  // Surf is coastal-only in practice: the page noindexes any inland cell (hasSurfData), and a
+  // blind rewrite of every top-city path listed 56,912 URLs of which ~92% were noindex — measured
+  // live 21.08.2026. Filter through the static coastal-proximity set (surf-coverage.ts) so the
+  // list carries the cities we can positively place on a coast (~1,650, ~84% indexable). The rest
+  // stay crawlable via the per-city link mesh + ISR; they just stop spending sitemap crawl budget.
+  // Filtering the AUTHORITATIVE DB paths (never generating from the coastal set) means a slug the
+  // coastal set spells differently can only cost an entry, never emit a URL that 404s.
+  const surfCoastal = surfCoveragePaths();
+  const surf = topCities.filter((p) => surfCoastal.has(p)).map((p) => p.replace("/weather/", "/surf-weather/"));
   // Wind-energy per-city pages (hub-height wind + capacity factor) — global forecast coverage.
   const windenergy = topCities.map((p) => p.replace("/weather/", "/wind-energy/"));
   // Forecast-confidence per-city pages (ensemble spread) — micro-niche crawl-budget floor.
@@ -527,13 +535,14 @@ const LOCALIZED_STATIC_HUBS = new Set<string>([
 // through sitemapHreflang() to null, so the entire secondary-vertical corpus shipped with NO
 // hreflang — a German searcher landing on e.g. a rain-nowcast page saw the English URL, not /de.
 // Mirror each page's on-page cluster exactly (uniform pathHreflang, all SEO languages).
-//   DELIBERATELY NOT surf-weather: its page noindexes inland (non-coastal) cells (hasSurfData) and
-//   its sitemap list is NOT coverage-filtered, so it contains noindex cities that emit no on-page
-//   hreflang — a blanket cluster would over-advertise alternates those pages don't declare. (pollen
-//   IS here: its sitemap list is pre-filtered to isPollenCoverage cities, so every entry is
-//   indexable.) The micro-niche families (soaring/forecast-confidence) are globally computable
+//   surf-weather EARNED its place here on 21.08.2026: its sitemap list is now pre-filtered to the
+//   coastal-proximity set (surf-coverage.ts), the same shape as pollen's isPollenCoverage filter,
+//   so its entries are indexable and do emit the on-page cluster. Before that filter the list was
+//   ~92% noindex and a blanket cluster would have over-advertised alternates those pages never
+//   declare. The micro-niche families (soaring/forecast-confidence) are globally computable
 //   (ensemble-derived), so every listed city is indexable — same as the global-coverage families.
 const GLOBAL_CITY_VERTICALS = [
+  "/surf-weather/",
   "/rain-nowcast/",
   "/air-quality/",
   "/solar-weather/",
@@ -574,6 +583,7 @@ const SECONDARY_HUB_VIEW: Record<string, string> = {
 // 300k floor to English and every /<lang>/ twin alike, and their sitemap lists are already built
 // from topMicroCities — so their clusters are reciprocal as they stand.
 const LOCALIZED_FLOOR_CITY_VERTICALS = [
+  "/surf-weather/",
   "/rain-nowcast/",
   "/air-quality/",
   "/solar-weather/",
