@@ -84,3 +84,28 @@ export function sunGeometry(latDeg: number): SunGeometry {
 export function solsticeMonthName(month: 6 | 12, lang: string): string {
   return new Date(Date.UTC(2001, month - 1, 15)).toLocaleDateString(lang, { month: "long", timeZone: "UTC" });
 }
+
+/**
+ * The prevailing-wind belt of the global circulation a latitude falls in. Textbook zonal
+ * climatology — the same three-cell picture every meteorology course opens with — and, like the
+ * sun angle, it follows from latitude alone and never changes:
+ *
+ *   |lat| < 5°   doldrums     the equatorial trough: light, shifting winds, convective calms
+ *   5-30°        trades       the trade-wind belt, steady and easterly
+ *   30-60°       westerlies   the mid-latitude westerlies, where the depressions track
+ *   > 60°        polar        the polar easterlies
+ *
+ * Used by the /wind-energy paragraph, where "which wind system is this site actually in" is the
+ * one evergreen fact that matters and is knowable without new data. Boundaries are the
+ * conventional ones; they are seasonal in reality, which is why the prose says "belt", not
+ * "always".
+ */
+export type WindBelt = "doldrums" | "trades" | "westerlies" | "polar";
+
+export function windBelt(latDeg: number): WindBelt {
+  const a = Math.abs(latDeg);
+  if (a < 5) return "doldrums";
+  if (a < 30) return "trades";
+  if (a < 60) return "westerlies";
+  return "polar";
+}

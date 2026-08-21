@@ -20,6 +20,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "The geometry behind these yield figures: at {lat} the sun peaks at {maxElev}°, and the day swings between {maxDay} and {minDay} hours across the year.",
       "Panel output in {city} tracks the sun's angle — up to {maxElev}° at the {solsticeMonth} solstice, {eqElev}° at the equinox — across a daylight span of {minDay} to {maxDay} hours.",
     ],
+    wind: [
+      "{city} sits at {lat}, and the wind system it actually works in is {belt} — the background a turbine here operates against, whatever a single day's forecast shows.",
+      "At {lat} the prevailing circulation is {belt}; the hub-height figures above vary around that background rather than around a random one.",
+      "Over {city} the governing wind regime is {belt}, which is what its latitude puts it in — seasonal shifts move the boundary, not the character.",
+    ],
+    belts: ["the equatorial calm belt", "the trade-wind belt", "the mid-latitude westerly belt", "the polar easterly belt"],
+    farming: [
+      "Photoperiod is the other half of a growing season: at {lat}, {city} gets {maxDay} hours of daylight at the {solsticeMonth} solstice and {minDay} at the opposite end of the year.",
+      "{city} lies at {lat}, where day length runs from {minDay} to {maxDay} hours across the year — the light budget a crop has to work with, whatever the soil does.",
+      "Daylight in {city} swings between {maxDay} hours at midsummer and {minDay} at midwinter, and that swing decides which long-day and short-day crops can flower here at all.",
+    ],
   },
   de: {
     uv: [
@@ -31,6 +42,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Eine Dachanlage in {city} arbeitet mit {maxDay} Stunden Tageslicht zur Sommersonnenwende und {minDay} Stunden zur Wintersonnenwende, unter einer Mittagssonne, die bis {maxElev}° steigt.",
       "Die Geometrie hinter diesen Ertragswerten: Bei {lat} kulminiert die Sonne bei {maxElev}°, und die Tageslänge schwankt im Jahresverlauf zwischen {maxDay} und {minDay} Stunden.",
       "Der Ertrag in {city} folgt dem Sonnenstand — bis {maxElev}° zur Sonnenwende im {solsticeMonth}, {eqElev}° zur Tagundnachtgleiche — über eine Tageslichtspanne von {minDay} bis {maxDay} Stunden.",
+    ],
+    wind: [
+      "{city} liegt bei {lat}, und das Windsystem, in dem eine Turbine hier tatsächlich arbeitet, ist {belt} — der Hintergrund, gegen den sie läuft, ganz gleich was die Vorhersage eines einzelnen Tages zeigt.",
+      "Bei {lat} ist die vorherrschende Zirkulation {belt}; die Werte auf Nabenhöhe oben schwanken um genau diesen Hintergrund und nicht um einen beliebigen.",
+      "Über {city} herrscht {belt}, in die der Breitengrad den Ort stellt — saisonale Verschiebungen bewegen die Grenze, nicht den Charakter.",
+    ],
+    belts: ["die äquatoriale Kalmenzone", "die Passatwindzone", "die Westwindzone der mittleren Breiten", "die polare Ostwindzone"],
+    farming: [
+      "Die Tageslänge ist die andere Hälfte einer Vegetationsperiode: Bei {lat} hat {city} zur Sonnenwende im {solsticeMonth} {maxDay} Stunden Tageslicht und am anderen Ende des Jahres {minDay}.",
+      "{city} liegt bei {lat}, wo die Tageslänge im Jahresverlauf zwischen {minDay} und {maxDay} Stunden liegt — das Lichtbudget, mit dem eine Kultur auskommen muss, unabhängig vom Boden.",
+      "Das Tageslicht in {city} schwankt zwischen {maxDay} Stunden zur Sommersonnenwende und {minDay} Stunden zur Wintersonnenwende; diese Schwankung entscheidet, welche Lang- und Kurztagpflanzen hier überhaupt blühen.",
     ],
   },
   es: {
@@ -44,6 +66,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "La geometría detrás de estas cifras de producción: en {lat} el sol culmina a {maxElev}° y la duración del día oscila entre {maxDay} y {minDay} horas a lo largo del año.",
       "La producción de los paneles en {city} sigue el ángulo solar —hasta {maxElev}° en el solsticio de {solsticeMonth} y {eqElev}° en el equinoccio— con una franja de luz de entre {minDay} y {maxDay} horas.",
     ],
+    wind: [
+      "{city} se sitúa en {lat}, y el sistema de vientos en el que realmente trabaja una turbina aquí es {belt}: ese es el fondo sobre el que opera, más allá de lo que muestre el pronóstico de un solo día.",
+      "En {lat} la circulación dominante es {belt}; las cifras a altura de buje de arriba oscilan en torno a ese fondo y no a uno cualquiera.",
+      "Sobre {city} el régimen de viento que manda es {belt}, el que le impone su latitud: los desplazamientos estacionales mueven el límite, no el carácter.",
+    ],
+    belts: ["la zona de calmas ecuatoriales", "la franja de los vientos alisios", "la franja de los oestes de latitudes medias", "la franja de los estes polares"],
+    farming: [
+      "El fotoperiodo es la otra mitad de una temporada de cultivo: en {lat}, {city} recibe {maxDay} horas de luz en el solsticio de {solsticeMonth} y {minDay} en el extremo opuesto del año.",
+      "{city} está en {lat}, donde la duración del día va de {minDay} a {maxDay} horas a lo largo del año: el presupuesto de luz con el que ha de contar un cultivo, haga lo que haga el suelo.",
+      "La luz diurna en {city} oscila entre {maxDay} horas en pleno verano y {minDay} en pleno invierno, y esa oscilación decide qué cultivos de día largo y de día corto pueden llegar a florecer aquí.",
+    ],
   },
   fr: {
     uv: [
@@ -55,6 +88,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Une installation en toiture à {city} dispose de {maxDay} heures de jour au cœur de l'été et de {minDay} au cœur de l'hiver, sous un soleil de midi qui atteint {maxElev}°.",
       "La géométrie derrière ces chiffres de production : à {lat}, le soleil culmine à {maxElev}° et la durée du jour oscille entre {maxDay} et {minDay} heures au fil de l'année.",
       "La production des panneaux à {city} suit l'angle du soleil — jusqu'à {maxElev}° au solstice de {solsticeMonth}, {eqElev}° à l'équinoxe — sur une plage de jour de {minDay} à {maxDay} heures.",
+    ],
+    wind: [
+      "{city} se trouve à {lat}, et le système de vents dans lequel une éolienne travaille réellement ici, c'est {belt} — la toile de fond de son fonctionnement, quoi qu'annonce la prévision d'une seule journée.",
+      "À {lat}, la circulation dominante est {belt} ; les valeurs à hauteur de moyeu ci-dessus oscillent autour de ce fond-là, et non d'un fond quelconque.",
+      "Au-dessus de {city}, le régime de vent qui commande est {belt}, celui que lui impose sa latitude : les décalages saisonniers déplacent la limite, pas le caractère.",
+    ],
+    belts: ["la zone des calmes équatoriaux", "la ceinture des alizés", "la ceinture des vents d'ouest des latitudes moyennes", "la ceinture des vents d'est polaires"],
+    farming: [
+      "La photopériode est l'autre moitié d'une saison de culture : à {lat}, {city} reçoit {maxDay} heures de jour au solstice de {solsticeMonth} et {minDay} à l'autre bout de l'année.",
+      "{city} se situe à {lat}, où la durée du jour va de {minDay} à {maxDay} heures au fil de l'année — le budget lumière avec lequel une culture doit composer, quoi que fasse le sol.",
+      "La lumière du jour à {city} oscille entre {maxDay} heures au cœur de l'été et {minDay} au cœur de l'hiver, et cette oscillation décide quelles cultures de jour long et de jour court peuvent seulement fleurir ici.",
     ],
   },
   it: {
@@ -68,6 +112,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "La geometria dietro questi valori di resa: a {lat} il sole culmina a {maxElev}° e la durata del giorno oscilla tra {maxDay} e {minDay} ore nel corso dell'anno.",
       "La resa dei pannelli a {city} segue l'angolo del sole — fino a {maxElev}° al solstizio di {solsticeMonth}, {eqElev}° all'equinozio — su un arco di luce da {minDay} a {maxDay} ore.",
     ],
+    wind: [
+      "{city} si trova a {lat}, e il sistema di venti in cui una turbina lavora davvero qui è {belt}: è lo sfondo su cui opera, qualunque cosa mostri la previsione di un singolo giorno.",
+      "A {lat} la circolazione dominante è {belt}; i valori all'altezza del mozzo qui sopra oscillano attorno a quello sfondo e non a uno qualsiasi.",
+      "Sopra {city} il regime di vento che comanda è {belt}, quello in cui la latitudine la colloca: gli spostamenti stagionali muovono il confine, non il carattere.",
+    ],
+    belts: ["la fascia delle calme equatoriali", "la fascia degli alisei", "la fascia dei venti occidentali delle medie latitudini", "la fascia dei venti orientali polari"],
+    farming: [
+      "Il fotoperiodo è l'altra metà di una stagione colturale: a {lat}, {city} riceve {maxDay} ore di luce al solstizio di {solsticeMonth} e {minDay} all'estremo opposto dell'anno.",
+      "{city} si trova a {lat}, dove la durata del giorno va da {minDay} a {maxDay} ore nel corso dell'anno: il budget di luce con cui una coltura deve fare i conti, qualunque cosa faccia il suolo.",
+      "La luce diurna a {city} oscilla tra {maxDay} ore in piena estate e {minDay} in pieno inverno, e quell'oscillazione decide quali colture a giorno lungo e a giorno corto riescano a fiorire qui.",
+    ],
   },
   pt: {
     uv: [
@@ -79,6 +134,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Uma instalação no telhado em {city} conta com {maxDay} horas de luz em pleno verão e {minDay} em pleno inverno, sob um sol de meio-dia que chega a {maxElev}°.",
       "A geometria por trás destes valores de produção: em {lat} o sol culmina a {maxElev}° e a duração do dia oscila entre {maxDay} e {minDay} horas ao longo do ano.",
       "A produção dos painéis em {city} acompanha o ângulo do sol — até {maxElev}° no solstício de {solsticeMonth} e {eqElev}° no equinócio — numa faixa de luz de {minDay} a {maxDay} horas.",
+    ],
+    wind: [
+      "{city} situa-se em {lat}, e o sistema de ventos em que uma turbina aqui trabalha de facto é {belt} — o pano de fundo em que opera, seja o que for que mostre a previsão de um único dia.",
+      "Em {lat} a circulação dominante é {belt}; os valores à altura do cubo acima oscilam em torno desse pano de fundo e não de um qualquer.",
+      "Sobre {city} o regime de vento que manda é {belt}, aquele em que a latitude a coloca: os deslocamentos sazonais movem o limite, não o carácter.",
+    ],
+    belts: ["a zona das calmas equatoriais", "a faixa dos ventos alísios", "a faixa dos ventos de oeste das latitudes médias", "a faixa dos ventos de leste polares"],
+    farming: [
+      "O fotoperíodo é a outra metade de uma época de cultivo: em {lat}, {city} recebe {maxDay} horas de luz no solstício de {solsticeMonth} e {minDay} no extremo oposto do ano.",
+      "{city} fica em {lat}, onde a duração do dia vai de {minDay} a {maxDay} horas ao longo do ano — o orçamento de luz com que uma cultura tem de contar, faça o solo o que fizer.",
+      "A luz do dia em {city} oscila entre {maxDay} horas em pleno verão e {minDay} em pleno inverno, e essa oscilação decide que culturas de dia longo e de dia curto conseguem sequer florir aqui.",
     ],
   },
   nl: {
@@ -92,6 +158,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "De geometrie achter deze opbrengstcijfers: op {lat} culmineert de zon op {maxElev}° en schommelt de daglengte in de loop van het jaar tussen {maxDay} en {minDay} uur.",
       "De opbrengst in {city} volgt de zonnestand — tot {maxElev}° bij de zonnewende in {solsticeMonth} en {eqElev}° bij de equinox — over een daglichtbereik van {minDay} tot {maxDay} uur.",
     ],
+    wind: [
+      "{city} ligt op {lat}, en het windsysteem waarin een turbine hier daadwerkelijk draait is {belt} — de achtergrond waartegen ze werkt, wat de verwachting van één enkele dag ook laat zien.",
+      "Op {lat} is de heersende circulatie {belt}; de waarden op ashoogte hierboven schommelen rond precies die achtergrond en niet rond een willekeurige.",
+      "Boven {city} is het bepalende windregime {belt}, waar de breedtegraad de plaats in zet: seizoensverschuivingen bewegen de grens, niet het karakter.",
+    ],
+    belts: ["de equatoriale windstiltegordel", "de passaatwindgordel", "de westenwindgordel van de gematigde breedten", "de polaire oostenwindgordel"],
+    farming: [
+      "De daglengte is de andere helft van een groeiseizoen: op {lat} krijgt {city} {maxDay} uur daglicht bij de zonnewende in {solsticeMonth} en {minDay} uur aan het andere eind van het jaar.",
+      "{city} ligt op {lat}, waar de daglengte in de loop van het jaar van {minDay} tot {maxDay} uur loopt — het lichtbudget waarmee een gewas het moet doen, wat de bodem ook doet.",
+      "Het daglicht in {city} schommelt tussen {maxDay} uur midden in de zomer en {minDay} uur midden in de winter, en die schommeling bepaalt welke lange- en kortedaggewassen hier überhaupt bloeien.",
+    ],
   },
   sv: {
     uv: [
@@ -103,6 +180,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "En takanläggning i {city} arbetar med {maxDay} timmar dagsljus vid midsommar och {minDay} vid midvinter, under en middagssol som når {maxElev}°.",
       "Geometrin bakom dessa avkastningssiffror: på {lat} kulminerar solen vid {maxElev}° och dagslängden pendlar mellan {maxDay} och {minDay} timmar över året.",
       "Panelernas utbyte i {city} följer solens vinkel — upp till {maxElev}° vid solståndet i {solsticeMonth}, {eqElev}° vid dagjämningen — över ett dagsljusspann på {minDay} till {maxDay} timmar.",
+    ],
+    wind: [
+      "{city} ligger på {lat}, och vindsystemet som ett verk här faktiskt arbetar i är {belt} — bakgrunden det går mot, vad en enskild dags prognos än visar.",
+      "På {lat} är den rådande cirkulationen {belt}; värdena på navhöjd ovan pendlar kring just den bakgrunden och inte kring en godtycklig.",
+      "Över {city} är det styrande vindregimen {belt}, den som breddgraden placerar platsen i — säsongsförskjutningar flyttar gränsen, inte karaktären.",
+    ],
+    belts: ["det ekvatoriala lugnbältet", "passadvindbältet", "västvindbältet på mellanbreddgraderna", "det polara ostvindbältet"],
+    farming: [
+      "Dagslängden är den andra halvan av en växtsäsong: på {lat} får {city} {maxDay} timmar dagsljus vid solståndet i {solsticeMonth} och {minDay} i andra änden av året.",
+      "{city} ligger på {lat}, där dagslängden går från {minDay} till {maxDay} timmar över året — den ljusbudget en gröda har att arbeta med, vad jorden än gör.",
+      "Dagsljuset i {city} pendlar mellan {maxDay} timmar vid midsommar och {minDay} vid midvinter, och den pendlingen avgör vilka lång- och kortdagsgrödor som över huvud taget blommar här.",
     ],
   },
   da: {
@@ -116,6 +204,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Geometrien bag disse udbyttetal: på {lat} kulminerer solen ved {maxElev}°, og daglængden svinger mellem {maxDay} og {minDay} timer over året.",
       "Panelernes udbytte i {city} følger solens vinkel — op til {maxElev}° ved solhvervet i {solsticeMonth} og {eqElev}° ved jævndøgn — over et dagslysspænd på {minDay} til {maxDay} timer.",
     ],
+    wind: [
+      "{city} ligger på {lat}, og det vindsystem, en mølle her faktisk arbejder i, er {belt} — den baggrund, den kører op imod, uanset hvad en enkelt dags prognose viser.",
+      "På {lat} er den fremherskende cirkulation {belt}; værdierne i navhøjde ovenfor svinger omkring netop den baggrund og ikke en tilfældig.",
+      "Over {city} er det styrende vindregime {belt}, som breddegraden placerer stedet i — sæsonforskydninger flytter grænsen, ikke karakteren.",
+    ],
+    belts: ["det ækvatoriale stillebælte", "passatvindbæltet", "vestenvindbæltet på de mellemste breddegrader", "det polare østenvindbælte"],
+    farming: [
+      "Daglængden er den anden halvdel af en vækstsæson: på {lat} får {city} {maxDay} timers dagslys ved solhvervet i {solsticeMonth} og {minDay} i den anden ende af året.",
+      "{city} ligger på {lat}, hvor daglængden går fra {minDay} til {maxDay} timer over året — det lysbudget, en afgrøde skal arbejde med, uanset hvad jorden gør.",
+      "Dagslyset i {city} svinger mellem {maxDay} timer midt om sommeren og {minDay} midt om vinteren, og den svingning afgør, hvilke lang- og kortdagsafgrøder der overhovedet blomstrer her.",
+    ],
   },
   nb: {
     uv: [
@@ -127,6 +226,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Et takanlegg i {city} arbeider med {maxDay} timer dagslys midtsommers og {minDay} midtvinters, under en middagssol som når {maxElev}°.",
       "Geometrien bak disse produksjonstallene: på {lat} kulminerer solen på {maxElev}°, og daglengden svinger mellom {maxDay} og {minDay} timer gjennom året.",
       "Panelutbyttet i {city} følger solens vinkel — opptil {maxElev}° ved solverv i {solsticeMonth} og {eqElev}° ved jevndøgn — over et dagslysspenn på {minDay} til {maxDay} timer.",
+    ],
+    wind: [
+      "{city} ligger på {lat}, og vindsystemet en turbin her faktisk arbeider i, er {belt} — bakgrunnen den går mot, uansett hva én enkelt dags varsel viser.",
+      "På {lat} er den rådende sirkulasjonen {belt}; verdiene i navhøyde over svinger rundt nettopp den bakgrunnen og ikke en tilfeldig.",
+      "Over {city} er det styrende vindregimet {belt}, som breddegraden plasserer stedet i — sesongforskyvninger flytter grensen, ikke karakteren.",
+    ],
+    belts: ["det ekvatoriale stillebeltet", "passatvindbeltet", "vestavindbeltet på midlere breddegrader", "det polare østavindbeltet"],
+    farming: [
+      "Daglengden er den andre halvdelen av en vekstsesong: på {lat} får {city} {maxDay} timer dagslys ved solverv i {solsticeMonth} og {minDay} i den andre enden av året.",
+      "{city} ligger på {lat}, der daglengden går fra {minDay} til {maxDay} timer gjennom året — lysbudsjettet en vekst må klare seg med, uansett hva jorda gjør.",
+      "Dagslyset i {city} svinger mellom {maxDay} timer midtsommers og {minDay} midtvinters, og den svingningen avgjør hvilke lang- og kortdagsvekster som i det hele tatt blomstrer her.",
     ],
   },
   is: {
@@ -140,6 +250,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Rúmfræðin að baki þessum framleiðslutölum: á {lat} rís sólin hæst í {maxElev}° og daglengdin sveiflast milli {maxDay} og {minDay} klukkustunda yfir árið.",
       "Framleiðsla sólarsella í {city} fylgir sólarhæðinni — allt að {maxElev}° við sólstöður í {solsticeMonth} og {eqElev}° við jafndægur — yfir birtubil frá {minDay} upp í {maxDay} klukkustundir.",
     ],
+    wind: [
+      "{city} er á {lat}, og vindakerfið sem hverfill hér vinnur raunverulega í er {belt} — bakgrunnurinn sem hann keyrir á móti, hvað sem spá eins dags sýnir.",
+      "Á {lat} er ríkjandi hringrás {belt}; gildin í nafhæð hér að ofan sveiflast um einmitt þann bakgrunn en ekki einhvern tilviljanakenndan.",
+      "Yfir {city} ræður vindafarið {belt}, sem breiddargráðan setur staðinn í — árstíðabundnar tilfærslur hreyfa mörkin, ekki eðlið.",
+    ],
+    belts: ["logndbeltið við miðbaug", "staðvindabeltið", "vestanvindabeltið á miðlægum breiddargráðum", "austanvindabeltið við pólana"],
+    farming: [
+      "Daglengdin er hinn helmingur vaxtartímans: á {lat} fær {city} {maxDay} klukkustundir af dagsbirtu við sólstöður í {solsticeMonth} og {minDay} á hinum enda ársins.",
+      "{city} liggur á {lat}, þar sem daglengdin fer úr {minDay} í {maxDay} klukkustundir yfir árið — ljósforðinn sem nytjaplanta verður að komast af með, hvað sem jarðvegurinn gerir.",
+      "Dagsbirtan í {city} sveiflast milli {maxDay} klukkustunda um hásumar og {minDay} um hávetur, og sú sveifla ræður hvaða langdags- og skammdagsplöntur ná yfirleitt að blómstra hér.",
+    ],
   },
   fi: {
     uv: [
@@ -151,6 +272,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Kattoasennus kohteessa {city} toimii {maxDay} tunnin päivänvalolla keskikesällä ja {minDay} tunnin valolla keskitalvella, keskipäivän auringon yltäessä {maxElev}° korkeuteen.",
       "Näiden tuotto-lukujen taustalla oleva geometria: leveysasteella {lat} aurinko kulminoi {maxElev}° korkeudessa ja päivän pituus vaihtelee vuoden mittaan {maxDay} ja {minDay} tunnin välillä.",
       "Paneelien tuotto kohteessa {city} seuraa auringon kulmaa — jopa {maxElev}° päivänseisauksessa {solsticeMonth} ja {eqElev}° päiväntasauksessa — {minDay}–{maxDay} tunnin valoisan jakson yli.",
+    ],
+    wind: [
+      "{city} sijaitsee leveysasteella {lat}, ja tuulijärjestelmä, jossa turbiini täällä todella toimii, on {belt} — se tausta, jota vasten se käy, näytti yhden päivän ennuste mitä tahansa.",
+      "Leveysasteella {lat} vallitseva kiertoliike on {belt}; yllä olevat napakorkeuden arvot vaihtelevat juuri sen taustan ympärillä eivätkä minkä tahansa.",
+      "Kohteen {city} yllä hallitseva tuuliolosuhde on {belt}, johon leveysaste paikan asettaa — vuodenaikojen siirtymät liikuttavat rajaa, eivät luonnetta.",
+    ],
+    belts: ["päiväntasaajan tyvenvyöhyke", "pasaatituulivyöhyke", "keskileveysasteiden länsituulivyöhyke", "napa-alueiden itätuulivyöhyke"],
+    farming: [
+      "Valojakso on kasvukauden toinen puolisko: leveysasteella {lat} kohde {city} saa {maxDay} tuntia päivänvaloa päivänseisauksessa {solsticeMonth} ja {minDay} tuntia vuoden toisessa päässä.",
+      "{city} sijaitsee leveysasteella {lat}, jossa päivän pituus vaihtelee vuoden mittaan {minDay} ja {maxDay} tunnin välillä — se valobudjetti, jolla viljelykasvin on tultava toimeen, teki maaperä mitä tahansa.",
+      "Päivänvalo kohteessa {city} vaihtelee {maxDay} tunnin ja {minDay} tunnin välillä keskikesän ja keskitalven välillä, ja juuri se vaihtelu ratkaisee, mitkä pitkän ja lyhyen päivän kasvit täällä ylipäätään kukkivat.",
     ],
   },
   et: {
@@ -164,6 +296,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Nende toodangunäitajate taga on geomeetria: laiuskraadil {lat} kulmineerub päike {maxElev}° kõrgusel ja päeva pikkus kõigub aasta jooksul {maxDay} ja {minDay} tunni vahel.",
       "Paneelide toodang linnas {city} järgib päikese nurka — kuni {maxElev}° kuu {solsticeMonth} pööripäeval ja {eqElev}° pööripäeval — {minDay} kuni {maxDay} tunni pikkuse valgusaja jooksul.",
     ],
+    wind: [
+      "{city} asub laiuskraadil {lat} ja tuulesüsteem, milles turbiin siin tegelikult töötab, on {belt} — see taust, mille vastu ta käib, ükskõik mida ühe päeva prognoos näitab.",
+      "Laiuskraadil {lat} on valitsev tsirkulatsioon {belt}; ülalolevad rummukõrguse väärtused kõiguvad just selle tausta ümber, mitte suvalise ümber.",
+      "Linna {city} kohal on määrav tuulerežiim {belt}, kuhu laiuskraad koha paigutab — hooajalised nihked liigutavad piiri, mitte iseloomu.",
+    ],
+    belts: ["ekvatoriaalne tuulevaikuse vöönd", "passaattuulte vöönd", "keskmiste laiuskraadide läänetuulte vöönd", "polaaralade idatuulte vöönd"],
+    farming: [
+      "Fotoperiood on kasvuaja teine pool: laiuskraadil {lat} saab {city} kuu {solsticeMonth} pööripäeval {maxDay} tundi päevavalgust ja aasta teises otsas {minDay} tundi.",
+      "{city} asub laiuskraadil {lat}, kus päeva pikkus ulatub aasta jooksul {minDay} tunnist {maxDay} tunnini — valguseelarve, millega põllukultuur peab hakkama saama, ükskõik mida muld teeb.",
+      "Päevavalgus linnas {city} kõigub kesksuvise {maxDay} tunni ja kesktalvise {minDay} tunni vahel ning just see kõikumine otsustab, millised pika- ja lühipäevakultuurid siin üldse õitsevad.",
+    ],
   },
   pl: {
     uv: [
@@ -175,6 +318,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Instalacja dachowa w mieście {city} pracuje przy {maxDay} godzinach światła w pełni lata i {minDay} w pełni zimy, pod południowym słońcem sięgającym {maxElev}°.",
       "Geometria stojąca za tymi wartościami uzysku: na {lat} słońce kulminuje na {maxElev}°, a długość dnia waha się w ciągu roku między {maxDay} a {minDay} godziny.",
       "Uzysk paneli w mieście {city} podąża za kątem słońca — do {maxElev}° w przesileniu w miesiącu {solsticeMonth} i {eqElev}° w równonoc — w zakresie światła od {minDay} do {maxDay} godziny.",
+    ],
+    wind: [
+      "{city} leży na {lat}, a układ wiatrów, w którym turbina naprawdę tu pracuje, to {belt} — tło, na którym działa, cokolwiek pokazuje prognoza jednego dnia.",
+      "Na {lat} panującą cyrkulacją jest {belt}; wartości na wysokości piasty powyżej wahają się wokół właśnie tego tła, a nie dowolnego.",
+      "Nad miastem {city} rządzącym reżimem wiatrowym jest {belt}, w który wstawia je szerokość geograficzna — przesunięcia sezonowe ruszają granicę, nie charakter.",
+    ],
+    belts: ["równikowa strefa ciszy", "strefa pasatów", "strefa wiatrów zachodnich średnich szerokości", "strefa wiatrów wschodnich okołobiegunowych"],
+    farming: [
+      "Fotoperiod to druga połowa sezonu wegetacyjnego: na {lat} miasto {city} ma {maxDay} godziny światła w przesileniu w miesiącu {solsticeMonth} i {minDay} na drugim końcu roku.",
+      "{city} leży na {lat}, gdzie długość dnia zmienia się w ciągu roku od {minDay} do {maxDay} godziny — budżet światła, z którym musi sobie poradzić uprawa, cokolwiek robi gleba.",
+      "Światło dnia w mieście {city} waha się między {maxDay} godziny w pełni lata a {minDay} w pełni zimy, i to wahanie decyduje, które rośliny dnia długiego i krótkiego w ogóle tu zakwitną.",
     ],
   },
   cs: {
@@ -188,6 +342,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Geometrie za těmito výnosy: na {lat} kulminuje slunce ve výšce {maxElev}° a délka dne se v průběhu roku pohybuje mezi {maxDay} a {minDay} hodinami.",
       "Výnos panelů ve městě {city} sleduje výšku slunce — až {maxElev}° při slunovratu v měsíci {solsticeMonth} a {eqElev}° při rovnodennosti — v rozmezí světla od {minDay} do {maxDay} hodin.",
     ],
+    wind: [
+      "{city} leží na {lat} a větrný systém, ve kterém tu turbína skutečně pracuje, je {belt} — pozadí, proti němuž běží, ať předpověď jednoho dne ukazuje cokoli.",
+      "Na {lat} je převládající cirkulací {belt}; hodnoty ve výšce hlavy rotoru výše kolísají právě kolem tohoto pozadí, ne kolem náhodného.",
+      "Nad městem {city} je vládnoucím větrným režimem {belt}, do něhož je zeměpisná šířka staví — sezónní posuny hýbou hranicí, ne charakterem.",
+    ],
+    belts: ["rovníkové pásmo bezvětří", "pásmo pasátů", "pásmo západních větrů středních šířek", "pásmo polárních východních větrů"],
+    farming: [
+      "Fotoperioda je druhá polovina vegetační sezóny: na {lat} má {city} při slunovratu v měsíci {solsticeMonth} {maxDay} hodiny světla a na opačném konci roku {minDay}.",
+      "{city} leží na {lat}, kde se délka dne během roku pohybuje od {minDay} do {maxDay} hodin — světelný rozpočet, se kterým si plodina musí vystačit, ať půda dělá cokoli.",
+      "Denní světlo ve městě {city} kolísá mezi {maxDay} hodinami v létě a {minDay} v zimě, a právě toto kolísání rozhoduje, které dlouhodenní a krátkodenní plodiny tu vůbec vykvetou.",
+    ],
   },
   sk: {
     uv: [
@@ -199,6 +364,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Strešná inštalácia v meste {city} pracuje s {maxDay} hodinami svetla v lete a {minDay} hodinami v zime, pod poludňajším slnkom, ktoré dosahuje {maxElev}°.",
       "Geometria za týmito výnosmi: na {lat} kulminuje slnko vo výške {maxElev}° a dĺžka dňa sa počas roka pohybuje medzi {maxDay} a {minDay} hodinami.",
       "Výnos panelov v meste {city} sleduje výšku slnka — až {maxElev}° pri slnovrate v mesiaci {solsticeMonth} a {eqElev}° pri rovnodennosti — v rozmedzí svetla od {minDay} do {maxDay} hodín.",
+    ],
+    wind: [
+      "{city} leží na {lat} a veterný systém, v ktorom tu turbína skutočne pracuje, je {belt} — pozadie, proti ktorému beží, nech predpoveď jedného dňa ukazuje čokoľvek.",
+      "Na {lat} je prevládajúcou cirkuláciou {belt}; hodnoty vo výške náboja vyššie kolíšu práve okolo tohto pozadia, nie okolo náhodného.",
+      "Nad mestom {city} je vládnucim veterným režimom {belt}, do ktorého ho stavia zemepisná šírka — sezónne posuny hýbu hranicou, nie charakterom.",
+    ],
+    belts: ["rovníkové pásmo bezvetria", "pásmo pasátov", "pásmo západných vetrov stredných šírok", "pásmo polárnych východných vetrov"],
+    farming: [
+      "Fotoperióda je druhá polovica vegetačnej sezóny: na {lat} má {city} pri slnovrate v mesiaci {solsticeMonth} {maxDay} hodiny svetla a na opačnom konci roka {minDay}.",
+      "{city} leží na {lat}, kde sa dĺžka dňa počas roka pohybuje od {minDay} do {maxDay} hodín — svetelný rozpočet, s ktorým si plodina musí vystačiť, nech pôda robí čokoľvek.",
+      "Denné svetlo v meste {city} kolíše medzi {maxDay} hodinami v lete a {minDay} v zime, a práve toto kolísanie rozhoduje, ktoré dlhodenné a krátkodenné plodiny tu vôbec zakvitnú.",
     ],
   },
   sl: {
@@ -212,6 +388,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Geometrija za temi donosi: na {lat} sonce kulminira pri {maxElev}°, dolžina dneva pa čez leto niha med {maxDay} in {minDay} urami.",
       "Donos panelov v kraju {city} sledi kotu sonca — do {maxElev}° ob solsticiju v mesecu {solsticeMonth} in {eqElev}° ob enakonočju — v razponu svetlobe od {minDay} do {maxDay} ur.",
     ],
+    wind: [
+      "{city} leži na {lat}, veterni sistem, v katerem turbina tu dejansko dela, pa je {belt} — ozadje, proti kateremu teče, karkoli že kaže napoved enega dne.",
+      "Na {lat} je prevladujoča cirkulacija {belt}; vrednosti na višini pesta zgoraj nihajo prav okoli tega ozadja in ne okoli poljubnega.",
+      "Nad krajem {city} je vladajoči vetrni režim {belt}, v katerega ga postavlja zemljepisna širina — sezonski premiki premikajo mejo, ne značaja.",
+    ],
+    belts: ["ekvatorialni pas brezvetrja", "pas pasatov", "pas zahodnikov srednjih širin", "pas polarnih vzhodnikov"],
+    farming: [
+      "Fotoperioda je druga polovica rastne dobe: na {lat} ima {city} ob solsticiju v mesecu {solsticeMonth} {maxDay} ure svetlobe in na nasprotnem koncu leta {minDay}.",
+      "{city} leži na {lat}, kjer se dolžina dneva čez leto giblje od {minDay} do {maxDay} ur — svetlobni proračun, s katerim mora shajati posevek, karkoli počne tla.",
+      "Dnevna svetloba v kraju {city} niha med {maxDay} urami sredi poletja in {minDay} sredi zime, in prav to nihanje odloča, katere dolgodnevne in kratkodnevne rastline tu sploh zacvetijo.",
+    ],
   },
   hr: {
     uv: [
@@ -223,6 +410,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Krovna elektrana u gradu {city} radi s {maxDay} sati svjetla usred ljeta i {minDay} sati usred zime, pod podnevnim suncem koje doseže {maxElev}°.",
       "Geometrija iza ovih prinosa: na {lat} sunce kulminira na {maxElev}°, a duljina dana tijekom godine varira između {maxDay} i {minDay} sata.",
       "Prinos panela u gradu {city} prati kut sunca — do {maxElev}° za solsticija u mjesecu {solsticeMonth} i {eqElev}° za ekvinocija — u rasponu svjetla od {minDay} do {maxDay} sati.",
+    ],
+    wind: [
+      "{city} leži na {lat}, a vjetrovni sustav u kojem turbina ovdje doista radi jest {belt} — pozadina naspram koje radi, što god pokazivala prognoza jednoga dana.",
+      "Na {lat} prevladavajuća je cirkulacija {belt}; vrijednosti na visini glavine iznad kolebaju upravo oko te pozadine, a ne oko nasumične.",
+      "Nad gradom {city} vladajući je vjetrovni režim {belt}, u koji ga smješta zemljopisna širina — sezonski pomaci pomiču granicu, ne karakter.",
+    ],
+    belts: ["ekvatorijalni pojas zatišja", "pojas pasata", "pojas zapadnjaka srednjih širina", "pojas polarnih istočnjaka"],
+    farming: [
+      "Fotoperiod je druga polovica vegetacijske sezone: na {lat} grad {city} ima za solsticija u mjesecu {solsticeMonth} {maxDay} sata svjetla, a na suprotnom kraju godine {minDay}.",
+      "{city} leži na {lat}, gdje se duljina dana tijekom godine kreće od {minDay} do {maxDay} sati — svjetlosni proračun s kojim usjev mora izaći na kraj, što god činilo tlo.",
+      "Dnevno svjetlo u gradu {city} koleba između {maxDay} sata usred ljeta i {minDay} usred zime, i upravo to kolebanje odlučuje koje dugodnevne i kratkodnevne kulture ovdje uopće cvatu.",
     ],
   },
   bg: {
@@ -236,6 +434,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Геометрията зад тези стойности на добива: на {lat} слънцето кулминира на {maxElev}°, а продължителността на деня се движи през годината между {maxDay} и {minDay} часа.",
       "Добивът на панелите в {city} следва ъгъла на слънцето — до {maxElev}° при слънцестоенето през {solsticeMonth} и {eqElev}° при равноденствието — в диапазон на светлината от {minDay} до {maxDay} часа.",
     ],
+    wind: [
+      "{city} се намира на {lat}, а ветровата система, в която турбината тук наистина работи, е {belt} — фонът, срещу който се върти, каквото и да показва прогнозата за един ден.",
+      "На {lat} преобладаващата циркулация е {belt}; стойностите на височина на главината по-горе се колебаят точно около този фон, а не около случаен.",
+      "Над {city} управляващият ветрови режим е {belt}, в който географската ширина поставя мястото — сезонните измествания движат границата, не характера.",
+    ],
+    belts: ["екваториалният пояс на затишието", "поясът на пасатите", "поясът на западните ветрове в умерените ширини", "поясът на полярните източни ветрове"],
+    farming: [
+      "Фотопериодът е другата половина на вегетационния сезон: на {lat} {city} получава {maxDay} часа светлина при слънцестоенето през {solsticeMonth} и {minDay} часа в другия край на годината.",
+      "{city} лежи на {lat}, където продължителността на деня се движи през годината от {minDay} до {maxDay} часа — светлинният бюджет, с който културата трябва да се справи, каквото и да прави почвата.",
+      "Дневната светлина в {city} се колебае между {maxDay} часа в разгара на лятото и {minDay} в разгара на зимата, и точно това колебание решава кои култури на дълъг и на къс ден изобщо цъфтят тук.",
+    ],
   },
   ru: {
     uv: [
@@ -247,6 +456,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Кровельная установка в городе {city} работает при {maxDay} часах светового дня в разгар лета и {minDay} часах в разгар зимы, под полуденным солнцем, поднимающимся до {maxElev}°.",
       "Геометрия, стоящая за этими показателями выработки: на {lat} солнце кульминирует на {maxElev}°, а длина дня в течение года колеблется между {maxDay} и {minDay} часа.",
       "Выработка панелей в городе {city} следует за высотой солнца — до {maxElev}° в солнцестояние в {solsticeMonth} и {eqElev}° в равноденствие — при световом дне от {minDay} до {maxDay} часа.",
+    ],
+    wind: [
+      "{city} находится на {lat}, а ветровая система, в которой турбина здесь действительно работает, — это {belt}: фон, против которого она крутится, что бы ни показывал прогноз одного дня.",
+      "На {lat} преобладающей циркуляцией является {belt}; значения на высоте ступицы выше колеблются именно вокруг этого фона, а не произвольного.",
+      "Над городом {city} господствующим ветровым режимом является {belt}, в который его помещает широта, — сезонные сдвиги двигают границу, а не характер.",
+    ],
+    belts: ["экваториальный пояс штилей", "пояс пассатов", "пояс западных ветров умеренных широт", "пояс полярных восточных ветров"],
+    farming: [
+      "Фотопериод — вторая половина вегетационного сезона: на {lat} город {city} получает {maxDay} часа света в солнцестояние в {solsticeMonth} и {minDay} часа на другом конце года.",
+      "{city} лежит на {lat}, где длина дня в течение года меняется от {minDay} до {maxDay} часа — световой бюджет, с которым приходится работать культуре, что бы ни делала почва.",
+      "Дневной свет в городе {city} колеблется между {maxDay} часа в разгар лета и {minDay} в разгар зимы, и именно этот размах решает, какие культуры длинного и короткого дня здесь вообще зацветут.",
     ],
   },
   uk: {
@@ -260,6 +480,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Геометрія, що стоїть за цими показниками виробітку: на {lat} сонце кульмінує на {maxElev}°, а тривалість дня протягом року коливається між {maxDay} і {minDay} години.",
       "Виробіток панелей у місті {city} слідує за висотою сонця — до {maxElev}° у сонцестояння в {solsticeMonth} та {eqElev}° у рівнодення — за світлового дня від {minDay} до {maxDay} години.",
     ],
+    wind: [
+      "{city} розташоване на {lat}, а вітрова система, в якій турбіна тут справді працює, — це {belt}: тло, проти якого вона обертається, що б не показував прогноз одного дня.",
+      "На {lat} переважною циркуляцією є {belt}; значення на висоті маточини вище коливаються саме навколо цього тла, а не довільного.",
+      "Над містом {city} панівним вітровим режимом є {belt}, у який його ставить широта, — сезонні зсуви рухають межу, а не характер.",
+    ],
+    belts: ["екваторіальний пояс штилів", "пояс пасатів", "пояс західних вітрів помірних широт", "пояс полярних східних вітрів"],
+    farming: [
+      "Фотоперіод — друга половина вегетаційного сезону: на {lat} місто {city} отримує {maxDay} години світла в сонцестояння в {solsticeMonth} і {minDay} години на іншому кінці року.",
+      "{city} лежить на {lat}, де довжина дня протягом року змінюється від {minDay} до {maxDay} години — світловий бюджет, з яким має працювати культура, що б не робив ґрунт.",
+      "Денне світло в місті {city} коливається між {maxDay} години в розпал літа і {minDay} у розпал зими, і саме цей розмах вирішує, які культури довгого та короткого дня тут узагалі зацвітуть.",
+    ],
   },
   ro: {
     uv: [
@@ -271,6 +502,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "O instalație pe acoperiș în {city} lucrează cu {maxDay} ore de lumină în toiul verii și {minDay} ore în toiul iernii, sub un soare de amiază care ajunge la {maxElev}°.",
       "Geometria din spatele acestor valori de producție: la {lat} soarele culminează la {maxElev}°, iar durata zilei oscilează de-a lungul anului între {maxDay} și {minDay} ore.",
       "Producția panourilor din {city} urmează unghiul soarelui — până la {maxElev}° la solstițiul din {solsticeMonth} și {eqElev}° la echinocțiu — pe un interval de lumină de la {minDay} la {maxDay} ore.",
+    ],
+    wind: [
+      "{city} se află la {lat}, iar sistemul de vânturi în care o turbină lucrează cu adevărat aici este {belt} — fundalul pe care se învârte, orice ar arăta prognoza unei singure zile.",
+      "La {lat} circulația dominantă este {belt}; valorile de la înălțimea butucului de mai sus oscilează exact în jurul acelui fundal, nu al unuia oarecare.",
+      "Deasupra orașului {city} regimul de vânt care comandă este {belt}, cel în care îl așază latitudinea — deplasările sezoniere mută limita, nu caracterul.",
+    ],
+    belts: ["zona calmelor ecuatoriale", "zona alizeelor", "zona vânturilor de vest ale latitudinilor medii", "zona vânturilor polare de est"],
+    farming: [
+      "Fotoperioada este cealaltă jumătate a unui sezon de vegetație: la {lat}, {city} primește {maxDay} ore de lumină la solstițiul din {solsticeMonth} și {minDay} la celălalt capăt al anului.",
+      "{city} se află la {lat}, unde durata zilei merge de la {minDay} la {maxDay} ore de-a lungul anului — bugetul de lumină cu care trebuie să se descurce o cultură, orice ar face solul.",
+      "Lumina zilei în {city} oscilează între {maxDay} ore în toiul verii și {minDay} în toiul iernii, iar această oscilație decide ce culturi de zi lungă și de zi scurtă înfloresc aici.",
     ],
   },
   el: {
@@ -284,6 +526,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Η γεωμετρία πίσω από αυτές τις αποδόσεις: στις {lat} ο ήλιος κορυφώνεται στις {maxElev}° και η διάρκεια της ημέρας κυμαίνεται μέσα στη χρονιά ανάμεσα σε {maxDay} και {minDay} ώρες.",
       "Η απόδοση των πάνελ στο {city} ακολουθεί τη γωνία του ήλιου — έως {maxElev}° στο ηλιοστάσιο του {solsticeMonth} και {eqElev}° στην ισημερία — σε εύρος φωτός από {minDay} έως {maxDay} ώρες.",
     ],
+    wind: [
+      "Το {city} βρίσκεται στις {lat}, και το σύστημα ανέμων μέσα στο οποίο δουλεύει πραγματικά μια ανεμογεννήτρια εδώ είναι {belt} — το φόντο πάνω στο οποίο λειτουργεί, ό,τι κι αν δείχνει η πρόγνωση μιας μέρας.",
+      "Στις {lat} η επικρατούσα κυκλοφορία είναι {belt}· οι τιμές στο ύψος της πλήμνης παραπάνω κυμαίνονται γύρω από αυτό ακριβώς το φόντο και όχι γύρω από ένα τυχαίο.",
+      "Πάνω από το {city} το καθοριστικό καθεστώς ανέμων είναι {belt}, εκείνο στο οποίο το τοποθετεί το γεωγραφικό του πλάτος — οι εποχικές μετατοπίσεις κινούν το όριο, όχι τον χαρακτήρα.",
+    ],
+    belts: ["η ισημερινή ζώνη των νηνεμιών", "η ζώνη των αληγών ανέμων", "η ζώνη των δυτικών ανέμων των μέσων πλατών", "η ζώνη των πολικών ανατολικών ανέμων"],
+    farming: [
+      "Η φωτοπερίοδος είναι το άλλο μισό μιας καλλιεργητικής περιόδου: στις {lat}, το {city} έχει {maxDay} ώρες φωτός στο ηλιοστάσιο του {solsticeMonth} και {minDay} στο αντίθετο άκρο της χρονιάς.",
+      "Το {city} βρίσκεται στις {lat}, όπου η διάρκεια της ημέρας πηγαίνει από {minDay} έως {maxDay} ώρες μέσα στη χρονιά — ο προϋπολογισμός φωτός με τον οποίο πρέπει να τα βγάλει πέρα μια καλλιέργεια, ό,τι κι αν κάνει το έδαφος.",
+      "Το φως της ημέρας στο {city} κυμαίνεται ανάμεσα σε {maxDay} ώρες στο κατακαλόκαιρο και {minDay} στην καρδιά του χειμώνα, και αυτή η διακύμανση κρίνει ποιες καλλιέργειες μεγάλης και μικρής ημέρας ανθίζουν καν εδώ.",
+    ],
   },
   ca: {
     uv: [
@@ -295,6 +548,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Una instal·lació en una teulada de {city} compta amb {maxDay} hores de llum en ple estiu i {minDay} en ple hivern, sota un sol del migdia que arriba a {maxElev}°.",
       "La geometria darrere d'aquestes xifres de producció: a {lat} el sol culmina a {maxElev}° i la durada del dia oscil·la entre {maxDay} i {minDay} hores al llarg de l'any.",
       "La producció dels panells a {city} segueix l'angle del sol —fins a {maxElev}° al solstici de {solsticeMonth} i {eqElev}° a l'equinocci— amb una franja de llum d'entre {minDay} i {maxDay} hores.",
+    ],
+    wind: [
+      "{city} es troba a {lat}, i el sistema de vents en què realment treballa aquí una turbina és {belt}: aquest és el fons sobre el qual opera, digui el que digui la previsió d'un sol dia.",
+      "A {lat} la circulació dominant és {belt}; les xifres a alçada de bugia de més amunt oscil·len al voltant d'aquest fons i no d'un qualsevol.",
+      "Sobre {city} el règim de vent que mana és {belt}, el que li imposa la latitud: els desplaçaments estacionals mouen el límit, no el caràcter.",
+    ],
+    belts: ["la zona de calmes equatorials", "la franja dels vents alisis", "la franja dels vents de ponent de latituds mitjanes", "la franja dels vents de llevant polars"],
+    farming: [
+      "El fotoperíode és l'altra meitat d'una temporada de conreu: a {lat}, {city} rep {maxDay} hores de llum al solstici de {solsticeMonth} i {minDay} a l'extrem oposat de l'any.",
+      "{city} és a {lat}, on la durada del dia va de {minDay} a {maxDay} hores al llarg de l'any: el pressupost de llum amb què ha de comptar un conreu, faci el que faci el sòl.",
+      "La llum diürna a {city} oscil·la entre {maxDay} hores en ple estiu i {minDay} en ple hivern, i aquesta oscil·lació decideix quins conreus de dia llarg i de dia curt arriben a florir aquí.",
     ],
   },
   lv: {
@@ -308,6 +572,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Ģeometrija aiz šiem ražības rādītājiem: uz {lat} saule kulminē {maxElev}° augstumā, un dienas garums gada laikā svārstās no {maxDay} līdz {minDay} stundām.",
       "Paneļu ražība pilsētā {city} seko saules leņķim — līdz {maxElev}° saulgriežos mēnesī {solsticeMonth} un {eqElev}° ekvinokcijā — gaismas diapazonā no {minDay} līdz {maxDay} stundām.",
     ],
+    wind: [
+      "{city} atrodas uz {lat}, un vēja sistēma, kurā turbīna šeit patiešām strādā, ir {belt} — fons, pret kuru tā griežas, lai ko rādītu vienas dienas prognoze.",
+      "Uz {lat} valdošā cirkulācija ir {belt}; augstāk redzamās rumbas augstuma vērtības svārstās tieši ap šo fonu, nevis ap nejaušu.",
+      "Pār pilsētu {city} valdošais vēja režīms ir {belt}, kurā to ieliek ģeogrāfiskais platums — sezonālās nobīdes kustina robežu, nevis raksturu.",
+    ],
+    belts: ["ekvatoriālā bezvēja josla", "pasātu josla", "vidējo platuma grādu rietumu vēju josla", "polāro austrumu vēju josla"],
+    farming: [
+      "Fotoperiods ir otra veģetācijas sezonas puse: uz {lat} pilsētā {city} saulgriežos mēnesī {solsticeMonth} ir {maxDay} gaišas stundas un gada otrā galā {minDay}.",
+      "{city} atrodas uz {lat}, kur dienas garums gada laikā svārstās no {minDay} līdz {maxDay} stundām — gaismas budžets, ar kuru kultūraugam jātiek galā, lai ko darītu augsne.",
+      "Dienas gaisma pilsētā {city} svārstās starp {maxDay} stundām vasaras vidū un {minDay} ziemas vidū, un tieši šī svārstība izšķir, kuri garās un īsās dienas kultūraugi šeit vispār uzzied.",
+    ],
   },
   lt: {
     uv: [
@@ -319,6 +594,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Stogo įrenginys mieste {city} dirba esant {maxDay} valandoms šviesos vidurvasarį ir {minDay} valandoms viduržiemį, po vidudienio saule, pakylančia iki {maxElev}°.",
       "Geometrija, slypinti už šių išeigos skaičių: ties {lat} saulė kulminuoja {maxElev}° aukštyje, o dienos ilgis per metus svyruoja nuo {maxDay} iki {minDay} valandos.",
       "Skydelių išeiga mieste {city} seka saulės kampą — iki {maxElev}° per saulėgrįžą {solsticeMonth} ir {eqElev}° per lygiadienį — šviesos ruože nuo {minDay} iki {maxDay} valandos.",
+    ],
+    wind: [
+      "{city} yra ties {lat}, o vėjo sistema, kurioje turbina čia iš tikrųjų dirba, yra {belt} — fonas, prieš kurį ji sukasi, ką berodytų vienos dienos prognozė.",
+      "Ties {lat} vyraujanti cirkuliacija yra {belt}; aukščiau pateiktos stebulės aukščio reikšmės svyruoja būtent apie šį foną, o ne apie atsitiktinį.",
+      "Virš miesto {city} vyraujantis vėjo režimas yra {belt}, į kurį jį įstato platuma — sezoniniai poslinkiai judina ribą, o ne pobūdį.",
+    ],
+    belts: ["pusiaujo štilių juosta", "pasatų juosta", "vidutinių platumų vakarų vėjų juosta", "poliarinių rytų vėjų juosta"],
+    farming: [
+      "Fotoperiodas yra kita augimo sezono pusė: ties {lat} miestas {city} per saulėgrįžą {solsticeMonth} gauna {maxDay} valandos šviesos, o kitame metų gale — {minDay}.",
+      "{city} yra ties {lat}, kur dienos ilgis per metus svyruoja nuo {minDay} iki {maxDay} valandos — šviesos biudžetas, su kuriuo turi apsieiti pasėlis, ką bedarytų dirva.",
+      "Dienos šviesa mieste {city} svyruoja nuo {maxDay} valandos vidurvasarį iki {minDay} viduržiemį, ir būtent šis svyravimas lemia, kurie ilgos ir trumpos dienos augalai čia apskritai pražysta.",
     ],
   },
   hu: {
@@ -332,6 +618,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "A hozamszámok mögötti geometria: {lat} szélességen a nap {maxElev}°-on delel, a nappal hossza pedig az év során {maxDay} és {minDay} óra között ingadozik.",
       "A panelek hozama itt: {city} a nap szögét követi — a(z) {solsticeMonth} napfordulóján {maxElev}°-ig, napéjegyenlőségkor {eqElev}° — {minDay} és {maxDay} óra közötti nappali fénysávban.",
     ],
+    wind: [
+      "{city} a(z) {lat} szélességen fekszik, és az a szélrendszer, amelyben egy turbina itt valójában dolgozik, {belt} — ez a háttér, amellyel szemben forog, bármit mutat is egyetlen nap előrejelzése.",
+      "{lat} szélességen az uralkodó cirkuláció {belt}; a fenti agymagassági értékek éppen e körül a háttér körül ingadoznak, nem egy tetszőleges körül.",
+      "{city} fölött a meghatározó szélrezsim {belt}, amelybe a szélességi foka helyezi — az évszakos eltolódások a határt mozdítják el, nem a jelleget.",
+    ],
+    belts: ["az egyenlítői szélcsendöv", "a passzátszél-öv", "a közepes szélességek nyugatiszél-öve", "a sarkvidéki keletiszél-öv"],
+    farming: [
+      "A fotoperiódus a tenyészidőszak másik fele: {lat} szélességen {city} a(z) {solsticeMonth} napfordulóján {maxDay} óra világosságot kap, az év másik végén pedig {minDay} órát.",
+      "{city} a(z) {lat} szélességen fekszik, ahol a nappal hossza az év során {minDay} és {maxDay} óra között mozog — ez a fénykeret, amellyel egy növénykultúrának gazdálkodnia kell, bármit tesz is a talaj.",
+      "A nappali fény itt: {city} nyár derekán {maxDay} óra, tél derekán {minDay} óra, és éppen ez az ingadozás dönti el, mely hosszúnappalos és rövidnappalos kultúrák virágoznak ki egyáltalán.",
+    ],
   },
   tr: {
     uv: [
@@ -343,6 +640,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "{city} şehrinde bir çatı sistemi yaz ortasında {maxDay} saat, kış ortasında {minDay} saat gün ışığıyla çalışır; öğle güneşi {maxElev}° yüksekliğe çıkar.",
       "Bu verim değerlerinin arkasındaki geometri: {lat} enleminde güneş {maxElev}° ile doruğa ulaşır ve gün uzunluğu yıl boyunca {maxDay} ile {minDay} saat arasında salınır.",
       "{city} şehrinde panel verimi güneşin açısını izler — {solsticeMonth} gündönümünde {maxElev}°, ekinoksta {eqElev}° — {minDay} ila {maxDay} saatlik bir gün ışığı aralığında.",
+    ],
+    wind: [
+      "{city} {lat} enleminde yer alır ve burada bir türbinin gerçekte içinde çalıştığı rüzgâr sistemi {belt} — tek bir günün tahmini ne gösterirse göstersin, döndüğü zemin budur.",
+      "{lat} enleminde egemen dolaşım {belt}; yukarıdaki göbek yüksekliği değerleri rastgele bir zeminin değil, tam da bu zeminin çevresinde salınır.",
+      "{city} üzerinde belirleyici rüzgâr rejimi {belt}; enlemi şehri oraya yerleştirir — mevsimsel kaymalar sınırı oynatır, karakteri değil.",
+    ],
+    belts: ["ekvatoral durgunluk kuşağı", "alize kuşağı", "orta enlemlerin batı rüzgârları kuşağı", "kutupsal doğu rüzgârları kuşağı"],
+    farming: [
+      "Fotoperiyot, bir yetişme mevsiminin öteki yarısıdır: {lat} enleminde {city}, {solsticeMonth} gündönümünde {maxDay} saat gün ışığı alır, yılın öbür ucunda ise {minDay} saat.",
+      "{city} {lat} enleminde yer alır; gün uzunluğu yıl boyunca {minDay} ile {maxDay} saat arasında değişir — toprak ne yaparsa yapsın, bir ürünün çalışmak zorunda olduğu ışık bütçesi budur.",
+      "{city} şehrinde gün ışığı yaz ortasında {maxDay} saat ile kış ortasında {minDay} saat arasında salınır ve hangi uzun ve kısa gün bitkilerinin burada çiçek açabileceğini bu salınım belirler.",
     ],
   },
   ar: {
@@ -356,6 +664,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "الهندسة وراء أرقام الإنتاج هذه: عند {lat} تبلغ الشمس ذروتها عند {maxElev}°، ويتأرجح طول النهار على مدار العام بين {maxDay} و{minDay} ساعة.",
       "إنتاج الألواح في {city} يتبع زاوية الشمس — حتى {maxElev}° عند انقلاب {solsticeMonth} و{eqElev}° عند الاعتدال — ضمن مدى ضوء يمتد من {minDay} إلى {maxDay} ساعة.",
     ],
+    wind: [
+      "تقع {city} عند خط عرض {lat}، ونظام الرياح الذي تعمل فيه التوربينة هنا فعلياً هو {belt} — الخلفية التي تدور في مواجهتها، مهما أظهر توقّع يوم واحد.",
+      "عند {lat} تكون الدورة السائدة هي {belt}؛ وقيم ارتفاع المحور أعلاه تتذبذب حول هذه الخلفية بالذات لا حول خلفية عشوائية.",
+      "فوق {city} يكون نظام الرياح الحاكم هو {belt}، وهو ما يضعها فيه خط العرض — والانزياحات الموسمية تحرّك الحدّ لا الطابع.",
+    ],
+    belts: ["نطاق الهدوء الاستوائي", "نطاق الرياح التجارية", "نطاق الرياح الغربية في العروض المتوسطة", "نطاق الرياح الشرقية القطبية"],
+    farming: [
+      "طول النهار هو النصف الآخر من موسم النمو: عند {lat} تحصل {city} على {maxDay} ساعة من ضوء النهار عند انقلاب {solsticeMonth} و{minDay} ساعة في الطرف الآخر من العام.",
+      "تقع {city} عند {lat}، حيث يتراوح طول النهار على مدار العام بين {minDay} و{maxDay} ساعة — وهي ميزانية الضوء التي على المحصول أن يدبّر أمره بها، مهما فعلت التربة.",
+      "يتأرجح ضوء النهار في {city} بين {maxDay} ساعة في أوج الصيف و{minDay} ساعة في أوج الشتاء، وهذا التأرجح هو ما يحدّد أي محاصيل النهار الطويل والنهار القصير تزهر هنا أصلاً.",
+    ],
   },
   fa: {
     uv: [
@@ -367,6 +686,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "یک سامانهٔ پشت‌بامی در {city} با {maxDay} ساعت روشنایی در اوج تابستان و {minDay} ساعت در اوج زمستان کار می‌کند، زیر خورشید نیمروزی که تا {maxElev}° بالا می‌آید.",
       "هندسهٔ پشت این ارقام بازدهی: در {lat} خورشید در {maxElev}° به اوج می‌رسد و طول روز در سال میان {maxDay} و {minDay} ساعت نوسان می‌کند.",
       "بازدهی پنل‌ها در {city} از زاویهٔ خورشید پیروی می‌کند — تا {maxElev}° در انقلاب {solsticeMonth} و {eqElev}° در اعتدال — در بازهٔ روشنایی {minDay} تا {maxDay} ساعت.",
+    ],
+    wind: [
+      "{city} در عرض جغرافیایی {lat} قرار دارد و سامانهٔ بادی که یک توربین در اینجا واقعاً در آن کار می‌کند {belt} است — پس‌زمینه‌ای که در برابر آن می‌چرخد، هرچه پیش‌بینی یک روز نشان دهد.",
+      "در {lat} گردش غالب {belt} است؛ مقادیر ارتفاع توپی در بالا دقیقاً حول همین پس‌زمینه نوسان می‌کنند، نه حول پس‌زمینه‌ای دلخواه.",
+      "بر فراز {city} رژیم بادی حاکم {belt} است، همان که عرض جغرافیایی آن را در آن جای می‌دهد — جابه‌جایی‌های فصلی مرز را حرکت می‌دهند، نه سرشت را.",
+    ],
+    belts: ["کمربند آرامش استوایی", "کمربند بادهای تجاری", "کمربند بادهای غربی عرض‌های میانی", "کمربند بادهای شرقی قطبی"],
+    farming: [
+      "طول روز نیمهٔ دیگر فصل رویش است: در {lat}، {city} در انقلاب {solsticeMonth} {maxDay} ساعت روشنایی دارد و در سر دیگر سال {minDay} ساعت.",
+      "{city} در {lat} جای دارد، جایی که طول روز در طول سال از {minDay} تا {maxDay} ساعت تغییر می‌کند — بودجهٔ نوری که یک کشت باید با آن سر کند، خاک هر کاری بکند.",
+      "روشنایی روز در {city} میان {maxDay} ساعت در اوج تابستان و {minDay} ساعت در اوج زمستان نوسان می‌کند، و همین نوسان تعیین می‌کند کدام گیاهان روزبلند و روزکوتاه اینجا اصلاً به گل می‌نشینند.",
     ],
   },
   ja: {
@@ -380,6 +710,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "この発電量の背後にある幾何学：緯度{lat}では太陽は{maxElev}度で南中し、昼の長さは年間を通じて{maxDay}時間から{minDay}時間の間で変化します。",
       "{city}のパネル出力は太陽高度に従います。{solsticeMonth}の至で最高{maxElev}度、分の頃で{eqElev}度、昼光は{minDay}時間から{maxDay}時間の幅です。",
     ],
+    wind: [
+      "{city}は緯度{lat}に位置し、ここで風車が実際に置かれている風系は{belt}です。一日の予報が何を示そうと、これがその背景になります。",
+      "緯度{lat}の卓越循環は{belt}です。上のハブ高度の値は、任意の背景ではなくまさにこの背景の周りで変動します。",
+      "{city}の上空を支配する風系は{belt}で、緯度がこの地をそこに置いています。季節の移動は境界を動かしますが、性格までは変えません。",
+    ],
+    belts: ["赤道無風帯", "貿易風帯", "中緯度偏西風帯", "極東風帯"],
+    farming: [
+      "日長は生育期のもう半分です。緯度{lat}の{city}では、{solsticeMonth}の至の頃に{maxDay}時間、年の反対側では{minDay}時間の昼光があります。",
+      "{city}は緯度{lat}にあり、昼の長さは年間で{minDay}時間から{maxDay}時間まで動きます。土壌が何をしようと、作物が使える光の予算はこれです。",
+      "{city}の昼光は真夏の{maxDay}時間から真冬の{minDay}時間まで振れ、この振れ幅が長日植物と短日植物のどれがここで花を咲かせられるかを決めます。",
+    ],
   },
   zh: {
     uv: [
@@ -391,6 +732,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "{city}的屋顶系统在盛夏可用{maxDay}小时日照、隆冬{minDay}小时，正午太阳高度可达{maxElev}度。",
       "这些发电量数字背后的几何：在{lat}，太阳在{maxElev}度处到达最高点，全年昼长在{maxDay}小时与{minDay}小时之间摆动。",
       "{city}的组件出力随太阳高度角变化——{solsticeMonth}至日最高{maxElev}度，分日{eqElev}度——昼长跨度为{minDay}至{maxDay}小时。",
+    ],
+    wind: [
+      "{city}位于纬度{lat}，风机在这里真正身处的风系是{belt}——无论单日预报如何，这就是它运转的背景。",
+      "在纬度{lat}，盛行环流是{belt}；上方轮毂高度的数值正是围绕这一背景波动，而非围绕任意背景。",
+      "{city}上空起支配作用的风况是{belt}，纬度把它放在这里——季节位移移动的是边界，而不是性格。",
+    ],
+    belts: ["赤道无风带", "信风带", "中纬度西风带", "极地东风带"],
+    farming: [
+      "光周期是生长季的另一半：在纬度{lat}，{city}在{solsticeMonth}的至日有{maxDay}小时日照，在一年的另一端则为{minDay}小时。",
+      "{city}位于纬度{lat}，全年昼长在{minDay}至{maxDay}小时之间——无论土壤如何，这就是作物可支配的光照预算。",
+      "{city}的昼光在盛夏{maxDay}小时与隆冬{minDay}小时之间摆动，正是这一摆幅决定了哪些长日照与短日照作物能在此开花。",
     ],
   },
   ko: {
@@ -404,6 +756,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "이 발전량 수치 뒤의 기하학: 위도 {lat}에서 태양은 {maxElev}도에서 남중하고, 낮 길이는 한 해 동안 {maxDay}시간에서 {minDay}시간 사이를 오갑니다.",
       "{city}의 패널 출력은 태양 고도를 따릅니다 — {solsticeMonth} 지점에 최고 {maxElev}도, 분점에 {eqElev}도 — 낮 길이는 {minDay}시간에서 {maxDay}시간까지입니다.",
     ],
+    wind: [
+      "{city}은(는) 위도 {lat}에 있고, 이곳의 풍력 터빈이 실제로 놓인 바람 체계는 {belt}입니다. 하루치 예보가 무엇을 보여주든 이것이 배경입니다.",
+      "위도 {lat}의 우세 순환은 {belt}입니다. 위의 허브 높이 값들은 임의의 배경이 아니라 바로 이 배경을 중심으로 변동합니다.",
+      "{city} 상공을 지배하는 바람 체계는 {belt}이며, 위도가 이곳을 그 안에 놓습니다. 계절 이동은 경계를 옮길 뿐 성격을 바꾸지는 않습니다.",
+    ],
+    belts: ["적도 무풍대", "무역풍대", "중위도 편서풍대", "극동풍대"],
+    farming: [
+      "일장은 생육기의 나머지 절반입니다. 위도 {lat}의 {city}은(는) {solsticeMonth} 지점에 {maxDay}시간, 한 해의 반대편에서는 {minDay}시간의 낮 빛을 받습니다.",
+      "{city}은(는) 위도 {lat}에 있으며 낮 길이는 한 해 동안 {minDay}시간에서 {maxDay}시간까지 움직입니다. 토양이 어떻든 작물이 쓸 수 있는 빛의 예산은 이것입니다.",
+      "{city}의 낮 빛은 한여름 {maxDay}시간과 한겨울 {minDay}시간 사이를 오가며, 바로 이 진폭이 어떤 장일 작물과 단일 작물이 이곳에서 꽃을 피울 수 있는지를 정합니다.",
+    ],
   },
   vi: {
     uv: [
@@ -415,6 +778,17 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Một hệ thống trên mái ở {city} làm việc với {maxDay} giờ ban ngày giữa mùa hè và {minDay} giờ giữa mùa đông, dưới mặt trời giữa trưa lên tới {maxElev}°.",
       "Hình học đằng sau những con số sản lượng này: ở vĩ độ {lat}, mặt trời lên cao nhất {maxElev}° và độ dài ngày dao động trong năm giữa {maxDay} và {minDay} giờ.",
       "Sản lượng tấm pin ở {city} bám theo góc mặt trời — tới {maxElev}° vào ngày chí tháng {solsticeMonth} và {eqElev}° vào ngày phân — trong khoảng ban ngày từ {minDay} đến {maxDay} giờ.",
+    ],
+    wind: [
+      "{city} nằm ở vĩ độ {lat}, và hệ gió mà một tua-bin ở đây thực sự làm việc trong đó là {belt} — cái nền mà nó quay trên đó, dù dự báo của một ngày có cho thấy gì.",
+      "Ở vĩ độ {lat}, hoàn lưu thịnh hành là {belt}; các giá trị ở độ cao trục phía trên dao động quanh chính cái nền ấy chứ không phải một cái nền bất kỳ.",
+      "Trên {city}, chế độ gió chi phối là {belt}, nơi vĩ độ đặt thành phố vào — các dịch chuyển theo mùa làm xê dịch ranh giới chứ không đổi bản chất.",
+    ],
+    belts: ["đai lặng gió xích đạo", "đai gió mậu dịch", "đai gió tây ôn đới", "đai gió đông cực"],
+    farming: [
+      "Quang chu kỳ là nửa còn lại của một vụ mùa: ở vĩ độ {lat}, {city} có {maxDay} giờ ban ngày vào ngày chí tháng {solsticeMonth} và {minDay} giờ ở đầu kia của năm.",
+      "{city} nằm ở vĩ độ {lat}, nơi độ dài ngày chạy từ {minDay} đến {maxDay} giờ trong năm — đó là ngân sách ánh sáng mà cây trồng phải xoay xở, dù đất có ra sao.",
+      "Ánh sáng ban ngày ở {city} dao động giữa {maxDay} giờ giữa mùa hè và {minDay} giờ giữa mùa đông, và chính biên độ ấy quyết định cây ngày dài hay ngày ngắn nào mới ra hoa được ở đây.",
     ],
   },
 };

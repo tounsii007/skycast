@@ -9,7 +9,7 @@ import { TRANSLATION_LANGS } from "./i18n-seo";
 import { sunGeometry } from "./place-sun-geometry";
 
 const LANGS = ["en", ...TRANSLATION_LANGS] as const;
-const VIEWS: ContextView[] = ["uv", "solar"];
+const VIEWS: ContextView[] = ["uv", "solar", "wind", "farming"];
 const place = (name: string, lat: number, cc = "DE") => ({ name, lat, countryCode: cc });
 
 describe("city vertical context — sun geometry prose", () => {
@@ -19,6 +19,7 @@ describe("city vertical context — sun geometry prose", () => {
       const d = VERTICAL_CONTEXT_DATA[lang];
       if (!d) { gaps[lang] = "missing entry"; continue; }
       for (const v of VIEWS) if (d[v]?.length !== 3) gaps[lang] = `${v} needs 3 variants`;
+      if (d.belts?.length !== 4) gaps[lang] = "belts needs 4 entries";
     }
     expect(gaps).toEqual({});
   });
@@ -103,5 +104,31 @@ describe("city vertical context — sun geometry prose", () => {
 
   it("returns null rather than English for a coordinate-less place", () => {
     expect(cityVerticalContext("uv", "en", place("Nowhere", Number.NaN))).toBeNull();
+  });
+
+  it("names the right prevailing-wind belt for the latitude", () => {
+    // The belt noun is the one fact the /wind-energy paragraph turns on, so a mismatch would be
+    // a factual error rather than a style slip.
+    const en = VERTICAL_CONTEXT_DATA.en!;
+    const beltOf = (lat: number) => {
+      const t = cityVerticalContext("wind", "en", place("X", lat))!;
+      return en.belts.find((b) => t.includes(b));
+    };
+    expect(beltOf(0)).toBe(en.belts[0]);
+    expect(beltOf(18)).toBe(en.belts[1]);
+    expect(beltOf(-45)).toBe(en.belts[2]);
+    expect(beltOf(72)).toBe(en.belts[3]);
+  });
+
+  it("puts a belt noun into every wind paragraph, in every language", () => {
+    for (const lang of LANGS) {
+      const belts = VERTICAL_CONTEXT_DATA[lang]!.belts;
+      for (const lat of [2, 18, 45, 72, -2, -18, -45, -72]) {
+        for (const n of ["Alpha", "Beta", "Gamma"]) {
+          const t = cityVerticalContext("wind", lang, place(n, lat))!;
+          expect(belts.some((b) => t.includes(b)), `${lang}@${lat}: no belt noun in "${t}"`).toBe(true);
+        }
+      }
+    }
   });
 });

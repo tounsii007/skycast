@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { sunGeometry, solsticeMonthName, AXIAL_TILT } from "./place-sun-geometry";
+import { sunGeometry, solsticeMonthName, windBelt, AXIAL_TILT } from "./place-sun-geometry";
 
 describe("sun geometry", () => {
   it("puts the sun overhead at the tropics on their solstice", () => {
@@ -66,5 +66,19 @@ describe("sun geometry", () => {
       expect(g.maxNoonElevation).toBeLessThanOrEqual(90);
       expect(g.maxDaylightHours).toBeGreaterThanOrEqual(g.minDaylightHours);
     }
+  });
+
+  it("places latitudes in the right prevailing-wind belt", () => {
+    expect(windBelt(0)).toBe("doldrums");
+    expect(windBelt(-3.2)).toBe("doldrums");
+    expect(windBelt(15)).toBe("trades");
+    expect(windBelt(-25)).toBe("trades");
+    expect(windBelt(35)).toBe("westerlies");
+    expect(windBelt(-52)).toBe("westerlies");
+    expect(windBelt(70)).toBe("polar");
+    // Boundaries belong to the belt above them.
+    expect(windBelt(5)).toBe("trades");
+    expect(windBelt(30)).toBe("westerlies");
+    expect(windBelt(60)).toBe("polar");
   });
 });

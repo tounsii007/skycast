@@ -20,19 +20,28 @@
 // rarely open with the same sentence. Every variant uses ONLY summer-side and equinox values:
 // inside the polar circles the midday winter sun is below the horizon, and a paragraph that
 // printed a negative elevation would be both odd and, to a reader, wrong.
-import { sunGeometry, solsticeMonthName } from "./place-sun-geometry";
+import { sunGeometry, solsticeMonthName, windBelt } from "./place-sun-geometry";
 import { localizedLatitude } from "./city-page-locales";
 import { BCP47, type PageLang } from "./i18n-seo";
 import { VERTICAL_CONTEXT_DATA } from "./city-vertical-context-locales";
 
 /** The views this paragraph is written for. */
-export type ContextView = "uv" | "solar";
+export type ContextView = "uv" | "solar" | "wind" | "farming";
 
 export interface VerticalContextDict {
   /** Placeholders: {city} {lat} {maxElev} {eqElev} {maxDay} {solsticeMonth}. */
   uv: [string, string, string];
   /** Placeholders: {city} {lat} {maxElev} {eqElev} {maxDay} {minDay} {solsticeMonth}. */
   solar: [string, string, string];
+  /** Placeholders: {city} {lat} {belt}. The {belt} slot takes one of `belts` below, so each
+   *  language writes both halves and can put the noun in whatever case its own sentences need. */
+  wind: [string, string, string];
+  /** The four prevailing-wind belts, in the grammatical form this language's `wind` templates
+   *  expect: [doldrums, trades, westerlies, polar easterlies]. */
+  belts: [string, string, string, string];
+  /** Placeholders: {city} {lat} {maxDay} {minDay} {solsticeMonth}. Photoperiod is the farming-
+   *  relevant half of the same geometry — it decides which crops can flower at this latitude. */
+  farming: [string, string, string];
 }
 
 function hash(s: string): number {
@@ -75,6 +84,7 @@ export function cityVerticalContext(
     maxDay: num(lang, g.maxDaylightHours, 1),
     minDay: num(lang, g.minDaylightHours, 1),
     solsticeMonth: solsticeMonthName(g.summerSolsticeMonth, BCP47[lang] ?? "en"),
+    belt: d.belts[{ doldrums: 0, trades: 1, westerlies: 2, polar: 3 }[windBelt(place.lat)]],
   };
   const pool = d[view];
   return fill(pool[hash(`${place.name}|${place.countryCode ?? ""}|${view}`) % pool.length], vars);
