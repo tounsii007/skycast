@@ -9,16 +9,2379 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
-## v1.9.30 — 2026-07-19
+## v1.20.97 — 2026-08-21
 
-- Fixed: **seo:** Duplicate/Thin-Content-Härtung — Ski-Blurbs, cities-ItemList, noindex-Gates (07652be)
+- Changed: **ski:** a hand-written lead for one flagship per ski nation (c3aac79)
 
-## v1.9.29 — 2026-07-19
+## v1.20.96 — 2026-08-21
 
-- Performance: **seo:** einzigartige JSON-LD-Descriptions pro Strand (1ec5b94)
+- Changed: **forecast:** substance for the two thin forecast windows (6833589)
+
+## v1.20.95 — 2026-08-21
+
+- Changed: **verticals:** evergreen prose for /air-quality and /outdoor-weather (23f2007)
+
+## v1.20.94 — 2026-08-21
+
+- Changed: **climate:** chart captions that describe THIS city, not charts in general (13c509e)
+
+## v1.20.93 — 2026-08-21
+
+- Changed: **climate:** four context variants, not two — half the siblings collided (ce576ef)
+
+## v1.20.92 — 2026-08-21
+
+- Changed: **climate:** the methodology belonged on one page, not on 7.9k (e1910d7)
+
+## v1.20.91 — 2026-08-21
+
+- Added: **seo:** evergreen per-place prose on the remaining 12 views + comparisons + summits (89576c4)
+
+## v1.20.90 — 2026-08-21
+
+- Fixed: **seo:** hold micro-niche localized twins to the same 500k floor as every other vertical (5163f81)
+
+## v1.20.89 — 2026-08-21
+
+- Added: **seo:** evergreen per-place prose on /wind-energy and /farming-weather, 34 languages (22221ed)
+
+## v1.20.88 — 2026-08-21
+
+- Added: **seo:** evergreen sun-geometry prose on /uv-index and /solar-weather, 34 languages (c9dc1bc)
+
+## v1.20.87 — 2026-08-21
+
+- Added: **seo:** per-city context prose on the four climate sub-pages, 34 languages (a306ff3)
+
+## v1.20.86 — 2026-08-21
+
+- Added: **seo:** localized city intro reaches English wording variety — 4 → 81 per language (5b36f24)
+
+## v1.20.85 — 2026-08-21
+
+- Fixed: **seo:** raw i18n keys on the English tree + 55k noindex surf URLs out of the sitemap (3d24910)
+
+## v1.20.84 — 2026-08-21
+
+- Fixed: **nginx,robots:** allow every Google crawler, AI-training agents included (5b54bfc)
+
+## v1.20.83 — 2026-08-21
+
+- Fixed: **nginx:** put Google's whole crawler fleet beyond the reach of every throttle (5bcb984)
+
+## v1.20.82 — 2026-08-21
+
+- Fixed: **nginx:** block the one-shot IPv6 proxy fleets no rate limit can reach (ebf5c04)
+
+## v1.20.81 — 2026-08-21
+
+- Fixed: **nginx:** drop survey scanners by UA and close the nameless-crawler gap (3ec321a)
+
+## v1.20.80 — 2026-08-21
+
+- Fixed: **nginx,robots:** block AhrefsBot and make the Alibaba throttle actually bite (0d7fc56)
+
+## v1.20.79 — 2026-08-21
+
+- Maintenance: **i18n:** drop the 170 banner strings nothing renders any more (5a78737)
+
+## v1.20.78 — 2026-08-21
+
+- Docs: **privacy:** the policy still described a banner that no longer exists — 30 languages (de4ed2c)
+
+## v1.20.77 — 2026-08-21
+
+- Fixed: **consent:** one CMP as the source of truth — drop our uncertified banner (4bbb408)
+
+## v1.20.76 — 2026-08-21
+
+- Fixed: **ads:** the AdSense snippet never reached the HTML — next/script renders nothing in the App Router (9a396c6)
+
+## v1.20.75 — 2026-08-21
+
+- Fixed: **search:** rank the Open-Meteo fallback too, so a backend outage can't undo the ranking (e6e19ee)
+
+## v1.20.74 — 2026-08-21
+
+- Fixed: **dashboard:** kill the hydration mismatch on every render, and surface the ⌘K shortcut (988044e)
+
+## v1.20.73 — 2026-08-21
+
+- Fixed: **search:** stop cutting the country off every result row on a phone (b729bad)
+
+## v1.20.72 — 2026-08-21
+
+- Fixed: **search:** show that a search is running, and stop announcing the placeholder (a0467eb)
+
+## v1.20.71 — 2026-08-21
+
+- Fixed: **compare:** the city picker stops calling a miss "search for a place", and is keyboard-usable (16e4e5f)
+
+## v1.20.70 — 2026-08-21
+
+- Fixed: **search:** the search language now reaches the geocoder, so regions stop being English (eed7f20)
+
+## v1.20.69 — 2026-08-21
+
+- Fixed: **search:** a city typed in the user's own language now finds that city (7f305ea)
+
+## 2026-08-21 (pre-versioning) — 2026-08-21
+
+- Fixed: **search:** stop reporting "no places found" before a search has run — and an outage as one (760ac47)
+
+## v1.20.68 — 2026-08-20
+
+- Changed: **compose:** put WetterGetter behind a profile instead of leaving it armed (65fb200)
+
+## v1.20.67 — 2026-08-20
+
+- Fixed: **resilience:** a 404 must not become an error page, and a burst must not become a 500 (287e312)
+
+## v1.20.66 — 2026-08-19
+
+- Changed: **deploy:** drop the caches a new build invalidates, instead of hoping they age out (6309936)
+
+## v1.20.65 — 2026-08-18
+
+- Fixed: **seo:** stop invented city slugs from soft-404ing as a real place (94abfff)
+
+## v1.20.64 — 2026-08-19
+
+- Fixed: **seo:** global-not-found inherits no metadataBase, so it has to carry its own (2c45180)
+
+## v1.20.63 — 2026-08-19
+
+- Performance: **crawl:** emit \<html lang\> from the app so HTML can carry a validator again (731a812)
+
+## v1.20.62 — 2026-08-19
+
+- Fixed: **seo:** stop spending crawl budget on alternates that answer noindex (8601f31)
+
+## 2026-08-19 (pre-versioning) — 2026-08-19
+
+- Fixed: **version:** the merge bumped package.json but left APP\_VERSION behind (c25abe2)
+- Changed: Merge remote-tracking branch 'origin/main' into claude/bergen-blurbs-analysis-972f43 (f5657c0)
+
+## v1.20.54 — 2026-08-19
+
+- Changed: **mountains:** anti-template pass — restructure 330 formulaic-opener blurbs (feature/location/history-first, verb-frequency controlled via global gate) + regenerate all 34 langs (3ef97b7)
+- Fixed: **seo:** a backend blip must not 404 live city pages (b1b256d)
+
+## v1.20.60 — 2026-08-19
+
+- Fixed: **warmer,ops,nginx:** pace the warmer, unsuffocate the proxy, unblock Applebot (b25ea0c)
+
+## v1.20.59 — 2026-08-19
+
+- Fixed: **seo,warmer:** two defects the v1.20.58 deploy exposed (9474463)
+
+## v1.20.58 — 2026-08-19
+
+- Added: **warmer:** warm the localized entry points, not just the English ones (02f266b)
+
+## v1.20.57 — 2026-08-19
+
+- Fixed: **seo:** the countries that ARE a city 404'd in eleven verticals (89ca572)
+
+## v1.20.56 — 2026-08-18
+
+- Fixed: **nginx:** throttle UA-cloaked cloud crawler fleets (c5d0e48)
+
+## v1.20.55 — 2026-08-18
+
+- Fixed: **seo:** resolve the Intl country slug for the whole country, not its top 300 (fea263f)
+
+## v1.20.53 — 2026-08-18
+
+- Fixed: **cache,a11y:** size the sitemap zone to the real set + grow the explore rows (881610c)
+- Changed: **mountains:** QA round 4 — full native translation review of Wave 1+2 (386 peaks), 194 fixes across all 32 langs (gender/case agreement, mistranslations e.g. summit-\>synod/Ghats-\>cats, script+punctuation contamination) (63cf30a)
+
+## 2026-08-18 (pre-versioning) — 2026-08-18
+
+- Tests: **deploy:** DOM-level post-deploy checks for the client-only components (3cc1625)
+
+## v1.20.52 — 2026-08-18
+
+- Fixed: **version:** the app was reporting 1.20.47 after four version bumps (f028096)
+- Changed: **mountains:** QA round 3 — full native translation review of remaining 272 peaks, 127 fixes across all 32 langs (gender/case agreement, mistranslations, script contamination, missing diacritics) (079519d)
+
+## v1.20.51 — 2026-08-18
+
+- Fixed: **a11y,layout:** close the two remaining mobile/desktop gaps (e1ae0db)
+- Changed: **mountains:** QA round 2 — de-template 6 Caucasus/Mérida near-dupes + 37 native-review fixes (grammar/script/species across 20 langs), fix Cyrillic-in-Arabic + Greek-in-Turkish contamination (cb02522)
+
+## v1.20.50 — 2026-08-18
+
+- Fixed: **desktop:** keep the AnimatedBars unit off phones only (9f2e5cc)
+- Changed: **mountains:** QA fixes — dedupe tikhtengen vs ailama + correct 3 superlatives (mescit-dagi/matroosberg/shahshah), all 34 langs (be06a03)
+
+## v1.20.49 — 2026-08-18
+
+- Fixed: **lint,mobile:** purity/deps errors + audit false positive (bb906dc)
+- Changed: **mountains:** unique blurbs for final 12 peaks (Rila/Chornohora/Troodos/PNG/etc), all 34 langs (f23c12a)
+
+## v1.20.48 — 2026-08-18
+
+- Fixed: **mobile:** repair three Android display defects (6a6adf2)
+- Changed: **mountains:** unique blurbs for 20 peaks (Hoggar/Antarctica/Andorra/Lapland/etc), all 34 langs (f712de9)
+
+## v1.20.47 — 2026-08-18
+
+- Added: **seo:** localize the event-hub intro + FAQ into 33 languages (7750e43)
+- Changed: **mountains:** unique blurbs for 20 long-tail peaks across 15 countries, all 34 langs (adf7e41)
+
+## v1.20.46 — 2026-08-18
+
+- Added: **seo:** give the event-weather hub a real intro + FAQ + FAQPage (7d82bc5)
+- Changed: **mountains:** unique blurbs for 20 long-tail peaks across 16 countries, all 34 langs (481d30f)
+
+## v1.20.45 — 2026-08-18
+
+- Added: **warmer:** enable Googlebot-path warming in the compose loop (7a58d09)
+- Changed: **mountains:** unique blurbs for NL/Tunisia/Caucasus/Central Asia/etc peaks (20), all 34 langs (e989e40)
+
+## v1.20.44 — 2026-08-18
+
+- Added: **warmer:** warm the paths that 5xx'd for Googlebot first (e391611)
+- Changed: **mountains:** unique blurbs for E-Africa/Romania/Sweden/NL peaks (20), all 34 langs (90bb7a1)
+
+## v1.20.43 — 2026-08-18
+
+- Added: **warmer:** warm the paths Googlebot is actually crawling (52bc4e8)
+- Changed: **mountains:** unique blurbs for Kyrgyz/Tajik/Pakistani/Afghan/Costa Rican peaks (20), all 34 langs (1e21525)
+
+## v1.20.42 — 2026-08-18
+
+- Fixed: **seo:** a city that IS its country broke every comparison it appeared in (97acfa4)
+- Changed: **mountains:** unique blurbs for 1 Malaysian + 4 Thai + 4 Vietnamese + 11 Kyrgyz peaks, all 34 langs (2299cc4)
+
+## v1.20.41 — 2026-08-17
+
+- Added: **seo:** a same-name twin is a second town — give it back its index slot (6e7ef81)
+- Changed: **mountains:** unique blurbs for 7 Colombian + 8 Venezuelan + 5 Taiwanese peaks, all 34 langs (ff4cd8b)
+
+## v1.20.40 — 2026-08-17
+
+- Fixed: **slugs:** collapse redirect chains before they reach the map (d18e099)
+- Changed: **mountains:** unique blurbs for 4 Mexican + 7 Iranian + 9 South African peaks, all 34 langs (f3642f3)
+
+## v1.20.39 — 2026-08-17
+
+- Fixed: **seo:** 43% of the sitemap was noindex — the micro-niche floor kept the admin-seat exemption (3c67efa)
+- Changed: **mountains:** unique blurbs for 10 Brazilian + 7 Indonesian + 3 Mexican peaks, all 34 langs (21048d7)
+
+## v1.20.38 — 2026-08-17
+
+- Fixed: **i18n:** the English compare pool shipped "cmp.title" as its own H1 (a3e1d09)
+- Changed: **mountains:** unique blurbs for 7 Korean + 12 Turkish + 1 Brazilian peak, all 34 langs (ffce72c)
+
+## v1.20.37 — 2026-08-17
+
+- Fixed: **seo:** /faq/ and /outdoor-weather/ 404'd on the country slug their own canonical names (32e8283)
+- Changed: **mountains:** unique blurbs for 13 Australian + 7 South Korean peaks, all 34 langs (b88e29b)
+
+## v1.20.36 — 2026-08-17
+
+- Added: **seo:** one town, one page — consolidate the OSM name-twins (e0cea3a)
+- Changed: **mountains:** unique blurbs for 12 Russian + 8 Australian peaks, all 34 langs (5ab79b0)
+
+## v1.20.35 — 2026-08-17
+
+- Added: **seo:** the region label reaches every per-city page, not just the forecast (158d9e5)
+- Changed: **mountains:** unique blurbs for 7 Chinese + 13 Russian peaks, all 34 langs (8506046)
+
+## v1.20.34 — 2026-08-17
+
+- Fixed: the app was still reporting 1.20.24 (1fb81b5)
+- Changed: **mountains:** unique blurbs for 8 Indian + 12 Chinese peaks, all 34 langs (a579b57)
+
+## v1.20.33 — 2026-08-17
+
+- Changed: **seo:** a same-named twin is often a village, not a city (ae4828b)
+- Changed: **mountains:** unique blurbs for 20 Indian peaks, all 34 langs (a5b25d0)
+
+## v1.20.32 — 2026-08-17
+
+- Fixed: **seo:** the way between the twins has to run both directions (cddc289)
+- Changed: **mountains:** unique blurbs for 1 Slovenian + 9 Moroccan peaks, all 34 langs (193adf4)
+
+## v1.20.31 — 2026-08-17
+
+- Fixed: **slugs:** a numeric slug earns its redirect regardless of population (3a0201b)
+- Changed: **mountains:** unique blurbs for 2 Ecuadorian + 15 Bolivian + 3 Slovenian peaks, all 34 langs (d8717fe)
+
+## v1.20.30 — 2026-08-17
+
+- Added: **seo:** let the visitor cross to the other Friedberg (053746d)
+- Changed: **mountains:** unique blurbs for 8 Greek + 12 Ecuadorian peaks, all 34 langs (94dd2a4)
+
+## v1.20.29 — 2026-08-17
+
+- Added: **seo:** a bare ordinal is not a place name either (0800118)
+- Changed: **mountains:** unique blurbs for 12 Chilean + 8 Greek peaks, all 34 langs (349a7bc)
+
+## v1.20.28 — 2026-08-17
+
+- Fixed: **seo:** regenerate the same-region set now that the regions exist (eb03c62)
+- Changed: **mountains:** unique blurbs for 18 Argentine + 1 Peru + 1 Chile peak, all 34 langs (a0c8cb4)
+
+## v1.20.27 — 2026-08-17
+
+- Added: **places:** infer the missing region, but only when the neighbours agree (efea879)
+- Changed: **mountains:** unique blurbs for 20 Peruvian Andes peaks, all 34 langs (31815fb)
+
+## v1.20.26 — 2026-08-17
+
+- Fixed: **seo:** the region belongs in every title, not just the English one (4500fdf)
+- Changed: **mountains:** unique blurbs for 12 Japanese + 8 Peruvian peaks, all 34 langs (5fc0004)
+
+## v1.20.25 — 2026-08-17
+
+- Fixed: **slugs:** the region label reached only the h1 nobody sees (77a22bb)
+- Changed: **mountains:** unique blurbs for 5 Norwegian + 13 Canadian + 2 Japanese peaks, all 34 langs (953c431)
+
+## v1.20.24 — 2026-08-17
+
+- Added: **seo:** keep positional district labels out of the index (4e5bf9f)
+- Changed: **mountains:** unique blurbs for 4 NZ + 16 Norwegian peaks, all 34 langs (acad944)
+
+## v1.20.23 — 2026-08-17
+
+- Fixed: **seo:** stay silent where the region label would repeat instead of distinguish (7297a53)
+- Changed: **mountains:** unique blurbs for 8 Nepali + 12 NZ peaks, all 34 langs (1515877)
+
+## v1.20.22 — 2026-08-17
+
+- Fixed: **slugs:** keep region redirects out of the population filter (b01651b)
+- Changed: **mountains:** unique blurbs for 12 Austrian + 8 Nepali Himalaya peaks, all 34 langs (14ecbb6)
+- Fixed: **seo:** localize hub place names on the server, canonicalise country slugs (876d0ae)
+
+## v1.20.21 — 2026-08-17
+
+- Added: **slugs:** re-slug the regions too — the middle URL segment had the same bug (c8e15a0)
+- Changed: **mountains:** unique blurbs for 20 Austrian peaks, all 34 langs (ff19229)
+- Fixed: **revgeo:** resolve the SSR reverse-geocode locally, not via the banned endpoint (2be4db3)
+
+## v1.20.20 — 2026-08-17
+
+- Added: **places:** shadow the leftover duplicate twins instead of deleting 623k rows (4664fb8)
+- Changed: **mountains:** unique blurbs for final 16 DE/FR/CH/US/ES/IT peaks, all 34 langs (b269b77)
+- Docs: **countries:** correct the rationale for server-side country localization (1b9384a)
+
+## v1.20.19 — 2026-08-17
+
+- Added: **seo:** name the region where two towns share a name (ba1ba6f)
+- Changed: **mountains:** unique blurbs for 20 more DE/FR/CH/US/ES/IT peaks, all 34 langs (8ffb07c)
+- Performance: **mobile:** make the localized tree cacheable again, virtualize the big hubs (bf6ef89)
+
+## v1.20.18 — 2026-08-17
+
+- Added: **seo:** Karten-Design in sieben Iterationen modernisiert — Motive, Scrims, Glas-Emblem (f80ce12)
+- Changed: **mountains:** unique blurbs for 20 more DE/FR/CH/US/ES/IT peaks, all 34 langs (520980d)
+- Fixed: **seo/ux:** over-long titles, non-canonical footer links, dead-end empty state (1c6bbba)
+
+## v1.20.17 — 2026-08-17
+
+- Fixed: **seo:** jede Ansicht bekommt ihre eigene Karte — App-Views typisiert, Region-Hubs hatten gar keine (f464ee5)
+- Changed: **mountains:** unique blurbs for 20 more DE/FR/CH/US/ES/IT peaks, all 34 langs (6d7a7bf)
+- Fixed: **ux:** duplicate heading, 180px mobile header, clipped airport values (5bda95b)
+
+## v1.20.16 — 2026-08-17
+
+- Added: **seo:** social cards per page type — Kind-Registry, Piktogramme, Länderflagge (69335e6)
+- Changed: **mountains:** unique blurbs for 20 more DE/FR/CH/US/ES/IT peaks, all 34 langs (30ef2c3)
+- Fixed: **i18n:** localize the region rung, the city tiles and the nearby links (d41c880)
+
+## 2026-08-17 (pre-versioning) — 2026-08-17
+
+- Changed: Merge remote-tracking branch 'origin/main' into claude/bergen-blurbs-analysis-972f43 (408c1e0)
+- Changed: **crawler:** disallow Applebot outright, replacing its rate cap (148215e)
+
+## v1.20.15 — 2026-08-17
+
+- Fixed: **slugs:** chunk the collision lookup — E2BIG at full scale (493b389)
+- Changed: **mountains:** unique blurbs for 20 more DE/FR/CH/US/ES/IT peaks, all 34 langs (cfc0b1b)
+- Fixed: **i18n:** stop shipping raw keys as visible text on /search, 404s and hub links (6b8104f)
+
+## v1.20.14 — 2026-08-17
+
+- Docs: **slugs:** actually add the canonical-lag section (d849d99)
+- Changed: **mountains:** unique blurbs for 20 more DE/FR/CH/US/ES/IT peaks, all 34 langs (944fc34)
+- Fixed: **mobile:** unreachable more-sheet, 22px country names, 33px condition column (924a2e1)
+
+## v1.20.13 — 2026-08-17
+
+- Docs: **slugs:** the canonical lags an hour behind the migration (c869658)
+- Changed: **mountains:** unique blurbs for 20 DE/FR/CH/US/ES/IT peaks, all 34 langs (70e570d)
+- Added: **compare:** Phase 3 — localize "When to go?" month block to all 34 languages (7caef02)
+
+## v1.20.12 — 2026-08-17
+
+- Changed: **slugs:** one mechanism for renamed slugs — drop the next.config TN map (9f69499)
+- Added: **compare:** Phase 3 — "When to go?" month-by-month climate compare (22d8676)
+
+## v1.20.11 — 2026-08-17
+
+- Docs: **slugs:** runbook + guards against chained and malformed redirects (cbd9a95)
+- Added: **compare:** Phase 2B — localized destination labels across 34 languages (9ffa60f)
+
+## v1.20.10 — 2026-08-17
+
+- Added: **slugs:** make the migration reversible and prove it afterwards (11ad377)
+- Added: **compare:** Phase 2A — localize "key questions" block to all 34 languages (9c3a383)
+
+## v1.20.9 — 2026-08-17
+
+- Added: **slugs:** 301 renamed place slugs from the proxy, one rule for every route (cd87615)
+- Added: **compare:** Phase 2A — "key questions" enrichment block (be69be2)
+
+## v1.20.8 — 2026-08-17
+
+- Added: **slugs:** stage the atomic-letter re-slug by population, guard collisions (89c491a)
+- Added: **compare:** destination-entity holiday pool — natural names, intent pairs, indexable (575533c)
+
+## v1.20.7 — 2026-08-16
+
+- Tests: clear the last 15 failures outside lib/seo — suite is fully green (d725eeb)
+
+## v1.20.6 — 2026-08-16
+
+- Tests: **seo:** clear the 42 standing failures in lib/seo + components/seo (a685319)
+
+## 2026-08-16 (pre-versioning) — 2026-08-16
+
+- Changed: Merge remote-tracking branch 'origin/main' into claude/strande-blurbs-analyse-a3cc6d (13f2c8e)
+
+## v1.20.5 — 2026-08-16
+
+- Added: **seo:** 541 unique native beach blurbs (34 langs) + place-as-subject quality pass (c464fcb)
+
+## v1.19.70 — 2026-08-16
+
+- Tests: **seo:** guard that every per-entity route is reachable from outside itself (d47b330)
+
+## v1.19.69 — 2026-08-16
+
+- Fixed: **seo:** open the air-quality-history orphan cluster + stop the city-directory language leak (a8b88e0)
+
+## v1.19.68 — 2026-08-16
+
+- Added: **views:** extend the own-city entry point to climate-risk + best-time-to-visit (6bf6158)
+
+## v1.19.67 — 2026-08-16
+
+- Fixed: **seo:** keep ViewExplore's countryCode field name (3aa1349)
+
+## v1.19.66 — 2026-08-16
+
+- Fixed: **places:** stop a lone country slug resolving to a same-named hamlet abroad (4c276d8)
+
+## v1.19.65 — 2026-08-16
+
+- Added: **seo:** give the hub city grids a geographic floor, not just a population ranking (2b9c0f2)
+
+## v1.19.64 — 2026-08-16
+
+- Added: **views:** give the 11 specialist hubs an entry point for the visitor's own city (3794a98)
+
+## v1.19.63 — 2026-08-16
+
+- Added: **seo:** link the 10 orphaned specialist verticals from the city page (d8f6070)
+
+## v1.19.62 — 2026-08-16
+
+- Fixed: **seo:** drop never-filled {country} placeholder from soaring city titles (f52893d)
+
+## v1.19.60 — 2026-08-16
+
+- Added: **seo:** rotating flagged "Urlaubsvergleiche" strip before the FAQ (90387b2)
+- Added: **mountains:** native range localization + varied auto-lead architecture (9964f8b)
+
+## 2026-08-15 (pre-versioning) — 2026-08-15
+
+- Fixed: **i18n:** cover the English tree's page copy in the server render too (933430b)
+- Fixed: **i18n:** actually stop the server rendering raw keys (6da9d01)
+- Fixed: **geo:** stop persisting the San-Francisco placeholder as a chosen place (50b97fe)
+- Fixed: **i18n:** stop shipping raw i18n keys in the server-rendered HTML (bfcd75a)
+- Performance: **api:** coalesce duplicate client requests to the rate-limited upstreams (4fe7a26)
+- Fixed: **geo:** never present the SERVER's own location as the visitor's (c188eac)
+- Changed: Merge remote-tracking branch 'origin/main' into claude/bergen-blurbs-analysis-972f43 (efe2dde)
+- Changed: Merge remote-tracking branch 'origin/main' into claude/bergen-blurbs-analysis-972f43 (909d64b)
+- Added: **ads:** lang-aware view index signal — ad/link gate matches localized noindex (c21b450)
+- Added: **seo:** roll out localized-thin noindex to the remaining verticals (529da24)
+- Added: **seo:** noindex the localized thin long-tail — climate-change subpages (7660789)
+- Added: **ads:** gate ads off non-indexable compare pairs (4b8fd92)
+
+## v1.19.61 — 2026-08-15
+
+- Added: **weather-map:** fix reveal-on-scroll + modern, localized, unit-aware cities table (860363c)
+
+## v1.19.59 — 2026-08-15
+
+- Added: **seo:** "Urlaubsvergleiche" on beach + best-time destination pages (0220c00)
+
+## v1.19.58 — 2026-08-15
+
+- Added: **seo:** retire WM-2026 strip, add rotating "Urlaubsvergleiche" on compare pages (15c0e55)
+
+## v1.19.57 — 2026-08-15
+
+- Added: **seo:** compare-suggestion links on city weather pages (7dda4f0)
+
+## 2026-08-14 (pre-versioning) — 2026-08-14
+
+- Added: **ads:** gate ads off the thin per-city long-tail (22 verticals + climate subpages) (95264e6)
+- Added: **ads:** thin-long-tail ad gate (foundation + RainNowcast) (f1152df)
+- Changed: Merge remote-tracking branch 'origin/main' into claude/bergen-blurbs-analysis-972f43 (37fd3c2)
+- Changed: Merge remote-tracking branch 'origin/main' into claude/strande-blurbs-analyse-a3cc6d (b018b4c)
+- Changed: Merge remote-tracking branch 'origin/main' into claude/strande-blurbs-analyse-a3cc6d (8a7edd2)
+- Maintenance: **version:** set merged version to 1.19.48 after integrating origin/main (0ea6e60)
+- Changed: Merge remote-tracking branch 'origin/main' into claude/strande-blurbs-analyse-a3cc6d (521f35a)
+- Fixed: **crawler:** also block Claude-SearchBot by UA (not just IP range) (4a9c269)
+- Fixed: **crawler:** block new Meta/Amazon crawler UAs (meta-webindexer, Amzn-SearchBot) (2d9ffb6)
+
+## v1.19.56 — 2026-08-14
+
+- Added: **seo:** raise compare index budget 20k→30k so intent pools fit (aa4e619)
+
+## v1.19.22 — 2026-08-14
+
+- Added: **seo:** sensible cross-pool — nomad hubs × European city-break rivals (579c8e1)
+- Changed: **mountains:** unique blurbs for 20 more peaks, all 34 langs (573fc82)
+
+## v1.19.21 — 2026-08-14
+
+- Added: **seo:** intent-driven compare pools — nomad/sun-belt/honeymoon/city-break (83f854b)
+- Changed: **mountains:** unique blurbs for 20 more peaks, all 34 langs (6397b20)
+
+## v1.19.20 — 2026-08-14
+
+- Added: **seo:** 11 more country × island/Med compare crosses (8a96639)
+- Changed: **mountains:** unique blurbs for 20 more peaks, all 34 langs (5e7a7d1)
+
+## v1.19.19 — 2026-08-14
+
+- Added: **seo:** Portuguese cities × island/Med destinations compare cross (cb836d5)
+- Changed: **mountains:** unique blurbs for 20 more peaks, all 34 langs (db1f799)
+
+## v1.19.18 — 2026-08-14
+
+- Added: **seo:** Danish cities × island/Med destinations compare cross (0bb13a2)
+- Changed: **mountains:** unique blurbs for 20 more peaks, all 34 langs (4f76196)
+
+## v1.19.50 — 2026-08-14
+
+- Changed: **seo:** German editorial pass on 672 beach blurbs (ec73a67)
+
+## v1.19.17 — 2026-08-14
+
+- Fixed: **seo:** index marquee island/resort compare pairs dropped by pop-scan (8143537)
+- Changed: **mountains:** unique blurbs for 20 more peaks, all 34 langs (1b11033)
+
+## v1.19.32 — 2026-08-14
+
+- Added: **seo:** native 34-language beach blurbs + case-safe generic template (cc6bd61)
+
+## v1.19.16 — 2026-08-14
+
+- Added: **seo:** UK cities × island/Med destinations compare cross (e2753d4)
+- Changed: **mountains:** unique blurbs for 20 more peaks, all 34 langs (7b15f25)
+
+## v1.19.15 — 2026-08-14
+
+- Added: **seo:** Spanish cities × island/destination compares (ed6fdca)
+- Changed: **mountains:** unique blurbs for 20 more peaks, all 34 langs (4318007)
+
+## v1.19.14 — 2026-08-14
+
+- Added: **seo:** Italian cities × island/destination compares (d90c8e9)
+- Changed: **mountains:** unique blurbs for 20 more peaks, all 34 langs (27ab447)
+
+## v1.19.13 — 2026-08-14
+
+- Added: **seo:** French cities × island/destination compares (c29c884)
+- Changed: **mountains:** unique blurbs for 20 more peaks, all 34 langs (2110c57)
+
+## v1.19.12 — 2026-08-14
+
+- Added: **seo:** Dutch cities × island/destination compares (49e693a)
+- Changed: **mountains:** unique blurbs for 20 volcanoes/peaks, all 34 langs (a99e363)
+
+## v1.19.11 — 2026-08-14
+
+- Added: **seo:** US cities × Mediterranean/island destinations compares (006e12f)
+- Changed: **mountains:** unique blurbs for 20 national high points, all 34 langs (8972db2)
+
+## v1.19.23 — 2026-08-14
+
+- Added: **mountains:** deep data-driven auto-lead for template-only summits, all 34 langs (f67ceb1)
+
+## v1.19.10 — 2026-08-14
+
+- Added: **seo:** Swiss cities × island/destination compares (345984a)
+- Changed: **mountains:** unique blurbs for 20 more priority peaks, all 34 langs (6ce9b6e)
+
+## v1.19.9 — 2026-08-14
+
+- Added: **seo:** German cities × island/destination compares — extend DE pools (3109519)
+- Changed: **mountains:** unique blurbs for 20 more priority peaks, all 34 langs (acd8926)
+
+## v1.19.8 — 2026-08-14
+
+- Added: **seo:** add 6 SE/E-Asia beach cities to the compare holiday pool (d43a564)
+- Changed: **mountains:** unique blurbs for 20 more priority peaks, all 34 langs (c85c2a0)
+
+## v1.19.7 — 2026-08-14
+
+- Fixed: **seo:** editorial verticals use the canonical city slug, not slugify(name) (11a4174)
+- Changed: **mountains:** unique blurbs for 20 more priority peaks, all 34 langs (f3dd133)
+
+## v1.19.6 — 2026-08-14
+
+- Added: **seo:** add 5 major European cities missing from the best-time set (3ea4e72)
+- Changed: **mountains:** unique blurbs for 20 more priority peaks, all 34 langs (605c62e)
+
+## v1.19.5 — 2026-08-14
+
+- Added: **seo:** curate 39 North Africa & Middle East holiday destinations (a4904db)
+- Changed: **mountains:** unique blurbs for 20 more priority peaks, all 34 langs (16c517c)
+
+## v1.19.4 — 2026-08-14
+
+- Added: **seo:** curate 68 more best-time destinations — parks, safaris, alpine, islands (089939d)
+- Changed: **mountains:** unique blurbs for 20 more priority peaks, all 34 langs (4416f35)
+
+## v1.19.3 — 2026-08-14
+
+- Added: **seo:** curate 69 famous holiday destinations for best-time-to-visit (9a7f5e0)
+- Changed: **mountains:** unique blurbs for 20 more priority peaks, all 34 langs (5344840)
+
+## v1.19.2 — 2026-08-14
+
+- Added: **seo:** city→region breadcrumb via backend payload to un-orphan the 2042 region hubs (b4bc94b)
+- Changed: **mountains:** unique blurbs for 20 more priority peaks, all 34 langs (c716b17)
+
+## v1.19.1 — 2026-08-14
+
+- Changed: **region-hubs:** lift sitemap priority 0.7→0.9 + link all admin1 regions from country hubs (75859e5)
+- Changed: **mountains:** unique blurbs for 12 top template-only peaks, all 34 langs (2ead0ae)
+
+## v1.19.0 — 2026-08-14
+
+- Tests: **i18n:** stub useLocation in PageHeading.test so it renders in isolation (56d0b1c)
+
+## v1.18.99 — 2026-08-14
+
+- Performance: **i18n:** route-language SSR for the travel tab/filter labels via RouteDict (93a1bf4)
+
+## v1.18.98 — 2026-08-14
+
+- Performance: **i18n:** ship only the active locale to the client, not all 34 (39be103)
+
+## v1.18.92 — 2026-08-13
+
+- Changed: **views:** widen AQI/river gauge summary lines too (b350c2e)
+
+## v1.18.91 — 2026-08-13
+
+- Changed: **views:** let intro/FAQ/description prose span the content column (2e165a2)
+
+## 2026-08-13 (pre-versioning) — 2026-08-13
+
+- Maintenance: bump version to 1.18.90 (sitemap-chunk warming) (3c329b4)
+- Changed: **sitemap:** warm sitemap chunks so cold render never times out Google (1bca60d)
+- Changed: Merge remote-tracking branch 'origin/main' into claude/tunisia-locations-extract-fe50eb (0223b79)
+- Performance: **nginx:** hard-block (403) AI-scraper crawlers by UA + dedicated IP range (69a10d2)
+- Changed: **robots:** block AI-training crawlers + drop non-standard Host directive (902e4d1)
+
+## v1.18.89 — 2026-08-13
+
+- Fixed: **seo:** scope secondaryIndexable to BestTimeBody (build fix, v1.18.89) (f95b4b7)
+
+## v1.18.88 — 2026-08-13
+
+- Changed: **crawl-budget:** gate climate sub-page cluster, suggestions & risk profile (d7f01de)
+
+## v1.18.87 — 2026-08-13
+
+- Changed: **crawl-budget:** gate sibling meshes + cross-vertical chips on pro-vertical pages (b689c97)
+
+## v1.18.86 — 2026-08-13
+
+- Changed: **crawl-budget:** gate secondary-vertical links on city-info pages (a993ec6)
+
+## v1.18.85 — 2026-08-13
+
+- Changed: **crawl-budget:** central citySecondaryIndexable gate + apply to CityWeather (fa394bb)
+
+## v1.18.84 — 2026-08-13
+
+- Fixed: **tn-places:** Latin-slug 301s + post-rename exonym aliases (8de2a22)
+- Performance: **cls:** reserve ExploreSection grid height on /travel-weather (105cf87)
+
+## v1.18.82 — 2026-08-13
+
+- Performance: **hydration:** defer the deepest below-fold cards out of the initial hydration (#6.3, v1.18.82) (e87670b)
+
+## v1.18.81 — 2026-08-12
+
+- Fixed: **weather-news:** widen BundeslandLang to all content locales (115d2ca)
+
+## v1.18.80 — 2026-08-12
+
+- Fixed: **weather-news:** complete NewsRanking wiring for the 7 new metrics (0526963)
+
+## v1.18.74 — 2026-08-12
+
+- Performance: **motion:** drop the WindCompass ambient infinite animations (ca3d55f)
+- Fixed: **seo:** localize the city name in per-city meta titles/descriptions (091cbe0)
+
+## v1.18.73 — 2026-08-12
+
+- Performance: **motion:** make the 3 hero/metric position bars static, not animated layout props (2f3c66f)
+- Fixed: **seo:** emit breadcrumb \`item\` on the non-last Home crumb (c24fe15)
+
+## 2026-08-12 (pre-versioning) — 2026-08-12
+
+- Maintenance: bump version 1.18.76 → 1.18.77 (whole-country /weather-news 34-language l10n) (bc59067)
+- Added: **weather-news:** l10n rollout to new whole-country topics — ja/zh/ko/vi (batch 7, final) (cf82d5e)
+- Added: **weather-news:** l10n rollout to new whole-country topics — hu/da/sl/lt/fa (batch 6) (f15f4ac)
+- Added: **weather-news:** l10n rollout to new whole-country topics — et/ca/is/tr/cs (batch 5) (3aba339)
+- Added: **weather-news:** l10n rollout to new whole-country topics — fi/nb/bg/hr/lv (batch 4) (e639dcd)
+- Added: **weather-news:** l10n rollout to new whole-country topics — uk/ro/el/sk/sv (batch 3) (a136eba)
+- Added: **weather-news:** l10n rollout to new whole-country topics — fr/nl/pl/ru/ar (batch 2) (98630fb)
+- Added: **weather-news:** l10n rollout to new whole-country topics — es/it/pt/de (batch 1) (a5e1c45)
+- Added: **weather-news:** sub-national heat rankings for Japanese prefectures (iter 21) (491df4b)
+- Added: **weather-news:** sub-national heat rankings for Italian regions (iter 20) (5ad9dc7)
+- Added: **weather-news:** sub-national heat rankings for Spanish communities (iter 19) (719f7ca)
+- Added: **weather-news:** sub-national heat rankings for Australian states (iter 18) (d1a44c9)
+- Added: **weather-news:** sub-national heat rankings for Brazilian states (iter 17) (c69a4db)
+- Added: **weather-news:** sub-national heat rankings for Indian states (iter 16) (f6cee07)
+- Added: **weather-news:** aqi (EG/TR/MX) + snow (US/RU) gap-fill (iter 15) (44ecb47)
+- Added: **weather-news:** storm rankings for the missing coastal countries (iter 14) (196194c)
+- Added: **weather-news:** heat rankings for Pakistan, Thailand, Indonesia, Iran, Philippines (iter 13) (88999d2)
+- Added: **weather-news:** champion countries for the thin new metrics (iter 12) (fa18d59)
+- Added: **weather-news:** feels-like (apparent heat) rankings per country (iter 11) (310f5f2)
+- Added: **weather-news:** fog / visibility metric + per-country fog rankings (iter 10) (0e2d118)
+- Added: **weather-news:** wind-chill & frost rankings per country (iter 9) (f68427e)
+- Added: **weather-news:** fire-weather & dry-spell rankings per country (iter 8) (03a7bcb)
+- Added: **weather-news:** new metric engine (sea/sun/fire/drought/wind-chill/frost) + sea & sunshine topics (iter 7) (a417784)
+- Added: **weather-news:** UV, pollen, mugginess & tropical-nights per country (iter 6) (73ae8be)
+- Added: **weather-news:** air-quality rankings for Pakistan, Thailand, Iran, Indonesia (iter 5) (7df98c1)
+- Added: **weather-news:** fresh-snow rankings per snowy country (iter 4) (63120bd)
+- Added: **weather-news:** heavy-rain (wettest cities) rankings per country (iter 3) (4553eb2)
+- Added: **weather-news:** storm/wind rankings per country (iter 2) (004b848)
+- Added: **weather-news:** metric engine for all 11 metrics + cold-snap per country (iter 1) (87b16e3)
+- Added: **weather-news:** whole-country heat + AQI rankings for India, China, USA (9c1df99)
+- Added: **weather-news:** 18 more heat rankings — Americas, Oceania, southern Africa, JP/RU/TR/GB/IE/DK/MT (d8086b8)
+- Added: **weather-news:** complete 34-language coverage for whole-country heat topics (iter 3b) (967a256)
+- Added: **weather-news:** whole-country heat topics — de/fr/ar/uk/ro/cs/hu/el locales (iter 3a) (dff1ae1)
+- Added: **weather-news:** whole-country heat topics — ja/zh/ko/vi locales (iter 2) (d33dddf)
+- Added: **weather-news:** full-locale pipeline for whole-country topics + 7 languages (iter 1) (0525ebb)
+- Performance: **lcp:** clamp the alert-area detail so a late warning can't become the desktop LCP (88722b6)
+- Added: **weather-news:** 9 more whole-country heatwave rankings (2032e59)
+- Performance: **geo:** warm the forecast before revealing the resolved place (atomic geo swap #2b) (a7039fe)
+- Performance: **geo:** resolve the visitor's place off-screen, commit once (atomic geo swap #2a) (ea5c678)
+- Added: **weather-news:** whole-country heatwave rankings for 10 hot countries (38c49c3)
+- Performance: **bundle:** stop prefetching heavy vertical routes from the homepage nav/links (8589e81)
+- Performance: **bundle:** build TravelCard's Worldwide/Europe pools server-side (drop travel-data from client) (01f61e1)
+- Performance: **cls:** reserve the mount-gated sun-countdown line in the LCP hero (3aea808)
+- Performance: **cls:** keep current forecast on screen during a location swap (single clean swap) (1bb82cf)
+
+## v1.18.71 — 2026-08-12
+
+- Changed: Merge origin/main (v1.18.71–76 parallel SEO/perf work) into heatwave-countries-expansion (142efc9)
+- Performance: **geo:** adopt the reverse-geocoded city for coarse country/region-only IP fixes (af28004)
+
+## v1.18.76 — 2026-08-12
+
+- Added: **seo:** emit a truthful organizer for 36 curated events (878bb6e)
+
+## v1.18.75 — 2026-08-12
+
+- Added: **seo:** emit a truthful price:0 Offer for curated free events (4bbef64)
+
+## v1.18.72 — 2026-08-12
+
+- Performance: **lcp:** snap the hero temperature instead of counting up on the geo swap (8fe663b)
+
+## 2026-08-11 (pre-versioning) — 2026-08-11
+
+- Maintenance: bump version 1.18.69 → 1.18.70 (JS-splitting + animations perf round) (4cb58a5)
+- Performance: **home:** defer the travel-data arrays out of the initial bundle (§4.2) (9f21a81)
+- Performance: **anim:** drop transition-all so no animation targets layout properties (§8) (1fb7f78)
+- Performance: **home:** lazy-load StatsChart + Copilot advice (§4 JS reduction, step 1) (7498642)
+- Maintenance: bump version 1.18.68 → 1.18.69 (geolocation opt-in + llms.txt policies) (2f48b30)
+- Docs: **llms.txt:** add Policies section (privacy/imprint/contact) per fixplan §14 (9f04cb4)
+- Changed: perf/bp(location): stop requesting precise geolocation on page load (§11) (5d3013e)
+- Maintenance: bump version 1.18.67 → 1.18.68 (llms.txt links) (e304cef)
+- Fixed: **llms.txt:** add real Markdown links so the Lighthouse llms.txt audit passes (e758941)
+
+## 2026-08-10 (pre-versioning) — 2026-08-10
+
+- Maintenance: bump version 1.18.66 → 1.18.67 (homepage perf/a11y round) (3f19c44)
+- Performance: **home:** SSR the hero/board from a server-fetched anchor seed (mobile LCP) (cea5f97)
+- Changed: perf/a11y(home): fix the 15-day-forecast CLS + heading + accent-button contrast (b0d1017)
+- Tests: **proxy:** faq/\<city\> is sub-page-native now (align stale expectation with prod) (1cac8a2)
+- Changed: Merge origin/main into feature/weather-news-live-topics (b3902fc)
+- Added: **news:** whole-country live heat ranking for Tunisia (en/ar/fr/de) (6583e8b)
+- Added: **news:** heat sub-topics (tropical nights / feels-like / mugginess) + animated diagrams (50c819c)
+- Added: **news:** live storm & heat rankings for the largest US states & Canadian provinces (defbe50)
+- Added: **news:** live storm & heat rankings for the major Dutch provinces (dafe7bf)
+- Added: **news:** snow-alps + uv-index-europe live topics, all 34 languages (7f1ef06)
+- Added: **news:** heavy-rain-europe live topic, all 34 languages (08a67ba)
+- Added: **news:** pollen-germany live topic, all 34 languages (a0d692f)
+- Added: **news:** air-quality-europe + sahara-dust-europe, all 34 languages (9e977e2)
+- Added: **news:** per-Bundesland storm & heat live rankings for all 16 states (df5ae3e)
+- Added: **news:** localize cold-snap-europe natively in all 34 languages (6b7717d)
+- Added: **news:** descriptor-driven weather-news engine + cold-snap-europe (WIP i18n) (e5d8778)
+- Fixed: **cache:** preserve Map/Set through the Redis ISR cacheHandler round-trip (eb4812d)
+- Added: **sitemap:** cache /sitemap\*, halve heavy chunks, add missing hub + region-hub URLs (50af293)
+
+## 2026-08-09 (pre-versioning) — 2026-08-09
+
+- Fixed: **og:** apply the Arabic/Hebrew guard to event cards too (3902dae)
+- Fixed: **mountains:** unwrap 120 malformed override entries (build-blocker) (109eb39)
+- Added: **mountains:** native lead sentences for 24 more peaks (m5, 34 langs) (c29fd12)
+- Added: **events:** extend connected @graph to the Oktoberfest page (5da353b)
+- Added: **events:** connected JSON-LD @graph for /event-weather/\* (34 langs) (f95e19d)
+- Added: **mountains:** native lead sentences for 24 more peaks (m4, 34 langs) (a1e7e3f)
+- Added: **mountains:** native lead sentences for 24 more peaks (m3, 34 langs) (e2ccce4)
+- Added: **mountains:** native lead sentences for 24 more peaks (m2, 34 langs) (c237789)
+- Added: **events:** reference the event OG card as Event JSON-LD image (34 langs) (517be61)
+- Maintenance: bump version (mountains m1) (81dcf94)
+- Added: **mountains:** native fact-based lead sentences for 24 top summits (m1, 34 langs) (8731730)
+- Maintenance: bump version (beach rev4) (e958036)
+- Fixed: **beach:** native-review revisions to 7 beach lead sentences (34 langs) (d205f15)
+- Maintenance: bump version (beach b229) (dbc899e)
+- Added: **beach:** native lead sentences for 24 more beaches (b229, 34 langs) (0934b42)
+- Maintenance: bump version (beach rev3) (6c8e7f0)
+- Fixed: **beach:** native-review revisions to 6 beach lead sentences (34 langs) (0d6e96e)
+- Maintenance: bump version (beach b205) (7191ae9)
+- Added: **beach:** native lead sentences for 24 more beaches (b205, 34 langs) (585a527)
+- Maintenance: bump version to 1.18.51 (uk i18n review) (df10c79)
+- Fixed: **i18n-uk:** native review of Ukrainian — full surface (116 fixes) (b72e271)
+- Maintenance: bump version (beach rev2) (858c2a6)
+- Fixed: **beach:** native-review revisions to 20 beach lead sentences (34 langs) (e0f6826)
+- Maintenance: bump version (beach b181) (0a88dbc)
+- Added: **beach:** native lead sentences for 24 more beaches (b181, 34 langs) (0caab17)
+- Maintenance: bump version to 1.18.48 (tr i18n review) (a546ad2)
+- Fixed: **i18n-tr:** native review of Turkish — full surface (106 fixes) (8d0b634)
+- Maintenance: bump version (beach b157) (ad60deb)
+- Added: **beach:** native lead sentences for 24 more beaches (b157, 34 langs) (9b12d97)
+- Maintenance: bump version to 1.18.46 (sv i18n review) (08e1cbf)
+- Fixed: **i18n-sv:** native review of Swedish — full surface (145 fixes) (0cab9dd)
+- Maintenance: bump version (beach b133) (79abf3f)
+- Added: **beach:** native lead sentences for 24 Mediterranean beaches (b133, 34 langs) (54e8ad9)
+- Maintenance: bump version to 1.18.44 (sl i18n review) (de4eb87)
+- Fixed: **i18n-sl:** native review of Slovenian — full surface (105 fixes) (3bf79d3)
+- Maintenance: bump version to 1.18.43 (sk i18n review) (df22240)
+- Fixed: **i18n-sk:** native review of Slovak — full surface (110 fixes) (54e2203)
+- Maintenance: bump version to 1.18.42 (ru i18n review) (c22d7bf)
+- Fixed: **i18n-ru:** native review of Russian — full surface (122 fixes) (7aebf56)
+- Maintenance: bump version to 1.18.41 (ro i18n review) (c0ce3f6)
+- Fixed: **i18n-ro:** native review of Romanian — full surface (128 fixes) (a2aad3c)
+- Maintenance: bump version (dest exonyms) (852a51e)
+- Added: **i18n:** localize island/destination display names (Crete-\>Kreta etc., 34 langs) (e327dc0)
+- Maintenance: bump version to 1.18.39 (pt i18n review) (b216340)
+- Fixed: **i18n-pt:** native review of Portuguese — full surface (207 fixes) (a22ece8)
+- Maintenance: bump version (beach rev) (a273b94)
+- Fixed: **beach:** native-review revisions to 33 beach lead sentences (34 langs) (ab9bcb7)
+- Maintenance: bump version to 1.18.37 (pl i18n review) (af7d4cb)
+- Fixed: **i18n-pl:** native review of Polish — full surface (121 fixes) (3abf43c)
+- Maintenance: bump version to 1.18.36 (nl i18n review) (b047bb3)
+- Fixed: **i18n-nl:** native review of Dutch — full surface (94 fixes) (545047f)
+- Maintenance: bump version to 1.18.35 (nb i18n review) (9fcfcda)
+- Fixed: **i18n-nb:** native review of Norwegian Bokmål (batch 2, packets 31-45) — full surface (61 fixes) (f455d0d)
+- Maintenance: bump version (b109) (0414977)
+- Added: **beach:** native lead sentences (b109, 34 langs) (f8a88c9)
+- Maintenance: bump version to 1.18.33 (nb i18n review batch 1) (7bcc4b2)
+- Fixed: **i18n-nb:** native review of Norwegian Bokmål — batch 1 (packets 0-30) (67f2460)
+- Maintenance: bump version to 1.18.32 (lv i18n review) (4a83674)
+- Fixed: **i18n-lv:** native review of Latvian — full surface (139 fixes) (e85745f)
+- Maintenance: bump version to 1.18.31 (lt i18n review) (578180a)
+- Fixed: **i18n-lt:** native review of Lithuanian — full surface (133 fixes) (15b33fb)
+- Maintenance: bump version to 1.18.30 (it i18n review) (8ec0ff5)
+- Fixed: **i18n-it:** native review of Italian — full surface (55 fixes) (b0b80c1)
+- Maintenance: bump version to 1.18.29 (is i18n review) (c211159)
+- Fixed: **i18n-is:** native review of Icelandic — full surface (121 fixes) (bd3ab25)
+- Maintenance: bump version to 1.18.28 (hu i18n review) (1f1de4e)
+- Fixed: **i18n-hu:** native review of Hungarian — full surface (166 fixes) (74caaa8)
+- Maintenance: bump version to 1.18.27 (hr i18n review) (0a08c71)
+- Fixed: **i18n-hr:** native review of Croatian — full surface (122 fixes) (8665253)
+- Maintenance: bump version to 1.18.26 (fr i18n review) (d7d0e48)
+- Fixed: **i18n-fr:** native review of French — full surface (107 fixes) (000f342)
+- Maintenance: bump version to 1.18.25 (fi i18n review) (562608a)
+- Fixed: **i18n-fi:** native review of Finnish — full surface (147 fixes) (7d64441)
+- Maintenance: bump version to 1.18.24 (et i18n review) (a0d8a6a)
+- Fixed: **i18n-et:** native review of Estonian — full surface (172 fixes) (bd331af)
+- Maintenance: bump version to 1.18.23 (es i18n review) (aa9e8d5)
+- Fixed: **i18n-es:** native review of Spanish — full surface ( fixes) (63d212d)
+- Maintenance: bump version to 1.18.22 (beach b85) (2617554)
+- Added: **beach:** native lead sentences (b85, 34 langs) (0dc72f5)
+- Maintenance: bump version to 1.18.21 (el i18n review) (1eed743)
+- Fixed: **i18n-el:** native review of Greek — full surface (99 fixes) (a2bf4ec)
+- Maintenance: bump version to 1.18.20 (beach b61) (47b2058)
+- Added: **beach:** native lead sentences (b61, 34 langs) (0d72bfe)
+- Maintenance: bump version to 1.18.19 (de i18n review) (c1d07e1)
+- Fixed: **i18n-de:** native review of German — full surface (85 fixes) (8452ec5)
+- Maintenance: bump version to 1.18.18 (beach batch 1) (90d938c)
+- Added: **beach:** native lead sentences for 24 more beaches (batch 1, 34 langs) (1d42000)
+- Maintenance: bump version to 1.18.17 (da i18n review) (6ab3499)
+- Fixed: **i18n-da:** native review of Danish — full surface (373 fixes) (4060875)
+- Maintenance: bump version to 1.18.16 (beach lead-sentence refinements) (e6ac349)
+- Fixed: **beach:** refine 5 lead sentences per native review (34 langs) (edee1c1)
+- Maintenance: bump version to 1.18.15 (16 more beach lead sentences) (8bd757b)
+- Added: **beach:** native lead sentences for 16 more beaches (34 langs) (56ecf2c)
+- Fixed: **i18n-cs:** native review of Czech — full surface (102 fixes) (41d8636)
+- Maintenance: bump version to 1.18.14 (beach lead-sentence revisions) (8387966)
+- Maintenance: bump version to 1.18.13 (ca i18n review) (ec3ecd2)
+- Fixed: **i18n-ca:** native review of Catalan — full surface (126 fixes) (0ab4eaf)
+- Fixed: **beach:** sharper, fact-checked lead sentences for 8 beaches (34 langs) (0f666c3)
+- Fixed: **i18n-bg:** native review of Bulgarian — batch 2 (packets 7-50, complete) (0a1703b)
+- Fixed: **beach:** natural lead sentences for 20 flagship beaches (34 langs) (8bc99cf)
+- Fixed: **beach:** natural per-beach lead sentence for Malcolm's Road Beach (34 langs) (79fad8c)
+- Maintenance: bump version to 1.18.12 (bg i18n review batch 1) (ed58c43)
+- Fixed: **i18n-bg:** native review of Bulgarian — batch 1 (packets 0-6, ~2100 strings) (6ec73c8)
+- Maintenance: **release:** bump version to 1.18.11 (0d3b2b9)
+- Fixed: **pollen:** tie-break dominant allergen by grain count (1a9953d)
+- Fixed: **i18n-ar:** transliteration-correctness pass on Arabic proper names (iteration 4) (3d3c334)
+
+## 2026-08-08 (pre-versioning) — 2026-08-08
+
+- Changed: **pollen:** native translations of product strings for 32 locales (26875d2)
+- Added: **pollen:** three dynamic, data-derived FAQ entries (iteration 4) (5add02b)
+- Added: **pollen:** "Allergiker-Ampel" decision-support hero (iteration 3) (e2d805c)
+- Added: **pollen:** plain-language 24h peak + calm callout (iteration 2) (ba398d7)
+- Fixed: **pollen:** honest grain display + labelled summary stats (iteration 1) (e24f5e4)
+- Fixed: **i18n-ar:** native review of Arabic travel taglines — wave C (iteration 3c) (ed2b0d8)
+- Fixed: **i18n-ar:** native review of Arabic beach/ski blurbs — wave B (iteration 3b) (b5640cc)
+- Fixed: **i18n-ar:** native review of Arabic prose blurbs — wave A (iteration 3a) (b0b0db5)
+- Fixed: **i18n-fa:** native review of airport/surf/summit/blurb Persian (iteration 4) (cb38596)
+- Fixed: **i18n-ar:** normalize Persian pe leak in Arabic place names (fcca845)
+- Fixed: **i18n-ja:** native review of JA localization strings across all views (055c92d)
+- Fixed: **i18n-fa:** native review of SEO view-page Persian strings (iterations 2-3) (2b7d9a9)
+- Fixed: **i18n-ar:** native review of view/SEO Arabic strings (iteration 2) (3aefdf4)
+- Fixed: **i18n-fa:** native review of core UI Persian strings (iteration 1) (b4e5544)
+- Fixed: **i18n-ar:** native review of core UI Arabic strings (iteration 1) (6f5ccd9)
+- Added: **ui:** show current location in bare-view headings (withPlace) (248f5dd)
+- Added: **aviation:** show current location in the Flugwetter heading (5f43f8e)
+- Added: **ui:** country flags across all vertical city lists + fix records bars (581205e)
+- Added: **ui:** country flags on city-weather, pollen & worldwide strips (912033d)
+- Added: **ui:** country flags on worldwide + nearby city chips (ca45bf1)
+- Fixed: **climate:** serve /api/climate-brief from the direct ERA5 upstream (no origin hop) (f01ee76)
+- Changed: **hubs:** proofread event & country hub SEO copy across 32 languages (1.17.91) (e0ecc73)
+- Changed: **copilot:** proofread the AI assistant's response phrases across 32 languages (1.17.90) (768dc6b)
+- Changed: **labels:** proofread pro-FAQ/fact-levels/faq-extra/page-labels across 32 languages (1.17.87) (5ad25f9)
+- Changed: **airport:** proofread per-airport METAR/runway/category chrome across 32 languages (1.17.86) (a8ef08f)
+- Changed: **country-chrome:** proofread severe/long-range/history/faq-city across 32 languages (1.17.85) (2f47887)
+- Changed: **tail:** proofread climate-city/news/records/dist/gapfill across 32 languages (1.17.83) (8da0939)
+- Changed: **new-views:** proofread nowcast/farming/soaring/surf/mountain/heat-stress across 32 languages (1.17.81) (f67bddd)
+- Changed: **verticals:** proofread solar/home/nearby + clear two deferred items (1.17.78) (1dad3c4)
+- Changed: **verticals:** proofread fire/UV/wind-energy/confidence page dicts across 32 languages (1.17.77) (64fd9be)
+- Changed: **outdoor:** proofread the per-city outdoor activity board across 32 languages (1.17.76) (25c31da)
+- Changed: **verticals:** proofread activity/activity-guide/secondary-FAQ/variant across 32 languages (1.17.75) (4bf50d3)
+- Changed: **verticals:** proofread climate-risk/maps/view-SEO/best-time across 32 languages (1.17.74) (480bf65)
+- Changed: **hubs/summit:** proofread region-hub + per-summit copy across 32 languages (1.17.72) (49f471d)
+- Changed: **new-views:** proofread per-city view copy across 32 languages (1.17.71) (3189a1b)
+- Changed: **beach/ski/surf:** proofread activity-vertical SEO strings across 33 languages (1.17.69) (19269f0)
+- Changed: **view-hubs:** proofread crawlable hub intros + FAQs across 32 languages (1.17.68) (1f7e487)
+- Changed: **flood:** proofread flood/river page strings across 32 languages (1.17.67) (2a5e575)
+- Changed: **climate:** proofread climate-change dashboard across 33 languages (1.17.66) (df3eb8b)
+- Changed: **seo:** proofread SEO page dictionary across 29 languages (1.17.64) (6aabf06)
+
+## v1.18.2 — 2026-08-08
+
+- Changed: Persian (fa) native L10n review across all views (v1.18.2-4) (56475dc)
+
+## v1.17.97 — 2026-08-08
+
+- Changed: **faq:** route /\<lang\>/faq/\<city\> to the native localized twin (2846c2d)
+
+## v1.17.96 — 2026-08-08
+
+- Changed: **nginx:** correct raw \<html lang\> per locale at the edge via sub\_filter (442e0fc)
+
+## v1.17.95 — 2026-08-08
+
+- Changed: **outdoor:** route /\<lang\>/outdoor-weather/\<city\> to the native localized twin (ac274eb)
+
+## v1.17.94 — 2026-08-08
+
+- Changed: **dataset:** add license URL to fix GSC "Missing field license" on Dataset pages (2fbf767)
+
+## v1.17.93 — 2026-08-08
+
+- Changed: @ seo(dataset): fix GSC "Invalid object type for field isPartOf" on Dataset pages (28309a6)
+- Changed: @ seo(dataset): fix GSC "Invalid object type for field isPartOf" on 90 Dataset pages (72d4b26)
+
+## v1.17.92 — 2026-08-08
+
+- Changed: **hubs:** reciprocal hreflang cluster for /air-quality & /pollen hubs (948c5c7)
+
+## v1.17.89 — 2026-08-08
+
+- Added: **faq:** enrich per-city FAQ — localized links + sunrise/UV-peak/rain Q&A (a179160)
+
+## v1.17.88 — 2026-08-08
+
+- Changed: **internal-links:** add worldwide + nearby suggestion strips to thin views (63526cb)
+
+## v1.17.84 — 2026-08-08
+
+- Performance: **viz:** single viewport observer for WarmingStripes; responsive QA (4baf15a)
+
+## v1.17.82 — 2026-08-08
+
+- Tests: **viz:** unit tests for the new modernization viz components (7180d21)
+
+## v1.17.80 — 2026-08-08
+
+- Changed: **viz:** sr-only data tables for role=img charts (8e3b313)
+
+## v1.17.79 — 2026-08-08
+
+- Fixed: **theme:** app-wide light-mode sweep — bg-white surfaces → adaptive veil (a853489)
+
+## v1.17.73 — 2026-08-08
+
+- Fixed: **viz:** light-mode legibility sweep across airport viz + hubs (cb984d6)
+
+## v1.17.70 — 2026-08-08
+
+- Fixed: **viz:** light-mode legibility — adaptive veil/ink tokens for tracks & rings (f65c43a)
+
+## v1.17.65 — 2026-08-08
+
+- Changed: **event:** countdown ring gauge on the event page (6defac8)
+
+## v1.17.63 — 2026-08-08
+
+- Changed: **outdoor:** best-activity traffic-light status chip in the header (792e9e6)
+
+## v1.17.62 — 2026-08-08
+
+- Changed: **best-time:** 12-month comfort heat-strip above the month list (073da40)
+
+## v1.17.61 — 2026-08-08
+
+- Changed: **countries:** gradient hero for the countries explorer (8a172b8)
+
+## v1.17.60 — 2026-08-08
+
+- Changed: **weather-news:** inline value bars turn the ranking table into a chart (e5ba1c7)
+- Changed: proofread legal + weather-condition strings across 29 languages (d12dc6f)
+
+## v1.17.59 — 2026-08-08
+
+- Changed: **surf-spot:** animated wave hero on the break detail page (9865e4a)
+- Changed: **hubs:** reciprocal hreflang cluster for /climate, /weather-history, /flood-risk, /river-weather (31cd0b1)
+
+## v1.17.58 — 2026-08-08
+
+- Changed: **surf-hub:** animated wave hero brings surf-spots to sibling-hub parity (acde95a)
+
+## v1.17.57 — 2026-08-08
+
+- Changed: **mountains-hub:** elevation bar-ranking for the highest summits (82f8c78)
+
+## v1.17.56 — 2026-08-08
+
+- Changed: **map-layer:** animated overlay preview + colour-ramp legend (0a626cf)
+- Changed: **ja:** fix UV/AQI scale labels in weather conditions (dd3f5df)
+
+## v1.17.55 — 2026-08-08
+
+- Changed: **records-country:** horizontal temperature bar-ranking replaces the text list (90f7baf)
+- Changed: **sitemap:** emit hreflang cluster for 12 global-coverage per-city verticals (473f8ce)
+
+## v1.17.54 — 2026-08-08
+
+- Changed: **climate-city:** warming-stripes visualise the trend section (22e7802)
+- Changed: **ja/ko/vi/zh:** native proofreading of machine-first UI strings — 21 fixes (a0a1977)
+
+## v1.17.53 — 2026-08-08
+
+- Changed: **history-city:** monthly + recent temp range charts replace tables (6afa7ec)
+
+## v1.17.52 — 2026-08-08
+
+- Changed: **long-range:** per-day temp range chart replaces the day-by-day table (89c8b90)
+- Changed: **sitemap:** emit hreflang cluster for homepage + fully-localized static hubs (4df275e)
+
+## v1.17.51 — 2026-08-08
+
+- Changed: **history-date:** condition chip + temp range bar + 7-day heat-ribbon (80a4a9f)
+- Changed: native-speaker proofreading sweep — 123 fixes across 28 languages (8a54715)
+
+## v1.17.50 — 2026-08-08
+
+- Changed: **records-hub:** gradient hero, continent-grouped flag grid, localized intro (28eafe5)
+
+## v1.17.49 — 2026-08-08
+
+- Changed: **warnings:** modernise country warnings — status ampel, count bar, accented cards (7f7d99d)
+
+## v1.17.48 — 2026-08-07
+
+- Changed: **airport:** use full airport names from OurAirports, not just the city (902f1f9)
+
+## v1.17.47 — 2026-08-07
+
+- Changed: **airport:** move ads off the hero — one mid-content, one at the end (9557fcb)
+
+## v1.17.46 — 2026-08-07
+
+- Fixed: **seo:** link now-localized climate/history/records/airport hubs from localized city & country pages (2aa4ff4)
+
+## v1.17.45 — 2026-08-07
+
+- Changed: **outlook:** roomier spacing in the full A–Z country list (e6ab448)
+
+## v1.17.44 — 2026-08-07
+
+- Fixed: **i18n:** keep language prefix on more client links (4a6b111)
+
+## v1.17.43 — 2026-08-07
+
+- Fixed: **compare:** keep the language prefix on compare navigations (dfd3248)
+
+## v1.17.42 — 2026-08-07
+
+- Changed: data-first across all app-views + outlook lang-redirect fix & flags (8c138c4)
+
+## v1.17.41 — 2026-08-07
+
+- Changed: **outlook:** data first + top countries by continent with flags (89e929a)
+
+## v1.17.40 — 2026-08-07
+
+- Changed: **city:** full-width evergreen text (drop max-w-3xl) (a85f4f8)
+
+## v1.17.39 — 2026-08-07
+
+- Changed: **airport:** richer, more modern Sun & light panel (f279a15)
+
+## v1.17.38 — 2026-08-07
+
+- Changed: **city:** weather first — move evergreen prose below the FAQ (3a3c777)
+
+## v1.17.37 — 2026-08-07
+
+- Added: **airport:** runways, crosswind, ICAO + info from OurAirports; compact sun arc (15c12ba)
+
+## v1.17.36 — 2026-08-07
+
+- Added: **airport:** wind compass, METAR-style card, sun panel & animated conditions (3992a12)
+
+## v1.17.35 — 2026-08-07
+
+- Added: **airport:** takeoff/landing status, delay risk & animated warnings (abd2245)
+
+## v1.17.34 — 2026-08-07
+
+- Added: **seo:** pretty-print sitemaps in the browser via an XSL stylesheet (813e44a)
+
+## v1.17.33 — 2026-08-07
+
+- Fixed: **seo:** promote weather-records to full SEO\_NATIVE so /\<lang\>/weather-records localizes (bc71aa6)
+
+## v1.17.32 — 2026-08-06
+
+- Fixed: **seo:** add the missing /weather-records hub index — nav "records" no longer 404s (e4112e3)
+
+## v1.17.31 — 2026-08-06
+
+- Fixed: **upstream:** per-family OM circuit breaker so free families can't block paid ones (ce3ac36)
+
+## v1.17.30 — 2026-08-06
+
+- Changed: calmer first-run + scannable nav + clearer hero (c528ab1)
+
+## 2026-08-06 (pre-versioning) — 2026-08-06
+
+- Changed: localize legal footer + language-prefix the legal menu/footer links (9d676cb)
+- Maintenance: contact email via NEXT\_PUBLIC\_CONTACT\_EMAIL, default contact@weathervio.com (a77f9f9)
+- Fixed: **ui:** compact the dashboard error state — no more 60vh black void on 429 (613e2f2)
+
+## v1.17.29 — 2026-08-05
+
+- Changed: native QA pass fixes 46 errors in ski blurbs across 14 languages; v1.17.29 (2e2b5ab)
+
+## v1.17.28 — 2026-08-05
+
+- Changed: +7 resorts — Tajikistan & North Korea (new nations) + China depth; v1.17.28 (d18f147)
+
+## 2026-08-05 (pre-versioning) — 2026-08-05
+
+- Changed: non-Latin script fixes — bg homoglyph + uk/ja/zh/ko proper nouns (13) (5d31328)
+- Changed: pt residual accent fixes (27) — sweep converged (def98fc)
+- Changed: restore stripped diacritics in hr (24) + sk (1) blurbs (9a6893c)
+- Changed: restore stripped diacritics in lv/lt/et/fi/hu blurbs (121 fixes) (02700ce)
+
+## v1.17.23 — 2026-08-05
+
+- Changed: +31 resorts deepening 16 thin/absent nations (GR, RO, SK, IN, RS, GE, KZ, UZ, BG, TR, KR, IR, AL, PL, CZ, KG); v1.17.23 (fd56e76)
+
+## 2026-08-04 (pre-versioning) — 2026-08-04
+
+- Changed: restore stripped diacritics in da (42) + nb (11) + nl (2) blurbs (e4e50b2)
+- Changed: fix stripped diacritics in pt (195) + ro (50) blurbs (8f406bf)
+- Changed: fix missing-accent errors in es/fr/it/ca blurbs (58 fixes) (c760111)
+- Maintenance: sync version.ts to package.json (1.17.17) (6f29375)
+- Changed: native-review fixes for 99 new beach blurbs (172 corrections, 33 langs) (e0e2568)
+- Changed: flush pending da/sv blurb review + surfspot-blurbs edits (8bc0f42)
+- Changed: +17 Tunisia sub-coasts & worldwide gaps; 33-lang localized (45d794d)
+
+## v1.17.20 — 2026-08-04
+
+- Changed: **is:** native review of beach/ski blurbs — 62 fixes; v1.17.20 (f4d282e)
+
+## v1.17.18 — 2026-08-04
+
+- Changed: +32 resorts in 17 missing/thin nations (UK, UA, KG, AZ, AM, IS, CY, MK, ME, XK, PK, MN, CN, RU, PL, CZ, ZA); v1.17.18 (5815901)
+
+## v1.17.17 — 2026-08-04
+
+- Changed: native review of mountain blurbs — 13 remaining langs, 93 fixes; v1.17.17 (5d26652)
+
+## v1.17.14 — 2026-08-04
+
+- Changed: +18 China cultural & scenic peaks (Huangshan, Hua Shan…); v1.17.14 (d7cc1fb)
+
+## v1.17.13 — 2026-08-04
+
+- Changed: +19 peninsular & northeast India (Western Ghats, Nilgiris…); v1.17.13 (fa46763)
+
+## v1.17.12 — 2026-08-04
+
+- Changed: +18 African islands & east incl. 4 new countries; v1.17.12 (1b85c75)
+
+## v1.17.11 — 2026-08-04
+
+- Changed: +16 Central Asia (Kazakhstan, Uzbekistan, Turkmenistan, Altai); v1.17.11 (bb49b4c)
+
+## v1.17.10 — 2026-08-04
+
+- Changed: +18 non-Andean South America (Brazil, tepuis); v1.17.10 (2e0b58b)
+
+## v1.17.8 — 2026-08-04
+
+- Changed: +20 mainland SE Asia (Vietnam, Thailand, Myanmar, Laos, Cambodia); v1.17.8 (f5b2efe)
+
+## v1.17.7 — 2026-08-04
+
+- Changed: +17 West & Central Africa incl. 9 new-country peaks; v1.17.7 (388fc24)
+
+## v1.17.6 — 2026-08-04
+
+- Changed: +20 Southern & East Africa (Drakensberg, Rwenzori, Ethiopia…); v1.17.6 (e772960)
+
+## v1.17.5 — 2026-08-04
+
+- Changed: +20 Latin America (Brazil/Mexico/Colombia depth); 33-lang localized; v1.17.5 (4d3dae0)
+- Changed: +17 North & West Africa (Morocco Atlas, Algeria, Mauritania); v1.17.5 (a25f19c)
+
+## v1.17.4 — 2026-08-04
+
+- Changed: +22 Tunisia & Israel (Israel = new country); 33-lang localized; v1.17.4 (a26836d)
+- Changed: +22 SE Asia volcanoes/highlands (ID/MY/PH); v1.17.4 (80fe6c3)
+
+## v1.17.3 — 2026-08-04
+
+- Changed: +20 Indonesia & Philippines (island-nation depth); 33-lang localized; v1.17.3 (1471b7c)
+
+## v1.17.2 — 2026-08-04
+
+- Changed: +20 Türkiye peaks (Taurus, Pontic, Anatolian volcanoes); v1.17.2 (cf22e91)
+
+## v1.17.1 — 2026-08-04
+
+- Changed: +22 East Asia hiking peaks (South Korea + Taiwan); v1.17.1 (48c6f68)
+
+## v1.17.0 — 2026-08-04
+
+- Changed: **non-cjk:** review mountain blurbs cs/sk/sl/hr/bg/el — 17 fixes; v1.17.0 (5c26883)
+
+## v1.16.99 — 2026-08-04
+
+- Changed: **non-cjk:** review final hubs sv/da/nb/fi/is/ca — 23 fixes; ALL 32 langs done; v1.16.99 (e051f55)
+
+## v1.16.98 — 2026-08-04
+
+- Changed: **non-cjk:** review it/pt/nl/bg/fa vertical hubs — 11 fixes; v1.16.98 (1f450ce)
+
+## v1.16.97 — 2026-08-04
+
+- Changed: **inflected:** native-review sl/hr/ro/el/lt/lv/et/hu hubs — 41 fixes; v1.16.97 (1d0b658)
+
+## v1.16.96 — 2026-08-04
+
+- Changed: **non-cjk:** review mountain blurbs it/nl/pl/uk/tr/ar — 3 fixes; v1.16.96 (cc04dc1)
+
+## v1.16.95 — 2026-08-04
+
+- Changed: **non-cjk:** native-review ~281 mountain blurbs/lang es/fr/pt/ru; v1.16.95 (1c1bb80)
+
+## v1.16.94 — 2026-08-04
+
+- Changed: **slavic:** native-review uk/pl/cs/sk vertical-hub prose — 32 fixes; v1.16.94 (d8f42f2)
+
+## v1.16.93 — 2026-08-04
+
+- Changed: **non-cjk:** native-review es/fr/ru/ar vertical-hub prose; v1.16.93 (25c8ce8)
+
+## v1.16.92 — 2026-08-04
+
+- Changed: **fa:** normalize 3869 leaked Persian/Arabic digits to Western across 37 files; v1.16.92 (ef23f52)
+
+## v1.16.91 — 2026-08-04
+
+- Changed: **cjkv:** native-review ~281 mountain blurbs/lang ja/zh/ko/vi; v1.16.91 (1ad2649)
+
+## v1.16.90 — 2026-08-04
+
+- Changed: **cjkv:** native-review per-city climate-risk view (CR\_L10N) ja/zh/ko/vi; v1.16.90 (908d235)
+
+## v1.16.89 — 2026-08-04
+
+- Changed: **cjkv:** review flood/river + climate-risk hub prose, fix 2 more ko josa leaks; v1.16.89 (75ff3e8)
+
+## v1.16.88 — 2026-08-04
+
+- Changed: **cjkv:** native-review /surf-spots hub prose ja/zh/ko/vi; v1.16.88 (63a42e5)
+
+## v1.16.87 — 2026-08-04
+
+- Changed: **cjkv:** native-review per-city /climate page prose ja/zh/ko/vi; v1.16.87 (8e19431)
+
+## v1.16.86 — 2026-08-04
+
+- Changed: **cjkv:** native-review /solar-weather hub prose ja/zh/ko/vi; v1.16.86 (061f5d7)
+
+## v1.16.85 — 2026-08-04
+
+- Changed: **ko:** fix 46 josa-selector leaks shown to users across 13 files; v1.16.85 (c805a4d)
+
+## v1.16.84 — 2026-08-04
+
+- Changed: **cjkv:** native-review pass 2 — legal-page strings ja/zh/ko/vi; v1.16.84 (f78e1d1)
+
+## v1.16.83 — 2026-08-04
+
+- Changed: **cjkv:** native-review pass 1 — fix 28 language errors in ja/zh/ko/vi; v1.16.83 (df1160a)
+
+## v1.16.82 — 2026-08-04
+
+- Added: **ux,i18n:** surface the last 10 hidden verticals in the nav, fully localized; v1.16.82 (b0ddcc0)
+
+## v1.16.81 — 2026-08-04
+
+- Added: **ux:** surface 5 hidden verticals in the nav, make nav region scrollable; v1.16.81 (280d94b)
+
+## v1.16.80 — 2026-08-04
+
+- Fixed: **seo:** tighten thin region-hub index gate, correct index-value-score docs; v1.16.80 (4a7844f)
+
+## v1.16.79 — 2026-08-04
+
+- Fixed: **seo,ux,perf:** sitemap byte-cap, edge logger, honest hero copy, a11y focus ring; v1.16.79 (d947b69)
+
+## 2026-08-03 (pre-versioning) — 2026-08-03
+
+- Changed: close the last ps() parity gaps (hydro warnings + common.worldwide) (4b7da06)
+- Changed: localize the new nowcast/heat-stress/climate keys in all 34 languages (cd4b968)
+- Changed: make precip anomaly period-matched (visible on the current-year page) (9f889aa)
+- Changed: reference-year precipitation anomaly vs baseline (662a9f4)
+- Changed: air-quality: 48-hour European AQI (EAQI) trend strip (efd38d3)
+- Changed: surf-spots: live tide level from the marine current block + fullness bar (b5f9322)
+- Changed: heat-stress: hourly WMO weather icons in the timeline (3b2ab24)
+- Changed: rain/sleet/snow phase from minutely\_15 liquid split (d8bb7d4)
+
+## 2026-08-02 (pre-versioning) — 2026-08-02
+
+- Changed: South America iteration — Chile/Argentina/Bolivia (465-\>476) (a040c8b)
+- Changed: Japan iteration — deep Hokkaido/Honshu (435-\>465) (5f5b09b)
+- Changed: Scandinavia iteration — Norway/Sweden/Finland deep (405-\>435) (368579d)
+- Changed: USA/Canada iteration 3 — Northeast/East + Canada (370-\>405) (80cea8f)
+- Changed: USA/Canada iteration 2 — California, Pacific NW, NE, Midwest (337-\>370) (f72ee25)
+- Changed: USA/Canada iteration 1 — Rockies & West (304-\>337) (32d2f15)
+- Changed: W-Europe iteration 3 — Austria/Italy/Germany/Spain (269-\>304) (c2875b0)
+- Changed: W-Europe iteration 2 — France deep + Andorra (239-\>269) (6ffecf5)
+- Changed: W-Europe iteration 1 — Switzerland deep +Liechtenstein (209-\>239) (77d5eff)
+- Changed: second expansion +50 resorts (159-\>209), fully localized (8aebff7)
+- Changed: add 47 world-famous missing resorts (112-\>159), fully localized (f3967c6)
+
+## 2026-08-01 (pre-versioning) — 2026-08-01
+
+- Changed: translate the new SEO-gap chrome into all languages (22b5b80)
+- Changed: **pro-views:** add worldwide sideways-link strip (P5) (fc6ac86)
+- Changed: **outdoor-weather:** add Dataset JSON-LD (P4) (9c19450)
+- Changed: **best-time:** add regional sub-hub layer (P3) (804c5c8)
+- Changed: **surf:** FAQ + search on surf hub and region sub-hubs (P2) (5f4f199)
+- Changed: **region-hubs:** emit ItemList + BreadcrumbList JSON-LD (P1) (bb2df11)
+- Changed: **footer:** balance the three columns to equal length (63dc8dc)
+- Changed: **footer:** locale-prefix the whole Explore column (6755fa5)
+- Changed: **travel:** wrap category pills across rows instead of scrolling (6f96dad)
+- Changed: **ski/surf regions:** native translations for region hubs, 33 languages (b03d26c)
+- Changed: **surf:** full "explore by region" sub-hub layer (P3) (2bc1e1e)
+- Changed: **ski:** full "explore by region" sub-hub layer (P3) (7d1b22e)
+
+## 2026-07-31 (pre-versioning) — 2026-07-31
+
+- Changed: **climate-risk:** add related-view chips to ViewExplore (P3) (00ecc1f)
+- Changed: **travel-weather:** make explore cards crawlable links (P2) (089881a)
+- Changed: **leaf-views:** add nearby-cities sideways-link strip (P1) (5315cbf)
+- Changed: **air-quality-history:** link nearby-city comparison rows (P0) (e7005d5)
+- Changed: **travel:** Persian + full Arabic taglines — all 33 SEO languages complete (5f7a428)
+- Changed: **travel:** Icelandic, Finnish & Vietnamese taglines (31/33 languages) (fda6572)
+- Changed: **travel:** Lithuanian, Latvian & Estonian taglines (28/33 languages) (cb6f2c3)
+- Changed: **travel:** Romanian, Catalan & Greek taglines (25/33 languages) (caf5a04)
+- Changed: **travel:** Croatian, Slovenian & Bulgarian taglines (22/33 languages) (9559bc7)
+- Changed: **travel:** Czech, Slovak & Hungarian taglines (19/33 languages) (0d43932)
+- Changed: **travel:** Swedish, Danish & Norwegian taglines (16/33 languages) (809ee35)
+- Changed: **travel:** Japanese, Chinese & Korean taglines (13/33 languages) (db4f063)
+- Changed: **travel:** Russian, Ukrainian & Turkish taglines (10/33 languages) (9f32697)
+- Changed: **travel:** Portuguese, Dutch & Polish taglines (7/33 languages) (f1b00d4)
+- Fixed: **city:** never render an empty "cities nearby" card (02fb391)
+- Changed: **travel:** French/Spanish/Italian taglines + drop em-dashes from all blurbs (1bbbcbf)
+- Changed: **travel:** balance popular-destination lists — equal size, country-diverse, no IL (4810a52)
+- Fixed: **travel:** localize explore-strip captions + drop Israeli destinations (baf6b22)
+- Added: **travel:** country flag on each popular-destination chip (13243f6)
+- Changed: **travel:** native German travel-card taglines (1/33 languages) (5cf7d88)
+- Fixed: **home:** never show the same city twice across the overview suggestion lists (1daa0de)
+- Changed: **mountains:** add native German blurbs for all 280 summits (669ecd7)
+- Added: **mountains:** dedup + rotating + country-diverse summit suggestions (3b205cf)
+- Added: **mountains:** modern nearby-summit cards + per-continent lists on summit pages (7ad651e)
+- Performance: **climate:** negative-cache transient ERA5 failures to stop the retry storm (04e7bfb)
+
+## 2026-07-30 (pre-versioning) — 2026-07-30
+
+- Changed: **travel:** exclude Israel (IL) from the destination catalogue (operator policy) (7d7aa57)
+- Fixed: long-range forecast timezone + version drift + api-stats coverage guard (9817934)
+- Changed: **routing:** serve localized twins for surf-spots + records/news/airport sub-pages (444511d)
+- Changed: guard app-view/entity localization + make climate/history/compare sub-pages native (27cc2a0)
+- Tests: **i18n:** add permanent beach/ski blurb localization coverage guard (ab54dba)
+- Changed: **l10n:** close beach/ski blurb + K2 name gaps across all languages (fdede25)
+- Added: **mountains:** +Sulphur Mountain & Blackcomb Peak, enrich Mount Victoria (Lake Louise) (17a0206)
+- Changed: Merge remote-tracking branch 'origin/main' into worktree-mountains-high-asia (446786a)
+- Maintenance: **gitignore:** ignore web/scratchpad throwaway generation artifacts (b305606)
+- Tests: **sitemap:** variants chunk is now mixed — assert hreflang per-URL (820bf1b)
+- Added: **seo:** river↔flood cross-canonical, micro-niche crawl gate, sharper surf title (3cfa185)
+- Docs: **seo-audit:** reflect Tier-1 depth in ranking rows (weather-history/long-range/severe) (f68d85d)
+
+## v1.16.78 — 2026-07-30
+
+- Added: **travel:** add Israel across curated destination lists; v1.16.78 (f988e07)
+
+## v1.16.77 — 2026-07-30
+
+- Added: **mountains:** +Mount Batur (Bali) & Roys Peak (Wanaka), fully localized; v1.16.77 (89f17e4)
+
+## v1.16.76 — 2026-07-30
+
+- Tests: **travel-data:** drop obsolete Israel-exclusion assertion; v1.16.76 (dd76e01)
+
+## v1.16.75 — 2026-07-30
+
+- Added: **beach:** +11 reader-flagged worldwide beaches, fully localized; v1.16.75 (b7e0960)
+
+## v1.16.74 — 2026-07-30
+
+- Added: **beach:** +15 reader-flagged Middle-East, Red-Sea & Israel beaches; v1.16.74 (3fae8d6)
+
+## v1.16.73 — 2026-07-30
+
+- Changed: @ feat(beach): localize batch-7 Asia & Indian-Ocean beaches into 34 languages; v1.16.73 (69debe5)
+
+## v1.16.72 — 2026-07-30
+
+- Changed: **cjk:** native review of ja/zh/ko/vi for 6 EN-only shards; v1.16.72 (2878c10)
+
+## v1.16.71 — 2026-07-30
+
+- Added: **beach:** +7 missing US Atlantic & Gulf beaches, fully localized; v1.16.71 (0ab84a5)
+
+## v1.16.70 — 2026-07-30
+
+- Changed: @ feat(beach): localize batch-5 vacation beaches (Cala Agulla, Cala Millor, Las Canteras, Banje, Dubovica) into 34 languages; v1.16.70 (5a8979a)
+
+## v1.16.69 — 2026-07-30
+
+- Added: **beach:** +40 popular vacation beaches (batch 4), fully localized; v1.16.69 (3dbf502)
+
+## v1.16.68 — 2026-07-30
+
+- Added: **compare:** localize weather-compare/\<pair\> detail in all langs; v1.16.68 (91ca9a4)
+
+## v1.16.67 — 2026-07-30
+
+- Added: **faq:** localize per-city weather FAQ into 34 languages; v1.16.67 (a1424ba)
+
+## v1.16.66 — 2026-07-30
+
+- Added: **beach:** +40 popular vacation beaches (batch 3), fully localized; v1.16.66 (a7467f0)
+
+## v1.16.65 — 2026-07-30
+
+- Added: **airport-weather:** localize per-airport aviation page into 34 languages; v1.16.65 (a10845f)
+
+## v1.16.64 — 2026-07-30
+
+- Added: **beach:** +42 popular vacation beaches (batch 2), fully localized; v1.16.64 (82fe45a)
+
+## v1.16.63 — 2026-07-30
+
+- Added: **beach:** +41 popular vacation beaches (batch 1), fully localized; v1.16.63 (9650375)
+
+## v1.16.62 — 2026-07-30
+
+- Added: **long-range-forecast:** localize per-city view into 34 languages; v1.16.62 (59d17de)
+
+## v1.16.61 — 2026-07-30
+
+- Added: **weather-history:** localize year + date views into 34 languages; v1.16.61 (9f43a06)
+
+## v1.16.60 — 2026-07-30
+
+- Added: **beach:** add 43 iconic named beaches (Navagio, Whitehaven, Maya Bay…), fully localized; v1.16.60 (a79c258)
+
+## v1.16.59 — 2026-07-30
+
+- Added: **rivers:** native exonyms for the 34 new rivers in all 33 languages; v1.16.59 (9cfbbed)
+
+## v1.16.58 — 2026-07-30
+
+- Added: **rivers:** +34 GloFAS-validated rivers — world icons + 14 uncovered countries; v1.16.58 (0df07a8)
+
+## v1.16.57 — 2026-07-30
+
+- Added: **severe-weather:** localize per-country warnings into 34 languages; v1.16.57 (7418b3e)
+
+## v1.16.56 — 2026-07-30
+
+- Added: **ads:** 2nd in-article on long verticals; reposition solar unit; v1.16.56 (da50c64)
+
+## v1.16.55 — 2026-07-30
+
+- Added: **mountains:** add Central America/Caribbean peaks (+18) + 12 national-peak markers, fully localized; v1.16.55 (cf5ac56)
+
+## v1.16.54 — 2026-07-30
+
+- Added: **mountains:** add Antarctica, Greenland & Alaska/Hawaii peaks (+16) incl. Greenland national peak, fully localized; v1.16.54 (2461581)
+
+## v1.16.53 — 2026-07-30
+
+- Added: **mountains:** add NZ Southern Alps depth & Pacific peaks (+18), fully localized; v1.16.53 (9a4138b)
+
+## v1.16.52 — 2026-07-30
+
+- Added: **mountains:** add SE Asian volcanoes (+17), fully localized; v1.16.52 (31f9e23)
+
+## v1.16.29 — 2026-07-30
+
+- Fixed: **ads:** audit-driven placement fixes across views; v1.16.29 (dcb00bf)
+- Added: **mountains:** add India Garhwal/Kumaon peaks (+20) + mark Nanda Devi national peak, fully localized; v1.16.29 (7958966)
+
+## v1.16.51 — 2026-07-30
+
+- Added: **mountains:** add African peaks (Rwenzori/Virunga/Ethiopia/Atlas/Drakensberg) (+18) + ZA national peak, fully localized; v1.16.51 (27c699a)
+
+## v1.16.50 — 2026-07-30
+
+- Added: **mountains:** add Caucasus states & Anatolia peaks (+20), fully localized; v1.16.50 (dc7d142)
+
+## v1.16.49 — 2026-07-30
+
+- Added: **mountains:** add Canadian St Elias/Rockies/Selkirk peaks (+17), fully localized; v1.16.49 (ad4ee3e)
+
+## v1.16.48 — 2026-07-30
+
+- Added: **mountains:** add famous mountains of Japan (+20), fully localized; v1.16.48 (cb98880)
+
+## v1.16.47 — 2026-07-30
+
+- Added: **mountains:** add Iran Alborz/Zagros peaks (+18), fully localized; v1.16.47 (5564747)
+
+## v1.16.46 — 2026-07-30
+
+- Added: **mountains:** add Mexican volcanoes & sierras (+18), fully localized; v1.16.46 (058e176)
+
+## v1.16.45 — 2026-07-30
+
+- Added: **mountains:** add Kamchatka/Altai/Ural peaks (+18), fully localized; v1.16.45 (a47ae8c)
+
+## v1.16.44 — 2026-07-30
+
+- Added: **mountains:** add Russian Caucasus peaks (+16), fully localized; v1.16.44 (7bbc1c8)
+
+## v1.16.43 — 2026-07-30
+
+- Added: **mountains:** add Colombia & Venezuela northern-Andes peaks (+17), fully localized; v1.16.43 (2755e60)
+
+## v1.16.42 — 2026-07-30
+
+- Added: **mountains:** add Ecuadorian volcanoes (+18), fully localized; v1.16.42 (c39dae9)
+
+## v1.16.41 — 2026-07-30
+
+- Added: **mountains:** add Bolivian Cordillera Real/Apolobamba/Altiplano peaks (+18), fully localized; v1.16.41 (d34cd1f)
+
+## v1.16.40 — 2026-07-30
+
+- Added: **mountains:** add Chilean volcanoes (+19), fully localized; v1.16.40 (9d2a08d)
+
+## v1.16.39 — 2026-07-30
+
+- Added: **mountains:** add Patagonia peaks (+19), fully localized; v1.16.39 (652b1d2)
+
+## v1.16.38 — 2026-07-30
+
+- Added: **mountains:** add Argentine high-Andes & Puna peaks (+18), fully localized; v1.16.38 (18ce88e)
+
+## v1.16.28 — 2026-07-30
+
+- Added: **seo:** hourly-weather & travel-weather city distributors; v1.16.28 (057b532)
+- Added: **mountains:** add Pakistan Hunza/Hispar/Rakaposhi peaks (+20), fully localized; v1.16.28 (b668e77)
+
+## v1.16.37 — 2026-07-30
+
+- Added: **mountains:** add Peru Huayhuash/Vilcanota/Arequipa peaks (+19), fully localized; v1.16.37 (e71a6c9)
+
+## v1.16.36 — 2026-07-30
+
+- Added: **mountains:** add Peru Cordillera Blanca peaks (+20), fully localized; v1.16.36 (ba403de)
+
+## v1.16.35 — 2026-07-30
+
+- Added: **mountains:** add Bhutan, Hindu Kush & Mongolia peaks (+19) incl. Mongolia national peak, fully localized; v1.16.35 (867e681)
+
+## v1.16.34 — 2026-07-30
+
+- Added: **mountains:** add Kyrgyzstan/Kazakhstan Tian Shan & Karavshin peaks (+18), fully localized; v1.16.34 (8ca6d52)
+
+## v1.16.33 — 2026-07-30
+
+- Added: **mountains:** add Tajikistan Pamir peaks (+15), fully localized; v1.16.33 (b75f343)
+
+## v1.16.32 — 2026-07-30
+
+- Added: **mountains:** add W-China alpine peaks (Pamir/Kunlun/Sichuan/Yunnan) (+19), fully localized; v1.16.32 (460dbec)
+
+## v1.16.27 — 2026-07-30
+
+- Added: **severe-weather:** SSR per-country official warnings (Meteoalarm); v1.16.27 (279a9cd)
+- Added: **mountains:** add Pakistan Baltoro Karakoram peaks (+20), fully localized; v1.16.27 (43828a8)
+
+## v1.16.31 — 2026-07-30
+
+- Added: **mountains:** add Tibet/China Himalaya & sacred peaks (+19), fully localized; v1.16.31 (6a086eb)
+
+## v1.16.30 — 2026-07-30
+
+- Added: **mountains:** add India Himachal/Ladakh/Sikkim/Arunachal peaks (+20), fully localized; v1.16.30 (edb4c1f)
+
+## v1.16.26 — 2026-07-30
+
+- Added: **long-range-forecast:** per-city leaves with 16-day + climatology outlook; v1.16.26 (e7ad4b9)
+- Added: **mountains:** add Nepal Langtang/Rolwaling/Kanchenjunga/far-west peaks (+20), fully localized; v1.16.26 (311f53e)
+
+## v1.16.25 — 2026-07-30
+
+- Added: **weather-history:** date-specific pages /weather-history/\<city\>/\<date\>; v1.16.25 (7f59c7d)
+- Added: **mountains:** add Nepal Annapurna/Manaslu/Dhaulagiri peaks (+20), fully localized; v1.16.25 (2880a67)
+
+## v1.16.24 — 2026-07-30
+
+- Added: **weather-history:** deepen from 3 weeks to past 12 months (ERA5); v1.16.24 (ef0ea05)
+- Added: **mountains:** add Nepal Everest/Khumbu peaks (+18), fully localized; v1.16.24 (4e07d71)
+
+## v1.16.23 — 2026-07-30
+
+- Added: **surf-spots:** reach 308 breaks (+40, batch C3) + refresh SEO audit report; v1.16.23 (5a49890)
+
+## v1.16.22 — 2026-07-30
+
+- Added: **surf-spots:** expand curated breaks 224 -\> 268 (+44), fully localized; v1.16.22 (0c7746a)
+
+## v1.16.21 — 2026-07-30
+
+- Added: **surf-spots:** expand curated breaks 181 -\> 224 (+43), fully localized; v1.16.21 (da2bee5)
+
+## v1.16.20 — 2026-07-29
+
+- Tests: **seo:** guard aviation index-policy vs route + compare SSR crawlability; v1.16.20 (43da9aa)
+
+## v1.16.19 — 2026-07-29
+
+- Added: **weather-news:** localize topic pages into 33 languages; v1.16.19 (e90301f)
+
+## v1.16.18 — 2026-07-29
+
+- Added: **weather-records:** localize per-country extremes ranking into 33 languages; v1.16.18 (81af7af)
+
+## v1.16.17 — 2026-07-29
+
+- Added: **climate:** localize per-city climate page (/climate/\<city\>) into 33 languages; v1.16.17 (172b9ad)
+
+## v1.16.16 — 2026-07-29
+
+- Fixed: **seo:** gate vertical-hub hreflang to translated languages only; v1.16.16 (bf78b8e)
+
+## v1.16.15 — 2026-07-29
+
+- Fixed: **seo:** reciprocal hreflang on event & climate-risk hubs + aviation policy; v1.16.15 (61142c7)
+
+## v1.16.14 — 2026-07-29
+
+- Fixed: **version:** sync displayed APP\_VERSION with package.json (was stale at 1.15.0); v1.16.14 (0028f87)
+
+## v1.16.13 — 2026-07-29
+
+- Added: **surf-spots:** expand the curated breaks 141 → 181; v1.16.13 (18065e5)
+
+## v1.16.12 — 2026-07-29
+
+- Added: **surf-spots:** localize the water-temperature climatology module (33 langs); v1.16.12 (f2a5f4b)
+
+## v1.16.11 — 2026-07-29
+
+- Added: **surf-spots:** water-temperature climatology — 12-month SST strip; v1.16.11 (fd706a2)
+
+## v1.16.10 — 2026-07-29
+
+- Added: **surf-spots:** localize the ocean-current module (33 langs); v1.16.10 (6a2ed13)
+
+## v1.16.9 — 2026-07-29
+
+- Added: **surf-spots:** ocean-current module — speed, direction & strength; v1.16.9 (b8f9e07)
+
+## v1.16.8 — 2026-07-29
+
+- Added: **surf-spots:** expand the curated breaks 93 → 141; v1.16.8 (a10a883)
+
+## v1.16.7 — 2026-07-29
+
+- Added: **surf-spots:** localize tide, best-season & area-weather labels (33 langs); v1.16.7 (a14ee41)
+
+## v1.16.6 — 2026-07-29
+
+- Added: **surf-spots:** best-season module — peak-months strip; v1.16.6 (d238a5a)
+
+## v1.16.5 — 2026-07-29
+
+- Added: **surf-spots:** tide module — level, trend, next high/low + curve; v1.16.5 (520c819)
+
+## v1.16.4 — 2026-07-29
+
+- Added: **surf-spots:** area-weather link to the nearest town; v1.16.4 (f5933a8)
+
+## v1.16.3 — 2026-07-29
+
+- Added: **surf-spots:** localize the wind-vs-swell panel in all 33 languages; v1.16.3 (e41f5c2)
+
+## v1.16.2 — 2026-07-29
+
+- Added: **surf-spots:** modern wind-vs-swell panel with offshore compass dial; v1.16.2 (022fed8)
+
+## 2026-07-29 (pre-versioning) — 2026-07-29
+
+- Added: **surf-spots:** offshore-wind data layer + classification (foundation) (7789bd7)
+- Added: **surf-spots:** blurb-localization infra (localizedSurfBlurb + scaffold) (b1028f2)
+- Added: **mountains:** +24 US eastern/basin/desert peaks — deepen US part 2 (iteration 18) (3739b26)
+- Added: **mountains:** +24 US western peaks — deepen US part 1 (iteration 17) (f00bde4)
+- Added: **mountains:** +20 Australian peaks — deepen AU (iteration 16) (1431151)
+- Added: **mountains:** +22 Greek peaks — deepen GR (iteration 15) (d644967)
+- Added: **mountains:** +24 Spanish peaks — deepen ES (iteration 14) (c96bd86)
+- Added: **surf-spots:** localization infra — /\<lang\> twins + hreflang gate (empty) (f6d7ad7)
+- Added: **mountains:** +21 Norwegian peaks (+Jan Mayen) — deepen NO (iteration 13) (8ef1320)
+- Added: **surf-spots:** curated named surf-break dataset + resolver (foundation) (dcce7c4)
+- Added: **mountains:** +26 Austrian peaks — deepen AT (iteration 12) (73a81b7)
+- Added: **mountains:** +26 Swiss peaks — deepen CH (iteration 11) (b976f14)
+- Added: **mountains:** +24 Italian peaks — deepen IT (iteration 10) (c369a33)
+- Added: **mountains:** +28 German & French peaks — deepen DE/FR (iteration 9) (02bca23)
+- Added: **mountains:** +7 micro-state & territory peaks — 5 new European countries (2d7cc62)
+- Added: **mountains:** +13 roof-of-Europe & Alpine 4000ers (RU/CH/IT/FR/AT/DE) (450561b)
+- Added: **mountains:** +9 British Isles & Irish peaks (GB/IE), native names in 9 scripts (0720f6d)
+- Added: **mountains:** +14 Central/East European peaks (PL/CZ/SK/UA) + Hungary national peak (ac80728)
+- Added: **mountains:** +21 Balkan peaks (GR/BG/RO/RS/HR/BA/ME/AL) + N. Macedonia national peak (e7d1670)
+- Added: **mountains:** +14 Iberian/Pyrenean peaks (ES/PT/AD/FR) + Portugal national peak (e25754e)
+- Fixed: **i18n:** localize the homepage "Explore" section on /\<lang\> twins (9472a0a)
+- Added: **mountains:** +17 Nordic peaks (NO/SE/FI/IS), native names in 9 scripts (15d8b78)
+- Added: **mountains:** +34 Alpine peaks (FR/IT/AT/CH/SI), native names in 9 scripts (3cb307a)
+- Added: **mountains:** country-hub gate 5→3 + enrich 10 countries to 5+ peaks (a267488)
+- Added: **mountains:** +40 researched peaks for DE/TN/NL/AU/CA/NZ, localized names (308dadc)
+- Added: **mountains,beaches:** related-hub cross-links at the foot of each region hub (SEO) (5d57521)
+- Added: **events:** related-hub cross-links at the foot of each region hub (SEO) (a5a67be)
+- Added: **events:** regional sub-hubs — top events by continent & top country (1c54541)
+- Changed: **beaches:** native 32-language localization for the beach region sub-hub strings (f865d4f)
+- Added: **beaches:** regional sub-hubs — top beaches by continent & country (search + flags) (fc202aa)
+- Changed: **mountains:** native 32-language localization for the region sub-hub strings (b8c7d85)
+- Added: **mountains:** regional sub-hubs — top mountains by continent & country (search + flags) (ba9ecdf)
+- Added: **mountains-hub:** country flags on every peak + modern ViewHero & list (ad3fb9d)
+- Added: **events-hub:** solid gradient ViewHero over the grainy background top (07848b6)
+- Fixed: **events-hub:** stop hydration mismatch that regenerated the whole tree (57890fa)
+- Added: **ski-hub:** A–Z country filter + resort search + modern list (34 languages) (94e06ef)
+- Added: **events-hub:** search box + 32-language localization of all hub filter strings (748dc17)
+- Added: **countries-hub:** A–Z jump bar to complement the existing search & filters (b8578f9)
+- Added: **beach-hub:** A–Z country filter + beach search + modern list (69a271b)
+- Added: **seo-hubs:** gradient hero for the shared PageHeading — themes all 30 app-view hubs (240c555)
+- Added: **seo-hubs:** themed ViewHero on the 11 pro-Open-Meteo hub pages (c46ef89)
+- Added: **seo-views:** modern ViewHero for solar, air-quality, pollen, climate-risk & summit pages (fca4603)
+- Added: **i18n:** native 32-language localization for the /uv-index view (31c6d70)
+- Added: **seo-views:** modern ViewHero for flood-risk, river-weather & mountain-weather (90d8f88)
+- Added: **uv-index:** new /uv-index view — UV index & sun-safety forecast (396eb77)
+- Changed: Merge branch 'main' into worktree-mountains-tiered (1921994)
+- Changed: **mountains:** native mountain names & blurbs in all languages — iter 5 (06471c6)
+- Added: **i18n:** native 32-language localization for the /fire-weather view (ba45055)
+
+## v1.16.1 — 2026-07-29
+
+- Added: **surf-spots:** native break blurbs in all 33 languages — 100% localized; v1.16.1 (ecfd7e2)
+
+## v1.16.0 — 2026-07-29
+
+- Added: **surf-spots:** native localization in all 33 languages; v1.16.0 (16719d1)
+
+## v1.15.2 — 2026-07-29
+
+- Added: **surf-spots:** /surf-spots hub + per-break forecast pages (EN); v1.15.2 (dbcc1af)
+
+## v1.15.1 — 2026-07-29
+
+- Fixed: **search:** rank population-0 admin seats above same-named hamlets; v1.15.1 (e719b1a)
+
+## 2026-07-28 (pre-versioning) — 2026-07-28
+
+- Added: **seo-views:** modern gradient ViewHero across the 7 pro-Open-Meteo views (9f84856)
+- Added: **fire-weather:** new /fire-weather view + shared modern view theme system (27728f4)
+- Added: **i18n:** native 32-language localization for the /forecast-confidence view (d11f35d)
+- Added: **mountains:** sharper scores + altitude-stage profile — iter 4 (53fd1bd)
+- Added: **forecast-confidence:** new /forecast-confidence view — ensemble spread & reliability (5b4e41b)
+- Changed: **mountains:** expand curated dataset 121 → 295 peaks — iter 3 (4b39121)
+- Added: **i18n:** native 32-language localization for the /wind-energy view (0b4ff48)
+- Changed: **mountains:** native summit.\* copy in all 34 languages — iter 2 (3695015)
+- Added: **wind-energy:** new /wind-energy view — hub-height wind & turbine capacity factor (f3133bc)
+- Added: **mountains:** tiered per-summit view /mountains/\<slug\> — iter 1 (5bae32d)
+- Added: **i18n:** native 32-language localization for the 6 new pro-Open-Meteo views (1c77379)
+- Added: **views:** 5 new pro-Open-Meteo per-city views — nowcast, soaring, heat-stress, farming, surf (iter 2–6) (14265ff)
+- Added: **mountain:** new /mountain-weather view — altitude weather worldwide (iter 1) (ed8ae53)
+- Changed: **web:** Next 16.2.11, pin postcss 8.5.18 (6ef848c)
+
+## 2026-07-25 (pre-versioning) — 2026-07-25
+
+- Added: **flood/river:** differentiate flood-risk vs river-weather content (f25aba6)
+- Added: **charts:** modern hover tooltips across flood, climate & air-history views (32b802a)
+- Added: **solar:** modern hover tooltips on every chart + flags & richer cross-links (f78d52b)
+- Fixed: **solar:** survive Open-Meteo's null clear-sky by deriving a modelled reference (db9ac92)
+- Changed: **solar:** follow-up — typical-output & annual-yield panel (parallel-session commit d0a69f9) (8ee3e9a)
+- Changed: **flood-river:** integrate flood-river-weather (meteo driver panel + full river register) into main (9200c22)
+- Changed: **flood-iso:** integrate flood-river-iso work into main (0b2ef24)
+- Added: **solar:** typical-output & annual-yield climatology panel + dynamic narrative (d0a69f9)
+- Changed: **climate-change:** integrate climate-change dashboard into main (48fb669)
+- Changed: **climate-risk:** integrate climate-risk-profile view into main (90f554b)
+- Changed: **air-quality:** integrate air-quality-history view into main (121b62f)
+- Added: **flood/river:** meteorological driver panel ("what's driving the river") + dynamic narrative (e15538d)
+- Added: **climate-change:** +4 hazard indicators (extreme heat, heat-stress, water balance, fire weather) across heat-risk & rainfall pages (2805328)
+- Added: **climate-risk:** +5 hazard indicators (heat-stress, aridity, fire weather, extreme heat, snowfall) + dynamic assessment (e9a2c5e)
+- Added: **flood:** +28 South American rivers (351 routes, 345 rivers) (9d334a8)
+- Added: **flood:** +40 US & Mexican rivers (323 routes, 318 rivers) (2d94ae0)
+- Added: **flood:** +36 Western-European rivers — Italy, Iberia, UK/Ireland, Benelux, Alpine (283 routes, 278 rivers) (b4258e3)
+- Added: **flood:** +34 Western-European rivers — Germany & France (247 routes, 242 rivers) (66a9cc6)
+- Added: **flood:** +40 African/European/Oceanian rivers — 213 routes, 208 rivers (200+ reached) (8b8a419)
+- Added: **flood:** +40 American rivers (173 routes, 168 rivers) — toward 200 (53f070a)
+- Added: **flood:** +40 Asian/Eurasian rivers (133 routes, 128 rivers) — toward 200 (1161686)
+- Added: **flood:** Swiss, Berlin, Marburg & Dutch rivers (93 routes, 88 rivers) (de4bdeb)
+- Added: **flood:** more German + Europe-wide rivers (82 routes, 80 rivers) (8f043bc)
+- Added: **flood:** expand named-river register to 58 routes (+30 major world rivers) (a324d76)
+- Added: **flood/i18n:** localized river names (exonyms) across all 33 languages (e6251d1)
+- Added: **flood:** real 50-member GloFAS ensemble fan (spaghetti) chart (6fe67b8)
+- Added: **flood:** curated named-river register — /flood-risk/germany/rhine head-term routes (f635301)
+- Added: **flood:** live official water-warning panel on flood-risk/river-weather pages (60bb52d)
+- Added: **seo/i18n:** native flood-risk/river-weather + air-quality-history copy in all 33 SEO languages (6a22b6f)
+- Added: **seo:** wire flood-risk/river-weather routes + air-quality-history sitemap & hreflang (198ffa5)
+- Changed: **climate:** RTL robustness for the data-viz components (iter 6) (53ff087)
+- Changed: **climate/i18n:** native second-pass review of all 33 translations (61c0935)
+- Added: **climate/i18n:** native translations for all 33 languages + sitemap hreflang (iter 5) (1b090c3)
+- Added: **climate/i18n:** localize climate-change pages — /\[lang\] twins + EN dict (iter 4) (638929d)
+- Tests: **flood:** register flood/river views in internal-link contracts (cf6c73d)
+- Added: **flood:** curated named rivers + native l10n for all 33 languages (5f8cabd)
+- Tests: **solar:** SSR render tests for the day-curve SVG and the full city page (e2257d4)
+- Added: **solar:** native l10n for 34 languages + modern SVG output curve (iteration 3) (1d9450f)
+- Added: **flood:** modernize the river/flood view UI (bdff1f9)
+
+## v1.13.7 — 2026-07-25
+
+- Changed: **flood:** native translations for the fan chart + warning filter (eadc3a5)
+
+## v1.13.6 — 2026-07-25
+
+- Added: **flood:** real 50-member ensemble fan chart (a70337a)
+
+## v1.13.5 — 2026-07-25
+
+- Added: **flood:** dynamic hydrological filter on the warnings panel (d9611e7)
+
+## v1.13.4 — 2026-07-25
+
+- Changed: **flood:** native translations for the official-warnings panel (80ec38c)
+
+## v1.13.3 — 2026-07-25
+
+- Added: **flood:** show REAL official warnings in the view (593e254)
+
+## v1.13.2 — 2026-07-25
+
+- Added: **flood:** expand curated river registry to ~68 rivers worldwide (1107bf4)
+
+## v1.13.1 — 2026-07-25
+
+- Added: **nav:** add flood-risk + river-weather to the app navigation (9a933f9)
+- Added: **climate-risk:** multi-model CMIP6 ensemble + warming-stripes hero; v1.13.1 (89a1945)
+
+## v1.14.2 — 2026-07-25
+
+- Added: **climate-risk:** localize hub intro + FAQ in all 33 languages; v1.14.2 (ccb4354)
+
+## v1.14.1 — 2026-07-25
+
+- Added: **climate-risk:** native pro translations for all 33 languages; v1.14.1 (5ffc6e7)
+
+## v1.14.0 — 2026-07-25
+
+- Added: **climate-risk:** full localization layer + native /\<lang\> twins (EN+DE); v1.14.0 (26b2fa1)
+
+## v1.12.9 — 2026-07-25
+
+- Added: **air-quality:** modernise the history view + native localisation in all 33 languages; v1.12.9 (e3220bd)
+
+## v1.13.0 — 2026-07-25
+
+- Added: **river:** add /river-weather view + SEO wiring + v1.13.0 (bf140b0)
+- Added: **climate-risk:** city climate-change risk profile to 2050 (CMIP6); v1.13.0 (4f30a12)
+
+## 2026-07-24 (pre-versioning) — 2026-07-24
+
+- Added: **solar:** crawlable city-link mesh + CO2-avoided figure (iteration 2) (06a0fab)
+- Added: **climate/seo:** sitemap discovery for climate-change pages + lint cleanup (iter 3) (4d5469f)
+- Added: **solar:** new /solar-weather PV forecast view for every city (iteration 1) (fdb2fa3)
+- Added: **climate:** deep climate-change pages — temperature, heat-risk, rainfall (iter 2) (ed679e8)
+- Added: **flood:** add /flood-risk view (GloFAS river discharge) worldwide (a057831)
+- Added: **climate:** per-city climate-change dashboard — /climate/\<city\>/future (iter 1) (119d4cb)
+- Added: **air-quality:** historical air-quality analysis for every city worldwide (fcd47cb)
+- Tests: **seo:** point the cities FAQ-LD assertion at cities-hub after the T1 refactor (e0995b2)
+- Changed: **seo:** pull climate/weather-history out of SEO\_NATIVE — they need slug twins first (c2e9cb9)
+- Added: **seo:** 31 of 33 languages now have native event copy; ko/vi finishing (1789f3a)
+
+## v1.12.8 — 2026-07-24
+
+- Fixed: **search:** place search now hits the local DB, not the rate-limited Open-Meteo geocoder; v1.12.8 (4b4cb32)
+
+## v1.12.7 — 2026-07-24
+
+- Fixed: **ui:** show the Weathervio wordmark next to the logo on phones too; v1.12.7 (e95226f)
+
+## v1.12.6 — 2026-07-24
+
+- Fixed: **ui:** keep the header's legal (Info) menu visible on small screens; v1.12.6 (e4abf9f)
+
+## v1.12.5 — 2026-07-24
+
+- Maintenance: **ads:** namespace AdSense env vars per app (WEATHERVIO\_ / WETTERGETTER\_); v1.12.5 (b23854a)
+
+## v1.12.4 — 2026-07-24
+
+- Added: **seo:** native titles for about, contact, imprint and privacy in 33 languages; v1.12.4 (a3a877a)
+
+## v1.12.3 — 2026-07-24
+
+- Added: **seo:** native hub titles for climate, weather-history and weather-compare; v1.12.3 (022906b)
+
+## v1.12.2 — 2026-07-24
+
+- Added: **seo:** climate and weather-history hubs get native titles in 33 languages; v1.12.2 (c5b426e)
+
+## v1.12.1 — 2026-07-24
+
+- Added: **seo:** the countries hub has a native title in all 33 languages; v1.12.1 (098a140)
+
+## v1.12.0 — 2026-07-24
+
+- Added: **seo:** Korean and Vietnamese complete the event copy — all 33 languages native; v1.12.0 (15e8459)
+
+## v1.11.12 — 2026-07-24
+
+- Added: **seo:** the cities directory has a native title in all 33 languages; v1.11.12 (0e71f99)
+
+## v1.11.11 — 2026-07-24
+
+- Fixed: **seo:** the travel category tabs speak the URL's language too; v1.11.11 (4d1c26e)
+
+## v1.11.10 — 2026-07-24
+
+- Fixed: **seo:** the travel hub's ranking heading speaks the URL's language; v1.11.10 (2b34b98)
+
+## v1.11.9 — 2026-07-24
+
+- Added: **seo:** every event now has a fact-checked context, and its own URL in 33 languages; v1.11.9 (6e3727b)
+
+## v1.11.8 — 2026-07-24
+
+- Changed: **i18n:** one language-explicit lookup, not two; v1.11.8 (aab3240)
+
+## v1.11.7 — 2026-07-24
+
+- Fixed: **seo:** the SSR link furniture now speaks the URL's language; v1.11.7 (d35cbe1)
+
+## v1.11.6 — 2026-07-24
+
+- Added: **seo:** the cities directory and best-time hub say something of their own; v1.11.6 (9b74155)
+
+## v1.11.5 — 2026-07-24
+
+- Added: **seo:** pollen, air-quality and event hubs now speak all 33 languages; v1.11.5 (75d6eed)
+
+## 2026-07-23 (pre-versioning) — 2026-07-23
+
+- Fixed: **seo:** give the country outlooks a way in, and stop preloading 1.4 MB of flags (7cebe6e)
+- Changed: **db:** rewrite the timezone backfill to commit in batches (d85f5b5)
+- Added: **db:** backfill places.timezone for all 2.24M rows that had none (dcb8598)
+
+## v1.11.3 — 2026-07-23
+
+- Added: **seo:** server-render example forecasts on the geo-gated views; v1.11.3 (f5ee976)
+
+## v1.11.2 — 2026-07-23
+
+- Fixed: **seo:** give titles the snippet room they were throwing away; v1.11.2 (0c90f7e)
+
+## v1.11.0 — 2026-07-23
+
+- Added: **ads:** place the missing inventory, and give phones more of it; v1.11.0 (ddb9b5a)
+
+## v1.10.8 — 2026-07-23
+
+- Fixed: **seo:** restore the share image on the localized home pages; v1.10.8 (8dfbd60)
+
+## v1.10.7 — 2026-07-23
+
+- Added: **i18n:** localize the homepage hero in all 33 languages; v1.10.7 (169fa26)
+
+## v1.10.6 — 2026-07-23
+
+- Added: **seo:** index administrative seats by status, not by population; v1.10.6 (6f06214)
+
+## v1.10.4 — 2026-07-23
+
+- Fixed: **revgeo:** reverse-geocode from our own place store, not a banned upstream; v1.10.4 (d0c3e0f)
+
+## v1.10.0 — 2026-07-23
+
+- Performance: **upstream:** circuit-break the weather provider instead of retrying a daily quota; v1.10.0 (f90b6f4)
+
+## v1.9.98 — 2026-07-23
+
+- Fixed: **slug:** transliterate atomic Latin letters instead of deleting them; v1.9.98 (4bd8dd1)
+
+## v1.9.97 — 2026-07-23
+
+- Fixed: **search:** native city spellings found the wrong city, or none at all; v1.9.97 (f8ce643)
+
+## v1.9.94 — 2026-07-23
+
+- Performance: **location:** stop fetching for the San-Francisco placeholder; v1.9.94 (97febbd)
+
+## v1.9.92 — 2026-07-23
+
+- Fixed: **time:** met.no day strip showed YESTERDAY for the first hour after local midnight; v1.9.92 (929ce35)
+
+## v1.9.91 — 2026-07-23
+
+- Fixed: **time:** daily forecast days were a full DAY off for UTC+13/+14 places; v1.9.91 (b7cdabc)
+
+## v1.9.90 — 2026-07-23
+
+- Fixed: **time:** every forecast view now uses the place's real IANA zone, not a longitude guess; v1.9.90 (787d370)
+
+## v1.9.89 — 2026-07-22
+
+- Tests: **time:** worldwide local-time coverage across all continents; v1.9.89 (14888c9)
+
+## v1.9.88 — 2026-07-22
+
+- Fixed: **time:** use each place's real IANA zone — local clocks were up to 1.5 h wrong; v1.9.88 (71bc330)
+
+## v1.9.87 — 2026-07-22
+
+- Tests: **i18n:** cover multi-timezone countries (USA, Canada, Russia) for local time; v1.9.87 (c601e7e)
+
+## v1.9.86 — 2026-07-22
+
+- Fixed: **i18n:** a place's local time no longer changes with the UI language; v1.9.86 (b632bf0)
+
+## v1.9.85 — 2026-07-22
+
+- Fixed: **i18n:** app-shell links keep the language instead of stranding visitors on English; v1.9.85 (81446f7)
+
+## v1.9.84 — 2026-07-22
+
+- Tests: **i18n:** cover all 35 shipped locales end-to-end, not just a sample; v1.9.84 (06a90ab)
+
+## v1.9.83 — 2026-07-22
+
+- Fixed: **i18n:** language auto-detection was swallowed by the HTML edge cache; harden the picker; v1.9.83 (c8fa961)
+
+## v1.9.82 — 2026-07-22
+
+- Fixed: **ops:** don't stack-trace expected upstream failures; feed the web app/error logs; v1.9.82 (d8ce5c5)
+
+## v1.9.81 — 2026-07-22
+
+- Added: **ops:** frontend file logger — daily app/error/http-error logs + SSR exception capture; v1.9.81 (38af1b3)
+
+## v1.9.80 — 2026-07-22
+
+- Fixed: **security:** same-origin gate compares host NAME only, not host:port; v1.9.80 (f03ab42)
+
+## v1.9.79 — 2026-07-22
+
+- Fixed: **security:** add frame-src 'none' + document the script-src 'unsafe-inline' accepted risk; v1.9.79 (9ad55f8)
+
+## v1.9.78 — 2026-07-22
+
+- Fixed: **security:** harden the push subscribe/unsubscribe endpoints; v1.9.78 (47f51da)
+
+## v1.9.77 — 2026-07-22
+
+- Fixed: **security:** block second-order SSRF in the CAP-feed link dereferencer; v1.9.77 (c0b41cb)
+
+## v1.9.76 — 2026-07-22
+
+- Fixed: **security:** throttle the unauthenticated /api/feedback vote (anti-stuffing + body cap); v1.9.76 (74b7756)
+
+## v1.9.75 — 2026-07-22
+
+- Fixed: **security:** harden the unauthenticated /api/views analytics beacon (charset, cardinality, body cap); v1.9.75 (14d71cb)
+
+## v1.9.74 — 2026-07-22
+
+- Fixed: **security:** denial-of-wallet backstop for the paid Open-Meteo proxies (briefs/air-briefs/brief/pro); v1.9.74 (2e1fe2e)
+
+## v1.9.73 — 2026-07-22
+
+- Fixed: **security:** patch 4 libvips High CVEs — force sharp \>=0.35.3 for next's nested copy via overrides; v1.9.73 (0183a2b)
+
+## v1.9.72 — 2026-07-22
+
+- Added: **analytics:** per-page + per-dimension stats (aggregated, anonymous); v1.9.72 (b29f209)
+
+## v1.9.71 — 2026-07-22
+
+- Performance: **events:** parallelize climatology+forecast; warm event/beach/ski verticals; v1.9.71 (7b5daa1)
+
+## v1.9.70 — 2026-07-22
+
+- Performance: **docker:** BuildKit npm cache mount for deps stage — reuse tarballs when version bump busts the layer; v1.9.70 (b448d62)
+
+## v1.9.69 — 2026-07-22
+
+- Added: **events:** Serbien-Kontext Batch 1 — 1 Event nativ (33 Sprachen) — EXIT (Petrovaradin, Novi Sad); Serbien komplett — EUROPA+US-SERIE ABGESCHLOSSEN (215/215); v1.9.69 (Europa+US Iteration 33 final) (ce2112b)
+
+## v1.9.68 — 2026-07-22
+
+- Added: **events:** Slowakei-Kontext Batch 1 — 1 Event nativ (33 Sprachen) — Pohoda (Trenčín); Slowakei komplett; v1.9.68 (Europa+US Iteration 32) (7a5a809)
+
+## v1.9.67 — 2026-07-22
+
+- Added: **events:** Lettland-Kontext Batch 1 — 1 Event nativ (33 Sprachen) — Positivus (Salacgrīva); Lettland komplett; v1.9.67 (Europa+US Iteration 31) (de2fb09)
+
+## v1.9.66 — 2026-07-22
+
+- Added: **events:** Island-Kontext Batch 1 — 1 Event nativ (33 Sprachen) — Iceland Airwaves (Reykjavík Showcase); Island komplett; v1.9.66 (Europa+US Iteration 30) (9566fa2)
+
+## v1.9.65 — 2026-07-22
+
+- Added: **events:** Monaco-Kontext Batch 1 — 1 Event nativ (33 Sprachen) — Monte-Carlo Masters (ATP 1000, Sandplatz); Monaco komplett; v1.9.65 (Europa+US Iteration 29) (80a5e4d)
+
+## v1.9.64 — 2026-07-22
+
+- Added: **events:** Kroatien-Kontext Batch 1 — 2 Events nativ (33 Sprachen) — INmusic (Jarun-See)/Ultra Europe (Split); Kroatien komplett; v1.9.64 (Europa+US Iteration 28) (0303af5)
+
+## v1.9.63 — 2026-07-22
+
+- Added: **events:** Polen-Kontext Batch 1 — 2 Events nativ (33 Sprachen) — Open'er/Pol'and'Rock (ex-Przystanek Woodstock); Polen komplett; v1.9.63 (Europa+US Iteration 27) (ca9ce17)
+
+## v1.9.62 — 2026-07-22
+
+- Added: **events:** Griechenland-Kontext Batch 1 — 2 Events nativ (33 Sprachen) — Athen-Marathon (der Authentische)/Release Athens; Griechenland komplett; v1.9.62 (Europa+US Iteration 26) (00a2b5c)
+
+## v1.9.61 — 2026-07-22
+
+- Added: **events:** Rumänien-Kontext Batch 1 — 3 Events nativ (33 Sprachen) — Untold/Electric Castle/Neversea; Rumänien komplett; v1.9.61 (Europa+US Iteration 25) (5eaf6c0)
+
+## v1.9.60 — 2026-07-22
+
+- Added: **events:** Irland-Kontext Batch 1 — 3 Events nativ (33 Sprachen) — St. Patrick's Day Dublin/Electric Picnic/Longitude; Irland komplett; v1.9.60 (Europa+US Iteration 24) (e2e2d66)
+
+## v1.9.59 — 2026-07-22
+
+- Added: **events:** Ungarn-Kontext Batch 1 — 4 Events nativ (33 Sprachen) — Ungarn-GP Hungaroring/Sziget/Balaton Sound/VOLT; Ungarn komplett; v1.9.59 (Europa+US Iteration 23) (a831ff2)
+
+## v1.9.58 — 2026-07-22
+
+- Added: **events:** Tschechien-Kontext Batch 1 — 4 Events nativ (33 Sprachen) — Prager Weihnachtsmärkte/Prag-Marathon/Colours of Ostrava/Rock for People; Tschechien komplett; v1.9.58 (Europa+US Iteration 22) (29f4b57)
+
+## v1.9.57 — 2026-07-22
+
+- Added: **events:** Liechtenstein-Kontext Batch 1 — 5 Events nativ (33 Sprachen) — Vaduz Classic/FL1.LIFE/Little Big One/Staatsfeiertag/LiGiTa; Liechtenstein komplett; v1.9.57 (Europa+US Iteration 21) (65324b7)
+
+## v1.9.56 — 2026-07-22
+
+- Added: **events:** Dänemark-Kontext Batch 1 — 5 Events nativ (33 Sprachen) — Copenhagen Marathon/Roskilde/NorthSide/Smukfest/Tinderbox; Dänemark komplett; v1.9.56 (Europa+US Iteration 20) (d916e2d)
+
+## v1.9.55 — 2026-07-22
+
+- Added: **events:** Belgien-Kontext Batch 1 — 6 Events nativ (33 Sprachen) — Ronde van Vlaanderen/Liege-Bastogne-Liege/Spa-F1/Rock Werchter/Graspop u.a.; Belgien komplett; v1.9.55 (Europa+US Iteration 19) (5605ad0)
+
+## v1.9.54 — 2026-07-22
+
+- Added: **events:** Oesterreich-Kontext Batch 1 — 7 Events nativ (33 Sprachen) — Christkindlmarkt/Neujahrskonzert/F1 Red Bull Ring/Nova Rock u.a.; Oesterreich komplett; v1.9.54 (Europa+US Iteration 18) (7540659)
+
+## v1.9.53 — 2026-07-22
+
+- Added: **events:** Luxemburg-Kontext Batch 1 — 10 Events nativ (33 Sprachen) — Siren's Call/Blues Express/Echternach/Sonic Visions/MeYouZik u.a.; Luxemburg komplett; v1.9.53 (Europa+US Iteration 17) (a266f3c)
+
+## v1.9.52 — 2026-07-22
+
+- Added: **events:** Finnland-Kontext Batch 1 — 13 Events nativ (33 Sprachen) — Ruisrock/Flow/Pori Jazz/Savonlinna Opera/Kaustinen u.a.; Finnland komplett; v1.9.52 (Europa+US Iteration 16) (c8c01b7)
+
+## v1.9.51 — 2026-07-22
+
+- Added: **events:** Norwegen-Kontext Batch 1 — 13 Events nativ (33 Sprachen) — Øya/Moldejazz/Palmesus/Festspillene i Bergen/Riddu Riddu u.a.; Norwegen komplett; v1.9.51 (Europa+US Iteration 15) (66ae34b)
+
+## v1.9.50 — 2026-07-22
+
+- Added: **events:** Schweden-Kontext Batch 2 — 1 Event nativ (33 Sprachen) — Live at Heart; Schweden komplett; v1.9.50 (Europa+US Iteration 14) (124cdc8)
+
+## v1.9.49 — 2026-07-22
+
+- Added: **events:** Schweden-Kontext Batch 1 — 13 Events nativ (33 Sprachen) — Stockholm-Marathon/Sweden Rock/Way Out West/Baltic Sea Festival u.a.; v1.9.49 (Europa+US Iteration 13) (3ba7b63)
+
+## v1.9.48 — 2026-07-22
+
+- Added: **events:** Schweiz-Kontext Batch 2 — 2 Events nativ (33 Sprachen) — JazzAscona/Estival Jazz Lugano; Schweiz komplett; v1.9.48 (Europa+US Iteration 12) (5585030)
+
+## v1.9.47 — 2026-07-22
+
+- Added: **events:** Schweiz-Kontext Batch 1 — 13 Events nativ (33 Sprachen) — Paleo/Tour de Suisse/Street Parade/Lucerne/Verbier u.a.; v1.9.47 (Europa+US Iteration 11) (b2e224a)
+
+## v1.9.46 — 2026-07-22
+
+- Added: **events:** Frankreich-Kontext Batch 2 — 3 Events nativ (33 Sprachen) — Solidays/Rock en Seine/Francofolies; Frankreich komplett; v1.9.46 (Europa+US Iteration 10) (1535145)
+
+## v1.9.45 — 2026-07-22
+
+- Added: **events:** Frankreich-Kontext Batch 1 — 13 Events nativ (33 Sprachen) — Strasbourg-Markt/Paris-Roubaix/Bastille-Tag/Hellfest/Fete de la Musique u.a.; v1.9.45 (Europa+US Iteration 9) (2213ebc)
+
+## v1.9.44 — 2026-07-22
+
+- Added: **events:** Portugal-Kontext Batch 2 — 6 Events nativ (33 Sprachen) — Jazz em Agosto/Festival F/Bons Sons/Funchal Jazz u.a.; Portugal komplett; v1.9.44 (Europa+US Iteration 8) (0687321)
+
+## v1.9.43 — 2026-07-22
+
+- Added: **events:** Portugal-Kontext Batch 1 — 13 Events nativ (33 Sprachen) — NOS Alive/Rock in Rio/Primavera/Boom/Afro Nation u.a.; v1.9.43 (Europa+US Iteration 7) (ce168c3)
+
+## v1.9.42 — 2026-07-22
+
+- Added: **events:** USA-Kontext Batch 3 — 6 Events nativ (33 Sprachen) — Indy 500/Burning Man/Macy's Parade/Rose Parade/SXSW/Comic-Con; USA komplett; v1.9.42 (Europa+US Iteration 6) (d90d45a)
+
+## v1.9.41 — 2026-07-22
+
+- Added: **events:** USA-Kontext Batch 2 — 13 Events nativ (33 Sprachen) — Balloon Fiesta/Lollapalooza/Bonnaroo/Kentucky Derby u.a.; v1.9.41 (Europa+US Iteration 5) (12e3849)
+
+## v1.9.40 — 2026-07-22
+
+- Added: **events:** Niederlande-Kontext Batch 2 — 9 Events nativ (33 Sprachen) — NL komplett; v1.9.40 (Europa+US Iteration 4) (82047aa)
+
+## v1.9.39 — 2026-07-22
+
+- Added: **events:** Niederlande-Kontext Batch 1 — 13 Events nativ (33 Sprachen); v1.9.39 (b38b32c)
+
+## v1.9.38 — 2026-07-22
+
+- Added: **events:** Italien-Kontext Batch 2 — 13 Musik-/Opernfestivals nativ (33 Sprachen); v1.9.38 (4a3f5fc)
+
+## v1.9.37 — 2026-07-22
+
+- Added: **events:** Italien-Kontext Batch 1 — 13 Events nativ (33 Sprachen); v1.9.37 (ecb99b2)
+
+## v1.9.36 — 2026-07-22
+
+- Added: **events:** Tunesien-Kontext Batch 2 — 11 Events nativ (33 Sprachen) — TN komplett; v1.9.36 (25e8cf8)
+
+## v1.9.35 — 2026-07-22
+
+- Added: **events:** Tunesien-Kontext Batch 1 — 12 Events nativ (33 Sprachen); v1.9.35 (c919933)
+
+## v1.9.34 — 2026-07-22
+
+- Added: **events:** Kontext für die 10 größten Afrika-Events nativ (33 Sprachen); v1.9.34 (067ac7e)
+
+## v1.9.33 — 2026-07-22
+
+- Added: **seo:** Blurb-L10n Feinschliff — 68 inkonsistente Blurbs vereinheitlicht (cbbaa16)
+- Added: **events:** Kontext für die 10 größten Welt-Events nativ (33 Sprachen); v1.9.33 (b0c5f5d)
+
+## 2026-07-21 (pre-versioning) — 2026-07-21
+
+- Added: **events:** US-Kontext Batch 1 — 13 Sport-Events nativ (33 Sprachen) (6ca47b9)
+- Added: **events:** ES-Kontext Batch 3 — 14 Festivals nativ (33 Sprachen) — ES komplett (e33333a)
+- Added: **events:** ES-Kontext Batch 2 — 13 Musikfestivals nativ (33 Sprachen) (11d2f63)
+- Added: **events:** ES-Kontext Batch 1 — 13 Sport+Festival-Events nativ (33 Sprachen) (2eea286)
+- Added: **events:** GB-Kontext Batch 2 — 5 UK-Festivals nativ (33 Sprachen) — GB komplett (4156d72)
+- Added: **events:** GB-Kontext Batch 1 — 13 London-Festivals nativ übersetzt (33 Sprachen) (b45f66e)
+- Added: **seo:** Blurb-L10n — Daenisch + Slowenisch nativ (27/33) (5309bf9)
+- Changed: **web:** React-19 Hook-Regeln als harte Gates + Folge-Refactors (e9c15ea)
+- Added: **seo:** striktere Index-Schwellen, kleinerer Compare-Pool & Content-Quality-Gates (dc4c1ad)
+- Added: **security:** Internal-API-Auth für Backend-Endpunkte (Denial-of-Wallet) (d719728)
+- Added: **seo:** Blurb-L10n — 24 weitere Sprachen nativ (25/33 gesamt) (14f1565)
+
+## v1.9.32 — 2026-07-21
+
+- Added: **seo:** Blurb-L10n KOMPLETT — alle 33 Sprachen nativ (7ea3e70)
 
 ## 2026-07-19 (pre-versioning) — 2026-07-19
 
+- Added: **events:** DE-Kontext Batch 7 — 11 Festivals (Bayreuth/Bachfest/Hamburg) nativ (33 Sprachen) — DE komplett (7db93d7)
+- Added: **events:** DE-Kontext Batch 6 — 13 Festivals (Karneval/Bayreuth/Hamburg/Bonn) nativ (33 Sprachen) (35ee712)
+- Added: **events:** DE-Kontext Batch 5 — 13 Elektro/Klassik-Festivals nativ übersetzt (33 Sprachen) (ce84914)
+- Added: **seo:** Blurb-L10n — Spanisch (es) nativ uebersetzt (3118/3155) (492c334)
+- Added: **seo:** Blurb-L10n-Infrastruktur — server-only localizedBlurb (Beach+Ski) (2b1d39f)
+- Added: **events:** DE-Kontext Batch 4 — 13 Festivals nativ übersetzt (33 Sprachen) (6192527)
+- Changed: perf(seo) Ski 2: ski-locales i18n — blurbLead + season in 32 Sprachen (0012cd9)
+- Changed: perf(seo) Ski 1: SkiView auf Beach-Paritaet (clamp+Saison+JSON-LD+Links, EN/DE) (dfeac34)
+- Changed: perf(seo) thin-content It.12: layout-Default-Canonical "/"-Fussangel entfernen (98aae94)
+- Changed: perf(seo) thin-content It.11: proxy-Listen Drift-Guard (Canonical/Localization) (b3d7a74)
+- Changed: perf(seo) thin-content It.10: ActivityGuide camping\<-\>grilling differenzieren (c386e01)
+- Added: **events:** Event-Kontext DE Batch 3 — 13 Events, native in 33 Sprachen (1f9cc59)
+- Changed: perf(seo) thin-content It.9: Daten-Gates (tomorrow-Kollaps, weather-news, event) (70cb16f)
+- Changed: perf(seo) thin-content It.8: climate \<-\> best-time ERA5-Ueberlappung entdoppeln (4aea1e7)
+- Changed: perf(seo) thin-content It.7: beach/ski Detailseiten Daten-noindex-Gate (ad1b58f)
+- Changed: perf(seo) thin-content It.6: Showcase-Compare-Duplikat beheben (HOCH) (f7e092c)
+- Added: **events:** Event-Kontext UK Batch 1 — 13 Events, native in 33 Sprachen (f302a82)
+- Changed: perf(seo) thin-content It.5: ActivityGuide in 34 Sprachen lokalisieren (b7c6348)
+- Added: **events:** Event-Kontext DE Batch 2 — 13 Events, native in 33 Sprachen (e36738a)
+- Added: **beach:** Vertiefung K — zweite Welle Top-Reiseziele (+30) (c066bc6)
+- Changed: perf(seo) thin-content It.4: best-weather-for-\* Prosa differenzieren (9d8dab4)
+- Changed: perf(seo) thin-content It.3: Index-Hubs verdichten (air-quality/pollen/climate) (2670e95)
+- Changed: perf(seo) thin-content It.2: Index Value Score ans robots-Gate anschliessen (b4bfd2a)
+- Changed: perf(seo) thin-content It.1: Compare-Skala kappen + Daten-noindex-Gate (24807d1)
+- Added: **events:** Event-Kontext DE Batch 1 — 12 Events, native in 33 Sprachen (2acdbf7)
+- Changed: perf(seo) E1: Saison/Hemisphaeren-Satz pro Strand (Punkt 3, Logik+EN/DE) (cc9bf51)
+- Changed: perf(seo) D: reziproke interne Links Strand \<-\> Beste Reisezeit (Punkt 5) (f18bd7b)
+- Changed: perf(seo) C: Hub-JSON-LD als CollectionPage mit Description (Punkt 2) (a0ba9ef)
+- Changed: perf(seo) B: Meta-Description auf ~160 Zeichen kappen (Punkt 4) (1221435)
+- Changed: perf(seo) A: Strand-JSON-LD als \[Beach, TouristAttraction\] (Punkt 1) (0c560a9)
 - Maintenance: **version:** 1.9.27 -\> 1.9.28 (einzigartiger Blurb-Intro pro Strand, 34 Sprachen) (c174ebc)
 - Added: **beach:** Blurb-Lead i18n 5/5 — asiatische + RTL Sprachen (34/34 komplett) (52e4a5c)
 - Added: **beach:** Blurb-Lead i18n 4/5 — nordische + übrige europäische (8b0ade3)
@@ -89,6 +2452,20 @@ series occasionally interleaves where a shared file was touched.
 - Added: **events:** Musikfestivals Kuba IV — Genre-Festivals (Danzón/Changüí/Punto/Trova) (5) (942a5b8)
 - Added: **events:** Musikfestivals Peru II — Andine/Amazonische Traditionen (5 Events) (faa5b92)
 - Added: **events:** Musikfestivals Peru I — moderne Festivals (Lima) + Criolla (5 Events) (cfebc9e)
+
+## v1.9.31 — 2026-07-19
+
+- Changed: perf(seo) Ski 3: Ski-Hub CollectionPage-LD + v1.9.31 (Ski-Paritaet komplett) (6fb078f)
+
+## v1.9.30 — 2026-07-19
+
+- Changed: perf(seo) E2: Saison-Satz i18n-Rollout 32 Sprachen (Punkt 3 komplett, v1.9.30) (b63d39b)
+- Docs: **changelog:** regen für v1.9.30 (1d76cea)
+- Fixed: **seo:** Duplicate/Thin-Content-Härtung — Ski-Blurbs, cities-ItemList, noindex-Gates (07652be)
+
+## v1.9.29 — 2026-07-19
+
+- Performance: **seo:** einzigartige JSON-LD-Descriptions pro Strand (1ec5b94)
 
 ## 2026-07-18 (pre-versioning) — 2026-07-18
 
