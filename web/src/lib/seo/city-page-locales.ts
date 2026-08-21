@@ -20,7 +20,7 @@
 // only appears once a native-quality translation exists, so a page never shows mixed-language
 // prose — until translated, the block simply stays hidden (same as the previous behaviour).
 import { climateZone, type ClimateZone } from "./city-climate-intro";
-import type { PageLang } from "./i18n-seo";
+import { BCP47, type PageLang } from "./i18n-seo";
 import { FACTS_META_DATA, PROVENANCE_DATA, CLIMATE_INTRO_DATA } from "./city-page-locales-data";
 
 // ── Quick-facts labels ───────────────────────────────────────────────────────────
@@ -51,8 +51,34 @@ export interface ClimateIntroDict {
   openings: [string, string, string, string];
   /** Seasons clause. Placeholders: {summer} {winter} {summerMonths} {winterMonths}. */
   seasons: string;
+  /** Two ALTERNATIVE seasons clauses — same slot, same grammar, no trailing period. Together
+   *  with `seasons` they form a three-variant pool. Optional so a language that has not been
+   *  through the variation pass still renders its single clause. */
+  seasonsAlt?: [string, string];
   /** Closing sentence. Placeholder: {name}. */
   closing: string;
+  /** Two ALTERNATIVE closing sentences (with their own terminal punctuation). */
+  closingAlt?: [string, string];
+  /** Two geography sentences naming the forecast point. Placeholders: {name} {coord}.
+   *  Carry their own terminal punctuation. */
+  geography?: [string, string];
+  /** A third geography sentence in HEMISPHERE-specific form, [northern, southern] — supplied as
+   *  two complete sentences rather than a noun slot, because "of the Northern Hemisphere" declines
+   *  differently in the case languages and a shared template would produce the wrong case. */
+  hemisphere?: [string, string];
+  /** Localized compass markers for the coordinate, in the order [north, south, east, west].
+   *  Letters in most languages ("N"/"S"/"E"/"O"), whole words where that is the convention
+   *  (Arabic, and the CJK latitude/longitude prefixes). */
+  compass?: [string, string, string, string];
+  /** Punctuation that joins the opening clause to the seasons clause. Defaults to ": ".
+   *  French puts a non-breaking space before a colon; Hungarian openings already end in "itt:",
+   *  so a second colon would read as a typo and it takes a dash instead. */
+  joiner?: string;
+  /** How the two numbers and their markers are assembled. Placeholders: {lat} {latDir} {lon}
+   *  {lonDir}. Defaults to the Latin suffix form "{lat}°{latDir}, {lon}°{lonDir}"; CJK
+   *  overrides it because those languages PREFIX the direction (北緯35.7度) rather than suffixing a
+   *  letter, and Arabic because it needs its own comma. */
+  coordFormat?: string;
 }
 
 function fill(tpl: string, vars: Record<string, string>): string {
@@ -98,7 +124,7 @@ export function provenanceText(lang: PageLang, city: string): string | null {
 
 /** Localized evergreen climate intro, or null if not translated yet. English is served
  *  by cityClimateIntro() in city-climate-intro.ts and is intentionally NOT handled here. */
-export function climateIntroLocalized(lang: PageLang, name: string, country: string, lat: number): string | null {
+export function climateIntroLocalized(lang: PageLang, name: string, country: string, lat: number, lon?: number): string | null {
   const d = CLIMATE_INTRO[lang];
   if (!d) return null;
   const z = climateZone(lat);
@@ -114,15 +140,59 @@ export function climateIntroLocalized(lang: PageLang, name: string, country: str
     winter: d.winter[z],
     summerMonths,
     winterMonths,
+    coord: lon == null ? "" : formatCoord(lang, lat, lon, d),
   };
   const opening = fill(d.openings[hash(name + country) % 4], vars);
-  const seasons = fill(d.seasons, vars);
-  const closing = fill(d.closing, vars);
+  // Three INDEPENDENT pools, each seeded from a different hash of the place — the same design
+  // the English builder uses (city-climate-intro.ts). Before this the localized surface had ONE
+  // seasons clause and ONE closing, so 33 languages x every city in a climate band shared four
+  // wordings between them; English had 81. Measured 21.08.2026 across 500 names.
+  const seasonsPool = [d.seasons, ...(d.seasonsAlt ?? [])];
+  const closingPool = [d.closing, ...(d.closingAlt ?? [])];
+  const seasons = fill(seasonsPool[hash(country + "|" + name) % seasonsPool.length], vars);
+  const closing = fill(closingPool[hash(name + "|" + Math.round(lat * 10)) % closingPool.length], vars);
+  // The geography sentence is the only per-CITY unique text in the paragraph (it names the exact
+  // forecast coordinate), which is why English carries one and the localized twins did not. It is
+  // skipped when the caller has no longitude, so an older call site degrades instead of breaking.
+  const geoPool = lon == null || !d.geography ? [] : [...d.geography, ...(d.hemisphere ? [d.hemisphere[south ? 1 : 0]] : [])];
+  const geography = geoPool.length
+    ? fill(geoPool[hash(`${name}|${Math.round(lat * 10)}|${Math.round(lon! * 10)}`) % geoPool.length], vars)
+    : "";
   // Script-appropriate joiners: Japanese & Chinese use full-width colon/period so the
-  // three clauses don't read as machine output stitched with ASCII "。" ← ": "/". ". The
-  // dicts' seasons carry no trailing punctuation and their closing ends in "。", so
-  // opening：seasons。closing yields correct CJK sentence punctuation. Other scripts
+  // three clauses don't read as machine output stitched with ASCII "." <-> ": "/". ". The
+  // dicts' seasons carry no trailing punctuation and their closing ends in ".", so
+  // opening:seasons.closing yields correct CJK sentence punctuation. Other scripts
   // (incl. ko/vi, which use ASCII "." + space) keep the western joiners.
   const fw = lang === "ja" || lang === "zh";
-  return fw ? `${opening}：${seasons}。${closing}` : `${opening}: ${seasons}. ${closing}`;
+  const body = fw ? `${opening}：${seasons}。` : `${opening}${d.joiner ?? ": "}${seasons}. `;
+  const tail = geography ? (fw ? `${geography}${closing}` : `${geography} ${closing}`) : closing;
+  return body + tail;
+}
+
+/** Arabic and Persian default to Arabic-Indic digits in ICU, but every OTHER number on those
+ *  pages — temperature, wind, humidity — renders in Latin digits (verified live 21.08.2026), so a
+ *  coordinate in ٠١٢ would be the only exception on the page. Pin the numbering system where the
+ *  locale's default is not Latin, rather than hard-coding a language list. */
+function latinDigits(tag: string): string {
+  try {
+    return new Intl.NumberFormat(tag).resolvedOptions().numberingSystem === "latn" ? tag : `${tag}-u-nu-latn`;
+  } catch {
+    return tag;
+  }
+}
+
+/**
+ * The forecast coordinate, localized: the decimal comma/point of the language and its own compass
+ * letters ("50,1°N, 8,7°O" in German, "50.1°N, 8.7°E" in English). A language with no
+ * `compass` entry falls back to the Latin letters rather than rendering nothing.
+ */
+function formatCoord(lang: PageLang, lat: number, lon: number, d: ClimateIntroDict): string {
+  const [N, S, E, W] = d.compass ?? ["N", "S", "E", "W"];
+  const nf = new Intl.NumberFormat(latinDigits(BCP47[lang] ?? "en"), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  return fill(d.coordFormat ?? "{lat}°{latDir}, {lon}°{lonDir}", {
+    lat: nf.format(Math.abs(lat)),
+    lon: nf.format(Math.abs(lon)),
+    latDir: lat >= 0 ? N : S,
+    lonDir: lon >= 0 ? E : W,
+  });
 }

@@ -467,7 +467,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     ? null
     : lang === "en"
       ? cityClimateIntro(city.name, country, city.lat, city.lon)
-      : climateIntroLocalized(lang, cityLoc, countryLoc, city.lat);
+      : climateIntroLocalized(lang, cityLoc, countryLoc, city.lat, city.lon);
   const factsLabels = variant ? null : factsMeta(lang);
   const provenance = variant ? null : provenanceText(lang, cityLoc);
 
