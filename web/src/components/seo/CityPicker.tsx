@@ -65,14 +65,11 @@ export function CityPicker({ label, flagCode, onSelect }: { label: string; flagC
   useEffect(() => {
     if (!open) return;
     const term = q.trim();
-    if (term.length < 2) {
-      const frame = requestAnimationFrame(() => {
-        setResults([]);
-        setLoading(false);
-        setSettled(null);
-      });
-      return () => cancelAnimationFrame(frame);
-    }
+    // Below two characters the geocoder is never asked. The render DERIVES the empty view from
+    // the term (see `rows` / `settledNow`) rather than clearing state in an effect — which is
+    // both what the lint rule wants and what makes deleting the query reliable, since the
+    // previous shape hung the reset on a frame callback that a backgrounded tab never runs.
+    if (term.length < 2) return;
     const ctrl = new AbortController();
     const id = setTimeout(() => {
       setLoading(true);
@@ -96,17 +93,23 @@ export function CityPicker({ label, flagCode, onSelect }: { label: string; flagC
     };
   }, [q, open, code]);
 
+  const term = q.trim();
+  // A query the geocoder will accept. Below that, an earlier query's rows and settled marker
+  // must not be shown — derived, not cleared (see the effect above).
+  const searchable = term.length >= 2;
+  const rows = searchable ? results : [];
+  const settledNow = searchable && settled?.q === term ? settled : null;
+
   // Keep the keyboard selection visible: the list scrolls (max-h-72), so arrowing past the
   // fold would otherwise point aria-activedescendant at an off-screen row.
   useEffect(() => {
-    if (!open || !results.length) return;
+    if (!open || !rows.length) return;
     // Optional CALL: jsdom defines the element but not scrollIntoView, and a hard call throws.
     document.getElementById(optionId(active))?.scrollIntoView?.({ block: "nearest" });
     // optionId is derived from the stable uid — not a dependency.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active, open, results.length]);
+  }, [active, open, rows.length]);
 
-  const term = q.trim();
   const choose = (p: GeoPlace) => {
     setOpen(false);
     setQ("");
@@ -119,33 +122,31 @@ export function CityPicker({ label, flagCode, onSelect }: { label: string; flagC
       setOpen(false);
       return;
     }
-    if (!results.length) return;
+    if (!rows.length) return;
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      setActive((a) => Math.min(a + 1, results.length - 1));
+      setActive((a) => Math.min(a + 1, rows.length - 1));
     }
     if (e.key === "ArrowUp") {
       e.preventDefault();
       setActive((a) => Math.max(a - 1, 0));
     }
-    if (e.key === "Enter" && results[active]) {
+    if (e.key === "Enter" && rows[active]) {
       e.preventDefault();
-      choose(results[active]);
+      choose(rows[active]);
     }
   };
 
   // Which of the four panel states to render. Anything but "results" is a single line of copy,
   // and picking the WRONG one is the whole class of bug this component had.
   const state: "hint" | "failed" | "empty" | "results" =
-    results.length > 0
+    rows.length > 0
       ? "results"
-      : term.length < 2
+      : !searchable || loading || !settledNow
         ? "hint"
-        : settled?.q === term && !loading
-          ? settled.failed
-            ? "failed"
-            : "empty"
-          : "hint";
+        : settledNow.failed
+          ? "failed"
+          : "empty";
 
   return (
     <div ref={wrapRef} className="relative block w-full">
@@ -193,7 +194,7 @@ export function CityPicker({ label, flagCode, onSelect }: { label: string; flagC
               aria-expanded={open}
               aria-controls={listboxId}
               aria-autocomplete="list"
-              aria-activedescendant={results[active] ? optionId(active) : undefined}
+              aria-activedescendant={rows[active] ? optionId(active) : undefined}
               className="w-full bg-transparent text-sm text-ink outline-none placeholder:text-ink-dim"
             />
             {loading && <Loader2 className="size-4 shrink-0 animate-spin text-brand" aria-hidden="true" />}
@@ -221,7 +222,7 @@ export function CityPicker({ label, flagCode, onSelect }: { label: string; flagC
 
             <div id={listboxId} role="listbox" aria-label={t("act.search")}>
               {state === "results" &&
-                results.map((p, i) => (
+                rows.map((p, i) => (
                   <button
                     key={`${p.name}-${p.latitude}-${i}`}
                     id={optionId(i)}

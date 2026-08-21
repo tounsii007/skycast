@@ -74,42 +74,49 @@ export function CommandSearch({ open, onClose }: Props) {
     return focusablesRef.current;
   };
 
-  useEffect(() => {
-    if (open) {
-      // Remember what was focused so we can return focus when the dialog closes.
-      restoreRef.current = document.activeElement as HTMLElement | null;
-      // Seed the focus-trap cache once the dialog has mounted.
-      const focusTimer = window.setTimeout(() => {
-        inputRef.current?.focus();
-        refreshFocusables();
-      }, 60);
-      return () => window.clearTimeout(focusTimer);
-    } else {
-      const frame = requestAnimationFrame(() => {
-        setQ("");
-        setResults([]);
-        setActive(0);
-        setGeoError(null);
-        restoreRef.current?.focus?.();
-        restoreRef.current = null;
-      });
-      return () => cancelAnimationFrame(frame);
+  // Reset when the dialog closes, using React's documented "adjust state when a prop changes"
+  // pattern rather than an effect. It was an effect wrapped in requestAnimationFrame, which does
+  // not run at all while the tab is backgrounded — so closing the dialog there kept the old query
+  // and its results, and reopening showed a stale search. Doing it during render is synchronous,
+  // cannot be skipped by the scheduler, and keeps the effect free of cascading setState.
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (!open) {
+      setQ("");
+      setResults([]);
+      setSettled(null);
+      setActive(0);
+      setGeoError(null);
     }
+  }
+
+  // Focus handling, both directions. Refs are off-limits during render, so the focus RESTORE
+  // lives here rather than beside the state reset above.
+  useEffect(() => {
+    if (!open) {
+      restoreRef.current?.focus?.();
+      restoreRef.current = null;
+      return;
+    }
+    // Remember what was focused so we can return focus when the dialog closes.
+    restoreRef.current = document.activeElement as HTMLElement | null;
+    // Seed the focus-trap cache once the dialog has mounted.
+    const focusTimer = window.setTimeout(() => {
+      inputRef.current?.focus();
+      refreshFocusables();
+    }, 60);
+    return () => window.clearTimeout(focusTimer);
   }, [open]);
 
   useEffect(() => {
     const term = q.trim();
-    // Nothing typed, or a single character the geocoder would reject anyway (it requires
-    // two): clear out and let the render fall through to the "search for a place" hint.
-    // Reporting "no places found" for a query that was never searched is a false negative.
-    if (term.length < 2) {
-      const frame = requestAnimationFrame(() => {
-        setResults([]);
-        setLoading(false);
-        setSettled(null);
-      });
-      return () => cancelAnimationFrame(frame);
-    }
+    // Nothing typed, or a single character the geocoder would reject anyway (it requires two):
+    // no request is sent. The render DERIVES the empty view from the term (see `rows` /
+    // `settledNow` below) instead of clearing state here, so there is nothing to reset and no
+    // frame callback to depend on. Reporting "no places found" for a query that was never
+    // searched is a false negative.
+    if (term.length < 2) return;
     const ctrl = new AbortController();
     const t = setTimeout(() => {
       setLoading(true);
@@ -204,7 +211,13 @@ export function CommandSearch({ open, onClose }: Props) {
   };
 
   const term = q.trim();
-  const list = term ? results : recents;
+  // A query the geocoder will actually accept. Below two characters nothing was ever sent, so
+  // the rows and the settled marker of an EARLIER query must not be shown — derived here rather
+  // than cleared in an effect, which is what makes deleting the query reliable.
+  const searchable = term.length >= 2;
+  const rows = searchable ? results : [];
+  const settledNow = searchable && settled?.q === term ? settled : null;
+  const list = term ? rows : recents;
 
   // Stable ids wiring the combobox input to the listbox + its active option.
   const listboxId = "command-search-listbox";
@@ -220,17 +233,21 @@ export function CommandSearch({ open, onClose }: Props) {
     document.getElementById(optionId(active))?.scrollIntoView?.({ block: "nearest" });
   }, [active, open, list.length]);
 
-  // Result-count / loading announcement for the live region. Built from existing
-  // localized strings (no new i18n key): while a query is loading we stay silent
-  // until results land; an empty query (recents) isn't announced as "no results".
-  const announce = loading
-    ? t("search.placeholder")
-    : term.length >= 2 && settled?.q === term
-      ? settled.failed
-        ? t("search.failed")
-        : results.length > 0
-          ? `${results.length} · ${t("act.search")}`
-          : `${t("lbl.noPlaces")} ${q}`
+  // True from the moment a searchable query exists until the search for THAT query has come
+  // back — i.e. the debounce window plus the request. It is the state that had no visual: the
+  // hint disappeared at the second character and nothing replaced it until the response, so
+  // the panel body collapsed from 168px to 72px and back out to 336px on every first search.
+  const pending = searchable && (loading || !settledNow);
+
+  // Live-region announcement. Silent while a search is in flight: a type-ahead that speaks on
+  // every keystroke drowns out its own result. It also no longer repeats the failure text —
+  // that copy is rendered in a role="alert" below, and having it in both meant a screen
+  // reader announced the outage twice.
+  const announce =
+    !pending && settledNow && !settledNow.failed
+      ? rows.length > 0
+        ? t("search.resultCount").replace("{n}", String(rows.length))
+        : `${t("lbl.noPlaces")} ${q}`
       : "";
 
   const onKey = (e: React.KeyboardEvent) => {
@@ -304,6 +321,21 @@ export function CommandSearch({ open, onClose }: Props) {
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder={t("search.placeholder")}
+                // A placeholder is not an accessible name — it is gone the moment the user types.
+                aria-label={t("search.placeholder")}
+                // type=search gives the native clear affordance; the rest is the input hygiene a
+                // place search needs and this one lacked: no autofill panel covering the result
+                // list, no iOS autocorrect rewriting "Köln", no red squiggles under every foreign
+                // city, a search-shaped Enter key on mobile. maxLength matches /api/geocode's own
+                // 120-char cap — past it the route 400s, which the UI could only report as an
+                // outage, complete with a Retry button that could never succeed.
+                type="search"
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize="off"
+                spellCheck={false}
+                enterKeyHint="search"
+                maxLength={120}
                 role="combobox"
                 // The combobox owns an open dialog: report expanded whenever the
                 // dialog is open, not by result count — an open-but-empty dialog
@@ -312,7 +344,11 @@ export function CommandSearch({ open, onClose }: Props) {
                 aria-controls={listboxId}
                 aria-autocomplete="list"
                 aria-activedescendant={list[active] ? optionId(active) : undefined}
-                className="w-full bg-transparent text-[15px] text-ink outline-none placeholder:text-ink-dim"
+                // WebKit's native search-cancel button is suppressed HERE only: this dialog
+                // already shows a ✕ about 30px to its right, and two adjacent ✕ glyphs meaning
+                // different things ("clear the field" vs "close the search") is worse than none.
+                // The CityPicker popover has no competing control and keeps its clear button.
+                className="w-full bg-transparent text-[15px] text-ink outline-none placeholder:text-ink-dim [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-cancel-button]:appearance-none"
               />
               {loading && <Loader2 className="size-4 animate-spin text-ink-dim" />}
               <button
@@ -367,7 +403,7 @@ export function CommandSearch({ open, onClose }: Props) {
                 {announce}
               </div>
 
-              <div id={listboxId} role="listbox" aria-label={t("act.search")}>
+              <div id={listboxId} role="listbox" aria-label={t("act.search")} aria-busy={pending}>
                 {list.map((p, i) => {
                   const fav = isFavorite(p.id);
                   return (
@@ -420,6 +456,25 @@ export function CommandSearch({ open, onClose }: Props) {
                 })}
               </div>
 
+              {/* A search is on its way and there is nothing yet to show it against (the first
+                  query of a session, or the one after a miss). Placeholder rows keep the panel
+                  at its height and say "working" — the alternative, which is what shipped, was
+                  an empty panel that shrank to the location row and then jumped back open. Once
+                  ANY rows exist we keep showing them instead: stale results beat a blank. */}
+              {pending && list.length === 0 && (
+                <div aria-hidden="true" className="space-y-1 px-3 py-2">
+                  {[0, 1, 2].map((i) => (
+                    <div key={i} className="flex items-center gap-3 py-1.5">
+                      <span className="size-9 shrink-0 animate-pulse rounded-xl bg-veil" />
+                      <span className="min-w-0 flex-1 space-y-1.5">
+                        <span className="block h-3 animate-pulse rounded bg-veil" style={{ width: `${58 - i * 12}%` }} />
+                        <span className="block h-2.5 animate-pulse rounded bg-veil/70" style={{ width: `${76 - i * 9}%` }} />
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
               {/* One character typed: the geocoder needs two, so no search has run. Prompt
                   the user on rather than claiming their place does not exist. */}
               {term.length === 1 && (
@@ -432,7 +487,7 @@ export function CommandSearch({ open, onClose }: Props) {
               {/* The search FAILED (backend down, network gone). This used to render as
                   "no places found “Berlin”" — telling the user their city does not exist
                   when the truth was a 502. Say what happened and offer another go. */}
-              {term.length >= 2 && !loading && settled?.q === term && settled.failed && (
+              {!loading && settledNow?.failed && (
                 <div role="alert" className="px-3 py-8 text-center text-sm text-ink-dim">
                   <MapPin className="mx-auto mb-2 size-5 opacity-60" />
                   <p>{t("search.failed")}</p>
@@ -451,7 +506,7 @@ export function CommandSearch({ open, onClose }: Props) {
 
               {/* Genuinely nothing matched — shown only once the search for THIS query has
                   come back, never during the debounce window before it was even sent. */}
-              {term.length >= 2 && !loading && settled?.q === term && !settled.failed && results.length === 0 && (
+              {!loading && settledNow && !settledNow.failed && rows.length === 0 && (
                 <div className="px-3 py-8 text-center text-sm text-ink-dim">
                   <MapPin className="mx-auto mb-2 size-5 opacity-60" />
                   {t("lbl.noPlaces")} “{q}”.

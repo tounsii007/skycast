@@ -330,6 +330,7 @@ export const ui: Record<string, string> = {
  "search.currentLocation": "Vị trí hiện tại",
  "search.emptyHint": "Tìm một địa điểm",
  "search.failed": "Tìm kiếm tạm thời không khả dụng.",
+ "search.resultCount": "Đã tìm thấy {n} địa điểm",
  "sidebar.favEmpty": "Đánh dấu sao một thành phố để ghim vào đây",
  "sidebar.recentEmpty": "Những nơi bạn ghé qua sẽ hiện ở đây",
  "map.zoomLevel": "Thu phóng",
