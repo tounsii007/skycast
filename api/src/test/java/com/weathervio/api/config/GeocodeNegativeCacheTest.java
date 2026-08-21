@@ -43,12 +43,12 @@ class GeocodeNegativeCacheTest {
         CachingGeocoder g = geocoder();
         CacheManager mgr = ctx.getBean(CacheManager.class);
 
-        g.geocode("paris");
-        g.geocode("paris");
+        g.geocode("paris", "en");
+        g.geocode("paris", "en");
 
         assertThat(g.calls()).isEqualTo(1); // second call served from cache
-        assertThat(mgr.getCache("om-geocode").get("paris")).isNotNull();
-        assertThat(mgr.getCache("om-geocode-empty").get("paris")).isNull();
+        assertThat(mgr.getCache("om-geocode").get("paris|en")).isNotNull();
+        assertThat(mgr.getCache("om-geocode-empty").get("paris|en")).isNull();
     }
 
     @Test
@@ -56,12 +56,12 @@ class GeocodeNegativeCacheTest {
         CachingGeocoder g = geocoder();
         CacheManager mgr = ctx.getBean(CacheManager.class);
 
-        g.geocode("zzzznope");
-        g.geocode("zzzznope");
+        g.geocode("zzzznope", "en");
+        g.geocode("zzzznope", "en");
 
         assertThat(g.calls()).isEqualTo(1); // negative result also served from cache (no retry storm)
-        assertThat(mgr.getCache("om-geocode-empty").get("zzzznope")).isNotNull();
-        assertThat(mgr.getCache("om-geocode").get("zzzznope")).isNull();
+        assertThat(mgr.getCache("om-geocode-empty").get("zzzznope|en")).isNotNull();
+        assertThat(mgr.getCache("om-geocode").get("zzzznope|en")).isNull();
     }
 
     /**
@@ -78,12 +78,12 @@ class GeocodeNegativeCacheTest {
         }
 
         @Caching(cacheable = {
-                @Cacheable(cacheNames = "om-geocode", key = "#query.toLowerCase()",
+                @Cacheable(cacheNames = "om-geocode", key = "#query.toLowerCase() + '|' + #lang",
                         unless = "#result == null || !#result.path('results').isArray() || #result.path('results').isEmpty()"),
-                @Cacheable(cacheNames = "om-geocode-empty", key = "#query.toLowerCase()",
+                @Cacheable(cacheNames = "om-geocode-empty", key = "#query.toLowerCase() + '|' + #lang",
                         unless = "#result == null || (#result.path('results').isArray() && !#result.path('results').isEmpty())")
         })
-        public JsonNode geocode(String query) {
+        public JsonNode geocode(String query, String lang) {
             counter.incrementAndGet();
             try {
                 // "paris" -> one hit; anything else -> empty results.

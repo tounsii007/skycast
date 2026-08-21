@@ -85,10 +85,13 @@ function toOmResult(p: BackendGeo) {
  *  (backend unset/unreachable/non-200, non-array body, or a query it would reject). An EMPTY
  *  array is a valid answer (genuinely no match) and is NOT a fall-through — the Open-Meteo
  *  geocoder shares the same GeoNames-derived data, so asking it again only spends rate limit. */
-async function backendRows(q: string, signal?: AbortSignal): Promise<BackendGeo[] | null> {
+async function backendRows(q: string, lang: string, signal?: AbortSignal): Promise<BackendGeo[] | null> {
   if (!BACKEND || !INTERNAL_API_CONFIGURED || !BACKEND_Q.test(q)) return null;
   try {
-    const r = await fetch(`${BACKEND}/api/v1/geocode?q=${encodeURIComponent(q)}`, {
+    // `lang` reaches the backend (and its upstream) because a row's REGION name is only ever
+    // what the geocoder returned — the client localizes the COUNTRY from its ISO code, but has
+    // no table for "Land Berlin" / "Bayern". Dropping it here is what left the region English.
+    const r = await fetch(`${BACKEND}/api/v1/geocode?q=${encodeURIComponent(q)}&lang=${encodeURIComponent(lang)}`, {
       headers: INTERNAL_ACCEPT_HEADERS,
       signal,
     });
@@ -163,7 +166,7 @@ async function omRows(q: string, count: number, lang: string, signal?: AbortSign
 /** Rows for ONE query string, backend-first with the Open-Meteo fallback — the same precedence
  *  the single-query path uses, applied per lookup so an alias never silently changes source. */
 async function rowsFor(q: string, count: number, lang: string, signal?: AbortSignal): Promise<OmResult[]> {
-  const backend = await backendRows(q, signal);
+  const backend = await backendRows(q, lang, signal);
   if (backend) return backend.map(toOmResult);
   return omRows(q, count, lang, signal);
 }
@@ -192,7 +195,7 @@ async function __GET(req: Request): Promise<Response> {
   }
 
   // PRIMARY: the local place DB (no rate limit). Only when it is unavailable do we hit Open-Meteo.
-  const backend = await backendRows(q, req.signal);
+  const backend = await backendRows(q, lang, req.signal);
   if (backend) {
     return Response.json(
       { results: rankBackendGeo(backend).map(toOmResult) },
