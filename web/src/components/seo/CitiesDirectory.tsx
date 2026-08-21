@@ -23,6 +23,7 @@ import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { Flag } from "@/components/ui/Flag";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 import { useLocationGate } from "@/lib/location-gate";
+import { FaqList } from "@/components/seo/FaqList";
 
 export interface DirCity {
   name: string;
@@ -430,17 +431,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
           </section>
 
           {/* FAQ */}
-          <section className="rounded-3xl glass p-5" aria-label={h("dir.faqTitle")}>
-            <h2 className="text-sm font-semibold text-ink">{h("dir.faqTitle")}</h2>
-            <div className="mt-2 divide-y divide-veil-strong">
-              {[["dir.faqQ1", "dir.faqA1"], ["dir.faqQ2", "dir.faqA2"], ["dir.faqQ3", "dir.faqA3"], ["dir.faqQ4", "dir.faqA4"], ["dir.faqQ5", "dir.faqA5"]].map(([qk, ak]) => (
-                <details key={qk} className="group py-3 first:pt-0 last:pb-0">
-                  <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{h(qk)}</summary>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{h(ak)}</p>
-                </details>
-              ))}
-            </div>
-          </section>
+          <FaqList heading={h("dir.faqTitle")} faqs={[1, 2, 3, 4, 5].map((n) => ({ q: h(`dir.faqQ${n}`), a: h(`dir.faqA${n}`) }))} />
 
           {/* Ad zone 3 — desktop-only before-footer leaderboard (the 3rd unit on large screens). */}
           <AdBanner visibilityClassName="hidden lg:block" />

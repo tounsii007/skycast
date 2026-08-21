@@ -24,6 +24,7 @@ import { AdInArticle } from "@/components/ads";
 import { OktoberfestScene } from "@/components/seo/OktoberfestScene";
 import { OktoberfestTrend } from "@/components/seo/OktoberfestTrend";
 import type { FestDay, FestPlaceLink, FestPlaceGroup } from "@/lib/seo/oktoberfest";
+import { FaqList } from "@/components/seo/FaqList";
 
 export interface OktoberfestFacts {
   firstHeld: number;
@@ -469,17 +470,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
       </motion.section>
 
       {/* FAQ — mirrors the JSON-LD emitted by the server (same templates, localized here). */}
-      <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={t("ev.faqHeading")}>
-        <h2 className="text-sm font-semibold text-ink">{t("ev.faqHeading")}</h2>
-        <div className="mt-3 divide-y divide-veil-strong">
-          {faqs.map((f, i) => (
-            <details key={i} className="group py-3 first:pt-0 last:pb-0">
-              <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{f.q}</summary>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{f.a}</p>
-            </details>
-          ))}
-        </div>
-      </motion.section>
+      <FaqList faqs={faqs} heading={t("ev.faqHeading")} />
 
       {/* Onward links — explore weather across Bavaria, its lakes and nearby regions */}
       {places.length > 0 && (

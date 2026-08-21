@@ -14,7 +14,7 @@ import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { fqStr, hasFaqCityLocale } from "@/lib/seo/faq-city-locales";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { FaqAccordion } from "@/components/seo/FaqAccordion";
+import { FaqList } from "@/components/seo/FaqList";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
@@ -99,7 +99,7 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
         <p className="mt-2 text-sm text-ink-soft">{s("intro", { city: cityLoc, country })}</p>
       </header>
 
-      <FaqAccordion items={faqs} />
+      <FaqList faqs={faqs} lang={lang} />
       <AdMobileBanner />
 
       <section className="rounded-3xl glass p-5">

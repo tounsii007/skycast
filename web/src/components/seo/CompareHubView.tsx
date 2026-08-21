@@ -16,6 +16,7 @@ import { COMPARE_GROUPS } from "@/lib/seo/compare-showcase";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 import type { GeoPlace } from "@/lib/types";
+import { FaqList } from "@/components/seo/FaqList";
 
 const EURO_CAPITALS: Array<[string, string]> = [
   ["Paris", "FR"], ["Rome", "IT"], ["Madrid", "ES"], ["Vienna", "AT"], ["Amsterdam", "NL"],
@@ -143,17 +144,7 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
       </section>
 
       {/* FAQ */}
-      <section className="rounded-3xl glass p-5" aria-label={t("cmp.faqTitle")}>
-        <h2 className="text-sm font-semibold text-ink">{t("cmp.faqTitle")}</h2>
-        <div className="mt-2 divide-y divide-veil-strong">
-          {[["cmp.faqQ1", "cmp.faqA1"], ["cmp.faqQ2", "cmp.faqA2"], ["cmp.faqQ3", "cmp.faqA3"]].map(([q, a]) => (
-            <details key={q} className="group py-3 first:pt-0 last:pb-0">
-              <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{t(q)}</summary>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{t(a)}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+      <FaqList heading={t("cmp.faqTitle")} faqs={[1, 2, 3].map((n) => ({ q: t(`cmp.faqQ${n}`), a: t(`cmp.faqA${n}`) }))} />
 
       {/* Ad zone 3 — desktop-only before-footer leaderboard (the 3rd unit on large screens). */}
       <AdBanner visibilityClassName="hidden lg:block" />

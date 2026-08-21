@@ -30,6 +30,7 @@ import { Flag } from "@/components/ui/Flag";
 import { HolidayCompareStrip } from "@/components/seo/HolidayCompareStrip";
 import type { HolidayComparePair } from "@/lib/seo/compare-pairs";
 import type { GeoPlace } from "@/lib/types";
+import { FaqList } from "@/components/seo/FaqList";
 
 export interface CompareSide {
   name: string;
@@ -518,16 +519,7 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
       <AdInArticle />
       <AdMobileBanner />
 
-      <section className="rounded-3xl glass p-5" aria-label="FAQ">
-        <div className="divide-y divide-veil-strong">
-          {faqs.map((f, i) => (
-            <details key={i} className="group py-3 first:pt-0 last:pb-0">
-              <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{f.q}</summary>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{f.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+      <FaqList faqs={faqs} lang={code} />
     </div>
   );
 }

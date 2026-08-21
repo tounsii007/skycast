@@ -30,6 +30,7 @@ import { mattersKeyFor } from "@/lib/seo/event-theme";
 import type { EventTheme } from "@/lib/seo/event-theme";
 import type { EventPhase } from "@/lib/seo/event-schedule";
 import type { FestDay } from "@/lib/seo/oktoberfest";
+import { FaqList } from "@/components/seo/FaqList";
 
 export interface ClimMonth {
   month: number; // 1-12
@@ -391,17 +392,7 @@ export function EventView({ slug, name, displayName, blurb, copy, city, countryC
         </motion.section>
       )}
 
-      <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={t("ev.faqHeading")}>
-        <h2 className="text-sm font-semibold text-ink">{t("ev.faqHeading")}</h2>
-        <div className="mt-3 divide-y divide-veil-strong">
-          {faqs.map((f, i) => (
-            <details key={i} className="group py-3 first:pt-0 last:pb-0">
-              <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{f.q}</summary>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{f.a}</p>
-            </details>
-          ))}
-        </div>
-      </motion.section>
+      <FaqList faqs={faqs} heading={t("ev.faqHeading")} />
 
       {children && <motion.div variants={item}>{children}</motion.div>}
     </motion.div>

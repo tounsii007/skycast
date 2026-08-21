@@ -71,7 +71,9 @@ describe("the copy actually reaches the page", () => {
     for (const k of ["bt.methodTitle", "bt.method", "bt.f1L", "bt.f2L", "bt.f3L", "bt.limits"]) {
       expect(src, `BestTimeHubView is missing ${k}`).toContain(k);
     }
-    expect(src).toContain("bt.faqQ5");
+    // The view renders the FAQ through the shared FaqList over a 1..5 loop, so assert the
+    // loop (same shape the JSON-LD test below asserts) rather than a single key literal.
+    expect(src).toMatch(/\[1, 2, 3, 4, 5\][\s\S]*bt\.faqQ/);
   });
 
   it("the directory renders the coverage block and five FAQ entries", () => {
@@ -79,7 +81,7 @@ describe("the copy actually reaches the page", () => {
     for (const k of ["dir.aboutTitle", "dir.about", "dir.pick1L", "dir.statCountries"]) {
       expect(src, `CitiesDirectory is missing ${k}`).toContain(k);
     }
-    expect(src).toContain("dir.faqQ5");
+    expect(src).toMatch(/\[1, 2, 3, 4, 5\][\s\S]*dir\.faqQ/);
   });
 
   it("both pages emit FAQ structured data for all five questions", () => {

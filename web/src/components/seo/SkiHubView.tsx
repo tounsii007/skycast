@@ -20,6 +20,7 @@ import { countrySlugFromCode } from "@/lib/slug";
 import { SkiScene } from "@/components/seo/SkiScene";
 import { Flag } from "@/components/ui/Flag";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
+import { FaqList } from "@/components/seo/FaqList";
 
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 /** Continent-region → URL slug, for the "explore by region" sub-hub links. Gate mirrors
@@ -269,17 +270,7 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
       )}
 
       {/* FAQ — crawlable Q&A that matches the faqLd() emitted by the server page. */}
-      <section className="rounded-3xl glass p-5" aria-label={t("ski.faqTitle")}>
-        <h2 className="text-sm font-semibold text-ink">{t("ski.faqTitle")}</h2>
-        <div className="mt-2 divide-y divide-veil-strong">
-          {[["ski.faqQ1", "ski.faqA1"], ["ski.faqQ2", "ski.faqA2"], ["ski.faqQ3", "ski.faqA3"]].map(([q, a]) => (
-            <details key={q} className="group py-3 first:pt-0 last:pb-0">
-              <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{t(q)}</summary>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{t(a)}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+      <FaqList heading={t("ski.faqTitle")} faqs={[1, 2, 3].map((n) => ({ q: t(`ski.faqQ${n}`), a: t(`ski.faqA${n}`) }))} />
 
       {/* Ad zone 3 — desktop-only before-footer leaderboard (the 3rd unit on large screens).
           Also gated on a non-empty listing, so the "none" state stays ad-free. */}

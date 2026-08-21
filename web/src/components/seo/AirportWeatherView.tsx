@@ -27,6 +27,7 @@ import { ogCityImage } from "@/lib/seo/og-url";
 import { airportLd, airportBreadcrumbLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
+import { FaqList } from "@/components/seo/FaqList";
 
 const round = (n: number) => Math.round(n);
 const CAT_KEY: Record<string, string> = { VFR: "catVFR", MVFR: "catMVFR", IFR: "catIFR", LIFR: "catLIFR" };
@@ -238,17 +239,7 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
         </section>
       )}
 
-      <section className="rounded-3xl glass p-5" aria-label={s("faqTitle")}>
-        <h2 className="text-sm font-semibold text-ink">{s("faqTitle")}</h2>
-        <div className="mt-2 divide-y divide-veil-strong">
-          {faqs.map((f, i) => (
-            <details key={i} className="group py-3 first:pt-0 last:pb-0">
-              <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{f.q}</summary>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{f.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+      <FaqList faqs={faqs} heading={s("faqTitle")} />
 
       {/* Pre-footer ad — after the FAQ, at the very end of the view. */}
       <AdBanner />

@@ -20,6 +20,7 @@ import { Flag } from "@/components/ui/Flag";
 import { ViewMyPlace } from "@/components/seo/ViewMyPlace";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 import type { Dest } from "@/lib/seo/travel-destinations";
+import { FaqList } from "@/components/seo/FaqList";
 
 /** Continent-region → URL slug, for the "explore by region" sub-hub links. Gate mirrors
  *  BT_COUNTRY_MIN / BT_CONTINENT_MIN in besttime-region.ts so every link resolves to a built hub. */
@@ -174,17 +175,7 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
       <AdMobileBanner />
 
       {/* FAQ — crawlable Q&A that matches the faqLd() emitted by the server page. */}
-      <section className="rounded-3xl glass p-5" aria-label={t("bt.faqTitle")}>
-        <h2 className="text-sm font-semibold text-ink">{t("bt.faqTitle")}</h2>
-        <div className="mt-2 divide-y divide-veil-strong">
-          {[["bt.faqQ1", "bt.faqA1"], ["bt.faqQ2", "bt.faqA2"], ["bt.faqQ3", "bt.faqA3"], ["bt.faqQ4", "bt.faqA4"], ["bt.faqQ5", "bt.faqA5"]].map(([q, a]) => (
-            <details key={q} className="group py-3 first:pt-0 last:pb-0">
-              <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{t(q)}</summary>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{t(a)}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+      <FaqList heading={t("bt.faqTitle")} faqs={[1, 2, 3, 4, 5].map((n) => ({ q: t(`bt.faqQ${n}`), a: t(`bt.faqA${n}`) }))} />
 
       {/* Ad zone 3 — desktop-only before-footer leaderboard (the 3rd unit on large screens). */}
       <AdBanner visibilityClassName="hidden lg:block" />

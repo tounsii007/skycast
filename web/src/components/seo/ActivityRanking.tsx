@@ -22,6 +22,7 @@ import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { RankBadge } from "@/components/ui/RankBadge";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { ActivityGuide } from "@/components/seo/ActivityGuide";
+import { FaqList } from "@/components/seo/FaqList";
 
 const N = 60;
 const round = (n: number) => Math.round(n);
@@ -295,17 +296,7 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
         </div>
       </section>
 
-      <section className="rounded-3xl glass p-5" aria-label={S.faqHeading}>
-        <h2 className="text-sm font-semibold text-ink">{S.faqHeading}</h2>
-        <div className="mt-2 divide-y divide-veil-strong">
-          {faqs.map((f, i) => (
-            <details key={i} className="group py-3 first:pt-0 last:pb-0">
-              <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{f.q}</summary>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{f.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+      <FaqList faqs={faqs} heading={S.faqHeading} />
     </div>
   );
 }

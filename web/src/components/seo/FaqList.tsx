@@ -33,22 +33,43 @@ const FAQ_HEADING: Record<string, string> = {
 };
 
 /**
- * Server-rendered, crawlable FAQ — the visible counterpart to faqLd(). Native
- * <details>/<summary> so the Q&A is in the initial HTML (no JS, accessible) and the
- * FAQPage structured data always matches rendered content (Google policy). Render
- * this wherever faqLd(faqs) is emitted, with the SAME faqs array.
+ * The site's ONE FAQ surface — server-rendered, crawlable, JS-free, and the visible
+ * counterpart to faqLd(). Render this wherever faqLd(faqs) is emitted, with the SAME
+ * faqs array; nothing else should hand-roll <details> markup.
+ *
+ * Three decisions worth keeping:
+ *  - `open` by default. Google retired the FAQ rich result in May 2026, so the block's
+ *    entire value is now the text itself: ranking for question queries and being quotable
+ *    by answer engines. Collapsed content is indexed the same, but visible content is
+ *    never worse — and the blocks are short enough (3–6 Q&A) that nothing is gained by
+ *    hiding them. The <details> toggle stays, so a reader can still collapse an answer.
+ *  - Native <details>, no JS. The AI crawlers the site invites in robots.ts (GPTBot,
+ *    ClaudeBot, PerplexityBot) do not execute JavaScript and never come back for a second
+ *    pass — the answer has to be readable straight out of the SSR payload, with no
+ *    hydration step and no opacity/height trick standing in front of it.
+ *  - The question is an <h3>, so 3–6 keyword-bearing headings per page enter the document
+ *    outline instead of sitting in a semantically empty <summary>.
  */
-export function FaqList({ faqs, lang = "en" }: { faqs: Array<{ q: string; a: string }>; lang?: string }) {
+export function FaqList({
+  faqs,
+  lang = "en",
+  heading,
+}: {
+  faqs: Array<{ q: string; a: string }>;
+  lang?: string;
+  /** Override the section heading (e.g. a view-specific "Event weather — FAQ"). */
+  heading?: string;
+}) {
   if (!faqs.length) return null;
-  const heading = FAQ_HEADING[lang] ?? FAQ_HEADING.en;
+  const title = heading ?? FAQ_HEADING[lang] ?? FAQ_HEADING[lang.split("-")[0]] ?? FAQ_HEADING.en;
   return (
-    <section className="rounded-3xl glass p-5" aria-label={heading}>
-      <h2 className="text-sm font-semibold text-ink">{heading}</h2>
+    <section className="rounded-3xl glass p-5" aria-label={title}>
+      <h2 className="text-sm font-semibold text-ink">{title}</h2>
       <div className="mt-2 divide-y divide-white/5">
         {faqs.map((f, i) => (
-          <details key={i} className="faq-item group py-2.5">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-medium text-ink [&::-webkit-details-marker]:hidden">
-              <span>{f.q}</span>
+          <details key={i} open className="faq-item group py-2.5">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+              <h3 className="text-sm font-medium text-ink">{f.q}</h3>
               <span className="shrink-0 text-ink-dim transition group-open:rotate-180" aria-hidden="true">⌄</span>
             </summary>
             <p className="mt-2 text-sm leading-relaxed text-ink-soft">{f.a}</p>

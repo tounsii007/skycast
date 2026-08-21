@@ -19,6 +19,7 @@ import { Flag as CountryFlag } from "@/components/ui/Flag";
 import type { EventPhase } from "@/lib/seo/event-schedule";
 import type { EventTheme } from "@/lib/seo/event-theme";
 import { AdInArticle, AdMobileBanner } from "@/components/ads";
+import { FaqList } from "@/components/seo/FaqList";
 
 // Theme → a representative icon + accent colour, so every hub card carries a small visual cue
 // matching its event page's hero scene. Purely presentational (no i18n).
@@ -404,23 +405,9 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
       )}
 
       {/* FAQ — main hub only. Rendered from route-supplied localized copy (event-hub-i18n) and
-          mirrored as FAQPage JSON-LD in the route. <details> keeps the answers in the SSR HTML
-          (crawlable) while collapsing them for readers. */}
+          mirrored as FAQPage JSON-LD in the route, via the shared FaqList. */}
       {faq && faq.length > 0 && !regionName && (
-        <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={faqHeading ?? t("evh.heading")}>
-          <h2 className="text-sm font-semibold text-ink">{faqHeading ?? t("evh.heading")}</h2>
-          <div className="mt-1 divide-y divide-white/5">
-            {faq.map((qa, i) => (
-              <details key={i} className="group py-2.5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-medium text-ink-soft transition hover:text-ink [&::-webkit-details-marker]:hidden">
-                  {qa.q}
-                  <span className="text-ink-dim transition group-open:rotate-45" aria-hidden="true">+</span>
-                </summary>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-dim">{qa.a}</p>
-              </details>
-            ))}
-          </div>
-        </motion.section>
+        <FaqList faqs={faq} heading={faqHeading ?? t("evh.heading")} />
       )}
 
       {children && <motion.div variants={item}>{children}</motion.div>}

@@ -9,6 +9,7 @@ import { trailLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { MapLayerPreview } from "@/components/seo/MapLayerPreview";
+import { FaqList } from "@/components/seo/FaqList";
 
 /** STRUCTURAL layer data (no human copy — that lives in maps-i18n). `overlay` is
  *  the WeatherMap ?overlay= key the CTA deep-links to. */
@@ -145,17 +146,7 @@ export function MapLayerView({ layer, lang }: { layer: string; lang: string }) {
         <p className="mt-2 text-sm leading-relaxed text-ink-soft">{t("dataNote", { name })}</p>
       </section>
 
-      <section className="rounded-3xl glass p-5" aria-label={t("faqTitle")}>
-        <h2 className="text-sm font-semibold text-ink">{t("faqTitle")}</h2>
-        <div className="mt-2 divide-y divide-veil-strong">
-          {faqs.map((f, i) => (
-            <details key={i} className="group py-3 first:pt-0 last:pb-0">
-              <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{f.q}</summary>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{f.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+      <FaqList faqs={faqs} heading={t("faqTitle")} />
 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{t("otherMaps")}</h2>
