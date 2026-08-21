@@ -35,7 +35,12 @@ export const seoSimple: Record<string, string> = {
  "metaDesc": "Thời tiết trực tiếp tại {c}, {co}: nhiệt độ hiện tại, nhiệt độ cảm nhận, độ ẩm, gió, dự báo theo giờ và 16 ngày, chất lượng không khí, phấn hoa và UV.",
  "faqWeatherToday": "Thời tiết ở {c} hôm nay thế nào?",
  "faqTempNow": "Nhiệt độ ở {c} hiện tại là bao nhiêu?",
- "faqRain": "Hôm nay ở {c} có mưa không?"
+ "faqRain": "Hôm nay ở {c} có mưa không?",
+ "faqTodayA": "Hôm nay {c} {cond}, nhiệt độ từ {tmin} đến {tmax} °C và xác suất mưa {p}%. Dải theo giờ ở trên cho thấy hơi ấm và những cơn mưa rào rơi vào lúc nào trong ngày — điều này thường hữu ích hơn là chỉ nhìn biên độ cả ngày.",
+ "faqTomorrowQ": "Ngày mai thời tiết ở {c} thế nào?",
+ "faqTomorrowA": "Ngày mai {c} có vẻ {cond}, nhiệt độ {tmin} đến {tmax} °C và xác suất mưa {p}%. Dự báo trước một ngày là mức đáng tin cậy nhất mà mô hình đưa ra, nên có thể dựa vào đó để sắp xếp; khung nhìn 16 ngày bên dưới cho thấy xu hướng này còn giữ được bao lâu.",
+ "faqSourceQ": "Dữ liệu thời tiết của {c} lấy từ đâu?",
+ "faqSourceA": "Dự báo cho {c} kết hợp các mô hình toàn cầu hàng đầu — trong đó có ECMWF và GFS — thông qua Open-Meteo, cùng với MET Norway ở những nơi mô hình độ phân giải cao của họ bao phủ. Không con số nào ở đây là số đo của một trạm đơn lẻ: tất cả được tính cho chính tọa độ của {c} và làm mới theo mỗi lần chạy mô hình mới.",
 };
 
 export const psStrings: Record<string, string> = {

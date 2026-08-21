@@ -35,7 +35,12 @@ export const seoSimple: Record<string, string> = {
  "metaDesc": "{c}, {co} 실시간 날씨: 현재 기온, 체감 온도, 습도, 바람과 시간별·16일 예보, 대기질, 꽃가루, 자외선까지 한눈에.",
  "faqWeatherToday": "오늘 {c} 날씨는 어떤가요?",
  "faqTempNow": "지금 {c} 기온은 몇 도인가요?",
- "faqRain": "오늘 {c}에 비가 올까요?"
+ "faqRain": "오늘 {c}에 비가 올까요?",
+ "faqTodayA": "{c}의 오늘 날씨는 {cond}이고, 기온은 {tmin}~{tmax} °C, 강수 확률은 {p}%입니다. 위의 시간별 띠를 보면 따뜻한 때와 소나기가 하루 중 어디에 오는지 알 수 있는데, 보통 이것이 일교차만 보는 것보다 쓸모가 있습니다.",
+ "faqTomorrowQ": "{c}의 내일 날씨는 어떤가요?",
+ "faqTomorrowA": "{c}의 내일은 {cond}으로 보이며, 기온 {tmin}~{tmax} °C, 강수 확률 {p}%입니다. 하루 앞 예보는 모델이 내놓는 것 중 가장 믿을 만하므로 이를 기준으로 일정을 잡아도 됩니다. 아래 16일 보기에서 이 추세가 어디까지 이어지는지 확인할 수 있습니다.",
+ "faqSourceQ": "{c}의 기상 데이터는 어디에서 오나요?",
+ "faqSourceA": "{c}의 예보는 ECMWF와 GFS를 비롯한 주요 전 지구 모델을 Open-Meteo를 통해 결합하고, MET Norway의 고해상도 모델이 해당 지역을 포함하는 경우 그것도 함께 씁니다. 어느 값도 단일 관측소의 측정치가 아닙니다. 모두 {c} 자체의 좌표로 계산하며, 새 모델 수행이 들어올 때마다 갱신됩니다.",
 };
 
 export const psStrings: Record<string, string> = {

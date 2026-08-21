@@ -35,7 +35,12 @@ export const seoSimple: Record<string, string> = {
  "metaDesc": "{c}（{co}）实时天气：当前气温、体感温度、湿度与风力，逐小时及 16 天预报，空气质量、花粉与紫外线指数。",
  "faqWeatherToday": "{c}今天天气怎么样？",
  "faqTempNow": "{c}现在气温是多少？",
- "faqRain": "{c}今天会下雨吗？"
+ "faqRain": "{c}今天会下雨吗？",
+ "faqTodayA": "{c}今天{cond},气温{tmin}至{tmax} °C,降水概率{p}%。上方的逐小时条带显示暖意和可能的阵雨落在一天中的哪个时段——通常这比单看日温差更有用。",
+ "faqTomorrowQ": "{c}明天天气怎么样?",
+ "faqTomorrowA": "{c}明天预计{cond},气温{tmin}至{tmax} °C,降水概率{p}%。次日预报是模式所能给出的最可靠的一档,可以据此安排;下方的16天视图能看出这一趋势能维持多久。",
+ "faqSourceQ": "{c}的气象数据来自哪里?",
+ "faqSourceA": "{c}的预报通过Open-Meteo整合了主流全球模式,包括ECMWF和GFS,并在MET Norway的高分辨率模式覆盖到该地区时一并采用。这里没有一个数值来自单一站点观测:所有数值都按{c}本身的坐标计算,并随每一轮新的模式运行刷新。",
 };
 
 export const psStrings: Record<string, string> = {

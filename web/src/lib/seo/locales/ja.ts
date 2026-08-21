@@ -35,7 +35,12 @@ export const seoSimple: Record<string, string> = {
  "metaDesc": "{c}（{co}）の最新の天気。現在の気温、体感温度、湿度、風、時間ごと・16日間予報、大気質、花粉、UVをチェック。",
  "faqWeatherToday": "今日の{c}の天気は？",
  "faqTempNow": "今の{c}の気温は？",
- "faqRain": "今日、{c}で雨は降りますか？"
+ "faqRain": "今日、{c}で雨は降りますか？",
+ "faqTodayA": "{c}の今日の天気は{cond}、気温は{tmin}〜{tmax}°C、降水確率は{p}%です。上の時間別ストリップを見れば、暖かさやにわか雨が一日のどこに来るかが分かります。日中の気温幅だけを見るより、この並びのほうが役に立ちます。",
+ "faqTomorrowQ": "{c}の明日の天気は?",
+ "faqTomorrowA": "{c}の明日は{cond}の見込みで、気温{tmin}〜{tmax}°C、降水確率{p}%です。翌日予報はモデルが出すもののなかで最も信頼できるので、これを基準に予定を組めます。下の16日間表示で、この傾向がどこまで続くかを確認できます。",
+ "faqSourceQ": "{c}の気象データはどこから来ていますか?",
+ "faqSourceA": "{c}の予報は、ECMWFやGFSをはじめとする主要な全球モデルをOpen-Meteo経由で統合し、MET Norwayの高解像度モデルが対象地域をカバーする場合はそれも取り入れています。いずれも単一の観測所の値ではありません。{c}の座標そのものに対して計算し、新しいモデル実行が届くたびに更新しています。",
 };
 
 export const psStrings: Record<string, string> = {

@@ -403,8 +403,15 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // Use the LOCALIZED city name inside the FAQ question/answer templates so an
   // ar/fa page reads "…في دبي…" not "…في Dubai…" (the template is translated, the
   // interpolated name must be too).
+  // FAQ — five questions on the site's highest-traffic template. The first answer used to be
+  // the page summary verbatim: the block looked full while adding no indexable sentence. Today
+  // and tomorrow are separate questions because they are separate searches, and the source
+  // question exists because "where does this forecast come from" is asked of every weather site.
+  const tomorrow = forecastDays[1];
   const faqs = [
-    { q: t.faqWeatherToday(cityLoc), a: summary },
+    ...(today
+      ? [{ q: t.faqWeatherToday(cityLoc), a: localizeDigits(t.faqTodayA(cityLoc, cond, round(today.tempMin), round(today.tempMax), round(today.precipitationProbability)), lang) }]
+      : []),
     { q: t.faqTempNow(cityLoc), a: localizeDigits(t.faqTempA(cityLoc, round(c.temperature), cond, feels != null ? round(feels) : null), lang) },
   ];
   if (today) {
@@ -413,6 +420,16 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       a: localizeDigits(t.faqRainA(cityLoc, round(today.precipitationProbability)), lang),
     });
   }
+  if (tomorrow) {
+    faqs.push({
+      q: t.faqTomorrowQ(cityLoc),
+      a: localizeDigits(
+        t.faqTomorrowA(cityLoc, tomorrow.condLabel.toLowerCase(), round(tomorrow.tempMin), round(tomorrow.tempMax), round(tomorrow.precipProb)),
+        lang,
+      ),
+    });
+  }
+  faqs.push({ q: t.faqSourceQ(cityLoc), a: t.faqSourceA(cityLoc) });
   const updatedIso = new Date().toISOString(); // ISR render/revalidation time
   const ld = jsonLdScript([
     breadcrumbLd(city, weatherPrefix),

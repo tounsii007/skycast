@@ -43,6 +43,11 @@ function build(M: Record<string, string>, fns: Fns): SeoDict {
     faqWeatherToday: (c) => sub(M.faqWeatherToday, { c }),
     faqTempNow: (c) => sub(M.faqTempNow, { c }),
     faqRain: (c) => sub(M.faqRain, { c }),
+    faqTodayA: (c, cond, tmin, tmax, p) => sub(M.faqTodayA, { c, cond, tmin, tmax, p }),
+    faqTomorrowQ: (c) => sub(M.faqTomorrowQ, { c }),
+    faqTomorrowA: (c, cond, tmin, tmax, p) => sub(M.faqTomorrowA, { c, cond, tmin, tmax, p }),
+    faqSourceQ: (c) => sub(M.faqSourceQ, { c }),
+    faqSourceA: (c) => sub(M.faqSourceA, { c }),
     ...fns,
   };
 }

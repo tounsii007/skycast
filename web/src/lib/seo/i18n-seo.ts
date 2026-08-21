@@ -172,6 +172,15 @@ export interface SeoDict {
   /** Fuller, nicely-phrased ANSWERS (the matching questions above are short). */
   faqTempA: (city: string, temp: number, cond: string, feels: number | null) => string;
   faqRainA: (city: string, prob: number) => string;
+  /** Own answer for faqWeatherToday — this used to reuse the page summary verbatim, so the
+   *  FAQ opened by repeating a paragraph the reader had just passed. */
+  faqTodayA: (city: string, cond: string, tMin: number, tMax: number, prob: number) => string;
+  /** "…tomorrow?" — the highest-intent forecast question after today's, and the one a
+   *  one-day-ahead model answers most reliably. */
+  faqTomorrowQ: (city: string) => string;
+  faqTomorrowA: (city: string, cond: string, tMin: number, tMax: number, prob: number) => string;
+  faqSourceQ: (city: string) => string;
+  faqSourceA: (city: string) => string;
 }
 
 const r = (n: number) => Math.round(n);
@@ -215,6 +224,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `Will it rain in ${c} today?`,
     faqTempA: (c, t, cond, f) => `It is currently ${t}°C in ${c} — ${cond}${f != null ? `, and it feels like ${f}°C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `There is a ${p}% chance of rain in ${c} today, so it is worth keeping an umbrella handy.` : `Rain is unlikely in ${c} today — the chance of precipitation is only ${p}%, so it should stay dry.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `${c} is ${cond} today, with temperatures between ${tmin} and ${tmax} °C and a ${p} % chance of precipitation. The hour-by-hour strip above shows where in the day the warmth and any showers fall, which usually matters more than the daily range on its own.`,
+    faqTomorrowQ: (c) => `What will the weather be like in ${c} tomorrow?`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Tomorrow in ${c} looks ${cond}, with ${tmin} to ${tmax} °C and a ${p} % chance of precipitation. A one-day-ahead forecast is the most reliable one a model produces, so this is worth planning around; the 16-day view below shows how far the trend holds.`,
+    faqSourceQ: (c) => `Where does the weather data for ${c} come from?`,
+    faqSourceA: (c) => `The forecast for ${c} blends the leading global weather models — ECMWF and GFS among them — through Open-Meteo, with MET Norway where its higher-resolution model covers the area. Nothing here is a single station reading: values are computed for the coordinates of ${c} itself and refresh continuously as new model runs arrive.`,
   },
   de: {
     home: "Startseite",
@@ -254,6 +268,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `Regnet es heute in ${c}?`,
     faqTempA: (c, t, cond, f) => `In ${c} sind es derzeit ${t} °C — ${cond}${f != null ? `, gefühlt ${f} °C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Die Regenwahrscheinlichkeit in ${c} liegt heute bei ${p} % — ein Regenschirm kann sich also lohnen.` : `In ${c} ist heute kaum mit Regen zu rechnen — die Regenwahrscheinlichkeit beträgt lediglich ${p} %.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `In ${c} ist es heute ${cond}, bei Temperaturen zwischen ${tmin} und ${tmax} °C und einer Niederschlagswahrscheinlichkeit von ${p} %. Der Stundenstreifen oben zeigt, wann im Tagesverlauf die Wärme und mögliche Schauer liegen — das zählt meist mehr als die Tagesspanne allein.`,
+    faqTomorrowQ: (c) => `Wie wird das Wetter morgen in ${c}?`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Morgen wird es in ${c} ${cond}, mit ${tmin} bis ${tmax} °C und ${p} % Niederschlagswahrscheinlichkeit. Die Vorhersage für den nächsten Tag ist die verlässlichste, die ein Modell liefert — danach lässt sich planen. Die 16-Tage-Ansicht unten zeigt, wie lange der Trend trägt.`,
+    faqSourceQ: (c) => `Woher stammen die Wetterdaten für ${c}?`,
+    faqSourceA: (c) => `Die Vorhersage für ${c} verbindet die führenden globalen Wettermodelle — darunter ECMWF und GFS — über Open-Meteo, ergänzt um MET Norway, wo dessen höher aufgelöstes Modell die Region abdeckt. Nichts davon ist der Wert einer einzelnen Station: Alle Größen werden für die Koordinaten von ${c} selbst berechnet und mit jedem neuen Modelllauf aktualisiert.`,
   },
   es: {
     home: "Inicio",
@@ -293,6 +312,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `¿Lloverá hoy en ${c}?`,
     faqTempA: (c, t, cond, f) => `Ahora mismo en ${c} hace ${t} °C — ${cond}${f != null ? `, con una sensación de ${f} °C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Hoy hay un ${p} % de probabilidad de lluvia en ${c}, así que conviene llevar paraguas.` : `Hoy es poco probable que llueva en ${c}: la probabilidad de precipitación es de solo ${p} %, así que el tiempo debería mantenerse seco.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `Hoy en ${c} el tiempo es ${cond}, con temperaturas entre ${tmin} y ${tmax} °C y un ${p} % de probabilidad de precipitación. La franja horaria de arriba muestra en qué momento del día se concentran el calor y los posibles chubascos, algo que suele importar más que el rango diario por sí solo.`,
+    faqTomorrowQ: (c) => `¿Qué tiempo hará mañana en ${c}?`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Mañana en ${c} se espera ${cond}, con ${tmin} a ${tmax} °C y un ${p} % de probabilidad de precipitación. La previsión a un día es la más fiable que produce un modelo, así que merece la pena planificar con ella; la vista a 16 días de abajo indica hasta dónde aguanta la tendencia.`,
+    faqSourceQ: (c) => `¿De dónde salen los datos meteorológicos de ${c}?`,
+    faqSourceA: (c) => `La previsión de ${c} combina los principales modelos globales —entre ellos ECMWF y GFS— a través de Open-Meteo, con MET Norway allí donde su modelo de mayor resolución cubre la zona. Nada de esto es la lectura de una sola estación: los valores se calculan para las coordenadas de ${c} y se actualizan continuamente con cada nueva pasada.`,
   },
   fr: {
     home: "Accueil",
@@ -332,6 +356,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `Va-t-il pleuvoir aujourd’hui à ${c} ?`,
     faqTempA: (c, t, cond, f) => `Il fait actuellement ${t} °C à ${c} — ${cond}${f != null ? `, ressenti ${f} °C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Il y a aujourd’hui ${p} % de risque de pluie à ${c} — mieux vaut prévoir un parapluie.` : `La pluie est peu probable à ${c} aujourd’hui : la probabilité de précipitations n’est que de ${p} %, le temps devrait rester sec.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `Il fait ${cond} aujourd'hui à ${c}, avec des températures entre ${tmin} et ${tmax} °C et ${p} % de probabilité de précipitations. La bande horaire ci-dessus montre à quel moment de la journée se placent la chaleur et les éventuelles averses, ce qui compte souvent plus que l'amplitude quotidienne seule.`,
+    faqTomorrowQ: (c) => `Quel temps fera-t-il demain à ${c} ?`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Demain à ${c}, le temps s'annonce ${cond}, avec ${tmin} à ${tmax} °C et ${p} % de probabilité de précipitations. La prévision à un jour est la plus fiable qu'un modèle produise : c'est celle sur laquelle s'appuyer. La vue à 16 jours ci-dessous indique jusqu'où la tendance se maintient.`,
+    faqSourceQ: (c) => `D'où viennent les données météo de ${c} ?`,
+    faqSourceA: (c) => `La prévision pour ${c} combine les principaux modèles globaux — dont ECMWF et GFS — via Open-Meteo, complétés par MET Norway là où son modèle à plus haute résolution couvre la zone. Rien ici n'est le relevé d'une station isolée : les valeurs sont calculées pour les coordonnées de ${c} et se rafraîchissent à chaque nouvelle sortie de modèle.`,
   },
   it: {
     home: "Home",
@@ -371,6 +400,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `Pioverà oggi a ${c}?`,
     faqTempA: (c, t, cond, f) => `A ${c} ci sono attualmente ${t} °C — ${cond}${f != null ? `, percepiti ${f} °C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Oggi a ${c} c’è il ${p} % di probabilità di pioggia, meglio tenere un ombrello a portata di mano.` : `Oggi a ${c} è improbabile che piova: la probabilità di precipitazioni è solo del ${p} %, quindi dovrebbe restare asciutto.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `Oggi a ${c} il tempo è ${cond}, con temperature tra ${tmin} e ${tmax} °C e una probabilità di precipitazione del ${p} %. La striscia oraria qui sopra mostra in quale momento della giornata si collocano il caldo e gli eventuali rovesci, cosa che di solito conta più dell'escursione giornaliera da sola.`,
+    faqTomorrowQ: (c) => `Che tempo farà domani a ${c}?`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Domani a ${c} si prevede ${cond}, con ${tmin} - ${tmax} °C e una probabilità di precipitazione del ${p} %. La previsione a un giorno è la più affidabile che un modello produca, quindi vale la pena pianificarci sopra; la vista a 16 giorni più sotto mostra fino a dove regge la tendenza.`,
+    faqSourceQ: (c) => `Da dove vengono i dati meteo di ${c}?`,
+    faqSourceA: (c) => `La previsione per ${c} unisce i principali modelli globali — tra cui ECMWF e GFS — tramite Open-Meteo, con MET Norway dove il suo modello ad alta risoluzione copre la zona. Niente di tutto questo è la lettura di una singola stazione: i valori sono calcolati sulle coordinate di ${c} e si aggiornano di continuo a ogni nuova corsa del modello.`,
   },
   pt: {
     home: "Início",
@@ -410,6 +444,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `Vai chover hoje em ${c}?`,
     faqTempA: (c, t, cond, f) => `Neste momento estão ${t} °C em ${c} — ${cond}${f != null ? `, com sensação térmica de ${f} °C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Hoje há ${p} % de probabilidade de chuva em ${c}, pelo que convém levar guarda-chuva.` : `Hoje é pouco provável que chova em ${c} — a probabilidade de precipitação é de apenas ${p} %, pelo que deverá manter-se seco.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `Hoje em ${c} o tempo está ${cond}, com temperaturas entre ${tmin} e ${tmax} °C e ${p} % de probabilidade de precipitação. A faixa horária acima mostra em que altura do dia se concentram o calor e os eventuais aguaceiros, o que costuma importar mais do que a amplitude diária por si só.`,
+    faqTomorrowQ: (c) => `Como vai estar o tempo amanhã em ${c}?`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Amanhã em ${c} espera-se ${cond}, com ${tmin} a ${tmax} °C e ${p} % de probabilidade de precipitação. A previsão a um dia é a mais fiável que um modelo produz, por isso vale a pena planear com ela; a vista a 16 dias mais abaixo mostra até onde a tendência se mantém.`,
+    faqSourceQ: (c) => `De onde vêm os dados meteorológicos de ${c}?`,
+    faqSourceA: (c) => `A previsão para ${c} combina os principais modelos globais — entre eles o ECMWF e o GFS — através do Open-Meteo, com o MET Norway onde o seu modelo de maior resolução cobre a área. Nada disto é a leitura de uma única estação: os valores são calculados para as coordenadas de ${c} e atualizam-se continuamente a cada nova corrida do modelo.`,
   },
   nl: {
     home: "Home",
@@ -449,6 +488,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `Gaat het vandaag regenen in ${c}?`,
     faqTempA: (c, t, cond, f) => `In ${c} is het nu ${t} °C — ${cond}${f != null ? `, gevoelstemperatuur ${f} °C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Vandaag is er ${p} % kans op regen in ${c}, dus een paraplu is aan te raden.` : `Regen is vandaag onwaarschijnlijk in ${c} — de kans op neerslag is slechts ${p} %, dus het blijft waarschijnlijk droog.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `Het is vandaag ${cond} in ${c}, met temperaturen tussen ${tmin} en ${tmax} °C en ${p} % kans op neerslag. De uurstrook hierboven laat zien waar in de dag de warmte en eventuele buien vallen, en dat zegt meestal meer dan het dagbereik op zichzelf.`,
+    faqTomorrowQ: (c) => `Wat voor weer wordt het morgen in ${c}?`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Morgen wordt het in ${c} ${cond}, met ${tmin} tot ${tmax} °C en ${p} % kans op neerslag. De verwachting voor de volgende dag is de betrouwbaarste die een model levert, dus daar valt op te plannen; het 16-daagse overzicht hieronder laat zien hoe lang de trend standhoudt.`,
+    faqSourceQ: (c) => `Waar komen de weergegevens voor ${c} vandaan?`,
+    faqSourceA: (c) => `De verwachting voor ${c} combineert de toonaangevende globale weermodellen — waaronder ECMWF en GFS — via Open-Meteo, aangevuld met MET Norway waar het hogeresolutiemodel daarvan het gebied dekt. Niets hiervan is een meting van één station: de waarden worden berekend voor de coördinaten van ${c} zelf en ververst met elke nieuwe modelrun.`,
   },
   pl: {
     home: "Strona główna",
@@ -488,6 +532,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `Czy będzie dziś padać w ${c}?`,
     faqTempA: (c, t, cond, f) => `Obecnie w ${c} jest ${t}°C — ${cond}${f != null ? `, a temperatura odczuwalna wynosi ${f}°C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Dziś w ${c} szansa na deszcz wynosi ${p}%, więc warto mieć parasol pod ręką.` : `Deszcz w ${c} jest dziś mało prawdopodobny — szansa na opady wynosi zaledwie ${p}%, więc powinno być sucho.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `Dziś w mieście ${c} jest ${cond}, z temperaturą od ${tmin} do ${tmax} °C i ${p} % szans na opady. Pasek godzinowy powyżej pokazuje, w której porze dnia przypada ciepło i ewentualne przelotne opady — a to zwykle mówi więcej niż sama dobowa amplituda.`,
+    faqTomorrowQ: (c) => `Jaka będzie jutro pogoda w mieście ${c}?`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Jutro w mieście ${c} zapowiada się ${cond}, od ${tmin} do ${tmax} °C, z ${p} % szans na opady. Prognoza na następny dzień jest najbardziej wiarygodną, jaką daje model, więc warto na niej planować; widok 16-dniowy poniżej pokazuje, jak długo utrzymuje się tendencja.`,
+    faqSourceQ: (c) => `Skąd pochodzą dane pogodowe dla miasta ${c}?`,
+    faqSourceA: (c) => `Prognoza dla miasta ${c} łączy czołowe globalne modele pogodowe — w tym ECMWF i GFS — poprzez Open-Meteo, uzupełnione o MET Norway tam, gdzie jego model o wyższej rozdzielczości obejmuje obszar. Żadna z tych wartości nie jest odczytem pojedynczej stacji: liczone są dla współrzędnych samego miasta ${c} i odświeżane z każdym nowym przebiegiem modelu.`,
   },
   ru: {
     home: "Главная",
@@ -527,6 +576,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `Будет ли в ${c} дождь сегодня?`,
     faqTempA: (c, t, cond, f) => `Сейчас в городе ${c} ${t}°C — ${cond}${f != null ? `, ощущается как ${f}°C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Сегодня в городе ${c} вероятность дождя составляет ${p}%, поэтому зонт лучше держать под рукой.` : `Сегодня в городе ${c} дождь маловероятен — вероятность осадков всего ${p}%, так что, скорее всего, будет сухо.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `Сегодня в городе ${c} ${cond}, температура от ${tmin} до ${tmax} °C, вероятность осадков ${p} %. Почасовая полоса выше показывает, на какую часть дня приходятся тепло и возможные дожди, — обычно это важнее, чем сам дневной диапазон.`,
+    faqTomorrowQ: (c) => `Какая погода будет завтра в городе ${c}?`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Завтра в городе ${c} ожидается ${cond}, от ${tmin} до ${tmax} °C, вероятность осадков ${p} %. Прогноз на сутки вперёд — самый надёжный, который даёт модель, поэтому на него можно опираться при планах; 16-дневный вид ниже показывает, насколько долго держится тенденция.`,
+    faqSourceQ: (c) => `Откуда берутся данные о погоде для города ${c}?`,
+    faqSourceA: (c) => `Прогноз для города ${c} объединяет ведущие глобальные модели — в том числе ECMWF и GFS — через Open-Meteo, а также MET Norway там, где его модель более высокого разрешения покрывает территорию. Ни одно значение здесь не является показанием одной станции: всё рассчитывается для координат самого города ${c} и обновляется с каждым новым прогоном модели.`,
   },
   uk: {
     home: "Головна",
@@ -566,6 +620,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `Чи буде сьогодні дощ у ${c}?`,
     faqTempA: (c, t, cond, f) => `Зараз у місті ${c} ${t}°C — ${cond}${f != null ? `, відчувається як ${f}°C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Сьогодні ймовірність дощу в місті ${c} становить ${p}%, тож варто мати парасольку напоготові.` : `Дощ сьогодні в місті ${c} малоймовірний — ймовірність опадів лише ${p}%, тож має бути сухо.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `Сьогодні в місті ${c} ${cond}, температура від ${tmin} до ${tmax} °C, імовірність опадів ${p} %. Погодинна смуга вище показує, на яку частину дня припадають тепло та можливі дощі, — зазвичай це важливіше, ніж сам денний діапазон.`,
+    faqTomorrowQ: (c) => `Яка погода буде завтра в місті ${c}?`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Завтра в місті ${c} очікується ${cond}, від ${tmin} до ${tmax} °C, імовірність опадів ${p} %. Прогноз на добу вперед — найнадійніший, який дає модель, тож на нього можна спиратися в планах; 16-денний вигляд нижче показує, наскільки довго тримається тенденція.`,
+    faqSourceQ: (c) => `Звідки беруться дані про погоду для міста ${c}?`,
+    faqSourceA: (c) => `Прогноз для міста ${c} поєднує провідні глобальні моделі — зокрема ECMWF і GFS — через Open-Meteo, а також MET Norway там, де його модель вищої роздільності покриває територію. Жодне значення тут не є показанням однієї станції: усе розраховується для координат самого міста ${c} й оновлюється з кожним новим прогоном моделі.`,
   },
   ro: {
     home: "Acasă",
@@ -605,6 +664,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `Va ploua în ${c} astăzi?`,
     faqTempA: (c, t, cond, f) => `În acest moment sunt ${t}°C în ${c} — ${cond}${f != null ? `, iar temperatura resimțită este de ${f}°C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Există o probabilitate de ${p}% de ploaie astăzi în ${c}, așa că merită să ai o umbrelă la îndemână.` : `Ploaia este puțin probabilă astăzi în ${c} — probabilitatea de precipitații este de doar ${p}%, așa că ar trebui să rămână uscat.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `Astăzi în ${c} vremea este ${cond}, cu temperaturi între ${tmin} și ${tmax} °C și ${p} % probabilitate de precipitații. Banda orară de mai sus arată în ce parte a zilei cad căldura și eventualele averse, ceea ce contează de obicei mai mult decât amplitudinea zilnică în sine.`,
+    faqTomorrowQ: (c) => `Cum va fi vremea mâine în ${c}?`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Mâine în ${c} se anunță ${cond}, cu ${tmin} - ${tmax} °C și ${p} % probabilitate de precipitații. Prognoza pe o zi este cea mai fiabilă pe care o produce un model, deci merită să vă bazați pe ea; vederea pe 16 zile de mai jos arată până unde se menține tendința.`,
+    faqSourceQ: (c) => `De unde provin datele meteo pentru ${c}?`,
+    faqSourceA: (c) => `Prognoza pentru ${c} combină principalele modele globale — printre care ECMWF și GFS — prin Open-Meteo, cu MET Norway acolo unde modelul său de rezoluție mai mare acoperă zona. Nimic de aici nu este citirea unei singure stații: valorile sunt calculate pentru coordonatele orașului ${c} și se împrospătează la fiecare nouă rulare a modelului.`,
   },
   el: {
     home: "Αρχική",
@@ -644,6 +708,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `Θα βρέξει σήμερα στην ${c};`,
     faqTempA: (c, t, cond, f) => `Αυτή τη στιγμή η θερμοκρασία στην πόλη ${c} είναι ${t}°C — ${cond}${f != null ? `, ενώ η θερμική αίσθηση είναι ${f}°C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Υπάρχει ${p}% πιθανότητα βροχής στην πόλη ${c} σήμερα, οπότε αξίζει να έχετε μια ομπρέλα πρόχειρη.` : `Η βροχή είναι απίθανη στην πόλη ${c} σήμερα — η πιθανότητα βροχόπτωσης είναι μόλις ${p}%, οπότε ο καιρός αναμένεται να παραμείνει στεγνός.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `Σήμερα στην πόλη ${c} ο καιρός είναι ${cond}, με θερμοκρασίες από ${tmin} έως ${tmax} °C και ${p} % πιθανότητα βροχόπτωσης. Η ωριαία λωρίδα παραπάνω δείχνει σε ποιο μέρος της ημέρας πέφτουν η ζέστη και τυχόν μπόρες, κάτι που συνήθως μετράει περισσότερο από το ημερήσιο εύρος από μόνο του.`,
+    faqTomorrowQ: (c) => `Τι καιρό θα κάνει αύριο στην πόλη ${c};`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Αύριο στην πόλη ${c} αναμένεται ${cond}, με ${tmin} έως ${tmax} °C και ${p} % πιθανότητα βροχόπτωσης. Η πρόγνωση μίας ημέρας είναι η πιο αξιόπιστη που παράγει ένα μοντέλο, οπότε αξίζει να σχεδιάσετε πάνω της· η όψη 16 ημερών παρακάτω δείχνει μέχρι πού κρατά η τάση.`,
+    faqSourceQ: (c) => `Από πού προέρχονται τα δεδομένα καιρού για την πόλη ${c};`,
+    faqSourceA: (c) => `Η πρόγνωση για την πόλη ${c} συνδυάζει τα κορυφαία παγκόσμια μοντέλα — μεταξύ τους τα ECMWF και GFS — μέσω του Open-Meteo, με το MET Norway όπου το υψηλότερης ανάλυσης μοντέλο του καλύπτει την περιοχή. Τίποτα εδώ δεν είναι μέτρηση ενός μόνο σταθμού: οι τιμές υπολογίζονται για τις συντεταγμένες της ίδιας της πόλης ${c} και ανανεώνονται με κάθε νέα εκτέλεση μοντέλου.`,
   },
   sk: {
     home: "Domov",
@@ -683,6 +752,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `Bude dnes v ${c} pršať?`,
     faqTempA: (c, t, cond, f) => `V meste ${c} je aktuálne ${t}°C — ${cond}${f != null ? `, pocitovo ${f}°C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Pravdepodobnosť dažďa je dnes v meste ${c} ${p}%, takže sa oplatí mať dáždnik poruke.` : `Dážď je dnes v meste ${c} nepravdepodobný — pravdepodobnosť zrážok je len ${p}%, takže by malo zostať sucho.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `Dnes je v meste ${c} ${cond}, s teplotami od ${tmin} do ${tmax} °C a ${p} % pravdepodobnosťou zrážok. Hodinový pás vyššie ukazuje, na ktorú časť dňa pripadá teplo a prípadné prehánky — a to zvyčajne povie viac než samotné denné rozpätie.`,
+    faqTomorrowQ: (c) => `Aké bude zajtra počasie v meste ${c}?`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Zajtra bude v meste ${c} ${cond}, od ${tmin} do ${tmax} °C, s ${p} % pravdepodobnosťou zrážok. Predpoveď na nasledujúci deň je najspoľahlivejšia, akú model dáva, takže sa podľa nej dá plánovať; 16-dňový pohľad nižšie ukazuje, ako dlho trend vydrží.`,
+    faqSourceQ: (c) => `Odkiaľ pochádzajú údaje o počasí pre mesto ${c}?`,
+    faqSourceA: (c) => `Predpoveď pre mesto ${c} spája popredné globálne modely — okrem iných ECMWF a GFS — cez Open-Meteo, doplnené o MET Norway tam, kde jeho model s vyšším rozlíšením pokrýva oblasť. Nič z toho nie je odčítanie jednej stanice: hodnoty sa počítajú pre súradnice samotného mesta ${c} a obnovujú sa s každým novým behom modelu.`,
   },
   sv: {
     home: "Hem",
@@ -722,6 +796,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `Regnar det i ${c} idag?`,
     faqTempA: (c, t, cond, f) => `Det är just nu ${t}°C i ${c} — ${cond}${f != null ? `, och det känns som ${f}°C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Det är ${p}% risk för regn i ${c} idag, så det kan vara värt att ha ett paraply till hands.` : `Regn är osannolikt i ${c} idag — risken för nederbörd är bara ${p}%, så det bör hållas torrt.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `I dag är det ${cond} i ${c}, med temperaturer mellan ${tmin} och ${tmax} °C och ${p} % risk för nederbörd. Timstapeln ovan visar var på dygnet värmen och eventuella skurar hamnar, vilket oftast säger mer än dygnets spann i sig.`,
+    faqTomorrowQ: (c) => `Hur blir vädret i ${c} i morgon?`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `I morgon blir det ${cond} i ${c}, med ${tmin} till ${tmax} °C och ${p} % risk för nederbörd. Prognosen ett dygn fram är den mest tillförlitliga en modell ger, så den går att planera efter; 16-dygnsvyn nedan visar hur länge trenden håller.`,
+    faqSourceQ: (c) => `Var kommer väderdata för ${c} ifrån?`,
+    faqSourceA: (c) => `Prognosen för ${c} väger samman de ledande globala vädermodellerna — bland dem ECMWF och GFS — via Open-Meteo, med MET Norway där dess högupplösta modell täcker området. Inget här är en avläsning från en enskild station: värdena beräknas för ${c}:s egna koordinater och uppdateras vid varje ny modellkörning.`,
   },
   fi: {
     home: "Etusivu",
@@ -761,6 +840,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `Sataako kohteessa ${c} tänään?`,
     faqTempA: (c, t, cond, f) => `Kohteessa ${c} on tällä hetkellä ${t}°C — ${cond}${f != null ? `, ja tuntuu kuin ${f}°C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Sateen todennäköisyys kohteessa ${c} on tänään ${p} %, joten sateenvarjo kannattaa pitää mukana.` : `Sade on epätodennäköistä kohteessa ${c} tänään — sateen todennäköisyys on vain ${p} %, joten sään pitäisi pysyä poutaisena.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `Tänään paikassa ${c} on ${cond}, lämpötila ${tmin}–${tmax} °C ja sateen todennäköisyys ${p} %. Yllä oleva tuntinauha näyttää, mihin kohtaan vuorokautta lämpö ja mahdolliset kuurot osuvat — se kertoo yleensä enemmän kuin vuorokauden vaihteluväli yksinään.`,
+    faqTomorrowQ: (c) => `Millainen sää paikassa ${c} on huomenna?`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Huomenna paikassa ${c} on ${cond}, ${tmin}–${tmax} °C ja sateen todennäköisyys ${p} %. Vuorokauden päähän ulottuva ennuste on luotettavin, jonka malli tuottaa, joten sen varaan voi suunnitella; alla oleva 16 päivän näkymä kertoo, kuinka pitkälle suuntaus kantaa.`,
+    faqSourceQ: (c) => `Mistä paikan ${c} säätiedot tulevat?`,
+    faqSourceA: (c) => `Paikan ${c} ennuste yhdistää johtavat globaalit sääennustemallit — muun muassa ECMWF:n ja GFS:n — Open-Meteon kautta, ja lisäksi MET Norwayn siellä, missä sen tarkempi malli kattaa alueen. Mikään näistä ei ole yhden havaintoaseman lukema: arvot lasketaan paikan ${c} omille koordinaateille ja päivittyvät jokaisen uuden malliajon myötä.`,
   },
   nb: {
     home: "Hjem",
@@ -800,6 +884,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `Blir det regn i ${c} i dag?`,
     faqTempA: (c, t, cond, f) => `Det er for øyeblikket ${t}°C i ${c} — ${cond}${f != null ? `, og det føles som ${f}°C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Det er ${p}% sjanse for regn i ${c} i dag, så det kan være lurt å ha paraplyen for hånden.` : `Det er lite sannsynlig med regn i ${c} i dag — nedbørsjansen er bare ${p}%, så det bør holde seg tørt.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `I dag er det ${cond} i ${c}, med temperaturer mellom ${tmin} og ${tmax} °C og ${p} % sjanse for nedbør. Timestripen over viser hvor på døgnet varmen og eventuelle byger faller, og det sier som regel mer enn døgnspennet alene.`,
+    faqTomorrowQ: (c) => `Hvordan blir været i ${c} i morgen?`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `I morgen blir det ${cond} i ${c}, med ${tmin} til ${tmax} °C og ${p} % sjanse for nedbør. Prognosen ett døgn fram er den mest pålitelige en modell gir, så den kan man planlegge etter; 16-dagersvisningen nedenfor viser hvor lenge trenden holder.`,
+    faqSourceQ: (c) => `Hvor kommer værdataene for ${c} fra?`,
+    faqSourceA: (c) => `Prognosen for ${c} kombinerer de ledende globale værmodellene — blant dem ECMWF og GFS — via Open-Meteo, med MET Norway der deres høyere oppløste modell dekker området. Ingenting her er avlesningen fra én enkelt stasjon: verdiene regnes ut for koordinatene til ${c} selv og oppdateres ved hver nye modellkjøring.`,
   },
   bg: {
     home: "Начало",
@@ -839,6 +928,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `Ще вали ли дъжд в ${c} днес?`,
     faqTempA: (c, t, cond, f) => `В момента в ${c} е ${t}°C — ${cond}${f != null ? `, а усещането е за ${f}°C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Вероятността за дъжд в ${c} днес е ${p}%, така че е добре да носите чадър.` : `Дъжд в ${c} днес е малко вероятен — вероятността за валежи е едва ${p}%, така че времето би трябвало да остане сухо.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `Днес в ${c} времето е ${cond}, с температури между ${tmin} и ${tmax} °C и ${p} % вероятност за валеж. Часовата лента по-горе показва в коя част от деня попадат топлината и евентуалните превалявания, което обикновено значи повече от самата дневна амплитуда.`,
+    faqTomorrowQ: (c) => `Какво ще е времето утре в ${c}?`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Утре в ${c} се очаква ${cond}, с ${tmin} до ${tmax} °C и ${p} % вероятност за валеж. Прогнозата за следващия ден е най-надеждната, която моделът дава, така че по нея си струва да се планира; 16-дневният изглед по-долу показва докъде се задържа тенденцията.`,
+    faqSourceQ: (c) => `Откъде идват метеорологичните данни за ${c}?`,
+    faqSourceA: (c) => `Прогнозата за ${c} съчетава водещите глобални метеорологични модели — сред тях ECMWF и GFS — чрез Open-Meteo, с MET Norway там, където неговият модел с по-висока разделителна способност покрива района. Нищо от това не е отчитане на една станция: стойностите се изчисляват за координатите на самия ${c} и се обновяват с всеки нов пуск на модела.`,
   },
   hr: {
     home: "Početna",
@@ -878,6 +972,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `Hoće li danas padati kiša u ${c}?`,
     faqTempA: (c, t, cond, f) => `U gradu ${c} trenutačno je ${t}°C — ${cond}${f != null ? `, a osjeća se kao ${f}°C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Vjerojatnost kiše danas u gradu ${c} iznosi ${p}%, pa je dobro imati kišobran pri ruci.` : `Kiša je danas u gradu ${c} malo vjerojatna — vjerojatnost oborina iznosi tek ${p}%, pa bi trebalo ostati suho.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `Danas je u gradu ${c} ${cond}, s temperaturama između ${tmin} i ${tmax} °C i ${p} % vjerojatnosti oborine. Satna traka iznad pokazuje u koji dio dana padaju toplina i mogući pljuskovi, što obično govori više od samog dnevnog raspona.`,
+    faqTomorrowQ: (c) => `Kakvo će vrijeme sutra biti u gradu ${c}?`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Sutra će u gradu ${c} biti ${cond}, od ${tmin} do ${tmax} °C, uz ${p} % vjerojatnosti oborine. Prognoza za sljedeći dan najpouzdanija je koju model daje, pa se prema njoj isplati planirati; prikaz na 16 dana niže pokazuje koliko dugo se trend drži.`,
+    faqSourceQ: (c) => `Odakle dolaze meteorološki podaci za grad ${c}?`,
+    faqSourceA: (c) => `Prognoza za grad ${c} spaja vodeće globalne meteorološke modele — među njima ECMWF i GFS — preko Open-Metea, uz MET Norway ondje gdje njegov model više razlučivosti pokriva područje. Ništa od toga nije očitanje jedne postaje: vrijednosti se računaju za koordinate samoga grada ${c} i osvježavaju sa svakim novim pokretanjem modela.`,
   },
   lv: {
     home: "Sākums",
@@ -917,6 +1016,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `Vai ${c} šodien līs?`,
     faqTempA: (c, t, cond, f) => `Šobrīd pilsētā ${c} ir ${t}°C — ${cond}${f != null ? `, un sajūtu temperatūra ir ${f}°C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Šodien pilsētā ${c} lietus iespējamība ir ${p}%, tāpēc ir vērts paņemt līdzi lietussargu.` : `Šodien pilsētā ${c} lietus ir maz ticams — nokrišņu iespējamība ir tikai ${p}%, tāpēc laikam vajadzētu palikt sausam.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `Šodien pilsētā ${c} ir ${cond}, ar temperatūru no ${tmin} līdz ${tmax} °C un ${p} % nokrišņu iespējamību. Stundu josla augstāk rāda, kurā diennakts daļā iekrīt siltums un iespējamās lietusgāzes — parasti tas pasaka vairāk nekā diennakts amplitūda viena pati.`,
+    faqTomorrowQ: (c) => `Kādi laikapstākļi rīt būs pilsētā ${c}?`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Rīt pilsētā ${c} gaidāms ${cond}, no ${tmin} līdz ${tmax} °C, ar ${p} % nokrišņu iespējamību. Prognoze vienu dienu uz priekšu ir uzticamākā, ko modelis dod, tāpēc pēc tās ir vērts plānot; 16 dienu skats zemāk rāda, cik ilgi tendence noturas.`,
+    faqSourceQ: (c) => `No kurienes nāk laikapstākļu dati par pilsētu ${c}?`,
+    faqSourceA: (c) => `Prognoze pilsētai ${c} apvieno vadošos globālos laika modeļus — to vidū ECMWF un GFS — caur Open-Meteo, kā arī MET Norway tur, kur tā augstākas izšķirtspējas modelis aptver apvidu. Neviens no šiem lielumiem nav vienas stacijas rādījums: vērtības tiek rēķinātas pašas pilsētas ${c} koordinātēm un atjaunojas ar katru jaunu modeļa palaidienu.`,
 
   },
   et: {
@@ -957,6 +1061,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `Kas täna sajab ${c}-s?`,
     faqTempA: (c, t, cond, f) => `Praegu on linnas ${c} ${t}°C — ${cond}${f != null ? `, ja tundub nagu ${f}°C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Täna on linnas ${c} vihma tõenäosus ${p}%, seega tasub vihmavari kaasa võtta.` : `Täna on vihm linnas ${c} ebatõenäoline — sademete tõenäosus on vaid ${p}%, seega peaks ilm kuivaks jääma.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `Täna on linnas ${c} ${cond}, temperatuur ${tmin} kuni ${tmax} °C ja sademete tõenäosus ${p} %. Ülal olev tunniriba näitab, kuhu ööpäevas jäävad soojus ja võimalikud hoovihmad — see ütleb tavaliselt rohkem kui ööpäeva vahemik üksi.`,
+    faqTomorrowQ: (c) => `Milline ilm on homme linnas ${c}?`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Homme on linnas ${c} ${cond}, ${tmin} kuni ${tmax} °C ja sademete tõenäosus ${p} %. Ühe päeva ennustus on kõige usaldusväärsem, mida mudel annab, nii et selle järgi tasub planeerida; allpool olev 16 päeva vaade näitab, kui kaugele suundumus kannab.`,
+    faqSourceQ: (c) => `Kust tulevad linna ${c} ilmaandmed?`,
+    faqSourceA: (c) => `Linna ${c} prognoos ühendab juhtivad globaalsed ilmamudelid — nende seas ECMWF ja GFS — Open-Meteo kaudu ning lisaks MET Norway seal, kus selle suurema lahutusvõimega mudel piirkonda katab. Ükski neist ei ole ühe jaama näit: väärtused arvutatakse linna ${c} enda koordinaatidele ja värskenevad iga uue mudelikäiguga.`,
   },
   ca: {
     home: "Inici",
@@ -996,6 +1105,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `Plourà a ${c} avui?`,
     faqTempA: (c, t, cond, f) => `Actualment fa ${t}°C a ${c} — ${cond}${f != null ? `, i la sensació tèrmica és de ${f}°C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Avui hi ha un ${p}% de probabilitat de pluja a ${c}, així que val la pena portar un paraigua a mà.` : `Avui és poc probable que plogui a ${c} — la probabilitat de precipitació és de només el ${p}%, així que el temps hauria de mantenir-se sec.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `Avui a ${c} el temps és ${cond}, amb temperatures entre ${tmin} i ${tmax} °C i un ${p} % de probabilitat de precipitació. La franja horària de dalt mostra en quin moment del dia es concentren la calor i els possibles ruixats, cosa que sol importar més que el rang diari tot sol.`,
+    faqTomorrowQ: (c) => `Quin temps farà demà a ${c}?`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Demà a ${c} s'espera ${cond}, amb ${tmin} a ${tmax} °C i un ${p} % de probabilitat de precipitació. La previsió a un dia és la més fiable que produeix un model, així que val la pena planificar-hi; la vista a 16 dies de sota indica fins on aguanta la tendència.`,
+    faqSourceQ: (c) => `D'on surten les dades meteorològiques de ${c}?`,
+    faqSourceA: (c) => `La previsió de ${c} combina els principals models globals —entre ells ECMWF i GFS— a través d'Open-Meteo, amb MET Norway allà on el seu model de més resolució cobreix la zona. Res d'això no és la lectura d'una sola estació: els valors es calculen per a les coordenades de ${c} i s'actualitzen amb cada nova passada del model.`,
   },
   is: {
     home: "Heim",
@@ -1035,6 +1149,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `Rignir í ${c} í dag?`,
     faqTempA: (c, t, cond, f) => `Núna eru ${t}°C í ${c} — ${cond}${f != null ? `, og það upplifast sem ${f}°C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Það eru ${p}% líkur á rigningu í ${c} í dag, svo það borgar sig að hafa regnhlíf við höndina.` : `Ólíklegt er að rigni í ${c} í dag — líkurnar á úrkomu eru aðeins ${p}%, svo það ætti að haldast þurrt.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `Í dag er ${cond} í ${c}, með hita á bilinu ${tmin} til ${tmax} °C og ${p} % líkur á úrkomu. Klukkustundaröndin hér að ofan sýnir hvar á sólarhringnum hlýindin og hugsanlegar skúrir liggja, sem segir yfirleitt meira en dægursveiflan ein og sér.`,
+    faqTomorrowQ: (c) => `Hvernig verður veðrið á morgun í ${c}?`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Á morgun verður ${cond} í ${c}, með ${tmin} til ${tmax} °C og ${p} % líkur á úrkomu. Spá einn dag fram í tímann er sú áreiðanlegasta sem líkan gefur, svo það má skipuleggja eftir henni; 16 daga yfirlitið hér að neðan sýnir hversu lengi þróunin heldur.`,
+    faqSourceQ: (c) => `Hvaðan koma veðurgögnin fyrir ${c}?`,
+    faqSourceA: (c) => `Spáin fyrir ${c} sameinar helstu hnattrænu veðurlíkönin — þar á meðal ECMWF og GFS — í gegnum Open-Meteo, ásamt MET Norway þar sem hærri upplausnar líkan þeirra nær yfir svæðið. Ekkert af þessu er lestur einnar stöðvar: gildin eru reiknuð fyrir hnit ${c} sjálfs og uppfærast við hverja nýja líkankeyrslu.`,
   },
   tr: {
     home: "Ana Sayfa",
@@ -1074,6 +1193,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `${c} şehrinde bugün yağmur yağacak mı?`,
     faqTempA: (c, t, cond, f) => `${c} şehrinde şu anda hava ${t}°C — ${cond}${f != null ? `, hissedilen ${f}°C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `${c} şehrinde bugün %${p} yağmur olasılığı var, bu nedenle yanınızda bir şemsiye bulundurmanızda fayda var.` : `${c} şehrinde bugün yağmur ihtimali düşük — yağış olasılığı yalnızca %${p}, dolayısıyla havanın kuru geçmesi bekleniyor.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `Bugün ${c} şehrinde hava ${cond}; sıcaklık ${tmin} ile ${tmax} °C arasında, yağış olasılığı ${p} %. Yukarıdaki saatlik şerit, sıcaklığın ve olası sağanakların günün hangi bölümüne denk geldiğini gösterir — bu genellikle günlük aralığın kendisinden daha çok işe yarar.`,
+    faqTomorrowQ: (c) => `${c} şehrinde yarın hava nasıl olacak?`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Yarın ${c} şehrinde hava ${cond} görünüyor; ${tmin} ile ${tmax} °C arası ve ${p} % yağış olasılığı. Bir gün sonrasına ait tahmin, bir modelin ürettiği en güvenilir tahmindir; buna göre plan yapmaya değer. Aşağıdaki 16 günlük görünüm, eğilimin ne kadar sürdüğünü gösterir.`,
+    faqSourceQ: (c) => `${c} için hava durumu verileri nereden geliyor?`,
+    faqSourceA: (c) => `${c} için tahmin, ECMWF ve GFS gibi önde gelen küresel hava modellerini Open-Meteo üzerinden birleştirir; ayrıca MET Norway'in daha yüksek çözünürlüklü modeli bölgeyi kapsadığı yerde ona da başvurur. Bunların hiçbiri tek bir istasyon ölçümü değildir: değerler doğrudan ${c} koordinatları için hesaplanır ve her yeni model çalışmasıyla tazelenir.`,
   },
   ar: {
     home: "الرئيسية",
@@ -1113,6 +1237,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `هل ستمطر في ${c} اليوم؟`,
     faqTempA: (c, t, cond, f) => `تبلغ درجة الحرارة حاليًا ${t}°C في ${c} — ${cond}${f != null ? `، مع إحساس حراري يعادل ${f}°C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `تبلغ احتمالية هطول المطر في ${c} اليوم ${p}%، لذا يُستحسن اصطحاب مظلة تحسّبًا.` : `هطول المطر غير مرجَّح في ${c} اليوم، إذ لا تتجاوز احتمالية الهطول ${p}%، ومن المتوقّع أن يظلّ الجو جافًا.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `الطقس في ${c} اليوم ${cond}، والحرارة بين ${tmin} و${tmax} °م باحتمال هطول ${p} %. ويبيّن الشريط الساعي أعلاه في أي جزء من اليوم يقع الدفء وتقع الزخّات المحتملة، وهو ما يهمّ عادةً أكثر من المدى اليومي وحده.`,
+    faqTomorrowQ: (c) => `كيف سيكون الطقس غدًا في ${c}؟`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `غدًا في ${c} يبدو الطقس ${cond}، بين ${tmin} و${tmax} °م باحتمال هطول ${p} %. وتوقّع اليوم التالي هو الأدقّ الذي يقدّمه أي نموذج، فيُعتمد عليه في التخطيط؛ أما عرض الستة عشر يومًا أدناه فيبيّن إلى أي مدى يصمد الاتجاه.`,
+    faqSourceQ: (c) => `من أين تأتي بيانات الطقس الخاصة بـ ${c}؟`,
+    faqSourceA: (c) => `تجمع توقّعات ${c} أبرز النماذج العالمية — ومنها ECMWF وGFS — عبر Open-Meteo، مع MET Norway حيث يغطي نموذجه الأعلى دقة المنطقة. ولا شيء هنا قراءة محطة واحدة: تُحسب القيم لإحداثيات ${c} نفسها وتتجدّد مع كل تشغيل جديد للنموذج.`,
   },
   cs: {
     home: "Domů",
@@ -1152,6 +1281,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `Bude v ${c} dnes pršet?`,
     faqTempA: (c, t, cond, f) => `V ${c} je momentálně ${t} °C — ${cond}${f != null ? `, pocitově ${f} °C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Dnes je v ${c} ${p}% pravděpodobnost deště, takže se vyplatí mít deštník po ruce.` : `Déšť je dnes v ${c} nepravděpodobný — pravděpodobnost srážek je jen ${p} %, takže by mělo zůstat sucho.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `Dnes je ve městě ${c} ${cond}, s teplotami od ${tmin} do ${tmax} °C a ${p} % pravděpodobností srážek. Hodinový pás výše ukazuje, na kterou část dne připadá teplo a případné přeháňky — a to obvykle řekne víc než samotné denní rozpětí.`,
+    faqTomorrowQ: (c) => `Jaké bude zítra počasí ve městě ${c}?`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Zítra bude ve městě ${c} ${cond}, od ${tmin} do ${tmax} °C, s ${p} % pravděpodobností srážek. Předpověď na následující den je nejspolehlivější, jakou model dává, takže se podle ní dá plánovat; 16denní pohled níže ukazuje, jak dlouho trend vydrží.`,
+    faqSourceQ: (c) => `Odkud pocházejí data o počasí pro město ${c}?`,
+    faqSourceA: (c) => `Předpověď pro město ${c} spojuje přední globální modely — mimo jiné ECMWF a GFS — přes Open-Meteo, doplněné o MET Norway tam, kde jeho model s vyšším rozlišením pokrývá oblast. Nic z toho není odečet jedné stanice: hodnoty se počítají pro souřadnice samotného města ${c} a obnovují se s každým novým během modelu.`,
   },
   hu: {
     home: "Főoldal",
@@ -1191,6 +1325,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `Esni fog ma ${c} városában?`,
     faqTempA: (c, t, cond, f) => `Jelenleg ${t}°C van itt: ${c} — ${cond}${f != null ? `, a hőérzet pedig ${f}°C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Ma ${p}% az eső esélye itt: ${c}, ezért érdemes esernyőt tartani magunknál.` : `Ma valószínűleg nem lesz eső itt: ${c} — a csapadék esélye mindössze ${p}%, így várhatóan száraz marad az idő.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `Ma ${c} városában ${cond} az idő, ${tmin} és ${tmax} °C közötti hőmérséklettel és ${p} % csapadékvalószínűséggel. A fenti órás sáv megmutatja, a nap melyik szakaszára esik a meleg és az esetleges zápor — ez általában többet mond, mint önmagában a napi ingás.`,
+    faqTomorrowQ: (c) => `Milyen idő lesz holnap ${c} városában?`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Holnap ${c} városában ${cond} idő várható, ${tmin} és ${tmax} °C között, ${p} % csapadékvalószínűséggel. Az egy nappal előre szóló előrejelzés a legmegbízhatóbb, amit egy modell ad, így erre érdemes tervezni; az alábbi 16 napos nézet megmutatja, meddig tart ki a tendencia.`,
+    faqSourceQ: (c) => `Honnan származnak ${c} időjárási adatai?`,
+    faqSourceA: (c) => `A(z) ${c} városára vonatkozó előrejelzés a vezető globális időjárási modelleket — köztük az ECMWF-et és a GFS-t — egyesíti az Open-Meteón keresztül, kiegészítve a MET Norway modelljével ott, ahol annak nagyobb felbontású futása lefedi a területet. Ezek egyike sem egyetlen állomás leolvasása: az értékek magának ${c} városának a koordinátáira készülnek, és minden új modellfutással frissülnek.`,
   },
   da: {
     home: "Hjem",
@@ -1230,6 +1369,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `Kommer det til at regne i ${c} i dag?`,
     faqTempA: (c, t, cond, f) => `Det er i øjeblikket ${t}°C i ${c} — ${cond}${f != null ? `, og det føles som ${f}°C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Der er ${p}% risiko for regn i ${c} i dag, så det kan betale sig at have en paraply med.` : `Regn er usandsynligt i ${c} i dag — risikoen for nedbør er kun ${p}%, så det bør holde tørt.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `I dag er det ${cond} i ${c}, med temperaturer mellem ${tmin} og ${tmax} °C og ${p} % risiko for nedbør. Timestriben ovenfor viser, hvor på døgnet varmen og eventuelle byger falder, hvilket som regel siger mere end døgnets spænd alene.`,
+    faqTomorrowQ: (c) => `Hvordan bliver vejret i ${c} i morgen?`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `I morgen bliver det ${cond} i ${c}, med ${tmin} til ${tmax} °C og ${p} % risiko for nedbør. Prognosen et døgn frem er den mest pålidelige, en model giver, så den kan man planlægge efter; 16-dagesvisningen nedenfor viser, hvor længe tendensen holder.`,
+    faqSourceQ: (c) => `Hvor kommer vejrdataene for ${c} fra?`,
+    faqSourceA: (c) => `Prognosen for ${c} kombinerer de førende globale vejrmodeller — heriblandt ECMWF og GFS — via Open-Meteo, med MET Norway der, hvor deres højere opløste model dækker området. Intet af dette er en aflæsning fra én enkelt station: værdierne beregnes for ${c}s egne koordinater og opdateres ved hver ny modelkørsel.`,
   },
   sl: {
     home: "Domov",
@@ -1269,6 +1413,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `Bo danes v ${c} deževalo?`,
     faqTempA: (c, t, cond, f) => `Trenutno je v mestu ${c} ${t}°C — ${cond}${f != null ? `, občutek kot ${f}°C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Danes je v mestu ${c} ${p}% verjetnost dežja, zato je priporočljivo imeti dežnik pri roki.` : `Dež je danes v mestu ${c} malo verjeten — verjetnost padavin je le ${p}%, zato bo najverjetneje ostalo suho.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `Danes je v mestu ${c} ${cond}, s temperaturami med ${tmin} in ${tmax} °C ter ${p} % verjetnostjo padavin. Urni pas zgoraj pokaže, na kateri del dneva pade toplota in morebitne plohe — to običajno pove več kot sam dnevni razpon.`,
+    faqTomorrowQ: (c) => `Kakšno bo jutri vreme v mestu ${c}?`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Jutri bo v mestu ${c} ${cond}, od ${tmin} do ${tmax} °C, z ${p} % verjetnostjo padavin. Napoved za naslednji dan je najzanesljivejša, kar jih model da, zato se po njej splača načrtovati; 16-dnevni pogled spodaj pokaže, kako dolgo se trend drži.`,
+    faqSourceQ: (c) => `Od kod prihajajo vremenski podatki za mesto ${c}?`,
+    faqSourceA: (c) => `Napoved za mesto ${c} združuje vodilne globalne vremenske modele — med njimi ECMWF in GFS — prek Open-Meteo, z MET Norway tam, kjer njegov model z višjo ločljivostjo pokriva območje. Nič od tega ni odčitek ene same postaje: vrednosti se izračunajo za koordinate samega mesta ${c} in se osvežijo z vsakim novim zagonom modela.`,
   },
   lt: {
     home: "Pradžia",
@@ -1308,6 +1457,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `Ar mieste ${c} šiandien lis?`,
     faqTempA: (c, t, cond, f) => `Šiuo metu mieste ${c} yra ${t}°C — ${cond}${f != null ? `, o juntama kaip ${f}°C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Šiandien mieste ${c} lietaus tikimybė siekia ${p}%, todėl verta turėti skėtį po ranka.` : `Šiandien mieste ${c} lietus mažai tikėtinas — kritulių tikimybė tesiekia ${p}%, tad turėtų likti sausa.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `Šiandien mieste ${c} yra ${cond}, temperatūra nuo ${tmin} iki ${tmax} °C, kritulių tikimybė ${p} %. Valandų juosta aukščiau rodo, į kurią paros dalį patenka šiluma ir galimi lietūs — paprastai tai pasako daugiau nei paros amplitudė viena.`,
+    faqTomorrowQ: (c) => `Koks oras rytoj bus mieste ${c}?`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Rytoj mieste ${c} numatoma ${cond}, nuo ${tmin} iki ${tmax} °C, kritulių tikimybė ${p} %. Parai į priekį parengta prognozė yra patikimiausia, kokią modelis duoda, tad pagal ją verta planuoti; 16 dienų rodinys žemiau parodo, kiek ilgai tendencija laikosi.`,
+    faqSourceQ: (c) => `Iš kur gaunami miesto ${c} orų duomenys?`,
+    faqSourceA: (c) => `Miesto ${c} prognozė sujungia pirmaujančius pasaulinius orų modelius — tarp jų ECMWF ir GFS — per Open-Meteo, taip pat MET Norway ten, kur jo didesnės skiriamosios gebos modelis apima teritoriją. Nė viena reikšmė čia nėra vienos stoties rodmuo: viskas skaičiuojama paties miesto ${c} koordinatėms ir atnaujinama su kiekvienu nauju modelio paleidimu.`,
   },
   fa: {
     home: "خانه",
@@ -1347,6 +1501,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `آیا امروز در ${c} باران می‌بارد؟`,
     faqTempA: (c, t, cond, f) => `دمای کنونی در ${c} برابر ${t}°C است — ${cond}${f != null ? `، و دمای محسوس ${f}°C است` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `امروز ${p}% احتمال بارش در ${c} وجود دارد، بنابراین بهتر است چتری همراه داشته باشید.` : `بارش امروز در ${c} بعید است — احتمال بارش تنها ${p}% است، بنابراین هوا احتمالاً خشک می‌ماند.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `امروز در ${c} هوا ${cond} است، دما بین ${tmin} و ${tmax} درجه و احتمال بارش ${p} درصد. نوار ساعتی بالا نشان می‌دهد گرما و رگبارهای احتمالی در کدام بخش از روز قرار می‌گیرند — چیزی که معمولاً بیش از خودِ دامنهٔ روزانه اهمیت دارد.`,
+    faqTomorrowQ: (c) => `فردا هوای ${c} چگونه خواهد بود؟`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `فردا در ${c} هوا ${cond} پیش‌بینی می‌شود، بین ${tmin} و ${tmax} درجه با احتمال بارش ${p} درصد. پیش‌بینی یک‌روزه مطمئن‌ترین چیزی است که یک مدل ارائه می‌دهد، پس می‌توان بر پایهٔ آن برنامه ریخت؛ نمای ۱۶ روزهٔ پایین نشان می‌دهد روند تا کجا دوام می‌آورد.`,
+    faqSourceQ: (c) => `داده‌های هواشناسی ${c} از کجا می‌آید؟`,
+    faqSourceA: (c) => `پیش‌بینی ${c} مدل‌های جهانی پیشرو — از جمله ECMWF و GFS — را از طریق Open-Meteo ترکیب می‌کند و در جاهایی که مدل با تفکیک بالاتر MET Norway منطقه را پوشش می‌دهد از آن نیز بهره می‌گیرد. هیچ‌یک از این مقادیر قرائت یک ایستگاه نیست: همه برای مختصات خودِ ${c} محاسبه و با هر اجرای تازهٔ مدل به‌روز می‌شوند.`,
   },
   // Machine-first SEO languages assembled in seo-locales-extra.ts.
   ...EXTRA_SEO_DICTS,
