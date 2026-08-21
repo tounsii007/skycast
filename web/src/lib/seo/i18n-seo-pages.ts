@@ -690,8 +690,15 @@ const EN: Record<string, string> = {
   "outdoor.band.fair": "Fair",
   "outdoor.band.poor": "Poor",
   "outdoor.faq.bestQ": "What is the best outdoor activity in {city} today?",
-  "outdoor.faq.hikingQ": "Is it good weather for hiking in {city}?",
-  "outdoor.faq.hikingA": "Hiking scores {score}/100 in {city} today ({band}).",
+  "outdoor.faq.bestA": "{top} is the best bet in {city} today, scoring {topScore} out of 100 ({band}). It comes out ahead because {temp}, a {precip} chance of rain and wind at {wind} suit it better than the other four activities right now. The board above scores hiking, running, cycling, camping and grilling side by side, each with its own best day this week.",
+  "outdoor.faq.hikingQ": "Is it good weather for hiking in {city} today?",
+  "outdoor.faq.hikingA": "Hiking rates {score} out of 100 in {city} today, which counts as {band}. That rating comes from {temp}, a {precip} chance of precipitation and wind at {wind} — the three things that decide whether a trail is a pleasure or a slog. {bestDay} is the strongest hiking day of the coming week.",
+  "outdoor.faq.runningQ": "When is the best day to go running in {city} this week?",
+  "outdoor.faq.runningA": "{bestDay} is the best running day of the next seven in {city}; today running scores {score} out of 100 ({band}). Running is deliberately scored cooler than the other activities: its ideal window sits several degrees below what feels pleasant standing still, so a warm afternoon can rate lower for a run than for a barbecue.",
+  "outdoor.faq.scoreQ": "How is the outdoor score for {city} calculated?",
+  "outdoor.faq.scoreA": "Every activity gets its own 0–100 rating from the live forecast for {city}: how far the temperature sits from that activity's ideal range, the probability of precipitation, the wind speed and the cloud cover, weighted differently for each one. Above 70 is a good day to be outside; below 40 is worth waiting out.",
+  "outdoor.faq.weekQ": "Which day is best to be outdoors in {city} this week?",
+  "outdoor.faq.weekA": "It depends on the activity, which is why every one is scored for all seven days: in {city}, {top} peaks on {bestDay}. Scores more than about three days out follow the daily forecast rather than current conditions, so the later days firm up as they approach.",
   // Crawlable city indexes on the /hourly-weather and /travel-weather distributor pages — a
   // localized heading + intro per index, plus the region group labels.
   "dist.hourly.heading": "Hourly forecast by city",

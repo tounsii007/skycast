@@ -16,6 +16,7 @@ import { SITE_URL } from "@/lib/site";
 import { isSeoLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
 import { tstr } from "@/lib/i18n-server";
 import { trailLd, faqLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { compareFaq } from "@/lib/seo/compare-faq-i18n";
 import { SHOWCASE_PAIRS, SHOWCASE_CANONICAL, isIndexableComparePair, holidayComparePool, sampleHolidayCompare, holidayLabel, isrRotationSeed } from "@/lib/seo/compare-pairs";
 import { getClimateDirectCached } from "@/lib/seo/climate-cached";
 import { hasClimateData } from "@/lib/seo/climate-quality";
@@ -205,15 +206,30 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
     code: brief.weatherCode, precip: brief.precipProbMax, wind: brief.windSpeed, humidity: brief.humidity, uv: brief.uvIndexMax, score,
   });
 
-  // Localized FAQ + verdict for the JSON-LD — matches what the /<lang>/ page (and a crawler
-  // requesting it) renders, via the shared `cmp.*` translations.
+  // Localized FAQ for the JSON-LD — matches what the /<lang>/ page (and a crawler requesting
+  // it) renders. The `< 4` tie threshold is CompareView's, and has to stay in step with it.
   const winner = Math.abs(sa - sb) < 4 ? null : sa > sb ? { loc: aLoc, city: a } : { loc: bLoc, city: b };
-  const verdict = winner
-    ? interp(tstr(lang, "cmp.verdict"), { winner: winner.loc, sw: String(Math.max(sa, sb)), sl: String(Math.min(sa, sb)) })
-    : interp(tstr(lang, "cmp.tie"), { a: aLoc, b: bLoc, sa: String(sa), sb: String(sb) });
+  // Must mirror CompareView's rendered FAQ one-to-one (same four questions, same branch
+  // choices) — the FAQPage node may only list what the page actually shows.
+  const fq = compareFaq(lang);
+  const degC = (v: number) => `${round(v)}°C`;
   const faqs = [
-    { q: interp(tstr(lang, "cmp.faqQ1"), { a: aLoc, b: bLoc }), a: verdict },
-    { q: interp(tstr(lang, "cmp.faqQ2"), { a: aLoc, b: bLoc }), a: interp(tstr(lang, "cmp.faqA2"), { a: aLoc, b: bLoc, ta: `${round(ba.temperature)}°C`, tb: `${round(bb.temperature)}°C` }) },
+    {
+      q: interp(fq.qBetter, { a: aLoc, b: bLoc }),
+      a: winner
+        ? interp(fq.aBetterWin, { w: winner.loc, l: winner.city === a ? bLoc : aLoc, sw: String(Math.max(sa, sb)), sl: String(Math.min(sa, sb)) })
+        : interp(fq.aBetterTie, { a: aLoc, b: bLoc, sa: String(sa), sb: String(sb) }),
+    },
+    {
+      q: interp(fq.qTemp, { a: aLoc, b: bLoc }),
+      a: interp(Math.abs(ba.temperature - bb.temperature) < 0.5 ? fq.aTempSame : fq.aTempDiff, {
+        a: aLoc, b: bLoc, ta: degC(ba.temperature), tb: degC(bb.temperature),
+        fa: degC(ba.apparentTemperature), fb: degC(bb.apparentTemperature),
+        diff: degC(Math.abs(ba.temperature - bb.temperature)),
+      }),
+    },
+    { q: interp(fq.qHow, { a: aLoc, b: bLoc }), a: fq.aHow },
+    { q: interp(fq.qWhen, { a: aLoc, b: bLoc }), a: interp(fq.aWhen, { a: aLoc, b: bLoc }) },
   ];
   const ld = jsonLdScript([
     trailLd([{ name: tstr(lang, "nav.home"), url: `${prefix}/` }, { name: `${aLoc} vs ${bLoc}`, url: `${prefix}/weather-compare/${slug}` }]),

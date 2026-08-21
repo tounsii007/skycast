@@ -12,6 +12,7 @@ import { ArrowLeftRight, Check, CloudSun, Crown, Droplets, Globe2, Share2, SunMe
 import type { LucideIcon } from "lucide-react";
 import { compareShareText } from "@/lib/share";
 import { compareQA } from "@/lib/seo/compare-qa-i18n";
+import { compareFaq } from "@/lib/seo/compare-faq-i18n";
 import { compareMonth } from "@/lib/seo/compare-month-i18n";
 import { useLocale } from "@/lib/i18n";
 import { localePath } from "@/lib/seo-url";
@@ -217,9 +218,27 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
     : interp(t("cmp.tie"), { a: aName, b: bName, sa: fmtNum(a.score, tag), sb: fmtNum(b.score, tag) });
   const summary = `${interp(t("cmp.summary"), { a: aName, b: bName })} ${verdict}`;
 
+  // FAQ — four questions from the compare-detail table (compare-faq-i18n). It deliberately
+  // steers clear of the "key questions" block below (warmer / drier / calmer / lower UV /
+  // nicer overall) so the page does not answer the same intent twice. The server emits the
+  // SAME four as FAQPage JSON-LD in CompareDetailView; keep the two in step.
+  const fq = compareFaq(code);
   const faqs = [
-    { q: interp(t("cmp.faqQ1"), { a: aName, b: bName }), a: verdict },
-    { q: interp(t("cmp.faqQ2"), { a: aName, b: bName }), a: interp(t("cmp.faqA2"), { a: aName, b: bName, ta: tmp(a.temp), tb: tmp(b.temp) }) },
+    {
+      q: interp(fq.qBetter, { a: aName, b: bName }),
+      a: winner
+        ? interp(fq.aBetterWin, { w: localizedCity(winner.name, code), l: localizedCity((winner === a ? b : a).name, code), sw: fmtNum(Math.max(a.score, b.score), tag), sl: fmtNum(Math.min(a.score, b.score), tag) })
+        : interp(fq.aBetterTie, { a: aName, b: bName, sa: fmtNum(a.score, tag), sb: fmtNum(b.score, tag) }),
+    },
+    {
+      q: interp(fq.qTemp, { a: aName, b: bName }),
+      a: interp(Math.abs(a.temp - b.temp) < 0.5 ? fq.aTempSame : fq.aTempDiff, {
+        a: aName, b: bName, ta: tmp(a.temp), tb: tmp(b.temp),
+        fa: tmp(a.apparent), fb: tmp(b.apparent), diff: tmp(Math.abs(a.temp - b.temp)),
+      }),
+    },
+    { q: interp(fq.qHow, { a: aName, b: bName }), a: fq.aHow },
+    { q: interp(fq.qWhen, { a: aName, b: bName }), a: interp(fq.aWhen, { a: aName, b: bName }) },
   ];
 
   // "Key questions" enrichment — ONE page answers several related intents (warmer? less rain?

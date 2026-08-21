@@ -11,6 +11,7 @@ import { hasForecastData } from "@/lib/seo/data-quality";
 import { ACTIVITIES, activityScore, activityBand } from "@/lib/seo/activity-score";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
+import { fmtNum } from "@/lib/units";
 import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
 import { hasOutdoorLocale } from "@/lib/seo/outdoor-i18n";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
@@ -139,9 +140,24 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   const summary = p("outdoor.summary", { city: cityName, country, top: top.label, topScore: top.today, band: top.bandLabel });
 
   const aqiHref = basePath.replace("/weather/", "/air-quality/");
+
+  // FAQ — five questions, each answered in full sentences that name the driving values rather
+  // than restating a score. The first answer used to be the page lead verbatim, which made the
+  // block look fuller than it was without adding a single indexable sentence. Units are baked
+  // into the interpolated value (not the template) so no translation has to place them.
+  const n = (v: number, digits = 0) => fmtNum(v, bcp, { maximumFractionDigits: digits });
+  const [hiking, running] = items;
+  const cond = {
+    temp: `${n(c.temperature)} °C`,
+    precip: `${n(today ? today.precipitationProbability : 0)} %`,
+    wind: `${n(c.windSpeed)} km/h`,
+  };
   const faqs = [
-    { q: p("outdoor.faq.bestQ", { city: cityName }), a: summary },
-    { q: p("outdoor.faq.hikingQ", { city: cityName }), a: p("outdoor.faq.hikingA", { score: items[0].today, city: cityName, band: items[0].bandLabel }) },
+    { q: p("outdoor.faq.bestQ", { city: cityName }), a: p("outdoor.faq.bestA", { city: cityName, top: top.label, topScore: n(top.today), band: top.bandLabel, ...cond }) },
+    { q: p("outdoor.faq.hikingQ", { city: cityName }), a: p("outdoor.faq.hikingA", { city: cityName, score: n(hiking.today), band: hiking.bandLabel, bestDay: hiking.bestDayLabel, ...cond }) },
+    { q: p("outdoor.faq.runningQ", { city: cityName }), a: p("outdoor.faq.runningA", { city: cityName, score: n(running.today), band: running.bandLabel, bestDay: running.bestDayLabel }) },
+    { q: p("outdoor.faq.scoreQ", { city: cityName }), a: p("outdoor.faq.scoreA", { city: cityName }) },
+    { q: p("outdoor.faq.weekQ", { city: cityName }), a: p("outdoor.faq.weekA", { city: cityName, top: top.label, bestDay: top.bestDayLabel }) },
   ];
   const ld = jsonLdScript([
     trailLd([{ name: p("outdoor.home"), url: prefix || "/" }, { name: cityName, url: `${prefix}${basePath}` }, { name: p("outdoor.crumb"), url: `${prefix}${outdoorPath}` }]),
