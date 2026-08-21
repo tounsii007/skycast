@@ -55,6 +55,7 @@ export const zh: ClimateChangeDict = {
   future: {
     h1: "到 2050 年{city}的气候变化",
     lead: "到 2031–2050 年，{country}{city}相较 1991–2020 年基准预计将升温约 {delta} °C——属{category}升温——每年将增加 {hotDays} 个高温日，年降水量变化约为 {precipPct}。基于一个 {models} 模式气候集合。",
+    context: ["变化在一年中并不均匀：升温最明显的是{season}，达{seasonDelta} °C，而霜夜每年变化{frostDelta}。制冷需求变化{cddPct}，供暖需求变化{hddPct}——两者相加，才是{city}的建筑真正感受到的。", "在年度数字之下，{city}逐季变化：{season}为{seasonDelta} °C，每年热带夜{tropDelta}、霜夜{frostDelta}。制冷需求变化{cddPct}，供暖需求变化{hddPct}。"],
     headlineWarming: "2031–2050 年预估升温",
     vsBaseline: "相对 1991–2020",
     modelRangeLine: "模式范围 {low}°C 至 {high}°C · {models} 个模式中 {pct}% 一致 · {category}升温",
@@ -72,6 +73,7 @@ export const zh: ClimateChangeDict = {
   temperature: {
     h1: "{city}会升温多少？",
     lead: "到 2031–2050 年，{country}{city}相较 1991–2020 年基准预计将升温约 {delta} °C——属{category}升温，其中{season}升幅最大。基于一个 {models} 模式气候集合。",
+    context: ["以绝对值计，年平均气温从{baseAbs} °C升至{futAbs} °C。退得最快的是一年中的寒冷一端：每年霜夜{frostDelta}、冰冻日{iceDelta}，而高温日为{hotDelta}。", "这是整年的位移，而不只是更热的夏天——年平均从{baseAbs} °C到{futAbs} °C，每年霜夜{frostDelta}、冰冻日{iceDelta}、高温日{hotDelta}。"],
     headline: "2031–2050 年年升温",
     agreeLine: "{models} 个模式中 {pct}% 一致 · {category}升温",
     stripesNote: "每条色带 = 相对 1991–2020 年平均值的一年",
@@ -91,6 +93,7 @@ export const zh: ClimateChangeDict = {
   heatRisk: {
     h1: "{city}未来的高温风险",
     lead: "到 2031–2050 年，{country}{city}每年预计将出现约 {hotFut} 个高温日（高于 30 °C）和 {tropFut} 个热带夜（高于 20 °C）——高于 1991–2020 年基准的 {hotBase} 个和 {tropBase} 个。预估高温暴露程度：{heatClass}。基于一个 {models} 模式集合。",
+    context: ["压力落在夜间的程度不亚于白天，因此制冷需求变化{cddPct}，而供暖需求变动{hddPct}。霜夜每年变化{frostDelta}，冰冻日变化{iceDelta}，寒季不再抵消暖季。", "让这一暴露水平变得沉重的是夜晚：制冷需求{cddPct}对供暖需求{hddPct}，每年{frostDelta}个霜夜——{city}的一年在炎热的一半扩张时失去了寒冷的压舱物。"],
     exposureLabel: "2031–2050 年预估高温暴露程度",
     exposureIn: "在{city}，{note}。",
     hotDaysUnit: "高温日 / 年",
@@ -109,6 +112,7 @@ export const zh: ClimateChangeDict = {
   rainfall: {
     h1: "{city}会变得更湿还是更干？",
     lead: "到 2031–2050 年，{country}{city}预计将变得{direction}：年降水量变化约 {annPct}（{base} → {fut} mm/年），而强降雨日每年变化 {heavyDelta} 个。即便年总量几乎不变，季节间的分配也会发生改变。基于一个 {models} 模式集合。",
+    context: ["一年中雨水何时落下，与落下多少同样重要：{seasonList}。全年最大日降水量变化{rxDelta} mm，因此相近的年总量可能以更少但更猛的暴雨到来。", "{city}的季节分布为{seasonList}——而全年最大日降水量变化{rxDelta} mm，说明强度与总量各走各的。"],
     headline: "2031–2050 年年降水量",
     directionLine: "{direction} · {models} 个模式中 {pct}% 在方向上一致",
     seasonShift: "季节性降水变化",

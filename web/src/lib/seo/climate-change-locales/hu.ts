@@ -55,6 +55,7 @@ export const hu: ClimateChangeDict = {
   future: {
     h1: "Éghajlatváltozás {city} városában 2050-ig",
     lead: "2031–2050-re {city} ({country}) várhatóan körülbelül {delta} °C-kal melegszik az 1991–2020 közötti referenciaidőszakhoz képest — {category} felmelegedés —, évente {hotDays} hőségnappal többel és körülbelül {precipPct}-os éves csapadékváltozással. Egy {models} modellből álló éghajlati sokaság alapján.",
+    context: ["A változás nem oszlik el egyenletesen az évben: leginkább {season} melegszik, {seasonDelta} °C-kal, míg a fagyos éjszakák száma évente {frostDelta} értékkel változik. A hűtési igény {cddPct}, a fűtési igény {hddPct} mértékben mozdul el — együtt ez az, amit egy épület itt: {city} valóban megérez.", "Az éves szám mögött {city} évszakról évszakra tolódik: {seasonDelta} °C {season} idején, évente {tropDelta} trópusi éjszaka és {frostDelta} fagyos éjszaka. A hűtési igény {cddPct}, a fűtési igény {hddPct} mértékben változik."],
     headlineWarming: "Becsült felmelegedés 2031–2050-re",
     vsBaseline: "az 1991–2020 időszakhoz képest",
     modelRangeLine: "Modelltartomány {low}°C-tól {high}°C-ig · a {models} modell {pct}%-a egyetért · {category} felmelegedés",
@@ -72,6 +73,7 @@ export const hu: ClimateChangeDict = {
   temperature: {
     h1: "Mennyivel lesz melegebb {city}?",
     lead: "2031–2050-re {city} ({country}) várhatóan körülbelül {delta} °C-kal lesz melegebb az 1991–2020 közötti referenciaidőszaknál — {category} felmelegedés, a legerősebb emelkedéssel {season} idején. Egy {models} modellből álló éghajlati sokaság alapján.",
+    context: ["Abszolút értékben az évi átlag {baseAbs} °C-ról {futAbs} °C-ra emelkedik. Az év hideg vége enged a leggyorsabban: évente {frostDelta} fagyos éjszaka és {iceDelta} zord nap, szemben {hotDelta} hőségnappal.", "Ez az egész év elmozdulása, nem pusztán egy forróbb nyár — {baseAbs} °C-ról {futAbs} °C-ra az évi átlagban, évente {frostDelta} fagyos éjszakával, {iceDelta} zord nappal és {hotDelta} hőségnappal."],
     headline: "Éves felmelegedés 2031–2050-re",
     agreeLine: "a {models} modell {pct}%-a egyetért · {category} felmelegedés",
     stripesNote: "Minden sáv = egy év az 1991–2020 közötti átlaghoz viszonyítva",
@@ -91,6 +93,7 @@ export const hu: ClimateChangeDict = {
   heatRisk: {
     h1: "Jövőbeli hőségkockázat {city} városában",
     lead: "2031–2050-re {city} ({country}) várhatóan évente körülbelül {hotFut} hőségnapot (30 °C felett) és {tropFut} trópusi éjszakát (20 °C felett) él meg — szemben az 1991–2020 közötti referenciaidőszak {hotBase} és {tropBase} értékével. Becsült hőségterhelés: {heatClass}. Egy {models} modellből álló sokaság alapján.",
+    context: ["A terhelés ugyanúgy az éjszakákra esik, mint a nappalokra, ezért mozdul el a hűtési igény {cddPct}, miközben a fűtési igény {hddPct} mértékben változik. A fagyos éjszakák évente {frostDelta}, a zord napok {iceDelta} értékkel változnak, így a hideg évszak már nem ellensúlyozza a meleget.", "Ezt a terhelési szintet az éjszakák teszik nehézzé: {cddPct} hűtési igény {hddPct} fűtési igénnyel szemben, és évente {frostDelta} fagyos éjszaka — az év itt: {city} elveszíti hideg ballasztját, miközben forró fele növekszik."],
     exposureLabel: "Becsült hőségterhelés 2031–2050-re",
     exposureIn: "{city} városában {note}.",
     hotDaysUnit: "hőségnap / év",
@@ -109,6 +112,7 @@ export const hu: ClimateChangeDict = {
   rainfall: {
     h1: "Csapadékosabb vagy szárazabb lesz {city}?",
     lead: "2031–2050-re {city} ({country}) várhatóan {direction} lesz: az éves csapadék körülbelül {annPct}-kal változik ({base} → {fut} mm/év), miközben a nagy esőzésű napok évente {heavyDelta}-val változnak. Az évszakos eloszlás akkor is eltolódik, amikor az éves összeg alig mozdul. Egy {models} modellből álló sokaság alapján.",
+    context: ["Az, hogy az év mely szakában esik az eső, ugyanannyit nyom a latban, mint a mennyisége: {seasonList}. Az év legcsapadékosabb napja {rxDelta} mm-rel változik, így hasonló éves összeg kevesebb, de hevesebb zápor formájában is megérkezhet.", "A(z) {city} évszakos megoszlása így alakul: {seasonList} — és mivel az év legcsapadékosabb napja {rxDelta} mm-rel változik, az intenzitás az összegtől függetlenül mozog."],
     headline: "Éves csapadék 2031–2050-re",
     directionLine: "{direction} · a {models} modell {pct}%-a egyetért az irányban",
     seasonShift: "Évszakos csapadékeltolódás",

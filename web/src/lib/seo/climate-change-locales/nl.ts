@@ -55,6 +55,7 @@ export const nl: ClimateChangeDict = {
   future: {
     h1: "Klimaatverandering in {city} tegen 2050",
     lead: "Tegen 2031–2050 zal {city}, {country} naar verwachting ongeveer {delta} °C opwarmen ten opzichte van de referentieperiode 1991–2020 — {category} opwarming — met {hotDays} extra hete dagen per jaar en een verandering van de jaarlijkse neerslag van ongeveer {precipPct}. Op basis van een klimaatensemble van {models} modellen.",
+    context: ["De verandering is niet gelijkmatig over het jaar verdeeld: {season} warmt het sterkst op, met {seasonDelta} °C, terwijl het aantal vorstnachten met {frostDelta} per jaar verschuift. De koelvraag verandert met {cddPct} en de warmtevraag met {hddPct} — samen is dat wat een gebouw in {city} daadwerkelijk merkt.", "Onder het jaarcijfer verschuift {city} seizoen voor seizoen: {seasonDelta} °C in {season}, {tropDelta} tropennachten en {frostDelta} vorstnachten per jaar. De koelvraag verandert met {cddPct}, de warmtevraag met {hddPct}."],
     headlineWarming: "Geprojecteerde opwarming tegen 2031–2050",
     vsBaseline: "t.o.v. 1991–2020",
     modelRangeLine: "Modelbereik {low}°C tot {high}°C · {pct}% van de {models} modellen eens · {category} opwarming",
@@ -72,6 +73,7 @@ export const nl: ClimateChangeDict = {
   temperature: {
     h1: "Hoeveel warmer wordt {city}?",
     lead: "Tegen 2031–2050 zal {city}, {country} naar verwachting ongeveer {delta} °C warmer zijn dan de referentieperiode 1991–2020 — {category} opwarming, met de sterkste stijging in {season}. Op basis van een klimaatensemble van {models} modellen.",
+    context: ["In absolute cijfers gaat het jaargemiddelde van {baseAbs} °C naar {futAbs} °C. Het koude uiteinde van het jaar wijkt het snelst: {frostDelta} vorstnachten en {iceDelta} ijsdagen per jaar, tegenover {hotDelta} hete dagen.", "Dit is een verschuiving van het hele jaar en niet alleen een hetere zomer — {baseAbs} °C naar {futAbs} °C in het jaargemiddelde, met {frostDelta} vorstnachten, {iceDelta} ijsdagen en {hotDelta} hete dagen per jaar."],
     headline: "Jaarlijkse opwarming tegen 2031–2050",
     agreeLine: "{pct}% van de {models} modellen eens · {category} opwarming",
     stripesNote: "Elke streep = één jaar t.o.v. het gemiddelde van 1991–2020",
@@ -91,6 +93,7 @@ export const nl: ClimateChangeDict = {
   heatRisk: {
     h1: "Toekomstig hitterisico in {city}",
     lead: "Tegen 2031–2050 krijgt {city}, {country} naar verwachting ongeveer {hotFut} hete dagen (boven 30 °C) en {tropFut} tropische nachten (boven 20 °C) per jaar — tegenover {hotBase} en {tropBase} in de referentieperiode 1991–2020. Geprojecteerde hittebelasting: {heatClass}. Op basis van een ensemble van {models} modellen.",
+    context: ["De belasting ligt evenzeer op de nachten als op de dagen; daarom verandert de koelvraag met {cddPct} terwijl de warmtevraag met {hddPct} meebeweegt. Vorstnachten verschuiven met {frostDelta} per jaar en ijsdagen met {iceDelta}, zodat het koude seizoen het warme niet langer compenseert.", "Wat dit niveau van blootstelling zwaar maakt, zijn de nachten: een koelvraag van {cddPct} tegenover een warmtevraag van {hddPct}, en {frostDelta} vorstnachten per jaar — het jaar in {city} verliest zijn koude ballast terwijl de hete helft groeit."],
     exposureLabel: "Geprojecteerde hittebelasting tegen 2031–2050",
     exposureIn: "In {city} geldt: {note}.",
     hotDaysUnit: "hete dagen / jaar",
@@ -109,6 +112,7 @@ export const nl: ClimateChangeDict = {
   rainfall: {
     h1: "Wordt {city} natter of droger?",
     lead: "Tegen 2031–2050 wordt {city}, {country} naar verwachting {direction}: de jaarlijkse neerslag verandert met ongeveer {annPct} ({base} → {fut} mm/jaar), terwijl de dagen met zware buien met {heavyDelta} per jaar veranderen. De verdeling over de seizoenen verschuift zelfs waar het jaartotaal nauwelijks beweegt. Op basis van een ensemble van {models} modellen.",
+    context: ["Wanneer de regen in het jaar valt, telt net zo zwaar als hoeveel er valt: {seasonList}. De natste dag van het jaar verandert met {rxDelta} mm, zodat eenzelfde jaartotaal in minder maar hardere buien kan aankomen.", "De seizoensverdeling voor {city} is {seasonList} — en omdat de natste dag van het jaar met {rxDelta} mm verandert, beweegt de intensiteit los van het totaal."],
     headline: "Jaarlijkse neerslag tegen 2031–2050",
     directionLine: "{direction} · {pct}% van de {models} modellen eens over de richting",
     seasonShift: "Verschuiving van neerslag per seizoen",

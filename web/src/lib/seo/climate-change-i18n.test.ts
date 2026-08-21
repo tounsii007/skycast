@@ -38,10 +38,13 @@ describe("buildContent — no placeholder survives (EN)", () => {
     expect(proj).toBeTruthy();
     for (const seg of SEGS) {
       const c = buildContent(seg, city, "Germany", proj, EN_DICT, "en");
-      const blob = [c.h1, c.lead, ...c.faqs.flatMap((f) => [f.q, f.a])].join(" ⋄ ");
+      const blob = [c.h1, c.lead, c.context, ...c.faqs.flatMap((f) => [f.q, f.a])].join(" ⋄ ");
       expect(hasLeftoverToken(blob), `${seg}: leftover {token} in "${blob}"`).toBe(false);
       expect(c.h1.length).toBeGreaterThan(3);
       expect(c.faqs.length).toBe(4);
+      // The context paragraph is the per-city uniqueness signal on these pages — it must be real
+      // prose, not an empty slot, on every sub-page.
+      expect(c.context.length, `${seg}: empty context paragraph`).toBeGreaterThan(80);
     }
   });
 });
@@ -96,5 +99,41 @@ describe("translation dictionaries stay structurally identical to EN", () => {
     expect(hasClimateLocale("en")).toBe(false); // en is the source, not a CLIMATE_CHANGE_DICT entry
     const zz = getClimateDict("zz");
     expect(zz).toBe(EN_DICT);
+  });
+});
+
+describe("climate sub-pages carry per-city context prose", () => {
+  // These four sub-pages were the most duplicated content views on the site (sibling similarity
+  // 0.81-0.85, measured live 21.08.2026): ~500 text units per page of which only 40-50 differed,
+  // and those only by an interpolated number. The context paragraph is the fix — two variants per
+  // sub-page and language, selected from the city name, each stating facts the lead does not.
+  const cityOf = (name: string, cc = "DE") =>
+    ({ name, countryCode: cc, lat: 52.5, lon: 13.4, pop: 100000 }) as unknown as City;
+
+  it("uses both variants across a realistic set of cities", () => {
+    for (const seg of SEGS) {
+      const seen = new Set<string>();
+      for (let i = 0; i < 200; i++) {
+        const c = buildContent(seg, cityOf(`City${i}`), "Germany", proj, EN_DICT, "en");
+        // Strip the interpolated values so what is compared is the VARIANT, not the numbers.
+        seen.add(c.context.replace(/[\d.,+−%°]+/g, "#").replace(/City\d+/g, "§"));
+      }
+      expect(seen.size, `${seg}: only one context variant is ever selected`).toBe(2);
+    }
+  });
+
+  it("keeps the variant stable for a given city", () => {
+    for (const seg of SEGS) {
+      const a = buildContent(seg, cityOf("Bremen"), "Germany", proj, EN_DICT, "en").context;
+      const b = buildContent(seg, cityOf("Bremen"), "Germany", proj, EN_DICT, "en").context;
+      expect(a).toBe(b);
+    }
+  });
+
+  it("never repeats the lead verbatim", () => {
+    for (const seg of SEGS) {
+      const c = buildContent(seg, cityOf("Bremen"), "Germany", proj, EN_DICT, "en");
+      expect(c.context).not.toBe(c.lead);
+    }
   });
 });

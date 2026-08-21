@@ -72,12 +72,19 @@ export interface ClimateChangeDict {
   /** the four pages */
   future: {
     h1: string; lead: string;
+    /** Two variants of the per-city CONTEXT paragraph shown under the lead. Required, so a new
+     *  language cannot ship without it: these four paragraphs are what separates one city's
+     *  climate sub-page from the next (measured 21.08.2026: 0.81-0.85 sibling similarity, the
+     *  highest of any content view on the site). Each variant must state facts the lead does
+     *  NOT already carry. */
+    context: [string, string];
     headlineWarming: string; vsBaseline: string; modelRangeLine: string;
     whatChanges: string; trajectoryTitle: string; trajectoryNote: string; seasonTitle: string;
     faq: Array<{ q: string; a: string }>;
   };
   temperature: {
     h1: string; lead: string;
+    context: [string, string];
     headline: string; agreeLine: string; stripesNote: string;
     trajectoryTitle: string; seasonTitle: string; seasonTable: string;
     agreeTitle: string; agreeBody: string; bringsTitle: string;
@@ -85,12 +92,14 @@ export interface ClimateChangeDict {
   };
   heatRisk: {
     h1: string; lead: string;
+    context: [string, string];
     exposureLabel: string; exposureIn: string; hotDaysUnit: string; nightsUnit: string;
     typicalYear: string; indicators: string; agreeTitle: string; agreeBody: string;
     faq: Array<{ q: string; a: string }>;
   };
   rainfall: {
     h1: string; lead: string;
+    context: [string, string];
     headline: string; directionLine: string; seasonShift: string; seasonShiftNote: string;
     indicators: string; totalVsIntensity: string; totalVsIntensityNote: string;
     wetter: string; drier: string; aboutSame: string;
@@ -155,6 +164,7 @@ export const EN_DICT: ClimateChangeDict = {
   future: {
     h1: "Climate change in {city} by 2050",
     lead: "By 2031–2050, {city}, {country} is projected to warm by about {delta} °C versus the 1991–2020 baseline — {category} warming — with {hotDays} more hot days a year and an annual rainfall change of about {precipPct}. Based on a {models}-model climate ensemble.",
+    context: ["The change is not spread evenly through the year: {season} warms most, by {seasonDelta} °C, while frost nights change by {frostDelta} a year. Cooling demand moves by {cddPct} and heating demand by {hddPct} — together, those two are what a building in {city} actually feels.", "Underneath the annual figure, {city} shifts season by season: {seasonDelta} °C in {season}, {tropDelta} tropical nights and {frostDelta} frost nights a year. Cooling demand changes by {cddPct}, heating demand by {hddPct}."],
     headlineWarming: "Projected warming by 2031–2050",
     vsBaseline: "vs 1991–2020",
     modelRangeLine: "Model range {low}°C to {high}°C · {pct}% of {models} models agree · {category} warming",
@@ -172,6 +182,7 @@ export const EN_DICT: ClimateChangeDict = {
   temperature: {
     h1: "How much warmer will {city} get?",
     lead: "By 2031–2050, {city}, {country} is projected to be about {delta} °C warmer than the 1991–2020 baseline — {category} warming, with the strongest rise in {season}. Based on a {models}-model climate ensemble.",
+    context: ["In absolute terms the annual mean moves from {baseAbs} °C to {futAbs} °C. The cold end of the year gives way fastest: {frostDelta} frost nights and {iceDelta} ice days a year, against {hotDelta} hot days.", "This is a shift of the whole year rather than a hotter summer alone — {baseAbs} °C to {futAbs} °C in the annual mean, with {frostDelta} frost nights, {iceDelta} ice days and {hotDelta} hot days a year."],
     headline: "Annual warming by 2031–2050",
     agreeLine: "{pct}% of {models} models agree · {category} warming",
     stripesNote: "Each stripe = one year vs the 1991–2020 mean",
@@ -191,6 +202,7 @@ export const EN_DICT: ClimateChangeDict = {
   heatRisk: {
     h1: "Future heat risk in {city}",
     lead: "By 2031–2050, {city}, {country} is projected to see about {hotFut} hot days (above 30 °C) and {tropFut} tropical nights (above 20 °C) a year — up from {hotBase} and {tropBase} in the 1991–2020 baseline. Projected heat exposure: {heatClass}. Based on a {models}-model ensemble.",
+    context: ["The strain falls on the nights as much as the days, which is why cooling demand changes by {cddPct} while heating demand moves {hddPct}. Frost nights change by {frostDelta} a year and ice days by {iceDelta}, so the cold season stops offsetting the warm one.", "What makes this level of exposure hard is the nights: cooling demand at {cddPct} against heating demand at {hddPct}, and {frostDelta} frost nights a year — the year in {city} loses its cold ballast as its hot half grows."],
     exposureLabel: "Projected heat exposure by 2031–2050",
     exposureIn: "In {city}, {note}.",
     hotDaysUnit: "hot days / yr",
@@ -209,6 +221,7 @@ export const EN_DICT: ClimateChangeDict = {
   rainfall: {
     h1: "Will {city} get wetter or drier?",
     lead: "By 2031–2050, {city}, {country} is projected to become {direction}: annual rainfall changes by about {annPct} ({base} → {fut} mm/yr), while heavy-downpour days change by {heavyDelta} per year. The seasonal balance shifts even where the annual total barely moves. Based on a {models}-model ensemble.",
+    context: ["Where the year's rain falls matters as much as how much of it there is: {seasonList}. The wettest day of the year changes by {rxDelta} mm, so a similar annual total can arrive in fewer, harder bursts.", "The seasonal split for {city} runs {seasonList} — and with the wettest day of the year changing by {rxDelta} mm, intensity moves independently of the total."],
     headline: "Annual rainfall by 2031–2050",
     directionLine: "{direction} · {pct}% of {models} models agree on the direction",
     seasonShift: "Seasonal rainfall shift",

@@ -55,6 +55,7 @@ export const hr: ClimateChangeDict = {
   future: {
     h1: "Klimatske promjene u gradu {city} do 2050.",
     lead: "Do 2031–2050. predviđa se da će se {city}, {country} zagrijati za otprilike {delta} °C u odnosu na referentno razdoblje 1991–2020. — {category} zatopljenje — uz {hotDays} više vrućih dana godišnje i godišnju promjenu količine oborina od otprilike {precipPct}. Na temelju klimatskog ansambla od {models} modela.",
+    context: ["Promjena se tijekom godine ne raspoređuje ravnomjerno: najviše se zagrijava {season}, za {seasonDelta} °C, dok se broj noći s mrazom mijenja za {frostDelta} godišnje. Potreba za hlađenjem mijenja se za {cddPct}, a potreba za grijanjem za {hddPct} — zajedno je to ono što zgrada u gradu {city} zaista osjeti.", "Ispod godišnje brojke {city} se pomiče sezonu po sezonu: {seasonDelta} °C u razdoblju {season}, {tropDelta} tropskih noći i {frostDelta} noći s mrazom godišnje. Potreba za hlađenjem mijenja se za {cddPct}, potreba za grijanjem za {hddPct}."],
     headlineWarming: "Projicirano zatopljenje do 2031–2050.",
     vsBaseline: "u odnosu na 1991–2020.",
     modelRangeLine: "Raspon modela {low}°C do {high}°C · {pct}% od {models} modela slaže se · {category} zatopljenje",
@@ -72,6 +73,7 @@ export const hr: ClimateChangeDict = {
   temperature: {
     h1: "Koliko će toplije biti u gradu {city}?",
     lead: "Do 2031–2050. predviđa se da će {city}, {country} biti otprilike {delta} °C topliji od referentnog razdoblja 1991–2020. — {category} zatopljenje, s najizraženijim porastom u razdoblju {season}. Na temelju klimatskog ansambla od {models} modela.",
+    context: ["U apsolutnim brojkama godišnji prosjek prelazi s {baseAbs} °C na {futAbs} °C. Najbrže popušta hladni kraj godine: {frostDelta} noći s mrazom i {iceDelta} ledenih dana godišnje, naspram {hotDelta} vrućih dana.", "Riječ je o pomaku cijele godine, a ne samo o vrućem ljetu — s {baseAbs} °C na {futAbs} °C u godišnjem prosjeku, uz {frostDelta} noći s mrazom, {iceDelta} ledenih dana i {hotDelta} vrućih dana godišnje."],
     headline: "Godišnje zatopljenje do 2031–2050.",
     agreeLine: "{pct}% od {models} modela slaže se · {category} zatopljenje",
     stripesNote: "Svaka pruga = jedna godina u odnosu na prosjek 1991–2020.",
@@ -91,6 +93,7 @@ export const hr: ClimateChangeDict = {
   heatRisk: {
     h1: "Budući rizik od vrućina u gradu {city}",
     lead: "Do 2031–2050. predviđa se da će {city}, {country} imati otprilike {hotFut} vrućih dana (iznad 30 °C) i {tropFut} tropskih noći (iznad 20 °C) godišnje — u porastu s {hotBase} i {tropBase} u referentnom razdoblju 1991–2020. Projicirana izloženost vrućini: {heatClass}. Na temelju ansambla od {models} modela.",
+    context: ["Opterećenje pada na noći jednako kao i na dane, pa se zato potreba za hlađenjem mijenja za {cddPct}, dok se potreba za grijanjem pomiče za {hddPct}. Noći s mrazom mijenjaju se za {frostDelta} godišnje, a ledeni dani za {iceDelta}, pa hladni dio godine više ne uravnotežuje topli.", "Ovu razinu izloženosti teškom čine noći: potreba za hlađenjem {cddPct} naspram {hddPct} za grijanje i {frostDelta} noći s mrazom godišnje — godina u gradu {city} gubi svoj hladni balast dok njezina vruća polovica raste."],
     exposureLabel: "Projicirana izloženost vrućini do 2031–2050.",
     exposureIn: "U gradu {city}, {note}.",
     hotDaysUnit: "vrući dani / god.",
@@ -109,6 +112,7 @@ export const hr: ClimateChangeDict = {
   rainfall: {
     h1: "Hoće li {city} postati vlažniji ili suši?",
     lead: "Do 2031–2050. predviđa se da će {city}, {country} postati {direction}: godišnja količina oborina mijenja se za otprilike {annPct} ({base} → {fut} mm/god.), dok se dani s obilnim pljuskovima mijenjaju za {heavyDelta} godišnje. Sezonska se ravnoteža pomiče čak i ondje gdje se godišnji zbroj jedva mijenja. Na temelju ansambla od {models} modela.",
+    context: ["Kada tijekom godine padne kiša važno je koliko i to koliko je padne: {seasonList}. Najkišniji dan u godini mijenja se za {rxDelta} mm, pa slična godišnja količina može stići u manje, ali žešćih pljuskova.", "Sezonska raspodjela za {city} izgleda ovako: {seasonList} — a kako se najkišniji dan u godini mijenja za {rxDelta} mm, intenzitet se kreće neovisno o ukupnoj količini."],
     headline: "Godišnja količina oborina do 2031–2050.",
     directionLine: "{direction} · {pct}% od {models} modela slaže se oko smjera",
     seasonShift: "Sezonski pomak oborina",

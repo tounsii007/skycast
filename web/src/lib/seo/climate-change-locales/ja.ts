@@ -55,6 +55,7 @@ export const ja: ClimateChangeDict = {
   future: {
     h1: "2050年までの{city}の気候変動",
     lead: "2031–2050年までに、{country}の{city}は1991–2020年の基準期間と比べて約{delta}°Cの昇温が予測されており（{category}な昇温）、真夏日は年間{hotDays}日増加し、年間降水量は約{precipPct}変化します。{models}個のモデルによる気候アンサンブルに基づきます。",
+    context: ["変化は一年に均等には配分されません。最も暖まるのは{season}で{seasonDelta} °C、一方で霜の夜は年間{frostDelta}変わります。冷房需要は{cddPct}、暖房需要は{hddPct}動き、この二つを合わせたものが{city}の建物が実際に感じる変化です。", "年間の数字の裏で、{city}は季節ごとに姿を変えます。{season}に{seasonDelta} °C、年間で熱帯夜{tropDelta}、霜の夜{frostDelta}。冷房需要は{cddPct}、暖房需要は{hddPct}変化します。"],
     headlineWarming: "2031–2050年までの予測昇温",
     vsBaseline: "1991–2020年比",
     modelRangeLine: "モデル範囲 {low}°C〜{high}°C · {models}モデル中{pct}%が一致 · {category}な昇温",
@@ -72,6 +73,7 @@ export const ja: ClimateChangeDict = {
   temperature: {
     h1: "{city}はどれくらい暖かくなりますか？",
     lead: "2031–2050年までに、{country}の{city}は1991–2020年の基準期間より約{delta}°C暖かくなると予測されます。{category}な昇温で、上昇が最も大きいのは{season}です。{models}個のモデルによる気候アンサンブルに基づきます。",
+    context: ["絶対値では、年平均気温が{baseAbs} °Cから{futAbs} °Cへ移ります。最も速く後退するのは一年の寒い側で、年間の霜の夜が{frostDelta}、真冬日が{iceDelta}、これに対して猛暑日は{hotDelta}です。", "これは夏が暑くなるだけでなく、一年全体がずれる変化です。年平均は{baseAbs} °Cから{futAbs} °Cへ、年間で霜の夜{frostDelta}、真冬日{iceDelta}、猛暑日{hotDelta}となります。"],
     headline: "2031–2050年までの年間昇温",
     agreeLine: "{models}モデル中{pct}%が一致 · {category}な昇温",
     stripesNote: "各ストライプ = 1991–2020年平均に対する1年分",
@@ -91,6 +93,7 @@ export const ja: ClimateChangeDict = {
   heatRisk: {
     h1: "{city}の将来の高温リスク",
     lead: "2031–2050年までに、{country}の{city}では真夏日（30°C超）が年間約{hotFut}日、熱帯夜（20°C超）が{tropFut}日になると予測されます。1991–2020年の基準期間の{hotBase}日と{tropBase}日からの増加です。予測される高温曝露: {heatClass}。{models}個のモデルによるアンサンブルに基づきます。",
+    context: ["負荷は昼と同じだけ夜にもかかります。だからこそ冷房需要は{cddPct}変わり、暖房需要は{hddPct}動きます。霜の夜は年間{frostDelta}、真冬日は{iceDelta}変化し、寒い季節が暑い季節を相殺しなくなります。", "この水準の負荷を重くしているのは夜です。冷房需要{cddPct}に対して暖房需要{hddPct}、年間{frostDelta}の霜の夜——{city}の一年は、暑い半分が広がる一方で冷たい重しを失っていきます。"],
     exposureLabel: "2031–2050年までの予測高温曝露",
     exposureIn: "{city}では、{note}。",
     hotDaysUnit: "真夏日 / 年",
@@ -109,6 +112,7 @@ export const ja: ClimateChangeDict = {
   rainfall: {
     h1: "{city}は多雨になりますか、少雨になりますか？",
     lead: "2031–2050年までに、{country}の{city}は{direction}になると予測されます。年間降水量は約{annPct}変化し（{base} → {fut} mm/年）、大雨日は年間{heavyDelta}変化します。年間合計がほとんど動かない場合でも、季節ごとのバランスは変化します。{models}個のモデルによるアンサンブルに基づきます。",
+    context: ["一年のどの時期に雨が降るかは、降る量と同じくらい重要です：{seasonList}。年間で最も雨の多い日は{rxDelta} mm変わるため、同程度の年降水量でも、より少なく激しい降り方で到達することがあります。", "{city}の季節配分は{seasonList}です。年間で最も雨の多い日が{rxDelta} mm変わるため、強度は総量とは別に動きます。"],
     headline: "2031–2050年までの年間降水量",
     directionLine: "{direction} · {models}モデル中{pct}%が方向で一致",
     seasonShift: "季節降水量の変化",

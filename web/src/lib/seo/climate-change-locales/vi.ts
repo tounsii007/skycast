@@ -55,6 +55,7 @@ export const vi: ClimateChangeDict = {
   future: {
     h1: "Biến đổi khí hậu tại {city} đến năm 2050",
     lead: "Đến giai đoạn 2031–2050, {city}, {country} được dự tính ấm lên khoảng {delta} °C so với nền tham chiếu 1991–2020 — mức ấm lên {category} — với thêm {hotDays} ngày nóng mỗi năm và lượng mưa năm thay đổi khoảng {precipPct}. Dựa trên một tổ hợp khí hậu gồm {models} mô hình.",
+    context: ["Mức thay đổi không trải đều trong năm: ấm lên nhiều nhất là {season}, với {seasonDelta} °C, trong khi số đêm sương giá đổi {frostDelta} mỗi năm. Nhu cầu làm mát đổi {cddPct} và nhu cầu sưởi đổi {hddPct} — cộng lại, đó mới là điều một tòa nhà ở {city} thực sự cảm nhận.", "Dưới con số cả năm, {city} dịch chuyển theo từng mùa: {seasonDelta} °C vào {season}, {tropDelta} đêm nhiệt đới và {frostDelta} đêm sương giá mỗi năm. Nhu cầu làm mát đổi {cddPct}, nhu cầu sưởi đổi {hddPct}."],
     headlineWarming: "Mức ấm lên dự tính đến 2031–2050",
     vsBaseline: "so với 1991–2020",
     modelRangeLine: "Khoảng mô hình {low}°C đến {high}°C · {pct}% trong số {models} mô hình đồng thuận · mức ấm lên {category}",
@@ -72,6 +73,7 @@ export const vi: ClimateChangeDict = {
   temperature: {
     h1: "{city} sẽ ấm lên bao nhiêu?",
     lead: "Đến giai đoạn 2031–2050, {city}, {country} được dự tính ấm hơn nền tham chiếu 1991–2020 khoảng {delta} °C — mức ấm lên {category}, với mức tăng mạnh nhất vào {season}. Dựa trên một tổ hợp khí hậu gồm {models} mô hình.",
+    context: ["Xét theo giá trị tuyệt đối, nhiệt độ trung bình năm đi từ {baseAbs} °C lên {futAbs} °C. Đầu lạnh của năm lùi nhanh nhất: {frostDelta} đêm sương giá và {iceDelta} ngày băng giá mỗi năm, so với {hotDelta} ngày nắng nóng.", "Đây là sự dịch chuyển của cả năm chứ không chỉ một mùa hè nóng hơn — từ {baseAbs} °C lên {futAbs} °C ở trung bình năm, với {frostDelta} đêm sương giá, {iceDelta} ngày băng giá và {hotDelta} ngày nắng nóng mỗi năm."],
     headline: "Mức ấm lên năm đến 2031–2050",
     agreeLine: "{pct}% trong số {models} mô hình đồng thuận · mức ấm lên {category}",
     stripesNote: "Mỗi vạch = một năm so với trung bình 1991–2020",
@@ -91,6 +93,7 @@ export const vi: ClimateChangeDict = {
   heatRisk: {
     h1: "Rủi ro nắng nóng tương lai tại {city}",
     lead: "Đến giai đoạn 2031–2050, {city}, {country} được dự tính có khoảng {hotFut} ngày nóng (trên 30 °C) và {tropFut} đêm nhiệt đới (trên 20 °C) mỗi năm — tăng từ {hotBase} và {tropBase} trong nền tham chiếu 1991–2020. Mức phơi nhiễm nắng nóng dự tính: {heatClass}. Dựa trên một tổ hợp gồm {models} mô hình.",
+    context: ["Gánh nặng đè lên ban đêm không kém ban ngày, vì thế nhu cầu làm mát đổi {cddPct} trong khi nhu cầu sưởi dịch {hddPct}. Đêm sương giá đổi {frostDelta} mỗi năm và ngày băng giá đổi {iceDelta}, nên mùa lạnh không còn bù lại cho mùa nóng.", "Điều khiến mức phơi nhiễm này trở nên nặng nề là ban đêm: nhu cầu làm mát {cddPct} so với nhu cầu sưởi {hddPct}, cùng {frostDelta} đêm sương giá mỗi năm — năm ở {city} mất đi phần đối trọng lạnh trong khi nửa nóng của nó lớn dần."],
     exposureLabel: "Mức phơi nhiễm nắng nóng dự tính đến 2031–2050",
     exposureIn: "Tại {city}, {note}.",
     hotDaysUnit: "ngày nóng / năm",
@@ -109,6 +112,7 @@ export const vi: ClimateChangeDict = {
   rainfall: {
     h1: "{city} sẽ ẩm hơn hay khô hơn?",
     lead: "Đến giai đoạn 2031–2050, {city}, {country} được dự tính trở nên {direction}: lượng mưa năm thay đổi khoảng {annPct} ({base} → {fut} mm/năm), trong khi số ngày mưa xối xả thay đổi {heavyDelta} mỗi năm. Cán cân theo mùa dịch chuyển ngay cả ở nơi tổng lượng mưa năm gần như không đổi. Dựa trên một tổ hợp gồm {models} mô hình.",
+    context: ["Mưa rơi vào lúc nào trong năm cũng quan trọng như lượng mưa: {seasonList}. Ngày mưa lớn nhất năm đổi {rxDelta} mm, nên một tổng lượng năm tương tự có thể đến bằng ít trận hơn nhưng dữ dội hơn.", "Phân bố theo mùa của {city} là {seasonList} — và vì ngày mưa lớn nhất năm đổi {rxDelta} mm, cường độ dịch chuyển độc lập với tổng lượng."],
     headline: "Lượng mưa năm đến 2031–2050",
     directionLine: "{direction} · {pct}% trong số {models} mô hình đồng thuận về hướng thay đổi",
     seasonShift: "Dịch chuyển lượng mưa theo mùa",

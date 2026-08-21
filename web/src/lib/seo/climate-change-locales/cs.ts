@@ -55,6 +55,7 @@ export const cs: ClimateChangeDict = {
   future: {
     h1: "Změna klimatu ve městě {city} do roku 2050",
     lead: "Ve městě {city}, {country} se do období 2031–2050 předpokládá oteplení přibližně o {delta} °C oproti referenčnímu období 1991–2020 — {category} oteplení — s {hotDays} horkými dny navíc za rok a roční změnou úhrnu srážek přibližně o {precipPct}. Podle klimatického ansámblu {models} modelů.",
+    context: ["Změna se v průběhu roku nerozkládá rovnoměrně: nejvíce se otepluje {season}, o {seasonDelta} °C, zatímco počet mrazivých nocí se mění o {frostDelta} za rok. Potřeba chlazení se mění o {cddPct} a potřeba vytápění o {hddPct} — dohromady je to přesně to, co budova v {city} skutečně pocítí.", "Pod ročním číslem se {city} posouvá sezonu po sezoně: {seasonDelta} °C v období {season}, {tropDelta} tropických nocí a {frostDelta} mrazivých nocí za rok. Potřeba chlazení se mění o {cddPct}, potřeba vytápění o {hddPct}."],
     headlineWarming: "Projektované oteplení do období 2031–2050",
     vsBaseline: "vs 1991–2020",
     modelRangeLine: "Rozpětí modelů {low} °C až {high} °C · {pct} % z {models} modelů se shoduje · {category} oteplení",
@@ -72,6 +73,7 @@ export const cs: ClimateChangeDict = {
   temperature: {
     h1: "O kolik tepleji ve městě {city} bude?",
     lead: "Ve městě {city}, {country} se do období 2031–2050 předpokládá oteplení přibližně o {delta} °C oproti referenčnímu období 1991–2020 — {category} oteplení, s nejvýraznějším vzestupem v období {season}. Podle klimatického ansámblu {models} modelů.",
+    context: ["V absolutních číslech stoupá roční průměr z {baseAbs} °C na {futAbs} °C. Nejrychleji ustupuje chladný konec roku: {frostDelta} mrazivých nocí a {iceDelta} ledových dní za rok, proti {hotDelta} horkým dnům.", "Jde o posun celého roku, nikoli jen o teplejší léto — z {baseAbs} °C na {futAbs} °C v ročním průměru, s {frostDelta} mrazivými nocemi, {iceDelta} ledovými dny a {hotDelta} horkými dny za rok."],
     headline: "Roční oteplení do období 2031–2050",
     agreeLine: "{pct} % z {models} modelů se shoduje · {category} oteplení",
     stripesNote: "Každý pruh = jeden rok vůči průměru 1991–2020",
@@ -91,6 +93,7 @@ export const cs: ClimateChangeDict = {
   heatRisk: {
     h1: "Budoucí riziko horka ve městě {city}",
     lead: "Ve městě {city}, {country} se do období 2031–2050 předpokládá přibližně {hotFut} horkých dní (nad 30 °C) a {tropFut} tropických nocí (nad 20 °C) za rok — oproti {hotBase} a {tropBase} v referenčním období 1991–2020. Projektovaná expozice horku: {heatClass}. Podle ansámblu {models} modelů.",
+    context: ["Zátěž dopadá na noci stejně jako na dny, a proto se potřeba chlazení mění o {cddPct}, zatímco potřeba vytápění se posouvá o {hddPct}. Mrazivé noci se mění o {frostDelta} za rok a ledové dny o {iceDelta}, takže chladná část roku přestává vyvažovat tu teplou.", "Tuto míru zátěže dělají těžkou právě noci: potřeba chlazení {cddPct} proti {hddPct} u vytápění a {frostDelta} mrazivých nocí za rok — rok v {city} ztrácí svůj chladný balast, zatímco jeho horká polovina roste."],
     exposureLabel: "Projektovaná expozice horku do období 2031–2050",
     exposureIn: "Ve městě {city} {note}.",
     hotDaysUnit: "horkých dní / rok",
@@ -109,6 +112,7 @@ export const cs: ClimateChangeDict = {
   rainfall: {
     h1: "Bude ve městě {city} vlhčeji, nebo sušeji?",
     lead: "Ve městě {city}, {country} se do období 2031–2050 předpokládá, že bude {direction}: roční úhrn srážek se mění přibližně o {annPct} ({base} → {fut} mm/rok), zatímco dny s přívalovými srážkami se mění o {heavyDelta} za rok. Sezonní rozložení se posouvá i tam, kde se roční úhrn téměř nemění. Podle ansámblu {models} modelů.",
+    context: ["Kdy během roku prší, váží stejně jako kolik toho spadne: {seasonList}. Nejdeštivější den v roce se mění o {rxDelta} mm, takže podobný roční úhrn může přijít v méně, zato prudších přívalech.", "Sezónní rozdělení pro {city} vypadá takto: {seasonList} — a protože se nejdeštivější den v roce mění o {rxDelta} mm, intenzita se pohybuje nezávisle na úhrnu."],
     headline: "Roční úhrn srážek do období 2031–2050",
     directionLine: "{direction} · {pct} % z {models} modelů se shoduje na směru",
     seasonShift: "Sezonní posun srážek",

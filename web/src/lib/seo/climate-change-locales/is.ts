@@ -55,6 +55,7 @@ export const is: ClimateChangeDict = {
   future: {
     h1: "Loftslagsbreytingar í {city} fyrir 2050",
     lead: "Fyrir 2031–2050 er spáð að {city}, {country} hlýni um það bil {delta} °C miðað við grunnviðmiðið 1991–2020 — {category} hlýnun — með {hotDays} fleiri heitum dögum á ári og breytingu á ársúrkomu upp á um {precipPct}. Byggt á loftslagssafni {models} líkana.",
+    context: ["Breytingin dreifist ekki jafnt yfir árið: {season} hlýnar mest, um {seasonDelta} °C, á meðan frostnóttum fjölgar eða fækkar um {frostDelta} á ári. Kæliþörfin breytist um {cddPct} og hitaþörfin um {hddPct} — saman er það þetta sem bygging í {city} finnur raunverulega fyrir.", "Undir ársgildinu færist {city} til árstíð fyrir árstíð: {seasonDelta} °C að {season}, {tropDelta} hitabeltisnætur og {frostDelta} frostnætur á ári. Kæliþörfin breytist um {cddPct}, hitaþörfin um {hddPct}."],
     headlineWarming: "Spáð hlýnun fyrir 2031–2050",
     vsBaseline: "miðað við 1991–2020",
     modelRangeLine: "Líkanabil {low}°C til {high}°C · {pct}% af {models} líkönum sammála · {category} hlýnun",
@@ -72,6 +73,7 @@ export const is: ClimateChangeDict = {
   temperature: {
     h1: "Hversu mikið hlýnar {city}?",
     lead: "Fyrir 2031–2050 er spáð að {city}, {country} verði um það bil {delta} °C hlýrri en grunnviðmiðið 1991–2020 — {category} hlýnun, með mestu hækkuninni á {season}. Byggt á loftslagssafni {models} líkana.",
+    context: ["Í raungildum fer ársmeðaltalið úr {baseAbs} °C í {futAbs} °C. Kaldi endi ársins lætur fyrst undan: {frostDelta} frostnætur og {iceDelta} frostdagar á ári, á móti {hotDelta} heitum dögum.", "Þetta er tilfærsla alls ársins en ekki aðeins heitara sumar — {baseAbs} °C í {futAbs} °C í ársmeðaltali, með {frostDelta} frostnóttum, {iceDelta} frostdögum og {hotDelta} heitum dögum á ári."],
     headline: "Árshlýnun fyrir 2031–2050",
     agreeLine: "{pct}% af {models} líkönum sammála · {category} hlýnun",
     stripesNote: "Hver rönd = eitt ár borið saman við meðaltal 1991–2020",
@@ -91,6 +93,7 @@ export const is: ClimateChangeDict = {
   heatRisk: {
     h1: "Framtíðarhitaáhætta í {city}",
     lead: "Fyrir 2031–2050 er spáð að {city}, {country} sjái um það bil {hotFut} heita daga (yfir 30 °C) og {tropFut} hitabeltisnætur (yfir 20 °C) á ári — upp frá {hotBase} og {tropBase} í grunnviðmiðinu 1991–2020. Spáð hitaálag: {heatClass}. Byggt á safni {models} líkana.",
+    context: ["Álagið liggur ekki síður á nóttunum en dögunum og því breytist kæliþörfin um {cddPct} á meðan hitaþörfin færist um {hddPct}. Frostnætur breytast um {frostDelta} á ári og frostdagar um {iceDelta}, svo kalda árstíðin vegur ekki lengur upp á móti þeirri hlýju.", "Það sem gerir þetta álagsstig þungt eru næturnar: kæliþörf upp á {cddPct} á móti hitaþörf upp á {hddPct} og {frostDelta} frostnætur á ári — árið í {city} missir kalda kjölfestu sína um leið og heiti helmingurinn stækkar."],
     exposureLabel: "Spáð hitaálag fyrir 2031–2050",
     exposureIn: "Í {city}, {note}.",
     hotDaysUnit: "heitir dagar / ári",
@@ -109,6 +112,7 @@ export const is: ClimateChangeDict = {
   rainfall: {
     h1: "Verður {city} blautara eða þurrara?",
     lead: "Fyrir 2031–2050 er spáð að {city}, {country} verði {direction}: ársúrkoma breytist um um það bil {annPct} ({base} → {fut} mm/ári), á meðan stórrigningardagar breytast um {heavyDelta} á ári. Árstíðajafnvægið breytist jafnvel þar sem ársheildin hreyfist varla. Byggt á safni {models} líkana.",
+    context: ["Hvenær ársins rigningin fellur skiptir ekki minna máli en hversu mikil hún er: {seasonList}. Blautasti dagur ársins breytist um {rxDelta} mm, svo svipuð ársúrkoma getur komið í færri en harðari skúrum.", "Árstíðaskiptingin fyrir {city} er {seasonList} — og þar sem blautasti dagur ársins breytist um {rxDelta} mm hreyfist ákefðin óháð heildarmagninu."],
     headline: "Ársúrkoma fyrir 2031–2050",
     directionLine: "{direction} · {pct}% af {models} líkönum sammála um stefnuna",
     seasonShift: "Árstíðabundin úrkomubreyting",

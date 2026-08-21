@@ -55,6 +55,7 @@ export const de: ClimateChangeDict = {
   future: {
     h1: "Klimawandel in {city} bis 2050",
     lead: "Bis 2031–2050 wird sich {city}, {country} voraussichtlich um etwa {delta} °C gegenüber dem Referenzzeitraum 1991–2020 erwärmen — {category} Erwärmung — mit {hotDays} zusätzlichen heißen Tagen pro Jahr und einer Änderung des Jahresniederschlags von etwa {precipPct}. Basierend auf einem Klimaensemble aus {models} Modellen.",
+    context: ["Die Veränderung verteilt sich nicht gleichmäßig über das Jahr: Am stärksten erwärmt sich {season}, um {seasonDelta} °C, während sich die Frostnächte um {frostDelta} pro Jahr verschieben. Der Kühlbedarf ändert sich um {cddPct}, der Heizbedarf um {hddPct} — zusammen ist das, was ein Gebäude in {city} tatsächlich spürt.", "Unter dem Jahreswert verschiebt sich {city} Saison für Saison: {seasonDelta} °C in {season}, {tropDelta} Tropennächte und {frostDelta} Frostnächte pro Jahr. Der Kühlbedarf ändert sich um {cddPct}, der Heizbedarf um {hddPct}."],
     headlineWarming: "Projizierte Erwärmung bis 2031–2050",
     vsBaseline: "gegenüber 1991–2020",
     modelRangeLine: "Modellspanne {low} °C bis {high} °C · {pct}% von {models} Modellen einig · {category} Erwärmung",
@@ -72,6 +73,7 @@ export const de: ClimateChangeDict = {
   temperature: {
     h1: "Wie viel wärmer wird {city}?",
     lead: "Bis 2031–2050 wird {city}, {country} voraussichtlich etwa {delta} °C wärmer sein als im Referenzzeitraum 1991–2020 — {category} Erwärmung, mit dem stärksten Anstieg im {season}. Basierend auf einem Klimaensemble aus {models} Modellen.",
+    context: ["In absoluten Zahlen steigt das Jahresmittel von {baseAbs} °C auf {futAbs} °C. Das kalte Ende des Jahres gibt am schnellsten nach: {frostDelta} Frostnächte und {iceDelta} Eistage pro Jahr, gegenüber {hotDelta} heißen Tagen.", "Das ist eine Verschiebung des gesamten Jahres und nicht bloß ein heißerer Sommer — {baseAbs} °C auf {futAbs} °C im Jahresmittel, mit {frostDelta} Frostnächten, {iceDelta} Eistagen und {hotDelta} heißen Tagen pro Jahr."],
     headline: "Jährliche Erwärmung bis 2031–2050",
     agreeLine: "{pct}% von {models} Modellen einig · {category} Erwärmung",
     stripesNote: "Jeder Streifen = ein Jahr im Vergleich zum Mittel 1991–2020",
@@ -91,6 +93,7 @@ export const de: ClimateChangeDict = {
   heatRisk: {
     h1: "Künftiges Hitzerisiko in {city}",
     lead: "Bis 2031–2050 sind in {city}, {country} voraussichtlich etwa {hotFut} heiße Tage (über 30 °C) und {tropFut} Tropennächte (über 20 °C) pro Jahr zu erwarten — gegenüber {hotBase} und {tropBase} im Referenzzeitraum 1991–2020. Projizierte Hitzebelastung: {heatClass}. Basierend auf einem Ensemble aus {models} Modellen.",
+    context: ["Die Belastung liegt ebenso auf den Nächten wie auf den Tagen; deshalb ändert sich der Kühlbedarf um {cddPct}, während der Heizbedarf um {hddPct} nachgibt. Die Frostnächte verschieben sich um {frostDelta} pro Jahr, die Eistage um {iceDelta} — die kalte Jahreszeit gleicht die warme nicht mehr aus.", "Schwer erträglich macht dieses Belastungsniveau vor allem die Nacht: Kühlbedarf {cddPct} gegenüber Heizbedarf {hddPct} und {frostDelta} Frostnächte pro Jahr — dem Jahr in {city} geht der kalte Ballast verloren, während seine heiße Hälfte wächst."],
     exposureLabel: "Projizierte Hitzebelastung bis 2031–2050",
     exposureIn: "In {city} gilt: {note}.",
     hotDaysUnit: "heiße Tage / Jahr",
@@ -109,6 +112,7 @@ export const de: ClimateChangeDict = {
   rainfall: {
     h1: "Wird {city} feuchter oder trockener?",
     lead: "Bis 2031–2050 wird {city}, {country} voraussichtlich {direction}: Der Jahresniederschlag ändert sich um etwa {annPct} ({base} → {fut} mm/Jahr), während sich Starkregentage um {heavyDelta} pro Jahr ändern. Die saisonale Verteilung verschiebt sich selbst dort, wo sich die Jahressumme kaum bewegt. Basierend auf einem Ensemble aus {models} Modellen.",
+    context: ["Wann der Regen im Jahr fällt, zählt ebenso viel wie seine Menge: {seasonList}. Der nasseste Tag des Jahres ändert sich um {rxDelta} mm, sodass eine ähnliche Jahressumme in weniger, dafür härteren Schüben ankommen kann.", "Die saisonale Verteilung für {city} lautet {seasonList} — und da sich der nasseste Tag des Jahres um {rxDelta} mm ändert, bewegt sich die Intensität unabhängig von der Gesamtmenge."],
     headline: "Jahresniederschlag bis 2031–2050",
     directionLine: "{direction} · {pct}% von {models} Modellen einig über die Richtung",
     seasonShift: "Saisonale Niederschlagsverschiebung",

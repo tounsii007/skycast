@@ -55,6 +55,7 @@ export const et: ClimateChangeDict = {
   future: {
     h1: "Kliimamuutused linnas {city} 2050. aastaks",
     lead: "Aastateks 2031–2050 prognoositakse, et {city}, {country} soojeneb võrreldes 1991–2020 baasperioodiga umbes {delta} °C ({category} soojenemine), aastas lisandub umbes {hotDays} kuuma päeva ning aastaste sademete muutus on umbes {precipPct}. Põhineb {models}-mudelilisel kliimaansamblil.",
+    context: ["Muutus ei jaotu aasta lõikes ühtlaselt: kõige rohkem soojeneb {season}, {seasonDelta} °C, samal ajal kui külmakraadidega ööde arv muutub {frostDelta} aastas. Jahutusvajadus muutub {cddPct} ja küttevajadus {hddPct} — koos on see see, mida hoone linnas {city} tegelikult tunneb.", "Aastanäitaja all nihkub {city} hooaeg haaval: {seasonDelta} °C ajal {season}, {tropDelta} troopilist ööd ja {frostDelta} külmaööd aastas. Jahutusvajadus muutub {cddPct}, küttevajadus {hddPct}."],
     headlineWarming: "Prognoositav soojenemine 2031–2050",
     vsBaseline: "võrreldes 1991–2020",
     modelRangeLine: "Mudelivahemik {low}°C kuni {high}°C · {pct}% {models} mudelist nõustub · {category} soojenemine",
@@ -72,6 +73,7 @@ export const et: ClimateChangeDict = {
   temperature: {
     h1: "Kui palju soojemaks {city} muutub?",
     lead: "Aastateks 2031–2050 prognoositakse, et {city}, {country} on umbes {delta} °C soojem kui 1991–2020 baasperioodil — {category} soojenemine, kõige tugevama tõusuga hooajal {season}. Põhineb {models}-mudelilisel kliimaansamblil.",
+    context: ["Absoluutarvudes liigub aasta keskmine {baseAbs} °C-lt {futAbs} °C-le. Aasta külm ots annab kõige kiiremini järele: {frostDelta} külmaööd ja {iceDelta} jääpäeva aastas, {hotDelta} kuuma päeva vastu.", "See on kogu aasta nihe, mitte üksnes kuumem suvi — {baseAbs} °C-lt {futAbs} °C-le aasta keskmises, {frostDelta} külmaööd, {iceDelta} jääpäeva ja {hotDelta} kuuma päeva aastas."],
     headline: "Aastane soojenemine 2031–2050",
     agreeLine: "{pct}% {models} mudelist nõustub · {category} soojenemine",
     stripesNote: "Iga triip = üks aasta võrreldes 1991–2020 keskmisega",
@@ -91,6 +93,7 @@ export const et: ClimateChangeDict = {
   heatRisk: {
     h1: "Tulevane kuumarisk linnas {city}",
     lead: "Aastateks 2031–2050 prognoositakse linnas {city}, {country} umbes {hotFut} kuuma päeva (üle 30 °C) ja {tropFut} troopilist ööd (üle 20 °C) aastas — rohkem kui {hotBase} ja {tropBase} 1991–2020 baasperioodil. Prognoositav kuumakoormus: {heatClass}. Põhineb {models}-mudelilisel ansamblil.",
+    context: ["Koormus langeb sama palju öödele kui päevadele ning just seetõttu muutub jahutusvajadus {cddPct}, samal ajal kui küttevajadus liigub {hddPct}. Külmaööd muutuvad {frostDelta} aastas ja jääpäevad {iceDelta}, nii et külm aastaaeg ei tasakaalusta enam sooja.", "Selle koormustaseme teevad raskeks ööd: jahutusvajadus {cddPct} küttevajaduse {hddPct} vastu ja {frostDelta} külmaööd aastas — aasta linnas {city} kaotab oma külma ballasti, samal ajal kui selle kuum pool kasvab."],
     exposureLabel: "Prognoositav kuumakoormus aastateks 2031–2050",
     exposureIn: "Linnas {city} {note}.",
     hotDaysUnit: "kuuma päeva / a",
@@ -109,6 +112,7 @@ export const et: ClimateChangeDict = {
   rainfall: {
     h1: "Kas {city} muutub märjemaks või kuivemaks?",
     lead: "Aastateks 2031–2050 prognoositakse, et {city}, {country} muutub {direction}: aastased sademed muutuvad umbes {annPct} võrra ({base} → {fut} mm/a), samal ajal kui tugeva paduvihma päevade arv muutub {heavyDelta} võrra aastas. Hooajaline tasakaal nihkub isegi seal, kus aastasumma vaevu muutub. Põhineb {models}-mudelilisel ansamblil.",
+    context: ["See, millal aasta vihm sajab, loeb sama palju kui selle hulk: {seasonList}. Aasta sajusem päev muutub {rxDelta} mm võrra, nii et sarnane aastasumma võib saabuda vähemate, kuid kõvemate hoogudena.", "Linna {city} hooajaline jaotus on {seasonList} — ja kuna aasta sajusem päev muutub {rxDelta} mm võrra, liigub intensiivsus kogusummast sõltumatult."],
     headline: "Aastased sademed 2031–2050",
     directionLine: "{direction} · {pct}% {models} mudelist nõustub suunaga",
     seasonShift: "Hooajaline sademete nihe",

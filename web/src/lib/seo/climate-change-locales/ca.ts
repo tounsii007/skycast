@@ -55,6 +55,7 @@ export const ca: ClimateChangeDict = {
   future: {
     h1: "El canvi climàtic a {city} el 2050",
     lead: "Cap al 2031–2050, es projecta que {city}, {country} s'escalfi uns {delta} °C respecte a la referència de 1991–2020 — un escalfament {category} — amb {hotDays} dies de calor més a l'any i un canvi de la precipitació anual d'aproximadament {precipPct}. Basat en un conjunt climàtic de {models} models.",
+    context: ["El canvi no es reparteix per igual al llarg de l'any: l'estació que més s'escalfa és {season}, amb {seasonDelta} °C, mentre que les nits de glaçada varien en {frostDelta} a l'any. La demanda de refrigeració canvia un {cddPct} i la de calefacció un {hddPct}: plegades són allò que realment nota un edifici a {city}.", "Sota la xifra anual, {city} es desplaça estació a estació: {seasonDelta} °C a {season}, {tropDelta} nits tropicals i {frostDelta} nits de glaçada a l'any. La demanda de refrigeració canvia un {cddPct} i la de calefacció un {hddPct}."],
     headlineWarming: "Escalfament projectat cap al 2031–2050",
     vsBaseline: "respecte a 1991–2020",
     modelRangeLine: "Rang de models de {low}°C a {high}°C · el {pct}% de {models} models coincideixen · escalfament {category}",
@@ -72,6 +73,7 @@ export const ca: ClimateChangeDict = {
   temperature: {
     h1: "Quant s'escalfarà {city}?",
     lead: "Cap al 2031–2050, es projecta que {city}, {country} sigui uns {delta} °C més càlida que la referència de 1991–2020 — un escalfament {category}, amb l'augment més fort a {season}. Basat en un conjunt climàtic de {models} models.",
+    context: ["En termes absoluts, la mitjana anual passa de {baseAbs} °C a {futAbs} °C. L'extrem fred de l'any és el primer a cedir: {frostDelta} nits de glaçada i {iceDelta} dies de gel a l'any, davant de {hotDelta} dies calorosos.", "És un desplaçament de tot l'any i no només un estiu més calorós: de {baseAbs} °C a {futAbs} °C en la mitjana anual, amb {frostDelta} nits de glaçada, {iceDelta} dies de gel i {hotDelta} dies calorosos a l'any."],
     headline: "Escalfament anual cap al 2031–2050",
     agreeLine: "el {pct}% de {models} models coincideixen · escalfament {category}",
     stripesNote: "Cada franja = un any respecte a la mitjana de 1991–2020",
@@ -91,6 +93,7 @@ export const ca: ClimateChangeDict = {
   heatRisk: {
     h1: "Risc de calor futur a {city}",
     lead: "Cap al 2031–2050, es projecta que {city}, {country} tingui uns {hotFut} dies de calor (per sobre de 30 °C) i {tropFut} nits tropicals (per sobre de 20 °C) a l'any — per sobre dels {hotBase} i {tropBase} de la referència de 1991–2020. Exposició a la calor projectada: {heatClass}. Basat en un conjunt de {models} models.",
+    context: ["La càrrega recau tant en les nits com en els dies, i per això la demanda de refrigeració canvia un {cddPct} mentre que la de calefacció es mou un {hddPct}. Les nits de glaçada varien en {frostDelta} a l'any i els dies de gel en {iceDelta}, de manera que l'estació freda deixa de compensar la càlida.", "El que fa dur aquest nivell d'exposició són les nits: una demanda de refrigeració del {cddPct} davant d'una de calefacció del {hddPct}, i {frostDelta} nits de glaçada a l'any; l'any a {city} perd el seu llast fred mentre creix la seva meitat calorosa."],
     exposureLabel: "Exposició a la calor projectada cap al 2031–2050",
     exposureIn: "A {city}, {note}.",
     hotDaysUnit: "dies de calor / any",
@@ -109,6 +112,7 @@ export const ca: ClimateChangeDict = {
   rainfall: {
     h1: "Serà {city} més humida o més seca?",
     lead: "Cap al 2031–2050, es projecta que {city}, {country} esdevingui {direction}: la precipitació anual canvia aproximadament {annPct} ({base} → {fut} mm/any), mentre que els dies de xàfec intens canvien {heavyDelta} a l'any. L'equilibri estacional es modifica fins i tot on el total anual gairebé no varia. Basat en un conjunt de {models} models.",
+    context: ["Quan cau la pluja de l'any importa tant com la quantitat que en cau: {seasonList}. El dia més plujós de l'any canvia en {rxDelta} mm, de manera que un total anual semblant pot arribar en menys episodis, però més intensos.", "El repartiment estacional de {city} és {seasonList} — i com que el dia més plujós de l'any canvia en {rxDelta} mm, la intensitat es mou al marge del total."],
     headline: "Precipitació anual cap al 2031–2050",
     directionLine: "{direction} · el {pct}% de {models} models coincideixen en la direcció",
     seasonShift: "Canvi estacional de la precipitació",

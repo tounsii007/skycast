@@ -71,6 +71,7 @@ export function ClimateChangeShell({
   active,
   h1,
   lead,
+  context,
   modelCount,
   computedAt,
   ld,
@@ -84,6 +85,9 @@ export function ClimateChangeShell({
   active: SubSeg;
   h1: string;
   lead: string;
+  /** The per-city context paragraph (buildContent). Optional so the data-less fallback shell,
+   *  which has no projection to interpret, can leave it out. */
+  context?: string;
   modelCount: number;
   computedAt?: string;
   ld: string;
@@ -117,6 +121,7 @@ export function ClimateChangeShell({
       <header>
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{h1}</h1>
         <p className="mt-2 text-sm text-ink-soft">{lead}</p>
+        {context && <p className="mt-2 text-sm leading-relaxed text-ink-soft">{context}</p>}
       </header>
 
       {/* sub-navigation across the climate-change set — only when indexable (below the 50k gate

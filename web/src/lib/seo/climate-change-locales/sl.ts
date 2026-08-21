@@ -55,6 +55,7 @@ export const sl: ClimateChangeDict = {
   future: {
     h1: "Podnebne spremembe v mestu {city} do leta 2050",
     lead: "Do obdobja 2031–2050 naj bi se {city}, {country} ogrel za približno {delta} °C glede na izhodišče 1991–2020 — {category} segrevanje — z {hotDays} več vročimi dnevi na leto in spremembo letnih padavin za približno {precipPct}. Na podlagi podnebnega ansambla {models} modelov.",
+    context: ["Sprememba se čez leto ne porazdeli enakomerno: najbolj se ogreje {season}, za {seasonDelta} °C, medtem ko se število noči s slano spremeni za {frostDelta} na leto. Potreba po hlajenju se spremeni za {cddPct}, potreba po ogrevanju pa za {hddPct} — skupaj je to tisto, kar stavba v kraju {city} zares občuti.", "Pod letno številko se {city} premika letni čas za letnim časom: {seasonDelta} °C v obdobju {season}, {tropDelta} tropskih noči in {frostDelta} noči s slano na leto. Potreba po hlajenju se spremeni za {cddPct}, potreba po ogrevanju za {hddPct}."],
     headlineWarming: "Projicirano segrevanje do 2031–2050",
     vsBaseline: "glede na 1991–2020",
     modelRangeLine: "Razpon modelov od {low} °C do {high} °C · {pct} % od {models} modelov se strinja · {category} segrevanje",
@@ -72,6 +73,7 @@ export const sl: ClimateChangeDict = {
   temperature: {
     h1: "Za koliko se bo {city} ogrel?",
     lead: "Do obdobja 2031–2050 naj bi bil {city}, {country} za približno {delta} °C toplejši od izhodišča 1991–2020 — {category} segrevanje, z najmočnejšim porastom v sezoni {season}. Na podlagi podnebnega ansambla {models} modelov.",
+    context: ["V absolutnih številkah se letno povprečje premakne z {baseAbs} °C na {futAbs} °C. Najhitreje popusti hladni konec leta: {frostDelta} noči s slano in {iceDelta} ledenih dni na leto, proti {hotDelta} vročim dnevom.", "Gre za premik celotnega leta in ne le za bolj vroče poletje — z {baseAbs} °C na {futAbs} °C v letnem povprečju, s {frostDelta} nočmi s slano, {iceDelta} ledenimi dnevi in {hotDelta} vročimi dnevi na leto."],
     headline: "Letno segrevanje do 2031–2050",
     agreeLine: "{pct} % od {models} modelov se strinja · {category} segrevanje",
     stripesNote: "Vsaka proga = eno leto glede na povprečje 1991–2020",
@@ -91,6 +93,7 @@ export const sl: ClimateChangeDict = {
   heatRisk: {
     h1: "Prihodnje vročinsko tveganje v mestu {city}",
     lead: "Do obdobja 2031–2050 naj bi {city}, {country} doživel približno {hotFut} vročih dni (nad 30 °C) in {tropFut} tropskih noči (nad 20 °C) na leto — več kot {hotBase} in {tropBase} v izhodišču 1991–2020. Projicirana izpostavljenost vročini: {heatClass}. Na podlagi ansambla {models} modelov.",
+    context: ["Obremenitev pade na noči prav toliko kot na dneve, zato se potreba po hlajenju spremeni za {cddPct}, potreba po ogrevanju pa za {hddPct}. Noči s slano se spremenijo za {frostDelta} na leto, ledeni dnevi pa za {iceDelta}, tako da hladni del leta ne izravnava več toplega.", "To raven izpostavljenosti otežijo prav noči: potreba po hlajenju {cddPct} proti {hddPct} pri ogrevanju in {frostDelta} noči s slano na leto — leto v kraju {city} izgublja svoj hladni balast, medtem ko njegova vroča polovica raste."],
     exposureLabel: "Projicirana izpostavljenost vročini do 2031–2050",
     exposureIn: "V mestu {city} {note}.",
     hotDaysUnit: "vroči dnevi / leto",
@@ -109,6 +112,7 @@ export const sl: ClimateChangeDict = {
   rainfall: {
     h1: "Ali bo {city} bolj moker ali bolj suh?",
     lead: "Do obdobja 2031–2050 naj bi {city}, {country} postal {direction}: letne padavine se spremenijo za približno {annPct} ({base} → {fut} mm/leto), medtem ko se dnevi z močnimi nalivi spremenijo za {heavyDelta} na leto. Sezonsko ravnovesje se premakne tudi tam, kjer se letna vsota komaj spremeni. Na podlagi ansambla {models} modelov.",
+    context: ["Kdaj v letu pade dež, šteje prav toliko kot to, koliko ga pade: {seasonList}. Najbolj moker dan v letu se spremeni za {rxDelta} mm, tako da lahko podobna letna vsota pride v manj, a močnejših nalivih.", "Sezonska razporeditev za {city} je takšna: {seasonList} — in ker se najbolj moker dan v letu spremeni za {rxDelta} mm, se jakost premika neodvisno od vsote."],
     headline: "Letne padavine do 2031–2050",
     directionLine: "{direction} · {pct} % od {models} modelov se strinja glede smeri",
     seasonShift: "Sezonski premik padavin",

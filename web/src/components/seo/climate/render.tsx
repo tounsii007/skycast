@@ -55,7 +55,7 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
   // not emit the crawlable sub-page tabs / climate / best-time links — they'd just fan Googlebot
   // across the noindex climate sub-cluster (future/heat-risk/…) in all 34 languages.
   const indexable = citySecondaryIndexableLang(city, lang);
-  const shellProps = { city, active: seg, h1: content.h1, lead: content.lead, modelCount: models, computedAt: proj.computedAt, ld, faqs: content.faqs, d, lang, indexable } as const;
+  const shellProps = { city, active: seg, h1: content.h1, lead: content.lead, context: content.context, modelCount: models, computedAt: proj.computedAt, ld, faqs: content.faqs, d, lang, indexable } as const;
 
   if (seg === "future") {
     const cat = warmingCategory(proj.meanTemp.delta);

@@ -55,6 +55,7 @@ export const nb: ClimateChangeDict = {
   future: {
     h1: "Klimaendringer i {city} innen 2050",
     lead: "Innen 2031–2050 er {city}, {country} framskrevet å bli om lag {delta} °C varmere enn basisperioden 1991–2020 — {category} oppvarming — med {hotDays} flere varme dager i året og en endring i årlig nedbør på om lag {precipPct}. Basert på et klimaensemble med {models} modeller.",
+    context: ["Endringen fordeler seg ikke jevnt over året: {season} varmes mest, med {seasonDelta} °C, mens antallet frostnetter forskyver seg med {frostDelta} i året. Kjølebehovet endres med {cddPct} og varmebehovet med {hddPct} — til sammen er det dette en bygning i {city} faktisk merker.", "Under årstallet forskyver {city} seg sesong for sesong: {seasonDelta} °C i {season}, {tropDelta} tropenetter og {frostDelta} frostnetter i året. Kjølebehovet endres med {cddPct}, varmebehovet med {hddPct}."],
     headlineWarming: "Framskrevet oppvarming innen 2031–2050",
     vsBaseline: "mot 1991–2020",
     modelRangeLine: "Modellspenn {low} °C til {high} °C · {pct} % av {models} modeller er enige · {category} oppvarming",
@@ -72,6 +73,7 @@ export const nb: ClimateChangeDict = {
   temperature: {
     h1: "Hvor mye varmere blir {city}?",
     lead: "Innen 2031–2050 er {city}, {country} framskrevet å bli om lag {delta} °C varmere enn basisperioden 1991–2020 — {category} oppvarming, med den sterkeste økningen om {season}. Basert på et klimaensemble med {models} modeller.",
+    context: ["I absolutte tall går årsmiddelet fra {baseAbs} °C til {futAbs} °C. Den kalde enden av året gir raskest etter: {frostDelta} frostnetter og {iceDelta} isdager i året, mot {hotDelta} varme dager.", "Dette er en forskyvning av hele året, ikke bare en varmere sommer — {baseAbs} °C til {futAbs} °C i årsmiddel, med {frostDelta} frostnetter, {iceDelta} isdager og {hotDelta} varme dager i året."],
     headline: "Årlig oppvarming innen 2031–2050",
     agreeLine: "{pct} % av {models} modeller er enige · {category} oppvarming",
     stripesNote: "Hver stripe = ett år mot gjennomsnittet for 1991–2020",
@@ -91,6 +93,7 @@ export const nb: ClimateChangeDict = {
   heatRisk: {
     h1: "Framtidig varmerisiko i {city}",
     lead: "Innen 2031–2050 er {city}, {country} framskrevet å få om lag {hotFut} varme dager (over 30 °C) og {tropFut} tropenetter (over 20 °C) i året — opp fra {hotBase} og {tropBase} i basisperioden 1991–2020. Framskrevet varmeeksponering: {heatClass}. Basert på et ensemble med {models} modeller.",
+    context: ["Belastningen ligger like mye på nettene som på dagene, og derfor endres kjølebehovet med {cddPct} mens varmebehovet beveger seg {hddPct}. Frostnettene endres med {frostDelta} i året og isdagene med {iceDelta}, slik at den kalde årstiden ikke lenger veier opp for den varme.", "Det som gjør dette eksponeringsnivået tungt, er nettene: kjølebehov på {cddPct} mot varmebehov på {hddPct}, og {frostDelta} frostnetter i året — året i {city} mister den kalde ballasten sin mens den hete halvdelen vokser."],
     exposureLabel: "Framskrevet varmeeksponering innen 2031–2050",
     exposureIn: "I {city}, {note}.",
     hotDaysUnit: "varme dager / år",
@@ -109,6 +112,7 @@ export const nb: ClimateChangeDict = {
   rainfall: {
     h1: "Blir {city} våtere eller tørrere?",
     lead: "Innen 2031–2050 er {city}, {country} framskrevet å bli {direction}: årlig nedbør endrer seg med om lag {annPct} ({base} → {fut} mm/år), mens dager med kraftige styrtregn endrer seg med {heavyDelta} per år. Den sesongmessige balansen forskyver seg selv der årstotalen knapt endrer seg. Basert på et ensemble med {models} modeller.",
+    context: ["Når på året regnet faller, betyr like mye som hvor mye som faller: {seasonList}. Årets våteste dag endres med {rxDelta} mm, slik at den samme årssummen kan komme i færre, men hardere byger.", "Sesongfordelingen for {city} er {seasonList} — og når årets våteste dag endres med {rxDelta} mm, beveger intensiteten seg uavhengig av totalen."],
     headline: "Årlig nedbør innen 2031–2050",
     directionLine: "{direction} · {pct} % av {models} modeller er enige om retningen",
     seasonShift: "Sesongmessig nedbørsforskyvning",
