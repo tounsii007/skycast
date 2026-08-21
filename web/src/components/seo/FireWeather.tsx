@@ -6,6 +6,7 @@
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
+import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { topCitiesOf } from "@/lib/db/seo";
@@ -116,6 +117,9 @@ export async function FireWeather({ city, lang, slug }: { city: City; lang: Page
     </HoverTip>
   );
 
+  // Evergreen, per-place context (place-sun-geometry.ts) — see city-vertical-context.ts.
+  const sunContext = cityVerticalContext("fire", lang as never, city);
+
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
@@ -131,6 +135,10 @@ export async function FireWeather({ city, lang, slug }: { city: City; lang: Page
       </nav>
 
       <ViewHero view="fire" eyebrow={p("breadcrumb")} title={p("h1", { city: cityLabel, country })} summary={summary} dir={rtl ? "rtl" : "ltr"} />
+
+      {/* Evergreen per-place paragraph — derived from latitude, so it is exact everywhere,
+          stable across crawls and genuinely about THIS city. */}
+      {sunContext && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{sunContext}</p>}
 
       {/* ── Danger gauge ────────────────────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>

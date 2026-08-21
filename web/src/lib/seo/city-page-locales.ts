@@ -21,6 +21,7 @@
 // prose — until translated, the block simply stays hidden (same as the previous behaviour).
 import { climateZone, type ClimateZone } from "./city-climate-intro";
 import { BCP47, type PageLang } from "./i18n-seo";
+import { latinNumber } from "./latin-number";
 import { FACTS_META_DATA, PROVENANCE_DATA, CLIMATE_INTRO_DATA } from "./city-page-locales-data";
 
 // ── Quick-facts labels ───────────────────────────────────────────────────────────
@@ -173,13 +174,7 @@ export function climateIntroLocalized(lang: PageLang, name: string, country: str
  *  pages — temperature, wind, humidity — renders in Latin digits (verified live 21.08.2026), so a
  *  coordinate in ٠١٢ would be the only exception on the page. Pin the numbering system where the
  *  locale's default is not Latin, rather than hard-coding a language list. */
-function latinDigits(tag: string): string {
-  try {
-    return new Intl.NumberFormat(tag).resolvedOptions().numberingSystem === "latn" ? tag : `${tag}-u-nu-latn`;
-  } catch {
-    return tag;
-  }
-}
+
 
 /**
  * The forecast coordinate, localized: the decimal comma/point of the language and its own compass
@@ -188,10 +183,10 @@ function latinDigits(tag: string): string {
  */
 function formatCoord(lang: PageLang, lat: number, lon: number, d: ClimateIntroDict): string {
   const [N, S, E, W] = d.compass ?? ["N", "S", "E", "W"];
-  const nf = new Intl.NumberFormat(latinDigits(BCP47[lang] ?? "en"), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const tag = BCP47[lang] ?? "en";
   return fill(d.coordFormat ?? "{lat}°{latDir}, {lon}°{lonDir}", {
-    lat: nf.format(Math.abs(lat)),
-    lon: nf.format(Math.abs(lon)),
+    lat: latinNumber(tag, Math.abs(lat), 1),
+    lon: latinNumber(tag, Math.abs(lon), 1),
     latDir: lat >= 0 ? N : S,
     lonDir: lon >= 0 ? E : W,
   });
@@ -206,9 +201,25 @@ function formatCoord(lang: PageLang, lat: number, lon: number, d: ClimateIntroDi
 export function localizedLatitude(lang: PageLang, lat: number): string {
   const d = CLIMATE_INTRO[lang];
   const [N, S] = d?.compass ?? ["N", "S"];
-  const nf = new Intl.NumberFormat(latinDigits(BCP47[lang] ?? "en"), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   // The CJK coordinate form prefixes the direction and suffixes the unit word; everything else
   // suffixes a letter after the degree sign. Reuse the language's own coordFormat, halved.
   const fmtOne = d?.coordFormat ? d.coordFormat.split(",")[0].replace(/\{lon\}|\{lonDir\}/g, "").trim() : "{lat}°{latDir}";
-  return fill(fmtOne, { lat: nf.format(Math.abs(lat)), latDir: lat >= 0 ? N : S });
+  return fill(fmtOne, { lat: latinNumber(BCP47[lang] ?? "en", Math.abs(lat), 1), latDir: lat >= 0 ? N : S });
+}
+
+/**
+ * The localized month range of the place's WARM half-year ("June to August" / "Juni bis August" /
+ * "de diciembre a febrero" south of the equator), or null for a language without native copy.
+ *
+ * Shared with the climate intro rather than duplicated: the heat-stress and fire-weather
+ * paragraphs name the same season the intro names, so the two cannot drift apart — and no new
+ * month vocabulary has to be translated for them.
+ */
+export function localizedSummerMonths(lang: PageLang, lat: number): string | null {
+  // English deliberately has no CLIMATE_INTRO entry — its intro lives in city-climate-intro.ts —
+  // so the month range is stated here in the exact words that builder uses.
+  if (lang === "en") return lat < 0 ? "December to February" : "June to August";
+  const d = CLIMATE_INTRO[lang];
+  if (!d) return null;
+  return lat < 0 ? d.monthsWinterN : d.monthsSummerN;
 }

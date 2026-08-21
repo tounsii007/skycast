@@ -17,6 +17,7 @@ import { hubStrings } from "@/lib/seo/hub-i18n";
 import { trailLd, faqLd, geoPlaceLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { ogCityImage } from "@/lib/seo/og-url";
+import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { FaqList } from "@/components/seo/FaqList";
@@ -148,6 +149,8 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
   const sw = skiSeasonWindow(r.lat);
   const monthName = (m: number) => new Intl.DateTimeFormat(lang, { month: "long" }).format(new Date(Date.UTC(2021, (m - 1 + 12) % 12, 1)));
   const seasonText = t("season", { name, from: monthName(sw.from), to: monthName(sw.to) });
+  // Evergreen, per-resort context: midwinter daylight and sun angle — see city-vertical-context.ts.
+  const sunContext = cityVerticalContext("ski", lang as never, { name, lat: r.lat, countryCode: r.countryCode });
   const faqs = [
     { q: t("faqQ1", { name }), a: summary },
     { q: t("faqQ2", { name }), a: t("faqA2", { fresh: snow.freshSnow7dCm, name }) },
@@ -207,6 +210,9 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
       {r.blurb && <p className="text-sm font-medium text-ink">{t("blurbLead", { name, blurb: locBlurb })}</p>}
       <p className="text-sm text-ink-soft">{summary}</p>
       <p className="text-sm text-ink-soft">{seasonText}</p>
+      {/* Evergreen, per-resort daylight geometry — the only text on this page that is about THIS
+          resort and does not change with the snow report. See city-vertical-context.ts. */}
+      {sunContext && <p className="text-sm leading-relaxed text-ink-soft">{sunContext}</p>}
 
       {/* Single native in-article unit right after the hero + intro — the only ad on
           this SEO landing page (keeps the animated hero uncluttered). */}

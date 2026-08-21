@@ -7,9 +7,15 @@ import { cityVerticalContext, type ContextView } from "./city-vertical-context";
 import { VERTICAL_CONTEXT_DATA } from "./city-vertical-context-locales";
 import { TRANSLATION_LANGS } from "./i18n-seo";
 import { sunGeometry } from "./place-sun-geometry";
+import { localizedSummerMonths } from "./city-page-locales";
 
 const LANGS = ["en", ...TRANSLATION_LANGS] as const;
-const VIEWS: ContextView[] = ["uv", "solar", "wind", "farming"];
+/** Every view the English dictionary defines — derived rather than listed, so a view added to the
+ *  dict without a translation, or a translation without a dict entry, fails here rather than
+ *  quietly going untested. */
+const VIEWS = Object.keys(VERTICAL_CONTEXT_DATA.en!).filter((k) => k !== "belts") as ContextView[];
+/** The views whose prose names a prevailing-wind belt. */
+const BELT_VIEWS: ContextView[] = ["wind", "rain", "surf", "confidence", "flood"];
 const place = (name: string, lat: number, cc = "DE") => ({ name, lat, countryCode: cc });
 
 describe("city vertical context — sun geometry prose", () => {
@@ -120,15 +126,51 @@ describe("city vertical context — sun geometry prose", () => {
     expect(beltOf(72)).toBe(en.belts[3]);
   });
 
-  it("puts a belt noun into every wind paragraph, in every language", () => {
+  it("puts a belt noun into every wind and rain paragraph, in every language", () => {
     for (const lang of LANGS) {
       const belts = VERTICAL_CONTEXT_DATA[lang]!.belts;
-      for (const lat of [2, 18, 45, 72, -2, -18, -45, -72]) {
-        for (const n of ["Alpha", "Beta", "Gamma"]) {
-          const t = cityVerticalContext("wind", lang, place(n, lat))!;
-          expect(belts.some((b) => t.includes(b)), `${lang}@${lat}: no belt noun in "${t}"`).toBe(true);
+      for (const v of BELT_VIEWS) {
+        for (const lat of [2, 18, 45, 72, -2, -18, -45, -72]) {
+          for (const n of ["Alpha", "Beta", "Gamma"]) {
+            const t = cityVerticalContext(v, lang, place(n, lat))!;
+            expect(belts.some((b) => t.includes(b)), `${lang}/${v}@${lat}: no belt noun in "${t}"`).toBe(true);
+          }
         }
       }
     }
+  });
+
+  it("covers every view the dictionary defines", () => {
+    // A guard on the guard: if a view is added to the type but not to the English dict, VIEWS
+    // silently shrinks and every sweep below stops testing it.
+    expect(VIEWS.length).toBeGreaterThanOrEqual(16);
+    for (const v of ["uv", "solar", "wind", "farming", "heat", "fire", "rain", "mountain", "ski", "beach", "surf", "soaring", "confidence", "besttime", "flood", "longrange"]) {
+      expect(VIEWS, `${v} missing from the English dictionary`).toContain(v);
+    }
+  });
+
+  it("names a real month range in the heat and fire paragraphs, in every language", () => {
+    // {summerMonths} is filled from the climate dictionary. English has no entry there (its intro
+    // lives in city-climate-intro.ts), which would silently leave the slot EMPTY — the exact
+    // failure this checks for, in every language and both hemispheres.
+    for (const lang of LANGS) {
+      for (const v of ["heat", "fire"] as const) {
+        for (const lat of [48, -33]) {
+          for (const n of ["Alpha", "Beta", "Gamma"]) {
+            const t = cityVerticalContext(v, lang, place(n, lat))!;
+            const months = localizedSummerMonths(lang, lat);
+            expect(months, `${lang}: no month range available`).toBeTruthy();
+            expect(t.includes(months!), `${lang}/${v}@${lat}: month range missing from "${t}"`).toBe(true);
+          }
+        }
+      }
+    }
+  });
+
+  it("puts the southern hemisphere's own months into a southern city's heat paragraph", () => {
+    const north = cityVerticalContext("heat", "en", place("Northville", 48))!;
+    const south = cityVerticalContext("heat", "en", place("Southville", -33))!;
+    expect(north).toContain("June to August");
+    expect(south).toContain("December to February");
   });
 });

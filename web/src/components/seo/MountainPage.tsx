@@ -28,6 +28,7 @@ import { SummitProfile, type ProfileStage } from "@/components/seo/SummitProfile
 import { nearbyMountains, mountainsByCountry, mountainsByRange, mountainsByContinentGroups } from "@/lib/seo/mountains";
 import { localizedMountainName, localizedMountainBlurb } from "@/lib/seo/mountains-l10n";
 import { mountainDescOverride } from "@/lib/seo/mountain-desc-overrides";
+import { summitContext } from "@/lib/seo/summit-context";
 import { MountainSuggestions, type SuggestCard, type SuggestItem, type ContinentGroup } from "@/components/seo/MountainSuggestions";
 import type { Mountain } from "@/lib/mountains-data";
 
@@ -57,6 +58,9 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
   const country = localizedCountry(mt.countryCode, lang, countryName(mt.countryCode));
   const displayName = localizedMountainName(mt.slug, mt.name, lang);
   const displayBlurb = mountainDescOverride(mt.slug, lang, displayName) ?? localizedMountainBlurb(mt.slug, mt.blurb, lang);
+  // Evergreen paragraph from the peak's own record (relief / prominence / daylight) — the 1,430
+  // summits without a hand-written description would otherwise carry no per-peak prose at all.
+  const summitPara = summitContext(lang as never, mt, displayName, country);
   const path = `${prefix}/mountains/${mt.slug}`;
 
   const data = await getSummitCached(mt);
@@ -275,6 +279,12 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
         {mt.prominenceM ? <> · {p("prominence")} {m(mt.prominenceM)}</> : null}
         <> · {n(mt.lat, 3)}°, {n(mt.lon, 3)}°</>
       </p>
+
+      {/* Evergreen, per-summit prose built from the peak's OWN record — relief and the lapse-rate
+          temperature gap, prominence, or the daylight window. 120 of the 1,550 summits carry a
+          hand-written description; this gives the other 1,430 something that is still about the
+          mountain rather than about today. See summit-context.ts. */}
+      {summitPara && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{summitPara}</p>}
 
       {/* ── Now: summit vs valley, wind, freezing, snow line ─────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>

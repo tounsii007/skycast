@@ -21,12 +21,19 @@
 // inside the polar circles the midday winter sun is below the horizon, and a paragraph that
 // printed a negative elevation would be both odd and, to a reader, wrong.
 import { sunGeometry, solsticeMonthName, windBelt } from "./place-sun-geometry";
-import { localizedLatitude } from "./city-page-locales";
+import { localizedLatitude, localizedSummerMonths } from "./city-page-locales";
 import { BCP47, type PageLang } from "./i18n-seo";
+import { latinNumber } from "./latin-number";
 import { VERTICAL_CONTEXT_DATA } from "./city-vertical-context-locales";
 
-/** The views this paragraph is written for. */
-export type ContextView = "uv" | "solar" | "wind" | "farming";
+/** The views this paragraph is written for. The last three are CURATED-ENTITY pages rather than
+ *  city pages — a ski resort, a beach, a surf break — but they take the same input (a name and a
+ *  latitude), so {city} there holds the entity's name. */
+export type ContextView =
+  | "uv" | "solar" | "wind" | "farming" | "heat" | "fire" | "rain" | "mountain"
+  | "ski" | "beach" | "surf"
+  | "soaring" | "confidence" | "besttime"
+  | "flood" | "longrange";
 
 export interface VerticalContextDict {
   /** Placeholders: {city} {lat} {maxElev} {eqElev} {maxDay} {solsticeMonth}. */
@@ -42,6 +49,42 @@ export interface VerticalContextDict {
   /** Placeholders: {city} {lat} {maxDay} {minDay} {solsticeMonth}. Photoperiod is the farming-
    *  relevant half of the same geometry — it decides which crops can flower at this latitude. */
   farming: [string, string, string];
+  /** Placeholders: {city} {lat} {maxElev} {maxDay} {summerMonths}. The warm half-year and the
+   *  sun angle that loads it — heat stress is what that sun does to a body once humidity is in. */
+  heat: [string, string, string];
+  /** Placeholders: {city} {lat} {maxElev} {maxDay} {summerMonths}. Fire weather is a fuel-drying
+   *  problem before it is a wind problem, and drying follows sun and day length. */
+  fire: [string, string, string];
+  /** Placeholders: {city} {lat} {belt}. Which circulation organises the precipitation here —
+   *  the pattern behind whatever a single radar cell is doing. */
+  rain: [string, string, string];
+  /** Placeholders: {city} {lat} {maxElev} {maxDay} {minDay}. Daylight is the planning constraint
+   *  above any freezing level, and sun angle is what warms a sun-facing slope. */
+  mountain: [string, string, string];
+  /** Placeholders: {city} {lat} {eqElev} {maxDay} {minDay}. A ski day is bounded by midwinter
+   *  daylight long before it is bounded by snow. {city} holds the RESORT name here. */
+  ski: [string, string, string];
+  /** Placeholders: {city} {lat} {maxElev} {eqElev} {maxDay} {minDay} {solsticeMonth}. Burn risk
+   *  and sea-surface warmth both follow the same sun angle. {city} holds the BEACH name. */
+  beach: [string, string, string];
+  /** Placeholders: {city} {lat} {belt}. Groundswell is made by the belt's storms far offshore,
+   *  not by today's local wind. {city} holds the BREAK name. */
+  surf: [string, string, string];
+  /** Placeholders: {city} {lat} {maxElev} {eqElev} {maxDay} {minDay} {solsticeMonth}. A thermal
+   *  is a sun engine, so the sun's ceiling is the day's ceiling. */
+  soaring: [string, string, string];
+  /** Placeholders: {city} {lat} {belt}. Which circulation carries the weather is one of the
+   *  reasons a forecast holds longer in some places than others. */
+  confidence: [string, string, string];
+  /** Placeholders: {city} {lat} {maxElev} {eqElev} {maxDay} {minDay} {swing} {solsticeMonth}.
+   *  How sharply a year is divided into seasons — the question the page exists to answer. */
+  besttime: [string, string, string];
+  /** Placeholders: {city} {lat} {belt}. A river answers the rainfall regime of its belt long
+   *  before it answers the last few days of weather. */
+  flood: [string, string, string];
+  /** Placeholders: {city} {lat} {maxDay} {minDay} {swing}. Past a week, a long-range outlook is
+   *  largely the seasonal march — the part nobody has to predict. */
+  longrange: [string, string, string];
 }
 
 function hash(s: string): number {
@@ -50,17 +93,8 @@ function hash(s: string): number {
   return h;
 }
 
-/** Latin-digit number formatter for `lang` — the site renders every other figure that way. */
-function num(lang: PageLang, value: number, digits: number): string {
-  const tag = BCP47[lang] ?? "en";
-  let resolved = tag;
-  try {
-    if (new Intl.NumberFormat(tag).resolvedOptions().numberingSystem !== "latn") resolved = `${tag}-u-nu-latn`;
-  } catch {
-    resolved = "en";
-  }
-  return new Intl.NumberFormat(resolved, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
-}
+/** Latin-digit number formatter for `lang` — cached; see latin-number.ts. */
+const num = (lang: PageLang, value: number, digits: number) => latinNumber(BCP47[lang] ?? "en", value, digits);
 
 const fill = (tpl: string, vars: Record<string, string>) => tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
 
@@ -75,6 +109,13 @@ export function cityVerticalContext(
 ): string | null {
   const d = VERTICAL_CONTEXT_DATA[lang];
   if (!d || !Number.isFinite(place.lat)) return null;
+  // The dict is TYPED as complete, but a half-landed translation batch would still leave a view
+  // undefined at runtime — and indexing into it would throw inside a server component, i.e. turn a
+  // missing paragraph into a 500. Missing copy must degrade to no paragraph, never to an error.
+  // Typed as a tuple, so the length check has to go through a widened view of it — the point is
+  // the RUNTIME shape of a half-landed translation batch, which the type cannot describe.
+  const pool = d[view] as readonly string[] | undefined;
+  if (!Array.isArray(pool) || pool.length === 0 || !Array.isArray(d.belts)) return null;
   const g = sunGeometry(place.lat);
   const vars: Record<string, string> = {
     city: place.name,
@@ -85,7 +126,8 @@ export function cityVerticalContext(
     minDay: num(lang, g.minDaylightHours, 1),
     solsticeMonth: solsticeMonthName(g.summerSolsticeMonth, BCP47[lang] ?? "en"),
     belt: d.belts[{ doldrums: 0, trades: 1, westerlies: 2, polar: 3 }[windBelt(place.lat)]],
+    summerMonths: localizedSummerMonths(lang, place.lat) ?? "",
+    swing: num(lang, g.maxDaylightHours - g.minDaylightHours, 1),
   };
-  const pool = d[view];
   return fill(pool[hash(`${place.name}|${place.countryCode ?? ""}|${view}`) % pool.length], vars);
 }

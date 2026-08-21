@@ -27,6 +27,7 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { localizedCondition } from "@/lib/weather-codes";
 import { ViewHero } from "@/components/seo/ViewHero";
+import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 
@@ -153,6 +154,9 @@ export async function HeatStress({ city, lang, slug }: { city: City; lang: PageL
     faqLd(faqs),
   ]);
 
+  // Evergreen, per-place context (place-sun-geometry.ts) — see city-vertical-context.ts.
+  const sunContext = cityVerticalContext("heat", lang as never, city);
+
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
     <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
@@ -168,6 +172,10 @@ export async function HeatStress({ city, lang, slug }: { city: City; lang: PageL
       </nav>
 
       <ViewHero view="heatstress" eyebrow={p("breadcrumb")} title={p("h1", { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+
+      {/* Evergreen per-place paragraph — derived from latitude, so it is exact everywhere,
+          stable across crawls and genuinely about THIS city. */}
+      {sunContext && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{sunContext}</p>}
 
       {/* ── Now: heat-stress status ─────────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>

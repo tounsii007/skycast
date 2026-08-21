@@ -24,6 +24,7 @@ import { SurfSeasonStrip } from "@/components/seo/SurfSeasonStrip";
 import { peakSeason, seasonArc } from "@/lib/seo/surfspot-season";
 import { hasSurfData } from "@/lib/seo/data-quality";
 import { resolveSurfSpot, nearbySurfSpots, type SurfSpot } from "@/lib/seo/surf-spots";
+import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { localizedSurfBlurb } from "@/lib/seo/surfspot-blurbs";
 import { slugify } from "@/lib/slug";
 import { compass, fmtNum } from "@/lib/units";
@@ -146,6 +147,9 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
   const monShort = (m: number) => new Intl.DateTimeFormat(bcp, { month: "short" }).format(new Date(2020, m - 1, 1));
   const seasonLabel = arc ? `${monShort(arc.start)} – ${monShort(arc.end)}` : null;
 
+  // Evergreen, per-break context: the swell-generating belt — see city-vertical-context.ts.
+  const sunContext = cityVerticalContext("surf", lang as never, { name: spot.name, lat: spot.lat, countryCode: spot.countryCode });
+
   const updatedIso = new Date().toISOString();
 
   const faqs = [
@@ -199,6 +203,10 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
       </nav>
 
       <SurfWaveHero eyebrow={p("surfspot.breadcrumb")} title={p("surfspot.h1", { spot: spot.name })} summary={summary} dir={rtl ? "rtl" : "ltr"} />
+
+      {/* Evergreen, per-break context: which belt of the global circulation makes the swell that
+          reaches this coast. Latitude-derived, so it is exact and never changes. */}
+      {sunContext && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{sunContext}</p>}
 
       {/* ── About the break ─────────────────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("surfspot.breakInfo")}>
