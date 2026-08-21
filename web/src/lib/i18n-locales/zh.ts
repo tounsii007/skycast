@@ -329,6 +329,7 @@ export const ui: Record<string, string> = {
  "map.locateUnavailable": "位置不可用",
  "search.currentLocation": "当前位置",
  "search.emptyHint": "搜索地点",
+ "search.failed": "搜索暂时不可用。",
  "sidebar.favEmpty": "为城市加星标即可固定在这里",
  "sidebar.recentEmpty": "您访问过的地点会显示在这里",
  "map.zoomLevel": "缩放",

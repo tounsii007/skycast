@@ -329,6 +329,7 @@ export const ui: Record<string, string> = {
  "map.locateUnavailable": "위치를 확인할 수 없음",
  "search.currentLocation": "현재 위치",
  "search.emptyHint": "장소를 검색하세요",
+ "search.failed": "검색을 일시적으로 사용할 수 없습니다.",
  "sidebar.favEmpty": "도시를 즐겨찾기하면 여기에 고정됩니다",
  "sidebar.recentEmpty": "방문한 장소가 여기에 표시됩니다",
  "map.zoomLevel": "확대/축소 수준",

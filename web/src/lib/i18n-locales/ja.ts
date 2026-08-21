@@ -329,6 +329,7 @@ export const ui: Record<string, string> = {
  "map.locateUnavailable": "位置情報を利用できません",
  "search.currentLocation": "現在地",
  "search.emptyHint": "場所を検索",
+ "search.failed": "検索は一時的に利用できません。",
  "sidebar.favEmpty": "都市にスターを付けると、ここに固定されます",
  "sidebar.recentEmpty": "訪れた場所がここに表示されます",
  "map.zoomLevel": "ズーム",

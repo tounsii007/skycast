@@ -20,6 +20,10 @@ export function CityPicker({ label, flagCode, onSelect }: { label: string; flagC
   const [q, setQ] = useState("");
   const [results, setResults] = useState<GeoPlace[]>([]);
   const [loading, setLoading] = useState(false);
+  // True once a search for the CURRENT term came back as a failure (backend down, network
+  // gone). Without it a failed lookup silently left the "search for a place" hint on screen
+  // forever, so an outage was indistinguishable from the user not having typed enough.
+  const [failedFor, setFailedFor] = useState<string | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -50,6 +54,7 @@ export function CityPicker({ label, flagCode, onSelect }: { label: string; flagC
       const frame = requestAnimationFrame(() => {
         setResults([]);
         setLoading(false);
+        setFailedFor(null);
       });
       return () => cancelAnimationFrame(frame);
     }
@@ -57,8 +62,16 @@ export function CityPicker({ label, flagCode, onSelect }: { label: string; flagC
     const id = setTimeout(() => {
       setLoading(true);
       geocode(term, ctrl.signal, code)
-        .then((r) => setResults(r.slice(0, 6)))
-        .catch(() => {})
+        .then((r) => {
+          setResults(r.slice(0, 6));
+          setFailedFor(null);
+        })
+        .catch((err) => {
+          // An abort is the next keystroke superseding this run, not a failure.
+          if ((err as { name?: string })?.name === "AbortError") return;
+          setResults([]);
+          setFailedFor(term);
+        })
         .finally(() => setLoading(false));
     }, 220);
     return () => {
@@ -108,6 +121,8 @@ export function CityPicker({ label, flagCode, onSelect }: { label: string; flagC
                 <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
                 {t("search.emptyHint")}
               </p>
+            ) : failedFor === term && !loading ? (
+              <p role="alert" className="px-2 py-3 text-center text-xs text-ink-dim">{t("search.failed")}</p>
             ) : results.length === 0 && !loading ? (
               <p className="px-2 py-3 text-center text-xs text-ink-dim">{t("search.emptyHint")}</p>
             ) : (

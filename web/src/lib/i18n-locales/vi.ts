@@ -329,6 +329,7 @@ export const ui: Record<string, string> = {
  "map.locateUnavailable": "Vị trí không khả dụng",
  "search.currentLocation": "Vị trí hiện tại",
  "search.emptyHint": "Tìm một địa điểm",
+ "search.failed": "Tìm kiếm tạm thời không khả dụng.",
  "sidebar.favEmpty": "Đánh dấu sao một thành phố để ghim vào đây",
  "sidebar.recentEmpty": "Những nơi bạn ghé qua sẽ hiện ở đây",
  "map.zoomLevel": "Thu phóng",

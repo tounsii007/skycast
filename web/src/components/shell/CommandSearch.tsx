@@ -43,6 +43,14 @@ export function CommandSearch({ open, onClose }: Props) {
   const [q, setQ] = useState("");
   const [results, setResults] = useState<GeoPlace[]>([]);
   const [loading, setLoading] = useState(false);
+  // The query whose search has actually COME BACK, and whether it failed. The empty and
+  // error states are keyed off this instead of `results.length === 0`: between a keystroke
+  // and the debounced request there is no search in flight AND no results yet, and reading
+  // that as "nothing found" made the panel claim «no places found “Berl”» while the user
+  // was still typing the rest of "Berlin" — measured on every single keystroke.
+  const [settled, setSettled] = useState<{ q: string; failed: boolean } | null>(null);
+  // Bumped by the retry button so the effect below runs again for the same query.
+  const [retryNonce, setRetryNonce] = useState(0);
   const [active, setActive] = useState(0);
   const [locating, setLocating] = useState(false);
   // Inline feedback for the "use my location" row: a localized message when the
@@ -90,29 +98,42 @@ export function CommandSearch({ open, onClose }: Props) {
   }, [open]);
 
   useEffect(() => {
-    if (!q.trim()) {
+    const term = q.trim();
+    // Nothing typed, or a single character the geocoder would reject anyway (it requires
+    // two): clear out and let the render fall through to the "search for a place" hint.
+    // Reporting "no places found" for a query that was never searched is a false negative.
+    if (term.length < 2) {
       const frame = requestAnimationFrame(() => {
         setResults([]);
         setLoading(false);
+        setSettled(null);
       });
       return () => cancelAnimationFrame(frame);
     }
     const ctrl = new AbortController();
     const t = setTimeout(() => {
       setLoading(true);
-      geocode(q, ctrl.signal, lang)
+      geocode(term, ctrl.signal, lang)
         .then((r) => {
           setResults(r);
           setActive(0);
+          setSettled({ q: term, failed: false });
         })
-        .catch(() => setResults([]))
+        .catch((err) => {
+          // An abort is this run being superseded by the next keystroke — not a failure,
+          // and the newer run owns the state from here. Anything else (backend down,
+          // network gone) IS a failure and must not be dressed up as "no such place".
+          if ((err as { name?: string })?.name === "AbortError") return;
+          setResults([]);
+          setSettled({ q: term, failed: true });
+        })
         .finally(() => setLoading(false));
     }, 240);
     return () => {
       clearTimeout(t);
       ctrl.abort();
     };
-  }, [q, lang]);
+  }, [q, lang, retryNonce]);
 
   const choose = (p: GeoPlace) => {
     setPlace(p);
@@ -182,21 +203,34 @@ export function CommandSearch({ open, onClose }: Props) {
     );
   };
 
-  const list = q.trim() ? results : recents;
+  const term = q.trim();
+  const list = term ? results : recents;
 
   // Stable ids wiring the combobox input to the listbox + its active option.
   const listboxId = "command-search-listbox";
   const optionId = (i: number) => `command-search-opt-${i}`;
+
+  // Keep the keyboard selection visible. The result list scrolls (max-h-[46vh]), so
+  // arrowing past the fold moved aria-activedescendant onto a row that stayed off-screen:
+  // a keyboard-only user was selecting a place they could not see.
+  useEffect(() => {
+    if (!open || !list.length) return;
+    // Optional CALL, not just optional chain: jsdom (the unit-test DOM) defines the element
+    // but not scrollIntoView, and a hard call there throws inside the effect.
+    document.getElementById(optionId(active))?.scrollIntoView?.({ block: "nearest" });
+  }, [active, open, list.length]);
 
   // Result-count / loading announcement for the live region. Built from existing
   // localized strings (no new i18n key): while a query is loading we stay silent
   // until results land; an empty query (recents) isn't announced as "no results".
   const announce = loading
     ? t("search.placeholder")
-    : q.trim()
-      ? results.length > 0
-        ? `${results.length} · ${t("act.search")}`
-        : `${t("lbl.noPlaces")} ${q}`
+    : term.length >= 2 && settled?.q === term
+      ? settled.failed
+        ? t("search.failed")
+        : results.length > 0
+          ? `${results.length} · ${t("act.search")}`
+          : `${t("lbl.noPlaces")} ${q}`
       : "";
 
   const onKey = (e: React.KeyboardEvent) => {
@@ -313,7 +347,7 @@ export function CommandSearch({ open, onClose }: Props) {
                 </div>
               )}
 
-              {!q.trim() && recents.length > 0 && (
+              {!term && recents.length > 0 && (
                 <div className="eyebrow px-3 pb-1 pt-3 text-[11px] font-semibold text-ink-dim">
                   {t("lbl.recent")}
                 </div>
@@ -321,7 +355,7 @@ export function CommandSearch({ open, onClose }: Props) {
 
               {/* Empty state: no query and nothing in history → a one-line hint
                   instead of a blank panel (the "use my location" row aside). */}
-              {!q.trim() && recents.length === 0 && (
+              {!term && recents.length === 0 && (
                 <div className="px-3 py-6 text-center text-sm text-ink-dim">
                   <Search className="mx-auto mb-2 size-5 opacity-60" />
                   {t("search.emptyHint")}
@@ -363,7 +397,11 @@ export function CommandSearch({ open, onClose }: Props) {
                             {[placeContext(p), localizedRegion(p.admin1, lang), localizedCountry(p.countryCode, lang, p.country)].filter(Boolean).join(", ")}
                           </span>
                         </span>
-                        <span className="flex items-center gap-2 text-xs text-ink-dim">
+                        {/* Population + place-type badge are secondary, but on a phone they
+                            took so much of the row that the NAME and its region — the two
+                            things that tell five Springfields apart — were ellipsised to
+                            ~80px. Hide them below sm and give the name the width. */}
+                        <span className="hidden shrink-0 items-center gap-2 text-xs text-ink-dim sm:flex">
                           {p.population ? `${(p.population / 1000).toFixed(0)}k` : ""}
                           <span className="rounded-full bg-veil px-2 py-0.5">{t(placeTypeKey(p.featureCode))}</span>
                         </span>
@@ -382,7 +420,38 @@ export function CommandSearch({ open, onClose }: Props) {
                 })}
               </div>
 
-              {q.trim() && !loading && results.length === 0 && (
+              {/* One character typed: the geocoder needs two, so no search has run. Prompt
+                  the user on rather than claiming their place does not exist. */}
+              {term.length === 1 && (
+                <div className="px-3 py-6 text-center text-sm text-ink-dim">
+                  <Search className="mx-auto mb-2 size-5 opacity-60" />
+                  {t("search.emptyHint")}
+                </div>
+              )}
+
+              {/* The search FAILED (backend down, network gone). This used to render as
+                  "no places found “Berlin”" — telling the user their city does not exist
+                  when the truth was a 502. Say what happened and offer another go. */}
+              {term.length >= 2 && !loading && settled?.q === term && settled.failed && (
+                <div role="alert" className="px-3 py-8 text-center text-sm text-ink-dim">
+                  <MapPin className="mx-auto mb-2 size-5 opacity-60" />
+                  <p>{t("search.failed")}</p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSettled(null);
+                      setRetryNonce((n) => n + 1);
+                    }}
+                    className="mt-3 rounded-full bg-veil px-3 py-1.5 text-xs font-semibold text-ink transition hover:bg-veil-strong"
+                  >
+                    {t("error.retry")}
+                  </button>
+                </div>
+              )}
+
+              {/* Genuinely nothing matched — shown only once the search for THIS query has
+                  come back, never during the debounce window before it was even sent. */}
+              {term.length >= 2 && !loading && settled?.q === term && !settled.failed && results.length === 0 && (
                 <div className="px-3 py-8 text-center text-sm text-ink-dim">
                   <MapPin className="mx-auto mb-2 size-5 opacity-60" />
                   {t("lbl.noPlaces")} “{q}”.
