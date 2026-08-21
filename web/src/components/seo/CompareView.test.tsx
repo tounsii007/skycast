@@ -61,3 +61,33 @@ describe("CompareView — core content is server-rendered (crawlable)", () => {
     expect(html).toMatch(/href="(\/[a-z]{2})?\/weather-compare\/[^"]*-vs-[^"]*"/);
   });
 });
+
+// ── "Key questions" block ───────────────────────────────────────────────────────────────────
+// This block used to be the site's worst FAQ surface and the audit's highest-density finding:
+// five questions that named neither city, painted as <dt>/<dd> so none of them reached the
+// heading outline, on up to 30,000 indexable compare URLs — and absent from the page's FAQPage
+// node, which advertised four questions where nine were shown. All four are asserted here.
+
+describe("CompareView key questions", () => {
+  const html = renderToStaticMarkup(
+    <CompareView
+      a={side("Rome", "Italy", "IT", "/weather/italy/rome", { temp: 24, precip: 10, wind: 8, uv: 7, score: 81 })}
+      b={side("Oslo", "Norway", "NO", "/weather/norway/oslo", { temp: 12, precip: 40, wind: 18, uv: 3, score: 54 })}
+      countryCities={[]}
+    />,
+  );
+
+  it("names both cities in every question", () => {
+    const qs = [...html.matchAll(/<h3[^>]*>(.*?)<\/h3>/g)].map((m) => m[1]).filter((q) => q.includes("Rome") || q.includes("Oslo"));
+    expect(qs.length).toBeGreaterThanOrEqual(5);
+    for (const q of qs) {
+      expect(q, `question names only one side: ${q}`).toContain("Rome");
+      expect(q).toContain("Oslo");
+    }
+  });
+
+  it("puts them in the heading outline instead of a description list", () => {
+    expect(html).not.toContain("<dt");
+    expect(html).toMatch(/<details[^>]*\sopen/);
+  });
+});

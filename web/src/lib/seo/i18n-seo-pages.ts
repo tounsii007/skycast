@@ -669,7 +669,7 @@ const EN: Record<string, string> = {
   "records.allTimeIntro": "The ranking above is live. For the hottest, coldest and wettest days ever recorded, open a city’s climate page — each lists its historical extremes drawn from decades of ERA5 reanalysis.",
   "records.faq.extremeQ": "Which city in {country} has the most extreme weather right now?",
   "records.faq.extremeA": "{summary} {windy} is the windiest at {windT} km/h and {wet} has the highest rain chance at {wetT} %.",
-  "records.faq.measuredQ": "How are these weather extremes measured?",
+  "records.faq.measuredQ": "How are the weather extremes in {country} measured?",
   "records.faq.measuredA": "The hottest, coldest, windiest and wettest cities are picked live from the current conditions across {country}'s major cities, computed from numerical weather models via Open-Meteo and MET Norway.",
   "records.faq.updateQ": "How often do the records update?",
   "records.faq.updateA": "The ranking refreshes on the live forecast cadence — roughly hourly — so it always reflects the current situation across the country, not all-time historical records.",
@@ -1088,9 +1088,9 @@ const EN: Record<string, string> = {
   "best.faqTitle": "Frequently asked questions",
   "best.faqQ1": "How is the best-weather ranking for {country} calculated?",
   "best.faqA1": "Each city gets a 0–100 score that blends comfortable temperature, a low chance of rain and clear skies, computed live from the latest weather model. The cities are then ranked from best to worst so the most pleasant place to be right now sits at the top.",
-  "best.faqQ2": "How often is the ranking updated?",
+  "best.faqQ2": "How often is the {country} ranking updated?",
   "best.faqA2": "The ranking recomputes from live conditions and refreshes roughly every 30 minutes, so it reflects the current weather across {country} rather than seasonal averages.",
-  "best.faqQ3": "Which cities are included in the ranking?",
+  "best.faqQ3": "Which {country} cities are in the ranking?",
   "best.faqA3": "The major cities of {country} are scored and ranked. Open any city for its full live forecast, 16-day outlook, air quality and pollen.",
 
   // ── Hydrology (shared by /flood-risk and /river-weather) ─────────────────────
@@ -1994,9 +1994,9 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "best.faqTitle": "Häufige Fragen",
     "best.faqQ1": "Wie wird das Bestes-Wetter-Ranking für {country} berechnet?",
     "best.faqA1": "Jede Stadt erhält einen 0–100-Score aus angenehmer Temperatur, geringer Regenwahrscheinlichkeit und klarem Himmel, live aus dem neuesten Wettermodell berechnet. Die Städte werden dann von der besten bis zur schlechtesten sortiert, sodass der gerade angenehmste Ort oben steht.",
-    "best.faqQ2": "Wie oft wird das Ranking aktualisiert?",
+    "best.faqQ2": "Wie oft wird das Ranking für {country} aktualisiert?",
     "best.faqA2": "Das Ranking wird aus Live-Bedingungen neu berechnet und etwa alle 30 Minuten aktualisiert, sodass es das aktuelle Wetter in {country} widerspiegelt statt saisonaler Mittelwerte.",
-    "best.faqQ3": "Welche Städte sind im Ranking enthalten?",
+    "best.faqQ3": "Welche Städte aus {country} sind im Ranking enthalten?",
     "best.faqA3": "Die wichtigsten Städte von {country} werden bewertet und gerankt. Öffnen Sie eine Stadt für ihre vollständige Live-Vorhersage, den 16-Tage-Ausblick, Luftqualität und Pollen.",
 
     "common.floodRisk": "Hochwasserrisiko",

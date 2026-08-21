@@ -17,6 +17,7 @@ import { isSeoLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/se
 import { tstr } from "@/lib/i18n-server";
 import { trailLd, faqLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { compareFaq } from "@/lib/seo/compare-faq-i18n";
+import { compareQaItems } from "@/lib/seo/compare-qa-i18n";
 import { SHOWCASE_PAIRS, SHOWCASE_CANONICAL, isIndexableComparePair, holidayComparePool, sampleHolidayCompare, holidayLabel, isrRotationSeed } from "@/lib/seo/compare-pairs";
 import { getClimateDirectCached } from "@/lib/seo/climate-cached";
 import { hasClimateData } from "@/lib/seo/climate-quality";
@@ -230,6 +231,14 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
     },
     { q: interp(fq.qHow, { a: aLoc, b: bLoc }), a: fq.aHow },
     { q: interp(fq.qWhen, { a: aLoc, b: bLoc }), a: interp(fq.aWhen, { a: aLoc, b: bLoc }) },
+    // The "key questions" block, which the page has always rendered and the FAQPage node has
+    // always omitted: four questions were advertised where nine were shown. Same builder as
+    // CompareView, so the two cannot describe different pages. Metric units, like degC above —
+    // the structured data states one canonical unit rather than the reader's preference.
+    ...compareQaItems(lang, inLanguage, "metric",
+      { label: aLoc, temp: ba.temperature, precip: ba.precipProbMax, wind: ba.windSpeed, uv: ba.uvIndexMax, score: sa },
+      { label: bLoc, temp: bb.temperature, precip: bb.precipProbMax, wind: bb.windSpeed, uv: bb.uvIndexMax, score: sb },
+    ),
   ];
   const ld = jsonLdScript([
     trailLd([{ name: tstr(lang, "nav.home"), url: `${prefix}/` }, { name: `${aLoc} vs ${bLoc}`, url: `${prefix}/weather-compare/${slug}` }]),
