@@ -15,7 +15,7 @@ const LANGS = ["en", ...TRANSLATION_LANGS] as const;
  *  quietly going untested. */
 const VIEWS = Object.keys(VERTICAL_CONTEXT_DATA.en!).filter((k) => k !== "belts") as ContextView[];
 /** The views whose prose names a prevailing-wind belt. */
-const BELT_VIEWS: ContextView[] = ["wind", "rain", "surf", "confidence", "flood"];
+const BELT_VIEWS: ContextView[] = ["wind", "rain", "surf", "confidence", "flood", "air"];
 const place = (name: string, lat: number, cc = "DE") => ({ name, lat, countryCode: cc });
 
 describe("city vertical context — sun geometry prose", () => {

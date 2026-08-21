@@ -3,6 +3,7 @@
 // aqiBand(aqi, lang); the rest via the ps() secondary-page strings.
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
@@ -43,6 +44,7 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
   // does — "UV Index in Friedberg" is as ambiguous as "Weather in Friedberg" was.
   const cityLabel = cityLabelWithRegion(cityName, city, lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
+  const airContext = cityVerticalContext("air", lang, city);
   const weatherHref = `${prefix}${cityPath(city)}`;
   const pollenHref = `${prefix}/pollen/${slug.join("/")}`;
   const airHistoryHref = `${prefix}/air-quality-history/${slug.join("/")}`;
@@ -178,6 +180,11 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
       </nav>
 
       <ViewHero view="air-quality" eyebrow={ps(lang, "aqi.breadcrumb")} title={ps(lang, "aqi.h1", { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+
+      {/* Evergreen per-place paragraph — ventilation belt + sun angle, both fixed by where the
+          city is. Every other word on this page describes readings that differ on the next
+          crawl, which is why sibling pages measured 0.49 alike before this. */}
+      {airContext && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{airContext}</p>}
 
       <section className="rounded-3xl glass p-5" aria-label={ps(lang, "aqi.indexSection")}>
         {/* Visible H2 over the AQI block — the section previously led straight into the

@@ -33,7 +33,8 @@ export type ContextView =
   | "uv" | "solar" | "wind" | "farming" | "heat" | "fire" | "rain" | "mountain"
   | "ski" | "beach" | "surf"
   | "soaring" | "confidence" | "besttime"
-  | "flood" | "longrange";
+  | "flood" | "longrange"
+  | "air" | "outdoor";
 
 export interface VerticalContextDict {
   /** Placeholders: {city} {lat} {maxElev} {eqElev} {maxDay} {solsticeMonth}. */
@@ -85,6 +86,14 @@ export interface VerticalContextDict {
   /** Placeholders: {city} {lat} {maxDay} {minDay} {swing}. Past a week, a long-range outlook is
    *  largely the seasonal march — the part nobody has to predict. */
   longrange: [string, string, string];
+  /** Placeholders: {city} {lat} {belt} {maxElev} {eqElev} {solsticeMonth}. Air quality is a
+   *  ventilation problem and a photochemistry problem; the belt drives the first, the sun the
+   *  second, and neither changes between one reading and the next. */
+  air: [string, string, string];
+  /** Placeholders: {city} {lat} {maxDay} {minDay} {swing} {solsticeMonth}. The daylight window is
+   *  the outdoor-planning constraint no forecast can move — and the one this vertical never
+   *  stated, even though it decides how much of a day is usable at all. */
+  outdoor: [string, string, string];
 }
 
 function hash(s: string): number {

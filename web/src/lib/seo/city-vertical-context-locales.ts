@@ -91,6 +91,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "{city} lies at {lat}. A 35-day outlook there sits on top of a seasonal march — {maxDay} hours of daylight at midsummer, {minDay} at midwinter — that the models know exactly.",
       "The further out a forecast goes, the more of it is season rather than weather: {city} runs between {minDay} and {maxDay} hours of daylight, and that curve is the part nobody has to predict.",
     ],
+    air: [
+      "Air quality is a ventilation question as much as an emissions one. At {lat}, the circulation that flushes {city} is {belt} — it sets how quickly what a city puts into the air is carried out of it again.",
+      "Two fixed facts sit behind every reading here: the prevailing circulation over {city} is {belt}, and its midday sun climbs to {maxElev}° around {solsticeMonth}. The first governs how the air is flushed, the second how quickly sunlight turns exhaust into ozone.",
+      "The sun reaches {maxElev}° over {city} in {solsticeMonth} and {eqElev}° at the equinoxes, and that angle is the engine of photochemical smog. What disperses it is the regime {city} sits in at {lat}, which is {belt}.",
+    ],
+    outdoor: [
+      "Outdoor time in {city} is bounded by daylight before it is bounded by weather. At {lat} the longest day runs {maxDay} hours and the shortest {minDay} — a {swing}-hour spread that repeats every year whatever the forecast does.",
+      "The frame every plan here sits inside is fixed: {city} lies at {lat}, so usable light runs from {minDay} hours on the year's shortest day to {maxDay} on its longest. Around {solsticeMonth} the window is at its widest, and it is the forecast rather than the clock that decides the day.",
+      "At {lat}, daylight in {city} swings {swing} hours between the two ends of the year — {minDay} at one, {maxDay} at the other. That is the part of an outdoor plan nobody has to predict; everything else is the weather laid on top of it.",
+    ],
   },
   de: {
     uv: [
@@ -173,6 +183,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "{city} liegt bei {lat}, und das Windsystem, in dem der Swell für diese Küste entsteht, ist {belt} — ganz gleich, was der örtliche Wind heute macht.",
       "Bei {lat} ist die vorherrschende Zirkulation {belt}; der Swell entsteht hier weit draußen vor der Küste in genau diesem System und läuft erst Tage später ein.",
       "Welches Swell-Fenster {city} hat, bestimmt {belt}, in die der Breitengrad den Spot stellt — der örtliche Wind entscheidet, wie sauber die Wellen ankommen, nicht ob sie ankommen.",
+    ],
+    air: [
+      "Luftqualität ist ebenso sehr eine Frage der Durchlüftung wie der Emissionen. Bei {lat} ist die Zirkulation, die {city} durchspült, {belt} — sie bestimmt, wie schnell wieder abtransportiert wird, was eine Stadt in die Luft gibt.",
+      "Hinter jedem Messwert stehen zwei feste Größen: Die vorherrschende Zirkulation über {city} ist {belt}, und die Mittagssonne steigt um den {solsticeMonth} herum auf {maxElev}°. Die erste regelt die Durchlüftung, die zweite, wie schnell Sonnenlicht Abgase in Ozon verwandelt.",
+      "Die Sonne erreicht über {city} im {solsticeMonth} {maxElev}° und zu den Tagundnachtgleichen {eqElev}° — dieser Winkel ist der Motor des photochemischen Smogs. Was ihn verteilt, ist das Regime, in dem {city} bei {lat} liegt, nämlich {belt}.",
+    ],
+    outdoor: [
+      "Zeit im Freien wird in {city} durch das Tageslicht begrenzt, bevor sie durch das Wetter begrenzt wird. Bei {lat} dauert der längste Tag {maxDay} Stunden und der kürzeste {minDay} — eine Spanne von {swing} Stunden, die sich jedes Jahr wiederholt, was auch immer die Prognose sagt.",
+      "Der Rahmen, in dem hier jede Planung steht, liegt fest: {city} liegt bei {lat}, das nutzbare Licht reicht also von {minDay} Stunden am kürzesten Tag des Jahres bis {maxDay} am längsten. Um den {solsticeMonth} herum ist das Fenster am weitesten, und dann entscheidet die Prognose über den Tag, nicht die Uhr.",
+      "Bei {lat} schwankt das Tageslicht in {city} um {swing} Stunden zwischen den beiden Enden des Jahres — {minDay} am einen, {maxDay} am anderen. Das ist der Teil einer Outdoor-Planung, den niemand vorhersagen muss; alles Weitere ist das Wetter darüber.",
     ],
   },
   es: {
@@ -257,6 +277,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "En {lat} la circulación dominante es {belt}; el mar de fondo que rompe aquí lo genera ese sistema muy mar adentro y llega días después.",
       "La ventana de oleaje de {city} la marca {belt}, que es el sistema que le corresponde por latitud: el viento local decide con qué limpieza llegan las olas, no si llegan.",
     ],
+    air: [
+      "La calidad del aire es tanto una cuestión de ventilación como de emisiones. En {lat}, la circulación que barre {city} es {belt}: es la que decide con qué rapidez se lleva de nuevo lo que una ciudad echa al aire.",
+      "Detrás de cada lectura hay dos datos fijos: la circulación dominante sobre {city} es {belt}, y su sol de mediodía sube hasta {maxElev}° hacia {solsticeMonth}. La primera gobierna la renovación del aire; el segundo, con qué rapidez la luz convierte los gases de escape en ozono.",
+      "El sol alcanza {maxElev}° sobre {city} en {solsticeMonth} y {eqElev}° en los equinoccios, y ese ángulo es el motor del esmog fotoquímico. Lo que lo dispersa es el régimen en el que {city} se encuentra en {lat}, es decir, {belt}.",
+    ],
+    outdoor: [
+      "El tiempo al aire libre en {city} lo limita la luz del día antes que el tiempo meteorológico. En {lat} el día más largo dura {maxDay} horas y el más corto {minDay}: una diferencia de {swing} horas que se repite cada año, diga lo que diga el pronóstico.",
+      "El marco en el que cabe cualquier plan aquí es fijo: {city} está en {lat}, así que la luz aprovechable va de {minDay} horas en el día más corto del año a {maxDay} en el más largo. Hacia {solsticeMonth} la ventana es la más amplia, y entonces decide el pronóstico y no el reloj.",
+      "En {lat}, la luz del día en {city} oscila {swing} horas entre los dos extremos del año: {minDay} en uno, {maxDay} en el otro. Esa es la parte de un plan al aire libre que nadie tiene que predecir; el resto es el tiempo puesto encima.",
+    ],
   },
   fr: {
     uv: [
@@ -339,6 +369,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "{city} se trouve à {lat}, et le système de vents qui fabrique la houle arrivant sur cette côte, c'est {belt} — quoi que fasse le vent local aujourd'hui.",
       "À {lat}, la circulation dominante est {belt} ; la houle de fond qui déferle ici est engendrée très au large par cette circulation et n'arrive que plusieurs jours plus tard.",
       "Ce qui ouvre la fenêtre de houle à {city}, c'est {belt}, le système que lui impose sa latitude : le vent local décide de la propreté des vagues à l'arrivée, pas de leur présence.",
+    ],
+    air: [
+      "La qualité de l’air est autant une question de ventilation que d’émissions. À {lat}, la circulation qui balaie {city} est {belt} — c’est elle qui décide de la vitesse à laquelle ce qu’une ville rejette est évacué.",
+      "Deux données fixes se tiennent derrière chaque relevé : la circulation dominante au-dessus de {city} est {belt}, et son soleil de midi monte à {maxElev}° vers {solsticeMonth}. La première gouverne le brassage de l’air, la seconde la vitesse à laquelle la lumière transforme les gaz d’échappement en ozone.",
+      "Le soleil atteint {maxElev}° au-dessus de {city} en {solsticeMonth} et {eqElev}° aux équinoxes : cet angle est le moteur du smog photochimique. Ce qui le disperse, c’est le régime dans lequel {city} se trouve à {lat}, à savoir {belt}.",
+    ],
+    outdoor: [
+      "Le temps passé dehors à {city} est borné par la lumière du jour avant de l’être par la météo. À {lat}, le jour le plus long dure {maxDay} heures et le plus court {minDay} — un écart de {swing} heures qui revient chaque année, quoi que dise la prévision.",
+      "Le cadre dans lequel s’inscrit tout projet ici est fixe : {city} se trouve à {lat}, la lumière utile va donc de {minDay} heures au jour le plus court de l’année à {maxDay} au plus long. Vers {solsticeMonth} la fenêtre est à son maximum, et c’est alors la prévision, non l’horloge, qui décide de la journée.",
+      "À {lat}, la durée du jour à {city} varie de {swing} heures entre les deux extrémités de l’année — {minDay} à l’une, {maxDay} à l’autre. C’est la part d’un projet en plein air que personne n’a à prévoir ; tout le reste est la météo posée par-dessus.",
     ],
   },
   it: {
@@ -423,6 +463,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "A {lat} la circolazione dominante è {belt}; il mare lungo che rompe qui viene generato molto al largo da quella circolazione e arriva giorni dopo.",
       "A stabilire la finestra di mareggiate a {city} è {belt}, il sistema imposto dalla sua latitudine: il vento locale decide con quanta pulizia arrivano le onde, non se arrivano.",
     ],
+    air: [
+      "La qualità dell’aria è una questione di ventilazione quanto di emissioni. A {lat}, la circolazione che lava {city} è {belt}: è lei a stabilire quanto in fretta viene portato via ciò che una città immette nell’aria.",
+      "Dietro ogni lettura stanno due dati fissi: la circolazione prevalente su {city} è {belt}, e il sole di mezzogiorno sale a {maxElev}° attorno a {solsticeMonth}. Il primo governa il ricambio d’aria, il secondo la rapidità con cui la luce trasforma i gas di scarico in ozono.",
+      "Il sole raggiunge {maxElev}° sopra {city} a {solsticeMonth} e {eqElev}° agli equinozi, e quell’angolo è il motore dello smog fotochimico. A disperderlo è il regime in cui {city} si trova a {lat}, ossia {belt}.",
+    ],
+    outdoor: [
+      "Il tempo all’aperto a {city} è limitato dalla luce del giorno prima ancora che dal meteo. A {lat} il giorno più lungo dura {maxDay} ore e il più corto {minDay}: uno scarto di {swing} ore che si ripete ogni anno, qualunque cosa dica la previsione.",
+      "La cornice entro cui sta ogni programma qui è fissa: {city} si trova a {lat}, quindi la luce utile va da {minDay} ore nel giorno più corto dell’anno a {maxDay} nel più lungo. Attorno a {solsticeMonth} la finestra è al massimo, e a decidere la giornata è la previsione, non l’orologio.",
+      "A {lat} la luce del giorno a {city} oscilla di {swing} ore fra i due estremi dell’anno — {minDay} da una parte, {maxDay} dall’altra. È la parte di un programma all’aperto che nessuno deve prevedere; tutto il resto è il meteo appoggiato sopra.",
+    ],
   },
   pt: {
     uv: [
@@ -505,6 +555,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "{city} situa-se em {lat}, e o sistema de ventos que faz a ondulação que chega a esta costa é {belt} — faça o que fizer o vento local de hoje.",
       "Em {lat} a circulação dominante é {belt}; a ondulação de fundo daqui é gerada por esse sistema muito ao largo e só chega dias depois.",
       "O que fixa a janela de ondulação em {city} é {belt}, a circulação que esta latitude impõe: o vento local decide se as ondas chegam limpas, não se chegam.",
+    ],
+    air: [
+      "A qualidade do ar é tanto uma questão de ventilação como de emissões. Em {lat}, a circulação que varre {city} é {belt} — é ela que decide com que rapidez volta a ser levado o que uma cidade lança para o ar.",
+      "Por trás de cada leitura estão dois dados fixos: a circulação dominante sobre {city} é {belt} e o sol do meio-dia sobe até {maxElev}° por volta de {solsticeMonth}. A primeira governa a renovação do ar; o segundo, a rapidez com que a luz transforma os gases de escape em ozono.",
+      "O sol atinge {maxElev}° sobre {city} em {solsticeMonth} e {eqElev}° nos equinócios, e esse ângulo é o motor do nevoeiro fotoquímico. O que o dispersa é o regime em que {city} se encontra em {lat}, ou seja, {belt}.",
+    ],
+    outdoor: [
+      "O tempo ao ar livre em {city} é limitado pela luz do dia antes de o ser pelo tempo. Em {lat}, o dia mais longo dura {maxDay} horas e o mais curto {minDay} — uma diferença de {swing} horas que se repete todos os anos, diga o que disser a previsão.",
+      "O quadro em que assenta aqui qualquer plano é fixo: {city} fica em {lat}, pelo que a luz aproveitável vai de {minDay} horas no dia mais curto do ano a {maxDay} no mais longo. Por volta de {solsticeMonth} a janela é a mais ampla, e então decide a previsão, não o relógio.",
+      "Em {lat}, a luz do dia em {city} oscila {swing} horas entre os dois extremos do ano — {minDay} num, {maxDay} no outro. É a parte de um plano ao ar livre que ninguém tem de prever; o resto é o tempo colocado por cima.",
     ],
   },
   nl: {
@@ -589,6 +649,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Op {lat} is de heersende circulatie {belt}; de lange deining ontstaat hier ver uit de kust in precies dat systeem en komt pas dagen later aan.",
       "Het deiningsvenster van {city} volgt uit zijn breedtegraad: {belt} levert de deining hier, en de lokale wind bepaalt alleen hoe schoon ze aankomt — niet óf ze aankomt.",
     ],
+    air: [
+      "Luchtkwaliteit is net zozeer een kwestie van ventilatie als van uitstoot. Op {lat} is de circulatie die {city} doorspoelt {belt} — zij bepaalt hoe snel weer wordt afgevoerd wat een stad de lucht in brengt.",
+      "Achter elke meting staan twee vaste gegevens: de heersende circulatie boven {city} is {belt}, en de middagzon klimt rond {solsticeMonth} tot {maxElev}°. De eerste regelt de ventilatie, de tweede hoe snel zonlicht uitlaatgassen in ozon omzet.",
+      "De zon bereikt boven {city} in {solsticeMonth} {maxElev}° en op de equinoxen {eqElev}°, en die hoek is de motor van fotochemische smog. Wat hem verspreidt is het regime waarin {city} op {lat} ligt, namelijk {belt}.",
+    ],
+    outdoor: [
+      "Tijd buiten wordt in {city} begrensd door daglicht voordat het weer er iets over te zeggen heeft. Op {lat} duurt de langste dag {maxDay} uur en de kortste {minDay} — een verschil van {swing} uur dat zich elk jaar herhaalt, wat de verwachting ook doet.",
+      "Het kader waarin elk plan hier past ligt vast: {city} ligt op {lat}, dus bruikbaar licht loopt van {minDay} uur op de kortste dag van het jaar tot {maxDay} op de langste. Rond {solsticeMonth} is het venster het breedst, en dan beslist de verwachting over de dag en niet de klok.",
+      "Op {lat} schommelt het daglicht in {city} met {swing} uur tussen de twee uiteinden van het jaar — {minDay} aan de ene kant, {maxDay} aan de andere. Dat is het deel van een buitenplan dat niemand hoeft te voorspellen; de rest is het weer daaroverheen.",
+    ],
   },
   sv: {
     uv: [
@@ -671,6 +741,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "{city} ligger på {lat}, och vindsystemet som bygger dyningen mot den här kusten är {belt} — vad den lokala vinden än gör i dag.",
       "På {lat} är den rådande cirkulationen {belt}; dyningen här skapas långt ute till havs av just det systemet och når kusten först dagar senare.",
       "Vilket dyningsfönster {city} får bestäms av dess breddgrad: {belt} skapar dyningen här, och den lokala vinden avgör bara hur ren surfen kommer in — inte om den kommer in.",
+    ],
+    air: [
+      "Luftkvalitet handlar lika mycket om ventilation som om utsläpp. På {lat} är cirkulationen som sköljer igenom {city} {belt} — den avgör hur snabbt det en stad släpper ut i luften förs bort igen.",
+      "Bakom varje mätvärde ligger två fasta storheter: den rådande cirkulationen över {city} är {belt}, och middagssolen klättrar här till {maxElev}° kring {solsticeMonth}. Den första styr luftväxlingen, den andra hur snabbt solljuset gör avgaser till ozon.",
+      "Solen når {maxElev}° över {city} i {solsticeMonth} och {eqElev}° vid dagjämningarna, och den vinkeln är motorn i fotokemisk smog. Det som sprider den är den regim {city} ligger i på {lat}, alltså {belt}.",
+    ],
+    outdoor: [
+      "Tid utomhus i {city} begränsas av dagsljuset innan den begränsas av vädret. På {lat} varar den längsta dagen {maxDay} timmar och den kortaste {minDay} — en skillnad på {swing} timmar som återkommer varje år, vad prognosen än säger.",
+      "Ramen som varje plan här ryms i ligger fast: {city} ligger på {lat}, så användbart ljus sträcker sig från {minDay} timmar på årets kortaste dag till {maxDay} på den längsta. Kring {solsticeMonth} är fönstret som bredast, och då är det prognosen och inte klockan som avgör dagen.",
+      "På {lat} pendlar dagsljuset i {city} {swing} timmar mellan årets två ändar — {minDay} i den ena, {maxDay} i den andra. Det är den del av en utomhusplan som ingen behöver förutsäga; allt annat är vädret ovanpå.",
     ],
   },
   da: {
@@ -755,6 +835,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "På {lat} er den fremherskende cirkulation {belt}; dønningen her skabes langt til havs af netop det system og når først kysten dage senere.",
       "Det, der sætter dønningsvinduet ved {city}, er {belt} — det bælte, breddegraden placerer stedet i. Den lokale vind afgør, hvor rene bølgerne kommer ind, ikke om de kommer.",
     ],
+    air: [
+      "Luftkvalitet handler lige så meget om ventilation som om udledning. På {lat} er den cirkulation, der skyller {city} igennem, {belt} — den afgør, hvor hurtigt det, en by sender op i luften, føres væk igen.",
+      "Bag hver måling ligger to faste størrelser: den fremherskende cirkulation over {city} er {belt}, og middagssolen klatrer her til {maxElev}° omkring {solsticeMonth}. Den første styrer luftskiftet, den anden hvor hurtigt sollyset gør udstødning til ozon.",
+      "Solen når {maxElev}° over {city} i {solsticeMonth} og {eqElev}° ved jævndøgn, og den vinkel er motoren i fotokemisk smog. Det, der spreder den, er det regime, {city} ligger i på {lat}, altså {belt}.",
+    ],
+    outdoor: [
+      "Tid udendørs i {city} begrænses af dagslyset, før den begrænses af vejret. På {lat} varer den længste dag {maxDay} timer og den korteste {minDay} — en forskel på {swing} timer, der gentager sig hvert år, uanset hvad prognosen siger.",
+      "Rammen, som enhver plan her ligger inden for, er fast: {city} ligger på {lat}, så brugbart lys rækker fra {minDay} timer på årets korteste dag til {maxDay} på den længste. Omkring {solsticeMonth} er vinduet bredest, og så er det prognosen og ikke uret, der afgør dagen.",
+      "På {lat} svinger dagslyset i {city} {swing} timer mellem årets to ender — {minDay} i den ene, {maxDay} i den anden. Det er den del af en udendørsplan, ingen behøver forudsige; alt andet er vejret ovenpå.",
+    ],
   },
   nb: {
     uv: [
@@ -837,6 +927,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "{city} ligger på {lat}, og vindsystemet som skaper dønningen inn mot denne kysten, er {belt} — uansett hva den lokale vinden gjør i dag.",
       "På {lat} er den rådende sirkulasjonen {belt}; dønningen her skapes langt til havs av nettopp det systemet og når kysten først dager senere.",
       "Det som setter dønningsvinduet ved {city}, er {belt} — beltet breddegraden plasserer stedet i. Den lokale vinden avgjør hvor rene bølgene kommer inn, ikke om de kommer.",
+    ],
+    air: [
+      "Luftkvalitet handler like mye om ventilasjon som om utslipp. På {lat} er sirkulasjonen som skyller gjennom {city} {belt} — den avgjør hvor raskt det en by slipper ut i lufta blir båret bort igjen.",
+      "Bak hver måling ligger to faste størrelser: den rådende sirkulasjonen over {city} er {belt}, og middagssola klatrer her til {maxElev}° rundt {solsticeMonth}. Den første styrer luftutskiftingen, den andre hvor raskt sollyset gjør eksos til ozon.",
+      "Sola når {maxElev}° over {city} i {solsticeMonth} og {eqElev}° ved jevndøgn, og den vinkelen er motoren i fotokjemisk smog. Det som sprer den, er regimet {city} ligger i på {lat}, altså {belt}.",
+    ],
+    outdoor: [
+      "Tid utendørs i {city} avgrenses av dagslyset før den avgrenses av været. På {lat} varer den lengste dagen {maxDay} timer og den korteste {minDay} — en forskjell på {swing} timer som gjentar seg hvert år, uansett hva varselet sier.",
+      "Rammen enhver plan her ligger innenfor, er fast: {city} ligger på {lat}, så brukbart lys strekker seg fra {minDay} timer på årets korteste dag til {maxDay} på den lengste. Rundt {solsticeMonth} er vinduet bredest, og da er det varselet og ikke klokka som avgjør dagen.",
+      "På {lat} svinger dagslyset i {city} {swing} timer mellom årets to ender — {minDay} i den ene, {maxDay} i den andre. Det er den delen av en utendørsplan ingen trenger å forutsi; alt annet er været lagt oppå.",
     ],
   },
   is: {
@@ -921,6 +1021,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Á {lat} er ríkjandi hringrás {belt}; undiraldan hér verður til langt úti á hafi í því kerfi og berst að landi dögum síðar.",
       "Það sem stýrir undiröldunni við {city} er {belt}, beltið sem breiddargráðan setur staðinn í — staðbundinn vindur ræður því hversu hrein aldan kemur inn, ekki hvort hún kemur.",
     ],
+    air: [
+      "Loftgæði snúast jafn mikið um loftræstingu og um losun. Á {lat} er hringrásin sem skolar {city} {belt} — hún ræður því hversu hratt það sem borg sendir út í loftið berst burt aftur.",
+      "Að baki hverri mælingu standa tvær fastar stærðir: ríkjandi hringrás yfir {city} er {belt}, og hádegissólin klífur hér í {maxElev}° um {solsticeMonth}. Sú fyrri stýrir loftskiptunum, sú síðari hversu hratt sólarljósið breytir útblæstri í óson.",
+      "Sólin nær {maxElev}° yfir {city} í {solsticeMonth} og {eqElev}° við jafndægur, og sá halli er vélin í ljósefnamóðunni. Það sem dreifir henni er kerfið sem {city} liggur í á {lat}, sem sagt {belt}.",
+    ],
+    outdoor: [
+      "Útivistartími í {city} takmarkast af dagsbirtunni áður en hann takmarkast af veðrinu. Á {lat} varir lengsti dagurinn {maxDay} klukkustundir og sá stysti {minDay} — {swing} klukkustunda munur sem endurtekur sig á hverju ári, hvað sem spáin segir.",
+      "Ramminn sem hver áætlun hér rúmast innan er fastur: {city} liggur á {lat}, svo nýtanleg birta nær frá {minDay} klukkustundum á stysta degi ársins upp í {maxDay} á þeim lengsta. Um {solsticeMonth} er glugginn breiðastur, og þá ræður spáin deginum en ekki klukkan.",
+      "Á {lat} sveiflast dagsbirtan í {city} um {swing} klukkustundir milli endanna tveggja á árinu — {minDay} við annan, {maxDay} við hinn. Það er sá hluti útivistaráætlunar sem enginn þarf að spá fyrir um; allt annað er veðrið ofan á.",
+    ],
   },
   fi: {
     uv: [
@@ -1003,6 +1113,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "{city} sijaitsee leveysasteella {lat}, ja sitä ympäröivä tuulijärjestelmä on {belt} — juuri se synnyttää tälle rannikolle saapuvan maininkin, teki paikallinen tuuli tänään mitä tahansa.",
       "Leveysasteella {lat} vallitseva kiertoliike on {belt}; täkäläinen maininki syntyy kaukana ulapalla juuri sen vaikutuksesta ja saapuu tänne päiviä myöhemmin.",
       "Kohteeseen {city} kantautuvan maininkin määrää {belt} — se vyöhyke, johon leveysaste paikan asettaa. Paikallinen tuuli ratkaisee vain sen, kuinka siistinä aallokko saapuu, ei sitä, saapuuko se lainkaan.",
+    ],
+    air: [
+      "Ilmanlaatu on yhtä lailla tuulettumisen kuin päästöjen kysymys. Leveysasteella {lat} kaupunkia {city} huuhteleva kierto on {belt} — se ratkaisee, kuinka nopeasti kaupungin ilmaan päästämä kulkeutuu pois.",
+      "Jokaisen lukeman takana on kaksi kiinteää suuretta: vallitseva kierto kaupungin {city} yllä on {belt}, ja keskipäivän aurinko nousee täällä {maxElev} asteeseen {solsticeMonth} tienoilla. Ensimmäinen ohjaa ilmanvaihtoa, jälkimmäinen sitä, kuinka nopeasti valo muuttaa pakokaasut otsoniksi.",
+      "Aurinko yltää kaupungin {city} yllä {maxElev} asteeseen {solsticeMonth} ja {eqElev} asteeseen päiväntasauksissa, ja juuri tuo kulma on fotokemiallisen savusumun moottori. Sen hajottaa se järjestelmä, jossa {city} leveysasteella {lat} sijaitsee, eli {belt}.",
+    ],
+    outdoor: [
+      "Ulkoiluaikaa kaupungissa {city} rajaa päivänvalo ennen kuin sitä rajaa sää. Leveysasteella {lat} pisin päivä kestää {maxDay} tuntia ja lyhin {minDay} — {swing} tunnin ero, joka toistuu joka vuosi, sanoi ennuste mitä tahansa.",
+      "Kehys, johon jokainen suunnitelma täällä mahtuu, on kiinteä: {city} sijaitsee leveysasteella {lat}, joten käyttökelpoinen valo ulottuu {minDay} tunnista vuoden lyhimpänä päivänä {maxDay} tuntiin pisimpänä. {solsticeMonth} tienoilla ikkuna on leveimmillään, ja silloin päivän ratkaisee ennuste eikä kello.",
+      "Leveysasteella {lat} päivänvalo kaupungissa {city} heilahtaa {swing} tuntia vuoden kahden ääripään välillä — {minDay} toisessa, {maxDay} toisessa. Se on se osa ulkoilusuunnitelmaa, jota kenenkään ei tarvitse ennustaa; kaikki muu on sään päälle asettuvaa.",
     ],
   },
   et: {
@@ -1087,6 +1207,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Laiuskraadil {lat} on valitsev tsirkulatsioon {belt}; siinne ummiklainetus tekib kaugel avamerel just selle süsteemi mõjul ja jõuab kohale päevi hiljem.",
       "Murdlainekoha {city} laineakna määrab {belt} — vöönd, kuhu laiuskraad selle paigutab; kohalik tuul otsustab, kui puhtana lainetus kohale jõuab, mitte seda, kas see üldse jõuab.",
     ],
+    air: [
+      "Õhukvaliteet on sama palju tuulutuse kui heitmete küsimus. Laiuskraadil {lat} on tsirkulatsioon, mis linna {city} läbi loputab, {belt} — see määrab, kui kiiresti kantakse minema see, mida linn õhku paiskab.",
+      "Iga näidu taga on kaks püsivat suurust: valitsev tsirkulatsioon linna {city} kohal on {belt} ja keskpäevane päike tõuseb siin {solsticeMonth} paiku {maxElev} kraadini. Esimene juhib õhuvahetust, teine seda, kui kiiresti muudab valgus heitgaasid osooniks.",
+      "Päike ulatub linna {city} kohal {solsticeMonth} {maxElev} kraadini ja võrdpäevsustel {eqElev} kraadini, ja just see nurk on fotokeemilise sudu mootor. Selle hajutab režiim, milles {city} laiuskraadil {lat} asub, ehk {belt}.",
+    ],
+    outdoor: [
+      "Õues oldud aega piirab linnas {city} päevavalgus enne, kui seda piirab ilm. Laiuskraadil {lat} kestab pikim päev {maxDay} tundi ja lühim {minDay} — {swing} tunni vahe, mis kordub igal aastal, ütelgu prognoos mida tahes.",
+      "Raam, millesse iga plaan siin mahub, on paigas: {city} asub laiuskraadil {lat}, nii et kasutatav valgus ulatub {minDay} tunnist aasta lühimal päeval {maxDay} tunnini pikimal. {solsticeMonth} paiku on aken kõige laiem ja siis otsustab päeva prognoos, mitte kell.",
+      "Laiuskraadil {lat} kõigub päevavalgus linnas {city} {swing} tunni võrra aasta kahe otsa vahel — {minDay} ühes, {maxDay} teises. See on välisplaani see osa, mida kellelgi pole vaja ennustada; kõik muu on selle peale laotud ilm.",
+    ],
   },
   pl: {
     uv: [
@@ -1169,6 +1299,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "{city} leży na {lat}, a układ wiatrów, który tworzy falę docierającą do tego wybrzeża, to {belt} — cokolwiek robi dziś wiatr miejscowy.",
       "Na {lat} panującą cyrkulacją jest {belt}; martwa fala powstaje tu daleko od brzegu w tym właśnie układzie i dociera po kilku dniach.",
       "O tym, jaka fala tu w ogóle dociera, decyduje {belt}, do której {city} należy już samą swoją szerokością geograficzną — miejscowy wiatr rozstrzyga tylko, jak czysta fala przychodzi, a nie czy przychodzi.",
+    ],
+    air: [
+      "Jakość powietrza to w równym stopniu kwestia przewietrzania co emisji. Na {lat} cyrkulacja, która przepłukuje miasto {city}, to {belt} — ona decyduje, jak szybko znika to, co miasto wypuszcza w powietrze.",
+      "Za każdym odczytem stoją dwie stałe wielkości: dominująca cyrkulacja nad miastem {city} to {belt}, a południowe słońce wznosi się tu do {maxElev}° w okolicach {solsticeMonth}. Pierwsza rządzi przewietrzaniem, drugie tym, jak szybko światło zamienia spaliny w ozon.",
+      "Słońce sięga nad miastem {city} {maxElev}° w {solsticeMonth} i {eqElev}° w równonoce, a ten kąt jest silnikiem smogu fotochemicznego. Rozprasza go reżim, w którym {city} leży na {lat}, czyli {belt}.",
+    ],
+    outdoor: [
+      "Czas spędzony na zewnątrz ogranicza w mieście {city} najpierw światło dnia, a dopiero potem pogoda. Na {lat} najdłuższy dzień trwa {maxDay} godzin, a najkrótszy {minDay} — różnica {swing} godzin, która powtarza się co roku, cokolwiek mówi prognoza.",
+      "Rama, w której mieści się tu każdy plan, jest stała: {city} leży na {lat}, więc użyteczne światło sięga od {minDay} godzin w najkrótszym dniu roku do {maxDay} w najdłuższym. W okolicach {solsticeMonth} okno jest najszersze i wtedy o dniu decyduje prognoza, a nie zegar.",
+      "Na {lat} światło dnia w mieście {city} waha się o {swing} godzin między dwoma końcami roku — {minDay} na jednym, {maxDay} na drugim. To ta część planu na zewnątrz, której nikt nie musi przewidywać; reszta to pogoda położona na wierzchu.",
     ],
   },
   cs: {
@@ -1253,6 +1393,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Na {lat} je převládající cirkulací {belt}; mrtvé vlnění tu vzniká daleko na moři právě v tomto systému a přichází o několik dní později.",
       "O tom, jaké vlnění sem vůbec dorazí, rozhoduje {belt}, do něhož {city} spadá už svou zeměpisnou šířkou — místní vítr určuje jen to, jak čisté vlny přijdou, ne jestli přijdou.",
     ],
+    air: [
+      "Kvalita ovzduší je stejně tak otázkou provětrávání jako emisí. Na {lat} je cirkulace, která město {city} proplachuje, {belt} — ta rozhoduje, jak rychle je zase odneseno to, co město vypustí do vzduchu.",
+      "Za každou hodnotou stojí dvě pevné veličiny: převládající cirkulace nad městem {city} je {belt} a polední slunce zde stoupá na {maxElev}° kolem {solsticeMonth}. První řídí provětrávání, druhé to, jak rychle světlo mění výfukové plyny v ozon.",
+      "Slunce dosahuje nad městem {city} {maxElev}° v {solsticeMonth} a {eqElev}° o rovnodennostech a právě tento úhel je motorem fotochemického smogu. Rozptyluje jej režim, ve kterém {city} na {lat} leží, tedy {belt}.",
+    ],
+    outdoor: [
+      "Čas venku omezuje ve městě {city} nejprve denní světlo a teprve potom počasí. Na {lat} trvá nejdelší den {maxDay} hodin a nejkratší {minDay} — rozdíl {swing} hodin, který se opakuje každý rok, ať předpověď říká cokoli.",
+      "Rámec, do kterého se tu vejde každý plán, je pevný: {city} leží na {lat}, využitelné světlo tedy sahá od {minDay} hodin v nejkratším dni roku po {maxDay} v nejdelším. Kolem {solsticeMonth} je okno nejširší a tehdy o dni rozhoduje předpověď, ne hodiny.",
+      "Na {lat} kolísá denní světlo ve městě {city} o {swing} hodin mezi oběma konci roku — {minDay} na jednom, {maxDay} na druhém. To je ta část plánu venku, kterou nikdo nemusí předpovídat; zbytek je počasí položené navrch.",
+    ],
   },
   sk: {
     uv: [
@@ -1335,6 +1485,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "{city} leží na {lat} a veterný systém, ktorý vytvára vlnenie doliehajúce na toto pobrežie, je {belt} — nech dnešný miestny vietor robí čokoľvek.",
       "Na {lat} je prevládajúcou cirkuláciou {belt}; mŕtve vlnenie tu vzniká ďaleko na mori práve v tomto systéme a prichádza o niekoľko dní neskôr.",
       "O tom, aké vlnenie sem vôbec dorazí, rozhoduje {belt}, do ktorého {city} patrí už svojou zemepisnou šírkou — miestny vietor určuje len to, aké čisté vlny prídu, nie či prídu.",
+    ],
+    air: [
+      "Kvalita ovzdušia je rovnako otázkou prevetrávania ako emisií. Na {lat} je cirkulácia, ktorá mesto {city} preplachuje, {belt} — tá rozhoduje, ako rýchlo je zase odnesené to, čo mesto vypustí do vzduchu.",
+      "Za každou hodnotou stoja dve pevné veličiny: prevládajúca cirkulácia nad mestom {city} je {belt} a poludňajšie slnko tu stúpa na {maxElev}° okolo {solsticeMonth}. Prvá riadi prevetrávanie, druhé to, ako rýchlo svetlo mení výfukové plyny na ozón.",
+      "Slnko dosahuje nad mestom {city} {maxElev}° v {solsticeMonth} a {eqElev}° pri rovnodennostiach a práve tento uhol je motorom fotochemického smogu. Rozptyľuje ho režim, v ktorom {city} na {lat} leží, teda {belt}.",
+    ],
+    outdoor: [
+      "Čas vonku obmedzuje v meste {city} najprv denné svetlo a až potom počasie. Na {lat} trvá najdlhší deň {maxDay} hodín a najkratší {minDay} — rozdiel {swing} hodín, ktorý sa opakuje každý rok, nech predpoveď hovorí čokoľvek.",
+      "Rámec, do ktorého sa tu zmestí každý plán, je pevný: {city} leží na {lat}, využiteľné svetlo teda siaha od {minDay} hodín v najkratší deň roka po {maxDay} v najdlhší. Okolo {solsticeMonth} je okno najširšie a vtedy o dni rozhoduje predpoveď, nie hodiny.",
+      "Na {lat} kolíše denné svetlo v meste {city} o {swing} hodín medzi oboma koncami roka — {minDay} na jednom, {maxDay} na druhom. To je tá časť plánu vonku, ktorú nikto nemusí predpovedať; zvyšok je počasie položené navrch.",
     ],
   },
   sl: {
@@ -1419,6 +1579,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Na {lat} je prevladujoča cirkulacija {belt}; mrtvo valovanje tu nastane daleč na odprtem morju prav v tem sistemu in prispe šele čez nekaj dni.",
       "Kakšno valovanje pride do te obale, določa {belt}, v katerega {city} po svoji zemljepisni širini spada — krajevni veter odloča le, kako čisto valovanje pride, ne pa, ali sploh pride.",
     ],
+    air: [
+      "Kakovost zraka je prav toliko vprašanje prezračevanja kot izpustov. Na {lat} je kroženje, ki mesto {city} spira, {belt} — ono odloča, kako hitro odnese tisto, kar mesto spusti v zrak.",
+      "Za vsako meritvijo stojita dve stalnici: prevladujoče kroženje nad mestom {city} je {belt}, opoldansko sonce pa se tu okoli {solsticeMonth} povzpne na {maxElev}°. Prvo ureja prezračevanje, drugo to, kako hitro svetloba izpuh spremeni v ozon.",
+      "Sonce doseže nad mestom {city} {maxElev}° v {solsticeMonth} in {eqElev}° ob enakonočjih, in prav ta kot je motor fotokemičnega smoga. Razpršuje ga režim, v katerem {city} leži na {lat}, torej {belt}.",
+    ],
+    outdoor: [
+      "Čas na prostem v mestu {city} omejuje dnevna svetloba, preden ga omeji vreme. Na {lat} traja najdaljši dan {maxDay} ur, najkrajši pa {minDay} — razlika {swing} ur, ki se ponovi vsako leto, karkoli pravi napoved.",
+      "Okvir, v katerega se tu umesti vsak načrt, je stalen: {city} leži na {lat}, uporabna svetloba torej sega od {minDay} ur na najkrajši dan v letu do {maxDay} na najdaljši. Okoli {solsticeMonth} je okno najširše in takrat o dnevu odloča napoved, ne ura.",
+      "Na {lat} dnevna svetloba v mestu {city} niha za {swing} ur med obema koncema leta — {minDay} na enem, {maxDay} na drugem. To je tisti del načrta na prostem, ki ga nikomur ni treba napovedovati; vse drugo je vreme, položeno vrh tega.",
+    ],
   },
   hr: {
     uv: [
@@ -1501,6 +1671,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "{city} leži na {lat}, gdje vlada {belt} — vjetrovni sustav koji na ovu obalu šalje valove, što god danas radio lokalni vjetar.",
       "Na {lat} prevladavajuća je cirkulacija {belt}; dugi valovi ovdje nastaju daleko na pučini upravo u tom sustavu i stižu tek nakon nekoliko dana.",
       "Kakvi valovi ovamo stižu, određuje {belt}, u koji {city} spada po svojoj zemljopisnoj širini; lokalni vjetar odlučuje samo koliko će val stići čist, a ne hoće li uopće stići.",
+    ],
+    air: [
+      "Kakvoća zraka jednako je pitanje prozračivanja koliko i emisija. Na {lat} je cirkulacija koja grad {city} ispire {belt} — ona odlučuje koliko se brzo odnosi ono što grad ispusti u zrak.",
+      "Iza svakog očitanja stoje dvije stalne veličine: prevladavajuća cirkulacija nad gradom {city} jest {belt}, a podnevno sunce se ovdje oko {solsticeMonth} penje na {maxElev}°. Prva upravlja prozračivanjem, drugo time koliko brzo svjetlost pretvara ispušne plinove u ozon.",
+      "Sunce nad gradom {city} doseže {maxElev}° u {solsticeMonth} i {eqElev}° o ravnodnevnicama, a upravo je taj kut motor fotokemijskog smoga. Raspršuje ga režim u kojem {city} leži na {lat}, dakle {belt}.",
+    ],
+    outdoor: [
+      "Vrijeme provedeno vani u gradu {city} ograničava dnevno svjetlo prije nego vremenske prilike. Na {lat} najduži dan traje {maxDay} sati, a najkraći {minDay} — razlika od {swing} sati koja se ponavlja svake godine, što god prognoza govorila.",
+      "Okvir u koji ovdje ulazi svaki plan je čvrst: {city} leži na {lat}, pa upotrebljivo svjetlo seže od {minDay} sati najkraćeg dana u godini do {maxDay} najdužeg. Oko {solsticeMonth} je prozor najširi i tada o danu odlučuje prognoza, a ne sat.",
+      "Na {lat} dnevno svjetlo u gradu {city} koleba za {swing} sati između dva kraja godine — {minDay} na jednom, {maxDay} na drugom. To je onaj dio plana na otvorenom koji nitko ne mora predviđati; sve ostalo je vrijeme položeno na to.",
     ],
   },
   bg: {
@@ -1585,6 +1765,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "На {lat} преобладаващата циркулация е {belt}; мъртвото вълнение тук се поражда далеч навътре в морето именно от тази система и пристига дни по-късно.",
       "Какво вълнение стига дотук, определя {belt}, в който {city} попада по географската си ширина; местният вятър решава колко чисто ще пристигне вълната, а не дали изобщо ще пристигне.",
     ],
+    air: [
+      "Качеството на въздуха е също толкова въпрос на проветряване, колкото и на емисии. На {lat} циркулацията, която промива {city}, е {belt} — тя решава колко бързо се отнася отново това, което градът изхвърля във въздуха.",
+      "Зад всяко измерване стоят две постоянни величини: преобладаващата циркулация над {city} е {belt}, а обедното слънце тук се изкачва до {maxElev}° около {solsticeMonth}. Първата управлява проветряването, второто — колко бързо светлината превръща изгорелите газове в озон.",
+      "Слънцето достига {maxElev}° над {city} през {solsticeMonth} и {eqElev}° при равноденствията, и точно този ъгъл е двигателят на фотохимичния смог. Разсейва го режимът, в който {city} се намира на {lat}, тоест {belt}.",
+    ],
+    outdoor: [
+      "Времето навън в {city} се ограничава от дневната светлина, преди да го ограничи времето. На {lat} най-дългият ден трае {maxDay} часа, а най-краткият {minDay} — разлика от {swing} часа, която се повтаря всяка година, каквото и да казва прогнозата.",
+      "Рамката, в която тук се вписва всеки план, е постоянна: {city} се намира на {lat}, така че полезната светлина стига от {minDay} часа в най-краткия ден на годината до {maxDay} в най-дългия. Около {solsticeMonth} прозорецът е най-широк и тогава за деня решава прогнозата, а не часовникът.",
+      "На {lat} дневната светлина в {city} се колебае с {swing} часа между двата края на годината — {minDay} в единия, {maxDay} в другия. Това е онази част от плана навън, която никой не трябва да предсказва; останалото е времето, положено отгоре.",
+    ],
   },
   ru: {
     uv: [
@@ -1667,6 +1857,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "{city} находится на {lat}, а ветровой системой, которая создаёт зыбь, приходящую к этому берегу, является {belt} — что бы ни делал сегодня местный ветер.",
       "На {lat} преобладающей циркуляцией является {belt}; зыбь здесь рождается далеко в открытом море, в этой самой системе, и доходит до берега через несколько дней.",
       "За окно зыби на споте {city} отвечает {belt}, в который его помещает широта; местный ветер решает, насколько чистой придёт волна, а не придёт ли она вообще.",
+    ],
+    air: [
+      "Качество воздуха — в той же мере вопрос проветривания, что и выбросов. На {lat} циркуляция, которая промывает город {city}, — это {belt}: она решает, как быстро уносится то, что город выбрасывает в воздух.",
+      "За каждым измерением стоят две постоянные величины: преобладающая циркуляция над городом {city} — это {belt}, а полуденное солнце здесь поднимается до {maxElev}° около {solsticeMonth}. Первая управляет проветриванием, второе — тем, как быстро свет превращает выхлоп в озон.",
+      "Солнце достигает над городом {city} {maxElev}° в {solsticeMonth} и {eqElev}° в равноденствия, и именно этот угол — двигатель фотохимического смога. Рассеивает его режим, в котором {city} находится на {lat}, то есть {belt}.",
+    ],
+    outdoor: [
+      "Время на улице в городе {city} ограничивает сначала дневной свет и лишь затем погода. На {lat} самый длинный день длится {maxDay} часов, а самый короткий {minDay} — разница в {swing} часов, повторяющаяся каждый год, что бы ни говорил прогноз.",
+      "Рамка, в которую здесь укладывается любой план, постоянна: {city} находится на {lat}, поэтому полезный свет тянется от {minDay} часов в самый короткий день года до {maxDay} в самый длинный. Около {solsticeMonth} окно шире всего, и тогда день решает прогноз, а не часы.",
+      "На {lat} дневной свет в городе {city} колеблется на {swing} часов между двумя концами года — {minDay} на одном, {maxDay} на другом. Это та часть плана на открытом воздухе, которую никому не нужно предсказывать; всё остальное — погода поверх неё.",
     ],
   },
   uk: {
@@ -1751,6 +1951,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "На {lat} переважною циркуляцією є {belt}; зиб тут народжується далеко у відкритому морі, саме в цій системі, і доходить до берега за кілька днів.",
       "За вікно зибу на споті {city} відповідає {belt}, у який його ставить широта; місцевий вітер вирішує, наскільки чистою прийде хвиля, а не чи прийде вона взагалі.",
     ],
+    air: [
+      "Якість повітря — такою ж мірою питання провітрювання, як і викидів. На {lat} циркуляція, що промиває місто {city}, — це {belt}: вона вирішує, як швидко зноситься те, що місто викидає в повітря.",
+      "За кожним вимірюванням стоять дві сталі величини: переважна циркуляція над містом {city} — це {belt}, а полуденне сонце тут піднімається до {maxElev}° близько {solsticeMonth}. Перша керує провітрюванням, друге — тим, як швидко світло перетворює вихлоп на озон.",
+      "Сонце сягає над містом {city} {maxElev}° у {solsticeMonth} і {eqElev}° у рівнодення, і саме цей кут — двигун фотохімічного смогу. Розсіює його режим, у якому {city} розташоване на {lat}, тобто {belt}.",
+    ],
+    outdoor: [
+      "Час надворі в місті {city} обмежує спершу денне світло і лише потім погода. На {lat} найдовший день триває {maxDay} годин, а найкоротший {minDay} — різниця в {swing} годин, що повторюється щороку, хоч би що казав прогноз.",
+      "Рамка, у яку тут вкладається будь-який план, стала: {city} розташоване на {lat}, тож корисне світло тягнеться від {minDay} годин у найкоротший день року до {maxDay} у найдовший. Близько {solsticeMonth} вікно найширше, і тоді про день вирішує прогноз, а не годинник.",
+      "На {lat} денне світло в місті {city} коливається на {swing} годин між двома кінцями року — {minDay} на одному, {maxDay} на другому. Це та частина плану надворі, яку нікому не треба передбачати; усе решта — погода, покладена зверху.",
+    ],
   },
   ro: {
     uv: [
@@ -1833,6 +2043,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "{city} se află la {lat}, iar sistemul de vânturi care dă naștere hulei ce ajunge la această coastă este {belt} — orice ar face astăzi vântul local.",
       "La {lat} circulația dominantă este {belt}; hula de aici este generată de acest sistem departe în larg și ajunge abia peste câteva zile.",
       "Fereastra de hulă de la {city} o stabilește {belt}, cea pe care i-o dă latitudinea: vântul local decide dacă valurile ajung curate, nu dacă ajung.",
+    ],
+    air: [
+      "Calitatea aerului este la fel de mult o chestiune de ventilație cât de emisii. La {lat}, circulația care spală {city} este {belt} — ea decide cât de repede este dus înapoi ceea ce un oraș aruncă în aer.",
+      "În spatele fiecărei valori stau două date fixe: circulația dominantă deasupra orașului {city} este {belt}, iar soarele de amiază urcă la {maxElev}° în jurul lunii {solsticeMonth}. Prima guvernează împrospătarea aerului, a doua cât de repede transformă lumina gazele de eșapament în ozon.",
+      "Soarele atinge {maxElev}° deasupra orașului {city} în {solsticeMonth} și {eqElev}° la echinocții, iar acest unghi este motorul smogului fotochimic. Ceea ce îl dispersează este regimul în care se află {city} la {lat}, adică {belt}.",
+    ],
+    outdoor: [
+      "Timpul petrecut afară la {city} este limitat de lumina zilei înainte de a fi limitat de vreme. La {lat}, cea mai lungă zi ține {maxDay} ore, iar cea mai scurtă {minDay} — o diferență de {swing} ore care se repetă în fiecare an, orice ar spune prognoza.",
+      "Cadrul în care intră aici orice plan este fix: {city} se află la {lat}, așa că lumina utilizabilă merge de la {minDay} ore în cea mai scurtă zi a anului la {maxDay} în cea mai lungă. În jurul lunii {solsticeMonth} fereastra este cea mai largă, iar atunci decide prognoza, nu ceasul.",
+      "La {lat}, lumina zilei la {city} oscilează cu {swing} ore între cele două capete ale anului — {minDay} la unul, {maxDay} la celălalt. Aceasta este partea unui plan în aer liber pe care nimeni nu trebuie s-o prezică; restul este vremea așezată deasupra.",
     ],
   },
   el: {
@@ -1917,6 +2137,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Στις {lat} η επικρατούσα κυκλοφορία είναι {belt}· η αποθαλασσιά εδώ γεννιέται μακριά στα ανοιχτά μέσα σε αυτό το σύστημα και φτάνει μέρες αργότερα.",
       "Το παράθυρο κυματισμού στο σποτ {city} το ορίζει {belt}, εκείνη στην οποία το τοποθετεί το γεωγραφικό του πλάτος — ο τοπικός άνεμος κρίνει πόσο καθαρό φτάνει το σερφ, όχι αν θα φτάσει.",
     ],
+    air: [
+      "Η ποιότητα του αέρα είναι εξίσου ζήτημα αερισμού όσο και εκπομπών. Στις {lat}, η κυκλοφορία που ξεπλένει την πόλη {city} είναι {belt} — αυτή ορίζει πόσο γρήγορα απομακρύνεται ξανά ό,τι μια πόλη στέλνει στον αέρα.",
+      "Πίσω από κάθε μέτρηση στέκονται δύο σταθερά μεγέθη: η επικρατούσα κυκλοφορία πάνω από την πόλη {city} είναι {belt}, και ο μεσημβρινός ήλιος ανεβαίνει εδώ στις {maxElev}° γύρω στον {solsticeMonth}. Το πρώτο διέπει τον αερισμό, το δεύτερο πόσο γρήγορα το φως μετατρέπει τα καυσαέρια σε όζον.",
+      "Ο ήλιος φτάνει τις {maxElev}° πάνω από την πόλη {city} τον {solsticeMonth} και τις {eqElev}° στις ισημερίες, και αυτή η γωνία είναι η μηχανή του φωτοχημικού νέφους. Αυτό που το διασκορπίζει είναι το καθεστώς μέσα στο οποίο βρίσκεται η {city} στις {lat}, δηλαδή {belt}.",
+    ],
+    outdoor: [
+      "Ο χρόνος σε εξωτερικό χώρο στην πόλη {city} οριοθετείται από το φως της ημέρας πριν οριοθετηθεί από τον καιρό. Στις {lat} η μεγαλύτερη ημέρα διαρκεί {maxDay} ώρες και η μικρότερη {minDay} — διαφορά {swing} ωρών που επαναλαμβάνεται κάθε χρόνο, ό,τι κι αν λέει η πρόγνωση.",
+      "Το πλαίσιο μέσα στο οποίο χωράει εδώ κάθε σχέδιο είναι σταθερό: η {city} βρίσκεται στις {lat}, οπότε το αξιοποιήσιμο φως εκτείνεται από {minDay} ώρες τη μικρότερη ημέρα του έτους έως {maxDay} τη μεγαλύτερη. Γύρω στον {solsticeMonth} το παράθυρο είναι στο ευρύτερό του, και τότε την ημέρα την κρίνει η πρόγνωση, όχι το ρολόι.",
+      "Στις {lat} το φως της ημέρας στην πόλη {city} ταλαντεύεται κατά {swing} ώρες ανάμεσα στα δύο άκρα του έτους — {minDay} στο ένα, {maxDay} στο άλλο. Αυτό είναι το κομμάτι ενός υπαίθριου σχεδίου που δεν χρειάζεται να προβλέψει κανείς· όλα τα υπόλοιπα είναι ο καιρός από πάνω.",
+    ],
   },
   ca: {
     uv: [
@@ -1999,6 +2229,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "{city} es troba a {lat}, i el sistema de vents que fabrica la marejada que arriba a aquesta costa és {belt}, digui el que digui el vent local d'avui.",
       "A {lat} la circulació dominant és {belt}; el mar de fons d'aquí el genera aquest sistema ben lluny de la costa i no arriba fins al cap d'uns dies.",
       "El que fixa la finestra de marejada a {city} és {belt}, la que li imposa la latitud: el vent local decideix si les onades arriben netes, no pas si arriben.",
+    ],
+    air: [
+      "La qualitat de l'aire és tant una qüestió de ventilació com d'emissions. A {lat}, la circulació que escombra {city} és {belt}: és la que decideix amb quina rapidesa s'endú allò que una ciutat aboca a l'aire.",
+      "Darrere de cada lectura hi ha dues dades fixes: la circulació dominant sobre {city} és {belt}, i el sol del migdia puja fins a {maxElev}° cap a {solsticeMonth}. La primera governa la renovació de l'aire; el segon, la rapidesa amb què la llum converteix els gasos d'escapament en ozó.",
+      "El sol arriba a {maxElev}° sobre {city} al {solsticeMonth} i a {eqElev}° als equinoccis, i aquest angle és el motor de l'smog fotoquímic. El que el dispersa és el règim en què {city} es troba a {lat}, és a dir, {belt}.",
+    ],
+    outdoor: [
+      "El temps a l'aire lliure a {city} el limita la llum del dia abans que el temps meteorològic. A {lat} el dia més llarg dura {maxDay} hores i el més curt {minDay}: una diferència de {swing} hores que es repeteix cada any, digui el que digui la previsió.",
+      "El marc en què encaixa aquí qualsevol pla és fix: {city} és a {lat}, de manera que la llum aprofitable va de {minDay} hores el dia més curt de l'any a {maxDay} el més llarg. Cap a {solsticeMonth} la finestra és la més ampla, i llavors decideix la previsió i no el rellotge.",
+      "A {lat}, la llum del dia a {city} oscil·la {swing} hores entre els dos extrems de l'any: {minDay} en un, {maxDay} en l'altre. Aquesta és la part d'un pla a l'aire lliure que ningú no ha de predir; la resta és el temps posat a sobre.",
     ],
   },
   lv: {
@@ -2083,6 +2323,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Uz {lat} valdošā cirkulācija ir {belt}; tieši tā tālu atklātā jūrā rada šejienes viļņojumu, kas krastu sasniedz pēc vairākām dienām.",
       "Viļņojuma logu pie {city} nosaka {belt} — sistēma, kurā šo vietu ieliek tās ģeogrāfiskais platums; vietējais vējš izšķir, cik tīri viļņi pienāk, nevis to, vai tie pienāk vispār.",
     ],
+    air: [
+      "Gaisa kvalitāte ir tikpat lielā mērā vēdināšanas kā emisiju jautājums. Uz {lat} cirkulācija, kas izskalo pilsētu {city}, ir {belt} — tā izšķir, cik ātri tiek aiznests tas, ko pilsēta izlaiž gaisā.",
+      "Aiz katra rādījuma stāv divi nemainīgi lielumi: valdošā cirkulācija virs pilsētas {city} ir {belt}, un pusdienlaika saule šeit ap {solsticeMonth} paceļas līdz {maxElev}°. Pirmā vada gaisa apmaiņu, otra to, cik ātri gaisma pārvērš izplūdes gāzes ozonā.",
+      "Saule virs pilsētas {city} sasniedz {maxElev}° {solsticeMonth} un {eqElev}° ekvinokcijās, un tieši šis leņķis ir fotoķīmiskā smoga dzinējs. To izkliedē režīms, kurā {city} atrodas uz {lat}, proti, {belt}.",
+    ],
+    outdoor: [
+      "Laiku ārā pilsētā {city} ierobežo dienasgaisma, pirms to ierobežo laikapstākļi. Uz {lat} garākā diena ilgst {maxDay} stundas, bet īsākā {minDay} — {swing} stundu starpība, kas atkārtojas ik gadu, lai ko rādītu prognoze.",
+      "Ietvars, kurā šeit ietilpst jebkurš plāns, ir nemainīgs: {city} atrodas uz {lat}, tāpēc izmantojamā gaisma sniedzas no {minDay} stundām gada īsākajā dienā līdz {maxDay} garākajā. Ap {solsticeMonth} logs ir visplašākais, un tad par dienu izšķir prognoze, nevis pulkstenis.",
+      "Uz {lat} dienasgaisma pilsētā {city} svārstās par {swing} stundām starp abiem gada galiem — {minDay} vienā, {maxDay} otrā. Tā ir tā āra plāna daļa, kas nevienam nav jāprognozē; viss pārējais ir laikapstākļi, kas uzklājas virsū.",
+    ],
   },
   lt: {
     uv: [
@@ -2165,6 +2415,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "{city} yra ties {lat}, o bangavimą, kuris pasiekia šį krantą, kuria {belt} — kad ir ką šiandien darytų vietinis vėjas.",
       "Ties {lat} vyraujanti cirkuliacija yra {belt}; būtent ji toli atviroje jūroje sukuria čionykštį bangavimą, kuris krantą pasiekia po kelių dienų.",
       "Bangavimo langą ties {city} nustato {belt} — sistema, į kurią šią vietą įstato jos platuma; vietinis vėjas lemia, kokios švarios bangos ateina, o ne tai, ar jos ateina.",
+    ],
+    air: [
+      "Oro kokybė yra tiek pat vėdinimo, kiek ir taršos klausimas. Ties {lat} cirkuliacija, kuri praplauna miestą {city}, yra {belt} — ji lemia, kaip greitai nunešama tai, ką miestas paleidžia į orą.",
+      "Už kiekvieno rodmens stovi du pastovūs dydžiai: vyraujanti cirkuliacija virš miesto {city} yra {belt}, o vidudienio saulė čia apie {solsticeMonth} pakyla iki {maxElev}°. Pirmoji valdo vėdinimą, antroji — kaip greitai šviesa paverčia išmetamąsias dujas ozonu.",
+      "Saulė virš miesto {city} pasiekia {maxElev}° {solsticeMonth} ir {eqElev}° lygiadieniais, ir būtent šis kampas yra fotocheminio smogo variklis. Jį išsklaido režimas, kuriame {city} yra ties {lat}, tai yra {belt}.",
+    ],
+    outdoor: [
+      "Laiką lauke mieste {city} pirmiausia riboja dienos šviesa, o tik paskui oras. Ties {lat} ilgiausia diena trunka {maxDay} valandų, o trumpiausia {minDay} — {swing} valandų skirtumas, kuris kartojasi kasmet, ką beskelbtų prognozė.",
+      "Rėmas, į kurį čia telpa kiekvienas planas, yra pastovus: {city} yra ties {lat}, todėl naudinga šviesa siekia nuo {minDay} valandų trumpiausią metų dieną iki {maxDay} ilgiausią. Apie {solsticeMonth} langas plačiausias, ir tada dieną lemia prognozė, o ne laikrodis.",
+      "Ties {lat} dienos šviesa mieste {city} svyruoja {swing} valandų tarp dviejų metų galų — {minDay} viename, {maxDay} kitame. Tai ta lauko plano dalis, kurios niekam nereikia prognozuoti; visa kita — ant jos užklotas oras.",
     ],
   },
   hu: {
@@ -2249,6 +2509,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "{lat} szélességen az uralkodó cirkuláció {belt}; az itteni holt hullámzás messze a nyílt vízen keletkezik ennek a rendszernek a hatására, és napokkal később fut be.",
       "{city} hullámzását az a szélöv szabja meg, amelybe a szélességi foka helyezi: {belt} — a helyi szél arról dönt, milyen tisztán fut be a hullám, nem arról, hogy befut-e.",
     ],
+    air: [
+      "A levegőminőség éppúgy szellőzési kérdés, mint kibocsátási. A(z) {lat} szélességen az a keringés, amely {city} levegőjét átöblíti, {belt} — ez szabja meg, milyen gyorsan kerül el az, amit egy város a levegőbe juttat.",
+      "Minden mérés mögött két állandó áll: a {city} fölötti uralkodó keringés {belt}, a déli nap pedig {solsticeMonth} táján {maxElev}°-ig emelkedik. Az első a szellőzést szabályozza, a második azt, milyen gyorsan alakítja a napfény a kipufogógázt ózonná.",
+      "A nap {solsticeMonth} folyamán {maxElev}°-ra, a napéjegyenlőségek idején {eqElev}°-ra emelkedik {city} fölött, és ez a szög a fotokémiai szmog motorja. Szétteríti pedig az a rendszer, amelyben {city} a(z) {lat} szélességen fekszik, vagyis {belt}.",
+    ],
+    outdoor: [
+      "A szabadban töltött időt {city} esetében előbb határolja be a nappali fény, mint az időjárás. A(z) {lat} szélességen a leghosszabb nap {maxDay} órán át tart, a legrövidebb {minDay} — {swing} órányi különbség, amely évről évre megismétlődik, bármit mond is az előrejelzés.",
+      "A keret, amelybe itt minden terv beleillik, rögzített: {city} a(z) {lat} szélességen fekszik, így a használható fény az év legrövidebb napján {minDay} órától a leghosszabbon {maxDay} óráig terjed. {solsticeMonth} tájékán a legszélesebb az ablak, és ilyenkor az előrejelzés dönt a napról, nem az óra.",
+      "A(z) {lat} szélességen a nappali fény {city} esetében {swing} órát ingadozik az év két vége között — az egyiken {minDay}, a másikon {maxDay}. Ez a szabadtéri terv azon része, amelyet senkinek sem kell megjósolnia; minden más az erre rárakódó időjárás.",
+    ],
   },
   tr: {
     uv: [
@@ -2331,6 +2601,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "{city} {lat} enleminde yer alır ve bu kıyıya ulaşan ölü dalgayı üreten rüzgâr sistemi {belt} — bugün yerel rüzgâr ne yaparsa yapsın.",
       "{lat} enleminde egemen dolaşım {belt}; buradaki ölü dalga açık denizde çok uzaklarda bu sistem tarafından üretilir ve günler sonra kıyıya varır.",
       "{city} için dalga penceresini {belt} belirler — enlemin burayı içine yerleştirdiği kuşak budur; yerel rüzgâr ise sörfün ne kadar temiz geldiğine karar verir, gelip gelmediğine değil.",
+    ],
+    air: [
+      "Hava kalitesi, emisyon kadar havalanma meselesidir. {lat} enleminde {city} şehrini yıkayan sirkülasyon {belt} — bir şehrin havaya bıraktığının ne kadar çabuk taşınıp gittiğini o belirler.",
+      "Her ölçümün ardında iki sabit büyüklük durur: {city} üzerindeki hâkim sirkülasyon {belt} ve öğle güneşi burada {solsticeMonth} dolaylarında {maxElev}° yüksekliğe çıkar. Birincisi havalanmayı, ikincisi güneş ışığının egzozu ne kadar hızlı ozona çevirdiğini yönetir.",
+      "Güneş {city} üzerinde {solsticeMonth} ayında {maxElev}°, ekinokslarda {eqElev}° yüksekliğe ulaşır ve bu açı fotokimyasal dumanın motorudur. Onu dağıtan ise {city} şehrinin {lat} enleminde içinde bulunduğu rejimdir, yani {belt}.",
+    ],
+    outdoor: [
+      "{city} şehrinde açık havada geçirilen zamanı, hava durumundan önce gün ışığı sınırlar. {lat} enleminde en uzun gün {maxDay} saat, en kısa gün {minDay} saat sürer — tahmin ne derse desin her yıl yinelenen {swing} saatlik bir fark.",
+      "Burada her planın içine oturduğu çerçeve sabittir: {city} {lat} enleminde yer alır, dolayısıyla kullanılabilir ışık yılın en kısa gününde {minDay} saatten en uzun gününde {maxDay} saate uzanır. {solsticeMonth} dolaylarında pencere en geniş hâlindedir ve o zaman güne saat değil tahmin karar verir.",
+      "{lat} enleminde {city} şehrinde gün ışığı, yılın iki ucu arasında {swing} saat gidip gelir — birinde {minDay}, diğerinde {maxDay}. Bu, açık hava planının kimsenin tahmin etmesi gerekmeyen kısmıdır; gerisi bunun üstüne binen hava durumudur.",
     ],
   },
   ar: {
@@ -2415,6 +2695,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "عند {lat} تكون الدورة السائدة هي {belt}؛ والموج الطويل هنا يولّده هذا النظام بعيدًا في عرض البحر، فيصل بعد أيام.",
       "ما يحدّد نافذة الموج عند {city} هو {belt}، وهو النطاق الذي يضعها فيه خط العرض — والرياح المحلية تقرّر إلى أي حدّ يصل الموج نظيفًا، لا ما إذا كان سيصل.",
     ],
+    air: [
+      "جودة الهواء مسألة تهوية بقدر ما هي مسألة انبعاثات. عند خط عرض {lat}، الدورة التي تغسل {city} هي {belt} — وهي التي تحدّد سرعة نقل ما تطلقه المدينة في الهواء بعيداً عنها.",
+      "خلف كل قراءة تقف قيمتان ثابتتان: الدورة السائدة فوق {city} هي {belt}، وشمس الظهيرة ترتفع هنا إلى {maxElev}° نحو {solsticeMonth}. الأولى تحكم التهوية، والثانية سرعة تحويل ضوء الشمس لعوادم المحرّكات إلى أوزون.",
+      "تبلغ الشمس {maxElev}° فوق {city} في {solsticeMonth} و{eqElev}° عند الاعتدالين، وهذه الزاوية هي محرّك الضباب الدخاني الكيميائي الضوئي. أما ما يبدّده فهو النظام الذي تقع فيه {city} عند {lat}، أي {belt}.",
+    ],
+    outdoor: [
+      "الوقت في الهواء الطلق في {city} يحدّه ضوء النهار قبل أن يحدّه الطقس. عند {lat} يدوم أطول نهار {maxDay} ساعة وأقصره {minDay} ساعة — فارق {swing} ساعة يتكرّر كل عام مهما قال التوقّع.",
+      "الإطار الذي تندرج فيه كل خطة هنا ثابت: {city} تقع عند {lat}، فالضوء القابل للاستخدام يمتد من {minDay} ساعة في أقصر أيام السنة إلى {maxDay} ساعة في أطولها. ونحو {solsticeMonth} تبلغ النافذة أوسع حالاتها، وعندئذٍ يقرّر التوقّع مجرى اليوم لا الساعة.",
+      "عند {lat} يتأرجح ضوء النهار في {city} بمقدار {swing} ساعة بين طرفَي السنة — {minDay} عند أحدهما و{maxDay} عند الآخر. هذا هو الجزء من خطة الهواء الطلق الذي لا يحتاج أحد إلى التنبؤ به؛ وما عداه هو الطقس فوقه.",
+    ],
   },
   fa: {
     uv: [
@@ -2497,6 +2787,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "{city} در عرض جغرافیایی {lat} جای دارد و سامانهٔ بادی که خیزابِ این ساحل را می‌سازد {belt} است — فارغ از اینکه باد محلی امروز چه کند.",
       "در {lat} گردش غالب {belt} است؛ خیزاب اینجا را همین سامانه دور از ساحل پدید می‌آورد و چند روز بعد از راه می‌رسد.",
       "پنجرهٔ خیزاب در {city} را {belt} تعیین می‌کند؛ همان کمربندی که عرض جغرافیایی این نقطه را در آن جای می‌دهد — باد محلی تصمیم می‌گیرد موج چقدر تمیز برسد، نه اینکه اصلاً برسد یا نه.",
+    ],
+    air: [
+      "کیفیت هوا به همان اندازه که مسئلهٔ انتشار است، مسئلهٔ تهویه هم هست. در عرض {lat}، گردشی که {city} را می‌شوید {belt} است — همان است که تعیین می‌کند آنچه شهر به هوا می‌فرستد چقدر سریع دوباره برده می‌شود.",
+      "پشت هر عدد دو کمیت ثابت ایستاده است: گردش غالب بر فراز {city} {belt} است و خورشید نیم‌روز اینجا حوالی {solsticeMonth} تا {maxElev}° بالا می‌رود. اولی تهویه را اداره می‌کند و دومی سرعتی را که نور خورشید دود اگزوز را به ازن تبدیل می‌کند.",
+      "خورشید در {solsticeMonth} تا {maxElev}° بر فراز {city} و در اعتدالین تا {eqElev}° می‌رسد و همین زاویه موتور مه‌دود نورشیمیایی است. آنچه آن را پراکنده می‌کند سامانه‌ای است که {city} در عرض {lat} در آن قرار دارد، یعنی {belt}.",
+    ],
+    outdoor: [
+      "زمان بیرون از خانه در {city} پیش از آنکه هوا محدودش کند، روشنایی روز محدودش می‌کند. در عرض {lat} بلندترین روز {maxDay} ساعت و کوتاه‌ترین روز {minDay} ساعت طول می‌کشد — اختلافی {swing} ساعته که هر سال تکرار می‌شود، پیش‌بینی هرچه بگوید.",
+      "قابی که هر برنامه‌ای اینجا در آن جا می‌گیرد ثابت است: {city} در عرض {lat} است، پس نور قابل استفاده از {minDay} ساعت در کوتاه‌ترین روز سال تا {maxDay} ساعت در بلندترین روز کشیده می‌شود. حوالی {solsticeMonth} این پنجره از همیشه بازتر است و آنگاه پیش‌بینی است که دربارهٔ روز تصمیم می‌گیرد، نه ساعت.",
+      "در عرض {lat} روشنایی روز در {city} میان دو سر سال {swing} ساعت نوسان می‌کند — {minDay} ساعت در یک سر و {maxDay} ساعت در سر دیگر. این همان بخشی از برنامهٔ بیرون است که هیچ‌کس لازم نیست پیش‌بینی‌اش کند؛ باقی، هوایی است که روی آن می‌نشیند.",
     ],
   },
   ja: {
@@ -2581,6 +2881,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "{lat}の卓越循環は{belt}です。ここのグラウンドスウェルを生むのは、はるか沖合のこの風系で、届くのは数日後になります。",
       "{city}にうねりが入る窓を決めているのは{belt}です。緯度がこの地をその帯の中に置いています。現地の風が決めるのは、うねりが届くかどうかではなく、どれだけ整った形で届くかです。",
     ],
+    air: [
+      "大気質は排出量の問題であると同時に、換気の問題でもあります。緯度{lat}で{city}を洗い流す循環は{belt}です。都市が大気に出したものがどれだけ速く運び去られるかは、これが決めます。",
+      "どの測定値の背後にも二つの固定要素があります。{city}上空の卓越循環は{belt}で、南中高度は{solsticeMonth}ごろに{maxElev}°まで上がります。前者は換気を、後者は日光が排ガスをどれだけ速くオゾンに変えるかを左右します。",
+      "太陽は{solsticeMonth}に{city}の上空{maxElev}°、分点には{eqElev}°まで達し、この角度が光化学スモッグの原動力です。それを拡散させるのは、緯度{lat}にある{city}が置かれた循環、すなわち{belt}です。",
+    ],
+    outdoor: [
+      "{city}での屋外の時間は、天気に区切られる前に日照に区切られます。緯度{lat}では最も長い日が{maxDay}時間、最も短い日が{minDay}時間で、予報が何を示そうと毎年繰り返される{swing}時間の差です。",
+      "ここでのあらゆる計画が収まる枠は動きません。{city}は緯度{lat}にあり、使える光は一年で最も短い日の{minDay}時間から最も長い日の{maxDay}時間まで広がります。{solsticeMonth}ごろに窓は最も広くなり、そのときは時計ではなく予報が一日を決めます。",
+      "緯度{lat}では、{city}の日照は一年の両端の間で{swing}時間振れます——一方が{minDay}時間、他方が{maxDay}時間です。屋外計画のうち誰も予測する必要のない部分がこれで、残りはその上に載る天気です。",
+    ],
   },
   zh: {
     uv: [
@@ -2663,6 +2973,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "{city}位于{lat}，它真正身处的风系是{belt}——为这段海岸制造涌浪的正是这一风系，无论今天当地的风在做什么。",
       "在{lat}，盛行环流是{belt}；此处的长周期涌浪由这一系统在远海生成，数日之后才抵达。",
       "决定{city}涌浪窗口的是{belt}，纬度把这里放进了这条风带——当地的风决定浪来得干不干净，而不是来不来。",
+    ],
+    air: [
+      "空气质量既是排放问题，也同样是通风问题。在纬度 {lat}，冲刷{city}的环流是{belt}——一座城市排入空气中的东西多快被带走，由它决定。",
+      "每一个读数背后都有两个固定量：{city}上空的盛行环流是{belt}，正午太阳在{solsticeMonth}前后升到 {maxElev}°。前者决定通风，后者决定阳光把尾气变成臭氧的速度。",
+      "太阳在{solsticeMonth}升到{city}上空 {maxElev}°，二分点时为 {eqElev}°，这个角度正是光化学烟雾的引擎。把它吹散的，是{city}在纬度 {lat} 所处的环流，也就是{belt}。",
+    ],
+    outdoor: [
+      "在{city}，户外时间先被日照长度限定，然后才轮到天气。在纬度 {lat}，最长的一天有 {maxDay} 小时，最短的只有 {minDay} 小时——无论预报怎么说，每年都会重复的 {swing} 小时之差。",
+      "这里每一个计划所处的框架是固定的：{city}位于纬度 {lat}，可用的光从一年最短一天的 {minDay} 小时延伸到最长一天的 {maxDay} 小时。{solsticeMonth}前后窗口最宽，那时决定一天的是预报而不是钟表。",
+      "在纬度 {lat}，{city}的日照在一年的两端之间摆动 {swing} 小时——一端 {minDay} 小时，另一端 {maxDay} 小时。这是户外计划中谁都不必预测的部分，其余的都是叠加在它之上的天气。",
     ],
   },
   ko: {
@@ -2747,6 +3067,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "{lat}의 우세 순환은 {belt}입니다. 이곳의 장주기 너울을 만드는 것은 먼바다의 그 체계이고, 너울이 닿는 것은 며칠 뒤입니다.",
       "{city}에 너울이 닿는 창은 {belt}가 정합니다 — 위도가 이곳을 들여놓은 바로 그 체계입니다. 현지 바람이 정하는 것은 파도가 오느냐가 아니라 얼마나 깨끗하게 오느냐입니다.",
     ],
+    air: [
+      "대기질은 배출량의 문제인 만큼 환기의 문제이기도 합니다. 위도 {lat}에서 {city}을(를) 씻어내는 순환은 {belt}입니다. 도시가 공기 중에 내보낸 것이 얼마나 빨리 실려 나가는지는 이것이 정합니다.",
+      "모든 측정값 뒤에는 두 가지 고정된 요소가 있습니다. {city} 상공의 우세 순환은 {belt}이고, 정오의 태양은 {solsticeMonth}경 {maxElev}°까지 올라갑니다. 앞의 것은 환기를, 뒤의 것은 햇빛이 배기가스를 얼마나 빨리 오존으로 바꾸는지를 좌우합니다.",
+      "태양은 {solsticeMonth}에 {city} 상공 {maxElev}°, 분점에는 {eqElev}°까지 이르며, 이 각도가 광화학 스모그의 원동력입니다. 그것을 흩어놓는 것은 위도 {lat}의 {city}이(가) 놓인 체계, 곧 {belt}입니다.",
+    ],
+    outdoor: [
+      "{city}에서 야외에서 보내는 시간은 날씨에 앞서 낮의 길이에 묶입니다. 위도 {lat}에서 가장 긴 날은 {maxDay}시간, 가장 짧은 날은 {minDay}시간이며, 예보가 무엇을 말하든 해마다 되풀이되는 {swing}시간의 차이입니다.",
+      "여기서 모든 계획이 들어앉는 틀은 고정되어 있습니다. {city}은(는) 위도 {lat}에 있어 쓸 수 있는 빛은 한 해 가장 짧은 날의 {minDay}시간부터 가장 긴 날의 {maxDay}시간까지 이릅니다. {solsticeMonth}경 창은 가장 넓어지고, 그때는 시계가 아니라 예보가 하루를 결정합니다.",
+      "위도 {lat}에서 {city}의 낮 길이는 한 해의 두 끝 사이에서 {swing}시간을 오갑니다 — 한쪽은 {minDay}시간, 다른 쪽은 {maxDay}시간입니다. 야외 계획에서 아무도 예측할 필요가 없는 부분이 이것이고, 나머지는 그 위에 얹히는 날씨입니다.",
+    ],
   },
   vi: {
     uv: [
@@ -2829,6 +3159,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "{city} nằm ở vĩ độ {lat}, và hệ gió tạo ra sóng lừng đổ vào bờ biển này là {belt} — dù gió địa phương hôm nay có làm gì đi nữa.",
       "Ở vĩ độ {lat}, hoàn lưu thịnh hành là {belt}; sóng lừng ở đây do chính hệ ấy sinh ra ngoài khơi xa và phải vài ngày sau mới tới.",
       "Cửa sổ sóng lừng ở {city} do {belt} định đoạt, cái đai mà vĩ độ đặt điểm lướt sóng này vào — gió địa phương quyết định sóng vào bờ sạch mịn đến đâu, chứ không quyết định sóng có vào hay không.",
+    ],
+    air: [
+      "Chất lượng không khí là chuyện thông thoáng không kém gì chuyện phát thải. Ở vĩ độ {lat}, hoàn lưu rửa trôi {city} là {belt} — chính nó quyết định những gì một thành phố thải vào không khí được mang đi nhanh đến đâu.",
+      "Sau mỗi số đo là hai đại lượng cố định: hoàn lưu chiếm ưu thế trên {city} là {belt}, và mặt trời giữa trưa ở đây lên tới {maxElev}° vào khoảng {solsticeMonth}. Cái đầu chi phối sự thông thoáng, cái sau chi phối tốc độ ánh nắng biến khí thải thành ozon.",
+      "Mặt trời đạt {maxElev}° trên {city} vào {solsticeMonth} và {eqElev}° vào các điểm phân, và góc đó chính là động cơ của sương mù quang hóa. Thứ phát tán nó là chế độ mà {city} nằm trong đó ở vĩ độ {lat}, tức {belt}.",
+    ],
+    outdoor: [
+      "Thời gian ngoài trời ở {city} bị giới hạn bởi ánh sáng ban ngày trước khi bị giới hạn bởi thời tiết. Ở vĩ độ {lat}, ngày dài nhất kéo dài {maxDay} giờ còn ngày ngắn nhất {minDay} giờ — chênh lệch {swing} giờ lặp lại mỗi năm, dù dự báo có nói gì.",
+      "Khung mà mọi kế hoạch ở đây nằm trong đó là cố định: {city} ở vĩ độ {lat}, nên ánh sáng dùng được trải từ {minDay} giờ vào ngày ngắn nhất năm đến {maxDay} giờ vào ngày dài nhất. Quanh {solsticeMonth}, cửa sổ rộng nhất, và khi đó quyết định một ngày là dự báo chứ không phải đồng hồ.",
+      "Ở vĩ độ {lat}, ánh sáng ban ngày tại {city} dao động {swing} giờ giữa hai đầu của năm — {minDay} giờ ở đầu này, {maxDay} giờ ở đầu kia. Đó là phần của một kế hoạch ngoài trời mà không ai phải dự báo; phần còn lại là thời tiết đặt lên trên.",
     ],
   },
 };
