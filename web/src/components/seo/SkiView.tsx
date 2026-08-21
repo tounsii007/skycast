@@ -13,6 +13,7 @@ import { localizedHreflang, OG_LOCALE, seoDict, isRtlLang, type PageLang } from 
 import { skiStrings, hasSkiLocale } from "@/lib/seo/ski-i18n";
 import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
 import { localizedBlurb } from "@/lib/seo/blurb-i18n";
+import { skiDescOverride } from "@/lib/seo/ski-desc-overrides";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { trailLd, faqLd, geoPlaceLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -161,7 +162,11 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
   // Unique per-resort descriptions for the structured data (mirrors BeachView): the curated blurb
   // describes the PLACE, the meta description (blurb + template) describes the PAGE.
   const locBlurb = r.blurb ? localizedBlurb(r.blurb, lang) : "";
-  const placeDesc = r.blurb ? t("blurbLead", { name, blurb: locBlurb }) : undefined;
+  // Flagship resorts carry a hand-written lead instead of the two-word "known for" template;
+  // everything else keeps the template. See ski-desc-overrides.ts.
+  const descOverride = skiDescOverride(slug, lang, name);
+  const leadSentence = descOverride ?? (r.blurb ? t("blurbLead", { name, blurb: locBlurb }) : undefined);
+  const placeDesc = leadSentence;
   const metaDescription = t("metaDesc", { name, country });
   const pageDesc = r.blurb ? `${locBlurb} — ${metaDescription}` : metaDescription;
   const ld = jsonLdScript([
@@ -207,7 +212,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
         </div>
       </section>
 
-      {r.blurb && <p className="text-sm font-medium text-ink">{t("blurbLead", { name, blurb: locBlurb })}</p>}
+      {leadSentence && <p className="text-sm font-medium text-ink">{leadSentence}</p>}
       <p className="text-sm text-ink-soft">{summary}</p>
       <p className="text-sm text-ink-soft">{seasonText}</p>
       {/* Evergreen, per-resort daylight geometry — the only text on this page that is about THIS
