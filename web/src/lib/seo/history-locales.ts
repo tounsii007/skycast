@@ -66,8 +66,9 @@ export const HISTORY_EN: Record<string, string> = {
   dateLinkClimate: "Climate & all-time records",
   dateLinkForecast: "Current forecast",
   dateFaqQ1: "What was the weather in {city} on {date}?",
-  dateFaqQ2: "How hot did it get in {city} that day?",
-  dateFaqA2: "{city} reached a high of {max} °C and a low of {min} °C on {date}.",
+    dateFaqA1: "On {date}, {city} reached a high of {max} °C and dropped to {min} °C, a swing of {swing} degrees between the warmest and coldest part of the day. The figures come from reanalysis of that day's observations rather than a forecast, so they are what actually happened rather than what was expected.",
+    dateFaqQ2: "Did it rain in {city} on {date}?",
+    dateFaqA2: "{precip} mm of precipitation fell in {city} on {date}, with wind averaging {wind} km/h. A daily total under 1 mm usually means a passing shower rather than a wet day; above 10 mm is enough to change plans. The month-by-month view linked below puts the day in the context of its season.",
   dateFaqQ3: "Where can I see more weather history for {city}?",
   dateFaqA3: "The {city} weather history page has the past 12 months month by month plus the last three weeks day by day; the climate page has 10-year averages and all-time records.",
 };

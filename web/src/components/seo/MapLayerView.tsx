@@ -72,10 +72,12 @@ export function MapLayerView({ layer, lang }: { layer: string; lang: string }) {
   // Standalone FAQ answers (never the intro text verbatim) so the FAQPage rich
   // snippet stays eligible and the page carries genuinely unique on-page depth.
   const faqs = [
-    { q: t("faqShowsQ"), a: t(`${layer}.faqShowsA`) },
-    { q: t("faqLiveQ"), a: t("faqLiveA") },
+    // Every question carries the layer name. Three of these used to read "this map", which is
+    // the same question text on every layer URL and carries no keyword of its own.
+    { q: t("faqShowsQ", { name }), a: t(`${layer}.faqShowsA`) },
+    { q: t("faqLiveQ", { name }), a: t("faqLiveA", { name }) },
     { q: t("faqAccuracyQ", { name }), a: t("faqAccuracyA") },
-    { q: t("faqUpdateQ"), a: t("faqUpdateA") },
+    { q: t("faqUpdateQ", { name }), a: t("faqUpdateA", { name }) },
   ];
   const inLang = translated ? BCP47[lang as PageLang] : "en";
   const ld = jsonLdScript([

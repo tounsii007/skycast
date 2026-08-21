@@ -40,8 +40,11 @@ export const AIRPORT_EN: Record<string, string> = {
   faqCatA: "Conditions are currently {cat} — {catDesc}, estimated from model visibility, cloud ceiling, wind and cloud cover (not an official METAR/TAF).",
   faqWeatherQ: "What is the weather at {airport} Airport right now?",
   faqLocQ: "Where is {airport} Airport located?",
-  faqLocA: "{airport} Airport ({iata}) is in {country}{nearClause}.",
+    faqLocA: "{airport} Airport ({iata}) is in {country}{nearClause}. The weather on this page is modelled for the airport's own coordinates rather than the nearest city, which matters at coastal and mountain fields where conditions at the runway differ from the town a few kilometres away.",
   faqLocNear: ", near {city}",
+    faqWeatherA: "It is {temp} °C and {cond} at {airport} Airport right now, with wind at {wind} km/h from the {dir}. Those readings, together with visibility and cloud ceiling, put the field at {cat} — the four-letter category pilots use to decide which flight rules apply. The full conditions grid above shows every value behind it.",
+    faqCatsQ: "What do VFR, MVFR, IFR and LIFR mean?",
+    faqCatsA: "They are the four flight categories, set by visibility and cloud ceiling. VFR means better than 5 statute miles of visibility and a ceiling above 3,000 feet — visual flying. MVFR is 3–5 miles or a 1,000–3,000-foot ceiling. IFR is 1–3 miles or 500–1,000 feet, and LIFR is anything below that. The lower the category, the more the approach depends on instruments.",
   faqMetarQ: "What is the difference between a METAR and a TAF?",
   faqMetarA: "A METAR is the current observed weather report at an airport, updated about hourly; a TAF is the airport's official forecast for roughly the next 24–30 hours. Both are issued by aviation authorities — this page shows a model-based estimate for planning, so always read the official METAR and TAF before flight.",
   // — Iteration 1: takeoff/landing operability · delay risk · weather warnings —

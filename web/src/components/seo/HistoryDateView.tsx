@@ -99,9 +99,11 @@ export async function HistoryDateView({ city, date, lang }: { city: City; date: 
   const wind = Number.isFinite(day.wind) ? s("dateLeadWind", { w: num(day.wind) }) : "";
   const lead = s("dateLead", { date: pretty(date, bcp), city: cityLoc, country, max: num(day.max), min: num(day.min), cond, precip: num(day.precip), wind });
 
+  // The first answer used to be the page lead verbatim. It now has its own wording, and the
+  // second question asks about rain rather than repeating the high and low a third time.
   const faqs = [
-    { q: s("dateFaqQ1", { city: cityLoc, date: pretty(date, bcp) }), a: lead },
-    { q: s("dateFaqQ2", { city: cityLoc }), a: s("dateFaqA2", { city: cityLoc, max: num(day.max), min: num(day.min), date: pretty(date, bcp) }) },
+    { q: s("dateFaqQ1", { city: cityLoc, date: pretty(date, bcp) }), a: s("dateFaqA1", { city: cityLoc, date: pretty(date, bcp), max: num(day.max), min: num(day.min), swing: num(Math.abs(day.max - day.min)) }) },
+    { q: s("dateFaqQ2", { city: cityLoc, date: pretty(date, bcp) }), a: s("dateFaqA2", { city: cityLoc, date: pretty(date, bcp), precip: num(day.precip), wind: Number.isFinite(day.wind) ? num(day.wind) : "—" }) },
     { q: s("dateFaqQ3", { city: cityLoc }), a: s("dateFaqA3", { city: cityLoc }) },
   ];
 
