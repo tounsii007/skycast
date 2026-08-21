@@ -57,6 +57,24 @@ const AI_CRAWLERS = [
 // this entry is the cooperative half, and the half Apple actually reads.
 const BLOCKED_SEARCH_CRAWLERS = ["Applebot"];
 
+// Backlink / SEO-index crawlers. A third category again, because the trade differs from both lists
+// above: these are not training data collectors and not search engines — they walk the whole tree to
+// resell a link graph to SEO tools, so they cost exactly what an AI crawler costs and return exactly
+// what one returns, which is nothing.
+//
+// AhrefsBot earned its place with measurement: 12,529 requests and 5,999 distinct pages on
+// 2026-08-21, more pages in a day than Googlebot took (4,233), from 3,599 rotating OVH addresses.
+// AhrefsSiteAudit is the same operator's on-demand auditor and is listed so it cannot serve as a
+// side door. Enforced in deploy/nginx.conf via $block_ua (403) plus $block_net for AS140577, whose
+// renderer announces itself as bare `HeadlessChrome`; this entry is the cooperative half.
+const BLOCKED_SEO_CRAWLERS = [
+  "AhrefsBot",
+  "AhrefsSiteAudit",
+  "SemrushBot",
+  "MJ12bot",
+  "DotBot",
+];
+
 /**
  * /robots.txt (App Router file convention).
  *  • Everyone (`*`): allow the marketing / app surface, keep crawlers out of the JSON API routes
@@ -65,6 +83,8 @@ const BLOCKED_SEARCH_CRAWLERS = ["Applebot"];
  *    no traffic loss. The remaining SEARCH engines (Googlebot/Bingbot/DuckDuckGo) keep the `*` rule.
  *  • BLOCKED_SEARCH_CRAWLERS: also fully disallowed, but as a deliberate visibility trade — see
  *    the note on that list.
+ *  • BLOCKED_SEO_CRAWLERS: backlink-index crawlers, disallowed for the same reason as AI_CRAWLERS —
+ *    full-tree walks that send no visitors — see the note on that list.
  *
  * Points to the sitemap INDEX (/sitemap.xml) for discovery of the 3-level sitemap hierarchy.
  */
@@ -82,6 +102,10 @@ export default function robots(): MetadataRoute.Robots {
       },
       {
         userAgent: BLOCKED_SEARCH_CRAWLERS,
+        disallow: "/",
+      },
+      {
+        userAgent: BLOCKED_SEO_CRAWLERS,
         disallow: "/",
       },
     ],
