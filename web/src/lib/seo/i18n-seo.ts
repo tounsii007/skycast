@@ -228,7 +228,7 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqTomorrowQ: (c) => `What will the weather be like in ${c} tomorrow?`,
     faqTomorrowA: (c, cond, tmin, tmax, p) => `Tomorrow in ${c} looks ${cond}, with ${tmin} to ${tmax} °C and a ${p} % chance of precipitation. A one-day-ahead forecast is the most reliable one a model produces, so this is worth planning around; the 16-day view below shows how far the trend holds.`,
     faqSourceQ: (c) => `Where does the weather data for ${c} come from?`,
-    faqSourceA: (c) => `The forecast for ${c} blends the leading global weather models — ECMWF and GFS among them — through Open-Meteo, with MET Norway where its higher-resolution model covers the area. Nothing here is a single station reading: values are computed for the coordinates of ${c} itself and refresh continuously as new model runs arrive.`,
+    faqSourceA: (c) => `The forecast for ${c} blends the leading global weather models — ECMWF and GFS among them — through Open-Meteo, with MET Norway where its higher-resolution model covers the area. Nothing here is a single-station reading: values are computed for the coordinates of ${c} itself and refresh continuously as new model runs arrive.`,
   },
   de: {
     home: "Startseite",

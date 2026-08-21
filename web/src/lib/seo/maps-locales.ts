@@ -2000,7 +2000,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "maps": "Mapy",
     "faqTitle": "Časté otázky",
     "faqShowsQ": "Čo ukazuje mapa „{name}“?",
-    "faqLiveQ": "Je mapa {name} živá?",
+    "faqLiveQ": "Je mapa „{name}“ živá?",
     "faqLiveA": "Áno. Vrstva „{name}“ sa zostavuje z posledného behu globálneho modelu a animuje sa dopredu, takže vidíte aktuálne pole, nie uložený obrázok. Otvorte interaktívnu mapu, aby ste sa presunuli kamkoľvek na Zemi, prešli jednotlivé snímky a prečítali hodnotu pod kurzorom.",
     "rain.read1": "Farba znázorňuje intenzitu — jemná modrá je slabé mrholenie, zelená značí trvalý dážď a žltá až červená označuje husté lejaky a prietrže mračien.",
     "rain.read2": "Posúvaním časovej osi sledujte, ako sa zrážkové pásy blížia; smer ich pohybu zhruba naznačuje, kam dážď zamieri ďalej.",
