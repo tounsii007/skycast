@@ -4,7 +4,7 @@
 // event-schedule.ts): it computes the current edition's exact dates (correct year,
 // auto-rolling) and a lifecycle phase, so a page never lingers on a finished date and
 // only shows a live forecast once the event is actually within the forecast window.
-import type { EventSchedule } from "./event-schedule";
+import { currentEdition, type EventSchedule } from "./event-schedule";
 import type { EventTheme } from "./event-theme";
 
 export interface EventLoc {
@@ -9005,3 +9005,26 @@ export const EVENTS: Record<string, SkyEvent> = {
 };
 
 export const EVENT_SLUGS = Object.keys(EVENTS);
+
+/**
+ * The slugs whose page actually answers 200 today.
+ *
+ * A one-time event does not linger once it is over: event-page.tsx 301s it to its host hub if it
+ * has a concludedRedirect, and 404s it otherwise. A sitemap built from EVENT_SLUGS keeps listing
+ * those anyway, which advertises URLs that redirect — "Page with redirect" in Search Console,
+ * not a discovered page, and a waste of the crawl it costs. Measured 22.08.2026, both of these
+ * were in sitemaps/events-0.xml and both 308'd to /weather-countries:
+ *
+ *   /event-weather/world-cup                 (ended 2026-07-19)
+ *   /event-weather/commonwealth-games-2026
+ *
+ * Recurring events are unaffected: their edition rolls forward, so they are always live.
+ * `today` is injectable so the test does not depend on the wall clock.
+ */
+export function liveEventSlugs(today: Date = new Date()): string[] {
+  return EVENT_SLUGS.filter((slug) => {
+    const schedule = EVENTS[slug]!.schedule;
+    return schedule.kind !== "oneTime" || !currentEdition(schedule, today).concluded;
+  });
+}
+

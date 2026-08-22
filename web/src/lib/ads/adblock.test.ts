@@ -26,22 +26,34 @@ describe("adblockNoticeSnoozed — fail-closed snooze window", () => {
     localStorage.setItem(KEY, "not-a-number");
     expect(adblockNoticeSnoozed()).toBe(false);
   });
-  // Both storage-failure cases spy on Storage.prototype, not on the localStorage instance.
-  // jsdom's localStorage has NO own properties — getItem/setItem live on the prototype — so
-  // vi.spyOn(localStorage, …) installs a spy nothing ever reaches. It fails silently: the spy
-  // reports zero calls, the real method runs, and the test measures the wrong path. That is
-  // what made the first of these two red (real getItem returned null, so nothing threw and the
-  // fail-closed branch was never entered) and the second falsely green (a write that never
-  // threw cannot prove snoozeAdblockNotice() swallows one).
+  // Both storage-failure cases have to spy on whatever object ACTUALLY carries getItem/setItem,
+  // because jsdom keeps moving them. An earlier version put them only on Storage.prototype, so
+  // vi.spyOn(localStorage, …) intercepted nothing; under vitest 4 it is the other way round —
+  // localStorage has OWN getItem/setItem and its prototype is plain Object, so a
+  // Storage.prototype spy is the one that intercepts nothing. Probed, not assumed:
+  //   own getItem on instance: true | prototype is Storage.prototype: false | ctor: Object
+  //
+  // Either way the failure mode is silent: the spy reports zero calls, the real method runs, and
+  // the test measures the wrong path — the first of these two goes red (real getItem returns
+  // null, nothing throws, the fail-closed branch is never entered) and the second goes falsely
+  // green (a write that never threw cannot prove snoozeAdblockNotice() swallows one). Hence the
+  // toHaveBeenCalled assertions: they are what turns the next such move into a clear failure.
+  const spyOnStorage = (method: "getItem" | "setItem") => {
+    const target = Object.prototype.hasOwnProperty.call(localStorage, method)
+      ? (localStorage as unknown as Storage)
+      : Storage.prototype;
+    return vi.spyOn(target, method);
+  };
+
   it("FAILS CLOSED (snoozed=true) when localStorage throws — never nag when we can't remember", () => {
-    const spy = vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+    const spy = spyOnStorage("getItem").mockImplementation(() => {
       throw new Error("SecurityError");
     });
     expect(adblockNoticeSnoozed()).toBe(true);
     expect(spy, "the spy never intercepted — this assertion proved nothing").toHaveBeenCalled();
   });
   it("snooze survives a storage write failure without throwing", () => {
-    const spy = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+    const spy = spyOnStorage("setItem").mockImplementation(() => {
       throw new Error("QuotaExceeded");
     });
     expect(() => snoozeAdblockNotice()).not.toThrow();

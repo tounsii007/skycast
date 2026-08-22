@@ -21,7 +21,7 @@ import { skiSlugs, beachSlugs, vacationSlugs } from "@/lib/seo/curated";
 import { surfSpotSlugs } from "@/lib/seo/surf-spots";
 import { hasSurfSpotLocale } from "@/lib/seo/surfspot-i18n";
 import { sitemapComparePairs, curatedComparePairs } from "@/lib/seo/compare-pairs";
-import { EVENT_SLUGS } from "@/lib/seo/events";
+import { liveEventSlugs } from "@/lib/seo/events";
 import { eventContinentParams, eventCountryParams } from "@/lib/seo/event-region";
 import { FORECAST_VARIANTS, VARIANT_MIN_POP } from "@/lib/seo/forecast-variant";
 import { pathHreflang, localizedHreflang } from "@/lib/seo/i18n-seo";
@@ -340,7 +340,9 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // same thing — one <url> entry per event carrying its 34 alternates.
   const events = [
     "/event-weather",
-    ...EVENT_SLUGS.map((ev) => `/event-weather/${ev}`),
+    // liveEventSlugs, not every slug: a concluded one-time event 301s to its host hub or 404s,
+    // and a sitemap must only advertise URLs that answer 200.
+    ...liveEventSlugs().map((ev) => `/event-weather/${ev}`),
     ...eventContinentParams().map((c) => `/event-weather/continent/${c.continent}`),
     ...eventCountryParams().map((c) => `/event-weather/country/${c.country}`),
   ];

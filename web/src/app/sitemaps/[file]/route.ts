@@ -1,6 +1,7 @@
-import { CHUNK, STATIC, nonCityCategories } from "@/lib/seo/sitemap-source";
+import { CHUNK, STATIC, nonCityCategories, categoryChunkCount } from "@/lib/seo/sitemap-source";
 import { isRedirectedPath } from "@/lib/seo/slug-redirect-path";
-import { cityChunkBoundaries, indexableCityPathsAfter } from "@/lib/db/seo";
+import { cityChunkBoundaries, cityChunkCountSafe, indexableCityPathsAfter } from "@/lib/db/seo";
+import { canonicalCountryPath } from "@/lib/seo/country-canonical";
 import { categorySitemapMeta } from "@/lib/seo/lastmod";
 import { sitemapResponse } from "@/lib/seo/sitemap-http";
 import { type Entry, urlset, warnIfNearLimit } from "@/lib/seo/sitemap-render";
@@ -29,6 +30,45 @@ export const revalidate = 86400;
  */
 const notRedirected = (entries: Entry[]): Entry[] => entries.filter((e) => !isRedirectedPath(e.path));
 
+/**
+ * Re-key every entry's COUNTRY segment onto the slug the target page canonicalises to.
+ *
+ * The place store indexes ~30 countries under a different English name than Intl gives us —
+ * "turkey" vs "turkiye", "hong-kong" vs "hong-kong-sar-china". allCountrySlugs() has re-keyed the
+ * bare country list since the /country hub hit this, but the PATH generators never did, so the
+ * sitemap kept advertising URLs their own pages disavow. Measured live 2026-08-22 on 40-URL
+ * samples: 5% of region-hubs, 5% of wind-energy. Those URLs resolve and answer 200, so nothing
+ * looked broken — they simply earn an "alternative page with proper canonical tag" verdict and
+ * spend the crawl for nothing. The segment rule and its safety argument live with the function.
+ */
+const canonicalCountry = (entries: Entry[]): Entry[] =>
+  entries.map((e) => {
+    const path = canonicalCountryPath(e.path);
+    return path === e.path ? e : { ...e, path };
+  });
+
+/** Everything a chunk's entries must pass before they are written out. */
+const sitemapReady = (entries: Entry[]): Entry[] => notRedirected(canonicalCountry(entries));
+
+/**
+ * How many chunks this category HAS right now. null = no such category.
+ *
+ * Needed because a chunk index past the end used to be indistinguishable from a real one: the
+ * array slice returned [], urlset([]) rendered a perfectly valid empty <urlset>, and the route
+ * answered 200. Measured on 2026-08-22, Google was still fetching 32 such files — the leftovers of
+ * categories that shrank (air-quality-history 13 chunks -> 1, forecast-confidence 7 -> 1,
+ * soaring-weather 7 -> 1, surf-weather 7 -> 1) — and getting an empty 200 every time, so nothing
+ * ever told it to stop. `surf-weather-6.xml` was last fetched hours before that measurement,
+ * eleven days after leaving the index.
+ */
+async function chunkCountFor(category: string): Promise<number | null> {
+  if (category === "core") return 1;
+  if (category === "cities") return await cityChunkCountSafe(CHUNK);
+  const cat = (await nonCityCategories()).find((c) => c.key === category);
+  if (!cat) return null;
+  return await categoryChunkCount(cat.key);
+}
+
 /** Resolve one category chunk to its URL entries. Returns null for an unknown category. */
 async function entriesFor(category: string, chunk: number): Promise<Entry[] | null> {
   if (category === "core") {
@@ -40,11 +80,11 @@ async function entriesFor(category: string, chunk: number): Promise<Entry[] | nu
     const boundaries = await cityChunkBoundaries(CHUNK);
     const cursor = chunk === 0 ? null : boundaries[chunk - 1] ?? null;
     const { paths } = await indexableCityPathsAfter(cursor, CHUNK);
-    return notRedirected(paths.map((p) => ({ path: p, priority: 0.9 })));
+    return sitemapReady(paths.map((p) => ({ path: p, priority: 0.9 })));
   }
   const cat = (await nonCityCategories()).find((c) => c.key === category);
   if (!cat) return null;
-  return notRedirected(
+  return sitemapReady(
     cat
       .build()
       .slice(chunk * CHUNK, (chunk + 1) * CHUNK)
@@ -61,7 +101,23 @@ export async function GET(req: Request, ctx: { params: Promise<{ file: string }>
   const m = /^(.+)-(\d+)\.xml$/.exec(file);
   if (!m) return new Response("Not found", { status: 404 });
   const [, category, chunkStr] = m;
-  const entries = await entriesFor(category, Number(chunkStr));
+  const chunk = Number(chunkStr);
+
+  // A chunk index past the end is GONE, not empty — say so, or a crawler keeps asking forever.
+  // The `count > 0` guard is what makes this safe: cityChunkCountSafe answers 0 when the place
+  // store is unreachable, and without the guard a backend blip would turn all ~33 cities chunks
+  // into 410s and tell Google to forget 128k URLs. A count of 0 means "we don't know", so we fall
+  // through to the old behaviour instead of asserting something irreversible.
+  const count = await chunkCountFor(category);
+  if (count === null) return new Response("Not found", { status: 404 });
+  if (count > 0 && chunk >= count) {
+    return new Response("Gone", {
+      status: 410,
+      headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=86400" },
+    });
+  }
+
+  const entries = await entriesFor(category, chunk);
   if (entries === null) return new Response("Not found", { status: 404 });
   // Truthful freshness: forecast-driven categories are daily/today; structural pages carry
   // their editorial epoch + weekly/monthly changefreq (not "today" on every ISR rebuild).

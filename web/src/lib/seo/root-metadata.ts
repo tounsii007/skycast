@@ -29,22 +29,30 @@ export const ROOT_METADATA: Metadata = {
   description:
     "A world-class weather intelligence platform: global radar, AI copilot, travel mode and professional forecasts.",
   applicationName: "Weathervio",
-  // Site-wide crawl directives. Indexable pages leave `robots` unset and inherit
-  // these; the population-gated pages override with { index:false } (seoRobots).
-  // max-image-preview:large unlocks the big image thumbnail in Google results
-  // (pairs with the per-city OG cards), and max-snippet:-1 / max-video-preview:-1
-  // lift the text/video snippet caps so SERP snippets aren't truncated.
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
-  },
+  // NO `robots` KEY HERE, deliberately. "index, follow" is the crawler default, so stating it
+  // wins nothing — but a root default is INHERITED by the 404, where Next adds its own automatic
+  // noindex, and the two then contradict each other inside one <head>. Measured live and again
+  // against a local production build on 22.08.2026, every unmatched URL served:
+  //
+  //   <meta name="robots" content="noindex"/>             (Next, because of the 404 status)
+  //   <meta name="robots" content="index, follow"/>       (inherited from here)
+  //   <meta name="googlebot" content="index, follow, …"/> (inherited from here)
+  //
+  // and for that crawler the specific directive outranks the generic one, so the tag Googlebot is
+  // documented to obey was the one saying "index". The 404 status keeps it from doing real damage
+  // today, but it is the wrong instruction, sent on every missing URL.
+  //
+  // Trimming `robots` to just the googleBot sub-object does NOT work: Next fills index/follow back
+  // in whenever a robots object is present at all — verified against a real build, where the
+  // trimmed version emitted the identical three tags. Hence the raw `other` entry below: it emits
+  // the crawler tag verbatim, with only the directives that carry meaning.
+  //
+  // Pages that must not be indexed are unaffected — they set their own robots (seoRobots), and an
+  // explicit noindex still wins over an absent default.
+  //
+  // The max-* directives DO matter and are kept: max-image-preview:large unlocks the big image
+  // thumbnail in Google results (pairs with the per-city OG cards), and max-snippet:-1 /
+  // max-video-preview:-1 lift the snippet caps so SERP snippets are not truncated.
   // app/manifest.ts, app/favicon.ico, app/apple-icon.png and app/opengraph-image
   // are auto-linked by Next's file conventions — no manual <link> wiring needed.
   // They stay at the app/ ROOT (outside both route groups) so BOTH roots inherit them.
@@ -76,7 +84,12 @@ export const ROOT_METADATA: Metadata = {
   verification: siteVerification(),
   // Single-source app version (lib/version.ts) emitted server-side as
   // <meta name="version" content="x.y.z"> for diagnostics/cache-busting.
-  other: { version: APP_VERSION },
+  other: {
+    version: APP_VERSION,
+    // See the note above the metadata object: emitted raw so it carries the preview directives
+    // WITHOUT an index/follow claim Next would otherwise add back.
+    googlebot: "max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+  },
 };
 
 export const ROOT_VIEWPORT: Viewport = {

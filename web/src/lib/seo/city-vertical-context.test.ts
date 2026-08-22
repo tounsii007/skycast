@@ -8,6 +8,7 @@ import { VERTICAL_CONTEXT_DATA } from "./city-vertical-context-locales";
 import { TRANSLATION_LANGS } from "./i18n-seo";
 import { sunGeometry } from "./place-sun-geometry";
 import { localizedSummerMonths } from "./city-page-locales";
+import { localizedCity } from "@/lib/place-i18n";
 
 const LANGS = ["en", ...TRANSLATION_LANGS] as const;
 /** Every view the English dictionary defines — derived rather than listed, so a view added to the
@@ -172,5 +173,130 @@ describe("city vertical context — sun geometry prose", () => {
     const south = cityVerticalContext("heat", "en", place("Southville", -33))!;
     expect(north).toContain("June to August");
     expect(south).toContain("December to February");
+  });
+
+  it("never prints a daylight swing that contradicts its own two numbers", () => {
+    // Rounding maxDay, minDay and their difference INDEPENDENTLY let the prose disagree with
+    // itself in front of the reader. Measured live on 22.08.2026, 6 of 12 /outdoor-weather pages
+    // were self-contradictory — Paris printed "the longest day runs 16.0 hours and the shortest
+    // 8.0 — a 7.9-hour spread". Three English templates put all three numbers in ONE sentence, so
+    // the error is a subtraction away. Both halves below matter: the first parses the sentence the
+    // way a reader would, the second checks every swing against the rounded pair it came from.
+    // Each pattern's capture order is fixed by its own wording, so the three slots are NAMED here
+    // rather than inferred from their size. At low latitudes the swing (1.4 h at 12.5°N) is
+    // smaller than the short day (11.3 h), so any "biggest is the long day, middle is the spread"
+    // heuristic mislabels the slots and can both miss a real defect and invent one.
+    // Each pattern's capture order is fixed by its own wording, so the three slots are NAMED here
+    // rather than inferred from their size. At low latitudes the swing (1.4 h at 12.5°N) is
+    // smaller than the short day (11.3 h), so any "biggest is the long day, middle is the spread"
+    // heuristic mislabels the slots and can both miss a real defect and invent one.
+    const SENTENCES: [RegExp, ("max" | "min" | "swing")[]][] = [
+      [/the longest day runs ([\d.]+) hours and the shortest ([\d.]+) — a spread of ([\d.]+) hours/,
+       ["max", "min", "swing"]],
+      [/swings ([\d.]+) hours between the two ends of the year — ([\d.]+) at one, ([\d.]+) at the other/,
+       ["swing", "min", "max"]],
+      [/runs between ([\d.]+) hours of daylight and ([\d.]+) — a swing of ([\d.]+) hours/,
+       ["max", "min", "swing"]],
+    ];
+    const ANY_SWING = /(?:swings by ([\d.]+) hours|a (?:swing|spread) of ([\d.]+) hours|swings ([\d.]+) hours)/;
+    const LATS = [0.2, 5.1, 12.5, 19.1, 23.44, 30.04, 31.2, 41.9, 45.8, 48.9, 51.5, 52.2, 55.7,
+                  60.2, 66.5, 69.6, -0.2, -12.5, -23.44, -33.9, -45.8, -55];
+    const bad: string[] = [];
+    // A wording change can silently retire a pattern and leave this test passing on nothing —
+    // exactly what nearly happened when the templates were reworded to fix "a 8.0-hour spread".
+    // Count the hits and assert each pattern still fires.
+    const fired = SENTENCES.map(() => 0);
+    let swingsSeen = 0;
+    for (const v of VIEWS) {
+      for (const lat of LATS) {
+        for (const n of ["Alpha", "Beta", "Gamma", "Delta", "Epsilon", "Zeta"]) {
+          const t = cityVerticalContext(v, "en", place(n, lat))!;
+          // (a) the sentence must add up on its own terms, exactly as a reader checks it.
+          SENTENCES.forEach(([re, slots], si) => {
+            const m = t.match(re);
+            if (!m) return;
+            fired[si]++;
+            const got = {} as Record<"max" | "min" | "swing", number>;
+            slots.forEach((slot, i) => { got[slot] = Number(m[i + 1]); });
+            if (Math.abs(got.max - got.min - got.swing) > 0.001) {
+              bad.push(`${v}@${lat}: ${got.max} - ${got.min} != ${got.swing}`);
+            }
+          });
+          // (b) any swing at all must match the rounded pair the paragraph is built from.
+          const m = t.match(ANY_SWING);
+          if (!m) continue;
+          swingsSeen++;
+          const printed = m[1] ?? m[2] ?? m[3];
+          const g = sunGeometry(lat);
+          const expected = (Math.round(g.maxDaylightHours * 10) / 10
+                          - Math.round(g.minDaylightHours * 10) / 10).toFixed(1);
+          if (printed !== expected) bad.push(`${v}@${lat}: printed ${printed}, pair gives ${expected}`);
+        }
+      }
+    }
+    fired.forEach((n, i) => {
+      expect(n, `SENTENCES[${i}] never matched — did the template wording change?`).toBeGreaterThan(0);
+    });
+    expect(swingsSeen, "no swing sentence matched at all").toBeGreaterThan(0);
+    expect(bad.slice(0, 8)).toEqual([]);
+  });
+
+  it("writes the reader's spelling of the city, never the raw one", () => {
+    // The surrounding view localizes its heading and breadcrumb through localizedCity, so a
+    // paragraph interpolating the raw name put two spellings of one city on the same screen.
+    // Measured live on 22.08.2026 the German /de/air-quality page headed "Luftqualität in Peking"
+    // went on to say "die Zirkulation, die Beijing durchspült" — and Schanghai, Warschau, Rom,
+    // Mailand and Kopenhagen were wrong the same way, twice per paragraph in two of the variants.
+    const CASES: [string, number, string, string][] = [
+      ["Beijing", 39.9, "Peking", "CN"],
+      ["Shanghai", 31.2, "Schanghai", "CN"],
+      ["Rome", 41.9, "Rom", "IT"],
+      ["Warsaw", 52.2, "Warschau", "PL"],
+      ["Copenhagen", 55.7, "Kopenhagen", "DK"],
+      ["Milan", 45.5, "Mailand", "IT"],
+    ];
+    const bad: string[] = [];
+    for (const [raw, lat, , cc] of CASES) {
+      for (const v of VIEWS) {
+        const t = cityVerticalContext(v, "de", { name: raw, lat, countryCode: cc })!;
+        if (t.includes(raw)) bad.push(`${v}/${raw}: ${t.slice(0, 90)}`);
+      }
+    }
+    expect(bad.slice(0, 5)).toEqual([]);
+    // …and the exonym really does reach the prose — the exact sentence that was wrong live.
+    expect(cityVerticalContext("air", "de", { name: "Beijing", lat: 39.9, countryCode: "CN" }))
+      .toContain("Peking");
+  });
+
+  it("leaves a name that has no exonym exactly as it was given", () => {
+    // Ski resorts, beaches and surf breaks pass their own name through the same {city} slot, and
+    // the exonym table has no entry for them — localizing has to be a no-op there, not a mangle.
+    for (const name of ["Zermatt", "Praia da Rocha", "Uluwatu", "Marburg an der Lahn"]) {
+      expect(localizedCity(name, "de"), name).toBe(name);
+    }
+    // …and a view that does interpolate the name still prints it verbatim.
+    expect(cityVerticalContext("ski", "de", { name: "Zermatt", lat: 46.0, countryCode: "CH" }))
+      .toContain("Zermatt");
+  });
+
+  it("never pairs \"between\" with a range that already says \"to\"", () => {
+    // {summerMonths} arrives as a finished range — "June to August" — so a template that frames it
+    // with "between" renders "between June to August". Live on 22.08.2026 that shipped on 3 of the
+    // 8 /heat-stress pages sampled (Shanghai, Guangzhou, Harbin); the other six {summerMonths}
+    // templates frame it correctly with "runs", "falls in" or "centres on". English only: all 33
+    // translations had already solved it by treating the range as a period noun ("über die Monate
+    // …", "i perioden …", "á tímabilinu …"), which is why only the source language was wrong.
+    const BETWEEN_TO = /\bbetween\s+[^,.;:]{1,28}?\s+to\s+/;
+    const bad: string[] = [];
+    for (const v of VIEWS) {
+      for (const lat of [48, -33, 19.1, 60, 23.44, -8]) {
+        for (const n of ["Alpha", "Beta", "Gamma", "Delta", "Epsilon", "Zeta"]) {
+          const t = cityVerticalContext(v, "en", place(n, lat))!;
+          const m = t.match(BETWEEN_TO);
+          if (m) bad.push(`${v}@${lat}: "${m[0]}…"`);
+        }
+      }
+    }
+    expect(bad.slice(0, 5)).toEqual([]);
   });
 });
