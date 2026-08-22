@@ -120,7 +120,7 @@ export const SURFSPOT_WIND_LOCALES: Partial<Record<PageLang, Record<string, stri
     "surfspot.wind.band.cross": "Cross-shore",
     "surfspot.wind.band.crossOnshore": "Cross-onshore",
     "surfspot.wind.band.onshore": "Onshore",
-    "surfspot.wind.note.offshore": "Le vent souffle de la terre vers le large, à contre-houle : il redresse la face de la vague et la garde lisse — le meilleur vent qu'un spot puisse avoir.",
+    "surfspot.wind.note.offshore": "Le vent souffle de la terre vers le large, à contre-houle\u00a0: il redresse la face de la vague et la garde lisse — le meilleur vent qu'un spot puisse avoir.",
     "surfspot.wind.note.cross": "Un vent latéral, qui longe la plage au lieu de souffler dans ou contre la houle — il ne peigne ni ne détruit la face.",
     "surfspot.wind.note.onshore": "Le vent souffle du large vers la terre, dans le sens de la houle et en pleine face — attendez-vous à une mer clapoteuse, molle et déformée par le vent.",
     "surfspot.wind.none": "Pas de relevé de vent pour l'instant, ou la mer est trop plate pour déterminer une direction de houle — revenez plus près de votre session.",

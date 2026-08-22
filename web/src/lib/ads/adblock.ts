@@ -131,7 +131,7 @@ const STRINGS: Record<string, AdblockStrings> = {
     body: "Un bloqueur de publicités semble masquer nos annonces. Elles sont légères et jamais intrusives — les autoriser sur ce site permet de garder l'application gratuite pour tous.",
     dismiss: "J'ai compris",
     how: "Comment autoriser les annonces",
-    howBody: "Cliquez sur l'icône de votre bloqueur dans la barre d'outils, choisissez « Suspendre » ou « Autoriser les annonces sur ce site », puis rechargez la page.",
+    howBody: "Cliquez sur l'icône de votre bloqueur dans la barre d'outils, choisissez «\u00a0Suspendre\u00a0» ou «\u00a0Autoriser les annonces sur ce site\u00a0», puis rechargez la page.",
   },
   es: {
     title: "Los anuncios mantienen {brand} gratis",

@@ -46,11 +46,11 @@ export const NEWS_EXTRA_4_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   fr: {
     "news.rain.metaTitle": "Fortes pluies en Europe — Suivi en direct",
-    "news.rain.metaDesc": "Les fortes pluies en Europe sous surveillance : où il pleut le plus fort en ce moment, en direct et actualisé toutes les heures.",
+    "news.rain.metaDesc": "Les fortes pluies en Europe sous surveillance\u00a0: où il pleut le plus fort en ce moment, en direct et actualisé toutes les heures.",
     "news.rain.label": "Fortes pluies en Europe",
     "news.rain.lead": "Les pluies les plus fortes d'Europe en ce moment tombent à {city}, avec {value} mm sur la fenêtre de prévision immédiate. Voici le classement des pluies en direct sur {count} villes européennes, actualisé toutes les heures.",
     "news.rain.explainTitle": "Comment mesure-t-on les fortes pluies",
-    "news.rain.explainBody": "La pluie se mesure en millimètres — la hauteur que l'eau atteindrait sur un sol plat — et une brève averse de 10 mm ou plus peut vite saturer les canalisations et transformer les routes en ruisseaux. Ce classement s'appuie sur la prévision immédiate à court terme : il capte donc l'averse en cours plutôt qu'un cumul quotidien. Quand la pluie est intense, prévoyez plus de temps pour vos trajets, évitez les gués et les passages souterrains, et tenez-vous à l'écart des cours d'eau qui montent vite.",
+    "news.rain.explainBody": "La pluie se mesure en millimètres — la hauteur que l'eau atteindrait sur un sol plat — et une brève averse de 10 mm ou plus peut vite saturer les canalisations et transformer les routes en ruisseaux. Ce classement s'appuie sur la prévision immédiate à court terme\u00a0: il capte donc l'averse en cours plutôt qu'un cumul quotidien. Quand la pluie est intense, prévoyez plus de temps pour vos trajets, évitez les gués et les passages souterrains, et tenez-vous à l'écart des cours d'eau qui montent vite.",
   },
   es: {
     "news.rain.metaTitle": "Lluvia intensa en Europa — Seguimiento en directo",

@@ -78,7 +78,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         { q: "Where does the solar data come from?", a: "Irradiance and the PV estimates are computed from numerical weather models via Open-Meteo, worldwide. Where satellite coverage exists (Europe, Africa, Asia and Oceania) an observed EUMETSAT/JMA irradiance nowcast is layered on for an observed-versus-forecast read; North America currently has no satellite radiation coverage, so it uses the forecast models only." },
       ],
       de: [
-        { q: "Wie viel Strom erzeugen meine Solarmodule heute?", a: "Die Seite zeigt den heute erwarteten Ertrag als kWh pro kWp installierter Leistung — die übliche „spezifische Ertrags\"-Kennzahl. Multiplizieren Sie sie mit Ihrer Anlagengröße (z. B. 6 kWp), um Ihre kWh zu schätzen. Berechnet aus der Live-Einstrahlung für eine optimal ausgerichtete Anlage mit typischem Performance Ratio — also eine fundierte Schätzung, kein Zählerstand." },
+        { q: "Wie viel Strom erzeugen meine Solarmodule heute?", a: "Die Seite zeigt den heute erwarteten Ertrag als kWh pro kWp installierter Leistung — die übliche „spezifische Ertrags\"-Kennzahl. Multipliziere sie mit deiner Anlagengröße (z. B. 6 kWp), um deine kWh zu schätzen. Berechnet aus der Live-Einstrahlung für eine optimal ausgerichtete Anlage mit typischem Performance Ratio — also eine fundierte Schätzung, kein Zählerstand." },
         { q: "Was sind Klarhimmel-Index und Wolkenverlust?", a: "Der Klarhimmel-Index vergleicht die tatsächliche Einstrahlung mit dem, was ein völlig klarer Himmel im selben Moment liefern würde. Der „Wolkenverlust\" ist die Kehrseite über den Tag: der Prozentsatz des möglichen Ertrags, den die Wolken wegnehmen. Ein geringer Wolkenverlust bedeutet einen starken Solartag." },
         { q: "Wann ist heute die beste Zeit, Solarstrom zu nutzen?", a: "Der Bestzeit-Wert hebt die zusammenhängenden Stunden der Spitzenleistung hervor — der Zeitraum, um E-Auto, Geschirrspüler, Waschmaschine oder Warmwasser direkt aus den Modulen zu betreiben und den Eigenverbrauch statt des Netzbezugs zu maximieren." },
         { q: "Woher stammen die Solardaten?", a: "Einstrahlung und PV-Schätzungen werden weltweit aus numerischen Wettermodellen über Open-Meteo berechnet. Wo Satellitenabdeckung besteht (Europa, Afrika, Asien, Ozeanien), wird ein beobachteter EUMETSAT/JMA-Einstrahlungs-Nowcast für einen Beobachtet-vs-Prognose-Vergleich ergänzt; Nordamerika hat derzeit keine Satelliten-Strahlungsabdeckung und nutzt nur die Vorhersagemodelle." },
@@ -577,11 +577,11 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       ],
       de: [
         { q: "Was bedeuten die Flugkategorien VFR, MVFR, IFR und LIFR?", a: "Sie klassifizieren die Flugbedingungen aus geschätzter Wolkenuntergrenze und Sicht: VFR ist frei, MVFR grenzwertig, IFR erfordert Instrumente und LIFR ist am stärksten eingeschränkt. Angezeigt wird stets der einschränkendere der beiden Werte." },
-        { q: "Wie werden Untergrenze und Sicht geschätzt?", a: "Sie stammen aus numerischen Wettermodell-Daten über Open-Meteo — Wolkenbasis-Höhe und horizontale Sicht für Ihren genauen Ort. Es sind Modellschätzungen zur Planung, kein beobachtetes METAR des Flugplatzes." },
-        { q: "Ersetzt das ein amtliches Flugwetter-Briefing?", a: "Nein. Es ist eine Planungshilfe aus Vorhersagemodellen. Holen Sie vor dem Flug stets das amtliche METAR-, TAF- und NOTAM-Briefing Ihrer Luftfahrtbehörde ein." },
-        { q: "Woher stammen die Daten und wie oft werden sie aktualisiert?", a: "Sie werden aus numerischen Wettermodell-Daten über Open-Meteo berechnet und aktualisieren sich automatisch; jeder Wert spiegelt den neuesten verfügbaren Modelllauf für Ihren gewählten Ort wider." },
-        { q: "Was ist ein METAR?", a: "Ein METAR ist eine codierte, beobachtete Wettermeldung eines Flughafens, meist stündlich aktualisiert, mit Wind, Sicht, Bewölkung, Temperatur, Taupunkt und Druck. Dieses Board ist eine modellbasierte Planungshilfe, kein METAR — lesen Sie vor dem Flug stets das amtliche METAR." },
-        { q: "Was ist ein TAF?", a: "Ein TAF (Terminal Aerodrome Forecast) ist die amtliche Flughafen-Vorhersage, meist über 24–30 Stunden, für erwarteten Wind, Sicht, Wetter und Bewölkung. Wie das METAR stammt es von Ihrer Luftfahrtbehörde; dieses Board ergänzt es um einen modellbasierten Ausblick." },
+        { q: "Wie werden Untergrenze und Sicht geschätzt?", a: "Sie stammen aus numerischen Wettermodell-Daten über Open-Meteo — Wolkenbasis-Höhe und horizontale Sicht für deinen genauen Ort. Es sind Modellschätzungen zur Planung, kein beobachtetes METAR des Flugplatzes." },
+        { q: "Ersetzt das ein amtliches Flugwetter-Briefing?", a: "Nein. Es ist eine Planungshilfe aus Vorhersagemodellen. Hol dir vor dem Flug stets das amtliche METAR-, TAF- und NOTAM-Briefing deiner Luftfahrtbehörde ein." },
+        { q: "Woher stammen die Daten und wie oft werden sie aktualisiert?", a: "Sie werden aus numerischen Wettermodell-Daten über Open-Meteo berechnet und aktualisieren sich automatisch; jeder Wert spiegelt den neuesten verfügbaren Modelllauf für deinen gewählten Ort wider." },
+        { q: "Was ist ein METAR?", a: "Ein METAR ist eine codierte, beobachtete Wettermeldung eines Flughafens, meist stündlich aktualisiert, mit Wind, Sicht, Bewölkung, Temperatur, Taupunkt und Druck. Dieses Board ist eine modellbasierte Planungshilfe, kein METAR — lies vor dem Flug stets das amtliche METAR." },
+        { q: "Was ist ein TAF?", a: "Ein TAF (Terminal Aerodrome Forecast) ist die amtliche Flughafen-Vorhersage, meist über 24–30 Stunden, für erwarteten Wind, Sicht, Wetter und Bewölkung. Wie das METAR stammt es von deiner Luftfahrtbehörde; dieses Board ergänzt es um einen modellbasierten Ausblick." },
       ],
     },
   },
@@ -623,7 +623,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       ],
       de: [
         { q: "Was sind Klima-Normalwerte?", a: "Klima-Normalwerte sind langfristige Mittelwerte — typischerweise über rund 30 Jahre — von Temperatur, Niederschlag und weiteren Größen für einen Ort. Sie beschreiben die üblichen Bedingungen jedes Monats, nicht eine konkrete Vorhersage." },
-        { q: "Wie unterscheidet sich das von der Vorhersage?", a: "Die Vorhersage sagt das tatsächliche Wetter der kommenden Tage voraus; die Klima-Ansicht zeigt die typischen, gemittelten Bedingungen je Monat. Nutzen Sie die Klima-Ansicht zur Planung Monate im Voraus und die Vorhersage für die nächsten Tage." },
+        { q: "Wie unterscheidet sich das von der Vorhersage?", a: "Die Vorhersage sagt das tatsächliche Wetter der kommenden Tage voraus; die Klima-Ansicht zeigt die typischen, gemittelten Bedingungen je Monat. Nutze die Klima-Ansicht zur Planung Monate im Voraus und die Vorhersage für die nächsten Tage." },
         { q: "Woher stammen die Klimadaten?", a: "Sie werden aus Reanalyse-Daten (ERA5) über Open-Meteo abgeleitet, die Jahrzehnte von Beobachtungen und Modelldaten zu einem konsistenten Langzeit-Datensatz für beliebige Koordinaten verbinden." },
       ],
     },
@@ -668,7 +668,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       ],
       de: [
         { q: "Was zeigt das Klimarisiko-Profil?", a: "Es vergleicht zwei 30-Jahres-Klimafenster eines Orts — eine Referenzperiode 1991–2020 und eine Projektion 2021–2050 — und bewertet, wie sich zentrale Indikatoren (Hitze, Tropennächte, Trockenheit, Starkregen, Frost, Kühl- und Heizbedarf, Vegetationsperiode und Bodenfeuchte) bis zur Jahrhundertmitte verschieben." },
-        { q: "Ist das eine Vorhersage?", a: "Nein. Es ist eine Klimaprojektion, keine Wettervorhersage. Sie zeigt ein plausibles Szenario der Jahrhundertmitte aus einem physikalischen Klimamodell; lesen Sie Richtung und relative Stärke jeder Verschiebung als Signal, nicht die exakte Zahl eines einzelnen Jahres." },
+        { q: "Ist das eine Vorhersage?", a: "Nein. Es ist eine Klimaprojektion, keine Wettervorhersage. Sie zeigt ein plausibles Szenario der Jahrhundertmitte aus einem physikalischen Klimamodell; lies Richtung und relative Stärke jeder Verschiebung als Signal, nicht die exakte Zahl eines einzelnen Jahres." },
         { q: "Woher stammen die Daten?", a: "Aus der herunterskalierten CMIP6-Klima-API von Open-Meteo — hochauflösende (~20 km) regionale Klimamodelle von 1950 bis 2050. Die Indikatoren folgen den etablierten ETCCDI-Schwellentag- und WMO-Gradtag-Definitionen." },
         { q: "Für wen ist das nützlich?", a: "Für Reisende, die die künftigen Sommer eines Ziels abwägen, für Immobilieninteressenten und Mieter zur Standortbewertung, für Gartenbesitzer, die mit einer längeren Saison planen, und für alle, die Heizung oder Kühlung für die kommenden Jahrzehnte dimensionieren." },
       ],
@@ -699,7 +699,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       de: {
         lead: "Die Verlaufs-Ansicht blickt auf die jüngsten Wochen Wetter eines Orts zurück – die tatsächlich eingetretenen Höchst-, Tiefstwerte und Niederschläge, mit den herausragenden wärmsten, kältesten und nassesten Tagen. Sie liefert den Kontext, ob die vergangene Phase ungewöhnlich war und worauf die Vorhersage aufbaut. Drei Themen:",
         groups: [
-          { label: "Höchst- & Tiefstwerte", text: "Der jüngste Verlauf täglicher Höchst- und Tiefsttemperaturen für Ihren genauen Ort – die letzten Wochen auf einen Blick." },
+          { label: "Höchst- & Tiefstwerte", text: "Der jüngste Verlauf täglicher Höchst- und Tiefsttemperaturen für deinen genauen Ort – die letzten Wochen auf einen Blick." },
           { label: "Niederschlag", text: "Wie viel Regen im Zeitraum tatsächlich fiel, um eine nasse oder trockene Phase einzuschätzen." },
           { label: "Auffällige Tage", text: "Die wärmsten, kältesten und nassesten Tage des Zeitraums direkt hervorgehoben, ohne ein Diagramm zu durchsuchen." },
         ],
@@ -712,9 +712,9 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         { q: "Where does the data come from?", a: "Historical values are provided via Open-Meteo's reanalysis archive for your exact location." },
       ],
       de: [
-        { q: "Wie weit reicht der Wetterverlauf zurück?", a: "Diese Ansicht konzentriert sich auf die jüngsten Wochen des täglichen Wetters für Ihren Ort und hebt die wärmsten, kältesten und nassesten Tage dieses Zeitraums hervor, sodass Sie sehen, wie die jüngste Phase verlief." },
+        { q: "Wie weit reicht der Wetterverlauf zurück?", a: "Diese Ansicht konzentriert sich auf die jüngsten Wochen des täglichen Wetters für deinen Ort und hebt die wärmsten, kältesten und nassesten Tage dieses Zeitraums hervor, sodass du siehst, wie die jüngste Phase verlief." },
         { q: "Sind das gemessene oder modellierte Daten?", a: "Die Werte stammen aus Reanalyse — einer Kombination aus Beobachtungen und einem Wettermodell, die einen konsistenten Datensatz für beliebige Koordinaten erzeugt, auch dort, wo keine Station existierte. Es ist die beste verfügbare Schätzung des tatsächlich Geschehenen." },
-        { q: "Woher stammen die Daten?", a: "Die historischen Werte stammen aus dem Reanalyse-Archiv über Open-Meteo für Ihren genauen Ort." },
+        { q: "Woher stammen die Daten?", a: "Die historischen Werte stammen aus dem Reanalyse-Archiv über Open-Meteo für deinen genauen Ort." },
       ],
     },
   },
@@ -742,7 +742,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       de: {
         lead: "Die Stunden-Ansicht schlüsselt die nächsten 48 Stunden Stunde für Stunde auf – die Auflösung, die man braucht, um Pendeln, Laufen oder Arbeiten im Freien um Regen und Wind herum zu timen. Ein kompakter Streifen führt für den schnellen Blick; eine vollständige, exportierbare Tabelle folgt mit allen Feldern. Drei Themen:",
         groups: [
-          { label: "Temperatur je Stunde", text: "Tatsächliche und gefühlte Temperatur für jede der nächsten 48 Stunden – so sehen Sie genau, wann es wärmer oder kühler wird." },
+          { label: "Temperatur je Stunde", text: "Tatsächliche und gefühlte Temperatur für jede der nächsten 48 Stunden – so siehst du genau, wann es wärmer oder kühler wird." },
           { label: "Regen-Timing", text: "Regenwahrscheinlichkeit und -menge Stunde für Stunde – der Unterschied zwischen Nasswerden und zehn Minuten warten." },
           { label: "Wind & Export", text: "Windgeschwindigkeit, Böen und Richtung pro Stunde, dazu ein CSV-Export der vollständigen Tabelle für eigene Auswertungen." },
         ],
@@ -756,8 +756,8 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       ],
       de: [
         { q: "Wie viele Stunden umfasst die Stundenvorhersage?", a: "Sie umfasst die nächsten 48 Stunden in Ein-Stunden-Schritten, mit Temperatur, gefühlter Temperatur, Regenwahrscheinlichkeit und -menge, Wind, Böen und Richtung je Stunde." },
-        { q: "Kann ich die Stundendaten exportieren?", a: "Ja. Die vollständige Stundentabelle bietet einen CSV-Export, sodass Sie die Werte in einer Tabellenkalkulation öffnen oder in eigene Auswertungen einspeisen können." },
-        { q: "Wie oft wird aktualisiert?", a: "Sie aktualisiert sich automatisch aus dem neuesten numerischen Wettermodell-Lauf über Open-Meteo für Ihren genauen Ort." },
+        { q: "Kann ich die Stundendaten exportieren?", a: "Ja. Die vollständige Stundentabelle bietet einen CSV-Export, sodass du die Werte in einer Tabellenkalkulation öffnen oder in eigene Auswertungen einspeisen kannst." },
+        { q: "Wie oft wird aktualisiert?", a: "Sie aktualisiert sich automatisch aus dem neuesten numerischen Wettermodell-Lauf über Open-Meteo für deinen genauen Ort." },
       ],
     },
   },
@@ -784,9 +784,9 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         ],
       },
       de: {
-        lead: "Die Langzeit-Ansicht erweitert den Ausblick auf 35 Tage für Ihren Ort mithilfe eines Ensembles – vieler Modellläufe zugleich – und zeigt entscheidend, wie sicher er ist. Ein sich weitender Konfidenz-Trichter macht klar, dass das ferne Ende ein Signal ist, kein Versprechen, sodass Sie planen können, ohne den letzten Wochen zu sehr zu vertrauen. Drei Themen:",
+        lead: "Die Langzeit-Ansicht erweitert den Ausblick auf 35 Tage für deinen Ort mithilfe eines Ensembles – vieler Modellläufe zugleich – und zeigt entscheidend, wie sicher er ist. Ein sich weitender Konfidenz-Trichter macht klar, dass das ferne Ende ein Signal ist, kein Versprechen, sodass du planen kannst, ohne den letzten Wochen zu sehr zu vertrauen. Drei Themen:",
         groups: [
-          { label: "35-Tage-Trend", text: "Ensemble-Temperaturtrend bis 35 Tage – so sehen Sie die Form der kommenden Wochen statt einer einzelnen deterministischen Linie." },
+          { label: "35-Tage-Trend", text: "Ensemble-Temperaturtrend bis 35 Tage – so siehst du die Form der kommenden Wochen statt einer einzelnen deterministischen Linie." },
           { label: "Niederschlags-Ausblick", text: "Die Nass-/Trocken-Tendenz über den Zeitraum, um länger anhaltende Regen- oder ruhige Phasen früh zu erkennen." },
           { label: "Konfidenz", text: "Ein Trichter, der mit der Vorlaufzeit breiter wird und ehrlich zeigt, wo der Ausblick belastbar ist und wo nur ein Trend." },
         ],
@@ -799,9 +799,9 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         { q: "Where does the data come from?", a: "The ensemble trend is computed from numerical weather-model data via Open-Meteo and refreshes automatically for your exact location." },
       ],
       de: [
-        { q: "Wie zuverlässig ist eine 35-Tage-Vorhersage?", a: "Die ersten Tage sind am zuverlässigsten; die Genauigkeit nimmt mit der Vorlaufzeit ab. Deshalb zeigt die Ansicht ein Ensemble mit einem Konfidenz-Trichter, der sich zu Tag 35 hin weitet — behandeln Sie das ferne Ende als Trend, nicht als präzise Vorhersage." },
+        { q: "Wie zuverlässig ist eine 35-Tage-Vorhersage?", a: "Die ersten Tage sind am zuverlässigsten; die Genauigkeit nimmt mit der Vorlaufzeit ab. Deshalb zeigt die Ansicht ein Ensemble mit einem Konfidenz-Trichter, der sich zu Tag 35 hin weitet — behandle das ferne Ende als Trend, nicht als präzise Vorhersage." },
         { q: "Was bedeutet der Konfidenz-Trichter?", a: "Er visualisiert die Vorhersage-Unsicherheit: ein schmales Band heißt weitgehende Übereinstimmung der Ensemble-Mitglieder, ein breites Band Divergenz. Das Band weitet sich naturgemäß, je weiter der Ausblick reicht." },
-        { q: "Woher stammen die Daten?", a: "Der Ensemble-Trend wird aus numerischen Wettermodell-Daten über Open-Meteo berechnet und aktualisiert sich automatisch für Ihren genauen Ort." },
+        { q: "Woher stammen die Daten?", a: "Der Ensemble-Trend wird aus numerischen Wettermodell-Daten über Open-Meteo berechnet und aktualisiert sich automatisch für deinen genauen Ort." },
       ],
     },
   },
@@ -828,9 +828,9 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         ],
       },
       de: {
-        lead: "Die Wetterkarte legt animiertes Niederschlagsradar sowie Wind-, Temperatur- und Wolkenschichten auf eine interaktive, weltweite Grundkarte, die Sie verschieben und zoomen können. Kartenstil und Wetter-Overlay sind unabhängig, und jede Ansicht ist ein teilbarer Link – schicken Sie jemandem genau die Karte, die Sie sehen. Drei Themen:",
+        lead: "Die Wetterkarte legt animiertes Niederschlagsradar sowie Wind-, Temperatur- und Wolkenschichten auf eine interaktive, weltweite Grundkarte, die du verschieben und zoomen kannst. Kartenstil und Wetter-Overlay sind unabhängig, und jede Ansicht ist ein teilbarer Link – schick jemandem genau die Karte, die du siehst. Drei Themen:",
         groups: [
-          { label: "Overlays", text: "Animiertes Niederschlagsradar sowie Wind-, Temperatur- und Wolkenschichten, die Sie über jede Region einschalten können, um das Muster zu sehen, nicht nur einen Punkt." },
+          { label: "Overlays", text: "Animiertes Niederschlagsradar sowie Wind-, Temperatur- und Wolkenschichten, die du über jede Region einschalten kannst, um das Muster zu sehen, nicht nur einen Punkt." },
           { label: "Städte", text: "Städte-Marker mit Live-Bedingungen – so dient die Karte zugleich als schneller Mehr-Städte-Blick." },
           { label: "Teilbare Ansichten", text: "Stil, Overlay und markierte Städte stehen in der URL, sodass jeder Kartenzustand als Lesezeichen gespeichert oder geteilt werden kann." },
         ],
@@ -844,10 +844,10 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         { q: "Is this real radar or a forecast?", a: "The precipitation layer is a model-based, radar-style analysis rather than the raw sweep of a single national radar station — it is computed from global weather models (Open-Meteo), which gives consistent, worldwide coverage. For the official radar mosaic of a specific country, use that nation's meteorological service." },
       ],
       de: [
-        { q: "Welche Schichten kann die Wetterkarte zeigen?", a: "Sie legt animiertes Niederschlagsradar sowie Wind-, Temperatur- und Wolkenschichten auf eine interaktive weltweite Grundkarte, mit Städte-Markern für Live-Bedingungen. Kartenstil und Wetter-Overlay sind unabhängige Achsen, die Sie frei kombinieren können." },
-        { q: "Kann ich eine bestimmte Kartenansicht teilen?", a: "Ja. Der gewählte Stil, das Overlay und die markierten Städte stehen in der URL, sodass Sie einen Link speichern oder senden können, der genau dieselbe Karte wieder öffnet." },
+        { q: "Welche Schichten kann die Wetterkarte zeigen?", a: "Sie legt animiertes Niederschlagsradar sowie Wind-, Temperatur- und Wolkenschichten auf eine interaktive weltweite Grundkarte, mit Städte-Markern für Live-Bedingungen. Kartenstil und Wetter-Overlay sind unabhängige Achsen, die du frei kombinieren kannst." },
+        { q: "Kann ich eine bestimmte Kartenansicht teilen?", a: "Ja. Der gewählte Stil, das Overlay und die markierten Städte stehen in der URL, sodass du einen Link speichern oder senden kannst, der genau dieselbe Karte wieder öffnet." },
         { q: "Woher stammen die Kartendaten?", a: "Wetterschichten und Städte-Bedingungen werden aus numerischen Wettermodell-Daten über Open-Meteo berechnet; die Grundkarte ist eine übliche Vektorkarte." },
-        { q: "Ist das echtes Radar oder eine Vorhersage?", a: "Die Niederschlagsschicht ist eine modellbasierte, radarähnliche Analyse und nicht der Rohabtast einer einzelnen nationalen Radarstation — sie wird aus globalen Wettermodellen (Open-Meteo) berechnet, was konsistente, weltweite Abdeckung liefert. Für das offizielle Radarmosaik eines bestimmten Landes nutzen Sie den dortigen Wetterdienst." },
+        { q: "Ist das echtes Radar oder eine Vorhersage?", a: "Die Niederschlagsschicht ist eine modellbasierte, radarähnliche Analyse und nicht der Rohabtast einer einzelnen nationalen Radarstation — sie wird aus globalen Wettermodellen (Open-Meteo) berechnet, was konsistente, weltweite Abdeckung liefert. Für das offizielle Radarmosaik eines bestimmten Landes nutze den dortigen Wetterdienst." },
       ],
     },
   },
@@ -931,7 +931,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         { q: "Which rivers and places are covered?", a: "Any place worldwide with a modelled river channel nearby. Readings snap to the nearest GloFAS main-channel cell, so a town a few kilometres from a river still gets that river's discharge." },
       ],
       de: [
-        { q: "Ersetzt dies amtliche Hochwasserwarnungen?", a: "Nein. Diese Ansicht zeigt den simulierten Flussabfluss aus dem GloFAS-Modell zur Einordnung und Früherkennung. Amtliche Hochwasserwarnungen, Evakuierungsanordnungen und Sicherheitsentscheidungen kommen stets von Ihrer nationalen Hochwasserbehörde und dem Katastrophenschutz und haben Vorrang." },
+        { q: "Ersetzt dies amtliche Hochwasserwarnungen?", a: "Nein. Diese Ansicht zeigt den simulierten Flussabfluss aus dem GloFAS-Modell zur Einordnung und Früherkennung. Amtliche Hochwasserwarnungen, Evakuierungsanordnungen und Sicherheitsentscheidungen kommen stets von deiner nationalen Hochwasserbehörde und dem Katastrophenschutz und haben Vorrang." },
         { q: "Wie wird das Hochwasserrisiko ermittelt?", a: "Es vergleicht die kurzfristige Ensemble-Prognose mit den 2-, 5- und 20-jährlichen Wiederkehrniveaus, die aus der jahrzehntelangen Aufzeichnung des Flusses geschätzt werden. Erreicht ein plausibler Abfluss im nächsten Monat ein Wiederkehrniveau, steigt die Risikostufe." },
         { q: "Welche Flüsse und Orte sind abgedeckt?", a: "Jeder Ort weltweit mit einem modellierten Flusslauf in der Nähe. Die Werte rasten auf die nächste GloFAS-Hauptlaufzelle ein, sodass auch ein Ort einige Kilometer vom Fluss dessen Abfluss erhält." },
       ],
@@ -975,7 +975,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       ],
       de: [
         { q: "Was ist Flussabfluss?", a: "Der Flussabfluss ist das Wasservolumen, das jede Sekunde einen Punkt passiert, gemessen in Kubikmetern pro Sekunde (m³/s). Er steigt mit Regen und Schneeschmelze und sinkt in Trockenphasen — ein direktes Maß dafür, wie voll der Fluss läuft." },
-        { q: "Ist das ein amtlicher Flusspegel?", a: "Nein. Die Werte werden vom GloFAS-Hydrologiemodell über Open-Meteo simuliert, nicht an einem physischen Pegel gemessen. Sie sind weltweit konsistent und täglich aktualisiert; für amtliche Pegel und Warnungen wenden Sie sich an Ihren nationalen hydrologischen Dienst." },
+        { q: "Ist das ein amtlicher Flusspegel?", a: "Nein. Die Werte werden vom GloFAS-Hydrologiemodell über Open-Meteo simuliert, nicht an einem physischen Pegel gemessen. Sie sind weltweit konsistent und täglich aktualisiert; für amtliche Pegel und Warnungen wende dich an deinen nationalen hydrologischen Dienst." },
         { q: "Wie weit reicht die Prognose?", a: "Das GloFAS-Ensemble reicht bis etwa sieben Monate. Die Ansicht zeigt die kurzfristige Spanne im Detail und nutzt den vollen Horizont für den saisonalen Verlauf, wobei die Unsicherheit mit der Vorlaufzeit wächst." },
       ],
     },
@@ -1047,10 +1047,10 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         ],
       },
       de: {
-        lead: "Die Vorhersage-Karte zeigt das Wetter eines ganzen Landes auf einer interaktiven Karte – wechseln Sie zwischen Temperatur, Niederschlag, Wolken und Wind, blättern Sie durch heute, morgen und übermorgen und lesen Sie darunter die Drei-Tage-Vorhersage für das Land. Jedes Land und jeder Tag hat eine eigene teilbare URL. Drei Themen:",
+        lead: "Die Vorhersage-Karte zeigt das Wetter eines ganzen Landes auf einer interaktiven Karte – wechsle zwischen Temperatur, Niederschlag, Wolken und Wind, blättere durch heute, morgen und übermorgen und lies darunter die Drei-Tage-Vorhersage für das Land. Jedes Land und jeder Tag hat eine eigene teilbare URL. Drei Themen:",
         groups: [
           { label: "Landeskarte & Ebenen", text: "Das ganze Land als eine Karte, mit umschaltbaren Ebenen für Temperatur, Regen, Wolken und Wind, sodass das Muster auf einen Blick sichtbar wird." },
-          { label: "Drei-Tage-Vorhersage", text: "Höchst-, Tiefstwerte, Bedingungen und Regenchance für heute, morgen und übermorgen – Karte und Kacheln wechseln gemeinsam, wenn Sie den Tag ändern." },
+          { label: "Drei-Tage-Vorhersage", text: "Höchst-, Tiefstwerte, Bedingungen und Regenchance für heute, morgen und übermorgen – Karte und Kacheln wechseln gemeinsam, wenn du den Tag änderst." },
           { label: "Teilbare Links", text: "Jedes Land und jeder Tag hat eine eigene URL (z. B. /weather-map-forecast/<land>/tomorrow), sodass eine bestimmte Karte gespeichert oder gesendet werden kann." },
         ],
       },
@@ -1062,9 +1062,9 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         { q: "How far ahead does the forecast go?", a: "The map and cards cover the next three days — today, tomorrow and the day after. For a longer horizon use the long-range forecast, and for live rain radar use the weather map." },
       ],
       de: [
-        { q: "Was zeigt diese Ansicht?", a: "Sie zeigt eine landesweite Wetterkarte, die Sie zwischen Temperatur, Niederschlag, Wolken und Wind umschalten können, dazu eine Drei-Tage-Vorhersage — heute, morgen und übermorgen — mit Höchst-, Tiefstwerten, Bedingungen und Regenchance je Tag für das ganze Land." },
+        { q: "Was zeigt diese Ansicht?", a: "Sie zeigt eine landesweite Wetterkarte, die du zwischen Temperatur, Niederschlag, Wolken und Wind umschalten kannst, dazu eine Drei-Tage-Vorhersage — heute, morgen und übermorgen — mit Höchst-, Tiefstwerten, Bedingungen und Regenchance je Tag für das ganze Land." },
         { q: "Kann ich auf ein bestimmtes Land und einen Tag verlinken?", a: "Ja. Die Karte nutzt teilbare URLs wie /weather-map-forecast/<land> und /weather-map-forecast/<land>/tomorrow, sodass jede Land-und-Tag-Ansicht gespeichert oder geteilt werden kann." },
-        { q: "Wie weit reicht die Vorhersage?", a: "Karte und Kacheln decken die nächsten drei Tage ab — heute, morgen und übermorgen. Für einen längeren Zeitraum nutzen Sie die Langfristprognose, für Live-Regenradar die Wetterkarte." },
+        { q: "Wie weit reicht die Vorhersage?", a: "Karte und Kacheln decken die nächsten drei Tage ab — heute, morgen und übermorgen. Für einen längeren Zeitraum nutze die Langfristprognose, für Live-Regenradar die Wetterkarte." },
       ],
     },
   },
@@ -1091,10 +1091,10 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         ],
       },
       de: {
-        lead: "Die Unwetter-Ansicht bündelt amtliche Warnungen nationaler Wetterdienste und eine modellbasierte Risiko-Einschätzung für Ihren Ort, sodass ein Blick genügt, um zu wissen, ob die kommenden Stunden Aufmerksamkeit brauchen. Sie führt mit aktiven Warnungen, dann das zugrunde liegende Sturm-, Wind- und Hitzerisiko. Drei Themen:",
+        lead: "Die Unwetter-Ansicht bündelt amtliche Warnungen nationaler Wetterdienste und eine modellbasierte Risiko-Einschätzung für deinen Ort, sodass ein Blick genügt, um zu wissen, ob die kommenden Stunden Aufmerksamkeit brauchen. Sie führt mit aktiven Warnungen, dann das zugrunde liegende Sturm-, Wind- und Hitzerisiko. Drei Themen:",
         groups: [
           { label: "Amtliche Warnungen", text: "Aktive Warnungen von nationalen Diensten (DWD, NWS, JMA sowie MeteoAlarm in Europa), mit Schwere und dem abgedeckten Zeitfenster." },
-          { label: "Sturm- & Windrisiko", text: "Eine modellbasierte Einschätzung von Gewitterenergie und Sturmschadenpotenzial – so sehen Sie Risiko wachsen, bevor eine Warnung ergeht." },
+          { label: "Sturm- & Windrisiko", text: "Eine modellbasierte Einschätzung von Gewitterenergie und Sturmschadenpotenzial – so siehst du Risiko wachsen, bevor eine Warnung ergeht." },
           { label: "Hitze & mehr", text: "Hitzestress und weitere Gefahrensignale, die die amtlichen Warnungen zu einem vollständigeren Bild ergänzen." },
         ],
       },
@@ -1109,10 +1109,10 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       ],
       de: [
         { q: "Woher stammen die amtlichen Wetterwarnungen?", a: "Warnungen stammen von nationalen Diensten — DWD (Deutschland), NWS (USA), JMA (Japan) und MeteoAlarm in Europa — mit abgeleiteten Signalen anderswo. Jede Warnung zeigt ihre Schwere und das abgedeckte Zeitfenster." },
-        { q: "Ist das ein amtlicher Warndienst?", a: "Es bündelt und zeigt amtliche Warnungen zusammen mit einer modellbasierten Risiko-Einschätzung zur Bequemlichkeit, aber für lebenswichtige Entscheidungen folgen Sie stets den Hinweisen Ihres nationalen Wetterdienstes und der örtlichen Behörden." },
-        { q: "Wie oft wird aktualisiert?", a: "Es aktualisiert sich automatisch für Ihren Ort, ruft die neuesten Warnungen ab und berechnet das modellbasierte Risiko aus dem neuesten Modelllauf neu." },
+        { q: "Ist das ein amtlicher Warndienst?", a: "Es bündelt und zeigt amtliche Warnungen zusammen mit einer modellbasierten Risiko-Einschätzung zur Bequemlichkeit, aber für lebenswichtige Entscheidungen folge stets den Hinweisen deines nationalen Wetterdienstes und der örtlichen Behörden." },
+        { q: "Wie oft wird aktualisiert?", a: "Es aktualisiert sich automatisch für deinen Ort, ruft die neuesten Warnungen ab und berechnet das modellbasierte Risiko aus dem neuesten Modelllauf neu." },
         { q: "Was bedeuten die Warnstufen Gelb, Orange und Rot?", a: "Die meisten europäischen Dienste nutzen eine vierstufige Farbskala. Grün bedeutet, es ist keine besondere Aufmerksamkeit nötig. Gelb heißt aufmerksam sein — das Wetter kann den Alltag beeinträchtigen. Orange heißt vorbereitet sein auf gefährliches Wetter mit möglichen Schäden und Störungen. Rot heißt handeln — es werden sehr gefährliche, potenziell lebensbedrohliche Bedingungen erwartet. Die Farbe spiegelt wider, wie schwer und wie wahrscheinlich das Ereignis ist." },
-        { q: "Was sollte ich bei einer roten Unwetterwarnung tun?", a: "Eine rote Warnung steht für extremes, potenziell lebensbedrohliches Wetter. Vermeiden Sie Reisen und Aufenthalte im Freien, folgen Sie den Anweisungen der örtlichen Behörden und Ihres Wetterdienstes, sichern Sie lose Gegenstände und meiden Sie überflutete Straßen, die Küste bei Sturm sowie Bäume und Stromleitungen bei starkem Wind." },
+        { q: "Was sollte ich bei einer roten Unwetterwarnung tun?", a: "Eine rote Warnung steht für extremes, potenziell lebensbedrohliches Wetter. Vermeide Reisen und Aufenthalte im Freien, folge den Anweisungen der örtlichen Behörden und deines Wetterdienstes, sichere lose Gegenstände und meide überflutete Straßen, die Küste bei Sturm sowie Bäume und Stromleitungen bei starkem Wind." },
       ],
     },
   },
@@ -1139,11 +1139,11 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         ],
       },
       de: {
-        lead: "Die Reise-Ansicht beantwortet eine andere Frage als eine normale Vorhersage: nicht, wie das Wetter hier ist, sondern wo es gerade gut ist. Sie rankt Städte, Strände und Skigebiete nach Live-Bedingungen und lässt Sie Kandidaten vergleichen, sodass das Ziel zu Ihnen kommt. Drei Themen:",
+        lead: "Die Reise-Ansicht beantwortet eine andere Frage als eine normale Vorhersage: nicht, wie das Wetter hier ist, sondern wo es gerade gut ist. Sie rankt Städte, Strände und Skigebiete nach Live-Bedingungen und lässt dich Kandidaten vergleichen, sodass das Ziel zu dir kommt. Drei Themen:",
         groups: [
           { label: "Gerade am besten", text: "Live-Schnellauswahl „bestes Wetter heute“ über Städte, Strände und Skigebiete, sodass ein Schönwetter-Ziel sofort auftaucht." },
           { label: "Vergleichen", text: "Kandidaten-Ziele nebeneinander bei den Größen, die für eine Reise zählen – Wärme, Sonne und Regen." },
-          { label: "In der Nähe & entdecken", text: "Entdecken Sie Orte nahe einem Interessenpunkt, gerankt danach, wie angenehm das Wetter für draußen ist." },
+          { label: "In der Nähe & entdecken", text: "Entdecke Orte nahe einem Interessenpunkt, gerankt danach, wie angenehm das Wetter für draußen ist." },
         ],
       },
     },
@@ -1155,7 +1155,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       ],
       de: [
         { q: "Wie entscheidet die Reise-Ansicht, wo das Wetter am besten ist?", a: "Sie rankt Städte, Strände und Skigebiete nach Live-Bedingungen — Wärme, Sonne, Regen und Wind — mit denselben numerischen Wettermodellen wie die Vorhersage, sodass das Ranking die aktuelle Lage widerspiegelt, nicht Mittelwerte." },
-        { q: "Kann ich Ziele vergleichen?", a: "Ja. Sie können Kandidaten-Ziele nebeneinander bei den reise-relevanten Größen betrachten und Orte in der Nähe sehen, gerankt danach, wie angenehm sie gerade sind." },
+        { q: "Kann ich Ziele vergleichen?", a: "Ja. Du kannst Kandidaten-Ziele nebeneinander bei den reise-relevanten Größen betrachten und Orte in der Nähe sehen, gerankt danach, wie angenehm sie gerade sind." },
         { q: "Woher stammen die Daten?", a: "Alle Bedingungen und Rankings werden aus numerischen Wettermodell-Daten über Open-Meteo berechnet und aktualisieren sich automatisch." },
       ],
     },
@@ -1183,7 +1183,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         ],
       },
       de: {
-        lead: "Der Wetter-Copilot lässt Sie in normaler Sprache nach der Vorhersage fragen – „brauche ich heute Nachmittag einen Schirm?“, „bester Tag diese Woche zum Zaunstreichen?“ – und antwortet aus Live-Modelldaten, statt Sie ein Diagramm lesen zu lassen. Neben Antworten zeigt er praktische Empfehlungen für Ihren Tag. Drei Themen:",
+        lead: "Der Wetter-Copilot lässt dich in normaler Sprache nach der Vorhersage fragen – „brauche ich heute Nachmittag einen Schirm?“, „bester Tag diese Woche zum Zaunstreichen?“ – und antwortet aus Live-Modelldaten, statt dich ein Diagramm lesen zu lassen. Neben Antworten zeigt er praktische Empfehlungen für deinen Tag. Drei Themen:",
         groups: [
           { label: "Alles fragen", text: "Fragen in natürlicher Sprache zu Temperatur, Regen, Wind oder dem besten Zeitpunkt für eine Aktivität, direkt beantwortet." },
           { label: "Fundierte Antworten", text: "Antworten beruhen auf denselben Live-Wettermodell-Daten wie der Rest der App, nicht auf Raten." },
@@ -1198,9 +1198,9 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         { q: "Does it give recommendations too?", a: "Alongside direct answers it surfaces practical recommendations for your day — such as the best window to head out — derived from the current forecast." },
       ],
       de: [
-        { q: "Was kann ich den Wetter-Copiloten fragen?", a: "Fragen Sie in normaler Sprache alles zur Vorhersage — ob Sie einen Schirm brauchen, den besten Tag für eine Arbeit im Freien, wann der Wind nachlässt — und er antwortet direkt aus Live-Modelldaten für Ihren Ort." },
+        { q: "Was kann ich den Wetter-Copiloten fragen?", a: "Frag in normaler Sprache alles zur Vorhersage — ob du einen Schirm brauchst, den besten Tag für eine Arbeit im Freien, wann der Wind nachlässt — und er antwortet direkt aus Live-Modelldaten für deinen Ort." },
         { q: "Beruhen die Antworten auf echten Vorhersagedaten?", a: "Ja. Der Copilot stützt sich auf dieselben numerischen Wettermodell-Daten (über Open-Meteo) wie der Rest der App, sodass Antworten die tatsächliche aktuelle Vorhersage widerspiegeln, nicht generische Vermutungen." },
-        { q: "Gibt er auch Empfehlungen?", a: "Neben direkten Antworten zeigt er praktische Empfehlungen für Ihren Tag — etwa das beste Zeitfenster zum Rausgehen — aus der aktuellen Vorhersage abgeleitet." },
+        { q: "Gibt er auch Empfehlungen?", a: "Neben direkten Antworten zeigt er praktische Empfehlungen für deinen Tag — etwa das beste Zeitfenster zum Rausgehen — aus der aktuellen Vorhersage abgeleitet." },
       ],
     },
   },

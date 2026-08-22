@@ -7,7 +7,7 @@ export const I18N_GAPFILL_LOCALES: Partial<Record<PageLang, Record<string, strin
   "fr": {
     "hydro.officialInEffect": "Alertes officielles en vigueur pour {city}",
     "hydro.officialParamount": "Ces alertes officielles prévalent sur les prévisions du modèle ci-dessous.",
-    "hydro.officialSource": "Source : {source}",
+    "hydro.officialSource": "Source\u00a0: {source}",
     "hydro.filterHydro": "Crues et pluie",
     "hydro.filterAll": "Toutes",
     "hydro.noHydro": "Aucune alerte de crue ou de pluie n'est en vigueur actuellement.",

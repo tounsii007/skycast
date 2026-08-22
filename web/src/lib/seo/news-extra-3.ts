@@ -46,11 +46,11 @@ export const NEWS_EXTRA_3_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   fr: {
     "news.pollen.metaTitle": "Pollen en Allemagne — Classement allergies en direct",
-    "news.pollen.metaDesc": "Le taux de pollen en Allemagne sous surveillance : où la charge allergique est la plus élevée en ce moment, en direct et actualisé toutes les heures.",
+    "news.pollen.metaDesc": "Le taux de pollen en Allemagne sous surveillance\u00a0: où la charge allergique est la plus élevée en ce moment, en direct et actualisé toutes les heures.",
     "news.pollen.label": "Pollen en Allemagne",
     "news.pollen.lead": "La plus forte charge de pollen en Allemagne en ce moment se trouve à {city}, avec {value} pollens/m³. Voici le classement du pollen en direct sur {count} villes allemandes, actualisé toutes les heures.",
     "news.pollen.explainTitle": "Bien lire le taux de pollen",
-    "news.pollen.explainBody": "Le taux de pollen indique le nombre de grains de pollen par mètre cube d'air et réunit les principaux déclencheurs de la saison — graminées, bouleau, aulne, armoise et d'autres. Même un taux modéré peut provoquer éternuements, démangeaisons des yeux et nez qui coule chez les personnes sujettes au rhume des foins, et les valeurs culminent généralement lors des matinées chaudes, sèches et venteuses. La pluie nettoie brièvement l'air : consultez donc le classement avant de prévoir des activités en plein air et gardez les fenêtres fermées quand le taux est élevé.",
+    "news.pollen.explainBody": "Le taux de pollen indique le nombre de grains de pollen par mètre cube d'air et réunit les principaux déclencheurs de la saison — graminées, bouleau, aulne, armoise et d'autres. Même un taux modéré peut provoquer éternuements, démangeaisons des yeux et nez qui coule chez les personnes sujettes au rhume des foins, et les valeurs culminent généralement lors des matinées chaudes, sèches et venteuses. La pluie nettoie brièvement l'air\u00a0: consultez donc le classement avant de prévoir des activités en plein air et gardez les fenêtres fermées quand le taux est élevé.",
   },
   es: {
     "news.pollen.metaTitle": "Polen en Alemania — Ranking de alergias en directo",

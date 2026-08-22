@@ -4,7 +4,7 @@ import type { ViewIntroContent, ViewFaqItem } from "./view-seo";
 export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: ViewFaqItem[] }> = {
   "fr": {
     "intro": {
-      "lead": "L'indice UV indique la puissance du rayonnement ultraviolet du soleil — la part qui brûle la peau et les yeux — sur une échelle où 3 et plus justifie déjà une protection et où 8 et plus est intense. Cette vue lit l'indice UV actuel, la référence par ciel clair, le pic du jour et son heure, les heures où protéger votre peau, ainsi que les maximums quotidiens de la semaine à venir, le tout sur l'échelle de couleur de l'OMS. Le tout depuis Open-Meteo, dans le monde entier. Trois choses à vérifier :",
+      "lead": "L'indice UV indique la puissance du rayonnement ultraviolet du soleil — la part qui brûle la peau et les yeux — sur une échelle où 3 et plus justifie déjà une protection et où 8 et plus est intense. Cette vue lit l'indice UV actuel, la référence par ciel clair, le pic du jour et son heure, les heures où protéger votre peau, ainsi que les maximums quotidiens de la semaine à venir, le tout sur l'échelle de couleur de l'OMS. Le tout depuis Open-Meteo, dans le monde entier. Trois choses à vérifier\u00a0:",
       "groups": [
         {
           "label": "UV actuel et catégorie",
@@ -22,15 +22,15 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
     },
     "faq": [
       {
-        "q": "À partir de quel indice UV faut-il se protéger du soleil ?",
-        "a": "À partir d'un UV de 3 (modéré), l'OMS conseille de se protéger : ombre en milieu de journée, crème solaire, chapeau et lunettes de soleil. À 6–7 (élevé) et surtout à 8+ (très élevé à extrême), la peau non protégée peut brûler vite, il faut donc limiter le soleil de midi. La page marque la fenêtre de protection — les heures où l'UV atteint 3 ou plus aujourd'hui."
+        "q": "À partir de quel indice UV faut-il se protéger du soleil\u00a0?",
+        "a": "À partir d'un UV de 3 (modéré), l'OMS conseille de se protéger\u00a0: ombre en milieu de journée, crème solaire, chapeau et lunettes de soleil. À 6–7 (élevé) et surtout à 8+ (très élevé à extrême), la peau non protégée peut brûler vite, il faut donc limiter le soleil de midi. La page marque la fenêtre de protection — les heures où l'UV atteint 3 ou plus aujourd'hui."
       },
       {
-        "q": "Pourquoi l'indice UV est-il élevé même quand il fait frais ?",
+        "q": "Pourquoi l'indice UV est-il élevé même quand il fait frais\u00a0?",
         "a": "L'UV dépend de la hauteur du soleil et de la couche d'ozone, et non de la température. Une journée fraîche et claire en altitude ou sur la côte peut afficher un indice UV plus élevé qu'un après-midi chaud et voilé — c'est pourquoi c'est l'UV, et non la chaleur, qui guide la protection solaire. La neige, le sable et l'eau réfléchissent aussi l'UV et augmentent l'exposition."
       },
       {
-        "q": "Qu'est-ce que la valeur UV par ciel clair ?",
+        "q": "Qu'est-ce que la valeur UV par ciel clair\u00a0?",
         "a": "C'est l'indice UV que le ciel donnerait sans aucun nuage. En la comparant à l'UV réel, on voit la part que les nuages retirent actuellement — un grand écart signifie que les nuages atténuent le rayonnement, tandis que par ciel clair les deux coïncident et tout l'UV atteint le sol."
       }
     ]

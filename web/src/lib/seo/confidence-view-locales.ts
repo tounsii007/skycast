@@ -4,11 +4,11 @@ import type { ViewIntroContent, ViewFaqItem } from "./view-seo";
 export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: ViewFaqItem[] }> = {
   "fr": {
     "intro": {
-      "lead": "Toute prévision est une meilleure estimation, et certains jours cette estimation est plus sûre que d'autres. Au lieu d'un seul passage du modèle, cette vue lit tout un ensemble de membres — des points de départ légèrement différents exécutés en parallèle — et mesure à quel point ils s'accordent. Quand les membres se regroupent étroitement, la prévision est fiable ; quand ils s'éparpillent, prenez-la avec prudence. Le tout à partir de l'ensemble GEFS d'Open-Meteo, dans le monde entier. Trois choses à vérifier :",
+      "lead": "Toute prévision est une meilleure estimation, et certains jours cette estimation est plus sûre que d'autres. Au lieu d'un seul passage du modèle, cette vue lit tout un ensemble de membres — des points de départ légèrement différents exécutés en parallèle — et mesure à quel point ils s'accordent. Quand les membres se regroupent étroitement, la prévision est fiable\u00a0; quand ils s'éparpillent, prenez-la avec prudence. Le tout à partir de l'ensemble GEFS d'Open-Meteo, dans le monde entier. Trois choses à vérifier\u00a0:",
       "groups": [
         {
           "label": "Fiabilité et dispersion",
-          "text": "Une lecture de fiabilité élevée/moyenne/faible pour les prochains jours, à partir de la dispersion entre les membres de l'ensemble — la plage p10–p90 du maximum quotidien. Une plage étroite signifie que les modèles s'accordent ; une plage large signifie une réelle incertitude."
+          "text": "Une lecture de fiabilité élevée/moyenne/faible pour les prochains jours, à partir de la dispersion entre les membres de l'ensemble — la plage p10–p90 du maximum quotidien. Une plage étroite signifie que les modèles s'accordent\u00a0; une plage large signifie une réelle incertitude."
         },
         {
           "label": "Cône d'incertitude de température",
@@ -22,16 +22,16 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     },
     "faq": [
       {
-        "q": "Qu'est-ce qu'un ensemble météorologique ?",
-        "a": "Au lieu d'exécuter le modèle de prévision une seule fois, un ensemble l'exécute de nombreuses fois à partir de conditions initiales légèrement différentes, donnant un jeu de résultats plausibles (les membres). Si les membres s'accordent, l'atmosphère est prévisible et la fiabilité est élevée ; s'ils divergent, de petites différences s'amplifient vite et la prévision est réellement incertaine. Cette vue utilise l'ensemble GEFS via Open-Meteo."
+        "q": "Qu'est-ce qu'un ensemble météorologique\u00a0?",
+        "a": "Au lieu d'exécuter le modèle de prévision une seule fois, un ensemble l'exécute de nombreuses fois à partir de conditions initiales légèrement différentes, donnant un jeu de résultats plausibles (les membres). Si les membres s'accordent, l'atmosphère est prévisible et la fiabilité est élevée\u00a0; s'ils divergent, de petites différences s'amplifient vite et la prévision est réellement incertaine. Cette vue utilise l'ensemble GEFS via Open-Meteo."
       },
       {
-        "q": "Comment interpréter le niveau de fiabilité ?",
-        "a": "Il provient de la dispersion du maximum quotidien entre les membres de l'ensemble — la plage p10–p90. Une dispersion inférieure à environ 2,5 °C correspond à une fiabilité élevée, jusqu'à environ 5 °C à une fiabilité moyenne, et au-delà à une fiabilité faible. Une fiabilité élevée signifie que le chiffre est digne de confiance ; une fiabilité faible signifie qu'il faut considérer la prévision principale comme l'un de plusieurs résultats plausibles."
+        "q": "Comment interpréter le niveau de fiabilité\u00a0?",
+        "a": "Il provient de la dispersion du maximum quotidien entre les membres de l'ensemble — la plage p10–p90. Une dispersion inférieure à environ 2,5 °C correspond à une fiabilité élevée, jusqu'à environ 5 °C à une fiabilité moyenne, et au-delà à une fiabilité faible. Une fiabilité élevée signifie que le chiffre est digne de confiance\u00a0; une fiabilité faible signifie qu'il faut considérer la prévision principale comme l'un de plusieurs résultats plausibles."
       },
       {
-        "q": "La probabilité de pluie est-elle la même que sur une prévision classique ?",
-        "a": "Elle est calculée de façon honnête : la proportion de membres de l'ensemble qui produisent un jour pluvieux à cet endroit. Une probabilité de 70 % signifie qu'environ 7 membres sur 10 donnent de la pluie — une mesure directe de l'accord des modèles, et non le oui/non d'un seul passage. Les précipitations médianes attendues sont affichées à côté."
+        "q": "La probabilité de pluie est-elle la même que sur une prévision classique\u00a0?",
+        "a": "Elle est calculée de façon honnête\u00a0: la proportion de membres de l'ensemble qui produisent un jour pluvieux à cet endroit. Une probabilité de 70 % signifie qu'environ 7 membres sur 10 donnent de la pluie — une mesure directe de l'accord des modèles, et non le oui/non d'un seul passage. Les précipitations médianes attendues sont affichées à côté."
       }
     ]
   },

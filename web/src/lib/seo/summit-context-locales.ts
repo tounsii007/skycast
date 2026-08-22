@@ -186,12 +186,12 @@ export const SUMMIT_CONTEXT_DATA: Partial<Record<PageLang, SummitContextDict>> =
       "De {valleyM} m dans la vallée à {summitM} m au sommet, {name} déploie {relief} m de dénivelé — soit environ {lapse} °C de refroidissement à la montée, et c'est ce chiffre qui décide de ce que l'on met dans le sac.",
     ],
     prominence: [
-      "{name} présente {prominenceM} m de proéminence : c'est la hauteur qui sépare ce sommet du col le plus haut menant à un point plus élevé dans {range}, et c'est ce qui distingue un sommet d'une simple épaule.",
+      "{name} présente {prominenceM} m de proéminence\u00a0: c'est la hauteur qui sépare ce sommet du col le plus haut menant à un point plus élevé dans {range}, et c'est ce qui distingue un sommet d'une simple épaule.",
       "Avec {summitM} m d'altitude et {prominenceM} m de proéminence, {name} se détache de ses voisins dans {range} au lieu de reposer sur le flanc d'un sommet plus haut.",
     ],
     daylight: [
-      "{name} atteint {summitM} m à {lat}, où le cœur de l'été donne {maxDay} heures de jour et le cœur de l'hiver {minDay} : c'est la fenêtre dans laquelle toute ascension doit tenir.",
-      "{name} s'élève à {summitM} m ; à {lat}, le jour y varie de {maxDay} heures au plus fort de l'été à {minDay} au cœur de l'hiver.",
+      "{name} atteint {summitM} m à {lat}, où le cœur de l'été donne {maxDay} heures de jour et le cœur de l'hiver {minDay}\u00a0: c'est la fenêtre dans laquelle toute ascension doit tenir.",
+      "{name} s'élève à {summitM} m\u00a0; à {lat}, le jour y varie de {maxDay} heures au plus fort de l'été à {minDay} au cœur de l'hiver.",
     ],
     nationalPeak: "C'est aussi le point culminant de {country}.",
   },

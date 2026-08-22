@@ -119,7 +119,7 @@ export const CLIMATE_INTRO_DATA: Partial<Record<PageLang, ClimateIntroDict>> = {
     closing: "Les prévisions ci-dessous montrent comment les conditions actuelles à {name} se comparent à cette référence saisonnière, heure par heure et sur les 16 prochains jours.",
     seasonsAlt: ["les mois d'été ({summerMonths}) sont {summer}, et ceux d'hiver ({winterMonths}) {winter}", "les étés ({summerMonths}) sont généralement {summer} et les hivers ({winterMonths}) {winter}"],
     closingAlt: ["Les prévisions en direct ci-dessous confrontent le temps du jour à {name} à ce schéma habituel, heure par heure et sur les 16 prochains jours.", "La façon dont les conditions actuelles à {name} s'inscrivent dans cette moyenne apparaît dans les prévisions horaires et à 16 jours ci-dessous."],
-    geography: ["Le point de prévision se situe à {coord}.", "Les données météo de {name} sont centrées autour de {coord} ; cette latitude explique le moment et l'intensité de ses saisons."],
+    geography: ["Le point de prévision se situe à {coord}.", "Les données météo de {name} sont centrées autour de {coord}\u00a0; cette latitude explique le moment et l'intensité de ses saisons."],
     hemisphere: ["À environ {coord}, {name} suit le cycle annuel de l'hémisphère nord.", "À environ {coord}, {name} suit le cycle annuel de l'hémisphère sud."],
     compass: ["N", "S", "E", "O"],
     joiner: " : ",

@@ -78,11 +78,11 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
   },
   "fr": {
     "solar.metaTitle": "Prévision solaire de {city} — Production PV & irradiance",
-    "solar.metaDesc": "Prévision de production solaire pour {city}, {country} : irradiance en direct, production PV attendue aujourd'hui par kWc, pertes dues aux nuages, meilleure plage d'autoconsommation et perspective à 7 jours.",
+    "solar.metaDesc": "Prévision de production solaire pour {city}, {country}\u00a0: irradiance en direct, production PV attendue aujourd'hui par kWc, pertes dues aux nuages, meilleure plage d'autoconsommation et perspective à 7 jours.",
     "solar.h1": "Prévision solaire pour {city}, {country}",
     "solar.breadcrumb": "Solaire",
     "solar.hubMetaTitle": "Prévision solaire — Production PV & irradiance par ville",
-    "solar.hubMetaDesc": "Prévision de production solaire pour n'importe quelle ville : irradiance solaire en direct, production PV attendue par kWc, pertes dues aux nuages, meilleure plage d'autoconsommation et perspective de production à 7 jours.",
+    "solar.hubMetaDesc": "Prévision de production solaire pour n'importe quelle ville\u00a0: irradiance solaire en direct, production PV attendue par kWc, pertes dues aux nuages, meilleure plage d'autoconsommation et perspective de production à 7 jours.",
     "solar.hubH1": "Prévision de production solaire dans le monde entier",
     "solar.hubTagline": "Irradiance en direct, production PV et timing d'autoconsommation pour n'importe quel lieu.",
     "solar.unavailable": "Les données d'irradiance solaire en direct sont momentanément indisponibles. Veuillez actualiser dans un instant.",
@@ -129,7 +129,7 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.orientation": "Orientation",
     "solar.orientation.south": "Orientée au sud",
     "solar.orientation.north": "Orientée au nord",
-    "solar.source": "L'irradiance et les estimations PV sont modélisées à partir d'Open-Meteo — modèles de prévision du monde entier, plus l'irradiance satellite EUMETSAT/JMA lorsqu'elle est disponible. Les productibles supposent une installation fixe orientée de façon optimale à un performance ratio de {pr} ; votre production réelle dépend de votre propre système.",
+    "solar.source": "L'irradiance et les estimations PV sont modélisées à partir d'Open-Meteo — modèles de prévision du monde entier, plus l'irradiance satellite EUMETSAT/JMA lorsqu'elle est disponible. Les productibles supposent une installation fixe orientée de façon optimale à un performance ratio de {pr}\u00a0; votre production réelle dépend de votre propre système.",
     "solar.climoHeading": "Production typique et productible annuel",
     "solar.climoNote": "La ressource solaire de ce lieu au fil d'une année typique, à partir d'un historique de {years} ans — et le productible qu'une installation bien orientée peut espérer.",
     "solar.annualYield": "Productible annuel est.",
@@ -139,11 +139,11 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.cmpAbove": "au-dessus de",
     "solar.cmpBelow": "en dessous de",
     "solar.cmpNear": "au niveau de",
-    "solar.faqQ1": "Combien d'énergie solaire {city} produira-t-elle aujourd'hui ?",
+    "solar.faqQ1": "Combien d'énergie solaire {city} produira-t-elle aujourd'hui\u00a0?",
     "solar.faqA1": "{city} devrait produire aujourd'hui environ {yield} kWh par kWc de puissance installée — soit à peu près {home} kWh pour une installation domestique de {kwp} kWc. Les nuages amputent environ {loss}% du potentiel par ciel clair.",
-    "solar.faqQ2": "Quel est le meilleur moment pour utiliser l'énergie solaire à {city} aujourd'hui ?",
-    "solar.faqQ3": "D'où provient cette prévision solaire ?",
-    "solar.faqA3": "L'irradiance et les estimations PV sont calculées à partir de modèles météorologiques numériques via Open-Meteo. Là où les satellites couvrent la région, un nowcast d'irradiance observée EUMETSAT/JMA vient s'y superposer ; sinon, les modèles de prévision sont utilisés."
+    "solar.faqQ2": "Quel est le meilleur moment pour utiliser l'énergie solaire à {city} aujourd'hui\u00a0?",
+    "solar.faqQ3": "D'où provient cette prévision solaire\u00a0?",
+    "solar.faqA3": "L'irradiance et les estimations PV sont calculées à partir de modèles météorologiques numériques via Open-Meteo. Là où les satellites couvrent la région, un nowcast d'irradiance observée EUMETSAT/JMA vient s'y superposer\u00a0; sinon, les modèles de prévision sont utilisés."
   },
   "it": {
     "solar.metaTitle": "Previsione solare di {city} — Resa FV e irradianza",

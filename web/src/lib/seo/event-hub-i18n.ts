@@ -71,7 +71,7 @@ const L10N: Record<string, EventHubStrings> = {
   },
   fr: {
     metaTitle: "Météo des événements — Oktoberfest, Wimbledon…",
-    metaDesc: "La météo des plus grands événements récurrents du monde : dates exactes, climat à prévoir et prévision en direct à l'approche de chaque édition.",
+    metaDesc: "La météo des plus grands événements récurrents du monde\u00a0: dates exactes, climat à prévoir et prévision en direct à l'approche de chaque édition.",
     heading: "Météo des événements",
   },
   es: {

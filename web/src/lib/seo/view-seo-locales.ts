@@ -9,7 +9,7 @@ import type { ViewIntroContent, ViewFaqItem } from "./view-seo";
 export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> = {
   fr: {
     "air-quality": {
-      lead: "La vue qualité de l'air transforme des mesures brutes de polluants en un indice unique orienté santé, pour décider d'un coup d'œil s'il faut aérer, aller courir ou garder à l'intérieur les personnes sensibles. Elle affiche d'abord l'indice global, puis le polluant qui le détermine. Trois points à vérifier :",
+      lead: "La vue qualité de l'air transforme des mesures brutes de polluants en un indice unique orienté santé, pour décider d'un coup d'œil s'il faut aérer, aller courir ou garder à l'intérieur les personnes sensibles. Elle affiche d'abord l'indice global, puis le polluant qui le détermine. Trois points à vérifier\u00a0:",
       groups: [
         { label: "L'indice global", text: "L'indice européen de qualité de l'air classe l'air de bon à extrêmement mauvais, en combinant les principaux polluants en un seul chiffre exploitable." },
         { label: "Le polluant dominant", text: "Le polluant qui tire l'indice vers le haut — le plus souvent les PM2,5, l'ozone ou le dioxyde d'azote — pour savoir ce que vous respirez réellement." },
@@ -17,15 +17,15 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     pollen: {
-      lead: "Le taux de pollen indique la quantité de pollen des principales plantes allergisantes présente dans l'air, afin que les personnes souffrant de rhume des foins organisent leur journée en fonction des concentrations plutôt que d'être prises au dépourvu. La couverture porte sur l'Europe via le modèle de qualité de l'air CAMS. Trois points à vérifier :",
+      lead: "Le taux de pollen indique la quantité de pollen des principales plantes allergisantes présente dans l'air, afin que les personnes souffrant de rhume des foins organisent leur journée en fonction des concentrations plutôt que d'être prises au dépourvu. La couverture porte sur l'Europe via le modèle de qualité de l'air CAMS. Trois points à vérifier\u00a0:",
       groups: [
-        { label: "Quel pollen est élevé", text: "Les pollens de graminées, bouleau, aulne, armoise, ambroisie et olivier sont suivis séparément : vous voyez précisément quel allergène déclenche vos symptômes aujourd'hui." },
+        { label: "Quel pollen est élevé", text: "Les pollens de graminées, bouleau, aulne, armoise, ambroisie et olivier sont suivis séparément\u00a0: vous voyez précisément quel allergène déclenche vos symptômes aujourd'hui." },
         { label: "Le niveau de risque du jour", text: "Chaque type de pollen est classé de faible à très élevé, ce qui transforme des concentrations brutes en un risque allergique immédiatement exploitable." },
         { label: "Les jours à venir", text: "Une prévision sur plusieurs jours montre si les concentrations montent ou refluent, de quoi planifier traitement, lessive et sorties." },
       ],
     },
     aviation: {
-      lead: "La vue météo aviation condense la prévision pour un aérodrome ou n'importe quelle coordonnée en signaux qu'un pilote consulte avant un vol : la catégorie de vol, ce qui la détermine et le vent dans lequel vous vous poserez réellement. Chaque valeur est calculée en direct à partir du dernier cycle de modèle via Open-Meteo et regroupée en trois thèmes :",
+      lead: "La vue météo aviation condense la prévision pour un aérodrome ou n'importe quelle coordonnée en signaux qu'un pilote consulte avant un vol\u00a0: la catégorie de vol, ce qui la détermine et le vent dans lequel vous vous poserez réellement. Chaque valeur est calculée en direct à partir du dernier cycle de modèle via Open-Meteo et regroupée en trois thèmes\u00a0:",
       groups: [
         { label: "Catégorie de vol", text: "VFR, MVFR, IFR ou LIFR d'après le plafond nuageux estimé et la visibilité — le tableau affiche toujours la plus contraignante des deux." },
         { label: "Plafond et visibilité", text: "Hauteur de la base des nuages et visibilité horizontale, les deux paramètres qui décident si un vol reste à vue ou passe aux instruments." },
@@ -33,7 +33,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     climate: {
-      lead: "La vue climat présente les moyennes de longue durée d'un lieu — à quoi ressemble un mois typique, et pas seulement les prochains jours. C'est la toile de fond qui indique si aujourd'hui est anormalement chaud, humide ou calme, construite à partir de décennies de données de réanalyse. Trois thèmes :",
+      lead: "La vue climat présente les moyennes de longue durée d'un lieu — à quoi ressemble un mois typique, et pas seulement les prochains jours. C'est la toile de fond qui indique si aujourd'hui est anormalement chaud, humide ou calme, construite à partir de décennies de données de réanalyse. Trois thèmes\u00a0:",
       groups: [
         { label: "Normales de température", text: "Températures maximales et minimales moyennes mois par mois sur l'année, pour saisir d'un coup d'œil la forme saisonnière d'un lieu." },
         { label: "Précipitations et mois humides", text: "Précipitations typiques par mois et les mois les plus secs et les plus humides — essentiel pour planifier voyages et travaux en extérieur." },
@@ -41,7 +41,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     history: {
-      lead: "La vue historique revient sur les dernières semaines de météo d'un lieu — les maximales, minimales et précipitations quotidiennes réellement observées, avec les journées les plus chaudes, les plus froides et les plus humides mises en avant. C'est le contexte qui indique si la période écoulée a été inhabituelle et sur quoi s'appuie la prévision. Trois thèmes :",
+      lead: "La vue historique revient sur les dernières semaines de météo d'un lieu — les maximales, minimales et précipitations quotidiennes réellement observées, avec les journées les plus chaudes, les plus froides et les plus humides mises en avant. C'est le contexte qui indique si la période écoulée a été inhabituelle et sur quoi s'appuie la prévision. Trois thèmes\u00a0:",
       groups: [
         { label: "Maximales et minimales", text: "La série récente des températures maximales et minimales quotidiennes pour votre position exacte — les dernières semaines d'un coup d'œil." },
         { label: "Précipitations", text: "La quantité de pluie réellement tombée sur la période, pour juger d'une phase humide ou sèche." },
@@ -49,7 +49,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     hourly: {
-      lead: "La vue horaire détaille les 48 prochaines heures, heure par heure — la résolution nécessaire pour caler un trajet, une course ou un travail en extérieur autour de la pluie et du vent. Une bande compacte ouvre la marche pour un survol rapide ; un tableau complet et exportable suit, avec tous les champs. Trois thèmes :",
+      lead: "La vue horaire détaille les 48 prochaines heures, heure par heure — la résolution nécessaire pour caler un trajet, une course ou un travail en extérieur autour de la pluie et du vent. Une bande compacte ouvre la marche pour un survol rapide\u00a0; un tableau complet et exportable suit, avec tous les champs. Trois thèmes\u00a0:",
       groups: [
         { label: "Température par heure", text: "Température réelle et ressentie pour chacune des 48 prochaines heures, pour voir exactement quand il se réchauffe ou se rafraîchit." },
         { label: "Moment de la pluie", text: "Probabilité et quantité de pluie heure par heure — la différence entre se faire surprendre et attendre dix minutes." },
@@ -57,7 +57,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     longrange: {
-      lead: "La vue long terme prolonge les perspectives à 35 jours pour votre lieu à l'aide d'un ensemble — de nombreux cycles de modèle à la fois — et, surtout, indique son degré de confiance. Un cône de confiance qui s'élargit montre clairement que l'échéance lointaine est un signal, pas une promesse, pour planifier sans trop se fier aux dernières semaines. Trois thèmes :",
+      lead: "La vue long terme prolonge les perspectives à 35 jours pour votre lieu à l'aide d'un ensemble — de nombreux cycles de modèle à la fois — et, surtout, indique son degré de confiance. Un cône de confiance qui s'élargit montre clairement que l'échéance lointaine est un signal, pas une promesse, pour planifier sans trop se fier aux dernières semaines. Trois thèmes\u00a0:",
       groups: [
         { label: "Tendance à 35 jours", text: "Tendance de température d'ensemble jusqu'à 35 jours, pour saisir la forme des semaines à venir plutôt qu'une seule courbe déterministe." },
         { label: "Perspectives de précipitations", text: "La tendance humide/sèche sur la période, pour repérer tôt les épisodes pluvieux ou calmes prolongés." },
@@ -65,7 +65,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     map: {
-      lead: "La carte météo place le radar de précipitations animé ainsi que des couches de vent, de température et de nuages sur un fond de carte mondial interactif que vous pouvez déplacer et zoomer. Le style de fond et la couche météo sont indépendants, et chaque vue est un lien partageable — envoyez à quelqu'un exactement la carte que vous regardez. Trois thèmes :",
+      lead: "La carte météo place le radar de précipitations animé ainsi que des couches de vent, de température et de nuages sur un fond de carte mondial interactif que vous pouvez déplacer et zoomer. Le style de fond et la couche météo sont indépendants, et chaque vue est un lien partageable — envoyez à quelqu'un exactement la carte que vous regardez. Trois thèmes\u00a0:",
       groups: [
         { label: "Couches", text: "Radar de précipitations animé ainsi que des couches de vent, de température et de nuages, à activer sur n'importe quelle région pour voir la structure, et pas seulement un point." },
         { label: "Villes", text: "Des repères de villes avec conditions en direct, si bien que la carte fait aussi office de coup d'œil multi-villes." },
@@ -73,7 +73,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "La vue carte de prévision présente le temps d'un pays entier sur une seule carte interactive — basculez entre température, précipitations, nuages et vent, parcourez aujourd'hui, demain et après-demain, et lisez en dessous une prévision à trois jours pour le pays. Chaque pays et chaque jour possède sa propre URL partageable. Trois thèmes :",
+      lead: "La vue carte de prévision présente le temps d'un pays entier sur une seule carte interactive — basculez entre température, précipitations, nuages et vent, parcourez aujourd'hui, demain et après-demain, et lisez en dessous une prévision à trois jours pour le pays. Chaque pays et chaque jour possède sa propre URL partageable. Trois thèmes\u00a0:",
       groups: [
         { label: "Carte du pays et calques", text: "Le pays entier sur une seule carte, avec des calques de température, de pluie, de nuages et de vent que vous pouvez basculer pour saisir la configuration d'un coup d'œil." },
         { label: "Prévision à trois jours", text: "Maximales, minimales, conditions et probabilité de pluie pour aujourd'hui, demain et après-demain — la carte et les tuiles évoluent ensemble lorsque vous changez de jour." },
@@ -81,7 +81,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     severe: {
-      lead: "La vue phénomènes violents réunit les avertissements officiels des services météorologiques nationaux et une lecture du risque fondée sur les modèles pour votre lieu, de sorte qu'un seul coup d'œil indique si les heures à venir demandent de l'attention. Elle ouvre sur les alertes actives, puis le risque sous-jacent d'orage, de vent et de chaleur. Trois thèmes :",
+      lead: "La vue phénomènes violents réunit les avertissements officiels des services météorologiques nationaux et une lecture du risque fondée sur les modèles pour votre lieu, de sorte qu'un seul coup d'œil indique si les heures à venir demandent de l'attention. Elle ouvre sur les alertes actives, puis le risque sous-jacent d'orage, de vent et de chaleur. Trois thèmes\u00a0:",
       groups: [
         { label: "Alertes officielles", text: "Avertissements actifs issus des services nationaux (DWD, NWS, JMA et MeteoAlarm à travers l'Europe), avec leur gravité et la fenêtre temporelle qu'ils couvrent." },
         { label: "Risque d'orage et de vent", text: "Une lecture, fondée sur les modèles, de l'énergie orageuse et du potentiel de vents dommageables, pour voir le risque grandir avant l'émission d'un avertissement." },
@@ -89,15 +89,15 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     travel: {
-      lead: "La vue voyage répond à une autre question qu'une prévision classique : non pas quel temps il fait ici, mais où il fait bon en ce moment. Elle classe villes, plages et stations de ski selon les conditions en direct et vous laisse comparer des candidats, de sorte que la destination vient à vous. Trois thèmes :",
+      lead: "La vue voyage répond à une autre question qu'une prévision classique\u00a0: non pas quel temps il fait ici, mais où il fait bon en ce moment. Elle classe villes, plages et stations de ski selon les conditions en direct et vous laisse comparer des candidats, de sorte que la destination vient à vous. Trois thèmes\u00a0:",
       groups: [
-        { label: "Le meilleur en ce moment", text: "Sélections rapides « meilleur temps aujourd'hui » en direct, parmi villes, plages et stations de ski, pour qu'une destination ensoleillée ressorte instantanément." },
+        { label: "Le meilleur en ce moment", text: "Sélections rapides «\u00a0meilleur temps aujourd'hui\u00a0» en direct, parmi villes, plages et stations de ski, pour qu'une destination ensoleillée ressorte instantanément." },
         { label: "Comparer", text: "Placez des destinations candidates côte à côte sur les critères qui comptent pour un voyage — chaleur, ensoleillement et pluie." },
         { label: "À proximité et exploration", text: "Découvrez des lieux proches d'un point d'intérêt, classés selon l'agrément du temps pour les activités de plein air." },
       ],
     },
     copilot: {
-      lead: "Le copilote météo vous permet de poser des questions sur la prévision en langage courant — « ai-je besoin d'un parapluie cet après-midi ? », « quel est le meilleur jour cette semaine pour peindre la clôture ? » — et répond à partir de données de modèle en direct au lieu de vous faire lire un graphique. À côté des réponses, il propose des recommandations pratiques pour votre journée. Trois thèmes :",
+      lead: "Le copilote météo vous permet de poser des questions sur la prévision en langage courant — «\u00a0ai-je besoin d'un parapluie cet après-midi\u00a0?\u00a0», «\u00a0quel est le meilleur jour cette semaine pour peindre la clôture\u00a0?\u00a0» — et répond à partir de données de modèle en direct au lieu de vous faire lire un graphique. À côté des réponses, il propose des recommandations pratiques pour votre journée. Trois thèmes\u00a0:",
       groups: [
         { label: "Demandez tout", text: "Des questions en langage courant sur la température, la pluie, le vent ou le meilleur moment pour une activité, auxquelles il répond directement." },
         { label: "Réponses fondées", text: "Les réponses reposent sur les mêmes données de modèles météo en direct que le reste de l'application, et non sur des suppositions." },
@@ -3148,65 +3148,65 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
 export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
   fr: {
     "air-quality": [
-      { q: "Que signifie l'indice européen de qualité de l'air ?", a: "Il combine les principaux polluants en une seule échelle allant de bon à extrêmement mauvais, afin de traduire plusieurs concentrations en un seul niveau sanitaire lisible." },
-      { q: "Quels polluants pèsent le plus sur la qualité de l'air ?", a: "Les particules fines (PM2,5), l'ozone de basse altitude et le dioxyde d'azote sont généralement les principaux facteurs. La vue affiche chacun d'eux et met en évidence le polluant dominant qui fixe l'indice global." },
-      { q: "D'où proviennent les données de qualité de l'air ?", a: "Elles sont issues du modèle européen de qualité de l'air CAMS via Open-Meteo, qui fournit des estimations globales et cohérentes plutôt que de dépendre d'une unique station de mesure proche." },
+      { q: "Que signifie l'indice européen de qualité de l'air\u00a0?", a: "Il combine les principaux polluants en une seule échelle allant de bon à extrêmement mauvais, afin de traduire plusieurs concentrations en un seul niveau sanitaire lisible." },
+      { q: "Quels polluants pèsent le plus sur la qualité de l'air\u00a0?", a: "Les particules fines (PM2,5), l'ozone de basse altitude et le dioxyde d'azote sont généralement les principaux facteurs. La vue affiche chacun d'eux et met en évidence le polluant dominant qui fixe l'indice global." },
+      { q: "D'où proviennent les données de qualité de l'air\u00a0?", a: "Elles sont issues du modèle européen de qualité de l'air CAMS via Open-Meteo, qui fournit des estimations globales et cohérentes plutôt que de dépendre d'une unique station de mesure proche." },
     ],
     pollen: [
-      { q: "Quels types de pollen la prévision couvre-t-elle ?", a: "Elle suit les principaux pollens allergisants — graminées, bouleau, aulne, armoise, ambroisie et olivier — chacun avec sa concentration et son niveau de risque, car les réactions varient d'une personne et d'une plante à l'autre." },
-      { q: "Comment le niveau de risque pollinique est-il déterminé ?", a: "Les concentrations de grains issues du modèle européen CAMS sont classées en faible, modéré, élevé et très élevé, pour obtenir un risque exploitable plutôt qu'un chiffre brut difficile à interpréter." },
-      { q: "Où la prévision pollinique est-elle disponible ?", a: "Les données proviennent de l'ensemble européen CAMS : la couverture est donc la meilleure en Europe ; en dehors de ce domaine, la prévision n'est pas affichée plutôt que devinée." },
+      { q: "Quels types de pollen la prévision couvre-t-elle\u00a0?", a: "Elle suit les principaux pollens allergisants — graminées, bouleau, aulne, armoise, ambroisie et olivier — chacun avec sa concentration et son niveau de risque, car les réactions varient d'une personne et d'une plante à l'autre." },
+      { q: "Comment le niveau de risque pollinique est-il déterminé\u00a0?", a: "Les concentrations de grains issues du modèle européen CAMS sont classées en faible, modéré, élevé et très élevé, pour obtenir un risque exploitable plutôt qu'un chiffre brut difficile à interpréter." },
+      { q: "Où la prévision pollinique est-elle disponible\u00a0?", a: "Les données proviennent de l'ensemble européen CAMS\u00a0: la couverture est donc la meilleure en Europe\u00a0; en dehors de ce domaine, la prévision n'est pas affichée plutôt que devinée." },
     ],
     aviation: [
-      { q: "Que signifient les catégories de vol VFR, MVFR, IFR et LIFR ?", a: "Elles classent les conditions de vol d'après le plafond nuageux estimé et la visibilité : VFR est dégagé, MVFR marginal, IFR exige les instruments et LIFR est le plus restrictif. Le tableau affiche toujours la plus contraignante des deux." },
-      { q: "Comment le plafond et la visibilité sont-ils estimés ?", a: "Ils proviennent des sorties de modèles météo numériques via Open-Meteo — hauteur de la base des nuages et visibilité horizontale pour votre position exacte. Ce sont des estimations de modèle destinées à la planification, pas un METAR observé à l'aérodrome." },
-      { q: "Cela remplace-t-il un briefing météo aéronautique officiel ?", a: "Non. C'est une aide à la planification calculée à partir de modèles de prévision. Obtenez toujours le briefing officiel METAR, TAF et NOTAM auprès de votre autorité aéronautique avant le vol." },
-      { q: "D'où proviennent les données et à quelle fréquence sont-elles mises à jour ?", a: "Elles sont calculées à partir de données de modèles météo numériques via Open-Meteo et se mettent à jour automatiquement, reflétant le dernier cycle de modèle disponible pour le lieu choisi." },
+      { q: "Que signifient les catégories de vol VFR, MVFR, IFR et LIFR\u00a0?", a: "Elles classent les conditions de vol d'après le plafond nuageux estimé et la visibilité\u00a0: VFR est dégagé, MVFR marginal, IFR exige les instruments et LIFR est le plus restrictif. Le tableau affiche toujours la plus contraignante des deux." },
+      { q: "Comment le plafond et la visibilité sont-ils estimés\u00a0?", a: "Ils proviennent des sorties de modèles météo numériques via Open-Meteo — hauteur de la base des nuages et visibilité horizontale pour votre position exacte. Ce sont des estimations de modèle destinées à la planification, pas un METAR observé à l'aérodrome." },
+      { q: "Cela remplace-t-il un briefing météo aéronautique officiel\u00a0?", a: "Non. C'est une aide à la planification calculée à partir de modèles de prévision. Obtenez toujours le briefing officiel METAR, TAF et NOTAM auprès de votre autorité aéronautique avant le vol." },
+      { q: "D'où proviennent les données et à quelle fréquence sont-elles mises à jour\u00a0?", a: "Elles sont calculées à partir de données de modèles météo numériques via Open-Meteo et se mettent à jour automatiquement, reflétant le dernier cycle de modèle disponible pour le lieu choisi." },
     ],
     climate: [
-      { q: "Que sont les normales climatiques ?", a: "Les normales climatiques sont des moyennes de longue durée — généralement sur une trentaine d'années — de la température, des précipitations et d'autres variables pour un lieu. Elles décrivent les conditions habituelles de chaque mois, par opposition à une prévision précise." },
-      { q: "En quoi est-ce différent de la prévision ?", a: "La prévision annonce le temps réel des prochains jours ; la vue climat montre les conditions typiques et moyennées de chaque mois. Utilisez la vue climat pour planifier des mois à l'avance et la prévision pour les jours à venir." },
-      { q: "D'où proviennent les données climatiques ?", a: "Elles sont dérivées des données de réanalyse (ERA5) via Open-Meteo, qui combinent des décennies d'observations et de sorties de modèles en un enregistrement de longue durée cohérent pour n'importe quelle coordonnée." },
+      { q: "Que sont les normales climatiques\u00a0?", a: "Les normales climatiques sont des moyennes de longue durée — généralement sur une trentaine d'années — de la température, des précipitations et d'autres variables pour un lieu. Elles décrivent les conditions habituelles de chaque mois, par opposition à une prévision précise." },
+      { q: "En quoi est-ce différent de la prévision\u00a0?", a: "La prévision annonce le temps réel des prochains jours\u00a0; la vue climat montre les conditions typiques et moyennées de chaque mois. Utilisez la vue climat pour planifier des mois à l'avance et la prévision pour les jours à venir." },
+      { q: "D'où proviennent les données climatiques\u00a0?", a: "Elles sont dérivées des données de réanalyse (ERA5) via Open-Meteo, qui combinent des décennies d'observations et de sorties de modèles en un enregistrement de longue durée cohérent pour n'importe quelle coordonnée." },
     ],
     history: [
-      { q: "Jusqu'où remonte l'historique météo ?", a: "Cette vue se concentre sur les dernières semaines de météo quotidienne pour votre lieu, en mettant en avant les journées les plus chaudes, les plus froides et les plus humides de cette période, afin de voir comment la période récente s'est déroulée." },
-      { q: "S'agit-il de données mesurées ou modélisées ?", a: "Les valeurs proviennent de la réanalyse — un mélange d'observations et d'un modèle météo qui produit un enregistrement cohérent pour n'importe quelle coordonnée, même là où aucune station n'existait. C'est la meilleure estimation disponible de ce qui s'est réellement passé." },
-      { q: "D'où proviennent les données ?", a: "Les valeurs historiques sont fournies via l'archive de réanalyse d'Open-Meteo pour votre position exacte." },
+      { q: "Jusqu'où remonte l'historique météo\u00a0?", a: "Cette vue se concentre sur les dernières semaines de météo quotidienne pour votre lieu, en mettant en avant les journées les plus chaudes, les plus froides et les plus humides de cette période, afin de voir comment la période récente s'est déroulée." },
+      { q: "S'agit-il de données mesurées ou modélisées\u00a0?", a: "Les valeurs proviennent de la réanalyse — un mélange d'observations et d'un modèle météo qui produit un enregistrement cohérent pour n'importe quelle coordonnée, même là où aucune station n'existait. C'est la meilleure estimation disponible de ce qui s'est réellement passé." },
+      { q: "D'où proviennent les données\u00a0?", a: "Les valeurs historiques sont fournies via l'archive de réanalyse d'Open-Meteo pour votre position exacte." },
     ],
     hourly: [
-      { q: "Combien d'heures la prévision horaire couvre-t-elle ?", a: "Elle couvre les 48 prochaines heures par pas d'une heure, avec la température, le ressenti, la probabilité et la quantité de pluie, le vent, les rafales et la direction pour chaque heure." },
-      { q: "Puis-je exporter les données horaires ?", a: "Oui. Le tableau horaire complet propose un export CSV pour ouvrir les valeurs dans un tableur ou les intégrer à vos propres analyses." },
-      { q: "À quelle fréquence est-ce mis à jour ?", a: "La vue se met à jour automatiquement à partir du dernier cycle de modèle météo numérique via Open-Meteo pour votre position exacte." },
+      { q: "Combien d'heures la prévision horaire couvre-t-elle\u00a0?", a: "Elle couvre les 48 prochaines heures par pas d'une heure, avec la température, le ressenti, la probabilité et la quantité de pluie, le vent, les rafales et la direction pour chaque heure." },
+      { q: "Puis-je exporter les données horaires\u00a0?", a: "Oui. Le tableau horaire complet propose un export CSV pour ouvrir les valeurs dans un tableur ou les intégrer à vos propres analyses." },
+      { q: "À quelle fréquence est-ce mis à jour\u00a0?", a: "La vue se met à jour automatiquement à partir du dernier cycle de modèle météo numérique via Open-Meteo pour votre position exacte." },
     ],
     longrange: [
-      { q: "Quelle est la fiabilité d'une prévision à 35 jours ?", a: "Les premiers jours sont les plus fiables ; la précision diminue avec l'échéance. C'est pourquoi la vue montre un ensemble avec un cône de confiance qui s'élargit vers le 35e jour — traitez l'échéance lointaine comme une tendance, pas comme une prévision précise." },
-      { q: "Que signifie le cône de confiance ?", a: "Il visualise l'incertitude de la prévision : une bande étroite signifie que les membres de l'ensemble s'accordent largement, une bande large qu'ils divergent. La bande s'élargit naturellement à mesure que l'échéance s'éloigne." },
-      { q: "D'où proviennent les données ?", a: "La tendance d'ensemble est calculée à partir de données de modèles météo numériques via Open-Meteo et se met à jour automatiquement pour votre position exacte." },
+      { q: "Quelle est la fiabilité d'une prévision à 35 jours\u00a0?", a: "Les premiers jours sont les plus fiables\u00a0; la précision diminue avec l'échéance. C'est pourquoi la vue montre un ensemble avec un cône de confiance qui s'élargit vers le 35e jour — traitez l'échéance lointaine comme une tendance, pas comme une prévision précise." },
+      { q: "Que signifie le cône de confiance\u00a0?", a: "Il visualise l'incertitude de la prévision\u00a0: une bande étroite signifie que les membres de l'ensemble s'accordent largement, une bande large qu'ils divergent. La bande s'élargit naturellement à mesure que l'échéance s'éloigne." },
+      { q: "D'où proviennent les données\u00a0?", a: "La tendance d'ensemble est calculée à partir de données de modèles météo numériques via Open-Meteo et se met à jour automatiquement pour votre position exacte." },
     ],
     map: [
-      { q: "Quelles couches la carte météo peut-elle afficher ?", a: "Elle superpose un radar de précipitations animé ainsi que des couches de vent, de température et de nuages sur un fond de carte mondial interactif, avec des repères de villes pour les conditions en direct. Le style de fond et la couche météo sont des axes indépendants que vous pouvez combiner librement." },
-      { q: "Puis-je partager une vue précise de la carte ?", a: "Oui. Le style, la couche et les villes mises en évidence sont enregistrés dans l'URL, de sorte que vous pouvez mettre en favori ou envoyer un lien qui rouvre exactement la même carte." },
-      { q: "D'où proviennent les données de la carte ?", a: "Les couches météo et les conditions des villes sont calculées à partir de données de modèles météo numériques via Open-Meteo ; le fond de carte est une carte vectorielle standard." },
+      { q: "Quelles couches la carte météo peut-elle afficher\u00a0?", a: "Elle superpose un radar de précipitations animé ainsi que des couches de vent, de température et de nuages sur un fond de carte mondial interactif, avec des repères de villes pour les conditions en direct. Le style de fond et la couche météo sont des axes indépendants que vous pouvez combiner librement." },
+      { q: "Puis-je partager une vue précise de la carte\u00a0?", a: "Oui. Le style, la couche et les villes mises en évidence sont enregistrés dans l'URL, de sorte que vous pouvez mettre en favori ou envoyer un lien qui rouvre exactement la même carte." },
+      { q: "D'où proviennent les données de la carte\u00a0?", a: "Les couches météo et les conditions des villes sont calculées à partir de données de modèles météo numériques via Open-Meteo\u00a0; le fond de carte est une carte vectorielle standard." },
     ],
     outlook: [
-      { q: "Qu'affiche cette vue ?", a: "Elle affiche une carte météo à l'échelle d'un pays que vous pouvez basculer entre température, précipitations, nuages et vent, ainsi qu'une prévision à trois jours — aujourd'hui, demain et après-demain — avec, pour chaque jour, les maximales, minimales, conditions et probabilité de pluie pour tout le pays." },
-      { q: "Puis-je créer un lien vers un pays et un jour précis ?", a: "Oui. La carte utilise des URL partageables comme /weather-map-forecast/<pays> et /weather-map-forecast/<pays>/tomorrow, de sorte que toute vue pays-et-jour peut être mise en favori ou partagée." },
-      { q: "Jusqu'où va la prévision ?", a: "La carte et les tuiles couvrent les trois prochains jours — aujourd'hui, demain et après-demain. Pour un horizon plus long, utilisez la prévision à long terme, et pour un radar de pluie en direct, la carte météo." },
+      { q: "Qu'affiche cette vue\u00a0?", a: "Elle affiche une carte météo à l'échelle d'un pays que vous pouvez basculer entre température, précipitations, nuages et vent, ainsi qu'une prévision à trois jours — aujourd'hui, demain et après-demain — avec, pour chaque jour, les maximales, minimales, conditions et probabilité de pluie pour tout le pays." },
+      { q: "Puis-je créer un lien vers un pays et un jour précis\u00a0?", a: "Oui. La carte utilise des URL partageables comme /weather-map-forecast/<pays> et /weather-map-forecast/<pays>/tomorrow, de sorte que toute vue pays-et-jour peut être mise en favori ou partagée." },
+      { q: "Jusqu'où va la prévision\u00a0?", a: "La carte et les tuiles couvrent les trois prochains jours — aujourd'hui, demain et après-demain. Pour un horizon plus long, utilisez la prévision à long terme, et pour un radar de pluie en direct, la carte météo." },
     ],
     severe: [
-      { q: "D'où proviennent les avertissements météo officiels ?", a: "Les alertes proviennent des services nationaux — DWD (Allemagne), NWS (États-Unis), JMA (Japon) et MeteoAlarm à travers l'Europe — avec des signaux dérivés ailleurs. Chaque alerte indique sa gravité et la fenêtre temporelle qu'elle couvre." },
-      { q: "S'agit-il d'un service d'avertissement officiel ?", a: "Il agrège et affiche les avertissements officiels aux côtés d'une lecture du risque fondée sur les modèles, par commodité, mais pour les décisions vitales, suivez toujours les consignes de votre service météo national et des autorités locales." },
-      { q: "À quelle fréquence est-ce mis à jour ?", a: "La vue se met à jour automatiquement pour votre lieu, en récupérant les dernières alertes et en recalculant le risque fondé sur les modèles à partir du cycle de modèle le plus récent." },
+      { q: "D'où proviennent les avertissements météo officiels\u00a0?", a: "Les alertes proviennent des services nationaux — DWD (Allemagne), NWS (États-Unis), JMA (Japon) et MeteoAlarm à travers l'Europe — avec des signaux dérivés ailleurs. Chaque alerte indique sa gravité et la fenêtre temporelle qu'elle couvre." },
+      { q: "S'agit-il d'un service d'avertissement officiel\u00a0?", a: "Il agrège et affiche les avertissements officiels aux côtés d'une lecture du risque fondée sur les modèles, par commodité, mais pour les décisions vitales, suivez toujours les consignes de votre service météo national et des autorités locales." },
+      { q: "À quelle fréquence est-ce mis à jour\u00a0?", a: "La vue se met à jour automatiquement pour votre lieu, en récupérant les dernières alertes et en recalculant le risque fondé sur les modèles à partir du cycle de modèle le plus récent." },
     ],
     travel: [
-      { q: "Comment la vue voyage détermine-t-elle où le temps est le meilleur ?", a: "Elle classe villes, plages et stations de ski selon les conditions en direct — chaleur, ensoleillement, pluie et vent — à l'aide des mêmes modèles météo numériques que la prévision, si bien que le classement reflète la situation actuelle et non des moyennes." },
-      { q: "Puis-je comparer des destinations ?", a: "Oui. Vous pouvez placer des destinations candidates côte à côte sur les critères qui comptent pour un voyage et voir des lieux proches classés selon leur agrément actuel." },
-      { q: "D'où proviennent les données ?", a: "Toutes les conditions et tous les classements sont calculés à partir de données de modèles météo numériques via Open-Meteo et se mettent à jour automatiquement." },
+      { q: "Comment la vue voyage détermine-t-elle où le temps est le meilleur\u00a0?", a: "Elle classe villes, plages et stations de ski selon les conditions en direct — chaleur, ensoleillement, pluie et vent — à l'aide des mêmes modèles météo numériques que la prévision, si bien que le classement reflète la situation actuelle et non des moyennes." },
+      { q: "Puis-je comparer des destinations\u00a0?", a: "Oui. Vous pouvez placer des destinations candidates côte à côte sur les critères qui comptent pour un voyage et voir des lieux proches classés selon leur agrément actuel." },
+      { q: "D'où proviennent les données\u00a0?", a: "Toutes les conditions et tous les classements sont calculés à partir de données de modèles météo numériques via Open-Meteo et se mettent à jour automatiquement." },
     ],
     copilot: [
-      { q: "Que puis-je demander au copilote météo ?", a: "Posez toute question sur la prévision en langage courant — s'il vous faut un parapluie, le meilleur jour pour une tâche en extérieur, quand le vent faiblit — et il répond directement à partir de données de modèle en direct pour votre lieu." },
-      { q: "Les réponses reposent-elles sur de vraies données de prévision ?", a: "Oui. Le copilote s'appuie sur les mêmes données de modèles météo numériques (via Open-Meteo) que le reste de l'application, de sorte que les réponses reflètent la prévision actuelle réelle et non des suppositions génériques." },
-      { q: "Donne-t-il aussi des recommandations ?", a: "À côté des réponses directes, il propose des recommandations pratiques pour votre journée — comme le meilleur créneau pour sortir — déduites de la prévision actuelle." },
+      { q: "Que puis-je demander au copilote météo\u00a0?", a: "Posez toute question sur la prévision en langage courant — s'il vous faut un parapluie, le meilleur jour pour une tâche en extérieur, quand le vent faiblit — et il répond directement à partir de données de modèle en direct pour votre lieu." },
+      { q: "Les réponses reposent-elles sur de vraies données de prévision\u00a0?", a: "Oui. Le copilote s'appuie sur les mêmes données de modèles météo numériques (via Open-Meteo) que le reste de l'application, de sorte que les réponses reflètent la prévision actuelle réelle et non des suppositions génériques." },
+      { q: "Donne-t-il aussi des recommandations\u00a0?", a: "À côté des réponses directes, il propose des recommandations pratiques pour votre journée — comme le meilleur créneau pour sortir — déduites de la prévision actuelle." },
     ],
   },
   es: {

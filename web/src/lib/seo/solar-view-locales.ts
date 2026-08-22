@@ -49,7 +49,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
   },
   "fr": {
     "intro": {
-      "lead": "La prévision solaire transforme les derniers modèles d'irradiance en ce dont le propriétaire d'une installation PV a réellement besoin pour s'organiser : combien un toit produira aujourd'hui, combien les nuages coûtent par rapport à un ciel clair, et les heures autour desquelles il vaut la peine de programmer les gros consommateurs. Chaque chiffre est normalisé par kWc afin de s'adapter à n'importe quelle installation, et provient en direct d'Open-Meteo — modèles de prévision globaux partout, avec l'irradiance satellite EUMETSAT/JMA superposée là où elle est disponible. Trois thèmes :",
+      "lead": "La prévision solaire transforme les derniers modèles d'irradiance en ce dont le propriétaire d'une installation PV a réellement besoin pour s'organiser\u00a0: combien un toit produira aujourd'hui, combien les nuages coûtent par rapport à un ciel clair, et les heures autour desquelles il vaut la peine de programmer les gros consommateurs. Chaque chiffre est normalisé par kWc afin de s'adapter à n'importe quelle installation, et provient en direct d'Open-Meteo — modèles de prévision globaux partout, avec l'irradiance satellite EUMETSAT/JMA superposée là où elle est disponible. Trois thèmes\u00a0:",
       "groups": [
         {
           "label": "Production & pertes",
@@ -67,20 +67,20 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     },
     "faq": [
       {
-        "q": "Quelle quantité d'électricité mes panneaux solaires produiront-ils aujourd'hui ?",
-        "a": "La page affiche la production attendue aujourd'hui en kWh par kWc de puissance installée — le chiffre standard du « productible spécifique ». Multipliez-le par la taille de votre installation (par exemple un toit de 6 kWc) pour estimer vos kWh. Il est modélisé à partir de l'irradiance en direct pour une installation fixe orientée de façon optimale à un performance ratio typique ; considérez-le donc comme une estimation bien fondée, et non comme un relevé de compteur."
+        "q": "Quelle quantité d'électricité mes panneaux solaires produiront-ils aujourd'hui\u00a0?",
+        "a": "La page affiche la production attendue aujourd'hui en kWh par kWc de puissance installée — le chiffre standard du «\u00a0productible spécifique\u00a0». Multipliez-le par la taille de votre installation (par exemple un toit de 6 kWc) pour estimer vos kWh. Il est modélisé à partir de l'irradiance en direct pour une installation fixe orientée de façon optimale à un performance ratio typique\u00a0; considérez-le donc comme une estimation bien fondée, et non comme un relevé de compteur."
       },
       {
-        "q": "Qu'est-ce que l'indice de ciel clair et la perte due aux nuages ?",
-        "a": "L'indice de ciel clair compare l'irradiance solaire réelle à ce qu'un ciel entièrement dégagé délivrerait au même instant. La « perte due aux nuages » en est le revers sur la journée : le pourcentage de production potentielle que les nuages retirent. Une faible perte due aux nuages signale une bonne journée solaire."
+        "q": "Qu'est-ce que l'indice de ciel clair et la perte due aux nuages\u00a0?",
+        "a": "L'indice de ciel clair compare l'irradiance solaire réelle à ce qu'un ciel entièrement dégagé délivrerait au même instant. La «\u00a0perte due aux nuages\u00a0» en est le revers sur la journée\u00a0: le pourcentage de production potentielle que les nuages retirent. Une faible perte due aux nuages signale une bonne journée solaire."
       },
       {
-        "q": "Quel est le meilleur moment pour utiliser l'énergie solaire aujourd'hui ?",
+        "q": "Quel est le meilleur moment pour utiliser l'énergie solaire aujourd'hui\u00a0?",
         "a": "Le chiffre de la meilleure plage met en évidence les heures continues de puissance de crête — la tranche pour faire tourner une borne de recharge pour VE, un lave-vaisselle, un lave-linge ou un chauffe-eau directement sur vos panneaux et maximiser l'autoconsommation au lieu de puiser sur le réseau."
       },
       {
-        "q": "D'où proviennent les données solaires ?",
-        "a": "L'irradiance et les estimations PV sont calculées à partir de modèles météorologiques numériques via Open-Meteo, dans le monde entier. Là où une couverture satellite existe (Europe, Afrique, Asie et Océanie), un nowcast d'irradiance observée EUMETSAT/JMA vient s'y superposer pour une lecture observé/prévu ; l'Amérique du Nord ne dispose actuellement d'aucune couverture de rayonnement par satellite, elle s'appuie donc uniquement sur les modèles de prévision."
+        "q": "D'où proviennent les données solaires\u00a0?",
+        "a": "L'irradiance et les estimations PV sont calculées à partir de modèles météorologiques numériques via Open-Meteo, dans le monde entier. Là où une couverture satellite existe (Europe, Afrique, Asie et Océanie), un nowcast d'irradiance observée EUMETSAT/JMA vient s'y superposer pour une lecture observé/prévu\u00a0; l'Amérique du Nord ne dispose actuellement d'aucune couverture de rayonnement par satellite, elle s'appuie donc uniquement sur les modèles de prévision."
       }
     ]
   },

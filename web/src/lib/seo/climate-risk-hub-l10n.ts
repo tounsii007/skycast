@@ -176,7 +176,7 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
     ]
   },
   "fr": {
-    "lead": "La vue « risque climatique » est un profil prospectif pour une ville : non pas les dernières décennies, mais la manière dont le climat quotidien devrait évoluer d'ici 2050. Elle compare une période de référence 1991–2020 à une projection 2021–2050 issue d'un modèle climatique CMIP6 régionalisé, et évalue chaque indicateur — pour les voyageurs, les acquéreurs immobiliers, les jardiniers, la planification énergétique et la comparaison entre villes. Trois thèmes :",
+    "lead": "La vue «\u00a0risque climatique\u00a0» est un profil prospectif pour une ville\u00a0: non pas les dernières décennies, mais la manière dont le climat quotidien devrait évoluer d'ici 2050. Elle compare une période de référence 1991–2020 à une projection 2021–2050 issue d'un modèle climatique CMIP6 régionalisé, et évalue chaque indicateur — pour les voyageurs, les acquéreurs immobiliers, les jardiniers, la planification énergétique et la comparaison entre villes. Trois thèmes\u00a0:",
     "groups": [
       {
         "label": "Chaleur & confort",

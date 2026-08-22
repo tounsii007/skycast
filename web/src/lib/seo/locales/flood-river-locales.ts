@@ -106,11 +106,11 @@ export const FLOOD_RIVER_LOCALES: Partial<Record<PageLang, Record<string, string
   fr: {
     "flood.metaTitleRiver": "Risque de crue {river} — débit et prévisions",
     "flood.h1River": "Risque de crue pour {river}",
-    "flood.faqQ1River": "Quel est le risque de crue sur {river} ?",
+    "flood.faqQ1River": "Quel est le risque de crue sur {river}\u00a0?",
     "flood.faqA1River": "Le modèle GloFAS classe {river} en risque de crue {risk}. Le débit simulé actuel est de {flow} m³/s, {stand}. Il s'agit d'une orientation issue d'un modèle, non d'une alerte officielle — suivez toujours votre autorité nationale de prévention des crues pour les alertes.",
     "river.metaTitleRiver": "{river} — météo fluviale, débit et prévisions d'écoulement",
     "river.h1River": "Météo fluviale pour {river}",
-    "river.faqQ1River": "Quelles sont les conditions du cours d'eau sur {river} ?",
+    "river.faqQ1River": "Quelles sont les conditions du cours d'eau sur {river}\u00a0?",
     "river.faqA1River": "{river} s'écoule à environ {flow} m³/s, {stand}. L'état d'écoulement est {risk}. Les chiffres sont simulés par le modèle hydrologique GloFAS et mis à jour quotidiennement.",
   },
   hr: {

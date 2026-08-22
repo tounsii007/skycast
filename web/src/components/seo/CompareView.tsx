@@ -117,7 +117,7 @@ const SUGGEST_LABELS: Record<string, { country: string; euro: string; wc?: strin
 // app-i18n key for two short words; mirrors the BestWeatherRanking TITLES pattern).
 const SHARE_I18N: Record<string, { share: string; copied: string }> = {
   en: { share: "Share", copied: "Copied!" }, de: { share: "Teilen", copied: "Kopiert!" },
-  fr: { share: "Partager", copied: "Copié !" }, es: { share: "Compartir", copied: "¡Copiado!" },
+  fr: { share: "Partager", copied: "Copié\u00a0!" }, es: { share: "Compartir", copied: "¡Copiado!" },
   it: { share: "Condividi", copied: "Copiato!" }, pt: { share: "Partilhar", copied: "Copiado!" },
   nl: { share: "Delen", copied: "Gekopieerd!" }, pl: { share: "Udostępnij", copied: "Skopiowano!" },
   ru: { share: "Поделиться", copied: "Скопировано!" }, uk: { share: "Поділитися", copied: "Скопійовано!" },

@@ -50,10 +50,10 @@ const L10N: Record<string, CountriesHubStrings> = {
     metaDesc: "Parcourez la météo en direct et les prévisions à 16 jours par pays — chaque pays du monde, avec ses grandes villes, ses régions et ses aéroports.",
     heading: "Météo par pays",
     faq: [
-      { q: "Pour combien de pays trouve-t-on des prévisions ici ?", a: "Chaque pays du monde a son propre portail météo en direct — environ 200 au total —, chacun renvoyant à ses grandes villes, régions et aéroports, avec des prévisions horaires et à 16 jours complètes." },
-      { q: "Comment trouver la météo d'un pays précis ?", a: "Cherchez par nom ou filtrez par continent ci-dessus, puis ouvrez un pays pour sa grille de villes et ses prévisions. De là, chaque ville a sa propre page de météo en direct, de qualité de l'air et de pollens." },
-      { q: "Dois-je utiliser la liste des pays ou l'annuaire des villes ?", a: "Utilisez cette liste de pays pour partir d'une nation et descendre vers ses villes, régions et aéroports. Si vous connaissez déjà la ville, l'annuaire des villes y mène directement — les deux sont des entrées complémentaires vers les mêmes prévisions." },
-      { q: "D'où proviennent les données météo ?", a: "Les conditions et prévisions sont calculées à partir de modèles météorologiques numériques via Open-Meteo et MET Norway et actualisées en continu, si bien que chaque pays et chaque ville reflète la situation actuelle." },
+      { q: "Pour combien de pays trouve-t-on des prévisions ici\u00a0?", a: "Chaque pays du monde a son propre portail météo en direct — environ 200 au total —, chacun renvoyant à ses grandes villes, régions et aéroports, avec des prévisions horaires et à 16 jours complètes." },
+      { q: "Comment trouver la météo d'un pays précis\u00a0?", a: "Cherchez par nom ou filtrez par continent ci-dessus, puis ouvrez un pays pour sa grille de villes et ses prévisions. De là, chaque ville a sa propre page de météo en direct, de qualité de l'air et de pollens." },
+      { q: "Dois-je utiliser la liste des pays ou l'annuaire des villes\u00a0?", a: "Utilisez cette liste de pays pour partir d'une nation et descendre vers ses villes, régions et aéroports. Si vous connaissez déjà la ville, l'annuaire des villes y mène directement — les deux sont des entrées complémentaires vers les mêmes prévisions." },
+      { q: "D'où proviennent les données météo\u00a0?", a: "Les conditions et prévisions sont calculées à partir de modèles météorologiques numériques via Open-Meteo et MET Norway et actualisées en continu, si bien que chaque pays et chaque ville reflète la situation actuelle." },
     ],
   },
   es: {

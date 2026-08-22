@@ -22,9 +22,9 @@ export const HOME_LOCALES: Record<string, Record<string, string>> = {
   },
   fr: {
     "home.metaTitle": "Weathervio — Météo en direct, radar et prévisions à 15 jours dans le monde",
-    "home.metaDesc": "Une météo rapide et précise pour plus d'un million de lieux : conditions actuelles, prévisions horaires et à 15 jours, radar de pluie, vent, qualité de l'air, pollens, UV et records climatiques — en 34 langues.",
+    "home.metaDesc": "Une météo rapide et précise pour plus d'un million de lieux\u00a0: conditions actuelles, prévisions horaires et à 15 jours, radar de pluie, vent, qualité de l'air, pollens, UV et records climatiques — en 34 langues.",
     "home.h1": "Weathervio — météo en direct, radar, qualité de l'air et climat dans le monde entier",
-    "home.intro": "Des prévisions météo rapides et précises pour plus d'un million de lieux : conditions actuelles, prévisions horaires et à 15 jours, radar de pluie, vent, qualité de l'air, pollens, UV et records climatiques — en 34 langues.",
+    "home.intro": "Des prévisions météo rapides et précises pour plus d'un million de lieux\u00a0: conditions actuelles, prévisions horaires et à 15 jours, radar de pluie, vent, qualité de l'air, pollens, UV et records climatiques — en 34 langues.",
   },
   es: {
     "home.metaTitle": "Weathervio — El tiempo en directo, radar y previsión a 15 días en todo el mundo",

@@ -167,16 +167,16 @@ export const COMPARE_CONTEXT_DATA: Partial<Record<PageLang, CompareContextDict>>
   },
   fr: {
     oppositeHemisphere: [
-      "{a} et {b} se trouvent dans des hémisphères opposés, à environ {km} km de distance : quand {a} est en plein été, {b} est en plein hiver, si bien que le tableau ci-dessous compare deux moitiés opposées de l'année.",
-      "Hémisphères opposés et quelque {km} km de distance : {a} et {b} ont des saisons inversées, et c'est pourquoi l'un des deux peut connaître son mois le plus chaud pendant que l'autre traverse le plus froid.",
+      "{a} et {b} se trouvent dans des hémisphères opposés, à environ {km} km de distance\u00a0: quand {a} est en plein été, {b} est en plein hiver, si bien que le tableau ci-dessous compare deux moitiés opposées de l'année.",
+      "Hémisphères opposés et quelque {km} km de distance\u00a0: {a} et {b} ont des saisons inversées, et c'est pourquoi l'un des deux peut connaître son mois le plus chaud pendant que l'autre traverse le plus froid.",
     ],
     sameLatitude: [
       "{a} et {b} partagent la même latitude à {latDiff}° près, et environ {km} km les séparent. Le soleil fait exactement la même chose au-dessus de l'un comme de l'autre, si bien que ce qui diffère ci-dessous tient aux masses d'air, à l'altitude et à la mer, et non à la géométrie.",
-      "Quelque {km} km séparent {a} de {b}, mais seulement {latDiff}° de latitude. Leurs journées ont la même durée tout au long de l'année ; tout ce qui diffère ci-dessous relève de la météo, pas de l'astronomie.",
+      "Quelque {km} km séparent {a} de {b}, mais seulement {latDiff}° de latitude. Leurs journées ont la même durée tout au long de l'année\u00a0; tout ce qui diffère ci-dessous relève de la météo, pas de l'astronomie.",
     ],
     latitudeGap: [
-      "{near} se trouve {latDiff}° plus près de l'équateur que {far}, à environ {km} km de distance, et il en résulte une année plus égale : à {near}, la durée du jour varie de {nearSwing} heures entre le jour le plus long et le plus court, contre {farSwing} heures à {far}.",
-      "Entre les deux, quelque {km} km et {latDiff}° de latitude : assez pour que le soleil de midi, au cœur de l'été, atteigne {nearMaxElev}° à {near} mais seulement {farMaxElev}° à {far}, et pour que, sur l'année, la lumière du jour varie de {nearSwing} heures dans le premier cas contre {farSwing} dans le second.",
+      "{near} se trouve {latDiff}° plus près de l'équateur que {far}, à environ {km} km de distance, et il en résulte une année plus égale\u00a0: à {near}, la durée du jour varie de {nearSwing} heures entre le jour le plus long et le plus court, contre {farSwing} heures à {far}.",
+      "Entre les deux, quelque {km} km et {latDiff}° de latitude\u00a0: assez pour que le soleil de midi, au cœur de l'été, atteigne {nearMaxElev}° à {near} mais seulement {farMaxElev}° à {far}, et pour que, sur l'année, la lumière du jour varie de {nearSwing} heures dans le premier cas contre {farSwing} dans le second.",
     ],
   },
   it: {

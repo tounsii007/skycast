@@ -363,7 +363,7 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
     ],
   },
   fr: {
-    lead: "Le tableau météo Pro transforme la prévision numérique de votre position exacte en 16 mesures spécialisées — les signaux autour desquels planifient réellement exploitants solaires, pilotes, agriculteurs, marins et personnels d'entretien des terrains. Chaque valeur est calculée en direct à partir du dernier cycle de modèle via Open-Meteo et regroupée en cinq thèmes :",
+    lead: "Le tableau météo Pro transforme la prévision numérique de votre position exacte en 16 mesures spécialisées — les signaux autour desquels planifient réellement exploitants solaires, pilotes, agriculteurs, marins et personnels d'entretien des terrains. Chaque valeur est calculée en direct à partir du dernier cycle de modèle via Open-Meteo et regroupée en cinq thèmes\u00a0:",
     groups: [
       { label: "Énergie solaire et éolienne", text: "Rayonnement solaire de courtes longueurs d'onde et estimation de production photovoltaïque, plus rafales et vent à 80 m pour la planification des éoliennes et des toitures." },
       { label: "Aviation", text: "Catégories de vol VFR / MVFR / IFR / LIFR d'après le plafond nuageux et la visibilité, avec l'énergie orageuse (CAPE) modérée par la probabilité de pluie." },

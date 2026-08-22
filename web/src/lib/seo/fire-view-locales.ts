@@ -4,7 +4,7 @@ import type { ViewIntroContent, ViewFaqItem } from "./view-seo";
 export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: ViewFaqItem[] }> = {
   "fr": {
     "intro": {
-      "lead": "Les incendies se déclenchent et se propagent lorsque quatre éléments se combinent : la chaleur, l'air sec, le vent et une végétation qui n'a pas vu de pluie depuis un moment. Il n'existe pas d'indice unique tout prêt pour cela, aussi cette vue combine-t-elle ces facteurs en un indice de danger d'incendie interprétable de 0–100 pour tout lieu, montre chaque facteur qui le compose et projette le danger sur la semaine à venir. C'est un guidage modélisé pour comprendre les conditions — pas un avertissement d'incendie officiel. Trois choses à vérifier :",
+      "lead": "Les incendies se déclenchent et se propagent lorsque quatre éléments se combinent\u00a0: la chaleur, l'air sec, le vent et une végétation qui n'a pas vu de pluie depuis un moment. Il n'existe pas d'indice unique tout prêt pour cela, aussi cette vue combine-t-elle ces facteurs en un indice de danger d'incendie interprétable de 0–100 pour tout lieu, montre chaque facteur qui le compose et projette le danger sur la semaine à venir. C'est un guidage modélisé pour comprendre les conditions — pas un avertissement d'incendie officiel. Trois choses à vérifier\u00a0:",
       "groups": [
         {
           "label": "Indice de danger d'incendie",
@@ -12,7 +12,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
         },
         {
           "label": "Les facteurs",
-          "text": "Les valeurs derrière l'indice : la température, l'humidité minimale du jour, le vent maximal, le déficit de pression de vapeur (à quel point l'air est assoiffé) et le nombre de jours écoulés depuis une pluie significative."
+          "text": "Les valeurs derrière l'indice\u00a0: la température, l'humidité minimale du jour, le vent maximal, le déficit de pression de vapeur (à quel point l'air est assoiffé) et le nombre de jours écoulés depuis une pluie significative."
         },
         {
           "label": "Prévisions sur 7 jours",
@@ -22,15 +22,15 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
     },
     "faq": [
       {
-        "q": "Comment l'indice de danger d'incendie est-il calculé ?",
+        "q": "Comment l'indice de danger d'incendie est-il calculé\u00a0?",
         "a": "Il combine les facteurs qui déterminent le comportement des incendies en un indice de 0–100 : faible humidité relative, vent fort, température élevée et sécheresse antérieure (jours depuis une pluie significative), une journée pluvieuse le faisant fortement baisser. C'est une mesure transparente et interprétable — davantage de poids sur l'humidité et le vent — plutôt qu'un indice officiel d'agence."
       },
       {
-        "q": "Est-ce un avertissement d'incendie officiel ?",
+        "q": "Est-ce un avertissement d'incendie officiel\u00a0?",
         "a": "Non. Il s'agit d'un guidage modélisé, dérivé des données de prévision d'Open-Meteo pour vous aider à comprendre les conditions de météo des feux. Les cotes et interdictions officielles de danger d'incendie relèvent des agences nationales (par exemple un service d'incendie ou une autorité forestière) et prévalent toujours. Ne prenez jamais de décisions de sécurité ou de brûlage à partir de cette seule page."
       },
       {
-        "q": "Pourquoi « les jours sans pluie » comptent-ils autant ?",
+        "q": "Pourquoi «\u00a0les jours sans pluie\u00a0» comptent-ils autant\u00a0?",
         "a": "L'humidité des combustibles est ce qui détermine si la végétation s'enflamme et propage le feu. Une longue période sèche assèche l'herbe, les broussailles et la litière quel que soit le temps du jour, si bien que le danger continue de croître même par temps calme — c'est pourquoi l'indice reporte la sécheresse (jours sans pluie) tout au long des prévisions."
       }
     ]

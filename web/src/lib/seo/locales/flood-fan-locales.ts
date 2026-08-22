@@ -45,7 +45,7 @@ export const FLOOD_FAN_LOCALES: Partial<Record<PageLang, Record<string, string>>
   },
   fr: {
     "hydro.members": "50 membres d'ensemble",
-    "hydro.ensembleFanNote": "Chacun des 50 membres de l'ensemble GloFAS, tous représentant une trajectoire de débit plausible. Là où les fils restent serrés, la prévision est fiable ; là où ils se dispersent, elle est incertaine. La ligne épaisse correspond à la médiane des membres.",
+    "hydro.ensembleFanNote": "Chacun des 50 membres de l'ensemble GloFAS, tous représentant une trajectoire de débit plausible. Là où les fils restent serrés, la prévision est fiable\u00a0; là où ils se dispersent, elle est incertaine. La ligne épaisse correspond à la médiane des membres.",
   },
   hr: {
     "hydro.members": "50 članova ansambla",

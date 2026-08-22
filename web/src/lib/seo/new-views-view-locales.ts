@@ -5,7 +5,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
   "fr": {
     "mountain": {
       "intro": {
-        "lead": "La météo montagne est avant tout une affaire d'altitude : une vallée peut être douce alors qu'une tempête de neige balaie le sommet. Cette vue lit l'altitude de l'isotherme 0 °C, une limite pluie-neige modélisée, ainsi que la température et le vent à chaque tranche d'altitude au-dessus du lieu — la hauteur de chaque tranche étant tirée de l'altitude géopotentielle du modèle, c'est donc le niveau réel et non une estimation figée par gradient thermique. Le tout depuis Open-Meteo, partout dans le monde. Trois choses à vérifier :",
+        "lead": "La météo montagne est avant tout une affaire d'altitude\u00a0: une vallée peut être douce alors qu'une tempête de neige balaie le sommet. Cette vue lit l'altitude de l'isotherme 0 °C, une limite pluie-neige modélisée, ainsi que la température et le vent à chaque tranche d'altitude au-dessus du lieu — la hauteur de chaque tranche étant tirée de l'altitude géopotentielle du modèle, c'est donc le niveau réel et non une estimation figée par gradient thermique. Le tout depuis Open-Meteo, partout dans le monde. Trois choses à vérifier\u00a0:",
         "groups": [
           {
             "label": "Isotherme 0 °C et limite pluie-neige",
@@ -23,25 +23,25 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       },
       "faq": [
         {
-          "q": "Qu'est-ce que l'isotherme 0 °C et pourquoi est-il important ?",
-          "a": "L'isotherme 0 °C est l'altitude à laquelle la température atteint 0 °C. Au-dessus, les températures sont négatives et les précipitations tombent en neige ; en dessous, il pleut. En montagne, il décide de la limite pluie-neige, des conditions d'avalanche et du verglas sur un sentier — c'est donc souvent le chiffre le plus utile à lui seul."
+          "q": "Qu'est-ce que l'isotherme 0 °C et pourquoi est-il important\u00a0?",
+          "a": "L'isotherme 0 °C est l'altitude à laquelle la température atteint 0 °C. Au-dessus, les températures sont négatives et les précipitations tombent en neige\u00a0; en dessous, il pleut. En montagne, il décide de la limite pluie-neige, des conditions d'avalanche et du verglas sur un sentier — c'est donc souvent le chiffre le plus utile à lui seul."
         },
         {
-          "q": "Comment la température en altitude est-elle calculée ?",
+          "q": "Comment la température en altitude est-elle calculée\u00a0?",
           "a": "Elle provient des champs de niveaux de pression du modèle météorologique, et la hauteur exacte de chaque tranche correspond à l'altitude géopotentielle du modèle pour ce niveau de pression — l'altitude réelle de ce niveau aujourd'hui, et non une hypothèse de gradient thermique figée. C'est pourquoi la hauteur des tranches varie légèrement d'un jour à l'autre."
         },
         {
-          "q": "S'agit-il d'une prévision pour un sommet précis ?",
-          "a": "C'est le profil d'altitude au-dessus du lieu : les conditions à l'altitude même de l'endroit ainsi qu'à chaque tranche supérieure. Pour un sommet précis, lisez la tranche la plus proche de sa hauteur. Le tout est une estimation issue du modèle Open-Meteo, mise à jour au fil de la journée."
+          "q": "S'agit-il d'une prévision pour un sommet précis\u00a0?",
+          "a": "C'est le profil d'altitude au-dessus du lieu\u00a0: les conditions à l'altitude même de l'endroit ainsi qu'à chaque tranche supérieure. Pour un sommet précis, lisez la tranche la plus proche de sa hauteur. Le tout est une estimation issue du modèle Open-Meteo, mise à jour au fil de la journée."
         }
       ]
     },
     "nowcast": {
       "intro": {
-        "lead": "Une prévision de pluie immédiate répond à une question très concrète : ai-je besoin d'un parapluie dans la prochaine heure ou deux ? Cette vue lit la série de précipitations à 15 minutes d'Open-Meteo pour vous dire s'il pleut en ce moment, à peu près quand la pluie devrait commencer ou s'arrêter, quelle intensité elle atteint et la probabilité de pluie heure par heure ensuite. Partout dans le monde, avec un repli sur les prévisions horaires là où les données fines ne sont pas publiées. Trois choses à vérifier :",
+        "lead": "Une prévision de pluie immédiate répond à une question très concrète\u00a0: ai-je besoin d'un parapluie dans la prochaine heure ou deux\u00a0? Cette vue lit la série de précipitations à 15 minutes d'Open-Meteo pour vous dire s'il pleut en ce moment, à peu près quand la pluie devrait commencer ou s'arrêter, quelle intensité elle atteint et la probabilité de pluie heure par heure ensuite. Partout dans le monde, avec un repli sur les prévisions horaires là où les données fines ne sont pas publiées. Trois choses à vérifier\u00a0:",
         "groups": [
           {
-            "label": "Pleut-il maintenant ?",
+            "label": "Pleut-il maintenant\u00a0?",
             "text": "Un état clair pour l'instant présent, avec l'intensité actuelle — faible, modérée ou forte — et le taux de précipitations en mm/h."
           },
           {
@@ -56,26 +56,26 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       },
       "faq": [
         {
-          "q": "Va-t-il pleuvoir dans la prochaine heure ?",
+          "q": "Va-t-il pleuvoir dans la prochaine heure\u00a0?",
           "a": "C'est exactement à cela que sert une prévision immédiate. La vignette d'état vous indique s'il pleut en ce moment et, s'il fait sec, la chronologie estime dans combien de minutes la pluie est attendue. Au-delà de deux heures, utilisez les barres de probabilité de pluie horaire."
         },
         {
-          "q": "Quelle est la précision du calage ?",
+          "q": "Quelle est la précision du calage\u00a0?",
           "a": "Le calage à court terme est généralement bon à 10-20 minutes près, mais peut varier, surtout avec les averses convectives et les orages qui se forment et se dissipent rapidement. Considérez les heures de début et de fin comme une meilleure estimation et vérifiez à nouveau à l'approche de l'échéance."
         },
         {
-          "q": "Pourquoi affiche-t-elle parfois une vue horaire au lieu de pas de 15 minutes ?",
+          "q": "Pourquoi affiche-t-elle parfois une vue horaire au lieu de pas de 15 minutes\u00a0?",
           "a": "La série de précipitations à 15 minutes n'est pas publiée pour chaque modèle ou région. Là où elle manque, la vue bascule proprement vers les prévisions de précipitations horaires afin que vous obteniez tout de même une prévision immédiate exploitable."
         }
       ]
     },
     "soaring": {
       "intro": {
-        "lead": "Le vol à voile, c'est avant tout l'air qui monte. Cette vue lit la hauteur de la couche limite convective — jusqu'où les thermiques peuvent porter un planeur ou un parapente avant que l'ascendance ne s'éteigne — ainsi que l'instabilité de l'air (CAPE et indice de soulèvement), la base des cumulus qui plafonne la bande utile et le vent aux niveaux où vous volez réellement. Tout est calculé en direct depuis Open-Meteo, partout dans le monde. Trois choses à vérifier :",
+        "lead": "Le vol à voile, c'est avant tout l'air qui monte. Cette vue lit la hauteur de la couche limite convective — jusqu'où les thermiques peuvent porter un planeur ou un parapente avant que l'ascendance ne s'éteigne — ainsi que l'instabilité de l'air (CAPE et indice de soulèvement), la base des cumulus qui plafonne la bande utile et le vent aux niveaux où vous volez réellement. Tout est calculé en direct depuis Open-Meteo, partout dans le monde. Trois choses à vérifier\u00a0:",
         "groups": [
           {
             "label": "Plafond et force des thermiques",
-            "text": "La hauteur de la couche limite est le plafond que les thermiques atteignent ; associée à l'instabilité, elle donne une appréciation rapide, de faible à fort, de la hauteur et de la vigueur de l'ascendance du jour."
+            "text": "La hauteur de la couche limite est le plafond que les thermiques atteignent\u00a0; associée à l'instabilité, elle donne une appréciation rapide, de faible à fort, de la hauteur et de la vigueur de l'ascendance du jour."
           },
           {
             "label": "Meilleure fenêtre",
@@ -89,26 +89,26 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       },
       "faq": [
         {
-          "q": "Qu'est-ce qui fait une bonne journée de vol à voile ?",
+          "q": "Qu'est-ce qui fait une bonne journée de vol à voile\u00a0?",
           "a": "Une couche limite convective épaisse (plafond thermique élevé) associée à une instabilité suffisante pour que les thermiques soient porteurs, des vents modérés qui ne les déchirent pas, et une base des nuages assez haute pour offrir une bande de travail utile. Cette vue montre ces quatre éléments pour juger la journée d'un coup d'œil."
         },
         {
-          "q": "Qu'est-ce que la hauteur de la couche limite et pourquoi est-elle importante ?",
-          "a": "C'est l'épaisseur d'air brassée par les thermiques ascendants — en pratique, le plafond jusqu'auquel un thermique peut vous porter avant que l'ascendance ne s'éteigne. Une couche limite plus haute signifie des montées plus hautes et plus de marge de transition entre les thermiques : c'est pourquoi c'est le chiffre phare du vol à voile."
+          "q": "Qu'est-ce que la hauteur de la couche limite et pourquoi est-elle importante\u00a0?",
+          "a": "C'est l'épaisseur d'air brassée par les thermiques ascendants — en pratique, le plafond jusqu'auquel un thermique peut vous porter avant que l'ascendance ne s'éteigne. Une couche limite plus haute signifie des montées plus hautes et plus de marge de transition entre les thermiques\u00a0: c'est pourquoi c'est le chiffre phare du vol à voile."
         },
         {
-          "q": "D'où proviennent les données de vol à voile ?",
+          "q": "D'où proviennent les données de vol à voile\u00a0?",
           "a": "La hauteur de la couche limite, le CAPE, l'indice de soulèvement et les vents en altitude sont calculés à partir de modèles numériques de prévision via Open-Meteo, dans le monde entier. C'est une estimation issue du modèle, mise à jour au fil de la journée — vérifiez toujours la prévision aéronautique et de site officielle avant de voler."
         }
       ]
     },
     "heatstress": {
       "intro": {
-        "lead": "La chaleur est dangereuse moins à cause du chiffre sur le thermomètre qu'à cause de ce qu'elle fait au corps — et cela dépend de l'humidité. Cette vue lit la température apparente (ressentie) et la température du thermomètre mouillé, le chiffre qui détermine dans quelle mesure la transpiration peut encore vous refroidir, et les fusionne en un niveau de stress thermique proche du WBGT, d'aucun à extrême. Le tout depuis Open-Meteo, partout dans le monde. Trois choses à vérifier :",
+        "lead": "La chaleur est dangereuse moins à cause du chiffre sur le thermomètre qu'à cause de ce qu'elle fait au corps — et cela dépend de l'humidité. Cette vue lit la température apparente (ressentie) et la température du thermomètre mouillé, le chiffre qui détermine dans quelle mesure la transpiration peut encore vous refroidir, et les fusionne en un niveau de stress thermique proche du WBGT, d'aucun à extrême. Le tout depuis Open-Meteo, partout dans le monde. Trois choses à vérifier\u00a0:",
         "groups": [
           {
             "label": "Ressenti vs thermomètre mouillé",
-            "text": "La température apparente intègre l'humidité, le vent et le soleil ; la température du thermomètre mouillé est la limite physiologique dure — le point au-delà duquel la transpiration ne peut plus refroidir le corps. Ensemble, elles disent comment la chaleur se ressent réellement et à quel point elle est risquée."
+            "text": "La température apparente intègre l'humidité, le vent et le soleil\u00a0; la température du thermomètre mouillé est la limite physiologique dure — le point au-delà duquel la transpiration ne peut plus refroidir le corps. Ensemble, elles disent comment la chaleur se ressent réellement et à quel point elle est risquée."
           },
           {
             "label": "Niveau heure par heure",
@@ -122,22 +122,22 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       },
       "faq": [
         {
-          "q": "Quelle est la différence entre température ressentie et température du thermomètre mouillé ?",
-          "a": "La température ressentie (apparente) est la chaleur perçue une fois l'humidité, le vent et le soleil intégrés — un indicateur de confort. La température du thermomètre mouillé est une limite physique : la température la plus basse que le corps peut atteindre par la transpiration dans l'humidité ambiante. Une forte humidité fait grimper le thermomètre mouillé et paralyse le refroidissement par la sueur, c'est pourquoi c'est elle, et non la température de l'air, qui détermine le vrai danger de la chaleur."
+          "q": "Quelle est la différence entre température ressentie et température du thermomètre mouillé\u00a0?",
+          "a": "La température ressentie (apparente) est la chaleur perçue une fois l'humidité, le vent et le soleil intégrés — un indicateur de confort. La température du thermomètre mouillé est une limite physique\u00a0: la température la plus basse que le corps peut atteindre par la transpiration dans l'humidité ambiante. Une forte humidité fait grimper le thermomètre mouillé et paralyse le refroidissement par la sueur, c'est pourquoi c'est elle, et non la température de l'air, qui détermine le vrai danger de la chaleur."
         },
         {
-          "q": "Que signifie le niveau de stress thermique ?",
+          "q": "Que signifie le niveau de stress thermique\u00a0?",
           "a": "C'est une échelle proche du WBGT allant d'aucun à extrême en passant par modéré, élevé et très élevé, dérivée principalement de la température du thermomètre mouillé (ou de la température ressentie lorsque le thermomètre mouillé est indisponible). Des niveaux plus élevés signifient que le corps évacue la chaleur moins efficacement, si bien que l'effort devient risqué plus tôt — chaque niveau s'accompagne de conseils de santé correspondants."
         },
         {
-          "q": "D'où proviennent les données de stress thermique ?",
+          "q": "D'où proviennent les données de stress thermique\u00a0?",
           "a": "Les températures apparente et du thermomètre mouillé, l'humidité et l'UV sont calculées à partir de modèles numériques de prévision via Open-Meteo, dans le monde entier, et le niveau de stress thermique en est dérivé. Le tout est une estimation issue du modèle, mise à jour au fil de la journée, et ne remplace pas les alertes de chaleur officielles."
         }
       ]
     },
     "farming": {
       "intro": {
-        "lead": "La météo agricole concerne la zone racinaire, pas seulement le ciel : la chaleur et l'humidité du sol, et le fait que la pluie suive ou non ce que la culture transpire. Cette vue lit la température et l'humidité du sol à plusieurs profondeurs, l'évapotranspiration de référence (ET0, la demande en eau de la culture) et les précipitations, puis calcule le bilan hydrique sur 7 jours — le tout depuis Open-Meteo, partout dans le monde. Trois choses à vérifier :",
+        "lead": "La météo agricole concerne la zone racinaire, pas seulement le ciel\u00a0: la chaleur et l'humidité du sol, et le fait que la pluie suive ou non ce que la culture transpire. Cette vue lit la température et l'humidité du sol à plusieurs profondeurs, l'évapotranspiration de référence (ET0, la demande en eau de la culture) et les précipitations, puis calcule le bilan hydrique sur 7 jours — le tout depuis Open-Meteo, partout dans le monde. Trois choses à vérifier\u00a0:",
         "groups": [
           {
             "label": "Profil du sol",
@@ -155,22 +155,22 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       },
       "faq": [
         {
-          "q": "Que m'apprennent la température et l'humidité du sol par profondeur ?",
-          "a": "Les couches de surface réagissent vite au soleil et à la pluie, tandis que les couches profondes (jusqu'à 81 cm) évoluent lentement et révèlent la vraie réserve en eau de la zone racinaire. La température du sol à la profondeur de semis décide de la germination ; l'humidité profonde vous dit de quelle marge la culture dispose avant de ressentir la sécheresse."
+          "q": "Que m'apprennent la température et l'humidité du sol par profondeur\u00a0?",
+          "a": "Les couches de surface réagissent vite au soleil et à la pluie, tandis que les couches profondes (jusqu'à 81 cm) évoluent lentement et révèlent la vraie réserve en eau de la zone racinaire. La température du sol à la profondeur de semis décide de la germination\u00a0; l'humidité profonde vous dit de quelle marge la culture dispose avant de ressentir la sécheresse."
         },
         {
-          "q": "Comment le bilan hydrique est-il calculé ?",
-          "a": "C'est le total des précipitations moins l'évapotranspiration de référence (ET0 FAO), cumulé sur la période de prévision de 7 jours. L'ET0 est la demande en eau de la culture issue du modèle météorologique ; quand la pluie reste en deçà, le bilan est négatif et le sol s'assèche, quand la pluie la dépasse, le bilan est positif et les champs se rechargent."
+          "q": "Comment le bilan hydrique est-il calculé\u00a0?",
+          "a": "C'est le total des précipitations moins l'évapotranspiration de référence (ET0 FAO), cumulé sur la période de prévision de 7 jours. L'ET0 est la demande en eau de la culture issue du modèle météorologique\u00a0; quand la pluie reste en deçà, le bilan est négatif et le sol s'assèche, quand la pluie la dépasse, le bilan est positif et les champs se rechargent."
         },
         {
-          "q": "Cela remplace-t-il l'observation de mes propres champs ?",
-          "a": "Non. C'est une estimation issue du modèle Open-Meteo — sol, ET0 et pluie pour la maille de grille du lieu, mise à jour au fil de la journée. Le type de sol local, la pente, le drainage et le stade de la culture modifient l'image réelle : servez-vous-en pour planifier et confirmez toujours sur le terrain."
+          "q": "Cela remplace-t-il l'observation de mes propres champs\u00a0?",
+          "a": "Non. C'est une estimation issue du modèle Open-Meteo — sol, ET0 et pluie pour la maille de grille du lieu, mise à jour au fil de la journée. Le type de sol local, la pente, le drainage et le stade de la culture modifient l'image réelle\u00a0: servez-vous-en pour planifier et confirmez toujours sur le terrain."
         }
       ]
     },
     "surf": {
       "intro": {
-        "lead": "La prévision surf lit le modèle marin pour un littoral et sépare les composantes de la mer qui comptent pour un surfeur : la houle propre à longue période qui forme des vagues rideables, le clapot de mer du vent posé par-dessus, et la température de l'eau qui détermine votre combinaison. Chaque valeur provient en direct du modèle marin d'Open-Meteo, dans le monde entier le long des côtes. Trois choses à vérifier :",
+        "lead": "La prévision surf lit le modèle marin pour un littoral et sépare les composantes de la mer qui comptent pour un surfeur\u00a0: la houle propre à longue période qui forme des vagues rideables, le clapot de mer du vent posé par-dessus, et la température de l'eau qui détermine votre combinaison. Chaque valeur provient en direct du modèle marin d'Open-Meteo, dans le monde entier le long des côtes. Trois choses à vérifier\u00a0:",
         "groups": [
           {
             "label": "Vagues et qualité",
@@ -188,16 +188,16 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       },
       "faq": [
         {
-          "q": "Qu'est-ce qui fait une bonne lecture de prévision surf ?",
-          "a": "Recherchez une hauteur de vague correcte associée à une longue période. Une houle de 1,5 m à 14 secondes donne un surf propre et puissant ; la même hauteur à 5 secondes est une mer du vent courte et désordonnée. La répartition houle contre mer du vent montre quelle part de la mer est de la houle organisée."
+          "q": "Qu'est-ce qui fait une bonne lecture de prévision surf\u00a0?",
+          "a": "Recherchez une hauteur de vague correcte associée à une longue période. Une houle de 1,5 m à 14 secondes donne un surf propre et puissant\u00a0; la même hauteur à 5 secondes est une mer du vent courte et désordonnée. La répartition houle contre mer du vent montre quelle part de la mer est de la houle organisée."
         },
         {
-          "q": "Quelle est la différence entre houle et mer du vent ?",
+          "q": "Quelle est la différence entre houle et mer du vent\u00a0?",
           "a": "La houle est une énergie à longue période qui a voyagé depuis des tempêtes lointaines et arrive sous forme de vagues propres et ordonnées — le bon surf. La mer du vent est un clapot courte période soulevé par le vent local par-dessus. Une part de houle plus élevée signifie des vagues plus propres et plus surfables."
         },
         {
-          "q": "D'où proviennent les données de surf ?",
-          "a": "La hauteur des vagues, la période, la houle, la mer du vent, la direction et la température de surface de la mer proviennent du modèle marin Open-Meteo, mis à jour au fil de la journée. Il couvre les littoraux et le large : les points à l'intérieur des terres n'affichent donc aucune donnée."
+          "q": "D'où proviennent les données de surf\u00a0?",
+          "a": "La hauteur des vagues, la période, la houle, la mer du vent, la direction et la température de surface de la mer proviennent du modèle marin Open-Meteo, mis à jour au fil de la journée. Il couvre les littoraux et le large\u00a0: les points à l'intérieur des terres n'affichent donc aucune donnée."
         }
       ]
     }

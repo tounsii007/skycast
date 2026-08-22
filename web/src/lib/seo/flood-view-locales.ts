@@ -364,7 +364,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
   },
   "fr": {
     "flood-risk": {
-      "lead": "La vue du risque de crue traduit le modèle hydrologique GloFAS en une lecture claire de la rivière qui traverse un lieu : à quel niveau elle s'écoule en ce moment, comment cela se compare à sa propre histoire, et si la prévision d'ensemble s'oriente vers des niveaux de crue. C'est une indication du modèle pour la vigilance précoce — jamais un substitut à une alerte officielle. Trois points à vérifier :",
+      "lead": "La vue du risque de crue traduit le modèle hydrologique GloFAS en une lecture claire de la rivière qui traverse un lieu\u00a0: à quel niveau elle s'écoule en ce moment, comment cela se compare à sa propre histoire, et si la prévision d'ensemble s'oriente vers des niveaux de crue. C'est une indication du modèle pour la vigilance précoce — jamais un substitut à une alerte officielle. Trois points à vérifier\u00a0:",
       "groups": [
         {
           "label": "Où en est la rivière",
@@ -381,7 +381,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
       ]
     },
     "river-weather": {
-      "lead": "La vue de l'état de la rivière montre à quel niveau s'écoule la rivière qui traverse un lieu, et comment cela se compare à son rythme normal au fil de l'année. Elle lit le modèle hydrologique GloFAS — les mêmes données que celles de la vue crue — mais sous l'angle de l'écoulement quotidien plutôt que du risque de crue. Trois points à vérifier :",
+      "lead": "La vue de l'état de la rivière montre à quel niveau s'écoule la rivière qui traverse un lieu, et comment cela se compare à son rythme normal au fil de l'année. Elle lit le modèle hydrologique GloFAS — les mêmes données que celles de la vue crue — mais sous l'angle de l'écoulement quotidien plutôt que du risque de crue. Trois points à vérifier\u00a0:",
       "groups": [
         {
           "label": "À quel niveau elle s'écoule",
@@ -393,7 +393,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
         },
         {
           "label": "Le rythme annuel",
-          "text": "Le régime du débit mois par mois issu de l'historique : quand surviennent les saisons de hautes eaux et de basses eaux pour cette rivière en particulier."
+          "text": "Le régime du débit mois par mois issu de l'historique\u00a0: quand surviennent les saisons de hautes eaux et de basses eaux pour cette rivière en particulier."
         }
       ]
     }
@@ -1459,29 +1459,29 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
   "fr": {
     "flood-risk": [
       {
-        "q": "Cela remplace-t-il les alertes de crue officielles ?",
+        "q": "Cela remplace-t-il les alertes de crue officielles\u00a0?",
         "a": "Non. Cette vue présente le débit simulé de la rivière issu du modèle GloFAS à titre de contexte et de vigilance précoce. Les alertes de crue officielles, les ordres d'évacuation et les décisions de sécurité relèvent toujours de votre autorité nationale des crues et de votre service de protection civile, et priment."
       },
       {
-        "q": "Comment le risque de crue est-il déterminé ?",
+        "q": "Comment le risque de crue est-il déterminé\u00a0?",
         "a": "Il compare la prévision d'ensemble à court terme aux niveaux de crue de référence de 2, 5 et 20 ans estimés à partir de l'historique pluri-décennal propre à la rivière. Un débit plausible atteignant un niveau de référence au cours du mois à venir fait monter la classe de risque."
       },
       {
-        "q": "Quels cours d'eau et quels lieux sont couverts ?",
+        "q": "Quels cours d'eau et quels lieux sont couverts\u00a0?",
         "a": "Tout lieu dans le monde disposant d'un lit modélisé à proximité. Les valeurs sont rattachées à la maille du chenal principal GloFAS la plus proche, de sorte qu'une localité située à quelques kilomètres d'une rivière obtient tout de même le débit de cette rivière."
       }
     ],
     "river-weather": [
       {
-        "q": "Qu'est-ce que le débit d'une rivière ?",
-        "a": "Le débit d'une rivière est le volume d'eau qui passe en un point chaque seconde, mesuré en mètres cubes par seconde (m³/s). Il augmente avec la pluie et la fonte des neiges et diminue lors des périodes sèches ; c'est donc une mesure directe du niveau de remplissage de la rivière."
+        "q": "Qu'est-ce que le débit d'une rivière\u00a0?",
+        "a": "Le débit d'une rivière est le volume d'eau qui passe en un point chaque seconde, mesuré en mètres cubes par seconde (m³/s). Il augmente avec la pluie et la fonte des neiges et diminue lors des périodes sèches\u00a0; c'est donc une mesure directe du niveau de remplissage de la rivière."
       },
       {
-        "q": "S'agit-il d'une station de jaugeage officielle ?",
+        "q": "S'agit-il d'une station de jaugeage officielle\u00a0?",
         "a": "Non. Les valeurs sont simulées par le modèle hydrologique GloFAS via Open-Meteo, et non relevées sur une station de jaugeage physique. Elles sont cohérentes dans le monde entier et mises à jour quotidiennement, mais pour les niveaux et les alertes officiels, consultez votre service hydrologique national."
       },
       {
-        "q": "Jusqu'où va la prévision ?",
+        "q": "Jusqu'où va la prévision\u00a0?",
         "a": "L'ensemble GloFAS porte jusqu'à environ sept mois. La vue montre en détail la dispersion à court terme et utilise l'horizon complet pour le régime saisonnier, l'incertitude s'élargissant à mesure que l'on regarde plus loin."
       }
     ]

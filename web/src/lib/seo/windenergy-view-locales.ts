@@ -4,7 +4,7 @@ import type { ViewIntroContent, ViewFaqItem } from "./view-seo";
 export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: ViewFaqItem[] }> = {
   "fr": {
     "intro": {
-      "lead": "L'énergie éolienne dépend avant tout du vent à hauteur de moyeu, et non au sol : le rotor d'une éolienne moderne se trouve à 100–180 m de hauteur, là où le vent est plus fort et plus régulier que la brise que l'on ressent. Cette vue lit la vitesse et la direction du vent à 10, 80, 120 et 180 m, puis fait passer le vent à hauteur de moyeu par la courbe de puissance d'une éolienne terrestre générique pour estimer un facteur de charge. Chaque valeur provient en direct d'Open-Meteo, partout dans le monde. Trois choses à vérifier :",
+      "lead": "L'énergie éolienne dépend avant tout du vent à hauteur de moyeu, et non au sol\u00a0: le rotor d'une éolienne moderne se trouve à 100–180 m de hauteur, là où le vent est plus fort et plus régulier que la brise que l'on ressent. Cette vue lit la vitesse et la direction du vent à 10, 80, 120 et 180 m, puis fait passer le vent à hauteur de moyeu par la courbe de puissance d'une éolienne terrestre générique pour estimer un facteur de charge. Chaque valeur provient en direct d'Open-Meteo, partout dans le monde. Trois choses à vérifier\u00a0:",
       "groups": [
         {
           "label": "Profil du vent selon l'altitude",
@@ -12,7 +12,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Courbe de puissance et facteur de charge",
-          "text": "Position du vent actuel à hauteur de moyeu sur la courbe de puissance d'une éolienne : rien en dessous de la vitesse de démarrage, une montée cubique abrupte jusqu'à la puissance nominale, la pleine puissance sur le plateau, et un arrêt au-delà de la vitesse de coupure."
+          "text": "Position du vent actuel à hauteur de moyeu sur la courbe de puissance d'une éolienne\u00a0: rien en dessous de la vitesse de démarrage, une montée cubique abrupte jusqu'à la puissance nominale, la pleine puissance sur le plateau, et un arrêt au-delà de la vitesse de coupure."
         },
         {
           "label": "Prévision de production",
@@ -22,15 +22,15 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     },
     "faq": [
       {
-        "q": "Qu'est-ce qu'un facteur de charge ?",
-        "a": "C'est la part de la puissance nominale d'une éolienne qu'elle produit réellement, compte tenu du vent. À 40 %, l'éolienne génère 40 % de son maximum. Il s'obtient en faisant passer le vent à hauteur de moyeu par une courbe de puissance générique : en dessous de ~3 m/s il n'y a rien, la production monte fortement jusqu'à la puissance nominale vers ~12 m/s, et au-delà de ~25 m/s l'éolienne s'arrête pour se protéger."
+        "q": "Qu'est-ce qu'un facteur de charge\u00a0?",
+        "a": "C'est la part de la puissance nominale d'une éolienne qu'elle produit réellement, compte tenu du vent. À 40 %, l'éolienne génère 40 % de son maximum. Il s'obtient en faisant passer le vent à hauteur de moyeu par une courbe de puissance générique\u00a0: en dessous de ~3 m/s il n'y a rien, la production monte fortement jusqu'à la puissance nominale vers ~12 m/s, et au-delà de ~25 m/s l'éolienne s'arrête pour se protéger."
       },
       {
-        "q": "Pourquoi utiliser le vent à 120 m plutôt qu'en surface ?",
+        "q": "Pourquoi utiliser le vent à 120 m plutôt qu'en surface\u00a0?",
         "a": "Le rotor d'une éolienne balaie environ 100 à 180 m de hauteur, là où le vent est nettement plus fort qu'au niveau de 10 m qu'affiche habituellement une application météo — car le frottement avec le sol ralentit le vent de surface. La puissance éolienne varie comme le cube de la vitesse, cette différence est donc décisive, c'est pourquoi cette vue lit le vent à hauteur de moyeu."
       },
       {
-        "q": "Est-ce lié à un parc éolien précis ?",
+        "q": "Est-ce lié à un parc éolien précis\u00a0?",
         "a": "Non — il s'agit de la courbe de puissance d'une éolienne terrestre moderne générique appliquée au vent modélisé à cet endroit, c'est donc un facteur de charge indicatif, et non la production d'une machine précise. Les éoliennes, la hauteur de moyeu et l'implantation d'un parc réel modifieraient les chiffres, mais le profil et la prévision montrent tout de même quand le vent est favorable."
       }
     ]
