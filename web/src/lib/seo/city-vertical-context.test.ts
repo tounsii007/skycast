@@ -263,4 +263,25 @@ describe("city vertical context — sun geometry prose", () => {
     expect(cityVerticalContext("ski", "de", { name: "Zermatt", lat: 46.0, countryCode: "CH" }))
       .toContain("Zermatt");
   });
+
+  it("never pairs \"between\" with a range that already says \"to\"", () => {
+    // {summerMonths} arrives as a finished range — "June to August" — so a template that frames it
+    // with "between" renders "between June to August". Live on 22.08.2026 that shipped on 3 of the
+    // 8 /heat-stress pages sampled (Shanghai, Guangzhou, Harbin); the other six {summerMonths}
+    // templates frame it correctly with "runs", "falls in" or "centres on". English only: all 33
+    // translations had already solved it by treating the range as a period noun ("über die Monate
+    // …", "i perioden …", "á tímabilinu …"), which is why only the source language was wrong.
+    const BETWEEN_TO = /\bbetween\s+[^,.;:]{1,28}?\s+to\s+/;
+    const bad: string[] = [];
+    for (const v of VIEWS) {
+      for (const lat of [48, -33, 19.1, 60, 23.44, -8]) {
+        for (const n of ["Alpha", "Beta", "Gamma", "Delta", "Epsilon", "Zeta"]) {
+          const t = cityVerticalContext(v, "en", place(n, lat))!;
+          const m = t.match(BETWEEN_TO);
+          if (m) bad.push(`${v}@${lat}: "${m[0]}…"`);
+        }
+      }
+    }
+    expect(bad.slice(0, 5)).toEqual([]);
+  });
 });

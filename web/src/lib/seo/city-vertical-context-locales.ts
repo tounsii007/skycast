@@ -34,7 +34,7 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
     heat: [
       "The heat season in {city} runs {summerMonths}, when the midday sun stands {maxElev}° high — the same geometry that loads the humid-heat indices above.",
       "At {lat} the warm half of the year falls in {summerMonths} and the sun peaks at {maxElev}°; heat stress is what that sun does to a body once humidity is added to it.",
-      "{city} accumulates its heat between {summerMonths}, with up to {maxDay} hours of daylight to do it in — and it is the nights that decide whether the body gets to recover.",
+      "{city} accumulates its heat from {summerMonths}, with up to {maxDay} hours of daylight to do it in — and it is the nights that decide whether the body gets to recover.",
     ],
     fire: [
       "The dry, fire-prone half of the year in {city} centres on {summerMonths}, when the sun reaches {maxElev}° and up to {maxDay} hours of daylight work on the fuel.",
