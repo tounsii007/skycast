@@ -51,9 +51,20 @@ const ROUTES = {
   "[lang]/weather/[...slug]": readFileSync(resolve(process.cwd(), "src/app/(intl)/[lang]/weather/[...slug]/page.tsx"), "utf8"),
 };
 
-describe.each(Object.entries(ROUTES))("%s builds its <title> from the label", (_name, src) => {
+describe.each(Object.entries(ROUTES))("%s builds its <title> from the label", (name, src) => {
   it("derives the label", () => {
-    expect(src).toMatch(/const label = cityLabelWithRegion\(r\.city\.name, r\.city, /);
+    // cityLabelWithRegion takes the name AS THIS PAGE WRITES IT. On the English tree the raw
+    // name IS that name, so passing it is correct there. On the localized tree it has to be the
+    // exonym — until v1.21.9 it was the raw name, and /de/weather/italy/rome/tomorrow shipped a
+    // <title> reading "Wetter Rome morgen" under an H1 reading "Wetter in Rom morgen".
+    //
+    // This assertion used to demand the raw name on BOTH routes, which is how it kept the defect
+    // in place while the sibling check above (CityWeather.tsx) already required the localized one.
+    expect(src).toMatch(
+      name.startsWith("[lang]")
+        ? /const label = cityLabelWithRegion\(cityLoc, r\.city, /
+        : /const label = cityLabelWithRegion\(r\.city\.name, r\.city, /,
+    );
   });
 
   it("no metaTitle call passes the raw name", () => {
