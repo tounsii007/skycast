@@ -118,13 +118,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Sturm in Hessen — Wind & Regen live",
+        title: "Sturm in Hessen – Wind & Regen live",
         label: "Sturm in Hessen",
-        metaTitle: "Sturm in Hessen — die windigsten Städte live",
+        metaTitle: "Sturm in Hessen – die windigsten Städte live",
         metaDesc: "Live-Wind-Ranking für Hessen: die windigsten Städte von der Rhein-Main-Ebene bis Nordhessen, nach Böen sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `In Hessen weht es gerade in ${d.city} am kräftigsten — ${round(d.value!)} km/h. Von der Rhein-Main-Ebene bis nach Nordhessen zeigt dieses Live-Ranking die ${d.count} windigsten Städte des Landes, jede Stunde neu sortiert.`
-          : "Wie stürmisch ist es zwischen Frankfurt, Kassel und dem Rheingau? Dieses Live-Ranking sortiert Hessens Städte nach Windgeschwindigkeit — sobald wieder Messwerte vorliegen.",
+          ? `In Hessen weht es gerade in ${d.city} am kräftigsten – ${round(d.value!)} km/h. Von der Rhein-Main-Ebene bis nach Nordhessen zeigt dieses Live-Ranking die ${d.count} windigsten Städte des Landes, jede Stunde neu sortiert.`
+          : "Wie stürmisch ist es zwischen Frankfurt, Kassel und dem Rheingau? Dieses Live-Ranking sortiert Hessens Städte nach Windgeschwindigkeit – sobald wieder Messwerte vorliegen.",
       },
       en: {
         title: "Storms in Hesse — Live Wind & Rain",
@@ -146,12 +146,12 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Hitze in Hessen — Live-Temperaturen",
+        title: "Hitze in Hessen – Live-Temperaturen",
         label: "Hitze in Hessen",
-        metaTitle: "Hitze in Hessen — die heißesten Städte live",
+        metaTitle: "Hitze in Hessen – die heißesten Städte live",
         metaDesc: "Live-Hitze-Ranking für Hessen: die heißesten Städte im Rhein-Main-Gebiet und darüber hinaus, nach Temperatur sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `Am heißesten ist es in Hessen zurzeit in ${d.city} mit ${round(d.value!)} °C. Ob im Rhein-Main-Kessel oder im Nordhessischen Bergland — hier stehen die ${d.count} wärmsten Städte des Landes, stündlich aktualisiert.`
+          ? `Am heißesten ist es in Hessen zurzeit in ${d.city} mit ${round(d.value!)} °C. Ob im Rhein-Main-Kessel oder im Nordhessischen Bergland – hier stehen die ${d.count} wärmsten Städte des Landes, stündlich aktualisiert.`
           : "Wo staut sich die Hitze in Hessen? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Frankfurt, Wiesbaden, Kassel & Co. nach Temperatur.",
       },
       en: {
@@ -175,13 +175,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Sturm in Bayern — Wind & Regen live",
+        title: "Sturm in Bayern – Wind & Regen live",
         label: "Sturm in Bayern",
-        metaTitle: "Sturm in Bayern — die windigsten Städte live",
+        metaTitle: "Sturm in Bayern – die windigsten Städte live",
         metaDesc: "Live-Wind-Ranking für Bayern: die stürmischsten Städte vom Alpenrand bis nach Franken, nach Böen sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `Bayerns windigste Stadt ist im Moment ${d.city} mit ${round(d.value!)} km/h. Vom Alpenrand bis nach Franken führt dieses Live-Ranking die ${d.count} stürmischsten Orte des Freistaats — stündlich neu berechnet.`
-          : "Föhnsturm am Alpenrand oder ruhige Donauebene? Dieses Live-Ranking reiht Bayerns Städte nach Wind — sobald wieder Daten hereinkommen.",
+          ? `Bayerns windigste Stadt ist im Moment ${d.city} mit ${round(d.value!)} km/h. Vom Alpenrand bis nach Franken führt dieses Live-Ranking die ${d.count} stürmischsten Orte des Freistaats – stündlich neu berechnet.`
+          : "Föhnsturm am Alpenrand oder ruhige Donauebene? Dieses Live-Ranking reiht Bayerns Städte nach Wind – sobald wieder Daten hereinkommen.",
       },
       en: {
         title: "Storms in Bavaria — Live Wind & Rain",
@@ -203,13 +203,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Hitze in Bayern — Live-Temperaturen",
+        title: "Hitze in Bayern – Live-Temperaturen",
         label: "Hitze in Bayern",
-        metaTitle: "Hitze in Bayern — die heißesten Städte live",
+        metaTitle: "Hitze in Bayern – die heißesten Städte live",
         metaDesc: "Live-Hitze-Ranking für Bayern: die heißesten Städte zwischen Alpenvorland, Donautal und Mainfranken, nach Temperatur sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
           ? `Im Freistaat glüht derzeit ${d.city} am stärksten: ${round(d.value!)} °C. Zwischen Alpenvorland, Donautal und Mainfranken zeigt dieses Live-Ranking die ${d.count} heißesten Städte Bayerns, jede Stunde aktualisiert.`
-          : "Wo wird es in Bayern am heißesten — im Maintal oder im Donauraum? Dieses Live-Ranking sortiert die Städte des Freistaats nach Temperatur, sobald Messwerte da sind.",
+          : "Wo wird es in Bayern am heißesten – im Maintal oder im Donauraum? Dieses Live-Ranking sortiert die Städte des Freistaats nach Temperatur, sobald Messwerte da sind.",
       },
       en: {
         title: "Heatwave in Bavaria — Live Temperatures",
@@ -232,12 +232,12 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: false,
     copy: {
       de: {
-        title: "Sturm in Berlin — Wind & Regen live",
+        title: "Sturm in Berlin – Wind & Regen live",
         label: "Sturm in Berlin",
-        metaTitle: "Sturm in Berlin — Wind & Regen live",
+        metaTitle: "Sturm in Berlin – Wind & Regen live",
         metaDesc: "Live-Wind-Überblick für die Hauptstadtregion Berlin: aktuelle Windgeschwindigkeiten, stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `In und um Berlin liegt ${d.city} beim Wind vorn — ${round(d.value!)} km/h. Dieses Live-Ranking behält die ${d.count} windigsten Messpunkte der Hauptstadtregion im Blick, stündlich aktualisiert.`
+          ? `In und um Berlin liegt ${d.city} beim Wind vorn – ${round(d.value!)} km/h. Dieses Live-Ranking behält die ${d.count} windigsten Messpunkte der Hauptstadtregion im Blick, stündlich aktualisiert.`
           : "Wie böig ist es gerade in der Hauptstadt? Dieses Live-Ranking verfolgt den Wind in Berlin und aktualisiert sich stündlich, sobald Messwerte vorliegen.",
       },
       en: {
@@ -260,9 +260,9 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: false,
     copy: {
       de: {
-        title: "Hitze in Berlin — Live-Temperaturen",
+        title: "Hitze in Berlin – Live-Temperaturen",
         label: "Hitze in Berlin",
-        metaTitle: "Hitze in Berlin — Live-Temperaturen",
+        metaTitle: "Hitze in Berlin – Live-Temperaturen",
         metaDesc: "Live-Temperaturen für die Hauptstadtregion Berlin: wie stark sich der Stadtkessel aufheizt, stündlich aktualisiert.",
         lead: (d) => d.city
           ? `In der Hauptstadtregion ist es derzeit in ${d.city} am heißesten: ${round(d.value!)} °C. Dieses Live-Ranking hält die ${d.count} wärmsten Messpunkte rund um Berlin fest, Stunde für Stunde.`
@@ -289,13 +289,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Sturm in NRW — Wind & Regen live",
+        title: "Sturm in NRW – Wind & Regen live",
         label: "Sturm in NRW",
-        metaTitle: "Sturm in Nordrhein-Westfalen — die windigsten Städte live",
+        metaTitle: "Sturm in Nordrhein-Westfalen – die windigsten Städte live",
         metaDesc: "Live-Wind-Ranking für Nordrhein-Westfalen: die windigsten Städte vom Rheinland übers Ruhrgebiet bis Westfalen, nach Böen sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `In Nordrhein-Westfalen pfeift der Wind aktuell in ${d.city} am heftigsten — ${round(d.value!)} km/h. Vom Rheinland übers Ruhrgebiet bis nach Westfalen listet dieses Live-Ranking die ${d.count} windigsten Städte, stündlich sortiert.`
-          : "Wie stürmisch ist es zwischen Rhein, Ruhr und Weser? Dieses Live-Ranking ordnet die Städte von NRW nach Windgeschwindigkeit — sobald wieder Daten vorliegen.",
+          ? `In Nordrhein-Westfalen pfeift der Wind aktuell in ${d.city} am heftigsten – ${round(d.value!)} km/h. Vom Rheinland übers Ruhrgebiet bis nach Westfalen listet dieses Live-Ranking die ${d.count} windigsten Städte, stündlich sortiert.`
+          : "Wie stürmisch ist es zwischen Rhein, Ruhr und Weser? Dieses Live-Ranking ordnet die Städte von NRW nach Windgeschwindigkeit – sobald wieder Daten vorliegen.",
       },
       en: {
         title: "Storms in North Rhine-Westphalia — Live Wind & Rain",
@@ -317,12 +317,12 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Hitze in NRW — Live-Temperaturen",
+        title: "Hitze in NRW – Live-Temperaturen",
         label: "Hitze in NRW",
-        metaTitle: "Hitze in Nordrhein-Westfalen — die heißesten Städte live",
+        metaTitle: "Hitze in Nordrhein-Westfalen – die heißesten Städte live",
         metaDesc: "Live-Hitze-Ranking für Nordrhein-Westfalen: die heißesten Städte von der Kölner Bucht übers Ruhrgebiet bis ins Münsterland, nach Temperatur sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `Am wärmsten ist es in NRW gerade in ${d.city} mit ${round(d.value!)} °C. Ob Kölner Bucht, Ruhrgebiet oder Münsterland — dieses Live-Ranking führt die ${d.count} heißesten Städte des Landes, stündlich aktualisiert.`
+          ? `Am wärmsten ist es in NRW gerade in ${d.city} mit ${round(d.value!)} °C. Ob Kölner Bucht, Ruhrgebiet oder Münsterland – dieses Live-Ranking führt die ${d.count} heißesten Städte des Landes, stündlich aktualisiert.`
           : "Wo staut sich die Hitze in Nordrhein-Westfalen? Dieses Live-Ranking sortiert Köln, Düsseldorf, Dortmund & Co. nach Temperatur, sobald Messwerte vorliegen.",
       },
       en: {
@@ -346,13 +346,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Sturm in Baden-Württemberg — Wind & Regen live",
+        title: "Sturm in Baden-Württemberg – Wind & Regen live",
         label: "Baden-Württemberg",
-        metaTitle: "Sturm in Baden-Württemberg — die windigsten Städte live",
+        metaTitle: "Sturm in Baden-Württemberg – die windigsten Städte live",
         metaDesc: "Live-Wind-Ranking für Baden-Württemberg: die windigsten Städte vom Oberrheingraben über den Schwarzwald bis zum Bodensee, nach Böen sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `Am kräftigsten bläst der Wind in Baden-Württemberg gerade in ${d.city} — ${round(d.value!)} km/h. Vom Oberrheingraben über den Schwarzwald bis zum Bodensee führt dieses Live-Ranking die ${d.count} windigsten Städte des Landes, stündlich neu sortiert.`
-          : "Wie stürmisch ist es zwischen Schwarzwald, Schwäbischer Alb und Bodensee? Dieses Live-Ranking ordnet Stuttgart, Karlsruhe, Freiburg & Co. nach Wind — sobald wieder Messwerte vorliegen.",
+          ? `Am kräftigsten bläst der Wind in Baden-Württemberg gerade in ${d.city} – ${round(d.value!)} km/h. Vom Oberrheingraben über den Schwarzwald bis zum Bodensee führt dieses Live-Ranking die ${d.count} windigsten Städte des Landes, stündlich neu sortiert.`
+          : "Wie stürmisch ist es zwischen Schwarzwald, Schwäbischer Alb und Bodensee? Dieses Live-Ranking ordnet Stuttgart, Karlsruhe, Freiburg & Co. nach Wind – sobald wieder Messwerte vorliegen.",
       },
       en: {
         title: "Storms in Baden-Württemberg — Live Wind & Rain",
@@ -374,13 +374,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Hitze in Baden-Württemberg — Live-Temperaturen",
+        title: "Hitze in Baden-Württemberg – Live-Temperaturen",
         label: "Baden-Württemberg",
-        metaTitle: "Hitze in Baden-Württemberg — die heißesten Städte live",
-        metaDesc: "Live-Hitze-Ranking für Baden-Württemberg: die heißesten Städte im Oberrheingraben — Deutschlands Wärmepol — und darüber hinaus, stündlich aktualisiert.",
+        metaTitle: "Hitze in Baden-Württemberg – die heißesten Städte live",
+        metaDesc: "Live-Hitze-Ranking für Baden-Württemberg: die heißesten Städte im Oberrheingraben – Deutschlands Wärmepol – und darüber hinaus, stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `Am heißesten wird es in Baden-Württemberg zurzeit in ${d.city} mit ${round(d.value!)} °C. Der Oberrheingraben zählt zu den wärmsten Ecken Deutschlands — hier stehen die ${d.count} heißesten Städte des Landes, stündlich aktualisiert.`
-          : "Wo staut sich die Hitze in Baden-Württemberg — im Oberrheingraben oder im Neckartal? Dieses Live-Ranking sortiert Stuttgart, Mannheim, Freiburg & Co. nach Temperatur, sobald Messwerte vorliegen.",
+          ? `Am heißesten wird es in Baden-Württemberg zurzeit in ${d.city} mit ${round(d.value!)} °C. Der Oberrheingraben zählt zu den wärmsten Ecken Deutschlands – hier stehen die ${d.count} heißesten Städte des Landes, stündlich aktualisiert.`
+          : "Wo staut sich die Hitze in Baden-Württemberg – im Oberrheingraben oder im Neckartal? Dieses Live-Ranking sortiert Stuttgart, Mannheim, Freiburg & Co. nach Temperatur, sobald Messwerte vorliegen.",
       },
       en: {
         title: "Heatwave in Baden-Württemberg — Live Temperatures",
@@ -402,13 +402,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Sturm in Brandenburg — Wind & Regen live",
+        title: "Sturm in Brandenburg – Wind & Regen live",
         label: "Brandenburg",
-        metaTitle: "Sturm in Brandenburg — die windigsten Städte live",
+        metaTitle: "Sturm in Brandenburg – die windigsten Städte live",
         metaDesc: "Live-Wind-Ranking für Brandenburg: die windigsten Städte rund um die Hauptstadt, vom Havelland bis in die Lausitz, nach Böen sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `Rund um die Hauptstadt liegt in Brandenburg aktuell ${d.city} beim Wind vorn — ${round(d.value!)} km/h. Vom Havelland über den Spreewald bis in die Lausitz führt dieses Live-Ranking die ${d.count} windigsten Städte der Mark, stündlich sortiert.`
-          : "Wie stürmisch ist es in der Mark Brandenburg? Dieses Live-Ranking ordnet Potsdam, Cottbus & Co. nach Windgeschwindigkeit — sobald wieder Messwerte vorliegen.",
+          ? `Rund um die Hauptstadt liegt in Brandenburg aktuell ${d.city} beim Wind vorn – ${round(d.value!)} km/h. Vom Havelland über den Spreewald bis in die Lausitz führt dieses Live-Ranking die ${d.count} windigsten Städte der Mark, stündlich sortiert.`
+          : "Wie stürmisch ist es in der Mark Brandenburg? Dieses Live-Ranking ordnet Potsdam, Cottbus & Co. nach Windgeschwindigkeit – sobald wieder Messwerte vorliegen.",
       },
       en: {
         title: "Storms in Brandenburg — Live Wind & Rain",
@@ -429,9 +429,9 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Hitze in Brandenburg — Live-Temperaturen",
+        title: "Hitze in Brandenburg – Live-Temperaturen",
         label: "Brandenburg",
-        metaTitle: "Hitze in Brandenburg — die heißesten Städte live",
+        metaTitle: "Hitze in Brandenburg – die heißesten Städte live",
         metaDesc: "Live-Hitze-Ranking für Brandenburg: die heißesten Städte der Mark, von der Seenlandschaft bis in die Lausitz, nach Temperatur sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
           ? `In der Mark Brandenburg glüht derzeit ${d.city} am stärksten: ${round(d.value!)} °C. Zwischen sandigen Kiefernwäldern und Seenlandschaft zeigt dieses Live-Ranking die ${d.count} heißesten Städte des Landes, stündlich aktualisiert.`
@@ -457,12 +457,12 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: false,
     copy: {
       de: {
-        title: "Sturm in Bremen — Wind & Regen live",
+        title: "Sturm in Bremen – Wind & Regen live",
         label: "Bremen",
-        metaTitle: "Sturm in Bremen — Wind & Regen live",
+        metaTitle: "Sturm in Bremen – Wind & Regen live",
         metaDesc: "Live-Wind-Überblick für das Land Bremen: aktuelle Windgeschwindigkeiten in Bremen und Bremerhaven, stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `In der Hansestadt-Region Bremen misst ${d.city} gerade die stärksten Böen — ${round(d.value!)} km/h. Dieses Live-Ranking behält die ${d.count} windigsten Messpunkte an der Weser im Blick, stündlich aktualisiert.`
+          ? `In der Hansestadt-Region Bremen misst ${d.city} gerade die stärksten Böen – ${round(d.value!)} km/h. Dieses Live-Ranking behält die ${d.count} windigsten Messpunkte an der Weser im Blick, stündlich aktualisiert.`
           : "Wie kräftig weht die Nordseeluft über Bremen und Bremerhaven? Dieses Live-Ranking verfolgt den Wind an der Weser und aktualisiert sich stündlich, sobald Messwerte vorliegen.",
       },
       en: {
@@ -484,9 +484,9 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: false,
     copy: {
       de: {
-        title: "Hitze in Bremen — Live-Temperaturen",
+        title: "Hitze in Bremen – Live-Temperaturen",
         label: "Bremen",
-        metaTitle: "Hitze in Bremen — Live-Temperaturen",
+        metaTitle: "Hitze in Bremen – Live-Temperaturen",
         metaDesc: "Live-Temperaturen für das Land Bremen: wie warm es in Bremen und Bremerhaven an der Weser wird, stündlich aktualisiert.",
         lead: (d) => d.city
           ? `In der Hansestadt-Region Bremen ist es zurzeit in ${d.city} am wärmsten: ${round(d.value!)} °C. Dieses Live-Ranking hält die ${d.count} wärmsten Messpunkte an der Weser fest, Stunde für Stunde.`
@@ -512,12 +512,12 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: false,
     copy: {
       de: {
-        title: "Sturm in Hamburg — Wind & Regen live",
+        title: "Sturm in Hamburg – Wind & Regen live",
         label: "Hamburg",
-        metaTitle: "Sturm in Hamburg — Wind & Regen live",
+        metaTitle: "Sturm in Hamburg – Wind & Regen live",
         metaDesc: "Live-Wind-Überblick für die Hansestadt Hamburg: aktuelle Windgeschwindigkeiten an Elbe, Hafen und Alster, stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `An Elbe und Alster ist es in Hamburg zurzeit in ${d.city} am stürmischsten — ${round(d.value!)} km/h. Dieses Live-Ranking behält die ${d.count} windigsten Messpunkte der Hansestadt im Blick, stündlich aktualisiert.`
+          ? `An Elbe und Alster ist es in Hamburg zurzeit in ${d.city} am stürmischsten – ${round(d.value!)} km/h. Dieses Live-Ranking behält die ${d.count} windigsten Messpunkte der Hansestadt im Blick, stündlich aktualisiert.`
           : "Wie kräftig fegt der Westwind über Hafen und Elbe? Dieses Live-Ranking verfolgt den Wind in Hamburg und aktualisiert sich stündlich, sobald Messwerte vorliegen.",
       },
       en: {
@@ -539,9 +539,9 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: false,
     copy: {
       de: {
-        title: "Hitze in Hamburg — Live-Temperaturen",
+        title: "Hitze in Hamburg – Live-Temperaturen",
         label: "Hamburg",
-        metaTitle: "Hitze in Hamburg — Live-Temperaturen",
+        metaTitle: "Hitze in Hamburg – Live-Temperaturen",
         metaDesc: "Live-Temperaturen für die Hansestadt Hamburg: wie stark sich die Stadt an Elbe und Alster aufheizt, stündlich aktualisiert.",
         lead: (d) => d.city
           ? `An Elbe und Alster klettert das Thermometer in Hamburg gerade in ${d.city} am höchsten: ${round(d.value!)} °C. Dieses Live-Ranking hält die ${d.count} wärmsten Messpunkte der Hansestadt fest, Stunde für Stunde.`
@@ -568,13 +568,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Sturm in Mecklenburg-Vorpommern — Wind & Regen live",
+        title: "Sturm in Mecklenburg-Vorpommern – Wind & Regen live",
         label: "Mecklenburg-Vorpommern",
-        metaTitle: "Sturm in Mecklenburg-Vorpommern — die windigsten Städte live",
+        metaTitle: "Sturm in Mecklenburg-Vorpommern – die windigsten Städte live",
         metaDesc: "Live-Wind-Ranking für Mecklenburg-Vorpommern: die windigsten Städte von der Ostseeküste bis zur Seenplatte, nach Böen sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `Zwischen Ostseeküste und Seenplatte weht der Wind in Mecklenburg-Vorpommern gerade in ${d.city} am heftigsten — ${round(d.value!)} km/h. Dieses Live-Ranking führt die ${d.count} windigsten Städte des Landes, stündlich sortiert.`
-          : "Wie kräftig drückt der Ostseewind auf Rügen, Usedom und das Binnenland? Dieses Live-Ranking ordnet Rostock, Schwerin & Co. nach Wind — sobald wieder Messwerte vorliegen.",
+          ? `Zwischen Ostseeküste und Seenplatte weht der Wind in Mecklenburg-Vorpommern gerade in ${d.city} am heftigsten – ${round(d.value!)} km/h. Dieses Live-Ranking führt die ${d.count} windigsten Städte des Landes, stündlich sortiert.`
+          : "Wie kräftig drückt der Ostseewind auf Rügen, Usedom und das Binnenland? Dieses Live-Ranking ordnet Rostock, Schwerin & Co. nach Wind – sobald wieder Messwerte vorliegen.",
       },
       en: {
         title: "Storms in Mecklenburg-Western Pomerania — Live Wind & Rain",
@@ -596,13 +596,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Hitze in Mecklenburg-Vorpommern — Live-Temperaturen",
+        title: "Hitze in Mecklenburg-Vorpommern – Live-Temperaturen",
         label: "Mecklenburg-Vorpommern",
-        metaTitle: "Hitze in Mecklenburg-Vorpommern — die heißesten Städte live",
+        metaTitle: "Hitze in Mecklenburg-Vorpommern – die heißesten Städte live",
         metaDesc: "Live-Hitze-Ranking für Mecklenburg-Vorpommern: die heißesten Städte zwischen Ostseeküste und Seenplatte, nach Temperatur sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `Zwischen Ostseeküste und Seenplatte ist es in Mecklenburg-Vorpommern gerade in ${d.city} am wärmsten: ${round(d.value!)} °C. Fern der kühlenden Brise staut sich im Binnenland die Wärme — hier die ${d.count} heißesten Städte, stündlich aktualisiert.`
-          : "Wo wird es in Mecklenburg-Vorpommern am heißesten — an der Küste oder im Binnenland? Dieses Live-Ranking sortiert Rostock, Schwerin & Co. nach Temperatur, sobald Messwerte vorliegen.",
+          ? `Zwischen Ostseeküste und Seenplatte ist es in Mecklenburg-Vorpommern gerade in ${d.city} am wärmsten: ${round(d.value!)} °C. Fern der kühlenden Brise staut sich im Binnenland die Wärme – hier die ${d.count} heißesten Städte, stündlich aktualisiert.`
+          : "Wo wird es in Mecklenburg-Vorpommern am heißesten – an der Küste oder im Binnenland? Dieses Live-Ranking sortiert Rostock, Schwerin & Co. nach Temperatur, sobald Messwerte vorliegen.",
       },
       en: {
         title: "Heatwave in Mecklenburg-Western Pomerania — Live Temperatures",
@@ -625,13 +625,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Sturm in Niedersachsen — Wind & Regen live",
+        title: "Sturm in Niedersachsen – Wind & Regen live",
         label: "Niedersachsen",
-        metaTitle: "Sturm in Niedersachsen — die windigsten Städte live",
+        metaTitle: "Sturm in Niedersachsen – die windigsten Städte live",
         metaDesc: "Live-Wind-Ranking für Niedersachsen: die windigsten Städte von der Nordseeküste über die Lüneburger Heide bis zum Harz, nach Böen sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `Von der Nordsee bis zum Harz führt in Niedersachsen gerade ${d.city} das Windfeld an — ${round(d.value!)} km/h. Zwischen Ostfriesland, Heide und Weserbergland listet dieses Live-Ranking die ${d.count} windigsten Städte, stündlich sortiert.`
-          : "Wie stürmisch ist es zwischen Nordseeküste, Lüneburger Heide und Harz? Dieses Live-Ranking ordnet Hannover, Braunschweig, Oldenburg & Co. nach Wind — sobald wieder Messwerte vorliegen.",
+          ? `Von der Nordsee bis zum Harz führt in Niedersachsen gerade ${d.city} das Windfeld an – ${round(d.value!)} km/h. Zwischen Ostfriesland, Heide und Weserbergland listet dieses Live-Ranking die ${d.count} windigsten Städte, stündlich sortiert.`
+          : "Wie stürmisch ist es zwischen Nordseeküste, Lüneburger Heide und Harz? Dieses Live-Ranking ordnet Hannover, Braunschweig, Oldenburg & Co. nach Wind – sobald wieder Messwerte vorliegen.",
       },
       en: {
         title: "Storms in Lower Saxony — Live Wind & Rain",
@@ -653,12 +653,12 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Hitze in Niedersachsen — Live-Temperaturen",
+        title: "Hitze in Niedersachsen – Live-Temperaturen",
         label: "Niedersachsen",
-        metaTitle: "Hitze in Niedersachsen — die heißesten Städte live",
+        metaTitle: "Hitze in Niedersachsen – die heißesten Städte live",
         metaDesc: "Live-Hitze-Ranking für Niedersachsen: die heißesten Städte von der Küste bis zum Harzrand, nach Temperatur sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `Am heißesten ist es in Niedersachsen gerade in ${d.city} mit ${round(d.value!)} °C. Ob Emsland, Lüneburger Heide oder Weserbergland — dieses Live-Ranking führt die ${d.count} wärmsten Städte des Landes, stündlich aktualisiert.`
+          ? `Am heißesten ist es in Niedersachsen gerade in ${d.city} mit ${round(d.value!)} °C. Ob Emsland, Lüneburger Heide oder Weserbergland – dieses Live-Ranking führt die ${d.count} wärmsten Städte des Landes, stündlich aktualisiert.`
           : "Wo staut sich die Hitze in Niedersachsen? Dieses Live-Ranking sortiert Hannover, Braunschweig, Osnabrück & Co. nach Temperatur, sobald Messwerte vorliegen.",
       },
       en: {
@@ -682,13 +682,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Sturm in Rheinland-Pfalz — Wind & Regen live",
+        title: "Sturm in Rheinland-Pfalz – Wind & Regen live",
         label: "Rheinland-Pfalz",
-        metaTitle: "Sturm in Rheinland-Pfalz — die windigsten Städte live",
+        metaTitle: "Sturm in Rheinland-Pfalz – die windigsten Städte live",
         metaDesc: "Live-Wind-Ranking für Rheinland-Pfalz: die windigsten Städte entlang von Rhein und Mosel, über Eifel, Hunsrück und Pfälzerwald, nach Böen sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `Entlang von Rhein und Mosel ist ${d.city} in Rheinland-Pfalz aktuell am windigsten — ${round(d.value!)} km/h. Über Eifel, Hunsrück und Pfälzerwald führt dieses Live-Ranking die ${d.count} windigsten Städte des Landes, stündlich sortiert.`
-          : "Wie stürmisch ist es zwischen Eifel, Mosel und Pfälzerwald? Dieses Live-Ranking ordnet Mainz, Koblenz, Trier & Co. nach Wind — sobald wieder Messwerte vorliegen.",
+          ? `Entlang von Rhein und Mosel ist ${d.city} in Rheinland-Pfalz aktuell am windigsten – ${round(d.value!)} km/h. Über Eifel, Hunsrück und Pfälzerwald führt dieses Live-Ranking die ${d.count} windigsten Städte des Landes, stündlich sortiert.`
+          : "Wie stürmisch ist es zwischen Eifel, Mosel und Pfälzerwald? Dieses Live-Ranking ordnet Mainz, Koblenz, Trier & Co. nach Wind – sobald wieder Messwerte vorliegen.",
       },
       en: {
         title: "Storms in Rhineland-Palatinate — Live Wind & Rain",
@@ -710,13 +710,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Hitze in Rheinland-Pfalz — Live-Temperaturen",
+        title: "Hitze in Rheinland-Pfalz – Live-Temperaturen",
         label: "Rheinland-Pfalz",
-        metaTitle: "Hitze in Rheinland-Pfalz — die heißesten Städte live",
+        metaTitle: "Hitze in Rheinland-Pfalz – die heißesten Städte live",
         metaDesc: "Live-Hitze-Ranking für Rheinland-Pfalz: die heißesten Städte in den Weinlagen von Rhein und Mosel und darüber hinaus, nach Temperatur sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `In den Weinlagen von Rhein und Mosel wird es in Rheinland-Pfalz gerade in ${d.city} am heißesten: ${round(d.value!)} °C. Die geschützten Flusstäler zählen zu den wärmsten Ecken — hier die ${d.count} heißesten Städte, stündlich aktualisiert.`
-          : "Wo staut sich die Hitze in Rheinland-Pfalz — im Rheintal oder an der Mosel? Dieses Live-Ranking sortiert Mainz, Ludwigshafen, Koblenz & Co. nach Temperatur, sobald Messwerte vorliegen.",
+          ? `In den Weinlagen von Rhein und Mosel wird es in Rheinland-Pfalz gerade in ${d.city} am heißesten: ${round(d.value!)} °C. Die geschützten Flusstäler zählen zu den wärmsten Ecken – hier die ${d.count} heißesten Städte, stündlich aktualisiert.`
+          : "Wo staut sich die Hitze in Rheinland-Pfalz – im Rheintal oder an der Mosel? Dieses Live-Ranking sortiert Mainz, Ludwigshafen, Koblenz & Co. nach Temperatur, sobald Messwerte vorliegen.",
       },
       en: {
         title: "Heatwave in Rhineland-Palatinate — Live Temperatures",
@@ -738,13 +738,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Sturm in Saarland — Wind & Regen live",
+        title: "Sturm in Saarland – Wind & Regen live",
         label: "Saarland",
-        metaTitle: "Sturm im Saarland — die windigsten Städte live",
+        metaTitle: "Sturm im Saarland – die windigsten Städte live",
         metaDesc: "Live-Wind-Ranking für das Saarland: die windigsten Städte im kleinsten Flächenland, entlang der Saar und an der französischen Grenze, nach Böen sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `Im Saarland pfeift der Wind derzeit in ${d.city} am stärksten — ${round(d.value!)} km/h. Zwischen Saartal und französischer Grenze führt dieses Live-Ranking die ${d.count} windigsten Städte des Landes, stündlich sortiert.`
-          : "Wie stürmisch ist es im Saarland? Dieses Live-Ranking ordnet Saarbrücken, Neunkirchen & Co. nach Windgeschwindigkeit — sobald wieder Messwerte vorliegen.",
+          ? `Im Saarland pfeift der Wind derzeit in ${d.city} am stärksten – ${round(d.value!)} km/h. Zwischen Saartal und französischer Grenze führt dieses Live-Ranking die ${d.count} windigsten Städte des Landes, stündlich sortiert.`
+          : "Wie stürmisch ist es im Saarland? Dieses Live-Ranking ordnet Saarbrücken, Neunkirchen & Co. nach Windgeschwindigkeit – sobald wieder Messwerte vorliegen.",
       },
       en: {
         title: "Storms in Saarland — Live Wind & Rain",
@@ -765,12 +765,12 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Hitze in Saarland — Live-Temperaturen",
+        title: "Hitze in Saarland – Live-Temperaturen",
         label: "Saarland",
-        metaTitle: "Hitze im Saarland — die heißesten Städte live",
+        metaTitle: "Hitze im Saarland – die heißesten Städte live",
         metaDesc: "Live-Hitze-Ranking für das Saarland: die heißesten Städte im Saartal und an der französischen Grenze, nach Temperatur sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `Am wärmsten ist es im Saarland gerade in ${d.city} mit ${round(d.value!)} °C. Im geschützten Saartal staut sich die Wärme — hier stehen die ${d.count} heißesten Städte des Landes, stündlich aktualisiert.`
+          ? `Am wärmsten ist es im Saarland gerade in ${d.city} mit ${round(d.value!)} °C. Im geschützten Saartal staut sich die Wärme – hier stehen die ${d.count} heißesten Städte des Landes, stündlich aktualisiert.`
           : "Wo wird es im Saarland am heißesten? Dieses Live-Ranking sortiert Saarbrücken, Homburg & Co. nach Temperatur, sobald Messwerte vorliegen.",
       },
       en: {
@@ -794,13 +794,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Sturm in Sachsen — Wind & Regen live",
+        title: "Sturm in Sachsen – Wind & Regen live",
         label: "Sachsen",
-        metaTitle: "Sturm in Sachsen — die windigsten Städte live",
+        metaTitle: "Sturm in Sachsen – die windigsten Städte live",
         metaDesc: "Live-Wind-Ranking für Sachsen: die windigsten Städte vom Erzgebirge über das Elbtal bis ins Vogtland, nach Böen sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `Vom Erzgebirge bis ins Elbtal liegt in Sachsen aktuell ${d.city} beim Wind vorn — ${round(d.value!)} km/h. Zwischen Vogtland und Oberlausitz führt dieses Live-Ranking die ${d.count} windigsten Städte des Freistaats, stündlich sortiert.`
-          : "Wie stürmisch ist es zwischen Erzgebirgskamm, Elbtal und Oberlausitz? Dieses Live-Ranking ordnet Leipzig, Dresden, Chemnitz & Co. nach Wind — sobald wieder Messwerte vorliegen.",
+          ? `Vom Erzgebirge bis ins Elbtal liegt in Sachsen aktuell ${d.city} beim Wind vorn – ${round(d.value!)} km/h. Zwischen Vogtland und Oberlausitz führt dieses Live-Ranking die ${d.count} windigsten Städte des Freistaats, stündlich sortiert.`
+          : "Wie stürmisch ist es zwischen Erzgebirgskamm, Elbtal und Oberlausitz? Dieses Live-Ranking ordnet Leipzig, Dresden, Chemnitz & Co. nach Wind – sobald wieder Messwerte vorliegen.",
       },
       en: {
         title: "Storms in Saxony — Live Wind & Rain",
@@ -822,13 +822,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Hitze in Sachsen — Live-Temperaturen",
+        title: "Hitze in Sachsen – Live-Temperaturen",
         label: "Sachsen",
-        metaTitle: "Hitze in Sachsen — die heißesten Städte live",
+        metaTitle: "Hitze in Sachsen – die heißesten Städte live",
         metaDesc: "Live-Hitze-Ranking für Sachsen: die heißesten Städte im Elbtal, im Leipziger Tiefland und darüber hinaus, nach Temperatur sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `Vom Elbtal bis ins Vogtland glüht in Sachsen derzeit ${d.city} am stärksten: ${round(d.value!)} °C. Im Leipziger Tiefland und im Dresdner Elbtal staut sich die Wärme — hier die ${d.count} heißesten Städte, stündlich aktualisiert.`
-          : "Wo wird es in Sachsen am heißesten — im Elbtal oder im Leipziger Tiefland? Dieses Live-Ranking sortiert Leipzig, Dresden, Chemnitz & Co. nach Temperatur, sobald Messwerte vorliegen.",
+          ? `Vom Elbtal bis ins Vogtland glüht in Sachsen derzeit ${d.city} am stärksten: ${round(d.value!)} °C. Im Leipziger Tiefland und im Dresdner Elbtal staut sich die Wärme – hier die ${d.count} heißesten Städte, stündlich aktualisiert.`
+          : "Wo wird es in Sachsen am heißesten – im Elbtal oder im Leipziger Tiefland? Dieses Live-Ranking sortiert Leipzig, Dresden, Chemnitz & Co. nach Temperatur, sobald Messwerte vorliegen.",
       },
       en: {
         title: "Heatwave in Saxony — Live Temperatures",
@@ -851,13 +851,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Sturm in Sachsen-Anhalt — Wind & Regen live",
+        title: "Sturm in Sachsen-Anhalt – Wind & Regen live",
         label: "Sachsen-Anhalt",
-        metaTitle: "Sturm in Sachsen-Anhalt — die windigsten Städte live",
+        metaTitle: "Sturm in Sachsen-Anhalt – die windigsten Städte live",
         metaDesc: "Live-Wind-Ranking für Sachsen-Anhalt: die windigsten Städte zwischen Harz, Börde und Elbe, nach Böen sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `Zwischen Harz und Elbe ist es in Sachsen-Anhalt gerade in ${d.city} am stürmischsten — ${round(d.value!)} km/h. Von der Magdeburger Börde bis ins Saaletal führt dieses Live-Ranking die ${d.count} windigsten Städte des Landes, stündlich sortiert.`
-          : "Wie stürmisch ist es zwischen Harz, Börde und Elbe? Dieses Live-Ranking ordnet Halle, Magdeburg & Co. nach Windgeschwindigkeit — sobald wieder Messwerte vorliegen.",
+          ? `Zwischen Harz und Elbe ist es in Sachsen-Anhalt gerade in ${d.city} am stürmischsten – ${round(d.value!)} km/h. Von der Magdeburger Börde bis ins Saaletal führt dieses Live-Ranking die ${d.count} windigsten Städte des Landes, stündlich sortiert.`
+          : "Wie stürmisch ist es zwischen Harz, Börde und Elbe? Dieses Live-Ranking ordnet Halle, Magdeburg & Co. nach Windgeschwindigkeit – sobald wieder Messwerte vorliegen.",
       },
       en: {
         title: "Storms in Saxony-Anhalt — Live Wind & Rain",
@@ -879,12 +879,12 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Hitze in Sachsen-Anhalt — Live-Temperaturen",
+        title: "Hitze in Sachsen-Anhalt – Live-Temperaturen",
         label: "Sachsen-Anhalt",
-        metaTitle: "Hitze in Sachsen-Anhalt — die heißesten Städte live",
+        metaTitle: "Hitze in Sachsen-Anhalt – die heißesten Städte live",
         metaDesc: "Live-Hitze-Ranking für Sachsen-Anhalt: die heißesten Städte in der Magdeburger Börde und im Saaletal, nach Temperatur sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `In der Magdeburger Börde und im Saaletal ist es in Sachsen-Anhalt gerade in ${d.city} am heißesten: ${round(d.value!)} °C. Im Regenschatten des Harzes staut sich die Wärme — hier die ${d.count} heißesten Städte, stündlich aktualisiert.`
+          ? `In der Magdeburger Börde und im Saaletal ist es in Sachsen-Anhalt gerade in ${d.city} am heißesten: ${round(d.value!)} °C. Im Regenschatten des Harzes staut sich die Wärme – hier die ${d.count} heißesten Städte, stündlich aktualisiert.`
           : "Wo staut sich die Hitze in Sachsen-Anhalt? Dieses Live-Ranking sortiert Halle, Magdeburg, Dessau & Co. nach Temperatur, sobald Messwerte vorliegen.",
       },
       en: {
@@ -907,13 +907,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Sturm in Schleswig-Holstein — Wind & Regen live",
+        title: "Sturm in Schleswig-Holstein – Wind & Regen live",
         label: "Schleswig-Holstein",
-        metaTitle: "Sturm in Schleswig-Holstein — die windigsten Städte live",
+        metaTitle: "Sturm in Schleswig-Holstein – die windigsten Städte live",
         metaDesc: "Live-Wind-Ranking für Schleswig-Holstein: die windigsten Städte zwischen Nord- und Ostsee, im windreichsten Land Deutschlands, nach Böen sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `Zwischen Nord- und Ostsee weht es in Schleswig-Holstein aktuell in ${d.city} am kräftigsten — ${round(d.value!)} km/h. Im windreichsten Land Deutschlands führt dieses Live-Ranking die ${d.count} windigsten Städte, stündlich sortiert.`
-          : "Wie kräftig fegt der Wind zwischen den beiden Meeren? Dieses Live-Ranking ordnet Kiel, Lübeck, Flensburg & Co. nach Windgeschwindigkeit — sobald wieder Messwerte vorliegen.",
+          ? `Zwischen Nord- und Ostsee weht es in Schleswig-Holstein aktuell in ${d.city} am kräftigsten – ${round(d.value!)} km/h. Im windreichsten Land Deutschlands führt dieses Live-Ranking die ${d.count} windigsten Städte, stündlich sortiert.`
+          : "Wie kräftig fegt der Wind zwischen den beiden Meeren? Dieses Live-Ranking ordnet Kiel, Lübeck, Flensburg & Co. nach Windgeschwindigkeit – sobald wieder Messwerte vorliegen.",
       },
       en: {
         title: "Storms in Schleswig-Holstein — Live Wind & Rain",
@@ -934,13 +934,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Hitze in Schleswig-Holstein — Live-Temperaturen",
+        title: "Hitze in Schleswig-Holstein – Live-Temperaturen",
         label: "Schleswig-Holstein",
-        metaTitle: "Hitze in Schleswig-Holstein — die heißesten Städte live",
+        metaTitle: "Hitze in Schleswig-Holstein – die heißesten Städte live",
         metaDesc: "Live-Hitze-Ranking für Schleswig-Holstein: die heißesten Städte zwischen Nord- und Ostsee, nach Temperatur sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `Zwischen den beiden Meeren ist es in Schleswig-Holstein aktuell in ${d.city} am wärmsten: ${round(d.value!)} °C. Wo die Seebrise nachlässt, klettert das Thermometer — hier die ${d.count} heißesten Städte, stündlich aktualisiert.`
-          : "Wo wird es in Schleswig-Holstein am heißesten — an der Küste oder im Binnenland? Dieses Live-Ranking sortiert Kiel, Lübeck, Flensburg & Co. nach Temperatur, sobald Messwerte vorliegen.",
+          ? `Zwischen den beiden Meeren ist es in Schleswig-Holstein aktuell in ${d.city} am wärmsten: ${round(d.value!)} °C. Wo die Seebrise nachlässt, klettert das Thermometer – hier die ${d.count} heißesten Städte, stündlich aktualisiert.`
+          : "Wo wird es in Schleswig-Holstein am heißesten – an der Küste oder im Binnenland? Dieses Live-Ranking sortiert Kiel, Lübeck, Flensburg & Co. nach Temperatur, sobald Messwerte vorliegen.",
       },
       en: {
         title: "Heatwave in Schleswig-Holstein — Live Temperatures",
@@ -963,13 +963,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Sturm in Thüringen — Wind & Regen live",
+        title: "Sturm in Thüringen – Wind & Regen live",
         label: "Thüringen",
-        metaTitle: "Sturm in Thüringen — die windigsten Städte live",
+        metaTitle: "Sturm in Thüringen – die windigsten Städte live",
         metaDesc: "Live-Wind-Ranking für Thüringen: die windigsten Städte vom Thüringer Wald bis ins Saaletal, nach Böen sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `Im grünen Herzen Deutschlands ist ${d.city} in Thüringen zurzeit am windigsten — ${round(d.value!)} km/h. Vom Thüringer Wald bis ins Thüringer Becken führt dieses Live-Ranking die ${d.count} windigsten Städte, stündlich sortiert.`
-          : "Wie stürmisch ist es zwischen Thüringer Wald und Saaletal? Dieses Live-Ranking ordnet Erfurt, Jena, Gera & Co. nach Wind — sobald wieder Messwerte vorliegen.",
+          ? `Im grünen Herzen Deutschlands ist ${d.city} in Thüringen zurzeit am windigsten – ${round(d.value!)} km/h. Vom Thüringer Wald bis ins Thüringer Becken führt dieses Live-Ranking die ${d.count} windigsten Städte, stündlich sortiert.`
+          : "Wie stürmisch ist es zwischen Thüringer Wald und Saaletal? Dieses Live-Ranking ordnet Erfurt, Jena, Gera & Co. nach Wind – sobald wieder Messwerte vorliegen.",
       },
       en: {
         title: "Storms in Thuringia — Live Wind & Rain",
@@ -991,13 +991,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Hitze in Thüringen — Live-Temperaturen",
+        title: "Hitze in Thüringen – Live-Temperaturen",
         label: "Thüringen",
-        metaTitle: "Hitze in Thüringen — die heißesten Städte live",
+        metaTitle: "Hitze in Thüringen – die heißesten Städte live",
         metaDesc: "Live-Hitze-Ranking für Thüringen: die heißesten Städte im Thüringer Becken und im Saaletal, nach Temperatur sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `Im grünen Herzen Deutschlands ist ${d.city} in Thüringen zurzeit am heißesten: ${round(d.value!)} °C. Im trockenen Thüringer Becken staut sich die Wärme — hier die ${d.count} heißesten Städte, stündlich aktualisiert.`
-          : "Wo staut sich die Hitze in Thüringen — im Becken oder im Saaletal? Dieses Live-Ranking sortiert Erfurt, Jena, Gera & Co. nach Temperatur, sobald Messwerte vorliegen.",
+          ? `Im grünen Herzen Deutschlands ist ${d.city} in Thüringen zurzeit am heißesten: ${round(d.value!)} °C. Im trockenen Thüringer Becken staut sich die Wärme – hier die ${d.count} heißesten Städte, stündlich aktualisiert.`
+          : "Wo staut sich die Hitze in Thüringen – im Becken oder im Saaletal? Dieses Live-Ranking sortiert Erfurt, Jena, Gera & Co. nach Temperatur, sobald Messwerte vorliegen.",
       },
       en: {
         title: "Heatwave in Thuringia — Live Temperatures",
@@ -1022,12 +1022,12 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       nl: {
-        title: "Storm in Noord-Holland — wind & regen live",
+        title: "Storm in Noord-Holland – wind & regen live",
         label: "Noord-Holland",
-        metaTitle: "Storm in Noord-Holland — de winderigste steden live",
+        metaTitle: "Storm in Noord-Holland – de winderigste steden live",
         metaDesc: "Live windranglijst voor Noord-Holland: de winderigste steden van de Noordzeekust tot het IJsselmeer, gesorteerd op windstoten en elk uur bijgewerkt.",
         lead: (d) => d.city
-          ? `In Noord-Holland waait het nu het hardst in ${d.city} — ${round(d.value!)} km/u. Van de Noordzeekust tot het IJsselmeer toont deze live ranglijst de ${d.count} winderigste steden van de provincie, elk uur opnieuw gesorteerd.`
+          ? `In Noord-Holland waait het nu het hardst in ${d.city} – ${round(d.value!)} km/u. Van de Noordzeekust tot het IJsselmeer toont deze live ranglijst de ${d.count} winderigste steden van de provincie, elk uur opnieuw gesorteerd.`
           : "Hoe stormachtig is het tussen de Noordzeekust, Amsterdam en de Kop van Noord-Holland? Deze live ranglijst rangschikt de steden op windsnelheid zodra er weer metingen zijn.",
       },
       en: {
@@ -1040,12 +1040,12 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "How stormy is it between the North Sea coast, Amsterdam and the northern tip of North Holland? This live ranking orders the cities by wind speed once readings come in.",
       },
       de: {
-        title: "Sturm in Noord-Holland — Wind & Regen live",
+        title: "Sturm in Noord-Holland – Wind & Regen live",
         label: "Noord-Holland",
-        metaTitle: "Sturm in Noord-Holland — die windigsten Städte live",
+        metaTitle: "Sturm in Noord-Holland – die windigsten Städte live",
         metaDesc: "Live-Wind-Ranking für Noord-Holland: die windigsten Städte von der Nordseeküste bis zum IJsselmeer, nach Böen sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `In Noord-Holland weht es gerade in ${d.city} am kräftigsten — ${round(d.value!)} km/h. Von der Nordseeküste bis zum IJsselmeer zeigt dieses Live-Ranking die ${d.count} windigsten Städte der Provinz, stündlich neu sortiert.`
+          ? `In Noord-Holland weht es gerade in ${d.city} am kräftigsten – ${round(d.value!)} km/h. Von der Nordseeküste bis zum IJsselmeer zeigt dieses Live-Ranking die ${d.count} windigsten Städte der Provinz, stündlich neu sortiert.`
           : "Wie stürmisch ist es zwischen Nordseeküste, Amsterdam und der Kop van Noord-Holland? Dieses Live-Ranking ordnet die Städte nach Wind, sobald wieder Messwerte vorliegen.",
       },
     },
@@ -1060,13 +1060,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       nl: {
-        title: "Hitte in Noord-Holland — live temperaturen",
+        title: "Hitte in Noord-Holland – live temperaturen",
         label: "Noord-Holland",
-        metaTitle: "Hitte in Noord-Holland — de heetste steden live",
+        metaTitle: "Hitte in Noord-Holland – de heetste steden live",
         metaDesc: "Live hitteranglijst voor Noord-Holland: de heetste steden van Amsterdam tot achter de duinen, gesorteerd op temperatuur en elk uur bijgewerkt.",
         lead: (d) => d.city
           ? `Het heetst is het in Noord-Holland nu in ${d.city} met ${round(d.value!)} °C. Van het Amsterdamse stadshart tot achter de duinen zet deze live ranglijst de ${d.count} warmste steden op een rij, elk uur bijgewerkt.`
-          : "Waar loopt de hitte in Noord-Holland het hoogst op — in de stad of in het binnenland? Zodra er metingen zijn, sorteert deze live ranglijst de steden op temperatuur.",
+          : "Waar loopt de hitte in Noord-Holland het hoogst op – in de stad of in het binnenland? Zodra er metingen zijn, sorteert deze live ranglijst de steden op temperatuur.",
       },
       en: {
         title: "Heatwave in North Holland — Live Temperatures",
@@ -1078,13 +1078,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where does North Holland get hottest — the city or inland? Once readings arrive, this live ranking orders the cities by temperature.",
       },
       de: {
-        title: "Hitze in Noord-Holland — Live-Temperaturen",
+        title: "Hitze in Noord-Holland – Live-Temperaturen",
         label: "Noord-Holland",
-        metaTitle: "Hitze in Noord-Holland — die heißesten Städte live",
+        metaTitle: "Hitze in Noord-Holland – die heißesten Städte live",
         metaDesc: "Live-Hitze-Ranking für Noord-Holland: die heißesten Städte von Amsterdam bis hinter die Dünen, nach Temperatur sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
           ? `Am heißesten ist es in Noord-Holland gerade in ${d.city} mit ${round(d.value!)} °C. Vom Herzen Amsterdams bis hinter die Dünen führt dieses Live-Ranking die ${d.count} wärmsten Städte der Provinz, stündlich aktualisiert.`
-          : "Wo wird es in Noord-Holland am heißesten — in der Stadt oder im Binnenland? Dieses Live-Ranking sortiert die Städte nach Temperatur, sobald Messwerte vorliegen.",
+          : "Wo wird es in Noord-Holland am heißesten – in der Stadt oder im Binnenland? Dieses Live-Ranking sortiert die Städte nach Temperatur, sobald Messwerte vorliegen.",
       },
     },
   },
@@ -1099,12 +1099,12 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       nl: {
-        title: "Storm in Zuid-Holland — wind & regen live",
+        title: "Storm in Zuid-Holland – wind & regen live",
         label: "Zuid-Holland",
-        metaTitle: "Storm in Zuid-Holland — de winderigste steden live",
+        metaTitle: "Storm in Zuid-Holland – de winderigste steden live",
         metaDesc: "Live windranglijst voor Zuid-Holland: de winderigste steden van de Randstad, van Rotterdam en Den Haag tot de Noordzeekust, elk uur bijgewerkt.",
         lead: (d) => d.city
-          ? `In Zuid-Holland staat de wind nu het strakst in ${d.city} — ${round(d.value!)} km/u. Van de kust bij Den Haag tot de haven van Rotterdam voert deze live ranglijst de ${d.count} winderigste steden van de dichtstbevolkte provincie aan, elk uur gesorteerd.`
+          ? `In Zuid-Holland staat de wind nu het strakst in ${d.city} – ${round(d.value!)} km/u. Van de kust bij Den Haag tot de haven van Rotterdam voert deze live ranglijst de ${d.count} winderigste steden van de dichtstbevolkte provincie aan, elk uur gesorteerd.`
           : "Hoe hard giert de wind over de Randstad en de Zuid-Hollandse kust? Deze live ranglijst rangschikt Rotterdam, Den Haag, Leiden en meer op windsnelheid zodra er metingen zijn.",
       },
       en: {
@@ -1117,12 +1117,12 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "How hard is the wind howling across the Randstad and the South Holland coast? This live ranking orders Rotterdam, The Hague, Leiden and more by wind speed once readings arrive.",
       },
       de: {
-        title: "Sturm in Zuid-Holland — Wind & Regen live",
+        title: "Sturm in Zuid-Holland – Wind & Regen live",
         label: "Zuid-Holland",
-        metaTitle: "Sturm in Zuid-Holland — die windigsten Städte live",
+        metaTitle: "Sturm in Zuid-Holland – die windigsten Städte live",
         metaDesc: "Live-Wind-Ranking für Zuid-Holland: die windigsten Städte der Randstad, von Rotterdam und Den Haag bis zur Nordseeküste, stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `In Zuid-Holland weht der Wind gerade in ${d.city} am schärfsten — ${round(d.value!)} km/h. Von der Küste bei Den Haag bis zum Hafen von Rotterdam führt dieses Live-Ranking die ${d.count} windigsten Städte der bevölkerungsreichsten Provinz, stündlich sortiert.`
+          ? `In Zuid-Holland weht der Wind gerade in ${d.city} am schärfsten – ${round(d.value!)} km/h. Von der Küste bei Den Haag bis zum Hafen von Rotterdam führt dieses Live-Ranking die ${d.count} windigsten Städte der bevölkerungsreichsten Provinz, stündlich sortiert.`
           : "Wie kräftig fegt der Wind über die Randstad und die südholländische Küste? Dieses Live-Ranking ordnet Rotterdam, Den Haag, Leiden & Co. nach Wind, sobald Messwerte vorliegen.",
       },
     },
@@ -1137,13 +1137,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       nl: {
-        title: "Hitte in Zuid-Holland — live temperaturen",
+        title: "Hitte in Zuid-Holland – live temperaturen",
         label: "Zuid-Holland",
-        metaTitle: "Hitte in Zuid-Holland — de heetste steden live",
+        metaTitle: "Hitte in Zuid-Holland – de heetste steden live",
         metaDesc: "Live hitteranglijst voor Zuid-Holland: de heetste steden van de Randstad, van Rotterdam en Den Haag tot Leiden en Dordrecht, elk uur bijgewerkt.",
         lead: (d) => d.city
-          ? `Het heetst is het in Zuid-Holland nu in ${d.city} met ${round(d.value!)} °C. In de stedelijke Randstad houdt het asfalt de warmte vast — deze live ranglijst toont de ${d.count} warmste steden, elk uur bijgewerkt.`
-          : "Waar loopt de hitte in Zuid-Holland het hoogst op — in de stadskernen of langs de kust? Zodra er metingen zijn, sorteert deze live ranglijst de steden op temperatuur.",
+          ? `Het heetst is het in Zuid-Holland nu in ${d.city} met ${round(d.value!)} °C. In de stedelijke Randstad houdt het asfalt de warmte vast – deze live ranglijst toont de ${d.count} warmste steden, elk uur bijgewerkt.`
+          : "Waar loopt de hitte in Zuid-Holland het hoogst op – in de stadskernen of langs de kust? Zodra er metingen zijn, sorteert deze live ranglijst de steden op temperatuur.",
       },
       en: {
         title: "Heatwave in South Holland — Live Temperatures",
@@ -1155,13 +1155,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where does South Holland get hottest — the urban cores or along the coast? Once readings arrive, this live ranking orders the cities by temperature.",
       },
       de: {
-        title: "Hitze in Zuid-Holland — Live-Temperaturen",
+        title: "Hitze in Zuid-Holland – Live-Temperaturen",
         label: "Zuid-Holland",
-        metaTitle: "Hitze in Zuid-Holland — die heißesten Städte live",
+        metaTitle: "Hitze in Zuid-Holland – die heißesten Städte live",
         metaDesc: "Live-Hitze-Ranking für Zuid-Holland: die heißesten Städte der Randstad, von Rotterdam und Den Haag bis Leiden und Dordrecht, stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `Am heißesten ist es in Zuid-Holland gerade in ${d.city} mit ${round(d.value!)} °C. In der dicht bebauten Randstad speichert der Asphalt die Wärme — dieses Live-Ranking zeigt die ${d.count} wärmsten Städte, stündlich aktualisiert.`
-          : "Wo wird es in Zuid-Holland am heißesten — in den Stadtkernen oder an der Küste? Dieses Live-Ranking sortiert die Städte nach Temperatur, sobald Messwerte vorliegen.",
+          ? `Am heißesten ist es in Zuid-Holland gerade in ${d.city} mit ${round(d.value!)} °C. In der dicht bebauten Randstad speichert der Asphalt die Wärme – dieses Live-Ranking zeigt die ${d.count} wärmsten Städte, stündlich aktualisiert.`
+          : "Wo wird es in Zuid-Holland am heißesten – in den Stadtkernen oder an der Küste? Dieses Live-Ranking sortiert die Städte nach Temperatur, sobald Messwerte vorliegen.",
       },
     },
   },
@@ -1175,12 +1175,12 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       nl: {
-        title: "Storm in Utrecht — wind & regen live",
+        title: "Storm in Utrecht – wind & regen live",
         label: "Utrecht",
-        metaTitle: "Storm in provincie Utrecht — de winderigste steden live",
+        metaTitle: "Storm in provincie Utrecht – de winderigste steden live",
         metaDesc: "Live windranglijst voor de provincie Utrecht: de winderigste steden in het hart van Nederland, van de stad Utrecht tot de Heuvelrug, elk uur bijgewerkt.",
         lead: (d) => d.city
-          ? `In de provincie Utrecht waait het nu het hardst in ${d.city} — ${round(d.value!)} km/u. In het hart van Nederland, van de domstad tot de Utrechtse Heuvelrug, voert deze live ranglijst de ${d.count} winderigste steden aan, elk uur gesorteerd.`
+          ? `In de provincie Utrecht waait het nu het hardst in ${d.city} – ${round(d.value!)} km/u. In het hart van Nederland, van de domstad tot de Utrechtse Heuvelrug, voert deze live ranglijst de ${d.count} winderigste steden aan, elk uur gesorteerd.`
           : "Hoe stormachtig is het in de provincie Utrecht? Deze live ranglijst rangschikt Utrecht, Amersfoort en meer op windsnelheid zodra er weer metingen zijn.",
       },
       en: {
@@ -1193,12 +1193,12 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "How stormy is it across Utrecht province? This live ranking orders Utrecht, Amersfoort and more by wind speed as soon as readings come in.",
       },
       de: {
-        title: "Sturm in Utrecht — Wind & Regen live",
+        title: "Sturm in Utrecht – Wind & Regen live",
         label: "Utrecht",
-        metaTitle: "Sturm in der Provinz Utrecht — die windigsten Städte live",
+        metaTitle: "Sturm in der Provinz Utrecht – die windigsten Städte live",
         metaDesc: "Live-Wind-Ranking für die Provinz Utrecht: die windigsten Städte im Herzen der Niederlande, von der Stadt Utrecht bis zum Höhenzug Heuvelrug, stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `In der Provinz Utrecht weht es gerade in ${d.city} am kräftigsten — ${round(d.value!)} km/h. Im Herzen der Niederlande, von der Domstadt bis zur Utrechtse Heuvelrug, führt dieses Live-Ranking die ${d.count} windigsten Städte, stündlich sortiert.`
+          ? `In der Provinz Utrecht weht es gerade in ${d.city} am kräftigsten – ${round(d.value!)} km/h. Im Herzen der Niederlande, von der Domstadt bis zur Utrechtse Heuvelrug, führt dieses Live-Ranking die ${d.count} windigsten Städte, stündlich sortiert.`
           : "Wie stürmisch ist es in der Provinz Utrecht? Dieses Live-Ranking ordnet Utrecht, Amersfoort & Co. nach Wind, sobald wieder Messwerte vorliegen.",
       },
     },
@@ -1212,12 +1212,12 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       nl: {
-        title: "Hitte in Utrecht — live temperaturen",
+        title: "Hitte in Utrecht – live temperaturen",
         label: "Utrecht",
-        metaTitle: "Hitte in provincie Utrecht — de heetste steden live",
+        metaTitle: "Hitte in provincie Utrecht – de heetste steden live",
         metaDesc: "Live hitteranglijst voor de provincie Utrecht: de heetste steden in het hart van Nederland, van de stad Utrecht tot Amersfoort, elk uur bijgewerkt.",
         lead: (d) => d.city
-          ? `Het heetst is het in de provincie Utrecht nu in ${d.city} met ${round(d.value!)} °C. Ver van zee, in het hart van het land, kan de warmte flink oplopen — deze live ranglijst toont de ${d.count} warmste steden, elk uur bijgewerkt.`
+          ? `Het heetst is het in de provincie Utrecht nu in ${d.city} met ${round(d.value!)} °C. Ver van zee, in het hart van het land, kan de warmte flink oplopen – deze live ranglijst toont de ${d.count} warmste steden, elk uur bijgewerkt.`
           : "Waar loopt de hitte in de provincie Utrecht het hoogst op? Zodra er metingen zijn, sorteert deze live ranglijst Utrecht, Amersfoort en meer op temperatuur.",
       },
       en: {
@@ -1230,12 +1230,12 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where does Utrecht province get hottest? Once readings arrive, this live ranking orders Utrecht, Amersfoort and more by temperature.",
       },
       de: {
-        title: "Hitze in Utrecht — Live-Temperaturen",
+        title: "Hitze in Utrecht – Live-Temperaturen",
         label: "Utrecht",
-        metaTitle: "Hitze in der Provinz Utrecht — die heißesten Städte live",
+        metaTitle: "Hitze in der Provinz Utrecht – die heißesten Städte live",
         metaDesc: "Live-Hitze-Ranking für die Provinz Utrecht: die heißesten Städte im Herzen der Niederlande, von der Stadt Utrecht bis Amersfoort, stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `Am heißesten ist es in der Provinz Utrecht gerade in ${d.city} mit ${round(d.value!)} °C. Fern der See, im Herzen des Landes, kann die Wärme kräftig ansteigen — dieses Live-Ranking zeigt die ${d.count} wärmsten Städte, stündlich aktualisiert.`
+          ? `Am heißesten ist es in der Provinz Utrecht gerade in ${d.city} mit ${round(d.value!)} °C. Fern der See, im Herzen des Landes, kann die Wärme kräftig ansteigen – dieses Live-Ranking zeigt die ${d.count} wärmsten Städte, stündlich aktualisiert.`
           : "Wo wird es in der Provinz Utrecht am heißesten? Dieses Live-Ranking sortiert Utrecht, Amersfoort & Co. nach Temperatur, sobald Messwerte vorliegen.",
       },
     },
@@ -1251,12 +1251,12 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       nl: {
-        title: "Storm in Noord-Brabant — wind & regen live",
+        title: "Storm in Noord-Brabant – wind & regen live",
         label: "Noord-Brabant",
-        metaTitle: "Storm in Noord-Brabant — de winderigste steden live",
+        metaTitle: "Storm in Noord-Brabant – de winderigste steden live",
         metaDesc: "Live windranglijst voor Noord-Brabant: de winderigste steden van Eindhoven en Tilburg tot Breda en Den Bosch, elk uur bijgewerkt.",
         lead: (d) => d.city
-          ? `In Noord-Brabant waait het nu het hardst in ${d.city} — ${round(d.value!)} km/u. Over de Brabantse zandgronden en de Kempen voert deze live ranglijst de ${d.count} winderigste steden van de provincie aan, elk uur gesorteerd.`
+          ? `In Noord-Brabant waait het nu het hardst in ${d.city} – ${round(d.value!)} km/u. Over de Brabantse zandgronden en de Kempen voert deze live ranglijst de ${d.count} winderigste steden van de provincie aan, elk uur gesorteerd.`
           : "Hoe stormachtig is het in Brabant? Deze live ranglijst rangschikt Eindhoven, Tilburg, Breda en meer op windsnelheid zodra er metingen zijn.",
       },
       en: {
@@ -1269,12 +1269,12 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "How stormy is it across Brabant? This live ranking orders Eindhoven, Tilburg, Breda and more by wind speed once readings come in.",
       },
       de: {
-        title: "Sturm in Noord-Brabant — Wind & Regen live",
+        title: "Sturm in Noord-Brabant – Wind & Regen live",
         label: "Noord-Brabant",
-        metaTitle: "Sturm in Noord-Brabant — die windigsten Städte live",
+        metaTitle: "Sturm in Noord-Brabant – die windigsten Städte live",
         metaDesc: "Live-Wind-Ranking für Noord-Brabant: die windigsten Städte von Eindhoven und Tilburg bis Breda und Den Bosch, stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `In Noord-Brabant weht es gerade in ${d.city} am kräftigsten — ${round(d.value!)} km/h. Über die brabantischen Sandböden und die Kempen führt dieses Live-Ranking die ${d.count} windigsten Städte der Provinz, stündlich sortiert.`
+          ? `In Noord-Brabant weht es gerade in ${d.city} am kräftigsten – ${round(d.value!)} km/h. Über die brabantischen Sandböden und die Kempen führt dieses Live-Ranking die ${d.count} windigsten Städte der Provinz, stündlich sortiert.`
           : "Wie stürmisch ist es in Brabant? Dieses Live-Ranking ordnet Eindhoven, Tilburg, Breda & Co. nach Wind, sobald wieder Messwerte vorliegen.",
       },
     },
@@ -1289,12 +1289,12 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       nl: {
-        title: "Hitte in Noord-Brabant — live temperaturen",
+        title: "Hitte in Noord-Brabant – live temperaturen",
         label: "Noord-Brabant",
-        metaTitle: "Hitte in Noord-Brabant — de heetste steden live",
+        metaTitle: "Hitte in Noord-Brabant – de heetste steden live",
         metaDesc: "Live hitteranglijst voor Noord-Brabant: de heetste steden op de zandgronden, van Eindhoven en Tilburg tot Den Bosch, elk uur bijgewerkt.",
         lead: (d) => d.city
-          ? `Het heetst is het in Noord-Brabant nu in ${d.city} met ${round(d.value!)} °C. De droge zandgronden warmen snel op — deze live ranglijst zet de ${d.count} warmste steden op een rij, elk uur bijgewerkt.`
+          ? `Het heetst is het in Noord-Brabant nu in ${d.city} met ${round(d.value!)} °C. De droge zandgronden warmen snel op – deze live ranglijst zet de ${d.count} warmste steden op een rij, elk uur bijgewerkt.`
           : "Waar loopt de hitte in Brabant het hoogst op? Zodra er metingen zijn, sorteert deze live ranglijst Eindhoven, Tilburg, Breda en meer op temperatuur.",
       },
       en: {
@@ -1307,12 +1307,12 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where does Brabant get hottest? Once readings arrive, this live ranking orders Eindhoven, Tilburg, Breda and more by temperature.",
       },
       de: {
-        title: "Hitze in Noord-Brabant — Live-Temperaturen",
+        title: "Hitze in Noord-Brabant – Live-Temperaturen",
         label: "Noord-Brabant",
-        metaTitle: "Hitze in Noord-Brabant — die heißesten Städte live",
+        metaTitle: "Hitze in Noord-Brabant – die heißesten Städte live",
         metaDesc: "Live-Hitze-Ranking für Noord-Brabant: die heißesten Städte auf den Sandböden, von Eindhoven und Tilburg bis Den Bosch, stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `Am heißesten ist es in Noord-Brabant gerade in ${d.city} mit ${round(d.value!)} °C. Die trockenen Sandböden heizen sich rasch auf — dieses Live-Ranking führt die ${d.count} wärmsten Städte, stündlich aktualisiert.`
+          ? `Am heißesten ist es in Noord-Brabant gerade in ${d.city} mit ${round(d.value!)} °C. Die trockenen Sandböden heizen sich rasch auf – dieses Live-Ranking führt die ${d.count} wärmsten Städte, stündlich aktualisiert.`
           : "Wo wird es in Brabant am heißesten? Dieses Live-Ranking sortiert Eindhoven, Tilburg, Breda & Co. nach Temperatur, sobald Messwerte vorliegen.",
       },
     },
@@ -1327,12 +1327,12 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       nl: {
-        title: "Storm in Gelderland — wind & regen live",
+        title: "Storm in Gelderland – wind & regen live",
         label: "Gelderland",
-        metaTitle: "Storm in Gelderland — de winderigste steden live",
+        metaTitle: "Storm in Gelderland – de winderigste steden live",
         metaDesc: "Live windranglijst voor Gelderland: de winderigste steden van de Veluwe tot de Achterhoek, langs Rijn en Waal, elk uur bijgewerkt.",
         lead: (d) => d.city
-          ? `In Gelderland waait het nu het hardst in ${d.city} — ${round(d.value!)} km/u. Van de bossen van de Veluwe tot de rivieren Rijn en Waal voert deze live ranglijst de ${d.count} winderigste steden van de grootste provincie aan, elk uur gesorteerd.`
+          ? `In Gelderland waait het nu het hardst in ${d.city} – ${round(d.value!)} km/u. Van de bossen van de Veluwe tot de rivieren Rijn en Waal voert deze live ranglijst de ${d.count} winderigste steden van de grootste provincie aan, elk uur gesorteerd.`
           : "Hoe stormachtig is het tussen de Veluwe, de Betuwe en de Achterhoek? Deze live ranglijst rangschikt Nijmegen, Arnhem, Apeldoorn en meer op windsnelheid zodra er metingen zijn.",
       },
       en: {
@@ -1345,12 +1345,12 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "How stormy is it between the Veluwe, the Betuwe and the Achterhoek? This live ranking orders Nijmegen, Arnhem, Apeldoorn and more by wind speed once readings come in.",
       },
       de: {
-        title: "Sturm in Gelderland — Wind & Regen live",
+        title: "Sturm in Gelderland – Wind & Regen live",
         label: "Gelderland",
-        metaTitle: "Sturm in Gelderland — die windigsten Städte live",
+        metaTitle: "Sturm in Gelderland – die windigsten Städte live",
         metaDesc: "Live-Wind-Ranking für Gelderland: die windigsten Städte von der Veluwe bis zum Achterhoek, entlang von Rhein und Waal, stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `In Gelderland weht es gerade in ${d.city} am kräftigsten — ${round(d.value!)} km/h. Von den Wäldern der Veluwe bis zu Rhein und Waal führt dieses Live-Ranking die ${d.count} windigsten Städte der größten Provinz, stündlich sortiert.`
+          ? `In Gelderland weht es gerade in ${d.city} am kräftigsten – ${round(d.value!)} km/h. Von den Wäldern der Veluwe bis zu Rhein und Waal führt dieses Live-Ranking die ${d.count} windigsten Städte der größten Provinz, stündlich sortiert.`
           : "Wie stürmisch ist es zwischen Veluwe, Betuwe und Achterhoek? Dieses Live-Ranking ordnet Nijmegen, Arnhem, Apeldoorn & Co. nach Wind, sobald wieder Messwerte vorliegen.",
       },
     },
@@ -1364,13 +1364,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       nl: {
-        title: "Hitte in Gelderland — live temperaturen",
+        title: "Hitte in Gelderland – live temperaturen",
         label: "Gelderland",
-        metaTitle: "Hitte in Gelderland — de heetste steden live",
+        metaTitle: "Hitte in Gelderland – de heetste steden live",
         metaDesc: "Live hitteranglijst voor Gelderland: de heetste steden van de Veluwe tot het rivierengebied, elk uur bijgewerkt.",
         lead: (d) => d.city
-          ? `Het heetst is het in Gelderland nu in ${d.city} met ${round(d.value!)} °C. In de luwte van de Veluwe en het rivierengebied stapelt de warmte zich op — deze live ranglijst toont de ${d.count} warmste steden, elk uur bijgewerkt.`
-          : "Waar loopt de hitte in Gelderland het hoogst op — op de Veluwe of in het rivierengebied? Zodra er metingen zijn, sorteert deze live ranglijst de steden op temperatuur.",
+          ? `Het heetst is het in Gelderland nu in ${d.city} met ${round(d.value!)} °C. In de luwte van de Veluwe en het rivierengebied stapelt de warmte zich op – deze live ranglijst toont de ${d.count} warmste steden, elk uur bijgewerkt.`
+          : "Waar loopt de hitte in Gelderland het hoogst op – op de Veluwe of in het rivierengebied? Zodra er metingen zijn, sorteert deze live ranglijst de steden op temperatuur.",
       },
       en: {
         title: "Heatwave in Gelderland — Live Temperatures",
@@ -1382,13 +1382,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where does Gelderland get hottest — on the Veluwe or in the river region? Once readings arrive, this live ranking orders the cities by temperature.",
       },
       de: {
-        title: "Hitze in Gelderland — Live-Temperaturen",
+        title: "Hitze in Gelderland – Live-Temperaturen",
         label: "Gelderland",
-        metaTitle: "Hitze in Gelderland — die heißesten Städte live",
+        metaTitle: "Hitze in Gelderland – die heißesten Städte live",
         metaDesc: "Live-Hitze-Ranking für Gelderland: die heißesten Städte von der Veluwe bis ins Flussgebiet, stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `Am heißesten ist es in Gelderland gerade in ${d.city} mit ${round(d.value!)} °C. Im Windschatten der Veluwe und im Flussgebiet staut sich die Wärme — dieses Live-Ranking zeigt die ${d.count} wärmsten Städte, stündlich aktualisiert.`
-          : "Wo wird es in Gelderland am heißesten — auf der Veluwe oder im Flussgebiet? Dieses Live-Ranking sortiert die Städte nach Temperatur, sobald Messwerte vorliegen.",
+          ? `Am heißesten ist es in Gelderland gerade in ${d.city} mit ${round(d.value!)} °C. Im Windschatten der Veluwe und im Flussgebiet staut sich die Wärme – dieses Live-Ranking zeigt die ${d.count} wärmsten Städte, stündlich aktualisiert.`
+          : "Wo wird es in Gelderland am heißesten – auf der Veluwe oder im Flussgebiet? Dieses Live-Ranking sortiert die Städte nach Temperatur, sobald Messwerte vorliegen.",
       },
     },
   },
@@ -1402,12 +1402,12 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       nl: {
-        title: "Storm in Limburg — wind & regen live",
+        title: "Storm in Limburg – wind & regen live",
         label: "Limburg",
-        metaTitle: "Storm in Limburg — de winderigste steden live",
+        metaTitle: "Storm in Limburg – de winderigste steden live",
         metaDesc: "Live windranglijst voor Nederlands Limburg: de winderigste steden langs de Maas en in het Heuvelland, van Maastricht tot Venlo, elk uur bijgewerkt.",
         lead: (d) => d.city
-          ? `In Limburg waait het nu het hardst in ${d.city} — ${round(d.value!)} km/u. Langs de Maas en over het Heuvelland voert deze live ranglijst de ${d.count} winderigste steden van de provincie aan, elk uur gesorteerd.`
+          ? `In Limburg waait het nu het hardst in ${d.city} – ${round(d.value!)} km/u. Langs de Maas en over het Heuvelland voert deze live ranglijst de ${d.count} winderigste steden van de provincie aan, elk uur gesorteerd.`
           : "Hoe stormachtig is het in Limburg, van Maastricht tot Venlo? Deze live ranglijst rangschikt de steden op windsnelheid zodra er weer metingen zijn.",
       },
       en: {
@@ -1420,12 +1420,12 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "How stormy is it in Limburg, from Maastricht to Venlo? This live ranking orders the cities by wind speed once readings come in.",
       },
       de: {
-        title: "Sturm in Limburg — Wind & Regen live",
+        title: "Sturm in Limburg – Wind & Regen live",
         label: "Limburg",
-        metaTitle: "Sturm in Limburg — die windigsten Städte live",
+        metaTitle: "Sturm in Limburg – die windigsten Städte live",
         metaDesc: "Live-Wind-Ranking für die niederländische Provinz Limburg: die windigsten Städte entlang der Maas und im Hügelland, von Maastricht bis Venlo, stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `In Limburg weht es gerade in ${d.city} am kräftigsten — ${round(d.value!)} km/h. Entlang der Maas und über das Hügelland führt dieses Live-Ranking die ${d.count} windigsten Städte der Provinz, stündlich sortiert.`
+          ? `In Limburg weht es gerade in ${d.city} am kräftigsten – ${round(d.value!)} km/h. Entlang der Maas und über das Hügelland führt dieses Live-Ranking die ${d.count} windigsten Städte der Provinz, stündlich sortiert.`
           : "Wie stürmisch ist es in Limburg, von Maastricht bis Venlo? Dieses Live-Ranking ordnet die Städte nach Wind, sobald wieder Messwerte vorliegen.",
       },
     },
@@ -1439,13 +1439,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       nl: {
-        title: "Hitte in Limburg — live temperaturen",
+        title: "Hitte in Limburg – live temperaturen",
         label: "Limburg",
-        metaTitle: "Hitte in Limburg — de heetste steden live",
+        metaTitle: "Hitte in Limburg – de heetste steden live",
         metaDesc: "Live hitteranglijst voor Nederlands Limburg: de heetste steden in het zuiden, van Maastricht tot Venlo, vaak het warmst van het land, elk uur bijgewerkt.",
         lead: (d) => d.city
-          ? `Het heetst is het in Limburg nu in ${d.city} met ${round(d.value!)} °C. Het diepe zuiden is vaak de warmste hoek van Nederland — deze live ranglijst zet de ${d.count} heetste steden op een rij, elk uur bijgewerkt.`
-          : "Waar loopt de hitte in Limburg het hoogst op — in het Maasdal of in het Heuvelland? Zodra er metingen zijn, sorteert deze live ranglijst de steden op temperatuur.",
+          ? `Het heetst is het in Limburg nu in ${d.city} met ${round(d.value!)} °C. Het diepe zuiden is vaak de warmste hoek van Nederland – deze live ranglijst zet de ${d.count} heetste steden op een rij, elk uur bijgewerkt.`
+          : "Waar loopt de hitte in Limburg het hoogst op – in het Maasdal of in het Heuvelland? Zodra er metingen zijn, sorteert deze live ranglijst de steden op temperatuur.",
       },
       en: {
         title: "Heatwave in Limburg — Live Temperatures",
@@ -1457,13 +1457,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where does Limburg get hottest — the Meuse valley or the hill country? Once readings arrive, this live ranking orders the cities by temperature.",
       },
       de: {
-        title: "Hitze in Limburg — Live-Temperaturen",
+        title: "Hitze in Limburg – Live-Temperaturen",
         label: "Limburg",
-        metaTitle: "Hitze in Limburg — die heißesten Städte live",
+        metaTitle: "Hitze in Limburg – die heißesten Städte live",
         metaDesc: "Live-Hitze-Ranking für die niederländische Provinz Limburg: die heißesten Städte im Süden, von Maastricht bis Venlo, oft die wärmsten des Landes, stündlich aktualisiert.",
         lead: (d) => d.city
-          ? `Am heißesten ist es in Limburg gerade in ${d.city} mit ${round(d.value!)} °C. Der tiefe Süden ist oft die wärmste Ecke der Niederlande — dieses Live-Ranking führt die ${d.count} heißesten Städte, stündlich aktualisiert.`
-          : "Wo wird es in Limburg am heißesten — im Maastal oder im Hügelland? Dieses Live-Ranking sortiert die Städte nach Temperatur, sobald Messwerte vorliegen.",
+          ? `Am heißesten ist es in Limburg gerade in ${d.city} mit ${round(d.value!)} °C. Der tiefe Süden ist oft die wärmste Ecke der Niederlande – dieses Live-Ranking führt die ${d.count} heißesten Städte, stündlich aktualisiert.`
+          : "Wo wird es in Limburg am heißesten – im Maastal oder im Hügelland? Dieses Live-Ranking sortiert die Städte nach Temperatur, sobald Messwerte vorliegen.",
       },
     },
   },
@@ -2013,7 +2013,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "موجة حر في تونس — أحرّ المدن مباشرةً",
         metaDesc: "تصنيف مباشر للحرارة في تونس: أحرّ المدن من الساحل المتوسطي حتى الجنوب الصحراوي، مرتَّبة حسب درجة الحرارة وتُحدَّث كل ساعة.",
         lead: (d) => d.city
-          ? `أحرّ مدينة في تونس الآن هي ${d.city} عند ${round(d.value!)}°C. من الساحل المتوسطي إلى أطراف الصحراء، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
+          ? `أحرّ مدينة في تونس الآن هي ${d.city} عند ${round(d.value!)} °C. من الساحل المتوسطي إلى أطراف الصحراء، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
           : "أين تشتدّ الحرارة في تونس الآن — على الساحل أم في الجنوب الصحراوي؟ يرتّب هذا التصنيف المباشر تونس وصفاقس وسوسة وغيرها حسب درجة الحرارة فور توفّر القياسات.",
       },
       fr: {
@@ -2026,13 +2026,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Où fait-il le plus chaud en Tunisie — sur le littoral ou dans le sud saharien? Ce classement en direct trie Tunis, Sfax, Sousse et d'autres villes selon la température dès que les relevés arrivent.",
       },
       de: {
-        title: "Hitze in Tunesien — Live-Temperaturen",
+        title: "Hitze in Tunesien – Live-Temperaturen",
         label: "Tunesien",
-        metaTitle: "Hitze in Tunesien — die heißesten Städte live",
+        metaTitle: "Hitze in Tunesien – die heißesten Städte live",
         metaDesc: "Live-Hitze-Ranking für Tunesien: die heißesten Städte von der Mittelmeerküste bis in den saharischen Süden, nach Temperatur sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
           ? `Am heißesten ist es in Tunesien gerade in ${d.city} mit ${round(d.value!)} °C. Von der Mittelmeerküste bis an den Rand der Sahara führt dieses Live-Ranking die ${d.count} heißesten Städte des Landes, stündlich aktualisiert.`
-          : "Wo wird es in Tunesien am heißesten — an der Küste oder im saharischen Süden? Dieses Live-Ranking sortiert Tunis, Sfax, Sousse & Co. nach Temperatur, sobald Messwerte vorliegen.",
+          : "Wo wird es in Tunesien am heißesten – an der Küste oder im saharischen Süden? Dieses Live-Ranking sortiert Tunis, Sfax, Sousse & Co. nach Temperatur, sobald Messwerte vorliegen.",
       },
     },
   },
@@ -2055,7 +2055,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "موجة حر في قطر — أحرّ المدن مباشرةً",
         metaDesc: "تصنيف مباشر للحرارة في قطر: أحرّ المدن على شبه الجزيرة الخليجية، من الدوحة إلى الداخل الصحراوي، مرتَّبة حسب درجة الحرارة وتُحدَّث كل ساعة.",
         lead: (d) => d.city
-          ? `أحرّ مدينة في قطر الآن هي ${d.city} عند ${round(d.value!)}°C. من الدوحة على ساحل الخليج إلى الداخل الصحراوي، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
+          ? `أحرّ مدينة في قطر الآن هي ${d.city} عند ${round(d.value!)} °C. من الدوحة على ساحل الخليج إلى الداخل الصحراوي، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
           : "أين تشتدّ الحرارة في قطر الآن — على ساحل الخليج الرطب أم في الداخل الصحراوي؟ يرتّب هذا التصنيف المباشر الدوحة والريّان والوكرة وغيرها حسب درجة الحرارة فور توفّر القياسات.",
       },
     },
@@ -2079,7 +2079,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "موجة حر في الكويت — أحرّ المدن مباشرةً",
         metaDesc: "تصنيف مباشر للحرارة في الكويت: أحرّ المدن في رأس الخليج، من بين أشدّ البقاع حرارةً على الأرض، مرتَّبة حسب درجة الحرارة وتُحدَّث كل ساعة.",
         lead: (d) => d.city
-          ? `أحرّ مدينة في الكويت الآن هي ${d.city} عند ${round(d.value!)}°C. في رأس الخليج، حيث تُعدّ قراءات الصيف من الأعلى على الأرض، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
+          ? `أحرّ مدينة في الكويت الآن هي ${d.city} عند ${round(d.value!)} °C. في رأس الخليج، حيث تُعدّ قراءات الصيف من الأعلى على الأرض، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
           : "كم تبلغ شدّة الحرّ في الكويت الآن؟ يرتّب هذا التصنيف المباشر مدينة الكويت والأحمدي وحولي وغيرها حسب درجة الحرارة فور توفّر القياسات.",
       },
     },
@@ -2103,7 +2103,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "موجة حر في السعودية — أحرّ المدن مباشرةً",
         metaDesc: "تصنيف مباشر للحرارة في السعودية: أحرّ المدن من ساحل البحر الأحمر عبر الصحراء العربية حتى الرياض، مرتَّبة حسب درجة الحرارة وتُحدَّث كل ساعة.",
         lead: (d) => d.city
-          ? `أحرّ مدينة في السعودية الآن هي ${d.city} عند ${round(d.value!)}°C. من ساحل البحر الأحمر عبر الصحراء العربية حتى الرياض، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في المملكة، ويُحدَّث كل ساعة.`
+          ? `أحرّ مدينة في السعودية الآن هي ${d.city} عند ${round(d.value!)} °C. من ساحل البحر الأحمر عبر الصحراء العربية حتى الرياض، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في المملكة، ويُحدَّث كل ساعة.`
           : "أين تشتدّ الحرارة في السعودية الآن — على ساحل البحر الأحمر أم في الداخل الصحراوي؟ يرتّب هذا التصنيف المباشر الرياض وجدة ومكة وغيرها حسب درجة الحرارة فور توفّر القياسات.",
       },
     },
@@ -2127,7 +2127,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "موجة حر في البحرين — أحرّ المدن مباشرةً",
         metaDesc: "تصنيف مباشر للحرارة في البحرين: أحرّ المدن في الجزيرة الخليجية، من المنامة إلى الجنوب، مرتَّبة حسب درجة الحرارة وتُحدَّث كل ساعة.",
         lead: (d) => d.city
-          ? `أحرّ مدينة في البحرين الآن هي ${d.city} عند ${round(d.value!)}°C. في الجزيرة الخليجية المنخفضة، حيث تزيد الرطوبة من وطأة الحرّ، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
+          ? `أحرّ مدينة في البحرين الآن هي ${d.city} عند ${round(d.value!)} °C. في الجزيرة الخليجية المنخفضة، حيث تزيد الرطوبة من وطأة الحرّ، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
           : "كم تبلغ شدّة الحرّ في البحرين الآن؟ يرتّب هذا التصنيف المباشر المنامة والرفاع والمحرّق وغيرها حسب درجة الحرارة فور توفّر القياسات.",
       },
     },
@@ -2151,7 +2151,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "موجة حر في المغرب — أحرّ المدن مباشرةً",
         metaDesc: "تصنيف مباشر للحرارة في المغرب: أحرّ المدن من ساحل المحيط الأطلسي عبر الأطلس حتى الجنوب الصحراوي، مرتَّبة حسب درجة الحرارة وتُحدَّث كل ساعة.",
         lead: (d) => d.city
-          ? `أحرّ مدينة في المغرب الآن هي ${d.city} عند ${round(d.value!)}°C. من ساحل الأطلسي عبر سلاسل الأطلس حتى الجنوب الصحراوي، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
+          ? `أحرّ مدينة في المغرب الآن هي ${d.city} عند ${round(d.value!)} °C. من ساحل الأطلسي عبر سلاسل الأطلس حتى الجنوب الصحراوي، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
           : "أين تشتدّ الحرارة في المغرب الآن — على الساحل الأطلسي أم في السهول شبه الصحراوية؟ يرتّب هذا التصنيف المباشر مراكش والدار البيضاء وفاس وغيرها حسب درجة الحرارة فور توفّر القياسات.",
       },
       fr: {
@@ -2184,7 +2184,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "موجة حر في مصر — أحرّ المدن مباشرةً",
         metaDesc: "تصنيف مباشر للحرارة في مصر: أحرّ المدن على ضفاف النيل وعبر الصحراء، من القاهرة إلى أسوان، مرتَّبة حسب درجة الحرارة وتُحدَّث كل ساعة.",
         lead: (d) => d.city
-          ? `أحرّ مدينة في مصر الآن هي ${d.city} عند ${round(d.value!)}°C. على ضفاف النيل وعبر الصحراء المحيطة، من القاهرة حتى أسوان، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
+          ? `أحرّ مدينة في مصر الآن هي ${d.city} عند ${round(d.value!)} °C. على ضفاف النيل وعبر الصحراء المحيطة، من القاهرة حتى أسوان، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
           : "أين تشتدّ الحرارة في مصر الآن — في دلتا النيل أم في الصحراء الجنوبية؟ يرتّب هذا التصنيف المباشر القاهرة والجيزة والأقصر وأسوان وغيرها حسب درجة الحرارة فور توفّر القياسات.",
       },
     },
@@ -2284,13 +2284,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Où fait-il le plus chaud au Luxembourg — dans la vallée de la Moselle ou dans la capitale? Ce classement en direct trie Luxembourg, Esch-sur-Alzette, Differdange et d'autres selon la température dès que les relevés arrivent.",
       },
       de: {
-        title: "Hitze in Luxemburg — Live-Temperaturen",
+        title: "Hitze in Luxemburg – Live-Temperaturen",
         label: "Luxemburg",
-        metaTitle: "Hitze in Luxemburg — die heißesten Städte live",
+        metaTitle: "Hitze in Luxemburg – die heißesten Städte live",
         metaDesc: "Live-Hitze-Ranking für Luxemburg: die heißesten Städte vom Moseltal über die Hauptstadt bis ins Éislek, nach Temperatur sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
           ? `Am heißesten ist es in Luxemburg gerade in ${d.city} mit ${round(d.value!)} °C. Vom geschützten Moseltal über die Hauptstadt bis ins Éislek führt dieses Live-Ranking die ${d.count} heißesten Städte des Großherzogtums, stündlich aktualisiert.`
-          : "Wo wird es in Luxemburg am heißesten — im Moseltal oder in der Hauptstadt? Dieses Live-Ranking sortiert Luxemburg-Stadt, Esch-sur-Alzette, Differdingen & Co. nach Temperatur, sobald Messwerte vorliegen.",
+          : "Wo wird es in Luxemburg am heißesten – im Moseltal oder in der Hauptstadt? Dieses Live-Ranking sortiert Luxemburg-Stadt, Esch-sur-Alzette, Differdingen & Co. nach Temperatur, sobald Messwerte vorliegen.",
       },
     },
   },
@@ -2313,7 +2313,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "موجة حر في الإمارات — أحرّ المدن مباشرةً",
         metaDesc: "تصنيف مباشر للحرارة في الإمارات العربية المتحدة: أحرّ المدن من ساحل الخليج إلى الداخل الصحراوي، مرتَّبة حسب درجة الحرارة وتُحدَّث كل ساعة.",
         lead: (d) => d.city
-          ? `أحرّ مدينة في الإمارات الآن هي ${d.city} عند ${round(d.value!)}°C. من ساحل الخليج الرطب إلى الداخل الصحراوي، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
+          ? `أحرّ مدينة في الإمارات الآن هي ${d.city} عند ${round(d.value!)} °C. من ساحل الخليج الرطب إلى الداخل الصحراوي، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
           : "أين تشتدّ الحرارة في الإمارات الآن — على الساحل الرطب أم في الداخل الصحراوي؟ يرتّب هذا التصنيف المباشر دبي وأبوظبي والشارقة والعين وغيرها حسب درجة الحرارة فور توفّر القياسات.",
       },
     },
@@ -2337,7 +2337,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "موجة حر في عُمان — أحرّ المدن مباشرةً",
         metaDesc: "تصنيف مباشر للحرارة في سلطنة عُمان: أحرّ المدن من ساحل الباطنة إلى الداخل الصحراوي وجبال الحجر، مرتَّبة حسب درجة الحرارة وتُحدَّث كل ساعة.",
         lead: (d) => d.city
-          ? `أحرّ مدينة في عُمان الآن هي ${d.city} عند ${round(d.value!)}°C. من ساحل الباطنة إلى الداخل الصحراوي وجبال الحجر، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
+          ? `أحرّ مدينة في عُمان الآن هي ${d.city} عند ${round(d.value!)} °C. من ساحل الباطنة إلى الداخل الصحراوي وجبال الحجر، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
           : "أين تشتدّ الحرارة في عُمان الآن — على الساحل أم في الداخل الصحراوي؟ يرتّب هذا التصنيف المباشر مسقط والسيب وصلالة وصحار وغيرها حسب درجة الحرارة فور توفّر القياسات.",
       },
     },
@@ -2361,7 +2361,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "موجة حر في العراق — أحرّ المدن مباشرةً",
         metaDesc: "تصنيف مباشر للحرارة في العراق: أحرّ المدن في سهل ما بين النهرين، من بغداد إلى البصرة — من بين الأحرّ على الأرض — مرتَّبة حسب درجة الحرارة وتُحدَّث كل ساعة.",
         lead: (d) => d.city
-          ? `أحرّ مدينة في العراق الآن هي ${d.city} عند ${round(d.value!)}°C. في سهل ما بين النهرين بين دجلة والفرات، حيث تُعدّ البصرة من أحرّ مدن الأرض، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
+          ? `أحرّ مدينة في العراق الآن هي ${d.city} عند ${round(d.value!)} °C. في سهل ما بين النهرين بين دجلة والفرات، حيث تُعدّ البصرة من أحرّ مدن الأرض، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
           : "أين تشتدّ الحرارة في العراق الآن — في بغداد أم في السهول الجنوبية حول البصرة؟ يرتّب هذا التصنيف المباشر بغداد والبصرة والموصل وغيرها حسب درجة الحرارة فور توفّر القياسات.",
       },
     },
@@ -2385,7 +2385,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "موجة حر في الجزائر — أحرّ المدن مباشرةً",
         metaDesc: "تصنيف مباشر للحرارة في الجزائر: أحرّ المدن من الساحل المتوسطي عبر الهضاب العليا إلى الجنوب الصحراوي، مرتَّبة حسب درجة الحرارة وتُحدَّث كل ساعة.",
         lead: (d) => d.city
-          ? `أحرّ مدينة في الجزائر الآن هي ${d.city} عند ${round(d.value!)}°C. من الساحل المتوسطي عبر الهضاب العليا إلى الجنوب الصحراوي، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
+          ? `أحرّ مدينة في الجزائر الآن هي ${d.city} عند ${round(d.value!)} °C. من الساحل المتوسطي عبر الهضاب العليا إلى الجنوب الصحراوي، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
           : "أين تشتدّ الحرارة في الجزائر الآن — على الساحل أم في الجنوب الصحراوي؟ يرتّب هذا التصنيف المباشر الجزائر ووهران وقسنطينة وورقلة وغيرها حسب درجة الحرارة فور توفّر القياسات.",
       },
       fr: {
@@ -2461,13 +2461,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where is Croatia hottest right now — inland Slavonia or the Dalmatian coast? Once readings arrive, this live ranking sorts Zagreb, Split, Osijek and more by temperature.",
       },
       hr: {
-        title: "Toplinski val u Hrvatskoj — temperature uživo",
+        title: "Toplinski val u Hrvatskoj – temperature uživo",
         label: "Hrvatska",
-        metaTitle: "Toplinski val u Hrvatskoj — najtopliji gradovi uživo",
+        metaTitle: "Toplinski val u Hrvatskoj – najtopliji gradovi uživo",
         metaDesc: "Poredak vrućine uživo za Hrvatsku: najtopliji gradovi od panonske Slavonije do dalmatinske obale, poredani po temperaturi i osvježavani svaki sat.",
         lead: (d) => d.city
           ? `Najtopliji grad u Hrvatskoj trenutačno je ${d.city} s ${round(d.value!)} °C. Od panonske Slavonije do dalmatinske obale, ovaj poredak uživo prikazuje ${d.count} najtoplijih gradova u zemlji, osvježavan svaki sat.`
-          : "Gdje je u Hrvatskoj sada najtoplije — u kontinentalnoj Slavoniji ili na dalmatinskoj obali? Čim stignu podaci, ovaj poredak uživo slaže Zagreb, Split, Osijek i druge po temperaturi.",
+          : "Gdje je u Hrvatskoj sada najtoplije – u kontinentalnoj Slavoniji ili na dalmatinskoj obali? Čim stignu podaci, ovaj poredak uživo slaže Zagreb, Split, Osijek i druge po temperaturi.",
       },
     },
   },
@@ -2485,13 +2485,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where is Switzerland hottest right now — Ticino south of the Alps or the Rhône valley? Once readings arrive, this live ranking sorts Geneva, Zurich, Basel, Lugano and more by temperature.",
       },
       de: {
-        title: "Hitze in der Schweiz — Live-Temperaturen",
+        title: "Hitze in der Schweiz – Live-Temperaturen",
         label: "Schweiz",
-        metaTitle: "Hitze in der Schweiz — die heißesten Städte live",
+        metaTitle: "Hitze in der Schweiz – die heißesten Städte live",
         metaDesc: "Live-Hitze-Ranking für die Schweiz: die heißesten Städte vom Tessin südlich der Alpen bis ins Rhone- und Rheintal, nach Temperatur sortiert und stündlich aktualisiert.",
         lead: (d) => d.city
           ? `Am heißesten ist es in der Schweiz gerade in ${d.city} mit ${round(d.value!)} °C. Vom sonnenverwöhnten Tessin südlich der Alpen bis ins Rhone- und Rheintal führt dieses Live-Ranking die ${d.count} heißesten Städte des Landes, stündlich aktualisiert.`
-          : "Wo wird es in der Schweiz am heißesten — im Tessin südlich der Alpen oder im Rhonetal? Dieses Live-Ranking sortiert Genf, Zürich, Basel, Lugano & Co. nach Temperatur, sobald Messwerte vorliegen.",
+          : "Wo wird es in der Schweiz am heißesten – im Tessin südlich der Alpen oder im Rhonetal? Dieses Live-Ranking sortiert Genf, Zürich, Basel, Lugano & Co. nach Temperatur, sobald Messwerte vorliegen.",
       },
       fr: {
         title: "Canicule en Suisse — températures en direct",
@@ -2527,9 +2527,9 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "How warm does the Alpine Rhine valley get in Liechtenstein? Once readings arrive, this live ranking sorts Vaduz, Schaan, Triesen and more by temperature.",
       },
       de: {
-        title: "Hitze in Liechtenstein — Live-Temperaturen",
+        title: "Hitze in Liechtenstein – Live-Temperaturen",
         label: "Liechtenstein",
-        metaTitle: "Hitze in Liechtenstein — Live-Temperaturen",
+        metaTitle: "Hitze in Liechtenstein – Live-Temperaturen",
         metaDesc: "Live-Hitze-Überblick für Liechtenstein: wie warm es im alpinen Rheintal zwischen Vaduz und Schaan wird, stündlich aktualisiert.",
         lead: (d) => d.city
           ? `Am wärmsten ist es in Liechtenstein gerade in ${d.city} mit ${round(d.value!)} °C. Im geschützten alpinen Rheintal hält dieses Live-Ranking die ${d.count} wärmsten Orte des Fürstentums fest, stündlich aktualisiert.`
@@ -2791,13 +2791,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where is Denmark warmest right now — Jutland or Zealand? Once readings arrive, this live ranking sorts Copenhagen, Aarhus, Odense, Aalborg and more by temperature.",
       },
       da: {
-        title: "Hedebølge i Danmark — live-temperaturer",
+        title: "Hedebølge i Danmark – live-temperaturer",
         label: "Danmark",
-        metaTitle: "Hedebølge i Danmark — de varmeste byer live",
+        metaTitle: "Hedebølge i Danmark – de varmeste byer live",
         metaDesc: "Live-varmerangliste for Danmark: de varmeste byer fra Jylland over Fyn til Sjælland, sorteret efter temperatur og opdateret hver time.",
         lead: (d) => d.city
           ? `Det varmeste sted i Danmark lige nu er ${d.city} med ${round(d.value!)} °C. Fra den jyske halvø over Fyn til Sjælland viser denne live-rangliste landets ${d.count} varmeste byer, opdateret hver time.`
-          : "Hvor er det varmest i Danmark lige nu — i Jylland eller på Sjælland? Når målingerne er inde, sorterer denne live-rangliste København, Aarhus, Odense, Aalborg og flere efter temperatur.",
+          : "Hvor er det varmest i Danmark lige nu – i Jylland eller på Sjælland? Når målingerne er inde, sorterer denne live-rangliste København, Aarhus, Odense, Aalborg og flere efter temperatur.",
       },
     },
   },
@@ -2863,13 +2863,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where is Türkiye hottest right now — the south-east or the Aegean? Once readings arrive, this live ranking sorts Istanbul, Ankara, Izmir, Şanlıurfa and more by temperature.",
       },
       tr: {
-        title: "Türkiye'de Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+        title: "Türkiye'de Sıcak Hava Dalgası – Canlı Sıcaklıklar",
         label: "Türkiye",
-        metaTitle: "Türkiye'de Sıcak Hava Dalgası — en sıcak şehirler canlı",
+        metaTitle: "Türkiye'de Sıcak Hava Dalgası – en sıcak şehirler canlı",
         metaDesc: "Türkiye için canlı sıcaklık sıralaması: Güneydoğu Anadolu'dan Ege kıyılarına en sıcak şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
         lead: (d) => d.city
           ? `Türkiye'de şu anda en sıcak yer ${round(d.value!)} °C ile ${d.city}. Güneydoğu Anadolu ovalarından Ege ve Akdeniz kıyılarına uzanan bu canlı sıralama, ülkenin en sıcak ${d.count} şehrini saatlik güncellemeyle listeler.`
-          : "Türkiye'de şu an en sıcak neresi — Güneydoğu mu, Ege mi? Ölçümler geldikçe bu canlı sıralama İstanbul, Ankara, İzmir, Şanlıurfa ve daha fazlasını sıcaklığa göre sıralar.",
+          : "Türkiye'de şu an en sıcak neresi – Güneydoğu mu, Ege mi? Ölçümler geldikçe bu canlı sıralama İstanbul, Ankara, İzmir, Şanlıurfa ve daha fazlasını sıcaklığa göre sıralar.",
       },
     },
   },
@@ -3058,13 +3058,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where is Sweden coldest right now — the Norrland interior or the north? Once readings arrive, this live ranking sorts Kiruna, Östersund, Umeå, Stockholm and more by temperature.",
       },
       sv: {
-        title: "Köldknäpp i Sverige — livetemperaturer",
+        title: "Köldknäpp i Sverige – livetemperaturer",
         label: "Sverige",
-        metaTitle: "Köldknäpp i Sverige — de kallaste orterna live",
+        metaTitle: "Köldknäpp i Sverige – de kallaste orterna live",
         metaDesc: "Live-köldrangordning för Sverige: de kallaste orterna från Norrlands inland till söder, sorterade efter temperatur och uppdaterade varje timme.",
         lead: (d) => d.city
           ? `Den kallaste platsen i Sverige just nu är ${d.city} med ${round(d.value!)} °C. Från Norrlands inland ner till söder listar den här liverankningen landets ${d.count} kallaste orter, uppdaterad varje timme.`
-          : "Var är det kallast i Sverige just nu — i Norrlands inland eller i norr? När mätvärdena kommer in sorterar den här liverankningen Kiruna, Östersund, Umeå, Stockholm och fler efter temperatur.",
+          : "Var är det kallast i Sverige just nu – i Norrlands inland eller i norr? När mätvärdena kommer in sorterar den här liverankningen Kiruna, Östersund, Umeå, Stockholm och fler efter temperatur.",
       },
     },
   },
@@ -3082,13 +3082,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where is Norway coldest right now — the Finnmark plateau or the interior valleys? Once readings arrive, this live ranking sorts Karasjok, Røros, Lillehammer, Oslo and more by temperature.",
       },
       nb: {
-        title: "Kuldebølge i Norge — sanntidstemperaturer",
+        title: "Kuldebølge i Norge – sanntidstemperaturer",
         label: "Norge",
-        metaTitle: "Kuldebølge i Norge — de kaldeste stedene i sanntid",
+        metaTitle: "Kuldebølge i Norge – de kaldeste stedene i sanntid",
         metaDesc: "Sanntids kulderangering for Norge: de kaldeste stedene fra Finnmarksvidda og innlandsdalene til kysten, oppdatert hver time.",
         lead: (d) => d.city
           ? `Det kaldeste stedet i Norge akkurat nå er ${d.city} med ${round(d.value!)} °C. Fra Finnmarksvidda og innlandsdalene til den mildere kysten viser denne sanntidsrangeringen landets ${d.count} kaldeste steder, oppdatert hver time.`
-          : "Hvor er det kaldest i Norge akkurat nå — på Finnmarksvidda eller i innlandsdalene? Når målingene er inne, sorterer denne sanntidsrangeringen Karasjok, Røros, Lillehammer, Oslo og flere etter temperatur.",
+          : "Hvor er det kaldest i Norge akkurat nå – på Finnmarksvidda eller i innlandsdalene? Når målingene er inne, sorterer denne sanntidsrangeringen Karasjok, Røros, Lillehammer, Oslo og flere etter temperatur.",
       },
     },
   },
@@ -3106,13 +3106,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where is Finland coldest right now — Lapland or the interior? Once readings arrive, this live ranking sorts Sodankylä, Kuusamo, Rovaniemi, Helsinki and more by temperature.",
       },
       fi: {
-        title: "Pakkasaalto Suomessa — lämpötilat reaaliajassa",
+        title: "Pakkasaalto Suomessa – lämpötilat reaaliajassa",
         label: "Suomi",
-        metaTitle: "Pakkasaalto Suomessa — kylmimmät paikkakunnat reaaliajassa",
+        metaTitle: "Pakkasaalto Suomessa – kylmimmät paikkakunnat reaaliajassa",
         metaDesc: "Reaaliaikainen pakkaslistaus Suomelle: kylmimmät paikkakunnat Lapista etelään, päivittyy tunneittain.",
         lead: (d) => d.city
           ? `Suomen kylmin paikka juuri nyt on ${d.city}, jossa on ${round(d.value!)} °C. Lapin tuntureilta etelärannikolle tämä reaaliaikainen listaus luettelee maan ${d.count} kylmintä paikkakuntaa, päivittyy tunneittain.`
-          : "Missä Suomessa on kylmintä juuri nyt — Lapissa vai sisämaassa? Kun mittaukset saapuvat, tämä reaaliaikainen listaus järjestää Sodankylän, Kuusamon, Rovaniemen, Helsingin ja muut lämpötilan mukaan.",
+          : "Missä Suomessa on kylmintä juuri nyt – Lapissa vai sisämaassa? Kun mittaukset saapuvat, tämä reaaliaikainen listaus järjestää Sodankylän, Kuusamon, Rovaniemen, Helsingin ja muut lämpötilan mukaan.",
       },
     },
   },
@@ -3223,13 +3223,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "How stormy is the Netherlands right now — the coast or inland? Once readings arrive, this live ranking sorts Rotterdam, The Hague, Amsterdam, Groningen and more by wind speed.",
       },
       nl: {
-        title: "Stormen in Nederland — live wind & regen",
+        title: "Stormen in Nederland – live wind & regen",
         label: "Nederland",
-        metaTitle: "Stormen in Nederland — de winderigste steden live",
+        metaTitle: "Stormen in Nederland – de winderigste steden live",
         metaDesc: "Live-windranglijst voor Nederland: de winderigste steden als Noordzeestormen over het vlakke, open land trekken, elk uur bijgewerkt.",
         lead: (d) => d.city
           ? `De winderigste plek in Nederland is op dit moment ${d.city} met ${round(d.value!)} km/h. Terwijl Noordzeestormen over het vlakke, open land trekken, toont deze live-ranglijst de ${d.count} winderigste steden van het land, elk uur bijgewerkt.`
-          : "Hoe stormachtig is Nederland nu — aan de kust of in het binnenland? Zodra de metingen binnen zijn, sorteert deze live-ranglijst Rotterdam, Den Haag, Amsterdam, Groningen en meer op windsnelheid.",
+          : "Hoe stormachtig is Nederland nu – aan de kust of in het binnenland? Zodra de metingen binnen zijn, sorteert deze live-ranglijst Rotterdam, Den Haag, Amsterdam, Groningen en meer op windsnelheid.",
       },
     },
   },
@@ -3247,13 +3247,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "How stormy is Iceland right now — the exposed south coast or the highlands? Once readings arrive, this live ranking sorts Reykjavík, Akureyri, Vík, Höfn and more by wind speed.",
       },
       is: {
-        title: "Óveður á Íslandi — vindur og regn í rauntíma",
+        title: "Óveður á Íslandi – vindur og regn í rauntíma",
         label: "Ísland",
-        metaTitle: "Óveður á Íslandi — hvassviðrasömustu staðirnir í rauntíma",
+        metaTitle: "Óveður á Íslandi – hvassviðrasömustu staðirnir í rauntíma",
         metaDesc: "Rauntíma vindröðun fyrir Ísland: hvassviðrasömustu staðirnir þegar djúpar lægðir ganga yfir strendur og hálendi, uppfært á klukkustundar fresti.",
         lead: (d) => d.city
           ? `Hvassasti staðurinn á Íslandi núna er ${d.city} með ${round(d.value!)} km/h. Þegar djúpar norður-atlantshafslægðir ganga yfir strendur og hálendi sýnir þessi rauntímaröðun ${d.count} hvassviðrasömustu staði landsins, uppfært á klukkustundar fresti.`
-          : "Hversu hvasst er á Íslandi núna — á suðurströndinni eða á hálendinu? Þegar mælingar berast raðar þessi rauntímaröðun Reykjavík, Akureyri, Vík, Höfn og fleirum eftir vindhraða.",
+          : "Hversu hvasst er á Íslandi núna – á suðurströndinni eða á hálendinu? Þegar mælingar berast raðar þessi rauntímaröðun Reykjavík, Akureyri, Vík, Höfn og fleirum eftir vindhraða.",
       },
     },
   },
@@ -3271,13 +3271,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "How stormy is Norway right now — the western coast or the mountains? Once readings arrive, this live ranking sorts Bergen, Ålesund, Bodø, Stavanger and more by wind speed.",
       },
       nb: {
-        title: "Uvær i Norge — vind og regn i sanntid",
+        title: "Uvær i Norge – vind og regn i sanntid",
         label: "Norge",
-        metaTitle: "Uvær i Norge — de mest vindfulle stedene i sanntid",
+        metaTitle: "Uvær i Norge – de mest vindfulle stedene i sanntid",
         metaDesc: "Sanntids vindrangering for Norge: de mest vindfulle stedene når atlantiske stormer treffer vestkysten og fjellene, oppdatert hver time.",
         lead: (d) => d.city
           ? `Det mest vindfulle stedet i Norge akkurat nå er ${d.city} med ${round(d.value!)} km/h. Når atlantiske stormer treffer vestkysten og fjellene, viser denne sanntidsrangeringen landets ${d.count} mest vindfulle steder, oppdatert hver time.`
-          : "Hvor er det mest uvær i Norge akkurat nå — på vestkysten eller i fjellet? Når målingene er inne, sorterer denne sanntidsrangeringen Bergen, Ålesund, Bodø, Stavanger og flere etter vindstyrke.",
+          : "Hvor er det mest uvær i Norge akkurat nå – på vestkysten eller i fjellet? Når målingene er inne, sorterer denne sanntidsrangeringen Bergen, Ålesund, Bodø, Stavanger og flere etter vindstyrke.",
       },
     },
   },
@@ -3427,13 +3427,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where is Norway getting the most snow right now — the mountains or the north? Once readings arrive, this live ranking sorts Tromsø, Lillehammer, Bodø, Røros and more by fresh snow.",
       },
       nb: {
-        title: "Nysnø i Norge — sanntidsrangering",
+        title: "Nysnø i Norge – sanntidsrangering",
         label: "Norge",
-        metaTitle: "Nysnø i Norge — de mest snørike stedene i sanntid",
+        metaTitle: "Nysnø i Norge – de mest snørike stedene i sanntid",
         metaDesc: "Sanntids snørangering for Norge: hvor det faller mest nysnø akkurat nå, fra fjellet til Nord-Norge, oppdatert hver time.",
         lead: (d) => d.city
           ? `Mest nysnø i Norge akkurat nå er i ${d.city}, med ${round(d.value!)} cm ventet den kommende uken. Fra vestlandsfjellene til Nord-Norge viser denne sanntidsrangeringen landets ${d.count} mest snørike steder, oppdatert hver time.`
-          : "Hvor kommer det mest snø i Norge akkurat nå — i fjellet eller i nord? Når målingene er inne, sorterer denne sanntidsrangeringen Tromsø, Lillehammer, Bodø, Røros og flere etter nysnø.",
+          : "Hvor kommer det mest snø i Norge akkurat nå – i fjellet eller i nord? Når målingene er inne, sorterer denne sanntidsrangeringen Tromsø, Lillehammer, Bodø, Røros og flere etter nysnø.",
       },
     },
   },
@@ -3451,13 +3451,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where is Sweden getting the most snow right now — the Norrland fells or the south? Once readings arrive, this live ranking sorts Kiruna, Östersund, Åre, Umeå and more by fresh snow.",
       },
       sv: {
-        title: "Nysnö i Sverige — liverankning",
+        title: "Nysnö i Sverige – liverankning",
         label: "Sverige",
-        metaTitle: "Nysnö i Sverige — de mest snörika orterna live",
+        metaTitle: "Nysnö i Sverige – de mest snörika orterna live",
         metaDesc: "Live-snörankning för Sverige: var det faller mest nysnö just nu, från Norrlandsfjällen till söder, uppdaterad varje timme.",
         lead: (d) => d.city
           ? `Mest nysnö i Sverige just nu är i ${d.city}, med ${round(d.value!)} cm väntat den kommande veckan. Från Norrlandsfjällen och söderut listar den här liverankningen landets ${d.count} mest snörika orter, uppdaterad varje timme.`
-          : "Var faller det mest snö i Sverige just nu — i Norrlandsfjällen eller i söder? När mätvärdena kommer in sorterar den här liverankningen Kiruna, Östersund, Åre, Umeå och fler efter nysnö.",
+          : "Var faller det mest snö i Sverige just nu – i Norrlandsfjällen eller i söder? När mätvärdena kommer in sorterar den här liverankningen Kiruna, Östersund, Åre, Umeå och fler efter nysnö.",
       },
     },
   },
@@ -3475,13 +3475,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where is Finland getting the most snow right now — Lapland or the south? Once readings arrive, this live ranking sorts Levi, Kuusamo, Rovaniemi, Kajaani and more by fresh snow.",
       },
       fi: {
-        title: "Uutta lunta Suomessa — reaaliaikainen listaus",
+        title: "Uutta lunta Suomessa – reaaliaikainen listaus",
         label: "Suomi",
-        metaTitle: "Uutta lunta Suomessa — lumisimmat paikkakunnat reaaliajassa",
+        metaTitle: "Uutta lunta Suomessa – lumisimmat paikkakunnat reaaliajassa",
         metaDesc: "Reaaliaikainen lumilistaus Suomelle: missä sataa eniten uutta lunta juuri nyt, Lapista etelään, päivittyy tunneittain.",
         lead: (d) => d.city
           ? `Eniten uutta lunta Suomessa juuri nyt on paikkakunnalla ${d.city}, jonne on tulossa ${round(d.value!)} cm seuraavan viikon aikana. Lapin tuntureilta etelään tämä reaaliaikainen listaus luettelee maan ${d.count} lumisinta paikkakuntaa, päivittyy tunneittain.`
-          : "Missä Suomessa sataa eniten lunta juuri nyt — Lapissa vai etelässä? Kun mittaukset saapuvat, tämä listaus järjestää Levin, Kuusamon, Rovaniemen, Kajaanin ja muut uuden lumen mukaan.",
+          : "Missä Suomessa sataa eniten lunta juuri nyt – Lapissa vai etelässä? Kun mittaukset saapuvat, tämä listaus järjestää Levin, Kuusamon, Rovaniemen, Kajaanin ja muut uuden lumen mukaan.",
       },
     },
   },
@@ -3523,13 +3523,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where is Switzerland getting the most snow right now — Valais or Graubünden? Once readings arrive, this live ranking sorts Davos, Zermatt, St. Moritz, Andermatt and more by fresh snow.",
       },
       de: {
-        title: "Neuschnee in der Schweiz — Live-Rangliste",
+        title: "Neuschnee in der Schweiz – Live-Rangliste",
         label: "Schweiz",
-        metaTitle: "Neuschnee in der Schweiz — die schneereichsten Orte live",
+        metaTitle: "Neuschnee in der Schweiz – die schneereichsten Orte live",
         metaDesc: "Live-Schnee-Ranking für die Schweiz: wo gerade am meisten Neuschnee in den Alpen fällt, stündlich aktualisiert.",
         lead: (d) => d.city
           ? `Den meisten Neuschnee gibt es in der Schweiz gerade in ${d.city} mit ${round(d.value!)} cm in der kommenden Woche. Über die Schweizer Alpen vom Wallis bis Graubünden führt dieses Live-Ranking die ${d.count} schneereichsten Orte des Landes, stündlich aktualisiert.`
-          : "Wo fällt in der Schweiz gerade am meisten Schnee — im Wallis oder in Graubünden? Dieses Live-Ranking sortiert Davos, Zermatt, St. Moritz, Andermatt & Co. nach Neuschnee, sobald Messwerte vorliegen.",
+          : "Wo fällt in der Schweiz gerade am meisten Schnee – im Wallis oder in Graubünden? Dieses Live-Ranking sortiert Davos, Zermatt, St. Moritz, Andermatt & Co. nach Neuschnee, sobald Messwerte vorliegen.",
       },
     },
   },
@@ -3547,13 +3547,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where is Austria getting the most snow right now — the Arlberg or the Tauern? Once readings arrive, this live ranking sorts Innsbruck, St. Anton, Sölden, Lienz and more by fresh snow.",
       },
       de: {
-        title: "Neuschnee in Österreich — Live-Rangliste",
+        title: "Neuschnee in Österreich – Live-Rangliste",
         label: "Österreich",
-        metaTitle: "Neuschnee in Österreich — die schneereichsten Orte live",
+        metaTitle: "Neuschnee in Österreich – die schneereichsten Orte live",
         metaDesc: "Live-Schnee-Ranking für Österreich: wo gerade am meisten Neuschnee in Tirol und den Alpen fällt, stündlich aktualisiert.",
         lead: (d) => d.city
           ? `Den meisten Neuschnee gibt es in Österreich gerade in ${d.city} mit ${round(d.value!)} cm in der kommenden Woche. Vom Arlberg über Tirol bis zu den Tauern führt dieses Live-Ranking die ${d.count} schneereichsten Orte des Landes, stündlich aktualisiert.`
-          : "Wo fällt in Österreich gerade am meisten Schnee — am Arlberg oder in den Tauern? Dieses Live-Ranking sortiert Innsbruck, St. Anton, Sölden, Lienz & Co. nach Neuschnee, sobald Messwerte vorliegen.",
+          : "Wo fällt in Österreich gerade am meisten Schnee – am Arlberg oder in den Tauern? Dieses Live-Ranking sortiert Innsbruck, St. Anton, Sölden, Lienz & Co. nach Neuschnee, sobald Messwerte vorliegen.",
       },
     },
   },
@@ -3801,7 +3801,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Temperatura del mar en España — el agua de baño más cálida en directo",
         metaDesc: "Clasificación de la temperatura del mar en directo para España: dónde el agua de baño está más cálida ahora, del Mediterráneo a Canarias, actualizada cada hora.",
         lead: (d) => d.city
-          ? `El agua de baño más cálida de España está ahora mismo en ${d.city}, a ${round(d.value!)}°C. Del litoral mediterráneo a las islas Canarias, esta clasificación en directo muestra los ${d.count} puntos costeros con el mar más cálido, actualizada cada hora.`
+          ? `El agua de baño más cálida de España está ahora mismo en ${d.city}, a ${round(d.value!)} °C. Del litoral mediterráneo a las islas Canarias, esta clasificación en directo muestra los ${d.count} puntos costeros con el mar más cálido, actualizada cada hora.`
           : "¿Dónde está más cálido el mar en España ahora mismo, en el Mediterráneo o en Canarias? En cuanto llegan los datos, esta clasificación en directo ordena Málaga, Valencia, Palma, Las Palmas y más por temperatura del agua.",
       },
     },
@@ -3825,7 +3825,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Θερμοκρασία θάλασσας στην Ελλάδα — τα πιο ζεστά νερά ζωντανά",
         metaDesc: "Ζωντανή κατάταξη θερμοκρασίας θάλασσας για την Ελλάδα: πού είναι πιο ζεστά τα νερά κολύμβησης τώρα, από το Αιγαίο ως το Ιόνιο, με ωριαία ενημέρωση.",
         lead: (d) => d.city
-          ? `Τα πιο ζεστά νερά κολύμβησης στην Ελλάδα αυτή τη στιγμή είναι στη ${d.city}, στους ${round(d.value!)}°C. Από το Αιγαίο ως τα Ιόνια νησιά, αυτή η ζωντανή κατάταξη παρουσιάζει τα ${d.count} παράκτια σημεία με την πιο ζεστή θάλασσα, με ωριαία ενημέρωση.`
+          ? `Τα πιο ζεστά νερά κολύμβησης στην Ελλάδα αυτή τη στιγμή είναι στη ${d.city}, στους ${round(d.value!)} °C. Από το Αιγαίο ως τα Ιόνια νησιά, αυτή η ζωντανή κατάταξη παρουσιάζει τα ${d.count} παράκτια σημεία με την πιο ζεστή θάλασσα, με ωριαία ενημέρωση.`
           : "Πού είναι πιο ζεστή η θάλασσα στην Ελλάδα τώρα — στο Αιγαίο ή στο Ιόνιο; Μόλις φτάσουν οι μετρήσεις, αυτή η ζωντανή κατάταξη ταξινομεί Αθήνα, Θεσσαλονίκη, Ηράκλειο, Ρόδο και άλλα κατά θερμοκρασία θάλασσας.",
       },
     },
@@ -3849,7 +3849,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Temperatura del mare in Italia — le acque di balneazione più calde in diretta",
         metaDesc: "Classifica della temperatura del mare in diretta per l'Italia: dove l'acqua è più calda adesso, dall'Adriatico a Sicilia e Sardegna, aggiornata ogni ora.",
         lead: (d) => d.city
-          ? `L'acqua di balneazione più calda in Italia in questo momento è a ${d.city}, a ${round(d.value!)}°C. Dall'Adriatico alle coste di Sicilia e Sardegna, questa classifica in diretta elenca i ${d.count} tratti costieri con il mare più caldo, aggiornata ogni ora.`
+          ? `L'acqua di balneazione più calda in Italia in questo momento è a ${d.city}, a ${round(d.value!)} °C. Dall'Adriatico alle coste di Sicilia e Sardegna, questa classifica in diretta elenca i ${d.count} tratti costieri con il mare più caldo, aggiornata ogni ora.`
           : "Dove il mare è più caldo in Italia adesso — nell'Adriatico o attorno alle isole? Appena arrivano i dati, questa classifica in diretta ordina Napoli, Palermo, Bari, Cagliari e altri per temperatura del mare.",
       },
     },
@@ -4096,13 +4096,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where does Finland feel coldest right now — Lapland or the interior? Once readings arrive, this live ranking sorts Sodankylä, Kuusamo, Rovaniemi, Kajaani and more by wind chill.",
       },
       fi: {
-        title: "Pakkasen purevuus Suomessa — reaaliaikainen listaus",
+        title: "Pakkasen purevuus Suomessa – reaaliaikainen listaus",
         label: "Suomi",
-        metaTitle: "Pakkasen purevuus Suomessa — missä tuntuu kylmimmältä reaaliajassa",
+        metaTitle: "Pakkasen purevuus Suomessa – missä tuntuu kylmimmältä reaaliajassa",
         metaDesc: "Reaaliaikainen tuntolämpötilalistaus Suomelle: missä tuntuu kylmimmältä tuuli huomioiden, Lapista etelään, päivittyy tunneittain.",
         lead: (d) => d.city
           ? `Kylmimmältä Suomessa tuntuu juuri nyt paikkakunnalla ${d.city}, jossa tuntolämpötila on ${round(d.value!)} °C. Tuuli huomioiden Lapista etelään tämä reaaliaikainen listaus luettelee ${d.count} kylmimmältä tuntuvaa paikkakuntaa, päivittyy tunneittain.`
-          : "Missä Suomessa tuntuu kylmimmältä juuri nyt — Lapissa vai sisämaassa? Kun mittaukset saapuvat, tämä listaus järjestää Sodankylän, Kuusamon, Rovaniemen, Kajaanin ja muut tuntolämpötilan mukaan.",
+          : "Missä Suomessa tuntuu kylmimmältä juuri nyt – Lapissa vai sisämaassa? Kun mittaukset saapuvat, tämä listaus järjestää Sodankylän, Kuusamon, Rovaniemen, Kajaanin ja muut tuntolämpötilan mukaan.",
       },
     },
   },
@@ -4135,13 +4135,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where is Germany's frost hardest tonight — the Alpine foreland or the eastern lowlands? Once readings arrive, this live ranking sorts Munich, Oberstdorf, Dresden, Cottbus and more by overnight low.",
       },
       de: {
-        title: "Frost in Deutschland — Live-Rangliste",
+        title: "Frost in Deutschland – Live-Rangliste",
         label: "Deutschland",
-        metaTitle: "Frost in Deutschland — die kältesten Nächte live",
+        metaTitle: "Frost in Deutschland – die kältesten Nächte live",
         metaDesc: "Live-Frost-Ranking für Deutschland: wo das nächtliche Minimum gerade am tiefsten sinkt, vom Alpenvorland bis ins ostdeutsche Tiefland, stündlich aktualisiert.",
         lead: (d) => d.city
           ? `Am stärksten friert es in Deutschland heute Nacht in ${d.city}, wo das Tief auf ${round(d.value!)} °C sinkt. Vom Alpenvorland bis in die Frostmulden der Mittelgebirge führt dieses Live-Ranking die ${d.count} kältesten Orte der Nacht, stündlich aktualisiert.`
-          : "Wo friert es in Deutschland heute Nacht am stärksten — im Alpenvorland oder im Osten? Dieses Live-Ranking sortiert München, Oberstdorf, Dresden, Cottbus & Co. nach dem nächtlichen Tief, sobald Messwerte vorliegen.",
+          : "Wo friert es in Deutschland heute Nacht am stärksten – im Alpenvorland oder im Osten? Dieses Live-Ranking sortiert München, Oberstdorf, Dresden, Cottbus & Co. nach dem nächtlichen Tief, sobald Messwerte vorliegen.",
       },
     },
   },
@@ -4189,13 +4189,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where is Germany's fog thickest right now — the river valleys or the lowlands? Once readings arrive, this live ranking sorts Munich, Cologne, Bremen, Leipzig and more by visibility.",
       },
       de: {
-        title: "Nebel in Deutschland — Live-Rangliste",
+        title: "Nebel in Deutschland – Live-Rangliste",
         label: "Deutschland",
-        metaTitle: "Nebel in Deutschland — wo die Sicht am schlechtesten ist live",
+        metaTitle: "Nebel in Deutschland – wo die Sicht am schlechtesten ist live",
         metaDesc: "Live-Nebel-Ranking für Deutschland: wo die Sichtweite gerade am geringsten ist, von den Flusstälern bis ins Tiefland, stündlich aktualisiert.",
         lead: (d) => d.city
           ? `Am dichtesten ist der Nebel in Deutschland gerade in ${d.city}, mit einer Sicht von nur ${Math.round(d.value! / 100) / 10} km. Wenn sich Nebel über Flusstäler und Tiefland legt, führt dieses Live-Ranking die ${d.count} Orte mit der geringsten Sichtweite, stündlich aktualisiert.`
-          : "Wo ist der Nebel in Deutschland gerade am dichtesten — in den Flusstälern oder im Tiefland? Dieses Live-Ranking sortiert München, Köln, Bremen, Leipzig & Co. nach Sichtweite, sobald Messwerte vorliegen.",
+          : "Wo ist der Nebel in Deutschland gerade am dichtesten – in den Flusstälern oder im Tiefland? Dieses Live-Ranking sortiert München, Köln, Bremen, Leipzig & Co. nach Sichtweite, sobald Messwerte vorliegen.",
       },
     },
   },
@@ -4309,13 +4309,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where does Türkiye feel hottest right now — the south-east or the Aegean? Once readings arrive, this live ranking sorts Istanbul, Adana, Izmir, Şanlıurfa and more by apparent temperature.",
       },
       tr: {
-        title: "Türkiye'de Hissedilen Sıcaklık — Canlı Sıralama",
+        title: "Türkiye'de Hissedilen Sıcaklık – Canlı Sıralama",
         label: "Türkiye",
-        metaTitle: "Türkiye'de hissedilen sıcaklık — en bunaltıcı yerler canlı",
+        metaTitle: "Türkiye'de hissedilen sıcaklık – en bunaltıcı yerler canlı",
         metaDesc: "Türkiye için canlı hissedilen sıcaklık sıralaması: nem ve sıcağın birleştiği yerde hissedilen sıcaklığın en yüksek olduğu şehirler, saatlik güncellenir.",
         lead: (d) => d.city
           ? `Türkiye'de şu anda en sıcak hissedilen yer ${d.city}, hissedilen sıcaklık ${round(d.value!)} °C. Sıcak ve nemin birleştiği yerde bu canlı sıralama, en bunaltıcı ${d.count} yeri saatlik güncellemeyle listeler.`
-          : "Türkiye'de şu an en bunaltıcı neresi — Güneydoğu mu, Ege mi? Ölçümler geldikçe bu canlı sıralama İstanbul, Adana, İzmir, Şanlıurfa ve daha fazlasını hissedilen sıcaklığa göre sıralar.",
+          : "Türkiye'de şu an en bunaltıcı neresi – Güneydoğu mu, Ege mi? Ölçümler geldikçe bu canlı sıralama İstanbul, Adana, İzmir, Şanlıurfa ve daha fazlasını hissedilen sıcaklığa göre sıralar.",
       },
     },
   },
@@ -4459,13 +4459,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where is Croatia's sea warmest right now — Istria or Dalmatia? Once readings arrive, this live ranking sorts Split, Dubrovnik, Zadar, Rijeka and more by sea temperature.",
       },
       hr: {
-        title: "Temperatura mora u Hrvatskoj — poredak uživo",
+        title: "Temperatura mora u Hrvatskoj – poredak uživo",
         label: "Hrvatska",
-        metaTitle: "Temperatura mora u Hrvatskoj — najtoplije more za kupanje uživo",
+        metaTitle: "Temperatura mora u Hrvatskoj – najtoplije more za kupanje uživo",
         metaDesc: "Poredak temperature mora uživo za Hrvatsku: gdje je more za kupanje najtoplije sada, od Istre do Dalmacije, osvježava se svaki sat.",
         lead: (d) => d.city
-          ? `Najtoplije more za kupanje u Hrvatskoj trenutačno je u ${d.city}, ${round(d.value!)}°C. Uz Jadran od Istre do Dalmacije, ovaj poredak uživo prikazuje ${d.count} obalnih mjesta s najtoplijim morem, osvježava se svaki sat.`
-          : "Gdje je more u Hrvatskoj sada najtoplije — u Istri ili Dalmaciji? Čim stignu podaci, ovaj poredak uživo slaže Split, Dubrovnik, Zadar, Rijeku i druge po temperaturi mora.",
+          ? `Najtoplije more za kupanje u Hrvatskoj trenutačno je u ${d.city}, ${round(d.value!)} °C. Uz Jadran od Istre do Dalmacije, ovaj poredak uživo prikazuje ${d.count} obalnih mjesta s najtoplijim morem, osvježava se svaki sat.`
+          : "Gdje je more u Hrvatskoj sada najtoplije – u Istri ili Dalmaciji? Čim stignu podaci, ovaj poredak uživo slaže Split, Dubrovnik, Zadar, Rijeku i druge po temperaturi mora.",
       },
     },
   },
@@ -4483,13 +4483,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where is Türkiye's sea warmest right now — the Aegean or the Mediterranean coast? Once readings arrive, this live ranking sorts Antalya, Izmir, Bodrum, Mersin and more by sea temperature.",
       },
       tr: {
-        title: "Deniz suyu sıcaklığı — Türkiye canlı sıralaması",
+        title: "Deniz suyu sıcaklığı – Türkiye canlı sıralaması",
         label: "Türkiye",
-        metaTitle: "Türkiye'de deniz suyu sıcaklığı — en sıcak deniz suyu canlı",
+        metaTitle: "Türkiye'de deniz suyu sıcaklığı – en sıcak deniz suyu canlı",
         metaDesc: "Türkiye için canlı deniz suyu sıcaklığı sıralaması: yüzmek için en sıcak deniz suyunun nerede olduğu, Ege'den Akdeniz'e, saatlik güncellenir.",
         lead: (d) => d.city
-          ? `Türkiye'de şu anda yüzmek için en sıcak deniz suyu ${d.city} açıklarında, ${round(d.value!)}°C. Ege ve Turkuaz Akdeniz kıyısı boyunca bu canlı sıralama, en sıcak denize sahip ${d.count} kıyı noktasını saatlik güncellemeyle listeler.`
-          : "Türkiye'de deniz suyu şu an nerede en sıcak — Ege'de mi, Akdeniz'de mi? Ölçümler geldikçe bu canlı sıralama Antalya, İzmir, Bodrum, Mersin ve daha fazlasını deniz suyu sıcaklığına göre sıralar.",
+          ? `Türkiye'de şu anda yüzmek için en sıcak deniz suyu ${d.city} açıklarında, ${round(d.value!)} °C. Ege ve Turkuaz Akdeniz kıyısı boyunca bu canlı sıralama, en sıcak denize sahip ${d.count} kıyı noktasını saatlik güncellemeyle listeler.`
+          : "Türkiye'de deniz suyu şu an nerede en sıcak – Ege'de mi, Akdeniz'de mi? Ölçümler geldikçe bu canlı sıralama Antalya, İzmir, Bodrum, Mersin ve daha fazlasını deniz suyu sıcaklığına göre sıralar.",
       },
     },
   },
@@ -4819,13 +4819,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where is Türkiye's air worst right now — Istanbul or the interior? Once readings arrive, this live ranking sorts Istanbul, Ankara, Bursa, Konya and more by US AQI.",
       },
       tr: {
-        title: "Türkiye'de Hava Kalitesi — Canlı AQI Sıralaması",
+        title: "Türkiye'de Hava Kalitesi – Canlı AQI Sıralaması",
         label: "Türkiye",
-        metaTitle: "Türkiye'de hava kalitesi — en kirli şehirler canlı",
+        metaTitle: "Türkiye'de hava kalitesi – en kirli şehirler canlı",
         metaDesc: "Türkiye için canlı hava kalitesi sıralaması: ABD AQI'sine göre havası en kötü şehirler, İstanbul'dan iç bölgelere, saatlik güncellenir.",
         lead: (d) => d.city
           ? `Türkiye'de şu anda havası en kötü yer ${d.city}, ABD AQI değeri ${round(d.value!)}. İstanbul'un trafik dumanından kömürle ısınan iç bölgelere, bu canlı sıralama ülkenin en kirli ${d.count} şehrini saatlik güncellemeyle listeler.`
-          : "Türkiye'de hava şu an nerede en kötü — İstanbul'da mı, iç bölgelerde mi? Ölçümler geldikçe bu canlı sıralama İstanbul, Ankara, Bursa, Konya ve daha fazlasını ABD AQI'sine göre sıralar.",
+          : "Türkiye'de hava şu an nerede en kötü – İstanbul'da mı, iç bölgelerde mi? Ölçümler geldikçe bu canlı sıralama İstanbul, Ankara, Bursa, Konya ve daha fazlasını ABD AQI'sine göre sıralar.",
       },
     },
   },

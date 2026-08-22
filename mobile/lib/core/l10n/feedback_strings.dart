@@ -5,10 +5,10 @@ const Map<String, Map<String, String>> feedbackStrings = {
     "fb.community": "{p}% find it accurate",
   },
   "de": {
-    "fb.community": "{p}% finden sie zutreffend",
+    "fb.community": "{p}\u00a0% finden sie zutreffend",
   },
   "fr": {
-    "fb.community": "{p}% les trouvent justes",
+    "fb.community": "{p}\u00a0% les trouvent justes",
   },
   "es": {
     "fb.community": "El {p}% la ve acertada",

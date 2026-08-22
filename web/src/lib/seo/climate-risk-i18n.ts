@@ -140,7 +140,7 @@ export const CR_I18N: Record<string, CrStrings> = {
     fromLabel: "from {v}",
     agreeLabel: "{n} of {m} models agree on the direction",
     howTitle: "How these figures are calculated",
-    howBody: "Two 30-year windows are pulled for {city} from Open-Meteo’s downscaled CMIP6 climate models ({models}), at about 20 km resolution: a {b1}–{b2} baseline and a {f1}–{f2} projection. Each indicator is computed per year and averaged over its window{consensus} — the threshold-day counts follow the standard ETCCDI definitions (a “hot day” is a daily maximum of 30 °C or more; a “tropical night” a daily minimum of 20 °C or more), and cooling / heating demand use degree-days about an 18 °C base. A climate projection is a plausible scenario, not a forecast: treat the direction and relative strength of each shift as the signal, not the exact figure.",
+    howBody: "Two 30-year windows are pulled for {city} from Open-Meteo's downscaled CMIP6 climate models ({models}), at about 20 km resolution: a {b1}–{b2} baseline and a {f1}–{f2} projection. Each indicator is computed per year and averaged over its window{consensus} — the threshold-day counts follow the standard ETCCDI definitions (a “hot day” is a daily maximum of 30 °C or more; a “tropical night” a daily minimum of 20 °C or more), and cooling / heating demand use degree-days about an 18 °C base. A climate projection is a plausible scenario, not a forecast: treat the direction and relative strength of each shift as the signal, not the exact figure.",
     howConsensus: ", then averaged across the models to a consensus",
     moreTitle: "More for {city}",
     linkForecast: "Weather forecast",
@@ -159,7 +159,7 @@ export const CR_I18N: Record<string, CrStrings> = {
     faqCoolQ: "How does cooling energy demand change in {city}?",
     faqCoolA: "Cooling degree-days (a proxy for air-conditioning demand) move from about {base} to {fut} — {word} — while heating demand falls.",
     faqSrcQ: "Where does this climate-risk data come from?",
-    faqSrcA: "It compares two 30-year windows from Open-Meteo’s downscaled CMIP6 climate API ({model}, ~20 km resolution): a {b1}–{b2} baseline and a {f1}–{f2} projection. Indicators follow standard ETCCDI threshold-day and WMO degree-day definitions.",
+    faqSrcA: "It compares two 30-year windows from Open-Meteo's downscaled CMIP6 climate API ({model}, ~20 km resolution): a {b1}–{b2} baseline and a {f1}–{f2} projection. Indicators follow standard ETCCDI threshold-day and WMO degree-day definitions.",
   },
   de: {
     crumb: "Klimarisiko",

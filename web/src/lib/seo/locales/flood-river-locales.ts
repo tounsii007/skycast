@@ -207,7 +207,7 @@ export const FLOOD_RIVER_LOCALES: Partial<Record<PageLang, Record<string, string
     "flood.metaTitleRiver": "Overstromingsrisico {river} – afvoer en verwachting",
     "flood.h1River": "Overstromingsrisico voor {river}",
     "flood.faqQ1River": "Wat is het overstromingsrisico op {river}?",
-    "flood.faqA1River": "Het GloFAS-model schat het overstromingsrisico van {river} in als {risk}. De huidige gesimuleerde afvoer is {flow} m³/s, {stand}. Dit is modelmatige indicatie, geen officiële waarschuwing – volg voor waarschuwingen altijd uw nationale hoogwaterautoriteit.",
+    "flood.faqA1River": "Het GloFAS-model schat het overstromingsrisico van {river} in als {risk}. De huidige gesimuleerde afvoer is {flow} m³/s, {stand}. Dit is modelmatige indicatie, geen officiële waarschuwing – volg voor waarschuwingen altijd je nationale hoogwaterautoriteit.",
     "river.metaTitleRiver": "{river} – rivierweer, afvoer en stroomverwachting",
     "river.h1River": "Rivierweer voor {river}",
     "river.faqQ1River": "Wat zijn de rivieromstandigheden op {river}?",

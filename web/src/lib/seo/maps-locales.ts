@@ -1462,7 +1462,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "rain.faqShowsA": "Tā attēlo tiešraides nokrišņu intensitāti visā pasaulē, tāpēc tu vari precīzi redzēt, kur tieši šobrīd līst, kur ir īslaicīgas lietusgāzes un stipras gāzes un uz kuru pusi tās virzās.",
     "wind.read1": "Plūsmas līnijas iezīmē vēja virzienu, un to krāsa mainās no mierīgi zaļas caur možu dzeltenu līdz vētrainai sarkanai.",
     "wind.read2": "Blīvi saspiestas, ātri kustīgas līnijas nozīmē brāzmainus, atklātus apstākļus – atklāta piekraste, kalnu grēdas un ielejas starp pakalniem.",
-    "wind.read3": "Seko līnijai pret plūsmu, lai redzētu, no kurienes nāk tavs gaiss: maigs jūras gaiss jūtas pavisam citādi nekā auksta kontinentālā plūsma.",
+    "wind.read3": "Seko līnijai pret plūsmu, lai redzētu, no kurienes nāk jūsu gaiss: maigs jūras gaiss jūtas pavisam citādi nekā auksta kontinentālā plūsma.",
     "wind.faqShowsA": "Tā rāda tiešraides vēja ātrumu un virzienu kā plūstošas līnijas visā pasaulē, tāpēc vari uzreiz nolasīt, kur ir bezvējš, kur pūš vēsma un kur plosās vētra.",
     "clouds.read1": "Tumšāks tonis nozīmē vairāk mākoņu; gaišās spraugas ir tur, kur dienā izspīd saule vai naktī pavīd zvaigznes.",
     "clouds.read2": "Salīdzini ar lietus slāni – biezi mākoņi bez lietus parasti ir tikai sauss, apmācies pelēkums.",

@@ -1524,7 +1524,7 @@ export const CLIMATE_CITY_LOCALES: Partial<Record<PageLang, Record<string, strin
     "climate.city.trend": `{firstYear} 이후 {city}의 연평균 기온은 10년당 약 {slope} °C 변화했습니다 — ERA5 재분석에 따르면 {lastYear}까지 {years}년간 약 {total} °C에 해당합니다.`,
     "climate.city.projected": `{city}의 기후가 2050년까지 어떻게 변할 것으로 예측되는지 보기 →`,
     "climate.city.howCalc": `이 수치들의 산출 방법`,
-    "climate.city.methodology": `월평년값은 WMO 관행에 따라 {baseline} 기준 기간으로 평균했으며, 역대 기록은 최근 10년을 대상으로 합니다. 임계일수는 표준 ETCCDI 정의를 사용합니다(‘폭염일’은 일 최고기온이 30 °C 이상인 날). 모든 수치는 Open-Meteo를 통한 ERA5 재분석에서 도출되며, 이는 관측 자료와 물리 모델을 결합해 지구상 어느 지점에서도 일관되고 결측 없는 기록을 제공합니다.`,
+    "climate.city.methodology": `월평년값은 WMO 관행에 따라 {baseline} 기준 기간으로 평균했으며, 역대 기록은 최근 10년을 대상으로 합니다. 임계일수는 표준 ETCCDI 정의를 사용합니다(‘폭염일'은 일 최고기온이 30 °C 이상인 날). 모든 수치는 Open-Meteo를 통한 ERA5 재분석에서 도출되며, 이는 관측 자료와 물리 모델을 결합해 지구상 어느 지점에서도 일관되고 결측 없는 기록을 제공합니다.`,
     "climate.city.moreFor": `{city} 관련 정보 더 보기`,
     "climate.city.link.change2050": `2050년까지의 기후 변화`,
     "climate.city.link.forecast": `일기 예보`,

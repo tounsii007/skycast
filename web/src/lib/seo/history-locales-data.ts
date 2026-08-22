@@ -94,7 +94,7 @@ export const HISTORY_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "last3wTitle": `Afgelopen 3 weken – dagmaximum`,
     "notableTitle": `Opvallende dagen (afgelopen 3 weken)`,
     "moreTitle": `Meer voor {city}`,
-    "moreBody": `Deze pagina toont het weer dat werkelijk plaatsvond. Voor langetermijngemiddelden per maand en records aller tijden over decennia opent u de klimaatpagina.`,
+    "moreBody": `Deze pagina toont het weer dat werkelijk plaatsvond. Voor langetermijngemiddelden per maand en records aller tijden over decennia open je de klimaatpagina.`,
     "linkForecast": `Weersverwachting`,
     "linkClimate": `Klimaat & records aller tijden →`,
     "faqYearQ": `Hoe was het weer in {city} het afgelopen jaar?`,

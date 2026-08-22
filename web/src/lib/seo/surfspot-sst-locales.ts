@@ -134,7 +134,7 @@ export const SURFSPOT_SST_LOCALES: Partial<Record<PageLang, Record<string, strin
     "surfspot.sst.heading": "Ūdens temperatūra pa mēnešiem",
     "surfspot.sst.warmest": "Siltākais",
     "surfspot.sst.coldest": "Aukstākais",
-    "surfspot.sst.note": "Vidējā jūras virsmas temperatūra gada laikā (trīs gadu klimatoloģija) – tavs hidrotērpa ceļvedis pa sezonām.",
+    "surfspot.sst.note": "Vidējā jūras virsmas temperatūra gada laikā (trīs gadu klimatoloģija) – jūsu hidrotērpa ceļvedis pa sezonām.",
   },
   et: {
     "surfspot.sst.heading": "Veetemperatuur kuude kaupa",

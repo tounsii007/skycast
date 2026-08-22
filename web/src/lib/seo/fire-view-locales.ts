@@ -23,7 +23,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
     "faq": [
       {
         "q": "Comment l'indice de danger d'incendie est-il calculé\u00a0?",
-        "a": "Il combine les facteurs qui déterminent le comportement des incendies en un indice de 0–100 : faible humidité relative, vent fort, température élevée et sécheresse antérieure (jours depuis une pluie significative), une journée pluvieuse le faisant fortement baisser. C'est une mesure transparente et interprétable — davantage de poids sur l'humidité et le vent — plutôt qu'un indice officiel d'agence."
+        "a": "Il combine les facteurs qui déterminent le comportement des incendies en un indice de 0–100\u00a0: faible humidité relative, vent fort, température élevée et sécheresse antérieure (jours depuis une pluie significative), une journée pluvieuse le faisant fortement baisser. C'est une mesure transparente et interprétable — davantage de poids sur l'humidité et le vent — plutôt qu'un indice officiel d'agence."
       },
       {
         "q": "Est-ce un avertissement d'incendie officiel\u00a0?",

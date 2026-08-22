@@ -86,7 +86,7 @@ const BASE: Record<string, Record<string, string>> = {
     heroBase: "{cm} cm Basis",
     heroNoBase: "keine Basis",
     heroFresh: "{cm} cm Neuschnee",
-    summary: "Skiwetter für {name}, {country}: {base} cm Schnee am Boden, {fresh} cm Neuschnee in den nächsten 7 Tagen erwartet, bei {cond} und einem Höchstwert von {tempmax}°C.",
+    summary: "Skiwetter für {name}, {country}: {base} cm Schnee am Boden, {fresh} cm Neuschnee in den nächsten 7 Tagen erwartet, bei {cond} und einem Höchstwert von {tempmax} °C.",
     offSeason: "In {name} ist derzeit Nebensaison – kein Schnee auf den Pisten und warme Temperaturen. Schneehöhe und Neuschnee-Prognosen kehren in der Wintersaison zurück; die Live-Temperatur und der Wind unten bleiben ganzjährig korrekt.",
     snowDepth: "Schneehöhe",
     freshSnow7d: "Neuschnee (7 Tage)",

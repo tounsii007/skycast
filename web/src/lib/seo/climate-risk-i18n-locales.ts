@@ -14,7 +14,7 @@ export const CR_L10N: Record<string, CrStrings> = {
     "h1": "ملف المخاطر المناخية — {city}، {country}",
     "metaTitle": "المخاطر المناخية في {city} حتى عام 2050 — الحرارة والجفاف وتوقعات الأمطار",
     "metaDesc": "كيف يُتوقَّع أن يتغيّر مناخ {city}، {country} بحلول عام 2050: اتجاهات الحرارة والليالي المدارية، ومخاطر الجفاف والأمطار الغزيرة، وطلب التبريد والتدفئة، وموسم النمو ورطوبة التربة — من نماذج CMIP6 المناخية المُصغَّرة مقياسياً.",
-    "summaryLead": "بحلول عام 2050، يُتوقَّع أن يزداد مناخ {city}، {country} احتراراً بنحو {warming}°C في المتوسط السنوي، بمقارنة فترة مرجعية {b1}–{b2} بإسقاط {f1}–{f2} من {model}.",
+    "summaryLead": "بحلول عام 2050، يُتوقَّع أن يزداد مناخ {city}، {country} احتراراً بنحو {warming} °C في المتوسط السنوي، بمقارنة فترة مرجعية {b1}–{b2} بإسقاط {f1}–{f2} من {model}.",
     "summaryShifts": " أوضح التحولات: {movers}.",
     "assessTitle": "ماذا يعني هذا لـ {city}",
     "assessBody": "بحلول منتصف القرن، أشدّ الضغوط المتوقعة على {city} هي {hazards}.{easing}",
@@ -150,7 +150,7 @@ export const CR_L10N: Record<string, CrStrings> = {
     "modelSingle": "نموذج {model} المناخي",
     "modelMulti": "توافق CMIP6 من {n} نماذج",
     "faqWarmQ": "كم سيبلغ احترار {city} بحلول عام 2050؟",
-    "faqWarmA": "تُقدِّر إسقاطات CMIP6 المُصغَّرة مقياسياً احترار {city} في المتوسط السنوي بنحو {warming}°C بين الفترة المرجعية {b1}–{b2} والمدة {f1}–{f2}، من {model}.",
+    "faqWarmA": "تُقدِّر إسقاطات CMIP6 المُصغَّرة مقياسياً احترار {city} في المتوسط السنوي بنحو {warming} °C بين الفترة المرجعية {b1}–{b2} والمدة {f1}–{f2}، من {model}.",
     "faqHeatQ": "هل ستشهد {city} مزيداً من الأيام الحارة؟",
     "faqHeatA": "يُتوقَّع أن ترتفع الأيام الحارة (الحد الأقصى اليومي 30 °C أو أكثر) من نحو {base} سنوياً في الفترة المرجعية إلى {fut} بحلول منتصف القرن — {word}.",
     "faqTropQ": "هل تتزايد الليالي المدارية في {city}؟",
@@ -1262,7 +1262,7 @@ export const CR_L10N: Record<string, CrStrings> = {
     "h1": "نمایه خطر اقلیمی — {city}، {country}",
     "metaTitle": "خطر اقلیمی {city} تا سال 2050 — چشم‌انداز گرما، خشکسالی و بارش",
     "metaDesc": "اینکه اقلیم {city}، {country} تا سال 2050 چگونه تغییر خواهد کرد: روند گرما و شب‌های حاره‌ای، خطر خشکسالی و بارش شدید، تقاضای سرمایش و گرمایش، فصل رویش و رطوبت خاک — بر پایه مدل‌های اقلیمی ریزمقیاس‌شده CMIP6.",
-    "summaryLead": "تا سال 2050، پیش‌بینی می‌شود اقلیم {city}، {country} در میانگین سالانه حدود {warming}°C گرم‌تر شود؛ در این مقایسه دوره پایه {b1}–{b2} با پیش‌نگری {f1}–{f2} از {model} سنجیده می‌شود.",
+    "summaryLead": "تا سال 2050، پیش‌بینی می‌شود اقلیم {city}، {country} در میانگین سالانه حدود {warming} °C گرم‌تر شود؛ در این مقایسه دوره پایه {b1}–{b2} با پیش‌نگری {f1}–{f2} از {model} سنجیده می‌شود.",
     "summaryShifts": " آشکارترین تغییرها: {movers}.",
     "assessTitle": "این برای {city} چه معنایی دارد",
     "assessBody": "تا میانه قرن، شدیدترین فشارهای پیش‌بینی‌شده برای {city} عبارت‌اند از {hazards}.{easing}",
@@ -1398,7 +1398,7 @@ export const CR_L10N: Record<string, CrStrings> = {
     "modelSingle": "مدل اقلیمی {model}",
     "modelMulti": "اجماع {n}-مدلی CMIP6",
     "faqWarmQ": "{city} تا سال 2050 چقدر گرم‌تر می‌شود؟",
-    "faqWarmA": "پیش‌نگری‌های ریزمقیاس‌شده CMIP6 گرمایش میانگین سالانه {city} را میان دوره پایه {b1}–{b2} و بازه {f1}–{f2} حدود {warming}°C برآورد می‌کنند، بر پایه {model}.",
+    "faqWarmA": "پیش‌نگری‌های ریزمقیاس‌شده CMIP6 گرمایش میانگین سالانه {city} را میان دوره پایه {b1}–{b2} و بازه {f1}–{f2} حدود {warming} °C برآورد می‌کنند، بر پایه {model}.",
     "faqHeatQ": "آیا روزهای گرم {city} بیشتر می‌شود؟",
     "faqHeatA": "پیش‌بینی می‌شود روزهای گرم (بیشینه روزانه 30 °C یا بیشتر) از حدود {base} روز در سال در دوره پایه به {fut} روز تا میانه قرن برسد — {word}.",
     "faqTropQ": "آیا شب‌های حاره‌ای در {city} افزایش می‌یابد؟",
@@ -1566,17 +1566,17 @@ export const CR_L10N: Record<string, CrStrings> = {
   },
   "fr": {
     "crumb": "Risque climatique",
-    "hubTitle": "Profils de risque climatique à l’horizon 2050",
-    "hubLead": "Un profil climatique prospectif pour n’importe quelle ville du monde\u00a0: comment la chaleur, les nuits tropicales, la sécheresse, les fortes pluies, le gel, les besoins de climatisation et de chauffage, la saison de végétation et l’humidité du sol devraient évoluer d’ici le milieu du siècle — d’après des modèles climatiques CMIP6 régionalisés. Choisissez une ville pour découvrir son profil de risque.",
+    "hubTitle": "Profils de risque climatique à l'horizon 2050",
+    "hubLead": "Un profil climatique prospectif pour n'importe quelle ville du monde\u00a0: comment la chaleur, les nuits tropicales, la sécheresse, les fortes pluies, le gel, les besoins de climatisation et de chauffage, la saison de végétation et l'humidité du sol devraient évoluer d'ici le milieu du siècle — d'après des modèles climatiques CMIP6 régionalisés. Choisissez une ville pour découvrir son profil de risque.",
     "hubCities": "Grandes villes",
-    "hubMetaTitle": "Profils de risque climatique — Comment le climat de chaque ville évolue d’ici 2050",
-    "hubMetaDesc": "Le risque lié au changement climatique ville par ville\u00a0: projections de chaleur, nuits tropicales, sécheresse, fortes pluies, besoins de climatisation et de chauffage, saison de végétation et humidité du sol d’ici 2050, d’après des modèles climatiques CMIP6 régionalisés.",
+    "hubMetaTitle": "Profils de risque climatique — Comment le climat de chaque ville évolue d'ici 2050",
+    "hubMetaDesc": "Le risque lié au changement climatique ville par ville\u00a0: projections de chaleur, nuits tropicales, sécheresse, fortes pluies, besoins de climatisation et de chauffage, saison de végétation et humidité du sol d'ici 2050, d'après des modèles climatiques CMIP6 régionalisés.",
     "h1": "Profil de risque climatique — {city}, {country}",
-    "metaTitle": "Risque climatique de {city} d’ici 2050 — Chaleur, sécheresse et précipitations",
-    "metaDesc": "Comment le climat de {city}, {country} devrait évoluer d’ici 2050 : tendances de la chaleur et des nuits tropicales, risque de sécheresse et de fortes pluies, besoins de climatisation et de chauffage, saison de végétation et humidité du sol — d’après des modèles climatiques CMIP6 régionalisés.",
-    "summaryLead": "D’ici 2050, le climat de {city}, {country} devrait se réchauffer d’environ {warming} °C en moyenne annuelle, en comparant une période de référence {b1}–{b2} à une projection {f1}–{f2} issue de {model}.",
+    "metaTitle": "Risque climatique de {city} d'ici 2050 — Chaleur, sécheresse et précipitations",
+    "metaDesc": "Comment le climat de {city}, {country} devrait évoluer d'ici 2050\u00a0: tendances de la chaleur et des nuits tropicales, risque de sécheresse et de fortes pluies, besoins de climatisation et de chauffage, saison de végétation et humidité du sol — d'après des modèles climatiques CMIP6 régionalisés.",
+    "summaryLead": "D'ici 2050, le climat de {city}, {country} devrait se réchauffer d'environ {warming} °C en moyenne annuelle, en comparant une période de référence {b1}–{b2} à une projection {f1}–{f2} issue de {model}.",
     "summaryShifts": " Les évolutions les plus nettes\u00a0: {movers}.",
-    "heroEyebrow": "Réchauffement projeté d’ici {year}",
+    "heroEyebrow": "Réchauffement projeté d'ici {year}",
     "heroSub": "moyenne annuelle, {b1}–{b2} → {f1}–{f2}",
     "consensusInline": "consensus de {n} modèles",
     "stripesCaption": "Température moyenne annuelle · bandes de réchauffement",
@@ -1589,7 +1589,7 @@ export const CR_L10N: Record<string, CrStrings> = {
     "metrics": {
       "meanTemp": {
         "label": "Température moyenne annuelle",
-        "sub": "moyenne sur l’année"
+        "sub": "moyenne sur l'année"
       },
       "heat": {
         "label": "Journées de forte chaleur",
@@ -1637,14 +1637,14 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "Journées de stress thermique",
-        "sub": "≥ 30 °C avec ≥ 60 % d’humidité"
+        "sub": "≥ 30 °C avec ≥ 60 % d'humidité"
       },
       "aridity": {
         "label": "Bilan hydrique",
         "sub": "précipitations annuelles − évaporation"
       },
       "fireRisk": {
-        "label": "Journées à risque d’incendie",
+        "label": "Journées à risque d'incendie",
         "sub": "chaud, sec et venteux"
       },
       "snow": {
@@ -1653,8 +1653,8 @@ export const CR_L10N: Record<string, CrStrings> = {
       }
     },
     "assessTitle": "Ce que cela signifie pour {city}",
-    "assessBody": "D’ici le milieu du siècle, les pressions projetées les plus fortes pour {city} sont {hazards}.{easing}",
-    "assessEasing": " Certaines pressions s’atténuent sur la même période\u00a0: {easing}.",
+    "assessBody": "D'ici le milieu du siècle, les pressions projetées les plus fortes pour {city} sont {hazards}.{easing}",
+    "assessEasing": " Certaines pressions s'atténuent sur la même période\u00a0: {easing}.",
     "trend": {
       "very-strong-increase": {
         "phrase": "en très forte hausse",
@@ -1697,9 +1697,9 @@ export const CR_L10N: Record<string, CrStrings> = {
     "senseBenign": "En recul",
     "senseNeutral": "Évolution",
     "fromLabel": "depuis {v}",
-    "agreeLabel": "{n} modèles sur {m} s’accordent sur le sens de l’évolution",
+    "agreeLabel": "{n} modèles sur {m} s'accordent sur le sens de l'évolution",
     "howTitle": "Comment ces chiffres sont calculés",
-    "howBody": "Pour {city}, deux fenêtres de 30 ans sont extraites des modèles climatiques CMIP6 régionalisés d’Open-Meteo ({models}), à une résolution d’environ 20 km\u00a0: une période de référence {b1}–{b2} et une projection {f1}–{f2}. Chaque indicateur est calculé par année puis moyenné sur sa fenêtre{consensus} — les décomptes de jours de dépassement suivent les définitions standard de l’ETCCDI (une «\u00a0journée de forte chaleur\u00a0» correspond à un maximum quotidien d’au moins 30 °C\u00a0; une «\u00a0nuit tropicale\u00a0» à un minimum quotidien d’au moins 20 °C), et les besoins de climatisation / chauffage reposent sur des degrés-jours calculés à partir d’une base de 18 °C. Une projection climatique est un scénario plausible, non une prévision\u00a0: considérez le sens et l’intensité relative de chaque évolution comme le signal à retenir, plutôt que le chiffre exact.",
+    "howBody": "Pour {city}, deux fenêtres de 30 ans sont extraites des modèles climatiques CMIP6 régionalisés d'Open-Meteo ({models}), à une résolution d'environ 20 km\u00a0: une période de référence {b1}–{b2} et une projection {f1}–{f2}. Chaque indicateur est calculé par année puis moyenné sur sa fenêtre{consensus} — les décomptes de jours de dépassement suivent les définitions standard de l'ETCCDI (une «\u00a0journée de forte chaleur\u00a0» correspond à un maximum quotidien d'au moins 30 °C\u00a0; une «\u00a0nuit tropicale\u00a0» à un minimum quotidien d'au moins 20 °C), et les besoins de climatisation / chauffage reposent sur des degrés-jours calculés à partir d'une base de 18 °C. Une projection climatique est un scénario plausible, non une prévision\u00a0: considérez le sens et l'intensité relative de chaque évolution comme le signal à retenir, plutôt que le chiffre exact.",
     "howConsensus": ", puis moyenné entre les modèles pour obtenir un consensus",
     "moreTitle": "En savoir plus sur {city}",
     "linkForecast": "Prévisions météo",
@@ -1709,16 +1709,16 @@ export const CR_L10N: Record<string, CrStrings> = {
     "fallbackLead": "La projection climatique 2050 pour {city} est en cours de préparation — en attendant, explorez les prévisions en temps réel et les moyennes climatiques de long terme.",
     "modelSingle": "le modèle climatique {model}",
     "modelMulti": "un consensus CMIP6 de {n} modèles",
-    "faqWarmQ": "De combien {city} va-t-elle se réchauffer d’ici 2050\u00a0?",
-    "faqWarmA": "Les projections CMIP6 régionalisées estiment le réchauffement en moyenne annuelle de {city} à environ {warming} °C entre la période de référence {b1}–{b2} et la période {f1}–{f2}, d’après {model}.",
+    "faqWarmQ": "De combien {city} va-t-elle se réchauffer d'ici 2050\u00a0?",
+    "faqWarmA": "Les projections CMIP6 régionalisées estiment le réchauffement en moyenne annuelle de {city} à environ {warming} °C entre la période de référence {b1}–{b2} et la période {f1}–{f2}, d'après {model}.",
     "faqHeatQ": "{city} connaîtra-t-elle davantage de journées de forte chaleur\u00a0?",
-    "faqHeatA": "Les journées de forte chaleur (maximum quotidien d’au moins 30 °C) devraient passer d’environ {base} par an sur la période de référence à {fut} d’ici le milieu du siècle — {word}.",
+    "faqHeatA": "Les journées de forte chaleur (maximum quotidien d'au moins 30 °C) devraient passer d'environ {base} par an sur la période de référence à {fut} d'ici le milieu du siècle — {word}.",
     "faqTropQ": "Les nuits tropicales augmentent-elles à {city}\u00a0?",
-    "faqTropA": "Les nuits tropicales (lorsque la température reste à 20 °C ou au-dessus) passent d’environ {base} à {fut} par an — {word} — un enjeu pour le sommeil, la santé et le rafraîchissement nocturne.",
-    "faqCoolQ": "Comment évolue le besoin d’énergie pour la climatisation à {city}\u00a0?",
-    "faqCoolA": "Les degrés-jours de climatisation (indicateur indirect du besoin de climatisation) passent d’environ {base} à {fut} — {word} — tandis que le besoin de chauffage diminue.",
-    "faqSrcQ": "D’où proviennent ces données de risque climatique\u00a0?",
-    "faqSrcA": "Elles comparent deux fenêtres de 30 ans issues de l’API climatique CMIP6 régionalisée d’Open-Meteo ({model}, résolution d’environ 20 km)\u00a0: une période de référence {b1}–{b2} et une projection {f1}–{f2}. Les indicateurs suivent les définitions standard des jours de dépassement de l’ETCCDI et des degrés-jours de l’OMM."
+    "faqTropA": "Les nuits tropicales (lorsque la température reste à 20 °C ou au-dessus) passent d'environ {base} à {fut} par an — {word} — un enjeu pour le sommeil, la santé et le rafraîchissement nocturne.",
+    "faqCoolQ": "Comment évolue le besoin d'énergie pour la climatisation à {city}\u00a0?",
+    "faqCoolA": "Les degrés-jours de climatisation (indicateur indirect du besoin de climatisation) passent d'environ {base} à {fut} — {word} — tandis que le besoin de chauffage diminue.",
+    "faqSrcQ": "D'où proviennent ces données de risque climatique\u00a0?",
+    "faqSrcA": "Elles comparent deux fenêtres de 30 ans issues de l'API climatique CMIP6 régionalisée d'Open-Meteo ({model}, résolution d'environ 20 km)\u00a0: une période de référence {b1}–{b2} et une projection {f1}–{f2}. Les indicateurs suivent les définitions standard des jours de dépassement de l'ETCCDI et des degrés-jours de l'OMM."
   },
   "hr": {
     "crumb": "Klimatski rizik",
@@ -2635,7 +2635,7 @@ export const CR_L10N: Record<string, CrStrings> = {
     "fromLabel": "{v}에서",
     "agreeLabel": "{m}개 모델 중 {n}개가 변화 방향에 일치",
     "howTitle": "이 수치는 어떻게 산출되는가",
-    "howBody": "{city}에 대해 Open-Meteo의 다운스케일링된 CMIP6 기후 모델({models})에서 약 20 km 해상도로 두 개의 30년 기간을 가져옵니다. {b1}–{b2} 기준 기간과 {f1}–{f2} 전망입니다. 각 지표는 연도별로 계산한 뒤 해당 기간에 걸쳐 평균합니다{consensus} — 임계값 일수 집계는 표준 ETCCDI 정의를 따릅니다(‘폭염일’은 일 최고기온이 30 °C 이상인 날, ‘열대야’는 일 최저기온이 20 °C 이상인 밤). 냉방·난방 수요는 18 °C 기준의 도일을 사용합니다. 기후 전망은 예보가 아니라 개연성 있는 시나리오입니다. 정확한 수치보다는 각 변화의 방향과 상대적 강도를 신호로 해석하시기 바랍니다.",
+    "howBody": "{city}에 대해 Open-Meteo의 다운스케일링된 CMIP6 기후 모델({models})에서 약 20 km 해상도로 두 개의 30년 기간을 가져옵니다. {b1}–{b2} 기준 기간과 {f1}–{f2} 전망입니다. 각 지표는 연도별로 계산한 뒤 해당 기간에 걸쳐 평균합니다{consensus} — 임계값 일수 집계는 표준 ETCCDI 정의를 따릅니다(‘폭염일'은 일 최고기온이 30 °C 이상인 날, ‘열대야'는 일 최저기온이 20 °C 이상인 밤). 냉방·난방 수요는 18 °C 기준의 도일을 사용합니다. 기후 전망은 예보가 아니라 개연성 있는 시나리오입니다. 정확한 수치보다는 각 변화의 방향과 상대적 강도를 신호로 해석하시기 바랍니다.",
     "howConsensus": ", 이후 여러 모델에 걸쳐 평균하여 합의값을 산출",
     "moreTitle": "{city} 관련 정보 더 보기",
     "linkForecast": "일기 예보",

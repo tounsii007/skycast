@@ -728,7 +728,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
       "groups": [
         {
           "label": "Waar de rivier staat",
-          "text": "De huidige gesimuleerde afvoer afgezet tegen de seizoensnormaal en haar volledige historische bereik, zodat u in één oogopslag ziet of de rivier laag, normaal of hoog staat."
+          "text": "De huidige gesimuleerde afvoer afgezet tegen de seizoensnormaal en haar volledige historische bereik, zodat je in één oogopslag ziet of de rivier laag, normaal of hoog staat."
         },
         {
           "label": "Waar ze naartoe gaat",
@@ -749,7 +749,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
         },
         {
           "label": "De trend en het vooruitzicht",
-          "text": "De trend over 7, 30 en 90 dagen en de spreiding van de ensembleverwachting, zodat u kunt zien of de stroming stijgt, daalt of stabiel is en hoe zeker het model is."
+          "text": "De trend over 7, 30 en 90 dagen en de spreiding van de ensembleverwachting, zodat je kunt zien of de stroming stijgt, daalt of stabiel is en hoe zeker het model is."
         },
         {
           "label": "Het jaarritme",
@@ -1760,7 +1760,7 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
     "flood-risk": [
       {
         "q": "Vervangt dit officiële overstromingswaarschuwingen?",
-        "a": "Nee. Deze weergave toont de gesimuleerde rivierafvoer uit het GloFAS-model voor context en vroegtijdig bewustzijn. Officiële overstromingswaarschuwingen, evacuatiebevelen en veiligheidsbeslissingen komen altijd van uw nationale waterschapsautoriteit en de civiele bescherming en hebben voorrang."
+        "a": "Nee. Deze weergave toont de gesimuleerde rivierafvoer uit het GloFAS-model voor context en vroegtijdig bewustzijn. Officiële overstromingswaarschuwingen, evacuatiebevelen en veiligheidsbeslissingen komen altijd van je nationale waterschapsautoriteit en de civiele bescherming en hebben voorrang."
       },
       {
         "q": "Hoe wordt het overstromingsrisico bepaald?",
@@ -1778,7 +1778,7 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
       },
       {
         "q": "Is dit een officiële peilschaal?",
-        "a": "Nee. De cijfers worden gesimuleerd door het hydrologische GloFAS-model via Open-Meteo, en niet afgelezen van een fysieke peilschaal. Ze zijn wereldwijd consistent en worden dagelijks bijgewerkt, maar raadpleeg voor officiële standen en waarschuwingen uw nationale hydrologische dienst."
+        "a": "Nee. De cijfers worden gesimuleerd door het hydrologische GloFAS-model via Open-Meteo, en niet afgelezen van een fysieke peilschaal. Ze zijn wereldwijd consistent en worden dagelijks bijgewerkt, maar raadpleeg voor officiële standen en waarschuwingen je nationale hydrologische dienst."
       },
       {
         "q": "Hoe ver reikt de verwachting vooruit?",

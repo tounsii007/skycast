@@ -140,12 +140,12 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   it: {
     titleTpl: "Meteo {name}: previsioni e clima",
-    descTpl: "Meteo {name} a {city}, {country} ({dates}): previsioni all’avvicinarsi dell’evento, clima tipico prima.",
+    descTpl: "Meteo {name} a {city}, {country} ({dates}): previsioni all'avvicinarsi dell'evento, clima tipico prima.",
     crumbTpl: "Meteo {name}",
     datasetTpl: "{name}: meteo giornaliero",
     datasetDescTpl: "Meteo tipico e previsto, giorno per giorno, per {name} a {city}, {country}: temperatura massima e minima, precipitazioni, vento e copertura nuvolosa.",
     oktTitleTpl: "Meteo Oktoberfest {year}: previsioni e cosa portare",
-    oktDescTpl: "Meteo dell’Oktoberfest {year} giorno per giorno sulla Theresienwiese di Monaco ({dates}): temperatura, pioggia e vento per ogni giornata di festa.",
+    oktDescTpl: "Meteo dell'Oktoberfest {year} giorno per giorno sulla Theresienwiese di Monaco ({dates}): temperatura, pioggia e vento per ogni giornata di festa.",
   },
   ja: {
     titleTpl: "{name}の天気 — 予報と例年の傾向",
