@@ -16,6 +16,7 @@ import { cityPath, PRIMARY_CITY_MIN_POP } from "@/lib/seo/place-format";
 import type { City } from "@/lib/world-cities";
 import * as placesApi from "@/lib/api/places";
 import { COUNTRIES_STATIC } from "@/lib/seo/countries-static";
+import { canonicalCountrySlug } from "@/lib/seo/country-canonical";
 import { cachedJson } from "@/lib/server/kv-cache";
 
 // Long-lived SHARED (Redis) TTLs for the effectively-STATIC place lists. The in-memory memo below is
@@ -199,38 +200,11 @@ export async function allCountrySlugs(): Promise<string[]> {
   return slugs.map(canonicalCountrySlug);
 }
 
-// Backend country slug → the slug /country/<slug> actually canonicalises to. The two agree for
-// most countries and disagree for 30 ("turkey" vs "turkiye", "the-netherlands" vs "netherlands",
-// "ivory-coast" vs "cote-divoire"). COUNTRIES_STATIC is a snapshot of the backend roster carrying
-// BOTH the backend slug and the ISO code, so it doubles as the alias table — no extra API call,
-// and it stays correct as long as the snapshot is regenerated with the roster.
-const CANONICAL_COUNTRY_SLUG = new Map<string, string>();
-// ...and the INVERSE, keyed by the canonical slug: the name the STORE indexes that country under.
-// The link layer, the canonical tag and the sitemap all emit the Intl form ("turkiye"), while
-// /resolve only knows the store's ("turkey") — so a URL built by the site is unresolvable by the
-// store for these 30 countries unless it is translated back first. See resolveViaCountrySlug.
-const STORE_COUNTRY_SLUG = new Map<string, string>();
-for (const c of COUNTRIES_STATIC) {
-  const canonical = countrySlugFromCode(c.cc);
-  if (canonical && canonical !== c.slug) {
-    CANONICAL_COUNTRY_SLUG.set(c.slug, canonical);
-    STORE_COUNTRY_SLUG.set(canonical, c.slug);
-  }
-}
-
-/** The canonical form of a country slug; unknown slugs pass through unchanged. */
-export function canonicalCountrySlug(slug: string): string {
-  return CANONICAL_COUNTRY_SLUG.get(slug) ?? slug;
-}
-
-/** The slug the PLACE STORE indexes this country under, given the canonical (Intl) slug the site
- *  links — "turkiye" → "turkey", "netherlands" → "the-netherlands", "cote-divoire" → "ivory-coast".
- *  Undefined when the two agree (the other ~218 countries) or the slug is not a country. Derived
- *  from the same bundled roster as canonicalCountrySlug, so it needs no API call and cannot time
- *  out — which is the point: it is used on the 404-or-not path. */
-export function storeCountrySlug(slug: string): string | undefined {
-  return STORE_COUNTRY_SLUG.get(slug);
-}
+// The country-slug alias tables moved to lib/seo/country-canonical.ts — pure data over the bundled
+// roster, with no dependency on this place-data layer. They are re-exported here so every existing
+// importer keeps working; the move exists so the sitemap chunk route (and its unit tests) can
+// canonicalise a slug without mocking the whole store. See that module for the why.
+export { canonicalCountrySlug, storeCountrySlug } from "@/lib/seo/country-canonical";
 
 // ── Geo proximity (internal linking) ─────────────────────────────────────────
 /** Nearest OTHER cities to a place (great-circle), for internal linking. Same-name places

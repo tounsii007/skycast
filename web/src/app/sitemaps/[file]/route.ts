@@ -1,6 +1,7 @@
 import { CHUNK, STATIC, nonCityCategories, categoryChunkCount } from "@/lib/seo/sitemap-source";
 import { isRedirectedPath } from "@/lib/seo/slug-redirect-path";
 import { cityChunkBoundaries, cityChunkCountSafe, indexableCityPathsAfter } from "@/lib/db/seo";
+import { canonicalCountryPath } from "@/lib/seo/country-canonical";
 import { categorySitemapMeta } from "@/lib/seo/lastmod";
 import { sitemapResponse } from "@/lib/seo/sitemap-http";
 import { type Entry, urlset, warnIfNearLimit } from "@/lib/seo/sitemap-render";
@@ -28,6 +29,26 @@ export const revalidate = 86400;
  * and only this filter keeps it out of the file.
  */
 const notRedirected = (entries: Entry[]): Entry[] => entries.filter((e) => !isRedirectedPath(e.path));
+
+/**
+ * Re-key every entry's COUNTRY segment onto the slug the target page canonicalises to.
+ *
+ * The place store indexes ~30 countries under a different English name than Intl gives us —
+ * "turkey" vs "turkiye", "hong-kong" vs "hong-kong-sar-china". allCountrySlugs() has re-keyed the
+ * bare country list since the /country hub hit this, but the PATH generators never did, so the
+ * sitemap kept advertising URLs their own pages disavow. Measured live 2026-08-22 on 40-URL
+ * samples: 5% of region-hubs, 5% of wind-energy. Those URLs resolve and answer 200, so nothing
+ * looked broken — they simply earn an "alternative page with proper canonical tag" verdict and
+ * spend the crawl for nothing. The segment rule and its safety argument live with the function.
+ */
+const canonicalCountry = (entries: Entry[]): Entry[] =>
+  entries.map((e) => {
+    const path = canonicalCountryPath(e.path);
+    return path === e.path ? e : { ...e, path };
+  });
+
+/** Everything a chunk's entries must pass before they are written out. */
+const sitemapReady = (entries: Entry[]): Entry[] => notRedirected(canonicalCountry(entries));
 
 /**
  * How many chunks this category HAS right now. null = no such category.
@@ -59,11 +80,11 @@ async function entriesFor(category: string, chunk: number): Promise<Entry[] | nu
     const boundaries = await cityChunkBoundaries(CHUNK);
     const cursor = chunk === 0 ? null : boundaries[chunk - 1] ?? null;
     const { paths } = await indexableCityPathsAfter(cursor, CHUNK);
-    return notRedirected(paths.map((p) => ({ path: p, priority: 0.9 })));
+    return sitemapReady(paths.map((p) => ({ path: p, priority: 0.9 })));
   }
   const cat = (await nonCityCategories()).find((c) => c.key === category);
   if (!cat) return null;
-  return notRedirected(
+  return sitemapReady(
     cat
       .build()
       .slice(chunk * CHUNK, (chunk + 1) * CHUNK)
