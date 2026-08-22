@@ -30,6 +30,14 @@ const proj = buildProjection(52.5, 13.4, [-1, 0.4, 1.2].map((off, i) => ({
 const city = { name: "Testville", countryCode: "DE", lat: 52.5, lon: 13.4, pop: 100000 } as unknown as City;
 const SEGS: SubSeg[] = ["future", "temperature-change", "heat-risk", "rainfall-change"];
 
+/** URL segment -> the dictionary section that carries its context pool. */
+const SEG_KEY: Record<SubSeg, "future" | "temperature" | "heatRisk" | "rainfall"> = {
+  future: "future",
+  "temperature-change": "temperature",
+  "heat-risk": "heatRisk",
+  "rainfall-change": "rainfall",
+};
+
 const tokens = (s: string): string[] => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 const hasLeftoverToken = (s: string): boolean => /\{[a-zA-Z]\w*\}/.test(s);
 
@@ -184,9 +192,13 @@ describe("every translated context variant interpolates cleanly", () => {
   it("fills every token in all four variants of all four sub-pages", () => {
     for (const [lang, dict] of Object.entries(CLIMATE_CHANGE_DICT) as Array<[string, ClimateChangeDict]>) {
       for (const seg of SEGS) {
-        // buildContent picks ONE variant per city, so vary the name until all four are seen.
+        // buildContent picks ONE variant per city, so vary the name until all of them are seen.
+        // The count comes from the DICTIONARY, not a literal: the pool grew from 4 to 8 and a
+        // hard-coded 4 stopped the sweep as soon as it had seen half, leaving the other half
+        // never token-checked while the test still reported green.
+        const want = dict[SEG_KEY[seg]].context.length;
         const seen = new Set<string>();
-        for (let i = 0; i < 200 && seen.size < 4; i++) {
+        for (let i = 0; i < 400 && seen.size < want; i++) {
           const c = buildContent(seg, { ...city, name: `City${i}` } as City, "Germany", proj, dict, lang);
           expect(hasLeftoverToken(c.context), `${lang}/${seg}: leftover {token} in "${c.context}"`).toBe(false);
           // zh/ja pack a whole paragraph into ~58 characters, so this floor only catches an
@@ -194,7 +206,7 @@ describe("every translated context variant interpolates cleanly", () => {
           expect(c.context.length, `${lang}/${seg}: empty context paragraph`).toBeGreaterThan(40);
           seen.add(c.context.replace(/[\d.,+−%°]+/g, "#").replace(/City\d+/g, "§"));
         }
-        expect(seen.size, `${lang}/${seg}: not every context variant is reachable`).toBe(4);
+        expect(seen.size, `${lang}/${seg}: not every context variant is reachable`).toBe(want);
       }
     }
   });
