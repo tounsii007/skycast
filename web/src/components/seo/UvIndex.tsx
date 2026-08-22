@@ -6,6 +6,7 @@ import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
+import { sunGeometry } from "@/lib/seo/place-sun-geometry";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { topCitiesOf } from "@/lib/db/seo";
@@ -115,8 +116,27 @@ export async function UvIndex({ city, lang, slug }: { city: City; lang: PageLang
   const sunContext = cityVerticalContext("uv", lang as never, city);
   const faqs = [
     { q: p("faqQ1", { city: cityName }), a: p("faqA1", { city: cityName, band: bandLabel.toLowerCase(), peak: n(data.peakUv, 1), time: data.peakTime ?? "—" }) },
-    { q: p("faqQ2"), a: p("faqA2") },
-    { q: p("faqQ3", { city: cityName }), a: p("faqA3", { city: cityName }) },
+    // Questions 2 and 3 used to take NO city at all: the WHO ladder and an abstract note about
+    // sun angle, identical under every one of the 56,912 city pages. Measured 22.08.2026, this
+    // was the most similar FAQ block on the site — strict 0.97 between siblings, 0.995 once the
+    // name is masked. Both values were already ON the page: the protection window in the tile
+    // above, and the sun elevation the geo-paragraph below computes.
+    {
+      q: p("faqQ2", { city: cityName }),
+      a: data.protectStart && data.protectEnd
+        ? p("faqA2", { city: cityName, from: data.protectStart, to: data.protectEnd, peak: n(data.peakUv, 1) })
+        // No hour reaches UV 3 today — a real answer, and a seasonal statement rather than a
+        // permanent one. An empty slot would be worse than the boilerplate it replaces.
+        : p("faqA2None", { city: cityName }),
+    },
+    {
+      q: p("faqQ3", { city: cityName }),
+      a: p("faqA3", {
+        city: cityName,
+        maxElev: n(Math.round(sunGeometry(city.lat).maxNoonElevation), 0),
+        eqElev: n(Math.round(sunGeometry(city.lat).equinoxNoonElevation), 0),
+      }),
+    },
   ];
 
   const ld = jsonLdScript([
