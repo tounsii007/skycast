@@ -36,7 +36,7 @@ const L: Record<string, CompareQAStrings> = {
     qWind: "Ist es in {a} oder {b} windstiller?", aWind: "{w} ist windstiller – {vw} statt {vl}.",
     qUv: "Ist der UV-Wert in {a} oder {b} niedriger?", aUv: "{w} hat den niedrigeren UV-Index – {vw} statt {vl}.",
     qComfort: "Welches Klima ist insgesamt angenehmer, {a} oder {b}?", aComfort: "{w} erreicht den höheren Komfort-Wert – {vw} statt {vl}.",
-    aTie: "{a} und {b} liegen hier gleichauf – der Abstand ist kleiner als die Unschärfe der Vorhersage selbst, taugt also nicht zur Entscheidung. Nehmen Sie dafür einen der anderen Werte.",
+    aTie: "{a} und {b} liegen hier gleichauf – der Abstand ist kleiner als die Unschärfe der Vorhersage selbst, taugt also nicht zur Entscheidung. Nimm dafür einen der anderen Werte.",
     recommend: "Unsere Empfehlung: {w} – {sw}/100 gegenüber {sl}/100 insgesamt.",
     recommendTie: "Insgesamt Gleichstand ({sa} vs {sb}) – es kommt auf deine Prioritäten an.",
   },

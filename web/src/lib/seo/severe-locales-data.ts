@@ -15,7 +15,7 @@ export const SEVERE_LOCALES: Partial<Record<PageLang, Record<string, string>>> =
     "sevWatch": `Vorwarnung`,
     "sevAdvisory": `Hinweis`,
     "noneTitle": `Keine aktiven Warnungen`,
-    "noneBody": `Für {country} sind derzeit keine amtlichen Wetterwarnungen in Kraft. Schauen Sie bei unbeständigem Wetter wieder vorbei – diese Seite aktualisiert sich fortlaufend aus dem nationalen EUMETNET/Meteoalarm-Feed.`,
+    "noneBody": `Für {country} sind derzeit keine amtlichen Wetterwarnungen in Kraft. Schau bei unbeständigem Wetter wieder vorbei – diese Seite aktualisiert sich fortlaufend aus dem nationalen EUMETNET/Meteoalarm-Feed.`,
     "more": `Mehr zu {country}`,
     "linkWeather": `Wetter {country}`,
     "linkExtremes": `Aktuelle Extremwerte`,

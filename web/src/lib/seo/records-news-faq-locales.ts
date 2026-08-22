@@ -7,11 +7,11 @@ import type { PageLang } from "@/lib/seo/i18n-seo";
 export const RECORDS_NEWS_FAQ_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   de: {
     "records.hub.faqQ1": `Was zeigt dieses Portal für Wetterextreme?`,
-    "records.hub.faqA1": `Es listet jedes Land auf, für das Weathervio Live-Extreme verfolgt. Öffnen Sie eines, und Sie sehen die aktuell heißeste, kälteste, windigste und nasseste Großstadt des Landes als Rangliste – berechnet aus der aktuellen Vorhersage, nicht aus einem historischen Archiv.`,
+    "records.hub.faqA1": `Es listet jedes Land auf, für das Weathervio Live-Extreme verfolgt. Öffne eines, und du siehst die aktuell heißeste, kälteste, windigste und nasseste Großstadt des Landes als Rangliste – berechnet aus der aktuellen Vorhersage, nicht aus einem historischen Archiv.`,
     "records.hub.faqQ2": `Wie oft werden diese Ranglisten aktualisiert?`,
     "records.hub.faqA2": `Im Takt der Live-Vorhersage, also etwa stündlich. Die heißeste Stadt eines Landes kann zwischen Vormittag und Nachmittag wechseln, und im Frühjahr und Herbst tut sie das meistens – es lohnt sich also, die Rangliste erneut aufzurufen, statt sie sich zu merken.`,
     "records.hub.faqQ3": `Wo finde ich Allzeitrekorde statt der heutigen Werte?`,
-    "records.hub.faqA3": `Öffnen Sie die Klimaseite einer beliebigen Stadt: Dort stehen die heißesten, kältesten und nassesten Tage, die dort je gemessen wurden, aus Jahrzehnten ERA5-Reanalyse. Dieses Portal beantwortet bewusst eine andere Frage – was gerade jetzt extrem ist.`,
+    "records.hub.faqA3": `Öffne die Klimaseite einer beliebigen Stadt: Dort stehen die heißesten, kältesten und nassesten Tage, die dort je gemessen wurden, aus Jahrzehnten ERA5-Reanalyse. Dieses Portal beantwortet bewusst eine andere Frage – was gerade jetzt extrem ist.`,
     "news.faqQ1": `Was zeigt die Rangliste zu {topic}?`,
     "news.faqA1": `Sie ordnet die erfassten Städte nach der einen Messgröße, die dieses Thema ausmacht, aus der aktuellen Vorhersage statt aus einem Archiv. Die Stadt an der Spitze führt gerade jetzt, und der Abstand zum Rest der Liste sagt meist mehr aus als der Spitzenwert allein.`,
     "news.faqQ2": `Wie oft wird {topic} aktualisiert?`,

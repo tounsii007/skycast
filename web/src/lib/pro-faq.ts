@@ -27,9 +27,9 @@ export const PRO_FAQ: Record<string, ProFaqItem[]> = {
     { q: "Was sagt das Gewitterrisiko (CAPE) aus?", a: "CAPE – konvektiv verfügbare potenzielle Energie in Joule pro Kilogramm – misst, wie labil die Atmosphäre ist. Höhere Werte bedeuten mehr Energie für Gewitter; die Risikostufe wird durch die Regenwahrscheinlichkeit gedämpft, damit trockene Labilität nicht überzeichnet wird." },
     { q: "Was ist ET₀ (Referenz-Verdunstung)?", a: "ET₀ schätzt, wie viele Millimeter Wasser eine Referenz-Grasfläche pro Tag durch Verdunstung und Transpiration verliert. Es ist die Standardgröße der Bewässerungsplanung: Der Vergleich mit dem Niederschlag zeigt die tägliche Wasserbilanz." },
     { q: "Was bedeutet das Dampfdruckdefizit (VPD)?", a: "VPD in Kilopascal ist die Differenz zwischen der maximal möglichen und der tatsächlichen Luftfeuchte. Ein optimaler Bereich (etwa 0,8–1,2 kPa) hält Pflanzen gleichmäßig in Transpiration; zu niedrig begünstigt Pilzkrankheiten, zu hoch verursacht Hitzestress." },
-    { q: "Wie wird die Waldbrandgefahr berechnet?", a: "Sie verbindet Temperatur, niedrige Luftfeuchte und Wind zu einem Wert von 0–100, der nach Trockenperioden zusätzlich steigt. Sie ist ein allgemeiner Anhaltspunkt für die Entzündbarkeit der Vegetation – keine amtliche Waldbrandwarnung Ihrer Behörde." },
+    { q: "Wie wird die Waldbrandgefahr berechnet?", a: "Sie verbindet Temperatur, niedrige Luftfeuchte und Wind zu einem Wert von 0–100, der nach Trockenperioden zusätzlich steigt. Sie ist ein allgemeiner Anhaltspunkt für die Entzündbarkeit der Vegetation – keine amtliche Waldbrandwarnung deiner Behörde." },
     { q: "Wie entstehen die Garten-Empfehlungen?", a: "Die Hinweise zu Gießen, Aussaat, Mähen und Pilzrisiko verbinden Bodenfeuchte im Wurzelraum und Bodentemperatur in 6 cm mit Niederschlag, Verdunstung und Luftfeuchte – die Aussaat wird etwa günstig, sobald der Boden über rund 8 °C erwärmt ist und kein Frost droht." },
-    { q: "Woher stammen die Daten und wie oft werden sie aktualisiert?", a: "Das Board wird aus numerischen Wettermodell-Daten über Open-Meteo berechnet und aktualisiert sich automatisch. Jeder Wert spiegelt den neuesten verfügbaren Modelllauf für Ihren genauen Ort wider; ein Hinweis zeigt, wie lange die letzte Aktualisierung her ist." },
+    { q: "Woher stammen die Daten und wie oft werden sie aktualisiert?", a: "Das Board wird aus numerischen Wettermodell-Daten über Open-Meteo berechnet und aktualisiert sich automatisch. Jeder Wert spiegelt den neuesten verfügbaren Modelllauf für deinen genauen Ort wider; ein Hinweis zeigt, wie lange die letzte Aktualisierung her ist." },
   ],
   fr: [
     { q: "Que signifient les catégories de vol VFR, MVFR, IFR et LIFR ?", a: "Elles classent les conditions de vol selon le plafond nuageux estimé et la visibilité : VFR est dégagé, MVFR marginal, IFR exige les instruments et LIFR est le plus restrictif. Le tableau affiche toujours la plus contraignante des deux." },
@@ -353,7 +353,7 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
     ],
   },
   de: {
-    lead: "Das Pro-Wetterboard verwandelt die numerische Vorhersage für Ihren genauen Ort in 16 Fachwerte – die Signale, mit denen Solarbetreiber, Piloten, Landwirte, Segler und Platzwarte tatsächlich planen. Jeder Wert wird live aus dem neuesten Modelllauf über Open-Meteo berechnet und in fünf Themen gruppiert:",
+    lead: "Das Pro-Wetterboard verwandelt die numerische Vorhersage für deinen genauen Ort in 16 Fachwerte – die Signale, mit denen Solarbetreiber, Piloten, Landwirte, Segler und Platzwarte tatsächlich planen. Jeder Wert wird live aus dem neuesten Modelllauf über Open-Meteo berechnet und in fünf Themen gruppiert:",
     groups: [
       { label: "Solar- & Windenergie", text: "Kurzwellige Solarstrahlung und eine PV-Ertragsschätzung, dazu Böen und 80-m-Wind für Turbinen- und Dachplanung." },
       { label: "Luftfahrt", text: "Flugkategorien VFR / MVFR / IFR / LIFR aus Wolkenuntergrenze und Sicht, dazu Gewitterenergie (CAPE), gedämpft durch die Regenwahrscheinlichkeit." },

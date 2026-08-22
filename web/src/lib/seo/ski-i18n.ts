@@ -136,7 +136,7 @@ const BASE: Record<string, Record<string, string>> = {
     faqA3: "Die Frostgrenze (Schneegrenze) in {name} liegt derzeit bei etwa {m} m – Schnee bleibt tendenziell oberhalb dieser Höhe liegen.",
     faqA3none: "Für {name} liegen derzeit keine Schneegrenzen-Daten vor.",
     faqQ4: "Sind die Bedingungen zum Skifahren an {name} gerade gut?",
-    faqA4: "Das hängt von Neuschnee, Schneehöhe, Temperatur und Wind ab – alle oben zu sehen. Frischer Schnee bei Minusgraden und wenig Wind ist am besten. Prüfen Sie vor der Abfahrt stets den offiziellen Schnee- und Lawinenbericht des Resorts.",
+    faqA4: "Das hängt von Neuschnee, Schneehöhe, Temperatur und Wind ab – alle oben zu sehen. Frischer Schnee bei Minusgraden und wenig Wind ist am besten. Prüfe vor der Abfahrt stets den offiziellen Schnee- und Lawinenbericht des Resorts.",
     faqA1: "{name} hat eine Schneehöhe von {base} cm, die Bedingungen gelten als {cond}. Die Höhe entscheidet, ob die Pisten ein Tauwetter überstehen: Rund 30 cm tragen eine präparierte Abfahrt, abseits der Piste sollten es eher ein Meter oder mehr sein, damit die Felsen darunter zugedeckt sind.",
     faqA1none: "Für {name} liegen derzeit keine Schneehöhen-Daten vor; die Bedingungen werden deshalb aus Temperatur, Wind und jüngstem Schneefall als {cond} eingestuft. Die Angabe zur Schneehöhe kehrt zurück, sobald das Modell für diese Höhenlage wieder Daten liefert.",
     faqQ5: "Wann ist die Skisaison in {name}?",

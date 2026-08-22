@@ -42,7 +42,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "faqCatsQ": `Was bedeuten VFR, MVFR, IFR und LIFR?`,
     "faqCatsA": `Das sind die vier Flugkategorien, bestimmt durch Sicht und Wolkenuntergrenze. VFR heißt mehr als 5 Meilen Sicht und eine Untergrenze über 3.000 Fuß – Sichtflug. MVFR liegt bei 3 bis 5 Meilen oder 1.000 bis 3.000 Fuß. IFR bei 1 bis 3 Meilen oder 500 bis 1.000 Fuß, LIFR bei allem darunter. Je niedriger die Kategorie, desto mehr hängt der Anflug an den Instrumenten.`,
     "faqMetarQ": `Was ist der Unterschied zwischen einem METAR und einem TAF?`,
-    "faqMetarA": `Ein METAR ist der aktuelle Wetterbeobachtungsbericht an einem Flughafen, etwa stündlich aktualisiert; ein TAF ist die offizielle Flughafenvorhersage für etwa die nächsten 24–30 Stunden. Beide werden von Luftfahrtbehörden herausgegeben – diese Seite zeigt eine modellbasierte Schätzung für die Planung, lesen Sie daher vor dem Flug stets das offizielle METAR und TAF.`,
+    "faqMetarA": `Ein METAR ist der aktuelle Wetterbeobachtungsbericht an einem Flughafen, etwa stündlich aktualisiert; ein TAF ist die offizielle Flughafenvorhersage für etwa die nächsten 24–30 Stunden. Beide werden von Luftfahrtbehörden herausgegeben – diese Seite zeigt eine modellbasierte Schätzung für die Planung, lies daher vor dem Flug stets das offizielle METAR und TAF.`,
     "opsTitle": `Start- und Landebedingungen`,
     "opsGood": `Sehr gut`,
     "opsLimited": `Eingeschränkt`,

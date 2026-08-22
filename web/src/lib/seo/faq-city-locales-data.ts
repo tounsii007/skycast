@@ -4,14 +4,14 @@ import type { PageLang } from "@/lib/seo/i18n-seo";
 // severe-weather chrome (severe-locales.ts SEVERE_EN). Placeholders ({country}/{n}) kept verbatim.
 export const FAQ_CITY_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   de: {
-    "metaTitle": `{city} Wetter FAQ – Ihre Fragen beantwortet`,
+    "metaTitle": `{city} Wetter FAQ – deine Fragen beantwortet`,
     "metaDesc": `Häufige Wetterfragen für {city}, {country}, beantwortet aus der Live-Vorhersage: Wetter heute, Regen, was anziehen, UV-Index und Vorhersagegenauigkeit.`,
     "home": `Startseite`,
     "crumb": `FAQ`,
     "h1": `{city} Wetter – Häufig gestellte Fragen`,
     "intro": `Live-Antworten auf die häufigsten Wetterfragen für {city}, {country} – aktualisiert aus der aktuellen Vorhersage.`,
     "fallbackH1": `{city} Wetter FAQ`,
-    "fallbackBody": `Live-Daten sind vorübergehend nicht verfügbar. Bitte laden Sie die Seite in einem Moment neu.`,
+    "fallbackBody": `Live-Daten sind vorübergehend nicht verfügbar. Bitte lade die Seite in einem Moment neu.`,
     "moreTitle": `Mehr für {city}`,
     "linkForecast": `Wettervorhersage`,
     "linkOutdoor": `Outdoor-Score`,
@@ -25,8 +25,8 @@ export const FAQ_CITY_LOCALES: Partial<Record<PageLang, Record<string, string>>>
     "aWillRainNo": `In {city} ist heute kaum bis kein Regen zu erwarten – nur eine Niederschlagswahrscheinlichkeit von {p} %.`,
     "aRainAmount": ` Für den Tag werden etwa {mm} mm Regen erwartet.`,
     "qWillRainTomorrow": `Regnet es morgen in {city}?`,
-    "aWillRainTomorrow": `Morgen erwartet Sie in {city} {cond} mit einer Regenwahrscheinlichkeit von {p} % und Temperaturen von {min}–{max} °C.`,
-    "aWillRainTomorrowNA": `Eine detaillierte Vorhersage für morgen in {city} finden Sie auf der Stadtwetterseite.`,
+    "aWillRainTomorrow": `Morgen erwartet dich in {city} {cond} mit einer Regenwahrscheinlichkeit von {p} % und Temperaturen von {min}–{max} °C.`,
+    "aWillRainTomorrowNA": `Eine detaillierte Vorhersage für morgen in {city} findest du auf der Stadtwetterseite.`,
     "qWear": `Was sollte ich heute in {city} anziehen?`,
     "wear28": `Leichte, atmungsaktive Kleidung und Sonnenschutz`,
     "wear20": `Leichte Schichten – ein T-Shirt reicht angenehm aus`,

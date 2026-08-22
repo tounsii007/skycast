@@ -22,7 +22,7 @@ export const WEATHER_RECORDS_LOCALES: Partial<Record<PageLang, Record<string, st
     "records.ex.wettest": `Am nassesten`,
     "records.byTemp": `Städte nach Temperatur`,
     "records.allTime": `Allzeitrekorde nach Stadt`,
-    "records.allTimeIntro": `Das Ranking oben ist live. Für die heißesten, kältesten und nassesten je gemessenen Tage öffnen Sie die Klimaseite einer Stadt – jede listet ihre historischen Extreme aus Jahrzehnten der ERA5-Reanalyse auf.`,
+    "records.allTimeIntro": `Das Ranking oben ist live. Für die heißesten, kältesten und nassesten je gemessenen Tage öffne die Klimaseite einer Stadt – jede listet ihre historischen Extreme aus Jahrzehnten der ERA5-Reanalyse auf.`,
     "records.faq.extremeQ": `Welche Stadt in {country} hat gerade jetzt das extremste Wetter?`,
     "records.faq.extremeA": `{summary} {windy} ist mit {windT} km/h am windigsten und {wet} hat mit {wetT} % die höchste Regenwahrscheinlichkeit.`,
     "records.faq.measuredQ": `Wie werden die Wetterextreme in {country} ermittelt?`,
@@ -30,7 +30,7 @@ export const WEATHER_RECORDS_LOCALES: Partial<Record<PageLang, Record<string, st
     "records.faq.updateQ": `Wie oft werden die Rekorde aktualisiert?`,
     "records.faq.updateA": `Das Ranking aktualisiert sich im Takt der Live-Prognose – etwa stündlich – und spiegelt so stets die aktuelle Lage im Land wider, nicht historische Allzeitrekorde.`,
     "records.faq.allTimeQ": `Wo finde ich Allzeit-Wetterrekorde für {country}?`,
-    "records.faq.allTimeA": `Diese Seite listet die Live-Extreme in den Städten von {country} gerade jetzt auf. Für Allzeitrekorde – die heißesten, kältesten und nassesten je gemessenen Tage – öffnen Sie die Klimaseite einer beliebigen Stadt weiter unten: Jede listet ihre historischen Extreme aus Jahrzehnten der ERA5-Reanalyse auf.`,
+    "records.faq.allTimeA": `Diese Seite listet die Live-Extreme in den Städten von {country} gerade jetzt auf. Für Allzeitrekorde – die heißesten, kältesten und nassesten je gemessenen Tage – öffne die Klimaseite einer beliebigen Stadt weiter unten: Jede listet ihre historischen Extreme aus Jahrzehnten der ERA5-Reanalyse auf.`,
   },
   nl: {
     "records.metaTitle": `Weerextremen in {country} – heetste & koudste steden`,

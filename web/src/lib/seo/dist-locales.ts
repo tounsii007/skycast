@@ -8,9 +8,9 @@ import type { PageLang } from "@/lib/seo/i18n-seo";
 export const DIST_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   de: {
     "dist.hourly.heading": `Stündliche Vorhersage nach Stadt`,
-    "dist.hourly.intro": `Springen Sie direkt zur stündlichen Vorhersage für eine große Stadt.`,
+    "dist.hourly.intro": `Spring direkt zur stündlichen Vorhersage für eine große Stadt.`,
     "dist.travel.heading": `Beste Reisezeit – beliebte Reiseziele`,
-    "dist.travel.intro": `Entdecken Sie die besten Monate für einen Besuch dieser beliebten Reiseziele.`,
+    "dist.travel.intro": `Entdecke die besten Monate für einen Besuch dieser beliebten Reiseziele.`,
     "dist.region.europe": `Europa`,
     "dist.region.northAmerica": `Nordamerika`,
     "dist.region.southAmerica": `Südamerika`,

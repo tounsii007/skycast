@@ -10,7 +10,7 @@ export const LONGRANGE_LOCALES: Partial<Record<PageLang, Record<string, string>>
     "crumb": `Langfristvorhersage`,
     "h1": `{city} Langfristwetter – die nächsten 6 Wochen`,
     "fallbackH1": `{city} Langfristwetter`,
-    "fallbackBody": `Der Langfristausblick ist vorübergehend nicht verfügbar. Bitte laden Sie die Seite in Kürze neu.`,
+    "fallbackBody": `Der Langfristausblick ist vorübergehend nicht verfügbar. Bitte lade die Seite in Kürze neu.`,
     "summaryBase": `Die 16-Tage-Vorhersage für {city}, {country} reicht bis zum {forecastTo}.`,
     "summaryOutlook": `Darüber hinaus, bis {outlookTo}, liegen die Bedingungen für die Jahreszeit typischerweise bei rund {mean} °C – unten als klimatologischer Ausblick dargestellt, nicht als tagesgenaue Vorhersage.`,
     "summaryNoOutlook": `Ein klimatologischer Ausblick für die folgenden Wochen erscheint, sobald die saisonalen Normalwerte vorliegen.`,
