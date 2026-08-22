@@ -135,17 +135,25 @@ export function cityVerticalContext(
   const pool = d[view] as readonly string[] | undefined;
   if (!Array.isArray(pool) || pool.length === 0 || !Array.isArray(d.belts)) return null;
   const g = sunGeometry(place.lat);
+  // Round the daylight pair ONCE, then take the swing from the rounded values. Rounding the three
+  // numbers independently lets a paragraph contradict itself in front of the reader: measured live
+  // on 22.08.2026, 6 of 12 /outdoor-weather pages printed a spread that disagreed with their own
+  // two components, Paris among them with "16.0 hours and the shortest 8.0 - a 7.9-hour spread".
+  // Three of the templates print all three numbers in one sentence, so anyone who subtracts finds
+  // it. The rounded pair is the single source of truth for all three slots.
+  const maxDay = Math.round(g.maxDaylightHours * 10) / 10;
+  const minDay = Math.round(g.minDaylightHours * 10) / 10;
   const vars: Record<string, string> = {
     city: place.name,
     lat: localizedLatitude(lang, place.lat),
     maxElev: num(lang, Math.round(g.maxNoonElevation), 0),
     eqElev: num(lang, Math.round(g.equinoxNoonElevation), 0),
-    maxDay: num(lang, g.maxDaylightHours, 1),
-    minDay: num(lang, g.minDaylightHours, 1),
+    maxDay: num(lang, maxDay, 1),
+    minDay: num(lang, minDay, 1),
     solsticeMonth: solsticeMonthName(g.summerSolsticeMonth, BCP47[lang] ?? "en"),
     belt: d.belts[{ doldrums: 0, trades: 1, westerlies: 2, polar: 3 }[windBelt(place.lat)]],
     summerMonths: localizedSummerMonths(lang, place.lat) ?? "",
-    swing: num(lang, g.maxDaylightHours - g.minDaylightHours, 1),
+    swing: num(lang, maxDay - minDay, 1),
   };
   return fill(pool[hash(`${place.name}|${place.countryCode ?? ""}|${view}`) % pool.length], vars);
 }

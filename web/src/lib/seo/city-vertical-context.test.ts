@@ -173,4 +173,55 @@ describe("city vertical context — sun geometry prose", () => {
     expect(north).toContain("June to August");
     expect(south).toContain("December to February");
   });
+
+  it("never prints a daylight swing that contradicts its own two numbers", () => {
+    // Rounding maxDay, minDay and their difference INDEPENDENTLY let the prose disagree with
+    // itself in front of the reader. Measured live on 22.08.2026, 6 of 12 /outdoor-weather pages
+    // were self-contradictory — Paris printed "the longest day runs 16.0 hours and the shortest
+    // 8.0 — a 7.9-hour spread". Three English templates put all three numbers in ONE sentence, so
+    // the error is a subtraction away. Both halves below matter: the first parses the sentence the
+    // way a reader would, the second checks every swing against the rounded pair it came from.
+    // Each pattern's capture order is fixed by its own wording, so the three slots are NAMED here
+    // rather than inferred from their size. At low latitudes the swing (1.4 h at 12.5°N) is
+    // smaller than the short day (11.3 h), so any "biggest is the long day, middle is the spread"
+    // heuristic mislabels the slots and can both miss a real defect and invent one.
+    const SENTENCES: [RegExp, ("max" | "min" | "swing")[]][] = [
+      [/the longest day runs ([\d.]+) hours and the shortest ([\d.]+) — a ([\d.]+)-hour spread/,
+       ["max", "min", "swing"]],
+      [/swings ([\d.]+) hours between the two ends of the year — ([\d.]+) at one, ([\d.]+) at the other/,
+       ["swing", "min", "max"]],
+      [/runs between ([\d.]+) hours of daylight and ([\d.]+) — a ([\d.]+)-hour swing/,
+       ["max", "min", "swing"]],
+    ];
+    const ANY_SWING = /(?:swings by ([\d.]+) hours|a ([\d.]+)-hour (?:swing|spread)|swings ([\d.]+) hours)/;
+    const LATS = [0.2, 5.1, 12.5, 19.1, 23.44, 30.04, 31.2, 41.9, 45.8, 48.9, 51.5, 52.2, 55.7,
+                  60.2, 66.5, 69.6, -0.2, -12.5, -23.44, -33.9, -45.8, -55];
+    const bad: string[] = [];
+    for (const v of VIEWS) {
+      for (const lat of LATS) {
+        for (const n of ["Alpha", "Beta", "Gamma", "Delta", "Epsilon", "Zeta"]) {
+          const t = cityVerticalContext(v, "en", place(n, lat))!;
+          // (a) the sentence must add up on its own terms, exactly as a reader checks it.
+          for (const [re, slots] of SENTENCES) {
+            const m = t.match(re);
+            if (!m) continue;
+            const got = {} as Record<"max" | "min" | "swing", number>;
+            slots.forEach((slot, i) => { got[slot] = Number(m[i + 1]); });
+            if (Math.abs(got.max - got.min - got.swing) > 0.001) {
+              bad.push(`${v}@${lat}: ${got.max} - ${got.min} != ${got.swing}`);
+            }
+          }
+          // (b) any swing at all must match the rounded pair the paragraph is built from.
+          const m = t.match(ANY_SWING);
+          if (!m) continue;
+          const printed = m[1] ?? m[2] ?? m[3];
+          const g = sunGeometry(lat);
+          const expected = (Math.round(g.maxDaylightHours * 10) / 10
+                          - Math.round(g.minDaylightHours * 10) / 10).toFixed(1);
+          if (printed !== expected) bad.push(`${v}@${lat}: printed ${printed}, pair gives ${expected}`);
+        }
+      }
+    }
+    expect(bad.slice(0, 8)).toEqual([]);
+  });
 });
