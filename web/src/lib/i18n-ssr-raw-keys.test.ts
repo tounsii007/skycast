@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { PAGE_EN_DICT, shellString } from "@/lib/i18n-shell";
+import { mergedDict } from "@/lib/i18n-dict";
 import { EXTRA } from "@/lib/i18n-extra";
 import { STRINGS } from "@/lib/i18n-strings";
 
@@ -14,6 +15,14 @@ import { STRINGS } from "@/lib/i18n-strings";
 // list the keys there; this test fails if a new t() call in one of these views is added without
 // doing so, which is the only way the defect can come back.
 const ROOT = join(__dirname, "..");
+
+// The dictionary app/(en)/layout.tsx seeds into RootDocument. It used to be PAGE_EN_DICT, the
+// ~196-key app-shell slice, and these tests therefore had to name every view that might render
+// outside the /<lang>/ tree and demand its keys be hand-added to that slice. The layout now
+// seeds the whole English dict, exactly as the localized root seeds its own language, so the
+// check below can be generic — which is what closes the class instead of the instances.
+const EN_SEED = mergedDict("en");
+const resolves = (k: string) => Boolean(EN_SEED[k] ?? shellString("en", k));
 const SSR_EXPOSED_VIEWS = [
   "components/seo/SearchView.tsx",
   "components/seo/NotFoundView.tsx",
@@ -80,15 +89,15 @@ describe("views rendered without a route dictionary never SSR a raw i18n key", (
     it(`${file} resolves every t() key on the server`, () => {
       const keys = keysIn(file);
       expect(keys.length, `no t("…") calls found — did ${file} move?`).toBeGreaterThan(0);
-      const unresolved = keys.filter((k) => !PAGE_EN_DICT[k] && !shellString("en", k));
-      expect(unresolved, `add to PAGE_EN_DICT in i18n-shell.ts: ${unresolved.join(", ")}`).toEqual([]);
+      const unresolved = keys.filter((k) => !resolves(k));
+      expect(unresolved, `no English string for: ${unresolved.join(", ")}`).toEqual([]);
     });
   }
 
   it("every key seeded for those views is a real English string, not the key itself", () => {
     const seeded = SSR_EXPOSED_VIEWS.flatMap(keysIn);
     for (const k of seeded) {
-      const v = PAGE_EN_DICT[k] ?? shellString("en", k);
+      const v = EN_SEED[k] ?? shellString("en", k);
       expect(v, `${k} has no English value`).toBeTruthy();
       expect(v, `${k} was seeded with its own key as the value`).not.toBe(k);
     }
@@ -109,8 +118,8 @@ describe("views rendered without a route dictionary never SSR a raw i18n key", (
       const src = readFileSync(join(ROOT, file), "utf8");
       const keys = [...src.matchAll(re)].map((m) => `${prefix ?? ""}${m[1]}`);
       expect(keys.length, `no indirect keys found — did ${file} move?`).toBeGreaterThan(0);
-      const unresolved = keys.filter((k) => !PAGE_EN_DICT[k] && !shellString("en", k));
-      expect(unresolved, `add to PAGE_EN_DICT in i18n-shell.ts: ${unresolved.join(", ")}`).toEqual([]);
+      const unresolved = keys.filter((k) => !resolves(k));
+      expect(unresolved, `no English string for: ${unresolved.join(", ")}`).toEqual([]);
     }
   });
 
@@ -147,7 +156,51 @@ describe("views rendered without a route dictionary never SSR a raw i18n key", (
       for (const m of src.matchAll(/(?:titleKey|descKey)="([a-zA-Z0-9]+\.[a-zA-Z0-9]+)"/g)) keys.add(m[1]);
     }
     expect(keys.size, "no titleKey/descKey props found — did the English route tree move?").toBeGreaterThan(0);
-    const unresolved = [...keys].filter((k) => !PAGE_EN_DICT[k] && !shellString("en", k));
-    expect(unresolved, `add to PAGE_EN_DICT in i18n-shell.ts: ${unresolved.join(", ")}`).toEqual([]);
+    const unresolved = [...keys].filter((k) => !resolves(k));
+    expect(unresolved, `no English string for: ${unresolved.join(", ")}`).toEqual([]);
+  });
+});
+
+// The class-level guard. Every "use client" component resolves its t("…") keys from the dict the
+// root layout seeded, so on an un-prefixed English route an unseeded key IS the visible text.
+// Measured live on 22.08.2026, /event-weather/oktoberfest served 52 distinct raw keys as visible
+// prose ("okt.avgHigh" sitting where "Avg. high" belongs, directly above its "17°") and the
+// /event-weather hub rendered all six continent chips as "evh.reg.*", while /de/ and /fr/ served
+// none — the localized layout had always seeded the complete language. A sweep of the whole
+// component tree found 54 client views and 613 such keys, so naming views one at a time was never
+// going to converge.
+describe("every client view's t() keys resolve in the English seed", () => {
+  // The hub views deliberately resolve from the SEO HUB dictionary (hub-i18n / hub-locales),
+  // which is a separate provider mounted by the hub routes — their keys are not in the app dict
+  // and must not be. Verified live: /best-time-to-visit renders real prose, no raw keys.
+  const HUB_DICT_VIEWS = /(?:Beach|Ski|BestTime|Compare)(?:Hub|RegionHub)(?:View)?\.tsx$/;
+
+  const clientViews = (): string[] => {
+    const out: string[] = [];
+    const walk = (dir: string) => {
+      for (const e of readdirSync(dir, { withFileTypes: true })) {
+        const p = join(dir, e.name);
+        if (e.isDirectory()) walk(p);
+        else if (/\.tsx?$/.test(e.name) && !/\.test\./.test(e.name)) out.push(p);
+      }
+    };
+    walk(join(ROOT, "components"));
+    return out.filter((p) => /^\s*["']use client["']/m.test(readFileSync(p, "utf8").slice(0, 400)));
+  };
+
+  it("finds a plausible number of client views to check", () => {
+    expect(clientViews().length, "component tree moved?").toBeGreaterThan(40);
+  });
+
+  it("no client view renders a key the English seed cannot answer", () => {
+    const unresolved: string[] = [];
+    for (const p of clientViews()) {
+      if (HUB_DICT_VIEWS.test(p)) continue;
+      const src = readFileSync(p, "utf8");
+      for (const m of src.matchAll(/\bt\("([a-zA-Z0-9]+\.[a-zA-Z0-9.]+)"\)/g)) {
+        if (!resolves(m[1])) unresolved.push(`${p.split(/[\\/]/).pop()}: ${m[1]}`);
+      }
+    }
+    expect([...new Set(unresolved)].slice(0, 10)).toEqual([]);
   });
 });

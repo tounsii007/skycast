@@ -9,7 +9,7 @@
 import type { Metadata, Viewport } from "next";
 import { RootDocument } from "@/components/shell/RootDocument";
 import { ROOT_METADATA, ROOT_VIEWPORT } from "@/lib/seo/root-metadata";
-import { PAGE_EN_DICT } from "@/lib/i18n-shell";
+import { mergedDict } from "@/lib/i18n-dict";
 
 // Re-exported from lib/seo/root-metadata so both roots stay identical — see that file.
 export const metadata: Metadata = ROOT_METADATA;
@@ -19,9 +19,22 @@ export default function EnglishRootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   // Static "en"/"ltr": this tree IS the English x-default. Nothing to resolve, so the whole
-  // subtree stays statically renderable.
+  // subtree stays statically renderable — mergedDict is a pure function over static tables.
+  //
+  // It seeds the FULL English dictionary, exactly as the localized root seeds its own language.
+  // It used to seed PAGE_EN_DICT, the ~196-key app-shell slice, which fixed the nav and footer
+  // but left every page-level t() call in a client view resolving to its raw key during SSR —
+  // the localized tree never had the bug because its layout always seeded the whole language.
+  // Measured live on 22.08.2026, /event-weather/oktoberfest served 52 distinct raw keys as
+  // VISIBLE text ("okt.avgHigh" as the label above "17°") while /de/ and /fr/ served none, and
+  // the /event-weather hub rendered all six continent chips as "evh.reg.*". Two earlier fixes
+  // (v1.20.85, v1.20.99) patched individual pages; this removes the asymmetry behind them.
+  //
+  // Cost is +10.4 KB gzipped per English page (4.4 -> 14.8), and it partly buys back the
+  // separate /api/i18n/en fetch the client otherwise makes to repair the same strings after
+  // hydration.
   return (
-    <RootDocument lang="en" dir="ltr" dict={PAGE_EN_DICT}>
+    <RootDocument lang="en" dir="ltr" dict={mergedDict("en")}>
       {children}
     </RootDocument>
   );
