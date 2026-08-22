@@ -203,7 +203,16 @@ export function localizedLatitude(lang: PageLang, lat: number): string {
   const [N, S] = d?.compass ?? ["N", "S"];
   // The CJK coordinate form prefixes the direction and suffixes the unit word; everything else
   // suffixes a letter after the degree sign. Reuse the language's own coordFormat, halved.
-  const fmtOne = d?.coordFormat ? d.coordFormat.split(",")[0].replace(/\{lon\}|\{lonDir\}/g, "").trim() : "{lat}°{latDir}";
+  //
+  // Split on ANY comma the world writes, not just the ASCII one: Arabic and Persian separate
+  // coordinates with ، (U+060C), Japanese with 、 (U+3001) and Chinese with ， (U+FF0C). A
+  // split(",") found no separator in those four, kept the WHOLE coordinate format, and left the
+  // separator plus an orphaned unit standing — "南緯12.3度、度", "12.3° جنوباً، °", "南纬12.3度，度".
+  // That shipped on every ar/fa/ja/zh page that prints a latitude, which is all twenty vertical
+  // geo-paragraphs. Found on 22.08.2026 by rendering the text rather than by testing it.
+  const fmtOne = d?.coordFormat
+    ? d.coordFormat.split(/[,،、，]/)[0].replace(/\{lon\}|\{lonDir\}/g, "").trim()
+    : "{lat}°{latDir}";
   return fill(fmtOne, { lat: latinNumber(BCP47[lang] ?? "en", Math.abs(lat), 1), latDir: lat >= 0 ? N : S });
 }
 

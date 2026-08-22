@@ -299,4 +299,33 @@ describe("city vertical context — sun geometry prose", () => {
     }
     expect(bad.slice(0, 5)).toEqual([]);
   });
+
+  it("never leaves an orphaned separator in the latitude, in any script", () => {
+    // localizedLatitude carves the latitude half out of the language's own coordinate format by
+    // splitting on a comma. It split on the ASCII one only, so the four languages that separate
+    // coordinates differently — ، in Arabic and Persian, 、 in Japanese, ， in Chinese — kept the
+    // WHOLE format and rendered the separator plus an orphaned unit:
+    //
+    //   南緯12.3度、度      12.3° جنوباً، °      南纬12.3度，度
+    //
+    // That shipped in every one of these paragraphs on every ar/fa/ja/zh page. The check is on
+    // the RENDERED sentence rather than on the helper, because that is where it was visible and
+    // where a future format change would surface it again.
+    const bad: string[] = [];
+    for (const lang of LANGS) {
+      for (const v of VIEWS) {
+        for (const lat of [-12.3, 52.5]) {
+          const t = cityVerticalContext(v, lang, place("Alpha", lat))!;
+          // Ignore separators that sit between digits — those are decimal points and thousands
+          // separators, which are correct in most of these languages.
+          const stripped = t.replace(/(\d)[.,٫٬](\d)/g, "$1$2");
+          const orphan = stripped.match(/\S*[،、，]\s*\S{0,3}/);
+          // A comma is ordinary punctuation mid-sentence; only flag one directly followed by a
+          // lone unit or the end of a clause, which is the shape the defect took.
+          if (orphan && /[،、，]\s*(°|度|)$/.test(orphan[0])) bad.push(`${lang}/${v}@${lat}: ${orphan[0]}`);
+        }
+      }
+    }
+    expect(bad.slice(0, 6)).toEqual([]);
+  });
 });
