@@ -111,6 +111,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "A weekend is the shortest span over which the season is effectively constant. At {lat}, daylight in {city} swings {swing} hours between the year's two ends, but across a single pair of days that curve barely moves — the difference between the two is weather, full stop.",
       "Both days share one seasonal setting. {city} lies at {lat}, where the day is {maxDay} hours long at its longest and {minDay} at its shortest, and around {solsticeMonth} a weekend gets the widest window of light it will get all year.",
     ],
+    faq: [
+      "Most of what people ask about the weather in {city} comes back to where it sits. At {lat} the day runs from {minDay} hours at midwinter to {maxDay} at midsummer, and that swing is the frame every answer below fills in.",
+      "{city} lies at {lat}, inside {belt}. That circulation is what the answers below are describing: it sets how fast weather moves through, and with it how far ahead any of it can be predicted.",
+      "The questions below change with the day; the frame around them does not. Over {city} the midday sun reaches {maxElev}° at its highest and {eqElev}° at the equinoxes, with daylight running between {minDay} and {maxDay} hours.",
+    ],
   },
   de: {
     uv: [
@@ -213,6 +218,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Zwei Tage nebeneinander liegen praktisch am selben Punkt des Jahres; was Samstag von Sonntag trennt, ist in {city} also das durchziehende Wetter und nicht die Jahreszeit. Der Rahmen um beide: {lat}, mit Tageslicht zwischen {minDay} und {maxDay} Stunden im Jahresverlauf.",
       "Ein Wochenende ist die kürzeste Spanne, über die die Jahreszeit praktisch konstant bleibt. Bei {lat} schwankt das Tageslicht in {city} um {swing} Stunden zwischen den beiden Enden des Jahres, über ein einzelnes Tagespaar bewegt sich diese Kurve aber kaum – der Unterschied zwischen beiden ist reines Wetter.",
       "Beide Tage teilen sich dieselbe jahreszeitliche Einstellung. {city} liegt bei {lat}, wo der Tag im Maximum {maxDay} Stunden hell ist und im Minimum {minDay}; um den {solsticeMonth} herum bekommt ein Wochenende das breiteste Lichtfenster des ganzen Jahres.",
+    ],
+    faq: [
+      "Die meisten Fragen zum Wetter in {city} laufen auf die Lage des Ortes hinaus. Bei {lat} reicht der Tag von {minDay} Stunden zur Wintersonnenwende bis {maxDay} Stunden zur Sommersonnenwende – diese Spanne ist der Rahmen, den jede Antwort weiter unten ausfüllt.",
+      "{city} liegt bei {lat}, und die vorherrschende Zirkulation dort ist {belt}. Genau dieses System beschreiben die Antworten weiter unten: Es bestimmt, wie schnell das Wetter durchzieht, und damit auch, wie weit im Voraus sich davon überhaupt etwas vorhersagen lässt.",
+      "Die Fragen weiter unten ändern sich mit dem Tag, der Rahmen um sie herum nicht: Über {city} steigt die Mittagssonne im Höchststand auf {maxElev}° und steht zu den Tagundnachtgleichen {eqElev}° hoch, während das Tageslicht zwischen {minDay} und {maxDay} Stunden schwankt.",
     ],
   },
   es: {
@@ -317,6 +327,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Un fin de semana es el intervalo más corto en el que la estación se mantiene prácticamente constante. En {lat}, la luz del día en {city} oscila {swing} horas entre los dos extremos del año, pero sobre un solo par de días esa curva apenas se mueve: la diferencia entre ambos es tiempo meteorológico y nada más.",
       "Los dos días comparten el mismo ajuste estacional. {city} está en {lat}, donde el día dura como mucho {maxDay} horas y como poco {minDay}; hacia {solsticeMonth} un fin de semana recibe la ventana de luz más amplia de todo el año.",
     ],
+    faq: [
+      "Casi todo lo que se pregunta sobre el tiempo en {city} remite a dónde está. En {lat} el día va de {minDay} horas en pleno invierno a {maxDay} en pleno verano, y esa oscilación es el marco que van rellenando las respuestas de abajo.",
+      "{city} se sitúa en {lat}, dentro de {belt}. Esa circulación es la que describen las respuestas de abajo: marca con qué rapidez se mueven aquí los sistemas meteorológicos y, con ella, con cuánta antelación pueden preverse.",
+      "Las preguntas de abajo cambian con el día; el marco que las rodea, no. Sobre {city} el sol del mediodía llega a {maxElev}° en su punto más alto y a {eqElev}° en los equinoccios, con una franja de luz de entre {minDay} y {maxDay} horas.",
+    ],
   },
   fr: {
     uv: [
@@ -419,6 +434,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Deux jours côte à côte occupent pratiquement le même point de l'année\u00a0: ce qui sépare samedi de dimanche à {city}, c'est donc la météo qui passe, pas la saison. Le cadre autour des deux\u00a0: {lat}, avec une durée du jour comprise entre {minDay} et {maxDay} heures sur l'année.",
       "Un week-end est le plus court intervalle sur lequel la saison reste pratiquement constante. À {lat}, la durée du jour à {city} varie de {swing} heures entre les deux extrémités de l'année, mais sur une seule paire de jours cette courbe bouge à peine — la différence entre les deux relève du temps qu'il fait, point.",
       "Les deux jours partagent le même réglage saisonnier. {city} se situe à {lat}, où le jour dure au plus {maxDay} heures et au moins {minDay}\u00a0; vers {solsticeMonth}, un week-end bénéficie de la plus large fenêtre de lumière de toute l'année.",
+    ],
+    faq: [
+      "Presque toutes les questions que l'on se pose sur le temps qu'il fait ici tiennent à un seul fait : {city} se trouve à {lat}, où le jour passe de {minDay} heures au cœur de l'hiver à {maxDay} au cœur de l'été. Cette amplitude est le cadre que chaque réponse ci-dessous vient remplir.",
+      "{city} se trouve à {lat}, dans {belt}. C'est cette circulation que décrivent les réponses ci-dessous : elle fixe la vitesse à laquelle le temps traverse la région, et avec elle l'échéance jusqu'à laquelle on peut encore le prévoir.",
+      "Les questions ci-dessous changent d'un jour à l'autre ; le cadre qui les entoure, non. Le soleil de midi culmine à {maxElev}° sur {city} et se tient à {eqElev}° aux équinoxes, pour une durée du jour comprise entre {minDay} et {maxDay} heures.",
     ],
   },
   it: {
@@ -523,6 +543,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Un fine settimana è l'intervallo più breve su cui la stagione resta di fatto costante. A {lat} la luce del giorno a {city} oscilla di {swing} ore fra i due estremi dell'anno, ma su una singola coppia di giorni quella curva si muove appena: la differenza fra i due è meteo e basta.",
       "Entrambi i giorni condividono la stessa impostazione stagionale. {city} si trova a {lat}, dove il giorno dura al massimo {maxDay} ore e al minimo {minDay}; attorno a {solsticeMonth} un fine settimana riceve la finestra di luce più ampia di tutto l'anno.",
     ],
+    faq: [
+      "Quasi tutto quello che si chiede sul tempo a {city} riconduce a dove si trova. A {lat} la giornata va da {minDay} ore in pieno inverno a {maxDay} in piena estate, ed è dentro quell'escursione che si inserisce ogni risposta qui sotto.",
+      "{city} si trova a {lat}, e la circolazione in cui ricade è {belt}. È quel sistema che le risposte qui sotto descrivono: stabilisce con quanta rapidità il tempo transita e, con essa, quanto in anticipo lo si può prevedere.",
+      "Le domande qui sotto cambiano di giorno in giorno; la cornice in cui stanno no. Sopra {city} il sole di mezzogiorno arriva al massimo a {maxElev}° e agli equinozi a {eqElev}°, mentre la luce del giorno va da {minDay} a {maxDay} ore.",
+    ],
   },
   pt: {
     uv: [
@@ -625,6 +650,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Dois dias seguidos ocupam praticamente o mesmo ponto do ano, pelo que o que separa sábado de domingo em {city} é o tempo que passa e não a estação. O enquadramento de ambos: {lat}, com o dia a durar entre {minDay} e {maxDay} horas ao longo do ano.",
       "Um fim de semana é o intervalo mais curto em que a estação se mantém praticamente constante. Em {lat}, a luz do dia em {city} oscila {swing} horas entre os dois extremos do ano, mas num único par de dias essa curva quase não se move — a diferença entre os dois é tempo, mais nada.",
       "Os dois dias partilham o mesmo ajuste sazonal. {city} fica em {lat}, onde o dia dura no máximo {maxDay} horas e no mínimo {minDay}; por volta de {solsticeMonth} um fim de semana recebe a janela de luz mais ampla de todo o ano.",
+    ],
+    faq: [
+      "Quase tudo o que se pergunta sobre o tempo em {city} acaba por depender do sítio onde a cidade fica. Em {lat}, o dia vai de {minDay} horas em pleno inverno a {maxDay} em pleno verão, e é essa oscilação que enquadra cada uma das respostas abaixo.",
+      "{city} situa-se em {lat}, e a circulação dominante nessa latitude é {belt}. É esse sistema que as respostas abaixo descrevem: é ele que fixa a que velocidade o tempo atravessa a região e, com isso, com quanta antecedência se pode prever seja o que for.",
+      "As perguntas abaixo mudam de dia para dia; o quadro em que se inscrevem, não. Sobre {city}, o sol do meio-dia chega no máximo a {maxElev}° e fica a {eqElev}° nos equinócios, com a luz do dia a variar entre {minDay} e {maxDay} horas.",
     ],
   },
   nl: {
@@ -729,6 +759,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Een weekend is de kortste spanne waarover het seizoen praktisch constant blijft. Op {lat} schommelt het daglicht in {city} {swing} uur tussen de twee uiteinden van het jaar, maar over één dagenpaar beweegt die curve nauwelijks – het verschil tussen beide is puur weer.",
       "Beide dagen delen dezelfde seizoensinstelling. {city} ligt op {lat}, waar de dag op zijn langst {maxDay} uur duurt en op zijn kortst {minDay}; rond {solsticeMonth} krijgt een weekend het breedste lichtvenster van het hele jaar.",
     ],
+    faq: [
+      "Bijna alles wat mensen over het weer in {city} vragen, komt neer op de ligging van de plaats. Op {lat} loopt de dag van {minDay} uur midden in de winter tot {maxDay} uur midden in de zomer, en die schommeling is het kader waarin elk antwoord hieronder past.",
+      "{city} ligt op {lat}, in {belt}. Die circulatie zit achter de antwoorden hieronder: ze bepaalt hoe snel het weer hier doortrekt, en daarmee hoe ver vooruit er iets van te voorspellen valt.",
+      "De vragen hieronder veranderen met de dag; het kader eromheen niet. Boven {city} klimt de middagzon op haar hoogst tot {maxElev}° en bij de equinoxen tot {eqElev}°, terwijl het daglicht tussen {minDay} en {maxDay} uur loopt.",
+    ],
   },
   sv: {
     uv: [
@@ -831,6 +866,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Två dagar bredvid varandra ligger i praktiken på samma punkt i året, så det som skiljer lördag från söndag i {city} är vädret som passerar, inte årstiden. Ramen kring båda: {lat}, med dagsljus mellan {minDay} och {maxDay} timmar under året.",
       "En helg är det kortaste spann över vilket årstiden i praktiken är konstant. På {lat} pendlar dagsljuset i {city} {swing} timmar mellan årets två ändar, men över ett enda dygnspar rör sig den kurvan knappt – skillnaden mellan de två är rent väder.",
       "Båda dagarna delar samma årstidsinställning. {city} ligger på {lat}, där dagen som längst är {maxDay} timmar och som kortast {minDay}; kring {solsticeMonth} får en helg det bredaste ljusfönstret på hela året.",
+    ],
+    faq: [
+      "De flesta frågor om vädret i {city} går tillbaka på var platsen ligger. På {lat} löper dagen från {minDay} timmar vid midvinter till {maxDay} vid midsommar, och den pendlingen är ramen som varje svar nedan står i.",
+      "{city} ligger på {lat} och därmed i {belt}. Det är den cirkulationen svaren nedan beskriver: den avgör hur snabbt vädret passerar, och därmed hur långt fram något av det går att förutsäga.",
+      "Frågorna nedan ändras med dagen; ramen kring dem gör det inte. Över {city} når middagssolen {maxElev}° som högst och {eqElev}° vid dagjämningarna, med dagsljus mellan {minDay} och {maxDay} timmar över året.",
     ],
   },
   da: {
@@ -935,6 +975,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "En weekend er det korteste spænd, hvor årstiden i praksis er konstant. På {lat} svinger dagslyset i {city} {swing} timer mellem årets to ender, men over et enkelt dagpar rykker den kurve sig næsten ikke – forskellen mellem de to er rent vejr.",
       "Begge dage deler samme årstidsindstilling. {city} ligger på {lat}, hvor dagen er højst {maxDay} timer og mindst {minDay}; omkring {solsticeMonth} får en weekend det bredeste lysvindue på hele året.",
     ],
+    faq: [
+      "De fleste spørgsmål om vejret i {city} ender med at handle om, hvor stedet ligger. På {lat} går dagen fra {minDay} timer midt om vinteren til {maxDay} midt om sommeren, og den svingning er rammen, som hvert svar nedenfor udfylder.",
+      "{city} ligger på {lat}, inde i {belt}. Det er den cirkulation, svarene nedenfor beskriver: den afgør, hvor hurtigt vejret trækker forbi, og dermed hvor langt frem noget af det overhovedet kan forudsiges.",
+      "Spørgsmålene nedenfor skifter med dagen; det gør rammen om dem ikke. Over {city} når middagssolen {maxElev}° på det højeste og {eqElev}° ved jævndøgn, mens dagslyset ligger mellem {minDay} og {maxDay} timer.",
+    ],
   },
   nb: {
     uv: [
@@ -1037,6 +1082,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "To dager ved siden av hverandre ligger praktisk talt på samme punkt i året, så det som skiller lørdag fra søndag i {city}, er været som passerer, ikke årstiden. Rammen rundt begge: {lat}, med dagslys mellom {minDay} og {maxDay} timer gjennom året.",
       "En helg er det korteste spennet der årstiden i praksis er konstant. På {lat} svinger dagslyset i {city} {swing} timer mellom årets to ender, men over ett enkelt dagpar rører den kurven seg knapt – forskjellen mellom de to er rent vær.",
       "Begge dagene deler samme årstidsinnstilling. {city} ligger på {lat}, der dagen er høyst {maxDay} timer og minst {minDay}; rundt {solsticeMonth} får en helg det bredeste lysvinduet i hele året.",
+    ],
+    faq: [
+      "Det meste folk lurer på om været i {city}, bunner i hvor stedet ligger. På {lat} går dagen fra {minDay} timer midtvinters til {maxDay} midtsommers, og den svingningen er rammen som hvert svar nedenfor fyller ut.",
+      "{city} ligger på {lat}, inne i {belt}. Det er den sirkulasjonen som svarene nedenfor beskriver: den avgjør hvor raskt været trekker forbi, og dermed hvor langt fram noe av det lar seg varsle.",
+      "Spørsmålene nedenfor endrer seg fra dag til dag; rammen rundt dem gjør det ikke. Over {city} står middagssolen {maxElev}° høyt på det høyeste og {eqElev}° ved jevndøgn, og dagslyset varierer mellom {minDay} og {maxDay} timer.",
     ],
   },
   is: {
@@ -1141,6 +1191,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Helgi er stysta bilið sem árstíðin helst nánast óbreytt yfir. Á {lat} sveiflast dagsbirtan í {city} um {swing} klukkustundir milli endanna tveggja á árinu, en yfir eitt dagapar hreyfist sú kúrfa varla – munurinn á dögunum tveimur er hreint veður.",
       "Báðir dagarnir deila sömu árstíðastillingu. {city} liggur á {lat}, þar sem dagurinn er lengstur {maxDay} klukkustundir og stystur {minDay}; um {solsticeMonth} fær helgi breiðasta birtuglugga ársins.",
     ],
+    faq: [
+      "Flest af því sem spurt er um veðrið í {city} snýst á endanum um það hvar staðurinn liggur. Á {lat} fer dagurinn úr {minDay} klukkustundum um hávetur upp í {maxDay} um hásumar, og sú sveifla er ramminn utan um hvert svar hér að neðan.",
+      "{city} liggur á {lat}, og beltið sem staðurinn liggur í er {belt}. Það er sú hringrás sem svörin hér að neðan lýsa: hún ræður því hversu hratt veðrið fer hjá og þar með hversu langt fram í tímann hægt er að spá fyrir um það.",
+      "Spurningarnar hér að neðan breytast með deginum; ramminn utan um þær gerir það ekki. Hæst fer hádegissólin yfir {city} í {maxElev}°, við jafndægur stendur hún í {eqElev}°, og dagsbirtan er á bilinu {minDay} til {maxDay} klukkustundir.",
+    ],
   },
   fi: {
     uv: [
@@ -1243,6 +1298,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Kaksi peräkkäistä päivää ovat käytännössä samassa kohdassa vuotta, joten lauantain ja sunnuntain erottaa kaupungissa {city} ohi kulkeva sää eikä vuodenaika. Kehys molempien ympärillä: {lat}, päivänvaloa {minDay}–{maxDay} tuntia vuoden mittaan.",
       "Viikonloppu on lyhin jakso, jonka yli vuodenaika pysyy käytännössä vakiona. Leveysasteella {lat} päivänvalo kaupungissa {city} heilahtaa {swing} tuntia vuoden kahden ääripään välillä, mutta yhden päiväparin yli tuo käyrä tuskin liikkuu – ero näiden kahden välillä on pelkkää säätä.",
       "Molemmat päivät jakavat saman vuodenaika-asetuksen. {city} sijaitsee leveysasteella {lat}, jossa päivä on pisimmillään {maxDay} tuntia ja lyhimmillään {minDay}; {solsticeMonth} tienoilla viikonloppu saa koko vuoden leveimmän valoikkunan.",
+    ],
+    faq: [
+      "Suurin osa siitä, mitä kohteen {city} säästä kysytään, palautuu siihen, missä paikka sijaitsee. Leveysasteella {lat} päivä kestää keskitalvella {minDay} ja keskikesällä {maxDay} tuntia, ja juuri se vaihtelu on kehys, jonka sisään alla olevat vastaukset asettuvat.",
+      "{city} sijaitsee leveysasteella {lat}, ja siellä vallitseva kiertoliike on {belt}. Juuri sitä alla olevat vastaukset kuvaavat: se ratkaisee, kuinka nopeasti sää kulkee tästä ohi ja kuinka pitkälle sitä ylipäätään voi ennustaa.",
+      "Alla olevat vastaukset muuttuvat päivän mukana; kehys niiden ympärillä ei. Kohteen {city} yllä keskipäivän aurinko on korkeimmillaan {maxElev}° ja päiväntasauksissa {eqElev}°, ja valoisaa aikaa riittää {minDay}–{maxDay} tuntia.",
     ],
   },
   et: {
@@ -1347,6 +1407,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Nädalavahetus on lühim lõik, mille peal aastaaeg jääb praktiliselt muutumatuks. Laiuskraadil {lat} kõigub päevavalgus linnas {city} {swing} tunni võrra aasta kahe otsa vahel, kuid ühe päevapaari peal see kõver vaevu liigub – erinevus nende kahe vahel on puhas ilm.",
       "Mõlemad päevad jagavad sama aastaaja seadistust. {city} asub laiuskraadil {lat}, kus päev on pikimalt {maxDay} ja lühimalt {minDay} tundi; {solsticeMonth} paiku saab nädalavahetus aasta laiema valgusakna.",
     ],
+    faq: [
+      "Enamik sellest, mida linna {city} ilma kohta küsitakse, taandub asukohale. Laiuskraadil {lat} kestab päev kesktalvel {minDay} ja kesksuvel {maxDay} tundi ning just see kõikumine on raam, mille allolevad vastused sisuga täidavad.",
+      "{city} asub laiuskraadil {lat} ja valitsev tsirkulatsioon on siin {belt}. Just seda süsteemi allolevad vastused kirjeldavadki: see määrab, kui kiiresti ilm siit läbi liigub, ja ühtlasi selle, kui kaugele ette seda üldse ennustada annab.",
+      "Allolevad küsimused muutuvad koos päevaga, raam nende ümber mitte. Linna {city} kohal tõuseb keskpäevane päike kõrgeimalt {maxElev}° ja võrdpäevsustel {eqElev}° kõrgusele ning päevavalgust jagub {minDay} kuni {maxDay} tunniks.",
+    ],
   },
   pl: {
     uv: [
@@ -1449,6 +1514,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Dwa dni obok siebie znajdują się praktycznie w tym samym punkcie roku, więc to, co dzieli sobotę od niedzieli w mieście {city}, to przechodząca pogoda, a nie pora roku. Rama wokół obu: {lat}, ze światłem dnia od {minDay} do {maxDay} godzin w ciągu roku.",
       "Weekend to najkrótszy odcinek, na którym pora roku pozostaje praktycznie stała. Na {lat} światło dnia w mieście {city} waha się o {swing} godzin między dwoma końcami roku, ale na jednej parze dni ta krzywa ledwie drgnie – różnica między nimi to czysta pogoda.",
       "Oba dni mają to samo ustawienie sezonowe. {city} leży na {lat}, gdzie dzień trwa najwyżej {maxDay} godzin, a najkrócej {minDay}; w okolicach {solsticeMonth} weekend dostaje najszersze okno światła w całym roku.",
+    ],
+    faq: [
+      "Większość pytań o pogodę w mieście {city} sprowadza się do jego położenia. Na {lat} dzień trwa od {minDay} godziny w środku zimy do {maxDay} w pełni lata, a to wahanie jest ramą, którą wypełnia każda z poniższych odpowiedzi.",
+      "{city} leży na {lat}, a rządzącą tu cyrkulacją jest {belt}. To właśnie ten układ opisują poniższe odpowiedzi: decyduje o tym, jak szybko pogoda przechodzi przez to miejsce, a wraz z tym, jak daleko naprzód da się ją przewidzieć.",
+      "Poniższe pytania zmieniają się z dnia na dzień, rama wokół nich – nie. Nad miastem {city} słońce sięga w kulminacji {maxElev}°, a w równonoce {eqElev}°, przy długości dnia od {minDay} do {maxDay} godziny.",
     ],
   },
   cs: {
@@ -1553,6 +1623,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Víkend je nejkratší úsek, na kterém zůstává roční doba prakticky konstantní. Na {lat} kolísá denní světlo ve městě {city} o {swing} hodin mezi oběma konci roku, ale na jediné dvojici dnů se ta křivka sotva pohne – rozdíl mezi nimi je čisté počasí.",
       "Oba dny sdílejí stejné sezónní nastavení. {city} leží na {lat}, kde den trvá nejvýš {maxDay} hodin a nejméně {minDay}; kolem {solsticeMonth} dostane víkend nejširší světelné okno celého roku.",
     ],
+    faq: [
+      "Většina otázek o počasí ve městě {city} se nakonec vrací k tomu, kde město leží. Na {lat} sahá délka dne od {minDay} hodin uprostřed zimy do {maxDay} uprostřed léta a právě tento výkyv je rámem, který každá odpověď níže vyplňuje.",
+      "{city} leží na {lat} a převládající cirkulací je tu {belt}. Právě tuto cirkulaci odpovědi níže popisují: určuje, jak rychle tudy počasí táhne, a tím i to, jak daleko dopředu se dá cokoli z něj předpovědět.",
+      "Odpovědi níže se mění den ode dne, rámec kolem nich zůstává stejný. Nad městem {city} vystoupá polední slunce nejvýš na {maxElev}° a o rovnodennostech na {eqElev}°, přičemž denního světla je od {minDay} do {maxDay} hodin.",
+    ],
   },
   sk: {
     uv: [
@@ -1655,6 +1730,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Dva dni vedľa seba ležia prakticky v tom istom bode roka, takže to, čo v meste {city} oddeľuje sobotu od nedele, je prechádzajúce počasie, nie ročné obdobie. Rámec okolo oboch: {lat}, so svetlom medzi {minDay} a {maxDay} hodinami počas roka.",
       "Víkend je najkratší úsek, na ktorom zostáva ročné obdobie prakticky konštantné. Na {lat} kolíše denné svetlo v meste {city} o {swing} hodín medzi oboma koncami roka, ale na jedinej dvojici dní sa tá krivka sotva pohne – rozdiel medzi nimi je čisté počasie.",
       "Oba dni zdieľajú rovnaké sezónne nastavenie. {city} leží na {lat}, kde deň trvá najviac {maxDay} hodín a najmenej {minDay}; okolo {solsticeMonth} dostane víkend najširšie svetelné okno celého roka.",
+    ],
+    faq: [
+      "Väčšina otázok o počasí v meste {city} sa napokon vracia k tomu, kde toto miesto leží. Na {lat} sa deň predlžuje z {minDay} hodiny uprostred zimy na {maxDay} uprostred leta a práve tento výkyv je rámom, do ktorého každá odpoveď nižšie dopĺňa podrobnosti.",
+      "{city} leží na {lat} a prevláda tu {belt}. Odpovede nižšie opisujú práve túto cirkuláciu: rozhoduje o tom, ako rýchlo tadiaľto počasie prechádza, a tým aj o tom, ako ďaleko dopredu sa z neho dá čokoľvek predpovedať.",
+      "Otázky nižšie sa menia zo dňa na deň, rámec okolo nich nie. Nad mestom {city} stojí poludňajšie slnko v kulminácii {maxElev}° vysoko a pri rovnodennostiach {eqElev}°, pričom sa deň počas roka pohybuje medzi {minDay} a {maxDay} hodinami.",
     ],
   },
   sl: {
@@ -1759,6 +1839,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Konec tedna je najkrajši razpon, na katerem letni čas ostane praktično nespremenjen. Na {lat} dnevna svetloba v mestu {city} niha za {swing} ur med obema koncema leta, a čez en sam par dni se ta krivulja komaj premakne – razlika med njima je čisto vreme.",
       "Oba dneva si delita isto sezonsko nastavitev. {city} leži na {lat}, kjer dan traja največ {maxDay} ur in najmanj {minDay}; okoli {solsticeMonth} dobi konec tedna najširše okno svetlobe v vsem letu.",
     ],
+    faq: [
+      "Večina vprašanj o vremenu v kraju {city} se vrne k eni sami stvari: kje na svetu leži. Na {lat} dan traja od {minDay} ure sredi zime do {maxDay} sredi poletja, in prav to nihanje je okvir, ki ga odgovori spodaj zapolnjujejo.",
+      "{city} leži na {lat}, v območju, kjer o vremenu odloča {belt}. Prav to kroženje je ozadje spodnjih odgovorov: določa, kako hitro vreme potuje čez kraj, in s tem, kako daleč vnaprej ga je sploh mogoče napovedati.",
+      "Vprašanja spodaj se spreminjajo iz dneva v dan, okvir okoli njih pa ne. Nad krajem {city} se opoldansko sonce v vrhuncu povzpne na {maxElev}° in ob enakonočjih stoji {eqElev}° visoko, dnevne svetlobe pa je od {minDay} do {maxDay} ure.",
+    ],
   },
   hr: {
     uv: [
@@ -1861,6 +1946,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Dva dana jedan uz drugi nalaze se praktički u istoj točki godine, pa je ono što u gradu {city} razdvaja subotu od nedjelje prolazno vrijeme, a ne godišnje doba. Okvir oko oba: {lat}, sa svjetlom između {minDay} i {maxDay} sati tijekom godine.",
       "Vikend je najkraći raspon na kojem godišnje doba ostaje praktički nepromijenjeno. Na {lat} dnevno svjetlo u gradu {city} koleba za {swing} sati između dva kraja godine, ali na jednom paru dana ta se krivulja jedva pomakne – razlika između njih je čisto vrijeme.",
       "Oba dana dijele istu sezonsku postavku. {city} leži na {lat}, gdje dan traje najviše {maxDay} sati i najmanje {minDay}; oko {solsticeMonth} vikend dobiva najširi prozor svjetla u cijeloj godini.",
+    ],
+    faq: [
+      "Većina onoga što se pita o vremenu u gradu {city} vraća se na to gdje grad leži. Na {lat} dan se kreće od {minDay} sata usred zime do {maxDay} usred ljeta, a upravo je to kolebanje okvir koji svaki odgovor u nastavku samo ispunjava.",
+      "{city} leži na {lat}, gdje je prevladavajuća cirkulacija {belt}. Upravo to opisuju odgovori u nastavku: taj sustav određuje koliko brzo vrijeme prolazi, a time i koliko se daleko unaprijed išta od njega može predvidjeti.",
+      "Pitanja u nastavku mijenjaju se iz dana u dan; okvir oko njih ne. Nad gradom {city} podnevno sunce u kulminaciji doseže {maxElev}°, a o ravnodnevnicama {eqElev}°, dok se dnevno svjetlo kreće između {minDay} i {maxDay} sata.",
     ],
   },
   bg: {
@@ -1965,6 +2055,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Уикендът е най-краткият отрязък, на който сезонът остава практически постоянен. На {lat} дневната светлина в {city} се колебае с {swing} часа между двата края на годината, но върху една двойка дни тази крива едва помръдва – разликата между тях е чисто време.",
       "И двата дни споделят една и съща сезонна настройка. {city} се намира на {lat}, където денят трае най-много {maxDay} часа и най-малко {minDay}; около {solsticeMonth} уикендът получава най-широкия светлинен прозорец за цялата година.",
     ],
+    faq: [
+      "Повечето въпроси за времето в {city} опират до това къде се намира мястото. На {lat} дължината на деня се движи от {minDay} часа в разгара на зимата до {maxDay} в разгара на лятото, и тъкмо това колебание е рамката, която всеки от отговорите по-долу запълва.",
+      "{city} лежи на {lat}, а циркулацията, която управлява времето тук, е {belt}. Именно нея описват отговорите по-долу: тя определя колко бързо времето преминава оттук, а с това и докъде напред изобщо може да бъде предсказано.",
+      "Въпросите по-долу се менят от ден на ден; рамката около тях – не. Над {city} обедното слънце стига най-високо до {maxElev}°, а при равноденствията стои на {eqElev}°, докато дневната светлина се движи между {minDay} и {maxDay} часа.",
+    ],
   },
   ru: {
     uv: [
@@ -2067,6 +2162,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Два соседних дня находятся практически в одной точке года, поэтому субботу от воскресенья в городе {city} отделяет проходящая погода, а не сезон. Рамка вокруг обоих: {lat}, со светлым временем от {minDay} до {maxDay} часов в течение года.",
       "Выходные — самый короткий отрезок, на котором сезон остаётся практически неизменным. На {lat} дневной свет в городе {city} колеблется на {swing} часов между двумя концами года, но на одной паре дней эта кривая почти не сдвигается: разница между ними — чистая погода.",
       "Оба дня разделяют одну сезонную настройку. {city} находится на {lat}, где день длится самое большее {maxDay} часов и самое меньшее {minDay}; около {solsticeMonth} выходные получают самое широкое световое окно за весь год.",
+    ],
+    faq: [
+      "Почти всё, о чём спрашивают про погоду в городе {city}, упирается в то, где он расположен. На {lat} длина дня в часах идёт от {minDay} в разгар зимы до {maxDay} в разгар лета, и этот размах — та рамка, которую заполняет каждый ответ ниже.",
+      "{city} лежит на {lat}, и преобладающая здесь циркуляция — это {belt}. Именно её описывают ответы ниже: она задаёт, с какой скоростью погода проходит через город, а тем самым и то, насколько далеко вперёд эту погоду вообще удаётся предсказать.",
+      "Вопросы ниже меняются вместе с днём, а рамка вокруг них — нет. Над городом {city} полуденное солнце поднимается самое большее на {maxElev}°, а в равноденствия стоит на {eqElev}°, и длина дня в часах держится между {minDay} и {maxDay}.",
     ],
   },
   uk: {
@@ -2171,6 +2271,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Вихідні — найкоротший відрізок, на якому сезон лишається практично незмінним. На {lat} денне світло в місті {city} коливається на {swing} годин між двома кінцями року, але на одній парі днів ця крива майже не зсувається: різниця між ними — чиста погода.",
       "Обидва дні поділяють одне сезонне налаштування. {city} розташоване на {lat}, де день триває щонайбільше {maxDay} годин і щонайменше {minDay}; близько {solsticeMonth} вихідні отримують найширше світлове вікно за весь рік.",
     ],
+    faq: [
+      "Майже всі запитання про погоду в місті {city} зрештою впираються в те, де воно розташоване. На {lat} день триває від {minDay} години в розпал зими до {maxDay} у розпал літа, і саме цей розмах — рамка, яку заповнює кожна відповідь нижче.",
+      "{city} лежить на {lat}, а панівна вітрова система тут — це {belt}. Саме цю циркуляцію й описують відповіді нижче: вона задає, як швидко змінюється погода над містом, а разом із тим — наскільки далеко наперед її взагалі можна передбачити.",
+      "Питання нижче змінюються день у день — рамка навколо них лишається та сама. Над містом {city} полуденне сонце піднімається щонайвище на {maxElev}°, а в рівнодення стоїть на {eqElev}°, тоді як світловий день коливається між {minDay} і {maxDay} години.",
+    ],
   },
   ro: {
     uv: [
@@ -2273,6 +2378,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Două zile alăturate se află practic în același punct al anului, așa că ceea ce desparte sâmbăta de duminică la {city} este vremea care trece, nu anotimpul. Cadrul pentru amândouă: {lat}, cu ziua durând între {minDay} și {maxDay} ore de-a lungul anului.",
       "Un weekend este cel mai scurt interval pe care anotimpul rămâne practic constant. La {lat}, lumina zilei la {city} oscilează cu {swing} ore între cele două capete ale anului, dar pe o singură pereche de zile această curbă abia se mișcă — diferența dintre cele două este vreme, atât.",
       "Ambele zile împart aceeași setare sezonieră. {city} se află la {lat}, unde ziua ține cel mult {maxDay} ore și cel puțin {minDay}; în jurul lunii {solsticeMonth} un weekend primește cea mai largă fereastră de lumină din tot anul.",
+    ],
+    faq: [
+      "Aproape tot ce se întreabă lumea despre vremea din {city} ține, până la urmă, de latitudine. La {lat}, ziua durează de la {minDay} ore în toiul iernii până la {maxDay} în toiul verii, iar această oscilație este cadrul pe care îl umple fiecare răspuns de mai jos.",
+      "{city} se află la {lat}, în {belt}. De fapt, răspunsurile de mai jos descriu tocmai această circulație: ea hotărăște cât de repede trece vremea pe aici și, odată cu asta, cu cât timp înainte poate fi prevăzută.",
+      "Întrebările de mai jos se schimbă de la o zi la alta; cadrul din jurul lor, nu. La {city} soarele de la amiază urcă cel mult până la {maxElev}°, iar la echinocții stă la {eqElev}°; lumina zilei se întinde între {minDay} și {maxDay} ore.",
     ],
   },
   el: {
@@ -2377,6 +2487,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Ένα σαββατοκύριακο είναι το συντομότερο διάστημα στο οποίο η εποχή παραμένει πρακτικά σταθερή. Στις {lat} το φως της ημέρας στην πόλη {city} ταλαντεύεται κατά {swing} ώρες ανάμεσα στα δύο άκρα του έτους, αλλά πάνω σε ένα μόνο ζεύγος ημερών η καμπύλη αυτή μετά βίας κινείται — η διαφορά ανάμεσά τους είναι καθαρά καιρός.",
       "Και οι δύο μέρες μοιράζονται την ίδια εποχική ρύθμιση. Η {city} βρίσκεται στις {lat}, όπου η μέρα κρατά το πολύ {maxDay} ώρες και το λιγότερο {minDay}· γύρω στον {solsticeMonth} ένα σαββατοκύριακο παίρνει το πιο πλατύ παράθυρο φωτός όλης της χρονιάς.",
     ],
+    faq: [
+      "Τα περισσότερα από όσα ρωτούν οι άνθρωποι για τον καιρό στην πόλη {city} καταλήγουν στο πού βρίσκεται. Στις {lat} η μέρα πηγαίνει από {minDay} ώρες στην καρδιά του χειμώνα σε {maxDay} στο κατακαλόκαιρο, και μέσα σε αυτή τη διακύμανση εντάσσεται κάθε απάντηση παρακάτω.",
+      "Η πόλη {city} βρίσκεται στις {lat}, και το σύστημα μέσα στο οποίο εντάσσεται είναι {belt}. Αυτή την κυκλοφορία περιγράφουν στην πραγματικότητα οι παρακάτω απαντήσεις: ορίζει πόσο γρήγορα περνάει από εδώ ο καιρός και, κατ' επέκταση, πόσο μακριά μπροστά μπορεί να προβλεφθεί.",
+      "Οι παρακάτω ερωτήσεις αλλάζουν από μέρα σε μέρα· το πλαίσιο γύρω τους όχι. Πάνω από την πόλη {city} ο μεσημβρινός ήλιος φτάνει το πολύ τις {maxElev}° και στέκεται στις {eqElev}° στις ισημερίες, ενώ το φως της ημέρας κινείται ανάμεσα σε {minDay} και {maxDay} ώρες.",
+    ],
   },
   ca: {
     uv: [
@@ -2479,6 +2594,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Dos dies seguits ocupen pràcticament el mateix punt de l'any, així que el que separa el dissabte del diumenge a {city} és el temps que passa, no l'estació. El marc de tots dos: {lat}, amb una durada del dia d'entre {minDay} i {maxDay} hores al llarg de l'any.",
       "Un cap de setmana és l'interval més curt en què l'estació es manté pràcticament constant. A {lat}, la llum del dia a {city} oscil·la {swing} hores entre els dos extrems de l'any, però en un sol parell de dies aquesta corba a penes es mou: la diferència entre tots dos és temps meteorològic i prou.",
       "Els dos dies comparteixen el mateix ajust estacional. {city} és a {lat}, on el dia dura com a màxim {maxDay} hores i com a mínim {minDay}; cap a {solsticeMonth} un cap de setmana rep la finestra de llum més ampla de tot l'any.",
+    ],
+    faq: [
+      "Gairebé tot el que la gent pregunta sobre el temps a {city} acaba tornant al mateix punt: on és. A {lat} el dia va de {minDay} hores en ple hivern a {maxDay} en ple estiu, i aquesta oscil·lació és el marc que omplen totes les respostes de més avall.",
+      "{city} es troba a {lat}, i la circulació que hi mana és {belt}. És el que descriuen les respostes de més avall: fixa la rapidesa amb què hi passa el temps i, amb ella, a quants dies vista se'n pot preveure alguna cosa.",
+      "Les preguntes de més avall canvien cada dia; el marc que les envolta, no. Sobre {city} el sol del migdia arriba com a màxim a {maxElev}° i es queda a {eqElev}° als equinoccis, amb una llum diürna que va de {minDay} a {maxDay} hores.",
     ],
   },
   lv: {
@@ -2583,6 +2703,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Nedēļas nogale ir īsākais posms, kurā gadalaiks paliek praktiski nemainīgs. Uz {lat} dienasgaisma pilsētā {city} svārstās par {swing} stundām starp abiem gada galiem, bet vienā dienu pārī šī līkne gandrīz nekustas – atšķirība starp abām ir tīri laikapstākļi.",
       "Abas dienas dala vienu un to pašu sezonas iestatījumu. {city} atrodas uz {lat}, kur diena ir garākais {maxDay} stundas un īsākais {minDay}; ap {solsticeMonth} nedēļas nogale saņem visa gada platāko gaismas logu.",
     ],
+    faq: [
+      "Lielākā daļa jautājumu par laikapstākļiem pilsētā {city} galu galā izriet no tā, kur šī vieta atrodas. Uz {lat} diena stiepjas no {minDay} stundām ziemas vidū līdz {maxDay} vasaras vidū, un tieši šī svārstība ir ietvars, ko piepilda ikviena zemāk redzamā atbilde.",
+      "{city} atrodas uz {lat}, un šajā platumā valdošā cirkulācija ir {belt}. Tieši to apraksta zemāk redzamās atbildes: tā nosaka, cik ātri laikapstākļu sistēmas šeit pārvelkas pāri, un līdz ar to arī to, cik tālu uz priekšu tās vispār var paredzēt.",
+      "Zemāk redzamie jautājumi mainās līdz ar dienu, ietvars ap tiem – ne. Pār pilsētu {city} pusdienas saule kulminācijā sasniedz {maxElev}° un ekvinokcijās {eqElev}°, savukārt dienas gaisma svārstās no {minDay} līdz {maxDay} stundām.",
+    ],
   },
   lt: {
     uv: [
@@ -2685,6 +2810,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Dvi gretimos dienos yra praktiškai tame pačiame metų taške, tad šeštadienį nuo sekmadienio mieste {city} skiria praeinantys orai, o ne metų laikas. Rėmas aplink abi: {lat}, su dienos šviesa nuo {minDay} iki {maxDay} valandų per metus.",
       "Savaitgalis yra trumpiausias tarpsnis, per kurį metų laikas išlieka praktiškai pastovus. Ties {lat} dienos šviesa mieste {city} svyruoja {swing} valandų tarp dviejų metų galų, bet per vieną dienų porą ta kreivė vos pajuda – skirtumas tarp jų yra grynai orai.",
       "Abi dienos dalijasi ta pačia sezonine nuostata. {city} yra ties {lat}, kur diena ilgiausiai trunka {maxDay} valandų, o trumpiausiai {minDay}; apie {solsticeMonth} savaitgalis gauna plačiausią metų šviesos langą.",
+    ],
+    faq: [
+      "Beveik viskas, ko žmonės klausia apie orus mieste {city}, galiausiai priklauso nuo to, kur šis miestas stovi. Ties {lat} diena trunka nuo {minDay} valandų viduržiemį iki {maxDay} vidurvasarį, ir būtent šis svyravimas yra rėmas, kurį užpildo kiekvienas žemiau pateiktas atsakymas.",
+      "{city} yra ties {lat}, o vyraujanti cirkuliacija čia yra {belt}. Būtent ją ir aprašo žemiau pateikti atsakymai: nuo jos priklauso, kaip greitai orai čia praslenka, o kartu ir kaip toli į priekį juos apskritai galima numatyti.",
+      "Žemiau pateikti klausimai keičiasi kasdien, o rėmas aplink juos – ne. Virš miesto {city} vidudienio saulė aukščiausiai pakyla iki {maxElev}°, o lygiadieniais stovi {eqElev}° aukštyje; dienos šviesa per metus trunka nuo {minDay} iki {maxDay} valandų.",
     ],
   },
   hu: {
@@ -2789,6 +2919,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "A hétvége a legrövidebb szakasz, amelyen az évszak gyakorlatilag állandó marad. A(z) {lat} szélességen a nappali fény {city} esetében {swing} órát ingadozik az év két vége között, egyetlen nappáron viszont ez a görbe alig mozdul – a kettő közti különbség tiszta időjárás.",
       "Mindkét nap ugyanazon az évszaki beállításon osztozik. {city} a(z) {lat} szélességen fekszik, ahol a nappal legfeljebb {maxDay}, legkevesebb {minDay} óra; {solsticeMonth} tájékán egy hétvége az egész év legszélesebb fényablakát kapja.",
     ],
+    faq: [
+      "Amit {city} időjárásáról kérdezni szoktak, jórészt arra vezethető vissza, hol fekszik a hely. A(z) {lat} szélességen a leghosszabb nap {maxDay} óra világosságot ad, a legrövidebb {minDay} órát, és ez az ingadozás az a keret, amelyet az alábbi válaszok töltenek ki.",
+      "{city} a(z) {lat} szélességen fekszik, ahol az időjárás menetét {belt} rendezi. Az alábbi válaszok mögött végig ez a rendszer áll: ez szabja meg, milyen gyorsan vonul át a térségen az időjárás, és vele azt is, mennyivel előre lehet bármit megjósolni belőle.",
+      "Az alábbi kérdésekre a válasz naponta változik, a körülöttük álló keret nem. {city} fölött a déli nap legfeljebb {maxElev}°-ig emelkedik, napéjegyenlőségkor {eqElev}°-on áll, a világos idő pedig {minDay} és {maxDay} óra között mozog.",
+    ],
   },
   tr: {
     uv: [
@@ -2891,6 +3026,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Yan yana iki gün yılın neredeyse aynı noktasında durur; dolayısıyla {city} şehrinde cumartesiyi pazardan ayıran şey mevsim değil, geçip giden hava durumudur. İkisinin de çerçevesi: {lat} enlemi ve yıl boyunca {minDay} ile {maxDay} saat arasında değişen gün ışığı.",
       "Hafta sonu, mevsimin pratikte sabit kaldığı en kısa aralıktır. {lat} enleminde {city} şehrinde gün ışığı yılın iki ucu arasında {swing} saat gidip gelir, ama tek bir gün çiftinde bu eğri neredeyse kıpırdamaz – ikisi arasındaki fark saf hava durumudur.",
       "Her iki gün de aynı mevsim ayarını paylaşır. {city} {lat} enleminde yer alır; gün en uzun hâliyle {maxDay}, en kısa hâliyle {minDay} saattir ve {solsticeMonth} dolaylarında bir hafta sonu yılın en geniş ışık penceresini alır.",
+    ],
+    faq: [
+      "{city} şehrinde hava durumu hakkında sorulanların çoğu, dönüp dolaşıp buranın nerede olduğuna varır. {lat} enleminde gün, kış ortasında {minDay} saatten yaz ortasında {maxDay} saate uzanır ve aşağıdaki her yanıtın içini doldurduğu çerçeve bu salınımdır.",
+      "{city} {lat} enleminde, {belt} içinde yer alır. Aşağıdaki yanıtların tarif ettiği şey bu dolaşımdır: havanın buradan ne hızla geçtiğini, dolayısıyla ne kadar öncesinden tahmin edilebileceğini o belirler.",
+      "Aşağıdaki soruların yanıtları günden güne değişir; onları çevreleyen çerçeve değişmez. {city} üzerinde öğle güneşi en tepede {maxElev}°, ekinokslarda {eqElev}° yüksekliğe erişir ve gün ışığı {minDay} ile {maxDay} saat arasında sürer.",
     ],
   },
   ar: {
@@ -2995,6 +3135,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "عطلة نهاية الأسبوع هي أقصر مدى يبقى الفصل عبره ثابتاً عملياً. عند {lat} يتأرجح ضوء النهار في {city} بمقدار {swing} ساعة بين طرفَي السنة، لكن على زوج واحد من الأيام يكاد هذا المنحنى لا يتحرّك — والفارق بين اليومين طقس خالص.",
       "يتشارك اليومان الضبط الفصلي نفسه. تقع {city} عند {lat}، حيث يبلغ النهار {maxDay} ساعة في أطول حالاته و{minDay} في أقصرها؛ ونحو {solsticeMonth} تحصل عطلة نهاية الأسبوع على أوسع نافذة ضوء في السنة كلها.",
     ],
+    faq: [
+      "معظم ما يُسأل عنه في طقس {city} يعود في النهاية إلى موقعها: فعند خط عرض {lat} يمتد النهار من {minDay} ساعة في أوج الشتاء إلى {maxDay} ساعة في أوج الصيف، وهذا التأرجح هو الإطار الذي تتحرّك داخله كل إجابة أدناه.",
+      "تقع {city} عند خط عرض {lat}، داخل {belt}، وهذه الدورة هي ما تصفه الإجابات أدناه: فهي التي تحدّد سرعة مرور الطقس، ومعها مدى ما يمكن التنبّؤ به مسبقاً.",
+      "الأسئلة أدناه تتبدّل مع اليوم، أما الإطار المحيط بها فثابت: فوق {city} تبلغ شمس الظهيرة {maxElev}° في ذروتها و{eqElev}° عند الاعتدالين، ويتراوح ضوء النهار بين {minDay} و{maxDay} ساعة.",
+    ],
   },
   fa: {
     uv: [
@@ -3097,6 +3242,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "دو روز کنار هم عملاً در یک نقطهٔ سال قرار دارند، پس آنچه در {city} شنبه را از یکشنبه جدا می‌کند هوای در گذر است، نه فصل. قاب پیرامون هر دو: {lat} و روشنایی روزی که در طول سال میان {minDay} و {maxDay} ساعت در نوسان است.",
       "آخر هفته کوتاه‌ترین بازه‌ای است که فصل در سراسر آن عملاً ثابت می‌ماند. در عرض {lat} روشنایی روز در {city} میان دو سر سال {swing} ساعت نوسان می‌کند، اما روی یک جفت روز این منحنی به‌سختی تکان می‌خورد — تفاوت میان آن دو، تماماً هواست.",
       "هر دو روز یک تنظیم فصلی مشترک دارند. {city} در عرض {lat} است، جایی که روز در بلندترین حالت {maxDay} و در کوتاه‌ترین حالت {minDay} ساعت است؛ حوالی {solsticeMonth} یک آخر هفته پهن‌ترین پنجرهٔ نور کل سال را می‌گیرد.",
+    ],
+    faq: [
+      "بیشتر آنچه مردم دربارهٔ هوای {city} می‌پرسند، سرانجام به جایی بازمی‌گردد که این نقطه روی نقشه دارد. در عرض {lat} طول روز از {minDay} ساعت در اوج زمستان تا {maxDay} ساعت در اوج تابستان کشیده می‌شود، و همین نوسان قابی است که پاسخ‌های زیر آن را پر می‌کنند.",
+      "{city} در عرض جغرافیایی {lat} جای دارد، درون {belt}. آنچه پاسخ‌های زیر توصیفش می‌کنند همین گردش است: تعیین می‌کند هوا با چه سرعتی از اینجا می‌گذرد و در پی آن، تا چند روز جلوتر می‌توان آن را پیش‌بینی کرد.",
+      "پرسش‌های زیر با هر روز عوض می‌شوند؛ قابی که آن‌ها را در بر گرفته نه. بر فراز {city} خورشید نیمروز در اوج به {maxElev}° و در اعتدال‌ها به {eqElev}° می‌رسد و روشنایی روز میان {minDay} و {maxDay} ساعت در نوسان است.",
     ],
   },
   ja: {
@@ -3201,6 +3351,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "週末は、季節が実質的に一定とみなせる最短の期間です。緯度{lat}では{city}の日照が一年の両端の間で{swing}時間振れますが、たった二日ではこの曲線はほとんど動きません。二日の違いは、まるごと天気です。",
       "二日は同じ季節設定を共有します。{city}は緯度{lat}にあり、昼は最長{maxDay}時間、最短{minDay}時間です。{solsticeMonth}ごろの週末は、一年で最も広い光の窓を得ます。",
     ],
+    faq: [
+      "{city}の天気について尋ねられることの多くは、結局この地がどこにあるかに行き着きます。緯度{lat}では昼の長さが真冬の{minDay}時間から真夏の{maxDay}時間まで動き、以下の答えはどれも、この振れ幅という枠の中身を埋めていくものです。",
+      "{city}は緯度{lat}に位置し、{belt}の内側にあります。以下の答えが描いているのはこの循環で、天気がどれだけ速く通り過ぎるかを決め、それがそのまま、どこまで先まで読めるかにつながります。",
+      "以下の問いへの答えは日ごとに変わりますが、それを囲む枠組みは変わりません。{city}の上空で南中高度は最も高いときに{maxElev}度、春分・秋分の頃には{eqElev}度に達し、昼の長さは{minDay}時間から{maxDay}時間のあいだを動きます。",
+    ],
   },
   zh: {
     uv: [
@@ -3303,6 +3458,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "相邻两天几乎处在一年中的同一位置，因此在{city}把周六和周日分开的是过境的天气，而不是季节。两天共同的框架是纬度 {lat}，以及全年在 {minDay} 到 {maxDay} 小时之间的日照。",
       "周末是季节几乎可以视为不变的最短跨度。在纬度 {lat}，{city}的日照在一年的两端之间摆动 {swing} 小时，但在一对相邻的日子上，这条曲线几乎纹丝不动——两天之差完全来自天气。",
       "两天共享同一套季节设定。{city}位于纬度 {lat}，白昼最长 {maxDay} 小时、最短 {minDay} 小时；{solsticeMonth}前后的周末，会拿到一年中最宽的光照窗口。",
+    ],
+    faq: [
+      "关于{city}天气的问题，多数最终都回到它所处的位置上。在纬度 {lat}，白昼在隆冬的 {minDay} 小时与盛夏的 {maxDay} 小时之间摆动，下面的每一个答案都是在这段摆幅之内展开的。",
+      "{city}位于纬度 {lat}，落在{belt}里。下面的答案所描述的正是这套环流：它决定天气过境的快慢，也因此决定其中任何一段能提前多久被预见。",
+      "下面的问题随每一天而变，它们背后的框架却不变：{city}上空的正午太阳最高升至 {maxElev}°，二分点时为 {eqElev}°，白昼则在 {minDay} 与 {maxDay} 小时之间往复。",
     ],
   },
   ko: {
@@ -3407,6 +3567,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "주말은 계절이 사실상 일정하다고 볼 수 있는 가장 짧은 구간입니다. 위도 {lat}에서 {city}의 낮 길이는 한 해의 두 끝 사이에서 {swing}시간을 오가지만, 단 이틀 사이에 그 곡선은 거의 움직이지 않습니다. 두 날의 차이는 전부 날씨입니다.",
       "두 날은 같은 계절 설정을 공유합니다. {city}은(는) 위도 {lat}에 있어 낮이 가장 길 때 {maxDay}시간, 가장 짧을 때 {minDay}시간입니다. {solsticeMonth}경의 주말은 한 해에서 가장 넓은 빛의 창을 얻습니다.",
     ],
+    faq: [
+      "{city}의 날씨를 두고 사람들이 묻는 것은 대개 이곳이 어디에 놓여 있는지로 돌아옵니다. 위도 {lat}에서 낮 길이는 한겨울 {minDay}시간에서 한여름 {maxDay}시간까지 이르며, 아래의 답들이 저마다 채워 넣는 테두리가 바로 이 진폭입니다.",
+      "{city}은(는) 위도 {lat}에 있고, 이곳이 속한 바람 체계는 {belt}입니다. 아래의 답들이 실제로 서술하는 것은 이 순환입니다. 날씨가 얼마나 빠르게 지나가는지, 그리고 그것을 얼마나 먼 앞날까지 내다볼 수 있는지를 정하는 것이 이 순환이기 때문입니다.",
+      "아래 물음들에 대한 답은 날마다 달라지지만, 그 답을 감싸는 틀은 그대로입니다. {city} 상공에서 정오의 태양은 가장 높을 때 {maxElev}도, 분점에는 {eqElev}도에 이르고, 낮 길이는 {minDay}시간에서 {maxDay}시간 사이를 오갑니다.",
+    ],
   },
   vi: {
     uv: [
@@ -3509,6 +3674,11 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Hai ngày liền kề nằm gần như cùng một điểm trong năm, nên thứ tách thứ Bảy khỏi Chủ nhật ở {city} là thời tiết đi qua chứ không phải mùa. Khung bao quanh cả hai: vĩ độ {lat}, với ánh sáng ban ngày từ {minDay} đến {maxDay} giờ suốt cả năm.",
       "Cuối tuần là khoảng ngắn nhất mà mùa gần như không đổi. Ở vĩ độ {lat}, ánh sáng ban ngày tại {city} dao động {swing} giờ giữa hai đầu của năm, nhưng trên một cặp ngày duy nhất, đường cong ấy hầu như không nhúc nhích — khác biệt giữa hai ngày là thời tiết, chỉ vậy.",
       "Cả hai ngày dùng chung một thiết lập mùa. {city} ở vĩ độ {lat}, nơi ngày dài nhất {maxDay} giờ và ngắn nhất {minDay} giờ; quanh {solsticeMonth}, một cuối tuần nhận được cửa sổ ánh sáng rộng nhất cả năm.",
+    ],
+    faq: [
+      "Phần lớn những gì người ta hỏi về thời tiết ở {city} rốt cuộc đều quay về vị trí của nó. Ở vĩ độ {lat}, ngày chạy từ {minDay} giờ giữa mùa đông đến {maxDay} giờ giữa mùa hè, và mọi câu trả lời bên dưới đều điền vào cái khung ấy.",
+      "{city} nằm ở vĩ độ {lat}, bên trong {belt}. Chính hoàn lưu ấy là thứ các câu trả lời bên dưới đang mô tả: nó quyết định thời tiết đi qua đây nhanh đến đâu, và theo đó là có thể dự báo trước được bao xa.",
+      "Các câu hỏi bên dưới thay đổi theo từng ngày; cái khung bao quanh chúng thì không. Trên {city}, mặt trời giữa trưa lên tới {maxElev}° lúc cao nhất và {eqElev}° vào các ngày phân, còn ban ngày kéo dài từ {minDay} đến {maxDay} giờ.",
     ],
   },
 };

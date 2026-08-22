@@ -19,6 +19,7 @@ import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
+import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 
 export async function faqCityMetadata(slug: string[], lang: PageLang): Promise<Metadata> {
   const r = await resolveCityLooseAny(slug);
@@ -74,6 +75,9 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
   }
 
   const faqs = generateCityFaqs(cityLoc, country, fc, lang);
+  // Null when a language has no native copy yet — the block then stays hidden rather than
+  // showing English inside a localized page (city-vertical-context.ts).
+  const faqContext = cityVerticalContext("faq", lang, city);
   const ld = jsonLdScript([
     trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: s("crumb"), url: faqPath }]),
     placeLd(city, prefix),
@@ -97,6 +101,11 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
       <header className="animate-rise">
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{s("h1", { city: cityLoc })}</h1>
         <p className="mt-2 text-sm text-ink-soft">{s("intro", { city: cityLoc, country })}</p>
+        {/* Evergreen, per-place sun geometry. The answers below are LIVE values that change
+            hourly, so without this the page has no stable per-place sentence at all — measured
+            22.08.2026: fair similarity 0.760, and all 74 unshared words were current readings.
+            Same generator the other 20 verticals use (city-vertical-context.ts). */}
+        {faqContext ? <p className="mt-2 text-sm text-ink-dim">{faqContext}</p> : null}
       </header>
 
       <FaqList faqs={faqs} lang={lang} />

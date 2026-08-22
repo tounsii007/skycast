@@ -36,7 +36,8 @@ export type ContextView =
   | "soaring" | "confidence" | "besttime"
   | "flood" | "longrange"
   | "air" | "outdoor"
-  | "tomorrow" | "weekend";
+  | "tomorrow" | "weekend"
+  | "faq";
 
 export interface VerticalContextDict {
   /** Placeholders: {city} {lat} {maxElev} {eqElev} {maxDay} {solsticeMonth}. */
@@ -100,6 +101,12 @@ export interface VerticalContextDict {
    *  is the horizon a forecast handles best, so the evergreen half is the geometric ceiling on
    *  how much heating a single day can pick up here. */
   tomorrow: [string, string, string];
+  /** Placeholders: {city} {lat} {maxElev} {eqElev} {maxDay} {minDay} {belt}. /faq/<city> answers
+   *  live questions, so its only per-place words CHANGE HOURLY — measured 22.08.2026, fair
+   *  similarity 0.760 with just 74 unshared words, every one of them a current reading. Strip
+   *  those and the stable text is the place name. This is the page's first sentence that
+   *  survives a re-crawl. */
+  faq: [string, string, string];
   /** Placeholders: {city} {lat} {maxDay} {minDay} {swing} {solsticeMonth}. A weekend is the
    *  shortest span over which the season is effectively constant — which is exactly why the
    *  difference between its two days is weather rather than season. */
