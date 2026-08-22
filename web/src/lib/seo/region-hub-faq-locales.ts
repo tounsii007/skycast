@@ -1176,7 +1176,7 @@ export const REGION_HUB_FAQ_LOCALES: Partial<Record<PageLang, Record<string, str
     "rhub.besttime.faqQ2": `什么时候最适合去{region}？`,
     "rhub.besttime.faqA2": `因目的地而异，每个页面都会给出自己的月份。打开两三个比较一下：在同一地区，沿海与内陆的理想时段可能相差数周，而山脉两侧可能相差数月。`,
     "rhub.besttime.faqQ3": `{region}的最佳出行时间只依据天气吗？`,
-    "rhub.besttime.faqA3": `是的：它按气候舒适度对各月排序，权衡气温、降水和日照。人流、价格和当地活动同样重要，所以请把它当作决策中气候的那一半，出行前再用实时预报核对。`,
+    "rhub.besttime.faqA3": `是的，它按气候舒适度对各月排序，权衡气温、降水和日照。人流、价格和当地活动同样重要，所以请把它当作决策中气候的那一半，出行前再用实时预报核对。`,
     "rhub.event.faqQ1": `{region}有哪些活动列在这里？`,
     "rhub.event.faqA1": `本页收录{region}中在日程上位置足够固定、值得做预报的周期性活动：每年都会回来的节庆、赛事、狂欢节和集市。每项活动都有自己的页面，标明本届的确切日期；随着日子临近，页面还会给出实时预报。`,
     "rhub.event.faqQ2": `{region}的活动期间天气通常如何？`,

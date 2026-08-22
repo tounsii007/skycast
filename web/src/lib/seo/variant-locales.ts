@@ -842,11 +842,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "detail.14-days": "Önümüzdeki iki hafta boyunca gündüz en yüksek değerleri {lo} ile {hi} °C arasında değişir. En sıcak gün {hiDay}, yaklaşık {hiTemp} °C, en serin gün {loDay}. Önümüzdeki günlerin {wet} tanesinde gerçek yağmur olasılığı var.",
  },
  "ja": {
-  "metaTitle.tomorrow": "{c}の明日の天気 — 1時間ごとの予報",
+  "metaTitle.tomorrow": "{c}の明日の天気：1時間ごとの予報",
   "metaTitle.weekend": "{c}の週末の天気予報",
   "metaTitle.14-days": "{c}の14日間天気予報",
   "metaTitle.hourly": "{c}の1時間ごとの天気予報",
-  "metaDesc.tomorrow": "{c}（{co}）の明日の天気：気温、天候、降水確率、風、UV — さらに1時間ごとと16日間の詳細な予報。",
+  "metaDesc.tomorrow": "{c}（{co}）の明日の天気：気温、天候、降水確率、風、UV：さらに1時間ごとと16日間の詳細な予報。",
   "metaDesc.weekend": "{c}（{co}）の今週末の天気：土曜と日曜の最高・最低気温、天候、降水確率。",
   "metaDesc.14-days": "{c}（{co}）の14日間天気予報：今後2週間の毎日の最高・最低気温、天候、降水確率、UV。",
   "metaDesc.hourly": "{c}（{co}）の1時間ごとの天気：今後24時間の気温、降水確率、天候。",
@@ -870,7 +870,7 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "detail.14-days": "今後2週間の日中の最高気温は{lo}〜{hi}°Cで推移します。最も暖かい日は{hiDay}で約{hiTemp}°C、最も涼しい日は{loDay}です。今後{wet}日は現実的な降雨の可能性があります。",
  },
  "zh": {
-  "metaTitle.tomorrow": "{c}明天天气 — 每小时预报",
+  "metaTitle.tomorrow": "{c}明天天气——每小时预报",
   "metaTitle.weekend": "{c}周末天气预报",
   "metaTitle.14-days": "{c}14天天气预报",
   "metaTitle.hourly": "{c}每小时天气预报",
@@ -898,7 +898,7 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "detail.14-days": "未来两周白天最高气温在 {lo} 至 {hi}°C 之间。最暖的一天是{hiDay}，约 {hiTemp}°C，最凉的是{loDay}。接下来有 {wet} 天存在真正的降雨可能。",
  },
  "ko": {
-  "metaTitle.tomorrow": "{c} 내일 날씨 — 시간별 예보",
+  "metaTitle.tomorrow": "{c} 내일 날씨: 시간별 예보",
   "metaTitle.weekend": "{c} 주말 날씨 예보",
   "metaTitle.14-days": "{c} 14일 날씨 예보",
   "metaTitle.hourly": "{c} 시간별 날씨 예보",

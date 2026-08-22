@@ -3314,7 +3314,7 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
     solar: [
       "{city}의 지붕 설비는 한여름 {maxDay}시간, 한겨울 {minDay}시간의 낮 빛으로 가동되며, 정오의 태양은 {maxElev}도까지 오릅니다.",
       "이 발전량 수치 뒤의 기하학: 위도 {lat}에서 태양은 {maxElev}도에서 남중하고, 낮 길이는 한 해 동안 {maxDay}시간에서 {minDay}시간 사이를 오갑니다.",
-      "{city}의 패널 출력은 태양 고도를 따릅니다 — {solsticeMonth} 지점에 최고 {maxElev}도, 분점에 {eqElev}도 — 낮 길이는 {minDay}시간에서 {maxDay}시간까지입니다.",
+      "{city}의 패널 출력은 태양 고도를 따릅니다({solsticeMonth} 지점에 최고 {maxElev}도, 분점에 {eqElev}도). 낮 길이는 {minDay}시간에서 {maxDay}시간까지입니다.",
     ],
     wind: [
       "{city}은(는) 위도 {lat}에 있고, 이곳의 풍력 터빈이 실제로 놓인 바람 체계는 {belt}입니다. 하루치 예보가 무엇을 보여주든 이것이 배경입니다.",
@@ -3345,7 +3345,7 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
     mountain: [
       "{city}은(는) {lat}에 있고, 여름날은 이른 출발에 쓸 빛을 {maxDay}시간, 겨울날은 {minDay}시간 내어줍니다. 어떤 결빙 고도보다도 앞서는 계획상의 제약이 바로 이것입니다.",
       "{lat}에서 정오의 태양은 {maxElev}도까지 오르며, 햇빛을 마주한 사면은 기온에서 짐작하는 것보다 훨씬 더 데워집니다. 낮 길이는 한 해 동안 {minDay}시간에서 {maxDay}시간 사이를 오갑니다.",
-      "식히는 것은 고도의 몫입니다 — 1,000미터당 대략 6.5℃ — 그러나 계획을 정하는 것은 낮 길이의 몫입니다. {city}의 낮은 한여름에 {maxDay}시간, 한겨울에 {minDay}시간입니다.",
+      "식히는 것은 고도의 몫입니다(1,000미터당 대략 6.5℃). 그러나 계획을 정하는 것은 낮 길이의 몫입니다. {city}의 낮은 한여름에 {maxDay}시간, 한겨울에 {minDay}시간입니다.",
     ],
     soaring: [
       "상승 기류는 태양이 돌리는 엔진입니다. {lat}에 있는 {city} 상공에서 정오의 태양은 {solsticeMonth} 지점에 {maxElev}도까지 오르고, 낮은 {maxDay}시간 이어집니다. 하루의 활공이 받을 수 있는 가열량의 천장이 여기서 정해집니다.",
@@ -3385,7 +3385,7 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
     surf: [
       "{city}은(는) {lat}에 있으며, 이곳이 속한 바람 체계는 {belt}입니다. 이 해안에 닿는 너울을 만드는 것이 바로 그 체계이며, 오늘 현지 바람이 어떻든 달라지지 않습니다.",
       "{lat}의 우세 순환은 {belt}입니다. 이곳의 장주기 너울을 만드는 것은 먼바다의 그 체계이고, 너울이 닿는 것은 며칠 뒤입니다.",
-      "{city}에 너울이 닿는 창은 {belt}가 정합니다 — 위도가 이곳을 들여놓은 바로 그 체계입니다. 현지 바람이 정하는 것은 파도가 오느냐가 아니라 얼마나 깨끗하게 오느냐입니다.",
+      "{city}에 너울이 닿는 창은 {belt}가 정합니다. 위도가 이곳을 들여놓은 바로 그 체계입니다. 현지 바람이 정하는 것은 파도가 오느냐가 아니라 얼마나 깨끗하게 오느냐입니다.",
     ],
     air: [
       "대기질은 배출량의 문제인 만큼 환기의 문제이기도 합니다. 위도 {lat}에서 {city}을(를) 씻어내는 순환은 {belt}입니다. 도시가 공기 중에 내보낸 것이 얼마나 빨리 실려 나가는지는 이것이 정합니다.",
@@ -3395,7 +3395,7 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
     outdoor: [
       "{city}에서 야외에서 보내는 시간은 날씨에 앞서 낮의 길이에 묶입니다. 위도 {lat}에서 가장 긴 날은 {maxDay}시간, 가장 짧은 날은 {minDay}시간이며, 예보가 무엇을 말하든 해마다 되풀이되는 {swing}시간의 차이입니다.",
       "여기서 모든 계획이 들어앉는 틀은 고정되어 있습니다. {city}은(는) 위도 {lat}에 있어 쓸 수 있는 빛은 한 해 가장 짧은 날의 {minDay}시간부터 가장 긴 날의 {maxDay}시간까지 이릅니다. {solsticeMonth}경 창은 가장 넓어지고, 그때는 시계가 아니라 예보가 하루를 결정합니다.",
-      "위도 {lat}에서 {city}의 낮 길이는 한 해의 두 끝 사이에서 {swing}시간을 오갑니다 — 한쪽은 {minDay}시간, 다른 쪽은 {maxDay}시간입니다. 야외 계획에서 아무도 예측할 필요가 없는 부분이 이것이고, 나머지는 그 위에 얹히는 날씨입니다.",
+      "위도 {lat}에서 {city}의 낮 길이는 한 해의 두 끝 사이에서 {swing}시간을 오갑니다. 한쪽은 {minDay}시간, 다른 쪽은 {maxDay}시간입니다. 야외 계획에서 아무도 예측할 필요가 없는 부분이 이것이고, 나머지는 그 위에 얹히는 날씨입니다.",
     ],
     tomorrow: [
       "내일이 밤과 오후 사이에 어디까지 오르는지는 기단보다 먼저 태양 고도가 정합니다. 위도 {lat}에서 정오의 태양은 {solsticeMonth}경 {maxElev}°, 분점에는 {eqElev}°까지 올라갑니다. 이 범위의 위쪽에 놓인 맑은 날은 아래쪽의 맑은 날보다 훨씬 강하게 데워집니다.",

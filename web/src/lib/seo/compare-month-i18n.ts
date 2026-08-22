@@ -43,9 +43,9 @@ const L: Record<string, CompareMonthStrings> = {
   tr: { heading: "Ne zaman gitmeli? Aydan aya", subtitle: "Uzun vadeli ortalama iklim – seyahat ayınızı seçin.", avgTemp: "Ort. sıcaklık", rainfall: "Yağış", pick: "{month} için en iyi seçim: {w}", pickTie: "{a} ve {b}, {month} ayında benzer." },
   ar: { heading: "متى تذهب؟ شهرًا بشهر", subtitle: "متوسط المناخ على المدى الطويل — اختر شهر سفرك.", avgTemp: "متوسط الحرارة", rainfall: "هطول الأمطار", pick: "أفضل اختيار لـ {month}: {w}", pickTie: "{a} و{b} متشابهان في {month}." },
   fa: { heading: "چه زمانی برویم؟ ماه به ماه", subtitle: "میانگین آب‌وهوای بلندمدت — ماه سفر خود را انتخاب کنید.", avgTemp: "میانگین دما", rainfall: "بارش", pick: "بهترین انتخاب برای {month}: {w}", pickTie: "{a} و {b} در {month} مشابه‌اند." },
-  ja: { heading: "いつ行く？月別ガイド", subtitle: "長期平均の気候 — 旅行する月を選びましょう。", avgTemp: "平均気温", rainfall: "降水量", pick: "{month}のおすすめ: {w}", pickTie: "{month}は{a}と{b}が似ています。" },
-  zh: { heading: "何时出行？逐月了解", subtitle: "长期平均气候 — 选择你的旅行月份。", avgTemp: "平均气温", rainfall: "降水量", pick: "{month}的最佳选择: {w}", pickTie: "{month}的{a}和{b}相近。" },
-  ko: { heading: "언제 갈까요? 월별 안내", subtitle: "장기 평균 기후 — 여행할 달을 골라보세요.", avgTemp: "평균 기온", rainfall: "강수량", pick: "{month} 최고의 선택: {w}", pickTie: "{month}에는 {a}와 {b}가 비슷합니다." },
+  ja: { heading: "いつ行く？月別ガイド", subtitle: "長期平均の気候：旅行する月を選びましょう。", avgTemp: "平均気温", rainfall: "降水量", pick: "{month}のおすすめ: {w}", pickTie: "{month}は{a}と{b}が似ています。" },
+  zh: { heading: "何时出行？逐月了解", subtitle: "长期平均气候——选择你的旅行月份。", avgTemp: "平均气温", rainfall: "降水量", pick: "{month}的最佳选择: {w}", pickTie: "{month}的{a}和{b}相近。" },
+  ko: { heading: "언제 갈까요? 월별 안내", subtitle: "장기 평균 기후: 여행할 달을 골라보세요.", avgTemp: "평균 기온", rainfall: "강수량", pick: "{month} 최고의 선택: {w}", pickTie: "{month}에는 {a}와 {b}가 비슷합니다." },
   vi: { heading: "Nên đi khi nào? Từng tháng một", subtitle: "Khí hậu trung bình dài hạn — chọn tháng du lịch của bạn.", avgTemp: "Nhiệt độ TB", rainfall: "Lượng mưa", pick: "Lựa chọn tốt nhất cho {month}: {w}", pickTie: "{a} và {b} tương tự nhau vào {month}." },
 };
 
