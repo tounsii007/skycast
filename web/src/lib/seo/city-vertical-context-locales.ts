@@ -79,7 +79,7 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
     besttime: [
       "{city} lies at {lat}, where the day swings by {swing} hours between its longest and its shortest — the plainest measure of how sharply the year here divides into seasons.",
       "At {lat} the midday sun reaches {maxElev}° at the {solsticeMonth} solstice and {eqElev}° at the equinox over {city}; that range is the frame the month-by-month figures below sit in.",
-      "The year in {city} runs between {maxDay} hours of daylight and {minDay} — a {swing}-hour swing, and the wider that gap, the more the choice of month matters.",
+      "The year in {city} runs between {maxDay} hours of daylight and {minDay} — a swing of {swing} hours, and the wider that gap, the more the choice of month matters.",
     ],
     flood: [
       "{city} sits in {belt}. What a river here carries is set by that system first — the rainfall regime feeding it — and only then by the last few days of weather.",
@@ -97,7 +97,7 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "The sun reaches {maxElev}° over {city} in {solsticeMonth} and {eqElev}° at the equinoxes, and that angle is the engine of photochemical smog. What disperses it is the regime {city} sits in at {lat}, which is {belt}.",
     ],
     outdoor: [
-      "Outdoor time in {city} is bounded by daylight before it is bounded by weather. At {lat} the longest day runs {maxDay} hours and the shortest {minDay} — a {swing}-hour spread that repeats every year whatever the forecast does.",
+      "Outdoor time in {city} is bounded by daylight before it is bounded by weather. At {lat} the longest day runs {maxDay} hours and the shortest {minDay} — a spread of {swing} hours that repeats every year whatever the forecast does.",
       "The frame every plan here sits inside is fixed: {city} lies at {lat}, so usable light runs from {minDay} hours on the year's shortest day to {maxDay} on its longest. Around {solsticeMonth} the window is at its widest, and it is the forecast rather than the clock that decides the day.",
       "At {lat}, daylight in {city} swings {swing} hours between the two ends of the year — {minDay} at one, {maxDay} at the other. That is the part of an outdoor plan nobody has to predict; everything else is the weather laid on top of it.",
     ],

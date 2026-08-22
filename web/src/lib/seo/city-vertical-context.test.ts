@@ -186,35 +186,46 @@ describe("city vertical context — sun geometry prose", () => {
     // rather than inferred from their size. At low latitudes the swing (1.4 h at 12.5°N) is
     // smaller than the short day (11.3 h), so any "biggest is the long day, middle is the spread"
     // heuristic mislabels the slots and can both miss a real defect and invent one.
+    // Each pattern's capture order is fixed by its own wording, so the three slots are NAMED here
+    // rather than inferred from their size. At low latitudes the swing (1.4 h at 12.5°N) is
+    // smaller than the short day (11.3 h), so any "biggest is the long day, middle is the spread"
+    // heuristic mislabels the slots and can both miss a real defect and invent one.
     const SENTENCES: [RegExp, ("max" | "min" | "swing")[]][] = [
-      [/the longest day runs ([\d.]+) hours and the shortest ([\d.]+) — a ([\d.]+)-hour spread/,
+      [/the longest day runs ([\d.]+) hours and the shortest ([\d.]+) — a spread of ([\d.]+) hours/,
        ["max", "min", "swing"]],
       [/swings ([\d.]+) hours between the two ends of the year — ([\d.]+) at one, ([\d.]+) at the other/,
        ["swing", "min", "max"]],
-      [/runs between ([\d.]+) hours of daylight and ([\d.]+) — a ([\d.]+)-hour swing/,
+      [/runs between ([\d.]+) hours of daylight and ([\d.]+) — a swing of ([\d.]+) hours/,
        ["max", "min", "swing"]],
     ];
-    const ANY_SWING = /(?:swings by ([\d.]+) hours|a ([\d.]+)-hour (?:swing|spread)|swings ([\d.]+) hours)/;
+    const ANY_SWING = /(?:swings by ([\d.]+) hours|a (?:swing|spread) of ([\d.]+) hours|swings ([\d.]+) hours)/;
     const LATS = [0.2, 5.1, 12.5, 19.1, 23.44, 30.04, 31.2, 41.9, 45.8, 48.9, 51.5, 52.2, 55.7,
                   60.2, 66.5, 69.6, -0.2, -12.5, -23.44, -33.9, -45.8, -55];
     const bad: string[] = [];
+    // A wording change can silently retire a pattern and leave this test passing on nothing —
+    // exactly what nearly happened when the templates were reworded to fix "a 8.0-hour spread".
+    // Count the hits and assert each pattern still fires.
+    const fired = SENTENCES.map(() => 0);
+    let swingsSeen = 0;
     for (const v of VIEWS) {
       for (const lat of LATS) {
         for (const n of ["Alpha", "Beta", "Gamma", "Delta", "Epsilon", "Zeta"]) {
           const t = cityVerticalContext(v, "en", place(n, lat))!;
           // (a) the sentence must add up on its own terms, exactly as a reader checks it.
-          for (const [re, slots] of SENTENCES) {
+          SENTENCES.forEach(([re, slots], si) => {
             const m = t.match(re);
-            if (!m) continue;
+            if (!m) return;
+            fired[si]++;
             const got = {} as Record<"max" | "min" | "swing", number>;
             slots.forEach((slot, i) => { got[slot] = Number(m[i + 1]); });
             if (Math.abs(got.max - got.min - got.swing) > 0.001) {
               bad.push(`${v}@${lat}: ${got.max} - ${got.min} != ${got.swing}`);
             }
-          }
+          });
           // (b) any swing at all must match the rounded pair the paragraph is built from.
           const m = t.match(ANY_SWING);
           if (!m) continue;
+          swingsSeen++;
           const printed = m[1] ?? m[2] ?? m[3];
           const g = sunGeometry(lat);
           const expected = (Math.round(g.maxDaylightHours * 10) / 10
@@ -223,6 +234,10 @@ describe("city vertical context — sun geometry prose", () => {
         }
       }
     }
+    fired.forEach((n, i) => {
+      expect(n, `SENTENCES[${i}] never matched — did the template wording change?`).toBeGreaterThan(0);
+    });
+    expect(swingsSeen, "no swing sentence matched at all").toBeGreaterThan(0);
     expect(bad.slice(0, 8)).toEqual([]);
   });
 
