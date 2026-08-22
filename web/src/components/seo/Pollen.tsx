@@ -208,8 +208,16 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
         return list;
       })()
     : [
-        { q: ps(lang, "pollen.faqQ1", { city: cityName }), a: advice },
-        { q: ps(lang, "pollen.faqQ2", { city: cityName }), a: advice },
+        // ONE honest answer. This used to be two different questions answered with the SAME
+        // sentence — "Pollen data is not currently available for New York City." twice, plus two
+        // useless entries in the FAQ JSON-LD. Measured live 22.08.2026 on New York, Tokyo and
+        // São Paulo; the pages are already noindex outside CAMS-Europe, so this was never an
+        // indexing problem, only a worthless answer for whoever followed an internal link here.
+        //
+        // The WHY is the useful half and it already exists in all 34 languages: CAMS covers
+        // Europe densely and little else. Both strings are existing translations, so this needs
+        // no new copy.
+        { q: ps(lang, "pollen.faqQ1", { city: cityName }), a: `${advice} ${ps(lang, "pollen.noData")}` },
       ];
   const updatedIso = new Date().toISOString();
   const ld = jsonLdScript([
