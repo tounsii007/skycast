@@ -80,7 +80,8 @@ export interface BundeslandTopic {
     | "IT" | "ES" | "PT" | "LU" | "FR" | "GR" | "HR" | "CH" | "LI" | "GB" | "IE" | "DK" | "MT" | "RU" | "TR"
     | "ZA" | "NA" | "BW" | "ZW"
     | "BR" | "AR" | "PE" | "MX"
-    | "AU" | "JP" | "IN" | "CN" | "SE" | "NO" | "FI" | "IS" | "KZ" | "ID" | "PH" | "AT" | "PK" | "TH" | "IR" | "NZ" | "CL";
+    | "AU" | "JP" | "IN" | "CN" | "SE" | "NO" | "FI" | "IS" | "KZ" | "ID" | "PH" | "AT" | "PK" | "TH" | "IR" | "NZ" | "CL"
+    | "PL" | "UA" | "RO" | "CZ" | "BE" | "HU" | "SK" | "BG" | "RS" | "SI" | "LT" | "LV" | "EE" | "BA" | "CY" | "AL" | "MK" | "BY" | "MD";
   /** When true the ranking spans the WHOLE country (topCitiesOf) instead of one admin1 region —
    *  for a country-level topic like Tunisia. `regionSlug` is then unused. */
   wholeCountry?: boolean;
@@ -5604,6 +5605,576 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Poland — whole-country heat ranking (country "PL") ════════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-poland", kind: "heat", country: "PL", wholeCountry: true, regionSlug: "poland", regionEn: "Poland", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Poland — Live Temperatures",
+        label: "Poland",
+        metaTitle: "Heatwave in Poland — the hottest cities right now",
+        metaDesc: "Follow the heat across Poland as it happens: major cities ranked by air temperature, hottest first, from the western lowlands to Mazovia, re-sorted every hour.",
+        lead: (d) => d.city
+          ? `Nowhere in Poland is warmer than ${d.city} right now, at ${round(d.value!)} °C. The heat builds first over the Wielkopolska lowlands and along the middle Vistula, where the open plain gives the sun nothing to work against; this live table ranks the country's ${d.count} hottest cities and rebuilds every hour.`
+          : "Which Polish city is hottest today — one out on the Warta plain, or one down in the Vistula valley? As soon as the first readings arrive, this live table will sort Poznań, Wrocław, Warsaw, Zielona Góra and others by temperature.",
+      },
+    },
+  },
+  // ══ Poland — whole-country wind ranking (country "PL") ════════════════════════════════════════════════════════════════
+  {
+    slug: "storm-poland", kind: "storm", country: "PL", wholeCountry: true, regionSlug: "poland", regionEn: "Poland", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Poland — Live Wind Speeds",
+        label: "Poland",
+        metaTitle: "Storms in Poland — live wind speeds from coast to Tatras",
+        metaDesc: "Wind watch for Poland: Baltic ports, the Pomeranian coast and the mountain foothills compared city by city, with the strongest wind held at the top.",
+        lead: (d) => d.city
+          ? `Wind is peaking at ${d.city} — ${round(d.value!)} km/h. Poland's hardest blows usually arrive off the Baltic, funnelling past the Hel Peninsula into the Gulf of Gdańsk, while the halny foehn pours down the northern slope of the Tatras; the country's ${d.count} windiest cities are ranked here and refreshed each hour.`
+          : "Is the strongest wind on the Pomeranian coast at the moment, or is the halny running off the Tatras? Once measurements start coming in, this ranking will order Gdańsk, Szczecin, Gdynia, Koszalin and more by wind speed.",
+      },
+    },
+  },
+  // ══ Poland — whole-country air-quality ranking (country "PL") ═════════════════════════════════════════════════════════
+  {
+    slug: "air-quality-poland", kind: "aqi", country: "PL", wholeCountry: true, regionSlug: "poland", regionEn: "Poland", inSitemap: true,
+    copy: {
+      en: {
+        title: "Air Quality in Poland — Live AQI Ranking",
+        label: "Poland",
+        metaTitle: "Smog in Poland — the worst air quality, hour by hour",
+        metaDesc: "See where the air is unhealthiest in Poland today: cities scored on the US AQI scale, worst first, with heating-season smog in full view and updated hourly.",
+        lead: (d) => d.city
+          ? `At a US AQI of ${round(d.value!)}, ${d.city} has the worst air in Poland right now. Coal and wood burnt in old household stoves, then held down by winter inversions over the Silesian basin and in Kraków's hollow beside the Vistula, does most of the damage; ${d.count} cities are ranked here, in a new order every hour.`
+          : "Poland's smog gathers where coal stoves and still winter air meet: the Silesian conurbation, and Kraków down in its valley. The moment data lands, the ranking below places Kraków, Katowice, Rybnik and Zabrze in order of US AQI.",
+      },
+    },
+  },
+  // ══ Poland — whole-country fresh-snow ranking (country "PL") ══════════════════════════════════════════════════════════
+  {
+    slug: "snow-poland", kind: "snow", country: "PL", wholeCountry: true, regionSlug: "poland", regionEn: "Poland", inSitemap: true,
+    copy: {
+      en: {
+        title: "Fresh Snow in Poland — Live Ranking",
+        label: "Poland",
+        metaTitle: "Snow forecast for Poland — where most snow will fall",
+        metaDesc: "A seven-day fresh-snow outlook for Poland, ranking cities by how much new snow is expected, deepest first, with the figures checked again every hour.",
+        lead: (d) => d.city
+          ? `Over the next seven days, ${d.city} is in line for Poland's heaviest fresh snow: ${round(d.value!)} cm. Most of it lands along the Carpathian rim of Podhale and the Beskids, on the Karkonosze ridge in the Sudetes, and across the Suwałki lakeland; ${d.count} cities are ranked here, with hourly updates.`
+          : "Where will the deepest fresh snow fall in Poland this week — in the Beskids, on the Karkonosze or around the Suwałki lakes? When the forecast loads, this table will rank Zakopane, Bielsko-Biała, Jelenia Góra, Suwałki and more by expected snowfall.",
+      },
+    },
+  },
+  // ══ Ukraine — whole-country heat ranking (country "UA") ═══════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-ukraine", kind: "heat", country: "UA", wholeCountry: true, regionSlug: "ukraine", regionEn: "Ukraine", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heat in Ukraine — Live Temperature Ranking",
+        label: "Ukraine",
+        metaTitle: "Heatwave in Ukraine — where the steppe is hottest now",
+        metaDesc: "Where the heat is worst in Ukraine today: the steppe south, the Dnipro cities and the northern forests compared, ranked by air temperature, hottest first.",
+        lead: (d) => d.city
+          ? `${d.city} tops Ukraine's heat ranking at ${round(d.value!)} °C. The southern steppe between the lower Dnipro and the Black Sea warms first, and the dry sukhovei blowing off the plains can drive readings higher still; this live list covers the country's ${d.count} hottest cities, reordered every hour.`
+          : "Ukraine's heat settles over the southern steppe long before it reaches the northern forests. With the first readings in, the list below puts Kherson, Mykolaiv, Odesa and Zaporizhzhia in temperature order.",
+      },
+    },
+  },
+  // ══ Ukraine — whole-country cold ranking (country "UA") ═══════════════════════════════════════════════════════════════
+  {
+    slug: "cold-snap-ukraine", kind: "cold", country: "UA", wholeCountry: true, regionSlug: "ukraine", regionEn: "Ukraine", inSitemap: true,
+    copy: {
+      en: {
+        title: "Cold Snap in Ukraine — Live Temperatures",
+        label: "Ukraine",
+        metaTitle: "Cold snap in Ukraine — tracking the coldest cities",
+        metaDesc: "How hard the frost is biting across Ukraine, city by city: readings ranked coldest first, with the north-east and the Carpathian valleys usually on top.",
+        lead: (d) => d.city
+          ? `Ukraine's coldest reading belongs to ${d.city} at the moment — ${round(d.value!)} °C. Continental air comes in from the north-east with nothing to slow it over the Polissia marshes and the plains of Sumy and Chernihiv, while the Carpathian valleys make frost of their own; ${d.count} cities, rebuilt hour by hour.`
+          : "Frost bites first in the north-east and in the sheltered valleys of the Carpathians, with the Black Sea coast the last to follow. Once the numbers come through, the ranking below orders Sumy, Chernihiv, Lviv and Ivano-Frankivsk from coldest up.",
+      },
+    },
+  },
+  // ══ Ukraine — whole-country wind ranking (country "UA") ═══════════════════════════════════════════════════════════════
+  {
+    slug: "storm-ukraine", kind: "storm", country: "UA", wholeCountry: true, regionSlug: "ukraine", regionEn: "Ukraine", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Ukraine — Live Wind & Rain",
+        label: "Ukraine",
+        metaTitle: "Storms in Ukraine — which cities have the strongest wind",
+        metaDesc: "A live wind ranking for Ukraine: which cities are taking the strongest wind, from the Azov shore to the Kharkiv plain, with the windiest kept at the top.",
+        lead: (d) => d.city
+          ? `A wind of ${round(d.value!)} km/h puts ${d.city} at the head of Ukraine's storm ranking. Little stands in its way: the open steppe, the broad Dnipro reservoirs and the low shore of the Sea of Azov all let it run, and autumn gales heap water into the Azov shallows; ${d.count} cities, updated once an hour.`
+          : "Ukraine's gales run unchecked across the open steppe, over the Dnipro reservoirs and along the low shore of the Sea of Azov. As soon as the anemometers report, this table lines up Kharkiv, Dnipro, Poltava and Vinnytsia by wind speed.",
+      },
+    },
+  },
+  // ══ Romania — whole-country heat ranking (country "RO") ═══════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-romania", kind: "heat", country: "RO", wholeCountry: true, regionSlug: "romania", regionEn: "Romania", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Romania — Live Temperatures",
+        label: "Romania",
+        metaTitle: "Heatwave in Romania — hottest cities, hour by hour",
+        metaDesc: "Live heat ranking for Romania: Bucharest's concrete holds its heat long after the fields cool, and this table shows where the capital stands, hour by hour.",
+        lead: (d) => d.city
+          ? `The thermometer reads ${round(d.value!)} °C in ${d.city}, higher than anywhere else in Romania this hour. The austru is what does it: a dry south-westerly that crosses the Oltenian plain unbroken, leaving shadeless farmland to bake all afternoon. The ${d.count} hottest cities follow, and each hourly reading can change their order.`
+          : "Romania's fiercest afternoons belong to the south-west, where the Banat lowland lies flat between the Mureș and the Timiș with nothing to shade it. This page orders Craiova, Drobeta-Turnu Severin, Timișoara, Alexandria and Giurgiu once each reports.",
+      },
+    },
+  },
+  // ══ Romania — whole-country wind ranking (country "RO") ═══════════════════════════════════════════════════════════════
+  {
+    slug: "storm-romania", kind: "storm", country: "RO", wholeCountry: true, regionSlug: "romania", regionEn: "Romania", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Romania — Live Wind Speeds",
+        label: "Romania",
+        metaTitle: "Storms in Romania — the windiest cities right now",
+        metaDesc: "Live wind ranking for Romania: when the crivăț sets in, the Black Sea coast and the eastern plains feel it first — the strongest city winds, hour by hour.",
+        lead: (d) => d.city
+          ? `At ${round(d.value!)} km/h, ${d.city} leads Romania's wind ranking. Exposed ground takes the brunt here — the Bărăgan steppe, the Dobrogea plateau and the flat mouths of the Danube Delta, where nothing slows an easterly down. The ${d.count} windiest cities, re-ordered on the hour.`
+          : "The crivăț is Romania's winter wind, driving in from the north-east over the Moldavian plain and gathering pace where the Siret joins the Danube. When speeds come through, this page ranks Constanța, Tulcea, Galați, Brăila and Buzău, windiest first.",
+      },
+    },
+  },
+  // ══ Romania — whole-country fresh-snow ranking (country "RO") ═════════════════════════════════════════════════════════
+  {
+    slug: "snow-romania", kind: "snow", country: "RO", wholeCountry: true, regionSlug: "romania", regionEn: "Romania", inSitemap: true,
+    copy: {
+      en: {
+        title: "Fresh Snow in Romania — Live 7-Day Outlook",
+        label: "Romania",
+        metaTitle: "Fresh snow in Romania — the week's biggest falls",
+        metaDesc: "Seven-day fresh-snow outlook for Romania, ranking the cities in line for the deepest falls from the Carpathian rim to the Moldavian plateau, updated hourly.",
+        lead: (d) => d.city
+          ? `Romania's heaviest snowfall of the coming week is heading for ${d.city} — ${round(d.value!)} cm. From the Făgăraș and Rodna ridges down to the Bucovina hills and the Transylvanian basin, this outlook ranks the ${d.count} cities in line for the most fresh snow, with hourly updates.`
+          : "This page fills as soon as the seven-day forecasts load, ranking Brașov, Miercurea Ciuc, Sibiu, Suceava and Baia Mare by the depth of fresh snow expected in the week ahead.",
+      },
+    },
+  },
+  // ══ Czechia — whole-country heat ranking (country "CZ") ═══════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-czechia", kind: "heat", country: "CZ", wholeCountry: true, regionSlug: "czechia", regionEn: "Czechia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Czechia — Live Temperature Ranking",
+        label: "Czechia",
+        metaTitle: "Heatwave in Czechia — where South Moravia bakes",
+        metaDesc: "Live heat ranking for Czechia: which city holds the country's highest reading this hour, and whether Prague is anywhere near the top, revisited every hour.",
+        lead: (d) => d.city
+          ? `Of the ${d.count} cities ranked here, ${d.city} is the hottest at this hour, ${round(d.value!)} °C. Czech heat pools where the land lies lowest and most sheltered: the Dyje and Morava lowlands in the south-east, and the Polabí plain either side of the Elbe. The list is sorted again as each hour's readings arrive.`
+          : "Czech summers take their heat from the south-east, where the land opens towards the Pannonian basin and the vineyards begin. The ranking fills as the first temperatures are logged: Brno, Znojmo, Břeclav, Hodonín and Uherské Hradiště, hottest first.",
+      },
+    },
+  },
+  // ══ Czechia — whole-country air-quality ranking (country "CZ") ════════════════════════════════════════════════════════
+  {
+    slug: "air-quality-czechia", kind: "aqi", country: "CZ", wholeCountry: true, regionSlug: "czechia", regionEn: "Czechia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Air Quality in Czechia — Live AQI Ranking",
+        label: "Czechia",
+        metaTitle: "Air quality in Czechia — the worst AQI right now",
+        metaDesc: "Live US AQI ranking for Czechia, built for anyone downwind of the Ostrava–Karviná industrial belt or a winter inversion, with a fresh reading every hour.",
+        lead: (d) => d.city
+          ? `Worst air in Czechia this hour: ${d.city}, with a US AQI of ${round(d.value!)}. The pattern is familiar — cold air trapped in the Ostrava basin under a winter inversion, coke ovens and steelworks beneath it, solid-fuel stoves in the small towns. All ${d.count} cities are ranked here; the ranking updates once an hour.`
+          : "Before the first index values land, this page has nothing to sort. Once the monitors report, Ostrava, Karviná, Havířov, Frýdek-Místek and Třinec fall into order, worst air first.",
+      },
+    },
+  },
+  // ══ Czechia — whole-country wind ranking (country "CZ") ═══════════════════════════════════════════════════════════════
+  {
+    slug: "storm-czechia", kind: "storm", country: "CZ", wholeCountry: true, regionSlug: "czechia", regionEn: "Czechia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Czechia — Live Wind Ranking",
+        label: "Czechia",
+        metaTitle: "Storms in Czechia — where the gusts are strongest",
+        metaDesc: "Live wind ranking for Czechia: Atlantic depressions run in over the Šumava and the Krkonoše ridges, and city wind speeds here are recalculated hourly.",
+        lead: (d) => d.city
+          ? `The wind is blowing hardest at ${d.city} right now — ${round(d.value!)} km/h. Exposed ground feels it first: the Ore Mountains rim above the north Bohemian basin, the Jeseníky crests, and the open plains between them. Here are the ${d.count} windiest cities; the order shifts with each hourly update.`
+          : "Wind speeds have not come in yet. When they do, Prague, Plzeň, Ústí nad Labem, Liberec and Hradec Králové will be ranked from the strongest wind down, with the ridge towns usually well up the list.",
+      },
+    },
+  },
+  // ══ Belgium — whole-country heat ranking (country "BE") ═══════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-belgium", kind: "heat", country: "BE", wholeCountry: true, regionSlug: "belgium", regionEn: "Belgium", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Belgium — Live Temperatures",
+        label: "Belgium",
+        metaTitle: "Heatwave in Belgium — today's highest city readings",
+        metaDesc: "Belgium in a heatwave, by the numbers: how hot each ranked city is at this moment, how wide the gap runs from first to last, with no reading over an hour old.",
+        lead: (d) => d.city
+          ? `Measured against every other Belgian city, ${d.city} comes out warmest this hour at ${round(d.value!)} °C. Sandy ground over the Campine plateau warms quickly, the Meuse valley below Liège lies sheltered, and the Hesbaye loam belt holds it into the evening. The list runs to ${d.count} cities, and the order is set again on the hour.`
+          : "Belgium's heat usually shows up first over the Campine sands and along the Meuse corridor. The moment the first readings land, this ranking will sort Antwerp, Hasselt, Genk, Liège and more by air temperature.",
+      },
+    },
+  },
+  // ══ Belgium — whole-country wind ranking (country "BE") ═══════════════════════════════════════════════════════════════
+  {
+    slug: "storm-belgium", kind: "storm", country: "BE", wholeCountry: true, regionSlug: "belgium", regionEn: "Belgium", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Belgium — Live Wind Speeds",
+        label: "Belgium",
+        metaTitle: "Storms in Belgium — where the wind is strongest now",
+        metaDesc: "Wind in Belgium as measurement rather than forecast: the current speed in every ranked city, ordered strongest to calmest, with an hourly refresh.",
+        lead: (d) => d.city
+          ? `Listed in order of wind speed, Belgium's ${d.count} cities begin with ${d.city} at ${round(d.value!)} km/h. The hardest blows arrive with depressions sliding down the southern North Sea; the wind then runs inland up the Scheldt, and the bare High Fens plateau has nothing to break it. Every hour the list is built again.`
+          : "This ranking waits on the first wind measurements. Once they come through, Ostend, Bruges, Ghent and Brussels take their places by wind speed, with the exposed North Sea coast usually ahead of the sheltered interior.",
+      },
+    },
+  },
+  // ══ Belgium — whole-country pollen ranking (country "BE") ═════════════════════════════════════════════════════════════
+  {
+    slug: "pollen-belgium", kind: "pollen", country: "BE", wholeCountry: true, regionSlug: "belgium", regionEn: "Belgium", inSitemap: true,
+    copy: {
+      en: {
+        title: "Pollen in Belgium — Live Count Ranking",
+        label: "Belgium",
+        metaTitle: "Pollen in Belgium — the highest counts city by city",
+        metaDesc: "For hay fever sufferers in Belgium: live pollen loads city by city, showing whether the birch or grass season is peaking and where, updated hourly.",
+        lead: (d) => d.city
+          ? `At ${round(d.value!)} grains/m³, ${d.city} carries Belgium's heaviest pollen load right now. Birch and grass are the usual culprits, drifting off the Condroz farmland and the Sambre valley meadows before the Ardennes forests add their own. Counts for all ${d.count} cities are recalculated each hour.`
+          : "Is the pollen worse in the cities or out over the fields? As soon as the first counts come through, Namur, Charleroi, Mons, Leuven and others will be ranked from the heaviest load down.",
+      },
+    },
+  },
+  // ══ Hungary — whole-country heat ranking (country "HU") ═══════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-hungary", kind: "heat", country: "HU", wholeCountry: true, regionSlug: "hungary", regionEn: "Hungary", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Hungary — Live Heat Ranking",
+        label: "Hungary",
+        metaTitle: "Heatwave in Hungary — the hottest towns on the plain",
+        metaDesc: "Tracking the puszta heat: a live ranking of Hungary's biggest cities by current air temperature, useful for anyone working outdoors, sorted afresh every hour.",
+        lead: (d) => d.city
+          ? `As things stand, the top reading anywhere in Hungary is ${d.city}'s ${round(d.value!)} °C. Summer on the Great Plain works like this: the puszta bakes from the Tisza valley across the Kiskunság sands to the Hortobágy, with little shade and less breeze. This ranking of the country's ${d.count} hottest cities is redrawn hour by hour.`
+          : "Szeged, Kecskemét, Szolnok, Debrecen — the plain's big towns all lay claim to Hungary's hottest afternoons. This ranking will settle it by air temperature as soon as the first values come in.",
+      },
+    },
+  },
+  // ══ Hungary — whole-country wind ranking (country "HU") ═══════════════════════════════════════════════════════════════
+  {
+    slug: "storm-hungary", kind: "storm", country: "HU", wholeCountry: true, regionSlug: "hungary", regionEn: "Hungary", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Hungary — Live Wind Ranking",
+        label: "Hungary",
+        metaTitle: "Storms in Hungary — the windiest cities hour by hour",
+        metaDesc: "Where the wind bites hardest in Hungary: every major city ranked by current wind speed, from the Mátra ridges to the Danube, reordered each hour.",
+        lead: (d) => d.city
+          ? `${round(d.value!)} km/h at ${d.city} — nowhere in Hungary is windier this hour. The northwesterlies pour through the Danube gap onto the Kisalföld, and Lake Balaton's storm-warning lamps go on when squall lines cross the Bakony. All ${d.count} cities are checked and re-ranked every hour.`
+          : "Empty for now: the anemometers have not reported. Once they do, Győr, Sopron, Siófok, Budapest and others line up by wind speed, and the flat northwest of the country usually takes the top places.",
+      },
+    },
+  },
+  // ══ Slovakia — whole-country heat ranking (country "SK") ══════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-slovakia", kind: "heat", country: "SK", wholeCountry: true, regionSlug: "slovakia", regionEn: "Slovakia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Slovakia — Live Temperatures",
+        label: "Slovakia",
+        metaTitle: "Heatwave in Slovakia — where the heat peaks today",
+        metaDesc: "Live temperatures for Slovakia's largest cities, from the Žitný ostrov and the Váh valley to the Hornád basin, with the order refreshed on the hour.",
+        lead: (d) => d.city
+          ? `Slovakia's heat ranking opens with ${d.city} and a reading of ${round(d.value!)} °C. The Danubian Lowland around Hurbanovo and Komárno usually warms first, with the Eastern Slovak Lowland near the Bodrog close behind. Air temperature alone decides the order of the ${d.count} Slovak cities below, and it is settled again every hour.`
+          : "Heat in Slovakia belongs to the south: the Podunajská plain in the west, the Zemplín flats in the east. Once the hour's first values are published, Nitra, Nové Zámky, Trnava, Michalovce and Bratislava are ranked from the hottest down.",
+      },
+    },
+  },
+  // ══ Slovakia — whole-country fresh-snow ranking (country "SK") ════════════════════════════════════════════════════════
+  {
+    slug: "snow-slovakia", kind: "snow", country: "SK", wholeCountry: true, regionSlug: "slovakia", regionEn: "Slovakia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Fresh Snow in Slovakia — Live Ranking",
+        label: "Slovakia",
+        metaTitle: "Snow in Slovakia — which towns are due the most",
+        metaDesc: "A seven-day fresh-snow outlook for Slovakia, from the High Tatras and Orava down to the Spiš and Liptov towns, with totals recalculated each hour.",
+        lead: (d) => d.city
+          ? `The week ahead brings ${d.city} the country's deepest fresh fall: ${round(d.value!)} cm. Northerly flow piles snow into the Malá Fatra and the Low Tatras before the Hron valley sees its share. This seven-day outlook ranks Slovakia's ${d.count} snowiest cities, with the order worked out again every hour.`
+          : "No snow has been logged yet for the week ahead. Once the outlook fills in, this table puts Poprad, Ružomberok, Banská Bystrica, Žilina and Martin in order of the fresh snow due over the next seven days.",
+      },
+    },
+  },
+  // ══ Bulgaria — whole-country heat ranking (country "BG") ══════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-bulgaria", kind: "heat", country: "BG", wholeCountry: true, regionSlug: "bulgaria", regionEn: "Bulgaria", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Bulgaria — Live Heat Ranking",
+        label: "Bulgaria",
+        metaTitle: "Bulgaria heat ranking — where the country is hottest",
+        metaDesc: "Bulgaria's live heat ranking: which cities run hottest, from the Danubian Plain to the valleys south of Stara Planina, sorted afresh every hour.",
+        lead: (d) => d.city
+          ? `Across Bulgaria the heat tops out in ${d.city} — ${round(d.value!)} °C. The deepest heat usually pools along the Maritsa in the Upper Thracian Lowland and in the sheltered south-west near Sandanski, where Mediterranean air works up the Struma valley; the country's ${d.count} hottest cities follow, with hourly updates.`
+          : "Bulgarian heat is rarely spread evenly: the plains bake while the mountain towns hold back. When the first measurements come in, this ranking will order Plovdiv, Stara Zagora, Ruse, Haskovo and Sofia by temperature.",
+      },
+    },
+  },
+  // ══ Bulgaria — whole-country sea-temperature ranking (country "BG") ═══════════════════════════════════════════════════
+  {
+    slug: "sea-temperature-bulgaria", kind: "sea", country: "BG", wholeCountry: true, regionSlug: "bulgaria", regionEn: "Bulgaria", inSitemap: true,
+    copy: {
+      en: {
+        title: "Sea Temperature in Bulgaria — Live Ranking",
+        label: "Bulgaria",
+        metaTitle: "Black Sea bathing temperatures — Bulgaria's coast live",
+        metaDesc: "Sea temperatures for Bulgaria's Black Sea resorts, from Balchik in the north to Sozopol and the Strandzha shore, ranked warmest first with hourly readings.",
+        lead: (d) => d.city
+          ? `Sea temperatures on Bulgaria's coast are highest at ${d.city} today: ${round(d.value!)} °C. From the sheltered bays below Cape Kaliakra to the long strands of the Burgas Gulf, this live ranking covers the country's ${d.count} coastal cities and their bathing water, updated hour by hour.`
+          : "Black Sea bathing water warms slowly through spring and holds its heat into September. The moment readings are in, this page sorts Varna, Burgas, Nesebar, Pomorie and Primorsko by sea temperature.",
+      },
+    },
+  },
+  // ══ Serbia — whole-country heat ranking (country "RS") ════════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-serbia", kind: "heat", country: "RS", wholeCountry: true, regionSlug: "serbia", regionEn: "Serbia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Serbia — Live Temperatures",
+        label: "Serbia",
+        metaTitle: "Heatwave in Serbia — the hottest cities, live",
+        metaDesc: "A heat page for farmers, drivers and anyone working outdoors in Serbia: cities ordered by air temperature, hottest first, with the list rebuilt every hour.",
+        lead: (d) => d.city
+          ? `${d.city} is Serbia's hottest city this hour, at ${round(d.value!)} °C. The Pannonian plain of Vojvodina warms first, and the sheltered Velika Morava valley holds that heat well into the evening, so the two usually trade the lead. All ${d.count} cities are ranked by current air temperature, updated hourly.`
+          : "Does Serbia's heat settle over the Banat plain or along the Danube corridor today? The moment the first readings arrive, this live ranking will sort Novi Sad, Zrenjanin, Smederevo, Kragujevac and Niš by temperature.",
+      },
+    },
+  },
+  // ══ Serbia — whole-country air-quality ranking (country "RS") ═════════════════════════════════════════════════════════
+  {
+    slug: "air-quality-serbia", kind: "aqi", country: "RS", wholeCountry: true, regionSlug: "serbia", regionEn: "Serbia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Air Quality in Serbia — Live AQI Ranking",
+        label: "Serbia",
+        metaTitle: "Air quality in Serbia — the most polluted cities live",
+        metaDesc: "Serbia's smog in ranking form: coal and wood heating, valley inversions and the Kolubara lignite belt push the US AQI highest here, re-sorted every hour.",
+        lead: (d) => d.city
+          ? `The dirtiest air in Serbia right now hangs over ${d.city}, at a US AQI of ${round(d.value!)}. Household stoves, traffic through Belgrade and the power plants of the Kolubara basin all feed the haze, and on still winter nights the Timok and Zapadna Morava valleys keep it close to the ground. The ${d.count} cities below are re-ranked hourly.`
+          : "Belgrade, Valjevo, Užice, Bor and Pančevo take turns at the head of Serbia's pollution table, above all on windless nights in the heating season. Once the first measurements land, this page orders them by US AQI.",
+      },
+    },
+  },
+  // ══ Slovenia — whole-country heat ranking (country "SI") ══════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-slovenia", kind: "heat", country: "SI", wholeCountry: true, regionSlug: "slovenia", regionEn: "Slovenia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Slovenia — Hottest Cities Live",
+        label: "Slovenia",
+        metaTitle: "How hot is Slovenia right now — the live city ranking",
+        metaDesc: "Slovenia's heat, city by city: the Prekmurje plain and the lower Sava usually run hottest, the Alpine valleys least, and the list is re-ranked once an hour.",
+        lead: (d) => d.city
+          ? `Slovenia's heat is peaking in ${d.city} at ${round(d.value!)} °C. The Pannonian edge around the Mura and the Drava heats up first, and the low-lying Bela krajina basin in the south-east is rarely far behind; the table below covers Slovenia's ${d.count} hottest towns, and the order is redrawn every hour.`
+          : "In summer the Pannonian east of Slovenia usually outdoes the Alpine north-west by several degrees. With the first readings in, the list sorts Murska Sobota, Ptuj, Novo mesto, Maribor and Ljubljana by temperature.",
+      },
+    },
+  },
+  // ══ Slovenia — whole-country fresh-snow ranking (country "SI") ════════════════════════════════════════════════════════
+  {
+    slug: "snow-slovenia", kind: "snow", country: "SI", wholeCountry: true, regionSlug: "slovenia", regionEn: "Slovenia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Snowfall in Slovenia — Live Snow Ranking",
+        label: "Slovenia",
+        metaTitle: "Snow outlook for Slovenia — seven days, sorted live",
+        metaDesc: "Fresh snow expected across Slovenia over the next week, from the Karavanke and Pohorje to the Notranjska uplands, with the ranking updated every hour.",
+        lead: (d) => d.city
+          ? `${round(d.value!)} cm of fresh snow is forecast for ${d.city} over the coming seven days, more than anywhere else in Slovenia. Moist Adriatic air banks against the Julian Alps and the Kamnik–Savinja range, while the burja scours the Karst rim; the ${d.count} snowiest towns are listed below, and the list refreshes each hour.`
+          : "How much snow falls here is decided by altitude: valley towns can stay clear while the ridges above them fill in. The ranking fills as forecasts arrive, putting Jesenice, Kranj, Škofja Loka, Velenje and Celje in order of expected snowfall.",
+      },
+    },
+  },
+  // ══ Lithuania — whole-country cold ranking (country "LT") ═════════════════════════════════════════════════════════════
+  {
+    slug: "cold-snap-lithuania", kind: "cold", country: "LT", wholeCountry: true, regionSlug: "lithuania", regionEn: "Lithuania", inSitemap: true,
+    copy: {
+      en: {
+        title: "Cold Snap in Lithuania — Live Temperatures",
+        label: "Lithuania",
+        metaTitle: "Cold snap in Lithuania — the coldest cities, live",
+        metaDesc: "Live cold ranking for Lithuania: a plain look at which city holds the lowest reading, and how far inland frost sits below the shore, refreshed each hour.",
+        lead: (d) => d.city
+          ? `Cold runs deepest in ${d.city} just now: ${round(d.value!)} °C. Frost gathers first in the sheltered hollows of Dzūkija and along the middle Nemunas, where clear nights drain the warmth away, while the Curonian Spit and the western shore usually stay a few degrees milder. All ${d.count} cities are listed, and the table is rebuilt hourly.`
+          : "Inland Lithuania or the Baltic shore — where is the cold sharpest at this hour? As soon as the first readings land, this live ranking sorts Vilnius, Kaunas, Utena, Alytus and Klaipėda from the lowest temperature up.",
+      },
+    },
+  },
+  // ══ Latvia — whole-country cold ranking (country "LV") ════════════════════════════════════════════════════════════════
+  {
+    slug: "cold-snap-latvia", kind: "cold", country: "LV", wholeCountry: true, regionSlug: "latvia", regionEn: "Latvia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Cold Snap in Latvia — Live Cold Ranking",
+        label: "Latvia",
+        metaTitle: "Where Latvia is coldest right now — live city ranking",
+        metaDesc: "Built for anyone following a Latvian cold spell: a live table of the lowest urban readings in the country, re-sorted every hour as new observations arrive.",
+        lead: (d) => d.city
+          ? `In ${d.city} the mercury sits at ${round(d.value!)} °C, first on Latvia's cold table. The lowest readings tend to gather in the lake country of Latgale and along the Gauja valley, where still air settles overnight, while the open Baltic Sea keeps the Kurzeme coast milder. The full list of ${d.count} cities is updated at the top of every hour.`
+          : "Latvia's cold usually bites hardest well away from the sea — but where exactly, this hour? Once observations arrive, this ranking lines up Daugavpils, Rēzekne, Valmiera, Riga and Liepāja from coldest upward.",
+      },
+    },
+  },
+  // ══ Estonia — whole-country cold ranking (country "EE") ═══════════════════════════════════════════════════════════════
+  {
+    slug: "cold-snap-estonia", kind: "cold", country: "EE", wholeCountry: true, regionSlug: "estonia", regionEn: "Estonia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Cold Snap in Estonia — Live City Ranking",
+        label: "Estonia",
+        metaTitle: "Estonia cold snap — live ranking of the coldest cities",
+        metaDesc: "Haanja heights first, island coasts last: this page sets Estonia's cities side by side on current temperature and names the coldest, with hourly updates.",
+        lead: (d) => d.city
+          ? `No place in Estonia is colder right now than ${d.city}, where the air stands at ${round(d.value!)} °C. Frost pools in the inland hollows around Jõgeva and on the Haanja heights of the south-east, while Lake Peipus and the open sea slow the fall on either flank. ${d.count} cities are ranked, and the order is redrawn each hour.`
+          : "Estonia's lowest readings can turn up deep on the mainland or, less often, out on the islands. As soon as measurements come in, this ranking sorts Tartu, Narva, Võru, Kuressaare and Tallinn, coldest first.",
+      },
+    },
+  },
+  // ══ Bosnia and Herzegovina — whole-country air-quality ranking (country "BA") ═════════════════════════════════════════
+  {
+    slug: "air-quality-bosnia-herzegovina", kind: "aqi", country: "BA", wholeCountry: true, regionSlug: "bosnia-and-herzegovina", regionEn: "Bosnia and Herzegovina", inSitemap: true,
+    copy: {
+      en: {
+        title: "Air Quality in Bosnia and Herzegovina — Live AQI",
+        label: "Bosnia and Herzegovina",
+        metaTitle: "Air quality in Bosnia and Herzegovina — worst air live",
+        metaDesc: "A live US AQI ranking for Bosnia and Herzegovina, where winter inversions in the Bosna and Miljacka valleys decide which town breathes worst, hour by hour.",
+        lead: (d) => d.city
+          ? `Bosnia and Herzegovina's worst air this hour is in ${d.city} — a US AQI of ${round(d.value!)}. Cold air pools in the country's narrow valleys and caps them for days, trapping smoke from wood and coal stoves, the Tuzla and Kakanj power plants and steelworks traffic underneath. This table lists ${d.count} cities and is rebuilt on the hour.`
+          : "The Sarajevo inversion is the country's best-known air trap, yet Zenica, Kakanj, Lukavac and Tuzla often measure worse. As soon as sensors report, this page ranks them by US AQI, dirtiest air at the top.",
+      },
+    },
+  },
+  // ══ Bosnia and Herzegovina — whole-country heat ranking (country "BA") ════════════════════════════════════════════════
+  {
+    slug: "heatwave-bosnia-herzegovina", kind: "heat", country: "BA", wholeCountry: true, regionSlug: "bosnia-and-herzegovina", regionEn: "Bosnia and Herzegovina", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Bosnia and Herzegovina — Live Heat",
+        label: "Bosnia and Herzegovina",
+        metaTitle: "Heat in Bosnia and Herzegovina — the hottest towns now",
+        metaDesc: "Live temperature ranking for Bosnia and Herzegovina, from the Neretva valley and the Herzegovinian karst to the Sava lowland in the north, recalculated hourly.",
+        lead: (d) => d.city
+          ? `Right now ${d.city} is out in front of Bosnia and Herzegovina's heat ranking at ${round(d.value!)} °C. Herzegovina takes the brunt of it: the Neretva valley and the bare karst around it absorb the sun all day, and the jugo carries warm Adriatic air inland. ${d.count} towns are listed here, in a new order each hour.`
+          : "Mostar and Čapljina, low in the Neretva valley, are the usual front-runners, with Trebinje, Bijeljina and Banja Luka close behind. Once readings come in, this live ranking sorts the country's towns by temperature.",
+      },
+    },
+  },
+  // ══ Cyprus — whole-country heat ranking (country "CY") ════════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-cyprus", kind: "heat", country: "CY", wholeCountry: true, regionSlug: "cyprus", regionEn: "Cyprus", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Cyprus — Live Temperatures",
+        label: "Cyprus",
+        metaTitle: "Heatwave in Cyprus — the hottest towns ranked live",
+        metaDesc: "Which Cypriot towns get relief from the afternoon sea breeze and which sit out the heat without it — live temperatures, hottest first, with an hourly re-sort.",
+        lead: (d) => d.city
+          ? `Cyprus reaches ${round(d.value!)} °C in ${d.city} this hour, the highest reading on the island. Heat banks up on the Mesaoria plain around Nicosia, hemmed in by the Troodos massif and the Kyrenia range, and slackens only where the shore lets sea air through; the ranking covers ${d.count} towns, with a fresh sort published every hour.`
+          : "The table stays empty until the first temperatures are published. After that, Nicosia, Strovolos, Lakatamia and Aradippou are ordered hottest first, and the inland municipalities usually outrank anywhere on the coast.",
+      },
+    },
+  },
+  // ══ Cyprus — whole-country sea-temperature ranking (country "CY") ═════════════════════════════════════════════════════
+  {
+    slug: "sea-temperature-cyprus", kind: "sea", country: "CY", wholeCountry: true, regionSlug: "cyprus", regionEn: "Cyprus", inSitemap: true,
+    copy: {
+      en: {
+        title: "Sea Temperature in Cyprus — Live Ranking",
+        label: "Cyprus",
+        metaTitle: "Sea Temperature in Cyprus — the warmest bathing water live",
+        metaDesc: "Live sea-surface ranking for Cyprus: how warm the Mediterranean is at each resort, from the southern shore to the western bays, with a fresh sort every hour.",
+        lead: (d) => d.city
+          ? `The Mediterranean is warmest off ${d.city} at ${round(d.value!)} °C. Bathing water along the sheltered southern shore tends to hold its heat longest, while the northerly meltemi can churn the exposed bays towards Chrysochou; ${d.count} coastal towns are ranked here, re-sorted every hour.`
+          : "How warm is the Mediterranean around Cyprus today — the southern resorts or the western bays? Once the first readings come in, this ranking places Limassol, Larnaca, Ayia Napa, Protaras and Paphos in order of sea temperature.",
+      },
+    },
+  },
+  // ══ Albania — whole-country heat ranking (country "AL") ═══════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-albania", kind: "heat", country: "AL", wholeCountry: true, regionSlug: "albania", regionEn: "Albania", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Albania — Live Temperature Ranking",
+        label: "Albania",
+        metaTitle: "Heatwave in Albania — city temperatures, hottest first",
+        metaDesc: "How far the Adriatic lowlands outrun the Korçë plateau on a hot Albanian day: every city ordered by its latest reading, re-ranked as each hour's data lands.",
+        lead: (d) => d.city
+          ? `Heat is most intense in ${d.city} this hour — ${round(d.value!)} °C, the highest reading anywhere in Albania. It concentrates in the western river valleys, the lower Vjosa and the Osum around Berat, while the Dibra highlands and the Albanian Alps stay well behind. ${d.count} cities appear below, the list rewritten every hour.`
+          : "Which corner of Albania bakes hardest — the Myzeqe lowlands or the Elbasan basin along the Shkumbin? When the first values arrive, this ranking sorts Tirana, Durrës, Fier, Elbasan and Shkodër by temperature.",
+      },
+    },
+  },
+  // ══ North Macedonia — whole-country air-quality ranking (country "MK") ════════════════════════════════════════════════
+  {
+    slug: "air-quality-north-macedonia", kind: "aqi", country: "MK", wholeCountry: true, regionSlug: "north-macedonia", regionEn: "North Macedonia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Air Quality in North Macedonia — Live AQI",
+        label: "North Macedonia",
+        metaTitle: "Air quality in North Macedonia — the worst air, live",
+        metaDesc: "Wood stoves, an ageing car fleet and lignite burning shape North Macedonia's winter air: this page ranks the country's cities by US AQI, redone each hour.",
+        lead: (d) => d.city
+          ? `Where the mountains close in, the air stops moving: ${d.city} now reads a US AQI of ${round(d.value!)}, the highest in North Macedonia. The Skopje basin, the Polog valley at Tetovo and the Pelagonia plain all work as bowls, holding a still winter day's smoke in place. ${d.count} cities are compared here, and every new hour resets the order.`
+          : "Between November and February, Tetovo, Skopje, Bitola, Kičevo and Kumanovo trade places at the top of the country's smog table. When the first readings arrive, this page will order them by US AQI.",
+      },
+    },
+  },
+  // ══ North Macedonia — whole-country heat ranking (country "MK") ═══════════════════════════════════════════════════════
+  {
+    slug: "heatwave-north-macedonia", kind: "heat", country: "MK", wholeCountry: true, regionSlug: "north-macedonia", regionEn: "North Macedonia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in North Macedonia — Live Heat Ranking",
+        label: "North Macedonia",
+        metaTitle: "Heatwave in North Macedonia — hottest towns, live",
+        metaDesc: "Where North Macedonia's heat peaks — the Vardar corridor near the Greek border or the Strumica basin — set out as a live temperature list refreshed each hour.",
+        lead: (d) => d.city
+          ? `Heat gathers first in the Vardar corridor, and today ${d.city} leads it at ${round(d.value!)} °C. Warm Aegean air pushes up the valley past Gevgelija and Demir Kapija and spills into the Strumica basin, while the Šar range and the shores of Lake Ohrid stay noticeably cooler. The country's ${d.count} hottest towns are listed here, hour by hour.`
+          : "The lowlands of the lower Vardar and the Strumica basin are where the country bakes: expect Gevgelija, Valandovo, Demir Kapija, Kavadarci and Veles near the top once the live ranking has readings to sort.",
+      },
+    },
+  },
+  // ══ Belarus — whole-country cold ranking (country "BY") ═══════════════════════════════════════════════════════════════
+  {
+    slug: "cold-snap-belarus", kind: "cold", country: "BY", wholeCountry: true, regionSlug: "belarus", regionEn: "Belarus", inSitemap: true,
+    copy: {
+      en: {
+        title: "Cold Snap in Belarus — Coldest Cities Live",
+        label: "Belarus",
+        metaTitle: "Cold snap in Belarus — live temperature ranking",
+        metaDesc: "Belarus has no coast to soften a cold spell: this live table ranks its cities by current temperature, coldest at the top, and is kept current hour by hour.",
+        lead: (d) => d.city
+          ? `Belarus is coldest in ${d.city} at present — ${round(d.value!)} °C. Deep in the continental interior, the country chills from the northern lakelands down the Dnieper basin to the Pripyat marshes of Polesia, and the Belarusian Ridge lifts the centre higher and colder still. ${d.count} cities are ranked, and every hour brings a fresh sort.`
+          : "Which Belarusian city is holding the country's lowest reading this hour? Once the first observations come through, this table ranks Minsk, Vitebsk, Gomel, Mogilev and Brest, with the deepest reading at the top.",
+      },
+    },
+  },
+  // ══ Moldova — whole-country heat ranking (country "MD") ═══════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-moldova", kind: "heat", country: "MD", wholeCountry: true, regionSlug: "moldova", regionEn: "Moldova", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Moldova — Live Heat Ranking",
+        label: "Moldova",
+        metaTitle: "Heatwave in Moldova — town-by-town temperatures live",
+        metaDesc: "Moldova's towns ranked by live air temperature, hottest first: one to check before a day in the vineyards and fields of the Prut valley, compiled afresh hourly.",
+        lead: (d) => d.city
+          ? `Moldova's highest temperature this hour, ${round(d.value!)} °C, belongs to ${d.city}. The Bugeac steppe in the far south dries out and heats up first, with the lower Nistru close behind, so the north holds the milder end of the scale. The ${d.count} towns below are sorted by their latest reading, the standings changing with every hourly update.`
+          : "Wooded Codri country in the middle of Moldova runs a degree or two behind the open farmland around it, so Chișinău seldom leads. When readings begin arriving, Bălți, Cahul, Comrat and Soroca join it in temperature order.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────
@@ -5687,7 +6258,7 @@ export function bundeslandLocalePredicate(slug: string): (lang: string) => boole
 // European countries whose per-country rankings roll up into the Europe-wide national topic OF THE
 // SAME METRIC (heatwave-europe, cold-snap-europe, …). Not every metric has a Europe-wide national
 // topic — see KIND_EU_NATIONAL. Non-European countries interlink via siblingBundesland instead.
-const EUROPE_HEAT_ROLLUP = new Set(["DE", "NL", "IT", "ES", "PT", "LU", "FR", "GR", "HR", "CH", "LI", "GB", "IE", "DK", "MT", "SE", "NO", "FI", "IS"]);
+const EUROPE_HEAT_ROLLUP = new Set(["DE", "NL", "IT", "ES", "PT", "LU", "FR", "GR", "HR", "CH", "LI", "GB", "IE", "DK", "MT", "SE", "NO", "FI", "IS", "PL", "UA", "RO", "CZ", "BE", "HU", "SK", "BG", "RS", "SI", "LT", "LV", "EE", "BA", "CY", "AL", "MK", "BY", "MD"]);
 
 /** Continent bucket per whole-country ISO-2 — groups the whole-country heat cluster so a topic links
  *  to its own continent's rankings first (the "national heat rankings" onward tier stays legible as
@@ -5696,6 +6267,7 @@ const WC_CONTINENT: Record<string, string> = {
   TN: "africa", MA: "africa", DZ: "africa", EG: "africa", ZA: "africa", NA: "africa", BW: "africa", ZW: "africa",
   QA: "gulf", KW: "gulf", SA: "gulf", BH: "gulf", AE: "gulf", OM: "gulf", IQ: "gulf",
   IT: "europe", ES: "europe", PT: "europe", LU: "europe", FR: "europe", GR: "europe", HR: "europe", CH: "europe",
+  PL: "europe", UA: "europe", RO: "europe", CZ: "europe", BE: "europe", HU: "europe", SK: "europe", BG: "europe", RS: "europe", SI: "europe", LT: "europe", LV: "europe", EE: "europe", BA: "europe", CY: "europe", AL: "europe", MK: "europe", BY: "europe", MD: "europe",
   LI: "europe", GB: "europe", IE: "europe", DK: "europe", MT: "europe", RU: "europe", TR: "europe",
   SE: "europe", NO: "europe", FI: "europe", IS: "europe", AT: "europe",
   CA: "americas", BR: "americas", AR: "americas", PE: "americas", MX: "americas", US: "americas", CL: "americas",
