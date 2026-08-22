@@ -2,6 +2,8 @@
 
 import { useLocale } from "@/lib/i18n";
 import { bundeslandCopy, getBundeslandTopic } from "@/lib/seo/bundesland-news";
+import { METRIC_CFG, type NewsMetric } from "@/lib/seo/news-metrics";
+import { NewsFreshness } from "@/components/seo/NewsFreshness";
 
 export type NewsTopic =
   | "weather"
@@ -199,7 +201,15 @@ Object.assign(NEWS_I18N["storm-germany"], {
   vi: { title: "Bão ở Đức — Gió & mưa trực tiếp", lead: (d: NewsLead) => d.city ? `Thành phố gió mạnh nhất nước Đức hiện nay là ${d.city} với ${round(d.value!)} km/h. Dưới đây là bảng xếp hạng gió & mưa trực tiếp trên ${d.count} thành phố Đức, cập nhật hằng giờ.` : "Theo dõi thời tiết giông bão khắp nước Đức — những thành phố gió mạnh nhất và mưa nhiều nhất ngay lúc này, trực tiếp và cập nhật hằng giờ." },
 });
 
-export function NewsHeader({ topic, lead, lang }: { topic: NewsTopic | string; lead: NewsLead; lang?: string }) {
+export function NewsHeader({ topic, lead, lang, metric, generatedAt }: {
+  topic: NewsTopic | string;
+  lead: NewsLead;
+  lang?: string;
+  /** Drives the leader figure's colour and unit; omitted on the topic hub, which ranks nothing. */
+  metric?: NewsMetric;
+  /** When the ranking below was fetched — surfaced as the page's freshness stamp. */
+  generatedAt?: number;
+}) {
   // `lang` (passed by the /<lang> SEO twin) forces SSR into that language for crawlers; without it
   // (the English root) we localize to the app language on the client via useLocale.
   const { locale } = useLocale();
@@ -211,10 +221,26 @@ export function NewsHeader({ topic, lead, lang }: { topic: NewsTopic | string; l
   const entry: Entry = bl
     ? { title: bundeslandCopy(bl, code).title, lead: (d: NewsLead) => bundeslandCopy(bl, code).lead(d) }
     : t[code] ?? t.en ?? NEWS_I18N.weather.en;
+  // The leader is the whole point of the page, and until now it appeared only as prose inside the
+  // lead and then again as row 1 of the table. Showing it as a figure needs no new copy: the h1 and
+  // the lead directly above it already say what is being ranked, so a label would only repeat them.
+  const cfg = metric ? METRIC_CFG[metric] : null;
+  const showLeader = cfg && lead.city != null && lead.value != null;
   return (
     <header>
-      <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{entry.title}</h1>
+      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{entry.title}</h1>
+        {generatedAt != null && <NewsFreshness ts={generatedAt} className="mt-1 shrink-0" />}
+      </div>
       <p className="mt-2 text-sm text-ink-soft">{entry.lead(lead)}</p>
+      {showLeader && (
+        <p className="mt-3 inline-flex items-baseline gap-2.5 rounded-2xl glass px-4 py-2">
+          <span className="text-sm font-medium text-ink">{lead.city}</span>
+          <span className="tnum text-xl font-semibold leading-none" style={{ color: cfg.color(lead.value!) }}>
+            {cfg.fmt(lead.value!)}
+          </span>
+        </p>
+      )}
     </header>
   );
 }

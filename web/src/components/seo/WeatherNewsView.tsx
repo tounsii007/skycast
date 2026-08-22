@@ -445,7 +445,13 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
         <span className="text-ink-soft">{p("news.crumb")}</span>
       </nav>
 
-      <NewsHeader topic={slug} lang={heroLang} lead={ranked[0] ? { city: ranked[0].name, value: ranked[0].value, count: ranked.length } : {}} />
+      <NewsHeader
+        topic={slug}
+        lang={heroLang}
+        lead={ranked[0] ? { city: ranked[0].name, value: ranked[0].value, count: ranked.length } : {}}
+        metric={metric}
+        generatedAt={ranked.length ? Date.parse(nowIso) : undefined}
+      />
 
       {metric && ranked.length >= 3 && (
         <NewsDistribution
