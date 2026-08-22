@@ -79,6 +79,14 @@ export async function UvIndex({ city, lang, slug }: { city: City; lang: PageLang
     time: data.peakTime ?? "—",
   });
 
+  // Values for the two chart captions. Both say something the tiles above do not: how much
+  // cloud is taking off today, and how far the week ahead spreads. Chart captions were the
+  // weakest measured surface on the site — 1 of 6 carried any number at all.
+  const clearPeak = Math.max(0, ...data.todayHours.map((h) => h.uvClear ?? 0));
+  const dayRank = [...data.days.slice(0, 7)].filter((d) => d.uvMax != null).sort((x, y) => (x.uvMax ?? 0) - (y.uvMax ?? 0));
+  const weakDay = dayRank[0];
+  const strongDay = dayRank[dayRank.length - 1];
+
   // Gauge scale: WHO bands sit at 0/3/6/8/11; show up to 12 (11+ = extreme).
   const SCALE = 12;
   const barGradient = `linear-gradient(90deg, ${ACCENTS.good} 0%, ${ACCENTS.good} 20%, ${ACCENTS.mod} 33%, ${ACCENTS.warn} 55%, ${ACCENTS.bad} 75%, ${ACCENTS.extreme} 92%, ${ACCENTS.extreme} 100%)`;
@@ -244,7 +252,7 @@ export async function UvIndex({ city, lang, slug }: { city: City; lang: PageLang
       {hrs.length >= 4 && (
         <section className="rounded-3xl glass p-5" aria-label={p("todayHeading")}>
           <h2 className="mb-1 text-sm font-semibold text-ink">{p("todayHeading")}</h2>
-          <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("todayNote")}</p>
+          <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("todayNote", { city: cityName, peak: n(data.peakUv, 1), clear: n(clearPeak || null, 1) })}</p>
           <ScrubOverlay ariaLabel={p("todayHeading")} cols={curveCols}>
             <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" style={{ height: "8.5rem" }} preserveAspectRatio="none" role="img" aria-hidden="true">
               <defs>
@@ -271,7 +279,7 @@ export async function UvIndex({ city, lang, slug }: { city: City; lang: PageLang
       {days.length >= 2 && (
         <section className="rounded-3xl glass p-5" aria-label={p("outlookHeading")}>
           <h2 className="mb-1 text-sm font-semibold text-ink">{p("outlookHeading")}</h2>
-          <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("outlookNote")}</p>
+          <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("outlookNote", { city: cityName, lowUv: n(weakDay?.uvMax ?? null, 1), lowDay: weakDay ? wd(weakDay.date) : "—", hiUv: n(strongDay?.uvMax ?? null, 1), hiDay: strongDay ? wd(strongDay.date) : "—" })}</p>
           <ScrubOverlay
             ariaLabel={p("outlookHeading")}
             cols={days.map((day, i) => ({
