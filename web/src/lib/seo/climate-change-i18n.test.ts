@@ -118,15 +118,18 @@ describe("climate sub-pages carry per-city context prose", () => {
   const cityOf = (name: string, cc = "DE") =>
     ({ name, countryCode: cc, lat: 52.5, lon: 13.4, pop: 100000 }) as unknown as City;
 
-  it("uses all four variants across a realistic set of cities", () => {
+  it("uses every context variant across a realistic set of cities", () => {
     for (const seg of SEGS) {
+      // Count from the DICTIONARY, like the sweep below it: the pool grew from 4 to 8, and a
+      // literal 4 here asserts the wrong thing the moment it changes.
+      const want = EN_DICT[SEG_KEY[seg]].context.length;
       const seen = new Set<string>();
-      for (let i = 0; i < 200; i++) {
+      for (let i = 0; i < 400; i++) {
         const c = buildContent(seg, cityOf(`City${i}`), "Germany", proj, EN_DICT, "en");
         // Strip the interpolated values so what is compared is the VARIANT, not the numbers.
         seen.add(c.context.replace(/[\d.,+−%°]+/g, "#").replace(/City\d+/g, "§"));
       }
-      expect(seen.size, `${seg}: not every context variant is reachable`).toBe(4);
+      expect(seen.size, `${seg}: not every context variant is reachable`).toBe(want);
     }
   });
 
