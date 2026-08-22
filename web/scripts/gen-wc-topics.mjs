@@ -88,13 +88,14 @@ const close = "\n];\n\n// ── Full-locale merge";
 if (!src.includes(close)) throw new Error("could not locate the end of BUNDESLAND_TOPICS");
 src = src.replace(close, `\n${entries.trimEnd()}\n];\n\n// ── Full-locale merge`);
 
-// 2. Register new ISO-2 codes on the `country` union (appended as one line per batch).
+// 2. Register new ISO-2 codes on the `country` union (appended as one line per batch). The union is
+// located by its shape rather than by a fixed tail line, because every batch adds one.
 const newCcs = [...new Set(slugs.map((s) => batch[s].country))].filter((cc) => !new RegExp(`\\| "${cc}"`).test(src));
 if (newCcs.length) {
-  const anchor = `    | "AU" | "JP" | "IN" | "CN" | "SE" | "NO" | "FI" | "IS" | "KZ" | "ID" | "PH" | "AT" | "PK" | "TH" | "IR" | "NZ" | "CL";`;
-  if (!src.includes(anchor)) throw new Error("could not locate the country union tail");
+  const union = src.match(/(  country\?:\n(?:    \| "[A-Z]{2}"(?: \| "[A-Z]{2}")*\n)*    \| "[A-Z]{2}"(?: \| "[A-Z]{2}")*);/);
+  if (!union) throw new Error("could not locate the country union");
   const line = newCcs.map((cc) => `"${cc}"`).join(" | ");
-  src = src.replace(anchor, `${anchor.slice(0, -1)}\n    | ${line};`);
+  src = src.replace(union[0], `${union[1]}\n    | ${line};`);
 }
 
 // 3. WC_CONTINENT bucket for the onward-link cluster.
