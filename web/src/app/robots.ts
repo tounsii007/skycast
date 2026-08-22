@@ -99,7 +99,15 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/search"],
+        // /search carries robots: { index:false } — but a URL blocked here is never FETCHED, so
+        // that noindex could not be read, and a blocked-but-linked URL is exactly the state Google
+        // indexes URL-only. Blocking and noindexing the same URL are alternatives, not partners.
+        // What actually needed blocking was the QUERY space (/search?q=…, one URL per term), not
+        // the page itself — so the bare path is now crawlable and its noindex is finally honoured.
+        // "?" is a literal in robots.txt (only * and $ are special), and the /*/search? form covers
+        // the localized twins, which the old "/search" prefix never matched in the first place.
+        disallow: ["/api/", "/search?", "/*/search?"],
+
       },
       {
         userAgent: AI_CRAWLERS,
