@@ -29,7 +29,7 @@ import { WHOLE_COUNTRY_EXTRA } from "./bundesland-news-extra-locales";
 
 export type BundeslandKind =
   | "heat" | "storm" | "aqi" | "cold" | "rain" | "snow" | "uv" | "pollen" | "mugginess" | "warmNight" | "feels"
-  | "sea" | "sun" | "fire" | "drought" | "windChill" | "frost" | "fog";
+  | "sea" | "sun" | "fire" | "drought" | "windChill" | "frost" | "fog" | "dust";
 
 /** Maps a topic's kind to the NewsMetric that drives its ranking direction, value format, colour band
  *  and alarm threshold (news-metrics.ts). "storm" ranks wind; every other kind is its own metric. */
@@ -37,6 +37,9 @@ export const BUNDESLAND_METRIC: Record<BundeslandKind, NewsMetric> = {
   heat: "heat", cold: "cold", storm: "wind", aqi: "aqi", rain: "rain", snow: "snow",
   uv: "uv", pollen: "pollen", mugginess: "mugginess", warmNight: "warmNight", feels: "feels",
   sea: "sea", sun: "sun", fire: "fire", drought: "drought", windChill: "windChill", frost: "frost", fog: "fog",
+  // Desert-dust concentration (CAMS), not total PM10 — the same metric the Europe-wide Saharan-dust
+  // topic ranks on, and what the Harmattan and the Saharan dust storms are actually made of.
+  dust: "dust",
 };
 
 /** Locales a topic may author natively; every other language falls back to `en`. German states ship
