@@ -44,3 +44,9 @@ screeshots/
 # Regenerated from events.ts by scripts/event-source-chunks.ts — the translators' input, not a source.
 web/content/event-source/
 web/content/event-copy-report.json
+
+# Written by deploy/vps-update.sh into the compose dir, which IS this checkout. The script's own
+# Preflight aborts on a dirty tree, so without this line every successful deploy blocked the NEXT
+# one — hit on 22.08.2026: "ABORT: working tree is not clean — ?? build.log", from a build that
+# had finished with BUILD_EXIT=0 hours earlier.
+build.log
