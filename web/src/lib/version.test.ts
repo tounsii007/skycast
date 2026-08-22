@@ -33,4 +33,24 @@ describe("app version", () => {
       expect(n, s).toBeLessThanOrEqual(99);
     }
   });
+
+  it("bumping the app version leaves every dependency's version alone", () => {
+    // The three guards above check the four app-version fields agree with each other. Nothing
+    // checked that a bump touched ONLY those four — and a blind global replace of the old version
+    // string in package-lock.json rewrites any dependency whose own version happens to match.
+    // Measured 22.08.2026: node_modules/lucide-react had been dragged from its real 1.21.0 to
+    // 1.21.2 by the v1.21.1 and v1.21.2 bumps, while its resolved tarball and integrity hash still
+    // pointed at 1.21.0. It only started colliding once the app reached the 1.21.x series.
+    //
+    // Every locked entry states its version twice — the "version" field and the version embedded
+    // in the "resolved" tarball URL — so they are each other's checksum.
+    const lock = JSON.parse(readFileSync(new URL("../../package-lock.json", import.meta.url), "utf8"));
+    const mismatched: string[] = [];
+    for (const [path, entry] of Object.entries(lock.packages as Record<string, { version?: string; resolved?: string }>)) {
+      if (!path || !entry.resolved || !entry.version) continue;
+      const m = String(entry.resolved).match(/\/-\/.+-(\d+\.\d+\.\d+[^/]*)\.tgz$/);
+      if (m && m[1] !== entry.version) mismatched.push(`${path}: states ${entry.version}, tarball is ${m[1]}`);
+    }
+    expect(mismatched).toEqual([]);
+  });
 });
