@@ -8,6 +8,7 @@ import { VERTICAL_CONTEXT_DATA } from "./city-vertical-context-locales";
 import { TRANSLATION_LANGS } from "./i18n-seo";
 import { sunGeometry } from "./place-sun-geometry";
 import { localizedSummerMonths } from "./city-page-locales";
+import { localizedCity } from "@/lib/place-i18n";
 
 const LANGS = ["en", ...TRANSLATION_LANGS] as const;
 /** Every view the English dictionary defines — derived rather than listed, so a view added to the
@@ -223,5 +224,43 @@ describe("city vertical context — sun geometry prose", () => {
       }
     }
     expect(bad.slice(0, 8)).toEqual([]);
+  });
+
+  it("writes the reader's spelling of the city, never the raw one", () => {
+    // The surrounding view localizes its heading and breadcrumb through localizedCity, so a
+    // paragraph interpolating the raw name put two spellings of one city on the same screen.
+    // Measured live on 22.08.2026 the German /de/air-quality page headed "Luftqualität in Peking"
+    // went on to say "die Zirkulation, die Beijing durchspült" — and Schanghai, Warschau, Rom,
+    // Mailand and Kopenhagen were wrong the same way, twice per paragraph in two of the variants.
+    const CASES: [string, number, string, string][] = [
+      ["Beijing", 39.9, "Peking", "CN"],
+      ["Shanghai", 31.2, "Schanghai", "CN"],
+      ["Rome", 41.9, "Rom", "IT"],
+      ["Warsaw", 52.2, "Warschau", "PL"],
+      ["Copenhagen", 55.7, "Kopenhagen", "DK"],
+      ["Milan", 45.5, "Mailand", "IT"],
+    ];
+    const bad: string[] = [];
+    for (const [raw, lat, , cc] of CASES) {
+      for (const v of VIEWS) {
+        const t = cityVerticalContext(v, "de", { name: raw, lat, countryCode: cc })!;
+        if (t.includes(raw)) bad.push(`${v}/${raw}: ${t.slice(0, 90)}`);
+      }
+    }
+    expect(bad.slice(0, 5)).toEqual([]);
+    // …and the exonym really does reach the prose — the exact sentence that was wrong live.
+    expect(cityVerticalContext("air", "de", { name: "Beijing", lat: 39.9, countryCode: "CN" }))
+      .toContain("Peking");
+  });
+
+  it("leaves a name that has no exonym exactly as it was given", () => {
+    // Ski resorts, beaches and surf breaks pass their own name through the same {city} slot, and
+    // the exonym table has no entry for them — localizing has to be a no-op there, not a mangle.
+    for (const name of ["Zermatt", "Praia da Rocha", "Uluwatu", "Marburg an der Lahn"]) {
+      expect(localizedCity(name, "de"), name).toBe(name);
+    }
+    // …and a view that does interpolate the name still prints it verbatim.
+    expect(cityVerticalContext("ski", "de", { name: "Zermatt", lat: 46.0, countryCode: "CH" }))
+      .toContain("Zermatt");
   });
 });

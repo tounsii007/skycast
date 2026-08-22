@@ -24,6 +24,7 @@ import { sunGeometry, solsticeMonthName, windBelt } from "./place-sun-geometry";
 import { localizedLatitude, localizedSummerMonths } from "./city-page-locales";
 import { BCP47, type PageLang } from "./i18n-seo";
 import { latinNumber } from "./latin-number";
+import { localizedCity } from "@/lib/place-i18n";
 import { VERTICAL_CONTEXT_DATA } from "./city-vertical-context-locales";
 
 /** The views this paragraph is written for. The last three are CURATED-ENTITY pages rather than
@@ -144,7 +145,15 @@ export function cityVerticalContext(
   const maxDay = Math.round(g.maxDaylightHours * 10) / 10;
   const minDay = Math.round(g.minDaylightHours * 10) / 10;
   const vars: Record<string, string> = {
-    city: place.name,
+    // The name the READER sees on this page, not the raw one. The surrounding view localizes its
+    // heading and breadcrumb through localizedCity, so a paragraph interpolating place.name put a
+    // second, foreign spelling of the same city into the same screen: measured live on 22.08.2026
+    // the German /de/air-quality page for Peking said "die Zirkulation, die Beijing durchspült",
+    // and Schanghai, Warschau, Rom, Mailand and Kopenhagen were all wrong the same way — twice in
+    // one paragraph for two of the variants. Localizing HERE rather than at the 19 call sites is
+    // what stops the two spellings drifting apart again. Places with no exonym come back unchanged,
+    // so resort, beach and surf-break names are untouched.
+    city: localizedCity(place.name, lang),
     lat: localizedLatitude(lang, place.lat),
     maxElev: num(lang, Math.round(g.maxNoonElevation), 0),
     eqElev: num(lang, Math.round(g.equinoxNoonElevation), 0),
@@ -155,5 +164,8 @@ export function cityVerticalContext(
     summerMonths: localizedSummerMonths(lang, place.lat) ?? "",
     swing: num(lang, maxDay - minDay, 1),
   };
+  // Hashed on the RAW name on purpose: the variant a place gets must be the same in all 34
+  // languages, and localizedCity would otherwise hand German and English different sentences for
+  // the same city.
   return fill(pool[hash(`${place.name}|${place.countryCode ?? ""}|${view}`) % pool.length], vars);
 }
