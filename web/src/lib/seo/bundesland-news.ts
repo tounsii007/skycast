@@ -85,7 +85,9 @@ export interface BundeslandTopic {
     | "BR" | "AR" | "PE" | "MX"
     | "AU" | "JP" | "IN" | "CN" | "SE" | "NO" | "FI" | "IS" | "KZ" | "ID" | "PH" | "AT" | "PK" | "TH" | "IR" | "NZ" | "CL"
     | "PL" | "UA" | "RO" | "CZ" | "BE" | "HU" | "SK" | "BG" | "RS" | "SI" | "LT" | "LV" | "EE" | "BA" | "CY" | "AL" | "MK" | "BY" | "MD"
-    | "KR" | "VN" | "MY" | "SG" | "TW" | "HK" | "BD" | "LK" | "NP" | "MN" | "MM" | "KH" | "UZ" | "AF";
+    | "KR" | "VN" | "MY" | "SG" | "TW" | "HK" | "BD" | "LK" | "NP" | "MN" | "MM" | "KH" | "UZ" | "AF"
+    | "NG" | "KE" | "ET" | "GH" | "TZ" | "UG" | "SN" | "CI" | "CM" | "AO" | "MZ" | "ZM" | "SD" | "LY"
+    | "IL" | "JO" | "LB" | "SY";
   /** When true the ranking spans the WHOLE country (topCitiesOf) instead of one admin1 region —
    *  for a country-level topic like Tunisia. `regionSlug` is then unused. */
   wholeCountry?: boolean;
@@ -6629,6 +6631,441 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Nigeria — whole-country heat ranking (country "NG") ═══════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-nigeria", kind: "heat", country: "NG", wholeCountry: true, regionSlug: "nigeria", regionEn: "Nigeria", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Nigeria — Live Temperatures",
+        label: "Nigeria",
+        metaTitle: "Heatwave in Nigeria — the hottest cities right now",
+        metaDesc: "Live heat ranking for Nigeria: which big city is warmest at this hour, from the Sokoto-Rima plains to the Benue valley, re-sorted at the top of every hour.",
+        lead: (d) => d.city
+          ? `Nigeria's heat peaks in ${d.city} at ${round(d.value!)} °C. From the dry Sokoto-Rima plains of the far north-west across to the broad Benue valley in the east, this live table ranks the country's ${d.count} hottest cities by current air temperature, and it refreshes each hour.`
+          : "Which Nigerian city holds the highest temperature at this hour — the far north-west, or the confluence lowlands? Once the first readings arrive, this table ranks Sokoto, Birnin Kebbi, Yola and Lokoja by air temperature.",
+      },
+    },
+  },
+  // ══ Nigeria — whole-country dust ranking (country "NG") ═══════════════════════════════════════════════════════════════
+  {
+    slug: "harmattan-dust-nigeria", kind: "dust", country: "NG", wholeCountry: true, regionSlug: "nigeria", regionEn: "Nigeria", inSitemap: true,
+    copy: {
+      en: {
+        title: "Harmattan Dust in Nigeria — Live Tracker",
+        label: "Nigeria",
+        metaTitle: "Harmattan dust in Nigeria — where the haze is thickest",
+        metaDesc: "Desert-dust ranking for northern Nigeria in harmattan season: where the Saharan haze hangs thickest from December to February, with hourly updates.",
+        lead: (d) => d.city
+          ? `Right now the thickest harmattan dust in Nigeria sits over ${d.city}, at ${round(d.value!)} µg/m³. Carried south off the Sahara between December and February, the haze can dull the sun for days across Katsina, the Lake Chad basin and the Jos Plateau. This live table ranks ${d.count} cities by dust load, hour by hour.`
+          : "The harmattan can hold the Nigerian north under a grey sky for days at a stretch. Once model output lands, this page orders Kano, Maiduguri, Jos and Zaria by the weight of Saharan dust in the air.",
+      },
+    },
+  },
+  // ══ Nigeria — whole-country rain ranking (country "NG") ═══════════════════════════════════════════════════════════════
+  {
+    slug: "heavy-rain-nigeria", kind: "rain", country: "NG", wholeCountry: true, regionSlug: "nigeria", regionEn: "Nigeria", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heavy Rain in Nigeria — Live Rainfall Ranking",
+        label: "Nigeria",
+        metaTitle: "Heavy rain in Nigeria — where it is falling hardest",
+        metaDesc: "Nowcast rainfall ranking for Nigeria: the cities due the heaviest rain in the next couple of hours during the monsoon months, refreshed hourly.",
+        lead: (d) => d.city
+          ? `Over the next couple of hours the heaviest rain in Nigeria is expected in ${d.city}, with ${round(d.value!)} mm. Moisture streaming in off the Bight of Bonny keeps the Niger Delta and the Cross River basin wettest through the monsoon months. This live ranking sorts ${d.count} cities by the rain still to come, updating every hour.`
+          : "Nigeria's heaviest rain over the next couple of hours could land anywhere from the coastal creeks to the Mambilla highlands. When the nowcast refreshes, this ranking lists Port Harcourt, Warri, Calabar and Uyo by expected rainfall.",
+      },
+    },
+  },
+  // ══ Kenya — whole-country rain ranking (country "KE") ═════════════════════════════════════════════════════════════════
+  {
+    slug: "heavy-rain-kenya", kind: "rain", country: "KE", wholeCountry: true, regionSlug: "kenya", regionEn: "Kenya", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heavy Rain in Kenya — Live Rainfall Ranking",
+        label: "Kenya",
+        metaTitle: "Heavy rain in Kenya — the wettest cities right now",
+        metaDesc: "See which Kenyan cities are taking rain in the next couple of hours, from highland downpours to showers on the coastal strip, re-sorted every hour.",
+        lead: (d) => d.city
+          ? `Kenya's rain is heaviest in ${d.city} at this hour, with ${round(d.value!)} mm expected in the nowcast window. Whether it is the long rains of March to May or the short rains of October to December doing the work, ${d.count} cities are ranked here, from the Mount Kenya foothills to the Indian Ocean, and the order is redrawn each hour.`
+          : "Which Kenyan city is under the heaviest downpour — the lakeshore in the west, or the slopes below the Aberdare Range? Once the nowcast arrives, this ranking sorts Nairobi, Kisumu, Eldoret, Nakuru and Mombasa by rainfall.",
+      },
+    },
+  },
+  // ══ Kenya — whole-country heat ranking (country "KE") ═════════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-kenya", kind: "heat", country: "KE", wholeCountry: true, regionSlug: "kenya", regionEn: "Kenya", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Kenya — Live Temperatures",
+        label: "Kenya",
+        metaTitle: "Heatwave in Kenya — where the country is hottest now",
+        metaDesc: "A live temperature ranking of Kenya's largest cities, where the extremes usually belong to the arid north and the Tana River lowlands, refreshed each hour.",
+        lead: (d) => d.city
+          ? `No Kenyan city is hotter than ${d.city} at the moment — ${round(d.value!)} °C. The heat gathers over the drylands around Lake Turkana and the Chalbi Desert before spreading down the Tana River plains, well away from the cool Highlands, and this ranking covers the ${d.count} hottest cities with hourly updates.`
+          : "Does Kenya's heat sit in the far north or out on the eastern plains? As soon as readings land, this live ranking orders Lodwar, Garissa, Wajir, Isiolo and Malindi by air temperature.",
+      },
+    },
+  },
+  // ══ Ethiopia — whole-country rain ranking (country "ET") ══════════════════════════════════════════════════════════════
+  {
+    slug: "heavy-rain-ethiopia", kind: "rain", country: "ET", wholeCountry: true, regionSlug: "ethiopia", regionEn: "Ethiopia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heavy Rain in Ethiopia — Live Nowcast",
+        label: "Ethiopia",
+        metaTitle: "Heavy rain in Ethiopia — kiremt downpours city by city",
+        metaDesc: "Ethiopia's rain in one live list: which cities are taking the heaviest showers of the next couple of hours, highlands and lowlands alike, updated hourly.",
+        lead: (d) => d.city
+          ? `The big rains are pressing hardest on ${d.city} at this hour, with ${round(d.value!)} mm in the nowcast window. The kiremt of June to September does most of this work, banking cloud against the Choke Mountains and the Blue Nile gorge before it spills towards the Rift Valley lakes. The list of ${d.count} cities is rebuilt every hour.`
+          : "Are Ethiopia's heaviest showers falling on the Lake Tana basin or further south down the valley? When the nowcast updates, this ranking sorts Addis Ababa, Bahir Dar, Gondar, Jimma and Hawassa by rainfall.",
+      },
+    },
+  },
+  // ══ Ethiopia — whole-country heat ranking (country "ET") ══════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-ethiopia", kind: "heat", country: "ET", wholeCountry: true, regionSlug: "ethiopia", regionEn: "Ethiopia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Ethiopia — Live Temperatures",
+        label: "Ethiopia",
+        metaTitle: "Heatwave in Ethiopia — the hottest lowland cities",
+        metaDesc: "Ethiopia's heat is a lowland story, and this ranking follows it off the highland escarpment into the Afar and Ogaden plains, city by city and updated hourly.",
+        lead: (d) => d.city
+          ? `${d.city} tops Ethiopia's heat ranking at ${round(d.value!)} °C. Warmth here belongs to the low ground rather than the plateau — the Danakil Depression in Afar, the Awash valley and the Ogaden plains east of the escarpment — and all ${d.count} cities in the table are kept current hour by hour.`
+          : "Ethiopia's hottest air rarely settles on the plateau; it pools in the Afar and Somali lowlands. Once readings arrive, this ranking orders Dire Dawa, Gode, Jijiga, Semera and Arba Minch by temperature.",
+      },
+    },
+  },
+  // ══ Ghana — whole-country heat ranking (country "GH") ═════════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-ghana", kind: "heat", country: "GH", wholeCountry: true, regionSlug: "ghana", regionEn: "Ghana", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Ghana — Live Heat Ranking",
+        label: "Ghana",
+        metaTitle: "Heatwave in Ghana — live temperatures city by city",
+        metaDesc: "Live temperature table for Ghana, where the sharpest heat usually settles in the savannah above the White Volta, and the order is rebuilt every hour.",
+        lead: (d) => d.city
+          ? `No city in Ghana is warmer than ${d.city} just now, at ${round(d.value!)} °C. The open savannah of the Upper East and Upper West heats fastest, while the forest belt and the shores of Lake Volta hold back a degree or two. This live table ranks the country's ${d.count} hottest cities and re-sorts on the hour.`
+          : "Is Ghana's heat strongest up in the savannah, or inland behind the forest belt? The moment readings land, this live table ranks Bolgatanga, Wa, Sunyani and Techiman by current temperature.",
+      },
+    },
+  },
+  // ══ Ghana — whole-country dust ranking (country "GH") ═════════════════════════════════════════════════════════════════
+  {
+    slug: "harmattan-dust-ghana", kind: "dust", country: "GH", wholeCountry: true, regionSlug: "ghana", regionEn: "Ghana", inSitemap: true,
+    copy: {
+      en: {
+        title: "Harmattan in Ghana — Live Dust Ranking",
+        label: "Ghana",
+        metaTitle: "Harmattan in Ghana — where the dust is densest",
+        metaDesc: "Harmattan dust ranking for Ghana, when the December haze reaches from the northern grasslands right down to the coast, with a fresh sort every hour.",
+        lead: (d) => d.city
+          ? `${d.city} carries Ghana's heaviest dust load at the moment — ${round(d.value!)} µg/m³. Each December the harmattan drives south off the desert, greys the sky over Tamale and Kumasi and reaches the shore at Accra, drifting on out across the Bight of Benin. ${d.count} cities are ranked here, recalculated each hour.`
+          : "Has the harmattan haze pushed all the way to the coast today? As soon as the dust model reports, this live ranking sorts Tamale, Kumasi, Accra and Cape Coast by desert-dust concentration.",
+      },
+    },
+  },
+  // ══ Tanzania — whole-country heat ranking (country "TZ") ══════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-tanzania", kind: "heat", country: "TZ", wholeCountry: true, regionSlug: "tanzania", regionEn: "Tanzania", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Tanzania — Live Temperatures",
+        label: "Tanzania",
+        metaTitle: "Tanzania's hottest cities right now — live heat ranking",
+        metaDesc: "Live temperature ranking for Tanzania's largest cities, showing where the sharpest heat sits, from the Maasai Steppe to the Rufiji lowlands, updated hourly.",
+        lead: (d) => d.city
+          ? `Nowhere in Tanzania is warmer than ${d.city} at the moment, at ${round(d.value!)} °C. From the humid Swahili coast, where the kaskazi monsoon holds the heat in, to the dry plateau around Dodoma and Singida and the low shore of Lake Tanganyika, this live ranking follows the country's ${d.count} hottest cities hour by hour.`
+          : "Does Tanzania's heat bite hardest on the coast or out on the central plateau? Once the first readings land, this ranking will sort Dar es Salaam, Dodoma, Tabora, Kigoma and Mtwara by air temperature.",
+      },
+    },
+  },
+  // ══ Tanzania — whole-country rain ranking (country "TZ") ══════════════════════════════════════════════════════════════
+  {
+    slug: "heavy-rain-tanzania", kind: "rain", country: "TZ", wholeCountry: true, regionSlug: "tanzania", regionEn: "Tanzania", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heavy Rain in Tanzania — Live Ranking",
+        label: "Tanzania",
+        metaTitle: "Vuli and masika rain in Tanzania — the hourly nowcast",
+        metaDesc: "Rainfall nowcast for Tanzania: which major cities expect the heaviest falls next, in the vuli short rains or the height of the wet season, refreshed each hour.",
+        lead: (d) => d.city
+          ? `Top of Tanzania's rain table this hour is ${d.city}, with ${round(d.value!)} mm expected in the next couple of hours. Storms build over the Lake Victoria basin in the masika rains, hang on the Uluguru hills and gather again in the Southern Highlands; ${d.count} cities are listed, and the order is rebuilt every hour.`
+          : "Which Tanzanian city is about to take the heaviest shower? As soon as the nowcast has figures, this page will rank Mwanza, Bukoba, Morogoro, Mbeya and Arusha by the rain due in the next couple of hours.",
+      },
+    },
+  },
+  // ══ Uganda — whole-country rain ranking (country "UG") ════════════════════════════════════════════════════════════════
+  {
+    slug: "heavy-rain-uganda", kind: "rain", country: "UG", wholeCountry: true, regionSlug: "uganda", regionEn: "Uganda", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heavy Rain in Uganda — Live Rain Tracker",
+        label: "Uganda",
+        metaTitle: "Heavy rain in Uganda — the wettest cities by the lake",
+        metaDesc: "Rain ranking for Uganda in both wet seasons, March to May and September to November: which cities are under the next storm, with a fresh sort each hour.",
+        lead: (d) => d.city
+          ? `Overnight storms on Lake Victoria come ashore after dawn, and at this hour they put ${d.city} at the head of Uganda's rain list with ${round(d.value!)} mm in the nowcast window. The Rwenzori flanks and Mount Elgon wring out showers of their own through both rainy seasons, and all ${d.count} cities here are updated once an hour.`
+          : "Uganda's rain comes in two seasons, roughly March to May and again from September to November, while the north around Karamoja dries out from December. The first nowcast values will put Kampala, Entebbe, Jinja, Mbale and Gulu in order of rainfall.",
+      },
+    },
+  },
+  // ══ Senegal — whole-country heat ranking (country "SN") ═══════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-senegal", kind: "heat", country: "SN", wholeCountry: true, regionSlug: "senegal", regionEn: "Senegal", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Senegal — Live Temperatures",
+        label: "Senegal",
+        metaTitle: "Heatwave in Senegal — the hottest cities, hour by hour",
+        metaDesc: "For anyone planning a day inland or by the sea: a live table of Senegal's biggest cities ranked by current air temperature, updated every hour.",
+        lead: (d) => d.city
+          ? `${d.city} leads Senegal's heat ranking at ${round(d.value!)} °C. The fiercest heat builds well inland, over the Ferlo scrub and the middle valley of the Senegal River, while the cool Canary Current holds the Cap-Vert peninsula a few degrees back. The full table of ${d.count} cities re-sorts hourly.`
+          : "Senegal's heat sits well inland, and this page shows exactly where. Once the first readings arrive, it ranks Matam, Podor, Linguère, Tambacounda and Kaolack from hottest to coolest and keeps re-sorting them.",
+      },
+    },
+  },
+  // ══ Senegal — whole-country dust ranking (country "SN") ═══════════════════════════════════════════════════════════════
+  {
+    slug: "harmattan-dust-senegal", kind: "dust", country: "SN", wholeCountry: true, regionSlug: "senegal", regionEn: "Senegal", inSitemap: true,
+    copy: {
+      en: {
+        title: "Harmattan over Senegal — Live Dust Ranking",
+        label: "Senegal",
+        metaTitle: "Harmattan haze over Senegal — where dust is thickest",
+        metaDesc: "Desert-dust levels in Senegal city by city: how heavy the winter harmattan haze is at this moment and which places lie under it, refreshed each hour.",
+        lead: (d) => d.city
+          ? `At ${round(d.value!)} µg/m³, ${d.city} lies under the thickest harmattan dust in Senegal. From December to February this dry north-easterly drags fine sand off the western Sahara and the Mauritanian ergs, whitening the sky above Louga and the Djoloff for days on end. ${d.count} cities, with new readings every hour.`
+          : "No dust figures have come in yet. When they do, this page ranks Dakar, Thiès, Saint-Louis, Diourbel and Touba by how much Saharan sand the harmattan is holding in the air above them.",
+      },
+    },
+  },
+  // ══ Côte d'Ivoire — whole-country heat ranking (country "CI") ═════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-ivory-coast", kind: "heat", country: "CI", wholeCountry: true, regionSlug: "c-te-d-ivoire", regionEn: "Côte d'Ivoire", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heat in Côte d'Ivoire — Live City Ranking",
+        label: "Côte d'Ivoire",
+        metaTitle: "Côte d'Ivoire heat — the country's hottest cities live",
+        metaDesc: "Live heat ranking for the largest Ivorian cities, sorted by current air temperature and re-ordered every hour to show where the day is hardest going.",
+        lead: (d) => d.city
+          ? `Côte d'Ivoire's warmest reading belongs to ${d.city}, at ${round(d.value!)} °C. Temperatures run highest in the dry months before the first rains, when the savanna beyond the Comoé and Bandama rivers outpaces the southern forest belt and the sea breeze off the Gulf of Guinea caps the lagoon coast. ${d.count} cities, re-ranked each hour.`
+          : "The north of Côte d'Ivoire runs hotter than the coast, and this ranking shows the gap. When readings arrive it sorts Korhogo, Ferkessédougou, Bouaké, Odienné and Bondoukou by temperature.",
+      },
+    },
+  },
+  // ══ Cameroon — whole-country rain ranking (country "CM") ══════════════════════════════════════════════════════════════
+  {
+    slug: "heavy-rain-cameroon", kind: "rain", country: "CM", wholeCountry: true, regionSlug: "cameroon", regionEn: "Cameroon", inSitemap: true,
+    copy: {
+      en: {
+        title: "Cameroon Downpours — Live Rain Ranking",
+        label: "Cameroon",
+        metaTitle: "Cameroon's wettest cities — live rainfall ranking",
+        metaDesc: "Live rainfall ranking for Cameroon, covering the southern forest belt, the Bamileke highlands and the far-north Sahel around Maroua, with updates every hour.",
+        lead: (d) => d.city
+          ? `Rain is stacking up over ${d.city} faster than anywhere else in Cameroon, with ${round(d.value!)} mm expected in the next couple of hours. Monsoon air off the Gulf of Guinea piles rain against the seaward flank of Mount Cameroon, while storms track along the Adamawa plateau and the Benue valley. All ${d.count} cities here are re-ranked hourly.`
+          : "Where is Cameroon's rain falling hardest at this hour? The moment the nowcast has figures, this page will rank Douala, Kribi, Bamenda, Yaoundé and Ngaoundéré by the millimetres due next.",
+      },
+    },
+  },
+  // ══ Angola — whole-country heat ranking (country "AO") ════════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-angola", kind: "heat", country: "AO", wholeCountry: true, regionSlug: "angola", regionEn: "Angola", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Angola — Live Temperatures",
+        label: "Angola",
+        metaTitle: "Heatwave in Angola — fog-cooled shore, hot lowlands",
+        metaDesc: "Angola's biggest cities ranked by their current temperature, showing whether the day's heat sits up north, out east in the Lundas or down towards the Cunene.",
+        lead: (d) => d.city
+          ? `Where the cold Benguela current loses its grip, Angola warms up fast: ${d.city} stands at ${round(d.value!)} °C, ahead of every other city here. The Namibe and Lobito shoreline keeps its cacimbo fog while the lowlands inland of the planalto climb away, and this table of ${d.count} cities is refreshed each hour.`
+          : "Is Angola hottest along the lower Cuanza or out east towards Moxico? Luanda, Huambo, Malanje, Saurimo and Menongue will fall into order here the moment the first values come in.",
+      },
+    },
+  },
+  // ══ Mozambique — whole-country heat ranking (country "MZ") ════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-mozambique", kind: "heat", country: "MZ", wholeCountry: true, regionSlug: "mozambique", regionEn: "Mozambique", inSitemap: true,
+    copy: {
+      en: {
+        title: "Mozambique Heat — Live Temperature Ranking",
+        label: "Mozambique",
+        metaTitle: "Mozambique heat ranking — from Tete to the Maputo coast",
+        metaDesc: "A live look at which Mozambican cities are hottest this hour, from the Niassa highlands and the Nampula plateau to the Indian Ocean shore, with hourly updates.",
+        lead: (d) => d.city
+          ? `Ranked on air temperature, Mozambique's major cities put ${d.city} first this hour, at ${round(d.value!)} °C. The fiercest heat usually builds in the Zambezi valley below Cahora Bassa and across the low Limpopo country of Gaza, far from the sea breeze off the Channel. This live ranking covers ${d.count} cities and is re-sorted every hour.`
+          : "Is Mozambique's heat sharper deep inland or along the Indian Ocean shore? When the first observations arrive, this ranking will place Tete, Nampula, Maputo, Matola and Xai-Xai in order of temperature.",
+      },
+    },
+  },
+  // ══ Mozambique — whole-country rain ranking (country "MZ") ════════════════════════════════════════════════════════════
+  {
+    slug: "heavy-rain-mozambique", kind: "rain", country: "MZ", wholeCountry: true, regionSlug: "mozambique", regionEn: "Mozambique", inSitemap: true,
+    copy: {
+      en: {
+        title: "Rain in Mozambique — Live Nowcast",
+        label: "Mozambique",
+        metaTitle: "Rain across Mozambique — live nowcast for major cities",
+        metaDesc: "Rain nowcast for Mozambique's largest cities, tracking storms from the Rovuma in the far north to the Save valley in the south, with fresh readings each hour.",
+        lead: (d) => d.city
+          ? `Mozambique's heaviest rain is falling on ${d.city}, with ${round(d.value!)} mm expected in the nowcast window. Rain reaches the coast off the Mozambique Channel, where the cyclone season runs roughly November to April, then spreads inland over the Zambezi delta and the Púngoè floodplain. ${d.count} cities are ranked, with a new sort every hour.`
+          : "How much rain is heading for the Mozambique Channel coast over the next couple of hours? Once the nowcast fills in, this live page will order Beira, Quelimane, Nacala, Pemba and Inhambane by expected rainfall.",
+      },
+    },
+  },
+  // ══ Zambia — whole-country heat ranking (country "ZM") ════════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-zambia", kind: "heat", country: "ZM", wholeCountry: true, regionSlug: "zambia", regionEn: "Zambia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Zambia — Live Heat Ranking",
+        label: "Zambia",
+        metaTitle: "Heatwave in Zambia — where the plateau is hottest",
+        metaDesc: "Live temperature ranking for Zambia: the high plateau set against the low Zambezi and Luangwa valleys, with every major city re-ordered by heat each hour.",
+        lead: (d) => d.city
+          ? `From the floor of the Luangwa valley up onto the Copperbelt plateau, altitude does much of the sorting in Zambia, and at this hour ${d.city} sits out in front at ${round(d.value!)} °C. ${d.count} cities follow, ranked on the temperature reported now, with the list re-ordered every hour.`
+          : "October is Zambia's hot month, the long build-up before the rains break. Lusaka, Livingstone, Mongu, Chipata and Kasama will be ordered from hottest down as soon as there are readings to work with.",
+      },
+    },
+  },
+  // ══ Sudan — whole-country heat ranking (country "SD") ═════════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-sudan", kind: "heat", country: "SD", wholeCountry: true, regionSlug: "sudan", regionEn: "Sudan", inSitemap: true,
+    copy: {
+      en: {
+        title: "Sudan Heatwave — Live Temperature Ranking",
+        label: "Sudan",
+        metaTitle: "Sudan heatwave — live temperatures, hottest cities first",
+        metaDesc: "A live temperature table for Sudan's major cities, built for the fierce weeks before the summer rains arrive and re-sorted at the top of every hour.",
+        lead: (d) => d.city
+          ? `${round(d.value!)} °C in ${d.city} — no higher temperature anywhere in Sudan at this hour. The most punishing heat gathers over the Nubian Desert and the Butana plains in the weeks before the rains push north, while the Red Sea coast trades dry heat for heavy humidity. The ranking covers ${d.count} cities and refreshes hourly.`
+          : "Is the desert north hotter than the eastern plains today? The table fills in as soon as observations arrive, placing Dongola, Atbara, Kassala, Wad Madani and El Obeid in order of temperature.",
+      },
+    },
+  },
+  // ══ Sudan — whole-country dust ranking (country "SD") ═════════════════════════════════════════════════════════════════
+  {
+    slug: "dust-storm-sudan", kind: "dust", country: "SD", wholeCountry: true, regionSlug: "sudan", regionEn: "Sudan", inSitemap: true,
+    copy: {
+      en: {
+        title: "Haboob Dust in Sudan — Live Tracker",
+        label: "Sudan",
+        metaTitle: "Haboob dust over Sudan — the highest loads right now",
+        metaDesc: "Sudanese dust is a summer affair, not a winter one: this live ranking shows where desert-dust concentrations run highest in haboob season, updated hourly.",
+        lead: (d) => d.city
+          ? `The heaviest desert dust in Sudan hangs over ${d.city}, at ${round(d.value!)} µg/m³. This is haboob weather: between May and September a wall of sand races ahead of the summer storms, lifted off the Bayuda and the qoz dunes of Kordofan, and daylight turns orange for an hour or two. ${d.count} cities, updated on the hour.`
+          : "Nothing to rank until the first dust values land. Once they do, Khartoum, Omdurman, Port Sudan, El Fasher and Nyala line up by the weight of desert sand hanging in the air over each of them.",
+      },
+    },
+  },
+  // ══ Libya — whole-country heat ranking (country "LY") ═════════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-libya", kind: "heat", country: "LY", wholeCountry: true, regionSlug: "libya", regionEn: "Libya", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Libya — Live City Temperatures",
+        label: "Libya",
+        metaTitle: "Heatwave in Libya — the coast against the deep Sahara",
+        metaDesc: "Libya's hottest city changes with the wind: this hourly table ranks the major cities by temperature and shows whether today's high is inland or on the coast.",
+        lead: (d) => d.city
+          ? `Across Libya's largest cities the highest reading at this hour is ${round(d.value!)} °C, in ${d.city}. The Saharan interior around the Fezzan and the thin coastal strip on the Gulf of Sirte can sit far apart, and the ${d.count} cities here are listed hottest first, with hourly updates.`
+          : "When the ghibli blows north off the Sahara, the coast can heat faster than the desert behind it. Tripoli, Benghazi, Sabha, Misrata and Tobruk will take their places in the table once the first temperatures come through.",
+      },
+    },
+  },
+  // ══ Israel — whole-country heat ranking (country "IL") ════════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-israel", kind: "heat", country: "IL", wholeCountry: true, regionSlug: "israel", regionEn: "Israel", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Israel — Live Temperatures",
+        label: "Israel",
+        metaTitle: "Heatwave in Israel — sharav heat and the valley floor",
+        metaDesc: "Live temperature ranking for Israel, following the heat that pools in the Jordan Valley, the Dead Sea basin and the Arava, refreshed each hour.",
+        lead: (d) => d.city
+          ? `Right now no city in Israel is hotter than ${d.city}, at ${round(d.value!)} °C. The heat pools first along the rift floor — the Jordan Valley, the Dead Sea basin and the Arava — and when a sharav sets in it spreads west over the hills. This live ranking covers the country's ${d.count} hottest cities, updated hourly.`
+          : "The Arava and the Jordan Valley trade the country's daily high between them, with the northern Negev close behind — which has it now? Once observations arrive, this table lines up Eilat, Tiberias, Beit She'an and Beersheba by air temperature.",
+      },
+    },
+  },
+  // ══ Israel — whole-country feels-like ranking (country "IL") ══════════════════════════════════════════════════════════
+  {
+    slug: "feels-like-israel", kind: "feels", country: "IL", wholeCountry: true, regionSlug: "israel", regionEn: "Israel", inSitemap: true,
+    copy: {
+      en: {
+        title: "Feels-Like Heat in Israel — Live Ranking",
+        label: "Israel",
+        metaTitle: "Feels-like heat in Israel — the muggiest cities live",
+        metaDesc: "Apparent-temperature ranking for Israel, showing how humid Mediterranean air on the coastal plain makes the afternoon feel hotter than the thermometer says.",
+        lead: (d) => d.city
+          ? `At ${round(d.value!)} °C, ${d.city} carries the highest apparent temperature in Israel — the figure that folds humidity into the heat. Along the coastal plain, damp air off the Mediterranean keeps sweat from evaporating, so Tel Aviv and Haifa often feel heavier than drier inland towns. All ${d.count} cities are re-sorted every hour.`
+          : "Humidity decides how the coast actually feels. Once the first readings land, this page ranks Ashdod, Netanya, Ashkelon, Herzliya and Nahariya by apparent temperature, highest first, with the order redrawn each hour.",
+      },
+    },
+  },
+  // ══ Jordan — whole-country heat ranking (country "JO") ════════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-jordan", kind: "heat", country: "JO", wholeCountry: true, regionSlug: "jordan", regionEn: "Jordan", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Jordan — Live Heat Ranking",
+        label: "Jordan",
+        metaTitle: "Heatwave in Jordan — from the Rift to the Badia",
+        metaDesc: "Live heat ranking for Jordan: which cities sit highest, from the Wadi Araba floor to the basalt Badia in the east, with the list rebuilt hourly.",
+        lead: (d) => d.city
+          ? `Jordan's highest temperature this hour stands at ${round(d.value!)} °C, in ${d.city}. The country divides between the highlands around Amman and Ajloun, which shed their heat after dark, and the low ground of Wadi Araba and the eastern Badia, where a khamsin can hold the temperature up all day. ${d.count} cities, re-ranked hourly.`
+          : "Jordan's extremes sit far apart: the rift floor, the southern desert near Wadi Rum, the northern plateau. When readings arrive, this ranking places Aqaba, Ma'an, Zarqa, Mafraq and Karak in order of temperature, refreshed once an hour.",
+      },
+    },
+  },
+  // ══ Lebanon — whole-country heat ranking (country "LB") ═══════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-lebanon", kind: "heat", country: "LB", wholeCountry: true, regionSlug: "lebanon", regionEn: "Lebanon", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Lebanon — Hottest Cities Live",
+        label: "Lebanon",
+        metaTitle: "Heatwave in Lebanon — live temperatures, hottest first",
+        metaDesc: "Temperature ranking for Lebanon's cities, from the Bekaa Valley and the Litani corridor to the western slopes of Mount Lebanon, updated hour by hour.",
+        lead: (d) => d.city
+          ? `${d.city} now reads ${round(d.value!)} °C, the highest of any Lebanese city today. Penned between Mount Lebanon and the Anti-Lebanon range, the Bekaa Valley climbs hard through the afternoon and cools fast once the sun is off it, while the shore stays milder and far stickier. The full list runs to ${d.count} cities, re-sorted hourly.`
+          : "Between the shore and the Bekaa, Lebanon runs two climates at once. When the first readings land, this ranking orders Zahle, Baalbek, Hermel, Chtaura and Aley by air temperature, hottest first, rebuilt every hour.",
+      },
+    },
+  },
+  // ══ Lebanon — whole-country sea-temperature ranking (country "LB") ════════════════════════════════════════════════════
+  {
+    slug: "sea-temperature-lebanon", kind: "sea", country: "LB", wholeCountry: true, regionSlug: "lebanon", regionEn: "Lebanon", inSitemap: true,
+    copy: {
+      en: {
+        title: "Sea Temperature in Lebanon — Live Ranking",
+        label: "Lebanon",
+        metaTitle: "Sea temperature in Lebanon — the warmest water today",
+        metaDesc: "Bathing-water temperatures along Lebanon's Mediterranean shore, ranked warmest first for swimmers from Tripoli down to Tyre, and updated every hour.",
+        lead: (d) => d.city
+          ? `The warmest bathing water in Lebanon is off ${d.city}, at ${round(d.value!)} °C. This is the Levantine basin, the far eastern end of the Mediterranean, where the sea warms slowly through spring and then holds that warmth deep into autumn. Sea-surface temperatures for ${d.count} coastal cities, with a new order each hour.`
+          : "Swimming conditions shift along the coast road from north to south. Once sea-surface readings arrive, this page ranks Batroun, Byblos, Jounieh, Damour and Sidon by water temperature, warmest first, checked hourly.",
+      },
+    },
+  },
+  // ══ Syria — whole-country heat ranking (country "SY") ═════════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-syria", kind: "heat", country: "SY", wholeCountry: true, regionSlug: "syria", regionEn: "Syria", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Syria — Live Temperature Ranking",
+        label: "Syria",
+        metaTitle: "Heatwave in Syria — steppe heat against coastal air",
+        metaDesc: "Live temperature ranking for Syria: where the day's extremes sit, from the Euphrates valley and the Badiya steppe to the cooler slopes above the coast.",
+        lead: (d) => d.city
+          ? `Of the ${d.count} Syrian cities on this list, ${d.city} sits at the top with ${round(d.value!)} °C. The low, dry ground of the Euphrates lowlands and the open Badiya steppe usually holds the day's extremes while the coastal range stays milder, and the order here changes hour by hour.`
+          : "Syria's heat splits at the Jebel Ansariyah, sea air on one side and steppe on the other. Nothing can be ranked until the first observations land; after that Damascus, Aleppo, Homs, Deir ez-Zor and Latakia settle into temperature order.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────
@@ -6719,7 +7156,9 @@ const EUROPE_HEAT_ROLLUP = new Set(["DE", "NL", "IT", "ES", "PT", "LU", "FR", "G
  *  the country set grows). Transcontinental RU/TR are bucketed with Europe for clustering. */
 const WC_CONTINENT: Record<string, string> = {
   TN: "africa", MA: "africa", DZ: "africa", EG: "africa", ZA: "africa", NA: "africa", BW: "africa", ZW: "africa",
+  NG: "africa", KE: "africa", ET: "africa", GH: "africa", TZ: "africa", UG: "africa", SN: "africa", CI: "africa", CM: "africa", AO: "africa", MZ: "africa", ZM: "africa", SD: "africa", LY: "africa",
   QA: "gulf", KW: "gulf", SA: "gulf", BH: "gulf", AE: "gulf", OM: "gulf", IQ: "gulf",
+  IL: "gulf", JO: "gulf", LB: "gulf", SY: "gulf",
   IT: "europe", ES: "europe", PT: "europe", LU: "europe", FR: "europe", GR: "europe", HR: "europe", CH: "europe",
   PL: "europe", UA: "europe", RO: "europe", CZ: "europe", BE: "europe", HU: "europe", SK: "europe", BG: "europe", RS: "europe", SI: "europe", LT: "europe", LV: "europe", EE: "europe", BA: "europe", CY: "europe", AL: "europe", MK: "europe", BY: "europe", MD: "europe",
   LI: "europe", GB: "europe", IE: "europe", DK: "europe", MT: "europe", RU: "europe", TR: "europe",
