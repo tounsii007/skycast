@@ -543,21 +543,6 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // per-variant visualisations are built up across later iterations.
   if (variant) {
     const vProvenance = provenanceText(lang, cityLoc);
-    // Variant FAQ: the variant's own question, then the base page's answers. It used to be
-    // two entries — the variant lead reused as an answer, plus the temperature Q&A — which
-    // left /tomorrow, /weekend, /14-days and /hourly with the thinnest FAQ of any city URL.
-    // Deduped by question text so /tomorrow does not ask its own question twice.
-    const vHeadQ = variantStrings(lang).faqQ[variant](cityLoc);
-    const vFaqs = [
-      { q: vHeadQ, a: vFaqA ?? vLead ?? summary },
-      ...faqs.slice(1).filter((f) => f.q !== vHeadQ),
-    ];
-    const vLd = jsonLdScript([
-      breadcrumbLd(city, weatherPrefix),
-      placeLd(city, weatherPrefix),
-      webPageLd({ path: `${weatherPrefix}${cityPath(city)}/${variant}`, name: vH1 ?? t.h1(cityLoc, countryLoc), dateModified: updatedIso, inLanguage: bcp, speakable: ["[data-speakable]"] }),
-      faqLd(vFaqs),
-    ]);
     const tomorrow = forecastDays[1];
     const weekendV = forecastDays.filter((d) => { const wd = new Date(`${d.date}T00:00:00Z`).getUTCDay(); return wd === 6 || wd === 0; }).slice(0, 2);
     const localHour = (iso: string) => parseInt(fmtZoned(iso, "en-US", { hour: "2-digit", hour12: false }, fc.timezone) || "0", 10);
@@ -595,6 +580,97 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     const wetDays = days14.filter((d) => d.precipProb >= 40).length;
     const lz = (n: number) => localizeDigits(String(round(n)), lang);
     const detail14 = variantStrings(lang).detail14(lz(d14lo), lz(d14hi), dHi.dayLabel, lz(dHi.tempMax), dLo.dayLabel, lz(wetDays));
+
+    // Variant FAQ. Questions 2 and 3 are the VARIANT's own, not the city page's.
+    //
+    // This block used to append `faqs.slice(1)` — the city page's questions — after the
+    // variant's own. That gave every variant the same 172-word tail, and it made /hourly and
+    // /14-days answer "What will the weather be like tomorrow?", which is another page's
+    // question. Measured live 22.08.2026: cross-variant strict similarity 0.530 over 6 pairs
+    // x 5 cities, with that tail the largest shared block.
+    //
+    // Each answer below is built from values that exist only for THIS place on THIS variant,
+    // so the block cannot degenerate into a differently-worded shared template. The source
+    // question stays shared on purpose: "where does this forecast come from" is a methodology
+    // answer, and a constant legend is not duplicate content.
+    //
+    // A missing template resolves to "" (sub() on an undefined key), which is how a language
+    // that has not been translated yet degrades — the entry is dropped rather than rendered
+    // blank. Same for a variant whose data is absent (no weekend day in range, no wet hour).
+    const vs = variantStrings(lang);
+    const vHeadQ = vs.faqQ[variant](cityLoc);
+    const pct = (n: number) => lz(n);
+    const peakRain = (hs: typeof hourly48) =>
+      hs.length ? hs.reduce((a, b) => (b.precipitationProbability > a.precipitationProbability ? b : a)) : null;
+    const vFaqExtras: { q: string; a: string }[] = [];
+    const addFaq = (q: string, a: string) => { if (q && a) vFaqExtras.push({ q, a }); };
+    if (variant === "tomorrow" && tomorrow) {
+      const tHours = hoursForDate(tomorrow.date);
+      const wettest = peakRain(tHours);
+      if (wettest) {
+        addFaq(vs.faqQ2.tomorrow(cityLoc), vs.faqA2.tomorrow({
+          c: cityLoc, p: pct(tomorrow.precipProb), when: hLabel(wettest.time),
+        }));
+      }
+      if (today) {
+        addFaq(vs.faqQ3.tomorrow(cityLoc), vs.faqA3.tomorrow({
+          c: cityLoc, tmax: lz(tomorrow.tempMax), todayMax: lz(today.tempMax), tmin: lz(tomorrow.tempMin),
+        }));
+      }
+    } else if (variant === "weekend" && weekendV.length === 2) {
+      addFaq(vs.faqQ2.weekend(cityLoc), vs.faqA2.weekend({
+        c: cityLoc,
+        d1: weekendV[0].dayLabel, t1: lz(weekendV[0].tempMax), p1: pct(weekendV[0].precipProb),
+        d2: weekendV[1].dayLabel, t2: lz(weekendV[1].tempMax), p2: pct(weekendV[1].precipProb),
+      }));
+      const wind = Math.max(...weekendV.map((d) => d.windMax));
+      const uv = Math.max(...weekendV.map((d) => d.uvMax));
+      addFaq(vs.faqQ3.weekend(cityLoc), vs.faqA3.weekend({ c: cityLoc, wind: lz(wind), uv: lz(uv) }));
+    } else if (variant === "14-days") {
+      addFaq(vs.faqQ2["14-days"](cityLoc), vs.faqA2["14-days"]({
+        c: cityLoc, wet: lz(wetDays), wetDay: dWet.dayLabel,
+      }));
+      addFaq(vs.faqQ3["14-days"](cityLoc), vs.faqA3["14-days"]({
+        c: cityLoc, hiDay: dHi.dayLabel, hiTemp: lz(dHi.tempMax), loDay: dLo.dayLabel,
+      }));
+    } else if (variant === "hourly" && hourly48.length) {
+      const next24 = hourly48.slice(0, 24);
+      const wettest = peakRain(next24);
+      // 40% is the same threshold the rain chip and the wet-day count use, so the FAQ never
+      // contradicts the chip directly above it.
+      addFaq(
+        vs.faqQ2.hourly(cityLoc),
+        wettest && wettest.precipitationProbability >= 40
+          ? vs.faqA2.hourly({ c: cityLoc, when: hLabel(wettest.time), p: pct(wettest.precipitationProbability) })
+          : vs.faqA2HourlyDry({ c: cityLoc }),
+      );
+      const warm = next24.reduce((a, b) => (b.temperature > a.temperature ? b : a));
+      const cold = next24.reduce((a, b) => (b.temperature < a.temperature ? b : a));
+      addFaq(vs.faqQ3.hourly(cityLoc), vs.faqA3.hourly({
+        c: cityLoc, when: hLabel(warm.time), temp: lz(warm.temperature),
+        coldWhen: hLabel(cold.time), coldTemp: lz(cold.temperature),
+      }));
+    }
+    // Until a language ships the per-variant keys, fall back to the OLD tail rather than to a
+    // two-entry FAQ. Degrading to today's behaviour is fine; degrading to a thinner page than
+    // today's is not, and it would have hit all 33 translated languages the moment English
+    // landed on its own.
+    const vFaqs = vFaqExtras.length
+      ? [
+          { q: vHeadQ, a: vFaqA ?? vLead ?? summary },
+          ...vFaqExtras,
+          { q: t.faqSourceQ(cityLoc), a: t.faqSourceA(cityLoc) },
+        ]
+      : [
+          { q: vHeadQ, a: vFaqA ?? vLead ?? summary },
+          ...faqs.slice(1).filter((f) => f.q !== vHeadQ),
+        ];
+    const vLd = jsonLdScript([
+      breadcrumbLd(city, weatherPrefix),
+      placeLd(city, weatherPrefix),
+      webPageLd({ path: `${weatherPrefix}${cityPath(city)}/${variant}`, name: vH1 ?? t.h1(cityLoc, countryLoc), dateModified: updatedIso, inLanguage: bcp, speakable: ["[data-speakable]"] }),
+      faqLd(vFaqs),
+    ]);
     // Minutes-of-day for sunrise/sunset (place-local) → drives the 14-day daylight
     // drift bars, so the sunrise getting earlier / sunset later reads at a glance.
     const sunMin = (iso: string) => {

@@ -53,6 +53,26 @@ export interface VariantStrings {
     "14-days": (c: string, lo: string, hi: string) => string;
     hourly: (c: string, temp: string, cond: string) => string;
   };
+  /**
+   * Per-variant FAQ questions 2 and 3.
+   *
+   * Before these, a variant page carried its own question and then the CITY page's — so /hourly
+   * and /14-days both asked "What will the weather be like tomorrow?", a page answering another
+   * page's question, and the 172-word tail was byte-identical across all four variants. Measured
+   * 22.08.2026: cross-variant strict similarity 0.530 (mean over 6 pairs x 5 cities).
+   *
+   * Answers take a NAMED bag rather than positional arguments: the weekend answer alone needs
+   * six values, and a positional list that long is a transposition bug waiting to happen. Every
+   * value arrives pre-formatted — Western digits via round()/localizeDigits, day and hour labels
+   * already localized by the caller.
+   */
+  faqQ2: Record<ForecastVariant, (c: string) => string>;
+  faqA2: Record<ForecastVariant, (v: Record<string, string>) => string>;
+  faqQ3: Record<ForecastVariant, (c: string) => string>;
+  faqA3: Record<ForecastVariant, (v: Record<string, string>) => string>;
+  /** The hourly rain answer for a window with no wet hour in it. A real answer beats an empty
+   *  slot, and "it will not rain" is the more useful reading of the same data. */
+  faqA2HourlyDry: (v: Record<string, string>) => string;
   /** 14-day trend narrative — a second, data-driven unique paragraph (range,
    *  warmest/coolest day, wet-day count) beyond the lead. All values pre-formatted. */
   detail14: (lo: string, hi: string, hiDay: string, hiTemp: string, loDay: string, wet: string) => string;
@@ -102,6 +122,31 @@ function build(M: Record<string, string>): VariantStrings {
       "14-days": (c, lo, hi) => sub(M["faqA.14-days"], { c, lo, hi }),
       hourly: (c, temp, cond) => sub(M["faqA.hourly"], { c, temp, cond }),
     },
+    faqQ2: {
+      tomorrow: (c) => sub(M["faqQ2.tomorrow"], { c }),
+      weekend: (c) => sub(M["faqQ2.weekend"], { c }),
+      "14-days": (c) => sub(M["faqQ2.14-days"], { c }),
+      hourly: (c) => sub(M["faqQ2.hourly"], { c }),
+    },
+    faqA2: {
+      tomorrow: (v) => sub(M["faqA2.tomorrow"], v),
+      weekend: (v) => sub(M["faqA2.weekend"], v),
+      "14-days": (v) => sub(M["faqA2.14-days"], v),
+      hourly: (v) => sub(M["faqA2.hourly"], v),
+    },
+    faqQ3: {
+      tomorrow: (c) => sub(M["faqQ3.tomorrow"], { c }),
+      weekend: (c) => sub(M["faqQ3.weekend"], { c }),
+      "14-days": (c) => sub(M["faqQ3.14-days"], { c }),
+      hourly: (c) => sub(M["faqQ3.hourly"], { c }),
+    },
+    faqA3: {
+      tomorrow: (v) => sub(M["faqA3.tomorrow"], v),
+      weekend: (v) => sub(M["faqA3.weekend"], v),
+      "14-days": (v) => sub(M["faqA3.14-days"], v),
+      hourly: (v) => sub(M["faqA3.hourly"], v),
+    },
+    faqA2HourlyDry: (v) => sub(M["faqA2.hourlyDry"], v),
     detail14: (lo, hi, hiDay, hiTemp, loDay, wet) => sub(M["detail.14-days"], { lo, hi, hiDay, hiTemp, loDay, wet }),
   };
 }
