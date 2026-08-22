@@ -1,4 +1,12 @@
 {
+  "air-quality-bosnia-herzegovina": {
+    "title": "Qualitat de l'aire a Bòsnia i Hercegovina — AQI en directe",
+    "label": "Bòsnia i Hercegovina",
+    "metaTitle": "Aire a Bòsnia i Hercegovina — la pitjor qualitat en directe",
+    "metaDesc": "Rànquing en directe de l'AQI dels EUA per a Bòsnia i Hercegovina, on les inversions d'hivern a les valls del Bosna i el Miljacka decideixen qui respira pitjor, hora a hora.",
+    "leadCity": "L'aire més insalubre de Bòsnia i Hercegovina en aquesta hora és el de {city} — un AQI dels EUA de {value}. L'aire fred s'embassa a les valls estretes del país i les tapa durant dies, i hi deixa atrapats el fum de les estufes de llenya i carbó, el de les centrals de Tuzla i Kakanj i el trànsit de les acereries. Aquesta taula recull {count} ciutats i es refà a cada hora en punt.",
+    "leadEmpty": "La inversió tèrmica de Sarajevo és la trampa d'aire més coneguda del país, però Zenica, Kakanj, Lukavac i Tuzla sovint mesuren pitjor. Tan bon punt els sensors informin, aquesta pàgina les ordenarà per AQI dels EUA, amb l'aire més brut al capdamunt."
+  },
   "air-quality-china": {
     "title": "Qualitat de l'aire a la Xina — Rànquing d'AQI en directe",
     "label": "la Xina",
@@ -6,6 +14,14 @@
     "metaDesc": "Rànquing de qualitat de l'aire en directe de la Xina: les ciutats amb l'aire més contaminat ara mateix segons l'AQI dels EUA, de la plana del nord de la Xina cap enfora, actualitzat cada hora.",
     "leadCity": "Ara mateix, l'aire més contaminat de la Xina és a {city}, amb un AQI dels EUA de {value}. De la plana del nord de la Xina fins al cor industrial del país, aquest rànquing en directe recull les {count} ciutats més contaminades, actualitzat cada hora.",
     "leadEmpty": "On és pitjor l'aire de la Xina ara mateix, a la plana del nord o a l'est industrial? Quan arribin les lectures, aquest rànquing en directe ordenarà Pequín, Xangai, Chengdu, Shijiazhuang i més per l'AQI dels EUA."
+  },
+  "air-quality-czechia": {
+    "title": "Qualitat de l'aire a Txèquia — Rànquing d'AQI en directe",
+    "label": "Txèquia",
+    "metaTitle": "Qualitat de l'aire a Txèquia — el pitjor AQI ara mateix",
+    "metaDesc": "Rànquing de l'AQI dels EUA en directe per a Txèquia, pensat per a qui viu sota el vent del cinturó industrial d'Ostrava–Karviná o d'una inversió d'hivern, amb lectura horària.",
+    "leadCity": "L'aire més brut de Txèquia en aquesta hora és el de {city}, amb un AQI dels EUA de {value}. El patró és conegut: aire fred atrapat a la conca d'Ostrava sota una inversió d'hivern, amb les coqueries i les acereries a sota i les estufes de combustible sòlid dels pobles petits. Aquí s'ordenen les {count} ciutats; el rànquing s'actualitza un cop cada hora.",
+    "leadEmpty": "Abans que arribin els primers valors de l'índex, aquesta pàgina no té res a ordenar. Quan les estacions informin, Ostrava, Karviná, Havířov, Frýdek-Místek i Třinec es col·locaran per ordre, amb l'aire més brut al capdamunt."
   },
   "air-quality-egypt": {
     "title": "Qualitat de l'aire a Egipte — Rànquing d'AQI en directe",
@@ -47,6 +63,14 @@
     "leadCity": "Ara mateix, el pitjor aire de Mèxic és a {city}, amb un AQI dels EUA de {value}. De la vall de Mèxic d'altitud al Bajío industrial, aquest rànquing en directe recull les {count} ciutats més contaminades del país, actualitzat cada hora.",
     "leadEmpty": "On és pitjor l'aire de Mèxic ara mateix, a la vall de Mèxic o al Bajío? Quan arribin les lectures, aquest rànquing en directe ordenarà Ciutat de Mèxic, Toluca, Guadalajara, Monterrey i més per AQI dels EUA."
   },
+  "air-quality-north-macedonia": {
+    "title": "Qualitat de l'aire a Macedònia del Nord — AQI en directe",
+    "label": "Macedònia del Nord",
+    "metaTitle": "Aire a Macedònia del Nord — la pitjor qualitat en directe",
+    "metaDesc": "Les estufes de llenya, un parc automobilístic envellit i la crema de lignit marquen l'aire d'hivern de Macedònia del Nord: ciutats ordenades per AQI dels EUA cada hora.",
+    "leadCity": "Allà on les muntanyes es tanquen, l'aire deixa de moure's: {city} marca ara un AQI dels EUA de {value}, el més alt de Macedònia del Nord. La conca de Skopje, la vall del Polog a Tetovo i la plana de Pelagònia funcionen com bols i retenen al mateix lloc el fum d'un dia d'hivern encalmat. Aquí es comparen {count} ciutats, i cada hora nova reinicia l'ordre.",
+    "leadEmpty": "Entre el novembre i el febrer, Tetovo, Skopje, Bitola, Kičevo i Kumanovo s'intercanvien el capdamunt de la taula d'smog del país. Quan arribin les primeres lectures, aquesta pàgina les ordenarà per AQI dels EUA."
+  },
   "air-quality-pakistan": {
     "title": "Qualitat de l'aire al Pakistan — Rànquing d'AQI en directe",
     "label": "Pakistan",
@@ -54,6 +78,22 @@
     "metaDesc": "Rànquing de qualitat de l'aire en directe del Pakistan: les ciutats amb l'aire més contaminat ara mateix segons l'AQI dels EUA, del cinturó de boirum del Panjab cap enfora, actualitzat cada hora.",
     "leadCity": "Ara mateix, l'aire més contaminat del Pakistan és a {city}, amb un AQI dels EUA de {value}. Pel cinturó de boirum del Panjab i les grans ciutats, aquest rànquing en directe recull les {count} ciutats més contaminades del país, actualitzat cada hora.",
     "leadEmpty": "On és pitjor l'aire del Pakistan ara mateix, a Lahore i el Panjab o en un altre lloc? Quan arribin les lectures, aquest rànquing en directe ordenarà Lahore, Karachi, Faisalabad, Peshawar i més per l'AQI dels EUA."
+  },
+  "air-quality-poland": {
+    "title": "Qualitat de l'aire a Polònia — Rànquing d'AQI en directe",
+    "label": "Polònia",
+    "metaTitle": "Smog a Polònia — la pitjor qualitat de l'aire, hora a hora",
+    "metaDesc": "On és més insalubre l'aire de Polònia avui: ciutats puntuades amb l'AQI dels EUA, de pitjor a millor, amb l'smog de la temporada de calefacció, actualitzat cada hora.",
+    "leadCity": "Amb un AQI dels EUA de {value}, {city} té l'aire més brut de Polònia ara mateix. El carbó i la llenya cremats en estufes domèstiques velles, retinguts després per les inversions tèrmiques d'hivern sobre la conca de Silèsia i a la fondalada de Cracòvia vora el Vístula, en són la causa principal; aquí s'ordenen {count} ciutats, en un ordre nou cada hora.",
+    "leadEmpty": "L'smog polonès s'acumula on coincideixen les estufes de carbó i l'aire hivernal encalmat: la conurbació silesiana i Cracòvia, al fons de la seva vall. Tan bon punt hi hagi dades, el rànquing de sota situarà Cracòvia, Katowice, Rybnik i Zabrze per ordre d'AQI dels EUA."
+  },
+  "air-quality-serbia": {
+    "title": "Qualitat de l'aire a Sèrbia — Rànquing d'AQI en directe",
+    "label": "Sèrbia",
+    "metaTitle": "Qualitat de l'aire a Sèrbia — les ciutats més contaminades",
+    "metaDesc": "L'smog de Sèrbia en forma de rànquing: la calefacció de carbó i llenya, les inversions de vall i la conca lignitífera del Kolubara enfilen l'AQI dels EUA, cada hora.",
+    "leadCity": "La pitjor qualitat de l'aire de Sèrbia es concentra ara mateix sobre {city}, amb un AQI dels EUA de {value}. Les estufes domèstiques, el trànsit de Belgrad i les centrals tèrmiques de la conca del Kolubara alimenten la boirina, i en les nits d'hivern encalmades les valls del Timok i de la Morava Occidental la mantenen arran de terra. Les {count} ciutats de sota es reordenen cada hora.",
+    "leadEmpty": "Belgrad, Valjevo, Užice, Bor i Pančevo s'alternen al capdavant de la taula de contaminació de Sèrbia, sobretot les nits sense vent de la temporada de calefacció. Quan arribin les primeres mesures, aquesta pàgina les ordenarà per AQI dels EUA."
   },
   "air-quality-thailand": {
     "title": "Qualitat de l'aire a Tailàndia — Rànquing d'AQI en directe",
@@ -79,6 +119,14 @@
     "leadCity": "Ara mateix, l'aire més contaminat dels EUA és a {city}, amb un AQI dels EUA de {value}. Sigui pel boirum estival o pel fum dels incendis forestals, aquest rànquing en directe recull les {count} ciutats més contaminades del país, actualitzat cada hora.",
     "leadEmpty": "On és pitjor l'aire als EUA ara mateix, el boirum de Califòrnia o el fum dels incendis de l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Los Angeles, Fresno, Phoenix, Nova York i més per l'AQI dels EUA."
   },
+  "cold-snap-belarus": {
+    "title": "Onada de fred a Bielorússia — Ciutats més fredes en directe",
+    "label": "Bielorússia",
+    "metaTitle": "Onada de fred a Bielorússia — rànquing de temperatures",
+    "metaDesc": "Bielorússia no té costa que suavitzi una onada de fred: aquesta taula en directe ordena les ciutats per temperatura actual, la més freda al capdamunt, hora rere hora.",
+    "leadCity": "Bielorússia registra el seu punt més fred a {city} en aquest moment — {value} °C. Ben endins del continent, el país es refreda de la regió dels llacs del nord fins a la conca del Dnièper i els aiguamolls del Prípiat, a Polèssia, i la Serralada Bielorussa encara enlaira i refreda més el centre. S'ordenen {count} ciutats, i cada hora en porta una nova ordenació.",
+    "leadEmpty": "Quina ciutat bielorussa té la lectura més baixa del país en aquesta hora? Quan arribin les primeres observacions, aquesta taula ordenarà Minsk, Vítsebsk, Homiel, Mahiliou i Brest, amb la lectura més profunda al capdamunt."
+  },
   "cold-snap-canada": {
     "title": "Onada de fred al Canadà — Temperatures en directe",
     "label": "Canadà",
@@ -86,6 +134,14 @@
     "metaDesc": "Rànquing de fred en directe del Canadà: les ciutats més fredes, de les praderies als territoris del nord, ordenades per temperatura i actualitzades cada hora.",
     "leadCity": "Ara mateix, el lloc més fred del Canadà és {city}, amb {value} °C. De les praderies batudes pel vent fins als territoris del nord, aquest rànquing en directe recull les {count} ciutats més fredes del país, actualitzat cada hora.",
     "leadEmpty": "On fa més fred al Canadà ara mateix, a les praderies o a l'extrem nord? Quan arribin les lectures, aquest rànquing en directe ordenarà Winnipeg, Edmonton, Regina, Yellowknife i més per temperatura."
+  },
+  "cold-snap-estonia": {
+    "title": "Onada de fred a Estònia — Rànquing de ciutats en directe",
+    "label": "Estònia",
+    "metaTitle": "Onada de fred a Estònia — les ciutats més fredes",
+    "metaDesc": "Les altures de Haanja primer i les costes de les illes al final: aquesta pàgina compara les ciutats d'Estònia per temperatura actual i n'assenyala la més freda cada hora.",
+    "leadCity": "Cap indret d'Estònia no és més fred ara mateix que {city}, on l'aire es manté a {value} °C. La gelada s'embassa a les fondalades interiors de l'entorn de Jõgeva i a les altures de Haanja, al sud-est, mentre que el llac Peipus i el mar obert frenen la caiguda a banda i banda. S'ordenen {count} ciutats i l'ordre es redibuixa cada hora.",
+    "leadEmpty": "Les lectures més baixes d'Estònia poden aparèixer ben endins del continent o, menys sovint, a les illes. Tan bon punt arribin les mesures, aquest rànquing ordenarà Tartu, Narva, Võru, Kuressaare i Tallinn, de la més freda a la menys."
   },
   "cold-snap-finland": {
     "title": "Onada de fred a Finlàndia — Temperatures en directe",
@@ -102,6 +158,22 @@
     "metaDesc": "Rànquing de fred en directe del Kazakhstan: les ciutats més fredes de l'estepa del nord, ordenades per temperatura i actualitzades cada hora.",
     "leadCity": "Ara mateix, el lloc més fred del Kazakhstan és {city}, amb {value} °C. Per l'estepa del nord batuda pel vent, aquest rànquing en directe recull les {count} ciutats més fredes del país, actualitzat cada hora.",
     "leadEmpty": "On fa més fred al Kazakhstan ara mateix, a l'estepa del nord o a l'est? Quan arribin les lectures, aquest rànquing en directe ordenarà Astanà, Kostanai, Pavlodar, Petropavl i més per temperatura."
+  },
+  "cold-snap-latvia": {
+    "title": "Onada de fred a Letònia — Rànquing de fred en directe",
+    "label": "Letònia",
+    "metaTitle": "On fa més fred a Letònia ara — rànquing de ciutats",
+    "metaDesc": "Pensat per a qui segueix una onada de fred a Letònia: una taula en directe de les lectures urbanes més baixes del país, reordenada cada hora amb les noves observacions.",
+    "leadCity": "A {city} el mercuri es queda a {value} °C, al capdavant de la taula del fred de Letònia. Les lectures més baixes solen concentrar-se a la regió dels llacs de Latgàlia i a la vall del Gauja, on l'aire encalmat s'hi diposita de nit, mentre que el mar Bàltic obert manté més suau la costa de Curlàndia. La llista completa de {count} ciutats s'actualitza a cada hora en punt.",
+    "leadEmpty": "El fred de Letònia sol mossegar més fort ben lluny del mar, però on exactament, en aquesta hora? Quan arribin les observacions, aquest rànquing arrenglerarà Daugavpils, Rēzekne, Valmiera, Riga i Liepāja de la més freda cap amunt."
+  },
+  "cold-snap-lithuania": {
+    "title": "Onada de fred a Lituània — Temperatures en directe",
+    "label": "Lituània",
+    "metaTitle": "Onada de fred a Lituània — les ciutats més fredes",
+    "metaDesc": "Rànquing de fred en directe de Lituània: una mirada senzilla a quina ciutat té la lectura més baixa i quant per sota de la costa es queda l'interior, refrescat cada hora.",
+    "leadCity": "El fred és més intens a {city} en aquests moments: {value} °C. La gelada s'acumula primer a les fondalades arrecerades de la Dzūkija i al curs mitjà del Nemunas, on les nits clares se'n duen l'escalfor, mentre que l'istme de Curlàndia i la costa oest solen quedar-se uns graus més suaus. Es llisten {count} ciutats i la taula es refà cada hora.",
+    "leadEmpty": "Interior lituà o costa bàltica: on és més punyent el fred en aquesta hora? Tan bon punt arribin les primeres lectures, aquest rànquing en directe ordenarà Vílnius, Kaunas, Utena, Alytus i Klaipėda de la temperatura més baixa cap amunt."
   },
   "cold-snap-norway": {
     "title": "Onada de fred a Noruega — Temperatures en directe",
@@ -126,6 +198,14 @@
     "metaDesc": "Rànquing de fred en directe de Suècia: les poblacions més fredes, de l'interior de Norrland fins al sud, ordenades per temperatura i actualitzades cada hora.",
     "leadCity": "Ara mateix, el lloc més fred de Suècia és {city}, amb {value} °C. De l'interior de Norrland fins al sud, aquest rànquing en directe recull les {count} poblacions més fredes del país, actualitzat cada hora.",
     "leadEmpty": "On fa més fred a Suècia ara mateix, a l'interior de Norrland o al nord? Quan arribin les lectures, aquest rànquing en directe ordenarà Kiruna, Östersund, Umeå, Estocolm i més per temperatura."
+  },
+  "cold-snap-ukraine": {
+    "title": "Onada de fred a Ucraïna — Temperatures en directe",
+    "label": "Ucraïna",
+    "metaTitle": "Onada de fred a Ucraïna — les ciutats més fredes",
+    "metaDesc": "Fins a quin punt gela arreu d'Ucraïna, ciutat per ciutat: lectures ordenades de la més freda a la menys, amb el nord-est i les valls carpàtiques normalment al capdamunt.",
+    "leadCity": "La lectura més freda d'Ucraïna en aquest moment és la de {city}: {value} °C. L'aire continental entra pel nord-est sense res que el freni sobre els aiguamolls de Políssia i les planes de Sumi i Txerníhiv, mentre que les valls dels Carpats fabriquen la seva pròpia gelada; {count} ciutats, refetes hora rere hora.",
+    "leadEmpty": "La gelada mossega primer al nord-est i a les valls arrecerades dels Carpats, i la costa del mar Negre és l'última a seguir-la. Quan arribin les xifres, el rànquing de sota ordenarà Sumi, Txerníhiv, Lviv i Ivano-Frankivsk de més freda a menys."
   },
   "cold-snap-usa": {
     "title": "Onada de fred als EUA — Temperatures en directe",
@@ -271,6 +351,14 @@
     "leadCity": "La gelada més forta del Regne Unit aquesta nit és a {city}, on la mínima arriba als {value} °C. De les glens escoceses, propenses a la gelada, als sotals interiors arrecerats, aquest rànquing en directe recull els {count} indrets amb les nits més fredes, actualitzat cada hora.",
     "leadEmpty": "On serà més forta la gelada del Regne Unit aquesta nit, a les glens escoceses o a l'interior d'Anglaterra? Quan arribin les lectures, aquest rànquing en directe ordenarà Aviemore, Braemar, Shawbury, Benson i més per mínima nocturna."
   },
+  "heatwave-albania": {
+    "title": "Onada de calor a Albània — Rànquing de temperatures",
+    "label": "Albània",
+    "metaTitle": "Onada de calor a Albània — les ciutats més calentes",
+    "metaDesc": "Fins on avancen les planes adriàtiques respecte de l'altiplà de Korçë en un dia calorós a Albània: cada ciutat ordenada per la seva última lectura, cada hora.",
+    "leadCity": "És a {city} on la calor pica més fort en aquesta hora — {value} °C, la lectura més alta d'Albània. Es concentra a les valls fluvials de l'oest, al baix Vjosa i a l'Osum, a l'entorn de Berat, mentre que les muntanyes de Dibra i els Alps albanesos es queden ben enrere. A sota apareixen {count} ciutats, amb la llista reescrita cada hora.",
+    "leadEmpty": "Quin racó d'Albània es cou més, la plana de Myzeqe o la conca d'Elbasan, al llarg del Shkumbin? Quan arribin els primers valors, aquest rànquing ordenarà Tirana, Durrës, Fier, Elbasan i Shkodër per temperatura."
+  },
   "heatwave-algeria": {
     "title": "Onada de calor a Algèria — Temperatures en directe",
     "label": "Algèria",
@@ -303,6 +391,22 @@
     "leadCity": "Ara mateix, el lloc més calorós de Bahrain és {city}, amb {value} °C. Arreu d'aquesta illa baixa del Golf —on la humitat fa que la calor mossegui més fort—, aquest rànquing en directe recull les {count} poblacions més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "Fins a quin punt és sufocant la calor a Bahrain ara mateix? Quan arribin les lectures, aquest rànquing en directe ordenarà Manama, Ar-Rifà, Al-Muharraq i més per temperatura."
   },
+  "heatwave-belgium": {
+    "title": "Onada de calor a Bèlgica — Temperatures en directe",
+    "label": "Bèlgica",
+    "metaTitle": "Onada de calor a Bèlgica — les lectures més altes d'avui",
+    "metaDesc": "Bèlgica en onada de calor, en xifres: quina temperatura fa a cada ciutat del rànquing i quina distància hi ha de la primera a l'última, sense cap lectura de més d'una hora.",
+    "leadCity": "Comparada amb totes les altres ciutats belgues, {city} és la més calorosa d'aquesta hora, amb {value} °C. El sòl sorrenc de l'altiplà de la Campina s'escalfa de pressa, la vall del Mosa aigües avall de Lieja queda arrecerada i el cinturó de llims de l'Hesbaye reté l'escalfor fins al vespre. La llista arriba a {count} ciutats i l'ordre es torna a fixar a cada hora en punt.",
+    "leadEmpty": "La calor de Bèlgica sol aparèixer primer sobre les sorres de la Campina i al llarg del corredor del Mosa. Així que arribin les primeres lectures, aquest rànquing ordenarà Anvers, Hasselt, Genk, Lieja i més per temperatura de l'aire."
+  },
+  "heatwave-bosnia-herzegovina": {
+    "title": "Onada de calor a Bòsnia i Hercegovina — Calor en directe",
+    "label": "Bòsnia i Hercegovina",
+    "metaTitle": "Calor a Bòsnia i Hercegovina — les poblacions més calentes",
+    "metaDesc": "Rànquing de temperatures en directe de Bòsnia i Hercegovina, de la vall del Neretva i el carst hercegoví fins a la plana del Sava, al nord, recalculat cada hora.",
+    "leadCity": "Ara mateix {city} va al davant del rànquing de calor de Bòsnia i Hercegovina, amb {value} °C. L'Hercegovina se'n porta la pitjor part: la vall del Neretva i el carst pelat del voltant absorbeixen el sol tot el dia, i el jugo empeny aire càlid de l'Adriàtic cap a l'interior. Aquí es llisten {count} poblacions, en un ordre nou cada hora.",
+    "leadEmpty": "Mostar i Čapljina, al fons de la vall del Neretva, són les favorites habituals, amb Trebinje, Bijeljina i Banja Luka a prop. Quan arribin les lectures, aquest rànquing en directe ordenarà les poblacions del país per temperatura."
+  },
   "heatwave-botswana": {
     "title": "Onada de calor a Botswana — Temperatures en directe",
     "label": "Botswana",
@@ -318,6 +422,14 @@
     "metaDesc": "Rànquing de calor en directe del Brasil: les ciutats més caloroses, del sertão del nord-est al Centre-Oest, ordenades per temperatura i actualitzades cada hora.",
     "leadCity": "Ara mateix, el lloc més calorós del Brasil és {city}, amb {value} °C. Del sertão semiàrid del nord-est fins a l'altiplà del Centre-Oest, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor al Brasil ara mateix, al sertão del nord-est o al Centre-Oest? Quan arribin les lectures, aquest rànquing en directe ordenarà São Paulo, Rio de Janeiro, Cuiabá, Teresina i més per temperatura."
+  },
+  "heatwave-bulgaria": {
+    "title": "Onada de calor a Bulgària — Rànquing de calor en directe",
+    "label": "Bulgària",
+    "metaTitle": "Rànquing de calor a Bulgària — on fa més calor al país",
+    "metaDesc": "Rànquing de calor en directe de Bulgària: quines ciutats van més caloroses, de la plana del Danubi a les valls del sud de la Stara Planina, ordenades cada hora.",
+    "leadCity": "Arreu de Bulgària la calor toca sostre a {city} — {value} °C. La xafogor més densa s'acumula al llarg del Maritsa, a la plana de l'Alta Tràcia, i al sud-oest arrecerat, prop de Sandanski, on l'aire mediterrani puja per la vall del Struma; segueixen les {count} ciutats més caloroses del país, amb actualitzacions cada hora.",
+    "leadEmpty": "La calor búlgara poques vegades es reparteix per igual: les planes es couen mentre les poblacions de muntanya es queden enrere. Quan arribin les primeres mesures, aquest rànquing ordenarà Plovdiv, Stara Zagora, Ruse, Haskovo i Sofia per temperatura."
   },
   "heatwave-canada": {
     "title": "Onada de calor al Canadà — Temperatures en directe",
@@ -342,6 +454,22 @@
     "metaDesc": "Rànquing de calor en directe de Croàcia: les ciutats més caloroses, de la plana panònica d'Eslavònia a la costa dàlmata, ordenades per temperatura i actualitzades cada hora.",
     "leadCity": "Ara mateix, el lloc més calorós de Croàcia és {city}, amb {value} °C. De la plana panònica d'Eslavònia fins a la costa dàlmata, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor a Croàcia ara mateix, a l'interior d'Eslavònia o a la costa dàlmata? Quan arribin les lectures, aquest rànquing en directe ordenarà Zagreb, Split, Osijek i més per temperatura."
+  },
+  "heatwave-cyprus": {
+    "title": "Onada de calor a Xipre — Temperatures en directe",
+    "label": "Xipre",
+    "metaTitle": "Onada de calor a Xipre — les poblacions més calentes",
+    "metaDesc": "Quines poblacions xipriotes tenen l'alleujament de la marinada de tarda i quines aguanten la calor sense: temperatures en directe, de més alta a menys, cada hora.",
+    "leadCity": "Xipre arriba als {value} °C a {city} en aquesta hora, la lectura més alta de l'illa. La calor s'acumula a la plana de Mesaoria, al voltant de Nicòsia, encaixonada entre el massís del Troodos i la serralada de Kirènia, i només afluixa allà on la costa deixa passar l'aire marí; el rànquing recull {count} poblacions, amb una ordenació nova publicada cada hora.",
+    "leadEmpty": "La taula es manté buida fins que es publiquin les primeres temperatures. A partir d'aleshores, Nicòsia, Strovolos, Lakatamia i Aradippou s'ordenen de la més calorosa a la menys, i els municipis de l'interior solen superar qualsevol punt de la costa."
+  },
+  "heatwave-czechia": {
+    "title": "Onada de calor a Txèquia — Rànquing de temperatures",
+    "label": "Txèquia",
+    "metaTitle": "Onada de calor a Txèquia — Moràvia del Sud es cou",
+    "metaDesc": "Rànquing de calor en directe de Txèquia: quina ciutat té la lectura més alta del país en aquesta hora i si Praga s'hi acosta gens, revisat un cop cada hora.",
+    "leadCity": "De les {count} ciutats d'aquest rànquing, la més calorosa en aquesta hora és {city}, amb {value} °C. La calor txeca s'embassa on el terreny és més baix i arrecerat: les terres baixes del Dyje i el Morava, al sud-est, i la plana del Polabí, a banda i banda de l'Elba. La llista es torna a ordenar a mesura que arriben les lectures de cada hora.",
+    "leadEmpty": "Els estius txecs prenen la calor del sud-est, on la terra s'obre cap a la conca de Panònia i comencen les vinyes. El rànquing s'omple a mesura que es registren les primeres temperatures: Brno, Znojmo, Břeclav, Hodonín i Uherské Hradiště, de més calorosa a menys."
   },
   "heatwave-denmark": {
     "title": "Onada de calor a Dinamarca — Temperatures en directe",
@@ -374,6 +502,14 @@
     "metaDesc": "Rànquing de calor en directe de Grècia: les ciutats més caloroses, de la plana de Tessàlia a les illes de l'Egeu i Creta, ordenades per temperatura i actualitzades cada hora.",
     "leadCity": "El punt més calorós de Grècia en aquest moment és {city}, amb {value} °C. De la plana interior de Tessàlia fins a les illes de l'Egeu i Creta, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor a Grècia ara mateix, a les planes interiors o a les illes de l'Egeu? Quan arribin les lectures, aquest rànquing en directe ordenarà Atenes, Tessalònica, Làrissa i més per temperatura."
+  },
+  "heatwave-hungary": {
+    "title": "Onada de calor a Hongria — Rànquing de calor en directe",
+    "label": "Hongria",
+    "metaTitle": "Onada de calor a Hongria — les poblacions més calentes",
+    "metaDesc": "Seguiment de la calor de la puszta: rànquing en directe de les ciutats hongareses més grans per temperatura actual, útil per a qui treballa a l'aire lliure, ordenat cada hora.",
+    "leadCity": "Tal com estan les coses, la lectura més alta d'Hongria és la de {city}: {value} °C. L'estiu a la Gran Plana funciona així: la puszta es cou de la vall del Tisza fins a les sorres del Kiskunság i l'Hortobágy, amb poca ombra i encara menys brisa. Aquest rànquing de les {count} ciutats més caloroses del país es redibuixa hora rere hora.",
+    "leadEmpty": "Szeged, Kecskemét, Szolnok, Debrecen: totes les grans poblacions de la plana reclamen per a elles les tardes més caloroses d'Hongria. Aquest rànquing ho resoldrà per temperatura de l'aire tan bon punt arribin els primers valors."
   },
   "heatwave-india": {
     "title": "Onada de calor a l'Índia — Temperatures en directe",
@@ -471,6 +607,14 @@
     "leadCity": "El punt més calorós de Mèxic en aquest moment és {city}, amb {value} °C. Del desert de Sonora, al nord, fins a la depressió del Balsas, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor a Mèxic ara mateix, als deserts del nord o a les terres baixes del Pacífic? Quan arribin les lectures, aquest rànquing en directe ordenarà Ciutat de Mèxic, Guadalajara, Monterrey, Mexicali i més per temperatura."
   },
+  "heatwave-moldova": {
+    "title": "Onada de calor a Moldàvia — Rànquing de calor en directe",
+    "label": "Moldàvia",
+    "metaTitle": "Onada de calor a Moldàvia — temperatures poble a poble",
+    "metaDesc": "Les poblacions de Moldàvia ordenades per temperatura en directe, de més calorosa a menys: útil abans d'un dia a les vinyes i els camps de la vall del Prut, cada hora.",
+    "leadCity": "La temperatura més alta de Moldàvia en aquesta hora, {value} °C, correspon a {city}. L'estepa del Bugeac, a l'extrem sud, és la primera a assecar-se i escalfar-se, amb el baix Dnièster just al darrere, de manera que el nord es queda a la part suau de l'escala. Les {count} poblacions de sota s'ordenen per la seva última lectura, i la classificació canvia a cada actualització horària.",
+    "leadEmpty": "La regió boscosa dels Codri, al centre de Moldàvia, va un grau o dos per darrere del camp obert que l'envolta, de manera que Chișinău poques vegades encapçala la llista. Quan comencin a arribar lectures, Bălți, Cahul, Comrat i Soroca s'hi afegiran per ordre de temperatura."
+  },
   "heatwave-morocco": {
     "title": "Onada de calor al Marroc — Temperatures en directe",
     "label": "Marroc",
@@ -486,6 +630,14 @@
     "metaDesc": "Rànquing de calor en directe de Namíbia: les poblacions més caloroses, de la costa del desert del Namib a l'interior del Kalahari, ordenades per temperatura i actualitzades cada hora.",
     "leadCity": "El punt més calorós de Namíbia en aquest moment és {city}, amb {value} °C. Entre el desert del Namib, a l'Atlàntic, i l'interior del Kalahari, aquest rànquing en directe recull les {count} poblacions més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor a Namíbia ara mateix, a la costa desèrtica o a l'interior del Kalahari? Quan arribin les lectures, aquest rànquing en directe ordenarà Windhoek, Walvis Bay, Oshakati i més per temperatura."
+  },
+  "heatwave-north-macedonia": {
+    "title": "Onada de calor a Macedònia del Nord — Calor en directe",
+    "label": "Macedònia del Nord",
+    "metaTitle": "Calor a Macedònia del Nord — les poblacions més calentes",
+    "metaDesc": "On toca el màxim la calor de Macedònia del Nord, al corredor del Vardar prop de la frontera grega o a la conca de Strumica, en una llista en directe refrescada cada hora.",
+    "leadCity": "La calor s'acumula primer al corredor del Vardar, i avui hi mana {city} amb {value} °C. L'aire càlid de l'Egeu puja per la vall passant per Gevgelija i Demir Kapija i s'escola cap a la conca de Strumica, mentre que la serralada del Šar i les vores del llac Ohrid es mantenen clarament més fresques. Aquí es llisten les {count} poblacions més caloroses del país, hora rere hora.",
+    "leadEmpty": "Les terres baixes del baix Vardar i la conca de Strumica són on el país es cou: quan el rànquing en directe tingui lectures per ordenar, Gevgelija, Valandovo, Demir Kapija, Kavadarci i Veles seran a prop del capdamunt."
   },
   "heatwave-oman": {
     "title": "Onada de calor a Oman — Temperatures en directe",
@@ -519,6 +671,14 @@
     "leadCity": "Ara mateix, la ciutat més calorosa de les Filipines és {city}, amb {value} °C. Per les planes centrals de Luzon, les Visayas i Mindanao, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor a les Filipines ara mateix, a les planes de Luzon o a Mindanao? Quan arribin les lectures, aquest rànquing en directe ordenarà Manila, Tuguegarao, Cebu, Davao i més per temperatura."
   },
+  "heatwave-poland": {
+    "title": "Onada de calor a Polònia — Temperatures en directe",
+    "label": "Polònia",
+    "metaTitle": "Calor a Polònia — les ciutats amb la lectura més alta",
+    "metaDesc": "La calor de Polònia, hora a hora: les grans ciutats ordenades per temperatura, de més calorosa a menys, de les terres baixes de l'oest fins a Mazòvia, reordenades cada hora.",
+    "leadCity": "Enlloc de Polònia no fa ara mateix més calor que a {city}, amb {value} °C. La xafogor s'acumula primer a les terres baixes de la Gran Polònia i al curs mitjà del Vístula, on la plana oberta no ofereix cap resistència al sol; aquesta taula en directe ordena les {count} ciutats més caloroses del país i es refà cada hora.",
+    "leadEmpty": "Quina ciutat polonesa és avui la més calorosa, una de la plana del Warta o una de la vall del Vístula? Tan bon punt arribin les primeres lectures, aquesta taula en directe ordenarà Poznań, Wrocław, Varsòvia, Zielona Góra i més per temperatura."
+  },
   "heatwave-portugal": {
     "title": "Onada de calor a Portugal — Temperatures en directe",
     "label": "Portugal",
@@ -535,6 +695,14 @@
     "leadCity": "El punt més calorós de Qatar en aquest moment és {city}, amb {value} °C. De Doha, a la costa del Golf, fins a l'interior desèrtic, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor a Qatar ara mateix, a la humida costa del Golf o a l'interior desèrtic? Quan arribin les lectures, aquest rànquing en directe ordenarà Doha, Al-Rayyan, Al-Wakrah i més per temperatura."
   },
+  "heatwave-romania": {
+    "title": "Onada de calor a Romania — Temperatures en directe",
+    "label": "Romania",
+    "metaTitle": "Onada de calor a Romania — les ciutats més caloroses",
+    "metaDesc": "Rànquing de calor en directe de Romania: el formigó de Bucarest conserva l'escalfor molt després que els camps s'hagin refredat, i aquí es veu on és la capital, hora a hora.",
+    "leadCity": "El termòmetre marca {value} °C a {city}, més que en cap altre lloc de Romania en aquesta hora. El culpable és l'austru: un vent sec del sud-oest que travessa la plana d'Oltènia sense trobar obstacles i deixa que els camps sense ombra es coguin tota la tarda. Segueixen les {count} ciutats més caloroses, i cada lectura horària en pot canviar l'ordre.",
+    "leadEmpty": "Les tardes més ardents de Romania són del sud-oest, on la plana del Banat s'estén ben plana entre el Mureș i el Timiș sense res que li faci ombra. Aquesta pàgina ordena Craiova, Drobeta-Turnu Severin, Timișoara, Alexandria i Giurgiu tan bon punt cadascuna informa."
+  },
   "heatwave-russia": {
     "title": "Onada de calor a Rússia — Temperatures en directe",
     "label": "Rússia",
@@ -550,6 +718,30 @@
     "metaDesc": "Rànquing de calor en directe de l'Aràbia Saudita: les ciutats més caloroses, de la costa de la mar Roja al desert d'Aràbia fins a Riad, ordenades per temperatura i actualitzades cada hora.",
     "leadCity": "El punt més calorós de l'Aràbia Saudita en aquest moment és {city}, amb {value} °C. De la costa de la mar Roja, travessant el desert d'Aràbia fins a Riad, aquest rànquing en directe recull les {count} ciutats més caloroses del regne, actualitzat cada hora.",
     "leadEmpty": "On fa més calor a l'Aràbia Saudita ara mateix, a la costa de la mar Roja o a l'interior desèrtic? Quan arribin les lectures, aquest rànquing en directe ordenarà Riad, Gedda, la Meca i més per temperatura."
+  },
+  "heatwave-serbia": {
+    "title": "Onada de calor a Sèrbia — Temperatures en directe",
+    "label": "Sèrbia",
+    "metaTitle": "Onada de calor a Sèrbia — les ciutats més caloroses",
+    "metaDesc": "Una pàgina de calor per a pagesos, conductors i qualsevol que treballi a l'aire lliure a Sèrbia: ciutats ordenades per temperatura, amb la llista refeta cada hora.",
+    "leadCity": "{city} és la ciutat més calorosa de Sèrbia en aquesta hora, amb {value} °C. La plana panònica de Voivodina s'escalfa primer, i la vall arrecerada de la Gran Morava conserva aquella calor fins ben entrat el vespre, de manera que totes dues solen intercanviar-se el liderat. Les {count} ciutats s'ordenen per temperatura actual de l'aire, amb actualització cada hora.",
+    "leadEmpty": "Avui la calor de Sèrbia s'instal·larà a la plana del Banat o al corredor del Danubi? Així que arribin les primeres lectures, aquest rànquing en directe ordenarà Novi Sad, Zrenjanin, Smederevo, Kragujevac i Niš per temperatura."
+  },
+  "heatwave-slovakia": {
+    "title": "Onada de calor a Eslovàquia — Temperatures en directe",
+    "label": "Eslovàquia",
+    "metaTitle": "Onada de calor a Eslovàquia — el pic de calor d'avui",
+    "metaDesc": "Temperatures en directe de les ciutats més grans d'Eslovàquia, del Žitný ostrov i la vall del Váh a la conca del Hornád, amb l'ordre refrescat a cada hora en punt.",
+    "leadCity": "El rànquing de calor d'Eslovàquia s'obre amb {city} i una lectura de {value} °C. La plana del Danubi, a l'entorn d'Hurbanovo i Komárno, sol escalfar-se primer, amb la plana de l'Eslovàquia oriental, vora el Bodrog, just al darrere. Només la temperatura de l'aire decideix l'ordre de les {count} ciutats eslovaques de sota, i es torna a resoldre cada hora.",
+    "leadEmpty": "La calor d'Eslovàquia és cosa del sud: la plana Podunajská a l'oest, els plans de Zemplín a l'est. Quan es publiquin els primers valors de l'hora, Nitra, Nové Zámky, Trnava, Michalovce i Bratislava s'ordenen de la més calorosa cap avall."
+  },
+  "heatwave-slovenia": {
+    "title": "Onada de calor a Eslovènia — Ciutats més caloroses",
+    "label": "Eslovènia",
+    "metaTitle": "Quina calor fa a Eslovènia ara — el rànquing en directe",
+    "metaDesc": "La calor d'Eslovènia, ciutat per ciutat: la plana de Prekmurje i el baix Sava solen anar més calents, les valls alpines menys, i la llista es reordena cada hora.",
+    "leadCity": "La punta de calor d'Eslovènia és a {city}, amb {value} °C. La franja panònica al voltant del Mura i el Drava s'escalfa primer, i la conca baixa de la Bela krajina, al sud-est, poques vegades queda gaire lluny; la taula de sota recull les {count} poblacions més caloroses d'Eslovènia, i l'ordre es redibuixa cada hora.",
+    "leadEmpty": "A l'estiu, l'est panònic d'Eslovènia sol superar el nord-oest alpí per uns quants graus. Amb les primeres lectures, la llista ordena Murska Sobota, Ptuj, Novo mesto, Maribor i Ljubljana per temperatura."
   },
   "heatwave-south-africa": {
     "title": "Onada de calor a Sud-àfrica — Temperatures en directe",
@@ -614,6 +806,14 @@
     "metaDesc": "Rànquing de calor en directe del Regne Unit: les ciutats més caloroses, del sud-est d'Anglaterra cap al nord, ordenades per temperatura i actualitzades cada hora.",
     "leadCity": "Ara mateix, el lloc més calorós del Regne Unit és {city}, amb {value} °C. Del sud-est d'Anglaterra —on la calor britànica arriba al màxim— cap al nord del país, aquest rànquing en directe recull les {count} ciutats més caloroses, actualitzat cada hora.",
     "leadEmpty": "On fa més calor al Regne Unit ara mateix, al sud-est o a les Midlands? Quan arribin les lectures, aquest rànquing en directe ordenarà Londres, Birmingham, Manchester, Cardiff i més per temperatura."
+  },
+  "heatwave-ukraine": {
+    "title": "Calor a Ucraïna — Rànquing de temperatures en directe",
+    "label": "Ucraïna",
+    "metaTitle": "Onada de calor a Ucraïna — l'estepa més calenta ara",
+    "metaDesc": "On pitja més la calor a Ucraïna avui: l'estepa del sud, les ciutats del Dnièper i els boscos del nord comparats i ordenats per temperatura, de més calorosa a menys.",
+    "leadCity": "{city} encapçala el rànquing de calor d'Ucraïna amb {value} °C. L'estepa meridional entre el baix Dnièper i el mar Negre és la primera a escalfar-se, i el sukhovei, el vent sec que bufa de les planes, encara pot fer pujar més les lectures; aquesta llista en directe recull les {count} ciutats més caloroses del país, reordenades cada hora.",
+    "leadEmpty": "La calor d'Ucraïna s'instal·la a l'estepa del sud molt abans d'arribar als boscos del nord. Amb les primeres lectures, la llista de sota situarà Kherson, Mikolaiv, Odessa i Zaporíjia per ordre de temperatura."
   },
   "heatwave-usa": {
     "title": "Onada de calor als EUA — Temperatures en directe",
@@ -711,6 +911,14 @@
     "leadCity": "El lloc més xafogós dels EUA ara mateix és {city}, amb un punt de rosada de {value} °C. De la costa del Golf al Mig Oest humit, aquest rànquing en directe recull les {count} ciutats on l'aire és més opressiu, actualitzat cada hora.",
     "leadEmpty": "On fa més xafogor als EUA ara mateix, a la costa del Golf o al Mig Oest? Quan arribin les lectures, aquest rànquing en directe ordenarà Houston, Nova Orleans, Miami, Chicago i més per punt de rosada."
   },
+  "pollen-belgium": {
+    "title": "Pol·len a Bèlgica — Rànquing de concentració en directe",
+    "label": "Bèlgica",
+    "metaTitle": "Pol·len a Bèlgica — les concentracions més altes",
+    "metaDesc": "Per als qui pateixen febre del fenc a Bèlgica: càrrega de pol·len en directe ciutat per ciutat, per veure si la temporada del bedoll o de les gramínies és al màxim i on.",
+    "leadCity": "Amb {value} grans/m³, {city} suporta la càrrega de pol·len més alta de Bèlgica ara mateix. Els culpables habituals són el bedoll i les gramínies, que arriben dels camps del Condroz i dels prats de la vall del Sambre abans que els boscos de les Ardenes hi posin la seva part. Els recomptes de les {count} ciutats es recalculen cada hora.",
+    "leadEmpty": "El pol·len és pitjor a les ciutats o al camp obert? Tan bon punt arribin els primers recomptes, Namur, Charleroi, Mons, Lovaina i altres s'ordenaran de la càrrega més alta cap avall."
+  },
   "pollen-france": {
     "title": "Pol·len a França — Rànquing d'al·lèrgies en directe",
     "label": "França",
@@ -743,6 +951,14 @@
     "leadCity": "La càrrega de pol·len més alta dels EUA en aquest moment és a {city}, amb {value} grans/m³. Amb el pol·len d'arbres, gramínies i ambròsia al màxim del sud al Mig Oest, aquest rànquing en directe recull les {count} ciutats amb el pitjor pol·len, actualitzat cada hora.",
     "leadEmpty": "On és pitjor el pol·len dels EUA ara mateix, al sud o al Mig Oest? Quan arribin les lectures, aquest rànquing en directe ordenarà Atlanta, Dallas, Houston, Kansas City i més per concentració de pol·len."
   },
+  "sea-temperature-bulgaria": {
+    "title": "Temperatura del mar a Bulgària — Rànquing en directe",
+    "label": "Bulgària",
+    "metaTitle": "Aigua de bany del mar Negre — la costa búlgara en directe",
+    "metaDesc": "Temperatura del mar als centres turístics del mar Negre búlgar, de Balchik al nord fins a Sozopol i la costa de l'Strandja, ordenada de més càlida a menys cada hora.",
+    "leadCity": "Avui la temperatura del mar a la costa búlgara és més alta a {city}: {value} °C. De les badies arrecerades sota el cap Kaliakra fins a les llargues platges del golf de Burgas, aquest rànquing en directe recull les {count} localitats costaneres del país i la seva aigua de bany, actualitzat hora rere hora.",
+    "leadEmpty": "L'aigua de bany del mar Negre s'escalfa a poc a poc durant la primavera i manté l'escalfor fins ben entrat el setembre. Així que hi hagi lectures, aquesta pàgina ordenarà Varna, Burgas, Nesebar, Pomorie i Primorsko per temperatura del mar."
+  },
   "sea-temperature-croatia": {
     "title": "Temperatura del mar a Croàcia — Rànquing en directe",
     "label": "Croàcia",
@@ -750,6 +966,14 @@
     "metaDesc": "Rànquing de temperatura del mar en directe de Croàcia: on l'aigua de bany de l'Adriàtic és més càlida ara mateix, d'Ístria a Dalmàcia, actualitzat cada hora.",
     "leadCity": "L'aigua de bany més càlida de Croàcia ara mateix és a {city}, a {value}°C. Al llarg de l'Adriàtic, d'Ístria a Dalmàcia, aquest rànquing en directe recull els {count} punts costaners amb el mar més càlid, actualitzat cada hora.",
     "leadEmpty": "On és més càlid el mar de Croàcia ara mateix, a Ístria o a Dalmàcia? Quan arribin les lectures, aquest rànquing en directe ordenarà Split, Dubrovnik, Zadar, Rijeka i més per temperatura del mar."
+  },
+  "sea-temperature-cyprus": {
+    "title": "Temperatura del mar a Xipre — Rànquing en directe",
+    "label": "Xipre",
+    "metaTitle": "Temperatura del mar a Xipre — l'aigua de bany més càlida",
+    "metaDesc": "Rànquing en directe de la temperatura superficial del mar a Xipre: com de càlida és la Mediterrània a cada centre turístic, de la costa sud a les badies de l'oest, cada hora.",
+    "leadCity": "La Mediterrània és més càlida davant de {city}, amb {value} °C. L'aigua de bany de la costa sud, més arrecerada, sol conservar l'escalfor durant més temps, mentre que el meltemi del nord pot remoure les badies exposades cap a Chrysochou; aquí s'ordenen {count} localitats costaneres, reordenades cada hora.",
+    "leadEmpty": "Com és de càlida la Mediterrània al voltant de Xipre avui, als centres turístics del sud o a les badies de l'oest? Quan arribin les primeres lectures, aquest rànquing situarà Limassol, Làrnaca, Agia Napa, Protaras i Pafos per temperatura del mar."
   },
   "sea-temperature-greece": {
     "title": "Temperatura del mar a Grècia — Rànquing en directe",
@@ -823,6 +1047,22 @@
     "leadCity": "La nevada fresca més abundant de Noruega en aquest moment és a {city}, amb {value} cm previstos durant la setmana vinent. De les muntanyes de l'oest fins a l'extrem nord, aquest rànquing en directe recull les {count} poblacions més nevades del país, actualitzat cada hora.",
     "leadEmpty": "On neva més a Noruega ara mateix, a les muntanyes o al nord? Quan arribin les lectures, aquest rànquing en directe ordenarà Tromsø, Lillehammer, Bodø, Røros i més per neu fresca."
   },
+  "snow-poland": {
+    "title": "Neu fresca a Polònia — Rànquing en directe",
+    "label": "Polònia",
+    "metaTitle": "Previsió de neu a Polònia — on en caurà més",
+    "metaDesc": "Previsió de neu fresca a set dies per a Polònia, amb les ciutats ordenades segons la neu nova esperada, de més gruixuda a menys, i les xifres revisades cada hora.",
+    "leadCity": "Durant els set dies vinents, {city} rebrà la nevada fresca més abundant de Polònia: {value} cm. La major part cau a la vora carpàtica del Podhale i als Beskides, a la carena dels Karkonosze als Sudets i per la regió dels llacs de Suwałki; aquí s'ordenen {count} ciutats, amb actualitzacions cada hora.",
+    "leadEmpty": "On caurà aquesta setmana la nevada més gruixuda de Polònia, als Beskides, als Karkonosze o als llacs de Suwałki? Quan es carregui la previsió, aquesta taula ordenarà Zakopane, Bielsko-Biała, Jelenia Góra, Suwałki i més per neu esperada."
+  },
+  "snow-romania": {
+    "title": "Neu fresca a Romania — Previsió a 7 dies en directe",
+    "label": "Romania",
+    "metaTitle": "Neu fresca a Romania — les nevades més grosses",
+    "metaDesc": "Previsió de neu fresca a set dies per a Romania, amb les ciutats que rebran les nevades més gruixudes, de la vora dels Carpats a l'altiplà moldau, actualitzada cada hora.",
+    "leadCity": "La nevada més forta de la setmana vinent a Romania va cap a {city}: {value} cm. De les carenes de Făgăraș i Rodna fins als turons de Bucovina i la depressió de Transsilvània, aquesta previsió ordena les {count} ciutats que esperen més neu fresca, amb actualitzacions cada hora.",
+    "leadEmpty": "Aquesta pàgina s'omple així que es carreguen les previsions a set dies i ordena Brașov, Miercurea Ciuc, Sibiu, Suceava i Baia Mare segons el gruix de neu fresca previst per a la setmana vinent."
+  },
   "snow-russia": {
     "title": "Neu fresca a Rússia — Rànquing en directe",
     "label": "Rússia",
@@ -830,6 +1070,22 @@
     "metaDesc": "Rànquing de neu en directe de Rússia: on cau més neu fresca ara mateix, de la plana europea a Sibèria, actualitzat cada hora.",
     "leadCity": "La major nevada fresca de Rússia ara mateix és a {city}, amb {value} cm previstos per a la setmana vinent. De la plana europea als Urals i Sibèria, aquest rànquing en directe recull les {count} ciutats amb més neu del país, actualitzat cada hora.",
     "leadEmpty": "On està nevant més a Rússia ara mateix, a la plana europea o a Sibèria? Quan arribin les lectures, aquest rànquing en directe ordenarà Moscou, Iekaterinburg, Novosibirsk, Múrmansk i més per neu fresca."
+  },
+  "snow-slovakia": {
+    "title": "Neu fresca a Eslovàquia — Rànquing en directe",
+    "label": "Eslovàquia",
+    "metaTitle": "Neu a Eslovàquia — quines poblacions en rebran més",
+    "metaDesc": "Previsió de neu fresca a set dies per a Eslovàquia, dels Alts Tatra i l'Orava fins a les poblacions del Spiš i el Liptov, amb els totals recalculats cada hora.",
+    "leadCity": "La setmana vinent porta a {city} la nevada fresca més gruixuda del país: {value} cm. El flux del nord amuntega la neu a la Malá Fatra i als Baixos Tatra abans que la vall del Hron en rebi la seva part. Aquesta previsió a set dies ordena les {count} ciutats més nevades d'Eslovàquia, amb l'ordre resolt de nou cada hora.",
+    "leadEmpty": "Encara no s'ha registrat cap nevada per a la setmana vinent. Quan la previsió s'ompli, aquesta taula situarà Poprad, Ružomberok, Banská Bystrica, Žilina i Martin per ordre de neu fresca esperada durant els set dies vinents."
+  },
+  "snow-slovenia": {
+    "title": "Nevades a Eslovènia — Rànquing de neu en directe",
+    "label": "Eslovènia",
+    "metaTitle": "Previsió de neu a Eslovènia — set dies, ordenats",
+    "metaDesc": "Neu fresca prevista arreu d'Eslovènia per a la setmana vinent, de les Karavanke i el Pohorje fins a les altures de la Notranjska, amb el rànquing actualitzat cada hora.",
+    "leadCity": "Es preveuen {value} cm de neu fresca a {city} durant els set dies vinents, més que en cap altre punt d'Eslovènia. L'aire humit de l'Adriàtic topa amb els Alps Julians i els Alps de Kamnik-Savinja, mentre la burja escombra la vora del Carst; les {count} poblacions més nevades apareixen a sota, i la llista es refresca cada hora.",
+    "leadEmpty": "Aquí la quantitat de neu la decideix l'altitud: les poblacions de vall poden quedar netes mentre les carenes de sobre s'omplen. El rànquing s'omple a mesura que arriben les previsions i situa Jesenice, Kranj, Škofja Loka, Velenje i Celje per ordre de neu esperada."
   },
   "snow-sweden": {
     "title": "Neu fresca a Suècia — Rànquing en directe",
@@ -863,6 +1119,22 @@
     "leadCity": "El lloc amb més vent d'Austràlia ara mateix és {city}, amb {value} km/h. Mentre les depressions de la costa est i els ciclons tropicals hi passen, aquest rànquing en directe recull les {count} ciutats amb més vent del país, actualitzat cada hora.",
     "leadEmpty": "Fins a quin punt és tempestuosa Austràlia ara mateix, al nord tropical o a la costa sud? Quan arribin les lectures, aquest rànquing en directe ordenarà Cairns, Darwin, Melbourne, Hobart i més per velocitat del vent."
   },
+  "storm-belgium": {
+    "title": "Temporals a Bèlgica — Velocitat del vent en directe",
+    "label": "Bèlgica",
+    "metaTitle": "Temporals a Bèlgica — on bufa més fort ara mateix",
+    "metaDesc": "El vent a Bèlgica com a mesura i no com a pronòstic: la velocitat actual de cada ciutat del rànquing, de la més ventosa a la més encalmada, amb refresc cada hora.",
+    "leadCity": "Ordenades per velocitat del vent, les {count} ciutats de Bèlgica comencen amb {city}, a {value} km/h. Els cops més durs arriben amb les depressions que baixen pel sud del mar del Nord; el vent es fica llavors terra endins pel curs de l'Escalda, i l'altiplà pelat dels Alts Fagnes no té res que el freni. Cada hora la llista es torna a construir.",
+    "leadEmpty": "Aquest rànquing espera les primeres mesures de vent. Quan arribin, Ostende, Bruges, Gant i Brussel·les ocuparan el seu lloc per velocitat, amb la costa exposada del mar del Nord normalment per davant de l'interior arrecerat."
+  },
+  "storm-czechia": {
+    "title": "Temporals a Txèquia — Rànquing de vent en directe",
+    "label": "Txèquia",
+    "metaTitle": "Temporals a Txèquia — on bufen les ratxes més fortes",
+    "metaDesc": "Rànquing de vent en directe de Txèquia: les depressions atlàntiques entren per la Šumava i les carenes dels Krkonoše, i les velocitats urbanes es recalculen cada hora.",
+    "leadCity": "En aquest moment la ventada més forta de Txèquia es registra a {city}: {value} km/h. El terreny exposat és el primer a notar-la: la vora de les Muntanyes Metal·líferes sobre la conca del nord de Bohèmia, les crestes dels Jeseníky i les planes obertes que hi ha entremig. Aquestes són les {count} ciutats més ventoses; l'ordre canvia a cada actualització horària.",
+    "leadEmpty": "Les velocitats del vent encara no han arribat. Quan ho facin, Praga, Plzeň, Ústí nad Labem, Liberec i Hradec Králové s'ordenaran del vent més fort cap avall, amb les poblacions de carena normalment ben amunt de la llista."
+  },
   "storm-france": {
     "title": "Temporals a França — Vent i pluja en directe",
     "label": "França",
@@ -878,6 +1150,14 @@
     "metaDesc": "Rànquing de vent en directe de Grècia: les ciutats amb més vent mentre el meltemi bramula per l'Egeu, actualitzat cada hora.",
     "leadCity": "El lloc amb més vent de Grècia ara mateix és {city}, amb {value} km/h. Mentre el meltemi bramula per l'Egeu i les Cíclades, aquest rànquing en directe recull les {count} ciutats amb més vent del país, actualitzat cada hora.",
     "leadEmpty": "Fins a quin punt és tempestuosa Grècia ara mateix, a les illes de l'Egeu o al continent? Quan arribin les lectures, aquest rànquing en directe ordenarà Atenes, Míkonos, Iràklio, Rodes i més per velocitat del vent."
+  },
+  "storm-hungary": {
+    "title": "Temporals a Hongria — Rànquing de vent en directe",
+    "label": "Hongria",
+    "metaTitle": "Temporals a Hongria — les ciutats més ventoses, hora a hora",
+    "metaDesc": "On mossega més fort el vent a Hongria: totes les grans ciutats ordenades per velocitat actual, de les carenes del Mátra fins al Danubi, reordenades cada hora.",
+    "leadCity": "{value} km/h a {city} — enlloc d'Hongria no bufa més fort en aquesta hora. Els vents del nord-oest s'aboquen pel pas del Danubi cap al Kisalföld, i els llums d'avís de tempesta del Balaton s'encenen quan les línies de xàfecs travessen el Bakony. Les {count} ciutats es comproven i es tornen a ordenar cada hora.",
+    "leadEmpty": "De moment buit: els anemòmetres encara no han informat. Quan ho facin, Győr, Sopron, Siófok, Budapest i altres s'arrengleraran per velocitat del vent, i el nord-oest pla del país sol ocupar els primers llocs."
   },
   "storm-iceland": {
     "title": "Temporals a Islàndia — Vent i pluja en directe",
@@ -927,6 +1207,14 @@
     "leadCity": "El lloc més ventós de Noruega en aquest moment és {city}, amb {value} km/h. A mesura que els temporals atlàntics topen amb la costa i les muntanyes de l'oest, aquest rànquing en directe recull les {count} poblacions més ventoses del país, actualitzat cada hora.",
     "leadEmpty": "Fins a quin punt està tempestuosa Noruega ara mateix, a la costa oest o a les muntanyes? Quan arribin les lectures, aquest rànquing en directe ordenarà Bergen, Ålesund, Bodø, Stavanger i més per velocitat del vent."
   },
+  "storm-poland": {
+    "title": "Temporals a Polònia — Velocitat del vent en directe",
+    "label": "Polònia",
+    "metaTitle": "Temporals a Polònia — vent en directe del Bàltic als Tatra",
+    "metaDesc": "Vigilància del vent a Polònia: els ports bàltics, la costa de Pomerània i els contraforts de muntanya comparats ciutat per ciutat, amb la ventada més forta al capdamunt.",
+    "leadCity": "El vent toca el màxim a {city} — {value} km/h. Els cops més durs de Polònia solen arribar del Bàltic i s'encanalen més enllà de la península de Hel cap al golf de Gdańsk, mentre el halny, un vent de foehn, baixa pel vessant nord dels Tatra; les {count} ciutats més ventoses del país s'ordenen aquí i es refresquen cada hora.",
+    "leadEmpty": "El vent més fort bufa ara a la costa de Pomerània o és el halny que baixa dels Tatra? Quan comencin a arribar les mesures, aquest rànquing ordenarà Gdańsk, Szczecin, Gdynia, Koszalin i més per velocitat del vent."
+  },
   "storm-portugal": {
     "title": "Temporals a Portugal — Vent i pluja en directe",
     "label": "Portugal",
@@ -934,6 +1222,14 @@
     "metaDesc": "Rànquing de vent en directe de Portugal: les ciutats amb més vent mentre els sistemes atlàntics escombren la costa, del nord a l'Algarve, actualitzat cada hora.",
     "leadCity": "El lloc amb més vent de Portugal ara mateix és {city}, amb {value} km/h. Mentre els sistemes atlàntics entren per la costa, del nord a l'Algarve, aquest rànquing en directe recull les {count} ciutats amb més vent del país, actualitzat cada hora.",
     "leadEmpty": "Fins a quin punt és tempestuós Portugal ara mateix, al nord atlàntic o a l'Algarve? Quan arribin les lectures, aquest rànquing en directe ordenarà Porto, Lisboa, Sagres, Faro i més per velocitat del vent."
+  },
+  "storm-romania": {
+    "title": "Temporals a Romania — Velocitat del vent en directe",
+    "label": "Romania",
+    "metaTitle": "Temporals a Romania — les ciutats més ventoses ara",
+    "metaDesc": "Rànquing de vent en directe de Romania: quan s'instal·la el crivăț, la costa del mar Negre i les planes de l'est són les primeres a notar-lo, hora a hora.",
+    "leadCity": "Amb {value} km/h, {city} lidera el rànquing de vent de Romania. Aquí el terreny descobert se'n porta la pitjor part: l'estepa del Bărăgan, l'altiplà de Dobrudja i les boques planes del delta del Danubi, on res no atura un vent de llevant. Les {count} ciutats més ventoses, reordenades a cada hora en punt.",
+    "leadEmpty": "El crivăț és el vent d'hivern de Romania: entra del nord-est per la plana moldava i agafa embranzida allà on el Siret s'ajunta amb el Danubi. Quan arribin les velocitats, aquesta pàgina ordenarà Constanța, Tulcea, Galați, Brăila i Buzău, de més ventosa a menys."
   },
   "storm-spain": {
     "title": "Temporals a Espanya — Vent i pluja en directe",
@@ -950,6 +1246,14 @@
     "metaDesc": "Rànquing de vent en directe del Regne Unit: les ciutats més ventoses quan passen les depressions atlàntiques, de la costa oest exposada cap a l'interior, actualitzat cada hora.",
     "leadCity": "Ara mateix, el lloc més ventós del Regne Unit és {city}, amb {value} km/h. A mesura que les depressions atlàntiques entren des de l'oest, aquest rànquing en directe recull les {count} ciutats més ventoses del país, actualitzat cada hora.",
     "leadEmpty": "Fins a quin punt està tempestuós el Regne Unit ara mateix, a la costa oest exposada o a l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Glasgow, Belfast, Plymouth, Aberdeen i més per velocitat del vent."
+  },
+  "storm-ukraine": {
+    "title": "Temporals a Ucraïna — Vent i pluja en directe",
+    "label": "Ucraïna",
+    "metaTitle": "Temporals a Ucraïna — quines ciutats tenen més vent",
+    "metaDesc": "Rànquing de vent en directe d'Ucraïna: quines ciutats reben el vent més fort, de la costa d'Azov a la plana de Khàrkiv, amb la més ventosa sempre al capdamunt.",
+    "leadCity": "Un vent de {value} km/h situa {city} al capdavant del rànquing de temporals d'Ucraïna. Poca cosa li barra el pas: l'estepa oberta, els amples embassaments del Dnièper i la costa baixa del mar d'Azov el deixen córrer, i les ventades de tardor amunteguen l'aigua als baixos d'Azov; {count} ciutats, actualitzades un cop cada hora.",
+    "leadEmpty": "Les ventades d'Ucraïna corren sense obstacles per l'estepa oberta, sobre els embassaments del Dnièper i al llarg de la costa baixa del mar d'Azov. Tan bon punt els anemòmetres informin, aquesta taula arrenglerarà Khàrkiv, Dniprò, Poltava i Vínnitsia per velocitat del vent."
   },
   "sunshine-hours-australia": {
     "title": "Insolació a Austràlia — Rànquing en directe",

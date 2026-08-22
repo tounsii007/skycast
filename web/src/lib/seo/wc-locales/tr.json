@@ -1,4 +1,12 @@
 {
+  "air-quality-bosnia-herzegovina": {
+    "title": "Bosna-Hersek'te Hava Kalitesi — Canlı AQI",
+    "label": "Bosna-Hersek",
+    "metaTitle": "Bosna-Hersek'te hava kalitesi — en kötü hava canlı",
+    "metaDesc": "Bosna-Hersek için canlı ABD AQI sıralaması: Bosna ve Miljacka vadilerindeki kış terselmeleri hangi kentin en kötü havayı soluduğunu saat saat belirler.",
+    "leadCity": "Bosna-Hersek'in bu saatteki en kirli havası {city} kentinde — ABD AQI {value}. Soğuk hava ülkenin dar vadilerinde göllenip günlerce üstlerini kapatır; altında odun ve kömür sobalarının dumanı, Tuzla ile Kakanj termik santralleri ve demir-çelik trafiği sıkışıp kalır. Bu tablo {count} şehri listeliyor ve saat başında yeniden kuruluyor.",
+    "leadEmpty": "Saraybosna terselmesi ülkenin en bilinen hava kapanıdır, ama Zenica, Kakanj, Lukavac ve Tuzla çoğu zaman daha kötüsünü ölçer. Sensörler bildirdiği anda bu sayfa onları ABD AQI değerine göre, en kirli hava en üstte olacak biçimde sıralar."
+  },
   "air-quality-china": {
     "title": "Çin'de Hava Kalitesi — Canlı AQI Sıralaması",
     "label": "Çin",
@@ -6,6 +14,14 @@
     "metaDesc": "Çin için canlı hava kalitesi sıralaması: ABD AQI değerine göre şu anda en kirli havaya sahip şehirler, Kuzey Çin Ovası'ndan dışa doğru, saatlik güncellenir.",
     "leadCity": "Çin'de şu anda en kirli hava, ABD AQI {value} ile {city}. Kuzey Çin Ovası'ndan sanayi merkezine kadar bu canlı sıralama, ülkenin en kirli havaya sahip {count} şehrini saatlik güncellemeyle listeliyor.",
     "leadEmpty": "Çin'in havası şu anda nerede en kötü — Kuzey Çin Ovası mı yoksa sanayileşmiş doğu mu? Ölçümler geldiğinde bu canlı sıralama Pekin, Şanghay, Chengdu, Shijiazhuang ve daha fazlasını ABD AQI değerine göre sıralar."
+  },
+  "air-quality-czechia": {
+    "title": "Çekya'da Hava Kalitesi — Canlı AQI Sıralaması",
+    "label": "Çekya",
+    "metaTitle": "Çekya'da hava kalitesi — şu an en kötü AQI değeri",
+    "metaDesc": "Çekya için canlı ABD AQI sıralaması: Ostrava-Karviná sanayi kuşağının rüzgâraltında yaşayan ya da kış terselmesine yakalanan herkes için, saatlik ölçümle.",
+    "leadCity": "Çekya'da bu saatin en kötü havası: {city}, ABD AQI {value}. Tablo tanıdık — kış terselmesi altında Ostrava havzasına hapsolan soğuk hava, altında kok fırınları ve demir-çelik tesisleri, küçük kasabalarda katı yakıtlı sobalar. {count} şehrin tamamı burada sıralanıyor; sıralama saatte bir güncelleniyor.",
+    "leadEmpty": "İlk endeks değerleri gelmeden bu sayfanın sıralayacağı bir şey yok. İstasyonlar bildirdiğinde Ostrava, Karviná, Havířov, Frýdek-Místek ve Třinec en kirli havadan başlayarak sıraya girecek."
   },
   "air-quality-egypt": {
     "title": "Mısır'da Hava Kalitesi — Canlı AQI Sıralaması",
@@ -47,6 +63,14 @@
     "leadCity": "Meksika'da şu an en kötü hava {city}, ABD AQI {value}. Yüksek rakımlı Meksika Vadisi'nden sanayi bölgesi Bajío'ya bu canlı sıralama, ülkenin en kirli {count} şehrini saat başı güncelleyerek listeler.",
     "leadEmpty": "Meksika'da hava şu an en kötü nerede — Meksika Vadisi'nde mi, Bajío'da mı? Ölçümler geldiğinde bu canlı sıralama Meksiko, Toluca, Guadalajara, Monterrey ve daha fazlasını ABD AQI'ye göre dizer."
   },
+  "air-quality-north-macedonia": {
+    "title": "Kuzey Makedonya'da Hava Kalitesi — Canlı AQI",
+    "label": "Kuzey Makedonya",
+    "metaTitle": "Kuzey Makedonya'da hava kalitesi — en kötü hava canlı",
+    "metaDesc": "Odun sobaları, yaşlanan araç filosu ve linyit Kuzey Makedonya'nın kış havasını belirler: bu sayfa ülkenin şehirlerini ABD AQI değerine göre saat başı sıralar.",
+    "leadCity": "Dağlar kapandığında hava durur: {city} şu anda ABD AQI {value} ile Kuzey Makedonya'nın en yüksek değerini gösteriyor. Üsküp havzası, Kalkandelen'deki Polog vadisi ve Pelagonya ovası birer çanak gibi çalışır, durgun bir kış gününün dumanını yerinde tutar. Burada {count} şehir karşılaştırılıyor ve her yeni saat sırayı sıfırlıyor.",
+    "leadEmpty": "Kasım ile şubat arasında Kalkandelen, Üsküp, Manastır, Kırçova ve Kumanova ülkenin duman tablosunun tepesinde sırayla yer değiştirir. İlk ölçümler geldiğinde bu sayfa onları ABD AQI değerine göre dizecek."
+  },
   "air-quality-pakistan": {
     "title": "Pakistan'da Hava Kalitesi — Canlı AQI Sıralaması",
     "label": "Pakistan",
@@ -54,6 +78,22 @@
     "metaDesc": "Pakistan için canlı hava kalitesi sıralaması: ABD AQI değerine göre şu anda en kirli havaya sahip şehirler, Pencap sis kuşağından dışa doğru, saatlik güncellenir.",
     "leadCity": "Pakistan'da şu anda en kirli hava, ABD AQI {value} ile {city}. Pencap sis kuşağı ve büyük şehirler boyunca bu canlı sıralama, ülkenin en kirli havaya sahip {count} şehrini saatlik güncellemeyle listeliyor.",
     "leadEmpty": "Pakistan'ın havası şu anda nerede en kötü — Lahor ve Pencap mı yoksa başka yerler mi? Ölçümler geldiğinde bu canlı sıralama Lahor, Karaçi, Faisalabad, Peşaver ve daha fazlasını ABD AQI değerine göre sıralar."
+  },
+  "air-quality-poland": {
+    "title": "Polonya'da Hava Kalitesi — Canlı AQI Sıralaması",
+    "label": "Polonya",
+    "metaTitle": "Polonya'da duman — saat saat en kötü hava kalitesi",
+    "metaDesc": "Polonya'da bugün havanın en sağlıksız olduğu yerler: şehirler ABD AQI ölçeğine göre puanlanır, en kötüden başlar, ısınma sezonunun dumanı saatlik güncellenir.",
+    "leadCity": "ABD AQI {value} ile Polonya'nın en kirli havası şu anda {city} kentinde. Zararın büyük bölümünü eski ev sobalarında yakılan kömür ve odun yapar; kış terselmeleri bu dumanı Silezya havzasında ve Vistül kıyısındaki Krakov çukurunda yere bastırır. Burada {count} şehir sıralanıyor, her saat yeni bir düzenle.",
+    "leadEmpty": "Polonya'da duman, kömür sobalarıyla durgun kış havasının buluştuğu yerde toplanır: Silezya kent kuşağı ve vadisinin dibindeki Krakov. Veriler ulaştığı anda aşağıdaki sıralama Krakov, Katowice, Rybnik ve Zabrze'yi ABD AQI değerine göre dizecek."
+  },
+  "air-quality-serbia": {
+    "title": "Sırbistan'da Hava Kalitesi — Canlı AQI Sıralaması",
+    "label": "Sırbistan",
+    "metaTitle": "Sırbistan'da hava kalitesi — en kirli şehirler canlı",
+    "metaDesc": "Sırbistan'ın dumanı sıralama halinde: kömür ve odunla ısınma, vadi terselmeleri ve Kolubara linyit havzası ABD AQI değerini en çok burada yükseltir, saat başı.",
+    "leadCity": "Sırbistan'ın şu andaki en kirli havası {city} üzerinde asılı: ABD AQI {value}. Ev sobaları, Belgrad'dan geçen trafik ve Kolubara havzasının termik santralleri pusu besler; durgun kış gecelerinde Timok ile Batı Morava vadileri onu yere yakın tutar. Aşağıdaki {count} şehir saatlik olarak yeniden sıralanıyor.",
+    "leadEmpty": "Belgrad, Valjevo, Užice, Bor ve Pančevo, özellikle ısınma sezonunun rüzgârsız gecelerinde Sırbistan kirlilik tablosunun başında sırayla yer alır. İlk ölçümler ulaştığında bu sayfa onları ABD AQI değerine göre dizecek."
   },
   "air-quality-thailand": {
     "title": "Tayland'da Hava Kalitesi — Canlı AQI Sıralaması",
@@ -79,6 +119,14 @@
     "leadCity": "ABD'de şu anda en kirli hava, ABD AQI {value} ile {city}. İster yaz sisi ister sürüklenen orman yangını dumanı olsun, bu canlı sıralama ülkenin en kirli havaya sahip {count} şehrini saatlik güncellemeyle listeliyor.",
     "leadEmpty": "ABD'nin havası şu anda nerede en kötü — Kaliforniya sisi mi yoksa iç kesimlerdeki orman yangını dumanı mı? Ölçümler geldiğinde bu canlı sıralama Los Angeles, Fresno, Phoenix, New York ve daha fazlasını ABD AQI değerine göre sıralar."
   },
+  "cold-snap-belarus": {
+    "title": "Belarus'ta Soğuk Dalgası — En Soğuk Şehirler Canlı",
+    "label": "Belarus",
+    "metaTitle": "Belarus'ta soğuk dalgası — canlı sıcaklık sıralaması",
+    "metaDesc": "Belarus'un soğuğu yumuşatacak bir kıyısı yok: bu canlı tablo şehirleri güncel sıcaklığa göre, en soğuğu en üstte olacak biçimde saat saat güncel tutar.",
+    "leadCity": "Belarus şu an en soğuk {city} kentinde: {value} °C. Karasal iç kesimin derinliğindeki ülke, kuzeydeki göller yöresinden Dinyeper havzasına ve Polesya'nın Pripyat bataklıklarına kadar üşür; Belarus Sırtı ise merkezi daha yükseğe ve daha soğuğa taşır. {count} şehir sıralanıyor ve her saat yeni bir dizilim geliyor.",
+    "leadEmpty": "Bu saatte ülkenin en düşük değeri hangi Belarus şehrinde? İlk gözlemler ulaştığında bu tablo Minsk, Vitebsk, Gomel, Mogilev ve Brest'i en düşük değer en üstte olacak biçimde sıralar."
+  },
   "cold-snap-canada": {
     "title": "Kanada'da Soğuk Hava Dalgası — Anlık Sıcaklıklar",
     "label": "Kanada",
@@ -86,6 +134,14 @@
     "metaDesc": "Kanada için canlı soğuk sıralaması: Preri'lerden kuzey topraklarına kadar en soğuk şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
     "leadCity": "Kanada'da şu anda en soğuk yer {value} °C ile {city}. Rüzgârın kamçıladığı Preri'lerden kuzey topraklarına kadar bu canlı sıralama, ülkenin en soğuk {count} şehrini saatlik güncellemeyle listeliyor.",
     "leadEmpty": "Kanada şu anda nerede en soğuk — Preri'ler mi yoksa uzak kuzey mi? Ölçümler geldiğinde bu canlı sıralama Winnipeg, Edmonton, Regina, Yellowknife ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "cold-snap-estonia": {
+    "title": "Estonya'da Soğuk Dalgası — Canlı Şehir Sıralaması",
+    "label": "Estonya",
+    "metaTitle": "Estonya'da soğuk dalgası — en soğuk şehirler canlı sırada",
+    "metaDesc": "Önce Haanja tepeleri, en sonda ada kıyıları: bu sayfa Estonya'nın şehirlerini güncel sıcaklıkta yan yana koyar ve en soğuğunu adlandırır, saatlik güncellemeyle.",
+    "leadCity": "Estonya'nın en soğuk noktası şu an {city}: hava orada {value} °C. Ayaz, Jõgeva çevresindeki iç çukurlarda ve güneydoğudaki Haanja tepelerinde göllenir; iki yanda ise Peipus Gölü ile açık deniz düşüşü yavaşlatır. {count} şehir sıralanıyor ve düzen her saat yeniden çiziliyor.",
+    "leadEmpty": "Estonya'nın en düşük değerleri anakaranın derinliklerinde çıkabilir, daha seyrek olarak da adalarda. Ölçümler gelir gelmez bu sıralama Tartu, Narva, Võru, Kuressaare ve Tallinn'i en soğuktan başlayarak dizer."
   },
   "cold-snap-finland": {
     "title": "Finlandiya'da Soğuk Hava Dalgası — Anlık Sıcaklıklar",
@@ -102,6 +158,22 @@
     "metaDesc": "Kazakistan için canlı soğuk sıralaması: kuzey bozkırındaki en soğuk şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
     "leadCity": "Kazakistan'da şu anda en soğuk yer {value} °C ile {city}. Rüzgârın kamçıladığı kuzey bozkırı boyunca bu canlı sıralama, ülkenin en soğuk {count} şehrini saatlik güncellemeyle listeliyor.",
     "leadEmpty": "Kazakistan şu anda nerede en soğuk — kuzey bozkırı mı yoksa doğu mu? Ölçümler geldiğinde bu canlı sıralama Astana, Kostanay, Pavlodar, Petropavl ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "cold-snap-latvia": {
+    "title": "Letonya'da Soğuk Dalgası — Canlı Soğuk Sıralaması",
+    "label": "Letonya",
+    "metaTitle": "Letonya şu an nerede en soğuk — canlı şehir sıralaması",
+    "metaDesc": "Letonya'daki soğuk dönemi izleyen herkes için: ülkenin kentlerdeki en düşük değerlerini gösteren canlı tablo, yeni gözlemler geldikçe saat başı sıralanır.",
+    "leadCity": "Cıva {city} kentinde {value} °C'de duruyor; bu da Letonya soğuk tablosunun ilk sırası. En düşük değerler genellikle Latgale göl yöresinde ve gecenin durgun havasının çöktüğü Gauja vadisinde toplanır, açık Baltık Denizi ise Kurzeme kıyısını daha ılıman tutar. {count} şehirlik liste her saatin başında güncelleniyor.",
+    "leadEmpty": "Letonya'da soğuk genellikle denizden uzakta en sert ısırır — ama bu saatte tam olarak nerede? Gözlemler ulaştığında bu sıralama Daugavpils, Rēzekne, Valmiera, Riga ve Liepāja'yı en soğuktan yukarı doğru dizecek."
+  },
+  "cold-snap-lithuania": {
+    "title": "Litvanya'da Soğuk Dalgası — Anlık Sıcaklıklar",
+    "label": "Litvanya",
+    "metaTitle": "Litvanya'da soğuk dalgası — en soğuk şehirler canlı",
+    "metaDesc": "Litvanya için yalın bir canlı soğuk sıralaması: en düşük değer hangi şehirde ve iç kesimdeki ayaz kıyının ne kadar altında, her saat yenilenir.",
+    "leadCity": "Soğuk şu an en derin {city} kentinde: {value} °C. Ayaz önce Dzūkija'nın korunaklı çukurlarında ve Nemunas'ın orta havzasında toplanır, çünkü açık gecelerde sıcaklık oradan çekilip gider; Kur Kordonu ile batı kıyısı ise genellikle birkaç derece daha ılıman kalır. {count} şehrin tamamı listeleniyor ve tablo saatlik olarak yeniden kuruluyor.",
+    "leadEmpty": "İç Litvanya mı, Baltık kıyısı mı — soğuk bu saatte nerede daha keskin? İlk ölçümler düştüğü anda bu canlı sıralama Vilnius, Kaunas, Utena, Alytus ve Klaipėda'yı en düşük sıcaklıktan yukarı doğru dizer."
   },
   "cold-snap-norway": {
     "title": "Norveç'te Soğuk Hava Dalgası — Anlık Sıcaklıklar",
@@ -126,6 +198,14 @@
     "metaDesc": "İsveç için canlı soğuk sıralaması: Norrland iç kesimlerinden güneye kadar en soğuk kasabalar, sıcaklığa göre sıralanır ve saatlik güncellenir.",
     "leadCity": "İsveç'te şu anda en soğuk yer {value} °C ile {city}. Norrland'ın iç kesimlerinden güneye kadar bu canlı sıralama, ülkenin en soğuk {count} kasabasını saatlik güncellemeyle listeliyor.",
     "leadEmpty": "İsveç şu anda nerede en soğuk — Norrland iç kesimleri mi yoksa kuzey mi? Ölçümler geldiğinde bu canlı sıralama Kiruna, Östersund, Umeå, Stockholm ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "cold-snap-ukraine": {
+    "title": "Ukrayna'da Soğuk Dalgası — Anlık Sıcaklıklar",
+    "label": "Ukrayna",
+    "metaTitle": "Ukrayna'da soğuk dalgası — en soğuk şehirlerin takibi",
+    "metaDesc": "Ukrayna genelinde ayazın ne kadar sert ısırdığı, şehir şehir: ölçümler en soğuktan başlayarak sıralanır, kuzeydoğu ve Karpat vadileri genellikle en üsttedir.",
+    "leadCity": "Ukrayna'nın en düşük değeri şu an {city} şehrine ait: {value} °C. Karasal hava kuzeydoğudan gelir; Polesya bataklıkları ile Sumy ve Çernihiv ovalarında onu yavaşlatacak hiçbir engel yoktur, Karpat vadileri ise kendi ayazını üretir. {count} şehir, saatten saate yeniden kurulan bir tabloda.",
+    "leadEmpty": "Ayaz önce kuzeydoğuyu ve Karpatların rüzgâr almayan vadilerini ısırır, Karadeniz kıyısı ise en son teslim olur. Rakamlar geldiğinde aşağıdaki sıralama Sumy, Çernihiv, Lviv ve İvano-Frankivsk'i en soğuktan yukarı doğru dizecek."
   },
   "cold-snap-usa": {
     "title": "ABD'de Soğuk Hava Dalgası — Anlık Sıcaklıklar",
@@ -271,6 +351,14 @@
     "leadCity": "Birleşik Krallık'ta bu gece en sert ayaz {city}, gece en düşüğü {value} °C. Ayaza yatkın İskoç vadilerinden korunaklı iç çukurlara bu canlı sıralama, gece en soğuk {count} noktayı saat başı güncelleyerek listeler.",
     "leadEmpty": "Birleşik Krallık'ta ayaz bu gece en sert nerede — İskoç vadilerinde mi, iç İngiltere'de mi? Ölçümler geldiğinde bu canlı sıralama Aviemore, Braemar, Shawbury, Benson ve daha fazlasını gece en düşük sıcaklığına göre dizer."
   },
+  "heatwave-albania": {
+    "title": "Arnavutluk'ta Sıcak Hava Dalgası — Canlı Sıcaklık Sıralaması",
+    "label": "Arnavutluk",
+    "metaTitle": "Arnavutluk'ta sıcaklar — şehirler en sıcaktan sıralı",
+    "metaDesc": "Sıcak bir Arnavutluk gününde Adriyatik ovalarının Görice yaylasını ne kadar geride bıraktığı: her şehir son ölçümüne göre, saatlik verilerle yeniden sıralanır.",
+    "leadCity": "Arnavutluk'ta sıcağın en yoğun olduğu yer bu saatte {city}: {value} °C, ülkedeki en yüksek ölçüm. Sıcak batıdaki nehir vadilerinde, aşağı Vjosa'da ve Berat çevresindeki Osum boyunda yoğunlaşır; Dibra dağlık yöresi ile Arnavutluk Alpleri epeyce geride kalır. Aşağıda {count} şehir var, liste her saat yeniden yazılıyor.",
+    "leadEmpty": "Arnavutluk'un hangi köşesi en çok kavruluyor — Myzeqe ovaları mı, yoksa Shkumbin boyundaki Elbasan havzası mı? İlk değerler geldiğinde bu sıralama Tiran, Draç, Fier, Elbasan ve İşkodra'yı sıcaklığa göre dizecek."
+  },
   "heatwave-algeria": {
     "title": "Cezayir'de Sıcak Hava Dalgası — Canlı Sıcaklıklar",
     "label": "Cezayir",
@@ -303,6 +391,22 @@
     "leadCity": "Bahreyn'de şu an en sıcak nokta {value} °C ile {city}. Nemin sıcağı daha da ısırgan kıldığı bu alçak Körfez adasında, canlı sıralama ülkenin en sıcak {count} kasabasını saat başı güncelleyerek listeler.",
     "leadEmpty": "Bahreyn'de sıcak şu an ne kadar yakıcı? Ölçümler geldiğinde bu canlı sıralama Manama, Rifa, Muharrak ve daha fazlasını sıcaklığa göre dizer."
   },
+  "heatwave-belgium": {
+    "title": "Belçika'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Belçika",
+    "metaTitle": "Belçika'da sıcak dalgası — bugünün en yüksek değerleri",
+    "metaDesc": "Belçika'da sıcak hava dalgası, rakamlarla: sıralanan her şehir şu an ne kadar sıcak ve ilkle son arasındaki fark ne kadar, hiçbir ölçüm bir saatten eski değil.",
+    "leadCity": "Diğer bütün Belçika şehirleriyle karşılaştırıldığında bu saatin en sıcağı {value} °C ile {city} oluyor. Kempen platosunun kumlu toprağı çabuk ısınır, Liège'in aşağısındaki Meuse vadisi rüzgârdan korunur, Hesbaye'nin killi kuşağı da sıcağı akşama taşır. Liste {count} şehri kapsıyor ve düzeni saat başında yeniden kuruluyor.",
+    "leadEmpty": "Belçika'da sıcak genellikle önce Kempen kumullarında ve Meuse koridoru boyunca kendini gösterir. İlk ölçümler düştüğü anda bu sıralama Anvers, Hasselt, Genk, Liège ve diğerlerini hava sıcaklığına göre dizecek."
+  },
+  "heatwave-bosnia-herzegovina": {
+    "title": "Bosna-Hersek'te Sıcak Hava Dalgası — Canlı Sıcaklık",
+    "label": "Bosna-Hersek",
+    "metaTitle": "Bosna-Hersek'te sıcaklar — şu an en sıcak kasabalar",
+    "metaDesc": "Neretva vadisi ve Hersek karstından kuzeydeki Sava ovasına kadar Bosna-Hersek'in kasabaları canlı sıcaklığa göre sıralanır, değerler saatlik yenilenir.",
+    "leadCity": "Şu anda Bosna-Hersek sıcaklık sıralamasının önünde {value} °C ile {city} var. Yükü asıl Hersek taşır: Neretva vadisi ve çevresindeki çıplak karst gün boyu güneşi emer, jugo ise Adriyatik'in sıcak havasını iç kesime taşır. Burada {count} kasaba listeleniyor, her saat yeni bir sırayla.",
+    "leadEmpty": "Neretva vadisinin alçağındaki Mostar ve Čapljina genellikle en önde koşar; Trebinje, Bijeljina ve Banja Luka da hemen arkalarındadır. Ölçümler geldiğinde bu canlı sıralama ülkenin kasabalarını sıcaklığa göre dizer."
+  },
   "heatwave-botswana": {
     "title": "Botsvana'da Sıcak Hava Dalgası — Anlık Sıcaklıklar",
     "label": "Botsvana",
@@ -318,6 +422,14 @@
     "metaDesc": "Brezilya için canlı sıcaklık sıralaması: kuzeydoğudaki sertão'dan Orta-Batı'ya kadar en sıcak şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
     "leadCity": "Brezilya'da şu anda en sıcak yer {value} °C ile {city}. Yarı kurak kuzeydoğu sertão'sundan Orta-Batı yaylasına kadar bu canlı sıralama, ülkenin en sıcak {count} şehrini saatlik güncellemeyle listeliyor.",
     "leadEmpty": "Brezilya şu anda nerede daha sıcak — kuzeydoğu sertão'su mu yoksa Orta-Batı mı? Ölçümler geldiğinde bu canlı sıralama São Paulo, Rio de Janeiro, Cuiabá, Teresina ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "heatwave-bulgaria": {
+    "title": "Bulgaristan'da Sıcak Hava Dalgası — Canlı Sıcak Sıralaması",
+    "label": "Bulgaristan",
+    "metaTitle": "Bulgaristan sıcak sıralaması — ülke nerede en sıcak",
+    "metaDesc": "Bulgaristan'ın canlı sıcak sıralaması: Tuna Ovası'ndan Balkan Dağları'nın güneyindeki vadilere hangi şehirler en sıcak, liste saat başı yeniden dizilir.",
+    "leadCity": "Bulgaristan genelinde sıcağın tepe noktası {city}: {value} °C. En koyu sıcak genellikle Yukarı Trakya Ovası'nda Meriç boyunca ve Akdeniz havasının Struma vadisinden yukarı çıktığı korunaklı güneybatıda, Sandanski dolaylarında toplanır; ülkenin en sıcak {count} şehri saatlik güncellemeyle aşağıda.",
+    "leadEmpty": "Bulgaristan'da sıcak nadiren eşit dağılır: ovalar kavrulurken dağ kasabaları geride durur. İlk ölçümler geldiğinde bu sıralama Filibe, Eski Zağra, Rusçuk, Hasköy ve Sofya'yı sıcaklığa göre dizecek."
   },
   "heatwave-canada": {
     "title": "Kanada'da Sıcak Hava Dalgası — Anlık Sıcaklıklar",
@@ -342,6 +454,22 @@
     "metaDesc": "Hırvatistan için canlı sıcaklık sıralaması: Slavonya'nın Panonya ovasından Dalmaçya kıyısına en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
     "leadCity": "Hırvatistan'da şu an en sıcak nokta {value} °C ile {city}. Slavonya'nın Panonya ovasından Dalmaçya kıyısına uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
     "leadEmpty": "Hırvatistan'da en sıcak yer şu an iç kesimdeki Slavonya mı, Dalmaçya kıyısı mı? Ölçümler geldiğinde bu canlı sıralama Zagreb, Split, Osijek ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-cyprus": {
+    "title": "Kıbrıs'ta Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Kıbrıs",
+    "metaTitle": "Kıbrıs'ta sıcak dalgası — en sıcak kasabalar canlı sırada",
+    "metaDesc": "Kıbrıs'ta hangi kasabalar öğleden sonra deniz meltemiyle serinliyor, hangileri sıcağı meltemsiz karşılıyor: canlı sıcaklıklar en sıcaktan, saat başı yenilenir.",
+    "leadCity": "Adanın en yüksek değeri bu saatte {city} kentinden geliyor: {value} °C. Sıcak, Lefkoşa çevresindeki Mesarya Ovası'nda Trodos kütlesi ile Beşparmak Dağları arasına sıkışıp birikir ve ancak kıyının deniz havasını içeri bıraktığı yerlerde gevşer; sıralama {count} kasabayı kapsıyor, her saat yeni bir dizilim yayımlanıyor.",
+    "leadEmpty": "İlk sıcaklıklar yayımlanana kadar tablo boş kalır. Sonrasında Lefkoşa, Strovolos, Lakatamya ve Aradippu en sıcaktan başlayarak sıralanır; iç kesimdeki belediyeler genellikle kıyıdaki her yerin üstünde yer alır."
+  },
+  "heatwave-czechia": {
+    "title": "Çekya'da Sıcak Hava Dalgası — Canlı Sıcaklık Sıralaması",
+    "label": "Çekya",
+    "metaTitle": "Çekya'da sıcak dalgası — Güney Moravya kavrulurken",
+    "metaDesc": "Bu saatte Çekya'nın en yüksek sıcaklığını hangi şehir taşıyor ve Prag zirveye ne kadar yakın, hepsi canlı sıralamada; her saat yeniden bakılır.",
+    "leadCity": "Burada sıralanan {count} şehir arasında bu saatin en sıcağı {city}: {value} °C. Çek sıcağı arazinin en alçak ve en korunaklı olduğu yerlerde birikir: güneydoğuda Dyje ve Morava ovaları, Elbe'nin iki yakasındaki Polabí düzlüğü. Liste, her saatin ölçümleri geldikçe yeniden sıralanıyor.",
+    "leadEmpty": "Çek yazının sıcağı, arazinin Pannonya havzasına açıldığı ve bağların başladığı güneydoğudan gelir. İlk sıcaklıklar kaydedildikçe sıralama dolacak: Brno, Znojmo, Břeclav, Hodonín ve Uherské Hradiště, en sıcaktan başlayarak."
   },
   "heatwave-denmark": {
     "title": "Danimarka'da Sıcak Hava Dalgası — Anlık Sıcaklıklar",
@@ -374,6 +502,14 @@
     "metaDesc": "Yunanistan için canlı sıcaklık sıralaması: Teselya ovasından Ege adalarına ve Girit'e en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
     "leadCity": "Yunanistan'da şu an en sıcak nokta {value} °C ile {city}. İç kesimdeki Teselya ovasından Ege adalarına ve Girit'e uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
     "leadEmpty": "Yunanistan'da en sıcak yer şu an iç ovalar mı, Ege adaları mı? Ölçümler geldiğinde bu canlı sıralama Atina, Selanik, Larisa ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-hungary": {
+    "title": "Macaristan'da Sıcak Hava Dalgası — Canlı Sıcak Sıralaması",
+    "label": "Macaristan",
+    "metaTitle": "Macaristan'da sıcak dalgası — ovanın en sıcak kasabaları",
+    "metaDesc": "Puszta sıcağının takibi: Macaristan'ın en büyük şehirleri güncel hava sıcaklığına göre canlı sıralanır, açık havada çalışan herkes için saat başı yenilenir.",
+    "leadCity": "Şu an Macaristan genelindeki en yüksek değer {city} kentine ait: {value} °C. Büyük Macar Ovası'nda yaz böyle işler: puszta, Tisa vadisinden Kiskunság kumullarına ve Hortobágy'ye kadar kavrulur, gölge azdır, esinti daha da az. Ülkenin en sıcak {count} şehrinin bu sıralaması saatten saate yeniden çiziliyor.",
+    "leadEmpty": "Szeged, Kecskemét, Szolnok, Debrecen — ovanın büyük kasabalarının hepsi Macaristan'ın en sıcak öğleden sonrasında hak iddia eder. İlk değerler gelir gelmez bu sıralama meseleyi hava sıcaklığına göre çözecek."
   },
   "heatwave-india": {
     "title": "Hindistan'da Sıcak Hava Dalgası — Anlık Sıcaklıklar",
@@ -471,6 +607,14 @@
     "leadCity": "Meksika'da şu anda en sıcak yer {value} °C ile {city}. Kuzeydeki Sonora Çölü'nden Balsas çöküntüsüne kadar bu canlı sıralama, ülkenin en sıcak {count} şehrini saatlik güncellemeyle listeliyor.",
     "leadEmpty": "Meksika şu anda nerede daha sıcak — kuzeydeki çöller mi yoksa Pasifik ovaları mı? Ölçümler geldiğinde bu canlı sıralama Meksiko, Guadalajara, Monterrey, Mexicali ve daha fazlasını sıcaklığa göre sıralar."
   },
+  "heatwave-moldova": {
+    "title": "Moldova'da Sıcak Hava Dalgası — Canlı Sıcak Sıralaması",
+    "label": "Moldova",
+    "metaTitle": "Moldova'da sıcaklar — kasaba kasaba sıcaklıklar canlı",
+    "metaDesc": "Moldova'nın kasabaları canlı hava sıcaklığına göre en sıcaktan sıralı: Prut vadisinin bağlarında ve tarlalarında geçecek bir günden önce bakılacak sayfa.",
+    "leadCity": "Moldova'nın bu saatteki en yüksek sıcaklığı, {value} °C, {city} kentine ait. Güneydeki Bucak bozkırı önce kurur ve ısınır, aşağı Dinyester hemen arkasından gelir, ölçeğin ılıman ucu ise kuzeyde kalır. Aşağıdaki {count} kasaba son ölçümlerine göre sıralanıyor ve sıra her saatlik güncellemeyle değişiyor.",
+    "leadEmpty": "Moldova'nın ortasındaki ormanlık Kodri yöresi, çevresindeki açık tarlaların bir iki derece gerisinde kalır; bu yüzden Kişinev nadiren başa geçer. Ölçümler gelmeye başladığında Balti, Kahul, Komrat ve Soroka ona sıcaklık sırasında katılır."
+  },
   "heatwave-morocco": {
     "title": "Fas'ta Sıcak Hava Dalgası — Canlı Sıcaklıklar",
     "label": "Fas",
@@ -486,6 +630,14 @@
     "metaDesc": "Namibya için canlı sıcaklık sıralaması: Namib Çölü kıyısından Kalahari iç kesimlerine kadar en sıcak kasabalar, sıcaklığa göre sıralanır ve saatlik güncellenir.",
     "leadCity": "Namibya'da şu anda en sıcak yer {value} °C ile {city}. Atlantik kıyısındaki Namib Çölü ile Kalahari iç kesimleri arasında bu canlı sıralama, ülkenin en sıcak {count} kasabasını saatlik güncellemeyle listeliyor.",
     "leadEmpty": "Namibya şu anda nerede daha sıcak — çöl kıyısı mı yoksa Kalahari iç kesimleri mi? Ölçümler geldiğinde bu canlı sıralama Windhoek, Walvis Bay, Oshakati ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "heatwave-north-macedonia": {
+    "title": "Kuzey Makedonya'da Sıcak Hava Dalgası — Canlı Sıralama",
+    "label": "Kuzey Makedonya",
+    "metaTitle": "Kuzey Makedonya'da sıcaklar — en sıcak kasabalar canlı",
+    "metaDesc": "Kuzey Makedonya'da sıcak nerede zirve yapıyor — Yunanistan sınırındaki Vardar koridorunda mı, Ustrumca havzasında mı: saatlik yenilenen canlı sıcaklık listesi.",
+    "leadCity": "Sıcak önce Vardar koridorunda toplanır ve bugün orayı {value} °C ile {city} yönetiyor. Ege'den gelen sıcak hava vadiyi Gevgeli ile Demirkapı üzerinden yukarı iter, Ustrumca havzasına dökülür; Şar Dağları ve Ohri Gölü kıyıları ise belirgin biçimde serin kalır. Ülkenin en sıcak {count} kasabası burada, saatten saate.",
+    "leadEmpty": "Ülkenin kavrulduğu yer aşağı Vardar ovaları ile Ustrumca havzasıdır; canlı sıralama sıralayacak ölçümlere kavuştuğunda Gevgeli, Valandova, Demirkapı, Kavadar ve Köprülü'yü üst sıralarda beklemek gerekir."
   },
   "heatwave-oman": {
     "title": "Umman'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
@@ -519,6 +671,14 @@
     "leadCity": "Filipinler'de şu an en sıcak nokta {value} °C ile {city}. Orta Luzon ovaları, Visayalar ve Mindanao boyunca bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
     "leadEmpty": "Filipinler'de en sıcak yer şu an Luzon ovaları mı, Mindanao mu? Ölçümler geldiğinde bu canlı sıralama Manila, Tuguegarao, Cebu, Davao ve daha fazlasını sıcaklığa göre dizer."
   },
+  "heatwave-poland": {
+    "title": "Polonya'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Polonya",
+    "metaTitle": "Polonya'da sıcak hava dalgası — şu an en sıcak şehirler",
+    "metaDesc": "Polonya'da sıcağın seyri anlık olarak: batı ovalarından Mazovya'ya büyük şehirler hava sıcaklığına göre, en sıcaktan başlayarak dizilir ve saat başı güncellenir.",
+    "leadCity": "Polonya'da şu an hiçbir yer {city} kadar sıcak değil: {value} °C. Sıcak önce Wielkopolska ovalarında ve Vistül'ün orta havzasında birikir; açık düzlükte güneşi kesecek hiçbir şey yoktur. Bu canlı tablo ülkenin en sıcak {count} şehrini sıralar ve saat başı yeniden kurulur.",
+    "leadEmpty": "Bugün Polonya'nın en sıcak şehri hangisi — Warta ovasındaki bir kent mi, yoksa Vistül vadisine inen bir başkası mı? İlk ölçümler geldiği anda bu canlı tablo Poznań, Wrocław, Varşova, Zielona Góra ve diğerlerini sıcaklığa göre dizecek."
+  },
   "heatwave-portugal": {
     "title": "Portekiz'de Sıcak Hava Dalgası — Canlı Sıcaklıklar",
     "label": "Portekiz",
@@ -535,6 +695,14 @@
     "leadCity": "Katar'da şu an en sıcak nokta {value} °C ile {city}. Körfez kıyısındaki Doha'dan çöl içlerine uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
     "leadEmpty": "Katar'da en sıcak yer şu an nemli Körfez kıyısı mı, çöl içleri mi? Ölçümler geldiğinde bu canlı sıralama Doha, Reyyan, Vekre ve daha fazlasını sıcaklığa göre dizer."
   },
+  "heatwave-romania": {
+    "title": "Romanya'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Romanya",
+    "metaTitle": "Romanya'da sıcak dalgası — saat saat en sıcak şehirler",
+    "metaDesc": "Romanya için canlı sıcaklık sıralaması: Bükreş'in betonu tarlalar serinledikten sonra da sıcağını tutar, bu tablo başkentin nerede durduğunu saat saat gösterir.",
+    "leadCity": "Termometre {city} kentinde {value} °C gösteriyor; bu saatte Romanya'nın başka hiçbir yerinde bu kadar yüksek değil. Sorumlusu austru: Oltenya ovasını hiç kesintiye uğramadan geçen kuru bir güneybatı rüzgârı, gölgesiz tarlaları bütün öğleden sonra pişirir. En sıcak {count} şehir aşağıda ve her saatlik ölçüm sıralarını değiştirebilir.",
+    "leadEmpty": "Romanya'nın en kavurucu öğleden sonraları güneybatının hakkıdır; Banat ovası Mureş ile Timiş arasında dümdüz uzanır ve onu gölgeleyecek hiçbir şey yoktur. Bu sayfa, her biri bildirim yaptıkça Craiova, Drobeta-Turnu Severin, Temeşvar, Alexandria ve Giurgiu'yu sıraya dizecek."
+  },
   "heatwave-russia": {
     "title": "Rusya'da Sıcak Hava Dalgası — Anlık Sıcaklıklar",
     "label": "Rusya",
@@ -550,6 +718,30 @@
     "metaDesc": "Suudi Arabistan canlı sıcaklık sıralaması: Kızıldeniz kıyısından Arap çölü boyunca Riyad'a en sıcak şehirler, sıcaklığa göre dizilir, saat başı güncellenir.",
     "leadCity": "Suudi Arabistan'da şu an en sıcak nokta {value} °C ile {city}. Kızıldeniz kıyısından Arap çölü boyunca Riyad'a uzanan bu canlı sıralama, krallığın en sıcak {count} şehrini saat başı güncelleyerek listeler.",
     "leadEmpty": "Suudi Arabistan'ın en sıcak yeri şu an Kızıldeniz kıyısı mı, çöl içleri mi? Ölçümler geldiğinde bu canlı sıralama Riyad, Cidde, Mekke ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-serbia": {
+    "title": "Sırbistan'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Sırbistan",
+    "metaTitle": "Sırbistan'da sıcak dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Sırbistan'da çiftçiler, sürücüler ve açık havada çalışan herkes için bir sıcak sayfası: şehirler hava sıcaklığına göre en sıcaktan dizilir, liste saat başı kurulur.",
+    "leadCity": "Bu saatin en sıcak Sırbistan şehri {city}: {value} °C. Voyvodina'nın Pannonya ovası önce ısınır, korunaklı Büyük Morava vadisi ise bu sıcağı akşamın içine kadar tutar; bu yüzden ikisi liderliği sık sık el değiştirir. {count} şehrin tamamı güncel hava sıcaklığına göre sıralanıyor, saatlik güncellemeyle.",
+    "leadEmpty": "Sırbistan'da sıcak bugün Banat ovasına mı yerleşiyor, yoksa Tuna koridoruna mı? İlk ölçümler geldiği anda bu canlı sıralama Novi Sad, Zrenjanin, Smederevo, Kragujevac ve Niş'i sıcaklığa göre dizecek."
+  },
+  "heatwave-slovakia": {
+    "title": "Slovakya'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Slovakya",
+    "metaTitle": "Slovakya'da sıcak dalgası — sıcak bugün nerede zirvede",
+    "metaDesc": "Slovakya'nın en büyük şehirleri için canlı sıcaklıklar: Žitný ostrov ve Váh vadisinden Hornád havzasına kadar, sıralama saat başında tazelenir.",
+    "leadCity": "Slovakya sıcaklık sıralaması {city} ve {value} °C'lik ölçümle açılıyor. Hurbanovo ile Komárno çevresindeki Tuna Ovası genellikle önce ısınır, Bodrog yakınındaki Doğu Slovakya Ovası hemen arkasından gelir. Aşağıdaki {count} Slovak şehrinin sırasını yalnızca hava sıcaklığı belirliyor ve bu sıra her saat yeniden karara bağlanıyor.",
+    "leadEmpty": "Slovakya'da sıcak güneyin işidir: batıda Podunajská ovası, doğuda Zemplín düzlükleri. Saatin ilk değerleri yayımlandığında Nitra, Nové Zámky, Trnava, Michalovce ve Bratislava en sıcaktan aşağı doğru sıralanacak."
+  },
+  "heatwave-slovenia": {
+    "title": "Slovenya'da Sıcak Hava Dalgası — En Sıcak Şehirler Canlı",
+    "label": "Slovenya",
+    "metaTitle": "Slovenya şu an ne kadar sıcak — canlı şehir sıralaması",
+    "metaDesc": "Slovenya'da sıcak, şehir şehir: genellikle Prekmurje ovası ile aşağı Sava en sıcak, Alp vadileri en serin olur ve liste saatte bir yeniden sıralanır.",
+    "leadCity": "Slovenya'da sıcak {city} kentinde zirve yapıyor: {value} °C. Mura ve Drava çevresindeki Pannonya kenarı önce ısınır, güneydoğudaki alçak Bela krajina havzası da pek geride kalmaz; aşağıdaki tablo Slovenya'nın en sıcak {count} kasabasını kapsıyor ve düzeni her saat yeniden çiziliyor.",
+    "leadEmpty": "Yazın Slovenya'nın Pannonya doğusu, Alp kuzeybatısını genellikle birkaç derece geride bırakır. İlk ölçümler alındığında liste Murska Sobota, Ptuj, Novo mesto, Maribor ve Ljubljana'yı sıcaklığa göre dizer."
   },
   "heatwave-south-africa": {
     "title": "Güney Afrika'da Sıcak Hava Dalgası — Anlık Sıcaklıklar",
@@ -614,6 +806,14 @@
     "metaDesc": "Birleşik Krallık için canlı sıcaklık sıralaması: İngiltere'nin güneydoğusundan kuzeye doğru en sıcak şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
     "leadCity": "Birleşik Krallık'ta şu anda en sıcak yer {value} °C ile {city}. İngiliz sıcaklarının zirve yaptığı İngiltere'nin güneydoğusundan ülkenin kuzeyine doğru bu canlı sıralama, en sıcak {count} şehri saatlik güncellemeyle listeliyor.",
     "leadEmpty": "Birleşik Krallık şu anda nerede daha sıcak — güneydoğu mu yoksa Midlands mı? Ölçümler geldiğinde bu canlı sıralama Londra, Birmingham, Manchester, Cardiff ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "heatwave-ukraine": {
+    "title": "Ukrayna'da Sıcaklar — Canlı Sıcaklık Sıralaması",
+    "label": "Ukrayna",
+    "metaTitle": "Ukrayna'da sıcak dalgası — bozkır şu an nerede en sıcak",
+    "metaDesc": "Ukrayna'da sıcağın en ağır olduğu yerler: güneydeki bozkır, Dinyeper şehirleri ve kuzey ormanları karşılaştırılır, sıralama en sıcak hava sıcaklığıyla başlar.",
+    "leadCity": "{city}, {value} °C ile Ukrayna sıcaklık sıralamasının başında. Aşağı Dinyeper ile Karadeniz arasındaki güney bozkırı önce ısınır; ovalardan esen kuru suhovey değerleri daha da yukarı çekebilir. Bu canlı liste ülkenin en sıcak {count} şehrini kapsıyor ve her saat yeniden diziliyor.",
+    "leadEmpty": "Ukrayna'da sıcak, kuzeydeki ormanlara varmadan çok önce güney bozkırına yerleşir. İlk ölçümler alındığında aşağıdaki liste Herson, Mykolayiv, Odesa ve Zaporijya'yı sıcaklık sırasına koyacak."
   },
   "heatwave-usa": {
     "title": "ABD'de Sıcak Hava Dalgası — Anlık Sıcaklıklar",
@@ -711,6 +911,14 @@
     "leadCity": "ABD'de şu an en bunaltıcı yer {city}, çiy noktası {value} °C. Meksika Körfezi kıyısından nemli Ortabatı'ya bu canlı sıralama, havanın en boğucu olduğu {count} şehri saat başı güncelleyerek listeler.",
     "leadEmpty": "ABD şu an en çok nerede bunaltıyor — Körfez kıyısında mı, Ortabatı'da mı? Ölçümler geldiğinde bu canlı sıralama Houston, New Orleans, Miami, Chicago ve daha fazlasını çiy noktasına göre dizer."
   },
+  "pollen-belgium": {
+    "title": "Belçika'da Polen — Canlı Sayım Sıralaması",
+    "label": "Belçika",
+    "metaTitle": "Belçika'da polen — şehir şehir en yüksek sayımlar",
+    "metaDesc": "Belçika'daki saman nezlesi hastaları için: şehir şehir canlı polen yükü, huş ya da çayır sezonunun nerede zirve yaptığını gösterir ve saat başı güncellenir.",
+    "leadCity": "Polen {value}/m³ ile Belçika'nın en ağır yükünü şu anda {city} taşıyor. Sorumlular çoğunlukla huş ve çayır polenidir; Condroz tarlalarından ve Sambre vadisi çayırlarından savrulur, Ardenler ormanları da kendi payını ekler. {count} şehrin tamamının sayımları her saat yeniden hesaplanıyor.",
+    "leadEmpty": "Polen şehirlerde mi daha kötü, yoksa açık tarlalarda mı? İlk sayımlar geldiği anda Namur, Charleroi, Mons, Leuven ve diğerleri en ağır yükten başlayarak sıralanacak."
+  },
   "pollen-france": {
     "title": "Fransa'da Polen — Canlı Alerji Sıralaması",
     "label": "Fransa",
@@ -743,6 +951,14 @@
     "leadCity": "ABD'de şu an en yüksek polen yükünü {city} taşıyor: polen {value}/m³. Ağaç, çayır ve kısır otu poleni Güney'den Ortabatı'ya zirveye çıkarken bu canlı sıralama, poleni en kötü {count} şehri saat başı güncelleyerek listeler.",
     "leadEmpty": "ABD'de polen şu an en kötü nerede — Güney'de mi, Ortabatı'da mı? Ölçümler geldiğinde bu canlı sıralama Atlanta, Dallas, Houston, Kansas City ve daha fazlasını polen sayımına göre dizer."
   },
+  "sea-temperature-bulgaria": {
+    "title": "Bulgaristan'da Deniz Suyu Sıcaklığı — Canlı Sıralama",
+    "label": "Bulgaristan",
+    "metaTitle": "Karadeniz'de yüzme suyu — Bulgaristan kıyısı canlı",
+    "metaDesc": "Bulgaristan'ın Karadeniz tatil yerleri için deniz suyu sıcaklıkları: kuzeyde Balçık'tan Sozopol ve Istranca kıyısına, en sıcaktan başlayarak saatlik ölçümlerle.",
+    "leadCity": "Deniz suyu Bulgaristan kıyısında bugün en sıcak {city} açıklarında: {value} °C. Kaliakra Burnu'nun altındaki korunaklı koylardan Burgaz Körfezi'nin uzun kumsallarına kadar bu canlı sıralama, ülkenin {count} kıyı şehrini ve yüzme suyunu saatten saate güncelleyerek kapsıyor.",
+    "leadEmpty": "Karadeniz'in yüzme suyu ilkbahar boyunca yavaş ısınır ve sıcağını eylüle kadar korur. Ölçümler geldiği anda bu sayfa Varna, Burgaz, Nesebar, Pomorie ve Primorsko'yu deniz sıcaklığına göre sıralar."
+  },
   "sea-temperature-croatia": {
     "title": "Hırvatistan'da Deniz Suyu Sıcaklığı — Canlı Sıralama",
     "label": "Hırvatistan",
@@ -750,6 +966,14 @@
     "metaDesc": "Hırvatistan için canlı deniz suyu sıcaklığı sıralaması: Adriyatik yüzme suyunun şu an en sıcak olduğu yerler, İstria'dan Dalmaçya'ya, saat başı güncellenir.",
     "leadCity": "Hırvatistan'da şu an en sıcak yüzme suyu {value}°C ile {city} açıklarında. İstria'dan Dalmaçya'ya Adriyatik boyunca bu canlı sıralama, denizi en sıcak olan {count} kıyı noktasını saat başı güncelleyerek listeler.",
     "leadEmpty": "Hırvatistan'da deniz şu an en sıcak nerede — İstria'da mı, Dalmaçya'da mı? Ölçümler geldiğinde bu canlı sıralama Split, Dubrovnik, Zadar, Rijeka ve daha fazlasını deniz sıcaklığına göre dizer."
+  },
+  "sea-temperature-cyprus": {
+    "title": "Kıbrıs'ta Deniz Suyu Sıcaklığı — Canlı Sıralama",
+    "label": "Kıbrıs",
+    "metaTitle": "Kıbrıs'ta deniz sıcaklığı — en sıcak yüzme suyu canlı",
+    "metaDesc": "Kıbrıs için canlı deniz yüzeyi sıralaması: Akdeniz her tatil yerinde ne kadar sıcak, güney kıyısından batı koylarına kadar, her saat yeniden dizilir.",
+    "leadCity": "Akdeniz suyu {city} açıklarında {value} °C ile en sıcak noktasına ulaşıyor. Güneydeki korunaklı kıyı boyunca yüzme suyu sıcağını en uzun süre tutar; kuzeyden esen meltem ise Hrisohu'ya bakan açık koyları çalkalayabilir. Burada {count} kıyı kasabası sıralanıyor ve sıra her saat yenileniyor.",
+    "leadEmpty": "Kıbrıs çevresinde Akdeniz bugün ne kadar sıcak — güneydeki tatil yerlerinde mi, batı koylarında mı? İlk ölçümler geldiğinde bu sıralama Limasol, Larnaka, Ayia Napa, Protaras ve Baf'ı deniz sıcaklığına göre yerleştirir."
   },
   "sea-temperature-greece": {
     "title": "Yunanistan'da Deniz Suyu Sıcaklığı — Canlı Sıralama",
@@ -823,6 +1047,22 @@
     "leadCity": "Norveç'te şu anda en fazla taze kar, önümüzdeki hafta beklenen {value} cm ile {city}. Batı dağlarından uzak kuzeye kadar bu canlı sıralama, ülkenin en karlı {count} kasabasını saatlik güncellemeyle listeliyor.",
     "leadEmpty": "Norveç şu anda en çok karı nerede alıyor — dağlar mı yoksa kuzey mi? Ölçümler geldiğinde bu canlı sıralama Tromsø, Lillehammer, Bodø, Røros ve daha fazlasını taze kara göre sıralar."
   },
+  "snow-poland": {
+    "title": "Polonya'da Taze Kar — Canlı Sıralama",
+    "label": "Polonya",
+    "metaTitle": "Polonya kar tahmini — en çok kar nereye yağacak",
+    "metaDesc": "Polonya için yedi günlük taze kar görünümü: şehirler beklenen yeni kar miktarına göre, en kalınından başlayarak sıralanır, rakamlar saat başı yeniden denetlenir.",
+    "leadCity": "Önümüzdeki yedi günde Polonya'nın en yoğun taze karı {city} için görünüyor: {value} cm. Karın çoğu Podhale'nin Karpat kenarına ve Beskitlere, Sudetlerdeki Karkonosze sırtına ve Suwałki göller yöresine düşer; burada {count} şehir sıralanıyor, saatlik güncellemeyle.",
+    "leadEmpty": "Bu hafta Polonya'da en kalın taze kar nereye düşecek — Beskitlere mi, Karkonosze'ye mi, yoksa Suwałki göllerinin çevresine mi? Tahmin yüklendiğinde bu tablo Zakopane, Bielsko-Biała, Jelenia Góra, Suwałki ve diğerlerini beklenen kar yağışına göre sıralayacak."
+  },
+  "snow-romania": {
+    "title": "Romanya'da Taze Kar — Canlı 7 Günlük Görünüm",
+    "label": "Romanya",
+    "metaTitle": "Romanya'da taze kar — haftanın en yoğun yağışları",
+    "metaDesc": "Romanya için yedi günlük taze kar görünümü: Karpat kenarından Moldova platosuna en kalın karı bekleyen şehirler sıralanır, liste saat başı güncellenir.",
+    "leadCity": "Romanya'nın önümüzdeki haftaki en yoğun kar yağışı {city} yönüne ilerliyor: {value} cm. Făgăraş ve Rodna sırtlarından Bukovina tepelerine ve Erdel havzasına uzanan bu görünüm, en çok taze karı bekleyen {count} şehri saatlik güncellemeyle sıralıyor.",
+    "leadEmpty": "Yedi günlük tahminler yüklenir yüklenmez bu sayfa dolacak ve Braşov, Miercurea Ciuc, Sibiu, Suceava ile Baia Mare'yi önümüzdeki hafta beklenen taze kar kalınlığına göre dizecek."
+  },
   "snow-russia": {
     "title": "Rusya'da Taze Kar — Canlı Sıralama",
     "label": "Rusya",
@@ -830,6 +1070,22 @@
     "metaDesc": "Rusya için canlı kar sıralaması: şu an en çok taze karın yağdığı yerler, Avrupa ovasından Sibirya'ya, saat başı güncellenir.",
     "leadCity": "Rusya'da şu an en çok taze kar {city}, önümüzdeki hafta {value} cm bekleniyor. Avrupa ovasından Urallar ve Sibirya'ya bu canlı sıralama, ülkenin en karlı {count} şehrini saat başı güncelleyerek listeler.",
     "leadEmpty": "Rusya şu an en çok kar nerede alıyor — Avrupa ovasında mı, Sibirya'da mı? Ölçümler geldiğinde bu canlı sıralama Moskova, Yekaterinburg, Novosibirsk, Murmansk ve daha fazlasını taze kara göre dizer."
+  },
+  "snow-slovakia": {
+    "title": "Slovakya'da Taze Kar — Canlı Sıralama",
+    "label": "Slovakya",
+    "metaTitle": "Slovakya'da kar — en çok karı hangi kasabalar bekliyor",
+    "metaDesc": "Slovakya için yedi günlük taze kar görünümü: Yüksek Tatralar ve Orava'dan Spiš ile Liptov kasabalarına, toplamlar her saat yeniden hesaplanır.",
+    "leadCity": "Gelecek hafta ülkenin en kalın taze karını {city} alıyor: {value} cm. Kuzeyli akış karı önce Malá Fatra'ya ve Alçak Tatralara yığar, Hron vadisi payını sonra alır. Bu yedi günlük görünüm Slovakya'nın en karlı {count} şehrini sıralıyor ve sıra her saat yeniden hesaplanıyor.",
+    "leadEmpty": "Önümüzdeki hafta için henüz kar kaydedilmedi. Görünüm dolduğunda bu tablo Poprad, Ružomberok, Banská Bystrica, Žilina ve Martin'i yedi gün içinde beklenen taze kara göre sıralayacak."
+  },
+  "snow-slovenia": {
+    "title": "Slovenya'da Kar Yağışı — Canlı Kar Sıralaması",
+    "label": "Slovenya",
+    "metaTitle": "Slovenya kar görünümü — yedi gün, canlı sıralamayla",
+    "metaDesc": "Önümüzdeki hafta Slovenya genelinde beklenen taze kar: Karavanke ve Pohorje'den Notranjska yaylalarına kadar, sıralama her saat güncellenir.",
+    "leadCity": "{value} cm taze kar önümüzdeki yedi gün için {city} kentine öngörülüyor; Slovenya'da başka hiçbir yere bu kadarı düşmüyor. Adriyatik'ten gelen nemli hava Julian Alpleri ile Kamnik-Savinja sırasına yaslanırken burja Karst kenarını süpürür; en karlı {count} kasaba aşağıda listeleniyor ve liste her saat tazeleniyor.",
+    "leadEmpty": "Buraya ne kadar kar düşeceğini yükseklik belirler: vadideki kasabalar açık kalırken üstlerindeki sırtlar dolabilir. Tahminler geldikçe sıralama dolacak ve Jesenice, Kranj, Škofja Loka, Velenje ile Celje beklenen kar yağışına göre dizilecek."
   },
   "snow-sweden": {
     "title": "İsveç'te Taze Kar — Canlı Sıralama",
@@ -863,6 +1119,22 @@
     "leadCity": "Avustralya'da şu an en rüzgârlı yer {value} km/s ile {city}. Doğu kıyısı alçak basınçları ve tropik siklonlar geçerken bu canlı sıralama, ülkenin en rüzgârlı {count} şehrini saat başı güncelleyerek listeler.",
     "leadEmpty": "Avustralya şu an ne kadar fırtınalı — tropik kuzey mi, güney kıyısı mı? Ölçümler geldiğinde bu canlı sıralama Cairns, Darwin, Melbourne, Hobart ve daha fazlasını rüzgâr hızına göre dizer."
   },
+  "storm-belgium": {
+    "title": "Belçika'da Fırtınalar — Anlık Rüzgâr Hızları",
+    "label": "Belçika",
+    "metaTitle": "Belçika'da fırtınalar — rüzgâr şu an nerede en güçlü",
+    "metaDesc": "Belçika'da rüzgâr, tahmin değil ölçüm olarak: sıralanan her şehirdeki güncel hız, en güçlüsünden en sakinine doğru, saatlik yenilemeyle verilir.",
+    "leadCity": "Belçika'nın {count} şehri rüzgâr hızına göre dizildiğinde listenin başında {value} km/s ile {city} yer alıyor. En sert darbeler Kuzey Denizi'nin güneyinden kayan alçak basınçlarla gelir; rüzgâr sonra Schelde boyunca iç kesime yürür ve çıplak Hautes Fagnes platosunda onu kıracak hiçbir şey bulamaz. Liste her saat yeniden kuruluyor.",
+    "leadEmpty": "Bu sıralama ilk rüzgâr ölçümlerini bekliyor. Ölçümler ulaştığında Ostend, Brugge, Gent ve Brüksel rüzgâr hızına göre yerlerini alacak; açık Kuzey Denizi kıyısı genellikle korunaklı iç kesimin önünde olur."
+  },
+  "storm-czechia": {
+    "title": "Çekya'da Fırtınalar — Canlı Rüzgâr Sıralaması",
+    "label": "Çekya",
+    "metaTitle": "Çekya'da fırtınalar — hamleler nerede en güçlü",
+    "metaDesc": "Atlantik alçak basınçları Šumava ve Krkonoše sırtları üzerinden Çekya'ya girerken şehirlerin rüzgâr hızları canlı sıralanır, saat başı yeniden hesaplanır.",
+    "leadCity": "Rüzgâr şu anda en sert {city} çevresinde esiyor: {value} km/s. Önce açık araziler hisseder — Kuzey Bohemya havzasının üstündeki Cevher Dağları kenarı, Jeseníky dorukları ve aralarındaki açık ovalar. En rüzgârlı {count} şehir burada; sıra her saatlik güncellemeyle değişiyor.",
+    "leadEmpty": "Rüzgâr hızları henüz gelmedi. Geldiklerinde Prag, Plzeň, Ústí nad Labem, Liberec ve Hradec Králové en güçlü rüzgârdan aşağı doğru sıralanacak; sırt kasabaları genellikle listenin üst basamaklarında olur."
+  },
   "storm-france": {
     "title": "Fransa'da Fırtınalar — Anlık Rüzgâr ve Yağış",
     "label": "Fransa",
@@ -878,6 +1150,14 @@
     "metaDesc": "Yunanistan için canlı rüzgâr sıralaması: meltem Ege boyunca kükrerken en rüzgârlı şehirler, saat başı güncellenir.",
     "leadCity": "Yunanistan'da şu an en rüzgârlı yer {value} km/s ile {city}. Meltem Ege ve Kikladlar boyunca kükrerken bu canlı sıralama, ülkenin en rüzgârlı {count} şehrini saat başı güncelleyerek listeler.",
     "leadEmpty": "Yunanistan şu an ne kadar fırtınalı — Ege adaları mı, anakara mı? Ölçümler geldiğinde bu canlı sıralama Atina, Mikonos, Heraklion, Rodos ve daha fazlasını rüzgâr hızına göre dizer."
+  },
+  "storm-hungary": {
+    "title": "Macaristan'da Fırtınalar — Canlı Rüzgâr Sıralaması",
+    "label": "Macaristan",
+    "metaTitle": "Macaristan'da fırtınalar — saat saat en rüzgârlı şehirler",
+    "metaDesc": "Macaristan'da rüzgârın en sert vurduğu yerler: Mátra sırtlarından Tuna'ya kadar bütün büyük şehirler güncel rüzgâr hızına göre her saat yeniden sıralanır.",
+    "leadCity": "{value} km/s, {city} kentinde — bu saatte Macaristan'ın hiçbir yeri daha rüzgârlı değil. Kuzeybatı rüzgârları Tuna geçidinden Kisalföld'e dolar; fırtına hatları Bakony'yi aştığında Balaton'un fırtına uyarı lambaları yanar. {count} şehrin tamamı her saat denetlenip yeniden sıralanıyor.",
+    "leadEmpty": "Şimdilik boş: anemometreler henüz veri göndermedi. Gönderdiklerinde Győr, Sopron, Siófok, Budapeşte ve diğerleri rüzgâr hızına göre sıraya girecek ve ülkenin düz kuzeybatısı genellikle ilk sıraları alacak."
   },
   "storm-iceland": {
     "title": "İzlanda'da Fırtınalar — Anlık Rüzgâr ve Yağış",
@@ -927,6 +1207,14 @@
     "leadCity": "Norveç'te şu anda en rüzgârlı yer {value} km/s ile {city}. Atlantik fırtınaları batı kıyısına ve dağlara çarparken bu canlı sıralama, ülkenin en rüzgârlı {count} kasabasını saatlik güncellemeyle listeliyor.",
     "leadEmpty": "Norveç şu anda ne kadar fırtınalı — batı kıyısı mı yoksa dağlar mı? Ölçümler geldiğinde bu canlı sıralama Bergen, Ålesund, Bodø, Stavanger ve daha fazlasını rüzgâr hızına göre sıralar."
   },
+  "storm-poland": {
+    "title": "Polonya'da Fırtınalar — Anlık Rüzgâr Hızları",
+    "label": "Polonya",
+    "metaTitle": "Polonya'da fırtınalar — kıyıdan Tatralara canlı rüzgâr",
+    "metaDesc": "Polonya için rüzgâr takibi: Baltık limanları, Pomeranya kıyısı ve dağ etekleri şehir şehir karşılaştırılır, en güçlü rüzgâr her zaman listenin başında tutulur.",
+    "leadCity": "En yüksek rüzgâr şu anda {city} kentinde ölçülüyor: {value} km/s. Polonya'nın en sert darbeleri çoğunlukla Baltık'tan gelir, Hel Yarımadası'nı sıyırıp Gdansk Körfezi'ne dolar; halny föni ise Tatra Dağları'nın kuzey yamacından aşağı boşalır. Ülkenin en rüzgârlı {count} şehri burada sıralanıyor ve her saat tazeleniyor.",
+    "leadEmpty": "En güçlü rüzgâr şu an Pomeranya kıyısında mı, yoksa Tatralardan inen halny'de mi? Ölçümler gelmeye başladığında bu sıralama Gdansk, Szczecin, Gdynia, Koszalin ve diğerlerini rüzgâr hızına göre dizecek."
+  },
   "storm-portugal": {
     "title": "Portekiz'de Fırtınalar — Canlı Rüzgâr ve Yağış",
     "label": "Portekiz",
@@ -934,6 +1222,14 @@
     "metaDesc": "Portekiz için canlı rüzgâr sıralaması: Atlantik sistemleri kıyıyı süpürürken en rüzgârlı şehirler, kuzeyden Algarve'ye, saat başı güncellenir.",
     "leadCity": "Portekiz'de şu an en rüzgârlı yer {value} km/s ile {city}. Atlantik sistemleri kuzeyden Algarve'ye kıyı boyunca ilerlerken bu canlı sıralama, ülkenin en rüzgârlı {count} şehrini saat başı güncelleyerek listeler.",
     "leadEmpty": "Portekiz şu an ne kadar fırtınalı — Atlantik kuzeyi mi, Algarve mi? Ölçümler geldiğinde bu canlı sıralama Porto, Lizbon, Sagres, Faro ve daha fazlasını rüzgâr hızına göre dizer."
+  },
+  "storm-romania": {
+    "title": "Romanya'da Fırtınalar — Anlık Rüzgâr Hızları",
+    "label": "Romanya",
+    "metaTitle": "Romanya'da fırtınalar — şu an en rüzgârlı şehirler",
+    "metaDesc": "Crivăț yerleştiğinde önce Karadeniz kıyısı ile doğu ovaları hisseder: Romanya'daki şehir rüzgârlarının en güçlüsü canlı sıralamada, saat saat verilir.",
+    "leadCity": "{value} km/s ile Romanya rüzgâr sıralamasının önünde {city} gidiyor. Darbeyi açık araziler yer: Bărăgan bozkırı, Dobruca platosu ve doğudan geleni hiçbir şeyin yavaşlatmadığı düz Tuna Deltası ağızları. En rüzgârlı {count} şehir, saat başında yeniden sıralanıyor.",
+    "leadEmpty": "Crivăț, Romanya'nın kış rüzgârıdır; kuzeydoğudan Moldova ovası üzerinden sürer ve Siret'in Tuna'ya kavuştuğu yerde hız kazanır. Hızlar ulaştığında bu sayfa Köstence, Tulça, Galaç, Brăila ve Buzău'yu en rüzgârlıdan başlayarak sıralayacak."
   },
   "storm-spain": {
     "title": "İspanya'da Fırtınalar — Canlı Rüzgâr ve Yağış",
@@ -950,6 +1246,14 @@
     "metaDesc": "Birleşik Krallık için canlı rüzgâr sıralaması: Atlantik alçak basınçları geçerken en rüzgârlı şehirler, açık batı kıyısından iç kesimlere doğru, saatlik güncellenir.",
     "leadCity": "Birleşik Krallık'ta şu anda en rüzgârlı yer {value} km/s ile {city}. Atlantik alçak basınçları batıdan içeri süzülürken bu canlı sıralama, ülkenin en rüzgârlı {count} şehrini saatlik güncellemeyle listeliyor.",
     "leadEmpty": "Birleşik Krallık şu anda ne kadar fırtınalı — açık batı kıyısı mı yoksa iç kesimler mi? Ölçümler geldiğinde bu canlı sıralama Glasgow, Belfast, Plymouth, Aberdeen ve daha fazlasını rüzgâr hızına göre sıralar."
+  },
+  "storm-ukraine": {
+    "title": "Ukrayna'da Fırtınalar — Anlık Rüzgâr ve Yağış",
+    "label": "Ukrayna",
+    "metaTitle": "Ukrayna'da fırtınalar — rüzgâr en güçlü hangi şehirde",
+    "metaDesc": "Ukrayna için canlı rüzgâr sıralaması: Azak kıyısından Harkiv ovasına kadar en sert rüzgârı hangi şehir alıyor, en rüzgârlısı listenin başında tutulur.",
+    "leadCity": "Ukrayna'da fırtına sıralamasının ilk sırasını {value} km/s'lik rüzgârıyla {city} alıyor. Önünde durabilecek pek bir şey yok: açık bozkır, Dinyeper'in geniş baraj gölleri ve Azak Denizi'nin alçak kıyısı rüzgârı serbest bırakır, sonbahar fırtınaları da suyu Azak sığlıklarına yığar. {count} şehir, saatte bir güncelleniyor.",
+    "leadEmpty": "Fırtınalar açık bozkırda, Dinyeper baraj gölleri üzerinde ve Azak Denizi'nin alçak kıyısı boyunca hiçbir engelle karşılaşmaz. Anemometreler bildirim yapar yapmaz bu tablo Harkiv, Dnipro, Poltava ve Vinnitsa'yı rüzgâr hızına göre dizecek."
   },
   "sunshine-hours-australia": {
     "title": "Avustralya'da Güneşlenme — Canlı Sıralama",

@@ -1,4 +1,12 @@
 {
+  "air-quality-bosnia-herzegovina": {
+    "title": "Chất lượng không khí ở Bosnia và Herzegovina — AQI trực tiếp",
+    "label": "Bosnia và Herzegovina",
+    "metaTitle": "Chất lượng không khí Bosnia và Herzegovina — trực tiếp",
+    "metaDesc": "Bảng AQI Hoa Kỳ trực tiếp cho Bosnia và Herzegovina, nơi nghịch nhiệt mùa đông trong thung lũng Bosna và Miljacka quyết định thị trấn nào hít thở tệ nhất, theo từng giờ.",
+    "leadCity": "Bosnia và Herzegovina có bầu không khí xấu nhất giờ này ở {city} — AQI Hoa Kỳ {value}. Khí lạnh đọng trong các thung lũng hẹp của đất nước và đậy kín chúng nhiều ngày liền, nhốt bên dưới khói từ lò củi và lò than, từ nhà máy điện Tuzla và Kakanj cùng dòng xe của khu luyện thép. Bảng này liệt kê {count} thành phố và được dựng lại đúng đầu giờ.",
+    "leadEmpty": "Lớp nghịch nhiệt Sarajevo là cái bẫy không khí nổi tiếng nhất nước, nhưng Zenica, Kakanj, Lukavac và Tuzla thường đo được số tệ hơn. Ngay khi cảm biến báo về, trang này sẽ xếp chúng theo AQI Hoa Kỳ, không khí bẩn nhất lên trên cùng."
+  },
   "air-quality-china": {
     "title": "Chất lượng không khí ở Trung Quốc — Xếp hạng AQI trực tiếp",
     "label": "Trung Quốc",
@@ -6,6 +14,14 @@
     "metaDesc": "Bảng xếp hạng chất lượng không khí trực tiếp của Trung Quốc: các thành phố có không khí tệ nhất hiện giờ theo AQI Hoa Kỳ, từ đồng bằng Hoa Bắc lan ra, cập nhật mỗi giờ.",
     "leadCity": "Ngay lúc này, không khí ô nhiễm nhất Trung Quốc là ở {city}, với AQI Hoa Kỳ {value}. Từ đồng bằng Hoa Bắc tới vùng lõi công nghiệp, bảng xếp hạng trực tiếp này liệt kê {count} thành phố ô nhiễm nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Không khí Trung Quốc đang tệ nhất ở đâu — đồng bằng Hoa Bắc hay miền đông công nghiệp? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Bắc Kinh, Thượng Hải, Thành Đô, Thạch Gia Trang và nhiều nơi khác theo AQI Hoa Kỳ."
+  },
+  "air-quality-czechia": {
+    "title": "Chất lượng không khí ở Séc — Xếp hạng AQI trực tiếp",
+    "label": "Séc",
+    "metaTitle": "Chất lượng không khí ở Séc — AQI tệ nhất lúc này",
+    "metaDesc": "Bảng AQI Hoa Kỳ trực tiếp cho Séc, dành cho những ai sống cuối gió vành đai công nghiệp Ostrava–Karviná hoặc dưới một lớp nghịch nhiệt mùa đông, mỗi giờ một số đo mới.",
+    "leadCity": "Giờ này không khí ở {city} tệ nhất nước Séc, với AQI Hoa Kỳ {value}. Kịch bản quen thuộc — khí lạnh bị nhốt trong lòng chảo Ostrava dưới lớp nghịch nhiệt mùa đông, bên dưới là lò luyện cốc và nhà máy thép, còn các thị trấn nhỏ thì đốt nhiên liệu rắn. Cả {count} thành phố đều được xếp ở đây; thứ tự cập nhật mỗi giờ một lần.",
+    "leadEmpty": "Trước khi các chỉ số đầu tiên về, trang này chưa có gì để sắp. Khi các trạm quan trắc báo số, Ostrava, Karviná, Havířov, Frýdek-Místek và Třinec sẽ vào hàng, không khí bẩn nhất lên đầu."
   },
   "air-quality-egypt": {
     "title": "Chất lượng không khí ở Ai Cập — Bảng xếp hạng AQI trực tiếp",
@@ -47,6 +63,14 @@
     "leadCity": "Ngay lúc này, không khí xấu nhất Mexico là ở {city}, với AQI Hoa Kỳ {value}. Từ Thung lũng Mexico trên cao tới vùng công nghiệp Bajío, bảng xếp hạng trực tiếp này liệt kê {count} thành phố ô nhiễm nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Không khí Mexico đang xấu nhất nơi đâu — Thung lũng Mexico hay vùng Bajío? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Mexico City, Toluca, Guadalajara, Monterrey và nhiều nơi khác theo AQI Hoa Kỳ."
   },
+  "air-quality-north-macedonia": {
+    "title": "Chất lượng không khí ở Bắc Macedonia — AQI trực tiếp",
+    "label": "Bắc Macedonia",
+    "metaTitle": "Chất lượng không khí Bắc Macedonia — nơi tệ nhất, trực tiếp",
+    "metaDesc": "Lò củi, đội xe cũ kỹ và than nâu định hình không khí mùa đông của Bắc Macedonia: trang này xếp các thành phố cả nước theo AQI Hoa Kỳ, làm lại mỗi giờ.",
+    "leadCity": "Nơi núi khép lại, không khí ngừng chuyển động: {city} lúc này đo được AQI Hoa Kỳ {value}, cao nhất Bắc Macedonia. Lòng chảo Skopje, thung lũng Polog ở Tetovo và đồng bằng Pelagonia đều hoạt động như những cái bát, giữ nguyên tại chỗ khói của một ngày đông lặng gió. {count} thành phố được so sánh ở đây, và mỗi giờ mới lại đặt lại thứ tự.",
+    "leadEmpty": "Từ tháng Mười một đến tháng Hai, Tetovo, Skopje, Bitola, Kičevo và Kumanovo thay nhau đứng đầu bảng khói mù của cả nước. Khi những số đo đầu tiên về, trang này sẽ xếp chúng theo AQI Hoa Kỳ."
+  },
   "air-quality-pakistan": {
     "title": "Chất lượng không khí ở Pakistan — Xếp hạng AQI trực tiếp",
     "label": "Pakistan",
@@ -54,6 +78,22 @@
     "metaDesc": "Bảng xếp hạng chất lượng không khí trực tiếp của Pakistan: các thành phố có không khí tệ nhất hiện giờ theo AQI Hoa Kỳ, từ vành đai khói mù Punjab lan ra, cập nhật mỗi giờ.",
     "leadCity": "Ngay lúc này, không khí ô nhiễm nhất Pakistan là ở {city}, với AQI Hoa Kỳ {value}. Khắp vành đai khói mù Punjab và các thành phố lớn, bảng xếp hạng trực tiếp này liệt kê {count} thành phố ô nhiễm nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Không khí Pakistan đang tệ nhất ở đâu — Lahore và Punjab hay nơi khác? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Lahore, Karachi, Faisalabad, Peshawar và nhiều nơi khác theo AQI Hoa Kỳ."
+  },
+  "air-quality-poland": {
+    "title": "Chất lượng không khí ở Ba Lan — Xếp hạng AQI trực tiếp",
+    "label": "Ba Lan",
+    "metaTitle": "Khói mù ở Ba Lan — không khí tệ nhất theo từng giờ",
+    "metaDesc": "Xem nơi nào ở Ba Lan có không khí độc hại nhất hôm nay: các thành phố chấm theo thang AQI Hoa Kỳ, tệ nhất lên đầu, với khói mù mùa sưởi hiện rõ, cập nhật mỗi giờ.",
+    "leadCity": "Với AQI Hoa Kỳ {value}, {city} đang có không khí tệ nhất Ba Lan lúc này. Than và củi đốt trong những lò sưởi gia đình cũ kỹ, rồi bị nghịch nhiệt mùa đông giữ lại trên lòng chảo Śląsk và trong vùng trũng Kraków bên sông Wisła, gây ra phần lớn tác hại; {count} thành phố được xếp hạng ở đây, mỗi giờ một thứ tự mới.",
+    "leadEmpty": "Khói mù Ba Lan tụ lại nơi lò than gặp không khí mùa đông tù đọng: vùng đô thị Śląsk, và Kraków nằm dưới thung lũng. Ngay khi có dữ liệu, bảng dưới đây xếp Kraków, Katowice, Rybnik và Zabrze theo AQI Hoa Kỳ."
+  },
+  "air-quality-serbia": {
+    "title": "Chất lượng không khí ở Serbia — Xếp hạng AQI trực tiếp",
+    "label": "Serbia",
+    "metaTitle": "Chất lượng không khí Serbia — thành phố ô nhiễm nhất",
+    "metaDesc": "Khói mù Serbia dưới dạng bảng xếp hạng: sưởi bằng than củi, nghịch nhiệt trong thung lũng và vành đai than nâu Kolubara đẩy AQI Hoa Kỳ lên cao nhất, sắp lại mỗi giờ.",
+    "leadCity": "Không khí bẩn nhất Serbia lúc này treo trên {city}, với AQI Hoa Kỳ {value}. Lò sưởi gia đình, dòng xe qua Belgrade và các nhà máy điện của lòng chảo Kolubara đều nuôi lớp mù, còn trong những đêm đông lặng gió, thung lũng Timok và Zapadna Morava giữ nó sát mặt đất. {count} thành phố bên dưới được xếp lại mỗi giờ.",
+    "leadEmpty": "Belgrade, Valjevo, Užice, Bor và Pančevo thay nhau đứng đầu bảng ô nhiễm của Serbia, nhất là vào những đêm lặng gió của mùa sưởi. Khi các phép đo đầu tiên về, trang này sẽ xếp chúng theo AQI Hoa Kỳ."
   },
   "air-quality-thailand": {
     "title": "Chất lượng không khí ở Thái Lan — Xếp hạng AQI trực tiếp",
@@ -79,6 +119,14 @@
     "leadCity": "Ngay lúc này, không khí ô nhiễm nhất nước Mỹ là ở {city}, với AQI Hoa Kỳ {value}. Dù là khói mù mùa hè hay khói cháy rừng trôi dạt, bảng xếp hạng trực tiếp này liệt kê {count} thành phố ô nhiễm nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Không khí Mỹ đang tệ nhất ở đâu — khói mù California hay khói cháy rừng vùng nội địa? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Los Angeles, Fresno, Phoenix, New York và nhiều nơi khác theo AQI Hoa Kỳ."
   },
+  "cold-snap-belarus": {
+    "title": "Đợt rét ở Belarus — Thành phố lạnh nhất trực tiếp",
+    "label": "Belarus",
+    "metaTitle": "Đợt rét ở Belarus — xếp hạng nhiệt độ trực tiếp",
+    "metaDesc": "Belarus không có bờ biển nào làm dịu một đợt rét: bảng trực tiếp này xếp các thành phố theo nhiệt độ hiện tại, lạnh nhất lên trên, giữ đúng theo từng giờ.",
+    "leadCity": "Belarus lạnh nhất ở {city} vào lúc này — {value} °C. Nằm sâu trong lục địa, đất nước này lạnh dần từ vùng hồ phương bắc xuôi theo lưu vực sông Dnepr tới đầm lầy Pripyat của vùng Polesia, và dải cao Belarus nâng phần trung tâm lên cao hơn, lạnh hơn nữa. {count} thành phố được xếp hạng, và mỗi giờ lại có một lần sắp mới.",
+    "leadEmpty": "Ở Belarus, nơi nào đang giữ mức nhiệt thấp nhất cả nước trong giờ này? Khi những quan trắc đầu tiên về, bảng này sẽ xếp Minsk, Vitebsk, Gomel, Mogilev và Brest, với số đo sâu nhất ở trên cùng."
+  },
   "cold-snap-canada": {
     "title": "Đợt rét ở Canada — Nhiệt độ trực tiếp",
     "label": "Canada",
@@ -86,6 +134,14 @@
     "metaDesc": "Bảng xếp hạng rét trực tiếp của Canada: các thành phố lạnh nhất từ vùng Prairie tới các lãnh thổ phía bắc, sắp theo nhiệt độ và cập nhật mỗi giờ.",
     "leadCity": "Nơi lạnh nhất Canada ngay bây giờ là {city} với {value} °C. Từ vùng Prairie lộng gió tới các lãnh thổ phía bắc, bảng xếp hạng trực tiếp này liệt kê {count} thành phố lạnh nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Canada đang lạnh nhất ở đâu — vùng Prairie hay vùng cực bắc? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Winnipeg, Edmonton, Regina, Yellowknife và nhiều nơi khác theo nhiệt độ."
+  },
+  "cold-snap-estonia": {
+    "title": "Đợt rét ở Estonia — Xếp hạng thành phố trực tiếp",
+    "label": "Estonia",
+    "metaTitle": "Đợt rét Estonia — xếp hạng trực tiếp nơi lạnh nhất",
+    "metaDesc": "Cao nguyên Haanja lên đầu, bờ đảo xuống cuối: trang này đặt các thành phố Estonia cạnh nhau theo nhiệt độ hiện tại và gọi tên nơi lạnh nhất, cập nhật mỗi giờ.",
+    "leadCity": "Trong giờ này, không đâu trên đất Estonia lạnh bằng {city}, nơi không khí đứng ở {value} °C. Sương giá đọng trong các trũng nội địa quanh Jõgeva và trên cao nguyên Haanja ở đông nam, còn hồ Peipsi và biển khơi làm chậm đà rơi của nhiệt độ ở hai bên. {count} thành phố được xếp hạng, thứ tự vẽ lại mỗi giờ.",
+    "leadEmpty": "Số đo thấp nhất của Estonia có thể xuất hiện sâu trong đất liền hoặc, ít khi hơn, ngoài các đảo. Ngay khi có phép đo, bảng xếp hạng này sẽ sắp Tartu, Narva, Võru, Kuressaare và Tallinn, lạnh nhất lên đầu."
   },
   "cold-snap-finland": {
     "title": "Đợt rét ở Phần Lan — Nhiệt độ trực tiếp",
@@ -102,6 +158,22 @@
     "metaDesc": "Bảng xếp hạng rét trực tiếp của Kazakhstan: các thành phố lạnh nhất khắp thảo nguyên phía bắc, sắp theo nhiệt độ và cập nhật mỗi giờ.",
     "leadCity": "Nơi lạnh nhất Kazakhstan hiện giờ là {city} với {value} °C. Trên thảo nguyên phía bắc lộng gió, bảng xếp hạng trực tiếp này liệt kê {count} thành phố lạnh nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Kazakhstan đang lạnh nhất ở đâu — thảo nguyên phía bắc hay miền đông? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Astana, Kostanay, Pavlodar, Petropavl và nhiều nơi khác theo nhiệt độ."
+  },
+  "cold-snap-latvia": {
+    "title": "Đợt rét ở Latvia — Xếp hạng rét trực tiếp",
+    "label": "Latvia",
+    "metaTitle": "Nơi lạnh nhất Latvia lúc này — xếp hạng trực tiếp",
+    "metaDesc": "Dành cho ai đang theo dõi một đợt rét ở Latvia: bảng trực tiếp các số đo đô thị thấp nhất cả nước, sắp lại mỗi giờ khi có quan trắc mới về.",
+    "leadCity": "Ở {city}, cột thủy ngân dừng ở {value} °C, đứng đầu bảng rét của Latvia. Những số đo thấp nhất thường tụ về vùng hồ Latgale và dọc thung lũng sông Gauja, nơi không khí lặng đọng lại qua đêm, còn biển Baltic rộng mở giữ cho bờ Kurzeme ôn hòa hơn. Danh sách đầy đủ {count} thành phố được cập nhật đúng đầu mỗi giờ.",
+    "leadEmpty": "Rét ở Latvia thường cắn mạnh nhất ở nơi xa biển — nhưng chính xác là ở đâu trong giờ này? Khi các quan trắc về, bảng xếp hạng này sẽ xếp Daugavpils, Rēzekne, Valmiera, Riga và Liepāja từ lạnh nhất trở lên."
+  },
+  "cold-snap-lithuania": {
+    "title": "Đợt rét ở Litva — Nhiệt độ trực tiếp",
+    "label": "Litva",
+    "metaTitle": "Đợt rét ở Litva — những thành phố lạnh nhất, trực tiếp",
+    "metaDesc": "Xếp hạng rét trực tiếp cho Litva: một cái nhìn giản dị về thành phố nào đang giữ số đo thấp nhất, và sương giá trong nội địa thấp hơn ven biển bao nhiêu, làm mới mỗi giờ.",
+    "leadCity": "Rét sâu nhất lúc này ở {city}: {value} °C. Sương giá tụ trước tiên trong các trũng khuất gió của vùng Dzūkija và dọc trung lưu sông Nemunas, nơi những đêm quang mây rút hết hơi ấm đi, còn doi cát Curonia và bờ tây thường ấm hơn vài độ. Cả {count} thành phố đều có mặt, và bảng được dựng lại mỗi giờ.",
+    "leadEmpty": "Nội địa Litva hay bờ biển Baltic — giờ này rét đang gắt nhất ở đâu? Ngay khi số đo đầu tiên về, bảng xếp hạng trực tiếp này sẽ sắp Vilnius, Kaunas, Utena, Alytus và Klaipėda từ nhiệt độ thấp nhất trở lên."
   },
   "cold-snap-norway": {
     "title": "Đợt rét ở Na Uy — Nhiệt độ trực tiếp",
@@ -126,6 +198,14 @@
     "metaDesc": "Bảng xếp hạng rét trực tiếp của Thụy Điển: các thị trấn lạnh nhất từ vùng nội địa Norrland xuống miền nam, sắp theo nhiệt độ và cập nhật mỗi giờ.",
     "leadCity": "Nơi lạnh nhất Thụy Điển lúc này là {city} với {value} °C. Từ vùng nội địa Norrland xuống miền nam, bảng xếp hạng trực tiếp này liệt kê {count} thị trấn lạnh nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Thụy Điển đang lạnh nhất ở đâu — vùng nội địa Norrland hay miền bắc? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Kiruna, Östersund, Umeå, Stockholm và nhiều nơi khác theo nhiệt độ."
+  },
+  "cold-snap-ukraine": {
+    "title": "Đợt rét ở Ukraine — Nhiệt độ trực tiếp",
+    "label": "Ukraine",
+    "metaTitle": "Đợt rét ở Ukraine — theo dõi các thành phố lạnh nhất",
+    "metaDesc": "Sương giá đang cắn sâu đến đâu trên khắp Ukraine, theo từng thành phố: số đo xếp từ lạnh nhất trở xuống, với miền đông bắc và các thung lũng Karpat thường dẫn đầu.",
+    "leadCity": "Số đo lạnh nhất Ukraine lúc này thuộc về {city} — {value} °C. Không khí lục địa tràn từ đông bắc xuống mà chẳng có gì cản nổi trên đầm lầy Polissia và đồng bằng Sumy, Chernihiv, trong khi các thung lũng Karpat tự sinh ra sương giá của riêng mình; {count} thành phố, dựng lại theo từng giờ.",
+    "leadEmpty": "Sương giá cắn trước hết ở miền đông bắc và trong các thung lũng khuất gió của dãy Karpat, còn bờ Biển Đen là nơi cuối cùng chuyển lạnh. Khi các con số về tới, bảng xếp hạng dưới đây sẽ sắp Sumy, Chernihiv, Lviv và Ivano-Frankivsk từ lạnh nhất trở lên."
   },
   "cold-snap-usa": {
     "title": "Đợt rét ở Mỹ — Nhiệt độ trực tiếp",
@@ -271,6 +351,14 @@
     "leadCity": "Sương giá nặng nhất Vương quốc Anh đêm nay là ở {city}, nơi nhiệt độ thấp xuống {value} °C. Từ các thung lũng Scotland dễ đọng sương giá tới những lòng chảo nội địa khuất gió, bảng xếp hạng trực tiếp này liệt kê {count} nơi có đêm lạnh nhất, cập nhật mỗi giờ.",
     "leadEmpty": "Sương giá ở Anh đang nặng nhất đêm nay nơi đâu — các thung lũng Scotland hay vùng nội địa Anh? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Aviemore, Braemar, Shawbury, Benson và nhiều nơi khác theo nhiệt độ thấp ban đêm."
   },
+  "heatwave-albania": {
+    "title": "Nắng nóng ở Albania — Xếp hạng nhiệt độ trực tiếp",
+    "label": "Albania",
+    "metaTitle": "Nắng nóng ở Albania — nhiệt độ, nóng nhất lên đầu",
+    "metaDesc": "Vùng đất thấp ven Adriatic bỏ xa cao nguyên Korçë đến mức nào trong một ngày nóng ở Albania: mọi thành phố sắp theo số đo mới nhất, xếp lại khi dữ liệu mỗi giờ về.",
+    "leadCity": "Cái nóng dữ nhất giờ này dồn vào {city} — {value} °C, số đo cao nhất toàn Albania. Nó tập trung tại các thung lũng sông miền tây, hạ lưu sông Vjosa và sông Osum quanh Berat, trong khi vùng cao Dibra và dãy Alps Albania còn kém xa. {count} thành phố xuất hiện bên dưới, danh sách viết lại mỗi giờ.",
+    "leadEmpty": "Góc nào của Albania nung nấu dữ nhất — vùng đất thấp Myzeqe hay lòng chảo Elbasan dọc sông Shkumbin? Khi các giá trị đầu tiên về, bảng xếp hạng này sẽ sắp Tirana, Durrës, Fier, Elbasan và Shkodër theo nhiệt độ."
+  },
   "heatwave-algeria": {
     "title": "Nắng nóng ở Algeria — Nhiệt độ trực tiếp",
     "label": "Algeria",
@@ -303,6 +391,22 @@
     "leadCity": "Nóng nhất Bahrain hiện giờ là {city} với {value} °C. Trên hòn đảo thấp giữa Vịnh Ba Tư — nơi độ ẩm khiến cái nóng càng gay gắt — bảng xếp hạng trực tiếp này liệt kê {count} thị trấn nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Cái nóng ở Bahrain hiện gay gắt đến đâu? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Manama, Riffa, Muharraq và nhiều nơi khác theo nhiệt độ."
   },
+  "heatwave-belgium": {
+    "title": "Nắng nóng ở Bỉ — Nhiệt độ trực tiếp",
+    "label": "Bỉ",
+    "metaTitle": "Nắng nóng ở Bỉ — số đo cao nhất trong ngày",
+    "metaDesc": "Nước Bỉ trong đợt nắng nóng, bằng những con số: mỗi thành phố đang nóng đến đâu, chênh lệch từ đầu bảng xuống cuối bảng ra sao, không số đo nào quá một giờ tuổi.",
+    "leadCity": "So với mọi thành phố khác của Bỉ, {city} ấm nhất trong giờ này với {value} °C. Đất cát trên cao nguyên Kempen ấm lên nhanh, thung lũng sông Meuse dưới Liège nằm khuất gió, còn vành đai đất hoàng thổ Hesbaye giữ hơi nóng tới tận chiều tối. Danh sách gồm {count} thành phố, thứ tự định lại đúng đầu giờ.",
+    "leadEmpty": "Cái nóng ở Bỉ thường xuất hiện trước tiên trên vùng cát Kempen và dọc hành lang sông Meuse. Ngay khi số đo đầu tiên về, bảng xếp hạng này sẽ sắp Antwerpen, Hasselt, Genk, Liège và nhiều nơi khác theo nhiệt độ không khí."
+  },
+  "heatwave-bosnia-herzegovina": {
+    "title": "Nắng nóng ở Bosnia và Herzegovina — Nhiệt trực tiếp",
+    "label": "Bosnia và Herzegovina",
+    "metaTitle": "Nắng nóng ở Bosnia và Herzegovina — nơi nóng nhất",
+    "metaDesc": "Xếp hạng nhiệt độ trực tiếp cho Bosnia và Herzegovina, từ thung lũng Neretva và vùng karst Herzegovina tới đồng bằng sông Sava ở phía bắc, tính lại mỗi giờ.",
+    "leadCity": "Ngay lúc này {city} dẫn đầu bảng nắng nóng của Bosnia và Herzegovina với {value} °C. Herzegovina hứng nặng nhất: thung lũng Neretva và vùng karst trơ trụi quanh đó hút nắng cả ngày, còn gió jugo mang không khí ấm từ biển Adriatic vào sâu trong đất liền. {count} thị trấn được liệt kê ở đây, mỗi giờ một thứ tự mới.",
+    "leadEmpty": "Mostar và Čapljina, nằm thấp trong thung lũng Neretva, thường là những nơi dẫn đầu, theo sát là Trebinje, Bijeljina và Banja Luka. Khi số đo về, bảng xếp hạng trực tiếp này sẽ sắp các thị trấn cả nước theo nhiệt độ."
+  },
   "heatwave-botswana": {
     "title": "Nắng nóng ở Botswana — Nhiệt độ trực tiếp",
     "label": "Botswana",
@@ -318,6 +422,14 @@
     "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Brazil: các thành phố nóng nhất từ vùng sertão đông bắc tới cao nguyên Trung Tây, sắp theo nhiệt độ và cập nhật mỗi giờ.",
     "leadCity": "Nơi nóng nhất Brazil ngay bây giờ là {city} với {value} °C. Từ vùng sertão bán khô hạn ở đông bắc tới cao nguyên Trung Tây, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Brazil đang nóng nhất ở đâu — vùng sertão đông bắc hay Trung Tây? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp São Paulo, Rio de Janeiro, Cuiabá, Teresina và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-bulgaria": {
+    "title": "Nắng nóng ở Bulgaria — Xếp hạng nhiệt trực tiếp",
+    "label": "Bulgaria",
+    "metaTitle": "Xếp hạng nhiệt Bulgaria — nơi nóng nhất cả nước",
+    "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Bulgaria: thành phố nào nóng nhất, từ đồng bằng Danube tới các thung lũng phía nam dãy Stara Planina, sắp lại mỗi giờ.",
+    "leadCity": "Trên khắp Bulgaria, nhiệt cao nhất là ở {city} — {value} °C. Cái nóng sâu nhất thường đọng dọc sông Maritsa trên đồng bằng Thrace Thượng và ở vùng tây nam khuất gió gần Sandanski, nơi không khí Địa Trung Hải men theo thung lũng sông Struma đi lên; {count} thành phố nóng nhất cả nước theo sau, cập nhật mỗi giờ.",
+    "leadEmpty": "Nhiệt ở Bulgaria hiếm khi trải đều: đồng bằng nung nấu trong khi các thị trấn miền núi giữ mình. Khi có những phép đo đầu tiên, bảng xếp hạng này sẽ sắp Plovdiv, Stara Zagora, Ruse, Haskovo và Sofia theo nhiệt độ."
   },
   "heatwave-canada": {
     "title": "Nắng nóng ở Canada — Nhiệt độ trực tiếp",
@@ -342,6 +454,22 @@
     "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Croatia: các thành phố nóng nhất từ đồng bằng Pannonia vùng Slavonia tới bờ biển Dalmatia, sắp theo nhiệt độ và cập nhật mỗi giờ.",
     "leadCity": "Nơi nóng nhất Croatia hiện giờ là {city} với {value} °C. Từ đồng bằng Pannonia vùng Slavonia tới bờ biển Dalmatia, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Croatia đang nóng nhất ở đâu — vùng nội địa Slavonia hay bờ biển Dalmatia? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Zagreb, Split, Osijek và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-cyprus": {
+    "title": "Nắng nóng ở Síp — Nhiệt độ trực tiếp",
+    "label": "Síp",
+    "metaTitle": "Nắng nóng ở Síp — các thị trấn nóng nhất, trực tiếp",
+    "metaDesc": "Thị trấn nào ở Síp được gió biển buổi chiều làm dịu và nơi nào phải chịu nóng mà không có nó — nhiệt độ trực tiếp, nóng nhất lên đầu, sắp lại mỗi giờ.",
+    "leadCity": "Síp chạm {value} °C tại {city} trong giờ này, số đo cao nhất trên đảo. Nhiệt dồn lại trên đồng bằng Mesaoria quanh Nicosia, bị kẹp giữa khối núi Troodos và dãy Kyrenia, và chỉ dịu đi nơi bờ biển cho gió biển lùa vào; bảng xếp hạng gồm {count} thị trấn, mỗi giờ công bố một thứ tự mới.",
+    "leadEmpty": "Bảng còn trống cho tới khi các nhiệt độ đầu tiên được công bố. Sau đó, Nicosia, Strovolos, Lakatamia và Aradippou sẽ được sắp từ nóng nhất trở xuống, và các đô thị nội địa thường vượt lên trên mọi nơi ven biển."
+  },
+  "heatwave-czechia": {
+    "title": "Nắng nóng ở Séc — Xếp hạng nhiệt độ trực tiếp",
+    "label": "Séc",
+    "metaTitle": "Nắng nóng ở Séc — nơi Nam Morava nung nấu",
+    "metaDesc": "Bảng nhiệt trực tiếp của Séc: thành phố nào giữ số đo cao nhất cả nước trong giờ này, và Praha có gần tốp đầu hay không, xem lại mỗi giờ một lần.",
+    "leadCity": "Trong {count} thành phố được xếp ở đây, {city} là nơi nóng nhất giờ này, {value} °C. Cái nóng xứ Séc đọng lại nơi đất thấp và khuất gió nhất: vùng thấp Dyje và Morava ở đông nam, cùng đồng bằng Polabí hai bên sông Labe. Danh sách được sắp lại khi số đo của mỗi giờ về tới.",
+    "leadEmpty": "Mùa hè xứ Séc lấy hơi nóng từ phía đông nam, nơi đất mở ra về phía lòng chảo Pannonia và những vườn nho bắt đầu. Bảng xếp hạng sẽ đầy khi các nhiệt độ đầu tiên được ghi: Brno, Znojmo, Břeclav, Hodonín và Uherské Hradiště, nóng nhất lên trước."
   },
   "heatwave-denmark": {
     "title": "Nắng nóng ở Đan Mạch — Nhiệt độ trực tiếp",
@@ -374,6 +502,14 @@
     "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Hy Lạp: các thành phố nóng nhất từ đồng bằng Thessaly tới các đảo Aegea và Crete, sắp theo nhiệt độ và cập nhật mỗi giờ.",
     "leadCity": "Nóng nhất Hy Lạp lúc này là {city} với {value} °C. Từ đồng bằng Thessaly nội địa tới các đảo Aegea và Crete, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Hy Lạp đang nóng nhất ở đâu — các đồng bằng nội địa hay các đảo Aegea? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Athens, Thessaloniki, Larissa và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-hungary": {
+    "title": "Nắng nóng ở Hungary — Xếp hạng nhiệt trực tiếp",
+    "label": "Hungary",
+    "metaTitle": "Nắng nóng ở Hungary — thị trấn nóng nhất trên đồng bằng",
+    "metaDesc": "Theo dõi cái nóng vùng puszta: bảng xếp hạng trực tiếp các thành phố lớn của Hungary theo nhiệt độ hiện tại, hữu ích cho ai làm việc ngoài trời, sắp lại mỗi giờ.",
+    "leadCity": "Đến lúc này, số đo cao nhất toàn Hungary là {value} °C của {city}. Mùa hè trên Đại Bình nguyên diễn ra như thế: vùng puszta nung nấu từ thung lũng sông Tisza qua vùng cát Kiskunság tới Hortobágy, ít bóng râm và càng ít gió. Bảng xếp hạng {count} thành phố nóng nhất cả nước được vẽ lại theo từng giờ.",
+    "leadEmpty": "Szeged, Kecskemét, Szolnok, Debrecen — các thị trấn lớn trên đồng bằng đều nhận mình có những buổi chiều nóng nhất Hungary. Bảng xếp hạng này sẽ phân định bằng nhiệt độ không khí ngay khi các giá trị đầu tiên về."
   },
   "heatwave-india": {
     "title": "Nắng nóng ở Ấn Độ — Nhiệt độ trực tiếp",
@@ -471,6 +607,14 @@
     "leadCity": "Nơi nóng nhất Mexico ngay bây giờ là {city} với {value} °C. Từ sa mạc Sonora phía bắc tới vùng trũng Balsas, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Mexico đang nóng nhất ở đâu — các sa mạc phía bắc hay vùng đất thấp Thái Bình Dương? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Mexico City, Guadalajara, Monterrey, Mexicali và nhiều nơi khác theo nhiệt độ."
   },
+  "heatwave-moldova": {
+    "title": "Nắng nóng ở Moldova — Xếp hạng nhiệt trực tiếp",
+    "label": "Moldova",
+    "metaTitle": "Nắng nóng ở Moldova — nhiệt độ từng thị trấn, trực tiếp",
+    "metaDesc": "Các thị trấn Moldova xếp theo nhiệt độ không khí trực tiếp, nóng nhất lên đầu: đáng xem trước một ngày ngoài vườn nho và đồng ruộng thung lũng sông Prut, dựng lại mỗi giờ.",
+    "leadCity": "Nhiệt độ cao nhất Moldova trong giờ này, {value} °C, thuộc về {city}. Thảo nguyên Bugeac ở cực nam khô đi và nóng lên trước tiên, theo sát là hạ lưu sông Nistru, nên miền bắc giữ đầu mát hơn của thang đo. {count} thị trấn bên dưới được sắp theo số đo mới nhất, thứ hạng đổi theo mỗi lần cập nhật hằng giờ.",
+    "leadEmpty": "Vùng rừng Codri ở giữa Moldova thường thấp hơn đồng ruộng trống xung quanh một hai độ, nên Chișinău hiếm khi dẫn đầu. Khi số đo bắt đầu về, Bălți, Cahul, Comrat và Soroca sẽ cùng vào bảng theo thứ tự nhiệt độ."
+  },
   "heatwave-morocco": {
     "title": "Nắng nóng ở Maroc — Nhiệt độ trực tiếp",
     "label": "Maroc",
@@ -486,6 +630,14 @@
     "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Namibia: các thị trấn nóng nhất từ bờ sa mạc Namib tới vùng nội địa Kalahari, sắp theo nhiệt độ và cập nhật mỗi giờ.",
     "leadCity": "Nóng nhất Namibia lúc này là {city} với {value} °C. Giữa sa mạc Namib bên bờ Đại Tây Dương và vùng nội địa Kalahari, bảng xếp hạng trực tiếp này liệt kê {count} thị trấn nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Namibia đang nóng nhất ở đâu — bờ biển sa mạc hay nội địa Kalahari? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Windhoek, Walvis Bay, Oshakati và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-north-macedonia": {
+    "title": "Nắng nóng ở Bắc Macedonia — Xếp hạng nhiệt trực tiếp",
+    "label": "Bắc Macedonia",
+    "metaTitle": "Nắng nóng ở Bắc Macedonia — thị trấn nóng nhất, trực tiếp",
+    "metaDesc": "Nơi cái nóng của Bắc Macedonia lên đỉnh — hành lang Vardar gần biên giới Hy Lạp hay lòng chảo Strumica — trình bày thành danh sách nhiệt độ trực tiếp, làm mới mỗi giờ.",
+    "leadCity": "Nhiệt tụ trước hết ở hành lang sông Vardar, và hôm nay {city} dẫn đầu với {value} °C. Không khí ấm từ biển Aegea đẩy ngược lên thung lũng qua Gevgelija và Demir Kapija rồi tràn vào lòng chảo Strumica, còn dãy Šar và bờ hồ Ohrid vẫn mát hơn thấy rõ. {count} thị trấn nóng nhất cả nước được liệt kê ở đây, theo từng giờ.",
+    "leadEmpty": "Vùng đất thấp hạ lưu sông Vardar và lòng chảo Strumica là nơi cả nước nung nấu: hãy chờ Gevgelija, Valandovo, Demir Kapija, Kavadarci và Veles ở nhóm đầu khi bảng xếp hạng trực tiếp có số liệu để sắp."
   },
   "heatwave-oman": {
     "title": "Nắng nóng ở Oman — Nhiệt độ trực tiếp",
@@ -519,6 +671,14 @@
     "leadCity": "Nơi nóng nhất Philippines ngay bây giờ là {city} với {value} °C. Khắp đồng bằng trung Luzon, vùng Visayas và Mindanao, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Philippines đang nóng nhất ở đâu — đồng bằng Luzon hay Mindanao? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Manila, Tuguegarao, Cebu, Davao và nhiều nơi khác theo nhiệt độ."
   },
+  "heatwave-poland": {
+    "title": "Nắng nóng ở Ba Lan — Nhiệt độ trực tiếp",
+    "label": "Ba Lan",
+    "metaTitle": "Nắng nóng ở Ba Lan — những thành phố nóng nhất lúc này",
+    "metaDesc": "Theo dõi cái nóng lan khắp Ba Lan theo thời gian thực: các thành phố lớn xếp theo nhiệt độ không khí, nóng nhất lên đầu, từ vùng đất thấp phía tây tới Mazowsze, sắp lại mỗi giờ.",
+    "leadCity": "Không nơi nào ở Ba Lan nóng hơn {city} lúc này, {value} °C. Cái nóng dồn lên trước hết ở vùng đất thấp Wielkopolska và dọc trung lưu sông Wisła, nơi đồng bằng trống trải chẳng có gì cản nắng; bảng trực tiếp này xếp {count} thành phố nóng nhất cả nước và dựng lại mỗi giờ.",
+    "leadEmpty": "Thành phố nào của Ba Lan nóng nhất hôm nay — một nơi ngoài đồng bằng sông Warta, hay một nơi dưới thung lũng sông Wisła? Ngay khi có số liệu đầu tiên, bảng trực tiếp này sẽ sắp Poznań, Wrocław, Warszawa, Zielona Góra và nhiều nơi khác theo nhiệt độ."
+  },
   "heatwave-portugal": {
     "title": "Nắng nóng ở Bồ Đào Nha — Nhiệt độ trực tiếp",
     "label": "Bồ Đào Nha",
@@ -535,6 +695,14 @@
     "leadCity": "Nơi nóng nhất Qatar hiện giờ là {city} với {value} °C. Từ Doha bên bờ Vịnh Ba Tư đến vùng sa mạc nội địa, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Qatar đang nóng nhất ở đâu — bờ Vịnh ẩm ướt hay sa mạc nội địa? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Doha, Al Rayyan, Al Wakrah và nhiều nơi khác theo nhiệt độ."
   },
+  "heatwave-romania": {
+    "title": "Nắng nóng ở Romania — Nhiệt độ trực tiếp",
+    "label": "Romania",
+    "metaTitle": "Nắng nóng ở Romania — thành phố nóng nhất theo giờ",
+    "metaDesc": "Xếp hạng nhiệt trực tiếp cho Romania: bê tông Bucharest giữ nhiệt rất lâu sau khi đồng ruộng đã nguội, và bảng này cho thấy thủ đô đang đứng ở đâu, theo từng giờ.",
+    "leadCity": "Nhiệt kế chỉ {value} °C ở {city}, cao hơn bất kỳ nơi nào khác tại Romania trong giờ này. Thủ phạm là gió austru: luồng tây nam khô vượt qua đồng bằng Oltenia không gì cản, để đồng ruộng không bóng râm nung nấu suốt buổi chiều. {count} thành phố nóng nhất theo sau, và mỗi số đo hằng giờ đều có thể đổi thứ tự.",
+    "leadEmpty": "Những buổi chiều gay gắt nhất của Romania thuộc về miền tây nam, nơi vùng đất thấp Banat trải phẳng giữa sông Mureș và sông Timiș, chẳng có gì che nắng. Trang này sẽ xếp Craiova, Drobeta-Turnu Severin, Timișoara, Alexandria và Giurgiu ngay khi từng nơi báo số."
+  },
   "heatwave-russia": {
     "title": "Nắng nóng ở Nga — Nhiệt độ trực tiếp",
     "label": "Nga",
@@ -550,6 +718,30 @@
     "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Ả Rập Xê Út: các thành phố nóng nhất từ bờ Biển Đỏ, băng qua sa mạc Ả Rập tới Riyadh, sắp theo nhiệt độ và cập nhật mỗi giờ.",
     "leadCity": "Nơi nóng nhất Ả Rập Xê Út ngay bây giờ là {city} với {value} °C. Từ bờ Biển Đỏ băng qua sa mạc Ả Rập tới Riyadh, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất vương quốc, cập nhật mỗi giờ.",
     "leadEmpty": "Ả Rập Xê Út đang nóng nhất ở đâu — bờ Biển Đỏ hay sa mạc nội địa? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Riyadh, Jeddah, Mecca và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-serbia": {
+    "title": "Nắng nóng ở Serbia — Nhiệt độ trực tiếp",
+    "label": "Serbia",
+    "metaTitle": "Nắng nóng ở Serbia — những thành phố nóng nhất, trực tiếp",
+    "metaDesc": "Một trang nhiệt dành cho nông dân, lái xe và những ai làm việc ngoài trời ở Serbia: các thành phố sắp theo nhiệt độ không khí, nóng nhất lên đầu, dựng lại mỗi giờ.",
+    "leadCity": "{city} là thành phố nóng nhất Serbia trong giờ này, {value} °C. Đồng bằng Pannonia của vùng Vojvodina ấm lên trước, còn thung lũng khuất gió Velika Morava giữ hơi nóng đó tới tận chiều muộn, nên hai nơi thường thay nhau dẫn đầu. Cả {count} thành phố được xếp theo nhiệt độ không khí hiện tại, cập nhật mỗi giờ.",
+    "leadEmpty": "Serbia hôm nay nóng nhất trên đồng bằng Banat hay dọc hành lang sông Danube? Ngay khi số đo đầu tiên về, bảng xếp hạng trực tiếp này sẽ sắp Novi Sad, Zrenjanin, Smederevo, Kragujevac và Niš theo nhiệt độ."
+  },
+  "heatwave-slovakia": {
+    "title": "Nắng nóng ở Slovakia — Nhiệt độ trực tiếp",
+    "label": "Slovakia",
+    "metaTitle": "Nắng nóng ở Slovakia — nơi nhiệt đạt đỉnh hôm nay",
+    "metaDesc": "Nhiệt độ trực tiếp của các thành phố lớn Slovakia, từ Žitný ostrov và thung lũng sông Váh tới lòng chảo Hornád, thứ tự làm mới đúng đầu mỗi giờ.",
+    "leadCity": "Bảng nắng nóng của Slovakia mở đầu bằng {city} với số đo {value} °C. Vùng đất thấp Danube quanh Hurbanovo và Komárno thường ấm lên trước, theo sát là vùng đất thấp Đông Slovakia gần sông Bodrog. Chỉ nhiệt độ không khí quyết định thứ tự {count} thành phố Slovakia bên dưới, và điều đó được định lại mỗi giờ.",
+    "leadEmpty": "Nắng nóng ở Slovakia thuộc về phương nam: đồng bằng Podunajská ở phía tây, vùng đất phẳng Zemplín ở phía đông. Khi những giá trị đầu tiên của giờ được công bố, Nitra, Nové Zámky, Trnava, Michalovce và Bratislava sẽ được xếp từ nóng nhất trở xuống."
+  },
+  "heatwave-slovenia": {
+    "title": "Nắng nóng ở Slovenia — Thành phố nóng nhất trực tiếp",
+    "label": "Slovenia",
+    "metaTitle": "Slovenia đang nóng đến đâu — bảng xếp hạng trực tiếp",
+    "metaDesc": "Cái nóng Slovenia theo từng thành phố: đồng bằng Prekmurje và hạ lưu sông Sava thường nóng nhất, các thung lũng Alps mát nhất, xếp lại mỗi giờ một lần.",
+    "leadCity": "Nắng nóng ở Slovenia đang lên đỉnh tại {city} với {value} °C. Rìa Pannonia quanh sông Mura và sông Drava nóng lên trước, và lòng chảo thấp Bela krajina ở đông nam hiếm khi kém xa; bảng dưới đây gồm {count} thị trấn nóng nhất Slovenia, thứ tự vẽ lại mỗi giờ.",
+    "leadEmpty": "Mùa hè, miền đông Pannonia của Slovenia thường vượt miền tây bắc Alps vài độ. Khi có số đo đầu tiên, danh sách sẽ sắp Murska Sobota, Ptuj, Novo mesto, Maribor và Ljubljana theo nhiệt độ."
   },
   "heatwave-south-africa": {
     "title": "Nắng nóng ở Nam Phi — Nhiệt độ trực tiếp",
@@ -614,6 +806,14 @@
     "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Anh: các thành phố nóng nhất từ vùng Đông Nam nước Anh trải lên phía bắc, sắp theo nhiệt độ và cập nhật mỗi giờ.",
     "leadCity": "Nơi nóng nhất nước Anh hiện giờ là {city} với {value} °C. Từ vùng Đông Nam nước Anh — nơi cái nóng lên đỉnh — trải lên phía bắc, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Nước Anh đang nóng nhất ở đâu — vùng Đông Nam hay Midlands? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp London, Birmingham, Manchester, Cardiff và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-ukraine": {
+    "title": "Nắng nóng ở Ukraine — Xếp hạng nhiệt độ trực tiếp",
+    "label": "Ukraine",
+    "metaTitle": "Nắng nóng ở Ukraine — thảo nguyên nóng nhất nơi đâu",
+    "metaDesc": "Hôm nay Ukraine nóng gắt nhất ở đâu: thảo nguyên miền nam, các thành phố ven sông Dnipro và rừng phương bắc đặt cạnh nhau, xếp theo nhiệt độ, nóng nhất lên đầu.",
+    "leadCity": "{city} đứng đầu bảng nhiệt của Ukraine với {value} °C. Vùng thảo nguyên phía nam giữa hạ lưu sông Dnipro và Biển Đen ấm lên trước tiên, còn gió khô sukhovei thổi từ đồng bằng còn có thể đẩy số đo lên cao hơn nữa; danh sách trực tiếp này gồm {count} thành phố nóng nhất cả nước, sắp lại mỗi giờ.",
+    "leadEmpty": "Tại Ukraine, cái nóng bao trùm thảo nguyên phía nam từ lâu trước khi chạm tới những cánh rừng phương bắc. Khi số liệu đầu tiên về, danh sách dưới đây sẽ đặt Kherson, Mykolaiv, Odesa và Zaporizhzhia theo thứ tự nhiệt độ."
   },
   "heatwave-usa": {
     "title": "Nắng nóng ở Mỹ — Nhiệt độ trực tiếp",
@@ -711,6 +911,14 @@
     "leadCity": "Nơi oi bức nhất Hoa Kỳ hiện giờ là {city}, với điểm sương {value} °C. Từ Duyên hải Vịnh tới vùng Trung Tây ẩm thấp, bảng xếp hạng trực tiếp này liệt kê {count} thành phố có không khí ngột ngạt nhất, cập nhật mỗi giờ.",
     "leadEmpty": "Hoa Kỳ đang oi bức nhất ở đâu — Duyên hải Vịnh hay vùng Trung Tây? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Houston, New Orleans, Miami, Chicago và nhiều nơi khác theo điểm sương."
   },
+  "pollen-belgium": {
+    "title": "Phấn hoa ở Bỉ — Xếp hạng mật độ trực tiếp",
+    "label": "Bỉ",
+    "metaTitle": "Phấn hoa ở Bỉ — mật độ cao nhất theo từng thành phố",
+    "metaDesc": "Dành cho người bị sốt cỏ khô ở Bỉ: tải lượng phấn hoa trực tiếp theo từng thành phố, cho biết mùa phấn bạch dương hay phấn cỏ đang đạt đỉnh và ở đâu, cập nhật mỗi giờ.",
+    "leadCity": "Tải lượng phấn hoa nặng nhất nước Bỉ hiện nằm ở {city}, với {value} hạt/m³. Bạch dương và cỏ là thủ phạm quen thuộc, bay lên từ đồng ruộng Condroz và các bãi cỏ thung lũng sông Sambre trước khi rừng Ardennes góp thêm phần của mình. Mật độ tại cả {count} thành phố được tính lại mỗi giờ.",
+    "leadEmpty": "Phấn hoa nặng hơn ở trong thành phố hay ngoài đồng ruộng? Ngay khi những con số đầu tiên về, Namur, Charleroi, Mons, Leuven và các nơi khác sẽ được xếp từ tải lượng nặng nhất trở xuống."
+  },
   "pollen-france": {
     "title": "Phấn hoa ở Pháp — Xếp hạng dị ứng trực tiếp",
     "label": "Pháp",
@@ -743,6 +951,14 @@
     "leadCity": "Tải lượng phấn hoa cao nhất Hoa Kỳ ngay lúc này là ở {city}, với {value} hạt/m³. Khi phấn hoa cây, cỏ và cỏ phấn hương đạt đỉnh từ miền Nam tới vùng Trung Tây, bảng xếp hạng trực tiếp này liệt kê {count} thành phố có phấn hoa nặng nhất, cập nhật mỗi giờ.",
     "leadEmpty": "Phấn hoa ở Hoa Kỳ đang nặng nhất nơi đâu — miền Nam hay vùng Trung Tây? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Atlanta, Dallas, Houston, Kansas City và nhiều nơi khác theo mật độ phấn hoa."
   },
+  "sea-temperature-bulgaria": {
+    "title": "Nhiệt độ nước biển ở Bulgaria — Xếp hạng trực tiếp",
+    "label": "Bulgaria",
+    "metaTitle": "Nước tắm Biển Đen — bờ biển Bulgaria trực tiếp",
+    "metaDesc": "Nhiệt độ nước biển tại các khu nghỉ ven Biển Đen của Bulgaria, từ Balchik ở phía bắc tới Sozopol và bờ Strandzha, xếp ấm nhất lên đầu, số đo mỗi giờ.",
+    "leadCity": "Hôm nay nhiệt độ nước biển trên bờ Bulgaria cao nhất tại {city}: {value} °C. Từ những vịnh khuất gió dưới mũi Kaliakra tới các bãi dài của vịnh Burgas, bảng xếp hạng trực tiếp này bao quát {count} thành phố ven biển cùng nước tắm của họ, cập nhật theo từng giờ.",
+    "leadEmpty": "Nước tắm Biển Đen ấm lên chậm suốt mùa xuân và giữ hơi ấm sang tận tháng Chín. Ngay khi có số đo, trang này sẽ sắp Varna, Burgas, Nesebar, Pomorie và Primorsko theo nhiệt độ nước biển."
+  },
   "sea-temperature-croatia": {
     "title": "Nhiệt độ nước biển ở Croatia — Bảng xếp hạng trực tiếp",
     "label": "Croatia",
@@ -750,6 +966,14 @@
     "metaDesc": "Bảng xếp hạng nhiệt độ nước biển trực tiếp của Croatia: nơi nước tắm biển Adriatic ấm nhất ngay lúc này, từ Istria tới Dalmatia, cập nhật mỗi giờ.",
     "leadCity": "Nước tắm biển ấm nhất Croatia lúc này là ở {city}, {value} °C. Dọc biển Adriatic từ Istria tới Dalmatia, bảng xếp hạng trực tiếp này liệt kê {count} điểm ven biển có nước ấm nhất, cập nhật mỗi giờ.",
     "leadEmpty": "Biển Croatia đang ấm nhất nơi đâu — Istria hay Dalmatia? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Split, Dubrovnik, Zadar, Rijeka và nhiều nơi khác theo nhiệt độ nước biển."
+  },
+  "sea-temperature-cyprus": {
+    "title": "Nhiệt độ nước biển ở Síp — Xếp hạng trực tiếp",
+    "label": "Síp",
+    "metaTitle": "Nhiệt độ nước biển ở Síp — nước tắm ấm nhất trực tiếp",
+    "metaDesc": "Xếp hạng nhiệt độ mặt biển trực tiếp cho Síp: Địa Trung Hải ấm đến đâu ở từng khu nghỉ, từ bờ nam tới các vịnh phía tây, sắp mới mỗi giờ một lần.",
+    "leadCity": "Địa Trung Hải ấm nhất ngoài khơi {city} với {value} °C. Nước tắm dọc bờ nam khuất gió thường giữ hơi ấm lâu nhất, trong khi gió meltemi từ phía bắc có thể khuấy động những vịnh lộ thiên về phía Chrysochou; {count} thị trấn ven biển được xếp hạng ở đây, sắp lại mỗi giờ.",
+    "leadEmpty": "Hôm nay Địa Trung Hải quanh đảo Síp ấm đến đâu — các khu nghỉ phía nam hay những vịnh phía tây? Khi có số đo đầu tiên, bảng xếp hạng này sẽ đặt Limassol, Larnaca, Ayia Napa, Protaras và Paphos theo thứ tự nhiệt độ nước biển."
   },
   "sea-temperature-greece": {
     "title": "Nhiệt độ nước biển ở Hy Lạp — Bảng xếp hạng trực tiếp",
@@ -823,6 +1047,22 @@
     "leadCity": "Tuyết mới nhiều nhất Na Uy lúc này là ở {city}, với {value} cm dự kiến trong tuần tới. Từ vùng núi phía tây tới cực bắc, bảng xếp hạng trực tiếp này liệt kê {count} thị trấn nhiều tuyết nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Na Uy đang có nhiều tuyết nhất ở đâu — vùng núi hay miền bắc? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Tromsø, Lillehammer, Bodø, Røros và nhiều nơi khác theo lượng tuyết mới."
   },
+  "snow-poland": {
+    "title": "Tuyết mới ở Ba Lan — Xếp hạng trực tiếp",
+    "label": "Ba Lan",
+    "metaTitle": "Dự báo tuyết Ba Lan — nơi tuyết rơi dày nhất",
+    "metaDesc": "Dự báo tuyết mới bảy ngày cho Ba Lan, xếp các thành phố theo lượng tuyết mới dự kiến, dày nhất lên đầu, với các con số được kiểm lại mỗi giờ.",
+    "leadCity": "Trong bảy ngày tới, {city} sẽ đón đợt tuyết mới dày nhất Ba Lan: {value} cm. Phần lớn rơi xuống vành đai Karpat vùng Podhale và dãy Beskidy, trên sống núi Karkonosze thuộc dãy Sudety, và khắp vùng hồ Suwałki; {count} thành phố được xếp hạng tại đây, cập nhật mỗi giờ.",
+    "leadEmpty": "Tuần này tuyết mới sẽ dày nhất ở đâu trên đất Ba Lan — dãy Beskidy, dãy Karkonosze hay quanh vùng hồ Suwałki? Khi dự báo tải về, bảng này sẽ xếp Zakopane, Bielsko-Biała, Jelenia Góra, Suwałki và nhiều nơi khác theo lượng tuyết dự kiến."
+  },
+  "snow-romania": {
+    "title": "Tuyết mới ở Romania — Dự báo 7 ngày trực tiếp",
+    "label": "Romania",
+    "metaTitle": "Tuyết mới ở Romania — những đợt dày nhất trong tuần",
+    "metaDesc": "Dự báo tuyết mới bảy ngày cho Romania, xếp những thành phố sắp đón tuyết dày nhất, từ vành đai Karpat tới cao nguyên Moldova, cập nhật mỗi giờ.",
+    "leadCity": "Đợt tuyết dày nhất tuần tới của Romania đang hướng về {city} — {value} cm. Từ các sống núi Făgăraș và Rodna xuống tới đồi Bucovina và lòng chảo Transilvania, dự báo này xếp {count} thành phố sắp đón nhiều tuyết mới nhất, cập nhật mỗi giờ.",
+    "leadEmpty": "Trang này sẽ đầy ngay khi các dự báo bảy ngày tải xong, xếp Brașov, Miercurea Ciuc, Sibiu, Suceava và Baia Mare theo độ dày của tuyết mới dự kiến trong tuần tới."
+  },
   "snow-russia": {
     "title": "Tuyết mới ở Nga — Bảng xếp hạng trực tiếp",
     "label": "Nga",
@@ -830,6 +1070,22 @@
     "metaDesc": "Bảng xếp hạng tuyết trực tiếp của Nga: nơi tuyết mới rơi nhiều nhất ngay lúc này, từ đồng bằng châu Âu tới Siberia, cập nhật mỗi giờ.",
     "leadCity": "Tuyết mới nhiều nhất nước Nga lúc này là ở {city}, với dự kiến {value} cm trong tuần tới. Từ đồng bằng châu Âu tới dãy Ural và Siberia, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nhiều tuyết nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Nơi nào ở Nga đang có nhiều tuyết nhất — đồng bằng châu Âu hay Siberia? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Moscow, Yekaterinburg, Novosibirsk, Murmansk và nhiều nơi khác theo lượng tuyết mới."
+  },
+  "snow-slovakia": {
+    "title": "Tuyết mới ở Slovakia — Xếp hạng trực tiếp",
+    "label": "Slovakia",
+    "metaTitle": "Tuyết ở Slovakia — thị trấn nào sắp đón nhiều nhất",
+    "metaDesc": "Dự báo tuyết mới bảy ngày cho Slovakia, từ dãy Tatra Cao và vùng Orava xuống các thị trấn Spiš và Liptov, với tổng lượng được tính lại mỗi giờ.",
+    "leadCity": "Tuần tới mang đến cho {city} đợt tuyết mới dày nhất cả nước: {value} cm. Luồng gió bắc dồn tuyết vào dãy Malá Fatra và dãy Tatra Thấp trước khi thung lũng sông Hron được chia phần. Dự báo bảy ngày này xếp {count} thành phố nhiều tuyết nhất Slovakia, thứ tự tính lại mỗi giờ.",
+    "leadEmpty": "Chưa có lượng tuyết nào được ghi cho tuần tới. Khi dự báo đầy lên, bảng này sẽ đặt Poprad, Ružomberok, Banská Bystrica, Žilina và Martin theo thứ tự tuyết mới trong bảy ngày sắp tới."
+  },
+  "snow-slovenia": {
+    "title": "Tuyết rơi ở Slovenia — Xếp hạng tuyết trực tiếp",
+    "label": "Slovenia",
+    "metaTitle": "Dự báo tuyết Slovenia — bảy ngày, sắp trực tiếp",
+    "metaDesc": "Tuyết mới dự kiến trên khắp Slovenia trong tuần tới, từ dãy Karavanke và Pohorje tới vùng cao Notranjska, với bảng xếp hạng cập nhật mỗi giờ.",
+    "leadCity": "{value} cm tuyết mới được dự báo cho {city} trong bảy ngày tới, nhiều hơn bất kỳ nơi nào khác ở Slovenia. Không khí ẩm từ biển Adriatic dồn vào dãy Alps Julia và dãy Kamnik–Savinja, trong khi gió burja quét dọc rìa cao nguyên Karst; {count} thị trấn nhiều tuyết nhất được liệt kê bên dưới, danh sách làm mới mỗi giờ.",
+    "leadEmpty": "Ở đây tuyết rơi bao nhiêu là do độ cao quyết định: các thị trấn thung lũng có thể sạch tuyết trong khi sống núi phía trên đã phủ trắng. Bảng sẽ đầy khi dự báo về, đặt Jesenice, Kranj, Škofja Loka, Velenje và Celje theo lượng tuyết dự kiến."
   },
   "snow-sweden": {
     "title": "Tuyết mới ở Thụy Điển — Xếp hạng trực tiếp",
@@ -863,6 +1119,22 @@
     "leadCity": "Nơi lộng gió nhất nước Úc lúc này là {city} với {value} km/h. Khi áp thấp bờ đông và xoáy thuận nhiệt đới đi qua, bảng xếp hạng trực tiếp này liệt kê {count} thành phố lộng gió nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Nước Úc đang giông bão đến đâu — miền bắc nhiệt đới hay bờ biển phía nam? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Cairns, Darwin, Melbourne, Hobart và nhiều nơi khác theo tốc độ gió."
   },
+  "storm-belgium": {
+    "title": "Bão ở Bỉ — Tốc độ gió trực tiếp",
+    "label": "Bỉ",
+    "metaTitle": "Bão ở Bỉ — nơi gió mạnh nhất ngay lúc này",
+    "metaDesc": "Gió ở Bỉ như một phép đo chứ không phải một dự báo: tốc độ hiện tại ở từng thành phố trong bảng, sắp từ mạnh nhất tới lặng nhất, làm mới mỗi giờ.",
+    "leadCity": "Xếp theo tốc độ gió, {count} thành phố của Bỉ mở đầu bằng {city} với {value} km/h. Những trận mạnh nhất đến cùng các vùng áp thấp trượt xuống phía nam Biển Bắc; gió sau đó chạy vào nội địa dọc sông Schelde, và cao nguyên trơ trụi Hautes Fagnes chẳng có gì cản nó. Mỗi giờ danh sách lại được dựng lại.",
+    "leadEmpty": "Bảng xếp hạng này đang chờ những phép đo gió đầu tiên. Khi chúng về, Oostende, Brugge, Gent và Brussels sẽ vào chỗ theo tốc độ gió, với dải bờ Biển Bắc lộng gió thường vượt lên trên vùng nội địa khuất gió."
+  },
+  "storm-czechia": {
+    "title": "Bão ở Séc — Xếp hạng gió trực tiếp",
+    "label": "Séc",
+    "metaTitle": "Bão ở Séc — nơi gió giật mạnh nhất",
+    "metaDesc": "Xếp hạng gió trực tiếp cho Séc: các vùng áp thấp Đại Tây Dương tràn qua dãy Šumava và Krkonoše, còn tốc độ gió tại các thành phố ở đây được tính lại mỗi giờ.",
+    "leadCity": "Lúc này {city} là nơi gió thổi mạnh nhất — {value} km/h. Đất trống hứng trước: vành đai Krušné hory phía trên lòng chảo bắc Bohemia, các đỉnh Jeseníky, và những đồng bằng trống giữa chúng. Đây là {count} thành phố lộng gió nhất; thứ tự đổi theo mỗi lần cập nhật hằng giờ.",
+    "leadEmpty": "Tốc độ gió vẫn chưa về tới. Khi có, Praha, Plzeň, Ústí nad Labem, Liberec và Hradec Králové sẽ được xếp từ gió mạnh nhất trở xuống, với các thị trấn trên sống núi thường ở nhóm trên."
+  },
   "storm-france": {
     "title": "Bão ở Pháp — Gió & Mưa trực tiếp",
     "label": "Pháp",
@@ -878,6 +1150,14 @@
     "metaDesc": "Bảng xếp hạng gió trực tiếp của Hy Lạp: những thành phố lộng gió nhất khi gió meltemi gầm rú khắp biển Aegea, cập nhật mỗi giờ.",
     "leadCity": "Nơi lộng gió nhất Hy Lạp lúc này là {city} với {value} km/h. Khi gió meltemi gầm rú khắp biển Aegea và quần đảo Cyclades, bảng xếp hạng trực tiếp này liệt kê {count} thành phố lộng gió nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Hy Lạp đang giông bão đến đâu — các đảo Aegea hay đất liền? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Athens, Mykonos, Heraklion, Rhodes và nhiều nơi khác theo tốc độ gió."
+  },
+  "storm-hungary": {
+    "title": "Bão ở Hungary — Xếp hạng gió trực tiếp",
+    "label": "Hungary",
+    "metaTitle": "Bão ở Hungary — thành phố lộng gió nhất theo từng giờ",
+    "metaDesc": "Nơi gió cắt gắt nhất Hungary: mọi thành phố lớn xếp theo tốc độ gió hiện tại, từ các sống núi Mátra tới sông Danube, đổi thứ tự mỗi giờ một lần.",
+    "leadCity": "{value} km/h tại {city} — không nơi nào ở Hungary lộng gió hơn trong giờ này. Gió tây bắc đổ qua cửa ngõ sông Danube xuống vùng Kisalföld, và đèn báo bão trên hồ Balaton bật lên khi các dải mây giông vượt qua dãy Bakony. Cả {count} thành phố đều được kiểm và xếp lại mỗi giờ.",
+    "leadEmpty": "Hiện chưa có gì: các máy đo gió chưa báo số. Khi chúng báo, Győr, Sopron, Siófok, Budapest và nhiều nơi khác sẽ xếp hàng theo tốc độ gió, và vùng tây bắc bằng phẳng của đất nước thường chiếm những vị trí đầu."
   },
   "storm-iceland": {
     "title": "Bão ở Iceland — Gió & Mưa trực tiếp",
@@ -927,6 +1207,14 @@
     "leadCity": "Nơi gió mạnh nhất Na Uy hiện giờ là {city} với {value} km/h. Khi bão Đại Tây Dương giáng vào bờ biển và núi non phía tây, bảng xếp hạng trực tiếp này liệt kê {count} thị trấn gió mạnh nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Na Uy đang có bão đến đâu — bờ biển phía tây hay vùng núi? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Bergen, Ålesund, Bodø, Stavanger và nhiều nơi khác theo tốc độ gió."
   },
+  "storm-poland": {
+    "title": "Bão ở Ba Lan — Tốc độ gió trực tiếp",
+    "label": "Ba Lan",
+    "metaTitle": "Bão ở Ba Lan — gió mạnh từ bờ Baltic tới dãy Tatry",
+    "metaDesc": "Theo dõi gió trên khắp Ba Lan: các cảng Baltic, bờ biển Pomorze và vùng chân núi được so sánh theo từng thành phố, nơi gió mạnh nhất luôn giữ đầu bảng.",
+    "leadCity": "Gió đang đạt đỉnh tại {city} — {value} km/h. Những trận gió mạnh nhất Ba Lan thường đến từ biển Baltic, luồn qua bán đảo Hel vào vịnh Gdańsk, trong khi gió phơn halny đổ xuống sườn bắc dãy Tatry; {count} thành phố lộng gió nhất cả nước được xếp ở đây và làm mới mỗi giờ.",
+    "leadEmpty": "Lúc này gió mạnh nhất đang ở bờ biển Pomorze, hay là halny đang tràn xuống từ dãy Tatry? Khi các số đo bắt đầu về, bảng xếp hạng này sẽ sắp Gdańsk, Szczecin, Gdynia, Koszalin và nhiều nơi khác theo tốc độ gió."
+  },
   "storm-portugal": {
     "title": "Bão ở Bồ Đào Nha — Gió và mưa trực tiếp",
     "label": "Bồ Đào Nha",
@@ -934,6 +1222,14 @@
     "metaDesc": "Bảng xếp hạng gió trực tiếp của Bồ Đào Nha: những thành phố lộng gió nhất khi các hệ thống Đại Tây Dương quét dọc bờ biển, từ miền bắc tới Algarve, cập nhật mỗi giờ.",
     "leadCity": "Nơi lộng gió nhất Bồ Đào Nha lúc này là {city} với {value} km/h. Khi các hệ thống thời tiết Đại Tây Dương tràn vào dọc bờ biển từ miền bắc tới Algarve, bảng xếp hạng trực tiếp này liệt kê {count} thành phố lộng gió nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Bồ Đào Nha đang giông bão đến đâu — miền bắc Đại Tây Dương hay Algarve? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Porto, Lisboa, Sagres, Faro và nhiều nơi khác theo tốc độ gió."
+  },
+  "storm-romania": {
+    "title": "Bão ở Romania — Tốc độ gió trực tiếp",
+    "label": "Romania",
+    "metaTitle": "Bão ở Romania — những thành phố lộng gió nhất lúc này",
+    "metaDesc": "Xếp hạng gió trực tiếp cho Romania: khi gió crivăț nổi lên, bờ Biển Đen và các đồng bằng phía đông cảm nhận trước tiên — gió mạnh nhất, theo từng giờ.",
+    "leadCity": "Ở mức {value} km/h, {city} dẫn đầu bảng gió của Romania. Những vùng đất trống hứng đủ ở đây — thảo nguyên Bărăgan, cao nguyên Dobrogea và các cửa sông bằng phẳng của châu thổ Danube, nơi không gì làm chậm được luồng gió đông. {count} thành phố lộng gió nhất, sắp lại đúng đầu mỗi giờ.",
+    "leadEmpty": "Crivăț là ngọn gió mùa đông của Romania, thổi tới từ đông bắc qua đồng bằng Moldova và mạnh thêm nơi sông Siret nhập vào sông Danube. Khi có tốc độ gió, trang này sẽ xếp Constanța, Tulcea, Galați, Brăila và Buzău, mạnh nhất lên trước."
   },
   "storm-spain": {
     "title": "Bão ở Tây Ban Nha — Gió và mưa trực tiếp",
@@ -950,6 +1246,14 @@
     "metaDesc": "Bảng xếp hạng gió trực tiếp của Anh: các thành phố gió mạnh nhất khi các vùng áp thấp Đại Tây Dương tràn qua, từ bờ tây lộng gió vào nội địa, cập nhật mỗi giờ.",
     "leadCity": "Nơi gió mạnh nhất nước Anh hiện giờ là {city} với {value} km/h. Khi các vùng áp thấp Đại Tây Dương tràn vào từ phía tây, bảng xếp hạng trực tiếp này liệt kê {count} thành phố gió mạnh nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Nước Anh đang có bão đến đâu — bờ tây lộng gió hay vùng nội địa? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Glasgow, Belfast, Plymouth, Aberdeen và nhiều nơi khác theo tốc độ gió."
+  },
+  "storm-ukraine": {
+    "title": "Bão ở Ukraine — Gió & Mưa trực tiếp",
+    "label": "Ukraine",
+    "metaTitle": "Bão ở Ukraine — thành phố nào đang gió mạnh nhất",
+    "metaDesc": "Bảng xếp hạng gió trực tiếp của Ukraine: thành phố nào đang hứng gió mạnh nhất, từ bờ biển Azov tới đồng bằng Kharkiv, nơi lộng gió nhất luôn ở trên cùng.",
+    "leadCity": "Cơn gió {value} km/h đưa {city} lên đầu bảng xếp hạng bão của Ukraine. Chẳng mấy thứ cản được nó: thảo nguyên trống trải, các hồ chứa rộng trên sông Dnipro và bờ thấp của biển Azov đều để gió chạy thẳng, còn gió mùa thu dồn nước vào vùng nước nông Azov; {count} thành phố, cập nhật mỗi giờ một lần.",
+    "leadEmpty": "Gió mạnh ở Ukraine chạy không gì ngăn cản qua thảo nguyên trống, qua các hồ chứa sông Dnipro và dọc bờ thấp của biển Azov. Ngay khi máy đo gió báo về, bảng này sẽ xếp Kharkiv, Dnipro, Poltava và Vinnytsia theo tốc độ gió."
   },
   "sunshine-hours-australia": {
     "title": "Nắng ở Úc — Bảng xếp hạng trực tiếp",

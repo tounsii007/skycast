@@ -1,4 +1,12 @@
 {
+  "air-quality-bosnia-herzegovina": {
+    "title": "Luftkvalitet i Bosnia-Hercegovina — AQI i sanntid",
+    "label": "Bosnia-Hercegovina",
+    "metaTitle": "Luftkvalitet i Bosnia-Hercegovina — verst luft live",
+    "metaDesc": "Sanntids AQI-rangering for Bosnia-Hercegovina, der vinterinversjoner i dalene til Bosna og Miljacka avgjør hvilken by som puster verst, time for time.",
+    "leadCity": "Den dårligste lufta i Bosnia-Hercegovina denne timen finnes i {city} — en amerikansk AQI på {value}. Kald luft samler seg i de trange dalene i landet og legger lokk på dem i flere døgn, slik at røyk fra ved- og kullovner, kraftverkene i Tuzla og Kakanj og trafikken rundt stålverkene blir liggende fanget under. Denne tabellen lister {count} byer og bygges opp på nytt hver hele time.",
+    "leadEmpty": "Inversjonen over Sarajevo er landets mest kjente luftfelle, likevel måler Zenica, Kakanj, Lukavac og Tuzla ofte verre. Så snart sensorene rapporterer, rangerer denne siden dem etter amerikansk AQI, med den skitneste lufta øverst."
+  },
   "air-quality-china": {
     "title": "Luftkvalitet i Kina — sanntids AQI-rangering",
     "label": "Kina",
@@ -6,6 +14,14 @@
     "metaDesc": "Sanntids luftkvalitetsrangering for Kina: byene med dårligst luft akkurat nå målt i amerikansk AQI, fra den nordkinesiske sletten og utover, oppdatert hver time.",
     "leadCity": "Akkurat nå er lufta dårligst i Kina i {city}, med en amerikansk AQI på {value}. Fra den nordkinesiske sletten til det industrielle kjerneområdet viser denne sanntidsrangeringen landets {count} mest forurensede byer, oppdatert hver time.",
     "leadEmpty": "Hvor er lufta dårligst i Kina akkurat nå — på den nordkinesiske sletten eller i det industrielle øst? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Beijing, Shanghai, Chengdu, Shijiazhuang med flere etter amerikansk AQI."
+  },
+  "air-quality-czechia": {
+    "title": "Luftkvalitet i Tsjekkia — sanntids AQI-rangering",
+    "label": "Tsjekkia",
+    "metaTitle": "Luftkvalitet i Tsjekkia — dårligst AQI akkurat nå",
+    "metaDesc": "Sanntids AQI-rangering for Tsjekkia, laget for alle som bor i le av industribeltet Ostrava–Karviná eller under en vinterinversjon, med ny avlesning hver time.",
+    "leadCity": "Dårligst luft i Tsjekkia denne timen: {city}, med en amerikansk AQI på {value}. Mønsteret er velkjent — kald luft fanget i Ostrava-bassenget under en vinterinversjon, koksverk og stålverk under den, ovner for fast brensel i småbyene. Alle {count} byene er rangert her; rangeringen oppdateres én gang i timen.",
+    "leadEmpty": "Før de første indeksverdiene lander, har denne siden ingenting å sortere. Når målestasjonene rapporterer, faller Ostrava, Karviná, Havířov, Frýdek-Místek og Třinec på plass, med dårligst luft øverst."
   },
   "air-quality-egypt": {
     "title": "Luftkvalitet i Egypt — sanntids AQI-rangering",
@@ -47,6 +63,14 @@
     "leadCity": "Akkurat nå er luften dårligst i Mexico i {city}, med en amerikansk AQI på {value}. Fra den høytliggende Mexicodalen til det industrielle Bajío lister denne sanntidsrangeringen landets {count} mest forurensede byer, oppdatert hver time.",
     "leadEmpty": "Hvor er luften dårligst i Mexico nå — Mexicodalen eller Bajío? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Mexico by, Toluca, Guadalajara, Monterrey og flere etter amerikansk AQI."
   },
+  "air-quality-north-macedonia": {
+    "title": "Luftkvalitet i Nord-Makedonia — AQI i sanntid",
+    "label": "Nord-Makedonia",
+    "metaTitle": "Luftkvalitet i Nord-Makedonia — dårligst luft, live",
+    "metaDesc": "Vedovner, en aldrende bilpark og brunkullfyring preger vinterlufta i Nord-Makedonia: denne siden rangerer landets byer etter amerikansk AQI, beregnet på nytt hver time.",
+    "leadCity": "Der fjellene lukker seg, stopper lufta opp: {city} viser nå en amerikansk AQI på {value}, den høyeste i Nord-Makedonia. Skopje-bassenget, Polog-dalen ved Tetovo og Pelagonia-sletta virker alle som gryter som holder røyken fra en stille vinterdag på plass. {count} byer sammenlignes her, og hver nye time nullstiller rekkefølgen.",
+    "leadEmpty": "Mellom november og februar veksler Tetovo, Skopje, Bitola, Kičevo og Kumanovo om plassene øverst på landets smogtabell. Når de første avlesningene foreligger, ordner denne siden dem etter amerikansk AQI."
+  },
   "air-quality-pakistan": {
     "title": "Luftkvalitet i Pakistan — sanntids AQI-rangering",
     "label": "Pakistan",
@@ -54,6 +78,22 @@
     "metaDesc": "Sanntids luftkvalitetsrangering for Pakistan: byene med dårligst luft akkurat nå målt i amerikansk AQI, fra smogbeltet i Punjab og utover, oppdatert hver time.",
     "leadCity": "Akkurat nå er lufta dårligst i Pakistan i {city}, med en amerikansk AQI på {value}. Over smogbeltet i Punjab og i de store byene viser denne sanntidsrangeringen landets {count} mest forurensede byer, oppdatert hver time.",
     "leadEmpty": "Hvor er lufta dårligst i Pakistan akkurat nå — i Lahore og Punjab eller andre steder? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Lahore, Karachi, Faisalabad, Peshawar med flere etter amerikansk AQI."
+  },
+  "air-quality-poland": {
+    "title": "Luftkvalitet i Polen — sanntids AQI-rangering",
+    "label": "Polen",
+    "metaTitle": "Smog i Polen — dårligst luftkvalitet, time for time",
+    "metaDesc": "Se hvor lufta er mest helseskadelig i Polen i dag: byene måles på den amerikanske AQI-skalaen, verst først, med fyringssesongens smog godt synlig og oppdatering hver time.",
+    "leadCity": "Med en amerikansk AQI på {value} har {city} den dårligste lufta i Polen akkurat nå. Kull og ved brent i gamle husholdningsovner, holdt nede av vinterinversjoner over Schlesien og i Krakóws grop ved Wisła, står for det meste av skaden; {count} byer er rangert her, i ny rekkefølge hver time.",
+    "leadEmpty": "Smogen i Polen samler seg der kullovner og stillestående vinterluft møtes: byområdet i Øvre Schlesien, og Kraków nede i sin dal. Idet dataene lander, plasserer rangeringen under Kraków, Katowice, Rybnik og Zabrze etter amerikansk AQI."
+  },
+  "air-quality-serbia": {
+    "title": "Luftkvalitet i Serbia — sanntids AQI-rangering",
+    "label": "Serbia",
+    "metaTitle": "Luftkvalitet i Serbia — de mest forurensede byene live",
+    "metaDesc": "Serbisk smog satt i rangering: kull- og vedfyring, inversjoner i dalene og brunkullfeltet i Kolubara driver den amerikanske AQI-en høyest her, sortert hver time.",
+    "leadCity": "Den skitneste lufta i Serbia ligger nå over {city}, med en amerikansk AQI på {value}. Vedovner i husholdningene, trafikken gjennom Beograd og kraftverkene i Kolubara-bassenget nærer alle disen, og på stille vinternetter holder dalene til Timok og Zapadna Morava den nede mot bakken. De {count} byene under rangeres på nytt hver time.",
+    "leadEmpty": "Beograd, Valjevo, Užice, Bor og Pančevo veksler på å ligge øverst på Serbias forurensningstabell, ikke minst på vindstille netter i fyringssesongen. Når de første målingene lander, ordner denne siden dem etter amerikansk AQI."
   },
   "air-quality-thailand": {
     "title": "Luftkvalitet i Thailand — sanntids AQI-rangering",
@@ -79,6 +119,14 @@
     "leadCity": "Akkurat nå er lufta dårligst i USA i {city}, med en amerikansk AQI på {value}. Enten det er sommersmog eller drivende skogbrannrøyk, viser denne sanntidsrangeringen landets {count} mest forurensede byer, oppdatert hver time.",
     "leadEmpty": "Hvor er lufta dårligst i USA akkurat nå — californisk smog eller skogbrannrøyk i innlandet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Los Angeles, Fresno, Phoenix, New York med flere etter amerikansk AQI."
   },
+  "cold-snap-belarus": {
+    "title": "Kuldebølge i Belarus — de kaldeste byene live",
+    "label": "Belarus",
+    "metaTitle": "Kuldebølge i Belarus — sanntids temperaturrangering",
+    "metaDesc": "Belarus har ingen kyst som kan dempe en kuldeperiode: denne sanntidstabellen rangerer byene etter gjeldende temperatur, kaldest øverst, og holdes ajour time for time.",
+    "leadCity": "Kaldest i Belarus er det for tiden i {city} — {value} °C. Dypt inne i det kontinentale innlandet kjøles landet ned fra innsjøområdene i nord gjennom Dnepr-bassenget til Pripjat-myrene i Polesje, og Den belarusiske høyderyggen løfter midten enda høyere og kaldere. {count} byer er rangert, og hver time gir en ny sortering.",
+    "leadEmpty": "Hvilken by i Belarus holder landets laveste avlesning denne timen? Når de første observasjonene er kommet gjennom, rangerer denne tabellen Minsk, Vitsebsk, Homel, Mahiljou og Brest, med den dypeste avlesningen øverst."
+  },
   "cold-snap-canada": {
     "title": "Kuldebølge i Canada — sanntidstemperaturer",
     "label": "Canada",
@@ -86,6 +134,14 @@
     "metaDesc": "Sanntids kulderangering for Canada: de kaldeste byene fra præriene til de nordlige territoriene, sortert etter temperatur og oppdatert hver time.",
     "leadCity": "Det kaldeste stedet i Canada akkurat nå er {city} med {value} °C. Fra de vindpiskede præriene til de nordlige territoriene viser denne sanntidsrangeringen landets {count} kaldeste byer, oppdatert hver time.",
     "leadEmpty": "Hvor er det kaldest i Canada akkurat nå — på præriene eller lengst i nord? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Winnipeg, Edmonton, Regina, Yellowknife med flere etter temperatur."
+  },
+  "cold-snap-estonia": {
+    "title": "Kuldebølge i Estland — sanntidsrangering av byene",
+    "label": "Estland",
+    "metaTitle": "Kuldebølge i Estland — de kaldeste byene i sanntid",
+    "metaDesc": "Haanja-høydene først, øykysten sist: denne siden stiller Estlands byer side om side etter gjeldende temperatur og utpeker den kaldeste, oppdatert hver time.",
+    "leadCity": "Kaldere enn i {city} blir det ikke i Estland akkurat nå — lufta står på {value} °C. Frosten samler seg i innlandssøkkene rundt Jõgeva og på Haanja-høydene i sørøst, mens Peipussjøen og åpent hav demper fallet på hver sin kant. {count} byer er rangert, og rekkefølgen tegnes opp på nytt hver time.",
+    "leadEmpty": "Estlands laveste avlesninger kan dukke opp langt inne på fastlandet eller, sjeldnere, ute på øyene. Så snart det finnes målinger å sortere, ordner denne rangeringen Tartu, Narva, Võru, Kuressaare og Tallinn, kaldest først."
   },
   "cold-snap-finland": {
     "title": "Kuldebølge i Finland — sanntidstemperaturer",
@@ -102,6 +158,22 @@
     "metaDesc": "Sanntids kulderangering for Kasakhstan: de kaldeste byene over den nordlige steppen, sortert etter temperatur og oppdatert hver time.",
     "leadCity": "Det kaldeste stedet i Kasakhstan akkurat nå er {city} med {value} °C. Over den vindpiskede nordlige steppen viser denne sanntidsrangeringen landets {count} kaldeste byer, oppdatert hver time.",
     "leadEmpty": "Hvor er det kaldest i Kasakhstan akkurat nå — på den nordlige steppen eller i øst? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Astana, Kostanay, Pavlodar, Petropavl med flere etter temperatur."
+  },
+  "cold-snap-latvia": {
+    "title": "Kuldebølge i Latvia — sanntids kulderangering",
+    "label": "Latvia",
+    "metaTitle": "Der Latvia er kaldest akkurat nå — sanntidsrangering",
+    "metaDesc": "Laget for alle som følger en latvisk kuldeperiode: en sanntidstabell over de laveste avlesningene i byene, sortert på nytt hver time etter hvert som nye observasjoner kommer.",
+    "leadCity": "I {city} står kvikksølvet på {value} °C, øverst på kuldetabellen i Latvia. De laveste avlesningene samler seg gjerne i innsjølandskapet i Latgale og langs Gauja-dalen, der stillestående luft legger seg over natta, mens den åpne Østersjøen holder kysten i Kurland mildere. Hele lista på {count} byer oppdateres på slaget hver time.",
+    "leadEmpty": "Kulda i Latvia biter som regel hardest langt fra havet — men hvor, akkurat denne timen? Straks observasjonene foreligger, stiller denne rangeringen opp Daugavpils, Rēzekne, Valmiera, Riga og Liepāja fra kaldest og oppover."
+  },
+  "cold-snap-lithuania": {
+    "title": "Kuldebølge i Litauen — sanntidstemperaturer",
+    "label": "Litauen",
+    "metaTitle": "Kuldebølge i Litauen — de kaldeste byene i sanntid",
+    "metaDesc": "Sanntids kulderangering for Litauen: en nøktern oversikt over hvilken by som har den laveste avlesningen, og hvor mye kaldere innlandet er enn kysten, oppdatert hver time.",
+    "leadCity": "Kulda er strengest i {city} akkurat nå: {value} °C. Frosten samler seg først i de lune søkkene i Dzūkija og langs midtre Nemunas, der klare netter tapper varmen bort, mens Den kuriske landtunge og kysten i vest som regel holder seg noen grader mildere. Alle {count} byene er listet, og tabellen bygges opp på nytt hver time.",
+    "leadEmpty": "Innlandet i Litauen eller Østersjøkysten — hvor er kulda skarpest denne timen? Så snart de første observasjonene er inne, sorterer denne sanntidsrangeringen Vilnius, Kaunas, Utena, Alytus og Klaipėda fra laveste temperatur og oppover."
   },
   "cold-snap-norway": {
     "title": "Kuldebølge i Norge — sanntidstemperaturer",
@@ -126,6 +198,14 @@
     "metaDesc": "Sanntids kulderangering for Sverige: de kaldeste tettstedene fra Norrlands innland til sør, sortert etter temperatur og oppdatert hver time.",
     "leadCity": "Det kaldeste stedet i Sverige akkurat nå er {city} med {value} °C. Fra Norrlands innland og ned mot sør viser denne sanntidsrangeringen landets {count} kaldeste tettsteder, oppdatert hver time.",
     "leadEmpty": "Hvor er det kaldest i Sverige akkurat nå — i Norrlands innland eller i nord? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Kiruna, Östersund, Umeå, Stockholm med flere etter temperatur."
+  },
+  "cold-snap-ukraine": {
+    "title": "Kuldebølge i Ukraina — sanntidstemperaturer",
+    "label": "Ukraina",
+    "metaTitle": "Kuldebølge i Ukraina — de kaldeste byene i sanntid",
+    "metaDesc": "Hvor hardt frosten biter i Ukraina, by for by: avlesningene rangeres med de kaldeste først, og som regel ligger nordøst og karpaterdalene på topp.",
+    "leadCity": "Den laveste temperaturen i Ukraina er for øyeblikket målt i {city} — {value} °C. Kontinental luft kommer inn fra nordøst uten noe som bremser den over myrene i Polesje og slettene i Sumy og Tsjernihiv, mens karpaterdalene lager sin egen frost; {count} byer, bygget opp på nytt time for time.",
+    "leadEmpty": "Frosten biter først i nordøst og i de lune dalene i Karpatene, og Svartehavskysten følger sist etter. Når tallene kommer inn, ordner rangeringen under Sumy, Tsjernihiv, Lviv og Ivano-Frankivsk fra kaldest og oppover."
   },
   "cold-snap-usa": {
     "title": "Kuldebølge i USA — sanntidstemperaturer",
@@ -271,6 +351,14 @@
     "leadCity": "Den hardeste frosten i Storbritannia i natt er ved {city}, der laveste temperatur når {value} °C. Fra de frostutsatte skotske dalene til lune innlandssøkk lister denne sanntidsrangeringen de {count} kaldeste stedene om natten, oppdatert hver time.",
     "leadEmpty": "Hvor er frosten hardest i Storbritannia i natt — de skotske dalene eller innlandet i England? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Aviemore, Braemar, Shawbury, Benson og flere etter laveste nattetemperatur."
   },
+  "heatwave-albania": {
+    "title": "Hetebølge i Albania — sanntids temperaturrangering",
+    "label": "Albania",
+    "metaTitle": "Hetebølge i Albania — bytemperaturer, varmest først",
+    "metaDesc": "Hvor langt lavlandet ved Adriaterhavet løper fra Korçë-platået på en varm albansk dag: hver by ordnet etter siste avlesning, rangert på nytt hver time.",
+    "leadCity": "Varmen er mest intens i {city} denne timen — {value} °C, den høyeste avlesningen i hele Albania. Den samler seg i elvedalene i vest, i nedre Vjosa og i Osum ved Berat, mens høylandet i Dibra og De albanske alper ligger langt bak. {count} byer står oppført under, og lista skrives om hver time.",
+    "leadEmpty": "Hvor i Albania steker det hardest — i lavlandet i Myzeqe eller i Elbasan-bassenget langs Shkumbin? Når de første verdiene ankommer, sorterer denne rangeringen Tirana, Durrës, Fier, Elbasan og Shkodër etter temperatur."
+  },
   "heatwave-algeria": {
     "title": "Hetebølge i Algerie — sanntidstemperaturer",
     "label": "Algerie",
@@ -303,6 +391,22 @@
     "leadCity": "For øyeblikket er {city} varmest i Bahrain med {value} °C. På den lave øya i Gulfen — der fukten gir varmen ekstra bitt — følger denne sanntidsrangeringen landets {count} varmeste steder, oppdatert hver time.",
     "leadEmpty": "Hvor intens er varmen i Bahrain akkurat nå? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Manama, Riffa, Muharraq og flere etter temperatur."
   },
+  "heatwave-belgium": {
+    "title": "Hetebølge i Belgia — sanntidstemperaturer",
+    "label": "Belgia",
+    "metaTitle": "Hetebølge i Belgia — dagens høyeste byavlesninger",
+    "metaDesc": "Hetebølge i Belgia i tall: hvor varmt det er i hver rangerte by akkurat nå, hvor stort spennet er fra første til siste, uten avlesninger eldre enn en time.",
+    "leadCity": "Målt mot alle andre belgiske byer kommer {city} varmest ut denne timen, med {value} °C. Sandjorda på Kempen-platået varmes raskt opp, Maasdalen nedenfor Liège ligger lunt til, og løssbeltet Hesbaye holder på varmen ut kvelden. Lista teller {count} byer, og rekkefølgen settes på nytt hver hele time.",
+    "leadEmpty": "Varmen i Belgia dukker som regel opp først over sanden i Kempen og langs Maas-korridoren. Straks de første avlesningene lander, sorterer denne rangeringen Antwerpen, Hasselt, Genk, Liège med flere etter lufttemperatur."
+  },
+  "heatwave-bosnia-herzegovina": {
+    "title": "Hetebølge i Bosnia-Hercegovina — varme i sanntid",
+    "label": "Bosnia-Hercegovina",
+    "metaTitle": "Varme i Bosnia-Hercegovina — de varmeste stedene nå",
+    "metaDesc": "Sanntids temperaturrangering for Bosnia-Hercegovina, fra Neretva-dalen og den hercegovinske karsten til Sava-lavlandet i nord, regnet om hver time.",
+    "leadCity": "Akkurat nå ligger {city} øverst på varmerangeringen i Bosnia-Hercegovina med {value} °C. Hercegovina tar den verste støyten: Neretva-dalen og den nakne karsten rundt suger til seg sola hele dagen, og jugoen fører varm adriaterluft innover. {count} steder er listet her, i ny rekkefølge hver time.",
+    "leadEmpty": "Mostar og Čapljina, lavt nede i Neretva-dalen, er de vanlige favorittene, med Trebinje, Bijeljina og Banja Luka like bak. Når avlesningene kommer inn, sorterer denne sanntidsrangeringen stedene i landet etter temperatur."
+  },
   "heatwave-botswana": {
     "title": "Hetebølge i Botswana — sanntidstemperaturer",
     "label": "Botswana",
@@ -318,6 +422,14 @@
     "metaDesc": "Sanntids varmerangering for Brasil: de heteste byene fra den nordøstlige sertãoen til Sentralvesten, sortert etter temperatur og oppdatert hver time.",
     "leadCity": "Det heteste stedet i Brasil akkurat nå er {city} med {value} °C. Fra den halvtørre nordøstlige sertãoen til Sentralvestens platå viser denne sanntidsrangeringen landets {count} heteste byer, oppdatert hver time.",
     "leadEmpty": "Hvor er det varmest i Brasil akkurat nå — i den nordøstlige sertãoen eller i Sentralvesten? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen São Paulo, Rio de Janeiro, Cuiabá, Teresina med flere etter temperatur."
+  },
+  "heatwave-bulgaria": {
+    "title": "Hetebølge i Bulgaria — sanntids varmerangering",
+    "label": "Bulgaria",
+    "metaTitle": "Varmerangering for Bulgaria — der landet er varmest",
+    "metaDesc": "Bulgarias varmerangering i sanntid: hvilke byer som er varmest, fra Donausletta til dalene sør for Balkanfjellene, sortert på nytt hver time.",
+    "leadCity": "Over hele Bulgaria kulminerer varmen i {city} — {value} °C. Den kraftigste varmen samler seg som regel langs Maritsa i Det øvre thrakiske lavlandet og i det lune sørvest ved Sandanski, der middelhavsluft arbeider seg opp Struma-dalen; landets {count} varmeste byer følger, med oppdatering hver time.",
+    "leadEmpty": "Bulgarsk varme fordeler seg sjelden jevnt: slettene steker mens fjellbyene holder igjen. Så snart de første målingene er gjort, ordner denne rangeringen Plovdiv, Stara Zagora, Ruse, Haskovo og Sofia etter temperatur."
   },
   "heatwave-canada": {
     "title": "Hetebølge i Canada — sanntidstemperaturer",
@@ -342,6 +454,22 @@
     "metaDesc": "Live varmerangering for Kroatia: de varmeste byene fra den pannoniske sletta i Slavonia til Dalmatia-kysten, sortert etter temperatur og oppdatert hver time.",
     "leadCity": "Nå topper {city} listen i Kroatia med {value} °C. Fra den pannoniske sletta i Slavonia til kysten av Dalmatia samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
     "leadEmpty": "Hvor er det varmest i Kroatia nå — innlandet i Slavonia eller Dalmatia-kysten? Så snart målingene foreligger, sorterer denne sanntidsrangeringen Zagreb, Split, Osijek og flere etter temperatur."
+  },
+  "heatwave-cyprus": {
+    "title": "Hetebølge på Kypros — sanntidstemperaturer",
+    "label": "Kypros",
+    "metaTitle": "Hetebølge på Kypros — de varmeste stedene live",
+    "metaDesc": "Hvilke steder på Kypros som får lindring av ettermiddagsbrisen fra havet og hvilke som må klare seg uten — sanntidstemperaturer, varmest først, sortert hver time.",
+    "leadCity": "Kypros når {value} °C i {city} denne timen, den høyeste avlesningen på øya. Varmen demmes opp på Mesaoria-sletta rundt Nikosia, innestengt mellom Troodos-massivet og Kyrenia-fjellene, og gir seg bare der kysten slipper inn luft fra havet; rangeringen dekker {count} steder, med ny sortering publisert hver time.",
+    "leadEmpty": "Tabellen står tom til de første temperaturene er publisert. Deretter ordnes Nikosia, Strovolos, Lakatamia og Aradippou med de varmeste først, og kommunene i innlandet ligger som regel foran alt som ligger ved kysten."
+  },
+  "heatwave-czechia": {
+    "title": "Hetebølge i Tsjekkia — sanntids temperaturrangering",
+    "label": "Tsjekkia",
+    "metaTitle": "Hetebølge i Tsjekkia — der Sør-Mähren steker",
+    "metaDesc": "Live varmerangering for Tsjekkia: hvilken by som har landets høyeste avlesning denne timen, og om Praha er i nærheten av toppen, gjennomgått på nytt hver time.",
+    "leadCity": "Av de {count} byene som er rangert her, er {city} varmest denne timen, med {value} °C. Tsjekkisk varme samler seg der landet ligger lavest og lunest: lavlandet ved Dyje og Morava i sørøst, og Polabí-sletta på begge sider av Elben. Lista sorteres på nytt etter hvert som hver times avlesninger kommer inn.",
+    "leadEmpty": "Tsjekkiske somrer henter varmen fra sørøst, der landet åpner seg mot Pannonia-sletta og vinmarkene begynner. Rangeringen fylles etter hvert som de første temperaturene loggføres: Brno, Znojmo, Břeclav, Hodonín og Uherské Hradiště, varmest først."
   },
   "heatwave-denmark": {
     "title": "Hetebølge i Danmark — sanntidstemperaturer",
@@ -374,6 +502,14 @@
     "metaDesc": "Live varmerangering for Hellas: de varmeste byene fra Thessalia-sletta til de egeiske øyene og Kreta, sortert etter temperatur og oppdatert hver time.",
     "leadCity": "For tiden er {city} det varmeste stedet i Hellas med {value} °C. Fra Thessalia-sletta i innlandet til de egeiske øyene og Kreta samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
     "leadEmpty": "Hvor er det varmest i Hellas nå — slettene i innlandet eller de egeiske øyene? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Athen, Thessaloniki, Larisa og flere etter temperatur."
+  },
+  "heatwave-hungary": {
+    "title": "Hetebølge i Ungarn — sanntids varmerangering",
+    "label": "Ungarn",
+    "metaTitle": "Hetebølge i Ungarn — de varmeste stedene på pusztaen",
+    "metaDesc": "Varmen over pusztaen fulgt i sanntid: en rangering av Ungarns største byer etter lufttemperatur, nyttig for alle som jobber ute, sortert på nytt hver time.",
+    "leadCity": "Slik det ser ut nå, er den høyeste avlesningen i hele Ungarn {value} °C i {city}. Sommeren på Den store ungarske sletta arter seg slik: pusztaen steker fra Tisza-dalen over sanden i Kiskunság til Hortobágy, med lite skygge og enda mindre vind. Denne rangeringen av landets {count} varmeste byer tegnes opp på nytt time for time.",
+    "leadEmpty": "Szeged, Kecskemét, Szolnok, Debrecen — alle de store byene på sletta gjør krav på Ungarns varmeste ettermiddager. Denne rangeringen avgjør det etter lufttemperatur så snart de første verdiene kommer inn."
   },
   "heatwave-india": {
     "title": "Hetebølge i India — sanntidstemperaturer",
@@ -471,6 +607,14 @@
     "leadCity": "Det heteste stedet i Mexico akkurat nå er {city} med {value} °C. Fra Sonoraørkenen i nord til Balsas-senkningen viser denne sanntidsrangeringen landets {count} heteste byer, oppdatert hver time.",
     "leadEmpty": "Hvor er det varmest i Mexico akkurat nå — i ørkenene i nord eller i lavlandet mot Stillehavet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Mexico by, Guadalajara, Monterrey, Mexicali med flere etter temperatur."
   },
+  "heatwave-moldova": {
+    "title": "Hetebølge i Moldova — sanntids varmerangering",
+    "label": "Moldova",
+    "metaTitle": "Hetebølge i Moldova — temperaturer by for by, live",
+    "metaDesc": "Moldovas byer rangert etter lufttemperatur i sanntid, varmest først: verdt en titt før en dag i vinmarkene og jordene i Prut-dalen, satt sammen på nytt hver time.",
+    "leadCity": "Moldovas høyeste temperatur denne timen, {value} °C, er målt i {city}. Bugeac-steppen helt i sør tørker ut og varmes opp først, med nedre Dnestr like bak, slik at nord holder den mildere enden av skalaen. De {count} byene under er sortert etter siste avlesning, og plasseringene endrer seg med hver times oppdatering.",
+    "leadEmpty": "Det skogkledde Codri-landet midt i Moldova ligger en grad eller to bak det åpne jordbrukslandet rundt, så Chișinău leder sjelden. Når avlesningene begynner å komme inn, slutter Bălți, Cahul, Comrat og Soroca seg til i temperaturrekkefølge."
+  },
   "heatwave-morocco": {
     "title": "Hetebølge i Marokko — sanntidstemperaturer",
     "label": "Marokko",
@@ -486,6 +630,14 @@
     "metaDesc": "Sanntids varmerangering for Namibia: de heteste tettstedene fra Namibørkenens kyst til Kalahari-innlandet, sortert etter temperatur og oppdatert hver time.",
     "leadCity": "Det heteste stedet i Namibia akkurat nå er {city} med {value} °C. Mellom Namibørkenen ved Atlanterhavet og Kalahari-innlandet viser denne sanntidsrangeringen landets {count} heteste tettsteder, oppdatert hver time.",
     "leadEmpty": "Hvor er det varmest i Namibia akkurat nå — ved ørkenkysten eller i Kalahari-innlandet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Windhoek, Walvis Bay, Oshakati med flere etter temperatur."
+  },
+  "heatwave-north-macedonia": {
+    "title": "Hetebølge i Nord-Makedonia — sanntids varmerangering",
+    "label": "Nord-Makedonia",
+    "metaTitle": "Hetebølge i Nord-Makedonia — varmeste steder, live",
+    "metaDesc": "Der varmen i Nord-Makedonia topper seg — i Vardar-korridoren nær grensa mot Hellas eller i Strumica-bassenget — satt opp som en sanntidsliste oppdatert hver time.",
+    "leadCity": "Varmen samler seg først i Vardar-korridoren, og i dag leder {city} den med {value} °C. Varm luft fra Egeerhavet presser seg opp dalen forbi Gevgelija og Demir Kapija og velter inn i Strumica-bassenget, mens Šar-fjellene og bredden av Ohridsjøen holder seg merkbart kjøligere. Landets {count} varmeste steder er listet her, time for time.",
+    "leadEmpty": "Lavlandet ved nedre Vardar og Strumica-bassenget er der landet steker: regn med å finne Gevgelija, Valandovo, Demir Kapija, Kavadarci og Veles nær toppen når sanntidsrangeringen har tall å sortere."
   },
   "heatwave-oman": {
     "title": "Hetebølge i Oman — sanntidstemperaturer",
@@ -519,6 +671,14 @@
     "leadCity": "Det varmeste stedet i Filippinene akkurat nå er {city} med {value} °C. Over de sentrale Luzon-slettene, Visayas og Mindanao lister denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
     "leadEmpty": "Hvor er det varmest i Filippinene nå — Luzon-slettene eller Mindanao? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Manila, Tuguegarao, Cebu, Davao og flere etter temperatur."
   },
+  "heatwave-poland": {
+    "title": "Hetebølge i Polen — sanntidstemperaturer",
+    "label": "Polen",
+    "metaTitle": "Hetebølge i Polen — de varmeste byene akkurat nå",
+    "metaDesc": "Følg varmen i Polen mens den utvikler seg: de største byene rangert etter lufttemperatur, varmest først, fra lavlandet i vest til Masovia, sortert på nytt hver time.",
+    "leadCity": "Ingen andre steder i Polen er det varmere enn i {city} nettopp nå, {value} °C. Varmen bygger seg først opp over lavlandet i Storpolen og langs midtre Wisła, der den åpne sletta ikke gir sola noe å bryne seg på; denne sanntidsrangeringen lister landets {count} varmeste byer og bygges opp på nytt hver time.",
+    "leadEmpty": "Hvilken polsk by er varmest i dag — en ute på Warta-sletta eller en nede i Wisła-dalen? Så snart de første målingene foreligger, sorterer denne sanntidsrangeringen Poznań, Wrocław, Warszawa, Zielona Góra og flere etter temperatur."
+  },
   "heatwave-portugal": {
     "title": "Hetebølge i Portugal — sanntidstemperaturer",
     "label": "Portugal",
@@ -535,6 +695,14 @@
     "leadCity": "Varmest i Qatar er for øyeblikket {city} med {value} °C. Fra Doha ved Gulf-kysten til det tørre innlandet lister denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
     "leadEmpty": "Hvor er det varmest i Qatar nå — den fuktige Gulf-kysten eller ørkenens indre? Så snart målingene foreligger, sorterer denne sanntidsrangeringen Doha, Al Rayyan, Al Wakrah og flere etter temperatur."
   },
+  "heatwave-romania": {
+    "title": "Hetebølge i Romania — sanntidstemperaturer",
+    "label": "Romania",
+    "metaTitle": "Hetebølge i Romania — de varmeste byene time for time",
+    "metaDesc": "Live varmerangering for Romania: betongen i Bucuresti holder på varmen lenge etter at jordene er kjølnet, og denne tabellen viser hvor hovedstaden ligger, time for time.",
+    "leadCity": "Termometeret viser {value} °C i {city}, høyere enn noe annet sted i Romania denne timen. Det er austru som gjør det: en tørr sørvestvind som krysser Oltenia-sletta uhindret og lar skyggeløst jordbruksland steke hele ettermiddagen. De {count} varmeste byene følger, og hver times avlesning kan endre rekkefølgen.",
+    "leadEmpty": "Romanias hardeste ettermiddager hører hjemme i sørvest, der lavlandet i Banat ligger flatt mellom Mureș og Timiș uten noe som gir skygge. Denne siden ordner Craiova, Drobeta-Turnu Severin, Timișoara, Alexandria og Giurgiu så snart hver av dem rapporterer."
+  },
   "heatwave-russia": {
     "title": "Hetebølge i Russland — sanntidstemperaturer",
     "label": "Russland",
@@ -550,6 +718,30 @@
     "metaDesc": "Live varmerangering for Saudi-Arabia: de varmeste byene fra Rødehavskysten over den arabiske ørkenen til Riyadh, sortert etter temperatur og oppdatert hver time.",
     "leadCity": "Nå topper {city} listen i Saudi-Arabia med {value} °C. Fra kysten ved Rødehavet over den arabiske ørkenen til Riyadh samler denne sanntidsrangeringen kongerikets {count} varmeste byer, oppdatert hver time.",
     "leadEmpty": "Hvor er det varmest i Saudi-Arabia nå — kysten ved Rødehavet eller det tørre innlandet? Så snart målingene foreligger, sorterer denne sanntidsrangeringen Riyadh, Jidda, Mekka og flere etter temperatur."
+  },
+  "heatwave-serbia": {
+    "title": "Hetebølge i Serbia — sanntidstemperaturer",
+    "label": "Serbia",
+    "metaTitle": "Hetebølge i Serbia — de varmeste byene i sanntid",
+    "metaDesc": "En varmeside for bønder, sjåfører og alle som jobber ute i Serbia: byene ordnet etter lufttemperatur, varmest først, med lista bygget opp på nytt hver time.",
+    "leadCity": "{city} er Serbias varmeste by denne timen, med {value} °C. Den pannoniske sletta i Vojvodina varmes opp først, og den lune Velika Morava-dalen holder på varmen langt ut på kvelden, så de to bytter gjerne på å lede. Alle {count} byene er rangert etter gjeldende lufttemperatur, oppdatert hver time.",
+    "leadEmpty": "Legger varmen i Serbia seg over Banat-sletta eller langs Donau-korridoren i dag? I samme stund som de første avlesningene kommer, sorterer denne sanntidsrangeringen Novi Sad, Zrenjanin, Smederevo, Kragujevac og Niš etter temperatur."
+  },
+  "heatwave-slovakia": {
+    "title": "Hetebølge i Slovakia — sanntidstemperaturer",
+    "label": "Slovakia",
+    "metaTitle": "Hetebølge i Slovakia — der varmen topper seg i dag",
+    "metaDesc": "Sanntidstemperaturer for Slovakias største byer, fra Žitný ostrov og Váh-dalen til Hornád-bassenget, med rekkefølgen oppdatert hver hele time.",
+    "leadCity": "Varmerangeringen for Slovakia åpner med {city} og en avlesning på {value} °C. Det donauske lavlandet rundt Hurbanovo og Komárno varmes vanligvis opp først, med det østslovakiske lavlandet ved Bodrog like bak. Lufttemperaturen alene bestemmer rekkefølgen på de {count} slovakiske byene under, og den avgjøres på nytt hver time.",
+    "leadEmpty": "Hetebølger i Slovakia hører sør til: Podunajská-sletta i vest, Zemplín-slettene i øst. Når timens første verdier er publisert, rangeres Nitra, Nové Zámky, Trnava, Michalovce og Bratislava fra varmest og nedover."
+  },
+  "heatwave-slovenia": {
+    "title": "Hetebølge i Slovenia — de varmeste byene live",
+    "label": "Slovenia",
+    "metaTitle": "Hvor varmt er det i Slovenia nå — sanntidsrangeringen",
+    "metaDesc": "Varmen i Slovenia, by for by: Prekmurje-sletta og nedre Sava er som regel varmest, alpedalene kaldest, og lista rangeres på nytt én gang i timen.",
+    "leadCity": "Varmen i Slovenia topper seg i {city} med {value} °C. Den pannoniske randen ved Mura og Drava varmes opp først, og det lavtliggende Bela krajina-bassenget i sørøst er sjelden langt unna; tabellen under dekker Slovenias {count} varmeste steder, og rekkefølgen tegnes opp på nytt hver time.",
+    "leadEmpty": "Om sommeren slår det pannoniske østlandet i Slovenia som regel det alpine nordvest med flere grader. Med de første tallene på plass sorterer lista Murska Sobota, Ptuj, Novo mesto, Maribor og Ljubljana etter temperatur."
   },
   "heatwave-south-africa": {
     "title": "Hetebølge i Sør-Afrika — sanntidstemperaturer",
@@ -614,6 +806,14 @@
     "metaDesc": "Sanntids varmerangering for Storbritannia: de heteste byene fra Sørøst-England og nordover, sortert etter temperatur og oppdatert hver time.",
     "leadCity": "Det heteste stedet i Storbritannia akkurat nå er {city} med {value} °C. Fra Sørøst-England — der den britiske varmen topper seg — og nordover i landet viser denne sanntidsrangeringen de {count} heteste byene, oppdatert hver time.",
     "leadEmpty": "Hvor er det varmest i Storbritannia akkurat nå — i sørøst eller i Midlands? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen London, Birmingham, Manchester, Cardiff med flere etter temperatur."
+  },
+  "heatwave-ukraine": {
+    "title": "Varme i Ukraina — sanntids temperaturrangering",
+    "label": "Ukraina",
+    "metaTitle": "Hetebølge i Ukraina — der steppen er varmest nå",
+    "metaDesc": "Hvor varmen er verst i Ukraina i dag: steppen i sør, byene langs Dnepr og skogene i nord sammenlignet og rangert etter lufttemperatur, varmest først.",
+    "leadCity": "{city} topper varmerangeringen i Ukraina med {value} °C. Steppen i sør mellom nedre Dnepr og Svartehavet varmes opp først, og den tørre sukhovej-vinden fra slettene kan drive avlesningene enda høyere; denne sanntidslista dekker landets {count} varmeste byer og sorteres på nytt hver time.",
+    "leadEmpty": "Varmen i Ukraina legger seg over steppen i sør lenge før den når skogene i nord. Med de første avlesningene inne setter lista under Kherson, Mykolajiv, Odesa og Zaporizjzja i temperaturrekkefølge."
   },
   "heatwave-usa": {
     "title": "Hetebølge i USA — sanntidstemperaturer",
@@ -711,6 +911,14 @@
     "leadCity": "Det lummerste stedet i USA akkurat nå er {city}, med et duggpunkt på {value} °C. Fra kysten ved Mexicogolfen til det fuktige Midtvesten lister denne sanntidsrangeringen de {count} byene der luften er mest trykkende, oppdatert hver time.",
     "leadEmpty": "Hvor er det lummerst i USA nå — Gulf-kysten eller Midtvesten? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Houston, New Orleans, Miami, Chicago og flere etter duggpunkt."
   },
+  "pollen-belgium": {
+    "title": "Pollen i Belgia — sanntids pollenrangering",
+    "label": "Belgia",
+    "metaTitle": "Pollen i Belgia — høyest pollental by for by",
+    "metaDesc": "For alle med høysnue i Belgia: pollenbelastningen by for by i sanntid, som viser om det er bjørk eller gress som topper seg, og hvor, oppdatert hver time.",
+    "leadCity": "Med {value} korn/m³ har {city} den tyngste pollenbelastningen i Belgia akkurat nå. Bjørk og gress er de vanlige synderne, båret av gårde fra jordbrukslandet i Condroz og engene i Sambre-dalen før skogene i Ardennene legger til sitt. Pollentallene for alle {count} byene regnes om hver time.",
+    "leadEmpty": "Blir pollenplagen verst i byene eller ute på jordene? Så snart de første pollentallene er inne, blir Namur, Charleroi, Mons, Leuven og flere rangert fra den tyngste belastningen og nedover."
+  },
   "pollen-france": {
     "title": "Pollen i Frankrike — sanntids allergirangering",
     "label": "Frankrike",
@@ -743,6 +951,14 @@
     "leadCity": "Den høyeste pollenbelastningen i USA akkurat nå er i {city}, på {value} korn/m³. Mens tre-, gress- og ambrosiapollen når toppen fra Sør til Midtvesten, lister denne sanntidsrangeringen de {count} byene med verst pollen, oppdatert hver time.",
     "leadEmpty": "Hvor er pollenplagen verst i USA nå — Sør eller Midtvesten? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Atlanta, Dallas, Houston, Kansas City og flere etter pollental."
   },
+  "sea-temperature-bulgaria": {
+    "title": "Sjøtemperatur i Bulgaria — sanntidsrangering",
+    "label": "Bulgaria",
+    "metaTitle": "Badetemperaturer i Svartehavet — Bulgarias kyst live",
+    "metaDesc": "Sjøtemperaturer for badestedene ved Svartehavet i Bulgaria, fra Baltsjik i nord til Sozopol og Strandzja-kysten, rangert med varmest først og målt hver time.",
+    "leadCity": "Sjøtemperaturen langs Bulgarias kyst er høyest ved {city} i dag: {value} °C. Fra de lune vikene under Kap Kaliakra til de lange strendene i Burgasbukta dekker denne sanntidsrangeringen landets {count} kystbyer og badevannet deres, oppdatert time for time.",
+    "leadEmpty": "Badevannet i Svartehavet varmes langsomt opp gjennom våren og holder på varmen ut september. I det øyeblikket avlesningene er inne, sorterer denne siden Varna, Burgas, Nesebar, Pomorie og Primorsko etter sjøtemperatur."
+  },
   "sea-temperature-croatia": {
     "title": "Sjøtemperatur i Kroatia — sanntidsrangering",
     "label": "Kroatia",
@@ -750,6 +966,14 @@
     "metaDesc": "Sanntids sjøtemperaturrangering for Kroatia: hvor badevannet i Adriaterhavet er varmest akkurat nå, fra Istria til Dalmatia, oppdatert hver time.",
     "leadCity": "Det varmeste badevannet i Kroatia akkurat nå er ved {city}, på {value}°C. Langs Adriaterhavet fra Istria til Dalmatia lister denne sanntidsrangeringen de {count} kyststedene med varmest sjø, oppdatert hver time.",
     "leadEmpty": "Hvor er sjøen varmest i Kroatia nå — Istria eller Dalmatia? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Split, Dubrovnik, Zadar, Rijeka og flere etter sjøtemperatur."
+  },
+  "sea-temperature-cyprus": {
+    "title": "Sjøtemperatur på Kypros — sanntidsrangering",
+    "label": "Kypros",
+    "metaTitle": "Sjøtemperatur på Kypros — varmest badevann i sanntid",
+    "metaDesc": "Sanntidsrangering av overflatetemperaturen på Kypros: hvor varmt Middelhavet er ved hvert badested, fra sørkysten til vikene i vest, med ny sortering hver time.",
+    "leadCity": "Middelhavet er varmest utenfor {city}, med {value} °C. Badevannet langs den lune sørkysten holder gjerne lengst på varmen, mens den nordlige meltemien kan rote opp de åpne vikene mot Chrysochou; {count} kystbyer er rangert her, sortert på nytt hver time.",
+    "leadEmpty": "Hvor varmt er Middelhavet rundt Kypros i dag — ved badestedene i sør eller i vikene i vest? Så snart de første avlesningene tikker inn, plasserer denne rangeringen Limassol, Larnaka, Ayia Napa, Protaras og Pafos etter sjøtemperatur."
   },
   "sea-temperature-greece": {
     "title": "Sjøtemperatur i Hellas — sanntidsrangering",
@@ -823,6 +1047,22 @@
     "leadCity": "Mest nysnø i Norge akkurat nå faller i {city}, med {value} cm ventet den kommende uka. Fra fjellene i vest til det høye nord viser denne sanntidsrangeringen landets {count} snørikeste tettsteder, oppdatert hver time.",
     "leadEmpty": "Hvor får Norge mest snø akkurat nå — i fjellene eller i nord? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Tromsø, Lillehammer, Bodø, Røros med flere etter nysnø."
   },
+  "snow-poland": {
+    "title": "Nysnø i Polen — sanntidsrangering",
+    "label": "Polen",
+    "metaTitle": "Snøvarsel for Polen — her kommer det mest snø",
+    "metaDesc": "Et sjudøgnsvarsel for nysnø i Polen som rangerer byene etter hvor mye nysnø som ventes, dypest først, med tallene kontrollert på nytt hver time.",
+    "leadCity": "De neste sju døgnene ligger {city} an til å få Polens kraftigste snøfall: {value} cm. Mesteparten faller langs karpaterranden i Podhale og i Beskidene, på Karkonosze-ryggen i Sudetene og over innsjølandskapet ved Suwałki; {count} byer er rangert her, med oppdatering hver time.",
+    "leadEmpty": "Hvor faller den dypeste nysnøen i Polen denne uka — i Beskidene, på Karkonosze eller rundt innsjøene ved Suwałki? Når varselet er lastet inn, rangerer denne tabellen Zakopane, Bielsko-Biała, Jelenia Góra, Suwałki og flere etter ventet snøfall."
+  },
+  "snow-romania": {
+    "title": "Nysnø i Romania — sanntidsvarsel for sju døgn",
+    "label": "Romania",
+    "metaTitle": "Nysnø i Romania — ukas største snøfall",
+    "metaDesc": "Sjudøgnsvarsel for nysnø i Romania som rangerer byene som ligger an til de dypeste snøfallene, fra karpaterranden til den moldaviske høysletta, oppdatert hver time.",
+    "leadCity": "Ukas kraftigste snøfall i Romania er på vei mot {city} — {value} cm. Fra Făgăraș- og Rodna-ryggene ned til åsene i Bukovina og Transilvania-bassenget rangerer dette varselet de {count} byene som ligger an til mest nysnø, med oppdatering hver time.",
+    "leadEmpty": "Denne siden fylles så snart sjudøgnsvarslene er lastet inn, og rangerer Brașov, Miercurea Ciuc, Sibiu, Suceava og Baia Mare etter hvor dyp nysnøen ventes å bli i uka som kommer."
+  },
   "snow-russia": {
     "title": "Nysnø i Russland — sanntidsrangering",
     "label": "Russland",
@@ -830,6 +1070,22 @@
     "metaDesc": "Sanntids snørangering for Russland: hvor det faller mest nysnø akkurat nå, fra den europeiske sletta til Sibir, oppdatert hver time.",
     "leadCity": "Mest nysnø i Russland akkurat nå er ved {city}, med {value} cm ventet den kommende uken. Fra den europeiske sletta til Ural og Sibir lister denne sanntidsrangeringen landets {count} snørikeste byer, oppdatert hver time.",
     "leadEmpty": "Hvor kommer det mest snø i Russland nå — den europeiske sletta eller Sibir? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Moskva, Jekaterinburg, Novosibirsk, Murmansk og flere etter nysnø."
+  },
+  "snow-slovakia": {
+    "title": "Nysnø i Slovakia — sanntidsrangering",
+    "label": "Slovakia",
+    "metaTitle": "Snø i Slovakia — hvilke byer som får mest",
+    "metaDesc": "Et sjudøgnsvarsel for nysnø i Slovakia, fra Høye Tatra og Orava ned til byene i Spiš og Liptov, med snømengdene regnet om hver time.",
+    "leadCity": "Uka som kommer gir {city} landets dypeste nysnø: {value} cm. Nordlig flyt fyller Malá Fatra og Lave Tatra med snø før Hron-dalen får sitt. Dette sjudøgnsvarselet rangerer Slovakias {count} snørikeste byer, med rekkefølgen regnet ut på nytt hver time.",
+    "leadEmpty": "Ingen snø er ennå registrert for uka som kommer. Når varselet fylles ut, setter denne tabellen Poprad, Ružomberok, Banská Bystrica, Žilina og Martin i rekkefølge etter nysnøen som ventes de neste sju døgnene."
+  },
+  "snow-slovenia": {
+    "title": "Snøfall i Slovenia — sanntids snørangering",
+    "label": "Slovenia",
+    "metaTitle": "Snøvarsel for Slovenia — sju døgn, sortert live",
+    "metaDesc": "Nysnø som ventes i Slovenia den kommende uka, fra Karavankene og Pohorje til høylandet i Notranjska, med rangeringen oppdatert hver time.",
+    "leadCity": "{value} cm nysnø er varslet for {city} de neste sju døgnene, mer enn noe annet sted i Slovenia. Fuktig adriaterluft demmes opp mot Julealpene og Kamnik-Savinja-alpene, mens burjaen skurer randen av Karsten; de {count} snørikeste stedene er listet under, og lista oppdateres hver time.",
+    "leadEmpty": "Høyden over havet avgjør hvor mye snø som faller her: dalbyene kan gå klar mens ryggene over dem fylles. Rangeringen fylles etter hvert som varslene kommer, og setter Jesenice, Kranj, Škofja Loka, Velenje og Celje i rekkefølge etter ventet snøfall."
   },
   "snow-sweden": {
     "title": "Nysnø i Sverige — sanntidsrangering",
@@ -863,6 +1119,22 @@
     "leadCity": "Det mest vindfulle stedet i Australia akkurat nå er {city} med {value} km/t. Mens østkystlavtrykk og tropiske sykloner trekker gjennom, lister denne sanntidsrangeringen landets {count} mest vindfulle byer, oppdatert hver time.",
     "leadEmpty": "Hvor stormfullt er det i Australia nå — den tropiske nord eller sørkysten? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Cairns, Darwin, Melbourne, Hobart og flere etter vindstyrke."
   },
+  "storm-belgium": {
+    "title": "Stormer i Belgia — vindstyrker i sanntid",
+    "label": "Belgia",
+    "metaTitle": "Stormer i Belgia — der vinden er sterkest nå",
+    "metaDesc": "Vind i Belgia som måling, ikke varsel: gjeldende vindstyrke i hver rangerte by, sortert fra sterkest til roligst, med oppdatering hver time.",
+    "leadCity": "Sortert etter vindstyrke begynner lista over Belgias {count} byer med {city} på {value} km/t. De hardeste kastene kommer med lavtrykk som glir sørover i Nordsjøen; vinden løper så innover langs Schelde, og det nakne platået Hautes Fagnes har ingenting å bryte den med. Hver time bygges lista opp på nytt.",
+    "leadEmpty": "Denne rangeringen venter på de første vindmålingene. Når de først tikker inn, tar Ostende, Brugge, Gent og Brussel plassene sine etter vindstyrke, og den værutsatte nordsjøkysten ligger som regel foran det lune innlandet."
+  },
+  "storm-czechia": {
+    "title": "Stormer i Tsjekkia — sanntids vindrangering",
+    "label": "Tsjekkia",
+    "metaTitle": "Stormer i Tsjekkia — der kastene er sterkest",
+    "metaDesc": "Sanntids vindrangering for Tsjekkia: atlantiske lavtrykk kommer inn over Böhmerwald og Krkonoše-ryggene, og vindstyrkene i byene regnes om hver time.",
+    "leadCity": "Det blåser hardest i {city} akkurat nå — {value} km/t. Åpent lende merker det først: Erzgebirge-randen over det nordbøhmiske bassenget, ryggene i Jeseníky og de åpne slettene mellom dem. Her er de {count} mest vindutsatte byene; rekkefølgen forskyver seg med hver times oppdatering.",
+    "leadEmpty": "Vindstyrkene har ennå ikke kommet inn. Når de gjør det, blir Praha, Plzeň, Ústí nad Labem, Liberec og Hradec Králové rangert fra sterkeste vind og nedover, og fjellbyene ligger som regel godt oppe på lista."
+  },
   "storm-france": {
     "title": "Stormer i Frankrike — vind og regn live",
     "label": "Frankrike",
@@ -878,6 +1150,14 @@
     "metaDesc": "Sanntids vindrangering for Hellas: de mest vindfulle byene mens meltemien raser over Egeerhavet, oppdatert hver time.",
     "leadCity": "Det mest vindfulle stedet i Hellas akkurat nå er {city} med {value} km/t. Mens meltemien raser over Egeerhavet og Kykladene, lister denne sanntidsrangeringen landets {count} mest vindfulle byer, oppdatert hver time.",
     "leadEmpty": "Hvor stormfullt er det i Hellas nå — øyene i Egeerhavet eller fastlandet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Athen, Mykonos, Heraklion, Rhodos og flere etter vindstyrke."
+  },
+  "storm-hungary": {
+    "title": "Stormer i Ungarn — sanntids vindrangering",
+    "label": "Ungarn",
+    "metaTitle": "Stormer i Ungarn — de mest vindutsatte byene time for time",
+    "metaDesc": "Der vinden biter hardest i Ungarn: hver storby rangert etter gjeldende vindstyrke, fra ryggene i Mátra til Donau, i ny rekkefølge hver time.",
+    "leadCity": "{value} km/t i {city} — ingen andre steder i Ungarn blåser det mer denne timen. Nordvestvinden strømmer gjennom Donau-porten ut over Kisalföld, og stormvarsellampene ved Balatonsjøen tennes når bygelinjer krysser Bakony. Alle {count} byene kontrolleres og rangeres på nytt hver time.",
+    "leadEmpty": "Tomt inntil videre: vindmålerne har ikke rapportert. Når de først melder fra, stiller Győr, Sopron, Siófok, Budapest og flere seg opp etter vindstyrke, og det flate nordvestlandet tar som regel de øverste plassene."
   },
   "storm-iceland": {
     "title": "Stormer på Island — vind og regn live",
@@ -927,6 +1207,14 @@
     "leadCity": "Det mest vindutsatte stedet i Norge akkurat nå er {city} med {value} km/t. Når atlantiske stormer slår inn mot vestkysten og fjellene, viser denne sanntidsrangeringen landets {count} mest vindutsatte tettsteder, oppdatert hver time.",
     "leadEmpty": "Hvor stormfullt er det i Norge akkurat nå — på vestkysten eller i fjellene? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Bergen, Ålesund, Bodø, Stavanger med flere etter vindstyrke."
   },
+  "storm-poland": {
+    "title": "Stormer i Polen — vindstyrker i sanntid",
+    "label": "Polen",
+    "metaTitle": "Stormer i Polen — vind fra kysten til Tatra i sanntid",
+    "metaDesc": "Vindovervåking for Polen: havnene ved Østersjøen, den pommerske kysten og forfjellene sammenlignet by for by, med den sterkeste vinden øverst.",
+    "leadCity": "Vinden når sitt maksimum i {city} — {value} km/t. De hardeste kastene i Polen kommer som regel inn fra Østersjøen og kanaliseres forbi Hel-halvøya inn i Gdańskbukta, mens føhnvinden halny styrter ned nordsiden av Tatra; landets {count} mest vindutsatte byer er rangert her og oppdateres hver time.",
+    "leadEmpty": "Er det den pommerske kysten som har den sterkeste vinden nå, eller er det halny som feier ned fra Tatra? Når målingene begynner å komme inn, ordner denne rangeringen Gdańsk, Szczecin, Gdynia, Koszalin med flere etter vindstyrke."
+  },
   "storm-portugal": {
     "title": "Storm i Portugal — sanntids vind og regn",
     "label": "Portugal",
@@ -934,6 +1222,14 @@
     "metaDesc": "Sanntids vindrangering for Portugal: de mest vindfulle byene mens atlantiske lavtrykk feier inn over kysten, fra nord til Algarve, oppdatert hver time.",
     "leadCity": "Det mest vindfulle stedet i Portugal akkurat nå er {city} med {value} km/t. Mens atlantiske lavtrykk feier inn langs kysten fra nord til Algarve, lister denne sanntidsrangeringen landets {count} mest vindfulle byer, oppdatert hver time.",
     "leadEmpty": "Hvor stormfullt er det i Portugal nå — den atlantiske nordkysten eller Algarve? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Porto, Lisboa, Sagres, Faro og flere etter vindstyrke."
+  },
+  "storm-romania": {
+    "title": "Stormer i Romania — vindstyrker i sanntid",
+    "label": "Romania",
+    "metaTitle": "Stormer i Romania — de mest vindutsatte byene nå",
+    "metaDesc": "Sanntids vindrangering for Romania: når crivățul setter inn, merkes det først på svartehavskysten og de østlige slettene — sterkeste vind i byene, time for time.",
+    "leadCity": "Med {value} km/t leder {city} vindrangeringen i Romania. Det er den åpne marka som tar støyten — Bărăgan-steppen, Dobrudsja-platået og de flate munningene i Donaudeltaet, der ingenting bremser en østavind. De {count} mest vindutsatte byene, sortert på nytt hver hele time.",
+    "leadEmpty": "Crivățul er Romanias vintervind, som driver inn fra nordøst over den moldaviske sletta og tar fart der Siret møter Donau. Når vindstyrkene kommer inn, rangerer denne siden Constanța, Tulcea, Galați, Brăila og Buzău, mest vindutsatt først."
   },
   "storm-spain": {
     "title": "Storm i Spania — sanntids vind og regn",
@@ -950,6 +1246,14 @@
     "metaDesc": "Sanntids vindrangering for Storbritannia: de mest vindutsatte byene når atlantiske lavtrykk feier inn, fra den værharde vestkysten og innover, oppdatert hver time.",
     "leadCity": "Det mest vindutsatte stedet i Storbritannia akkurat nå er {city} med {value} km/t. Når atlantiske lavtrykk feier inn fra vest, viser denne sanntidsrangeringen landets {count} mest vindutsatte byer, oppdatert hver time.",
     "leadEmpty": "Hvor stormfullt er det i Storbritannia akkurat nå — på den værharde vestkysten eller i innlandet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Glasgow, Belfast, Plymouth, Aberdeen med flere etter vindstyrke."
+  },
+  "storm-ukraine": {
+    "title": "Stormer i Ukraina — vind og regn live",
+    "label": "Ukraina",
+    "metaTitle": "Stormer i Ukraina — byene med sterkest vind",
+    "metaDesc": "Sanntids vindrangering for Ukraina: hvilke byer som tar den sterkeste vinden, fra Azovkysten til sletta ved Kharkiv, med de mest vindutsatte øverst.",
+    "leadCity": "En vind på {value} km/t setter {city} øverst på stormrangeringen i Ukraina. Lite står i veien: den åpne steppen, de brede magasinene i Dnepr og den lave kysten mot Azovhavet slipper den fram, og høststormene hoper vann opp på grunnene i Azovhavet; {count} byer, oppdatert én gang i timen.",
+    "leadEmpty": "Stormene i Ukraina går uhindret over den åpne steppen, over Dnepr-magasinene og langs den lave kysten mot Azovhavet. Så snart vindmålerne rapporterer, stiller denne tabellen Kharkiv, Dnipro, Poltava og Vinnytsja opp etter vindstyrke."
   },
   "sunshine-hours-australia": {
     "title": "Sol i Australia — sanntidsrangering",

@@ -1,4 +1,12 @@
 {
+  "air-quality-bosnia-herzegovina": {
+    "title": "Luftqualität in Bosnien und Herzegowina — Live-AQI",
+    "label": "Bosnien und Herzegowina",
+    "metaTitle": "Wo in Bosnien und Herzegowina die Luft am schlechtesten ist",
+    "metaDesc": "Ein Live-US-AQI-Ranking für Bosnien und Herzegowina, wo Winterinversionen in den Tälern von Bosna und Miljacka entscheiden, welche Stadt am schlechtesten atmet.",
+    "leadCity": "Die schlechteste Luft in Bosnien und Herzegowina wird in dieser Stunde in {city} gemessen — ein US-AQI von {value}. Kalte Luft sammelt sich in den engen Tälern des Landes und deckelt sie tagelang; darunter bleiben der Rauch aus Holz- und Kohleöfen, die Kraftwerke von Tuzla und Kakanj und der Verkehr der Stahlwerke gefangen. Diese Tabelle listet {count} Städte und wird zur vollen Stunde neu aufgebaut.",
+    "leadEmpty": "Die Inversion über Sarajevo ist die bekannteste Luftfalle des Landes, doch Zenica, Kakanj, Lukavac und Tuzla messen oft schlechter. Sobald die Sensoren melden, ordnet diese Seite sie nach US-AQI, die schmutzigste Luft oben."
+  },
   "air-quality-china": {
     "title": "Luftqualität in China — Live-AQI-Ranking",
     "label": "China",
@@ -6,6 +14,14 @@
     "metaDesc": "Live-Luftqualitätsranking für China: die Städte mit der derzeit schlechtesten Luft nach US-AQI, von der Nordchinesischen Tiefebene ausgehend, stündlich aktualisiert.",
     "leadCity": "Die derzeit schlechteste Luft in China herrscht in {city}, mit einem US-AQI von {value}. Von der Nordchinesischen Tiefebene bis zum industriellen Kernland listet dieses Live-Ranking die {count} am stärksten belasteten Städte des Landes, stündlich aktualisiert.",
     "leadEmpty": "Wo ist die Luft in China gerade am schlechtesten — in der Nordchinesischen Tiefebene oder im industriellen Osten? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Peking, Shanghai, Chengdu, Shijiazhuang und weitere nach US-AQI."
+  },
+  "air-quality-czechia": {
+    "title": "Luftqualität in Tschechien — Live-AQI-Ranking",
+    "label": "Tschechien",
+    "metaTitle": "Luftqualität in Tschechien — der schlechteste AQI jetzt",
+    "metaDesc": "Live-US-AQI-Ranking für Tschechien, gemacht für alle im Windschatten des Industriereviers Ostrava–Karviná oder unter einer Winterinversion, stündlich neu erhoben.",
+    "leadCity": "Schlechteste Luft Tschechiens in dieser Stunde: {city}, mit einem US-AQI von {value}. Das Muster ist vertraut — kalte Luft, unter einer Winterinversion im Becken von Ostrava eingeschlossen, darunter Kokereien und Stahlwerke, dazu Festbrennstofföfen in den kleinen Städten. Alle {count} Städte stehen hier im Ranking, das einmal pro Stunde aktualisiert wird.",
+    "leadEmpty": "Bevor die ersten Indexwerte eintreffen, hat diese Seite nichts zu sortieren. Sobald die Messstationen melden, ordnen sich Ostrava, Karviná, Havířov, Frýdek-Místek und Třinec — die schlechteste Luft zuerst."
   },
   "air-quality-egypt": {
     "title": "Luftqualität in Ägypten — Live-AQI-Ranking",
@@ -47,6 +63,14 @@
     "leadCity": "Die derzeit schlechteste Luft in Mexiko gibt es in {city}, bei einem US-AQI von {value}. Vom hochgelegenen Tal von Mexiko bis zum industriellen Bajío führt dieses Live-Ranking die {count} am stärksten belasteten Städte des Landes auf, stündlich aktualisiert.",
     "leadEmpty": "Wo ist die Luft in Mexiko gerade am schlechtesten — im Tal von Mexiko oder im Bajío? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Mexiko-Stadt, Toluca, Guadalajara, Monterrey und weitere nach US-AQI."
   },
+  "air-quality-north-macedonia": {
+    "title": "Luftqualität in Nordmazedonien — Live-AQI",
+    "label": "Nordmazedonien",
+    "metaTitle": "Luftqualität in Nordmazedonien — die schlechteste live",
+    "metaDesc": "Holzöfen, ein alter Fahrzeugbestand und Braunkohle prägen Nordmazedoniens Winterluft: Diese Seite sortiert die Städte des Landes nach US-AQI, stündlich neu.",
+    "leadCity": "Wo die Berge zusammenrücken, kommt die Luft zum Stehen: {city} meldet jetzt einen US-AQI von {value}, den höchsten in Nordmazedonien. Das Becken von Skopje, das Polog-Tal bei Tetovo und die Pelagonische Ebene wirken alle wie Schüsseln und halten den Rauch eines stillen Wintertags fest. {count} Städte werden hier verglichen, und jede neue Stunde setzt die Reihenfolge zurück.",
+    "leadEmpty": "Zwischen November und Februar tauschen Tetovo, Skopje, Bitola, Kičevo und Kumanovo die Plätze an der Spitze der Smogtabelle des Landes. Sobald die ersten Messwerte eintreffen, ordnet diese Seite sie nach US-AQI."
+  },
   "air-quality-pakistan": {
     "title": "Luftqualität in Pakistan — Live-AQI-Ranking",
     "label": "Pakistan",
@@ -54,6 +78,22 @@
     "metaDesc": "Live-Luftqualitätsranking für Pakistan: die Städte mit der derzeit schlechtesten Luft nach US-AQI, vom Smoggürtel des Punjab ausgehend, stündlich aktualisiert.",
     "leadCity": "Die derzeit schlechteste Luft in Pakistan herrscht in {city}, mit einem US-AQI von {value}. Über den Smoggürtel des Punjab und die großen Städte hinweg listet dieses Live-Ranking die {count} am stärksten belasteten Städte des Landes, stündlich aktualisiert.",
     "leadEmpty": "Wo ist die Luft in Pakistan gerade am schlechtesten — in Lahore und im Punjab oder anderswo? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Lahore, Karatschi, Faisalabad, Peschawar und weitere nach US-AQI."
+  },
+  "air-quality-poland": {
+    "title": "Luftqualität in Polen — Live-AQI-Ranking",
+    "label": "Polen",
+    "metaTitle": "Smog in Polen — die schlechteste Luft, Stunde für Stunde",
+    "metaDesc": "Wo die Luft in Polen heute am ungesündesten ist: Städte nach dem US-AQI bewertet, die schlechteste zuerst, mit dem Smog der Heizsaison im Blick, stündlich aktualisiert.",
+    "leadCity": "Mit einem US-AQI von {value} hat {city} derzeit die schlechteste Luft in Polen. Kohle und Holz aus alten Hausöfen, im Winter von Inversionen über dem oberschlesischen Becken und in Krakaus Mulde an der Weichsel festgehalten, richten den größten Schaden an; {count} Städte stehen hier im Ranking, in jeder Stunde neu geordnet.",
+    "leadEmpty": "Polens Smog sammelt sich dort, wo Kohleöfen und stehende Winterluft zusammentreffen: im oberschlesischen Ballungsraum und in Krakau unten im Tal. Sobald Daten eintreffen, reiht die Tabelle Krakau, Kattowitz, Rybnik und Zabrze nach US-AQI."
+  },
+  "air-quality-serbia": {
+    "title": "Luftqualität in Serbien — Live-AQI-Ranking",
+    "label": "Serbien",
+    "metaTitle": "Luftqualität in Serbien — die am stärksten belasteten Städte",
+    "metaDesc": "Serbiens Smog als Ranking: Kohle- und Holzheizungen, Talinversionen und das Braunkohlerevier der Kolubara treiben den US-AQI hier am höchsten, stündlich neu sortiert.",
+    "leadCity": "Über {city} liegt derzeit die schmutzigste Luft Serbiens, bei einem US-AQI von {value}. Hausöfen, der Verkehr durch Belgrad und die Kraftwerke im Becken der Kolubara nähren den Dunst, und in stillen Winternächten halten ihn die Täler von Timok und Westlicher Morava dicht am Boden. Die {count} Städte unten werden stündlich neu geordnet.",
+    "leadEmpty": "Belgrad, Valjevo, Užice, Bor und Pančevo wechseln sich an der Spitze der serbischen Schadstofftabelle ab, vor allem in windstillen Nächten der Heizsaison. Sobald die ersten Messwerte eintreffen, ordnet diese Seite sie nach US-AQI."
   },
   "air-quality-thailand": {
     "title": "Luftqualität in Thailand — Live-AQI-Ranking",
@@ -79,6 +119,14 @@
     "leadCity": "Die derzeit schlechteste Luft in den USA herrscht in {city}, mit einem US-AQI von {value}. Ob Sommersmog oder herandriftender Waldbrandrauch — dieses Live-Ranking listet die {count} am stärksten belasteten Städte des Landes, stündlich aktualisiert.",
     "leadEmpty": "Wo ist die Luft in den USA gerade am schlechtesten — kalifornischer Smog oder Waldbrandrauch im Landesinneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Los Angeles, Fresno, Phoenix, New York und weitere nach US-AQI."
   },
+  "cold-snap-belarus": {
+    "title": "Kälteeinbruch in Belarus — die kältesten Städte live",
+    "label": "Belarus",
+    "metaTitle": "Kälteeinbruch in Belarus — Live-Temperaturranking",
+    "metaDesc": "Belarus hat keine Küste, die eine Kältewelle abmildert: Diese Live-Tabelle sortiert die Städte nach aktueller Temperatur, die kälteste oben, stündlich fortgeschrieben.",
+    "leadCity": "Belarus ist derzeit in {city} am kältesten — {value} °C. Tief im kontinentalen Binnenland kühlt das Land von der nördlichen Seenplatte über das Becken des Dnepr bis zu den Pripjatsümpfen Polesiens aus, und der Belarussische Landrücken hebt die Mitte höher und damit kälter. {count} Städte stehen im Ranking, und jede Stunde bringt eine neue Sortierung.",
+    "leadEmpty": "Welche belarussische Stadt hält in dieser Stunde den tiefsten Wert des Landes? Sobald die ersten Beobachtungen durchkommen, reiht diese Tabelle Minsk, Witebsk, Gomel, Mogiljow und Brest, mit dem tiefsten Wert an der Spitze."
+  },
   "cold-snap-canada": {
     "title": "Kälteeinbruch in Kanada — Live-Temperaturen",
     "label": "Kanada",
@@ -86,6 +134,14 @@
     "metaDesc": "Live-Kälteranking für Kanada: die kältesten Städte von den Prärien bis zu den nördlichen Territorien, nach Temperatur sortiert und stündlich aktualisiert.",
     "leadCity": "Der kälteste Ort in Kanada ist derzeit {city} mit {value} °C. Von den windgepeitschten Prärien bis zu den nördlichen Territorien listet dieses Live-Ranking die {count} kältesten Städte des Landes, stündlich aktualisiert.",
     "leadEmpty": "Wo ist es in Kanada gerade am kältesten — in den Prärien oder im hohen Norden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Winnipeg, Edmonton, Regina, Yellowknife und weitere nach Temperatur."
+  },
+  "cold-snap-estonia": {
+    "title": "Kälteeinbruch in Estland — Live-Städteranking",
+    "label": "Estland",
+    "metaTitle": "Kälteeinbruch Estland — die kältesten Städte live",
+    "metaDesc": "Die Haanja-Höhen vorn, die Inselküsten hinten: Diese Seite stellt Estlands Städte nach aktueller Temperatur nebeneinander und nennt die kälteste, stündlich aktualisiert.",
+    "leadCity": "Kälter als in {city} ist es derzeit nirgends in Estland: Die Luft steht dort bei {value} °C. Der Frost staut sich in den Mulden des Binnenlands um Jõgeva und auf den Haanja-Höhen im Südosten, während Peipussee und offenes Meer den Rückgang an beiden Flanken bremsen. {count} Städte stehen im Ranking, dessen Reihenfolge stündlich neu gezeichnet wird.",
+    "leadEmpty": "Estlands tiefste Werte können tief im Landesinneren auftreten oder, seltener, draußen auf den Inseln. Sobald Messungen eintreffen, sortiert dieses Ranking Tartu, Narva, Võru, Kuressaare und Tallinn, die kälteste zuerst."
   },
   "cold-snap-finland": {
     "title": "Kälteeinbruch in Finnland — Live-Temperaturen",
@@ -102,6 +158,22 @@
     "metaDesc": "Live-Kälteranking für Kasachstan: die kältesten Städte in der nördlichen Steppe, nach Temperatur sortiert und stündlich aktualisiert.",
     "leadCity": "Der kälteste Ort in Kasachstan ist derzeit {city} mit {value} °C. In der windgepeitschten nördlichen Steppe listet dieses Live-Ranking die {count} kältesten Städte des Landes, stündlich aktualisiert.",
     "leadEmpty": "Wo ist es in Kasachstan gerade am kältesten — in der nördlichen Steppe oder im Osten? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Astana, Kostanai, Pawlodar, Petropawl und weitere nach Temperatur."
+  },
+  "cold-snap-latvia": {
+    "title": "Kälteeinbruch in Lettland — Live-Kälteranking",
+    "label": "Lettland",
+    "metaTitle": "Wo Lettland gerade am kältesten ist — das Live-Ranking",
+    "metaDesc": "Gemacht für alle, die eine lettische Kältewelle verfolgen: eine Live-Tabelle der tiefsten Stadtwerte des Landes, mit jeder neuen Beobachtung stündlich neu sortiert.",
+    "leadCity": "In {city} steht das Quecksilber bei {value} °C — der erste Platz auf Lettlands Kältetabelle. Die tiefsten Werte sammeln sich meist im Seenland Lettgallens und im Tal der Gauja, wo sich über Nacht ruhige Luft absetzt, während die offene Ostsee die Küste Kurlands milder hält. Die vollständige Liste der {count} Städte wird zu jeder vollen Stunde aktualisiert.",
+    "leadEmpty": "Lettlands Kälte trifft meist weit weg vom Meer am härtesten — doch wo genau in dieser Stunde? Sobald Beobachtungen eintreffen, reiht dieses Ranking Daugavpils, Rēzekne, Valmiera, Riga und Liepāja von der größten Kälte aufwärts."
+  },
+  "cold-snap-lithuania": {
+    "title": "Kälteeinbruch in Litauen — Live-Temperaturen",
+    "label": "Litauen",
+    "metaTitle": "Kälteeinbruch in Litauen — die kältesten Städte live",
+    "metaDesc": "Live-Kälteranking für Litauen: nüchtern gezeigt, welche Stadt den tiefsten Wert hält und wie weit der Frost im Binnenland unter dem der Küste liegt, stündlich erneuert.",
+    "leadCity": "Die Kälte sitzt derzeit am tiefsten in {city}: {value} °C. Der Frost sammelt sich zuerst in den geschützten Mulden Dzūkijas und entlang der mittleren Memel, wo klare Nächte die Wärme abfließen lassen, während die Kurische Nehrung und die Westküste meist ein paar Grad milder bleiben. Alle {count} Städte sind gelistet, und die Tabelle wird stündlich neu aufgebaut.",
+    "leadEmpty": "Binnenland oder Ostseeküste — wo ist die Kälte in Litauen in dieser Stunde am schärfsten? Sobald die ersten Messwerte eintreffen, sortiert dieses Live-Ranking Vilnius, Kaunas, Utena, Alytus und Klaipėda von der tiefsten Temperatur aufwärts."
   },
   "cold-snap-norway": {
     "title": "Kälteeinbruch in Norwegen — Live-Temperaturen",
@@ -126,6 +198,14 @@
     "metaDesc": "Live-Kälteranking für Schweden: die kältesten Orte vom Landesinneren Norrlands bis in den Süden, nach Temperatur sortiert und stündlich aktualisiert.",
     "leadCity": "Der kälteste Ort in Schweden ist derzeit {city} mit {value} °C. Vom Landesinneren Norrlands bis in den Süden listet dieses Live-Ranking die {count} kältesten Orte des Landes, stündlich aktualisiert.",
     "leadEmpty": "Wo ist es in Schweden gerade am kältesten — im Landesinneren Norrlands oder im Norden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Kiruna, Östersund, Umeå, Stockholm und weitere nach Temperatur."
+  },
+  "cold-snap-ukraine": {
+    "title": "Kälteeinbruch in der Ukraine — Live-Temperaturen",
+    "label": "Ukraine",
+    "metaTitle": "Kälteeinbruch in der Ukraine — die kältesten Städte",
+    "metaDesc": "Wie hart der Frost in der Ukraine zupackt, Stadt für Stadt: Messwerte, die kälteste zuerst, mit dem Nordosten und den Karpatentälern meist an der Spitze.",
+    "leadCity": "Den derzeit kältesten Wert der Ukraine hält {city} mit {value} °C. Kontinentale Luft strömt aus dem Nordosten heran, ungebremst über die Sümpfe Polesiens und die Ebenen von Sumy und Tschernihiw, während die Karpatentäler ihren eigenen Frost erzeugen; {count} Städte, Stunde für Stunde neu aufgebaut.",
+    "leadEmpty": "Der Frost beißt zuerst im Nordosten und in den geschützten Tälern der Karpaten, die Schwarzmeerküste folgt zuletzt. Sobald die Zahlen durchkommen, ordnet das Ranking unten Sumy, Tschernihiw, Lwiw und Iwano-Frankiwsk, beginnend beim tiefsten Wert des Landes."
   },
   "cold-snap-usa": {
     "title": "Kälteeinbruch in den USA — Live-Temperaturen",
@@ -271,6 +351,14 @@
     "leadCity": "Den stärksten Frost im Vereinigten Königreich gibt es heute Nacht in {city}, wo das Minimum {value} °C erreicht. Von den frostanfälligen schottischen Glens bis zu geschützten Senken im Binnenland führt dieses Live-Ranking die {count} kältesten Orte der Nacht auf, stündlich aktualisiert.",
     "leadEmpty": "Wo ist der Frost im Vereinigten Königreich heute Nacht am stärksten — in den schottischen Tälern oder im Binnenland Englands? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Aviemore, Braemar, Shawbury, Benson und weitere nach nächtlichem Minimum."
   },
+  "heatwave-albania": {
+    "title": "Hitze in Albanien — Live-Temperaturranking",
+    "label": "Albanien",
+    "metaTitle": "Hitze in Albanien — Stadtwerte, die heißeste zuerst",
+    "metaDesc": "Wie weit das adriatische Tiefland die Hochebene von Korça an einem heißen albanischen Tag hinter sich lässt: alle Städte nach ihrem letzten Wert, stündlich neu gereiht.",
+    "leadCity": "Am intensivsten ist die Hitze derzeit in {city} — {value} °C, der höchste Wert in ganz Albanien. Sie konzentriert sich in den westlichen Flusstälern, an der unteren Vjosa und am Osum bei Berat, während das Bergland von Dibra und die Albanischen Alpen deutlich zurückbleiben. Unten stehen {count} Städte, die Liste wird stündlich neu geschrieben.",
+    "leadEmpty": "Welcher Winkel Albaniens backt am stärksten — die Myzeqe-Ebene oder das Becken von Elbasan am Shkumbin? Wenn die ersten Werte eintreffen, sortiert dieses Ranking Tirana, Durrës, Fier, Elbasan und Shkodra nach Temperatur."
+  },
   "heatwave-algeria": {
     "title": "Hitze in Algerien — Live-Temperaturen",
     "label": "Algerien",
@@ -303,6 +391,22 @@
     "leadCity": "In {city} ist es mit {value} °C gerade am heißesten in Bahrain. Über die flache Golfinsel hinweg — wo die Luftfeuchtigkeit die Hitze noch beißender macht — versammelt dieses Live-Ranking die {count} heißesten Orte des Landes, stündlich aktualisiert.",
     "leadEmpty": "Wie drückend ist die Hitze in Bahrain gerade? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Manama, Riffa, Muharraq und weitere nach Temperatur."
   },
+  "heatwave-belgium": {
+    "title": "Hitze in Belgien — Live-Temperaturen",
+    "label": "Belgien",
+    "metaTitle": "Hitze in Belgien — die höchsten Stadtwerte des Tages",
+    "metaDesc": "Belgien in der Hitzewelle, in Zahlen: wie heiß jede gelistete Stadt gerade ist und wie weit der Abstand von der ersten zur letzten reicht, kein Wert älter als eine Stunde.",
+    "leadCity": "Im Vergleich mit allen anderen belgischen Städten ist {city} in dieser Stunde die wärmste, mit {value} °C. Der sandige Boden der Kempen erwärmt sich schnell, das Maastal unterhalb von Lüttich liegt geschützt, und der Lössgürtel des Haspengaus hält die Wärme bis in den Abend. Die Liste umfasst {count} Städte, deren Reihenfolge zur vollen Stunde neu festgelegt wird.",
+    "leadEmpty": "Belgiens Hitze zeigt sich meist zuerst über den Sandböden der Kempen und entlang des Maaskorridors. Sobald die ersten Messwerte eintreffen, sortiert dieses Ranking Antwerpen, Hasselt, Genk, Lüttich und weitere nach Lufttemperatur."
+  },
+  "heatwave-bosnia-herzegovina": {
+    "title": "Hitze in Bosnien und Herzegowina — Live-Werte",
+    "label": "Bosnien und Herzegowina",
+    "metaTitle": "Hitze in Bosnien und Herzegowina — die heißesten Orte",
+    "metaDesc": "Live-Temperaturranking für Bosnien und Herzegowina, vom Neretvatal und dem herzegowinischen Karst bis zur Save-Niederung im Norden, stündlich neu berechnet.",
+    "leadCity": "Derzeit führt {city} das Hitzeranking von Bosnien und Herzegowina mit {value} °C an. Die Herzegowina trägt die Hauptlast: Das Neretvatal und der kahle Karst ringsum nehmen den ganzen Tag Sonne auf, und der Jugo trägt warme Adrialuft landeinwärts. {count} Orte sind hier gelistet, in jeder Stunde neu geordnet.",
+    "leadEmpty": "Mostar und Čapljina, tief im Neretvatal gelegen, sind die üblichen Spitzenreiter, dahinter folgen Trebinje, Bijeljina und Banja Luka. Sobald Messwerte eintreffen, sortiert dieses Live-Ranking die Orte des Landes nach Temperatur."
+  },
   "heatwave-botswana": {
     "title": "Hitzewelle in Botswana — Live-Temperaturen",
     "label": "Botswana",
@@ -318,6 +422,14 @@
     "metaDesc": "Live-Hitzeranking für Brasilien: die heißesten Städte vom Sertão im Nordosten bis zum Zentralwesten, nach Temperatur sortiert und stündlich aktualisiert.",
     "leadCity": "Der heißeste Ort in Brasilien ist derzeit {city} mit {value} °C. Vom halbtrockenen Sertão im Nordosten bis zum Hochland des Zentralwestens listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
     "leadEmpty": "Wo ist es in Brasilien gerade am heißesten — im Sertão des Nordostens oder im Zentralwesten? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking São Paulo, Rio de Janeiro, Cuiabá, Teresina und weitere nach Temperatur."
+  },
+  "heatwave-bulgaria": {
+    "title": "Hitze in Bulgarien — Live-Hitzeranking",
+    "label": "Bulgarien",
+    "metaTitle": "Hitzeranking Bulgarien — wo das Land am heißesten ist",
+    "metaDesc": "Bulgariens Live-Hitzeranking: welche Städte am heißesten laufen, von der Donauebene bis in die Täler südlich des Balkangebirges, stündlich neu sortiert.",
+    "leadCity": "In ganz Bulgarien erreicht die Hitze in {city} ihren Höchstwert — {value} °C. Am tiefsten staut sie sich meist entlang der Mariza in der Oberthrakischen Tiefebene und im geschützten Südwesten bei Sandanski, wo Mittelmeerluft das Strumatal heraufzieht; es folgen die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Bulgarische Hitze verteilt sich selten gleichmäßig: Die Ebenen backen, während die Bergstädte zurückhalten. Sobald die ersten Messungen eintreffen, ordnet dieses Ranking Plowdiw, Stara Sagora, Russe, Haskowo und Sofia nach Temperatur."
   },
   "heatwave-canada": {
     "title": "Hitzewelle in Kanada — Live-Temperaturen",
@@ -342,6 +454,22 @@
     "metaDesc": "Live-Hitze-Ranking für Kroatien: die heißesten Städte von der Pannonischen Ebene Slawoniens bis zur dalmatinischen Küste, nach Temperatur sortiert und stündlich aktualisiert.",
     "leadCity": "Am heißesten ist es in Kroatien gerade in {city} mit {value} °C. Von der Pannonischen Ebene Slawoniens bis zur dalmatinischen Küste führt dieses Live-Ranking die {count} heißesten Städte des Landes auf, stündlich aktualisiert.",
     "leadEmpty": "Wo ist es in Kroatien gerade am heißesten — im slawonischen Binnenland oder an der dalmatinischen Küste? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Zagreb, Split, Osijek und weitere nach Temperatur."
+  },
+  "heatwave-cyprus": {
+    "title": "Hitze auf Zypern — Live-Temperaturen",
+    "label": "Zypern",
+    "metaTitle": "Hitze auf Zypern — die heißesten Orte im Live-Ranking",
+    "metaDesc": "Welche zyprischen Orte nachmittags von der Seebrise profitieren und welche die Hitze ohne sie aushalten: Live-Temperaturen, die heißeste zuerst, stündlich sortiert.",
+    "leadCity": "Zypern erreicht in dieser Stunde {value} °C in {city}, den höchsten Wert der Insel. Die Hitze staut sich in der Mesaoria-Ebene um Nikosia, eingezwängt zwischen dem Troodos-Massiv und dem Pentadaktylos-Gebirge, und lässt nur dort nach, wo die Küste Meeresluft durchlässt; das Ranking umfasst {count} Orte, mit einer neuen Sortierung zu jeder Stunde.",
+    "leadEmpty": "Die Tabelle bleibt leer, bis die ersten Temperaturen veröffentlicht sind. Danach werden Nikosia, Strovolos, Lakatamia und Aradippou nach Hitze geordnet, und die Gemeinden im Landesinneren stehen dabei meist vor allen Orten an der Küste."
+  },
+  "heatwave-czechia": {
+    "title": "Hitze in Tschechien — Live-Temperaturranking",
+    "label": "Tschechien",
+    "metaTitle": "Hitze in Tschechien — wenn Südmähren glüht",
+    "metaDesc": "Live-Hitzeranking für Tschechien: welche Stadt in dieser Stunde den höchsten Wert des Landes hält und ob Prag überhaupt in die Nähe der Spitze kommt, stündlich geprüft.",
+    "leadCity": "Von den {count} hier gelisteten Städten ist {city} in dieser Stunde die heißeste, mit {value} °C. Tschechische Hitze staut sich dort, wo das Land am tiefsten und geschütztesten liegt: in den Niederungen von Thaya und March im Südosten und im Elbtiefland des Polabí. Die Liste wird mit jeder neuen Messstunde neu sortiert.",
+    "leadEmpty": "Tschechische Sommer beziehen ihre Hitze aus dem Südosten, wo sich das Land zum Pannonischen Becken öffnet und die Weinberge beginnen. Das Ranking füllt sich mit den ersten Messwerten: Brünn, Znaim, Břeclav, Hodonín und Uherské Hradiště, die heißeste zuerst."
   },
   "heatwave-denmark": {
     "title": "Hitzewelle in Dänemark — Live-Temperaturen",
@@ -374,6 +502,14 @@
     "metaDesc": "Live-Hitze-Ranking für Griechenland: die heißesten Städte von der Thessalischen Ebene bis zu den Ägäis-Inseln und Kreta, nach Temperatur sortiert und stündlich aktualisiert.",
     "leadCity": "Griechenlands Hitzepol liegt gerade in {city} mit {value} °C. Von der Thessalischen Ebene im Landesinneren bis zu den Ägäis-Inseln und Kreta versammelt dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
     "leadEmpty": "Wo ist es in Griechenland gerade am heißesten — in den Ebenen des Binnenlands oder auf den Ägäis-Inseln? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Athen, Thessaloniki, Larisa und weitere nach Temperatur."
+  },
+  "heatwave-hungary": {
+    "title": "Hitze in Ungarn — Live-Hitzeranking",
+    "label": "Ungarn",
+    "metaTitle": "Hitze in Ungarn — die heißesten Orte der Tiefebene",
+    "metaDesc": "Die Hitze der Puszta im Blick: ein Live-Ranking der größten ungarischen Städte nach aktueller Lufttemperatur, nützlich für alle, die im Freien arbeiten, stündlich sortiert.",
+    "leadCity": "Nach derzeitigem Stand liegt der Spitzenwert in ganz Ungarn bei {value} °C in {city}. So funktioniert der Sommer in der Großen Tiefebene: Die Puszta backt vom Theißtal über die Sandflächen der Kiskunság bis in die Hortobágy, mit wenig Schatten und noch weniger Wind. Dieses Ranking der {count} heißesten Städte des Landes wird Stunde für Stunde neu gezeichnet.",
+    "leadEmpty": "Szeged, Kecskemét, Szolnok, Debrecen — die großen Städte der Tiefebene beanspruchen Ungarns heißeste Nachmittage alle für sich. Dieses Ranking entscheidet die Sache nach Lufttemperatur, sobald die ersten Werte eintreffen."
   },
   "heatwave-india": {
     "title": "Hitzewelle in Indien — Live-Temperaturen",
@@ -471,6 +607,14 @@
     "leadCity": "Der heißeste Ort in Mexiko ist derzeit {city} mit {value} °C. Von der Sonora-Wüste im Norden bis zur Balsas-Senke listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
     "leadEmpty": "Wo ist es in Mexiko gerade am heißesten — in den nördlichen Wüsten oder im pazifischen Tiefland? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Mexiko-Stadt, Guadalajara, Monterrey, Mexicali und weitere nach Temperatur."
   },
+  "heatwave-moldova": {
+    "title": "Hitze in der Republik Moldau — Live-Hitzeranking",
+    "label": "Republik Moldau",
+    "metaTitle": "Hitze in der Republik Moldau — Live-Werte der Städte",
+    "metaDesc": "Moldaus Städte nach aktueller Lufttemperatur sortiert, die heißeste zuerst: ein Blick vor dem Tag in den Weinbergen und Feldern des Pruthtals, stündlich neu erstellt.",
+    "leadCity": "Der höchste Wert der Republik Moldau in dieser Stunde, {value} °C, entfällt auf {city}. Die Budschak-Steppe im äußersten Süden trocknet aus und heizt sich zuerst auf, dicht gefolgt vom unteren Dnjestr, sodass der Norden das mildere Ende der Skala hält. Die {count} Orte unten sind nach ihrem letzten Wert sortiert, und der Stand ändert sich mit jeder stündlichen Aktualisierung.",
+    "leadEmpty": "Das bewaldete Codri-Land in der Mitte des Landes bleibt ein bis zwei Grad hinter dem offenen Ackerland ringsum zurück, weshalb Chișinău selten führt. Wenn die Messwerte eintreffen, gesellen sich Bălți, Cahul, Comrat und Soroca in Temperaturreihenfolge dazu."
+  },
   "heatwave-morocco": {
     "title": "Hitze in Marokko — Live-Temperaturen",
     "label": "Marokko",
@@ -486,6 +630,14 @@
     "metaDesc": "Live-Hitzeranking für Namibia: die heißesten Orte von der Küste der Namib-Wüste bis ins Landesinnere der Kalahari, nach Temperatur sortiert und stündlich aktualisiert.",
     "leadCity": "Der heißeste Ort in Namibia ist derzeit {city} mit {value} °C. Zwischen der Namib-Wüste am Atlantik und dem Landesinneren der Kalahari listet dieses Live-Ranking die {count} heißesten Orte des Landes, stündlich aktualisiert.",
     "leadEmpty": "Wo ist es in Namibia gerade am heißesten — an der Wüstenküste oder im Landesinneren der Kalahari? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Windhoek, Walvis Bay, Oshakati und weitere nach Temperatur."
+  },
+  "heatwave-north-macedonia": {
+    "title": "Hitze in Nordmazedonien — Live-Hitzeranking",
+    "label": "Nordmazedonien",
+    "metaTitle": "Hitze in Nordmazedonien — die heißesten Orte, live",
+    "metaDesc": "Wo Nordmazedoniens Hitze ihren Höhepunkt erreicht — im Vardar-Korridor nahe der griechischen Grenze oder im Becken von Strumica — als Live-Liste, stündlich erneuert.",
+    "leadCity": "Die Hitze sammelt sich zuerst im Vardar-Korridor, und heute führt {city} ihn mit {value} °C an. Warme Ägäisluft schiebt sich das Tal herauf, vorbei an Gevgelija und Demir Kapija, und schwappt in das Becken von Strumica, während die Šar Planina und die Ufer des Ohridsees spürbar kühler bleiben. Die {count} heißesten Orte des Landes stehen hier, Stunde für Stunde.",
+    "leadEmpty": "Die Niederungen des unteren Vardar und das Becken von Strumica sind die Backöfen des Landes: Gevgelija, Valandovo, Demir Kapija, Kavadarci und Veles dürften weit oben stehen, sobald das Live-Ranking Messwerte zu sortieren hat."
   },
   "heatwave-oman": {
     "title": "Hitze in Oman — Live-Temperaturen",
@@ -519,6 +671,14 @@
     "leadCity": "Am heißesten ist es auf den Philippinen derzeit in {city} bei {value} °C. Über die zentralen Ebenen von Luzon, die Visayas und Mindanao hinweg führt dieses Live-Ranking die {count} heißesten Städte des Landes auf, stündlich aktualisiert.",
     "leadEmpty": "Wo ist es auf den Philippinen gerade am heißesten — in den Ebenen von Luzon oder auf Mindanao? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Manila, Tuguegarao, Cebu, Davao und weitere nach Temperatur."
   },
+  "heatwave-poland": {
+    "title": "Hitze in Polen — Live-Temperaturen",
+    "label": "Polen",
+    "metaTitle": "Hitze in Polen — die heißesten Städte gerade jetzt",
+    "metaDesc": "Die Hitze in Polen live verfolgen: die großen Städte nach Lufttemperatur sortiert, die heißeste zuerst, vom westlichen Tiefland bis nach Masowien, stündlich neu geordnet.",
+    "leadCity": "Nirgendwo in Polen ist es derzeit wärmer als in {city} mit {value} °C. Die Hitze staut sich zuerst über der Großpolnischen Tiefebene und entlang der mittleren Weichsel, wo die offene Ebene der Sonne nichts entgegensetzt; dieses Live-Ranking führt die {count} heißesten Städte des Landes auf und wird stündlich neu aufgebaut.",
+    "leadEmpty": "Welche polnische Stadt ist heute am heißesten — eine in der Warthe-Ebene oder eine unten im Weichseltal? Sobald die ersten Messwerte eintreffen, sortiert dieses Live-Ranking Posen, Breslau, Warschau, Zielona Góra und weitere nach Temperatur."
+  },
   "heatwave-portugal": {
     "title": "Hitze in Portugal — Live-Temperaturen",
     "label": "Portugal",
@@ -535,6 +695,14 @@
     "leadCity": "{city} ist mit {value} °C derzeit der heißeste Ort in Katar. Von Doha an der Golfküste bis ins Wüsteninnere listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
     "leadEmpty": "Wo ist es in Katar gerade am heißesten — an der schwülen Golfküste oder im Wüsteninneren? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Doha, Al-Rayyan, Al-Wakra und weitere nach Temperatur."
   },
+  "heatwave-romania": {
+    "title": "Hitze in Rumänien — Live-Temperaturen",
+    "label": "Rumänien",
+    "metaTitle": "Hitze in Rumänien — die heißesten Städte, stündlich",
+    "metaDesc": "Live-Hitzeranking für Rumänien: Bukarests Beton hält die Wärme noch lange, wenn die Felder längst abgekühlt sind — hier steht stündlich, wo die Hauptstadt liegt.",
+    "leadCity": "Das Thermometer zeigt {value} °C in {city}, mehr als irgendwo sonst in Rumänien in dieser Stunde. Verantwortlich ist der Austru: ein trockener Südwestwind, der ungebrochen über die Oltenische Ebene zieht und schattenloses Ackerland den ganzen Nachmittag ausbacken lässt. Es folgen die {count} heißesten Städte, deren Reihenfolge sich mit jedem stündlichen Messwert ändern kann.",
+    "leadEmpty": "Rumäniens heißeste Nachmittage gehören dem Südwesten, wo die Banater Tiefebene flach zwischen Mieresch und Temesch liegt und nichts Schatten spendet. Diese Seite ordnet Craiova, Drobeta-Turnu Severin, Temeswar, Alexandria und Giurgiu, sobald jede Stadt gemeldet hat."
+  },
   "heatwave-russia": {
     "title": "Hitzewelle in Russland — Live-Temperaturen",
     "label": "Russland",
@@ -550,6 +718,30 @@
     "metaDesc": "Live-Hitze-Ranking für Saudi-Arabien: die heißesten Städte von der Küste am Roten Meer über die arabische Wüste bis Riad, nach Temperatur sortiert und stündlich aktualisiert.",
     "leadCity": "Der heißeste Ort in Saudi-Arabien ist gerade {city} mit {value} °C. Von der Küste am Roten Meer über die arabische Wüste bis nach Riad führt dieses Live-Ranking die {count} heißesten Städte des Königreichs auf, stündlich aktualisiert.",
     "leadEmpty": "Wo ist es in Saudi-Arabien gerade am heißesten — an der Küste des Roten Meeres oder im Wüsteninneren? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Riad, Dschidda, Mekka und weitere nach Temperatur."
+  },
+  "heatwave-serbia": {
+    "title": "Hitze in Serbien — Live-Temperaturen",
+    "label": "Serbien",
+    "metaTitle": "Hitze in Serbien — die heißesten Städte, live",
+    "metaDesc": "Eine Hitzeseite für Landwirte, Fahrer und alle, die in Serbien im Freien arbeiten: Städte nach Lufttemperatur geordnet, die heißeste zuerst, stündlich neu aufgebaut.",
+    "leadCity": "{city} ist in dieser Stunde die heißeste Stadt Serbiens, mit {value} °C. Die Pannonische Tiefebene der Vojvodina erwärmt sich zuerst, und das geschützte Tal der Velika Morava hält diese Wärme bis weit in den Abend, sodass sich beide an der Spitze meist abwechseln. Alle {count} Städte sind nach aktueller Lufttemperatur sortiert, stündlich aktualisiert.",
+    "leadEmpty": "Legt sich Serbiens Hitze heute über die Banater Ebene oder entlang des Donaukorridors? Sobald die ersten Messwerte eintreffen, sortiert dieses Live-Ranking Novi Sad, Zrenjanin, Smederevo, Kragujevac und Niš nach Temperatur."
+  },
+  "heatwave-slovakia": {
+    "title": "Hitze in der Slowakei — Live-Temperaturen",
+    "label": "Slowakei",
+    "metaTitle": "Hitze in der Slowakei — wo es heute am heißesten wird",
+    "metaDesc": "Live-Temperaturen für die größten Städte der Slowakei, von der Großen Schüttinsel und dem Waagtal bis zum Becken des Hernad, zur vollen Stunde neu sortiert.",
+    "leadCity": "Das Hitzeranking der Slowakei beginnt mit {city} und einem Wert von {value} °C. Das Donautiefland um Hurbanovo und Komárno erwärmt sich meist zuerst, das Ostslowakische Tiefland am Bodrog folgt dicht dahinter. Allein die Lufttemperatur entscheidet über die Reihenfolge der {count} slowakischen Städte, und sie wird stündlich neu bestimmt.",
+    "leadEmpty": "Hitze ist in der Slowakei eine Sache des Südens: der Donauebene im Westen, der Zemplíner Ebene im Osten. Sobald die ersten Werte der Stunde veröffentlicht sind, werden Nitra, Nové Zámky, Trnava, Michalovce und Bratislava von der heißesten Stadt abwärts sortiert."
+  },
+  "heatwave-slovenia": {
+    "title": "Hitze in Slowenien — die heißesten Städte live",
+    "label": "Slowenien",
+    "metaTitle": "Wie heiß ist es in Slowenien gerade — das Live-Ranking",
+    "metaDesc": "Sloweniens Hitze, Stadt für Stadt: Die Ebene des Prekmurje und die untere Save laufen meist am heißesten, die Alpentäler am kühlsten, stündlich neu geordnet.",
+    "leadCity": "Sloweniens Hitze erreicht ihren Höhepunkt in {city} mit {value} °C. Der pannonische Rand an Mur und Drau heizt sich zuerst auf, und das tief gelegene Becken von Weißkrain im Südosten ist selten weit dahinter; die Tabelle unten umfasst Sloweniens {count} heißeste Orte, und die Reihenfolge wird stündlich neu gezeichnet.",
+    "leadEmpty": "Im Sommer übertrifft der pannonische Osten Sloweniens den alpinen Nordwesten meist um mehrere Grad. Mit den ersten Messwerten sortiert die Liste Murska Sobota, Ptuj, Novo mesto, Maribor und Ljubljana nach Temperatur."
   },
   "heatwave-south-africa": {
     "title": "Hitzewelle in Südafrika — Live-Temperaturen",
@@ -614,6 +806,14 @@
     "metaDesc": "Live-Hitzeranking für das Vereinigte Königreich: die heißesten Städte vom Südosten Englands nordwärts, nach Temperatur sortiert und stündlich aktualisiert.",
     "leadCity": "Der heißeste Ort im Vereinigten Königreich ist derzeit {city} mit {value} °C. Vom Südosten Englands, wo die britische Hitze ihren Höhepunkt erreicht, nordwärts durchs Land listet dieses Live-Ranking die {count} heißesten Städte, stündlich aktualisiert.",
     "leadEmpty": "Wo ist es im Vereinigten Königreich gerade am heißesten — im Südosten oder in den Midlands? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking London, Birmingham, Manchester, Cardiff und weitere nach Temperatur."
+  },
+  "heatwave-ukraine": {
+    "title": "Hitze in der Ukraine — Live-Temperaturranking",
+    "label": "Ukraine",
+    "metaTitle": "Hitze in der Ukraine — wo die Steppe am heißesten ist",
+    "metaDesc": "Wo die Hitze in der Ukraine heute am stärksten ist: die Steppe im Süden, die Städte am Dnepr und die Wälder des Nordens im Vergleich, nach Lufttemperatur sortiert.",
+    "leadCity": "{city} führt das Hitzeranking der Ukraine mit {value} °C an. Zuerst erwärmt sich die südliche Steppe zwischen dem unteren Dnepr und dem Schwarzen Meer, und der trockene Suchowei von den Ebenen kann die Werte noch weiter treiben; diese Live-Liste umfasst die {count} heißesten Städte des Landes, stündlich neu geordnet.",
+    "leadEmpty": "Die Hitze der Ukraine legt sich über die südliche Steppe, lange bevor sie die nördlichen Wälder erreicht. Mit den ersten Messwerten bringt die Liste unten Cherson, Mykolajiw, Odessa und Saporischschja in die Reihenfolge der Temperatur."
   },
   "heatwave-usa": {
     "title": "Hitzewelle in den USA — Live-Temperaturen",
@@ -711,6 +911,14 @@
     "leadCity": "Am schwülsten ist es in den USA derzeit in {city}, mit einem Taupunkt von {value} °C. Von der Golfküste bis in den feuchten Mittleren Westen führt dieses Live-Ranking die {count} Städte auf, in denen die Luft am drückendsten ist, stündlich aktualisiert.",
     "leadEmpty": "Wo ist es in den USA gerade am schwülsten — an der Golfküste oder im Mittleren Westen? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Houston, New Orleans, Miami, Chicago und weitere nach Taupunkt."
   },
+  "pollen-belgium": {
+    "title": "Pollen in Belgien — Live-Belastungsranking",
+    "label": "Belgien",
+    "metaTitle": "Pollen in Belgien — die höchste Belastung Stadt für Stadt",
+    "metaDesc": "Für Heuschnupfen-Betroffene in Belgien: die Pollenbelastung Stadt für Stadt, mit Blick darauf, ob Birke oder Gräser gerade ihren Höhepunkt haben, stündlich aktualisiert.",
+    "leadCity": "Die höchste Pollenbelastung Belgiens trägt derzeit {city}, bei {value} Pollen/m³. Birke und Gräser sind die üblichen Verursacher; sie ziehen von den Feldern des Condroz und den Wiesen des Sambretals heran, bevor die Wälder der Ardennen ihren Teil beisteuern. Die Werte für alle {count} Städte werden stündlich neu berechnet.",
+    "leadEmpty": "Ist die Pollenbelastung in den Städten schlimmer oder draußen über den Feldern? Sobald die ersten Messwerte durchkommen, werden Namur, Charleroi, Mons, Löwen und weitere von der höchsten Belastung abwärts sortiert."
+  },
   "pollen-france": {
     "title": "Pollen in Frankreich — Live-Allergieranking",
     "label": "Frankreich",
@@ -743,6 +951,14 @@
     "leadCity": "Die höchste Pollenbelastung in den USA herrscht derzeit in {city}, bei {value} Pollen/m³. Während Baum-, Gräser- und Ambrosiapollen vom Süden bis zum Mittleren Westen ihren Höhepunkt erreichen, führt dieses Live-Ranking die {count} Städte mit der stärksten Pollenbelastung auf, stündlich aktualisiert.",
     "leadEmpty": "Wo ist die Pollenbelastung in den USA gerade am schlimmsten — im Süden oder im Mittleren Westen? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Atlanta, Dallas, Houston, Kansas City und weitere nach Pollenkonzentration."
   },
+  "sea-temperature-bulgaria": {
+    "title": "Wassertemperatur in Bulgarien — Live-Ranking",
+    "label": "Bulgarien",
+    "metaTitle": "Badetemperaturen am Schwarzen Meer — Bulgarien live",
+    "metaDesc": "Wassertemperaturen an Bulgariens Schwarzmeerküste, von Baltschik im Norden bis Sosopol und zur Strandscha-Küste, das wärmste Wasser zuerst, stündlich gemessen.",
+    "leadCity": "Am wärmsten ist das Meer an Bulgariens Küste heute vor {city}: {value} °C. Von den geschützten Buchten unterhalb des Kap Kaliakra bis zu den langen Stränden der Bucht von Burgas erfasst dieses Live-Ranking die {count} Küstenorte des Landes und ihr Badewasser, Stunde für Stunde aktualisiert.",
+    "leadEmpty": "Das Badewasser des Schwarzen Meeres erwärmt sich im Frühjahr langsam und hält seine Wärme bis in den September. Sobald Messwerte vorliegen, sortiert diese Seite Warna, Burgas, Nessebar, Pomorie und Primorsko nach Wassertemperatur."
+  },
   "sea-temperature-croatia": {
     "title": "Wassertemperatur in Kroatien — Live-Ranking",
     "label": "Kroatien",
@@ -750,6 +966,14 @@
     "metaDesc": "Live-Wassertemperatur-Ranking für Kroatien: wo das Badewasser der Adria gerade am wärmsten ist, von Istrien bis Dalmatien, stündlich aktualisiert.",
     "leadCity": "Das wärmste Badewasser in Kroatien gibt es derzeit in {city}, bei {value}°C. Entlang der Adria von Istrien bis Dalmatien führt dieses Live-Ranking die {count} Küstenorte mit dem wärmsten Meer auf, stündlich aktualisiert.",
     "leadEmpty": "Wo ist das Meer in Kroatien gerade am wärmsten — in Istrien oder in Dalmatien? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Split, Dubrovnik, Zadar, Rijeka und weitere nach Wassertemperatur."
+  },
+  "sea-temperature-cyprus": {
+    "title": "Wassertemperatur auf Zypern — Live-Ranking",
+    "label": "Zypern",
+    "metaTitle": "Wassertemperatur Zypern — das wärmste Badewasser live",
+    "metaDesc": "Live-Ranking der Meerestemperatur für Zypern: wie warm das Mittelmeer an jedem Badeort ist, von der Südküste bis zu den Buchten im Westen, stündlich neu sortiert.",
+    "leadCity": "Das Mittelmeer ist vor {city} am wärmsten, bei {value} °C. Das Badewasser an der geschützten Südküste hält seine Wärme meist am längsten, während der nördliche Meltemi die offenen Buchten Richtung Chrysochou aufwühlen kann; {count} Küstenorte stehen hier im Ranking, stündlich neu sortiert.",
+    "leadEmpty": "Wie warm ist das Mittelmeer rund um Zypern heute — an den Badeorten im Süden oder in den Buchten im Westen? Sobald die ersten Messwerte eintreffen, ordnet dieses Ranking Limassol, Larnaka, Agia Napa, Protaras und Paphos nach Wassertemperatur."
   },
   "sea-temperature-greece": {
     "title": "Wassertemperatur in Griechenland — Live-Ranking",
@@ -823,6 +1047,22 @@
     "leadCity": "Den meisten Neuschnee in Norwegen gibt es derzeit in {city}, mit {value} cm in der kommenden Woche. Von den westlichen Bergen bis in den hohen Norden listet dieses Live-Ranking die {count} schneereichsten Orte des Landes, stündlich aktualisiert.",
     "leadEmpty": "Wo fällt in Norwegen gerade der meiste Schnee — in den Bergen oder im Norden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Tromsø, Lillehammer, Bodø, Røros und weitere nach Neuschnee."
   },
+  "snow-poland": {
+    "title": "Neuschnee in Polen — Live-Ranking",
+    "label": "Polen",
+    "metaTitle": "Schneeprognose für Polen — wo am meisten Schnee fällt",
+    "metaDesc": "Neuschnee-Ausblick für Polen über sieben Tage: Städte nach der erwarteten Neuschneemenge sortiert, die höchste zuerst, die Werte stündlich neu geprüft.",
+    "leadCity": "In den kommenden sieben Tagen bekommt {city} Polens größte Neuschneemenge: {value} cm. Das meiste davon fällt am Karpatenrand des Podhale und in den Beskiden, auf dem Kamm des Riesengebirges in den Sudeten und über der Suwałki-Seenplatte; {count} Städte stehen hier im Ranking, stündlich aktualisiert.",
+    "leadEmpty": "Wo fällt in dieser Woche in Polen der meiste Neuschnee — in den Beskiden, im Riesengebirge oder rund um die Suwałki-Seen? Wenn die Prognose geladen ist, sortiert diese Tabelle Zakopane, Bielsko-Biała, Jelenia Góra, Suwałki und weitere nach erwartetem Schneefall."
+  },
+  "snow-romania": {
+    "title": "Neuschnee in Rumänien — Live-Ausblick für sieben Tage",
+    "label": "Rumänien",
+    "metaTitle": "Neuschnee in Rumänien — die größten Mengen der Woche",
+    "metaDesc": "Neuschnee-Ausblick für Rumänien über sieben Tage: die Städte mit den größten erwarteten Mengen, vom Karpatenbogen bis zum Moldauhochland, stündlich aktualisiert.",
+    "leadCity": "Rumäniens stärkster Schneefall der kommenden Woche steuert auf {city} zu — {value} cm. Vom Fogarascher Gebirge und den Rodnaer Bergen bis zu den Hügeln der Bukowina und dem Siebenbürgischen Becken führt dieser Ausblick die {count} Städte mit dem meisten Neuschnee auf, stündlich aktualisiert.",
+    "leadEmpty": "Diese Seite füllt sich, sobald die Sieben-Tage-Prognosen geladen sind, und ordnet dann Kronstadt, Miercurea Ciuc, Hermannstadt, Suceava und Baia Mare nach der Neuschneemenge, die in der kommenden Woche erwartet wird."
+  },
   "snow-russia": {
     "title": "Neuschnee in Russland — Live-Ranking",
     "label": "Russland",
@@ -830,6 +1070,22 @@
     "metaDesc": "Live-Schneeranking für Russland: wo gerade der meiste Neuschnee fällt, von der osteuropäischen Ebene bis nach Sibirien, stündlich aktualisiert.",
     "leadCity": "Den meisten Neuschnee in Russland gibt es derzeit in {city}, mit {value} cm im Lauf der kommenden Woche erwartet. Von der osteuropäischen Ebene bis zum Ural und nach Sibirien führt dieses Live-Ranking die {count} schneereichsten Städte des Landes auf, stündlich aktualisiert.",
     "leadEmpty": "Wo fällt in Russland gerade der meiste Schnee — in der osteuropäischen Ebene oder in Sibirien? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Moskau, Jekaterinburg, Nowosibirsk, Murmansk und weitere nach Neuschnee."
+  },
+  "snow-slovakia": {
+    "title": "Neuschnee in der Slowakei — Live-Ranking",
+    "label": "Slowakei",
+    "metaTitle": "Schnee in der Slowakei — welche Orte am meisten bekommen",
+    "metaDesc": "Neuschnee-Ausblick für die Slowakei über sieben Tage, von der Hohen Tatra und der Orava bis zu den Orten in Zips und Liptau, stündlich neu berechnet.",
+    "leadCity": "Die kommende Woche bringt {city} die größte Neuschneemenge des Landes: {value} cm. Nördliche Strömungen türmen den Schnee in der Kleinen Fatra und der Niederen Tatra auf, bevor das Tal der Gran seinen Anteil bekommt. Dieser Sieben-Tage-Ausblick führt die {count} schneereichsten Städte der Slowakei auf, deren Reihenfolge stündlich neu ermittelt wird.",
+    "leadEmpty": "Für die kommende Woche ist noch kein Schnee erfasst. Sobald sich der Ausblick füllt, bringt diese Tabelle Poprad, Ružomberok, Banská Bystrica, Žilina und Martin in die Reihenfolge des Neuschnees der nächsten sieben Tage."
+  },
+  "snow-slovenia": {
+    "title": "Schneefall in Slowenien — Live-Schneeranking",
+    "label": "Slowenien",
+    "metaTitle": "Schnee-Ausblick für Slowenien — sieben Tage, live sortiert",
+    "metaDesc": "Neuschnee, der in der kommenden Woche in Slowenien erwartet wird, von Karawanken und Pohorje bis zum Hochland von Innerkrain, stündlich aktualisiert.",
+    "leadCity": "{value} cm Neuschnee sind für {city} in den kommenden sieben Tagen vorhergesagt, mehr als irgendwo sonst in Slowenien. Feuchte Adrialuft staut sich an den Julischen und den Steiner Alpen, während die Bora den Rand des Karsts fegt; die {count} schneereichsten Orte stehen unten, und die Liste wird stündlich erneuert.",
+    "leadEmpty": "Wie viel Schnee fällt, entscheidet hier die Höhe: Talorte können frei bleiben, während sich die Kämme darüber füllen. Das Ranking füllt sich mit den Prognosen und bringt Jesenice, Kranj, Škofja Loka, Velenje und Celje in die Reihenfolge des erwarteten Schneefalls."
   },
   "snow-sweden": {
     "title": "Neuschnee in Schweden — Live-Ranking",
@@ -863,6 +1119,22 @@
     "leadCity": "Am windigsten ist es in Australien derzeit in {city} bei {value} km/h. Während Ostküstentiefs und tropische Wirbelstürme durchziehen, führt dieses Live-Ranking die {count} windigsten Städte des Landes auf, stündlich aktualisiert.",
     "leadEmpty": "Wie stürmisch ist es in Australien gerade — im tropischen Norden oder an der Südküste? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Cairns, Darwin, Melbourne, Hobart und weitere nach Windgeschwindigkeit."
   },
+  "storm-belgium": {
+    "title": "Stürme in Belgien — Live-Windgeschwindigkeiten",
+    "label": "Belgien",
+    "metaTitle": "Stürme in Belgien — wo der Wind jetzt am stärksten ist",
+    "metaDesc": "Wind in Belgien als Messung statt als Vorhersage: die aktuelle Geschwindigkeit in jeder gelisteten Stadt, vom stärksten zum ruhigsten Ort, stündlich erneuert.",
+    "leadCity": "Nach Windgeschwindigkeit geordnet beginnen Belgiens {count} Städte mit {city} bei {value} km/h. Die heftigsten Böen kommen mit Tiefs, die über die südliche Nordsee ziehen; der Wind läuft dann die Schelde landeinwärts, und das kahle Hohe Venn setzt ihm nichts entgegen. Stündlich wird die Liste neu aufgebaut.",
+    "leadEmpty": "Dieses Ranking wartet auf die ersten Windmessungen. Sobald sie durchkommen, nehmen Ostende, Brügge, Gent und Brüssel ihre Plätze nach Windgeschwindigkeit ein, wobei die exponierte Nordseeküste dem geschützten Binnenland meist voraus ist."
+  },
+  "storm-czechia": {
+    "title": "Stürme in Tschechien — Live-Windranking",
+    "label": "Tschechien",
+    "metaTitle": "Stürme in Tschechien — wo die Böen am stärksten sind",
+    "metaDesc": "Live-Windranking für Tschechien: Atlantische Tiefs laufen über die Kämme von Böhmerwald und Riesengebirge, und die Stadtwerte werden stündlich neu berechnet.",
+    "leadCity": "Der Wind bläst derzeit am kräftigsten in {city} — {value} km/h. Exponiertes Gelände bekommt ihn zuerst zu spüren: der Erzgebirgsrand über dem Nordböhmischen Becken, die Kämme des Altvatergebirges und die offenen Ebenen dazwischen. Hier stehen die {count} windigsten Städte; die Reihenfolge verschiebt sich mit jeder stündlichen Aktualisierung.",
+    "leadEmpty": "Windgeschwindigkeiten liegen noch nicht vor. Sobald sie eintreffen, werden Prag, Pilsen, Ústí nad Labem, Liberec und Hradec Králové vom stärksten Wind abwärts sortiert, wobei die Orte auf den Kämmen meist weit oben stehen."
+  },
   "storm-france": {
     "title": "Stürme in Frankreich — Live-Wind und -Regen",
     "label": "Frankreich",
@@ -878,6 +1150,14 @@
     "metaDesc": "Live-Windranking für Griechenland: die windigsten Städte, während der Meltemi über die Ägäis braust, stündlich aktualisiert.",
     "leadCity": "Am windigsten ist es in Griechenland derzeit in {city} bei {value} km/h. Während der Meltemi über die Ägäis und die Kykladen braust, führt dieses Live-Ranking die {count} windigsten Städte des Landes auf, stündlich aktualisiert.",
     "leadEmpty": "Wie stürmisch ist es in Griechenland gerade — auf den Ägäisinseln oder auf dem Festland? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Athen, Mykonos, Heraklion, Rhodos und weitere nach Windgeschwindigkeit."
+  },
+  "storm-hungary": {
+    "title": "Stürme in Ungarn — Live-Windranking",
+    "label": "Ungarn",
+    "metaTitle": "Stürme in Ungarn — die windigsten Städte, stündlich",
+    "metaDesc": "Wo der Wind in Ungarn am härtesten zupackt: alle großen Städte nach aktueller Windgeschwindigkeit, vom Kamm der Mátra bis zur Donau, stündlich neu geordnet.",
+    "leadCity": "{value} km/h in {city} — windiger ist es in dieser Stunde nirgendwo in Ungarn. Nordwestwinde strömen durch die Donaupforte auf die Kleine Tiefebene, und am Plattensee gehen die Sturmwarnlampen an, wenn Böenlinien den Bakony überqueren. Alle {count} Städte werden stündlich geprüft und neu sortiert.",
+    "leadEmpty": "Noch leer: Die Anemometer haben nicht gemeldet. Sobald sie es tun, reihen sich Győr, Sopron, Siófok, Budapest und weitere nach Windgeschwindigkeit, und der flache Nordwesten des Landes belegt meist die vorderen Plätze."
   },
   "storm-iceland": {
     "title": "Stürme in Island — Live-Wind und -Regen",
@@ -927,6 +1207,14 @@
     "leadCity": "Der windigste Ort in Norwegen ist derzeit {city} mit {value} km/h. Wenn atlantische Stürme auf die Westküste und die Berge treffen, listet dieses Live-Ranking die {count} windigsten Orte des Landes, stündlich aktualisiert.",
     "leadEmpty": "Wie stürmisch ist es in Norwegen gerade — an der Westküste oder in den Bergen? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Bergen, Ålesund, Bodø, Stavanger und weitere nach Windgeschwindigkeit."
   },
+  "storm-poland": {
+    "title": "Stürme in Polen — Live-Windgeschwindigkeiten",
+    "label": "Polen",
+    "metaTitle": "Stürme in Polen — Live-Wind von der Küste bis zur Tatra",
+    "metaDesc": "Windbeobachtung für Polen: Ostseehäfen, die pommersche Küste und das Gebirgsvorland Stadt für Stadt im Vergleich, mit dem stärksten Wind an der Spitze.",
+    "leadCity": "Den stärksten Wind meldet derzeit {city} mit {value} km/h. Polens heftigste Böen kommen meist von der Ostsee, laufen an der Halbinsel Hela vorbei in die Danziger Bucht, während der Halny an der Nordseite der Tatra herabfällt; die {count} windigsten Städte des Landes stehen hier im Ranking, stündlich aktualisiert.",
+    "leadEmpty": "Weht der stärkste Wind gerade an der pommerschen Küste, oder fällt der Halny von der Tatra herab? Sobald die ersten Messungen vorliegen, ordnet dieses Ranking Danzig, Stettin, Gdynia, Koszalin und weitere nach Windgeschwindigkeit."
+  },
   "storm-portugal": {
     "title": "Stürme in Portugal — Live-Wind & Regen",
     "label": "Portugal",
@@ -934,6 +1222,14 @@
     "metaDesc": "Live-Windranking für Portugal: die windigsten Städte, während Atlantiktiefs die Küste überziehen, vom Norden bis zur Algarve, stündlich aktualisiert.",
     "leadCity": "Am windigsten ist es in Portugal derzeit in {city} bei {value} km/h. Während Atlantiktiefs entlang der Küste vom Norden bis zur Algarve hereinziehen, führt dieses Live-Ranking die {count} windigsten Städte des Landes auf, stündlich aktualisiert.",
     "leadEmpty": "Wie stürmisch ist es in Portugal gerade — im atlantischen Norden oder an der Algarve? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Porto, Lissabon, Sagres, Faro und weitere nach Windgeschwindigkeit."
+  },
+  "storm-romania": {
+    "title": "Stürme in Rumänien — Live-Windgeschwindigkeiten",
+    "label": "Rumänien",
+    "metaTitle": "Stürme in Rumänien — die windigsten Städte jetzt",
+    "metaDesc": "Live-Windranking für Rumänien: Wenn der Crivăț einsetzt, spüren es die Schwarzmeerküste und die Ebenen im Osten zuerst — die stärksten Stadtwinde, stündlich.",
+    "leadCity": "Mit {value} km/h führt {city} das Windranking Rumäniens an. Offenes Gelände trägt hier die Hauptlast — die Bărăgan-Steppe, das Hochland der Dobrudscha und die flachen Mündungsarme des Donaudeltas, wo einen Ostwind nichts bremst. Die {count} windigsten Städte, zur vollen Stunde neu geordnet.",
+    "leadEmpty": "Der Crivăț ist Rumäniens Winterwind: Er treibt aus dem Nordosten über die Moldauebene und nimmt dort Fahrt auf, wo der Sereth in die Donau mündet. Sobald Geschwindigkeiten durchkommen, reiht diese Seite Konstanza, Tulcea, Galatz, Brăila und Buzău, die windigste zuerst."
   },
   "storm-spain": {
     "title": "Stürme in Spanien — Live-Wind & Regen",
@@ -950,6 +1246,14 @@
     "metaDesc": "Live-Windranking für das Vereinigte Königreich: die windigsten Städte, wenn atlantische Tiefs durchziehen, von der exponierten Westküste landeinwärts, stündlich aktualisiert.",
     "leadCity": "Der windigste Ort im Vereinigten Königreich ist derzeit {city} mit {value} km/h. Wenn atlantische Tiefdruckgebiete von Westen hereinziehen, listet dieses Live-Ranking die {count} windigsten Städte des Landes, stündlich aktualisiert.",
     "leadEmpty": "Wie stürmisch ist es im Vereinigten Königreich gerade — an der exponierten Westküste oder im Landesinneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Glasgow, Belfast, Plymouth, Aberdeen und weitere nach Windgeschwindigkeit."
+  },
+  "storm-ukraine": {
+    "title": "Stürme in der Ukraine — Live-Wind und -Regen",
+    "label": "Ukraine",
+    "metaTitle": "Stürme in der Ukraine — wo der Wind am stärksten weht",
+    "metaDesc": "Live-Windranking für die Ukraine: welche Städte den stärksten Wind abbekommen, vom Ufer des Asowschen Meeres bis zur Ebene von Charkiw, die windigste oben.",
+    "leadCity": "Ein Wind von {value} km/h setzt {city} an die Spitze des ukrainischen Sturmrankings. Wenig steht ihm im Weg: die offene Steppe, die weiten Stauseen des Dnepr und das flache Ufer des Asowschen Meeres lassen ihn laufen, und Herbststürme drücken das Wasser in die Asowschen Untiefen; {count} Städte, einmal pro Stunde aktualisiert.",
+    "leadEmpty": "Die Stürme der Ukraine laufen ungehindert über die offene Steppe, über die Stauseen des Dnepr und das flache Ufer des Asowschen Meeres. Sobald die Anemometer melden, reiht diese Tabelle Charkiw, Dnipro, Poltawa und Winnyzja nach Windgeschwindigkeit."
   },
   "sunshine-hours-australia": {
     "title": "Sonnenschein in Australien — Live-Ranking",

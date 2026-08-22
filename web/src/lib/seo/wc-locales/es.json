@@ -1,4 +1,12 @@
 {
+  "air-quality-bosnia-herzegovina": {
+    "title": "Calidad del aire en Bosnia y Herzegovina — ICA en directo",
+    "label": "Bosnia y Herzegovina",
+    "metaTitle": "El peor aire de Bosnia y Herzegovina, en directo",
+    "metaDesc": "El ICA de EE. UU. en directo para Bosnia y Herzegovina, donde las inversiones invernales de los valles del Bosna y el Miljacka deciden quién respira peor, hora a hora.",
+    "leadCity": "Bosnia y Herzegovina respira su peor aire en {city} en esta hora: un ICA de EE. UU. de {value}. El aire frío se embalsa en los valles estrechos del país y los tapona durante días, atrapando debajo el humo de las estufas de leña y carbón, el de las centrales de Tuzla y Kakanj y el tráfico de las acerías. Esta tabla recoge {count} ciudades y se rehace cada hora en punto.",
+    "leadEmpty": "La inversión de Sarajevo es la trampa de aire más conocida del país, pero Zenica, Kakanj, Lukavac y Tuzla miden a menudo cifras peores. En cuanto informen los sensores, esta página las ordenará por ICA de EE. UU., con el aire más sucio arriba."
+  },
   "air-quality-china": {
     "title": "Calidad del aire en China — Ranking de ICA en directo",
     "label": "China",
@@ -6,6 +14,14 @@
     "metaDesc": "Ranking de calidad del aire en directo para China: las ciudades con el aire más contaminado ahora mismo según el ICA de EE. UU., desde la llanura del Norte de China hacia fuera, actualizado cada hora.",
     "leadCity": "Ahora mismo el aire más contaminado de China está en {city}, con un US AQI of {value}. Desde la llanura del Norte de China hasta el corazón industrial, este ranking en directo recoge las {count} ciudades más contaminadas del país, con actualización horaria.",
     "leadEmpty": "¿Dónde está peor el aire de China ahora mismo, en la llanura del Norte o en el este industrial? En cuanto lleguen los datos, este ranking en directo ordenará según el ICA de EE. UU. a Pekín, Shanghái, Chengdu, Shijiazhuang y muchas más."
+  },
+  "air-quality-czechia": {
+    "title": "Calidad del aire en Chequia — Ranking de ICA en directo",
+    "label": "Chequia",
+    "metaTitle": "Calidad del aire en Chequia — el peor ICA ahora mismo",
+    "metaDesc": "Ranking del ICA de EE. UU. en directo para Chequia, pensado para quien vive a sotavento del cinturón industrial de Ostrava-Karviná o de una inversión invernal, cada hora.",
+    "leadCity": "El peor aire de Chequia en esta hora está en {city}, con un ICA de EE. UU. de {value}. El patrón es conocido: aire frío atrapado en la cuenca de Ostrava bajo una inversión invernal, con coquerías y acerías debajo y estufas de combustible sólido en las poblaciones pequeñas. Las {count} ciudades figuran aquí; el ranking se actualiza una vez por hora.",
+    "leadEmpty": "Antes de que lleguen los primeros valores del índice, esta página no tiene nada que ordenar. Cuando informen las estaciones, Ostrava, Karviná, Havířov, Frýdek-Místek y Třinec se colocarán en orden, con el peor aire arriba."
   },
   "air-quality-egypt": {
     "title": "Calidad del aire en Egipto — Ranking de AQI en directo",
@@ -47,6 +63,14 @@
     "leadCity": "Ahora mismo el peor aire de México está en {city}, con un US AQI de {value}. Desde el valle de México, a gran altitud, hasta el industrial Bajío, este ranking en directo enumera las {count} ciudades más contaminadas del país, actualizado cada hora.",
     "leadEmpty": "¿Dónde está peor el aire de México ahora mismo, en el valle de México o en el Bajío? En cuanto lleguen las mediciones, este ranking en directo ordenará Ciudad de México, Toluca, Guadalajara, Monterrey y más por US AQI."
   },
+  "air-quality-north-macedonia": {
+    "title": "Calidad del aire en Macedonia del Norte — ICA en directo",
+    "label": "Macedonia del Norte",
+    "metaTitle": "Calidad del aire en Macedonia del Norte, hora a hora",
+    "metaDesc": "Estufas de leña, un parque automovilístico viejo y la quema de lignito marcan el aire invernal de Macedonia del Norte: ciudades ordenadas por ICA, cada hora.",
+    "leadCity": "Donde las montañas se cierran, el aire deja de moverse: {city} marca ahora un ICA de EE. UU. de {value}, el más alto de Macedonia del Norte. La cuenca de Skopie, el valle de Polog en Tetovo y la llanura de Pelagonia funcionan como cuencos y retienen el humo de un día quieto de invierno. Aquí se comparan {count} ciudades, y cada hora nueva reinicia el orden.",
+    "leadEmpty": "Entre noviembre y febrero, Tetovo, Skopie, Bitola, Kičevo y Kumanovo se intercambian los primeros puestos de la tabla de esmog del país. Cuando lleguen las primeras mediciones, esta página las ordenará por ICA de EE. UU."
+  },
   "air-quality-pakistan": {
     "title": "Calidad del aire en Pakistán — Ranking de ICA en directo",
     "label": "Pakistán",
@@ -54,6 +78,22 @@
     "metaDesc": "Ranking de calidad del aire en directo para Pakistán: las ciudades con el aire más contaminado ahora mismo según el ICA de EE. UU., desde el cinturón de esmog del Punyab hacia fuera, actualizado cada hora.",
     "leadCity": "Ahora mismo el aire más contaminado de Pakistán está en {city}, con un US AQI of {value}. En el cinturón de esmog del Punyab y en las grandes ciudades, este ranking en directo recoge las {count} ciudades más contaminadas del país, con actualización horaria.",
     "leadEmpty": "¿Dónde está peor el aire de Pakistán ahora mismo, en Lahore y el Punyab o en otra parte? En cuanto lleguen los datos, este ranking en directo ordenará según el ICA de EE. UU. a Lahore, Karachi, Faisalabad, Peshawar y muchas más."
+  },
+  "air-quality-poland": {
+    "title": "Calidad del aire en Polonia — Ranking de ICA en directo",
+    "label": "Polonia",
+    "metaTitle": "Esmog en Polonia — la peor calidad del aire, hora a hora",
+    "metaDesc": "Dónde se respira peor en Polonia hoy: ciudades puntuadas según el ICA de EE. UU., las peores primero, con el esmog de la temporada de calefacción a la vista, cada hora.",
+    "leadCity": "Con un ICA de EE. UU. de {value}, {city} tiene ahora mismo el aire más contaminado de Polonia. El carbón y la leña quemados en estufas domésticas antiguas, retenidos después por las inversiones invernales sobre la cuenca de Silesia y en la hondonada de Cracovia junto al Vístula, hacen casi todo el daño; aquí se ordenan {count} ciudades, en un orden nuevo cada hora.",
+    "leadEmpty": "El esmog polaco se concentra donde coinciden las estufas de carbón y el aire quieto del invierno: la conurbación de Silesia y Cracovia, hundida en su valle. En cuanto lleguen los datos, el ranking situará a Cracovia, Katowice, Rybnik y Zabrze por ICA de EE. UU."
+  },
+  "air-quality-serbia": {
+    "title": "Calidad del aire en Serbia — Ranking de ICA en directo",
+    "label": "Serbia",
+    "metaTitle": "Calidad del aire en Serbia — las más contaminadas",
+    "metaDesc": "El esmog serbio en forma de ranking: calefacción de carbón y leña, inversiones de valle y la cuenca lignitífera de Kolubara disparan el ICA, reordenado cada hora.",
+    "leadCity": "El aire más sucio de Serbia se cierne ahora mismo sobre {city}, con un ICA de EE. UU. de {value}. Las estufas domésticas, el tráfico de Belgrado y las centrales de la cuenca de Kolubara alimentan la calima, y en las noches quietas de invierno los valles del Timok y del Morava Occidental la mantienen pegada al suelo. Las {count} ciudades de abajo se reordenan cada hora.",
+    "leadEmpty": "Belgrado, Valjevo, Užice, Bor y Pančevo se turnan a la cabeza de la tabla de contaminación de Serbia, sobre todo en las noches sin viento de la temporada de calefacción. Cuando lleguen las primeras mediciones, esta página las ordenará por ICA de EE. UU."
   },
   "air-quality-thailand": {
     "title": "Calidad del aire en Tailandia — Ranking de ICA en directo",
@@ -79,6 +119,14 @@
     "leadCity": "Ahora mismo el aire más contaminado de EE. UU. está en {city}, con un US AQI of {value}. Ya sea por la contaminación del verano o por el humo de los incendios forestales, este ranking en directo recoge las {count} ciudades más contaminadas del país, con actualización horaria.",
     "leadEmpty": "¿Dónde está peor el aire de EE. UU. ahora mismo, por la contaminación de California o por el humo de los incendios del interior? En cuanto lleguen los datos, este ranking en directo ordenará según el ICA de EE. UU. a Los Ángeles, Fresno, Phoenix, Nueva York y muchas más."
   },
+  "cold-snap-belarus": {
+    "title": "Ola de frío en Bielorrusia — Las más frías en directo",
+    "label": "Bielorrusia",
+    "metaTitle": "Ola de frío en Bielorrusia — ranking de temperaturas",
+    "metaDesc": "Bielorrusia no tiene costa que suavice una ola de frío: esta tabla en directo ordena sus ciudades por temperatura actual, la más fría arriba, hora tras hora.",
+    "leadCity": "Bielorrusia registra su temperatura más baja en {city}: {value} °C. En pleno interior continental, el país se enfría desde la región lacustre del norte por la cuenca del Dniéper hasta las marismas del Prípiat, en Polesia, y la dorsal bielorrusa eleva el centro y lo enfría todavía más. Se clasifican {count} ciudades y cada hora trae un orden nuevo.",
+    "leadEmpty": "¿En qué ciudad bielorrusa se está registrando el valor más bajo del país a esta hora? Cuando lleguen las primeras observaciones, esta tabla ordenará a Minsk, Vítebsk, Gómel, Maguilov y Brest, con el registro más profundo arriba."
+  },
   "cold-snap-canada": {
     "title": "Ola de frío en Canadá — Temperaturas en directo",
     "label": "Canadá",
@@ -86,6 +134,14 @@
     "metaDesc": "Ranking de frío en directo para Canadá: las ciudades más frías, desde las praderas hasta los territorios del norte, ordenadas por temperatura y actualizadas cada hora.",
     "leadCity": "El lugar más frío de Canadá en este momento es {city}, con {value} °C. Desde las praderas barridas por el viento hasta los territorios del norte, este ranking en directo recoge las {count} ciudades más frías del país, con actualización horaria.",
     "leadEmpty": "¿Dónde hace más frío en Canadá ahora mismo, en las praderas o en el extremo norte? En cuanto lleguen los datos, este ranking en directo ordenará por temperatura a Winnipeg, Edmonton, Regina, Yellowknife y muchas más."
+  },
+  "cold-snap-estonia": {
+    "title": "Ola de frío en Estonia — Ranking de ciudades en directo",
+    "label": "Estonia",
+    "metaTitle": "Ola de frío en Estonia — ranking de las más frías",
+    "metaDesc": "Las alturas de Haanja arriba, las costas isleñas abajo: esta página compara las ciudades de Estonia por temperatura actual y nombra la más fría, cada hora.",
+    "leadCity": "{city} se lleva el frío más severo de Estonia: el aire marca allí {value} °C. La helada se embalsa en las hondonadas del interior en torno a Jõgeva y en las alturas de Haanja, en el sureste, mientras el lago Peipus y el mar abierto frenan la caída a uno y otro lado. Se clasifican {count} ciudades y el orden se redibuja cada hora.",
+    "leadEmpty": "Los registros más bajos de Estonia pueden aparecer en pleno continente o, menos a menudo, en las islas. En cuanto lleguen las mediciones, este ranking ordenará a Tartu, Narva, Võru, Kuressaare y Tallin, de menor a mayor temperatura."
   },
   "cold-snap-finland": {
     "title": "Ola de frío en Finlandia — Temperaturas en directo",
@@ -102,6 +158,22 @@
     "metaDesc": "Ranking de frío en directo para Kazajistán: las ciudades más frías de la estepa septentrional, ordenadas por temperatura y actualizadas cada hora.",
     "leadCity": "El lugar más frío de Kazajistán en este momento es {city}, con {value} °C. A lo largo de la estepa septentrional, barrida por el viento, este ranking en directo recoge las {count} ciudades más frías del país, con actualización horaria.",
     "leadEmpty": "¿Dónde hace más frío en Kazajistán ahora mismo, en la estepa del norte o en el este? En cuanto lleguen los datos, este ranking en directo ordenará por temperatura a Astaná, Kostanái, Pavlodar, Petropávlovsk y muchas más."
+  },
+  "cold-snap-latvia": {
+    "title": "Ola de frío en Letonia — Ranking de frío en directo",
+    "label": "Letonia",
+    "metaTitle": "Dónde hace más frío en Letonia — ranking en directo",
+    "metaDesc": "Pensado para quien sigue una ola de frío letona: tabla en directo de los registros urbanos más bajos del país, reordenada cada hora conforme llegan las observaciones.",
+    "leadCity": "En {city} el mercurio se sitúa en {value} °C, primer puesto de la tabla de frío de Letonia. Los registros más bajos suelen darse en la región lacustre de Letgalia y en el valle del Gauja, donde el aire quieto se posa durante la noche, mientras el mar Báltico abierto mantiene más suave la costa de Curlandia. La lista completa de {count} ciudades se actualiza al comienzo de cada hora.",
+    "leadEmpty": "El frío letón suele apretar más lejos del mar, pero ¿dónde exactamente a esta hora? Cuando lleguen las observaciones, este ranking alineará de menor a mayor a Daugavpils, Rēzekne, Valmiera, Riga y Liepāja."
+  },
+  "cold-snap-lithuania": {
+    "title": "Ola de frío en Lituania — Temperaturas en directo",
+    "label": "Lituania",
+    "metaTitle": "Ola de frío en Lituania — las más frías, en directo",
+    "metaDesc": "Ranking de frío en directo para Lituania: qué ciudad tiene el registro más bajo y cuánto queda el interior por debajo del litoral, actualizado cada hora.",
+    "leadCity": "El frío es ahora más profundo en {city}: {value} °C. La helada se acumula primero en las hondonadas resguardadas de Dzūkija y a lo largo del curso medio del Niemen, donde las noches despejadas se llevan el calor, mientras el istmo de Curlandia y el litoral occidental se mantienen unos grados más suaves. Figuran las {count} ciudades y la tabla se rehace cada hora.",
+    "leadEmpty": "El interior lituano o la costa báltica: ¿dónde es más intenso el frío a esta hora? En cuanto lleguen las primeras mediciones, este ranking en directo ordenará de menor a mayor a Vilna, Kaunas, Utena, Alytus y Klaipėda."
   },
   "cold-snap-norway": {
     "title": "Ola de frío en Noruega — Temperaturas en directo",
@@ -126,6 +198,14 @@
     "metaDesc": "Ranking de frío en directo para Suecia: las localidades más frías, desde el interior de Norrland hasta el sur, ordenadas por temperatura y actualizadas cada hora.",
     "leadCity": "El lugar más frío de Suecia en este momento es {city}, con {value} °C. Desde el interior de Norrland hasta el sur, este ranking en directo recoge las {count} localidades más frías del país, con actualización horaria.",
     "leadEmpty": "¿Dónde hace más frío en Suecia ahora mismo, en el interior de Norrland o en el norte? En cuanto lleguen los datos, este ranking en directo ordenará por temperatura a Kiruna, Östersund, Umeå, Estocolmo y muchas más."
+  },
+  "cold-snap-ukraine": {
+    "title": "Ola de frío en Ucrania — Temperaturas en directo",
+    "label": "Ucrania",
+    "metaTitle": "Ola de frío en Ucrania — seguimiento de las más frías",
+    "metaDesc": "Con qué fuerza muerde la helada en Ucrania, ciudad a ciudad: registros ordenados de menor a mayor, con el noreste y los valles de los Cárpatos casi siempre arriba.",
+    "leadCity": "El registro más frío de Ucrania corresponde en este momento a {city}: {value} °C. El aire continental entra desde el noreste sin nada que lo frene sobre las marismas de Polesia y las llanuras de Sumy y Chernihiv, mientras los valles de los Cárpatos fabrican su propia helada; {count} ciudades, rehechas hora a hora.",
+    "leadEmpty": "La helada muerde primero en el noreste y en los valles resguardados de los Cárpatos, y el litoral del mar Negro es el último en ceder. Cuando lleguen las cifras, el ranking ordenará de menor a mayor a Sumy, Chernihiv, Leópolis e Ivano-Frankivsk."
   },
   "cold-snap-usa": {
     "title": "Ola de frío en EE. UU. — Temperaturas en directo",
@@ -271,6 +351,14 @@
     "leadCity": "La helada más intensa del Reino Unido esta noche está en {city}, donde la mínima llega hasta los {value} °C. Desde los propensos a heladas valles escoceses hasta las hondonadas interiores resguardadas, este ranking en directo enumera los {count} lugares con las noches más frías, actualizado cada hora.",
     "leadEmpty": "¿Dónde es más intensa la helada del Reino Unido esta noche, en los valles escoceses o en el interior de Inglaterra? En cuanto lleguen las mediciones, este ranking en directo ordenará Aviemore, Braemar, Shawbury, Benson y más por mínima nocturna."
   },
+  "heatwave-albania": {
+    "title": "Ola de calor en Albania — Ranking de temperaturas",
+    "label": "Albania",
+    "metaTitle": "Temperaturas en Albania — las ciudades más calurosas",
+    "metaDesc": "Cuánto aventajan las llanuras adriáticas a la meseta de Korçë en un día caluroso albanés: cada ciudad ordenada por su última lectura, reordenada cada hora.",
+    "leadCity": "El calor es más intenso en {city} en esta hora: {value} °C, el registro más alto de toda Albania. Se concentra en los valles fluviales del oeste, el bajo Vjosa y el Osum a la altura de Berat, mientras las tierras altas de Dibra y los Alpes albaneses se quedan muy atrás. Abajo aparecen {count} ciudades, en una lista que se reescribe cada hora.",
+    "leadEmpty": "¿Qué rincón de Albania se cuece con más fuerza, la llanura de Myzeqe o la cuenca de Elbasan, junto al Shkumbin? Cuando lleguen los primeros valores, este ranking ordenará por temperatura a Tirana, Durrës, Fier, Elbasan y Shkodër."
+  },
   "heatwave-algeria": {
     "title": "Ola de calor en Argelia — Temperaturas en directo",
     "label": "Argelia",
@@ -303,6 +391,22 @@
     "leadCity": "¿Dónde aprieta más el calor en Baréin? Ahora mismo en {city}, con {value} °C. En esta isla llana del Golfo, donde la humedad agrava el bochorno, la clasificación en directo lista las {count} localidades más calurosas del país y se actualiza cada hora.",
     "leadEmpty": "¿Qué intensidad alcanza el calor en Baréin ahora mismo? En cuanto lleguen las lecturas, esta clasificación en directo ordenará por temperatura a Manama, Rifa, Muharraq y más."
   },
+  "heatwave-belgium": {
+    "title": "Ola de calor en Bélgica — Temperaturas en directo",
+    "label": "Bélgica",
+    "metaTitle": "Ola de calor en Bélgica — los registros más altos de hoy",
+    "metaDesc": "Bélgica en ola de calor, en cifras: cuánto marca cada ciudad clasificada en este momento y qué distancia hay de la primera a la última, sin datos de más de una hora.",
+    "leadCity": "Comparada con el resto de ciudades belgas, {city} es la más cálida en esta hora, con {value} °C. Los suelos arenosos de la meseta de la Campine se calientan deprisa, el valle del Mosa aguas abajo de Lieja queda resguardado y el cinturón limoso de Hesbaye retiene el calor hasta la noche. La lista alcanza {count} ciudades y el orden se fija de nuevo cada hora en punto.",
+    "leadEmpty": "Las arenas de la Campine y el corredor del Mosa son donde suele asomar primero el calor belga. En cuanto lleguen las primeras mediciones, este ranking ordenará por temperatura del aire a Amberes, Hasselt, Genk, Lieja y otras."
+  },
+  "heatwave-bosnia-herzegovina": {
+    "title": "Calor en Bosnia y Herzegovina — Ranking en directo",
+    "label": "Bosnia y Herzegovina",
+    "metaTitle": "Ola de calor en Bosnia y Herzegovina — las más calurosas",
+    "metaDesc": "Ranking de temperaturas en directo para Bosnia y Herzegovina, del valle del Neretva y el karst herzegovino a la llanura del Sava en el norte, recalculado cada hora.",
+    "leadCity": "Ahora mismo {city} va en cabeza del ranking de calor de Bosnia y Herzegovina, con {value} °C. Herzegovina es la que se lleva la peor parte: el valle del Neretva y el karst pelado que lo rodea absorben el sol todo el día, y el jugo arrastra tierra adentro aire cálido del Adriático. Aquí figuran {count} localidades, en un orden nuevo cada hora.",
+    "leadEmpty": "Mostar y Čapljina, en el fondo del valle del Neretva, son las candidatas habituales, con Trebinje, Bijeljina y Banja Luka poco por detrás. Cuando lleguen las mediciones, este ranking en directo ordenará por temperatura las localidades del país."
+  },
   "heatwave-botswana": {
     "title": "Ola de calor en Botsuana — Temperaturas en directo",
     "label": "Botsuana",
@@ -318,6 +422,14 @@
     "metaDesc": "Ranking de calor en directo para Brasil: las ciudades más calurosas, desde el sertão del nordeste hasta el Centro-Oeste, ordenadas por temperatura y actualizadas cada hora.",
     "leadCity": "El lugar más caluroso de Brasil en este momento es {city}, con {value} °C. Desde el semiárido sertão del nordeste hasta la meseta del Centro-Oeste, este ranking en directo recoge las {count} ciudades más calurosas del país, con actualización horaria.",
     "leadEmpty": "¿Dónde hace más calor en Brasil ahora mismo, en el sertão del nordeste o en el Centro-Oeste? En cuanto lleguen los datos, este ranking en directo ordenará por temperatura a São Paulo, Río de Janeiro, Cuiabá, Teresina y muchas más."
+  },
+  "heatwave-bulgaria": {
+    "title": "Ola de calor en Bulgaria — Ranking de calor en directo",
+    "label": "Bulgaria",
+    "metaTitle": "Calor en Bulgaria — dónde está el país más caluroso",
+    "metaDesc": "El ranking de calor de Bulgaria, en directo: qué ciudades marcan más, de la Llanura Danubiana a los valles al sur de la Stara Planina, reordenadas cada hora.",
+    "leadCity": "En toda Bulgaria el calor toca techo en {city}, con {value} °C. Lo más intenso se embalsa por lo general junto al Maritsa, en la Llanura Tracia Superior, y en el resguardado suroeste, cerca de Sandanski, donde el aire mediterráneo remonta el valle del Struma; siguen las {count} ciudades más calurosas del país, con actualización horaria.",
+    "leadEmpty": "En Bulgaria el calor rara vez se reparte por igual: las llanuras se cuecen mientras las localidades de montaña se contienen. Cuando lleguen las primeras mediciones, este ranking ordenará por temperatura a Plovdiv, Stara Zagora, Ruse, Haskovo y Sofía."
   },
   "heatwave-canada": {
     "title": "Ola de calor en Canadá — Temperaturas en directo",
@@ -342,6 +454,22 @@
     "metaDesc": "Ranking de calor en directo de Croacia: las ciudades más calurosas, de la llanura panónica de Eslavonia a la costa dálmata, ordenadas por temperatura y actualizadas cada hora.",
     "leadCity": "Ahora mismo, {city} se sitúa a la cabeza del calor en Croacia con {value} °C. De la llanura panónica de Eslavonia a la costa dálmata, esta clasificación en directo recoge las {count} ciudades más calurosas del país, con refresco horario.",
     "leadEmpty": "¿Dónde hace más calor en Croacia, en la Eslavonia interior o en la costa dálmata? Cuando lleguen los datos, este ranking ordenará por temperatura a Zagreb, Split, Osijek y otras."
+  },
+  "heatwave-cyprus": {
+    "title": "Ola de calor en Chipre — Temperaturas en directo",
+    "label": "Chipre",
+    "metaTitle": "Ola de calor en Chipre — las localidades más calurosas",
+    "metaDesc": "Qué localidades chipriotas reciben el alivio de la brisa marina de la tarde y cuáles aguantan el calor sin ella: temperaturas en directo, reordenadas cada hora.",
+    "leadCity": "Chipre alcanza {value} °C en {city} en esta hora, el registro más alto de la isla. El calor se acumula en la llanura de Mesaoria, en torno a Nicosia, encajada entre el macizo del Tróodos y la cordillera de Kirenia, y solo afloja donde la costa deja pasar el aire del mar; el ranking cubre {count} localidades, con un orden nuevo publicado cada hora.",
+    "leadEmpty": "La tabla permanece vacía hasta que se publiquen las primeras temperaturas. Después, Nicosia, Strovolos, Lakatamia y Aradippou aparecerán de mayor a menor, y los municipios del interior suelen superar a cualquier punto de la costa."
+  },
+  "heatwave-czechia": {
+    "title": "Ola de calor en Chequia — Ranking de temperaturas",
+    "label": "Chequia",
+    "metaTitle": "Ola de calor en Chequia — cuando arde Moravia del Sur",
+    "metaDesc": "¿Qué ciudad checa tiene el registro más alto del país en esta hora y anda Praga cerca de la cabeza? Ranking de calor en directo, revisado cada hora.",
+    "leadCity": "De las {count} ciudades aquí clasificadas, la más calurosa en esta hora es {city}, con {value} °C. El calor checo se embalsa donde la tierra está más baja y resguardada: las tierras bajas del Dyje y el Morava, en el sureste, y la llanura del Polabí a ambos lados del Elba. La lista vuelve a ordenarse conforme llegan los datos de cada hora.",
+    "leadEmpty": "Los veranos checos toman su calor del sureste, donde la tierra se abre hacia la cuenca panónica y empiezan los viñedos. El ranking se llenará al registrarse las primeras temperaturas: Brno, Znojmo, Břeclav, Hodonín y Uherské Hradiště, de mayor a menor."
   },
   "heatwave-denmark": {
     "title": "Ola de calor en Dinamarca — Temperaturas en directo",
@@ -374,6 +502,14 @@
     "metaDesc": "Ranking de calor en directo de Grecia: las ciudades más calurosas, de la llanura de Tesalia a las islas del Egeo y Creta, ordenadas por temperatura y actualizadas cada hora.",
     "leadCity": "{city} alcanza el mayor calor de Grecia ahora mismo, con {value} °C. De la llanura interior de Tesalia a las islas del Egeo y Creta, este ranking en directo enumera las {count} ciudades más calurosas del país, actualizado cada hora.",
     "leadEmpty": "¿Dónde hace más calor en Grecia, en las llanuras interiores o en las islas del Egeo? En cuanto lleguen las lecturas, esta clasificación ordenará por temperatura a Atenas, Salónica, Larisa y más."
+  },
+  "heatwave-hungary": {
+    "title": "Ola de calor en Hungría — Ranking de calor en directo",
+    "label": "Hungría",
+    "metaTitle": "Ola de calor en Hungría — las localidades de la puszta",
+    "metaDesc": "Seguimiento del calor de la puszta: ranking en directo de las mayores ciudades húngaras por temperatura actual, útil para quien trabaja al aire libre, cada hora.",
+    "leadCity": "Por ahora, el registro más alto de toda Hungría son los {value} °C de {city}. El verano en la Gran Llanura funciona así: la puszta se cuece desde el valle del Tisza hasta los arenales del Kiskunság y el Hortobágy, con poca sombra y menos brisa. Este ranking de las {count} ciudades más calurosas del país se redibuja hora a hora.",
+    "leadEmpty": "Szeged, Kecskemét, Szolnok, Debrecen: las grandes localidades del llano se disputan las tardes más calurosas de Hungría. Este ranking lo resolverá por temperatura del aire en cuanto lleguen los primeros valores."
   },
   "heatwave-india": {
     "title": "Ola de calor en la India — Temperaturas en directo",
@@ -471,6 +607,14 @@
     "leadCity": "El lugar más caluroso de México en este momento es {city}, con {value} °C. Desde el desierto de Sonora, en el norte, hasta la depresión del Balsas, este ranking en directo recoge las {count} ciudades más calurosas del país, con actualización horaria.",
     "leadEmpty": "¿Dónde hace más calor en México ahora mismo, en los desiertos del norte o en las tierras bajas del Pacífico? En cuanto lleguen los datos, este ranking en directo ordenará por temperatura a Ciudad de México, Guadalajara, Monterrey, Mexicali y muchas más."
   },
+  "heatwave-moldova": {
+    "title": "Ola de calor en Moldavia — Ranking de calor en directo",
+    "label": "Moldavia",
+    "metaTitle": "Ola de calor en Moldavia — temperaturas en directo",
+    "metaDesc": "Las localidades de Moldavia ordenadas por temperatura del aire en directo, de mayor a menor: una consulta previa a una jornada en los viñedos y campos del Prut.",
+    "leadCity": "La temperatura más alta de Moldavia en esta hora, {value} °C, corresponde a {city}. La estepa de Bugeac, en el extremo sur, se seca y se calienta antes que nada, con el bajo Dniéster poco por detrás, de modo que el norte ocupa el extremo templado de la escala. Las {count} localidades de abajo se ordenan por su última lectura, y las posiciones cambian con cada actualización horaria.",
+    "leadEmpty": "La arbolada comarca de los Codri, en el centro de Moldavia, va uno o dos grados por detrás de los campos abiertos que la rodean, así que Chisináu rara vez encabeza. Cuando empiecen a llegar las mediciones, Bălți, Cahul, Comrat y Soroca se le sumarán en orden de temperatura."
+  },
   "heatwave-morocco": {
     "title": "Ola de calor en Marruecos — Temperaturas en directo",
     "label": "Marruecos",
@@ -486,6 +630,14 @@
     "metaDesc": "Ranking de calor en directo para Namibia: las localidades más calurosas, desde la costa del desierto del Namib hasta el interior del Kalahari, ordenadas por temperatura y actualizadas cada hora.",
     "leadCity": "El lugar más caluroso de Namibia en este momento es {city}, con {value} °C. Entre el desierto del Namib, junto al Atlántico, y el interior del Kalahari, este ranking en directo recoge las {count} localidades más calurosas del país, con actualización horaria.",
     "leadEmpty": "¿Dónde hace más calor en Namibia ahora mismo, en la costa desértica o en el interior del Kalahari? En cuanto lleguen los datos, este ranking en directo ordenará por temperatura a Windhoek, Walvis Bay, Oshakati y muchas más."
+  },
+  "heatwave-north-macedonia": {
+    "title": "Ola de calor en Macedonia del Norte — Ranking en directo",
+    "label": "Macedonia del Norte",
+    "metaTitle": "Calor en Macedonia del Norte — las más calurosas, en directo",
+    "metaDesc": "Dónde toca techo el calor en Macedonia del Norte, en el corredor del Vardar junto a la frontera griega o en la cuenca de Strumica: lista en directo, cada hora.",
+    "leadCity": "El calor se concentra primero en el corredor del Vardar, y hoy lo encabeza {city} con {value} °C. El aire cálido del Egeo remonta el valle pasando Gevgelija y Demir Kapija y se derrama en la cuenca de Strumica, mientras la cordillera Šar y las orillas del lago Ohrid se mantienen bastante más frescas. Aquí figuran las {count} localidades más calurosas del país, hora a hora.",
+    "leadEmpty": "Las tierras bajas del bajo Vardar y la cuenca de Strumica son las que se cuecen: cabe esperar a Gevgelija, Valandovo, Demir Kapija, Kavadarci y Veles cerca de la cabeza en cuanto el ranking en directo tenga datos que ordenar."
   },
   "heatwave-oman": {
     "title": "Ola de calor en Omán — Temperaturas en directo",
@@ -519,6 +671,14 @@
     "leadCity": "El lugar más caluroso de Filipinas en este momento es {city}, con {value} °C. Por las llanuras del centro de Luzón, las Bisayas y Mindanao, este ranking en directo enumera las {count} ciudades más calurosas del país, actualizado cada hora.",
     "leadEmpty": "¿Dónde hace más calor en Filipinas ahora mismo, en las llanuras de Luzón o en Mindanao? En cuanto lleguen las mediciones, este ranking en directo ordenará Manila, Tuguegarao, Cebú, Davao y más por temperatura."
   },
+  "heatwave-poland": {
+    "title": "Ola de calor en Polonia — Temperaturas en directo",
+    "label": "Polonia",
+    "metaTitle": "Ola de calor en Polonia — las ciudades más calurosas",
+    "metaDesc": "El calor de Polonia, hora a hora: las principales ciudades ordenadas por temperatura del aire, de las llanuras occidentales a Mazovia, reordenadas cada hora.",
+    "leadCity": "Ningún punto de Polonia está más caluroso que {city} ahora mismo, con {value} °C. El calor se acumula primero en las llanuras de la Gran Polonia y a lo largo del curso medio del Vístula, donde el llano abierto no le opone nada; esta tabla en directo ordena las {count} ciudades más calurosas del país y se rehace cada hora.",
+    "leadEmpty": "¿Qué ciudad polaca registra hoy más calor, una de la llanura del Warta o una del valle del Vístula? En cuanto lleguen las primeras mediciones, esta tabla en directo ordenará por temperatura a Poznan, Breslavia, Varsovia, Zielona Góra y otras."
+  },
   "heatwave-portugal": {
     "title": "Ola de calor en Portugal — Temperaturas en directo",
     "label": "Portugal",
@@ -535,6 +695,14 @@
     "leadCity": "En estos momentos, {city} encabeza el calor en Catar con {value} °C. De Doha, en la costa del Golfo, al interior desértico, este ranking en directo reúne las {count} ciudades más calurosas del país y se actualiza cada hora.",
     "leadEmpty": "¿Dónde aprieta más el calor en Catar, en la húmeda costa del Golfo o en el interior desértico? Cuando lleguen los datos, este ranking en directo ordenará por temperatura a Doha, Al Rayán, Al Wakra y otras."
   },
+  "heatwave-romania": {
+    "title": "Ola de calor en Rumanía — Temperaturas en directo",
+    "label": "Rumanía",
+    "metaTitle": "Ola de calor en Rumanía — las más calurosas, hora a hora",
+    "metaDesc": "Ranking de calor en directo para Rumanía: el hormigón de Bucarest conserva el calor mucho después de que se enfríen los campos, y aquí se ve dónde queda la capital.",
+    "leadCity": "El termómetro marca {value} °C en {city}, más que en ningún otro punto de Rumanía en esta hora. La culpa es del austru: un viento seco del suroeste que cruza sin obstáculos la llanura de Oltenia y deja que los campos sin sombra se cuezan toda la tarde. A continuación, las {count} ciudades más calurosas, cuyo orden puede cambiar con cada lectura horaria.",
+    "leadEmpty": "Las tardes más duras de Rumanía son las del suroeste, donde la llanura del Banato se extiende plana entre el Mureș y el Timiș sin nada que le dé sombra. Esta página ordenará a Craiova, Drobeta-Turnu Severin, Timișoara, Alexandria y Giurgiu en cuanto cada una informe."
+  },
   "heatwave-russia": {
     "title": "Ola de calor en Rusia — Temperaturas en directo",
     "label": "Rusia",
@@ -550,6 +718,30 @@
     "metaDesc": "Ranking de calor en directo de Arabia Saudí: las ciudades más calurosas, de la costa del mar Rojo al desierto arábigo y Riad, ordenadas por temperatura y actualizadas cada hora.",
     "leadCity": "El lugar más caluroso de Arabia Saudí en este momento es {city}, con {value} °C. Desde la costa del mar Rojo, cruzando el desierto arábigo hasta Riad, este ranking en vivo recoge las {count} ciudades más calurosas del reino, con refresco horario.",
     "leadEmpty": "¿Dónde hace más calor en Arabia Saudí, en la costa del mar Rojo o en el interior desértico? Cuando lleguen los datos, este ranking ordenará por temperatura a Riad, Yeda, La Meca y otras."
+  },
+  "heatwave-serbia": {
+    "title": "Ola de calor en Serbia — Temperaturas en directo",
+    "label": "Serbia",
+    "metaTitle": "Ola de calor en Serbia — las ciudades más calurosas",
+    "metaDesc": "Una página de calor para agricultores, conductores y quien trabaje al aire libre en Serbia: ciudades ordenadas por temperatura del aire, con la lista rehecha cada hora.",
+    "leadCity": "{city} es la ciudad más calurosa de Serbia en esta hora, con {value} °C. La llanura panónica de Voivodina se calienta primero, y el resguardado valle del Gran Morava conserva ese calor hasta bien entrada la tarde, de modo que ambas suelen turnarse en cabeza. Las {count} ciudades se ordenan por temperatura actual del aire, con actualización horaria.",
+    "leadEmpty": "¿Se asienta hoy el calor serbio en la llanura del Banato o en el corredor del Danubio? En cuanto lleguen las primeras mediciones, este ranking en directo ordenará por temperatura a Novi Sad, Zrenjanin, Smederevo, Kragujevac y Niš."
+  },
+  "heatwave-slovakia": {
+    "title": "Ola de calor en Eslovaquia — Temperaturas en directo",
+    "label": "Eslovaquia",
+    "metaTitle": "Ola de calor en Eslovaquia — dónde aprieta más hoy",
+    "metaDesc": "Temperaturas en directo de las mayores ciudades de Eslovaquia, del Žitný ostrov y el valle del Váh a la cuenca del Hornád, con el orden actualizado cada hora.",
+    "leadCity": "El ranking de calor de Eslovaquia lo abre {city}, con {value} °C. La Llanura Danubiana en torno a Hurbanovo y Komárno suele calentarse primero, con la Llanura de Eslovaquia Oriental, junto al Bodrog, poco por detrás. Solo la temperatura del aire decide el orden de las {count} ciudades eslovacas de abajo, y vuelve a fijarse cada hora.",
+    "leadEmpty": "El calor en Eslovaquia es cosa del sur: la llanura de Podunajsko en el oeste, los llanos de Zemplín en el este. En cuanto se publiquen los primeros valores de la hora, Nitra, Nové Zámky, Trnava, Michalovce y Bratislava quedarán ordenadas de mayor a menor."
+  },
+  "heatwave-slovenia": {
+    "title": "Ola de calor en Eslovenia — Las más calurosas en directo",
+    "label": "Eslovenia",
+    "metaTitle": "Cuánto calor hace en Eslovenia — ranking en directo",
+    "metaDesc": "El calor esloveno, zona a zona: la llanura de Prekmurje y el bajo Sava suelen ir en cabeza y los valles alpinos en cola, con reordenación una vez por hora.",
+    "leadCity": "La punta de calor de Eslovenia está en {city}, con {value} °C. El borde panónico en torno al Mura y el Drava se calienta primero, y la hundida cuenca de Bela krajina, en el sureste, rara vez queda lejos; la tabla de abajo recoge las {count} localidades más calurosas de Eslovenia, y el orden se redibuja cada hora.",
+    "leadEmpty": "En verano, el este panónico de Eslovenia suele superar en varios grados al noroeste alpino. Con las primeras mediciones, la lista ordenará por temperatura a Murska Sobota, Ptuj, Novo mesto, Maribor y Liubliana."
   },
   "heatwave-south-africa": {
     "title": "Ola de calor en Sudáfrica — Temperaturas en directo",
@@ -614,6 +806,14 @@
     "metaDesc": "Ranking de calor en directo para el Reino Unido: las ciudades más calurosas, desde el sureste de Inglaterra hacia el norte, ordenadas por temperatura y actualizadas cada hora.",
     "leadCity": "El lugar más caluroso del Reino Unido en este momento es {city}, con {value} °C. Desde el sureste de Inglaterra —donde el calor británico alcanza su punto álgido— y hacia el norte del país, este ranking en directo recoge las {count} ciudades más calurosas, con actualización horaria.",
     "leadEmpty": "¿Dónde hace más calor en el Reino Unido ahora mismo, en el sureste o en las Midlands? En cuanto lleguen los datos, este ranking en directo ordenará por temperatura a Londres, Birmingham, Mánchester, Cardiff y muchas más."
+  },
+  "heatwave-ukraine": {
+    "title": "Calor en Ucrania — Ranking de temperaturas en directo",
+    "label": "Ucrania",
+    "metaTitle": "Ola de calor en Ucrania — dónde arde más la estepa",
+    "metaDesc": "La estepa del sur, las ciudades del Dniéper y los bosques del norte de Ucrania, comparados y ordenados por temperatura del aire, de mayor a menor, cada hora.",
+    "leadCity": "{city} encabeza el ranking de calor de Ucrania con {value} °C. La estepa meridional entre el bajo Dniéper y el mar Negro se caldea antes que ninguna otra zona, y el seco sujovéi que sopla desde las llanuras puede empujar los termómetros aún más arriba; esta lista en directo recoge las {count} ciudades más calurosas del país, reordenada cada hora.",
+    "leadEmpty": "El calor ucraniano se instala en la estepa del sur mucho antes de alcanzar los bosques del norte. Con las primeras mediciones, la lista de abajo situará por temperatura a Jersón, Mikolaiv, Odesa y Zaporiyia."
   },
   "heatwave-usa": {
     "title": "Ola de calor en EE. UU. — Temperaturas en directo",
@@ -711,6 +911,14 @@
     "leadCity": "El lugar más bochornoso de Estados Unidos en este momento es {city}, con un punto de rocío de {value} °C. Desde la costa del Golfo hasta el húmedo Medio Oeste, este ranking en directo enumera las {count} ciudades donde el aire resulta más sofocante, actualizado cada hora.",
     "leadEmpty": "¿Dónde hay más bochorno en Estados Unidos ahora mismo, en la costa del Golfo o en el Medio Oeste? En cuanto lleguen las mediciones, este ranking en directo ordenará Houston, Nueva Orleans, Miami, Chicago y más por punto de rocío."
   },
+  "pollen-belgium": {
+    "title": "Polen en Bélgica — Ranking de recuentos en directo",
+    "label": "Bélgica",
+    "metaTitle": "Polen en Bélgica — los recuentos más altos por ciudad",
+    "metaDesc": "Para quienes sufren fiebre del heno en Bélgica: carga de polen en directo ciudad a ciudad, con el pico de abedul o de gramíneas a la vista, actualizada cada hora.",
+    "leadCity": "{city} soporta ahora mismo la mayor carga de polen de Bélgica: {value} granos/m³. Los culpables habituales son el abedul y las gramíneas, que llegan desde las tierras de labor del Condroz y los prados del valle del Sambre antes de que los bosques de las Ardenas aporten lo suyo. Los recuentos de las {count} ciudades se recalculan cada hora.",
+    "leadEmpty": "¿Hay más polen en las ciudades o en pleno campo? En cuanto lleguen los primeros recuentos, Namur, Charleroi, Mons, Lovaina y otras quedarán ordenadas de mayor a menor carga."
+  },
   "pollen-france": {
     "title": "Polen en Francia — Ranking de alergias en directo",
     "label": "Francia",
@@ -743,6 +951,14 @@
     "leadCity": "La mayor carga de polen de Estados Unidos en este momento se registra en {city}, con {value} grains/m³. Mientras el polen de árboles, gramíneas y ambrosía alcanza su pico del sur al Medio Oeste, este ranking en directo enumera las {count} ciudades con el peor polen, actualizado cada hora.",
     "leadEmpty": "¿Dónde es peor el polen en Estados Unidos ahora mismo, en el sur o en el Medio Oeste? En cuanto lleguen las mediciones, este ranking en directo ordenará Atlanta, Dallas, Houston, Kansas City y más por recuento de polen."
   },
+  "sea-temperature-bulgaria": {
+    "title": "Temperatura del mar en Bulgaria — Ranking en directo",
+    "label": "Bulgaria",
+    "metaTitle": "Baño en el mar Negro — la costa búlgara en directo",
+    "metaDesc": "Temperatura del mar en las playas búlgaras del mar Negro, de Balchik en el norte a Sozopol y el litoral de Strandzha, de mayor a menor y con lecturas cada hora.",
+    "leadCity": "En la costa búlgara el mar está hoy más cálido en {city}: {value} °C. De las bahías resguardadas bajo el cabo Kaliakra a las largas playas del golfo de Burgas, este ranking en directo cubre las {count} ciudades costeras del país y su agua de baño, actualizado hora a hora.",
+    "leadEmpty": "El agua de baño del mar Negro se calienta despacio durante la primavera y conserva el calor hasta bien entrado septiembre. En cuanto haya mediciones, esta página ordenará por temperatura del mar a Varna, Burgas, Nesebar, Pomorie y Primorsko."
+  },
   "sea-temperature-croatia": {
     "title": "Temperatura del mar en Croacia — Ranking en directo",
     "label": "Croacia",
@@ -750,6 +966,14 @@
     "metaDesc": "Ranking de temperatura del mar en directo para Croacia: dónde el agua de baño del Adriático está más cálida ahora mismo, desde Istria hasta Dalmacia, actualizado cada hora.",
     "leadCity": "El agua de baño más cálida de Croacia en este momento está en {city}, a {value}°C. A lo largo del Adriático, de Istria a Dalmacia, este ranking en directo enumera los {count} puntos costeros con el mar más cálido, actualizado cada hora.",
     "leadEmpty": "¿Dónde está más cálido el mar en Croacia ahora mismo, en Istria o en Dalmacia? En cuanto lleguen las mediciones, este ranking en directo ordenará Split, Dubrovnik, Zadar, Rijeka y más por temperatura del mar."
+  },
+  "sea-temperature-cyprus": {
+    "title": "Temperatura del mar en Chipre — Ranking en directo",
+    "label": "Chipre",
+    "metaTitle": "Temperatura del mar en Chipre — el agua más cálida",
+    "metaDesc": "Ranking en directo de la temperatura del mar en Chipre: cuánto marca el Mediterráneo en cada zona de baño, del litoral sur a las bahías del oeste, cada hora.",
+    "leadCity": "El Mediterráneo está más cálido frente a {city}, a {value} °C. El agua de baño del resguardado litoral sur suele conservar el calor durante más tiempo, mientras el meltemi del norte puede remover las bahías expuestas hacia Chrysochou; aquí se ordenan {count} localidades costeras, con reordenación cada hora.",
+    "leadEmpty": "¿Cómo de cálido está hoy el Mediterráneo en Chipre, en los destinos del sur o en las bahías del oeste? En cuanto lleguen las primeras mediciones, este ranking situará a Limasol, Lárnaca, Ayia Napa, Protaras y Pafos por temperatura del mar."
   },
   "sea-temperature-greece": {
     "title": "Temperatura del mar en Grecia — Ranking en directo",
@@ -823,6 +1047,22 @@
     "leadCity": "La mayor cantidad de nieve fresca de Noruega en este momento se registra en {city}, con {value} cm previstos para la próxima semana. Desde las montañas occidentales hasta el extremo norte, este ranking en directo recoge las {count} localidades más nevadas del país, con actualización horaria.",
     "leadEmpty": "¿Dónde nieva más en Noruega ahora mismo, en las montañas o en el norte? En cuanto lleguen los datos, este ranking en directo ordenará por nieve fresca a Tromsø, Lillehammer, Bodø, Røros y muchas más."
   },
+  "snow-poland": {
+    "title": "Nieve fresca en Polonia — Ranking en directo",
+    "label": "Polonia",
+    "metaTitle": "Previsión de nieve en Polonia — dónde nevará más",
+    "metaDesc": "Previsión de nieve fresca a siete días para Polonia, con las ciudades ordenadas por la nieve nueva esperada, de mayor a menor, y cifras revisadas cada hora.",
+    "leadCity": "En los próximos siete días, {city} recibirá la mayor nevada fresca de Polonia: {value} cm. La mayor parte cae en el reborde cárpatico del Podhale y en los Beskides, en la cresta de los Karkonosze, en los Sudetes, y en la región lacustre de Suwałki; aquí se ordenan {count} ciudades, con actualización horaria.",
+    "leadEmpty": "¿Dónde caerá esta semana la nieve fresca más abundante de Polonia, en los Beskides, en los Karkonosze o en torno a los lagos de Suwałki? Cuando cargue la previsión, esta tabla ordenará a Zakopane, Bielsko-Biała, Jelenia Góra, Suwałki y más por nieve esperada."
+  },
+  "snow-romania": {
+    "title": "Nieve fresca en Rumanía — Previsión a 7 días en directo",
+    "label": "Rumanía",
+    "metaTitle": "Nieve fresca en Rumanía — las mayores nevadas de la semana",
+    "metaDesc": "Perspectiva de nieve fresca a siete días para Rumanía, con las ciudades que esperan las mayores nevadas, del arco de los Cárpatos a la meseta moldava, cada hora.",
+    "leadCity": "La mayor nevada de la próxima semana en Rumanía va camino de {city}: {value} cm. De las crestas de Făgăraș y Rodna a las colinas de Bucovina y la depresión de Transilvania, esta previsión ordena las {count} ciudades que esperan más nieve fresca, con actualización horaria.",
+    "leadEmpty": "Esta página se llenará en cuanto carguen las previsiones a siete días y ordenará a Brașov, Miercurea Ciuc, Sibiu, Suceava y Baia Mare según el espesor de nieve fresca esperado para la semana que viene."
+  },
   "snow-russia": {
     "title": "Nieve fresca en Rusia — Ranking en directo",
     "label": "Rusia",
@@ -830,6 +1070,22 @@
     "metaDesc": "Ranking de nieve en directo para Rusia: dónde cae más nieve fresca ahora mismo, desde la llanura europea hasta Siberia, actualizado cada hora.",
     "leadCity": "La mayor cantidad de nieve fresca de Rusia en este momento está en {city}, con {value} cm previstos durante la próxima semana. Desde la llanura europea hasta los Urales y Siberia, este ranking en directo enumera las {count} ciudades con más nieve del país, actualizado cada hora.",
     "leadEmpty": "¿Dónde nieva más en Rusia ahora mismo, en la llanura europea o en Siberia? En cuanto lleguen las mediciones, este ranking en directo ordenará Moscú, Ekaterimburgo, Novosibirsk, Múrmansk y más por nieve fresca."
+  },
+  "snow-slovakia": {
+    "title": "Nieve fresca en Eslovaquia — Ranking en directo",
+    "label": "Eslovaquia",
+    "metaTitle": "Nieve en Eslovaquia — qué localidades esperan más",
+    "metaDesc": "Nieve fresca prevista en Eslovaquia para los próximos siete días, de los Altos Tatras y Orava a las localidades de Spiš y Liptov, con totales recalculados cada hora.",
+    "leadCity": "La semana que viene deja en {city} la mayor nevada fresca del país: {value} cm. El flujo del norte amontona la nieve en la Malá Fatra y los Bajos Tatras antes de que al valle del Hron le llegue su parte. Esta previsión a siete días ordena las {count} ciudades más nevadas de Eslovaquia, con el orden recalculado cada hora.",
+    "leadEmpty": "Aún no se ha registrado nieve para la semana que viene. Cuando se complete la previsión, esta tabla situará a Poprad, Ružomberok, Banská Bystrica, Žilina y Martin según la nieve fresca prevista para los próximos siete días."
+  },
+  "snow-slovenia": {
+    "title": "Nevadas en Eslovenia — Ranking de nieve en directo",
+    "label": "Eslovenia",
+    "metaTitle": "Nieve en Eslovenia — siete días, ordenados en directo",
+    "metaDesc": "La nieve que se espera en Eslovenia durante la próxima semana, de los Karavanke y el Pohorje a las tierras altas de Notranjska, con el ranking actualizado cada hora.",
+    "leadCity": "Se prevén {value} cm de nieve fresca en {city} para los próximos siete días, más que en ningún otro punto de Eslovenia. El aire húmedo del Adriático choca contra los Alpes Julianos y los Alpes de Kamnik-Savinja, mientras la burja barre el borde del Karst; abajo figuran las {count} localidades más nevadas, en una lista que se refresca cada hora.",
+    "leadEmpty": "Cuánta nieve cae aquí lo decide la altitud: las localidades de valle pueden quedarse limpias mientras las crestas de encima se llenan. El ranking se completará conforme lleguen las previsiones y situará a Jesenice, Kranj, Škofja Loka, Velenje y Celje por nevada esperada."
   },
   "snow-sweden": {
     "title": "Nieve fresca en Suecia — Ranking en directo",
@@ -863,6 +1119,22 @@
     "leadCity": "El lugar más ventoso de Australia en este momento es {city}, con {value} km/h. Mientras las borrascas de la costa este y los ciclones tropicales atraviesan el país, este ranking en directo enumera las {count} ciudades más ventosas del país, actualizado cada hora.",
     "leadEmpty": "¿Cómo de tormentosa está Australia ahora mismo, en el norte tropical o en la costa sur? En cuanto lleguen las mediciones, este ranking en directo ordenará Cairns, Darwin, Melbourne, Hobart y más por velocidad del viento."
   },
+  "storm-belgium": {
+    "title": "Tormentas en Bélgica — Velocidad del viento en directo",
+    "label": "Bélgica",
+    "metaTitle": "Tormentas en Bélgica — dónde sopla más fuerte ahora",
+    "metaDesc": "El viento en Bélgica como medición y no como pronóstico: la velocidad actual en cada ciudad clasificada, de mayor a menor, con actualización cada hora.",
+    "leadCity": "Ordenadas por velocidad del viento, las {count} ciudades de Bélgica empiezan por {city}, con {value} km/h. Los golpes más duros llegan con las borrascas que se deslizan por el sur del mar del Norte; el viento remonta después tierra adentro por el Escalda, y la desnuda meseta de las Altas Fagnes no tiene con qué pararlo. Cada hora se vuelve a construir la lista.",
+    "leadEmpty": "Este ranking espera las primeras mediciones de viento. Cuando lleguen, Ostende, Brujas, Gante y Bruselas ocuparán su lugar por velocidad, con la expuesta costa del mar del Norte normalmente por delante del interior resguardado."
+  },
+  "storm-czechia": {
+    "title": "Tormentas en Chequia — Ranking de viento en directo",
+    "label": "Chequia",
+    "metaTitle": "Tormentas en Chequia — dónde son más fuertes las rachas",
+    "metaDesc": "Viento en directo en Chequia: las borrascas atlánticas entran sobre la Selva de Bohemia y los Montes de los Gigantes, y las velocidades urbanas se recalculan cada hora.",
+    "leadCity": "El viento sopla ahora con más fuerza en {city}: {value} km/h. Los terrenos expuestos son los primeros en notarlo: el reborde de los Montes Metálicos sobre la cuenca del norte de Bohemia, las crestas de los Jeseníky y las llanuras abiertas que quedan entre unos y otras. Estas son las {count} ciudades más ventosas; el orden cambia con cada actualización horaria.",
+    "leadEmpty": "Las velocidades del viento aún no han llegado. Cuando lo hagan, Praga, Pilsen, Ústí nad Labem, Liberec y Hradec Králové quedarán ordenadas de mayor a menor viento, con las poblaciones de cresta normalmente bien arriba."
+  },
   "storm-france": {
     "title": "Tormentas en Francia — Viento y lluvia en directo",
     "label": "Francia",
@@ -878,6 +1150,14 @@
     "metaDesc": "Ranking de viento en directo para Grecia: las ciudades más ventosas mientras el meltemi ruge por el Egeo, actualizado cada hora.",
     "leadCity": "El lugar más ventoso de Grecia en este momento es {city}, con {value} km/h. Mientras el meltemi ruge por el Egeo y las Cícladas, este ranking en directo enumera las {count} ciudades más ventosas del país, actualizado cada hora.",
     "leadEmpty": "¿Cómo de tormentosa está Grecia ahora mismo, en las islas del Egeo o en la península? En cuanto lleguen las mediciones, este ranking en directo ordenará Atenas, Míconos, Heraclión, Rodas y más por velocidad del viento."
+  },
+  "storm-hungary": {
+    "title": "Tormentas en Hungría — Ranking de viento en directo",
+    "label": "Hungría",
+    "metaTitle": "Tormentas en Hungría — las más ventosas, hora a hora",
+    "metaDesc": "Dónde muerde más el viento en Hungría: cada gran ciudad ordenada por velocidad actual, de los montes Mátra al Danubio, con reordenación cada hora.",
+    "leadCity": "{value} km/h en {city}: en esta hora no hay lugar más ventoso en Hungría. Los vientos del noroeste se cuelan por el corredor del Danubio hacia la Pequeña Llanura, y las balizas de aviso de tormenta del lago Balatón se encienden cuando las líneas de turbonada cruzan los montes Bakony. Las {count} ciudades se revisan y reordenan cada hora.",
+    "leadEmpty": "De momento está vacío: los anemómetros no han informado. Cuando lo hagan, Győr, Sopron, Siófok, Budapest y otras se alinearán por velocidad del viento, y el noroeste llano del país suele ocupar los primeros puestos."
   },
   "storm-iceland": {
     "title": "Tormentas en Islandia — Viento y lluvia en directo",
@@ -927,6 +1207,14 @@
     "leadCity": "El lugar más ventoso de Noruega en este momento es {city}, con {value} km/h. Cuando los temporales atlánticos golpean la costa occidental y las montañas, este ranking en directo recoge las {count} localidades más ventosas del país, con actualización horaria.",
     "leadEmpty": "¿Qué grado de temporal hay en Noruega ahora mismo, en la costa occidental o en las montañas? En cuanto lleguen los datos, este ranking en directo ordenará por velocidad del viento a Bergen, Ålesund, Bodø, Stavanger y muchas más."
   },
+  "storm-poland": {
+    "title": "Tormentas en Polonia — Velocidad del viento en directo",
+    "label": "Polonia",
+    "metaTitle": "Tormentas en Polonia — del Báltico a los Tatras",
+    "metaDesc": "Vigilancia del viento en Polonia: puertos bálticos, costa de Pomerania y estribaciones de montaña comparados ciudad a ciudad, con el viento más fuerte siempre arriba.",
+    "leadCity": "Las rachas tocan techo en {city}: {value} km/h. Los golpes más duros de Polonia suelen llegar del Báltico, encajonados junto a la península de Hel hacia la bahía de Gdansk, mientras el halny se descuelga por la vertiente norte de los Tatras; aquí se ordenan las {count} ciudades más ventosas del país, con actualización horaria.",
+    "leadEmpty": "¿Sopla ahora el viento más fuerte en la costa de Pomerania o baja el halny de los Tatras? En cuanto empiecen a llegar las mediciones, este ranking ordenará por velocidad del viento a Gdansk, Szczecin, Gdynia, Koszalin y más."
+  },
   "storm-portugal": {
     "title": "Tormentas en Portugal — Viento y lluvia en directo",
     "label": "Portugal",
@@ -934,6 +1222,14 @@
     "metaDesc": "Ranking de viento en directo para Portugal: las ciudades más ventosas mientras los sistemas atlánticos barren la costa, del norte al Algarve, actualizado cada hora.",
     "leadCity": "El lugar más ventoso de Portugal en este momento es {city}, con {value} km/h. Mientras los sistemas atlánticos irrumpen por la costa del norte al Algarve, este ranking en directo enumera las {count} ciudades más ventosas del país, actualizado cada hora.",
     "leadEmpty": "¿Cómo de tormentoso está Portugal ahora mismo, en el norte atlántico o en el Algarve? En cuanto lleguen las mediciones, este ranking en directo ordenará Oporto, Lisboa, Sagres, Faro y más por velocidad del viento."
+  },
+  "storm-romania": {
+    "title": "Tormentas en Rumanía — Velocidad del viento en directo",
+    "label": "Rumanía",
+    "metaTitle": "Tormentas en Rumanía — las ciudades más ventosas",
+    "metaDesc": "Cuando se instala el crivăț, la costa del mar Negro y las llanuras del este de Rumanía son las primeras en notarlo: ranking de viento en directo, hora a hora.",
+    "leadCity": "A {value} km/h, {city} encabeza el ranking de viento de Rumanía. Aquí lo peor se lo llevan los terrenos expuestos: la estepa del Bărăgan, la meseta de Dobruja y las bocas llanas del delta del Danubio, donde nada frena un viento del este. Las {count} ciudades más ventosas, reordenadas cada hora en punto.",
+    "leadEmpty": "El crivăț es el viento invernal de Rumanía: entra del noreste sobre la llanura de Moldavia y coge fuerza donde el Siret se une al Danubio. Cuando lleguen las velocidades, esta página ordenará a Constanța, Tulcea, Galați, Brăila y Buzău, la más ventosa primero."
   },
   "storm-spain": {
     "title": "Tormentas en España — Viento y lluvia en directo",
@@ -950,6 +1246,14 @@
     "metaDesc": "Ranking de viento en directo para el Reino Unido: las ciudades más ventosas al paso de las borrascas atlánticas, desde la expuesta costa oeste hacia el interior, actualizado cada hora.",
     "leadCity": "El lugar más ventoso del Reino Unido en este momento es {city}, con {value} km/h. Cuando las borrascas atlánticas irrumpen desde el oeste, este ranking en directo recoge las {count} ciudades más ventosas del país, con actualización horaria.",
     "leadEmpty": "¿Qué grado de temporal hay en el Reino Unido ahora mismo, en la expuesta costa oeste o en el interior? En cuanto lleguen los datos, este ranking en directo ordenará por velocidad del viento a Glasgow, Belfast, Plymouth, Aberdeen y muchas más."
+  },
+  "storm-ukraine": {
+    "title": "Tormentas en Ucrania — Viento y lluvia en directo",
+    "label": "Ucrania",
+    "metaTitle": "Tormentas en Ucrania — las ciudades con más viento",
+    "metaDesc": "Ranking de viento en directo para Ucrania: qué ciudades reciben las rachas más fuertes, del litoral de Azov a la llanura de Járkiv, con las más ventosas arriba.",
+    "leadCity": "Un viento de {value} km/h coloca a {city} a la cabeza del ranking de temporales de Ucrania. Poco hay que se lo impida: la estepa abierta, los anchos embalses del Dniéper y la orilla baja del mar de Azov lo dejan correr, y los temporales de otoño amontonan el agua en los bajíos de Azov; {count} ciudades, actualizadas una vez por hora.",
+    "leadEmpty": "Los temporales ucranianos corren sin freno por la estepa abierta, sobre los embalses del Dniéper y a lo largo de la orilla baja del mar de Azov. En cuanto informen los anemómetros, esta tabla alineará por velocidad del viento a Járkiv, Dnipró, Poltava y Vínnytsia."
   },
   "sunshine-hours-australia": {
     "title": "Horas de sol en Australia — Ranking en directo",

@@ -1,4 +1,12 @@
 {
+  "air-quality-bosnia-herzegovina": {
+    "title": "Oro kokybė Bosnijoje ir Hercegovinoje — tiesioginis AQI",
+    "label": "Bosnija ir Hercegovina",
+    "metaTitle": "Oro kokybė Bosnijoje ir Hercegovinoje — prasčiausias oras",
+    "metaDesc": "Tiesioginis JAV AQI reitingas Bosnijai ir Hercegovinai, kur žiemos inversijos Bosnos ir Miliackos slėniuose nulemia, kuriam miestui kvėpuoti sunkiausia, valanda po valandos.",
+    "leadCity": "Sunkiausiai šią valandą kvėpuojama Bosnijos ir Hercegovinos mieste {city}, kur JAV AQI siekia {value}. Šaltas oras susigula siauruose šalies slėniuose ir uždaro juos ne vienai dienai, po dangčiu palikdamas malkų ir anglių krosnių dūmus, Tuzlos bei Kakanio elektrines ir metalurgijos transportą. Šioje lentelėje — {count} miestai, ji perbraižoma kas valandą.",
+    "leadEmpty": "Sarajevo inversija yra garsiausiai žinomi šalies oro spąstai, tačiau Zenica, Kakanis, Lukavacas ir Tuzla neretai išmatuoja dar prasčiau. Vos jutikliams pranešus, šis puslapis surikiuos juos pagal JAV AQI, nešvariausias oras viršuje."
+  },
   "air-quality-china": {
     "title": "Oro kokybė Kinijoje — tiesioginis AQI reitingas",
     "label": "Kinija",
@@ -6,6 +14,14 @@
     "metaDesc": "Tiesioginis oro kokybės reitingas Kinijai: miestai su prasčiausiu oru pagal JAV AQI, nuo Šiaurės Kinijos lygumos į išorę, atnaujinamas kas valandą.",
     "leadCity": "Šiuo metu prasčiausias oras Kinijoje — mieste {city}, kur JAV AQI {value}. Nuo Šiaurės Kinijos lygumos iki pramoninio šalies branduolio šis tiesioginis reitingas išvardija {count} labiausiai užterštus šalies miestus ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur dabar Kinijoje oras prasčiausias — Šiaurės Kinijos lygumoje ar pramoniniuose rytuose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal JAV AQI surikiuos Pekiną, Šanchajų, Čengdu, Šidziačuangą ir kitus."
+  },
+  "air-quality-czechia": {
+    "title": "Oro kokybė Čekijoje — tiesioginis AQI reitingas",
+    "label": "Čekija",
+    "metaTitle": "Oro kokybė Čekijoje — prasčiausias AQI šiuo metu",
+    "metaDesc": "Tiesioginis JAV AQI reitingas Čekijai, skirtas visiems, kas gyvena pavėjui nuo Ostravos–Karvinos pramonės juostos arba po žiemos inversija, su nauju rodmeniu kas valandą.",
+    "leadCity": "Prasčiausias oras Čekijoje šią valandą — mieste {city}, kur JAV AQI siekia {value}. Vaizdas pažįstamas: Ostravos baseine po žiemos inversija užstrigęs šaltas oras, po juo — kokso krosnys ir metalurgijos gamyklos, o miesteliuose kūrenamos kietojo kuro krosnys. Čia surikiuoti visi {count} miestai; reitingas atnaujinamas kartą per valandą.",
+    "leadEmpty": "Kol nepasirodė pirmosios indekso reikšmės, šiam puslapiui nėra ko rikiuoti. Kai stotys praneš duomenis, Ostrava, Karvina, Havyržovas, Frydek Mystekas ir Tržinecas išsidėstys eile, prasčiausias oras viršuje."
   },
   "air-quality-egypt": {
     "title": "Oro kokybė Egipte — tiesioginis AQI reitingas",
@@ -47,6 +63,14 @@
     "leadCity": "Šiuo metu prasčiausias oras Meksikoje yra {city}, kur JAV AQI {value}. Nuo aukštikalnių Meksikos slėnio iki pramoninio Bacho šis tiesioginis reitingas išvardija {count} labiausiai užterštus šalies miestus ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur šiuo metu Meksikoje oras prasčiausias — Meksikos slėnyje ar Bache? Kai pasirodys matavimai, šis tiesioginis reitingas pagal JAV AQI surikiuos Meksiko miestą, Toluką, Gvadalacharą, Monterėjų ir kitus."
   },
+  "air-quality-north-macedonia": {
+    "title": "Oro kokybė Šiaurės Makedonijoje — tiesioginis AQI",
+    "label": "Šiaurės Makedonija",
+    "metaTitle": "Oro kokybė Šiaurės Makedonijoje — prasčiausias oras tiesiogiai",
+    "metaDesc": "Malkinės krosnys, senstantis automobilių parkas ir lignito deginimas lemia Šiaurės Makedonijos žiemos orą: šis puslapis rikiuoja šalies miestus pagal JAV AQI kas valandą.",
+    "leadCity": "Ten, kur kalnai suspaudžia slėnį, oras nustoja judėti: {city} dabar rodo {value} JAV AQI — aukščiausią Šiaurės Makedonijoje. Skopjės slėnis, Pologo slėnis ties Tetovu ir Pelagonijos lyguma veikia kaip dubenys, kuriuose ramios žiemos dienos dūmai lieka stovėti. Čia lyginami {count} miestai, o kiekviena nauja valanda eilę nustato iš naujo.",
+    "leadEmpty": "Nuo lapkričio iki vasario Tetovas, Skopjė, Bitola, Kičevas ir Kumanovas keičiasi vietomis šalies smogo lentelės viršuje. Atėjus pirmiesiems matavimams, šis puslapis surikiuos juos pagal JAV AQI."
+  },
   "air-quality-pakistan": {
     "title": "Oro kokybė Pakistane — tiesioginis AQI reitingas",
     "label": "Pakistanas",
@@ -54,6 +78,22 @@
     "metaDesc": "Tiesioginis oro kokybės reitingas Pakistanui: miestai su prasčiausiu oru pagal JAV AQI, nuo Pandžabo smogo juostos į išorę, atnaujinamas kas valandą.",
     "leadCity": "Šiuo metu prasčiausias oras Pakistane — mieste {city}, kur JAV AQI {value}. Pandžabo smogo juostoje ir didžiuosiuose miestuose šis tiesioginis reitingas išvardija {count} labiausiai užterštus šalies miestus ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur dabar Pakistane oras prasčiausias — Lahore ir Pandžabe ar kitur? Kai pasirodys matavimai, šis tiesioginis reitingas pagal JAV AQI surikiuos Lahorą, Karačį, Faisalabadą, Pešavarą ir kitus."
+  },
+  "air-quality-poland": {
+    "title": "Oro kokybė Lenkijoje — tiesioginis AQI reitingas",
+    "label": "Lenkija",
+    "metaTitle": "Smogas Lenkijoje — prasčiausias oras valanda po valandos",
+    "metaDesc": "Pažiūrėkite, kur Lenkijoje oras šiandien kenksmingiausias: miestai įvertinti pagal JAV AQI skalę, prasčiausi pirma, su visu šildymo sezono smogu ir atnaujinama kas valandą.",
+    "leadCity": "Kai JAV AQI siekia {value}, prasčiausiu oru Lenkijoje kvėpuoja {city}. Daugiausia žalos padaro senose namų krosnyse deginamos anglys ir malkos, kurias žiemos inversijos prislegia prie žemės Silezijos baseine ir Krokuvos dauboje prie Vyslos; čia surikiuoti {count} miestai, o eilė kas valandą nauja.",
+    "leadEmpty": "Lenkijos smogas telkiasi ten, kur susitinka anglimis kūrenamos krosnys ir ramus žiemos oras: Silezijos aglomeracijoje ir slėnyje įsitaisiusioje Krokuvoje. Vos pasirodžius duomenims, žemiau esantis reitingas pagal JAV AQI išrikiuos Krokuvą, Katovicus, Rybniką ir Zabžę."
+  },
+  "air-quality-serbia": {
+    "title": "Oro kokybė Serbijoje — tiesioginis AQI reitingas",
+    "label": "Serbija",
+    "metaTitle": "Oro kokybė Serbijoje — labiausiai užteršti miestai tiesiogiai",
+    "metaDesc": "Serbijos smogas reitingo pavidalu: anglimis ir malkomis kūrenami namai, slėnių inversijos ir Kolubaros lignito baseinas kelia JAV AQI aukščiausiai, rikiuojama kas valandą.",
+    "leadCity": "Nešvariausias oras Serbijoje šiuo metu kybo virš miesto {city}, kur JAV AQI siekia {value}. Miglą maitina namų krosnys, Belgrado transporto srautai ir Kolubaros baseino elektrinės, o ramiomis žiemos naktimis Timoko ir Vakarų Moravos slėniai ją prispaudžia prie žemės. Žemiau esantys {count} miestai perrikiuojami kas valandą.",
+    "leadEmpty": "Belgradas, Valjevas, Užicė, Boras ir Pančevas pakaitomis atsiduria Serbijos taršos lentelės viršuje, ypač bevėjėmis šildymo sezono naktimis. Gavęs pirmuosius matavimus, šis puslapis surikiuos juos pagal JAV AQI."
   },
   "air-quality-thailand": {
     "title": "Oro kokybė Tailande — tiesioginis AQI reitingas",
@@ -79,6 +119,14 @@
     "leadCity": "Šiuo metu prasčiausias oras JAV — mieste {city}, kur JAV AQI {value}. Nesvarbu, ar tai vasaros smogas, ar atslenkantys miškų gaisrų dūmai, šis tiesioginis reitingas išvardija {count} labiausiai užterštus šalies miestus ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur dabar JAV oras prasčiausias — Kalifornijos smogas ar miškų gaisrų dūmai šalies gilumoje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal JAV AQI surikiuos Los Andželą, Fresną, Finiksą, Niujorką ir kitus."
   },
+  "cold-snap-belarus": {
+    "title": "Šalčio banga Baltarusijoje — šalčiausi miestai tiesiogiai",
+    "label": "Baltarusija",
+    "metaTitle": "Šalčio banga Baltarusijoje — tiesioginis temperatūrų reitingas",
+    "metaDesc": "Baltarusija neturi jūros, kuri sušvelnintų šalčius: ši tiesioginė lentelė rikiuoja miestus pagal dabartinę temperatūrą, šalčiausi viršuje, ir atnaujinama valanda po valandos.",
+    "leadCity": "Žemiausia temperatūra Baltarusijoje šiuo metu — {city}, {value} °C. Giliai žemyno viduje šalis atvėsta nuo šiaurės ežerynų per Dniepro baseiną iki Pripetės pelkių Polesėje, o Baltarusijos gūbrys šalies vidurį pakelia aukščiau ir dar labiau atšaldo. Surikiuoti {count} miestai, ir kiekviena valanda atneša naują eilę.",
+    "leadEmpty": "Kuris Baltarusijos miestas šią valandą laiko žemiausią šalies rodmenį? Kai ateis pirmieji stebėjimai, ši lentelė surikiuos Minską, Vitebską, Gomelį, Mogiliovą ir Brestą, žemiausia temperatūra viršuje."
+  },
   "cold-snap-canada": {
     "title": "Šalčio banga Kanadoje — tiesioginės temperatūros",
     "label": "Kanada",
@@ -86,6 +134,14 @@
     "metaDesc": "Tiesioginis šalčio reitingas Kanadai: šalčiausi miestai nuo prerijų iki šiaurinių teritorijų, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
     "leadCity": "Šiuo metu šalčiausia Kanados vieta — {city}, {value} °C. Nuo vėjų košiamų prerijų iki šiaurinių teritorijų šis tiesioginis reitingas išvardija {count} šalčiausius šalies miestus ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur dabar Kanadoje šalčiausia — prerijose ar tolimojoje šiaurėje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Vinipegą, Edmontoną, Redžiną, Jelounaifą ir kitus."
+  },
+  "cold-snap-estonia": {
+    "title": "Šalčio banga Estijoje — tiesioginis miestų reitingas",
+    "label": "Estija",
+    "metaTitle": "Šalčio banga Estijoje — šalčiausi miestai tiesiogiai",
+    "metaDesc": "Pirma Hanjos aukštumos, paskutinės salų pakrantės: šis puslapis sugretina Estijos miestus pagal dabartinę temperatūrą ir įvardija šalčiausią, atnaujinama kas valandą.",
+    "leadCity": "Šiuo metu Estijoje nėra šaltesnės vietos už {city}, kur oras atvėsęs iki {value} °C. Šalna telkiasi vidaus duburiuose ties Jygeva ir pietryčių Hanjos aukštumose, o Peipaus ežeras bei atvira jūra iš abiejų pusių kritimą pristabdo. Surikiuoti {count} miestai, o eilė perbraižoma kas valandą.",
+    "leadEmpty": "Žemiausi Estijos rodmenys gali pasitaikyti giliai žemyne arba, rečiau, salose. Vos atėjus matavimams, šis reitingas surikiuos Tartu, Narvą, Verą, Kuresarę ir Taliną, šalčiausi pirma."
   },
   "cold-snap-finland": {
     "title": "Šalčio banga Suomijoje — tiesioginės temperatūros",
@@ -102,6 +158,22 @@
     "metaDesc": "Tiesioginis šalčio reitingas Kazachstanui: šalčiausi šiaurinės stepės miestai, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
     "leadCity": "Šiuo metu šalčiausia Kazachstano vieta — {city}, {value} °C. Vėjų košiamoje šiaurinėje stepėje šis tiesioginis reitingas išvardija {count} šalčiausius šalies miestus ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur dabar Kazachstane šalčiausia — šiaurinėje stepėje ar rytuose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Astaną, Kostanajų, Pavlodarą, Petropavlą ir kitus."
+  },
+  "cold-snap-latvia": {
+    "title": "Šalčio banga Latvijoje — tiesioginis šalčio reitingas",
+    "label": "Latvija",
+    "metaTitle": "Kur Latvijoje šalčiausia — tiesioginis miestų reitingas",
+    "metaDesc": "Skirta visiems, kas seka šalčio bangą Latvijoje: tiesioginė žemiausių šalies miestų temperatūrų lentelė, perrikiuojama kas valandą, vos ateina nauji stebėjimai.",
+    "leadCity": "Mieste {city} stulpelis nukritęs iki {value} °C — tai pirma vieta Latvijos šalčio lentelėje. Žemiausi rodmenys paprastai telkiasi Latgalos ežeryne ir Gaujos slėnyje, kur per naktį nusėda ramus oras, o atvira Baltijos jūra Kurzemės pakrantę laiko švelnesnę. Visas {count} miestų sąrašas atnaujinamas kiekvienos valandos pradžioje.",
+    "leadEmpty": "Latvijos šaltis smarkiausiai įgelia toli nuo jūros — bet kur būtent šią valandą? Atėjus stebėjimams, šis reitingas nuo šalčiausio išrikiuos Daugpilį, Rėzeknę, Valmierą, Rygą ir Liepoją."
+  },
+  "cold-snap-lithuania": {
+    "title": "Šalčio banga Lietuvoje — tiesioginės temperatūros",
+    "label": "Lietuva",
+    "metaTitle": "Šalčio banga Lietuvoje — šalčiausi miestai tiesiogiai",
+    "metaDesc": "Tiesioginis šalčio reitingas Lietuvai: be pagražinimų parodo, kuriame mieste temperatūra žemiausia ir kiek šalčiau šalies gilumoje nei pajūryje, atnaujinama kas valandą.",
+    "leadCity": "Speigas stipriausias mieste {city} — {value} °C. Šalna pirmiausia susigula Dzūkijos duburiuose ir Nemuno vidurupyje, kur giedros naktys šilumą išleidžia be pėdsako, o Kuršių nerijoje ir pajūryje paprastai laikosi keliais laipsniais šilčiau. Sąraše — visi {count} miestai, o lentelė perbraižoma kas valandą.",
+    "leadEmpty": "Šalies gilumoje ar pajūryje — kur šią valandą šalčiausia? Vos pasirodžius pirmiesiems matavimams, šis tiesioginis reitingas nuo žemiausios temperatūros surikiuos Vilnių, Kauną, Uteną, Alytų ir Klaipėdą."
   },
   "cold-snap-norway": {
     "title": "Šalčio banga Norvegijoje — tiesioginės temperatūros",
@@ -126,6 +198,14 @@
     "metaDesc": "Tiesioginis šalčio reitingas Švedijai: šalčiausi miesteliai nuo Norlando gilumos iki pietų, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
     "leadCity": "Šiuo metu šalčiausia Švedijos vieta — {city}, {value} °C. Nuo Norlando gilumos žemyn iki pietų šis tiesioginis reitingas išvardija {count} šalčiausius šalies miestelius ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur dabar Švedijoje šalčiausia — Norlando gilumoje ar šiaurėje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Kiruną, Estersundą, Umeo, Stokholmą ir kitus."
+  },
+  "cold-snap-ukraine": {
+    "title": "Šalčio banga Ukrainoje — tiesioginės temperatūros",
+    "label": "Ukraina",
+    "metaTitle": "Šalčio banga Ukrainoje — šalčiausi miestai vienoje vietoje",
+    "metaDesc": "Kaip smarkiai spaudžia šaltis visoje Ukrainoje, miestas po miesto: rodmenys surikiuoti nuo šalčiausio, o priekyje dažniausiai šiaurės rytai ir Karpatų slėniai.",
+    "leadCity": "Šalčiausias rodmuo Ukrainoje šiuo metu — {city}, {value} °C. Žemyninis oras ateina iš šiaurės rytų, ir Polesės pelkėse bei Sumų ir Černihivo lygumose jo niekas nesulaiko, o Karpatų slėniai šalną pasigamina patys; {count} miestai, perrikiuojami valanda po valandos.",
+    "leadEmpty": "Šaltis pirmiausia įsigraužia šiaurės rytuose ir užuovėjingose Karpatų slėniuose, o Juodosios jūros pakrantė atsilieka. Kai skaičiai ateis, žemiau esantis reitingas nuo šalčiausio išrikiuos Sumus, Černihivą, Lvivą ir Ivano Frankivską."
   },
   "cold-snap-usa": {
     "title": "Šalčio banga JAV — tiesioginės temperatūros",
@@ -271,6 +351,14 @@
     "leadCity": "Stipriausia šalna Jungtinėje Karalystėje šiąnakt — {city}, kur minimumas nukrenta iki {value} °C. Nuo šalnoms imlių Škotijos slėnių iki priedangoje esančių žemumų šis tiesioginis reitingas išvardija {count} šalčiausias nakties vietas ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur šiąnakt Jungtinėje Karalystėje stipriausia šalna — Škotijos slėniuose ar Anglijos gilumoje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal nakties minimumą surikiuos Aviemore, Braemar, Shawbury, Benson ir kitus."
   },
+  "heatwave-albania": {
+    "title": "Karščio banga Albanijoje — tiesioginis temperatūrų reitingas",
+    "label": "Albanija",
+    "metaTitle": "Karščio banga Albanijoje — miestai nuo karščiausio",
+    "metaDesc": "Kiek karštą dieną Adrijos pajūrio žemumos pralenkia Korčės plynaukštę: kiekvienas miestas surikiuotas pagal naujausią rodmenį, perrikiuojama gavus kiekvienos valandos duomenis.",
+    "leadCity": "Šią valandą karštis intensyviausias mieste {city} — {value} °C, aukščiausias rodmuo visoje Albanijoje. Jis telkiasi vakarų upių slėniuose, Vjosos žemupyje ir prie Osumo ties Beratu, o Dibros aukštumos ir Albanijos Alpės lieka gerokai užnugaryje. Žemiau — {count} miestai, sąrašas perrašomas kas valandą.",
+    "leadEmpty": "Labiausiai kepa Miziekės žemumos ar Elbasano baseinas prie Škumbino? Atėjus pirmosioms reikšmėms, šis reitingas pagal temperatūrą surikiuos Tiraną, Duresą, Fierą, Elbasaną ir Škodrą."
+  },
   "heatwave-algeria": {
     "title": "Karščio banga Alžyre — tiesioginės temperatūros",
     "label": "Alžyras",
@@ -303,6 +391,22 @@
     "leadCity": "Karščiausia šiuo metu Bahreine — {city}, kur termometras rodo {value} °C. Žemoje Persijos įlankos saloje, kur drėgmė karštį daro dar aštresnį, šis tiesioginis reitingas išvardija {count} karščiausius šalies miestelius ir atnaujinamas kas valandą.",
     "leadEmpty": "Koks įnirtingas dabar Bahreino karštis? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Manamą, Rifą, Muharaką ir kitus."
   },
+  "heatwave-belgium": {
+    "title": "Karščio banga Belgijoje — tiesioginės temperatūros",
+    "label": "Belgija",
+    "metaTitle": "Karščio banga Belgijoje — aukščiausi šiandienos rodmenys",
+    "metaDesc": "Belgija karščio bangoje skaičiais: kiek karšta kiekviename reitingo mieste šiuo metu ir koks atotrūkis nuo pirmo iki paskutinio, be nė vieno senesnio nei valandos rodmens.",
+    "leadCity": "Palyginus su visais kitais Belgijos miestais, šią valandą šilčiausias yra {city} — {value} °C. Smėlingas Kempeno plynaukštės gruntas greitai įkaista, Maaso slėnis žemiau Lježo glūdi užuovėjoje, o Hesbėjaus priemolio juosta šilumą laiko iki vakaro. Sąraše — {count} miestai, ir eilė nustatoma iš naujo kiekvieną valandą.",
+    "leadEmpty": "Belgijos karštis paprastai pirmiausia pasirodo virš Kempeno smėlynų ir Maaso koridoriuje. Vos nukritus pirmiesiems rodmenims, šis reitingas pagal oro temperatūrą surikiuos Antverpeną, Haseltą, Genką, Lježą ir kitus."
+  },
+  "heatwave-bosnia-herzegovina": {
+    "title": "Karščio banga Bosnijoje ir Hercegovinoje — tiesiogiai",
+    "label": "Bosnija ir Hercegovina",
+    "metaTitle": "Karštis Bosnijoje ir Hercegovinoje — karščiausi miestai",
+    "metaDesc": "Tiesioginis temperatūrų reitingas Bosnijai ir Hercegovinai, nuo Neretvos slėnio ir Hercegovinos karsto iki Savos žemumos šiaurėje, perskaičiuojamas kas valandą.",
+    "leadCity": "Bosnijos ir Hercegovinos karščio lentelės viršuje dabar {city} — {value} °C. Smarkiausiai kliūva Hercegovinai: Neretvos slėnis ir plikas karstas aplink jį saulę sugeria visą dieną, o jugo atgena į vidų šiltą Adrijos orą. Čia išvardyti {count} miestai, kas valandą nauja eile.",
+    "leadEmpty": "Neretvos slėnyje žemai įsitaisę Mostaras ir Čaplina paprastai pirmauja, netoli jų — Trebinė, Bijelina ir Banja Luka. Atėjus rodmenims, šis tiesioginis reitingas surikiuos šalies miestus pagal temperatūrą."
+  },
   "heatwave-botswana": {
     "title": "Karščio banga Botsvanoje — tiesioginės temperatūros",
     "label": "Botsvana",
@@ -318,6 +422,14 @@
     "metaDesc": "Tiesioginis karščio reitingas Brazilijai: karščiausi miestai nuo šiaurės rytų sertano iki Centrinių Vakarų, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
     "leadCity": "Karščiausia šiuo metu Brazilijoje — {city}, kur fiksuojama {value} °C. Nuo pusiau sauso šiaurės rytų sertano iki Centrinių Vakarų plynaukštės šis tiesioginis reitingas išvardija {count} karščiausius šalies miestus ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur dabar Brazilijoje karščiausia — šiaurės rytų sertane ar Centriniuose Vakaruose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos San Paulą, Rio de Žaneirą, Kujabą, Teresiną ir kitus."
+  },
+  "heatwave-bulgaria": {
+    "title": "Karščio banga Bulgarijoje — tiesioginis karščio reitingas",
+    "label": "Bulgarija",
+    "metaTitle": "Bulgarijos karščio reitingas — kur šalyje karščiausia",
+    "metaDesc": "Tiesioginis Bulgarijos karščio reitingas: kurie miestai kaista labiausiai, nuo Padunojo lygumos iki slėnių į pietus nuo Stara Planinos, rikiuojama iš naujo kas valandą.",
+    "leadCity": "Visoje Bulgarijoje karštis aukščiausią tašką pasiekia mieste {city} — {value} °C. Giliausias karštis paprastai telkiasi palei Maricą Aukštutinėje Trakijos žemumoje ir užuovėjingoje pietvakarių dalyje ties Sandanskiu, kur Strumos slėniu kyla Viduržemio jūros oras; toliau — {count} karščiausi šalies miestai, atnaujinami kas valandą.",
+    "leadEmpty": "Bulgarijos karštis retai pasiskirsto tolygiai: lygumos kepa, o kalnų miesteliai laikosi vėsiau. Gavęs pirmuosius matavimus, šis reitingas pagal temperatūrą surikiuos Plovdivą, Stara Zagorą, Rusę, Haskovą ir Sofiją."
   },
   "heatwave-canada": {
     "title": "Karščio banga Kanadoje — tiesioginės temperatūros",
@@ -342,6 +454,22 @@
     "metaDesc": "Tiesioginis karščio reitingas Kroatijai: karščiausi miestai nuo Slavonijos Panonijos lygumos iki Dalmatijos pakrantės, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
     "leadCity": "Kroatijos karščiausias taškas dabar — {city}, {value} °C. Nuo Slavonijos Panonijos lygumos iki Dalmatijos pakrantės šis tiesioginis reitingas išvardija {count} karščiausius šalies miestus ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur dabar Kroatijoje karščiausia — Slavonijos gilumoje ar Dalmatijos pakrantėje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Zagrebą, Splitą, Osijeką ir kitus."
+  },
+  "heatwave-cyprus": {
+    "title": "Karščio banga Kipre — tiesioginės temperatūros",
+    "label": "Kipras",
+    "metaTitle": "Karščio banga Kipre — karščiausi miestai tiesiogiai",
+    "metaDesc": "Kuriuos Kipro miestus popiet atgaivina jūros vėjas, o kurie karštį iškenčia be jo — tiesioginės temperatūros, karščiausi pirma, perrikiuojama kas valandą.",
+    "leadCity": "Karščiausia šią valandą Kipre — mieste {city}, {value} °C. Karštis kaupiasi Mesaorijos lygumoje aplink Nikosiją, suspaustas tarp Trodo masyvo ir Kirenijos kalnagūbrio, ir atslūgsta tik ten, kur pakrantė praleidžia jūros orą; reitinge — {count} miestai, o nauja eilė skelbiama kas valandą.",
+    "leadEmpty": "Lentelė lieka tuščia, kol nepaskelbtos pirmosios temperatūros. Paskui Nikosija, Strovolas, Lakatamija ir Aradipas bus surikiuoti nuo karščiausio, o salos gilumos savivaldybės paprastai aplenkia bet kurią pajūrio vietą."
+  },
+  "heatwave-czechia": {
+    "title": "Karščio banga Čekijoje — tiesioginis temperatūrų reitingas",
+    "label": "Čekija",
+    "metaTitle": "Karščio banga Čekijoje — kur kepa Pietų Moravija",
+    "metaDesc": "Tiesioginis karščio reitingas Čekijai: kuris miestas šią valandą laiko aukščiausią šalies rodmenį ir ar Praha bent iš tolo artėja prie viršūnės, tikrinama kas valandą.",
+    "leadCity": "Iš čia surikiuotų {count} miestų šią valandą karščiausias yra {city} — {value} °C. Čekijos karštis telkiasi ten, kur žemė žemiausia ir labiausiai užuovėjoje: Dyjos ir Moravos žemumose pietryčiuose bei Polabės lygumoje abipus Elbės. Sąrašas rikiuojamas iš naujo, vos ateina kiekvienos valandos matavimai.",
+    "leadEmpty": "Čekijos vasaros savo karštį gauna iš pietryčių, kur kraštas atsiveria Panonijos link ir prasideda vynuogynai. Reitingas užsipildys užfiksavus pirmąsias temperatūras: Brno, Znoimas, Bržeclavas, Hodoninas ir Uherskė Hradištė, karščiausi pirma."
   },
   "heatwave-denmark": {
     "title": "Karščio banga Danijoje — tiesioginės temperatūros",
@@ -374,6 +502,14 @@
     "metaDesc": "Tiesioginis karščio reitingas Graikijai: karščiausi miestai nuo Tesalijos lygumos iki Egėjo salų ir Kretos, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
     "leadCity": "Aukščiausią temperatūrą Graikijoje šiuo metu fiksuoja {city} — {value} °C. Nuo vidinės Tesalijos lygumos iki Egėjo salų ir Kretos šis tiesioginis reitingas išvardija {count} karščiausius šalies miestus ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur dabar Graikijoje karščiausia — vidaus lygumose ar Egėjo salose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Atėnus, Salonikus, Larisą ir kitus."
+  },
+  "heatwave-hungary": {
+    "title": "Karščio banga Vengrijoje — tiesioginis karščio reitingas",
+    "label": "Vengrija",
+    "metaTitle": "Karščio banga Vengrijoje — karščiausi lygumos miestai",
+    "metaDesc": "Pustos karščio stebėjimas: tiesioginis Vengrijos didžiųjų miestų reitingas pagal dabartinę oro temperatūrą, naudingas dirbantiems lauke, rikiuojamas iš naujo kas valandą.",
+    "leadCity": "Kol kas aukščiausias rodmuo visoje Vengrijoje — {city} ir jo {value} °C. Vasara Didžiojoje lygumoje veikia taip: pusta kepa nuo Tisos slėnio per Kiškunšago smėlynus iki Hortobadžio, o pavėsio maža, vėjo dar mažiau. Šis {count} karščiausių šalies miestų reitingas perbraižomas valanda po valandos.",
+    "leadEmpty": "Segedas, Kečkemetas, Solnokas, Debrecenas — visi lygumos didmiesčiai pretenduoja į karščiausias Vengrijos popietes. Šis reitingas ginčą išspręs pagal oro temperatūrą, vos gavęs pirmąsias reikšmes."
   },
   "heatwave-india": {
     "title": "Karščio banga Indijoje — tiesioginės temperatūros",
@@ -471,6 +607,14 @@
     "leadCity": "Šiuo metu karščiausia Meksikos vieta — {city}, {value} °C. Nuo šiaurinės Sonoros dykumos iki Balsaso įdubos šis tiesioginis reitingas išvardija {count} karščiausius šalies miestus ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur dabar Meksikoje karščiausia — šiaurės dykumose ar Ramiojo vandenyno žemumose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Meksiką, Gvadalacharą, Monterėjų, Meksikalį ir kitus."
   },
+  "heatwave-moldova": {
+    "title": "Karščio banga Moldovoje — tiesioginis karščio reitingas",
+    "label": "Moldova",
+    "metaTitle": "Karščio banga Moldovoje — miestų temperatūros tiesiogiai",
+    "metaDesc": "Moldovos miestai surikiuoti pagal tiesiogines oro temperatūras, karščiausi pirma: verta pažiūrėti prieš dieną Pruto slėnio vynuogynuose ir laukuose, sudaroma iš naujo kas valandą.",
+    "leadCity": "Aukščiausia šios valandos temperatūra Moldovoje, {value} °C, tenka miestui {city}. Pirmiausia išdžiūsta ir įkaista Budžako stepė tolimuose pietuose, netoli atsilieka Dniestro žemupys, tad švelnesnį skalės galą laiko šiaurė. Žemiau esantys {count} miestai rikiuojami pagal naujausią rodmenį, o pozicijos keičiasi su kiekvienu valandiniu atnaujinimu.",
+    "leadEmpty": "Miškingi Kodrai Moldovos viduryje laipsniu kitu atsilieka nuo aplinkinių atvirų laukų, tad Kišiniovas retai pirmauja. Kai ims plaukti rodmenys, prie jo temperatūros eilėje prisijungs Beltai, Kagulas, Komratas ir Soroka."
+  },
   "heatwave-morocco": {
     "title": "Karščio banga Maroke — tiesioginės temperatūros",
     "label": "Marokas",
@@ -486,6 +630,14 @@
     "metaDesc": "Tiesioginis karščio reitingas Namibijai: karščiausi miesteliai nuo Namibo dykumos pakrantės iki Kalahario gilumos, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
     "leadCity": "Šiuo metu karščiausia Namibijos vieta — {city}, {value} °C. Tarp Namibo dykumos prie Atlanto ir Kalahario gilumos šis tiesioginis reitingas išvardija {count} karščiausius šalies miestelius ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur dabar Namibijoje karščiausia — dykumos pakrantėje ar Kalahario gilumoje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Vindhuką, Valvis Bėjų, Ošakatį ir kitus."
+  },
+  "heatwave-north-macedonia": {
+    "title": "Karščio banga Šiaurės Makedonijoje — tiesioginis reitingas",
+    "label": "Šiaurės Makedonija",
+    "metaTitle": "Karščio banga Šiaurės Makedonijoje — karščiausi miestai",
+    "metaDesc": "Kur Šiaurės Makedonijos karštis pasiekia piką — Vardaro koridoriuje ties Graikijos siena ar Strumicos baseine — pateikta kaip tiesioginis temperatūrų sąrašas, atnaujinamas kas valandą.",
+    "leadCity": "Karštis pirmiausia kaupiasi Vardaro koridoriuje, ir šiandien jame pirmauja {city} — {value} °C. Šiltas Egėjo oras kyla slėniu pro Gevgeliją ir Demir Kapiją, persilieja į Strumicos baseiną, o Šaro kalnai ir Ochrido ežero krantai lieka juntamai vėsesni. Čia išvardyti {count} karščiausi šalies miestai, valanda po valandos.",
+    "leadEmpty": "Šalis labiausiai kepa Vardaro žemupio ir Strumicos baseino žemumose: kai tik tiesioginis reitingas turės ką rikiuoti, viršuje tikėtina išvysti Gevgeliją, Valandovą, Demir Kapiją, Kavadarcus ir Velesą."
   },
   "heatwave-oman": {
     "title": "Karščio banga Omane — tiesioginės temperatūros",
@@ -519,6 +671,14 @@
     "leadCity": "Karščiausia Filipinuose vieta dabar — {city}, {value} °C. Centrinio Lusono lygumose, Visajuose ir Mindanao saloje šis tiesioginis reitingas išvardija {count} karščiausius šalies miestus ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur dabar Filipinuose karščiausia — Lusono lygumose ar Mindanao saloje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Manilą, Tugegarają, Sebu, Davao ir kitus."
   },
+  "heatwave-poland": {
+    "title": "Karščio banga Lenkijoje — tiesioginės temperatūros",
+    "label": "Lenkija",
+    "metaTitle": "Karščio banga Lenkijoje — karščiausi miestai dabar",
+    "metaDesc": "Stebėkite, kaip karštis rieda per Lenkiją: didieji miestai surikiuoti pagal oro temperatūrą, karščiausi pirma, nuo vakarų žemumų iki Mazovijos, perrikiuojama kas valandą.",
+    "leadCity": "Niekur Lenkijoje dabar nėra šilčiau nei {city} — {value} °C. Karštis pirmiausia kaupiasi Didžiosios Lenkijos žemumoje ir Vyslos vidurupyje, kur atviroje lygumoje saulei niekas nesipriešina; šis tiesioginis reitingas išvardija {count} karščiausius šalies miestus ir atnaujinamas kas valandą.",
+    "leadEmpty": "Lenkijos karščiausio miesto vardas šiandien atiteks Vartos lygumai ar Vyslos slėniui? Kai tik pasirodys pirmieji matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Poznanę, Vroclavą, Varšuvą, Zeleną Gurą ir kitus."
+  },
   "heatwave-portugal": {
     "title": "Karščio banga Portugalijoje — tiesioginės temperatūros",
     "label": "Portugalija",
@@ -535,6 +695,14 @@
     "leadCity": "Katare karščio piką šiuo metu laiko {city}, kur fiksuojama {value} °C. Nuo Dohos Persijos įlankos pakrantėje iki dykumos gilumos šis tiesioginis reitingas išvardija {count} karščiausius šalies miestus ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur dabar Katare karščiausia — drėgnoje Persijos įlankos pakrantėje ar dykumos gilumoje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Dohą, Ar Rajaną, Al Vakrą ir kitus."
   },
+  "heatwave-romania": {
+    "title": "Karščio banga Rumunijoje — tiesioginės temperatūros",
+    "label": "Rumunija",
+    "metaTitle": "Karščio banga Rumunijoje — karščiausi miestai kas valandą",
+    "metaDesc": "Tiesioginis karščio reitingas Rumunijai: Bukarešto betonas laiko šilumą dar ilgai po to, kai laukai atvėsta, o ši lentelė kas valandą rodo, kurioje vietoje sostinė.",
+    "leadCity": "Termometras mieste {city} rodo {value} °C — daugiau nei bet kur kitur Rumunijoje šią valandą. Kaltas austru: sausas pietvakarių vėjas, kuris nekliudomas perkerta Oltenijos lygumą ir palieka pavėsio neturinčius laukus kepti visą popietę. Toliau — {count} karščiausi miestai, kurių eilę gali pakeisti kiekvienas valandinis matavimas.",
+    "leadEmpty": "Nuožmiausios Rumunijos popietės tenka pietvakariams, kur Banato žemuma driekiasi plokščia tarp Murešo ir Timišo ir neturi kuo pasislėpti. Šis puslapis surikiuos Krajovą, Drobeta Turnu Severiną, Timišoarą, Aleksandriją ir Giurgiu, kai tik kiekvienas jų praneš duomenis."
+  },
   "heatwave-russia": {
     "title": "Karščio banga Rusijoje — tiesioginės temperatūros",
     "label": "Rusija",
@@ -550,6 +718,30 @@
     "metaDesc": "Tiesioginis karščio reitingas Saudo Arabijai: karščiausi miestai nuo Raudonosios jūros pakrantės per Arabijos dykumą iki Rijado, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
     "leadCity": "Saudo Arabijos karščio sąraše priekyje — {city}, siekianti {value} °C. Nuo Raudonosios jūros pakrantės per Arabijos dykumą iki Rijado šis tiesioginis reitingas išvardija {count} karščiausius karalystės miestus ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur dabar Saudo Arabijoje karščiausia — Raudonosios jūros pakrantėje ar dykumos gilumoje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Rijadą, Džidą, Meką ir kitus."
+  },
+  "heatwave-serbia": {
+    "title": "Karščio banga Serbijoje — tiesioginės temperatūros",
+    "label": "Serbija",
+    "metaTitle": "Karščio banga Serbijoje — karščiausi miestai tiesiogiai",
+    "metaDesc": "Karščio puslapis Serbijos ūkininkams, vairuotojams ir visiems dirbantiems lauke: miestai surikiuoti pagal oro temperatūrą, karščiausi pirma, sąrašas perbraižomas kas valandą.",
+    "leadCity": "{city} šią valandą yra karščiausias Serbijos miestas — {value} °C. Pirmiausia įkaista Vojvodinos Panonijos lyguma, o užuovėjingas Didžiosios Moravos slėnis tą karštį išlaiko iki vakaro, tad abu paprastai keičiasi pirmąja vieta. Visi {count} miestai surikiuoti pagal dabartinę oro temperatūrą ir atnaujinami kas valandą.",
+    "leadEmpty": "Šiandien Serbijos karštis nusės Banato lygumoje ar Dunojaus koridoriuje? Vos pasirodžius pirmiesiems rodmenims, šis tiesioginis reitingas pagal temperatūrą surikiuos Novi Sadą, Zrenianiną, Smederevą, Kragujevacą ir Nišą."
+  },
+  "heatwave-slovakia": {
+    "title": "Karščio banga Slovakijoje — tiesioginės temperatūros",
+    "label": "Slovakija",
+    "metaTitle": "Karščio banga Slovakijoje — kur karštis pasiekia piką",
+    "metaDesc": "Tiesioginės didžiausių Slovakijos miestų temperatūros, nuo Žitno salos ir Vago slėnio iki Hornado baseino, o eilė atnaujinama kiekvieną valandą.",
+    "leadCity": "Slovakijos karščio reitingą pradeda {city} su {value} °C. Pirmiausia paprastai įkaista Padunojo žemuma ties Hurbanovu ir Komarnu, netoli atsilieka Rytų Slovakijos žemuma prie Bodrogo. Žemiau esančių {count} Slovakijos miestų eilę lemia vien oro temperatūra, ir ji nustatoma iš naujo kas valandą.",
+    "leadEmpty": "Karštis Slovakijoje priklauso pietums: Padunojo lygumai vakaruose ir Zemplyno lygumoms rytuose. Paskelbus pirmąsias valandos reikšmes, Nitra, Nové Zámky, Trnava, Michalovcai ir Bratislava bus surikiuoti nuo karščiausio."
+  },
+  "heatwave-slovenia": {
+    "title": "Karščio banga Slovėnijoje — karščiausi miestai tiesiogiai",
+    "label": "Slovėnija",
+    "metaTitle": "Kiek dabar karšta Slovėnijoje — tiesioginis miestų reitingas",
+    "metaDesc": "Slovėnijos karštis miestas po miesto: karščiausios paprastai Prekmurjės lyguma ir Savos žemupys, vėsiausi Alpių slėniai, o sąrašas perrikiuojamas kartą per valandą.",
+    "leadCity": "Slovėnijoje karščio viršūnė šiuo metu atitenka miestui {city} — {value} °C. Pirmiausia įkaista Panonijos pakraštys prie Mūros ir Dravos, netoli atsilieka žemai slūgsantis Bela krainos baseinas pietryčiuose; žemiau esančioje lentelėje — {count} karščiausi Slovėnijos miestai, o eilė perbraižoma kas valandą.",
+    "leadEmpty": "Vasarą Panonijos paveikti Slovėnijos rytai paprastai keliais laipsniais pralenkia Alpių šiaurės vakarus. Gavus pirmuosius rodmenis, sąrašas pagal temperatūrą surikiuos Murska Sobotą, Ptujų, Novo Mestą, Mariborą ir Liublianą."
   },
   "heatwave-south-africa": {
     "title": "Karščio banga Pietų Afrikoje — tiesioginės temperatūros",
@@ -614,6 +806,14 @@
     "metaDesc": "Tiesioginis karščio reitingas Jungtinei Karalystei: karščiausi miestai nuo Anglijos pietryčių link šiaurės, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
     "leadCity": "Šiuo metu karščiausia Jungtinės Karalystės vieta — {city}, {value} °C. Nuo Anglijos pietryčių, kur britų karštis būna stipriausias, link šiaurės šis tiesioginis reitingas išvardija {count} karščiausius miestus ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur dabar Jungtinėje Karalystėje karščiausia — pietryčiuose ar Midlandse? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Londoną, Birmingemą, Mančesterį, Kardifą ir kitus."
+  },
+  "heatwave-ukraine": {
+    "title": "Karštis Ukrainoje — tiesioginis temperatūrų reitingas",
+    "label": "Ukraina",
+    "metaTitle": "Karščio banga Ukrainoje — kur stepė įkaitusi labiausiai",
+    "metaDesc": "Kur Ukrainoje karštis šiandien didžiausias: palyginta pietų stepė, Dniepro miestai ir šiaurės miškai, viskas surikiuota pagal oro temperatūrą, karščiausi pirma.",
+    "leadCity": "Ukrainos karščio reitingui vadovauja {city} — {value} °C. Pirmiausia įkaista pietų stepė tarp Dniepro žemupio ir Juodosios jūros, o iš lygumų atpūstas sausvėjis rodmenis pakelia dar aukščiau; šiame tiesioginiame sąraše — {count} karščiausi šalies miestai, perrikiuojami kas valandą.",
+    "leadEmpty": "Ukrainoje karštis pietų stepėje įsitvirtina gerokai anksčiau, nei pasiekia šiaurės miškus. Gavus pirmuosius matavimus, žemiau esantis sąrašas pagal temperatūrą išrikiuos Chersoną, Mykolajivą, Odesą ir Zaporižią."
   },
   "heatwave-usa": {
     "title": "Karščio banga JAV — tiesioginės temperatūros",
@@ -711,6 +911,14 @@
     "leadCity": "Tvankiausia vieta JAV dabar — {city}, kur rasos taškas siekia {value} °C. Nuo Meksikos įlankos pakrantės iki drėgno Vidurio Vakarų šis tiesioginis reitingas išvardija {count} miestus, kuriuose oras slegia labiausiai, ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur dabar JAV tvankiausia — Meksikos įlankos pakrantėje ar Vidurio Vakaruose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal rasos tašką surikiuos Hjustoną, Naujuosius Orleanus, Majamį, Čikagą ir kitus."
   },
+  "pollen-belgium": {
+    "title": "Žiedadulkės Belgijoje — tiesioginis koncentracijos reitingas",
+    "label": "Belgija",
+    "metaTitle": "Žiedadulkės Belgijoje — didžiausia koncentracija miestuose",
+    "metaDesc": "Šienlige sergantiems Belgijos gyventojams: tiesioginė žiedadulkių našta miestas po miesto, rodanti, ar beržų ir žolių sezonas pasiekė piką ir kur, atnaujinama kas valandą.",
+    "leadCity": "Didžiausią žiedadulkių naštą Belgijoje šiuo metu neša {city} — {value} žiedadulkių/m³. Įprastai kalti beržai ir žolės, kurių žiedadulkės atplaukia nuo Kondrozo laukų ir Sambros slėnio pievų, o savo prideda Ardėnų miškai. Visų {count} miestų rodikliai perskaičiuojami kas valandą.",
+    "leadEmpty": "Žiedadulkių daugiau miestuose ar virš laukų? Vos pasirodžius pirmiesiems matavimams, Namiūras, Šarlerua, Monsas, Levenas ir kiti bus surikiuoti nuo didžiausios naštos."
+  },
   "pollen-france": {
     "title": "Žiedadulkės Prancūzijoje — tiesioginis alergijų reitingas",
     "label": "Prancūzija",
@@ -743,6 +951,14 @@
     "leadCity": "Šiuo metu didžiausia žiedadulkių koncentracija JAV yra {city} — {value} žiedadulkių/m³. Medžių, žolių ir ambrozijų žiedadulkėms pasiekus piką nuo pietų iki Vidurio Vakarų, šis tiesioginis reitingas išvardija {count} miestus su prasčiausiomis žiedadulkėmis ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur šiuo metu JAV daugiausia žiedadulkių — pietuose ar Vidurio Vakaruose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal žiedadulkių kiekį surikiuos Atlantą, Dalasą, Hjustoną, Kanzas Sitį ir kitus."
   },
+  "sea-temperature-bulgaria": {
+    "title": "Jūros temperatūra Bulgarijoje — tiesioginis reitingas",
+    "label": "Bulgarija",
+    "metaTitle": "Juodosios jūros maudymosi temperatūra — Bulgarijos pakrantė",
+    "metaDesc": "Jūros temperatūra Bulgarijos Juodosios jūros kurortuose, nuo Balčiko šiaurėje iki Sozopolio ir Strandžos pakrantės, šilčiausi pirma, matavimai kas valandą.",
+    "leadCity": "Šilčiausias maudymosi vanduo Bulgarijos pakrantėje šiandien — {city}, {value} °C. Nuo užuovėjingų įlankų po Kaliakros kyšuliu iki ilgų Burgaso įlankos paplūdimių šis tiesioginis reitingas apima {count} šalies pajūrio miestus ir jų maudymosi vandenį bei atnaujinamas valanda po valandos.",
+    "leadEmpty": "Juodosios jūros maudymosi vanduo pavasarį šyla lėtai, o šilumą išlaiko iki rugsėjo. Vos gavus rodmenis, šis puslapis pagal jūros temperatūrą surikiuos Varną, Burgasą, Nesebarą, Pomoriją ir Primorską."
+  },
   "sea-temperature-croatia": {
     "title": "Jūros temperatūra Kroatijoje — tiesioginis reitingas",
     "label": "Kroatija",
@@ -750,6 +966,14 @@
     "metaDesc": "Tiesioginis jūros temperatūros reitingas Kroatijai: kur Adrijos maudymosi vanduo šiuo metu šilčiausias, nuo Istrijos iki Dalmatijos, atnaujinama kas valandą.",
     "leadCity": "Šilčiausias maudymosi vanduo Kroatijoje dabar — {city}, {value} °C. Palei Adrijos jūrą nuo Istrijos iki Dalmatijos šis tiesioginis reitingas išvardija {count} pajūrio vietas su šilčiausia jūra ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur šiuo metu Kroatijos jūra šilčiausia — Istrijoje ar Dalmatijoje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal jūros temperatūrą surikiuos Splitą, Dubrovniką, Zadarą, Rijeką ir kitus."
+  },
+  "sea-temperature-cyprus": {
+    "title": "Jūros temperatūra Kipre — tiesioginis reitingas",
+    "label": "Kipras",
+    "metaTitle": "Jūros temperatūra Kipre — šilčiausias maudymosi vanduo",
+    "metaDesc": "Tiesioginis jūros paviršiaus reitingas Kiprui: kaip įšilusi Viduržemio jūra prie kiekvieno kurorto, nuo pietinės pakrantės iki vakarų įlankų, nauja eilė kas valandą.",
+    "leadCity": "Labiausiai Viduržemio jūra įšilusi ties miestu {city} — {value} °C. Užuovėjingoje pietinėje pakrantėje maudymosi vanduo šilumą paprastai išlaiko ilgiausiai, o atviras įlankas Chrisochu link gali sumaišyti šiaurinis meltemis; čia surikiuoti {count} pajūrio miestai, o eilė keičiama kas valandą.",
+    "leadEmpty": "Kur šiandien Viduržemio jūra aplink Kiprą šilčiausia — pietų kurortuose ar vakarų įlankose? Vos pasirodžius pirmiesiems rodmenims, šis reitingas pagal jūros temperatūrą išdėstys Limasolį, Larnaką, Aja Napą, Protarą ir Pafą."
   },
   "sea-temperature-greece": {
     "title": "Jūros temperatūra Graikijoje — tiesioginis reitingas",
@@ -823,6 +1047,22 @@
     "leadCity": "Daugiausia šviežio sniego Norvegijoje šiuo metu — mieste {city}, kur artimiausią savaitę laukiama {value} cm. Nuo vakarų kalnų iki tolimosios šiaurės šis tiesioginis reitingas išvardija {count} sniegingiausius šalies miestelius ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur Norvegijoje dabar iškrenta daugiausia sniego — kalnuose ar šiaurėje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal šviežią sniegą surikiuos Tromsę, Lilehamerį, Budė, Rerosą ir kitus."
   },
+  "snow-poland": {
+    "title": "Šviežias sniegas Lenkijoje — tiesioginis reitingas",
+    "label": "Lenkija",
+    "metaTitle": "Sniego prognozė Lenkijai — kur iškris daugiausia sniego",
+    "metaDesc": "Septynių dienų šviežio sniego prognozė Lenkijai: miestai surikiuoti pagal laukiamą naujo sniego kiekį, storiausias sluoksnis pirma, o skaičiai tikrinami kas valandą.",
+    "leadCity": "Artimiausias septynias dienas gausiausio šviežio sniego Lenkijoje laukia {city} — {value} cm. Daugiausia jo iškrenta Podhalės Karpatų pakraštyje ir Beskiduose, Karkonošės kalnagūbryje Sudetuose bei Suvalkų ežeryne; čia surikiuoti {count} miestai, o duomenys atnaujinami kas valandą.",
+    "leadEmpty": "Kur šią savaitę Lenkijoje iškris storiausias šviežio sniego sluoksnis — Beskiduose, Karkonošėje ar prie Suvalkų ežerų? Įkėlus prognozę, ši lentelė pagal laukiamą sniego kiekį surikiuos Zakopanę, Bielsko Bialą, Jelenia Gurą, Suvalkus ir kitus."
+  },
+  "snow-romania": {
+    "title": "Šviežias sniegas Rumunijoje — septynių dienų apžvalga",
+    "label": "Rumunija",
+    "metaTitle": "Šviežias sniegas Rumunijoje — gausiausi savaitės krituliai",
+    "metaDesc": "Septynių dienų šviežio sniego apžvalga Rumunijai: surikiuoti miestai, kuriuos pasieks storiausias sluoksnis, nuo Karpatų pakraščio iki Moldovos plynaukštės, atnaujinama kas valandą.",
+    "leadCity": "Gausiausias ateinančios savaitės sniegas Rumunijoje krypsta į {city} — {value} cm. Nuo Fagarašo ir Rodnos kalnagūbrių iki Bukovinos kalvų ir Transilvanijos baseino ši apžvalga surikiuoja {count} miestus, kuriems žadama daugiausia šviežio sniego, ir atnaujinama kas valandą.",
+    "leadEmpty": "Šis puslapis užsipildys, kai tik bus įkeltos septynių dienų prognozės, ir pagal ateinančią savaitę laukiamo šviežio sniego storį surikiuos Brašovą, Mierkurea Čiuką, Sibijų, Sučavą ir Baja Marę."
+  },
   "snow-russia": {
     "title": "Šviežias sniegas Rusijoje — tiesioginis reitingas",
     "label": "Rusija",
@@ -830,6 +1070,22 @@
     "metaDesc": "Tiesioginis sniego reitingas Rusijai: kur šiuo metu iškrenta daugiausia šviežio sniego, nuo Europinės lygumos iki Sibiro, atnaujinama kas valandą.",
     "leadCity": "Daugiausia šviežio sniego Rusijoje dabar — {city}, kur artimiausią savaitę prognozuojama {value} cm. Nuo Europinės lygumos iki Uralo ir Sibiro šis tiesioginis reitingas išvardija {count} sniegingiausius šalies miestus ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur Rusijoje dabar iškrenta daugiausia sniego — Europinėje lygumoje ar Sibire? Kai pasirodys matavimai, šis tiesioginis reitingas pagal šviežią sniegą surikiuos Maskvą, Jekaterinburgą, Novosibirską, Murmanską ir kitus."
+  },
+  "snow-slovakia": {
+    "title": "Šviežias sniegas Slovakijoje — tiesioginis reitingas",
+    "label": "Slovakija",
+    "metaTitle": "Sniegas Slovakijoje — kuriems miestams žadama daugiausia",
+    "metaDesc": "Septynių dienų šviežio sniego apžvalga Slovakijai, nuo Aukštųjų Tatrų ir Oravos iki Spišo bei Liptovo miestų, o kiekiai perskaičiuojami kas valandą.",
+    "leadCity": "Ateinanti savaitė giliausią šalies šviežio sniego sluoksnį atneša miestui {city} — {value} cm. Šiaurės srautas sniegą suverčia į Mažąją Fatrą ir Žemuosius Tatrus, o Hrono slėnis savo dalį gauna vėliau. Ši septynių dienų apžvalga surikiuoja {count} sniegingiausius Slovakijos miestus, o eilė perskaičiuojama kas valandą.",
+    "leadEmpty": "Ateinančiai savaitei sniego dar neužfiksuota. Kai apžvalga užsipildys, ši lentelė pagal per artimiausias septynias dienas laukiamą šviežią sniegą išrikiuos Popradą, Ružomberoką, Banska Bystricą, Žiliną ir Martiną."
+  },
+  "snow-slovenia": {
+    "title": "Sniegas Slovėnijoje — tiesioginis sniego reitingas",
+    "label": "Slovėnija",
+    "metaTitle": "Sniego apžvalga Slovėnijai — septynios dienos tiesiogiai",
+    "metaDesc": "Šviežias sniegas, laukiamas visoje Slovėnijoje artimiausią savaitę, nuo Karavankų ir Pohorjės iki Notrankos aukštumų, o reitingas atnaujinamas kas valandą.",
+    "leadCity": "Per ateinančias septynias dienas mieste {city} prognozuojama {value} cm šviežio sniego — daugiau nei bet kur kitur Slovėnijoje. Drėgnas Adrijos oras remiasi į Julijos Alpes ir Kamniko–Savinjos kalnagūbrį, o Kraso pakraštį šluoja bora; žemiau išvardyti {count} sniegingiausi miestai, ir sąrašas atsinaujina kas valandą.",
+    "leadEmpty": "Kiek čia iškris sniego, lemia aukštis: slėnių miestai gali likti be jo, kol viršum jų esantys kalnagūbriai užpustomi. Reitingas užsipildys atėjus prognozėms ir pagal laukiamą sniego kiekį surikiuos Jesenicę, Kranį, Škofja Loką, Velenę ir Celę."
   },
   "snow-sweden": {
     "title": "Šviežias sniegas Švedijoje — tiesioginis reitingas",
@@ -863,6 +1119,22 @@
     "leadCity": "Vėjuotiausia Australijoje vieta dabar — {city}, {value} km/h. Rytų pakrantės ciklonams ir tropiniams uraganams slenkant, šis tiesioginis reitingas išvardija {count} vėjuotiausius šalies miestus ir atnaujinamas kas valandą.",
     "leadEmpty": "Kokios audros dabar Australijoje — tropinėje šiaurėje ar pietų pakrantėje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal vėjo greitį surikiuos Kernsą, Darviną, Melburną, Hobartą ir kitus."
   },
+  "storm-belgium": {
+    "title": "Audros Belgijoje — tiesioginiai vėjo greičiai",
+    "label": "Belgija",
+    "metaTitle": "Audros Belgijoje — kur vėjas stipriausias dabar",
+    "metaDesc": "Vėjas Belgijoje kaip matavimas, o ne prognozė: dabartinis greitis kiekviename reitingo mieste, nuo stipriausio iki ramiausio, atnaujinama kas valandą.",
+    "leadCity": "Pagal vėjo greitį surikiuotų {count} Belgijos miestų sąrašą pradeda {city} — {value} km/h. Stipriausi šuorai ateina su ciklonais, slenkančiais pietine Šiaurės jūra; paskui vėjas Šeldos vaga pasuka į vidų, o plikoje Hautes Fagnes plynaukštėje jo niekas nesulaiko. Kas valandą sąrašas sudaromas iš naujo.",
+    "leadEmpty": "Šis reitingas laukia pirmųjų vėjo matavimų. Kai jie ateis, Ostendė, Briugė, Gentas ir Briuselis užims vietas pagal vėjo greitį, o atvira Šiaurės jūros pakrantė paprastai lenkia užuovėjingą šalies vidų."
+  },
+  "storm-czechia": {
+    "title": "Audros Čekijoje — tiesioginis vėjo reitingas",
+    "label": "Čekija",
+    "metaTitle": "Audros Čekijoje — kur gūsiai patys stipriausi",
+    "metaDesc": "Tiesioginis vėjo reitingas Čekijai: Atlanto ciklonai atslenka per Šumavos ir Krkonošės kalnagūbrius, o miestų vėjo greičiai čia perskaičiuojami kas valandą.",
+    "leadCity": "Stipriausias vėjas dabar matuojamas mieste {city} — {value} km/h. Pirmiausia jį pajunta atviros vietos: Rūdos kalnų pakraštys virš Šiaurės Bohemijos baseino, Jesenikų viršukalnės ir tarp jų plytinčios lygumos. Štai {count} vėjuotiausi miestai; eilė pasislenka su kiekvienu valandiniu atnaujinimu.",
+    "leadEmpty": "Vėjo greičiai kol kas neatkeliavo. Kai atkeliaus, Praha, Plzenė, Ūstis prie Labės, Liberecas ir Hradec Kralovė bus surikiuoti nuo stipriausio vėjo, o kalnagūbrių miesteliai paprastai atsiduria sąrašo viršuje."
+  },
   "storm-france": {
     "title": "Audros Prancūzijoje — tiesioginiai vėjas ir lietus",
     "label": "Prancūzija",
@@ -878,6 +1150,14 @@
     "metaDesc": "Tiesioginis vėjo reitingas Graikijai: vėjuotiausi miestai meltemiui ūžiant per Egėjo jūrą, atnaujinama kas valandą.",
     "leadCity": "Vėjuotiausia Graikijoje vieta dabar — {city}, {value} km/h. Meltemiui ūžiant per Egėjo jūrą ir Kikladus, šis tiesioginis reitingas išvardija {count} vėjuotiausius šalies miestus ir atnaujinamas kas valandą.",
     "leadEmpty": "Kokios audros dabar Graikijoje — Egėjo salose ar žemyne? Kai pasirodys matavimai, šis tiesioginis reitingas pagal vėjo greitį surikiuos Atėnus, Mikoną, Heraklioną, Rodą ir kitus."
+  },
+  "storm-hungary": {
+    "title": "Audros Vengrijoje — tiesioginis vėjo reitingas",
+    "label": "Vengrija",
+    "metaTitle": "Audros Vengrijoje — vėjuotiausi miestai kas valandą",
+    "metaDesc": "Kur Vengrijoje vėjas gelia labiausiai: kiekvienas didesnis miestas surikiuotas pagal dabartinį vėjo greitį, nuo Matros kalnagūbrių iki Dunojaus, perrikiuojama kas valandą.",
+    "leadCity": "Vėjuotesnės vietos šią valandą Vengrijoje nėra — {city} ir {value} km/h. Šiaurės vakarų vėjai plūsta pro Dunojaus vartus į Kišalfeldą, o Balatono audros signalinės lempos užsidega, kai per Bakonį pereina škvalo linijos. Visi {count} miestai tikrinami ir perrikiuojami kas valandą.",
+    "leadEmpty": "Anemometrai kol kas tyli. Kai tik jie praneš duomenis, Gioras, Šopronas, Šiofokas, Budapeštas ir kiti išsirikiuos pagal vėjo greitį, o pirmąsias vietas paprastai užima lygus šalies šiaurės vakarų kraštas."
   },
   "storm-iceland": {
     "title": "Audros Islandijoje — tiesioginiai vėjas ir lietus",
@@ -927,6 +1207,14 @@
     "leadCity": "Šiuo metu vėjuotiausia Norvegijos vieta — {city}, {value} km/h. Atlanto audroms trenkiantis į vakarų pakrantę ir kalnus, šis tiesioginis reitingas išvardija {count} vėjuotiausius šalies miestelius ir atnaujinamas kas valandą.",
     "leadEmpty": "Kiek dabar audringa Norvegijoje — vakarų pakrantėje ar kalnuose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal vėjo greitį surikiuos Bergeną, Olesundą, Budė, Stavangerį ir kitus."
   },
+  "storm-poland": {
+    "title": "Audros Lenkijoje — tiesioginiai vėjo greičiai",
+    "label": "Lenkija",
+    "metaTitle": "Audros Lenkijoje — vėjo greičiai nuo pajūrio iki Tatrų",
+    "metaDesc": "Vėjo stebėjimas Lenkijoje: Baltijos uostai, Pomeranijos pakrantė ir kalnų papėdės palyginti miestas po miesto, o stipriausias vėjas laikomas sąrašo viršuje.",
+    "leadCity": "Vėjas smarkiausiai pučia mieste {city} — {value} km/h. Stipriausi Lenkijos šuorai paprastai atlekia nuo Baltijos, pro Helio pusiasalį suka į Gdansko įlanką, o šiauriniu Tatrų šlaitu leidžiasi halny fenas; čia surikiuoti {count} vėjuotiausi šalies miestai, o duomenys atnaujinami kas valandą.",
+    "leadEmpty": "Ar stipriausias vėjas dabar Pomeranijos pakrantėje, ar nuo Tatrų leidžiasi halny? Kai pradės plaukti matavimai, šis reitingas pagal vėjo greitį surikiuos Gdanską, Ščeciną, Gdynę, Košaliną ir kitus."
+  },
   "storm-portugal": {
     "title": "Audros Portugalijoje — tiesiogiai vėjas ir lietus",
     "label": "Portugalija",
@@ -934,6 +1222,14 @@
     "metaDesc": "Tiesioginis vėjo reitingas Portugalijai: vėjuotiausi miestai Atlanto ciklonams slenkant palei pakrantę, nuo šiaurės iki Algarvės, atnaujinama kas valandą.",
     "leadCity": "Vėjuotiausia Portugalijoje vieta dabar — {city}, {value} km/h. Atlanto ciklonams slenkant palei pakrantę nuo šiaurės iki Algarvės, šis tiesioginis reitingas išvardija {count} vėjuotiausius šalies miestus ir atnaujinamas kas valandą.",
     "leadEmpty": "Kokios audros dabar Portugalijoje — Atlanto šiaurėje ar Algarvėje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal vėjo greitį surikiuos Portą, Lisaboną, Sagrešą, Farą ir kitus."
+  },
+  "storm-romania": {
+    "title": "Audros Rumunijoje — tiesioginiai vėjo greičiai",
+    "label": "Rumunija",
+    "metaTitle": "Audros Rumunijoje — vėjuotiausi miestai šiuo metu",
+    "metaDesc": "Tiesioginis vėjo reitingas Rumunijai: įsisiautėjus crivăț, pirmiausia jį pajunta Juodosios jūros pakrantė ir rytų lygumos — stipriausias miestų vėjas kas valandą.",
+    "leadCity": "Su {value} km/h {city} pirmauja Rumunijos vėjo reitinge. Smarkiausiai kliūva atviroms vietovėms — Bărăgano stepei, Dobrudžos plynaukštei ir plokščioms Dunojaus deltos žiotims, kur rytų vėjo niekas nelėtina. {count} vėjuotiausi miestai, perrikiuojami kiekvieną valandą.",
+    "leadEmpty": "Crivăț yra Rumunijos žiemos vėjas: jis atgena iš šiaurės rytų per Moldovos lygumą ir įsibėgėja ten, kur Seretas įteka į Dunojų. Sulaukęs greičių, šis puslapis nuo vėjuotiausio surikiuos Konstancą, Tulčą, Galacą, Brailą ir Buzeu."
   },
   "storm-spain": {
     "title": "Audros Ispanijoje — tiesiogiai vėjas ir lietus",
@@ -950,6 +1246,14 @@
     "metaDesc": "Tiesioginis vėjo reitingas Jungtinei Karalystei: vėjuotiausi miestai, kai atslenka Atlanto ciklonai, nuo atviro vakarų kranto į vidų, atnaujinamas kas valandą.",
     "leadCity": "Šiuo metu vėjuotiausia Jungtinės Karalystės vieta — {city}, {value} km/h. Atlanto ciklonams slenkant iš vakarų, šis tiesioginis reitingas išvardija {count} vėjuotiausius šalies miestus ir atnaujinamas kas valandą.",
     "leadEmpty": "Kiek dabar audringa Jungtinėje Karalystėje — atvirame vakarų krante ar šalies viduje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal vėjo greitį surikiuos Glazgą, Belfastą, Plimutą, Aberdyną ir kitus."
+  },
+  "storm-ukraine": {
+    "title": "Audros Ukrainoje — tiesioginiai vėjas ir lietus",
+    "label": "Ukraina",
+    "metaTitle": "Audros Ukrainoje — kuriuose miestuose vėjas stipriausias",
+    "metaDesc": "Tiesioginis vėjo reitingas Ukrainai: kurie miestai atlaiko stipriausią vėją nuo Azovo pakrantės iki Charkivo lygumos, o vėjuotiausi laikomi viršuje.",
+    "leadCity": "{value} km/h vėjas iškelia miestą {city} į Ukrainos audrų reitingo viršūnę. Kliūčių jam beveik nėra: atvira stepė, platūs Dniepro tvenkiniai ir žemas Azovo jūros krantas leidžia įsibėgėti, o rudens vėtros suvaro vandenį į Azovo seklumas; {count} miestai, atnaujinami kartą per valandą.",
+    "leadEmpty": "Ukrainos vėtros nevaržomos lekia per atvirą stepę, virš Dniepro tvenkinių ir palei žemą Azovo jūros krantą. Vos anemometrams pranešus, ši lentelė pagal vėjo greitį išrikiuos Charkivą, Dniprą, Poltavą ir Vinycią."
   },
   "sunshine-hours-australia": {
     "title": "Saulė Australijoje — tiesioginis reitingas",

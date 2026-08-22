@@ -1,4 +1,12 @@
 {
+  "air-quality-bosnia-herzegovina": {
+    "title": "Jakość powietrza w Bośni i Hercegowinie — AQI na żywo",
+    "label": "Bośnia i Hercegowina",
+    "metaTitle": "Powietrze w Bośni i Hercegowinie — najgorsze na żywo",
+    "metaDesc": "Ranking amerykańskiego AQI dla Bośni i Hercegowiny na żywo: to zimowe inwersje w dolinach Bosny i Miljacki rozstrzygają, gdzie oddycha się najgorzej, godzina po godzinie.",
+    "leadCity": "Najgorsze powietrze w Bośni i Hercegowinie jest o tej godzinie w mieście {city} — amerykański AQI {value}. Zimne powietrze zbiera się w wąskich dolinach kraju i zamyka je na całe dni, więziąc pod sobą dym z pieców na drewno i węgiel, wyziewy elektrowni w Tuzli i Kakanju oraz ruch wokół hut. Ta tabela wymienia {count} miast i powstaje na nowo o pełnej godzinie.",
+    "leadEmpty": "Inwersja w Sarajewie to najbardziej znana pułapka powietrzna w kraju, a mimo to Zenica, Kakanj, Lukavac i Tuzla mierzą często gorsze wartości. Gdy tylko czujniki prześlą dane, ta strona uszereguje je według amerykańskiego AQI, od najbrudniejszego powietrza."
+  },
   "air-quality-china": {
     "title": "Jakość powietrza w Chinach — ranking AQI na żywo",
     "label": "Chiny",
@@ -6,6 +14,14 @@
     "metaDesc": "Ranking jakości powietrza w Chinach na żywo: miasta z najgorszym powietrzem według amerykańskiego AQI, od Niziny Chińskiej po resztę kraju, aktualizowany co godzinę.",
     "leadCity": "Najgorsze powietrze w Chinach jest w tej chwili w mieście {city}, gdzie wskaźnik osiąga amerykański AQI {value}. Od Niziny Chińskiej po przemysłowe serce kraju ten ranking na żywo zestawia {count} najbardziej zanieczyszczonych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Chinach powietrze jest teraz najgorsze — na Nizinie Chińskiej czy na przemysłowym wschodzie? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Pekin, Szanghaj, Chengdu, Shijiazhuang i inne miasta według amerykańskiego AQI."
+  },
+  "air-quality-czechia": {
+    "title": "Jakość powietrza w Czechach — ranking AQI na żywo",
+    "label": "Czechy",
+    "metaTitle": "Jakość powietrza w Czechach — najgorsze AQI w tej chwili",
+    "metaDesc": "Ranking amerykańskiego AQI dla Czech na żywo, dla każdego, kto mieszka po zawietrznej okręgu ostrawsko-karwińskiego albo pod zimową inwersją, z nowym odczytem co godzinę.",
+    "leadCity": "Powietrzem najgorszej jakości w Czechach oddycha o tej godzinie {city}: amerykański AQI {value}. Schemat jest znajomy — zimne powietrze uwięzione w Kotlinie Ostrawskiej pod zimową inwersją, pod nim koksownie i huty, a w małych miastach piece na paliwa stałe. Uwzględniono tu wszystkie {count} miast, a ranking odświeża się raz na godzinę.",
+    "leadEmpty": "Zanim napłyną pierwsze wartości wskaźnika, ta strona nie ma czego porządkować. Gdy stacje pomiarowe prześlą dane, Ostrawa, Karwina, Hawierzów, Frydek-Mistek i Trzyniec ustawią się w kolejności, od najgorszego powietrza."
   },
   "air-quality-egypt": {
     "title": "Jakość powietrza w Egipcie — ranking AQI na żywo",
@@ -47,6 +63,14 @@
     "leadCity": "Najgorsze powietrze w Meksyku jest teraz w miejscowości {city} — amerykański AQI {value}. Od wysoko położonej Doliny Meksyku po przemysłowy Bajío ten ranking na żywo wymienia {count} najbardziej zanieczyszczonych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Meksyku powietrze jest teraz najgorsze — w Dolinie Meksyku czy w regionie Bajío? Gdy napłyną odczyty, ten ranking na żywo uszereguje Meksyk, Tolucę, Guadalajarę, Monterrey i inne według amerykańskiego AQI."
   },
+  "air-quality-north-macedonia": {
+    "title": "Jakość powietrza w Macedonii Północnej — AQI na żywo",
+    "label": "Macedonia Północna",
+    "metaTitle": "Smog w Macedonii Północnej — najgorsze powietrze",
+    "metaDesc": "Piece na drewno, wysłużone samochody i spalanie węgla brunatnego kształtują zimowe powietrze Macedonii Północnej: ta strona szereguje miasta według AQI co godzinę.",
+    "leadCity": "Tam, gdzie góry się zwierają, powietrze przestaje płynąć: {city} notuje teraz amerykański AQI {value}, najwyższy w Macedonii Północnej. Kotlina Skopijska, dolina Polog wokół Tetowa i Nizina Pelagonijska działają jak misy, w których dym bezwietrznego zimowego dnia zostaje na miejscu. Porównywanych jest {count} miast, a każda nowa godzina ustawia kolejność od nowa.",
+    "leadEmpty": "Od listopada do lutego Tetowo, Skopje, Bitola, Kiczewo i Kumanowo wymieniają się miejscami na czele krajowej tabeli smogu. Gdy napłyną pierwsze odczyty, ta strona uszereguje je według amerykańskiego AQI."
+  },
   "air-quality-pakistan": {
     "title": "Jakość powietrza w Pakistanie — ranking AQI na żywo",
     "label": "Pakistan",
@@ -54,6 +78,22 @@
     "metaDesc": "Ranking jakości powietrza w Pakistanie na żywo: miasta z najgorszym powietrzem według amerykańskiego AQI, od pasa smogu w Pendżabie po resztę kraju, aktualizowany co godzinę.",
     "leadCity": "Najgorsze powietrze w Pakistanie jest w tej chwili w mieście {city}, gdzie wskaźnik osiąga amerykański AQI {value}. W pasie smogu w Pendżabie i w największych miastach ten ranking na żywo zestawia {count} najbardziej zanieczyszczonych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Pakistanie powietrze jest teraz najgorsze — w Lahore i Pendżabie czy gdzie indziej? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Lahore, Karaczi, Fajsalabad, Peszawar i inne miasta według amerykańskiego AQI."
+  },
+  "air-quality-poland": {
+    "title": "Jakość powietrza w Polsce — ranking AQI na żywo",
+    "label": "Polska",
+    "metaTitle": "Smog w Polsce — najgorsze powietrze godzina po godzinie",
+    "metaDesc": "Gdzie w Polsce oddycha się dziś najgorzej: miasta ocenione w skali amerykańskiego AQI, od najgorszego, ze smogiem sezonu grzewczego na widoku, aktualizacja co godzinę.",
+    "leadCity": "Przy wartości amerykańskiego AQI {value} to {city} ma w tej chwili najgorsze powietrze w Polsce. Największą szkodę robi węgiel i drewno spalane w starych domowych piecach, a potem przygniecione zimową inwersją nad nieckami Górnego Śląska i w krakowskim zagłębieniu nad Wisłą; w tym zestawieniu jest {count} miast, a ich kolejność zmienia się co godzinę.",
+    "leadEmpty": "Polski smog gromadzi się tam, gdzie węglowe piece spotykają się z bezruchem zimowego powietrza: w konurbacji śląskiej i w Krakowie, leżącym w swojej kotlinie. Gdy tylko napłyną dane, poniższy ranking ustawi Kraków, Katowice, Rybnik i Zabrze według amerykańskiego AQI."
+  },
+  "air-quality-serbia": {
+    "title": "Jakość powietrza w Serbii — ranking AQI na żywo",
+    "label": "Serbia",
+    "metaTitle": "Jakość powietrza w Serbii — najbardziej zanieczyszczone miasta",
+    "metaDesc": "Serbski smog w formie rankingu: ogrzewanie węglem i drewnem, inwersje w dolinach i zagłębie węgla brunatnego Kolubary windują tu amerykański AQI najwyżej, co godzinę.",
+    "leadCity": "Najbrudniejsze powietrze w Serbii wisi w tej chwili nad miastem {city}, gdzie amerykański AQI sięga {value}. Do zamglenia dokładają się domowe piece, ruch samochodowy przez Belgrad i elektrownie zagłębia Kolubary, a w bezwietrzne zimowe noce doliny Timoku i Zachodniej Morawy trzymają je tuż nad ziemią. Poniższa lista {count} miast układa się na nowo co godzinę.",
+    "leadEmpty": "Belgrad, Valjevo, Užice, Bor i Pančevo na zmianę stają na czele serbskiej tabeli zanieczyszczeń, przede wszystkim w bezwietrzne noce sezonu grzewczego. Gdy napłyną pierwsze pomiary, ta strona ustawi je według amerykańskiego AQI."
   },
   "air-quality-thailand": {
     "title": "Jakość powietrza w Tajlandii — ranking AQI na żywo",
@@ -79,6 +119,14 @@
     "leadCity": "Najgorsze powietrze w Stanach Zjednoczonych jest w tej chwili w mieście {city}, gdzie wskaźnik osiąga amerykański AQI {value}. Czy to letni smog, czy niesiony wiatrem dym z pożarów lasów, ten ranking na żywo zestawia {count} najbardziej zanieczyszczonych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Stanach Zjednoczonych powietrze jest teraz najgorsze — kalifornijski smog czy dym z pożarów w głębi lądu? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Los Angeles, Fresno, Phoenix, Nowy Jork i inne miasta według amerykańskiego AQI."
   },
+  "cold-snap-belarus": {
+    "title": "Atak mrozu na Białorusi — najzimniejsze miasta na żywo",
+    "label": "Białoruś",
+    "metaTitle": "Mróz na Białorusi — ranking temperatur na żywo",
+    "metaDesc": "Białoruś nie ma morza, które złagodziłoby falę mrozu: ta tabela na żywo szereguje jej miasta według aktualnej temperatury, od najzimniejszego, godzina po godzinie.",
+    "leadCity": "Najzimniej na Białorusi jest obecnie w mieście {city} — {value} °C. Kraj leży głęboko we wnętrzu kontynentu i wychładza się od północnych pojezierzy przez dorzecze Dniepru po błota Prypeci na Polesiu, a Grzęda Białoruska podnosi środek kraju wyżej i czyni go jeszcze chłodniejszym. Uszeregowanych jest {count} miast, a każda godzina przynosi nowe sortowanie.",
+    "leadEmpty": "Które białoruskie miasto notuje o tej godzinie najniższą temperaturę w kraju? Gdy napłyną pierwsze obserwacje, ta tabela uszereguje Mińsk, Witebsk, Homel, Mohylew i Brześć, z najniższym odczytem na szczycie."
+  },
   "cold-snap-canada": {
     "title": "Atak mrozu w Kanadzie — temperatury na żywo",
     "label": "Kanada",
@@ -86,6 +134,14 @@
     "metaDesc": "Ranking mrozu w Kanadzie na żywo: najzimniejsze miasta od prerii po terytoria północne, uszeregowane według temperatury i aktualizowane co godzinę.",
     "leadCity": "Najzimniejszym miejscem w Kanadzie jest w tej chwili {city} z odczytem {value} °C. Od smaganych wiatrem prerii po terytoria północne ten ranking na żywo zestawia {count} najzimniejszych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie jest teraz najzimniej w Kanadzie — na preriach czy na dalekiej północy? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Winnipeg, Edmonton, Reginę, Yellowknife i inne miasta według temperatury."
+  },
+  "cold-snap-estonia": {
+    "title": "Atak mrozu w Estonii — ranking miast na żywo",
+    "label": "Estonia",
+    "metaTitle": "Mróz w Estonii — ranking najzimniejszych miast na żywo",
+    "metaDesc": "Najpierw wzgórza Haanja, na końcu wybrzeża wysp: ta strona zestawia estońskie miasta według aktualnej temperatury i wskazuje najzimniejsze, z aktualizacją co godzinę.",
+    "leadCity": "Żadne miejsce w Estonii nie jest teraz zimniejsze niż {city}, gdzie powietrze ma {value} °C. Mróz gromadzi się w śródlądowych obniżeniach wokół Jõgevy i na wzgórzach Haanja na południowym wschodzie, a Jezioro Pejpus i otwarte morze hamują spadek po obu stronach. Uszeregowanych jest {count} miast, a kolejność powstaje na nowo co godzinę.",
+    "leadEmpty": "Najniższe odczyty w Estonii mogą pojawić się głęboko na lądzie albo, rzadziej, na wyspach. Gdy tylko napłyną pomiary, ten ranking uszereguje Tartu, Narwę, Võru, Kuressaare i Tallinn, od najzimniejszego."
   },
   "cold-snap-finland": {
     "title": "Atak mrozu w Finlandii — temperatury na żywo",
@@ -102,6 +158,22 @@
     "metaDesc": "Ranking mrozu w Kazachstanie na żywo: najzimniejsze miasta na północnym stepie, uszeregowane według temperatury i aktualizowane co godzinę.",
     "leadCity": "Najzimniejszym miejscem w Kazachstanie jest w tej chwili {city} z odczytem {value} °C. Na smaganym wiatrem północnym stepie ten ranking na żywo zestawia {count} najzimniejszych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie jest teraz najzimniej w Kazachstanie — na północnym stepie czy na wschodzie? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Astanę, Kostanaj, Pawłodar, Petropawł i inne miasta według temperatury."
+  },
+  "cold-snap-latvia": {
+    "title": "Atak mrozu na Łotwie — ranking mrozu na żywo",
+    "label": "Łotwa",
+    "metaTitle": "Gdzie na Łotwie jest teraz najzimniej — ranking miast",
+    "metaDesc": "Dla wszystkich, którzy śledzą łotewską falę mrozu: tabela na żywo z najniższymi odczytami w miastach kraju, sortowana na nowo co godzinę wraz z nowymi obserwacjami.",
+    "leadCity": "W mieście {city} słupek rtęci wskazuje {value} °C — to pierwsze miejsce w łotewskiej tabeli mrozu. Najniższe odczyty zbierają się zwykle na jeziornej Łatgalii i w dolinie Gaui, gdzie nocą osiada bezruch, a otwarty Bałtyk utrzymuje łagodniejsze wybrzeże Kurlandii. Pełna lista {count} miast jest aktualizowana o każdej pełnej godzinie.",
+    "leadEmpty": "Łotewski mróz zwykle najmocniej chwyta z dala od morza — ale gdzie dokładnie o tej godzinie? Gdy napłyną obserwacje, ten ranking ustawi Dyneburg, Rzeżycę, Valmierę, Rygę i Lipawę od najzimniejszego w górę."
+  },
+  "cold-snap-lithuania": {
+    "title": "Atak mrozu na Litwie — temperatury na żywo",
+    "label": "Litwa",
+    "metaTitle": "Atak mrozu na Litwie — gdzie termometr spada najniżej",
+    "metaDesc": "Ranking mrozu dla Litwy na żywo: rzeczowe zestawienie tego, które miasto ma najniższy odczyt i o ile mroźniej jest w głębi lądu niż nad brzegiem, co godzinę.",
+    "leadCity": "Najgłębszy mróz panuje w tej chwili w mieście {city}: {value} °C. Przymrozki zbierają się najpierw w zacisznych obniżeniach Dzukii i nad środkowym Niemnem, gdzie pogodne noce wypuszczają ciepło, podczas gdy Mierzeja Kurońska i zachodni brzeg zostają zwykle o kilka stopni łagodniejsze. Wymienionych jest {count} miast, a tabela powstaje na nowo co godzinę.",
+    "leadEmpty": "W głębi Litwy czy nad Bałtykiem — gdzie mróz jest o tej godzinie najostrzejszy? Gdy tylko napłyną pierwsze pomiary, ten ranking na żywo ustawi Wilno, Kowno, Ucianę, Olitę i Kłajpedę od najniższej temperatury w górę."
   },
   "cold-snap-norway": {
     "title": "Atak mrozu w Norwegii — temperatury na żywo",
@@ -126,6 +198,14 @@
     "metaDesc": "Ranking mrozu w Szwecji na żywo: najzimniejsze miejscowości od wnętrza Norrlandu po południe kraju, uszeregowane według temperatury i aktualizowane co godzinę.",
     "leadCity": "Najzimniejszym miejscem w Szwecji jest w tej chwili {city} z odczytem {value} °C. Od wnętrza Norrlandu aż po południe ten ranking na żywo zestawia {count} najzimniejszych miejscowości kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie jest teraz najzimniej w Szwecji — we wnętrzu Norrlandu czy na północy? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Kirunę, Östersund, Umeå, Sztokholm i inne miejscowości według temperatury."
+  },
+  "cold-snap-ukraine": {
+    "title": "Atak mrozu na Ukrainie — temperatury na żywo",
+    "label": "Ukraina",
+    "metaTitle": "Mróz na Ukrainie — śledzimy najzimniejsze miasta",
+    "metaDesc": "Jak mocno mrozi na Ukrainie, miasto po mieście: odczyty uszeregowane od najniższego, a na czele zwykle północny wschód i doliny Karpat, aktualizacja co godzinę.",
+    "leadCity": "Najniższy odczyt na Ukrainie należy w tej chwili do miasta {city} — {value} °C. Powietrze kontynentalne napływa z północnego wschodu, a nad bagnami Polesia oraz na równinach Sumszczyzny i Czernihowszczyzny nic go nie hamuje; doliny Karpat mrożą po swojemu. {count} miast, przebudowywanych godzina po godzinie.",
+    "leadEmpty": "Mróz najpierw chwyta na północnym wschodzie i w osłoniętych dolinach Karpat, a wybrzeże Morza Czarnego dołącza na końcu. Gdy tylko dotrą liczby, poniższy ranking ustawi Sumy, Czernihów, Lwów i Iwano-Frankiwsk od najzimniejszego w górę."
   },
   "cold-snap-usa": {
     "title": "Atak mrozu w Stanach Zjednoczonych — temperatury na żywo",
@@ -271,6 +351,14 @@
     "leadCity": "Najsilniejszy przymrozek w Wielkiej Brytanii jest tej nocy w miejscowości {city}, gdzie minimum spada do {value} °C. Od podatnych na przymrozki szkockich dolin po osłonięte kotliny w głębi kraju ten ranking na żywo wymienia {count} najzimniejszych miejsc nocą, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Wielkiej Brytanii przymrozek jest tej nocy najsilniejszy — w szkockich dolinach czy w głębi Anglii? Gdy napłyną odczyty, ten ranking na żywo uszereguje Aviemore, Braemar, Shawbury, Benson i inne według nocnego minimum."
   },
+  "heatwave-albania": {
+    "title": "Fala upałów w Albanii — ranking temperatur na żywo",
+    "label": "Albania",
+    "metaTitle": "Upał w Albanii — temperatury miast od najwyższej",
+    "metaDesc": "O ile niziny nadadriatyckie wyprzedzają płaskowyż Korczy w upalny albański dzień: każde miasto uszeregowane według ostatniego odczytu, na nowo z danymi każdej godziny.",
+    "leadCity": "Upał jest o tej godzinie najbardziej dotkliwy w mieście {city} — {value} °C, najwyższy odczyt w całej Albanii. Skupia się w zachodnich dolinach rzecznych, nad dolną Wjosą i nad Osum w okolicach Beratu, podczas gdy wyżyny Dibry i Alpy Albańskie zostają daleko w tyle. Na liście widnieje {count} miast, a jej kolejność pisana jest od nowa co godzinę.",
+    "leadEmpty": "Który zakątek Albanii praży się najmocniej — niziny Myzeqe czy kotlina Elbasanu nad Shkumbinem? Gdy napłyną pierwsze wartości, ten ranking uszereguje Tiranę, Durrës, Fier, Elbasan i Szkodrę według temperatury."
+  },
   "heatwave-algeria": {
     "title": "Fala upałów w Algierii — temperatury na żywo",
     "label": "Algieria",
@@ -303,6 +391,22 @@
     "leadCity": "Najcieplejszym punktem Bahrajnu jest teraz {city} z wynikiem {value} °C. Na niskiej wyspie nad Zatoką Perską — gdzie wilgoć czyni upał jeszcze dotkliwszym — ten ranking na żywo zestawia {count} najgorętszych miejscowości kraju, aktualizowany co godzinę.",
     "leadEmpty": "Jak intensywny jest teraz upał w Bahrajnie? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Manamę, Ar-Rifę, Al-Muharrak i inne miejscowości według temperatury."
   },
+  "heatwave-belgium": {
+    "title": "Fala upałów w Belgii — temperatury na żywo",
+    "label": "Belgia",
+    "metaTitle": "Upał w Belgii — najwyższe dzisiejsze odczyty w miastach",
+    "metaDesc": "Belgia w czasie upału, w liczbach: jak gorąco jest teraz w każdym mieście z zestawienia i jak daleko od pierwszego do ostatniego, przy odczytach nie starszych niż godzina.",
+    "leadCity": "W zestawieniu ze wszystkimi innymi miastami Belgii najcieplejszym o tej godzinie jest {city} z odczytem {value} °C. Piaszczyste podłoże Kempów nagrzewa się szybko, dolina Mozy poniżej Liège leży zacisznie, a lessowy pas Hesbaye trzyma ciepło do wieczora. Lista liczy {count} miast, a jej kolejność ustala się na nowo o pełnej godzinie.",
+    "leadEmpty": "Belgijski upał pojawia się zwykle najpierw nad piaskami Kempów i wzdłuż korytarza Mozy. Gdy tylko napłyną pierwsze pomiary, ten ranking uszereguje Antwerpię, Hasselt, Genk, Liège i inne miasta według temperatury powietrza."
+  },
+  "heatwave-bosnia-herzegovina": {
+    "title": "Fala upałów w Bośni i Hercegowinie — gorąco na żywo",
+    "label": "Bośnia i Hercegowina",
+    "metaTitle": "Upał w Bośni i Hercegowinie — najgorętsze miejscowości",
+    "metaDesc": "Ranking temperatur dla Bośni i Hercegowiny na żywo, od doliny Neretwy i hercegowińskiego krasu po nizinę nad Sawą na północy, przeliczany co godzinę.",
+    "leadCity": "W tej chwili na prowadzenie w rankingu upałów Bośni i Hercegowiny wysuwa się {city} z {value} °C. Najmocniej dostaje się Hercegowinie: dolina Neretwy i nagi kras wokół niej chłoną słońce przez cały dzień, a jugo wnosi w głąb lądu ciepłe powietrze znad Adriatyku. Zestawiono tu {count} miejscowości, w nowej kolejności co godzinę.",
+    "leadEmpty": "Zwykle na czele są Mostar i Čapljina, leżące nisko w dolinie Neretwy, a tuż za nimi Trebinje, Bijeljina i Banja Luka. Gdy napłyną odczyty, ten ranking na żywo uszereguje miejscowości kraju według temperatury."
+  },
   "heatwave-botswana": {
     "title": "Fala upałów w Botswanie — temperatury na żywo",
     "label": "Botswana",
@@ -318,6 +422,14 @@
     "metaDesc": "Ranking upałów w Brazylii na żywo: najgorętsze miasta od sertão na północnym wschodzie po płaskowyż Środkowo-Zachodni, uszeregowane według temperatury i aktualizowane co godzinę.",
     "leadCity": "Najgorętszym miejscem w Brazylii jest w tej chwili {city} z temperaturą {value} °C. Od półsuchego sertão na północnym wschodzie po płaskowyż Środkowo-Zachodni ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie jest teraz najgoręcej w Brazylii — w sertão na północnym wschodzie czy na Środkowym Zachodzie? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje São Paulo, Rio de Janeiro, Cuiabę, Teresinę i inne miasta według temperatury."
+  },
+  "heatwave-bulgaria": {
+    "title": "Fala upałów w Bułgarii — ranking gorąca na żywo",
+    "label": "Bułgaria",
+    "metaTitle": "Upał w Bułgarii — gdzie w kraju jest najgoręcej",
+    "metaDesc": "Bułgarski ranking upałów na żywo: które miasta są najgorętsze, od Niziny Naddunajskiej po doliny na południe od Starej Płaniny, sortowany na nowo co godzinę.",
+    "leadCity": "W całej Bułgarii najwyższą temperaturę notuje {city} — {value} °C. Największy upał zbiera się zwykle nad Maricą na Nizinie Górnotrackiej i w zacisznym południowym zachodzie w okolicach Sandanskiego, gdzie powietrze śródziemnomorskie wchodzi doliną Strumy; w zestawieniu {count} najgorętszych miast kraju, aktualizowanych co godzinę.",
+    "leadEmpty": "Bułgarski upał rzadko rozkłada się równo: niziny się prażą, a miasta w górach zostają w tyle. Gdy napłyną pierwsze pomiary, ten ranking ustawi Płowdiw, Starą Zagorę, Ruse, Chaskowo i Sofię według temperatury."
   },
   "heatwave-canada": {
     "title": "Fala upałów w Kanadzie — temperatury na żywo",
@@ -342,6 +454,22 @@
     "metaDesc": "Ranking upałów w Chorwacji na żywo: najgorętsze miasta od Niziny Panońskiej w Slawonii po wybrzeże Dalmacji, uszeregowane według temperatury i aktualizowane co godzinę.",
     "leadCity": "Najgoręcej w Chorwacji jest teraz w mieście {city}, które osiąga {value} °C. Od Niziny Panońskiej w Slawonii po wybrzeże Dalmacji ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Chorwacji jest teraz najgoręcej — w śródlądowej Slawonii czy na wybrzeżu Dalmacji? Gdy napłyną pomiary, ten ranking na żywo uszereguje Zagrzeb, Split, Osijek i inne miasta według temperatury."
+  },
+  "heatwave-cyprus": {
+    "title": "Fala upałów na Cyprze — temperatury na żywo",
+    "label": "Cypr",
+    "metaTitle": "Upał na Cyprze — ranking najgorętszych miejscowości",
+    "metaDesc": "Które cypryjskie miejscowości chłodzi popołudniowa bryza, a które przetrzymują upał bez niej — temperatury na żywo, od najwyższej, z nowym sortowaniem co godzinę.",
+    "leadCity": "Cypr osiąga o tej godzinie {value} °C w miejscowości {city} — to najwyższy odczyt na wyspie. Gorąco spiętrza się na Nizinie Mesaoria wokół Nikozji, zamkniętej między masywem Trodos a Górami Kirenia, i odpuszcza tylko tam, gdzie brzeg przepuszcza powietrze znad morza; ranking liczy {count} miejscowości, a nowe sortowanie ukazuje się co godzinę.",
+    "leadEmpty": "Tabela pozostanie pusta do czasu opublikowania pierwszych temperatur. Potem Nikozja, Strowolos, Lakatamia i Aradipu ustawią się w kolejności od najwyższej temperatury, a gminy w głębi wyspy zwykle wyprzedzają te nad morzem."
+  },
+  "heatwave-czechia": {
+    "title": "Fala upałów w Czechach — ranking temperatur na żywo",
+    "label": "Czechy",
+    "metaTitle": "Upał w Czechach — gdzie piecze południe Moraw",
+    "metaDesc": "Ranking upałów w Czechach na żywo: które miasto trzyma o tej godzinie najwyższy odczyt w kraju i czy Praga jest gdzieś blisko czołówki — sprawdzane co godzinę.",
+    "leadCity": "Spośród {count} miast w tym zestawieniu najcieplej jest o tej godzinie w mieście {city}: {value} °C. Czeski upał zbiera się tam, gdzie teren leży najniżej i najzaciszniej: na nizinach Dyi i Morawy na południowym wschodzie oraz na Nizinie Połabskiej po obu stronach Łaby. Lista porządkuje się na nowo wraz z odczytami każdej godziny.",
+    "leadEmpty": "Czeskie lato czerpie upał z południowego wschodu, gdzie kraj otwiera się ku Kotlinie Panońskiej i zaczynają się winnice. Ranking wypełni się wraz z pierwszymi zapisanymi temperaturami: Brno, Znojmo, Břeclav, Hodonín i Uherské Hradiště, od najgorętszego."
   },
   "heatwave-denmark": {
     "title": "Fala upałów w Danii — temperatury na żywo",
@@ -374,6 +502,14 @@
     "metaDesc": "Ranking upałów w Grecji na żywo: najgorętsze miasta od równiny Tesalii po wyspy Morza Egejskiego i Kretę, uszeregowane według temperatury i aktualizowane co godzinę.",
     "leadCity": "Obecnie najgorętsze miasto w Grecji to {city} z temperaturą {value} °C. Od śródlądowej równiny Tesalii po wyspy Morza Egejskiego i Kretę ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Grecji jest teraz najgoręcej — na śródlądowych równinach czy na wyspach Morza Egejskiego? Gdy napłyną pomiary, ten ranking na żywo uszereguje Ateny, Saloniki, Larisę i inne miasta według temperatury."
+  },
+  "heatwave-hungary": {
+    "title": "Fala upałów na Węgrzech — ranking gorąca na żywo",
+    "label": "Węgry",
+    "metaTitle": "Upał na Węgrzech — najgorętsze miasta na puszcie",
+    "metaDesc": "Upał nad pusztą pod obserwacją: ranking największych węgierskich miast według aktualnej temperatury powietrza, przydatny każdemu, kto pracuje na zewnątrz, co godzinę.",
+    "leadCity": "Na tę chwilę najwyższy odczyt na Węgrzech należy do miasta {city} i wynosi {value} °C. Lato na Wielkiej Nizinie Węgierskiej wygląda tak: puszta praży się od doliny Cisy przez piaski Kiskunságu po Hortobágy, cienia jest mało, a wiatru jeszcze mniej. To zestawienie {count} najgorętszych miast kraju powstaje na nowo godzina po godzinie.",
+    "leadEmpty": "Segedyn, Kecskemét, Szolnok, Debreczyn — wszystkie większe miasta niziny roszczą sobie prawo do najgorętszych popołudni na Węgrzech. Ten ranking rozstrzygnie spór według temperatury powietrza, gdy tylko napłyną pierwsze wartości."
   },
   "heatwave-india": {
     "title": "Fala upałów w Indiach — temperatury na żywo",
@@ -471,6 +607,14 @@
     "leadCity": "Najgorętszym miejscem w Meksyku jest obecnie {city} z temperaturą {value} °C. Od Pustyni Sonora na północy po Kotlinę Balsas ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie jest teraz najgoręcej w Meksyku — na pustyniach północy czy na nizinach nad Pacyfikiem? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Meksyk, Guadalajarę, Monterrey, Mexicali i inne miasta według temperatury."
   },
+  "heatwave-moldova": {
+    "title": "Fala upałów w Mołdawii — ranking gorąca na żywo",
+    "label": "Mołdawia",
+    "metaTitle": "Upał w Mołdawii — temperatury miasto po mieście",
+    "metaDesc": "Mołdawskie miasta uszeregowane według temperatury powietrza na żywo, od najcieplejszego: strona do sprawdzenia przed dniem w winnicach i na polach doliny Prutu, co godzinę.",
+    "leadCity": "Najwyższa temperatura w Mołdawii o tej godzinie, {value} °C, należy do miasta {city}. Najszybciej przesycha i nagrzewa się step Budziacki na dalekim południu, tuż za nim dolny Dniestr, więc łagodniejszy koniec skali pozostaje na północy. Poniższych {count} miast sortowanych jest według ostatniego odczytu, a układ zmienia się z każdą godzinną aktualizacją.",
+    "leadEmpty": "Zalesione Kodry w środku Mołdawii są o stopień czy dwa chłodniejsze niż otwarte pola wokół nich, więc Kiszyniów rzadko prowadzi. Gdy zaczną napływać odczyty, dołączą do niego w kolejności temperatur Bielce, Kagul, Komrat i Soroki."
+  },
   "heatwave-morocco": {
     "title": "Fala upałów w Maroku — temperatury na żywo",
     "label": "Maroko",
@@ -486,6 +630,14 @@
     "metaDesc": "Ranking upałów w Namibii na żywo: najgorętsze miejscowości od wybrzeża Pustyni Namib po interior Kalahari, uszeregowane według temperatury i aktualizowane co godzinę.",
     "leadCity": "Najgorętszym miejscem w Namibii jest obecnie {city} z temperaturą {value} °C. Między Pustynią Namib nad Atlantykiem a interiorem Kalahari ten ranking na żywo zestawia {count} najgorętszych miejscowości kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie jest teraz najgoręcej w Namibii — na pustynnym wybrzeżu czy w interiorze Kalahari? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Windhuk, Walvis Bay, Oshakati i inne miejscowości według temperatury."
+  },
+  "heatwave-north-macedonia": {
+    "title": "Fala upałów w Macedonii Północnej — ranking gorąca na żywo",
+    "label": "Macedonia Północna",
+    "metaTitle": "Upał w Macedonii Północnej — najgorętsze miejscowości",
+    "metaDesc": "Gdzie kulminuje upał w Macedonii Północnej — w korytarzu Wardaru przy greckiej granicy czy w kotlinie Strumicy — przedstawione jako lista temperatur odświeżana co godzinę.",
+    "leadCity": "Upał gromadzi się najpierw w korytarzu Wardaru, a dziś prowadzi w nim {city} z {value} °C. Ciepłe powietrze znad Morza Egejskiego wpycha się doliną w górę, mijając Gewgeliję i Demir Kapiję, i przelewa się do kotliny Strumicy, podczas gdy Szar Płanina i brzegi Jeziora Ochrydzkiego pozostają wyraźnie chłodniejsze. Niżej wymieniono {count} najgorętszych miejscowości kraju, godzina po godzinie.",
+    "leadEmpty": "To niziny dolnego Wardaru i kotlina Strumicy prażą się w kraju najmocniej: gdy ranking na żywo dostanie dane do posortowania, w czołówce należy spodziewać się Gewgeliji, Walandowa, Demir Kapiji, Kawadarci i Welesu."
   },
   "heatwave-oman": {
     "title": "Fala upałów w Omanie — temperatury na żywo",
@@ -519,6 +671,14 @@
     "leadCity": "Najgorętszym miejscem na Filipinach jest teraz {city} — {value} °C. Na równinach środkowego Luzonu, w archipelagu Visayas i na Mindanao ten ranking na żywo wymienia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie na Filipinach jest teraz najgoręcej — na równinach Luzonu czy na Mindanao? Gdy napłyną odczyty, ten ranking na żywo uszereguje Manilę, Tuguegarao, Cebu, Davao i inne według temperatury."
   },
+  "heatwave-poland": {
+    "title": "Fala upałów w Polsce — temperatury na żywo",
+    "label": "Polska",
+    "metaTitle": "Upał w Polsce — najgorętsze miasta w tej chwili",
+    "metaDesc": "Upał w Polsce na bieżąco: największe miasta uszeregowane według temperatury powietrza, od najcieplejszego, od nizin zachodnich po Mazowsze, z nową kolejnością co godzinę.",
+    "leadCity": "Nigdzie w Polsce nie jest teraz cieplej niż w mieście {city}, gdzie termometr wskazuje {value} °C. Upał narasta najpierw nad Niziną Wielkopolską i wzdłuż środkowej Wisły, gdzie na otwartej równinie słońce nie napotyka żadnej przeszkody; ta tabela na żywo zestawia {count} najgorętszych miast kraju i przebudowuje się co godzinę.",
+    "leadEmpty": "Które polskie miasto jest dziś najgorętsze — to na równinie nad Wartą czy to w dolinie Wisły? Gdy tylko napłyną pierwsze pomiary, ta tabela na żywo uszereguje Poznań, Wrocław, Warszawę, Zieloną Górę i inne miasta według temperatury."
+  },
   "heatwave-portugal": {
     "title": "Fala upałów w Portugalii — temperatury na żywo",
     "label": "Portugalia",
@@ -535,6 +695,14 @@
     "leadCity": "W tej chwili najgoręcej w Katarze jest tam, gdzie prowadzi {city} z odczytem {value} °C. Od Ad-Dauhy nad Zatoką Perską po pustynne wnętrze kraju ten ranking na żywo zestawia {count} najgorętszych miast, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Katarze jest teraz najgoręcej — na parnym wybrzeżu Zatoki Perskiej czy w głębi pustyni? Gdy napłyną pomiary, ten ranking na żywo uszereguje Ad-Dauhę, Ar-Rajjan, Al-Wakrę i inne miasta według temperatury."
   },
+  "heatwave-romania": {
+    "title": "Fala upałów w Rumunii — temperatury na żywo",
+    "label": "Rumunia",
+    "metaTitle": "Upał w Rumunii — najgorętsze miasta co godzinę",
+    "metaDesc": "Ranking upałów w Rumunii na żywo: bukareszteński beton trzyma ciepło długo po tym, jak pola ostygną, a ta tabela co godzinę pokazuje, jak wypada stolica.",
+    "leadCity": "Termometr pokazuje {value} °C w mieście {city} — więcej niż gdziekolwiek indziej w Rumunii o tej godzinie. Sprawia to austru: suchy wiatr z południowego zachodu, który bez przeszkód przecina Nizinę Oltenii i zostawia pozbawione cienia pola na całe popołudnie w piecu. Poniżej {count} najgorętszych miast, a każdy godzinny odczyt może zmienić ich kolejność.",
+    "leadEmpty": "Najbardziej rozpalone popołudnia w Rumunii należą do południowego zachodu, gdzie Nizina Banacka leży płasko między Maruszą a Temeszem i nic jej nie ocienia. Ta strona ustawi Krajową, Drobetę-Turnu Severin, Timișoarę, Aleksandrię i Giurgiu, gdy tylko każde z nich prześle odczyt."
+  },
   "heatwave-russia": {
     "title": "Fala upałów w Rosji — temperatury na żywo",
     "label": "Rosja",
@@ -550,6 +718,30 @@
     "metaDesc": "Ranking upałów w Arabii Saudyjskiej na żywo: najgorętsze miasta od wybrzeża Morza Czerwonego przez pustynię arabską po Rijad, uszeregowane według temperatury i aktualizowane co godzinę.",
     "leadCity": "Najgoręcej w Arabii Saudyjskiej jest obecnie w mieście {city}, gdzie termometry wskazują {value} °C. Od wybrzeża Morza Czerwonego przez pustynię arabską po Rijad ten ranking na żywo zestawia {count} najgorętszych miast królestwa, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Arabii Saudyjskiej jest teraz najgoręcej — nad Morzem Czerwonym czy w głębi pustyni? Gdy napłyną pomiary, ten ranking na żywo uszereguje Rijad, Dżuddę, Mekkę i inne miasta według temperatury."
+  },
+  "heatwave-serbia": {
+    "title": "Fala upałów w Serbii — temperatury na żywo",
+    "label": "Serbia",
+    "metaTitle": "Upał w Serbii — najgorętsze miasta na żywo",
+    "metaDesc": "Strona o upale dla rolników, kierowców i wszystkich pracujących na zewnątrz w Serbii: miasta uszeregowane według temperatury powietrza, lista powstaje na nowo co godzinę.",
+    "leadCity": "{city} jest o tej godzinie najcieplejszym miastem Serbii, z temperaturą {value} °C. Najpierw nagrzewa się panońska równina Wojwodiny, a zaciszna dolina Wielkiej Morawy trzyma to ciepło do późnego wieczora, więc obie zwykle wymieniają się prowadzeniem. Ranking bierze pod uwagę wszystkie {count} miast i porządkuje je według aktualnej temperatury powietrza, z aktualizacją co godzinę.",
+    "leadEmpty": "Czy serbski upał zalegnie dziś nad równiną Banatu, czy w korytarzu Dunaju? Gdy tylko napłyną pierwsze pomiary, ten ranking na żywo uszereguje Nowy Sad, Zrenjanin, Smederevo, Kragujevac i Nisz według temperatury."
+  },
+  "heatwave-slovakia": {
+    "title": "Fala upałów na Słowacji — temperatury na żywo",
+    "label": "Słowacja",
+    "metaTitle": "Upał na Słowacji — gdzie dziś kulminuje gorąco",
+    "metaDesc": "Temperatury na żywo dla największych miast Słowacji, od Wyspy Żytniej i doliny Wagu po Kotlinę Hornadzką, z kolejnością odświeżaną o pełnej godzinie.",
+    "leadCity": "Słowacki ranking upałów otwiera {city} z odczytem {value} °C. Najszybciej nagrzewa się zwykle Nizina Naddunajska w okolicach Hurbanova i Komárna, tuż za nią Nizina Wschodniosłowacka nad Bodrogiem. O kolejności {count} słowackich miast poniżej decyduje wyłącznie temperatura powietrza, ustalana na nowo co godzinę.",
+    "leadEmpty": "Upał na Słowacji należy do południa kraju: do nizin nad Dunajem na zachodzie i do równin Zemplina na wschodzie. Gdy tylko zostaną opublikowane pierwsze wartości tej godziny, Nitra, Nowe Zamki, Trnawa, Michalovce i Bratysława zostaną uszeregowane od najgorętszego."
+  },
+  "heatwave-slovenia": {
+    "title": "Fala upałów w Słowenii — najcieplejsze miasta na żywo",
+    "label": "Słowenia",
+    "metaTitle": "Jak gorąco jest teraz w Słowenii — ranking miast",
+    "metaDesc": "Słoweński upał miasto po mieście: najcieplej bywa zwykle na równinie Prekmurja i nad dolną Sawą, najchłodniej w dolinach alpejskich, a lista szereguje się co godzinę.",
+    "leadCity": "Szczyt upału w Słowenii przypada na miasto {city} — {value} °C. Najpierw nagrzewa się panoński skraj kraju nad Murą i Drawą, a nisko położona kotlina Bela krajina na południowym wschodzie rzadko zostaje daleko w tyle; poniższa tabela zbiera {count} najcieplejszych miejscowości Słowenii, a jej kolejność powstaje na nowo co godzinę.",
+    "leadEmpty": "Latem panoński wschód Słowenii zwykle wyprzedza alpejski północny zachód o kilka stopni. Gdy napłyną pierwsze pomiary, lista uszereguje Murską Sobotę, Ptuj, Novo mesto, Maribor i Lublanę według temperatury."
   },
   "heatwave-south-africa": {
     "title": "Fala upałów w Republice Południowej Afryki — temperatury na żywo",
@@ -614,6 +806,14 @@
     "metaDesc": "Ranking upałów w Wielkiej Brytanii na żywo: najgorętsze miasta od południowo-wschodniej Anglii ku północy, uszeregowane według temperatury i aktualizowane co godzinę.",
     "leadCity": "Najgorętszym miejscem w Wielkiej Brytanii jest w tej chwili {city} z temperaturą {value} °C. Od południowo-wschodniej Anglii — gdzie brytyjskie upały sięgają szczytu — ku północy kraju ten ranking na żywo zestawia {count} najgorętszych miast, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie jest teraz najgoręcej w Wielkiej Brytanii — na południowym wschodzie czy w Midlands? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Londyn, Birmingham, Manchester, Cardiff i inne miasta według temperatury."
+  },
+  "heatwave-ukraine": {
+    "title": "Upały na Ukrainie — ranking temperatur na żywo",
+    "label": "Ukraina",
+    "metaTitle": "Fala upałów na Ukrainie — najgorętszy jest step",
+    "metaDesc": "Gdzie upał na Ukrainie doskwiera dziś najbardziej: stepowe południe, miasta nad Dnieprem i lasy północy w jednym zestawieniu według temperatury, od najcieplejszego.",
+    "leadCity": "Na czele ukraińskiego rankingu upałów stoi {city} z odczytem {value} °C. Najpierw nagrzewa się południowy step między dolnym Dnieprem a Morzem Czarnym, a suchy suchowiej znad równin potrafi podbić odczyty jeszcze wyżej; ta lista na żywo obejmuje {count} najgorętszych miast kraju i zmienia kolejność co godzinę.",
+    "leadEmpty": "Upał na Ukrainie zalega nad południowym stepem długo przedtem, nim dosięgnie lasów północy. Gdy napłyną pierwsze pomiary, poniższa lista ustawi Chersoń, Mikołajów, Odessę i Zaporoże według temperatury."
   },
   "heatwave-usa": {
     "title": "Fala upałów w Stanach Zjednoczonych — temperatury na żywo",
@@ -711,6 +911,14 @@
     "leadCity": "Najbardziej parno w USA jest teraz w miejscowości {city}, gdzie punkt rosy wynosi {value} °C. Od wybrzeża Zatoki Meksykańskiej po wilgotny Środkowy Zachód ten ranking na żywo wymienia {count} miast, w których powietrze jest najbardziej duszne, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w USA jest teraz najbardziej parno — nad Zatoką Meksykańską czy na Środkowym Zachodzie? Gdy napłyną odczyty, ten ranking na żywo uszereguje Houston, Nowy Orlean, Miami, Chicago i inne według punktu rosy."
   },
+  "pollen-belgium": {
+    "title": "Pyłki w Belgii — ranking stężeń na żywo",
+    "label": "Belgia",
+    "metaTitle": "Pyłki w Belgii — najwyższe stężenia miasto po mieście",
+    "metaDesc": "Dla alergików w Belgii: stężenie pyłków na żywo, miasto po mieście, ze wskazaniem, czy szczyt osiąga sezon brzozy czy traw i gdzie, aktualizacja co godzinę.",
+    "leadCity": "Ze stężeniem {value} ziaren/m³ to {city} dźwiga w tej chwili największe obciążenie pyłkowe w Belgii. Zwykle winne są brzoza i trawy, które nadciągają znad pól Condroz i łąk w dolinie Sambry, zanim swoje dołożą lasy Ardenów. Stężenia dla wszystkich {count} miast przeliczane są co godzinę.",
+    "leadEmpty": "Czy pyłków jest więcej w miastach, czy w otwartym terenie? Gdy tylko napłyną pierwsze odczyty, Namur, Charleroi, Mons, Leuven i inne miejscowości zostaną uszeregowane od największego obciążenia w dół."
+  },
   "pollen-france": {
     "title": "Pyłki we Francji — ranking alergiczny na żywo",
     "label": "Francja",
@@ -743,6 +951,14 @@
     "leadCity": "Najwyższe stężenie pyłków w USA jest teraz w miejscowości {city} i wynosi {value} ziaren/m³. Gdy pyłki drzew, traw i ambrozji osiągają szczyt od południa po Środkowy Zachód, ten ranking na żywo wymienia {count} miast z najgorszym pyleniem, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w USA pyłki dokuczają teraz najbardziej — na południu czy na Środkowym Zachodzie? Gdy napłyną odczyty, ten ranking na żywo uszereguje Atlantę, Dallas, Houston, Kansas City i inne według stężenia pyłków."
   },
+  "sea-temperature-bulgaria": {
+    "title": "Temperatura morza w Bułgarii — ranking na żywo",
+    "label": "Bułgaria",
+    "metaTitle": "Morze Czarne — temperatura wody u wybrzeży Bułgarii",
+    "metaDesc": "Temperatura morza w bułgarskich kurortach nad Morzem Czarnym, od Bałcziku na północy po Sozopol i wybrzeże Strandży, od najcieplejszej wody, z odczytami co godzinę.",
+    "leadCity": "Najcieplejsza woda na bułgarskim wybrzeżu jest dziś w miejscowości {city}: {value} °C. Od zacisznych zatok pod przylądkiem Kaliakra po długie plaże Zatoki Burgaskiej ten ranking na żywo obejmuje {count} nadmorskich miejscowości kraju i ich wodę do kąpieli, aktualizowany godzina po godzinie.",
+    "leadEmpty": "Woda do kąpieli w Morzu Czarnym nagrzewa się wiosną powoli, a ciepło trzyma jeszcze we wrześniu. Gdy tylko napłyną odczyty, ta strona uszereguje Warnę, Burgas, Nesebyr, Pomorie i Primorsko według temperatury morza."
+  },
   "sea-temperature-croatia": {
     "title": "Temperatura morza w Chorwacji — ranking na żywo",
     "label": "Chorwacja",
@@ -750,6 +966,14 @@
     "metaDesc": "Ranking temperatury morza dla Chorwacji na żywo: gdzie woda do kąpieli na Adriatyku jest teraz najcieplejsza, od Istrii po Dalmację, aktualizacja co godzinę.",
     "leadCity": "Najcieplejsza woda do kąpieli w Chorwacji jest teraz w miejscowości {city} i ma {value}°C. Wzdłuż Adriatyku od Istrii po Dalmację ten ranking na żywo wymienia {count} nadmorskich miejsc o najcieplejszym morzu, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie morze w Chorwacji jest teraz najcieplejsze — w Istrii czy w Dalmacji? Gdy napłyną odczyty, ten ranking na żywo uszereguje Split, Dubrownik, Zadar, Rijekę i inne według temperatury morza."
+  },
+  "sea-temperature-cyprus": {
+    "title": "Temperatura morza na Cyprze — ranking na żywo",
+    "label": "Cypr",
+    "metaTitle": "Temperatura morza na Cyprze — najcieplejsza woda na żywo",
+    "metaDesc": "Ranking temperatury powierzchni morza dla Cypru na żywo: jak ciepłe jest Morze Śródziemne w każdym kurorcie, od południowego wybrzeża po zachodnie zatoki, co godzinę.",
+    "leadCity": "Morze Śródziemne jest najcieplejsze u brzegów miejscowości {city} i ma {value} °C. Woda do kąpieli wzdłuż zacisznego południowego wybrzeża zwykle najdłużej trzyma ciepło, a północny meltemi potrafi zmącić odsłonięte zatoki w stronę Chrysochou; {count} nadmorskich miejscowości jest tu szeregowanych co godzinę.",
+    "leadEmpty": "Jak ciepłe jest dziś Morze Śródziemne wokół Cypru — w kurortach na południu czy w zatokach na zachodzie? Gdy napłyną pierwsze odczyty, ten ranking ustawi Limassol, Larnakę, Ajia Napę, Protaras i Pafos według temperatury morza."
   },
   "sea-temperature-greece": {
     "title": "Temperatura morza w Grecji — ranking na żywo",
@@ -823,6 +1047,22 @@
     "leadCity": "Najwięcej świeżego śniegu w Norwegii spada obecnie w miejscowości {city} — {value} cm spodziewane w nadchodzącym tygodniu. Od gór zachodnich po daleką północ ten ranking na żywo zestawia {count} najbardziej ośnieżonych miejscowości kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Norwegii spada teraz najwięcej śniegu — w górach czy na północy? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Tromsø, Lillehammer, Bodø, Røros i inne miejscowości według świeżego śniegu."
   },
+  "snow-poland": {
+    "title": "Świeży śnieg w Polsce — ranking na żywo",
+    "label": "Polska",
+    "metaTitle": "Prognoza śniegu dla Polski — gdzie spadnie go najwięcej",
+    "metaDesc": "Siedmiodniowa prognoza świeżego śniegu dla Polski: miasta uszeregowane według spodziewanych przyrostów pokrywy, od największych, z danymi sprawdzanymi co godzinę.",
+    "leadCity": "W ciągu najbliższych siedmiu dni to w mieście {city} spadnie najwięcej świeżego śniegu w Polsce: {value} cm. Najwięcej przybywa go na karpackim progu Podhala i w Beskidach, na grzbiecie Karkonoszy w Sudetach oraz na Suwalszczyźnie; w zestawieniu znajduje się {count} miast, aktualizowanych co godzinę.",
+    "leadEmpty": "Gdzie w tym tygodniu spadnie w Polsce najgrubsza warstwa świeżego śniegu — w Beskidach, na Karkonoszach czy nad suwalskimi jeziorami? Gdy prognoza się wczyta, ta tabela uszereguje Zakopane, Bielsko-Białą, Jelenią Górę, Suwałki i inne miasta według spodziewanych opadów."
+  },
+  "snow-romania": {
+    "title": "Świeży śnieg w Rumunii — prognoza 7-dniowa na żywo",
+    "label": "Rumunia",
+    "metaTitle": "Świeży śnieg w Rumunii — największe opady tygodnia",
+    "metaDesc": "Siedmiodniowa prognoza świeżego śniegu dla Rumunii: miasta z najgrubszymi opadami, od karpackiego łuku po Wyżynę Mołdawską, aktualizowane co godzinę.",
+    "leadCity": "Największy opad śniegu nadchodzącego tygodnia w Rumunii kieruje się ku miastu {city} — {value} cm. Od grzbietów Gór Fogaraskich i Rodniańskich po wzgórza Bukowiny i Kotlinę Siedmiogrodzką ta prognoza szereguje {count} miast, którym należy się najwięcej świeżego śniegu, z aktualizacją co godzinę.",
+    "leadEmpty": "Ta strona wypełni się, gdy tylko wczytają się prognozy siedmiodniowe: uszereguje wtedy Braszów, Miercurea Ciuc, Sybin, Suczawę i Baia Mare według grubości świeżego śniegu spodziewanego w nadchodzącym tygodniu."
+  },
   "snow-russia": {
     "title": "Świeży śnieg w Rosji — ranking na żywo",
     "label": "Rosja",
@@ -830,6 +1070,22 @@
     "metaDesc": "Ranking śniegu dla Rosji na żywo: gdzie pada teraz najwięcej świeżego śniegu, od Niziny Wschodnioeuropejskiej po Syberię, aktualizacja co godzinę.",
     "leadCity": "Najwięcej świeżego śniegu w Rosji jest teraz w miejscowości {city} — w nadchodzącym tygodniu spodziewane jest {value} cm. Od Niziny Wschodnioeuropejskiej po Ural i Syberię ten ranking na żywo wymienia {count} najbardziej ośnieżonych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Rosji pada teraz najwięcej śniegu — na Nizinie Wschodnioeuropejskiej czy na Syberii? Gdy napłyną odczyty, ten ranking na żywo uszereguje Moskwę, Jekaterynburg, Nowosybirsk, Murmańsk i inne według świeżego śniegu."
+  },
+  "snow-slovakia": {
+    "title": "Świeży śnieg na Słowacji — ranking na żywo",
+    "label": "Słowacja",
+    "metaTitle": "Śnieg na Słowacji — komu należy się go najwięcej",
+    "metaDesc": "Siedmiodniowa prognoza świeżego śniegu dla Słowacji, od Tatr Wysokich i Orawy po miasta Spiszu i Liptowa, z sumami przeliczanymi co godzinę.",
+    "leadCity": "W nadchodzącym tygodniu najwięcej świeżego śniegu w kraju zbierze się w mieście {city}: {value} cm. Napływ z północy usypuje śnieg w Małej Fatrze i Niżnych Tatrach, zanim swoje dostanie dolina Hronu. Ta siedmiodniowa prognoza szereguje {count} najbardziej ośnieżonych miast Słowacji, a kolejność wyliczana jest na nowo co godzinę.",
+    "leadEmpty": "Na nadchodzący tydzień nie zapisano jeszcze żadnego śniegu. Gdy prognoza się uzupełni, ta tabela ustawi Poprad, Rużomberok, Bańską Bystrzycę, Żylinę i Martin według świeżego śniegu spodziewanego przez najbliższe siedem dni."
+  },
+  "snow-slovenia": {
+    "title": "Opady śniegu w Słowenii — ranking śniegu na żywo",
+    "label": "Słowenia",
+    "metaTitle": "Prognoza śniegu dla Słowenii — siedem dni na żywo",
+    "metaDesc": "Świeży śnieg spodziewany w Słowenii w ciągu najbliższego tygodnia, od Karawanek i Pohorja po wyżyny Notranjskiej, z rankingiem aktualizowanym co godzinę.",
+    "leadCity": "{value} cm świeżego śniegu — tyle prognozuje się dla miasta {city} na najbliższe siedem dni, więcej niż gdziekolwiek indziej w Słowenii. Wilgotne powietrze znad Adriatyku piętrzy się na Alpach Julijskich i Alpach Kamnickich, a burja wymiata krawędź Krasu; poniżej {count} najbardziej ośnieżonych miejscowości, a lista odświeża się co godzinę.",
+    "leadEmpty": "O tym, ile spadnie tu śniegu, decyduje wysokość: miasta w dolinach mogą pozostać bez opadu, podczas gdy grzbiety nad nimi zasypuje. Ranking wypełni się wraz z prognozami i ustawi Jesenice, Kranj, Škofja Loka, Velenje i Celje według spodziewanych opadów śniegu."
   },
   "snow-sweden": {
     "title": "Świeży śnieg w Szwecji — ranking na żywo",
@@ -863,6 +1119,22 @@
     "leadCity": "Najbardziej wietrznym miejscem w Australii jest teraz {city} — {value} km/h. Gdy niże wschodniego wybrzeża i cyklony tropikalne przechodzą przez kraj, ten ranking na żywo wymienia {count} najbardziej wietrznych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Jak sztormowo jest teraz w Australii — na tropikalnej północy czy na południowym wybrzeżu? Gdy napłyną odczyty, ten ranking na żywo uszereguje Cairns, Darwin, Melbourne, Hobart i inne według prędkości wiatru."
   },
+  "storm-belgium": {
+    "title": "Sztormy w Belgii — prędkość wiatru na żywo",
+    "label": "Belgia",
+    "metaTitle": "Wichury w Belgii — gdzie teraz wieje najmocniej",
+    "metaDesc": "Wiatr w Belgii jako pomiar, nie prognoza: aktualna prędkość w każdym mieście z zestawienia, od najsilniejszego do najspokojniejszego, z odświeżaniem co godzinę.",
+    "leadCity": "Na liście {count} belgijskich miast uszeregowanych według prędkości wiatru pierwsze miejsce zajmuje {city} z wynikiem {value} km/h. Najsilniejsze podmuchy przychodzą z niżami schodzącymi południową częścią Morza Północnego; wiatr wchodzi potem w głąb lądu doliną Skaldy, a nagi płaskowyż Hautes Fagnes nie ma czym go zatrzymać. Co godzinę lista powstaje od nowa.",
+    "leadEmpty": "Ten ranking czeka na pierwsze pomiary wiatru. Gdy nadejdą, Ostenda, Brugia, Gandawa i Bruksela zajmą miejsca według prędkości wiatru, a odsłonięte wybrzeże Morza Północnego zwykle wyprzedza zaciszne wnętrze kraju."
+  },
+  "storm-czechia": {
+    "title": "Sztormy w Czechach — ranking wiatru na żywo",
+    "label": "Czechy",
+    "metaTitle": "Wichury w Czechach — gdzie porywy są najsilniejsze",
+    "metaDesc": "Ranking wiatru dla Czech na żywo: niże atlantyckie wchodzą nad grzbiety Szumawy i Karkonoszy, a prędkości wiatru w miastach są tu przeliczane co godzinę.",
+    "leadCity": "Najmocniej wieje teraz w mieście {city} — {value} km/h. Najpierw czują to tereny odsłonięte: krawędź Rudaw nad kotlinami północnych Czech, grzbiety Jesioników i otwarte równiny pomiędzy nimi. Oto {count} najbardziej wietrznych miast; kolejność przesuwa się z każdą godzinną aktualizacją.",
+    "leadEmpty": "Prędkości wiatru jeszcze nie napłynęły. Gdy się pojawią, Praga, Pilzno, Uście nad Łabą, Liberec i Hradec Králové zostaną uszeregowane od najsilniejszego wiatru w dół, a miasta na grzbietach zwykle znajdą się wysoko."
+  },
   "storm-france": {
     "title": "Sztormy we Francji — wiatr i deszcz na żywo",
     "label": "Francja",
@@ -878,6 +1150,14 @@
     "metaDesc": "Ranking wiatru dla Grecji na żywo: najbardziej wietrzne miasta, gdy meltemi huczy nad Morzem Egejskim, aktualizacja co godzinę.",
     "leadCity": "Najbardziej wietrznym miejscem w Grecji jest teraz {city} — {value} km/h. Gdy meltemi huczy nad Morzem Egejskim i Cykladami, ten ranking na żywo wymienia {count} najbardziej wietrznych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Jak sztormowo jest teraz w Grecji — na wyspach Morza Egejskiego czy na kontynencie? Gdy napłyną odczyty, ten ranking na żywo uszereguje Ateny, Mykonos, Heraklion, Rodos i inne według prędkości wiatru."
+  },
+  "storm-hungary": {
+    "title": "Sztormy na Węgrzech — ranking wiatru na żywo",
+    "label": "Węgry",
+    "metaTitle": "Wichury na Węgrzech — najbardziej wietrzne miasta",
+    "metaDesc": "Gdzie na Węgrzech wiatr daje się we znaki najbardziej: każde większe miasto uszeregowane według aktualnej prędkości wiatru, od grzbietów Matry po Dunaj, co godzinę.",
+    "leadCity": "{value} km/h w mieście {city} — nigdzie na Węgrzech nie wieje o tej godzinie mocniej. Wiatry z północnego zachodu wlewają się przez bramę Dunaju na Małą Nizinę Węgierską, a nad Balatonem zapalają się lampy ostrzegawcze, gdy linie szkwałowe przechodzą nad Bakony. Wiatr we wszystkich {count} miastach sprawdzany jest co godzinę, a ranking układa się na nowo.",
+    "leadEmpty": "Na razie pusto: wiatromierze jeszcze nie przesłały danych. Gdy to zrobią, Győr, Sopron, Siófok, Budapeszt i inne miasta ustawią się według prędkości wiatru, a czołowe miejsca zwykle zajmuje płaski północny zachód kraju."
   },
   "storm-iceland": {
     "title": "Sztormy na Islandii — wiatr i deszcz na żywo",
@@ -927,6 +1207,14 @@
     "leadCity": "Najbardziej wietrznym miejscem w Norwegii jest obecnie {city} z wiatrem {value} km/h. Gdy sztormy atlantyckie uderzają w zachodnie wybrzeże i góry, ten ranking na żywo zestawia {count} najbardziej wietrznych miejscowości kraju, aktualizowany co godzinę.",
     "leadEmpty": "Jak sztormowo jest teraz w Norwegii — na zachodnim wybrzeżu czy w górach? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Bergen, Ålesund, Bodø, Stavanger i inne miejscowości według prędkości wiatru."
   },
+  "storm-poland": {
+    "title": "Sztormy w Polsce — prędkość wiatru na żywo",
+    "label": "Polska",
+    "metaTitle": "Wichury w Polsce — wiatr od wybrzeża po Tatry",
+    "metaDesc": "Obserwacja wiatru w Polsce: porty bałtyckie, wybrzeże Pomorza i pogórza zestawione miasto po mieście, z najsilniejszym wiatrem na szczycie listy.",
+    "leadCity": "Wiatr osiąga największą prędkość w mieście {city} — {value} km/h. Najsilniejsze podmuchy przychodzą w Polsce zwykle znad Bałtyku i wciskają się obok Półwyspu Helskiego w Zatokę Gdańską, a halny spada z północnych stoków Tatr; {count} najbardziej wietrznych miast kraju znajduje się w tym zestawieniu, odświeżanym co godzinę.",
+    "leadEmpty": "Czy najsilniejszy wiatr wieje w tej chwili na wybrzeżu Pomorza, czy z Tatr schodzi halny? Gdy tylko zaczną napływać pomiary, ten ranking uszereguje Gdańsk, Szczecin, Gdynię, Koszalin i inne miasta według prędkości wiatru."
+  },
   "storm-portugal": {
     "title": "Sztormy w Portugalii — wiatr i deszcz na żywo",
     "label": "Portugalia",
@@ -934,6 +1222,14 @@
     "metaDesc": "Ranking wiatru dla Portugalii na żywo: najbardziej wietrzne miasta, gdy atlantyckie układy nasuwają się na wybrzeże, od północy po Algarve, aktualizacja co godzinę.",
     "leadCity": "Najbardziej wietrznym miejscem w Portugalii jest teraz {city} — {value} km/h. Gdy atlantyckie układy nasuwają się wzdłuż wybrzeża od północy po Algarve, ten ranking na żywo wymienia {count} najbardziej wietrznych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Jak sztormowo jest teraz w Portugalii — na atlantyckiej północy czy w Algarve? Gdy napłyną odczyty, ten ranking na żywo uszereguje Porto, Lizbonę, Sagres, Faro i inne według prędkości wiatru."
+  },
+  "storm-romania": {
+    "title": "Sztormy w Rumunii — prędkość wiatru na żywo",
+    "label": "Rumunia",
+    "metaTitle": "Wichury w Rumunii — najbardziej wietrzne miasta",
+    "metaDesc": "Ranking wiatru w Rumunii na żywo: gdy rozwieje się crivăț, wybrzeże Morza Czarnego i wschodnie równiny czują go pierwsze — najsilniejszy wiatr w miastach co godzinę.",
+    "leadCity": "Z wynikiem {value} km/h {city} prowadzi rumuński ranking wiatru. Najmocniej dostaje się terenom odsłoniętym — stepowi Bărăgan, wyżynie Dobrudży i płaskim ujściom Delty Dunaju, gdzie nic nie hamuje wiatru ze wschodu. Oto {count} najbardziej wietrznych miast, przestawianych o każdej pełnej godzinie.",
+    "leadEmpty": "Crivăț to zimowy wiatr Rumunii: nadciąga z północnego wschodu nad Niziną Mołdawską i nabiera rozpędu tam, gdzie Seret wpada do Dunaju. Gdy napłyną prędkości, ta strona uszereguje Konstancę, Tulczę, Gałacz, Braiłę i Buzău, od najbardziej wietrznego."
   },
   "storm-spain": {
     "title": "Sztormy w Hiszpanii — wiatr i deszcz na żywo",
@@ -950,6 +1246,14 @@
     "metaDesc": "Ranking wiatru w Wielkiej Brytanii na żywo: najbardziej wietrzne miasta, gdy przechodzą niże atlantyckie, od odsłoniętego zachodniego wybrzeża w głąb lądu, aktualizowany co godzinę.",
     "leadCity": "Najbardziej wietrznym miejscem w Wielkiej Brytanii jest w tej chwili {city} z wiatrem {value} km/h. Gdy od zachodu nadciągają niże atlantyckie, ten ranking na żywo zestawia {count} najbardziej wietrznych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Jak sztormowo jest teraz w Wielkiej Brytanii — na odsłoniętym zachodnim wybrzeżu czy w głębi lądu? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Glasgow, Belfast, Plymouth, Aberdeen i inne miasta według prędkości wiatru."
+  },
+  "storm-ukraine": {
+    "title": "Sztormy na Ukrainie — wiatr i deszcz na żywo",
+    "label": "Ukraina",
+    "metaTitle": "Wichury na Ukrainie — gdzie wiatr jest najsilniejszy",
+    "metaDesc": "Ranking wiatru dla Ukrainy na żywo: które miasta biorą na siebie najsilniejsze podmuchy, od brzegu Morza Azowskiego po równinę charkowską, najwietrzniejsze na górze.",
+    "leadCity": "Wiatr o prędkości {value} km/h stawia miasto {city} na czele ukraińskiego rankingu sztormów. Niewiele stoi mu na drodze: otwarty step, szerokie zbiorniki na Dnieprze i niski brzeg Morza Azowskiego pozwalają mu się rozpędzić, a jesienne wichury spiętrzają wodę w azowskich płyciznach; {count} miast, aktualizowanych raz na godzinę.",
+    "leadEmpty": "Ukraińskie wichury pędzą bez przeszkód przez otwarty step, nad zbiornikami Dniepru i wzdłuż niskiego brzegu Morza Azowskiego. Gdy tylko wiatromierze prześlą dane, ta tabela ustawi Charków, Dniepr, Połtawę i Winnicę według prędkości wiatru."
   },
   "sunshine-hours-australia": {
     "title": "Nasłonecznienie w Australii — ranking na żywo",

@@ -1,4 +1,12 @@
 {
+  "air-quality-bosnia-herzegovina": {
+    "title": "Qualité de l'air en Bosnie-Herzégovine — IQA en direct",
+    "label": "Bosnie-Herzégovine",
+    "metaTitle": "Qualité de l'air en Bosnie-Herzégovine — le pire air en direct",
+    "metaDesc": "Classement IQA américain en direct pour la Bosnie-Herzégovine, où les inversions hivernales des vallées de la Bosna et de la Miljacka décident quelle ville respire le plus mal, heure par heure.",
+    "leadCity": "En Bosnie-Herzégovine, c'est {city} qui respire le plus mal à cette heure — un IQA américain de {value}. L'air froid stagne dans les vallées étroites du pays et les coiffe des jours durant, emprisonnant en dessous les fumées des poêles à bois et à charbon, celles des centrales de Tuzla et de Kakanj et la circulation des aciéries. Ce tableau recense {count} villes et se reconstruit à chaque heure.",
+    "leadEmpty": "L'inversion de Sarajevo est le piège à air le plus connu du pays, et pourtant Zenica, Kakanj, Lukavac et Tuzla mesurent souvent pire. Dès que les capteurs transmettent, cette page les classe par IQA américain, l'air le plus sale en tête."
+  },
   "air-quality-china": {
     "title": "Qualité de l'air en Chine — classement IQA en direct",
     "label": "Chine",
@@ -6,6 +14,14 @@
     "metaDesc": "Classement de la qualité de l'air en direct pour la Chine : les villes où l'air est le plus mauvais en ce moment selon l'IQA américain, de la plaine de Chine du Nord vers l'extérieur, actualisé toutes les heures.",
     "leadCity": "En ce moment, l'air le plus mauvais de Chine se trouve à {city}, avec un IQA américain de {value}. De la plaine de Chine du Nord au cœur industriel du pays, ce classement en direct répertorie les {count} villes les plus polluées, actualisé toutes les heures.",
     "leadEmpty": "Où l'air est-il le plus mauvais en Chine en ce moment — dans la plaine de Chine du Nord ou dans l'est industriel ? Dès l'arrivée des relevés, ce classement en direct trie Pékin, Shanghai, Chengdu, Shijiazhuang et bien d'autres par IQA américain."
+  },
+  "air-quality-czechia": {
+    "title": "Qualité de l'air en Tchéquie — classement IQA en direct",
+    "label": "Tchéquie",
+    "metaTitle": "Qualité de l'air en Tchéquie — le pire IQA du moment",
+    "metaDesc": "Classement IQA américain en direct pour la Tchéquie, pensé pour qui vit sous le vent du bassin industriel d'Ostrava-Karviná ou sous une inversion hivernale, relevé neuf chaque heure.",
+    "leadCity": "Air le plus mauvais de Tchéquie à cette heure : {city}, avec un IQA américain de {value}. Le schéma est connu — l'air froid piégé dans le bassin d'Ostrava sous une inversion hivernale, les cokeries et les aciéries en dessous, les poêles à combustible solide dans les petites villes. Les {count} villes sont toutes classées ici, et le classement est actualisé une fois par heure.",
+    "leadEmpty": "Tant que les premières valeurs de l'indice ne sont pas arrivées, cette page n'a rien à trier. Dès que les stations de mesure transmettent, Ostrava, Karviná, Havířov, Frýdek-Místek et Třinec se rangent, l'air le plus sale en tête."
   },
   "air-quality-egypt": {
     "title": "Qualité de l'air en Égypte — classement IQA en direct",
@@ -47,6 +63,14 @@
     "leadCity": "En ce moment, c'est à {city} que l'air est le plus mauvais du Mexique, avec un IQA américain de {value}. De la vallée de Mexico en altitude au Bajío industriel, ce classement en direct recense les {count} villes les plus polluées du pays, actualisé chaque heure.",
     "leadEmpty": "Où l'air est-il le plus mauvais au Mexique en ce moment — dans la vallée de Mexico ou dans le Bajío ? Dès l'arrivée des relevés, ce classement en direct trie Mexico, Toluca, Guadalajara, Monterrey et d'autres par IQA américain."
   },
+  "air-quality-north-macedonia": {
+    "title": "Qualité de l'air en Macédoine du Nord — IQA en direct",
+    "label": "Macédoine du Nord",
+    "metaTitle": "Pollution en Macédoine du Nord — l'air le plus mauvais en direct",
+    "metaDesc": "Poêles à bois, parc automobile vieillissant et combustion du lignite façonnent l'air hivernal de Macédoine du Nord : cette page classe les villes du pays par IQA américain et se refait chaque heure.",
+    "leadCity": "Là où les montagnes se referment, l'air cesse de circuler : {city} affiche à présent un IQA américain de {value}, le plus élevé de Macédoine du Nord. Le bassin de Skopje, la vallée du Polog à Tetovo et la plaine de Pélagonie fonctionnent tous comme des cuvettes et retiennent sur place les fumées d'une journée d'hiver sans vent. {count} villes sont comparées ici, et chaque nouvelle heure remet l'ordre à zéro.",
+    "leadEmpty": "De novembre à février, Tetovo, Skopje, Bitola, Kičevo et Kumanovo échangent leurs places en haut du tableau du smog national. Dès l'arrivée des premiers relevés, cette page les ordonnera par IQA américain."
+  },
   "air-quality-pakistan": {
     "title": "Qualité de l'air au Pakistan — classement IQA en direct",
     "label": "Pakistan",
@@ -54,6 +78,22 @@
     "metaDesc": "Classement de la qualité de l'air en direct pour le Pakistan : les villes où l'air est le plus mauvais en ce moment selon l'IQA américain, de la ceinture de smog du Pendjab vers l'extérieur, actualisé toutes les heures.",
     "leadCity": "En ce moment, l'air le plus mauvais du Pakistan se trouve à {city}, avec un IQA américain de {value}. À travers la ceinture de smog du Pendjab et les grandes villes, ce classement en direct répertorie les {count} villes les plus polluées du pays, actualisé toutes les heures.",
     "leadEmpty": "Où l'air est-il le plus mauvais au Pakistan en ce moment — à Lahore et au Pendjab ou ailleurs ? Dès l'arrivée des relevés, ce classement en direct trie Lahore, Karachi, Faisalabad, Peshawar et bien d'autres par IQA américain."
+  },
+  "air-quality-poland": {
+    "title": "Qualité de l'air en Pologne — classement IQA en direct",
+    "label": "Pologne",
+    "metaTitle": "Smog en Pologne — la pire qualité de l'air, heure par heure",
+    "metaDesc": "Où l'air est-il le plus malsain en Pologne aujourd'hui ? Les villes notées sur l'échelle IQA américaine, les pires en tête, smog de la saison de chauffe compris, actualisé chaque heure.",
+    "leadCity": "Avec un IQA américain de {value}, {city} respire l'air le plus mauvais de Pologne en ce moment. Le charbon et le bois brûlés dans de vieux poêles domestiques, puis plaqués au sol par les inversions hivernales sur le bassin de Silésie et dans la cuvette de Cracovie au bord de la Vistule, font l'essentiel des dégâts ; {count} villes sont classées ici, dans un ordre renouvelé chaque heure.",
+    "leadEmpty": "Le smog polonais s'accumule là où les poêles à charbon et l'air d'hiver immobile se rencontrent : la conurbation silésienne, et Cracovie au fond de sa vallée. Dès l'arrivée des données, le classement ci-dessous place Cracovie, Katowice, Rybnik et Zabrze par ordre d'IQA américain."
+  },
+  "air-quality-serbia": {
+    "title": "Qualité de l'air en Serbie — classement IQA en direct",
+    "label": "Serbie",
+    "metaTitle": "Qualité de l'air en Serbie — les villes les plus polluées",
+    "metaDesc": "Le smog serbe sous forme de classement : chauffage au charbon et au bois, inversions de vallée et bassin lignitifère de Kolubara poussent l'IQA américain au plus haut, retrié chaque heure.",
+    "leadCity": "L'air le plus sale de Serbie stagne en ce moment au-dessus de {city}, avec un IQA américain de {value}. Les poêles domestiques, la circulation dans Belgrade et les centrales du bassin de Kolubara alimentent tous la brume, et les nuits d'hiver sans vent, les vallées du Timok et de la Morava occidentale la maintiennent au ras du sol. Les {count} villes ci-dessous sont reclassées chaque heure.",
+    "leadEmpty": "Belgrade, Valjevo, Užice, Bor et Pančevo prennent tour à tour la tête du tableau de la pollution en Serbie, surtout lors des nuits sans vent de la saison de chauffe. Dès l'arrivée des premières mesures, cette page les ordonne par IQA américain."
   },
   "air-quality-thailand": {
     "title": "Qualité de l'air en Thaïlande — classement IQA en direct",
@@ -79,6 +119,14 @@
     "leadCity": "En ce moment, l'air le plus mauvais des États-Unis se trouve à {city}, avec un IQA américain de {value}. Qu'il s'agisse du smog estival ou des fumées d'incendies qui dérivent, ce classement en direct répertorie les {count} villes les plus polluées du pays, actualisé toutes les heures.",
     "leadEmpty": "Où l'air est-il le plus mauvais aux États-Unis en ce moment — le smog californien ou les fumées d'incendies de l'intérieur ? Dès l'arrivée des relevés, ce classement en direct trie Los Angeles, Fresno, Phoenix, New York et bien d'autres par IQA américain."
   },
+  "cold-snap-belarus": {
+    "title": "Vague de froid en Biélorussie — villes les plus froides en direct",
+    "label": "Biélorussie",
+    "metaTitle": "Vague de froid en Biélorussie — classement des températures",
+    "metaDesc": "La Biélorussie n'a pas de côte pour adoucir une vague de froid : ce tableau en direct classe ses villes par température actuelle, la plus froide en tête, tenu à jour heure par heure.",
+    "leadCity": "La ville la plus froide de Biélorussie est pour l'instant {city}, avec {value} °C. Au cœur du continent, le pays se refroidit depuis les lacs du nord jusqu'au bassin du Dniepr et aux marais du Pripiat, en Polésie, et la dorsale biélorusse relève le centre plus haut et plus froid encore. {count} villes sont classées, et chaque heure apporte un tri neuf.",
+    "leadEmpty": "Quelle ville biélorusse détient le relevé le plus bas du pays à cette heure ? Dès l'arrivée des premières observations, ce tableau classe Minsk, Vitebsk, Gomel, Moguilev et Brest, la valeur la plus basse en tête."
+  },
   "cold-snap-canada": {
     "title": "Vague de froid au Canada — températures en direct",
     "label": "Canada",
@@ -86,6 +134,14 @@
     "metaDesc": "Classement du froid en direct pour le Canada : les villes les plus froides, des Prairies aux territoires du Nord, triées par température et actualisées toutes les heures.",
     "leadCity": "L'endroit le plus froid du Canada en ce moment est {city}, à {value} °C. Des Prairies balayées par le vent aux territoires du Nord, ce classement en direct répertorie les {count} villes les plus froides du pays, actualisé toutes les heures.",
     "leadEmpty": "Où fait-il le plus froid au Canada en ce moment — dans les Prairies ou dans le Grand Nord ? Dès l'arrivée des relevés, ce classement en direct trie Winnipeg, Edmonton, Regina, Yellowknife et bien d'autres par température."
+  },
+  "cold-snap-estonia": {
+    "title": "Vague de froid en Estonie — classement des villes en direct",
+    "label": "Estonie",
+    "metaTitle": "Grand froid en Estonie — classement des villes les plus froides",
+    "metaDesc": "Les hauteurs de Haanja d'abord, les côtes insulaires en dernier : cette page compare les villes estoniennes à la température du moment et désigne la plus froide, avec une actualisation horaire.",
+    "leadCity": "Aucun endroit d'Estonie n'est plus froid que {city} en ce moment, où l'air se tient à {value} °C. Le gel s'accumule dans les creux intérieurs autour de Jõgeva et sur les hauteurs de Haanja, au sud-est, tandis que le lac Peïpous et la mer ouverte freinent la chute de part et d'autre. {count} villes sont classées, et l'ordre est redessiné chaque heure.",
+    "leadEmpty": "Les relevés les plus bas d'Estonie peuvent apparaître au cœur du continent ou, plus rarement, sur les îles. Dès l'arrivée des mesures, ce classement trie Tartu, Narva, Võru, Kuressaare et Tallinn, la plus froide en tête."
   },
   "cold-snap-finland": {
     "title": "Vague de froid en Finlande — températures en direct",
@@ -102,6 +158,22 @@
     "metaDesc": "Classement du froid en direct pour le Kazakhstan : les villes les plus froides à travers la steppe septentrionale, triées par température et actualisées toutes les heures.",
     "leadCity": "L'endroit le plus froid du Kazakhstan en ce moment est {city}, à {value} °C. À travers la steppe septentrionale balayée par le vent, ce classement en direct répertorie les {count} villes les plus froides du pays, actualisé toutes les heures.",
     "leadEmpty": "Où fait-il le plus froid au Kazakhstan en ce moment — dans la steppe septentrionale ou à l'est ? Dès l'arrivée des relevés, ce classement en direct trie Astana, Kostanaï, Pavlodar, Petropavl et bien d'autres par température."
+  },
+  "cold-snap-latvia": {
+    "title": "Vague de froid en Lettonie — classement du froid en direct",
+    "label": "Lettonie",
+    "metaTitle": "Où fait-il le plus froid en Lettonie ? Classement en direct",
+    "metaDesc": "Conçue pour qui suit une vague de froid lettone : un tableau en direct des relevés urbains les plus bas du pays, retrié chaque heure à mesure que les observations arrivent.",
+    "leadCity": "À {city}, le mercure se tient à {value} °C, en tête du tableau du froid en Lettonie. Les relevés les plus bas se rassemblent d'ordinaire dans le pays des lacs de Latgale et le long de la vallée de la Gauja, où l'air immobile stagne toute la nuit, alors que la Baltique ouverte adoucit la côte de Courlande. La liste complète des {count} villes est actualisée au début de chaque heure.",
+    "leadEmpty": "Le froid letton mord d'ordinaire le plus fort loin de la mer — mais où exactement, à cette heure ? Dès l'arrivée des observations, ce classement aligne Daugavpils, Rēzekne, Valmiera, Riga et Liepāja du plus froid vers le moins froid."
+  },
+  "cold-snap-lithuania": {
+    "title": "Vague de froid en Lituanie — températures en direct",
+    "label": "Lituanie",
+    "metaTitle": "Vague de froid en Lituanie — les villes les plus froides",
+    "metaDesc": "Classement du froid en direct pour la Lituanie : un état des lieux net de la ville au relevé le plus bas et de l'écart entre l'intérieur et le littoral, actualisé chaque heure.",
+    "leadCity": "Le froid est le plus mordant à {city} pour l'heure : {value} °C. Le gel se rassemble d'abord dans les creux abrités de Dzūkija et le long du moyen Niémen, où les nuits claires évacuent la chaleur, tandis que l'isthme de Courlande et le littoral occidental conservent d'ordinaire quelques degrés de plus. Les {count} villes sont toutes listées, et le tableau est reconstruit chaque heure.",
+    "leadEmpty": "L'intérieur lituanien ou le rivage de la Baltique — où le froid est-il le plus vif à cette heure ? Dès l'arrivée des premiers relevés, ce classement en direct trie Vilnius, Kaunas, Utena, Alytus et Klaipėda à partir de la température la plus basse."
   },
   "cold-snap-norway": {
     "title": "Vague de froid en Norvège — températures en direct",
@@ -126,6 +198,14 @@
     "metaDesc": "Classement du froid en direct pour la Suède : les localités les plus froides, de l'intérieur du Norrland au sud, triées par température et actualisées toutes les heures.",
     "leadCity": "L'endroit le plus froid de Suède en ce moment est {city}, à {value} °C. De l'intérieur du Norrland jusqu'au sud, ce classement en direct répertorie les {count} localités les plus froides du pays, actualisé toutes les heures.",
     "leadEmpty": "Où fait-il le plus froid en Suède en ce moment — dans l'intérieur du Norrland ou au nord ? Dès l'arrivée des relevés, ce classement en direct trie Kiruna, Östersund, Umeå, Stockholm et bien d'autres par température."
+  },
+  "cold-snap-ukraine": {
+    "title": "Vague de froid en Ukraine — températures en direct",
+    "label": "Ukraine",
+    "metaTitle": "Vague de froid en Ukraine — suivi des villes les plus froides",
+    "metaDesc": "L'intensité du gel à travers l'Ukraine, ville par ville : relevés classés du plus froid au moins froid, le nord-est et les vallées des Carpates généralement en tête.",
+    "leadCity": "Le relevé le plus froid d'Ukraine revient pour l'instant à {city}, avec {value} °C. L'air continental arrive du nord-est sans rien pour le freiner sur les marais de Polésie et les plaines de Soumy et de Tchernihiv, tandis que les vallées des Carpates fabriquent leur propre gel ; {count} villes, reclassées heure après heure.",
+    "leadEmpty": "Le gel mord d'abord dans le nord-est et dans les vallées abritées des Carpates, la côte de la mer Noire suivant en dernier. Une fois les chiffres transmis, le classement ci-dessous ordonne Soumy, Tchernihiv, Lviv et Ivano-Frankivsk du plus froid au moins froid."
   },
   "cold-snap-usa": {
     "title": "Vague de froid aux États-Unis — températures en direct",
@@ -271,6 +351,14 @@
     "leadCity": "La gelée la plus forte du Royaume-Uni cette nuit se situe à {city}, où le mercure descend à {value} °C. Des vallées écossaises sujettes au gel aux cuvettes abritées de l'intérieur, ce classement en direct recense les {count} lieux les plus froids de la nuit, actualisé chaque heure.",
     "leadEmpty": "Où la gelée est-elle la plus forte au Royaume-Uni cette nuit — dans les vallées écossaises ou dans l'intérieur de l'Angleterre ? Dès l'arrivée des relevés, ce classement en direct trie Aviemore, Braemar, Shawbury, Benson et d'autres par minimale nocturne."
   },
+  "heatwave-albania": {
+    "title": "Canicule en Albanie — classement des températures en direct",
+    "label": "Albanie",
+    "metaTitle": "Canicule en Albanie — températures, la plus élevée d'abord",
+    "metaDesc": "De combien les basses terres adriatiques devancent le plateau de Korçë par jour de forte chaleur en Albanie : chaque ville ordonnée selon son dernier relevé, reclassée chaque heure.",
+    "leadCity": "La chaleur est la plus intense à {city} à cette heure — {value} °C, le relevé le plus élevé de toute l'Albanie. Elle se concentre dans les vallées fluviales de l'ouest, la basse Vjosa et l'Osum autour de Berat, tandis que les hautes terres de Dibër et les Alpes albanaises restent nettement en retrait. {count} villes figurent ci-dessous, la liste étant réécrite chaque heure.",
+    "leadEmpty": "Quel coin d'Albanie cuit le plus fort — la plaine de Myzeqe ou le bassin d'Elbasan le long du Shkumbin ? À l'arrivée des premières valeurs, ce classement trie Tirana, Durrës, Fier, Elbasan et Shkodër par température."
+  },
   "heatwave-algeria": {
     "title": "Canicule en Algérie — températures en direct",
     "label": "Algérie",
@@ -303,6 +391,22 @@
     "leadCity": "Actuellement, {city} occupe la tête du classement à Bahreïn avec {value} °C. Sur cette île basse du Golfe, où l'humidité rend la chaleur plus mordante encore, ce classement en direct recense les {count} localités les plus chaudes du pays, actualisé chaque heure.",
     "leadEmpty": "Quelle est l'intensité de la chaleur à Bahreïn en ce moment ? Dès l'arrivée des relevés, ce classement en direct trie Manama, Riffa, Muharraq et d'autres par température."
   },
+  "heatwave-belgium": {
+    "title": "Canicule en Belgique — températures en direct",
+    "label": "Belgique",
+    "metaTitle": "Canicule en Belgique — les relevés urbains les plus élevés",
+    "metaDesc": "La Belgique en canicule, chiffres à l'appui : la température de chaque ville classée à l'instant présent, l'écart de la première à la dernière, aucun relevé de plus d'une heure.",
+    "leadCity": "Comparée à toutes les autres villes belges, {city} ressort comme la plus chaude à cette heure, avec {value} °C. Les sols sablonneux du plateau de Campine se réchauffent vite, la vallée de la Meuse en aval de Liège reste à l'abri, et les limons de Hesbaye gardent la chaleur jusqu'en soirée. La liste compte {count} villes, et son ordre est refixé à chaque heure.",
+    "leadEmpty": "D'ordinaire, la chaleur belge apparaît d'abord sur les sables de Campine et le long du sillon mosan. Dès l'arrivée des premiers relevés, ce classement triera Anvers, Hasselt, Genk, Liège et d'autres par température de l'air."
+  },
+  "heatwave-bosnia-herzegovina": {
+    "title": "Canicule en Bosnie-Herzégovine — chaleur en direct",
+    "label": "Bosnie-Herzégovine",
+    "metaTitle": "Chaleur en Bosnie-Herzégovine — les villes les plus chaudes",
+    "metaDesc": "Classement des températures en direct pour la Bosnie-Herzégovine, de la vallée de la Neretva et du karst herzégovinien à la plaine de la Save au nord, recalculé chaque heure.",
+    "leadCity": "En ce moment, {city} occupe la première place du classement de la chaleur en Bosnie-Herzégovine avec {value} °C. C'est l'Herzégovine qui encaisse le plus : la vallée de la Neretva et le karst nu qui l'entoure absorbent le soleil tout le jour, et le jugo pousse l'air chaud de l'Adriatique vers l'intérieur. {count} localités sont listées ici, dans un ordre renouvelé chaque heure.",
+    "leadEmpty": "Mostar et Čapljina, au fond de la vallée de la Neretva, sont les favorites habituelles, avec Trebinje, Bijeljina et Banja Luka juste derrière. Dès l'arrivée des relevés, ce classement en direct trie les localités du pays par température."
+  },
   "heatwave-botswana": {
     "title": "Canicule au Botswana — températures en direct",
     "label": "Botswana",
@@ -318,6 +422,14 @@
     "metaDesc": "Classement de la chaleur en direct pour le Brésil : les villes les plus chaudes, du sertão du Nordeste au Centre-Ouest, triées par température et actualisées toutes les heures.",
     "leadCity": "L'endroit le plus chaud du Brésil en ce moment est {city}, à {value} °C. Du sertão semi-aride du Nordeste au plateau du Centre-Ouest, ce classement en direct répertorie les {count} villes les plus chaudes du pays, actualisé toutes les heures.",
     "leadEmpty": "Où fait-il le plus chaud au Brésil en ce moment — dans le sertão du Nordeste ou au Centre-Ouest ? Dès l'arrivée des relevés, ce classement en direct trie São Paulo, Rio de Janeiro, Cuiabá, Teresina et bien d'autres par température."
+  },
+  "heatwave-bulgaria": {
+    "title": "Canicule en Bulgarie — classement de la chaleur en direct",
+    "label": "Bulgarie",
+    "metaTitle": "Chaleur en Bulgarie — là où le pays est le plus chaud",
+    "metaDesc": "Classement de la chaleur en direct pour la Bulgarie : quelles villes sont les plus chaudes, de la plaine du Danube aux vallées au sud du Grand Balkan, retrié chaque heure.",
+    "leadCity": "À travers la Bulgarie, la chaleur culmine à {city} — {value} °C. Elle s'accumule d'ordinaire le long de la Maritsa, dans la plaine de Haute-Thrace, et dans le sud-ouest abrité près de Sandanski, où l'air méditerranéen remonte la vallée de la Strouma ; les {count} villes les plus chaudes du pays suivent, avec une actualisation horaire.",
+    "leadEmpty": "La chaleur bulgare se répartit rarement de façon égale : les plaines cuisent pendant que les villes de montagne se retiennent. Dès les premières mesures, ce classement ordonnera Plovdiv, Stara Zagora, Roussé, Haskovo et Sofia par température."
   },
   "heatwave-canada": {
     "title": "Canicule au Canada — températures en direct",
@@ -342,6 +454,22 @@
     "metaDesc": "Classement thermique en direct pour la Croatie : les villes les plus chaudes, de la plaine pannonienne de Slavonie à la côte dalmate, triées par température et actualisées chaque heure.",
     "leadCity": "En Croatie, la ville la plus chaude du moment est {city}, avec {value} °C. De la plaine pannonienne de Slavonie à la côte dalmate, ce classement en direct recense les {count} villes les plus chaudes du pays, actualisé chaque heure.",
     "leadEmpty": "Où fait-il le plus chaud en Croatie en ce moment — dans l'intérieur de la Slavonie ou sur la côte dalmate ? Dès l'arrivée des relevés, ce classement en direct trie Zagreb, Split, Osijek et d'autres par température."
+  },
+  "heatwave-cyprus": {
+    "title": "Canicule à Chypre — températures en direct",
+    "label": "Chypre",
+    "metaTitle": "Canicule à Chypre — les localités les plus chaudes en direct",
+    "metaDesc": "Quelles localités chypriotes profitent de la brise de mer de l'après-midi et lesquelles subissent la chaleur sans elle : températures en direct, les plus élevées d'abord, avec un nouveau tri chaque heure.",
+    "leadCity": "Chypre atteint {value} °C à {city}, le relevé le plus élevé de l'île à cette heure. La chaleur s'accumule sur la plaine de Mésorée autour de Nicosie, enserrée entre le massif du Troodos et la chaîne de Kyrenia, et ne faiblit que là où le rivage laisse passer l'air marin ; le classement couvre {count} localités, avec un tri neuf publié chaque heure.",
+    "leadEmpty": "Le tableau reste vide jusqu'à la publication des premières températures. Ensuite, Nicosie, Strovolos, Lakatamia et Aradippou sont ordonnées de la plus chaude à la moins chaude, les communes de l'intérieur devançant d'ordinaire celles du littoral."
+  },
+  "heatwave-czechia": {
+    "title": "Canicule en Tchéquie — classement des températures en direct",
+    "label": "Tchéquie",
+    "metaTitle": "Canicule en Tchéquie — quand la Moravie du Sud cuit",
+    "metaDesc": "Classement thermique en direct pour la Tchéquie : quelle ville détient le relevé le plus élevé du pays à cette heure, et si Prague en est proche, revu chaque heure.",
+    "leadCity": "Sur les {count} villes classées ici, {city} est la plus chaude à cette heure, avec {value} °C. La chaleur tchèque s'accumule là où la terre est la plus basse et la mieux abritée : les plaines de la Dyje et de la Morava au sud-est, et la plaine du Polabí de part et d'autre de l'Elbe. La liste est retriée à mesure que les relevés de chaque heure arrivent.",
+    "leadEmpty": "Les étés tchèques tirent leur chaleur du sud-est, là où le pays s'ouvre vers le bassin pannonien et où commencent les vignobles. Le classement se remplit dès l'enregistrement des premières températures : Brno, Znojmo, Břeclav, Hodonín et Uherské Hradiště, la plus chaude en tête."
   },
   "heatwave-denmark": {
     "title": "Canicule au Danemark — températures en direct",
@@ -374,6 +502,14 @@
     "metaDesc": "Classement thermique en direct pour la Grèce : les villes les plus chaudes, de la plaine de Thessalie aux îles de la mer Égée et à la Crète, triées par température et actualisées chaque heure.",
     "leadCity": "La palme de la chaleur revient en Grèce à {city}, où le thermomètre monte à {value} °C. De la plaine intérieure de Thessalie aux îles de la mer Égée et à la Crète, ce classement en direct recense les {count} villes les plus chaudes du pays, actualisé chaque heure.",
     "leadEmpty": "Où fait-il le plus chaud en Grèce en ce moment — dans les plaines intérieures ou sur les îles de la mer Égée ? Dès l'arrivée des relevés, ce classement en direct trie Athènes, Thessalonique, Larissa et d'autres par température."
+  },
+  "heatwave-hungary": {
+    "title": "Canicule en Hongrie — classement de la chaleur en direct",
+    "label": "Hongrie",
+    "metaTitle": "Canicule en Hongrie — les villes les plus chaudes de la plaine",
+    "metaDesc": "Suivi de la chaleur sur la puszta : classement en direct des plus grandes villes de Hongrie par température de l'air, utile à qui travaille dehors, retrié chaque heure.",
+    "leadCity": "En l'état, le relevé le plus élevé de toute la Hongrie est celui de {city}, avec {value} °C. L'été sur la Grande Plaine fonctionne ainsi : la puszta cuit, de la vallée de la Tisza aux sables du Kiskunság jusqu'au Hortobágy, avec peu d'ombre et encore moins de brise. Ce classement des {count} villes les plus chaudes du pays est redessiné heure après heure.",
+    "leadEmpty": "Szeged, Kecskemét, Szolnok, Debrecen — les grandes villes de la plaine prétendent toutes aux après-midi les plus chaudes de Hongrie. Ce classement tranchera par température de l'air dès l'arrivée des premières valeurs."
   },
   "heatwave-india": {
     "title": "Canicule en Inde — températures en direct",
@@ -471,6 +607,14 @@
     "leadCity": "L'endroit le plus chaud du Mexique en ce moment est {city}, à {value} °C. Du désert de Sonora au nord à la dépression du Balsas, ce classement en direct répertorie les {count} villes les plus chaudes du pays, actualisé toutes les heures.",
     "leadEmpty": "Où fait-il le plus chaud au Mexique en ce moment — dans les déserts du nord ou sur les basses terres du Pacifique ? Dès l'arrivée des relevés, ce classement en direct trie Mexico, Guadalajara, Monterrey, Mexicali et bien d'autres par température."
   },
+  "heatwave-moldova": {
+    "title": "Canicule en Moldavie — classement de la chaleur en direct",
+    "label": "Moldavie",
+    "metaTitle": "Canicule en Moldavie — les températures ville par ville",
+    "metaDesc": "Les villes de Moldavie classées par température de l'air en direct, la plus chaude d'abord : à consulter avant une journée dans les vignes et les champs de la vallée du Prut, compilé chaque heure.",
+    "leadCity": "La température la plus élevée de Moldavie à cette heure, {value} °C, revient à {city}. La steppe du Boudjak, à l'extrême sud, s'assèche et se réchauffe la première, le bas Dniestr suivant de près, si bien que le nord occupe l'extrémité la plus clémente de l'échelle. Les {count} localités ci-dessous sont triées selon leur dernier relevé, le classement changeant à chaque actualisation horaire.",
+    "leadEmpty": "Le pays boisé des Codri, au centre de la Moldavie, reste d'un degré ou deux en retrait des terres agricoles ouvertes qui l'entourent : Chișinău mène donc rarement. Dès que les relevés commencent à arriver, Bălți, Cahul, Comrat et Soroca la rejoignent par ordre de température."
+  },
   "heatwave-morocco": {
     "title": "Canicule au Maroc — températures en direct",
     "label": "Maroc",
@@ -486,6 +630,14 @@
     "metaDesc": "Classement de la chaleur en direct pour la Namibie : les localités les plus chaudes, de la côte du désert du Namib à l'intérieur du Kalahari, triées par température et actualisées toutes les heures.",
     "leadCity": "L'endroit le plus chaud de Namibie en ce moment est {city}, à {value} °C. Entre le désert du Namib sur l'Atlantique et l'intérieur du Kalahari, ce classement en direct répertorie les {count} localités les plus chaudes du pays, actualisé toutes les heures.",
     "leadEmpty": "Où fait-il le plus chaud en Namibie en ce moment — sur la côte désertique ou à l'intérieur du Kalahari ? Dès l'arrivée des relevés, ce classement en direct trie Windhoek, Walvis Bay, Oshakati et bien d'autres par température."
+  },
+  "heatwave-north-macedonia": {
+    "title": "Canicule en Macédoine du Nord — classement de la chaleur",
+    "label": "Macédoine du Nord",
+    "metaTitle": "Canicule en Macédoine du Nord — les localités les plus chaudes",
+    "metaDesc": "Où la chaleur culmine en Macédoine du Nord — le corridor du Vardar près de la frontière grecque ou le bassin de Strumica — sous forme de liste actualisée chaque heure.",
+    "leadCity": "La chaleur se rassemble d'abord dans le corridor du Vardar, et aujourd'hui c'est {city} qui le domine avec {value} °C. L'air chaud de la mer Égée remonte la vallée par Gevgelija et Demir Kapija et se déverse dans le bassin de Strumica, tandis que le massif du Šar et les rives du lac d'Ohrid restent sensiblement plus frais. Les {count} localités les plus chaudes du pays sont listées ici, heure par heure.",
+    "leadEmpty": "C'est dans les basses terres du bas Vardar et le bassin de Strumica que le pays cuit : attendez-vous à voir Gevgelija, Valandovo, Demir Kapija, Kavadarci et Veles près du sommet dès que le classement en direct aura des relevés à trier."
   },
   "heatwave-oman": {
     "title": "Canicule à Oman — températures en direct",
@@ -519,6 +671,14 @@
     "leadCity": "En ce moment, la ville la plus chaude des Philippines est {city}, avec {value} °C. À travers les plaines centrales de Luçon, les Visayas et Mindanao, ce classement en direct recense les {count} villes les plus chaudes du pays, actualisé chaque heure.",
     "leadEmpty": "Où fait-il le plus chaud aux Philippines en ce moment — dans les plaines de Luçon ou à Mindanao ? Dès l'arrivée des relevés, ce classement en direct trie Manille, Tuguegarao, Cebu, Davao et d'autres par température."
   },
+  "heatwave-poland": {
+    "title": "Canicule en Pologne — températures en direct",
+    "label": "Pologne",
+    "metaTitle": "Canicule en Pologne — les villes les plus chaudes du moment",
+    "metaDesc": "Suivez la chaleur en Pologne au fil des heures : les grandes villes classées par température de l'air, la plus chaude en tête, des plaines de l'ouest à la Mazovie.",
+    "leadCity": "Nulle part en Pologne il ne fait plus chaud qu'à {city} en ce moment, avec {value} °C. La chaleur s'installe d'abord sur les plaines de Grande-Pologne et le long de la moyenne Vistule, où la plaine ouverte n'oppose rien au soleil ; ce classement en direct recense les {count} villes les plus chaudes du pays et se reconstruit chaque heure.",
+    "leadEmpty": "Quelle ville polonaise détient la palme de la chaleur aujourd'hui — une ville de la plaine de la Warta ou une autre au fond de la vallée de la Vistule ? Dès l'arrivée des premiers relevés, ce classement en direct trie Poznań, Wrocław, Varsovie, Zielona Góra et d'autres par température."
+  },
   "heatwave-portugal": {
     "title": "Canicule au Portugal — températures en direct",
     "label": "Portugal",
@@ -535,6 +695,14 @@
     "leadCity": "L'endroit le plus chaud du Qatar est actuellement {city}, où le thermomètre affiche {value} °C. De Doha, sur la côte du Golfe, jusqu'à l'intérieur désertique, ce classement en direct recense les {count} villes les plus chaudes du pays, actualisé chaque heure.",
     "leadEmpty": "Où fait-il le plus chaud au Qatar en ce moment — sur la côte humide du Golfe ou dans l'intérieur désertique ? Dès l'arrivée des relevés, ce classement en direct trie Doha, Al Rayyan, Al Wakrah et d'autres par température."
   },
+  "heatwave-romania": {
+    "title": "Canicule en Roumanie — températures en direct",
+    "label": "Roumanie",
+    "metaTitle": "Canicule en Roumanie — les plus chaudes, heure par heure",
+    "metaDesc": "Classement thermique en direct pour la Roumanie : le béton de Bucarest garde sa chaleur bien après que les champs ont refroidi, et ce tableau montre où en est la capitale, heure par heure.",
+    "leadCity": "Le thermomètre affiche {value} °C à {city}, plus haut que partout ailleurs en Roumanie à cette heure. C'est l'austru qui fait cela : un vent sec de sud-ouest qui traverse sans obstacle la plaine d'Olténie et laisse cuire tout l'après-midi des terres agricoles sans ombre. Les {count} villes les plus chaudes suivent, et chaque relevé horaire peut en modifier l'ordre.",
+    "leadEmpty": "Les après-midi les plus rudes de Roumanie appartiennent au sud-ouest, là où la plaine du Banat s'étale, plate, entre le Mureș et le Timiș, sans rien pour l'ombrager. Cette page classe Craiova, Drobeta-Turnu Severin, Timișoara, Alexandria et Giurgiu dès que chacune transmet."
+  },
   "heatwave-russia": {
     "title": "Canicule en Russie — températures en direct",
     "label": "Russie",
@@ -550,6 +718,30 @@
     "metaDesc": "Classement thermique en direct pour l'Arabie saoudite : les villes les plus chaudes, de la côte de la mer Rouge au désert d'Arabie jusqu'à Riyad, triées par température et actualisées chaque heure.",
     "leadCity": "La ville la plus chaude d'Arabie saoudite est pour l'instant {city}, qui atteint {value} °C. De la côte de la mer Rouge, à travers le désert d'Arabie jusqu'à Riyad, ce classement en direct recense les {count} villes les plus chaudes du royaume, actualisé chaque heure.",
     "leadEmpty": "Où fait-il le plus chaud en Arabie saoudite en ce moment — sur la côte de la mer Rouge ou dans l'intérieur désertique ? Dès l'arrivée des relevés, ce classement en direct trie Riyad, Djeddah, La Mecque et d'autres par température."
+  },
+  "heatwave-serbia": {
+    "title": "Canicule en Serbie — températures en direct",
+    "label": "Serbie",
+    "metaTitle": "Canicule en Serbie — les villes les plus chaudes du pays",
+    "metaDesc": "Une page chaleur pour les agriculteurs, les conducteurs et tous ceux qui travaillent dehors en Serbie : villes ordonnées par température de l'air, la plus chaude d'abord, liste reconstruite chaque heure.",
+    "leadCity": "{city} est la ville la plus chaude de Serbie à cette heure, avec {value} °C. La plaine pannonienne de Voïvodine se réchauffe la première, et la vallée abritée de la Grande Morava conserve cette chaleur tard dans la soirée : les deux se disputent donc souvent la tête. Les {count} villes sont classées par température de l'air actuelle, avec une actualisation horaire.",
+    "leadEmpty": "Est-ce sur la plaine du Banat ou le long du corridor du Danube que la chaleur serbe s'installe aujourd'hui ? Dès l'arrivée des premiers relevés, ce classement en direct triera Novi Sad, Zrenjanin, Smederevo, Kragujevac et Niš par température."
+  },
+  "heatwave-slovakia": {
+    "title": "Canicule en Slovaquie — températures en direct",
+    "label": "Slovaquie",
+    "metaTitle": "Canicule en Slovaquie — où la chaleur culmine aujourd'hui",
+    "metaDesc": "Températures en direct des plus grandes villes de Slovaquie, du Žitný ostrov et de la vallée du Váh au bassin du Hornád, avec un ordre actualisé à chaque heure.",
+    "leadCity": "Le classement de la chaleur en Slovaquie s'ouvre sur {city} et un relevé de {value} °C. La plaine du Danube, autour de Hurbanovo et de Komárno, se réchauffe d'ordinaire la première, la plaine de Slovaquie orientale près du Bodrog suivant de près. La seule température de l'air décide de l'ordre des {count} villes slovaques ci-dessous, et il est refixé chaque heure.",
+    "leadEmpty": "C'est au sud qu'appartient la chaleur slovaque : la plaine de Podunajsko à l'ouest, les terres basses du Zemplín à l'est. Dès la publication des premières valeurs de l'heure, Nitra, Nové Zámky, Trnava, Michalovce et Bratislava sont classées de la plus chaude à la moins chaude."
+  },
+  "heatwave-slovenia": {
+    "title": "Canicule en Slovénie — villes les plus chaudes en direct",
+    "label": "Slovénie",
+    "metaTitle": "Quelle chaleur en Slovénie ? Le classement des villes en direct",
+    "metaDesc": "La chaleur slovène ville par ville : la plaine du Prekmurje et la basse Save sont d'ordinaire les plus chaudes, les vallées alpines les moins, liste reclassée une fois par heure.",
+    "leadCity": "Le pic de chaleur slovène se situe à {city}, avec {value} °C. La bordure pannonienne autour de la Mura et de la Drave se réchauffe la première, et le bassin peu élevé de la Bela krajina, au sud-est, n'est jamais loin derrière ; le tableau ci-dessous couvre les {count} localités les plus chaudes de Slovénie, et son ordre est redessiné chaque heure.",
+    "leadEmpty": "En été, l'est pannonien de la Slovénie dépasse d'ordinaire de plusieurs degrés le nord-ouest alpin. Une fois les premiers relevés arrivés, la liste trie Murska Sobota, Ptuj, Novo mesto, Maribor et Ljubljana par température."
   },
   "heatwave-south-africa": {
     "title": "Canicule en Afrique du Sud — températures en direct",
@@ -614,6 +806,14 @@
     "metaDesc": "Classement de la chaleur en direct pour le Royaume-Uni : les villes les plus chaudes, du Sud-Est de l'Angleterre vers le nord, triées par température et actualisées toutes les heures.",
     "leadCity": "L'endroit le plus chaud du Royaume-Uni en ce moment est {city}, à {value} °C. Du Sud-Est de l'Angleterre — où la chaleur britannique culmine — vers le nord du pays, ce classement en direct répertorie les {count} villes les plus chaudes, actualisé toutes les heures.",
     "leadEmpty": "Où fait-il le plus chaud au Royaume-Uni en ce moment — dans le Sud-Est ou dans les Midlands ? Dès l'arrivée des relevés, ce classement en direct trie Londres, Birmingham, Manchester, Cardiff et bien d'autres par température."
+  },
+  "heatwave-ukraine": {
+    "title": "Chaleur en Ukraine — classement des températures en direct",
+    "label": "Ukraine",
+    "metaTitle": "Canicule en Ukraine — quand la steppe est au plus chaud",
+    "metaDesc": "Où la chaleur frappe-t-elle le plus fort en Ukraine aujourd'hui : la steppe du sud, les villes du Dniepr et les forêts du nord comparées, classées par température de l'air.",
+    "leadCity": "{city} arrive en tête du classement de la chaleur en Ukraine avec {value} °C. La steppe méridionale, entre le bas Dniepr et la mer Noire, se réchauffe la première, et le soukhovei, ce vent sec venu des plaines, peut faire monter les relevés plus haut encore ; cette liste en direct couvre les {count} villes les plus chaudes du pays, réordonnée chaque heure.",
+    "leadEmpty": "En Ukraine, la chaleur s'installe sur la steppe méridionale bien avant d'atteindre les forêts du nord. Dès les premiers relevés, la liste ci-dessous place Kherson, Mykolaïv, Odessa et Zaporijjia par ordre de température."
   },
   "heatwave-usa": {
     "title": "Canicule aux États-Unis — températures en direct",
@@ -711,6 +911,14 @@
     "leadCity": "L'endroit le plus moite des États-Unis est actuellement {city}, avec un point de rosée de {value} °C. De la côte du Golfe au Midwest humide, ce classement en direct recense les {count} villes où l'air est le plus étouffant, actualisé chaque heure.",
     "leadEmpty": "Où l'air est-il le plus lourd aux États-Unis en ce moment — sur la côte du Golfe ou dans le Midwest ? Dès l'arrivée des relevés, ce classement en direct trie Houston, La Nouvelle-Orléans, Miami, Chicago et d'autres par point de rosée."
   },
+  "pollen-belgium": {
+    "title": "Pollen en Belgique — classement des taux en direct",
+    "label": "Belgique",
+    "metaTitle": "Pollen en Belgique — les taux les plus élevés ville par ville",
+    "metaDesc": "Pour les personnes allergiques en Belgique : la charge pollinique en direct ville par ville, pour savoir si la saison du bouleau ou des graminées culmine, et où, actualisée chaque heure.",
+    "leadCity": "La charge pollinique la plus lourde de Belgique pèse en ce moment sur {city}, avec {value} grains/m³. Le bouleau et les graminées sont les coupables habituels : ils dérivent depuis les terres agricoles du Condroz et les prairies de la vallée de la Sambre, avant que les forêts d'Ardenne n'ajoutent les leurs. Les taux des {count} villes sont recalculés chaque heure.",
+    "leadEmpty": "Le pollen est-il plus pénible en ville ou au-dessus des champs ? Dès l'arrivée des premiers comptages, Namur, Charleroi, Mons, Louvain et d'autres seront classées de la charge la plus lourde à la plus légère."
+  },
   "pollen-france": {
     "title": "Pollen en France — classement des allergies en direct",
     "label": "France",
@@ -743,6 +951,14 @@
     "leadCity": "La charge pollinique la plus élevée des États-Unis se trouve en ce moment à {city}, avec {value} grains/m³. Alors que les pollens d'arbres, de graminées et d'ambroisie culminent du Sud au Midwest, ce classement en direct recense les {count} villes les plus touchées, actualisé chaque heure.",
     "leadEmpty": "Où le pollen est-il le plus virulent aux États-Unis en ce moment — dans le Sud ou dans le Midwest ? Dès l'arrivée des relevés, ce classement en direct trie Atlanta, Dallas, Houston, Kansas City et d'autres par taux de pollen."
   },
+  "sea-temperature-bulgaria": {
+    "title": "Température de la mer en Bulgarie — classement en direct",
+    "label": "Bulgarie",
+    "metaTitle": "Mer Noire — températures de baignade sur la côte bulgare",
+    "metaDesc": "Températures de la mer sur le littoral bulgare de la mer Noire, de Balchik au nord à Sozopol et à la côte de Strandja, classées de la plus chaude, relevés horaires.",
+    "leadCity": "Sur la côte bulgare, la mer est aujourd'hui la plus chaude à {city} : {value} °C. Des baies abritées sous le cap Kaliakra aux longues plages du golfe de Bourgas, ce classement en direct couvre les {count} villes côtières du pays et leur eau de baignade, actualisé heure par heure.",
+    "leadEmpty": "L'eau de baignade de la mer Noire se réchauffe lentement au printemps et garde sa chaleur jusqu'en septembre. Dès l'arrivée des relevés, cette page trie Varna, Bourgas, Nessebar, Pomorie et Primorsko par température de la mer."
+  },
   "sea-temperature-croatia": {
     "title": "Température de la mer en Croatie — classement en direct",
     "label": "Croatie",
@@ -750,6 +966,14 @@
     "metaDesc": "Classement de la température de la mer en direct pour la Croatie : où l'eau de baignade de l'Adriatique est la plus chaude en ce moment, de l'Istrie à la Dalmatie, actualisé chaque heure.",
     "leadCity": "L'eau de baignade la plus chaude de Croatie se trouve en ce moment à {city}, à {value} °C. Le long de l'Adriatique, de l'Istrie à la Dalmatie, ce classement en direct recense les {count} sites côtiers où la mer est la plus chaude, actualisé chaque heure.",
     "leadEmpty": "Où la mer est-elle la plus chaude en Croatie en ce moment — en Istrie ou en Dalmatie ? Dès l'arrivée des relevés, ce classement en direct trie Split, Dubrovnik, Zadar, Rijeka et d'autres par température de la mer."
+  },
+  "sea-temperature-cyprus": {
+    "title": "Température de la mer à Chypre — classement en direct",
+    "label": "Chypre",
+    "metaTitle": "Température de la mer à Chypre — l'eau la plus chaude en direct",
+    "metaDesc": "Classement en direct de la température de surface à Chypre : la chaleur de la Méditerranée dans chaque station balnéaire, du littoral sud aux baies de l'ouest, tri neuf chaque heure.",
+    "leadCity": "La Méditerranée est la plus chaude au large de {city}, à {value} °C. L'eau de baignade du littoral sud, abrité, garde d'ordinaire sa chaleur le plus longtemps, tandis que le meltem, qui souffle du nord, peut brasser les baies exposées vers Chrysochou ; {count} localités côtières sont classées ici, retriées chaque heure.",
+    "leadEmpty": "Quelle est la température de la Méditerranée autour de Chypre aujourd'hui — du côté des stations du sud ou des baies de l'ouest ? Dès l'arrivée des premiers relevés, ce classement place Limassol, Larnaca, Ayia Napa, Protaras et Paphos par température de la mer."
   },
   "sea-temperature-greece": {
     "title": "Température de la mer en Grèce — classement en direct",
@@ -823,6 +1047,22 @@
     "leadCity": "C'est à {city} qu'il tombe le plus de neige fraîche en Norvège en ce moment, avec {value} cm attendus au cours de la semaine à venir. Des montagnes de l'ouest au Grand Nord, ce classement en direct répertorie les {count} localités les plus enneigées du pays, actualisé toutes les heures.",
     "leadEmpty": "Où tombe-t-il le plus de neige en Norvège en ce moment — dans les montagnes ou au nord ? Dès l'arrivée des relevés, ce classement en direct trie Tromsø, Lillehammer, Bodø, Røros et bien d'autres par neige fraîche."
   },
+  "snow-poland": {
+    "title": "Neige fraîche en Pologne — classement en direct",
+    "label": "Pologne",
+    "metaTitle": "Neige en Pologne — où il tombera le plus de neige fraîche",
+    "metaDesc": "Prévision de neige fraîche à sept jours pour la Pologne : les villes classées selon les cumuls attendus, les plus importants d'abord, chiffres revus chaque heure.",
+    "leadCity": "Au cours des sept prochains jours, c'est {city} qui devrait recevoir la neige fraîche la plus abondante de Pologne : {value} cm. L'essentiel tombe sur la bordure carpatique du Podhale et dans les Beskides, sur la crête des monts des Géants dans les Sudètes et sur la région des lacs de Suwałki ; {count} villes sont classées ici, avec une actualisation horaire.",
+    "leadEmpty": "Où tomberont les plus fortes chutes de neige fraîche en Pologne cette semaine — dans les Beskides, sur les monts des Géants ou autour des lacs de Suwałki ? Une fois la prévision chargée, ce tableau classera Zakopane, Bielsko-Biała, Jelenia Góra, Suwałki et d'autres par cumul attendu."
+  },
+  "snow-romania": {
+    "title": "Neige fraîche en Roumanie — prévision à 7 jours en direct",
+    "label": "Roumanie",
+    "metaTitle": "Neige fraîche en Roumanie — les plus fortes chutes de la semaine",
+    "metaDesc": "Prévision de neige fraîche à sept jours pour la Roumanie : les villes promises aux cumuls les plus élevés, de la bordure carpatique au plateau moldave, actualisée chaque heure.",
+    "leadCity": "La chute de neige la plus abondante de la semaine à venir en Roumanie se dirige vers {city} — {value} cm. Des crêtes du Făgăraș et du Rodna aux collines de Bucovine et au bassin de Transylvanie, cette prévision classe les {count} villes promises à la plus forte épaisseur de neige fraîche, avec une actualisation horaire.",
+    "leadEmpty": "Cette page se remplit dès le chargement des prévisions à sept jours, et classe alors Brașov, Miercurea Ciuc, Sibiu, Suceava et Baia Mare selon l'épaisseur de neige fraîche attendue pour la semaine à venir."
+  },
   "snow-russia": {
     "title": "Neige fraîche en Russie — classement en direct",
     "label": "Russie",
@@ -830,6 +1070,22 @@
     "metaDesc": "Classement de la neige en direct pour la Russie : où il tombe le plus de neige fraîche en ce moment, de la plaine d'Europe orientale à la Sibérie, actualisé chaque heure.",
     "leadCity": "C'est à {city} qu'il tombe le plus de neige fraîche en Russie en ce moment, avec {value} cm attendus au cours de la semaine à venir. De la plaine d'Europe orientale à l'Oural et à la Sibérie, ce classement en direct recense les {count} villes les plus enneigées du pays, actualisé chaque heure.",
     "leadEmpty": "Où tombe-t-il le plus de neige en Russie en ce moment — dans la plaine européenne ou en Sibérie ? Dès l'arrivée des relevés, ce classement en direct trie Moscou, Iekaterinbourg, Novossibirsk, Mourmansk et d'autres par neige fraîche."
+  },
+  "snow-slovakia": {
+    "title": "Neige fraîche en Slovaquie — classement en direct",
+    "label": "Slovaquie",
+    "metaTitle": "Neige en Slovaquie — les villes qui en recevront le plus",
+    "metaDesc": "Prévision de neige fraîche à sept jours pour la Slovaquie, des Hautes Tatras et de l'Orava aux villes du Spiš et du Liptov, avec des cumuls recalculés chaque heure.",
+    "leadCity": "La semaine à venir apporte à {city} la plus forte chute de neige fraîche du pays : {value} cm. Le flux de nord entasse la neige dans la Petite Fatra et les Basses Tatras avant que la vallée du Hron ne reçoive sa part. Cette prévision à sept jours classe les {count} villes slovaques les plus enneigées, l'ordre étant recalculé chaque heure.",
+    "leadEmpty": "Aucune neige n'a encore été enregistrée pour la semaine à venir. Une fois la prévision complétée, ce tableau place Poprad, Ružomberok, Banská Bystrica, Žilina et Martin selon la neige fraîche attendue pour les sept prochains jours."
+  },
+  "snow-slovenia": {
+    "title": "Chutes de neige en Slovénie — classement neige en direct",
+    "label": "Slovénie",
+    "metaTitle": "Neige en Slovénie — sept jours de prévision, triés en direct",
+    "metaDesc": "La neige fraîche attendue en Slovénie au cours de la semaine, des Karavanke et du Pohorje aux hauteurs de Notranjska, avec un classement actualisé chaque heure.",
+    "leadCity": "{value} cm de neige fraîche sont prévus à {city} pour les sept prochains jours, plus que partout ailleurs en Slovénie. L'air humide de l'Adriatique bute contre les Alpes juliennes et le massif de Kamnik-Savinja, tandis que la bora balaie la bordure du Karst ; les {count} localités les plus enneigées sont listées ci-dessous, et la liste se rafraîchit chaque heure.",
+    "leadEmpty": "L'altitude décide ici de tout : les villes de fond de vallée peuvent rester au sec pendant que les crêtes au-dessus d'elles se couvrent. Le classement se remplit à l'arrivée des prévisions et place Jesenice, Kranj, Škofja Loka, Velenje et Celje selon les cumuls attendus."
   },
   "snow-sweden": {
     "title": "Neige fraîche en Suède — classement en direct",
@@ -863,6 +1119,22 @@
     "leadCity": "L'endroit le plus venté d'Australie est en ce moment {city}, avec {value} km/h. Alors que les dépressions côtières de l'est et les cyclones tropicaux balaient le territoire, ce classement en direct recense les {count} villes les plus ventées du pays, actualisé chaque heure.",
     "leadEmpty": "Quelle est l'intensité des tempêtes en Australie en ce moment — dans le Nord tropical ou sur la côte sud ? Dès l'arrivée des relevés, ce classement en direct trie Cairns, Darwin, Melbourne, Hobart et d'autres par vitesse du vent."
   },
+  "storm-belgium": {
+    "title": "Tempêtes en Belgique — vitesses du vent en direct",
+    "label": "Belgique",
+    "metaTitle": "Tempêtes en Belgique — où le vent est le plus fort à présent",
+    "metaDesc": "Le vent en Belgique comme mesure et non comme prévision : la vitesse actuelle dans chaque ville classée, de la plus exposée à la plus calme, avec une actualisation horaire.",
+    "leadCity": "Classées par vitesse du vent, les {count} villes belges commencent par {city}, à {value} km/h. Les coups de vent les plus durs accompagnent les dépressions qui glissent sur le sud de la mer du Nord ; le vent remonte ensuite l'Escaut vers l'intérieur, et le plateau dénudé des Hautes Fagnes n'a rien pour le briser. Chaque heure, la liste est reconstruite.",
+    "leadEmpty": "Ce classement attend les premières mesures de vent. Dès leur arrivée, Ostende, Bruges, Gand et Bruxelles prendront leur place selon la vitesse du vent, la côte exposée de la mer du Nord devançant d'ordinaire l'intérieur abrité."
+  },
+  "storm-czechia": {
+    "title": "Tempêtes en Tchéquie — classement du vent en direct",
+    "label": "Tchéquie",
+    "metaTitle": "Tempêtes en Tchéquie — où les rafales sont les plus fortes",
+    "metaDesc": "Classement du vent en direct pour la Tchéquie : les dépressions atlantiques abordent le pays par la forêt de Bohême et les monts des Géants, vitesses urbaines recalculées chaque heure.",
+    "leadCity": "C'est à {city} que le vent souffle le plus fort en ce moment — {value} km/h. Les terrains exposés le sentent en premier : la bordure des monts Métallifères au-dessus du bassin de Bohême du Nord, les crêtes des Jeseníky et les plaines découvertes qui les séparent. Voici les {count} villes les plus venteuses ; l'ordre change à chaque actualisation horaire.",
+    "leadEmpty": "Les vitesses de vent ne sont pas encore parvenues. Quand elles le seront, Prague, Pilsen, Ústí nad Labem, Liberec et Hradec Králové seront classées du vent le plus fort au plus faible, les villes de crête occupant en général le haut de la liste."
+  },
   "storm-france": {
     "title": "Tempêtes en France — vent et pluie en direct",
     "label": "France",
@@ -878,6 +1150,14 @@
     "metaDesc": "Classement du vent en direct pour la Grèce : les villes les plus ventées alors que le meltemi souffle en rafales sur la mer Égée, actualisé chaque heure.",
     "leadCity": "L'endroit le plus venté de Grèce est en ce moment {city}, avec {value} km/h. Alors que le meltemi souffle en rafales sur la mer Égée et les Cyclades, ce classement en direct recense les {count} villes les plus ventées du pays, actualisé chaque heure.",
     "leadEmpty": "Quelle est l'intensité des tempêtes en Grèce en ce moment — sur les îles de la mer Égée ou sur le continent ? Dès l'arrivée des relevés, ce classement en direct trie Athènes, Mykonos, Héraklion, Rhodes et d'autres par vitesse du vent."
+  },
+  "storm-hungary": {
+    "title": "Tempêtes en Hongrie — classement du vent en direct",
+    "label": "Hongrie",
+    "metaTitle": "Tempêtes en Hongrie — le vent le plus fort, heure par heure",
+    "metaDesc": "Là où le vent mord le plus fort en Hongrie : chaque grande ville classée selon sa vitesse actuelle, des crêtes du Mátra au Danube, réordonnée à chaque heure.",
+    "leadCity": "{value} km/h à {city} — nulle part en Hongrie il ne vente davantage à cette heure. Les vents de nord-ouest s'engouffrent par la trouée du Danube sur le Petit Alföld, et les feux d'alerte tempête du lac Balaton s'allument quand les lignes de grains franchissent le Bakony. Les {count} villes sont vérifiées et reclassées chaque heure.",
+    "leadEmpty": "Vide pour l'instant : les anémomètres n'ont pas transmis. Dès qu'ils le feront, Győr, Sopron, Siófok, Budapest et d'autres s'aligneront par vitesse du vent, et le nord-ouest plat du pays occupe en général les premières places."
   },
   "storm-iceland": {
     "title": "Tempêtes en Islande — vent et pluie en direct",
@@ -927,6 +1207,14 @@
     "leadCity": "L'endroit le plus venteux de Norvège en ce moment est {city}, à {value} km/h. Tandis que les tempêtes atlantiques s'abattent sur la côte ouest et les montagnes, ce classement en direct répertorie les {count} localités les plus venteuses du pays, actualisé toutes les heures.",
     "leadEmpty": "Quelle est l'intensité des tempêtes en Norvège en ce moment — sur la côte ouest ou dans les montagnes ? Dès l'arrivée des relevés, ce classement en direct trie Bergen, Ålesund, Bodø, Stavanger et bien d'autres par vitesse du vent."
   },
+  "storm-poland": {
+    "title": "Tempêtes en Pologne — vitesses du vent en direct",
+    "label": "Pologne",
+    "metaTitle": "Tempêtes en Pologne — le vent de la Baltique aux Tatras",
+    "metaDesc": "Surveillance du vent en Pologne : ports baltes, côte de Poméranie et contreforts montagneux comparés ville par ville, la rafale la plus forte maintenue en tête.",
+    "leadCity": "Le vent culmine à {city} — {value} km/h. Les coups de vent les plus rudes de Pologne arrivent en général de la Baltique et s'engouffrent au-delà de la presqu'île de Hel dans la baie de Gdańsk, tandis que le halny, foehn des Carpates, dévale le versant nord des Tatras ; les {count} villes les plus venteuses du pays sont classées ici et actualisées chaque heure.",
+    "leadEmpty": "Le vent le plus fort souffle-t-il en ce moment sur la côte de Poméranie, ou le halny descend-il des Tatras ? Dès les premières mesures, ce classement ordonne Gdańsk, Szczecin, Gdynia, Koszalin et d'autres par vitesse du vent."
+  },
   "storm-portugal": {
     "title": "Tempêtes au Portugal — vent et pluie en direct",
     "label": "Portugal",
@@ -934,6 +1222,14 @@
     "metaDesc": "Classement du vent en direct pour le Portugal : les villes les plus ventées alors que les systèmes atlantiques balaient la côte, du Nord à l'Algarve, actualisé chaque heure.",
     "leadCity": "L'endroit le plus venté du Portugal est en ce moment {city}, avec {value} km/h. Alors que les systèmes atlantiques balaient la côte du Nord à l'Algarve, ce classement en direct recense les {count} villes les plus ventées du pays, actualisé chaque heure.",
     "leadEmpty": "Quelle est l'intensité des tempêtes au Portugal en ce moment — dans le Nord atlantique ou en Algarve ? Dès l'arrivée des relevés, ce classement en direct trie Porto, Lisbonne, Sagres, Faro et d'autres par vitesse du vent."
+  },
+  "storm-romania": {
+    "title": "Tempêtes en Roumanie — vitesses du vent en direct",
+    "label": "Roumanie",
+    "metaTitle": "Tempêtes en Roumanie — les villes les plus venteuses du moment",
+    "metaDesc": "Classement du vent en direct pour la Roumanie : quand le crivăț s'installe, la côte de la mer Noire et les plaines de l'est le sentent en premier — les vents urbains les plus forts, heure par heure.",
+    "leadCity": "À {value} km/h, {city} domine le classement du vent en Roumanie. Les terrains découverts encaissent le plus fort : la steppe du Bărăgan, le plateau de Dobroudja et les embouchures plates du delta du Danube, où rien ne ralentit un vent d'est. Les {count} villes les plus venteuses, réordonnées à chaque heure.",
+    "leadEmpty": "Le crivăț est le vent d'hiver roumain : il fonce du nord-est sur la plaine de Moldavie et prend de la vitesse là où le Siret rejoint le Danube. Dès la transmission des vitesses, cette page classe Constanța, Tulcea, Galați, Brăila et Buzău, la plus venteuse en tête."
   },
   "storm-spain": {
     "title": "Tempêtes en Espagne — vent et pluie en direct",
@@ -950,6 +1246,14 @@
     "metaDesc": "Classement du vent en direct pour le Royaume-Uni : les villes les plus venteuses au passage des dépressions atlantiques, de la côte ouest exposée vers l'intérieur, actualisé toutes les heures.",
     "leadCity": "L'endroit le plus venteux du Royaume-Uni en ce moment est {city}, à {value} km/h. Tandis que les dépressions atlantiques déferlent depuis l'ouest, ce classement en direct répertorie les {count} villes les plus venteuses du pays, actualisé toutes les heures.",
     "leadEmpty": "Quelle est l'intensité des tempêtes au Royaume-Uni en ce moment — sur la côte ouest exposée ou à l'intérieur ? Dès l'arrivée des relevés, ce classement en direct trie Glasgow, Belfast, Plymouth, Aberdeen et bien d'autres par vitesse du vent."
+  },
+  "storm-ukraine": {
+    "title": "Tempêtes en Ukraine — vent et pluie en direct",
+    "label": "Ukraine",
+    "metaTitle": "Tempêtes en Ukraine — les villes les plus venteuses du pays",
+    "metaDesc": "Classement du vent en direct pour l'Ukraine : quelles villes essuient les rafales les plus fortes, du littoral d'Azov à la plaine de Kharkiv, la plus venteuse en tête.",
+    "leadCity": "Un vent de {value} km/h place {city} en tête du classement des tempêtes en Ukraine. Peu de choses lui font obstacle : la steppe ouverte, les vastes réservoirs du Dniepr et le rivage bas de la mer d'Azov le laissent courir, et les coups de vent d'automne entassent l'eau dans les hauts-fonds d'Azov ; {count} villes, actualisées une fois par heure.",
+    "leadEmpty": "Les coups de vent ukrainiens filent sans obstacle sur la steppe ouverte, au-dessus des réservoirs du Dniepr et le long du rivage bas de la mer d'Azov. Dès que les anémomètres transmettent, ce tableau aligne Kharkiv, Dnipro, Poltava et Vinnytsia par vitesse du vent."
   },
   "sunshine-hours-australia": {
     "title": "Ensoleillement en Australie — classement en direct",

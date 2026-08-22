@@ -1,4 +1,12 @@
 {
+  "air-quality-bosnia-herzegovina": {
+    "title": "Loftgæði í Bosníu og Hersegóvínu — AQI í beinni",
+    "label": "Bosnía og Hersegóvína",
+    "metaTitle": "Loftgæði í Bosníu og Hersegóvínu — versta loftið",
+    "metaDesc": "Bein AQI-röðun fyrir Bosníu og Hersegóvínu, þar sem vetrarhitahvörf í dölum Bosnu og Miljacka ráða því hvaða bær andar verst, klukkustund fyrir klukkustund.",
+    "leadCity": "Versta loftið í Bosníu og Hersegóvínu þessa klukkustund er í {city} — AQI í BNA {value}. Kalt loft safnast í þröngum dölum landsins og lokar þeim dögum saman, svo reykur frá viðar- og kolaofnum, orkuverin í Tuzla og Kakanj og umferð stálveranna sitja föst undir. Þessi tafla telur {count} borgir og er endurgerð á heila tímanum.",
+    "leadEmpty": "Hitahvörfin í Sarajevó eru þekktasta loftgildra landsins, en Zenica, Kakanj, Lukavac og Tuzla mælast þó oft verri. Um leið og nemarnir skila tölum raðar þessi síða þeim eftir AQI í BNA, óhreinasta loftið efst."
+  },
   "air-quality-china": {
     "title": "Loftgæði í Kína — bein AQI-röðun",
     "label": "Kína",
@@ -6,6 +14,14 @@
     "metaDesc": "Bein loftgæðaröðun fyrir Kína: borgirnar með mengaðasta loftið núna eftir AQI í BNA, frá Norður-Kínasléttunni og út frá, uppfært á klukkustundar fresti.",
     "leadCity": "Mengaðasta loftið í Kína núna er í {city}, með AQI í BNA {value}. Frá Norður-Kínasléttunni til iðnaðarkjarnans telur þessi beina röðun {count} mengaðustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er loftið verst í Kína núna — á Norður-Kínasléttunni eða í iðnaðarhéruðunum í austri? Þegar mælingar berast raðar þessi beina röðun Peking, Sjanghæ, Chengdu, Shijiazhuang og fleirum eftir AQI í BNA."
+  },
+  "air-quality-czechia": {
+    "title": "Loftgæði í Tékklandi — bein AQI-röðun",
+    "label": "Tékkland",
+    "metaTitle": "Loftgæði í Tékklandi — versta AQI-gildið núna",
+    "metaDesc": "Bein AQI-röðun fyrir Tékkland, gerð fyrir þá sem búa undan vindi frá iðnaðarbeltinu í Ostrava og Karviná eða undir vetrarhitahvörfum, með nýrri mælingu á klukkustundar fresti.",
+    "leadCity": "Mengaðasta loftið í Tékklandi þessa klukkustund er í {city}, með AQI í BNA {value}. Mynstrið er kunnuglegt — kalt loft fast í Ostrava-lægðinni undir vetrarhitahvörfum, koksofnar og stálver undir því og ofnar sem brenna föstu eldsneyti í smábæjunum. Öllum {count} borgunum er raðað hér og röðin uppfærist einu sinni á klukkustund.",
+    "leadEmpty": "Áður en fyrstu vísitölugildin berast hefur þessi síða ekkert til að raða. Um leið og mælistöðvarnar skila tölum falla Ostrava, Karviná, Havírov, Frýdek-Místek og Trinec í röð, versta loftið efst."
   },
   "air-quality-egypt": {
     "title": "Loftgæði í Egyptalandi — bein AQI-röðun",
@@ -47,6 +63,14 @@
     "leadCity": "Núna er versta loftið í Mexíkó í {city}, með AQI í BNA {value}. Frá háleita Mexíkódalnum til iðnaðarhéraðsins Bajío telur þessi beina röðun {count} menguðustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er loftið verst í Mexíkó núna — í Mexíkódalnum eða Bajío? Þegar mælingar berast raðar þessi beina röðun Mexíkóborg, Toluca, Guadalajara, Monterrey og fleirum eftir AQI í BNA."
   },
+  "air-quality-north-macedonia": {
+    "title": "Loftgæði í Norður-Makedóníu — AQI í beinni",
+    "label": "Norður-Makedónía",
+    "metaTitle": "Loftgæði í Norður-Makedóníu — versta loftið í beinni",
+    "metaDesc": "Viðarofnar, gamall bílafloti og brúnkolabrennsla móta vetrarloftið í Norður-Makedóníu: hér er borgum landsins raðað eftir AQI í BNA, endurgert á klukkustundar fresti.",
+    "leadCity": "Þar sem fjöllin þrengja að stöðvast loftið: {city} mælist nú með AQI í BNA {value}, það hæsta í Norður-Makedóníu. Skopje-lægðin, Polog-dalurinn við Tetovo og Pelagóníusléttan virka allar eins og skálar sem halda reyk kyrrs vetrardags á sínum stað. {count} borgir eru bornar saman hér og hver ný klukkustund stokkar röðina upp.",
+    "leadEmpty": "Frá nóvember fram í febrúar skiptast Tetovo, Skopje, Bitola, Kicevo og Kumanovo á um efsta sætið á mengunarlista landsins. Þegar fyrstu mælingar berast raðar þessi síða þeim eftir AQI í BNA."
+  },
   "air-quality-pakistan": {
     "title": "Loftgæði í Pakistan — bein AQI-röðun",
     "label": "Pakistan",
@@ -54,6 +78,22 @@
     "metaDesc": "Bein loftgæðaröðun fyrir Pakistan: borgirnar með mengaðasta loftið núna eftir AQI í BNA, frá mengunarbelti Púndjab og út frá, uppfært á klukkustundar fresti.",
     "leadCity": "Mengaðasta loftið í Pakistan núna er í {city}, með AQI í BNA {value}. Um mengunarbelti Púndjab og í stórborgunum telur þessi beina röðun {count} mengaðustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er loftið verst í Pakistan núna — í Lahore og Púndjab eða annars staðar? Þegar mælingar berast raðar þessi beina röðun Lahore, Karachi, Faisalabad, Peshawar og fleirum eftir AQI í BNA."
+  },
+  "air-quality-poland": {
+    "title": "Loftgæði í Póllandi — bein AQI-röðun",
+    "label": "Pólland",
+    "metaTitle": "Mengunarmóða í Póllandi — verstu loftgæðin í beinni",
+    "metaDesc": "Hvar er loftið óheilnæmast í Póllandi í dag? Borgirnar eru metnar eftir AQI í BNA, sú versta efst, með kyndingarmóðu vetrarins í fullri sýn og uppfært á klukkustundar fresti.",
+    "leadCity": "Með AQI í BNA {value} er loftið í {city} það versta í Póllandi núna. Kol og viður brennd í gömlum heimilisofnum, og síðan haldið niðri af hitahvörfum að vetri yfir Slesíulægðinni og í dalverpinu þar sem Kraká liggur við Vislu, valda mestum skaða; {count} borgir eru hér í röð sem breytist á klukkustundar fresti.",
+    "leadEmpty": "Mengunarmóðan í Póllandi safnast þar sem kolaofnar og kyrrt vetrarloft mætast: í iðnaðarbeltinu í Slesíu og í Kraká niðri í dalverpi sínu. Um leið og gögn berast raðar taflan hér að neðan Kraká, Katowice, Rybnik og Zabrze eftir AQI í BNA."
+  },
+  "air-quality-serbia": {
+    "title": "Loftgæði í Serbíu — bein AQI-röðun",
+    "label": "Serbía",
+    "metaTitle": "Loftgæði í Serbíu — mengaðustu borgirnar í beinni",
+    "metaDesc": "Mengunarmóða Serbíu í röðunarformi: kola- og viðarkynding, hitahvörf í dölum og brúnkolabeltið í Kolubara ýta AQI í BNA hæst hér, endurraðað á klukkustundar fresti.",
+    "leadCity": "Óhreinasta loft Serbíu liggur núna yfir {city}, með AQI í BNA {value}. Heimilisofnar, umferðin um Belgrad og orkuverin í Kolubara-lægðinni fæða öll móðuna, og á kyrrum vetrarnóttum halda dalir Timok og Zapadna Morava henni fast við jörðu. {count} borgirnar hér að neðan eru endurraðaðar á klukkustundar fresti.",
+    "leadEmpty": "Belgrad, Valjevo, Užice, Bor og Pančevo skiptast á um efsta sætið á mengunarlista Serbíu, einkum á vindlausum nóttum á kyndingartímanum. Þegar fyrstu mælingar berast raðar þessi síða þeim eftir AQI í BNA."
   },
   "air-quality-thailand": {
     "title": "Loftgæði í Taílandi — bein AQI-röðun",
@@ -79,6 +119,14 @@
     "leadCity": "Mengaðasta loftið í Bandaríkjunum núna er í {city}, með AQI í BNA {value}. Hvort sem um er að ræða sumarmengun eða reik gróðureldareyk telur þessi beina röðun {count} mengaðustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er loftið verst í Bandaríkjunum núna — mengun í Kaliforníu eða gróðureldareykur inn til lands? Þegar mælingar berast raðar þessi beina röðun Los Angeles, Fresno, Phoenix, New York og fleirum eftir AQI í BNA."
   },
+  "cold-snap-belarus": {
+    "title": "Kuldakast í Hvíta-Rússlandi — köldustu borgirnar í beinni",
+    "label": "Hvíta-Rússland",
+    "metaTitle": "Kuldakast í Hvíta-Rússlandi — bein hitaröðun",
+    "metaDesc": "Hvíta-Rússland hefur enga strönd til að milda kuldakast: þessi beina tafla raðar borgum landsins eftir hitastigi, kaldast efst, og heldur sér við klukkustund fyrir klukkustund.",
+    "leadCity": "Kaldast er í {city} í Hvíta-Rússlandi um þessar mundir — {value} °C. Djúpt inni í meginlandinu kólnar landið frá norðlægu vatnasvæðunum niður Dnjeprlægðina að Pripjatmýrum Pólesíu, og Hvítrússneski hryggurinn lyftir miðjunni hærra og kaldara enn. {count} borgum er raðað og hver klukkustund færir nýja röð.",
+    "leadEmpty": "Í hvaða borg Hvíta-Rússlands stendur lægsta mæling landsins þessa klukkustund? Þegar fyrstu athuganir berast raðar þessi tafla Minsk, Vítebsk, Gomel, Mogilev og Brest, með dýpstu mælinguna efsta."
+  },
   "cold-snap-canada": {
     "title": "Kuldakast í Kanada — hitastig í rauntíma",
     "label": "Kanada",
@@ -86,6 +134,14 @@
     "metaDesc": "Bein kuldaröðun fyrir Kanada: köldustu borgirnar frá sléttunum til norðurhéraðanna, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
     "leadCity": "Kaldasti staðurinn í Kanada núna er {city} með {value} °C. Frá vindbörðum sléttunum til norðurhéraðanna telur þessi beina röðun {count} köldustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er kaldast í Kanada núna — á sléttunum eða í norðri? Þegar mælingar berast raðar þessi beina röðun Winnipeg, Edmonton, Regina, Yellowknife og fleirum eftir hitastigi."
+  },
+  "cold-snap-estonia": {
+    "title": "Kuldakast í Eistlandi — bein borgaröðun",
+    "label": "Eistland",
+    "metaTitle": "Eistland í kuldakasti — bein röðun köldustu borga",
+    "metaDesc": "Haanja-hæðirnar efst, eyjastrendurnar neðst: þessi síða stillir borgum Eistlands upp hlið við hlið eftir hitastigi og nefnir þá köldustu, uppfært á klukkustundar fresti.",
+    "leadCity": "Enginn staður í Eistlandi er kaldari en {city} núna, þar sem loftið stendur í {value} °C. Frostið safnast í lægðum inn til lands við Jõgeva og á Haanja-hæðum í suðaustri, en Peipusvatn og opið haf hægja á fallinu til beggja handa. {count} borgum er raðað og röðin dregin upp á nýtt á klukkustundar fresti.",
+    "leadEmpty": "Lægstu tölur Eistlands geta komið upp langt inni á meginlandinu eða, sjaldnar, úti í eyjunum. Um leið og mælingar berast raðar þessi röðun Tartu, Narva, Võru, Kuressaare og Tallinn, kaldast efst."
   },
   "cold-snap-finland": {
     "title": "Kuldakast í Finnlandi — hitastig í rauntíma",
@@ -102,6 +158,22 @@
     "metaDesc": "Bein kuldaröðun fyrir Kasakstan: köldustu borgirnar um norðurgresjurnar, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
     "leadCity": "Kaldasti staðurinn í Kasakstan núna er {city} með {value} °C. Um vindbarðar norðurgresjurnar telur þessi beina röðun {count} köldustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er kaldast í Kasakstan núna — á norðurgresjunum eða í austri? Þegar mælingar berast raðar þessi beina röðun Astana, Kostanay, Pavlodar, Petropavl og fleirum eftir hitastigi."
+  },
+  "cold-snap-latvia": {
+    "title": "Kuldakast í Lettlandi — bein kuldaröðun",
+    "label": "Lettland",
+    "metaTitle": "Hvar er kaldast í Lettlandi núna — bein borgaröðun",
+    "metaDesc": "Gert fyrir þá sem fylgjast með kuldakasti í Lettlandi: bein tafla yfir lægstu mælingar í borgum landsins, endurraðað á klukkustundar fresti eftir því sem athuganir berast.",
+    "leadCity": "Í {city} stendur kvikasilfrið í {value} °C, efst á kuldalista Lettlands. Lægstu tölurnar safnast helst í vatnahéraðinu Latgale og í Gauja-dalnum, þar sem kyrrt loft sest að yfir nóttina, á meðan opið Eystrasalt heldur Kúrlandsströndinni mildari. Fullur listi {count} borga er uppfærður á heila tímanum.",
+    "leadEmpty": "Kuldinn í Lettlandi bítur yfirleitt fastast fjarri sjónum — en hvar nákvæmlega þessa klukkustund? Þegar athuganir berast stillir þessi röðun Daugavpils, Rezekne, Valmiera, Rígu og Liepaja upp frá kaldasta og upp á við."
+  },
+  "cold-snap-lithuania": {
+    "title": "Kuldakast í Litháen — hitastig í rauntíma",
+    "label": "Litháen",
+    "metaTitle": "Kuldakast í Litháen — lægstu mælingarnar í beinni",
+    "metaDesc": "Bein kuldaröðun fyrir Litháen: einföld yfirsýn yfir hvaða borg heldur lægstu mælingunni og hversu miklu kaldara er inn til lands en við ströndina, uppfært á klukkustundar fresti.",
+    "leadCity": "Kuldinn er dýpstur í {city} þessa stundina: {value} °C. Frostið safnast fyrst í skjólsælum lægðum Dzūkija og með miðjum Nemunas, þar sem heiðar nætur draga hitann burt, en Kúrlandsrifið og vesturströndin halda sig jafnan nokkrum gráðum mildari. Allar {count} borgirnar eru taldar og taflan endurgerð á klukkustundar fresti.",
+    "leadEmpty": "Inn til lands í Litháen eða við Eystrasaltsströndina — hvar er kuldinn skarpastur þessa klukkustund? Um leið og fyrstu mælingar berast raðar þessi beina röðun Vilníus, Kaunas, Utena, Alytus og Klaipeda frá lægsta hitastigi og upp."
   },
   "cold-snap-norway": {
     "title": "Kuldakast í Noregi — hitastig í rauntíma",
@@ -126,6 +198,14 @@
     "metaDesc": "Bein kuldaröðun fyrir Svíþjóð: köldustu bæirnir frá innlöndum Norrlands til suðurhlutans, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
     "leadCity": "Kaldasti staðurinn í Svíþjóð núna er {city} með {value} °C. Frá innlöndum Norrlands suður eftir telur þessi beina röðun {count} köldustu bæi landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er kaldast í Svíþjóð núna — í innlöndum Norrlands eða í norðri? Þegar mælingar berast raðar þessi beina röðun Kiruna, Östersund, Umeå, Stokkhólmi og fleirum eftir hitastigi."
+  },
+  "cold-snap-ukraine": {
+    "title": "Kuldakast í Úkraínu — hitastig í rauntíma",
+    "label": "Úkraína",
+    "metaTitle": "Kuldakast í Úkraínu — köldustu borgirnar í beinni",
+    "metaDesc": "Hversu fast bítur frostið í Úkraínu, borg fyrir borg: mælingum raðað þannig að kaldast er efst, og norðausturhlutinn og karpatadalirnir sitja jafnan á toppnum.",
+    "leadCity": "Lægsta mælingin í Úkraínu þessa stundina er í {city} — {value} °C. Meginlandsloft berst úr norðaustri og ekkert hægir á því yfir Pólesíumýrum og sléttunum við Sumy og Tsjerníhív, á meðan karpatadalirnir búa til sitt eigið frost; {count} borgir, endurgerðar klukkustund fyrir klukkustund.",
+    "leadEmpty": "Frostið bítur fyrst í norðaustri og í skjólsælum dölum Karpatafjalla, en Svartahafsströndin fylgir síðust á eftir. Þegar tölurnar berast raðar röðunin hér að neðan Sumy, Tsjerníhív, Lvív og Ívanó-Frankívsk frá kaldasta og upp."
   },
   "cold-snap-usa": {
     "title": "Kuldakast í Bandaríkjunum — hitastig í rauntíma",
@@ -271,6 +351,14 @@
     "leadCity": "Harðasta frostið í Bretlandi í nótt er við {city}, þar sem lágmarkið fer niður í {value} °C. Frá frostsæknu skosku dölunum til skjólsælla dæla inn til landsins telur þessi beina röðun {count} köldustu næturstaðina, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er frostið harðast í Bretlandi í nótt — í skosku dölunum eða inn til lands á Englandi? Þegar mælingar berast raðar þessi beina röðun Aviemore, Braemar, Shawbury, Benson og fleirum eftir næturlágmarki."
   },
+  "heatwave-albania": {
+    "title": "Hitabylgja í Albaníu — bein hitaröðun",
+    "label": "Albanía",
+    "metaTitle": "Hitabylgja í Albaníu — borgarhiti, heitast efst",
+    "metaDesc": "Hversu langt Adríahafsláglendið skilur Korçë-hásléttuna eftir á heitum degi í Albaníu: hverri borg raðað eftir nýjustu mælingu, endurraðað þegar hver klukkustund berst.",
+    "leadCity": "Mestur er hitinn í {city} þessa klukkustund — {value} °C, hæsta mæling í allri Albaníu. Hann þéttist í árdölunum í vestri, við neðri Vjosa og Osum kringum Berat, á meðan Dibra-hálendið og Albönsku Alparnir sitja langt eftir. {count} borgir birtast hér að neðan og listinn er skrifaður upp á nýtt á klukkustundar fresti.",
+    "leadEmpty": "Bakar Myzeqe-láglendið harðar en Elbasan-lægðin við Shkumbin? Þegar fyrstu gildin berast raðar þessi röðun Tírana, Durrës, Fier, Elbasan og Shkodër eftir hitastigi."
+  },
   "heatwave-algeria": {
     "title": "Hitabylgja í Alsír — hitastig í rauntíma",
     "label": "Alsír",
@@ -303,6 +391,22 @@
     "leadCity": "Efst á lista í Barein núna stendur {city} með {value} °C. Á lágri Persaflóaeyjunni — þar sem rakinn magnar hitann — telur þessi beina röðun {count} heitustu bæi landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hversu ákafur er hitinn í Barein núna? Þegar mælingar berast raðar þessi beina röðun Manama, Riffa, Muharraq og fleirum eftir hitastigi."
   },
+  "heatwave-belgium": {
+    "title": "Hitabylgja í Belgíu — hitastig í rauntíma",
+    "label": "Belgía",
+    "metaTitle": "Hitabylgja í Belgíu — hæstu borgarmælingar dagsins",
+    "metaDesc": "Belgía í hitabylgju, í tölum: hversu heitt er í hverri borg á listanum núna, hve mikill munurinn er frá efsta til neðsta sæti, og engin mæling eldri en klukkustundar.",
+    "leadCity": "Borin saman við allar aðrar borgir Belgíu reynist {city} hlýjust þessa klukkustund með {value} °C. Sandjörð á Kempen-hásléttunni hitnar hratt, Maasdalurinn neðan Liège liggur í skjóli og leirbeltið í Hesbaye heldur hitanum fram á kvöld. Listinn nær yfir {count} borgir og röðin er ákveðin á nýtt á heila tímanum.",
+    "leadEmpty": "Í Belgíu birtist hitinn yfirleitt fyrst yfir Kempen-söndunum og eftir Maasdalnum. Um leið og fyrstu mælingar berast raðar þessi röðun Antwerpen, Hasselt, Genk, Liège og fleirum eftir lofthita."
+  },
+  "heatwave-bosnia-herzegovina": {
+    "title": "Hitabylgja í Bosníu og Hersegóvínu — hiti í beinni",
+    "label": "Bosnía og Hersegóvína",
+    "metaTitle": "Hiti í Bosníu og Hersegóvínu — heitustu bæirnir",
+    "metaDesc": "Bein hitaröðun fyrir Bosníu og Hersegóvínu, frá Neretvudalnum og karstlandi Hersegóvínu til Sava-láglendisins í norðri, endurreiknuð á klukkustundar fresti.",
+    "leadCity": "Núna er {city} fremst í hitaröðun Bosníu og Hersegóvínu með {value} °C. Hersegóvína fær mesta skellinn: Neretvudalurinn og bert karstlandið umhverfis hann draga í sig sólina allan daginn, og jugo ber hlýtt Adríahafsloft inn til lands. {count} bæir eru taldir hér, í nýrri röð á hverri klukkustund.",
+    "leadEmpty": "Mostar og Čapljina, lágt í Neretvudalnum, eru venjulegu forystubæirnir, með Trebinje, Bijeljina og Banja Luka fast á eftir. Þegar mælingar berast raðar þessi beina röðun bæjum landsins eftir hitastigi."
+  },
   "heatwave-botswana": {
     "title": "Hitabylgja í Botsvana — hitastig í rauntíma",
     "label": "Botsvana",
@@ -318,6 +422,14 @@
     "metaDesc": "Bein hitaröðun fyrir Brasilíu: heitustu borgirnar frá þurrkasvæðinu sertão í norðaustri til miðvesturhálendisins, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
     "leadCity": "Heitasti staðurinn í Brasilíu núna er {city} með {value} °C. Frá hálfþurru sertão-svæðinu í norðaustri til miðvesturhálendisins telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er heitast í Brasilíu núna — á sertão í norðaustri eða á miðvesturhálendinu? Þegar mælingar berast raðar þessi beina röðun São Paulo, Rio de Janeiro, Cuiabá, Teresina og fleirum eftir hitastigi."
+  },
+  "heatwave-bulgaria": {
+    "title": "Hitabylgja í Búlgaríu — bein hitaröðun",
+    "label": "Búlgaría",
+    "metaTitle": "Hitaröðun Búlgaríu — hvar landið er heitast",
+    "metaDesc": "Bein hitaröðun Búlgaríu: hvaða borgir eru heitastar, frá Dónársléttunni til dalanna sunnan Balkanfjalla, endurraðað á klukkustundar fresti.",
+    "leadCity": "Um alla Búlgaríu nær hitinn hámarki í {city} — {value} °C. Mesti hitinn safnast jafnan meðfram Marítsu á Efra-Þrakíuláglendinu og í skjólsælum suðvesturhlutanum við Sandanski, þar sem Miðjarðarhafsloft vinnur sig upp Strumudalinn; {count} heitustu borgir landsins fylgja hér, uppfærðar á klukkustundar fresti.",
+    "leadEmpty": "Búlgarskur hiti dreifist sjaldan jafnt: sléttlendið bakar á meðan fjallabæirnir halda aftur af sér. Þegar fyrstu mælingar berast raðar þessi röðun Plovdiv, Stara Zagora, Ruse, Haskovo og Sófíu eftir hitastigi."
   },
   "heatwave-canada": {
     "title": "Hitabylgja í Kanada — hitastig í rauntíma",
@@ -342,6 +454,22 @@
     "metaDesc": "Bein hitaröðun fyrir Króatíu: heitustu borgirnar frá Pannóníu-sléttunni í Slavóníu til Dalmatíuströndarinnar, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
     "leadCity": "Þessa stundina á {city} heitasta gildið í Króatíu, {value} °C. Frá Pannóníu-sléttunni í Slavóníu til Dalmatíuströndarinnar telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er heitast í Króatíu núna — inni í Slavóníu eða á Dalmatíuströndinni? Þegar mælingar berast raðar þessi beina röðun Zagreb, Split, Osijek og fleirum eftir hitastigi."
+  },
+  "heatwave-cyprus": {
+    "title": "Hitabylgja á Kýpur — hitastig í rauntíma",
+    "label": "Kýpur",
+    "metaTitle": "Hitabylgja á Kýpur — heitustu bæirnir í beinni röð",
+    "metaDesc": "Hvaða bæir á Kýpur fá svölun af síðdegishafgolunni og hverjir sitja hitann af sér án hennar — hitastig í beinni, heitast efst, endurraðað á klukkustundar fresti.",
+    "leadCity": "Kýpur nær {value} °C í {city} þessa klukkustund, hæstu mælingu eyjarinnar. Hitinn hleðst upp á Mesaoríusléttunni kringum Nikósíu, innilokaður milli Tróodosfjalla og Kyreníufjalla, og slaknar aðeins þar sem ströndin hleypir hafloftinu að; röðunin nær yfir {count} bæi og ný röð er birt á klukkustundar fresti.",
+    "leadEmpty": "Taflan stendur tóm þar til fyrstu hitatölur eru birtar. Eftir það er Nikósíu, Strovolos, Lakatamia og Aradippou raðað heitast efst, og innsveitasveitarfélögin eru yfirleitt ofar en nokkur staður við ströndina."
+  },
+  "heatwave-czechia": {
+    "title": "Hitabylgja í Tékklandi — bein hitaröðun",
+    "label": "Tékkland",
+    "metaTitle": "Hitabylgja í Tékklandi — þar sem Suður-Mæri bakar",
+    "metaDesc": "Bein hitaröðun fyrir Tékkland: hvaða borg heldur hæstu mælingu landsins þessa klukkustund og hvort Prag kemst nálægt toppnum, yfirfarið á klukkustundar fresti.",
+    "leadCity": "Af þeim {count} borgum sem hér er raðað er {city} heitust þessa stundina, {value} °C. Tékkneskur hiti safnast þar sem landið liggur lægst og skjólsælast: á láglendinu við Dyje og Morava í suðaustri og á Polabí-sléttunni beggja vegna Saxelfar. Listinn er endurraðaður um leið og mælingar hverrar klukkustundar berast.",
+    "leadEmpty": "Tékknesk sumur sækja hitann í suðaustur, þar sem landið opnast í átt að Pannóníusléttunni og víngarðarnir byrja. Röðunin fyllist þegar fyrstu hitatölur eru skráðar: Brno, Znojmo, Breclav, Hodonín og Uherské Hradiste, heitast efst."
   },
   "heatwave-denmark": {
     "title": "Hitabylgja í Danmörku — hitastig í rauntíma",
@@ -374,6 +502,14 @@
     "metaDesc": "Bein hitaröðun fyrir Grikkland: heitustu borgirnar frá Þessalíu-sléttunni til Eyjahafseyja og Krítar, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
     "leadCity": "Í Grikklandi er {city} heitust sem stendur, {value} °C. Frá Þessalíu-sléttunni inn til landsins til Eyjahafseyja og Krítar telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er heitast í Grikklandi núna — á sléttunum inn til landsins eða á Eyjahafseyjum? Þegar mælingar berast raðar þessi beina röðun Aþenu, Þessaloníku, Larissu og fleirum eftir hitastigi."
+  },
+  "heatwave-hungary": {
+    "title": "Hitabylgja í Ungverjalandi — bein hitaröðun",
+    "label": "Ungverjaland",
+    "metaTitle": "Hitabylgja í Ungverjalandi — heitast á sléttunni",
+    "metaDesc": "Hitinn á púsztunni undir smásjá: bein röðun stærstu borga Ungverjalands eftir lofthita, gagnleg hverjum þeim sem vinnur utandyra, endurröðuð á klukkustundar fresti.",
+    "leadCity": "Eins og sakir standa er hæsta mælingin í öllu Ungverjalandi {value} °C í {city}. Sumarið á Stórusléttunni gengur svona fyrir sig: púsztan bakar frá Tiszudalnum yfir Kiskunság-sandana og út á Hortobágy, með lítið skjól og enn minni golu. Þessi röðun {count} heitustu borga landsins er dregin upp á nýtt klukkustund fyrir klukkustund.",
+    "leadEmpty": "Szeged, Kecskemét, Szolnok, Debrecen — stórbæirnir á sléttunni gera allir tilkall til heitustu síðdegja Ungverjalands. Þessi röðun sker úr um það eftir lofthita um leið og fyrstu gildin berast."
   },
   "heatwave-india": {
     "title": "Hitabylgja á Indlandi — hitastig í rauntíma",
@@ -471,6 +607,14 @@
     "leadCity": "Heitasti staðurinn í Mexíkó núna er {city} með {value} °C. Frá Sonora-eyðimörkinni í norðri til Balsas-lægðarinnar telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er heitast í Mexíkó núna — í eyðimörkunum í norðri eða á láglendinu við Kyrrahaf? Þegar mælingar berast raðar þessi beina röðun Mexíkóborg, Guadalajara, Monterrey, Mexicali og fleirum eftir hitastigi."
   },
+  "heatwave-moldova": {
+    "title": "Hitabylgja í Moldóvu — bein hitaröðun",
+    "label": "Moldóva",
+    "metaTitle": "Hitabylgja í Moldóvu — hiti bæjanna í beinni",
+    "metaDesc": "Bæjum Moldóvu raðað eftir lofthita í beinni, heitast efst: gott að líta á fyrir dag í víngörðum og á ökrum Prut-dalsins, tekið saman á klukkustundar fresti.",
+    "leadCity": "Hæsta hitastig Moldóvu þessa klukkustund, {value} °C, tilheyrir {city}. Búdsjak-steppan syðst þornar og hitnar fyrst, með neðri Dnjestr fast á eftir, svo norðurhlutinn heldur mildari enda kvarðans. Þeim {count} bæjum sem hér eru taldir er raðað eftir nýjustu mælingu og staðan breytist við hverja uppfærslu.",
+    "leadEmpty": "Skógi vaxið Codri-hérað í miðri Moldóvu er einni til tveimur gráðum á eftir opnu akurlendinu í kring, svo Chisinau leiðir sjaldan. Þegar mælingar taka að berast bætast Balti, Cahul, Comrat og Soroca í hitaröðina."
+  },
   "heatwave-morocco": {
     "title": "Hitabylgja í Marokkó — hitastig í rauntíma",
     "label": "Marokkó",
@@ -486,6 +630,14 @@
     "metaDesc": "Bein hitaröðun fyrir Namibíu: heitustu bæirnir frá Namibeyðimörkinni við ströndina inn í Kalaharí, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
     "leadCity": "Heitasti staðurinn í Namibíu núna er {city} með {value} °C. Milli Namibeyðimerkurinnar við Atlantshafið og Kalaharí í austri telur þessi beina röðun {count} heitustu bæi landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er heitast í Namibíu núna — við eyðimerkurströndina eða inni í Kalaharí? Þegar mælingar berast raðar þessi beina röðun Windhoek, Walvis Bay, Oshakati og fleirum eftir hitastigi."
+  },
+  "heatwave-north-macedonia": {
+    "title": "Hitabylgja í Norður-Makedóníu — bein hitaröðun",
+    "label": "Norður-Makedónía",
+    "metaTitle": "Hitabylgja í Norður-Makedóníu — heitustu bæirnir",
+    "metaDesc": "Hvar hitinn í Norður-Makedóníu nær hámarki — í Vardar-dalnum við grísku landamærin eða í Strumica-lægðinni — settur fram sem beinn hitalisti, uppfærður á klukkustundar fresti.",
+    "leadCity": "Hitinn safnast fyrst í Vardar-dalnum og í dag leiðir {city} hann með {value} °C. Hlýtt loft af Eyjahafi þrýstist upp dalinn fram hjá Gevgelija og Demir Kapija og flæðir inn í Strumica-lægðina, á meðan Šar-fjöll og bakkar Ohridvatns haldast áberandi svalari. {count} heitustu bæir landsins eru taldir hér, klukkustund fyrir klukkustund.",
+    "leadEmpty": "Láglendið við neðri Vardar og Strumica-lægðin eru þar sem landið bakar: búast má við Gevgelija, Valandovo, Demir Kapija, Kavadarci og Veles ofarlega um leið og beina röðunin hefur mælingar til að raða."
   },
   "heatwave-oman": {
     "title": "Hitabylgja í Óman — hitastig í rauntíma",
@@ -519,6 +671,14 @@
     "leadCity": "Heitasti staðurinn á Filippseyjum núna er {city} með {value} °C. Um miðsléttur Lúson, Visayas og Mindanao telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er heitast á Filippseyjum núna — á Lúson-sléttunum eða Mindanao? Þegar mælingar berast raðar þessi beina röðun Maníla, Tuguegarao, Cebu, Davao og fleirum eftir hitastigi."
   },
+  "heatwave-poland": {
+    "title": "Hitabylgja í Póllandi — hitastig í rauntíma",
+    "label": "Pólland",
+    "metaTitle": "Hitabylgja í Póllandi — heitustu borgirnar núna",
+    "metaDesc": "Hitinn í Póllandi jafnóðum: stærstu borgunum raðað eftir lofthita, þeirri heitustu efst, frá vesturláglendinu austur til Masóvíu, endurraðað á klukkustundar fresti.",
+    "leadCity": "Hvergi í Póllandi er heitara en í {city} núna, þar sem hitinn stendur í {value} °C. Hitinn safnast fyrst yfir láglendinu í Wielkopolska og með miðri Vislu, þar sem opin sléttan veitir sólinni enga mótspyrnu; þessi beina tafla raðar {count} heitustu borgum landsins og er endurgerð á klukkustundar fresti.",
+    "leadEmpty": "Hvaða pólska borg er heitust í dag — sú sem stendur á Wartasléttunni eða sú sem liggur niðri í Visludalnum? Um leið og fyrstu mælingar berast raðar þessi beina tafla Poznań, Wrocław, Varsjá, Zielona Góra og fleirum eftir hitastigi."
+  },
   "heatwave-portugal": {
     "title": "Hitabylgja í Portúgal — hitastig í rauntíma",
     "label": "Portúgal",
@@ -535,6 +695,14 @@
     "leadCity": "{city} trónir nú efst yfir Katar með {value} °C. Frá Doha við Persaflóa inn í eyðimörkina telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er heitast í Katar núna — við rakan Persaflóann eða inni í eyðimörkinni? Þegar mælingar berast raðar þessi beina röðun Doha, Al Rayyan, Al Wakrah og fleirum eftir hitastigi."
   },
+  "heatwave-romania": {
+    "title": "Hitabylgja í Rúmeníu — hitastig í rauntíma",
+    "label": "Rúmenía",
+    "metaTitle": "Hitabylgja í Rúmeníu — heitast klukkustund fyrir klukkustund",
+    "metaDesc": "Bein hitaröðun fyrir Rúmeníu: steinsteypan í Búkarest heldur hita sínum löngu eftir að akrarnir kólna, og hér sést hvar höfuðborgin stendur hverja klukkustund.",
+    "leadCity": "Hitamælirinn sýnir {value} °C í {city}, hærra en nokkurs staðar annars staðar í Rúmeníu þessa stundina. Austru-vindurinn ræður því: þurr suðvestanátt sem fer óbrotin yfir Olteníusléttuna og skilur skjóllaust akurlendið eftir í bakstri síðdegis. {count} heitustu borgirnar fylgja hér á eftir og hver klukkustundarmæling getur breytt röðinni.",
+    "leadEmpty": "Hörðustu síðdegin í Rúmeníu tilheyra suðvesturhlutanum, þar sem Banat-láglendið liggur flatt milli Mures og Timis án nokkurs skjóls. Þessi síða raðar Craiova, Drobeta-Turnu Severin, Timisoara, Alexandria og Giurgiu um leið og hver þeirra skilar mælingu."
+  },
   "heatwave-russia": {
     "title": "Hitabylgja í Rússlandi — hitastig í rauntíma",
     "label": "Rússland",
@@ -550,6 +718,30 @@
     "metaDesc": "Bein hitaröðun fyrir Sádi-Arabíu: heitustu borgirnar frá strönd Rauðahafsins yfir Arabíueyðimörkina til Ríjad, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
     "leadCity": "{city} leiðir hitann í Sádi-Arabíu sem stendur með {value} °C. Frá strönd Rauðahafsins yfir Arabíueyðimörkina til Ríjad telur þessi beina röðun {count} heitustu borgir konungsríkisins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er heitast í Sádi-Arabíu núna — við Rauðahafsströndina eða inni í eyðimörkinni? Þegar mælingar berast raðar þessi beina röðun Ríjad, Jidda, Mekka og fleirum eftir hitastigi."
+  },
+  "heatwave-serbia": {
+    "title": "Hitabylgja í Serbíu — hitastig í rauntíma",
+    "label": "Serbía",
+    "metaTitle": "Hitabylgja í Serbíu — heitast í landinu núna",
+    "metaDesc": "Hitasíða fyrir bændur, ökumenn og alla sem vinna utandyra í Serbíu: borgum raðað eftir lofthita, heitast efst, og listinn byggður upp á nýtt á klukkustundar fresti.",
+    "leadCity": "Heitasta borg Serbíu þessa klukkustund er {city}, með {value} °C. Pannóníusléttan í Vojvodínu hitnar fyrst og skjólsæll dalur Velika Morava heldur þeim hita langt fram á kvöld, svo svæðin tvö skiptast jafnan á um forystuna. Öllum {count} borgunum er raðað eftir lofthita þessa stundina, uppfært á klukkustundar fresti.",
+    "leadEmpty": "Leggst hiti Serbíu yfir Banat-sléttuna eða eftir Dónárbeltinu í dag? Um leið og fyrstu mælingar berast raðar þessi beina röðun Novi Sad, Zrenjanin, Smederevo, Kragujevac og Niš eftir hitastigi."
+  },
+  "heatwave-slovakia": {
+    "title": "Hitabylgja í Slóvakíu — hitastig í rauntíma",
+    "label": "Slóvakía",
+    "metaTitle": "Hitabylgja í Slóvakíu — hvar hitinn nær hámarki",
+    "metaDesc": "Beinar hitatölur fyrir stærstu borgir Slóvakíu, frá Žitný ostrov og Váhdalnum að Hornád-lægðinni, með röðinni uppfærðri á heila tímanum.",
+    "leadCity": "Hitaröðun Slóvakíu opnar á {city} með mælingu upp á {value} °C. Dónárláglendið kringum Hurbanovo og Komárno hitnar jafnan fyrst, með austurslóvakíska láglendið við Bodrog fast á hæla sér. Lofthiti einn ræður röð þeirra {count} slóvakísku borga sem hér eru taldar, og hún er gerð upp á nýtt á klukkustundar fresti.",
+    "leadEmpty": "Suðrið á hitann í Slóvakíu: Podunajská-sléttan í vestri og Zemplín-flatirnar í austri. Þegar fyrstu gildi klukkustundarinnar eru birt er Nitra, Nové Zámky, Trnava, Michalovce og Bratislava raðað frá heitasta og niður."
+  },
+  "heatwave-slovenia": {
+    "title": "Hitabylgja í Slóveníu — heitustu borgirnar í beinni",
+    "label": "Slóvenía",
+    "metaTitle": "Hversu heitt er í Slóveníu núna — beina röðunin",
+    "metaDesc": "Hitinn í Slóveníu, borg fyrir borg: Prekmurje-sléttan og neðri Sava eru jafnan heitastar, alpadalirnir síst, og listinn er endurraðaður einu sinni á klukkustund.",
+    "leadCity": "Hæst rís hitinn í Slóveníu í {city}, {value} °C. Pannóníska jaðarsvæðið við Muru og Dravu hitnar fyrst og lága Bela krajina-lægðin í suðaustri er sjaldan langt undan; taflan hér að neðan nær yfir {count} heitustu bæi Slóveníu og röðin er dregin upp á nýtt á klukkustundar fresti.",
+    "leadEmpty": "Á sumrin er Pannóníski austurhluti Slóveníu yfirleitt nokkrum gráðum heitari en alpanorðvesturhlutinn. Þegar fyrstu mælingar liggja fyrir raðar listinn Murska Sobota, Ptuj, Novo mesto, Maribor og Ljubljana eftir hitastigi."
   },
   "heatwave-south-africa": {
     "title": "Hitabylgja í Suður-Afríku — hitastig í rauntíma",
@@ -614,6 +806,14 @@
     "metaDesc": "Bein hitaröðun fyrir Bretland: heitustu borgirnar frá suðaustur-Englandi og norður eftir, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
     "leadCity": "Heitasti staðurinn í Bretlandi núna er {city} með {value} °C. Frá suðaustur-Englandi — þar sem breski hitinn nær hámarki — og norður eftir landinu telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er heitast í Bretlandi núna — í suðaustri eða í Miðlöndum? Þegar mælingar berast raðar þessi beina röðun London, Birmingham, Manchester, Cardiff og fleirum eftir hitastigi."
+  },
+  "heatwave-ukraine": {
+    "title": "Hiti í Úkraínu — bein hitaröðun",
+    "label": "Úkraína",
+    "metaTitle": "Hitabylgja í Úkraínu — heitast á steppunni núna",
+    "metaDesc": "Hvar er hitinn mestur í Úkraínu í dag: steppan í suðri, borgirnar við Dnjepr og skógarnir í norðri bornir saman og raðað eftir lofthita, heitast efst.",
+    "leadCity": "{city} er efst á hitalista Úkraínu með {value} °C. Suðursteppan milli neðri Dnjepr og Svartahafs hitnar fyrst, og þurr suhovej-vindurinn af sléttunum getur ýtt mælunum enn hærra; þessi beini listi nær yfir {count} heitustu borgir landsins og er endurraðað á klukkustundar fresti.",
+    "leadEmpty": "Hitinn í Úkraínu leggst yfir suðursteppuna löngu áður en hann nær norðurskógunum. Þegar fyrstu mælingar liggja fyrir raðar listinn hér að neðan Kherson, Mykolajiv, Odesu og Saporisjíu eftir hitastigi."
   },
   "heatwave-usa": {
     "title": "Hitabylgja í Bandaríkjunum — hitastig í rauntíma",
@@ -711,6 +911,14 @@
     "leadCity": "Mollulegasti staðurinn í Bandaríkjunum núna er {city}, með daggarmark upp á {value} °C. Frá Mexíkóflóaströndinni til rakra Miðvesturríkjanna telur þessi beina röðun {count} borgir þar sem loftið er þyngst, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er mollan mest í Bandaríkjunum núna — við Mexíkóflóa eða í Miðvesturríkjunum? Þegar mælingar berast raðar þessi beina röðun Houston, New Orleans, Miami, Chicago og fleirum eftir daggarmarki."
   },
+  "pollen-belgium": {
+    "title": "Frjókorn í Belgíu — bein röðun eftir frjómagni",
+    "label": "Belgía",
+    "metaTitle": "Frjókorn í Belgíu — mesta magnið borg fyrir borg",
+    "metaDesc": "Fyrir þá sem þjást af heymæði í Belgíu: frjókornaálag borganna í beinni, sem sýnir hvort birki- eða grasfrjótíðin er í hámarki og hvar, uppfært á klukkustundar fresti.",
+    "leadCity": "Þyngsta frjókornaálagið í Belgíu núna er í {city}, {value} frjókorn/m³. Birki og gras eru venjulegu sökudólgarnir og berast af akurlendinu í Condroz og engjum Sambre-dalsins áður en Ardennaskógarnir bæta sínu við. Talningar fyrir allar {count} borgirnar eru reiknaðar upp á nýtt á klukkustundar fresti.",
+    "leadEmpty": "Er frjómagnið verra í borgunum eða úti á ökrunum? Um leið og fyrstu talningar berast verður Namur, Charleroi, Mons, Leuven og fleirum raðað frá mesta álaginu og niður."
+  },
   "pollen-france": {
     "title": "Frjókorn í Frakklandi — bein ofnæmisröðun",
     "label": "Frakkland",
@@ -743,6 +951,14 @@
     "leadCity": "Mesta frjókornaálagið í Bandaríkjunum núna er í {city}, {value} frjókorn/m³. Þegar tré-, gras- og ragweed-frjó ná hámarki frá suðrinu til Miðvesturríkjanna telur þessi beina röðun {count} borgir með verstu frjókornin, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar eru frjókornin verst í Bandaríkjunum núna — í suðrinu eða Miðvesturríkjunum? Þegar mælingar berast raðar þessi beina röðun Atlanta, Dallas, Houston, Kansas City og fleirum eftir frjókornafjölda."
   },
+  "sea-temperature-bulgaria": {
+    "title": "Sjávarhiti í Búlgaríu — bein röðun",
+    "label": "Búlgaría",
+    "metaTitle": "Baðhiti Svartahafs — strönd Búlgaríu í beinni",
+    "metaDesc": "Sjávarhiti á baðstöðum Búlgaríu við Svartahaf, frá Balchik í norðri til Sozopol og Strandzha-strandarinnar, raðað hlýjast efst með mælingum á klukkustundar fresti.",
+    "leadCity": "Sjávarhitinn við strönd Búlgaríu er hæstur við {city} í dag: {value} °C. Frá skjólsælum víkum undir Kaliakra-höfða að löngum söndum Burgasflóa nær þessi beina röðun yfir {count} strandborgir landsins og baðvatn þeirra, uppfært klukkustund fyrir klukkustund.",
+    "leadEmpty": "Baðvatnið í Svartahafi hlýnar hægt fram á vor og heldur hitanum fram í september. Um leið og mælingar liggja fyrir raðar þessi síða Varna, Burgas, Nesebar, Pomorie og Primorsko eftir sjávarhita."
+  },
   "sea-temperature-croatia": {
     "title": "Sjávarhiti í Króatíu — bein röðun",
     "label": "Króatía",
@@ -750,6 +966,14 @@
     "metaDesc": "Bein sjávarhitaröðun fyrir Króatíu: hvar baðvatnið í Adríahafi er hlýjast núna, frá Istríu til Dalmatíu, uppfært á klukkustundar fresti.",
     "leadCity": "Hlýjasta baðvatnið í Króatíu núna er við {city}, {value}°C. Meðfram Adríahafi frá Istríu til Dalmatíu telur þessi beina röðun {count} strandstaði með hlýjasta sjóinn, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er sjórinn hlýjastur í Króatíu núna — í Istríu eða Dalmatíu? Þegar mælingar berast raðar þessi beina röðun Split, Dubrovnik, Zadar, Rijeka og fleirum eftir sjávarhita."
+  },
+  "sea-temperature-cyprus": {
+    "title": "Sjávarhiti á Kýpur — bein röðun",
+    "label": "Kýpur",
+    "metaTitle": "Sjávarhiti á Kýpur — hlýjasta baðvatnið í beinni",
+    "metaDesc": "Bein röðun sjávarhita á Kýpur: hversu hlýtt Miðjarðarhafið er við hvern baðstað, frá suðurströndinni til vesturvíkanna, með nýrri röðun á klukkustundar fresti.",
+    "leadCity": "Miðjarðarhafið er hlýjast undan {city}, {value} °C. Baðvatnið meðfram skjólsælli suðurströndinni heldur hitanum jafnan lengst, á meðan meltemi úr norðri getur hrært upp berskjölduðum víkum í átt að Chrysochou; {count} strandbæjum er raðað hér, endurraðað á klukkustundar fresti.",
+    "leadEmpty": "Hversu hlýtt er Miðjarðarhafið kringum Kýpur í dag — við suðurbaðstaðina eða í vesturvíkunum? Þegar fyrstu mælingar berast raðar þessi röðun Limassol, Larnaka, Ayia Napa, Protaras og Pafos eftir sjávarhita."
   },
   "sea-temperature-greece": {
     "title": "Sjávarhiti í Grikklandi — bein röðun",
@@ -823,6 +1047,22 @@
     "leadCity": "Mesti nýsnjórinn í Noregi núna er í {city}, með {value} cm væntanleg næstu viku. Frá vesturfjöllunum til langt í norður telur þessi beina röðun {count} snjóþyngstu bæi landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar fellur mestur snjór í Noregi núna — í fjöllunum eða í norðri? Þegar mælingar berast raðar þessi beina röðun Tromsø, Lillehammer, Bodø, Røros og fleirum eftir nýsnævi."
   },
+  "snow-poland": {
+    "title": "Nýsnjór í Póllandi — bein röðun",
+    "label": "Pólland",
+    "metaTitle": "Snjóspá fyrir Pólland — hvar mestur snjór fellur",
+    "metaDesc": "Sjö daga nýsnjóspá fyrir Pólland þar sem borgunum er raðað eftir væntanlegri snjókomu, mest efst, og tölurnar yfirfarnar á klukkustundar fresti.",
+    "leadCity": "Næstu sjö daga á {city} von á mesta nýsnjó í Póllandi: {value} cm. Mest af honum fellur með karpatabrún Podhale og í Beskídafjöllum, á Karkonosze-hryggnum í Súdetafjöllum og yfir vatnasvæðinu við Suwałki; {count} borgir eru hér í röð sem uppfærist á klukkustundar fresti.",
+    "leadEmpty": "Hvar fellur mestur nýsnjór í Póllandi í þessari viku — í Beskídafjöllum, á Karkonosze eða við Suwałki-vötnin? Þegar spáin hleðst inn raðar þessi tafla Zakopane, Bielsko-Biała, Jelenia Góra, Suwałki og fleirum eftir væntanlegri snjókomu."
+  },
+  "snow-romania": {
+    "title": "Nýsnjór í Rúmeníu — bein sjö daga spá",
+    "label": "Rúmenía",
+    "metaTitle": "Nýsnjór í Rúmeníu — mesta snjókoma vikunnar",
+    "metaDesc": "Sjö daga nýsnjóspá fyrir Rúmeníu þar sem raðað er þeim borgum sem eiga von á mestri snjókomu, frá karpatabrúninni að Moldavíuhásléttunni, uppfært á klukkustundar fresti.",
+    "leadCity": "Mesta snjókoma vikunnar í Rúmeníu stefnir á {city} — {value} cm. Frá Fagaras- og Rodna-hryggjum niður í Búkóvínuhæðir og Transylvaníulægðina raðar þessi spá {count} borgum sem eiga von á mestum nýsnjó, uppfærð á klukkustundar fresti.",
+    "leadEmpty": "Þessi síða fyllist um leið og sjö daga spárnar hlaðast inn og raðar þá Brasov, Miercurea Ciuc, Sibiu, Suceava og Baia Mare eftir dýpt þess nýsnævis sem búist er við í vikunni fram undan."
+  },
   "snow-russia": {
     "title": "Nýr snjór í Rússlandi — bein röðun",
     "label": "Rússland",
@@ -830,6 +1070,22 @@
     "metaDesc": "Bein snjóröðun fyrir Rússland: hvar mestur nýr snjór fellur núna, frá Evrópusléttunni til Síberíu, uppfært á klukkustundar fresti.",
     "leadCity": "Mesti nýi snjórinn í Rússlandi núna er við {city}, með {value} cm væntanlega næstu vikuna. Frá Evrópusléttunni til Úralfjalla og Síberíu telur þessi beina röðun {count} snjóþyngstu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar fær Rússland mestan snjó núna — á Evrópusléttunni eða í Síberíu? Þegar mælingar berast raðar þessi beina röðun Moskvu, Jekaterínborg, Novosibírsk, Múrmansk og fleirum eftir nýjum snjó."
+  },
+  "snow-slovakia": {
+    "title": "Nýsnjór í Slóvakíu — bein röðun",
+    "label": "Slóvakía",
+    "metaTitle": "Snjór í Slóvakíu — hvaða bæir eiga mest í vændum",
+    "metaDesc": "Sjö daga nýsnjóspá fyrir Slóvakíu, frá Háu Tatrafjöllum og Orava niður til bæjanna í Spiš og Liptov, með heildartölum endurreiknuðum á klukkustundar fresti.",
+    "leadCity": "Vikan fram undan færir {city} dýpsta nýsnjó landsins: {value} cm. Norðanátt hleður snjó í Malá Fatra og Lágu Tatrafjöllin áður en Hron-dalurinn fær sinn skerf. Þessi sjö daga spá raðar {count} snjóþyngstu borgum Slóvakíu og röðin er reiknuð upp á nýtt á klukkustundar fresti.",
+    "leadEmpty": "Enginn snjór hefur enn verið skráður fyrir vikuna fram undan. Þegar spáin fyllist setur þessi tafla Poprad, Ružomberok, Banská Bystrica, Žilina og Martin í röð eftir þeim nýsnjó sem vænta má næstu sjö daga."
+  },
+  "snow-slovenia": {
+    "title": "Snjókoma í Slóveníu — bein snjóröðun",
+    "label": "Slóvenía",
+    "metaTitle": "Snjóhorfur í Slóveníu — sjö dagar, raðað í beinni",
+    "metaDesc": "Nýsnjór sem vænta má í Slóveníu næstu viku, frá Karavanke og Pohorje til hálendisins í Notranjska, með röðuninni uppfærðri á klukkustundar fresti.",
+    "leadCity": "Spáð er {value} cm af nýsnjó í {city} næstu sjö daga, meira en nokkurs staðar annars staðar í Slóveníu. Rakt Adríahafsloft leggst upp að Júlíönsku Ölpunum og Kamnik-Savinja-fjöllum á meðan burja sópar karstbrúnina; {count} snjóþyngstu bæirnir eru taldir hér að neðan og listinn endurnýjast á klukkustundar fresti.",
+    "leadEmpty": "Hæð yfir sjó ræður því hversu mikill snjór fellur: dalabæir geta sloppið alveg á meðan fyllir í hryggina ofan þeirra. Röðunin fyllist þegar spár berast og setur Jesenice, Kranj, Škofja Loka, Velenje og Celje í röð eftir væntanlegri snjókomu."
   },
   "snow-sweden": {
     "title": "Nýsnjór í Svíþjóð — bein röðun",
@@ -863,6 +1119,22 @@
     "leadCity": "Hvassasti staðurinn í Ástralíu núna er {city} með {value} km/klst. Þegar austurstrandarlægðir og hitabeltisfellibyljir fara yfir telur þessi beina röðun {count} hvassviðrasömustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hversu stormasamt er í Ástralíu núna — í hitabeltisnorðrinu eða við suðurströndina? Þegar mælingar berast raðar þessi beina röðun Cairns, Darwin, Melbourne, Hobart og fleirum eftir vindhraða."
   },
+  "storm-belgium": {
+    "title": "Óveður í Belgíu — vindhraði í rauntíma",
+    "label": "Belgía",
+    "metaTitle": "Óveður í Belgíu — hvar vindurinn er hvassastur núna",
+    "metaDesc": "Vindur í Belgíu sem mæling fremur en spá: núverandi hraði í hverri borg á listanum, raðað frá hvössustu til lygnustu, með uppfærslu á klukkustundar fresti.",
+    "leadCity": "Raðað eftir vindhraða byrja {count} borgir Belgíu á {city} með {value} km/klst. Verstu hviðurnar fylgja lægðum sem renna suður um Norðursjó; vindurinn hleypur síðan inn til lands upp með Schelde og bert hálendi Hautes Fagnes hefur ekkert til að brjóta hann. Á klukkustundar fresti er listinn byggður upp á nýtt.",
+    "leadEmpty": "Þessi röðun bíður fyrstu vindmælinga. Þegar þær berast taka Ostende, Brugge, Gent og Brussel sér sæti eftir vindhraða, og berskjölduð Norðursjávarströndin er að jafnaði framar en skjólsælt innlandið."
+  },
+  "storm-czechia": {
+    "title": "Óveður í Tékklandi — bein vindröðun",
+    "label": "Tékkland",
+    "metaTitle": "Óveður í Tékklandi — hvar hviðurnar eru hvassastar",
+    "metaDesc": "Bein vindröðun fyrir Tékkland: atlantshafslægðir ganga inn yfir Šumava og Krkonoše, og vindhraði borganna hér er reiknaður upp á nýtt á klukkustundar fresti.",
+    "leadCity": "Harðast blæs í {city} núna — {value} km/klst. Opin svæði finna það fyrst: brún Málmfjalla ofan Norður-Bæheimslægðarinnar, hryggir Jeseníky og slétturnar þar á milli. Hér eru {count} hvassviðrustu borgirnar; röðin færist til með hverri uppfærslu á klukkustundar fresti.",
+    "leadEmpty": "Vindhraðatölur eru ekki komnar inn. Þegar þær berast verður Prag, Plzen, Ústí nad Labem, Liberec og Hradec Králové raðað frá hvassasta vindi og niður, og fjallabæirnir eru að jafnaði ofarlega á listanum."
+  },
   "storm-france": {
     "title": "Óveður í Frakklandi — vindur og regn í rauntíma",
     "label": "Frakkland",
@@ -878,6 +1150,14 @@
     "metaDesc": "Bein vindröðun fyrir Grikkland: hvassviðrasömustu borgirnar þegar meltemi-vindurinn æðir yfir Eyjahafið, uppfært á klukkustundar fresti.",
     "leadCity": "Hvassasti staðurinn í Grikklandi núna er {city} með {value} km/klst. Þegar meltemi-vindurinn æðir yfir Eyjahafið og Kýkladeyjar telur þessi beina röðun {count} hvassviðrasömustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hversu stormasamt er í Grikklandi núna — á Eyjahafseyjum eða á meginlandinu? Þegar mælingar berast raðar þessi beina röðun Aþenu, Mýkonos, Heraklíon, Ródos og fleirum eftir vindhraða."
+  },
+  "storm-hungary": {
+    "title": "Óveður í Ungverjalandi — bein vindröðun",
+    "label": "Ungverjaland",
+    "metaTitle": "Óveður í Ungverjalandi — hvassviðrustu borgirnar",
+    "metaDesc": "Hvar bítur vindurinn fastast í Ungverjalandi: hverri stórborg raðað eftir vindhraða þessa stundina, frá Mátra-hryggjum niður að Dóná, endurraðað á klukkustundar fresti.",
+    "leadCity": "{value} km/klst. í {city} — hvergi í Ungverjalandi er hvassara þessa klukkustund. Norðvestanáttin steypist um Dónárhliðið út á Kisalföld, og stormviðvörunarljósin við Balatonvatn kvikna þegar éljabakkar fara yfir Bakony-fjöll. Allar {count} borgirnar eru kannaðar og endurraðað á klukkustundar fresti.",
+    "leadEmpty": "Tómt í bili: vindmælarnir hafa ekki skilað tölum. Þegar þeir gera það stilla Győr, Sopron, Siófok, Búdapest og fleiri sér upp eftir vindhraða, og flatur norðvesturhluti landsins tekur yfirleitt efstu sætin."
   },
   "storm-iceland": {
     "title": "Óveður á Íslandi — vindur og regn í rauntíma",
@@ -927,6 +1207,14 @@
     "leadCity": "Hvassasti staðurinn í Noregi núna er {city} með {value} km/klst. Þegar atlantshafsstormar skella á vesturströndinni og fjöllunum telur þessi beina röðun {count} hvassviðrustu bæi landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hversu hvasst er í Noregi núna — á vesturströndinni eða í fjöllunum? Þegar mælingar berast raðar þessi beina röðun Bergen, Ålesund, Bodø, Stavanger og fleirum eftir vindhraða."
   },
+  "storm-poland": {
+    "title": "Óveður í Póllandi — vindhraði í rauntíma",
+    "label": "Pólland",
+    "metaTitle": "Óveður í Póllandi — vindur frá strönd að Tatrafjöllum",
+    "metaDesc": "Vindvakt fyrir Pólland: Eystrasaltshafnir, Pommern-ströndin og fjallaræturnar bornar saman borg fyrir borg, með hvassasta vindinn efstan á listanum.",
+    "leadCity": "Vindurinn nær hámarki í {city} — {value} km/klst. Verstu hviðurnar í Póllandi berast jafnan af Eystrasalti og þrengjast fram hjá Helskaganum inn í Gdanskflóa, á meðan halny-fönvindurinn steypist niður norðurhlíðar Tatrafjalla; hér eru {count} hvassviðrustu borgir landsins, uppfærðar á klukkustundar fresti.",
+    "leadEmpty": "Blæs hvassast á Pommern-ströndinni þessa stundina, eða er halny farinn niður úr Tatrafjöllum? Þegar mælingar taka að berast raðar þessi röðun Gdansk, Szczecin, Gdynia, Koszalin og fleirum eftir vindhraða."
+  },
   "storm-portugal": {
     "title": "Stormar í Portúgal — vindur og regn í beinni",
     "label": "Portúgal",
@@ -934,6 +1222,14 @@
     "metaDesc": "Bein vindröðun fyrir Portúgal: hvassviðrasömustu borgirnar þegar Atlantshafslægðir ganga yfir ströndina, frá norðri til Algarve, uppfært á klukkustundar fresti.",
     "leadCity": "Hvassasti staðurinn í Portúgal núna er {city} með {value} km/klst. Þegar Atlantshafslægðir ganga inn meðfram ströndinni frá norðri til Algarve telur þessi beina röðun {count} hvassviðrasömustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hversu stormasamt er í Portúgal núna — í Atlantshafsnorðrinu eða á Algarve? Þegar mælingar berast raðar þessi beina röðun Porto, Lissabon, Sagres, Faro og fleirum eftir vindhraða."
+  },
+  "storm-romania": {
+    "title": "Óveður í Rúmeníu — vindhraði í rauntíma",
+    "label": "Rúmenía",
+    "metaTitle": "Óveður í Rúmeníu — hvassviðrustu borgirnar núna",
+    "metaDesc": "Bein vindröðun fyrir Rúmeníu: þegar crivăț leggst á finna Svartahafsströndin og austursléttan það fyrst — hvassasti borgarvindurinn, klukkustund fyrir klukkustund.",
+    "leadCity": "Efst í vindröðun Rúmeníu er {city} með {value} km/klst. Berskjaldað land verður verst úti: Baragan-steppan, Dobrúdsja-hásléttan og flatir ósar Dónár, þar sem ekkert hægir á austanáttinni. {count} hvassviðrustu borgirnar, endurraðaðar á heila tímanum.",
+    "leadEmpty": "Crivăț er vetrarvindur Rúmeníu, kemur úr norðaustri yfir Moldavíusléttuna og herðir á sér þar sem Siret fellur í Dóná. Þegar vindhraðatölur berast raðar þessi síða Constanta, Tulcea, Galati, Braila og Buzau, hvassast efst."
   },
   "storm-spain": {
     "title": "Stormar á Spáni — vindur og regn í beinni",
@@ -950,6 +1246,14 @@
     "metaDesc": "Bein vindröðun fyrir Bretland: hvassviðrustu borgirnar þegar atlantshafslægðir ganga yfir, frá berskjaldaðri vesturströndinni inn til lands, uppfært á klukkustundar fresti.",
     "leadCity": "Hvassasti staðurinn í Bretlandi núna er {city} með {value} km/klst. Þegar atlantshafslægðir sópast inn úr vestri telur þessi beina röðun {count} hvassviðrustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hversu hvasst er í Bretlandi núna — á berskjaldaðri vesturströndinni eða inn til lands? Þegar mælingar berast raðar þessi beina röðun Glasgow, Belfast, Plymouth, Aberdeen og fleirum eftir vindhraða."
+  },
+  "storm-ukraine": {
+    "title": "Óveður í Úkraínu — vindur og regn í rauntíma",
+    "label": "Úkraína",
+    "metaTitle": "Óveður í Úkraínu — hvar vindurinn er hvassastur",
+    "metaDesc": "Bein vindröðun fyrir Úkraínu: hvaða borgir taka hvassasta vindinn, frá Asovshafsströnd að Kharkívsléttunni, með hvassviðrustu borgina efsta.",
+    "leadCity": "Vindur upp á {value} km/klst. setur {city} í efsta sæti óveðursröðunar Úkraínu. Fátt stendur í veginum: opin steppan, breið uppistöðulón Dnjepr og lág strönd Asovshafs hleypa honum öllum áfram, og hauststormar hlaða vatni inn á grunnsævi Asovshafs; {count} borgir, uppfærðar einu sinni á klukkustund.",
+    "leadEmpty": "Stormar í Úkraínu fara óhindrað yfir opna steppuna, yfir uppistöðulón Dnjepr og eftir lágri strönd Asovshafs. Um leið og vindmælar taka að skila tölum stillir þessi tafla Kharkív, Dnipró, Poltava og Vinnytsja upp eftir vindhraða."
   },
   "sunshine-hours-australia": {
     "title": "Sólskin í Ástralíu — bein röðun",

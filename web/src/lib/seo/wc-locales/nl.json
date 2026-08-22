@@ -1,4 +1,12 @@
 {
+  "air-quality-bosnia-herzegovina": {
+    "title": "Luchtkwaliteit in Bosnië en Herzegovina — Live AQI",
+    "label": "Bosnië en Herzegovina",
+    "metaTitle": "Luchtkwaliteit in Bosnië en Herzegovina — slechtste lucht",
+    "metaDesc": "Een live AQI-klassement voor Bosnië en Herzegovina, waar winterinversies in de dalen van de Bosna en de Miljacka bepalen welke stad het slechtst ademt, uur na uur.",
+    "leadCity": "In Bosnië en Herzegovina is de lucht dit uur het slechtst in {city} — een Amerikaanse AQI van {value}. Koude lucht blijft in de smalle dalen van het land hangen en sluit ze dagenlang af, waardoor de rook van hout- en kolenkachels, de centrales van Tuzla en Kakanj en het verkeer rond de staalfabrieken eronder gevangen blijft. Deze tabel telt {count} steden en wordt elk heel uur opnieuw opgebouwd.",
+    "leadEmpty": "De inversie boven Sarajevo is de bekendste luchtval van het land, maar Zenica, Kakanj, Lukavac en Tuzla meten vaak slechter. Zodra de sensoren rapporteren, rangschikt deze pagina ze op Amerikaanse AQI, met de vuilste lucht bovenaan."
+  },
   "air-quality-china": {
     "title": "Luchtkwaliteit in China — Live AQI-klassement",
     "label": "China",
@@ -6,6 +14,14 @@
     "metaDesc": "Live luchtkwaliteitsklassement voor China: de steden met nu de slechtste lucht volgens de Amerikaanse AQI, vanaf de Noord-Chinese Laagvlakte naar buiten toe, elk uur bijgewerkt.",
     "leadCity": "De slechtste lucht in China is op dit moment in {city}, met een Amerikaanse AQI van {value}. Van de Noord-Chinese Laagvlakte tot het industriële kerngebied zet dit live klassement de {count} meest vervuilde steden van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar is de lucht in China nu het slechtst — op de Noord-Chinese Laagvlakte of in het industriële oosten? Zodra de metingen binnenkomen, rangschikt dit live klassement Peking, Shanghai, Chengdu, Shijiazhuang en meer op Amerikaanse AQI."
+  },
+  "air-quality-czechia": {
+    "title": "Luchtkwaliteit in Tsjechië — Live AQI-klassement",
+    "label": "Tsjechië",
+    "metaTitle": "Luchtkwaliteit in Tsjechië — de slechtste AQI van nu",
+    "metaDesc": "Live klassement op Amerikaanse AQI voor Tsjechië, gemaakt voor wie benedenwinds van de industriegordel Ostrava–Karviná woont of onder een winterinversie zit, elk uur ververst.",
+    "leadCity": "De slechtste lucht van Tsjechië dit uur: {city}, met een Amerikaanse AQI van {value}. Het patroon is bekend: koude lucht gevangen in het bekken van Ostrava onder een winterinversie, met daaronder cokesfabrieken en staalovens en in de kleine steden kachels op vaste brandstof. Alle {count} steden staan hier gerangschikt; de lijst wordt eenmaal per uur bijgewerkt.",
+    "leadEmpty": "Zolang de eerste indexwaarden niet binnen zijn, valt er op deze pagina niets te sorteren. Zodra de meetstations rapporteren, komen Ostrava, Karviná, Havířov, Frýdek-Místek en Třinec op volgorde te staan, met de vuilste lucht bovenaan."
   },
   "air-quality-egypt": {
     "title": "Luchtkwaliteit in Egypte — live AQI-ranglijst",
@@ -47,6 +63,14 @@
     "leadCity": "Op dit moment is de slechtste lucht in Mexico in {city}, met een Amerikaanse AQI van {value}. Van de hooggelegen Vallei van Mexico tot de industriële Bajío toont deze live ranglijst de {count} meest vervuilde steden van het land, elk uur bijgewerkt.",
     "leadEmpty": "Waar is de lucht in Mexico nu het slechtst — de Vallei van Mexico of de Bajío? Zodra er metingen binnenkomen, sorteert deze live ranglijst Mexico-Stad, Toluca, Guadalajara, Monterrey en meer op Amerikaanse AQI."
   },
+  "air-quality-north-macedonia": {
+    "title": "Luchtkwaliteit in Noord-Macedonië — Live AQI",
+    "label": "Noord-Macedonië",
+    "metaTitle": "Luchtkwaliteit in Noord-Macedonië — de slechtste lucht",
+    "metaDesc": "Houtkachels, een verouderd wagenpark en bruinkoolstook tekenen de winterlucht van Noord-Macedonië: deze pagina rangschikt de steden op Amerikaanse AQI, elk uur opnieuw.",
+    "leadCity": "Waar de bergen dichtbij komen, staat de lucht stil: {city} meet nu een Amerikaanse AQI van {value}, de hoogste van Noord-Macedonië. Het bekken van Skopje, het Polog-dal bij Tetovo en de vlakte van Pelagonië werken alle drie als kommen die de rook van een windstille winterdag op zijn plaats houden. {count} steden worden hier vergeleken, en elk nieuw uur zet de volgorde opnieuw.",
+    "leadEmpty": "Tussen november en februari wisselen Tetovo, Skopje, Bitola, Kičevo en Kumanovo elkaar af aan de kop van de smogtabel van het land. Zodra de eerste metingen binnenkomen, zet deze pagina ze op volgorde van Amerikaanse AQI."
+  },
   "air-quality-pakistan": {
     "title": "Luchtkwaliteit in Pakistan — Live AQI-klassement",
     "label": "Pakistan",
@@ -54,6 +78,22 @@
     "metaDesc": "Live luchtkwaliteitsklassement voor Pakistan: de steden met nu de slechtste lucht volgens de Amerikaanse AQI, vanaf de smoggordel van Punjab naar buiten toe, elk uur bijgewerkt.",
     "leadCity": "De slechtste lucht in Pakistan is op dit moment in {city}, met een Amerikaanse AQI van {value}. Over de smoggordel van Punjab en de grote steden zet dit live klassement de {count} meest vervuilde steden van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar is de lucht in Pakistan nu het slechtst — Lahore en Punjab of elders? Zodra de metingen binnenkomen, rangschikt dit live klassement Lahore, Karachi, Faisalabad, Peshawar en meer op Amerikaanse AQI."
+  },
+  "air-quality-poland": {
+    "title": "Luchtkwaliteit in Polen — Live AQI-klassement",
+    "label": "Polen",
+    "metaTitle": "Smog in Polen — de slechtste lucht, uur na uur",
+    "metaDesc": "Zie waar de lucht in Polen vandaag het ongezondst is: steden beoordeeld op de Amerikaanse AQI, slechtste eerst, met de smog van het stookseizoen in beeld, elk uur bijgewerkt.",
+    "leadCity": "Bij een Amerikaanse AQI van {value} heeft {city} op dit moment de slechtste lucht van Polen. Kolen en hout uit oude huiskachels, vastgehouden door winterse inversies boven het Silezische bekken en in de kom van Krakau aan de Wisła, richten de meeste schade aan; {count} steden staan hier gerangschikt, elk uur in een nieuwe volgorde.",
+    "leadEmpty": "De Poolse smog verzamelt zich waar kolenkachels en stilstaande winterlucht samenkomen: de Silezische agglomeratie en Krakau, diep in zijn dal. Zodra er data zijn, zet de ranglijst hieronder Krakau, Katowice, Rybnik en Zabrze op volgorde van Amerikaanse AQI."
+  },
+  "air-quality-serbia": {
+    "title": "Luchtkwaliteit in Servië — Live AQI-klassement",
+    "label": "Servië",
+    "metaTitle": "Luchtkwaliteit in Servië — de meest vervuilde steden",
+    "metaDesc": "De Servische smog in klassementsvorm: kolen- en houtstook, inversies in de dalen en de bruinkool van de Kolubara jagen de Amerikaanse AQI omhoog, elk uur gesorteerd.",
+    "leadCity": "De vuilste lucht van Servië hangt op dit moment boven {city}, met een Amerikaanse AQI van {value}. Huiskachels, het verkeer door Belgrado en de energiecentrales van het Kolubarabekken voeden samen de nevel, en op windstille winternachten houden de dalen van de Timok en de Zapadna Morava hem laag bij de grond. De {count} steden hieronder worden elk uur opnieuw gerangschikt.",
+    "leadEmpty": "Belgrado, Valjevo, Užice, Bor en Pančevo wisselen elkaar af aan de kop van de Servische vervuilingstabel, vooral op windstille nachten in het stookseizoen. Zodra de eerste metingen binnen zijn, zet deze pagina ze op volgorde van Amerikaanse AQI."
   },
   "air-quality-thailand": {
     "title": "Luchtkwaliteit in Thailand — Live AQI-klassement",
@@ -79,6 +119,14 @@
     "leadCity": "De slechtste lucht in de VS is op dit moment in {city}, met een Amerikaanse AQI van {value}. Of het nu zomersmog of overwaaiende bosbrandrook is, dit live klassement zet de {count} meest vervuilde steden van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar is de lucht in de VS nu het slechtst — Californische smog of bosbrandrook in het binnenland? Zodra de metingen binnenkomen, rangschikt dit live klassement Los Angeles, Fresno, Phoenix, New York en meer op Amerikaanse AQI."
   },
+  "cold-snap-belarus": {
+    "title": "Koudegolf in Belarus — Koudste steden live",
+    "label": "Belarus",
+    "metaTitle": "Koudegolf in Belarus — live temperatuurklassement",
+    "metaDesc": "Belarus heeft geen kust die een koudegolf verzacht: deze live tabel rangschikt de steden op actuele temperatuur, koudste bovenaan, en blijft uur na uur actueel.",
+    "leadCity": "Belarus is op dit moment het koudst in {city} — {value} °C. Diep in het continentale binnenland koelt het land af, van de noordelijke merengebieden via het stroomgebied van de Dnjepr tot de Pripjatmoerassen van Polesië, en de Belarussische heuvelrug tilt het midden nog hoger en kouder op. {count} steden zijn gerangschikt, en elk uur volgt een nieuwe sortering.",
+    "leadEmpty": "Welke stad in Belarus houdt dit uur de laagste meting van het land vast? Zodra de eerste waarnemingen binnenkomen, rangschikt deze tabel Minsk, Vitebsk, Gomel, Mogiljov en Brest, met de diepste waarde bovenaan."
+  },
   "cold-snap-canada": {
     "title": "Koudegolf in Canada — Live temperaturen",
     "label": "Canada",
@@ -86,6 +134,14 @@
     "metaDesc": "Live koudeklassement voor Canada: de koudste steden van de Prairies tot de noordelijke territoria, gerangschikt op temperatuur en elk uur bijgewerkt.",
     "leadCity": "De koudste plek in Canada is op dit moment {city} met {value} °C. Van de winderige Prairies tot de noordelijke territoria zet dit live klassement de {count} koudste steden van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het nu het koudst in Canada — op de Prairies of in het hoge noorden? Zodra de metingen binnenkomen, rangschikt dit live klassement Winnipeg, Edmonton, Regina, Yellowknife en meer op temperatuur."
+  },
+  "cold-snap-estonia": {
+    "title": "Koudegolf in Estland — Live stedenklassement",
+    "label": "Estland",
+    "metaTitle": "Koudegolf in Estland — de koudste steden live",
+    "metaDesc": "Eerst het Haanja-hoogland, als laatste de eilandkusten: deze pagina zet de Estse steden naast elkaar op actuele temperatuur en noemt de koudste, elk uur bijgewerkt.",
+    "leadCity": "Geen plaats in Estland is dit uur kouder dan {city}: de lucht staat er op {value} °C. De vorst hoopt zich op in de laagten van het binnenland rond Jõgeva en op het Haanja-hoogland in het zuidoosten, terwijl het Peipusmeer en de open zee de daling aan weerszijden afremmen. {count} steden zijn gerangschikt, en de volgorde wordt elk uur opnieuw getekend.",
+    "leadEmpty": "De laagste metingen van Estland kunnen diep op het vasteland opduiken of, minder vaak, op de eilanden. Zodra de metingen binnenkomen, sorteert dit klassement Tartu, Narva, Võru, Kuressaare en Tallinn, koudste eerst."
   },
   "cold-snap-finland": {
     "title": "Koudegolf in Finland — Live temperaturen",
@@ -102,6 +158,22 @@
     "metaDesc": "Live koudeklassement voor Kazachstan: de koudste steden op de noordelijke steppe, gerangschikt op temperatuur en elk uur bijgewerkt.",
     "leadCity": "De koudste plek in Kazachstan is nu {city} met {value} °C. Over de winderige noordelijke steppe zet dit live klassement de {count} koudste steden van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het nu het koudst in Kazachstan — op de noordelijke steppe of in het oosten? Zodra de metingen binnenkomen, rangschikt dit live klassement Astana, Kostanaj, Pavlodar, Petropavl en meer op temperatuur."
+  },
+  "cold-snap-latvia": {
+    "title": "Koudegolf in Letland — Live koudeklassement",
+    "label": "Letland",
+    "metaTitle": "Waar het nu het koudst is in Letland — live klassement",
+    "metaDesc": "Gemaakt voor wie een Letse koudegolf volgt: een live tabel met de laagste stedelijke metingen van het land, elk uur opnieuw gesorteerd als er waarnemingen binnenkomen.",
+    "leadCity": "In {city} staat het kwik op {value} °C, koploper van de Letse koudetabel. De laagste waarden verzamelen zich meestal in het merengebied van Letgallen en in het dal van de Gauja, waar de lucht 's nachts tot stilstand komt, terwijl de open Oostzee de kust van Koerland milder houdt. De volledige lijst van {count} steden wordt elk heel uur bijgewerkt.",
+    "leadEmpty": "De Letse kou bijt meestal het hardst ver van de zee — maar waar precies, dit uur? Zodra er waarnemingen binnenkomen, zet dit klassement Daugavpils, Rēzekne, Valmiera, Riga en Liepāja op volgorde, van de koudste af."
+  },
+  "cold-snap-lithuania": {
+    "title": "Koudegolf in Litouwen — Live temperaturen",
+    "label": "Litouwen",
+    "metaTitle": "Koudegolf in Litouwen — de koudste steden, live",
+    "metaDesc": "Live koudeklassement voor Litouwen: nuchter weergegeven welke stad de laagste meting heeft en hoeveel kouder het binnenland is dan de kust, elk uur ververst.",
+    "leadCity": "De kou zit op dit moment het diepst in {city}: {value} °C. De vorst verzamelt zich het eerst in de beschutte laagten van Dzūkija en langs de middenloop van de Memel, waar heldere nachten de warmte wegtrekken, terwijl de Koerse Schoorwal en de westkust meestal een paar graden milder blijven. Alle {count} steden staan in de lijst, die elk uur opnieuw wordt opgebouwd.",
+    "leadEmpty": "Het Litouwse binnenland of de Baltische kust — waar is de kou dit uur het scherpst? Zodra de eerste metingen binnen zijn, sorteert dit live klassement Vilnius, Kaunas, Utena, Alytus en Klaipėda van de laagste temperatuur af."
   },
   "cold-snap-norway": {
     "title": "Koudegolf in Noorwegen — Live temperaturen",
@@ -126,6 +198,14 @@
     "metaDesc": "Live koudeklassement voor Zweden: de koudste plaatsen van het binnenland van Norrland tot het zuiden, gerangschikt op temperatuur en elk uur bijgewerkt.",
     "leadCity": "De koudste plek in Zweden is nu {city} met {value} °C. Van het binnenland van Norrland tot het zuiden zet dit live klassement de {count} koudste plaatsen van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het nu het koudst in Zweden — in het binnenland van Norrland of in het noorden? Zodra de metingen binnenkomen, rangschikt dit live klassement Kiruna, Östersund, Umeå, Stockholm en meer op temperatuur."
+  },
+  "cold-snap-ukraine": {
+    "title": "Koudegolf in Oekraïne — Live temperaturen",
+    "label": "Oekraïne",
+    "metaTitle": "Koudegolf in Oekraïne — de koudste steden gevolgd",
+    "metaDesc": "Hoe hard de vorst toeslaat in Oekraïne, stad voor stad: metingen gerangschikt met de koudste eerst, waarbij het noordoosten en de Karpatendalen meestal bovenaan staan.",
+    "leadCity": "De laagste meting van Oekraïne komt op dit moment uit {city} — {value} °C. Continentale lucht dringt vanuit het noordoosten binnen zonder dat de moerassen van Polesië of de vlakten van Soemy en Tsjernihiv haar afremmen, terwijl de Karpatendalen hun eigen vorst maken; {count} steden, uur na uur opnieuw opgebouwd.",
+    "leadEmpty": "De vorst bijt het eerst in het noordoosten en in de beschutte dalen van de Karpaten; de kust van de Zwarte Zee volgt als laatste. Zodra de cijfers binnen zijn, zet de ranglijst hieronder Soemy, Tsjernihiv, Lviv en Ivano-Frankivsk op volgorde, van de koudste af."
   },
   "cold-snap-usa": {
     "title": "Koudegolf in de VS — Live temperaturen",
@@ -271,6 +351,14 @@
     "leadCity": "De strengste vorst in het VK vannacht is bij {city}, waar het minimum tot {value} °C zakt. Van de vorstgevoelige Schotse glens tot beschutte binnenlandse laagtes toont deze live ranglijst de {count} koudste plekken van de nacht, elk uur bijgewerkt.",
     "leadEmpty": "Waar is de vorst in het VK vannacht het strengst — de Schotse glens of het binnenland van Engeland? Zodra er metingen binnenkomen, sorteert deze live ranglijst Aviemore, Braemar, Shawbury, Benson en meer op nachtelijke minimumtemperatuur."
   },
+  "heatwave-albania": {
+    "title": "Hittegolf in Albanië — Live temperatuurklassement",
+    "label": "Albanië",
+    "metaTitle": "Hittegolf in Albanië — stadstemperaturen, heetste eerst",
+    "metaDesc": "Hoever de Adriatische laagvlakte op een hete Albanese dag uitloopt op het plateau van Korçë: elke stad geordend op haar laatste meting, elk uur opnieuw gerangschikt.",
+    "leadCity": "Het heetst is het dit uur in {city} — {value} °C, de hoogste meting van heel Albanië. De hitte concentreert zich in de westelijke rivierdalen, de benedenloop van de Vjosa en de Osum bij Berat, terwijl het bergland van Dibra en de Albanese Alpen ver achterblijven. Hieronder verschijnen {count} steden, in een lijst die elk uur opnieuw wordt geschreven.",
+    "leadEmpty": "Welke hoek van Albanië bakt het hardst — de laagvlakte van Myzeqe of het bekken van Elbasan langs de Shkumbin? Zodra de eerste waarden binnenkomen, sorteert dit klassement Tirana, Durrës, Fier, Elbasan en Shkodër op temperatuur."
+  },
   "heatwave-algeria": {
     "title": "Hittegolf in Algerije — Live temperaturen",
     "label": "Algerije",
@@ -303,6 +391,22 @@
     "leadCity": "De heetste plek in Bahrein is nu {city} met {value} °C. Over het lage Golfeiland — waar de vochtigheid de hitte extra laat bijten — zet dit live klassement de {count} heetste plaatsen van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Hoe intens is de hitte in Bahrein op dit moment? Zodra de metingen binnenkomen, rangschikt dit live klassement Manama, Riffa, Muharraq en meer op temperatuur."
   },
+  "heatwave-belgium": {
+    "title": "Hittegolf in België — Live temperaturen",
+    "label": "België",
+    "metaTitle": "Hittegolf in België — de hoogste metingen van vandaag",
+    "metaDesc": "België in een hittegolf, in cijfers: hoe warm elke stad in de lijst op dit moment is, hoe groot het gat tussen eerste en laatste loopt, en geen meting ouder dan een uur.",
+    "leadCity": "Afgezet tegen alle andere Belgische steden komt {city} dit uur als warmste uit de bus, met {value} °C. De zandgrond van het Kempens Plateau warmt snel op, de Maasvallei onder Luik ligt beschut en de Haspengouwse leemstreek houdt de warmte tot in de avond vast. De lijst telt {count} steden en de volgorde wordt elk heel uur opnieuw bepaald.",
+    "leadEmpty": "De Belgische hitte laat zich meestal het eerst zien boven de Kempense zandgronden en langs de Maascorridor. Zodra de eerste metingen binnen zijn, sorteert dit klassement Antwerpen, Hasselt, Genk, Luik en meer op luchttemperatuur."
+  },
+  "heatwave-bosnia-herzegovina": {
+    "title": "Hittegolf in Bosnië en Herzegovina — Live hitte",
+    "label": "Bosnië en Herzegovina",
+    "metaTitle": "Hitte in Bosnië en Herzegovina — de heetste plaatsen nu",
+    "metaDesc": "Live temperatuurklassement voor Bosnië en Herzegovina, van het Neretvadal en de Herzegovijnse karst tot de Savavlakte in het noorden, elk uur herberekend.",
+    "leadCity": "Op dit moment staat {city} vooraan in het hitteklassement van Bosnië en Herzegovina, met {value} °C. Herzegovina krijgt de zwaarste klappen: het Neretvadal en de kale karst eromheen nemen de hele dag zon op, en de jugo voert warme Adriatische lucht landinwaarts. {count} plaatsen staan hier vermeld, elk uur in een nieuwe volgorde.",
+    "leadEmpty": "Mostar en Čapljina, laag in het Neretvadal, zijn de gebruikelijke koplopers, met Trebinje, Bijeljina en Banja Luka kort daarachter. Zodra de metingen binnenkomen, sorteert dit live klassement de plaatsen van het land op temperatuur."
+  },
   "heatwave-botswana": {
     "title": "Hittegolf in Botswana — Live temperaturen",
     "label": "Botswana",
@@ -318,6 +422,14 @@
     "metaDesc": "Live hitteklassement voor Brazilië: de heetste steden van de sertão in het noordoosten tot het Centraal-Westen, gerangschikt op temperatuur en elk uur bijgewerkt.",
     "leadCity": "De heetste plek in Brazilië is nu {city} met {value} °C. Van de halfdroge sertão in het noordoosten tot het plateau van het Centraal-Westen zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het nu het heetst in Brazilië — in de noordoostelijke sertão of in het Centraal-Westen? Zodra de metingen binnenkomen, rangschikt dit live klassement São Paulo, Rio de Janeiro, Cuiabá, Teresina en meer op temperatuur."
+  },
+  "heatwave-bulgaria": {
+    "title": "Hittegolf in Bulgarije — Live hitteklassement",
+    "label": "Bulgarije",
+    "metaTitle": "Hitteklassement Bulgarije — waar het land het heetst is",
+    "metaDesc": "Het live hitteklassement van Bulgarije: welke steden het heetst zijn, van de Donauvlakte tot de dalen ten zuiden van de Stara Planina, elk uur opnieuw gesorteerd.",
+    "leadCity": "In heel Bulgarije bereikt de hitte haar hoogste punt in {city} — {value} °C. De zwaarste hitte hoopt zich meestal op langs de Maritsa in de Boven-Thracische laagvlakte en in het beschutte zuidwesten bij Sandanski, waar mediterrane lucht het dal van de Struma op werkt; de {count} heetste steden van het land volgen hieronder, elk uur bijgewerkt.",
+    "leadEmpty": "De Bulgaarse hitte is zelden gelijk verdeeld: de vlakten bakken terwijl de bergsteden achterblijven. Zodra de eerste metingen binnenkomen, zet dit klassement Plovdiv, Stara Zagora, Roese, Haskovo en Sofia op volgorde van temperatuur."
   },
   "heatwave-canada": {
     "title": "Hittegolf in Canada — Live temperaturen",
@@ -342,6 +454,22 @@
     "metaDesc": "Live hitteklassement voor Kroatië: de heetste steden van de Pannonische vlakte van Slavonië tot de Dalmatische kust, gerangschikt op temperatuur en elk uur bijgewerkt.",
     "leadCity": "De heetste plek in Kroatië is nu {city} met {value} °C. Van de Pannonische vlakte van Slavonië tot de Dalmatische kust zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het nu het heetst in Kroatië — in het Slavonische binnenland of aan de Dalmatische kust? Zodra de metingen binnenkomen, rangschikt dit live klassement Zagreb, Split, Osijek en meer op temperatuur."
+  },
+  "heatwave-cyprus": {
+    "title": "Hittegolf op Cyprus — Live temperaturen",
+    "label": "Cyprus",
+    "metaTitle": "Hittegolf op Cyprus — de heetste plaatsen live",
+    "metaDesc": "Welke plaatsen op Cyprus verkoeling krijgen van de middagzeewind en welke de hitte zonder uitzitten — live temperaturen, heetste eerst, elk uur opnieuw gesorteerd.",
+    "leadCity": "Cyprus bereikt dit uur {value} °C in {city}, de hoogste meting van het eiland. De hitte hoopt zich op in de vlakte van de Mesaoria rond Nicosia, ingesloten door het Troodosgebergte en het Kyreniagebergte, en zakt alleen waar de kust zeelucht binnenlaat; het klassement omvat {count} plaatsen, met elk uur een nieuwe sortering.",
+    "leadEmpty": "De tabel blijft leeg tot de eerste temperaturen zijn gepubliceerd. Daarna staan Nicosia, Strovolos, Lakatamia en Aradippou van heet naar minder heet gerangschikt, waarbij de gemeenten in het binnenland het meestal winnen van alles aan de kust."
+  },
+  "heatwave-czechia": {
+    "title": "Hittegolf in Tsjechië — Live temperatuurklassement",
+    "label": "Tsjechië",
+    "metaTitle": "Hittegolf in Tsjechië — waar Zuid-Moravië bakt",
+    "metaDesc": "Live hitteklassement voor Tsjechië: welke stad dit uur de hoogste meting van het land noteert, en of Praag ook maar in de buurt komt, elk uur opnieuw bekeken.",
+    "leadCity": "Van de {count} steden in dit klassement is {city} dit uur de heetste, met {value} °C. De Tsjechische hitte hoopt zich op waar het land het laagst en het meest beschut ligt: de laagvlakten van de Dyje en de Morava in het zuidoosten en de Elbevlakte aan weerszijden van de rivier. De lijst wordt opnieuw gesorteerd zodra de metingen van het volgende uur binnenkomen.",
+    "leadEmpty": "Tsjechische zomers halen hun hitte uit het zuidoosten, waar het land zich opent naar het Pannonisch Bekken en de wijngaarden beginnen. Het klassement vult zich met de eerste geregistreerde temperaturen: Brno, Znojmo, Břeclav, Hodonín en Uherské Hradiště, heetste eerst."
   },
   "heatwave-denmark": {
     "title": "Hittegolf in Denemarken — Live temperaturen",
@@ -374,6 +502,14 @@
     "metaDesc": "Live hitteklassement voor Griekenland: de heetste steden van de vlakte van Thessalië tot de Egeïsche eilanden en Kreta, gerangschikt op temperatuur en elk uur bijgewerkt.",
     "leadCity": "De heetste plek in Griekenland is nu {city} met {value} °C. Van de binnenlandse vlakte van Thessalië tot de Egeïsche eilanden en Kreta zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het nu het heetst in Griekenland — op de binnenlandse vlakten of op de Egeïsche eilanden? Zodra de metingen binnenkomen, rangschikt dit live klassement Athene, Thessaloniki, Larissa en meer op temperatuur."
+  },
+  "heatwave-hungary": {
+    "title": "Hittegolf in Hongarije — Live hitteklassement",
+    "label": "Hongarije",
+    "metaTitle": "Hittegolf in Hongarije — de heetste steden op de poesta",
+    "metaDesc": "De hitte op de poesta gevolgd: een live klassement van de grootste Hongaarse steden op actuele luchttemperatuur, bruikbaar voor wie buiten werkt, elk uur opnieuw gesorteerd.",
+    "leadCity": "Zoals het er nu voor staat, is de hoogste meting van heel Hongarije de {value} °C van {city}. Zo werkt de zomer op de Grote Laagvlakte: de poesta bakt van het dal van de Tisza over de zandgronden van de Kiskunság tot de Hortobágy, met weinig schaduw en nog minder wind. Dit klassement van de {count} heetste steden van het land wordt uur na uur opnieuw getekend.",
+    "leadEmpty": "Szeged, Kecskemét, Szolnok, Debrecen — de grote steden van de laagvlakte maken allemaal aanspraak op de heetste middagen van Hongarije. Dit klassement beslist het op luchttemperatuur zodra de eerste waarden binnen zijn."
   },
   "heatwave-india": {
     "title": "Hittegolf in India — Live temperaturen",
@@ -471,6 +607,14 @@
     "leadCity": "De heetste plek in Mexico is nu {city} met {value} °C. Van de Sonorawoestijn in het noorden tot de Balsas-laagte zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het nu het heetst in Mexico — in de noordelijke woestijnen of in de laaglanden aan de Grote Oceaan? Zodra de metingen binnenkomen, rangschikt dit live klassement Mexico-Stad, Guadalajara, Monterrey, Mexicali en meer op temperatuur."
   },
+  "heatwave-moldova": {
+    "title": "Hittegolf in Moldavië — Live hitteklassement",
+    "label": "Moldavië",
+    "metaTitle": "Hittegolf in Moldavië — temperaturen per stad, live",
+    "metaDesc": "De Moldavische steden gerangschikt op actuele luchttemperatuur, heetste eerst: te raadplegen vóór een dag in de wijngaarden en akkers van het Proetdal, elk uur samengesteld.",
+    "leadCity": "De hoogste temperatuur van Moldavië dit uur, {value} °C, staat op naam van {city}. De Boedzjaksteppe in het uiterste zuiden droogt uit en warmt het eerst op, met de benedenloop van de Dnjestr kort daarachter, zodat het noorden het mildere uiteinde van de schaal bezet. De {count} plaatsen hieronder zijn gesorteerd op hun laatste meting, en de stand verandert met elke update van het uur.",
+    "leadEmpty": "Het beboste Codri-gebied midden in Moldavië loopt een graad of twee achter op het open boerenland eromheen, waardoor Chișinău zelden de leiding neemt. Zodra er metingen binnenkomen, voegen Bălți, Cahul, Comrat en Soroca zich op volgorde van temperatuur bij de hoofdstad."
+  },
   "heatwave-morocco": {
     "title": "Hittegolf in Marokko — Live temperaturen",
     "label": "Marokko",
@@ -486,6 +630,14 @@
     "metaDesc": "Live hitteklassement voor Namibië: de heetste plaatsen van de Namibwoestijn aan de kust tot het Kalahari-binnenland, gerangschikt op temperatuur en elk uur bijgewerkt.",
     "leadCity": "De heetste plek in Namibië is nu {city} met {value} °C. Tussen de Namibwoestijn aan de Atlantische Oceaan en het Kalahari-binnenland zet dit live klassement de {count} heetste plaatsen van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het nu het heetst in Namibië — aan de woestijnkust of in het Kalahari-binnenland? Zodra de metingen binnenkomen, rangschikt dit live klassement Windhoek, Walvisbaai, Oshakati en meer op temperatuur."
+  },
+  "heatwave-north-macedonia": {
+    "title": "Hittegolf in Noord-Macedonië — Live hitteklassement",
+    "label": "Noord-Macedonië",
+    "metaTitle": "Hittegolf in Noord-Macedonië — de heetste plaatsen live",
+    "metaDesc": "Waar de hitte in Noord-Macedonië piekt — de Vardarcorridor bij de Griekse grens of het bekken van Strumica — in een live temperatuurlijst die elk uur wordt ververst.",
+    "leadCity": "De hitte verzamelt zich het eerst in de Vardarcorridor, en vandaag voert {city} die aan met {value} °C. Warme Egeïsche lucht duwt het dal op langs Gevgelija en Demir Kapija en stroomt door tot in het bekken van Strumica, terwijl het Šargebergte en de oevers van het Ohridmeer merkbaar koeler blijven. De {count} heetste plaatsen van het land staan hier op een rij, uur na uur.",
+    "leadEmpty": "De laagvlakten van de benedenloop van de Vardar en het bekken van Strumica zijn de plekken waar het land bakt: verwacht Gevgelija, Valandovo, Demir Kapija, Kavadarci en Veles hoog in de lijst zodra dit live klassement metingen heeft om te sorteren."
   },
   "heatwave-oman": {
     "title": "Hittegolf in Oman — Live temperaturen",
@@ -519,6 +671,14 @@
     "leadCity": "De heetste plek in de Filipijnen is nu {city} met {value} °C. Over de centrale vlaktes van Luzon, de Visayas en Mindanao toont deze live ranglijst de {count} heetste steden van het land, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het in de Filipijnen nu het heetst — de vlaktes van Luzon of Mindanao? Zodra er metingen binnenkomen, sorteert deze live ranglijst Manila, Tuguegarao, Cebu, Davao en meer op temperatuur."
   },
+  "heatwave-poland": {
+    "title": "Hittegolf in Polen — Live temperaturen",
+    "label": "Polen",
+    "metaTitle": "Hittegolf in Polen — de heetste steden van dit moment",
+    "metaDesc": "Volg de hitte in Polen op de voet: de grote steden gerangschikt op luchttemperatuur, heetste eerst, van de westelijke laagvlakte tot Mazovië, elk uur opnieuw gesorteerd.",
+    "leadCity": "Nergens in Polen is het warmer dan in {city}, nu {value} °C. De hitte bouwt zich het eerst op boven de laagvlakte van Groot-Polen en langs de middenloop van de Wisła, waar de open vlakte de zon niets in de weg legt; dit live klassement zet de {count} heetste steden van het land op een rij en wordt elk uur opnieuw opgebouwd.",
+    "leadEmpty": "Welke Poolse stad is vandaag de heetste — een aan de vlakte van de Warta of een in het dal van de Wisła? Zodra de eerste metingen binnenkomen, rangschikt dit live klassement Poznań, Wrocław, Warschau, Zielona Góra en meer op temperatuur."
+  },
   "heatwave-portugal": {
     "title": "Hittegolf in Portugal — Live temperaturen",
     "label": "Portugal",
@@ -535,6 +695,14 @@
     "leadCity": "De heetste plek in Qatar is nu {city} met {value} °C. Van Doha aan de Golfkust tot diep in het woestijnbinnenland zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het nu het heetst in Qatar — aan de vochtige Golfkust of in het woestijnbinnenland? Zodra de metingen binnenkomen, rangschikt dit live klassement Doha, Al Rayyan, Al Wakrah en meer op temperatuur."
   },
+  "heatwave-romania": {
+    "title": "Hittegolf in Roemenië — Live temperaturen",
+    "label": "Roemenië",
+    "metaTitle": "Hittegolf in Roemenië — heetste steden, uur na uur",
+    "metaDesc": "Live hitteklassement voor Roemenië: het beton van Boekarest houdt de warmte vast lang nadat de akkers zijn afgekoeld, en deze tabel toont uur na uur waar de hoofdstad staat.",
+    "leadCity": "De thermometer wijst {value} °C in {city}, hoger dan waar ook in Roemenië dit uur. Dat is het werk van de austru: een droge zuidwestenwind die ongebroken over de Oltenische vlakte trekt en het schaduwloze boerenland de hele middag laat bakken. De {count} heetste steden volgen hieronder, en elke meting van het uur kan hun volgorde veranderen.",
+    "leadEmpty": "De felste middagen van Roemenië horen bij het zuidwesten, waar de Banaatse laagvlakte vlak tussen de Mureș en de Timiș ligt zonder iets dat schaduw geeft. Deze pagina zet Craiova, Drobeta-Turnu Severin, Timișoara, Alexandria en Giurgiu op volgorde zodra ze hun cijfers doorgeven."
+  },
   "heatwave-russia": {
     "title": "Hittegolf in Rusland — Live temperaturen",
     "label": "Rusland",
@@ -550,6 +718,30 @@
     "metaDesc": "Live hitteklassement voor Saoedi-Arabië: de heetste steden van de Rode Zeekust dwars door de Arabische woestijn naar Riyad, gerangschikt op temperatuur en elk uur bijgewerkt.",
     "leadCity": "De heetste plek in Saoedi-Arabië is nu {city} met {value} °C. Van de Rode Zeekust dwars door de Arabische woestijn tot aan Riyad zet dit live klassement de {count} heetste steden van het koninkrijk op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het nu het heetst in Saoedi-Arabië — aan de Rode Zeekust of in het woestijnbinnenland? Zodra de metingen binnenkomen, rangschikt dit live klassement Riyad, Jeddah, Mekka en meer op temperatuur."
+  },
+  "heatwave-serbia": {
+    "title": "Hittegolf in Servië — Live temperaturen",
+    "label": "Servië",
+    "metaTitle": "Hittegolf in Servië — de heetste steden, live",
+    "metaDesc": "Een hittepagina voor boeren, chauffeurs en iedereen die in Servië buiten werkt: steden geordend op luchttemperatuur, heetste eerst, elk uur opnieuw opgebouwd.",
+    "leadCity": "{city} is dit uur de heetste stad van Servië, met {value} °C. De Pannonische vlakte van Vojvodina warmt het eerst op en het beschutte dal van de Velika Morava houdt die warmte tot diep in de avond vast, zodat de twee elkaar de koppositie meestal afwisselen. Alle {count} steden zijn gerangschikt op de actuele luchttemperatuur, elk uur bijgewerkt.",
+    "leadEmpty": "Legt de Servische hitte zich vandaag over de Banaatse vlakte of langs de Donaucorridor? Zodra de eerste metingen binnen zijn, sorteert dit live klassement Novi Sad, Zrenjanin, Smederevo, Kragujevac en Niš op temperatuur."
+  },
+  "heatwave-slovakia": {
+    "title": "Hittegolf in Slowakije — Live temperaturen",
+    "label": "Slowakije",
+    "metaTitle": "Hittegolf in Slowakije — waar de hitte vandaag piekt",
+    "metaDesc": "Live temperaturen voor de grootste steden van Slowakije, van het Žitný ostrov en het Váhdal tot het bekken van de Hornád, met elk heel uur een nieuwe volgorde.",
+    "leadCity": "Het hitteklassement van Slowakije opent met {city} en een meting van {value} °C. De Donaulaagvlakte rond Hurbanovo en Komárno warmt meestal het eerst op, met de Oost-Slowaakse laagvlakte bij de Bodrog kort daarachter. Alleen de luchttemperatuur bepaalt de volgorde van de {count} Slowaakse steden hieronder, en die wordt elk uur opnieuw vastgesteld.",
+    "leadEmpty": "De hitte hoort in Slowakije bij het zuiden: de Podunajská-vlakte in het westen, de vlakte van Zemplín in het oosten. Zodra de eerste waarden van het uur zijn gepubliceerd, staan Nitra, Nové Zámky, Trnava, Michalovce en Bratislava van heet naar minder heet gerangschikt."
+  },
+  "heatwave-slovenia": {
+    "title": "Hittegolf in Slovenië — Heetste steden live",
+    "label": "Slovenië",
+    "metaTitle": "Hoe heet is het nu in Slovenië — het live klassement",
+    "metaDesc": "De hitte in Slovenië, stad voor stad: de vlakte van Prekmurje en de benedenloop van de Sava zijn meestal het heetst, de Alpendalen het minst, elk uur opnieuw geordend.",
+    "leadCity": "De Sloveense hitte piekt in {city}, met {value} °C. De Pannonische rand rond de Mura en de Drava warmt het eerst op, en het laaggelegen bekken van Bela krajina in het zuidoosten volgt zelden ver daarachter; de tabel hieronder omvat de {count} heetste plaatsen van Slovenië, en de volgorde wordt elk uur opnieuw getekend.",
+    "leadEmpty": "In de zomer doet het Pannonische oosten van Slovenië het meestal enkele graden beter dan het Alpiene noordwesten. Met de eerste metingen binnen sorteert de lijst Murska Sobota, Ptuj, Novo mesto, Maribor en Ljubljana op temperatuur."
   },
   "heatwave-south-africa": {
     "title": "Hittegolf in Zuid-Afrika — Live temperaturen",
@@ -614,6 +806,14 @@
     "metaDesc": "Live hitteklassement voor het Verenigd Koninkrijk: de heetste steden vanaf het zuidoosten van Engeland noordwaarts, gerangschikt op temperatuur en elk uur bijgewerkt.",
     "leadCity": "De heetste plek in het Verenigd Koninkrijk is nu {city} met {value} °C. Vanaf het zuidoosten van Engeland — waar de Britse hitte piekt — noordwaarts door het land zet dit live klassement de {count} heetste steden op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het nu het heetst in het Verenigd Koninkrijk — in het zuidoosten of in de Midlands? Zodra de metingen binnenkomen, rangschikt dit live klassement Londen, Birmingham, Manchester, Cardiff en meer op temperatuur."
+  },
+  "heatwave-ukraine": {
+    "title": "Hitte in Oekraïne — Live temperatuurklassement",
+    "label": "Oekraïne",
+    "metaTitle": "Hittegolf in Oekraïne — waar de steppe het heetst is",
+    "metaDesc": "Waar de hitte in Oekraïne vandaag het zwaarst is: de zuidelijke steppe, de steden aan de Dnjepr en de noordelijke bossen, gerangschikt op temperatuur, heetste eerst.",
+    "leadCity": "{city} voert het hitteklassement van Oekraïne aan met {value} °C. De zuidelijke steppe tussen de benedenloop van de Dnjepr en de Zwarte Zee warmt het eerst op, en de droge soechovej die van de vlakten komt aanwaaien, jaagt de meters nog verder omhoog; deze live lijst omvat de {count} heetste steden van het land, elk uur opnieuw gesorteerd.",
+    "leadEmpty": "De hitte in Oekraïne nestelt zich boven de zuidelijke steppe lang voordat ze de noordelijke bossen bereikt. Met de eerste metingen binnen zet de lijst hieronder Cherson, Mykolajiv, Odesa en Zaporizja op volgorde van temperatuur."
   },
   "heatwave-usa": {
     "title": "Hittegolf in de VS — Live temperaturen",
@@ -711,6 +911,14 @@
     "leadCity": "De benauwdste plek in de VS is nu {city}, met een dauwpunt van {value} °C. Van de Golfkust tot het vochtige Midwesten toont deze live ranglijst de {count} steden waar de lucht het drukkendst aanvoelt, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het in de VS nu het benauwdst — de Golfkust of het Midwesten? Zodra er metingen binnenkomen, sorteert deze live ranglijst Houston, New Orleans, Miami, Chicago en meer op dauwpunt."
   },
+  "pollen-belgium": {
+    "title": "Pollen in België — live pollenranglijst",
+    "label": "België",
+    "metaTitle": "Pollen in België — de hoogste concentraties per stad",
+    "metaDesc": "Voor hooikoortspatiënten in België: de pollenbelasting per stad, met zicht op of het berken- of het grasseizoen piekt en waar, elk uur bijgewerkt.",
+    "leadCity": "Met {value} korrels/m³ draagt {city} op dit moment de zwaarste pollenbelasting van België. Berk en gras zijn de gebruikelijke boosdoeners; ze waaien van de akkers van de Condroz en de weiden in het Samberdal voordat de Ardense bossen daar hun deel aan toevoegen. De concentraties voor alle {count} steden worden elk uur opnieuw berekend.",
+    "leadEmpty": "Is de pollenoverlast erger in de steden of buiten op het platteland? Zodra de eerste metingen binnenkomen, worden Namen, Charleroi, Bergen, Leuven en andere gerangschikt van de zwaarste belasting af."
+  },
   "pollen-france": {
     "title": "Pollen in Frankrijk — Live allergieklassement",
     "label": "Frankrijk",
@@ -743,6 +951,14 @@
     "leadCity": "De hoogste pollenconcentratie in de VS is nu in {city}, met {value} korrels/m³. Nu de pollen van bomen, gras en ambrosia pieken van het Zuiden tot het Midwesten, toont deze live ranglijst de {count} steden met de meeste pollen, elk uur bijgewerkt.",
     "leadEmpty": "Waar is de pollenoverlast in de VS nu het ergst — het Zuiden of het Midwesten? Zodra er metingen binnenkomen, sorteert deze live ranglijst Atlanta, Dallas, Houston, Kansas City en meer op pollenconcentratie."
   },
+  "sea-temperature-bulgaria": {
+    "title": "Zeewatertemperatuur in Bulgarije — live ranglijst",
+    "label": "Bulgarije",
+    "metaTitle": "Zwemwater aan de Zwarte Zee — de Bulgaarse kust live",
+    "metaDesc": "Zeewatertemperaturen voor de badplaatsen aan de Bulgaarse Zwarte Zeekust, van Baltsjik in het noorden tot Sozopol en de Strandzjakust, warmste eerst, elk uur gemeten.",
+    "leadCity": "De zeewatertemperatuur aan de Bulgaarse kust is vandaag het hoogst bij {city}: {value} °C. Van de beschutte baaien onder Kaap Kaliakra tot de lange stranden van de Golf van Boergas omvat deze live ranglijst de {count} kustplaatsen van het land en hun zwemwater, uur na uur bijgewerkt.",
+    "leadEmpty": "Het zwemwater van de Zwarte Zee warmt in het voorjaar langzaam op en houdt zijn warmte tot in september vast. Zodra er metingen binnen zijn, sorteert deze pagina Varna, Boergas, Nesebar, Pomorie en Primorsko op zeewatertemperatuur."
+  },
   "sea-temperature-croatia": {
     "title": "Zeewatertemperatuur in Kroatië — live ranglijst",
     "label": "Kroatië",
@@ -750,6 +966,14 @@
     "metaDesc": "Live zeewatertemperatuurranglijst voor Kroatië: waar het zwemwater in de Adriatische Zee op dit moment het warmst is, van Istrië tot Dalmatië, elk uur bijgewerkt.",
     "leadCity": "Het warmste zwemwater in Kroatië is nu bij {city}, met {value}°C. Langs de Adriatische Zee van Istrië tot Dalmatië toont deze live ranglijst de {count} kustplaatsen met de warmste zee, elk uur bijgewerkt.",
     "leadEmpty": "Waar is de zee in Kroatië nu het warmst — Istrië of Dalmatië? Zodra er metingen binnenkomen, sorteert deze live ranglijst Split, Dubrovnik, Zadar, Rijeka en meer op zeewatertemperatuur."
+  },
+  "sea-temperature-cyprus": {
+    "title": "Zeewatertemperatuur op Cyprus — live ranglijst",
+    "label": "Cyprus",
+    "metaTitle": "Zeewatertemperatuur op Cyprus — het warmste zwemwater",
+    "metaDesc": "Live ranglijst van de zeewatertemperatuur op Cyprus: hoe warm de Middellandse Zee bij elke badplaats is, van de zuidkust tot de westelijke baaien, elk uur opnieuw gesorteerd.",
+    "leadCity": "De Middellandse Zee is het warmst voor de kust van {city}, met {value} °C. Het zwemwater langs de beschutte zuidkust houdt zijn warmte doorgaans het langst vast, terwijl de noordelijke meltemi de open baaien richting Chrysochou kan omwoelen; {count} kustplaatsen staan hier gerangschikt, elk uur opnieuw gesorteerd.",
+    "leadEmpty": "Hoe warm is de Middellandse Zee vandaag rond Cyprus — bij de zuidelijke badplaatsen of in de westelijke baaien? Zodra de eerste metingen binnenkomen, plaatst deze ranglijst Limassol, Larnaca, Ayia Napa, Protaras en Paphos op volgorde van zeewatertemperatuur."
   },
   "sea-temperature-greece": {
     "title": "Zeewatertemperatuur in Griekenland — live ranglijst",
@@ -823,6 +1047,22 @@
     "leadCity": "De meeste verse sneeuw in Noorwegen valt nu bij {city}, met {value} cm verwacht in de komende week. Van de westelijke bergen tot het hoge noorden zet dit live klassement de {count} sneeuwrijkste plaatsen van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar valt nu de meeste sneeuw in Noorwegen — in de bergen of in het noorden? Zodra de metingen binnenkomen, rangschikt dit live klassement Tromsø, Lillehammer, Bodø, Røros en meer op verse sneeuw."
   },
+  "snow-poland": {
+    "title": "Verse sneeuw in Polen — Live klassement",
+    "label": "Polen",
+    "metaTitle": "Sneeuwverwachting Polen — waar de meeste sneeuw valt",
+    "metaDesc": "Zevendaagse verwachting voor verse sneeuw in Polen: de steden gerangschikt op nieuwe sneeuw, het dikste pak eerst, met cijfers die elk uur opnieuw worden nagekeken.",
+    "leadCity": "In de komende zeven dagen krijgt {city} de zwaarste verse sneeuw van Polen: {value} cm. Het meeste valt langs de Karpatenrand van Podhale en in de Beskiden, op de kam van het Reuzengebergte in de Sudeten en in het merengebied van Suwałki; {count} steden staan hier op een rij, met elk uur een update.",
+    "leadEmpty": "Waar valt deze week de dikste laag verse sneeuw in Polen — in de Beskiden, op het Reuzengebergte of rond de meren van Suwałki? Zodra de verwachting is geladen, rangschikt deze tabel Zakopane, Bielsko-Biała, Jelenia Góra, Suwałki en meer op verwachte sneeuwval."
+  },
+  "snow-romania": {
+    "title": "Verse sneeuw in Roemenië — Live weekverwachting",
+    "label": "Roemenië",
+    "metaTitle": "Verse sneeuw in Roemenië — de grootste buien van de week",
+    "metaDesc": "Zevendaagse verwachting voor verse sneeuw in Roemenië, met de steden die het dikste pak tegemoet gaan, van de Karpatenrand tot het Moldavische plateau, elk uur bijgewerkt.",
+    "leadCity": "De zwaarste sneeuwval van de komende week in Roemenië is op weg naar {city} — {value} cm. Van de kammen van de Făgăraș en de Rodna tot de heuvels van Boekovina en het Zevenburgse bekken rangschikt deze verwachting de {count} steden die de meeste verse sneeuw tegemoet gaan, elk uur bijgewerkt.",
+    "leadEmpty": "Deze pagina vult zich zodra de zevendaagse verwachtingen zijn geladen en zet Brașov, Miercurea Ciuc, Sibiu, Suceava en Baia Mare dan op volgorde van de hoeveelheid verse sneeuw die in de week erna wordt verwacht."
+  },
   "snow-russia": {
     "title": "Verse sneeuw in Rusland — live ranglijst",
     "label": "Rusland",
@@ -830,6 +1070,22 @@
     "metaDesc": "Live sneeuwranglijst voor Rusland: waar op dit moment de meeste verse sneeuw valt, van de Europese vlakte tot Siberië, elk uur bijgewerkt.",
     "leadCity": "De meeste verse sneeuw in Rusland valt nu bij {city}, met {value} cm verwacht in de komende week. Van de Europese vlakte tot de Oeral en Siberië toont deze live ranglijst de {count} sneeuwrijkste steden van het land, elk uur bijgewerkt.",
     "leadEmpty": "Waar valt in Rusland nu de meeste sneeuw — de Europese vlakte of Siberië? Zodra er metingen binnenkomen, sorteert deze live ranglijst Moskou, Jekaterinenburg, Novosibirsk, Moermansk en meer op verse sneeuw."
+  },
+  "snow-slovakia": {
+    "title": "Verse sneeuw in Slowakije — Live klassement",
+    "label": "Slowakije",
+    "metaTitle": "Sneeuw in Slowakije — welke plaatsen het meest krijgen",
+    "metaDesc": "Zevendaagse verwachting voor verse sneeuw in Slowakije, van de Hoge Tatra en Orava tot de plaatsen in Spiš en Liptov, met totalen die elk uur worden herberekend.",
+    "leadCity": "De week die voor ons ligt brengt {city} het dikste pak verse sneeuw van het land: {value} cm. Een noordelijke stroming stapelt de sneeuw op in de Malá Fatra en de Lage Tatra voordat het Hrondal zijn deel krijgt. Deze zevendaagse verwachting rangschikt de {count} sneeuwrijkste steden van Slowakije, met elk uur een opnieuw berekende volgorde.",
+    "leadEmpty": "Voor de komende week is nog geen sneeuw geregistreerd. Zodra de verwachting zich vult, zet deze tabel Poprad, Ružomberok, Banská Bystrica, Žilina en Martin op volgorde van de verse sneeuw die in de zeven dagen erna wordt verwacht."
+  },
+  "snow-slovenia": {
+    "title": "Sneeuwval in Slovenië — Live sneeuwklassement",
+    "label": "Slovenië",
+    "metaTitle": "Sneeuwverwachting Slovenië — zeven dagen, live gesorteerd",
+    "metaDesc": "De verse sneeuw die komende week in Slovenië wordt verwacht, van de Karawanken en het Pohorje tot het bergland van Notranjska, elk uur opnieuw gerangschikt.",
+    "leadCity": "Voor {city} wordt de komende zeven dagen {value} cm verse sneeuw verwacht, meer dan waar ook in Slovenië. Vochtige Adriatische lucht stuwt op tegen de Julische Alpen en de Kamnik-Savinja-Alpen, terwijl de burja de rand van de Karst schuurt; de {count} sneeuwrijkste plaatsen staan hieronder, en de lijst wordt elk uur ververst.",
+    "leadEmpty": "Hoeveel sneeuw hier valt, hangt af van de hoogte: dalplaatsen kunnen sneeuwvrij blijven terwijl de kammen erboven volstromen. Het klassement vult zich zodra de verwachtingen binnenkomen en zet Jesenice, Kranj, Škofja Loka, Velenje en Celje op volgorde van verwachte sneeuwval."
   },
   "snow-sweden": {
     "title": "Verse sneeuw in Zweden — Live klassement",
@@ -863,6 +1119,22 @@
     "leadCity": "De winderigste plek in Australië is nu {city} met {value} km/h. Terwijl east-coast lows en tropische cyclonen doortrekken, toont deze live ranglijst de {count} winderigste steden van het land, elk uur bijgewerkt.",
     "leadEmpty": "Hoe stormachtig is het nu in Australië — het tropische noorden of de zuidkust? Zodra er metingen binnenkomen, sorteert deze live ranglijst Cairns, Darwin, Melbourne, Hobart en meer op windsnelheid."
   },
+  "storm-belgium": {
+    "title": "Storm in België — Live windsnelheden",
+    "label": "België",
+    "metaTitle": "Storm in België — waar de wind nu het hardst waait",
+    "metaDesc": "Wind in België als meting en niet als verwachting: de actuele snelheid in elke stad in de lijst, van hardst naar rustigst, met elk uur een verversing.",
+    "leadCity": "Op volgorde van windsnelheid beginnen de {count} Belgische steden met {city}, op {value} km/h. De zwaarste klappen komen met depressies die over de zuidelijke Noordzee naar beneden schuiven; de wind loopt daarna landinwaarts de Schelde op, en het kale plateau van de Hoge Venen heeft niets om hem te breken. Elk uur wordt de lijst opnieuw opgebouwd.",
+    "leadEmpty": "Dit klassement wacht op de eerste windmetingen. Zodra die binnenkomen, nemen Oostende, Brugge, Gent en Brussel hun plaats in op windsnelheid, waarbij de open Noordzeekust het meestal wint van het beschutte binnenland."
+  },
+  "storm-czechia": {
+    "title": "Storm in Tsjechië — Live windklassement",
+    "label": "Tsjechië",
+    "metaTitle": "Storm in Tsjechië — waar de windstoten het hardst zijn",
+    "metaDesc": "Live windklassement voor Tsjechië: Atlantische depressies lopen binnen over het Boheems Woud en het Reuzengebergte, en de windsnelheden per stad worden elk uur herberekend.",
+    "leadCity": "Op dit moment waait het het hardst bij {city} — {value} km/h. Open terrein voelt het als eerste: de rand van het Ertsgebergte boven het Noord-Boheemse bekken, de kammen van de Jeseníky en de vlakten daartussen. Hier staan de {count} winderigste steden; de volgorde schuift met elke update van het uur.",
+    "leadEmpty": "De windsnelheden zijn nog niet binnengekomen. Zodra dat wel zo is, worden Praag, Pilsen, Ústí nad Labem, Liberec en Hradec Králové gerangschikt van de hardste wind af, waarbij de plaatsen op de bergkammen meestal hoog eindigen."
+  },
   "storm-france": {
     "title": "Storm in Frankrijk — Live wind en regen",
     "label": "Frankrijk",
@@ -878,6 +1150,14 @@
     "metaDesc": "Live windranglijst voor Griekenland: de winderigste steden terwijl de meltemi over de Egeïsche Zee raast, elk uur bijgewerkt.",
     "leadCity": "De winderigste plek in Griekenland is nu {city} met {value} km/h. Terwijl de meltemi over de Egeïsche Zee en de Cycladen raast, toont deze live ranglijst de {count} winderigste steden van het land, elk uur bijgewerkt.",
     "leadEmpty": "Hoe stormachtig is het nu in Griekenland — de Egeïsche eilanden of het vasteland? Zodra er metingen binnenkomen, sorteert deze live ranglijst Athene, Mykonos, Heraklion, Rhodos en meer op windsnelheid."
+  },
+  "storm-hungary": {
+    "title": "Storm in Hongarije — Live windklassement",
+    "label": "Hongarije",
+    "metaTitle": "Storm in Hongarije — de winderigste steden, uur na uur",
+    "metaDesc": "Waar de wind in Hongarije het hardst toeslaat: alle grote steden gerangschikt op actuele windsnelheid, van de kammen van de Mátra tot de Donau, elk uur opnieuw geordend.",
+    "leadCity": "{value} km/h bij {city} — nergens in Hongarije waait het dit uur harder. De noordwestenwind stort zich door de Donaupoort op de Kleine Laagvlakte, en aan het Balatonmeer gaan de stormlampen aan zodra buienlijnen over het Bakonygebergte trekken. Alle {count} steden worden elk uur gecontroleerd en opnieuw gerangschikt.",
+    "leadEmpty": "Voorlopig leeg: de windmeters hebben nog niets doorgegeven. Zodra dat wel gebeurt, komen Győr, Sopron, Siófok, Boedapest en andere op volgorde van windsnelheid te staan, en het vlakke noordwesten van het land pakt meestal de bovenste plaatsen."
   },
   "storm-iceland": {
     "title": "Storm in IJsland — Live wind en regen",
@@ -927,6 +1207,14 @@
     "leadCity": "De winderigste plek in Noorwegen is nu {city} met {value} km/h. Terwijl Atlantische stormen op de westkust en de bergen beuken, zet dit live klassement de {count} winderigste plaatsen van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Hoe stormachtig is het nu in Noorwegen — aan de westkust of in de bergen? Zodra de metingen binnenkomen, rangschikt dit live klassement Bergen, Ålesund, Bodø, Stavanger en meer op windsnelheid."
   },
+  "storm-poland": {
+    "title": "Storm in Polen — Live windsnelheden",
+    "label": "Polen",
+    "metaTitle": "Storm in Polen — live wind van de kust tot de Tatra",
+    "metaDesc": "Windwacht voor Polen: Oostzeehavens, de Pommerse kust en de bergvoetheuvels stad voor stad vergeleken, met de hardste wind steeds bovenaan het klassement.",
+    "leadCity": "De wind piekt bij {city} — {value} km/h. De hardste klappen komen in Polen meestal van de Oostzee, langs het schiereiland Hel de Baai van Gdańsk in, terwijl de halny van de noordelijke Tatrahelling naar beneden stort; de {count} winderigste steden van het land staan hier gerangschikt en worden elk uur ververst.",
+    "leadEmpty": "Waait het op dit moment het hardst aan de Pommerse kust, of raast de halny van de Tatra af? Zodra de metingen binnenlopen, zet deze ranglijst Gdańsk, Szczecin, Gdynia, Koszalin en meer op volgorde van windsnelheid."
+  },
   "storm-portugal": {
     "title": "Storm in Portugal — live wind & regen",
     "label": "Portugal",
@@ -934,6 +1222,14 @@
     "metaDesc": "Live windranglijst voor Portugal: de winderigste steden terwijl Atlantische systemen langs de kust trekken, van het noorden tot de Algarve, elk uur bijgewerkt.",
     "leadCity": "De winderigste plek in Portugal is nu {city} met {value} km/h. Terwijl Atlantische systemen langs de kust binnentrekken, van het noorden tot de Algarve, toont deze live ranglijst de {count} winderigste steden van het land, elk uur bijgewerkt.",
     "leadEmpty": "Hoe stormachtig is het nu in Portugal — het Atlantische noorden of de Algarve? Zodra er metingen binnenkomen, sorteert deze live ranglijst Porto, Lissabon, Sagres, Faro en meer op windsnelheid."
+  },
+  "storm-romania": {
+    "title": "Storm in Roemenië — Live windsnelheden",
+    "label": "Roemenië",
+    "metaTitle": "Storm in Roemenië — de winderigste steden van nu",
+    "metaDesc": "Live windklassement voor Roemenië: zodra de crivăț opsteekt, voelen de Zwarte Zeekust en de oostelijke vlakten het als eerste — de hardste stadswind, uur na uur.",
+    "leadCity": "Met {value} km/h voert {city} het windklassement van Roemenië aan. Open terrein vangt hier de klappen: de Bărăgansteppe, het plateau van Dobroedzja en de vlakke monden van de Donaudelta, waar niets een oostenwind afremt. De {count} winderigste steden, elk heel uur opnieuw geordend.",
+    "leadEmpty": "De crivăț is de winterwind van Roemenië, die vanuit het noordoosten over de Moldavische vlakte binnendringt en vaart maakt waar de Siret in de Donau stroomt. Zodra de snelheden binnen zijn, rangschikt deze pagina Constanța, Tulcea, Galați, Brăila en Buzău, winderigste eerst."
   },
   "storm-spain": {
     "title": "Storm in Spanje — live wind & regen",
@@ -950,6 +1246,14 @@
     "metaDesc": "Live windklassement voor het Verenigd Koninkrijk: de winderigste steden terwijl Atlantische depressies overtrekken, van de blootgestelde westkust tot het binnenland, elk uur bijgewerkt.",
     "leadCity": "De winderigste plek in het Verenigd Koninkrijk is nu {city} met {value} km/h. Terwijl Atlantische depressies vanuit het westen binnenvallen, zet dit live klassement de {count} winderigste steden van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Hoe stormachtig is het nu in het Verenigd Koninkrijk — aan de blootgestelde westkust of in het binnenland? Zodra de metingen binnenkomen, rangschikt dit live klassement Glasgow, Belfast, Plymouth, Aberdeen en meer op windsnelheid."
+  },
+  "storm-ukraine": {
+    "title": "Storm in Oekraïne — Live wind en regen",
+    "label": "Oekraïne",
+    "metaTitle": "Storm in Oekraïne — welke steden de hardste wind krijgen",
+    "metaDesc": "Live windklassement voor Oekraïne: welke steden de hardste wind vangen, van de kust van de Zee van Azov tot de vlakte van Charkiv, met de winderigste bovenaan.",
+    "leadCity": "Een wind van {value} km/h zet {city} bovenaan het stormklassement van Oekraïne. Veel staat hem niet in de weg: de open steppe, de brede stuwmeren van de Dnjepr en de lage oever van de Zee van Azov laten hem allemaal lopen, en herfststormen stuwen het water op in de ondiepten van Azov; {count} steden, eenmaal per uur bijgewerkt.",
+    "leadEmpty": "De stormen van Oekraïne razen ongehinderd over de open steppe, over de stuwmeren van de Dnjepr en langs de lage oever van de Zee van Azov. Zodra de windmeters rapporteren, zet deze tabel Charkiv, Dnipro, Poltava en Vinnytsja op volgorde van windsnelheid."
   },
   "sunshine-hours-australia": {
     "title": "Zonneschijn in Australië — live ranglijst",
