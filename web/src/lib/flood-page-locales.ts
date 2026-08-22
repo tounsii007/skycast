@@ -83,10 +83,10 @@ export const FLOOD_PAGE_LOCALES: Record<string, Record<string, string>> = {
   },
   "fr": {
     "page.floodRiskTitle": "Risque de crue",
-    "page.floodRiskDesc": "Risque de crue fluviale pour n'importe quel lieu dans le monde : débit actuel, écart à la normale, tendance, dispersion de l'ensemble GloFAS et risque de crue saisonnier — indication du modèle, non une alerte officielle.",
+    "page.floodRiskDesc": "Risque de crue fluviale pour n'importe quel lieu dans le monde\u00a0: débit actuel, écart à la normale, tendance, dispersion de l'ensemble GloFAS et risque de crue saisonnier — indication du modèle, non une alerte officielle.",
     "page.floodRiskLocalCta": "Voir le risque de crue là où vous êtes",
     "page.riverWeatherTitle": "État de la rivière",
-    "page.riverWeatherDesc": "Conditions de la rivière pour n'importe quel lieu dans le monde : débit actuel, écoulement par rapport à la normale saisonnière, tendance, prévision d'ensemble GloFAS et régime mensuel du débit.",
+    "page.riverWeatherDesc": "Conditions de la rivière pour n'importe quel lieu dans le monde\u00a0: débit actuel, écoulement par rapport à la normale saisonnière, tendance, prévision d'ensemble GloFAS et régime mensuel du débit.",
     "page.riverWeatherLocalCta": "Voir la rivière près de chez vous"
   },
   "hr": {
