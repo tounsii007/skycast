@@ -21,6 +21,9 @@ vi.mock("@/lib/db/seo", () => ({
     })),
   cityChunkBoundaries: async () => [],
   indexableCityPathsAfter: async () => ({ paths: [] }),
+  // 0 = "the place store did not answer" — the exact condition the 410 guard must NOT treat as
+  // "this chunk is gone". See the cities test below.
+  cityChunkCountSafe: async () => 0,
   // travel-destinations.ts (pulled in via the best-time region category) resolves place slugs
   // through this DB lookup; without it in the mock, building the non-city categories throws.
   looseCitySlug: async (c: { slug: string }) => c.slug,
@@ -45,6 +48,32 @@ const body = async (file: string) => {
 };
 
 describe("sitemap chunk route", () => {
+  // A chunk past the end of a category used to be indistinguishable from a real one: the slice
+  // returned [], urlset([]) rendered a valid empty <urlset>, and the route answered 200. Measured
+  // live on 2026-08-22, Google was still fetching 32 such files — leftovers of categories that
+  // shrank (air-quality-history 13 chunks -> 1, forecast-confidence 7 -> 1, soaring-weather 7 -> 1,
+  // surf-weather 7 -> 1) — and an empty 200 never tells a crawler to stop asking.
+  it("answers 410 for a chunk index past the end of a category", async () => {
+    const { status } = await body("maps-7.xml");
+    expect(status).toBe(410);
+  });
+
+  it("answers 410 for core beyond its single chunk", async () => {
+    expect((await body("core-1.xml")).status).toBe(410);
+    expect((await body("core-0.xml")).status).toBe(200);
+  });
+
+  it("still answers 404 for a category that never existed", async () => {
+    expect((await body("not-a-category-0.xml")).status).toBe(404);
+  });
+
+  // The safety valve: cityChunkCountSafe answers 0 when the place store is unreachable. Without
+  // the count > 0 guard a backend blip would turn all ~33 cities chunks into 410s and tell Google
+  // to forget 128k URLs. A count of 0 means "we don't know", never "it is gone".
+  it("does not 410 city chunks when the place store reports nothing", async () => {
+    expect((await body("cities-5.xml")).status).toBe(200);
+  });
+
   // The alternates were silently absent for every localized URL in every chunk: the writer
   // called the ASYNC sitemapHreflang without awaiting it, so it always saw a Promise —
   // truthy, and Object.entries(promise) is []. The XML looked well-formed, declared the
