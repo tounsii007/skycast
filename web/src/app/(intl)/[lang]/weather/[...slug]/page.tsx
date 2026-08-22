@@ -14,6 +14,7 @@ import { CityWeather } from "@/components/seo/CityWeather";
 import { RegionHub } from "@/components/seo/RegionHub";
 import { getForecastCached } from "@/lib/seo/air-cached";
 import { primaryCityRobots } from "@/lib/seo/robots";
+import { localizedCity, localizedCountry, localizedRegion } from "@/lib/place-i18n";
 import { hasForecastData } from "@/lib/seo/data-quality";
 
 // Split a trailing time-variant (tomorrow/weekend/14-days/hourly) off the slug.
@@ -51,13 +52,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const r = await resolveCityLoose(variant ? citySegs : slug);
   if (r) {
     const t = seoDict(lang);
-    const country = countryName(r.city.countryCode);
+    // The name and country as THIS page's language writes them. The body always localized both,
+    // but the metadata did not: measured live on 22.08.2026, /de/weather/italy/rome/tomorrow was
+    // headed "Wetter in Rom morgen" while its <title> read "Wetter Rome morgen" and its
+    // description "Das Wetter morgen für Rome, Italy" — English city AND English country inside a
+    // German sentence, on the two fields that ARE the search result. Same on all 8 cities checked.
+    // countryName stays as the fallback for a code Intl has no display name for.
+    const cityLoc = localizedCity(r.city.name, lang);
+    const country = localizedCountry(r.city.countryCode, lang, countryName(r.city.countryCode));
     const vs = variant ? variantStrings(lang) : null;
     // Mirror the EN title rule, with the region rendered in THIS page's language:
-    // "Wetter Friedberg (Bayern)" — see place-disambiguation.ts.
-    const label = cityLabelWithRegion(r.city.name, r.city, lang);
+    // "Wetter Friedberg (Bayern)" — see place-disambiguation.ts. It takes the LOCALIZED name:
+    // passing the raw one is exactly how the English spelling reached the title.
+    const label = cityLabelWithRegion(cityLoc, r.city, lang);
     const title = vs ? vs.metaTitle[variant!](label) : t.metaTitle(label);
-    const description = vs ? vs.metaDesc[variant!](r.city.name, country) : t.metaDesc(r.city.name, country);
+    const description = vs ? vs.metaDesc[variant!](cityLoc, country) : t.metaDesc(cityLoc, country);
     const path = cityPath(r.city);
     const canonical = `${SITE_URL}/${lang}${path}${variant ? `/${variant}` : ""}`;
     const robots = primaryCityRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon, r.city.timezone)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
@@ -82,8 +91,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Region hubs have no time-variants; only attempt region resolution for a bare path.
   const reg = variant ? null : await resolveRegion(slug);
   if (reg) {
-    const country = countryName(reg.countryCode);
-    const vars = { region: reg.regionName, country };
+    // Region hubs had the same split as the city branch: a German page titled "Bavaria Wetter"
+    // (measured live 22.08.2026 on /de/weather/germany/bavaria) because both the region and the
+    // country came through raw. localizedRegion is the same helper the city label already uses.
+    const country = localizedCountry(reg.countryCode, lang, countryName(reg.countryCode));
+    const vars = { region: localizedRegion(reg.regionName, lang) || reg.regionName, country };
     const path = `/weather/${reg.countrySlug}/${reg.regionSlug}`;
     const canonical = `${SITE_URL}/${lang}${path}`;
     const title = ps(lang, "region.metaTitle", vars);
@@ -104,12 +116,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const fb = await resolveCityServer(variant ? citySegs : slug);
   if (fb) {
     const t = seoDict(lang);
-    const country = countryName(fb.countryCode);
+    // Same treatment as the curated branch above — a geocoded place is no less German on a
+    // German page.
+    const cityLoc = localizedCity(fb.name, lang);
+    const country = localizedCountry(fb.countryCode, lang, countryName(fb.countryCode));
     const vs = variant ? variantStrings(lang) : null;
     const path = cityPath(fb);
     const canonical = `${SITE_URL}/${lang}${path}${variant ? `/${variant}` : ""}`;
-    const title = vs ? vs.metaTitle[variant!](fb.name) : t.metaTitle(fb.name);
-    const description = vs ? vs.metaDesc[variant!](fb.name, country) : t.metaDesc(fb.name, country);
+    const title = vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc);
+    const description = vs ? vs.metaDesc[variant!](cityLoc, country) : t.metaDesc(cityLoc, country);
     const robots = primaryCityRobots(fb, hasForecastData(await getForecastCached(fb.lat, fb.lon, fb.timezone)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
     const indexable = !robots;
     return {
