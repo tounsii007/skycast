@@ -87,7 +87,8 @@ export interface BundeslandTopic {
     | "PL" | "UA" | "RO" | "CZ" | "BE" | "HU" | "SK" | "BG" | "RS" | "SI" | "LT" | "LV" | "EE" | "BA" | "CY" | "AL" | "MK" | "BY" | "MD"
     | "KR" | "VN" | "MY" | "SG" | "TW" | "HK" | "BD" | "LK" | "NP" | "MN" | "MM" | "KH" | "UZ" | "AF"
     | "NG" | "KE" | "ET" | "GH" | "TZ" | "UG" | "SN" | "CI" | "CM" | "AO" | "MZ" | "ZM" | "SD" | "LY"
-    | "IL" | "JO" | "LB" | "SY";
+    | "IL" | "JO" | "LB" | "SY"
+    | "CO" | "VE" | "EC" | "BO" | "UY" | "PY" | "CR" | "PA" | "GT" | "CU" | "DO" | "JM" | "HN";
   /** When true the ranking spans the WHOLE country (topCitiesOf) instead of one admin1 region —
    *  for a country-level topic like Tunisia. `regionSlug` is then unused. */
   wholeCountry?: boolean;
@@ -7066,6 +7067,291 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Colombia — whole-country rain ranking (country "CO") ══════════════════════════════════════════════════════════════
+  {
+    slug: "heavy-rain-colombia", kind: "rain", country: "CO", wholeCountry: true, regionSlug: "colombia", regionEn: "Colombia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heavy Rain in Colombia — Live Nowcast",
+        label: "Colombia",
+        metaTitle: "Heavy rain in Colombia — where it is falling hardest",
+        metaDesc: "Rainfall across Colombia's largest cities, ranked wettest first for the hours ahead: a quick read on where the downpours are landing, with hourly updates.",
+        lead: (d) => d.city
+          ? `Colombia's heaviest rain right now is over ${d.city}, where ${round(d.value!)} mm is forecast for the next couple of hours. Between the Chocó, where Quibdó ranks among the wettest inhabited places on earth, and the storm-fed valleys of the interior, this live ranking lists the country's ${d.count} wettest cities, refreshed each hour.`
+          : "Rain in Colombia comes in two wet seasons either side of the Intertropical Convergence Zone. This live ranking will order Quibdó, Buenaventura, Cali, Medellín and Villavicencio by the rain the nowcast expects.",
+      },
+    },
+  },
+  // ══ Colombia — whole-country heat ranking (country "CO") ══════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-colombia", kind: "heat", country: "CO", wholeCountry: true, regionSlug: "colombia", regionEn: "Colombia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Colombia — Live Temperatures",
+        label: "Colombia",
+        metaTitle: "Heatwave in Colombia — live ranking of the hottest cities",
+        metaDesc: "A live temperature ranking of Colombia's biggest cities, sorted hottest first, so the day's real extreme is clear at a glance and tracked hour by hour.",
+        lead: (d) => d.city
+          ? `Nowhere in Colombia is warmer than ${d.city} at this hour, with the air at ${round(d.value!)} °C. Heat here belongs to the Caribbean plain and the Magdalena valley, from La Guajira down to the Tatacoa desert, not to the cool cities of the Cordillera Oriental. The ${d.count} hottest cities are re-sorted every hour.`
+          : "Before the first readings arrive, nothing is ranked. Colombia's hottest air gathers in the Cesar and Sinú lowlands rather than on the plateaus, so watch Barranquilla, Santa Marta, Valledupar, Montería and Neiva.",
+      },
+    },
+  },
+  // ══ Venezuela — whole-country heat ranking (country "VE") ═════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-venezuela", kind: "heat", country: "VE", wholeCountry: true, regionSlug: "venezuela", regionEn: "Venezuela", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Venezuela — Live Heat Ranking",
+        label: "Venezuela",
+        metaTitle: "Heatwave in Venezuela — where the air is hottest now",
+        metaDesc: "A live temperature ranking for anyone following Venezuela's dry-season heat, sorted hottest first across the country's main cities and updated every hour.",
+        lead: (d) => d.city
+          ? `${d.city} sits at the top of Venezuela's heat ranking, at ${round(d.value!)} °C. The heat pools in the Maracaibo basin, shut in by the Sierra de Perijá, and spreads east over the llanos towards the Orinoco. This live ranking covers the ${d.count} hottest cities and refreshes hourly.`
+          : "Venezuela's dry season runs from December to April under the trade winds, and that is when the lowlands bake hardest. As soon as readings come in, Maracaibo, Barquisimeto, Barinas, Maturín and Ciudad Guayana will be listed hottest first.",
+      },
+    },
+  },
+  // ══ Ecuador — whole-country UV ranking (country "EC") ═════════════════════════════════════════════════════════════════
+  {
+    slug: "uv-index-ecuador", kind: "uv", country: "EC", wholeCountry: true, regionSlug: "ecuador", regionEn: "Ecuador", inSitemap: true,
+    copy: {
+      en: {
+        title: "Equatorial Sun in Ecuador — Live UV Index",
+        label: "Ecuador",
+        metaTitle: "UV index in Ecuador — the strongest sun, city by city",
+        metaDesc: "Live UV ranking for Ecuador, where the midday sun stands almost overhead all year and the sierra sits far above the haze; the order is redrawn each hour.",
+        lead: (d) => d.city
+          ? `Ecuador's UV peaks in ${d.city} right now, with a UV index of ${round(d.value!)}. On the equator the sun climbs close to vertical at midday in every month, and in the inter-Andean corridor above 2'500 m there is little atmosphere left to filter it. The ${d.count} strongest readings are listed here, refreshed hourly.`
+          : "How hard is the sun working over the sierra today? As soon as readings arrive, this live page sorts Quito, Ambato, Riobamba, Cuenca, Loja and other cities by UV index, strongest at the top.",
+      },
+    },
+  },
+  // ══ Ecuador — whole-country rain ranking (country "EC") ═══════════════════════════════════════════════════════════════
+  {
+    slug: "heavy-rain-ecuador", kind: "rain", country: "EC", wholeCountry: true, regionSlug: "ecuador", regionEn: "Ecuador", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heavy Rain in Ecuador — Live Nowcast",
+        label: "Ecuador",
+        metaTitle: "Heavy rain in Ecuador — the wettest cities right now",
+        metaDesc: "Live rainfall ranking for Ecuador: which cities are taking the heaviest downpours at this moment, from the Guayas plain to the Oriente, with hourly updates.",
+        lead: (d) => d.city
+          ? `At ${round(d.value!)} mm in the nowcast window, ${d.city} is taking Ecuador's heaviest rain. The coastal plain has its wet months either side of the new year, while the Amazon slope of the Oriente stays damp the year round, so the two flanks rarely soak at the same time. The ${d.count} wettest cities are re-sorted every hour.`
+          : "Coast or Amazon — where is it pouring hardest? Once the nowcast fills in, this page ranks Guayaquil, Esmeraldas, Santo Domingo, Machala, Nueva Loja and further cities by the rainfall expected next.",
+      },
+    },
+  },
+  // ══ Bolivia — whole-country UV ranking (country "BO") ═════════════════════════════════════════════════════════════════
+  {
+    slug: "uv-index-bolivia", kind: "uv", country: "BO", wholeCountry: true, regionSlug: "bolivia", regionEn: "Bolivia", inSitemap: true,
+    copy: {
+      en: {
+        title: "UV at Altitude in Bolivia — Live Ranking",
+        label: "Bolivia",
+        metaTitle: "UV index in Bolivia — the high-altitude sun ranked live",
+        metaDesc: "Which Bolivian cities stand under the harshest sun at this moment, and how much higher the altiplano reads than the eastern lowlands — re-checked every hour.",
+        lead: (d) => d.city
+          ? `Thin, dry altiplano air stops far less ultraviolet than air at sea level, and ${d.city} leads Bolivia with a UV index of ${round(d.value!)}. El Alto and Potosí stand near 4'000 m, each kilometre of altitude removing air that would otherwise absorb it, and the salares reflect it back up. The ranking runs to ${d.count} cities, rewritten hourly.`
+          : "Few inhabited places sit as high as the Bolivian altiplano, and above the Cordillera Occidental there is less air still to blunt the sun. El Alto, La Paz, Potosí, Sucre and Tarija fill this page as soon as readings begin, fiercest sun first.",
+      },
+    },
+  },
+  // ══ Bolivia — whole-country cold ranking (country "BO") ═══════════════════════════════════════════════════════════════
+  {
+    slug: "cold-snap-bolivia", kind: "cold", country: "BO", wholeCountry: true, regionSlug: "bolivia", regionEn: "Bolivia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Altiplano Cold in Bolivia — Live Temperatures",
+        label: "Bolivia",
+        metaTitle: "Cold snap in Bolivia — where the thermometer sits lowest",
+        metaDesc: "Live temperature ranking for Bolivia: clear nights on the high plateau and a surazo running north off the Chaco decide who is coldest, re-listed each hour.",
+        lead: (d) => d.city
+          ? `${d.city} tops Bolivia's cold ranking at ${round(d.value!)} °C. Cold here is altitude rather than winter in the European sense: the altiplano gives back its heat within hours of sunset, and when a surazo pushes north the chill reaches the Chaco and the llanos as well. The ${d.count} coldest cities are re-ordered as fresh readings come in.`
+          : "Bolivia's cold sits high and arrives fast after dark. The moment observations come in, this page places Oruro, Cochabamba, Santa Cruz de la Sierra, Trinidad, Yacuiba and more in order of temperature, coldest first.",
+      },
+    },
+  },
+  // ══ Uruguay — whole-country heat ranking (country "UY") ═══════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-uruguay", kind: "heat", country: "UY", wholeCountry: true, regionSlug: "uruguay", regionEn: "Uruguay", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Uruguay — Live City Ranking",
+        label: "Uruguay",
+        metaTitle: "Heatwave in Uruguay — live temperatures, hottest first",
+        metaDesc: "Built for anyone tracking Uruguay's summer heat: the country's main cities placed in order of current temperature, sorted afresh every hour.",
+        lead: (d) => d.city
+          ? `Salto and Paysandú, on the Uruguay River littoral, usually hold the hottest air of the southern summer, and this hour ${d.city} comes first at ${round(d.value!)} °C. The heat there holds until a pampero pushes up from the south-west. The list runs to ${d.count} cities and is drawn up again each hour.`
+          : "Uruguay's summer runs from December to February, and the heat gathers inland rather than on the shore. As soon as the first temperatures come in, Artigas, Rivera, Tacuarembó, Durazno and Montevideo are listed hottest first.",
+      },
+    },
+  },
+  // ══ Paraguay — whole-country heat ranking (country "PY") ══════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-paraguay", kind: "heat", country: "PY", wholeCountry: true, regionSlug: "paraguay", regionEn: "Paraguay", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Paraguay — Live Temperature Ranking",
+        label: "Paraguay",
+        metaTitle: "Heatwave in Paraguay — which cities are hottest today",
+        metaDesc: "A live read on Paraguayan heat, from the dry Chaco to the Paraná valley in the east, with every major city placed in temperature order and updated hourly.",
+        lead: (d) => d.city
+          ? `Summer in Paraguay runs from December to February, and ${d.city} now records the country's highest temperature, ${round(d.value!)} °C. The Chaco, west of the Paraguay River, bakes harder than the humid east, and a hot, humid viento norte lifts readings until a cold front breaks it. A new hour brings a new order for all ${d.count} cities.`
+          : "Which half of the country is hotter today, the dry Chaco or the humid east? The moment temperatures arrive, this page lists Asunción, Filadelfia, Mariscal Estigarribia, Concepción and Encarnación, hottest at the top.",
+      },
+    },
+  },
+  // ══ Costa Rica — whole-country rain ranking (country "CR") ════════════════════════════════════════════════════════════
+  {
+    slug: "heavy-rain-costa-rica", kind: "rain", country: "CR", wholeCountry: true, regionSlug: "costa-rica", regionEn: "Costa Rica", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heavy Rain in Costa Rica — Live Ranking",
+        label: "Costa Rica",
+        metaTitle: "Heavy rain in Costa Rica — the wettest cities live",
+        metaDesc: "The Costa Rican city due the most rain in the couple of hours ahead sits at the top here, with the rest of the ranking behind it and a new order every hour.",
+        lead: (d) => d.city
+          ? `${round(d.value!)} mm of rain is heading for ${d.city} before two hours are out, the highest figure in Costa Rica. The heaviest falls land on the southern Pacific, around the Osa peninsula and Golfo Dulce, where a temporal can hold for days, while the Valle Central shelters in the Talamanca's lee. The ${d.count}-city table reorders once an hour.`
+          : "Costa Rica packs two rainfall regimes into a few hundred kilometres of mountains, which is why San José, Alajuela, Heredia, Puntarenas and Pérez Zeledón can end up in almost any order here. The table starts as soon as the data does.",
+      },
+    },
+  },
+  // ══ Panama — whole-country rain ranking (country "PA") ════════════════════════════════════════════════════════════════
+  {
+    slug: "heavy-rain-panama", kind: "rain", country: "PA", wholeCountry: true, regionSlug: "panama", regionEn: "Panama", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heavy Rain in Panama — Live Tracker",
+        label: "Panama",
+        metaTitle: "Rain in Panama — where the downpours are heaviest now",
+        metaDesc: "A short-range look at which Panamanian cities are under the heaviest rain for the hours ahead, not a seasonal picture, with the order checked again every hour.",
+        lead: (d) => d.city
+          ? `The wettest reading on Panama's board belongs to ${d.city}, at ${round(d.value!)} mm in the two hours the nowcast covers. Rain on the Chagres basin does more than wet the streets: it fills Gatún Lake, and the Canal's locks run on that water. The wet season runs from May to mid-December. ${d.count} cities, and the order turns over with the hour.`
+          : "The Caribbean side of Panama barely knows a dry season, while the Pacific plains get a firm one from January. Colón, Changuinola, David, Santiago and La Chorrera take their places in the ranking below once the first millimetres are in.",
+      },
+    },
+  },
+  // ══ Panama — whole-country mugginess ranking (country "PA") ═══════════════════════════════════════════════════════════
+  {
+    slug: "mugginess-panama", kind: "mugginess", country: "PA", wholeCountry: true, regionSlug: "panama", regionEn: "Panama", inSitemap: true,
+    copy: {
+      en: {
+        title: "Muggy Air in Panama — Live Dew Point Ranking",
+        label: "Panama",
+        metaTitle: "Dew point in Panama — where the air feels heaviest",
+        metaDesc: "Live dew point ranking for Panama: where the air feels most oppressive right now, from the Gulf of Panama shore to the Azuero lowlands, refreshed each hour.",
+        lead: (d) => d.city
+          ? `Panama's air is at its heaviest in ${d.city}, with a dew point of ${round(d.value!)} °C. Dew point measures the moisture the air really holds — the clammy feel that relative humidity hides — and it eases only when dry-season trade winds sweep the Arco Seco. This ranking covers the ${d.count} muggiest cities, refreshed each hour.`
+          : "Which coast feels heavier — the shore of the Gulf of Panama or the drier Azuero lowlands? As soon as readings arrive, this ranking sorts Panama City, Chitré, Las Tablas, Aguadulce and Penonomé by dew point.",
+      },
+    },
+  },
+  // ══ Guatemala — whole-country rain ranking (country "GT") ═════════════════════════════════════════════════════════════
+  {
+    slug: "heavy-rain-guatemala", kind: "rain", country: "GT", wholeCountry: true, regionSlug: "guatemala", regionEn: "Guatemala", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heavy Rain in Guatemala — Live Rainfall Ranking",
+        label: "Guatemala",
+        metaTitle: "Heavy rain in Guatemala — the hours just ahead, ranked",
+        metaDesc: "For anyone heading out shortly: Guatemalan cities placed in order of the rain the nowcast expects, wettest at the top, and re-ranked every hour.",
+        lead: (d) => d.city
+          ? `The nowcast puts ${round(d.value!)} mm over ${d.city}, more than anywhere else in Guatemala. Between May and October the wet season loads the Pacific piedmont above Escuintla and the Caribbean slope behind Izabal, while afternoon storms pile along the Sierra Madre. ${d.count} cities, and the ranking is remade each hour.`
+          : "Guatemala's rains run from May to October, pausing mid-season for the canícula. Once the nowcast fills in, Guatemala City, Mixco, Quetzaltenango, Cobán and Puerto Barrios are ordered by the millimetres expected next.",
+      },
+    },
+  },
+  // ══ Cuba — whole-country heat ranking (country "CU") ══════════════════════════════════════════════════════════════════
+  {
+    slug: "heatwave-cuba", kind: "heat", country: "CU", wholeCountry: true, regionSlug: "cuba", regionEn: "Cuba", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Cuba — Live City Temperatures",
+        label: "Cuba",
+        metaTitle: "Heatwave in Cuba — the hottest cities right now",
+        metaDesc: "Live heat ranking for Cuba: the Camagüey plains and the arid Guantánamo basin usually hold the day's highest readings, and the ranking is rebuilt every hour.",
+        lead: (d) => d.city
+          ? `The sea breeze cools Cuba's coasts through the afternoon while the interior slowly bakes, and at this hour it is ${d.city} that holds the highest reading, ${round(d.value!)} °C. Heat builds first over the Cauto valley and the low central plains. The ${d.count} hottest cities are listed here, re-ordered every hour.`
+          : "Cuba's highest temperatures usually turn up inland or on the sheltered south coast rather than on the windward north. Havana, Holguín, Las Tunas and Bayamo are ranked here by air temperature, hottest first, with the order set again each hour.",
+      },
+    },
+  },
+  // ══ Cuba — whole-country wind ranking (country "CU") ══════════════════════════════════════════════════════════════════
+  {
+    slug: "storm-cuba", kind: "storm", country: "CU", wholeCountry: true, regionSlug: "cuba", regionEn: "Cuba", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Cuba — Live Wind Tracker",
+        label: "Cuba",
+        metaTitle: "Storms in Cuba — live wind speeds, city by city",
+        metaDesc: "Current wind speed in each major Cuban city, strongest first, from the northern cays to the Windward Passage, with the ranking redone each hour.",
+        lead: (d) => d.city
+          ? `Every figure here is a measured wind speed, not a warning: ${d.city} leads at ${round(d.value!)} km/h. On a long, narrow island both coasts feel the easterly trades, though the Sierra Maestra shelters the south-eastern shore while Cabo San Antonio stands open to the Gulf. The ${d.count} windiest cities are re-sorted once an hour.`
+          : "From June to November the tropics drive Cuba's wind; in winter it is the nortes, the cold fronts arriving from the north-west. As readings come in, this live board ranks Santiago de Cuba, Pinar del Río, Cienfuegos and Matanzas by wind speed.",
+      },
+    },
+  },
+  // ══ Dominican Republic — whole-country heat ranking (country "DO") ════════════════════════════════════════════════════
+  {
+    slug: "heatwave-dominican-republic", kind: "heat", country: "DO", wholeCountry: true, regionSlug: "dominican-republic", regionEn: "Dominican Republic", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in the Dominican Republic — Live Ranking",
+        label: "Dominican Republic",
+        metaTitle: "Heat in the Dominican Republic — hottest cities live",
+        metaDesc: "Where the Dominican Republic's heat is concentrated right now: sheltered inland valleys usually beat the breezy coast, and the order is recalculated hourly.",
+        lead: (d) => d.city
+          ? `${round(d.value!)} °C puts ${d.city} at the head of the Dominican Republic's heat ranking right now. Heat gathers in the sheltered Cibao valley and in the semi-arid Hoya de Enriquillo, the basin around Lake Enriquillo that lies below sea level. The ${d.count} hottest cities are ranked here, with hourly updates.`
+          : "Inland heat and coastal breeze rarely agree in the Dominican Republic. Once the first readings are in, the table below fills with Santiago, San Francisco de Macorís, San Juan de la Maguana and Barahona, hottest first.",
+      },
+    },
+  },
+  // ══ Dominican Republic — whole-country wind ranking (country "DO") ════════════════════════════════════════════════════
+  {
+    slug: "storm-dominican-republic", kind: "storm", country: "DO", wholeCountry: true, regionSlug: "dominican-republic", regionEn: "Dominican Republic", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in the Dominican Republic — Live Winds",
+        label: "Dominican Republic",
+        metaTitle: "Wind in the Dominican Republic — where it's blowing hardest",
+        metaDesc: "Live wind ranking for the Dominican Republic: a plain reading of how hard the wind is blowing in each city, ordered from windiest down and rebuilt each hour.",
+        lead: (d) => d.city
+          ? `Right now the windiest city in the Dominican Republic is ${d.city}, at ${round(d.value!)} km/h. The hurricane season runs from June to November, and in winter cold fronts reach the north coast, while the Cordillera Central breaks up the flow inland. The ${d.count} windiest cities appear below, with a fresh sort every hour.`
+          : "The Dominican Republic's wind comes mostly from the east, off the Atlantic either side of the Samaná peninsula. Once measurements land, this page will place Santo Domingo, Puerto Plata, La Romana and Higüey in order of wind speed.",
+      },
+    },
+  },
+  // ══ Jamaica — whole-country wind ranking (country "JM") ═══════════════════════════════════════════════════════════════
+  {
+    slug: "storm-jamaica", kind: "storm", country: "JM", wholeCountry: true, regionSlug: "jamaica", regionEn: "Jamaica", inSitemap: true,
+    copy: {
+      en: {
+        title: "High Winds in Jamaica — Live Ranking",
+        label: "Jamaica",
+        metaTitle: "Wind in Jamaica — the windiest cities hour by hour",
+        metaDesc: "A live look at where Jamaica's wind is strongest: the north-east trades, the summer tropics and the winter fronts, city by city, updated on the hour.",
+        lead: (d) => d.city
+          ? `Top of Jamaica's wind ranking is ${d.city}, where the air is moving at ${round(d.value!)} km/h. The north-east trades reach the Blue Mountains first and spill down towards the drier southern plains; the tropics add their own weather between June and November. The wind order across all ${d.count} cities reshuffles hour by hour.`
+          : "Jamaica's breezes have names of their own — the Doctor Breeze off the sea by day, the Undertaker's Breeze off the hills at night. When readings arrive, this live list puts Kingston, Montego Bay, Spanish Town, Portmore and Mandeville in wind order.",
+      },
+    },
+  },
+  // ══ Honduras — whole-country rain ranking (country "HN") ══════════════════════════════════════════════════════════════
+  {
+    slug: "heavy-rain-honduras", kind: "rain", country: "HN", wholeCountry: true, regionSlug: "honduras", regionEn: "Honduras", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heavy Rain in Honduras — Live Rainfall Ranking",
+        label: "Honduras",
+        metaTitle: "Rainfall in Honduras — live ranking of the wettest towns",
+        metaDesc: "Honduras city by city as each nowcast lands: which places are getting soaked, which are staying dry, and by how much, with an hourly re-sort.",
+        lead: (d) => d.city
+          ? `The heaviest nowcast in Honduras covers ${d.city}, where ${round(d.value!)} mm is due inside two hours. The rain stays on the Caribbean flank — the Sula plain Mitch flooded in 1998, the Aguán valley behind it — where winter nortes keep it falling long after November closes the hurricane season. ${d.count} cities, changing places hour to hour.`
+          : "Roatán and the Islas de la Bahía catch the same Caribbean moisture as the mainland coast, while Tegucigalpa sits high in a mountain basin. The first figures will rank San Pedro Sula, La Ceiba, El Progreso, Choluteca and the capital by rainfall.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────
@@ -7164,6 +7450,7 @@ const WC_CONTINENT: Record<string, string> = {
   LI: "europe", GB: "europe", IE: "europe", DK: "europe", MT: "europe", RU: "europe", TR: "europe",
   SE: "europe", NO: "europe", FI: "europe", IS: "europe", AT: "europe",
   CA: "americas", BR: "americas", AR: "americas", PE: "americas", MX: "americas", US: "americas", CL: "americas",
+  CO: "americas", VE: "americas", EC: "americas", BO: "americas", UY: "americas", PY: "americas", CR: "americas", PA: "americas", GT: "americas", CU: "americas", DO: "americas", JM: "americas", HN: "americas",
   IN: "asia", CN: "asia", JP: "asia", KZ: "asia", ID: "asia", PH: "asia", PK: "asia", TH: "asia", IR: "asia",
   KR: "asia", VN: "asia", MY: "asia", SG: "asia", TW: "asia", HK: "asia", BD: "asia", LK: "asia", NP: "asia", MN: "asia", MM: "asia", KH: "asia", UZ: "asia", AF: "asia",
   AU: "oceania", NZ: "oceania",
