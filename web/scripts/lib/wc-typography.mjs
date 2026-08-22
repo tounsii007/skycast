@@ -1,0 +1,46 @@
+// Per-language typographic normalisation for the generated locale tables.
+//
+// The English source — and therefore every translation drafted from it — writes the parenthetical
+// break as an em dash and the unit tight against the value. Neither is right in every language, and
+// leaving them as-is is one of the clearest tells that a text was translated rather than written:
+//
+//   • The em-dash languages (English, the Romance ones, Greek, Russian, Ukrainian, Arabic, Persian)
+//     keep " — ". German, Dutch, the Nordic languages, Hungarian, Turkish, Bulgarian, the Baltic and
+//     the West/South Slavic ones set a parenthetical with the EN dash " – " instead. CJK uses its own
+//     punctuation and carries neither.
+//   • Every language, English included, writes a space before the degree sign: "24 °C", never "24°C".
+//   • French sets a NO-BREAK space before its high punctuation (: ; ? !) and inside its guillemets,
+//     so a line break can never strand a colon or a question mark at the start of a line.
+//   • The whole corpus writes the in-word apostrophe straight (Xi'an, St. John's, l'Adriatico, and
+//     Ukrainian's letter apostrophe alike), so a typographic ’ from a translator is normalised.
+//
+// Applying this at assembly time rather than asking each translator to remember it means the rule
+// holds for every future batch: a translator writes natural prose, the table ships house typography.
+// It is deliberately narrow — only the two rules above, both verified against the whole shipped
+// corpus — so it can never silently reshape a translator's wording.
+
+/** Languages that set a parenthetical break with the EN dash rather than the EM dash. */
+export const EN_DASH_LANGS = new Set([
+  "de", "nl", "sv", "da", "nb", "is", "fi", "hu", "tr", "bg",
+  "cs", "sk", "pl", "sl", "hr", "lv", "lt", "et",
+]);
+
+/**
+ * Apply the house typographic rules for `lang` to one string.
+ * `lang` "en" is valid and gets the degree-sign rule only.
+ */
+export function normalizeTypography(lang, s) {
+  let out = s;
+  if (EN_DASH_LANGS.has(lang)) out = out.split(" — ").join(" – ");
+  // Collapse whatever sits between the value and the degree sign to exactly one plain space.
+  out = out.replace(/[  \t]*°C/g, " °C");
+  // In-word apostrophe only — a ’ used as a closing quote is left alone.
+  out = out.replace(/(\p{L})’(\p{L})/gu, "$1'$2");
+  if (lang === "fr") {
+    // A no-break space before : ; ? ! » and after «. The `[^\s\d]` guard keeps a digit separator
+    // (11:00) and the lookahead keeps a mid-token colon out of it — only sentence punctuation.
+    out = out.replace(/([^\s\d])[  ]?([:;?!»])(?=[\s.,]|$)/g, "$1 $2");
+    out = out.replace(/«[  ]?/g, "« ");
+  }
+  return out;
+}

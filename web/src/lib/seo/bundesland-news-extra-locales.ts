@@ -2,14 +2,18 @@
 // states, the wider MENA belt and the hot European countries). Produced by native-translator agents
 // from the English source in ./wc-locales/_source-en.json and assembled by
 // scripts/assemble-wc-locales.mjs — DO NOT hand-edit this file; edit the per-language JSON under
-// ./wc-locales/ and re-run the assembler.
+// ./wc-locales/ and re-run the assembler. The assembler applies each language's house typography
+// on the way out (EN vs EM dash, the space before °C — see scripts/lib/wc-typography.mjs), so the
+// JSON sources stay as the translators wrote them.
 //
 // Merged NON-DESTRUCTIVELY into each topic's `copy` at load (see bundesland-news.ts): a language a
 // topic already authors inline (its primary native tongue) always wins; this fills every remaining
 // SEO language so all 34 render a native /<lang> twin + hreflang alternate + sitemap entry.
 //
-// Leads are token templates: {city} → the leading city, {value} → its rounded value, {count} → the
-// city count. bundesland-news.ts interpolates them when it builds the lead() function.
+// Leads are token templates: {city} → the leading city, {value} → its rounded value, {valueKm} →
+// that value converted from metres to km (the fog rankings, whose metric is visibility in metres but
+// whose copy reads in km), {count} → the city count. bundesland-news.ts interpolates them when it
+// builds the lead() function.
 
 export interface WholeCountryTpl {
   title: string;

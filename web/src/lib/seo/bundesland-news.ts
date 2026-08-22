@@ -5612,9 +5612,14 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
 // remaining SEO language so all 34 render a native /<lang> twin + hreflang + sitemap entry. The
 // inline copy always wins (never overwritten); token placeholders in the generated leads are
 // interpolated into the same lead() shape the inline copy uses.
+//
+// `{value}` prints the raw metric the ranking sorts on; `{valueKm}` prints it converted from metres
+// to kilometres to one decimal. The fog rankings need the second: their metric is visibility in
+// metres, but every language writes the lead in km, so a `{value}` template would read "850 km".
 function fillWcToken(s: string, d: BundeslandLead): string {
   return s
     .split("{city}").join(d.city ?? "")
+    .split("{valueKm}").join(String(Math.round((d.value ?? 0) / 100) / 10))
     .split("{value}").join(String(round(d.value ?? 0)))
     .split("{count}").join(String(d.count ?? 0));
 }
