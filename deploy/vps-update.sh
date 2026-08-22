@@ -52,6 +52,46 @@ run() {
   "$@"
 }
 
+# `compose up --scale` returns when a replica has STARTED, not when it is HEALTHY, and
+# rolling-frontend.sh refuses to take a replica down while no OTHER one is serving. Between those
+# two facts sits a window in which a correct deploy fails at the last step. Measured 22.08.2026,
+# after a 22-minute build that had already succeeded:
+#
+#   Container weathervio-frontend-25 Started
+#   [rolling] rolling 2 replica(s) of 'frontend' one at a time
+#   [rolling] ABORT: no other healthy replica of 'frontend' — refusing to remove 5353b213ca5f
+#
+# It is deterministic here rather than a rare race: the "Free RAM for the build" step above stops a
+# replica, so the fleet is down to ONE for the whole build and the replacement is always brand new
+# when the roller starts. Waiting for it to settle is this script's job — it created the state.
+#
+# On timeout it WARNS and hands over anyway: the roller has its own guard and will abort safely, so
+# a genuinely broken fleet still stops the deploy rather than being papered over here.
+FLEET_TIMEOUT="${FLEET_TIMEOUT:-180}"
+serving_count() {
+  local svc=$1 id n=0
+  for id in $($COMPOSE ps -q "$svc" 2>/dev/null | tr -d '\r'); do
+    case "$($DOCKER inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{if .State.Running}}none{{else}}down{{end}}{{end}}' "$id" 2>/dev/null)" in
+      healthy|none) n=$((n + 1)) ;;
+    esac
+  done
+  echo "$n"
+}
+wait_fleet_healthy() { # <service> <expected> — block until that many replicas serve
+  local svc=$1 want=$2 deadline serving
+  [ -n "$DRY_RUN" ] && { echo "$(ts) [dry-run] wait for $want serving replica(s) of '$svc'"; return 0; }
+  deadline=$(( $(date +%s) + FLEET_TIMEOUT ))
+  while :; do
+    serving=$(serving_count "$svc")
+    [ "$serving" -ge "$want" ] && { log "'$svc' fleet settled: $serving/$want serving"; return 0; }
+    if [ "$(date +%s)" -ge "$deadline" ]; then
+      warn "'$svc' has only $serving/$want serving after ${FLEET_TIMEOUT}s — handing over to the roller, which will refuse if that is not enough"
+      return 0
+    fi
+    sleep 3
+  done
+}
+
 cd "$COMPOSE_DIR" 2>/dev/null || die "compose dir not found: $COMPOSE_DIR"
 
 # ── telemetry ───────────────────────────────────────────────────────────────────────────────
@@ -214,6 +254,8 @@ if [ -n "$stopped_replica" ]; then
   run $DOCKER rm "$stopped_replica" || warn "could not remove the stopped replica — continuing"
 fi
 run $COMPOSE up -d --no-deps --no-recreate --scale "$SERVICE=2" "$SERVICE"
+# The replica above was just created; the roller needs it SERVING before it may touch its sibling.
+wait_fleet_healthy "$SERVICE" 2
 run bash "$COMPOSE_DIR/deploy/rolling-frontend.sh"
 # `SERVICE=backend run …` would be ambiguous: a variable assignment prefixing a FUNCTION call
 # persists after the call in POSIX mode and does not in default bash. $SERVICE is read again
