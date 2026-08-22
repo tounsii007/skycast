@@ -547,6 +547,11 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     const weekendV = forecastDays.filter((d) => { const wd = new Date(`${d.date}T00:00:00Z`).getUTCDay(); return wd === 6 || wd === 0; }).slice(0, 2);
     const localHour = (iso: string) => parseInt(fmtZoned(iso, "en-US", { hour: "2-digit", hour12: false }, fc.timezone) || "0", 10);
     const hLabel = (iso: string) => fmtZoned(iso, bcp, { hour: "2-digit" }, fc.timezone) || iso.slice(11, 16);
+    // hLabel is a CHART-AXIS label: hour only, which reads right under a bar ("17", "17 Uhr")
+    // and wrong inside a sentence — "the wettest window falls around 17". Prose needs the clock
+    // time, and it is the same format the protection window and the sunrise row already show.
+    const hClock = (iso: string) =>
+      fmtZoned(iso, bcp, { hour: "2-digit", minute: "2-digit" }, fc.timezone) || iso.slice(11, 16);
     const hoursForDate = (date: string) => fc.hourly.filter((h) => h.time.slice(0, 10) === date);
     const hourly48 = fc.hourly.slice(startIdx, startIdx + 48);
     // "Next rain pause" (or next rain / dry outlook) for the hourly view — the most
@@ -609,7 +614,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       const wettest = peakRain(tHours);
       if (wettest) {
         addFaq(vs.faqQ2.tomorrow(cityLoc), vs.faqA2.tomorrow({
-          c: cityLoc, p: pct(tomorrow.precipProb), when: hLabel(wettest.time),
+          c: cityLoc, p: pct(tomorrow.precipProb), when: hClock(wettest.time),
         }));
       }
       if (today) {
@@ -641,14 +646,14 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       addFaq(
         vs.faqQ2.hourly(cityLoc),
         wettest && wettest.precipitationProbability >= 40
-          ? vs.faqA2.hourly({ c: cityLoc, when: hLabel(wettest.time), p: pct(wettest.precipitationProbability) })
+          ? vs.faqA2.hourly({ c: cityLoc, when: hClock(wettest.time), p: pct(wettest.precipitationProbability) })
           : vs.faqA2HourlyDry({ c: cityLoc }),
       );
       const warm = next24.reduce((a, b) => (b.temperature > a.temperature ? b : a));
       const cold = next24.reduce((a, b) => (b.temperature < a.temperature ? b : a));
       addFaq(vs.faqQ3.hourly(cityLoc), vs.faqA3.hourly({
-        c: cityLoc, when: hLabel(warm.time), temp: lz(warm.temperature),
-        coldWhen: hLabel(cold.time), coldTemp: lz(cold.temperature),
+        c: cityLoc, when: hClock(warm.time), temp: lz(warm.temperature),
+        coldWhen: hClock(cold.time), coldTemp: lz(cold.temperature),
       }));
     }
     // Until a language ships the per-variant keys, fall back to the OLD tail rather than to a
