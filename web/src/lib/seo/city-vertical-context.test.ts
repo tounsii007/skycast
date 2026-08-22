@@ -25,7 +25,14 @@ describe("city vertical context — sun geometry prose", () => {
     for (const lang of LANGS) {
       const d = VERTICAL_CONTEXT_DATA[lang];
       if (!d) { gaps[lang] = "missing entry"; continue; }
-      for (const v of VIEWS) if (d[v]?.length !== 3) gaps[lang] = `${v} needs 3 variants`;
+      // Three variants per view — except the four SWING views, which carry a FOURTH used only
+      // near the equator (see city-vertical-context.ts). A hard 3 here would reject exactly the
+      // fix that stops "daylight swings 0.0 hours" reaching Singapore.
+      const SWING = new Set(["outdoor", "besttime", "longrange", "weekend"]);
+      for (const v of VIEWS) {
+        const want = SWING.has(v) ? [3, 4] : [3];
+        if (!want.includes(d[v]?.length ?? 0)) gaps[lang] = `${v} needs ${want.join(" or ")} variants, has ${d[v]?.length}`;
+      }
       if (d.belts?.length !== 4) gaps[lang] = "belts needs 4 entries";
     }
     expect(gaps).toEqual({});
@@ -327,5 +334,52 @@ describe("city vertical context — sun geometry prose", () => {
       }
     }
     expect(bad.slice(0, 6)).toEqual([]);
+  });
+
+  it("the equator variant is chosen by latitude, never by the hash", () => {
+    // The four SWING views carry a fourth variant for places where the daylight swing is under
+    // an hour. Selecting it the way the other three are selected — pool[hash % length] — would
+    // hand "day length barely moves" to a quarter of ALL places, Oslo included. That is a
+    // factual error rather than a style one, so latitude decides and the hash never sees it.
+    const SWING: ContextView[] = ["outdoor", "besttime", "longrange", "weekend"];
+    for (const v of SWING) {
+      const equator = VERTICAL_CONTEXT_DATA.en![v][3];
+      if (!equator) continue; // fourth variant not translated yet
+      // Match the template SHAPE, not its prefix. Two of these variants open with {city}, so a
+      // prefix-up-to-the-first-placeholder check compares against the empty string — and
+      // startsWith("") is true for everything, which made this guard flag every sentence it saw.
+      const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const shape = new RegExp("^" + equator.split(/\{\w+\}/).map(esc).join(".+?") + "$");
+
+      // Far from the equator it must NEVER appear, however the name hashes.
+      const farAway: string[] = [];
+      for (let i = 0; i < 300; i++) {
+        for (const lat of [52.5, -33.9, 41.9, 69.6]) {
+          const t = cityVerticalContext(v, "en", place(`City${i}`, lat))!;
+          if (shape.test(t)) farAway.push(`${v}@${lat}/City${i}`);
+        }
+      }
+      expect(farAway.slice(0, 3), `${v}: equator wording leaked away from the equator`).toEqual([]);
+
+      // On the equator it must ALWAYS appear — the other three say nothing there.
+      for (const lat of [0, 1.3, -4.3, 6.5, -7.2]) {
+        const t = cityVerticalContext(v, "en", place("Equatorville", lat))!;
+        expect(shape.test(t), `${v}@${lat}: ${t.slice(0, 70)}`).toBe(true);
+      }
+    }
+  });
+
+  it("the equator variants never name a swing that is nearly zero", () => {
+    // The whole point: {swing} and {minDay} are what made the old sentence vacuous there.
+    const SWING: ContextView[] = ["outdoor", "besttime", "longrange", "weekend"];
+    const bad: string[] = [];
+    for (const lang of LANGS) {
+      for (const v of SWING) {
+        const eq = VERTICAL_CONTEXT_DATA[lang]?.[v]?.[3];
+        if (!eq) continue; // fourth variant not translated yet
+        if (/\{swing\}|\{minDay\}/.test(eq)) bad.push(`${lang}/${v}`);
+      }
+    }
+    expect(bad.slice(0, 5)).toEqual([]);
   });
 });
