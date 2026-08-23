@@ -16,7 +16,7 @@ import { join, relative, sep } from "node:path";
 
 const ROOT = join(process.cwd(), "src");
 const SCAN = ["components/seo", "lib/seo", join("app", "(intl)")];
-const BUILDERS = ["trailLd", "webPageLd", "itemListLd", "collectionPageLd", "regionHubLd", "breadcrumbLd", "airportBreadcrumbLd", "countryBreadcrumbLd"];
+const BUILDERS = ["trailLd", "webPageLd", "itemListLd", "collectionPageLd", "regionHubLd", "breadcrumbLd", "airportBreadcrumbLd", "countryBreadcrumbLd", "datasetLd"];
 
 /** Words that give an English literal away. Deliberately small: a false positive here is a
  *  broken build, so it only lists words that appear in our own page headings. */
@@ -96,7 +96,7 @@ describe("JSON-LD labels on localized surfaces are localized", () => {
     for (const file of files) {
       const src = readFileSync(file, "utf8");
       for (const call of callsOf(src, fn)) {
-        for (const value of valuesOf(call, /\b(?:name|listName|homeLabel|hubLabel|regionName):\s*/g)) {
+        for (const value of valuesOf(call, /\b(?:name|listName|homeLabel|hubLabel|regionName|description|spatialPlace):\s*/g)) {
           if (ALLOWED.has(value)) continue;
           const isLiteral = value.startsWith('"') || value.startsWith("`");
           // `localizedCity(city.name, lang)` contains "city.name" but is exactly the fix.
