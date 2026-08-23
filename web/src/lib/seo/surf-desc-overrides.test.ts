@@ -70,4 +70,45 @@ describe("surf flagship lead sentences", () => {
   it("returns undefined for a break with no override, so the template still applies", () => {
     expect(surfDescOverride("no-such-break", "en", "X")).toBeUndefined();
   });
+
+  it("resolves the Korean particle instead of shipping the form-field bracket", () => {
+    // 은(는) / 이(가) is how Korean FORMS mark a blank someone else will fill in — 신청인은(는).
+    // In running prose it is the single most recognizable machine-generated tell, and three
+    // independent native readers (reader, copy editor, localization engineer) all called it
+    // "reads-machine-made" on these exact strings. It hedges against an unknown that does not
+    // exist here: SurfSpotView passes spot.name, a compile-time constant per slug, so the
+    // particle is knowable when the sentence is written.
+    //
+    // Two fixes are legitimate and both appear in this file: hard-code the right allomorph
+    // (by the Korean READING — "Pipeline" is 파이프라인, batchim ㄴ, so 은, NOT 는), or put a
+    // Korean head noun after the bare placeholder so it carries the particle ("{name} 파도는").
+    const BRACKET = /[은이을와][(（][는가를과][)）]|\(으\)로/;
+    const offenders = SURF_DESC_OVERRIDE_SLUGS
+      .map((slug) => ({ slug, s: surfDescOverride(slug, "ko", "X")! }))
+      .filter(({ s }) => BRACKET.test(s))
+      .map(({ slug }) => slug);
+    expect(offenders, "Korean entries still carrying the bracketed particle").toEqual([]);
+  });
+
+  it("never glues a Korean particle straight onto the placeholder", () => {
+    // The complement of the rule above: a bare particle written directly after {name} is only
+    // correct if it matches how THAT break's name is read in Korean. Nothing enforces the
+    // reading, so the safe form is a space plus a Korean head noun. Where a particle IS glued
+    // on, this test pins the exact expected allomorph so a rename cannot silently invalidate it.
+    const GLUED: Record<string, string> = {
+      // Pipeline → 파이프라인 → 받침 ㄴ → 은. The one consonant-final reading in the file.
+      pipeline: "은",
+      uluwatu: "는", "jeffreys-bay": "는", mundaka: "는", cloudbreak: "는",
+      supertubos: "는", "teahupo-o": "는", "lower-trestles": "는",
+      nazare: "가", hossegor: "가",
+    };
+    for (const slug of SURF_DESC_OVERRIDE_SLUGS) {
+      const s = surfDescOverride(slug, "ko", "{{X}}")!;
+      const m = s.match(/\{\{X\}\}(.)/);
+      if (!m) continue;
+      const next = m[1];
+      if (/[\s\u3000]/.test(next)) continue;            // freier Platzhalter — immer sicher
+      expect(GLUED[slug], `${slug}: particle "${next}" glued to the name with no pinned reading`).toBe(next);
+    }
+  });
 });
