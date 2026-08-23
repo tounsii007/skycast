@@ -159,34 +159,36 @@ describe("dewPoint — invariants across a wide T × RH grid", () => {
     expect(dewPoint(20, 50)).toBeCloseTo(9.27, 1);
   });
 
-  // --- DOCUMENTED WEAKNESSES -------------------------------------------------
+  // --- THE DOMAIN EDGES ------------------------------------------------------
+  // These three were `it.fails` for a while: they asserted the physics and the
+  // implementation did not hold it. dewPoint now guards both ends, so they are
+  // ordinary assertions and a regression fails the build.
 
-  // WEAKNESS 1: the Magnus denominator `b + tempC` hits zero at tempC = −243.04
-  // (= −b). dewPoint(-243.04, rh) divides by zero and returns NaN, breaking the
-  // "never NaN" invariant. The guard only covers rh <= 0, not the temperature
-  // singularity. Unphysical (below absolute zero) but the function makes no
-  // domain check, so a stray clamp value would surface NaN to the UI.
-  it.fails("WEAKNESS: dewPoint returns NaN at the formula pole T = −243.04 °C", () => {
+  // The Magnus denominator `b + tempC` hits zero at tempC = −243.04 (= −b), which
+  // sends alpha to ±Infinity and the result to NaN. Below absolute zero is
+  // unphysical, but the function takes any number and a stray clamp value must
+  // not put NaN on screen.
+  it("stays finite at the formula pole T = −243.04 °C", () => {
     const dp = dewPoint(-243.04, 50);
     expect(Number.isNaN(dp)).toBe(false);
+    expect(Number.isFinite(dp)).toBe(true);
   });
 
-  // WEAKNESS 2: supersaturation (RH > 100) is not clamped, so the dew point is
-  // computed ABOVE the dry-bulb temperature — physically impossible and a
-  // violation of the "dew point never exceeds temperature" invariant. Open-Meteo
-  // occasionally reports relative_humidity slightly over 100 in fog/freezing
-  // conditions, which would feed straight through.
-  it.fails("WEAKNESS: dewPoint exceeds T when RH > 100 (no supersaturation clamp)", () => {
-    // 20 °C at 150 % RH yields ≈ 26.7 °C — a dew point above the air temp.
+  // Supersaturation: Open-Meteo occasionally reports relative_humidity slightly
+  // over 100 in fog and freezing conditions. The dew point must not come out
+  // above the dry-bulb temperature, which is physically impossible.
+  it("never exceeds T when RH > 100", () => {
     expect(dewPoint(20, 150)).toBeLessThanOrEqual(20);
+    expect(dewPoint(-5, 120)).toBeLessThanOrEqual(-5);
   });
 
-  // WEAKNESS 3: even at EXACTLY RH = 100, floating-point rounding lets the dew
-  // point edge a few ULPs above T for some temperatures (e.g. 25 °C, 35 °C →
-  // T + ~7e-15). A strict `dp <= T` invariant therefore fails. Cosmetic, but it
-  // means downstream code cannot rely on `dewPoint(t,100) <= t` holding exactly.
-  it.fails("WEAKNESS: dewPoint(35,100) is fractionally GREATER than 35 (float drift)", () => {
-    expect(dewPoint(35, 100)).toBeLessThanOrEqual(35);
+  // Even at EXACTLY RH = 100 the formula lands on T only to within a few ULPs,
+  // and the drift is upward often enough (25 °C, 35 °C → T + ~7e-15) that a
+  // strict `dp <= t` invariant used to fail. Downstream code can rely on it now.
+  it("holds dp <= t exactly at full saturation", () => {
+    for (const t of [-40, -10, 0, 15, 25, 35, 56.7]) {
+      expect(dewPoint(t, 100)).toBeLessThanOrEqual(t);
+    }
   });
 });
 
@@ -239,14 +241,23 @@ describe("compass — 16 sectors + wraparound", () => {
     }
   });
 
-  // WEAKNESS 4: `Math.round(deg/22.5) % 16` can produce a NEGATIVE index for
-  // bearings <= −12° (e.g. −90 → round(−4) = −4 → −4 % 16 = −4 → COMPASS[-4]).
-  // JS array access at a negative index returns undefined rather than wrapping,
-  // so compass(-90) is `undefined`. Wind directions are normally 0–360 so this
-  // is latent, but the function advertises no domain and a normalize-by-−360
-  // upstream slip (or a raw −90 sentinel) would print "undefined".
-  it.fails("WEAKNESS: compass(-90) is undefined (negative modulo index, no clamp)", () => {
-    expect(SECTORS).toContain(compass(-90));
+  // JS `%` keeps the sign of the dividend, so a bearing <= −12° used to index the
+  // table negatively (−90 → round(−4) = −4 → COMPASS[-4] = undefined) and the
+  // label printed "undefined". Marine and aviation feeds hand their bearings
+  // straight through, so the function normalises the index now.
+  it("wraps negative bearings instead of indexing off the table", () => {
+    expect(compass(-90)).toBe("W");
+    expect(compass(-180)).toBe("S");
+    expect(compass(-22.5)).toBe("NNW");
+    for (const deg of [-360, -350, -270, -181, -90, -45, -12, -1]) {
+      expect(SECTORS, `compass(${deg})`).toContain(compass(deg));
+    }
+  });
+
+  it("agrees with the positive bearing 360° away", () => {
+    for (let deg = -359; deg <= 0; deg += 7) {
+      expect(compass(deg), `compass(${deg}) vs compass(${deg + 360})`).toBe(compass(deg + 360));
+    }
   });
 });
 
