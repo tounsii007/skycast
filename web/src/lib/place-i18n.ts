@@ -12,6 +12,7 @@
 
 import { MENA_EXONYMS } from "./place-mena-exonyms";
 import { DEST_EXONYMS } from "./place-dest-exonyms";
+import { MAJOR_EXONYMS } from "./place-major-exonyms";
 import { EU_REGION_EXONYMS } from "./place-region-exonyms";
 
 const regionCache = new Map<string, Intl.DisplayNames | null>();
@@ -592,6 +593,24 @@ for (const [en, n] of Object.entries(MENA_EXONYMS)) {
     registerSpellings(entry);
   } else {
     registerSpellings(n.fa ? { en, ar: n.ar, fa: n.fa } : { en, ar: n.ar });
+  }
+}
+
+// The world's largest cities in the nine SEO languages that render in a NON-LATIN script
+// (zh/ja/ko/ar/fa/el/ru/uk/bg). Since v1.21.33-37 the breadcrumb JSON-LD, WebPage.name and the
+// visible headings all resolve through localizedCity(), so a city missing from the tables above
+// printed its LATIN name inside otherwise fully localized copy on ~15 vertical pages per language
+// ("天气预报 › Chengdu › 花粉"). scripts/audit-city-exonyms.mjs found that gap on 473 of the top 600
+// places — and bg on 596 of 600, because the base table was filled EU-first and never got a
+// Bulgarian column at all. Merged LAST and FILL-ONLY: every spelling the curated tables or a
+// native review already set wins, so this can only ever fill a hole.
+for (const entry of MAJOR_EXONYMS) {
+  const existing = CITY_LOOKUP.get(entry.en.toLowerCase());
+  if (existing) {
+    for (const [lang, name] of Object.entries(entry)) if (!existing[lang]) existing[lang] = name;
+    registerSpellings(existing);
+  } else {
+    registerSpellings({ ...entry });
   }
 }
 

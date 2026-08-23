@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { localizedCountry, localizedCity, localizedRegion, placeContext, looksReversedArabic } from "@/lib/place-i18n";
+import { localizedCountry, localizedCity, localizedRegion, placeContext, looksReversedArabic, canonicalEnglishName } from "@/lib/place-i18n";
+import { MAJOR_EXONYMS } from "@/lib/place-major-exonyms";
 import { MENA_EXONYMS } from "@/lib/place-mena-exonyms";
 import { LOCALES } from "@/lib/i18n";
 
@@ -217,6 +218,57 @@ describe("MENA exonyms — Arab/Iranian towns localize for ar/fa (travel Nearby)
       expect(/[؀-ۿ]/.test(v.ar), `${en} ar non-Arabic`).toBe(true);
       if (v.fa) expect(looksReversedArabic(v.fa), `${en} fa reversed`).toBe(false);
     }
+  });
+});
+
+describe("MAJOR exonyms — top cities in the nine non-Latin scripts", () => {
+  it("resolves the CJK metros that rendered Latin inside localized copy", () => {
+    // The bug this table closes: /zh/pollen/china/chengdu printed "天气预报 › Chengdu › 花粉".
+    expect(localizedCity("Chengdu", "zh")).toBe("成都");
+    expect(localizedCity("Sapporo", "ja")).toBe("札幌");
+    expect(localizedCity("Shenzhen", "zh")).toBe("深圳");
+    expect(localizedCity("Busan", "ko")).toBe("부산");
+    expect(localizedCity("Yokohama", "ja")).toBe("横浜");
+  });
+
+  it("fills the Bulgarian column the base table never had", () => {
+    // bg was absent from 596 of the top 600 places — even the capitals.
+    expect(localizedCity("Moscow", "bg")).toBe("Москва");
+    expect(localizedCity("London", "bg")).toBe("Лондон");
+    expect(localizedCity("Beijing", "bg")).toBe("Пекин");
+    expect(localizedCity("Budapest", "bg")).toBe("Будапеща");
+  });
+
+  it("merges FILL-ONLY — a curated/native spelling always wins", () => {
+    expect(localizedCity("Beijing", "zh")).toBe("北京");
+    expect(localizedCity("Osaka", "ja")).toBe("大阪");
+    expect(localizedCity("Makkah", "ar")).toBe("مكة المكرمة");
+    expect(localizedCity("Munich", "de")).toBe("München");
+    expect(localizedCity("Rome", "ru")).toBe("Рим");
+  });
+
+  it("registers every new spelling as a search alias too (reverse lookup)", () => {
+    expect(canonicalEnglishName("成都")).toBe("Chengdu");
+    expect(canonicalEnglishName("札幌")).toBe("Sapporo");
+    expect(canonicalEnglishName("Шънджън")).toBe("Shenzhen");
+  });
+
+  it("no row merged onto a foreign-alias collision (each resolves to its OWN name)", () => {
+    for (const row of MAJOR_EXONYMS) {
+      for (const [lang, value] of Object.entries(row)) {
+        if (lang === "en") continue;
+        expect(localizedCity(row.en, lang), `${row.en} [${lang}]`).toBe(value);
+      }
+    }
+  });
+
+  it("has no duplicate English key", () => {
+    const keys = MAJOR_EXONYMS.map((r) => r.en.toLowerCase());
+    expect(new Set(keys).size).toBe(keys.length);
+  });
+
+  it("leaves an uncurated place untouched", () => {
+    expect(localizedCity("Marburg", "zh")).toBe("Marburg");
   });
 });
 
