@@ -12,7 +12,7 @@ const SLUGS = new Set(BEACHES.map((b) => curatedSlug(b.name)));
 // than a completeness gate: rows that exist must be complete and correct, and the covered count
 // may only ever grow. Raise MIN_COVERED with each region block; when it reaches BEACHES.length,
 // swap the ratchet for the same "every beach has a row" assertion the surf and ski tables use.
-const MIN_COVERED = 768; // 4a Mediterranean, 4b rest of Europe, 4c US+CA and Mexico+Central America
+const MIN_COVERED = 895; // 4a Mediterranean, 4b rest of Europe, 4c the Americas
 
 describe("beach-names-l10n coverage", () => {
   it("covers at least the regions landed so far, and never regresses", () => {
@@ -41,6 +41,50 @@ describe("beach-names-l10n coverage", () => {
       for (const lang of NON_LATIN) {
         const v = row[lang]!;
         expect(/^[\x20-\x7E]+$/.test(v), `${slug} [${lang}] is still Latin: ${v}`).toBe(false);
+      }
+    }
+  });
+
+  // Each column may only use its OWN script, plus digits, spaces and shared punctuation. The
+  // Latin-letter gate above is the special case people hit most, but it cannot see a value
+  // contaminated with a THIRD script — the Arabic Piriápolis was written with a katakana
+  // ポ sitting where a ب belonged. Only a per-language range check finds that.
+  //
+  // Expressed as code-point ranges rather than a built-up character class: a regex assembled from
+  // string fragments needs several levels of escaping to survive being written to a file, and goes
+  // silently wrong when one level is lost — a dropped backslash turns an escaped hyphen into a
+  // stray range and the class stops matching what it claims to.
+  type Range = readonly [number, number];
+  const SHARED: readonly Range[] = [
+    [0x20, 0x20], [0x30, 0x39],
+    [0x28, 0x29], [0xff08, 0xff09],
+    [0x2d, 0x2d], [0x2010, 0x2015],
+    [0x2019, 0x2019], [0x27, 0x27], [0x2e, 0x2e], [0x2c, 0x2c], [0x26, 0x26], [0x2f, 0x2f], [0xb7, 0xb7],
+    [0x200c, 0x200c], // ZWNJ — required inside Persian compounds
+    [0x64b, 0x652], [0x640, 0x640], // Arabic diacritics and tatweel
+  ];
+  const SCRIPT: Record<(typeof NON_LATIN)[number], readonly Range[]> = {
+    zh: [[0x4e00, 0x9fff], [0x3000, 0x303f], [0xff01, 0xff5e]],
+    ja: [[0x3040, 0x30ff], [0x4e00, 0x9fff], [0x3000, 0x303f], [0xff01, 0xff5e]],
+    ko: [[0xac00, 0xd7af], [0x1100, 0x11ff], [0x4e00, 0x9fff], [0x3000, 0x303f]],
+    ar: [[0x600, 0x6ff], [0x750, 0x77f], [0xfb50, 0xfdff], [0xfe70, 0xfeff]],
+    fa: [[0x600, 0x6ff], [0x750, 0x77f], [0xfb50, 0xfdff], [0xfe70, 0xfeff]],
+    el: [[0x370, 0x3ff], [0x1f00, 0x1fff]],
+    ru: [[0x400, 0x4ff]],
+    uk: [[0x400, 0x4ff]],
+    bg: [[0x400, 0x4ff]],
+  };
+  const inRanges = (cp: number, ranges: readonly Range[]) => ranges.some(([lo, hi]) => cp >= lo && cp <= hi);
+
+  it("every value stays inside its own script", () => {
+    for (const [slug, row] of Object.entries(BEACH_NAMES)) {
+      for (const lang of NON_LATIN) {
+        const v = row[lang]!;
+        const stray = [...v].filter((ch) => {
+          const cp = ch.codePointAt(0)!;
+          return !inRanges(cp, SCRIPT[lang]) && !inRanges(cp, SHARED);
+        });
+        expect(stray, `${slug} [${lang}] = ${v} has ${stray.join("")} from another script`).toEqual([]);
       }
     }
   });
