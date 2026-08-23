@@ -1,5 +1,6 @@
 // Travel-destination ranking by today's live weather — the frontend twin of the
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
+import { tempPenalty } from "@/lib/travel";
 import { OM, applyOpenMeteoKey } from "@/app/api/_upstream";
 // backend `/explore` endpoint (ExploreService). Same curated lists + same scoring
 // formulas, so the local Open-Meteo fallback matches the Spring backend. The pure
@@ -87,7 +88,7 @@ const clamp = (s: number) => Math.round(Math.max(0, Math.min(100, s)));
 
 export function comfortScore(r: RankedDestination): number {
   let s = 100;
-  s -= Math.min(45, Math.abs(r.temperature - 22) * 2.4);
+  s -= tempPenalty(r.temperature);
   s -= r.precipProbMax * 0.4;
   s += ({ thunder: -30, rain: -18, snow: -16, drizzle: -10, fog: -10, clear: 6 } as Record<ScoreKind, number>)[kindForScore(r.weatherCode)] ?? 0;
   if (r.windSpeed > 35) s -= 12;

@@ -23,6 +23,23 @@ function topFactors(factors: Factor[], n = 3): string[] {
     .map((f) => f.key);
 }
 
+/**
+ * Distance-from-ideal temperature penalty, shared by this ranking and the Explore
+ * one so they cannot drift apart.
+ *
+ * It used to be `Math.min(45, |t - 22| * 2.4)`, which stops moving once the
+ * temperature is more than 18.75 °C from the 22 °C ideal. Everything past that
+ * scored the same: a 45 °C desert, a 60 °C furnace and a −30 °C plateau each took
+ * exactly −45, so a "which of these is more pleasant" ranking rated them equal and
+ * −20 °C came out at 61 out of 100. Past the knee the slope halves instead of
+ * flattening, so the extremes stay ordered while every temperature inside the
+ * comfortable range keeps precisely the score it had.
+ */
+export function tempPenalty(tempC: number): number {
+  const d = Math.abs(tempC - 22);
+  return d <= 18.75 ? d * 2.4 : 45 + (d - 18.75) * 1.2;
+}
+
 // 0–100 "pleasantness" score for general travel.
 export function comfortScore(b: CurrentBrief): number {
   return comfortScoreWith(b).score;
@@ -31,7 +48,7 @@ export function comfortScore(b: CurrentBrief): number {
 export function comfortScoreWith(b: CurrentBrief): ScoreResult {
   let s = 100;
   const t = b.apparentTemperature;
-  s -= Math.min(45, Math.abs(t - 22) * 2.4); // ideal ~22°C
+  s -= tempPenalty(t); // ideal ~22°C
   s -= b.precipProbMax * 0.4;
   const kind = weatherKind(b.weatherCode);
   if (kind === "thunder") s -= 30;

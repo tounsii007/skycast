@@ -3,28 +3,30 @@ import { comfortScore, comfortScoreWith, warningScore } from "@/lib/travel";
 import type { CurrentBrief } from "@/lib/open-meteo";
 
 /* ===========================================================================
- * comfortScore — temperature-penalty SATURATION stress matrix
+ * comfortScore — temperature-penalty stress matrix beyond the comfortable band
  *
- * travel.ts:34 docks comfort by `Math.min(45, Math.abs(t - 22) * 2.4)`. The
- * Math.min(45, …) HARD-CAPS the temperature penalty: it flattens the moment
- * `|t - 22| * 2.4 >= 45`, i.e. `|t - 22| >= 18.75`  ⟺  t >= 40.75 or t <= 3.25.
+ * comfortScore docks comfort by `tempPenalty(t)`, the distance from the 22 °C
+ * ideal. That used to be `Math.min(45, |t - 22| * 2.4)`, and the Math.min HARD-
+ * CAPPED it: the penalty flattened the moment `|t - 22| >= 18.75`, i.e. at
+ * t >= 40.75 or t <= 3.25.
  *
- * Past that boundary the apparent temperature stops mattering at all, so every
+ * Past that boundary the apparent temperature stopped mattering at all, so every
  * "extreme feels-like" — a +45°C desert noon, a +60°C furnace, a +89°C proxy,
- * a −30°C pole, a −89°C Vostok proxy — collapses to the SAME comfort number on
- * an otherwise identical (clear, dry, calm) day. Two failures follow:
- *   (a) "hotter ⇒ less comfortable" breaks above ~41°C (45 ties 60 ties 89), and
- *   (b) a scorching desert ties a deep-freeze pole, which is physically absurd.
+ * a −30°C pole, a −89°C Vostok proxy — collapsed to the SAME comfort number on
+ * an otherwise identical (clear, dry, calm) day. Two things followed from it:
+ *   (a) "hotter ⇒ less comfortable" broke above ~41°C (45 tied 60 tied 89), and
+ *   (b) a scorching desert tied a deep-freeze pole, which is physically absurd.
  *
- * Each archetype below is pinned to a REAL extreme coordinate/zone so the matrix
- * spans the globe: Dubai (Asia/Dubai, tropics-edge), Death Valley proxy
+ * tempPenalty halves its slope at the knee rather than flattening, so the band
+ * everyone actually travels in keeps precisely the scores it had while the
+ * extremes stay ordered. This file is the matrix that holds it to that: the
+ * assertions below were the `it.fails(...)` register entries for (a) and (b).
+ *
+ * Each archetype is pinned to a REAL extreme coordinate/zone so the matrix spans
+ * the globe: Dubai (Asia/Dubai, tropics-edge), Death Valley proxy
  * (America/Los_Angeles), the equator/dateline (Pacific/Kiritimati UTC+14), the
- * Arctic circle (Etc/GMT-? fixed), Vostok at the South Pole plateau (UTC+? — we
- * only feed the brief, the zone is decoration to prove inputs are real places).
- *
- * Genuine source weaknesses are documented with `it.fails(...)` (the body throws
- * against today's code, so the test PASSES and CI stays GREEN) — everything
- * outside the cap is asserted with plain `it` because it holds.
+ * Arctic circle, Vostok on the South Pole plateau — we only feed the brief, the
+ * zone is there to prove the inputs are real places.
  * =========================================================================== */
 
 const brief = (over: Partial<CurrentBrief> = {}): CurrentBrief => ({
@@ -109,94 +111,111 @@ describe("comfortScore — monotone in temperature WHILE the penalty is un-cappe
 
 /* ----------- where the cap bites: the boundary and the flat region --------- */
 
-describe("comfortScore — temperature penalty saturates at |t-22| >= 18.75", () => {
-  it("stops moving once heat passes the ~40.75°C boundary (41 ties 42 ties 50)", () => {
+describe("comfortScore — the penalty bends at |t-22| = 18.75, it does not stop", () => {
+  it("keeps moving once heat passes the ~40.75°C boundary (41 > 42 > 50)", () => {
     const a = comfortScore(clearCalm(41, "Asia/Dubai"));
     const b = comfortScore(clearCalm(42, "Asia/Dubai"));
     const c = comfortScore(clearCalm(50, "Asia/Dubai"));
-    expect(a).toBe(b);
-    expect(b).toBe(c);
+    expect(a).toBeGreaterThan(b);
+    expect(b).toBeGreaterThan(c);
   });
 
-  it("the saturated value is exactly 61 for a clear, dry, calm extreme day", () => {
-    // 100 (base) + 6 (clear) − 45 (capped penalty) − 0 (dry) − 0 (calm) = 61.
-    expect(comfortScore(clearCalm(45, "Asia/Dubai"))).toBe(61);
-    expect(comfortScore(clearCalm(60, "Pacific/Kiritimati"))).toBe(61);
-    expect(comfortScore(clearCalm(-30, "Europe/Helsinki"))).toBe(61);
+  it("crosses the knee without a step — 40.75°C reads the same from both sides", () => {
+    // 100 (base) + 6 (clear) − 45 (the penalty at the knee) − 0 (dry) − 0 (calm) = 61,
+    // and the two slopes have to meet there or the ranking would jump at the seam.
+    expect(comfortScore(clearCalm(40.75, "Asia/Dubai"))).toBe(61);
+    expect(comfortScore(clearCalm(3.25, "Europe/Helsinki"))).toBe(61);
+    // Just past it the score is still moving, one point at a time rather than none.
+    expect(comfortScore(clearCalm(41.5, "Asia/Dubai"))).toBe(60);
+    expect(comfortScore(clearCalm(2.5, "Europe/Helsinki"))).toBe(60);
   });
 
-  it("40°C still scores STRICTLY better than 41°C — the cliff is just past 40.75", () => {
+  it("40°C still scores STRICTLY better than 41°C — the knee is just past 40.75", () => {
     expect(comfortScore(clearCalm(40, "Asia/Dubai"))).toBeGreaterThan(comfortScore(clearCalm(41, "Asia/Dubai")));
   });
+
+  it("the comfortable band is untouched by the bend — every score inside it is unchanged", () => {
+    // The knee only reshapes what happens outside |t-22| >= 18.75. These are the
+    // values the linear penalty produced, pinned so the bend cannot creep inward.
+    expect(comfortScore(clearCalm(22, "Europe/Berlin"))).toBe(100);
+    expect(comfortScore(clearCalm(10, "Europe/Berlin"))).toBe(77);
+    expect(comfortScore(clearCalm(5, "Europe/Berlin"))).toBe(65);
+    expect(comfortScore(clearCalm(35, "Asia/Dubai"))).toBe(75);
+    expect(comfortScore(clearCalm(40, "Asia/Dubai"))).toBe(63);
+  });
 });
 
-/* ------------------------- the documented WEAKNESSES ----------------------- */
+/* ------------- what the register recorded, now asserted outright ----------- */
 
-describe("comfortScore — saturation weaknesses (documented, CI-green)", () => {
-  it.fails(
-    "WEAKNESS: 'hotter ⇒ less comfortable' breaks above ~41°C — 45°C, 60°C and 89°C all tie",
-    () => {
-      // A correct model rates a +60°C furnace strictly worse than a +45°C desert,
-      // and +89°C worse still. The cap flattens all three to 61, so each of these
-      // strict-inequality assertions throws today → `it.fails` PASSES (stays green).
-      const desert45 = comfortScore(clearCalm(45, "Asia/Dubai"));
-      const furnace60 = comfortScore(clearCalm(60, "Pacific/Kiritimati"));
-      const proxy89 = comfortScore(clearCalm(89, "America/Los_Angeles"));
-      expect(furnace60, "60°C must beat-down 45°C").toBeLessThan(desert45);
-      expect(proxy89, "89°C must beat-down 60°C").toBeLessThan(furnace60);
-    },
-  );
+describe("comfortScore — the extremes stay ordered and stay apart", () => {
+  it("'hotter ⇒ less comfortable' holds above 41°C — 45°C, 60°C and 89°C are ranked, not tied", () => {
+    // The register's entry (a). A correct model rates a +60°C furnace strictly worse
+    // than a +45°C desert, and +89°C worse still; the capped penalty flattened all
+    // three to 61. It is the halved slope past the knee that keeps this true now.
+    const desert45 = comfortScore(clearCalm(45, "Asia/Dubai"));
+    const furnace60 = comfortScore(clearCalm(60, "Pacific/Kiritimati"));
+    const proxy89 = comfortScore(clearCalm(89, "America/Los_Angeles"));
+    expect(furnace60, "60°C must beat down 45°C").toBeLessThan(desert45);
+    expect(proxy89, "89°C must beat down 60°C").toBeLessThan(furnace60);
+  });
 
-  it.fails(
-    "WEAKNESS: a scorching +45°C desert ties a −30°C pole (and a +60°C furnace ties a −89°C plateau)",
-    () => {
-      // Distinct physical extremes on opposite ends of habitability collapse to
-      // the same comfort number. A correct model would not equate them.
-      const desert45 = comfortScore(clearCalm(45, "Asia/Dubai"));
-      const arctic30 = comfortScore(clearCalm(-30, "Europe/Helsinki"));
-      const furnace60 = comfortScore(clearCalm(60, "Pacific/Kiritimati"));
-      const vostok89 = comfortScore(clearCalm(-89, "Etc/GMT-6"));
-      expect(desert45, "+45°C desert must differ from −30°C pole").not.toBe(arctic30);
-      expect(furnace60, "+60°C furnace must differ from −89°C plateau").not.toBe(vostok89);
-    },
-  );
+  it("cold is ordered the same way past its own knee — −10 > −20 > −30 > −89", () => {
+    const temps = [-10, -20, -30, -89];
+    const scores = temps.map((t) => comfortScore(clearCalm(t, "Europe/Helsinki")));
+    for (let i = 1; i < scores.length; i++) {
+      expect(scores[i], `t=${temps[i]} vs t=${temps[i - 1]}`).toBeLessThan(scores[i - 1]);
+    }
+  });
 
-  it.fails(
-    "WEAKNESS: across the whole extreme matrix the saturated places have ZERO spread",
-    () => {
-      // Every place at |t-22| >= 18.75 collapses to one number. A healthy score
-      // would show spread (max − min > 0) across desert/furnace/proxy/pole/plateau.
-      const saturated = PLACES.filter((p) => Math.abs(p.t - 22) >= 18.75);
-      const scores = saturated.map((p) => comfortScore(clearCalm(p.t, p.tz)));
-      const spread = Math.max(...scores) - Math.min(...scores);
-      expect(spread, `scores=${scores.join(",")} should differ across extremes`).toBeGreaterThan(0);
-    },
-  );
+  it("a scorching +45°C desert no longer ties a −30°C pole (nor +60°C a −89°C plateau)", () => {
+    // The register's entry (b): distinct physical extremes on opposite ends of
+    // habitability used to collapse onto the same comfort number.
+    const desert45 = comfortScore(clearCalm(45, "Asia/Dubai"));
+    const arctic30 = comfortScore(clearCalm(-30, "Europe/Helsinki"));
+    const furnace60 = comfortScore(clearCalm(60, "Pacific/Kiritimati"));
+    const vostok89 = comfortScore(clearCalm(-89, "Etc/GMT-6"));
+    expect(desert45, "+45°C desert must differ from −30°C pole").not.toBe(arctic30);
+    expect(furnace60, "+60°C furnace must differ from −89°C plateau").not.toBe(vostok89);
+  });
+
+  it("across the whole extreme matrix the far places have real spread", () => {
+    // Every place at |t-22| >= 18.75 used to collapse to one number, so the spread
+    // across desert/furnace/proxy/pole/plateau was exactly zero.
+    const saturated = PLACES.filter((p) => Math.abs(p.t - 22) >= 18.75);
+    const scores = saturated.map((p) => comfortScore(clearCalm(p.t, p.tz)));
+    const spread = Math.max(...scores) - Math.min(...scores);
+    expect(spread, `scores=${scores.join(",")} must differ across extremes`).toBeGreaterThan(0);
+  });
+
+  it("stays inside 0..100 at temperatures no thermometer will ever read", () => {
+    // The halved slope has no upper bound, so the clamp is what stops a −200°C or
+    // +200°C input from producing a negative score.
+    for (const t of [-273, -200, 200, 500]) {
+      const s = comfortScore(clearCalm(t, "UTC"));
+      expect(s, `t=${t}`).toBeGreaterThanOrEqual(0);
+      expect(s, `t=${t}`).toBeLessThanOrEqual(100);
+    }
+  });
 });
 
-/* ----------- cross-validation: warningScore DOES separate the poles -------- */
+/* ----------- cross-validation: warningScore separates them too ------------ */
 
-describe("comfortScore vs warningScore — the saturation is comfort-only", () => {
-  // warningScore (travel.ts:267) adds a cold gradient `Math.max(0, -apparent)*3`,
-  // so it DOES rank a −30°C pole above a +45°C desert even though comfortScore
-  // ties them. Cross-validating proves the tie is a comfortScore-specific defect,
-  // not an inherent "all extremes are equal" stance of the codebase.
-  it("warningScore distinguishes the −30°C pole from the +45°C desert that comfortScore ties", () => {
+describe("comfortScore vs warningScore — both rank the poles apart", () => {
+  // warningScore adds a cold gradient `Math.max(0, -apparent) * 3`, so it has always
+  // ranked a −30°C pole above a +45°C desert. It is the independent second opinion:
+  // comfortScore agrees with it now instead of tying the two.
+  it("both rank the −30°C pole as worse than the +45°C desert", () => {
     const desert = brief({ apparentTemperature: 45, tempMax: 46, weatherCode: 0, timezone: "Asia/Dubai" });
     const pole = brief({ apparentTemperature: -30, tempMax: -20, weatherCode: 0, timezone: "Europe/Helsinki" });
 
-    // comfortScore ties them (both saturate to 61)…
-    expect(comfortScore(desert)).toBe(comfortScore(pole));
-    // …yet warningScore ranks the deep-cold pole as strictly more severe.
-    expect(warningScore(pole)).toBeGreaterThan(warningScore(desert));
+    expect(comfortScore(pole), "the pole is less comfortable").toBeLessThan(comfortScore(desert));
+    expect(warningScore(pole), "and more severe").toBeGreaterThan(warningScore(desert));
   });
 
-  it("warningScore keeps climbing with cold past −30°C, where comfortScore is already flat", () => {
+  it("both keep climbing with cold past −30°C", () => {
     const cold30 = brief({ apparentTemperature: -30, tempMax: -20, weatherCode: 0 });
     const cold50 = brief({ apparentTemperature: -50, tempMax: -40, weatherCode: 0 });
-    // comfortScore: flat (both saturated)…
-    expect(comfortScore(cold30)).toBe(comfortScore(cold50));
-    // …warningScore: strictly worse for the colder one.
+    expect(comfortScore(cold50)).toBeLessThan(comfortScore(cold30));
     expect(warningScore(cold50)).toBeGreaterThan(warningScore(cold30));
   });
 });

@@ -29,12 +29,15 @@ import type {
  *   - recommendations() returns coherent, non-empty advice per extreme
  *   - severity ordering across archetypes is sane
  *
- * Two genuine source weaknesses are documented via `it.fails(...)` so CI stays
- * GREEN while the weakness is recorded in the suite (the body throws today):
- *   1. comfortScore's temp penalty is CAPPED (Math.min(45, …)) → hotter-extreme
- *      stops getting worse past ~41°C, and a +45°C desert ties a −30°C pole.
- *   2. outdoorScore ignores precipitation probability AND humidity entirely →
- *      a muggy/rainy-risk tropical day scores identically to a bone-dry one.
+ * Two entries here started life on the documented-weakness register and are now
+ * ordinary assertions, because the source behind them changed:
+ *   1. comfortScore's temperature penalty was CAPPED (Math.min(45, …)), so it
+ *      stopped moving past ~41°C and a +45°C desert tied a −30°C pole. tempPenalty()
+ *      halves its slope at that knee instead, so the extremes stay ordered.
+ *   2. outdoorScore ignored the precipitation probability, so a clear sky with rain
+ *      an hour out scored like a settled one. It reads the near-term risk now.
+ *      Humidity is still deliberately absent — the feels-like temperature already
+ *      carries it, and reading it again would count it twice.
  * =========================================================================== */
 
 /* --------------------------- CurrentBrief fixtures ------------------------- */
@@ -343,18 +346,16 @@ describe("comfortScore — directional monotonicity", () => {
     expect(gale).toBeLessThan(calm);
   });
 
-  it.fails("WEAKNESS: comfortScore's temp penalty is CAPPED, so a +45°C desert ties a −30°C pole (and 45°C ties 60°C)", () => {
-    // Math.min(45, |t-22|*2.4) flattens at |t-22| >= 18.75. Beyond that the
-    // temperature term is frozen, so genuinely different physical extremes score
-    // identically. A pleasantness model arguably should keep penalizing 60°C
-    // harder than 45°C, and need not rate scorching heat the SAME as deep cold.
+  it("keeps ranking the extremes apart: 60°C scores below 45°C, and neither ties a −30°C pole", () => {
+    // The penalty used to be Math.min(45, |t-22|*2.4), which froze at |t-22| >= 18.75:
+    // past that point every extreme scored the same, so a desert noon, a furnace and
+    // a polar plateau were rated equally pleasant. tempPenalty() halves its slope at
+    // that knee instead of flattening, which keeps the ordering intact out here.
     const desert45 = comfortScore(brief({ apparentTemperature: 45, weatherCode: 0, precipProbMax: 0, windSpeed: 5 }));
     const desert60 = comfortScore(brief({ apparentTemperature: 60, weatherCode: 0, precipProbMax: 0, windSpeed: 5 }));
     const polar30 = comfortScore(brief({ apparentTemperature: -30, weatherCode: 0, precipProbMax: 0, windSpeed: 5 }));
-    // Document the bug: we EXPECT the model to keep getting worse / to distinguish
-    // these. It does not — so this assertion throws today and `it.fails` passes.
-    expect(desert60, "60°C should score strictly worse than 45°C").toBeLessThan(desert45);
-    expect(desert45, "scorching 45°C should not exactly equal a −30°C pole").not.toBe(polar30);
+    expect(desert60, "60°C must score strictly worse than 45°C").toBeLessThan(desert45);
+    expect(desert45, "scorching 45°C must not equal a −30°C pole").not.toBe(polar30);
   });
 });
 
@@ -415,20 +416,34 @@ describe("outdoorScore — directional monotonicity", () => {
     expect(rain).toBeGreaterThan(thunder);
   });
 
-  it.fails("WEAKNESS: outdoorScore ignores precip probability AND humidity — a muggy, rain-risky tropical day ties a bone-dry one", () => {
-    // outdoorScore() reads only weatherCode / apparentTemperature / windSpeed /
-    // uvIndex. CurrentWeather DOES carry humidity, and the daily/hourly precip
-    // probability is available to the caller, yet neither moves the score. So a
-    // sticky 90%-humidity, 70%-rain-probability afternoon (clear code) is rated
-    // exactly like a dry one — masking real outdoor discomfort/risk.
-    const dry = outdoorScore(
-      ctx({ apparentTemperature: 30, weatherCode: 0, windSpeed: 8, uvIndex: 5, humidity: 25 }, { place: place() }),
+  it("rain that has not started yet still lowers the score — a 70%-risk hour beats it down", () => {
+    // The weather code describes the sky right now, so a clear-but-about-to-rain
+    // afternoon used to score like a settled one. nearTermRainRisk() reads the next
+    // three hourly probabilities, which is what a "should I go out" answer needs.
+    const at = (precipitationProbability: number) =>
+      outdoorScore(
+        ctx(
+          { apparentTemperature: 22, weatherCode: 0, windSpeed: 8, uvIndex: 5 },
+          { forecast: forecast({ current: cur({ apparentTemperature: 22, weatherCode: 0, windSpeed: 8, uvIndex: 5 }), hourly: [hour({ precipitationProbability })] }) },
+        ),
+      );
+    const dry = at(0);
+    const maybe = at(45);
+    const likely = at(80);
+    expect(maybe, "a 45% chance must cost something").toBeLessThan(dry);
+    expect(likely, "an 80% chance must cost more than a 45% one").toBeLessThan(maybe);
+  });
+
+  it("at a FIXED feels-like, humidity must NOT move the score — it is already counted once", () => {
+    // This is the deliberate shape, not a gap. The feels-like temperature is COMPUTED
+    // from humidity (apparentTemp() in units.ts), so a fixture that pins 30 °C while
+    // sweeping RH from 25 % to 95 % describes two days that cannot both exist. Reading
+    // humidity again here would count it twice; the same air at higher humidity does
+    // score lower, through its apparent temperature (see outdoor-humidity.stress.test.ts).
+    const scores = [25, 50, 75, 95].map((humidity) =>
+      outdoorScore(ctx({ apparentTemperature: 30, weatherCode: 0, windSpeed: 8, uvIndex: 5, humidity }, { place: place() })),
     );
-    const muggy = outdoorScore(
-      ctx({ apparentTemperature: 30, weatherCode: 0, windSpeed: 8, uvIndex: 5, humidity: 95 }, { place: place() }),
-    );
-    // We EXPECT humidity to make the muggy day worse; it does not, so this throws.
-    expect(muggy, "a 95%-humidity day should out-score lower than a 25% one").toBeLessThan(dry);
+    expect(new Set(scores).size, `humidity moved the score: ${scores.join(", ")}`).toBe(1);
   });
 });
 

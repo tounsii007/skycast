@@ -133,7 +133,8 @@ const reykjavikGale = (): CopilotContext =>
   );
 
 // ----------------------------------------------------------------------------
-// 1. WEAKNESS — documented via it.fails (passes because the body throws).
+// 1. The reported defect, now an ordinary assertion — it was an it.fails entry
+//    until the wind penalty learned to escalate.
 // ----------------------------------------------------------------------------
 
 describe("outdoorScore — near-gale wind is below the 'great' band (Beaufort 7)", () => {
