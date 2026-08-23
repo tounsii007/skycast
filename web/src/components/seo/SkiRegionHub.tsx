@@ -2,7 +2,8 @@
 
 // Reusable regional ski sub-hub (top resorts in a continent or a country). Mirrors BeachRegionHub:
 // client component so the list is searchable; the server route passes the quality-gated resort
-// seeds + localized region name. Resort names localize deterministically (localizedCity map); the
+// seeds + localized region name. Resort names localize deterministically (ski-names-l10n, then the
+// localizedCity map); the
 // COUNTRY name uses Intl.DisplayNames (Node↔browser ICU differs) so it renders the static English
 // name on SSR + the first client paint and localizes after mount — no hydration mismatch. Continent
 // labels reuse the vertical-agnostic beach.continent.* / beach.byContinent keys (all 34 languages).
@@ -14,6 +15,7 @@ import { Flag } from "@/components/ui/Flag";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { seoDict, isRtlLang, BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { localizedSkiName } from "@/lib/seo/ski-names-l10n";
 import { fmtNum } from "@/lib/units";
 import { regionHubLd } from "@/lib/seo/jsonld";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -58,7 +60,7 @@ export function SkiRegionHub({
     () =>
       resorts.map((r) => ({
         ...r,
-        label: localizedCity(r.name, lang),
+        label: localizedSkiName(r.slug, localizedCity(r.name, lang), lang),
         countryLabel: localizedCountry(r.cc, lang, r.country),
       })),
     [resorts, lang],
@@ -81,7 +83,7 @@ export function SkiRegionHub({
     hubUrl: `${prefix}/ski-weather`,
     regionName,
     listName: tv("ski.regionH1", { region: regionName }),
-    items: resorts.map((r) => ({ name: localizedCity(r.name, lang), url: `${prefix}/ski-weather/${r.slug}` })),
+    items: resorts.map((r) => ({ name: localizedSkiName(r.slug, localizedCity(r.name, lang), lang), url: `${prefix}/ski-weather/${r.slug}` })),
     faqs,
   });
 

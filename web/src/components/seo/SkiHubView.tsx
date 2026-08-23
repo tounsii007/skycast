@@ -12,6 +12,7 @@ import Link from "next/link";
 import { ArrowUpRight, Mountain, Search } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { localizedSkiName } from "@/lib/seo/ski-names-l10n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { seoDict, isRtlLang, SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { continentAccent } from "@/lib/seo/continent-accent";
@@ -61,7 +62,7 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
   const byCountry = new Map<string, { cc: string; country: string; items: Array<{ name: string; slug: string }> }>();
   for (const r of resorts) {
     const g = byCountry.get(r.cc) ?? { cc: r.cc, country: localizedCountry(r.cc, loc, r.country), items: [] };
-    g.items.push({ name: localizedCity(r.name, loc), slug: r.slug });
+    g.items.push({ name: localizedSkiName(r.slug, localizedCity(r.name, loc), loc as never), slug: r.slug });
     byCountry.set(r.cc, g);
   }
   const groups = [...byCountry.values()]

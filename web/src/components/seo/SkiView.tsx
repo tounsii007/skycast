@@ -18,6 +18,7 @@ import { composeMetaDesc } from "@/lib/seo/meta-description";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { trailLd, faqLd, geoPlaceLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { localizedSkiName } from "@/lib/seo/ski-names-l10n";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
@@ -55,7 +56,8 @@ export async function skiMetadata(slug: string, lang: string): Promise<Metadata>
   // index (self-heals on the next revalidation). Reuses the SAME getSnowCached the render
   // awaits (React-cache shared per request → no extra upstream fetch).
   const snowAvailable = hasSnowData(await getSnowCached(r.lat, r.lon));
-  const metaName = localizedCity(r.name, lang);
+  // The resort table wins over the city exonym; both fall back to the English name.
+  const metaName = localizedSkiName(slug, localizedCity(r.name, lang), lang as never);
   const title = t("metaTitle", { name: metaName });
   const baseDesc = t("metaDesc", { name: metaName, country: localizedCountry(r.countryCode, lang, r.country) });
   // Prepend the curated per-resort characterisation so every resort's meta description carries a
@@ -67,7 +69,7 @@ export async function skiMetadata(slug: string, lang: string): Promise<Metadata>
   const enPath = `/ski-weather/${curatedSlug(r.name)}`;
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const ogLocale = OG_LOCALE[(translated ? lang : "en") as PageLang];
-  const images = ogCityImage(localizedCity(r.name, lang), localizedCountry(r.countryCode, lang, r.country), lang, title, { kind: "ski", cc: r.countryCode });
+  const images = ogCityImage(metaName, localizedCountry(r.countryCode, lang, r.country), lang, title, { kind: "ski", cc: r.countryCode });
   return {
     ...(snowAvailable ? {} : { robots: { index: false, follow: true } as const }),
     title,
@@ -87,7 +89,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
   const prefix = lang === "en" ? "" : `/${lang}`;
   const dir = isRtlLang(lang) ? "rtl" : "ltr";
   // Localized display name/country (r stays English for slug + nearby-list matching).
-  const name = localizedCity(r.name, lang);
+  const name = localizedSkiName(slug, localizedCity(r.name, lang), lang as never);
   const country = localizedCountry(r.countryCode, lang, r.country);
 
   const snow = await getSnowCached(r.lat, r.lon);
