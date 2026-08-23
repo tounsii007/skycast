@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -117,7 +118,6 @@ describe("forecast calls carry the place's real time zone", () => {
   it("the declared caller list is exhaustive (a new view can't slip past this guard)", () => {
     // Re-derive the callers from the exported helper signatures' usage across src, so adding a
     // view that fetches a forecast without updating CALLERS fails here rather than silently.
-    const { execSync } = require("node:child_process") as typeof import("node:child_process");
     const out = execSync(
       'git grep -l -E "getForecast(Direct|Cached)\\(" -- "src/**/*.ts" "src/**/*.tsx"',
       { cwd: process.cwd(), encoding: "utf8" },

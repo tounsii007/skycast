@@ -26,6 +26,32 @@ const SEV_ORDER: Record<string, number> = { warning: 3, watch: 2, advisory: 1 };
 const colorFor = (sev: string) => severityColor[sev as keyof typeof severityColor] ?? severityColor.advisory;
 const topColorOf = (ws: PanelWarning[]) => (ws.length ? colorFor([...ws].sort((a, b) => (SEV_ORDER[b.severity] ?? 0) - (SEV_ORDER[a.severity] ?? 0))[0].severity) : severityColor.advisory);
 
+/** One segment of the hydro/all filter. Defined at module scope, not inside the panel: a component
+ *  created during render is a new type on every pass, so React unmounts and remounts the button
+ *  instead of updating it — losing focus mid-interaction on a control that exists to be clicked. */
+function Tab({ id, label, count, mode, setMode, panelColor }: {
+  id: "hydro" | "all";
+  label: string;
+  count: number;
+  mode: "hydro" | "all";
+  setMode: (m: "hydro" | "all") => void;
+  panelColor: string;
+}) {
+  const active = mode === id;
+  return (
+    <button
+      type="button"
+      onClick={() => setMode(id)}
+      aria-pressed={active}
+      className={`rounded-full px-3 py-1 text-[11px] font-semibold transition ${active ? "text-white shadow-sm" : "text-ink-soft hover:text-ink"}`}
+      style={active ? { background: panelColor } : { background: "color-mix(in srgb, currentColor 8%, transparent)" }}
+    >
+      {label}
+      <span className={`ms-1 tnum ${active ? "opacity-90" : "opacity-60"}`}>{count}</span>
+    </button>
+  );
+}
+
 export function OfficialWarningsPanel({
   warnings,
   labels,
@@ -41,22 +67,6 @@ export function OfficialWarningsPanel({
   const shown = mode === "hydro" ? hydro : warnings;
   const panelColor = topColorOf(shown.length ? shown : warnings);
 
-  const Tab = ({ id, label, count }: { id: "hydro" | "all"; label: string; count: number }) => {
-    const active = mode === id;
-    return (
-      <button
-        type="button"
-        onClick={() => setMode(id)}
-        aria-pressed={active}
-        className={`rounded-full px-3 py-1 text-[11px] font-semibold transition ${active ? "text-white shadow-sm" : "text-ink-soft hover:text-ink"}`}
-        style={active ? { background: panelColor } : { background: "color-mix(in srgb, currentColor 8%, transparent)" }}
-      >
-        {label}
-        <span className={`ms-1 tnum ${active ? "opacity-90" : "opacity-60"}`}>{count}</span>
-      </button>
-    );
-  };
-
   return (
     <aside className="rounded-2xl border p-4" role="alert" style={{ borderColor: `${panelColor}55`, background: `${panelColor}12` }}>
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -67,8 +77,8 @@ export function OfficialWarningsPanel({
         {/* Only worth a toggle when the two sets actually differ. */}
         {hydro.length !== warnings.length && (
           <div className="inline-flex items-center gap-1 rounded-full p-0.5" style={{ background: "color-mix(in srgb, currentColor 6%, transparent)" }}>
-            <Tab id="hydro" label={labels.filterHydro} count={hydro.length} />
-            <Tab id="all" label={labels.filterAll} count={warnings.length} />
+            <Tab id="hydro" label={labels.filterHydro} count={hydro.length} mode={mode} setMode={setMode} panelColor={panelColor} />
+            <Tab id="all" label={labels.filterAll} count={warnings.length} mode={mode} setMode={setMode} panelColor={panelColor} />
           </div>
         )}
       </div>

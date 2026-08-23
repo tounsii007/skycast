@@ -10,7 +10,8 @@
 //  • Continent lists span many COUNTRIES — pickDiverse round-robins across countries, not one nation.
 //  • Refresh variety — a random seed is set in an effect AFTER hydration, so the initial client render
 //    still matches the server markup (no hydration mismatch), then it re-picks.
-import { useEffect, useMemo, useState } from "react";
+import { useHydrated } from "@/lib/use-hydrated";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Mountain as MountainIcon, MapPin, Globe2, ChevronRight } from "lucide-react";
 import { Flag } from "@/components/ui/Flag";
@@ -93,11 +94,11 @@ function pickDiverse(items: readonly SuggestItem[], n: number, seed: number | nu
 
 export function MountainSuggestions(props: MountainSuggestionsProps) {
   const { prefix, show } = props;
-  // null on the server + first client render (deterministic); a real seed after mount (variety).
-  const [seed, setSeed] = useState<number | null>(null);
-  useEffect(() => {
-    setSeed(Math.floor(Math.random() * 2 ** 31) || 1);
-  }, []);
+  // null on the server + the hydration render (deterministic); a real seed afterwards (variety).
+  // The seed is drawn once per mount in the initializer, so every render of this visit shuffles the
+  // same way and the memos below stay stable.
+  const [mountSeed] = useState(() => Math.floor(Math.random() * 2 ** 31) || 1);
+  const seed = useHydrated() ? mountSeed : null;
 
   const nearby = useMemo(() => pickPlain(props.nearby, show.nearby, seed), [props.nearby, show.nearby, seed]);
   const country = useMemo(() => pickPlain(props.country, show.country, seed), [props.country, show.country, seed]);

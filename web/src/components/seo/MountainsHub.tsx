@@ -25,6 +25,39 @@ const CONTINENT_KEY: Record<string, string> = {
   Africa: "africa", Oceania: "oceania", Antarctica: "antarctica",
 };
 
+// Both of these are defined at module scope rather than inside the hub. A component created during
+// render is a fresh type on every pass, so React tears the subtree down and rebuilds it instead of
+// updating in place — pure waste here (neither closes over anything but its props), and the kind of
+// thing that only shows up later as lost state or a dropped focus ring.
+
+/** A peak chip: country flag + localized mountain name + a dim meta line (country/elevation). */
+function PeakChip({ href, cc, name, meta }: { href: string; cc: string; name: string; meta: string }) {
+  return (
+    <Link
+      href={href}
+      className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3.5 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30"
+    >
+      <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-veil-strong transition group-hover:ring-brand/30">
+        <Flag code={cc} />
+      </span>
+      <span className="font-medium">{name}</span>
+      <span className="text-ink-dim">· {meta}</span>
+    </Link>
+  );
+}
+
+function SectionHead({ title, note }: { title: string; note?: string }) {
+  return (
+    <>
+      <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
+        <MountainIcon className="size-4" style={{ color: ACCENTS.info }} aria-hidden="true" />
+        {title}
+      </h2>
+      {note && <p className="mb-3 mt-0.5 text-[12px] text-ink-dim">{note}</p>}
+    </>
+  );
+}
+
 export function MountainsHub({ lang }: { lang: PageLang }) {
   const bcp = BCP47[lang];
   const prefix = lang === "en" ? "" : `/${lang}`;
@@ -49,29 +82,6 @@ export function MountainsHub({ lang }: { lang: PageLang }) {
     webPageLd({ path, name: p("hubH1"), description: p("hubMetaDesc"), dateModified: new Date().toISOString(), inLanguage: bcp }),
     faqLd(faqs),
   ]);
-
-  // A peak chip: country flag + localized mountain name + a dim meta line (country/elevation).
-  const PeakChip = ({ href, cc, name, meta }: { href: string; cc: string; name: string; meta: string }) => (
-    <Link
-      href={href}
-      className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3.5 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30"
-    >
-      <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-veil-strong transition group-hover:ring-brand/30">
-        <Flag code={cc} />
-      </span>
-      <span className="font-medium">{name}</span>
-      <span className="text-ink-dim">· {meta}</span>
-    </Link>
-  );
-  const SectionHead = ({ title, note }: { title: string; note?: string }) => (
-    <>
-      <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
-        <MountainIcon className="size-4" style={{ color: ACCENTS.info }} aria-hidden="true" />
-        {title}
-      </h2>
-      {note && <p className="mb-3 mt-0.5 text-[12px] text-ink-dim">{note}</p>}
-    </>
-  );
 
   return (
     <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">

@@ -48,6 +48,21 @@ const SKY_COLOR: Record<SkyClass, string> = {
 const round = (n: number) => Math.round(n);
 const hm = (iso: string | null): string => (iso ? iso.slice(11, 16) : "—");
 
+/** One metric tile. At module scope, not inside the view: a component created during render is a
+ *  new type every pass, so React rebuilds all thirteen tiles instead of updating their text. It
+ *  closes over nothing — every value it shows arrives as a prop. */
+function Tile({ label, value, unit, color, big }: { label: string; value: string; unit?: string; color?: string; big?: boolean }) {
+  return (
+    <div className="metric-tile px-3.5 py-3">
+      <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{label}</div>
+      <div className={`tnum mt-1 font-semibold ${big ? "text-2xl" : "text-base"}`} style={color ? { color } : undefined}>
+        {value}
+        {unit && <span className="ms-1 text-[11px] font-normal text-ink-dim">{unit}</span>}
+      </div>
+    </div>
+  );
+}
+
 export async function SolarWeather({ city, lang, slug }: { city: City; lang: PageLang; slug: string[] }) {
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
@@ -192,16 +207,6 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
     }),
     faqLd(faqs),
   ]);
-
-  const Tile = ({ label, value, unit, color, big }: { label: string; value: string; unit?: string; color?: string; big?: boolean }) => (
-    <div className="metric-tile px-3.5 py-3">
-      <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{label}</div>
-      <div className={`tnum mt-1 font-semibold ${big ? "text-2xl" : "text-base"}`} style={color ? { color } : undefined}>
-        {value}
-        {unit && <span className="ms-1 text-[11px] font-normal text-ink-dim">{unit}</span>}
-      </div>
-    </div>
-  );
 
   // Evergreen, per-place sun geometry (place-sun-geometry.ts) — see city-vertical-context.ts.
   const sunContext = cityVerticalContext("solar", lang as never, city);

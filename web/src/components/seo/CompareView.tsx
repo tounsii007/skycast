@@ -4,7 +4,8 @@
 // English JSON-LD for SEO; this renders the side-by-side comparison in the APP language
 // (useLocale) — labels, verdict, table and FAQ — with unit-aware values. SSR (default
 // 'en') matches the JSON-LD for Googlebot; the user sees their language.
-import { useEffect, useState } from "react";
+import { useHydrated } from "@/lib/use-hydrated";
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { m as motion, useReducedMotion } from "framer-motion";
@@ -256,8 +257,11 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
   // "When to go?" — month-by-month climate comparison. SSR renders a stable month (January) to
   // avoid a hydration mismatch; the client selects the current month on mount.
   const monthT = compareMonth(code);
-  const [selMonth, setSelMonth] = useState(0);
-  useEffect(() => { setSelMonth(new Date().getMonth()); }, []);
+  // `null` = the visitor has not picked a month yet, so show January while hydrating (matching the
+  // server HTML) and the current month once past it. A click pins a real month and stops the swap.
+  const [pickedMonth, setSelMonth] = useState<number | null>(null);
+  const hydrated = useHydrated();
+  const selMonth = pickedMonth ?? (hydrated ? new Date().getMonth() : 0);
   const monthName = (m: number, style: "short" | "long") =>
     new Intl.DateTimeFormat(tag, { month: style, timeZone: "UTC" }).format(new Date(Date.UTC(2024, m, 1)));
   const monthScore = (t: number, p: number) => t - p / 15; // warm + dry = better beach month

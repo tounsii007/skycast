@@ -6,7 +6,8 @@
 // discovering the whole ≤150 pool over time); on mount the client re-shuffles a fresh `count`
 // from the full pool, so the list visibly changes on every page visit. useState(initial) keeps
 // the first client render identical to SSR (no hydration mismatch); the effect swaps afterwards.
-import { useEffect, useState } from "react";
+import { useHydrated } from "@/lib/use-hydrated";
+import { useState } from "react";
 import Link from "next/link";
 import { useLocale } from "@/lib/i18n";
 import { localePath } from "@/lib/seo-url";
@@ -40,11 +41,11 @@ export function HolidayCompareStrip({
   const loc = useLocale();
   const code = lang ?? loc.code;
   const label = compareSuggestLabels(code).holiday;
-  // Start from the SSR sample (matches server HTML), then re-shuffle once after mount.
-  const [items, setItems] = useState<HolidayComparePair[]>(initial);
-  useEffect(() => {
-    setItems(clientSample(pool, count));
-  }, [pool, count]);
+  // Start from the SSR sample (matches server HTML), then re-shuffle once after mount. The shuffle
+  // is drawn in a lazy initializer so Math.random runs once per mount rather than on every render,
+  // and only replaces the SSR sample once hydration is past.
+  const [shuffled] = useState(() => clientSample(pool, count));
+  const items = useHydrated() ? shuffled : initial;
 
   if (items.length === 0) return null;
   return (
