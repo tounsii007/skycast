@@ -1223,4 +1223,7 @@ export const MAJOR_EXONYMS: Record<string, string>[] = [
   { en: "Stuttgart", ar: "شتوتغارت", fa: "اشتوتگارت", el: "Στουτγάρδη", uk: "Штутгарт", bg: "Щутгарт" },
   { en: "Genoa", ar: "جنوة", fa: "جنوا", el: "Γένοβα", uk: "Генуя", bg: "Генуа" },
   { en: "Dresden", ar: "دريسدن", fa: "درسدن", el: "Δρέσδη", uk: "Дрезден", bg: "Дрезден" },
+  /* The region "Region of Murcia" renders through this row: localizedRegion strips the
+     English wrapper and asks the city table, which had no Murcia. */
+  { en: "Murcia", zh: "穆尔西亚", ja: "ムルシア", ko: "무르시아", ar: "مورسية", fa: "مورسیا", el: "Μούρθια", ru: "Мурсия", uk: "Мурсія", bg: "Мурсия" },
 ];
