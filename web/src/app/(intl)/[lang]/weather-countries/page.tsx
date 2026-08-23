@@ -4,7 +4,7 @@ import Link from "next/link";
 import { isSeoLang } from "@/lib/seo/i18n-seo";
 import { CountriesExplorer } from "@/components/seo/CountriesExplorer";
 import { FaqList } from "@/components/seo/FaqList";
-import { countriesHubMetadata, countriesHubLd, countriesTranslated, loadCountries } from "@/lib/seo/countries-hub";
+import { countriesHubMetadata, countriesHubLd, countriesTranslated, countriesSsr, loadCountries } from "@/lib/seo/countries-hub";
 import { countriesHubStrings } from "@/lib/seo/countries-hub-i18n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 
@@ -29,7 +29,7 @@ export default async function LocalizedCountriesPage({ params }: { params: Promi
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: countriesHubLd(seed, countries) }} />
-      <CountriesExplorer countries={countries} temps={temps} lang={seed} />
+      <CountriesExplorer countries={countries} temps={temps} lang={seed} ssr={countriesSsr(countries, seed)} />
       <div className="mt-5">
         <FaqList faqs={s.faq} lang={seed} />
       </div>

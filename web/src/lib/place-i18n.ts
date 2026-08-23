@@ -14,6 +14,7 @@ import { MENA_EXONYMS } from "./place-mena-exonyms";
 import { DEST_EXONYMS } from "./place-dest-exonyms";
 import { MAJOR_EXONYMS } from "./place-major-exonyms";
 import { EU_REGION_EXONYMS } from "./place-region-exonyms";
+import { pinnedRegionName } from "./region-names";
 
 const regionCache = new Map<string, Intl.DisplayNames | null>();
 function regionNames(locale: string): Intl.DisplayNames | null {
@@ -34,6 +35,11 @@ function regionNames(locale: string): Intl.DisplayNames | null {
 export function localizedCountry(code: string | undefined, locale: string, fallback = ""): string {
   const cc = (code || "").trim().toUpperCase();
   if (cc.length !== 2) return fallback;
+  // Pinned first: for four codes Intl.DisplayNames answers differently in Node than in the
+  // browser, which turns every hydrated country label into a #418 and — because the browse
+  // lists SORT by this string — reorders whole grids. See lib/region-names.ts.
+  const pinned = pinnedRegionName(cc, locale);
+  if (pinned) return pinned;
   try {
     const name = regionNames(locale)?.of(cc);
     if (name && name !== cc) return name;

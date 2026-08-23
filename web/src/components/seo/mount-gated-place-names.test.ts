@@ -40,6 +40,10 @@ describe("place names are localized on the server, not behind a mount gate", () 
       "BeachRegionHub.tsx", "BestTimeRegionHub.tsx", "MountainRegionHub.tsx",
       "SkiRegionHub.tsx", "SurfSpotSearch.tsx", "EventsHubView.tsx",
       "CitiesDirectory.tsx", "CountriesExplorer.tsx",
+      // BeachHubView was missing from this list and was the one hub that actually threw:
+      // measured live on 2026-08-23, /vi/beach-weather logged React #418 on its country chips.
+      // It localizes on the server like the others; it just never marked the text.
+      "BeachHubView.tsx",
     ]) {
       const src = readFileSync(join(SEO_DIR, f), "utf8");
       expect(src, `${f} no longer localizes country names`).toMatch(/localizedCountry\(/);

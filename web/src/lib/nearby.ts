@@ -10,6 +10,7 @@ import { isDistrict, sliceNearby, type NearbyCandidate } from "./nearby-slice";
 // slices the result with lib/nearby-slice (which carries no dataset). The cheap
 // slice helpers are re-exported here so server callers + tests keep one import.
 export { isDistrict, sliceNearby, type NearbyCandidate };
+import { pinnedEnglishRegionName } from "@/lib/region-names";
 
 // 2-letter country code → English name, cached. The travel card localises the
 // country from the code at render time (localizedCountry), so this only seeds a
@@ -27,11 +28,15 @@ const codeToCountry = (() => {
     const key = (cc || "").toUpperCase();
     const hit = cache.get(key);
     if (hit !== undefined) return hit;
-    let name = key;
-    try {
-      name = names?.of(key) ?? key;
-    } catch {
-      name = key;
+    // Pinned for the four codes Node and the browser spell differently — this value is
+    // stored on the active place and slugged into links (lib/region-names.ts).
+    let name = pinnedEnglishRegionName(key) ?? key;
+    if (name === key) {
+      try {
+        name = names?.of(key) ?? key;
+      } catch {
+        name = key;
+      }
     }
     cache.set(key, name);
     return name;

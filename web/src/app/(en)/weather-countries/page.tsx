@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CountriesExplorer } from "@/components/seo/CountriesExplorer";
 import { FaqList } from "@/components/seo/FaqList";
-import { countriesHubMetadata, countriesHubLd, loadCountries } from "@/lib/seo/countries-hub";
+import { countriesHubMetadata, countriesHubLd, countriesSsr, loadCountries } from "@/lib/seo/countries-hub";
 import { countriesHubStrings } from "@/lib/seo/countries-hub-i18n";
 
 // 30 min so the per-country temperatures stay reasonably live (they are fetched on each
@@ -23,7 +23,7 @@ export default async function CountriesPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: countriesHubLd("en", countries) }} />
-      <CountriesExplorer countries={countries} temps={temps} />
+      <CountriesExplorer countries={countries} temps={temps} ssr={countriesSsr(countries, "en")} />
       <div className="mt-5">
         <FaqList faqs={s.faq} lang="en" />
       </div>

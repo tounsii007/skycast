@@ -16,6 +16,7 @@ import { useRouteDict } from "@/components/i18n/RouteDictProvider";
 import { useLocation } from "@/lib/location-context";
 import { inRegion, type TravelRegion } from "@/lib/travel";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { pinnedEnglishRegionName } from "@/lib/region-names";
 import { slugify, countrySlugFromCode } from "@/lib/slug";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { seoDict, SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
@@ -442,11 +443,12 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
 }
 
 // English country-name fallback for SSR + the first client paint (before localizedCountry
-// takes over on mount). Uses Intl.DisplayNames in English — deterministic across Node/browser
-// for these well-known countries, so no hydration mismatch for the directory's roster.
+// takes over on mount). Intl.DisplayNames is NOT runtime-independent — this comment used to
+// claim it was — so the four codes Node and the browser spell differently come from the pin
+// table first (lib/region-names.ts) and only the rest from ICU.
 const enNames: Intl.DisplayNames | null = (() => {
   try { return new Intl.DisplayNames(["en"], { type: "region" }); } catch { return null; }
 })();
 function ccNameFallback(cc: string): string {
-  return enNames?.of(cc.toUpperCase()) ?? cc;
+  return pinnedEnglishRegionName(cc) ?? enNames?.of(cc.toUpperCase()) ?? cc;
 }

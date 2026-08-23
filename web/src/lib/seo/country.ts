@@ -1,6 +1,7 @@
 // Pure, dataset-free country helpers (Intl + slugify only). Importable anywhere WITHOUT
 // pulling in a place dataset or a DB client. Server-safe and client-safe (no data).
 import { slugify } from "@/lib/slug";
+import { pinnedEnglishRegionName } from "@/lib/region-names";
 
 // `fallback: "code"` → an unassigned-but-valid code (e.g. "ZZ") returns the code itself,
 // not the localized "Unknown Region" (which would slug to a nonsense "unknown-region").
@@ -17,6 +18,9 @@ export function countryName(cc: string): string {
   // `.of()` throws a RangeError for a malformed subtag (empty / wrong length), which the
   // `?? cc` fallback can't catch — guard it so the helper never throws (its whole point is
   // to degrade to the raw code).
+  // Four codes are pinned so Node and the browser agree — see lib/region-names.ts.
+  const pinned = pinnedEnglishRegionName(cc);
+  if (pinned) return pinned;
   try {
     return enRegion?.of(cc.toUpperCase()) ?? cc;
   } catch {

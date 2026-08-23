@@ -15,6 +15,7 @@ import { useLocation } from "@/lib/location-context";
 import { inRegion, type TravelRegion } from "@/lib/travel";
 import { fmtTemp } from "@/lib/units";
 import { localizedCountry } from "@/lib/place-i18n";
+import type { CountriesSsr } from "@/lib/seo/countries-hub";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 import { Flag } from "@/components/ui/Flag";
@@ -86,7 +87,7 @@ const COUNTRIES_CACHE_KEY = "countries:snapshot:v1";
 // `lang` (optional): passed by the localized /<lang>/weather-countries route so the SSR H1, intro
 // and breadcrumb render in the route language — useLocale() returns "en" during SSR, so without it
 // a crawler saw an English hub under a localized hreflang. The un-prefixed route omits it.
-export function CountriesExplorer({ countries, temps, lang }: { countries: Country[]; temps?: Record<string, Temp>; lang?: string }) {
+export function CountriesExplorer({ countries, temps, lang, ssr }: { countries: Country[]; temps?: Record<string, Temp>; lang?: string; ssr?: CountriesSsr }) {
   const loc = useLocale();
   const tRoute = useRouteDict();
   const code = lang ?? loc.code;
@@ -139,9 +140,20 @@ export function CountriesExplorer({ countries, temps, lang }: { countries: Count
     });
     return () => cancelAnimationFrame(frame);
   }, []);
+  // `ssr` carries the labels AND the alphabetical order the SERVER produced (countries-hub#
+  // countriesSsr). Reuse them verbatim while the grid still shows that language — which is
+  // exactly the SSR + hydration window — so the two renders agree by construction instead of
+  // depending on the visitor's ICU matching Node's. It does not match: see countriesSsr.
+  // Once the visitor switches the app language `code` moves off `ssr.lang`, we localize and
+  // collate locally again, and that happens after mount where hydration cannot be harmed.
+  const ssrAuthoritative = ssr && code === ssr.lang ? ssr : null;
   const localized = useMemo(
-    () => countries.map((c) => ({ ...c, label: localizedCountry(c.cc, code, c.name) })),
-    [countries, code],
+    () =>
+      countries.map((c) => ({
+        ...c,
+        label: ssrAuthoritative?.labels[c.cc] ?? localizedCountry(c.cc, code, c.name),
+      })),
+    [countries, code, ssrAuthoritative],
   );
 
   const q = query.trim().toLowerCase();
@@ -164,6 +176,11 @@ export function CountriesExplorer({ countries, temps, lang }: { countries: Count
       if (ga !== gb) return ga - gb;
       if (seed === 0) {
         if (ga === 0) return (POP_RANK.get(a.cc) ?? 999) - (POP_RANK.get(b.cc) ?? 999);
+        // Server rank, not localeCompare: collation is ICU data and diverges the same way the
+        // names do. `seed === 0` IS the pre-hydration render, so this branch is the one that
+        // has to agree byte for byte.
+        const rank = ssrAuthoritative?.order;
+        if (rank) return (rank[a.cc] ?? 1e9) - (rank[b.cc] ?? 1e9);
         return a.label.localeCompare(b.label, tag);
       }
       return shuffleKey(a.cc, seed) - shuffleKey(b.cc, seed);
@@ -176,7 +193,7 @@ export function CountriesExplorer({ countries, temps, lang }: { countries: Count
       sorted.splice(Math.floor(sorted.length / 2), 0, il);
     }
     return sorted;
-  }, [localized, region, q, searching, tag, seed]);
+  }, [localized, region, q, searching, tag, seed, ssrAuthoritative]);
 
   // Optional explicit sort (A–Z / warmest) — same affordance as the city list. When set it
   // overrides the curated popular/centered browse order; off → the default order (Israel

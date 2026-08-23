@@ -13,17 +13,8 @@ import { MapPin, ArrowRight } from "lucide-react";
 import { useLocation, PLACE_KEY } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { SEO_LANGS } from "@/lib/seo/i18n-seo";
-import { slugify } from "@/lib/slug";
+import { countrySlugFromCode, slugify } from "@/lib/slug";
 import type { GeoPlace } from "@/lib/types";
-
-function countrySlugOf(cc: string): string {
-  try {
-    const en = new Intl.DisplayNames(["en"], { type: "region" }).of((cc || "").toUpperCase());
-    return en ? slugify(en) : "";
-  } catch {
-    return "";
-  }
-}
 
 export function LocalCityCta({ kind, labelKey }: { kind: "pollen" | "air-quality" | "flood-risk" | "river-weather"; labelKey: string }) {
   const { place } = useLocation();
@@ -40,7 +31,7 @@ export function LocalCityCta({ kind, labelKey }: { kind: "pollen" | "air-quality
         /* use context place */
       }
       const prefix = (SEO_LANGS as readonly string[]).includes(code) ? `/${code}` : "";
-      const country = countrySlugOf(p.countryCode) || slugify(p.country || "");
+      const country = countrySlugFromCode(p.countryCode) || slugify(p.country || "");
       const city = slugify(p.name || "");
       if (country && city) setTarget({ href: `${prefix}/${kind}/${country}/${city}`, name: p.name });
     });

@@ -1,3 +1,5 @@
+import { pinnedEnglishRegionName } from "./region-names";
+
 /**
  * Latin letters that are ATOMIC glyphs, not a base letter plus a combining mark.
  *
@@ -55,6 +57,11 @@ export function slugify(s: string): string {
  *  countrySlug() (slugify of the Intl 'en' region name), so client-built routes
  *  (compare tokens, location redirects) resolve to the same SEO paths. */
 export function countrySlugFromCode(cc: string): string {
+  // Four codes are pinned because Node and the browser spell them differently — and this
+  // function builds URLs, so the two runtimes disagreeing means the client rewrites a link
+  // the server already served. See lib/region-names.ts.
+  const pinned = pinnedEnglishRegionName(cc);
+  if (pinned) return slugify(pinned);
   try {
     const en = new Intl.DisplayNames(["en"], { type: "region" }).of((cc || "").toUpperCase());
     return en ? slugify(en) : "";

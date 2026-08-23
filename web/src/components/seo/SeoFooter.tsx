@@ -92,7 +92,12 @@ function Column({ title, children, wide = false }: { title: string; children: Re
 const FootLink = ({ href, label }: { href: string; label: string }) => (
   <li>
     {/* Subtle slide-on-hover for a modern footer feel (transform-only, no layout shift). */}
-    <Link href={href} className="inline-block text-ink-soft transition duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{label}</Link>
+    {/* The label is SERVER-authoritative. The country column runs it through localizedCountry,
+        i.e. through Intl.DisplayNames, and a browser that ships no region data for the route
+        language answers in English where the server answered natively — measured on /is/, where
+        Electron has no Icelandic ICU at all and repainted "Bandaríkin" to "United States". The
+        served text is the localized one crawlers index, so keep it and skip the check. */}
+    <Link suppressHydrationWarning href={href} className="inline-block text-ink-soft transition duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{label}</Link>
   </li>
 );
 

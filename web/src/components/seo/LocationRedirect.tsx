@@ -12,20 +12,8 @@ import { useRouter } from "next/navigation";
 import { useLocation, PLACE_KEY } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { SEO_LANGS } from "@/lib/seo/i18n-seo";
-import { slugify } from "@/lib/slug";
+import { countrySlugFromCode, slugify } from "@/lib/slug";
 import type { GeoPlace } from "@/lib/types";
-
-// English country slug from an ISO-2 code — MUST match the server's countrySlug(), which
-// slugifies the Intl 'en' region name. Derive it from the code, NOT place.country: that
-// display name may already be localized ("Deutschland"), which would 404 the SEO route.
-function countrySlugOf(cc: string): string {
-  try {
-    const en = new Intl.DisplayNames(["en"], { type: "region" }).of((cc || "").toUpperCase());
-    return en ? slugify(en) : "";
-  } catch {
-    return "";
-  }
-}
 
 // The redirect shell is a real page for the moment it is on screen (and for anyone whose
 // redirect is slow or blocked), so it needs a heading naming what is being opened — it used
@@ -55,7 +43,7 @@ export function LocationRedirect({ kind }: { kind: "air-quality" | "pollen" | "b
       /* use context place */
     }
     const prefix = (SEO_LANGS as readonly string[]).includes(code) ? `/${code}` : "";
-    const country = countrySlugOf(p.countryCode) || slugify(p.country || "");
+    const country = countrySlugFromCode(p.countryCode) || slugify(p.country || "");
     const city = slugify(p.name || "");
     const target =
       kind === "best-weather"

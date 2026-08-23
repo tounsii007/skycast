@@ -9,6 +9,7 @@
 // Kept dependency-free (only lib/slug) so it can be imported by both server modules without
 // pulling the heavy places dataset, and without a circular import between them.
 import { slugify } from "@/lib/slug";
+import { pinnedEnglishRegionName } from "@/lib/region-names";
 
 // CLDR keeps deprecated region codes whose English name equals a still-assigned country's, so they
 // slugify identically: DD (East Germany) → "germany" like DE, ZR (Zaire) → "congo-kinshasa" like CD,
@@ -34,9 +35,11 @@ const SLUG_TO_CCS: Map<string, string[]> = (() => {
     for (let a = 65; a <= 90; a++) {
       for (let b = 65; b <= 90; b++) {
         const cc = String.fromCharCode(a) + String.fromCharCode(b);
-        let name: string | undefined;
+        // The four pinned codes first, so the reverse map keys off exactly the slug
+        // countrySlugFromCode() produces (lib/region-names.ts).
+        let name: string | undefined = pinnedEnglishRegionName(cc);
         try {
-          name = names.of(cc);
+          name ??= names.of(cc);
         } catch {
           name = undefined;
         }

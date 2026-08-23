@@ -4,6 +4,7 @@
 // that only needs formatting (not resolution/ranking) stays lean. lib/seo/locations.ts re-exports
 // these so existing imports keep working while callers are migrated off it. Client-safe deps only.
 import { slugify, countrySlugFromCode } from "@/lib/slug";
+import { pinnedEnglishRegionName } from "@/lib/region-names";
 import type { City } from "@/lib/world-cities";
 
 const enRegion: Intl.DisplayNames | null = (() => {
@@ -16,7 +17,8 @@ const enRegion: Intl.DisplayNames | null = (() => {
 
 /** Stable ENGLISH country name from an ISO-3166 alpha-2 code (for slugs/SEO). */
 export function countryName(cc: string): string {
-  return enRegion?.of(cc.toUpperCase()) ?? cc;
+  // Pinned for the four codes Node and the browser spell differently (lib/region-names.ts).
+  return pinnedEnglishRegionName(cc) ?? enRegion?.of(cc.toUpperCase()) ?? cc;
 }
 
 /** Canonical country slug for an ISO-2 code (slugify of the English name). */
