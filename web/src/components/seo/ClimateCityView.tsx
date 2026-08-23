@@ -82,7 +82,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
     const fbLd = jsonLdScript([
       trailLd([{ name: p("climate.city.home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: p("climate.city.crumb"), url: `${prefix}/climate/${cSlug}` }]),
       placeLd(city, prefix),
-      webPageLd({ path: `${prefix}/climate/${cSlug}`, name: `${city.name} Climate`, dateModified: new Date().toISOString(), inLanguage: bcp }),
+      webPageLd({ path: `${prefix}/climate/${cSlug}`, name: p("climate.city.h1", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     ]);
     return (
       <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
@@ -202,7 +202,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
   const ld = jsonLdScript([
     trailLd([{ name: p("climate.city.home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: p("climate.city.crumb"), url: `${prefix}/climate/${cSlug}` }]),
     placeLd(city, prefix),
-    webPageLd({ path: `${prefix}/climate/${cSlug}`, name: `${city.name} Climate`, dateModified: new Date().toISOString(), inLanguage: bcp }),
+    webPageLd({ path: `${prefix}/climate/${cSlug}`, name: p("climate.city.h1", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     datasetLd({
       name: `${city.name} climate normals — monthly temperature & precipitation`,
       description: `Monthly average temperature and precipitation for ${city.name}, ${countryName(city.countryCode)}, derived from the last 10 years of ERA5 reanalysis climate data.`,

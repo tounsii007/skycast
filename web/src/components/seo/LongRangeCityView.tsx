@@ -89,7 +89,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
     const fbLd = jsonLdScript([
       trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: s("crumb"), url: path }]),
       placeLd(city, prefix),
-      webPageLd({ path, name: `${city.name} Long-Range Forecast`, dateModified: new Date().toISOString(), inLanguage: bcp }),
+      webPageLd({ path, name: s("fallbackH1", { city: cityLoc }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     ]);
     return (
       <div dir={rtl ? "rtl" : "ltr"} className="pb-6">
@@ -131,7 +131,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   const ld = jsonLdScript([
     trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: s("crumb"), url: path }]),
     placeLd(city, prefix),
-    webPageLd({ path, name: `${city.name} Long-Range Forecast`, dateModified: new Date().toISOString(), inLanguage: bcp }),
+    webPageLd({ path, name: s("h1", { city: cityLoc }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     faqLd(faqs),
   ]);
 

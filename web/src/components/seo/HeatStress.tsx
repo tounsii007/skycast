@@ -143,7 +143,7 @@ export async function HeatStress({ city, lang, slug }: { city: City; lang: PageL
       { name: p("breadcrumb"), url: path },
     ]),
     placeLd(city, prefix),
-    webPageLd({ path, name: p("h1", { city: cityLabel, country: countryName(city.countryCode) }), dateModified: updatedIso, inLanguage: bcp }),
+    webPageLd({ path, name: p("h1", { city: cityLabel, country }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
       name: `${city.name} heat stress — apparent temperature, wet-bulb & heat-stress level`,
       description: `Heat-stress forecast for ${city.name}, ${countryName(city.countryCode)} from the Open-Meteo model: apparent ("feels-like") temperature, wet-bulb temperature, relative humidity and a WBGT-near heat-stress level, with an hourly timeline and a 5-day outlook.`,

@@ -162,7 +162,7 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
           ],
     ),
     placeLd(city, prefix),
-    webPageLd({ path: basePath, name: river ? pv("h1River", { river: cityName }) : pv("h1", { city: city.name, country: countryName(city.countryCode) }), dateModified: updatedIso, inLanguage: bcp }),
+    webPageLd({ path: basePath, name: river ? pv("h1River", { river: cityName }) : pv("h1", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
       name: `${city.name} river discharge — GloFAS current level, ensemble forecast & climatology`,
       description: `Simulated river discharge for ${city.name}, ${countryName(city.countryCode)} from the GloFAS model via Open-Meteo: current level, deviation from the seasonal normal, 7/30/90-day trend, the ensemble forecast spread and the ${data.climoStartYear}–${data.climoEndYear} monthly climatology and flood return levels.`,

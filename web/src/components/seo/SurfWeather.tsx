@@ -111,7 +111,7 @@ export async function SurfWeather({ city, lang, slug }: { city: City; lang: Page
       { name: p("breadcrumb"), url: path },
     ]),
     placeLd(city, prefix),
-    webPageLd({ path, name: p("h1", { city: cityLabel, country: countryName(city.countryCode) }), dateModified: updatedIso, inLanguage: bcp }),
+    webPageLd({ path, name: p("h1", { city: cityLabel, country }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
       name: `${city.name} surf forecast — wave height, swell & sea temperature`,
       description: `Surf and marine sea-state for ${city.name}, ${countryName(city.countryCode)} from the Open-Meteo marine model: significant wave height and period, swell versus wind-wave, wave direction and sea-surface temperature, plus a 5-day wave outlook.`,

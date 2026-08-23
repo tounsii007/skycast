@@ -78,7 +78,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
     const fbLd = jsonLdScript([
       trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: s("crumb"), url: histPrefixPath }]),
       placeLd(city, prefix),
-      webPageLd({ path: histPrefixPath, name: `${city.name} Weather History`, dateModified: new Date().toISOString(), inLanguage: bcp }),
+      webPageLd({ path: histPrefixPath, name: s("fallbackH1", { city: cityLoc }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     ]);
     return (
       <div dir={rtl ? "rtl" : "ltr"} className="pb-6">
@@ -138,7 +138,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
   const ld = jsonLdScript([
     trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: s("crumb"), url: histPrefixPath }]),
     placeLd(city, prefix),
-    webPageLd({ path: histPrefixPath, name: `${city.name} Weather History`, dateModified: new Date().toISOString(), inLanguage: bcp }),
+    webPageLd({ path: histPrefixPath, name: s("h1", { city: cityLoc }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     datasetLd({
       name: `${city.name} weather history — monthly & daily highs, lows and rainfall`,
       description: headline,

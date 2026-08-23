@@ -460,7 +460,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     placeLd(city, weatherPrefix),
     webPageLd({
       path: `${weatherPrefix}${cityPath(city)}`,
-      name: `${city.name} Weather Forecast`,
+      name: t.h1(cityLabel, countryLoc),
       dateModified: updatedIso,
       inLanguage: bcp,
       // The headline + lead paragraph carry data-speakable → voice assistants can read

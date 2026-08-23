@@ -178,7 +178,7 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
       { name: ps(lang, "solar.breadcrumb"), url: path },
     ]),
     placeLd(city, prefix),
-    webPageLd({ path, name: `${city.name} Solar Forecast`, dateModified: updatedIso, inLanguage: bcp }),
+    webPageLd({ path, name: ps(lang, "solar.h1", { city: cityLabel, country }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
       name: `${city.name} solar irradiance & PV yield forecast`,
       description: `Live solar irradiance (GHI, DNI, diffuse and plane-of-array) and modelled PV yield per kWp for ${city.name}, ${country}, with cloud losses, the best self-consumption window and a 7-day production outlook.`,

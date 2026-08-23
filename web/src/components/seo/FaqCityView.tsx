@@ -66,7 +66,7 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
     const fbLd = jsonLdScript([
       trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: s("crumb"), url: faqPath }]),
       placeLd(city, prefix),
-      webPageLd({ path: faqPath, name: `${city.name} Weather FAQ`, dateModified: new Date().toISOString(), inLanguage: bcp }),
+      webPageLd({ path: faqPath, name: s("fallbackH1", { city: cityLoc }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     ]);
     return (
       <div dir={rtl ? "rtl" : "ltr"} className="pb-6">
@@ -84,7 +84,7 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
   const ld = jsonLdScript([
     trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: s("crumb"), url: faqPath }]),
     placeLd(city, prefix),
-    webPageLd({ path: faqPath, name: `${city.name} Weather FAQ`, dateModified: new Date().toISOString(), inLanguage: bcp }),
+    webPageLd({ path: faqPath, name: s("h1", { city: cityLoc }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     faqLd(faqs),
   ]);
 
