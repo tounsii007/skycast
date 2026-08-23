@@ -327,6 +327,10 @@ export async function EventPageBody({ slug, lang }: { slug: string; lang: PageLa
     organizer: e.organizer,
     image: { url: eventOgImageUrl(e, edition, lang, name, lCity, lCountry, dates), width: 1200, height: 630 },
     webPageName: interp(m.crumbTpl, { name }),
+    // The WebPage node says what the PAGE is, and the page's own meta description already says
+    // it in this language — the same string, from the same template, rather than a second one
+    // that could drift away from what the SERP shows.
+    webPageDescription: interp(m.descTpl, fp),
     inLanguage: BCP47[lang],
     dateModified: nowIso,
     breadcrumb: [
@@ -470,6 +474,7 @@ async function OktoberfestPage({ lang }: { lang: PageLang }) {
     lon,
     image: { url: ogImage, width: 1200, height: 630 },
     webPageName: interp(m.crumbTpl, { name }),
+    webPageDescription: description,
     inLanguage: tag,
     dateModified: nowIso,
     breadcrumb: [

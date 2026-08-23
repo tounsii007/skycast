@@ -94,15 +94,25 @@ describe("JSON-LD labels on localized surfaces are localized", () => {
   // The other half of the same problem: a field that is simply never filled. webPageLd has
   // taken an optional description since it was written and 55 of 58 call sites skipped it,
   // on pages whose localized description was sitting in the same function.
-  it("every webPageLd call states what the page is about", () => {
+  //
+  // eventGraphLd builds its own WebPage node with its own optional `webPageDescription`, which
+  // is why gating webPageLd alone missed it: both /event-weather call sites skipped the field
+  // and 722 built pages shipped a WebPage node that said nothing about the page. A builder that
+  // emits a WebPage belongs in this list the day it is written.
+  const WEBPAGE_BUILDERS: Array<[fn: string, field: string]> = [
+    ["webPageLd", "description"],
+    ["eventGraphLd", "webPageDescription"],
+  ];
+
+  it.each(WEBPAGE_BUILDERS)("every %s call states what the page is about", (fn, field) => {
     const bare: string[] = [];
     for (const file of files) {
       const src = readFileSync(file, "utf8");
-      for (const call of callsOf(src, "webPageLd")) {
-        if (!call.includes("description")) bare.push(relative(ROOT, file).split(sep).join("/"));
+      for (const call of callsOf(src, fn)) {
+        if (!call.includes(field)) bare.push(relative(ROOT, file).split(sep).join("/"));
       }
     }
-    expect(bare, "webPageLd without a description: " + bare.join(", ")).toEqual([]);
+    expect(bare, `${fn} without a ${field}: ` + bare.join(", ")).toEqual([]);
   });
 
   it.each(BUILDERS)("%s call sites pass no English-only name", (fn) => {
