@@ -2,7 +2,8 @@
 
 // Reusable regional beach sub-hub (top beaches in a continent or a country). Client component so
 // the list is searchable. The server route passes the quality-gated beach seeds + the localized
-// region name. Beach names localize deterministically (localizedCity map); the COUNTRY name uses
+// region name. Beach names localize deterministically (beach-names-l10n, then the localizedCity
+// map); the COUNTRY name uses
 // Intl.DisplayNames (Node↔browser ICU differs) so it renders the static English name on SSR + the
 // first client paint and localizes after mount — no hydration mismatch.
 import { useMemo, useState } from "react";
@@ -13,6 +14,7 @@ import { Flag } from "@/components/ui/Flag";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { seoDict, isRtlLang, BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { localizedBeachName } from "@/lib/seo/beach-names-l10n";
 import { fmtNum } from "@/lib/units";
 import { regionHubLd } from "@/lib/seo/jsonld";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -64,7 +66,7 @@ export function BeachRegionHub({
     () =>
       beaches.map((b) => ({
         ...b,
-        label: localizedCity(b.name, lang),
+        label: localizedBeachName(b.slug, localizedCity(b.name, lang), lang),
         countryLabel: localizedCountry(b.cc, lang, b.country),
       })),
     [beaches, lang],
@@ -88,7 +90,7 @@ export function BeachRegionHub({
     hubUrl: `${prefix}/beach-weather`,
     regionName,
     listName: tv("beach.regionH1", { region: regionName }),
-    items: beaches.map((b) => ({ name: localizedCity(b.name, lang), url: `${prefix}/beach-weather/${b.slug}` })),
+    items: beaches.map((b) => ({ name: localizedBeachName(b.slug, localizedCity(b.name, lang), lang), url: `${prefix}/beach-weather/${b.slug}` })),
     faqs,
   });
 

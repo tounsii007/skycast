@@ -1,0 +1,76 @@
+import { describe, it, expect } from "vitest";
+import { BEACH_NAMES, localizedBeachName } from "./beach-names-l10n";
+import { curatedSlug } from "./curated";
+import { BEACHES } from "@/lib/travel-data";
+import { localizedCity } from "@/lib/place-i18n";
+
+const NON_LATIN = ["zh", "ja", "ko", "ar", "fa", "el", "ru", "uk", "bg"] as const;
+const SLUGS = new Set(BEACHES.map((b) => curatedSlug(b.name)));
+
+// 2,291 of the 2,405 curated beaches had no rendering in ANY non-Latin script. That is too large
+// to land in one change, so the table fills region by region and this file is a RATCHET rather
+// than a completeness gate: rows that exist must be complete and correct, and the covered count
+// may only ever grow. Raise MIN_COVERED with each region block; when it reaches BEACHES.length,
+// swap the ratchet for the same "every beach has a row" assertion the surf and ski tables use.
+const MIN_COVERED = 333; // 4a: Mediterranean + Iberia + Adriatic
+
+describe("beach-names-l10n coverage", () => {
+  it("covers at least the regions landed so far, and never regresses", () => {
+    expect(Object.keys(BEACH_NAMES).length).toBeGreaterThanOrEqual(MIN_COVERED);
+  });
+
+  it("has no orphaned row — every key is a real beach slug", () => {
+    const orphans = Object.keys(BEACH_NAMES).filter((s) => !SLUGS.has(s));
+    expect(orphans, `row for a beach that does not exist: ${orphans.slice(0, 5)}`).toEqual([]);
+  });
+
+  it("every row that exists is complete in all nine non-Latin scripts", () => {
+    for (const [slug, row] of Object.entries(BEACH_NAMES)) {
+      const missing = NON_LATIN.filter((l) => !row[l]);
+      expect(missing, `${slug} missing ${missing.join(",")}`).toEqual([]);
+    }
+  });
+
+  it("no value is left as plain ASCII — an untranslated row hiding in plain sight", () => {
+    for (const [slug, row] of Object.entries(BEACH_NAMES)) {
+      for (const lang of NON_LATIN) {
+        const v = row[lang]!;
+        expect(/^[\x20-\x7E]+$/.test(v), `${slug} [${lang}] is still Latin: ${v}`).toBe(false);
+      }
+    }
+  });
+
+  it("never contradicts a curated city exonym for the same place", () => {
+    // This table sits ABOVE localizedCity() in the fallback chain, so a divergent value would make
+    // one place read two different ways depending on which view rendered it.
+    for (const b of BEACHES) {
+      const slug = curatedSlug(b.name);
+      for (const lang of NON_LATIN) {
+        const city = localizedCity(b.name, lang);
+        const mine = BEACH_NAMES[slug]?.[lang];
+        if (city !== b.name && mine) expect(mine, `${slug} [${lang}]`).toBe(city);
+      }
+    }
+  });
+
+  it("no value carries a raw ASCII double-quote (breaks the JSON-LD it feeds)", () => {
+    for (const row of Object.values(BEACH_NAMES)) {
+      for (const v of Object.values(row)) expect(v.includes('"')).toBe(false);
+    }
+  });
+
+  it("resolves the beach name, and falls back to what the caller resolved", () => {
+    expect(localizedBeachName("amalfi", "Amalfi", "zh")).toBe("阿马尔菲");
+    expect(localizedBeachName("cannes", "Cannes", "ru")).toBe("Канны");
+    // Greek beaches carry the NATIVE Greek spelling, not a transliteration of the English.
+    expect(localizedBeachName("zakynthos", "Zakynthos", "el")).toBe("Ζάκυνθος");
+    expect(localizedBeachName("navagio-beach", "Navagio Beach", "el")).toBe("Ναυάγιο");
+    // A beach not yet covered by a region block falls through to the caller's value.
+    expect(localizedBeachName("no-such-beach", "Fallback", "ru")).toBe("Fallback");
+  });
+
+  it("leaves Latin-script languages on the caller's value (no row consulted)", () => {
+    expect(localizedBeachName("amalfi", "Amalfi", "de")).toBe("Amalfi");
+    expect(localizedBeachName("cannes", "Cannes", "en")).toBe("Cannes");
+  });
+});

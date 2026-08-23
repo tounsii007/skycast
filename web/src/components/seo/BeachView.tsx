@@ -21,6 +21,7 @@ import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { trailLd, faqLd, geoPlaceLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { localizedBeachName } from "@/lib/seo/beach-names-l10n";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
@@ -65,7 +66,8 @@ export async function beachMetadata(slug: string, lang: string): Promise<Metadat
   // index (self-heals on the next revalidation). Reuses the SAME getForecastCached the render
   // awaits (React-cache shared per request → no extra upstream fetch).
   const fcAvailable = hasForecastData(await getForecastCached(r.lat, r.lon, await timezoneForCoords(r.lat, r.lon)));
-  const metaName = localizedCity(r.name, lang);
+  // The beach table wins over the city exonym; both fall back to the English name.
+  const metaName = localizedBeachName(slug, localizedCity(r.name, lang), lang as never);
   const title = t("metaTitle", { name: metaName });
   const baseDesc = t("metaDesc", { name: metaName, country: localizedCountry(r.countryCode, lang, r.country) });
   // Prepend the curated per-beach characterisation so every beach's meta description carries a
@@ -77,7 +79,7 @@ export async function beachMetadata(slug: string, lang: string): Promise<Metadat
   const enPath = `/beach-weather/${curatedSlug(r.name)}`;
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const ogLocale = OG_LOCALE[(translated ? lang : "en") as PageLang];
-  const images = ogCityImage(localizedCity(r.name, lang), localizedCountry(r.countryCode, lang, r.country), lang, title, { kind: "beach", cc: r.countryCode });
+  const images = ogCityImage(metaName, localizedCountry(r.countryCode, lang, r.country), lang, title, { kind: "beach", cc: r.countryCode });
   return {
     ...(fcAvailable ? {} : { robots: { index: false, follow: true } as const }),
     title,
@@ -102,7 +104,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   const holidayPool = await holidayComparePool();
   const holidayInitial = sampleHolidayCompare(holidayPool, 20, isrRotationSeed());
   // Localized display name/country (r stays English for slug + nearby-list matching).
-  const name = localizedCity(r.name, lang);
+  const name = localizedBeachName(slug, localizedCity(r.name, lang), lang as never);
   const country = localizedCountry(r.countryCode, lang, r.country);
 
   const [fcRes, marRes, marHRes] = await Promise.allSettled([getForecastCached(r.lat, r.lon, await timezoneForCoords(r.lat, r.lon)), getMarineDirect(r.lat, r.lon), getMarineHourly(r.lat, r.lon)]);

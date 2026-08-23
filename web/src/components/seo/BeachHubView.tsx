@@ -12,6 +12,7 @@ import Link from "next/link";
 import { ArrowUpRight, Search, Waves } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { localizedBeachName } from "@/lib/seo/beach-names-l10n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { seoDict, isRtlLang, SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { continentAccent } from "@/lib/seo/continent-accent";
@@ -61,7 +62,7 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
   const byCountry = new Map<string, { cc: string; country: string; items: Array<{ name: string; slug: string }> }>();
   for (const p of places) {
     const g = byCountry.get(p.cc) ?? { cc: p.cc, country: localizedCountry(p.cc, loc, p.country), items: [] };
-    g.items.push({ name: localizedCity(p.name, loc), slug: p.slug });
+    g.items.push({ name: localizedBeachName(p.slug, localizedCity(p.name, loc), loc as never), slug: p.slug });
     byCountry.set(p.cc, g);
   }
   const groups = [...byCountry.values()].sort((a, b) => a.country.localeCompare(b.country, localeTag));
