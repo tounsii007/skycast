@@ -232,11 +232,11 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
     // CAMS-Europe the page is noindexed, so no empty dataset is ever claimed).
     ...(hasData
       ? [datasetLd({
-          name: `${city.name} pollen forecast — daily allergen levels`,
-          description: `Multi-day pollen forecast for ${city.name}, ${country}: grass, birch, alder, mugwort, ragweed and olive pollen concentrations with allergy risk levels, from the CAMS European air-quality model.`,
+          name: ps(lang, "pollen.metaTitle", { city: cityLabel }),
+          description: ps(lang, "pollen.metaDesc", { city: cityName, country }),
           path: `${prefix}/pollen/${slug.join("/")}`,
           temporalCoverage: `${updatedIso}/${new Date(Date.parse(updatedIso) + 4 * 864e5).toISOString()}`,
-          spatialPlace: `${city.name}, ${country}`,
+          spatialPlace: `${cityName}, ${country}`,
           variables: ["Grass pollen (grains/m³)", "Birch pollen (grains/m³)", "Alder pollen (grains/m³)", "Mugwort pollen (grains/m³)", "Ragweed pollen (grains/m³)", "Olive pollen (grains/m³)", "Pollen risk level"],
           dateModified: updatedIso,
           inLanguage: BCP47[lang],

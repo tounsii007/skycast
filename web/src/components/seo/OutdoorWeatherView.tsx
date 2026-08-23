@@ -172,10 +172,10 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
     // Dataset LD for the per-activity suitability scores this page renders — the structured-data
     // gap that held it below its sibling per-city views (climate/air-quality all ship Dataset).
     datasetLd({
-      name: `Outdoor activity conditions for ${city.name}`,
-      description: `Daily outdoor activity suitability scores for ${city.name}, ${countryName(city.countryCode)}: a 0–100 rating per activity (hiking, running, cycling and more) derived from temperature, wind, precipitation, cloud cover and UV, with a multi-day outlook.`,
+      name: p("outdoor.metaTitle", { city: cityLabel }),
+      description: p("outdoor.metaDesc", { city: cityName, country }),
       path: `${prefix}${outdoorPath}`,
-      spatialPlace: `${city.name}, ${countryName(city.countryCode)}`,
+      spatialPlace: `${cityName}, ${country}`,
       variables: ["Outdoor activity suitability score", "Temperature", "Wind speed", "Precipitation", "Cloud cover", "UV index"],
       dateModified: new Date().toISOString(),
       inLanguage: bcp,

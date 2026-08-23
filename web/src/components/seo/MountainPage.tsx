@@ -226,8 +226,8 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
     mountainLd,
     webPageLd({ path, name: p("h1", { mountain: displayName }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
-      name: `${mt.name} summit weather — altitude forecast, freezing level & activity scores`,
-      description: `Summit weather for ${mt.name} (${mt.summitM} m), ${countryName(mt.countryCode)}: temperature and wind interpolated to the real summit height, freezing level, snow line, hiking/climbing/ski scores and a multi-day outlook from the Open-Meteo forecast model.`,
+      name: p("metaTitle", { mountain: displayName }),
+      description: p("metaDesc", { mountain: displayName, country, height: `${mt.summitM} m` }),
       path,
       variables: ["Summit temperature (°C)", "Summit wind (km/h)", "Freezing-level height (m)", "Snow line (m)", "Hiking score", "Hazard index"],
       dateModified: updatedIso,

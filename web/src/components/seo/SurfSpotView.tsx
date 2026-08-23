@@ -172,8 +172,8 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
     ]),
     webPageLd({ path, name: p("surfspot.h1", { spot: spot.name }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
-      name: `${spot.name} surf forecast — wave height, swell & sea temperature`,
-      description: `Surf and marine sea-state for the ${spot.name} surf break, ${countryName(spot.countryCode)}, from the Open-Meteo marine model: significant wave height and period, swell versus wind-wave, wave direction and sea-surface temperature, plus a 5-day wave outlook.`,
+      name: p("surfspot.metaTitle", { spot: spot.name }),
+      description: p("surfspot.metaDesc", { spot: spot.name, country }),
       path,
       variables: ["Wave height (m)", "Wave period (s)", "Swell height (m)", "Wind-wave height (m)", "Sea-surface temperature (°C)"],
       dateModified: updatedIso,

@@ -144,10 +144,10 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
     countryLd(cc),
     webPageLd({ path: `${prefix}/weather-records/${cs}`, name: p("records.h1", { country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     datasetLd({
-      name: `${countryName(cc)} weather extremes — hottest, coldest, windiest & wettest cities`,
-      description: `Live weather extremes across ${countryName(cc)}: the hottest, coldest, windiest and wettest cities right now, ranked across ${scored.length} major cities.`,
+      name: p("records.metaTitle", { country }),
+      description: p("records.metaDesc", { country }),
       path: `/weather-records/${cs}`,
-      spatialPlace: countryName(cc),
+      spatialPlace: country,
       variables: ["Air temperature (°C)", "Wind speed (km/h)", "Precipitation probability (%)"],
       dateModified: new Date().toISOString(),
       inLanguage: bcp,
