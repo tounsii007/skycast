@@ -82,7 +82,7 @@ describe("Dataset measurement vocabulary", () => {
   // Per-language coincidences: the correct translation happens to BE the English string. Listed
   // one by one rather than exempted globally, so the same term staying English in a language
   // where it should not is still a failure.
-  const SAME_WORD_IN = new Set(["fr: Ozone O₃ (µg/m³)"]);
+  const SAME_WORD_IN = new Set(["fr: Ozone O₃ (µg/m³)", "cs: UV index", "sk: UV index"]);
 
   it("no translation is a copy of its English key", () => {
     const echoes: string[] = [];
@@ -95,6 +95,30 @@ describe("Dataset measurement vocabulary", () => {
       }
     }
     expect(echoes, `untranslated entries: ${echoes.join(" | ")}`).toEqual([]);
+  });
+
+  // Cyrillic and Latin share letter SHAPES (о/o, а/a, е/e, с/c, д…), so a stray character from
+  // the wrong script is invisible on the page and only shows up as a word no search engine can
+  // match. Writing sl and ru in the same sitting is exactly how one gets into the other — it
+  // happened twice in this file's first draft.
+  const CYRILLIC_SCRIPT = new Set(["ru", "uk", "bg"]);
+
+  it("no Latin-script language contains Cyrillic, and no Cyrillic one is written in Latin words", () => {
+    const mixed: string[] = [];
+    for (const [lang, table] of Object.entries(DS_VAR_LOCALES)) {
+      for (const [en, loc] of Object.entries(table)) {
+        // CAPE and "Lifted index" are Latin in every language, Cyrillic ones included.
+        if (IDENTICAL_BY_DESIGN.has(en)) continue;
+        const hasCyrillic = /[Ѐ-ӿ]/.test(loc);
+        // Cyrillic languages legitimately carry Latin unit symbols and model acronyms, so they
+        // are only checked in the other direction: they must contain SOME Cyrillic.
+        if (!CYRILLIC_SCRIPT.has(lang) && hasCyrillic) mixed.push(`${lang}: ${loc}`);
+        if (CYRILLIC_SCRIPT.has(lang) && !hasCyrillic && /[a-z]{4,}/i.test(loc.replace(/\(.*?\)/g, ""))) {
+          mixed.push(`${lang}: ${loc}`);
+        }
+      }
+    }
+    expect(mixed, `mixed-script entries: ${mixed.join(" | ")}`).toEqual([]);
   });
 
   it("falls through to English for an unknown language and an unknown term", () => {

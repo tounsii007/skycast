@@ -14,11 +14,14 @@
 // vocabulary, and scientific dataset catalogs (CF conventions, NASA GCMD) keep those in one
 // language on purpose — 34 divergent translations of "Global horizontal irradiance GHI (W/m²)"
 // can describe the same measurement worse than one stable English term does. Google renders the
-// dataset NAME and DESCRIPTION, not this list. Hence: infrastructure first, decision second.
-// While DS_VAR_LOCALES is empty every term falls through to English, exactly as before.
+// dataset NAME and DESCRIPTION, not this list. That argument was put to the owner, who chose to
+// translate; the per-family modules below carry the result. An untranslated language or term
+// still falls through to English, so partial coverage is always safe — and dataset-variables.test
+// makes sure it is never SILENT: a language that appears at all must carry all 109 terms.
 
 import { DS_VAR_GERMANIC } from "./dataset-var-loc-germanic";
 import { DS_VAR_ROMANCE } from "./dataset-var-loc-romance";
+import { DS_VAR_SLAVIC } from "./dataset-var-loc-slavic";
 
 /** One language's terms, keyed on the English term. */
 export type DsVarTable = Record<string, string>;
@@ -28,6 +31,7 @@ export type DsVarTable = Record<string, string>;
 export const DS_VAR_LOCALES: Record<string, DsVarTable> = {
   ...DS_VAR_GERMANIC,
   ...DS_VAR_ROMANCE,
+  ...DS_VAR_SLAVIC,
 };
 
 /** The full vocabulary in English, so a coverage test can assert against a known list rather
