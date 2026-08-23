@@ -27,7 +27,7 @@ export async function ClimateRiskHub({ lang = "en" }: { lang?: string }) {
   const ld = jsonLdScript([
     trailLd([{ name: home, url: `${prefix}/` }, { name: t.crumb, url: `${prefix}/climate-risk` }]),
     ...(cities.length ? [itemListLd(t.hubTitle, cities.map((d) => ({ name: `${d.name} — ${t.crumb}`, url: `${SITE_URL}${prefix}/climate-risk/${d.slug}` })))] : []),
-    webPageLd({ path: `${prefix}/climate-risk`, name: t.hubTitle, inLanguage: inLang }),
+    webPageLd({ path: `${prefix}/climate-risk`, name: t.hubTitle, description: t.hubMetaDesc, inLanguage: inLang }),
   ]);
 
   return (

@@ -42,7 +42,7 @@ export function ClimateChangeFallback({ city, active, h1, lead, d = EN_DICT, lan
       { name: navLabel(d, active), url: `${p}/climate/${slug}/${active}` },
     ]),
     placeLd(city),
-    webPageLd({ path: `${p}/climate/${slug}/${active}`, name: h1, dateModified: new Date().toISOString(), inLanguage: lang }),
+    webPageLd({ path: `${p}/climate/${slug}/${active}`, name: h1, description: lead, dateModified: new Date().toISOString(), inLanguage: lang }),
   ]);
   return (
     <div className="space-y-5 pb-6">

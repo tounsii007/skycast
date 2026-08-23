@@ -461,7 +461,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     webPageLd({
       path: `${weatherPrefix}${cityPath(city)}`,
       name: t.h1(cityLabel, countryLoc),
-      dateModified: updatedIso,
+      description: summary, dateModified: updatedIso,
       inLanguage: bcp,
       // The headline + lead paragraph carry data-speakable → voice assistants can read
       // the city's current conditions aloud (Speakable rich result).
@@ -678,7 +678,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     const vLd = jsonLdScript([
       breadcrumbLd(city, weatherPrefix, crumbLabels),
       placeLd(city, weatherPrefix),
-      webPageLd({ path: `${weatherPrefix}${cityPath(city)}/${variant}`, name: vH1 ?? t.h1(cityLoc, countryLoc), dateModified: updatedIso, inLanguage: bcp, speakable: ["[data-speakable]"] }),
+      webPageLd({ path: `${weatherPrefix}${cityPath(city)}/${variant}`, name: vH1 ?? t.h1(cityLoc, countryLoc), description: vLead ?? summary, dateModified: updatedIso, inLanguage: bcp, speakable: ["[data-speakable]"] }),
       faqLd(vFaqs),
     ]);
     // Minutes-of-day for sunrise/sunset (place-local) → drives the 14-day daylight

@@ -72,7 +72,7 @@ export async function CountryWarningsView({ slug, lang }: { slug: string; lang: 
   const ld = jsonLdScript([
     trailLd([{ name: s("crumbHome"), url: prefix || "/" }, { name: country, url: `${prefix}/country/${cs}` }, { name: s("crumb"), url: `${prefix}${path}` }]),
     countryLd(cc),
-    webPageLd({ path: `${prefix}${path}`, name: s("h1", { country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
+    webPageLd({ path: `${prefix}${path}`, name: s("h1", { country }), description: s("metaDesc", { country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     faqLd(faqs),
   ]);
 

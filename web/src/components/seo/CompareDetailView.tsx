@@ -178,7 +178,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLdScript([
             trailLd([{ name: home, url: `${prefix}/` }, { name: `${aLoc} vs ${bLoc}`, url: `${prefix}/weather-compare/${slug}` }]),
-            webPageLd({ path: `${prefix}/weather-compare/${slug}`, name: `${aLoc} vs ${bLoc}`, dateModified: new Date().toISOString(), inLanguage }),
+            webPageLd({ path: `${prefix}/weather-compare/${slug}`, name: `${aLoc} vs ${bLoc}`, description: interp(tstr(lang, "cmp.metaDesc"), { a: aLoc, b: bLoc }), dateModified: new Date().toISOString(), inLanguage }),
           ]) }}
         />
         <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
@@ -250,7 +250,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
   ];
   const ld = jsonLdScript([
     trailLd([{ name: tstr(lang, "nav.home"), url: `${prefix}/` }, { name: `${aLoc} vs ${bLoc}`, url: `${prefix}/weather-compare/${slug}` }]),
-    webPageLd({ path: `${prefix}/weather-compare/${slug}`, name: `${aLoc} vs ${bLoc}`, dateModified: new Date().toISOString(), inLanguage }),
+    webPageLd({ path: `${prefix}/weather-compare/${slug}`, name: `${aLoc} vs ${bLoc}`, description: interp(tstr(lang, "cmp.metaDesc"), { a: aLoc, b: bLoc }), dateModified: new Date().toISOString(), inLanguage }),
     faqLd(faqs),
   ]);
 

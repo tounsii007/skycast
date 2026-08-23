@@ -49,7 +49,7 @@ export function SurfSpotsHubView({ lang }: { lang: PageLang }) {
       { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
       { name: p("surfspot.breadcrumb"), url: `${prefix}${HUB_PATH}` },
     ]),
-    webPageLd({ path: `${prefix}${HUB_PATH}`, name: p("surfspot.hubH1") }),
+    webPageLd({ path: `${prefix}${HUB_PATH}`, name: p("surfspot.hubH1"), description: p("surfspot.hubMetaDesc") }),
     itemListLd(
       p("surfspot.hubH1"),
       SURF_SPOTS.map((s) => ({ name: s.name, url: `${prefix}${HUB_PATH}/${slugify(s.name)}` })),

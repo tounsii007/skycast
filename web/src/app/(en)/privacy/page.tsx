@@ -14,7 +14,7 @@ export const metadata: Metadata = legalHubMetadata("privacy", "en");
 export default function PrivacyPage() {
   const ld = jsonLdScript([
     trailLd([{ name: "Home", url: "" }, { name: "Privacy Policy", url: "/privacy" }]),
-    webPageLd({ path: "/privacy", name: "Privacy Policy — Weathervio", dateModified: LEGAL_UPDATED }),
+    webPageLd({ path: "/privacy", name: "Privacy Policy — Weathervio", description: metadata.description ?? undefined, dateModified: LEGAL_UPDATED }),
   ]);
   return (
     <div className="space-y-5 pb-6">

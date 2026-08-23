@@ -14,7 +14,7 @@ export const metadata: Metadata = legalHubMetadata("imprint", "en");
 export default function ImprintPage() {
   const ld = jsonLdScript([
     trailLd([{ name: "Home", url: "" }, { name: "Imprint", url: "/imprint" }]),
-    webPageLd({ path: "/imprint", name: "Imprint — Weathervio", dateModified: LEGAL_UPDATED }),
+    webPageLd({ path: "/imprint", name: "Imprint — Weathervio", description: metadata.description ?? undefined, dateModified: LEGAL_UPDATED }),
   ]);
   return (
     <div className="space-y-5 pb-6">

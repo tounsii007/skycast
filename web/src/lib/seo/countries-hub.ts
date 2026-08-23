@@ -60,7 +60,7 @@ export function countriesHubLd(lang: string, countries: Array<{ name: string; sl
   return jsonLdScript([
     trailLd([{ name: tstr(lang, "nav.home"), url: prefix ? `${prefix}/` : "" }, { name: s.heading, url: `${prefix}${PATH}` }]),
     itemListLd(s.heading, countries.map((c) => ({ name: c.name, url: `${prefix}/country/${c.slug}` }))),
-    webPageLd({ path: `${prefix}${PATH}`, name: s.heading, dateModified: new Date().toISOString(), inLanguage: translated ? lang : "en" }),
+    webPageLd({ path: `${prefix}${PATH}`, name: s.heading, description: s.metaDesc, dateModified: new Date().toISOString(), inLanguage: translated ? lang : "en" }),
     faqLd(s.faq),
   ]);
 }

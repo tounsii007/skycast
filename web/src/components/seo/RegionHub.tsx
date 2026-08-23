@@ -35,7 +35,7 @@ export async function RegionHub({ region, lang }: { region: ResolvedRegion; lang
     itemListLd(`Cities in ${region.regionName}`, cities.map((c) => ({ name: c.name, url: cityPath(c) })), prefix),
     // WebPage node with an honest dateModified — the region hub previously shipped only
     // Breadcrumb + ItemList (no WebPage/freshness signal).
-    webPageLd({ path: regionPath, name: ps(lang, "region.h1", vars), dateModified: new Date().toISOString(), inLanguage: BCP47[lang] }),
+    webPageLd({ path: regionPath, name: ps(lang, "region.h1", vars), description: ps(lang, "region.metaDesc", vars), dateModified: new Date().toISOString(), inLanguage: BCP47[lang] }),
     faqLd(faqs),
   ]);
 

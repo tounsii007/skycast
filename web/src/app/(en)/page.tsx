@@ -38,7 +38,7 @@ export default async function DashboardPage() {
     webPageLd({
       path: "",
       name: HOME_TITLE,
-      dateModified: new Date().toISOString(),
+      description: HOME_DESC, dateModified: new Date().toISOString(),
       inLanguage: "en",
       // Tie the homepage entity to a concrete 1200×630 branded card (parity with the
       // per-city pages' primaryImage) so the WebPage graph carries a real ImageObject,

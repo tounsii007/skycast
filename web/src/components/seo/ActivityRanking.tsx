@@ -146,7 +146,7 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
   const ld = jsonLdScript([
     trailLd([{ name: S.crumbHome, url: `${prefix}/` }, { name: S.crumbBest(act), url: `${prefix}/${SLUG[activity]}` }]),
     itemListLd(S.crumbBest(act), ranked.map((r) => ({ name: localizedCity(r.city.name, lang), url: `${prefix}${cityPath(r.city)}` })), "", "Descending"),
-    webPageLd({ path: `${prefix}/${SLUG[activity]}`, name: S.h1(name), dateModified: new Date().toISOString(), inLanguage: lang }),
+    webPageLd({ path: `${prefix}/${SLUG[activity]}`, name: S.h1(name), description: S.description(name), dateModified: new Date().toISOString(), inLanguage: lang }),
     faqLd(faqs),
   ]);
 

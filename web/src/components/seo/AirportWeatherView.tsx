@@ -151,7 +151,7 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
     airportBreadcrumbLd(a, prefix, { home: s("home"), country }),
     airportLd(a),
     // Was the English literal on every twin; s("h1") is the SAME string the <h1> renders.
-    webPageLd({ path: apath, name: s("h1", { airport: a.name, iata: a.iata }), dateModified: new Date().toISOString(), inLanguage: bcp }),
+    webPageLd({ path: apath, name: s("h1", { airport: a.name, iata: a.iata }), description: s("metaDesc", { airport: a.name, iata: a.iata, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     faqLd(faqs),
   ]);
 

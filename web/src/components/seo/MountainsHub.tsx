@@ -46,7 +46,7 @@ export function MountainsHub({ lang }: { lang: PageLang }) {
       { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
       { name: p("breadcrumb"), url: path },
     ]),
-    webPageLd({ path, name: p("hubH1"), dateModified: new Date().toISOString(), inLanguage: bcp }),
+    webPageLd({ path, name: p("hubH1"), description: p("hubMetaDesc"), dateModified: new Date().toISOString(), inLanguage: bcp }),
     faqLd(faqs),
   ]);
 
