@@ -108,10 +108,13 @@ export async function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { c
     : null;
 
   const enCountry = countryName(city.countryCode);
+  // The crumb rung sat next to a localized home label and a localized leaf, in the raw
+  // store name — "首页 > Beijing > 气候风险". The visible trail localizes it; so must this.
+  const cityLoc = localizedCity(city.name, lang);
   const home = tstr(lang, "nav.home");
   const faqs = climateRiskFaqs(city, brief, lang);
   const ld = jsonLdScript([
-    trailLd([{ name: home, url: `${prefix}/` }, { name: city.name, url: `${prefix}${cityPath(city)}` }, { name: t.crumb, url: `${prefix}/climate-risk/${citySlug(city)}` }]),
+    trailLd([{ name: home, url: `${prefix}/` }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: t.crumb, url: `${prefix}/climate-risk/${citySlug(city)}` }]),
     placeLd(city, prefix),
     webPageLd({ path: `${prefix}/climate-risk/${citySlug(city)}`, name: fillCr(t.h1, { city: city.name, country }), dateModified: new Date().toISOString(), inLanguage: inLang(lang) }),
     datasetLd({
@@ -239,9 +242,10 @@ export function ClimateRiskFallback({ city, slug, lang = "en" }: { city: City; s
   const t = crt(lang);
   const prefix = lang && lang !== "en" && lang !== "en-US" ? `/${lang}` : "";
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
+  const cityLoc = localizedCity(city.name, lang);
   const home = tstr(lang, "nav.home");
   const fbLd = jsonLdScript([
-    trailLd([{ name: home, url: `${prefix}/` }, { name: city.name, url: `${prefix}${cityPath(city)}` }, { name: t.crumb, url: `${prefix}/climate-risk/${citySlug(city)}` }]),
+    trailLd([{ name: home, url: `${prefix}/` }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: t.crumb, url: `${prefix}/climate-risk/${citySlug(city)}` }]),
     placeLd(city, prefix),
     webPageLd({ path: `${prefix}/climate-risk/${citySlug(city)}`, name: fillCr(t.h1, { city: city.name, country }), dateModified: new Date().toISOString(), inLanguage: inLang(lang) }),
   ]);

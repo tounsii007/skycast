@@ -16,6 +16,7 @@ import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { trailLd, placeLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { localizedCity } from "@/lib/place-i18n";
 
 const fmtWhen = (iso: string, lang: string): string => {
   const dt = new Date(iso);
@@ -36,7 +37,7 @@ export function ClimateChangeFallback({ city, active, h1, lead, d = EN_DICT, lan
   const ld = jsonLdScript([
     trailLd([
       { name: d.nav.home, url: `${p}/` },
-      { name: city.name, url: `${p}${cityPath(city)}` },
+      { name: localizedCity(city.name, lang), url: `${p}${cityPath(city)}` },
       { name: d.nav.climate, url: `${p}/climate/${slug}` },
       { name: navLabel(d, active), url: `${p}/climate/${slug}/${active}` },
     ]),

@@ -143,7 +143,7 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
   const ld = jsonLdScript([
     trailLd([
       { name: aht(lang, "moreForWeather"), url: prefix || "/" },
-      { name: city.name, url: `${prefix}${cityPath(city)}` },
+      { name: cityName, url: `${prefix}${cityPath(city)}` },
       { name: aht(lang, "breadcrumb"), url: `${prefix}${path}` },
     ]),
     placeLd(city, prefix),

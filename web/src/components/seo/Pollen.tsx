@@ -223,7 +223,7 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
   const ld = jsonLdScript([
     trailLd([
       { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
-      { name: city.name, url: `${prefix}${cityPath(city)}` },
+      { name: cityName, url: `${prefix}${cityPath(city)}` },
       { name: ps(lang, "pollen.breadcrumb"), url: `${prefix}/pollen/${slug.join("/")}` },
     ]),
     placeLd(city, prefix),

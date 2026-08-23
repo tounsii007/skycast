@@ -174,7 +174,7 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
   const ld = jsonLdScript([
     trailLd([
       { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
-      { name: city.name, url: `${prefix}${cityPath(city)}` },
+      { name: cityName, url: `${prefix}${cityPath(city)}` },
       { name: ps(lang, "solar.breadcrumb"), url: path },
     ]),
     placeLd(city, prefix),

@@ -157,7 +157,7 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
           ]
         : [
             { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
-            { name: city.name, url: `${prefix}${cityPath(city)}` },
+            { name: cityName, url: `${prefix}${cityPath(city)}` },
             { name: pv("breadcrumb"), url: basePath },
           ],
     ),

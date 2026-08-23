@@ -96,7 +96,7 @@ export async function FarmingWeather({ city, lang, slug }: { city: City; lang: P
   const ld = jsonLdScript([
     trailLd([
       { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
-      { name: city.name, url: `${prefix}${cityPath(city)}` },
+      { name: cityName, url: `${prefix}${cityPath(city)}` },
       { name: p("breadcrumb"), url: path },
     ]),
     placeLd(city, prefix),
