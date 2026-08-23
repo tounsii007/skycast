@@ -143,11 +143,11 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
   const ld = jsonLdScript([
     trailLd([
       { name: aht(lang, "moreForWeather"), url: prefix || "/" },
-      { name: city.name, url: `${prefix}${cityPath(city)}` },
+      { name: cityName, url: `${prefix}${cityPath(city)}` },
       { name: aht(lang, "breadcrumb"), url: `${prefix}${path}` },
     ]),
     placeLd(city, prefix),
-    webPageLd({ path: `${prefix}${path}`, name: `${city.name} Air Quality History`, dateModified: updatedIso, inLanguage: bcp }),
+    webPageLd({ path: `${prefix}${path}`, name: aht(lang, "h1", { city: cityLabel, country }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
       name: `${city.name} air-quality history — multi-year PM2.5 & pollutant climatology`,
       description: `Multi-year historical air quality for ${city.name}, ${countryName(city.countryCode)}: monthly and yearly means of PM2.5, PM10, NO₂ and O₃, the diurnal pollution cycle and long-term trend, from the CAMS reanalysis (${h.firstYear}–${h.lastYear}).`,

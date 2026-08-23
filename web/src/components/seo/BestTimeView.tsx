@@ -36,6 +36,7 @@ import { ComfortGauge } from "@/components/seo/ComfortGauge";
 import { InfoTip } from "@/components/ui/InfoTip";
 import { FaqList } from "@/components/seo/FaqList";
 import { holidayComparePool, sampleHolidayCompare, isrRotationSeed } from "@/lib/seo/compare-pairs";
+import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { HolidayCompareStrip } from "@/components/seo/HolidayCompareStrip";
 import { AdBanner, AdInArticle, AdMobileBanner, AdRectangle } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
@@ -99,7 +100,9 @@ export async function bestTimeMetadata(segments: string[], lang: string): Promis
   const climate = await getClimateDirectCached(p.lat, p.lon, new Date().getUTCFullYear());
   localizeName(p, lang);
   const title = t("metaTitle", { name: p.name });
-  const description = t("metaDesc", { name: p.name });
+  // Lead with the same evergreen, per-place paragraph the body opens with (localizeName ran
+  // above, so p.name is already the localized name the body uses).
+  const description = cityVerticalDescription("besttime", lang as never, { name: p.name, lat: p.lat, countryCode: p.countryCode }, t("metaDesc", { name: p.name }));
   // A translated language self-canonicals under /<lang>/; a not-yet-translated one renders
   // EN copy and canonicals to the EN page, so it never competes as a thin duplicate.
   const translated = lang !== "en" && hasBestTimeLocale(lang);

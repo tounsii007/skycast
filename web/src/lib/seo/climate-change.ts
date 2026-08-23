@@ -15,6 +15,7 @@ import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/l
 import { BASELINE_PERIOD, FUTURE_PERIOD } from "@/lib/climate-change-projection";
 import { getClimateDict, hasClimateLocale, fmt } from "@/lib/seo/climate-change-i18n";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
+import { localizedCity } from "@/lib/place-i18n";
 
 export type SubSeg = "future" | "temperature-change" | "heat-risk" | "rainfall-change";
 
@@ -92,7 +93,7 @@ export function projectionLd(seg: SubSeg, city: City, h1: string, description: s
   return jsonLdScript([
     trailLd([
       { name: d.nav.home, url: `${p}/` },
-      { name: city.name, url: `${p}${cityPath(city)}` },
+      { name: localizedCity(city.name, lang), url: `${p}${cityPath(city)}` },
       { name: d.nav.climate, url: `${p}/climate/${slug}` },
       { name: navFor(seg), url: path },
     ]),

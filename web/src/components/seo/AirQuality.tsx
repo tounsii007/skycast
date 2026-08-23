@@ -146,11 +146,11 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
   const ld = jsonLdScript([
     trailLd([
       { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
-      { name: city.name, url: `${prefix}${cityPath(city)}` },
+      { name: cityName, url: `${prefix}${cityPath(city)}` },
       { name: ps(lang, "aqi.breadcrumb"), url: `${prefix}/air-quality/${slug.join("/")}` },
     ]),
     placeLd(city, prefix),
-    webPageLd({ path: `${prefix}/air-quality/${slug.join("/")}`, name: `${city.name} Air Quality`, dateModified: updatedIso, inLanguage: BCP47[lang] }),
+    webPageLd({ path: `${prefix}/air-quality/${slug.join("/")}`, name: ps(lang, "aqi.h1", { city: cityLabel, country }), dateModified: updatedIso, inLanguage: BCP47[lang] }),
     // Dataset LD (parity with /climate) → Google Dataset Search eligibility + richer
     // structured data: the live EAQI plus the 24 h pollutant trend behind this page.
     datasetLd({

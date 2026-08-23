@@ -127,11 +127,11 @@ export async function WindEnergy({ city, lang, slug }: { city: City; lang: PageL
   const ld = jsonLdScript([
     trailLd([
       { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
-      { name: city.name, url: `${prefix}${cityPath(city)}` },
+      { name: cityName, url: `${prefix}${cityPath(city)}` },
       { name: p("breadcrumb"), url: path },
     ]),
     placeLd(city, prefix),
-    webPageLd({ path, name: p("h1", { city: cityLabel, country: countryName(city.countryCode) }), dateModified: updatedIso, inLanguage: bcp }),
+    webPageLd({ path, name: p("h1", { city: cityLabel, country }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
       name: `${city.name} wind-energy weather — hub-height wind & capacity factor`,
       description: `Wind-energy conditions for ${city.name}, ${countryName(city.countryCode)} from the Open-Meteo forecast model: wind speed and direction at 10/80/120/180 m, gusts, and an estimated capacity factor for a generic onshore turbine, plus a 7-day generation outlook.`,

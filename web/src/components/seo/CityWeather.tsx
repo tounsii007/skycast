@@ -81,6 +81,11 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // both Friedbergs rendered "Weather in Friedberg, Germany". Naming the region tells the visitor
   // which town this is and stops the two pages reading as duplicates of each other.
   const cityLabel = cityLabelWithRegion(cityLoc, city, lang);
+  // The BreadcrumbList used to emit the raw English rungs ("Home > Germany > Hesse > Marburg an
+  // der Lahn") on every localized twin, while the VISIBLE trail three rungs below rendered
+  // t.home/countryLoc/regionLoc/cityLoc. Google requires the two to agree — and it is the
+  // JSON-LD one it draws in the result. Same object for all three emit sites.
+  const crumbLabels = { home: t.home, country: countryLoc, region: regionLoc, city: cityLoc };
   // Over-fetch a WIDER nearby candidate pool than we show: the geographically
   // nearest towns are often within ~10 km and share the page city's exact rounded
   // temperature, which looks broken ("every town shows 33°"). Briefs for this wider
@@ -167,7 +172,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     };
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript([breadcrumbLd(city, weatherPrefix), placeLd(city, weatherPrefix)]) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript([breadcrumbLd(city, weatherPrefix, crumbLabels), placeLd(city, weatherPrefix)]) }} />
         <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t.h1(cityLabel, countryLoc)}</h1>
         <CityWeatherFallback lat={city.lat} lon={city.lon} lang={lang} bcp={bcp} labels={fbLabels} />
       </div>
@@ -451,11 +456,11 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   faqs.push({ q: t.faqSourceQ(cityLoc), a: t.faqSourceA(cityLoc) });
   const updatedIso = new Date().toISOString(); // ISR render/revalidation time
   const ld = jsonLdScript([
-    breadcrumbLd(city, weatherPrefix),
+    breadcrumbLd(city, weatherPrefix, crumbLabels),
     placeLd(city, weatherPrefix),
     webPageLd({
       path: `${weatherPrefix}${cityPath(city)}`,
-      name: `${city.name} Weather Forecast`,
+      name: t.h1(cityLabel, countryLoc),
       dateModified: updatedIso,
       inLanguage: bcp,
       // The headline + lead paragraph carry data-speakable → voice assistants can read
@@ -671,7 +676,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           ...faqs.slice(1).filter((f) => f.q !== vHeadQ),
         ];
     const vLd = jsonLdScript([
-      breadcrumbLd(city, weatherPrefix),
+      breadcrumbLd(city, weatherPrefix, crumbLabels),
       placeLd(city, weatherPrefix),
       webPageLd({ path: `${weatherPrefix}${cityPath(city)}/${variant}`, name: vH1 ?? t.h1(cityLoc, countryLoc), dateModified: updatedIso, inLanguage: bcp, speakable: ["[data-speakable]"] }),
       faqLd(vFaqs),
@@ -744,7 +749,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <SetPagePlace name={city.name} countryCode={city.countryCode} weatherCode={c.weatherCode} isDay={c.isDay} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: vLd }} />
         <nav className="text-xs text-ink-dim" aria-label={t.breadcrumb}>
-          <Link href="/" className="transition hover:text-ink">{t.home}</Link>
+          <Link href={weatherPrefix || "/"} className="transition hover:text-ink">{t.home}</Link>
           <span className="mx-1.5 opacity-40">/</span>
           <Link href={`${weatherPrefix}/country/${countrySlug(city.countryCode)}`} className="transition hover:text-ink">{countryLoc}</Link>
           <span className="mx-1.5 opacity-40">/</span>
@@ -1012,7 +1017,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       <SetPagePlace name={city.name} countryCode={city.countryCode} weatherCode={c.weatherCode} isDay={c.isDay} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <nav className="text-xs text-ink-dim" aria-label={t.breadcrumb}>
-        <Link href="/" className="transition hover:text-ink">{t.home}</Link>
+        <Link href={weatherPrefix || "/"} className="transition hover:text-ink">{t.home}</Link>
         <span className="mx-1.5 opacity-40">/</span>
         <Link href={`${weatherPrefix}/country/${countrySlug(city.countryCode)}`} className="transition hover:text-ink">{countryLoc}</Link>
         <span className="mx-1.5 opacity-40">/</span>

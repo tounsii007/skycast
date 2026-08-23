@@ -23,6 +23,7 @@ import { getClimateDirectCached } from "@/lib/seo/climate-cached";
 import { hasClimateData } from "@/lib/seo/climate-quality";
 import { countryCcsFromSlug } from "@/lib/seo/country-slug";
 import { compareContext } from "@/lib/seo/compare-context";
+import { composeMetaDesc } from "@/lib/seo/meta-description";
 import { CompareView, type CompareSide } from "@/components/seo/CompareView";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
@@ -92,7 +93,13 @@ export async function compareDetailMetadata(slug: string, lang: PageLang): Promi
   const aLoc = holidayLabel(citySlug(a), lang) ?? localizedCity(a.name, lang);
   const bLoc = holidayLabel(citySlug(b), lang) ?? localizedCity(b.name, lang);
   const title = interp(tstr(lang, "cmp.metaTitle"), { a: aLoc, b: bLoc });
-  const description = interp(tstr(lang, "cmp.metaDesc"), { a: aLoc, b: bLoc });
+  // Lead with the pair's own geometry — the same paragraph the body renders, and the one thing a
+  // comparison can say that no live reading can change (compare-context.ts). Without it every
+  // comparison shipped the identical template with two names swapped.
+  const description = composeMetaDesc(
+    compareContext(lang, { name: aLoc, lat: a.lat, lon: a.lon }, { name: bLoc, lat: b.lat, lon: b.lon }),
+    interp(tstr(lang, "cmp.metaDesc"), { a: aLoc, b: bLoc }),
+  );
   const cmpImages = ogCityImage(`${aLoc} vs ${bLoc}`, "", translated ? lang : "en", title, { kind: "compare" });
   // Canonicalize EVERY form of an indexable comparison (either order, bare or country-
   // scoped tokens) onto the ONE indexed bare-sorted URL so internal links + the sitemap

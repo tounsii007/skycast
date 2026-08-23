@@ -19,6 +19,8 @@ import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
+import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
+import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 
 export async function faqCityMetadata(slug: string[], lang: PageLang): Promise<Metadata> {
   const r = await resolveCityLooseAny(slug);
@@ -33,7 +35,9 @@ export async function faqCityMetadata(slug: string[], lang: PageLang): Promise<M
   const fc = await getForecastCached(r.city.lat, r.city.lon, r.city.timezone);
   const robots = cityDataRobotsLang(r.city, hasForecastData(fc), lang);
   const title = s("metaTitle", { city: cityLoc });
-  const description = s("metaDesc", { city: cityLoc, country });
+  // Lead with the same evergreen, per-city paragraph the body opens with, so this view's snippet
+  // stops being one template sentence repeated across every city in it.
+  const description = cityVerticalDescription("faq", lang, r.city, s("metaDesc", { city: cityLoc, country }));
   return {
     robots,
     title,
@@ -62,7 +66,7 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
     const fbLd = jsonLdScript([
       trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: s("crumb"), url: faqPath }]),
       placeLd(city, prefix),
-      webPageLd({ path: faqPath, name: `${city.name} Weather FAQ`, dateModified: new Date().toISOString(), inLanguage: bcp }),
+      webPageLd({ path: faqPath, name: s("fallbackH1", { city: cityLoc }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     ]);
     return (
       <div dir={rtl ? "rtl" : "ltr"} className="pb-6">
@@ -74,10 +78,13 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
   }
 
   const faqs = generateCityFaqs(cityLoc, country, fc, lang);
+  // Null when a language has no native copy yet — the block then stays hidden rather than
+  // showing English inside a localized page (city-vertical-context.ts).
+  const faqContext = cityVerticalContext("faq", lang, city);
   const ld = jsonLdScript([
     trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: s("crumb"), url: faqPath }]),
     placeLd(city, prefix),
-    webPageLd({ path: faqPath, name: `${city.name} Weather FAQ`, dateModified: new Date().toISOString(), inLanguage: bcp }),
+    webPageLd({ path: faqPath, name: s("h1", { city: cityLoc }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     faqLd(faqs),
   ]);
 
@@ -97,6 +104,11 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
       <header className="animate-rise">
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{s("h1", { city: cityLoc })}</h1>
         <p className="mt-2 text-sm text-ink-soft">{s("intro", { city: cityLoc, country })}</p>
+        {/* Evergreen, per-place sun geometry. The answers below are LIVE values that change
+            hourly, so without this the page has no stable per-place sentence at all — measured
+            22.08.2026: fair similarity 0.760, and all 74 unshared words were current readings.
+            Same generator the other 20 verticals use (city-vertical-context.ts). */}
+        {faqContext ? <p className="mt-2 text-sm text-ink-dim">{faqContext}</p> : null}
       </header>
 
       <FaqList faqs={faqs} lang={lang} />

@@ -113,11 +113,11 @@ export async function RainNowcast({ city, lang, slug }: { city: City; lang: Page
   const ld = jsonLdScript([
     trailLd([
       { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
-      { name: city.name, url: `${prefix}${cityPath(city)}` },
+      { name: cityName, url: `${prefix}${cityPath(city)}` },
       { name: p("breadcrumb"), url: path },
     ]),
     placeLd(city, prefix),
-    webPageLd({ path, name: p("h1", { city: cityLabel, country: countryName(city.countryCode) }), dateModified: updatedIso, inLanguage: bcp }),
+    webPageLd({ path, name: p("h1", { city: cityLabel, country }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
       name: `${city.name} rain nowcast — 15-minute precipitation & hourly rain probability`,
       description: `Short-range rain nowcast for ${city.name}, ${countryName(city.countryCode)} from the Open-Meteo model: 15-minute precipitation for the next ~2 hours, when rain starts and stops, peak intensity, and an hourly rain-probability outlook.`,

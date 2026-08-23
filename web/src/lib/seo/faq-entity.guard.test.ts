@@ -117,7 +117,6 @@ const DEFINITIONAL = new Map<string, string>([
   ["soaring.faqQ2", "boundary-layer height is a definition"],
   ["solar.faqQ3", "one provenance answer for the whole solar corpus"],
   ["surf.faqQ2", "swell versus wind-wave is a definition"],
-  ["uv.faqQ2", "the UV protection thresholds are the WHO scale"],
   ["windenergy.faqQ2", "why hub height is used is a methodology note, identical everywhere"],
 ]);
 

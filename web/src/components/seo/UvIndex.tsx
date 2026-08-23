@@ -6,6 +6,7 @@ import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
+import { sunGeometry } from "@/lib/seo/place-sun-geometry";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { topCitiesOf } from "@/lib/db/seo";
@@ -78,6 +79,14 @@ export async function UvIndex({ city, lang, slug }: { city: City; lang: PageLang
     time: data.peakTime ?? "—",
   });
 
+  // Values for the two chart captions. Both say something the tiles above do not: how much
+  // cloud is taking off today, and how far the week ahead spreads. Chart captions were the
+  // weakest measured surface on the site — 1 of 6 carried any number at all.
+  const clearPeak = Math.max(0, ...data.todayHours.map((h) => h.uvClear ?? 0));
+  const dayRank = [...data.days.slice(0, 7)].filter((d) => d.uvMax != null).sort((x, y) => (x.uvMax ?? 0) - (y.uvMax ?? 0));
+  const weakDay = dayRank[0];
+  const strongDay = dayRank[dayRank.length - 1];
+
   // Gauge scale: WHO bands sit at 0/3/6/8/11; show up to 12 (11+ = extreme).
   const SCALE = 12;
   const barGradient = `linear-gradient(90deg, ${ACCENTS.good} 0%, ${ACCENTS.good} 20%, ${ACCENTS.mod} 33%, ${ACCENTS.warn} 55%, ${ACCENTS.bad} 75%, ${ACCENTS.extreme} 92%, ${ACCENTS.extreme} 100%)`;
@@ -115,18 +124,37 @@ export async function UvIndex({ city, lang, slug }: { city: City; lang: PageLang
   const sunContext = cityVerticalContext("uv", lang as never, city);
   const faqs = [
     { q: p("faqQ1", { city: cityName }), a: p("faqA1", { city: cityName, band: bandLabel.toLowerCase(), peak: n(data.peakUv, 1), time: data.peakTime ?? "—" }) },
-    { q: p("faqQ2"), a: p("faqA2") },
-    { q: p("faqQ3", { city: cityName }), a: p("faqA3", { city: cityName }) },
+    // Questions 2 and 3 used to take NO city at all: the WHO ladder and an abstract note about
+    // sun angle, identical under every one of the 56,912 city pages. Measured 22.08.2026, this
+    // was the most similar FAQ block on the site — strict 0.97 between siblings, 0.995 once the
+    // name is masked. Both values were already ON the page: the protection window in the tile
+    // above, and the sun elevation the geo-paragraph below computes.
+    {
+      q: p("faqQ2", { city: cityName }),
+      a: data.protectStart && data.protectEnd
+        ? p("faqA2", { city: cityName, from: data.protectStart, to: data.protectEnd, peak: n(data.peakUv, 1) })
+        // No hour reaches UV 3 today — a real answer, and a seasonal statement rather than a
+        // permanent one. An empty slot would be worse than the boilerplate it replaces.
+        : p("faqA2None", { city: cityName }),
+    },
+    {
+      q: p("faqQ3", { city: cityName }),
+      a: p("faqA3", {
+        city: cityName,
+        maxElev: n(Math.round(sunGeometry(city.lat).maxNoonElevation), 0),
+        eqElev: n(Math.round(sunGeometry(city.lat).equinoxNoonElevation), 0),
+      }),
+    },
   ];
 
   const ld = jsonLdScript([
     trailLd([
       { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
-      { name: city.name, url: `${prefix}${cityPath(city)}` },
+      { name: cityName, url: `${prefix}${cityPath(city)}` },
       { name: p("breadcrumb"), url: path },
     ]),
     placeLd(city, prefix),
-    webPageLd({ path, name: p("h1", { city: cityLabel, country: countryName(city.countryCode) }), dateModified: updatedIso, inLanguage: bcp }),
+    webPageLd({ path, name: p("h1", { city: cityLabel, country }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
       name: `${city.name} UV index — sun-safety forecast`,
       description: `UV-index forecast for ${city.name}, ${countryName(city.countryCode)}: the UV index now and its clear-sky reference, today's peak UV and time, the sun-protection window, and a 7-day daily-maximum UV outlook with WHO bands.`,
@@ -224,7 +252,7 @@ export async function UvIndex({ city, lang, slug }: { city: City; lang: PageLang
       {hrs.length >= 4 && (
         <section className="rounded-3xl glass p-5" aria-label={p("todayHeading")}>
           <h2 className="mb-1 text-sm font-semibold text-ink">{p("todayHeading")}</h2>
-          <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("todayNote")}</p>
+          <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("todayNote", { city: cityName, peak: n(data.peakUv, 1), clear: n(clearPeak || null, 1) })}</p>
           <ScrubOverlay ariaLabel={p("todayHeading")} cols={curveCols}>
             <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" style={{ height: "8.5rem" }} preserveAspectRatio="none" role="img" aria-hidden="true">
               <defs>
@@ -251,7 +279,7 @@ export async function UvIndex({ city, lang, slug }: { city: City; lang: PageLang
       {days.length >= 2 && (
         <section className="rounded-3xl glass p-5" aria-label={p("outlookHeading")}>
           <h2 className="mb-1 text-sm font-semibold text-ink">{p("outlookHeading")}</h2>
-          <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("outlookNote")}</p>
+          <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("outlookNote", { city: cityName, lowUv: n(weakDay?.uvMax ?? null, 1), lowDay: weakDay ? wd(weakDay.date) : "—", hiUv: n(strongDay?.uvMax ?? null, 1), hiDay: strongDay ? wd(strongDay.date) : "—" })}</p>
           <ScrubOverlay
             ariaLabel={p("outlookHeading")}
             cols={days.map((day, i) => ({

@@ -13,6 +13,7 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
+import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { RiverFlood } from "@/components/seo/RiverFlood";
 
 // Same GloFAS source as /flood-risk (one shared per-request fetch), framed around everyday flow.
@@ -36,7 +37,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Same-name places carry their region in the <title> here too — the river branch does not,
   // because a river's name is not ambiguous in the way a town's is.
   const title = riverCity ? ps("en", "river.metaTitleRiver", { river: city.name }) : ps("en", "river.metaTitle", { city: cityLabelWithRegion(city.name, city, "en") });
-  const description = ps("en", "river.metaDesc", { city: city.name, country });
+  // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
+  // snippet stops being one template sentence repeated across every city in it.
+  const description = cityVerticalDescription("flood", "en", city, ps("en", "river.metaDesc", { city: city.name, country }));
   // Cross-canonical: /flood-risk is the single canonical Fluss-Seite — same GloFAS discharge,
   // rendered by the same component. river-weather stays live and crawlable but consolidates ALL
   // ranking signals to its flood-risk twin so the two never self-cannibalise. No hreflang cluster

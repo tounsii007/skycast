@@ -25,7 +25,14 @@ describe("city vertical context — sun geometry prose", () => {
     for (const lang of LANGS) {
       const d = VERTICAL_CONTEXT_DATA[lang];
       if (!d) { gaps[lang] = "missing entry"; continue; }
-      for (const v of VIEWS) if (d[v]?.length !== 3) gaps[lang] = `${v} needs 3 variants`;
+      // Three variants per view — except the four SWING views, which carry a FOURTH used only
+      // near the equator (see city-vertical-context.ts). A hard 3 here would reject exactly the
+      // fix that stops "daylight swings 0.0 hours" reaching Singapore.
+      const SWING = new Set(["outdoor", "besttime", "longrange", "weekend"]);
+      for (const v of VIEWS) {
+        const want = SWING.has(v) ? [3, 4] : [3];
+        if (!want.includes(d[v]?.length ?? 0)) gaps[lang] = `${v} needs ${want.join(" or ")} variants, has ${d[v]?.length}`;
+      }
       if (d.belts?.length !== 4) gaps[lang] = "belts needs 4 entries";
     }
     expect(gaps).toEqual({});
@@ -295,6 +302,82 @@ describe("city vertical context — sun geometry prose", () => {
           const m = t.match(BETWEEN_TO);
           if (m) bad.push(`${v}@${lat}: "${m[0]}…"`);
         }
+      }
+    }
+    expect(bad.slice(0, 5)).toEqual([]);
+  });
+
+  it("never leaves an orphaned separator in the latitude, in any script", () => {
+    // localizedLatitude carves the latitude half out of the language's own coordinate format by
+    // splitting on a comma. It split on the ASCII one only, so the four languages that separate
+    // coordinates differently — ، in Arabic and Persian, 、 in Japanese, ， in Chinese — kept the
+    // WHOLE format and rendered the separator plus an orphaned unit:
+    //
+    //   南緯12.3度、度      12.3° جنوباً، °      南纬12.3度，度
+    //
+    // That shipped in every one of these paragraphs on every ar/fa/ja/zh page. The check is on
+    // the RENDERED sentence rather than on the helper, because that is where it was visible and
+    // where a future format change would surface it again.
+    const bad: string[] = [];
+    for (const lang of LANGS) {
+      for (const v of VIEWS) {
+        for (const lat of [-12.3, 52.5]) {
+          const t = cityVerticalContext(v, lang, place("Alpha", lat))!;
+          // Ignore separators that sit between digits — those are decimal points and thousands
+          // separators, which are correct in most of these languages.
+          const stripped = t.replace(/(\d)[.,٫٬](\d)/g, "$1$2");
+          const orphan = stripped.match(/\S*[،、，]\s*\S{0,3}/);
+          // A comma is ordinary punctuation mid-sentence; only flag one directly followed by a
+          // lone unit or the end of a clause, which is the shape the defect took.
+          if (orphan && /[،、，]\s*(°|度|)$/.test(orphan[0])) bad.push(`${lang}/${v}@${lat}: ${orphan[0]}`);
+        }
+      }
+    }
+    expect(bad.slice(0, 6)).toEqual([]);
+  });
+
+  it("the equator variant is chosen by latitude, never by the hash", () => {
+    // The four SWING views carry a fourth variant for places where the daylight swing is under
+    // an hour. Selecting it the way the other three are selected — pool[hash % length] — would
+    // hand "day length barely moves" to a quarter of ALL places, Oslo included. That is a
+    // factual error rather than a style one, so latitude decides and the hash never sees it.
+    const SWING: ContextView[] = ["outdoor", "besttime", "longrange", "weekend"];
+    for (const v of SWING) {
+      const equator = VERTICAL_CONTEXT_DATA.en![v][3];
+      if (!equator) continue; // fourth variant not translated yet
+      // Match the template SHAPE, not its prefix. Two of these variants open with {city}, so a
+      // prefix-up-to-the-first-placeholder check compares against the empty string — and
+      // startsWith("") is true for everything, which made this guard flag every sentence it saw.
+      const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const shape = new RegExp("^" + equator.split(/\{\w+\}/).map(esc).join(".+?") + "$");
+
+      // Far from the equator it must NEVER appear, however the name hashes.
+      const farAway: string[] = [];
+      for (let i = 0; i < 300; i++) {
+        for (const lat of [52.5, -33.9, 41.9, 69.6]) {
+          const t = cityVerticalContext(v, "en", place(`City${i}`, lat))!;
+          if (shape.test(t)) farAway.push(`${v}@${lat}/City${i}`);
+        }
+      }
+      expect(farAway.slice(0, 3), `${v}: equator wording leaked away from the equator`).toEqual([]);
+
+      // On the equator it must ALWAYS appear — the other three say nothing there.
+      for (const lat of [0, 1.3, -4.3, 6.5, -7.2]) {
+        const t = cityVerticalContext(v, "en", place("Equatorville", lat))!;
+        expect(shape.test(t), `${v}@${lat}: ${t.slice(0, 70)}`).toBe(true);
+      }
+    }
+  });
+
+  it("the equator variants never name a swing that is nearly zero", () => {
+    // The whole point: {swing} and {minDay} are what made the old sentence vacuous there.
+    const SWING: ContextView[] = ["outdoor", "besttime", "longrange", "weekend"];
+    const bad: string[] = [];
+    for (const lang of LANGS) {
+      for (const v of SWING) {
+        const eq = VERTICAL_CONTEXT_DATA[lang]?.[v]?.[3];
+        if (!eq) continue; // fourth variant not translated yet
+        if (/\{swing\}|\{minDay\}/.test(eq)) bad.push(`${lang}/${v}`);
       }
     }
     expect(bad.slice(0, 5)).toEqual([]);

@@ -26,6 +26,7 @@ import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
+import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 
 const round = (n: number) => Math.round(n);
 const dShort = (iso: string, bcp: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { day: "numeric", month: "short", timeZone: "UTC" });
@@ -57,7 +58,9 @@ export async function longRangeMetadata(segs: string[], lang: PageLang): Promise
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const robots = cityDataRobotsLang(city, !!lr, lang);
   const title = s("metaTitle", { city: cityLoc });
-  const description = s("metaDesc", { city: cityLoc, country });
+  // Lead with the same evergreen, per-city paragraph the body opens with, so this view's snippet
+  // stops being one template sentence repeated across every city in it.
+  const description = cityVerticalDescription("longrange", lang, city, s("metaDesc", { city: cityLoc, country }));
   const images = ogCityImage(city.name, countryName(city.countryCode), (translated ? lang : "en"), title, { kind: "longrange", cc: city.countryCode });
   return {
     robots,
@@ -86,7 +89,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
     const fbLd = jsonLdScript([
       trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: s("crumb"), url: path }]),
       placeLd(city, prefix),
-      webPageLd({ path, name: `${city.name} Long-Range Forecast`, dateModified: new Date().toISOString(), inLanguage: bcp }),
+      webPageLd({ path, name: s("fallbackH1", { city: cityLoc }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     ]);
     return (
       <div dir={rtl ? "rtl" : "ltr"} className="pb-6">
@@ -128,7 +131,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   const ld = jsonLdScript([
     trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: s("crumb"), url: path }]),
     placeLd(city, prefix),
-    webPageLd({ path, name: `${city.name} Long-Range Forecast`, dateModified: new Date().toISOString(), inLanguage: bcp }),
+    webPageLd({ path, name: s("h1", { city: cityLoc }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     faqLd(faqs),
   ]);
 

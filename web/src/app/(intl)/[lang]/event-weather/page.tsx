@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { isSeoLang, localizedHreflang, OG_LOCALE, BCP47, RTL_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { collectionPageLd, itemListLd, trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { tstr } from "@/lib/i18n-server";
 import { EventsHubView } from "@/components/seo/EventsHubView";
 import { buildEventCards } from "@/lib/seo/event-cards";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
@@ -69,7 +70,7 @@ export default async function LocalizedEventHubPage({ params }: { params: Promis
   const cards = buildEventCards();
 
   const ld = jsonLdScript([
-    trailLd([{ name: "Home", url: `/${lang}` }, { name: t.heading, url: `/${lang}/event-weather` }]),
+    trailLd([{ name: tstr(lang, "nav.home"), url: `/${lang}` }, { name: t.heading, url: `/${lang}/event-weather` }]),
     collectionPageLd({
       path: `/${lang}/event-weather`,
       name: t.metaTitle,

@@ -57,7 +57,7 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
       cities.map((c) => ({ name: localizedCity(c.name, lang), url: cityPath(c) })),
       prefix,
     ),
-    webPageLd({ path: `${prefix}/country/${cs}`, name: `${country} Weather`, dateModified: new Date().toISOString(), inLanguage: BCP47[lang] }),
+    webPageLd({ path: `${prefix}/country/${cs}`, name: ps(lang, "country.h1", { country }), dateModified: new Date().toISOString(), inLanguage: BCP47[lang] }),
     faqLd(faqs),
   ]);
 

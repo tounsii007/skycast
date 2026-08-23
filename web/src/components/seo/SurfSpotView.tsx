@@ -26,6 +26,8 @@ import { hasSurfData } from "@/lib/seo/data-quality";
 import { resolveSurfSpot, nearbySurfSpots, type SurfSpot } from "@/lib/seo/surf-spots";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { localizedSurfBlurb } from "@/lib/seo/surfspot-blurbs";
+import { surfDescOverride } from "@/lib/seo/surf-desc-overrides";
+import { composeMetaDesc } from "@/lib/seo/meta-description";
 import { slugify } from "@/lib/slug";
 import { compass, fmtNum } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
@@ -100,6 +102,10 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
   const breakLabel = p(`surfspot.break.${spot.break}`);
   const skillLabel = p(`surfspot.skill.${spot.skill}`);
   const nearby = nearbySurfSpots(spot.lat, spot.lon, 8, spot.name);
+  // Flagship breaks carry a hand-written lead instead of the generated blurb; everything else
+  // keeps the blurb. Break names are proper nouns, so the name goes in unlocalized.
+  // See surf-desc-overrides.ts.
+  const descOverride = surfDescOverride(slug, lang, spot.name);
 
   // No sea state (sheltered / micro-scale break, or the marine grid missed it) → a friendly notice
   // plus the nearby list, rather than an empty page. The metadata gate noindexes this case.
@@ -211,7 +217,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
       {/* ── About the break ─────────────────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("surfspot.breakInfo")}>
         <h2 className="text-sm font-semibold text-ink">{p("surfspot.breakInfo")}</h2>
-        <p className="mt-1.5 text-[13px] leading-relaxed text-ink-dim">{localizedSurfBlurb(spot.blurb, lang)}</p>
+        <p className="mt-1.5 text-[13px] leading-relaxed text-ink-dim">{descOverride ?? localizedSurfBlurb(spot.blurb, lang)}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-ink" style={{ background: tint(SEA, 16) }}>
             <span className="text-ink-dim">{p("surfspot.breakType")}:</span> {breakLabel}
@@ -494,7 +500,14 @@ export async function surfSpotMetadata(slug: string, lang: PageLang) {
   if (!spot) return { title: "Surf spot not found" };
   const country = localizedCountry(spot.countryCode, lang, countryName(spot.countryCode));
   const title = ps(lang, "surfspot.metaTitle", { spot: spot.name });
-  const description = ps(lang, "surfspot.metaDesc", { spot: spot.name, country });
+  // The template alone was one sentence shared by all 308 breaks, with only the spot and the
+  // country swapped. Same precedence as the body's "About the break" lead: the hand-written
+  // sentence where one exists, otherwise the break's own hook — so every break opens on its own
+  // words, not just the flagships.
+  // Break names stay unlocalized here for the same reason as in the body — they are proper nouns.
+  const baseDesc = ps(lang, "surfspot.metaDesc", { spot: spot.name, country });
+  const lead = surfDescOverride(slug, lang, spot.name) ?? localizedSurfBlurb(spot.blurb, lang);
+  const description = composeMetaDesc(lead, baseDesc);
   const data = await getSurfCached(spot.lat, spot.lon);
   const noindex = !data || !hasSurfData(data);
   const translated = lang !== "en" && hasSurfSpotLocale(lang);

@@ -36,7 +36,13 @@ export type ContextView =
   | "soaring" | "confidence" | "besttime"
   | "flood" | "longrange"
   | "air" | "outdoor"
-  | "tomorrow" | "weekend";
+  | "tomorrow" | "weekend"
+  | "faq";
+
+/** Three wordings, plus an OPTIONAL fourth used only near the equator (see SWING_VIEWS).
+ *  A union rather than a 3-tuple so a language can ship the fourth without a type error, and
+ *  rather than string[] so a language cannot ship two and still pass. */
+export type SwingPool = readonly [string, string, string] | readonly [string, string, string, string];
 
 export interface VerticalContextDict {
   /** Placeholders: {city} {lat} {maxElev} {eqElev} {maxDay} {solsticeMonth}. */
@@ -81,13 +87,13 @@ export interface VerticalContextDict {
   confidence: [string, string, string];
   /** Placeholders: {city} {lat} {maxElev} {eqElev} {maxDay} {minDay} {swing} {solsticeMonth}.
    *  How sharply a year is divided into seasons — the question the page exists to answer. */
-  besttime: [string, string, string];
+  besttime: SwingPool;
   /** Placeholders: {city} {lat} {belt}. A river answers the rainfall regime of its belt long
    *  before it answers the last few days of weather. */
   flood: [string, string, string];
   /** Placeholders: {city} {lat} {maxDay} {minDay} {swing}. Past a week, a long-range outlook is
    *  largely the seasonal march — the part nobody has to predict. */
-  longrange: [string, string, string];
+  longrange: SwingPool;
   /** Placeholders: {city} {lat} {belt} {maxElev} {eqElev} {solsticeMonth}. Air quality is a
    *  ventilation problem and a photochemistry problem; the belt drives the first, the sun the
    *  second, and neither changes between one reading and the next. */
@@ -95,16 +101,33 @@ export interface VerticalContextDict {
   /** Placeholders: {city} {lat} {maxDay} {minDay} {swing} {solsticeMonth}. The daylight window is
    *  the outdoor-planning constraint no forecast can move — and the one this vertical never
    *  stated, even though it decides how much of a day is usable at all. */
-  outdoor: [string, string, string];
+  outdoor: SwingPool;
   /** Placeholders: {city} {lat} {maxElev} {eqElev} {maxDay} {minDay} {solsticeMonth}. One day out
    *  is the horizon a forecast handles best, so the evergreen half is the geometric ceiling on
    *  how much heating a single day can pick up here. */
   tomorrow: [string, string, string];
+  /** Placeholders: {city} {lat} {maxElev} {eqElev} {maxDay} {minDay} {belt}. /faq/<city> answers
+   *  live questions, so its only per-place words CHANGE HOURLY — measured 22.08.2026, fair
+   *  similarity 0.760 with just 74 unshared words, every one of them a current reading. Strip
+   *  those and the stable text is the place name. This is the page's first sentence that
+   *  survives a re-crawl. */
+  faq: [string, string, string];
   /** Placeholders: {city} {lat} {maxDay} {minDay} {swing} {solsticeMonth}. A weekend is the
    *  shortest span over which the season is effectively constant — which is exactly why the
    *  difference between its two days is weather rather than season. */
-  weekend: [string, string, string];
+  weekend: SwingPool;
 }
+
+/** Views whose every variant hinges on the daylight SWING. Near the equator that framing
+ *  degenerates — "daylight swings 0.0 hours between the two ends of the year, 12.0 at one and
+ *  12.0 at the other" is arithmetically right and says nothing — so these four carry a FOURTH,
+ *  equator-only variant. The other views state the two day lengths without calling the
+ *  difference a swing ("between 11.9 and 12.1 hours"), which is unexciting but true. */
+const SWING_VIEWS = new Set<ContextView>(["outdoor", "besttime", "longrange", "weekend"]);
+
+/** Below this latitude the swing is under an hour: 0.0 h at 0°, 0.4 h at 3°, 0.6 h at 6°,
+ *  reaching 1.0 h only around 8°. Measured, not guessed. */
+const EQUATOR_LAT = 8;
 
 function hash(s: string): number {
   let h = 0;
@@ -133,8 +156,15 @@ export function cityVerticalContext(
   // missing paragraph into a 500. Missing copy must degrade to no paragraph, never to an error.
   // Typed as a tuple, so the length check has to go through a widened view of it — the point is
   // the RUNTIME shape of a half-landed translation batch, which the type cannot describe.
-  const pool = d[view] as readonly string[] | undefined;
+  let pool = d[view] as readonly string[] | undefined;
   if (!Array.isArray(pool) || pool.length === 0 || !Array.isArray(d.belts)) return null;
+  // The equator variant is chosen by LATITUDE, never by the hash. Letting it into the normal
+  // rotation would put "day length barely moves" on Oslo for a quarter of all places — a
+  // factual error, not a style one.
+  if (SWING_VIEWS.has(view) && pool.length > 3) {
+    pool = Math.abs(place.lat) < EQUATOR_LAT ? [pool[3]] : pool.slice(0, 3);
+  }
+
   const g = sunGeometry(place.lat);
   // Round the daylight pair ONCE, then take the swing from the rounded values. Rounding the three
   // numbers independently lets a paragraph contradict itself in front of the reader: measured live

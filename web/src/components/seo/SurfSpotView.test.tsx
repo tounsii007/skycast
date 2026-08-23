@@ -93,7 +93,11 @@ describe("SurfSpotView", () => {
     expect(html).toContain("Uluwatu surf report");
     expect(html).toContain("Reef break"); // break-type label
     expect(html).toContain("Advanced surfers"); // skill label
-    expect(html).toContain("Bukit reef wall"); // blurb
+    // Uluwatu is a FLAGSHIP break, so its lead is the hand-written sentence from
+    // surf-desc-overrides.ts, not the generated "Bukit reef wall" blurb. The blurb path is
+    // still covered — by the localized case below, which uses a break with no override.
+    expect(html).toContain("limestone reef");
+    expect(html).not.toContain("Bukit reef wall");
     // Live sea state
     expect(html).toContain("Wave height");
     expect(html).toContain("Swell");
@@ -135,9 +139,11 @@ describe("SurfSpotView", () => {
     getSurfClimateCached.mockResolvedValue(climateFixture);
     nearestNamedPlace.mockResolvedValue({ name: "Uluwatu", countryCode: "ID", slug: "uluwatu", lat: -8.8, lon: 115.1 });
     const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "de" }));
-    // Localized break hook, not the English "Bukit reef wall".
-    expect(html).toContain("Bukit-Reefwand");
+    // German lead for a flagship break: the hand-written override, natively written — not the
+    // English one and not the generated "Bukit-Reefwand" hook.
+    expect(html).toContain("Kalksteinriff");
     expect(html).not.toContain("Bukit reef wall");
+    expect(html).not.toContain("limestone reef");
     // Native chrome around it (German H1 + break-type label).
     expect(html).toContain("Uluwatu Surfbericht");
     expect(html).toContain("Reefbreak");

@@ -71,6 +71,10 @@ describe("FAQ copy is natively translated in every SEO language", () => {
       coldDate: "9 Feb 2021", firstYear: "1979", slope: "0.42", total: "1.9", months: "May–September",
       forecastTo: "5 Sep", mean: "14", risk: "low", flow: "120", stand: "1.2 m", river: "Rhine",
       moisture: "24 %", peak: "8", time: "13:00", uv: "8", uvmax: "9", cat: "VFR", iata: "FRA",
+      // /uv-index questions 2 and 3: the protection window and the sun elevation. They used to
+      // take no vars at all — the answers were the WHO ladder and an abstract note, identical
+      // under every city page.
+      from: "09:00", to: "16:00", maxElev: "72", eqElev: "48",
       airport: "Frankfurt", nearClause: "", region: "Bavaria", cityLoc: "Berlin",
       // Family-specific vars: hydrology, marine, alpine, solar and air-quality answers each
       // interpolate their own measurements. Listed rather than pattern-matched so a NEW

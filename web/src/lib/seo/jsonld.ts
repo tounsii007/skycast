@@ -69,28 +69,39 @@ export function siteIdentityLd(): object[] {
   ];
 }
 
-export function breadcrumbLd(city: City, prefix = ""): object {
+/** Localized crumb labels for {@link breadcrumbLd}. The English defaults stand in only when a
+ *  caller has none — every /<lang>/ page passes its own, because a breadcrumb rung that reads
+ *  "Home > Germany > Hesse" under a `lang="de"` document both contradicts the VISIBLE trail
+ *  (which is fully localized) and is what Google renders as the SERP crumb path. */
+export interface CrumbLabels {
+  home?: string;
+  country?: string;
+  region?: string;
+  city?: string;
+}
+
+export function breadcrumbLd(city: City, prefix = "", labels?: CrumbLabels): object {
   const items: object[] = [
-    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}${prefix || ""}` },
-    { "@type": "ListItem", position: 2, name: countryName(city.countryCode), item: `${SITE_URL}${prefix}/country/${countrySlug(city.countryCode)}` },
+    { "@type": "ListItem", position: 1, name: labels?.home ?? "Home", item: `${SITE_URL}${prefix || ""}` },
+    { "@type": "ListItem", position: 2, name: labels?.country ?? countryName(city.countryCode), item: `${SITE_URL}${prefix}/country/${countrySlug(city.countryCode)}` },
   ];
   // Region tier — inserted ONLY when the region hub is reachable/indexable (≥10 cities, no slug
   // collision), so the breadcrumb never links a noindex region. Mirrors the visible HTML breadcrumb
   // in CityWeather. position stays sequential (items.length + 1) whether or not the region appears.
   if (city.region && city.regionName && city.regionHubIndexable) {
-    items.push({ "@type": "ListItem", position: items.length + 1, name: city.regionName, item: `${SITE_URL}${prefix}/weather/${countrySlug(city.countryCode)}/${city.region}` });
+    items.push({ "@type": "ListItem", position: items.length + 1, name: labels?.region ?? city.regionName, item: `${SITE_URL}${prefix}/weather/${countrySlug(city.countryCode)}/${city.region}` });
   }
-  items.push({ "@type": "ListItem", position: items.length + 1, name: city.name, item: `${SITE_URL}${prefix}${cityPath(city)}` });
+  items.push({ "@type": "ListItem", position: items.length + 1, name: labels?.city ?? city.name, item: `${SITE_URL}${prefix}${cityPath(city)}` });
   return { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items };
 }
 
-export function countryBreadcrumbLd(countryCode: string, prefix = ""): object {
+export function countryBreadcrumbLd(countryCode: string, prefix = "", labels?: Pick<CrumbLabels, "home" | "country">): object {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}${prefix || ""}` },
-      { "@type": "ListItem", position: 2, name: countryName(countryCode), item: `${SITE_URL}${prefix}/country/${countrySlug(countryCode)}` },
+      { "@type": "ListItem", position: 1, name: labels?.home ?? "Home", item: `${SITE_URL}${prefix || ""}` },
+      { "@type": "ListItem", position: 2, name: labels?.country ?? countryName(countryCode), item: `${SITE_URL}${prefix}/country/${countrySlug(countryCode)}` },
     ],
   };
 }
@@ -223,14 +234,18 @@ interface AirportLike {
   lon: number;
 }
 
-export function airportBreadcrumbLd(a: AirportLike): object {
+/** The airport trail. `prefix` matters as much as the labels: without it every /<lang>/ twin
+ *  pointed its rungs at the ENGLISH home/country/airport pages, i.e. away from its own canonical. */
+export function airportBreadcrumbLd(a: AirportLike, prefix = "", labels?: Pick<CrumbLabels, "home" | "country">): object {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: countryName(a.countryCode), item: `${SITE_URL}/country/${countrySlug(a.countryCode)}` },
-      { "@type": "ListItem", position: 3, name: `${a.name} Airport (${a.iata})`, item: `${SITE_URL}/airport-weather/${a.iata.toLowerCase()}` },
+      { "@type": "ListItem", position: 1, name: labels?.home ?? "Home", item: `${SITE_URL}${prefix || ""}` },
+      { "@type": "ListItem", position: 2, name: labels?.country ?? countryName(a.countryCode), item: `${SITE_URL}${prefix}/country/${countrySlug(a.countryCode)}` },
+      // Name + IATA code: a proper noun plus an ISO code reads correctly in every language,
+      // where "… Airport" left an English word in the middle of a localized trail.
+      { "@type": "ListItem", position: 3, name: `${a.name} (${a.iata})`, item: `${SITE_URL}${prefix}/airport-weather/${a.iata.toLowerCase()}` },
     ],
   };
 }
