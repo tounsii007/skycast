@@ -217,14 +217,66 @@ function localDay(iso: string, timeZone: string): string {
  * longitude ≈ 1 hour of solar time. Clamped to the real-world [-12, +14] band.
  *
  * met.no's compact product carries no timezone, so when the route falls back we
- * have no IANA zone to bucket the daily min/max by. Bucketing by the *requested*
- * coordinate's solar offset is strictly better than the UTC default the audit
- * flagged: it keeps each day's tmin/tmax on the correct local-day boundary (a
- * point near the dateline could otherwise be a full calendar day off).
+ * have no IANA zone to bucket the daily min/max by, and solar time is the best
+ * a longitude alone can say. It is monotone in longitude and within a few hours
+ * of legal time nearly everywhere — but NOT near the anti-meridian, where whole
+ * countries keep a political offset a full day away from their solar one. Use
+ * {@link utcOffsetHours}, which knows those, rather than calling this directly.
  */
 export function estimateOffsetHours(lon: number): number {
   if (!Number.isFinite(lon)) return 0;
   return Math.max(-12, Math.min(14, Math.round(lon / 15)));
+}
+
+/**
+ * The inhabited places whose legal UTC offset is roughly a DAY away from their
+ * solar one. All of them sit just east of the anti-meridian on longitude yet keep
+ * the calendar of the west Pacific, so `round(lon / 15)` puts them 23–26 h out —
+ * far enough to file every reading under the wrong date. Elsewhere on Earth
+ * politics moves the clock by at most a few hours, which cannot flip a day, so
+ * this table is deliberately confined to that one meridian.
+ *
+ * Longitude alone cannot separate them: Kiritimati (UTC+14) and Penrhyn in the
+ * Cook Islands (UTC−10) are 1.5° apart, so the boxes are keyed on latitude too.
+ * Ordered most-specific first; the first box containing the point wins.
+ */
+const ANTIMERIDIAN_ZONES: ReadonlyArray<{
+  readonly name: string;
+  readonly lat: readonly [number, number];
+  readonly lon: readonly [number, number];
+  readonly offset: number;
+}> = [
+  // Kiribati, Line Islands (UTC+14) — split north/south of the equator so the
+  // southern box can stop east of the Cook Islands' northern atolls.
+  { name: "Pacific/Kiritimati (north)", lat: [0, 7], lon: [-162, -149], offset: 14 },
+  { name: "Pacific/Kiritimati (south)", lat: [-12, 0], lon: [-157, -149], offset: 14 },
+  // Kiribati, Phoenix Islands (UTC+13).
+  { name: "Pacific/Kanton", lat: [-5.2, -2.4], lon: [-175, -170.4], offset: 13 },
+  // Samoa (UTC+13) — American Samoa next door stayed on UTC−11 in 2011 and is
+  // east of −171.3, so the eastern edge here is what keeps the two apart.
+  { name: "Pacific/Apia", lat: [-14.2, -13.3], lon: [-173, -171.3], offset: 13 },
+  { name: "Pacific/Fakaofo (Tokelau)", lat: [-9.6, -8.3], lon: [-172.7, -170.9], offset: 13 },
+  { name: "Pacific/Tongatapu", lat: [-22.5, -15.3], lon: [-176.5, -173.5], offset: 13 },
+  { name: "Pacific/Wallis", lat: [-14.5, -13.1], lon: [-178.4, -175.9], offset: 12 },
+  { name: "Pacific/Fiji (eastern Lau)", lat: [-21, -15], lon: [-180, -177.5], offset: 12 },
+  // Chatham Islands run UTC+12:45; whole hours are all this fallback can carry,
+  // so 13 leaves it 15 minutes out instead of a day.
+  { name: "Pacific/Chatham", lat: [-44.5, -43.5], lon: [-177.2, -176], offset: 13 },
+];
+
+/**
+ * Best-effort UTC offset (whole hours) for a coordinate: the political offset
+ * where it is known to differ from solar time by about a day, else the solar
+ * estimate. This is the LAST resort — every caller should thread the place's real
+ * IANA zone (see timezoneForCoords), which is DST-correct and can express the
+ * half-hour zones this cannot.
+ */
+export function utcOffsetHours(lat: number, lon: number): number {
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return estimateOffsetHours(lon);
+  for (const z of ANTIMERIDIAN_ZONES) {
+    if (lat >= z.lat[0] && lat <= z.lat[1] && lon >= z.lon[0] && lon <= z.lon[1]) return z.offset;
+  }
+  return estimateOffsetHours(lon);
 }
 
 /**
@@ -673,9 +725,9 @@ export async function fetchMetNoForecast(
   return zone
     // Real IANA zone available → DST-correct daily bucketing + reported timezone.
     ? mapMetNoToOpenMeteo(raw, lat, lon, zone, undefined, Date.now())
-    // No zone → best-effort whole-hour solar offset from longitude (15°/hour),
-    // clearly better than UTC for the daily-min/max day boundary.
-    : mapMetNoToOpenMeteo(raw, lat, lon, "UTC", estimateOffsetHours(lon), Date.now());
+    // No zone → best-effort whole-hour offset for the coordinate: solar time from
+    // longitude, except on the anti-meridian where the legal offset is a day away.
+    : mapMetNoToOpenMeteo(raw, lat, lon, "UTC", utcOffsetHours(lat, lon), Date.now());
 }
 
 /**

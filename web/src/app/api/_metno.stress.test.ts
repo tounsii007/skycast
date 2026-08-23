@@ -7,6 +7,7 @@ import {
   mapMetNoToOpenMeteo,
   offsetLabel,
   safeTimeZone,
+  utcOffsetHours,
   solarElevationDeg,
 } from "./_metno";
 
@@ -21,10 +22,10 @@ import {
 // Etc/GMT-14) and real DST zones — asserting the physical/temporal INVARIANTS
 // the source promises rather than pinned magic numbers.
 //
-// Tests-only: no source is modified. A handful of assertions exercise a genuine
-// limitation of the longitude-only offset fallback near the dateline; those are
-// documented with `it.fails(...)` so CI stays green while the weakness is on the
-// record.
+// Two assertions used to exercise a genuine limitation of the longitude-only
+// offset near the dateline and were pinned with `it.fails(...)`. The fallback
+// takes the coordinate now (utcOffsetHours), so they are ordinary assertions and
+// the limitation is a build failure rather than a note.
 // ─────────────────────────────────────────────────────────────────────────────
 
 /** Approx solstice/equinox UTC instants for 2026 (good enough for the model). */
@@ -276,18 +277,37 @@ describe("estimateOffsetHours + offsetLabel — every longitude → an Intl-safe
     }
   });
 
-  // WEAKNESS: the longitude-only offset ignores political timezones, so places
-  // EAST of the dateline that legally run UTC+13/+14 (Kiritimati, Samoa) get a
-  // wildly wrong offset (≈UTC−10/−11) — a ~24h error. The source's own doc
-  // claims the longitude offset keeps the daily boundary correct "near the
-  // dateline"; for these real zones it does the opposite. Documented, not fixed.
-  it.fails("WEAKNESS: longitude offset is ~24h wrong for Kiritimati (real UTC+14, lon −157)", () => {
-    // Real Pacific/Kiritimati offset is +14; the longitude estimate is nowhere near.
-    expect(estimateOffsetHours(-157.36)).toBe(14);
+  // Longitude alone cannot know a political timezone, and east of the anti-meridian
+  // that gap is a whole day: Kiritimati and Samoa sit at −157°/−172° yet keep
+  // UTC+14/+13. estimateOffsetHours stays honest about being solar (the monotonicity
+  // above depends on it); utcOffsetHours is the one the fallback calls, and it knows
+  // those zones. These two were `it.fails` until it existed.
+  it("the coordinate offset is the real one at Kiritimati (UTC+14, lon −157)", () => {
+    expect(utcOffsetHours(1.87, -157.36)).toBe(14);
+    // …while the longitude-only estimate is still, correctly, solar.
+    expect(estimateOffsetHours(-157.36)).toBe(-10);
   });
 
-  it.fails("WEAKNESS: longitude offset is ~24h wrong for Samoa/Apia (real UTC+13, lon −171)", () => {
-    expect(estimateOffsetHours(-171.76)).toBe(13);
+  it("the coordinate offset is the real one at Samoa/Apia (UTC+13, lon −171)", () => {
+    expect(utcOffsetHours(-13.83, -171.76)).toBe(13);
+    expect(estimateOffsetHours(-171.76)).toBe(-11);
+  });
+
+  it("does not swallow the neighbours that really do run solar time", () => {
+    // American Samoa stayed on UTC−11 when Samoa jumped the line in 2011, and it is
+    // 1.1° away; the Cook Islands' northern atolls sit between the Line Islands'
+    // two boxes. Both must come out on the solar branch, not on a +13/+14 box.
+    expect(utcOffsetHours(-14.28, -170.7)).toBe(-11); // Pago Pago
+    expect(utcOffsetHours(-8.98, -158.05)).toBe(-11); // Penrhyn, Cook Islands
+    expect(utcOffsetHours(-17.53, -149.57)).toBe(-10); // Papeete
+  });
+
+  it("falls back to the solar estimate off the anti-meridian and on bad input", () => {
+    for (const lon of [-120, -75, -30, 0, 30, 75, 120, 179]) {
+      expect(utcOffsetHours(48, lon)).toBe(estimateOffsetHours(lon));
+    }
+    expect(utcOffsetHours(NaN, 30)).toBe(estimateOffsetHours(30));
+    expect(utcOffsetHours(0, NaN)).toBe(0);
   });
 });
 

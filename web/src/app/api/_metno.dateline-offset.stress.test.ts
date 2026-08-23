@@ -4,6 +4,7 @@ import {
   mapMetNoToOpenMeteo,
   offsetLabel,
   safeTimeZone,
+  utcOffsetHours,
 } from "./_metno";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -17,16 +18,17 @@ import {
 // dateline could otherwise be a full calendar day off)."
 //
 // This file CROSS-VALIDATES the two code paths the mapper supports:
-//   (A) offsetHours = estimateOffsetHours(lon)   — the no-tz fallback
+//   (A) offsetHours = utcOffsetHours(lat, lon)   — the no-tz fallback
 //   (B) timezone   = the location's real IANA zone — what safeTimeZone threads
-// For most of the world they agree. For the REAL UTC+13/+14 zones that sit east
-// of the dateline (Kiritimati, Samoa/Apia, Tokelau) longitude is ~−157..−172,
-// so the solar offset is ≈−10/−11 — a ~24h error that buckets met.no's UTC
-// instants onto the WRONG calendar day. Those mismatches are pinned with
-// `it.fails(...)` so CI stays green while the weakness stays on the record.
+// For most of the world the solar offset alone was enough. For the REAL UTC+13/+14
+// zones east of the anti-meridian (Kiritimati, Samoa/Apia, Tokelau) longitude is
+// ~−157..−172, so solar time reads ≈−10/−11 — a ~24h error that filed met.no's
+// instants under the WRONG calendar day. Those four mismatches were pinned with
+// `it.fails(...)`; utcOffsetHours knows those zones now and they are ordinary
+// assertions, so a regression fails the build instead of being recorded.
 //
-// Tests-only: NO source is modified. Locations span the dateline, both poles,
-// the equator, the tropics, DST zones, fixed-offset zones, and a leap day.
+// Locations span the dateline, both poles, the equator, the tropics, DST zones,
+// fixed-offset zones, and a leap day.
 // ─────────────────────────────────────────────────────────────────────────────
 
 /** Build a met.no compact timeseries from (isoTime, tempC) pairs. */
@@ -61,13 +63,13 @@ type Daily = ReturnType<typeof mapMetNoToOpenMeteo>["daily"];
 
 /** Which local-day string a given met.no UTC instant lands in, under the
  *  longitude-offset fallback (A) — read straight off the mapper output. */
-function offsetPathDay(iso: string, lon: number): string {
+function offsetPathDay(iso: string, lat: number, lon: number): string {
   const out = mapMetNoToOpenMeteo(
     seriesFixture([{ time: iso, temp: 10 }]),
-    0,
+    lat,
     lon,
     "UTC",
-    estimateOffsetHours(lon),
+    utcOffsetHours(lat, lon),
   );
   return (out.daily.time as string[])[0];
 }
@@ -105,25 +107,29 @@ describe("dateline fallback — the cited Kiritimati / Apia inputs", () => {
     expect(safeTimeZone("Pacific/Apia")).toBe("Pacific/Apia");
   });
 
-  // WEAKNESS: the cited instant buckets onto the WRONG calendar day on the
-  // longitude-offset fallback path. 2026-06-15T01:00Z is the 15th in real
-  // UTC+14 Kiritimati but the fallback files it under the 14th.
-  it.fails("WEAKNESS: Kiritimati 2026-06-15T01:00Z buckets to the WRONG day via the lon fallback", () => {
-    expect(offsetPathDay("2026-06-15T01:00:00Z", -157.36)).toBe(
+  // The cited instant: 2026-06-15T01:00Z is 15:00 on the 15th in real UTC+14
+  // Kiritimati. The longitude fallback filed it under the 14th; the coordinate
+  // fallback agrees with the real zone.
+  it("Kiritimati 2026-06-15T01:00Z buckets to the same day as the real zone", () => {
+    expect(offsetPathDay("2026-06-15T01:00:00Z", 1.87, -157.36)).toBe(
       ianaPathDay("2026-06-15T01:00:00Z", "Pacific/Kiritimati"),
     );
+    expect(offsetPathDay("2026-06-15T01:00:00Z", 1.87, -157.36)).toBe("2026-06-15");
   });
 
-  it.fails("WEAKNESS: Apia 2026-06-15T01:00Z buckets to the WRONG day via the lon fallback", () => {
-    expect(offsetPathDay("2026-06-15T01:00:00Z", -171.76)).toBe(
+  it("Apia 2026-06-15T01:00Z buckets to the same day as the real zone", () => {
+    expect(offsetPathDay("2026-06-15T01:00:00Z", -13.83, -171.76)).toBe(
       ianaPathDay("2026-06-15T01:00:00Z", "Pacific/Apia"),
     );
   });
 
-  // Pin the actual (wrong) behaviour so a future fix makes THIS test fail loudly
-  // — i.e. this passes today precisely because the fallback is off by a day.
-  it("pins the current (incorrect) fallback bucketing: lands on the 14th, real zone says the 15th", () => {
-    expect(offsetPathDay("2026-06-15T01:00:00Z", -157.36)).toBe("2026-06-14");
+  // The solar estimate is untouched and still lands on the 14th — kept as the
+  // record of WHY the coordinate lookup exists, not as the fallback's behaviour.
+  it("the solar path alone would still land a day early", () => {
+    const solarDay = (out: ReturnType<typeof mapMetNoToOpenMeteo>) => (out.daily.time as string[])[0];
+    expect(solarDay(mapMetNoToOpenMeteo(
+      seriesFixture([{ time: "2026-06-15T01:00:00Z", temp: 10 }]), 1.87, -157.36, "UTC", estimateOffsetHours(-157.36),
+    ))).toBe("2026-06-14");
     expect(ianaPathDay("2026-06-15T01:00:00Z", "Pacific/Kiritimati")).toBe("2026-06-15");
   });
 });
@@ -150,18 +156,26 @@ describe("dateline fallback — error magnitude vs the real political offset", (
     }
   });
 
-  // WEAKNESS aggregate: across a window of met.no-style hourly instants, the
-  // fallback's bucketed day differs from the real-zone bucketed day for EVERY
-  // hour at these locations — never a single agreement.
-  it.fails("WEAKNESS: not one hour agrees between fallback and real zone at Kiritimati", () => {
-    let anyAgree = false;
+  // Aggregate: across a full day of met.no-style hourly instants, the fallback used
+  // to disagree with the real zone at EVERY hour. Now it agrees at every hour.
+  it("every hour of the day agrees between fallback and real zone at Kiritimati", () => {
+    const disagreeing: string[] = [];
     for (let h = 0; h < 24; h++) {
       const iso = `2026-06-15T${String(h).padStart(2, "0")}:00:00Z`;
-      if (offsetPathDay(iso, -157.36) === ianaPathDay(iso, "Pacific/Kiritimati")) {
-        anyAgree = true;
+      if (offsetPathDay(iso, 1.87, -157.36) !== ianaPathDay(iso, "Pacific/Kiritimati")) {
+        disagreeing.push(iso);
       }
     }
-    expect(anyAgree).toBe(true); // it never agrees → this assertion fails (documented)
+    expect(disagreeing, `hours the fallback still mis-buckets:\n${disagreeing.join("\n")}`).toEqual([]);
+  });
+
+  it("every hour agrees at Apia and Fakaofo too", () => {
+    for (const [lat, lon, tz] of [[-13.83, -171.76, "Pacific/Apia"], [-9.38, -171.21, "Pacific/Fakaofo"]] as const) {
+      for (let h = 0; h < 24; h++) {
+        const iso = `2026-06-15T${String(h).padStart(2, "0")}:00:00Z`;
+        expect(offsetPathDay(iso, lat, lon), `${tz} ${iso}`).toBe(ianaPathDay(iso, tz));
+      }
+    }
   });
 });
 
@@ -183,7 +197,11 @@ describe("offset-path vs IANA-path AGREE for zones whose legal offset ≈ their 
       const off = estimateOffsetHours(lon);
       // sanity: the chosen IANA Etc label matches the longitude-derived offset
       expect(offsetLabel(off)).toBe(tz === "UTC" ? "UTC" : tz);
-      expect(offsetPathDay(iso, lon)).toBe(ianaPathDay(iso, tz));
+      // A mid-latitude: these cases stand for Japan, the US east coast, eastern
+      // Europe and the mid-Pacific, none of which is in an anti-meridian box, so the
+      // coordinate fallback resolves to exactly the solar offset asserted above.
+      // (Latitude matters: −150° on the equator IS in the Line Islands, at +14.)
+      expect(offsetPathDay(iso, 40, lon)).toBe(ianaPathDay(iso, tz));
     }
   });
 
@@ -192,7 +210,7 @@ describe("offset-path vs IANA-path AGREE for zones whose legal offset ≈ their 
       const tz = offsetLabel(estimateOffsetHours(lon));
       for (let h = 0; h < 24; h++) {
         const iso = `2026-06-15T${String(h).padStart(2, "0")}:00:00Z`;
-        expect(offsetPathDay(iso, lon)).toBe(ianaPathDay(iso, tz));
+        expect(offsetPathDay(iso, 40, lon)).toBe(ianaPathDay(iso, tz));
       }
     }
   });
@@ -216,23 +234,23 @@ describe("daily min/max land on the wrong calendar day under the dateline fallba
     expect(dayStats(out.daily, "2026-06-15")).toEqual({ max: 28, min: 16 });
   });
 
-  // WEAKNESS: the longitude fallback (offset −10) splits that single local day
-  // across the 14th and 15th, so neither the true daily max NOR min is reported
-  // against the correct calendar day.
-  it.fails("WEAKNESS: the fallback fractures one local day and mis-dates the daily max/min", () => {
+  // The longitude fallback (offset −10) filed that single local day under the 14th,
+  // so neither the true daily max NOR min was reported against the right calendar
+  // day. The coordinate fallback puts all four hours on the 15th, as the real zone does.
+  it("the fallback keeps the local day intact and dates the daily max/min correctly", () => {
     const out = mapMetNoToOpenMeteo(
       kiriDay,
       1.87,
       -157.36,
       "UTC",
-      estimateOffsetHours(-157.36),
+      utcOffsetHours(1.87, -157.36),
     );
     // What the REAL zone produces (the correct answer):
     expect(out.daily.time).toEqual(["2026-06-15"]);
     expect(dayStats(out.daily, "2026-06-15")).toEqual({ max: 28, min: 16 });
   });
 
-  it("pins the fallback's actual (wrong) split so a future fix trips this test", () => {
+  it("the solar offset alone still stamps the whole day on the 14th (why the lookup exists)", () => {
     const out = mapMetNoToOpenMeteo(
       kiriDay,
       1.87,
