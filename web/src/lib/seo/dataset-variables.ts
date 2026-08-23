@@ -22,6 +22,7 @@
 import { DS_VAR_GERMANIC } from "./dataset-var-loc-germanic";
 import { DS_VAR_ROMANCE } from "./dataset-var-loc-romance";
 import { DS_VAR_SLAVIC } from "./dataset-var-loc-slavic";
+import { DS_VAR_CJK } from "./dataset-var-loc-cjk";
 
 /** One language's terms, keyed on the English term. */
 export type DsVarTable = Record<string, string>;
@@ -32,6 +33,7 @@ export const DS_VAR_LOCALES: Record<string, DsVarTable> = {
   ...DS_VAR_GERMANIC,
   ...DS_VAR_ROMANCE,
   ...DS_VAR_SLAVIC,
+  ...DS_VAR_CJK,
 };
 
 /** The full vocabulary in English, so a coverage test can assert against a known list rather
