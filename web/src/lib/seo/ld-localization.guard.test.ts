@@ -91,6 +91,20 @@ describe("JSON-LD labels on localized surfaces are localized", () => {
     expect(files.length).toBeGreaterThan(50);
   });
 
+  // The other half of the same problem: a field that is simply never filled. webPageLd has
+  // taken an optional description since it was written and 55 of 58 call sites skipped it,
+  // on pages whose localized description was sitting in the same function.
+  it("every webPageLd call states what the page is about", () => {
+    const bare: string[] = [];
+    for (const file of files) {
+      const src = readFileSync(file, "utf8");
+      for (const call of callsOf(src, "webPageLd")) {
+        if (!call.includes("description")) bare.push(relative(ROOT, file).split(sep).join("/"));
+      }
+    }
+    expect(bare, "webPageLd without a description: " + bare.join(", ")).toEqual([]);
+  });
+
   it.each(BUILDERS)("%s call sites pass no English-only name", (fn) => {
     const offenders: string[] = [];
     for (const file of files) {
