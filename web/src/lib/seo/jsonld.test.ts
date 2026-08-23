@@ -119,4 +119,23 @@ describe("breadcrumbLd (city → region → city tier)", () => {
     expect(list[1].item).toContain("/country/brazil");
     expect(list[2]).toMatchObject({ position: 3, name: "Serra" });
   });
+
+  it("renders every rung in the caller's language when crumb labels are passed", () => {
+    const list = items(
+      breadcrumbLd({ ...base, region: "espirito-santo", regionName: "Espírito Santo", regionHubIndexable: true }, "/ja", {
+        home: "天気予報",
+        country: "ブラジル",
+        region: "エスピリトサント州",
+        city: "セーラ",
+      }),
+    );
+    expect(list.map((i) => i.name)).toEqual(["天気予報", "ブラジル", "エスピリトサント州", "セーラ"]);
+    // The URLs stay on the /ja twin — a localized label must never point at the English page.
+    expect(list.every((i) => i.item.includes("/ja"))).toBe(true);
+  });
+
+  it("keeps the English defaults when a caller passes no labels (en pages)", () => {
+    const list = items(breadcrumbLd({ ...base }, "", {}));
+    expect(list.map((i) => i.name)).toEqual(["Home", "Brazil", "Serra"]);
+  });
 });
