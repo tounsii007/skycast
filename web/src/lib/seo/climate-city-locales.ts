@@ -1532,7 +1532,7 @@ export const CLIMATE_CITY_LOCALES: Partial<Record<PageLang, Record<string, strin
     "climate.city.fallbackIntro": `{city}의 기후 평년값을 준비하고 있습니다. 그동안 실시간 예보와 여행 가이드를 살펴보세요.`,
     "climate.city.footer": `10년간의 ERA5 재분석 기반 기후 평년값 · 매일 업데이트 · 데이터: Open-Meteo / ECMWF ERA5.`,
     "climate.city.faq.climateQ": `{city}의 기후는 어떤가요?`,
-    "climate.city.faq.climateA": `{city}은(는) 가장 서늘한 {coolMonth}의 평균 {coolT} °C에서 가장 더운 {warmMonth}의 {warmT} °C까지 움직이며, 연중 폭은 {swing} °C입니다. 이 값들은 ERA5 기준 기간 {baseline}의 평년값이라 오늘 날씨가 아니라 이 도시의 일반적인 상태를 나타냅니다. 위의 월별 그래프에서 전체 곡선을 볼 수 있습니다.`,
+    "climate.city.faq.climateA": `{city}의 기온은 가장 서늘한 {coolMonth}의 평균 {coolT} °C에서 가장 더운 {warmMonth}의 {warmT} °C까지 움직이며, 연중 폭은 {swing} °C입니다. 이 값들은 ERA5 기준 기간 {baseline}의 평년값이라 오늘 날씨가 아니라 이 도시의 일반적인 상태를 나타냅니다. 위의 월별 그래프에서 전체 곡선을 볼 수 있습니다.`,
     "climate.city.faq.hottestQ": `{city}에서 가장 더운 달은 언제인가요?`,
     "climate.city.faq.hottestA": `{city}에서 가장 따뜻한 달은 {month}로 {baseline} 기간 평균 {t} °C이고, 가장 서늘한 달은 {coolMonth}로 {coolT} °C입니다. 나머지 달은 모두 이 둘 사이에 놓입니다. 연평균 하나만으로 한 지역을 설명하기 어려운 이유가 여기에 있습니다. 아래 기록은 개별 날짜가 월평균을 얼마나 넘어섰는지 보여줍니다.`,
     "climate.city.faq.rainQ": `{city}에는 비가 얼마나 오나요?`,
@@ -1541,7 +1541,7 @@ export const CLIMATE_CITY_LOCALES: Partial<Record<PageLang, Record<string, strin
     "climate.city.faq.hotDaysA": `{city}에는 {baseline} 기간 기준으로 30 °C 이상인 날이 연평균 약 {n}일, 25 °C 이상인 날이 약 {summer}일 있습니다. 예보가 아니라 평년값이라, 더운 해에는 훨씬 웃돌고 서늘한 해에는 훨씬 밑돕니다. 위의 일수 패널에는 서리일, 열대야, 결빙일도 함께 있어 연평균보다 한 해의 모양을 더 잘 보여줍니다.`,
     "climate.city.faq.recordQ": `{city}의 역대 최고 기온은 얼마인가요?`,
     "climate.city.faq.recordA": `{city}에서 {baseline} 기간 중 가장 더웠던 날은 {hotDate}로 {hot} °C에 이르렀고, 가장 추웠던 날은 {coldDate}로 {cold} °C까지 내려갔습니다. 둘 다 이 도시 격자 셀에 대한 ERA5 재분석 값이라 단일 공식 관측소가 아니라 지역을 나타내며, 전체 관측 역사가 아니라 기준 기간을 다룹니다.`,
-    "climate.city.faq.warmerQ": `{city}은(는) 더워지고 있나요?`,
+    "climate.city.faq.warmerQ": `{city}의 기후는 더워지고 있나요?`,
     "climate.city.faq.warmerA": `네. {firstYear}년 이후 {city}의 연평균 기온은 10년당 약 {slope} °C, 통틀어 약 {total} °C 올랐습니다. 단일 관측소가 아니라 ERA5 재분석으로 측정한 값입니다. 이 정도 변화는 날씨의 종류가 달라지기보다 더운 날이 늘고 서리 내리는 밤이 줄며 봄이 빨라지는 형태로 나타납니다.`,
   },
   vi: {

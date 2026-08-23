@@ -964,7 +964,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "ko": {
     "season": "{name}에서 가장 안정적인 해변 시즌은 {from}부터 {to}까지입니다.",
     "seasonYear": "{name} 지역은 사계절 내내 즐길 수 있는 해변 여행지입니다.",
-    "blurbLead": "{name}({country})은(는) 인기 있는 해변 여행지입니다 – {blurb}.",
+    "blurbLead": "{name}({country}) 해변은 인기 있는 여행지입니다 – {blurb}.",
     "bdAir": "기온의 따뜻함",
     "bdSun": "햇볕",
     "bdWater": "수온의 따뜻함",

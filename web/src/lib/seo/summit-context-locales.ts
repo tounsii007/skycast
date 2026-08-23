@@ -512,15 +512,15 @@ export const SUMMIT_CONTEXT_DATA: Partial<Record<PageLang, SummitContextDict>> =
   },
   ko: {
     relief: [
-      "{name}은(는) {summitM} m에서 정점을 이루며, 해발 {valleyM} m인 골짜기 바닥보다 {relief} m 높습니다. 표준 기온감률로 따지면 이 고도차만으로도 들머리와 정상 사이에 약 {lapse} °C의 차이가 벌어집니다. 바람은 아직 셈에 넣지 않았습니다.",
+      "{name}의 정상은 해발 {summitM} m이며, 해발 {valleyM} m인 골짜기 바닥보다 {relief} m 높습니다. 표준 기온감률로 따지면 이 고도차만으로도 들머리와 정상 사이에 약 {lapse} °C의 차이가 벌어집니다. 바람은 아직 셈에 넣지 않았습니다.",
       "골짜기의 {valleyM} m에서 정상의 {summitM} m까지, {name}의 수직 고도차는 {relief} m입니다. 올라가는 동안 대략 {lapse} °C가 떨어진다는 뜻이며, 배낭에 무엇을 넣을지 정하는 것이 바로 이 숫자입니다.",
     ],
     prominence: [
       "{name}의 상대고도는 {prominenceM} m입니다. {range}에서 자신보다 높은 곳으로 이어지는 가장 높은 안부에서 얼마나 솟아올랐는지를 나타내는 값이며, 하나의 봉우리와 큰 산의 어깨를 갈라놓는 것이 바로 이 값입니다.",
-      "해발 {summitM} m에 상대고도 {prominenceM} m인 {name}은(는) 더 큰 봉우리의 옆구리에 얹혀 있는 것이 아니라, {range}의 이웃 봉우리들과 뚜렷이 떨어져 서 있습니다.",
+      "해발 {summitM} m에 상대고도 {prominenceM} m인 {name} 봉은 더 큰 봉우리의 옆구리에 얹혀 있는 것이 아니라, {range}의 이웃 봉우리들과 뚜렷이 떨어져 서 있습니다.",
     ],
     daylight: [
-      "{name}은(는) {lat}에서 {summitM} m에 이릅니다. 이곳의 낮은 한여름에 {maxDay}시간, 한겨울에 {minDay}시간이며, 어떤 등반이든 그 창 안에 들어가야 합니다.",
+      "{name}의 고도는 {lat}에서 {summitM} m에 이릅니다. 이곳의 낮은 한여름에 {maxDay}시간, 한겨울에 {minDay}시간이며, 어떤 등반이든 그 창 안에 들어가야 합니다.",
       "{lat}에서 {name}의 하루는 한겨울 {minDay}시간부터 한여름 {maxDay}시간까지 걸쳐 있습니다. 정상 자체는 {summitM} m에 있습니다.",
     ],
     nationalPeak: "이곳은 {country}의 최고점이기도 합니다.",

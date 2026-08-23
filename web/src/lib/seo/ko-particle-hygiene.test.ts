@@ -1,24 +1,34 @@
-// Korean particle hygiene across the hand-written override files.
+// Korean particle hygiene.
 //
 // WHY THIS EXISTS: machine translation leaves two tells in Korean prose that a native reader
 // spots instantly.
 //
 // 1. The bracket allomorph — "{name}은(는) …". That is FORM writing (신청인은(는) …), the way a
-//    government form hedges when it cannot know the noun that will be filled in. Here the noun IS
-//    known at authoring time: {name} is filled per slug from a constant. Prose picks one.
+//    government form hedges when it cannot know the noun that will be filled in.
 //
 // 2. Picking the WRONG one. The allomorph follows the KOREAN READING of the name (외래어 표기법),
 //    never the last Latin letter — "Pipeline" is 파이프라인, whose 린 carries 받침 ㄴ, so it takes
 //    은 despite ending in a Latin vowel; "Supertubos" is 수페르투부스, an open syllable, so it
 //    takes 는 despite ending in a Latin consonant. Any josa helper that reads the Latin string
-//    gets both backwards — which is why there is no runtime particle function here: the particle
-//    is resolved per name, by reading, at authoring time.
+//    gets both backwards.
 //
-// This test cannot re-derive the reading of a Latin name, so it guards what it CAN prove:
-// no bracket forms, no space before a bound particle, Korean sentence punctuation, and — for the
-// names that render in Hangul — that the particle matches the 받침 of the final syllable.
+// The two populations need OPPOSITE fixes, which is why there is no runtime josa helper:
+//
+//  * In the *-desc-overrides.ts files the noun is a compile-time constant per slug, so the
+//    particle was resolved per name, by reading, at authoring time. A bound particle there is
+//    correct and expected.
+//  * In the locale TEMPLATES ({city}, {name}, {a} …) the noun arrives at runtime from a database
+//    of millions of places, and on Korean pages it is usually still in LATIN SCRIPT — the Korean
+//    exonym table covers ~78% of major world cities but ~0% of the long tail. There the reading
+//    is unknowable, so those strings were rewritten to constructions with NO allomorphy at all:
+//    genitive ("{city}의 위도는 …"), locative ("{city}에서는 …"), apposition ("{city} 일대는 …",
+//    "{name} 행사는 …"), comma lists ("{a}, {b} 중"), or the placeholder moved into the predicate
+//    ("가장 따뜻한 곳은 {w}입니다").
+//
+// This test cannot re-derive the reading of a Latin name, so it guards what it CAN prove.
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
+import { join, resolve, relative } from "node:path";
 import { resolveBeach, resolveSki } from "./curated";
 import { resolveMountain } from "./mountains";
 import { resolveSurfSpot } from "./surf-spots";
@@ -29,7 +39,10 @@ import { skiDescOverride, SKI_DESC_OVERRIDE_SLUGS } from "./ski-desc-overrides";
 import { mountainDescOverride, MOUNTAIN_DESC_OVERRIDE_SLUGS } from "./mountain-desc-overrides";
 import { surfDescOverride, SURF_DESC_OVERRIDE_SLUGS } from "./surf-desc-overrides";
 
-const FILES = [
+/** 은(는) / 이(가) / 을(를) / 와(과) / (으)로 — the form-field hedge. */
+const BRACKET = /은\(는\)|이\(가\)|을\(를\)|와\(과\)|\(으\)로/;
+
+const OVERRIDE_FILES = [
   "src/lib/seo/beach-desc-overrides.ts",
   "src/lib/seo/mountain-desc-overrides.ts",
   "src/lib/seo/ski-desc-overrides.ts",
@@ -39,11 +52,25 @@ const FILES = [
 /** Every `ko:` line in an override file, as [file, lineNo, text]. */
 function koLines(): Array<[string, number, string]> {
   const out: Array<[string, number, string]> = [];
-  for (const f of FILES) {
+  for (const f of OVERRIDE_FILES) {
     readFileSync(f, "utf8").split("\n").forEach((l, i) => {
       if (/^\s*ko: "/.test(l)) out.push([f, i + 1, l]);
     });
   }
+  return out;
+}
+
+/** Every non-test .ts/.tsx under src/lib. */
+function libSources(): string[] {
+  const out: string[] = [];
+  (function walk(d: string) {
+    for (const e of readdirSync(d)) {
+      const p = join(d, e);
+      if (statSync(p).isDirectory()) { walk(p); continue; }
+      if (!/\.tsx?$/.test(e) || /\.test\.tsx?$/.test(e)) continue;
+      out.push(p);
+    }
+  })("src/lib");
   return out;
 }
 
@@ -52,11 +79,6 @@ describe("Korean override hygiene", () => {
 
   it("reads the files it is supposed to guard", () => {
     expect(lines.length).toBeGreaterThan(1300);
-  });
-
-  it("carries no bracket allomorphs — prose picks one particle, forms hedge", () => {
-    const bad = lines.filter(([, , l]) => /은\(는\)|이\(가\)|을\(를\)|와\(과\)|\(으\)로/.test(l));
-    expect(bad.map(([f, n]) => `${f}:${n}`)).toEqual([]);
   });
 
   it("never separates {name} from its particle — particles are bound morphemes", () => {
@@ -80,7 +102,7 @@ describe("Korean override hygiene", () => {
     const check = (kind: string, slug: string, name: string, s: string | undefined) => {
       if (!s) return;
       const tail = name.trim().slice(-1);
-      if (!(tail >= "\uac00" && tail <= "\ud7a3")) return; // Latin name: reading not derivable here
+      if (!(tail >= "가" && tail <= "힣")) return; // Latin name: reading not derivable here
       const i = s.indexOf(SENTINEL);
       if (i < 0) return;
       const got = s[i + 1];
@@ -104,6 +126,34 @@ describe("Korean override hygiene", () => {
       const r = resolveSurfSpot(slug);
       if (r) check("surf", slug, r.name, surfDescOverride(slug, "ko", SENTINEL));
     }
+    expect(bad).toEqual([]);
+  });
+});
+
+describe("Korean bracket allomorph is gone repo-wide", () => {
+  it("no source file under src/lib hedges with 은(는) / 이(가) / 을(를) / 와(과) / (으)로", () => {
+    const files = libSources();
+    expect(files.length).toBeGreaterThan(100); // the walk actually found the tree
+    const bad: string[] = [];
+    for (const f of files) {
+      readFileSync(f, "utf8").split("\n").forEach((l, i) => {
+        if (BRACKET.test(l)) bad.push(`${f.replace(/\\/g, "/")}:${i + 1}`);
+      });
+    }
+    expect(bad).toEqual([]);
+  });
+
+  // The mobile app reuses these reviewed translations via tool/gen_i18n.mjs. That generator must
+  // not be run in full (it drags in unrelated drift plus an en-US locale), so the Korean block is
+  // patched surgically — which means nothing stops it drifting back. Hence this guard.
+  it("the mobile generated strings carry none either", () => {
+    const dart = resolve(process.cwd(), "../mobile/lib/core/l10n/strings_generated.dart");
+    // Fail loudly rather than skip: a silent skip would turn a path change into a false green.
+    expect(existsSync(dart), `missing ${relative(process.cwd(), dart)} — this drift guard must run, not skip`).toBe(true);
+    const bad: string[] = [];
+    readFileSync(dart, "utf8").split("\n").forEach((l, i) => {
+      if (BRACKET.test(l)) bad.push(`strings_generated.dart:${i + 1}`);
+    });
     expect(bad).toEqual([]);
   });
 });

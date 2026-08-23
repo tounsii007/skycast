@@ -534,7 +534,7 @@ export const CLIMATE_INTRO_DATA: Partial<Record<PageLang, ClimateIntroDict>> = {
     seasonsAlt: ["여름철({summerMonths})은 {summer}, 겨울철({winterMonths})은 {winter}", "이곳의 여름({summerMonths})은 대체로 {summer}, 겨울({winterMonths})은 {winter}"],
     closingAlt: ["아래 실시간 예보는 {name}의 오늘 날씨를 이 평년의 모습과 견주어 시간별로, 그리고 앞으로 16일에 걸쳐 보여줍니다.", "{name}의 현재 상황이 이 평균에서 얼마나 벗어나 있는지는 아래 시간별 예보와 16일 예보에서 확인할 수 있습니다."],
     geography: ["예보 지점은 {coord}에 있습니다.", "{name}의 기상 데이터는 {coord} 부근을 중심으로 하며, 이 위도가 계절이 오는 시기와 강도를 설명합니다."],
-    hemisphere: ["{coord} 부근에 자리한 {name}은(는) 북반구의 연중 주기를 따릅니다.", "{coord} 부근에 자리한 {name}은(는) 남반구의 연중 주기를 따릅니다."],
+    hemisphere: ["{coord} 부근에 자리한 {name}의 날씨는 북반구의 연중 주기를 따릅니다.", "{coord} 부근에 자리한 {name}의 날씨는 남반구의 연중 주기를 따릅니다."],
     compass: ["북위", "남위", "동경", "서경"],
     coordFormat: "{latDir} {lat}도, {lonDir} {lon}도",
   },

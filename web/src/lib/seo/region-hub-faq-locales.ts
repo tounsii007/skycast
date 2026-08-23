@@ -1211,7 +1211,7 @@ export const REGION_HUB_FAQ_LOCALES: Partial<Record<PageLang, Record<string, str
     "rhub.mountain.faqA3": `날씨를 보는 데 쓰시고, 산을 판단하는 데 쓰지 마세요. 눈사태 예보도, 루트 상태도, 현지 지식도 담겨 있지 않습니다. 출발 전에는 반드시 해당 산군의 공식 산악 안전 정보를 확인하세요.`,
     "rhub.besttime.faqQ1": `{region}의 어떤 여행지가 여기 실려 있나요?`,
     "rhub.besttime.faqA1": `이 페이지에는 월별 기온, 강수량, 일조로 이루어진 10년치 기후 자료가 갖춰진 {region}의 여행지를 싣습니다. 그래서 최적 시기 추천이 지난 시즌이 아니라 10년에 기대고 있습니다.`,
-    "rhub.besttime.faqQ2": `{region}을(를) 방문하기 가장 좋은 때는 언제인가요?`,
+    "rhub.besttime.faqQ2": `{region} 방문에 가장 좋은 때는 언제인가요?`,
     "rhub.besttime.faqA2": `여행지마다 다르며, 각 페이지가 자기 달을 밝힙니다. 두세 곳을 열어 비교해 보세요. 같은 지역 안에서도 해안과 내륙 사이에서 최적 시기가 몇 주, 산맥 양편에서는 몇 달까지 어긋날 수 있습니다.`,
     "rhub.besttime.faqQ3": `{region}의 여행 적기는 날씨만 근거로 하나요?`,
     "rhub.besttime.faqA3": `네. 기온, 강수량, 일조를 따져 달마다 기후 쾌적도 점수를 매깁니다. 혼잡, 물가, 지역 행사도 중요하니 이 점수는 결정의 기후 측면만 다룬다고 보시고, 떠나기 전에는 실시간 예보로 확인하세요.`,
