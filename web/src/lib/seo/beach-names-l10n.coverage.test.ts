@@ -97,8 +97,16 @@ describe("beach-names-l10n coverage", () => {
     // Mohur). Overriding those half-localized strings is the entire point of keying this table by
     // the FULL name, so they must not count as something to agree with.
     const isCurated = (v: string) => !/[A-Za-z]/.test(v);
+    // And except where the two are not the same place at all. The city table is NAME-keyed, so
+    // it collapses same-name places onto the more prominent one; where the beach is the other
+    // one, agreeing with it would be the bug rather than the fix. Each entry names the beach's
+    // coordinates, because that is the only thing that settles it.
+    const DIFFERENT_PLACE = new Set([
+      "samara", // Sámara, Costa Rica (9.88, -85.53) — the city table's Samara is the Russian one
+    ]);
     for (const b of BEACHES) {
       const slug = curatedSlug(b.name);
+      if (DIFFERENT_PLACE.has(slug)) continue;
       for (const lang of NON_LATIN) {
         const city = localizedCity(b.name, lang);
         const mine = BEACH_NAMES[slug]?.[lang];
