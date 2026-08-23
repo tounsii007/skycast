@@ -4173,13 +4173,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     slug: "fog-uk", kind: "fog", country: "GB", wholeCountry: true, regionSlug: "united-kingdom", regionEn: "United Kingdom", inSitemap: true,
     copy: {
       en: {
-        title: "Fog in the UK — Live Ranking",
+        title: "Fog in the UK — Live Visibility Ranking",
         label: "United Kingdom",
-        metaTitle: "Fog in the UK — where visibility is lowest live",
-        metaDesc: "Live fog ranking for the United Kingdom: where visibility is lowest right now, from river valleys to the coast, updated hourly.",
+        metaTitle: "Fog in the UK — where visibility is lowest now",
+        metaDesc: "Live visibility ranking for the United Kingdom: which towns are fogged in right now, from valley radiation fog to the North Sea haar, re-sorted every hour.",
         lead: (d) => d.city
-          ? `The thickest fog in the UK right now is at ${d.city}, with visibility down to ${Math.round(d.value! / 100) / 10} km. As mist settles in the valleys and along the coast, this live ranking lists the ${d.count} places with the lowest visibility, updated hourly.`
-          : "Where is the UK's fog thickest right now — the valleys or the coast? Once readings arrive, this live ranking sorts London, Manchester, Bristol, York and more by visibility.",
+          ? `Visibility has dropped to ${Math.round(d.value! / 100) / 10} km at ${d.city}, the lowest anywhere in the UK right now. Still nights fill the Thames, Severn and Trent valleys first, while the haar rolls in off the North Sea onto the east coast whatever the season; the ${d.count} murkiest places are listed below, refreshed each hour.`
+          : "Is the fog thickest in the river valleys today, or is the haar sitting on the east coast? As soon as visibility readings come in, this ranking orders London, Manchester, Bristol, York and Aberdeen from murkiest up.",
       },
     },
   },
@@ -4188,22 +4188,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     slug: "fog-germany", kind: "fog", country: "DE", wholeCountry: true, regionSlug: "germany", regionEn: "Germany", inSitemap: true,
     copy: {
       en: {
-        title: "Fog in Germany — Live Ranking",
+        title: "Fog in Germany — Live Visibility Ranking",
         label: "Germany",
-        metaTitle: "Fog in Germany — where visibility is lowest live",
-        metaDesc: "Live fog ranking for Germany: where visibility is lowest right now, from the river valleys to the lowlands, updated hourly.",
+        metaTitle: "Fog in Germany — the lowest visibility right now",
+        metaDesc: "Where Germany is fogged in right now: a live visibility ranking from the Upper Rhine plain to the Danube basin, with the murkiest town held at the top.",
         lead: (d) => d.city
-          ? `The thickest fog in Germany right now is at ${d.city}, with visibility down to ${Math.round(d.value! / 100) / 10} km. As mist settles over the river valleys and lowlands, this live ranking lists the ${d.count} places with the lowest visibility, updated hourly.`
-          : "Where is Germany's fog thickest right now — the river valleys or the lowlands? Once readings arrive, this live ranking sorts Munich, Cologne, Bremen, Leipzig and more by visibility.",
-      },
-      de: {
-        title: "Nebel in Deutschland – Live-Rangliste",
-        label: "Deutschland",
-        metaTitle: "Nebel in Deutschland – wo die Sicht am schlechtesten ist live",
-        metaDesc: "Live-Nebel-Ranking für Deutschland: wo die Sichtweite gerade am geringsten ist, von den Flusstälern bis ins Tiefland, stündlich aktualisiert.",
-        lead: (d) => d.city
-          ? `Am dichtesten ist der Nebel in Deutschland gerade in ${d.city}, mit einer Sicht von nur ${Math.round(d.value! / 100) / 10} km. Wenn sich Nebel über Flusstäler und Tiefland legt, führt dieses Live-Ranking die ${d.count} Orte mit der geringsten Sichtweite, stündlich aktualisiert.`
-          : "Wo ist der Nebel in Deutschland gerade am dichtesten – in den Flusstälern oder im Tiefland? Dieses Live-Ranking sortiert München, Köln, Bremen, Leipzig & Co. nach Sichtweite, sobald Messwerte vorliegen.",
+          ? `${d.city} has the poorest visibility in Germany this hour, down to ${Math.round(d.value! / 100) / 10} km. Cold air settles into the Upper Rhine plain and the Danube basin around Ulm and Regensburg, and once the November Hochnebel closes over the Alpine foreland it can hold all day; ${d.count} places are ranked here and rebuilt hourly.`
+          : "Where does Germany lose its view first — the Rhine plain or the Danube basin below Ulm? Once visibility readings arrive, this ranking sorts Munich, Cologne, Freiburg, Regensburg and Bremen from murkiest up.",
       },
     },
   },
@@ -4212,22 +4203,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     slug: "fog-italy", kind: "fog", country: "IT", wholeCountry: true, regionSlug: "italy", regionEn: "Italy", inSitemap: true,
     copy: {
       en: {
-        title: "Fog in Italy — Live Ranking",
+        title: "Fog in Italy — Live Visibility Ranking",
         label: "Italy",
-        metaTitle: "Fog in Italy — where visibility is lowest live",
-        metaDesc: "Live fog ranking for Italy: where visibility is lowest right now, across the Po valley and beyond, updated hourly.",
+        metaTitle: "Fog in Italy — where the Po valley is thickest",
+        metaDesc: "A live visibility ranking for Italy, where the Po valley's winter fog is dense enough to close motorways: cities ordered murkiest first, refreshed each hour.",
         lead: (d) => d.city
-          ? `The thickest fog in Italy right now is at ${d.city}, with visibility down to ${Math.round(d.value! / 100) / 10} km. Across the Po valley — Italy's classic fog belt — this live ranking lists the ${d.count} places with the lowest visibility, updated hourly.`
-          : "Where is Italy's fog thickest right now — the Po valley or the coast? Once readings arrive, this live ranking sorts Milan, Bologna, Turin, Venice and more by visibility.",
-      },
-      it: {
-        title: "Nebbia in Italia — classifica in diretta",
-        label: "Italia",
-        metaTitle: "Nebbia in Italia — dove la visibilità è più bassa in diretta",
-        metaDesc: "Classifica della nebbia in diretta per l'Italia: dove la visibilità è più bassa adesso, nella Pianura Padana e oltre, aggiornata ogni ora.",
-        lead: (d) => d.city
-          ? `La nebbia più fitta in Italia in questo momento è a ${d.city}, con visibilità ridotta a ${Math.round(d.value! / 100) / 10} km. Nella Pianura Padana — la classica cintura della nebbia italiana — questa classifica in diretta elenca i ${d.count} luoghi con la visibilità più bassa, aggiornata ogni ora.`
-          : "Dove la nebbia è più fitta in Italia adesso — nella Pianura Padana o sulla costa? Appena arrivano i dati, questa classifica in diretta ordina Milano, Bologna, Torino, Venezia e altri per visibilità.",
+          ? `Nowhere in Italy can see less than ${d.city} at the moment, with visibility down to ${Math.round(d.value! / 100) / 10} km. The Po valley traps damp air between the Alps and the Apennines for days at a time, from Turin through Milan and Bologna to the Veneto lagoons, and ${d.count} cities are ranked below, re-sorted every hour.`
+          : "How far into the Po valley does the fog reach today — as far as Turin, or only the Veneto? When visibility readings land, this ranking places Milan, Bologna, Turin, Venice and Parma in order, murkiest first.",
       },
     },
   },

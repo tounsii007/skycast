@@ -1,4 +1,12 @@
 {
+  "air-quality-bangladesh": {
+    "title": "Qualitat de l'aire a Bangladesh — Rànquing d'AQI en directe",
+    "label": "Bangladesh",
+    "metaTitle": "Qualitat de l'aire a Bangladesh — AQI dels EUA en directe",
+    "metaDesc": "Rànquing en directe segons l'AQI dels EUA de Bangladesh, per a qui ha de decidir si es posa mascareta o tanca les finestres durant el boirum de l'estació seca, actualitzat cada hora.",
+    "leadCity": "L'aire més contaminat de Bangladesh és ara mateix sobre {city}, amb un AQI dels EUA de {value}. El fum de les bòbiles al voltant de Dacca, i les nits fredes i encalmades de l'estació seca que el retenen arran de terra, expliquen els màxims d'hivern; la llista de {count} ciutats es refà un cop cada hora.",
+    "leadEmpty": "Una inversió de l'estació seca pot retenir el fum sobre el Buriganga durant dies, fins que un cop de vent l'escombra. Quan arribin les lectures, aquest rànquing ordenarà Dacca, Narayanganj, Gazipur, Rangpur i més segons l'AQI dels EUA."
+  },
   "air-quality-bosnia-herzegovina": {
     "title": "Qualitat de l'aire a Bòsnia i Hercegovina — AQI en directe",
     "label": "Bòsnia i Hercegovina",
@@ -55,6 +63,14 @@
     "leadCity": "Ara mateix, l'aire més contaminat de l'Iran és a {city}, amb un AQI dels EUA de {value}. De la conca de Teheran a les ciutats industrials, aquest rànquing en directe recull les {count} ciutats més contaminades del país, actualitzat cada hora.",
     "leadEmpty": "On és pitjor l'aire de l'Iran ara mateix, a la conca de Teheran o en un altre lloc? Quan arribin les lectures, aquest rànquing en directe ordenarà Teheran, Ahwaz, Isfahan, Karaj i més per l'AQI dels EUA."
   },
+  "air-quality-malaysia": {
+    "title": "Qualitat de l'aire a Malàisia — Rànquing d'AQI en directe",
+    "label": "Malàisia",
+    "metaTitle": "Qualitat de l'aire a Malàisia — el pitjor aire, hora a hora",
+    "metaDesc": "Rànquing en directe segons l'AQI dels EUA de les ciutats malaisianes, per a persones asmàtiques, famílies i qualsevol que dubti si sortir quan arriba la calitja, actualitzat cada hora.",
+    "leadCity": "{city} lidera el rànquing de qualitat de l'aire de Malàisia amb un AQI dels EUA de {value}. El fum dels incendis de torba i de bosc, arrossegat pel monsó del sud-oest, es pot quedar dies sobre la vall del Klang, i aquesta taula en directe recull les {count} ciutats amb l'aire més contaminat, amb l'ordre renovat cada hora.",
+    "leadEmpty": "On és pitjor l'aire de Malàisia avui, a la costa oest industrial o als pobles del nord de Borneo? Quan arribin les primeres lectures, aquesta taula en directe ordenarà Kuala Lumpur, Petaling Jaya, Malaca, Miri i més segons l'AQI dels EUA."
+  },
   "air-quality-mexico": {
     "title": "Qualitat de l'aire a Mèxic — Rànquing d'AQI en directe",
     "label": "Mèxic",
@@ -62,6 +78,22 @@
     "metaDesc": "Rànquing de qualitat de l'aire en directe de Mèxic: les ciutats amb el pitjor aire ara mateix segons l'AQI dels EUA, de la vall de Mèxic al Bajío industrial, actualitzat cada hora.",
     "leadCity": "Ara mateix, el pitjor aire de Mèxic és a {city}, amb un AQI dels EUA de {value}. De la vall de Mèxic d'altitud al Bajío industrial, aquest rànquing en directe recull les {count} ciutats més contaminades del país, actualitzat cada hora.",
     "leadEmpty": "On és pitjor l'aire de Mèxic ara mateix, a la vall de Mèxic o al Bajío? Quan arribin les lectures, aquest rànquing en directe ordenarà Ciutat de Mèxic, Toluca, Guadalajara, Monterrey i més per AQI dels EUA."
+  },
+  "air-quality-mongolia": {
+    "title": "Contaminació de l'aire a Mongòlia — Rànquing d'AQI en directe",
+    "label": "Mongòlia",
+    "metaTitle": "Contaminació a Mongòlia — el pitjor aire ara mateix",
+    "metaDesc": "Rànquing en directe segons l'AQI dels EUA de Mongòlia, on el fum del carbó dels barris de gers d'Ulan Bator marca els màxims hivernals de partícules fines, cada hora.",
+    "leadCity": "El fum ha empès {city} al capdamunt del rànquing de qualitat de l'aire de Mongòlia, amb un AQI dels EUA de {value}. Durant el llarg hivern, el carbó cremat per escalfar-se als barris de gers omple la vall del Tuul, i l'aire encalmat sota el Bogd Khan Uul no li deixa cap sortida; les {count} ciutats més contaminades es reordenen cada hora.",
+    "leadEmpty": "Com es compara el fum d'Ulan Bator amb l'aire de les poblacions del Gobi? Quan arribin les primeres lectures, aquest rànquing en directe ordenarà Ulan Bator, Zuunmod, Bayankhongor, Khovd i Sainshand segons l'AQI dels EUA."
+  },
+  "air-quality-nepal": {
+    "title": "Qualitat de l'aire al Nepal — Rànquing d'AQI en directe",
+    "label": "Nepal",
+    "metaTitle": "Qualitat de l'aire al Nepal — on és pitjor en directe",
+    "metaDesc": "L'aire del Nepal és pitjor de la tardor a la primavera, quan cap pluja no neteja la vall de Katmandú; aquí hi ha les ciutats més afectades, revisades cada hora.",
+    "leadCity": "Un AQI dels EUA de {value} situa {city} al capdavant del rànquing de contaminació del Nepal. Les xemeneies de les bòbiles del fons de la vall, el trànsit tancat pels turons que envolten Katmandú i els focs de l'estació seca que cremen a les muntanyes mitjanes alimenten el boirum, i aquest rànquing en directe recull les {count} ciutats més afectades, actualitzat cada hora.",
+    "leadEmpty": "L'aire més brut del Nepal és dins la conca de Katmandú o a les planes de la frontera? Katmandú, Lalitpur, Bharatpur, Birgunj i Biratnagar entraran a la taula per ordre d'AQI dels EUA tan bon punt els sensors informin."
   },
   "air-quality-north-macedonia": {
     "title": "Qualitat de l'aire a Macedònia del Nord — AQI en directe",
@@ -94,6 +126,14 @@
     "metaDesc": "L'smog de Sèrbia en forma de rànquing: la calefacció de carbó i llenya, les inversions de vall i la conca lignitífera del Kolubara enfilen l'AQI dels EUA, cada hora.",
     "leadCity": "La pitjor qualitat de l'aire de Sèrbia es concentra ara mateix sobre {city}, amb un AQI dels EUA de {value}. Les estufes domèstiques, el trànsit de Belgrad i les centrals tèrmiques de la conca del Kolubara alimenten la boirina, i en les nits d'hivern encalmades les valls del Timok i de la Morava Occidental la mantenen arran de terra. Les {count} ciutats de sota es reordenen cada hora.",
     "leadEmpty": "Belgrad, Valjevo, Užice, Bor i Pančevo s'alternen al capdavant de la taula de contaminació de Sèrbia, sobretot les nits sense vent de la temporada de calefacció. Quan arribin les primeres mesures, aquesta pàgina les ordenarà per AQI dels EUA."
+  },
+  "air-quality-south-korea": {
+    "title": "Qualitat de l'aire a Corea del Sud — Rànquing d'AQI en directe",
+    "label": "Corea del Sud",
+    "metaTitle": "Qualitat de l'aire a Corea del Sud — la pitjor pols fina ara",
+    "metaDesc": "Per a qui consulta l'aire abans de sortir a Corea del Sud: un rànquing segons l'AQI dels EUA marcat per la pols groga i les partícules fines transfrontereres, renovat cada hora.",
+    "leadCity": "Amb un AQI dels EUA de {value}, cap ciutat de Corea del Sud no respira un aire pitjor que {city}. La pols groga de primavera arribada del Gobi i les partícules fines que travessen el mar Groc hi toquen primer, i les {count} ciutats amb l'aire més contaminat s'actualitzen cada hora.",
+    "leadEmpty": "L'aire és pitjor avui a la regió de la capital o a la costa del mar Groc? Així que arribin les lectures, aquest rànquing en directe ordenarà Seül, Incheon, Suwon, Pyeongtaek i més segons l'AQI dels EUA."
   },
   "air-quality-thailand": {
     "title": "Qualitat de l'aire a Tailàndia — Rànquing d'AQI en directe",
@@ -175,6 +215,22 @@
     "leadCity": "El fred és més intens a {city} en aquests moments: {value} °C. La gelada s'acumula primer a les fondalades arrecerades de la Dzūkija i al curs mitjà del Nemunas, on les nits clares se'n duen l'escalfor, mentre que l'istme de Curlàndia i la costa oest solen quedar-se uns graus més suaus. Es llisten {count} ciutats i la taula es refà cada hora.",
     "leadEmpty": "Interior lituà o costa bàltica: on és més punyent el fred en aquesta hora? Tan bon punt arribin les primeres lectures, aquest rànquing en directe ordenarà Vílnius, Kaunas, Utena, Alytus i Klaipėda de la temperatura més baixa cap amunt."
   },
+  "cold-snap-mongolia": {
+    "title": "Fred intens a Mongòlia — Rànquing de temperatures en directe",
+    "label": "Mongòlia",
+    "metaTitle": "Onada de fred a Mongòlia — les ciutats més fredes",
+    "metaDesc": "Rànquing de temperatures en directe de Mongòlia: quan s'instal·la l'anticicló siberià, les conques del Khangai i les terres baixes de l'Uvs són les més fredes, amb actualitzacions cada hora.",
+    "leadCity": "El fred de Mongòlia és més profund a {city}, amb {value} °C. Quan l'anticicló siberià s'instal·la damunt del país, l'aire s'embassa a les conques del Khangai i al llarg del Kherlen, i un hivern tan dur pot acabar en un dzud per als ramaders de l'estepa; aquest rànquing en directe recull les {count} ciutats més fredes i s'actualitza cada hora.",
+    "leadEmpty": "Quant ha caigut la temperatura a les conques del nord, i Ulaangom fa més fred que l'estepa oriental? Quan arribin les lectures, aquest rànquing en directe ordenarà Ulaangom, Mörön, Choibalsan, Darkhan i Erdenet, de la més freda cap amunt."
+  },
+  "cold-snap-nepal": {
+    "title": "Onada de fred al Nepal — Temperatures en directe",
+    "label": "Nepal",
+    "metaTitle": "Onada de fred al Nepal — les ciutats més fredes",
+    "metaDesc": "El desembre i el gener porten el fred més punyent del Nepal, i les planes poden marcar tant com les poblacions de muntanya; aquí les ciutats van ordenades cada hora.",
+    "leadCity": "Dues coses expliquen les hores més fredes del Nepal: la boira que s'asseu sobre el Terai, a l'entorn de Janakpur i Nepalgunj, i que no s'aixeca, i l'aire fred que baixa de nit de les terres altes del Karnali. Entre totes dues tenen {city} a {value} °C, la primera de les {count} ciutats d'aquest rànquing, reordenat cada hora.",
+    "leadEmpty": "La lectura més baixa vindrà del Terai emboirat o de les muntanyes de l'oest? Així que arribin les dades, aquest rànquing en directe col·locarà Nepalgunj, Janakpur, Butwal, Dhangadhi i Pokhara per ordre, de la ciutat més freda cap avall."
+  },
   "cold-snap-norway": {
     "title": "Onada de fred a Noruega — Temperatures en directe",
     "label": "Noruega",
@@ -190,6 +246,14 @@
     "metaDesc": "Rànquing de fred en directe de Rússia: les ciutats més fredes, de Sibèria als Urals, ordenades per temperatura i actualitzades cada hora.",
     "leadCity": "El punt més fred de Rússia en aquest moment és {city}, amb {value} °C. De l'interior siberià fins als Urals i la plana europea, aquest rànquing en directe recull les {count} ciutats més fredes del país, actualitzat cada hora.",
     "leadEmpty": "On fa més fred a Rússia ara mateix, a Sibèria o als Urals? Quan arribin les lectures, aquest rànquing en directe ordenarà Iakutsk, Norilsk, Novossibirsk, Omsk i més per temperatura."
+  },
+  "cold-snap-south-korea": {
+    "title": "Onada de fred a Corea del Sud — Rànquing de temperatures en directe",
+    "label": "Corea del Sud",
+    "metaTitle": "Onada de fred a Corea del Sud — les ciutats més fredes",
+    "metaDesc": "L'anticicló siberià es vessa sobre l'interior del nord i la serralada de Taebaek: les ciutats més fredes de Corea del Sud per temperatura de l'aire, refetes cada hora.",
+    "leadCity": "Ara mateix, enlloc de Corea del Sud no fa tant de fred com a {city}, amb {value} °C. L'hivern hi arriba amb el ritme del samhan sa-on, uns tres dies de fred i quatre de més suaus, i les nits més crues l'aire s'embassa a les valls de Taebaek, al Gangwon; les {count} ciutats d'aquesta llista s'intercanvien les posicions a cada lectura horària.",
+    "leadEmpty": "Fins on ha empès avui cap al sud l'aire siberià? Quan comencin a arribar les lectures, aquest rànquing en directe ordenarà Chuncheon, Wonju, Uijeongbu, Paju i més per temperatura, de la ciutat més freda cap avall."
   },
   "cold-snap-sweden": {
     "title": "Onada de fred a Suècia — Temperatures en directe",
@@ -327,6 +391,30 @@
     "leadCity": "El perill d'incendi més alt dels EUA ara mateix és a {city}, amb una puntuació de risc d'incendi de {value}. Mentre la calor, el vent i la sequedat es combinen per Califòrnia i l'oest interior, aquest rànquing en directe recull els {count} llocs més perillosos, actualitzat cada hora.",
     "leadEmpty": "On és més alt el perill d'incendi dels EUA ara mateix, a Califòrnia o a l'oest interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Los Angeles, Sacramento, Phoenix, Denver i més per puntuació de risc d'incendi."
   },
+  "fog-germany": {
+    "title": "Boira a Alemanya — Rànquing de visibilitat en directe",
+    "label": "Alemanya",
+    "metaTitle": "Boira a Alemanya — la visibilitat més baixa ara mateix",
+    "metaDesc": "On hi ha boira a Alemanya en aquest moment: un rànquing de visibilitat en directe, de la plana del Rin Superior a la conca del Danubi, amb el lloc més emboirat al capdamunt.",
+    "leadCity": "{city} té la pitjor visibilitat d'Alemanya aquesta hora, reduïda a {valueKm} km. L'aire fred s'asseu a la plana del Rin Superior i a la conca del Danubi, entre Ulm i Ratisbona, i quan el Hochnebel de novembre es tanca sobre l'avantpaís alpí pot aguantar tot el dia; aquí hi ha {count} llocs ordenats, amb la llista refeta cada hora.",
+    "leadEmpty": "On perd Alemanya la vista abans, a la plana del Rin o a la conca del Danubi per sota d'Ulm? Quan arribin les lectures de visibilitat, aquest rànquing ordenarà Munic, Colònia, Friburg, Ratisbona i Bremen, del més emboirat cap avall."
+  },
+  "fog-italy": {
+    "title": "Boira a Itàlia — Rànquing de visibilitat en directe",
+    "label": "Itàlia",
+    "metaTitle": "Boira a Itàlia — on la plana del Po és més densa",
+    "metaDesc": "Rànquing de visibilitat en directe d'Itàlia, on la boira d'hivern de la plana del Po arriba a tancar autopistes: ciutats ordenades de més emboirada a menys, cada hora.",
+    "leadCity": "En aquest moment enlloc d'Itàlia no s'hi veu menys que a {city}, amb la visibilitat reduïda a {valueKm} km. La plana del Po reté l'aire humit entre els Alps i els Apenins durant dies seguits, de Torí a les llacunes del Vèneto passant per Milà i Bolonya, i a sota hi ha {count} ciutats classificades, que es reordenen cada hora.",
+    "leadEmpty": "Fins a quin punt de la plana del Po arriba avui la boira, fins a Torí o només al Vèneto? Quan arribin les lectures de visibilitat, aquest rànquing col·locarà Milà, Bolonya, Torí, Venècia i Parma per ordre, de la més emboirada cap avall."
+  },
+  "fog-uk": {
+    "title": "Boira al Regne Unit — Rànquing de visibilitat en directe",
+    "label": "Regne Unit",
+    "metaTitle": "Boira al Regne Unit — on la visibilitat és més baixa",
+    "metaDesc": "Rànquing de visibilitat en directe del Regne Unit: on hi ha boira ara mateix, de la boira d'irradiació de les valls a la haar del mar del Nord, reordenat cada hora.",
+    "leadCity": "La visibilitat ha baixat fins a {valueKm} km a {city}, la més reduïda de tot el Regne Unit ara mateix. Les nits encalmades omplen primer les valls del Tàmesi, el Severn i el Trent, mentre que la haar entra del mar del Nord cap a la costa est en qualsevol època de l'any; els {count} llocs amb la boira més densa surten a la llista de sota, actualitzada cada hora.",
+    "leadEmpty": "Avui la boira és més densa a les valls fluvials o la haar s'ha assegut a la costa est? Així que arribin les lectures de visibilitat, aquest rànquing ordenarà Londres, Manchester, Bristol, York i Aberdeen, del lloc més emboirat cap avall."
+  },
   "frost-germany": {
     "title": "Gelades a Alemanya — Rànquing en directe",
     "label": "Alemanya",
@@ -350,6 +438,14 @@
     "metaDesc": "Rànquing de gelades en directe del Regne Unit: on la mínima nocturna és més freda ara mateix, de les glens escoceses cap al sud, actualitzat cada hora.",
     "leadCity": "La gelada més forta del Regne Unit aquesta nit és a {city}, on la mínima arriba als {value} °C. De les glens escoceses, propenses a la gelada, als sotals interiors arrecerats, aquest rànquing en directe recull els {count} indrets amb les nits més fredes, actualitzat cada hora.",
     "leadEmpty": "On serà més forta la gelada del Regne Unit aquesta nit, a les glens escoceses o a l'interior d'Anglaterra? Quan arribin les lectures, aquest rànquing en directe ordenarà Aviemore, Braemar, Shawbury, Benson i més per mínima nocturna."
+  },
+  "heatwave-afghanistan": {
+    "title": "Calor a l'Afganistan — Rànquing de temperatures en directe",
+    "label": "Afganistan",
+    "metaTitle": "Calor a l'Afganistan — les ciutats més caloroses cada hora",
+    "metaDesc": "Temperatures en directe ciutat a ciutat de l'Afganistan, per veure quant s'avança el sud de terra baixa a les poblacions d'altura al llarg de la tarda, cada hora.",
+    "leadCity": "La lectura més alta de l'Afganistan aquesta hora ve de {city}, amb {value} °C. La calor s'apila als deserts del sud —la conca del Helmand, el Registan, les planes del Sistan, on bufa el vent dels 120 dies de l'estiu—, mentre que l'Hindu Kush es manté molt més fresc. La taula de {count} ciutats es refà cada hora.",
+    "leadEmpty": "No hi ha res a ordenar fins que arribin les primeres lectures. Quan arribin, aquesta pàgina alinearà Kandahar, Lashkar Gah, Herat, Jalalabad i Kabul per temperatura de l'aire actual, amb la més calorosa al capdamunt."
   },
   "heatwave-albania": {
     "title": "Onada de calor a Albània — Rànquing de temperatures",
@@ -391,6 +487,14 @@
     "leadCity": "Ara mateix, el lloc més calorós de Bahrain és {city}, amb {value} °C. Arreu d'aquesta illa baixa del Golf —on la humitat fa que la calor mossegui més fort—, aquest rànquing en directe recull les {count} poblacions més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "Fins a quin punt és sufocant la calor a Bahrain ara mateix? Quan arribin les lectures, aquest rànquing en directe ordenarà Manama, Ar-Rifà, Al-Muharraq i més per temperatura."
   },
+  "heatwave-bangladesh": {
+    "title": "Onada de calor a Bangladesh — Temperatures en directe",
+    "label": "Bangladesh",
+    "metaTitle": "Onada de calor a Bangladesh — on la calor arriba al màxim",
+    "metaDesc": "Rànquing de temperatures en directe de Bangladesh: quins districtes pateixen més l'escalfada prèvia al monsó abans que trenquin les pluges, actualitzat cada hora.",
+    "leadCity": "Aquesta hora hi ha una lectura que destaca per sobre de la resta a Bangladesh: {value} °C a {city}. La calor prèvia al monsó arrela primer al Barind, on el sòl vermell i dur de ponent del Padma s'asseca setmanes abans que el delta i retorna de ple el sol de la tarda; aquestes {count} ciutats canvien de posició a cada actualització horària.",
+    "leadEmpty": "A Bangladesh els dies més durs d'abans del monsó es couen a l'oest, no pas al delta. Aquest rànquing es manté buit fins que arribin les primeres temperatures; llavors s'obrirà amb la més calorosa d'entre Rajshahi, Chuadanga, Jessore i Khulna."
+  },
   "heatwave-belgium": {
     "title": "Onada de calor a Bèlgica — Temperatures en directe",
     "label": "Bèlgica",
@@ -430,6 +534,14 @@
     "metaDesc": "Rànquing de calor en directe de Bulgària: quines ciutats van més caloroses, de la plana del Danubi a les valls del sud de la Stara Planina, ordenades cada hora.",
     "leadCity": "Arreu de Bulgària la calor toca sostre a {city} — {value} °C. La xafogor més densa s'acumula al llarg del Maritsa, a la plana de l'Alta Tràcia, i al sud-oest arrecerat, prop de Sandanski, on l'aire mediterrani puja per la vall del Struma; segueixen les {count} ciutats més caloroses del país, amb actualitzacions cada hora.",
     "leadEmpty": "La calor búlgara poques vegades es reparteix per igual: les planes es couen mentre les poblacions de muntanya es queden enrere. Quan arribin les primeres mesures, aquest rànquing ordenarà Plovdiv, Stara Zagora, Ruse, Haskovo i Sofia per temperatura."
+  },
+  "heatwave-cambodia": {
+    "title": "Calor extrema a Cambodja — Rànquing en directe",
+    "label": "Cambodja",
+    "metaTitle": "Calor extrema a Cambodja — rànquing de ciutats en directe",
+    "metaDesc": "Rànquing de calor en directe de les capitals de província i de la capital de Cambodja, que mostra quina es cou més ara mateix, amb l'ordre refet cada hora.",
+    "leadCity": "L'abril, l'última tongada d'aire encalmat abans que trenqui el monsó del sud-oest, és quan Cambodja es cou més, i aquesta hora {city} marca el registre més alt, amb {value} °C. La plana d'inundació del Tonlé Sap i les terres baixes del Mekong cap a Kratié són les que aguanten la calor més estona. Les {count} ciutats més càlides del país es tornen a ordenar cada hora.",
+    "leadEmpty": "La calor pesa més a l'entorn del gran llac o a la plana del nord? Quan arribin les primeres lectures, aquest rànquing col·locarà Phnom Penh, Battambang, Siem Reap, Kampong Cham i Kratié segons la calor que faci en aquell moment."
   },
   "heatwave-canada": {
     "title": "Onada de calor al Canadà — Temperatures en directe",
@@ -502,6 +614,14 @@
     "metaDesc": "Rànquing de calor en directe de Grècia: les ciutats més caloroses, de la plana de Tessàlia a les illes de l'Egeu i Creta, ordenades per temperatura i actualitzades cada hora.",
     "leadCity": "El punt més calorós de Grècia en aquest moment és {city}, amb {value} °C. De la plana interior de Tessàlia fins a les illes de l'Egeu i Creta, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor a Grècia ara mateix, a les planes interiors o a les illes de l'Egeu? Quan arribin les lectures, aquest rànquing en directe ordenarà Atenes, Tessalònica, Làrissa i més per temperatura."
+  },
+  "heatwave-hong-kong": {
+    "title": "Onada de calor a Hong Kong — Rànquing de calor en directe",
+    "label": "Hong Kong",
+    "metaTitle": "Onada de calor a Hong Kong — els districtes més càlids",
+    "metaDesc": "Rànquing de temperatures en directe de Hong Kong: quin dels districtes de Kowloon, dels Nous Territoris i de les illes s'escalfa més, amb un ordre nou cada hora.",
+    "leadCity": "Uns quants quilòmetres cap a l'interior poden valer un parell de graus: mentre la marinada del port Victòria manté a ratlla la primera línia de mar, les valls del darrere del Tai Mo Shan continuen pujant. Aquesta diferència situa {city} al capdamunt, amb {value} °C, i els {count} districtes d'aquí es tornen a ordenar cada hora.",
+    "leadEmpty": "En un dia de calor, què s'enfila més amunt, l'interior dels Nous Territoris o els carrers atapeïts de Kowloon? Quan arribin les lectures, aquest rànquing ordenarà Sha Tin, Yuen Long, Tai Po, Tsuen Wan i més per temperatura."
   },
   "heatwave-hungary": {
     "title": "Onada de calor a Hongria — Rànquing de calor en directe",
@@ -591,6 +711,14 @@
     "leadCity": "El punt més calorós de Luxemburg en aquest moment és {city}, amb {value} °C. De l'arrecerada vall del Mosel·la fins a la capital i les terres altes de l'Éislek, aquest rànquing en directe recull les {count} poblacions més caloroses del Gran Ducat, actualitzat cada hora.",
     "leadEmpty": "On fa més calor a Luxemburg ara mateix, a la vall del Mosel·la o a la capital? Quan arribin les lectures, aquest rànquing en directe ordenarà la ciutat de Luxemburg, Esch-sur-Alzette, Differdange i més per temperatura."
   },
+  "heatwave-malaysia": {
+    "title": "Onada de calor a Malàisia — Temperatures en directe",
+    "label": "Malàisia",
+    "metaTitle": "Calor a Malàisia — les ciutats més caloroses en directe",
+    "metaDesc": "La calor de Malàisia culmina a primera hora de la tarda i sol trencar-se amb una tempesta: aquest rànquing horari mostra quina ciutat va al capdavant abans de la pluja.",
+    "leadCity": "La calma entre monsons manté {city} a {value} °C, la lectura més alta de tot Malàisia aquesta hora. Amb el vent fluix entre els dos monsons, la calor s'acumula sobre la plana de Kedah i al llarg de les valls de Perak molt abans que a la costa; aquestes {count} ciutats es tornen a ordenar cada hora.",
+    "leadEmpty": "Entre monsó i monsó, on arriba al màxim la calor de Malàisia, a les planes del nord o als pobles fluvials de l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Alor Setar, Ipoh, Johor Bahru, Sibu i més per temperatura."
+  },
   "heatwave-malta": {
     "title": "Onada de calor a Malta — Temperatures en directe",
     "label": "Malta",
@@ -622,6 +750,14 @@
     "metaDesc": "Rànquing de calor en directe del Marroc: les ciutats més caloroses, de la costa atlàntica a través de l'Atles fins al sud saharià, ordenades per temperatura i actualitzades cada hora.",
     "leadCity": "El punt més calorós del Marroc en aquest moment és {city}, amb {value} °C. De la costa atlàntica, travessant les serralades de l'Atles fins al sud saharià, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor al Marroc ara mateix, a la costa atlàntica o a les planes presaharianes? Quan arribin les lectures, aquest rànquing en directe ordenarà Marràqueix, Casablanca, Fes i més per temperatura."
+  },
+  "heatwave-myanmar": {
+    "title": "Onada de calor a Myanmar — Temperatures en directe",
+    "label": "Myanmar",
+    "metaTitle": "Onada de calor a Myanmar — les ciutats més caloroses",
+    "metaDesc": "Rànquing de temperatures en directe de Myanmar: quina ciutat va més calenta ara, com es comparen les poblacions de l'interior amb el delta i tot reordenat cada hora.",
+    "leadCity": "La zona seca central, estesa al llarg de l'Irauadi i arrecerada del mar per la serralada d'Arakan, s'endú la part més dura de la calor de març a maig a Myanmar, i el màxim d'aquesta hora són {value} °C a {city}. Aquí hi ha totes les {count} ciutats, actualitzades hora rere hora.",
+    "leadEmpty": "Mandalay, Monywa, Magway, Naypyidaw, Yangon: l'ordre canvia constantment, i fins que no arribin les primeres lectures no hi ha res a ordenar. Quan arribin, la ciutat més calorosa de Myanmar passarà al capdamunt de la llista."
   },
   "heatwave-namibia": {
     "title": "Onada de calor a Namíbia — Temperatures en directe",
@@ -751,6 +887,14 @@
     "leadCity": "Ara mateix, el lloc més calorós de Sud-àfrica és {city}, amb {value} °C. Del Cap Nord i el lowveld del Limpopo fins a l'altiplà de l'Highveld, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor a Sud-àfrica ara mateix, al Cap Nord o al lowveld del Limpopo? Quan arribin les lectures, aquest rànquing en directe ordenarà Johannesburg, Pretòria, Durban, Polokwane i més per temperatura."
   },
+  "heatwave-south-korea": {
+    "title": "Onada de calor a Corea del Sud — Temperatures en directe",
+    "label": "Corea del Sud",
+    "metaTitle": "Onada de calor a Corea del Sud — les ciutats més caloroses",
+    "metaDesc": "Rànquing de temperatures en directe de Corea del Sud, on la calor més forta es concentra a la conca interior de Daegu i no pas a la costa, actualitzat hora rere hora.",
+    "leadCity": "{city} encapçala el rànquing de calor de Corea del Sud amb {value} °C. La calor s'acumula a la conca tancada de Daegu i a les valls del Nakdong, al Yeongnam, molt abans d'arribar a la costa oberta, i aquest rànquing en directe recull les {count} ciutats més caloroses del país, reordenades cada hora.",
+    "leadEmpty": "On pica més la calor a Corea del Sud, a la conca de Daegu o al sud-est industrial? Quan arribin les lectures, aquest rànquing en directe ordenarà Daegu, Gumi, Changwon, Ulsan i més per temperatura de l'aire."
+  },
   "heatwave-spain": {
     "title": "Onada de calor a Espanya — Temperatures en directe",
     "label": "Espanya",
@@ -759,6 +903,14 @@
     "leadCity": "El punt més calorós d'Espanya en aquest moment és {city}, amb {value} °C. De la conca del Guadalquivir, a Andalusia —un dels racons més càlids d'Europa—, fins a la meseta central, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor a Espanya ara mateix, a la vall del Guadalquivir andalusa o a la meseta central? Quan arribin les lectures, aquest rànquing en directe ordenarà Sevilla, Còrdova, Madrid i més per temperatura."
   },
+  "heatwave-sri-lanka": {
+    "title": "Onada de calor a Sri Lanka — Rànquing de temperatures en directe",
+    "label": "Sri Lanka",
+    "metaTitle": "Onada de calor a Sri Lanka — les ciutats més caloroses",
+    "metaDesc": "Entre monsons la calor va creixent tota la tarda; aquesta pàgina mostra quina ciutat de Sri Lanka va al davant en cada moment, amb lectures noves cada hora.",
+    "leadCity": "El kachchan, un vent càlid i sec que baixa de les terres altes centrals cap a les planes de l'est, pot enfilar una població d'allà per sobre de la resta de l'illa. Aquesta hora el líder és {city}, amb {value} °C, per davant de la zona seca del nord i de l'interior de Hambantota; {count} ciutats, ordenades de nou al començament de cada hora.",
+    "leadEmpty": "Què va més calent avui, la península de Jaffna o les planes al voltant d'Anuradhapura? Quan arribin les primeres temperatures, aquest rànquing en directe col·locarà Jaffna, Anuradhapura, Vavuniya, Trincomalee i Hambantota per ordre, de la més calorosa cap avall."
+  },
   "heatwave-switzerland": {
     "title": "Onada de calor a Suïssa — Temperatures en directe",
     "label": "Suïssa",
@@ -766,6 +918,14 @@
     "metaDesc": "Rànquing de calor en directe de Suïssa: les ciutats més caloroses, del Ticino al sud dels Alps a les valls del Roine i del Rin, ordenades per temperatura i actualitzades cada hora.",
     "leadCity": "El punt més calorós de Suïssa en aquest moment és {city}, amb {value} °C. Del Ticino assolellat, al sud dels Alps, fins a les valls del Roine i del Rin, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor a Suïssa ara mateix, al Ticino al sud dels Alps o a la vall del Roine? Quan arribin les lectures, aquest rànquing en directe ordenarà Ginebra, Zuric, Basilea, Lugano i més per temperatura."
+  },
+  "heatwave-taiwan": {
+    "title": "Calor extrema a Taiwan — Rànquing de ciutats en directe",
+    "label": "Taiwan",
+    "metaTitle": "Onada de calor a Taiwan — les ciutats més caloroses",
+    "metaDesc": "Rànquing de temperatures en directe de Taiwan, de la calor atrapada a la conca de Taipei als vents de föhn que baixen pel vessant de sotavent de la serralada Central.",
+    "leadCity": "Amb {value} °C, {city} és la ciutat més calorosa de Taiwan aquesta hora. La calor s'instal·la a la conca de Taipei sense cap sortida, mentre que els vents de föhn que llisquen des de la serralada Central poden enfilar encara més la costa est, a l'entorn de Taitung; les {count} ciutats més càlides es reordenen hora rere hora.",
+    "leadEmpty": "La calor de Taiwan culmina a la conca de Taipei o a la costa est arrecerada? Així que arribin les observacions, aquest rànquing en directe ordenarà Taipei, Nova Taipei, Taoyuan, Taitung i més per temperatura de l'aire."
   },
   "heatwave-thailand": {
     "title": "Onada de calor a Tailàndia — Temperatures en directe",
@@ -823,6 +983,22 @@
     "leadCity": "Ara mateix, el lloc més calorós dels EUA és {city}, amb {value} °C. Del sud-oest desèrtic i la Vall de la Mort fins a les planes del sud, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor als EUA ara mateix, al sud-oest desèrtic o a les planes del sud? Quan arribin les lectures, aquest rànquing en directe ordenarà Phoenix, Las Vegas, Dallas, Sacramento i més per temperatura."
   },
+  "heatwave-uzbekistan": {
+    "title": "Onada de calor a l'Uzbekistan — Seguiment de la calor en directe",
+    "label": "Uzbekistan",
+    "metaTitle": "Onada de calor a l'Uzbekistan — on fa més calor al país",
+    "metaDesc": "Rànquing de temperatures en directe de l'Uzbekistan, de les sorres del Kizilkum a la vall de Ferganà, que mostra quina ciutat pateix més la calor, actualitzat cada hora.",
+    "leadCity": "De les {count} ciutats d'aquest rànquing, {city} és la més calorosa en aquest moment, amb l'aire a {value} °C. Entre les sorres del Kizilkum, el curs baix de l'Amudarià i la vall de Ferganà, envoltada de muntanyes, l'estiu continental i sec separa molt les lectures d'un extrem a l'altre del país. Cada lectura horària remena tota la llista.",
+    "leadEmpty": "Sorra del Kizilkum, el curs baix de l'Amudarià a Nukus, la vall de Ferganà envoltada de muntanyes: quin d'aquests indrets va més calent en aquest moment? A partir de les primeres lectures, aquesta taula ordenarà Taixkent, Samarcanda, Bukharà, Namangan i Nukus, de més calorosa cap avall."
+  },
+  "heatwave-vietnam": {
+    "title": "Onada de calor al Vietnam — Temperatures en directe",
+    "label": "Vietnam",
+    "metaTitle": "Onada de calor al Vietnam — les ciutats més caloroses",
+    "metaDesc": "Rànquing de calor en directe del Vietnam: quines ciutats cremen més quan el gió Lào arriba a les províncies del centre-nord i al delta del riu Roig, un ordre nou cada hora.",
+    "leadCity": "El gió Lào toca primer les províncies del centre-nord —un vent laosià que travessa els turons i hi deixa tota la pluja— i des d'allà la calor empeny cap al nord, fins al delta del riu Roig. {city} en pateix la pitjor part, amb {value} °C, i encapçala les {count} ciutats més caloroses del país, un ordre que canvia a cada lectura horària.",
+    "leadEmpty": "El delta del riu Roig i la costa del centre-nord poques vegades arriben al màxim alhora. Tan bon punt arribin les primeres temperatures, aquest rànquing en directe ordenarà Hanoi, Hai Phong, Thanh Hoa, Vinh i més, amb la ciutat més calorosa al davant."
+  },
   "heatwave-zimbabwe": {
     "title": "Onada de calor a Zimbàbue — Temperatures en directe",
     "label": "Zimbàbue",
@@ -830,6 +1006,14 @@
     "metaDesc": "Rànquing de calor en directe de Zimbàbue: les ciutats més caloroses, del lowveld de la vall del Zambezi a l'Highveld, ordenades per temperatura i actualitzades cada hora.",
     "leadCity": "El punt més calorós de Zimbàbue en aquest moment és {city}, amb {value} °C. De la vall del Zambezi i el lowveld del sud fins a l'Highveld, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor a Zimbàbue ara mateix, al lowveld del Zambezi o a l'Highveld? Quan arribin les lectures, aquest rànquing en directe ordenarà Harare, Bulawayo, Mutare i més per temperatura."
+  },
+  "heavy-rain-bangladesh": {
+    "title": "Pluja intensa a Bangladesh — Rànquing de precipitació en directe",
+    "label": "Bangladesh",
+    "metaTitle": "Pluja intensa a Bangladesh — les ciutats més plujoses",
+    "metaDesc": "Previsió immediata de pluja en directe per a Bangladesh, per a qui vol triar el moment del viatge entre xàfecs, dels haors del nord-est a la costa de la badia, amb actualització horària.",
+    "leadCity": "{city} va al capdavant del rànquing de pluja de Bangladesh, amb {value} mm previstos en la finestra de previsió immediata. L'aire del monsó que s'acumula contra els turons de Meghalaya manté els haors de Sylhet i la costa de Chittagong com els llocs més plujosos de tots, i les {count} ciutats d'aquesta llista es reordenen cada hora.",
+    "leadEmpty": "Les turbonades kalbaishakhi de primavera i els xàfecs del monsó a l'estiu poden caure gairebé a qualsevol punt del delta. Quan la previsió immediata s'ompli, aquest rànquing ordenarà Sylhet, Chittagong, Cox's Bazar, Barisal i més per pluja prevista."
   },
   "heavy-rain-brazil": {
     "title": "Pluja intensa al Brasil — Seguiment en directe",
@@ -863,6 +1047,14 @@
     "leadCity": "La pluja més intensa del Japó en aquest moment és a {city}, amb {value} mm en la finestra de previsió immediata. A mesura que el front de pluja baiu i els tifons de pas amaren l'arxipèlag, aquest rànquing en directe recull les {count} ciutats més plujoses del país, actualitzat cada hora.",
     "leadEmpty": "On plou amb més força al Japó ara mateix, a Kyushu o a la costa del Pacífic? Quan arribin les lectures, aquest rànquing en directe ordenarà Tòquio, Osaka, Fukuoka, Kagoshima i més per precipitació."
   },
+  "heavy-rain-malaysia": {
+    "title": "Pluja intensa a Malàisia — Rànquing de precipitació en directe",
+    "label": "Malàisia",
+    "metaTitle": "Pluja intensa a Malàisia — les ciutats més plujoses ara",
+    "metaDesc": "Rànquing de pluja en directe de Malàisia, per a qui segueix els xàfecs del tengkujuh a la costa est o les tempestes de tarda sobre Sarawak, reordenat cada hora.",
+    "leadCity": "Enlloc de Malàisia no plou ara mateix tant com a {city}, amb {value} mm previstos en la finestra de previsió immediata. De la costa de Kelantan, sota el monsó del nord-est, fins als pobles fluvials de Sarawak, aquest rànquing en directe ordena les {count} ciutats més plujoses del país, actualitzat cada hora.",
+    "leadEmpty": "Quina banda del país rep la pluja en aquest moment, la costa est amarada pel tengkujuh o l'altra riba del mar de la Xina Meridional? Així que arribin les lectures, aquest rànquing ordenarà Kuantan, Kota Bharu, Kuching, Sandakan i més per precipitació."
+  },
   "heavy-rain-philippines": {
     "title": "Pluja intensa a les Filipines — Seguiment en directe",
     "label": "les Filipines",
@@ -871,6 +1063,30 @@
     "leadCity": "Ara mateix, la pluja més intensa de les Filipines és a {city}, amb {value} mm en la finestra de previsió immediata. A mesura que el monsó habagat i els tifons de pas amaren les illes, aquest rànquing en directe recull les {count} ciutats més plujoses del país, actualitzat cada hora.",
     "leadEmpty": "On plou amb més força a les Filipines ara mateix, a Luzon o a les Visayas? Quan arribin les lectures, aquest rànquing en directe ordenarà Manila, Baguio, Cebu, Davao i més per precipitació."
   },
+  "heavy-rain-singapore": {
+    "title": "Pluja intensa a Singapur — Rànquing de pluja en directe",
+    "label": "Singapur",
+    "metaTitle": "Pluja intensa a Singapur — els barris més plujosos",
+    "metaDesc": "Previsió immediata de pluja per als barris de Singapur: una ullada ràpida a quines zones agafen la turbonada mentre la resta de l'illa continua seca, refeta cada hora.",
+    "leadCity": "El xàfec més fort de Singapur cau ara sobre {city}, amb {value} mm en la finestra de previsió immediata. Una turbonada de Sumatra de matinada, entrada per l'estret de Malaca, pot amarar un barri i deixar-ne el del costat intacte, per això totes les {count} zones apareixen aquí ordenades, amb actualització cada hora.",
+    "leadEmpty": "La pluja hi cau a clapes: la conca central pot estar sota un xàfec mentre els barris de l'est es mantenen secs. Quan la previsió immediata doni les primeres lectures, aquest rànquing ordenarà Bukit Timah, Ang Mo Kio, Clementi, Changi i més per precipitació."
+  },
+  "heavy-rain-sri-lanka": {
+    "title": "Pluja intensa a Sri Lanka — Seguiment de pluja en directe",
+    "label": "Sri Lanka",
+    "metaTitle": "Pluja intensa a Sri Lanka — les ciutats més plujoses",
+    "metaDesc": "Previsió immediata de pluja en directe per a Sri Lanka, per a qui mira si el xàfec més fort cau a la zona humida o a les terres baixes de l'est, reordenada cada hora.",
+    "leadCity": "{city} rep la pluja més forta de Sri Lanka ara mateix: {value} mm previstos allà en les pròximes hores. El núvol pot estar encallat contra els turons de la zona humida, darrere de Ratnapura, o arribar amb el monsó del nord-est a la costa de Batticaloa; sigui com sigui, les {count} ciutats més plujoses de l'illa canvien d'ordre a cada previsió immediata horària.",
+    "leadEmpty": "La pluja de l'illa cau amb més força a la zona humida del sud-oest o sobre les planes de l'est? El rànquing s'omple amb la primera previsió immediata: Colombo, Ratnapura, Galle, Kalutara i Matara, amb la ciutat més plujosa al davant."
+  },
+  "heavy-rain-taiwan": {
+    "title": "Xàfecs a Taiwan — Seguiment de pluja en directe",
+    "label": "Taiwan",
+    "metaTitle": "Xàfecs a Taiwan — rànquing de pluja en directe a l'illa",
+    "metaDesc": "Previsió immediata de pluja per a les ciutats més grans de Taiwan, que segueix les pluges de les prunes, els tifons d'estiu i el monsó del nord-est, refeta cada hora.",
+    "leadCity": "La pluja més forta de Taiwan cau sobre {city}, amb {value} mm previstos en la finestra de previsió immediata. Tant si ve de les pluges de les prunes de principi d'estiu, d'un tifó de pas o del monsó del nord-est que encalla el núvol contra els turons del darrere de la plana de Lanyang, les {count} ciutats més plujoses s'actualitzen cada hora.",
+    "leadEmpty": "Keelung i la plana de Lanyang reben el temps més humit de l'illa més sovint que enlloc. Quan arribin les dades de previsió immediata, aquest tauler ordenarà Keelung, Yilan, Hualien, Pingtung i més segons la pluja prevista."
+  },
   "heavy-rain-uk": {
     "title": "Pluja intensa al Regne Unit — Seguiment en directe",
     "label": "el Regne Unit",
@@ -878,6 +1094,22 @@
     "metaDesc": "Rànquing de pluja en directe del Regne Unit: on els fronts atlàntics descarreguen més pluja ara mateix, dels turons de l'oest cap a l'est, actualitzat cada hora.",
     "leadCity": "Ara mateix, la pluja més intensa del Regne Unit és a {city}, amb {value} mm en la finestra de previsió immediata. A mesura que els fronts atlàntics s'amunteguen als turons de l'oest, aquest rànquing en directe recull les {count} ciutats més plujoses del país, actualitzat cada hora.",
     "leadEmpty": "On plou amb més força al Regne Unit ara mateix, als turons de l'oest o al sud? Quan arribin les lectures, aquest rànquing en directe ordenarà Cardiff, Manchester, Glasgow, Belfast i més per precipitació."
+  },
+  "heavy-rain-vietnam": {
+    "title": "Pluja intensa al Vietnam — Rànquing de pluja en directe",
+    "label": "Vietnam",
+    "metaTitle": "Pluja intensa al Vietnam — pluja en directe ciutat a ciutat",
+    "metaDesc": "Rànquing de pluja en directe del Vietnam, per a qui vigila la costa central, on el núvol encallat contra la serralada Annamita descarrega les pluges més fortes del país.",
+    "leadCity": "Ara mateix plou amb més força a {city}, on la previsió immediata espera {value} mm per a les pròximes hores. A la costa central, el núvol encallat contra la serralada Annamita i encanalat pel coll de Hai Van pot inundar els carrers en menys d'una hora, per això aquestes {count} ciutats s'actualitzen cada hora.",
+    "leadEmpty": "La pluja més forta és al coll de Hai Van o més al sud, costa avall? Quan arribin les dades de previsió immediata, aquest tauler en directe ordenarà Hue, Da Nang, Quy Nhon, Nha Trang i més segons la pluja prevista per a les pròximes hores."
+  },
+  "mugginess-hong-kong": {
+    "title": "Xafogor a Hong Kong — Rànquing de punt de rosada en directe",
+    "label": "Hong Kong",
+    "metaTitle": "Xafogor a Hong Kong — on l'aire pesa més ara mateix",
+    "metaDesc": "El percentatge d'humitat ho amaga, el punt de rosada no: aquest rànquing mostra quins districtes de Hong Kong tenen l'aire més feixuc ara mateix, refet cada hora.",
+    "leadCity": "A {city} el punt de rosada ha pujat fins a {value} °C, més amunt que enlloc del territori en aquest moment. Els vents del sud de primavera empenyen aire càlid del mar de la Xina Meridional sobre un terra encara fred de l'hivern, i la boira es forma damunt de Lantau i de l'estuari del riu de les Perles setmanes abans que el monsó d'estiu prengui el relleu; {count} districtes, reescrits cada hora.",
+    "leadEmpty": "Els vents humits del sud de primavera i el monsó d'estiu deixen el territori enganxós durant dies seguits. Quan arribin les primeres lectures, aquest rànquing ordenarà Tsim Sha Tsui, Kwun Tong, Tuen Mun, Cheung Chau i més per punt de rosada."
   },
   "mugginess-india": {
     "title": "Xafogor a l'Índia — Rànquing d'humitat en directe",
@@ -895,6 +1127,30 @@
     "leadCity": "El lloc més xafogós del Japó ara mateix és {city}, amb un punt de rosada de {value} °C. Durant l'enganxós estiu japonès, aquest rànquing en directe recull les {count} ciutats on l'aire és més opressiu, actualitzat cada hora.",
     "leadEmpty": "On fa més xafogor al Japó ara mateix, a la plana de Kanto o a l'oest? Quan arribin les lectures, aquest rànquing en directe ordenarà Tòquio, Osaka, Nagoya, Fukuoka i més per punt de rosada."
   },
+  "mugginess-singapore": {
+    "title": "Xafogor a Singapur — Punt de rosada en directe",
+    "label": "Singapur",
+    "metaTitle": "Xafogor a Singapur — quins barris la pateixen més ara",
+    "metaDesc": "El punt de rosada de Singapur amb prou feines baixa de nit, i la matinada pot ser tan tancada com el migdia: aquesta pàgina ordena els barris de l'illa, refeta cada hora.",
+    "leadCity": "Aquí la feina la fan els estrets: l'aigua càlida de l'estret de Johor al nord i la de l'estret de Singapur al sud mantenen l'aire carregat en qualsevol època de l'any, i aquesta hora {city} és el lloc més feixuc de tots, amb un punt de rosada de {value} °C — les {count} zones i barris de l'illa, ordenats de nou cada hora.",
+    "leadEmpty": "Fins i tot en una illa tan petita, sempre hi ha un barri que pesa més que la resta. Així que comencin a arribar les lectures de punt de rosada, Woodlands, Yishun, Tampines, Jurong West i més ocuparan aquí el seu lloc, del més xafogós cap avall."
+  },
+  "mugginess-south-korea": {
+    "title": "Xafogor a Corea del Sud — Rànquing de punt de rosada en directe",
+    "label": "Corea del Sud",
+    "metaTitle": "Xafogor a Corea del Sud — on l'aire és més carregat",
+    "metaDesc": "Rànquing de punt de rosada per a les setmanes del jangma, quan la costa sud i Jeju deixen de refrescar de nit i l'aire marí es torna feixuc, reordenat cada hora.",
+    "leadCity": "La xafogor de Corea del Sud toca sostre a {city}, amb un punt de rosada de {value} °C. Mentre el front del jangma s'encalla sobre la costa sud, l'aire marí càlid manté les nits tancades de Jeju fins al mar del Sud, i aquest rànquing en directe ordena les {count} ciutats més opressives, amb actualitzacions cada hora.",
+    "leadEmpty": "Durant el jangma les nits amb prou feines refresquen a la costa sud. Quan entrin les lectures, aquest rànquing en directe ordenarà Busan, Yeosu, Mokpo, Jeju i més per punt de rosada, amb l'aire més feixuc al capdamunt."
+  },
+  "mugginess-taiwan": {
+    "title": "Aire enganxós a Taiwan — Seguiment del punt de rosada en directe",
+    "label": "Taiwan",
+    "metaTitle": "Aire enganxós a Taiwan — on el punt de rosada és més alt",
+    "metaDesc": "Rànquing de punt de rosada de Taiwan: mostra quines ciutats es tornen opressives primer, normalment la plana de Chianan i la costa càlida del sud-oest, a l'entorn de Kaohsiung.",
+    "leadCity": "L'aire és més espès a {city}, on el punt de rosada arriba a {value} °C. Al sud del tròpic de Càncer, l'aigua càlida de l'estret de Taiwan manté la plana de Chianan carregada d'humitat, i una lectura per sobre de 24 °C és el que la majoria de gent qualifica d'opressiva; {count} ciutats, recalculades cada hora.",
+    "leadEmpty": "Quin racó de Taiwan es fa més opressiu aquesta nit, la plana de Chianan o la conca de Taichung? Quan arribin les lectures de punt de rosada, aquest rànquing en directe ordenarà Kaohsiung, Tainan, Chiayi, Taichung i més segons com pesa l'aire."
+  },
   "mugginess-thailand": {
     "title": "Xafogor a Tailàndia — Rànquing d'humitat en directe",
     "label": "Tailàndia",
@@ -910,6 +1166,14 @@
     "metaDesc": "Rànquing de xafogor en directe dels Estats Units: on l'aire se sent més opressiu ara mateix, segons el punt de rosada, des de la costa del Golf cap enfora, actualitzat cada hora.",
     "leadCity": "El lloc més xafogós dels EUA ara mateix és {city}, amb un punt de rosada de {value} °C. De la costa del Golf al Mig Oest humit, aquest rànquing en directe recull les {count} ciutats on l'aire és més opressiu, actualitzat cada hora.",
     "leadEmpty": "On fa més xafogor als EUA ara mateix, a la costa del Golf o al Mig Oest? Quan arribin les lectures, aquest rànquing en directe ordenarà Houston, Nova Orleans, Miami, Chicago i més per punt de rosada."
+  },
+  "mugginess-vietnam": {
+    "title": "Xafogor al Vietnam — Rànquing de punt de rosada en directe",
+    "label": "Vietnam",
+    "metaTitle": "Xafogor al Vietnam — punts de rosada del sud en directe",
+    "metaDesc": "Rànquing de punt de rosada del Vietnam: el delta del Mekong i la costa que mira al golf de Tailàndia solen concentrar l'aire més feixuc, i aquesta pàgina mostra on és.",
+    "leadCity": "Cap racó del Vietnam no té l'aire tan carregat com {city} en aquest moment, amb un punt de rosada de {value} °C. Quan el monsó del sud-oest porta aire del golf de Tailàndia sobre el delta del Mekong, tot el que passa de 24 °C ja no és només càlid, sinó opressiu, i per això aquest rànquing de {count} ciutats s'actualitza cada hora.",
+    "leadEmpty": "Com d'espès és l'aire aquesta tarda sobre el delta del Mekong? Quan entrin els primers punts de rosada, aquest rànquing en directe col·locarà Ciutat Ho Chi Minh, Bien Hoa, Can Tho, Ca Mau i més segons com d'opressiu se sent l'aire."
   },
   "pollen-belgium": {
     "title": "Pol·len a Bèlgica — Rànquing de concentració en directe",

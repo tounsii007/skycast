@@ -1,4 +1,12 @@
 {
+  "air-quality-bangladesh": {
+    "title": "Levegőminőség Bangladesben — élő AQI-ranglista",
+    "label": "Banglades",
+    "metaTitle": "Levegőminőség Bangladesben — élő amerikai AQI városonként",
+    "metaDesc": "Élő, amerikai AQI szerinti ranglista Bangladesről mindenkinek, aki a száraz évszak szmogjában maszkot venne vagy zárva tartaná az ablakot, minden egész órakor frissítve.",
+    "leadCity": "A legszennyezettebb levegő jelenleg {city} fölött ül Bangladesben, ahol az amerikai AQI {value}. A Dakka környéki téglaégetők füstje és a száraz évszak szélcsendes, hűvös éjszakái, amelyek a talaj közelében tartják, együtt hozzák a téli csúcsokat; a {count} városból álló lista óránként épül újra.",
+    "leadEmpty": "A száraz évszak inverziói napokig a Buriganga fölött tarthatják a füstöt, amíg egy szél el nem takarítja. Amint megérkeznek a mérések, ez a ranglista amerikai AQI szerint sorolja Dakkát, Narájangandzsot, Gázipurt, Rangpurt és a többit."
+  },
   "air-quality-bosnia-herzegovina": {
     "title": "Levegőminőség Bosznia-Hercegovinában — élő AQI",
     "label": "Bosznia-Hercegovina",
@@ -55,6 +63,14 @@
     "leadCity": "Jelenleg Iránban {city} levegője a legszennyezettebb, ahol az amerikai AQI {value}. A teheráni medencétől az ipari városokig ez az élő ranglista az ország {count} legszennyezettebb levegőjű városát sorolja fel, óránként frissítve.",
     "leadEmpty": "Hol a legrosszabb most a levegő Iránban — a teheráni medencében vagy máshol? Amint megérkeznek az adatok, ez az élő ranglista amerikai AQI szerint rendezi Teheránt, Ahvázt, Iszfahánt, Karadzsot és a többit."
   },
+  "air-quality-malaysia": {
+    "title": "Levegőminőség Malajziában — élő AQI-ranglista",
+    "label": "Malajzia",
+    "metaTitle": "Levegőminőség Malajziában — a legrosszabb levegő óráról órára",
+    "metaDesc": "Élő amerikai AQI-ranglista malajziai városokról asztmásoknak, szülőknek és mindenkinek, aki a füstködös évszakban szabadtéri programot tervez, óránként frissítve.",
+    "leadCity": "Malajzia levegőminőségi ranglistáját {city} vezeti, ahol az amerikai AQI {value}. A tőzeg- és erdőtüzek füstje, amelyet a délnyugati monszun hoz magával, napokra megülhet a Klang-völgy fölött; ez az élő táblázat a {count} legrosszabb levegőjű várost sorolja fel, a sorrend pedig minden egész órakor frissül.",
+    "leadEmpty": "Hol a legrosszabb ma Malajzia levegője — az iparosodott nyugati parton vagy Borneó északi városaiban? Amint megérkeznek az első mérések, ez az élő táblázat amerikai AQI szerint rangsorolja Kuala Lumpurt, Petaling Jayát, Malakkát, Mirit és a többit."
+  },
   "air-quality-mexico": {
     "title": "Levegőminőség Mexikóban — élő AQI-ranglista",
     "label": "Mexikó",
@@ -62,6 +78,22 @@
     "metaDesc": "Élő levegőminőség-ranglista Mexikóról: a legrosszabb levegőjű városok az amerikai AQI szerint, a Mexikó-völgytől az ipari Bajíóig, óránként frissítve.",
     "leadCity": "Jelenleg Mexikóban {city} levegője a legrosszabb, ahol az amerikai AQI {value}. A magasan fekvő Mexikó-völgytől az ipari Bajíóig ez az élő ranglista az ország {count} legszennyezettebb városát sorolja fel, óránként frissítve.",
     "leadEmpty": "Hol a legrosszabb most a levegő Mexikóban — a Mexikó-völgyben vagy a Bajíóban? Amint megérkeznek a mérések, ez az élő ranglista amerikai AQI szerint rangsorolja Mexikóvárost, Tolucát, Guadalajarát, Monterreyt és a többit."
+  },
+  "air-quality-mongolia": {
+    "title": "Légszennyezés Mongóliában — élő AQI-ranglista",
+    "label": "Mongólia",
+    "metaTitle": "Légszennyezés Mongóliában — a legrosszabb levegő most",
+    "metaDesc": "Élő, amerikai AQI szerinti ranglista Mongóliáról, ahol az ulánbátori jurtanegyedek szénfüstje hozza a téli finompor-csúcsokat, óránként új sorrenddel.",
+    "leadCity": "A füst juttatta {city} városát Mongólia levegőminőségi ranglistájának élére, ahol az amerikai AQI {value}. A hosszú télen át a jurtanegyedekben fűtésre elégetett szén megtölti a Tuul völgyét, a Bogd Han-hegy alatt megülő szélcsendben pedig nincs hová távoznia; a {count} legszennyezettebb város óránként új rangsort kap.",
+    "leadEmpty": "Hogyan viszonyul az Ulánbátor fölötti füst a góbi városok levegőjéhez? Amint befutnak az első mérések, ez az élő ranglista amerikai AQI szerint sorolja Ulánbátort, Zuunmodot, Bajanhongort, Hovdot és Szajnsandot."
+  },
+  "air-quality-nepal": {
+    "title": "Levegőminőség Nepálban — élő AQI-ranglista",
+    "label": "Nepál",
+    "metaTitle": "Levegőminőség Nepálban — hol a legrosszabb a levegő",
+    "metaDesc": "Nepál levegője késő ősztől tavaszig a legrosszabb, amikor semmi eső nem mossa át a katmandui völgyet; a leginkább érintett városok itt sorakoznak, óránként ellenőrizve.",
+    "leadCity": "{value} pontos amerikai AQI-értékével {city} áll Nepál szennyezettségi ranglistájának élén. A völgy fenekén füstölő téglaégető kémények, a Katmandut körülvevő hegyek közé szorult forgalom és a középhegységi sávban égő száraz évszaki tüzek együtt táplálják a szürkeséget; ez az élő ranglista a {count} leginkább érintett várost tartja számon, óránként frissítve.",
+    "leadEmpty": "Nepál legszennyezettebb levegője a katmandui katlanban ül, vagy lent a határ menti síkságon? Katmandu, Lalitpur, Bharatpur, Birgandzs és Biratnagar amerikai AQI szerinti sorrendben kerül a táblázatba, amint megszólalnak az érzékelőik."
   },
   "air-quality-north-macedonia": {
     "title": "Levegőminőség Észak-Macedóniában — élő AQI",
@@ -94,6 +126,14 @@
     "metaDesc": "A szerbiai szmog ranglista formájában: a szén- és fatüzelés, a völgyi inverziók és a Kolubara lignitvidéke hajtja itt legmagasabbra az amerikai AQI-t, óránként újrarendezve.",
     "leadCity": "Szerbia legszennyezettebb levegője most {city} fölött ül; az amerikai AQI {value}. A háztartási kályhák, a Belgrádon átfutó forgalom és a Kolubara-medence erőművei mind táplálják a szürkeséget, csendes téli éjszakákon pedig a Timok és a Nyugat-Morava völgye a talaj közelében tartja. Az alábbi {count} város óránként kerül új sorrendbe.",
     "leadEmpty": "Belgrád, Valjevo, Užice, Bor és Pancsova felváltva vezeti a szerbiai szennyezettségi táblázatot, mindenekelőtt a fűtési szezon szélcsendes éjszakáin. Amint megérkeznek az első mérések, ez az oldal amerikai AQI szerint rendezi őket."
+  },
+  "air-quality-south-korea": {
+    "title": "Levegőminőség Dél-Koreában — élő AQI-ranglista",
+    "label": "Dél-Korea",
+    "metaTitle": "Levegőminőség Dél-Koreában — hol a legrosszabb a finompor",
+    "metaDesc": "Mindenkinek, aki indulás előtt megnézi a levegőt Dél-Koreában: amerikai AQI szerinti ranglista, élén a sárga porral és a határon túli finomporral, óránként frissítve.",
+    "leadCity": "Dél-Koreában egyetlen város levegője sem rosszabb {city} levegőjénél: az amerikai AQI itt {value}. A Góbi felől érkező tavaszi sárga por és a Sárga-tenger partvidékén beáramló finompor elsőként ide ér, a legrosszabb levegőjű {count} város listája pedig óránként frissül.",
+    "leadEmpty": "A fővárosi agglomerációban vagy a Sárga-tenger partján rosszabb ma a levegő? Amint befutnak a mérések, ez az élő ranglista amerikai AQI szerint rendezi Szöult, Incshont, Szuvont, Phjongtheket és a többit."
   },
   "air-quality-thailand": {
     "title": "Levegőminőség Thaiföldön — élő AQI-ranglista",
@@ -175,6 +215,22 @@
     "leadCity": "A hideg most {city} környékén a legmélyebb: {value} °C. A fagy először Dzūkija védett mélyedéseiben és a Nyeman középső szakasza mentén gyűlik össze, ahol a derült éjszakák elszivárogtatják a meleget, míg a Kur-földnyelv és a nyugati part rendszerint néhány fokkal enyhébb marad. Mind a {count} város szerepel a listán, amely óránként újraépül.",
     "leadEmpty": "A belső országrész vagy a balti part — hol élesebb a hideg ebben az órában? Amint megérkeznek az első mérések, ez az élő ranglista a legalacsonyabb hőmérséklettől felfelé sorolja Vilniust, Kaunast, Utenát, Alytust és Klaipėdát."
   },
+  "cold-snap-mongolia": {
+    "title": "Kemény hideg Mongóliában — élő hőmérséklet-ranglista",
+    "label": "Mongólia",
+    "metaTitle": "Hidegbetörés Mongóliában — a leghidegebb városok élőben",
+    "metaDesc": "Élő hőmérséklet-ranglista Mongóliáról: amikor beköltözik a szibériai anticiklon, a Hangáj medencéi és az uvszi alföld a leghidegebb, óránkénti frissítéssel.",
+    "leadCity": "Mongólia hidege {city} környékén a legmélyebb, {value} °C-kal. Amint a szibériai anticiklon megtelepszik az ország fölött, a hideg levegő a Hangáj medencéiben és a Kerülen mentén gyűlik össze, egy ilyen kemény tél pedig dzuddá fajulhat a sztyeppei pásztorok számára; ez az élő ranglista a {count} leghidegebb várost sorolja fel, és minden egész órakor frissül.",
+    "leadEmpty": "Mennyire süllyedt a hőmérséklet az északi medencékben, és hidegebb-e Ulángom a keleti sztyeppénél? Amint megérkeznek a mérések, ez az élő ranglista Ulángomot, Mörönt, Csojbalszant, Darhant és Erdenetet állítja sorba a leghidegebbtől felfelé."
+  },
+  "cold-snap-nepal": {
+    "title": "Hidegbetörés Nepálban — élő hőmérsékletek",
+    "label": "Nepál",
+    "metaTitle": "Hidegbetörés Nepálban — a leghidegebb városok óráról órára",
+    "metaDesc": "December és január hozza Nepál legélesebb hidegét, és a síkságon olyan alacsony értékek születhetnek, mint a hegyi városokban; ez az oldal óránként frissül.",
+    "leadCity": "Két dolog hozza Nepál leghidegebb óráit: a Terai fölé, Dzsanakpur és Nepálgandzs környékére telepedő köd, amely nem hajlandó felszakadni, és a Karnáli felföldjéről éjszaka lecsúszó hideg levegő. Kettejük eredménye, hogy {city} áll {value} °C-kal az itt rangsorolt {count} város élén, óránként újrarendezve.",
+    "leadEmpty": "A ködbe burkolt Terairól vagy a nyugati hegyekből érkezik a legalacsonyabb érték? Amint megérkeznek az adatok, ez az élő ranglista Nepálgandzsot, Dzsanakpurt, Butvalt, Dhangadhit és Pokharát állítja sorba, a leghidegebb várossal az élen."
+  },
   "cold-snap-norway": {
     "title": "Hidegbetörés Norvégiában — élő hőmérsékletek",
     "label": "Norvégia",
@@ -190,6 +246,14 @@
     "metaDesc": "Élő hidegranglista Oroszországról: a leghidegebb városok Szibériától az Urálig, hőmérséklet szerint rendezve, óránként frissítve.",
     "leadCity": "Jelenleg Oroszország leghidegebb helye {city}, ahol {value} °C van. A szibériai belső területektől az Urálig és az európai síkságig ez az élő ranglista az ország {count} leghidegebb városát sorolja fel, óránként frissítve.",
     "leadEmpty": "Hol a leghidegebb most Oroszországban — Szibériában vagy az Urálban? Amint megérkeznek az adatok, ez az élő ranglista hőmérséklet szerint rendezi Jakutszkot, Norilszkot, Novoszibirszket, Omszkot és a többit."
+  },
+  "cold-snap-south-korea": {
+    "title": "Hidegbetörés Dél-Koreában — élő hőmérséklet-ranglista",
+    "label": "Dél-Korea",
+    "metaTitle": "Hidegbetörés Dél-Koreában — a leghidegebb városok most",
+    "metaDesc": "Dél-Korea leghidegebb városai hőmérséklet szerint, ahogy a szibériai anticiklon az északi belső területekre és a Thebek-hegységre zúdítja a hideget, óránként újraépítve.",
+    "leadCity": "A hideg sehol nem mélyebb Dél-Koreában, mint {city} környékén: {value} °C. A tél itt a szamhan szaon ritmusában érkezik, nagyjából három hideg és négy enyhébb nappal, a legélesebb éjszakákon pedig Kangvon thebeki völgyeiben gyűlik meg a hideg levegő; az itt felsorolt {count} város helyet cserél, ahogy óránként befutnak a mérések.",
+    "leadEmpty": "Dél felé meddig nyomult ma a szibériai levegő? Amikor megindulnak a mérések, ez az élő ranglista hőmérséklet szerint sorolja Cshuncshont, Vondzsut, Idzsongbut, Phadzsut és a többit, a leghidegebbel kezdve."
   },
   "cold-snap-sweden": {
     "title": "Hidegbetörés Svédországban — élő hőmérsékletek",
@@ -327,6 +391,30 @@
     "leadCity": "Az Egyesült Államokban jelenleg {city} a legveszélyesebb, ahol a tűzveszélyességi pontszám {value}. Ahogy a hőség, a szél és a szárazság összeadódik Kaliforniában és a nyugati belső vidéken, ez az élő ranglista a {count} legveszélyesebb helyet sorolja fel, óránként frissítve.",
     "leadEmpty": "Hol a legnagyobb most a tűzveszély az Egyesült Államokban — Kaliforniában vagy a nyugati belső vidéken? Amint megérkeznek a mérések, ez az élő ranglista tűzveszélyességi pontszám szerint rangsorolja Los Angelest, Sacramentót, Phoenixet, Denvert és a többit."
   },
+  "fog-germany": {
+    "title": "Köd Németországban — élő látástávolság-ranglista",
+    "label": "Németország",
+    "metaTitle": "Köd Németországban — hol a legkisebb most a látástávolság",
+    "metaDesc": "Hol ült meg most a köd Németországban: élő látástávolság-ranglista a Felső-Rajna-síkságtól a Duna menti medencékig, a legködösebb településsel az élen.",
+    "leadCity": "Ebben az órában {city} környékén a legrosszabb a látástávolság Németországban: {valueKm} km. A hideg levegő a Felső-Rajna-síkságon és az Ulm, illetve Regensburg körüli Duna-völgyben ülepszik meg, és ha novemberben ráborul az Alpok előterére a magasköd, akár egész nap kitarthat; itt {count} település szerepel a rangsorban, óránként újraépítve.",
+    "leadEmpty": "Hol veszíti el először a kilátást Németország — a Rajna-síkságon vagy az Ulm alatti Duna-völgyben? Amint megérkeznek a látástávolsági mérések, ez a ranglista Münchent, Kölnt, Freiburgot, Regensburgot és Brémát sorolja a legködösebbtől felfelé."
+  },
+  "fog-italy": {
+    "title": "Köd Olaszországban — élő látástávolság-ranglista",
+    "label": "Olaszország",
+    "metaTitle": "Köd Olaszországban — hol a legsűrűbb a Pó-síkságon",
+    "metaDesc": "Élő látástávolság-ranglista Olaszországról, ahol a Pó-síkság téli ködje elég sűrű az autópályák lezárásához: a városok a legködösebbel kezdve, óránként frissítve.",
+    "leadCity": "Olaszországban jelenleg sehol sem látni kevesebbet, mint {city} környékén, ahol a látástávolság {valueKm} km-re esett vissza. A Pó-síkság napokra beszorítja a nedves levegőt az Alpok és az Appenninek közé, Torinótól Milánón és Bolognán át a venetói lagúnákig; alább {count} város szerepel a rangsorban, óránként újrarendezve.",
+    "leadEmpty": "Meddig ér ma a köd a Pó-síkságon — egészen Torinóig, vagy csak Venetóig? Amikor megérkeznek a látástávolsági mérések, ez a ranglista Milánót, Bolognát, Torinót, Velencét és Parmát állítja sorba, a legködösebbel az élen."
+  },
+  "fog-uk": {
+    "title": "Köd az Egyesült Királyságban — élő látástávolság-ranglista",
+    "label": "Egyesült Királyság",
+    "metaTitle": "Köd az Egyesült Királyságban — hol a legkisebb a látástávolság",
+    "metaDesc": "Élő látástávolság-ranglista az Egyesült Királyságról: mely városokat ülte meg a köd, a völgyek kisugárzási ködétől az északi-tengeri haarig, óránként újrarendezve.",
+    "leadCity": "A látástávolság {valueKm} km-re csökkent {city} térségében, ez jelenleg a legalacsonyabb érték az Egyesült Királyságban. A szélcsendes éjszakákon először a Temze, a Severn és a Trent völgye telik meg köddel, a haar pedig évszaktól függetlenül gördül be az Északi-tenger felől a keleti partra; alább a {count} legködösebb hely szerepel, óránként frissítve.",
+    "leadEmpty": "A folyóvölgyekben legsűrűbb ma a köd, vagy a haar ül a keleti parton? Amint befutnak a látástávolsági mérések, ez a ranglista Londont, Manchestert, Bristolt, Yorkot és Aberdeent sorolja a legködösebbtől felfelé."
+  },
   "frost-germany": {
     "title": "Fagy Németországban — élő ranglista",
     "label": "Németország",
@@ -350,6 +438,14 @@
     "metaDesc": "Élő fagyranglista az Egyesült Királyságról: hol a leghidegebb most az éjszakai minimum, a skót völgyektől délig, óránként frissítve.",
     "leadCity": "Ma éjjel az Egyesült Királyság legkeményebb fagya {city} térségében várható, ahol a minimum {value} °C-ig süllyed. A fagyra hajlamos skót völgyektől a védett belső mélyedésekig ez az élő ranglista a {count} leghidegebb éjszakai helyet sorolja fel, óránként frissítve.",
     "leadEmpty": "Hol a legkeményebb ma éjjel a fagy az Egyesült Királyságban — a skót völgyekben vagy Anglia belsejében? Amint megérkeznek a mérések, ez az élő ranglista éjszakai minimum szerint rangsorolja Aviemore-t, Braemart, Shawburyt, Bensont és a többit."
+  },
+  "heatwave-afghanistan": {
+    "title": "Hőség Afganisztánban — élő hőmérséklet-ranglista",
+    "label": "Afganisztán",
+    "metaTitle": "Hőség Afganisztánban — a legforróbb városok óránként",
+    "metaDesc": "Élő, városonkénti hőmérsékletek Afganisztánról: mennyivel jár a déli alföld a hegyvidéki városok előtt a délután folyamán, óránkénti frissítéssel.",
+    "leadCity": "Afganisztán legmagasabb értéke ebben az órában {city} felől érkezik: {value} °C. A hőség a déli sivatagokban gyűlik össze — a Helmand medencéjében, a Regisztánban és a szisztáni síkokon, ahol nyáron a százhúsz napos szél fúj —, míg a Hindukus jóval hűvösebb marad. A {count} városból álló táblázat óránként épül újra.",
+    "leadEmpty": "Amíg nem érkeznek meg az első mérések, nincs mit rangsorolni. Amikor befutnak, ez az oldal Kandahárt, Laskargáhot, Herátot, Dzsalálábádot és Kabult állítja sorba az aktuális léghőmérséklet szerint, a legforróbbal a lista tetején."
   },
   "heatwave-albania": {
     "title": "Hőhullám Albániában — élő hőmérséklet-ranglista",
@@ -391,6 +487,14 @@
     "leadCity": "Az alacsony öbölbeli szigeten jelenleg {city} bizonyul a legmelegebbnek {value} °C-kal, amit a magas páratartalom még elviselhetetlenebbé tesz. Ez az élő ranglista az ország {count} legmelegebb települését rangsorolja, óránként frissítve.",
     "leadEmpty": "Mennyire heves most a hőség Bahreinben? Amint megérkeznek az adatok, ez az élő ranglista hőmérséklet szerint rangsorolja Manámát, Ar-Riffát, Al-Muharrakot és a többit."
   },
+  "heatwave-bangladesh": {
+    "title": "Hőhullám Bangladesben — élő hőmérsékletek",
+    "label": "Banglades",
+    "metaTitle": "Hőhullám Bangladesben — hol tetőzik élőben a hőség",
+    "metaDesc": "Élő hőmérséklet-ranglista Bangladesről: mely körzetek kapják a monszun előtti hőség javát, mielőtt az esők megtörnék, és hol tetőzik éppen, óránként frissítve.",
+    "leadCity": "Bangladesben ebben az órában egyetlen érték emelkedik ki a többi közül: {value} °C {city} térségében. A monszun előtti hőség először a Barind-hátságon telepszik meg, ahol a Padmától nyugatra a kemény vörös talaj hetekkel a delta előtt kiszárad, és egyenesen visszaveri a délutáni napsütést; ez a {count} város minden órás frissítéssel helyet cserél.",
+    "leadEmpty": "Banglades legkeményebb, monszun előtti napjai nyugaton születnek, nem a deltában. Ez a ranglista addig üres marad, amíg meg nem érkeznek az első hőmérsékletek; akkor azzal nyit, amelyik éppen a legforróbb Rádzssáhi, Csuadanga, Dzsessore és Khulna közül."
+  },
   "heatwave-belgium": {
     "title": "Hőhullám Belgiumban — élő hőmérsékletek",
     "label": "Belgium",
@@ -430,6 +534,14 @@
     "metaDesc": "Bulgária élő hőségranglistája: mely városok a legforróbbak a Duna menti síkságtól a Balkán-hegység déli völgyeiig, óránként újrarendezve.",
     "leadCity": "Bulgáriában a hőség {city} városában tetőzik: {value} °C. A legmélyebb forróság rendszerint a Marica mentén, a Felső-Trák-alföldön és a védett délnyugaton, Szandanszki környékén gyűlik meg, ahol a mediterrán levegő felkúszik a Struma völgyében; következik az ország {count} legforróbb városa, óránkénti frissítéssel.",
     "leadEmpty": "A bolgár hőség ritkán oszlik el egyenletesen: a síkságok izzanak, miközben a hegyi városok visszafogottabbak. Amint befutnak az első mérések, ez a ranglista hőmérséklet szerint rendezi Plovdivot, Sztara Zagorát, Ruszét, Haszkovót és Szófiát."
+  },
+  "heatwave-cambodia": {
+    "title": "Rendkívüli hőség Kambodzsában — élő ranglista",
+    "label": "Kambodzsa",
+    "metaTitle": "Rendkívüli hőség Kambodzsában — élő városranglista",
+    "metaDesc": "Élő hőségranglista Kambodzsa tartományi városairól és fővárosáról: melyikük perzselődik most a legjobban, a sorrendet óránként újrarajzolva.",
+    "leadCity": "Április, a délnyugati monszun kitörése előtti utolsó fülledt szakasz az, amikor Kambodzsa a legjobban perzselődik, és ebben az órában {city} mutatja a legmagasabb értéket, {value} °C-ot. A lapos Tonlé Sap-i ártér és a Kratié felé húzódó Mekong-alföld tartja legtovább a hőt. Az ország {count} legmelegebb városa óránként új sorrendbe kerül.",
+    "leadEmpty": "A nagy tó körül vagy az északi síkságon ül nehezebben a hőség? Amint megérkeznek az első mérések, ez a ranglista Phnom Penh, Battambang, Siem Reap, Kampong Cham és Kratié sorrendjét az adott pillanatban mért hőség szerint állítja fel."
   },
   "heatwave-canada": {
     "title": "Hőhullám Kanadában — élő hőmérsékletek",
@@ -502,6 +614,14 @@
     "metaDesc": "Élő hőségranglista Görögországról: a legforróbb városok a Thesszáliai-síkságtól az Égei-tenger szigeteiig és Krétáig, hőmérséklet szerint rendezve, óránként frissítve.",
     "leadCity": "A belső Thesszáliai-síkságtól az Égei-tenger szigeteiig és Krétáig most {city} a legmelegebb, {value} °C-kal. Ez az élő ranglista az ország {count} legforróbb városát sorolja fel, óránként frissítve.",
     "leadEmpty": "Hol a legmelegebb most Görögországban — a belső síkságokon vagy az Égei-tenger szigetein? Amint megérkeznek az adatok, ez az élő ranglista hőmérséklet szerint rangsorolja Athént, Szalonikit, Larisszát és a többit."
+  },
+  "heatwave-hong-kong": {
+    "title": "Hőhullám Hongkongban — élő hőségranglista",
+    "label": "Hongkong",
+    "metaTitle": "Hőhullám Hongkongban — a legforróbb kerületek élőben",
+    "metaDesc": "Élő hőmérséklet-ranglista Hongkongról: Kowloon, az Új Területek és a külső kerületek közül melyik a legmelegebb éppen, óránként frissülő sorrenddel.",
+    "leadCity": "Néhány kilométer a szárazföld belseje felé itt akár két fokot is érhet: amíg a Victoria-kikötő felől érkező tengeri szellő lent tartja a parti sávot, a Tai Mo Shan mögötti völgyekben tovább emelkedik a hőmérséklet. Ez a különbség juttatta {city} kerületét az élre {value} °C-kal, az itt szereplő {count} kerület pedig óránként új sorrendbe kerül.",
+    "leadEmpty": "Egy forró napon melyik része melegszik fel legjobban a területnek — a szárazföld belsejébe nyúló Új Területek vagy Kowloon zsúfolt utcái? Amint megérkeznek a mérések, ez a ranglista hőmérséklet szerint sorolja Sha Tint, Yuen Longot, Tai Pót, Tsuen Want és a többit."
   },
   "heatwave-hungary": {
     "title": "Hőhullám Magyarországon — élő hőségranglista",
@@ -591,6 +711,14 @@
     "leadCity": "A védett Mosel-völgytől a fővárosig és az Éislek dombvidékéig most {city} a legmelegebb, {value} °C-kal. Ez az élő ranglista a Nagyhercegség {count} legmelegebb települését sorolja fel, óránként frissítve.",
     "leadEmpty": "Hol a legmelegebb most Luxemburgban — a Mosel-völgyben vagy a fővárosban? Amint megérkeznek az adatok, ez az élő ranglista hőmérséklet szerint rangsorolja Luxembourgvárost, Esch-sur-Alzette-t, Differdange-t és a többit."
   },
+  "heatwave-malaysia": {
+    "title": "Hőhullám Malajziában — élő hőmérsékletek",
+    "label": "Malajzia",
+    "metaTitle": "Hőség Malajziában — a legforróbb városok élő ranglistája",
+    "metaDesc": "Malajzia hőmérséklete kora délután tetőzik, és rendszerint zivatar töri meg — ez az óránkénti ranglista megmutatja, melyik város áll a csúcson az eső előtt.",
+    "leadCity": "A monszunok közötti szélcsendben {city} {value} °C-on áll, ez az óra legmagasabb értéke egész Malajziában. Amíg a szél a két monszun között ellanyhul, a hőség jóval a partvidék előtt gyűlik meg a kedahi síkságon és a Perak völgyeiben; ez a {count} város óránként új sorrendet kap.",
+    "leadEmpty": "Hol tetőzik a monszunok között Malajzia hősége — az északi síkságokon vagy a szárazföld belsejének folyó menti városaiban? Amint megérkeznek a mérések, ez az élő ranglista hőmérséklet szerint sorolja Alor Setart, Ipoh-t, Johor Bahrut, Sibut és a többit."
+  },
   "heatwave-malta": {
     "title": "Hőhullám Máltán — élő hőmérsékletek",
     "label": "Málta",
@@ -622,6 +750,14 @@
     "metaDesc": "Élő hőségranglista Marokkóról: a legforróbb városok az atlanti parttól az Atlaszon át a szaharai délig, hőmérséklet szerint rendezve, óránként frissítve.",
     "leadCity": "Az atlanti partvidéktől az Atlaszon át a szaharai délig most {city} áll az élen {value} °C-kal. Óránként frissülő ranglistánk az ország {count} legforróbb városát mutatja.",
     "leadEmpty": "Hol a legforróbb most Marokkóban — az atlanti parton vagy az előszaharai síkságokon? Amint megérkeznek a mérések, ez az élő ranglista hőmérséklet szerint sorolja Marrákest, Casablancát, Fészt és a többit."
+  },
+  "heatwave-myanmar": {
+    "title": "Hőhullám Mianmarban — élő hőmérsékletek",
+    "label": "Mianmar",
+    "metaTitle": "Hőhullám Mianmarban — a legforróbb városok most",
+    "metaDesc": "Élő hőmérséklet-ranglista Mianmarról: melyik város a legmelegebb éppen, hogyan állnak a belső országrész települései a deltához képest, óránként újrarendezve.",
+    "leadCity": "A középső száraz övezet, amely az Irravadi mentén húzódik, és amelyet az Arakán-hegység zár el a tengertől, kapja Mianmar március–májusi hőségének a legkeményebb részét; ebben az órában {value} °C a csúcs {city} térségében. Mind a {count} város itt szerepel, óráról órára frissítve.",
+    "leadEmpty": "Mandalay, Monywa, Magway, Naypyidaw, Rangun: a sorrend folyamatosan változik, és amíg meg nem érkeznek az első mérések, nincs mit rendezni. Amint befutnak, Mianmar legforróbb városa kerül a lista élére."
   },
   "heatwave-namibia": {
     "title": "Hőhullám Namíbiában — élő hőmérsékletek",
@@ -751,6 +887,14 @@
     "leadCity": "Jelenleg Dél-Afrika legmelegebb helye {city}, ahol {value} °C van. Északi-Fokföldtől és a limpopói alföldtől a magasföldi fennsíkig ez az élő ranglista az ország {count} legmelegebb városát sorolja fel, óránként frissítve.",
     "leadEmpty": "Hol a legmelegebb most Dél-Afrikában — Északi-Fokföldön vagy a limpopói alföldön? Amint megérkeznek az adatok, ez az élő ranglista hőmérséklet szerint rendezi Johannesburgot, Pretoriát, Durbant, Polokwanét és a többit."
   },
+  "heatwave-south-korea": {
+    "title": "Hőhullám Dél-Koreában — élő hőmérsékletek",
+    "label": "Dél-Korea",
+    "metaTitle": "Hőhullám Dél-Koreában — a legforróbb városok élőben",
+    "metaDesc": "Élő hőmérséklet-ranglista Dél-Koreáról, ahol a legkeményebb hőség nem a tengerparton, hanem a szárazföld belsejében, a tegui medencében ül meg, óránként frissítve.",
+    "leadCity": "{city} vezeti Dél-Korea hőségranglistáját {value} °C-kal. A hőség jóval előbb gyűlik meg a zárt tegui medencében és Jongnam Naktong menti völgyeiben, mint a nyílt tengerparton; ez az élő ranglista az ország {count} legforróbb városát sorolja fel, óránként újrarendezve.",
+    "leadEmpty": "Hol csíp a legjobban Dél-Korea hősége — a tegui medencében vagy az iparosodott délkeleten? Amint megérkeznek a mérések, ez az élő ranglista léghőmérséklet szerint sorolja Tegut, Kumit, Csangvont, Ulszant és a többit."
+  },
   "heatwave-spain": {
     "title": "Hőhullám Spanyolországban — élő hőmérsékletek",
     "label": "Spanyolország",
@@ -759,6 +903,14 @@
     "leadCity": "Andalúzia Guadalquivir-medencéjétől — Európa egyik legforróbb zugától — a központi mesetáig most {city} vezet {value} °C-kal. Ez az élő ranglista az ország {count} legmelegebb városát sorolja fel, óránként frissítve.",
     "leadEmpty": "Hol a legforróbb most Spanyolországban — Andalúzia Guadalquivir-völgyében vagy a központi fennsíkon? Amint megérkeznek az adatok, ez az élő ranglista hőmérséklet szerint rangsorolja Sevillát, Córdobát, Madridot és a többit."
   },
+  "heatwave-sri-lanka": {
+    "title": "Hőhullám Srí Lankán — élő hőmérséklet-ranglista",
+    "label": "Srí Lanka",
+    "metaTitle": "Hőhullám Srí Lankán — a legforróbb városok óráról órára",
+    "metaDesc": "A monszunok között a hőség a délután folyamán épül fel; ez az oldal megmutatja, melyik Srí Lanka-i város vezet bármely pillanatban, óránként friss mérésekkel.",
+    "leadCity": "A kachchan, a középső felföldről a keleti alföldre zúduló forró, száraz szél a sziget minden más települése fölé emelhet egy ottani várost. Ebben az órában {city} vezet {value} °C-kal, megelőzve az északi száraz övezetet és a Hambantota mögötti vidéket; {count} város, minden óra elején újrarendezve.",
+    "leadEmpty": "Melyik melegszik ma jobban, a Jaffnai-félsziget vagy az Anurádhapura körüli síkság? Amint megérkeznek az első hőmérsékletek, ez az élő ranglista Jaffnát, Anurádhapurát, Vavuniyát, Trincomalee-t és Hambantotát állítja sorba, a legforróbbal az élen."
+  },
   "heatwave-switzerland": {
     "title": "Hőhullám Svájcban — élő hőmérsékletek",
     "label": "Svájc",
@@ -766,6 +918,14 @@
     "metaDesc": "Élő hőségranglista Svájcról: a legforróbb városok az Alpoktól délre fekvő Ticinótól a Rhône- és a Rajna-völgyig, hőmérséklet szerint rendezve, óránként frissítve.",
     "leadCity": "Az Alpoktól délre fekvő, napszítta Ticinótól a Rhône- és a Rajna-völgyig jelenleg {city} a legforróbb, {value} °C-kal. Ez az élő ranglista az ország {count} legmelegebb városát sorolja fel, óránként frissítve.",
     "leadEmpty": "Hol a legforróbb most Svájcban — az Alpoktól délre fekvő Ticinóban vagy a Rhône-völgyben? Amint megérkeznek az adatok, ez az élő ranglista hőmérséklet szerint rangsorolja Genfet, Zürichet, Bázelt, Luganót és a többit."
+  },
+  "heatwave-taiwan": {
+    "title": "Rendkívüli hőség Tajvanon — élő városranglista",
+    "label": "Tajvan",
+    "metaTitle": "Tajvani hőhullám — a sziget legforróbb városai élőben",
+    "metaDesc": "Élő hőmérséklet-ranglista Tajvanról: a tajpeji medencébe szorult hőségtől a Központi-hegység szél alatti oldalán lezúduló főnszelekig, óránként frissítve.",
+    "leadCity": "{value} °C-kal {city} Tajvan legmelegebb városa ebben az órában. A tajpeji medencében megül a hőség, mert nincs hová elszivárognia, a Központi-hegységről lecsúszó főnszél pedig a keleti parton, Tajtung környékén emelheti még feljebb az értékeket; a {count} legmelegebb város óráról órára új sorrendbe kerül.",
+    "leadEmpty": "A tajpeji medencében vagy a védett keleti parton tetőzik Tajvan hősége? Amint beérkeznek az észlelések, ez az élő ranglista léghőmérséklet szerint sorolja Tajpejt, Új-Tajpejt, Taojüant, Tajtungot és a többit."
   },
   "heatwave-thailand": {
     "title": "Hőhullám Thaiföldön — élő hőmérsékletek",
@@ -823,6 +983,22 @@
     "leadCity": "Jelenleg az USA legmelegebb helye {city}, ahol {value} °C van. A sivatagos délnyugattól és a Halál-völgytől a déli síkságokig ez az élő ranglista az ország {count} legmelegebb városát sorolja fel, óránként frissítve.",
     "leadEmpty": "Hol a legmelegebb most az USA-ban — a sivatagos délnyugaton vagy a déli síkságokon? Amint megérkeznek az adatok, ez az élő ranglista hőmérséklet szerint rendezi Phoenixet, Las Vegast, Dallast, Sacramentót és a többit."
   },
+  "heatwave-uzbekistan": {
+    "title": "Hőhullám Üzbegisztánban — élő hőségfigyelő",
+    "label": "Üzbegisztán",
+    "metaTitle": "Hőhullám Üzbegisztánban — hol a legforróbb az ország",
+    "metaDesc": "Élő hőmérséklet-ranglista Üzbegisztánról a Kizilkum homokjától a Fergánai-völgyig: megmutatja, melyik város viseli a hőség javát, minden egész órakor frissítve.",
+    "leadCity": "A ranglistán szereplő {count} város közül jelenleg {city} a legforróbb, ahol a levegő {value} °C-os. A Kizilkum homokja, az Amu-darja alsó folyása és a hegyekkel körülzárt Fergánai-völgy között a száraz kontinentális nyár messze széthúzza az országon belüli értékeket. Minden órás mérés átrendezi az egész listát.",
+    "leadEmpty": "A Kizilkum homokja, az Amu-darja alsó folyása Nukusznál, a hegyekkel körülzárt Fergánai-völgy: melyikük a legforróbb ebben a pillanatban? Az első mérésektől kezdve ez a táblázat Taskentet, Szamarkandot, Buharát, Namangant és Nukuszt sorolja, felül a legmelegebbel."
+  },
+  "heatwave-vietnam": {
+    "title": "Hőhullám Vietnamban — élő hőmérsékletek",
+    "label": "Vietnam",
+    "metaTitle": "Hőhullám Vietnamban — a legforróbb városok most",
+    "metaDesc": "Élő hőségranglista Vietnamról: mely városok a legmelegebbek, amikor a gió Lào eléri az északi-középső tartományokat és a Vörös-folyó deltáját, óránként új sorrenddel.",
+    "leadCity": "A gió Lào először az északi-középső tartományokat éri el — laoszi szél, amely esőjétől megfosztva bukik át a hegyeken —, onnan pedig észak felé, a Vörös-folyó deltájába nyomul a hőség. {city} kapja a javát, {value} °C-kal, elsőként az itteni {count} legforróbb város közül; a sorrend minden órás méréssel változik.",
+    "leadEmpty": "A Vörös-folyó deltája és az északi-középső partvidék ritkán tetőzik együtt. Amint megérkeznek az első hőmérsékleti adatok, ebben az élő ranglistában Hanoi, Hải Phòng, Thanh Hóa, Vinh és a többi város sorakozik, a legforróbbal az élen."
+  },
   "heatwave-zimbabwe": {
     "title": "Hőhullám Zimbabwében — élő hőmérsékletek",
     "label": "Zimbabwe",
@@ -830,6 +1006,14 @@
     "metaDesc": "Élő hőségranglista Zimbabwéről: a legmelegebb városok a Zambézi-völgy alföldjétől a magasföldig, hőmérséklet szerint rendezve, óránként frissítve.",
     "leadCity": "Jelenleg Zimbabwe legmelegebb helye {city}, ahol {value} °C van. A Zambézi-völgytől és a déli alföldtől a magasföldig ez az élő ranglista az ország {count} legmelegebb városát sorolja fel, óránként frissítve.",
     "leadEmpty": "Hol a legmelegebb most Zimbabwében — a Zambézi-völgy alföldjén vagy a magasföldön? Amint megérkeznek az adatok, ez az élő ranglista hőmérséklet szerint rendezi Hararét, Bulawayót, Mutarét és a többit."
+  },
+  "heavy-rain-bangladesh": {
+    "title": "Heves esőzés Bangladesben — élő csapadékranglista",
+    "label": "Banglades",
+    "metaTitle": "Heves esőzés Bangladesben — a legcsapadékosabb városok",
+    "metaDesc": "Élő csapadék-nowcast Bangladesről mindazoknak, akik két zápor közé időzítenék az utazást, az északkeleti haoroktól az öböl partjáig, óránkénti frissítéssel.",
+    "leadCity": "{city} áll Banglades esőranglistájának élén: a nowcast-időablakban {value} mm várható ott. A Meghálaja-hegyeknek torlódó monszunlevegő a szilheti haorokat és Csittagong partvidékét áztatja a legjobban, az itt felsorolt {count} város pedig óránként új sorrendbe kerül.",
+    "leadEmpty": "A tavaszi kálbaisákhi zivatarok és a nyári monszunzáporok a delta szinte bármely pontján lecsaphatnak. Amint feltöltődik a nowcast, ez a ranglista a várható csapadék szerint sorolja Szilhetet, Csittagongot, Cox's Bazart, Bariszalt és a többit."
   },
   "heavy-rain-brazil": {
     "title": "Heves esőzés Brazíliában — élő nyomkövető",
@@ -863,6 +1047,14 @@
     "leadCity": "Jelenleg Japánban {city} kapja a legtöbb esőt, {value} mm-t a nowcast-időablakban. Ahogy a baiu-esőfront és az átvonuló tájfunok áztatják a szigetvilágot, ez az élő ranglista az ország {count} legcsapadékosabb városát sorolja fel, óránként frissítve.",
     "leadEmpty": "Hol a legerősebb most az eső Japánban — Kjúsún vagy a csendes-óceáni parton? Amint megérkeznek az adatok, ez az élő ranglista csapadék szerint rendezi Tokiót, Oszakát, Fukuokát, Kagosimát és a többit."
   },
+  "heavy-rain-malaysia": {
+    "title": "Heves esőzés Malajziában — élő csapadékranglista",
+    "label": "Malajzia",
+    "metaTitle": "Heves esőzés Malajziában — a legcsapadékosabb városok",
+    "metaDesc": "Élő csapadékranglista Malajziáról mindenkinek, aki a keleti part tengkujuh-záporait vagy Sarawak délutáni zivatarait figyeli, óránként újrarendezve.",
+    "leadCity": "Az északkeleti monszun szorításában lévő kelantani parttól Sarawak folyó menti városaiig most {city} kapja a legtöbb esőt: a nowcast-időablakban {value} mm várható ott. Ez az élő ranglista az ország {count} legcsapadékosabb települését rendezi sorba, óránként frissítve.",
+    "leadEmpty": "Az ország melyik fele kapja most az esőt — a tengkujuhtól ázó keleti part vagy a Dél-kínai-tenger túlsó oldala? Amint befutnak a mérések, ez a ranglista csapadék szerint sorolja Kuantant, Kota Bharut, Kuchingot, Sandakant és a többit."
+  },
   "heavy-rain-philippines": {
     "title": "Heves esőzés a Fülöp-szigeteken — élő nyomkövető",
     "label": "Fülöp-szigetek",
@@ -871,6 +1063,30 @@
     "leadCity": "Jelenleg a Fülöp-szigeteken {city} kapja a legtöbb esőt, {value} mm-t a nowcast-időablakban. Ahogy a habagat-monszun és az átvonuló tájfunok áztatják a szigeteket, ez az élő ranglista az ország {count} legcsapadékosabb városát sorolja fel, óránként frissítve.",
     "leadEmpty": "Hol a legerősebb most az eső a Fülöp-szigeteken — Luzonon vagy a Visayas-szigeteken? Amint megérkeznek az adatok, ez az élő ranglista csapadék szerint rendezi Manilát, Baguiót, Cebut, Davaót és a többit."
   },
+  "heavy-rain-singapore": {
+    "title": "Heves esőzés Szingapúrban — élő esőranglista",
+    "label": "Szingapúr",
+    "metaTitle": "Heves esőzés Szingapúrban — a legcsapadékosabb városrészek",
+    "metaDesc": "Élő csapadék-nowcast Szingapúr városrészeiről: gyors ellenőrzés arról, mely lakótelepek kapják a záport, míg a sziget többi része száraz marad, óránként frissítve.",
+    "leadCity": "Szingapúrban {city} fölött esik a legerősebben: a nowcast-időablakban {value} mm. A Malaka-szoros felől hajnalban érkező szumátrai zivatarvonal az egyik lakótelepet eláztatja, a szomszédosat érintetlenül hagyja, ezért itt mind a {count} városrész sorrendben szerepel, óránkénti frissítéssel.",
+    "leadEmpty": "Az eső itt foltokban esik: a központi vízgyűjtő fölött zuhoghat, miközben a keleti lakótelepek szárazak maradnak. Amint a nowcast leadja az első adatokat, ez a ranglista csapadék szerint sorolja Bukit Timah-t, Ang Mo Kiót, Clementit, Changit és a többit."
+  },
+  "heavy-rain-sri-lanka": {
+    "title": "Heves esőzés Srí Lankán — élő esőfigyelő",
+    "label": "Srí Lanka",
+    "metaTitle": "Heves esőzés Srí Lankán — a legcsapadékosabb városok",
+    "metaDesc": "Élő csapadék-nowcast Srí Lankáról mindazoknak, akik azt figyelik, a nedves övezet vagy a keleti alföld kap-e nagyobb áztatást, óránként újrarendezve.",
+    "leadCity": "Srí Lankán most {city} kapja a legkeményebb esőt — {value} mm várható ott a következő pár órában. A felhőzet torlódhat a Ratnapura mögötti nedves övezeti hegyeknek, vagy az északkeleti monszunnal érkezhet Batticaloa partjára; a sziget {count} legcsapadékosabb városa mindkét esetben minden órás nowcastnál sorrendet vált.",
+    "leadEmpty": "A sziget délnyugati nedves övezetében vagy a keleti síkságon esik ma a legerősebben? A ranglista az első nowcasttal töltődik fel: Colombo, Ratnapura, Galle, Kalutara és Matara, a legcsapadékosabb várossal az élen."
+  },
+  "heavy-rain-taiwan": {
+    "title": "Felhőszakadások Tajvanon — élő esőfigyelő",
+    "label": "Tajvan",
+    "metaTitle": "Tajvani felhőszakadások — élő esőranglista a szigetről",
+    "metaDesc": "Csapadék-nowcast Tajvan legnagyobb városairól: a kora nyári szilvaesők, a nyári tájfunok és az északkeleti monszun nyomon követése, óránként élő adatokból.",
+    "leadCity": "Tajvanon {city} fölött a legerősebb a csapadék: a nowcast-időablakban {value} mm várható. Akár a kora nyári szilvaesőkből, akár egy átvonuló tájfunból, akár az északkeleti monszunból ered, amely a Lanjang-síkság mögötti hegyeknek torlasztja a felhőzetet, a {count} legcsapadékosabb város minden egész órakor frissül.",
+    "leadEmpty": "Csilung és a Lanjang-síkság kapja a leggyakrabban a sziget legcsapadékosabb időjárását. Amint megérkeznek a nowcast-adatok, ez a tábla a várható eső szerint rangsorolja Csilungot, Ilant, Hualient, Pingtungot és a többit."
+  },
   "heavy-rain-uk": {
     "title": "Heves esőzés az Egyesült Királyságban — élő nyomkövető",
     "label": "Egyesült Királyság",
@@ -878,6 +1094,22 @@
     "metaDesc": "Élő esőranglista az Egyesült Királyságról: hol öntik most a legtöbb esőt az atlanti frontok, a nyugati dombvidéktől kelet felé, óránként frissítve.",
     "leadCity": "Jelenleg az Egyesült Királyságban {city} kapja a legtöbb esőt, {value} mm-t a nowcast-időablakban. Ahogy az atlanti frontok nekifutnak a nyugati domboknak, ez az élő ranglista az ország {count} legcsapadékosabb városát sorolja fel, óránként frissítve.",
     "leadEmpty": "Hol a legerősebb most az eső az Egyesült Királyságban — a nyugati dombvidéken vagy délen? Amint megérkeznek az adatok, ez az élő ranglista csapadék szerint rendezi Cardiffot, Manchestert, Glasgow-t, Belfastot és a többit."
+  },
+  "heavy-rain-vietnam": {
+    "title": "Heves esőzés Vietnamban — élő esőranglista",
+    "label": "Vietnam",
+    "metaTitle": "Heves esőzés Vietnamban — élő csapadék városonként",
+    "metaDesc": "Nowcast-esőranglista Vietnamról mindazoknak, akik a középső partvidéket figyelik, ahol a Trường Sơnnak feszülő felhőzet az ország legnagyobb esőit facsarja ki.",
+    "leadCity": "Az eső {city} környékén hullik a legerősebben: a nowcast a következő pár órára {value} mm-t vár ott. A középső partvidéken a Trường Sơnnak torlódó, a Hải Vân-hágón átterelt felhőzet egy órán belül elönti az utcákat, ezért ez a {count} város óránként frissül.",
+    "leadEmpty": "A Hải Vân-hágó fölött ül a legerősebb eső, vagy délebbre, a part mentén? Amint megérkeznek a nowcast-adatok, ebben az élő táblában Huế, Đà Nẵng, Quy Nhơn, Nha Trang és a többi város sorakozik a következő pár órára várható eső szerint."
+  },
+  "mugginess-hong-kong": {
+    "title": "Fülledtség Hongkongban — élő harmatpont-ranglista",
+    "label": "Hongkong",
+    "metaTitle": "Fülledtség Hongkongban — hol a legnehezebb a levegő",
+    "metaDesc": "A páratartalom százalékai elrejtik, a harmatpont nem: ez a ranglista megmutatja, Hongkong mely kerületeiben a legnehezebb most a levegő, minden egész órakor újraépítve.",
+    "leadCity": "{city} kerületében {value} °C-ra kúszott fel a harmatpont, magasabbra, mint a terület bármely más pontján. A tavaszi déli áramlás a Dél-kínai-tenger meleg levegőjét a télen még kihűlt talaj fölé tereli, és Lantau, valamint a Gyöngy-folyó torkolata fölött hetekkel a nyári monszun előtt köd képződik; {count} kerület, óránként újraírva.",
+    "leadEmpty": "A tavasz nyirkos déli áramlása és a nyári monszun egyaránt napokra ragadóssá teszi a területet. Amint befutnak az első mérések, ez a ranglista harmatpont szerint sorolja Tsim Sha Tsuit, Kwun Tongot, Tuen Munt, Cheung Chaut és a többit."
   },
   "mugginess-india": {
     "title": "Fülledtség Indiában — élő páratartalom-ranglista",
@@ -895,6 +1127,30 @@
     "leadCity": "Japán legfülledtebb helye jelenleg {city}, ahol a harmatpont {value} °C. A ragadós japán nyáron át ez az élő ranglista azt a {count} várost sorolja fel, ahol a levegő a legnyomasztóbb, óránként frissítve.",
     "leadEmpty": "Hol a legfülledtebb most Japán — a Kantó-síkságon vagy nyugaton? Amint megérkeznek a mérések, ez az élő ranglista harmatpont szerint rangsorolja Tokiót, Oszakát, Nagoját, Fukuokát és a többit."
   },
+  "mugginess-singapore": {
+    "title": "Fülledtség Szingapúrban — élő harmatpont",
+    "label": "Szingapúr",
+    "metaTitle": "Fülledtség Szingapúrban — mely városrészek a legrosszabbak",
+    "metaDesc": "Szingapúrban a harmatpont sötétedés után is alig süllyed, így éjfélkor ugyanolyan fülledt lehet, mint kora délután — ez az oldal óránként rangsorolja a városrészeket.",
+    "leadCity": "A szorosok végzik itt a munkát: északon a Johor-szoros, délen a Szingapúri-szoros meleg vize évszaktól függetlenül telítve tartja a levegőt, és ebben az órában {city} a legnyomasztóbb, {value} °C-os harmatponttal — mind a {count} városrész és tervezési körzet óránként új sorrendbe kerül.",
+    "leadEmpty": "Még egy ekkora szigeten is mindig akad egy városrész, ahol nehezebb a levegő. Amint megindulnak a harmatpontmérések, Woodlands, Yishun, Tampines, Jurong West és a többi városrész elfoglalja itt a helyét, a legfülledtebbel az élen."
+  },
+  "mugginess-south-korea": {
+    "title": "Fülledtség Dél-Koreában — élő harmatpont-ranglista",
+    "label": "Dél-Korea",
+    "metaTitle": "Fülledtség Dél-Koreában — hol a legnyomasztóbb a levegő",
+    "metaDesc": "Harmatpont-ranglista a csangma heteire, amikor a déli partvidék és Csedzsu éjszakára sem hűl le, a tengeri levegő pedig megnehezül — óránként újrarendezve.",
+    "leadCity": "Dél-Korea fülledtsége {city} térségében tetőzik, ahol a harmatpont {value} °C. Amíg a csangma frontja megül a déli partok fölött, a meleg tengeri levegő Csedzsutól a Déli-tengerig fülledten tartja az éjszakákat; ez az élő ranglista a {count} legnyomasztóbb várost sorolja be, óránkénti frissítéssel.",
+    "leadEmpty": "A csangma idején a déli parton alig hűlnek le az éjszakák. Amint beérkeznek a mérések, ez az élő ranglista harmatpont szerint rangsorolja Puszant, Josut, Mokphót, Csedzsut és a többit, a legnehezebb levegőt téve az élre."
+  },
+  "mugginess-taiwan": {
+    "title": "Ragadós levegő Tajvanon — élő harmatpontfigyelő",
+    "label": "Tajvan",
+    "metaTitle": "Ragadós levegő Tajvanon — hol a legmagasabb a harmatpont",
+    "metaDesc": "Harmatpont-ranglista Tajvanról: megmutatja, hol válik először nyomasztóvá a levegő — rendszerint a Csianan-síkságon és Kaohsziung meleg délnyugati partvidékén.",
+    "leadCity": "A levegő {city} környékén a legsűrűbb, ahol a harmatpont {value} °C. A Ráktérítőtől délre a Tajvani-szoros meleg vize nedvességgel tölti fel a Csianan-síkságot, és 24 °C fölött a legtöbben már nyomasztónak nevezik a levegőt; {count} város, óránként újraszámolva.",
+    "leadEmpty": "Tajvan melyik sarka a legnyomasztóbb ma este — a Csianan-síkság vagy a tajcsungi medence? Amint megérkeznek a harmatpontadatok, ez az élő ranglista a levegő nehézsége szerint sorolja Kaohsziungot, Tainant, Csiajit, Tajcsungot és a többit."
+  },
   "mugginess-thailand": {
     "title": "Fülledtség Thaiföldön — élő páratartalom-ranglista",
     "label": "Thaiföld",
@@ -910,6 +1166,14 @@
     "metaDesc": "Élő fülledtségranglista az Egyesült Államokról: hol a legnyomasztóbb most a levegő a harmatpont szerint, az Öböl-parttól kifelé, óránként frissítve.",
     "leadCity": "Az Egyesült Államok legfülledtebb helye jelenleg {city}, ahol a harmatpont {value} °C. Az Öböl-parttól a párás Középnyugatig ez az élő ranglista azt a {count} várost sorolja fel, ahol a levegő a legnyomasztóbb, óránként frissítve.",
     "leadEmpty": "Hol a legfülledtebb most az Egyesült Államok — az Öböl-parton vagy a Középnyugaton? Amint megérkeznek a mérések, ez az élő ranglista harmatpont szerint rangsorolja Houstont, New Orleanst, Miamit, Chicagót és a többit."
+  },
+  "mugginess-vietnam": {
+    "title": "Fülledtség Vietnamban — élő harmatpont-ranglista",
+    "label": "Vietnam",
+    "metaTitle": "Fülledtség Vietnamban — élő harmatpont a déli országrészben",
+    "metaDesc": "Harmatpont-ranglista Vietnamról: a Mekong-delta és a Thai-öbölre néző partvidék levegője a legnehezebb, ez az oldal pedig megmutatja, hol áll most a csúcs.",
+    "leadCity": "Az ország legnehezebb levegője most {city} fölött ül, ahol a harmatpont {value} °C. Amint a délnyugati monszun a Thai-öböl levegőjét a Mekong-delta fölé sodorja, 24 °C fölött a levegő már nem egyszerűen meleg, hanem nyomasztó; ezért frissül óránként ez a {count} városból álló ranglista.",
+    "leadEmpty": "Milyen sűrű ma délután a levegő a Mekong-delta fölött? Amikor beérkeznek az első harmatpontadatok, ez az élő ranglista Ho Si Minh-város, Biên Hòa, Cần Thơ, Cà Mau és a többi település sorrendjét a levegő nyomasztóssága szerint állítja fel."
   },
   "pollen-belgium": {
     "title": "Pollen Belgiumban — élő koncentrációranglista",

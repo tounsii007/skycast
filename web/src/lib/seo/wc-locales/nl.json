@@ -1,4 +1,12 @@
 {
+  "air-quality-bangladesh": {
+    "title": "Luchtkwaliteit in Bangladesh — Live AQI-klassement",
+    "label": "Bangladesh",
+    "metaTitle": "Luchtkwaliteit in Bangladesh — live AQI per stad",
+    "metaDesc": "De Amerikaanse AQI voor Bangladesh, live gerangschikt, voor wie moet beslissen of het mondkapje op moet of de ramen dicht blijven in de smog van het droge seizoen.",
+    "leadCity": "De slechtste lucht van Bangladesh hangt op dit moment boven {city}, met een Amerikaanse AQI van {value}. Rook van de baksteenovens rond Dhaka, en de stille, koele nachten van het droge seizoen die hem vlak boven de grond vasthouden, veroorzaken de winterpieken; de lijst van {count} steden wordt eens per uur opnieuw opgebouwd.",
+    "leadEmpty": "Inversies in het droge seizoen kunnen de rook dagenlang boven de Buriganga houden voordat de wind hem opruimt. Zodra de metingen binnenkomen, sorteert dit klassement Dhaka, Narayanganj, Gazipur, Rangpur en meer op Amerikaanse AQI."
+  },
   "air-quality-bosnia-herzegovina": {
     "title": "Luchtkwaliteit in Bosnië en Herzegovina — Live AQI",
     "label": "Bosnië en Herzegovina",
@@ -55,6 +63,14 @@
     "leadCity": "De slechtste lucht in Iran is op dit moment in {city}, met een Amerikaanse AQI van {value}. Van het bekken van Teheran tot de industriesteden zet dit live klassement de {count} meest vervuilde steden van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar is de lucht in Iran nu het slechtst — in het bekken van Teheran of elders? Zodra de metingen binnenkomen, rangschikt dit live klassement Teheran, Ahvaz, Isfahan, Karaj en meer op Amerikaanse AQI."
   },
+  "air-quality-malaysia": {
+    "title": "Luchtkwaliteit in Maleisië — Live AQI-klassement",
+    "label": "Maleisië",
+    "metaTitle": "Luchtkwaliteit in Maleisië — de slechtste lucht per uur",
+    "metaDesc": "Live klassement op Amerikaanse AQI van Maleisische steden, voor astmapatiënten, ouders en wie buitenplannen afweegt zodra het rookseizoen begint, elk uur bijgewerkt.",
+    "leadCity": "Bovenaan het luchtkwaliteitsklassement van Maleisië staat {city}, met een Amerikaanse AQI van {value}. Rook van veen- en bosbranden, aangevoerd op de zuidwestmoesson, kan dagenlang boven de Klangvallei blijven hangen; deze live tabel toont de {count} steden met de slechtste lucht, elk uur opnieuw geordend.",
+    "leadEmpty": "Waar is de lucht in Maleisië vandaag het slechtst — aan de industriële westkust of in de plaatsen van Noord-Borneo? Zodra de eerste metingen binnenkomen, rangschikt deze live tabel Kuala Lumpur, Petaling Jaya, Malakka, Miri en meer op Amerikaanse AQI."
+  },
   "air-quality-mexico": {
     "title": "Luchtkwaliteit in Mexico — live AQI-ranglijst",
     "label": "Mexico",
@@ -62,6 +78,22 @@
     "metaDesc": "Live luchtkwaliteitsranglijst voor Mexico: de steden met de slechtste lucht op dit moment volgens de Amerikaanse AQI, van de Vallei van Mexico tot de industriële Bajío, elk uur bijgewerkt.",
     "leadCity": "Op dit moment is de slechtste lucht in Mexico in {city}, met een Amerikaanse AQI van {value}. Van de hooggelegen Vallei van Mexico tot de industriële Bajío toont deze live ranglijst de {count} meest vervuilde steden van het land, elk uur bijgewerkt.",
     "leadEmpty": "Waar is de lucht in Mexico nu het slechtst — de Vallei van Mexico of de Bajío? Zodra er metingen binnenkomen, sorteert deze live ranglijst Mexico-Stad, Toluca, Guadalajara, Monterrey en meer op Amerikaanse AQI."
+  },
+  "air-quality-mongolia": {
+    "title": "Luchtvervuiling in Mongolië — Live AQI-klassement",
+    "label": "Mongolië",
+    "metaTitle": "Luchtvervuiling in Mongolië — nu de slechtste lucht",
+    "metaDesc": "Kolenrook uit de gerwijken van Oelan Bator veroorzaakt de winterpieken in fijnstof: dit klassement op Amerikaanse AQI voor Mongolië krijgt elk uur een nieuwe volgorde.",
+    "leadCity": "Rook heeft {city} bovenaan het luchtkwaliteitsklassement van Mongolië gezet, met een Amerikaanse AQI van {value}. De hele lange winter vult de kool die in de gerwijken wordt gestookt het dal van de Tuul, en de stilstaande lucht onder de berg Bogd Khan geeft hem nergens ruimte; de {count} meest vervuilde steden worden elk uur opnieuw gerangschikt.",
+    "leadEmpty": "Hoe verhoudt de rook boven Oelan Bator zich tot de lucht in de plaatsen in de Gobi? Zodra de eerste metingen binnenvallen, sorteert dit live klassement Oelan Bator, Zuunmod, Bayankhongor, Khovd en Sainshand op Amerikaanse AQI."
+  },
+  "air-quality-nepal": {
+    "title": "Luchtkwaliteit in Nepal — Live AQI-klassement",
+    "label": "Nepal",
+    "metaTitle": "Luchtkwaliteit in Nepal — waar de lucht nu het slechtst is",
+    "metaDesc": "De lucht in Nepal is het slechtst van de late herfst tot het voorjaar, als geen regen de vallei van Kathmandu schoonspoelt; de zwaarst getroffen steden staan hier.",
+    "leadCity": "Een Amerikaanse AQI van {value} zet {city} bovenaan het vervuilingsklassement van Nepal. De schoorstenen van de steenovens op de valleibodem, het verkeer dat ingesloten ligt tussen de heuvels rond Kathmandu en de branden in het middelhoge heuvelland aan het eind van het droge seizoen voeden de smog allemaal; deze live ranglijst bevat de {count} zwaarst getroffen steden, elk uur ververst.",
+    "leadEmpty": "Hangt de vuilste lucht van Nepal in de kom van Kathmandu of beneden op de vlakte langs de grens? Kathmandu, Lalitpur, Bharatpur, Birgunj en Biratnagar komen op volgorde van Amerikaanse AQI in de tabel zodra hun sensoren doorgeven."
   },
   "air-quality-north-macedonia": {
     "title": "Luchtkwaliteit in Noord-Macedonië — Live AQI",
@@ -94,6 +126,14 @@
     "metaDesc": "De Servische smog in klassementsvorm: kolen- en houtstook, inversies in de dalen en de bruinkool van de Kolubara jagen de Amerikaanse AQI omhoog, elk uur gesorteerd.",
     "leadCity": "De vuilste lucht van Servië hangt op dit moment boven {city}, met een Amerikaanse AQI van {value}. Huiskachels, het verkeer door Belgrado en de energiecentrales van het Kolubarabekken voeden samen de nevel, en op windstille winternachten houden de dalen van de Timok en de Zapadna Morava hem laag bij de grond. De {count} steden hieronder worden elk uur opnieuw gerangschikt.",
     "leadEmpty": "Belgrado, Valjevo, Užice, Bor en Pančevo wisselen elkaar af aan de kop van de Servische vervuilingstabel, vooral op windstille nachten in het stookseizoen. Zodra de eerste metingen binnen zijn, zet deze pagina ze op volgorde van Amerikaanse AQI."
+  },
+  "air-quality-south-korea": {
+    "title": "Luchtkwaliteit in Zuid-Korea — Live AQI-klassement",
+    "label": "Zuid-Korea",
+    "metaTitle": "Luchtkwaliteit in Zuid-Korea — nu het meeste fijnstof",
+    "metaDesc": "Voor wie in Zuid-Korea eerst de lucht checkt: een klassement op Amerikaanse AQI, aangevoerd door geel zand en grensoverschrijdend fijnstof, elk uur ververst.",
+    "leadCity": "Geen enkele stad in Zuid-Korea ademt op dit moment slechtere lucht in dan {city}, met een Amerikaanse AQI van {value}. Het gele zand dat in het voorjaar van de Gobi komt en het fijnstof dat over de kust aan de Gele Zee binnendrijft, komen hier het eerst aan; de {count} steden met de slechtste lucht worden elk uur ververst.",
+    "leadEmpty": "Is de lucht vandaag slechter in de hoofdstedelijke regio of langs de kust van de Gele Zee? Zodra de metingen binnenkomen, sorteert dit live klassement Seoel, Incheon, Suwon, Pyeongtaek en meer op Amerikaanse AQI."
   },
   "air-quality-thailand": {
     "title": "Luchtkwaliteit in Thailand — Live AQI-klassement",
@@ -175,6 +215,22 @@
     "leadCity": "De kou zit op dit moment het diepst in {city}: {value} °C. De vorst verzamelt zich het eerst in de beschutte laagten van Dzūkija en langs de middenloop van de Memel, waar heldere nachten de warmte wegtrekken, terwijl de Koerse Schoorwal en de westkust meestal een paar graden milder blijven. Alle {count} steden staan in de lijst, die elk uur opnieuw wordt opgebouwd.",
     "leadEmpty": "Het Litouwse binnenland of de Baltische kust — waar is de kou dit uur het scherpst? Zodra de eerste metingen binnen zijn, sorteert dit live klassement Vilnius, Kaunas, Utena, Alytus en Klaipėda van de laagste temperatuur af."
   },
+  "cold-snap-mongolia": {
+    "title": "Strenge kou in Mongolië — Live temperatuurklassement",
+    "label": "Mongolië",
+    "metaTitle": "Koudegolf in Mongolië — de koudste steden live",
+    "metaDesc": "Live temperatuurklassement voor Mongolië: als het Siberisch hoog zich vastzet, zijn de bekkens van de Changai en de laagvlakte van Uvs het koudst, elk uur bijgewerkt.",
+    "leadCity": "De kou in Mongolië is het diepst in {city}, met {value} °C. Zodra het Siberisch hogedrukgebied zich boven het land vastzet, zakt de lucht weg in de bekkens van het Changaigebergte en langs de Kerulen, en een winter van deze hardheid kan voor de herders op de steppe uitmonden in een dzud; dit live klassement toont de {count} koudste steden en wordt elk heel uur bijgewerkt.",
+    "leadEmpty": "Tot hoe ver is de temperatuur in de noordelijke bekkens gezakt, en is het in Ulaangom kouder dan op de oostelijke steppe? Zodra de metingen binnenkomen, ordent dit live klassement Ulaangom, Mörön, Choibalsan, Darkhan en Erdenet, de koudste bovenaan."
+  },
+  "cold-snap-nepal": {
+    "title": "Koudegolf in Nepal — Live temperaturen",
+    "label": "Nepal",
+    "metaTitle": "Koudegolf in Nepal — de koudste steden per uur",
+    "metaDesc": "December en januari brengen Nepal de scherpste kou, en op de vlakte kan het net zo koud worden als in de heuvelsteden; elk uur worden de steden opnieuw geordend.",
+    "leadCity": "Twee dingen bepalen de koudste uren in Nepal: mist die zich over de Terai rond Janakpur en Nepalgunj legt en niet meer optrekt, en koude lucht die 's nachts van het hoogland van Karnali naar beneden glijdt. Samen zetten ze {city} op {value} °C, bovenaan de {count} steden in dit klassement, elk uur opnieuw geordend.",
+    "leadEmpty": "Komt de laagste waarde uit de mistige Terai of uit de westelijke heuvels? Zodra er gegevens binnenkomen, zet dit live klassement Nepalgunj, Janakpur, Butwal, Dhangadhi en Pokhara op volgorde, de koudste stad eerst."
+  },
   "cold-snap-norway": {
     "title": "Koudegolf in Noorwegen — Live temperaturen",
     "label": "Noorwegen",
@@ -190,6 +246,14 @@
     "metaDesc": "Live koudeklassement voor Rusland: de koudste steden van Siberië tot de Oeral, gerangschikt op temperatuur en elk uur bijgewerkt.",
     "leadCity": "De koudste plek in Rusland is nu {city} met {value} °C. Van het Siberische binnenland tot de Oeral en de Europese vlakte zet dit live klassement de {count} koudste steden van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het nu het koudst in Rusland — in Siberië of aan de Oeral? Zodra de metingen binnenkomen, rangschikt dit live klassement Jakoetsk, Norilsk, Novosibirsk, Omsk en meer op temperatuur."
+  },
+  "cold-snap-south-korea": {
+    "title": "Koudegolf in Zuid-Korea — Live temperatuurklassement",
+    "label": "Zuid-Korea",
+    "metaTitle": "Koudegolf in Zuid-Korea — de koudste steden nu",
+    "metaDesc": "Volg het Siberisch hogedrukgebied als het over het noordelijke binnenland en het Taebaekgebergte uitstroomt: de koudste steden van Zuid-Korea, elk uur opnieuw.",
+    "leadCity": "Op dit moment is het nergens in Zuid-Korea kouder dan in {city}, met {value} °C. De winter verloopt hier in het ritme van samhan sa-on, ruwweg drie koude dagen en vier mildere, en op de scherpste nachten zakt de lucht weg in de dalen van het Taebaekgebergte in Gangwon; de {count} steden in deze lijst wisselen van plaats zodra de metingen van het volgende uur binnen zijn.",
+    "leadEmpty": "Hoe diep naar het zuiden is de Siberische lucht vandaag doorgedrongen? Als de eerste metingen doorkomen, rangschikt dit live klassement Chuncheon, Wonju, Uijeongbu, Paju en meer op temperatuur, de koudste eerst."
   },
   "cold-snap-sweden": {
     "title": "Koudegolf in Zweden — Live temperaturen",
@@ -327,6 +391,30 @@
     "leadCity": "Het hoogste brandgevaar in de VS is nu bij {city}, met een brandgevaarscore van {value}. Nu hitte, wind en droogte samenkomen in Californië en het binnenland van het Westen, toont deze live ranglijst de {count} gevaarlijkste plaatsen, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het brandgevaar in de VS nu het hoogst — Californië of het binnenland van het Westen? Zodra er metingen binnenkomen, sorteert deze live ranglijst Los Angeles, Sacramento, Phoenix, Denver en meer op brandgevaarscore."
   },
+  "fog-germany": {
+    "title": "Mist in Duitsland — Live zichtklassement",
+    "label": "Duitsland",
+    "metaTitle": "Mist in Duitsland — waar het zicht nu het slechtst is",
+    "metaDesc": "Waar Duitsland nu in de mist ligt: een live zichtklassement van de Bovenrijnse Laagvlakte tot het Donaubekken, met de mistigste plaats steeds bovenaan.",
+    "leadCity": "{city} heeft dit uur het slechtste zicht van Duitsland, tot {valueKm} km. Koude lucht zakt weg in de Bovenrijnse Laagvlakte en in het Donaubekken rond Ulm en Regensburg, en zodra zich in november een hoge mistlaag over het Alpenvoorland sluit, kan de dichte mist de hele dag blijven liggen; {count} plaatsen staan hier op volgorde, elk uur opnieuw opgebouwd.",
+    "leadEmpty": "Waar verliest Duitsland het eerst zijn uitzicht — in de Rijnvlakte of in het Donaubekken beneden Ulm? Zodra de zichtmetingen binnenkomen, sorteert dit klassement München, Keulen, Freiburg, Regensburg en Bremen, de mistigste eerst."
+  },
+  "fog-italy": {
+    "title": "Mist in Italië — Live zichtklassement",
+    "label": "Italië",
+    "metaTitle": "Mist in Italië — waar de Povlakte het dichtst zit",
+    "metaDesc": "Een live zichtklassement voor Italië, waar de wintermist in de Povlakte dicht genoeg is om snelwegen te sluiten: steden op volgorde, de mistigste eerst, elk uur.",
+    "leadCity": "Nergens in Italië is minder te zien dan in {city} op dit moment, met een zicht van nog maar {valueKm} km. De Povlakte houdt de vochtige lucht dagenlang gevangen tussen de Alpen en de Apennijnen, van Turijn via Milaan en Bologna tot de lagunes van Veneto, en hieronder staan {count} steden op volgorde, elk uur opnieuw gesorteerd.",
+    "leadEmpty": "Hoe ver reikt de dichte mist vandaag de Povlakte in — tot Turijn of alleen tot Veneto? Als de zichtmetingen binnenkomen, zet dit klassement Milaan, Bologna, Turijn, Venetië en Parma op volgorde, de mistigste eerst."
+  },
+  "fog-uk": {
+    "title": "Mist in het Verenigd Koninkrijk — Live zichtklassement",
+    "label": "Verenigd Koninkrijk",
+    "metaTitle": "Mist in het Verenigd Koninkrijk — het slechtste zicht nu",
+    "metaDesc": "Live zichtklassement voor het Verenigd Koninkrijk: welke plaatsen nu in de mist liggen, van stralingsmist in de dalen tot de haar van de Noordzee, elk uur opnieuw.",
+    "leadCity": "Het zicht is in {city} gedaald tot {valueKm} km, het laagste van het hele Verenigd Koninkrijk op dit moment. Stille nachten vullen eerst de dalen van de Theems, de Severn en de Trent, terwijl de haar, de zeemist van de Noordzee, het hele jaar door de oostkust op rolt; de {count} mistigste plaatsen staan hieronder, elk uur ververst.",
+    "leadEmpty": "Ligt de dichte mist vandaag in de rivierdalen, of hangt de haar op de oostkust? Zodra de zichtmetingen binnenkomen, ordent dit klassement Londen, Manchester, Bristol, York en Aberdeen, de mistigste eerst."
+  },
   "frost-germany": {
     "title": "Vorst in Duitsland — live ranglijst",
     "label": "Duitsland",
@@ -350,6 +438,14 @@
     "metaDesc": "Live vorstranglijst voor het Verenigd Koninkrijk: waar de nachtelijke minimumtemperatuur op dit moment het laagst is, van de Schotse glens zuidwaarts, elk uur bijgewerkt.",
     "leadCity": "De strengste vorst in het VK vannacht is bij {city}, waar het minimum tot {value} °C zakt. Van de vorstgevoelige Schotse glens tot beschutte binnenlandse laagtes toont deze live ranglijst de {count} koudste plekken van de nacht, elk uur bijgewerkt.",
     "leadEmpty": "Waar is de vorst in het VK vannacht het strengst — de Schotse glens of het binnenland van Engeland? Zodra er metingen binnenkomen, sorteert deze live ranglijst Aviemore, Braemar, Shawbury, Benson en meer op nachtelijke minimumtemperatuur."
+  },
+  "heatwave-afghanistan": {
+    "title": "Hitte in Afghanistan — Live temperatuurklassement",
+    "label": "Afghanistan",
+    "metaTitle": "Hitte in Afghanistan — heetste steden, elk uur gerangschikt",
+    "metaDesc": "Live temperaturen per stad voor Afghanistan: hoever het laaggelegen zuiden in de loop van de middag voorloopt op de steden in het hoogland, elk uur bijgewerkt.",
+    "leadCity": "De hoogste meting van dit uur in Afghanistan komt uit {city}, met {value} °C. De hitte verzamelt zich in de zuidelijke woestijnen — het bekken van de Helmand, de Registan, de vlakten van Sistan waar in de zomer de 120-dagenwind waait — terwijl het in de Hindoekoesj veel koeler blijft. De tabel met {count} steden wordt elk uur opnieuw opgebouwd.",
+    "leadEmpty": "Er valt niets te rangschikken tot de eerste metingen binnen zijn. Zodra dat zover is, zet deze pagina Kandahar, Lashkargah, Herat, Jalalabad en Kaboel op volgorde van de actuele luchttemperatuur, de heetste bovenaan."
   },
   "heatwave-albania": {
     "title": "Hittegolf in Albanië — Live temperatuurklassement",
@@ -391,6 +487,14 @@
     "leadCity": "De heetste plek in Bahrein is nu {city} met {value} °C. Over het lage Golfeiland — waar de vochtigheid de hitte extra laat bijten — zet dit live klassement de {count} heetste plaatsen van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Hoe intens is de hitte in Bahrein op dit moment? Zodra de metingen binnenkomen, rangschikt dit live klassement Manama, Riffa, Muharraq en meer op temperatuur."
   },
+  "heatwave-bangladesh": {
+    "title": "Hittegolf in Bangladesh — Live temperaturen",
+    "label": "Bangladesh",
+    "metaTitle": "Hittegolf in Bangladesh — waar de hitte piekt, live",
+    "metaDesc": "Live temperatuurklassement voor Bangladesh: welke districten het zwaarst lijden onder de opbouw vóór de moesson, voordat de regens losbarsten, elk uur ververst.",
+    "leadCity": "Eén meting steekt dit uur boven de rest uit in Bangladesh: {value} °C in {city}. De hitte vóór de moesson grijpt het eerst op het Barindplateau, waar de harde rode grond ten westen van de Padma weken eerder uitdroogt dan de delta en de middagzon recht terugkaatst; deze {count} steden verschuiven bij elke uurlijkse update.",
+    "leadEmpty": "De felste dagen vóór de moesson worden in Bangladesh in het westen gemaakt, niet in de delta. Dit klassement blijft leeg tot de eerste temperaturen doorkomen; daarna opent het met Rajshahi, Chuadanga, Jashore of Khulna, welke van de vier op dat moment het heetst is."
+  },
   "heatwave-belgium": {
     "title": "Hittegolf in België — Live temperaturen",
     "label": "België",
@@ -430,6 +534,14 @@
     "metaDesc": "Het live hitteklassement van Bulgarije: welke steden het heetst zijn, van de Donauvlakte tot de dalen ten zuiden van de Stara Planina, elk uur opnieuw gesorteerd.",
     "leadCity": "In heel Bulgarije bereikt de hitte haar hoogste punt in {city} — {value} °C. De zwaarste hitte hoopt zich meestal op langs de Maritsa in de Boven-Thracische laagvlakte en in het beschutte zuidwesten bij Sandanski, waar mediterrane lucht het dal van de Struma op werkt; de {count} heetste steden van het land volgen hieronder, elk uur bijgewerkt.",
     "leadEmpty": "De Bulgaarse hitte is zelden gelijk verdeeld: de vlakten bakken terwijl de bergsteden achterblijven. Zodra de eerste metingen binnenkomen, zet dit klassement Plovdiv, Stara Zagora, Roese, Haskovo en Sofia op volgorde van temperatuur."
+  },
+  "heatwave-cambodia": {
+    "title": "Extreme hitte in Cambodja — Live klassement",
+    "label": "Cambodja",
+    "metaTitle": "Extreme hitte in Cambodja — live temperatuurklassement",
+    "metaDesc": "Een live hitteklassement voor de provinciesteden en de hoofdstad van Cambodja, dat laat zien waar het op dit moment het hardst bakt, elk uur opnieuw getekend.",
+    "leadCity": "April, de laatste windstille periode voordat de zuidwestmoesson losbreekt, is de tijd dat Cambodja het hardst bakt, en dit uur staat {city} het hoogst met {value} °C. De vlakke overstromingsvlakte van de Tonlé Sap en de Mekonglaagvlakte richting Kratie houden hun warmte het langst vast. De {count} warmste steden van het land worden elk uur opnieuw gesorteerd.",
+    "leadEmpty": "Is het rond het grote meer heter dan buiten op de noordelijke vlakte? Zodra de eerste metingen binnenkomen, zet dit klassement Phnom Penh, Battambang, Siem Reap, Kampong Cham en Kratie op volgorde van hoe heet het er op dat moment is."
   },
   "heatwave-canada": {
     "title": "Hittegolf in Canada — Live temperaturen",
@@ -502,6 +614,14 @@
     "metaDesc": "Live hitteklassement voor Griekenland: de heetste steden van de vlakte van Thessalië tot de Egeïsche eilanden en Kreta, gerangschikt op temperatuur en elk uur bijgewerkt.",
     "leadCity": "De heetste plek in Griekenland is nu {city} met {value} °C. Van de binnenlandse vlakte van Thessalië tot de Egeïsche eilanden en Kreta zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het nu het heetst in Griekenland — op de binnenlandse vlakten of op de Egeïsche eilanden? Zodra de metingen binnenkomen, rangschikt dit live klassement Athene, Thessaloniki, Larissa en meer op temperatuur."
+  },
+  "heatwave-hong-kong": {
+    "title": "Hittegolf in Hongkong — Live hitteklassement",
+    "label": "Hongkong",
+    "metaTitle": "Hittegolf in Hongkong — de heetste districten live",
+    "metaDesc": "Live temperatuurklassement voor Hongkong: welk deel van Kowloon, de New Territories en de buitendistricten het heetst wordt, elk uur in een nieuwe volgorde.",
+    "leadCity": "Een paar kilometer landinwaarts kan hier een paar graden schelen: terwijl de zeewind van Victoria Harbour de waterkant laag houdt, blijven de dalen achter Tai Mo Shan stijgen. Dat verschil zet {city} bovenaan met {value} °C, en de {count} districten hier worden elk uur opnieuw op volgorde gezet.",
+    "leadEmpty": "Welk deel van de regio klimt op een hete dag het hoogst — de New Territories in het binnenland of de volgepakte straten van Kowloon? Zodra de metingen binnenkomen, sorteert dit klassement Sha Tin, Yuen Long, Tai Po, Tsuen Wan en meer op temperatuur."
   },
   "heatwave-hungary": {
     "title": "Hittegolf in Hongarije — Live hitteklassement",
@@ -591,6 +711,14 @@
     "leadCity": "De heetste plek in Luxemburg is nu {city} met {value} °C. Van het beschutte Moezeldal tot de hoofdstad en het Éislek-heuvelland zet dit live klassement de {count} heetste plaatsen van het groothertogdom op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het nu het heetst in Luxemburg — in het Moezeldal of in de hoofdstad? Zodra de metingen binnenkomen, rangschikt dit live klassement Luxemburg-Stad, Esch-sur-Alzette, Differdange en meer op temperatuur."
   },
+  "heatwave-malaysia": {
+    "title": "Hittegolf in Maleisië — Live temperaturen",
+    "label": "Maleisië",
+    "metaTitle": "Hitte in Maleisië — de heetste steden live gerangschikt",
+    "metaDesc": "De hitte in Maleisië piekt vroeg in de middag en breekt meestal onder een onweersbui — dit klassement toont welke stad vlak voor de regen bovenaan staat, elk uur.",
+    "leadCity": "De windstille periode tussen de moessons houdt {city} op {value} °C, de hoogste meting van dit uur in heel Maleisië. Nu de wind tussen beide moessons wegvalt, stapelt de warmte zich boven de vlakte van Kedah en in de dalen van Perak veel eerder op dan aan de kust; deze {count} steden worden elk uur opnieuw gesorteerd.",
+    "leadEmpty": "Waar piekt de hitte in Maleisië tussen de moessons — op de noordelijke vlakten of in de rivierstadjes in het binnenland? Zodra de metingen binnenkomen, rangschikt dit live klassement Alor Setar, Ipoh, Johor Bahru, Sibu en meer op temperatuur."
+  },
   "heatwave-malta": {
     "title": "Hittegolf in Malta — Live temperaturen",
     "label": "Malta",
@@ -622,6 +750,14 @@
     "metaDesc": "Live hitteklassement voor Marokko: de heetste steden van de Atlantische kust over de Atlas tot het Saharazuiden, gerangschikt op temperatuur en elk uur bijgewerkt.",
     "leadCity": "De heetste plek in Marokko is nu {city} met {value} °C. Van de Atlantische kust over de Atlasgebergten tot het Saharazuiden zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het nu het heetst in Marokko — aan de Atlantische kust of op de pre-Sahara-vlakten? Zodra de metingen binnenkomen, rangschikt dit live klassement Marrakech, Casablanca, Fez en meer op temperatuur."
+  },
+  "heatwave-myanmar": {
+    "title": "Hittegolf in Myanmar — Live temperaturen",
+    "label": "Myanmar",
+    "metaTitle": "Hittegolf in Myanmar — de heetste steden op dit moment",
+    "metaDesc": "Live temperatuurklassement voor Myanmar: welke stad op dit moment het heetst is, hoe het binnenland zich verhoudt tot de delta, alles elk uur opnieuw gesorteerd.",
+    "leadCity": "De centrale droge zone, uitgestrekt langs de Irrawaddy en door het Arakangebergte van de zee afgeschermd, krijgt van maart tot mei de felste hitte van Myanmar te verduren, en {value} °C in {city} is daar dit uur het hoogtepunt van. Alle {count} steden staan hier op een rij, van uur tot uur ververst.",
+    "leadEmpty": "Mandalay, Monywa, Magway, Naypyidaw, Yangon: de volgorde verandert voortdurend, en tot de eerste metingen binnenkomen valt er niets te sorteren. Zodra dat gebeurt, gaat de heetste stad van Myanmar bovenaan de lijst staan."
   },
   "heatwave-namibia": {
     "title": "Hittegolf in Namibië — Live temperaturen",
@@ -751,6 +887,14 @@
     "leadCity": "De heetste plek in Zuid-Afrika is nu {city} met {value} °C. Van de Noord-Kaap en het Limpopo-lowveld tot het Highveld-plateau zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het nu het heetst in Zuid-Afrika — in de Noord-Kaap of in het Limpopo-lowveld? Zodra de metingen binnenkomen, rangschikt dit live klassement Johannesburg, Pretoria, Durban, Polokwane en meer op temperatuur."
   },
+  "heatwave-south-korea": {
+    "title": "Hittegolf in Zuid-Korea — Live temperaturen",
+    "label": "Zuid-Korea",
+    "metaTitle": "Hittegolf in Zuid-Korea — de heetste steden live",
+    "metaDesc": "Live temperatuurklassement voor Zuid-Korea, waar de felste hitte niet aan de kust hangt maar in het binnenlandse bekken van Daegu, elk uur bijgewerkt.",
+    "leadCity": "{city} voert het hitteklassement van Zuid-Korea aan met {value} °C. In het ingesloten bekken van Daegu en in de dalen van de Nakdong in Yeongnam stapelt de warmte zich op lang voordat ze de open kust bereikt; dit live klassement zet de {count} heetste steden van het land op een rij, elk uur opnieuw gesorteerd.",
+    "leadEmpty": "Bijt de hitte in Zuid-Korea het hardst in het bekken van Daegu of in het industriële zuidoosten? Zodra de metingen binnenkomen, rangschikt dit live klassement Daegu, Gumi, Changwon, Ulsan en meer op luchttemperatuur."
+  },
   "heatwave-spain": {
     "title": "Hittegolf in Spanje — Live temperaturen",
     "label": "Spanje",
@@ -759,6 +903,14 @@
     "leadCity": "De heetste plek in Spanje is nu {city} met {value} °C. Van het dal van de Guadalquivir in Andalusië — een van de heetste uithoeken van Europa — tot de centrale meseta zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het nu het heetst in Spanje — in het dal van de Guadalquivir in Andalusië of op de centrale hoogvlakte? Zodra de metingen binnenkomen, rangschikt dit live klassement Sevilla, Córdoba, Madrid en meer op temperatuur."
   },
+  "heatwave-sri-lanka": {
+    "title": "Hittegolf in Sri Lanka — Live temperatuurklassement",
+    "label": "Sri Lanka",
+    "metaTitle": "Hittegolf in Sri Lanka — de heetste steden per uur",
+    "metaDesc": "Tussen de moessons loopt de hitte in de loop van de middag op; deze pagina laat zien welke Sri Lankaanse stad op elk moment vooroploopt, elk uur met nieuwe metingen.",
+    "leadCity": "De kachchan, een hete droge wind die van het centrale bergland op de oostelijke laaglanden neerdaalt, kan een plaats daar boven de rest van het eiland uit tillen. Dit uur is {city} de koploper met {value} °C, vóór de noordelijke droge zone en het achterland van Hambantota; {count} steden, aan het begin van elk uur opnieuw gesorteerd.",
+    "leadEmpty": "Wat is vandaag heter, het schiereiland Jaffna of de vlakten rond Anuradhapura? Zodra de eerste temperaturen binnenkomen, zet dit live klassement Jaffna, Anuradhapura, Vavuniya, Trincomalee en Hambantota op volgorde, de heetste eerst."
+  },
   "heatwave-switzerland": {
     "title": "Hittegolf in Zwitserland — Live temperaturen",
     "label": "Zwitserland",
@@ -766,6 +918,14 @@
     "metaDesc": "Live hitteklassement voor Zwitserland: de heetste steden van Ticino ten zuiden van de Alpen tot de Rhône- en Rijndalen, gerangschikt op temperatuur en elk uur bijgewerkt.",
     "leadCity": "De heetste plek in Zwitserland is nu {city} met {value} °C. Van het zonovergoten Ticino ten zuiden van de Alpen tot de Rhône- en Rijndalen zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het nu het heetst in Zwitserland — in Ticino ten zuiden van de Alpen of in het Rhônedal? Zodra de metingen binnenkomen, rangschikt dit live klassement Genève, Zürich, Bazel, Lugano en meer op temperatuur."
+  },
+  "heatwave-taiwan": {
+    "title": "Extreme hitte in Taiwan — Live stedenklassement",
+    "label": "Taiwan",
+    "metaTitle": "Hittegolf in Taiwan — de heetste steden van het eiland",
+    "metaDesc": "Live temperatuurklassement voor Taiwan, van de hitte die vastzit in het bekken van Taipei tot de föhnwinden die van de lijzijde van het Centraal Gebergte afglijden.",
+    "leadCity": "Met {value} °C is {city} dit uur de heetste stad van Taiwan. In het bekken van Taipei kan de warmte nergens heen, terwijl föhnwinden die van het Centraal Gebergte afglijden de oostkust rond Taitung nog hoger kunnen tillen; de {count} warmste steden worden van uur tot uur opnieuw geordend.",
+    "leadEmpty": "Is het bekken van Taipei het heetste punt van Taiwan, of juist de beschutte oostkust? Zodra de waarnemingen binnenkomen, ordent dit live klassement Taipei, Nieuw-Taipei, Taoyuan, Taitung en meer op luchttemperatuur."
   },
   "heatwave-thailand": {
     "title": "Hittegolf in Thailand — live temperaturen",
@@ -823,6 +983,22 @@
     "leadCity": "De heetste plek in de VS is nu {city} met {value} °C. Van het woestijnzuidwesten en Death Valley tot de zuidelijke Great Plains zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het nu het heetst in de VS — in het woestijnzuidwesten of op de zuidelijke Great Plains? Zodra de metingen binnenkomen, rangschikt dit live klassement Phoenix, Las Vegas, Dallas, Sacramento en meer op temperatuur."
   },
+  "heatwave-uzbekistan": {
+    "title": "Hittegolf in Oezbekistan — Live hittetracker",
+    "label": "Oezbekistan",
+    "metaTitle": "Hittegolf in Oezbekistan — waar het land het heetst is",
+    "metaDesc": "Live temperatuurklassement voor Oezbekistan, van de zanden van de Kyzylkum tot de Ferganavallei, met de stad die de meeste hitte draagt, elk heel uur bijgewerkt.",
+    "leadCity": "Van de {count} steden in dit klassement is {city} nu de heetste, met {value} °C in de lucht. Tussen de zanden van de Kyzylkum, de benedenloop van de Amoe Darja en de door bergen omsloten Ferganavallei drijft de droge landzomer de waarden in het land ver uit elkaar. De metingen van elk uur schudden de hele lijst opnieuw door elkaar.",
+    "leadEmpty": "Het zand van de Kyzylkum, de benedenloop van de Amoe Darja bij Nukus, de door bergen omsloten Ferganavallei: waar is het op dit moment het heetst? Vanaf de eerste metingen ordent deze tabel Tasjkent, Samarkand, Boechara, Namangan en Nukus, de heetste bovenaan."
+  },
+  "heatwave-vietnam": {
+    "title": "Hittegolf in Vietnam — Live temperaturen",
+    "label": "Vietnam",
+    "metaTitle": "Hittegolf in Vietnam — de heetste steden van nu",
+    "metaDesc": "Live hitteklassement voor Vietnam: welke steden het heetst worden als de gió Lào de noordelijke centrale provincies en de delta van de Rode Rivier bereikt.",
+    "leadCity": "De gió Lào bereikt eerst de noordelijke centrale provincies — een Laotiaanse wind die zijn regen al over de heuvels heeft achtergelaten — en van daaruit dringt de hitte noordwaarts de delta van de Rode Rivier in. {city} krijgt het zwaarst te verduren met {value} °C en staat bovenaan de {count} heetste steden hier, een volgorde die met elke meting van het uur verschuift.",
+    "leadEmpty": "De delta van de Rode Rivier en de noordelijke centrale kust pieken zelden tegelijk. Zodra de eerste temperatuurmetingen binnenvallen, ordent dit live klassement Hanoi, Haiphong, Thanh Hoa, Vinh en meer, de heetste stad eerst."
+  },
   "heatwave-zimbabwe": {
     "title": "Hittegolf in Zimbabwe — Live temperaturen",
     "label": "Zimbabwe",
@@ -830,6 +1006,14 @@
     "metaDesc": "Live hitteklassement voor Zimbabwe: de heetste steden van het lowveld in het Zambezidal tot de Highveld, gerangschikt op temperatuur en elk uur bijgewerkt.",
     "leadCity": "De heetste plek in Zimbabwe is nu {city} met {value} °C. Van het Zambezidal en het zuidelijke lowveld tot de Highveld zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het nu het heetst in Zimbabwe — in het lowveld van de Zambezi of op de Highveld? Zodra de metingen binnenkomen, rangschikt dit live klassement Harare, Bulawayo, Mutare en meer op temperatuur."
+  },
+  "heavy-rain-bangladesh": {
+    "title": "Zware regen in Bangladesh — Live neerslagklassement",
+    "label": "Bangladesh",
+    "metaTitle": "Zware regen in Bangladesh — de natste steden nu",
+    "metaDesc": "Live regennowcast voor Bangladesh, voor wie een reis tussen twee buien in plant, van de haors in het noordoosten tot de kust aan de Golf van Bengalen, elk uur bijgewerkt.",
+    "leadCity": "Het regenklassement van Bangladesh wordt aangevoerd door {city}, met {value} mm verwacht in het nowcastvenster. Moessonlucht die tegen de heuvels van Meghalaya oploopt, houdt de haors van Sylhet en de kust bij Chattogram het natst van allemaal; de {count} steden in deze lijst worden elk uur opnieuw gesorteerd.",
+    "leadEmpty": "Kalbaishakhi-buien in het voorjaar en moessonregens in de zomer kunnen vrijwel overal in de delta neerkomen. Zodra de nowcast zich vult, sorteert dit klassement Sylhet, Chattogram, Cox's Bazar, Barishal en meer op verwachte neerslag."
   },
   "heavy-rain-brazil": {
     "title": "Zware regen in Brazilië — Live tracker",
@@ -863,6 +1047,14 @@
     "leadCity": "De zwaarste regen in Japan valt nu in {city}, met {value} mm in het nowcastvenster. Terwijl het baiu-regenfront en overtrekkende tyfoons de archipel doorweken, zet dit live klassement de {count} natste steden van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar valt de zwaarste regen in Japan nu — op Kyushu of aan de Pacifische kust? Zodra de metingen binnenkomen, rangschikt dit live klassement Tokio, Osaka, Fukuoka, Kagoshima en meer op neerslag."
   },
+  "heavy-rain-malaysia": {
+    "title": "Zware regen in Maleisië — Live neerslagklassement",
+    "label": "Maleisië",
+    "metaTitle": "Zware regen in Maleisië — de natste steden nu",
+    "metaDesc": "Live neerslagklassement voor Maleisië, voor wie de tengkujuh-buien aan de oostkust volgt of de middagonweersbuien boven Sarawak, elk uur opnieuw gesorteerd.",
+    "leadCity": "De natste plek van Maleisië is op dit moment {city}, met {value} mm verwacht in het nowcastvenster. Van de kust van Kelantan in de greep van de noordoostmoesson tot de rivierstadjes van Sarawak zet dit live klassement de {count} natste steden van het land op een rij, elk uur ververst.",
+    "leadEmpty": "Aan welke kant van het land valt de regen op dit moment — aan de door de tengkujuh doorweekte oostkust of aan de overkant van de Zuid-Chinese Zee? Zodra de metingen binnenkomen, sorteert dit klassement Kuantan, Kota Bharu, Kuching, Sandakan en meer op neerslag."
+  },
   "heavy-rain-philippines": {
     "title": "Zware regen in de Filipijnen — Live tracker",
     "label": "Filipijnen",
@@ -871,6 +1063,30 @@
     "leadCity": "De zwaarste regen in de Filipijnen valt nu in {city}, met {value} mm in het nowcastvenster. Terwijl de habagat-moesson en overtrekkende tyfoons de eilanden doorweken, zet dit live klassement de {count} natste steden van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar valt de zwaarste regen in de Filipijnen nu — op Luzon of in de Visayas? Zodra de metingen binnenkomen, rangschikt dit live klassement Manilla, Baguio, Cebu, Davao en meer op neerslag."
   },
+  "heavy-rain-singapore": {
+    "title": "Zware regen in Singapore — Live regenklassement",
+    "label": "Singapore",
+    "metaTitle": "Zware regen in Singapore — de natste wijken live",
+    "metaDesc": "Live regennowcast voor de wijken van Singapore: een snelle blik op welke buurten de bui opvangen terwijl de rest van het eiland droog blijft, elk uur ververst.",
+    "leadCity": "De regen in Singapore valt het hardst boven {city}, met {value} mm in het nowcastvenster. Een Sumatra-buienlijn die voor zonsopgang vanaf Straat Malakka binnenkomt, kan de ene wijk doorweken en de volgende onaangeroerd laten; daarom staan alle {count} wijken hier op volgorde, elk uur bijgewerkt.",
+    "leadEmpty": "De regen valt hier in plukken: boven het centrale waterwingebied kan het gieten terwijl de oostelijke wijken droog blijven. Zodra de nowcast zijn eerste waarden levert, sorteert dit klassement Bukit Timah, Ang Mo Kio, Clementi, Changi en meer op neerslag."
+  },
+  "heavy-rain-sri-lanka": {
+    "title": "Zware regen in Sri Lanka — Live regentracker",
+    "label": "Sri Lanka",
+    "metaTitle": "Zware regen in Sri Lanka — waar het nu het natst is",
+    "metaDesc": "Live regennowcast voor Sri Lanka, voor wie wil weten of de natte zone of de oostelijke laaglanden de zwaarste bui te verwerken krijgt, elk uur opnieuw gesorteerd.",
+    "leadCity": "{city} krijgt op dit moment de zwaarste regen van Sri Lanka te verwerken — daar wordt {value} mm verwacht in de komende paar uur. De wolken kunnen tegen de heuvels van de natte zone achter Ratnapura opstuwen of op de noordoostmoesson de kust bij Batticaloa op rijden; hoe dan ook wisselen de {count} natste steden van het eiland bij elke uurlijkse nowcast van volgorde.",
+    "leadEmpty": "Valt de regen op het eiland het hardst in de zuidwestelijke natte zone of boven de oostelijke vlakten? Het klassement vult zich met de eerste nowcast: Colombo, Ratnapura, Galle, Kalutara en Matara, de natste stad eerst."
+  },
+  "heavy-rain-taiwan": {
+    "title": "Stortbuien in Taiwan — Live regentracker",
+    "label": "Taiwan",
+    "metaTitle": "Stortbuien in Taiwan — live regenklassement voor het eiland",
+    "metaDesc": "Regennowcast voor de grootste steden van Taiwan, met het oog op de pruimenregens, zomertyfoons en de noordoostmoesson, elk uur opnieuw opgebouwd uit live metingen.",
+    "leadCity": "Boven {city} valt de zwaarste regen van Taiwan, met {value} mm verwacht in het nowcastvenster. Of die nu uit de pruimenregens aan het begin van de zomer komt, uit een overtrekkende tyfoon of uit de noordoostmoesson die wolken tegen de heuvels achter de Lanyangvlakte opstuwt: de {count} natste steden worden elk heel uur bijgewerkt.",
+    "leadEmpty": "Keelung en de Lanyangvlakte vangen vaker het natste weer van het eiland dan waar ook. Zodra de nowcastmetingen binnenkomen, rangschikt dit overzicht Keelung, Yilan, Hualien, Pingtung en meer op de regen die eraan komt."
+  },
   "heavy-rain-uk": {
     "title": "Zware regen in het Verenigd Koninkrijk — Live tracker",
     "label": "Verenigd Koninkrijk",
@@ -878,6 +1094,22 @@
     "metaDesc": "Live regenklassement voor het Verenigd Koninkrijk: waar Atlantische fronten nu de meeste regen brengen, van de westelijke heuvels oostwaarts, elk uur bijgewerkt.",
     "leadCity": "De zwaarste regen in het Verenigd Koninkrijk valt nu in {city}, met {value} mm in het nowcastvenster. Terwijl Atlantische fronten zich tegen de westelijke heuvels opstapelen, zet dit live klassement de {count} natste steden van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar valt de zwaarste regen in het Verenigd Koninkrijk nu — in de westelijke heuvels of in het zuiden? Zodra de metingen binnenkomen, rangschikt dit live klassement Cardiff, Manchester, Glasgow, Belfast en meer op neerslag."
+  },
+  "heavy-rain-vietnam": {
+    "title": "Zware regen in Vietnam — Live regenklassement",
+    "label": "Vietnam",
+    "metaTitle": "Zware regen in Vietnam — live neerslag per stad",
+    "metaDesc": "Nowcastklassement voor de regen in Vietnam, voor wie de centrale kust volgt, waar wolken tegen het Annamitisch Gebergte de zwaarste buien van het land uitwringen.",
+    "leadCity": "Het hardst regent het in {city}, waar de nowcast {value} mm verwacht in de komende paar uur. Langs de centrale kust kunnen wolken die tegen het Annamitisch Gebergte oplopen en door de Hai Van-pas worden geperst binnen een uur straten blank zetten; deze {count} steden worden daarom elk uur ververst.",
+    "leadEmpty": "Zit de zwaarste regen boven de Hai Van-pas of verder zuidwaarts langs de kust? Zodra de nowcast waarden levert, rangschikt dit live overzicht Hue, Danang, Quy Nhon, Nha Trang en meer op de regen die de komende paar uur wordt verwacht."
+  },
+  "mugginess-hong-kong": {
+    "title": "Benauwdheid in Hongkong — Live dauwpuntranglijst",
+    "label": "Hongkong",
+    "metaTitle": "Benauwdheid in Hongkong — waar de lucht het zwaarst hangt",
+    "metaDesc": "Vochtigheidspercentages verhullen het, het dauwpunt niet: deze ranglijst laat zien welke districten van Hongkong nu de zwaarste lucht dragen, elk heel uur opnieuw.",
+    "leadCity": "In {city} is het dauwpunt gestegen tot {value} °C, hoger dan waar ook in de regio op dit moment. Zuidenwinden voeren in het voorjaar warme lucht van de Zuid-Chinese Zee aan over een bodem die nog koud is van de winter, en boven Lantau en de monding van de Parelrivier vormt zich mist weken voordat de zomermoesson het overneemt; {count} districten, elk uur herschreven.",
+    "leadEmpty": "De vochtige zuidenwinden van het voorjaar en de zomermoesson laten de regio allebei dagenlang plakkerig achter. Zodra de eerste metingen binnen zijn, sorteert deze ranglijst Tsim Sha Tsui, Kwun Tong, Tuen Mun, Cheung Chau en meer op dauwpunt."
   },
   "mugginess-india": {
     "title": "Benauwdheid in India — live vochtigheidsranglijst",
@@ -895,6 +1127,30 @@
     "leadCity": "De benauwdste plek in Japan is nu {city}, met een dauwpunt van {value} °C. Tijdens de plakkerige Japanse zomer toont deze live ranglijst de {count} steden waar de lucht het drukkendst aanvoelt, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het in Japan nu het benauwdst — de Kanto-vlakte of het westen? Zodra er metingen binnenkomen, sorteert deze live ranglijst Tokio, Osaka, Nagoya, Fukuoka en meer op dauwpunt."
   },
+  "mugginess-singapore": {
+    "title": "Benauwdheid in Singapore — Live dauwpunt",
+    "label": "Singapore",
+    "metaTitle": "Benauwdheid in Singapore — welke wijken nu het zwaarst",
+    "metaDesc": "Het dauwpunt in Singapore zakt na zonsondergang nauwelijks, waardoor middernacht net zo drukkend kan aanvoelen als het midden van de middag — elk uur opnieuw geordend.",
+    "leadCity": "De zeestraten doen hier het werk: warm water in Straat Johor in het noorden en in Straat Singapore in het zuiden houdt de lucht het hele jaar door verzadigd, en dit uur voelt {city} het zwaarst aan, met een dauwpunt van {value} °C — alle {count} wijken en planningsgebieden worden elk uur opnieuw gerangschikt.",
+    "leadEmpty": "Zelfs op een eiland van deze omvang ligt er altijd één wijk zwaarder bij dan de rest. Op het moment dat de eerste dauwpuntmetingen binnenkomen, nemen Woodlands, Yishun, Tampines, Jurong West en meer hier hun plaats in, de benauwdste eerst."
+  },
+  "mugginess-south-korea": {
+    "title": "Benauwdheid in Zuid-Korea — Live dauwpuntranglijst",
+    "label": "Zuid-Korea",
+    "metaTitle": "Benauwdheid in Zuid-Korea — waar de lucht het zwaarst is",
+    "metaDesc": "Een dauwpuntranglijst voor de jangma-weken, wanneer de zuidkust en Jeju 's nachts niet meer afkoelen en de zeelucht zwaar wordt — elk uur opnieuw geordend.",
+    "leadCity": "De benauwdheid in Zuid-Korea piekt in {city}, met een dauwpunt van {value} °C. Zolang het jangmafront boven de zuidkust blijft hangen, houdt warme zeelucht de nachten drukkend van Jeju tot de Koreaanse Zuidzee; deze live ranglijst sorteert de {count} benauwdste steden, elk uur bijgewerkt.",
+    "leadEmpty": "Tijdens de jangma koelen de nachten aan de zuidkust nauwelijks af. Zodra de metingen binnen zijn, sorteert deze live ranglijst Busan, Yeosu, Mokpo, Jeju en meer op dauwpunt, met de zwaarste lucht bovenaan."
+  },
+  "mugginess-taiwan": {
+    "title": "Plakkerige lucht in Taiwan — Live dauwpunttracker",
+    "label": "Taiwan",
+    "metaTitle": "Plakkerige lucht in Taiwan — waar het dauwpunt het hoogst is",
+    "metaDesc": "Ranglijst op dauwpunt voor Taiwan, met de steden die het eerst drukkend worden: meestal de Chiananvlakte en de warme zuidwestelijke kust rond Kaohsiung.",
+    "leadCity": "Het dikst is de lucht in {city}, waar het dauwpunt op {value} °C staat. Ten zuiden van de Kreeftskeerkring houdt het warme water van Straat Taiwan de Chiananvlakte vol vocht, en een waarde boven 24 °C is wat de meeste mensen drukkend noemen; {count} steden, elk uur opnieuw berekend.",
+    "leadEmpty": "Welke hoek van Taiwan voelt vannacht het drukkendst — de Chiananvlakte of het bekken van Taichung? Zodra de dauwpuntmetingen binnenkomen, sorteert deze live ranglijst Kaohsiung, Tainan, Chiayi, Taichung en meer op hoe zwaar de lucht is."
+  },
   "mugginess-thailand": {
     "title": "Benauwdheid in Thailand — live vochtigheidsranglijst",
     "label": "Thailand",
@@ -910,6 +1166,14 @@
     "metaDesc": "Live benauwdheidsranglijst voor de Verenigde Staten: waar de lucht op dit moment het drukkendst aanvoelt, op basis van het dauwpunt, vanaf de Golfkust naar buiten, elk uur bijgewerkt.",
     "leadCity": "De benauwdste plek in de VS is nu {city}, met een dauwpunt van {value} °C. Van de Golfkust tot het vochtige Midwesten toont deze live ranglijst de {count} steden waar de lucht het drukkendst aanvoelt, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het in de VS nu het benauwdst — de Golfkust of het Midwesten? Zodra er metingen binnenkomen, sorteert deze live ranglijst Houston, New Orleans, Miami, Chicago en meer op dauwpunt."
+  },
+  "mugginess-vietnam": {
+    "title": "Benauwdheid in Vietnam — Live dauwpuntranglijst",
+    "label": "Vietnam",
+    "metaTitle": "Benauwdheid in Vietnam — dauwpunten in het zuiden live",
+    "metaDesc": "Dauwpuntranglijst voor Vietnam: de Mekongdelta en de kust aan de Golf van Thailand houden meestal de zwaarste lucht vast, en deze pagina laat zien waar die hangt.",
+    "leadCity": "De lucht voelt nergens in Vietnam zwaarder aan dan in {city} op dit moment, met een dauwpunt van {value} °C. Zodra de zuidwestmoesson lucht uit de Golf van Thailand over de Mekongdelta voert, is alles boven 24 °C niet meer gewoon warm maar drukkend; deze ranglijst van {count} steden wordt elk uur bijgewerkt.",
+    "leadEmpty": "Hoe dik is de lucht vanmiddag boven de Mekongdelta? Wanneer de eerste dauwpuntmetingen binnenkomen, zet deze live ranglijst Ho Chi Minhstad, Bien Hoa, Can Tho, Ca Mau en meer op volgorde van hoe drukkend de lucht aanvoelt."
   },
   "pollen-belgium": {
     "title": "Pollen in België — live pollenranglijst",

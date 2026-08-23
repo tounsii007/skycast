@@ -1,4 +1,12 @@
 {
+  "air-quality-bangladesh": {
+    "title": "Qualità dell'aria in Bangladesh — classifica AQI in diretta",
+    "label": "Bangladesh",
+    "metaTitle": "Qualità dell'aria in Bangladesh — AQI città per città",
+    "metaDesc": "Classifica secondo l'AQI statunitense per il Bangladesh, pensata per chi deve decidere se mettere la mascherina o tenere chiuse le finestre nello smog della stagione secca.",
+    "leadCity": "L'aria peggiore del Bangladesh è adesso su {city}, con un AQI statunitense di {value}. Il fumo delle fornaci di mattoni attorno a Dacca e le notti ferme e fredde della stagione secca, che lo trattengono al suolo, spiegano i massimi invernali; l'elenco di {count} città viene ricostruito una volta all'ora.",
+    "leadEmpty": "Le inversioni della stagione secca possono tenere il fumo sul Buriganga per giorni, finché un colpo di vento non lo spazza via. Appena arrivano i dati, questa classifica ordina Dacca, Narayanganj, Gazipur, Rangpur e altre città secondo l'AQI statunitense."
+  },
   "air-quality-bosnia-herzegovina": {
     "title": "Qualità dell'aria in Bosnia ed Erzegovina — AQI in diretta",
     "label": "Bosnia ed Erzegovina",
@@ -55,6 +63,14 @@
     "leadCity": "In questo momento l'aria peggiore dell'Iran è a {city}, con un AQI statunitense di {value}. Dal bacino di Teheran alle città industriali, questa classifica in tempo reale elenca le {count} città più inquinate del Paese, aggiornata ogni ora.",
     "leadEmpty": "Dov'è peggiore l'aria dell'Iran in questo momento — nel bacino di Teheran o altrove? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Teheran, Ahvaz, Isfahan, Karaj e altre città secondo l'AQI statunitense."
   },
+  "air-quality-malaysia": {
+    "title": "Qualità dell'aria in Malaysia — classifica AQI in diretta",
+    "label": "Malaysia",
+    "metaTitle": "Qualità dell'aria in Malaysia — l'aria peggiore ora per ora",
+    "metaDesc": "Classifica delle città malesi secondo l'AQI statunitense, per chi soffre d'asma, per i genitori e per chi valuta le uscite nella stagione della foschia, ogni ora.",
+    "leadCity": "Il primo posto nella classifica della qualità dell'aria in Malaysia va a {city}, con un AQI statunitense di {value}. Il fumo degli incendi di torbiere e foreste, trasportato dal monsone di sud-ovest, può restare fermo sulla valle del Klang per giorni interi, e questa tabella in diretta elenca le {count} città con l'aria peggiore, con l'ordine aggiornato allo scoccare dell'ora.",
+    "leadEmpty": "Dov'è peggiore oggi l'aria della Malaysia — sulla costa occidentale industriale o nelle città del Borneo settentrionale? Con i primi dati, questa tabella in diretta ordina Kuala Lumpur, Petaling Jaya, Malacca, Miri e altre città secondo l'AQI statunitense."
+  },
   "air-quality-mexico": {
     "title": "Qualità dell'aria in Messico — Classifica AQI in diretta",
     "label": "Messico",
@@ -62,6 +78,22 @@
     "metaDesc": "Classifica della qualità dell'aria in tempo reale per il Messico: le città con l'aria peggiore in questo momento secondo l'AQI statunitense, dalla Valle del Messico al Bajío industriale, aggiornata ogni ora.",
     "leadCity": "In questo momento l'aria peggiore in Messico è a {city}, con un AQI statunitense di {value}. Dall'altopiano della Valle del Messico al Bajío industriale, questa classifica in diretta elenca le {count} città più inquinate del Paese, aggiornata ogni ora.",
     "leadEmpty": "Dove l'aria è peggiore in Messico in questo momento, nella Valle del Messico o nel Bajío? Appena arrivano i dati, questa classifica in diretta ordina Città del Messico, Toluca, Guadalajara, Monterrey e altre città per AQI statunitense."
+  },
+  "air-quality-mongolia": {
+    "title": "Inquinamento dell'aria in Mongolia — classifica AQI in diretta",
+    "label": "Mongolia",
+    "metaTitle": "Inquinamento in Mongolia — l'aria peggiore in questo momento",
+    "metaDesc": "Classifica secondo l'AQI statunitense per la Mongolia, dove il fumo di carbone dei quartieri di ger di Ulan Bator porta i massimi invernali di polveri sottili.",
+    "leadCity": "Il fumo ha portato {city} in cima alla classifica della qualità dell'aria in Mongolia, con un AQI statunitense di {value}. Per tutto il lungo inverno il carbone bruciato per scaldarsi nei quartieri di ger riempie la valle del Tuul, e l'aria ferma sotto il Bogd Khan Uul non gli lascia via d'uscita; le {count} città più inquinate vengono riordinate ogni ora.",
+    "leadEmpty": "Come si confronta il fumo su Ulan Bator con l'aria delle città del Gobi? Appena arrivano i primi dati, questa classifica in diretta ordina Ulan Bator, Zuunmod, Bayankhongor, Khovd e Sainshand secondo l'AQI statunitense."
+  },
+  "air-quality-nepal": {
+    "title": "Qualità dell'aria in Nepal — classifica AQI in tempo reale",
+    "label": "Nepal",
+    "metaTitle": "Qualità dell'aria in Nepal — dove l'aria è peggiore",
+    "metaDesc": "L'aria del Nepal è peggiore da fine autunno a primavera, quando nessuna pioggia ripulisce la valle di Kathmandu: qui le città più colpite, ricontrollate ogni ora.",
+    "leadCity": "Un AQI statunitense di {value} mette {city} in testa alla classifica dell'inquinamento in Nepal. Le ciminiere delle fornaci di mattoni sul fondovalle, il traffico chiuso fra le colline che circondano Kathmandu e gli incendi della stagione secca sulle medie colline alimentano la cappa, e questa classifica in diretta raccoglie le {count} città più colpite, aggiornata ogni ora.",
+    "leadEmpty": "L'aria più sporca del Nepal sta dentro la conca di Kathmandu o giù nella pianura di confine? Kathmandu, Lalitpur, Bharatpur, Birgunj e Biratnagar entrano in tabella in ordine di AQI statunitense non appena i sensori trasmettono."
   },
   "air-quality-north-macedonia": {
     "title": "Qualità dell'aria nella Macedonia del Nord — AQI in diretta",
@@ -94,6 +126,14 @@
     "metaDesc": "Lo smog serbo in forma di classifica: riscaldamento a carbone e legna, inversioni nelle valli e il bacino lignitifero della Kolubara spingono al massimo l'AQI statunitense, riordinato ogni ora.",
     "leadCity": "In Serbia l'aria più sporca in questo momento è quella di {city}, con un AQI statunitense di {value}. Stufe domestiche, traffico attraverso Belgrado e le centrali del bacino della Kolubara alimentano la foschia, e nelle notti invernali senza vento le valli del Timok e della Morava occidentale la trattengono a terra. Le {count} città qui sotto vengono riordinate ogni ora.",
     "leadEmpty": "Belgrado, Valjevo, Užice, Bor e Pančevo si alternano in testa alla classifica dell'inquinamento serbo, soprattutto nelle notti senza vento della stagione del riscaldamento. Appena arrivano le prime misurazioni, questa pagina le ordina secondo l'AQI statunitense."
+  },
+  "air-quality-south-korea": {
+    "title": "Qualità dell'aria in Corea del Sud — classifica AQI in tempo reale",
+    "label": "Corea del Sud",
+    "metaTitle": "Qualità dell'aria in Corea del Sud — polveri sottili oggi",
+    "metaDesc": "Per chi controlla l'aria prima di uscire in Corea del Sud: classifica secondo l'AQI statunitense, fra polveri gialle e polveri sottili dal continente, rifatta ogni ora.",
+    "leadCity": "Nessuna città della Corea del Sud respira peggio di {city}, con un AQI statunitense di {value}. Le polveri gialle di primavera sollevate dal Gobi e le polveri sottili che arrivano dal Mar Giallo toccano per prime questa costa, e le {count} città con l'aria peggiore vengono aggiornate ogni ora.",
+    "leadEmpty": "È peggiore l'aria nella regione della capitale o lungo la costa del Mar Giallo? Non appena arrivano i dati, questa classifica in diretta ordina Seul, Incheon, Suwon, Pyeongtaek e altre città secondo l'AQI statunitense."
   },
   "air-quality-thailand": {
     "title": "Qualità dell'aria in Thailandia — classifica AQI in tempo reale",
@@ -175,6 +215,22 @@
     "leadCity": "Il freddo è più intenso a {city} proprio adesso: {value} °C. La brina si raccoglie per prima nelle conche riparate della Dzūkija e lungo il medio corso del Niemen, dove le notti serene disperdono il tepore, mentre l'istmo di Curlandia e la costa occidentale restano di solito qualche grado più miti. Tutte le {count} città sono elencate e la tabella viene ricostruita ogni ora.",
     "leadEmpty": "Entroterra lituano o riva del Baltico: dov'è più pungente il freddo in quest'ora? Appena arrivano i primi dati, questa classifica in diretta ordina Vilnius, Kaunas, Utena, Alytus e Klaipėda a partire dalla temperatura più bassa."
   },
+  "cold-snap-mongolia": {
+    "title": "Gelo intenso in Mongolia — Classifica delle temperature",
+    "label": "Mongolia",
+    "metaTitle": "Ondata di freddo in Mongolia — le città più fredde",
+    "metaDesc": "Classifica delle temperature in tempo reale per la Mongolia: quando si insedia l'anticiclone siberiano, le conche del Khangai e la depressione di Uvs sono le più fredde.",
+    "leadCity": "Il freddo della Mongolia è più profondo a {city}, con {value} °C. Quando l'anticiclone siberiano si insedia sul Paese, l'aria ristagna nelle conche del Khangai e lungo il Kherlen, e un inverno così duro può trasformarsi in uno dzud per i pastori della steppa; questa classifica in diretta elenca le {count} città più fredde e si aggiorna allo scoccare dell'ora.",
+    "leadEmpty": "Quanto è scesa la temperatura nelle conche settentrionali, e Ulaangom è più fredda della steppa orientale? Appena arrivano i dati, questa classifica in diretta ordina Ulaangom, Mörön, Choibalsan, Darkhan ed Erdenet, dalla più fredda in su."
+  },
+  "cold-snap-nepal": {
+    "title": "Ondata di freddo in Nepal — Temperature in diretta",
+    "label": "Nepal",
+    "metaTitle": "Ondata di freddo in Nepal — le città più fredde ora",
+    "metaDesc": "Dicembre e gennaio portano il freddo più pungente del Nepal, e la pianura può segnare quanto le città di collina: qui le città in ordine, con aggiornamento orario.",
+    "leadCity": "Due cose spiegano le ore più fredde del Nepal: la nebbia che si posa sul Terai attorno a Janakpur e Nepalgunj e non se ne va più, e l'aria fredda che di notte scende dagli altopiani del Karnali. Insieme portano {city} a {value} °C, prima fra le {count} città qui elencate, riordinate ogni ora.",
+    "leadEmpty": "Il valore più basso arriverà dal Terai avvolto nella nebbia o dalle colline occidentali? Appena ci sono dati, questa classifica in diretta dispone Nepalgunj, Janakpur, Butwal, Dhangadhi e Pokhara in ordine, dalla città più fredda."
+  },
   "cold-snap-norway": {
     "title": "Ondata di freddo in Norvegia — temperature in tempo reale",
     "label": "Norvegia",
@@ -190,6 +246,14 @@
     "metaDesc": "Classifica del freddo in tempo reale per la Russia: le città più fredde, dalla Siberia agli Urali, ordinate per temperatura e aggiornate ogni ora.",
     "leadCity": "In questo momento il luogo più freddo della Russia è {city} con {value} °C. Dall'entroterra siberiano agli Urali e alla pianura europea, questa classifica in tempo reale elenca le {count} città più fredde del Paese, aggiornata ogni ora.",
     "leadEmpty": "Dov'è più freddo la Russia in questo momento — in Siberia o negli Urali? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Jakutsk, Noril'sk, Novosibirsk, Omsk e altre città per temperatura."
+  },
+  "cold-snap-south-korea": {
+    "title": "Ondata di freddo in Corea del Sud — Classifica delle temperature",
+    "label": "Corea del Sud",
+    "metaTitle": "Ondata di freddo in Corea del Sud — le città più fredde",
+    "metaDesc": "L'anticiclone siberiano scivola sull'entroterra settentrionale e sulla catena dei Taebaek: le città più fredde della Corea del Sud per temperatura, ricostruite ogni ora.",
+    "leadCity": "Al momento il freddo più intenso della Corea del Sud è a {city}, con {value} °C. L'inverno qui segue il ritmo del samhan sa-on, tre giorni di gelo e quattro più miti, e nelle notti più rigide l'aria ristagna nelle valli dei Taebaek, in Gangwon; le {count} città elencate cambiano posizione a ogni rilevazione oraria.",
+    "leadEmpty": "Quanto a sud è arrivata oggi l'aria siberiana? Quando cominciano ad arrivare i dati, questa classifica in diretta ordina Chuncheon, Wonju, Uijeongbu, Paju e altre città per temperatura, dalla più fredda."
   },
   "cold-snap-sweden": {
     "title": "Ondata di freddo in Svezia — temperature in tempo reale",
@@ -327,6 +391,30 @@
     "leadCity": "In questo momento il rischio incendi più alto negli Stati Uniti è a {city}, con un indice di rischio incendi di {value}. Con il combinarsi di caldo, vento e siccità tra la California e l'Ovest interno, questa classifica in diretta elenca le {count} località più pericolose, aggiornata ogni ora.",
     "leadEmpty": "Dove il rischio incendi è più alto negli Stati Uniti in questo momento, in California o nell'Ovest interno? Appena arrivano i dati, questa classifica in diretta ordina Los Angeles, Sacramento, Phoenix, Denver e altre località per indice di rischio incendi."
   },
+  "fog-germany": {
+    "title": "Nebbia in Germania — Classifica della visibilità in diretta",
+    "label": "Germania",
+    "metaTitle": "Nebbia in Germania — la visibilità più bassa adesso",
+    "metaDesc": "Dove la Germania è avvolta dalla nebbia in questo momento: classifica della visibilità in tempo reale dalla pianura del Reno superiore al bacino del Danubio, ogni ora.",
+    "leadCity": "{city} ha la visibilità peggiore della Germania in quest'ora, scesa a {valueKm} km. L'aria fredda si deposita nella pianura del Reno superiore e nel bacino del Danubio fra Ulma e Ratisbona, e quando a novembre l'Hochnebel, la nebbia alta, si chiude sull'avampaese alpino può durare tutto il giorno; qui sono classificate {count} località, ricostruite ogni ora.",
+    "leadEmpty": "Dove la Germania perde per prima la vista — nella pianura renana o nel bacino del Danubio sotto Ulma? Quando arrivano i dati di visibilità, questa classifica ordina Monaco di Baviera, Colonia, Friburgo, Ratisbona e Brema dalla più nebbiosa."
+  },
+  "fog-italy": {
+    "title": "Nebbia in Italia — Classifica della visibilità in tempo reale",
+    "label": "Italia",
+    "metaTitle": "Nebbia in Italia — dov'è più fitta in Pianura Padana",
+    "metaDesc": "Classifica della visibilità in tempo reale per l'Italia, dove la nebbia padana d'inverno è fitta al punto da chiudere le autostrade: città in ordine, aggiornate ogni ora.",
+    "leadCity": "In questo momento in Italia non si vede meno che a {city}, con la visibilità scesa a {valueKm} km. La Pianura Padana trattiene l'aria umida fra Alpi e Appennini per giorni interi, da Torino a Milano e Bologna fino alle lagune venete; qui sotto {count} città in classifica, riordinate ogni ora.",
+    "leadEmpty": "Fin dove arriva oggi la nebbia in Pianura Padana — fino a Torino o solo in Veneto? Quando arrivano i dati di visibilità, questa classifica dispone Milano, Bologna, Torino, Venezia e Parma in ordine, dalla più fitta."
+  },
+  "fog-uk": {
+    "title": "Nebbia nel Regno Unito — Classifica della visibilità",
+    "label": "Regno Unito",
+    "metaTitle": "Nebbia nel Regno Unito — dove la visibilità è minore",
+    "metaDesc": "Classifica della visibilità in tempo reale per il Regno Unito: dove c'è nebbia adesso, dalla nebbia da irraggiamento delle valli alla nebbia marina haar del Mare del Nord.",
+    "leadCity": "La visibilità è scesa a {valueKm} km a {city}, il valore più basso di tutto il Regno Unito in questo momento. Le notti serene riempiono per prime le valli del Tamigi, del Severn e del Trent, mentre la nebbia marina haar entra dal Mare del Nord sulla costa orientale in qualunque stagione; qui sotto le {count} località con la nebbia più fitta, aggiornate ogni ora.",
+    "leadEmpty": "Oggi la nebbia è più fitta nelle valli fluviali o è la haar a stazionare sulla costa orientale? Appena arrivano i dati di visibilità, questa classifica ordina Londra, Manchester, Bristol, York e Aberdeen dalla più nebbiosa."
+  },
   "frost-germany": {
     "title": "Gelo in Germania — Classifica in diretta",
     "label": "Germania",
@@ -350,6 +438,14 @@
     "metaDesc": "Classifica del gelo in tempo reale per il Regno Unito: dove la minima notturna è più bassa in questo momento, dalle valli scozzesi verso sud, aggiornata ogni ora.",
     "leadCity": "La gelata più intensa nel Regno Unito questa notte è a {city}, dove la minima scende a {value} °C. Dalle valli scozzesi soggette alle gelate alle conche interne riparate, questa classifica in diretta elenca le {count} località più fredde della notte, aggiornata ogni ora.",
     "leadEmpty": "Dove la gelata è più intensa nel Regno Unito questa notte, nelle valli scozzesi o nell'Inghilterra interna? Appena arrivano i dati, questa classifica in diretta ordina Aviemore, Braemar, Shawbury, Benson e altre località per minima notturna."
+  },
+  "heatwave-afghanistan": {
+    "title": "Caldo in Afghanistan — Classifica delle temperature",
+    "label": "Afghanistan",
+    "metaTitle": "Caldo in Afghanistan — classifica oraria delle città",
+    "metaDesc": "Temperature città per città in tempo reale per l'Afghanistan: quanto il Sud di pianura sta davanti alle città d'altura nel corso del pomeriggio, con aggiornamenti orari.",
+    "leadCity": "Il valore più alto dell'Afghanistan in quest'ora arriva da {city}, con {value} °C. Il caldo si raccoglie nei deserti meridionali — il bacino dell'Helmand, il Registan, la piana del Sistan dove d'estate soffia il vento dei 120 giorni — mentre l'Hindu Kush resta molto più fresco. La tabella di {count} città viene ricostruita ogni ora.",
+    "leadEmpty": "Non c'è nulla da ordinare finché non arrivano le prime misure. Quando arriveranno, questa pagina allineerà Kandahar, Lashkargah, Herat, Jalalabad e Kabul per temperatura dell'aria del momento, dalla più calda in cima."
   },
   "heatwave-albania": {
     "title": "Ondata di caldo in Albania — classifica delle temperature",
@@ -391,6 +487,14 @@
     "leadCity": "In questo istante il punto più caldo del Bahrein è {city}, con {value} °C. Sulla bassa isola del Golfo, dove l'umidità rende il caldo ancora più mordace, questa classifica in diretta elenca le {count} località più calde del Paese, aggiornata ogni ora.",
     "leadEmpty": "Quanto è intenso il caldo in Bahrein proprio ora? Appena arrivano i dati, questa classifica in diretta ordina Manama, Riffa, Muharraq e altre località per temperatura."
   },
+  "heatwave-bangladesh": {
+    "title": "Ondata di caldo in Bangladesh — Temperature in diretta",
+    "label": "Bangladesh",
+    "metaTitle": "Ondata di caldo in Bangladesh — dove il caldo è massimo",
+    "metaDesc": "Classifica delle temperature per il Bangladesh: quali distretti subiscono il peggio del caldo pre-monsonico prima che arrivino le piogge, aggiornata ogni ora.",
+    "leadCity": "Un valore spicca su tutti in Bangladesh in quest'ora: {value} °C a {city}. Il caldo pre-monsonico si insedia per primo sul Barind, dove la dura terra rossa a ovest del Padma si secca settimane prima del delta e rimanda indietro il sole del pomeriggio; queste {count} città cambiano posizione a ogni aggiornamento orario.",
+    "leadEmpty": "Le giornate pre-monsoniche più roventi del Bangladesh nascono a ovest, non nel delta. Questa classifica resta vuota finché non arrivano le prime temperature; quando arrivano, si apre con la più calda fra Rajshahi, Chuadanga, Jashore e Khulna."
+  },
   "heatwave-belgium": {
     "title": "Ondata di caldo in Belgio — temperature in tempo reale",
     "label": "Belgio",
@@ -430,6 +534,14 @@
     "metaDesc": "Classifica del caldo in tempo reale per la Bulgaria: quali città risultano più roventi, dalla pianura danubiana alle valli a sud dello Stara Planina, riordinata ogni ora.",
     "leadCity": "In tutta la Bulgaria il caldo culmina a {city}: {value} °C. I valori più alti si concentrano di solito lungo la Marica, nel Bassopiano della Tracia superiore, e nel riparato sud-ovest vicino a Sandanski, dove l'aria mediterranea risale la valle della Struma; seguono le {count} città più calde del Paese, con aggiornamenti ogni ora.",
     "leadEmpty": "Il caldo bulgaro si distribuisce di rado in modo uniforme: le pianure cuociono mentre i centri di montagna restano indietro. Quando arriveranno le prime misurazioni, questa classifica ordinerà Plovdiv, Stara Zagora, Ruse, Haskovo e Sofia per temperatura."
+  },
+  "heatwave-cambodia": {
+    "title": "Caldo estremo in Cambogia — Classifica in diretta",
+    "label": "Cambogia",
+    "metaTitle": "Caldo estremo in Cambogia — classifica delle temperature",
+    "metaDesc": "Classifica del caldo in tempo reale per la capitale e i capoluoghi di provincia cambogiani: quale di essi sta soffrendo di più adesso, con l'ordine rifatto ogni ora.",
+    "leadCity": "Aprile, l'ultimo tratto senza un filo d'aria prima che scoppi il monsone di sud-ovest, è il periodo in cui la Cambogia brucia di più, e in quest'ora il valore più alto è {value} °C a {city}. La piana alluvionale del Tonlé Sap e le pianure del Mekong verso Kratié trattengono il calore più a lungo. Le {count} città più calde del Paese vengono riordinate ogni ora.",
+    "leadEmpty": "Il caldo pesa di più attorno al grande lago o sulla pianura settentrionale? Appena arrivano le prime misure, questa classifica dispone Phnom Penh, Battambang, Siem Reap, Kampong Cham e Kratié in ordine di temperatura del momento."
   },
   "heatwave-canada": {
     "title": "Ondata di calore in Canada — temperature in tempo reale",
@@ -502,6 +614,14 @@
     "metaDesc": "Classifica del caldo in tempo reale per la Grecia: le città più roventi dalla piana della Tessaglia alle isole dell'Egeo e a Creta, ordinate per temperatura e aggiornate ogni ora.",
     "leadCity": "La città più calda della Grecia in questo momento è {city}, con {value} °C. Dalla piana interna della Tessaglia alle isole dell'Egeo e a Creta, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
     "leadEmpty": "Dove fa più caldo adesso in Grecia, nelle pianure interne o nelle isole dell'Egeo? Appena arrivano i dati, questa classifica in diretta ordina Atene, Salonicco, Larissa e altre città per temperatura."
+  },
+  "heatwave-hong-kong": {
+    "title": "Ondata di caldo a Hong Kong — Classifica del caldo in diretta",
+    "label": "Hong Kong",
+    "metaTitle": "Ondata di caldo a Hong Kong — i distretti più caldi",
+    "metaDesc": "Classifica delle temperature in tempo reale per Hong Kong: quale fra Kowloon, i Nuovi Territori e i distretti periferici è il più caldo, con un nuovo ordine ogni ora.",
+    "leadCity": "Qui pochi chilometri verso l'interno possono valere un paio di gradi: mentre la brezza di mare del porto di Victoria tiene bassa la temperatura sul lungomare, le valli dietro il Tai Mo Shan continuano a salire. Questo scarto porta {city} in testa con {value} °C, e i {count} distretti elencati vengono rimessi in ordine ogni ora.",
+    "leadEmpty": "In una giornata calda sale più in alto l'entroterra dei Nuovi Territori o le strade fitte di Kowloon? Appena arrivano i dati, questa classifica ordina Sha Tin, Yuen Long, Tai Po, Tsuen Wan e altri distretti per temperatura."
   },
   "heatwave-hungary": {
     "title": "Ondata di caldo in Ungheria — classifica del caldo in diretta",
@@ -591,6 +711,14 @@
     "leadCity": "In questo momento il punto più caldo del Lussemburgo è {city}, con {value} °C. Dalla riparata valle della Mosella alla capitale e agli altipiani dell'Éislek, questa classifica in diretta elenca le {count} località più calde del Granducato, aggiornata ogni ora.",
     "leadEmpty": "Dove fa più caldo adesso in Lussemburgo, nella valle della Mosella o nella capitale? Appena arrivano i dati, questa classifica in diretta ordina Lussemburgo, Esch-sur-Alzette, Differdange e altre località per temperatura."
   },
+  "heatwave-malaysia": {
+    "title": "Ondata di caldo in Malaysia — Temperature in diretta",
+    "label": "Malaysia",
+    "metaTitle": "Caldo in Malaysia — le città più calde in classifica",
+    "metaDesc": "Il caldo in Malaysia culmina nel primo pomeriggio e di solito si spezza sotto un temporale: questa classifica oraria mostra quale città è in cima prima della pioggia.",
+    "leadCity": "La pausa fra i due monsoni tiene {city} a {value} °C, il valore più alto di tutta la Malaysia in quest'ora. Con i venti deboli fra un monsone e l'altro, il calore si accumula sulla piana del Kedah e lungo le valli del Perak molto prima che sulla costa; queste {count} città vengono riordinate ogni ora.",
+    "leadEmpty": "Fra un monsone e l'altro il caldo malese culmina sulle pianure del Nord o nelle città fluviali dell'interno? Appena arrivano i dati, questa classifica in diretta ordina Alor Setar, Ipoh, Johor Bahru, Sibu e altre città per temperatura."
+  },
   "heatwave-malta": {
     "title": "Ondata di calore a Malta — temperature in tempo reale",
     "label": "Malta",
@@ -622,6 +750,14 @@
     "metaDesc": "Classifica del caldo in tempo reale per il Marocco: le città più roventi dalla costa atlantica, oltre l'Atlante, fino al Sud sahariano, ordinate per temperatura e aggiornate ogni ora.",
     "leadCity": "Guida la classifica del caldo in Marocco {city}, che in questo momento segna {value} °C. Dalla costa atlantica, oltre le catene dell'Atlante, fino al Sud sahariano, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
     "leadEmpty": "Dove fa più caldo adesso in Marocco, sulla costa atlantica o nelle pianure pre-sahariane? Appena arrivano i dati, questa classifica in diretta ordina Marrakech, Casablanca, Fès e altre città per temperatura."
+  },
+  "heatwave-myanmar": {
+    "title": "Ondata di caldo in Myanmar — Temperature in diretta",
+    "label": "Myanmar",
+    "metaTitle": "Ondata di caldo in Myanmar — le città più calde adesso",
+    "metaDesc": "Classifica delle temperature in tempo reale per il Myanmar: qual è la città più calda adesso e come sta l'interno rispetto al delta, con tutto riordinato ogni ora.",
+    "leadCity": "La zona arida centrale, distesa lungo l'Irrawaddy e riparata dal mare dai monti Rakhine, prende il peggio del caldo birmano fra marzo e maggio, e {value} °C a {city} ne sono il vertice in quest'ora. Tutte le {count} città sono elencate qui, aggiornate ora dopo ora.",
+    "leadEmpty": "Mandalay, Monywa, Magway, Naypyidaw, Yangon: l'ordine cambia in continuazione e, finché non arrivano le prime misure, non c'è nulla da ordinare. Quando arrivano, la città più calda del Myanmar va in cima all'elenco."
   },
   "heatwave-namibia": {
     "title": "Ondata di calore in Namibia — temperature in tempo reale",
@@ -751,6 +887,14 @@
     "leadCity": "In questo momento il luogo più caldo del Sudafrica è {city} con {value} °C. Dal Capo Settentrionale e dal lowveld del Limpopo all'altopiano del Highveld, questa classifica in tempo reale elenca le {count} città più calde del Paese, aggiornata ogni ora.",
     "leadEmpty": "Dov'è più caldo il Sudafrica in questo momento — nel Capo Settentrionale o nel lowveld del Limpopo? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Johannesburg, Pretoria, Durban, Polokwane e altre città per temperatura."
   },
+  "heatwave-south-korea": {
+    "title": "Ondata di caldo in Corea del Sud — Temperature in diretta",
+    "label": "Corea del Sud",
+    "metaTitle": "Ondata di caldo in Corea del Sud — le città più calde",
+    "metaDesc": "Classifica delle temperature in tempo reale per la Corea del Sud: il caldo più intenso si concentra nella conca interna di Daegu, non sulla costa. Aggiornata ora per ora.",
+    "leadCity": "{city} guida la classifica del caldo della Corea del Sud con {value} °C. Il calore si accumula nella conca chiusa di Daegu e nelle valli del Nakdong, nello Yeongnam, molto prima di arrivare alla costa aperta: questa classifica in diretta elenca le {count} città più calde del Paese, riordinate ogni ora.",
+    "leadEmpty": "Dove morde più forte il caldo coreano, nella conca di Daegu o nel sud-est industriale? Appena arrivano i dati, questa classifica in diretta ordina Daegu, Gumi, Changwon, Ulsan e altre città per temperatura dell'aria."
+  },
   "heatwave-spain": {
     "title": "Ondata di caldo in Spagna — Temperature in diretta",
     "label": "Spagna",
@@ -759,6 +903,14 @@
     "leadCity": "La città più calda della Spagna in questo momento è {city}, con {value} °C. Dalla valle del Guadalquivir in Andalusia — tra gli angoli più roventi d'Europa — fino all'altopiano centrale, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
     "leadEmpty": "Dove fa più caldo adesso in Spagna, nella valle del Guadalquivir in Andalusia o sull'altopiano centrale? Appena arrivano i dati, questa classifica in diretta ordina Siviglia, Cordova, Madrid e altre città per temperatura."
   },
+  "heatwave-sri-lanka": {
+    "title": "Ondata di caldo in Sri Lanka — Classifica delle temperature",
+    "label": "Sri Lanka",
+    "metaTitle": "Caldo in Sri Lanka — le città più calde ora per ora",
+    "metaDesc": "Fra un monsone e l'altro il caldo cresce nel pomeriggio: questa pagina mostra quale città dello Sri Lanka è in testa in ogni momento, con dati nuovi ogni ora.",
+    "leadCity": "Il kachchan, vento caldo e secco che scende dagli altopiani centrali sulle pianure orientali, può portare una città di quella fascia sopra tutte le altre dell'isola. In quest'ora guida {city}, con {value} °C, davanti alla zona arida del Nord e all'entroterra di Hambantota; {count} città, riordinate allo scoccare di ogni ora.",
+    "leadEmpty": "Fa più caldo oggi nella penisola di Jaffna o nelle pianure attorno ad Anuradhapura? Con le prime temperature, questa classifica in diretta dispone Jaffna, Anuradhapura, Vavuniya, Trincomalee e Hambantota in ordine, dalla più calda."
+  },
   "heatwave-switzerland": {
     "title": "Ondata di caldo in Svizzera — Temperature in diretta",
     "label": "Svizzera",
@@ -766,6 +918,14 @@
     "metaDesc": "Classifica del caldo in tempo reale per la Svizzera: le città più calde dal Ticino a sud delle Alpi alle valli del Rodano e del Reno, ordinate per temperatura e aggiornate ogni ora.",
     "leadCity": "In questo momento la città più calda della Svizzera è {city}, con {value} °C. Dal soleggiato Ticino a sud delle Alpi alle valli del Rodano e del Reno, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
     "leadEmpty": "Dove fa più caldo adesso in Svizzera, nel Ticino a sud delle Alpi o nella valle del Rodano? Appena arrivano i dati, questa classifica in diretta ordina Ginevra, Zurigo, Basilea, Lugano e altre città per temperatura."
+  },
+  "heatwave-taiwan": {
+    "title": "Caldo estremo a Taiwan — Classifica delle città in diretta",
+    "label": "Taiwan",
+    "metaTitle": "Ondata di caldo a Taiwan — le città più calde dell'isola",
+    "metaDesc": "Classifica delle temperature in tempo reale per Taiwan, dal caldo intrappolato nel bacino di Taipei al favonio che scende sottovento alla Catena Centrale dell'isola.",
+    "leadCity": "Con {value} °C, {city} è la città più calda di Taiwan in quest'ora. Nel bacino di Taipei il calore si deposita senza vie di sfogo, mentre il favonio che scivola giù dalla Catena Centrale può spingere ancora più in alto la costa orientale attorno a Taitung; le {count} città più calde vengono riordinate ora dopo ora.",
+    "leadEmpty": "Il caldo di Taiwan culmina nel bacino di Taipei o sulla costa orientale riparata? Non appena arrivano le osservazioni, questa classifica in diretta ordina Taipei, Nuova Taipei, Taoyuan, Taitung e altre città per temperatura dell'aria."
   },
   "heatwave-thailand": {
     "title": "Ondata di caldo in Thailandia — Temperature in diretta",
@@ -823,6 +983,22 @@
     "leadCity": "In questo momento il luogo più caldo degli Stati Uniti è {city} con {value} °C. Dal Sud-Ovest desertico e dalla Valle della Morte alle Grandi Pianure meridionali, questa classifica in tempo reale elenca le {count} città più calde del Paese, aggiornata ogni ora.",
     "leadEmpty": "Dov'è più caldo negli Stati Uniti in questo momento — nel Sud-Ovest desertico o nelle Grandi Pianure meridionali? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Phoenix, Las Vegas, Dallas, Sacramento e altre città per temperatura."
   },
+  "heatwave-uzbekistan": {
+    "title": "Ondata di caldo in Uzbekistan — Monitoraggio in diretta",
+    "label": "Uzbekistan",
+    "metaTitle": "Ondata di caldo in Uzbekistan — dove fa più caldo",
+    "metaDesc": "Classifica delle temperature in tempo reale per l'Uzbekistan, dalle sabbie del Kyzylkum alla valle di Fergana: quale città subisce il caldo peggiore, aggiornata ogni ora.",
+    "leadCity": "Fra le {count} città di questa classifica la più calda in questo momento è {city}, dove l'aria segna {value} °C. Fra le sabbie del Kyzylkum, il basso Amu Darya e la valle di Fergana chiusa fra le montagne, l'estate continentale secca allontana moltissimo i valori da una parte all'altra del Paese. Ogni rilevazione oraria rimescola l'intero elenco.",
+    "leadEmpty": "Le sabbie del Kyzylkum, il basso Amu Darya a Nukus, la valle di Fergana chiusa fra le montagne: quale di questi luoghi è il più caldo adesso? Dalle prime misure in poi, questa tabella ordina Tashkent, Samarcanda, Bukhara, Namangan e Nukus, dalla più calda."
+  },
+  "heatwave-vietnam": {
+    "title": "Ondata di caldo in Vietnam — Temperature in diretta",
+    "label": "Vietnam",
+    "metaTitle": "Ondata di caldo in Vietnam — le città più calde ora",
+    "metaDesc": "Classifica del caldo per il Vietnam: quali città soffrono di più quando il gió Lào raggiunge il Centro-Nord e il delta del Fiume Rosso, con un nuovo ordine ogni ora.",
+    "leadCity": "Il gió Lào arriva per primo nelle province del Centro-Nord — un vento laotiano che scavalca i rilievi ormai privo di pioggia — e da lì il caldo risale verso il delta del Fiume Rosso. A subirne di più è {city}, con {value} °C, prima fra le {count} città più calde del Paese, in un ordine che cambia a ogni rilevazione oraria.",
+    "leadEmpty": "Il delta del Fiume Rosso e la costa centro-settentrionale raggiungono di rado il massimo insieme. Non appena arrivano le prime temperature, questa classifica in diretta ordina Hanoi, Hải Phòng, Thanh Hóa, Vinh e altre città, dalla più calda."
+  },
   "heatwave-zimbabwe": {
     "title": "Ondata di calore in Zimbabwe — temperature in tempo reale",
     "label": "Zimbabwe",
@@ -830,6 +1006,14 @@
     "metaDesc": "Classifica del caldo in tempo reale per lo Zimbabwe: le città più calde, dal lowveld della valle dello Zambesi all'altopiano del Highveld, ordinate per temperatura e aggiornate ogni ora.",
     "leadCity": "In questo momento il luogo più caldo dello Zimbabwe è {city} con {value} °C. Dalla valle dello Zambesi e dal lowveld meridionale fino all'altopiano del Highveld, questa classifica in tempo reale elenca le {count} città più calde del Paese, aggiornata ogni ora.",
     "leadEmpty": "Dov'è più caldo lo Zimbabwe in questo momento — nel lowveld dello Zambesi o sul Highveld? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Harare, Bulawayo, Mutare e altre città per temperatura."
+  },
+  "heavy-rain-bangladesh": {
+    "title": "Piogge intense in Bangladesh — Classifica delle precipitazioni",
+    "label": "Bangladesh",
+    "metaTitle": "Piogge intense in Bangladesh — dove piove di più",
+    "metaDesc": "Nowcast delle piogge in tempo reale per il Bangladesh, per chi deve incastrare un viaggio fra un rovescio e l'altro, dagli haor del nord-est alla costa del golfo, ogni ora.",
+    "leadCity": "{city} è in testa alla classifica delle piogge del Bangladesh, con {value} mm attesi nell'intervallo del nowcast. L'aria monsonica che si addossa ai rilievi del Meghalaya rende gli haor di Sylhet e la costa di Chattogram i luoghi più piovosi in assoluto, e le {count} città elencate qui vengono riordinate ogni ora.",
+    "leadEmpty": "I groppi kalbaishakhi di primavera e i rovesci monsonici d'estate possono colpire quasi ovunque nel delta. Quando il nowcast si riempie, questa classifica ordina Sylhet, Chattogram, Cox's Bazar, Barishal e altre città per pioggia attesa."
   },
   "heavy-rain-brazil": {
     "title": "Piogge intense in Brasile — monitoraggio in tempo reale",
@@ -863,6 +1047,14 @@
     "leadCity": "In questo momento la pioggia più intensa del Giappone è a {city}, con {value} mm nell'intervallo del nowcast. Mentre il fronte piovoso baiu e i tifoni di passaggio inzuppano l'arcipelago, questa classifica in tempo reale elenca le {count} città più piovose del Paese, aggiornata ogni ora.",
     "leadEmpty": "Dove piove di più in Giappone in questo momento — nel Kyūshū o sulla costa pacifica? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Tokyo, Osaka, Fukuoka, Kagoshima e altre città per quantità di pioggia."
   },
+  "heavy-rain-malaysia": {
+    "title": "Piogge intense in Malaysia — Classifica delle precipitazioni",
+    "label": "Malaysia",
+    "metaTitle": "Piogge intense in Malaysia — le città più bagnate ora",
+    "metaDesc": "Classifica delle piogge in tempo reale per la Malaysia: gli acquazzoni del tengkujuh sulla costa orientale e i temporali pomeridiani del Sarawak, riordinata ogni ora.",
+    "leadCity": "La città più bagnata della Malaysia in questo momento è {city}, con {value} mm attesi nell'intervallo del nowcast. Dalla costa del Kelantan stretta nel monsone di nord-est alle città fluviali del Sarawak, questa classifica in diretta ordina le {count} località più piovose del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Da che parte del Paese sta piovendo adesso — sulla costa orientale inzuppata dal tengkujuh o sull'altra sponda del Mar Cinese Meridionale? Appena arrivano i dati, questa classifica ordina Kuantan, Kota Bharu, Kuching, Sandakan e altre città per pioggia."
+  },
   "heavy-rain-philippines": {
     "title": "Piogge intense nelle Filippine — monitoraggio in tempo reale",
     "label": "Filippine",
@@ -871,6 +1063,30 @@
     "leadCity": "In questo momento la pioggia più intensa delle Filippine è a {city}, con {value} mm nell'intervallo del nowcast. Mentre il monsone habagat e i tifoni di passaggio inzuppano le isole, questa classifica in tempo reale elenca le {count} città più piovose del Paese, aggiornata ogni ora.",
     "leadEmpty": "Dove piove di più nelle Filippine in questo momento — a Luzon o nelle Visayas? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Manila, Baguio, Cebu, Davao e altre città per quantità di pioggia."
   },
+  "heavy-rain-singapore": {
+    "title": "Piogge intense a Singapore — Classifica in diretta",
+    "label": "Singapore",
+    "metaTitle": "Piogge intense a Singapore — i quartieri più bagnati",
+    "metaDesc": "Nowcast delle piogge per i quartieri di Singapore: un controllo rapido su quali zone stanno prendendo il rovescio mentre il resto dell'isola resta asciutto, ogni ora.",
+    "leadCity": "A Singapore la pioggia cade più forte su {city}, con {value} mm nell'intervallo del nowcast. Un groppo di Sumatra prima dell'alba, in arrivo dallo stretto di Malacca, può inzuppare un quartiere e lasciare intatto quello accanto: per questo tutti i {count} quartieri sono elencati in ordine e aggiornati ogni ora.",
+    "leadEmpty": "Qui la pioggia cade a macchie: il bacino centrale può essere sotto un rovescio mentre i quartieri orientali restano asciutti. Con i primi dati del nowcast, questa classifica ordina Bukit Timah, Ang Mo Kio, Clementi, Changi e altre località per pioggia."
+  },
+  "heavy-rain-sri-lanka": {
+    "title": "Piogge intense in Sri Lanka — Monitoraggio in diretta",
+    "label": "Sri Lanka",
+    "metaTitle": "Piogge in Sri Lanka — le città più colpite in diretta",
+    "metaDesc": "Nowcast delle piogge in tempo reale per lo Sri Lanka, per chi vuole capire se a prendersi l'acquazzone è la zona umida o le pianure orientali, riordinato ogni ora.",
+    "leadCity": "{city} sta prendendo la pioggia più forte dello Sri Lanka in questo momento: {value} mm attesi lì nelle prossime due ore. Le nubi possono essere addossate ai rilievi della zona umida dietro Ratnapura oppure cavalcare il monsone di nord-est fino alla costa di Batticaloa; in ogni caso le {count} città più piovose dell'isola cambiano ordine a ogni nowcast orario.",
+    "leadEmpty": "La pioggia dell'isola cade più forte sulla zona umida sud-occidentale o sulle pianure orientali? La classifica si riempie con il primo nowcast: Colombo, Ratnapura, Galle, Kalutara e Matara, dalla città più bagnata."
+  },
+  "heavy-rain-taiwan": {
+    "title": "Rovesci a Taiwan — Monitoraggio pioggia in tempo reale",
+    "label": "Taiwan",
+    "metaTitle": "Rovesci a Taiwan — classifica delle piogge sull'isola",
+    "metaDesc": "Nowcast delle piogge per le maggiori città di Taiwan: piogge delle prugne, tifoni estivi e monsone di nord-est, con la classifica ricostruita ogni ora sui dati in diretta.",
+    "leadCity": "La pioggia più forte di Taiwan cade su {city}, con {value} mm attesi nell'intervallo del nowcast. Che arrivi dalle piogge delle prugne di inizio estate, da un tifone di passaggio o dal monsone di nord-est che addossa le nubi ai rilievi dietro la piana di Lanyang, le {count} città più piovose sono aggiornate allo scoccare dell'ora.",
+    "leadEmpty": "Keelung e la piana di Lanyang prendono il tempo più piovoso dell'isola più spesso di qualunque altro luogo. Quando arrivano i dati del nowcast, questo quadro ordina Keelung, Yilan, Hualien, Pingtung e altre città per la pioggia attesa."
+  },
   "heavy-rain-uk": {
     "title": "Piogge intense nel Regno Unito — monitoraggio in tempo reale",
     "label": "Regno Unito",
@@ -878,6 +1094,22 @@
     "metaDesc": "Classifica delle piogge in tempo reale per il Regno Unito: dove i fronti atlantici scaricano più pioggia in questo momento, dalle colline occidentali verso est, aggiornata ogni ora.",
     "leadCity": "In questo momento la pioggia più intensa del Regno Unito è a {city}, con {value} mm nell'intervallo del nowcast. Mentre i fronti atlantici si accumulano sulle colline occidentali, questa classifica in tempo reale elenca le {count} città più piovose del Paese, aggiornata ogni ora.",
     "leadEmpty": "Dove piove di più nel Regno Unito in questo momento — sulle colline occidentali o al sud? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Cardiff, Manchester, Glasgow, Belfast e altre città per quantità di pioggia."
+  },
+  "heavy-rain-vietnam": {
+    "title": "Piogge intense in Vietnam — Classifica in tempo reale",
+    "label": "Vietnam",
+    "metaTitle": "Piogge intense in Vietnam — pioggia città per città",
+    "metaDesc": "Nowcast delle piogge per il Vietnam, per chi guarda alla costa centrale, dove le nubi addossate alla Catena Annamita scaricano le precipitazioni più forti del Paese.",
+    "leadCity": "Il nowcast dà {value} mm nelle prossime due ore a {city}, la pioggia più intensa di tutto il Vietnam in questo momento. Lungo la costa centrale le nubi addossate alla Catena Annamita e incanalate nel passo di Hải Vân possono allagare le strade nel giro di un'ora: per questo le {count} città elencate vengono aggiornate ogni ora.",
+    "leadEmpty": "La pioggia più forte è ferma sul passo di Hải Vân o più a sud lungo la costa? Quando arrivano i dati del nowcast, questo quadro in diretta ordina Huế, Đà Nẵng, Quy Nhơn, Nha Trang e altre città per la pioggia attesa nelle prossime due ore."
+  },
+  "mugginess-hong-kong": {
+    "title": "Afa a Hong Kong — Classifica del punto di rugiada",
+    "label": "Hong Kong",
+    "metaTitle": "Afa a Hong Kong — dove l'aria è più pesante",
+    "metaDesc": "Le percentuali di umidità lo nascondono, il punto di rugiada no: questa classifica mostra quali distretti di Hong Kong hanno l'aria più pesante adesso, rifatta ogni ora.",
+    "leadCity": "A {city} il punto di rugiada è salito a {value} °C, più che in qualsiasi altro punto del territorio in questo momento. I venti meridionali di primavera spingono l'aria calda del Mar Cinese Meridionale su un suolo ancora freddo d'inverno, e la nebbia si forma su Lantau e sull'estuario del Fiume delle Perle settimane prima che subentri il monsone estivo; {count} distretti, riscritti ogni ora.",
+    "leadEmpty": "Gli umidi venti meridionali di primavera e il monsone estivo lasciano il territorio appiccicoso per giorni interi. Con i primi dati, questa classifica ordina Tsim Sha Tsui, Kwun Tong, Tuen Mun, Cheung Chau e altri distretti per punto di rugiada."
   },
   "mugginess-india": {
     "title": "Afa in India — Classifica umidità in diretta",
@@ -895,6 +1127,30 @@
     "leadCity": "La località più afosa del Giappone in questo momento è {city}, con un punto di rugiada di {value} °C. Nell'appiccicosa estate giapponese, questa classifica in diretta elenca le {count} città in cui l'aria è più opprimente, aggiornata ogni ora.",
     "leadEmpty": "Dove c'è più afa in Giappone adesso, nella piana del Kanto o a ovest? Appena arrivano i dati, questa classifica in diretta ordina Tokyo, Osaka, Nagoya, Fukuoka e altre città per punto di rugiada."
   },
+  "mugginess-singapore": {
+    "title": "Afa a Singapore — Punto di rugiada in diretta",
+    "label": "Singapore",
+    "metaTitle": "Afa a Singapore — i quartieri più opprimenti ora",
+    "metaDesc": "A Singapore il punto di rugiada cala appena dopo il tramonto: a mezzanotte si soffoca come a metà pomeriggio. Qui i quartieri dell'isola in classifica, rifatta ogni ora.",
+    "leadCity": "Il lavoro lo fanno gli stretti: l'acqua calda dello stretto di Johor a nord e di quello di Singapore a sud tiene l'aria carica in ogni stagione, e in quest'ora la zona più pesante è {city}, con un punto di rugiada di {value} °C — tutti i {count} quartieri e aree di pianificazione riordinati ogni ora.",
+    "leadEmpty": "Anche su un'isola così piccola c'è sempre un quartiere più opprimente degli altri. Appena cominciano ad arrivare i valori del punto di rugiada, Woodlands, Yishun, Tampines, Jurong West e altre località prendono posto qui, dalla più afosa."
+  },
+  "mugginess-south-korea": {
+    "title": "Afa in Corea del Sud — Classifica del punto di rugiada",
+    "label": "Corea del Sud",
+    "metaTitle": "Afa in Corea del Sud — dove l'aria pesa di più",
+    "metaDesc": "Classifica del punto di rugiada per le settimane del jangma, quando la costa meridionale e Jeju non si rinfrescano di notte e l'aria di mare pesa: riordinata ogni ora.",
+    "leadCity": "L'afa in Corea del Sud tocca il massimo a {city}, con un punto di rugiada di {value} °C. Mentre il fronte del jangma resta fermo sulla costa meridionale, l'aria calda del mare tiene chiuse le notti da Jeju al mare del Sud, e questa classifica in diretta ordina le {count} città più opprimenti, con aggiornamenti ogni ora.",
+    "leadEmpty": "Durante il jangma le notti sulla costa meridionale non si rinfrescano quasi mai. Appena arrivano i dati, questa classifica in diretta ordina Busan, Yeosu, Mokpo, Jeju e altre città per punto di rugiada, mettendo in cima l'aria più pesante."
+  },
+  "mugginess-taiwan": {
+    "title": "Aria appiccicosa a Taiwan — Punto di rugiada in diretta",
+    "label": "Taiwan",
+    "metaTitle": "Afa a Taiwan — dove il punto di rugiada sale di più",
+    "metaDesc": "Classifica del punto di rugiada per Taiwan: mostra quali città diventano opprimenti per prime, di solito la piana di Chianan e la costa sud-occidentale attorno a Kaohsiung.",
+    "leadCity": "L'aria è più densa a {city}, dove il punto di rugiada segna {value} °C. A sud del Tropico del Cancro l'acqua calda dello stretto di Taiwan tiene la piana di Chianan satura di umidità, e un valore oltre i 24 °C è ciò che quasi tutti chiamano afa; {count} città, ricalcolate ogni ora.",
+    "leadEmpty": "Quale angolo di Taiwan è più opprimente stanotte — la piana di Chianan o il bacino di Taichung? Quando arrivano i valori del punto di rugiada, questa classifica in diretta ordina Kaohsiung, Tainan, Chiayi, Taichung e altre città per pesantezza dell'aria."
+  },
   "mugginess-thailand": {
     "title": "Afa in Thailandia — Classifica umidità in diretta",
     "label": "Thailandia",
@@ -910,6 +1166,14 @@
     "metaDesc": "Classifica dell'afa in tempo reale per gli Stati Uniti: dove l'aria è più opprimente in questo momento, in base al punto di rugiada, a partire dalla costa del Golfo, aggiornata ogni ora.",
     "leadCity": "La località più afosa degli Stati Uniti in questo momento è {city}, con un punto di rugiada di {value} °C. Dalla costa del Golfo all'umido Midwest, questa classifica in diretta elenca le {count} città in cui l'aria è più opprimente, aggiornata ogni ora.",
     "leadEmpty": "Dove c'è più afa negli Stati Uniti adesso, sulla costa del Golfo o nel Midwest? Appena arrivano i dati, questa classifica in diretta ordina Houston, New Orleans, Miami, Chicago e altre città per punto di rugiada."
+  },
+  "mugginess-vietnam": {
+    "title": "Afa in Vietnam — Classifica del punto di rugiada in diretta",
+    "label": "Vietnam",
+    "metaTitle": "Afa in Vietnam — il punto di rugiada nel Sud",
+    "metaDesc": "Classifica dell'afa per il Vietnam: il delta del Mekong e la costa sul golfo di Thailandia trattengono l'aria più pesante, e questa pagina mostra dove si trova ora.",
+    "leadCity": "Non c'è posto in Vietnam dove l'aria pesi più che a {city} in questo momento, con un punto di rugiada di {value} °C. Quando il monsone di sud-ovest porta l'aria del golfo di Thailandia sul delta del Mekong, ogni valore oltre i 24 °C non è più semplice caldo ma afa piena: per questo la classifica di {count} città si aggiorna ogni ora.",
+    "leadEmpty": "Quanto è densa l'aria sul delta del Mekong questo pomeriggio? Con i primi valori del punto di rugiada, questa classifica in diretta dispone Ho Chi Minh, Biên Hòa, Cần Thơ, Cà Mau e altre città in ordine di afa."
   },
   "pollen-belgium": {
     "title": "Polline in Belgio — classifica delle concentrazioni in diretta",

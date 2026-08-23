@@ -1,4 +1,12 @@
 {
+  "air-quality-bangladesh": {
+    "title": "Calitatea aerului în Bangladesh — clasament AQI live",
+    "label": "Bangladesh",
+    "metaTitle": "Calitatea aerului în Bangladesh — AQI SUA, oraș cu oraș",
+    "metaDesc": "Un clasament live după AQI SUA pentru Bangladesh, gândit pentru cine decide dacă să poarte mască sau să țină ferestrele închise în smogul sezonului uscat, actualizat la fiecare oră.",
+    "leadCity": "Cel mai poluat aer din Bangladesh se află în acest moment deasupra orașului {city}, la un AQI SUA de {value}. Fumul cuptoarelor de cărămidă din jurul orașului Dhaka și nopțile reci și liniștite ale sezonului uscat, care îl țin lipit de sol, produc vârfurile de iarnă; lista celor {count} orașe este refăcută o dată pe oră.",
+    "leadEmpty": "Inversiunile termice din sezonul uscat pot ține fumul deasupra râului Buriganga zile întregi, până când îl spulberă vântul. Odată sosite datele, acest clasament ordonează după AQI SUA Dhaka, Narayanganj, Gazipur, Rangpur și altele."
+  },
   "air-quality-bosnia-herzegovina": {
     "title": "Calitatea aerului în Bosnia și Herțegovina — AQI live",
     "label": "Bosnia și Herțegovina",
@@ -55,6 +63,14 @@
     "leadCity": "În acest moment, cel mai poluat aer din Iran este în {city}, la un AQI SUA de {value}. De la bazinul Teheranului până la orașele industriale, acest clasament live enumeră cele mai poluate {count} orașe ale țării, actualizate din oră în oră.",
     "leadEmpty": "Unde este aerul cel mai poluat în Iran acum — în bazinul Teheranului sau în altă parte? De îndată ce sosesc datele, acest clasament live ordonează după AQI SUA orașe precum Teheran, Ahvaz, Isfahan, Karaj și altele."
   },
+  "air-quality-malaysia": {
+    "title": "Calitatea aerului în Malaysia — clasament AQI live",
+    "label": "Malaysia",
+    "metaTitle": "Calitatea aerului în Malaysia — cel mai poluat aer, orar",
+    "metaDesc": "Un clasament live după AQI SUA al orașelor din Malaysia, pentru astmatici, părinți și oricine cântărește o ieșire în aer liber când începe sezonul de pâclă, actualizat din oră în oră.",
+    "leadCity": "În fruntea clasamentului calității aerului din Malaysia se află {city}, cu un AQI SUA de {value}. Fumul incendiilor de turbă și de pădure, purtat de musonul de sud-vest, poate stagna zile în șir deasupra Văii Klang, iar acest tabel live enumeră cele {count} orașe cu cel mai poluat aer, ordinea fiind refăcută la fiecare oră fixă.",
+    "leadEmpty": "Care are astăzi aerul cel mai poluat din Malaysia — coasta de vest industrială sau orașele din nordul Borneo? Odată sosite primele măsurători, acest tabel live va clasa după AQI SUA orașele Kuala Lumpur, Petaling Jaya, Melaka, Miri și altele."
+  },
   "air-quality-mexico": {
     "title": "Calitatea aerului în Mexic — clasament AQI în timp real",
     "label": "Mexic",
@@ -62,6 +78,22 @@
     "metaDesc": "Clasament în timp real al calității aerului pentru Mexic: orașele cu cel mai poluat aer chiar acum după AQI SUA, din Valea Mexicului până în regiunea industrială Bajío, actualizat din oră în oră.",
     "leadCity": "Chiar acum cel mai poluat aer din Mexic este în {city}, la un AQI SUA de {value}. Din Valea Mexicului, aflată la mare altitudine, până în regiunea industrială Bajío, acest clasament în timp real listează cele {count} cele mai poluate orașe ale țării, actualizat din oră în oră.",
     "leadEmpty": "Unde este aerul cel mai poluat în Mexic acum — Valea Mexicului sau Bajío? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Ciudad de México, Toluca, Guadalajara, Monterrey și altele după AQI SUA."
+  },
+  "air-quality-mongolia": {
+    "title": "Poluarea aerului în Mongolia — clasament AQI live",
+    "label": "Mongolia",
+    "metaTitle": "Poluarea aerului în Mongolia — cel mai rău aer acum",
+    "metaDesc": "Clasament live după AQI SUA pentru Mongolia, unde fumul de cărbune din cartierele de iurte ale Ulan Batorului ridică vârfurile de iarnă la pulberi fine, cu o nouă ordine în fiecare oră.",
+    "leadCity": "Fumul a împins {city} în vârful clasamentului calității aerului din Mongolia, la un AQI SUA de {value}. De-a lungul iernii lungi, cărbunele ars pentru încălzire în cartierele de iurte umple valea Tuulului, iar aerul nemișcat de sub muntele Bogd Khan nu îi lasă nicio cale de scăpare; cele {count} orașe cele mai poluate sunt reclasate din oră în oră.",
+    "leadEmpty": "Cum se compară fumul de deasupra Ulan Batorului cu aerul din orașele de la marginea deșertului Gobi? Odată sosite primele măsurători, acest clasament live va ordona după AQI SUA Ulan Bator, Zuunmod, Bayanhongor, Hovd și Sainshand."
+  },
+  "air-quality-nepal": {
+    "title": "Calitatea aerului în Nepal — clasament AQI live",
+    "label": "Nepal",
+    "metaTitle": "Calitatea aerului în Nepal — unde aerul e cel mai rău",
+    "metaDesc": "Aerul din Nepal este cel mai prost de la sfârșitul toamnei până primăvara, când nicio ploaie nu spală valea Kathmandu; orașele cele mai afectate, verificate din oră în oră.",
+    "leadCity": "Un AQI SUA de {value} pune {city} în capul clasamentului poluării din Nepal. Coșurile cuptoarelor de cărămidă de pe fundul văii, traficul închis între dealurile care înconjoară orașul Kathmandu și incendiile din sezonul uscat de pe dealurile mijlocii alimentează laolaltă această negură, iar clasamentul live cuprinde cele {count} orașe cele mai afectate, actualizate în fiecare oră.",
+    "leadEmpty": "Cel mai murdar aer din Nepal stă în căldarea Kathmandu sau jos, pe câmpia de la graniță? Kathmandu, Lalitpur, Bharatpur, Birgunj și Biratnagar intră în tabel în ordinea AQI SUA de îndată ce senzorii lor raportează."
   },
   "air-quality-north-macedonia": {
     "title": "Calitatea aerului în Macedonia de Nord — AQI live",
@@ -94,6 +126,14 @@
     "metaDesc": "Smogul Serbiei sub formă de clasament: încălzirea cu lemne și cărbune, inversiunile din văi și bazinul lignitic Kolubara urcă cel mai sus AQI SUA, resortat în fiecare oră.",
     "leadCity": "Cel mai murdar aer din Serbia stă acum deasupra orașului {city}, la un AQI SUA de {value}. Sobele gospodăriilor, traficul din Belgrad și termocentralele din bazinul Kolubara alimentează pâcla, iar în nopțile liniștite de iarnă văile Timocului și ale Moravei de Vest o țin lipită de sol. Cele {count} orașe de mai jos sunt reclasate din oră în oră.",
     "leadEmpty": "Belgrad, Valjevo, Užice, Bor și Panciova se perindă pe primul loc în tabelul poluării din Serbia, mai ales în nopțile fără vânt din sezonul de încălzire. Odată sosite primele măsurători, această pagină le ordonează după AQI SUA."
+  },
+  "air-quality-south-korea": {
+    "title": "Calitatea aerului în Coreea de Sud — clasament AQI live",
+    "label": "Coreea de Sud",
+    "metaTitle": "Calitatea aerului în Coreea de Sud — pulberi fine acum",
+    "metaDesc": "Pentru cine verifică aerul înainte de a ieși din casă în Coreea de Sud: un clasament după AQI SUA condus de praful galben și de pulberile fine venite de peste graniță, actualizat din oră în oră.",
+    "leadCity": "La un AQI SUA de {value}, niciun alt oraș din Coreea de Sud nu respiră aer mai prost decât {city}. Praful galben de primăvară venit dinspre Gobi și pulberile fine purtate peste Marea Galbenă ating mai întâi această coastă, iar cele {count} orașe cu cel mai poluat aer sunt actualizate în fiecare oră.",
+    "leadEmpty": "Este aerul mai poluat astăzi în regiunea capitalei sau pe coasta Mării Galbene? De îndată ce sosesc datele, acest clasament live ordonează după AQI SUA orașele Seul, Incheon, Suwon, Pyeongtaek și altele."
   },
   "air-quality-thailand": {
     "title": "Calitatea aerului în Thailanda — clasament AQI live",
@@ -175,6 +215,22 @@
     "leadCity": "Frigul este cel mai adânc la {city} chiar acum: {value} °C. Gerul se strânge întâi în adânciturile adăpostite din Dzūkija și de-a lungul cursului mijlociu al Nemunasului, unde nopțile senine scurg căldura, în timp ce Istmul Curonian și țărmul vestic rămân de obicei cu câteva grade mai blânde. Toate cele {count} orașe sunt listate, iar tabelul se reface din oră în oră.",
     "leadEmpty": "Interiorul Lituaniei sau țărmul Mării Baltice — unde este frigul mai tăios la această oră? De îndată ce sosesc primele valori, acest clasament live sortează Vilnius, Kaunas, Utena, Alytus și Klaipėda începând cu temperatura cea mai scăzută."
   },
+  "cold-snap-mongolia": {
+    "title": "Ger aspru în Mongolia — clasament live al temperaturilor",
+    "label": "Mongolia",
+    "metaTitle": "Val de frig în Mongolia — cele mai reci orașe live",
+    "metaDesc": "Clasament live al temperaturilor pentru Mongolia: când se instalează anticiclonul siberian, bazinele Hangai și depresiunea Uvs sunt cele mai reci dintre toate, cu actualizări orare.",
+    "leadCity": "Gerul din Mongolia este cel mai adânc în {city}, cu {value} °C. Odată ce anticiclonul siberian se așază peste țară, aerul rece se adună în bazinele Munților Hangai și de-a lungul Kerulenului, iar o iarnă atât de aspră poate degenera într-un dzud pentru crescătorii de animale din stepă; acest clasament live enumeră cele mai reci {count} orașe și se actualizează la fiecare oră fixă.",
+    "leadEmpty": "Cât de jos a coborât temperatura în bazinele din nord și este Ulaangom mai rece decât stepa de est? Odată sosite datele, acest clasament live va ordona Ulaangom, Mörön, Choibalsan, Darhan și Erdenet, începând cu cel mai rece."
+  },
+  "cold-snap-nepal": {
+    "title": "Val de frig în Nepal — temperaturi în timp real",
+    "label": "Nepal",
+    "metaTitle": "Val de frig în Nepal — cele mai reci orașe, oră de oră",
+    "metaDesc": "Decembrie și ianuarie aduc cel mai aspru frig din Nepal, iar câmpia poate coborî la fel de jos ca orașele de deal; pagina ține orașele în ordine, cu împrospătare orară.",
+    "leadCity": "Două lucruri fac cele mai reci ore din Nepal: ceața care se așază peste câmpia Terai, în jurul orașelor Janakpur și Nepalgunj, și refuză să se ridice, și aerul rece care coboară noaptea dinspre podișurile Karnali. Împreună au adus {city} la {value} °C, primul dintre cele {count} orașe clasate aici, reordonate în fiecare oră.",
+    "leadEmpty": "Cea mai scăzută valoare va veni din câmpia Terai învăluită în ceață sau din dealurile din vest? De îndată ce sosesc datele, acest clasament live va așeza Nepalgunj, Janakpur, Butwal, Dhangadhi și Pokhara în ordine, cu cel mai rece oraș în frunte."
+  },
   "cold-snap-norway": {
     "title": "Val de frig în Norvegia — temperaturi live",
     "label": "Norvegia",
@@ -190,6 +246,14 @@
     "metaDesc": "Clasament live al frigului pentru Rusia: cele mai reci orașe, din Siberia până la Munții Ural, ordonate după temperatură și actualizate din oră în oră.",
     "leadCity": "Cel mai rece loc din Rusia în acest moment este {city}, cu {value} °C. De la interiorul siberian până la Munții Ural și câmpia europeană, acest clasament live enumeră cele mai reci {count} orașe ale țării, actualizate din oră în oră.",
     "leadEmpty": "Unde este cel mai frig în Rusia acum — în Siberia sau la Ural? De îndată ce sosesc datele, acest clasament live ordonează după temperatură orașe precum Iakutsk, Norilsk, Novosibirsk, Omsk și altele."
+  },
+  "cold-snap-south-korea": {
+    "title": "Val de frig în Coreea de Sud — clasament de temperaturi",
+    "label": "Coreea de Sud",
+    "metaTitle": "Val de frig în Coreea de Sud — cele mai reci orașe acum",
+    "metaDesc": "Anticiclonul siberian se revarsă peste nordul continental și peste Munții Taebaek: cele mai reci orașe din Coreea de Sud după temperatura aerului, refăcute în fiecare oră.",
+    "leadCity": "Cel mai rece loc din Coreea de Sud în acest moment este {city}, cu {value} °C. Iarna vine aici în ritmul samhan sa-on, aproximativ trei zile geroase și patru mai blânde, iar în nopțile cele mai aspre aerul rece se adună în văile Taebaek din Gangwon; cele {count} orașe listate aici își schimbă locurile la fiecare set de măsurători orare.",
+    "leadEmpty": "Până unde spre sud a împins astăzi aerul siberian? Când încep să sosească datele, acest clasament live ordonează după temperatură Chuncheon, Wonju, Uijeongbu, Paju și altele, de la cel mai rece în sus."
   },
   "cold-snap-sweden": {
     "title": "Val de frig în Suedia — temperaturi live",
@@ -327,6 +391,30 @@
     "leadCity": "Cel mai mare pericol de incendiu din Statele Unite chiar acum este la {city}, cu un scor de pericol de incendiu de {value}. Pe măsură ce căldura, vântul și uscăciunea se combină în California și în interiorul Vestului, acest clasament în timp real listează cele {count} cele mai periculoase locuri, actualizat din oră în oră.",
     "leadEmpty": "Unde este pericolul de incendiu cel mai mare în Statele Unite acum — California sau interiorul Vestului? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Los Angeles, Sacramento, Phoenix, Denver și altele după scorul de pericol de incendiu."
   },
+  "fog-germany": {
+    "title": "Ceață în Germania — clasament live al vizibilității",
+    "label": "Germania",
+    "metaTitle": "Ceață în Germania — cea mai scăzută vizibilitate acum",
+    "metaDesc": "Unde este Germania învăluită în ceață chiar acum: un clasament live al vizibilității, din câmpia Rinului Superior până în bazinul Dunării, cu localitatea cea mai cețoasă în frunte.",
+    "leadCity": "{city} are cea mai slabă vizibilitate din Germania în ora curentă, coborâtă până la {valueKm} km. Aerul rece se așază în câmpia Rinului Superior și în bazinul Dunării, în jurul orașelor Ulm și Regensburg, iar odată ce ceața înaltă de noiembrie, Hochnebel, se închide peste podișul prealpin, poate ține toată ziua; {count} localități sunt clasate aici și refăcute din oră în oră.",
+    "leadEmpty": "Unde își pierde Germania vederea mai întâi — în câmpia Rinului sau în bazinul Dunării, sub Ulm? Odată sosite măsurătorile de vizibilitate, acest clasament ordonează München, Köln, Freiburg, Regensburg și Bremen, începând cu cea mai cețoasă."
+  },
+  "fog-italy": {
+    "title": "Ceață în Italia — clasament live al vizibilității",
+    "label": "Italia",
+    "metaTitle": "Ceață în Italia — unde e cea mai densă în Câmpia Padului",
+    "metaDesc": "Un clasament live al vizibilității pentru Italia, unde ceața de iarnă din Câmpia Padului este destul de deasă cât să închidă autostrăzi: orașele, cu cel mai cețos în frunte, actualizate orar.",
+    "leadCity": "Nicăieri în Italia nu se vede mai puțin decât în {city} în acest moment, cu vizibilitatea coborâtă la {valueKm} km. Câmpia Padului ține aerul umed prins între Alpi și Apenini zile în șir, de la Torino prin Milano și Bologna până la lagunele venete, iar {count} orașe sunt clasate mai jos, reordonate din oră în oră.",
+    "leadEmpty": "Cât de adânc intră ceața în Câmpia Padului astăzi — până la Torino sau doar în Veneto? Când sosesc măsurătorile de vizibilitate, acest clasament așază Milano, Bologna, Torino, Veneția și Parma în ordine, cu cea mai densă ceață în frunte."
+  },
+  "fog-uk": {
+    "title": "Ceață în Regatul Unit — clasament live al vizibilității",
+    "label": "Regatul Unit",
+    "metaTitle": "Ceață în Regatul Unit — unde vizibilitatea e cea mai mică",
+    "metaDesc": "Clasament live al vizibilității pentru Regatul Unit: ce localități sunt acum învăluite în ceață, de la ceața de radiație din văi până la haarul Mării Nordului, reordonat din oră în oră.",
+    "leadCity": "Vizibilitatea a scăzut la {valueKm} km în {city}, cea mai mică din Regatul Unit în acest moment. Nopțile liniștite umplu mai întâi văile Tamisei, Severnului și Trentului, în timp ce haarul intră dinspre Marea Nordului pe coasta de est în orice anotimp; cele {count} locuri cu ceața cea mai deasă sunt listate mai jos, actualizate în fiecare oră.",
+    "leadEmpty": "Ceața este mai densă astăzi în văile râurilor sau haarul stă pe coasta de est? De îndată ce sosesc măsurătorile de vizibilitate, acest clasament ordonează Londra, Manchester, Bristol, York și Aberdeen, începând cu cel mai învăluit în ceață."
+  },
   "frost-germany": {
     "title": "Îngheț în Germania — clasament în timp real",
     "label": "Germania",
@@ -350,6 +438,14 @@
     "metaDesc": "Clasament în timp real al înghețului pentru Regatul Unit: unde minima nocturnă este cea mai scăzută chiar acum, dinspre văile scoțiene spre sud, actualizat din oră în oră.",
     "leadCity": "Cel mai puternic îngheț din Regatul Unit la noapte este la {city}, unde minima ajunge la {value} °C. De la văile scoțiene predispuse la îngheț până la adânciturile adăpostite din interior, acest clasament în timp real listează cele {count} cele mai reci locuri nocturne, actualizat din oră în oră.",
     "leadEmpty": "Unde este înghețul cel mai puternic în Regatul Unit la noapte — văile scoțiene sau interiorul Angliei? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Aviemore, Braemar, Shawbury, Benson și altele după minima nocturnă."
+  },
+  "heatwave-afghanistan": {
+    "title": "Căldură în Afganistan — clasament live al temperaturilor",
+    "label": "Afganistan",
+    "metaTitle": "Căldura în Afganistan — cele mai calde orașe, clasate orar",
+    "metaDesc": "Temperaturi live, oraș cu oraș, pentru Afganistan, care urmăresc cu cât o ia sudul de câmpie înaintea orașelor de munte pe parcursul după-amiezii, cu actualizări din oră în oră.",
+    "leadCity": "Cea mai ridicată valoare din Afganistan în ora curentă vine de la {city}, cu {value} °C. Căldura se strânge în deșerturile din sud — bazinul Helmand, Registanul, șesurile Sistanului, unde bate vântul de 120 de zile al verii — în timp ce Hindukușul rămâne mult mai răcoros. Tabelul celor {count} orașe este refăcut în fiecare oră.",
+    "leadEmpty": "Nimic de clasat până nu sosesc primele măsurători. Când o vor face, pagina aliniază Kandahar, Lashkargah, Herat, Jalalabad și Kabul după temperatura aerului din acel moment, cu cel mai fierbinte în capul listei."
   },
   "heatwave-albania": {
     "title": "Val de căldură în Albania — clasamentul temperaturilor",
@@ -391,6 +487,14 @@
     "leadCity": "{city} atinge {value} °C și devine chiar acum punctul cel mai fierbinte din Bahrain. Pe insula joasă din Golf, unde umiditatea face căldura și mai apăsătoare, acest clasament live urmărește cele mai calde {count} localități ale țării, actualizate din oră în oră.",
     "leadEmpty": "Cât de intensă e căldura din Bahrain în acest moment? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură Manama, Riffa, Muharraq și altele."
   },
+  "heatwave-bangladesh": {
+    "title": "Val de căldură în Bangladesh — temperaturi în timp real",
+    "label": "Bangladesh",
+    "metaTitle": "Val de căldură în Bangladesh — unde culminează căldura",
+    "metaDesc": "Clasament live al temperaturilor pentru Bangladesh: ce districte suportă ce e mai greu din acumularea premusonică înainte ca ploile să se rupă, actualizat în fiecare oră.",
+    "leadCity": "O singură valoare se ridică deasupra tuturor în Bangladesh în ora curentă: {value} °C în {city}. Căldura premusonică pune stăpânire mai întâi pe platoul Barind, unde solul roșu și tare de la vest de Padma se usucă cu săptămâni înaintea deltei și aruncă înapoi soarele de după-amiază; aceste {count} orașe își schimbă pozițiile la fiecare actualizare orară.",
+    "leadEmpty": "Cele mai aspre zile premusonice din Bangladesh se nasc în vest, nu în deltă. Acest clasament rămâne gol până sosesc primele temperaturi; când o fac, se deschide cu oricare dintre Rajshahi, Chuadanga, Jashore și Khulna este mai fierbinte."
+  },
   "heatwave-belgium": {
     "title": "Val de căldură în Belgia — temperaturi în timp real",
     "label": "Belgia",
@@ -430,6 +534,14 @@
     "metaDesc": "Clasamentul live al căldurii din Bulgaria: care orașe sunt cele mai fierbinți, din Câmpia Dunării până în văile de la sud de Stara Planina, resortat în fiecare oră.",
     "leadCity": "Peste toată Bulgaria, căldura atinge vârful la {city} — {value} °C. Cel mai greu se adună de-a lungul Mariței, în Câmpia Traciei Superioare, și în sud-vestul adăpostit de lângă Sandanski, unde aerul mediteranean urcă pe valea Strumei; urmează cele mai fierbinți {count} orașe ale țării, cu actualizări orare.",
     "leadEmpty": "Rareori se împarte uniform căldura bulgărească: câmpiile se coc, în timp ce orașele de munte rămân în urmă. Când sosesc primele măsurători, acest clasament va ordona după temperatură Plovdiv, Stara Zagora, Ruse, Haskovo și Sofia."
+  },
+  "heatwave-cambodia": {
+    "title": "Caniculă în Cambodgia — clasament live",
+    "label": "Cambodgia",
+    "metaTitle": "Caniculă în Cambodgia — clasament live al temperaturilor",
+    "metaDesc": "Un clasament live al căldurii pentru orașele de provincie și capitala Cambodgiei, care arată care dintre ele se coace cel mai tare acum, cu ordinea refăcută în fiecare oră.",
+    "leadCity": "Aprilie, ultima perioadă fără suflare de vânt înainte de ruperea musonului de sud-vest, este momentul în care Cambodgia se coace cel mai rău, iar în ora curentă {city} arată cea mai mare valoare, {value} °C. Câmpia inundabilă plată a lacului Tonlé Sap și șesurile Mekongului spre Kratié își păstrează căldura cel mai mult. Cele mai calde {count} orașe ale țării sunt ordonate din nou în fiecare oră.",
+    "leadEmpty": "Căldura apasă mai greu în jurul marelui lac sau pe câmpia din nord? Odată sosite primele măsurători, acest clasament așază Phnom Penh, Battambang, Siem Reap, Kampong Cham și Kratié în ordinea temperaturii din acel moment."
   },
   "heatwave-canada": {
     "title": "Val de căldură în Canada — temperaturi live",
@@ -502,6 +614,14 @@
     "metaDesc": "Clasament în timp real al căldurii din Grecia: cele mai fierbinți orașe, din câmpia Tesaliei până la insulele Mării Egee și Creta, ordonate după temperatură și actualizate din oră în oră.",
     "leadCity": "{city} se află chiar acum în fruntea clasamentului de căldură din Grecia, cu {value} °C. De la câmpia continentală a Tesaliei până la insulele Mării Egee și Creta, acest clasament live enumeră cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
     "leadEmpty": "Unde e mai cald acum în Grecia — în câmpiile din interior sau pe insulele Mării Egee? Odată sosite datele, acest clasament live ordonează după temperatură Atena, Salonic, Larisa și altele."
+  },
+  "heatwave-hong-kong": {
+    "title": "Val de căldură în Hong Kong — clasament live al căldurii",
+    "label": "Hong Kong",
+    "metaTitle": "Caniculă în Hong Kong — cele mai calde districte live",
+    "metaDesc": "Clasament live al temperaturilor pentru Hong Kong: care dintre Kowloon, Noile Teritorii și districtele periferice se încinge cel mai tare, cu o nouă ordine în fiecare oră.",
+    "leadCity": "Câțiva kilometri spre interior pot însemna aici două grade în plus: în timp ce briza dinspre portul Victoria ține malul jos, văile din spatele muntelui Tai Mo Shan continuă să urce. Această diferență pune {city} pe primul loc, cu {value} °C, iar cele {count} districte de aici sunt reordonate în fiecare oră.",
+    "leadEmpty": "Într-o zi caniculară, ce urcă mai sus — Noile Teritorii din interior sau străzile înghesuite din Kowloon? Odată sosite măsurătorile, acest clasament ordonează după temperatură Sha Tin, Yuen Long, Tai Po, Tsuen Wan și altele."
   },
   "heatwave-hungary": {
     "title": "Val de căldură în Ungaria — clasament live al căldurii",
@@ -591,6 +711,14 @@
     "leadCity": "Cu {value} °C, {city} deține chiar acum recordul de căldură din Luxemburg. De la valea adăpostită a Moselei până la capitală și platourile din Éislek, acest clasament live urmărește cele mai calde {count} localități ale Marelui Ducat, actualizate din oră în oră.",
     "leadEmpty": "Unde e mai cald acum în Luxemburg — în valea Moselei sau în capitală? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură Luxembourg, Esch-sur-Alzette, Differdange și altele."
   },
+  "heatwave-malaysia": {
+    "title": "Val de căldură în Malaysia — temperaturi în timp real",
+    "label": "Malaysia",
+    "metaTitle": "Căldura în Malaysia — cele mai calde orașe, clasate live",
+    "metaDesc": "Căldura din Malaysia atinge maximul la începutul după-amiezii și cedează de obicei sub o furtună — acest clasament orar arată ce oraș este cel mai sus înainte de ploaie.",
+    "leadCity": "Acalmia dintre musoni ține {city} la {value} °C, cea mai ridicată valoare din Malaysia în ora curentă. Cu vânturile slabe între cei doi musoni, căldura se adună deasupra câmpiei Kedah și de-a lungul văilor din Perak cu mult înaintea litoralului; cele {count} orașe primesc o nouă ordonare în fiecare oră.",
+    "leadEmpty": "Între musoni, unde culminează căldura din Malaysia — pe câmpiile din nord sau în orașele de pe râurile din interior? Odată sosite datele, acest clasament live va ordona după temperatură Alor Setar, Ipoh, Johor Bahru, Sibu și altele."
+  },
   "heatwave-malta": {
     "title": "Val de căldură în Malta — temperaturi live",
     "label": "Malta",
@@ -622,6 +750,14 @@
     "metaDesc": "Clasament în timp real al căldurii din Maroc: cele mai fierbinți orașe, de la coasta atlantică, peste Atlas, până în sudul saharian, ordonate după temperatură și actualizate din oră în oră.",
     "leadCity": "De la coasta atlantică, peste lanțurile Atlasului, până în sudul saharian, cel mai cald punct al Marocului este acum {city}, cu {value} °C. Acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
     "leadEmpty": "Unde e mai cald acum în Maroc — pe coasta atlantică sau în câmpiile presahariene? Odată sosite datele, acest clasament live ordonează după temperatură Marrakech, Casablanca, Fès și altele."
+  },
+  "heatwave-myanmar": {
+    "title": "Val de căldură în Myanmar — temperaturi în timp real",
+    "label": "Myanmar",
+    "metaTitle": "Val de căldură în Myanmar — orașele cele mai fierbinți",
+    "metaDesc": "Clasament live al temperaturilor pentru Myanmar: ce oraș este cel mai fierbinte în acest moment, cum stau orașele din interior față de deltă și totul reordonat în fiecare oră.",
+    "leadCity": "Zona aridă centrală, înșirată de-a lungul Irrawaddyului și ferită de mare de Munții Rakhine, suportă ce e mai aprig din căldura Myanmarului între martie și mai, iar {value} °C în {city} este vârful acesteia în ora curentă. Toate cele {count} orașe sunt listate aici, actualizate din oră în oră.",
+    "leadEmpty": "Mandalay, Monywa, Magway, Naypyidaw, Yangon: ordinea se schimbă permanent, iar până la sosirea primelor măsurători nu este nimic de ordonat. Când vor sosi, cel mai fierbinte oraș din Myanmar urcă în capul listei."
   },
   "heatwave-namibia": {
     "title": "Val de căldură în Namibia — temperaturi live",
@@ -751,6 +887,14 @@
     "leadCity": "Cel mai fierbinte loc din Africa de Sud în acest moment este {city}, cu {value} °C. De la Capul de Nord și lowveld-ul din Limpopo până la podișul Highveld, acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
     "leadEmpty": "Unde este cel mai cald în Africa de Sud acum — în Capul de Nord sau în lowveld-ul din Limpopo? De îndată ce sosesc datele, acest clasament live ordonează după temperatură orașe precum Johannesburg, Pretoria, Durban, Polokwane și altele."
   },
+  "heatwave-south-korea": {
+    "title": "Val de căldură în Coreea de Sud — temperaturi în timp real",
+    "label": "Coreea de Sud",
+    "metaTitle": "Val de căldură în Coreea de Sud — cele mai calde orașe",
+    "metaDesc": "Clasament live al temperaturilor din Coreea de Sud, unde arșița cea mai puternică se strânge în bazinul continental Daegu, nu pe litoral, actualizat din oră în oră.",
+    "leadCity": "{city} deschide clasamentul căldurii din Coreea de Sud, cu {value} °C. Căldura se acumulează în bazinul închis al orașului Daegu și pe văile Nakdongului din Yeongnam cu mult înainte să ajungă la litoralul deschis, iar acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, reordonate din oră în oră.",
+    "leadEmpty": "Unde lovește mai tare căldura din Coreea de Sud — în bazinul Daegu sau în sud-estul industrial? Odată sosite măsurătorile, acest clasament live ordonează după temperatura aerului Daegu, Gumi, Changwon, Ulsan și altele."
+  },
   "heatwave-spain": {
     "title": "Val de căldură în Spania — temperaturi în timp real",
     "label": "Spania",
@@ -759,6 +903,14 @@
     "leadCity": "Care e cel mai fierbinte oraș din Spania chiar acum? Este {city}, cu {value} °C. Din bazinul Guadalquivir al Andaluziei — printre cele mai toride colțuri ale Europei — până pe meseta centrală, acest clasament live enumeră cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
     "leadEmpty": "Unde e mai cald acum în Spania — în valea Guadalquivirului din Andaluzia sau pe platoul central? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură Sevilla, Córdoba, Madrid și altele."
   },
+  "heatwave-sri-lanka": {
+    "title": "Val de căldură în Sri Lanka — clasament de temperaturi",
+    "label": "Sri Lanka",
+    "metaTitle": "Val de căldură în Sri Lanka — cele mai calde orașe, orar",
+    "metaDesc": "Între musoni, căldura crește pe parcursul după-amiezii; pagina arată ce oraș din Sri Lanka este în frunte în orice moment, cu măsurători proaspete în fiecare oră.",
+    "leadCity": "Kachchanul, un vânt cald și uscat care se revarsă dinspre podișul central spre câmpiile din est, poate ridica un oraș de acolo peste toate celelalte de pe insulă. În ora curentă lider este {city}, cu {value} °C, înaintea zonei aride din nord și a ținutului din spatele orașului Hambantota; {count} orașe, ordonate din nou la fiecare oră fixă.",
+    "leadEmpty": "Ce este mai cald astăzi, peninsula Jaffna sau câmpiile din jurul orașului Anuradhapura? Odată sosite primele temperaturi, acest clasament live va așeza în ordine Jaffna, Anuradhapura, Vavuniya, Trincomalee și Hambantota, cu cel mai fierbinte în frunte."
+  },
   "heatwave-switzerland": {
     "title": "Val de căldură în Elveția — temperaturi în timp real",
     "label": "Elveția",
@@ -766,6 +918,14 @@
     "metaDesc": "Clasament în timp real al căldurii din Elveția: cele mai fierbinți orașe, din Ticino, la sud de Alpi, până în văile Ronului și Rinului, ordonate după temperatură și actualizate din oră în oră.",
     "leadCity": "La sud de Alpi, în Ticino scăldat de soare, dar și în văile Ronului și Rinului, {city} este acum cel mai cald oraș al Elveției, cu {value} °C. Acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
     "leadEmpty": "Unde e mai cald acum în Elveția — în Ticino, la sud de Alpi, sau în valea Ronului? Odată sosite datele, acest clasament live ordonează după temperatură Geneva, Zürich, Basel, Lugano și altele."
+  },
+  "heatwave-taiwan": {
+    "title": "Caniculă în Taiwan — clasament live al orașelor",
+    "label": "Taiwan",
+    "metaTitle": "Val de căldură în Taiwan — cele mai calde orașe ale insulei",
+    "metaDesc": "Clasament live al temperaturilor pentru Taiwan, de la căldura prinsă în bazinul Taipei până la vânturile de tip foehn care coboară pe versantul adăpostit al Munților Centrali.",
+    "leadCity": "Cu {value} °C, {city} este cel mai fierbinte oraș din Taiwan în ora curentă. Căldura se așază în bazinul Taipei fără să aibă pe unde să se scurgă, în timp ce vânturile de tip foehn care alunecă de pe Munții Centrali pot ridica și mai mult coasta de est, în jurul orașului Taitung; cele {count} orașe cele mai calde sunt reordonate din oră în oră.",
+    "leadEmpty": "Căldura din Taiwan culminează în bazinul Taipei sau pe coasta de est, adăpostită? De îndată ce sosesc observațiile, acest clasament live ordonează după temperatura aerului Taipei, New Taipei, Taoyuan, Taitung și altele."
   },
   "heatwave-thailand": {
     "title": "Val de căldură în Thailanda — temperaturi în timp real",
@@ -823,6 +983,22 @@
     "leadCity": "Cel mai fierbinte loc din SUA în acest moment este {city}, cu {value} °C. De la sud-vestul deșertic și Death Valley până la câmpiile sudice, acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
     "leadEmpty": "Unde este cel mai cald în SUA acum — în sud-vestul deșertic sau în câmpiile sudice? De îndată ce sosesc datele, acest clasament live ordonează după temperatură orașe precum Phoenix, Las Vegas, Dallas, Sacramento și altele."
   },
+  "heatwave-uzbekistan": {
+    "title": "Val de căldură în Uzbekistan — monitor live al căldurii",
+    "label": "Uzbekistan",
+    "metaTitle": "Val de căldură în Uzbekistan — unde este cel mai cald",
+    "metaDesc": "Clasament live al temperaturilor pentru Uzbekistan, de la nisipurile Kyzylkum până în valea Fergana, care arată ce oraș suportă ce e mai greu din căldură, actualizat la fiecare oră fixă.",
+    "leadCity": "Dintre cele {count} orașe din acest clasament, {city} este acum cel mai fierbinte, acolo unde aerul se află la {value} °C. Între nisipurile Kyzylkum, cursul inferior al Amu-Dariei și valea Fergana, înconjurată de munți, vara continentală uscată împrăștie valorile mult unele de altele. Măsurătorile fiecărei ore reașază întreaga listă.",
+    "leadEmpty": "Nisipul Kyzylkum, cursul inferior al Amu-Dariei la Nukus, valea Fergana înconjurată de munți: care dintre ele este cea mai fierbinte în acest moment? De la primele măsurători încolo, acest tabel ordonează Tașkent, Samarkand, Buhara, Namangan și Nukus, de sus în jos."
+  },
+  "heatwave-vietnam": {
+    "title": "Val de căldură în Vietnam — temperaturi în timp real",
+    "label": "Vietnam",
+    "metaTitle": "Val de căldură în Vietnam — cele mai calde orașe acum",
+    "metaDesc": "Clasament live al căldurii pentru Vietnam: ce orașe se încing cel mai tare când vântul gió Lào ajunge în provinciile central-nordice și în delta Fluviului Roșu, cu o nouă ordine în fiecare oră.",
+    "leadCity": "Vântul gió Lào ajunge întâi în provinciile central-nordice — un vânt laoțian care trece peste dealuri lăsându-și ploaia în urmă — iar de acolo căldura urcă spre delta Fluviului Roșu. {city} suportă acum ce e mai greu, cu {value} °C, primul dintre cele {count} orașe cele mai fierbinți de aici, o ordine care se schimbă la fiecare măsurătoare orară.",
+    "leadEmpty": "Delta Fluviului Roșu și coasta central-nordică ating rareori maximul în același timp. De îndată ce sosesc primele temperaturi, acest clasament live ordonează Hanoi, Hai Phong, Thanh Hoa, Vinh și altele, cu cel mai fierbinte oraș în frunte."
+  },
   "heatwave-zimbabwe": {
     "title": "Val de căldură în Zimbabwe — temperaturi live",
     "label": "Zimbabwe",
@@ -830,6 +1006,14 @@
     "metaDesc": "Clasament live al căldurii pentru Zimbabwe: cele mai fierbinți orașe, de la lowveld-ul din valea Zambezi până la podișul Highveld, ordonate după temperatură și actualizate din oră în oră.",
     "leadCity": "Cel mai fierbinte loc din Zimbabwe în acest moment este {city}, cu {value} °C. De la valea Zambezi și lowveld-ul sudic până la Highveld, acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
     "leadEmpty": "Unde este cel mai cald în Zimbabwe acum — în lowveld-ul Zambezi sau pe Highveld? De îndată ce sosesc datele, acest clasament live ordonează după temperatură orașe precum Harare, Bulawayo, Mutare și altele."
+  },
+  "heavy-rain-bangladesh": {
+    "title": "Ploi abundente în Bangladesh — clasament al precipitațiilor",
+    "label": "Bangladesh",
+    "metaTitle": "Ploi abundente în Bangladesh — cele mai ude orașe acum",
+    "metaDesc": "O prognoză imediată live a precipitațiilor din Bangladesh, pentru cine își potrivește drumul între averse, de la zonele haor din nord-est până la coasta golfului, cu actualizări orare.",
+    "leadCity": "{city} conduce clasamentul ploilor din Bangladesh, cu {value} mm așteptați în fereastra de prognoză imediată. Aerul musonic care se îngrămădește pe dealurile din Meghalaya ține zonele haor din Sylhet și coasta Chattogramului cele mai ploioase dintre toate, iar cele {count} orașe listate aici sunt reordonate în fiecare oră.",
+    "leadEmpty": "Vijeliile kalbaishakhi de primăvară și aversele musonice de vară pot cădea aproape oriunde în deltă. Odată completată prognoza imediată, acest clasament ordonează după precipitațiile așteptate Sylhet, Chattogram, Cox's Bazar, Barishal și altele."
   },
   "heavy-rain-brazil": {
     "title": "Ploi abundente în Brazilia — monitor live",
@@ -863,6 +1047,14 @@
     "leadCity": "Cea mai abundentă ploaie din Japonia în acest moment este în {city}, cu {value} mm în fereastra de prognoză imediată. Pe măsură ce frontul de ploaie baiu și taifunurile în trecere îmbibă arhipelagul, acest clasament live enumeră cele mai ploioase {count} orașe ale țării, actualizate din oră în oră.",
     "leadEmpty": "Unde plouă cel mai tare în Japonia acum — în Kyushu sau pe coasta Pacificului? De îndată ce sosesc datele, acest clasament live ordonează după cantitatea de precipitații orașe precum Tokyo, Osaka, Fukuoka, Kagoshima și altele."
   },
+  "heavy-rain-malaysia": {
+    "title": "Ploi abundente în Malaysia — clasament al precipitațiilor",
+    "label": "Malaysia",
+    "metaTitle": "Ploi abundente în Malaysia — cele mai ploioase orașe",
+    "metaDesc": "Clasament live al precipitațiilor pentru Malaysia, pentru cine urmărește aversele tengkujuh de pe coasta de est sau furtunile de după-amiază din Sarawak, reordonat din oră în oră.",
+    "leadCity": "Cele mai mari cantități de ploaie din Malaysia cad acum peste {city}, cu {value} mm așteptați în fereastra de prognoză imediată. De pe coasta Kelantanului, prinsă în musonul de nord-est, până la orașele de pe râurile din Sarawak, acest clasament live ordonează cele mai ploioase {count} orașe ale țării, actualizate în fiecare oră.",
+    "leadEmpty": "Ce parte a țării primește ploaia în acest moment — coasta de est îmbibată de tengkujuh sau malul îndepărtat al Mării Chinei de Sud? De îndată ce sosesc datele, acest clasament va ordona după precipitații Kuantan, Kota Bharu, Kuching, Sandakan și altele."
+  },
   "heavy-rain-philippines": {
     "title": "Ploi abundente în Filipine — monitor live",
     "label": "Filipine",
@@ -871,6 +1063,30 @@
     "leadCity": "Cea mai abundentă ploaie din Filipine în acest moment este în {city}, cu {value} mm în fereastra de prognoză imediată. Pe măsură ce musonul habagat și taifunurile în trecere îmbibă insulele, acest clasament live enumeră cele mai ploioase {count} orașe ale țării, actualizate din oră în oră.",
     "leadEmpty": "Unde plouă cel mai tare în Filipine acum — în Luzon sau în Visayas? De îndată ce sosesc datele, acest clasament live ordonează după cantitatea de precipitații orașe precum Manila, Baguio, Cebu, Davao și altele."
   },
+  "heavy-rain-singapore": {
+    "title": "Ploi abundente în Singapore — clasament live al ploii",
+    "label": "Singapore",
+    "metaTitle": "Ploi abundente în Singapore — cartierele cele mai ude",
+    "metaDesc": "Prognoză imediată a precipitațiilor pentru cartierele din Singapore: o verificare rapidă a zonelor prinse de aversă în timp ce restul insulei rămâne uscat, actualizată din oră în oră.",
+    "leadCity": "Ploaia din Singapore cade cel mai tare peste {city}, cu {value} mm în fereastra de prognoză imediată. O vijelie de Sumatra dinspre strâmtoarea Malacca, dinaintea zorilor, poate uda leoarcă un cartier și lăsa neatins cartierul vecin, așa că fiecare dintre cele {count} localități de aici este listată în ordine, cu actualizări din oră în oră.",
+    "leadEmpty": "Ploaia cade aici pe petice: peste bazinul central al insulei poate turna, în timp ce cartierele din est rămân uscate. Odată ce prognoza imediată livrează primele valori, acest clasament ordonează după precipitații Bukit Timah, Ang Mo Kio, Clementi, Changi și altele."
+  },
+  "heavy-rain-sri-lanka": {
+    "title": "Ploi abundente în Sri Lanka — monitor live al ploii",
+    "label": "Sri Lanka",
+    "metaTitle": "Ploi abundente în Sri Lanka — orașele cele mai ploioase",
+    "metaDesc": "Prognoză imediată live a precipitațiilor pentru Sri Lanka, pentru cine urmărește dacă zona umedă sau câmpiile din est primesc udătura mai serioasă, reordonată din oră în oră.",
+    "leadCity": "{city} primește acum cea mai puternică ploaie din Sri Lanka — {value} mm sunt așteptați acolo în următoarele două ore. Norii pot fi îngrămădiți pe dealurile din zona umedă, în spatele orașului Ratnapura, sau purtați de musonul de nord-est spre coasta Batticaloa; oricum ar fi, cele mai ploioase {count} orașe ale insulei își schimbă ordinea la fiecare prognoză imediată orară.",
+    "leadEmpty": "Cade ploaia insulei mai tare pe zona umedă din sud-vest sau peste câmpiile din est? Clasamentul se completează cu prima prognoză imediată: Colombo, Ratnapura, Galle, Kalutara și Matara, cu orașul cel mai plouat în frunte."
+  },
+  "heavy-rain-taiwan": {
+    "title": "Averse torențiale în Taiwan — monitor live al ploii",
+    "label": "Taiwan",
+    "metaTitle": "Averse în Taiwan — clasamentul live al ploii pe insulă",
+    "metaDesc": "Ploile meiyu, taifunurile de vară și musonul de nord-est, urmărite prin prognoza imediată pentru cele mai mari orașe din Taiwan, cu tabelul refăcut orar din date live.",
+    "leadCity": "Cea mai abundentă ploaie din Taiwan este deasupra orașului {city}, cu {value} mm așteptați în fereastra de prognoză imediată. Fie că vine din ploile meiyu de la începutul verii, dintr-un taifun în trecere sau din musonul de nord-est care îngrămădește norii pe dealurile din spatele câmpiei Lanyang, cele mai ploioase {count} orașe sunt actualizate la fiecare oră.",
+    "leadEmpty": "Keelung și câmpia Lanyang prind vremea cea mai ploioasă a insulei mai des decât oriunde altundeva. Odată sosite datele din prognoza imediată, acest tablou clasează Keelung, Yilan, Hualien, Pingtung și altele după ploaia așteptată."
+  },
   "heavy-rain-uk": {
     "title": "Ploi abundente în Regatul Unit — monitor live",
     "label": "Regatul Unit",
@@ -878,6 +1094,22 @@
     "metaDesc": "Clasament live al ploilor pentru Regatul Unit: unde fronturile atlantice varsă cea mai multă ploaie în acest moment, dinspre colinele vestice spre est, actualizat din oră în oră.",
     "leadCity": "Cea mai abundentă ploaie din Regatul Unit în acest moment este în {city}, cu {value} mm în fereastra de prognoză imediată. Pe măsură ce fronturile atlantice se îngrămădesc peste colinele vestice, acest clasament live enumeră cele mai ploioase {count} orașe ale țării, actualizate din oră în oră.",
     "leadEmpty": "Unde plouă cel mai tare în Regatul Unit acum — în colinele vestice sau în sud? De îndată ce sosesc datele, acest clasament live ordonează după cantitatea de precipitații orașe precum Cardiff, Manchester, Glasgow, Belfast și altele."
+  },
+  "heavy-rain-vietnam": {
+    "title": "Ploi abundente în Vietnam — clasament live al precipitațiilor",
+    "label": "Vietnam",
+    "metaTitle": "Ploi abundente în Vietnam — precipitații live, oraș cu oraș",
+    "metaDesc": "Clasament al ploilor din prognoza imediată pentru Vietnam, pentru cine urmărește coasta centrală, unde norii opriți de Munții Annamiți descarcă cele mai mari cantități din țară.",
+    "leadCity": "În {city} plouă acum cel mai tare, cu {value} mm anunțați de prognoza imediată pentru următoarele două ore. Pe coasta centrală, norii adunați în fața Munților Annamiți și canalizați prin pasul Hai Van pot inunda străzile într-o oră, așa că aceste {count} orașe sunt actualizate în fiecare oră.",
+    "leadEmpty": "Stă ploaia cea mai puternică deasupra pasului Hai Van sau mai la sud, pe coastă? Odată sosite datele din prognoza imediată, acest tablou live ordonează Hue, Da Nang, Quy Nhon, Nha Trang și altele după ploaia așteptată în următoarele două ore."
+  },
+  "mugginess-hong-kong": {
+    "title": "Zăpușeală în Hong Kong — clasament punct de rouă",
+    "label": "Hong Kong",
+    "metaTitle": "Zăpușeală în Hong Kong — districtele cu aerul cel mai greu",
+    "metaDesc": "Procentele de umiditate ascund acest lucru, punctul de rouă nu: clasamentul arată ce districte din Hong Kong duc acum cel mai greu aer, refăcut la fiecare oră fixă.",
+    "leadCity": "În {city} punctul de rouă a urcat la {value} °C, mai sus decât oriunde altundeva în teritoriu chiar acum. Vânturile de primăvară dinspre sud împing aerul cald al Mării Chinei de Sud peste un sol încă rece după iarnă, iar ceața se formează deasupra insulei Lantau și a estuarului Râului Perlelor cu săptămâni înainte ca musonul de vară să preia controlul; {count} districte, rescrise în fiecare oră.",
+    "leadEmpty": "Atât vânturile umede de sud ale primăverii, cât și musonul de vară lasă teritoriul lipicios zile în șir. Odată sosite primele măsurători, acest clasament ordonează după punctul de rouă Tsim Sha Tsui, Kwun Tong, Tuen Mun, Cheung Chau și altele."
   },
   "mugginess-india": {
     "title": "Zăpușeală în India — clasament umiditate în timp real",
@@ -895,6 +1127,30 @@
     "leadCity": "Cel mai zăpușitor loc din Japonia chiar acum este {city}, cu un punct de rouă de {value} °C. Pe parcursul verii japoneze lipicioase, acest clasament în timp real listează cele {count} orașe unde aerul este cel mai apăsător, actualizat din oră în oră.",
     "leadEmpty": "Unde este cea mai mare zăpușeală în Japonia acum — câmpia Kanto sau vestul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Tokyo, Osaka, Nagoya, Fukuoka și altele după punctul de rouă."
   },
+  "mugginess-singapore": {
+    "title": "Zăpușeală în Singapore — punctul de rouă în timp real",
+    "label": "Singapore",
+    "metaTitle": "Zăpușeală în Singapore — ce cartiere se simt cel mai rău",
+    "metaDesc": "Punctul de rouă din Singapore abia scade după lăsarea întunericului, așa că miezul nopții poate fi la fel de apăsător ca amiaza — cartierele insulei, clasate din oră în oră.",
+    "leadCity": "Strâmtorile fac toată treaba aici: apa caldă din strâmtoarea Johor la nord și din strâmtoarea Singapore la sud menține aerul încărcat în orice anotimp, iar în ora curentă {city} se simte cel mai apăsător dintre toate, cu un punct de rouă de {value} °C — toate cele {count} cartiere și zone de planificare sunt reclasate în fiecare oră.",
+    "leadEmpty": "Chiar și pe o insulă atât de mică, un cartier apasă întotdeauna mai greu decât restul. În clipa în care încep să sosească valorile punctului de rouă, Woodlands, Yishun, Tampines, Jurong West și altele își ocupă locurile aici, cu cea mai mare zăpușeală în frunte."
+  },
+  "mugginess-south-korea": {
+    "title": "Zăpușeală în Coreea de Sud — clasament punct de rouă",
+    "label": "Coreea de Sud",
+    "metaTitle": "Zăpușeală în Coreea de Sud — unde aerul apasă cel mai tare",
+    "metaDesc": "Clasament după punctul de rouă pentru săptămânile de jangma, când coasta de sud și insula Jeju nu se mai răcoresc noaptea, iar aerul marin devine greu — reordonat din oră în oră.",
+    "leadCity": "Zăpușeala din Coreea de Sud atinge maximul în {city}, cu un punct de rouă de {value} °C. Cât timp frontul jangma stagnează deasupra coastei de sud, aerul marin cald ține nopțile înăbușitoare de la Jeju până la Marea de Sud, iar acest clasament live ordonează cele {count} orașe cele mai apăsătoare, cu actualizări din oră în oră.",
+    "leadEmpty": "În perioada jangma, nopțile abia dacă se răcoresc pe coasta de sud. Odată ce sosesc măsurătorile, acest clasament live ordonează după punctul de rouă Busan, Yeosu, Mokpo, Jeju și altele, cu aerul cel mai greu în frunte."
+  },
+  "mugginess-taiwan": {
+    "title": "Aer lipicios în Taiwan — monitor live al punctului de rouă",
+    "label": "Taiwan",
+    "metaTitle": "Aer lipicios în Taiwan — unde punctul de rouă e cel mai mare",
+    "metaDesc": "Clasament după punctul de rouă pentru Taiwan, care arată ce orașe devin înăbușitoare primele: de obicei câmpia Chianan și coasta caldă de sud-vest, spre Kaohsiung.",
+    "leadCity": "Cel mai apăsător aer de pe insulă este în {city}, unde punctul de rouă ajunge la {value} °C. La sud de Tropicul Racului, apa caldă din strâmtoarea Taiwan menține câmpia Chianan încărcată de umezeală, iar o valoare peste 24 °C este ceea ce majoritatea oamenilor numesc înăbușitor; {count} orașe, recalculate în fiecare oră.",
+    "leadEmpty": "Ce colț al Taiwanului se simte cel mai înăbușitor în această seară — câmpia Chianan sau bazinul Taichung? Odată ce sosesc valorile punctului de rouă, acest clasament live ordonează Kaohsiung, Tainan, Chiayi, Taichung și altele după cât de greu este aerul."
+  },
   "mugginess-thailand": {
     "title": "Zăpușeală în Thailanda — clasament umiditate în timp real",
     "label": "Thailanda",
@@ -910,6 +1166,14 @@
     "metaDesc": "Clasament în timp real al zăpușelii pentru Statele Unite: unde aerul se simte cel mai apăsător chiar acum, după punctul de rouă, dinspre coasta Golfului spre interior, actualizat din oră în oră.",
     "leadCity": "Cel mai zăpușitor loc din Statele Unite chiar acum este {city}, cu un punct de rouă de {value} °C. De la coasta Golfului până la Midwestul umed, acest clasament în timp real listează cele {count} orașe unde aerul este cel mai apăsător, actualizat din oră în oră.",
     "leadEmpty": "Unde este cea mai mare zăpușeală în Statele Unite acum — coasta Golfului sau Midwestul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Houston, New Orleans, Miami, Chicago și altele după punctul de rouă."
+  },
+  "mugginess-vietnam": {
+    "title": "Zăpușeală în Vietnam — clasament punct de rouă",
+    "label": "Vietnam",
+    "metaTitle": "Zăpușeală în Vietnam — punctul de rouă în sudul țării",
+    "metaDesc": "Clasament după punctul de rouă pentru Vietnam: delta Mekongului și coasta dinspre Golful Thailandei rețin de obicei cel mai greu aer, iar pagina arată unde se află el acum.",
+    "leadCity": "Aerul nu apasă nicăieri în Vietnam mai greu decât în {city} chiar acum, cu un punct de rouă de {value} °C. Odată ce musonul de sud-vest aduce aerul din Golful Thailandei peste delta Mekongului, orice valoare peste 24 °C se simte înăbușitoare, nu doar caldă, așa că acest clasament al celor {count} orașe se actualizează din oră în oră.",
+    "leadEmpty": "Cât de dens este aerul deasupra deltei Mekongului în această după-amiază? Când sosesc primele valori ale punctului de rouă, acest clasament live așază Ho Chi Minh, Bien Hoa, Can Tho, Ca Mau și altele în ordinea zăpușelii resimțite."
   },
   "pollen-belgium": {
     "title": "Polen în Belgia — clasament live al concentrațiilor",

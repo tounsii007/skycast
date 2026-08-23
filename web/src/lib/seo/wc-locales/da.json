@@ -1,4 +1,12 @@
 {
+  "air-quality-bangladesh": {
+    "title": "Luftkvalitet i Bangladesh — live-AQI-rangliste",
+    "label": "Bangladesh",
+    "metaTitle": "Luftkvalitet i Bangladesh — amerikansk AQI by for by",
+    "metaDesc": "En live-rangliste over amerikansk AQI for Bangladesh til alle, der skal afgøre, om masken skal på eller vinduerne holdes lukkede i tørtidens smog, opdateret hver time.",
+    "leadCity": "Lige nu findes den værste luft i Bangladesh over {city} med en amerikansk AQI på {value}. Røg fra teglværkerne omkring Dhaka og tørtidens stille, kølige nætter, der holder den nede ved jorden, driver vintertoppene; listen over {count} byer bygges om en gang i timen.",
+    "leadEmpty": "Tørtidens inversioner kan holde røgen over Buriganga i dagevis, før en vind rydder den væk. Når målingerne ankommer, sorterer denne rangliste Dhaka, Narayanganj, Gazipur, Rangpur og flere efter amerikansk AQI."
+  },
   "air-quality-bosnia-herzegovina": {
     "title": "Luftkvalitet i Bosnien-Hercegovina — live-AQI",
     "label": "Bosnien-Hercegovina",
@@ -55,6 +63,14 @@
     "leadCity": "Lige nu findes den værste luft i Iran i {city} med en amerikansk AQI på {value}. Fra Teheran-bassinet til industribyerne oplister denne live-rangliste landets {count} mest forurenede byer, opdateret hver time.",
     "leadEmpty": "Hvor er Irans luft værst lige nu — i Teheran-bassinet eller andetsteds? Så snart målingerne ankommer, sorterer denne live-rangliste Teheran, Ahvaz, Isfahan, Karaj og flere efter amerikansk AQI."
   },
+  "air-quality-malaysia": {
+    "title": "Luftkvalitet i Malaysia — live-AQI-rangliste",
+    "label": "Malaysia",
+    "metaTitle": "Luftkvalitet i Malaysia — den værste luft time for time",
+    "metaDesc": "En live-rangliste over amerikansk AQI for malaysiske byer til astmatikere, forældre og alle, der vejer udendørsplaner op, når røgdis-sæsonen sætter ind, opdateret hver time.",
+    "leadCity": "{city} står øverst på Malaysias luftkvalitetsrangliste med en amerikansk AQI på {value}. Røg fra tørve- og skovbrande, båret ind med sydvestmonsunen, kan ligge over Klang-dalen i dagevis, og denne live-tabel oplister de {count} byer med den værste luft, med en ny orden hver hele time.",
+    "leadEmpty": "Hvor er Malaysias luft værst i dag — på den industrielle vestkyst eller i byerne i det nordlige Borneo? Når de første målinger ankommer, rangordner denne live-tabel Kuala Lumpur, Petaling Jaya, Malacca, Miri og flere efter amerikansk AQI."
+  },
   "air-quality-mexico": {
     "title": "Luftkvalitet i Mexico — live-AQI-rangliste",
     "label": "Mexico",
@@ -62,6 +78,22 @@
     "metaDesc": "Live-luftkvalitetsrangliste for Mexico: byerne med den værste luft lige nu målt på amerikansk AQI, fra Mexicodalen til det industrielle Bajío, opdateret hver time.",
     "leadCity": "Lige nu er den værste luft i Mexico i {city} med en amerikansk AQI på {value}. Fra den højtliggende Mexicodal til det industrielle Bajío oplister denne live-rangliste landets {count} mest forurenede byer, opdateret hver time.",
     "leadEmpty": "Hvor er luften værst i Mexico lige nu — i Mexicodalen eller i Bajío? Så snart målingerne ankommer, sorterer denne live-rangliste Mexico City, Toluca, Guadalajara, Monterrey og flere efter amerikansk AQI."
+  },
+  "air-quality-mongolia": {
+    "title": "Luftforurening i Mongoliet — live-AQI-rangliste",
+    "label": "Mongoliet",
+    "metaTitle": "Luftforurening i Mongoliet — den værste luft lige nu",
+    "metaDesc": "Live-rangliste over amerikansk AQI for Mongoliet, hvor kulrøg fra ger-kvartererne i Ulan Bator driver vinterens toppe i fine partikler, med en ny orden hver time.",
+    "leadCity": "Røgen har skubbet {city} op i toppen af Mongoliets luftkvalitetsrangliste med en amerikansk AQI på {value}. Gennem den lange vinter fylder kul brændt til varme i ger-kvartererne Tuul-dalen, og den stillestående luft under Bogd Khan Uul giver den ingen steder at gøre af sig; de {count} mest forurenede byer rangordnes på ny hver time.",
+    "leadEmpty": "Hvordan står røgen over Ulan Bator i forhold til luften ude i Gobis byer? Når de første målinger lander, sorterer denne live-rangliste Ulan Bator, Zuunmod, Bayankhongor, Khovd og Sainshand efter amerikansk AQI."
+  },
+  "air-quality-nepal": {
+    "title": "Luftkvalitet i Nepal — live-AQI-rangliste",
+    "label": "Nepal",
+    "metaTitle": "Luftkvalitet i Nepal — hvor luften er værst live",
+    "metaDesc": "Nepals luft er værst fra sent efterår til forår, hvor ingen regn renser Kathmandu-dalen; de hårdest ramte byer rangordnes her, tjekket igen hver time.",
+    "leadCity": "En amerikansk AQI på {value} sætter {city} i spidsen for Nepals forureningsrangliste. Skorstenene fra teglværkerne på dalbunden, trafikken lukket inde af bjergene omkring Kathmandu og tørtidens brande i mellembjergene nærer alle disen, og denne live-rangliste rummer de {count} hårdest ramte byer, opdateret hver time.",
+    "leadEmpty": "Ligger Nepals snavsede luft inde i Kathmandu-gryden eller nede på sletterne ved grænsen? Kathmandu, Lalitpur, Bharatpur, Birgunj og Biratnagar går ind i tabellen efter amerikansk AQI, så snart deres sensorer melder ind."
   },
   "air-quality-north-macedonia": {
     "title": "Luftkvalitet i Nordmakedonien — live-AQI",
@@ -94,6 +126,14 @@
     "metaDesc": "Serbiens smog sat på rangliste: kul- og brændefyring, inversioner i dalene og brunkulsbæltet i Kolubara presser den amerikanske AQI højest her, sorteret om hver time.",
     "leadCity": "Den mest forurenede luft i Serbien hænger lige nu over {city} med en amerikansk AQI på {value}. Brændeovne i hjemmene, trafikken gennem Beograd og kraftværkerne i Kolubara-bassinet føder alle disen, og på stille vinternætter holder Timok- og Zapadna Morava-dalene den tæt ved jorden. De {count} byer nedenfor rangordnes på ny hver time.",
     "leadEmpty": "Beograd, Valjevo, Užice, Bor og Pančevo skiftes til at stå øverst i Serbiens forureningstabel, ikke mindst på vindstille nætter i fyringssæsonen. Når de første målinger lander, ordner denne side dem efter amerikansk AQI."
+  },
+  "air-quality-south-korea": {
+    "title": "Luftkvalitet i Sydkorea — live-AQI-rangliste",
+    "label": "Sydkorea",
+    "metaTitle": "Luftkvalitet i Sydkorea — hvor støvet er værst nu",
+    "metaDesc": "For enhver, der tjekker luften, inden turen går ud i Sydkorea: en rangliste over amerikansk AQI anført af gult støv og grænseoverskridende partikelstøv, ny hver time.",
+    "leadCity": "Med en amerikansk AQI på {value} er der ingen by i Sydkorea, der indånder værre luft end {city}. Forårets gule støv fra Gobi og det fine partikelstøv, der føres ind over kysten mod Det Gule Hav, lander her først, og de {count} byer med den værste luft opdateres hver time.",
+    "leadEmpty": "Trækker hovedstadsregionen eller kysten mod Det Gule Hav det værste i dag? Så snart målingerne ankommer, sorterer denne live-rangliste Seoul, Incheon, Suwon, Pyeongtaek og flere efter amerikansk AQI."
   },
   "air-quality-thailand": {
     "title": "Luftkvalitet i Thailand — live-AQI-rangliste",
@@ -175,6 +215,22 @@
     "leadCity": "Kulden er dybest i {city} netop nu: {value} °C. Frosten samler sig først i Dzūkijas læfyldte lavninger og langs den midterste Nemunas, hvor klare nætter dræner varmen bort, mens Den Kuriske Landtange og kysten mod vest som regel holder sig et par grader mildere. Alle {count} byer er med på listen, og tabellen bygges op på ny hver time.",
     "leadEmpty": "Det indre Litauen eller kysten ved Østersøen — hvor er kulden skarpest i denne time? Så snart de første målinger lander, sorterer denne live-rangliste Vilnius, Kaunas, Utena, Alytus og Klaipėda fra den laveste temperatur og opefter."
   },
+  "cold-snap-mongolia": {
+    "title": "Streng kulde i Mongoliet — live-temperaturrangliste",
+    "label": "Mongoliet",
+    "metaTitle": "Kuldebølge i Mongoliet — de koldeste byer live",
+    "metaDesc": "Live-temperaturrangliste for Mongoliet: når det sibiriske højtryk lægger sig, bliver Khangais bassiner og Uvs-lavlandet koldest af alle, opdateret hver time.",
+    "leadCity": "Mongoliets kulde er dybest i {city} med {value} °C. Når først det sibiriske højtryk lægger sig over landet, samler luften sig i Khangais bassiner og langs Kherlen, og en vinter så hård kan tippe over i en dzud for hyrderne på steppen; denne live-rangliste oplister de {count} koldeste byer og opdateres hver hele time.",
+    "leadEmpty": "Hvor dybt er temperaturen faldet i de nordlige bassiner, og er Ulaangom koldere end den østlige steppe? Når målingerne ankommer, ordner denne live-rangliste Ulaangom, Mörön, Choibalsan, Darkhan og Erdenet fra den koldeste og opefter."
+  },
+  "cold-snap-nepal": {
+    "title": "Kuldebølge i Nepal — live-temperaturer",
+    "label": "Nepal",
+    "metaTitle": "Kuldebølge i Nepal — de koldeste byer time for time",
+    "metaDesc": "December og januar bringer Nepals skarpeste kulde, og sletterne kan vise lige så lave tal som bjergbyerne; denne side holder byerne i orden med en opdatering hver time.",
+    "leadCity": "To ting driver Nepals koldeste timer: tåge, der lægger sig over Terai omkring Janakpur og Nepalgunj og nægter at lette, og kold luft, der glider ned fra Karnali-højlandet natten igennem. Tilsammen har de {city} på {value} °C, først af de {count} byer på ranglisten, sorteret om hver time.",
+    "leadEmpty": "Kommer den laveste aflæsning fra det tågeindhyllede Terai eller fra de vestlige bjerge? Så snart data ankommer, placerer denne live-rangliste Nepalgunj, Janakpur, Butwal, Dhangadhi og Pokhara i rækkefølge med den koldeste by først."
+  },
   "cold-snap-norway": {
     "title": "Kuldebølge i Norge — live-temperaturer",
     "label": "Norge",
@@ -190,6 +246,14 @@
     "metaDesc": "Live-kulderanglisten for Rusland: de koldeste byer fra Sibirien til Ural, sorteret efter temperatur og opdateret hver time.",
     "leadCity": "Koldest i Rusland lige nu er {city} med {value} °C. Fra det sibiriske indland til Ural og den europæiske slette samler denne live-rangliste landets {count} koldeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er der koldest i Rusland lige nu — i Sibirien eller ved Ural? Så snart målingerne kommer ind, sorterer denne live-rangliste Jakutsk, Norilsk, Novosibirsk, Omsk og flere efter temperatur."
+  },
+  "cold-snap-south-korea": {
+    "title": "Kuldebølge i Sydkorea — live-temperaturrangliste",
+    "label": "Sydkorea",
+    "metaTitle": "Kuldebølge i Sydkorea — de koldeste byer lige nu",
+    "metaDesc": "Følg det sibiriske højtryk, når det vælter ind over det nordlige indland og Taebaek-bjergene: Sydkoreas koldeste byer efter lufttemperatur, bygget om hver time.",
+    "leadCity": "Netop nu er der ingen steder i Sydkorea koldere end {city} med {value} °C. Vinteren kommer her i samhan sa-on-rytmen med omtrent tre kolde dage og fire mildere, og på de skarpeste nætter samler luften sig i Taebaek-dalene i Gangwon; de {count} byer på listen bytter plads, efterhånden som hver times målinger lander.",
+    "leadEmpty": "Hvor meget er den sibiriske luft rykket sydpå i dag? Når målingerne begynder at komme ind, sorterer denne live-rangliste Chuncheon, Wonju, Uijeongbu, Paju og flere efter temperatur med den koldeste først."
   },
   "cold-snap-sweden": {
     "title": "Kuldebølge i Sverige — live-temperaturer",
@@ -327,6 +391,30 @@
     "leadCity": "Den højeste brandfare i USA lige nu er ved {city} med en brandvejrsscore på {value}. Når hede, vind og tørke spiller sammen i Californien og det indre Vesten, oplister denne live-rangliste de {count} farligste steder, opdateret hver time.",
     "leadEmpty": "Hvor er brandfaren størst i USA lige nu — i Californien eller det indre Vesten? Så snart målingerne ankommer, sorterer denne live-rangliste Los Angeles, Sacramento, Phoenix, Denver og flere efter brandvejrsscore."
   },
+  "fog-germany": {
+    "title": "Tåge i Tyskland — live-sigtbarhedsrangliste",
+    "label": "Tyskland",
+    "metaTitle": "Tåge i Tyskland — den dårligste sigtbarhed lige nu",
+    "metaDesc": "Hvor Tyskland ligger i tæt tåge lige nu: en live-sigtbarhedsrangliste fra den øvre Rhinslette til Donaubækkenet, med den tågeste by holdt øverst.",
+    "leadCity": "{city} har den dårligste sigtbarhed i Tyskland denne time, helt nede på {valueKm} km. Kold luft lægger sig på den øvre Rhinslette og i Donaubækkenet omkring Ulm og Regensburg, og når novembers Hochnebel først lukker sig over Alpeforlandet, kan den holde hele dagen; {count} steder rangordnes her og bygges om hver time.",
+    "leadEmpty": "Hvor mister Tyskland først udsigten — på Rhinsletten eller i Donaubækkenet neden for Ulm? Når sigtbarhedsmålingerne ankommer, sorterer denne rangliste München, Köln, Freiburg, Regensburg og Bremen fra den tætteste tåge og op."
+  },
+  "fog-italy": {
+    "title": "Tåge i Italien — live-sigtbarhedsrangliste",
+    "label": "Italien",
+    "metaTitle": "Tåge i Italien — hvor Posletten er tættest",
+    "metaDesc": "En live-sigtbarhedsrangliste for Italien, hvor Poslettens vintertåge er tæt nok til at lukke motorveje: byerne ordnet med den tågeste først, opdateret hver time.",
+    "leadCity": "Ingen steder i Italien kan man se mindre end i {city} i øjeblikket, hvor sigtbarheden er nede på {valueKm} km. Posletten fanger den fugtige luft mellem Alperne og Apenninerne i dagevis, fra Torino over Milano og Bologna til lagunerne i Veneto, og {count} byer rangordnes nedenfor, sorteret på ny hver time.",
+    "leadEmpty": "Hvor langt ind i Posletten når tågen i dag — helt til Torino eller kun til Veneto? Når sigtbarhedsmålingerne lander, placerer denne rangliste Milano, Bologna, Torino, Venedig og Parma i rækkefølge med den tætteste tåge først."
+  },
+  "fog-uk": {
+    "title": "Tåge i Storbritannien — live-sigtbarhedsrangliste",
+    "label": "Storbritannien",
+    "metaTitle": "Tåge i Storbritannien — hvor sigten er dårligst",
+    "metaDesc": "Live-sigtbarhedsrangliste for Storbritannien: hvilke byer der ligger i tæt tåge lige nu, fra dalenes strålingståge til havgusen fra Nordsøen, sorteret hver time.",
+    "leadCity": "Sigtbarheden er faldet til {valueKm} km i {city}, den laveste nogen steder i Storbritannien lige nu. Stille nætter fylder først dalene ved Themsen, Severn og Trent, mens haar, havgusen fra Nordsøen, ruller ind over østkysten uanset årstid; de {count} mest tågede steder står på listen nedenfor, opdateret hver time.",
+    "leadEmpty": "Er tågen tættest i floddalene i dag, eller ligger havgusen på østkysten? Så snart sigtbarhedsmålingerne kommer ind, ordner denne rangliste London, Manchester, Bristol, York og Aberdeen fra den tætteste tåge og op."
+  },
   "frost-germany": {
     "title": "Frost i Tyskland — live-rangliste",
     "label": "Tyskland",
@@ -350,6 +438,14 @@
     "metaDesc": "Live-frostrangliste for Storbritannien: hvor nattetemperaturen er lavest lige nu, fra de skotske dale og sydpå, opdateret hver time.",
     "leadCity": "Den hårdeste frost i Storbritannien i nat er ved {city}, hvor temperaturen falder til {value} °C. Fra de frostudsatte skotske dale til beskyttede lavninger i indlandet oplister denne live-rangliste de {count} koldeste steder om natten, opdateret hver time.",
     "leadEmpty": "Hvor er frosten hårdest i Storbritannien i nat — i de skotske dale eller i det indre England? Så snart målingerne ankommer, sorterer denne live-rangliste Aviemore, Braemar, Shawbury, Benson og flere efter nattens minimum."
+  },
+  "heatwave-afghanistan": {
+    "title": "Varme i Afghanistan — live-temperaturrangliste",
+    "label": "Afghanistan",
+    "metaTitle": "Varme i Afghanistan — hedeste byer rangordnet hver time",
+    "metaDesc": "Live-temperaturer by for by i Afghanistan, der følger, hvor langt det lave syd løber foran bjergbyerne gennem eftermiddagen, med opdatering hver time.",
+    "leadCity": "Afghanistans hedeste aflæsning denne time kommer fra {city} med {value} °C. Varmen samler sig i ørkenerne mod syd — Helmand-bassinet, Registan og Sistan-fladerne, hvor sommerens 120-dages-vind blæser — mens Hindukush forbliver langt køligere. Tabellen over {count} byer bygges om hver time.",
+    "leadEmpty": "Der er intet at rangordne, før de første målinger kommer ind. Når de gør, stiller denne side Kandahar, Lashkargah, Herat, Jalalabad og Kabul op efter den aktuelle lufttemperatur med den hedeste øverst."
   },
   "heatwave-albania": {
     "title": "Hedebølge i Albanien — live-temperaturrangliste",
@@ -391,6 +487,14 @@
     "leadCity": "På øen Bahrain topper {city} netop nu med {value} °C. Hen over den lave golfø — hvor fugtigheden får heden til at bide hårdere — oplister denne live-rangliste landets {count} varmeste byer, opdateret hver time.",
     "leadEmpty": "Hvor intens er Bahrains hede lige nu? Så snart målingerne foreligger, sorterer denne live-rangliste Manama, Riffa, Muharraq og flere efter temperatur."
   },
+  "heatwave-bangladesh": {
+    "title": "Hedebølge i Bangladesh — live-temperaturer",
+    "label": "Bangladesh",
+    "metaTitle": "Hedebølge i Bangladesh — hvor varmen topper live",
+    "metaDesc": "Live-temperaturrangliste for Bangladesh: hvilke distrikter der tager det værste af opbygningen før monsunen, inden regnen bryder igennem, opdateret hver time.",
+    "leadCity": "Én aflæsning rager op over de andre i Bangladesh denne time: {value} °C i {city}. Varmen før monsunen får først fat på Barind-plateauet, hvor den hårde røde jord vest for Padma tørrer ud uger før deltaet og kaster eftermiddagssolen lige tilbage; disse {count} byer flytter position ved hver times opdatering.",
+    "leadEmpty": "Bangladeshs hårdeste dage før monsunen skabes i vest, ikke i deltaet. Denne rangliste står tom, indtil de første temperaturer kommer igennem; når de gør, åbner den med den af Rajshahi, Chuadanga, Jashore og Khulna, der er hedest."
+  },
   "heatwave-belgium": {
     "title": "Hedebølge i Belgien — live-temperaturer",
     "label": "Belgien",
@@ -430,6 +534,14 @@
     "metaDesc": "Bulgariens live-varmerangliste: hvilke byer der er hedest, fra Donausletten til dalene syd for Balkanbjergene, sorteret på ny hver time.",
     "leadCity": "På tværs af Bulgarien topper varmen i {city} — {value} °C. Den dybeste varme samler sig som regel langs Maritsa i Det Øvre Thrakiske Lavland og i det læfyldte sydvest ved Sandanski, hvor middelhavsluft arbejder sig op gennem Strumadalen; landets {count} hedeste byer følger her, opdateret hver time.",
     "leadEmpty": "Den bulgarske varme fordeler sig sjældent jævnt: sletterne bager, mens byerne oppe i bjergene holder igen. Når de første målinger kommer ind, ordner denne rangliste Plovdiv, Stara Zagora, Ruse, Haskovo og Sofia efter temperatur."
+  },
+  "heatwave-cambodia": {
+    "title": "Ekstrem varme i Cambodja — live-rangliste",
+    "label": "Cambodja",
+    "metaTitle": "Ekstrem varme i Cambodja — live-temperaturrangliste",
+    "metaDesc": "En live-varmerangliste for Cambodjas provinsbyer og hovedstaden, der viser, hvilken af dem der bager hårdest lige nu, med en orden der tegnes om hver time.",
+    "leadCity": "April er det sidste lumre stræk, før sydvestmonsunen bryder igennem, og det er da Cambodja bager hårdest; denne time står {city} højest med {value} °C. Den flade flodslette omkring Tonle Sap og Mekong-lavlandet mod Kratie holder længst på varmen. Landets {count} varmeste byer sorteres forfra hver time.",
+    "leadEmpty": "Samler varmen sig omkring den store sø eller ude på den nordlige slette? Når de første målinger ankommer, placerer denne rangliste Phnom Penh, Battambang, Siem Reap, Kampong Cham og Kratie efter, hvor varme de er i det øjeblik."
   },
   "heatwave-canada": {
     "title": "Hedebølge i Canada — live-temperaturer",
@@ -502,6 +614,14 @@
     "metaDesc": "Live-varmeranglisten for Grækenland: de hedeste byer fra Thessaliens slette til De Ægæiske Øer og Kreta, sorteret efter temperatur og opdateret hver time.",
     "leadCity": "Øverst i Grækenlands varme står lige nu {city} med {value} °C. Fra Thessaliens indlandsslette til De Ægæiske Øer og Kreta oplister denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er der varmest i Grækenland lige nu — indlandssletterne eller De Ægæiske Øer? Når målingerne ankommer, sorterer denne live-rangliste Athen, Thessaloniki, Larissa og flere efter temperatur."
+  },
+  "heatwave-hong-kong": {
+    "title": "Hedebølge i Hongkong — live-varmerangliste",
+    "label": "Hongkong",
+    "metaTitle": "Hedebølge i Hongkong — de hedeste distrikter live",
+    "metaDesc": "Live-temperaturrangliste for Hongkong: hvilke af Kowloon, New Territories og de ydre distrikter der bliver hedest, med en ny orden hver time.",
+    "leadCity": "Et par kilometer ind i landet kan her være et par grader værd: mens havbrisen fra Victoria Harbour holder havnefronten nede, bliver dalene bag Tai Mo Shan ved med at stige. Det spring har {city} øverst med {value} °C, og de {count} distrikter her sættes i orden igen hver time.",
+    "leadEmpty": "Hvilken del af territoriet stiger højest på en varm dag — New Territories inde i landet eller Kowloons tætpakkede gader? Når målingerne ankommer, sorterer denne rangliste Sha Tin, Yuen Long, Tai Po, Tsuen Wan og flere efter temperatur."
   },
   "heatwave-hungary": {
     "title": "Hedebølge i Ungarn — live-varmerangliste",
@@ -591,6 +711,14 @@
     "leadCity": "I Luxembourg er {city} lige nu varmest med {value} °C. Fra den læfyldte Moseldal til hovedstaden og Éisleks højland oplister denne live-rangliste storhertugdømmets {count} varmeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er der varmest i Luxembourg lige nu — Moseldalen eller hovedstaden? Når målingerne ankommer, sorterer denne live-rangliste Luxembourg by, Esch-sur-Alzette, Differdange og flere efter temperatur."
   },
+  "heatwave-malaysia": {
+    "title": "Hedebølge i Malaysia — live-temperaturer",
+    "label": "Malaysia",
+    "metaTitle": "Varme i Malaysia — de hedeste byer rangordnet live",
+    "metaDesc": "Malaysias varme topper tidligt på eftermiddagen og brydes som regel af et tordenvejr — denne timerangliste viser, hvilken by der ligger højest før regnen.",
+    "leadCity": "I mellemmonsunens stille luft står {city} på {value} °C, den højeste aflæsning nogen steder i Malaysia denne time. Med slappe vinde mellem de to monsuner hober varmen sig op over Kedah-sletten og langs Perak-dalene et godt stykke før kysten; disse {count} byer får en ny sortering hver time.",
+    "leadEmpty": "Topper Malaysias varme mellem monsunerne på de nordlige sletter eller i flodbyerne inde i landet? Når målingerne ankommer, sorterer denne live-rangliste Alor Setar, Ipoh, Johor Bahru, Sibu og flere efter temperatur."
+  },
   "heatwave-malta": {
     "title": "Hedebølge på Malta — live-temperaturer",
     "label": "Malta",
@@ -622,6 +750,14 @@
     "metaDesc": "Live-varmeranglisten for Marokko: de hedeste byer fra atlanterhavskysten over Atlasbjergene til det saharanske syd, sorteret efter temperatur og opdateret hver time.",
     "leadCity": "Øverst i Marokkos varme ligger lige nu {city} med {value} °C. Fra atlanterhavskysten over Atlasbjergene til det saharanske syd samler denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er Marokko varmest lige nu — atlanterhavskysten eller de præ-saharanske sletter? Når målingerne ankommer, sorterer denne live-rangliste Marrakesh, Casablanca, Fès og flere efter temperatur."
+  },
+  "heatwave-myanmar": {
+    "title": "Hedebølge i Myanmar — live-temperaturer",
+    "label": "Myanmar",
+    "metaTitle": "Hedebølge i Myanmar — hvor det er hedest netop nu",
+    "metaDesc": "Live-temperaturrangliste for Myanmar: hvilken by der er hedest netop nu, hvordan byerne oppe i landet står mod deltaet, og det hele sorteret på ny hver time.",
+    "leadCity": "Den centrale tørzone, der strækker sig langs Irrawaddy og skærmes fra havet af Rakhine Yoma, tager det hårdeste af Myanmars varme fra marts til maj, og {value} °C i {city} er toppen af den denne time. Alle {count} byer er oplistet her, opdateret time for time.",
+    "leadEmpty": "Mandalay, Monywa, Magway, Naypyidaw, Yangon: rækkefølgen skifter hele tiden, og indtil de første målinger ankommer, er der intet at sortere. Når de gør, ryger Myanmars hedeste by øverst på listen."
   },
   "heatwave-namibia": {
     "title": "Hedebølge i Namibia — live-temperaturer",
@@ -751,6 +887,14 @@
     "leadCity": "Højest i Sydafrikas varme ligger lige nu {city} med {value} °C. Fra Northern Cape og Limpopos lavland til Highveld-plateauet samler denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er der varmest i Sydafrika lige nu — i Northern Cape eller Limpopos lavland? Når målingerne kommer ind, sorterer denne live-rangliste Johannesburg, Pretoria, Durban, Polokwane og flere efter temperatur."
   },
+  "heatwave-south-korea": {
+    "title": "Hedebølge i Sydkorea — live-temperaturer",
+    "label": "Sydkorea",
+    "metaTitle": "Hedebølge i Sydkorea — hvor varmen bider hårdest",
+    "metaDesc": "Live-temperaturrangliste for Sydkorea, hvor den skarpeste varme samler sig i Daegu-bassinet inde i landet frem for ude ved kysten, opdateret time for time.",
+    "leadCity": "{city} topper Sydkoreas varmerangliste med {value} °C. Varmen hober sig op i det indelukkede Daegu-bassin og i Nakdongs dale i Yeongnam længe før den når den åbne kyst, og denne live-rangliste oplister landets {count} hedeste byer, sorteret på ny hver time.",
+    "leadEmpty": "Hvor bider Sydkoreas varme hårdest — i Daegu-bassinet eller i det industrielle sydøst? Når målingerne ankommer, sorterer denne live-rangliste Daegu, Gumi, Changwon, Ulsan og flere efter lufttemperatur."
+  },
   "heatwave-spain": {
     "title": "Hedebølge i Spanien — live-temperaturer",
     "label": "Spanien",
@@ -759,6 +903,14 @@
     "leadCity": "I Spanien står {city} lige nu øverst med {value} °C. Fra Andalusiens Guadalquivir-dal — et af Europas hedeste hjørner — til den centrale meseta oplister denne live-rangliste landets {count} varmeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er der varmest i Spanien lige nu — Andalusiens Guadalquivir-dal eller den centrale højslette? Når målingerne ankommer, sorterer denne live-rangliste Sevilla, Córdoba, Madrid og flere efter temperatur."
   },
+  "heatwave-sri-lanka": {
+    "title": "Hedebølge i Sri Lanka — live-temperaturrangliste",
+    "label": "Sri Lanka",
+    "metaTitle": "Hedebølge i Sri Lanka — de hedeste byer time for time",
+    "metaDesc": "Mellem monsunerne bygger varmen sig op gennem eftermiddagen; denne side viser, hvilken srilankansk by der fører netop nu, med friske målinger hver time.",
+    "leadCity": "Kachchan — en varm, tør vind, der vælter ned fra det centrale højland ud over det østlige lavland — kan løfte en by dér over alle andre på øen. Denne time fører {city} med {value} °C, foran den nordlige tørre zone og landet bag Hambantota; {count} byer, sorteret igen ved hver hel time.",
+    "leadEmpty": "Hvad er varmest i dag, Jaffna-halvøen eller sletterne omkring Anuradhapura? Når de første temperaturer ankommer, placerer denne live-rangliste Jaffna, Anuradhapura, Vavuniya, Trincomalee og Hambantota i rækkefølge med den hedeste først."
+  },
   "heatwave-switzerland": {
     "title": "Hedebølge i Schweiz — live-temperaturer",
     "label": "Schweiz",
@@ -766,6 +918,14 @@
     "metaDesc": "Live-varmeranglisten for Schweiz: de hedeste byer fra Ticino syd for Alperne til Rhône- og Rhindalen, sorteret efter temperatur og opdateret hver time.",
     "leadCity": "Varmest i Schweiz netop nu er {city} med {value} °C. Fra solbagte Ticino syd for Alperne til Rhône- og Rhindalen oplister denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er der varmest i Schweiz lige nu — Ticino syd for Alperne eller Rhône-dalen? Når målingerne ankommer, sorterer denne live-rangliste Genève, Zürich, Basel, Lugano og flere efter temperatur."
+  },
+  "heatwave-taiwan": {
+    "title": "Ekstrem varme i Taiwan — live-byrangliste",
+    "label": "Taiwan",
+    "metaTitle": "Hedebølge i Taiwan — øens hedeste byer live",
+    "metaDesc": "Live-temperaturrangliste for Taiwan, fra varmen der er fanget i Taipei-bassinet, til føhnvindene der vælter ned i læ af Den Centrale Bjergkæde.",
+    "leadCity": "{city} er den hedeste by i Taiwan denne time med {value} °C. Varmen lægger sig i Taipei-bassinet uden nogen steder at slippe hen, mens føhnvinde, der glider ned fra Den Centrale Bjergkæde, kan løfte østkysten omkring Taitung endnu højere; de {count} varmeste byer får en ny orden time for time.",
+    "leadEmpty": "Når Taiwans varme sit højeste i Taipei-bassinet eller på den beskyttede østkyst? Så snart observationerne ankommer, ordner denne live-rangliste Taipei, New Taipei, Taoyuan, Taitung og flere efter lufttemperatur."
   },
   "heatwave-thailand": {
     "title": "Hedebølge i Thailand — live-temperaturer",
@@ -823,6 +983,22 @@
     "leadCity": "Varmest i USA lige nu er {city} med {value} °C. Fra Desert Southwest og Death Valley til de sydlige Plains samler denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er der varmest i USA lige nu — i Desert Southwest eller på de sydlige Plains? Så snart målingerne ankommer, sorterer denne live-rangliste Phoenix, Las Vegas, Dallas, Sacramento og flere efter temperatur."
   },
+  "heatwave-uzbekistan": {
+    "title": "Hedebølge i Usbekistan — live-varmetracker",
+    "label": "Usbekistan",
+    "metaTitle": "Hedebølge i Usbekistan — hvor landet er hedest",
+    "metaDesc": "Live-temperaturrangliste for Usbekistan, fra Kyzylkums sand til Ferganadalen, med et blik på hvilken by der bærer det værste af varmen, opdateret hver hele time.",
+    "leadCity": "Af de {count} byer på denne rangliste er {city} den hedeste lige nu, hvor luften står på {value} °C. Mellem Kyzylkums sand, den nedre Amu-Darja og den bjergomkransede Ferganadal trækker den tørre kontinentale sommer aflæsningerne langt fra hinanden på tværs af landet. Hver times målinger blander hele listen på ny.",
+    "leadEmpty": "Kyzylkums sand, den nedre Amu-Darja ved Nukus, den bjergomkransede Ferganadal: hvad af det er hedest i dette øjeblik? Fra de første målinger og frem ordner denne tabel Tasjkent, Samarkand, Bukhara, Namangan og Nukus fra hedest og ned."
+  },
+  "heatwave-vietnam": {
+    "title": "Hedebølge i Vietnam — live-temperaturer",
+    "label": "Vietnam",
+    "metaTitle": "Hedebølge i Vietnam — de hedeste byer lige nu",
+    "metaDesc": "Live-varmerangliste for Vietnam: hvilke byer der bliver hedest, når gió Lào når de nordcentrale provinser og Den Røde Flods delta, med en ny orden hver time.",
+    "leadCity": "Gió Lào rammer de nordcentrale provinser først — en laotisk vind, der kommer over bjergene tømt for sin regn — og derfra presser varmen nordpå ind i Den Røde Flods delta. {city} tager det værste af den med {value} °C og ligger nummer et blandt de {count} hedeste byer her, en orden der flytter sig med hver times måling.",
+    "leadEmpty": "Den Røde Flods delta og den nordcentrale kyst topper sjældent samtidig. Så snart de første temperaturmålinger lander, ordner denne live-rangliste Hanoi, Haiphong, Thanh Hoa, Vinh og flere med den hedeste by først."
+  },
   "heatwave-zimbabwe": {
     "title": "Hedebølge i Zimbabwe — live-temperaturer",
     "label": "Zimbabwe",
@@ -830,6 +1006,14 @@
     "metaDesc": "Live-varmeranglisten for Zimbabwe: de hedeste byer fra Zambezi-dalens lavland til Highveldet, sorteret efter temperatur og opdateret hver time.",
     "leadCity": "Højest i Zimbabwes varme ligger lige nu {city} med {value} °C. Fra Zambezi-dalen og det sydlige lavland op til Highveldet samler denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er der varmest i Zimbabwe lige nu — i Zambezis lavland eller på Highveldet? Så snart målingerne kommer ind, sorterer denne live-rangliste Harare, Bulawayo, Mutare og flere efter temperatur."
+  },
+  "heavy-rain-bangladesh": {
+    "title": "Kraftig regn i Bangladesh — live-nedbørsrangliste",
+    "label": "Bangladesh",
+    "metaTitle": "Kraftig regn i Bangladesh — de vådeste byer nu",
+    "metaDesc": "Et live-nedbørsnowcast for Bangladesh til alle, der skal time en rejse mellem skyllene, fra haor-vådområderne i nordøst til kysten mod bugten, opdateret hver time.",
+    "leadCity": "{city} fører Bangladeshs regnrangliste med {value} mm ventet i nowcast-vinduet. Monsunluft, der stuver op mod Meghalaya-bjergene, holder Sylhets haor-vådområder og Chattogram-kysten vådest af alle, og de {count} byer på listen sorteres på ny hver time.",
+    "leadEmpty": "Kalbaishakhi-bygerne om foråret og monsunskyllene om sommeren kan lande næsten hvor som helst i deltaet. Når nowcastet fylder ud, sorterer denne rangliste Sylhet, Chattogram, Cox's Bazar, Barishal og flere efter ventet nedbør."
   },
   "heavy-rain-brazil": {
     "title": "Kraftig regn i Brasilien — live-tracker",
@@ -863,6 +1047,14 @@
     "leadCity": "Den kraftigste regn i Japan lige nu falder i {city} med {value} mm i nowcast-vinduet. Når baiu-regnfronten og forbipasserende tyfoner gennembløder øgruppen, oplister denne live-rangliste landets {count} vådeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er regnen i Japan kraftigst lige nu — på Kyushu eller ved Stillehavskysten? Så snart målingerne ankommer, sorterer denne live-rangliste Tokyo, Osaka, Fukuoka, Kagoshima og flere efter nedbør."
   },
+  "heavy-rain-malaysia": {
+    "title": "Kraftig regn i Malaysia — live-nedbørsrangliste",
+    "label": "Malaysia",
+    "metaTitle": "Kraftig regn i Malaysia — de vådeste byer lige nu",
+    "metaDesc": "Live-nedbørsrangliste for Malaysia til alle, der følger tengkujuh-skyllene på østkysten eller eftermiddagens tordenbyger over Sarawak, sorteret på ny hver time.",
+    "leadCity": "Ingen by i Malaysia er vådere lige nu end {city} med {value} mm ventet i nowcast-vinduet. Fra Kelantan-kysten i nordøstmonsunens greb til flodbyerne i Sarawak ordner denne live-rangliste landets {count} vådeste byer, opdateret hver time.",
+    "leadEmpty": "Hvilken side af landet får regnen i dette øjeblik — den tengkujuh-gennemblødte østkyst eller den fjerne bred af Det Sydkinesiske Hav? Så snart målingerne lander, sorterer denne rangliste Kuantan, Kota Bharu, Kuching, Sandakan og flere efter nedbør."
+  },
   "heavy-rain-philippines": {
     "title": "Kraftig regn i Filippinerne — live-tracker",
     "label": "Filippinerne",
@@ -871,6 +1063,30 @@
     "leadCity": "Den kraftigste regn i Filippinerne lige nu falder i {city} med {value} mm i nowcast-vinduet. Når habagat-monsunen og forbipasserende tyfoner gennembløder øerne, oplister denne live-rangliste landets {count} vådeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er regnen på Filippinerne kraftigst lige nu — på Luzon eller i Visayas? Så snart målingerne ankommer, sorterer denne live-rangliste Manila, Baguio, Cebu, Davao og flere efter nedbør."
   },
+  "heavy-rain-singapore": {
+    "title": "Kraftig regn i Singapore — live-regnrangliste",
+    "label": "Singapore",
+    "metaTitle": "Kraftig regn i Singapore — de vådeste bydele live",
+    "metaDesc": "Live-nedbørsnowcast for Singapores bydele: et hurtigt tjek af, hvilke kvarterer der fanger bygen, mens resten af øen forbliver tør, opdateret hver time.",
+    "leadCity": "Singapores regn falder kraftigst over {city} med {value} mm i nowcast-vinduet. En Sumatra-byge fra Malaccastrædet før daggry kan gennembløde ét kvarter og lade det næste stå urørt, så hver eneste af de {count} bydele her er oplistet i rækkefølge, opdateret hver time.",
+    "leadEmpty": "Regnen falder pletvis her: det centrale vandopland kan ligge under et skybrud, mens de østlige kvarterer er tørre. Når nowcastet leverer sine første målinger, sorterer denne rangliste Bukit Timah, Ang Mo Kio, Clementi, Changi og flere efter nedbør."
+  },
+  "heavy-rain-sri-lanka": {
+    "title": "Kraftig regn i Sri Lanka — live-regntracker",
+    "label": "Sri Lanka",
+    "metaTitle": "Kraftig regn i Sri Lanka — hvor det øser mest lige nu",
+    "metaDesc": "Live-nedbørsnowcast for Sri Lanka til alle, der følger med i, om den våde zone eller det østlige lavland får den hårdeste omgang, sorteret på ny hver time.",
+    "leadCity": "{city} tager Sri Lankas kraftigste regn lige nu — {value} mm ventes der i løbet af de næste par timer. Skyerne kan stuve op mod den våde zones bakker bag Ratnapura eller ride med nordøstmonsunen ind på kysten ved Batticaloa; uanset hvad skifter øens {count} vådeste byer orden med hvert times nowcast.",
+    "leadEmpty": "Falder øens regn hårdest på den sydvestlige våde zone eller over de østlige sletter? Ranglisten fyldes ud med det første nowcast: Colombo, Ratnapura, Galle, Kalutara og Matara med den vådeste by først."
+  },
+  "heavy-rain-taiwan": {
+    "title": "Skybrud i Taiwan — live-regntracker",
+    "label": "Taiwan",
+    "metaTitle": "Skybrud i Taiwan — live-regnrangliste for øen",
+    "metaDesc": "Regn-nowcast for Taiwans største byer, der følger blommeregnen, sommerens tyfoner og nordøstmonsunen, bygget om hver time ud fra live-målinger.",
+    "leadCity": "Taiwans kraftigste regn ligger over {city} med {value} mm ventet i nowcast-vinduet. Uanset om den falder fra forsommerens blommeregn, en forbipasserende tyfon eller nordøstmonsunen, der stuver skyer op mod bakkerne bag Lanyang-sletten, opdateres de {count} vådeste byer hver hele time.",
+    "leadEmpty": "Keelung og Lanyang-sletten fanger øens vådeste vejr oftere end noget andet sted. Når nowcast-målingerne ankommer, rangordner denne tavle Keelung, Yilan, Hualien, Pingtung og flere efter den regn, der ventes næste gang."
+  },
   "heavy-rain-uk": {
     "title": "Kraftig regn i Storbritannien — live-tracker",
     "label": "Storbritannien",
@@ -878,6 +1094,22 @@
     "metaDesc": "Live-regnranglisten for Storbritannien: hvor atlantiske fronter dumper mest regn lige nu, fra de vestlige bakker og østpå, opdateret hver time.",
     "leadCity": "Den kraftigste regn i Storbritannien lige nu falder i {city} med {value} mm i nowcast-vinduet. Når atlantiske fronter stuves op mod de vestlige bakker, oplister denne live-rangliste landets {count} vådeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er regnen i Storbritannien kraftigst lige nu — i de vestlige bakker eller mod syd? Så snart målingerne ankommer, sorterer denne live-rangliste Cardiff, Manchester, Glasgow, Belfast og flere efter nedbør."
+  },
+  "heavy-rain-vietnam": {
+    "title": "Kraftig regn i Vietnam — live-regnrangliste",
+    "label": "Vietnam",
+    "metaTitle": "Kraftig regn i Vietnam — nedbøren by for by live",
+    "metaDesc": "Nowcast-regnrangliste for Vietnam til alle, der holder øje med den centrale kyst, hvor skyer presset op mod Annamitkæden vrider landets kraftigste regn ud.",
+    "leadCity": "Regnen er hårdest over {city}, hvor nowcastet venter {value} mm i løbet af de næste par timer. Langs den centrale kyst kan skyer presset op mod Annamitkæden og kanaliseret gennem Hai Van-passet sætte gaderne under vand inden for en time, så disse {count} byer opdateres hver time.",
+    "leadEmpty": "Har den kraftigste regn lagt sig over Hai Van-passet, eller ligger den længere sydpå langs kysten? Når nowcast-målingerne ankommer, rangordner denne live-tavle Hue, Da Nang, Quy Nhon, Nha Trang og flere efter den regn, der ventes de næste par timer."
+  },
+  "mugginess-hong-kong": {
+    "title": "Lummerhed i Hongkong — live-dugpunktsrangliste",
+    "label": "Hongkong",
+    "metaTitle": "Lummerhed i Hongkong — dugpunktet distrikt for distrikt",
+    "metaDesc": "Fugtprocenter skjuler det, dugpunktet gør ikke: denne rangliste viser, hvilke distrikter i Hongkong der bærer den tungeste luft lige nu, bygget om hver hele time.",
+    "leadCity": "I {city} er dugpunktet steget til {value} °C, højere end noget andet sted i territoriet netop nu. Forårets sydenvinde driver varm luft fra Det Sydkinesiske Hav ind over jord, der stadig er kold efter vinteren, og tågen danner sig over Lantau og Perleflodens munding uger før sommermonsunen tager over; {count} distrikter, skrevet om hver time.",
+    "leadEmpty": "Forårets fugtige sydenvinde og sommermonsunen efterlader begge territoriet klistret i dagevis. Når de første målinger lander, sorterer denne rangliste Tsim Sha Tsui, Kwun Tong, Tuen Mun, Cheung Chau og flere efter dugpunkt."
   },
   "mugginess-india": {
     "title": "Lummerhed i Indien — live-fugtighedsrangliste",
@@ -895,6 +1127,30 @@
     "leadCity": "Det lummereste sted i Japan lige nu er {city} med et dugpunkt på {value} °C. Gennem den klæge japanske sommer oplister denne live-rangliste de {count} byer, hvor luften er mest trykkende, opdateret hver time.",
     "leadEmpty": "Hvor er der mest lummert i Japan lige nu — på Kanto-sletten eller mod vest? Så snart målingerne ankommer, sorterer denne live-rangliste Tokyo, Osaka, Nagoya, Fukuoka og flere efter dugpunkt."
   },
+  "mugginess-singapore": {
+    "title": "Lummerhed i Singapore — live-dugpunkt",
+    "label": "Singapore",
+    "metaTitle": "Lummerhed i Singapore — hvor det føles værst nu",
+    "metaDesc": "Singapores dugpunkt falder næsten ikke efter mørkets frembrud, så midnat kan føles lige så tæt som midt på eftermiddagen — her rangordnes øens bydele hver time.",
+    "leadCity": "Strædene gør arbejdet her: varmt vand i Johorstrædet mod nord og Singaporestrædet mod syd holder luften mættet uanset årstid, og denne time føles {city} tungest af alle med et dugpunkt på {value} °C — alle {count} bydele og planlægningsområder rangordnes igen hver time.",
+    "leadEmpty": "Selv på en så lille ø ligger én bydel altid tungere end resten. I det øjeblik dugpunktsmålingerne begynder at komme ind, indtager Woodlands, Yishun, Tampines, Jurong West og flere deres pladser her med den lummereste først."
+  },
+  "mugginess-south-korea": {
+    "title": "Lummerhed i Sydkorea — live-dugpunktsrangliste",
+    "label": "Sydkorea",
+    "metaTitle": "Lummerhed i Sydkorea — hvor luften er tungest",
+    "metaDesc": "En dugpunktsrangliste for jangma-ugerne, hvor sydkysten og Jeju holder op med at køle af om natten, og havluften bliver tung — sorteret på ny hver time.",
+    "leadCity": "Sydkoreas lummerhed kulminerer i {city} med et dugpunkt på {value} °C. Mens jangma-fronten står stille over sydkysten, holder varm havluft nætterne trykkende fra Jeju til det koreanske Sydhav, og denne live-rangliste sorterer de {count} mest trykkende byer, opdateret hver time.",
+    "leadEmpty": "Under jangma køler nætterne knap nok af langs sydkysten. Når målingerne kommer ind, sorterer denne live-rangliste Busan, Yeosu, Mokpo, Jeju og flere efter dugpunkt, så den tungeste luft ligger øverst."
+  },
+  "mugginess-taiwan": {
+    "title": "Klæg luft i Taiwan — live-dugpunktstracker",
+    "label": "Taiwan",
+    "metaTitle": "Klæg luft i Taiwan — hvor dugpunktet er højest",
+    "metaDesc": "Dugpunktsrangliste for Taiwan, der viser, hvilke byer der først bliver trykkende: som regel Chianan-sletten og den varme sydvestkyst omkring Kaohsiung.",
+    "leadCity": "Luften er tykkest i {city}, hvor dugpunktet står på {value} °C. Syd for Krebsens vendekreds holder varmt vand i Taiwanstrædet Chianan-sletten mættet med fugt, og en aflæsning over 24 °C er, hvad de fleste kalder trykkende; {count} byer, genberegnet hver time.",
+    "leadEmpty": "Hvilket hjørne af Taiwan føles mest trykkende i nat — Chianan-sletten eller Taichung-bassinet? Når dugpunktsmålingerne ankommer, sorterer denne live-rangliste Kaohsiung, Tainan, Chiayi, Taichung og flere efter, hvor tung luften er."
+  },
   "mugginess-thailand": {
     "title": "Lummerhed i Thailand — live-fugtighedsrangliste",
     "label": "Thailand",
@@ -910,6 +1166,14 @@
     "metaDesc": "Live-lummerhedsrangliste for USA: hvor luften føles mest trykkende lige nu, målt på dugpunkt, fra Golfkysten og udad, opdateret hver time.",
     "leadCity": "Det lummereste sted i USA lige nu er {city} med et dugpunkt på {value} °C. Fra Golfkysten til det fugtige Midtvesten oplister denne live-rangliste de {count} byer, hvor luften er mest trykkende, opdateret hver time.",
     "leadEmpty": "Hvor er der mest lummert i USA lige nu — ved Golfkysten eller i Midtvesten? Så snart målingerne ankommer, sorterer denne live-rangliste Houston, New Orleans, Miami, Chicago og flere efter dugpunkt."
+  },
+  "mugginess-vietnam": {
+    "title": "Lummerhed i Vietnam — live-dugpunktsrangliste",
+    "label": "Vietnam",
+    "metaTitle": "Lummerhed i Vietnam — dugpunkter i syd live",
+    "metaDesc": "Dugpunktsrangliste for Vietnam: Mekongdeltaet og kysten ud mod Thailandbugten rummer som regel den tungeste luft, og denne side viser, hvor den ligger.",
+    "leadCity": "Luften føles ingen steder i Vietnam tungere end i {city} lige nu, med et dugpunkt på {value} °C. Når sydvestmonsunen fører luft fra Thailandbugten ind over Mekongdeltaet, læses alt over 24 °C som trykkende snarere end blot varmt, så denne rangliste over {count} byer opdateres hver time.",
+    "leadEmpty": "Hvor tyk er luften over Mekongdeltaet i eftermiddag? Når de første dugpunktsmålinger kommer ind, placerer denne live-rangliste Ho Chi Minh-byen, Bien Hoa, Can Tho, Ca Mau og flere efter, hvor trykkende luften føles."
   },
   "pollen-belgium": {
     "title": "Pollen i Belgien — live-rangliste over pollental",

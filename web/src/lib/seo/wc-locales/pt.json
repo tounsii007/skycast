@@ -1,4 +1,12 @@
 {
+  "air-quality-bangladesh": {
+    "title": "Qualidade do ar no Bangladesh — Ranking de IQA em direto",
+    "label": "Bangladesh",
+    "metaTitle": "Qualidade do ar no Bangladesh — IQA cidade a cidade",
+    "metaDesc": "Ranking de IQA dos EUA em direto no Bangladesh, para quem decide se põe máscara ou fecha as janelas durante a poluição da estação seca, atualizado à hora certa.",
+    "leadCity": "A cidade com o pior ar do Bangladesh é neste momento {city}, com um IQA dos EUA de {value}. O fumo dos fornos de tijolo à volta de Daca e as noites frias e paradas da estação seca, que o prendem junto ao solo, explicam os máximos de inverno; a lista de {count} cidades é refeita uma vez por hora.",
+    "leadEmpty": "As inversões da estação seca podem manter o fumo sobre o Buriganga durante dias, até que o vento o leve. Assim que chegarem as leituras, este ranking ordena Daca, Narayanganj, Gazipur, Rangpur e outras pelo IQA dos EUA."
+  },
   "air-quality-bosnia-herzegovina": {
     "title": "Qualidade do ar na Bósnia e Herzegovina — IQA em direto",
     "label": "Bósnia e Herzegovina",
@@ -55,6 +63,14 @@
     "leadCity": "Neste momento, o pior ar do Irão está em {city}, com um IQA dos EUA de {value}. Da bacia de Teerão às cidades industriais, este ranking em direto lista as {count} cidades mais poluídas do país, atualizado de hora a hora.",
     "leadEmpty": "Onde está o ar do Irão pior agora — na bacia de Teerão ou noutro lugar? Assim que chegarem os dados, este ranking em direto ordena Teerão, Ahvaz, Isfahan, Karaj e muitas outras pelo IQA dos EUA."
   },
+  "air-quality-malaysia": {
+    "title": "Qualidade do ar na Malásia — Ranking de IQA em direto",
+    "label": "Malásia",
+    "metaTitle": "Qualidade do ar na Malásia — o ar mais carregado agora",
+    "metaDesc": "Ranking de IQA dos EUA em direto das cidades malaias, para asmáticos, pais e quem pondera planos ao ar livre quando se instala a época do fumo, atualizado a cada hora.",
+    "leadCity": "É sobre {city} que assenta o ar mais carregado da Malásia, com um IQA dos EUA de {value}. O fumo dos fogos florestais e das turfeiras, trazido pela monção de sudoeste, pode manter-se sobre o vale do Klang durante dias seguidos, e esta tabela em direto reúne as {count} cidades com o pior ar, com a ordem refeita à hora certa.",
+    "leadEmpty": "Onde está o pior ar da Malásia hoje — na costa oeste industrial ou nas cidades do norte do Bornéu? Quando chegarem as primeiras leituras, esta tabela em direto ordena Kuala Lumpur, Petaling Jaya, Malaca, Miri e outras pelo IQA dos EUA."
+  },
   "air-quality-mexico": {
     "title": "Qualidade do ar no México — Ranking de AQI em direto",
     "label": "México",
@@ -62,6 +78,22 @@
     "metaDesc": "Ranking da qualidade do ar em direto no México: as cidades com o pior ar neste momento pelo AQI dos EUA, do Vale do México ao industrial Bajío, atualizado de hora a hora.",
     "leadCity": "Neste momento, o pior ar do México está em {city}, com um AQI dos EUA de {value}. Do Vale do México, em altitude, ao industrial Bajío, este ranking em direto reúne as {count} cidades mais poluídas do país, atualizado de hora a hora.",
     "leadEmpty": "Onde está o ar pior no México agora — no Vale do México ou no Bajío? Assim que chegarem os dados, este ranking em direto ordena a Cidade do México, Toluca, Guadalajara, Monterrey e outras por AQI dos EUA."
+  },
+  "air-quality-mongolia": {
+    "title": "Poluição do ar na Mongólia — Ranking de IQA em direto",
+    "label": "Mongólia",
+    "metaTitle": "Poluição do ar na Mongólia — o pior ar neste momento",
+    "metaDesc": "Ranking de IQA dos EUA em direto na Mongólia, onde o fumo do carvão dos bairros de gers de Ulan Bator provoca os máximos de partículas do inverno, com nova ordem a cada hora.",
+    "leadCity": "O fumo empurrou {city} para o topo do ranking da qualidade do ar da Mongólia, com um IQA dos EUA de {value}. Durante o longo inverno, o carvão queimado para aquecimento nos bairros de gers enche o vale do Tuul, e o ar parado sob o Bogd Khan Uul não lhe dá para onde ir; as {count} cidades mais poluídas são reordenadas de hora a hora.",
+    "leadEmpty": "Como se compara o fumo de Ulan Bator com o ar das povoações do Gobi? Quando chegarem as primeiras leituras, este ranking em direto ordena Ulan Bator, Zuunmod, Bayankhongor, Khovd e Sainshand pelo IQA dos EUA."
+  },
+  "air-quality-nepal": {
+    "title": "Qualidade do ar no Nepal — Ranking de IQA em direto",
+    "label": "Nepal",
+    "metaTitle": "Qualidade do ar no Nepal — onde o ar está pior",
+    "metaDesc": "O ar do Nepal está pior do fim do outono à primavera, quando não há chuva que limpe o vale de Catmandu; as cidades mais afetadas são ordenadas aqui, de hora a hora.",
+    "leadCity": "Um IQA dos EUA de {value} coloca {city} à cabeça do ranking da poluição no Nepal. As chaminés dos fornos de tijolo no fundo do vale, o trânsito fechado entre as colinas que rodeiam Catmandu e os fogos da estação seca nas colinas médias alimentam toda esta névoa, e este ranking em direto reúne as {count} cidades mais afetadas, atualizado a cada hora.",
+    "leadEmpty": "O ar mais sujo do Nepal está dentro da bacia de Catmandu ou lá em baixo, nas planícies da fronteira? Catmandu, Lalitpur, Bharatpur, Birganj e Biratnagar entram na tabela por ordem de IQA dos EUA assim que os sensores começarem a reportar."
   },
   "air-quality-north-macedonia": {
     "title": "Qualidade do ar na Macedónia do Norte — IQA em direto",
@@ -94,6 +126,14 @@
     "metaDesc": "O smog da Sérvia em forma de ranking: aquecimento a carvão e lenha, inversões nos vales e a bacia de lignito de Kolubara empurram o IQA dos EUA para o alto, reordenado a cada hora.",
     "leadCity": "O ar mais sujo da Sérvia paira neste momento sobre {city}, com um IQA dos EUA de {value}. Os fogões domésticos, o trânsito de Belgrado e as centrais da bacia de Kolubara alimentam todos a bruma, e nas noites paradas de inverno os vales do Timok e da Morava Ocidental mantêm-na junto ao solo. As {count} cidades abaixo são reordenadas de hora a hora.",
     "leadEmpty": "Belgrado, Valjevo, Užice, Bor e Pančevo revezam-se à cabeça da tabela da poluição na Sérvia, sobretudo nas noites sem vento da época de aquecimento. Quando chegarem as primeiras medições, esta página ordena-as pelo IQA dos EUA."
+  },
+  "air-quality-south-korea": {
+    "title": "Qualidade do ar na Coreia do Sul — Ranking de IQA em direto",
+    "label": "Coreia do Sul",
+    "metaTitle": "Qualidade do ar na Coreia do Sul — partículas finas agora",
+    "metaDesc": "Para quem verifica o ar antes de sair na Coreia do Sul: um ranking de IQA dos EUA marcado pelas poeiras amarelas e pelas partículas finas transfronteiriças, refeito a cada hora.",
+    "leadCity": "Com um IQA dos EUA de {value}, nenhuma cidade da Coreia do Sul respira pior ar do que {city}. As poeiras amarelas que a primavera traz do Gobi e as partículas finas que entram pela costa do mar Amarelo chegam aqui primeiro, e as {count} cidades com o pior ar são atualizadas a cada hora.",
+    "leadEmpty": "Hoje o ar está pior na região da capital ou ao longo da costa do mar Amarelo? Mal cheguem as primeiras leituras, este ranking em direto ordena Seul, Incheon, Suwon, Pyeongtaek e outras pelo IQA dos EUA."
   },
   "air-quality-thailand": {
     "title": "Qualidade do ar na Tailândia — Ranking de IQA em direto",
@@ -175,6 +215,22 @@
     "leadCity": "O frio aperta com mais força em {city} neste momento: {value} °C. A geada junta-se primeiro nas depressões abrigadas da Dzūkija e ao longo do médio Nemunas, onde as noites limpas drenam o calor, enquanto o istmo da Curlândia e o litoral oeste costumam ficar alguns graus mais amenos. Estão listadas {count} cidades e a tabela é refeita de hora a hora.",
     "leadEmpty": "Interior da Lituânia ou litoral báltico — onde está o frio mais cortante a esta hora? Assim que chegarem os primeiros dados, este ranking em direto ordena Vilnius, Kaunas, Utena, Alytus e Klaipėda a partir da temperatura mais baixa."
   },
+  "cold-snap-mongolia": {
+    "title": "Frio intenso na Mongólia — Ranking de temperaturas",
+    "label": "Mongólia",
+    "metaTitle": "Vaga de frio na Mongólia — onde o frio é mais intenso",
+    "metaDesc": "Ranking de temperaturas em direto na Mongólia: com o anticiclone siberiano instalado, as bacias do Khangai e as terras baixas de Uvs ficam as mais frias, atualizado de hora a hora.",
+    "leadCity": "O frio da Mongólia é mais intenso em {city}, com {value} °C. Quando o anticiclone siberiano assenta sobre o país, o ar acumula-se nas bacias do Khangai e ao longo do Kherlen, e um inverno assim tão duro pode transformar-se num dzud para os pastores da estepe; este ranking em direto lista as {count} cidades mais frias e atualiza à hora certa.",
+    "leadEmpty": "Até onde caiu a temperatura nas bacias do norte, e estará Ulaangom mais fria do que a estepe oriental? Assim que chegarem os dados, este ranking em direto ordena Ulaangom, Mörön, Choibalsan, Darkhan e Erdenet da mais fria para cima."
+  },
+  "cold-snap-nepal": {
+    "title": "Vaga de frio no Nepal — Temperaturas em direto",
+    "label": "Nepal",
+    "metaTitle": "Vaga de frio no Nepal — as cidades mais frias, hora a hora",
+    "metaDesc": "Dezembro e janeiro trazem o frio mais rigoroso do Nepal, e as planícies chegam a marcar tanto como as vilas das colinas; esta página ordena-as, com atualização horária.",
+    "leadCity": "Duas coisas explicam as horas mais frias do Nepal: o nevoeiro que assenta no Terai, em redor de Janakpur e Nepalganj, e não levanta, e o ar frio que desce das terras altas de Karnali durante a noite. Entre os dois, têm {city} nos {value} °C, à frente das {count} cidades desta lista, reordenada a cada hora.",
+    "leadEmpty": "A leitura mais baixa virá do Terai coberto de nevoeiro ou das colinas do oeste? Assim que houver dados, este ranking em direto coloca Nepalganj, Janakpur, Butwal, Dhangadhi e Pokhara por ordem, a cidade mais fria em primeiro."
+  },
   "cold-snap-norway": {
     "title": "Vaga de frio na Noruega — Temperaturas em direto",
     "label": "Noruega",
@@ -190,6 +246,14 @@
     "metaDesc": "Ranking de frio em direto da Rússia: as cidades mais frias, da Sibéria aos Urais, ordenadas por temperatura e atualizadas de hora a hora.",
     "leadCity": "O local mais frio da Rússia neste momento é {city}, com {value} °C. Do interior siberiano aos Urais e à planície europeia, este ranking em direto lista as {count} cidades mais frias do país, atualizado de hora a hora.",
     "leadEmpty": "Onde está a Rússia mais fria agora — na Sibéria ou nos Urais? Assim que chegarem os dados, este ranking em direto ordena Iakutsk, Norilsk, Novosibirsk, Omsk e muitas outras por temperatura."
+  },
+  "cold-snap-south-korea": {
+    "title": "Vaga de frio na Coreia do Sul — Ranking de temperaturas",
+    "label": "Coreia do Sul",
+    "metaTitle": "Vaga de frio na Coreia do Sul — o ar siberiano em direto",
+    "metaDesc": "O anticiclone siberiano avança sobre o interior norte e a cordilheira de Taebaek: as cidades mais frias da Coreia do Sul por temperatura do ar, refeitas a cada hora.",
+    "leadCity": "Neste momento não há sítio mais frio na Coreia do Sul do que {city}, com {value} °C. O inverno chega aqui ao ritmo do samhan sa-on, cerca de três dias de frio e quatro mais amenos, e nas noites mais duras o ar acumula-se nos vales de Taebaek, em Gangwon; as {count} cidades desta lista trocam de posição à medida que entram as leituras de cada hora.",
+    "leadEmpty": "Até onde desceu hoje o ar siberiano? Quando começarem a entrar dados, este ranking em direto ordena Chuncheon, Wonju, Uijeongbu, Paju e outras por temperatura, a começar pela mais fria."
   },
   "cold-snap-sweden": {
     "title": "Vaga de frio na Suécia — Temperaturas em direto",
@@ -327,6 +391,30 @@
     "leadCity": "O maior perigo de incêndio nos EUA neste momento está em {city}, com um índice de perigo de incêndio de {value}. À medida que calor, vento e secura se combinam na Califórnia e no interior oeste, este ranking em direto reúne os {count} lugares mais perigosos, atualizado de hora a hora.",
     "leadEmpty": "Onde é maior o perigo de incêndio nos EUA agora — na Califórnia ou no interior oeste? Assim que chegarem os dados, este ranking em direto ordena Los Angeles, Sacramento, Phoenix, Denver e outras por índice de perigo de incêndio."
   },
+  "fog-germany": {
+    "title": "Nevoeiro na Alemanha — Ranking de visibilidade",
+    "label": "Alemanha",
+    "metaTitle": "Nevoeiro na Alemanha — a visibilidade mais baixa agora",
+    "metaDesc": "Onde é que a Alemanha está fechada pelo nevoeiro: ranking de visibilidade em direto, da planície do Alto Reno à bacia do Danúbio, com a localidade mais cerrada no topo.",
+    "leadCity": "{city} tem a pior visibilidade da Alemanha nesta hora, reduzida a {valueKm} km. O ar frio assenta na planície do Alto Reno e na bacia do Danúbio, em redor de Ulm e Ratisbona, e, quando o Hochnebel de novembro fecha sobre o antepaís alpino, pode aguentar-se o dia inteiro; {count} localidades são aqui ordenadas e a lista é refeita de hora a hora.",
+    "leadEmpty": "Onde perde a Alemanha a vista primeiro — na planície do Reno ou na bacia do Danúbio, a jusante de Ulm? Quando chegarem as leituras de visibilidade, este ranking ordena Munique, Colónia, Freiburg, Ratisbona e Bremen a partir da mais cerrada."
+  },
+  "fog-italy": {
+    "title": "Nevoeiro em Itália — Ranking de visibilidade",
+    "label": "Itália",
+    "metaTitle": "Nevoeiro em Itália — onde a planície do Pó está mais cerrada",
+    "metaDesc": "Ranking de visibilidade em direto em Itália, onde o nevoeiro de inverno na planície do Pó é denso ao ponto de fechar autoestradas: as cidades mais cerradas primeiro, a cada hora.",
+    "leadCity": "Não há em Itália sítio onde se veja menos do que em {city} neste momento, com a visibilidade a descer para {valueKm} km. A planície do Pó prende o ar húmido entre os Alpes e os Apeninos durante dias seguidos, de Turim a Milão e Bolonha até às lagunas do Véneto, e as {count} cidades abaixo são reordenadas a cada hora.",
+    "leadEmpty": "Até onde chega hoje o nevoeiro na planície do Pó — até Turim ou só ao Véneto? Quando entrarem as leituras de visibilidade, este ranking coloca Milão, Bolonha, Turim, Veneza e Parma por ordem, a mais cerrada em primeiro."
+  },
+  "fog-uk": {
+    "title": "Nevoeiro no Reino Unido — Ranking de visibilidade",
+    "label": "Reino Unido",
+    "metaTitle": "Nevoeiro no Reino Unido — onde a visibilidade é menor",
+    "metaDesc": "Ranking de visibilidade em direto no Reino Unido: que localidades estão fechadas pelo nevoeiro, do nevoeiro de radiação dos vales ao haar do mar do Norte, reordenado a cada hora.",
+    "leadCity": "A visibilidade desceu para {valueKm} km em {city}, o valor mais baixo de todo o Reino Unido neste momento. As noites calmas enchem primeiro os vales do Tamisa, do Severn e do Trent, enquanto o haar entra do mar do Norte sobre a costa leste em qualquer estação do ano; os {count} pontos com menos visibilidade estão listados abaixo, atualizados a cada hora.",
+    "leadEmpty": "O nevoeiro está hoje mais denso nos vales dos rios ou é o haar que se instalou na costa leste? Assim que chegarem as leituras de visibilidade, este ranking ordena Londres, Manchester, Bristol, York e Aberdeen a partir do ponto mais fechado."
+  },
   "frost-germany": {
     "title": "Geada na Alemanha — Ranking em direto",
     "label": "Alemanha",
@@ -350,6 +438,14 @@
     "metaDesc": "Ranking da geada em direto no Reino Unido: onde a mínima noturna é mais baixa neste momento, dos vales escoceses para sul, atualizado de hora a hora.",
     "leadCity": "A geada mais intensa no Reino Unido esta noite é em {city}, onde a mínima chega aos {value} °C. Dos vales escoceses propensos à geada às depressões abrigadas do interior, este ranking em direto reúne os {count} pontos mais frios da noite, atualizado de hora a hora.",
     "leadEmpty": "Onde é mais intensa a geada no Reino Unido esta noite — nos vales escoceses ou no interior de Inglaterra? Assim que chegarem os dados, este ranking em direto ordena Aviemore, Braemar, Shawbury, Benson e outras por mínima noturna."
+  },
+  "heatwave-afghanistan": {
+    "title": "Calor no Afeganistão — Ranking de temperaturas em direto",
+    "label": "Afeganistão",
+    "metaTitle": "Calor no Afeganistão — ranking horário das cidades",
+    "metaDesc": "Temperaturas cidade a cidade no Afeganistão, a acompanhar quanto é que o sul de baixa altitude se adianta às vilas de montanha ao longo da tarde, com atualizações horárias.",
+    "leadCity": "A leitura mais alta do Afeganistão nesta hora vem de {city}, com {value} °C. O calor junta-se nos desertos do sul — a bacia do Helmand, o Registan, as planícies do Sistão onde sopra o vento dos 120 dias do verão — enquanto o Hindu Kush se mantém muito mais fresco. A tabela de {count} cidades é refeita a cada hora.",
+    "leadEmpty": "Sem as primeiras leituras não há lista. Assim que entrarem, esta página alinha Kandahar, Lashkargah, Herat, Jalalabad e Cabul pela temperatura do ar, com a mais quente no topo."
   },
   "heatwave-albania": {
     "title": "Onda de calor na Albânia — Ranking de temperaturas em direto",
@@ -391,6 +487,14 @@
     "leadCity": "O ponto mais quente do Barém neste momento é {city}, com {value} °C. Por toda a ilha rasa do Golfo — onde a humidade torna o calor ainda mais penoso —, este ranking em direto lista as {count} localidades mais quentes do país, atualizado de hora a hora.",
     "leadEmpty": "Quão intenso está o calor no Barém agora? Assim que chegarem os dados, este ranking em direto ordena Manama, Riffa, Muharraq e outras por temperatura."
   },
+  "heatwave-bangladesh": {
+    "title": "Onda de calor no Bangladesh — Temperaturas em direto",
+    "label": "Bangladesh",
+    "metaTitle": "Onda de calor no Bangladesh — o pico do calor em direto",
+    "metaDesc": "Ranking de temperaturas em direto no Bangladesh: que distritos apanham o pior da subida pré-monção antes de as chuvas rebentarem, atualizado a cada hora.",
+    "leadCity": "Há uma leitura que se destaca das restantes no Bangladesh nesta hora: {value} °C em {city}. O calor pré-monção instala-se primeiro no planalto de Barind, onde o solo vermelho e duro a oeste do Padma seca semanas antes do delta e devolve o sol da tarde na íntegra; estas {count} cidades mudam de posição a cada atualização horária.",
+    "leadEmpty": "Os dias mais duros da pré-monção no Bangladesh fazem-se no oeste, não no delta. Este ranking fica vazio até chegarem as primeiras temperaturas; quando chegarem, abre com a mais quente entre Rajshahi, Chuadanga, Jessore e Khulna."
+  },
   "heatwave-belgium": {
     "title": "Onda de calor na Bélgica — Temperaturas em direto",
     "label": "Bélgica",
@@ -430,6 +534,14 @@
     "metaDesc": "Ranking do calor em direto da Bulgária: que cidades estão mais quentes, da Planície Danubiana aos vales a sul da Stara Planina, reordenado a cada hora.",
     "leadCity": "Em toda a Bulgária, o calor atinge o máximo em {city} — {value} °C. O calor mais intenso costuma acumular-se ao longo do Maritsa, na Planície da Trácia Superior, e no sudoeste abrigado junto a Sandanski, onde o ar mediterrânico sobe o vale do Struma; seguem-se as {count} cidades mais quentes do país, com atualização de hora a hora.",
     "leadEmpty": "Raramente o calor búlgaro se distribui por igual: as planícies cozem enquanto as vilas de montanha se contêm. Quando chegarem as primeiras medições, este ranking ordena Plovdiv, Stara Zagora, Ruse, Haskovo e Sófia por temperatura."
+  },
+  "heatwave-cambodia": {
+    "title": "Calor extremo no Camboja — Ranking em direto",
+    "label": "Camboja",
+    "metaTitle": "Calor extremo no Camboja — temperaturas das cidades",
+    "metaDesc": "Ranking do calor em direto para as capitais de província e a capital do Camboja, a mostrar qual delas está a cozer mais neste momento, com a ordem refeita a cada hora.",
+    "leadCity": "É em abril, o último período sem uma aragem antes de rebentar a monção de sudoeste, que o Camboja mais coze, e nesta hora {city} marca o valor mais alto, {value} °C. A planície inundável do Tonlé Sap e as terras baixas do Mekong em direção a Kratié são as que guardam o calor por mais tempo. As {count} cidades mais quentes do país são ordenadas de novo a cada hora.",
+    "leadEmpty": "O calor pesa mais em redor do grande lago ou na planície do norte? Assim que chegarem as primeiras leituras, este ranking coloca Phnom Penh, Battambang, Siem Reap, Kampong Cham e Kratié por ordem do calor que fizer nesse momento."
   },
   "heatwave-canada": {
     "title": "Onda de calor no Canadá — Temperaturas em direto",
@@ -502,6 +614,14 @@
     "metaDesc": "Ranking do calor em direto na Grécia: as cidades mais quentes, da planície da Tessália às ilhas do Egeu e a Creta, ordenadas por temperatura e atualizadas de hora a hora.",
     "leadCity": "Neste momento, a cidade mais quente da Grécia é {city}, com {value} °C. Da planície interior da Tessália às ilhas do Egeu e a Creta, este ranking em direto reúne as {count} cidades mais quentes do país, atualizado de hora a hora.",
     "leadEmpty": "Onde está a Grécia mais quente agora — nas planícies do interior ou nas ilhas do Egeu? Assim que chegarem os dados, este ranking em direto ordena Atenas, Salonica, Larissa e outras por temperatura."
+  },
+  "heatwave-hong-kong": {
+    "title": "Onda de calor em Hong Kong — Ranking do calor em direto",
+    "label": "Hong Kong",
+    "metaTitle": "Onda de calor em Hong Kong — os distritos mais quentes",
+    "metaDesc": "Ranking de temperaturas em direto em Hong Kong: qual é o distrito mais quente entre Kowloon, os Novos Territórios e as ilhas periféricas, com nova ordem a cada hora.",
+    "leadCity": "Uns quilómetros para o interior podem valer dois graus aqui: enquanto a brisa do porto de Victoria segura a frente ribeirinha, os vales atrás de Tai Mo Shan continuam a subir. É essa diferença que põe {city} à cabeça, com {value} °C, e os {count} distritos aqui listados são reordenados a cada hora.",
+    "leadEmpty": "Em que ponto do território se chega mais alto num dia de calor — nos Novos Territórios do interior ou nas ruas apertadas de Kowloon? Assim que chegarem os dados, este ranking ordena Sha Tin, Yuen Long, Tai Po, Tsuen Wan e outros por temperatura."
   },
   "heatwave-hungary": {
     "title": "Onda de calor na Hungria — Ranking do calor em direto",
@@ -591,6 +711,14 @@
     "leadCity": "No Luxemburgo, o lugar mais quente neste momento é {city}, com {value} °C. Do abrigado vale do Mosela à capital e às terras altas do Éislek, este ranking em direto lista as {count} localidades mais quentes do Grão-Ducado, atualizado de hora a hora.",
     "leadEmpty": "Onde está o Luxemburgo mais quente agora — no vale do Mosela ou na capital? Assim que chegarem os dados, este ranking em direto ordena a Cidade do Luxemburgo, Esch-sur-Alzette, Differdange e outras por temperatura."
   },
+  "heatwave-malaysia": {
+    "title": "Onda de calor na Malásia — Temperaturas em direto",
+    "label": "Malásia",
+    "metaTitle": "Calor na Malásia — que cidade está mais quente",
+    "metaDesc": "Na Malásia o calor chega ao máximo no início da tarde e costuma quebrar com uma trovoada — este ranking horário mostra que cidade está mais alta antes da chuva.",
+    "leadCity": "A acalmia entre monções tem {city} nos {value} °C, a leitura mais alta de toda a Malásia nesta hora. Com os ventos fracos entre as duas monções, o calor acumula-se na planície de Kedah e ao longo dos vales de Perak muito antes de chegar ao litoral; estas {count} cidades recebem nova ordenação a cada hora.",
+    "leadEmpty": "Entre as duas monções, o calor malaio sobe mais nas planícies do norte ou nas vilas ribeirinhas do interior? Assim que chegarem as leituras, este ranking em direto ordena Alor Setar, Ipoh, Johor Bahru, Sibu e outras por temperatura."
+  },
   "heatwave-malta": {
     "title": "Onda de calor em Malta — Temperaturas em direto",
     "label": "Malta",
@@ -622,6 +750,14 @@
     "metaDesc": "Ranking do calor em direto em Marrocos: as cidades mais quentes, da costa atlântica através do Atlas até ao sul saariano, ordenadas por temperatura e atualizadas de hora a hora.",
     "leadCity": "Em Marrocos, o lugar mais quente neste momento é {city}, com {value} °C. Da costa atlântica, cruzando as cadeias do Atlas até ao sul saariano, este ranking em direto reúne as {count} cidades mais quentes do país, atualizado de hora a hora.",
     "leadEmpty": "Onde aperta mais o calor em Marrocos agora — na costa atlântica ou nas planícies pré-saarianas? Assim que chegarem os dados, este ranking em direto ordena Marraquexe, Casablanca, Fez e outras por temperatura."
+  },
+  "heatwave-myanmar": {
+    "title": "Onda de calor em Myanmar — Temperaturas em direto",
+    "label": "Myanmar",
+    "metaTitle": "Onda de calor em Myanmar — a cidade mais quente agora",
+    "metaDesc": "Ranking de temperaturas em direto em Myanmar: que cidade está mais quente neste momento, como se comparam as vilas do interior com o delta, tudo reordenado a cada hora.",
+    "leadCity": "A zona seca central, estendida ao longo do Irrawaddy e protegida do mar pelos montes de Rakhine, apanha o pior do calor de março a maio em Myanmar, e os {value} °C de {city} são o pico desta hora. Todas as {count} cidades estão aqui listadas, atualizadas de hora a hora.",
+    "leadEmpty": "Mandalay, Monywa, Magway, Naypyidaw, Yangon: a ordem muda a todo o momento e, até chegarem as primeiras leituras, não há nada para ordenar. Depois disso, a cidade mais quente de Myanmar passa para o topo da lista."
   },
   "heatwave-namibia": {
     "title": "Onda de calor na Namíbia — Temperaturas em direto",
@@ -751,6 +887,14 @@
     "leadCity": "O local mais quente da África do Sul neste momento é {city}, com {value} °C. Do Cabo Setentrional e das terras baixas do Limpopo ao planalto do Highveld, este ranking em direto lista as {count} cidades mais quentes do país, atualizado de hora a hora.",
     "leadEmpty": "Onde está a África do Sul mais quente agora — no Cabo Setentrional ou nas terras baixas do Limpopo? Assim que chegarem os dados, este ranking em direto ordena Joanesburgo, Pretória, Durban, Polokwane e muitas outras por temperatura."
   },
+  "heatwave-south-korea": {
+    "title": "Onda de calor na Coreia do Sul — Temperaturas em direto",
+    "label": "Coreia do Sul",
+    "metaTitle": "Onda de calor na Coreia do Sul — as cidades mais quentes",
+    "metaDesc": "Ranking de temperaturas em direto na Coreia do Sul, onde o calor mais intenso se instala na bacia interior de Daegu e não no litoral, atualizado de hora a hora.",
+    "leadCity": "{city} lidera o ranking do calor na Coreia do Sul, com {value} °C. O calor acumula-se na bacia fechada de Daegu e nos vales do Nakdong, em Yeongnam, muito antes de chegar ao litoral aberto, e este ranking em direto reúne as {count} cidades mais quentes do país, reordenado a cada hora.",
+    "leadEmpty": "Onde aperta mais o calor na Coreia do Sul — na bacia de Daegu ou no sudeste industrial? Assim que chegarem os dados, este ranking em direto ordena Daegu, Gumi, Changwon, Ulsan e outras por temperatura do ar."
+  },
   "heatwave-spain": {
     "title": "Onda de calor em Espanha — Temperaturas em direto",
     "label": "Espanha",
@@ -759,6 +903,14 @@
     "leadCity": "Em Espanha, o lugar mais quente neste momento é {city}, com {value} °C. Do vale do Guadalquivir, na Andaluzia — um dos cantos mais quentes da Europa —, à meseta central, este ranking em direto lista as {count} cidades mais quentes do país, atualizado de hora a hora.",
     "leadEmpty": "Onde está Espanha mais quente agora — no vale do Guadalquivir andaluz ou no planalto central? Assim que chegarem os dados, este ranking em direto ordena Sevilha, Córdova, Madrid e outras por temperatura."
   },
+  "heatwave-sri-lanka": {
+    "title": "Onda de calor no Sri Lanka — Ranking de temperaturas",
+    "label": "Sri Lanka",
+    "metaTitle": "Onda de calor no Sri Lanka — cidades mais quentes, hora a hora",
+    "metaDesc": "Entre as monções, o calor vai crescendo ao longo da tarde; esta página mostra que cidade do Sri Lanka está à frente em cada momento, com leituras novas a cada hora.",
+    "leadCity": "O kachchan, vento quente e seco que desce das terras altas centrais para as terras baixas do leste, é capaz de pôr uma povoação dessa região acima de todas as outras da ilha. Nesta hora, o primeiro lugar é de {city}, com {value} °C, à frente da zona seca do norte e das terras atrás de Hambantota; {count} cidades, ordenadas de novo no início de cada hora.",
+    "leadEmpty": "O que está hoje mais quente, a península de Jaffna ou as planícies em redor de Anuradhapura? Quando chegarem as primeiras temperaturas, este ranking em direto coloca Jaffna, Anuradhapura, Vavuniya, Trincomalee e Hambantota por ordem, a mais quente à cabeça."
+  },
   "heatwave-switzerland": {
     "title": "Onda de calor na Suíça — Temperaturas em direto",
     "label": "Suíça",
@@ -766,6 +918,14 @@
     "metaDesc": "Ranking do calor em direto na Suíça: as cidades mais quentes, do Tessino, a sul dos Alpes, aos vales do Ródano e do Reno, ordenadas por temperatura e atualizadas de hora a hora.",
     "leadCity": "Neste momento, a cidade mais quente da Suíça é {city}, com {value} °C. Do soalheiro Tessino, a sul dos Alpes, aos vales do Ródano e do Reno, este ranking em direto reúne as {count} cidades mais quentes do país, atualizado de hora a hora.",
     "leadEmpty": "Onde está a Suíça mais quente agora — no Tessino, a sul dos Alpes, ou no vale do Ródano? Assim que chegarem os dados, este ranking em direto ordena Genebra, Zurique, Basileia, Lugano e outras por temperatura."
+  },
+  "heatwave-taiwan": {
+    "title": "Calor extremo em Taiwan — Ranking de cidades em direto",
+    "label": "Taiwan",
+    "metaTitle": "Onda de calor em Taiwan — as cidades mais quentes da ilha",
+    "metaDesc": "Ranking de temperaturas em direto em Taiwan, do calor preso na bacia de Taipé aos ventos de föhn que descem a vertente abrigada da Cordilheira Central.",
+    "leadCity": "Com {value} °C, {city} é a cidade mais quente de Taiwan a esta hora. O calor instala-se na bacia de Taipé sem por onde escoar, enquanto os ventos de föhn que descem da Cordilheira Central podem levar a costa leste, em redor de Taitung, ainda mais alto; as {count} cidades mais quentes são reordenadas de hora a hora.",
+    "leadEmpty": "O calor de Taiwan atinge o pico na bacia de Taipé ou na costa leste abrigada? Assim que chegarem as observações, este ranking em direto ordena Taipé, Nova Taipé, Taoyuan, Taitung e outras por temperatura do ar."
   },
   "heatwave-thailand": {
     "title": "Onda de calor na Tailândia — Temperaturas em direto",
@@ -823,6 +983,22 @@
     "leadCity": "O local mais quente dos EUA neste momento é {city}, com {value} °C. Do Sudoeste desértico e do Vale da Morte às planícies do sul, este ranking em direto lista as {count} cidades mais quentes do país, atualizado de hora a hora.",
     "leadEmpty": "Onde estão os EUA mais quentes agora — no Sudoeste desértico ou nas planícies do sul? Assim que chegarem os dados, este ranking em direto ordena Phoenix, Las Vegas, Dallas, Sacramento e muitas outras por temperatura."
   },
+  "heatwave-uzbekistan": {
+    "title": "Onda de calor no Usbequistão — Monitor em direto",
+    "label": "Usbequistão",
+    "metaTitle": "Onda de calor no Usbequistão — onde o país está mais quente",
+    "metaDesc": "Ranking de temperaturas em direto no Usbequistão, das areias do Kyzylkum ao vale de Fergana, a mostrar que cidade aguenta o pior do calor, atualizado à hora certa.",
+    "leadCity": "Das {count} cidades deste ranking, é {city} que está mais quente neste momento, com o ar nos {value} °C. Entre as areias do Kyzylkum, o baixo Amu Dária e o vale de Fergana cercado de montanhas, o verão continental e seco afasta muito os valores de um extremo ao outro do país. Os dados de cada hora baralham a lista toda.",
+    "leadEmpty": "Areias do Kyzylkum, o baixo Amu Dária em Nukus, o vale de Fergana cercado de montanhas: qual deles está mais quente neste momento? A partir das primeiras leituras, esta tabela ordena Tasquente, Samarcanda, Bucara, Namangan e Nukus, da mais quente para baixo."
+  },
+  "heatwave-vietnam": {
+    "title": "Onda de calor no Vietname — Temperaturas em direto",
+    "label": "Vietname",
+    "metaTitle": "Onda de calor no Vietname — onde o calor é mais forte",
+    "metaDesc": "Ranking do calor em direto no Vietname: que cidades aquecem mais quando o gió Lào chega às províncias do centro-norte e ao delta do rio Vermelho, com nova ordem a cada hora.",
+    "leadCity": "O gió Lào chega primeiro às províncias do centro-norte — um vento laosiano que transpõe as serras já sem chuva — e daí o calor sobe para o delta do rio Vermelho. É {city} que leva com o pior, com {value} °C, à frente das {count} cidades mais quentes aqui reunidas, numa ordem que muda a cada leitura horária.",
+    "leadEmpty": "O delta do rio Vermelho e a costa do centro-norte raramente atingem o pico ao mesmo tempo. Logo que entrem as primeiras temperaturas, este ranking em direto ordena Hanói, Hải Phòng, Thanh Hóa, Vinh e outras, ficando a mais quente em primeiro lugar."
+  },
   "heatwave-zimbabwe": {
     "title": "Onda de calor no Zimbabué — Temperaturas em direto",
     "label": "Zimbabué",
@@ -830,6 +1006,14 @@
     "metaDesc": "Ranking de calor em direto do Zimbabué: as cidades mais quentes, das terras baixas do vale do Zambeze ao Highveld, ordenadas por temperatura e atualizadas de hora a hora.",
     "leadCity": "O local mais quente do Zimbabué neste momento é {city}, com {value} °C. Do vale do Zambeze e das terras baixas do sul até ao Highveld, este ranking em direto lista as {count} cidades mais quentes do país, atualizado de hora a hora.",
     "leadEmpty": "Onde está o Zimbabué mais quente agora — nas terras baixas do Zambeze ou no Highveld? Assim que chegarem os dados, este ranking em direto ordena Harare, Bulawayo, Mutare e muitas outras por temperatura."
+  },
+  "heavy-rain-bangladesh": {
+    "title": "Chuva forte no Bangladesh — Ranking de precipitação",
+    "label": "Bangladesh",
+    "metaTitle": "Chuva forte no Bangladesh — as cidades mais chuvosas",
+    "metaDesc": "Previsão imediata de chuva no Bangladesh, para quem tenta encaixar uma viagem entre chuvadas, dos haors do nordeste à costa da baía, com atualizações de hora a hora.",
+    "leadCity": "É {city} que encabeça o ranking da chuva no Bangladesh, com {value} mm previstos na janela de previsão imediata. O ar da monção que se acumula contra as colinas de Meghalaya mantém os haors de Sylhet e a costa de Chittagong como os pontos mais chuvosos de todos, e as {count} cidades aqui listadas são reordenadas a cada hora.",
+    "leadEmpty": "As borrascas de kalbaishakhi na primavera e as chuvadas da monção no verão podem cair em quase qualquer ponto do delta. Quando a previsão imediata se preencher, este ranking ordena Sylhet, Chittagong, Cox's Bazar, Barisal e outras pela chuva esperada."
   },
   "heavy-rain-brazil": {
     "title": "Chuva forte no Brasil — Monitor em direto",
@@ -863,6 +1047,14 @@
     "leadCity": "A chuva mais forte no Japão neste momento é em {city}, com {value} mm na janela de previsão imediata. À medida que a frente de chuva baiu e os tufões de passagem encharcam o arquipélago, este ranking em direto lista as {count} cidades mais chuvosas do país, atualizado de hora a hora.",
     "leadEmpty": "Onde chove com mais intensidade no Japão agora — em Kyushu ou na costa do Pacífico? Assim que chegarem os dados, este ranking em direto ordena Tóquio, Osaka, Fukuoka, Kagoshima e muitas outras por precipitação."
   },
+  "heavy-rain-malaysia": {
+    "title": "Chuva forte na Malásia — Ranking de precipitação em direto",
+    "label": "Malásia",
+    "metaTitle": "Chuva forte na Malásia — onde chove mais agora",
+    "metaDesc": "Ranking de precipitação em direto na Malásia, para quem segue as chuvadas do tengkujuh na costa leste ou as trovoadas da tarde sobre o Sarawak, reordenado a cada hora.",
+    "leadCity": "De todo o país, é {city} que está a levar mais água agora: {value} mm previstos na janela de previsão imediata. Da costa de Kelantan, à mercê da monção de nordeste, às vilas ribeirinhas do Sarawak, este ranking em direto ordena as {count} cidades mais chuvosas da Malásia, atualizado a cada hora.",
+    "leadEmpty": "Que lado do país está a apanhar a chuva neste momento — a costa leste encharcada pelo tengkujuh ou a outra margem do mar da China Meridional? Assim que houver leituras, este ranking ordena Kuantan, Kota Bharu, Kuching, Sandakan e outras por precipitação."
+  },
   "heavy-rain-philippines": {
     "title": "Chuva forte nas Filipinas — Monitor em direto",
     "label": "Filipinas",
@@ -871,6 +1063,30 @@
     "leadCity": "A chuva mais forte nas Filipinas neste momento é em {city}, com {value} mm na janela de previsão imediata. À medida que a monção habagat e os tufões de passagem encharcam as ilhas, este ranking em direto lista as {count} cidades mais chuvosas do país, atualizado de hora a hora.",
     "leadEmpty": "Onde chove com mais intensidade nas Filipinas agora — em Luzon ou nas Visayas? Assim que chegarem os dados, este ranking em direto ordena Manila, Baguio, Cebu, Davao e muitas outras por precipitação."
   },
+  "heavy-rain-singapore": {
+    "title": "Chuva forte em Singapura — Ranking de precipitação",
+    "label": "Singapura",
+    "metaTitle": "Chuva forte em Singapura — que bairros estão a apanhar",
+    "metaDesc": "Previsão imediata de chuva em Singapura: que bairros estão a apanhar o aguaceiro enquanto o resto da ilha fica seco, com atualização a cada hora.",
+    "leadCity": "Em Singapura, é sobre {city} que a chuva aperta mais, com {value} mm na janela de previsão imediata. Uma borrasca de Samatra antes do amanhecer, vinda do estreito de Malaca, pode encharcar um bairro e deixar o seguinte intacto, por isso todas as {count} localidades aparecem aqui por ordem, atualizadas a cada hora.",
+    "leadEmpty": "A chuva aqui cai aos bocados: a bacia central pode estar debaixo de uma chuvada enquanto os bairros orientais ficam secos. Quando a previsão imediata der as primeiras leituras, este ranking ordena Bukit Timah, Ang Mo Kio, Clementi, Changi e outras por precipitação."
+  },
+  "heavy-rain-sri-lanka": {
+    "title": "Chuva forte no Sri Lanka — Monitor em direto",
+    "label": "Sri Lanka",
+    "metaTitle": "Chuva forte no Sri Lanka — onde a chuva aperta mais",
+    "metaDesc": "Previsão imediata de chuva no Sri Lanka, para quem quer saber se é a zona húmida ou as terras baixas do leste que estão a levar a maior molha, reordenada a cada hora.",
+    "leadCity": "{city} está a apanhar a chuva mais forte do Sri Lanka neste momento — {value} mm previstos ali para as próximas horas. As nuvens tanto podem estar encostadas às colinas da zona húmida atrás de Ratnapura como a chegar com a monção de nordeste à costa de Batticaloa; de qualquer forma, as {count} cidades mais chuvosas da ilha trocam de ordem a cada previsão horária.",
+    "leadEmpty": "A chuva da ilha está a cair com mais força na zona húmida do sudoeste ou nas planícies do leste? O ranking preenche-se com a primeira previsão imediata: Colombo, Ratnapura, Galle, Kalutara e Matara, a mais chuvosa em primeiro."
+  },
+  "heavy-rain-taiwan": {
+    "title": "Chuvadas em Taiwan — Monitor de chuva em direto",
+    "label": "Taiwan",
+    "metaTitle": "Chuvadas em Taiwan — ranking de chuva na ilha",
+    "metaDesc": "Previsão imediata de chuva para as maiores cidades de Taiwan, a acompanhar as chuvas das ameixas, os tufões de verão e a monção de nordeste, refeita a cada hora.",
+    "leadCity": "O maior volume de chuva de Taiwan concentra-se em {city}, com {value} mm previstos na janela de previsão imediata. Quer venha das chuvas das ameixas do início do verão, de um tufão de passagem ou da monção de nordeste que encosta as nuvens às serras atrás da planície de Lanyang, as {count} cidades mais chuvosas são atualizadas à hora certa.",
+    "leadEmpty": "Keelung e a planície de Lanyang apanham o tempo mais húmido da ilha com mais frequência do que qualquer outro sítio. Quando chegarem os dados da previsão imediata, este quadro ordena Keelung, Yilan, Hualien, Pingtung e outras pela chuva esperada a seguir."
+  },
   "heavy-rain-uk": {
     "title": "Chuva forte no Reino Unido — Monitor em direto",
     "label": "Reino Unido",
@@ -878,6 +1094,22 @@
     "metaDesc": "Ranking de chuva em direto do Reino Unido: onde as frentes atlânticas despejam mais chuva neste momento, das colinas do oeste para leste, atualizado de hora a hora.",
     "leadCity": "A chuva mais forte no Reino Unido neste momento é em {city}, com {value} mm na janela de previsão imediata. À medida que as frentes atlânticas se acumulam sobre as colinas do oeste, este ranking em direto lista as {count} cidades mais chuvosas do país, atualizado de hora a hora.",
     "leadEmpty": "Onde chove com mais intensidade no Reino Unido agora — nas colinas do oeste ou no sul? Assim que chegarem os dados, este ranking em direto ordena Cardiff, Manchester, Glasgow, Belfast e muitas outras por precipitação."
+  },
+  "heavy-rain-vietnam": {
+    "title": "Chuva forte no Vietname — Ranking de precipitação em direto",
+    "label": "Vietname",
+    "metaTitle": "Chuva forte no Vietname — precipitação cidade a cidade",
+    "metaDesc": "Ranking de chuva por previsão imediata no Vietname, para quem segue a costa central, onde as nuvens travadas pela cordilheira de Trường Sơn despejam os maiores aguaceiros do país.",
+    "leadCity": "A chuva cai com mais força em {city}, onde a previsão imediata aponta {value} mm para as próximas duas horas. Na costa central, a nuvem encostada ao Trường Sơn e canalizada pelo passo de Hải Vân pode alagar ruas em menos de uma hora, por isso estas {count} cidades são atualizadas a cada hora.",
+    "leadEmpty": "A chuva mais forte está sobre o passo de Hải Vân ou mais a sul, ao longo da costa? Quando chegarem os dados da previsão imediata, este quadro em direto ordena Huế, Đà Nẵng, Quy Nhơn, Nha Trang e outras pela chuva esperada nas próximas horas."
+  },
+  "mugginess-hong-kong": {
+    "title": "Ar abafado em Hong Kong — Ranking do ponto de orvalho em direto",
+    "label": "Hong Kong",
+    "metaTitle": "Ar abafado em Hong Kong — os distritos mais opressivos",
+    "metaDesc": "As percentagens de humidade escondem-no, o ponto de orvalho não: este ranking mostra que distritos de Hong Kong carregam o ar mais pesado, refeito à hora certa.",
+    "leadCity": "Em {city} o ponto de orvalho subiu aos {value} °C, mais do que em qualquer outro ponto do território neste momento. Os ventos de sul da primavera empurram o ar quente do mar da China Meridional sobre solo ainda frio do inverno, e o nevoeiro forma-se sobre Lantau e o estuário do rio das Pérolas semanas antes de a monção de verão tomar conta; {count} distritos, reescritos a cada hora.",
+    "leadEmpty": "Os ventos húmidos de sul da primavera e a monção de verão deixam o território pegajoso durante dias seguidos. Quando chegarem as primeiras leituras, este ranking ordena Tsim Sha Tsui, Kwun Tong, Tuen Mun, Cheung Chau e outros por ponto de orvalho."
   },
   "mugginess-india": {
     "title": "Ar abafado na Índia — Ranking de humidade em direto",
@@ -895,6 +1127,30 @@
     "leadCity": "O lugar mais abafado do Japão neste momento é {city}, com um ponto de orvalho de {value} °C. Ao longo do verão pegajoso japonês, este ranking em direto reúne as {count} cidades onde o ar é mais opressivo, atualizado de hora a hora.",
     "leadEmpty": "Onde está o Japão mais abafado agora — na planície de Kanto ou no oeste? Assim que chegarem os dados, este ranking em direto ordena Tóquio, Osaka, Nagoya, Fukuoka e outras por ponto de orvalho."
   },
+  "mugginess-singapore": {
+    "title": "Ar abafado em Singapura — Ponto de orvalho em direto",
+    "label": "Singapura",
+    "metaTitle": "Ar abafado em Singapura — as zonas mais sufocantes",
+    "metaDesc": "Em Singapura o ponto de orvalho quase não baixa depois de escurecer, e a meia-noite pode ser tão sufocante como o meio da tarde — as zonas da ilha, ordenadas a cada hora.",
+    "leadCity": "São os estreitos que fazem o trabalho: a água quente do estreito de Johor, a norte, e do estreito de Singapura, a sul, mantém o ar carregado em qualquer estação, e nesta hora é {city} que pesa mais, com um ponto de orvalho de {value} °C — as {count} localidades e zonas de planeamento são ordenadas de novo a cada hora.",
+    "leadEmpty": "Mesmo numa ilha tão pequena, há sempre uma zona mais pesada do que as outras. Assim que os primeiros pontos de orvalho começarem a chegar, Woodlands, Yishun, Tampines, Jurong West e outras tomam aqui o seu lugar, a mais abafada em primeiro."
+  },
+  "mugginess-south-korea": {
+    "title": "Ar abafado na Coreia do Sul — Ranking do ponto de orvalho em direto",
+    "label": "Coreia do Sul",
+    "metaTitle": "Ar abafado na Coreia do Sul — onde o ar pesa mais",
+    "metaDesc": "Ranking do ponto de orvalho para as semanas do jangma, quando a costa sul e Jeju deixam de arrefecer à noite e o ar do mar fica pesado — reordenado de hora a hora.",
+    "leadCity": "O ar abafado da Coreia do Sul atinge o máximo em {city}, com um ponto de orvalho de {value} °C. Enquanto a frente do jangma estaciona sobre a costa sul, o ar quente do mar mantém as noites sufocantes de Jeju ao mar do Sul, e este ranking em direto ordena as {count} cidades mais opressivas, com atualização de hora a hora.",
+    "leadEmpty": "Durante o jangma, as noites quase não arrefecem na costa sul. Quando chegarem as leituras, este ranking em direto ordena Busan, Yeosu, Mokpo, Jeju e outras por ponto de orvalho, com o ar mais pesado à cabeça."
+  },
+  "mugginess-taiwan": {
+    "title": "Ar pegajoso em Taiwan — Monitor do ponto de orvalho",
+    "label": "Taiwan",
+    "metaTitle": "Ar pegajoso em Taiwan — onde o ponto de orvalho é maior",
+    "metaDesc": "Ranking do ponto de orvalho em Taiwan: que cidades ficam opressivas primeiro — em geral, a planície de Chianan e a costa quente do sudoeste, em redor de Kaohsiung.",
+    "leadCity": "O ar está mais denso em {city}, onde o ponto de orvalho marca {value} °C. A sul do Trópico de Câncer, a água quente do estreito de Taiwan mantém a planície de Chianan carregada de humidade, e uma leitura acima dos 24 °C é o que a maioria das pessoas chama opressivo; {count} cidades, recalculadas de hora a hora.",
+    "leadEmpty": "Que canto de Taiwan está mais opressivo esta noite — a planície de Chianan ou a bacia de Taichung? Quando chegarem os pontos de orvalho, este ranking em direto ordena Kaohsiung, Tainan, Chiayi, Taichung e outras pelo peso do ar."
+  },
   "mugginess-thailand": {
     "title": "Ar abafado na Tailândia — Ranking de humidade em direto",
     "label": "Tailândia",
@@ -910,6 +1166,14 @@
     "metaDesc": "Ranking do ar abafado em direto nos Estados Unidos: onde o ar se sente mais opressivo neste momento, pelo ponto de orvalho, a partir da costa do Golfo, atualizado de hora a hora.",
     "leadCity": "O lugar mais abafado dos EUA neste momento é {city}, com um ponto de orvalho de {value} °C. Da costa do Golfo ao húmido Midwest, este ranking em direto reúne as {count} cidades onde o ar é mais opressivo, atualizado de hora a hora.",
     "leadEmpty": "Onde estão os EUA mais abafados agora — na costa do Golfo ou no Midwest? Assim que chegarem os dados, este ranking em direto ordena Houston, Nova Orleães, Miami, Chicago e outras por ponto de orvalho."
+  },
+  "mugginess-vietnam": {
+    "title": "Ar abafado no Vietname — Ranking do ponto de orvalho em direto",
+    "label": "Vietname",
+    "metaTitle": "Ar abafado no Vietname — o ponto de orvalho a sul",
+    "metaDesc": "Ranking do ponto de orvalho no Vietname: o delta do Mekong e a costa virada ao golfo da Tailândia costumam guardar o ar mais pesado, e esta página mostra onde ele está.",
+    "leadCity": "Nada no Vietname pesa mais do que {city} neste momento, com um ponto de orvalho de {value} °C. Quando a monção de sudoeste empurra o ar do golfo da Tailândia sobre o delta do Mekong, tudo o que passa dos 24 °C deixa de ser apenas quente e passa a opressivo, por isso este ranking de {count} cidades é atualizado de hora a hora.",
+    "leadEmpty": "Até que ponto está carregado o ar sobre o delta do Mekong esta tarde? Quando entrarem os primeiros pontos de orvalho, este ranking em direto coloca a Cidade de Ho Chi Minh, Biên Hòa, Cần Thơ, Cà Mau e outras por ordem de quão opressivo está o ar."
   },
   "pollen-belgium": {
     "title": "Pólen na Bélgica — Ranking de contagens em direto",

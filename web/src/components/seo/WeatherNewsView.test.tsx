@@ -638,14 +638,17 @@ describe("weatherNewsMetadata — Bundesland topics", () => {
     expect(Object.keys((eg.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(newsCluster("sunshine-hours-egypt", "ar"));
   });
 
-  it("advertises the fog topics (Germany en+de, Italy en+it, UK en)", async () => {
+  it("advertises the fog topics in the full cluster, like every other whole-country ranking", async () => {
+    // These three were the exception for as long as their metric could not be expressed as a
+    // generated template: visibility is measured in metres and written in kilometres, so the lead
+    // needed a {valueKm} token before a translator could be given anything to translate.
     const de = await weatherNewsMetadata("fog-germany", "en");
-    expect(Object.keys((de.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["de", "en", "x-default"]);
+    expect(Object.keys((de.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(newsCluster("fog-germany", "de"));
     const it = await weatherNewsMetadata("fog-italy", "en");
-    expect(Object.keys((it.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "it", "x-default"]);
+    expect(Object.keys((it.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(newsCluster("fog-italy", "it"));
     const uk = await weatherNewsMetadata("fog-uk", "en");
-    expect(Object.keys((uk.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "x-default"]);
-    expect(uk.title).toBe("Fog in the UK — where visibility is lowest live");
+    expect(Object.keys((uk.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(newsCluster("fog-uk", "de", "ja"));
+    expect(uk.title).toBe("Fog in the UK — where visibility is lowest now");
   });
 
   it("advertises the feels-like topics (Spain en+es, Turkey en+tr, Egypt en+ar)", async () => {

@@ -1,4 +1,12 @@
 {
+  "air-quality-bangladesh": {
+    "title": "Jakość powietrza w Bangladeszu — ranking AQI na żywo",
+    "label": "Bangladesz",
+    "metaTitle": "Jakość powietrza w Bangladeszu — AQI miasto po mieście",
+    "metaDesc": "Ranking amerykańskiego AQI dla Bangladeszu na żywo, dla wszystkich, którzy decydują, czy założyć maseczkę i zamknąć okna w smogu pory suchej. Aktualizacja co godzinę.",
+    "leadCity": "Najgorsze powietrze w Bangladeszu wisi w tej chwili nad miastem {city}, gdzie amerykański AQI wynosi {value}. Dym z cegielni wokół Dhaki i bezwietrzne, chłodne noce pory suchej, które trzymają go tuż nad ziemią, napędzają zimowe szczyty; lista {count} miast powstaje na nowo raz na godzinę.",
+    "leadEmpty": "Inwersje pory suchej potrafią trzymać dym nad Burigangą całymi dniami, zanim rozwieje go wiatr. Gdy napłyną pomiary, ten ranking uszereguje Dhakę, Narayanganj, Gazipur, Rangpur i inne miasta według amerykańskiego AQI."
+  },
   "air-quality-bosnia-herzegovina": {
     "title": "Jakość powietrza w Bośni i Hercegowinie — AQI na żywo",
     "label": "Bośnia i Hercegowina",
@@ -55,6 +63,14 @@
     "leadCity": "Najgorsze powietrze w Iranie jest w tej chwili w mieście {city}, gdzie wskaźnik osiąga amerykański AQI {value}. Od kotliny Teheranu po miasta przemysłowe ten ranking na żywo zestawia {count} najbardziej zanieczyszczonych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Iranie powietrze jest teraz najgorsze — w kotlinie Teheranu czy gdzie indziej? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Teheran, Ahwaz, Isfahan, Karadż i inne miasta według amerykańskiego AQI."
   },
+  "air-quality-malaysia": {
+    "title": "Jakość powietrza w Malezji — ranking AQI na żywo",
+    "label": "Malezja",
+    "metaTitle": "Jakość powietrza w Malezji — najgorsze powietrze co godzinę",
+    "metaDesc": "Ranking malezyjskich miast według amerykańskiego AQI na żywo — dla astmatyków, rodziców i wszystkich, którzy planują wyjście z domu w sezonie dymnej mgły.",
+    "leadCity": "Malezyjski ranking jakości powietrza otwiera {city} z amerykańskim AQI {value}. Dym z pożarów torfowisk i lasów, niesiony przez monsun południowo-zachodni, potrafi stać nad Doliną Klang całymi dniami, a ta tablica na żywo wymienia {count} miast z najgorszym powietrzem, w kolejności odświeżanej o pełnej godzinie.",
+    "leadEmpty": "Najgorsze powietrze w Malezji zbiera się dziś na uprzemysłowionym zachodnim wybrzeżu czy w miastach północnego Borneo? Gdy napłyną pierwsze pomiary, ta tablica na żywo uszereguje Kuala Lumpur, Petaling Jaya, Malakkę, Miri i inne miasta według amerykańskiego AQI."
+  },
   "air-quality-mexico": {
     "title": "Jakość powietrza w Meksyku — ranking AQI na żywo",
     "label": "Meksyk",
@@ -62,6 +78,22 @@
     "metaDesc": "Ranking jakości powietrza dla Meksyku na żywo: miasta z najgorszym powietrzem według amerykańskiego AQI, od Doliny Meksyku po przemysłowy Bajío, aktualizacja co godzinę.",
     "leadCity": "Najgorsze powietrze w Meksyku jest teraz w miejscowości {city} — amerykański AQI {value}. Od wysoko położonej Doliny Meksyku po przemysłowy Bajío ten ranking na żywo wymienia {count} najbardziej zanieczyszczonych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Meksyku powietrze jest teraz najgorsze — w Dolinie Meksyku czy w regionie Bajío? Gdy napłyną odczyty, ten ranking na żywo uszereguje Meksyk, Tolucę, Guadalajarę, Monterrey i inne według amerykańskiego AQI."
+  },
+  "air-quality-mongolia": {
+    "title": "Zanieczyszczenie powietrza w Mongolii — ranking AQI na żywo",
+    "label": "Mongolia",
+    "metaTitle": "Smog w Mongolii — najgorsze powietrze w tej chwili",
+    "metaDesc": "Ranking amerykańskiego AQI dla Mongolii na żywo, gdzie dym z węgla w ułanbatorskich dzielnicach jurt napędza zimowe szczyty pyłów, z nową kolejnością co godzinę.",
+    "leadCity": "Za sprawą dymu na szczycie mongolskiego rankingu jakości powietrza jest {city} z amerykańskim AQI {value}. Przez długą zimę węgiel palony dla ciepła w dzielnicach jurt wypełnia dolinę Tuuł, a bezruch powietrza pod Bogd Chan Uul nie pozwala mu się rozejść; {count} najbardziej zanieczyszczonych miast szereguje się co godzinę.",
+    "leadEmpty": "Smog nad Ułan Bator czy powietrze w miastach Gobi — co wypada gorzej? Gdy napłyną pierwsze pomiary, ten ranking na żywo uszereguje Ułan Bator, Dzuunmod, Bajanchongor, Chowd i Sajnszand według amerykańskiego AQI."
+  },
+  "air-quality-nepal": {
+    "title": "Jakość powietrza w Nepalu — ranking AQI na żywo",
+    "label": "Nepal",
+    "metaTitle": "Jakość powietrza w Nepalu — gdzie jest najgorsze na żywo",
+    "metaDesc": "Powietrze w Nepalu jest najgorsze od późnej jesieni do wiosny, gdy żaden deszcz nie przemywa Doliny Katmandu; najbardziej dotknięte miasta są tu szeregowane co godzinę.",
+    "leadCity": "Z amerykańskim AQI {value} na czele nepalskiego rankingu zanieczyszczenia jest {city}. Kominy cegielni na dnie doliny, ruch samochodowy zamknięty przez wzgórza otaczające Katmandu i pożary pory suchej w środkowym pasie wzgórz — wszystko to składa się na tutejszy smog, a ten ranking na żywo obejmuje {count} najbardziej dotkniętych miast, odświeżanych co godzinę.",
+    "leadEmpty": "Czy najbrudniejsze powietrze Nepalu zalega w misie Katmandu, czy na przygranicznych równinach? Katmandu, Lalitpur, Bharatpur, Birgunj i Biratnagar trafiają do tabeli w kolejności amerykańskiego AQI, gdy tylko odezwą się ich czujniki."
   },
   "air-quality-north-macedonia": {
     "title": "Jakość powietrza w Macedonii Północnej — AQI na żywo",
@@ -94,6 +126,14 @@
     "metaDesc": "Serbski smog w formie rankingu: ogrzewanie węglem i drewnem, inwersje w dolinach i zagłębie węgla brunatnego Kolubary windują tu amerykański AQI najwyżej, co godzinę.",
     "leadCity": "Najbrudniejsze powietrze w Serbii wisi w tej chwili nad miastem {city}, gdzie amerykański AQI sięga {value}. Do zamglenia dokładają się domowe piece, ruch samochodowy przez Belgrad i elektrownie zagłębia Kolubary, a w bezwietrzne zimowe noce doliny Timoku i Zachodniej Morawy trzymają je tuż nad ziemią. Poniższa lista {count} miast układa się na nowo co godzinę.",
     "leadEmpty": "Belgrad, Valjevo, Užice, Bor i Pančevo na zmianę stają na czele serbskiej tabeli zanieczyszczeń, przede wszystkim w bezwietrzne noce sezonu grzewczego. Gdy napłyną pierwsze pomiary, ta strona ustawi je według amerykańskiego AQI."
+  },
+  "air-quality-south-korea": {
+    "title": "Jakość powietrza w Korei Południowej — ranking AQI na żywo",
+    "label": "Korea Południowa",
+    "metaTitle": "Jakość powietrza w Korei Południowej — najgorsze pyły teraz",
+    "metaDesc": "Dla każdego, kto sprawdza powietrze przed wyjściem z domu w Korei Południowej: ranking amerykańskiego AQI, na czele żółty pył i pyły napływowe, odświeżany co godzinę.",
+    "leadCity": "Przy amerykańskim AQI {value} żadne miasto w Korei Południowej nie oddycha gorszym powietrzem niż {city}. Wiosenny żółty pył znad Gobi i drobne pyły niesione nad wybrzeże Morza Żółtego docierają tu najpierw, a {count} miast z najgorszym powietrzem odświeża się co godzinę.",
+    "leadEmpty": "Czy powietrze jest dziś gorsze w regionie stołecznym, czy na wybrzeżu Morza Żółtego? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Seul, Incheon, Suwon, Pyeongtaek i inne miasta według amerykańskiego AQI."
   },
   "air-quality-thailand": {
     "title": "Jakość powietrza w Tajlandii — ranking AQI na żywo",
@@ -175,6 +215,22 @@
     "leadCity": "Najgłębszy mróz panuje w tej chwili w mieście {city}: {value} °C. Przymrozki zbierają się najpierw w zacisznych obniżeniach Dzukii i nad środkowym Niemnem, gdzie pogodne noce wypuszczają ciepło, podczas gdy Mierzeja Kurońska i zachodni brzeg zostają zwykle o kilka stopni łagodniejsze. Wymienionych jest {count} miast, a tabela powstaje na nowo co godzinę.",
     "leadEmpty": "W głębi Litwy czy nad Bałtykiem — gdzie mróz jest o tej godzinie najostrzejszy? Gdy tylko napłyną pierwsze pomiary, ten ranking na żywo ustawi Wilno, Kowno, Ucianę, Olitę i Kłajpedę od najniższej temperatury w górę."
   },
+  "cold-snap-mongolia": {
+    "title": "Siarczysty mróz w Mongolii — ranking temperatur na żywo",
+    "label": "Mongolia",
+    "metaTitle": "Mróz w Mongolii — najzimniejsze miasta na żywo",
+    "metaDesc": "Ranking temperatur w Mongolii na żywo: gdy zadomowi się wyż syberyjski, najzimniej robi się w kotlinach Changaju i na nizinach Uws, z aktualizacją co godzinę.",
+    "leadCity": "Mróz w Mongolii jest najgłębszy w mieście {city} — {value} °C. Gdy wyż syberyjski rozłoży się nad krajem, powietrze zbiera się w kotlinach Changaju i wzdłuż Kerulenu, a tak ciężka zima może przerodzić się w dzud dla pasterzy na stepie; ten ranking na żywo wymienia {count} najzimniejszych miast i aktualizuje się o pełnej godzinie.",
+    "leadEmpty": "Jak nisko spadła temperatura w północnych kotlinach i czy w Ułangomie jest zimniej niż na wschodnim stepie? Gdy napłyną pomiary, ten ranking na żywo ustawi Ułangom, Mörön, Czojbalsan, Darchan i Erdenet, od najzimniejszego w górę."
+  },
+  "cold-snap-nepal": {
+    "title": "Atak mrozu w Nepalu — temperatury na żywo",
+    "label": "Nepal",
+    "metaTitle": "Mróz w Nepalu — najzimniejsze miasta godzina po godzinie",
+    "metaDesc": "Grudzień i styczeń przynoszą w Nepalu najostrzejszy chłód, a równiny potrafią zejść tak nisko jak miasta w górach; ta strona trzyma je w kolejności co godzinę.",
+    "leadCity": "Dwie rzeczy decydują o najzimniejszych godzinach w Nepalu: mgła, która osiada nad Terajem wokół Janakpuru i Nepalgunju i nie chce się podnieść, oraz chłodne powietrze zsuwające się nocą z wyżyn Karnali. Razem sprowadzają temperaturę w mieście {city} do {value} °C — to pierwsze z {count} miast w tym rankingu, przestawianym co godzinę.",
+    "leadEmpty": "Najniższy odczyt przyjdzie z zamglonego Teraju czy z zachodnich wzgórz? Gdy tylko pojawią się dane, ten ranking na żywo ustawi Nepalgunj, Janakpur, Butwal, Dhangadhi i Pokharę w kolejności, od najzimniejszego miasta."
+  },
   "cold-snap-norway": {
     "title": "Atak mrozu w Norwegii — temperatury na żywo",
     "label": "Norwegia",
@@ -190,6 +246,14 @@
     "metaDesc": "Ranking mrozu w Rosji na żywo: najzimniejsze miasta od Syberii po Ural, uszeregowane według temperatury i aktualizowane co godzinę.",
     "leadCity": "Najzimniejszym miejscem w Rosji jest obecnie {city} z odczytem {value} °C. Od wnętrza Syberii po Ural i nizinę europejską ten ranking na żywo zestawia {count} najzimniejszych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie jest teraz najzimniej w Rosji — na Syberii czy na Uralu? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Jakuck, Norylsk, Nowosybirsk, Omsk i inne miasta według temperatury."
+  },
+  "cold-snap-south-korea": {
+    "title": "Atak mrozu w Korei Południowej — ranking temperatur na żywo",
+    "label": "Korea Południowa",
+    "metaTitle": "Mróz w Korei Południowej — najzimniejsze miasta teraz",
+    "metaDesc": "Wyż syberyjski wylewa się na północne wnętrze kraju i pasmo Taebaek: najzimniejsze miasta Korei Południowej według temperatury powietrza, budowane od nowa co godzinę.",
+    "leadCity": "W tej chwili nigdzie w Korei Południowej nie jest zimniej niż w mieście {city} — {value} °C. Zima przychodzi tu w rytmie samhan sa-on, czyli mniej więcej trzech mroźnych i czterech łagodniejszych dni, a w najostrzejsze noce chłodne powietrze spływa do dolin Taebaek w prowincji Gangwon; {count} miast z tej listy zamienia się miejscami z każdym kolejnym pomiarem.",
+    "leadEmpty": "Jak daleko na południe dotarło dziś syberyjskie powietrze? Gdy zaczną napływać pomiary, ten ranking na żywo uszereguje Chuncheon, Wonju, Uijeongbu, Paju i inne miasta według temperatury, od najzimniejszego."
   },
   "cold-snap-sweden": {
     "title": "Atak mrozu w Szwecji — temperatury na żywo",
@@ -327,6 +391,30 @@
     "leadCity": "Największe zagrożenie pożarowe w USA jest teraz w miejscowości {city}, ze wskaźnikiem pogody pożarowej {value}. Gdy upał, wiatr i susza łączą siły w Kalifornii i na śródlądowym Zachodzie, ten ranking na żywo wymienia {count} najgroźniejszych miejsc, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w USA zagrożenie pożarowe jest teraz największe — w Kalifornii czy na śródlądowym Zachodzie? Gdy napłyną odczyty, ten ranking na żywo uszereguje Los Angeles, Sacramento, Phoenix, Denver i inne według wskaźnika pogody pożarowej."
   },
+  "fog-germany": {
+    "title": "Mgła w Niemczech — ranking widzialności na żywo",
+    "label": "Niemcy",
+    "metaTitle": "Mgła w Niemczech — najmniejsza widzialność w tej chwili",
+    "metaDesc": "Gdzie w Niemczech zalega teraz mgła: ranking widzialności na żywo od Niziny Górnoreńskiej po dolinę Dunaju, z najbardziej zamglonym miastem na szczycie.",
+    "leadCity": "Najgorszą widzialność w Niemczech ma w tej godzinie {city} — zaledwie {valueKm} km. Chłodne powietrze osiada na Nizinie Górnoreńskiej i w dolinie Dunaju wokół Ulm i Ratyzbony, a gdy w listopadzie zamknie się nad Przedgórzem Alpejskim wysoka mgła, czyli Hochnebel, potrafi utrzymać się cały dzień; {count} miejscowości jest tu uszeregowanych i przeliczanych co godzinę.",
+    "leadEmpty": "Gdzie Niemcy najpierw tracą widok — na równinie Renu czy w kotlinie Dunaju poniżej Ulm? Gdy napłyną pomiary widzialności, ten ranking uszereguje Monachium, Kolonię, Fryburg Bryzgowijski, Ratyzbonę i Bremę, od najbardziej zamglonego."
+  },
+  "fog-italy": {
+    "title": "Mgła we Włoszech — ranking widzialności na żywo",
+    "label": "Włochy",
+    "metaTitle": "Mgła we Włoszech — gdzie Nizina Padańska tonie najgłębiej",
+    "metaDesc": "Ranking widzialności dla Włoch na żywo: zimowa mgła na Nizinie Padańskiej bywa tak gęsta, że zamyka autostrady — miasta od najbardziej zamglonego, co godzinę.",
+    "leadCity": "To Nizina Padańska decyduje o mgle we Włoszech, a w tej chwili najmniej widać w mieście {city} — {valueKm} km. Wilgotne powietrze zostaje tam uwięzione między Alpami a Apeninami na całe dnie, od Turynu przez Mediolan i Bolonię po laguny Wenecji Euganejskiej, a poniżej uszeregowano {count} miast, przestawianych co godzinę.",
+    "leadEmpty": "Jak głęboko w Nizinę Padańską sięga dziś gęsta mgła — aż po Turyn, czy tylko po Wenecję Euganejską? Gdy napłyną pomiary widzialności, ten ranking ustawi Mediolan, Bolonię, Turyn, Wenecję i Parmę w kolejności, od najbardziej zamglonego."
+  },
+  "fog-uk": {
+    "title": "Mgła w Wielkiej Brytanii — ranking widzialności na żywo",
+    "label": "Wielka Brytania",
+    "metaTitle": "Mgła w Wielkiej Brytanii — gdzie widzialność jest najmniejsza",
+    "metaDesc": "Ranking widzialności dla Wielkiej Brytanii na żywo: które miasta toną teraz we mgle, od mgły radiacyjnej w dolinach po morski haar znad Morza Północnego.",
+    "leadCity": "Widzialność spadła do {valueKm} km w mieście {city} i jest to najmniej w całej Wielkiej Brytanii. Bezwietrzne noce wypełniają najpierw doliny Tamizy, Severn i Trentu, a haar nasuwa się znad Morza Północnego na wschodnie wybrzeże o każdej porze roku; {count} najbardziej zamglonych miejsc wymieniono poniżej, z odświeżaniem co godzinę.",
+    "leadEmpty": "Czy gęsta mgła jest dziś najgłębsza w dolinach rzek, czy to haar trzyma się wschodniego wybrzeża? Gdy tylko napłyną pomiary widzialności, ten ranking ustawi Londyn, Manchester, Bristol, York i Aberdeen, od najbardziej zamglonego."
+  },
   "frost-germany": {
     "title": "Przymrozki w Niemczech — ranking na żywo",
     "label": "Niemcy",
@@ -350,6 +438,14 @@
     "metaDesc": "Ranking przymrozków dla Wielkiej Brytanii na żywo: gdzie nocne minimum jest teraz najniższe, od szkockich dolin na południe, aktualizacja co godzinę.",
     "leadCity": "Najsilniejszy przymrozek w Wielkiej Brytanii jest tej nocy w miejscowości {city}, gdzie minimum spada do {value} °C. Od podatnych na przymrozki szkockich dolin po osłonięte kotliny w głębi kraju ten ranking na żywo wymienia {count} najzimniejszych miejsc nocą, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Wielkiej Brytanii przymrozek jest tej nocy najsilniejszy — w szkockich dolinach czy w głębi Anglii? Gdy napłyną odczyty, ten ranking na żywo uszereguje Aviemore, Braemar, Shawbury, Benson i inne według nocnego minimum."
+  },
+  "heatwave-afghanistan": {
+    "title": "Upały w Afganistanie — ranking temperatur na żywo",
+    "label": "Afganistan",
+    "metaTitle": "Upały w Afganistanie — najgorętsze miasta co godzinę",
+    "metaDesc": "Temperatury w Afganistanie miasto po mieście na żywo: jak bardzo nizinne południe wyprzedza popołudniami miasta w górach, z godzinną aktualizacją.",
+    "leadCity": "Najwyższy odczyt w Afganistanie pochodzi w tej godzinie z miasta {city} — {value} °C. Upał zbiera się na południowych pustyniach: w dorzeczu Helmandu, w Registanie i na równinach Sistanu, gdzie latem wieje wiatr stu dwudziestu dni, podczas gdy w Hindukuszu jest znacznie chłodniej. Tabela {count} miast powstaje od nowa co godzinę.",
+    "leadEmpty": "Zanim spłyną pierwsze odczyty, tabela pozostaje pusta. Gdy się pojawią, ta strona ustawi Kandahar, Laszkargah, Herat, Dżalalabad i Kabul według bieżącej temperatury powietrza, od najgorętszego na górze."
   },
   "heatwave-albania": {
     "title": "Fala upałów w Albanii — ranking temperatur na żywo",
@@ -391,6 +487,14 @@
     "leadCity": "Najcieplejszym punktem Bahrajnu jest teraz {city} z wynikiem {value} °C. Na niskiej wyspie nad Zatoką Perską — gdzie wilgoć czyni upał jeszcze dotkliwszym — ten ranking na żywo zestawia {count} najgorętszych miejscowości kraju, aktualizowany co godzinę.",
     "leadEmpty": "Jak intensywny jest teraz upał w Bahrajnie? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Manamę, Ar-Rifę, Al-Muharrak i inne miejscowości według temperatury."
   },
+  "heatwave-bangladesh": {
+    "title": "Fala upałów w Bangladeszu — temperatury na żywo",
+    "label": "Bangladesz",
+    "metaTitle": "Upały w Bangladeszu — gdzie sięgają szczytu na żywo",
+    "metaDesc": "Ranking temperatur w Bangladeszu na żywo: które dystrykty biorą na siebie najwięcej z przedmonsunowego narastania upału, zanim nadejdą deszcze. Odświeżanie co godzinę.",
+    "leadCity": "Jeden odczyt góruje w tej godzinie nad resztą Bangladeszu: {value} °C w mieście {city}. Przedmonsunowy upał najpierw rozgaszcza się na wyżynie Barind, gdzie twarda czerwona gleba na zachód od Padmy wysycha całe tygodnie przed deltą i odbija popołudniowe słońce prosto w górę; {count} miast zmienia tu pozycje z każdą godzinną aktualizacją.",
+    "leadEmpty": "Najbardziej dotkliwe przedmonsunowe dni rodzą się w Bangladeszu na zachodzie, a nie w delcie. Ten ranking pozostaje pusty do czasu pierwszych temperatur; gdy nadejdą, na jego czele stanie najgorętsze z miast Rajshahi, Chuadanga, Jashore i Khulna."
+  },
   "heatwave-belgium": {
     "title": "Fala upałów w Belgii — temperatury na żywo",
     "label": "Belgia",
@@ -430,6 +534,14 @@
     "metaDesc": "Bułgarski ranking upałów na żywo: które miasta są najgorętsze, od Niziny Naddunajskiej po doliny na południe od Starej Płaniny, sortowany na nowo co godzinę.",
     "leadCity": "W całej Bułgarii najwyższą temperaturę notuje {city} — {value} °C. Największy upał zbiera się zwykle nad Maricą na Nizinie Górnotrackiej i w zacisznym południowym zachodzie w okolicach Sandanskiego, gdzie powietrze śródziemnomorskie wchodzi doliną Strumy; w zestawieniu {count} najgorętszych miast kraju, aktualizowanych co godzinę.",
     "leadEmpty": "Bułgarski upał rzadko rozkłada się równo: niziny się prażą, a miasta w górach zostają w tyle. Gdy napłyną pierwsze pomiary, ten ranking ustawi Płowdiw, Starą Zagorę, Ruse, Chaskowo i Sofię według temperatury."
+  },
+  "heatwave-cambodia": {
+    "title": "Ekstremalny upał w Kambodży — ranking na żywo",
+    "label": "Kambodża",
+    "metaTitle": "Ekstremalny upał w Kambodży — ranking miast na żywo",
+    "metaDesc": "Ranking upałów na żywo dla stolicy i miast prowincjonalnych Kambodży: które z nich piecze się teraz najmocniej, z kolejnością kreśloną od nowa co godzinę.",
+    "leadCity": "Kwiecień, ostatni bezwietrzny odcinek przed nadejściem monsunu południowo-zachodniego, to czas, gdy Kambodża piecze się najmocniej, a w tej godzinie najwyżej jest {city} z {value} °C. Płaska terasa zalewowa Tonle Sap i niziny Mekongu w stronę Kratie najdłużej trzymają ciepło. {count} najcieplejszych miast kraju szereguje się na nowo co godzinę.",
+    "leadEmpty": "Czy upał leży ciężej wokół wielkiego jeziora, czy na północnej równinie? Gdy napłyną pierwsze pomiary, ten ranking ustawi Phnom Penh, Battambang, Siem Reap, Kampong Cham i Kratie według tego, jak gorąco jest w nich w danej chwili."
   },
   "heatwave-canada": {
     "title": "Fala upałów w Kanadzie — temperatury na żywo",
@@ -502,6 +614,14 @@
     "metaDesc": "Ranking upałów w Grecji na żywo: najgorętsze miasta od równiny Tesalii po wyspy Morza Egejskiego i Kretę, uszeregowane według temperatury i aktualizowane co godzinę.",
     "leadCity": "Obecnie najgorętsze miasto w Grecji to {city} z temperaturą {value} °C. Od śródlądowej równiny Tesalii po wyspy Morza Egejskiego i Kretę ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Grecji jest teraz najgoręcej — na śródlądowych równinach czy na wyspach Morza Egejskiego? Gdy napłyną pomiary, ten ranking na żywo uszereguje Ateny, Saloniki, Larisę i inne miasta według temperatury."
+  },
+  "heatwave-hong-kong": {
+    "title": "Fala upałów w Hongkongu — ranking upałów na żywo",
+    "label": "Hongkong",
+    "metaTitle": "Upały w Hongkongu — najgorętsze dzielnice na żywo",
+    "metaDesc": "Ranking temperatur w Hongkongu na żywo: która z dzielnic Kowloonu, Nowych Terytoriów i obszarów peryferyjnych jest najgorętsza, w nowej kolejności co godzinę.",
+    "leadCity": "Kilka kilometrów w głąb lądu potrafi tu być warte dwa stopnie: bryza znad Zatoki Wiktorii trzyma nabrzeże w ryzach, a doliny za Tai Mo Shan wciąż się nagrzewają. Ta różnica sprawia, że na czele jest {city} z {value} °C, a {count} dzielnic z tej listy porządkuje się na nowo co godzinę.",
+    "leadEmpty": "Gdzie w regionie temperatura wspina się najwyżej w upalny dzień — na Nowych Terytoriach w głębi lądu czy na zatłoczonych ulicach Kowloonu? Gdy napłyną pomiary, ten ranking uszereguje Sha Tin, Yuen Long, Tai Po, Tsuen Wan i inne dzielnice według temperatury."
   },
   "heatwave-hungary": {
     "title": "Fala upałów na Węgrzech — ranking gorąca na żywo",
@@ -591,6 +711,14 @@
     "leadCity": "Najcieplej w Luksemburgu jest w tej chwili w miejscowości {city}, gdzie termometr wskazuje {value} °C. Od osłoniętej doliny Mozeli po stolicę i wyżynę Éislek ten ranking na żywo zestawia {count} najgorętszych miejscowości Wielkiego Księstwa, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Luksemburgu jest teraz najgoręcej — w dolinie Mozeli czy w stolicy? Gdy napłyną pomiary, ten ranking na żywo uszereguje Luksemburg, Esch-sur-Alzette, Differdange i inne miejscowości według temperatury."
   },
+  "heatwave-malaysia": {
+    "title": "Fala upałów w Malezji — temperatury na żywo",
+    "label": "Malezja",
+    "metaTitle": "Upały w Malezji — najgorętsze miasta w rankingu na żywo",
+    "metaDesc": "Upał w Malezji kulminuje wczesnym popołudniem i zwykle łamie go burza — ten godzinny ranking pokazuje, które miasto jest najwyżej, zanim spadnie deszcz.",
+    "leadCity": "Cisza międzymonsunowa sprawia, że {city} notuje {value} °C, czyli najwyższy odczyt w całej Malezji w tej godzinie. Przy słabym wietrze między dwoma monsunami ciepło gromadzi się nad równiną Kedah i w dolinach Peraku znacznie wcześniej niż na wybrzeżu; {count} miast sortuje się tu na nowo co godzinę.",
+    "leadEmpty": "Między monsunami upał kulminuje na północnych równinach czy w nadrzecznych miastach w głębi lądu? Gdy napłyną pomiary, ten ranking na żywo uszereguje Alor Setar, Ipoh, Johor Bahru, Sibu i inne miasta według temperatury."
+  },
   "heatwave-malta": {
     "title": "Fala upałów na Malcie — temperatury na żywo",
     "label": "Malta",
@@ -622,6 +750,14 @@
     "metaDesc": "Ranking upałów w Maroku na żywo: najgorętsze miasta od wybrzeża Atlantyku przez Atlas po saharyjskie południe, uszeregowane według temperatury i aktualizowane co godzinę.",
     "leadCity": "Aktualnie najgorętsze miasto Maroka to {city} z temperaturą {value} °C. Od wybrzeża Atlantyku przez pasma Atlasu po saharyjskie południe ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Maroku jest teraz najgoręcej — na wybrzeżu Atlantyku czy na przedsaharyjskich równinach? Gdy napłyną pomiary, ten ranking na żywo uszereguje Marrakesz, Casablankę, Fez i inne miasta według temperatury."
+  },
+  "heatwave-myanmar": {
+    "title": "Fala upałów w Mjanmie — temperatury na żywo",
+    "label": "Mjanma",
+    "metaTitle": "Upały w Mjanmie — najgorętsze miasta w tej chwili",
+    "metaDesc": "Ranking temperatur dla Mjanmy na żywo: które miasto jest teraz najgorętsze, jak miasta w głębi kraju wypadają na tle delty i wszystko przestawiane co godzinę.",
+    "leadCity": "Centralna strefa sucha, rozciągnięta wzdłuż Irawadi i odgrodzona od morza Górami Arakańskimi, bierze na siebie najostrzejszy upał Mjanmy od marca do maja, a {value} °C w mieście {city} to jego szczyt w tej godzinie. Wymieniono tu wszystkie miasta, w liczbie {count}, z odświeżaniem godzina po godzinie.",
+    "leadEmpty": "Mandalaj, Monywa, Magwe, Naypyidaw, Rangun: kolejność zmienia się nieustannie, a do pierwszych pomiarów nie ma czego szeregować. Gdy nadejdą, najgorętsze miasto Mjanmy trafi na sam szczyt listy."
   },
   "heatwave-namibia": {
     "title": "Fala upałów w Namibii — temperatury na żywo",
@@ -751,6 +887,14 @@
     "leadCity": "Najgorętszym miejscem w Republice Południowej Afryki jest w tej chwili {city} z temperaturą {value} °C. Od Prowincji Przylądkowej Północnej i nizinnego lowveldu Limpopo po płaskowyż Highveld ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie jest teraz najgoręcej w Republice Południowej Afryki — w Prowincji Przylądkowej Północnej czy na nizinach Limpopo? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Johannesburg, Pretorię, Durban, Polokwane i inne miasta według temperatury."
   },
+  "heatwave-south-korea": {
+    "title": "Fala upałów w Korei Południowej — temperatury na żywo",
+    "label": "Korea Południowa",
+    "metaTitle": "Upały w Korei Południowej — najgorętsze miasta na żywo",
+    "metaDesc": "Ranking temperatur w Korei Południowej na żywo: najsilniejszy upał gromadzi się w kotlinie Daegu w głębi lądu, a nie na wybrzeżu. Aktualizacja co godzinę.",
+    "leadCity": "Ranking upałów w Korei Południowej prowadzi {city} z temperaturą {value} °C. Ciepło zbiera się w zamkniętej kotlinie Daegu i w dolinach Nakdong w regionie Yeongnam na długo zanim dotrze na otwarte wybrzeże, a ten ranking na żywo zestawia {count} najgorętszych miast kraju, przestawianych co godzinę.",
+    "leadEmpty": "Gdzie upał w Korei Południowej daje się najbardziej we znaki — w kotlinie Daegu czy na uprzemysłowionym południowym wschodzie? Gdy napłyną pomiary, ten ranking na żywo uszereguje Daegu, Gumi, Changwon, Ulsan i inne miasta według temperatury powietrza."
+  },
   "heatwave-spain": {
     "title": "Fala upałów w Hiszpanii — temperatury na żywo",
     "label": "Hiszpania",
@@ -759,6 +903,14 @@
     "leadCity": "Najgoręcej w Hiszpanii jest obecnie w mieście {city}, które osiąga {value} °C. Od doliny Gwadalkiwiru w Andaluzji — jednego z najgorętszych zakątków Europy — po centralną mesetę ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Hiszpanii jest teraz najgoręcej — w andaluzyjskiej dolinie Gwadalkiwiru czy na centralnym płaskowyżu? Gdy napłyną pomiary, ten ranking na żywo uszereguje Sewillę, Kordobę, Madryt i inne miasta według temperatury."
   },
+  "heatwave-sri-lanka": {
+    "title": "Fala upałów na Sri Lance — ranking temperatur na żywo",
+    "label": "Sri Lanka",
+    "metaTitle": "Upały na Sri Lance — najgorętsze miasta godzina po godzinie",
+    "metaDesc": "Między monsunami upał narasta przez całe popołudnie; ta strona pokazuje, które miasto Sri Lanki prowadzi w danym momencie, z nowymi pomiarami co godzinę.",
+    "leadCity": "Kachchan, gorący suchy wiatr spływający z Wyżyny Centralnej na wschodnie niziny, potrafi wynieść tamtejsze miasto ponad całą resztę wyspy. W tej godzinie prowadzi {city} z {value} °C, przed północną strefą suchą i zapleczem Hambantoty; {count} miast, szeregowanych na nowo o każdej pełnej godzinie.",
+    "leadEmpty": "Co jest dziś cieplejsze — półwysep Jaffna czy równiny wokół Anuradhapury? Gdy napłyną pierwsze temperatury, ten ranking na żywo ustawi Jaffnę, Anuradhapurę, Vavuniyę, Trincomalee i Hambantotę w kolejności, od najgorętszego."
+  },
   "heatwave-switzerland": {
     "title": "Fala upałów w Szwajcarii — temperatury na żywo",
     "label": "Szwajcaria",
@@ -766,6 +918,14 @@
     "metaDesc": "Ranking upałów w Szwajcarii na żywo: najgorętsze miasta od Ticino na południe od Alp po doliny Rodanu i Renu, uszeregowane według temperatury i aktualizowane co godzinę.",
     "leadCity": "Najcieplejszym miejscem Szwajcarii jest w tej chwili {city} z temperaturą {value} °C. Od skąpanego w słońcu Ticino na południe od Alp po doliny Rodanu i Renu ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Szwajcarii jest teraz najgoręcej — w Ticino na południe od Alp czy w dolinie Rodanu? Gdy napłyną pomiary, ten ranking na żywo uszereguje Genewę, Zurych, Bazyleę, Lugano i inne miasta według temperatury."
+  },
+  "heatwave-taiwan": {
+    "title": "Ekstremalny upał na Tajwanie — ranking miast na żywo",
+    "label": "Tajwan",
+    "metaTitle": "Upały na Tajwanie — najgorętsze miasta wyspy na żywo",
+    "metaDesc": "Ranking temperatur na Tajwanie na żywo: od ciepła uwięzionego w Kotlinie Tajpej po wiatry fenowe spływające po zawietrznej stronie Gór Środkowych.",
+    "leadCity": "Odczyt {value} °C czyni z miasta {city} najgorętsze miejsce Tajwanu w tej godzinie. Ciepło osiada w Kotlinie Tajpej, skąd nie ma odpływu, a wiatry fenowe zsuwające się z Gór Środkowych potrafią podnieść temperaturę jeszcze wyżej na wschodnim wybrzeżu w okolicach Taitung; {count} najcieplejszych miast zmienia kolejność z godziny na godzinę.",
+    "leadEmpty": "Tajwański upał kulminuje w Kotlinie Tajpej czy na osłoniętym wschodnim wybrzeżu? Gdy tylko napłyną obserwacje, ten ranking na żywo uszereguje Tajpej, Nowe Tajpej, Taoyuan, Taitung i inne miasta według temperatury powietrza."
   },
   "heatwave-thailand": {
     "title": "Fala upałów w Tajlandii — temperatury na żywo",
@@ -823,6 +983,22 @@
     "leadCity": "Najgorętszym miejscem w Stanach Zjednoczonych jest obecnie {city} z temperaturą {value} °C. Od pustynnego Południowego Zachodu i Doliny Śmierci po południowe Wielkie Równiny ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie jest teraz najgoręcej w Stanach Zjednoczonych — na pustynnym Południowym Zachodzie czy na południowych Wielkich Równinach? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Phoenix, Las Vegas, Dallas, Sacramento i inne miasta według temperatury."
   },
+  "heatwave-uzbekistan": {
+    "title": "Fala upałów w Uzbekistanie — monitoring upałów na żywo",
+    "label": "Uzbekistan",
+    "metaTitle": "Upały w Uzbekistanie — gdzie w kraju jest najgoręcej",
+    "metaDesc": "Ranking temperatur w Uzbekistanie na żywo, od piasków Kyzył-kum po Kotlinę Fergańską — pokazuje, które miasto znosi najgorszy upał, z aktualizacją o pełnej godzinie.",
+    "leadCity": "Spośród {count} miast w tym rankingu najgoręcej jest teraz w mieście {city}, gdzie powietrze ma {value} °C. Między piaskami Kyzył-kum, dolnym biegiem Amu-darii i otoczoną górami Kotliną Fergańską suche kontynentalne lato rozrzuca odczyty po kraju bardzo szeroko. Pomiary z każdej godziny tasują całą listę od nowa.",
+    "leadEmpty": "Piaski Kyzył-kum, dolna Amu-daria pod Nukusem, otoczona górami Kotlina Fergańska: gdzie jest w tej chwili najgoręcej? Od pierwszych pomiarów ta tabela ustawia Taszkent, Samarkandę, Bucharę, Namangan i Nukus, od najgorętszego w dół."
+  },
+  "heatwave-vietnam": {
+    "title": "Fala upałów w Wietnamie — temperatury na żywo",
+    "label": "Wietnam",
+    "metaTitle": "Upały w Wietnamie — najgorętsze miasta w tej chwili",
+    "metaDesc": "Ranking upałów w Wietnamie na żywo: które miasta są najgorętsze, gdy gió Lào dociera do prowincji północno-środkowych i delty Rzeki Czerwonej. Nowa kolejność co godzinę.",
+    "leadCity": "Wiatr gió Lào dociera najpierw do prowincji północno-środkowych — to laotański wiatr, który przechodzi przez góry pozbawiony deszczu — a stamtąd upał przesuwa się na północ, w deltę Rzeki Czerwonej. Najmocniej znosi go {city} z temperaturą {value} °C — pierwsze miejsce wśród {count} najgorętszych miast kraju, w kolejności zmieniającej się z każdym godzinnym pomiarem.",
+    "leadEmpty": "Delta Rzeki Czerwonej i wybrzeże północno-środkowe rzadko osiągają szczyt w tym samym czasie. Gdy tylko napłyną pierwsze pomiary temperatury, ten ranking na żywo uszereguje Hanoi, Hajfong, Thanh Hoa, Vinh i inne miasta, od najgorętszego."
+  },
   "heatwave-zimbabwe": {
     "title": "Fala upałów w Zimbabwe — temperatury na żywo",
     "label": "Zimbabwe",
@@ -830,6 +1006,14 @@
     "metaDesc": "Ranking upałów w Zimbabwe na żywo: najgorętsze miasta od nizin doliny Zambezi po płaskowyż Highveld, uszeregowane według temperatury i aktualizowane co godzinę.",
     "leadCity": "Najgorętszym miejscem w Zimbabwe jest obecnie {city} z temperaturą {value} °C. Od doliny Zambezi i południowego lowveldu po płaskowyż Highveld ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie jest teraz najgoręcej w Zimbabwe — na nizinach Zambezi czy na płaskowyżu Highveld? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Harare, Bulawayo, Mutare i inne miasta według temperatury."
+  },
+  "heavy-rain-bangladesh": {
+    "title": "Ulewne deszcze w Bangladeszu — ranking opadów na żywo",
+    "label": "Bangladesz",
+    "metaTitle": "Ulewy w Bangladeszu — najbardziej mokre miasta teraz",
+    "metaDesc": "Nowcast opadów dla Bangladeszu na żywo, dla planujących podróż między ulewami — od haorów północnego wschodu po wybrzeże zatoki, z aktualizacją co godzinę.",
+    "leadCity": "Na czele bangladeskiego rankingu opadów stoi {city} z {value} mm spodziewanymi w oknie nowcastu. Monsunowe powietrze piętrzące się o wzgórza Meghalaji utrzymuje haory Sylhetu i wybrzeże Chattogramu jako najbardziej mokre miejsca kraju, a {count} wymienionych tu miast przestawia się co godzinę.",
+    "leadEmpty": "Wiosenne szkwały kalbaishakhi i letnie monsunowe ulewy mogą spaść niemal w każdym miejscu delty. Gdy nowcast się wypełni, ten ranking uszereguje Sylhet, Chattogram, Cox's Bazar, Barishal i inne miasta według spodziewanych opadów."
   },
   "heavy-rain-brazil": {
     "title": "Ulewne deszcze w Brazylii — monitoring na żywo",
@@ -863,6 +1047,14 @@
     "leadCity": "Najintensywniej pada w tej chwili w Japonii w mieście {city} — {value} mm w oknie nowcastu. Gdy front deszczowy baiu i przechodzące tajfuny zalewają archipelag, ten ranking na żywo zestawia {count} najbardziej deszczowych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie pada teraz najmocniej w Japonii — na Kiusiu czy na wybrzeżu Pacyfiku? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Tokio, Osakę, Fukuokę, Kagoshimę i inne miasta według sumy opadów."
   },
+  "heavy-rain-malaysia": {
+    "title": "Ulewne deszcze w Malezji — ranking opadów na żywo",
+    "label": "Malezja",
+    "metaTitle": "Ulewy w Malezji — najbardziej mokre miasta w tej chwili",
+    "metaDesc": "Ranking opadów w Malezji na żywo, dla śledzących ulewy tengkujuh na wschodnim wybrzeżu i popołudniowe burze nad Sarawakiem, przestawiany co godzinę.",
+    "leadCity": "Najwięcej deszczu w Malezji ma w tej chwili spaść w mieście {city} — {value} mm w oknie nowcastu. Od wybrzeża Kelantanu w uścisku monsunu północno-wschodniego po nadrzeczne miasteczka Sarawaku ten ranking na żywo zestawia {count} najbardziej deszczowych miast kraju, odświeżany co godzinę.",
+    "leadEmpty": "Po której stronie kraju pada w tej chwili — na przemoczonym przez tengkujuh wschodnim wybrzeżu czy na drugim brzegu Morza Południowochińskiego? Gdy tylko napłyną pomiary, ten ranking uszereguje Kuantan, Kota Bharu, Kuching, Sandakan i inne miasta według sumy opadów."
+  },
   "heavy-rain-philippines": {
     "title": "Ulewne deszcze na Filipinach — monitoring na żywo",
     "label": "Filipiny",
@@ -871,6 +1063,30 @@
     "leadCity": "Najintensywniej pada w tej chwili na Filipinach w mieście {city} — {value} mm w oknie nowcastu. Gdy monsun habagat i przechodzące tajfuny zalewają wyspy, ten ranking na żywo zestawia {count} najbardziej deszczowych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie pada teraz najmocniej na Filipinach — na Luzonie czy w regionie Visayas? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Manilę, Baguio, Cebu, Davao i inne miasta według sumy opadów."
   },
+  "heavy-rain-singapore": {
+    "title": "Ulewne deszcze w Singapurze — ranking opadów na żywo",
+    "label": "Singapur",
+    "metaTitle": "Ulewy w Singapurze — najbardziej mokre dzielnice na żywo",
+    "metaDesc": "Nowcast opadów dla dzielnic Singapuru na żywo: szybkie sprawdzenie, które osiedla łapią szkwał, podczas gdy reszta wyspy pozostaje sucha. Odświeżanie co godzinę.",
+    "leadCity": "Deszcz w Singapurze skupia się nad dzielnicą {city}, gdzie w oknie nowcastu ma spaść {value} mm. Przedświtowy szkwał znad Sumatry, nadciągający znad Cieśniny Malakka, potrafi zmoczyć jedno osiedle i ominąć sąsiednie, dlatego wymienione tu dzielnice, w liczbie {count}, są uszeregowane po kolei i aktualizowane co godzinę.",
+    "leadEmpty": "Deszcz pada tu plamami: nad centralnym obszarem zlewni może lać, a wschodnie osiedla pozostają suche. Gdy nowcast dostarczy pierwsze odczyty, ten ranking uszereguje Bukit Timah, Ang Mo Kio, Clementi, Changi i inne dzielnice według sumy opadów."
+  },
+  "heavy-rain-sri-lanka": {
+    "title": "Ulewne deszcze na Sri Lance — monitoring opadów na żywo",
+    "label": "Sri Lanka",
+    "metaTitle": "Ulewy na Sri Lance — najbardziej mokre miasta teraz",
+    "metaDesc": "Nowcast opadów dla Sri Lanki na żywo, dla śledzących, czy mocniej leje w strefie wilgotnej, czy na wschodnich nizinach — przestawiany co godzinę.",
+    "leadCity": "Pod największą ulewą na Sri Lance jest teraz {city} — {value} mm ma tam spaść w ciągu najbliższych dwóch godzin. Chmury mogą piętrzyć się o wzgórza strefy wilgotnej za Ratnapurą albo nadciągać z monsunem północno-wschodnim na wybrzeże Batticaloa; tak czy inaczej {count} najbardziej mokrych miast wyspy zmienia kolejność z każdym godzinnym nowcastem.",
+    "leadEmpty": "Czy deszcz na wyspie pada najmocniej w południowo-zachodniej strefie wilgotnej, czy nad wschodnimi równinami? Ranking wypełni się przy pierwszym nowcaście: Kolombo, Ratnapura, Galle, Kalutara i Matara, od najbardziej mokrego miasta."
+  },
+  "heavy-rain-taiwan": {
+    "title": "Ulewy na Tajwanie — monitoring opadów na żywo",
+    "label": "Tajwan",
+    "metaTitle": "Ulewy na Tajwanie — ranking opadów dla całej wyspy",
+    "metaDesc": "Nowcast opadów dla największych miast Tajwanu, śledzący deszcze śliwkowe, letnie tajfuny i monsun północno-wschodni, przeliczany co godzinę z pomiarów na żywo.",
+    "leadCity": "Najobfitsze opady na Tajwanie zbierają się nad miastem {city} — {value} mm w oknie nowcastu. Niezależnie od tego, czy przynoszą je wczesnoletnie deszcze śliwkowe, przechodzący tajfun, czy monsun północno-wschodni piętrzący chmury o wzgórza za równiną Lanyang, {count} najbardziej deszczowych miast aktualizuje się o pełnej godzinie.",
+    "leadEmpty": "Keelung i równina Lanyang łapią najbardziej mokrą pogodę wyspy częściej niż jakiekolwiek inne miejsce. Gdy napłyną odczyty z nowcastu, ta tablica uszereguje Keelung, Yilan, Hualien, Pingtung i inne miasta według spodziewanego deszczu."
+  },
   "heavy-rain-uk": {
     "title": "Ulewne deszcze w Wielkiej Brytanii — monitoring na żywo",
     "label": "Wielka Brytania",
@@ -878,6 +1094,22 @@
     "metaDesc": "Ranking opadów w Wielkiej Brytanii na żywo: gdzie fronty atlantyckie wylewają teraz najwięcej deszczu, od zachodnich wzgórz ku wschodowi, aktualizowany co godzinę.",
     "leadCity": "Najintensywniej pada w tej chwili w Wielkiej Brytanii w mieście {city} — {value} mm w oknie nowcastu. Gdy fronty atlantyckie piętrzą się nad zachodnimi wzgórzami, ten ranking na żywo zestawia {count} najbardziej deszczowych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie pada teraz najmocniej w Wielkiej Brytanii — na zachodnich wzgórzach czy na południu? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Cardiff, Manchester, Glasgow, Belfast i inne miasta według sumy opadów."
+  },
+  "heavy-rain-vietnam": {
+    "title": "Ulewne deszcze w Wietnamie — ranking opadów na żywo",
+    "label": "Wietnam",
+    "metaTitle": "Ulewy w Wietnamie — opady miasto po mieście na żywo",
+    "metaDesc": "Ranking opadów w Wietnamie z nowcastu, dla obserwujących wybrzeże środkowe, gdzie chmury spiętrzone o Góry Annamskie dają najobfitsze deszcze w całym kraju.",
+    "leadCity": "Najmocniej pada w mieście {city}, gdzie nowcast zapowiada {value} mm w ciągu najbliższych dwóch godzin. Na wybrzeżu środkowym chmury spiętrzone o Góry Annamskie i przeciskane przez przełęcz Hai Van potrafią zalać ulice w godzinę, dlatego {count} wymienionych tu miast odświeża się co godzinę.",
+    "leadEmpty": "Czy najsilniejsze opady stoją nad przełęczą Hai Van, czy dalej na południe wzdłuż wybrzeża? Gdy napłyną pomiary z nowcastu, ta tablica na żywo uszereguje Hue, Da Nang, Quy Nhon, Nha Trang i inne miasta według deszczu spodziewanego w ciągu najbliższych dwóch godzin."
+  },
+  "mugginess-hong-kong": {
+    "title": "Parność w Hongkongu — ranking punktu rosy na żywo",
+    "label": "Hongkong",
+    "metaTitle": "Parność w Hongkongu — gdzie powietrze jest najcięższe",
+    "metaDesc": "Procent wilgotności to ukrywa, punkt rosy nie: ten ranking pokazuje, które dzielnice Hongkongu niosą teraz najcięższe powietrze, budowany od nowa o pełnej godzinie.",
+    "leadCity": "W dzielnicy {city} punkt rosy podniósł się do {value} °C, wyżej niż gdziekolwiek indziej w regionie. Wiosenne wiatry z południa nasuwają ciepłe powietrze znad Morza Południowochińskiego na grunt wychłodzony jeszcze przez zimę, a mgła tworzy się nad Lantau i ujściem Rzeki Perłowej wiele tygodni przed nadejściem letniego monsunu; {count} dzielnic, opisywanych na nowo co godzinę.",
+    "leadEmpty": "Wilgotne wiosenne wiatry z południa i letni monsun potrafią zostawić region lepkim na całe dnie. Gdy napłyną pierwsze pomiary, ten ranking uszereguje Tsim Sha Tsui, Kwun Tong, Tuen Mun, Cheung Chau i inne dzielnice według punktu rosy."
   },
   "mugginess-india": {
     "title": "Parność w Indiach — ranking wilgotności na żywo",
@@ -895,6 +1127,30 @@
     "leadCity": "Najbardziej parno w Japonii jest teraz w miejscowości {city}, gdzie punkt rosy wynosi {value} °C. Przez całe lepkie japońskie lato ten ranking na żywo wymienia {count} miast, w których powietrze jest najbardziej duszne, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Japonii jest teraz najbardziej parno — na równinie Kanto czy na zachodzie? Gdy napłyną odczyty, ten ranking na żywo uszereguje Tokio, Osakę, Nagoję, Fukuokę i inne według punktu rosy."
   },
+  "mugginess-singapore": {
+    "title": "Parność w Singapurze — punkt rosy na żywo",
+    "label": "Singapur",
+    "metaTitle": "Parność w Singapurze — gdzie jest teraz najduszniej",
+    "metaDesc": "Punkt rosy w Singapurze prawie nie spada po zmroku, więc północ bywa równie duszna jak popołudnie — ranking dzielnic wyspy, przeliczany co godzinę.",
+    "leadCity": "Robią to cieśniny: ciepła woda w Cieśninie Johor na północy i w Cieśninie Singapurskiej na południu utrzymuje powietrze nasycone wilgocią przez cały rok, a w tej godzinie najcięższe wydaje się w dzielnicy {city}, gdzie punkt rosy sięga {value} °C — wszystkie ujęte tu dzielnice i obszary planistyczne, w liczbie {count}, są szeregowane na nowo co godzinę.",
+    "leadEmpty": "Nawet na tak małej wyspie jedna dzielnica zawsze jest cięższa od pozostałych. Gdy tylko zaczną napływać odczyty punktu rosy, swoje miejsca zajmą tu Woodlands, Yishun, Tampines, Jurong West i inne, od najbardziej parnej."
+  },
+  "mugginess-south-korea": {
+    "title": "Parność w Korei Południowej — ranking punktu rosy na żywo",
+    "label": "Korea Południowa",
+    "metaTitle": "Parność w Korei Południowej — gdzie powietrze jest najcięższe",
+    "metaDesc": "Ranking punktu rosy na czas jangmy, gdy południowe wybrzeże i Jeju przestają stygnąć nocą, a powietrze znad morza robi się ciężkie — przestawiany co godzinę.",
+    "leadCity": "Parność w Korei Południowej osiąga szczyt w mieście {city}, gdzie punkt rosy wynosi {value} °C. Kiedy front jangmy zatrzymuje się nad południowym wybrzeżem, ciepłe morskie powietrze nie pozwala nocom ostygnąć od Jeju po Morze Południowe, a ten ranking na żywo zestawia {count} najbardziej dusznych miast, aktualizowany co godzinę.",
+    "leadEmpty": "W czasie jangmy noce na południowym wybrzeżu ledwie stygną. Gdy napłyną odczyty, ten ranking na żywo uszereguje Busan, Yeosu, Mokpo, Jeju i inne miasta według punktu rosy, stawiając najcięższe powietrze na szczycie."
+  },
+  "mugginess-taiwan": {
+    "title": "Lepkie powietrze na Tajwanie — punkt rosy na żywo",
+    "label": "Tajwan",
+    "metaTitle": "Lepkie powietrze na Tajwanie — gdzie punkt rosy jest najwyższy",
+    "metaDesc": "Ranking punktu rosy dla Tajwanu pokazuje, które miasta duszą najwcześniej: zwykle są to równina Chianan i ciepłe wybrzeże południowo-zachodnie wokół Kaohsiungu.",
+    "leadCity": "Najgęstsze powietrze jest w mieście {city}, gdzie punkt rosy sięga {value} °C. Na południe od Zwrotnika Raka ciepła woda w Cieśninie Tajwańskiej utrzymuje równinę Chianan nasyconą wilgocią, a odczyt powyżej 24 °C to dla większości ludzi już zaduch; {count} miast, przeliczanych co godzinę.",
+    "leadEmpty": "Który zakątek Tajwanu jest dziś w nocy najbardziej duszny — równina Chianan czy kotlina Taichung? Gdy napłyną odczyty punktu rosy, ten ranking na żywo uszereguje Kaohsiung, Tainan, Chiayi, Taichung i inne miasta według ciężkości powietrza."
+  },
   "mugginess-thailand": {
     "title": "Parność w Tajlandii — ranking wilgotności na żywo",
     "label": "Tajlandia",
@@ -910,6 +1166,14 @@
     "metaDesc": "Ranking parności dla Stanów Zjednoczonych na żywo: gdzie powietrze jest teraz najbardziej duszne według punktu rosy, od wybrzeża Zatoki Meksykańskiej w głąb kraju, aktualizacja co godzinę.",
     "leadCity": "Najbardziej parno w USA jest teraz w miejscowości {city}, gdzie punkt rosy wynosi {value} °C. Od wybrzeża Zatoki Meksykańskiej po wilgotny Środkowy Zachód ten ranking na żywo wymienia {count} miast, w których powietrze jest najbardziej duszne, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w USA jest teraz najbardziej parno — nad Zatoką Meksykańską czy na Środkowym Zachodzie? Gdy napłyną odczyty, ten ranking na żywo uszereguje Houston, Nowy Orlean, Miami, Chicago i inne według punktu rosy."
+  },
+  "mugginess-vietnam": {
+    "title": "Parność w Wietnamie — ranking punktu rosy na żywo",
+    "label": "Wietnam",
+    "metaTitle": "Parność w Wietnamie — punkty rosy na południu na żywo",
+    "metaDesc": "Ranking punktu rosy dla Wietnamu: najcięższe powietrze zbiera się zwykle w delcie Mekongu i na wybrzeżu od strony Zatoki Tajlandzkiej, a ta strona pokazuje, gdzie.",
+    "leadCity": "Duszniej niż w mieście {city} nie jest teraz nigdzie w Wietnamie — punkt rosy wynosi tam {value} °C. Kiedy monsun południowo-zachodni przenosi powietrze znad Zatoki Tajlandzkiej nad deltę Mekongu, wszystko powyżej 24 °C odbiera się już nie jako ciepło, lecz jako zaduch, dlatego ten ranking {count} miast aktualizuje się co godzinę.",
+    "leadEmpty": "Jak gęste jest dziś po południu powietrze nad deltą Mekongu? Gdy napłyną pierwsze odczyty punktu rosy, ten ranking na żywo ustawi Ho Chi Minh, Bien Hoa, Can Tho, Ca Mau i inne miasta według tego, jak duszne jest w nich powietrze."
   },
   "pollen-belgium": {
     "title": "Pyłki w Belgii — ranking stężeń na żywo",

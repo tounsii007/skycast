@@ -1,4 +1,12 @@
 {
+  "air-quality-bangladesh": {
+    "title": "Õhukvaliteet Bangladeshis — AQI edetabel otse",
+    "label": "Bangladesh",
+    "metaTitle": "Õhukvaliteet Bangladeshis — USA AQI linnade kaupa",
+    "metaDesc": "Bangladeshi reaalajas USA AQI edetabel neile, kes otsustavad, kas panna mask ette või hoida kuivaperioodi sudu ajal aknad kinni, uuendatud täistunnil.",
+    "leadCity": "Praegu on Bangladeshi halvim õhk linna {city} kohal, kus USA AQI on {value}. Talviste tippude taga on Dhaka ümbruse telliseahjude suits ning kuivaperioodi vaiksed jahedad ööd, mis hoiavad selle maapinna lähedal; {count} linna nimekiri koostatakse kord tunnis uuesti.",
+    "leadEmpty": "Kuivaperioodi inversioonid võivad hoida suitsu Buriganga kohal päevi, enne kui tuul selle laiali ajab. Kui näidud laekuvad, järjestab see edetabel USA AQI järgi Dhaka, Narayanganji, Gazipuri, Rangpuri ja teised linnad."
+  },
   "air-quality-bosnia-herzegovina": {
     "title": "Õhukvaliteet Bosnias ja Hertsegoviinas — AQI otse",
     "label": "Bosnia ja Hertsegoviina",
@@ -55,6 +63,14 @@
     "leadCity": "Praegu on halvim õhk Iraanis linnas {city}, kus USA AQI on {value}. Teherani nõost tööstuslinnadeni loetleb see reaalajas edetabel riigi {count} saastunuimat linna, mida uuendatakse iga tunni tagant.",
     "leadEmpty": "Kus on Iraani õhk praegu halvim — Teherani nõos või mujal? Kui andmed saabuvad, järjestab see reaalajas edetabel USA AQI järgi Teherani, Ahvazi, Isfahani, Karaji ja teised linnad."
   },
+  "air-quality-malaysia": {
+    "title": "Õhukvaliteet Malaisias — AQI edetabel reaalajas",
+    "label": "Malaisia",
+    "metaTitle": "Õhukvaliteet Malaisias — halvim õhk tunni kaupa",
+    "metaDesc": "Malaisia linnade reaalajas USA AQI edetabel astmaatikutele, lapsevanematele ja kõigile, kes suitsuhooaja saabudes õuesolekut kaaluvad, uuendatud iga tunni tagant.",
+    "leadCity": "Malaisia õhukvaliteedi edetabeli tipus on {city}, kus USA AQI on {value}. Turba- ja metsapõlengute suits, mille edelamussoon kaasa toob, võib püsida Klangi oru kohal päevade kaupa, ja see reaalajas tabel loetleb {count} halvima õhuga linna, mille järjestus värskendatakse täistunnil.",
+    "leadEmpty": "Kus on Malaisia õhk täna halvim — tööstuslikul läänerannikul või Põhja-Borneo linnades? Kui esimesed näidud saabuvad, järjestab see reaalajas tabel USA AQI järgi Kuala Lumpuri, Petaling Jaya, Melaka, Miri ja teised linnad."
+  },
   "air-quality-mexico": {
     "title": "Õhukvaliteet Mehhikos — AQI edetabel otse",
     "label": "Mehhiko",
@@ -62,6 +78,22 @@
     "metaDesc": "Mehhiko reaalajas õhukvaliteedi edetabel: linnad, kus õhk on praegu USA AQI järgi kõige halvem, Mehhiko orust tööstuslikku Bajíosse, uuendatud iga tund.",
     "leadCity": "Praegu on Mehhiko halvim õhk linnas {city}, kus USA AQI {value}. Kõrgel asuvast Mehhiko orust tööstuslikku Bajíosse loetleb see reaalajas edetabel riigi {count} saastatuimat linna, uuendatuna iga tunni tagant.",
     "leadEmpty": "Kus on Mehhiko õhk praegu kõige halvem — Mehhiko orus või Bajíos? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Mexico, Toluca, Guadalajara, Monterrey ja teised USA AQI järgi."
+  },
+  "air-quality-mongolia": {
+    "title": "Õhusaaste Mongoolias — AQI edetabel reaalajas",
+    "label": "Mongoolia",
+    "metaTitle": "Õhusaaste Mongoolias — halvim õhk praegu",
+    "metaDesc": "Mongoolia reaalajas USA AQI edetabel, kus Ulaanbaatari jurtalinnakute söesuits toob talvised peenosakeste tipud, uue järjestusega iga tunni tagant.",
+    "leadCity": "Suits on tõstnud linna {city} Mongoolia õhukvaliteedi edetabeli etteotsa, kus USA AQI on {value}. Läbi pika talve täidab jurtalinnakutes soojaks köetav süsi Tuuli oru ja Bogd Hani mäe all seisev õhk ei lase sel kuhugi liikuda; {count} kõige saastunumat linna järjestatakse iga tunni tagant ümber.",
+    "leadEmpty": "Kuidas võrrelda Ulaanbaatari kohal seisvat suitsu Gobi linnade õhuga? Kui esimesed näidud laekuvad, järjestab see reaalajas edetabel USA AQI järgi Ulaanbaatari, Zuunmodi, Bajanhongori, Hovdi ja Sainšandi."
+  },
+  "air-quality-nepal": {
+    "title": "Õhukvaliteet Nepalis — AQI edetabel reaalajas",
+    "label": "Nepal",
+    "metaTitle": "Õhukvaliteet Nepalis — kus on õhk halvim otse",
+    "metaDesc": "Nepali õhk on halvim hilissügisest kevadeni, kui vihm Katmandu orgu ei puhasta; enim kannatanud linnad on siin reastatud ja üle vaadatud iga tunni tagant.",
+    "leadCity": "USA AQI {value} tõstab linna {city} Nepali saasteedetabeli etteotsa. Oru põhjas seisvate telliseahjude korstnad, Katmandut ümbritsevate mägede vahele lõksu jäänud liiklus ja kuivaperioodil keskmäestikus põlevad tuled toidavad kõik seda sompu, ja see reaalajas edetabel hoiab {count} enim kannatanud linna, värskendatuna iga tunni tagant.",
+    "leadEmpty": "Kas Nepali kõige mustem õhk on Katmandu kausis või all piiritasandikel? Katmandu, Lalitpur, Bharatpur, Birgunj ja Biratnagar lähevad tabelisse USA AQI järjekorras kohe, kui nende andurid teatavad."
   },
   "air-quality-north-macedonia": {
     "title": "Õhukvaliteet Põhja-Makedoonias — AQI otse",
@@ -94,6 +126,14 @@
     "metaDesc": "Serbia sudu edetabelina: söe- ja puuküte, orgude inversioonid ning Kolubara pruunsöevöönd tõstavad USA AQI siin kõrgeimaks, ümber järjestatud iga tunni tagant.",
     "leadCity": "Serbia mustim õhk seisab praegu linna {city} kohal, kus USA AQI on {value}. Vinet toidavad kodused ahjud, Belgradi läbiv liiklus ja Kolubara nõo elektrijaamad ning vaiksetel talveöödel hoiavad Timoki ja Zapadna Morava orud selle maapinna ligi. Alljärgnevad {count} linna reastatakse ümber iga tunni tagant.",
     "leadEmpty": "Belgrad, Valjevo, Užice, Bor ja Pančevo vahetavad Serbia saasteedetabeli tipus kohti, eelkõige tuulevaiksetel küttehooaja öödel. Kui esimesed mõõtmised laekuvad, reastab see lehekülg nad USA AQI järgi."
+  },
+  "air-quality-south-korea": {
+    "title": "Õhukvaliteet Lõuna-Koreas — AQI edetabel reaalajas",
+    "label": "Lõuna-Korea",
+    "metaTitle": "Õhukvaliteet Lõuna-Koreas — kus on peentolmu enim",
+    "metaDesc": "Neile, kes kontrollivad enne väljaminekut Lõuna-Korea õhku: USA AQI edetabel, mida juhivad kollane tolm ja piiriülene peentolm, uue järjestusega iga tund.",
+    "leadCity": "USA AQI väärtusel {value} ei hinga ükski Lõuna-Korea linn halvemat õhku kui {city}. Gobi kõrbest kevadega saabuv kollane tolm ja Kollase mere kohalt kantav peentolm jõuavad esimesena just siia, ning {count} halvima õhuga linna nimekiri värskendatakse iga tunni tagant.",
+    "leadEmpty": "Kummal on täna halvem õhk — pealinnaregioonil või Kollase mere rannikul? Niipea kui näidud saabuvad, järjestab see reaalajas edetabel USA AQI järgi Souli, Incheoni, Suwoni, Pyeongtaeki ja teised linnad."
   },
   "air-quality-thailand": {
     "title": "Õhukvaliteet Tais — AQI edetabel reaalajas",
@@ -175,6 +215,22 @@
     "leadCity": "Kõige sügavam külm on praegu linnas {city}: {value} °C. Pakane koguneb esimesena Dzūkija varjulistesse nõgudesse ja Nemunase keskjooksule, kus selged ööd soojuse minema viivad, samal ajal kui Kura säär ja läänerannik jäävad tavaliselt paar kraadi pehmemaks. Loetletud on kõik {count} linna ja tabel koostatakse uuesti iga tunni tagant.",
     "leadEmpty": "Leedu sisemaa või Läänemere rannik — kus on külm sel tunnil kõige teravam? Kohe kui esimesed näidud laekuvad, järjestab see reaalajas edetabel Vilniuse, Kaunase, Utena, Alytuse ja Klaipėda madalaimast temperatuurist alates."
   },
+  "cold-snap-mongolia": {
+    "title": "Käre külm Mongoolias — temperatuuride edetabel",
+    "label": "Mongoolia",
+    "metaTitle": "Külmalaine Mongoolias — külmimad linnad otse",
+    "metaDesc": "Mongoolia reaalajas temperatuuriedetabel: kui Siberi kõrgrõhkkond kohale settib, on kõige külmemad Hangai nõod ja Uvsi madalikud, tunniste uuendustega.",
+    "leadCity": "Mongoolia külm on kõige sügavam linnas {city}, kus on {value} °C. Kui Siberi kõrgrõhkkond riigi kohale settib, koguneb õhk Hangai nõgudesse ja Herleni äärde, ning nii ränk talv võib stepikarjakasvatajate jaoks minna üle dzudiks; see reaalajas edetabel loetleb {count} külmimat linna ja uueneb täistunnil.",
+    "leadEmpty": "Kui madalale on temperatuur põhjapoolsetes nõgudes langenud ja kas Ulaangomis on külmem kui idastepis? Kui näidud laekuvad, järjestab see reaalajas edetabel Ulaangomi, Möröni, Tšoibalsani, Darhani ja Erdeneti külmimast alates."
+  },
+  "cold-snap-nepal": {
+    "title": "Külmalaine Nepalis — temperatuurid otse",
+    "label": "Nepal",
+    "metaTitle": "Külmalaine Nepalis — külmimad linnad tunni kaupa",
+    "metaDesc": "Detsember ja jaanuar toovad Nepali teravaima külma ja tasandikel võib näit langeda sama madalale kui mägilinnades; see leht hoiab linnad järjekorras, uuendades iga tund.",
+    "leadCity": "Nepali külmimate tundide taga on kaks asja: udu, mis settib Janakpuri ja Nepalgunji ümbruses Terai kohale ega taha hajuda, ning öösel Karnali kõrgmäestikust alla libisev külm õhk. Koos on need viinud linna {city} {value} °C-ni, esimesena siin reastatud {count} linnast, mis saavad iga tund uue järjekorra.",
+    "leadEmpty": "Tuleb madalaim näit udusest Teraist või lääne mägedest? Niipea kui andmed saabuvad, seab see reaalajas edetabel ritta Nepalgunji, Janakpuri, Butwali, Dhangadhi ja Pokhara, külmim linn eespool."
+  },
   "cold-snap-norway": {
     "title": "Külmalaine Norras — temperatuurid reaalajas",
     "label": "Norra",
@@ -190,6 +246,14 @@
     "metaDesc": "Reaalajas külmaedetabel Venemaa kohta: külmimad linnad Siberist Uuraliteni, järjestatud temperatuuri järgi ja uuendatud iga tunni tagant.",
     "leadCity": "Praegu on Venemaal kõige külmem paik {city}, kus on {value} °C. Siberi sisemaalt Uuralite ja Euroopa tasandikuni loetleb see reaalajas edetabel riigi {count} külmimat linna, mida uuendatakse iga tunni tagant.",
     "leadEmpty": "Kus on Venemaal praegu kõige külmem — Siberis või Uuralites? Kui andmed saabuvad, järjestab see reaalajas edetabel temperatuuri järgi Jakutski, Norilski, Novosibirski, Omski ja teised linnad."
+  },
+  "cold-snap-south-korea": {
+    "title": "Külmalaine Lõuna-Koreas — temperatuuride edetabel",
+    "label": "Lõuna-Korea",
+    "metaTitle": "Külmalaine Lõuna-Koreas — külmimad linnad praegu",
+    "metaDesc": "Jälgi Siberi kõrgrõhkkonda, kui see valgub üle põhjapoolse sisemaa ja Taebaeki mäestiku: Lõuna-Korea külmimad linnad õhutemperatuuri järgi, koostatud iga tund uuesti.",
+    "leadCity": "Praegu ei ole Lõuna-Koreas kusagil külmem kui linnas {city}, kus on {value} °C. Talv tuleb siia samhan sa-oni rütmis, umbes kolm külma päeva ja neli leebemat, ning teravaimatel öödel koguneb õhk Gangwoni Taebaeki orgudesse; siin loetletud {count} linna vahetavad kohti iga tunni näitudega.",
+    "leadEmpty": "Kui kaugele lõunasse on Siberi õhk täna jõudnud? Kui näidud hakkavad saabuma, järjestab see reaalajas edetabel temperatuuri järgi Chuncheoni, Wonju, Uijeongbu, Paju ja teised linnad, külmimast alates."
   },
   "cold-snap-sweden": {
     "title": "Külmalaine Rootsis — temperatuurid reaalajas",
@@ -327,6 +391,30 @@
     "leadCity": "Praegu on USA suurim tuleoht kohas {city}, kus tuleohu skoor on {value}. Kui kuumus, tuul ja põud Californias ja sisemaises läänes kokku langevad, loetleb see reaalajas edetabel {count} kõige ohtlikumat paika, uuendatuna iga tunni tagant.",
     "leadEmpty": "Kus on USA-s praegu tuleoht suurim — Californias või sisemaises läänes? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Los Angelese, Sacramento, Phoenixi, Denveri ja teised tuleohu skoori järgi."
   },
+  "fog-germany": {
+    "title": "Udu Saksamaal — nähtavuse edetabel reaalajas",
+    "label": "Saksamaa",
+    "metaTitle": "Udu Saksamaal — kus on nähtavus praegu halvim",
+    "metaDesc": "Kus Saksamaa on praegu udus: reaalajas nähtavuse edetabel Ülem-Reini madalikust Doonau nõoni, kõige udusem paik püsib alati tabeli tipus.",
+    "leadCity": "Kõige halvem nähtavus on sel tunnil linnas {city}, kus see on langenud {valueKm} km-ni. Külm õhk settib Ülem-Reini madalikule ja Doonau nõkku Ulmi ning Regensburgi ümbruses, ja kui novembrikuine kõrgudu ehk Hochnebel Alpide eelmaa kohal sulgub, võib see püsida terve päeva; siin on reastatud {count} paika ja tabel koostatakse iga tund uuesti.",
+    "leadEmpty": "Kus kaob Saksamaal vaade esimesena — Reini tasandikul või Doonau nõos Ulmi all? Kui nähtavuse näidud saabuvad, järjestab see edetabel Müncheni, Kölni, Freiburgi, Regensburgi ja Bremeni kõige udusemast alates."
+  },
+  "fog-italy": {
+    "title": "Udu Itaalias — nähtavuse edetabel otse",
+    "label": "Itaalia",
+    "metaTitle": "Udu Itaalias — kus Po tasandik on tihedaim",
+    "metaDesc": "Itaalia reaalajas nähtavuse edetabel, kus Po tasandiku talvine udu on nii tihe, et sulgeb kiirteid: linnad kõige udusemast alates, värskendatud iga tunni tagant.",
+    "leadCity": "Itaalias pole nähtavus hetkel kusagil halvem kui linnas {city}, kus see on langenud {valueKm} km-ni. Po tasandik püüab niiske õhu Alpide ja Apenniinide vahele päevadeks kinni, Torinost läbi Milano ja Bologna Veneto laguunideni, ja allpool on reastatud {count} linna, mis järjestatakse iga tunni tagant ümber.",
+    "leadEmpty": "Kui kaugele Po tasandikku udu täna ulatub — kas Torinoni või ainult Venetoni? Kui nähtavuse näidud kohale jõuavad, seab see edetabel Milano, Bologna, Torino, Veneetsia ja Parma ritta, kõige udusem eespool."
+  },
+  "fog-uk": {
+    "title": "Udu Ühendkuningriigis — nähtavuse edetabel otse",
+    "label": "Ühendkuningriik",
+    "metaTitle": "Udu Ühendkuningriigis — kus on nähtavus halvim",
+    "metaDesc": "Ühendkuningriigi reaalajas nähtavuse edetabel: millised linnad on praegu udus, orgude kiirgusudust Põhjamere haarini, ümber reastatud iga tunni tagant.",
+    "leadCity": "Nähtavus on linnas {city} langenud {valueKm} km-ni, mis on praegu kogu Ühendkuningriigi madalaim. Vaiksed ööd täidavad esimesena Thamesi, Severni ja Trenti orud, samal ajal kui haar veereb Põhjamerelt idarannikule aastaajast sõltumata; allpool on loetletud {count} kõige udusemat paika, värskendatuna iga tunni tagant.",
+    "leadEmpty": "Kas udu on täna kõige tihedam jõeorgudes või lasub haar idarannikul? Niipea kui nähtavuse näidud laekuvad, järjestab see edetabel Londoni, Manchesteri, Bristoli, Yorki ja Aberdeeni kõige udusemast alates."
+  },
   "frost-germany": {
     "title": "Öökülm Saksamaal — edetabel otse",
     "label": "Saksamaa",
@@ -350,6 +438,14 @@
     "metaDesc": "Ühendkuningriigi reaalajas öökülma edetabel: kus on öine miinimum praegu kõige madalam, Šoti orgudest lõunasse, uuendatud iga tund.",
     "leadCity": "Kõva öökülm valitseb täna öösel Ühendkuningriigis kohas {city}, kus miinimum langeb {value} °C-ni. Öökülmadele altidest Šoti orgudest varjatud sisemaa nõgudeni loetleb see reaalajas edetabel {count} külmimat ööpaika, uuendatuna iga tunni tagant.",
     "leadEmpty": "Kus on Ühendkuningriigis täna öösel öökülm kõige kõvem — Šoti orgudes või Sise-Inglismaal? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Aviemore'i, Braemari, Shawbury, Bensoni ja teised öise miinimumi järgi."
+  },
+  "heatwave-afghanistan": {
+    "title": "Kuumus Afganistanis — temperatuuride edetabel",
+    "label": "Afganistan",
+    "metaTitle": "Kuumus Afganistanis — kuumimad linnad tunni kaupa",
+    "metaDesc": "Afganistani reaalajas temperatuurid linnade kaupa, mis jälgivad, kui palju madalikuline lõuna mägilinnadest pärastlõuna jooksul ette jõuab, tunniste uuendustega.",
+    "leadCity": "Afganistani kõrgeim näit tuleb sel tunnil linnast {city}, kus on {value} °C. Kuumus koguneb lõunapoolsetesse kõrbetesse — Helmandi vesikonda, Registani, Sistani lauskmaale, kus puhub suvine 120 päeva tuul — samal ajal kui Hindukušis on tunduvalt jahedam. {count} linna tabel koostatakse iga tund uuesti.",
+    "leadEmpty": "Kuni esimeste näitude saabumiseni pole midagi järjestada. Kui need tulevad, seab see leht Kandahari, Laškargahi, Herati, Jalalabadi ja Kabuli praeguse õhutemperatuuri järgi ritta, kuumim ülal."
   },
   "heatwave-albania": {
     "title": "Kuumalaine Albaanias — temperatuuriedetabel otse",
@@ -391,6 +487,14 @@
     "leadCity": "Bahreini palavaim asula on hetkel {city}, {value} °C. Madalal Pärsia lahe saarel, kus niiskus muudab kuumuse veelgi rõhuvamaks, koondab see reaalajas edetabel riigi {count} kuumimat asulat, uuendatuna iga tunni tagant.",
     "leadEmpty": "Kui tugev on Bahreini kuumus praegu? Näitude laekudes reastab see reaalajas edetabel Manama, Riffa, Muharraqi ja teised temperatuuri järgi."
   },
+  "heatwave-bangladesh": {
+    "title": "Kuumalaine Bangladeshis — temperatuurid otse",
+    "label": "Bangladesh",
+    "metaTitle": "Kuumalaine Bangladeshis — kus kuumus tipneb otse",
+    "metaDesc": "Bangladeshi reaalajas temperatuuriedetabel: millised piirkonnad saavad mussoonieelsest kuumusekuhjumisest enne vihmade algust kõige rängemalt, värskendatud iga tund.",
+    "leadCity": "Üks näit tõuseb sel tunnil Bangladeshis kõigist teistest kõrgemale: {value} °C linnas {city}. Mussoonieelne kuumus haarab esimesena Barindi kõrgendiku, kus Padmast läänes olev kõva punane muld kuivab nädalaid enne deltat ja peegeldab pärastlõunase päikese otse tagasi; need {count} linna vahetavad iga tunnise uuendusega kohti.",
+    "leadEmpty": "Bangladeshi rängimad mussoonieelsed päevad sünnivad läänes, mitte deltas. Edetabel püsib tühjana, kuni esimesed temperatuurid kohale jõuavad; siis avab selle see linn Rajshahi, Chuadanga, Jashore ja Khulna seast, mis parasjagu kõige kuumem on."
+  },
   "heatwave-belgium": {
     "title": "Kuumalaine Belgias — temperatuurid otse",
     "label": "Belgia",
@@ -430,6 +534,14 @@
     "metaDesc": "Bulgaaria reaalajas kuumaedetabel: millised linnad on kõige palavamad, Doonau tasandikust Stara Planinast lõunasse jäävate orgudeni, järjestatud uuesti iga tunni tagant.",
     "leadCity": "Kogu Bulgaarias tipneb kuumus linnas {city} — {value} °C. Kõige rängem kuumus koguneb tavaliselt Maritsa äärde Ülem-Traakia madalikul ja varjulisse edelanurka Sandanski lähedal, kuhu Vahemere õhk mööda Struma orgu üles jõuab; järgnevad riigi {count} kuumimat linna, uuendatuna iga tunni tagant.",
     "leadEmpty": "Bulgaaria kuumus jaotub harva ühtlaselt: tasandikud küpsevad, mäelinnad hoiavad tagasi. Kui esimesed mõõtmised laekuvad, reastab see edetabel temperatuuri järgi Plovdivi, Stara Zagora, Ruse, Haskovo ja Sofia."
+  },
+  "heatwave-cambodia": {
+    "title": "Äärmuslik kuumus Kambodžas — edetabel reaalajas",
+    "label": "Kambodža",
+    "metaTitle": "Äärmuslik kuumus Kambodžas — linnade temperatuurid",
+    "metaDesc": "Kambodža provintsilinnade ja pealinna reaalajas kuumuse edetabel, mis näitab, kus praegu kõige rängemalt küpsetatakse, uue järjestusega iga tunni tagant.",
+    "leadCity": "Aprill, viimane õhutu venitus enne edelamussooni murdumist, on aeg, mil Kambodžas küpsetab kõige rängemalt, ja sel tunnil näitab kõrgeimat {city} — {value} °C. Tasane Tonlé Sapi lammiala ja Mekongi madalikud Kratié suunas hoiavad oma kuumust kõige kauem. Riigi {count} soojemat linna reastatakse iga tunni tagant uuesti.",
+    "leadEmpty": "Lasub kuumus raskemini suure järve ümbruses või põhjapoolsel tasandikul? Kui esimesed näidud saabuvad, seab see edetabel Phnom Penhi, Battambangi, Siem Reapi, Kampong Chami ja Kratié ritta selle järgi, kui kuumad nad parasjagu on."
   },
   "heatwave-canada": {
     "title": "Kuumalaine Kanadas — temperatuurid reaalajas",
@@ -502,6 +614,14 @@
     "metaDesc": "Kreeka reaalajas kuumuse edetabel: kõige palavamad linnad Tessaalia tasandikust Egeuse saarte ja Kreetani, järjestatud temperatuuri järgi ja uuendatud iga tund.",
     "leadCity": "Kreekas juhib kuumade linnade edetabelit praegu {city} — {value} °C. Sisemaa Tessaalia tasandikust Egeuse saarte ja Kreetani loetleb see reaalajas edetabel riigi {count} kuumimat linna, uuendatuna iga tunni tagant.",
     "leadEmpty": "Kus on Kreekas praegu kõige kuumem — sisemaa tasandikel või Egeuse saartel? Näitude laekudes reastab see reaalajas edetabel Ateena, Thessaloníki, Larísa ja teised temperatuuri järgi."
+  },
+  "heatwave-hong-kong": {
+    "title": "Kuumalaine Hongkongis — kuumuse edetabel otse",
+    "label": "Hongkong",
+    "metaTitle": "Kuumalaine Hongkongis — kuumimad piirkonnad otse",
+    "metaDesc": "Hongkongi reaalajas temperatuuriedetabel: kas kuumim on Kowloon, Uued Territooriumid või äärepiirkonnad, ja uus järjestus iga tunni tagant.",
+    "leadCity": "Paar kilomeetrit sisemaad võib siin tähendada paari kraadi: sel ajal kui Victoria sadamalt tulev meretuul hoiab veeäärt madalal, kerkib näit Tai Mo Shani tagustes orgudes edasi. Just see vahe on tõstnud tippu piirkonna {city}, kus on {value} °C, ja siinsed {count} piirkonda järjestatakse iga tunni tagant ümber.",
+    "leadEmpty": "Kumb tõuseb kuumal päeval kõrgemale — sisemaised Uued Territooriumid või Kowlooni tihedad tänavad? Kui näidud laekuvad, järjestab see edetabel temperatuuri järgi Sha Tini, Yuen Longi, Tai Po, Tsuen Wani ja teised piirkonnad."
   },
   "heatwave-hungary": {
     "title": "Kuumalaine Ungaris — kuumaedetabel otse",
@@ -591,6 +711,14 @@
     "leadCity": "Luksemburgis on hetkel kõige soojem {city}, kus mõõdetakse {value} °C. Varjulisest Moseli orust pealinna ja Éisleki kõrgustikuni jälgib see reaalajas edetabel Suurhertsogiriigi {count} kuumimat asulat, uuendatuna iga tunni järel.",
     "leadEmpty": "Kus on Luksemburgis praegu kõige soojem — Moseli orus või pealinnas? Näitude laekudes reastab see reaalajas edetabel Luxembourgi, Esch-sur-Alzette'i, Differdange'i ja teised temperatuuri järgi."
   },
+  "heatwave-malaysia": {
+    "title": "Kuumalaine Malaisias — temperatuurid otse",
+    "label": "Malaisia",
+    "metaTitle": "Kuumus Malaisias — kuumimad linnad reaalajas",
+    "metaDesc": "Malaisia kuumus jõuab tippu varasel pärastlõunal ja murdub tavaliselt äikese all — see tunnine edetabel näitab, milline linn on enne vihma kõige kõrgemal.",
+    "leadCity": "Mussoonidevaheline tuulevaikus hoiab linna {city} {value} °C juures, mis on selle tunni kõrgeim näit kogu Malaisias. Kui tuuled kahe mussooni vahel raugevad, koguneb palavus Kedahi tasandikule ja Peraki orgudesse tublisti enne rannikut; need {count} linna saavad iga tund uue järjestuse.",
+    "leadEmpty": "Kus jõuab Malaisia kuumus mussoonide vahel tippu — põhjapoolsetel tasandikel või sisemaa jõelinnades? Kui näidud laekuvad, järjestab see reaalajas edetabel temperatuuri järgi Alor Setari, Ipohi, Johor Bahru, Sibu ja teised linnad."
+  },
   "heatwave-malta": {
     "title": "Kuumalaine Maltal — temperatuurid reaalajas",
     "label": "Malta",
@@ -622,6 +750,14 @@
     "metaDesc": "Maroko reaalajas kuumuse edetabel: kõige palavamad linnad Atlandi rannikult üle Atlase mäestiku Sahara-äärse lõunani, järjestatud temperatuuri järgi ja uuendatud iga tund.",
     "leadCity": "Maroko kuumim linn on praegu {city} temperatuuriga {value} °C. Atlandi rannikust üle Atlase mäestiku Sahara-äärse lõunani loetleb see reaalajas edetabel riigi {count} kuumimat linna, mida uuendatakse iga tunni järel.",
     "leadEmpty": "Kus on Marokos praegu kõige kuumem — Atlandi rannikul või Sahara-eelsetel tasandikel? Kui näidud saabuvad, järjestab see reaalajas edetabel Marrakechi, Casablanca, Fèsi ja teised temperatuuri järgi."
+  },
+  "heatwave-myanmar": {
+    "title": "Kuumalaine Myanmaris — temperatuurid otse",
+    "label": "Myanmar",
+    "metaTitle": "Kuumalaine Myanmaris — kuumimad linnad praegu",
+    "metaDesc": "Myanmari reaalajas temperatuuriedetabel: milline linn on praegu kuumim, kuidas sisemaa linnad delta kõrval püsivad, ja kõik ümber reastatud iga tunni tagant.",
+    "leadCity": "Keskne kuivvöönd, mis kulgeb mööda Irrawaddyt ja mille Rakhine mäestik merest eraldab, saab Myanmari märtsist maini kestvast kuumusest kõige rängema osa, ja {value} °C linnas {city} on selle tipp sel tunnil. Siin on loetletud kõik {count} linna, värskendatuna tunni haaval.",
+    "leadEmpty": "Mandalay, Monywa, Magway, Nay Pyi Taw, Yangon: järjekord muutub pidevalt ja kuni esimeste näitude saabumiseni pole midagi järjestada. Kui need tulevad, tõuseb Myanmari kuumim linn nimekirja tippu."
   },
   "heatwave-namibia": {
     "title": "Kuumalaine Namiibias — temperatuurid reaalajas",
@@ -751,6 +887,14 @@
     "leadCity": "Praegu on Lõuna-Aafrikas kõige kuumem paik {city}, kus on {value} °C. Põhja-Kapist ja Limpopo madalikult kõrgmaa (Highveld) platooni loetleb see reaalajas edetabel riigi {count} kuumimat linna, mida uuendatakse iga tunni tagant.",
     "leadEmpty": "Kus on Lõuna-Aafrikas praegu kõige kuumem — Põhja-Kapis või Limpopo madalikul? Kui andmed saabuvad, järjestab see reaalajas edetabel temperatuuri järgi Johannesburgi, Pretoria, Durbani, Polokwane ja teised linnad."
   },
+  "heatwave-south-korea": {
+    "title": "Kuumalaine Lõuna-Koreas — temperatuurid otse",
+    "label": "Lõuna-Korea",
+    "metaTitle": "Kuumalaine Lõuna-Koreas — kuumimad linnad otse",
+    "metaDesc": "Lõuna-Korea reaalajas temperatuuriedetabel, kus kõige rängem palavus lasub sisemaises Daegu nõos, mitte rannikul, uuendatuna tunni haaval.",
+    "leadCity": "Lõuna-Korea kuumuse edetabelit juhib {city}, kus on {value} °C. Suletud Daegu nõos ja Yeongnami Nakdongi orgudes koguneb palavus ammu enne seda, kui see avatud rannikule jõuab, ja see reaalajas edetabel loetleb riigi {count} kuumimat linna, mis järjestatakse iga tunni tagant ümber.",
+    "leadEmpty": "Kus hammustab Lõuna-Korea kuumus kõige valusamalt — Daegu nõos või tööstuslikus kagus? Kui näidud laekuvad, järjestab see reaalajas edetabel õhutemperatuuri järgi Daegu, Gumi, Changwoni, Ulsani ja teised linnad."
+  },
   "heatwave-spain": {
     "title": "Kuumalaine Hispaanias — temperatuurid otse",
     "label": "Hispaania",
@@ -759,6 +903,14 @@
     "leadCity": "Praegu on Hispaania kõige palavam paik {city} temperatuuriga {value} °C. Andaluusia Guadalquiviri orust — ühest Euroopa kuumimast nurgast — kuni keskmaa platooni reastab see reaalajas edetabel riigi {count} kuumimat linna, mida värskendatakse iga tunni tagant.",
     "leadEmpty": "Kus on Hispaanias praegu kõige palavam — Andaluusia Guadalquiviri orus või keskmaa platool? Näitude saabudes reastab see reaalajas edetabel Sevilla, Córdoba, Madridi ja teised temperatuuri järgi."
   },
+  "heatwave-sri-lanka": {
+    "title": "Kuumalaine Sri Lankal — temperatuuride edetabel",
+    "label": "Sri Lanka",
+    "metaTitle": "Kuumalaine Sri Lankal — kuumimad linnad tunni kaupa",
+    "metaDesc": "Mussoonide vahel kasvab kuumus läbi pärastlõuna; see leht näitab, milline Sri Lanka linn on igal hetkel ees, uute näitudega iga tunni tagant.",
+    "leadCity": "Kachchan, kuum kuiv tuul, mis valgub keskmäestikult idapoolsetele madalikele, võib tõsta sealse linna kogu ülejäänud saarest kõrgemale. Sel tunnil juhib {city}, kus on {value} °C, edestades põhjapoolset kuivvööndit ja Hambantota tagust maad; {count} linna, järjestatud uuesti iga täistunni alguses.",
+    "leadEmpty": "Kumb on täna kuumem, Jaffna poolsaar või Anuradhapura ümbruse tasandikud? Kui esimesed temperatuurid saabuvad, seab see reaalajas edetabel ritta Jaffna, Anuradhapura, Vavuniya, Trincomalee ja Hambantota, kuumim eespool."
+  },
   "heatwave-switzerland": {
     "title": "Kuumalaine Šveitsis — temperatuurid otse",
     "label": "Šveits",
@@ -766,6 +918,14 @@
     "metaDesc": "Šveitsi reaalajas kuumuse edetabel: kõige palavamad linnad Ticinost Alpidest lõunas kuni Rhône'i ja Reini orgudeni, järjestatud temperatuuri järgi ja uuendatud iga tund.",
     "leadCity": "Šveitsi kõige soojem paik on praegu {city} temperatuuriga {value} °C. Päikeses küpsevast Ticinost Alpidest lõuna pool kuni Rhône'i ja Reini orgudeni loetleb see reaalajas edetabel riigi {count} kuumimat linna, uuendatuna iga tunni tagant.",
     "leadEmpty": "Kus on Šveitsis praegu kõige kuumem — Ticinos Alpidest lõuna pool või Rhône'i orus? Näitude saabudes reastab see reaalajas edetabel Genfi, Zürichi, Baseli, Lugano ja teised temperatuuri järgi."
+  },
+  "heatwave-taiwan": {
+    "title": "Äärmuslik kuumus Taiwanis — linnade edetabel otse",
+    "label": "Taiwan",
+    "metaTitle": "Kuumalaine Taiwanis — saare kuumimad linnad otse",
+    "metaDesc": "Taiwani reaalajas temperatuuriedetabel: Taipei nõkku lõksu jäänud palavusest kuni fööntuulteni, mis valguvad alla keskmäestiku varjupoolsele küljele.",
+    "leadCity": "Praegu on Taiwani kuumim linn {city}, kus on {value} °C. Taipei nõkku settib palavus, millel pole kuhugi valguda, samal ajal kui keskmäestikult alla libisevad fööntuuled võivad idarannikut Taitungi ümbruses veelgi kõrgemale tõsta; {count} kõige soojemat linna järjestatakse tunni haaval ümber.",
+    "leadEmpty": "Tipneb Taiwani kuumus Taipei nõos või varjulisel idarannikul? Niipea kui vaatlused saabuvad, seab see reaalajas edetabel õhutemperatuuri järgi ritta Taipei, Uus-Taipei, Taoyuani, Taitungi ja teised linnad."
   },
   "heatwave-thailand": {
     "title": "Kuumalaine Tais — temperatuurid otse",
@@ -823,6 +983,22 @@
     "leadCity": "Praegu on USA-s kõige kuumem paik {city}, kus on {value} °C. Kõrbelisest edelaosast ja Surmaorust lõunatasandikeni loetleb see reaalajas edetabel riigi {count} kuumimat linna, mida uuendatakse iga tunni tagant.",
     "leadEmpty": "Kus on USA-s praegu kõige kuumem — kõrbelises edelas või lõunatasandikel? Kui andmed saabuvad, järjestab see reaalajas edetabel temperatuuri järgi Phoenixi, Las Vegase, Dallase, Sacramento ja teised linnad."
   },
+  "heatwave-uzbekistan": {
+    "title": "Kuumalaine Usbekistanis — kuumuse jälgija otse",
+    "label": "Usbekistan",
+    "metaTitle": "Kuumalaine Usbekistanis — kus on riik kõige kuumem",
+    "metaDesc": "Usbekistani reaalajas temperatuuriedetabel Kõzõlkumi liivadest Fergana oruni, mis näitab, milline linn kannatab kuumuse all kõige enam, uuendatud täistunnil.",
+    "leadCity": "Selle edetabeli {count} linnast on praegu kuumim {city}, kus õhk seisab {value} °C juures. Kõzõlkumi liivade, Amudarja alamjooksu ja mägedega piiratud Fergana oru vahel ajab kuiv mandriline suvi näidud üle riigi kaugele lahku. Iga tunni näidud segavad kogu nimekirja uuesti.",
+    "leadEmpty": "Kõzõlkumi liiv, Amudarja alamjooks Nukuse juures, mägedega piiratud Fergana org: milline neist on praegu kõige kuumem? Alates esimestest näitudest reastab see tabel Taškendi, Samarkandi, Buhhaara, Namangani ja Nukuse, kuumimast alates."
+  },
+  "heatwave-vietnam": {
+    "title": "Kuumalaine Vietnamis — temperatuurid otse",
+    "label": "Vietnam",
+    "metaTitle": "Kuumalaine Vietnamis — kuumimad linnad praegu",
+    "metaDesc": "Vietnami reaalajas kuumuse edetabel: millised linnad on palavaimad, kui gió Lào jõuab kesk-põhja provintsidesse ja Punase jõe deltasse, uus järjestus iga tund.",
+    "leadCity": "Gió Lào jõuab esimesena kesk-põhja provintsidesse — Laose poolt tulev tuul, mis on mägede taga oma vihmast ilma jäänud — ja sealt surub palavus põhja poole Punase jõe deltasse. Kõige rängemalt saab osa {city}, kus on {value} °C, esimesena siinsest {count} kuumimast linnast, ning järjestus nihkub iga tunnise näiduga.",
+    "leadEmpty": "Punase jõe delta ja kesk-põhja rannik jõuavad tippu harva üheskoos. Niipea kui esimesed temperatuurinäidud laekuvad, seab see reaalajas edetabel ritta Hanoi, Haiphongi, Thanh Hoa, Vinhi ja teised linnad, kuumim eespool."
+  },
   "heatwave-zimbabwe": {
     "title": "Kuumalaine Zimbabwes — temperatuurid reaalajas",
     "label": "Zimbabwe",
@@ -830,6 +1006,14 @@
     "metaDesc": "Reaalajas kuumaedetabel Zimbabwe kohta: kuumimad linnad Zambezi oru madalikult kõrgmaani (Highveld), järjestatud temperatuuri järgi ja uuendatud iga tunni tagant.",
     "leadCity": "Praegu on Zimbabwes kõige kuumem paik {city}, kus on {value} °C. Zambezi orust ja lõunapoolselt madalikult kuni kõrgmaani (Highveld) loetleb see reaalajas edetabel riigi {count} kuumimat linna, mida uuendatakse iga tunni tagant.",
     "leadEmpty": "Kus on Zimbabwes praegu kõige kuumem — Zambezi madalikul või kõrgmaal (Highveld)? Kui andmed saabuvad, järjestab see reaalajas edetabel temperatuuri järgi Harare, Bulawayo, Mutare ja teised linnad."
+  },
+  "heavy-rain-bangladesh": {
+    "title": "Paduvihm Bangladeshis — sademete edetabel otse",
+    "label": "Bangladesh",
+    "metaTitle": "Paduvihm Bangladeshis — märjimad linnad praegu",
+    "metaDesc": "Bangladeshi reaalajas sademete lähiprognoos neile, kes ajastavad sõitu kahe valingu vahele, kirdepoolsetest haoridest lahe rannikuni, tunniste uuendustega.",
+    "leadCity": "Bangladeshi vihmaedetabeli esikohal on {city}, kus lähiprognoosi aknas oodatakse {value} mm. Meghalaya mägede vastu kuhjuv mussooniõhk hoiab kõige märjematena Sylheti haorid ja Chattogrami ranniku, ja siin loetletud {count} linna järjestatakse iga tunni tagant ümber.",
+    "leadEmpty": "Kevadised kalbaishakhi-iilid ja suvised mussoonivalingud võivad tabada peaaegu iga delta punkti. Kui lähiprognoos täitub, järjestab see edetabel oodatava sademehulga järgi Sylheti, Chattogrami, Cox's Bazari, Barishali ja teised linnad."
   },
   "heavy-rain-brazil": {
     "title": "Paduvihm Brasiilias — jälgija reaalajas",
@@ -863,6 +1047,14 @@
     "leadCity": "Praegu sajab Jaapanis kõige rohkem linnas {city}, kus lähiprognoosi aknas on {value} mm. Kui baiu vihmafront ja mööduvad taifuunid saarestikku leotavad, loetleb see reaalajas edetabel riigi {count} vihmarikkaimat linna, mida uuendatakse iga tunni tagant.",
     "leadEmpty": "Kus sajab Jaapanis praegu kõige kõvemini — Kyūshūl või Vaikse ookeani rannikul? Kui andmed saabuvad, järjestab see reaalajas edetabel sademete järgi Tōkyō, Ōsaka, Fukuoka, Kagoshima ja teised linnad."
   },
+  "heavy-rain-malaysia": {
+    "title": "Paduvihm Malaisias — sademete edetabel reaalajas",
+    "label": "Malaisia",
+    "metaTitle": "Paduvihm Malaisias — vihmarikkaimad linnad praegu",
+    "metaDesc": "Malaisia reaalajas sademete edetabel neile, kes jälgivad idaranniku tengkujuh-valinguid või Sarawaki pärastlõunaseid äikesi, ümber reastatud iga tunni tagant.",
+    "leadCity": "Ükski Malaisia linn ei ole praegu märjem kui {city}, kus lähiprognoosi aknas oodatakse {value} mm. Kirdemussooni haardes olevast Kelantani rannikust kuni Sarawaki jõelinnadeni järjestab see reaalajas edetabel riigi {count} vihmarikkaimat linna, mida värskendatakse iga tunni tagant.",
+    "leadEmpty": "Kummal pool riiki sajab praegu — tengkujuh'ist läbimärjal idarannikul või Lõuna-Hiina mere teisel kaldal? Niipea kui näidud laekuvad, järjestab see edetabel sademete järgi Kuantani, Kota Bharu, Kuchingi, Sandakani ja teised linnad."
+  },
   "heavy-rain-philippines": {
     "title": "Paduvihm Filipiinidel — jälgija reaalajas",
     "label": "Filipiinid",
@@ -871,6 +1063,30 @@
     "leadCity": "Praegu sajab Filipiinidel kõige rohkem linnas {city}, kus lähiprognoosi aknas on {value} mm. Kui habagat-mussoon ja mööduvad taifuunid saari leotavad, loetleb see reaalajas edetabel riigi {count} vihmarikkaimat linna, mida uuendatakse iga tunni tagant.",
     "leadEmpty": "Kus sajab Filipiinidel praegu kõige kõvemini — Luzonil või Visayasel? Kui andmed saabuvad, järjestab see reaalajas edetabel sademete järgi Manila, Baguio, Cebu, Davao ja teised linnad."
   },
+  "heavy-rain-singapore": {
+    "title": "Paduvihm Singapuris — vihmaedetabel otse",
+    "label": "Singapur",
+    "metaTitle": "Paduvihm Singapuris — märjimad linnaosad otse",
+    "metaDesc": "Singapuri linnaosade reaalajas sademete lähiprognoos: kiire pilk sellele, millise kvartali kohal iil parasjagu on, kui saar mujal kuiv püsib, uuendatud iga tund.",
+    "leadCity": "Singapuri vihm sajab kõige kõvemini piirkonnas {city}, kus lähiprognoosi aknas on {value} mm. Koidueelne Malaka väinalt saabuv Sumatra iil võib ühe kvartali läbi leotada ja järgmise puutumata jätta, seepärast on kõik {count} linnaosa siin järjestuses ja tabelit uuendatakse iga tunni tagant.",
+    "leadEmpty": "Vihm langeb siin laikudena: keskse valgala kohal võib olla paduvihm, samal ajal kui idapoolsed kvartalid püsivad kuivad. Kui lähiprognoos esimesed näidud annab, järjestab see edetabel sademete järgi Bukit Timah, Ang Mo Kio, Clementi, Changi ja teised."
+  },
+  "heavy-rain-sri-lanka": {
+    "title": "Paduvihm Sri Lankal — vihmajälgija reaalajas",
+    "label": "Sri Lanka",
+    "metaTitle": "Paduvihm Sri Lankal — märjimad linnad praegu",
+    "metaDesc": "Sri Lanka reaalajas sademete lähiprognoos neile, kes jälgivad, kas rängema leotuse saab märgvöönd või idapoolsed madalikud, ümber reastatud iga tunni tagant.",
+    "leadCity": "Sri Lanka kõige rängema saju saab praegu {city}, kuhu järgmise paari tunni jooksul on oodata {value} mm. Pilved võivad olla kuhjunud Ratnapura taguste märgvööndi mägede vastu või sõita kirdemussooniga Batticaloa rannikule; nii või teisiti muudavad saare {count} vihmarikkaimat linna iga tunnise lähiprognoosiga järjestust.",
+    "leadEmpty": "Kas saare vihm sajab kõige kõvemini edelapoolses märgvööndis või idatasandikel? Edetabel täitub esimese lähiprognoosiga: Colombo, Ratnapura, Galle, Kalutara ja Matara, vihmarikkaim linn eespool."
+  },
+  "heavy-rain-taiwan": {
+    "title": "Paduvihmad Taiwanis — vihmajälgija otse",
+    "label": "Taiwan",
+    "metaTitle": "Paduvihmad Taiwanis — saare vihmaedetabel otse",
+    "metaDesc": "Taiwani suurimate linnade vihma lähiprognoos, mis jälgib ploomivihmasid, suviseid taifuune ja kirdemussooni, koostatud iga tund uutest näitudest.",
+    "leadCity": "Taiwani kõige rängem sadu on linna {city} kohal, kus lähiprognoosi aknas oodatakse {value} mm. Olgu tegu varasuve ploomivihmade, mööduva taifuuni või kirdemussooniga, mis kuhjab pilved Lanyangi tasandiku taguste mägede vastu — {count} vihmarikkaimat linna uuendatakse täistunnil.",
+    "leadEmpty": "Keelung ja Lanyangi tasandik püüavad saare kõige märjemat ilma sagedamini kui ükski teine paik. Kui lähiprognoosi näidud saabuvad, järjestab see tabel Keelungi, Yilani, Hualieni, Pingtungi ja teised linnad oodatava vihma järgi."
+  },
   "heavy-rain-uk": {
     "title": "Paduvihm Ühendkuningriigis — jälgija reaalajas",
     "label": "Ühendkuningriik",
@@ -878,6 +1094,22 @@
     "metaDesc": "Reaalajas vihmaedetabel Ühendkuningriigi kohta: kus Atlandi frondid praegu kõige rohkem vihma valavad, läänepoolsetelt küngastelt itta, uuendatud iga tunni tagant.",
     "leadCity": "Praegu sajab Ühendkuningriigis kõige rohkem linnas {city}, kus lähiprognoosi aknas on {value} mm. Kui Atlandi frondid läänepoolsetesse küngastesse kuhjuvad, loetleb see reaalajas edetabel riigi {count} vihmarikkaimat linna, mida uuendatakse iga tunni tagant.",
     "leadEmpty": "Kus sajab Ühendkuningriigis praegu kõige kõvemini — läänepoolsetel küngastel või lõunas? Kui andmed saabuvad, järjestab see reaalajas edetabel sademete järgi Cardiffi, Manchesteri, Glasgow, Belfasti ja teised linnad."
+  },
+  "heavy-rain-vietnam": {
+    "title": "Paduvihm Vietnamis — vihmaedetabel reaalajas",
+    "label": "Vietnam",
+    "metaTitle": "Paduvihm Vietnamis — sademed linnade kaupa otse",
+    "metaDesc": "Vietnami lähiprognoosi vihmaedetabel neile, kes jälgivad keskrannikut, kus Truong Soni vastu kuhjunud pilved annavad riigi kõige rängemad sajud.",
+    "leadCity": "Kõige kõvemini sajab linnas {city}, kuhu lähiprognoos ootab järgmise paari tunni jooksul {value} mm. Keskrannikul võib Truong Soni vastu kuhjunud ja Hai Vani kuru kaudu suunatud pilvemass tänavad tunniga vee alla panna, seepärast värskendatakse neid {count} linna iga tunni tagant.",
+    "leadEmpty": "Kas kõige rängem sadu püsib Hai Vani kuru kohal või kaugemal lõunas piki rannikut? Kui lähiprognoosi näidud saabuvad, reastab see tabel Hue, Da Nangi, Quy Nhoni, Nha Trangi ja teised linnad lähitundide oodatava vihma järgi."
+  },
+  "mugginess-hong-kong": {
+    "title": "Lämbus Hongkongis — kastepunkti edetabel otse",
+    "label": "Hongkong",
+    "metaTitle": "Lämbus Hongkongis — kus on õhk kõige raskem",
+    "metaDesc": "Niiskusprotsendid varjavad seda, kastepunkt mitte: see edetabel näitab, millistes Hongkongi piirkondades on praegu kõige raskem õhk, koostatud täistunnil uuesti.",
+    "leadCity": "Piirkonnas {city} on kastepunkt tõusnud {value} °C-ni, kaugemale kui kusagil mujal territooriumil. Kevadised lõunatuuled ajavad sooja Lõuna-Hiina mere õhu üle talvest veel jaheda maa ning udu tekib Lantau ja Pärlijõe suudme kohale nädalaid enne seda, kui suvine mussoon üle võtab; {count} piirkonda, ümber kirjutatud iga tunni tagant.",
+    "leadEmpty": "Nii kevadised niisked lõunatuuled kui ka suvine mussoon jätavad territooriumi päevadeks kleepuvaks. Kui esimesed näidud laekuvad, järjestab see edetabel kastepunkti järgi Tsim Sha Tsui, Kwun Tongi, Tuen Muni, Cheung Chau ja teised."
   },
   "mugginess-india": {
     "title": "Lämbus Indias — niiskuse edetabel otse",
@@ -895,6 +1127,30 @@
     "leadCity": "Praegu on Jaapani lämbeim paik {city}, kus kastepunkt on {value} °C. Kleepuva Jaapani suve keskel loetleb see reaalajas edetabel {count} linna, kus õhk on kõige rõhuvam, uuendatuna iga tunni tagant.",
     "leadEmpty": "Kus on Jaapanis praegu kõige lämbem — Kantō tasandikul või läänes? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Tokyo, Osaka, Nagoya, Fukuoka ja teised kastepunkti järgi."
   },
+  "mugginess-singapore": {
+    "title": "Lämbus Singapuris — kastepunkt reaalajas",
+    "label": "Singapur",
+    "metaTitle": "Lämbus Singapuris — kus on praegu kõige raskem",
+    "metaDesc": "Singapuri kastepunkt ei lange pärast pimedat peaaegu üldse, nii et kesköö võib tunduda sama lämbe kui keskpäev — see leht reastab linnaosad iga tunni tagant.",
+    "leadCity": "Töö teevad ära väinad: soe vesi põhjas Johori väinas ja lõunas Singapuri väinas hoiab õhu aastaajast sõltumata märjana, ja sel tunnil tundub kõige raskem {city}, kus kastepunkt on {value} °C — kõik {count} linnaosa ja planeerimispiirkonda saavad iga tund uue järjestuse.",
+    "leadEmpty": "Isegi nii väikesel saarel on alati üks linnaosa teistest lämbem. Kohe kui kastepunkti näidud saabuma hakkavad, võtavad Woodlands, Yishun, Tampines, Jurong West ja teised siin oma koha sisse, lämbeim eespool."
+  },
+  "mugginess-south-korea": {
+    "title": "Lämbus Lõuna-Koreas — kastepunkti edetabel otse",
+    "label": "Lõuna-Korea",
+    "metaTitle": "Lämbus Lõuna-Koreas — kus on õhk kõige raskem",
+    "metaDesc": "Kastepunkti edetabel jangma nädalateks, mil lõunarannik ja Jeju öösiti enam maha ei jahtu ning merelt tulev õhk läheb raskeks — ümber reastatud iga tund.",
+    "leadCity": "Lõuna-Korea lämbus on tipus linnas {city}, kus kastepunkt on {value} °C. Sel ajal kui jangma rindejoon lõunaranniku kohal seisma jääb, hoiab soe merelt tulev õhk ööd lämbena Jejust kuni Lõunamereni, ja see reaalajas edetabel reastab {count} kõige rõhuvamat linna, uuendatuna iga tunni tagant.",
+    "leadEmpty": "Jangma ajal lõunarannikul ööd peaaegu ei jahtugi. Kui näidud laekuvad, reastab see reaalajas edetabel kastepunkti järgi Busani, Yeosu, Mokpo, Jeju ja teised linnad, kõige raskem õhk eespool."
+  },
+  "mugginess-taiwan": {
+    "title": "Kleepuv õhk Taiwanis — kastepunkti jälgija otse",
+    "label": "Taiwan",
+    "metaTitle": "Kleepuv õhk Taiwanis — kus on kastepunkt kõrgeim",
+    "metaDesc": "Taiwani kastepunkti edetabel näitab, millised linnad muutuvad esimesena rõhuvaks: enamasti Chianani tasandik ja soe edelarannik Kaohsiungi ümbruses.",
+    "leadCity": "Kõige paksem on õhk linnas {city}, kus kastepunkt on {value} °C. Vähipöörijoonest lõuna pool hoiab Taiwani väina soe vesi Chianani tasandiku niiskusest küllastununa, ja üle 24 °C näit on see, mida enamik inimesi rõhuvaks nimetab; {count} linna, ümber arvutatud iga tunni tagant.",
+    "leadEmpty": "Milline Taiwani nurk tundub täna öösel kõige rõhuvam — Chianani tasandik või Taichungi nõgu? Kui kastepunkti näidud saabuvad, järjestab see reaalajas edetabel Kaohsiungi, Tainani, Chiayi, Taichungi ja teised linnad õhu raskuse järgi."
+  },
   "mugginess-thailand": {
     "title": "Lämbus Tais — niiskuse edetabel otse",
     "label": "Tai",
@@ -910,6 +1166,14 @@
     "metaDesc": "USA reaalajas lämbuse edetabel: kus tundub õhk praegu kõige rõhuvam, kastepunkti järgi, Mehhiko lahe rannikult kaugemale, uuendatud iga tund.",
     "leadCity": "Praegu on USA lämbeim paik {city}, kus kastepunkt on {value} °C. Mehhiko lahe rannikust niiske Kesk-Lääneni loetleb see reaalajas edetabel {count} linna, kus õhk on kõige rõhuvam, uuendatuna iga tunni tagant.",
     "leadEmpty": "Kus on USA-s praegu kõige lämbem — Mehhiko lahe rannikul või Kesk-Läänes? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Houstoni, New Orleansi, Miami, Chicago ja teised kastepunkti järgi."
+  },
+  "mugginess-vietnam": {
+    "title": "Lämbus Vietnamis — kastepunkti edetabel otse",
+    "label": "Vietnam",
+    "metaTitle": "Lämbus Vietnamis — kastepunktid lõunas otse",
+    "metaDesc": "Vietnami kastepunkti edetabel: kõige raskem õhk püsib enamasti Mekongi deltas ja Tai lahe poole vaataval rannikul, ja see leht näitab, kus see parasjagu on.",
+    "leadCity": "Kusagil Vietnamis ei tundu õhk praegu raskem kui linnas {city}, kus kastepunkt on {value} °C. Kui edelamussoon kannab Tai lahe õhu üle Mekongi delta, siis loeb kõik üle 24 °C juba rõhuvaks, mitte lihtsalt soojaks, ja seetõttu uuendatakse seda {count} linna edetabelit iga tunni tagant.",
+    "leadEmpty": "Kui paks on täna pärastlõunal õhk Mekongi delta kohal? Kui esimesed kastepunkti näidud laekuvad, seab see reaalajas edetabel Ho Chi Minhi linna, Bien Hoa, Can Tho, Ca Mau ja teised ritta selle järgi, kui rõhuv õhk on."
   },
   "pollen-belgium": {
     "title": "Õietolm Belgias — allergiaedetabel otse",

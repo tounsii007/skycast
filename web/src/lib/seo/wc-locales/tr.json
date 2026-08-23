@@ -1,4 +1,12 @@
 {
+  "air-quality-bangladesh": {
+    "title": "Bangladeş'te Hava Kalitesi — Canlı AQI Sıralaması",
+    "label": "Bangladeş",
+    "metaTitle": "Bangladeş'te hava kalitesi — şehir şehir canlı ABD AQI",
+    "metaDesc": "Bangladeş için canlı ABD AQI sıralaması: kurak mevsim dumanında maske takmaya ya da pencereleri kapalı tutmaya karar verenler için hazırlandı, saat başı güncellenir.",
+    "leadCity": "Bangladeş'te şu anda en kötü hava, ABD AQI {value} ile {city} üzerinde. Kış zirvelerini Dakka çevresindeki tuğla ocaklarının dumanı ve bu dumanı yere yakın hapseden durgun, serin kurak mevsim geceleri yaratır; {count} şehirlik liste saatte bir yeniden kurulur.",
+    "leadEmpty": "Kurak mevsimin sıcaklık terselmeleri, bir rüzgâr dağıtana kadar dumanı Buriganga'nın üzerinde günlerce tutabilir. Veriler geldiğinde bu sıralama Dakka, Narayanganj, Gazipur, Rangpur ve daha fazlasını ABD AQI değerine göre dizer."
+  },
   "air-quality-bosnia-herzegovina": {
     "title": "Bosna-Hersek'te Hava Kalitesi — Canlı AQI",
     "label": "Bosna-Hersek",
@@ -55,6 +63,14 @@
     "leadCity": "İran'da şu anda en kirli hava, ABD AQI {value} ile {city}. Tahran havzasından sanayi şehirlerine kadar bu canlı sıralama, ülkenin en kirli havaya sahip {count} şehrini saatlik güncellemeyle listeliyor.",
     "leadEmpty": "İran'ın havası şu anda nerede en kötü — Tahran havzası mı yoksa başka yerler mi? Ölçümler geldiğinde bu canlı sıralama Tahran, Ahvaz, İsfahan, Kerec ve daha fazlasını ABD AQI değerine göre sıralar."
   },
+  "air-quality-malaysia": {
+    "title": "Malezya'da Hava Kalitesi — Canlı AQI Sıralaması",
+    "label": "Malezya",
+    "metaTitle": "Malezya'da hava kalitesi — en kötü hava, saat saat",
+    "metaDesc": "Astım hastaları, ebeveynler ve pus mevsimi başladığında dışarıdaki planlarını tartanlar için Malezya şehirlerinin canlı ABD AQI sıralaması, her saat güncellenir.",
+    "leadCity": "Malezya'nın hava kalitesi sıralamasının başında ABD AQI {value} ile {city} var. Güneybatı musonuyla taşınan turba ve orman yangını dumanı Klang Vadisi'nin üzerinde günlerce asılı kalabiliyor; bu canlı tablo havası en kötü {count} şehri listeliyor ve sıra saat başı tazeleniyor.",
+    "leadEmpty": "Malezya'nın havası bugün nerede en kötü — sanayileşmiş batı kıyısında mı, kuzey Borneo'nun kasabalarında mı? İlk ölçümler geldiğinde bu canlı tablo Kuala Lumpur, Petaling Jaya, Malakka, Miri ve daha fazlasını ABD AQI değerine göre sıralar."
+  },
   "air-quality-mexico": {
     "title": "Meksika'da Hava Kalitesi — Canlı AQI Sıralaması",
     "label": "Meksika",
@@ -62,6 +78,22 @@
     "metaDesc": "Meksika için canlı hava kalitesi sıralaması: ABD AQI'ye göre havası şu an en kötü şehirler, Meksika Vadisi'nden sanayi bölgesi Bajío'ya, saat başı güncellenir.",
     "leadCity": "Meksika'da şu an en kötü hava {city}, ABD AQI {value}. Yüksek rakımlı Meksika Vadisi'nden sanayi bölgesi Bajío'ya bu canlı sıralama, ülkenin en kirli {count} şehrini saat başı güncelleyerek listeler.",
     "leadEmpty": "Meksika'da hava şu an en kötü nerede — Meksika Vadisi'nde mi, Bajío'da mı? Ölçümler geldiğinde bu canlı sıralama Meksiko, Toluca, Guadalajara, Monterrey ve daha fazlasını ABD AQI'ye göre dizer."
+  },
+  "air-quality-mongolia": {
+    "title": "Moğolistan'da Hava Kirliliği — Canlı AQI Sıralaması",
+    "label": "Moğolistan",
+    "metaTitle": "Moğolistan'da hava kirliliği — şu an en kötü hava",
+    "metaDesc": "Moğolistan için canlı ABD AQI sıralaması: ince partikül kış zirvelerini Ulan Batur'un ger mahallelerinden yükselen kömür dumanı belirler, her saat yeni bir sıralama.",
+    "leadCity": "Duman, ABD AQI {value} ile {city} kentini Moğolistan'ın hava kalitesi sıralamasının tepesine çıkardı. Uzun kış boyunca ger mahallelerinde ısınmak için yakılan kömür Tuul Vadisi'ni doldurur, Bogd Han Dağı'nın eteğindeki durgun hava ise dumana çıkacak yer bırakmaz; en kirli {count} şehir saatlik olarak yeniden sıralanır.",
+    "leadEmpty": "Ulan Batur'un üzerindeki duman, Gobi kasabalarının havasıyla nasıl kıyaslanıyor? İlk ölçümler indiği anda bu canlı sıralama Ulan Batur, Zuunmod, Bayanhongor, Hovd ve Saynşand'ı ABD AQI değerine göre dizer."
+  },
+  "air-quality-nepal": {
+    "title": "Nepal'de Hava Kalitesi — Canlı AQI Sıralaması",
+    "label": "Nepal",
+    "metaTitle": "Nepal'de hava kalitesi — hava en kötü nerede, canlı",
+    "metaDesc": "Nepal'in havası, hiçbir yağmurun Katmandu vadisini temizlemediği geç sonbahardan ilkbahara kadar en kötü hâlindedir; en çok etkilenen şehirler burada saat başı yeniden sıralanır.",
+    "leadCity": "Nepal'de kirlilik sıralamasının tepesinde {city} duruyor: ABD AQI {value} seviyesinde. Vadi tabanındaki tuğla ocağı bacaları, Katmandu'yu çevreleyen tepelerin arasına sıkışan trafik ve orta tepelerde kurak mevsim boyunca süren yangınlar bu bulanıklığı besliyor; bu canlı sıralama en çok etkilenen {count} şehri saat başı tazelenerek tutuyor.",
+    "leadEmpty": "Nepal'in en kirli havası Katmandu çanağının içinde mi, yoksa aşağıda sınır ovalarında mı duruyor? Katmandu, Lalitpur, Bharatpur, Birgunj ve Biratnagar, sensörleri veri gönderir göndermez ABD AQI sırasıyla tabloya girer."
   },
   "air-quality-north-macedonia": {
     "title": "Kuzey Makedonya'da Hava Kalitesi — Canlı AQI",
@@ -94,6 +126,14 @@
     "metaDesc": "Sırbistan'ın dumanı sıralama halinde: kömür ve odunla ısınma, vadi terselmeleri ve Kolubara linyit havzası ABD AQI değerini en çok burada yükseltir, saat başı.",
     "leadCity": "Sırbistan'ın şu andaki en kirli havası {city} üzerinde asılı: ABD AQI {value}. Ev sobaları, Belgrad'dan geçen trafik ve Kolubara havzasının termik santralleri pusu besler; durgun kış gecelerinde Timok ile Batı Morava vadileri onu yere yakın tutar. Aşağıdaki {count} şehir saatlik olarak yeniden sıralanıyor.",
     "leadEmpty": "Belgrad, Valjevo, Užice, Bor ve Pančevo, özellikle ısınma sezonunun rüzgârsız gecelerinde Sırbistan kirlilik tablosunun başında sırayla yer alır. İlk ölçümler ulaştığında bu sayfa onları ABD AQI değerine göre dizecek."
+  },
+  "air-quality-south-korea": {
+    "title": "Güney Kore'de Hava Kalitesi — Canlı AQI Sıralaması",
+    "label": "Güney Kore",
+    "metaTitle": "Güney Kore'de hava kalitesi — ince toz en yoğun nerede",
+    "metaDesc": "Güney Kore'de dışarı çıkmadan havayı kontrol edenler için: sarı toz ve sınır ötesi ince tozun belirlediği ABD AQI sıralaması, her saat yeniden kurulur.",
+    "leadCity": "ABD AQI {value} değeriyle Güney Kore'de hiçbir şehir {city} kadar kötü hava solumuyor. İlkbaharda Gobi'den gelen sarı toz ve Sarı Deniz kıyısı üzerinden taşınan ince toz önce buraya iniyor; havası en kötü {count} şehir saat başı tazeleniyor.",
+    "leadEmpty": "Bugün hava başkent bölgesinde mi yoksa Sarı Deniz kıyısında mı daha kötü? İlk ölçümler ulaşır ulaşmaz bu canlı sıralama Seul, Incheon, Suwon, Pyeongtaek ve daha fazlasını ABD AQI değerine göre dizer."
   },
   "air-quality-thailand": {
     "title": "Tayland'da Hava Kalitesi — Canlı AQI Sıralaması",
@@ -175,6 +215,22 @@
     "leadCity": "Soğuk şu an en derin {city} kentinde: {value} °C. Ayaz önce Dzūkija'nın korunaklı çukurlarında ve Nemunas'ın orta havzasında toplanır, çünkü açık gecelerde sıcaklık oradan çekilip gider; Kur Kordonu ile batı kıyısı ise genellikle birkaç derece daha ılıman kalır. {count} şehrin tamamı listeleniyor ve tablo saatlik olarak yeniden kuruluyor.",
     "leadEmpty": "İç Litvanya mı, Baltık kıyısı mı — soğuk bu saatte nerede daha keskin? İlk ölçümler düştüğü anda bu canlı sıralama Vilnius, Kaunas, Utena, Alytus ve Klaipėda'yı en düşük sıcaklıktan yukarı doğru dizer."
   },
+  "cold-snap-mongolia": {
+    "title": "Moğolistan'da Şiddetli Soğuk — Canlı Sıcaklık Sıralaması",
+    "label": "Moğolistan",
+    "metaTitle": "Moğolistan'da soğuk dalgası — en soğuk şehirler canlı",
+    "metaDesc": "Moğolistan için canlı sıcaklık sıralaması: Sibirya yüksek basıncı yerleştiğinde en soğuk yerler Hangay havzaları ve Uvs çukurluğu olur, saatlik güncellemeyle.",
+    "leadCity": "Moğolistan'da soğuk en derin noktasına {city} kentinde ulaşıyor: {value} °C. Sibirya yüksek basıncı ülkenin üzerine oturduğunda hava Hangay havzalarında ve Kerulen boyunca göllenir; bu kadar sert bir kış bozkırdaki çobanlar için dzuda dönüşebilir. Bu canlı sıralama en soğuk {count} şehri listeler ve saat başı güncellenir.",
+    "leadEmpty": "Kuzeydeki havzalarda sıcaklık nereye kadar düştü ve Ulaangom doğu bozkırından daha mı soğuk? Değerler ulaştığında bu canlı sıralama Ulaangom, Mörön, Çoybalsan, Darhan ve Erdenet'i en soğuktan yukarı doğru dizer."
+  },
+  "cold-snap-nepal": {
+    "title": "Nepal'de Soğuk Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Nepal",
+    "metaTitle": "Nepal'de soğuk hava dalgası — en soğuk şehirler saatlik",
+    "metaDesc": "Nepal'in en keskin soğuğu aralık ve ocakta gelir; ovalar tepe kasabaları kadar düşük değerler gösterebilir. Bu sayfa şehirleri sırada tutar, saat başı tazelenir.",
+    "leadCity": "Nepal'in en soğuk saatlerini iki şey belirler: Janakpur ve Nepalganj çevresinde Terai'ye çöküp bir türlü dağılmayan sis ve gece boyunca Karnali yaylalarından aşağı kayan soğuk hava. İkisi birlikte {city} kentini {value} °C'ye indirdi; burada sıralanan {count} şehrin ilki, liste saat başı yeniden dizilir.",
+    "leadEmpty": "En düşük değer sise gömülü Terai'den mi yoksa batıdaki tepelerden mi gelecek? Veriler ulaştığı anda bu canlı sıralama Nepalganj, Janakpur, Butwal, Dhangadhi ve Pokhara'yı en soğuk şehir başta olacak şekilde yerleştirir."
+  },
   "cold-snap-norway": {
     "title": "Norveç'te Soğuk Hava Dalgası — Anlık Sıcaklıklar",
     "label": "Norveç",
@@ -190,6 +246,14 @@
     "metaDesc": "Rusya için canlı soğuk sıralaması: Sibirya'dan Urallar'a kadar en soğuk şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
     "leadCity": "Rusya'da şu anda en soğuk yer {value} °C ile {city}. Sibirya iç kesimlerinden Urallar'a ve Avrupa ovasına kadar bu canlı sıralama, ülkenin en soğuk {count} şehrini saatlik güncellemeyle listeliyor.",
     "leadEmpty": "Rusya şu anda nerede en soğuk — Sibirya mı yoksa Urallar mı? Ölçümler geldiğinde bu canlı sıralama Yakutsk, Norilsk, Novosibirsk, Omsk ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "cold-snap-south-korea": {
+    "title": "Güney Kore'de Soğuk Hava Dalgası — Canlı Sıcaklık Sıralaması",
+    "label": "Güney Kore",
+    "metaTitle": "Güney Kore'de soğuk hava dalgası — en soğuk şehirler şimdi",
+    "metaDesc": "Sibirya yüksek basıncı kuzey iç kesimlere ve Taebaek Dağları'na taştıkça: Güney Kore'nin hava sıcaklığına göre en soğuk şehirleri, her saat yeniden kurulur.",
+    "leadCity": "Şu anda Güney Kore'de hiçbir yer {city} kadar soğuk değil: {value} °C. Kış buraya kabaca üç soğuk, dört ılık günün samhan sa-on ritmiyle gelir; en keskin gecelerde soğuk hava Gangwon'un Taebaek vadilerinde göllenir. Buradaki {count} şehir, her saatin ölçümleri geldikçe yer değiştirir.",
+    "leadEmpty": "Sibirya havası bugün güneye ne kadar sokuldu? Sıcaklıklar gelmeye başlayınca bu canlı sıralama Chuncheon, Wonju, Uijeongbu, Paju ve daha fazlasını sıcaklığa göre, en soğuk şehir başta olacak şekilde dizer."
   },
   "cold-snap-sweden": {
     "title": "İsveç'te Soğuk Hava Dalgası — Anlık Sıcaklıklar",
@@ -327,6 +391,30 @@
     "leadCity": "ABD'de şu an en yüksek yangın tehlikesi {city}, yangın-hava puanı {value}. Kaliforniya ve iç Batı boyunca sıcak, rüzgâr ve kuraklık birleşirken bu canlı sıralama, en tehlikeli {count} yeri saat başı güncelleyerek listeler.",
     "leadEmpty": "ABD'de yangın tehlikesi şu an en yüksek nerede — Kaliforniya'da mı, iç Batı'da mı? Ölçümler geldiğinde bu canlı sıralama Los Angeles, Sacramento, Phoenix, Denver ve daha fazlasını yangın-hava puanına göre dizer."
   },
+  "fog-germany": {
+    "title": "Almanya'da Sis — Canlı Görüş Mesafesi Sıralaması",
+    "label": "Almanya",
+    "metaTitle": "Almanya'da sis — şu an en düşük görüş mesafesi",
+    "metaDesc": "Almanya şu anda nerede sise gömüldü: Yukarı Ren Ovası'ndan Tuna havzasına canlı görüş mesafesi sıralaması, görüşün en kapalı olduğu kasaba en üstte tutulur.",
+    "leadCity": "Bu saatte Almanya'da görüşün en kötü olduğu yer {city}: {valueKm} km'ye kadar düştü. Soğuk hava Yukarı Ren Ovası'na ve Ulm ile Regensburg çevresindeki Tuna havzasına çöker; kasım Hochnebel'i Alp önü ovalarının üzerini bir kez kapattığında gün boyu dağılmayabilir. Burada {count} yer sıralanır ve liste saatlik olarak yeniden kurulur.",
+    "leadEmpty": "Almanya görüşünü önce nerede kaybeder — Ren Ovası'nda mı, Ulm'un aşağısındaki Tuna havzasında mı? Görüş mesafesi değerleri ulaştığında bu sıralama Münih, Köln, Freiburg, Regensburg ve Bremen'i görüşün en kapalı olduğu yerden yukarı doğru dizer."
+  },
+  "fog-italy": {
+    "title": "İtalya'da Sis — Canlı Görüş Mesafesi Sıralaması",
+    "label": "İtalya",
+    "metaTitle": "İtalya'da sis — Po Ovası'nda sis en yoğun nerede",
+    "metaDesc": "İtalya için canlı görüş mesafesi sıralaması: Po Ovası'nın kış sisi otoyolları kapatacak kadar yoğundur; şehirler en yoğun sisten başlayarak dizilir, saat başı tazelenir.",
+    "leadCity": "Şu anda İtalya'da hiçbir yer {city} kadar az görüyor; görüş mesafesi {valueKm} km'ye kadar indi. Po Ovası nemli havayı Alpler ile Apeninler arasında günlerce hapseder — Torino'dan Milano ve Bologna üzerinden Veneto lagünlerine kadar — ve aşağıda {count} şehir sıralanır, saat başı yeniden dizilir.",
+    "leadEmpty": "Sis bugün Po Ovası'nın ne kadar içine giriyor — Torino'ya kadar mı, yoksa yalnızca Veneto'ya mı? Görüş verileri geldiğinde bu sıralama Milano, Bologna, Torino, Venedik ve Parma'yı en yoğun sisli başta olacak şekilde yerleştirir."
+  },
+  "fog-uk": {
+    "title": "Birleşik Krallık'ta Sis — Canlı Görüş Mesafesi Sıralaması",
+    "label": "Birleşik Krallık",
+    "metaTitle": "Birleşik Krallık'ta sis — görüş mesafesi en düşük nerede",
+    "metaDesc": "Birleşik Krallık için canlı görüş mesafesi sıralaması: vadilerdeki radyasyon sisinden Kuzey Denizi'nin haar sisine, şu anda hangi kasabalar sise gömüldü, saat başı yeniden dizilir.",
+    "leadCity": "{city} kentinde görüş mesafesi {valueKm} km'ye düştü; şu anda Birleşik Krallık'ın hiçbir yerinde bundan azı yok. Durgun geceler önce Thames, Severn ve Trent vadilerini doldurur; haar ise mevsim ne olursa olsun Kuzey Denizi'nden doğu kıyısına yayılır. Görüşün en kapalı olduğu {count} yer aşağıda listelenir ve saat başı tazelenir.",
+    "leadEmpty": "Sis bugün en yoğun nehir vadilerinde mi, yoksa haar doğu kıyısına mı çökmüş durumda? Görüş mesafesi ölçümleri geldiğinde bu sıralama Londra, Manchester, Bristol, York ve Aberdeen'i görüşün en kapalı olduğu yerden yukarı doğru dizer."
+  },
   "frost-germany": {
     "title": "Almanya'da Ayaz — Canlı Sıralama",
     "label": "Almanya",
@@ -350,6 +438,14 @@
     "metaDesc": "Birleşik Krallık için canlı ayaz sıralaması: gece en düşük sıcaklığın şu an en düşük olduğu yerler, İskoç vadilerinden güneye, saat başı güncellenir.",
     "leadCity": "Birleşik Krallık'ta bu gece en sert ayaz {city}, gece en düşüğü {value} °C. Ayaza yatkın İskoç vadilerinden korunaklı iç çukurlara bu canlı sıralama, gece en soğuk {count} noktayı saat başı güncelleyerek listeler.",
     "leadEmpty": "Birleşik Krallık'ta ayaz bu gece en sert nerede — İskoç vadilerinde mi, iç İngiltere'de mi? Ölçümler geldiğinde bu canlı sıralama Aviemore, Braemar, Shawbury, Benson ve daha fazlasını gece en düşük sıcaklığına göre dizer."
+  },
+  "heatwave-afghanistan": {
+    "title": "Afganistan'da Sıcak — Canlı Sıcaklık Sıralaması",
+    "label": "Afganistan",
+    "metaTitle": "Afganistan'da sıcak — en sıcak şehirler, saatlik sıralama",
+    "metaDesc": "Afganistan için şehir şehir canlı sıcaklıklar: öğleden sonra boyunca alçak güneyin dağlık kasabaların ne kadar önüne geçtiğini izler, saatlik güncellemeyle.",
+    "leadCity": "Afganistan'ın bu saatteki en yüksek değeri {city} kentinden geliyor: {value} °C. Sıcak güneydeki çöllerde toplanır — Helmend havzası, Registan ve yazın 120 günlük rüzgârının estiği Sistan düzlükleri — Hindukuş ise çok daha serin kalır. {count} şehirlik tablo her saat yeniden kurulur.",
+    "leadEmpty": "İlk ölçümler ulaşana kadar burada sıralanacak bir şey yok. Ulaştıklarında bu sayfa Kandahar, Leşkergah, Herat, Celalabad ve Kabil'i güncel hava sıcaklığına göre, en sıcağı en üstte olacak biçimde dizer."
   },
   "heatwave-albania": {
     "title": "Arnavutluk'ta Sıcak Hava Dalgası — Canlı Sıcaklık Sıralaması",
@@ -391,6 +487,14 @@
     "leadCity": "Bahreyn'de şu an en sıcak nokta {value} °C ile {city}. Nemin sıcağı daha da ısırgan kıldığı bu alçak Körfez adasında, canlı sıralama ülkenin en sıcak {count} kasabasını saat başı güncelleyerek listeler.",
     "leadEmpty": "Bahreyn'de sıcak şu an ne kadar yakıcı? Ölçümler geldiğinde bu canlı sıralama Manama, Rifa, Muharrak ve daha fazlasını sıcaklığa göre dizer."
   },
+  "heatwave-bangladesh": {
+    "title": "Bangladeş'te Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Bangladeş",
+    "metaTitle": "Bangladeş'te sıcak hava dalgası — sıcak nerede zirvede",
+    "metaDesc": "Bangladeş için canlı sıcaklık sıralaması: yağmurlar başlamadan önce muson öncesi birikimin en ağırını hangi bölgeler çekiyor, saat başı tazelenir.",
+    "leadCity": "Bu saatte Bangladeş'te bir ölçüm diğerlerinin üzerinde duruyor: {city} kentinde {value} °C. Muson öncesi sıcak önce Barind Yaylası'nda tutunur; Padma'nın batısındaki sert kırmızı toprak deltadan haftalar önce kurur ve öğleden sonra güneşini olduğu gibi geri savurur. Bu {count} şehir her saatlik güncellemede yer değiştirir.",
+    "leadEmpty": "Bangladeş'in en sert muson öncesi günleri deltada değil, batıda pişer. Bu sıralama ilk sıcaklıklar gelene kadar boş kalır; geldiklerinde Rajshahi, Chuadanga, Jashore ve Khulna'dan hangisi daha sıcaksa listeyi o açar."
+  },
   "heatwave-belgium": {
     "title": "Belçika'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
     "label": "Belçika",
@@ -430,6 +534,14 @@
     "metaDesc": "Bulgaristan'ın canlı sıcak sıralaması: Tuna Ovası'ndan Balkan Dağları'nın güneyindeki vadilere hangi şehirler en sıcak, liste saat başı yeniden dizilir.",
     "leadCity": "Bulgaristan genelinde sıcağın tepe noktası {city}: {value} °C. En koyu sıcak genellikle Yukarı Trakya Ovası'nda Meriç boyunca ve Akdeniz havasının Struma vadisinden yukarı çıktığı korunaklı güneybatıda, Sandanski dolaylarında toplanır; ülkenin en sıcak {count} şehri saatlik güncellemeyle aşağıda.",
     "leadEmpty": "Bulgaristan'da sıcak nadiren eşit dağılır: ovalar kavrulurken dağ kasabaları geride durur. İlk ölçümler geldiğinde bu sıralama Filibe, Eski Zağra, Rusçuk, Hasköy ve Sofya'yı sıcaklığa göre dizecek."
+  },
+  "heatwave-cambodia": {
+    "title": "Kamboçya'da Aşırı Sıcak — Canlı Sıralama",
+    "label": "Kamboçya",
+    "metaTitle": "Kamboçya'da aşırı sıcak — canlı şehir sıcaklık sıralaması",
+    "metaDesc": "Kamboçya'nın il merkezleri ve başkenti için canlı sıcak sıralaması: şu anda hangisinin en çok kavrulduğunu gösterir, sıra her saat yeniden çizilir.",
+    "leadCity": "Kamboçya en çok nisanda, güneybatı musonu patlamadan önceki son havasız dönemde kavrulur; bu saatte en yüksek değeri {value} °C ile {city} gösteriyor. Düz Tonle Sap taşkın ovası ve Kratie yönündeki Mekong ovaları sıcağı en uzun süre tutan yerlerdir. Ülkenin en sıcak {count} şehri her saat baştan sıralanır.",
+    "leadEmpty": "Sıcak en ağır büyük gölün çevresinde mi, yoksa kuzeydeki ovada mı duruyor? İlk değerler geldiği anda bu sıralama Phnom Penh, Battambang, Siem Reap, Kampong Cham ve Kratie'yi o anki sıcaklıklarına göre yerleştirir."
   },
   "heatwave-canada": {
     "title": "Kanada'da Sıcak Hava Dalgası — Anlık Sıcaklıklar",
@@ -502,6 +614,14 @@
     "metaDesc": "Yunanistan için canlı sıcaklık sıralaması: Teselya ovasından Ege adalarına ve Girit'e en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
     "leadCity": "Yunanistan'da şu an en sıcak nokta {value} °C ile {city}. İç kesimdeki Teselya ovasından Ege adalarına ve Girit'e uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
     "leadEmpty": "Yunanistan'da en sıcak yer şu an iç ovalar mı, Ege adaları mı? Ölçümler geldiğinde bu canlı sıralama Atina, Selanik, Larisa ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-hong-kong": {
+    "title": "Hong Kong'da Sıcak Hava Dalgası — Canlı Sıcak Sıralaması",
+    "label": "Hong Kong",
+    "metaTitle": "Hong Kong'da sıcak hava dalgası — en sıcak bölgeler canlı",
+    "metaDesc": "Hong Kong için canlı sıcaklık sıralaması: Kowloon, Yeni Bölgeler ve dış ilçeler arasında hangisi en sıcak, her saat yeni bir sıralama.",
+    "leadCity": "Burada iç kesime birkaç kilometre girmek birkaç derece fark eder: Victoria Limanı'ndan gelen deniz meltemi kıyı şeridini aşağıda tutarken Tai Mo Shan'ın ardındaki vadiler tırmanmayı sürdürür. Bu fark, {value} °C ile {city} bölgesini en üste taşıyor; buradaki {count} bölge saat başı yeniden sıralanıyor.",
+    "leadEmpty": "Sıcak bir günde bölgenin hangi köşesi en yükseğe tırmanır — iç kesimdeki Yeni Bölgeler mi, Kowloon'un sıkışık sokakları mı? Ölçümler geldiği anda bu sıralama Sha Tin, Yuen Long, Tai Po, Tsuen Wan ve daha fazlasını sıcaklığa göre dizer."
   },
   "heatwave-hungary": {
     "title": "Macaristan'da Sıcak Hava Dalgası — Canlı Sıcak Sıralaması",
@@ -591,6 +711,14 @@
     "leadCity": "Lüksemburg'da şu an en sıcak nokta {value} °C ile {city}. Rüzgârdan korunaklı Moselle vadisinden başkente ve Éislek yaylalarına uzanan bu canlı sıralama, Büyük Düklüğün en sıcak {count} kasabasını saat başı güncelleyerek listeler.",
     "leadEmpty": "Lüksemburg'da en sıcak yer şu an Moselle vadisi mi, başkent mi? Ölçümler geldiğinde bu canlı sıralama Lüksemburg, Esch-sur-Alzette, Differdange ve daha fazlasını sıcaklığa göre dizer."
   },
+  "heatwave-malaysia": {
+    "title": "Malezya'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Malezya",
+    "metaTitle": "Malezya'da sıcak — en sıcak şehirler canlı sıralamada",
+    "metaDesc": "Malezya'da sıcak öğleden hemen sonra tepe yapar ve genellikle bir gök gürültülü sağanakla kırılır — bu saatlik sıralama yağmurdan önce hangi şehrin önde olduğunu gösterir.",
+    "leadCity": "Musonlar arası durgunlukta {city} {value} °C ile bu saatin Malezya genelindeki en yüksek değerini tutuyor. İki muson arasında rüzgâr kesildiğinde sıcak, kıyıdan çok önce Kedah ovasında ve Perak vadilerinde birikiyor; bu {count} şehir her saat yeniden sıralanıyor.",
+    "leadEmpty": "Malezya'da sıcak musonlar arasında nerede tepe yapar — kuzeydeki ovalarda mı, iç kesimdeki nehir kasabalarında mı? Ölçümler ulaştığında bu canlı sıralama Alor Setar, Ipoh, Johor Bahru, Sibu ve daha fazlasını sıcaklığa göre dizer."
+  },
   "heatwave-malta": {
     "title": "Malta'da Sıcak Hava Dalgası — Anlık Sıcaklıklar",
     "label": "Malta",
@@ -622,6 +750,14 @@
     "metaDesc": "Fas için canlı sıcaklık sıralaması: Atlantik kıyısından Atlaslar üzerinden Sahra'nın güneyine en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
     "leadCity": "Fas'ta şu an en sıcak nokta {value} °C ile {city}. Atlantik kıyısından Atlas sıradağları üzerinden Sahra güneyine uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
     "leadEmpty": "Fas'ta en sıcak yer şu an Atlantik kıyısı mı, Sahra öncesi ovalar mı? Ölçümler geldiğinde bu canlı sıralama Marakeş, Kazablanka, Fes ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-myanmar": {
+    "title": "Myanmar'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Myanmar",
+    "metaTitle": "Myanmar'da sıcak hava dalgası — şu an en sıcak şehirler",
+    "metaDesc": "Myanmar için canlı sıcaklık sıralaması: şu anda hangi şehir en sıcak, iç kesim kasabaları delta ile nasıl kıyaslanıyor; her şey saat başı yeniden dizilir.",
+    "leadCity": "İravadi boyunca uzanan ve denizden Rakhine Yoma Dağları'yla korunan orta kurak bölge, Myanmar'ın mart-mayıs sıcaklarının en sertini çeker; bu saatin zirvesi {city} kentindeki {value} °C. {count} şehrin tamamı burada listelenir ve saat saat tazelenir.",
+    "leadEmpty": "Mandalay, Monywa, Magway, Naypyidaw, Yangon: sıra sürekli değişir ve ilk ölçümler gelene dek sıralanacak bir şey yoktur. Geldiklerinde Myanmar'ın en sıcak şehri listenin en üstüne geçer."
   },
   "heatwave-namibia": {
     "title": "Namibya'da Sıcak Hava Dalgası — Anlık Sıcaklıklar",
@@ -751,6 +887,14 @@
     "leadCity": "Güney Afrika'da şu anda en sıcak yer {value} °C ile {city}. Kuzey Cape ve Limpopo alçak ovalarından Highveld yaylasına kadar bu canlı sıralama, ülkenin en sıcak {count} şehrini saatlik güncellemeyle listeliyor.",
     "leadEmpty": "Güney Afrika şu anda nerede daha sıcak — Kuzey Cape mi yoksa Limpopo alçak ovaları mı? Ölçümler geldiğinde bu canlı sıralama Johannesburg, Pretoria, Durban, Polokwane ve daha fazlasını sıcaklığa göre sıralar."
   },
+  "heatwave-south-korea": {
+    "title": "Güney Kore'de Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Güney Kore",
+    "metaTitle": "Güney Kore'de sıcak hava dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Güney Kore için canlı sıcaklık sıralaması: en sert sıcaklar kıyıda değil, iç kesimdeki Daegu havzasında toplanır; liste saat başı yenilenir.",
+    "leadCity": "Güney Kore'nin sıcak sıralamasında ilk sıra {value} °C ile {city}. Sıcaklık, açık kıyıya ulaşmadan çok önce kapalı Daegu havzasında ve Yeongnam'ın Nakdong vadilerinde birikir; bu canlı sıralama ülkenin en sıcak {count} şehrini saat başı yeniden dizerek listeler.",
+    "leadEmpty": "Güney Kore'de sıcak en çok nerede ısırıyor — Daegu havzasında mı, sanayileşmiş güneydoğuda mı? Ölçümler geldiğinde bu canlı sıralama Daegu, Gumi, Changwon, Ulsan ve daha fazlasını hava sıcaklığına göre dizer."
+  },
   "heatwave-spain": {
     "title": "İspanya'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
     "label": "İspanya",
@@ -759,6 +903,14 @@
     "leadCity": "İspanya'da şu an en sıcak nokta {value} °C ile {city}. Avrupa'nın en kızgın köşelerinden Endülüs'teki Guadalquivir vadisinden orta yaylaya uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
     "leadEmpty": "İspanya'da en sıcak yer şu an Endülüs'ün Guadalquivir vadisi mi, orta plato mu? Ölçümler geldiğinde bu canlı sıralama Sevilla, Córdoba, Madrid ve daha fazlasını sıcaklığa göre dizer."
   },
+  "heatwave-sri-lanka": {
+    "title": "Sri Lanka'da Sıcak Hava Dalgası — Canlı Sıcaklık Sıralaması",
+    "label": "Sri Lanka",
+    "metaTitle": "Sri Lanka'da sıcak hava dalgası — en sıcak şehirler saat saat",
+    "metaDesc": "Musonlar arasında sıcak öğleden sonra boyunca birikir; bu sayfa her an hangi Sri Lanka şehrinin önde olduğunu gösterir, ölçümler her saat yenilenir.",
+    "leadCity": "Orta yaylalardan doğudaki ovalara inen sıcak ve kuru rüzgâr kachchan, oradaki bir kasabayı adanın geri kalanının üzerine çıkarabilir. Bu saatin lideri {value} °C ile {city}; kuzeydeki kurak bölgenin ve Hambantota'nın ardındaki toprakların önünde. {count} şehir, her saatin başında yeniden sıralanır.",
+    "leadEmpty": "Bugün hangisi daha sıcak, Jaffna yarımadası mı yoksa Anuradhapura çevresindeki ovalar mı? İlk sıcaklıklar ulaştığında bu canlı sıralama Jaffna, Anuradhapura, Vavuniya, Trincomalee ve Hambantota'yı en sıcak başta olacak şekilde yerleştirir."
+  },
   "heatwave-switzerland": {
     "title": "İsviçre'de Sıcak Hava Dalgası — Canlı Sıcaklıklar",
     "label": "İsviçre",
@@ -766,6 +918,14 @@
     "metaDesc": "İsviçre için canlı sıcaklık sıralaması: Alpler'in güneyindeki Ticino'dan Rhône ve Ren vadilerine en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
     "leadCity": "İsviçre'de şu an en sıcak nokta {value} °C ile {city}. Alpler'in güneyinde güneşte kavrulan Ticino'dan Rhône ve Ren vadilerine uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
     "leadEmpty": "İsviçre'de en sıcak yer şu an Alpler'in güneyindeki Ticino mu, Rhône vadisi mi? Ölçümler geldiğinde bu canlı sıralama Cenevre, Zürih, Basel, Lugano ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-taiwan": {
+    "title": "Tayvan'da Aşırı Sıcak — Canlı Şehir Sıralaması",
+    "label": "Tayvan",
+    "metaTitle": "Tayvan sıcak hava dalgası — adanın en sıcak şehirleri",
+    "metaDesc": "Tayvan için canlı sıcaklık sıralaması: Taipei havzasında hapsolan sıcaktan Merkez Sıradağları'nın rüzgâraltına inen fön rüzgârlarına kadar.",
+    "leadCity": "Bu saatte Tayvan'ın en sıcak şehri {value} °C ile {city}. Sıcak, boşalacak yer bulamadan Taipei havzasına çöker; Merkez Sıradağları'ndan kayan fön rüzgârları ise Taitung çevresindeki doğu kıyısını daha da yukarı taşıyabilir. En sıcak {count} şehir saat saat yeniden dizilir.",
+    "leadEmpty": "Tayvan'da sıcak Taipei havzasında mı, yoksa rüzgârdan korunan doğu kıyısında mı zirve yapar? Gözlemler ulaşır ulaşmaz bu canlı sıralama Taipei, Yeni Taipei, Taoyuan, Taitung ve daha fazlasını hava sıcaklığına göre dizer."
   },
   "heatwave-thailand": {
     "title": "Tayland'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
@@ -823,6 +983,22 @@
     "leadCity": "ABD'de şu anda en sıcak yer {value} °C ile {city}. Çöl Güneybatısı ve Ölüm Vadisi'nden güney Ovalar'a kadar bu canlı sıralama, ülkenin en sıcak {count} şehrini saatlik güncellemeyle listeliyor.",
     "leadEmpty": "ABD şu anda nerede daha sıcak — Çöl Güneybatısı mı yoksa güney Ovalar mı? Ölçümler geldiğinde bu canlı sıralama Phoenix, Las Vegas, Dallas, Sacramento ve daha fazlasını sıcaklığa göre sıralar."
   },
+  "heatwave-uzbekistan": {
+    "title": "Özbekistan'da Sıcak Hava Dalgası — Canlı Sıcak Takibi",
+    "label": "Özbekistan",
+    "metaTitle": "Özbekistan'da sıcak hava dalgası — ülkenin en sıcak yeri",
+    "metaDesc": "Özbekistan için canlı sıcaklık sıralaması: Kızılkum kumlarından Fergana Vadisi'ne, sıcağın en ağırını hangi şehrin çektiğini gösterir, saat başı güncellenir.",
+    "leadCity": "Bu sıralamadaki {count} şehir arasında şu an en sıcağı {city}; hava orada {value} °C. Kızılkum kumları, Amu Derya'nın aşağı havzası ve dağlarla çevrili Fergana Vadisi arasında kurak karasal yaz, ülke genelindeki değerleri birbirinden iyice uzaklaştırır. Her saatin ölçümleri listenin tamamını yeniden karıştırır.",
+    "leadEmpty": "Kızılkum kumları, Nukus'taki aşağı Amu Derya, dağlarla çevrili Fergana Vadisi: şu anda hangisi en sıcak? İlk ölçümlerden itibaren bu tablo Taşkent, Semerkant, Buhara, Namangan ve Nukus'u en sıcaktan aşağı doğru dizer."
+  },
+  "heatwave-vietnam": {
+    "title": "Vietnam'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Vietnam",
+    "metaTitle": "Vietnam'da sıcak hava dalgası — ülkenin en sıcak şehirleri",
+    "metaDesc": "Vietnam için canlı sıcak sıralaması: gió Lào kuzey-orta illere ve Kızıl Nehir deltasına ulaştığında hangi şehirler en sıcak, her saat yeni bir sıralama.",
+    "leadCity": "Gió Lào önce kuzey-orta illere ulaşır — yağmurunu dağlarda bırakıp inen bir Laos rüzgârı — ve sıcak oradan kuzeye, Kızıl Nehir deltasına doğru ilerler. En ağır darbeyi {value} °C ile {city} alıyor; buradaki en sıcak {count} şehrin başında duruyor ve sıra her saatlik ölçümle değişiyor.",
+    "leadEmpty": "Kızıl Nehir deltası ile kuzey-orta kıyı nadiren aynı anda zirve yapar. İlk sıcaklık değerleri sisteme düşer düşmez bu canlı sıralama Hanoi, Hai Phong, Thanh Hoa, Vinh ve daha fazlasını en sıcak şehir başta olacak şekilde dizer."
+  },
   "heatwave-zimbabwe": {
     "title": "Zimbabve'de Sıcak Hava Dalgası — Anlık Sıcaklıklar",
     "label": "Zimbabve",
@@ -830,6 +1006,14 @@
     "metaDesc": "Zimbabve için canlı sıcaklık sıralaması: Zambezi vadisi alçak ovalarından Highveld'e kadar en sıcak şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
     "leadCity": "Zimbabve'de şu anda en sıcak yer {value} °C ile {city}. Zambezi vadisi ve güneydeki alçak ovalardan Highveld'e kadar bu canlı sıralama, ülkenin en sıcak {count} şehrini saatlik güncellemeyle listeliyor.",
     "leadEmpty": "Zimbabve şu anda nerede daha sıcak — Zambezi alçak ovaları mı yoksa Highveld mi? Ölçümler geldiğinde bu canlı sıralama Harare, Bulawayo, Mutare ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "heavy-rain-bangladesh": {
+    "title": "Bangladeş'te Şiddetli Yağış — Canlı Yağmur Sıralaması",
+    "label": "Bangladeş",
+    "metaTitle": "Bangladeş'te şiddetli yağış — şu an en yağışlı şehirler",
+    "metaDesc": "Bangladeş için canlı yağış nowcast'i: kuzeydoğudaki haor sulaklarından körfez kıyısına, yolculuğunu sağanaklar arasına sıkıştıranlar için, saatlik güncellemeyle.",
+    "leadCity": "Bangladeş'in yağış sıralamasının başında {city} var; nowcast penceresinde {value} mm bekleniyor. Meghalaya tepelerine yaslanan muson havası en çok Sylhet haorlarını ve Chattogram kıyısını ıslatır; burada listelenen {count} şehir saat başı yeniden dizilir.",
+    "leadEmpty": "İlkbaharda kalbaishakhi sağanakları, yazın muson yağmurları deltanın hemen her yerine inebilir. Nowcast dolmaya başladığında bu sıralama Sylhet, Chattogram, Cox's Bazar, Barishal ve daha fazlasını beklenen yağış miktarına göre dizer."
   },
   "heavy-rain-brazil": {
     "title": "Brezilya'da Şiddetli Yağış — Canlı Takip",
@@ -863,6 +1047,14 @@
     "leadCity": "Japonya'da şu anda en şiddetli yağış, nowcast penceresinde {value} mm ile {city}. Baiu yağmur cephesi ve geçen tayfunlar takımadayı ıslatırken bu canlı sıralama, ülkenin en yağışlı {count} şehrini saatlik güncellemeyle listeliyor.",
     "leadEmpty": "Japonya'nın yağışı şu anda nerede en şiddetli — Kyushu mu yoksa Pasifik kıyısı mı? Ölçümler geldiğinde bu canlı sıralama Tokyo, Osaka, Fukuoka, Kagoshima ve daha fazlasını yağış miktarına göre sıralar."
   },
+  "heavy-rain-malaysia": {
+    "title": "Malezya'da Şiddetli Yağış — Canlı Yağış Miktarı Sıralaması",
+    "label": "Malezya",
+    "metaTitle": "Malezya'da şiddetli yağış — en yağışlı şehirler şu anda",
+    "metaDesc": "Malezya için canlı yağış sıralaması: doğu kıyısındaki tengkujuh sağanaklarını ya da Sarawak üzerindeki öğleden sonra fırtınalarını izleyenler için, saat başı yeniden dizilir.",
+    "leadCity": "Malezya'da şu anda hiçbir şehir {city} kadar yağış almıyor; nowcast penceresinde {value} mm bekleniyor. Kuzeydoğu musonunun pençesindeki Kelantan kıyısından Sarawak'ın nehir kasabalarına uzanan bu canlı sıralama, ülkenin en yağışlı {count} şehrini saat başı tazelenerek diziyor.",
+    "leadEmpty": "Yağışı şu anda ülkenin hangi yakası alıyor — tengkujuh'a teslim olmuş doğu kıyısı mı, Güney Çin Denizi'nin öte kıyısı mı? Ölçümler tabloya düştüğü anda bu sıralama Kuantan, Kota Bharu, Kuching, Sandakan ve daha fazlasını yağış miktarına göre dizecek."
+  },
   "heavy-rain-philippines": {
     "title": "Filipinler'de Şiddetli Yağış — Canlı Takip",
     "label": "Filipinler",
@@ -871,6 +1063,30 @@
     "leadCity": "Filipinler'de şu anda en şiddetli yağış, nowcast penceresinde {value} mm ile {city}. Habagat musonu ve geçen tayfunlar adaları ıslatırken bu canlı sıralama, ülkenin en yağışlı {count} şehrini saatlik güncellemeyle listeliyor.",
     "leadEmpty": "Filipinler'in yağışı şu anda nerede en şiddetli — Luzon mu yoksa Visayas mı? Ölçümler geldiğinde bu canlı sıralama Manila, Baguio, Cebu, Davao ve daha fazlasını yağış miktarına göre sıralar."
   },
+  "heavy-rain-singapore": {
+    "title": "Singapur'da Şiddetli Yağış — Canlı Yağış Sıralaması",
+    "label": "Singapur",
+    "metaTitle": "Singapur'da şiddetli yağış — en yağışlı semtler canlı",
+    "metaDesc": "Singapur kasabaları için canlı yağış nowcast'i: ada geri kalanı kuruyken sağanağı hangi semtlerin yakaladığına hızlı bir bakış, saat başı tazelenir.",
+    "leadCity": "Singapur'da yağış en şiddetli {city} üzerine düşüyor; nowcast penceresinde {value} mm. Malakka Boğazı'ndan şafak öncesi gelen bir Sumatra sağanağı bir semti sırılsıklam ederken yanındakine hiç dokunmayabilir; bu yüzden buradaki {count} kasabanın tamamı sırayla listelenir ve saat başı güncellenir.",
+    "leadEmpty": "Yağış burada parça parça düşer: merkezî su toplama havzası sağanak altındayken doğudaki semtler kuru kalabilir. Nowcast ilk değerlerini verdiğinde bu sıralama Bukit Timah, Ang Mo Kio, Clementi, Changi ve daha fazlasını yağış miktarına göre dizer."
+  },
+  "heavy-rain-sri-lanka": {
+    "title": "Sri Lanka'da Şiddetli Yağış — Canlı Yağış Takibi",
+    "label": "Sri Lanka",
+    "metaTitle": "Sri Lanka'da şiddetli yağış — en yağışlı şehirler canlı",
+    "metaDesc": "Sri Lanka için canlı yağış nowcast'i: daha sert ıslanmayı yağışlı bölgenin mi yoksa doğudaki ovaların mı aldığını izleyenler için, saat başı yeniden dizilir.",
+    "leadCity": "Sri Lanka'nın en şiddetli yağışını şu anda {city} alıyor — önümüzdeki birkaç saatte oraya {value} mm bekleniyor. Bulutlar ister Ratnapura'nın ardındaki yağışlı bölge tepelerine yaslanmış olsun, ister kuzeydoğu musonuna binip Batticaloa kıyısına insin; adanın en yağışlı {count} şehri her saatlik nowcast ile yer değiştirir.",
+    "leadEmpty": "Adanın yağışı en sert güneybatıdaki yağışlı bölgeye mi, yoksa doğu ovalarına mı düşüyor? Sıralama ilk nowcast ile dolar: Kolombo, Ratnapura, Galle, Kalutara ve Matara, en yağışlı şehir başta."
+  },
+  "heavy-rain-taiwan": {
+    "title": "Tayvan'da Sağanaklar — Canlı Yağış Takibi",
+    "label": "Tayvan",
+    "metaTitle": "Tayvan'da sağanak — ada için canlı yağış sıralaması",
+    "metaDesc": "Tayvan'ın en büyük şehirleri için yağış nowcast'i: erik yağmurlarını, yaz tayfunlarını ve kuzeydoğu musonunu izler, her saat canlı ölçümlerle yeniden kurulur.",
+    "leadCity": "Tayvan'ın en şiddetli yağışı {city} üzerinde; nowcast penceresinde {value} mm bekleniyor. İster yaz başının erik yağmurlarından, ister geçip giden bir tayfundan, ister kuzeydoğu musonunun Lanyang Ovası'nın ardındaki tepelere yasladığı bulutlardan gelsin, en yağışlı {count} şehir saat başı güncellenir.",
+    "leadEmpty": "Adanın en yağışlı havasını en sık yakalayan yerler Keelung ile Lanyang Ovası'dır. Nowcast ölçümleri geldiğinde bu tablo Keelung, Yilan, Hualien, Pingtung ve daha fazlasını beklenen yağışa göre sıralar."
+  },
   "heavy-rain-uk": {
     "title": "Birleşik Krallık'ta Şiddetli Yağış — Canlı Takip",
     "label": "Birleşik Krallık",
@@ -878,6 +1094,22 @@
     "metaDesc": "Birleşik Krallık için canlı yağış sıralaması: Atlantik cepheleri şu anda en çok yağmuru nereye bırakıyor, batıdaki tepelerden doğuya doğru, saatlik güncellenir.",
     "leadCity": "Birleşik Krallık'ta şu anda en şiddetli yağış, nowcast penceresinde {value} mm ile {city}. Atlantik cepheleri batıdaki tepelere yığılırken bu canlı sıralama, ülkenin en yağışlı {count} şehrini saatlik güncellemeyle listeliyor.",
     "leadEmpty": "Birleşik Krallık'ın yağışı şu anda nerede en şiddetli — batıdaki tepeler mi yoksa güney mi? Ölçümler geldiğinde bu canlı sıralama Cardiff, Manchester, Glasgow, Belfast ve daha fazlasını yağış miktarına göre sıralar."
+  },
+  "heavy-rain-vietnam": {
+    "title": "Vietnam'da Şiddetli Yağış — Canlı Yağış Sıralaması",
+    "label": "Vietnam",
+    "metaTitle": "Vietnam'da şiddetli yağış — şehir şehir canlı yağış",
+    "metaDesc": "Vietnam için nowcast yağış sıralaması: Truong Son Dağları'na yaslanan bulutların ülkenin en şiddetli yağışlarını sıktığı orta kıyıyı izleyenler için.",
+    "leadCity": "Yağış en şiddetli {city} üzerinde; nowcast önümüzdeki birkaç saatte {value} mm bekliyor. Orta kıyıda Truong Son Dağları'na yaslanıp Hai Van Geçidi'ne sıkışan bulutlar sokakları bir saat içinde suya boğabilir; bu yüzden buradaki {count} şehir saat başı tazelenir.",
+    "leadEmpty": "En şiddetli yağış Hai Van Geçidi'nin üzerinde mi, yoksa kıyının daha güneyinde mi? Nowcast değerleri geldiğinde bu canlı tablo Hue, Da Nang, Quy Nhon, Nha Trang ve daha fazlasını önümüzdeki birkaç saatte beklenen yağışa göre sıralar."
+  },
+  "mugginess-hong-kong": {
+    "title": "Hong Kong'da Bunaltıcı Nem — Canlı Çiy Noktası Sıralaması",
+    "label": "Hong Kong",
+    "metaTitle": "Hong Kong'da bunaltıcı nem — en ağır hava hangi bölgede",
+    "metaDesc": "Nem yüzdeleri bunu gizler, çiy noktası gizlemez: bu sıralama Hong Kong'un hangi bölgelerinin şu anda en ağır havayı taşıdığını gösterir, saat başı yeniden kurulur.",
+    "leadCity": "{city} bölgesinde çiy noktası {value} °C'ye tırmandı; şu an bölgenin başka hiçbir yerinde bu kadar yükselmedi. İlkbaharda güneyli rüzgârlar Güney Çin Denizi'nin sıcak havasını kıştan hâlâ soğuk toprağın üzerine sürükler; yaz musonu devralmadan haftalar önce Lantau ve İnci Nehri halici üzerinde sis oluşur. {count} bölge, saat başı yeniden yazılır.",
+    "leadEmpty": "İlkbaharın nemli güneyli rüzgârları da yaz musonu da bölgeyi günlerce yapış yapış bırakır. İlk ölçümler iner inmez bu sıralama Tsim Sha Tsui, Kwun Tong, Tuen Mun, Cheung Chau ve daha fazlasını çiy noktasına göre dizer."
   },
   "mugginess-india": {
     "title": "Hindistan'da Bunaltıcı Nem — Canlı Nem Sıralaması",
@@ -895,6 +1127,30 @@
     "leadCity": "Japonya'da şu an en bunaltıcı yer {city}, çiy noktası {value} °C. Yapışkan Japon yazı boyunca bu canlı sıralama, havanın en boğucu olduğu {count} şehri saat başı güncelleyerek listeler.",
     "leadEmpty": "Japonya şu an en çok nerede bunaltıyor — Kanto ovasında mı, batıda mı? Ölçümler geldiğinde bu canlı sıralama Tokyo, Osaka, Nagoya, Fukuoka ve daha fazlasını çiy noktasına göre dizer."
   },
+  "mugginess-singapore": {
+    "title": "Singapur'da Bunaltıcı Nem — Canlı Çiy Noktası",
+    "label": "Singapur",
+    "metaTitle": "Singapur'da bunaltıcı nem — şu an en boğucu semtler",
+    "metaDesc": "Singapur'da çiy noktası hava karardıktan sonra pek düşmez; gece yarısı öğleden sonra kadar boğucu olabilir — bu sayfa adanın kasabalarını buna göre sıralar, her saat yenilenir.",
+    "leadCity": "İşi burada boğazlar yapıyor: kuzeyde Johor Boğazı'nın, güneyde Singapur Boğazı'nın ılık suyu mevsim ne olursa olsun havayı nemle yüklü tutuyor. Bu saatte en ağır hissedilen yer {city}; çiy noktası {value} °C — {count} kasaba ve planlama bölgesinin tamamı saat başı yeniden sıralanıyor.",
+    "leadEmpty": "Bu kadar küçük bir adada bile bir kasaba hep diğerlerinden ağır olur. Çiy noktası ölçümleri gelmeye başladığı anda Woodlands, Yishun, Tampines, Jurong West ve daha fazlası burada yerini alır, en bunaltıcısı başta."
+  },
+  "mugginess-south-korea": {
+    "title": "Güney Kore'de Bunaltıcı Nem — Canlı Çiy Noktası Sıralaması",
+    "label": "Güney Kore",
+    "metaTitle": "Güney Kore'de bunaltıcı nem — hava en ağır nerede",
+    "metaDesc": "Güney kıyısının ve Jeju'nun geceleri artık serinlemediği, deniz havasının ağırlaştığı jangma haftaları için çiy noktası sıralaması — saat başı yeniden dizilir.",
+    "leadCity": "Güney Kore'de bunaltıcı nem {city} çevresinde zirveye çıkıyor; çiy noktası {value} °C. Jangma cephesi güney kıyısında asılı kalırken sıcak deniz havası Jeju'dan Güney Denizi'ne kadar geceleri boğucu tutuyor; bu canlı sıralama en boğucu {count} şehri saatlik güncellemeyle diziyor.",
+    "leadEmpty": "Jangma boyunca güney kıyısında geceler neredeyse hiç serinlemez. Veriler akmaya başladığında bu canlı sıralama Busan, Yeosu, Mokpo, Jeju ve daha fazlasını çiy noktasına göre dizer, en ağır havayı en üste koyar."
+  },
+  "mugginess-taiwan": {
+    "title": "Tayvan'da Yapışkan Hava — Canlı Çiy Noktası Takibi",
+    "label": "Tayvan",
+    "metaTitle": "Tayvan'da yapışkan hava — çiy noktası en yüksek nerede",
+    "metaDesc": "Tayvan için çiy noktası sıralaması: hangi şehirlerin önce boğuculaştığını gösterir; genellikle Chianan Ovası ve Kaohsiung çevresindeki ılık güneybatı kıyısı.",
+    "leadCity": "Hava en ağır {city} çevresinde; çiy noktası {value} °C. Yengeç Dönencesi'nin güneyinde Tayvan Boğazı'nın ılık suyu Chianan Ovası'nı nemle doldurur ve 24 °C'yi aşan bir değer çoğu insan için boğucu demektir; {count} şehir, saat başı yeniden hesaplanır.",
+    "leadEmpty": "Bu gece Tayvan'ın hangi köşesi en boğucu — Chianan Ovası mı, Taichung havzası mı? Çiy noktası değerleri geldiğinde bu canlı sıralama Kaohsiung, Tainan, Chiayi, Taichung ve daha fazlasını havanın ağırlığına göre dizer."
+  },
   "mugginess-thailand": {
     "title": "Tayland'da Bunaltıcı Nem — Canlı Nem Sıralaması",
     "label": "Tayland",
@@ -910,6 +1166,14 @@
     "metaDesc": "Amerika Birleşik Devletleri için canlı bunaltıcı nem sıralaması: Meksika Körfezi kıyısından içerilere, çiy noktasına göre havanın en boğucu olduğu yerler, saat başı güncellenir.",
     "leadCity": "ABD'de şu an en bunaltıcı yer {city}, çiy noktası {value} °C. Meksika Körfezi kıyısından nemli Ortabatı'ya bu canlı sıralama, havanın en boğucu olduğu {count} şehri saat başı güncelleyerek listeler.",
     "leadEmpty": "ABD şu an en çok nerede bunaltıyor — Körfez kıyısında mı, Ortabatı'da mı? Ölçümler geldiğinde bu canlı sıralama Houston, New Orleans, Miami, Chicago ve daha fazlasını çiy noktasına göre dizer."
+  },
+  "mugginess-vietnam": {
+    "title": "Vietnam'da Bunaltıcı Nem — Canlı Çiy Noktası Sıralaması",
+    "label": "Vietnam",
+    "metaTitle": "Vietnam'da bunaltıcı nem — güneyde canlı çiy noktaları",
+    "metaDesc": "Vietnam için çiy noktası sıralaması: en ağır hava genellikle Mekong Deltası'nda ve Tayland Körfezi'ne bakan kıyıda durur; bu sayfa tam olarak nerede olduğunu gösterir.",
+    "leadCity": "Vietnam'da şu an hiçbir yer {city} kadar ağır hissettirmiyor; çiy noktası {value} °C. Güneybatı musonu Tayland Körfezi'nin havasını Mekong Deltası'nın üzerine taşıdığında 24 °C'yi aşan her değer sıcaktan öte boğucu sayılır; bu yüzden {count} şehirlik sıralama saatlik güncellemeyle gelir.",
+    "leadEmpty": "Bu öğleden sonra Mekong Deltası'nın üzerindeki hava ne kadar ağır? İlk çiy noktası değerleri girdiğinde bu canlı sıralama Ho Chi Minh Kenti, Bien Hoa, Can Tho, Ca Mau ve daha fazlasını havanın boğuculuğuna göre yerleştirir."
   },
   "pollen-belgium": {
     "title": "Belçika'da Polen — Canlı Sayım Sıralaması",

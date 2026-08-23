@@ -1,4 +1,12 @@
 {
+  "air-quality-bangladesh": {
+    "title": "Air Quality in Bangladesh — Live AQI Ranking",
+    "label": "Bangladesh",
+    "metaTitle": "Air quality in Bangladesh — live US AQI, city by city",
+    "metaDesc": "A live US AQI ranking for Bangladesh, made for anyone deciding whether to mask up or keep the windows shut through the dry-season smog, updated on the hour.",
+    "leadCity": "Right now the worst air in Bangladesh is over {city}, at a US AQI of {value}. Brick-kiln smoke around Dhaka, and the still, cool nights of the dry season that trap it close to the ground, drive the winter peaks; the list of {count} cities is rebuilt once an hour.",
+    "leadEmpty": "Dry-season inversions can hold smoke over the Buriganga for days before a wind clears it. Once readings arrive, this ranking sorts Dhaka, Narayanganj, Gazipur, Rangpur and more by US AQI."
+  },
   "air-quality-bosnia-herzegovina": {
     "title": "Air Quality in Bosnia and Herzegovina — Live AQI",
     "label": "Bosnia and Herzegovina",
@@ -55,6 +63,14 @@
     "leadCity": "Right now the worst air in Iran is in {city}, at a US AQI of {value}. From the Tehran basin to the industrial cities, this live ranking lists the country's {count} most polluted cities, updated hourly.",
     "leadEmpty": "Where is Iran's air worst right now — the Tehran basin or elsewhere? Once readings arrive, this live ranking sorts Tehran, Ahvaz, Isfahan, Karaj and more by US AQI."
   },
+  "air-quality-malaysia": {
+    "title": "Air Quality in Malaysia — Live AQI Ranking",
+    "label": "Malaysia",
+    "metaTitle": "Air quality in Malaysia — the worst air, hour by hour",
+    "metaDesc": "A live US AQI ranking of Malaysian cities for asthma sufferers, parents and anyone weighing up outdoor plans once the haze season sets in, updated every hour.",
+    "leadCity": "{city} tops Malaysia's air quality ranking with a US AQI of {value}. Smoke from peat and forest fires, carried in on the south-west monsoon, can sit over the Klang Valley for days at a time, and this live table lists the {count} cities with the worst air, the order refreshed on the hour.",
+    "leadEmpty": "Where is Malaysia's air worst today — the industrial west coast, or the towns of northern Borneo? Once the first readings arrive, this live table will rank Kuala Lumpur, Petaling Jaya, Melaka, Miri and more by US AQI."
+  },
   "air-quality-mexico": {
     "title": "Air Quality in Mexico — Live AQI Ranking",
     "label": "Mexico",
@@ -62,6 +78,22 @@
     "metaDesc": "Live air-quality ranking for Mexico: the cities with the worst air right now by US AQI, from the Valley of Mexico to the industrial Bajío, updated hourly.",
     "leadCity": "Right now the worst air in Mexico is in {city}, at a US AQI of {value}. From the high-altitude Valley of Mexico to the industrial Bajío, this live ranking lists the country's {count} most polluted cities, updated hourly.",
     "leadEmpty": "Where is Mexico's air worst right now — the Valley of Mexico or the Bajío? Once readings arrive, this live ranking sorts Mexico City, Toluca, Guadalajara, Monterrey and more by US AQI."
+  },
+  "air-quality-mongolia": {
+    "title": "Air Pollution in Mongolia — Live AQI Ranking",
+    "label": "Mongolia",
+    "metaTitle": "Air pollution in Mongolia — the worst air right now",
+    "metaDesc": "Live US AQI ranking for Mongolia, where coal smoke from Ulaanbaatar's ger districts drives the winter peaks in fine particles, with a fresh order each hour.",
+    "leadCity": "Smoke has pushed {city} to the top of Mongolia's air quality ranking, at a US AQI of {value}. Through the long winter, coal burned for warmth in the ger districts fills the Tuul valley, and the still air beneath Bogd Khan Uul gives it nowhere to go; the {count} most polluted cities are re-ranked hourly.",
+    "leadEmpty": "How does the smoke over Ulaanbaatar compare with the air out in the Gobi towns? Once the first readings land, this live ranking will sort Ulaanbaatar, Zuunmod, Bayankhongor, Khovd and Sainshand by US AQI."
+  },
+  "air-quality-nepal": {
+    "title": "Air Quality in Nepal — Live AQI Ranking",
+    "label": "Nepal",
+    "metaTitle": "Air quality in Nepal — where the air is worst live",
+    "metaDesc": "Nepal's air is at its worst from late autumn to spring, when no rain clears the Kathmandu valley; the worst-hit cities are ranked here, re-checked every hour.",
+    "leadCity": "A US AQI of {value} puts {city} at the head of Nepal's pollution ranking. Brick-kiln chimneys on the valley floor, traffic penned in by the hills that ring Kathmandu and dry-season fires burning through the mid-hills all feed the murk, and this live ranking holds the {count} worst-affected cities, refreshed each hour.",
+    "leadEmpty": "Does Nepal's dirtiest air sit inside the Kathmandu bowl or down on the border plains? Kathmandu, Lalitpur, Bharatpur, Birgunj and Biratnagar go into the table in US AQI order as soon as their sensors report."
   },
   "air-quality-north-macedonia": {
     "title": "Air Quality in North Macedonia — Live AQI",
@@ -94,6 +126,14 @@
     "metaDesc": "Serbia's smog in ranking form: coal and wood heating, valley inversions and the Kolubara lignite belt push the US AQI highest here, re-sorted every hour.",
     "leadCity": "The dirtiest air in Serbia right now hangs over {city}, at a US AQI of {value}. Household stoves, traffic through Belgrade and the power plants of the Kolubara basin all feed the haze, and on still winter nights the Timok and Zapadna Morava valleys keep it close to the ground. The {count} cities below are re-ranked hourly.",
     "leadEmpty": "Belgrade, Valjevo, Užice, Bor and Pančevo take turns at the head of Serbia's pollution table, above all on windless nights in the heating season. Once the first measurements land, this page orders them by US AQI."
+  },
+  "air-quality-south-korea": {
+    "title": "Air Quality in South Korea — Live AQI Ranking",
+    "label": "South Korea",
+    "metaTitle": "Air quality in South Korea — worst fine dust right now",
+    "metaDesc": "For anyone checking the air before heading out in South Korea: a US AQI ranking led by yellow dust and transboundary fine dust, a fresh ranking every hour.",
+    "leadCity": "At a US AQI of {value}, no city in South Korea is breathing worse air than {city}. Spring yellow dust off the Gobi and fine dust carried in over the Yellow Sea coast land here first, and the {count} cities with the worst air are refreshed each hour.",
+    "leadEmpty": "Is the air worse in the capital region or along the Yellow Sea coast today? As soon as readings arrive, this live ranking sorts Seoul, Incheon, Suwon, Pyeongtaek and more by US AQI."
   },
   "air-quality-thailand": {
     "title": "Air Quality in Thailand — Live AQI Ranking",
@@ -175,6 +215,22 @@
     "leadCity": "Cold runs deepest in {city} just now: {value} °C. Frost gathers first in the sheltered hollows of Dzūkija and along the middle Nemunas, where clear nights drain the warmth away, while the Curonian Spit and the western shore usually stay a few degrees milder. All {count} cities are listed, and the table is rebuilt hourly.",
     "leadEmpty": "Inland Lithuania or the Baltic shore — where is the cold sharpest at this hour? As soon as the first readings land, this live ranking sorts Vilnius, Kaunas, Utena, Alytus and Klaipėda from the lowest temperature up."
   },
+  "cold-snap-mongolia": {
+    "title": "Deep Cold in Mongolia — Live Temperature Ranking",
+    "label": "Mongolia",
+    "metaTitle": "Cold snap in Mongolia — the coldest cities live",
+    "metaDesc": "Live temperature ranking for Mongolia: when the Siberian high settles in, the Khangai basins and the Uvs lowlands run coldest of all, with hourly updates.",
+    "leadCity": "Mongolia's cold is deepest in {city}, at {value} °C. Once the Siberian high settles over the country, air pools in the basins of the Khangai and along the Kherlen, and a winter this hard can tip into a dzud for herders on the steppe; this live ranking lists the {count} coldest cities and updates on the hour.",
+    "leadEmpty": "How far has the temperature fallen in the northern basins, and is Ulaangom colder than the eastern steppe? Once readings arrive, this live ranking will order Ulaangom, Mörön, Choibalsan, Darkhan and Erdenet from coldest upwards."
+  },
+  "cold-snap-nepal": {
+    "title": "Cold Snap in Nepal — Live Temperatures",
+    "label": "Nepal",
+    "metaTitle": "Cold snap in Nepal — the coldest cities, hour by hour",
+    "metaDesc": "December and January bring Nepal's sharpest cold, and the plains can read as low as the hill towns; this page keeps the cities in order, with an hourly refresh.",
+    "leadCity": "Two things drive Nepal's coldest hours: fog that settles over the Tarai around Janakpur and Nepalgunj and refuses to lift, and cold air sliding down from the Karnali highlands overnight. Between them they have {city} at {value} °C, first of the {count} cities ranked here, reordered every hour.",
+    "leadEmpty": "Will the lowest reading come from the fog-bound Tarai or from the western hills? As soon as data arrives, this live ranking will place Nepalgunj, Janakpur, Butwal, Dhangadhi and Pokhara in order, coldest city first."
+  },
   "cold-snap-norway": {
     "title": "Cold Snap in Norway — Live Temperatures",
     "label": "Norway",
@@ -190,6 +246,14 @@
     "metaDesc": "Live cold ranking for Russia: the coldest cities from Siberia to the Urals, sorted by temperature and updated hourly.",
     "leadCity": "The coldest place in Russia right now is {city} at {value} °C. From the Siberian interior to the Urals and the European plain, this live ranking lists the country's {count} coldest cities, updated hourly.",
     "leadEmpty": "Where is Russia coldest right now — Siberia or the Urals? Once readings arrive, this live ranking sorts Yakutsk, Norilsk, Novosibirsk, Omsk and more by temperature."
+  },
+  "cold-snap-south-korea": {
+    "title": "Cold Snap in South Korea — Live Temperature Ranking",
+    "label": "South Korea",
+    "metaTitle": "Cold snap in South Korea — the coldest cities right now",
+    "metaDesc": "Track the Siberian high as it spills over the northern inland and the Taebaek range: South Korea's coldest cities by air temperature, rebuilt each hour.",
+    "leadCity": "Right now nowhere in South Korea is colder than {city}, at {value} °C. Winter arrives here in the samhan sa-on rhythm of roughly three cold days and four milder ones, and on the sharpest nights the air pools in the Taebaek valleys of Gangwon; the {count} cities listed here swap places as each hour's readings land.",
+    "leadEmpty": "How far south has the Siberian air pushed today? When readings start arriving, this live ranking sorts Chuncheon, Wonju, Uijeongbu, Paju and more by temperature, coldest first."
   },
   "cold-snap-sweden": {
     "title": "Cold Snap in Sweden — Live Temperatures",
@@ -327,6 +391,30 @@
     "leadCity": "The highest fire danger in the USA right now is at {city}, with a fire-weather score of {value}. As heat, wind and dryness combine across California and the interior West, this live ranking lists the {count} most dangerous places, updated hourly.",
     "leadEmpty": "Where is US fire danger highest right now — California or the interior West? Once readings arrive, this live ranking sorts Los Angeles, Sacramento, Phoenix, Denver and more by fire-weather score."
   },
+  "fog-germany": {
+    "title": "Fog in Germany — Live Visibility Ranking",
+    "label": "Germany",
+    "metaTitle": "Fog in Germany — the lowest visibility right now",
+    "metaDesc": "Where Germany is fogged in right now: a live visibility ranking from the Upper Rhine plain to the Danube basin, with the murkiest town held at the top.",
+    "leadCity": "{city} has the poorest visibility in Germany this hour, down to {valueKm} km. Cold air settles into the Upper Rhine plain and the Danube basin around Ulm and Regensburg, and once the November Hochnebel closes over the Alpine foreland it can hold all day; {count} places are ranked here and rebuilt hourly.",
+    "leadEmpty": "Where does Germany lose its view first — the Rhine plain or the Danube basin below Ulm? Once visibility readings arrive, this ranking sorts Munich, Cologne, Freiburg, Regensburg and Bremen from murkiest up."
+  },
+  "fog-italy": {
+    "title": "Fog in Italy — Live Visibility Ranking",
+    "label": "Italy",
+    "metaTitle": "Fog in Italy — where the Po valley is thickest",
+    "metaDesc": "A live visibility ranking for Italy, where the Po valley's winter fog is dense enough to close motorways: cities ordered murkiest first, refreshed each hour.",
+    "leadCity": "Nowhere in Italy can see less than {city} at the moment, with visibility down to {valueKm} km. The Po valley traps damp air between the Alps and the Apennines for days at a time, from Turin through Milan and Bologna to the Veneto lagoons, and {count} cities are ranked below, re-sorted every hour.",
+    "leadEmpty": "How far into the Po valley does the fog reach today — as far as Turin, or only the Veneto? When visibility readings land, this ranking places Milan, Bologna, Turin, Venice and Parma in order, murkiest first."
+  },
+  "fog-uk": {
+    "title": "Fog in the UK — Live Visibility Ranking",
+    "label": "United Kingdom",
+    "metaTitle": "Fog in the UK — where visibility is lowest now",
+    "metaDesc": "Live visibility ranking for the United Kingdom: which towns are fogged in right now, from valley radiation fog to the North Sea haar, re-sorted every hour.",
+    "leadCity": "Visibility has dropped to {valueKm} km at {city}, the lowest anywhere in the UK right now. Still nights fill the Thames, Severn and Trent valleys first, while the haar rolls in off the North Sea onto the east coast whatever the season; the {count} murkiest places are listed below, refreshed each hour.",
+    "leadEmpty": "Is the fog thickest in the river valleys today, or is the haar sitting on the east coast? As soon as visibility readings come in, this ranking orders London, Manchester, Bristol, York and Aberdeen from murkiest up."
+  },
   "frost-germany": {
     "title": "Frost in Germany — Live Ranking",
     "label": "Germany",
@@ -350,6 +438,14 @@
     "metaDesc": "Live frost ranking for the United Kingdom: where the overnight low is coldest right now, from the Scottish glens southward, updated hourly.",
     "leadCity": "The hardest frost in the UK tonight is at {city}, where the low reaches {value} °C. From the frost-prone Scottish glens to sheltered inland hollows, this live ranking lists the {count} coldest overnight spots, updated hourly.",
     "leadEmpty": "Where is the UK's frost hardest tonight — the Scottish glens or inland England? Once readings arrive, this live ranking sorts Aviemore, Braemar, Shawbury, Benson and more by overnight low."
+  },
+  "heatwave-afghanistan": {
+    "title": "Heat in Afghanistan — Live Temperature Ranking",
+    "label": "Afghanistan",
+    "metaTitle": "Heat in Afghanistan — hottest cities, ranked hourly",
+    "metaDesc": "Live city-by-city temperatures for Afghanistan, tracking how far the lowland south runs ahead of the highland towns through the afternoon, with hourly updates.",
+    "leadCity": "Afghanistan's hottest reading this hour comes from {city}, at {value} °C. The heat gathers in the southern deserts — the Helmand basin, the Registan, the Sistan flats where the summer's 120-day wind blows — while the Hindu Kush stays far cooler. The table of {count} cities is rebuilt each hour.",
+    "leadEmpty": "Nothing to rank until the first readings come in. When they do, this page lines up Kandahar, Lashkargah, Herat, Jalalabad and Kabul by current air temperature, hottest at the top."
   },
   "heatwave-albania": {
     "title": "Heatwave in Albania — Live Temperature Ranking",
@@ -391,6 +487,14 @@
     "leadCity": "The hottest place in Bahrain right now is {city} at {value} °C. Across the low Gulf island — where humidity makes the heat bite harder — this live ranking lists the country's {count} hottest towns, updated hourly.",
     "leadEmpty": "How intense is Bahrain's heat right now? Once readings arrive, this live ranking sorts Manama, Riffa, Muharraq and more by temperature."
   },
+  "heatwave-bangladesh": {
+    "title": "Heatwave in Bangladesh — Live Temperatures",
+    "label": "Bangladesh",
+    "metaTitle": "Heatwave in Bangladesh — where the heat peaks live",
+    "metaDesc": "Live temperature ranking for Bangladesh: which districts are taking the worst of the pre-monsoon build-up before the rains break, refreshed each hour.",
+    "leadCity": "One reading stands above the rest in Bangladesh this hour: {value} °C at {city}. Pre-monsoon heat takes hold first on the Barind Tract, where the hard red soil west of the Padma dries out weeks before the delta does and throws the afternoon sun straight back; these {count} cities shift position with every hourly update.",
+    "leadEmpty": "Bangladesh's fiercest pre-monsoon days are made in the west, not in the delta. This ranking stays empty until the first temperatures come through; when they do, it opens with whichever of Rajshahi, Chuadanga, Jashore and Khulna is running hottest."
+  },
   "heatwave-belgium": {
     "title": "Heatwave in Belgium — Live Temperatures",
     "label": "Belgium",
@@ -430,6 +534,14 @@
     "metaDesc": "Bulgaria's live heat ranking: which cities run hottest, from the Danubian Plain to the valleys south of Stara Planina, sorted afresh every hour.",
     "leadCity": "Across Bulgaria the heat tops out in {city} — {value} °C. The deepest heat usually pools along the Maritsa in the Upper Thracian Lowland and in the sheltered south-west near Sandanski, where Mediterranean air works up the Struma valley; the country's {count} hottest cities follow, with hourly updates.",
     "leadEmpty": "Bulgarian heat is rarely spread evenly: the plains bake while the mountain towns hold back. When the first measurements come in, this ranking will order Plovdiv, Stara Zagora, Ruse, Haskovo and Sofia by temperature."
+  },
+  "heatwave-cambodia": {
+    "title": "Extreme Heat in Cambodia — Live Ranking",
+    "label": "Cambodia",
+    "metaTitle": "Extreme heat in Cambodia — live city temperature ranking",
+    "metaDesc": "A live heat ranking for Cambodia's provincial towns and capital, showing which of them is baking hardest right now, with the order redrawn every hour.",
+    "leadCity": "April, the last airless stretch before the south-west monsoon breaks, is when Cambodia bakes hardest, and this hour {city} reads highest at {value} °C. The flat Tonlé Sap floodplain and the Mekong lowlands towards Kratié hold their heat longest. The country's {count} warmest cities are sorted afresh every hour.",
+    "leadEmpty": "Does the heat sit heaviest around the great lake or out on the northern plain? Once the first readings arrive, this ranking places Phnom Penh, Battambang, Siem Reap, Kampong Cham and Kratié in order of how hot they are at that moment."
   },
   "heatwave-canada": {
     "title": "Heatwave in Canada — Live Temperatures",
@@ -502,6 +614,14 @@
     "metaDesc": "Live heat ranking for Greece: the hottest cities from the Thessaly plain to the Aegean islands and Crete, sorted by temperature and updated hourly.",
     "leadCity": "The hottest place in Greece right now is {city} at {value} °C. From the inland Thessaly plain to the Aegean islands and Crete, this live ranking lists the country's {count} hottest cities, updated hourly.",
     "leadEmpty": "Where is Greece hottest right now — the inland plains or the Aegean islands? Once readings arrive, this live ranking sorts Athens, Thessaloniki, Larissa and more by temperature."
+  },
+  "heatwave-hong-kong": {
+    "title": "Heatwave in Hong Kong — Live Heat Ranking",
+    "label": "Hong Kong",
+    "metaTitle": "Heatwave in Hong Kong — the hottest districts live",
+    "metaDesc": "Live temperature ranking for Hong Kong: which of Kowloon, the New Territories and the outlying districts runs hottest, with a fresh order every hour.",
+    "leadCity": "A few kilometres inland can be worth a couple of degrees here: while the sea breeze off Victoria Harbour holds the waterfront down, the valleys behind Tai Mo Shan keep climbing. That gap has {city} on top at {value} °C, and the {count} districts here are put back in order every hour.",
+    "leadEmpty": "Which corner of the territory climbs highest on a hot day — the inland New Territories or the packed streets of Kowloon? Once readings arrive, this ranking sorts Sha Tin, Yuen Long, Tai Po, Tsuen Wan and more by temperature."
   },
   "heatwave-hungary": {
     "title": "Heatwave in Hungary — Live Heat Ranking",
@@ -591,6 +711,14 @@
     "leadCity": "The hottest place in Luxembourg right now is {city} at {value} °C. From the sheltered Moselle valley to the capital and the Éislek uplands, this live ranking lists the Grand Duchy's {count} hottest towns, updated hourly.",
     "leadEmpty": "Where is Luxembourg hottest right now — the Moselle valley or the capital? Once readings arrive, this live ranking sorts Luxembourg City, Esch-sur-Alzette, Differdange and more by temperature."
   },
+  "heatwave-malaysia": {
+    "title": "Heatwave in Malaysia — Live Temperatures",
+    "label": "Malaysia",
+    "metaTitle": "Heat in Malaysia — the hottest cities, ranked live",
+    "metaDesc": "Malaysia's heat tops out in the early afternoon and usually breaks under a thunderstorm — this hourly ranking shows which city is highest before the rain.",
+    "leadCity": "The inter-monsoon lull has {city} sitting at {value} °C, the highest reading anywhere in Malaysia this hour. With the winds slack between the two monsoons, heat banks up over the Kedah plain and along the Perak valleys well ahead of the coast; these {count} cities take a new sort each hour.",
+    "leadEmpty": "Where does Malaysia's heat peak between the monsoons — on the northern plains, or in the inland river towns? Once readings arrive, this live ranking will sort Alor Setar, Ipoh, Johor Bahru, Sibu and more by temperature."
+  },
   "heatwave-malta": {
     "title": "Heatwave in Malta — Live Temperatures",
     "label": "Malta",
@@ -622,6 +750,14 @@
     "metaDesc": "Live heat ranking for Morocco: the hottest cities from the Atlantic coast across the Atlas to the Saharan south, sorted by temperature and updated hourly.",
     "leadCity": "The hottest place in Morocco right now is {city} at {value} °C. From the Atlantic coast across the Atlas ranges to the Saharan south, this live ranking lists the country's {count} hottest cities, updated hourly.",
     "leadEmpty": "Where is Morocco hottest right now — the Atlantic coast or the pre-Saharan plains? Once readings arrive, this live ranking sorts Marrakesh, Casablanca, Fès and more by temperature."
+  },
+  "heatwave-myanmar": {
+    "title": "Heatwave in Myanmar — Live Temperatures",
+    "label": "Myanmar",
+    "metaTitle": "Heatwave in Myanmar — the hottest cities right now",
+    "metaDesc": "Live temperature ranking for Myanmar: which city is hottest at this moment, how the upcountry towns compare with the delta, and everything re-sorted each hour.",
+    "leadCity": "The central dry zone, strung along the Irrawaddy and shielded from the sea by the Rakhine Yoma, takes the fiercest of Myanmar's March-to-May heat, and {value} °C in {city} is the peak of it this hour. All {count} cities are listed here, refreshed hour by hour.",
+    "leadEmpty": "Mandalay, Monywa, Magway, Naypyidaw, Yangon: the order changes constantly, and until the first readings arrive, there is nothing to sort. Once they do, the hottest city in Myanmar goes to the top of the list."
   },
   "heatwave-namibia": {
     "title": "Heatwave in Namibia — Live Temperatures",
@@ -751,6 +887,14 @@
     "leadCity": "The hottest place in South Africa right now is {city} at {value} °C. From the Northern Cape and the Limpopo lowveld to the Highveld plateau, this live ranking lists the country's {count} hottest cities, updated hourly.",
     "leadEmpty": "Where is South Africa hottest right now — the Northern Cape or the Limpopo lowveld? Once readings arrive, this live ranking sorts Johannesburg, Pretoria, Durban, Polokwane and more by temperature."
   },
+  "heatwave-south-korea": {
+    "title": "Heatwave in South Korea — Live Temperatures",
+    "label": "South Korea",
+    "metaTitle": "Heatwave in South Korea — the hottest cities live",
+    "metaDesc": "Live temperature ranking for South Korea, where the fiercest heat sits in the inland Daegu basin rather than on the coast, updated hour by hour.",
+    "leadCity": "{city} tops South Korea's heat ranking at {value} °C. Heat builds up in the enclosed Daegu basin and the Nakdong valleys of Yeongnam long before it reaches the open coast, and this live ranking lists the country's {count} hottest cities, re-sorted every hour.",
+    "leadEmpty": "Where does South Korea's heat bite hardest — the Daegu basin or the industrial south-east? Once readings arrive, this live ranking sorts Daegu, Gumi, Changwon, Ulsan and more by air temperature."
+  },
   "heatwave-spain": {
     "title": "Heatwave in Spain — Live Temperatures",
     "label": "Spain",
@@ -759,6 +903,14 @@
     "leadCity": "The hottest place in Spain right now is {city} at {value} °C. From the Guadalquivir basin of Andalusia — among Europe's hottest corners — to the central meseta, this live ranking lists the country's {count} hottest cities, updated hourly.",
     "leadEmpty": "Where is Spain hottest right now — Andalusia's Guadalquivir valley or the central plateau? Once readings arrive, this live ranking sorts Seville, Córdoba, Madrid and more by temperature."
   },
+  "heatwave-sri-lanka": {
+    "title": "Heatwave in Sri Lanka — Live Temperature Ranking",
+    "label": "Sri Lanka",
+    "metaTitle": "Heatwave in Sri Lanka — the hottest cities, hour by hour",
+    "metaDesc": "Between the monsoons the heat builds through the afternoon; this page shows which Sri Lankan city is out in front at any moment, with fresh readings every hour.",
+    "leadCity": "The kachchan, a hot dry wind spilling off the central highlands onto the eastern lowlands, can lift a town there above everywhere else on the island. This hour the leader is {city}, at {value} °C, ahead of the northern dry zone and the land behind Hambantota; {count} cities, sorted again at the top of each hour.",
+    "leadEmpty": "Which runs hotter today, the Jaffna peninsula or the plains around Anuradhapura? Once the first temperatures arrive, this live ranking will place Jaffna, Anuradhapura, Vavuniya, Trincomalee and Hambantota in order, hottest first."
+  },
   "heatwave-switzerland": {
     "title": "Heatwave in Switzerland — Live Temperatures",
     "label": "Switzerland",
@@ -766,6 +918,14 @@
     "metaDesc": "Live heat ranking for Switzerland: the hottest cities from Ticino south of the Alps to the Rhône and Rhine valleys, sorted by temperature and updated hourly.",
     "leadCity": "The hottest place in Switzerland right now is {city} at {value} °C. From sun-baked Ticino south of the Alps to the Rhône and Rhine valleys, this live ranking lists the country's {count} hottest cities, updated hourly.",
     "leadEmpty": "Where is Switzerland hottest right now — Ticino south of the Alps or the Rhône valley? Once readings arrive, this live ranking sorts Geneva, Zurich, Basel, Lugano and more by temperature."
+  },
+  "heatwave-taiwan": {
+    "title": "Extreme Heat in Taiwan — Live City Ranking",
+    "label": "Taiwan",
+    "metaTitle": "Taiwan heatwave — the island's hottest cities live",
+    "metaDesc": "Live temperature ranking for Taiwan, from the heat trapped in the Taipei basin to the föhn winds that spill down the lee of the Central Mountain Range.",
+    "leadCity": "At {value} °C, {city} is the hottest city in Taiwan at this hour. Heat settles into the Taipei basin with nowhere to drain, while föhn winds sliding off the Central Mountain Range can lift the east coast around Taitung higher still; the {count} warmest cities are reordered hour by hour.",
+    "leadEmpty": "Does Taiwan's heat peak in the Taipei basin, or on the sheltered east coast? As soon as observations arrive, this live ranking orders Taipei, New Taipei, Taoyuan, Taitung and more by air temperature."
   },
   "heatwave-thailand": {
     "title": "Heatwave in Thailand — Live Temperatures",
@@ -823,6 +983,22 @@
     "leadCity": "The hottest place in the USA right now is {city} at {value} °C. From the Desert Southwest and Death Valley to the southern Plains, this live ranking lists the country's {count} hottest cities, updated hourly.",
     "leadEmpty": "Where is the USA hottest right now — the Desert Southwest or the southern Plains? Once readings arrive, this live ranking sorts Phoenix, Las Vegas, Dallas, Sacramento and more by temperature."
   },
+  "heatwave-uzbekistan": {
+    "title": "Heatwave in Uzbekistan — Live Heat Tracker",
+    "label": "Uzbekistan",
+    "metaDesc": "Live temperature ranking for Uzbekistan, from the Kyzylkum sands to the Fergana valley, showing which city bears the worst of the heat, updated on the hour.",
+    "metaTitle": "Heatwave in Uzbekistan — where the country is hottest",
+    "leadCity": "Of the {count} cities in this ranking, {city} is the hottest right now, where the air stands at {value} °C. Between the Kyzylkum sands, the lower Amu Darya and the mountain-ringed Fergana valley, the dry continental summer pushes readings far apart across the country. Each hour's readings reshuffle the whole list.",
+    "leadEmpty": "Kyzylkum sand, the lower Amu Darya at Nukus, the mountain-ringed Fergana valley: which of them is running hottest at this moment? From the first readings on, this table orders Tashkent, Samarkand, Bukhara, Namangan and Nukus, hottest down."
+  },
+  "heatwave-vietnam": {
+    "title": "Heatwave in Vietnam — Live Temperatures",
+    "label": "Vietnam",
+    "metaTitle": "Heatwave in Vietnam — the hottest cities right now",
+    "metaDesc": "Live heat ranking for Vietnam: which cities run hottest when the gió Lào reaches the north-central provinces and the Red River delta, a new order every hour.",
+    "leadCity": "The gió Lào reaches the north-central provinces first — a Lao wind that comes over the hills stripped of its rain — and from there the heat pushes north into the Red River delta. {city} is bearing the worst of it at {value} °C, first among the {count} hottest cities here, an order that shifts with every hourly reading.",
+    "leadEmpty": "The Red River delta and the north-central coast rarely peak together. As soon as the first temperature readings land, this live ranking orders Hanoi, Hải Phòng, Thanh Hóa, Vinh and more, hottest city first."
+  },
   "heatwave-zimbabwe": {
     "title": "Heatwave in Zimbabwe — Live Temperatures",
     "label": "Zimbabwe",
@@ -830,6 +1006,14 @@
     "metaDesc": "Live heat ranking for Zimbabwe: the hottest cities from the Zambezi valley lowveld to the Highveld, sorted by temperature and updated hourly.",
     "leadCity": "The hottest place in Zimbabwe right now is {city} at {value} °C. From the Zambezi valley and the southern lowveld up to the Highveld, this live ranking lists the country's {count} hottest cities, updated hourly.",
     "leadEmpty": "Where is Zimbabwe hottest right now — the Zambezi lowveld or the Highveld? Once readings arrive, this live ranking sorts Harare, Bulawayo, Mutare and more by temperature."
+  },
+  "heavy-rain-bangladesh": {
+    "title": "Heavy Rain in Bangladesh — Live Rainfall Ranking",
+    "label": "Bangladesh",
+    "metaTitle": "Heavy rain in Bangladesh — the wettest cities right now",
+    "metaDesc": "A live rainfall nowcast for Bangladesh, for anyone timing a journey between downpours, from the north-east haors to the bay coast, with hourly updates.",
+    "leadCity": "{city} tops Bangladesh's rain ranking, with {value} mm expected in the nowcast window. Monsoon air banking up against the Meghalaya hills keeps the Sylhet haors and the Chattogram coast wettest of all, and the {count} cities listed here are re-sorted every hour.",
+    "leadEmpty": "Kalbaishakhi squalls in spring and monsoon downpours in summer can land almost anywhere across the delta. Once the nowcast fills in, this ranking sorts Sylhet, Chattogram, Cox's Bazar, Barishal and more by expected rainfall."
   },
   "heavy-rain-brazil": {
     "title": "Heavy Rain in Brazil — Live Tracker",
@@ -863,6 +1047,14 @@
     "leadCity": "The heaviest rain in Japan right now is in {city}, at {value} mm in the nowcast window. As the baiu rain front and passing typhoons soak the archipelago, this live ranking lists the country's {count} wettest cities, updated hourly.",
     "leadEmpty": "Where is Japan's rain heaviest right now — Kyushu or the Pacific coast? Once readings arrive, this live ranking sorts Tokyo, Osaka, Fukuoka, Kagoshima and more by rainfall."
   },
+  "heavy-rain-malaysia": {
+    "title": "Heavy Rain in Malaysia — Live Rainfall Ranking",
+    "label": "Malaysia",
+    "metaTitle": "Heavy rain in Malaysia — the wettest cities right now",
+    "metaDesc": "Live rainfall ranking for Malaysia, for anyone watching the tengkujuh downpours on the east coast or the afternoon storms over Sarawak, re-sorted every hour.",
+    "leadCity": "No city in Malaysia is wetter right now than {city}, with {value} mm expected in the nowcast window. From the Kelantan coast in the grip of the north-east monsoon to the river towns of Sarawak, this live ranking orders the country's {count} wettest cities, refreshed each hour.",
+    "leadEmpty": "Which side of the country is taking the rain at this moment — the tengkujuh-soaked east coast, or the far shore of the South China Sea? As soon as readings land, this ranking will sort Kuantan, Kota Bharu, Kuching, Sandakan and more by rainfall."
+  },
   "heavy-rain-philippines": {
     "title": "Heavy Rain in the Philippines — Live Tracker",
     "label": "Philippines",
@@ -871,6 +1063,30 @@
     "leadCity": "The heaviest rain in the Philippines right now is in {city}, at {value} mm in the nowcast window. As the habagat monsoon and passing typhoons soak the islands, this live ranking lists the country's {count} wettest cities, updated hourly.",
     "leadEmpty": "Where is the Philippines' rain heaviest right now — Luzon or the Visayas? Once readings arrive, this live ranking sorts Manila, Baguio, Cebu, Davao and more by rainfall."
   },
+  "heavy-rain-singapore": {
+    "title": "Heavy Rain in Singapore — Live Rain Ranking",
+    "label": "Singapore",
+    "metaTitle": "Heavy rain in Singapore — the wettest towns live",
+    "metaDesc": "Live rainfall nowcast for Singapore's towns: a quick check on which estates are catching the squall while the rest of the island stays dry, refreshed hourly.",
+    "leadCity": "Singapore's rain is falling hardest over {city}, at {value} mm in the nowcast window. A pre-dawn Sumatra squall off the Malacca Strait can soak one estate and leave the next untouched, so every one of the {count} towns here is listed in order, updated every hour.",
+    "leadEmpty": "Rain here falls in patches: the central catchment can be under a downpour while the eastern estates stay dry. Once the nowcast delivers its first readings, this ranking sorts Bukit Timah, Ang Mo Kio, Clementi, Changi and more by rainfall."
+  },
+  "heavy-rain-sri-lanka": {
+    "title": "Heavy Rain in Sri Lanka — Live Rain Tracker",
+    "label": "Sri Lanka",
+    "metaTitle": "Heavy rain in Sri Lanka — the wettest cities right now",
+    "metaDesc": "Live rainfall nowcast for Sri Lanka, for anyone watching whether the wet zone or the eastern lowlands is taking the harder soaking, re-sorted every hour.",
+    "leadCity": "{city} is taking Sri Lanka's heaviest rain right now — {value} mm due there in the next couple of hours. Cloud may be banked against the wet-zone hills behind Ratnapura or riding the north-east monsoon onto the Batticaloa coast; either way, the island's {count} wettest cities change order with each hourly nowcast.",
+    "leadEmpty": "Is the island's rain falling hardest on the south-western wet zone or over the eastern plains? The ranking fills in with the first nowcast: Colombo, Ratnapura, Galle, Kalutara and Matara, wettest city first."
+  },
+  "heavy-rain-taiwan": {
+    "title": "Downpours in Taiwan — Live Rain Tracker",
+    "label": "Taiwan",
+    "metaTitle": "Taiwan downpours — live rain ranking for the island",
+    "metaDesc": "Rain nowcast for Taiwan's largest cities, tracking the plum rains, summer typhoons and the north-east monsoon, rebuilt each hour from live readings.",
+    "leadCity": "Taiwan's heaviest rain is over {city}, with {value} mm expected in the nowcast window. Whether it falls from the plum rains of early summer, a passing typhoon, or the north-east monsoon banking cloud against the hills behind the Lanyang plain, the {count} wettest cities are updated on the hour.",
+    "leadEmpty": "Keelung and the Lanyang plain catch the island's wettest weather more often than anywhere else. Once nowcast readings arrive, this board ranks Keelung, Yilan, Hualien, Pingtung and more by the rain expected next."
+  },
   "heavy-rain-uk": {
     "title": "Heavy Rain in the UK — Live Tracker",
     "label": "United Kingdom",
@@ -878,6 +1094,22 @@
     "metaDesc": "Live rain ranking for the United Kingdom: where Atlantic fronts are dumping the most rain right now, from the western hills eastward, updated hourly.",
     "leadCity": "The heaviest rain in the UK right now is in {city}, at {value} mm in the nowcast window. As Atlantic fronts pile into the western hills, this live ranking lists the country's {count} wettest cities, updated hourly.",
     "leadEmpty": "Where is the UK's rain heaviest right now — the western hills or the south? Once readings arrive, this live ranking sorts Cardiff, Manchester, Glasgow, Belfast and more by rainfall."
+  },
+  "heavy-rain-vietnam": {
+    "title": "Heavy Rain in Vietnam — Live Rain Ranking",
+    "label": "Vietnam",
+    "metaTitle": "Heavy rain in Vietnam — live rainfall city by city",
+    "metaDesc": "Nowcast rain ranking for Vietnam, for anyone watching the central coast, where cloud banked against the Trường Sơn wrings out the country's heaviest falls.",
+    "leadCity": "Rain is falling hardest in {city}, where the nowcast expects {value} mm over the next couple of hours. Along the central coast, cloud banked against the Trường Sơn and funnelled through the Hải Vân pass can flood streets within the hour, so these {count} cities are refreshed each hour.",
+    "leadEmpty": "Is the heaviest rain sitting over the Hải Vân pass, or further south along the coast? Once nowcast readings arrive, this live board ranks Huế, Đà Nẵng, Quy Nhơn, Nha Trang and more by the rain due over the next couple of hours."
+  },
+  "mugginess-hong-kong": {
+    "title": "Mugginess in Hong Kong — Live Dew Point Ranking",
+    "label": "Hong Kong",
+    "metaTitle": "Mugginess in Hong Kong — where the air feels heaviest",
+    "metaDesc": "Humidity percentages hide it, dew point does not: this ranking shows which Hong Kong districts carry the heaviest air right now, rebuilt on the hour.",
+    "leadCity": "In {city} the dew point has climbed to {value} °C, further than anywhere else in the territory just now. Spring southerlies drive warm South China Sea air over ground still cool from winter, and fog forms over Lantau and the Pearl River estuary weeks before the summer monsoon takes over; {count} districts, rewritten each hour.",
+    "leadEmpty": "Spring's damp southerlies and the summer monsoon both leave the territory sticky for days at a time. Once the first readings land, this ranking sorts Tsim Sha Tsui, Kwun Tong, Tuen Mun, Cheung Chau and more by dew point."
   },
   "mugginess-india": {
     "title": "Mugginess in India — Live Humidity Ranking",
@@ -895,6 +1127,30 @@
     "leadCity": "The muggiest place in Japan right now is {city}, with a dew point of {value} °C. Through the sticky Japanese summer, this live ranking lists the {count} cities where the air is most oppressive, updated hourly.",
     "leadEmpty": "Where is Japan muggiest right now — the Kanto plain or the west? Once readings arrive, this live ranking sorts Tokyo, Osaka, Nagoya, Fukuoka and more by dew point."
   },
+  "mugginess-singapore": {
+    "title": "Mugginess in Singapore — Live Dew Point",
+    "label": "Singapore",
+    "metaTitle": "Mugginess in Singapore — which towns feel worst now",
+    "metaDesc": "Singapore's dew point barely dips after dark, so midnight can feel as close as mid-afternoon — this page ranks the island's towns by it, redone each hour.",
+    "leadCity": "The straits do the work here: warm water in the Johor Strait to the north and the Singapore Strait to the south keeps the air loaded whatever the season, and this hour {city} feels heaviest of all, at a dew point of {value} °C — all {count} towns and planning areas ranked again each hour.",
+    "leadEmpty": "Even on an island this small, one town always sits heavier than the rest. The moment dew point readings begin arriving, Woodlands, Yishun, Tampines, Jurong West and more take their places here, muggiest first."
+  },
+  "mugginess-south-korea": {
+    "title": "Mugginess in South Korea — Live Dew Point Ranking",
+    "label": "South Korea",
+    "metaTitle": "Mugginess in South Korea — where the air feels heaviest",
+    "metaDesc": "A dew point ranking for the jangma weeks, when the southern coast and Jeju stop cooling off at night and the sea air turns heavy — reordered hourly.",
+    "leadCity": "South Korea's mugginess is peaking in {city}, with a dew point of {value} °C. While the jangma front stalls over the southern coast, warm sea air keeps the nights close from Jeju to the South Sea, and this live ranking sorts the {count} most oppressive cities, with hourly updates.",
+    "leadEmpty": "During jangma the nights barely cool along the south coast. Once readings come in, this live ranking sorts Busan, Yeosu, Mokpo, Jeju and more by dew point, putting the heaviest air at the top."
+  },
+  "mugginess-taiwan": {
+    "title": "Sticky Air in Taiwan — Live Dew Point Tracker",
+    "label": "Taiwan",
+    "metaTitle": "Sticky air in Taiwan — where the dew point runs highest",
+    "metaDesc": "Dew point ranking for Taiwan, showing which cities turn oppressive first: usually the Chianan plain and the warm south-western coast around Kaohsiung.",
+    "leadCity": "The air is thickest in {city}, where the dew point stands at {value} °C. South of the Tropic of Cancer, warm water in the Taiwan Strait keeps the Chianan plain loaded with moisture, and a reading past 24 °C is what most people call oppressive; {count} cities, recalculated every hour.",
+    "leadEmpty": "Which corner of Taiwan feels most oppressive tonight — the Chianan plain, or the Taichung basin? Once dew point readings arrive, this live ranking sorts Kaohsiung, Tainan, Chiayi, Taichung and more by how heavy the air is."
+  },
   "mugginess-thailand": {
     "title": "Mugginess in Thailand — Live Humidity Ranking",
     "label": "Thailand",
@@ -910,6 +1166,14 @@
     "metaDesc": "Live mugginess ranking for the United States: where the air feels most oppressive right now, by dew point, from the Gulf Coast outward, updated hourly.",
     "leadCity": "The muggiest place in the USA right now is {city}, with a dew point of {value} °C. From the Gulf Coast to the humid Midwest, this live ranking lists the {count} cities where the air is most oppressive, updated hourly.",
     "leadEmpty": "Where is the USA muggiest right now — the Gulf Coast or the Midwest? Once readings arrive, this live ranking sorts Houston, New Orleans, Miami, Chicago and more by dew point."
+  },
+  "mugginess-vietnam": {
+    "title": "Mugginess in Vietnam — Live Dew Point Ranking",
+    "label": "Vietnam",
+    "metaTitle": "Mugginess in Vietnam — live dew points across the south",
+    "metaDesc": "Dew point ranking for Vietnam: the Mekong delta and the coast facing the Gulf of Thailand usually hold the heaviest air, and this page shows where it sits.",
+    "leadCity": "Nowhere in Vietnam feels heavier than {city} right now, with a dew point of {value} °C. Once the south-west monsoon carries Gulf of Thailand air over the Mekong delta, anything past 24 °C reads as oppressive rather than merely warm, so this ranking of {count} cities comes with hourly updates.",
+    "leadEmpty": "How thick is the air over the Mekong delta this afternoon? When the first dew point readings come in, this live ranking places Ho Chi Minh City, Biên Hòa, Cần Thơ, Cà Mau and more in order of how oppressive the air feels."
   },
   "pollen-belgium": {
     "title": "Pollen in Belgium — Live Count Ranking",

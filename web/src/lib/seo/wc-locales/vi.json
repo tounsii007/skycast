@@ -1,4 +1,12 @@
 {
+  "air-quality-bangladesh": {
+    "title": "Chất lượng không khí ở Bangladesh — Xếp hạng AQI trực tiếp",
+    "label": "Bangladesh",
+    "metaTitle": "Chất lượng không khí Bangladesh — AQI Hoa Kỳ từng thành phố",
+    "metaDesc": "Bảng xếp hạng AQI Hoa Kỳ trực tiếp cho Bangladesh, dành cho ai đang cân nhắc đeo khẩu trang hay đóng kín cửa suốt mùa khô mù khói, cập nhật vào đầu mỗi giờ.",
+    "leadCity": "Bầu không khí tệ nhất Bangladesh lúc này nằm trên {city}, với AQI Hoa Kỳ {value}. Khói lò gạch quanh Dhaka, cùng những đêm mùa khô lặng gió và mát lạnh giữ khói sát mặt đất, tạo nên các đỉnh ô nhiễm mùa đông; danh sách {count} thành phố được dựng lại mỗi giờ một lần.",
+    "leadEmpty": "Nghịch nhiệt mùa khô có thể giữ khói trên sông Buriganga nhiều ngày trước khi một cơn gió dọn đi. Khi có số liệu, bảng xếp hạng này sẽ sắp Dhaka, Narayanganj, Gazipur, Rangpur và nhiều nơi khác theo AQI Hoa Kỳ."
+  },
   "air-quality-bosnia-herzegovina": {
     "title": "Chất lượng không khí ở Bosnia và Herzegovina — AQI trực tiếp",
     "label": "Bosnia và Herzegovina",
@@ -55,6 +63,14 @@
     "leadCity": "Ngay lúc này, không khí ô nhiễm nhất Iran là ở {city}, với AQI Hoa Kỳ {value}. Từ lòng chảo Tehran tới các thành phố công nghiệp, bảng xếp hạng trực tiếp này liệt kê {count} thành phố ô nhiễm nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Không khí Iran đang tệ nhất ở đâu — lòng chảo Tehran hay nơi khác? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Tehran, Ahvaz, Isfahan, Karaj và nhiều nơi khác theo AQI Hoa Kỳ."
   },
+  "air-quality-malaysia": {
+    "title": "Chất lượng không khí ở Malaysia — Xếp hạng AQI trực tiếp",
+    "label": "Malaysia",
+    "metaTitle": "Chất lượng không khí Malaysia — không khí tệ nhất từng giờ",
+    "metaDesc": "Bảng xếp hạng AQI Hoa Kỳ trực tiếp của các thành phố Malaysia, dành cho người hen suyễn, phụ huynh và ai đang cân nhắc kế hoạch ngoài trời mùa khói mù, cập nhật mỗi giờ.",
+    "leadCity": "{city} dẫn đầu bảng chất lượng không khí của Malaysia với AQI Hoa Kỳ {value}. Khói từ các đám cháy than bùn và cháy rừng, theo gió mùa tây nam thổi tới, có thể phủ lên thung lũng Klang nhiều ngày liền, và bảng trực tiếp này liệt kê {count} thành phố có không khí tệ nhất, thứ tự làm mới vào đầu mỗi giờ.",
+    "leadEmpty": "Nơi nào của Malaysia có không khí tệ nhất hôm nay — dải bờ tây công nghiệp hay các thị trấn bắc Borneo? Khi có số liệu đầu tiên, bảng trực tiếp này sẽ xếp Kuala Lumpur, Petaling Jaya, Melaka, Miri và nhiều nơi khác theo AQI Hoa Kỳ."
+  },
   "air-quality-mexico": {
     "title": "Chất lượng không khí ở Mexico — Bảng xếp hạng AQI trực tiếp",
     "label": "Mexico",
@@ -62,6 +78,22 @@
     "metaDesc": "Bảng xếp hạng chất lượng không khí trực tiếp của Mexico: các thành phố có không khí xấu nhất ngay lúc này theo AQI Hoa Kỳ, từ Thung lũng Mexico tới vùng công nghiệp Bajío, cập nhật mỗi giờ.",
     "leadCity": "Ngay lúc này, không khí xấu nhất Mexico là ở {city}, với AQI Hoa Kỳ {value}. Từ Thung lũng Mexico trên cao tới vùng công nghiệp Bajío, bảng xếp hạng trực tiếp này liệt kê {count} thành phố ô nhiễm nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Không khí Mexico đang xấu nhất nơi đâu — Thung lũng Mexico hay vùng Bajío? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Mexico City, Toluca, Guadalajara, Monterrey và nhiều nơi khác theo AQI Hoa Kỳ."
+  },
+  "air-quality-mongolia": {
+    "title": "Ô nhiễm không khí ở Mông Cổ — Xếp hạng AQI trực tiếp",
+    "label": "Mông Cổ",
+    "metaTitle": "Ô nhiễm không khí ở Mông Cổ — không khí tệ nhất lúc này",
+    "metaDesc": "Bảng xếp hạng AQI Hoa Kỳ trực tiếp cho Mông Cổ, nơi khói than từ các khu nhà lều ger ở Ulan Bator tạo nên đỉnh bụi mịn mùa đông, với thứ tự mới mỗi giờ.",
+    "leadCity": "Khói than đã đưa {city} lên vị trí dẫn đầu bảng chất lượng không khí Mông Cổ, với AQI Hoa Kỳ {value}. Suốt mùa đông dài, than đốt sưởi trong các khu nhà lều ger phủ kín thung lũng sông Tuul, và bầu không khí lặng dưới chân núi Bogd Khan không cho nó lối thoát nào; {count} thành phố ô nhiễm nhất được xếp lại mỗi giờ.",
+    "leadEmpty": "Khói trên bầu trời Ulan Bator so với không khí ngoài các thị trấn vùng Gobi thì thế nào? Khi những số liệu đầu tiên về, bảng xếp hạng trực tiếp này sẽ sắp Ulan Bator, Zuunmod, Bayankhongor, Khovd và Sainshand theo AQI Hoa Kỳ."
+  },
+  "air-quality-nepal": {
+    "title": "Chất lượng không khí ở Nepal — Xếp hạng AQI trực tiếp",
+    "label": "Nepal",
+    "metaTitle": "Chất lượng không khí ở Nepal — nơi không khí tệ nhất",
+    "metaDesc": "Không khí Nepal tệ nhất từ cuối thu tới mùa xuân, khi không có mưa nào dọn sạch thung lũng Kathmandu; những thành phố chịu nặng nhất được xếp ở đây, rà lại mỗi giờ.",
+    "leadCity": "AQI Hoa Kỳ {value} đưa {city} lên đầu bảng ô nhiễm của Nepal. Ống khói lò gạch dưới lòng thung lũng, dòng xe bị nhốt giữa những dãy đồi vây quanh Kathmandu và các đám cháy mùa khô lan qua vùng đồi trung du đều góp vào lớp mù, và bảng xếp hạng trực tiếp này giữ {count} thành phố chịu ảnh hưởng nặng nhất, làm mới mỗi giờ.",
+    "leadEmpty": "Không khí bẩn nhất Nepal nằm trong lòng chảo Kathmandu hay dưới đồng bằng giáp biên? Kathmandu, Lalitpur, Bharatpur, Birgunj và Biratnagar sẽ vào bảng theo thứ tự AQI Hoa Kỳ ngay khi cảm biến của họ báo về."
   },
   "air-quality-north-macedonia": {
     "title": "Chất lượng không khí ở Bắc Macedonia — AQI trực tiếp",
@@ -94,6 +126,14 @@
     "metaDesc": "Khói mù Serbia dưới dạng bảng xếp hạng: sưởi bằng than củi, nghịch nhiệt trong thung lũng và vành đai than nâu Kolubara đẩy AQI Hoa Kỳ lên cao nhất, sắp lại mỗi giờ.",
     "leadCity": "Không khí bẩn nhất Serbia lúc này treo trên {city}, với AQI Hoa Kỳ {value}. Lò sưởi gia đình, dòng xe qua Belgrade và các nhà máy điện của lòng chảo Kolubara đều nuôi lớp mù, còn trong những đêm đông lặng gió, thung lũng Timok và Zapadna Morava giữ nó sát mặt đất. {count} thành phố bên dưới được xếp lại mỗi giờ.",
     "leadEmpty": "Belgrade, Valjevo, Užice, Bor và Pančevo thay nhau đứng đầu bảng ô nhiễm của Serbia, nhất là vào những đêm lặng gió của mùa sưởi. Khi các phép đo đầu tiên về, trang này sẽ xếp chúng theo AQI Hoa Kỳ."
+  },
+  "air-quality-south-korea": {
+    "title": "Chất lượng không khí ở Hàn Quốc — Xếp hạng AQI trực tiếp",
+    "label": "Hàn Quốc",
+    "metaTitle": "Chất lượng không khí Hàn Quốc — bụi mịn tệ nhất lúc này",
+    "metaDesc": "Dành cho ai muốn xem không khí trước khi ra đường ở Hàn Quốc: bảng AQI Hoa Kỳ do bụi vàng và bụi mịn xuyên biên giới dẫn dắt, một thứ tự mới mỗi giờ.",
+    "leadCity": "Ở mức AQI Hoa Kỳ {value}, không thành phố nào ở Hàn Quốc phải hít thở bầu không khí tệ hơn {city}. Bụi vàng mùa xuân thổi lên từ sa mạc Gobi và bụi mịn theo gió vào bờ Hoàng Hải đáp xuống đây trước tiên, và {count} thành phố có không khí xấu nhất được làm mới mỗi giờ.",
+    "leadEmpty": "Không khí hôm nay tệ hơn ở vùng thủ đô hay dọc bờ Hoàng Hải? Ngay khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Seoul, Incheon, Suwon, Pyeongtaek và nhiều nơi khác theo AQI Hoa Kỳ."
   },
   "air-quality-thailand": {
     "title": "Chất lượng không khí ở Thái Lan — Xếp hạng AQI trực tiếp",
@@ -175,6 +215,22 @@
     "leadCity": "Rét sâu nhất lúc này ở {city}: {value} °C. Sương giá tụ trước tiên trong các trũng khuất gió của vùng Dzūkija và dọc trung lưu sông Nemunas, nơi những đêm quang mây rút hết hơi ấm đi, còn doi cát Curonia và bờ tây thường ấm hơn vài độ. Cả {count} thành phố đều có mặt, và bảng được dựng lại mỗi giờ.",
     "leadEmpty": "Nội địa Litva hay bờ biển Baltic — giờ này rét đang gắt nhất ở đâu? Ngay khi số đo đầu tiên về, bảng xếp hạng trực tiếp này sẽ sắp Vilnius, Kaunas, Utena, Alytus và Klaipėda từ nhiệt độ thấp nhất trở lên."
   },
+  "cold-snap-mongolia": {
+    "title": "Rét đậm ở Mông Cổ — Bảng xếp hạng nhiệt độ trực tiếp",
+    "label": "Mông Cổ",
+    "metaTitle": "Đợt rét ở Mông Cổ — những thành phố lạnh nhất trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt độ trực tiếp của Mông Cổ: khi áp cao Siberia ngự trị, các lòng chảo Khangai và vùng trũng Uvs lạnh hơn cả, cập nhật sau mỗi giờ.",
+    "leadCity": "Cái rét của Mông Cổ sâu nhất ở {city}, với {value} °C. Một khi áp cao Siberia bao trùm đất nước, khí lạnh đọng lại trong các lòng chảo Khangai và dọc sông Kherlen, và một mùa đông khắc nghiệt đến vậy có thể chuyển thành dzud với người chăn thả trên thảo nguyên; bảng xếp hạng trực tiếp này liệt kê {count} thành phố lạnh nhất và cập nhật vào đầu mỗi giờ.",
+    "leadEmpty": "Nhiệt độ ở các lòng chảo phía bắc đã xuống tới đâu, và Ulaangom có lạnh hơn thảo nguyên phía đông không? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Ulaangom, Mörön, Choibalsan, Darkhan và Erdenet từ lạnh nhất trở lên."
+  },
+  "cold-snap-nepal": {
+    "title": "Đợt rét ở Nepal — Nhiệt độ trực tiếp",
+    "label": "Nepal",
+    "metaTitle": "Đợt rét ở Nepal — những thành phố lạnh nhất từng giờ",
+    "metaDesc": "Tháng Mười Hai và tháng Giêng mang cái rét buốt nhất tới Nepal, và vùng đồng bằng có thể lạnh ngang các thị trấn trên đồi; trang này giữ thứ tự các thành phố, làm mới mỗi giờ.",
+    "leadCity": "Có hai thứ tạo nên những giờ lạnh nhất của Nepal: sương mù đọng trên vùng Tarai quanh Janakpur và Nepalgunj rồi không chịu tan, và khí lạnh trườn xuống từ vùng cao Karnali trong đêm. Cùng nhau, chúng đưa {city} xuống {value} °C, đứng đầu {count} thành phố được xếp hạng ở đây, sắp lại mỗi giờ.",
+    "leadEmpty": "Mức thấp nhất sẽ đến từ vùng Tarai chìm trong sương mù hay từ những dãy đồi phía tây? Ngay khi có dữ liệu, bảng xếp hạng trực tiếp này sẽ đặt Nepalgunj, Janakpur, Butwal, Dhangadhi và Pokhara vào thứ tự, thành phố lạnh nhất lên trước."
+  },
   "cold-snap-norway": {
     "title": "Đợt rét ở Na Uy — Nhiệt độ trực tiếp",
     "label": "Na Uy",
@@ -190,6 +246,14 @@
     "metaDesc": "Bảng xếp hạng rét trực tiếp của Nga: các thành phố lạnh nhất từ Siberia tới dãy Ural, sắp theo nhiệt độ và cập nhật mỗi giờ.",
     "leadCity": "Nơi lạnh nhất nước Nga hiện giờ là {city} với {value} °C. Từ vùng nội địa Siberia tới dãy Ural và đồng bằng châu Âu, bảng xếp hạng trực tiếp này liệt kê {count} thành phố lạnh nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Nước Nga đang lạnh nhất ở đâu — Siberia hay dãy Ural? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Yakutsk, Norilsk, Novosibirsk, Omsk và nhiều nơi khác theo nhiệt độ."
+  },
+  "cold-snap-south-korea": {
+    "title": "Đợt rét ở Hàn Quốc — Bảng xếp hạng nhiệt độ trực tiếp",
+    "label": "Hàn Quốc",
+    "metaTitle": "Đợt rét ở Hàn Quốc — những thành phố lạnh nhất lúc này",
+    "metaDesc": "Theo dõi áp cao Siberia tràn xuống vùng nội địa phía bắc và dãy Taebaek: những thành phố lạnh nhất Hàn Quốc theo nhiệt độ không khí, dựng lại mỗi giờ.",
+    "leadCity": "Ngay lúc này không đâu trên đất Hàn Quốc lạnh hơn {city}, với {value} °C. Mùa đông tới đây theo nhịp tam hàn tứ ôn, khoảng ba ngày rét rồi bốn ngày dịu hơn, và vào những đêm buốt nhất khí lạnh dồn xuống các thung lũng Taebaek ở Gangwon; {count} thành phố trong danh sách này đổi chỗ cho nhau theo từng giờ số liệu.",
+    "leadEmpty": "Khối khí lạnh Siberia đã đẩy xuống xa tới đâu trong ngày hôm nay? Khi số liệu bắt đầu về, bảng xếp hạng trực tiếp này sẽ sắp Chuncheon, Wonju, Uijeongbu, Paju và nhiều nơi khác theo nhiệt độ, lạnh nhất lên trước."
   },
   "cold-snap-sweden": {
     "title": "Đợt rét ở Thụy Điển — Nhiệt độ trực tiếp",
@@ -327,6 +391,30 @@
     "leadCity": "Nguy cơ cháy cao nhất Hoa Kỳ lúc này là ở {city}, với điểm nguy cơ cháy {value}. Khi nắng nóng, gió và khô hạn cộng hưởng khắp California và miền Tây nội địa, bảng xếp hạng trực tiếp này liệt kê {count} nơi nguy hiểm nhất, cập nhật mỗi giờ.",
     "leadEmpty": "Nguy cơ cháy ở Hoa Kỳ đang cao nhất nơi đâu — California hay miền Tây nội địa? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Los Angeles, Sacramento, Phoenix, Denver và nhiều nơi khác theo điểm nguy cơ cháy."
   },
+  "fog-germany": {
+    "title": "Sương mù ở Đức — Bảng xếp hạng tầm nhìn xa trực tiếp",
+    "label": "Đức",
+    "metaTitle": "Sương mù ở Đức — tầm nhìn xa thấp nhất ngay lúc này",
+    "metaDesc": "Nước Đức đang chìm trong sương mù ở đâu: bảng xếp hạng tầm nhìn xa trực tiếp từ đồng bằng Thượng Rhine tới lưu vực sông Danube, nơi mù mịt nhất giữ ở trên đầu.",
+    "leadCity": "{city} có tầm nhìn xa kém nhất nước Đức trong giờ này, giảm còn {valueKm} km. Khí lạnh lắng vào đồng bằng Thượng Rhine và lưu vực sông Danube quanh Ulm và Regensburg, và một khi lớp mây mù Hochnebel tháng Mười Một khép lại trên vùng tiền Alpes thì nó có thể trụ cả ngày; {count} địa điểm được xếp hạng ở đây và dựng lại mỗi giờ.",
+    "leadEmpty": "Nước Đức mất tầm nhìn trước tiên ở đâu — đồng bằng sông Rhine hay lưu vực Danube dưới Ulm? Khi có số liệu tầm nhìn xa, bảng xếp hạng này sẽ sắp München, Köln, Freiburg, Regensburg và Bremen từ mù mịt nhất trở lên."
+  },
+  "fog-italy": {
+    "title": "Sương mù ở Ý — Bảng xếp hạng tầm nhìn xa trực tiếp",
+    "label": "Ý",
+    "metaTitle": "Sương mù ở Ý — nơi đồng bằng sông Po dày đặc nhất",
+    "metaDesc": "Bảng xếp hạng tầm nhìn xa trực tiếp cho nước Ý, nơi sương mù mùa đông ở đồng bằng sông Po dày đặc tới mức phải đóng đường cao tốc: các thành phố sắp theo mù mịt nhất trước, làm mới mỗi giờ.",
+    "leadCity": "Đồng bằng sông Po nhốt không khí ẩm giữa dãy Alps và dãy Apennines nhiều ngày liền, từ Torino qua Milano và Bologna tới các đầm phá vùng Veneto. Lúc này tầm nhìn xa thấp nhất nước Ý thuộc về {city}, chỉ còn {valueKm} km, và {count} thành phố được xếp hạng bên dưới, sắp lại mỗi giờ.",
+    "leadEmpty": "Sương mù len vào đồng bằng sông Po sâu tới đâu hôm nay — xa tới Torino, hay chỉ tới vùng Veneto? Khi có số liệu tầm nhìn xa, bảng xếp hạng này sẽ đặt Milano, Bologna, Torino, Venezia và Parma vào thứ tự, mù mịt nhất lên trước."
+  },
+  "fog-uk": {
+    "title": "Sương mù ở Anh — Bảng xếp hạng tầm nhìn xa trực tiếp",
+    "label": "Vương quốc Anh",
+    "metaTitle": "Sương mù ở Anh — nơi tầm nhìn xa thấp nhất lúc này",
+    "metaDesc": "Bảng xếp hạng tầm nhìn xa trực tiếp của Vương quốc Anh: những thị trấn nào đang chìm trong sương mù, từ sương mù bức xạ trong thung lũng tới haar biển Bắc, sắp lại mỗi giờ.",
+    "leadCity": "Tầm nhìn xa đã giảm còn {valueKm} km ở {city}, thấp nhất Vương quốc Anh vào lúc này. Những đêm lặng gió lấp đầy các thung lũng sông Thames, Severn và Trent trước tiên, trong khi haar cuốn từ biển Bắc vào bờ đông bất kể mùa nào; {count} nơi mù mịt nhất được liệt kê bên dưới, làm mới mỗi giờ.",
+    "leadEmpty": "Hôm nay sương mù dày đặc nhất trong các thung lũng sông, hay haar đang nằm trên bờ đông? Ngay khi có số liệu tầm nhìn xa, bảng xếp hạng này sẽ sắp London, Manchester, Bristol, York và Aberdeen từ mù mịt nhất trở lên."
+  },
   "frost-germany": {
     "title": "Sương giá ở Đức — Bảng xếp hạng trực tiếp",
     "label": "Đức",
@@ -350,6 +438,14 @@
     "metaDesc": "Bảng xếp hạng sương giá trực tiếp của Vương quốc Anh: nơi nhiệt độ thấp ban đêm lạnh nhất ngay lúc này, từ các thung lũng Scotland xuôi xuống phía nam, cập nhật mỗi giờ.",
     "leadCity": "Sương giá nặng nhất Vương quốc Anh đêm nay là ở {city}, nơi nhiệt độ thấp xuống {value} °C. Từ các thung lũng Scotland dễ đọng sương giá tới những lòng chảo nội địa khuất gió, bảng xếp hạng trực tiếp này liệt kê {count} nơi có đêm lạnh nhất, cập nhật mỗi giờ.",
     "leadEmpty": "Sương giá ở Anh đang nặng nhất đêm nay nơi đâu — các thung lũng Scotland hay vùng nội địa Anh? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Aviemore, Braemar, Shawbury, Benson và nhiều nơi khác theo nhiệt độ thấp ban đêm."
+  },
+  "heatwave-afghanistan": {
+    "title": "Nắng nóng ở Afghanistan — Bảng xếp hạng nhiệt độ trực tiếp",
+    "label": "Afghanistan",
+    "metaTitle": "Nắng nóng ở Afghanistan — thành phố nóng nhất, xếp mỗi giờ",
+    "metaDesc": "Nhiệt độ trực tiếp từng thành phố của Afghanistan, theo dõi vùng thấp phía nam vượt trước các thị trấn vùng cao bao nhiêu trong buổi chiều, cập nhật mỗi giờ.",
+    "leadCity": "Số đo cao nhất Afghanistan trong giờ này đến từ {city}, với {value} °C. Cái nóng tụ lại ở các sa mạc phía nam — lưu vực Helmand, sa mạc Registan, vùng trũng Sistan nơi ngọn gió 120 ngày của mùa hè thổi qua — trong khi dãy Hindu Kush vẫn mát hơn hẳn. Bảng {count} thành phố được dựng lại sau mỗi giờ.",
+    "leadEmpty": "Chưa có gì để xếp hạng cho tới khi những số liệu đầu tiên về. Khi đó, trang này sẽ xếp Kandahar, Lashkargah, Herat, Jalalabad và Kabul theo nhiệt độ không khí hiện tại, nóng nhất trên cùng."
   },
   "heatwave-albania": {
     "title": "Nắng nóng ở Albania — Xếp hạng nhiệt độ trực tiếp",
@@ -391,6 +487,14 @@
     "leadCity": "Nóng nhất Bahrain hiện giờ là {city} với {value} °C. Trên hòn đảo thấp giữa Vịnh Ba Tư — nơi độ ẩm khiến cái nóng càng gay gắt — bảng xếp hạng trực tiếp này liệt kê {count} thị trấn nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Cái nóng ở Bahrain hiện gay gắt đến đâu? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Manama, Riffa, Muharraq và nhiều nơi khác theo nhiệt độ."
   },
+  "heatwave-bangladesh": {
+    "title": "Nắng nóng ở Bangladesh — Nhiệt độ trực tiếp",
+    "label": "Bangladesh",
+    "metaTitle": "Nắng nóng ở Bangladesh — nơi nhiệt lên đỉnh trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt độ trực tiếp của Bangladesh: những huyện nào đang hứng chịu nặng nhất trong đợt tích nhiệt trước mùa gió, làm mới sau mỗi giờ.",
+    "leadCity": "Một con số vượt lên trên tất cả ở Bangladesh trong giờ này: {value} °C tại {city}. Cái nóng trước mùa gió bám trụ trước tiên ở vùng Barind, nơi lớp đất đỏ rắn phía tây sông Padma khô đi nhiều tuần trước cả vùng châu thổ và hắt thẳng nắng chiều trở lại; {count} thành phố này đổi vị trí sau mỗi lần cập nhật hằng giờ.",
+    "leadEmpty": "Những ngày gay gắt nhất trước mùa gió của Bangladesh được tạo ra ở miền tây, không phải ở châu thổ. Bảng xếp hạng này còn trống cho tới khi những mức nhiệt đầu tiên về; khi đó nó sẽ mở đầu bằng nơi nóng nhất trong số Rajshahi, Chuadanga, Jashore và Khulna."
+  },
   "heatwave-belgium": {
     "title": "Nắng nóng ở Bỉ — Nhiệt độ trực tiếp",
     "label": "Bỉ",
@@ -430,6 +534,14 @@
     "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Bulgaria: thành phố nào nóng nhất, từ đồng bằng Danube tới các thung lũng phía nam dãy Stara Planina, sắp lại mỗi giờ.",
     "leadCity": "Trên khắp Bulgaria, nhiệt cao nhất là ở {city} — {value} °C. Cái nóng sâu nhất thường đọng dọc sông Maritsa trên đồng bằng Thrace Thượng và ở vùng tây nam khuất gió gần Sandanski, nơi không khí Địa Trung Hải men theo thung lũng sông Struma đi lên; {count} thành phố nóng nhất cả nước theo sau, cập nhật mỗi giờ.",
     "leadEmpty": "Nhiệt ở Bulgaria hiếm khi trải đều: đồng bằng nung nấu trong khi các thị trấn miền núi giữ mình. Khi có những phép đo đầu tiên, bảng xếp hạng này sẽ sắp Plovdiv, Stara Zagora, Ruse, Haskovo và Sofia theo nhiệt độ."
+  },
+  "heatwave-cambodia": {
+    "title": "Nắng nóng gay gắt ở Campuchia — Xếp hạng trực tiếp",
+    "label": "Campuchia",
+    "metaTitle": "Nắng nóng gay gắt ở Campuchia — xếp hạng nhiệt trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt trực tiếp cho các tỉnh lỵ và thủ đô Campuchia, cho thấy nơi nào đang hầm hập nhất ngay lúc này, với thứ tự vẽ lại sau mỗi giờ.",
+    "leadCity": "Tháng Tư, quãng cuối cùng ngột ngạt không một ngọn gió trước khi gió mùa tây nam về, là lúc Campuchia hầm hập nhất, và giờ này {city} cao nhất với {value} °C. Vùng ngập nước phẳng lì của Biển Hồ Tonlé Sap và các vùng thấp ven sông Mekong về phía Kratié giữ nhiệt lâu nhất. {count} thành phố ấm nhất cả nước được sắp lại từ đầu mỗi giờ.",
+    "leadEmpty": "Cái nóng đọng nặng quanh Biển Hồ hay ngoài đồng bằng phía bắc? Khi có số liệu đầu tiên, bảng xếp hạng này sẽ đặt Phnom Penh, Battambang, Siem Reap, Kampong Cham và Kratié vào thứ tự theo mức nóng ở thời điểm đó."
   },
   "heatwave-canada": {
     "title": "Nắng nóng ở Canada — Nhiệt độ trực tiếp",
@@ -502,6 +614,14 @@
     "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Hy Lạp: các thành phố nóng nhất từ đồng bằng Thessaly tới các đảo Aegea và Crete, sắp theo nhiệt độ và cập nhật mỗi giờ.",
     "leadCity": "Nóng nhất Hy Lạp lúc này là {city} với {value} °C. Từ đồng bằng Thessaly nội địa tới các đảo Aegea và Crete, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Hy Lạp đang nóng nhất ở đâu — các đồng bằng nội địa hay các đảo Aegea? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Athens, Thessaloniki, Larissa và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-hong-kong": {
+    "title": "Nắng nóng ở Hồng Kông — Xếp hạng nhiệt trực tiếp",
+    "label": "Hồng Kông",
+    "metaTitle": "Nắng nóng ở Hồng Kông — những quận nóng nhất trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt độ trực tiếp của Hồng Kông: Cửu Long, Tân Giới hay các quận ngoại vi đang nóng nhất, với một thứ tự mới sau mỗi giờ.",
+    "leadCity": "Vài cây số vào sâu trong đất liền ở đây có thể đáng giá vài độ: trong khi gió biển từ cảng Victoria ghìm dải bờ nước lại, các thung lũng sau Đại Mạo Sơn vẫn tiếp tục tăng nhiệt. Chính khoảng cách đó đưa {city} lên đầu với {value} °C, và {count} quận ở đây được xếp lại mỗi giờ.",
+    "leadEmpty": "Góc nào của đặc khu leo cao nhất trong một ngày nóng — vùng Tân Giới trong đất liền hay những con phố chật kín ở Cửu Long? Khi có số liệu, bảng xếp hạng này sẽ sắp Sa Điền, Nguyên Lãng, Đại Bộ, Thuyên Loan và nhiều nơi khác theo nhiệt độ."
   },
   "heatwave-hungary": {
     "title": "Nắng nóng ở Hungary — Xếp hạng nhiệt trực tiếp",
@@ -591,6 +711,14 @@
     "leadCity": "Nóng nhất Luxembourg lúc này là {city} với {value} °C. Từ thung lũng Moselle khuất gió tới thủ đô và vùng cao Éislek, bảng xếp hạng trực tiếp này liệt kê {count} thị trấn nóng nhất Đại công quốc, cập nhật mỗi giờ.",
     "leadEmpty": "Luxembourg đang nóng nhất ở đâu — thung lũng Moselle hay thủ đô? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Luxembourg City, Esch-sur-Alzette, Differdange và nhiều nơi khác theo nhiệt độ."
   },
+  "heatwave-malaysia": {
+    "title": "Nắng nóng ở Malaysia — Nhiệt độ trực tiếp",
+    "label": "Malaysia",
+    "metaTitle": "Nắng nóng ở Malaysia — thành phố nóng nhất, xếp hạng trực tiếp",
+    "metaDesc": "Cái nóng ở Malaysia đạt đỉnh vào đầu giờ chiều và thường tan dưới một cơn giông — bảng xếp hạng theo giờ này cho thấy thành phố nào cao nhất trước khi mưa xuống.",
+    "leadCity": "Khoảng lặng giữa hai mùa gió đang giữ {city} ở {value} °C, mức cao nhất Malaysia trong giờ này. Khi gió chùng xuống giữa hai đợt gió mùa, hơi nóng dồn trên đồng bằng Kedah và dọc các thung lũng Perak sớm hơn hẳn vùng ven biển; {count} thành phố này nhận một thứ tự mới mỗi giờ.",
+    "leadEmpty": "Giữa hai mùa gió, cái nóng Malaysia lên đỉnh ở đâu — trên đồng bằng phía bắc hay các thị trấn ven sông trong nội địa? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Alor Setar, Ipoh, Johor Bahru, Sibu và nhiều nơi khác theo nhiệt độ."
+  },
   "heatwave-malta": {
     "title": "Nắng nóng ở Malta — Nhiệt độ trực tiếp",
     "label": "Malta",
@@ -622,6 +750,14 @@
     "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Maroc: các thành phố nóng nhất từ bờ Đại Tây Dương, vượt dãy Atlas tới miền nam Sahara, sắp theo nhiệt độ và cập nhật mỗi giờ.",
     "leadCity": "Nơi nóng nhất Maroc lúc này là {city} với {value} °C. Từ bờ Đại Tây Dương, vượt các rặng Atlas tới miền nam Sahara, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Maroc đang nóng nhất ở đâu — bờ Đại Tây Dương hay vùng đồng bằng tiền Sahara? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Marrakesh, Casablanca, Fès và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-myanmar": {
+    "title": "Nắng nóng ở Myanmar — Nhiệt độ trực tiếp",
+    "label": "Myanmar",
+    "metaTitle": "Nắng nóng ở Myanmar — những thành phố nóng nhất lúc này",
+    "metaDesc": "Bảng xếp hạng nhiệt độ trực tiếp của Myanmar: thành phố nào đang nóng nhất, vùng nội địa so với châu thổ ra sao, và tất cả được sắp lại sau mỗi giờ.",
+    "leadCity": "Vùng khô hạn miền trung, trải dọc sông Irrawaddy và được dãy Rakhine Yoma che khuất khỏi biển, hứng chịu phần gay gắt nhất của mùa nóng tháng Ba đến tháng Năm ở Myanmar, và {value} °C tại {city} là đỉnh của giờ này. Toàn bộ {count} thành phố được liệt kê ở đây, làm mới theo từng giờ.",
+    "leadEmpty": "Mandalay, Monywa, Magway, Naypyidaw, Yangon: thứ tự thay đổi liên tục, và cho tới khi có số liệu đầu tiên thì chưa có gì để sắp. Khi số liệu về, thành phố nóng nhất Myanmar sẽ lên đầu danh sách."
   },
   "heatwave-namibia": {
     "title": "Nắng nóng ở Namibia — Nhiệt độ trực tiếp",
@@ -751,6 +887,14 @@
     "leadCity": "Nơi nóng nhất Nam Phi hiện giờ là {city} với {value} °C. Từ Northern Cape và vùng lowveld Limpopo tới cao nguyên Highveld, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Nam Phi đang nóng nhất ở đâu — Northern Cape hay vùng lowveld Limpopo? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Johannesburg, Pretoria, Durban, Polokwane và nhiều nơi khác theo nhiệt độ."
   },
+  "heatwave-south-korea": {
+    "title": "Nắng nóng ở Hàn Quốc — Nhiệt độ trực tiếp",
+    "label": "Hàn Quốc",
+    "metaTitle": "Nắng nóng ở Hàn Quốc — thành phố nóng nhất trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt độ trực tiếp của Hàn Quốc, nơi cái nóng gay gắt nhất nằm trong bồn địa Daegu sâu trong đất liền chứ không phải ngoài bờ biển, cập nhật từng giờ.",
+    "leadCity": "Đứng đầu bảng nhiệt của Hàn Quốc lúc này là {city} với {value} °C. Cái nóng dồn lại trong bồn địa khép kín Daegu và các thung lũng sông Nakdong ở Yeongnam từ rất lâu trước khi lan ra vùng duyên hải trống trải, và bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, sắp lại mỗi giờ.",
+    "leadEmpty": "Cái nóng ở Hàn Quốc gay gắt nhất ở đâu — bồn địa Daegu hay vùng công nghiệp đông nam? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Daegu, Gumi, Changwon, Ulsan và nhiều nơi khác theo nhiệt độ không khí."
+  },
   "heatwave-spain": {
     "title": "Nắng nóng ở Tây Ban Nha — Nhiệt độ trực tiếp",
     "label": "Tây Ban Nha",
@@ -759,6 +903,14 @@
     "leadCity": "Nóng nhất Tây Ban Nha lúc này là {city} với {value} °C. Từ lưu vực Guadalquivir vùng Andalusia — một trong những góc nóng nhất châu Âu — tới cao nguyên meseta trung tâm, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Tây Ban Nha đang nóng nhất ở đâu — thung lũng Guadalquivir vùng Andalusia hay cao nguyên trung tâm? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Sevilla, Córdoba, Madrid và nhiều nơi khác theo nhiệt độ."
   },
+  "heatwave-sri-lanka": {
+    "title": "Nắng nóng ở Sri Lanka — Bảng xếp hạng nhiệt độ trực tiếp",
+    "label": "Sri Lanka",
+    "metaTitle": "Nắng nóng ở Sri Lanka — thành phố nóng nhất từng giờ",
+    "metaDesc": "Giữa hai mùa gió, cái nóng dâng lên suốt buổi chiều; trang này cho thấy thành phố nào của Sri Lanka đang dẫn trước vào bất cứ lúc nào, với số liệu mới mỗi giờ.",
+    "leadCity": "Kachchan — ngọn gió khô nóng đổ từ vùng cao nguyên trung tâm xuống các đồng bằng phía đông — có thể đẩy một thị trấn ở đó vượt lên trên tất cả phần còn lại của đảo. Giờ này người dẫn đầu là {city} với {value} °C, trên cả vùng khô phía bắc và dải đất sau Hambantota; {count} thành phố, sắp lại vào đầu mỗi giờ.",
+    "leadEmpty": "Bán đảo Jaffna hay các đồng bằng quanh Anuradhapura nóng hơn trong ngày hôm nay? Khi những mức nhiệt đầu tiên về, bảng xếp hạng trực tiếp này sẽ đặt Jaffna, Anuradhapura, Vavuniya, Trincomalee và Hambantota vào thứ tự, nóng nhất lên trước."
+  },
   "heatwave-switzerland": {
     "title": "Nắng nóng ở Thụy Sĩ — Nhiệt độ trực tiếp",
     "label": "Thụy Sĩ",
@@ -766,6 +918,14 @@
     "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Thụy Sĩ: các thành phố nóng nhất từ Ticino phía nam dãy Alps tới thung lũng sông Rhône và sông Rhine, sắp theo nhiệt độ và cập nhật mỗi giờ.",
     "leadCity": "Nóng nhất Thụy Sĩ lúc này là {city} với {value} °C. Từ Ticino cháy nắng phía nam dãy Alps tới thung lũng sông Rhône và sông Rhine, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Thụy Sĩ đang nóng nhất ở đâu — Ticino phía nam dãy Alps hay thung lũng sông Rhône? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Genève, Zürich, Basel, Lugano và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-taiwan": {
+    "title": "Nắng nóng gay gắt ở Đài Loan — Xếp hạng thành phố trực tiếp",
+    "label": "Đài Loan",
+    "metaTitle": "Nắng nóng Đài Loan — những thành phố nóng nhất đảo",
+    "metaDesc": "Bảng xếp hạng nhiệt độ trực tiếp của Đài Loan, từ cái nóng bị nhốt trong bồn địa Đài Bắc tới gió phơn đổ xuống sườn khuất của dãy núi Trung Ương.",
+    "leadCity": "Với {value} °C, {city} là thành phố nóng nhất Đài Loan trong giờ này. Hơi nóng lắng lại trong bồn địa Đài Bắc mà không có lối thoát, trong khi gió phơn trườn xuống từ dãy núi Trung Ương còn có thể đẩy bờ đông quanh Đài Đông lên cao hơn nữa; {count} thành phố ấm nhất được sắp lại theo từng giờ.",
+    "leadEmpty": "Cái nóng của Đài Loan lên đỉnh ở bồn địa Đài Bắc hay ở bờ đông khuất gió? Ngay khi có quan trắc, bảng xếp hạng trực tiếp này sẽ sắp Đài Bắc, Tân Bắc, Đào Viên, Đài Đông và nhiều nơi khác theo nhiệt độ không khí."
   },
   "heatwave-thailand": {
     "title": "Nắng nóng ở Thái Lan — Nhiệt độ trực tiếp",
@@ -823,6 +983,22 @@
     "leadCity": "Nơi nóng nhất nước Mỹ ngay bây giờ là {city} với {value} °C. Từ vùng Tây Nam sa mạc và Thung lũng Chết tới đồng bằng phía nam, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Nước Mỹ đang nóng nhất ở đâu — vùng Tây Nam sa mạc hay đồng bằng phía nam? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Phoenix, Las Vegas, Dallas, Sacramento và nhiều nơi khác theo nhiệt độ."
   },
+  "heatwave-uzbekistan": {
+    "title": "Nắng nóng ở Uzbekistan — Theo dõi nhiệt trực tiếp",
+    "label": "Uzbekistan",
+    "metaTitle": "Nắng nóng ở Uzbekistan — nơi nóng nhất cả nước",
+    "metaDesc": "Bảng xếp hạng nhiệt độ trực tiếp của Uzbekistan, từ cát Kyzylkum tới thung lũng Fergana, cho thấy thành phố nào hứng cái nóng nặng nhất, cập nhật đầu mỗi giờ.",
+    "leadCity": "Trong {count} thành phố của bảng xếp hạng này, {city} đang nóng nhất, nơi không khí ở mức {value} °C. Giữa cát Kyzylkum, hạ lưu Amu Darya và thung lũng Fergana bốn bề núi vây, mùa hè lục địa khô hanh kéo các số đo ra xa nhau khắp cả nước. Số liệu mỗi giờ lại xáo trộn toàn bộ danh sách.",
+    "leadEmpty": "Cát Kyzylkum, hạ lưu Amu Darya ở Nukus, thung lũng Fergana bốn bề núi vây: nơi nào đang nóng nhất vào lúc này? Từ những số liệu đầu tiên trở đi, bảng này sẽ sắp Tashkent, Samarkand, Bukhara, Namangan và Nukus, nóng nhất xuống dần."
+  },
+  "heatwave-vietnam": {
+    "title": "Nắng nóng ở Việt Nam — Nhiệt độ trực tiếp",
+    "label": "Việt Nam",
+    "metaTitle": "Nắng nóng ở Việt Nam — nơi nóng nhất ngay lúc này",
+    "metaDesc": "Bảng xếp hạng nắng nóng trực tiếp của Việt Nam: nơi nào nóng nhất khi gió Lào tràn về các tỉnh Bắc Trung Bộ và đồng bằng sông Hồng, một thứ tự mới mỗi giờ.",
+    "leadCity": "Gió Lào tràn tới các tỉnh Bắc Trung Bộ trước tiên — luồng gió từ phía Lào vượt núi, trút hết mưa rồi khô rang — và từ đó nắng nóng đẩy ra đồng bằng sông Hồng. {city} đang hứng chịu nặng nhất với {value} °C, đứng đầu {count} thành phố nóng nhất ở đây, một thứ tự thay đổi theo từng giờ số liệu.",
+    "leadEmpty": "Đồng bằng sông Hồng và duyên hải Bắc Trung Bộ hiếm khi đạt đỉnh cùng lúc. Ngay khi những số liệu nhiệt độ đầu tiên về, bảng xếp hạng trực tiếp này sẽ sắp Hà Nội, Hải Phòng, Thanh Hóa, Vinh và nhiều nơi khác, nóng nhất lên đầu."
+  },
   "heatwave-zimbabwe": {
     "title": "Nắng nóng ở Zimbabwe — Nhiệt độ trực tiếp",
     "label": "Zimbabwe",
@@ -830,6 +1006,14 @@
     "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Zimbabwe: các thành phố nóng nhất từ vùng lowveld thung lũng Zambezi tới cao nguyên Highveld, sắp theo nhiệt độ và cập nhật mỗi giờ.",
     "leadCity": "Nơi nóng nhất Zimbabwe lúc này là {city} với {value} °C. Từ vùng lowveld thung lũng Zambezi và miền nam lên tới cao nguyên Highveld, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Zimbabwe đang nóng nhất ở đâu — vùng lowveld Zambezi hay cao nguyên Highveld? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Harare, Bulawayo, Mutare và nhiều nơi khác theo nhiệt độ."
+  },
+  "heavy-rain-bangladesh": {
+    "title": "Mưa lớn ở Bangladesh — Bảng xếp hạng lượng mưa trực tiếp",
+    "label": "Bangladesh",
+    "metaTitle": "Mưa lớn ở Bangladesh — lượng mưa lớn nhất ngay lúc này",
+    "metaDesc": "Dự báo mưa tức thời trực tiếp cho Bangladesh, dành cho ai đang canh giờ đi lại giữa hai trận mưa, từ vùng haor đông bắc tới bờ vịnh, cập nhật mỗi giờ.",
+    "leadCity": "Bảng mưa của Bangladesh đang do {city} dẫn đầu, với {value} mm dự kiến trong khung dự báo tức thời. Khối khí gió mùa dồn vào dãy đồi Meghalaya giữ cho vùng haor Sylhet và bờ biển Chattogram ẩm ướt hơn cả, và {count} thành phố trong danh sách này được sắp lại mỗi giờ.",
+    "leadEmpty": "Giông kalbaishakhi mùa xuân và mưa gió mùa mùa hè có thể đổ xuống gần như bất cứ đâu trên châu thổ. Khi dự báo tức thời có số liệu, bảng xếp hạng này sẽ sắp Sylhet, Chattogram, Cox's Bazar, Barishal và nhiều nơi khác theo lượng mưa dự kiến."
   },
   "heavy-rain-brazil": {
     "title": "Mưa lớn ở Brazil — Theo dõi trực tiếp",
@@ -863,6 +1047,14 @@
     "leadCity": "Mưa to nhất Nhật Bản ngay bây giờ là ở {city}, với {value} mm trong khung dự báo tức thời. Khi front mưa baiu và các cơn bão đi qua trút nước xuống quần đảo, bảng xếp hạng trực tiếp này liệt kê {count} thành phố mưa nhiều nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Mưa ở Nhật Bản đang to nhất ở đâu — Kyushu hay bờ Thái Bình Dương? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Tokyo, Osaka, Fukuoka, Kagoshima và nhiều nơi khác theo lượng mưa."
   },
+  "heavy-rain-malaysia": {
+    "title": "Mưa lớn ở Malaysia — Bảng xếp hạng lượng mưa trực tiếp",
+    "label": "Malaysia",
+    "metaTitle": "Mưa lớn ở Malaysia — những thành phố mưa nhiều nhất",
+    "metaDesc": "Bảng xếp hạng lượng mưa trực tiếp của Malaysia, cho ai đang theo dõi những trận tengkujuh ở bờ đông hay giông chiều trên Sarawak, sắp lại mỗi giờ.",
+    "leadCity": "Từ bờ biển Kelantan trong gọng gió mùa đông bắc tới các thị trấn ven sông ở Sarawak, mưa đang trút mạnh nhất xuống {city}, với {value} mm dự kiến trong khung dự báo tức thời. Bảng xếp hạng trực tiếp này sắp {count} thành phố mưa nhiều nhất cả nước, làm mới mỗi giờ.",
+    "leadEmpty": "Lúc này phía nào của đất nước đang hứng mưa — bờ đông đẫm tengkujuh hay bờ bên kia Biển Đông? Ngay khi có số liệu, bảng xếp hạng này sẽ sắp Kuantan, Kota Bharu, Kuching, Sandakan và nhiều nơi khác theo lượng mưa."
+  },
   "heavy-rain-philippines": {
     "title": "Mưa lớn ở Philippines — Theo dõi trực tiếp",
     "label": "Philippines",
@@ -871,6 +1063,30 @@
     "leadCity": "Mưa to nhất Philippines ngay bây giờ là ở {city}, với {value} mm trong khung dự báo tức thời. Khi gió mùa habagat và các cơn bão đi qua trút nước xuống các đảo, bảng xếp hạng trực tiếp này liệt kê {count} thành phố mưa nhiều nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Mưa ở Philippines đang to nhất ở đâu — Luzon hay Visayas? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Manila, Baguio, Cebu, Davao và nhiều nơi khác theo lượng mưa."
   },
+  "heavy-rain-singapore": {
+    "title": "Mưa lớn ở Singapore — Bảng xếp hạng mưa trực tiếp",
+    "label": "Singapore",
+    "metaTitle": "Mưa lớn ở Singapore — những khu ướt nhất trực tiếp",
+    "metaDesc": "Dự báo mưa tức thời cho các khu của Singapore: xem nhanh khu nào đang hứng cơn giông trong khi phần còn lại của đảo vẫn khô ráo, làm mới mỗi giờ.",
+    "leadCity": "Trận mưa của Singapore đang dồn cả xuống {city}, {value} mm trong khung dự báo tức thời. Một cơn giông Sumatra trước rạng sáng từ eo biển Malacca có thể làm ướt sũng khu này mà không chạm tới khu bên cạnh, nên cả {count} khu ở đây đều được liệt kê theo thứ tự, cập nhật mỗi giờ.",
+    "leadEmpty": "Mưa ở đây rơi thành từng mảng: khu lưu vực trung tâm có thể đang chìm trong mưa lớn trong khi các khu phía đông vẫn khô ráo. Khi dự báo tức thời cho những số liệu đầu tiên, bảng xếp hạng này sẽ sắp Bukit Timah, Ang Mo Kio, Clementi, Changi và nhiều nơi khác theo lượng mưa."
+  },
+  "heavy-rain-sri-lanka": {
+    "title": "Mưa lớn ở Sri Lanka — Theo dõi mưa trực tiếp",
+    "label": "Sri Lanka",
+    "metaTitle": "Mưa lớn ở Sri Lanka — thành phố mưa nhiều nhất lúc này",
+    "metaDesc": "Dự báo mưa tức thời trực tiếp cho Sri Lanka, dành cho ai muốn biết vùng ẩm hay vùng đất thấp phía đông đang ướt hơn, sắp lại sau mỗi giờ.",
+    "leadCity": "{city} đang hứng trận mưa lớn nhất Sri Lanka lúc này — {value} mm dự kiến ở đó trong vài giờ tới. Mây có thể dồn vào những ngọn đồi vùng ẩm sau Ratnapura hoặc cưỡi gió mùa đông bắc ập vào bờ biển Batticaloa; dù thế nào, {count} thành phố mưa nhiều nhất đảo cũng đổi thứ tự theo từng bản dự báo tức thời hằng giờ.",
+    "leadEmpty": "Mưa trên đảo đang trút mạnh nhất ở vùng ẩm tây nam hay trên đồng bằng phía đông? Bảng xếp hạng sẽ được lấp đầy bằng bản dự báo tức thời đầu tiên: Colombo, Ratnapura, Galle, Kalutara và Matara, mưa nhiều nhất lên đầu."
+  },
+  "heavy-rain-taiwan": {
+    "title": "Mưa xối xả ở Đài Loan — Theo dõi mưa trực tiếp",
+    "label": "Đài Loan",
+    "metaTitle": "Mưa xối xả ở Đài Loan — bảng xếp hạng mưa cho cả đảo",
+    "metaDesc": "Dự báo mưa tức thời cho các thành phố lớn của Đài Loan, theo dõi mùa mưa mai, bão mùa hè và gió mùa đông bắc, dựng lại mỗi giờ từ số liệu trực tiếp.",
+    "leadCity": "Lượng mưa lớn nhất Đài Loan đang dồn về {city}, với {value} mm dự kiến trong khung dự báo tức thời. Dù mưa đến từ mùa mưa mai đầu hè, từ một cơn bão đi ngang hay từ gió mùa đông bắc dồn mây vào những dãy đồi sau đồng bằng Lan Dương, {count} thành phố mưa nhiều nhất vẫn được cập nhật vào đầu mỗi giờ.",
+    "leadEmpty": "Cơ Long và đồng bằng Lan Dương hứng thời tiết ẩm ướt nhất đảo thường xuyên hơn bất cứ nơi nào khác. Khi có số liệu dự báo tức thời, bảng này sẽ sắp Cơ Long, Nghi Lan, Hoa Liên, Bình Đông và nhiều nơi khác theo lượng mưa sắp tới."
+  },
   "heavy-rain-uk": {
     "title": "Mưa lớn ở Anh — Theo dõi trực tiếp",
     "label": "Anh",
@@ -878,6 +1094,22 @@
     "metaDesc": "Bảng xếp hạng mưa trực tiếp của Anh: nơi các front Đại Tây Dương trút mưa nhiều nhất ngay lúc này, từ các dãy đồi phía tây sang phía đông, cập nhật mỗi giờ.",
     "leadCity": "Mưa to nhất nước Anh ngay bây giờ là ở {city}, với {value} mm trong khung dự báo tức thời. Khi các front Đại Tây Dương dồn vào những dãy đồi phía tây, bảng xếp hạng trực tiếp này liệt kê {count} thành phố mưa nhiều nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Mưa ở nước Anh đang to nhất ở đâu — các dãy đồi phía tây hay miền nam? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Cardiff, Manchester, Glasgow, Belfast và nhiều nơi khác theo lượng mưa."
+  },
+  "heavy-rain-vietnam": {
+    "title": "Mưa lớn ở Việt Nam — Bảng xếp hạng mưa trực tiếp",
+    "label": "Việt Nam",
+    "metaTitle": "Mưa lớn ở Việt Nam — lượng mưa trực tiếp từng thành phố",
+    "metaDesc": "Bảng xếp hạng mưa dự báo tức thời của Việt Nam, dành cho ai đang dõi theo duyên hải miền Trung, nơi mây dồn vào dãy Trường Sơn vắt ra những trận mưa lớn nhất nước.",
+    "leadCity": "Mưa đang nặng hạt nhất ở {city}, nơi dự báo tức thời cho {value} mm trong vài giờ tới. Dọc duyên hải miền Trung, mây dồn vào dãy Trường Sơn rồi luồn qua đèo Hải Vân có thể làm ngập đường phố chỉ trong một tiếng, nên {count} thành phố này được làm mới mỗi giờ.",
+    "leadEmpty": "Mưa to nhất đang đọng trên đèo Hải Vân hay xa hơn xuống phía nam ven biển? Khi có số liệu dự báo tức thời, bảng trực tiếp này sẽ sắp Huế, Đà Nẵng, Quy Nhơn, Nha Trang và nhiều nơi khác theo lượng mưa dự kiến trong vài giờ tới."
+  },
+  "mugginess-hong-kong": {
+    "title": "Oi bức ở Hồng Kông — Bảng xếp hạng điểm sương trực tiếp",
+    "label": "Hồng Kông",
+    "metaTitle": "Oi bức ở Hồng Kông — quận nào ẩm dính nhất lúc này",
+    "metaDesc": "Phần trăm độ ẩm che giấu điều đó, điểm sương thì không: bảng xếp hạng này cho thấy quận nào của Hồng Kông đang mang không khí nặng nhất, dựng lại vào đầu mỗi giờ.",
+    "leadCity": "Ở {city} điểm sương đã leo lên {value} °C, cao hơn bất cứ nơi nào khác trong đặc khu lúc này. Gió nam mùa xuân đẩy hơi ấm từ Biển Đông lên mặt đất còn lạnh sau mùa đông, và sương mù hình thành trên Đại Nhĩ Sơn cùng cửa sông Châu Giang từ nhiều tuần trước khi gió mùa hè tiếp quản; {count} quận, viết lại mỗi giờ.",
+    "leadEmpty": "Gió nam ẩm của mùa xuân và gió mùa mùa hè đều để lại cho đặc khu nhiều ngày nhớp nháp liền. Khi những số liệu đầu tiên về, bảng xếp hạng này sẽ sắp Tiêm Sa Chủy, Quan Đường, Đồn Môn, Trường Châu và nhiều nơi khác theo điểm sương."
   },
   "mugginess-india": {
     "title": "Oi bức ở Ấn Độ — Bảng xếp hạng độ ẩm trực tiếp",
@@ -895,6 +1127,30 @@
     "leadCity": "Nơi oi bức nhất Nhật Bản hiện giờ là {city}, với điểm sương {value} °C. Suốt mùa hè ẩm dính của Nhật, bảng xếp hạng trực tiếp này liệt kê {count} thành phố có không khí ngột ngạt nhất, cập nhật mỗi giờ.",
     "leadEmpty": "Nhật Bản đang oi bức nhất ở đâu — đồng bằng Kanto hay miền tây? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Tokyo, Osaka, Nagoya, Fukuoka và nhiều nơi khác theo điểm sương."
   },
+  "mugginess-singapore": {
+    "title": "Oi bức ở Singapore — Điểm sương trực tiếp",
+    "label": "Singapore",
+    "metaTitle": "Oi bức ở Singapore — khu nào ngột ngạt nhất lúc này",
+    "metaDesc": "Điểm sương ở Singapore hầu như không hạ sau khi trời tối, nên nửa đêm có thể ngột ngạt như giữa chiều — trang này xếp các khu của đảo theo đó, làm lại mỗi giờ.",
+    "leadCity": "Chính hai eo biển làm nên chuyện ở đây: nước ấm của eo biển Johor phía bắc và eo biển Singapore phía nam giữ không khí luôn nặng hơi ẩm bất kể mùa nào, và giờ này {city} ngột ngạt hơn cả, với điểm sương {value} °C — toàn bộ {count} khu dân cư và khu quy hoạch đều được xếp lại mỗi giờ.",
+    "leadEmpty": "Dù đảo có nhỏ đến đâu, luôn có một khu nặng nề hơn phần còn lại. Ngay khi số liệu điểm sương bắt đầu về, Woodlands, Yishun, Tampines, Jurong West và nhiều nơi khác sẽ vào vị trí ở đây, oi bức nhất lên trước."
+  },
+  "mugginess-south-korea": {
+    "title": "Oi bức ở Hàn Quốc — Bảng xếp hạng điểm sương trực tiếp",
+    "label": "Hàn Quốc",
+    "metaTitle": "Oi bức ở Hàn Quốc — nơi không khí nặng nề nhất",
+    "metaDesc": "Bảng xếp hạng điểm sương cho những tuần jangma, khi bờ biển phía nam và Jeju thôi dịu đi về đêm và hơi biển trở nên nặng nề — sắp lại mỗi giờ.",
+    "leadCity": "Oi bức ở Hàn Quốc đang lên tới đỉnh tại {city}, với điểm sương {value} °C. Trong lúc dải mưa jangma dừng lại trên bờ biển phía nam, hơi biển ấm giữ những đêm ngột ngạt từ Jeju ra tới vùng biển phía nam, và bảng xếp hạng trực tiếp này sắp {count} thành phố ngột ngạt nhất, cập nhật mỗi giờ.",
+    "leadEmpty": "Vào mùa jangma, đêm ở bờ biển phía nam gần như không dịu đi. Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Busan, Yeosu, Mokpo, Jeju và nhiều nơi khác theo điểm sương, đưa không khí nặng nề nhất lên đầu."
+  },
+  "mugginess-taiwan": {
+    "title": "Không khí nhớp nháp ở Đài Loan — Theo dõi điểm sương trực tiếp",
+    "label": "Đài Loan",
+    "metaTitle": "Không khí nhớp nháp ở Đài Loan — nơi điểm sương cao nhất",
+    "metaDesc": "Bảng xếp hạng điểm sương của Đài Loan, cho thấy thành phố nào ngột ngạt trước tiên: thường là đồng bằng Gia Nam và dải bờ tây nam ấm quanh Cao Hùng.",
+    "leadCity": "Không khí đặc nhất ở {city}, nơi điểm sương đang ở mức {value} °C. Phía nam chí tuyến Bắc, nước ấm trong eo biển Đài Loan giữ đồng bằng Gia Nam luôn đầy hơi ẩm, và một con số vượt 24 °C là ngưỡng mà phần lớn mọi người gọi là bức bối; {count} thành phố, tính lại mỗi giờ.",
+    "leadEmpty": "Đêm nay nơi nào của Đài Loan bức bối nhất — đồng bằng Gia Nam hay bồn địa Đài Trung? Khi có số liệu điểm sương, bảng xếp hạng trực tiếp này sẽ sắp Cao Hùng, Đài Nam, Gia Nghĩa, Đài Trung và nhiều nơi khác theo độ nặng của không khí."
+  },
   "mugginess-thailand": {
     "title": "Oi bức ở Thái Lan — Bảng xếp hạng độ ẩm trực tiếp",
     "label": "Thái Lan",
@@ -910,6 +1166,14 @@
     "metaDesc": "Bảng xếp hạng oi bức trực tiếp của Hoa Kỳ: nơi không khí ngột ngạt nhất ngay lúc này, tính theo điểm sương, lan từ vùng Duyên hải Vịnh ra khắp nơi, cập nhật mỗi giờ.",
     "leadCity": "Nơi oi bức nhất Hoa Kỳ hiện giờ là {city}, với điểm sương {value} °C. Từ Duyên hải Vịnh tới vùng Trung Tây ẩm thấp, bảng xếp hạng trực tiếp này liệt kê {count} thành phố có không khí ngột ngạt nhất, cập nhật mỗi giờ.",
     "leadEmpty": "Hoa Kỳ đang oi bức nhất ở đâu — Duyên hải Vịnh hay vùng Trung Tây? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Houston, New Orleans, Miami, Chicago và nhiều nơi khác theo điểm sương."
+  },
+  "mugginess-vietnam": {
+    "title": "Oi bức ở Việt Nam — Bảng xếp hạng điểm sương trực tiếp",
+    "label": "Việt Nam",
+    "metaTitle": "Oi bức ở Việt Nam — điểm sương trực tiếp ở miền Nam",
+    "metaDesc": "Bảng xếp hạng điểm sương của Việt Nam: đồng bằng sông Cửu Long và dải bờ biển hướng ra vịnh Thái Lan thường giữ không khí nặng nhất, và trang này chỉ ra nơi đó.",
+    "leadCity": "Cảm giác nặng nề nhất Việt Nam lúc này thuộc về {city}, với điểm sương {value} °C. Một khi gió mùa tây nam đưa hơi ẩm từ vịnh Thái Lan qua đồng bằng sông Cửu Long, mọi con số vượt 24 °C đều là bức bối chứ không còn là ấm, nên bảng xếp hạng {count} thành phố này cập nhật mỗi giờ.",
+    "leadEmpty": "Chiều nay không khí trên đồng bằng sông Cửu Long đặc tới mức nào? Khi những số liệu điểm sương đầu tiên về, bảng xếp hạng trực tiếp này sẽ xếp TP.HCM, Biên Hòa, Cần Thơ, Cà Mau và nhiều nơi khác theo mức độ ngột ngạt."
   },
   "pollen-belgium": {
     "title": "Phấn hoa ở Bỉ — Xếp hạng mật độ trực tiếp",
