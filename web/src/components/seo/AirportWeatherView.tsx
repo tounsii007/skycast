@@ -72,7 +72,7 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
   const fc = await getForecastCached(a.lat, a.lon, await timezoneForCoords(a.lat, a.lon));
 
   if (!fc || !hasForecastData(fc)) {
-    const ld = jsonLdScript([airportBreadcrumbLd(a), airportLd(a)]);
+    const ld = jsonLdScript([airportBreadcrumbLd(a, prefix, { home: s("home"), country }), airportLd(a)]);
     return (
       <div dir={rtl ? "rtl" : "ltr"} className="pb-6">
         <SetPagePlace name={`${a.name} (${a.iata})`} countryCode={a.countryCode} />
@@ -148,9 +148,10 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
     { q: s("faqMetarQ"), a: s("faqMetarA") },
   ];
   const ldFull = jsonLdScript([
-    airportBreadcrumbLd(a),
+    airportBreadcrumbLd(a, prefix, { home: s("home"), country }),
     airportLd(a),
-    webPageLd({ path: apath, name: `${a.name} Airport (${a.iata}) Weather`, dateModified: new Date().toISOString(), inLanguage: bcp }),
+    // Was the English literal on every twin; s("h1") is the SAME string the <h1> renders.
+    webPageLd({ path: apath, name: s("h1", { airport: a.name, iata: a.iata }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     faqLd(faqs),
   ]);
 

@@ -95,13 +95,13 @@ export function breadcrumbLd(city: City, prefix = "", labels?: CrumbLabels): obj
   return { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items };
 }
 
-export function countryBreadcrumbLd(countryCode: string, prefix = ""): object {
+export function countryBreadcrumbLd(countryCode: string, prefix = "", labels?: Pick<CrumbLabels, "home" | "country">): object {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}${prefix || ""}` },
-      { "@type": "ListItem", position: 2, name: countryName(countryCode), item: `${SITE_URL}${prefix}/country/${countrySlug(countryCode)}` },
+      { "@type": "ListItem", position: 1, name: labels?.home ?? "Home", item: `${SITE_URL}${prefix || ""}` },
+      { "@type": "ListItem", position: 2, name: labels?.country ?? countryName(countryCode), item: `${SITE_URL}${prefix}/country/${countrySlug(countryCode)}` },
     ],
   };
 }
@@ -234,14 +234,18 @@ interface AirportLike {
   lon: number;
 }
 
-export function airportBreadcrumbLd(a: AirportLike): object {
+/** The airport trail. `prefix` matters as much as the labels: without it every /<lang>/ twin
+ *  pointed its rungs at the ENGLISH home/country/airport pages, i.e. away from its own canonical. */
+export function airportBreadcrumbLd(a: AirportLike, prefix = "", labels?: Pick<CrumbLabels, "home" | "country">): object {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: countryName(a.countryCode), item: `${SITE_URL}/country/${countrySlug(a.countryCode)}` },
-      { "@type": "ListItem", position: 3, name: `${a.name} Airport (${a.iata})`, item: `${SITE_URL}/airport-weather/${a.iata.toLowerCase()}` },
+      { "@type": "ListItem", position: 1, name: labels?.home ?? "Home", item: `${SITE_URL}${prefix || ""}` },
+      { "@type": "ListItem", position: 2, name: labels?.country ?? countryName(a.countryCode), item: `${SITE_URL}${prefix}/country/${countrySlug(a.countryCode)}` },
+      // Name + IATA code: a proper noun plus an ISO code reads correctly in every language,
+      // where "… Airport" left an English word in the middle of a localized trail.
+      { "@type": "ListItem", position: 3, name: `${a.name} (${a.iata})`, item: `${SITE_URL}${prefix}/airport-weather/${a.iata.toLowerCase()}` },
     ],
   };
 }

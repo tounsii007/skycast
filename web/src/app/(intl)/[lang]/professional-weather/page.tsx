@@ -51,7 +51,7 @@ export default async function LocalizedProPage({ params }: { params: Promise<{ l
       ],
       dateModified: `${CONTENT_EPOCH}T00:00:00.000Z`,
     }),
-    trailLd([{ name: tstr(lang, "nav.home"), url: `${prefix}/` }, { name: "Pro Weather Board", url: `${prefix}/professional-weather` }]),
+    trailLd([{ name: tstr(lang, "nav.home"), url: `${prefix}/` }, { name: tstr(lang, "page.proTitle"), url: `${prefix}/professional-weather` }]),
     faqLd(proFaq(lang)),
   ]);
   return (
