@@ -248,6 +248,24 @@ function rec(icon: string, title: string, detail: string): Recommendation {
   return { icon, title, detail };
 }
 
+/**
+ * Highest precipitation probability over the next few hours (0-100), or 0 when the
+ * caller passed no hourly series.
+ *
+ * `current` has no probability field, so rain that has not started yet is invisible
+ * to the score: a clear afternoon two hours ahead of a 70 %-likely thunderstorm read
+ * exactly like a settled one. The window is deliberately short — this score answers
+ * "should I go out now", not "how is the day".
+ */
+function nearTermRainRisk(ctx: CopilotContext): number {
+  const hours = ctx.forecast.hourly;
+  if (!hours?.length) return 0;
+  const now = Date.parse(ctx.forecast.current.time);
+  const ahead = Number.isFinite(now) ? hours.filter((h) => Date.parse(h.time) >= now) : [];
+  const window = (ahead.length ? ahead : hours).slice(0, 3);
+  return window.reduce((m, h) => Math.max(m, h.precipitationProbability ?? 0), 0);
+}
+
 export function outdoorScore(ctx: CopilotContext): number {
   const c = ctx.forecast.current;
   const info = weatherInfo(c.weatherCode);
@@ -269,6 +287,13 @@ export function outdoorScore(ctx: CopilotContext): number {
   else if (c.windSpeed > 45) s -= 30;
   else if (c.windSpeed > 30) s -= 12;
   if (c.uvIndex >= 9) s -= 12;
+  // Rain that is coming but has not arrived. Humidity deliberately has NO term of its
+  // own: apparentTemperature is computed from it (see apparentTemp), so the bands above
+  // already carry it — 30 °C reads as 28 °C felt at 25 % RH and 38 °C at 95 %.
+  const rainRisk = nearTermRainRisk(ctx);
+  if (rainRisk >= 70) s -= 20;
+  else if (rainRisk >= 40) s -= 10;
+  else if (rainRisk >= 20) s -= 4;
   return Math.max(0, Math.min(100, Math.round(s)));
 }
 

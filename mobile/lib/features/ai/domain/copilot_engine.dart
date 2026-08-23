@@ -91,6 +91,27 @@ double _windPenalty(double kmh) => switch (kmh) {
       _ => 0,
     };
 
+/// Highest precipitation probability over the next few hours (0-100), or 0 when
+/// the caller passed no hourly series.
+///
+/// `current` has no probability field, so rain that has not started yet is
+/// invisible to the score: a clear afternoon two hours ahead of a 70%-likely
+/// thunderstorm read exactly like a settled one. The window is deliberately
+/// short — this score answers "should I go out now", not "how is the day".
+/// Mirrors nearTermRainRisk() in web/src/lib/copilot-engine.ts.
+int _nearTermRainRisk(CopilotContext ctx) {
+  final hours = ctx.forecast.hourly;
+  if (hours.isEmpty) return 0;
+  final now = ctx.forecast.current.time;
+  final ahead = hours.where((h) => !h.time.isBefore(now)).toList();
+  final window = (ahead.isNotEmpty ? ahead : hours).take(3);
+  var max = 0;
+  for (final h in window) {
+    if (h.precipitationProbability > max) max = h.precipitationProbability;
+  }
+  return max;
+}
+
 int outdoorScore(CopilotContext ctx) {
   final c = ctx.forecast.current;
   final kind = weatherKind(c.weatherCode);
@@ -114,6 +135,17 @@ int outdoorScore(CopilotContext ctx) {
   }
   s -= _windPenalty(c.windSpeed);
   if (c.uvIndex >= 9) s -= 12;
+  // Rain that is coming but has not arrived. Humidity deliberately has NO term of
+  // its own: apparentTemperature is computed from it, so the bands above already
+  // carry it — 30 °C reads as 28 °C felt at 25% RH and 38 °C at 95%.
+  final rainRisk = _nearTermRainRisk(ctx);
+  if (rainRisk >= 70) {
+    s -= 20;
+  } else if (rainRisk >= 40) {
+    s -= 10;
+  } else if (rainRisk >= 20) {
+    s -= 4;
+  }
   return s.clamp(0, 100).round();
 }
 

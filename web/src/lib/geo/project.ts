@@ -17,7 +17,14 @@ export function makeProjector(
   const { minLon, minLat, maxLon, maxLat } = frame;
   const midLat = (minLat + maxLat) / 2;
   const kx = Math.cos((midLat * Math.PI) / 180); // shrink lon so the country isn't stretched
-  const geoW = Math.max((maxLon - minLon) * kx, 1e-6);
+  // A frame that crosses the antimeridian arrives with maxLon < minLon (Fiji is
+  // 177°E … 178°W, Russia 19°E … 169°W). Read literally that is a NEGATIVE width,
+  // which collapsed geoW to the 1e-6 floor and threw every point on the far side of
+  // the dateline tens of thousands of pixels off-canvas. Unwrapping the frame — and
+  // the longitudes projected into it — keeps the arithmetic in one continuous span.
+  const crossesDateline = maxLon < minLon;
+  const spanLon = crossesDateline ? maxLon + 360 - minLon : maxLon - minLon;
+  const geoW = Math.max(spanLon * kx, 1e-6);
   const geoH = Math.max(maxLat - minLat, 1e-6);
   const availW = Math.max(width - pad * 2, 1);
   const availH = Math.max(height - pad * 2, 1);
@@ -28,7 +35,10 @@ export function makeProjector(
   const offY = pad + (availH - drawH) / 2;
   return {
     project([lon, lat]) {
-      return [offX + (lon - minLon) * kx * scale, offY + (maxLat - lat) * scale]; // north at top
+      // Same unwrap on the way in: a point west of the dateline sits at lon + 360
+      // relative to a frame that starts east of it.
+      const l = crossesDateline && lon < minLon ? lon + 360 : lon;
+      return [offX + (l - minLon) * kx * scale, offY + (maxLat - lat) * scale]; // north at top
     },
   };
 }

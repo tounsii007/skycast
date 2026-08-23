@@ -49,7 +49,21 @@ CopilotContext _ctxFor(Map<String, dynamic> c, {AirQuality? air}) {
         uvIndex: (c['uvIndex'] as num? ?? 3).toDouble(),
         visibility: 20000,
       ),
-      hourly: const [],
+      // `rainProbNext3h` (optional) becomes one hour at the current time, which is
+      // what outdoorScore's near-term rain window reads. Cases without it keep an
+      // empty series, so their expected scores are the pre-rain-term ones.
+      hourly: c['rainProbNext3h'] == null
+          ? const []
+          : [
+              HourPoint(
+                DateTime(2026, 6, 14, 12),
+                at,
+                (c['weatherCode'] as num? ?? 0).toInt(),
+                (c['rainProbNext3h'] as num).toInt(),
+                true,
+                (c['windSpeed'] as num? ?? 10).toDouble(),
+              ),
+            ],
       daily: const [],
     ),
   );

@@ -262,18 +262,18 @@ describe("makeProjector — global invariants across every climate band", () => 
 });
 
 // ---------------------------------------------------------------------------
-// WEAKNESS: the projector cannot represent a frame that crosses the antimeridian
-// (±180). When minLon > maxLon (e.g. Fiji 177°E … -178°E, or Russia 19°E …
-// -169°W), (maxLon - minLon) is NEGATIVE, so geoW collapses to the 1e-6 floor
-// and (lon - minLon) is wildly out of range for points on the far side of the
-// dateline — they project hundreds of canvas-widths off-screen. country-geo.ts
-// works around this by EXCLUDING RU and FJ from COUNTRY_CODES (NO_SILHOUETTE),
-// but makeProjector itself has no dateline handling. Documented here so the gap
-// stays visible; the it.fails passes precisely because the assertion below
-// (that a geographically in-frame point lands on-canvas) throws.
+// A frame that crosses the antimeridian (±180) arrives with minLon > maxLon —
+// Fiji is 177°E … 178°W, Russia 19°E … 169°W. Read literally, (maxLon - minLon)
+// is NEGATIVE: geoW collapsed to the 1e-6 floor and every point on the far side
+// of the dateline projected tens of thousands of pixels off-canvas. makeProjector
+// unwraps the span now, so these are ordinary assertions.
+//
+// country-geo.ts still excludes RU and FJ from COUNTRY_CODES (NO_SILHOUETTE).
+// That list is about which silhouettes render well, not about this arithmetic,
+// so it is left alone here.
 // ---------------------------------------------------------------------------
 describe("makeProjector — dateline (antimeridian) handling", () => {
-  it.fails("WEAKNESS: a dateline-crossing frame keeps in-frame points on-canvas", () => {
+  it("a dateline-crossing frame keeps in-frame points on-canvas", () => {
     // Fiji-style frame: 177°E … 178°W wrapping across +180.
     const frame = { minLon: 177, minLat: -19, maxLon: -178, maxLat: -16 };
     const proj = makeProjector(frame, WIDTH, HEIGHT, PAD);
@@ -286,15 +286,31 @@ describe("makeProjector — dateline (antimeridian) handling", () => {
     expect(xWest).toBeLessThanOrEqual(WIDTH - PAD + 1e-6);
   });
 
-  it("documents the concrete failure mode: the western side projects far off-canvas", () => {
-    // This is the OTHER half of the weakness, asserted as a PASSING fact so the
-    // suite records exactly how badly it breaks (huge negative x), not just that
-    // it breaks.
+  it("orders the two sides of the dateline west-to-east across the canvas", () => {
+    // The western half used to land tens of thousands of pixels off the left edge.
+    // It now sits to the RIGHT of the eastern half, which is the correct reading:
+    // going east from 177°E you reach 179°E first, then cross to 179°W.
     const frame = { minLon: 177, minLat: -19, maxLon: -178, maxLat: -16 };
     const proj = makeProjector(frame, WIDTH, HEIGHT, PAD);
+    const [xEast] = proj.project([179, -17.5]);
     const [xWest] = proj.project([-179, -17.5]);
-    expect(xWest).toBeLessThan(-1000); // tens of thousands of px off the left edge
-    expect(Number.isFinite(xWest)).toBe(true); // …but at least it isn't NaN
+    expect(xEast).toBeLessThan(xWest);
+    // Both edges of the frame map to the drawable band, in order.
+    const [xStart] = proj.project([177, -17.5]);
+    const [xEnd] = proj.project([-178, -17.5]);
+    expect(xStart).toBeGreaterThanOrEqual(PAD - 1e-6);
+    expect(xEnd).toBeLessThanOrEqual(WIDTH - PAD + 1e-6);
+    expect(xStart).toBeLessThan(xEnd);
+  });
+
+  it("spaces a dateline frame like an equivalent frame that does not cross", () => {
+    // 177 … 182 is the same 5°-wide span without the wrap; the projected offsets
+    // from the frame's western edge must match degree for degree.
+    const wrapped = makeProjector({ minLon: 177, minLat: -19, maxLon: -178, maxLat: -16 }, WIDTH, HEIGHT, PAD);
+    const plain = makeProjector({ minLon: 177, minLat: -19, maxLon: 182, maxLat: -16 }, WIDTH, HEIGHT, PAD);
+    for (const [wrappedLon, plainLon] of [[177, 177], [179, 179], [-180, 180], [-179, 181], [-178, 182]] as const) {
+      expect(wrapped.project([wrappedLon, -17.5])[0], `lon ${wrappedLon}`).toBeCloseTo(plain.project([plainLon, -17.5])[0], 9);
+    }
   });
 
   it("by contrast, a frame that stays just EAST of the dateline is well-behaved", () => {

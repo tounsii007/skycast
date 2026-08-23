@@ -43,8 +43,25 @@ function ctxFor(c: Case, air: AirQuality | null = null): CopilotContext {
     uvIndex: Number(c.uvIndex ?? 3),
     visibility: 20000,
   };
+  // `rainProbNext3h` (optional) becomes one hour at the current time, which is what
+  // outdoorScore's near-term rain window reads. Cases without it keep an empty series,
+  // so their expected scores are the pre-rain-term ones and stay exact.
+  const hourly = c.rainProbNext3h === undefined ? [] : [{
+    time: current.time,
+    temperature: at,
+    weatherCode: Number(c.weatherCode ?? 0),
+    precipitationProbability: Number(c.rainProbNext3h),
+    isDay: true,
+    windSpeed: Number(c.windSpeed ?? 10),
+    apparentTemperature: at,
+    windGusts: Number(c.windSpeed ?? 10) + 5,
+    humidity: 50,
+    precipitation: 0,
+    uvIndex: Number(c.uvIndex ?? 3),
+    cloudCover: 0,
+  }];
   const forecast: Forecast = {
-    latitude: 0, longitude: 0, timezone: "UTC", current, hourly: [], daily: [],
+    latitude: 0, longitude: 0, timezone: "UTC", current, hourly, daily: [],
   };
   return { place, forecast, air, units: "metric", lang: "en" };
 }
