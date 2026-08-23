@@ -17,9 +17,16 @@
 // dataset NAME and DESCRIPTION, not this list. Hence: infrastructure first, decision second.
 // While DS_VAR_LOCALES is empty every term falls through to English, exactly as before.
 
-/** Localized measurement terms per language, keyed on the English term. Empty by design —
- *  see the note above. Add a language as one flat object; partial coverage is fine. */
-export const DS_VAR_LOCALES: Record<string, Record<string, string>> = {};
+import { DS_VAR_GERMANIC } from "./dataset-var-loc-germanic";
+
+/** One language's terms, keyed on the English term. */
+export type DsVarTable = Record<string, string>;
+
+/** Localized measurement terms per language. Grouped into per-family modules the way the
+ *  air-history and beach locales are, so one language family is one reviewable file. */
+export const DS_VAR_LOCALES: Record<string, DsVarTable> = {
+  ...DS_VAR_GERMANIC,
+};
 
 /** The full vocabulary in English, so a coverage test can assert against a known list rather
  *  than re-deriving it from the call sites it is meant to check. */

@@ -61,6 +61,37 @@ describe("Dataset measurement vocabulary", () => {
     expect(stale, `translations keyed on unknown terms: ${stale.join(" | ")}`).toEqual([]);
   });
 
+  // Partial coverage is SAFE (English shows through) but it is not INVISIBLE: a language that
+  // stops at term 80 would silently ship 29 English terms inside otherwise native markup, which
+  // is the exact defect this whole campaign has been closing. So a language that is present at
+  // all must be complete.
+  it("every language present covers the whole vocabulary", () => {
+    const gaps: string[] = [];
+    for (const [lang, table] of Object.entries(DS_VAR_LOCALES)) {
+      const missing = DS_VARS_EN.filter((t) => !table[t]);
+      if (missing.length) gaps.push(`${lang} is missing ${missing.length}: ${missing.slice(0, 4).join(" | ")}`);
+    }
+    expect(gaps, gaps.join(" ;; ")).toEqual([]);
+  });
+
+  // Terms that are the SAME string in every language on purpose: an acronym, a stability index
+  // that is a proper noun in meteorology, and a slash-joined token list. Everything else that
+  // comes back byte-identical to its English key is a translator who skipped a row.
+  const IDENTICAL_BY_DESIGN = new Set(["CAPE (J/kg)", "Lifted index", "Ensemble min/median/max"]);
+
+  it("no translation is a copy of its English key", () => {
+    const echoes: string[] = [];
+    for (const [lang, table] of Object.entries(DS_VAR_LOCALES)) {
+      for (const [en, loc] of Object.entries(table)) {
+        if (IDENTICAL_BY_DESIGN.has(en)) continue;
+        // A units-only term may legitimately match; one with a translatable word may not.
+        const words = en.replace(/\(.*?\)/g, "");
+        if (loc === en && /[A-Za-z]{4,}/.test(words)) echoes.push(`${lang}: ${en}`);
+      }
+    }
+    expect(echoes, `untranslated entries: ${echoes.join(" | ")}`).toEqual([]);
+  });
+
   it("falls through to English for an unknown language and an unknown term", () => {
     expect(dsVars("xx", ["Air temperature (°C)"])).toEqual(["Air temperature (°C)"]);
     expect(dsVars("de", ["Not a real term"])).toEqual(["Not a real term"]);
