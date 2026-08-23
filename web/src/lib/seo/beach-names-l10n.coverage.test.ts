@@ -7,16 +7,14 @@ import { localizedCity } from "@/lib/place-i18n";
 const NON_LATIN = ["zh", "ja", "ko", "ar", "fa", "el", "ru", "uk", "bg"] as const;
 const SLUGS = new Set(BEACHES.map((b) => curatedSlug(b.name)));
 
-// 2,291 of the 2,405 curated beaches had no rendering in ANY non-Latin script. That is too large
-// to land in one change, so the table fills region by region and this file is a RATCHET rather
-// than a completeness gate: rows that exist must be complete and correct, and the covered count
-// may only ever grow. Raise MIN_COVERED with each region block; when it reaches BEACHES.length,
-// swap the ratchet for the same "every beach has a row" assertion the surf and ski tables use.
-const MIN_COVERED = 2125; // Europe, the Americas, the Caribbean, Asia, MENA, Africa, Australasia + South Pacific
-
+// 2,291 of the 2,405 curated beaches had no rendering in ANY non-Latin script. That was too large
+// to land in one change, so the table filled region by region behind a ratchet. All 2,405 now have
+// a row, so the ratchet is gone and this is the same completeness gate the surf and ski tables use:
+// a new beach without a row fails here rather than silently rendering its English name.
 describe("beach-names-l10n coverage", () => {
-  it("covers at least the regions landed so far, and never regresses", () => {
-    expect(Object.keys(BEACH_NAMES).length).toBeGreaterThanOrEqual(MIN_COVERED);
+  it("covers every curated beach", () => {
+    const missing = [...SLUGS].filter((s) => !BEACH_NAMES[s]);
+    expect(missing, `no row for: ${missing.slice(0, 5)}`).toEqual([]);
   });
 
   it("has no orphaned row — every key is a real beach slug", () => {
