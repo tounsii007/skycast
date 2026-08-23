@@ -112,7 +112,6 @@ export async function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { c
       })
     : null;
 
-  const enCountry = countryName(city.countryCode);
   const home = tstr(lang, "nav.home");
   const faqs = climateRiskFaqs(city, brief, lang);
   const ld = jsonLdScript([
@@ -120,11 +119,11 @@ export async function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { c
     placeLd(city, prefix),
     webPageLd({ path: `${prefix}/climate-risk/${citySlug(city)}`, name: fillCr(t.h1, { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: inLang(lang) }),
     datasetLd({
-      name: `${city.name} climate-change risk indicators to 2050`,
-      description: `Projected change in heat, extreme-heat and heat-stress days, tropical nights, frost, precipitation, drought, climatic water balance, fire-weather days, heavy rain, cooling and heating demand, growing season, snowfall and soil moisture for ${city.name}, ${enCountry}, from downscaled CMIP6 climate models (${brief.model}).`,
+      name: fillCr(t.metaTitle, { city: cityLoc }),
+      description: fillCr(t.metaDesc, { city: cityLoc, country }),
       path: `${prefix}/climate-risk/${citySlug(city)}`,
       temporalCoverage: `${brief.baselinePeriod.start}/${brief.futurePeriod.end}`,
-      spatialPlace: `${city.name}, ${enCountry}`,
+      spatialPlace: `${cityLoc}, ${country}`,
       variables: ["Hot days (≥30°C)", "Extreme-heat days (≥35°C)", "Tropical nights (≥20°C)", "Heat-stress days (≥30°C, ≥60% RH)", "Frost days", "Precipitation (mm)", "Consecutive dry days", "Water balance (P−ET0)", "Fire-weather days", "Heavy-rain days (≥20mm)", "Cooling degree-days", "Heating degree-days", "Growing-season length", "Annual snowfall", "Topsoil moisture"],
       dateModified: new Date().toISOString(),
       inLanguage: inLang(lang),

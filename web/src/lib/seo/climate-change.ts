@@ -15,7 +15,7 @@ import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/l
 import { BASELINE_PERIOD, FUTURE_PERIOD } from "@/lib/climate-change-projection";
 import { getClimateDict, hasClimateLocale, fmt } from "@/lib/seo/climate-change-i18n";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
-import { localizedCity } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 
 export type SubSeg = "future" | "temperature-change" | "heat-risk" | "rainfall-change";
 
@@ -53,7 +53,10 @@ export const subPath = (seg: SubSeg, slug: string, lang: string): string => (lan
 function pageTitle(seg: SubSeg, city: City, lang: string): string {
   const d = getClimateDict(lang);
   const page = seg === "future" ? d.future : seg === "temperature-change" ? d.temperature : seg === "heat-risk" ? d.heatRisk : d.rainfall;
-  return fmt(page.h1, { city: city.name });
+  // Raw store name inside otherwise localized copy — "Ashgabat未来的高温风险". This title feeds
+  // the <title>, the OG card, the WebPage node AND the Dataset name, so it was the single point
+  // where the untranslated name reached all four.
+  return fmt(page.h1, { city: localizedCity(city.name, lang) });
 }
 
 /**
@@ -100,11 +103,13 @@ export function projectionLd(seg: SubSeg, city: City, h1: string, description: s
     placeLd(city),
     webPageLd({ path, name: h1, description, dateModified: new Date().toISOString(), inLanguage: lang }),
     datasetLd({
-      name: `${city.name} climate-change projections (${BASELINE_PERIOD.label} → ${FUTURE_PERIOD.label})`,
-      description: `Downscaled CMIP6 climate-model projections for ${city.name}, ${country}: ${variables.join(", ")}. Ensemble of high-resolution models, statistically downscaled to ~10 km, via Open-Meteo.`,
+      // h1 and description reach this function ALREADY localized (the caller builds them from
+      // the climate dictionary) — the node was re-stating both in English right next to them.
+      name: pageTitle(seg, city, lang),
+      description,
       path,
       temporalCoverage: `${BASELINE_PERIOD.startYear}/${FUTURE_PERIOD.endYear}`,
-      spatialPlace: `${city.name}, ${country}`,
+      spatialPlace: `${localizedCity(city.name, lang)}, ${localizedCountry(city.countryCode, lang, country)}`,
       variables,
       dateModified: new Date().toISOString(),
       inLanguage: lang,
