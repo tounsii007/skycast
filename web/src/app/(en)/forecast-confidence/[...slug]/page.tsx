@@ -13,6 +13,7 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
+import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { ForecastConfidence } from "@/components/seo/ForecastConfidence";
 
 export const revalidate = 3600;
@@ -35,7 +36,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // has to match it, or the SERP row stays as ambiguous as the page used to be.
   const cityTitle = cityLabelWithRegion(city.name, city, "en");
   const title = ps("en", "confidence.metaTitle", { city: cityTitle });
-  const description = ps("en", "confidence.metaDesc", { city: city.name, country });
+  // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
+  // snippet stops being one template sentence repeated across every city in it.
+  const description = cityVerticalDescription("confidence", "en", city, ps("en", "confidence.metaDesc", { city: city.name, country }));
   const path = cityPath(city).replace("/weather/", "/forecast-confidence/");
   const canonical = `${SITE_URL}${path}`;
   const data = await getEnsembleCached(city.lat, city.lon);

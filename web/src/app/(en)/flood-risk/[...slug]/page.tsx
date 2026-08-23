@@ -15,6 +15,7 @@ import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { RiverFlood } from "@/components/seo/RiverFlood";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
+import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 
 // GloFAS discharge updates daily; the snap + climatology fetch is heavy, so the long tail stays
 // on-demand ISR with a 6-hour window (matching the flood upstream's own cache).
@@ -39,7 +40,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Same-name places carry their region in the <title> here too — the river branch does not,
   // because a river's name is not ambiguous in the way a town's is.
   const title = riverCity ? ps("en", "flood.metaTitleRiver", { river: city.name }) : ps("en", "flood.metaTitle", { city: cityLabelWithRegion(city.name, city, "en") });
-  const description = ps("en", "flood.metaDesc", { city: city.name, country });
+  // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
+  // snippet stops being one template sentence repeated across every city in it.
+  const description = cityVerticalDescription("flood", "en", city, ps("en", "flood.metaDesc", { city: city.name, country }));
   const path = `/flood-risk/${slug.join("/")}`;
   const canonical = `${SITE_URL}${path}`;
   // Shared per-request fetch — the render probes the same cache, so a cell with no real river is

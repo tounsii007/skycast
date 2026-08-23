@@ -7,6 +7,10 @@ import { ogCityImage } from "@/lib/seo/og-url";
 import { getSummitCached } from "@/lib/seo/summit-cached";
 import { hasSummitData } from "@/lib/seo/data-quality";
 import { localizedMountainName } from "@/lib/seo/mountains-l10n";
+import { localizedCountry } from "@/lib/place-i18n";
+import { summitContext } from "@/lib/seo/summit-context";
+import { mountainDescOverride } from "@/lib/seo/mountain-desc-overrides";
+import { composeMetaDesc } from "@/lib/seo/meta-description";
 import type { Mountain } from "@/lib/mountains-data";
 
 /**
@@ -16,10 +20,19 @@ import type { Mountain } from "@/lib/mountains-data";
  * Robots gate: a summit whose upstream fetch dropped is noindexed rather than thin-indexed.
  */
 export async function summitMetadata(mt: Mountain, lang: PageLang): Promise<Metadata> {
-  const country = countryName(mt.countryCode);
+  // The peak's name was already localized here; the country was not, so a German summit page
+  // described itself as "… , France" — an English country inside a German sentence, on the one
+  // field that IS the search result. Same rule the city routes follow (place-i18n).
+  const country = localizedCountry(mt.countryCode, lang, countryName(mt.countryCode));
   const name = localizedMountainName(mt.slug, mt.name, lang);
   const title = ps(lang, "summit.metaTitle", { mountain: name });
-  const description = ps(lang, "summit.metaDesc", { mountain: name, country, height: `${mt.summitM} m` });
+  // The template alone is one sentence shared by every summit in the vertical, with the name,
+  // height and country swapped. Same precedence as the body: the hand-written lead where one
+  // exists (120 peaks), otherwise the generated relief/daylight paragraph — which is derived
+  // from this peak's own record, so all 1,550 get a per-place opening rather than 120 of them.
+  const baseDesc = ps(lang, "summit.metaDesc", { mountain: name, country, height: `${mt.summitM} m` });
+  const lead = mountainDescOverride(mt.slug, lang, name) ?? summitContext(lang, mt, name, country);
+  const description = composeMetaDesc(lead, baseDesc);
   const enPath = `/mountains/${mt.slug}`;
   const translated = isSummitTranslated(lang);
   const canonical = translated && lang !== "en" ? `${SITE_URL}/${lang}${enPath}` : `${SITE_URL}${enPath}`;

@@ -14,6 +14,7 @@ import { getForecastCached } from "@/lib/seo/air-cached";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { primaryCityRobots } from "@/lib/seo/robots";
 import { hasForecastData } from "@/lib/seo/data-quality";
+import { windowVariantDescription } from "@/lib/seo/city-vertical-meta";
 
 // ISR: each city page is generated on first request and re-validated every 30 min.
 export const revalidate = 1800;
@@ -68,7 +69,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const label = cityLabelWithRegion(r.city.name, r.city, "en");
     if (variant) {
       const title = VARIANT_META.metaTitle[variant](label);
-      const description = VARIANT_META.metaDesc[variant](r.city.name, country);
+      const description = windowVariantDescription(variant, "en", r.city, VARIANT_META.metaDesc[variant](r.city.name, country));
       const canonical = `${SITE_URL}${basePath}/${variant}`;
       const robots = primaryCityRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon, r.city.timezone)), VARIANT_MIN_POP);
       const indexable = !robots;
@@ -130,7 +131,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const basePath = cityPath(fb);
     const canonical = `${SITE_URL}${basePath}${variant ? `/${variant}` : ""}`;
     const title = variant ? VARIANT_META.metaTitle[variant](fb.name) : seoDict("en").metaTitle(fb.name);
-    const description = variant ? VARIANT_META.metaDesc[variant](fb.name, country) : seoDict("en").metaDesc(fb.name, country);
+    const description = windowVariantDescription(variant, "en", fb, variant ? VARIANT_META.metaDesc[variant](fb.name, country) : seoDict("en").metaDesc(fb.name, country));
     const robots = primaryCityRobots(fb, hasForecastData(await getForecastCached(fb.lat, fb.lon, fb.timezone)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
     const indexable = !robots;
     return {

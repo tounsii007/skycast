@@ -14,6 +14,7 @@ import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { RiverFlood } from "@/components/seo/RiverFlood";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
+import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 
 export const revalidate = 21600;
 
@@ -33,7 +34,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Same-name places carry their region in the <title> here too — the river branch does not,
   // because a river's name is not ambiguous in the way a town's is.
   const title = riverCity ? ps(lang, "flood.metaTitleRiver", { river: localizedRiverName(riverCity.slug ?? "", lang) }) : ps(lang, "flood.metaTitle", { city: cityLabelWithRegion(cityLoc, city, lang) });
-  const description = ps(lang, "flood.metaDesc", { city: cityLoc, country: countryLoc });
+  // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
+  // snippet stops being one template sentence repeated across every city in it.
+  const description = cityVerticalDescription("flood", lang, city, ps(lang, "flood.metaDesc", { city: cityLoc, country: countryLoc }));
   const path = `/flood-risk/${slug.join("/")}`;
   const enUrl = `${SITE_URL}${path}`;
   // Untranslated languages render the English hydrology copy → canonicalise to the English URL so

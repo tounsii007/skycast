@@ -16,6 +16,7 @@ import { getForecastCached } from "@/lib/seo/air-cached";
 import { primaryCityRobots } from "@/lib/seo/robots";
 import { localizedCity, localizedCountry, localizedRegion } from "@/lib/place-i18n";
 import { hasForecastData } from "@/lib/seo/data-quality";
+import { windowVariantDescription } from "@/lib/seo/city-vertical-meta";
 
 // Split a trailing time-variant (tomorrow/weekend/14-days/hourly) off the slug.
 // Variant pages are localized ONLY for languages in `hasVariantLocale` (ar/fa);
@@ -66,7 +67,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // passing the raw one is exactly how the English spelling reached the title.
     const label = cityLabelWithRegion(cityLoc, r.city, lang);
     const title = vs ? vs.metaTitle[variant!](label) : t.metaTitle(label);
-    const description = vs ? vs.metaDesc[variant!](cityLoc, country) : t.metaDesc(cityLoc, country);
+    const description = windowVariantDescription(variant, lang, r.city, vs ? vs.metaDesc[variant!](cityLoc, country) : t.metaDesc(cityLoc, country));
     const path = cityPath(r.city);
     const canonical = `${SITE_URL}/${lang}${path}${variant ? `/${variant}` : ""}`;
     const robots = primaryCityRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon, r.city.timezone)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
@@ -124,7 +125,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const path = cityPath(fb);
     const canonical = `${SITE_URL}/${lang}${path}${variant ? `/${variant}` : ""}`;
     const title = vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc);
-    const description = vs ? vs.metaDesc[variant!](cityLoc, country) : t.metaDesc(cityLoc, country);
+    const description = windowVariantDescription(variant, lang, fb, vs ? vs.metaDesc[variant!](cityLoc, country) : t.metaDesc(cityLoc, country));
     const robots = primaryCityRobots(fb, hasForecastData(await getForecastCached(fb.lat, fb.lon, fb.timezone)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
     const indexable = !robots;
     return {

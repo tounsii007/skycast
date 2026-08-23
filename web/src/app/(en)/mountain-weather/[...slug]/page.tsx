@@ -13,6 +13,7 @@ import { pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
+import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { MountainWeather } from "@/components/seo/MountainWeather";
 
 export const revalidate = 1800;
@@ -35,7 +36,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // has to match it, or the SERP row stays as ambiguous as the page used to be.
   const cityTitle = cityLabelWithRegion(city.name, city, "en");
   const title = ps("en", "mountain.metaTitle", { city: cityTitle });
-  const description = ps("en", "mountain.metaDesc", { city: city.name, country });
+  // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
+  // snippet stops being one template sentence repeated across every city in it.
+  const description = cityVerticalDescription("mountain", "en", city, ps("en", "mountain.metaDesc", { city: city.name, country }));
   const path = cityPath(city).replace("/weather/", "/mountain-weather/");
   const canonical = `${SITE_URL}${path}`;
   const data = await getMountainCached(city.lat, city.lon);

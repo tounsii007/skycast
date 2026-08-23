@@ -14,6 +14,7 @@ import { skiStrings, hasSkiLocale } from "@/lib/seo/ski-i18n";
 import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
 import { localizedBlurb } from "@/lib/seo/blurb-i18n";
 import { skiDescOverride } from "@/lib/seo/ski-desc-overrides";
+import { composeMetaDesc } from "@/lib/seo/meta-description";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { trailLd, faqLd, geoPlaceLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -45,16 +46,6 @@ function skiSeasonWindow(lat: number): { from: number; to: number } {
   return lat >= 0 ? { from: 12, to: 3 } : { from: 6, to: 9 };
 }
 
-/** Keep a meta description within Google's ~160-char snippet window so the front-loaded blurb +
- *  place name never get clipped mid-word. Word-boundary trim for space scripts, hard-cut for CJK. */
-function clampMeta(s: string, max = 160): string {
-  if (s.length <= max) return s;
-  const slice = s.slice(0, max - 1);
-  const lastSpace = slice.lastIndexOf(" ");
-  const cut = lastSpace > max * 0.6 ? slice.slice(0, lastSpace) : slice;
-  return `${cut.replace(/[\s,;:.–—-]+$/u, "")}…`;
-}
-
 export async function skiMetadata(slug: string, lang: string): Promise<Metadata> {
   const t = skiStrings(lang);
   const r = resolveSki(slug);
@@ -64,11 +55,14 @@ export async function skiMetadata(slug: string, lang: string): Promise<Metadata>
   // index (self-heals on the next revalidation). Reuses the SAME getSnowCached the render
   // awaits (React-cache shared per request → no extra upstream fetch).
   const snowAvailable = hasSnowData(await getSnowCached(r.lat, r.lon));
-  const title = t("metaTitle", { name: localizedCity(r.name, lang) });
-  const baseDesc = t("metaDesc", { name: localizedCity(r.name, lang), country: localizedCountry(r.countryCode, lang, r.country) });
+  const metaName = localizedCity(r.name, lang);
+  const title = t("metaTitle", { name: metaName });
+  const baseDesc = t("metaDesc", { name: metaName, country: localizedCountry(r.countryCode, lang, r.country) });
   // Prepend the curated per-resort characterisation so every resort's meta description carries a
-  // unique lead fragment (the blurb is a language-neutral placeholder value, same in all langs).
-  const description = clampMeta(r.blurb ? `${localizedBlurb(r.blurb, lang)} — ${baseDesc}` : baseDesc);
+  // unique lead fragment. Same precedence as the body lead (below): the hand-written sentence
+  // wins over the two-word blurb, which is a language-neutral placeholder identical in all langs.
+  // The snippet a searcher reads and the sentence under the H1 are then the same sentence.
+  const description = composeMetaDesc(skiDescOverride(slug, lang, metaName) ?? (r.blurb ? localizedBlurb(r.blurb, lang) : undefined), baseDesc);
   const translated = lang !== "en" && hasSkiLocale(lang);
   const enPath = `/ski-weather/${curatedSlug(r.name)}`;
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;

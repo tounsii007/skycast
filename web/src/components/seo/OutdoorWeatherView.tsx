@@ -26,6 +26,7 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
+import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 
 const scoreColor = (s: number) => (s >= 80 ? ACCENTS.good : s >= 60 ? ACCENTS.mod : s >= 40 ? ACCENTS.warn : ACCENTS.bad);
 // Daily cloud proxy from the WMO code (the daily payload carries no cloud-cover).
@@ -41,7 +42,9 @@ export async function outdoorWeatherMetadata(slug: string[], lang: PageLang): Pr
   const country = localizedCountry(r.city.countryCode, lang, countryName(r.city.countryCode));
   const city = localizedCity(r.city.name, lang);
   const title = p("outdoor.metaTitle", { city });
-  const description = p("outdoor.metaDesc", { city, country });
+  // Lead with the same evergreen, per-city paragraph the body opens with, so this view's snippet
+  // stops being one template sentence repeated across every city in it.
+  const description = cityVerticalDescription("outdoor", lang, r.city, p("outdoor.metaDesc", { city, country }));
   const enPath = cityPath(r.city).replace("/weather/", "/outdoor-weather/");
   const translated = lang !== "en" && hasOutdoorLocale(lang);
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;

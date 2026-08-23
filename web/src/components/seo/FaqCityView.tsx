@@ -20,6 +20,7 @@ import { AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
+import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 
 export async function faqCityMetadata(slug: string[], lang: PageLang): Promise<Metadata> {
   const r = await resolveCityLooseAny(slug);
@@ -34,7 +35,9 @@ export async function faqCityMetadata(slug: string[], lang: PageLang): Promise<M
   const fc = await getForecastCached(r.city.lat, r.city.lon, r.city.timezone);
   const robots = cityDataRobotsLang(r.city, hasForecastData(fc), lang);
   const title = s("metaTitle", { city: cityLoc });
-  const description = s("metaDesc", { city: cityLoc, country });
+  // Lead with the same evergreen, per-city paragraph the body opens with, so this view's snippet
+  // stops being one template sentence repeated across every city in it.
+  const description = cityVerticalDescription("faq", lang, r.city, s("metaDesc", { city: cityLoc, country }));
   return {
     robots,
     title,

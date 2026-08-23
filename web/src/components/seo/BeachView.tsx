@@ -16,6 +16,7 @@ import { beachStrings, hasBeachLocale } from "@/lib/seo/beach-i18n";
 import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
 import { localizedBlurb } from "@/lib/seo/blurb-i18n";
 import { beachDescOverride } from "@/lib/seo/beach-desc-overrides";
+import { composeMetaDesc } from "@/lib/seo/meta-description";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { trailLd, faqLd, geoPlaceLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
@@ -55,17 +56,6 @@ function seasonWindow(lat: number): { year: boolean; from: number; to: number } 
   return north ? { year: false, from: 6, to: 9 } : { year: false, from: 12, to: 3 };
 }
 
-/** Keep a meta description within Google's ~160-char snippet window so the front-loaded
- *  blurb + place name never get clipped mid-word. Trims at a word boundary for space-using
- *  scripts, hard-cuts for CJK (no spaces), and appends an ellipsis. Language-neutral. */
-function clampMeta(s: string, max = 160): string {
-  if (s.length <= max) return s;
-  const slice = s.slice(0, max - 1);
-  const lastSpace = slice.lastIndexOf(" ");
-  const cut = lastSpace > max * 0.6 ? slice.slice(0, lastSpace) : slice;
-  return `${cut.replace(/[\s,;:.–—-]+$/u, "")}…`;
-}
-
 export async function beachMetadata(slug: string, lang: string): Promise<Metadata> {
   const t = beachStrings(lang);
   const r = resolveBeach(slug);
@@ -75,11 +65,14 @@ export async function beachMetadata(slug: string, lang: string): Promise<Metadat
   // index (self-heals on the next revalidation). Reuses the SAME getForecastCached the render
   // awaits (React-cache shared per request → no extra upstream fetch).
   const fcAvailable = hasForecastData(await getForecastCached(r.lat, r.lon, await timezoneForCoords(r.lat, r.lon)));
-  const title = t("metaTitle", { name: localizedCity(r.name, lang) });
-  const baseDesc = t("metaDesc", { name: localizedCity(r.name, lang), country: localizedCountry(r.countryCode, lang, r.country) });
+  const metaName = localizedCity(r.name, lang);
+  const title = t("metaTitle", { name: metaName });
+  const baseDesc = t("metaDesc", { name: metaName, country: localizedCountry(r.countryCode, lang, r.country) });
   // Prepend the curated per-beach characterisation so every beach's meta description carries a
-  // unique lead fragment (the blurb is a language-neutral placeholder value, same in all langs).
-  const description = clampMeta(r.blurb ? `${localizedBlurb(r.blurb, lang)} — ${baseDesc}` : baseDesc);
+  // unique lead fragment. Same precedence as the body lead (below): the hand-written sentence
+  // wins over the two-word blurb, which is a language-neutral placeholder identical in all langs.
+  // The snippet a searcher reads and the sentence under the H1 are then the same sentence.
+  const description = composeMetaDesc(beachDescOverride(slug, lang, metaName) ?? (r.blurb ? localizedBlurb(r.blurb, lang) : undefined), baseDesc);
   const translated = lang !== "en" && hasBeachLocale(lang);
   const enPath = `/beach-weather/${curatedSlug(r.name)}`;
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;

@@ -27,6 +27,7 @@ import { resolveSurfSpot, nearbySurfSpots, type SurfSpot } from "@/lib/seo/surf-
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { localizedSurfBlurb } from "@/lib/seo/surfspot-blurbs";
 import { surfDescOverride } from "@/lib/seo/surf-desc-overrides";
+import { composeMetaDesc } from "@/lib/seo/meta-description";
 import { slugify } from "@/lib/slug";
 import { compass, fmtNum } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
@@ -499,7 +500,14 @@ export async function surfSpotMetadata(slug: string, lang: PageLang) {
   if (!spot) return { title: "Surf spot not found" };
   const country = localizedCountry(spot.countryCode, lang, countryName(spot.countryCode));
   const title = ps(lang, "surfspot.metaTitle", { spot: spot.name });
-  const description = ps(lang, "surfspot.metaDesc", { spot: spot.name, country });
+  // The template alone was one sentence shared by all 308 breaks, with only the spot and the
+  // country swapped. Same precedence as the body's "About the break" lead: the hand-written
+  // sentence where one exists, otherwise the break's own hook — so every break opens on its own
+  // words, not just the flagships.
+  // Break names stay unlocalized here for the same reason as in the body — they are proper nouns.
+  const baseDesc = ps(lang, "surfspot.metaDesc", { spot: spot.name, country });
+  const lead = surfDescOverride(slug, lang, spot.name) ?? localizedSurfBlurb(spot.blurb, lang);
+  const description = composeMetaDesc(lead, baseDesc);
   const data = await getSurfCached(spot.lat, spot.lon);
   const noindex = !data || !hasSurfData(data);
   const translated = lang !== "en" && hasSurfSpotLocale(lang);

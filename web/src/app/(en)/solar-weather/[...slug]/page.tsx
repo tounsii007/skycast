@@ -13,6 +13,7 @@ import { pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
+import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { SolarWeather } from "@/components/seo/SolarWeather";
 
 export const revalidate = 1800;
@@ -35,7 +36,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // has to match it, or the SERP row stays as ambiguous as the page used to be.
   const cityTitle = cityLabelWithRegion(city.name, city, "en");
   const title = ps("en", "solar.metaTitle", { city: cityTitle });
-  const description = ps("en", "solar.metaDesc", { city: city.name, country });
+  // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
+  // snippet stops being one template sentence repeated across every city in it.
+  const description = cityVerticalDescription("solar", "en", city, ps("en", "solar.metaDesc", { city: city.name, country }));
   const path = cityPath(city).replace("/weather/", "/solar-weather/");
   const canonical = `${SITE_URL}${path}`;
   // Shared per-request fetch (see solar-cached): the same probe the render uses, so a
