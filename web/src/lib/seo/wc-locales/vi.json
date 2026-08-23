@@ -167,6 +167,14 @@
     "leadCity": "Belarus lạnh nhất ở {city} vào lúc này — {value} °C. Nằm sâu trong lục địa, đất nước này lạnh dần từ vùng hồ phương bắc xuôi theo lưu vực sông Dnepr tới đầm lầy Pripyat của vùng Polesia, và dải cao Belarus nâng phần trung tâm lên cao hơn, lạnh hơn nữa. {count} thành phố được xếp hạng, và mỗi giờ lại có một lần sắp mới.",
     "leadEmpty": "Ở Belarus, nơi nào đang giữ mức nhiệt thấp nhất cả nước trong giờ này? Khi những quan trắc đầu tiên về, bảng này sẽ xếp Minsk, Vitebsk, Gomel, Mogilev và Brest, với số đo sâu nhất ở trên cùng."
   },
+  "cold-snap-bolivia": {
+    "title": "Rét trên altiplano ở Bolivia — Nhiệt độ trực tiếp",
+    "label": "Bolivia",
+    "metaTitle": "Đợt rét ở Bolivia — nơi nhiệt kế xuống thấp nhất",
+    "metaDesc": "Bảng xếp hạng nhiệt độ trực tiếp của Bolivia: đêm quang mây trên cao nguyên và gió surazo thổi ngược lên từ Chaco quyết định ai lạnh nhất, liệt kê lại mỗi giờ.",
+    "leadCity": "Bảng rét của Bolivia đang do {city} dẫn đầu, với {value} °C. Cái lạnh ở đây là chuyện độ cao chứ không phải mùa đông theo kiểu châu Âu: cao nguyên altiplano trả lại hết nhiệt chỉ vài giờ sau hoàng hôn, và khi gió surazo đẩy lên phía bắc thì cái rét chạm cả vùng Chaco lẫn đồng bằng llanos. {count} thành phố lạnh nhất được xếp lại khi có số liệu mới.",
+    "leadEmpty": "Cái lạnh của Bolivia nằm trên cao và ập đến rất nhanh sau khi trời tối. Ngay khi có quan trắc, trang này sẽ đặt Oruro, Cochabamba, Santa Cruz de la Sierra, Trinidad, Yacuiba và nhiều nơi khác theo thứ tự nhiệt độ, lạnh nhất trước."
+  },
   "cold-snap-canada": {
     "title": "Đợt rét ở Canada — Nhiệt độ trực tiếp",
     "label": "Canada",
@@ -303,6 +311,14 @@
     "leadCity": "Đợt khô hạn dài nhất Hoa Kỳ lúc này là ở {city}, đã {value} ngày kể từ trận mưa gần nhất. Từ vùng Tây Nam khô cằn tới Đồng bằng phía nam, bảng xếp hạng trực tiếp này liệt kê {count} thành phố lâu nhất chưa có mưa, cập nhật mỗi giờ.",
     "leadEmpty": "Nơi nào ở Hoa Kỳ lâu nhất chưa có mưa — vùng Tây Nam hay California? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Phoenix, Las Vegas, Los Angeles, El Paso và nhiều nơi khác theo số ngày không mưa."
   },
+  "dust-storm-sudan": {
+    "title": "Bão bụi haboob ở Sudan — Theo dõi trực tiếp",
+    "label": "Sudan",
+    "metaTitle": "Bụi haboob trên Sudan — nồng độ cao nhất lúc này",
+    "metaDesc": "Bụi ở Sudan là chuyện của mùa hè chứ không phải mùa đông: bảng xếp hạng trực tiếp này cho thấy nơi nồng độ bụi sa mạc cao nhất trong mùa haboob, cập nhật mỗi giờ.",
+    "leadCity": "Bụi sa mạc dày nhất Sudan đang treo trên {city}, ở mức {value} µg/m³. Đây là thời tiết haboob: từ tháng 5 đến tháng 9, một bức tường cát chạy trước các cơn giông mùa hè, bốc lên từ sa mạc Bayuda và những đụn cát qoz ở Kordofan, và ánh ngày chuyển màu cam trong một hai giờ. {count} thành phố, cập nhật vào mỗi đầu giờ.",
+    "leadEmpty": "Không có gì để xếp hạng cho tới khi những giá trị bụi đầu tiên về. Khi đó, Khartoum, Omdurman, Port Sudan, El Fasher và Nyala sẽ xếp hàng theo lượng cát sa mạc đang lơ lửng trên đầu mỗi nơi."
+  },
   "feels-like-egypt": {
     "title": "Cái nóng cảm nhận ở Ai Cập — Bảng xếp hạng trực tiếp",
     "label": "Ai Cập",
@@ -318,6 +334,14 @@
     "metaDesc": "Bảng xếp hạng nhiệt độ cảm nhận trực tiếp của Hy Lạp: nơi nhiệt độ cảm nhận cao nhất ngay lúc này, từ các đồng bằng nội địa tới các đảo, cập nhật mỗi giờ.",
     "leadCity": "Hy Lạp oi nóng nhất ngay bây giờ ở {city}, với nhiệt độ cảm nhận {value} °C. Nơi nắng nóng và độ ẩm cộng hưởng, bảng xếp hạng trực tiếp này liệt kê {count} nơi có cảm giác nóng nhất, cập nhật mỗi giờ.",
     "leadEmpty": "Hy Lạp đang oi nóng nhất nơi đâu — các đồng bằng nội địa hay các đảo? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Athens, Thessaloniki, Larissa, Heraklion và nhiều nơi khác theo nhiệt độ cảm nhận."
+  },
+  "feels-like-israel": {
+    "title": "Nhiệt độ cảm nhận ở Israel — Bảng xếp hạng trực tiếp",
+    "label": "Israel",
+    "metaTitle": "Cái nóng cảm nhận ở Israel — nơi oi nồm nhất trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt độ cảm nhận của Israel, cho thấy không khí ẩm Địa Trung Hải trên đồng bằng ven biển khiến buổi chiều nóng hơn con số trên nhiệt kế.",
+    "leadCity": "Với {value} °C, {city} mang nhiệt độ cảm nhận cao nhất Israel — con số gộp cả độ ẩm vào cái nóng. Dọc đồng bằng ven biển, không khí ẩm từ Địa Trung Hải khiến mồ hôi khó bay hơi, nên Tel Aviv và Haifa thường thấy nặng nề hơn các thị trấn khô hơn trong đất liền. Cả {count} thành phố được sắp lại mỗi giờ.",
+    "leadEmpty": "Độ ẩm quyết định cảm giác thực sự ở vùng ven biển. Khi những số liệu đầu tiên về, trang này sẽ xếp Ashdod, Netanya, Ashkelon, Herzliya và Nahariya theo nhiệt độ cảm nhận, cao nhất lên trước, với thứ tự vẽ lại mỗi giờ."
   },
   "feels-like-italy": {
     "title": "Cái nóng cảm nhận ở Ý — Bảng xếp hạng trực tiếp",
@@ -439,6 +463,30 @@
     "leadCity": "Sương giá nặng nhất Vương quốc Anh đêm nay là ở {city}, nơi nhiệt độ thấp xuống {value} °C. Từ các thung lũng Scotland dễ đọng sương giá tới những lòng chảo nội địa khuất gió, bảng xếp hạng trực tiếp này liệt kê {count} nơi có đêm lạnh nhất, cập nhật mỗi giờ.",
     "leadEmpty": "Sương giá ở Anh đang nặng nhất đêm nay nơi đâu — các thung lũng Scotland hay vùng nội địa Anh? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Aviemore, Braemar, Shawbury, Benson và nhiều nơi khác theo nhiệt độ thấp ban đêm."
   },
+  "harmattan-dust-ghana": {
+    "title": "Harmattan ở Ghana — Bảng xếp hạng bụi trực tiếp",
+    "label": "Ghana",
+    "metaTitle": "Harmattan ở Ghana — nơi bụi đậm đặc nhất",
+    "metaDesc": "Bảng xếp hạng bụi harmattan của Ghana, khi lớp mù tháng 12 vươn từ đồng cỏ phía bắc xuống tận bờ biển, với một lần sắp lại mỗi giờ.",
+    "leadCity": "{city} đang mang lượng bụi nặng nhất Ghana lúc này — {value} µg/m³. Mỗi tháng 12, gió harmattan đẩy về phía nam từ sa mạc, làm xám bầu trời trên Tamale và Kumasi rồi ra tới bờ biển Accra, trôi tiếp qua vịnh Benin. {count} thành phố được xếp hạng ở đây, tính lại mỗi giờ.",
+    "leadEmpty": "Lớp mù harmattan hôm nay đã đẩy tới tận bờ biển chưa? Ngay khi mô hình bụi báo về, bảng xếp hạng trực tiếp này sẽ sắp Tamale, Kumasi, Accra và Cape Coast theo nồng độ bụi sa mạc."
+  },
+  "harmattan-dust-nigeria": {
+    "title": "Bụi harmattan ở Nigeria — Theo dõi trực tiếp",
+    "label": "Nigeria",
+    "metaTitle": "Bụi harmattan ở Nigeria — nơi mù bụi dày đặc nhất",
+    "metaDesc": "Bảng xếp hạng bụi sa mạc cho miền bắc Nigeria mùa harmattan: nơi lớp mù Sahara treo dày nhất từ tháng 12 đến tháng 2, cập nhật mỗi giờ.",
+    "leadCity": "Ngay lúc này, bụi harmattan dày nhất Nigeria đang phủ trên {city}, ở mức {value} µg/m³. Bị cuốn về phía nam từ sa mạc Sahara trong khoảng tháng 12 đến tháng 2, lớp mù này có thể làm mờ mặt trời nhiều ngày liền trên Katsina, lưu vực hồ Chad và cao nguyên Jos. Bảng trực tiếp này xếp {count} thành phố theo lượng bụi, từng giờ một.",
+    "leadEmpty": "Gió harmattan có thể giữ cả miền bắc Nigeria dưới bầu trời xám suốt nhiều ngày liền. Khi kết quả mô hình về, trang này sẽ sắp Kano, Maiduguri, Jos và Zaria theo lượng bụi sa mạc Sahara trong không khí."
+  },
+  "harmattan-dust-senegal": {
+    "title": "Harmattan trên Senegal — Bảng xếp hạng bụi trực tiếp",
+    "label": "Senegal",
+    "metaTitle": "Mù harmattan trên Senegal — nơi bụi dày nhất",
+    "metaDesc": "Mức bụi sa mạc ở Senegal theo từng thành phố: lớp mù harmattan mùa đông đang dày đến đâu vào lúc này và những nơi nào nằm dưới nó, cập nhật mỗi giờ.",
+    "leadCity": "Ở mức {value} µg/m³, {city} đang nằm dưới lớp bụi harmattan dày nhất Senegal. Từ tháng 12 đến tháng 2, ngọn gió đông bắc khô này kéo cát mịn khỏi tây Sahara và các biển cát Mauritania, làm trắng đục bầu trời trên Louga và vùng Djoloff nhiều ngày liền. {count} thành phố, với số liệu mới mỗi giờ.",
+    "leadEmpty": "Chưa có số liệu bụi nào về. Khi có, trang này sẽ xếp Dakar, Thiès, Saint-Louis, Diourbel và Touba theo lượng cát Sahara mà gió harmattan đang giữ lơ lửng trên đầu mỗi nơi."
+  },
   "heatwave-afghanistan": {
     "title": "Nắng nóng ở Afghanistan — Bảng xếp hạng nhiệt độ trực tiếp",
     "label": "Afghanistan",
@@ -462,6 +510,14 @@
     "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Algeria: các thành phố nóng nhất từ bờ Địa Trung Hải, qua các cao nguyên tới miền nam Sahara, sắp theo nhiệt độ và cập nhật mỗi giờ.",
     "leadCity": "Nóng nhất Algeria lúc này là {city} với {value} °C. Từ bờ Địa Trung Hải, băng qua các cao nguyên tới miền nam Sahara, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Algeria đang nóng nhất ở đâu — vùng ven biển hay miền nam Sahara? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Algiers, Oran, Constantine, Ouargla và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-angola": {
+    "title": "Nắng nóng ở Angola — Nhiệt độ trực tiếp",
+    "label": "Angola",
+    "metaTitle": "Nắng nóng ở Angola — bờ biển mù sương, nội địa nóng bỏng",
+    "metaDesc": "Các thành phố lớn nhất Angola xếp theo nhiệt độ hiện tại, cho thấy cái nóng trong ngày đang ở miền bắc, phía đông vùng Lundas hay xuôi về phía sông Cunene.",
+    "leadCity": "Nơi dòng hải lưu lạnh Benguela buông tay, Angola nóng lên rất nhanh: {city} đang ở {value} °C, dẫn trước mọi thành phố khác ở đây. Dải bờ Namibe và Lobito vẫn giữ sương mù cacimbo trong khi các vùng thấp bên trong cao nguyên planalto leo dốc nhiệt độ, và bảng {count} thành phố này được làm mới mỗi giờ.",
+    "leadEmpty": "Nơi nóng nhất Angola nằm dọc hạ lưu sông Cuanza hay ngoài phía đông về phía Moxico? Luanda, Huambo, Malanje, Saurimo và Menongue sẽ vào đúng thứ tự ở đây ngay khi những giá trị đầu tiên về."
   },
   "heatwave-argentina": {
     "title": "Nắng nóng ở Argentina — Nhiệt độ trực tiếp",
@@ -559,6 +615,14 @@
     "leadCity": "Nơi nóng nhất Trung Quốc hiện giờ là {city} với {value} °C. Từ các 'thành phố lò lửa' ở lưu vực Trường Giang tới vùng trũng Turpan ở Tân Cương, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Trung Quốc đang nóng nhất ở đâu — lưu vực Trường Giang hay sa mạc Tân Cương? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Trùng Khánh, Vũ Hán, Tây An, Turpan và nhiều nơi khác theo nhiệt độ."
   },
+  "heatwave-colombia": {
+    "title": "Nắng nóng ở Colombia — Nhiệt độ trực tiếp",
+    "label": "Colombia",
+    "metaTitle": "Nắng nóng ở Colombia — xếp hạng thành phố nóng nhất",
+    "metaDesc": "Bảng xếp hạng nhiệt độ trực tiếp của các thành phố lớn nhất Colombia, sắp nóng nhất lên đầu để thấy ngay mức cực đoan thật sự trong ngày, theo dõi từng giờ.",
+    "leadCity": "Colombia không có nơi nào nóng hơn {city} vào giờ này, với không khí ở {value} °C. Cái nóng ở đây thuộc về đồng bằng Caribe và thung lũng sông Magdalena, từ La Guajira xuống tới sa mạc Tatacoa, chứ không phải các thành phố mát trên dãy Đông Andes. {count} thành phố nóng nhất được sắp lại mỗi giờ.",
+    "leadEmpty": "Trước khi những số liệu đầu tiên về thì chưa có gì được xếp hạng. Không khí nóng nhất Colombia tụ ở các vùng thấp Cesar và Sinú chứ không phải trên cao nguyên, nên hãy để mắt tới Barranquilla, Santa Marta, Valledupar, Montería và Neiva."
+  },
   "heatwave-croatia": {
     "title": "Nắng nóng ở Croatia — Nhiệt độ trực tiếp",
     "label": "Croatia",
@@ -566,6 +630,14 @@
     "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Croatia: các thành phố nóng nhất từ đồng bằng Pannonia vùng Slavonia tới bờ biển Dalmatia, sắp theo nhiệt độ và cập nhật mỗi giờ.",
     "leadCity": "Nơi nóng nhất Croatia hiện giờ là {city} với {value} °C. Từ đồng bằng Pannonia vùng Slavonia tới bờ biển Dalmatia, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Croatia đang nóng nhất ở đâu — vùng nội địa Slavonia hay bờ biển Dalmatia? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Zagreb, Split, Osijek và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-cuba": {
+    "title": "Nắng nóng ở Cuba — Nhiệt độ các thành phố trực tiếp",
+    "label": "Cuba",
+    "metaTitle": "Nắng nóng ở Cuba — nơi nào đang nóng nhất đảo quốc",
+    "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Cuba: đồng bằng Camagüey và lòng chảo Guantánamo khô hạn thường giữ số đo cao nhất trong ngày, và bảng dựng lại mỗi giờ.",
+    "leadCity": "Gió biển làm mát các bờ Cuba suốt buổi chiều trong khi vùng nội địa từ từ nung lên, và vào giờ này chính {city} đang giữ số đo cao nhất, {value} °C. Cái nóng hình thành trước tiên trên thung lũng sông Cauto và các đồng bằng thấp miền trung. {count} thành phố nóng nhất được liệt kê ở đây, sắp lại mỗi giờ.",
+    "leadEmpty": "Mức cao nhất trong ngày của Cuba thường xuất hiện trong nội địa hoặc trên bờ nam khuất gió chứ không phải bờ bắc đón gió. Havana, Holguín, Las Tunas và Bayamo được xếp ở đây theo nhiệt độ không khí, nóng nhất trước, với thứ tự đặt lại mỗi giờ."
   },
   "heatwave-cyprus": {
     "title": "Nắng nóng ở Síp — Nhiệt độ trực tiếp",
@@ -591,6 +663,14 @@
     "leadCity": "Nơi ấm nhất Đan Mạch lúc này là {city} với {value} °C. Từ bán đảo Jutland, qua đảo Funen tới Zealand, bảng xếp hạng trực tiếp này liệt kê {count} thành phố ấm nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Đan Mạch đang ấm nhất ở đâu — Jutland hay Zealand? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Copenhagen, Aarhus, Odense, Aalborg và nhiều nơi khác theo nhiệt độ."
   },
+  "heatwave-dominican-republic": {
+    "title": "Nắng nóng ở Cộng hòa Dominica — Xếp hạng trực tiếp",
+    "label": "Cộng hòa Dominica",
+    "metaTitle": "Nắng nóng ở Cộng hòa Dominica — thành phố nóng nhất",
+    "metaDesc": "Cái nóng của Cộng hòa Dominica đang tập trung ở đâu ngay lúc này: các thung lũng khuất gió trong đất liền thường thắng vùng ven biển lộng gió, thứ tự tính lại mỗi giờ.",
+    "leadCity": "Thung lũng Cibao khuất gió và lòng chảo bán khô hạn Hoya de Enriquillo — vùng trũng quanh hồ Enriquillo nằm dưới mực nước biển — là nơi cái nóng dồn lại, và ngay lúc này {city} dẫn đầu Cộng hòa Dominica với {value} °C. {count} thành phố nóng nhất được xếp hạng ở đây, cập nhật mỗi giờ.",
+    "leadEmpty": "Cái nóng trong đất liền và gió biển hiếm khi đồng thuận ở Cộng hòa Dominica. Khi những số liệu đầu tiên về, bảng bên dưới sẽ được lấp đầy bằng Santiago, San Francisco de Macorís, San Juan de la Maguana và Barahona, nóng nhất trước."
+  },
   "heatwave-egypt": {
     "title": "Nắng nóng ở Ai Cập — Nhiệt độ trực tiếp",
     "label": "Ai Cập",
@@ -599,6 +679,14 @@
     "leadCity": "Nơi nóng nhất Ai Cập ngay bây giờ là {city} với {value} °C. Dọc sông Nile và khắp vùng sa mạc bao quanh, từ Cairo xuống tới Aswan, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Ai Cập đang nóng nhất ở đâu — đồng bằng sông Nile hay sa mạc phía nam? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Cairo, Giza, Luxor, Aswan và nhiều nơi khác theo nhiệt độ."
   },
+  "heatwave-ethiopia": {
+    "title": "Nắng nóng ở Ethiopia — Nhiệt độ trực tiếp",
+    "label": "Ethiopia",
+    "metaTitle": "Nắng nóng ở Ethiopia — các thành phố vùng thấp nóng nhất",
+    "metaDesc": "Cái nóng của Ethiopia là chuyện của vùng thấp, và bảng xếp hạng này theo nó xuống khỏi vách cao nguyên vào đồng bằng Afar và Ogaden, từng thành phố một, cập nhật mỗi giờ.",
+    "leadCity": "{city} đứng đầu bảng nhiệt của Ethiopia với {value} °C. Hơi nóng ở đây thuộc về vùng đất thấp chứ không phải cao nguyên — vùng trũng Danakil ở Afar, thung lũng sông Awash và đồng bằng Ogaden phía đông vách núi — và cả {count} thành phố trong bảng đều được giữ mới từng giờ.",
+    "leadEmpty": "Không khí nóng nhất Ethiopia hiếm khi đọng lại trên cao nguyên; nó tụ ở các vùng thấp Afar và Somali. Khi có số liệu, bảng xếp hạng này sẽ sắp Dire Dawa, Gode, Jijiga, Semera và Arba Minch theo nhiệt độ."
+  },
   "heatwave-france": {
     "title": "Nắng nóng ở Pháp — Nhiệt độ trực tiếp",
     "label": "Pháp",
@@ -606,6 +694,14 @@
     "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Pháp: các thành phố nóng nhất từ thung lũng sông Rhône tới miền nam Địa Trung Hải và vùng tây nam, sắp theo nhiệt độ và cập nhật mỗi giờ.",
     "leadCity": "Nơi nóng nhất nước Pháp hiện giờ là {city} với {value} °C. Từ thung lũng sông Rhône tới miền nam Địa Trung Hải và đồng bằng tây nam, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Nước Pháp đang nóng nhất ở đâu — thung lũng sông Rhône hay miền nam Địa Trung Hải? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Paris, Marseille, Lyon, Toulouse và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-ghana": {
+    "title": "Nắng nóng ở Ghana — Bảng xếp hạng nhiệt trực tiếp",
+    "label": "Ghana",
+    "metaTitle": "Nắng nóng ở Ghana — nhiệt độ trực tiếp từng thành phố",
+    "metaDesc": "Bảng nhiệt độ trực tiếp của Ghana, nơi cái nóng gắt nhất thường đọng lại trên thảo nguyên phía trên sông Volta Trắng, và thứ tự được dựng lại mỗi giờ.",
+    "leadCity": "Thảo nguyên trống trải của Upper East và Upper West nóng lên nhanh nhất, và lúc này {city} dẫn đầu cả nước với {value} °C. Vành đai rừng và bờ hồ Volta thì giữ lại được một hai độ. Bảng trực tiếp này xếp {count} thành phố nóng nhất Ghana và sắp lại vào mỗi đầu giờ.",
+    "leadEmpty": "Ghana nóng gắt hơn ở thảo nguyên phía bắc hay sâu trong đất liền sau vành đai rừng? Ngay khi có số liệu, bảng trực tiếp này sẽ sắp Bolgatanga, Wa, Sunyani và Techiman theo nhiệt độ hiện tại."
   },
   "heatwave-greece": {
     "title": "Nắng nóng ở Hy Lạp — Nhiệt độ trực tiếp",
@@ -671,6 +767,14 @@
     "leadCity": "Nơi ấm nhất Ireland hiện giờ là {city} với {value} °C. Từ vùng trung du khuất gió tới đông nam nhiều nắng hơn, bảng xếp hạng trực tiếp này liệt kê {count} thành phố ấm nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Ireland đang ấm nhất ở đâu — vùng trung du hay đông nam? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Dublin, Cork, Limerick, Kilkenny và nhiều nơi khác theo nhiệt độ."
   },
+  "heatwave-israel": {
+    "title": "Nắng nóng ở Israel — Nhiệt độ trực tiếp",
+    "label": "Israel",
+    "metaTitle": "Nắng nóng ở Israel — gió sharav và đáy thung lũng",
+    "metaDesc": "Bảng xếp hạng nhiệt độ trực tiếp của Israel, đi theo cái nóng đọng lại ở thung lũng Jordan, lòng chảo Biển Chết và vùng Arava, cập nhật mỗi giờ.",
+    "leadCity": "Đáy thung lũng tách giãn luôn giữ cái nóng trước tiên — thung lũng Jordan, lòng chảo Biển Chết và vùng Arava — và giờ này không đâu ở Israel nóng bằng {city} với {value} °C. Khi một trận gió sharav thổi lên, cái nóng ấy lan về phía tây qua các dãy đồi. Bảng xếp hạng trực tiếp này gồm {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
+    "leadEmpty": "Vùng Arava và thung lũng Jordan thay nhau giữ mức cao nhất trong ngày, với bắc Negev bám sát ngay sau — nơi nào đang giữ? Khi có quan trắc, bảng này sẽ xếp Eilat, Tiberias, Beit She'an và Beersheba theo nhiệt độ không khí."
+  },
   "heatwave-italy": {
     "title": "Nắng nóng ở Ý — Nhiệt độ trực tiếp",
     "label": "Ý",
@@ -678,6 +782,14 @@
     "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Ý: các thành phố nóng nhất từ đồng bằng sông Po xuống tận Sicilia và Sardegna, sắp theo nhiệt độ và cập nhật mỗi giờ.",
     "leadCity": "Nơi nóng nhất nước Ý hiện giờ là {city} với {value} °C. Từ đồng bằng sông Po oi ả xuống tận Sicilia và Sardegna, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Nước Ý đang nóng nhất ở đâu — đồng bằng sông Po hay các đảo miền nam? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Roma, Milano, Napoli, Palermo và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-ivory-coast": {
+    "title": "Nắng nóng ở Bờ Biển Ngà — Xếp hạng thành phố trực tiếp",
+    "label": "Bờ Biển Ngà",
+    "metaTitle": "Nắng nóng Bờ Biển Ngà — thành phố nóng nhất trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt trực tiếp cho các thành phố lớn nhất Bờ Biển Ngà, sắp theo nhiệt độ không khí hiện tại và đảo lại mỗi giờ để thấy nơi nào ngày oi bức nhất.",
+    "leadCity": "Số đo ấm nhất của Bờ Biển Ngà thuộc về {city}, {value} °C. Nhiệt độ lên cao nhất vào những tháng khô trước các trận mưa đầu mùa, khi thảo nguyên bên kia sông Comoé và Bandama vượt xa vành đai rừng phía nam, còn gió biển từ vịnh Guinea kìm dải bờ đầm phá lại. {count} thành phố, xếp lại mỗi giờ.",
+    "leadEmpty": "Miền bắc Bờ Biển Ngà nóng hơn vùng ven biển, và bảng xếp hạng này cho thấy khoảng cách đó. Khi có số liệu, nó sẽ sắp Korhogo, Ferkessédougou, Bouaké, Odienné và Bondoukou theo nhiệt độ."
   },
   "heatwave-japan": {
     "title": "Nắng nóng ở Nhật Bản — Nhiệt độ trực tiếp",
@@ -687,6 +799,22 @@
     "leadCity": "Nơi nóng nhất Nhật Bản hiện giờ là {city} với {value} °C. Từ các lòng chảo nội địa oi bức của Honshu tới đồng bằng Kanto, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Nhật Bản đang nóng nhất ở đâu — các lòng chảo nội địa hay đồng bằng Kanto? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Tokyo, Osaka, Nagoya, Kumagaya và nhiều nơi khác theo nhiệt độ."
   },
+  "heatwave-jordan": {
+    "title": "Nắng nóng ở Jordan — Bảng xếp hạng nhiệt trực tiếp",
+    "label": "Jordan",
+    "metaTitle": "Nắng nóng ở Jordan — từ thung lũng tách giãn tới Badia",
+    "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Jordan: thành phố nào đứng cao nhất, từ đáy Wadi Araba tới vùng Badia bazan ở phía đông, danh sách dựng lại mỗi giờ.",
+    "leadCity": "Nhiệt độ cao nhất Jordan trong giờ này dừng ở {value} °C, tại {city}. Đất nước chia làm hai: vùng cao quanh Amman và Ajloun trút hết nhiệt sau khi trời tối, còn ở vùng thấp Wadi Araba và Badia phía đông thì một trận gió khamsin có thể giữ nhiệt độ cao suốt cả ngày. {count} thành phố, xếp lại mỗi giờ.",
+    "leadEmpty": "Các cực trị của Jordan nằm cách xa nhau: đáy thung lũng tách giãn, sa mạc phía nam gần Wadi Rum, cao nguyên phía bắc. Khi có số liệu, bảng này sẽ đặt Aqaba, Ma'an, Zarqa, Mafraq và Karak theo thứ tự nhiệt độ, làm mới mỗi giờ một lần."
+  },
+  "heatwave-kenya": {
+    "title": "Nắng nóng ở Kenya — Nhiệt độ trực tiếp",
+    "label": "Kenya",
+    "metaTitle": "Nắng nóng ở Kenya — nơi nóng nhất cả nước lúc này",
+    "metaDesc": "Bảng xếp hạng nhiệt độ trực tiếp của các thành phố lớn Kenya, nơi mức cực đoan thường thuộc về miền bắc khô cằn và vùng thấp sông Tana, cập nhật mỗi giờ.",
+    "leadCity": "Không thành phố Kenya nào nóng hơn {city} vào lúc này — {value} °C. Cái nóng dồn lại trên vùng đất khô quanh hồ Turkana và sa mạc Chalbi trước khi lan xuống đồng bằng sông Tana, cách xa hẳn vùng cao nguyên mát mẻ, và bảng xếp hạng này theo dõi {count} thành phố nóng nhất với số liệu mới mỗi giờ.",
+    "leadEmpty": "Cái nóng của Kenya đang nằm ở miền bắc xa xôi hay ngoài đồng bằng phía đông? Ngay khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Lodwar, Garissa, Wajir, Isiolo và Malindi theo nhiệt độ không khí."
+  },
   "heatwave-kuwait": {
     "title": "Nắng nóng ở Kuwait — Nhiệt độ trực tiếp",
     "label": "Kuwait",
@@ -694,6 +822,22 @@
     "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Kuwait: các thành phố nóng nhất ở đầu Vịnh Ba Tư, thuộc hàng nóng nhất Trái Đất, sắp theo nhiệt độ và cập nhật mỗi giờ.",
     "leadCity": "Nóng nhất Kuwait lúc này là {city} với {value} °C. Nằm ở đầu Vịnh Ba Tư — nơi số liệu mùa hè thuộc hàng cao nhất Trái Đất — bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Cái nóng ở Kuwait hiện dữ dội đến mức nào? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Kuwait City, Al Ahmadi, Hawalli và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-lebanon": {
+    "title": "Nắng nóng ở Liban — Thành phố nóng nhất trực tiếp",
+    "label": "Liban",
+    "metaTitle": "Nắng nóng ở Liban — nhiệt độ trực tiếp, nóng nhất trước",
+    "metaDesc": "Bảng xếp hạng nhiệt độ các thành phố Liban, từ thung lũng Bekaa và hành lang sông Litani tới sườn tây dãy Liban, cập nhật từng giờ một.",
+    "leadCity": "{city} lúc này ghi {value} °C, mức cao nhất trong các thành phố Liban hôm nay. Bị kẹp giữa dãy Liban và dãy Anti-Liban, thung lũng Bekaa leo nhiệt rất nhanh trong buổi chiều rồi nguội cũng nhanh khi nắng rời đi, còn vùng bờ biển thì dịu hơn nhưng nhớp nháp hơn nhiều. Danh sách đầy đủ gồm {count} thành phố, sắp lại mỗi giờ.",
+    "leadEmpty": "Giữa bờ biển và thung lũng Bekaa, Liban vận hành hai kiểu khí hậu cùng lúc. Khi những số liệu đầu tiên về, bảng này sẽ sắp Zahle, Baalbek, Hermel, Chtaura và Aley theo nhiệt độ không khí, nóng nhất lên đầu, dựng lại mỗi giờ."
+  },
+  "heatwave-libya": {
+    "title": "Nắng nóng ở Libya — Nhiệt độ các thành phố trực tiếp",
+    "label": "Libya",
+    "metaTitle": "Nắng nóng ở Libya — bờ biển đối lại sâu trong Sahara",
+    "metaDesc": "Thành phố nóng nhất Libya thay đổi theo chiều gió: bảng mỗi giờ này xếp các thành phố lớn theo nhiệt độ và cho thấy mức cao hôm nay nằm trong nội địa hay ven biển.",
+    "leadCity": "Sa mạc Sahara quanh vùng Fezzan và dải ven biển mỏng bên vịnh Sirte có thể cách nhau rất xa, và giữa các thành phố lớn nhất Libya, số đo cao nhất giờ này là {value} °C ở {city}. {count} thành phố ở đây được liệt kê nóng nhất trước, với cập nhật mỗi giờ.",
+    "leadEmpty": "Khi gió ghibli thổi lên phía bắc từ Sahara, vùng ven biển có thể nóng nhanh hơn cả sa mạc phía sau lưng. Tripoli, Benghazi, Sabha, Misrata và Tobruk sẽ vào chỗ của mình trong bảng ngay khi những nhiệt độ đầu tiên về."
   },
   "heatwave-liechtenstein": {
     "title": "Nắng nóng ở Liechtenstein — Nhiệt độ trực tiếp",
@@ -751,6 +895,14 @@
     "leadCity": "Nơi nóng nhất Maroc lúc này là {city} với {value} °C. Từ bờ Đại Tây Dương, vượt các rặng Atlas tới miền nam Sahara, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Maroc đang nóng nhất ở đâu — bờ Đại Tây Dương hay vùng đồng bằng tiền Sahara? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Marrakesh, Casablanca, Fès và nhiều nơi khác theo nhiệt độ."
   },
+  "heatwave-mozambique": {
+    "title": "Nắng nóng ở Mozambique — Xếp hạng nhiệt độ trực tiếp",
+    "label": "Mozambique",
+    "metaTitle": "Xếp hạng nhiệt Mozambique — từ Tete tới bờ biển Maputo",
+    "metaDesc": "Một cái nhìn trực tiếp về thành phố Mozambique nào nóng nhất giờ này, từ cao nguyên Niassa và cao nguyên Nampula tới bờ Ấn Độ Dương, cập nhật mỗi giờ.",
+    "leadCity": "Xét theo nhiệt độ không khí, các thành phố lớn của Mozambique đưa {city} lên đầu giờ này, ở {value} °C. Cái nóng dữ nhất thường hình thành trong thung lũng Zambezi phía dưới đập Cahora Bassa và trên vùng thấp Limpopo của tỉnh Gaza, xa hẳn gió biển từ eo biển Mozambique. Bảng xếp hạng trực tiếp này gồm {count} thành phố và sắp lại mỗi giờ.",
+    "leadEmpty": "Nắng nóng ở Mozambique gay gắt hơn trong đất liền hay dọc bờ Ấn Độ Dương? Khi những quan trắc đầu tiên về, bảng này sẽ đặt Tete, Nampula, Maputo, Matola và Xai-Xai theo thứ tự nhiệt độ."
+  },
   "heatwave-myanmar": {
     "title": "Nắng nóng ở Myanmar — Nhiệt độ trực tiếp",
     "label": "Myanmar",
@@ -766,6 +918,14 @@
     "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Namibia: các thị trấn nóng nhất từ bờ sa mạc Namib tới vùng nội địa Kalahari, sắp theo nhiệt độ và cập nhật mỗi giờ.",
     "leadCity": "Nóng nhất Namibia lúc này là {city} với {value} °C. Giữa sa mạc Namib bên bờ Đại Tây Dương và vùng nội địa Kalahari, bảng xếp hạng trực tiếp này liệt kê {count} thị trấn nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Namibia đang nóng nhất ở đâu — bờ biển sa mạc hay nội địa Kalahari? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Windhoek, Walvis Bay, Oshakati và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-nigeria": {
+    "title": "Nắng nóng ở Nigeria — Nhiệt độ trực tiếp",
+    "label": "Nigeria",
+    "metaTitle": "Nắng nóng ở Nigeria — những thành phố nóng nhất lúc này",
+    "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Nigeria: thành phố lớn nào đang nóng nhất giờ này, từ đồng bằng Sokoto-Rima tới thung lũng sông Benue, sắp lại mỗi đầu giờ.",
+    "leadCity": "Cái nóng của Nigeria lên đỉnh ở {city} với {value} °C. Từ đồng bằng Sokoto-Rima khô hạn ở tận tây bắc sang thung lũng sông Benue rộng mở phía đông, bảng xếp hạng trực tiếp này sắp {count} thành phố nóng nhất cả nước theo nhiệt độ không khí hiện tại, và cập nhật mỗi giờ.",
+    "leadEmpty": "Thành phố nào của Nigeria đang giữ nhiệt độ cao nhất giờ này — vùng tây bắc xa xôi hay vùng thấp nơi hai dòng sông gặp nhau? Khi những số liệu đầu tiên về, bảng này sẽ sắp Sokoto, Birnin Kebbi, Yola và Lokoja theo nhiệt độ không khí."
   },
   "heatwave-north-macedonia": {
     "title": "Nắng nóng ở Bắc Macedonia — Xếp hạng nhiệt trực tiếp",
@@ -790,6 +950,14 @@
     "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Pakistan: các thành phố nóng nhất từ đồng bằng Sindh tới miền nam Punjab, sắp theo nhiệt độ và cập nhật mỗi giờ.",
     "leadCity": "Nơi nóng nhất Pakistan ngay bây giờ là {city} với {value} °C. Từ đồng bằng Sindh — nơi có những số liệu thuộc hàng cao nhất Trái Đất — tới miền nam Punjab, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Pakistan đang nóng nhất ở đâu — Sindh hay miền nam Punjab? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Jacobabad, Sibi, Multan, Karachi và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-paraguay": {
+    "title": "Nắng nóng ở Paraguay — Xếp hạng nhiệt độ trực tiếp",
+    "label": "Paraguay",
+    "metaTitle": "Nắng nóng ở Paraguay — thành phố nào nóng nhất hôm nay",
+    "metaDesc": "Một cách đọc trực tiếp về cái nóng Paraguay, từ vùng Chaco khô hạn tới thung lũng sông Paraná phía đông, mọi thành phố lớn xếp theo nhiệt độ, cập nhật mỗi giờ.",
+    "leadCity": "Mùa hè ở Paraguay kéo dài từ tháng 12 đến tháng 2, và {city} lúc này ghi nhận nhiệt độ cao nhất cả nước, {value} °C. Vùng Chaco phía tây sông Paraguay nung mạnh hơn miền đông ẩm, còn gió viento norte nóng ẩm đẩy số đo lên cho tới khi một front lạnh cắt đứt. Mỗi giờ mới lại là một thứ tự mới cho cả {count} thành phố.",
+    "leadEmpty": "Nửa nào của đất nước nóng hơn hôm nay, vùng Chaco khô hay miền đông ẩm? Ngay khi nhiệt độ về, trang này sẽ liệt kê Asunción, Filadelfia, Mariscal Estigarribia, Concepción và Encarnación, nóng nhất lên trên cùng."
   },
   "heatwave-peru": {
     "title": "Nắng nóng ở Peru — Nhiệt độ trực tiếp",
@@ -855,6 +1023,14 @@
     "leadCity": "Nơi nóng nhất Ả Rập Xê Út ngay bây giờ là {city} với {value} °C. Từ bờ Biển Đỏ băng qua sa mạc Ả Rập tới Riyadh, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất vương quốc, cập nhật mỗi giờ.",
     "leadEmpty": "Ả Rập Xê Út đang nóng nhất ở đâu — bờ Biển Đỏ hay sa mạc nội địa? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Riyadh, Jeddah, Mecca và nhiều nơi khác theo nhiệt độ."
   },
+  "heatwave-senegal": {
+    "title": "Nắng nóng ở Senegal — Nhiệt độ trực tiếp",
+    "label": "Senegal",
+    "metaTitle": "Nắng nóng ở Senegal — thành phố nóng nhất từng giờ",
+    "metaDesc": "Dành cho ai định đi sâu vào đất liền hay ra biển: bảng trực tiếp xếp các thành phố lớn của Senegal theo nhiệt độ không khí hiện tại, cập nhật mỗi giờ.",
+    "leadCity": "{city} dẫn đầu bảng nhiệt của Senegal với {value} °C. Cái nóng dữ dội nhất hình thành sâu trong đất liền, trên vùng cây bụi Ferlo và thung lũng giữa sông Sénégal, còn dòng hải lưu Canary mát giữ bán đảo Cap-Vert thấp hơn vài độ. Bảng đầy đủ gồm {count} thành phố, sắp lại mỗi giờ.",
+    "leadEmpty": "Senegal nóng nhất ở sâu trong đất liền, và trang này cho thấy chính xác là ở đâu. Khi những số liệu đầu tiên về, nó sẽ xếp Matam, Podor, Linguère, Tambacounda và Kaolack từ nóng nhất xuống mát nhất rồi liên tục sắp lại."
+  },
   "heatwave-serbia": {
     "title": "Nắng nóng ở Serbia — Nhiệt độ trực tiếp",
     "label": "Serbia",
@@ -911,6 +1087,14 @@
     "leadCity": "Kachchan — ngọn gió khô nóng đổ từ vùng cao nguyên trung tâm xuống các đồng bằng phía đông — có thể đẩy một thị trấn ở đó vượt lên trên tất cả phần còn lại của đảo. Giờ này người dẫn đầu là {city} với {value} °C, trên cả vùng khô phía bắc và dải đất sau Hambantota; {count} thành phố, sắp lại vào đầu mỗi giờ.",
     "leadEmpty": "Bán đảo Jaffna hay các đồng bằng quanh Anuradhapura nóng hơn trong ngày hôm nay? Khi những mức nhiệt đầu tiên về, bảng xếp hạng trực tiếp này sẽ đặt Jaffna, Anuradhapura, Vavuniya, Trincomalee và Hambantota vào thứ tự, nóng nhất lên trước."
   },
+  "heatwave-sudan": {
+    "title": "Nắng nóng ở Sudan — Xếp hạng nhiệt độ trực tiếp",
+    "label": "Sudan",
+    "metaTitle": "Nắng nóng Sudan — nhiệt độ trực tiếp, nóng nhất lên đầu",
+    "metaDesc": "Bảng nhiệt độ trực tiếp cho các thành phố lớn của Sudan, dựng cho những tuần khắc nghiệt trước khi mưa hè tới và sắp lại vào mỗi đầu giờ.",
+    "leadCity": "{value} °C ở {city} — không đâu trên đất Sudan nóng hơn vào giờ này. Cái nóng tàn khốc nhất dồn trên sa mạc Nubia và đồng bằng Butana trong những tuần trước khi mưa đẩy lên phía bắc, còn bờ Biển Đỏ thì đổi cái nóng khô lấy độ ẩm nặng nề. Bảng xếp hạng gồm {count} thành phố và cập nhật mỗi giờ.",
+    "leadEmpty": "Hôm nay sa mạc phía bắc có nóng hơn đồng bằng phía đông không? Bảng sẽ được điền ngay khi có quan trắc, đặt Dongola, Atbara, Kassala, Wad Madani và El Obeid theo thứ tự nhiệt độ."
+  },
   "heatwave-switzerland": {
     "title": "Nắng nóng ở Thụy Sĩ — Nhiệt độ trực tiếp",
     "label": "Thụy Sĩ",
@@ -919,6 +1103,14 @@
     "leadCity": "Nóng nhất Thụy Sĩ lúc này là {city} với {value} °C. Từ Ticino cháy nắng phía nam dãy Alps tới thung lũng sông Rhône và sông Rhine, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Thụy Sĩ đang nóng nhất ở đâu — Ticino phía nam dãy Alps hay thung lũng sông Rhône? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Genève, Zürich, Basel, Lugano và nhiều nơi khác theo nhiệt độ."
   },
+  "heatwave-syria": {
+    "title": "Nắng nóng ở Syria — Xếp hạng nhiệt độ trực tiếp",
+    "label": "Syria",
+    "metaTitle": "Nắng nóng ở Syria — nhiệt thảo nguyên đối lại khí biển",
+    "metaDesc": "Bảng xếp hạng nhiệt độ trực tiếp của Syria: các cực trị trong ngày nằm ở đâu, từ thung lũng sông Euphrates và thảo nguyên Badiya tới những sườn núi mát hơn phía trên bờ biển.",
+    "leadCity": "Trong {count} thành phố Syria có trong danh sách này, {city} đứng đầu với {value} °C. Vùng đất thấp khô của lưu vực sông Euphrates và thảo nguyên Badiya trống trải thường giữ các cực trị trong ngày, còn dãy núi ven biển thì dịu hơn, và thứ tự ở đây thay đổi từng giờ một.",
+    "leadEmpty": "Dãy Ansariyah chia đôi cái nóng của Syria: một bên là khí biển, bên kia là thảo nguyên. Chưa thể xếp hạng gì cho tới khi những quan trắc đầu tiên về; sau đó Damascus, Aleppo, Homs, Deir ez-Zor và Latakia sẽ vào đúng thứ tự nhiệt độ."
+  },
   "heatwave-taiwan": {
     "title": "Nắng nóng gay gắt ở Đài Loan — Xếp hạng thành phố trực tiếp",
     "label": "Đài Loan",
@@ -926,6 +1118,14 @@
     "metaDesc": "Bảng xếp hạng nhiệt độ trực tiếp của Đài Loan, từ cái nóng bị nhốt trong bồn địa Đài Bắc tới gió phơn đổ xuống sườn khuất của dãy núi Trung Ương.",
     "leadCity": "Với {value} °C, {city} là thành phố nóng nhất Đài Loan trong giờ này. Hơi nóng lắng lại trong bồn địa Đài Bắc mà không có lối thoát, trong khi gió phơn trườn xuống từ dãy núi Trung Ương còn có thể đẩy bờ đông quanh Đài Đông lên cao hơn nữa; {count} thành phố ấm nhất được sắp lại theo từng giờ.",
     "leadEmpty": "Cái nóng của Đài Loan lên đỉnh ở bồn địa Đài Bắc hay ở bờ đông khuất gió? Ngay khi có quan trắc, bảng xếp hạng trực tiếp này sẽ sắp Đài Bắc, Tân Bắc, Đào Viên, Đài Đông và nhiều nơi khác theo nhiệt độ không khí."
+  },
+  "heatwave-tanzania": {
+    "title": "Nắng nóng ở Tanzania — Nhiệt độ trực tiếp",
+    "label": "Tanzania",
+    "metaTitle": "Thành phố nóng nhất Tanzania lúc này — xếp hạng trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt độ trực tiếp của các thành phố lớn Tanzania, cho thấy cái nóng gắt nhất đang nằm ở đâu, từ thảo nguyên Maasai tới vùng thấp Rufiji, cập nhật mỗi giờ.",
+    "leadCity": "Trên khắp Tanzania, không đâu ấm hơn {city} vào lúc này, {value} °C. Từ bờ biển Swahili ẩm nồm, nơi gió mùa kaskazi giữ hơi nóng lại, tới cao nguyên khô quanh Dodoma và Singida và bờ thấp hồ Tanganyika, bảng xếp hạng trực tiếp này theo dõi {count} thành phố nóng nhất cả nước từng giờ một.",
+    "leadEmpty": "Ở Tanzania, cái nóng cắn mạnh hơn ngoài bờ biển hay trên cao nguyên trung tâm? Khi những số liệu đầu tiên về, bảng này sẽ sắp Dar es Salaam, Dodoma, Tabora, Kigoma và Mtwara theo nhiệt độ không khí."
   },
   "heatwave-thailand": {
     "title": "Nắng nóng ở Thái Lan — Nhiệt độ trực tiếp",
@@ -975,6 +1175,14 @@
     "leadCity": "{city} đứng đầu bảng nhiệt của Ukraine với {value} °C. Vùng thảo nguyên phía nam giữa hạ lưu sông Dnipro và Biển Đen ấm lên trước tiên, còn gió khô sukhovei thổi từ đồng bằng còn có thể đẩy số đo lên cao hơn nữa; danh sách trực tiếp này gồm {count} thành phố nóng nhất cả nước, sắp lại mỗi giờ.",
     "leadEmpty": "Tại Ukraine, cái nóng bao trùm thảo nguyên phía nam từ lâu trước khi chạm tới những cánh rừng phương bắc. Khi số liệu đầu tiên về, danh sách dưới đây sẽ đặt Kherson, Mykolaiv, Odesa và Zaporizhzhia theo thứ tự nhiệt độ."
   },
+  "heatwave-uruguay": {
+    "title": "Nắng nóng ở Uruguay — Xếp hạng thành phố trực tiếp",
+    "label": "Uruguay",
+    "metaTitle": "Nắng nóng ở Uruguay — thành phố nóng nhất trong ngày",
+    "metaDesc": "Dựng cho ai theo dõi cái nóng mùa hè của Uruguay: các thành phố chính của cả nước đặt theo thứ tự nhiệt độ hiện tại, sắp lại mới mỗi giờ.",
+    "leadCity": "Salto và Paysandú, bên bờ sông Uruguay, thường giữ không khí nóng nhất của mùa hè nam bán cầu, và giờ này {city} đứng trước với {value} °C. Cái nóng ở đó trụ lại cho tới khi một trận gió pampero đẩy lên từ phía tây nam. Danh sách gồm {count} thành phố và được lập lại mỗi giờ.",
+    "leadEmpty": "Từ tháng 12 đến tháng 2 là mùa hè Uruguay, và cái nóng dồn vào trong đất liền chứ không phải ngoài bờ biển. Ngay khi những nhiệt độ đầu tiên về, Artigas, Rivera, Tacuarembó, Durazno và Montevideo sẽ được liệt kê nóng nhất trước."
+  },
   "heatwave-usa": {
     "title": "Nắng nóng ở Mỹ — Nhiệt độ trực tiếp",
     "label": "Mỹ",
@@ -991,6 +1199,14 @@
     "leadCity": "Trong {count} thành phố của bảng xếp hạng này, {city} đang nóng nhất, nơi không khí ở mức {value} °C. Giữa cát Kyzylkum, hạ lưu Amu Darya và thung lũng Fergana bốn bề núi vây, mùa hè lục địa khô hanh kéo các số đo ra xa nhau khắp cả nước. Số liệu mỗi giờ lại xáo trộn toàn bộ danh sách.",
     "leadEmpty": "Cát Kyzylkum, hạ lưu Amu Darya ở Nukus, thung lũng Fergana bốn bề núi vây: nơi nào đang nóng nhất vào lúc này? Từ những số liệu đầu tiên trở đi, bảng này sẽ sắp Tashkent, Samarkand, Bukhara, Namangan và Nukus, nóng nhất xuống dần."
   },
+  "heatwave-venezuela": {
+    "title": "Nắng nóng ở Venezuela — Bảng xếp hạng nhiệt trực tiếp",
+    "label": "Venezuela",
+    "metaTitle": "Nắng nóng ở Venezuela — nơi không khí nóng nhất lúc này",
+    "metaDesc": "Bảng xếp hạng nhiệt độ trực tiếp dành cho ai theo dõi cái nóng mùa khô của Venezuela, sắp nóng nhất lên đầu trên các thành phố chính, cập nhật mỗi giờ.",
+    "leadCity": "Lòng chảo Maracaibo, bị dãy Sierra de Perijá chắn kín, giữ cái nóng lại rồi đẩy nó về phía đông qua vùng llanos hướng tới sông Orinoco; giờ này {city} dẫn đầu với {value} °C. Bảng xếp hạng trực tiếp này gồm {count} thành phố nóng nhất và cập nhật mỗi giờ.",
+    "leadEmpty": "Mùa khô của Venezuela kéo dài từ tháng 12 đến tháng 4 dưới gió mậu dịch, và đó là lúc các vùng thấp nung mạnh nhất. Ngay khi có số liệu, Maracaibo, Barquisimeto, Barinas, Maturín và Ciudad Guayana sẽ được liệt kê nóng nhất trước."
+  },
   "heatwave-vietnam": {
     "title": "Nắng nóng ở Việt Nam — Nhiệt độ trực tiếp",
     "label": "Việt Nam",
@@ -998,6 +1214,14 @@
     "metaDesc": "Bảng xếp hạng nắng nóng trực tiếp của Việt Nam: nơi nào nóng nhất khi gió Lào tràn về các tỉnh Bắc Trung Bộ và đồng bằng sông Hồng, một thứ tự mới mỗi giờ.",
     "leadCity": "Gió Lào tràn tới các tỉnh Bắc Trung Bộ trước tiên — luồng gió từ phía Lào vượt núi, trút hết mưa rồi khô rang — và từ đó nắng nóng đẩy ra đồng bằng sông Hồng. {city} đang hứng chịu nặng nhất với {value} °C, đứng đầu {count} thành phố nóng nhất ở đây, một thứ tự thay đổi theo từng giờ số liệu.",
     "leadEmpty": "Đồng bằng sông Hồng và duyên hải Bắc Trung Bộ hiếm khi đạt đỉnh cùng lúc. Ngay khi những số liệu nhiệt độ đầu tiên về, bảng xếp hạng trực tiếp này sẽ sắp Hà Nội, Hải Phòng, Thanh Hóa, Vinh và nhiều nơi khác, nóng nhất lên đầu."
+  },
+  "heatwave-zambia": {
+    "title": "Nắng nóng ở Zambia — Bảng xếp hạng nhiệt trực tiếp",
+    "label": "Zambia",
+    "metaTitle": "Nắng nóng ở Zambia — nơi cao nguyên nóng nhất",
+    "metaDesc": "Bảng xếp hạng nhiệt độ trực tiếp của Zambia: cao nguyên cao đặt cạnh các thung lũng thấp Zambezi và Luangwa, mọi thành phố lớn được sắp lại theo nhiệt mỗi giờ.",
+    "leadCity": "Từ đáy thung lũng Luangwa lên tới cao nguyên Copperbelt, độ cao quyết định phần lớn thứ hạng ở Zambia, và vào giờ này {city} vượt lên dẫn đầu với {value} °C. {count} thành phố tiếp sau, xếp theo nhiệt độ báo về lúc này, với danh sách được sắp lại mỗi giờ.",
+    "leadEmpty": "Tháng 10 là tháng nóng của Zambia, quãng dồn nén dài trước khi mưa vỡ ra. Lusaka, Livingstone, Mongu, Chipata và Kasama sẽ được xếp từ nóng nhất trở xuống ngay khi có số liệu để làm việc."
   },
   "heatwave-zimbabwe": {
     "title": "Nắng nóng ở Zimbabwe — Nhiệt độ trực tiếp",
@@ -1023,6 +1247,62 @@
     "leadCity": "Mưa to nhất Brazil ngay bây giờ là ở {city}, với {value} mm trong khung dự báo tức thời. Từ lưu vực Amazon tới bờ biển phía nam đẫm mưa, bảng xếp hạng trực tiếp này liệt kê {count} thành phố mưa nhiều nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Mưa ở Brazil đang to nhất ở đâu — Amazon hay bờ biển phía nam? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Belém, Manaus, Rio de Janeiro, Blumenau và nhiều nơi khác theo lượng mưa."
   },
+  "heavy-rain-cameroon": {
+    "title": "Mưa xối xả ở Cameroon — Bảng xếp hạng mưa trực tiếp",
+    "label": "Cameroon",
+    "metaTitle": "Thành phố mưa nhiều nhất Cameroon — xếp hạng trực tiếp",
+    "metaDesc": "Bảng xếp hạng lượng mưa trực tiếp của Cameroon, bao trùm vành đai rừng phía nam, cao nguyên Bamileke và vùng Sahel cực bắc quanh Maroua, cập nhật mỗi giờ.",
+    "leadCity": "Mưa đang dồn xuống {city} nhanh hơn bất cứ nơi nào khác ở Cameroon, với {value} mm dự kiến trong vài giờ tới. Không khí gió mùa từ vịnh Guinea chất mưa lên sườn hướng biển của núi Cameroon, trong khi giông đi dọc cao nguyên Adamawa và thung lũng Benue. Cả {count} thành phố ở đây đều được xếp lại mỗi giờ.",
+    "leadEmpty": "Cameroon đang mưa nặng nhất ở đâu vào giờ này? Ngay khi bản dự báo tức thời có số liệu, trang này sẽ xếp Douala, Kribi, Bamenda, Yaoundé và Ngaoundéré theo số milimét sắp tới."
+  },
+  "heavy-rain-colombia": {
+    "title": "Mưa lớn ở Colombia — Dự báo tức thời trực tiếp",
+    "label": "Colombia",
+    "metaTitle": "Mưa lớn ở Colombia — nơi đang trút nước dữ nhất",
+    "metaDesc": "Lượng mưa trên các thành phố lớn nhất Colombia, xếp ướt nhất lên đầu cho vài giờ tới: một cách đọc nhanh xem mưa đang đổ ở đâu, cập nhật mỗi giờ.",
+    "leadCity": "Mưa lớn nhất Colombia lúc này đang trút xuống {city}, nơi {value} mm được dự báo cho vài giờ tới. Giữa vùng Chocó, nơi Quibdó thuộc hàng những chỗ có người ở mưa nhiều nhất hành tinh, và các thung lũng đầy giông trong nội địa, bảng xếp hạng trực tiếp này liệt kê {count} thành phố mưa nhiều nhất cả nước, cập nhật mỗi giờ.",
+    "leadEmpty": "Colombia có hai mùa mưa nằm hai bên dải hội tụ nhiệt đới. Bảng xếp hạng trực tiếp này sẽ sắp Quibdó, Buenaventura, Cali, Medellín và Villavicencio theo lượng mưa mà bản dự báo tức thời chờ đợi."
+  },
+  "heavy-rain-costa-rica": {
+    "title": "Mưa lớn ở Costa Rica — Bảng xếp hạng trực tiếp",
+    "label": "Costa Rica",
+    "metaTitle": "Mưa lớn ở Costa Rica — thành phố ướt nhất trực tiếp",
+    "metaDesc": "Thành phố Costa Rica sắp nhận nhiều mưa nhất trong vài giờ tới đứng ở đầu bảng, phần còn lại của bảng xếp hạng nằm phía sau, với thứ tự mới mỗi giờ.",
+    "leadCity": "{value} mm mưa đang hướng về {city} trong vòng chưa đầy hai giờ, con số cao nhất Costa Rica. Những trận nặng nhất rơi xuống vùng Thái Bình Dương phía nam, quanh bán đảo Osa và vịnh Golfo Dulce, nơi một trận temporal có thể kéo dài nhiều ngày, còn thung lũng Valle Central thì nấp sau dãy Talamanca. Bảng {count} thành phố sắp lại mỗi giờ một lần.",
+    "leadEmpty": "Costa Rica dồn hai chế độ mưa vào vài trăm kilômét núi non, và đó là lý do San José, Alajuela, Heredia, Puntarenas và Pérez Zeledón có thể xếp theo gần như bất kỳ thứ tự nào ở đây. Bảng bắt đầu ngay khi dữ liệu bắt đầu."
+  },
+  "heavy-rain-ecuador": {
+    "title": "Mưa lớn ở Ecuador — Dự báo tức thời trực tiếp",
+    "label": "Ecuador",
+    "metaTitle": "Mưa lớn ở Ecuador — thành phố ướt nhất ngay lúc này",
+    "metaDesc": "Bảng xếp hạng lượng mưa trực tiếp của Ecuador: thành phố nào đang hứng những trận trút nước nặng nhất lúc này, từ đồng bằng Guayas tới vùng Oriente, cập nhật mỗi giờ.",
+    "leadCity": "{value} mm trong khung dự báo tức thời — đó là trận mưa nặng nhất Ecuador, đang đổ xuống {city}. Đồng bằng ven biển có những tháng mưa nằm hai bên dịp năm mới, còn sườn Amazon của vùng Oriente thì ẩm quanh năm, nên hai sườn hiếm khi ngấm nước cùng lúc. {count} thành phố mưa nhiều nhất được sắp lại mỗi giờ.",
+    "leadEmpty": "Ven biển hay Amazon — nơi nào đang mưa xối xả hơn? Khi bản dự báo tức thời hoàn tất, trang này sẽ xếp Guayaquil, Esmeraldas, Santo Domingo, Machala, Nueva Loja và các thành phố khác theo lượng mưa sắp tới."
+  },
+  "heavy-rain-ethiopia": {
+    "title": "Mưa lớn ở Ethiopia — Dự báo tức thời trực tiếp",
+    "label": "Ethiopia",
+    "metaTitle": "Mưa lớn ở Ethiopia — mưa kiremt theo từng thành phố",
+    "metaDesc": "Toàn bộ mưa của Ethiopia trong một bảng trực tiếp: thành phố nào đang hứng những trận mưa rào nặng nhất vài giờ tới, cả cao nguyên lẫn vùng thấp, cập nhật mỗi giờ.",
+    "leadCity": "Mùa mưa lớn đang dồn mạnh nhất xuống {city} giờ này, với {value} mm trong khung dự báo tức thời. Mùa kiremt từ tháng 6 đến tháng 9 làm phần lớn công việc đó, chất mây vào dãy núi Choke và hẻm núi sông Nile Xanh trước khi đổ về phía các hồ ở Thung lũng Rift. Danh sách {count} thành phố được dựng lại mỗi giờ.",
+    "leadEmpty": "Những trận mưa nặng nhất của Ethiopia đang rơi trên lưu vực hồ Tana hay xa hơn về phía nam dọc thung lũng? Khi bản dự báo tức thời cập nhật, bảng này sẽ sắp Addis Ababa, Bahir Dar, Gondar, Jimma và Hawassa theo lượng mưa."
+  },
+  "heavy-rain-guatemala": {
+    "title": "Mưa lớn ở Guatemala — Bảng xếp hạng lượng mưa trực tiếp",
+    "label": "Guatemala",
+    "metaTitle": "Mưa lớn ở Guatemala — xếp hạng cho vài giờ sắp tới",
+    "metaDesc": "Dành cho ai sắp ra ngoài: các thành phố Guatemala đặt theo thứ tự lượng mưa mà bản dự báo tức thời chờ đợi, ướt nhất lên đầu, và xếp lại mỗi giờ.",
+    "leadCity": "Bản dự báo tức thời đặt {value} mm lên {city}, nhiều hơn bất cứ nơi nào khác ở Guatemala. Từ tháng 5 đến tháng 10, mùa mưa chất nước lên vùng chân núi Thái Bình Dương phía trên Escuintla và sườn Caribe sau Izabal, trong khi giông chiều dồn dọc dãy Sierra Madre. {count} thành phố, và bảng xếp hạng được làm lại mỗi giờ.",
+    "leadEmpty": "Guatemala mưa từ tháng 5 đến tháng 10, ngắt quãng giữa mùa vì đợt hạn canícula. Khi bản dự báo tức thời hoàn tất, Thành phố Guatemala, Mixco, Quetzaltenango, Cobán và Puerto Barrios sẽ được xếp theo số milimét dự kiến."
+  },
+  "heavy-rain-honduras": {
+    "title": "Mưa lớn ở Honduras — Bảng xếp hạng lượng mưa trực tiếp",
+    "label": "Honduras",
+    "metaTitle": "Lượng mưa ở Honduras — xếp hạng trực tiếp nơi mưa nhiều",
+    "metaDesc": "Honduras theo từng thành phố mỗi khi bản dự báo tức thời về: nơi nào đang ướt sũng, nơi nào vẫn khô, và nhiều ít ra sao, với một lần sắp lại mỗi giờ.",
+    "leadCity": "Mưa bám ở sườn Caribe, và {value} mm sắp trút xuống {city} trong vòng hai giờ, nhiều nhất Honduras. Đó là đồng bằng Sula mà bão Mitch làm ngập năm 1998 và thung lũng Aguán phía sau nó, nơi các đợt nortes mùa đông giữ mưa còn rơi mãi sau khi tháng 11 khép lại mùa bão. {count} thành phố, đổi chỗ theo từng giờ.",
+    "leadEmpty": "Roatán và quần đảo Islas de la Bahía đón cùng khối ẩm Caribe như dải bờ biển đất liền, còn Tegucigalpa thì nằm cao trong một lòng chảo núi. Những con số đầu tiên sẽ xếp San Pedro Sula, La Ceiba, El Progreso, Choluteca và thủ đô theo lượng mưa."
+  },
   "heavy-rain-india": {
     "title": "Mưa lớn ở Ấn Độ — Theo dõi trực tiếp",
     "label": "Ấn Độ",
@@ -1047,6 +1327,14 @@
     "leadCity": "Mưa to nhất Nhật Bản ngay bây giờ là ở {city}, với {value} mm trong khung dự báo tức thời. Khi front mưa baiu và các cơn bão đi qua trút nước xuống quần đảo, bảng xếp hạng trực tiếp này liệt kê {count} thành phố mưa nhiều nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Mưa ở Nhật Bản đang to nhất ở đâu — Kyushu hay bờ Thái Bình Dương? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Tokyo, Osaka, Fukuoka, Kagoshima và nhiều nơi khác theo lượng mưa."
   },
+  "heavy-rain-kenya": {
+    "title": "Mưa lớn ở Kenya — Bảng xếp hạng lượng mưa trực tiếp",
+    "label": "Kenya",
+    "metaTitle": "Mưa lớn ở Kenya — những thành phố ẩm ướt nhất lúc này",
+    "metaDesc": "Xem thành phố Kenya nào sắp hứng mưa trong vài giờ tới, từ những trận trút nước trên cao nguyên tới mưa rào dọc dải ven biển, sắp lại mỗi giờ.",
+    "leadCity": "Giờ này mưa ở Kenya nặng hạt nhất tại {city}, với {value} mm trong khung dự báo tức thời. Dù là mùa mưa dài từ tháng 3 đến tháng 5 hay mùa mưa ngắn từ tháng 10 đến tháng 12 đang làm việc đó, {count} thành phố được xếp hạng ở đây, từ chân núi Kenya ra tới Ấn Độ Dương, và thứ tự được vẽ lại mỗi giờ.",
+    "leadEmpty": "Nơi nào ở Kenya đang chịu trận mưa nặng nhất — vùng ven hồ phía tây hay các sườn dốc dưới dãy Aberdare? Khi bản dự báo tức thời về, bảng này sẽ sắp Nairobi, Kisumu, Eldoret, Nakuru và Mombasa theo lượng mưa."
+  },
   "heavy-rain-malaysia": {
     "title": "Mưa lớn ở Malaysia — Bảng xếp hạng lượng mưa trực tiếp",
     "label": "Malaysia",
@@ -1054,6 +1342,30 @@
     "metaDesc": "Bảng xếp hạng lượng mưa trực tiếp của Malaysia, cho ai đang theo dõi những trận tengkujuh ở bờ đông hay giông chiều trên Sarawak, sắp lại mỗi giờ.",
     "leadCity": "Từ bờ biển Kelantan trong gọng gió mùa đông bắc tới các thị trấn ven sông ở Sarawak, mưa đang trút mạnh nhất xuống {city}, với {value} mm dự kiến trong khung dự báo tức thời. Bảng xếp hạng trực tiếp này sắp {count} thành phố mưa nhiều nhất cả nước, làm mới mỗi giờ.",
     "leadEmpty": "Lúc này phía nào của đất nước đang hứng mưa — bờ đông đẫm tengkujuh hay bờ bên kia Biển Đông? Ngay khi có số liệu, bảng xếp hạng này sẽ sắp Kuantan, Kota Bharu, Kuching, Sandakan và nhiều nơi khác theo lượng mưa."
+  },
+  "heavy-rain-mozambique": {
+    "title": "Mưa ở Mozambique — Dự báo tức thời trực tiếp",
+    "label": "Mozambique",
+    "metaTitle": "Mưa khắp Mozambique — dự báo trực tiếp cho thành phố lớn",
+    "metaDesc": "Dự báo mưa tức thời cho các thành phố lớn nhất Mozambique, theo dõi giông từ sông Rovuma ở cực bắc tới thung lũng sông Save ở phía nam, số liệu mới mỗi giờ.",
+    "leadCity": "Trận mưa nặng nhất Mozambique đang đổ xuống {city}, với {value} mm dự kiến trong khung dự báo tức thời. Mưa vào bờ từ eo biển Mozambique, nơi mùa bão kéo dài khoảng từ tháng 11 đến tháng 4, rồi lan vào trong qua châu thổ Zambezi và vùng ngập lũ sông Púngoè. {count} thành phố được xếp hạng, với thứ tự mới mỗi giờ.",
+    "leadEmpty": "Bao nhiêu mưa đang hướng về bờ eo biển Mozambique trong vài giờ tới? Khi bản dự báo tức thời hoàn tất, trang trực tiếp này sẽ sắp Beira, Quelimane, Nacala, Pemba và Inhambane theo lượng mưa dự kiến."
+  },
+  "heavy-rain-nigeria": {
+    "title": "Mưa lớn ở Nigeria — Bảng xếp hạng lượng mưa trực tiếp",
+    "label": "Nigeria",
+    "metaTitle": "Mưa lớn ở Nigeria — nơi mưa đang trút mạnh nhất",
+    "metaDesc": "Bảng xếp hạng mưa dự báo tức thời của Nigeria: những thành phố sắp hứng mưa to nhất trong vài giờ tới giữa các tháng gió mùa, cập nhật mỗi giờ.",
+    "leadCity": "Trong vài giờ tới, mưa to nhất Nigeria được dự báo ở {city}, với {value} mm. Hơi ẩm tràn vào từ vịnh Bonny giữ cho châu thổ sông Niger và lưu vực sông Cross ẩm ướt nhất suốt các tháng gió mùa. Bảng xếp hạng trực tiếp này sắp {count} thành phố theo lượng mưa còn tới, cập nhật mỗi giờ.",
+    "leadEmpty": "Mưa lớn nhất Nigeria trong vài giờ tới có thể rơi ở bất cứ đâu, từ những lạch nước ven biển đến cao nguyên Mambilla. Khi bản dự báo tức thời làm mới, bảng này sẽ liệt kê Port Harcourt, Warri, Calabar và Uyo theo lượng mưa dự kiến."
+  },
+  "heavy-rain-panama": {
+    "title": "Mưa lớn ở Panama — Theo dõi trực tiếp",
+    "label": "Panama",
+    "metaTitle": "Mưa ở Panama — nơi mưa trút nặng nhất lúc này",
+    "metaDesc": "Một cái nhìn ngắn hạn về những thành phố Panama đang hứng mưa nặng nhất trong vài giờ tới, không phải bức tranh theo mùa, với thứ tự kiểm lại mỗi giờ.",
+    "leadCity": "Con số ướt nhất trên bảng của Panama là của {city}, {value} mm trong hai giờ mà bản dự báo tức thời bao trùm. Mưa trên lưu vực sông Chagres làm nhiều hơn là ướt phố: nó đổ đầy hồ Gatún, và các âu tàu của kênh đào chạy bằng chính lượng nước đó. Mùa mưa kéo dài từ tháng 5 đến giữa tháng 12. {count} thành phố, và thứ tự đảo theo từng giờ.",
+    "leadEmpty": "Phía Caribe của Panama gần như không biết đến mùa khô, còn đồng bằng phía Thái Bình Dương thì có một mùa khô rõ rệt từ tháng 1. Colón, Changuinola, David, Santiago và La Chorrera sẽ vào chỗ trong bảng bên dưới ngay khi có những milimét đầu tiên."
   },
   "heavy-rain-philippines": {
     "title": "Mưa lớn ở Philippines — Theo dõi trực tiếp",
@@ -1086,6 +1398,22 @@
     "metaDesc": "Dự báo mưa tức thời cho các thành phố lớn của Đài Loan, theo dõi mùa mưa mai, bão mùa hè và gió mùa đông bắc, dựng lại mỗi giờ từ số liệu trực tiếp.",
     "leadCity": "Lượng mưa lớn nhất Đài Loan đang dồn về {city}, với {value} mm dự kiến trong khung dự báo tức thời. Dù mưa đến từ mùa mưa mai đầu hè, từ một cơn bão đi ngang hay từ gió mùa đông bắc dồn mây vào những dãy đồi sau đồng bằng Lan Dương, {count} thành phố mưa nhiều nhất vẫn được cập nhật vào đầu mỗi giờ.",
     "leadEmpty": "Cơ Long và đồng bằng Lan Dương hứng thời tiết ẩm ướt nhất đảo thường xuyên hơn bất cứ nơi nào khác. Khi có số liệu dự báo tức thời, bảng này sẽ sắp Cơ Long, Nghi Lan, Hoa Liên, Bình Đông và nhiều nơi khác theo lượng mưa sắp tới."
+  },
+  "heavy-rain-tanzania": {
+    "title": "Mưa lớn ở Tanzania — Bảng xếp hạng trực tiếp",
+    "label": "Tanzania",
+    "metaTitle": "Mưa vuli và masika ở Tanzania — dự báo tức thời mỗi giờ",
+    "metaDesc": "Dự báo mưa tức thời cho Tanzania: những thành phố lớn nào sắp hứng lượng mưa nặng nhất, trong mùa mưa ngắn vuli hay giữa cao điểm mùa mưa, cập nhật mỗi giờ.",
+    "leadCity": "Dẫn đầu bảng mưa của Tanzania giờ này là {city}, với {value} mm dự kiến trong vài giờ tới. Giông tích tụ trên lưu vực hồ Victoria trong mùa mưa masika, treo lại trên đồi Uluguru rồi lại dồn ở vùng Cao nguyên phía Nam; {count} thành phố được liệt kê, và thứ tự dựng lại mỗi giờ.",
+    "leadEmpty": "Thành phố Tanzania nào sắp hứng trận mưa rào nặng nhất? Ngay khi bản dự báo tức thời có số liệu, trang này sẽ xếp Mwanza, Bukoba, Morogoro, Mbeya và Arusha theo lượng mưa trong vài giờ tới."
+  },
+  "heavy-rain-uganda": {
+    "title": "Mưa lớn ở Uganda — Theo dõi mưa trực tiếp",
+    "label": "Uganda",
+    "metaTitle": "Mưa lớn ở Uganda — những thành phố ướt nhất bên hồ",
+    "metaDesc": "Bảng xếp hạng mưa của Uganda trong cả hai mùa mưa, tháng 3 đến tháng 5 và tháng 9 đến tháng 11: thành phố nào đang dưới cơn giông tiếp theo, sắp lại mỗi giờ.",
+    "leadCity": "Giông đêm trên hồ Victoria dạt vào bờ sau bình minh, và giờ này chúng đưa {city} lên đầu bảng mưa của Uganda với {value} mm trong khung dự báo tức thời. Sườn dãy Rwenzori và núi Elgon tự vắt ra những trận mưa riêng suốt cả hai mùa mưa, và cả {count} thành phố ở đây đều được cập nhật mỗi giờ một lần.",
+    "leadEmpty": "Mưa ở Uganda đến theo hai mùa, khoảng tháng 3 đến tháng 5 rồi lại từ tháng 9 đến tháng 11, trong khi miền bắc quanh Karamoja khô dần từ tháng 12. Những giá trị dự báo tức thời đầu tiên sẽ xếp Kampala, Entebbe, Jinja, Mbale và Gulu theo lượng mưa."
   },
   "heavy-rain-uk": {
     "title": "Mưa lớn ở Anh — Theo dõi trực tiếp",
@@ -1126,6 +1454,14 @@
     "metaDesc": "Bảng xếp hạng oi bức trực tiếp của Nhật Bản: nơi không khí ngột ngạt nhất ngay lúc này, tính theo điểm sương, cập nhật mỗi giờ.",
     "leadCity": "Nơi oi bức nhất Nhật Bản hiện giờ là {city}, với điểm sương {value} °C. Suốt mùa hè ẩm dính của Nhật, bảng xếp hạng trực tiếp này liệt kê {count} thành phố có không khí ngột ngạt nhất, cập nhật mỗi giờ.",
     "leadEmpty": "Nhật Bản đang oi bức nhất ở đâu — đồng bằng Kanto hay miền tây? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Tokyo, Osaka, Nagoya, Fukuoka và nhiều nơi khác theo điểm sương."
+  },
+  "mugginess-panama": {
+    "title": "Không khí oi bức ở Panama — Xếp hạng điểm sương trực tiếp",
+    "label": "Panama",
+    "metaTitle": "Điểm sương ở Panama — nơi không khí nặng nề nhất",
+    "metaDesc": "Bảng xếp hạng điểm sương trực tiếp của Panama: nơi không khí ngột ngạt nhất ngay lúc này, từ bờ vịnh Panama tới vùng thấp Azuero, cập nhật mỗi giờ.",
+    "leadCity": "Không khí Panama nặng nề nhất ở {city}, với điểm sương {value} °C. Điểm sương đo lượng ẩm mà không khí thực sự chứa — cái cảm giác nhớp nháp mà độ ẩm tương đối giấu đi — và nó chỉ dịu khi gió mậu dịch mùa khô quét qua vùng Arco Seco. Bảng xếp hạng này gồm {count} thành phố oi bức nhất, cập nhật mỗi giờ.",
+    "leadEmpty": "Bờ nào cảm thấy nặng nề hơn — bờ vịnh Panama hay vùng thấp Azuero khô hơn? Ngay khi có số liệu, bảng xếp hạng này sẽ sắp Thành phố Panama, Chitré, Las Tablas, Aguadulce và Penonomé theo điểm sương."
   },
   "mugginess-singapore": {
     "title": "Oi bức ở Singapore — Điểm sương trực tiếp",
@@ -1254,6 +1590,14 @@
     "metaDesc": "Bảng xếp hạng nhiệt độ nước biển trực tiếp của Ý: nơi nước tắm biển ấm nhất ngay lúc này, từ biển Adriatic tới Sicilia và Sardegna, cập nhật mỗi giờ.",
     "leadCity": "Nước tắm biển ấm nhất nước Ý lúc này là ở {city}, {value} °C. Từ biển Adriatic tới bờ biển Sicilia và Sardegna, bảng xếp hạng trực tiếp này liệt kê {count} điểm ven biển có nước ấm nhất, cập nhật mỗi giờ.",
     "leadEmpty": "Biển Ý đang ấm nhất nơi đâu — biển Adriatic hay quanh các đảo? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Napoli, Palermo, Bari, Cagliari và nhiều nơi khác theo nhiệt độ nước biển."
+  },
+  "sea-temperature-lebanon": {
+    "title": "Nhiệt độ nước biển ở Liban — Bảng xếp hạng trực tiếp",
+    "label": "Liban",
+    "metaTitle": "Nhiệt độ nước biển ở Liban — nơi nước ấm nhất hôm nay",
+    "metaDesc": "Nhiệt độ nước tắm dọc bờ Địa Trung Hải của Liban, xếp ấm nhất lên đầu cho người bơi từ Tripoli xuống tới Tyre, và cập nhật mỗi giờ.",
+    "leadCity": "Nước tắm ấm nhất Liban là ngoài khơi {city}, {value} °C. Đây là lòng chảo Levant, đầu mút phía đông của Địa Trung Hải, nơi biển ấm lên chậm suốt mùa xuân rồi giữ hơi ấm đó sâu vào mùa thu. Nhiệt độ mặt biển của {count} thành phố ven biển, với thứ tự mới mỗi giờ.",
+    "leadEmpty": "Điều kiện bơi thay đổi dọc con đường ven biển từ bắc xuống nam. Khi có số liệu nhiệt độ mặt biển, trang này sẽ xếp Batroun, Byblos, Jounieh, Damour và Sidon theo nhiệt độ nước, ấm nhất lên trước, kiểm lại mỗi giờ."
   },
   "sea-temperature-spain": {
     "title": "Nhiệt độ nước biển ở Tây Ban Nha — Bảng xếp hạng trực tiếp",
@@ -1391,6 +1735,14 @@
     "leadCity": "Xếp theo tốc độ gió, {count} thành phố của Bỉ mở đầu bằng {city} với {value} km/h. Những trận mạnh nhất đến cùng các vùng áp thấp trượt xuống phía nam Biển Bắc; gió sau đó chạy vào nội địa dọc sông Schelde, và cao nguyên trơ trụi Hautes Fagnes chẳng có gì cản nó. Mỗi giờ danh sách lại được dựng lại.",
     "leadEmpty": "Bảng xếp hạng này đang chờ những phép đo gió đầu tiên. Khi chúng về, Oostende, Brugge, Gent và Brussels sẽ vào chỗ theo tốc độ gió, với dải bờ Biển Bắc lộng gió thường vượt lên trên vùng nội địa khuất gió."
   },
+  "storm-cuba": {
+    "title": "Giông bão ở Cuba — Theo dõi gió trực tiếp",
+    "label": "Cuba",
+    "metaTitle": "Giông bão ở Cuba — tốc độ gió trực tiếp từng thành phố",
+    "metaDesc": "Tốc độ gió hiện tại ở từng thành phố lớn của Cuba, mạnh nhất lên trước, từ các đảo nhỏ phía bắc tới eo biển Windward, bảng xếp hạng làm lại mỗi giờ.",
+    "leadCity": "Mọi con số ở đây là tốc độ gió đo được, không phải một cảnh báo: {city} dẫn đầu với {value} km/h. Trên một hòn đảo dài và hẹp, cả hai bờ đều cảm nhận gió mậu dịch đông, dù dãy Sierra Maestra che chắn cho bờ đông nam còn mũi San Antonio thì phơi hẳn ra vịnh Mexico. {count} thành phố lộng gió nhất được sắp lại mỗi giờ một lần.",
+    "leadEmpty": "Từ tháng 6 đến tháng 11, vùng nhiệt đới điều khiển gió của Cuba; mùa đông thì đó là các đợt nortes, những front lạnh tràn xuống từ phía tây bắc. Khi số liệu về, bảng trực tiếp này sẽ xếp Santiago de Cuba, Pinar del Río, Cienfuegos và Matanzas theo tốc độ gió."
+  },
   "storm-czechia": {
     "title": "Bão ở Séc — Xếp hạng gió trực tiếp",
     "label": "Séc",
@@ -1398,6 +1750,14 @@
     "metaDesc": "Xếp hạng gió trực tiếp cho Séc: các vùng áp thấp Đại Tây Dương tràn qua dãy Šumava và Krkonoše, còn tốc độ gió tại các thành phố ở đây được tính lại mỗi giờ.",
     "leadCity": "Lúc này {city} là nơi gió thổi mạnh nhất — {value} km/h. Đất trống hứng trước: vành đai Krušné hory phía trên lòng chảo bắc Bohemia, các đỉnh Jeseníky, và những đồng bằng trống giữa chúng. Đây là {count} thành phố lộng gió nhất; thứ tự đổi theo mỗi lần cập nhật hằng giờ.",
     "leadEmpty": "Tốc độ gió vẫn chưa về tới. Khi có, Praha, Plzeň, Ústí nad Labem, Liberec và Hradec Králové sẽ được xếp từ gió mạnh nhất trở xuống, với các thị trấn trên sống núi thường ở nhóm trên."
+  },
+  "storm-dominican-republic": {
+    "title": "Giông bão ở Cộng hòa Dominica — Gió trực tiếp",
+    "label": "Cộng hòa Dominica",
+    "metaTitle": "Gió ở Cộng hòa Dominica — nơi gió thổi mạnh nhất",
+    "metaDesc": "Bảng xếp hạng gió trực tiếp của Cộng hòa Dominica: một cách đọc thẳng thắn về sức gió ở từng thành phố, xếp từ lộng gió nhất trở xuống và dựng lại mỗi giờ.",
+    "leadCity": "Thành phố lộng gió nhất Cộng hòa Dominica vào lúc này là {city}, với {value} km/h. Mùa bão kéo dài từ tháng 6 đến tháng 11, còn mùa đông thì các front lạnh chạm tới bờ bắc, trong khi dãy Cordillera Central phá vỡ dòng khí trong nội địa. {count} thành phố lộng gió nhất xuất hiện bên dưới, với thứ tự mới mỗi giờ.",
+    "leadEmpty": "Gió ở Cộng hòa Dominica phần lớn đến từ phía đông, thổi vào từ Đại Tây Dương hai bên bán đảo Samaná. Khi có số đo, trang này sẽ đặt Santo Domingo, Puerto Plata, La Romana và Higüey theo thứ tự tốc độ gió."
   },
   "storm-france": {
     "title": "Bão ở Pháp — Gió & Mưa trực tiếp",
@@ -1446,6 +1806,14 @@
     "metaDesc": "Bảng xếp hạng gió trực tiếp của Ý: những thành phố lộng gió nhất từ bờ biển Liguria xuống miền nam, khi gió tramontana và libeccio thổi, cập nhật mỗi giờ.",
     "leadCity": "Nơi lộng gió nhất nước Ý lúc này là {city} với {value} km/h. Khi gió tramontana và libeccio quét từ bờ biển Liguria xuống miền nam, bảng xếp hạng trực tiếp này liệt kê {count} thành phố lộng gió nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Nước Ý đang giông bão đến đâu — bờ tây bắc hay miền nam? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Genova, Trieste, Cagliari, Bari và nhiều nơi khác theo tốc độ gió."
+  },
+  "storm-jamaica": {
+    "title": "Gió mạnh ở Jamaica — Bảng xếp hạng trực tiếp",
+    "label": "Jamaica",
+    "metaTitle": "Gió ở Jamaica — những thành phố lộng gió nhất từng giờ",
+    "metaDesc": "Một cái nhìn trực tiếp về nơi gió Jamaica mạnh nhất: gió mậu dịch đông bắc, mùa nhiệt đới và các front mùa đông, theo từng thành phố, cập nhật mỗi đầu giờ.",
+    "leadCity": "Đứng đầu bảng gió của Jamaica là {city}, nơi không khí đang chuyển động ở {value} km/h. Gió mậu dịch đông bắc chạm dãy Blue Mountains trước tiên rồi đổ xuống các đồng bằng phía nam khô hơn; vùng nhiệt đới góp thêm thời tiết riêng từ tháng 6 đến tháng 11. Thứ tự gió trên cả {count} thành phố xáo lại từng giờ.",
+    "leadEmpty": "Những ngọn gió của Jamaica có tên riêng — Doctor Breeze thổi từ biển vào ban ngày, Undertaker's Breeze thổi từ đồi xuống ban đêm. Khi số liệu về, danh sách trực tiếp này sẽ đặt Kingston, Montego Bay, Spanish Town, Portmore và Mandeville theo thứ tự gió."
   },
   "storm-japan": {
     "title": "Bão và bão nhiệt đới ở Nhật Bản — Gió và mưa trực tiếp",
@@ -1567,6 +1935,14 @@
     "leadCity": "UV mạnh nhất nước Úc lúc này là ở {city}, ở mức UV {value}. Dưới ánh nắng gay gắt của nước Úc, từ vùng nhiệt đới phía bắc tới nội địa, bảng xếp hạng trực tiếp này liệt kê {count} thành phố có UV cao nhất, cập nhật mỗi giờ.",
     "leadEmpty": "UV ở Úc đang mạnh nhất ở đâu — vùng nhiệt đới phía bắc hay nội địa? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Darwin, Brisbane, Perth, Alice Springs và nhiều nơi khác theo chỉ số UV."
   },
+  "uv-index-bolivia": {
+    "title": "UV trên cao ở Bolivia — Bảng xếp hạng trực tiếp",
+    "label": "Bolivia",
+    "metaTitle": "Chỉ số UV ở Bolivia — nắng vùng cao xếp hạng trực tiếp",
+    "metaDesc": "Thành phố Bolivia nào đang đứng dưới ánh nắng gắt nhất vào lúc này, và cao nguyên altiplano cao hơn vùng thấp phía đông bao nhiêu — kiểm lại mỗi giờ.",
+    "leadCity": "Không khí loãng và khô của cao nguyên altiplano chặn được ít tia cực tím hơn hẳn không khí ngang mực nước biển, và {city} dẫn đầu Bolivia với chỉ số UV {value}. El Alto và Potosí nằm gần 4.000 m, mỗi kilômét độ cao lấy đi một lớp khí lẽ ra đã hấp thụ bớt tia nắng, còn các cánh đồng muối thì hắt ngược nó lên. Bảng xếp hạng gồm {count} thành phố, viết lại mỗi giờ.",
+    "leadEmpty": "Ít nơi có người ở nào nằm cao như cao nguyên altiplano của Bolivia, và phía trên dãy Tây Andes lại càng ít khí để làm dịu nắng. El Alto, La Paz, Potosí, Sucre và Tarija sẽ lấp đầy trang này ngay khi có số liệu, nắng gắt nhất lên trước."
+  },
   "uv-index-chile": {
     "title": "Chỉ số UV ở Chile — Bảng xếp hạng trực tiếp",
     "label": "Chile",
@@ -1574,6 +1950,14 @@
     "metaDesc": "Bảng xếp hạng UV trực tiếp của Chile: nơi nắng gắt nhất ngay lúc này — thuộc hàng UV cao nhất Trái Đất — từ Atacama xuôi xuống phía nam, cập nhật mỗi giờ.",
     "leadCity": "UV mạnh nhất Chile ngay lúc này là ở {city}, ở mức UV {value}. Dưới ánh nắng gay gắt của dãy Andes và sa mạc Atacama — thuộc hàng UV cao nhất Trái Đất — bảng xếp hạng trực tiếp này liệt kê {count} nơi có UV cao nhất, cập nhật mỗi giờ.",
     "leadEmpty": "UV ở Chile đang mạnh nhất nơi đâu — sa mạc Atacama hay thung lũng trung tâm? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Antofagasta, Santiago, La Serena, Arica và nhiều nơi khác theo chỉ số UV."
+  },
+  "uv-index-ecuador": {
+    "title": "Nắng xích đạo ở Ecuador — Chỉ số UV trực tiếp",
+    "label": "Ecuador",
+    "metaTitle": "Chỉ số UV ở Ecuador — nắng gắt nhất theo từng thành phố",
+    "metaDesc": "Bảng xếp hạng UV trực tiếp của Ecuador, nơi mặt trời giữa trưa gần như dựng đứng quanh năm và vùng sierra nằm cao trên lớp mù; thứ tự vẽ lại mỗi giờ.",
+    "leadCity": "Trên đường xích đạo, mặt trời giữa trưa gần như thẳng đứng trong mọi tháng, và UV của Ecuador đang lên cao nhất ở {city} với chỉ số UV {value}. Trong hành lang giữa hai dãy Andes ở độ cao trên 2.500 m thì còn rất ít khí quyển để lọc bớt tia nắng. {count} số đo mạnh nhất được liệt kê ở đây, cập nhật mỗi giờ.",
+    "leadEmpty": "Mặt trời hôm nay đang làm việc nặng đến đâu trên vùng sierra? Ngay khi có số liệu, trang trực tiếp này sẽ sắp Quito, Ambato, Riobamba, Cuenca, Loja và các thành phố khác theo chỉ số UV, mạnh nhất lên trên cùng."
   },
   "uv-index-new-zealand": {
     "title": "Chỉ số UV ở New Zealand — Xếp hạng trực tiếp",

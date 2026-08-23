@@ -167,6 +167,14 @@
     "leadCity": "Najzimniej na Białorusi jest obecnie w mieście {city} — {value} °C. Kraj leży głęboko we wnętrzu kontynentu i wychładza się od północnych pojezierzy przez dorzecze Dniepru po błota Prypeci na Polesiu, a Grzęda Białoruska podnosi środek kraju wyżej i czyni go jeszcze chłodniejszym. Uszeregowanych jest {count} miast, a każda godzina przynosi nowe sortowanie.",
     "leadEmpty": "Które białoruskie miasto notuje o tej godzinie najniższą temperaturę w kraju? Gdy napłyną pierwsze obserwacje, ta tabela uszereguje Mińsk, Witebsk, Homel, Mohylew i Brześć, z najniższym odczytem na szczycie."
   },
+  "cold-snap-bolivia": {
+    "title": "Chłód Altiplano w Boliwii — temperatury na żywo",
+    "label": "Boliwia",
+    "metaTitle": "Atak chłodu w Boliwii — gdzie termometr stoi najniżej",
+    "metaDesc": "Ranking temperatury dla Boliwii na żywo: o tym, kto jest najzimniejszy, decydują pogodne noce na wysokim płaskowyżu i surazo napływające znad Chaco, co godzinę.",
+    "leadCity": "Boliwijskiemu rankingowi chłodu przewodzi w tej chwili {city} z {value} °C. Zimno jest tu kwestią wysokości, a nie zimy w europejskim rozumieniu: Altiplano oddaje ciepło w ciągu kilku godzin po zachodzie słońca, a gdy surazo pcha na północ, chłód sięga także Chaco i llanos. {count} najzimniejszych miast jest przestawianych wraz z napływem świeżych odczytów.",
+    "leadEmpty": "Boliwijskie zimno siedzi wysoko i przychodzi szybko po zmroku. W chwili napłynięcia obserwacji ta strona ustawi Oruro, Cochabambę, Santa Cruz de la Sierra, Trinidad, Yacuibę i kolejne miasta w kolejności według temperatury, od najzimniejszego."
+  },
   "cold-snap-canada": {
     "title": "Atak mrozu w Kanadzie — temperatury na żywo",
     "label": "Kanada",
@@ -303,6 +311,14 @@
     "leadCity": "Najdłuższa susza w USA trwa teraz w miejscowości {city} — {value} dni od ostatniego deszczu. Od suchego południowego zachodu po południowe równiny ten ranking na żywo wymienia {count} miast, w których najdłużej nie padało, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w USA najdłużej nie padało — na południowym zachodzie czy w Kalifornii? Gdy napłyną odczyty, ten ranking na żywo uszereguje Phoenix, Las Vegas, Los Angeles, El Paso i inne według liczby dni bez deszczu."
   },
+  "dust-storm-sudan": {
+    "title": "Pył haboob w Sudanie — monitoring na żywo",
+    "label": "Sudan",
+    "metaTitle": "Haboob nad Sudanem — najwyższe stężenia pyłu teraz",
+    "metaDesc": "Sudański pył to sprawa lata, nie zimy: ten ranking na żywo pokazuje, gdzie stężenie pustynnego pyłu jest najwyższe w sezonie haboob, z aktualizacją co godzinę.",
+    "leadCity": "Nad miastem {city} wisi najcięższy pustynny pył w Sudanie — {value} µg/m³. To pogoda haboob: między majem a wrześniem ściana piasku pędzi przed letnimi burzami, poderwana z Pustyni Bajuda i wydm qoz w Kordofanie, a światło dnia na godzinę czy dwie robi się pomarańczowe. {count} miast, aktualizowanych o pełnej godzinie.",
+    "leadEmpty": "Do czasu pierwszych pomiarów zapylenia nie ma czego szeregować. Gdy napłyną, Chartum, Omdurman, Port Sudan, Al-Faszir i Nijala ustawią się według ciężaru pustynnego piasku wiszącego w powietrzu nad każdym z nich."
+  },
   "feels-like-egypt": {
     "title": "Temperatura odczuwalna w Egipcie — ranking na żywo",
     "label": "Egipt",
@@ -318,6 +334,14 @@
     "metaDesc": "Ranking temperatury odczuwalnej dla Grecji na żywo: gdzie temperatura odczuwalna jest teraz najwyższa, od równin śródlądzia po wyspy, aktualizacja co godzinę.",
     "leadCity": "Odczuwalnie najgoręcej w Grecji jest teraz w miejscowości {city} — temperatura odczuwalna sięga {value} °C. Tam, gdzie upał łączy się z wilgocią, ten ranking na żywo wymienia {count} miejsc, w których jest najgoręcej, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Grecji jest teraz odczuwalnie najgoręcej — na równinach śródlądzia czy na wyspach? Gdy napłyną odczyty, ten ranking na żywo uszereguje Ateny, Saloniki, Larisę, Heraklion i inne według temperatury odczuwalnej."
+  },
+  "feels-like-israel": {
+    "title": "Temperatura odczuwalna w Izraelu — ranking na żywo",
+    "label": "Izrael",
+    "metaTitle": "Odczuwalny upał w Izraelu — najbardziej parne miasta",
+    "metaDesc": "Ranking temperatury odczuwalnej dla Izraela, pokazujący, jak wilgotne śródziemnomorskie powietrze na nizinie nadmorskiej czyni popołudnie cieplejszym, niż wskazuje termometr.",
+    "leadCity": "Najwyższą temperaturę odczuwalną w Izraelu — tę, która wlicza w upał wilgotność — ma {city}: {value} °C. Na nizinie nadmorskiej wilgotne powietrze znad Morza Śródziemnego nie pozwala potowi parować, więc Tel Awiw i Hajfa bywają cięższe od suchszych miast w głębi lądu. Kolejność wszystkich {count} miast zmienia się co godzinę.",
+    "leadEmpty": "To wilgotność decyduje o tym, jak naprawdę czuje się wybrzeże. Gdy napłyną pierwsze odczyty, ta strona uszereguje Aszdod, Netanję, Aszkelon, Herclijję i Naharijję według temperatury odczuwalnej, od najwyższej, a kolejność będzie powstawać od nowa co godzinę."
   },
   "feels-like-italy": {
     "title": "Temperatura odczuwalna we Włoszech — ranking na żywo",
@@ -439,6 +463,30 @@
     "leadCity": "Najsilniejszy przymrozek w Wielkiej Brytanii jest tej nocy w miejscowości {city}, gdzie minimum spada do {value} °C. Od podatnych na przymrozki szkockich dolin po osłonięte kotliny w głębi kraju ten ranking na żywo wymienia {count} najzimniejszych miejsc nocą, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Wielkiej Brytanii przymrozek jest tej nocy najsilniejszy — w szkockich dolinach czy w głębi Anglii? Gdy napłyną odczyty, ten ranking na żywo uszereguje Aviemore, Braemar, Shawbury, Benson i inne według nocnego minimum."
   },
+  "harmattan-dust-ghana": {
+    "title": "Harmattan w Ghanie — ranking pyłu na żywo",
+    "label": "Ghana",
+    "metaTitle": "Harmattan w Ghanie — gdzie pył jest najgęstszy",
+    "metaDesc": "Ranking pyłu harmattanu dla Ghany, gdy grudniowe zamglenie sięga od północnych sawann aż po samo wybrzeże, z nowym sortowaniem co godzinę.",
+    "leadCity": "Co grudzień harmattan spycha powietrze na południe znad pustyni, szarzy niebo nad Tamale i Kumasi, dociera do brzegu w Akrze i dryfuje dalej nad Zatokę Beninu; w tej chwili największy ładunek pyłu w Ghanie niesie {city} — {value} µg/m³. Zestawiono tu {count} miast, przeliczanych co godzinę.",
+    "leadEmpty": "Czy zamglenie harmattanu dotarło dziś aż na wybrzeże? Gdy tylko model pyłu poda wyniki, ten ranking na żywo uszereguje Tamale, Kumasi, Akrę i Cape Coast według stężenia pustynnego pyłu."
+  },
+  "harmattan-dust-nigeria": {
+    "title": "Harmattan w Nigerii — monitoring pyłu na żywo",
+    "label": "Nigeria",
+    "metaTitle": "Pył harmattanu w Nigerii — gdzie zamglenie jest największe",
+    "metaDesc": "Ranking pustynnego pyłu dla północnej Nigerii w sezonie harmattanu: gdzie saharyjskie zamglenie jest najgęstsze od grudnia do lutego, z aktualizacją co godzinę.",
+    "leadCity": "Najgęstszy pył harmattanu w Nigerii zalega w tej chwili nad miastem {city} — {value} µg/m³. Niesione na południe znad Sahary między grudniem a lutym zamglenie potrafi na całe dni przytłumić słońce nad Katsiną, basenem jeziora Czad i Płaskowyżem Jos. Ten ranking na żywo zestawia {count} miast według zapylenia, godzina po godzinie.",
+    "leadEmpty": "Harmattan potrafi trzymać północ Nigerii pod szarym niebem przez wiele dni z rzędu. Gdy tylko pojawią się wyniki modelu, ta strona uszereguje Kano, Maiduguri, Jos i Zarię według ilości pyłu saharyjskiego w powietrzu."
+  },
+  "harmattan-dust-senegal": {
+    "title": "Harmattan nad Senegalem — ranking pyłu na żywo",
+    "label": "Senegal",
+    "metaTitle": "Zamglenie harmattanu nad Senegalem — gdzie pyłu najwięcej",
+    "metaDesc": "Poziom pustynnego pyłu w Senegalu miasto po mieście: jak gęste jest w tej chwili zimowe zamglenie harmattanu i które miejsca leżą pod nim, co godzinę.",
+    "leadCity": "Z wynikiem {value} µg/m³ miasto {city} leży pod najgęstszym pyłem harmattanu w Senegalu. Od grudnia do lutego ten suchy wiatr północno-wschodni ciągnie drobny piasek znad zachodniej Sahary i mauretańskich ergów, na całe dni wybielając niebo nad Lougą i Dżolofem. {count} miast, z nowymi odczytami co godzinę.",
+    "leadEmpty": "Danych o zapyleniu jeszcze nie ma. Gdy napłyną, ta strona uszereguje Dakar, Thiès, Saint-Louis, Diourbel i Toubę według tego, ile saharyjskiego piasku harmattan trzyma w powietrzu nad nimi."
+  },
   "heatwave-afghanistan": {
     "title": "Upały w Afganistanie — ranking temperatur na żywo",
     "label": "Afganistan",
@@ -462,6 +510,14 @@
     "metaDesc": "Ranking upałów w Algierii na żywo: najgorętsze miasta od wybrzeża Morza Śródziemnego przez wysokie płaskowyże po saharyjskie południe, uszeregowane według temperatury i aktualizowane co godzinę.",
     "leadCity": "Aktualnie najgoręcej w Algierii jest tam, gdzie prowadzi {city} z odczytem {value} °C. Od wybrzeża śródziemnomorskiego przez wysokie płaskowyże po saharyjskie południe ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Algierii jest teraz najgoręcej — na wybrzeżu czy na saharyjskim południu? Gdy napłyną pomiary, ten ranking na żywo uszereguje Algier, Oran, Konstantynę, Warglę i inne miasta według temperatury."
+  },
+  "heatwave-angola": {
+    "title": "Fala upałów w Angoli — temperatury na żywo",
+    "label": "Angola",
+    "metaTitle": "Upały w Angoli — mglisty brzeg, gorące niziny",
+    "metaDesc": "Największe miasta Angoli uszeregowane według bieżącej temperatury: czy dzienne ciepło siedzi na północy, na wschodzie w Lundach, czy w dół ku Kunene.",
+    "leadCity": "Tam, gdzie zimny Prąd Benguelski traci uchwyt, Angola szybko się nagrzewa: {city} pokazuje {value} °C, przed każdym innym miastem w tym zestawieniu. Wybrzeże Namibe i Lobito zachowuje swoją mgłę cacimbo, podczas gdy niziny w głębi lądu, poniżej planalto, pną się w górę; ta tabela {count} miast jest odświeżana co godzinę.",
+    "leadEmpty": "Czy w Angoli najgoręcej jest nad dolną Kwanzą, czy daleko na wschodzie, ku Moxico? Luanda, Huambo, Malanje, Saurimo i Menongue ustawią się tutaj w kolejności, gdy tylko napłyną pierwsze wartości."
   },
   "heatwave-argentina": {
     "title": "Fala upałów w Argentynie — temperatury na żywo",
@@ -559,6 +615,14 @@
     "leadCity": "Najgorętszym miejscem w Chinach jest w tej chwili {city} z temperaturą {value} °C. Od „miast-pieców” w dorzeczu Jangcy po Kotlinę Turfańską w Sinciangu ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie jest teraz najgoręcej w Chinach — w dorzeczu Jangcy czy na pustyni Sinciangu? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Chongqing, Wuhan, Xi’an, Turfan i inne miasta według temperatury."
   },
+  "heatwave-colombia": {
+    "title": "Fala upałów w Kolumbii — temperatury na żywo",
+    "label": "Kolumbia",
+    "metaTitle": "Upały w Kolumbii — ranking najgorętszych miast",
+    "metaDesc": "Ranking temperatury największych miast Kolumbii na żywo, od najgorętszego, tak by dzienna skrajność była widoczna od razu i śledzona godzina po godzinie.",
+    "leadCity": "Powietrze w mieście {city} ma {value} °C — najwięcej w całej Kolumbii o tej godzinie. Upał należy tu do niziny karaibskiej i doliny Magdaleny, od La Guajiry po pustynię Tatacoa, a nie do chłodnych miast Kordyliery Wschodniej. {count} najgorętszych miast jest przestawianych co godzinę.",
+    "leadEmpty": "Ta strona rusza dopiero z pierwszymi odczytami. Najgorętsze powietrze w kraju zbiera się na nizinach Cesaru i Sinú, a nie na płaskowyżach, więc warto patrzeć na Barranquillę, Santa Martę, Valledupar, Monterię i Neivę."
+  },
   "heatwave-croatia": {
     "title": "Fala upałów w Chorwacji — temperatury na żywo",
     "label": "Chorwacja",
@@ -566,6 +630,14 @@
     "metaDesc": "Ranking upałów w Chorwacji na żywo: najgorętsze miasta od Niziny Panońskiej w Slawonii po wybrzeże Dalmacji, uszeregowane według temperatury i aktualizowane co godzinę.",
     "leadCity": "Najgoręcej w Chorwacji jest teraz w mieście {city}, które osiąga {value} °C. Od Niziny Panońskiej w Slawonii po wybrzeże Dalmacji ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Chorwacji jest teraz najgoręcej — w śródlądowej Slawonii czy na wybrzeżu Dalmacji? Gdy napłyną pomiary, ten ranking na żywo uszereguje Zagrzeb, Split, Osijek i inne miasta według temperatury."
+  },
+  "heatwave-cuba": {
+    "title": "Fala upałów na Kubie — temperatury miast na żywo",
+    "label": "Kuba",
+    "metaTitle": "Upały na Kubie — najgorętsze miasta w tej chwili",
+    "metaDesc": "Ranking upałów dla Kuby na żywo: najwyższe dzienne odczyty należą zwykle do równin Camagüey i suchej kotliny Guantánamo, a ranking powstaje od nowa co godzinę.",
+    "leadCity": "Bryza morska chłodzi kubańskie wybrzeża przez całe popołudnie, podczas gdy wnętrze wyspy powoli się nagrzewa, i o tej godzinie najwyższy odczyt trzyma {city} — {value} °C. Ciepło buduje się najpierw nad doliną Cauto i niskimi równinami środka wyspy. Wymieniono tu {count} najgorętszych miast, przestawianych co godzinę.",
+    "leadEmpty": "Najwyższe temperatury na Kubie pojawiają się zwykle w głębi lądu albo na osłoniętym południowym wybrzeżu, a nie po nawietrznej stronie północnej. Hawana, Holguín, Las Tunas i Bayamo są tu szeregowane według temperatury powietrza, od najgorętszego, z kolejnością ustalaną na nowo co godzinę."
   },
   "heatwave-cyprus": {
     "title": "Fala upałów na Cyprze — temperatury na żywo",
@@ -591,6 +663,14 @@
     "leadCity": "Najcieplejszym miejscem w Danii jest w tej chwili {city} z temperaturą {value} °C. Od półwyspu Jutlandia przez Fionię po Zelandię ten ranking na żywo zestawia {count} najcieplejszych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie jest teraz najcieplej w Danii — na Jutlandii czy na Zelandii? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Kopenhagę, Aarhus, Odense, Aalborg i inne miasta według temperatury."
   },
+  "heatwave-dominican-republic": {
+    "title": "Fala upałów na Dominikanie — ranking na żywo",
+    "label": "Dominikana",
+    "metaTitle": "Upał na Dominikanie — najgorętsze miasta na żywo",
+    "metaDesc": "Gdzie skupia się teraz dominikański upał: osłonięte doliny w głębi lądu zwykle biją przewiewne wybrzeże, a kolejność jest przeliczana co godzinę.",
+    "leadCity": "Ciepło zbiera się na Dominikanie w osłoniętej dolinie Cibao i w półsuchej Hoya de Enriquillo — kotlinie wokół jeziora Enriquillo, leżącej poniżej poziomu morza — a najwyżej stoi w tej chwili {city} z {value} °C. Uszeregowano tu {count} najgorętszych miast, z aktualizacją co godzinę.",
+    "leadEmpty": "Upał w głębi lądu i bryza od morza rzadko się na Dominikanie zgadzają. Gdy napłyną pierwsze odczyty, poniższa tabela wypełni się nazwami Santiago, San Francisco de Macorís, San Juan de la Maguana i Barahona, od najgorętszego."
+  },
   "heatwave-egypt": {
     "title": "Fala upałów w Egipcie — temperatury na żywo",
     "label": "Egipt",
@@ -599,6 +679,14 @@
     "leadCity": "W tej chwili najgoręcej w Egipcie notuje {city} — {value} °C. Wzdłuż Nilu i na okalającej go pustyni, od Kairu aż po Asuan, ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Egipcie jest teraz najgoręcej — w delcie Nilu czy na południowej pustyni? Gdy napłyną pomiary, ten ranking na żywo uszereguje Kair, Gizę, Luksor, Asuan i inne miasta według temperatury."
   },
+  "heatwave-ethiopia": {
+    "title": "Fala upałów w Etiopii — temperatury na żywo",
+    "label": "Etiopia",
+    "metaTitle": "Upały w Etiopii — najgorętsze miasta nizin",
+    "metaDesc": "Etiopski upał to historia nizin, a ten ranking śledzi go od krawędzi wyżyny po równiny Afaru i Ogadenu, miasto po mieście i z aktualizacją co godzinę.",
+    "leadCity": "Na czele etiopskiego rankingu upałów stoi {city} z wynikiem {value} °C. Ciepło należy tu do niskich terenów, nie do płaskowyżu — do Kotliny Danakilskiej w Afarze, doliny Auaszu i równin Ogadenu na wschód od krawędzi wyżyny — a tabela obejmująca {count} miast jest aktualizowana godzina po godzinie.",
+    "leadEmpty": "Najgorętsze etiopskie powietrze rzadko osiada na płaskowyżu; gromadzi się na nizinach Afaru i Somali. Gdy napłyną pomiary, ten ranking uszereguje Dire Dawę, Gode, Jijigę, Semerę i Arba Minch według temperatury."
+  },
   "heatwave-france": {
     "title": "Fala upałów we Francji — temperatury na żywo",
     "label": "Francja",
@@ -606,6 +694,14 @@
     "metaDesc": "Ranking upałów we Francji na żywo: najgorętsze miasta od doliny Rodanu po śródziemnomorskie południe i południowy zachód, uszeregowane według temperatury i aktualizowane co godzinę.",
     "leadCity": "Najgorętszym miastem Francji jest w tej chwili {city} z temperaturą {value} °C. Od doliny Rodanu po śródziemnomorskie południe i równiny południowego zachodu ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie we Francji jest teraz najgoręcej — w dolinie Rodanu czy na śródziemnomorskim południu? Gdy napłyną pomiary, ten ranking na żywo uszereguje Paryż, Marsylię, Lyon, Tuluzę i inne miasta według temperatury."
+  },
+  "heatwave-ghana": {
+    "title": "Fala upałów w Ghanie — ranking upałów na żywo",
+    "label": "Ghana",
+    "metaTitle": "Upały w Ghanie — temperatury na żywo, miasto po mieście",
+    "metaDesc": "Tabela temperatur dla Ghany na żywo, gdzie najostrzejszy upał osiada zwykle na sawannie powyżej Wolty Białej, a kolejność powstaje od nowa co godzinę.",
+    "leadCity": "Cieplej niż w mieście {city} nie jest w tej chwili nigdzie w Ghanie — {value} °C. Otwarta sawanna regionów Upper East i Upper West nagrzewa się najszybciej, podczas gdy pas lasu i brzegi Jeziora Wolta trzymają się o stopień czy dwa niżej. Ta tabela na żywo zestawia {count} najgorętszych miast kraju i sortuje się o pełnej godzinie.",
+    "leadEmpty": "Sawanna na północy czy głąb lądu za pasem lasu — gdzie ghański upał jest najsilniejszy? W chwili napłynięcia odczytów ta tabela na żywo uszereguje Bolgatangę, Wa, Sunyani i Techiman według bieżącej temperatury."
   },
   "heatwave-greece": {
     "title": "Fala upałów w Grecji — temperatury na żywo",
@@ -671,6 +767,14 @@
     "leadCity": "Najcieplejszym miejscem w Irlandii jest obecnie {city} z temperaturą {value} °C. Od osłoniętych terenów środkowych po bardziej słoneczny południowy wschód ten ranking na żywo zestawia {count} najcieplejszych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie jest teraz najcieplej w Irlandii — na terenach środkowych czy na południowym wschodzie? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Dublin, Cork, Limerick, Kilkenny i inne miasta według temperatury."
   },
+  "heatwave-israel": {
+    "title": "Fala upałów w Izraelu — temperatury na żywo",
+    "label": "Izrael",
+    "metaTitle": "Upały w Izraelu — szaraw i dno rowu jordańskiego",
+    "metaDesc": "Ranking temperatury dla Izraela na żywo, śledzący upał gromadzący się w Dolinie Jordanu, niecce Morza Martwego i Arawie, odświeżany co godzinę.",
+    "leadCity": "Najwyżej w Izraelu wskazuje w tej chwili termometr w mieście {city} — {value} °C. Upał gromadzi się najpierw na dnie rowu — w Dolinie Jordanu, niecce Morza Martwego i Arawie — a gdy zaczyna wiać szaraw, rozlewa się na zachód, na góry. Ten ranking na żywo obejmuje {count} najgorętszych miast kraju i aktualizuje się co godzinę.",
+    "leadEmpty": "Arawa i Dolina Jordanu przerzucają się dzienną maksymalną temperaturą kraju, a północny Negew depcze im po piętach — kto ma ją teraz? Gdy napłyną obserwacje, ta tabela ustawi Ejlat, Tyberiadę, Bet Sze'an i Beer Szewę według temperatury powietrza."
+  },
   "heatwave-italy": {
     "title": "Fala upałów we Włoszech — temperatury na żywo",
     "label": "Włochy",
@@ -678,6 +782,14 @@
     "metaDesc": "Ranking upałów we Włoszech na żywo: najgorętsze miasta od Niziny Padańskiej po Sycylię i Sardynię, uszeregowane według temperatury i aktualizowane co godzinę.",
     "leadCity": "Najgorętszym miejscem we Włoszech jest w tej chwili {city} z temperaturą {value} °C. Od dusznej Niziny Padańskiej po Sycylię i Sardynię ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie we Włoszech jest teraz najgoręcej — na Nizinie Padańskiej czy na południowych wyspach? Gdy napłyną pomiary, ten ranking na żywo uszereguje Rzym, Mediolan, Neapol, Palermo i inne miasta według temperatury."
+  },
+  "heatwave-ivory-coast": {
+    "title": "Upał na Wybrzeżu Kości Słoniowej — ranking na żywo",
+    "label": "Wybrzeże Kości Słoniowej",
+    "metaTitle": "Upał na Wybrzeżu Kości Słoniowej — najgorętsze miasta",
+    "metaDesc": "Ranking upałów dla największych miast Wybrzeża Kości Słoniowej na żywo, uszeregowanych według bieżącej temperatury powietrza i przestawianych co godzinę.",
+    "leadCity": "Najwyższy odczyt na Wybrzeżu Kości Słoniowej należy do miasta {city} — {value} °C. Temperatury sięgają szczytu w suchych miesiącach przed pierwszymi deszczami, gdy sawanna za rzekami Komoé i Bandama wyprzedza południowy pas lasu, a bryza znad Zatoki Gwinejskiej trzyma w ryzach lagunowe wybrzeże. {count} miast, przestawianych co godzinę.",
+    "leadEmpty": "Północ Wybrzeża Kości Słoniowej bywa gorętsza niż wybrzeże, a ten ranking pokazuje tę różnicę. Gdy napłyną odczyty, uszereguje Korhogo, Ferkessédougou, Bouaké, Odienné i Bondoukou według temperatury."
   },
   "heatwave-japan": {
     "title": "Fala upałów w Japonii — temperatury na żywo",
@@ -687,6 +799,22 @@
     "leadCity": "Najgorętszym miejscem w Japonii jest obecnie {city} z temperaturą {value} °C. Od dusznych śródlądowych kotlin Honsiu po Nizinę Kanto ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie jest teraz najgoręcej w Japonii — w śródlądowych kotlinach czy na Nizinie Kanto? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Tokio, Osakę, Nagoję, Kumagayę i inne miasta według temperatury."
   },
+  "heatwave-jordan": {
+    "title": "Fala upałów w Jordanii — ranking upałów na żywo",
+    "label": "Jordania",
+    "metaTitle": "Upały w Jordanii — od rowu jordańskiego po Badię",
+    "metaDesc": "Ranking upałów dla Jordanii na żywo: które miasta stoją najwyżej, od dna Wadi Araba po bazaltową Badię na wschodzie, z listą budowaną co godzinę.",
+    "leadCity": "Najwyższa temperatura w Jordanii wynosi o tej godzinie {value} °C i notuje ją {city}. Kraj dzieli się na wyżyny wokół Ammanu i Adżlunu, które oddają ciepło po zmroku, oraz niskie tereny Wadi Araba i wschodniej Badii, gdzie chamsin potrafi trzymać temperaturę wysoko przez cały dzień. {count} miast, przestawianych co godzinę.",
+    "leadEmpty": "Skrajności leżą w Jordanii daleko od siebie: dno rowu, południowa pustynia w okolicach Wadi Rum, północny płaskowyż. Gdy napłyną odczyty, ten ranking ustawi Akabę, Ma'an, Az-Zarkę, Al-Mafrak i Al-Karak według temperatury, z odświeżaniem raz na godzinę."
+  },
+  "heatwave-kenya": {
+    "title": "Fala upałów w Kenii — temperatury na żywo",
+    "label": "Kenia",
+    "metaTitle": "Upały w Kenii — gdzie jest teraz najgoręcej w kraju",
+    "metaDesc": "Ranking temperatury największych miast Kenii na żywo, gdzie rekordy należą zwykle do suchej północy i nizin nad rzeką Taną, odświeżany co godzinę.",
+    "leadCity": "Żadne kenijskie miasto nie jest w tej chwili cieplejsze niż {city} — {value} °C. Upał zbiera się nad suchymi terenami wokół Jeziora Turkana i Pustyni Chalbi, a potem rozlewa się na równiny nad rzeką Taną, z dala od chłodnych wyżyn; ten ranking obejmuje {count} najgorętszych miast i aktualizuje się co godzinę.",
+    "leadEmpty": "Czy kenijski upał siedzi na dalekiej północy, czy na wschodnich równinach? Gdy tylko napłyną odczyty, ten ranking na żywo uszereguje Lodwar, Garissę, Wajir, Isiolo i Malindi według temperatury powietrza."
+  },
   "heatwave-kuwait": {
     "title": "Fala upałów w Kuwejcie — temperatury na żywo",
     "label": "Kuwejt",
@@ -694,6 +822,22 @@
     "metaDesc": "Ranking upałów w Kuwejcie na żywo: najgorętsze miasta u szczytu Zatoki Perskiej, jedne z najgorętszych miejsc na Ziemi, uszeregowane według temperatury i aktualizowane co godzinę.",
     "leadCity": "Najgorętszym miejscem w Kuwejcie jest w tej chwili {city} z temperaturą {value} °C. U szczytu Zatoki Perskiej — gdzie letnie odczyty należą do najwyższych na Ziemi — ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Jak dotkliwy jest teraz upał w Kuwejcie? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Kuwejt, Al-Ahmadi, Hawalli i inne miasta według temperatury."
+  },
+  "heatwave-lebanon": {
+    "title": "Fala upałów w Libanie — najgorętsze miasta na żywo",
+    "label": "Liban",
+    "metaTitle": "Upały w Libanie — temperatury na żywo, od najwyższej",
+    "metaDesc": "Ranking temperatury libańskich miast, od Doliny Bekaa i korytarza Litani po zachodnie stoki pasma Liban, aktualizowany godzina po godzinie.",
+    "leadCity": "{city} pokazuje teraz {value} °C — najwyżej ze wszystkich libańskich miast. Zamknięta między pasmem Liban a Antylibanem Dolina Bekaa mocno pnie się w górę przez popołudnie i szybko stygnie, gdy zejdzie z niej słońce, podczas gdy wybrzeże pozostaje łagodniejsze i o wiele bardziej parne. Pełna lista liczy {count} miast i sortuje się co godzinę.",
+    "leadEmpty": "Między wybrzeżem a Bekaa Liban prowadzi dwa klimaty naraz. Gdy napłyną pierwsze odczyty, ten ranking ustawi Zahle, Baalbek, Hermel, Chtaurę i Aley według temperatury powietrza, od najgorętszego, i zbuduje się od nowa co godzinę."
+  },
+  "heatwave-libya": {
+    "title": "Fala upałów w Libii — temperatury miast na żywo",
+    "label": "Libia",
+    "metaTitle": "Upały w Libii — wybrzeże kontra głęboka Sahara",
+    "metaDesc": "Najgorętsze libijskie miasto zmienia się wraz z wiatrem: ta tabela co godzinę porządkuje duże miasta według temperatury i pokazuje, gdzie padło dzisiejsze maksimum.",
+    "leadCity": "Libia rozciąga się między saharyjskim wnętrzem wokół Fezzanu a wąskim pasem wybrzeża nad Wielką Syrtą i te dwa światy potrafią być od siebie bardzo odległe; o tej godzinie najwyższy odczyt — {value} °C — należy do miasta {city}. {count} miast jest tu wymienionych od najgorętszego, z aktualizacją co godzinę.",
+    "leadEmpty": "Gdy gibli wieje na północ znad Sahary, wybrzeże potrafi nagrzać się szybciej niż pustynia za nim. Trypolis, Bengazi, Sabha, Misrata i Tobruk zajmą swoje miejsca w tabeli, gdy tylko napłyną pierwsze temperatury."
   },
   "heatwave-liechtenstein": {
     "title": "Fala upałów w Liechtensteinie — temperatury na żywo",
@@ -751,6 +895,14 @@
     "leadCity": "Aktualnie najgorętsze miasto Maroka to {city} z temperaturą {value} °C. Od wybrzeża Atlantyku przez pasma Atlasu po saharyjskie południe ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Maroku jest teraz najgoręcej — na wybrzeżu Atlantyku czy na przedsaharyjskich równinach? Gdy napłyną pomiary, ten ranking na żywo uszereguje Marrakesz, Casablankę, Fez i inne miasta według temperatury."
   },
+  "heatwave-mozambique": {
+    "title": "Upał w Mozambiku — ranking temperatur na żywo",
+    "label": "Mozambik",
+    "metaTitle": "Ranking upałów w Mozambiku — od Tete po wybrzeże Maputo",
+    "metaDesc": "Spojrzenie na żywo na to, które mozambickie miasta są o tej godzinie najgorętsze — od wyżyny Niassa i płaskowyżu Nampula po brzeg Oceanu Indyjskiego, co godzinę.",
+    "leadCity": "W zestawieniu według temperatury powietrza największe miasta Mozambiku stawiają o tej godzinie na pierwszym miejscu {city} z wynikiem {value} °C. Najostrzejszy upał buduje się zwykle w dolinie Zambezi poniżej Cahora Bassa i na niskich terenach Limpopo w prowincji Gaza, z dala od bryzy znad Kanału Mozambickiego. Ten ranking na żywo obejmuje {count} miast i sortuje się co godzinę.",
+    "leadEmpty": "Ostrzejszy upał w głębi lądu czy nad brzegiem Oceanu Indyjskiego? Gdy napłyną pierwsze obserwacje, ranking ustawi Tete, Nampulę, Maputo, Matolę i Xai-Xai w kolejności według temperatury."
+  },
   "heatwave-myanmar": {
     "title": "Fala upałów w Mjanmie — temperatury na żywo",
     "label": "Mjanma",
@@ -766,6 +918,14 @@
     "metaDesc": "Ranking upałów w Namibii na żywo: najgorętsze miejscowości od wybrzeża Pustyni Namib po interior Kalahari, uszeregowane według temperatury i aktualizowane co godzinę.",
     "leadCity": "Najgorętszym miejscem w Namibii jest obecnie {city} z temperaturą {value} °C. Między Pustynią Namib nad Atlantykiem a interiorem Kalahari ten ranking na żywo zestawia {count} najgorętszych miejscowości kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie jest teraz najgoręcej w Namibii — na pustynnym wybrzeżu czy w interiorze Kalahari? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Windhuk, Walvis Bay, Oshakati i inne miejscowości według temperatury."
+  },
+  "heatwave-nigeria": {
+    "title": "Fala upałów w Nigerii — temperatury na żywo",
+    "label": "Nigeria",
+    "metaTitle": "Upały w Nigerii — najgorętsze miasta w tej chwili",
+    "metaDesc": "Ranking upałów w Nigerii na żywo: w którym dużym mieście jest teraz najcieplej — od suchych równin Sokoto-Rima po szeroką dolinę Benue — z nowym zestawieniem co godzinę.",
+    "leadCity": "Nigeryjski upał osiąga szczyt w mieście {city} — {value} °C. Od suchych równin Sokoto-Rima na dalekim północnym zachodzie po szeroką dolinę Benue na wschodzie ten ranking na żywo zestawia {count} najgorętszych miast kraju według bieżącej temperatury powietrza i odświeża się co godzinę.",
+    "leadEmpty": "Które nigeryjskie miasto notuje o tej porze najwyższą temperaturę — daleki północny zachód czy niziny u zbiegu Nigru i Benue? Gdy napłyną pierwsze pomiary, ten ranking uszereguje Sokoto, Birnin Kebbi, Yolę i Lokoję według temperatury powietrza."
   },
   "heatwave-north-macedonia": {
     "title": "Fala upałów w Macedonii Północnej — ranking gorąca na żywo",
@@ -790,6 +950,14 @@
     "metaDesc": "Ranking upałów dla Pakistanu na żywo: najgorętsze miasta od równin Sindhu po południowy Pendżab, uszeregowane według temperatury i aktualizowane co godzinę.",
     "leadCity": "Najgorętszym miejscem w Pakistanie jest teraz {city} — {value} °C. Od równin Sindhu — gdzie notuje się jedne z najwyższych temperatur na Ziemi — po południowy Pendżab ten ranking na żywo wymienia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Pakistanie jest teraz najgoręcej — w Sindhu czy w południowym Pendżabie? Gdy napłyną odczyty, ten ranking na żywo uszereguje Jacobabad, Sibi, Multan, Karaczi i inne według temperatury."
+  },
+  "heatwave-paraguay": {
+    "title": "Fala upałów w Paragwaju — ranking temperatur na żywo",
+    "label": "Paragwaj",
+    "metaTitle": "Upały w Paragwaju — które miasta są dziś najgorętsze",
+    "metaDesc": "Odczyt paragwajskiego upału na żywo, od suchego Chaco po dolinę Parany na wschodzie, z każdym dużym miastem ustawionym według temperatury, co godzinę.",
+    "leadCity": "Lato trwa w Paragwaju od grudnia do lutego, a najwyższą temperaturę w kraju notuje teraz {city} — {value} °C. Chaco na zachód od rzeki Paragwaj piecze mocniej niż wilgotny wschód, a gorący i wilgotny viento norte podbija odczyty, dopóki nie przerwie go front chłodny. Nowa godzina przynosi nową kolejność wszystkich {count} miast.",
+    "leadEmpty": "Która połowa kraju jest dziś gorętsza — suche Chaco czy wilgotny wschód? W chwili napłynięcia temperatur ta strona wymieni Asunción, Filadelfię, Mariscal Estigarribia, Concepción i Encarnación, od najgorętszego."
   },
   "heatwave-peru": {
     "title": "Fala upałów w Peru — temperatury na żywo",
@@ -855,6 +1023,14 @@
     "leadCity": "Najgoręcej w Arabii Saudyjskiej jest obecnie w mieście {city}, gdzie termometry wskazują {value} °C. Od wybrzeża Morza Czerwonego przez pustynię arabską po Rijad ten ranking na żywo zestawia {count} najgorętszych miast królestwa, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Arabii Saudyjskiej jest teraz najgoręcej — nad Morzem Czerwonym czy w głębi pustyni? Gdy napłyną pomiary, ten ranking na żywo uszereguje Rijad, Dżuddę, Mekkę i inne miasta według temperatury."
   },
+  "heatwave-senegal": {
+    "title": "Fala upałów w Senegalu — temperatury na żywo",
+    "label": "Senegal",
+    "metaTitle": "Upały w Senegalu — najgorętsze miasta godzina po godzinie",
+    "metaDesc": "Dla planujących dzień w głębi lądu albo nad morzem: tabela największych miast Senegalu na żywo, uszeregowanych według bieżącej temperatury, co godzinę.",
+    "leadCity": "Senegalski ranking upałów prowadzi {city} z temperaturą {value} °C. Najostrzejszy upał buduje się głęboko w interiorze, nad buszem Ferlo i środkową doliną rzeki Senegal, podczas gdy chłodny Prąd Kanaryjski trzyma Półwysep Zielonego Przylądka kilka stopni niżej. Pełna tabela {count} miast sortuje się co godzinę.",
+    "leadEmpty": "Senegalski upał siedzi daleko od morza, a ta strona pokazuje dokładnie gdzie. Gdy napłyną pierwsze odczyty, uszereguje Matam, Podor, Linguère, Tambacoundę i Kaolack od najgorętszego do najchłodniejszego i będzie je sortować dalej."
+  },
   "heatwave-serbia": {
     "title": "Fala upałów w Serbii — temperatury na żywo",
     "label": "Serbia",
@@ -911,6 +1087,14 @@
     "leadCity": "Kachchan, gorący suchy wiatr spływający z Wyżyny Centralnej na wschodnie niziny, potrafi wynieść tamtejsze miasto ponad całą resztę wyspy. W tej godzinie prowadzi {city} z {value} °C, przed północną strefą suchą i zapleczem Hambantoty; {count} miast, szeregowanych na nowo o każdej pełnej godzinie.",
     "leadEmpty": "Co jest dziś cieplejsze — półwysep Jaffna czy równiny wokół Anuradhapury? Gdy napłyną pierwsze temperatury, ten ranking na żywo ustawi Jaffnę, Anuradhapurę, Vavuniyę, Trincomalee i Hambantotę w kolejności, od najgorętszego."
   },
+  "heatwave-sudan": {
+    "title": "Fala upałów w Sudanie — ranking temperatur na żywo",
+    "label": "Sudan",
+    "metaTitle": "Upały w Sudanie — najgorętsze miasta na żywo",
+    "metaDesc": "Tabela temperatur największych miast Sudanu na żywo, zbudowana z myślą o srogich tygodniach przed nadejściem letnich deszczów, sortowana o pełnej godzinie.",
+    "leadCity": "{value} °C w mieście {city} — nigdzie w Sudanie nie jest o tej godzinie cieplej. Najbardziej bezlitosny upał zbiera się nad Pustynią Nubijską i równinami Butany w tygodniach, zanim deszcze przesuną się na północ, podczas gdy wybrzeże Morza Czerwonego zamienia suchy żar na ciężką wilgoć. Ranking obejmuje {count} miast i odświeża się co godzinę.",
+    "leadEmpty": "Czy pustynna północ jest dziś gorętsza od wschodnich równin? Tabela wypełni się, gdy tylko napłyną obserwacje, ustawiając Dongolę, Atbarę, Kassalę, Wad Madani i Al-Ubajjid w kolejności według temperatury."
+  },
   "heatwave-switzerland": {
     "title": "Fala upałów w Szwajcarii — temperatury na żywo",
     "label": "Szwajcaria",
@@ -919,6 +1103,14 @@
     "leadCity": "Najcieplejszym miejscem Szwajcarii jest w tej chwili {city} z temperaturą {value} °C. Od skąpanego w słońcu Ticino na południe od Alp po doliny Rodanu i Renu ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Szwajcarii jest teraz najgoręcej — w Ticino na południe od Alp czy w dolinie Rodanu? Gdy napłyną pomiary, ten ranking na żywo uszereguje Genewę, Zurych, Bazyleę, Lugano i inne miasta według temperatury."
   },
+  "heatwave-syria": {
+    "title": "Fala upałów w Syrii — ranking temperatur na żywo",
+    "label": "Syria",
+    "metaTitle": "Upały w Syrii — step kontra powietrze znad morza",
+    "metaDesc": "Ranking temperatury dla Syrii na żywo: gdzie leżą dzienne skrajności, od doliny Eufratu i otwartego stepu Badija po chłodniejsze stoki nad wybrzeżem.",
+    "leadCity": "Spośród {count} syryjskich miast na tej liście na szczycie znajduje się {city} z wynikiem {value} °C. Niskie, suche tereny nad Eufratem i otwarty step Badija zwykle trzymają dzienne skrajności, podczas gdy pasmo nadmorskie pozostaje łagodniejsze, a kolejność zmienia się tu godzina po godzinie.",
+    "leadEmpty": "Syryjski upał dzieli się na Górach Nusajryckich: z jednej strony powietrze znad morza, z drugiej step. Nic nie da się uszeregować, dopóki nie napłyną pierwsze obserwacje; potem Damaszek, Aleppo, Hims, Dajr az-Zaur i Latakia ułożą się według temperatury."
+  },
   "heatwave-taiwan": {
     "title": "Ekstremalny upał na Tajwanie — ranking miast na żywo",
     "label": "Tajwan",
@@ -926,6 +1118,14 @@
     "metaDesc": "Ranking temperatur na Tajwanie na żywo: od ciepła uwięzionego w Kotlinie Tajpej po wiatry fenowe spływające po zawietrznej stronie Gór Środkowych.",
     "leadCity": "Odczyt {value} °C czyni z miasta {city} najgorętsze miejsce Tajwanu w tej godzinie. Ciepło osiada w Kotlinie Tajpej, skąd nie ma odpływu, a wiatry fenowe zsuwające się z Gór Środkowych potrafią podnieść temperaturę jeszcze wyżej na wschodnim wybrzeżu w okolicach Taitung; {count} najcieplejszych miast zmienia kolejność z godziny na godzinę.",
     "leadEmpty": "Tajwański upał kulminuje w Kotlinie Tajpej czy na osłoniętym wschodnim wybrzeżu? Gdy tylko napłyną obserwacje, ten ranking na żywo uszereguje Tajpej, Nowe Tajpej, Taoyuan, Taitung i inne miasta według temperatury powietrza."
+  },
+  "heatwave-tanzania": {
+    "title": "Fala upałów w Tanzanii — temperatury na żywo",
+    "label": "Tanzania",
+    "metaTitle": "Najgorętsze miasta Tanzanii — ranking upałów na żywo",
+    "metaDesc": "Ranking temperatury największych miast Tanzanii na żywo: gdzie upał jest najostrzejszy, od Stepu Masajów po niziny Rufidżi, z aktualizacją co godzinę.",
+    "leadCity": "Nigdzie w Tanzanii nie jest teraz cieplej niż w mieście {city} — {value} °C. Od wilgotnego wybrzeża suahili, gdzie monsun kaskazi zatrzymuje ciepło, po suchy płaskowyż wokół Dodomy i Singidy oraz niski brzeg jeziora Tanganika ten ranking na żywo śledzi {count} najgorętszych miast kraju godzina po godzinie.",
+    "leadEmpty": "Tanzański upał bywa ostrzejszy na wybrzeżu, bywa i na środkowym płaskowyżu. Gdy napłyną pierwsze pomiary, ten ranking uszereguje Dar es Salaam, Dodomę, Taborę, Kigomę i Mtwarę według temperatury powietrza."
   },
   "heatwave-thailand": {
     "title": "Fala upałów w Tajlandii — temperatury na żywo",
@@ -975,6 +1175,14 @@
     "leadCity": "Na czele ukraińskiego rankingu upałów stoi {city} z odczytem {value} °C. Najpierw nagrzewa się południowy step między dolnym Dnieprem a Morzem Czarnym, a suchy suchowiej znad równin potrafi podbić odczyty jeszcze wyżej; ta lista na żywo obejmuje {count} najgorętszych miast kraju i zmienia kolejność co godzinę.",
     "leadEmpty": "Upał na Ukrainie zalega nad południowym stepem długo przedtem, nim dosięgnie lasów północy. Gdy napłyną pierwsze pomiary, poniższa lista ustawi Chersoń, Mikołajów, Odessę i Zaporoże według temperatury."
   },
+  "heatwave-uruguay": {
+    "title": "Fala upałów w Urugwaju — ranking miast na żywo",
+    "label": "Urugwaj",
+    "metaTitle": "Upały w Urugwaju — temperatury na żywo, od najwyższej",
+    "metaDesc": "Dla śledzących urugwajski letni upał: główne miasta kraju ustawione według bieżącej temperatury, od najgorętszego, i sortowane od nowa o pełnej godzinie.",
+    "leadCity": "Salto i Paysandú nad rzeką Urugwaj trzymają zwykle najgorętsze powietrze południowego lata, a o tej godzinie pierwsze jest {city} z {value} °C. Upał utrzymuje się tam, dopóki od południowego zachodu nie nadciągnie pampero. Lista liczy {count} miast i jest sporządzana od nowa co godzinę.",
+    "leadEmpty": "Urugwajskie lato trwa od grudnia do lutego, a upał gromadzi się w głębi lądu, nie nad brzegiem morza. Gdy tylko napłyną pierwsze temperatury, Artigas, Rivera, Tacuarembó, Durazno i Montevideo zostaną wymienione od najgorętszego."
+  },
   "heatwave-usa": {
     "title": "Fala upałów w Stanach Zjednoczonych — temperatury na żywo",
     "label": "Stany Zjednoczone",
@@ -991,6 +1199,14 @@
     "leadCity": "Spośród {count} miast w tym rankingu najgoręcej jest teraz w mieście {city}, gdzie powietrze ma {value} °C. Między piaskami Kyzył-kum, dolnym biegiem Amu-darii i otoczoną górami Kotliną Fergańską suche kontynentalne lato rozrzuca odczyty po kraju bardzo szeroko. Pomiary z każdej godziny tasują całą listę od nowa.",
     "leadEmpty": "Piaski Kyzył-kum, dolna Amu-daria pod Nukusem, otoczona górami Kotlina Fergańska: gdzie jest w tej chwili najgoręcej? Od pierwszych pomiarów ta tabela ustawia Taszkent, Samarkandę, Bucharę, Namangan i Nukus, od najgorętszego w dół."
   },
+  "heatwave-venezuela": {
+    "title": "Fala upałów w Wenezueli — ranking upałów na żywo",
+    "label": "Wenezuela",
+    "metaTitle": "Upały w Wenezueli — gdzie powietrze jest najgorętsze",
+    "metaDesc": "Ranking temperatury na żywo dla śledzących wenezuelski upał pory suchej, uszeregowany od najgorętszego wśród głównych miast kraju i aktualizowany co godzinę.",
+    "leadCity": "Pierwsze miejsce w wenezuelskim rankingu upałów zajmuje {city} — {value} °C. Ciepło gromadzi się w Kotlinie Maracaibo, zamkniętej przez Sierra de Perijá, i rozlewa się na wschód nad llanos ku Orinoko. Ten ranking na żywo obejmuje {count} najgorętszych miast i odświeża się co godzinę.",
+    "leadEmpty": "Pora sucha trwa w Wenezueli od grudnia do kwietnia, pod pasatami, i wtedy właśnie niziny pieką najmocniej. Gdy tylko napłyną odczyty, Maracaibo, Barquisimeto, Barinas, Maturín i Ciudad Guayana zostaną wymienione od najgorętszego."
+  },
   "heatwave-vietnam": {
     "title": "Fala upałów w Wietnamie — temperatury na żywo",
     "label": "Wietnam",
@@ -998,6 +1214,14 @@
     "metaDesc": "Ranking upałów w Wietnamie na żywo: które miasta są najgorętsze, gdy gió Lào dociera do prowincji północno-środkowych i delty Rzeki Czerwonej. Nowa kolejność co godzinę.",
     "leadCity": "Wiatr gió Lào dociera najpierw do prowincji północno-środkowych — to laotański wiatr, który przechodzi przez góry pozbawiony deszczu — a stamtąd upał przesuwa się na północ, w deltę Rzeki Czerwonej. Najmocniej znosi go {city} z temperaturą {value} °C — pierwsze miejsce wśród {count} najgorętszych miast kraju, w kolejności zmieniającej się z każdym godzinnym pomiarem.",
     "leadEmpty": "Delta Rzeki Czerwonej i wybrzeże północno-środkowe rzadko osiągają szczyt w tym samym czasie. Gdy tylko napłyną pierwsze pomiary temperatury, ten ranking na żywo uszereguje Hanoi, Hajfong, Thanh Hoa, Vinh i inne miasta, od najgorętszego."
+  },
+  "heatwave-zambia": {
+    "title": "Fala upałów w Zambii — ranking upałów na żywo",
+    "label": "Zambia",
+    "metaTitle": "Upały w Zambii — gdzie płaskowyż jest najgorętszy",
+    "metaDesc": "Ranking temperatury dla Zambii na żywo: wysoki płaskowyż zestawiony z niskimi dolinami Zambezi i Luangwy, z przestawianiem każdego dużego miasta co godzinę.",
+    "leadCity": "Od dna doliny Luangwy po płaskowyż Copperbeltu to wysokość nad poziomem morza wykonuje w Zambii większość sortowania, a o tej godzinie na prowadzenie wychodzi {city} z {value} °C. Za nim idzie {count} miast, uszeregowanych według temperatury podanej teraz, a lista przestawia się co godzinę.",
+    "leadEmpty": "Październik to w Zambii gorący miesiąc, długie narastanie przed nadejściem deszczów. Lusaka, Livingstone, Mongu, Chipata i Kasama zostaną ustawione od najgorętszego w dół, gdy tylko pojawią się odczyty."
   },
   "heatwave-zimbabwe": {
     "title": "Fala upałów w Zimbabwe — temperatury na żywo",
@@ -1023,6 +1247,62 @@
     "leadCity": "Najintensywniej pada w tej chwili w Brazylii w mieście {city} — {value} mm w oknie nowcastu. Od dorzecza Amazonki po przesiąknięte deszczem południowe wybrzeże ten ranking na żywo zestawia {count} najbardziej deszczowych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie pada teraz najmocniej w Brazylii — w Amazonii czy na południowym wybrzeżu? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Belém, Manaus, Rio de Janeiro, Blumenau i inne miasta według sumy opadów."
   },
+  "heavy-rain-cameroon": {
+    "title": "Ulewy w Kamerunie — ranking opadów na żywo",
+    "label": "Kamerun",
+    "metaTitle": "Najbardziej mokre miasta Kamerunu — ranking na żywo",
+    "metaDesc": "Ranking opadów dla Kamerunu na żywo, obejmujący południowy pas lasu, wyżynę Bamileke i saheliańską daleką północ wokół Maroua, z aktualizacją co godzinę.",
+    "leadCity": "Deszcz piętrzy się nad miastem {city} szybciej niż gdziekolwiek indziej w Kamerunie — {value} mm spodziewane w ciągu najbliższych dwóch godzin. Monsunowe powietrze znad Zatoki Gwinejskiej wypycha opad na morski stok Góry Kamerun, a burze wędrują wzdłuż Wyżyny Adamawa i doliny Benue. Zestawienie {count} miast jest tu przestawiane co godzinę.",
+    "leadEmpty": "W którym miejscu Kamerunu leje o tej godzinie najmocniej? Gdy tylko nowcast poda liczby, ta strona uszereguje Dualę, Kribi, Bamendę, Jaunde i Ngaoundéré według milimetrów spodziewanych w najbliższym czasie."
+  },
+  "heavy-rain-colombia": {
+    "title": "Ulewne deszcze w Kolumbii — nowcast na żywo",
+    "label": "Kolumbia",
+    "metaTitle": "Ulewy w Kolumbii — gdzie pada teraz najmocniej",
+    "metaDesc": "Opady w największych miastach Kolumbii, uszeregowane od najbardziej mokrego na najbliższe godziny: szybka orientacja, gdzie schodzą ulewy, co godzinę od nowa.",
+    "leadCity": "Kolumbijskie ulewy koncentrują się teraz nad miastem {city}, gdzie na najbliższe dwie godziny prognozowane jest {value} mm. Między Chocó, gdzie Quibdó należy do najbardziej mokrych zamieszkanych miejsc na Ziemi, a burzowymi dolinami interioru ten ranking na żywo wymienia {count} najbardziej deszczowych miast kraju, odświeżany co godzinę.",
+    "leadEmpty": "Kolumbia ma dwie pory mokre, po obu stronach Międzyzwrotnikowej Strefy Konwergencji. Ten ranking na żywo ustawi Quibdó, Buenaventurę, Cali, Medellín i Villavicencio według opadu, jakiego spodziewa się nowcast."
+  },
+  "heavy-rain-costa-rica": {
+    "title": "Ulewne deszcze w Kostaryce — ranking na żywo",
+    "label": "Kostaryka",
+    "metaTitle": "Ulewy w Kostaryce — najmokrzejsze miasta na żywo",
+    "metaDesc": "Kostarykańskie miasto, na które w najbliższych dwóch godzinach spadnie najwięcej deszczu, stoi tu na szczycie, a reszta rankingu układa się za nim co godzinę.",
+    "leadCity": "Na miasto {city} spadnie w ciągu niecałych dwóch godzin {value} mm deszczu — najwięcej w Kostaryce. Najsilniejsze opady schodzą na południowym Pacyfiku, wokół Półwyspu Osa i Golfo Dulce, gdzie temporal potrafi utrzymać się przez wiele dni, podczas gdy Dolina Centralna chroni się w cieniu Talamanki. Tabela {count} miast przestawia się raz na godzinę.",
+    "leadEmpty": "Kostaryka mieści dwa reżimy opadowe na kilkuset kilometrach gór i właśnie dlatego San José, Alajuela, Heredia, Puntarenas i Pérez Zeledón mogą tu wylądować w niemal dowolnej kolejności. Tabela ruszy razem z danymi."
+  },
+  "heavy-rain-ecuador": {
+    "title": "Ulewne deszcze w Ekwadorze — nowcast na żywo",
+    "label": "Ekwador",
+    "metaTitle": "Ulewy w Ekwadorze — najmokrzejsze miasta w tej chwili",
+    "metaDesc": "Ranking opadów dla Ekwadoru na żywo: które miasta dostają w tej chwili najsilniejsze ulewy, od niziny Guayas po Oriente, z aktualizacją co godzinę.",
+    "leadCity": "To {city} przyjmuje w tej chwili najobfitszy deszcz w Ekwadorze — {value} mm w oknie nowcastu. Nizina nadmorska ma swoje mokre miesiące po obu stronach nowego roku, a amazoński stok Oriente pozostaje wilgotny przez cały rok, więc oba skrzydła rzadko przemakają jednocześnie. {count} najbardziej deszczowych miast jest przestawianych co godzinę.",
+    "leadEmpty": "Wybrzeże czy Amazonia — gdzie leje mocniej? Gdy nowcast się wypełni, ta strona uszereguje Guayaquil, Esmeraldas, Santo Domingo, Machalę, Nueva Loję i kolejne miasta według spodziewanego opadu."
+  },
+  "heavy-rain-ethiopia": {
+    "title": "Ulewne deszcze w Etiopii — nowcast na żywo",
+    "label": "Etiopia",
+    "metaTitle": "Deszcze w Etiopii — ulewy kiremt miasto po mieście",
+    "metaDesc": "Etiopskie opady w jednym zestawieniu na żywo: które miasta dostają najsilniejsze ulewy najbliższych dwóch godzin, na wyżynach i na nizinach, co godzinę.",
+    "leadCity": "Wielkie deszcze najmocniej naciskają teraz na miasto {city} — {value} mm w oknie nowcastu. Największą pracę wykonuje kiremt od czerwca do września, spiętrzając chmury na górach Choke i w wąwozie Nilu Błękitnego, zanim opad zsunie się ku jeziorom Doliny Ryftowej. Lista {count} miast powstaje od nowa co godzinę.",
+    "leadEmpty": "Nad kotliną jeziora Tana czy dalej na południe, w dół doliny — gdzie schodzą najsilniejsze etiopskie ulewy? Po aktualizacji nowcastu ten ranking uszereguje Addis Abebę, Bahir Dar, Gondar, Jimmę i Hawassę według sumy opadów."
+  },
+  "heavy-rain-guatemala": {
+    "title": "Ulewne deszcze w Gwatemali — ranking opadów na żywo",
+    "label": "Gwatemala",
+    "metaTitle": "Ulewy w Gwatemali — najbliższe godziny w rankingu",
+    "metaDesc": "Dla wychodzących z domu za chwilę: gwatemalskie miasta ustawione według opadu, jakiego spodziewa się nowcast, od najbardziej mokrego, co godzinę od nowa.",
+    "leadCity": "Nowcast stawia {value} mm nad miastem {city} — więcej niż gdziekolwiek indziej w Gwatemali. Od maja do października pora deszczowa obciąża pas podgórski nad Pacyfikiem powyżej Escuintli i karaibskie stoki za Izabal, a popołudniowe burze piętrzą się wzdłuż Sierra Madre. {count} miast, a ranking powstaje od nowa co godzinę.",
+    "leadEmpty": "Gwatemalskie deszcze trwają od maja do października, z przerwą w połowie sezonu na canículę. Gdy nowcast się wypełni, Gwatemala, Mixco, Quetzaltenango, Cobán i Puerto Barrios zostaną uszeregowane według spodziewanych milimetrów."
+  },
+  "heavy-rain-honduras": {
+    "title": "Ulewne deszcze w Hondurasie — ranking opadów na żywo",
+    "label": "Honduras",
+    "metaTitle": "Opady w Hondurasie — ranking najmokrzejszych miast",
+    "metaDesc": "Honduras miasto po mieście z każdym nowym nowcastem: które miejsca dostaną ulewę, które zostaną suche i o ile, z przestawianiem co godzinę.",
+    "leadCity": "Najwyższy nowcast w Hondurasie obejmuje miasto {city}, gdzie w ciągu dwóch godzin ma spaść {value} mm. Deszcz trzyma się karaibskiego skrzydła — doliny Sula, którą Mitch zalał w 1998 roku, i leżącej za nią doliny Aguán — gdzie zimowe nortes każą mu padać długo po tym, jak listopad zamknie sezon huraganowy. {count} miast zmieniających miejsca z godziny na godzinę.",
+    "leadEmpty": "Roatán i Islas de la Bahía łapią tę samą karaibską wilgoć co wybrzeże kontynentu, podczas gdy Tegucigalpa leży wysoko w górskiej kotlinie. Pierwsze liczby uszeregują San Pedro Sulę, La Ceibę, El Progreso, Cholutecę i stolicę według opadu."
+  },
   "heavy-rain-india": {
     "title": "Ulewne deszcze w Indiach — monitoring na żywo",
     "label": "Indie",
@@ -1047,6 +1327,14 @@
     "leadCity": "Najintensywniej pada w tej chwili w Japonii w mieście {city} — {value} mm w oknie nowcastu. Gdy front deszczowy baiu i przechodzące tajfuny zalewają archipelag, ten ranking na żywo zestawia {count} najbardziej deszczowych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie pada teraz najmocniej w Japonii — na Kiusiu czy na wybrzeżu Pacyfiku? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Tokio, Osakę, Fukuokę, Kagoshimę i inne miasta według sumy opadów."
   },
+  "heavy-rain-kenya": {
+    "title": "Ulewne deszcze w Kenii — ranking opadów na żywo",
+    "label": "Kenia",
+    "metaTitle": "Ulewy w Kenii — najbardziej mokre miasta na żywo",
+    "metaDesc": "Które kenijskie miasta dostaną deszcz w ciągu najbliższych dwóch godzin — od ulew na wyżynach po przelotne opady na nadmorskim pasie — kolejność co godzinę od nowa.",
+    "leadCity": "Najmocniej pada teraz w Kenii w mieście {city} — {value} mm w oknie nowcastu. Niezależnie od tego, czy pracuje długa pora deszczowa od marca do maja, czy krótka od października do grudnia, ranking obejmuje {count} miast od podnóży góry Kenia po Ocean Indyjski, a kolejność układa się od nowa co godzinę.",
+    "leadEmpty": "Nad którym kenijskim miastem przechodzi najsilniejsza ulewa — nad brzegiem jeziora na zachodzie czy na stokach pod górami Aberdare? Gdy napłynie nowcast, ten ranking uszereguje Nairobi, Kisumu, Eldoret, Nakuru i Mombasę według sumy opadów."
+  },
   "heavy-rain-malaysia": {
     "title": "Ulewne deszcze w Malezji — ranking opadów na żywo",
     "label": "Malezja",
@@ -1054,6 +1342,30 @@
     "metaDesc": "Ranking opadów w Malezji na żywo, dla śledzących ulewy tengkujuh na wschodnim wybrzeżu i popołudniowe burze nad Sarawakiem, przestawiany co godzinę.",
     "leadCity": "Najwięcej deszczu w Malezji ma w tej chwili spaść w mieście {city} — {value} mm w oknie nowcastu. Od wybrzeża Kelantanu w uścisku monsunu północno-wschodniego po nadrzeczne miasteczka Sarawaku ten ranking na żywo zestawia {count} najbardziej deszczowych miast kraju, odświeżany co godzinę.",
     "leadEmpty": "Po której stronie kraju pada w tej chwili — na przemoczonym przez tengkujuh wschodnim wybrzeżu czy na drugim brzegu Morza Południowochińskiego? Gdy tylko napłyną pomiary, ten ranking uszereguje Kuantan, Kota Bharu, Kuching, Sandakan i inne miasta według sumy opadów."
+  },
+  "heavy-rain-mozambique": {
+    "title": "Deszcz w Mozambiku — nowcast na żywo",
+    "label": "Mozambik",
+    "metaTitle": "Deszcz nad Mozambikiem — nowcast dla dużych miast",
+    "metaDesc": "Nowcast opadów dla największych miast Mozambiku, śledzący burze od Rowumy na dalekiej północy po dolinę Save na południu, z nowymi odczytami co godzinę.",
+    "leadCity": "Najsilniejszy deszcz w Mozambiku spada na miasto {city} — {value} mm w oknie nowcastu. Opad dociera do wybrzeża znad Kanału Mozambickiego, gdzie sezon cyklonów trwa mniej więcej od listopada do kwietnia, a potem rozlewa się w głąb lądu nad deltą Zambezi i równiną zalewową Pungwe. W rankingu jest {count} miast, z nowym sortowaniem co godzinę.",
+    "leadEmpty": "Ile deszczu zmierza w najbliższych dwóch godzinach ku wybrzeżu Kanału Mozambickiego? Gdy nowcast się wypełni, ta strona na żywo ustawi Beirę, Quelimane, Nacalę, Pembę i Inhambane według spodziewanego opadu."
+  },
+  "heavy-rain-nigeria": {
+    "title": "Ulewne deszcze w Nigerii — ranking opadów na żywo",
+    "label": "Nigeria",
+    "metaTitle": "Ulewy w Nigerii — gdzie pada teraz najmocniej",
+    "metaDesc": "Nowcast opadów dla Nigerii: miasta, na które w ciągu najbliższych dwóch godzin spadnie najwięcej deszczu w miesiącach monsunowych, odświeżany co godzinę.",
+    "leadCity": "W ciągu najbliższych dwóch godzin najobfitszy deszcz w Nigerii spadnie w mieście {city} — {value} mm. Wilgoć napływająca znad Zatoki Bonny utrzymuje deltę Nigru i dorzecze rzeki Cross jako najbardziej mokre przez cały sezon monsunowy. Ten ranking na żywo porządkuje {count} miast według zapowiadanego opadu i aktualizuje się co godzinę.",
+    "leadEmpty": "Najsilniejszy deszcz w Nigerii może w najbliższych dwóch godzinach spaść wszędzie — od nadmorskich rozlewisk po Płaskowyż Mambilla. Po odświeżeniu nowcastu ten ranking wymieni Port Harcourt, Warri, Calabar i Uyo według spodziewanej sumy opadów."
+  },
+  "heavy-rain-panama": {
+    "title": "Ulewne deszcze w Panamie — monitoring na żywo",
+    "label": "Panama",
+    "metaTitle": "Deszcz w Panamie — gdzie ulewy są teraz najsilniejsze",
+    "metaDesc": "Krótkoterminowe spojrzenie na to, które panamskie miasta są pod najsilniejszym deszczem w najbliższych godzinach — nie obraz sezonu — sprawdzane co godzinę.",
+    "leadCity": "Najbardziej mokry odczyt na panamskiej tablicy należy do miasta {city} — {value} mm w dwóch godzinach objętych nowcastem. Deszcz nad dorzeczem Chagres robi więcej niż moczenie ulic: napełnia Jezioro Gatún, a śluzy Kanału Panamskiego pracują na tej wodzie. Pora deszczowa trwa od maja do połowy grudnia. {count} miast, a kolejność zmienia się z każdą godziną.",
+    "leadEmpty": "Karaibska strona Panamy niemal nie zna pory suchej, a pacyficzne równiny mają ją wyraźną od stycznia. Colón, Changuinola, David, Santiago i La Chorrera zajmą swoje miejsca w poniższym rankingu, gdy tylko pojawią się pierwsze milimetry."
   },
   "heavy-rain-philippines": {
     "title": "Ulewne deszcze na Filipinach — monitoring na żywo",
@@ -1086,6 +1398,22 @@
     "metaDesc": "Nowcast opadów dla największych miast Tajwanu, śledzący deszcze śliwkowe, letnie tajfuny i monsun północno-wschodni, przeliczany co godzinę z pomiarów na żywo.",
     "leadCity": "Najobfitsze opady na Tajwanie zbierają się nad miastem {city} — {value} mm w oknie nowcastu. Niezależnie od tego, czy przynoszą je wczesnoletnie deszcze śliwkowe, przechodzący tajfun, czy monsun północno-wschodni piętrzący chmury o wzgórza za równiną Lanyang, {count} najbardziej deszczowych miast aktualizuje się o pełnej godzinie.",
     "leadEmpty": "Keelung i równina Lanyang łapią najbardziej mokrą pogodę wyspy częściej niż jakiekolwiek inne miejsce. Gdy napłyną odczyty z nowcastu, ta tablica uszereguje Keelung, Yilan, Hualien, Pingtung i inne miasta według spodziewanego deszczu."
+  },
+  "heavy-rain-tanzania": {
+    "title": "Ulewy w Tanzanii — ranking na żywo",
+    "label": "Tanzania",
+    "metaTitle": "Deszcze vuli i masika w Tanzanii — nowcast co godzinę",
+    "metaDesc": "Nowcast opadów dla Tanzanii: które duże miasta spodziewają się najsilniejszego deszczu, w krótkich deszczach vuli czy w szczycie pory mokrej, co godzinę.",
+    "leadCity": "Tabelę opadów w Tanzanii otwiera o tej godzinie {city} — {value} mm spodziewane w ciągu najbliższych dwóch godzin. Burze narastają nad basenem Jeziora Wiktorii w deszczach masika, zawieszają się na wzgórzach Uluguru i zbierają ponownie na Wyżynie Południowej; na liście jest {count} miast, a kolejność powstaje od nowa co godzinę.",
+    "leadEmpty": "Gdzie w Tanzanii spadnie zaraz najsilniejsza ulewa? Gdy tylko nowcast poda liczby, ta strona uszereguje Mwanzę, Bukobę, Morogoro, Mbeyę i Aruszę według deszczu spodziewanego w ciągu najbliższych dwóch godzin."
+  },
+  "heavy-rain-uganda": {
+    "title": "Ulewne deszcze w Ugandzie — monitoring na żywo",
+    "label": "Uganda",
+    "metaTitle": "Ulewy w Ugandzie — najmokrzejsze miasta nad jeziorem",
+    "metaDesc": "Ranking opadów dla Ugandy w obu porach deszczowych, od marca do maja i od września do listopada: które miasta są pod kolejną burzą, co godzinę od nowa.",
+    "leadCity": "Nocne burze nad Jeziorem Wiktorii wychodzą na ląd po świcie i o tej godzinie stawiają miasto {city} na czele ugandyjskiej listy opadów z wynikiem {value} mm w oknie nowcastu. Zbocza Ruwenzori i góra Elgon wyciskają w obu porach deszczowych własne ulewy, a lista {count} miast jest tu odświeżana raz na godzinę.",
+    "leadEmpty": "Deszcz przychodzi w Ugandzie w dwóch porach, mniej więcej od marca do maja i ponownie od września do listopada, podczas gdy północ wokół Karamodży wysycha od grudnia. Pierwsze wartości nowcastu ustawią Kampalę, Entebbe, Jinję, Mbale i Gulu w kolejności opadów."
   },
   "heavy-rain-uk": {
     "title": "Ulewne deszcze w Wielkiej Brytanii — monitoring na żywo",
@@ -1126,6 +1454,14 @@
     "metaDesc": "Ranking parności dla Japonii na żywo: gdzie powietrze jest teraz najbardziej duszne według punktu rosy, aktualizacja co godzinę.",
     "leadCity": "Najbardziej parno w Japonii jest teraz w miejscowości {city}, gdzie punkt rosy wynosi {value} °C. Przez całe lepkie japońskie lato ten ranking na żywo wymienia {count} miast, w których powietrze jest najbardziej duszne, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Japonii jest teraz najbardziej parno — na równinie Kanto czy na zachodzie? Gdy napłyną odczyty, ten ranking na żywo uszereguje Tokio, Osakę, Nagoję, Fukuokę i inne według punktu rosy."
+  },
+  "mugginess-panama": {
+    "title": "Parne powietrze w Panamie — punkt rosy na żywo",
+    "label": "Panama",
+    "metaTitle": "Punkt rosy w Panamie — gdzie powietrze jest najcięższe",
+    "metaDesc": "Ranking punktu rosy dla Panamy na żywo: gdzie powietrze jest teraz najbardziej przytłaczające, od brzegu Zatoki Panamskiej po niziny Azuero, co godzinę.",
+    "leadCity": "Najcięższe powietrze w Panamie jest w mieście {city}, gdzie punkt rosy wynosi {value} °C. Punkt rosy mierzy wilgoć, którą powietrze naprawdę niesie — ten lepki charakter dnia, który wilgotność względna ukrywa — i odpuszcza dopiero, gdy pasaty pory suchej przewietrzą Arco Seco. Ten ranking obejmuje {count} najbardziej parnych miast, odświeżanych co godzinę.",
+    "leadEmpty": "Które wybrzeże jest cięższe — brzeg Zatoki Panamskiej czy suchsze niziny Azuero? Gdy tylko napłyną odczyty, ten ranking uszereguje Panamę, Chitré, Las Tablas, Aguadulce i Penonomé według punktu rosy."
   },
   "mugginess-singapore": {
     "title": "Parność w Singapurze — punkt rosy na żywo",
@@ -1254,6 +1590,14 @@
     "metaDesc": "Ranking temperatury morza dla Włoch na żywo: gdzie woda do kąpieli jest teraz najcieplejsza, od Adriatyku po Sycylię i Sardynię, aktualizacja co godzinę.",
     "leadCity": "Najcieplejsza woda do kąpieli we Włoszech jest teraz w miejscowości {city} i ma {value}°C. Od Adriatyku po wybrzeża Sycylii i Sardynii ten ranking na żywo wymienia {count} nadmorskich miejsc o najcieplejszym morzu, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie morze we Włoszech jest teraz najcieplejsze — na Adriatyku czy wokół wysp? Gdy napłyną odczyty, ten ranking na żywo uszereguje Neapol, Palermo, Bari, Cagliari i inne według temperatury morza."
+  },
+  "sea-temperature-lebanon": {
+    "title": "Temperatura morza w Libanie — ranking na żywo",
+    "label": "Liban",
+    "metaTitle": "Temperatura morza w Libanie — najcieplejsza woda dziś",
+    "metaDesc": "Temperatura wody do kąpieli wzdłuż śródziemnomorskiego wybrzeża Libanu, od najcieplejszej, dla pływających od Trypolisu po Tyr, z aktualizacją co godzinę.",
+    "leadCity": "Najcieplejsza woda do kąpieli w Libanie jest u brzegów miasta {city} i ma {value} °C. To Basen Lewantyński, najdalszy wschodni kraniec Morza Śródziemnego, gdzie morze nagrzewa się powoli przez wiosnę, a potem trzyma to ciepło głęboko w jesień. Temperatura powierzchni morza dla {count} nadmorskich miejscowości, z nową kolejnością co godzinę.",
+    "leadEmpty": "Warunki do kąpieli zmieniają się wzdłuż nadmorskiej drogi z północy na południe. Gdy napłyną odczyty powierzchni morza, ta strona uszereguje Batrun, Byblos, Dżuniję, Damur i Sydon według temperatury wody, od najcieplejszej, ze sprawdzaniem co godzinę."
   },
   "sea-temperature-spain": {
     "title": "Temperatura morza w Hiszpanii — ranking na żywo",
@@ -1391,6 +1735,14 @@
     "leadCity": "Na liście {count} belgijskich miast uszeregowanych według prędkości wiatru pierwsze miejsce zajmuje {city} z wynikiem {value} km/h. Najsilniejsze podmuchy przychodzą z niżami schodzącymi południową częścią Morza Północnego; wiatr wchodzi potem w głąb lądu doliną Skaldy, a nagi płaskowyż Hautes Fagnes nie ma czym go zatrzymać. Co godzinę lista powstaje od nowa.",
     "leadEmpty": "Ten ranking czeka na pierwsze pomiary wiatru. Gdy nadejdą, Ostenda, Brugia, Gandawa i Bruksela zajmą miejsca według prędkości wiatru, a odsłonięte wybrzeże Morza Północnego zwykle wyprzedza zaciszne wnętrze kraju."
   },
+  "storm-cuba": {
+    "title": "Sztormy na Kubie — monitoring wiatru na żywo",
+    "label": "Kuba",
+    "metaTitle": "Sztormy na Kubie — prędkość wiatru miasto po mieście",
+    "metaDesc": "Bieżąca prędkość wiatru w każdym dużym kubańskim mieście, od najsilniejszego, od północnych cayos po Cieśninę Zawietrzną, z rankingiem powtarzanym co godzinę.",
+    "leadCity": "Każda liczba tutaj to zmierzona prędkość wiatru, a nie ostrzeżenie: na prowadzeniu jest {city} z {value} km/h. Na długiej i wąskiej wyspie oba wybrzeża czują wschodnie pasaty, choć Sierra Maestra osłania brzeg południowo-wschodni, a Cabo San Antonio stoi otworem na Zatokę Meksykańską. {count} najbardziej wietrznych miast sortuje się raz na godzinę.",
+    "leadEmpty": "Od czerwca do listopada kubańskim wiatrem rządzą tropiki; zimą są to nortes, fronty chłodne nadciągające z północnego zachodu. W miarę napływu odczytów ta tablica na żywo uszereguje Santiago de Cuba, Pinar del Río, Cienfuegos i Matanzas według prędkości wiatru."
+  },
   "storm-czechia": {
     "title": "Sztormy w Czechach — ranking wiatru na żywo",
     "label": "Czechy",
@@ -1398,6 +1750,14 @@
     "metaDesc": "Ranking wiatru dla Czech na żywo: niże atlantyckie wchodzą nad grzbiety Szumawy i Karkonoszy, a prędkości wiatru w miastach są tu przeliczane co godzinę.",
     "leadCity": "Najmocniej wieje teraz w mieście {city} — {value} km/h. Najpierw czują to tereny odsłonięte: krawędź Rudaw nad kotlinami północnych Czech, grzbiety Jesioników i otwarte równiny pomiędzy nimi. Oto {count} najbardziej wietrznych miast; kolejność przesuwa się z każdą godzinną aktualizacją.",
     "leadEmpty": "Prędkości wiatru jeszcze nie napłynęły. Gdy się pojawią, Praga, Pilzno, Uście nad Łabą, Liberec i Hradec Králové zostaną uszeregowane od najsilniejszego wiatru w dół, a miasta na grzbietach zwykle znajdą się wysoko."
+  },
+  "storm-dominican-republic": {
+    "title": "Sztormy na Dominikanie — wiatr na żywo",
+    "label": "Dominikana",
+    "metaTitle": "Wiatr na Dominikanie — gdzie wieje najmocniej",
+    "metaDesc": "Ranking wiatru dla Dominikany na żywo: zwykły odczyt tego, jak mocno wieje w każdym mieście, uszeregowany od najbardziej wietrznego i budowany co godzinę.",
+    "leadCity": "Najbardziej wietrznym miastem Dominikany jest w tej chwili {city} — {value} km/h. Sezon huraganowy trwa od czerwca do listopada, a zimą na północne wybrzeże docierają fronty chłodne; w głębi lądu przepływ rozbija Kordyliera Środkowa. Poniżej znajduje się {count} najbardziej wietrznych miast, z nowym sortowaniem co godzinę.",
+    "leadEmpty": "Wiatr na Dominikanie wieje głównie ze wschodu, znad Atlantyku po obu stronach Półwyspu Samaná. Gdy napłyną pomiary, ta strona ustawi Santo Domingo, Puerto Platę, La Romanę i Higüey w kolejności według prędkości wiatru."
   },
   "storm-france": {
     "title": "Sztormy we Francji — wiatr i deszcz na żywo",
@@ -1446,6 +1806,14 @@
     "metaDesc": "Ranking wiatru dla Włoch na żywo: najbardziej wietrzne miasta od wybrzeża liguryjskiego po południe, gdy wieją tramontana i libeccio, aktualizacja co godzinę.",
     "leadCity": "Najbardziej wietrznym miejscem we Włoszech jest teraz {city} — {value} km/h. Gdy wiatry tramontana i libeccio przetaczają się od wybrzeża liguryjskiego po południe, ten ranking na żywo wymienia {count} najbardziej wietrznych miast kraju, aktualizowany co godzinę.",
     "leadEmpty": "Jak sztormowo jest teraz we Włoszech — na wybrzeżu północno-zachodnim czy na południu? Gdy napłyną odczyty, ten ranking na żywo uszereguje Genuę, Triest, Cagliari, Bari i inne według prędkości wiatru."
+  },
+  "storm-jamaica": {
+    "title": "Silny wiatr na Jamajce — ranking na żywo",
+    "label": "Jamajka",
+    "metaTitle": "Wiatr na Jamajce — najbardziej wietrzne miasta co godzinę",
+    "metaDesc": "Spojrzenie na żywo na to, gdzie na Jamajce wieje najmocniej: pasaty północno-wschodnie, letnie tropiki i zimowe fronty, miasto po mieście, co godzinę.",
+    "leadCity": "Na szczycie jamajskiego rankingu wiatru jest {city}, gdzie powietrze porusza się z prędkością {value} km/h. Pasaty północno-wschodnie docierają najpierw do Gór Błękitnych i zsuwają się ku suchszym równinom południa; między czerwcem a listopadem tropiki dokładają własną pogodę. Kolejność wiatru we wszystkich {count} miastach tasuje się godzina po godzinie.",
+    "leadEmpty": "Jamajskie wiatry mają własne nazwy — Doctor Breeze znad morza za dnia i Undertaker's Breeze ze wzgórz nocą. Gdy napłyną odczyty, ta lista na żywo ustawi Kingston, Montego Bay, Spanish Town, Portmore i Mandeville w kolejności według wiatru."
   },
   "storm-japan": {
     "title": "Sztormy i tajfuny w Japonii — wiatr i deszcz na żywo",
@@ -1567,6 +1935,14 @@
     "leadCity": "Najsilniejsze promieniowanie UV w Australii jest teraz w mieście {city}, przy wskaźniku UV {value}. Pod bezlitosnym australijskim słońcem, od tropikalnej północy po interior, ten ranking na żywo zestawia {count} miast o najwyższym UV, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Australii promieniowanie UV jest teraz najsilniejsze — na tropikalnej północy czy w interiorze? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Darwin, Brisbane, Perth, Alice Springs i inne miasta według indeksu UV."
   },
+  "uv-index-bolivia": {
+    "title": "UV na wysokości w Boliwii — ranking na żywo",
+    "label": "Boliwia",
+    "metaTitle": "Indeks UV w Boliwii — wysokogórskie słońce na żywo",
+    "metaDesc": "Które boliwijskie miasta stoją w tej chwili pod najostrzejszym słońcem i o ile więcej pokazuje Altiplano niż wschodnie niziny — sprawdzane co godzinę.",
+    "leadCity": "Rzadkie, suche powietrze Altiplano zatrzymuje o wiele mniej ultrafioletu niż powietrze na poziomie morza, a na czele Boliwii jest {city} z indeksem UV {value}. El Alto i Potosí leżą blisko 4000 m, gdzie każdy kilometr wysokości zabiera warstwę powietrza, która pochłonęłaby promieniowanie, a solniska odbijają je z powrotem w górę. Ranking liczy {count} miast i jest pisany od nowa co godzinę.",
+    "leadEmpty": "Niewiele zamieszkanych miejsc leży tak wysoko jak boliwijskie Altiplano, a ponad Kordylierą Zachodnią zostaje jeszcze mniej powietrza, które mogłoby stępić słońce. El Alto, La Paz, Potosí, Sucre i Tarija wypełnią tę stronę, gdy tylko ruszą odczyty, od najostrzejszego słońca."
+  },
   "uv-index-chile": {
     "title": "Indeks UV w Chile — ranking na żywo",
     "label": "Chile",
@@ -1574,6 +1950,14 @@
     "metaDesc": "Ranking indeksu UV dla Chile na żywo: gdzie słońce jest teraz najsilniejsze — jedne z najwyższych wartości UV na Ziemi, od Atakamy na południe — aktualizacja co godzinę.",
     "leadCity": "Najsilniejsze promieniowanie UV w Chile jest teraz w miejscowości {city} — UV {value}. Pod intensywnym słońcem Andów i Atakamy — jednym z najwyższych UV na Ziemi — ten ranking na żywo wymienia {count} miejsc o najwyższym UV, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Chile promieniowanie UV jest teraz najsilniejsze — na Atakamie czy w Dolinie Centralnej? Gdy napłyną odczyty, ten ranking na żywo uszereguje Antofagastę, Santiago, La Serenę, Aricę i inne według indeksu UV."
+  },
+  "uv-index-ecuador": {
+    "title": "Równikowe słońce w Ekwadorze — indeks UV na żywo",
+    "label": "Ekwador",
+    "metaTitle": "Indeks UV w Ekwadorze — najsilniejsze słońce w miastach",
+    "metaDesc": "Ranking UV dla Ekwadoru na żywo, gdzie południowe słońce stoi prawie w zenicie przez cały rok, a sierra leży wysoko ponad zamgleniem; kolejność co godzinę.",
+    "leadCity": "Ekwadorskie UV osiąga w tej chwili szczyt w mieście {city} — indeks UV wynosi {value}. Na równiku słońce wspina się w południe niemal pionowo w każdym miesiącu, a w korytarzu międzyandyjskim powyżej 2500 m zostaje już niewiele atmosfery, która mogłaby je filtrować. Wymieniono tu {count} najwyższych odczytów, odświeżanych co godzinę.",
+    "leadEmpty": "Jak mocno pracuje dziś słońce nad sierrą? Gdy tylko napłyną odczyty, ta strona na żywo uszereguje Quito, Ambato, Riobambę, Cuencę, Loję i inne miasta według indeksu UV, od najwyższego."
   },
   "uv-index-new-zealand": {
     "title": "Indeks UV w Nowej Zelandii — ranking na żywo",

@@ -167,6 +167,14 @@
     "leadCity": "Belarus is coldest in {city} at present — {value} °C. Deep in the continental interior, the country chills from the northern lakelands down the Dnieper basin to the Pripyat marshes of Polesia, and the Belarusian Ridge lifts the centre higher and colder still. {count} cities are ranked, and every hour brings a fresh sort.",
     "leadEmpty": "Which Belarusian city is holding the country's lowest reading this hour? Once the first observations come through, this table ranks Minsk, Vitebsk, Gomel, Mogilev and Brest, with the deepest reading at the top."
   },
+  "cold-snap-bolivia": {
+    "title": "Altiplano Cold in Bolivia — Live Temperatures",
+    "label": "Bolivia",
+    "metaTitle": "Cold snap in Bolivia — where the thermometer sits lowest",
+    "metaDesc": "Live temperature ranking for Bolivia: clear nights on the high plateau and a surazo running north off the Chaco decide who is coldest, re-listed each hour.",
+    "leadCity": "{city} tops Bolivia's cold ranking at {value} °C. Cold here is altitude rather than winter in the European sense: the altiplano gives back its heat within hours of sunset, and when a surazo pushes north the chill reaches the Chaco and the llanos as well. The {count} coldest cities are re-ordered as fresh readings come in.",
+    "leadEmpty": "Bolivia's cold sits high and arrives fast after dark. The moment observations come in, this page places Oruro, Cochabamba, Santa Cruz de la Sierra, Trinidad, Yacuiba and more in order of temperature, coldest first."
+  },
   "cold-snap-canada": {
     "title": "Cold Snap in Canada — Live Temperatures",
     "label": "Canada",
@@ -303,6 +311,14 @@
     "leadCity": "The longest dry spell in the USA right now is at {city}, {value} days since the last rain. From the arid Southwest to the southern Plains, this live ranking lists the {count} cities that have gone longest without rain, updated hourly.",
     "leadEmpty": "Where has the USA gone longest without rain — the Southwest or California? Once readings arrive, this live ranking sorts Phoenix, Las Vegas, Los Angeles, El Paso and more by days since rain."
   },
+  "dust-storm-sudan": {
+    "title": "Haboob Dust in Sudan — Live Tracker",
+    "label": "Sudan",
+    "metaTitle": "Haboob dust over Sudan — the highest loads right now",
+    "metaDesc": "Sudanese dust is a summer affair, not a winter one: this live ranking shows where desert-dust concentrations run highest in haboob season, updated hourly.",
+    "leadCity": "The heaviest desert dust in Sudan hangs over {city}, at {value} µg/m³. This is haboob weather: between May and September a wall of sand races ahead of the summer storms, lifted off the Bayuda and the qoz dunes of Kordofan, and daylight turns orange for an hour or two. {count} cities, updated on the hour.",
+    "leadEmpty": "Nothing to rank until the first dust values land. Once they do, Khartoum, Omdurman, Port Sudan, El Fasher and Nyala line up by the weight of desert sand hanging in the air over each of them."
+  },
   "feels-like-egypt": {
     "title": "Feels-Like Heat in Egypt — Live Ranking",
     "label": "Egypt",
@@ -318,6 +334,14 @@
     "metaDesc": "Live feels-like ranking for Greece: where the apparent temperature is highest right now, from the inland plains to the islands, updated hourly.",
     "leadCity": "Greece feels hottest right now in {city}, at an apparent {value} °C. Where heat and humidity combine, this live ranking lists the {count} places that feel hottest, updated hourly.",
     "leadEmpty": "Where does Greece feel hottest right now — the inland plains or the islands? Once readings arrive, this live ranking sorts Athens, Thessaloniki, Larissa, Heraklion and more by apparent temperature."
+  },
+  "feels-like-israel": {
+    "title": "Feels-Like Heat in Israel — Live Ranking",
+    "label": "Israel",
+    "metaTitle": "Feels-like heat in Israel — the muggiest cities live",
+    "metaDesc": "Apparent-temperature ranking for Israel, showing how humid Mediterranean air on the coastal plain makes the afternoon feel hotter than the thermometer says.",
+    "leadCity": "At {value} °C, {city} carries the highest apparent temperature in Israel — the figure that folds humidity into the heat. Along the coastal plain, damp air off the Mediterranean keeps sweat from evaporating, so Tel Aviv and Haifa often feel heavier than drier inland towns. All {count} cities are re-sorted every hour.",
+    "leadEmpty": "Humidity decides how the coast actually feels. Once the first readings land, this page ranks Ashdod, Netanya, Ashkelon, Herzliya and Nahariya by apparent temperature, highest first, with the order redrawn each hour."
   },
   "feels-like-italy": {
     "title": "Feels-Like Heat in Italy — Live Ranking",
@@ -439,6 +463,30 @@
     "leadCity": "The hardest frost in the UK tonight is at {city}, where the low reaches {value} °C. From the frost-prone Scottish glens to sheltered inland hollows, this live ranking lists the {count} coldest overnight spots, updated hourly.",
     "leadEmpty": "Where is the UK's frost hardest tonight — the Scottish glens or inland England? Once readings arrive, this live ranking sorts Aviemore, Braemar, Shawbury, Benson and more by overnight low."
   },
+  "harmattan-dust-ghana": {
+    "title": "Harmattan in Ghana — Live Dust Ranking",
+    "label": "Ghana",
+    "metaTitle": "Harmattan in Ghana — where the dust is densest",
+    "metaDesc": "Harmattan dust ranking for Ghana, when the December haze reaches from the northern grasslands right down to the coast, with a fresh sort every hour.",
+    "leadCity": "{city} carries Ghana's heaviest dust load at the moment — {value} µg/m³. Each December the harmattan drives south off the desert, greys the sky over Tamale and Kumasi and reaches the shore at Accra, drifting on out across the Bight of Benin. {count} cities are ranked here, recalculated each hour.",
+    "leadEmpty": "Has the harmattan haze pushed all the way to the coast today? As soon as the dust model reports, this live ranking sorts Tamale, Kumasi, Accra and Cape Coast by desert-dust concentration."
+  },
+  "harmattan-dust-nigeria": {
+    "title": "Harmattan Dust in Nigeria — Live Tracker",
+    "label": "Nigeria",
+    "metaTitle": "Harmattan dust in Nigeria — where the haze is thickest",
+    "metaDesc": "Desert-dust ranking for northern Nigeria in harmattan season: where the Saharan haze hangs thickest from December to February, with hourly updates.",
+    "leadCity": "Right now the thickest harmattan dust in Nigeria sits over {city}, at {value} µg/m³. Carried south off the Sahara between December and February, the haze can dull the sun for days across Katsina, the Lake Chad basin and the Jos Plateau. This live table ranks {count} cities by dust load, hour by hour.",
+    "leadEmpty": "The harmattan can hold the Nigerian north under a grey sky for days at a stretch. Once model output lands, this page orders Kano, Maiduguri, Jos and Zaria by the weight of Saharan dust in the air."
+  },
+  "harmattan-dust-senegal": {
+    "title": "Harmattan over Senegal — Live Dust Ranking",
+    "label": "Senegal",
+    "metaTitle": "Harmattan haze over Senegal — where dust is thickest",
+    "metaDesc": "Desert-dust levels in Senegal city by city: how heavy the winter harmattan haze is at this moment and which places lie under it, refreshed each hour.",
+    "leadCity": "At {value} µg/m³, {city} lies under the thickest harmattan dust in Senegal. From December to February this dry north-easterly drags fine sand off the western Sahara and the Mauritanian ergs, whitening the sky above Louga and the Djoloff for days on end. {count} cities, with new readings every hour.",
+    "leadEmpty": "No dust figures have come in yet. When they do, this page ranks Dakar, Thiès, Saint-Louis, Diourbel and Touba by how much Saharan sand the harmattan is holding in the air above them."
+  },
   "heatwave-afghanistan": {
     "title": "Heat in Afghanistan — Live Temperature Ranking",
     "label": "Afghanistan",
@@ -462,6 +510,14 @@
     "metaDesc": "Live heat ranking for Algeria: the hottest cities from the Mediterranean coast across the high plateaus to the Saharan south, sorted by temperature and updated hourly.",
     "leadCity": "The hottest place in Algeria right now is {city} at {value} °C. From the Mediterranean coast across the high plateaus to the Saharan south, this live ranking lists the country's {count} hottest cities, updated hourly.",
     "leadEmpty": "Where is Algeria hottest right now — the coast or the Saharan south? Once readings arrive, this live ranking sorts Algiers, Oran, Constantine, Ouargla and more by temperature."
+  },
+  "heatwave-angola": {
+    "title": "Heatwave in Angola — Live Temperatures",
+    "label": "Angola",
+    "metaTitle": "Heatwave in Angola — fog-cooled shore, hot lowlands",
+    "metaDesc": "Angola's biggest cities ranked by their current temperature, showing whether the day's heat sits up north, out east in the Lundas or down towards the Cunene.",
+    "leadCity": "Where the cold Benguela current loses its grip, Angola warms up fast: {city} stands at {value} °C, ahead of every other city here. The Namibe and Lobito shoreline keeps its cacimbo fog while the lowlands inland of the planalto climb away, and this table of {count} cities is refreshed each hour.",
+    "leadEmpty": "Is Angola hottest along the lower Cuanza or out east towards Moxico? Luanda, Huambo, Malanje, Saurimo and Menongue will fall into order here the moment the first values come in."
   },
   "heatwave-argentina": {
     "title": "Heatwave in Argentina — Live Temperatures",
@@ -559,6 +615,14 @@
     "leadCity": "The hottest place in China right now is {city} at {value} °C. From the Yangtze basin 'furnace cities' to the Turpan depression in Xinjiang, this live ranking lists the country's {count} hottest cities, updated hourly.",
     "leadEmpty": "Where is China hottest right now — the Yangtze basin or the Xinjiang desert? Once readings arrive, this live ranking sorts Chongqing, Wuhan, Xi'an, Turpan and more by temperature."
   },
+  "heatwave-colombia": {
+    "title": "Heatwave in Colombia — Live Temperatures",
+    "label": "Colombia",
+    "metaTitle": "Heatwave in Colombia — live ranking of the hottest cities",
+    "metaDesc": "A live temperature ranking of Colombia's biggest cities, sorted hottest first, so the day's real extreme is clear at a glance and tracked hour by hour.",
+    "leadCity": "Nowhere in Colombia is warmer than {city} at this hour, with the air at {value} °C. Heat here belongs to the Caribbean plain and the Magdalena valley, from La Guajira down to the Tatacoa desert, not to the cool cities of the Cordillera Oriental. The {count} hottest cities are re-sorted every hour.",
+    "leadEmpty": "Before the first readings arrive, nothing is ranked. Colombia's hottest air gathers in the Cesar and Sinú lowlands rather than on the plateaus, so watch Barranquilla, Santa Marta, Valledupar, Montería and Neiva."
+  },
   "heatwave-croatia": {
     "title": "Heatwave in Croatia — Live Temperatures",
     "label": "Croatia",
@@ -566,6 +630,14 @@
     "metaDesc": "Live heat ranking for Croatia: the hottest cities from the Pannonian plain of Slavonia to the Dalmatian coast, sorted by temperature and updated hourly.",
     "leadCity": "The hottest place in Croatia right now is {city} at {value} °C. From the Pannonian plain of Slavonia to the Dalmatian coast, this live ranking lists the country's {count} hottest cities, updated hourly.",
     "leadEmpty": "Where is Croatia hottest right now — inland Slavonia or the Dalmatian coast? Once readings arrive, this live ranking sorts Zagreb, Split, Osijek and more by temperature."
+  },
+  "heatwave-cuba": {
+    "title": "Heatwave in Cuba — Live City Temperatures",
+    "label": "Cuba",
+    "metaTitle": "Heatwave in Cuba — the hottest cities right now",
+    "metaDesc": "Live heat ranking for Cuba: the Camagüey plains and the arid Guantánamo basin usually hold the day's highest readings, and the ranking is rebuilt every hour.",
+    "leadCity": "The sea breeze cools Cuba's coasts through the afternoon while the interior slowly bakes, and at this hour it is {city} that holds the highest reading, {value} °C. Heat builds first over the Cauto valley and the low central plains. The {count} hottest cities are listed here, re-ordered every hour.",
+    "leadEmpty": "Cuba's highest temperatures usually turn up inland or on the sheltered south coast rather than on the windward north. Havana, Holguín, Las Tunas and Bayamo are ranked here by air temperature, hottest first, with the order set again each hour."
   },
   "heatwave-cyprus": {
     "title": "Heatwave in Cyprus — Live Temperatures",
@@ -591,6 +663,14 @@
     "leadCity": "The warmest place in Denmark right now is {city} at {value} °C. From the Jutland peninsula across Funen to Zealand, this live ranking lists the country's {count} warmest cities, updated hourly.",
     "leadEmpty": "Where is Denmark warmest right now — Jutland or Zealand? Once readings arrive, this live ranking sorts Copenhagen, Aarhus, Odense, Aalborg and more by temperature."
   },
+  "heatwave-dominican-republic": {
+    "title": "Heatwave in the Dominican Republic — Live Ranking",
+    "label": "Dominican Republic",
+    "metaTitle": "Heat in the Dominican Republic — hottest cities live",
+    "metaDesc": "Where the Dominican Republic's heat is concentrated right now: sheltered inland valleys usually beat the breezy coast, and the order is recalculated hourly.",
+    "leadCity": "{value} °C puts {city} at the head of the Dominican Republic's heat ranking right now. Heat gathers in the sheltered Cibao valley and in the semi-arid Hoya de Enriquillo, the basin around Lake Enriquillo that lies below sea level. The {count} hottest cities are ranked here, with hourly updates.",
+    "leadEmpty": "Inland heat and coastal breeze rarely agree in the Dominican Republic. Once the first readings are in, the table below fills with Santiago, San Francisco de Macorís, San Juan de la Maguana and Barahona, hottest first."
+  },
   "heatwave-egypt": {
     "title": "Heatwave in Egypt — Live Temperatures",
     "label": "Egypt",
@@ -599,6 +679,14 @@
     "leadCity": "The hottest place in Egypt right now is {city} at {value} °C. Along the Nile and across the surrounding desert, from Cairo down to Aswan, this live ranking lists the country's {count} hottest cities, updated hourly.",
     "leadEmpty": "Where is Egypt hottest right now — the Nile Delta or the southern desert? Once readings arrive, this live ranking sorts Cairo, Giza, Luxor, Aswan and more by temperature."
   },
+  "heatwave-ethiopia": {
+    "title": "Heatwave in Ethiopia — Live Temperatures",
+    "label": "Ethiopia",
+    "metaTitle": "Heatwave in Ethiopia — the hottest lowland cities",
+    "metaDesc": "Ethiopia's heat is a lowland story, and this ranking follows it off the highland escarpment into the Afar and Ogaden plains, city by city and updated hourly.",
+    "leadCity": "{city} tops Ethiopia's heat ranking at {value} °C. Warmth here belongs to the low ground rather than the plateau — the Danakil Depression in Afar, the Awash valley and the Ogaden plains east of the escarpment — and all {count} cities in the table are kept current hour by hour.",
+    "leadEmpty": "Ethiopia's hottest air rarely settles on the plateau; it pools in the Afar and Somali lowlands. Once readings arrive, this ranking orders Dire Dawa, Gode, Jijiga, Semera and Arba Minch by temperature."
+  },
   "heatwave-france": {
     "title": "Heatwave in France — Live Temperatures",
     "label": "France",
@@ -606,6 +694,14 @@
     "metaDesc": "Live heat ranking for France: the hottest cities from the Rhône valley to the Mediterranean south and the southwest, sorted by temperature and updated hourly.",
     "leadCity": "The hottest place in France right now is {city} at {value} °C. From the Rhône valley to the Mediterranean south and the southwestern plains, this live ranking lists the country's {count} hottest cities, updated hourly.",
     "leadEmpty": "Where is France hottest right now — the Rhône valley or the Mediterranean south? Once readings arrive, this live ranking sorts Paris, Marseille, Lyon, Toulouse and more by temperature."
+  },
+  "heatwave-ghana": {
+    "title": "Heatwave in Ghana — Live Heat Ranking",
+    "label": "Ghana",
+    "metaTitle": "Heatwave in Ghana — live temperatures city by city",
+    "metaDesc": "Live temperature table for Ghana, where the sharpest heat usually settles in the savannah above the White Volta, and the order is rebuilt every hour.",
+    "leadCity": "No city in Ghana is warmer than {city} just now, at {value} °C. The open savannah of the Upper East and Upper West heats fastest, while the forest belt and the shores of Lake Volta hold back a degree or two. This live table ranks the country's {count} hottest cities and re-sorts on the hour.",
+    "leadEmpty": "Is Ghana's heat strongest up in the savannah, or inland behind the forest belt? The moment readings land, this live table ranks Bolgatanga, Wa, Sunyani and Techiman by current temperature."
   },
   "heatwave-greece": {
     "title": "Heatwave in Greece — Live Temperatures",
@@ -671,6 +767,14 @@
     "leadCity": "The warmest place in Ireland right now is {city} at {value} °C. From the sheltered midlands to the sunnier south-east, this live ranking lists the country's {count} warmest cities, updated hourly.",
     "leadEmpty": "Where is Ireland warmest right now — the midlands or the south-east? Once readings arrive, this live ranking sorts Dublin, Cork, Limerick, Kilkenny and more by temperature."
   },
+  "heatwave-israel": {
+    "title": "Heatwave in Israel — Live Temperatures",
+    "label": "Israel",
+    "metaTitle": "Heatwave in Israel — sharav heat and the valley floor",
+    "metaDesc": "Live temperature ranking for Israel, following the heat that pools in the Jordan Valley, the Dead Sea basin and the Arava, refreshed each hour.",
+    "leadCity": "Right now no city in Israel is hotter than {city}, at {value} °C. The heat pools first along the rift floor — the Jordan Valley, the Dead Sea basin and the Arava — and when a sharav sets in it spreads west over the hills. This live ranking covers the country's {count} hottest cities, updated hourly.",
+    "leadEmpty": "The Arava and the Jordan Valley trade the country's daily high between them, with the northern Negev close behind — which has it now? Once observations arrive, this table lines up Eilat, Tiberias, Beit She'an and Beersheba by air temperature."
+  },
   "heatwave-italy": {
     "title": "Heatwave in Italy — Live Temperatures",
     "label": "Italy",
@@ -678,6 +782,14 @@
     "metaDesc": "Live heat ranking for Italy: the hottest cities from the Po valley down to Sicily and Sardinia, sorted by temperature and updated hourly.",
     "leadCity": "The hottest place in Italy right now is {city} at {value} °C. From the sultry Po valley down to Sicily and Sardinia, this live ranking lists the country's {count} hottest cities, updated hourly.",
     "leadEmpty": "Where is Italy hottest right now — the Po valley or the southern islands? Once readings arrive, this live ranking sorts Rome, Milan, Naples, Palermo and more by temperature."
+  },
+  "heatwave-ivory-coast": {
+    "title": "Heat in Côte d'Ivoire — Live City Ranking",
+    "label": "Côte d'Ivoire",
+    "metaTitle": "Côte d'Ivoire heat — the country's hottest cities live",
+    "metaDesc": "Live heat ranking for the largest Ivorian cities, sorted by current air temperature and re-ordered every hour to show where the day is hardest going.",
+    "leadCity": "Côte d'Ivoire's warmest reading belongs to {city}, at {value} °C. Temperatures run highest in the dry months before the first rains, when the savanna beyond the Comoé and Bandama rivers outpaces the southern forest belt and the sea breeze off the Gulf of Guinea caps the lagoon coast. {count} cities, re-ranked each hour.",
+    "leadEmpty": "The north of Côte d'Ivoire runs hotter than the coast, and this ranking shows the gap. When readings arrive it sorts Korhogo, Ferkessédougou, Bouaké, Odienné and Bondoukou by temperature."
   },
   "heatwave-japan": {
     "title": "Heatwave in Japan — Live Temperatures",
@@ -687,6 +799,22 @@
     "leadCity": "The hottest place in Japan right now is {city} at {value} °C. From the sweltering inland basins of Honshu to the Kanto plain, this live ranking lists the country's {count} hottest cities, updated hourly.",
     "leadEmpty": "Where is Japan hottest right now — the inland basins or the Kanto plain? Once readings arrive, this live ranking sorts Tokyo, Osaka, Nagoya, Kumagaya and more by temperature."
   },
+  "heatwave-jordan": {
+    "title": "Heatwave in Jordan — Live Heat Ranking",
+    "label": "Jordan",
+    "metaTitle": "Heatwave in Jordan — from the Rift to the Badia",
+    "metaDesc": "Live heat ranking for Jordan: which cities sit highest, from the Wadi Araba floor to the basalt Badia in the east, with the list rebuilt hourly.",
+    "leadCity": "Jordan's highest temperature this hour stands at {value} °C, in {city}. The country divides between the highlands around Amman and Ajloun, which shed their heat after dark, and the low ground of Wadi Araba and the eastern Badia, where a khamsin can hold the temperature up all day. {count} cities, re-ranked hourly.",
+    "leadEmpty": "Jordan's extremes sit far apart: the rift floor, the southern desert near Wadi Rum, the northern plateau. When readings arrive, this ranking places Aqaba, Ma'an, Zarqa, Mafraq and Karak in order of temperature, refreshed once an hour."
+  },
+  "heatwave-kenya": {
+    "title": "Heatwave in Kenya — Live Temperatures",
+    "label": "Kenya",
+    "metaTitle": "Heatwave in Kenya — where the country is hottest now",
+    "metaDesc": "A live temperature ranking of Kenya's largest cities, where the extremes usually belong to the arid north and the Tana River lowlands, refreshed each hour.",
+    "leadCity": "No Kenyan city is hotter than {city} at the moment — {value} °C. The heat gathers over the drylands around Lake Turkana and the Chalbi Desert before spreading down the Tana River plains, well away from the cool Highlands, and this ranking covers the {count} hottest cities with hourly updates.",
+    "leadEmpty": "Does Kenya's heat sit in the far north or out on the eastern plains? As soon as readings land, this live ranking orders Lodwar, Garissa, Wajir, Isiolo and Malindi by air temperature."
+  },
   "heatwave-kuwait": {
     "title": "Heatwave in Kuwait — Live Temperatures",
     "label": "Kuwait",
@@ -694,6 +822,22 @@
     "metaDesc": "Live heat ranking for Kuwait: the hottest cities at the head of the Gulf, among the hottest places on Earth, sorted by temperature and updated hourly.",
     "leadCity": "The hottest place in Kuwait right now is {city} at {value} °C. At the head of the Gulf — where summer readings rank among the highest on Earth — this live ranking lists the country's {count} hottest cities, updated hourly.",
     "leadEmpty": "How fierce is Kuwait's heat right now? Once readings arrive, this live ranking sorts Kuwait City, Al Ahmadi, Hawalli and more by temperature."
+  },
+  "heatwave-lebanon": {
+    "title": "Heatwave in Lebanon — Hottest Cities Live",
+    "label": "Lebanon",
+    "metaTitle": "Heatwave in Lebanon — live temperatures, hottest first",
+    "metaDesc": "Temperature ranking for Lebanon's cities, from the Bekaa Valley and the Litani corridor to the western slopes of Mount Lebanon, updated hour by hour.",
+    "leadCity": "{city} now reads {value} °C, the highest of any Lebanese city today. Penned between Mount Lebanon and the Anti-Lebanon range, the Bekaa Valley climbs hard through the afternoon and cools fast once the sun is off it, while the shore stays milder and far stickier. The full list runs to {count} cities, re-sorted hourly.",
+    "leadEmpty": "Between the shore and the Bekaa, Lebanon runs two climates at once. When the first readings land, this ranking orders Zahle, Baalbek, Hermel, Chtaura and Aley by air temperature, hottest first, rebuilt every hour."
+  },
+  "heatwave-libya": {
+    "title": "Heatwave in Libya — Live City Temperatures",
+    "label": "Libya",
+    "metaTitle": "Heatwave in Libya — the coast against the deep Sahara",
+    "metaDesc": "Libya's hottest city changes with the wind: this hourly table ranks the major cities by temperature and shows whether today's high is inland or on the coast.",
+    "leadCity": "Across Libya's largest cities the highest reading at this hour is {value} °C, in {city}. The Saharan interior around the Fezzan and the thin coastal strip on the Gulf of Sirte can sit far apart, and the {count} cities here are listed hottest first, with hourly updates.",
+    "leadEmpty": "When the ghibli blows north off the Sahara, the coast can heat faster than the desert behind it. Tripoli, Benghazi, Sabha, Misrata and Tobruk will take their places in the table once the first temperatures come through."
   },
   "heatwave-liechtenstein": {
     "title": "Heatwave in Liechtenstein — Live Temperatures",
@@ -751,6 +895,14 @@
     "leadCity": "The hottest place in Morocco right now is {city} at {value} °C. From the Atlantic coast across the Atlas ranges to the Saharan south, this live ranking lists the country's {count} hottest cities, updated hourly.",
     "leadEmpty": "Where is Morocco hottest right now — the Atlantic coast or the pre-Saharan plains? Once readings arrive, this live ranking sorts Marrakesh, Casablanca, Fès and more by temperature."
   },
+  "heatwave-mozambique": {
+    "title": "Mozambique Heat — Live Temperature Ranking",
+    "label": "Mozambique",
+    "metaTitle": "Mozambique heat ranking — from Tete to the Maputo coast",
+    "metaDesc": "A live look at which Mozambican cities are hottest this hour, from the Niassa highlands and the Nampula plateau to the Indian Ocean shore, with hourly updates.",
+    "leadCity": "Ranked on air temperature, Mozambique's major cities put {city} first this hour, at {value} °C. The fiercest heat usually builds in the Zambezi valley below Cahora Bassa and across the low Limpopo country of Gaza, far from the sea breeze off the Channel. This live ranking covers {count} cities and is re-sorted every hour.",
+    "leadEmpty": "Is Mozambique's heat sharper deep inland or along the Indian Ocean shore? When the first observations arrive, this ranking will place Tete, Nampula, Maputo, Matola and Xai-Xai in order of temperature."
+  },
   "heatwave-myanmar": {
     "title": "Heatwave in Myanmar — Live Temperatures",
     "label": "Myanmar",
@@ -766,6 +918,14 @@
     "metaDesc": "Live heat ranking for Namibia: the hottest towns from the Namib Desert coast to the Kalahari interior, sorted by temperature and updated hourly.",
     "leadCity": "The hottest place in Namibia right now is {city} at {value} °C. Between the Namib Desert on the Atlantic and the Kalahari interior, this live ranking lists the country's {count} hottest towns, updated hourly.",
     "leadEmpty": "Where is Namibia hottest right now — the desert coast or the Kalahari interior? Once readings arrive, this live ranking sorts Windhoek, Walvis Bay, Oshakati and more by temperature."
+  },
+  "heatwave-nigeria": {
+    "title": "Heatwave in Nigeria — Live Temperatures",
+    "label": "Nigeria",
+    "metaTitle": "Heatwave in Nigeria — the hottest cities right now",
+    "metaDesc": "Live heat ranking for Nigeria: which big city is warmest at this hour, from the Sokoto-Rima plains to the Benue valley, re-sorted at the top of every hour.",
+    "leadCity": "Nigeria's heat peaks in {city} at {value} °C. From the dry Sokoto-Rima plains of the far north-west across to the broad Benue valley in the east, this live table ranks the country's {count} hottest cities by current air temperature, and it refreshes each hour.",
+    "leadEmpty": "Which Nigerian city holds the highest temperature at this hour — the far north-west, or the confluence lowlands? Once the first readings arrive, this table ranks Sokoto, Birnin Kebbi, Yola and Lokoja by air temperature."
   },
   "heatwave-north-macedonia": {
     "title": "Heatwave in North Macedonia — Live Heat Ranking",
@@ -790,6 +950,14 @@
     "metaDesc": "Live heat ranking for Pakistan: the hottest cities from the Sindh plains to southern Punjab, sorted by temperature and updated hourly.",
     "leadCity": "The hottest place in Pakistan right now is {city} at {value} °C. From the Sindh plains — home to some of Earth's highest readings — to southern Punjab, this live ranking lists the country's {count} hottest cities, updated hourly.",
     "leadEmpty": "Where is Pakistan hottest right now — Sindh or southern Punjab? Once readings arrive, this live ranking sorts Jacobabad, Sibi, Multan, Karachi and more by temperature."
+  },
+  "heatwave-paraguay": {
+    "title": "Heatwave in Paraguay — Live Temperature Ranking",
+    "label": "Paraguay",
+    "metaTitle": "Heatwave in Paraguay — which cities are hottest today",
+    "metaDesc": "A live read on Paraguayan heat, from the dry Chaco to the Paraná valley in the east, with every major city placed in temperature order and updated hourly.",
+    "leadCity": "Summer in Paraguay runs from December to February, and {city} now records the country's highest temperature, {value} °C. The Chaco, west of the Paraguay River, bakes harder than the humid east, and a hot, humid viento norte lifts readings until a cold front breaks it. A new hour brings a new order for all {count} cities.",
+    "leadEmpty": "Which half of the country is hotter today, the dry Chaco or the humid east? The moment temperatures arrive, this page lists Asunción, Filadelfia, Mariscal Estigarribia, Concepción and Encarnación, hottest at the top."
   },
   "heatwave-peru": {
     "title": "Heatwave in Peru — Live Temperatures",
@@ -855,6 +1023,14 @@
     "leadCity": "The hottest place in Saudi Arabia right now is {city} at {value} °C. From the Red Sea coast across the Arabian desert to Riyadh, this live ranking lists the kingdom's {count} hottest cities, updated hourly.",
     "leadEmpty": "Where is Saudi Arabia hottest right now — the Red Sea coast or the desert interior? Once readings arrive, this live ranking sorts Riyadh, Jeddah, Mecca and more by temperature."
   },
+  "heatwave-senegal": {
+    "title": "Heatwave in Senegal — Live Temperatures",
+    "label": "Senegal",
+    "metaTitle": "Heatwave in Senegal — the hottest cities, hour by hour",
+    "metaDesc": "For anyone planning a day inland or by the sea: a live table of Senegal's biggest cities ranked by current air temperature, updated every hour.",
+    "leadCity": "{city} leads Senegal's heat ranking at {value} °C. The fiercest heat builds well inland, over the Ferlo scrub and the middle valley of the Senegal River, while the cool Canary Current holds the Cap-Vert peninsula a few degrees back. The full table of {count} cities re-sorts hourly.",
+    "leadEmpty": "Senegal's heat sits well inland, and this page shows exactly where. Once the first readings arrive, it ranks Matam, Podor, Linguère, Tambacounda and Kaolack from hottest to coolest and keeps re-sorting them."
+  },
   "heatwave-serbia": {
     "title": "Heatwave in Serbia — Live Temperatures",
     "label": "Serbia",
@@ -911,6 +1087,14 @@
     "leadCity": "The kachchan, a hot dry wind spilling off the central highlands onto the eastern lowlands, can lift a town there above everywhere else on the island. This hour the leader is {city}, at {value} °C, ahead of the northern dry zone and the land behind Hambantota; {count} cities, sorted again at the top of each hour.",
     "leadEmpty": "Which runs hotter today, the Jaffna peninsula or the plains around Anuradhapura? Once the first temperatures arrive, this live ranking will place Jaffna, Anuradhapura, Vavuniya, Trincomalee and Hambantota in order, hottest first."
   },
+  "heatwave-sudan": {
+    "title": "Sudan Heatwave — Live Temperature Ranking",
+    "label": "Sudan",
+    "metaTitle": "Sudan heatwave — live temperatures, hottest cities first",
+    "metaDesc": "A live temperature table for Sudan's major cities, built for the fierce weeks before the summer rains arrive and re-sorted at the top of every hour.",
+    "leadCity": "{value} °C in {city} — no higher temperature anywhere in Sudan at this hour. The most punishing heat gathers over the Nubian Desert and the Butana plains in the weeks before the rains push north, while the Red Sea coast trades dry heat for heavy humidity. The ranking covers {count} cities and refreshes hourly.",
+    "leadEmpty": "Is the desert north hotter than the eastern plains today? The table fills in as soon as observations arrive, placing Dongola, Atbara, Kassala, Wad Madani and El Obeid in order of temperature."
+  },
   "heatwave-switzerland": {
     "title": "Heatwave in Switzerland — Live Temperatures",
     "label": "Switzerland",
@@ -919,6 +1103,14 @@
     "leadCity": "The hottest place in Switzerland right now is {city} at {value} °C. From sun-baked Ticino south of the Alps to the Rhône and Rhine valleys, this live ranking lists the country's {count} hottest cities, updated hourly.",
     "leadEmpty": "Where is Switzerland hottest right now — Ticino south of the Alps or the Rhône valley? Once readings arrive, this live ranking sorts Geneva, Zurich, Basel, Lugano and more by temperature."
   },
+  "heatwave-syria": {
+    "title": "Heatwave in Syria — Live Temperature Ranking",
+    "label": "Syria",
+    "metaTitle": "Heatwave in Syria — steppe heat against coastal air",
+    "metaDesc": "Live temperature ranking for Syria: where the day's extremes sit, from the Euphrates valley and the Badiya steppe to the cooler slopes above the coast.",
+    "leadCity": "Of the {count} Syrian cities on this list, {city} sits at the top with {value} °C. The low, dry ground of the Euphrates lowlands and the open Badiya steppe usually holds the day's extremes while the coastal range stays milder, and the order here changes hour by hour.",
+    "leadEmpty": "Syria's heat splits at the Jebel Ansariyah, sea air on one side and steppe on the other. Nothing can be ranked until the first observations land; after that Damascus, Aleppo, Homs, Deir ez-Zor and Latakia settle into temperature order."
+  },
   "heatwave-taiwan": {
     "title": "Extreme Heat in Taiwan — Live City Ranking",
     "label": "Taiwan",
@@ -926,6 +1118,14 @@
     "metaDesc": "Live temperature ranking for Taiwan, from the heat trapped in the Taipei basin to the föhn winds that spill down the lee of the Central Mountain Range.",
     "leadCity": "At {value} °C, {city} is the hottest city in Taiwan at this hour. Heat settles into the Taipei basin with nowhere to drain, while föhn winds sliding off the Central Mountain Range can lift the east coast around Taitung higher still; the {count} warmest cities are reordered hour by hour.",
     "leadEmpty": "Does Taiwan's heat peak in the Taipei basin, or on the sheltered east coast? As soon as observations arrive, this live ranking orders Taipei, New Taipei, Taoyuan, Taitung and more by air temperature."
+  },
+  "heatwave-tanzania": {
+    "title": "Heatwave in Tanzania — Live Temperatures",
+    "label": "Tanzania",
+    "metaTitle": "Tanzania's hottest cities right now — live heat ranking",
+    "metaDesc": "Live temperature ranking for Tanzania's largest cities, showing where the sharpest heat sits, from the Maasai Steppe to the Rufiji lowlands, updated hourly.",
+    "leadCity": "Nowhere in Tanzania is warmer than {city} at the moment, at {value} °C. From the humid Swahili coast, where the kaskazi monsoon holds the heat in, to the dry plateau around Dodoma and Singida and the low shore of Lake Tanganyika, this live ranking follows the country's {count} hottest cities hour by hour.",
+    "leadEmpty": "Does Tanzania's heat bite hardest on the coast or out on the central plateau? Once the first readings land, this ranking will sort Dar es Salaam, Dodoma, Tabora, Kigoma and Mtwara by air temperature."
   },
   "heatwave-thailand": {
     "title": "Heatwave in Thailand — Live Temperatures",
@@ -975,6 +1175,14 @@
     "leadCity": "{city} tops Ukraine's heat ranking at {value} °C. The southern steppe between the lower Dnipro and the Black Sea warms first, and the dry sukhovei blowing off the plains can drive readings higher still; this live list covers the country's {count} hottest cities, reordered every hour.",
     "leadEmpty": "Ukraine's heat settles over the southern steppe long before it reaches the northern forests. With the first readings in, the list below puts Kherson, Mykolaiv, Odesa and Zaporizhzhia in temperature order."
   },
+  "heatwave-uruguay": {
+    "title": "Heatwave in Uruguay — Live City Ranking",
+    "label": "Uruguay",
+    "metaTitle": "Heatwave in Uruguay — live temperatures, hottest first",
+    "metaDesc": "Built for anyone tracking Uruguay's summer heat: the country's main cities placed in order of current temperature, sorted afresh every hour.",
+    "leadCity": "Salto and Paysandú, on the Uruguay River littoral, usually hold the hottest air of the southern summer, and this hour {city} comes first at {value} °C. The heat there holds until a pampero pushes up from the south-west. The list runs to {count} cities and is drawn up again each hour.",
+    "leadEmpty": "Uruguay's summer runs from December to February, and the heat gathers inland rather than on the shore. As soon as the first temperatures come in, Artigas, Rivera, Tacuarembó, Durazno and Montevideo are listed hottest first."
+  },
   "heatwave-usa": {
     "title": "Heatwave in the USA — Live Temperatures",
     "label": "United States",
@@ -991,6 +1199,14 @@
     "leadCity": "Of the {count} cities in this ranking, {city} is the hottest right now, where the air stands at {value} °C. Between the Kyzylkum sands, the lower Amu Darya and the mountain-ringed Fergana valley, the dry continental summer pushes readings far apart across the country. Each hour's readings reshuffle the whole list.",
     "leadEmpty": "Kyzylkum sand, the lower Amu Darya at Nukus, the mountain-ringed Fergana valley: which of them is running hottest at this moment? From the first readings on, this table orders Tashkent, Samarkand, Bukhara, Namangan and Nukus, hottest down."
   },
+  "heatwave-venezuela": {
+    "title": "Heatwave in Venezuela — Live Heat Ranking",
+    "label": "Venezuela",
+    "metaTitle": "Heatwave in Venezuela — where the air is hottest now",
+    "metaDesc": "A live temperature ranking for anyone following Venezuela's dry-season heat, sorted hottest first across the country's main cities and updated every hour.",
+    "leadCity": "{city} sits at the top of Venezuela's heat ranking, at {value} °C. The heat pools in the Maracaibo basin, shut in by the Sierra de Perijá, and spreads east over the llanos towards the Orinoco. This live ranking covers the {count} hottest cities and refreshes hourly.",
+    "leadEmpty": "Venezuela's dry season runs from December to April under the trade winds, and that is when the lowlands bake hardest. As soon as readings come in, Maracaibo, Barquisimeto, Barinas, Maturín and Ciudad Guayana will be listed hottest first."
+  },
   "heatwave-vietnam": {
     "title": "Heatwave in Vietnam — Live Temperatures",
     "label": "Vietnam",
@@ -998,6 +1214,14 @@
     "metaDesc": "Live heat ranking for Vietnam: which cities run hottest when the gió Lào reaches the north-central provinces and the Red River delta, a new order every hour.",
     "leadCity": "The gió Lào reaches the north-central provinces first — a Lao wind that comes over the hills stripped of its rain — and from there the heat pushes north into the Red River delta. {city} is bearing the worst of it at {value} °C, first among the {count} hottest cities here, an order that shifts with every hourly reading.",
     "leadEmpty": "The Red River delta and the north-central coast rarely peak together. As soon as the first temperature readings land, this live ranking orders Hanoi, Hải Phòng, Thanh Hóa, Vinh and more, hottest city first."
+  },
+  "heatwave-zambia": {
+    "title": "Heatwave in Zambia — Live Heat Ranking",
+    "label": "Zambia",
+    "metaTitle": "Heatwave in Zambia — where the plateau is hottest",
+    "metaDesc": "Live temperature ranking for Zambia: the high plateau set against the low Zambezi and Luangwa valleys, with every major city re-ordered by heat each hour.",
+    "leadCity": "From the floor of the Luangwa valley up onto the Copperbelt plateau, altitude does much of the sorting in Zambia, and at this hour {city} sits out in front at {value} °C. {count} cities follow, ranked on the temperature reported now, with the list re-ordered every hour.",
+    "leadEmpty": "October is Zambia's hot month, the long build-up before the rains break. Lusaka, Livingstone, Mongu, Chipata and Kasama will be ordered from hottest down as soon as there are readings to work with."
   },
   "heatwave-zimbabwe": {
     "title": "Heatwave in Zimbabwe — Live Temperatures",
@@ -1023,6 +1247,62 @@
     "leadCity": "The heaviest rain in Brazil right now is in {city}, at {value} mm in the nowcast window. From the Amazon basin to the rain-soaked southern coast, this live ranking lists the country's {count} wettest cities, updated hourly.",
     "leadEmpty": "Where is Brazil's rain heaviest right now — the Amazon or the southern coast? Once readings arrive, this live ranking sorts Belém, Manaus, Rio de Janeiro, Blumenau and more by rainfall."
   },
+  "heavy-rain-cameroon": {
+    "title": "Cameroon Downpours — Live Rain Ranking",
+    "label": "Cameroon",
+    "metaTitle": "Cameroon's wettest cities — live rainfall ranking",
+    "metaDesc": "Live rainfall ranking for Cameroon, covering the southern forest belt, the Bamileke highlands and the far-north Sahel around Maroua, with updates every hour.",
+    "leadCity": "Rain is stacking up over {city} faster than anywhere else in Cameroon, with {value} mm expected in the next couple of hours. Monsoon air off the Gulf of Guinea piles rain against the seaward flank of Mount Cameroon, while storms track along the Adamawa plateau and the Benue valley. All {count} cities here are re-ranked hourly.",
+    "leadEmpty": "Where is Cameroon's rain falling hardest at this hour? The moment the nowcast has figures, this page will rank Douala, Kribi, Bamenda, Yaoundé and Ngaoundéré by the millimetres due next."
+  },
+  "heavy-rain-colombia": {
+    "title": "Heavy Rain in Colombia — Live Nowcast",
+    "label": "Colombia",
+    "metaTitle": "Heavy rain in Colombia — where it is falling hardest",
+    "metaDesc": "Rainfall across Colombia's largest cities, ranked wettest first for the hours ahead: a quick read on where the downpours are landing, with hourly updates.",
+    "leadCity": "Colombia's heaviest rain right now is over {city}, where {value} mm is forecast for the next couple of hours. Between the Chocó, where Quibdó ranks among the wettest inhabited places on earth, and the storm-fed valleys of the interior, this live ranking lists the country's {count} wettest cities, refreshed each hour.",
+    "leadEmpty": "Rain in Colombia comes in two wet seasons either side of the Intertropical Convergence Zone. This live ranking will order Quibdó, Buenaventura, Cali, Medellín and Villavicencio by the rain the nowcast expects."
+  },
+  "heavy-rain-costa-rica": {
+    "title": "Heavy Rain in Costa Rica — Live Ranking",
+    "label": "Costa Rica",
+    "metaTitle": "Heavy rain in Costa Rica — the wettest cities live",
+    "metaDesc": "The Costa Rican city due the most rain in the couple of hours ahead sits at the top here, with the rest of the ranking behind it and a new order every hour.",
+    "leadCity": "{value} mm of rain is heading for {city} before two hours are out, the highest figure in Costa Rica. The heaviest falls land on the southern Pacific, around the Osa peninsula and Golfo Dulce, where a temporal can hold for days, while the Valle Central shelters in the Talamanca's lee. The {count}-city table reorders once an hour.",
+    "leadEmpty": "Costa Rica packs two rainfall regimes into a few hundred kilometres of mountains, which is why San José, Alajuela, Heredia, Puntarenas and Pérez Zeledón can end up in almost any order here. The table starts as soon as the data does."
+  },
+  "heavy-rain-ecuador": {
+    "title": "Heavy Rain in Ecuador — Live Nowcast",
+    "label": "Ecuador",
+    "metaTitle": "Heavy rain in Ecuador — the wettest cities right now",
+    "metaDesc": "Live rainfall ranking for Ecuador: which cities are taking the heaviest downpours at this moment, from the Guayas plain to the Oriente, with hourly updates.",
+    "leadCity": "At {value} mm in the nowcast window, {city} is taking Ecuador's heaviest rain. The coastal plain has its wet months either side of the new year, while the Amazon slope of the Oriente stays damp the year round, so the two flanks rarely soak at the same time. The {count} wettest cities are re-sorted every hour.",
+    "leadEmpty": "Coast or Amazon — where is it pouring hardest? Once the nowcast fills in, this page ranks Guayaquil, Esmeraldas, Santo Domingo, Machala, Nueva Loja and further cities by the rainfall expected next."
+  },
+  "heavy-rain-ethiopia": {
+    "title": "Heavy Rain in Ethiopia — Live Nowcast",
+    "label": "Ethiopia",
+    "metaTitle": "Heavy rain in Ethiopia — kiremt downpours city by city",
+    "metaDesc": "Ethiopia's rain in one live list: which cities are taking the heaviest showers of the next couple of hours, highlands and lowlands alike, updated hourly.",
+    "leadCity": "The big rains are pressing hardest on {city} at this hour, with {value} mm in the nowcast window. The kiremt of June to September does most of this work, banking cloud against the Choke Mountains and the Blue Nile gorge before it spills towards the Rift Valley lakes. The list of {count} cities is rebuilt every hour.",
+    "leadEmpty": "Are Ethiopia's heaviest showers falling on the Lake Tana basin or further south down the valley? When the nowcast updates, this ranking sorts Addis Ababa, Bahir Dar, Gondar, Jimma and Hawassa by rainfall."
+  },
+  "heavy-rain-guatemala": {
+    "title": "Heavy Rain in Guatemala — Live Rainfall Ranking",
+    "label": "Guatemala",
+    "metaTitle": "Heavy rain in Guatemala — the hours just ahead, ranked",
+    "metaDesc": "For anyone heading out shortly: Guatemalan cities placed in order of the rain the nowcast expects, wettest at the top, and re-ranked every hour.",
+    "leadCity": "The nowcast puts {value} mm over {city}, more than anywhere else in Guatemala. Between May and October the wet season loads the Pacific piedmont above Escuintla and the Caribbean slope behind Izabal, while afternoon storms pile along the Sierra Madre. {count} cities, and the ranking is remade each hour.",
+    "leadEmpty": "Guatemala's rains run from May to October, pausing mid-season for the canícula. Once the nowcast fills in, Guatemala City, Mixco, Quetzaltenango, Cobán and Puerto Barrios are ordered by the millimetres expected next."
+  },
+  "heavy-rain-honduras": {
+    "title": "Heavy Rain in Honduras — Live Rainfall Ranking",
+    "label": "Honduras",
+    "metaTitle": "Rainfall in Honduras — live ranking of the wettest towns",
+    "metaDesc": "Honduras city by city as each nowcast lands: which places are getting soaked, which are staying dry, and by how much, with an hourly re-sort.",
+    "leadCity": "The heaviest nowcast in Honduras covers {city}, where {value} mm is due inside two hours. The rain stays on the Caribbean flank — the Sula plain Mitch flooded in 1998, the Aguán valley behind it — where winter nortes keep it falling long after November closes the hurricane season. {count} cities, changing places hour to hour.",
+    "leadEmpty": "Roatán and the Islas de la Bahía catch the same Caribbean moisture as the mainland coast, while Tegucigalpa sits high in a mountain basin. The first figures will rank San Pedro Sula, La Ceiba, El Progreso, Choluteca and the capital by rainfall."
+  },
   "heavy-rain-india": {
     "title": "Heavy Rain in India — Live Tracker",
     "label": "India",
@@ -1047,6 +1327,14 @@
     "leadCity": "The heaviest rain in Japan right now is in {city}, at {value} mm in the nowcast window. As the baiu rain front and passing typhoons soak the archipelago, this live ranking lists the country's {count} wettest cities, updated hourly.",
     "leadEmpty": "Where is Japan's rain heaviest right now — Kyushu or the Pacific coast? Once readings arrive, this live ranking sorts Tokyo, Osaka, Fukuoka, Kagoshima and more by rainfall."
   },
+  "heavy-rain-kenya": {
+    "title": "Heavy Rain in Kenya — Live Rainfall Ranking",
+    "label": "Kenya",
+    "metaTitle": "Heavy rain in Kenya — the wettest cities right now",
+    "metaDesc": "See which Kenyan cities are taking rain in the next couple of hours, from highland downpours to showers on the coastal strip, re-sorted every hour.",
+    "leadCity": "Kenya's rain is heaviest in {city} at this hour, with {value} mm expected in the nowcast window. Whether it is the long rains of March to May or the short rains of October to December doing the work, {count} cities are ranked here, from the Mount Kenya foothills to the Indian Ocean, and the order is redrawn each hour.",
+    "leadEmpty": "Which Kenyan city is under the heaviest downpour — the lakeshore in the west, or the slopes below the Aberdare Range? Once the nowcast arrives, this ranking sorts Nairobi, Kisumu, Eldoret, Nakuru and Mombasa by rainfall."
+  },
   "heavy-rain-malaysia": {
     "title": "Heavy Rain in Malaysia — Live Rainfall Ranking",
     "label": "Malaysia",
@@ -1054,6 +1342,30 @@
     "metaDesc": "Live rainfall ranking for Malaysia, for anyone watching the tengkujuh downpours on the east coast or the afternoon storms over Sarawak, re-sorted every hour.",
     "leadCity": "No city in Malaysia is wetter right now than {city}, with {value} mm expected in the nowcast window. From the Kelantan coast in the grip of the north-east monsoon to the river towns of Sarawak, this live ranking orders the country's {count} wettest cities, refreshed each hour.",
     "leadEmpty": "Which side of the country is taking the rain at this moment — the tengkujuh-soaked east coast, or the far shore of the South China Sea? As soon as readings land, this ranking will sort Kuantan, Kota Bharu, Kuching, Sandakan and more by rainfall."
+  },
+  "heavy-rain-mozambique": {
+    "title": "Rain in Mozambique — Live Nowcast",
+    "label": "Mozambique",
+    "metaTitle": "Rain across Mozambique — live nowcast for major cities",
+    "metaDesc": "Rain nowcast for Mozambique's largest cities, tracking storms from the Rovuma in the far north to the Save valley in the south, with fresh readings each hour.",
+    "leadCity": "Mozambique's heaviest rain is falling on {city}, with {value} mm expected in the nowcast window. Rain reaches the coast off the Mozambique Channel, where the cyclone season runs roughly November to April, then spreads inland over the Zambezi delta and the Púngoè floodplain. {count} cities are ranked, with a new sort every hour.",
+    "leadEmpty": "How much rain is heading for the Mozambique Channel coast over the next couple of hours? Once the nowcast fills in, this live page will order Beira, Quelimane, Nacala, Pemba and Inhambane by expected rainfall."
+  },
+  "heavy-rain-nigeria": {
+    "title": "Heavy Rain in Nigeria — Live Rainfall Ranking",
+    "label": "Nigeria",
+    "metaTitle": "Heavy rain in Nigeria — where it is falling hardest",
+    "metaDesc": "Nowcast rainfall ranking for Nigeria: the cities due the heaviest rain in the next couple of hours during the monsoon months, refreshed hourly.",
+    "leadCity": "Over the next couple of hours the heaviest rain in Nigeria is expected in {city}, with {value} mm. Moisture streaming in off the Bight of Bonny keeps the Niger Delta and the Cross River basin wettest through the monsoon months. This live ranking sorts {count} cities by the rain still to come, updating every hour.",
+    "leadEmpty": "Nigeria's heaviest rain over the next couple of hours could land anywhere from the coastal creeks to the Mambilla highlands. When the nowcast refreshes, this ranking lists Port Harcourt, Warri, Calabar and Uyo by expected rainfall."
+  },
+  "heavy-rain-panama": {
+    "title": "Heavy Rain in Panama — Live Tracker",
+    "label": "Panama",
+    "metaTitle": "Rain in Panama — where the downpours are heaviest now",
+    "metaDesc": "A short-range look at which Panamanian cities are under the heaviest rain for the hours ahead, not a seasonal picture, with the order checked again every hour.",
+    "leadCity": "The wettest reading on Panama's board belongs to {city}, at {value} mm in the two hours the nowcast covers. Rain on the Chagres basin does more than wet the streets: it fills Gatún Lake, and the Canal's locks run on that water. The wet season runs from May to mid-December. {count} cities, and the order turns over with the hour.",
+    "leadEmpty": "The Caribbean side of Panama barely knows a dry season, while the Pacific plains get a firm one from January. Colón, Changuinola, David, Santiago and La Chorrera take their places in the ranking below once the first millimetres are in."
   },
   "heavy-rain-philippines": {
     "title": "Heavy Rain in the Philippines — Live Tracker",
@@ -1086,6 +1398,22 @@
     "metaDesc": "Rain nowcast for Taiwan's largest cities, tracking the plum rains, summer typhoons and the north-east monsoon, rebuilt each hour from live readings.",
     "leadCity": "Taiwan's heaviest rain is over {city}, with {value} mm expected in the nowcast window. Whether it falls from the plum rains of early summer, a passing typhoon, or the north-east monsoon banking cloud against the hills behind the Lanyang plain, the {count} wettest cities are updated on the hour.",
     "leadEmpty": "Keelung and the Lanyang plain catch the island's wettest weather more often than anywhere else. Once nowcast readings arrive, this board ranks Keelung, Yilan, Hualien, Pingtung and more by the rain expected next."
+  },
+  "heavy-rain-tanzania": {
+    "title": "Heavy Rain in Tanzania — Live Ranking",
+    "label": "Tanzania",
+    "metaTitle": "Vuli and masika rain in Tanzania — the hourly nowcast",
+    "metaDesc": "Rainfall nowcast for Tanzania: which major cities expect the heaviest falls next, in the vuli short rains or the height of the wet season, refreshed each hour.",
+    "leadCity": "Top of Tanzania's rain table this hour is {city}, with {value} mm expected in the next couple of hours. Storms build over the Lake Victoria basin in the masika rains, hang on the Uluguru hills and gather again in the Southern Highlands; {count} cities are listed, and the order is rebuilt every hour.",
+    "leadEmpty": "Which Tanzanian city is about to take the heaviest shower? As soon as the nowcast has figures, this page will rank Mwanza, Bukoba, Morogoro, Mbeya and Arusha by the rain due in the next couple of hours."
+  },
+  "heavy-rain-uganda": {
+    "title": "Heavy Rain in Uganda — Live Rain Tracker",
+    "label": "Uganda",
+    "metaTitle": "Heavy rain in Uganda — the wettest cities by the lake",
+    "metaDesc": "Rain ranking for Uganda in both wet seasons, March to May and September to November: which cities are under the next storm, with a fresh sort each hour.",
+    "leadCity": "Overnight storms on Lake Victoria come ashore after dawn, and at this hour they put {city} at the head of Uganda's rain list with {value} mm in the nowcast window. The Rwenzori flanks and Mount Elgon wring out showers of their own through both rainy seasons, and all {count} cities here are updated once an hour.",
+    "leadEmpty": "Uganda's rain comes in two seasons, roughly March to May and again from September to November, while the north around Karamoja dries out from December. The first nowcast values will put Kampala, Entebbe, Jinja, Mbale and Gulu in order of rainfall."
   },
   "heavy-rain-uk": {
     "title": "Heavy Rain in the UK — Live Tracker",
@@ -1126,6 +1454,14 @@
     "metaDesc": "Live mugginess ranking for Japan: where the air feels most oppressive right now, by dew point, updated hourly.",
     "leadCity": "The muggiest place in Japan right now is {city}, with a dew point of {value} °C. Through the sticky Japanese summer, this live ranking lists the {count} cities where the air is most oppressive, updated hourly.",
     "leadEmpty": "Where is Japan muggiest right now — the Kanto plain or the west? Once readings arrive, this live ranking sorts Tokyo, Osaka, Nagoya, Fukuoka and more by dew point."
+  },
+  "mugginess-panama": {
+    "title": "Muggy Air in Panama — Live Dew Point Ranking",
+    "label": "Panama",
+    "metaTitle": "Dew point in Panama — where the air feels heaviest",
+    "metaDesc": "Live dew point ranking for Panama: where the air feels most oppressive right now, from the Gulf of Panama shore to the Azuero lowlands, refreshed each hour.",
+    "leadCity": "Panama's air is at its heaviest in {city}, with a dew point of {value} °C. Dew point measures the moisture the air really holds — the clammy feel that relative humidity hides — and it eases only when dry-season trade winds sweep the Arco Seco. This ranking covers the {count} muggiest cities, refreshed each hour.",
+    "leadEmpty": "Which coast feels heavier — the shore of the Gulf of Panama or the drier Azuero lowlands? As soon as readings arrive, this ranking sorts Panama City, Chitré, Las Tablas, Aguadulce and Penonomé by dew point."
   },
   "mugginess-singapore": {
     "title": "Mugginess in Singapore — Live Dew Point",
@@ -1254,6 +1590,14 @@
     "metaDesc": "Live sea-temperature ranking for Italy: where the bathing water is warmest right now, from the Adriatic to Sicily and Sardinia, updated hourly.",
     "leadCity": "The warmest bathing water in Italy right now is at {city}, at {value}°C. From the Adriatic to the coasts of Sicily and Sardinia, this live ranking lists the {count} coastal spots with the warmest sea, updated hourly.",
     "leadEmpty": "Where is Italy's sea warmest right now — the Adriatic or around the islands? Once readings arrive, this live ranking sorts Naples, Palermo, Bari, Cagliari and more by sea temperature."
+  },
+  "sea-temperature-lebanon": {
+    "title": "Sea Temperature in Lebanon — Live Ranking",
+    "label": "Lebanon",
+    "metaTitle": "Sea temperature in Lebanon — the warmest water today",
+    "metaDesc": "Bathing-water temperatures along Lebanon's Mediterranean shore, ranked warmest first for swimmers from Tripoli down to Tyre, and updated every hour.",
+    "leadCity": "The warmest bathing water in Lebanon is off {city}, at {value} °C. This is the Levantine basin, the far eastern end of the Mediterranean, where the sea warms slowly through spring and then holds that warmth deep into autumn. Sea-surface temperatures for {count} coastal cities, with a new order each hour.",
+    "leadEmpty": "Swimming conditions shift along the coast road from north to south. Once sea-surface readings arrive, this page ranks Batroun, Byblos, Jounieh, Damour and Sidon by water temperature, warmest first, checked hourly."
   },
   "sea-temperature-spain": {
     "title": "Sea Temperature in Spain — Live Ranking",
@@ -1391,6 +1735,14 @@
     "leadCity": "Listed in order of wind speed, Belgium's {count} cities begin with {city} at {value} km/h. The hardest blows arrive with depressions sliding down the southern North Sea; the wind then runs inland up the Scheldt, and the bare High Fens plateau has nothing to break it. Every hour the list is built again.",
     "leadEmpty": "This ranking waits on the first wind measurements. Once they come through, Ostend, Bruges, Ghent and Brussels take their places by wind speed, with the exposed North Sea coast usually ahead of the sheltered interior."
   },
+  "storm-cuba": {
+    "title": "Storms in Cuba — Live Wind Tracker",
+    "label": "Cuba",
+    "metaTitle": "Storms in Cuba — live wind speeds, city by city",
+    "metaDesc": "Current wind speed in each major Cuban city, strongest first, from the northern cays to the Windward Passage, with the ranking redone each hour.",
+    "leadCity": "Every figure here is a measured wind speed, not a warning: {city} leads at {value} km/h. On a long, narrow island both coasts feel the easterly trades, though the Sierra Maestra shelters the south-eastern shore while Cabo San Antonio stands open to the Gulf. The {count} windiest cities are re-sorted once an hour.",
+    "leadEmpty": "From June to November the tropics drive Cuba's wind; in winter it is the nortes, the cold fronts arriving from the north-west. As readings come in, this live board ranks Santiago de Cuba, Pinar del Río, Cienfuegos and Matanzas by wind speed."
+  },
   "storm-czechia": {
     "title": "Storms in Czechia — Live Wind Ranking",
     "label": "Czechia",
@@ -1398,6 +1750,14 @@
     "metaDesc": "Live wind ranking for Czechia: Atlantic depressions run in over the Šumava and the Krkonoše ridges, and city wind speeds here are recalculated hourly.",
     "leadCity": "The wind is blowing hardest at {city} right now — {value} km/h. Exposed ground feels it first: the Ore Mountains rim above the north Bohemian basin, the Jeseníky crests, and the open plains between them. Here are the {count} windiest cities; the order shifts with each hourly update.",
     "leadEmpty": "Wind speeds have not come in yet. When they do, Prague, Plzeň, Ústí nad Labem, Liberec and Hradec Králové will be ranked from the strongest wind down, with the ridge towns usually well up the list."
+  },
+  "storm-dominican-republic": {
+    "title": "Storms in the Dominican Republic — Live Winds",
+    "label": "Dominican Republic",
+    "metaTitle": "Wind in the Dominican Republic — where it's blowing hardest",
+    "metaDesc": "Live wind ranking for the Dominican Republic: a plain reading of how hard the wind is blowing in each city, ordered from windiest down and rebuilt each hour.",
+    "leadCity": "Right now the windiest city in the Dominican Republic is {city}, at {value} km/h. The hurricane season runs from June to November, and in winter cold fronts reach the north coast, while the Cordillera Central breaks up the flow inland. The {count} windiest cities appear below, with a fresh sort every hour.",
+    "leadEmpty": "The Dominican Republic's wind comes mostly from the east, off the Atlantic either side of the Samaná peninsula. Once measurements land, this page will place Santo Domingo, Puerto Plata, La Romana and Higüey in order of wind speed."
   },
   "storm-france": {
     "title": "Storms in France — Live Wind & Rain",
@@ -1446,6 +1806,14 @@
     "metaDesc": "Live wind ranking for Italy: the windiest cities from the Ligurian coast to the south, as the tramontana and libeccio blow, updated hourly.",
     "leadCity": "The windiest place in Italy right now is {city} at {value} km/h. As the tramontana and libeccio winds sweep from the Ligurian coast to the south, this live ranking lists the country's {count} windiest cities, updated hourly.",
     "leadEmpty": "How stormy is Italy right now — the north-west coast or the south? Once readings arrive, this live ranking sorts Genoa, Trieste, Cagliari, Bari and more by wind speed."
+  },
+  "storm-jamaica": {
+    "title": "High Winds in Jamaica — Live Ranking",
+    "label": "Jamaica",
+    "metaTitle": "Wind in Jamaica — the windiest cities hour by hour",
+    "metaDesc": "A live look at where Jamaica's wind is strongest: the north-east trades, the summer tropics and the winter fronts, city by city, updated on the hour.",
+    "leadCity": "Top of Jamaica's wind ranking is {city}, where the air is moving at {value} km/h. The north-east trades reach the Blue Mountains first and spill down towards the drier southern plains; the tropics add their own weather between June and November. The wind order across all {count} cities reshuffles hour by hour.",
+    "leadEmpty": "Jamaica's breezes have names of their own — the Doctor Breeze off the sea by day, the Undertaker's Breeze off the hills at night. When readings arrive, this live list puts Kingston, Montego Bay, Spanish Town, Portmore and Mandeville in wind order."
   },
   "storm-japan": {
     "title": "Storms & Typhoons in Japan — Live Wind & Rain",
@@ -1567,6 +1935,14 @@
     "leadCity": "The strongest UV in Australia right now is in {city}, at UV {value}. Under the fierce Australian sun, from the tropical north to the interior, this live ranking lists the {count} cities with the highest UV, updated hourly.",
     "leadEmpty": "Where is Australia's UV strongest right now — the tropical north or the interior? Once readings arrive, this live ranking sorts Darwin, Brisbane, Perth, Alice Springs and more by UV index."
   },
+  "uv-index-bolivia": {
+    "title": "UV at Altitude in Bolivia — Live Ranking",
+    "label": "Bolivia",
+    "metaTitle": "UV index in Bolivia — the high-altitude sun ranked live",
+    "metaDesc": "Which Bolivian cities stand under the harshest sun at this moment, and how much higher the altiplano reads than the eastern lowlands — re-checked every hour.",
+    "leadCity": "Thin, dry altiplano air stops far less ultraviolet than air at sea level, and {city} leads Bolivia with a UV index of {value}. El Alto and Potosí stand near 4'000 m, each kilometre of altitude removing air that would otherwise absorb it, and the salares reflect it back up. The ranking runs to {count} cities, rewritten hourly.",
+    "leadEmpty": "Few inhabited places sit as high as the Bolivian altiplano, and above the Cordillera Occidental there is less air still to blunt the sun. El Alto, La Paz, Potosí, Sucre and Tarija fill this page as soon as readings begin, fiercest sun first."
+  },
   "uv-index-chile": {
     "title": "UV Index in Chile — Live Ranking",
     "label": "Chile",
@@ -1574,6 +1950,14 @@
     "metaDesc": "Live UV ranking for Chile: where the sun is strongest right now — among the highest UV on Earth, from the Atacama south — updated hourly.",
     "leadCity": "The strongest UV in Chile right now is in {city}, at UV {value}. Under the intense Andean and Atacama sun — among the highest UV on Earth — this live ranking lists the {count} places with the highest UV, updated hourly.",
     "leadEmpty": "Where is Chile's UV strongest right now — the Atacama or the central valley? Once readings arrive, this live ranking sorts Antofagasta, Santiago, La Serena, Arica and more by UV index."
+  },
+  "uv-index-ecuador": {
+    "title": "Equatorial Sun in Ecuador — Live UV Index",
+    "label": "Ecuador",
+    "metaTitle": "UV index in Ecuador — the strongest sun, city by city",
+    "metaDesc": "Live UV ranking for Ecuador, where the midday sun stands almost overhead all year and the sierra sits far above the haze; the order is redrawn each hour.",
+    "leadCity": "Ecuador's UV peaks in {city} right now, with a UV index of {value}. On the equator the sun climbs close to vertical at midday in every month, and in the inter-Andean corridor above 2'500 m there is little atmosphere left to filter it. The {count} strongest readings are listed here, refreshed hourly.",
+    "leadEmpty": "How hard is the sun working over the sierra today? As soon as readings arrive, this live page sorts Quito, Ambato, Riobamba, Cuenca, Loja and other cities by UV index, strongest at the top."
   },
   "uv-index-new-zealand": {
     "title": "UV Index in New Zealand — Live Ranking",

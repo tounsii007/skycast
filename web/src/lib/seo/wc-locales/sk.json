@@ -167,6 +167,14 @@
     "leadCity": "Bielorusko je momentálne najchladnejšie v meste {city} — {value} °C. Hlboko v kontinentálnom vnútrozemí krajina chladne od severného pojazeria cez povodie Dnepra až po pripiaťské močiare Polesia a Bieloruský chrbát dvíha stred krajiny vyššie a do ešte väčšieho chladu. V rebríčku je {count} miest a každá hodina prináša nové zoradenie.",
     "leadEmpty": "Ktoré bieloruské mesto drží v túto hodinu najnižšiu teplotu v krajine? Len čo dorazia prvé pozorovania, táto tabuľka zoradí Minsk, Vitebsk, Homeľ, Mohilev a Brest, s najhlbšou hodnotou na čele."
   },
+  "cold-snap-bolivia": {
+    "title": "Chlad na altiplane v Bolívii — teploty naživo",
+    "label": "Bolívia",
+    "metaTitle": "Vlna mrazu v Bolívii — kde je teplomer najnižšie",
+    "metaDesc": "Živý rebríček teplôt pre Bolíviu: o tom, kto je najchladnejší, rozhodujú jasné noci na vysokej plošine a surazo prúdiaci na sever z Chaca, so zoznamom obnovovaným každú hodinu.",
+    "leadCity": "Teplomer klesol v Bolívii najnižšie v meste {city} — na {value} °C. Chlad tu znamená nadmorskú výšku, nie zimu v európskom zmysle: altiplano vydá svoje teplo do niekoľkých hodín po západe slnka a keď sa surazo pritlačí na sever, chlad dosiahne aj Chaco a llanos. {count} najchladnejších miest sa prezoraďuje, ako pribúdajú nové merania.",
+    "leadEmpty": "Bolívijský chlad sedí vysoko a prichádza rýchlo po zotmení. Len čo dorazia pozorovania, táto stránka zaradí Oruro, Cochabambu, Santa Cruz de la Sierra, Trinidad, Yacuibu a ďalšie podľa teploty, od najchladnejšieho."
+  },
   "cold-snap-canada": {
     "title": "Vlna mrazu v Kanade — teploty naživo",
     "label": "Kanada",
@@ -303,6 +311,14 @@
     "leadCity": "Najdlhšie obdobie sucha majú v Spojených štátoch práve teraz v meste {city} — od posledného dažďa už {value} dní. Od vyprahnutého Juhozápadu po južné prérie uvádza tento živý rebríček {count} miest, kde najdlhšie nepršalo, s hodinovou aktualizáciou.",
     "leadEmpty": "Kde v Spojených štátoch najdlhšie nepršalo — na Juhozápade, alebo v Kalifornii? Len čo pribudnú merania, tento živý rebríček zoradí Phoenix, Las Vegas, Los Angeles, El Paso a ďalšie podľa počtu dní bez dažďa."
   },
+  "dust-storm-sudan": {
+    "title": "Prach haboob v Sudáne — živé sledovanie",
+    "label": "Sudán",
+    "metaTitle": "Prach haboob nad Sudánom — najvyššie hodnoty teraz",
+    "metaDesc": "Sudánsky prach je letnou, nie zimnou záležitosťou: tento živý rebríček ukazuje, kde sú koncentrácie púštneho prachu v sezóne haboobov najvyššie, s hodinovou aktualizáciou.",
+    "leadCity": "Najviac púštneho prachu visí v Sudáne nad mestom {city} s {value} µg/m³. Toto je počasie haboobov: od mája do septembra sa pred letnými búrkami rúti stena piesku zdvihnutá z púšte Bajúda a z dún qoz v Kordofáne a denné svetlo na hodinu či dve zoranžovie. {count} miest s aktualizáciou vždy na celú hodinu.",
+    "leadEmpty": "Kým nedorazia prvé hodnoty prachu, nie je čo zoraďovať. Potom sa Chartúm, Omdurman, Port Sudán, El Fasher a Nyala zoradia podľa množstva púštneho piesku, ktorý nad každým z nich visí vo vzduchu."
+  },
   "feels-like-egypt": {
     "title": "Pocitová horúčava v Egypte — živý rebríček",
     "label": "Egypt",
@@ -318,6 +334,14 @@
     "metaDesc": "Živý rebríček pocitovej teploty pre Grécko: kde je pocitová teplota práve najvyššia, od vnútrozemských nížin po ostrovy, aktualizované každú hodinu.",
     "leadCity": "Pocitovo najhorúcejšie je v Grécku práve teraz v meste {city} s pocitovou teplotou {value} °C. Tam, kde sa spája horúčava s vlhkosťou, uvádza tento živý rebríček {count} miest, kde je pocitovo najhorúcejšie, s hodinovou aktualizáciou.",
     "leadEmpty": "Kde je v Grécku pocitovo najhorúcejšie — vo vnútrozemských nížinách, alebo na ostrovoch? Len čo pribudnú merania, tento živý rebríček zoradí Atény, Solún, Larisu, Heraklion a ďalšie podľa pocitovej teploty."
+  },
+  "feels-like-israel": {
+    "title": "Pocitová horúčava v Izraeli — živý rebríček",
+    "label": "Izrael",
+    "metaTitle": "Pocitová horúčava v Izraeli — najdusnejšie mestá naživo",
+    "metaDesc": "Rebríček pocitovej teploty pre Izrael ukazuje, ako vlhký stredomorský vzduch na pobrežnej nížine spôsobuje, že popoludnie pôsobí horúcejšie, než ukazuje teplomer.",
+    "leadCity": "Pocitovo najhorúcejšie je v Izraeli v meste {city} s pocitovou teplotou {value} °C — teda s hodnotou, ktorá k horúčave pripočítava aj vlhkosť. Na pobrežnej nížine bráni vlhký vzduch od Stredozemného mora odparovaniu potu, a tak Tel Aviv a Haifa pôsobia často ťaživejšie než suchšie mestá vo vnútrozemí. Všetkých {count} miest sa prezoraďuje každú hodinu.",
+    "leadEmpty": "O tom, ako sa pobrežie naozaj cíti, rozhoduje vlhkosť. Len čo dorazia prvé merania, táto stránka zoradí Ašdod, Netanju, Aškelon, Herzliju a Nahariju podľa pocitovej teploty, od najvyššej, s poradím prekresleným každú hodinu."
   },
   "feels-like-italy": {
     "title": "Pocitová horúčava v Taliansku — živý rebríček",
@@ -439,6 +463,30 @@
     "leadCity": "Najtuhší mráz je v Spojenom kráľovstve dnes v noci v meste {city}, kde teplota klesne na {value} °C. Od mrazivých škótskych dolín po závetrné vnútrozemské kotliny uvádza tento živý rebríček {count} miest s najchladnejšou nocou, s hodinovou aktualizáciou.",
     "leadEmpty": "Kde je v Spojenom kráľovstve dnes v noci najtuhší mráz — v škótskych dolinách, alebo vo vnútrozemskom Anglicku? Len čo pribudnú merania, tento živý rebríček zoradí Aviemore, Braemar, Shawbury, Benson a ďalšie podľa nočného minima."
   },
+  "harmattan-dust-ghana": {
+    "title": "Harmattan v Ghane — živý rebríček prachu",
+    "label": "Ghana",
+    "metaTitle": "Harmattan v Ghane — kde je prachu najviac",
+    "metaDesc": "Rebríček harmattanového prachu pre Ghanu, keď decembrový opar siaha od severných trávnatých plání až k pobrežiu, s novým zoradením každú hodinu.",
+    "leadCity": "Najväčšie množstvo prachu má v Ghane momentálne {city} — {value} µg/m³. Harmattan každý december ženie púštny prach na juh, zošedí oblohu nad Tamale a Kumasi, dorazí k pobrežiu v Akkre a odplaví sa ďalej nad Beninský záliv. Rebríček uvádza {count} miest a prepočítava sa každú hodinu.",
+    "leadEmpty": "Dotlačil harmattanový opar dnes až k pobrežiu? Len čo prachový model ohlási hodnoty, tento živý rebríček zoradí Tamale, Kumasi, Akkru a Cape Coast podľa koncentrácie púštneho prachu."
+  },
+  "harmattan-dust-nigeria": {
+    "title": "Harmattan v Nigérii — púštny prach naživo",
+    "label": "Nigéria",
+    "metaTitle": "Harmattan v Nigérii — kde je opar najhustejší",
+    "metaDesc": "Rebríček púštneho prachu pre sever Nigérie v období harmattanu: kde je saharský opar od decembra do februára najhustejší, s hodinovou aktualizáciou.",
+    "leadCity": "Najhustejší harmattanový prach leží v Nigérii práve nad mestom {city} s {value} µg/m³. Saharský prach, ktorý harmattan ženie na juh od decembra do februára, dokáže na celé dni stlmiť slnko nad Katsinou, panvou Čadského jazera i Josskou plošinou. Tento živý rebríček zoraďuje {count} miest podľa množstva prachu, hodinu po hodine.",
+    "leadEmpty": "Harmattan dokáže udržať sever Nigérie celé dni pod sivou oblohou. Len čo dorazia výstupy z modelu, táto stránka zoradí Kano, Maiduguri, Jos a Zariu podľa množstva saharského prachu vo vzduchu."
+  },
+  "harmattan-dust-senegal": {
+    "title": "Harmattan nad Senegalom — živý rebríček prachu",
+    "label": "Senegal",
+    "metaTitle": "Harmattanový opar nad Senegalom — kde je prachu najviac",
+    "metaDesc": "Množstvo púštneho prachu v Senegale mesto po meste: aký hustý je práve teraz zimný harmattanový opar a ktoré miesta ležia pod ním, obnovované každú hodinu.",
+    "leadCity": "S {value} µg/m³ leží mesto {city} pod najhustejším harmattanovým prachom v Senegale. Tento suchý severovýchodný vietor vlečie od decembra do februára jemný piesok zo západnej časti Sahary a z mauritánskych ergov a celé dni bieli oblohu nad Lougou a krajom Djoloff. {count} miest s novými hodnotami každú hodinu.",
+    "leadEmpty": "Zatiaľ neprišli žiadne hodnoty o prachu. Keď dorazia, táto stránka zoradí Dakar, Thiès, Saint-Louis, Diourbel a Toubu podľa toho, koľko saharského piesku nad nimi harmattan drží vo vzduchu."
+  },
   "heatwave-afghanistan": {
     "title": "Horúčava v Afganistane — živý rebríček teplôt",
     "label": "Afganistan",
@@ -462,6 +510,14 @@
     "metaDesc": "Živý rebríček horúčav v Alžírsku: najteplejšie mestá od stredomorského pobrežia cez vysoké plošiny až po saharský juh, zoradené podľa teploty a aktualizované každú hodinu.",
     "leadCity": "Momentálne je v Alžírsku najteplejšie {city} s {value} °C. Od stredomorského pobrežia cez vysoké plošiny až po saharský juh prináša tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
     "leadEmpty": "Kde je teraz v Alžírsku najhorúcejšie — na pobreží, alebo na saharskom juhu? Len čo pridú namerané hodnoty, tento živý rebríček zoradí Alžír, Oran, Konštantínu, Ouarglu a ďalšie podľa teploty."
+  },
+  "heatwave-angola": {
+    "title": "Horúčavy v Angole — teploty naživo",
+    "label": "Angola",
+    "metaTitle": "Horúčavy v Angole — hmlisté pobrežie, horúce nížiny",
+    "metaDesc": "Najväčšie angolské mestá zoradené podľa aktuálnej teploty, aby bolo jasné, či dnešná horúčava sedí na severe, na východe v Lundách, alebo dolu pri rieke Kunene.",
+    "leadCity": "Tam, kde studený Benguelský prúd stráca vplyv, sa Angola rýchlo prehrieva: {city} má {value} °C a je pred všetkými ostatnými mestami. Pobrežie pri Namibe a Lobite si drží hmlu cacimbo, kým nížiny vo vnútrozemí pod planaltom stúpajú nahor, a táto tabuľka {count} miest sa obnovuje každú hodinu.",
+    "leadEmpty": "Leží angolské maximum na dolnom toku Kwanzy, alebo ďaleko na východe pri Moxicu? Luanda, Huambo, Malanje, Saurimo a Menongue sa tu zoradia hneď, ako prídu prvé hodnoty."
   },
   "heatwave-argentina": {
     "title": "Horúčavy v Argentíne — teploty naživo",
@@ -559,6 +615,14 @@
     "leadCity": "Najteplejším miestom Číny je práve {city} s {value} °C. Od „mestských pecí“ v povodí Jang-c'-ťiangu až po Turpanskú preliačinu v Sin-ťiangu zoraďuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
     "leadEmpty": "Kde je teraz v Číne najteplejšie — v povodí Jang-c'-ťiangu, alebo v púšti Sin-ťiang? Len čo dorazia merania, tento živý rebríček zoradí Čchung-čching, Wu-chan, Si-an, Turpan a ďalšie podľa teploty."
   },
+  "heatwave-colombia": {
+    "title": "Horúčavy v Kolumbii — teploty naživo",
+    "label": "Kolumbia",
+    "metaTitle": "Horúčavy v Kolumbii — živý rebríček najteplejších miest",
+    "metaDesc": "Živý rebríček teplôt najväčších kolumbijských miest zoradený od najteplejšieho, aby bol denný extrém jasný na prvý pohľad a sledovaný hodinu po hodine.",
+    "leadCity": "Vzduch v meste {city} má {value} °C — viac než kdekoľvek inde v Kolumbii. Horúčava tu patrí karibskej nížine a údoliu Magdaleny, od La Guajiry až po púšť Tatacoa, nie chladným mestám Východnej Kordillery. {count} najteplejších miest sa prezoraďuje každú hodinu.",
+    "leadEmpty": "Pred prvými meraniami nie je zoradené nič. Najhorúcejší kolumbijský vzduch sa hromadí v nížinách Cesaru a Sinú, nie na náhorných plošinách, takže pozor na Barranquillu, Santa Martu, Valledupar, Monteríu a Neivu."
+  },
   "heatwave-croatia": {
     "title": "Horúčavy v Chorvátsku — teploty naživo",
     "label": "Chorvátsko",
@@ -566,6 +630,14 @@
     "metaDesc": "Živý rebríček horúčav v Chorvátsku: najteplejšie mestá od Panónskej nížiny v Slavónsku až po dalmátske pobrežie, zoradené podľa teploty a aktualizované každú hodinu.",
     "leadCity": "Teplotný rekord dňa drží v Chorvátsku {city} s {value} °C. Od Panónskej nížiny v Slavónsku až po dalmátske pobrežie zoraďuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
     "leadEmpty": "Kde je teraz v Chorvátsku najhorúcejšie — vo vnútrozemskom Slavónsku, alebo na dalmátskom pobreží? Len čo pridú namerané hodnoty, tento živý rebríček zoradí Záhreb, Split, Osijek a ďalšie podľa teploty."
+  },
+  "heatwave-cuba": {
+    "title": "Horúčavy na Kube — teploty miest naživo",
+    "label": "Kuba",
+    "metaTitle": "Horúčavy na Kube — najteplejšie mestá práve teraz",
+    "metaDesc": "Živý rebríček horúčav pre Kubu: najvyššie denné hodnoty držia zvyčajne roviny Camagüey a suchá panva Guantánama, a rebríček sa prestavuje každú hodinu.",
+    "leadCity": "Morský vánok chladí kubánske pobrežia celé popoludnie, kým vnútrozemie sa pomaly prepeká, a v túto hodinu drží najvyššiu hodnotu {city} s {value} °C. Teplo sa najskôr hromadí v údolí rieky Cauto a na nízkych rovinách stredu ostrova. Uvádza sa tu {count} najteplejších miest s prezoradením každú hodinu.",
+    "leadEmpty": "Najvyššie kubánske teploty sa zvyčajne objavia vo vnútrozemí alebo na závetrnom južnom pobreží, nie na návetrnom severe. Havana, Holguín, Las Tunas a Bayamo sú tu zoradené podľa teploty vzduchu, od najteplejšieho, s poradím nastaveným nanovo každú hodinu."
   },
   "heatwave-cyprus": {
     "title": "Horúčavy na Cypre — teploty naživo",
@@ -591,6 +663,14 @@
     "leadCity": "Najteplejším miestom Dánska je práve {city} s {value} °C. Od Jutského polostrova cez Fyn až po Seeland zoraďuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
     "leadEmpty": "Kde je teraz v Dánsku najteplejšie — na Jutsku, alebo na Seelande? Len čo dorazia merania, tento živý rebríček zoradí Kodaň, Aarhus, Odense, Aalborg a ďalšie podľa teploty."
   },
+  "heatwave-dominican-republic": {
+    "title": "Horúčavy v Dominikánskej republike — živý rebríček",
+    "label": "Dominikánska republika",
+    "metaTitle": "Horúčava v Dominikánskej republike — najteplejšie mestá",
+    "metaDesc": "Kde sa práve teraz sústreďuje horúčava Dominikánskej republiky: chránené vnútrozemské údolia zvyčajne prekonajú vetrané pobrežie a poradie sa prepočítava každú hodinu.",
+    "leadCity": "{value} °C stavia mesto {city} práve teraz do čela rebríčka horúčav Dominikánskej republiky. Teplo sa hromadí v chránenom údolí Cibao a v polosuchej Hoya de Enriquillo, panve okolo jazera Enriquillo, ktorá leží pod úrovňou mora. Zoradených je tu {count} najteplejších miest s hodinovou aktualizáciou.",
+    "leadEmpty": "Vnútrozemská horúčava a pobrežný vánok sa v Dominikánskej republike málokedy zhodnú. Len čo dorazia prvé merania, tabuľka nižšie sa naplní menami Santiago, San Francisco de Macorís, San Juan de la Maguana a Barahona, od najteplejšieho."
+  },
   "heatwave-egypt": {
     "title": "Horúčavy v Egypte — teploty naživo",
     "label": "Egypt",
@@ -599,6 +679,14 @@
     "leadCity": "Teplotný vrchol drží v Egypte práve {city} s {value} °C. Pozdĺž Nílu a naprieč okolitou púšťou, od Káhiry až po Asuán, zoraďuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
     "leadEmpty": "Kde je teraz v Egypte najteplejšie — v delte Nílu, alebo v južnej púšti? Len čo dorazia merania, tento živý rebríček zoradí Káhiru, Gízu, Luxor, Asuán a ďalšie podľa teploty."
   },
+  "heatwave-ethiopia": {
+    "title": "Horúčavy v Etiópii — teploty naživo",
+    "label": "Etiópia",
+    "metaTitle": "Horúčavy v Etiópii — najteplejšie mestá nížin",
+    "metaDesc": "Etiópska horúčava je príbehom nížin a tento rebríček ju sleduje z okraja vysočiny dolu do Afarskej a Ogadenskej roviny, mesto po meste a s hodinovou aktualizáciou.",
+    "leadCity": "{city} je na vrchole etiópskeho rebríčka horúčav s {value} °C. Teplo tu patrí nízko položenej krajine, nie náhornej plošine — Danakilskej preliačine v Afare, údoliu rieky Awaš a ogadenským rovinám na východ od zlomu — a všetkých {count} miest v tabuľke sa udržiava aktuálnych hodinu po hodine.",
+    "leadEmpty": "Najhorúcejší etiópsky vzduch sa málokedy usadí na náhornej plošine; hromadí sa v afarských a somálskych nížinách. Len čo dorazia merania, tento rebríček zoradí Dire Dawu, Gode, Jijigu, Semeru a Arba Minch podľa teploty."
+  },
   "heatwave-france": {
     "title": "Horúčavy vo Francúzsku — teploty naživo",
     "label": "Francúzsko",
@@ -606,6 +694,14 @@
     "metaDesc": "Živý rebríček horúčav vo Francúzsku: najteplejšie mestá od údolia Rhôny cez stredomorský juh až po juhozápad, zoradené podľa teploty a aktualizované každú hodinu.",
     "leadCity": "Najvyššiu teplotu má vo Francúzsku práve {city} s {value} °C. Od údolia Rhôny cez stredomorský juh až po juhozápadné roviny zoraďuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
     "leadEmpty": "Kde je teraz vo Francúzsku najteplejšie — v údolí Rhôny, alebo na stredomorskom juhu? Len čo dorazia merania, tento živý rebríček zoradí Paríž, Marseille, Lyon, Toulouse a ďalšie podľa teploty."
+  },
+  "heatwave-ghana": {
+    "title": "Horúčavy v Ghane — živý rebríček tepla",
+    "label": "Ghana",
+    "metaTitle": "Horúčavy v Ghane — teploty naživo, mesto po meste",
+    "metaDesc": "Živá tabuľka teplôt pre Ghanu, kde sa najostrejšia horúčava zvyčajne usadí v savane nad Bielou Voltou, a poradie sa prestavuje každú hodinu.",
+    "leadCity": "Teplejšie než {city} nie je v Ghane momentálne nikde — {value} °C. Otvorená savana regiónov Upper East a Upper West sa prehrieva najrýchlejšie, kým lesný pás a brehy jazera Volta zaostávajú o stupeň či dva. Táto živá tabuľka zoraďuje {count} najteplejších miest krajiny a mení poradie vždy na celú hodinu.",
+    "leadEmpty": "Je ghanská horúčava najsilnejšia hore v savane, alebo vo vnútrozemí za lesným pásom? Hneď ako dorazia merania, táto živá tabuľka zoradí Bolgatangu, Wa, Sunyani a Techiman podľa aktuálnej teploty."
   },
   "heatwave-greece": {
     "title": "Horúčavy v Grécku — teploty naživo",
@@ -671,6 +767,14 @@
     "leadCity": "Najteplejším miestom Írska je práve {city} s {value} °C. Od záveterného vnútrozemia až po slnečnejší juhovýchod zoraďuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
     "leadEmpty": "Kde je teraz v Írsku najteplejšie — vo vnútrozemí, alebo na juhovýchode? Len čo dorazia merania, tento živý rebríček zoradí Dublin, Cork, Limerick, Kilkenny a ďalšie podľa teploty."
   },
+  "heatwave-israel": {
+    "title": "Horúčavy v Izraeli — teploty naživo",
+    "label": "Izrael",
+    "metaTitle": "Horúčavy v Izraeli — šarav a dno priekopovej doliny",
+    "metaDesc": "Živý rebríček teplôt pre Izrael, ktorý sleduje horúčavu hromadiacu sa v Jordánskom údolí, v panve Mŕtveho mora a v Arave, obnovovaný každú hodinu.",
+    "leadCity": "Najvyššiu teplotu v Izraeli drží v tejto chvíli {city} s {value} °C. Horúčava sa najprv hromadí na dne priekopovej doliny — v Jordánskom údolí, v panve Mŕtveho mora a v Arave — a keď sa rozfúka šarav, prenesie sa na západ cez pahorkatiny. Tento živý rebríček pokrýva {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Arava a Jordánske údolie si medzi sebou podávajú dennú maximálnu teplotu krajiny a severný Negev im dýcha na krk — kde je najvyššia teraz? Len čo dorazia pozorovania, táto tabuľka zoradí Ejlat, Tiberias, Bejt Šean a Beer Ševu podľa teploty vzduchu."
+  },
   "heatwave-italy": {
     "title": "Horúčavy v Taliansku — teploty naživo",
     "label": "Taliansko",
@@ -678,6 +782,14 @@
     "metaDesc": "Živý rebríček horúčav v Taliansku: najteplejšie mestá od Pádskej nížiny až po Sicíliu a Sardíniu, zoradené podľa teploty a aktualizované každú hodinu.",
     "leadCity": "Najteplejšie je práve v Taliansku mesto {city} s {value} °C. Od dusnej Pádskej nížiny až po Sicíliu a Sardíniu vypisuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
     "leadEmpty": "Kde je teraz v Taliansku najhorúcejšie — v Pádskej nížine, alebo na južných ostrovoch? Len čo pridú namerané hodnoty, tento živý rebríček zoradí Rím, Miláno, Neapol, Palermo a ďalšie podľa teploty."
+  },
+  "heatwave-ivory-coast": {
+    "title": "Horúčava na Pobreží Slonoviny — živý rebríček miest",
+    "label": "Pobrežie Slonoviny",
+    "metaTitle": "Horúčava na Pobreží Slonoviny — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav pre najväčšie mestá Pobrežia Slonoviny, zoradený podľa aktuálnej teploty vzduchu a prestavovaný každú hodinu, aby bolo vidieť, kde je deň najťažší.",
+    "leadCity": "Najvyššiu nameranú hodnotu má na Pobreží Slonoviny {city} s {value} °C. Teploty vystupujú najvyššie v suchých mesiacoch pred prvými dažďami, keď savana za riekami Komoé a Bandama predbehne južný lesný pás a morský vánok z Guinejského zálivu zastropuje lagúnové pobrežie. {count} miest s novým poradím každú hodinu.",
+    "leadEmpty": "Sever Pobrežia Slonoviny býva teplejší než pobrežie a tento rebríček ukazuje ten rozdiel. Keď dorazia merania, zoradí Korhogo, Ferkessédougou, Bouaké, Odienné a Bondoukou podľa teploty."
   },
   "heatwave-japan": {
     "title": "Horúčavy v Japonsku — teploty naživo",
@@ -687,6 +799,22 @@
     "leadCity": "Najhorúcejšie je momentálne v Japonsku v meste {city} — {value} °C. Od rozpálených vnútrozemských kotlín Honšú až po Kantósku nížinu prináša tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
     "leadEmpty": "Kde je teraz v Japonsku najteplejšie — vo vnútrozemských kotlinách, alebo na Kantóskej nížine? Len čo dorazia merania, tento živý rebríček zoradí Tokio, Osaku, Nagoju, Kumagaju a ďalšie podľa teploty."
   },
+  "heatwave-jordan": {
+    "title": "Horúčavy v Jordánsku — živý rebríček tepla",
+    "label": "Jordánsko",
+    "metaTitle": "Horúčavy v Jordánsku — od priekopovej doliny po bádiju",
+    "metaDesc": "Živý rebríček horúčav pre Jordánsko: ktoré mestá sú najvyššie — od dna Vádí Araba až po čadičovú bádiju na východe — so zoznamom prestavovaným každú hodinu.",
+    "leadCity": "Jordánsko dosahuje v túto hodinu maximum {value} °C, a to v meste {city}. Krajina sa delí na vysočinu okolo Ammánu a Adžlúnu, ktorá po zotmení teplo rýchlo stratí, a na nízko položené Vádí Araba a východnú bádiju, kde chamsín dokáže držať teplotu hore celý deň. {count} miest s novým poradím každú hodinu.",
+    "leadEmpty": "Jordánske extrémy ležia ďaleko od seba: dno priekopovej doliny, južná púšť pri Vádí Rum, severná náhorná plošina. Keď dorazia merania, tento rebríček zaradí Akabu, Maán, Zarká, Mafrak a Karak podľa teploty a obnoví ho raz za hodinu."
+  },
+  "heatwave-kenya": {
+    "title": "Horúčavy v Keni — teploty naživo",
+    "label": "Keňa",
+    "metaTitle": "Horúčavy v Keni — kde je v krajine najhorúcejšie",
+    "metaDesc": "Živý rebríček teplôt najväčších kenských miest, kde extrémy zvyčajne patria vyprahnutému severu a nížinám rieky Tana, aktualizovaný každú hodinu.",
+    "leadCity": "Žiadne kenské mesto nie je momentálne teplejšie ako {city} s {value} °C. Horúčava sa hromadí nad suchými krajinami okolo Turkanského jazera a púšte Chalbi a odtiaľ sa šíri na roviny rieky Tana, ďaleko od chladnej vysočiny; tento rebríček pokrýva {count} najteplejších miest s hodinovou aktualizáciou.",
+    "leadEmpty": "Sedí kenská horúčava na ďalekom severe, alebo na východných rovinách? Len čo pribudnú merania, tento živý rebríček zoradí Lodwar, Garissu, Wajir, Isiolo a Malindi podľa teploty vzduchu."
+  },
   "heatwave-kuwait": {
     "title": "Horúčavy v Kuvajte — teploty naživo",
     "label": "Kuvajt",
@@ -694,6 +822,22 @@
     "metaDesc": "Živý rebríček horúčav v Kuvajte: najteplejšie mestá na severnom cípe Perzského zálivu, kde vládne jedna z najextrémnejších horúčav na svete, zoradené podľa teploty a aktualizované každú hodinu.",
     "leadCity": "Najteplejším miestom Kuvajtu je práve {city} s {value} °C. Na severnom cípe Perzského zálivu, kde letné teploty patria k najvyšším na Zemi, mapuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
     "leadEmpty": "Aká neúprosná je práve teraz kuvajtská horúčava? Len čo pribudnú merania, tento živý rebríček zoradí mesto Kuvajt, Al-Ahmadí, Havalli a ďalšie podľa teploty."
+  },
+  "heatwave-lebanon": {
+    "title": "Horúčavy v Libanone — najteplejšie mestá naživo",
+    "label": "Libanon",
+    "metaTitle": "Horúčavy v Libanone — teploty od najteplejšieho mesta",
+    "metaDesc": "Rebríček teplôt libanonských miest, od údolia Bekaa a koridoru rieky Litani až po západné svahy pohoria Libanon, aktualizovaný hodinu po hodine.",
+    "leadCity": "{city} hlási {value} °C, najviac zo všetkých libanonských miest. Údolie Bekaa, zovreté medzi pohorím Libanon a Antilibanonom, sa popoludní prudko prehrieva a rýchlo vychladne, len čo naň prestane svietiť slnko, kým pobrežie zostáva miernejšie a oveľa lepkavejšie. Celý zoznam má {count} miest a zoraďuje sa nanovo každú hodinu.",
+    "leadEmpty": "Medzi pobrežím a Bekaou beží v Libanone dvojaké podnebie naraz. Len čo dorazia prvé merania, tento rebríček zoradí Zahlé, Baalbek, Hermel, Chtauru a Aley podľa teploty vzduchu, od najteplejšieho, a prestaví ho každú hodinu."
+  },
+  "heatwave-libya": {
+    "title": "Horúčavy v Líbyi — teploty miest naživo",
+    "label": "Líbya",
+    "metaTitle": "Horúčavy v Líbyi — pobrežie proti hlbokej Sahare",
+    "metaDesc": "Najteplejšie líbyjské mesto sa mení s vetrom: táto hodinová tabuľka zoraďuje veľké mestá podľa teploty a ukazuje, či je dnešné maximum vo vnútrozemí, alebo na pobreží.",
+    "leadCity": "Najvyššia hodnota, ktorú v túto hodinu hlásia najväčšie líbyjské mestá, je {value} °C v meste {city}. Saharské vnútrozemie okolo Fezzánu a úzky pobrežný pás pri zálive Veľká Syrta môžu byť od seba veľmi ďaleko a {count} miest je tu vypísaných od najteplejšieho, s hodinovou aktualizáciou.",
+    "leadEmpty": "Keď zaveje ghibli zo Sahary na sever, pobrežie sa dokáže prehriať rýchlejšie než púšť za ním. Tripolis, Bengází, Sabhá, Misráta a Tobruk zaujmú svoje miesta v tabuľke, len čo prídu prvé teploty."
   },
   "heatwave-liechtenstein": {
     "title": "Horúčavy v Lichtenštajnsku — teploty naživo",
@@ -751,6 +895,14 @@
     "leadCity": "Momentálne je v Maroku najteplejšie mesto {city} s {value} °C. Od atlantického pobrežia cez pásma Atlasu až po saharský juh prináša tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
     "leadEmpty": "Kde je teraz v Maroku najhorúcejšie — na atlantickom pobreží, alebo na predsaharských rovinách? Len čo pridú namerané hodnoty, tento živý rebríček zoradí Marrákeš, Casablancu, Fès a ďalšie podľa teploty."
   },
+  "heatwave-mozambique": {
+    "title": "Horúčava v Mozambiku — živý rebríček teplôt",
+    "label": "Mozambik",
+    "metaTitle": "Horúčava v Mozambiku — od Tete po pobrežie Maputa",
+    "metaDesc": "Živý pohľad na to, ktoré mozambické mestá sú v túto hodinu najteplejšie — od vysočiny Niassa a plošiny Nampula až po pobrežie Indického oceánu — s hodinovou aktualizáciou.",
+    "leadCity": "Podľa teploty vzduchu stojí medzi veľkými mozambickými mestami v túto hodinu na prvom mieste {city} s {value} °C. Najprudšie teplo sa zvyčajne rodí v údolí Zambezi pod priehradou Cahora Bassa a v nízkej krajine Limpopa v provincii Gaza, ďaleko od morského vánku z prielivu. Tento živý rebríček pokrýva {count} miest a zoraďuje sa nanovo každú hodinu.",
+    "leadEmpty": "Kde je mozambická horúčava ostrejšia — hlboko vo vnútrozemí, alebo na pobreží Indického oceánu? Keď dorazia prvé pozorovania, tento rebríček zaradí Tete, Nampulu, Maputo, Matolu a Xai-Xai podľa teploty."
+  },
   "heatwave-myanmar": {
     "title": "Horúčavy v Mjanmarsku — teploty naživo",
     "label": "Mjanmarsko",
@@ -766,6 +918,14 @@
     "metaDesc": "Živý rebríček horúčav v Namíbii: najteplejšie obce od pobrežia púšte Namib až po vnútrozemie Kalahári, zoradené podľa teploty a aktualizované každú hodinu.",
     "leadCity": "Najhorúcejšie je momentálne v Namíbii v meste {city} — {value} °C. Medzi púšťou Namib pri Atlantiku a vnútrozemím Kalahári sleduje tento živý rebríček {count} najteplejších obcí krajiny s hodinovou aktualizáciou.",
     "leadEmpty": "Kde je teraz v Namíbii najteplejšie — na púštnom pobreží, alebo vo vnútrozemí Kalahári? Len čo dorazia merania, tento živý rebríček zoradí Windhoek, Walvis Bay, Oshakati a ďalšie podľa teploty."
+  },
+  "heatwave-nigeria": {
+    "title": "Horúčavy v Nigérii — teploty naživo",
+    "label": "Nigéria",
+    "metaTitle": "Horúčavy v Nigérii — najteplejšie mestá práve teraz",
+    "metaDesc": "Živý rebríček horúčav v Nigérii: ktoré veľkomesto je v túto hodinu najteplejšie, od nížin riek Sokoto a Rima až po široké údolie Benue, s novým poradím každú hodinu.",
+    "leadCity": "Horúčava vrcholí v Nigérii v meste {city} s {value} °C. Od suchých nížin riek Sokoto a Rima na ďalekom severozápade až po široké údolie rieky Benue na východe zoraďuje tento živý rebríček {count} najteplejších miest krajiny podľa aktuálnej teploty vzduchu a obnovuje sa každú hodinu.",
+    "leadEmpty": "Ktoré nigérijské mesto hlási v túto hodinu najvyššiu teplotu — ďaleký severozápad, alebo nížiny pri sútoku Nigeru a Benue? Len čo dorazia prvé merania, tento rebríček zoradí Sokoto, Birnin Kebbi, Yolu a Lokoju podľa teploty vzduchu."
   },
   "heatwave-north-macedonia": {
     "title": "Horúčavy v Severnom Macedónsku — rebríček tepla naživo",
@@ -790,6 +950,14 @@
     "metaDesc": "Živý rebríček horúčav pre Pakistan: najteplejšie mestá od Sindhskej nížiny po južný Pandžáb, zoradené podľa teploty a aktualizované každú hodinu.",
     "leadCity": "Najteplejším miestom Pakistanu je práve teraz {city} s {value} °C. Od Sindhskej nížiny — kde sa merajú jedny z najvyšších teplôt na Zemi — po južný Pandžáb uvádza tento živý rebríček {count} najteplejších miest krajiny, s hodinovou aktualizáciou.",
     "leadEmpty": "Kde je v Pakistane teraz najhorúcejšie — v Sindhe, alebo v južnom Pandžábe? Len čo dorazia merania, tento živý rebríček zoradí Jacobabad, Sibi, Multan, Karáči a ďalšie podľa teploty."
+  },
+  "heatwave-paraguay": {
+    "title": "Horúčavy v Paraguaji — živý rebríček teplôt",
+    "label": "Paraguaj",
+    "metaTitle": "Horúčavy v Paraguaji — ktoré mestá sú dnes najteplejšie",
+    "metaDesc": "Živý pohľad na paraguajskú horúčavu, od suchého Chaca po údolie Parany na východe, so všetkými väčšími mestami zoradenými podľa teploty a hodinovou aktualizáciou.",
+    "leadCity": "Leto trvá v Paraguaji od decembra do februára a najvyššiu teplotu krajiny zaznamenáva teraz {city} s {value} °C. Chaco na západ od rieky Paraguaj sa prepeká silnejšie než vlhký východ a horúci vlhký viento norte dvíha hodnoty dovtedy, kým ho nezlomí studený front. Každá hodina prináša nové poradie všetkých {count} miest.",
+    "leadEmpty": "Ktorá polovica krajiny je dnes teplejšia — suchý Chaco, alebo vlhký východ? Len čo dorazia teploty, táto stránka vypíše Asunción, Filadelfiu, Mariscal Estigarribia, Concepción a Encarnación, s najteplejším na vrchole."
   },
   "heatwave-peru": {
     "title": "Horúčavy v Peru — teploty naživo",
@@ -855,6 +1023,14 @@
     "leadCity": "Najhorúcejšie je momentálne v Saudskej Arábii mesto {city} s {value} °C. Od pobrežia Červeného mora cez arabskú púšť až po Rijád zoraďuje tento živý rebríček {count} najteplejších miest kráľovstva s hodinovou aktualizáciou.",
     "leadEmpty": "Kde je teraz v Saudskej Arábii najteplejšie — pri Červenom mori, alebo v púštnom vnútrozemí? Len čo dorazia merania, tento živý rebríček zoradí Rijád, Džiddu, Mekku a ďalšie podľa teploty."
   },
+  "heatwave-senegal": {
+    "title": "Horúčavy v Senegale — teploty naživo",
+    "label": "Senegal",
+    "metaTitle": "Horúčavy v Senegale — najteplejšie mestá hodinu po hodine",
+    "metaDesc": "Pre každého, kto plánuje deň vo vnútrozemí alebo pri mori: živá tabuľka najväčších senegalských miest zoradených podľa aktuálnej teploty vzduchu, aktualizovaná každú hodinu.",
+    "leadCity": "Prvé miesto v senegalskom rebríčku horúčav patrí mestu {city} s {value} °C. Najprudšie teplo sa rodí hlboko vo vnútrozemí, nad krovinatým Ferlom a v strednom údolí rieky Senegal, kým chladný Kanársky prúd drží polostrov Cap-Vert o niekoľko stupňov nižšie. Celá tabuľka {count} miest sa zoraďuje nanovo každú hodinu.",
+    "leadEmpty": "Senegalská horúčava sedí hlboko vo vnútrozemí a táto stránka ukazuje presne kde. Len čo dorazia prvé merania, zoradí Matam, Podor, Linguère, Tambacoundu a Kaolack od najteplejšieho po najchladnejšie a poradie priebežne prekresľuje."
+  },
   "heatwave-serbia": {
     "title": "Horúčavy v Srbsku — teploty naživo",
     "label": "Srbsko",
@@ -911,6 +1087,14 @@
     "leadCity": "Kaččan, horúci suchý vietor stekajúci z centrálnej vysočiny na východné nížiny, dokáže tamojšie mesto vyzdvihnúť nad všetky ostatné na ostrove. V túto hodinu vedie {city} s {value} °C, pred severnou suchou zónou a krajom za Hambantotou; {count} miest, zoradených nanovo vždy na začiatku hodiny.",
     "leadEmpty": "Čo je dnes teplejšie, polostrov Jaffna, alebo roviny okolo Anurádhapury? Len čo prídu prvé teploty, tento živý rebríček zoradí Jaffnu, Anurádhapuru, Vavuniyu, Trincomalee a Hambantotu, na čele s najhorúcejším."
   },
+  "heatwave-sudan": {
+    "title": "Horúčava v Sudáne — živý rebríček teplôt",
+    "label": "Sudán",
+    "metaTitle": "Horúčava v Sudáne — teploty naživo, najteplejšie mestá",
+    "metaDesc": "Živá tabuľka teplôt pre veľké sudánske mestá, postavená pre neľútostné týždne pred príchodom letných dažďov a zoraďovaná nanovo vždy na celú hodinu.",
+    "leadCity": "{value} °C v meste {city} — vyššiu teplotu nehlási v túto hodinu nikde v Sudáne. Najkrutejšie teplo sa hromadí nad Núbijskou púšťou a rovinami Butana v týždňoch pred tým, než dažde postúpia na sever, kým pobrežie Červeného mora vymieňa suché teplo za ťaživú vlhkosť. Rebríček pokrýva {count} miest a obnovuje sa každú hodinu.",
+    "leadEmpty": "Prekonáva dnes púštny sever východné roviny? Tabuľka sa naplní hneď, ako dorazia pozorovania, a zaradí Dongolu, Atbaru, Kassalu, Wad Madani a El Obeid podľa teploty."
+  },
   "heatwave-switzerland": {
     "title": "Horúčavy vo Švajčiarsku — teploty naživo",
     "label": "Švajčiarsko",
@@ -919,6 +1103,14 @@
     "leadCity": "Najteplejšie je momentálne vo Švajčiarsku {city} s {value} °C. Od slnkom rozpáleného Ticina na juh od Álp až po údolia Rhôny a Rýna prináša tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
     "leadEmpty": "Kde je teraz vo Švajčiarsku najteplejšie — v Ticine na juh od Álp, alebo v údolí Rhôny? Len čo dorazia merania, tento živý rebríček zoradí Ženevu, Zürich, Bazilej, Lugano a ďalšie podľa teploty."
   },
+  "heatwave-syria": {
+    "title": "Horúčavy v Sýrii — živý rebríček teplôt",
+    "label": "Sýria",
+    "metaTitle": "Horúčavy v Sýrii — stepné teplo proti morskému vzduchu",
+    "metaDesc": "Živý rebríček teplôt pre Sýriu: kde ležia denné extrémy — od nížin Eufratu a otvorenej stepi Bádija až po chladnejšie svahy nad pobrežím.",
+    "leadCity": "Z {count} sýrskych miest v tomto zozname je na vrchole {city} s {value} °C. Nízka suchá krajina eufratských nížin a otvorená step Bádija zvyčajne drží denné extrémy, kým pobrežné pohorie zostáva miernejšie, a poradie sa tu mení hodinu po hodine.",
+    "leadEmpty": "Sýrska horúčava sa láme na pohorí Ansárija: na jednej strane morský vzduch, na druhej step. Kým nedorazia prvé pozorovania, nie je čo zoraďovať; potom sa Damask, Aleppo, Homs, Dajr az-Zaur a Latakia usadia v poradí podľa teploty."
+  },
   "heatwave-taiwan": {
     "title": "Extrémne horúčavy na Taiwane — živý rebríček miest",
     "label": "Taiwan",
@@ -926,6 +1118,14 @@
     "metaDesc": "Živý rebríček teplôt pre Taiwan, od horúčavy uväznenej v Tchajpejskej kotline až po fén, ktorý sa spúšťa do závetria Centrálneho pohoria, s hodinovou obnovou.",
     "leadCity": "Teplomer v meste {city} ukazuje {value} °C, najviac na celom Taiwane v túto hodinu. Horúčava sa usádza v Tchajpejskej kotline, odkiaľ nemá kam odtiecť, kým fén stekajúci z Centrálneho pohoria dokáže východné pobrežie okolo Tchaj-tungu vyhnať ešte vyššie; {count} najteplejších miest mení poradie hodinu po hodine.",
     "leadEmpty": "Vrcholí taiwanská horúčava v Tchajpejskej kotline, alebo na závetrnom východnom pobreží? Hneď ako dorazia pozorovania, tento živý rebríček zoradí Tchaj-pej, Nový Tchaj-pej, Tchao-jüan, Tchaj-tung a ďalšie podľa teploty vzduchu."
+  },
+  "heatwave-tanzania": {
+    "title": "Horúčavy v Tanzánii — teploty naživo",
+    "label": "Tanzánia",
+    "metaTitle": "Najteplejšie mestá Tanzánie — živý rebríček tepla",
+    "metaDesc": "Živý rebríček teplôt najväčších tanzánskych miest, ktorý ukazuje, kde sedí najostrejšia horúčava — od Masajskej stepi po nížinu Rufiji — aktualizované každú hodinu.",
+    "leadCity": "Nikde v Tanzánii nie je teplejšie ako v meste {city} s {value} °C. Od vlhkého svahilského pobrežia, kde teplo drží monzún kaskazi, cez suchú plošinu okolo Dodomy a Singidy až po nízke brehy Tanganického jazera sleduje tento živý rebríček {count} najteplejších miest krajiny hodinu po hodine.",
+    "leadEmpty": "Zahryzne sa tanzánska horúčava najtvrdšie do pobrežia, alebo do centrálnej plošiny? Len čo dorazia prvé merania, tento rebríček zoradí Dar es Salaam, Dodomu, Taboru, Kigomu a Mtwaru podľa teploty vzduchu."
   },
   "heatwave-thailand": {
     "title": "Horúčavy v Thajsku — teploty naživo",
@@ -975,6 +1175,14 @@
     "leadCity": "{city} vedie ukrajinský rebríček horúčav s {value} °C. Najskôr sa prehreje južná step medzi dolným Dneprom a Čiernym morom a suchý suchovej, ktorý veje z rovín, dokáže namerané hodnoty vyhnať ešte vyššie; tento živý zoznam pokrýva {count} najteplejších miest krajiny a prestavuje sa každú hodinu.",
     "leadEmpty": "Horúčava sa na Ukrajine usadí nad južnou stepou dávno predtým, ako dorazí do severných lesov. Hneď po prvých nameraných hodnotách zoradí zoznam nižšie Cherson, Mykolajiv, Odesu a Záporožie podľa teploty."
   },
+  "heatwave-uruguay": {
+    "title": "Horúčavy v Uruguaji — živý rebríček miest",
+    "label": "Uruguaj",
+    "metaTitle": "Horúčavy v Uruguaji — teploty od najteplejšieho mesta",
+    "metaDesc": "Pre sledovanie uruguajskej letnej horúčavy: hlavné mestá krajiny zoradené podľa aktuálnej teploty, s poradím zostavovaným nanovo každú hodinu.",
+    "leadCity": "Najhorúcejší vzduch južného leta držia zvyčajne Salto a Paysandú na pobreží rieky Uruguaj a v túto hodinu je na prvom mieste {city} s {value} °C. Teplo tam vydrží dovtedy, kým sa od juhozápadu nepritlačí pampero. Zoznam má {count} miest a zostavuje sa nanovo každú hodinu.",
+    "leadEmpty": "Uruguajské leto trvá od decembra do februára a horúčava sa hromadí skôr vo vnútrozemí než na pobreží. Len čo prídu prvé teploty, Artigas, Rivera, Tacuarembó, Durazno a Montevideo sa vypíšu od najteplejšieho."
+  },
   "heatwave-usa": {
     "title": "Horúčavy v USA — teploty naživo",
     "label": "Spojené štáty",
@@ -991,6 +1199,14 @@
     "leadCity": "Z {count} miest v tomto rebríčku je práve teraz najteplejšie {city}, kde vzduch dosahuje {value} °C. Medzi pieskami Kyzylkumu, dolným tokom Amudarje a horami obklopenou Ferganskou dolinou rozťahuje suché kontinentálne leto namerané hodnoty po krajine ďaleko od seba. Merania z každej hodiny premiešajú celý zoznam.",
     "leadEmpty": "Piesok Kyzylkumu, dolná Amudarja pri Nukuse, horami obklopená Ferganská dolina: kde je v tejto chvíli najhorúcejšie? Od prvých meraní zoradí táto tabuľka Taškent, Samarkand, Bucharu, Namangan a Nukus, od najteplejšieho nadol."
   },
+  "heatwave-venezuela": {
+    "title": "Horúčavy vo Venezuele — živý rebríček tepla",
+    "label": "Venezuela",
+    "metaTitle": "Horúčavy vo Venezuele — kde je vzduch najteplejší",
+    "metaDesc": "Živý rebríček teplôt pre každého, kto sleduje venezuelskú horúčavu suchého obdobia, zoradený od najteplejšieho naprieč hlavnými mestami krajiny a aktualizovaný každú hodinu.",
+    "leadCity": "Venezuelský rebríček horúčav vedie {city} s {value} °C. Teplo sa hromadí v Maracaibskej panve uzavretej pohorím Sierra de Perijá a šíri sa na východ cez llanos smerom k Orinoku. Tento živý rebríček pokrýva {count} najteplejších miest a obnovuje sa každú hodinu.",
+    "leadEmpty": "Venezuelské suché obdobie trvá od decembra do apríla pod pasátmi a práve vtedy sa nížiny prepekajú najviac. Len čo dorazia merania, Maracaibo, Barquisimeto, Barinas, Maturín a Ciudad Guayana sa vypíšu od najteplejšieho."
+  },
   "heatwave-vietnam": {
     "title": "Horúčavy vo Vietname — teploty naživo",
     "label": "Vietnam",
@@ -998,6 +1214,14 @@
     "metaDesc": "Živý rebríček horúčav vo Vietname: ktoré mestá sú najhorúcejšie, keď gió Lào dorazí do severných stredných provincií a do delty Červenej rieky, s novým poradím každú hodinu.",
     "leadCity": "Vietor gió Lào zasiahne najskôr severné stredné provincie — laoský vietor, ktorý prichádza cez kopce zbavený dažďa — a odtiaľ sa horúčava tlačí na sever do delty Červenej rieky. Najhoršie to znáša {city} s {value} °C, prvé z {count} najteplejších miest, pričom poradie sa mení s každým hodinovým meraním.",
     "leadEmpty": "Delta Červenej rieky a severné stredné pobrežie kulminujú len zriedka naraz. Hneď ako dorazia prvé namerané teploty, tento živý rebríček zoradí Hanoj, Haiphong, Thanh Hoa, Vinh a ďalšie, na čele s najhorúcejším mestom."
+  },
+  "heatwave-zambia": {
+    "title": "Horúčavy v Zambii — živý rebríček tepla",
+    "label": "Zambia",
+    "metaTitle": "Horúčavy v Zambii — kde je plošina najteplejšia",
+    "metaDesc": "Živý rebríček teplôt pre Zambiu: vysoká plošina proti nízkym údoliam Zambezi a Luangwy, so všetkými väčšími mestami prezoradenými podľa tepla každú hodinu.",
+    "leadCity": "Od dna údolia Luangwy až hore na plošinu Copperbeltu triedi v Zambii veľkú časť práce nadmorská výška a v túto hodinu je vpredu {city} s {value} °C. Nasleduje {count} miest zoradených podľa práve nameranej teploty, pričom zoznam sa prestavuje každú hodinu.",
+    "leadEmpty": "Október je v Zambii horúcim mesiacom, dlhé napätie pred tým, než sa prelomia dažde. Lusaka, Livingstone, Mongu, Chipata a Kasama sa zoradia od najteplejšieho nadol hneď, ako budú k dispozícii merania."
   },
   "heatwave-zimbabwe": {
     "title": "Horúčavy v Zimbabwe — teploty naživo",
@@ -1023,6 +1247,62 @@
     "leadCity": "Najvýdatnejší dážď hlási práve teraz v Brazílii mesto {city} s {value} mm v okne nowcastu. Od povodia Amazonky až po dažďom nasiaknuté južné pobrežie zoraďuje tento živý rebríček {count} najdaždivejších miest krajiny s hodinovou aktualizáciou.",
     "leadEmpty": "Kde v Brazílii teraz prší najviac — v Amazónii, alebo na južnom pobreží? Len čo dorazia merania, tento živý rebríček zoradí Belém, Manaus, Rio de Janeiro, Blumenau a ďalšie podľa úhrnu zrážok."
   },
+  "heavy-rain-cameroon": {
+    "title": "Lejaky v Kamerune — živý rebríček dažďa",
+    "label": "Kamerun",
+    "metaTitle": "Najmokrejšie mestá Kamerunu — živý rebríček zrážok",
+    "metaDesc": "Živý rebríček zrážok pre Kamerun, ktorý pokrýva južný lesný pás, Bamilekskú vysočinu aj sahelský ďaleký sever okolo Marouy, s aktualizáciou každú hodinu.",
+    "leadCity": "Dážď sa hromadí nad mestom {city} rýchlejšie než kdekoľvek inde v Kamerune — v najbližších dvoch hodinách sa tam očakáva {value} mm. Monzúnový vzduch z Guinejského zálivu vrství zrážky na morský svah Kamerunskej hory, kým búrky putujú po náhornej plošine Adamaua a údolím rieky Benue. Všetkých {count} miest sa tu prezoraďuje každú hodinu.",
+    "leadEmpty": "V ktorej časti Kamerunu prší v túto hodinu najsilnejšie? Len čo bude mať nowcast čísla, táto stránka zoradí Doualu, Kribi, Bamendu, Yaoundé a Ngaoundéré podľa milimetrov, ktoré majú spadnúť."
+  },
+  "heavy-rain-colombia": {
+    "title": "Výdatný dážď v Kolumbii — živý nowcast",
+    "label": "Kolumbia",
+    "metaTitle": "Výdatný dážď v Kolumbii — kde padá najsilnejšie",
+    "metaDesc": "Zrážky v najväčších kolumbijských mestách zoradené od najmokrejšieho na hodiny dopredu: rýchly prehľad o tom, kde padajú lejaky, s hodinovou aktualizáciou.",
+    "leadCity": "Kolumbijské lejaky sú práve teraz najsilnejšie nad mestom {city}, kde sa na najbližšie dve hodiny predpovedá {value} mm. Medzi Chocóm, kde Quibdó patrí k najmokrejším obývaným miestam sveta, a búrkami sýtenými údoliami vnútrozemia vypisuje tento živý rebríček {count} najdaždivejších miest krajiny s obnovou každú hodinu.",
+    "leadEmpty": "Dážď prichádza do Kolumbie v dvoch vlhkých obdobiach po oboch stranách intertropickej zóny konvergencie. Tento živý rebríček zoradí Quibdó, Buenaventuru, Cali, Medellín a Villavicencio podľa dažďa, ktorý očakáva nowcast."
+  },
+  "heavy-rain-costa-rica": {
+    "title": "Výdatný dážď v Kostarike — živý rebríček",
+    "label": "Kostarika",
+    "metaTitle": "Výdatný dážď v Kostarike — najmokrejšie mestá naživo",
+    "metaDesc": "Kostarické mesto, ktoré čaká v najbližších dvoch hodinách najviac dažďa, stojí tu na vrchole, za ním zvyšok rebríčka, a poradie je nové každú hodinu.",
+    "leadCity": "Do dvoch hodín zamieri na {city} {value} mm dažďa, najviac v celej Kostarike. Najvýdatnejšie zrážky padajú na juhu tichomorskej strany, okolo polostrova Osa a zálivu Golfo Dulce, kde sa temporal dokáže udržať aj niekoľko dní, kým Valle Central sa ukrýva v závetrí Talamancy. Tabuľka s {count} mestami sa prezoraďuje raz za hodinu.",
+    "leadEmpty": "Kostarika stláča do niekoľkých stoviek kilometrov hôr dva zrážkové režimy, a preto môžu San José, Alajuela, Heredia, Puntarenas a Pérez Zeledón skončiť takmer v ľubovoľnom poradí. Tabuľka sa rozbehne hneď, ako začnú chodiť dáta."
+  },
+  "heavy-rain-ecuador": {
+    "title": "Výdatný dážď v Ekvádore — živý nowcast",
+    "label": "Ekvádor",
+    "metaTitle": "Výdatný dážď v Ekvádore — najmokrejšie mestá naživo",
+    "metaDesc": "Živý rebríček zrážok pre Ekvádor: ktoré mestá zažívajú v tejto chvíli najsilnejšie lejaky, od nížiny Guayas až po Oriente, s hodinovou aktualizáciou.",
+    "leadCity": "V okne nowcastu pripadá na {city} {value} mm, najviac z celého Ekvádora. Pobrežná nížina má vlhké mesiace po oboch stranách nového roka, kým amazonský svah Oriente zostáva vlhký po celý rok, takže obe strany krajiny málokedy premoknú naraz. {count} najdaždivejších miest sa prezoraďuje každú hodinu.",
+    "leadEmpty": "Pobrežie, alebo Amazónia — kde leje najsilnejšie? Len čo sa nowcast doplní, táto stránka zoradí Guayaquil, Esmeraldas, Santo Domingo, Machalu, Nueva Loju a ďalšie mestá podľa očakávaných zrážok."
+  },
+  "heavy-rain-ethiopia": {
+    "title": "Výdatný dážď v Etiópii — živý nowcast",
+    "label": "Etiópia",
+    "metaTitle": "Výdatný dážď v Etiópii — lejaky kiremtu mesto po meste",
+    "metaDesc": "Etiópsky dážď v jedinom živom zozname: ktoré mestá čakajú v najbližších dvoch hodinách najsilnejšie prehánky, na vysočine aj v nížinách, aktualizované každú hodinu.",
+    "leadCity": "Veľké dažde doliehajú v túto hodinu najtvrdšie na mesto {city} s {value} mm v okne nowcastu. Väčšinu práce odvedie kiremt od júna do septembra, ktorý nahromadí oblačnosť o pohorie Choke a kaňon Modrého Nílu, kým sa nepreleje k jazerám Veľkej priekopovej prepadliny. Zoznam {count} miest sa prestavuje každú hodinu.",
+    "leadEmpty": "Padajú najsilnejšie etiópske prehánky na panvu jazera Tana, alebo ďalej na juh v údolí? Po aktualizácii nowcastu zoradí tento rebríček Addis Abebu, Bahir Dar, Gondar, Jimmu a Hawassu podľa úhrnu zrážok."
+  },
+  "heavy-rain-guatemala": {
+    "title": "Výdatný dážď v Guatemale — živý rebríček zrážok",
+    "label": "Guatemala",
+    "metaTitle": "Výdatný dážď v Guatemale — najbližšie hodiny v poradí",
+    "metaDesc": "Pre tých, čo sa čoskoro vyberú von: guatemalské mestá zoradené podľa dažďa, ktorý očakáva nowcast, s najmokrejším na vrchole a prezoradením každú hodinu.",
+    "leadCity": "Nowcast dáva nad {city} {value} mm, viac než kdekoľvek inde v Guatemale. Od mája do októbra nakladá vlhké obdobie na tichomorské podhorie nad Escuintlou a na karibský svah za Izabalom, kým sa popoludňajšie búrky vŕšia pozdĺž Sierra Madre. {count} miest a rebríček sa prestavuje každú hodinu.",
+    "leadEmpty": "Guatemalské dažde trvajú od mája do októbra s prestávkou uprostred sezóny, ktorou je canícula. Len čo sa nowcast doplní, mesto Guatemala, Mixco, Quetzaltenango, Cobán a Puerto Barrios sa zoradia podľa milimetrov, ktoré majú spadnúť."
+  },
+  "heavy-rain-honduras": {
+    "title": "Výdatný dážď v Hondurase — živý rebríček zrážok",
+    "label": "Honduras",
+    "metaTitle": "Zrážky v Hondurase — rebríček najmokrejších miest",
+    "metaDesc": "Honduras mesto po meste s každým novým nowcastom: ktoré miesta premoknú, ktoré zostanú suché a o koľko, s prezoradením každú hodinu.",
+    "leadCity": "Najvýdatnejší nowcast v Hondurase pokrýva {city}, kde má do dvoch hodín spadnúť {value} mm. Dážď zostáva na karibskej strane — na Sulskej nížine, ktorú v roku 1998 zaplavil hurikán Mitch, a v údolí rieky Aguán za ňou — kde zimné nortes udržiavajú zrážky dlho po tom, čo november uzavrie sezónu hurikánov. {count} miest, ktoré si menia poradie hodinu po hodine.",
+    "leadEmpty": "Roatán a Zálivové ostrovy chytajú tú istú karibskú vlhkosť ako pobrežie pevniny, kým Tegucigalpa leží vysoko v horskej kotline. Prvé čísla zoradia San Pedro Sulu, La Ceibu, El Progreso, Choluteku a hlavné mesto podľa úhrnu zrážok."
+  },
   "heavy-rain-india": {
     "title": "Výdatný dážď v Indii — sledovanie naživo",
     "label": "India",
@@ -1047,6 +1327,14 @@
     "leadCity": "Najvýdatnejší dážď hlási práve teraz v Japonsku mesto {city} s {value} mm v okne nowcastu. Keď dažďový front baiu a prechádzajúce tajfúny máčajú súostrovie, zoraďuje tento živý rebríček {count} najdaždivejších miest krajiny s hodinovou aktualizáciou.",
     "leadEmpty": "Kde v Japonsku teraz prší najviac — na Kjúšú, alebo na tichomorskom pobreží? Len čo dorazia merania, tento živý rebríček zoradí Tokio, Osaku, Fukuoku, Kagošimu a ďalšie podľa úhrnu zrážok."
   },
+  "heavy-rain-kenya": {
+    "title": "Výdatný dážď v Keni — živý rebríček zrážok",
+    "label": "Keňa",
+    "metaTitle": "Výdatný dážď v Keni — najdaždivejšie mestá naživo",
+    "metaDesc": "Prehľad o tom, ktoré kenské mestá čaká v najbližších dvoch hodinách dážď — od lejakov na vysočine až po prehánky na pobrežnom páse — s novým poradím každú hodinu.",
+    "leadCity": "Najviac prší v Keni v túto hodinu v meste {city} s {value} mm očakávanými v okne nowcastu. Či už pracujú veľké dažde od marca do mája, alebo malé dažde od októbra do decembra, tento rebríček uvádza {count} miest od úpätia Mount Kenya až po Indický oceán a jeho poradie sa prekresľuje každú hodinu.",
+    "leadEmpty": "Kde padá v Keni najsilnejší lejak — pri jazere na západe, alebo na svahoch pod pohorím Aberdare? Len čo dorazí nowcast, tento rebríček zoradí Nairobi, Kisumu, Eldoret, Nakuru a Mombasu podľa úhrnu zrážok."
+  },
   "heavy-rain-malaysia": {
     "title": "Výdatný dážď v Malajzii — živý rebríček zrážok",
     "label": "Malajzia",
@@ -1054,6 +1342,30 @@
     "metaDesc": "Živý rebríček zrážok pre Malajziu pre všetkých, čo sledujú lejaky tengkujuh na východnom pobreží alebo popoludňajšie búrky nad Sarawakom, s novým poradím každú hodinu.",
     "leadCity": "Od pobrežia Kelantanu zovretého severovýchodným monzúnom až po riečne mestá Sarawaku: najhustejšie prší práve nad mestom {city}, kde okno nowcastu ráta s {value} mm. Tento živý rebríček zoraďuje {count} najdaždivejších miest krajiny a obnovuje sa každú hodinu.",
     "leadEmpty": "Ktorá strana krajiny práve teraz zbiera dážď — východné pobrežie premočené tengkujuhom, alebo druhý breh Juhočínskeho mora? Len čo dorazia merania, tento rebríček zoradí Kuantan, Kota Bharu, Kuching, Sandakan a ďalšie podľa úhrnu zrážok."
+  },
+  "heavy-rain-mozambique": {
+    "title": "Dážď v Mozambiku — živý nowcast",
+    "label": "Mozambik",
+    "metaTitle": "Dážď naprieč Mozambikom — živý nowcast pre veľké mestá",
+    "metaDesc": "Nowcast zrážok pre najväčšie mozambické mestá, ktorý sleduje búrky od Rovumy na ďalekom severe až po údolie rieky Save na juhu, s novými hodnotami každú hodinu.",
+    "leadCity": "Najvýdatnejší dážď v Mozambiku padá na {city}, kde sa v okne nowcastu očakáva {value} mm. Zrážky prichádzajú na pobrežie z Mozambického prielivu, kde sezóna cyklónov trvá zhruba od novembra do apríla, a potom sa šíria do vnútrozemia nad deltu Zambezi a záplavovú nížinu rieky Púngoè. Rebríček uvádza {count} miest a zoraďuje ich nanovo každú hodinu.",
+    "leadEmpty": "Koľko dažďa mieri v najbližších dvoch hodinách na pobrežie Mozambického prielivu? Len čo sa nowcast doplní, táto živá stránka zoradí Beiru, Quelimane, Nacalu, Pembu a Inhambane podľa očakávaného úhrnu."
+  },
+  "heavy-rain-nigeria": {
+    "title": "Výdatný dážď v Nigérii — živý rebríček zrážok",
+    "label": "Nigéria",
+    "metaTitle": "Výdatný dážď v Nigérii — kde prší najsilnejšie",
+    "metaDesc": "Nowcastový rebríček zrážok pre Nigériu: mestá, ktoré v najbližších dvoch hodinách čaká v monzúnových mesiacoch najvýdatnejší dážď, aktualizované každú hodinu.",
+    "leadCity": "V najbližších dvoch hodinách sa najvýdatnejší dážď v Nigérii očakáva v meste {city} s {value} mm. Vlhký vzduch prúdiaci z Bonnského zálivu udržiava deltu Nigeru a povodie rieky Cross počas monzúnových mesiacov najmokrejšie. Tento živý rebríček zoraďuje {count} miest podľa dažďa, ktorý má ešte prísť, s hodinovou aktualizáciou.",
+    "leadEmpty": "Najvýdatnejší nigérijský dážď najbližších dvoch hodín môže spadnúť kdekoľvek od pobrežných ramien až po vysočinu Mambilla. Po obnovení nowcastu tento rebríček vypíše Port Harcourt, Warri, Calabar a Uyo podľa očakávaného úhrnu zrážok."
+  },
+  "heavy-rain-panama": {
+    "title": "Výdatný dážď v Paname — živé sledovanie",
+    "label": "Panama",
+    "metaTitle": "Dážď v Paname — kde sú lejaky teraz najsilnejšie",
+    "metaDesc": "Krátkodobý pohľad na to, ktoré panamské mestá čakajú v najbližších hodinách najsilnejšie zrážky — nie sezónny obraz — s poradím kontrolovaným každú hodinu.",
+    "leadCity": "Najvyššiu hodnotu na panamskej tabuli má {city} s {value} mm za dve hodiny, ktoré pokrýva nowcast. Dážď v povodí rieky Chagres robí viac než len mokré ulice: napĺňa Gatúnske jazero a na tej vode bežia plavebné komory prieplavu. Vlhké obdobie trvá od mája do polovice decembra. {count} miest a poradie sa s každou hodinou obracia.",
+    "leadEmpty": "Karibská strana Panamy takmer nepozná suché obdobie, kým tichomorské roviny ho majú od januára výrazné. Colón, Changuinola, David, Santiago a La Chorrera zaujmú svoje miesta v rebríčku nižšie, len čo prídu prvé milimetre."
   },
   "heavy-rain-philippines": {
     "title": "Výdatný dážď na Filipínach — sledovanie naživo",
@@ -1086,6 +1398,22 @@
     "metaDesc": "Nowcast zrážok pre najväčšie mestá Taiwanu sleduje slivkové dažde, letné tajfúny aj severovýchodný monzún a prepočítava sa každú hodinu z aktuálnych meraní.",
     "leadCity": "Najsilnejší dážď na Taiwane je nad mestom {city}, kde okno nowcastu očakáva {value} mm. Či už padá zo slivkových dažďov na začiatku leta, z prechádzajúceho tajfúnu, alebo zo severovýchodného monzúnu, ktorý opiera oblačnosť o kopce za Lan-jangskou nížinou, {count} najdaždivejších miest sa aktualizuje vždy na celú hodinu.",
     "leadEmpty": "Ťi-lung a Lan-jangská nížina chytajú najmokrejšie počasie ostrova častejšie než ktorékoľvek iné miesto. Len čo dorazia hodnoty z nowcastu, táto tabuľa zoradí Ťi-lung, I-lan, Chua-lien, Pching-tung a ďalšie podľa očakávaného dažďa."
+  },
+  "heavy-rain-tanzania": {
+    "title": "Dažde v Tanzánii — živý rebríček",
+    "label": "Tanzánia",
+    "metaTitle": "Dažde vuli a masika v Tanzánii — hodinový nowcast",
+    "metaDesc": "Nowcast zrážok pre Tanzániu: ktoré veľké mestá čakajú najvýdatnejšie úhrny — v krátkych dažďoch vuli aj vo vrchole vlhkého obdobia — obnovované každú hodinu.",
+    "leadCity": "Na čele tanzánskej tabuľky dažďa je v túto hodinu {city} s {value} mm očakávanými v najbližších dvoch hodinách. Búrky sa v období masika rodia nad panvou Viktóriinho jazera, zavesia sa na pohorie Uluguru a znovu sa zhlukujú v Južnej vysočine; v zozname je {count} miest a jeho poradie sa prestavuje každú hodinu.",
+    "leadEmpty": "Ktoré tanzánske mesto čaká najsilnejšia prehánka? Len čo bude mať nowcast čísla, táto stránka zoradí Mwanzu, Bukobu, Morogoro, Mbeyu a Arushu podľa dažďa očakávaného v najbližších dvoch hodinách."
+  },
+  "heavy-rain-uganda": {
+    "title": "Výdatný dážď v Ugande — živé sledovanie dažďa",
+    "label": "Uganda",
+    "metaTitle": "Výdatný dážď v Ugande — najmokrejšie mestá pri jazere",
+    "metaDesc": "Rebríček dažďa pre Ugandu v oboch vlhkých obdobiach, od marca do mája a od septembra do novembra: ktoré mestá sú pod ďalšou búrkou, s novým poradím každú hodinu.",
+    "leadCity": "Nočné búrky nad Viktóriiným jazerom prichádzajú na breh po svitaní a v túto hodinu stavajú do čela ugandského rebríčka dažďa mesto {city} s {value} mm v okne nowcastu. Svahy Rwenzori a Elgonu si počas oboch daždivých období vyžmýkajú vlastné prehánky a všetkých {count} miest sa tu aktualizuje raz za hodinu.",
+    "leadEmpty": "Ugandský dážď prichádza v dvoch obdobiach, zhruba od marca do mája a potom od septembra do novembra, kým sever okolo Karamoje od decembra vysychá. Prvé hodnoty nowcastu zoradia Kampalu, Entebbe, Jinju, Mbale a Gulu podľa úhrnu zrážok."
   },
   "heavy-rain-uk": {
     "title": "Výdatný dážď v Spojenom kráľovstve — sledovanie naživo",
@@ -1126,6 +1454,14 @@
     "metaDesc": "Živý rebríček dusna pre Japonsko: kde je vzduch práve teraz najťaživejší podľa rosného bodu, aktualizované každú hodinu.",
     "leadCity": "Najdusnejším miestom Japonska je práve {city} s rosným bodom {value} °C. Počas lepkavého japonského leta uvádza tento živý rebríček {count} miest, kde je vzduch najťaživejší, s hodinovou aktualizáciou.",
     "leadEmpty": "Kde je v Japonsku teraz najdusnejšie — na rovine Kantó, alebo na západe? Len čo dorazia merania, tento živý rebríček zoradí Tokio, Ósaku, Nagoju, Fukuoku a ďalšie podľa rosného bodu."
+  },
+  "mugginess-panama": {
+    "title": "Dusno v Paname — živý rebríček rosného bodu",
+    "label": "Panama",
+    "metaTitle": "Rosný bod v Paname — kde je vzduch najťaživejší",
+    "metaDesc": "Živý rebríček rosného bodu pre Panamu: kde je vzduch práve najdusnejší, od pobrežia Panamského zálivu po nížiny polostrova Azuero, obnovované každú hodinu.",
+    "leadCity": "Najťaživejší vzduch má v Paname {city} s rosným bodom {value} °C. Rosný bod meria vlhkosť, ktorú vzduch naozaj nesie — ten lepkavý pocit, ktorý relatívna vlhkosť skrýva — a poľaví až vtedy, keď pasáty suchého obdobia vymetú Arco Seco. Tento rebríček pokrýva {count} najdusnejších miest s obnovou každú hodinu.",
+    "leadEmpty": "Ktoré pobrežie pôsobí ťaživejšie — breh Panamského zálivu, alebo suchšie nížiny Azuera? Len čo dorazia merania, tento rebríček zoradí mesto Panama, Chitré, Las Tablas, Aguadulce a Penonomé podľa rosného bodu."
   },
   "mugginess-singapore": {
     "title": "Dusno v Singapure — rosný bod naživo",
@@ -1254,6 +1590,14 @@
     "metaDesc": "Živý rebríček teploty mora pre Taliansko: kde je voda na kúpanie práve najteplejšia, od Jadranu po Sicíliu a Sardíniu, aktualizované každú hodinu.",
     "leadCity": "Najteplejšiu vodu na kúpanie má v Taliansku práve teraz {city} s {value} °C. Od Jadranu po pobrežia Sicílie a Sardínie uvádza tento živý rebríček {count} pobrežných miest s najteplejším morom, s hodinovou aktualizáciou.",
     "leadEmpty": "Kde je talianske more práve najteplejšie — v Jadrane, alebo pri ostrovoch? Len čo dorazia merania, tento živý rebríček zoradí Neapol, Palermo, Bari, Cagliari a ďalšie podľa teploty mora."
+  },
+  "sea-temperature-lebanon": {
+    "title": "Teplota mora v Libanone — živý rebríček",
+    "label": "Libanon",
+    "metaTitle": "Teplota mora v Libanone — najteplejšia voda dneška",
+    "metaDesc": "Teploty vody na kúpanie pozdĺž libanonského stredomorského pobrežia, zoradené od najteplejšej pre plavcov od Tripolisu až po Týros, s hodinovou aktualizáciou.",
+    "leadCity": "Najteplejšiu vodu na kúpanie má v Libanone {city} s {value} °C. Toto je Levantská panva, ďaleký východný koniec Stredozemného mora, kde sa voda cez jar prehrieva pomaly a potom si teplo drží hlboko do jesene. Teploty morskej hladiny pre {count} pobrežných miest s novým poradím každú hodinu.",
+    "leadEmpty": "Podmienky na kúpanie sa menia po pobrežnej ceste od severu na juh. Len čo dorazia merania teploty morskej hladiny, táto stránka zoradí Batroun, Byblos, Jounieh, Damour a Sidon podľa teploty vody, od najteplejšej, s kontrolou každú hodinu."
   },
   "sea-temperature-spain": {
     "title": "Teplota mora v Španielsku — živý rebríček",
@@ -1391,6 +1735,14 @@
     "leadCity": "Zoradených podľa rýchlosti vetra začína {count} belgických miest mestom {city} s {value} km/h. Najtvrdšie nárazy prichádzajú s tlakovými nížami, ktoré sa zosúvajú južnou časťou Severného mora; vietor potom postupuje do vnútrozemia proti toku Šeldy a na holej plošine Hautes Fagnes ho nemá čo zabrzdiť. Zoznam sa každú hodinu zostavuje nanovo.",
     "leadEmpty": "Tento rebríček čaká na prvé merania vetra. Len čo dorazia, zaujmú Ostende, Bruggy, Gent a Brusel svoje miesta podľa rýchlosti vetra, pričom exponované pobrežie Severného mora býva pred závetrným vnútrozemím."
   },
+  "storm-cuba": {
+    "title": "Búrky na Kube — živé sledovanie vetra",
+    "label": "Kuba",
+    "metaTitle": "Búrky na Kube — rýchlosť vetra naživo, mesto po meste",
+    "metaDesc": "Aktuálna rýchlosť vetra v každom väčšom kubánskom meste, od najsilnejšieho, od severných ostrovčekov až po Návetrný prieliv, s novým poradím každú hodinu.",
+    "leadCity": "Každý údaj tu je nameraná rýchlosť vetra, nie výstraha: na čele je {city} s {value} km/h. Na dlhom úzkom ostrove cítia východné pasáty obe pobrežia, hoci Sierra Maestra chráni juhovýchodné pobrežie, kým mys San Antonio stojí otvorený Mexickému zálivu. {count} najveternejších miest sa prezoraďuje raz za hodinu.",
+    "leadEmpty": "Od júna do novembra ženú kubánsky vietor trópy, v zime sú to nortes, studené fronty prichádzajúce zo severozápadu. Ako budú pribúdať merania, táto živá tabuľa zoradí Santiago de Cuba, Pinar del Río, Cienfuegos a Matanzas podľa rýchlosti vetra."
+  },
   "storm-czechia": {
     "title": "Búrky v Česku — živý rebríček vetra",
     "label": "Česko",
@@ -1398,6 +1750,14 @@
     "metaDesc": "Živý rebríček vetra pre Česko: atlantické tlakové níže sa valia cez Šumavu a hrebene Krkonôš a rýchlosti vetra v mestách sa tu prepočítavajú každú hodinu.",
     "leadCity": "Najsilnejšie fúka práve v meste {city} — {value} km/h. Exponovaný terén to pocíti prvý: hrebeň Krušných hôr nad severočeskou panvou, vrcholy Jeseníkov a otvorené roviny medzi nimi. Tu je {count} najveternejších miest; poradie sa mení s každou hodinovou aktualizáciou.",
     "leadEmpty": "Rýchlosti vetra zatiaľ nedorazili. Keď prídu, zoradia sa Praha, Plzeň, Ústí nad Labem, Liberec a Hradec Králové od najsilnejšieho vetra nadol, pričom mestá pri hrebeňoch bývajú vysoko."
+  },
+  "storm-dominican-republic": {
+    "title": "Búrky v Dominikánskej republike — vietor naživo",
+    "label": "Dominikánska republika",
+    "metaTitle": "Vietor v Dominikánskej republike — kde fúka najsilnejšie",
+    "metaDesc": "Živý rebríček vetra pre Dominikánsku republiku: jednoduchý údaj o tom, ako silno fúka v každom meste, zoradený od najveternejšieho a prestavovaný každú hodinu.",
+    "leadCity": "Najveternejším mestom Dominikánskej republiky je práve teraz {city} s {value} km/h. Sezóna hurikánov trvá od júna do novembra a v zime dorazia na severné pobrežie studené fronty, kým Stredná Kordillera rozbíja prúdenie vo vnútrozemí. Nižšie je {count} najveternejších miest s novým zoradením každú hodinu.",
+    "leadEmpty": "Vietor fúka v Dominikánskej republike prevažne od východu, z Atlantiku po oboch stranách polostrova Samaná. Len čo dorazia merania, táto stránka zaradí Santo Domingo, Puerto Platu, La Romanu a Higüey podľa rýchlosti vetra."
   },
   "storm-france": {
     "title": "Búrky vo Francúzsku — vietor a dážď naživo",
@@ -1446,6 +1806,14 @@
     "metaDesc": "Živý rebríček vetra pre Taliansko: najveternejšie mestá od ligúrskeho pobrežia po juh, keď fúkajú tramontana a libeccio, aktualizované každú hodinu.",
     "leadCity": "Najveternejším miestom Talianska je práve teraz {city} s {value} km/h. Keď vetry tramontana a libeccio zametajú od ligúrskeho pobrežia po juh, uvádza tento živý rebríček {count} najveternejších miest krajiny, s hodinovou aktualizáciou.",
     "leadEmpty": "Aké búrlivé je práve teraz Taliansko — severozápadné pobrežie, alebo juh? Len čo dorazia merania, tento živý rebríček zoradí Janov, Terst, Cagliari, Bari a ďalšie podľa rýchlosti vetra."
+  },
+  "storm-jamaica": {
+    "title": "Silný vietor na Jamajke — živý rebríček",
+    "label": "Jamajka",
+    "metaTitle": "Vietor na Jamajke — najveternejšie mestá hodinu po hodine",
+    "metaDesc": "Živý pohľad na to, kde je jamajský vietor najsilnejší: severovýchodné pasáty, letné trópy a zimné fronty, mesto po meste, s aktualizáciou na celú hodinu.",
+    "leadCity": "Najsilnejší vietor na Jamajke má {city}, kde sa vzduch pohybuje rýchlosťou {value} km/h. Severovýchodné pasáty dorazia najprv k Modrým horám a prepadávajú sa dolu k suchším južným rovinám; medzi júnom a novembrom pridajú trópy vlastné počasie. Poradie všetkých {count} miest sa premieša hodinu po hodine.",
+    "leadEmpty": "Jamajské vánky majú vlastné mená — Doctor Breeze od mora cez deň a Undertaker's Breeze z kopcov v noci. Keď dorazia merania, tento živý zoznam zoradí Kingston, Montego Bay, Spanish Town, Portmore a Mandeville podľa vetra."
   },
   "storm-japan": {
     "title": "Búrky a tajfúny v Japonsku — vietor a dážď naživo",
@@ -1567,6 +1935,14 @@
     "leadCity": "Najsilnejšie UV žiarenie má práve teraz v Austrálii {city} s UV {value}. Pod nemilosrdným austrálskym slnkom, od tropického severu až po vnútrozemie, zoraďuje tento živý rebríček {count} miest s najvyšším UV s hodinovou aktualizáciou.",
     "leadEmpty": "Kde je v Austrálii teraz najsilnejšie UV — na tropickom severe, alebo vo vnútrozemí? Len čo dorazia merania, tento živý rebríček zoradí Darwin, Brisbane, Perth, Alice Springs a ďalšie podľa UV indexu."
   },
+  "uv-index-bolivia": {
+    "title": "UV vo výške v Bolívii — živý rebríček",
+    "label": "Bolívia",
+    "metaTitle": "UV index v Bolívii — vysokohorské slnko naživo",
+    "metaDesc": "Ktoré bolívijské mestá stoja v tejto chvíli pod najostrejším slnkom a o koľko vyššie hodnoty hlási altiplano oproti východným nížinám — s kontrolou každú hodinu.",
+    "leadCity": "Riedky suchý vzduch altiplana zadrží oveľa menej ultrafialového žiarenia než vzduch pri hladine mora a {city} vedie Bolíviu s hodnotou UV {value}. El Alto a Potosí ležia takmer v 4000 m, každý kilometer výšky uberá vzduch, ktorý by žiarenie inak pohltil, a soľné pláne ho odrážajú späť nahor. Rebríček má {count} miest a prepisuje sa každú hodinu.",
+    "leadEmpty": "Málo obývaných miest leží tak vysoko ako bolívijské altiplano a nad Západnou Kordillerou zostáva ešte menej vzduchu, ktorý by slnko otupil. El Alto, La Paz, Potosí, Sucre a Tarija naplnia túto stránku hneď, ako začnú chodiť merania, s najprudším slnkom na čele."
+  },
   "uv-index-chile": {
     "title": "UV index v Čile — živý rebríček",
     "label": "Čile",
@@ -1574,6 +1950,14 @@
     "metaDesc": "Živý rebríček UV pre Čile: kde je slnko práve najsilnejšie — patrí k najvyššiemu UV na Zemi, od Atacamy smerom na juh — aktualizované každú hodinu.",
     "leadCity": "Najsilnejšie UV je v Čile práve teraz v meste {city} s hodnotou UV {value}. Pod intenzívnym andským a atacamským slnkom — patrí k najvyššiemu UV na Zemi — uvádza tento živý rebríček {count} miest s najvyšším UV, s hodinovou aktualizáciou.",
     "leadEmpty": "Kde je v Čile UV práve najsilnejšie — v Atacame, alebo v centrálnom údolí? Len čo pribudnú merania, tento živý rebríček zoradí Antofagastu, Santiago, La Serenu, Aricu a ďalšie podľa UV indexu."
+  },
+  "uv-index-ecuador": {
+    "title": "Rovníkové slnko v Ekvádore — UV index naživo",
+    "label": "Ekvádor",
+    "metaTitle": "UV index v Ekvádore — najsilnejšie slnko mesto po meste",
+    "metaDesc": "Živý rebríček UV pre Ekvádor, kde poludňajšie slnko stojí po celý rok takmer v zenite a sierra leží vysoko nad oparom; poradie sa prekresľuje každú hodinu.",
+    "leadCity": "UV vrcholí v Ekvádore práve teraz v meste {city} s hodnotou UV {value}. Na rovníku sa slnko na poludnie v každom mesiaci šplhá takmer do zvislice a v medziandskom koridore nad 2500 m už zostáva len málo atmosféry, ktorá by ho filtrovala. Uvádza sa tu {count} najvyšších nameraných hodnôt s hodinovou aktualizáciou.",
+    "leadEmpty": "Ako tvrdo dnes pracuje slnko nad sierrou? Len čo dorazia merania, táto živá stránka zoradí Quito, Ambato, Riobambu, Cuencu, Loju a ďalšie mestá podľa UV indexu, s najsilnejším na vrchole."
   },
   "uv-index-new-zealand": {
     "title": "UV index na Novom Zélande — rebríček naživo",

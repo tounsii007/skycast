@@ -167,6 +167,14 @@
     "leadCity": "Bielorrusia registra su temperatura más baja en {city}: {value} °C. En pleno interior continental, el país se enfría desde la región lacustre del norte por la cuenca del Dniéper hasta las marismas del Prípiat, en Polesia, y la dorsal bielorrusa eleva el centro y lo enfría todavía más. Se clasifican {count} ciudades y cada hora trae un orden nuevo.",
     "leadEmpty": "¿En qué ciudad bielorrusa se está registrando el valor más bajo del país a esta hora? Cuando lleguen las primeras observaciones, esta tabla ordenará a Minsk, Vítebsk, Gómel, Maguilov y Brest, con el registro más profundo arriba."
   },
+  "cold-snap-bolivia": {
+    "title": "Frío del altiplano en Bolivia — Temperaturas en directo",
+    "label": "Bolivia",
+    "metaTitle": "Ola de frío en Bolivia: dónde marca menos el termómetro",
+    "metaDesc": "Ranking de temperatura en directo para Bolivia: las noches despejadas del altiplano y un surazo que sube desde el Chaco deciden quién pasa más frío, con lista nueva cada hora.",
+    "leadCity": "Bolivia registra su temperatura más baja en {city}: {value} °C. Aquí el frío es cuestión de altitud más que de invierno al modo europeo: el altiplano devuelve su calor a las pocas horas de ponerse el sol y, cuando entra un surazo, el fresco alcanza también al Chaco y a los llanos. Las {count} ciudades más frías se reordenan según llegan mediciones nuevas.",
+    "leadEmpty": "El frío de Bolivia se instala en las alturas y llega pronto tras el anochecer. En cuanto entren las observaciones, esta página colocará Oruro, Cochabamba, Santa Cruz de la Sierra, Trinidad, Yacuiba y más por orden de temperatura, de la más fría en adelante."
+  },
   "cold-snap-canada": {
     "title": "Ola de frío en Canadá — Temperaturas en directo",
     "label": "Canadá",
@@ -303,6 +311,14 @@
     "leadCity": "La racha seca más larga de Estados Unidos en este momento está en {city}, con {value} días desde la última lluvia. Desde el árido suroeste hasta las llanuras del sur, este ranking en directo enumera las {count} ciudades que llevan más tiempo sin llover, actualizado cada hora.",
     "leadEmpty": "¿Dónde lleva más tiempo sin llover en Estados Unidos, en el suroeste o en California? En cuanto lleguen las mediciones, este ranking en directo ordenará Phoenix, Las Vegas, Los Ángeles, El Paso y más por días sin lluvia."
   },
+  "dust-storm-sudan": {
+    "title": "Polvo de los haboob en Sudán — Seguimiento en directo",
+    "label": "Sudán",
+    "metaTitle": "Haboob en Sudán: las cargas de polvo más altas ahora",
+    "metaDesc": "El polvo sudanés es cosa del verano, no del invierno: este ranking en directo muestra dónde son mayores las concentraciones de polvo del desierto en la temporada de haboob, cada hora.",
+    "leadCity": "El polvo del desierto más denso de Sudán se cierne sobre {city}, con {value} µg/m³. Es tiempo de haboob: entre mayo y septiembre un muro de arena corre por delante de las tormentas de verano, levantado del Bayuda y de las dunas de qoz de Kordofán, y la luz del día se vuelve naranja durante una o dos horas. {count} ciudades, actualizadas a cada hora en punto.",
+    "leadEmpty": "No hay nada que clasificar hasta que lleguen los primeros valores de polvo. Cuando lo hagan, Jartum, Omdurmán, Puerto Sudán, El Fasher y Nyala se alinearán según el peso de la arena del desierto suspendida sobre cada una."
+  },
   "feels-like-egypt": {
     "title": "Sensación de calor en Egipto — Ranking en directo",
     "label": "Egipto",
@@ -318,6 +334,14 @@
     "metaDesc": "Ranking de sensación térmica en directo para Grecia: dónde la temperatura aparente es más alta ahora mismo, desde las llanuras interiores hasta las islas, actualizado cada hora.",
     "leadCity": "Grecia da más calor en este momento en {city}, con una sensación térmica de {value} °C. Donde el calor y la humedad se combinan, este ranking en directo enumera los {count} lugares donde más calor se siente, actualizado cada hora.",
     "leadEmpty": "¿Dónde se siente más calor en Grecia ahora mismo, en las llanuras interiores o en las islas? En cuanto lleguen las mediciones, este ranking en directo ordenará Atenas, Salónica, Larisa, Heraclión y más por temperatura aparente."
+  },
+  "feels-like-israel": {
+    "title": "Sensación de calor en Israel — Ranking en directo",
+    "label": "Israel",
+    "metaTitle": "Sensación térmica en Israel: las ciudades más bochornosas",
+    "metaDesc": "Ranking de temperatura aparente para Israel: cómo el aire húmedo del Mediterráneo en la llanura costera hace que la tarde se sienta más calurosa de lo que marca el termómetro.",
+    "leadCity": "Con {value} °C, {city} registra la temperatura aparente más alta de Israel, la cifra que suma la humedad al calor. En la llanura costera, el aire húmedo del Mediterráneo impide que el sudor se evapore, así que Tel Aviv y Haifa suelen sentirse más pesadas que las ciudades secas del interior. Las {count} ciudades se reordenan cada hora.",
+    "leadEmpty": "La humedad decide cómo se siente realmente la costa. En cuanto lleguen las primeras mediciones, esta página ordenará Ashdod, Netanya, Ashkelon, Herzliya y Nahariya por temperatura aparente, de mayor a menor, con el orden rehecho cada hora."
   },
   "feels-like-italy": {
     "title": "Sensación de calor en Italia — Ranking en directo",
@@ -439,6 +463,30 @@
     "leadCity": "La helada más intensa del Reino Unido esta noche está en {city}, donde la mínima llega hasta los {value} °C. Desde los propensos a heladas valles escoceses hasta las hondonadas interiores resguardadas, este ranking en directo enumera los {count} lugares con las noches más frías, actualizado cada hora.",
     "leadEmpty": "¿Dónde es más intensa la helada del Reino Unido esta noche, en los valles escoceses o en el interior de Inglaterra? En cuanto lleguen las mediciones, este ranking en directo ordenará Aviemore, Braemar, Shawbury, Benson y más por mínima nocturna."
   },
+  "harmattan-dust-ghana": {
+    "title": "Harmatán en Ghana — Ranking de polvo en directo",
+    "label": "Ghana",
+    "metaTitle": "Harmatán en Ghana: dónde el polvo es más denso",
+    "metaDesc": "Ranking de polvo del harmatán en Ghana, cuando la calima de diciembre llega desde los pastizales del norte hasta la misma costa, con una nueva clasificación cada hora.",
+    "leadCity": "{city} soporta la mayor carga de polvo de Ghana en este momento: {value} µg/m³. Cada diciembre el harmatán baja del desierto, agrisa el cielo sobre Tamale y Kumasi y alcanza la orilla en Acra, para seguir después mar adentro sobre la bahía de Benín. Aquí se ordenan {count} ciudades, con un nuevo cálculo cada hora.",
+    "leadEmpty": "¿La calima del harmatán ha llegado hoy hasta la costa? En cuanto informe el modelo de polvo, este ranking en directo ordenará Tamale, Kumasi, Acra y Cape Coast por concentración de polvo del desierto."
+  },
+  "harmattan-dust-nigeria": {
+    "title": "Polvo del harmatán en Nigeria — Seguimiento en directo",
+    "label": "Nigeria",
+    "metaTitle": "Harmatán en Nigeria: dónde la calima es más densa",
+    "metaDesc": "Ranking de polvo del desierto para el norte de Nigeria en la estación del harmatán: dónde la calima sahariana es más densa de diciembre a febrero, con actualización horaria.",
+    "leadCity": "Ahora mismo el polvo del harmatán más denso de Nigeria está sobre {city}, con {value} µg/m³. Arrastrada hacia el sur desde el Sahara entre diciembre y febrero, la calima puede apagar el sol durante días en Katsina, la cuenca del lago Chad y la meseta de Jos. Esta tabla en directo ordena {count} ciudades por carga de polvo, hora a hora.",
+    "leadEmpty": "El harmatán puede mantener el norte de Nigeria bajo un cielo gris durante días seguidos. Cuando lleguen los datos del modelo, esta página ordenará Kano, Maiduguri, Jos y Zaria por la cantidad de polvo del Sahara que hay en el aire."
+  },
+  "harmattan-dust-senegal": {
+    "title": "Harmatán sobre Senegal — Ranking de polvo en directo",
+    "label": "Senegal",
+    "metaTitle": "Calima del harmatán en Senegal: dónde es más densa",
+    "metaDesc": "Niveles de polvo del desierto en Senegal ciudad a ciudad: qué densidad tiene la calima invernal del harmatán en este momento y qué lugares quedan debajo, actualizado cada hora.",
+    "leadCity": "Con {value} µg/m³, {city} queda bajo el polvo del harmatán más denso de Senegal. De diciembre a febrero este viento seco del nordeste arrastra arena fina del oeste del Sahara y de los ergs mauritanos, y blanquea el cielo sobre Louga y el Djolof durante días. {count} ciudades, con nuevas mediciones cada hora.",
+    "leadEmpty": "Todavía no han llegado datos de polvo. Cuando lo hagan, esta página ordenará Dakar, Thiès, Saint-Louis, Diourbel y Touba según la cantidad de arena sahariana que el harmatán mantiene en suspensión sobre cada una."
+  },
   "heatwave-afghanistan": {
     "title": "Calor en Afganistán — Ranking de temperaturas",
     "label": "Afganistán",
@@ -462,6 +510,14 @@
     "metaDesc": "Ranking de calor en directo de Argelia: las ciudades más calurosas, de la costa mediterránea a las altas mesetas y el sur sahariano, ordenadas por temperatura y actualizadas cada hora.",
     "leadCity": "De la costa mediterránea a las altas mesetas y de estas al sur sahariano, {city} encabeza el calor en Argelia con {value} °C. Este ranking en directo reúne las {count} ciudades más calurosas del país y se actualiza cada hora.",
     "leadEmpty": "¿Dónde hace más calor en Argelia, en la costa o en el sur sahariano? En cuanto lleguen las lecturas, esta clasificación ordenará por temperatura a Argel, Orán, Constantina, Uargla y más."
+  },
+  "heatwave-angola": {
+    "title": "Ola de calor en Angola — Temperaturas en directo",
+    "label": "Angola",
+    "metaTitle": "Calor en Angola: costa con niebla, interior ardiente",
+    "metaDesc": "Las mayores ciudades de Angola ordenadas por su temperatura actual, para ver si el calor del día está en el norte, al este en las Lundas o hacia el sur, junto al Cunene.",
+    "leadCity": "Donde la fría corriente de Benguela pierde fuerza, Angola se calienta deprisa: {city} marca {value} °C, por delante de cualquier otra ciudad de la lista. El litoral de Namibe y Lobito conserva su niebla de cacimbo mientras las tierras bajas del interior del planalto se disparan, y esta tabla de {count} ciudades se actualiza cada hora.",
+    "leadEmpty": "¿Hace más calor en el bajo Cuanza o al este, hacia Moxico? Luanda, Huambo, Malanje, Saurimo y Menongue se ordenarán aquí en cuanto lleguen los primeros valores."
   },
   "heatwave-argentina": {
     "title": "Ola de calor en Argentina — Temperaturas en directo",
@@ -559,6 +615,14 @@
     "leadCity": "El lugar más caluroso de China en este momento es {city}, con {value} °C. Desde las 'ciudades horno' de la cuenca del Yangtsé hasta la depresión de Turpan, en Sinkiang, este ranking en directo recoge las {count} ciudades más calurosas del país, con actualización horaria.",
     "leadEmpty": "¿Dónde hace más calor en China ahora mismo, en la cuenca del Yangtsé o en el desierto de Sinkiang? En cuanto lleguen los datos, este ranking en directo ordenará por temperatura a Chongqing, Wuhan, Xi'an, Turpan y muchas más."
   },
+  "heatwave-colombia": {
+    "title": "Ola de calor en Colombia — Temperaturas en directo",
+    "label": "Colombia",
+    "metaTitle": "Ola de calor en Colombia: ranking de ciudades calurosas",
+    "metaDesc": "Las mayores ciudades de Colombia ordenadas por temperatura en directo, de más calurosa a menos, para ver de un vistazo el extremo real del día, con seguimiento hora a hora.",
+    "leadCity": "En ningún lugar de Colombia hace más calor que en {city} a esta hora, con el aire a {value} °C. Aquí el calor pertenece a la llanura del Caribe y al valle del Magdalena, de La Guajira al desierto de la Tatacoa, y no a las frescas ciudades de la cordillera Oriental. Las {count} ciudades más calurosas se reordenan cada hora.",
+    "leadEmpty": "Antes de que lleguen las primeras mediciones no hay nada clasificado. El aire más caliente de Colombia se acumula en las tierras bajas del Cesar y del Sinú más que en los altiplanos, así que conviene mirar a Barranquilla, Santa Marta, Valledupar, Montería y Neiva."
+  },
   "heatwave-croatia": {
     "title": "Ola de calor en Croacia — Temperaturas en directo",
     "label": "Croacia",
@@ -566,6 +630,14 @@
     "metaDesc": "Ranking de calor en directo de Croacia: las ciudades más calurosas, de la llanura panónica de Eslavonia a la costa dálmata, ordenadas por temperatura y actualizadas cada hora.",
     "leadCity": "Ahora mismo, {city} se sitúa a la cabeza del calor en Croacia con {value} °C. De la llanura panónica de Eslavonia a la costa dálmata, esta clasificación en directo recoge las {count} ciudades más calurosas del país, con refresco horario.",
     "leadEmpty": "¿Dónde hace más calor en Croacia, en la Eslavonia interior o en la costa dálmata? Cuando lleguen los datos, este ranking ordenará por temperatura a Zagreb, Split, Osijek y otras."
+  },
+  "heatwave-cuba": {
+    "title": "Ola de calor en Cuba — Temperaturas por ciudades",
+    "label": "Cuba",
+    "metaTitle": "Ola de calor en Cuba: las ciudades más calurosas ahora",
+    "metaDesc": "Las llanuras de Camagüey y la árida cuenca de Guantánamo suelen registrar los máximos del día: ranking de calor en directo de Cuba, con la clasificación rehecha cada hora.",
+    "leadCity": "La brisa del mar refresca las costas de Cuba durante la tarde mientras el interior se cuece poco a poco, y a esta hora es {city} quien tiene la lectura más alta, {value} °C. El calor se acumula primero en el valle del Cauto y en las llanuras bajas del centro. Aquí se enumeran las {count} ciudades más calurosas, reordenadas cada hora.",
+    "leadEmpty": "Los máximos de Cuba suelen aparecer tierra adentro o en la costa sur resguardada, más que en el norte a barlovento. La Habana, Holguín, Las Tunas y Bayamo se ordenan aquí por temperatura del aire, de más caluroso a menos, con el orden fijado de nuevo cada hora."
   },
   "heatwave-cyprus": {
     "title": "Ola de calor en Chipre — Temperaturas en directo",
@@ -591,6 +663,14 @@
     "leadCity": "El lugar más cálido de Dinamarca en este momento es {city}, con {value} °C. Desde la península de Jutlandia, pasando por Fionia, hasta Selandia, este ranking en directo recoge las {count} ciudades más cálidas del país, con actualización horaria.",
     "leadEmpty": "¿Dónde hace más calor en Dinamarca ahora mismo, en Jutlandia o en Selandia? En cuanto lleguen los datos, este ranking en directo ordenará por temperatura a Copenhague, Aarhus, Odense, Aalborg y muchas más."
   },
+  "heatwave-dominican-republic": {
+    "title": "Ola de calor en República Dominicana — Ranking en directo",
+    "label": "República Dominicana",
+    "metaTitle": "Calor en República Dominicana: las ciudades más calurosas",
+    "metaDesc": "Dónde se concentra ahora mismo el calor en República Dominicana: los valles interiores resguardados suelen ganar a la costa con brisa, y el orden se recalcula cada hora.",
+    "leadCity": "{value} °C sitúan a {city} a la cabeza del ranking de calor de República Dominicana en este momento. El calor se acumula en el resguardado valle del Cibao y en la semiárida Hoya de Enriquillo, la depresión del lago Enriquillo que queda por debajo del nivel del mar. Aquí se ordenan las {count} ciudades más calurosas, con actualización horaria.",
+    "leadEmpty": "En República Dominicana, el calor del interior y la brisa de la costa rara vez se ponen de acuerdo. En cuanto lleguen las primeras mediciones, la tabla de abajo se llenará con Santiago, San Francisco de Macorís, San Juan de la Maguana y Barahona, de más caluroso a menos."
+  },
   "heatwave-egypt": {
     "title": "Ola de calor en Egipto — Temperaturas en directo",
     "label": "Egipto",
@@ -599,6 +679,14 @@
     "leadCity": "A lo largo del Nilo, {city} marca el mayor calor de Egipto en este momento: {value} °C. De El Cairo hasta Asuán, entre el río y el desierto que lo rodea, este ranking en vivo enumera las {count} ciudades más calurosas del país, con actualización horaria.",
     "leadEmpty": "¿Dónde hace más calor en Egipto, en el delta del Nilo o en el desierto meridional? En cuanto lleguen las lecturas, esta clasificación ordenará por temperatura a El Cairo, Guiza, Luxor, Asuán y más."
   },
+  "heatwave-ethiopia": {
+    "title": "Ola de calor en Etiopía — Temperaturas en directo",
+    "label": "Etiopía",
+    "metaTitle": "Ola de calor en Etiopía: las tierras bajas más calurosas",
+    "metaDesc": "El calor de Etiopía es cosa de las tierras bajas, y este ranking lo sigue desde el escarpe del altiplano hasta las llanuras de Afar y el Ogadén, ciudad a ciudad y con actualización horaria.",
+    "leadCity": "{city} encabeza el ranking de calor de Etiopía con {value} °C. Aquí el calor pertenece a las tierras bajas más que a la meseta —la depresión de Danakil en Afar, el valle del Awash y las llanuras del Ogadén, al este del escarpe—, y las {count} ciudades de la tabla se mantienen al día hora a hora.",
+    "leadEmpty": "El aire más caliente de Etiopía rara vez se posa en la meseta: se acumula en las tierras bajas de Afar y de la región Somalí. En cuanto lleguen las mediciones, este ranking ordenará Dire Dawa, Gode, Jijiga, Semera y Arba Minch por temperatura."
+  },
   "heatwave-france": {
     "title": "Ola de calor en Francia — Temperaturas en directo",
     "label": "Francia",
@@ -606,6 +694,14 @@
     "metaDesc": "Ranking de calor en directo de Francia: las ciudades más calurosas, del valle del Ródano al sur mediterráneo y el suroeste, ordenadas por temperatura y actualizadas cada hora.",
     "leadCity": "En este momento, la ciudad más calurosa de Francia es {city}, con {value} °C. Del valle del Ródano al sur mediterráneo y las llanuras del suroeste, esta clasificación en vivo recopila las {count} ciudades más calurosas del país, con actualización horaria.",
     "leadEmpty": "¿Dónde hace más calor en Francia, en el valle del Ródano o en el sur mediterráneo? Cuando lleguen los datos, este ranking ordenará por temperatura a París, Marsella, Lyon, Toulouse y otras."
+  },
+  "heatwave-ghana": {
+    "title": "Ola de calor en Ghana — Ranking de calor en directo",
+    "label": "Ghana",
+    "metaTitle": "Ola de calor en Ghana: temperaturas ciudad a ciudad",
+    "metaDesc": "Tabla de temperatura en directo de Ghana, donde el calor más fuerte suele instalarse en la sabana al norte del Volta Blanco, con el orden rehecho cada hora.",
+    "leadCity": "{city} es la ciudad más caliente de Ghana en este momento, con {value} °C. La sabana abierta de las regiones Alta Oriental y Alta Occidental se calienta antes que ninguna, mientras que el cinturón forestal y las orillas del lago Volta se quedan uno o dos grados por detrás. Esta tabla en directo ordena las {count} ciudades más calurosas del país y se reordena en punto.",
+    "leadEmpty": "¿Dónde aprieta más el calor en Ghana, arriba en la sabana o tierra adentro, detrás del cinturón forestal? En cuanto lleguen las mediciones, esta tabla en directo ordenará Bolgatanga, Wa, Sunyani y Techiman por temperatura actual."
   },
   "heatwave-greece": {
     "title": "Ola de calor en Grecia — Temperaturas en directo",
@@ -671,6 +767,14 @@
     "leadCity": "El lugar más cálido de Irlanda en este momento es {city}, con {value} °C. Desde el resguardado interior hasta el sureste, más soleado, este ranking en directo recoge las {count} ciudades más cálidas del país, con actualización horaria.",
     "leadEmpty": "¿Dónde hace más calor en Irlanda ahora mismo, en el interior o en el sureste? En cuanto lleguen los datos, este ranking en directo ordenará por temperatura a Dublín, Cork, Limerick, Kilkenny y muchas más."
   },
+  "heatwave-israel": {
+    "title": "Ola de calor en Israel — Temperaturas en directo",
+    "label": "Israel",
+    "metaTitle": "Ola de calor en Israel: el sharav y el fondo del valle",
+    "metaDesc": "Ranking de temperatura en directo para Israel, siguiendo el calor que se estanca en el valle del Jordán, la cuenca del mar Muerto y la Arabá, actualizado cada hora.",
+    "leadCity": "Ahora mismo ninguna ciudad de Israel supera a {city}, con {value} °C. El calor se estanca primero en el fondo de la fosa —el valle del Jordán, la cuenca del mar Muerto y la Arabá— y, cuando se instala un sharav, se extiende hacia el oeste sobre los montes. Este ranking en directo recoge las {count} ciudades más calurosas del país, con actualización horaria.",
+    "leadEmpty": "La Arabá y el valle del Jordán se reparten el máximo diario del país, con el norte del Néguev muy cerca; ¿quién lo tiene ahora? En cuanto lleguen las observaciones, esta tabla alineará Eilat, Tiberíades, Beit She'an y Beerseba por temperatura del aire."
+  },
   "heatwave-italy": {
     "title": "Ola de calor en Italia — Temperaturas en directo",
     "label": "Italia",
@@ -678,6 +782,14 @@
     "metaDesc": "Ranking de calor en directo de Italia: las ciudades más calurosas, de la llanura del Po a Sicilia y Cerdeña, ordenadas por temperatura y actualizadas cada hora.",
     "leadCity": "La localidad más calurosa de Italia ahora mismo es {city}, con {value} °C. De la sofocante llanura del Po a Sicilia y Cerdeña, esta clasificación en directo recoge las {count} ciudades más calurosas del país, actualizada cada hora.",
     "leadEmpty": "¿Dónde hace más calor en Italia, en la llanura del Po o en las islas del sur? Cuando lleguen los datos, este ranking ordenará por temperatura a Roma, Milán, Nápoles, Palermo y otras."
+  },
+  "heatwave-ivory-coast": {
+    "title": "Calor en Costa de Marfil — Ranking de ciudades en directo",
+    "label": "Costa de Marfil",
+    "metaTitle": "Calor en Costa de Marfil: las ciudades más calurosas",
+    "metaDesc": "Ranking de calor en directo de las mayores ciudades marfileñas, ordenadas por temperatura del aire y reordenadas cada hora para ver dónde el día se hace más duro.",
+    "leadCity": "La lectura más alta de Costa de Marfil corresponde a {city}, con {value} °C. Las temperaturas suben más en los meses secos previos a las primeras lluvias, cuando la sabana que hay más allá de los ríos Comoé y Bandama supera al cinturón forestal del sur y la brisa del golfo de Guinea pone techo a la costa lagunar. {count} ciudades, reordenadas cada hora.",
+    "leadEmpty": "El norte de Costa de Marfil es más caluroso que la costa, y este ranking muestra la diferencia. Cuando lleguen las mediciones, ordenará Korhogo, Ferkessédougou, Bouaké, Odienné y Bondoukou por temperatura."
   },
   "heatwave-japan": {
     "title": "Ola de calor en Japón — Temperaturas en directo",
@@ -687,6 +799,22 @@
     "leadCity": "El lugar más caluroso de Japón en este momento es {city}, con {value} °C. Desde las sofocantes cuencas interiores de Honshu hasta la llanura de Kanto, este ranking en directo recoge las {count} ciudades más calurosas del país, con actualización horaria.",
     "leadEmpty": "¿Dónde hace más calor en Japón ahora mismo, en las cuencas interiores o en la llanura de Kanto? En cuanto lleguen los datos, este ranking en directo ordenará por temperatura a Tokio, Osaka, Nagoya, Kumagaya y muchas más."
   },
+  "heatwave-jordan": {
+    "title": "Ola de calor en Jordania — Ranking de calor en directo",
+    "label": "Jordania",
+    "metaTitle": "Ola de calor en Jordania: del valle del Rift a la Badia",
+    "metaDesc": "Ranking de calor en directo para Jordania: qué ciudades marcan más, del fondo del Wadi Araba a la Badia basáltica del este, con la lista rehecha cada hora.",
+    "leadCity": "La temperatura más alta de Jordania a esta hora es de {value} °C, en {city}. El país se parte entre las tierras altas de Ammán y Ajlún, que se desprenden del calor al caer la noche, y las tierras bajas del Wadi Araba y la Badia oriental, donde un jamsín puede sostener las cifras todo el día. {count} ciudades, reordenadas cada hora.",
+    "leadEmpty": "Los extremos de Jordania quedan muy lejos unos de otros: el fondo de la fosa, el desierto del sur junto a Wadi Rum, la meseta del norte. Cuando lleguen las mediciones, este ranking colocará Áqaba, Maan, Zarqa, Mafraq y Karak por orden de temperatura, con actualización cada hora."
+  },
+  "heatwave-kenya": {
+    "title": "Ola de calor en Kenia — Temperaturas en directo",
+    "label": "Kenia",
+    "metaTitle": "Ola de calor en Kenia: dónde más aprieta el calor",
+    "metaDesc": "Clasificación de temperatura en directo de las mayores ciudades de Kenia, donde los extremos suelen corresponder al árido norte y a las tierras bajas del río Tana, actualizada cada hora.",
+    "leadCity": "Ninguna ciudad de Kenia está más caliente que {city} en este momento: {value} °C. El calor se acumula sobre las tierras áridas del lago Turkana y el desierto de Chalbi antes de extenderse por las llanuras del río Tana, lejos de las frescas Tierras Altas, y este ranking recoge las {count} ciudades más calurosas con actualización horaria.",
+    "leadEmpty": "¿El calor de Kenia se concentra en el extremo norte o en las llanuras orientales? En cuanto lleguen las mediciones, este ranking en directo ordenará Lodwar, Garissa, Wajir, Isiolo y Malindi por temperatura del aire."
+  },
   "heatwave-kuwait": {
     "title": "Ola de calor en Kuwait — Temperaturas en directo",
     "label": "Kuwait",
@@ -694,6 +822,22 @@
     "metaDesc": "Ranking de calor en directo de Kuwait: las ciudades más calurosas en el fondo del Golfo, entre las más cálidas del planeta, ordenadas por temperatura y actualizadas cada hora.",
     "leadCity": "{city} es hoy el punto más caluroso de Kuwait, con {value} °C. En el fondo del Golfo —donde los registros veraniegos figuran entre los más altos del planeta— esta clasificación en directo enumera las {count} ciudades más calurosas del país, actualizada cada hora.",
     "leadEmpty": "¿Con qué intensidad castiga el calor a Kuwait en este momento? En cuanto lleguen las lecturas, esta clasificación en directo ordenará por temperatura a la Ciudad de Kuwait, Al Ahmadi, Hawalli y más."
+  },
+  "heatwave-lebanon": {
+    "title": "Ola de calor en el Líbano — Ciudades más calurosas",
+    "label": "Líbano",
+    "metaTitle": "Ola de calor en el Líbano: temperaturas en directo",
+    "metaDesc": "Ranking de temperatura de las ciudades libanesas, del valle de la Becá y el corredor del Litani a las laderas occidentales del monte Líbano, actualizado hora a hora.",
+    "leadCity": "{city} marca ahora {value} °C, la cifra más alta de cualquier ciudad libanesa hoy. Encajado entre el monte Líbano y el Antilíbano, el valle de la Becá sube con fuerza durante la tarde y se enfría rápido en cuanto el sol lo abandona, mientras la costa se queda más templada y mucho más pegajosa. La lista completa llega a {count} ciudades y se reordena cada hora.",
+    "leadEmpty": "Entre la costa y la Becá, el Líbano tiene dos climas a la vez. Cuando lleguen las primeras mediciones, este ranking ordenará Zahlé, Baalbek, Hermel, Chtaura y Aley por temperatura del aire, de más caluroso a menos, y se rehará cada hora."
+  },
+  "heatwave-libya": {
+    "title": "Ola de calor en Libia — Temperaturas por ciudades",
+    "label": "Libia",
+    "metaTitle": "Ola de calor en Libia: la costa frente al Sahara profundo",
+    "metaDesc": "La ciudad más calurosa de Libia cambia con el viento: esta tabla horaria ordena las grandes ciudades por temperatura y muestra si el máximo de hoy está en el interior o en la costa.",
+    "leadCity": "Entre las mayores ciudades de Libia, la lectura más alta a esta hora es de {value} °C, en {city}. El interior sahariano del Fezán y la estrecha franja costera del golfo de Sirte pueden quedar muy lejos el uno del otro, y las {count} ciudades de aquí aparecen de más calurosa a menos, con actualización horaria.",
+    "leadEmpty": "Cuando el gibli sopla hacia el norte desde el Sahara, la costa puede calentarse más que el desierto que tiene detrás. Trípoli, Bengasi, Sebha, Misrata y Tobruk ocuparán su lugar en la tabla en cuanto lleguen las primeras temperaturas."
   },
   "heatwave-liechtenstein": {
     "title": "Ola de calor en Liechtenstein — Temperaturas en directo",
@@ -751,6 +895,14 @@
     "leadCity": "Del Atlántico a las cumbres del Atlas y de estas al sur sahariano: el punto más caluroso de Marruecos es {city}, con {value} °C. Esta clasificación en directo recopila las {count} ciudades más calurosas del país, actualizada cada hora.",
     "leadEmpty": "¿Dónde hace más calor en Marruecos, en la costa atlántica o en las llanuras presaharianas? Cuando lleguen los datos, este ranking ordenará por temperatura a Marrakech, Casablanca, Fez y otras."
   },
+  "heatwave-mozambique": {
+    "title": "Calor en Mozambique — Ranking de temperatura en directo",
+    "label": "Mozambique",
+    "metaTitle": "Calor en Mozambique: de Tete a la costa de Maputo",
+    "metaDesc": "Vista en directo de qué ciudades mozambiqueñas están más calurosas a esta hora, de las tierras altas de Niassa y la meseta de Nampula a la orilla del Índico, con actualización horaria.",
+    "leadCity": "Ordenadas por temperatura del aire, las principales ciudades de Mozambique sitúan a {city} en cabeza esta hora, con {value} °C. El calor más intenso suele formarse en el valle del Zambeze, aguas abajo de Cahora Bassa, y en las tierras bajas del Limpopo, en Gaza, lejos de la brisa del canal. Este ranking en directo abarca {count} ciudades y se reordena cada hora.",
+    "leadEmpty": "¿Es más agudo el calor mozambiqueño en el interior profundo o en la orilla del océano Índico? Cuando lleguen las primeras observaciones, este ranking colocará Tete, Nampula, Maputo, Matola y Xai-Xai por orden de temperatura."
+  },
   "heatwave-myanmar": {
     "title": "Ola de calor en Birmania — Temperaturas en directo",
     "label": "Birmania",
@@ -766,6 +918,14 @@
     "metaDesc": "Ranking de calor en directo para Namibia: las localidades más calurosas, desde la costa del desierto del Namib hasta el interior del Kalahari, ordenadas por temperatura y actualizadas cada hora.",
     "leadCity": "El lugar más caluroso de Namibia en este momento es {city}, con {value} °C. Entre el desierto del Namib, junto al Atlántico, y el interior del Kalahari, este ranking en directo recoge las {count} localidades más calurosas del país, con actualización horaria.",
     "leadEmpty": "¿Dónde hace más calor en Namibia ahora mismo, en la costa desértica o en el interior del Kalahari? En cuanto lleguen los datos, este ranking en directo ordenará por temperatura a Windhoek, Walvis Bay, Oshakati y muchas más."
+  },
+  "heatwave-nigeria": {
+    "title": "Ola de calor en Nigeria — Temperaturas en directo",
+    "label": "Nigeria",
+    "metaTitle": "Ola de calor en Nigeria: las ciudades más calurosas",
+    "metaDesc": "Ranking de calor en directo para Nigeria: qué gran ciudad es la más calurosa a esta hora, de las llanuras del Sokoto-Rima al valle del Benue, reordenado cada hora en punto.",
+    "leadCity": "El calor de Nigeria alcanza su máximo en {city}, con {value} °C. De las secas llanuras del Sokoto-Rima, en el extremo noroeste, al ancho valle del Benue, al este, esta tabla en directo ordena las {count} ciudades más calurosas del país por temperatura del aire y se actualiza cada hora.",
+    "leadEmpty": "¿Qué ciudad nigeriana registra la temperatura más alta a esta hora, el extremo noroeste o las tierras bajas de la confluencia? En cuanto lleguen las primeras mediciones, esta tabla ordenará Sokoto, Birnin Kebbi, Yola y Lokoja por temperatura del aire."
   },
   "heatwave-north-macedonia": {
     "title": "Ola de calor en Macedonia del Norte — Ranking en directo",
@@ -790,6 +950,14 @@
     "metaDesc": "Ranking de calor en directo para Pakistán: las ciudades más calurosas desde las llanuras de Sind hasta el sur del Punyab, ordenadas por temperatura y actualizadas cada hora.",
     "leadCity": "El lugar más caluroso de Pakistán en este momento es {city}, con {value} °C. Desde las llanuras de Sind —hogar de algunas de las mayores temperaturas de la Tierra— hasta el sur del Punyab, este ranking en directo enumera las {count} ciudades más calurosas del país, actualizado cada hora.",
     "leadEmpty": "¿Dónde hace más calor en Pakistán ahora mismo, en Sind o en el sur del Punyab? En cuanto lleguen las mediciones, este ranking en directo ordenará Jacobabad, Sibi, Multan, Karachi y más por temperatura."
+  },
+  "heatwave-paraguay": {
+    "title": "Ola de calor en Paraguay — Ranking de temperatura en directo",
+    "label": "Paraguay",
+    "metaTitle": "Ola de calor en Paraguay: qué ciudades están más calurosas",
+    "metaDesc": "Lectura en directo del calor paraguayo, del Chaco seco al valle del Paraná en el este, con todas las grandes ciudades ordenadas por temperatura y actualizadas cada hora.",
+    "leadCity": "El verano de Paraguay va de diciembre a febrero, y {city} registra ahora la temperatura más alta del país, {value} °C. El Chaco, al oeste del río Paraguay, se cuece más que el este húmedo, y un viento norte cálido y cargado de humedad eleva las cifras hasta que un frente frío lo corta. Cada hora trae un orden nuevo para las {count} ciudades.",
+    "leadEmpty": "¿Qué mitad del país está hoy más calurosa, el Chaco seco o el este húmedo? En cuanto lleguen las temperaturas, esta página enumerará Asunción, Filadelfia, Mariscal Estigarribia, Concepción y Encarnación, con la más calurosa arriba."
   },
   "heatwave-peru": {
     "title": "Ola de calor en Perú — Temperaturas en directo",
@@ -855,6 +1023,14 @@
     "leadCity": "El lugar más caluroso de Arabia Saudí en este momento es {city}, con {value} °C. Desde la costa del mar Rojo, cruzando el desierto arábigo hasta Riad, este ranking en vivo recoge las {count} ciudades más calurosas del reino, con refresco horario.",
     "leadEmpty": "¿Dónde hace más calor en Arabia Saudí, en la costa del mar Rojo o en el interior desértico? Cuando lleguen los datos, este ranking ordenará por temperatura a Riad, Yeda, La Meca y otras."
   },
+  "heatwave-senegal": {
+    "title": "Ola de calor en Senegal — Temperaturas en directo",
+    "label": "Senegal",
+    "metaTitle": "Ola de calor en Senegal: dónde más calor hace, hora a hora",
+    "metaDesc": "Para quien planee un día tierra adentro o junto al mar: tabla en directo de las mayores ciudades de Senegal ordenadas por temperatura del aire, actualizada cada hora.",
+    "leadCity": "{city} lidera el ranking de calor de Senegal con {value} °C. El calor más feroz se forma bien tierra adentro, sobre la sabana del Ferlo y el valle medio del río Senegal, mientras la fría corriente de Canarias mantiene la península de Cabo Verde unos grados por detrás. La tabla completa de {count} ciudades se reordena cada hora.",
+    "leadEmpty": "En Senegal el calor se instala tierra adentro, y esta página muestra exactamente dónde. En cuanto lleguen las primeras mediciones, ordenará Matam, Podor, Linguère, Tambacounda y Kaolack de más caluroso a menos y seguirá reordenándolos."
+  },
   "heatwave-serbia": {
     "title": "Ola de calor en Serbia — Temperaturas en directo",
     "label": "Serbia",
@@ -911,6 +1087,14 @@
     "leadCity": "El kachchan, un viento seco y cálido que baja de las tierras altas centrales hacia las tierras bajas del este, puede situar una localidad de esa zona por encima de toda la isla. En esta hora manda {city}, con {value} °C, por delante de la zona seca del norte y del interior de Hambantota; {count} ciudades, ordenadas de nuevo al comenzar cada hora.",
     "leadEmpty": "¿Qué está hoy más caluroso, la península de Jaffna o las llanuras en torno a Anuradhapura? Cuando lleguen las primeras temperaturas, este ranking en directo colocará Jaffna, Anuradhapura, Vavuniya, Trincomalee y Hambantota en orden, la más calurosa primero."
   },
+  "heatwave-sudan": {
+    "title": "Ola de calor en Sudán — Ranking de temperatura en directo",
+    "label": "Sudán",
+    "metaTitle": "Ola de calor en Sudán: las ciudades más calurosas primero",
+    "metaDesc": "Tabla de temperatura en directo de las principales ciudades de Sudán, pensada para las semanas más duras antes de las lluvias de verano y reordenada cada hora en punto.",
+    "leadCity": "{value} °C en {city}: ninguna temperatura es más alta en Sudán a esta hora. El calor más castigador se concentra sobre el desierto de Nubia y las llanuras de la Butana en las semanas previas al avance de las lluvias hacia el norte, mientras la costa del mar Rojo cambia el calor seco por una humedad agobiante. El ranking abarca {count} ciudades y se actualiza cada hora.",
+    "leadEmpty": "¿Hoy es más caluroso el norte desértico o las llanuras del este? La tabla se completa en cuanto lleguen las observaciones y colocará Dongola, Atbara, Kassala, Wad Madani y El Obeid por orden de temperatura."
+  },
   "heatwave-switzerland": {
     "title": "Ola de calor en Suiza — Temperaturas en directo",
     "label": "Suiza",
@@ -919,6 +1103,14 @@
     "leadCity": "El lugar más caluroso de Suiza en estos momentos es {city}, con {value} °C. Del soleado Tesino, al sur de los Alpes, a los valles del Ródano y del Rin, este ranking en vivo lista las {count} ciudades más calurosas del país, actualizado cada hora.",
     "leadEmpty": "¿Dónde hace más calor en Suiza, en el Tesino al sur de los Alpes o en el valle del Ródano? En cuanto lleguen las lecturas, esta clasificación ordenará por temperatura a Ginebra, Zúrich, Basilea, Lugano y más."
   },
+  "heatwave-syria": {
+    "title": "Ola de calor en Siria — Ranking de temperatura en directo",
+    "label": "Siria",
+    "metaTitle": "Ola de calor en Siria: la estepa frente al aire costero",
+    "metaDesc": "Ranking de temperatura en directo para Siria: dónde están los extremos del día, del valle del Éufrates y la estepa de la Badia a las laderas más frescas sobre la costa.",
+    "leadCity": "De las {count} ciudades sirias de esta lista, {city} ocupa el primer puesto con {value} °C. Las tierras bajas y secas del Éufrates y la estepa abierta de la Badia suelen quedarse con los extremos del día, mientras la cordillera costera se mantiene más templada, y el orden de aquí cambia hora a hora.",
+    "leadEmpty": "El calor de Siria se parte en el Yebel Ansariya: aire marino a un lado, estepa al otro. Nada puede ordenarse hasta que lleguen las primeras observaciones; después, Damasco, Alepo, Homs, Deir ez-Zor y Latakia se colocarán por temperatura."
+  },
   "heatwave-taiwan": {
     "title": "Calor extremo en Taiwán — Ranking de ciudades en directo",
     "label": "Taiwán",
@@ -926,6 +1118,14 @@
     "metaDesc": "Ranking de temperaturas en directo para Taiwán, del calor atrapado en la cuenca de Taipéi a los vientos föhn que bajan por el sotavento de la Cordillera Central.",
     "leadCity": "Con {value} °C, {city} es la ciudad más calurosa de Taiwán en esta hora. El calor se instala en la cuenca de Taipéi sin salida posible, mientras los vientos föhn que resbalan por la Cordillera Central pueden elevar todavía más la costa este, en torno a Taitung; las {count} ciudades más cálidas se reordenan hora a hora.",
     "leadEmpty": "¿El calor de Taiwán alcanza su máximo en la cuenca de Taipéi o en la resguardada costa este? En cuanto lleguen las observaciones, este ranking en directo ordenará por temperatura del aire Taipéi, Nuevo Taipéi, Taoyuan, Taitung y más."
+  },
+  "heatwave-tanzania": {
+    "title": "Ola de calor en Tanzania — Temperaturas en directo",
+    "label": "Tanzania",
+    "metaTitle": "Las ciudades más calurosas de Tanzania en directo",
+    "metaDesc": "Ranking de temperatura en directo de las mayores ciudades de Tanzania: dónde aprieta más el calor, de la estepa masái a las tierras bajas del Rufiji, actualizado cada hora.",
+    "leadCity": "En ningún punto de Tanzania hace más calor que en {city} en este momento, con {value} °C. De la húmeda costa suajili, donde el monzón kaskazi retiene el bochorno, a la meseta seca de Dodoma y Singida y a la orilla baja del lago Tanganica, este ranking en directo sigue las {count} ciudades más calurosas del país hora a hora.",
+    "leadEmpty": "¿Muerde más el calor en la costa de Tanzania o en la meseta central? En cuanto lleguen las primeras mediciones, este ranking ordenará Dar es Salaam, Dodoma, Tabora, Kigoma y Mtwara por temperatura del aire."
   },
   "heatwave-thailand": {
     "title": "Ola de calor en Tailandia — Temperaturas en directo",
@@ -975,6 +1175,14 @@
     "leadCity": "{city} encabeza el ranking de calor de Ucrania con {value} °C. La estepa meridional entre el bajo Dniéper y el mar Negro se caldea antes que ninguna otra zona, y el seco sujovéi que sopla desde las llanuras puede empujar los termómetros aún más arriba; esta lista en directo recoge las {count} ciudades más calurosas del país, reordenada cada hora.",
     "leadEmpty": "El calor ucraniano se instala en la estepa del sur mucho antes de alcanzar los bosques del norte. Con las primeras mediciones, la lista de abajo situará por temperatura a Jersón, Mikolaiv, Odesa y Zaporiyia."
   },
+  "heatwave-uruguay": {
+    "title": "Ola de calor en Uruguay — Ranking de ciudades en directo",
+    "label": "Uruguay",
+    "metaTitle": "Ola de calor en Uruguay: temperaturas, la más alta primero",
+    "metaDesc": "Pensado para quien sigue el calor del verano uruguayo: las principales ciudades del país ordenadas por temperatura actual, con una nueva clasificación cada hora.",
+    "leadCity": "Salto y Paysandú, en el litoral del río Uruguay, suelen concentrar el aire más caliente del verano austral, y esta hora {city} va primera con {value} °C. Allí el calor aguanta hasta que un pampero empuja desde el suroeste. La lista llega a {count} ciudades y se rehace cada hora.",
+    "leadEmpty": "El verano de Uruguay va de diciembre a febrero, y el calor se acumula en el interior más que en la costa. En cuanto lleguen las primeras temperaturas, Artigas, Rivera, Tacuarembó, Durazno y Montevideo aparecerán de más caluroso a menos."
+  },
   "heatwave-usa": {
     "title": "Ola de calor en EE. UU. — Temperaturas en directo",
     "label": "Estados Unidos",
@@ -991,6 +1199,14 @@
     "leadCity": "De las {count} ciudades de esta clasificación, la más calurosa ahora mismo es {city}, donde el aire marca {value} °C. Entre los arenales del Kizilkum, el bajo Amu Daria y el valle de Ferganá, cercado por montañas, el seco verano continental separa mucho los valores de unas zonas a otras. Las mediciones de cada hora vuelven a barajar la lista entera.",
     "leadEmpty": "Arena del Kizilkum, el bajo Amu Daria a la altura de Nukus, el valle de Ferganá cercado por montañas: ¿cuál de ellos está más caluroso en este momento? Desde las primeras mediciones, esta tabla ordenará Taskent, Samarcanda, Bujará, Namangán y Nukus, de mayor a menor calor."
   },
+  "heatwave-venezuela": {
+    "title": "Ola de calor en Venezuela — Ranking de calor en directo",
+    "label": "Venezuela",
+    "metaTitle": "Ola de calor en Venezuela: dónde el aire está más caliente",
+    "metaDesc": "Para quien sigue el calor de la estación seca en Venezuela: las principales ciudades ordenadas por temperatura en directo, de más caluroso a menos y actualizadas cada hora.",
+    "leadCity": "{city} se sitúa en lo alto del ranking de calor de Venezuela, con {value} °C. El calor se estanca en la cuenca del lago de Maracaibo, cerrada por la sierra de Perijá, y se extiende hacia el este por los llanos, camino del Orinoco. Este ranking en directo recoge las {count} ciudades más calurosas y se actualiza cada hora.",
+    "leadEmpty": "La estación seca de Venezuela va de diciembre a abril bajo los vientos alisios, y es entonces cuando las tierras bajas se cuecen con más fuerza. En cuanto lleguen las mediciones, Maracaibo, Barquisimeto, Barinas, Maturín y Ciudad Guayana aparecerán de más caluroso a menos."
+  },
   "heatwave-vietnam": {
     "title": "Ola de calor en Vietnam — Temperaturas en directo",
     "label": "Vietnam",
@@ -998,6 +1214,14 @@
     "metaDesc": "Ranking de calor en directo de Vietnam: qué ciudades se calientan más cuando el gió Lào alcanza las provincias del centro-norte y el delta del río Rojo, cada hora.",
     "leadCity": "El gió Lào llega primero a las provincias del centro-norte —un viento laosiano que cruza las montañas despojado ya de su lluvia— y desde ahí el calor empuja hacia el norte, al delta del río Rojo. {city} se lleva la peor parte con {value} °C, en cabeza de las {count} ciudades más calurosas del país, un orden que cambia con cada medición horaria.",
     "leadEmpty": "El delta del río Rojo y la costa del centro-norte rara vez alcanzan su máximo a la vez. En cuanto lleguen las primeras temperaturas, este ranking en directo ordenará Hanói, Haiphong, Thanh Hoa, Vinh y más, empezando por la ciudad más calurosa."
+  },
+  "heatwave-zambia": {
+    "title": "Ola de calor en Zambia — Ranking de calor en directo",
+    "label": "Zambia",
+    "metaTitle": "Ola de calor en Zambia: dónde arde más la meseta",
+    "metaDesc": "La meseta alta frente a los valles bajos del Zambeze y el Luangwa: ranking de temperatura en directo con todas las grandes ciudades de Zambia reordenadas por calor cada hora.",
+    "leadCity": "Del fondo del valle del Luangwa a la meseta del Copperbelt, en Zambia es la altitud la que ordena casi todo, y a esta hora {city} va en cabeza con {value} °C. Le siguen {count} ciudades, clasificadas por la temperatura registrada ahora mismo, con el listado rehecho cada hora.",
+    "leadEmpty": "Octubre es el mes caluroso de Zambia, la larga espera antes de que rompan las lluvias. Lusaka, Livingstone, Mongu, Chipata y Kasama se ordenarán de más caluroso a menos en cuanto haya mediciones con las que trabajar."
   },
   "heatwave-zimbabwe": {
     "title": "Ola de calor en Zimbabue — Temperaturas en directo",
@@ -1023,6 +1247,62 @@
     "leadCity": "La lluvia más intensa de Brasil en este momento se registra en {city}, con {value} mm en la ventana de previsión inmediata. Desde la cuenca amazónica hasta la anegada costa sur, este ranking en directo recoge las {count} ciudades más lluviosas del país, con actualización horaria.",
     "leadEmpty": "¿Dónde llueve con más fuerza en Brasil ahora mismo, en la Amazonía o en la costa sur? En cuanto lleguen los datos, este ranking en directo ordenará por precipitación a Belém, Manaos, Río de Janeiro, Blumenau y muchas más."
   },
+  "heavy-rain-cameroon": {
+    "title": "Aguaceros en Camerún — Ranking de lluvia en directo",
+    "label": "Camerún",
+    "metaTitle": "Las ciudades más lluviosas de Camerún, en directo",
+    "metaDesc": "Ranking de lluvia en directo para Camerún: el cinturón forestal del sur, las tierras altas bamileke y el Sahel del extremo norte en torno a Maroua, con actualización cada hora.",
+    "leadCity": "La lluvia se acumula sobre {city} más deprisa que en ningún otro punto de Camerún, con {value} mm previstos para las próximas dos horas. El aire monzónico del golfo de Guinea amontona la lluvia contra la vertiente marítima del monte Camerún, mientras las tormentas recorren la meseta de Adamaua y el valle del Benue. Las {count} ciudades de aquí se reordenan cada hora.",
+    "leadEmpty": "¿Dónde llueve con más fuerza en Camerún a esta hora? En cuanto la previsión inmediata tenga cifras, esta página ordenará Duala, Kribi, Bamenda, Yaundé y Ngaoundéré por los milímetros que vienen."
+  },
+  "heavy-rain-colombia": {
+    "title": "Lluvias intensas en Colombia — Previsión en directo",
+    "label": "Colombia",
+    "metaTitle": "Lluvias intensas en Colombia: dónde descarga más fuerte",
+    "metaDesc": "La lluvia en las mayores ciudades de Colombia, ordenadas de más lluviosa a menos para las horas próximas: una lectura rápida de dónde caen los aguaceros, con actualización horaria.",
+    "leadCity": "El aguacero más fuerte de Colombia cae ahora mismo sobre {city}, donde se prevén {value} mm para las próximas dos horas. Entre el Chocó, donde Quibdó figura entre los lugares habitados más lluviosos del planeta, y los valles del interior alimentados por las tormentas, este ranking en directo enumera las {count} ciudades más lluviosas del país, actualizado cada hora.",
+    "leadEmpty": "En Colombia la lluvia llega en dos temporadas húmedas, a uno y otro lado del paso de la Zona de Convergencia Intertropical. Este ranking en directo ordenará Quibdó, Buenaventura, Cali, Medellín y Villavicencio por la lluvia que espera la previsión inmediata."
+  },
+  "heavy-rain-costa-rica": {
+    "title": "Lluvias intensas en Costa Rica — Ranking en directo",
+    "label": "Costa Rica",
+    "metaTitle": "Lluvias en Costa Rica: las ciudades más lluviosas en directo",
+    "metaDesc": "La ciudad costarricense que espera más lluvia en las dos horas próximas encabeza esta lista, con el resto del ranking detrás y un orden nuevo cada hora.",
+    "leadCity": "{value} mm de lluvia se dirigen a {city} antes de que pasen dos horas, la cifra más alta de Costa Rica. Los aguaceros más fuertes caen en el Pacífico sur, en torno a la península de Osa y el golfo Dulce, donde un temporal puede durar días, mientras el Valle Central se resguarda al abrigo de Talamanca. La tabla de {count} ciudades se reordena una vez por hora.",
+    "leadEmpty": "Costa Rica concentra dos regímenes de lluvia en unos pocos cientos de kilómetros de montaña, y por eso San José, Alajuela, Heredia, Puntarenas y Pérez Zeledón pueden acabar aquí en casi cualquier orden. La tabla arranca en cuanto lo hacen los datos."
+  },
+  "heavy-rain-ecuador": {
+    "title": "Lluvias intensas en Ecuador — Previsión inmediata",
+    "label": "Ecuador",
+    "metaTitle": "Lluvias en Ecuador: las ciudades más lluviosas ahora",
+    "metaDesc": "Ranking de lluvia en directo para Ecuador: qué ciudades reciben los aguaceros más fuertes en este momento, de la llanura del Guayas al Oriente, con actualización cada hora.",
+    "leadCity": "Con {value} mm en la ventana de previsión inmediata, {city} recibe la lluvia más intensa de Ecuador. La llanura costera tiene sus meses húmedos a uno y otro lado del cambio de año, mientras que la vertiente amazónica del Oriente se mantiene mojada todo el año, así que rara vez se empapan las dos a la vez. Las {count} ciudades más lluviosas se reordenan cada hora.",
+    "leadEmpty": "¿Costa o Amazonía, dónde llueve con más fuerza? En cuanto se complete la previsión inmediata, esta página ordenará Guayaquil, Esmeraldas, Santo Domingo, Machala, Nueva Loja y más ciudades por la lluvia que se espera."
+  },
+  "heavy-rain-ethiopia": {
+    "title": "Lluvias intensas en Etiopía — Previsión inmediata",
+    "label": "Etiopía",
+    "metaTitle": "Lluvias en Etiopía: los aguaceros del kiremt, ciudad a ciudad",
+    "metaDesc": "La lluvia de Etiopía en una lista en directo: qué ciudades reciben los chubascos más fuertes de las próximas dos horas, en las tierras altas y en las bajas, actualizada cada hora.",
+    "leadCity": "Las grandes lluvias aprietan sobre todo en {city} a esta hora, con {value} mm en la ventana de previsión inmediata. El kiremt de junio a septiembre hace la mayor parte del trabajo: amontona nubes contra los montes Choke y el cañón del Nilo Azul antes de derramarse hacia los lagos del valle del Rift. La lista de {count} ciudades se rehace cada hora.",
+    "leadEmpty": "¿Los chubascos más fuertes de Etiopía caen sobre la cuenca del lago Tana o más al sur, valle abajo? Cuando se actualice la previsión inmediata, este ranking ordenará Adís Abeba, Bahir Dar, Gondar, Jimma y Hawassa por precipitación."
+  },
+  "heavy-rain-guatemala": {
+    "title": "Lluvias intensas en Guatemala — Ranking de lluvia en directo",
+    "label": "Guatemala",
+    "metaTitle": "Lluvias en Guatemala: las próximas horas, ordenadas",
+    "metaDesc": "Para quien va a salir en un rato: las ciudades guatemaltecas ordenadas por la lluvia que espera la previsión inmediata, la más lluviosa arriba y reordenadas cada hora.",
+    "leadCity": "La previsión inmediata sitúa {value} mm sobre {city}, más que en ningún otro punto de Guatemala. Entre mayo y octubre la estación lluviosa carga la boca costa del Pacífico por encima de Escuintla y la vertiente caribeña detrás de Izabal, mientras las tormentas de la tarde se amontonan a lo largo de la Sierra Madre. {count} ciudades, y el ranking se rehace cada hora.",
+    "leadEmpty": "Las lluvias de Guatemala van de mayo a octubre, con la pausa de la canícula a mitad de temporada. En cuanto se complete la previsión inmediata, Ciudad de Guatemala, Mixco, Quetzaltenango, Cobán y Puerto Barrios se ordenarán por los milímetros que se esperan."
+  },
+  "heavy-rain-honduras": {
+    "title": "Lluvias intensas en Honduras — Ranking de lluvia en directo",
+    "label": "Honduras",
+    "metaTitle": "Lluvia en Honduras: ranking en directo de lo más lluvioso",
+    "metaDesc": "Honduras ciudad a ciudad según llega cada previsión inmediata: qué lugares se están empapando, cuáles siguen secos y por cuánto, con reordenación horaria.",
+    "leadCity": "El mayor acumulado previsto en Honduras corresponde a {city}, donde se esperan {value} mm en menos de dos horas. La lluvia se queda en la vertiente caribeña —el valle de Sula que inundó el Mitch en 1998 y el valle del Aguán, detrás—, donde los nortes del invierno la mantienen mucho después de que noviembre cierre la temporada de huracanes. {count} ciudades que cambian de puesto de hora en hora.",
+    "leadEmpty": "Roatán y las Islas de la Bahía reciben la misma humedad caribeña que la costa continental, mientras Tegucigalpa se sitúa en alto, en una cuenca de montaña. Las primeras cifras ordenarán San Pedro Sula, La Ceiba, El Progreso, Choluteca y la capital por precipitación."
+  },
   "heavy-rain-india": {
     "title": "Lluvias intensas en la India — Seguimiento en directo",
     "label": "India",
@@ -1047,6 +1327,14 @@
     "leadCity": "La lluvia más intensa de Japón en este momento se registra en {city}, con {value} mm en la ventana de previsión inmediata. Mientras el frente lluvioso baiu y los tifones de paso anegan el archipiélago, este ranking en directo recoge las {count} ciudades más lluviosas del país, con actualización horaria.",
     "leadEmpty": "¿Dónde llueve con más fuerza en Japón ahora mismo, en Kyushu o en la costa del Pacífico? En cuanto lleguen los datos, este ranking en directo ordenará por precipitación a Tokio, Osaka, Fukuoka, Kagoshima y muchas más."
   },
+  "heavy-rain-kenya": {
+    "title": "Lluvias intensas en Kenia — Precipitación en directo",
+    "label": "Kenia",
+    "metaTitle": "Lluvias intensas en Kenia: las ciudades más lluviosas",
+    "metaDesc": "Comprueba qué ciudades de Kenia van a recibir lluvia en las próximas dos horas, de los aguaceros de las tierras altas a los chubascos de la franja costera, reordenadas cada hora.",
+    "leadCity": "La lluvia de Kenia descarga con más fuerza en {city} a esta hora, con {value} mm previstos en la ventana de previsión inmediata. Ya sean las lluvias largas de marzo a mayo o las cortas de octubre a diciembre las que trabajan, aquí se ordenan {count} ciudades, desde las estribaciones del monte Kenia hasta el océano Índico, y el orden se rehace cada hora.",
+    "leadEmpty": "¿Qué ciudad keniana está bajo el aguacero más fuerte, la orilla del lago en el oeste o las laderas al pie de los montes Aberdare? En cuanto llegue la previsión inmediata, este ranking ordenará Nairobi, Kisumu, Eldoret, Nakuru y Mombasa por precipitación."
+  },
   "heavy-rain-malaysia": {
     "title": "Lluvias intensas en Malasia — Ranking de precipitación",
     "label": "Malasia",
@@ -1054,6 +1342,30 @@
     "metaDesc": "Ranking de lluvia en directo para Malasia, para quien sigue los aguaceros del tengkujuh en la costa este o las tormentas de tarde en Sarawak, reordenado cada hora.",
     "leadCity": "Ninguna ciudad de Malasia acumula ahora más lluvia que {city}, con {value} mm previstos en la ventana de previsión inmediata. De la costa de Kelantan, bajo el monzón del nordeste, a los pueblos fluviales de Sarawak, este ranking en directo ordena las {count} ciudades más lluviosas del país, actualizado cada hora.",
     "leadEmpty": "¿Qué lado del país recibe la lluvia en este momento, la costa este empapada por el tengkujuh o la orilla lejana del mar de China Meridional? En cuanto lleguen los datos, esta clasificación ordenará Kuantan, Kota Bharu, Kuching, Sandakan y más por precipitación."
+  },
+  "heavy-rain-mozambique": {
+    "title": "Lluvia en Mozambique — Previsión inmediata en directo",
+    "label": "Mozambique",
+    "metaTitle": "Lluvia en Mozambique: previsión en directo por ciudades",
+    "metaDesc": "Previsión inmediata de lluvia para las mayores ciudades de Mozambique, siguiendo las tormentas del Rovuma en el norte al valle del Save en el sur, con datos nuevos cada hora.",
+    "leadCity": "La lluvia más intensa de Mozambique cae sobre {city}, con {value} mm previstos en la ventana de previsión inmediata. La lluvia llega a la costa desde el canal de Mozambique, donde la temporada de ciclones va aproximadamente de noviembre a abril, y se adentra después sobre el delta del Zambeze y la llanura aluvial del Púnguè. Se ordenan {count} ciudades, con nueva clasificación cada hora.",
+    "leadEmpty": "¿Cuánta lluvia se dirige a la costa del canal de Mozambique en las próximas dos horas? En cuanto se complete la previsión inmediata, esta página en directo ordenará Beira, Quelimane, Nacala, Pemba e Inhambane por precipitación esperada."
+  },
+  "heavy-rain-nigeria": {
+    "title": "Lluvias intensas en Nigeria — Ranking en directo",
+    "label": "Nigeria",
+    "metaTitle": "Lluvias intensas en Nigeria: dónde descarga con más fuerza",
+    "metaDesc": "Ranking de lluvia por previsión inmediata para Nigeria: las ciudades que esperan las precipitaciones más fuertes en las próximas horas durante el monzón, actualizado cada hora.",
+    "leadCity": "En las próximas dos horas la lluvia más intensa de Nigeria se espera en {city}, con {value} mm. La humedad que entra desde la bahía de Bonny mantiene el delta del Níger y la cuenca del río Cross como las zonas más lluviosas durante los meses del monzón. Este ranking en directo ordena {count} ciudades por la lluvia pendiente y se actualiza cada hora.",
+    "leadEmpty": "La lluvia más fuerte de Nigeria en las próximas dos horas puede caer en cualquier punto, de los esteros costeros a las tierras altas de Mambilla. Cuando se actualice la previsión inmediata, este ranking enumerará Port Harcourt, Warri, Calabar y Uyo por precipitación esperada."
+  },
+  "heavy-rain-panama": {
+    "title": "Lluvias intensas en Panamá — Seguimiento en directo",
+    "label": "Panamá",
+    "metaTitle": "Lluvia en Panamá: dónde caen ahora los mayores aguaceros",
+    "metaDesc": "Una mirada a corto plazo a qué ciudades panameñas están bajo la lluvia más fuerte en las horas próximas, no al panorama estacional, con el orden revisado cada hora.",
+    "leadCity": "La cifra más alta del tablero de Panamá corresponde a {city}, con {value} mm en las dos horas que cubre la previsión inmediata. La lluvia sobre la cuenca del Chagres hace algo más que mojar las calles: llena el lago Gatún, y de esa agua viven las esclusas del Canal. La estación lluviosa va de mayo a mediados de diciembre. {count} ciudades, y el orden cambia con la hora.",
+    "leadEmpty": "La vertiente caribeña de Panamá apenas conoce estación seca, mientras que las llanuras del Pacífico tienen una bien marcada a partir de enero. Colón, Changuinola, David, Santiago y La Chorrera ocuparán su lugar en el ranking en cuanto entren los primeros milímetros."
   },
   "heavy-rain-philippines": {
     "title": "Lluvias intensas en Filipinas — Seguimiento en directo",
@@ -1086,6 +1398,22 @@
     "metaDesc": "Previsión inmediata de lluvia para las mayores ciudades de Taiwán, con las lluvias de las ciruelas, los tifones de verano y el monzón del nordeste, cada hora.",
     "leadCity": "La lluvia más intensa de Taiwán está sobre {city}, con {value} mm previstos en la ventana de previsión inmediata. Ya venga de las lluvias de las ciruelas de principios de verano, de un tifón de paso o del monzón del nordeste que amontona nubes contra las montañas tras la llanura de Lanyang, las {count} ciudades más lluviosas se actualizan a cada hora.",
     "leadEmpty": "Keelung y la llanura de Lanyang reciben el tiempo más húmedo de la isla con más frecuencia que ningún otro lugar. En cuanto haya datos de previsión inmediata, este tablero ordenará Keelung, Yilan, Hualien, Pingtung y más según la lluvia esperada."
+  },
+  "heavy-rain-tanzania": {
+    "title": "Lluvias intensas en Tanzania — Ranking en directo",
+    "label": "Tanzania",
+    "metaTitle": "Lluvias vuli y masika en Tanzania: previsión horaria",
+    "metaDesc": "Previsión inmediata de lluvia para Tanzania: qué grandes ciudades esperan las precipitaciones más fuertes, en las lluvias cortas vuli o en plena estación húmeda, actualizada cada hora.",
+    "leadCity": "Encabeza la tabla de lluvia de Tanzania esta hora {city}, con {value} mm previstos para las próximas dos horas. Las tormentas se forman sobre la cuenca del lago Victoria durante las lluvias masika, se enganchan a los montes Uluguru y vuelven a agruparse en las Tierras Altas del Sur; se enumeran {count} ciudades y el orden se rehace cada hora.",
+    "leadEmpty": "¿Qué ciudad tanzana está a punto de recibir el chubasco más fuerte? En cuanto la previsión inmediata tenga cifras, esta página ordenará Mwanza, Bukoba, Morogoro, Mbeya y Arusha por la lluvia prevista para las próximas dos horas."
+  },
+  "heavy-rain-uganda": {
+    "title": "Lluvias intensas en Uganda — Seguimiento en directo",
+    "label": "Uganda",
+    "metaTitle": "Lluvias en Uganda: las ciudades más lluviosas del lago",
+    "metaDesc": "Ranking de lluvia para Uganda en sus dos estaciones húmedas, de marzo a mayo y de septiembre a noviembre: qué ciudades están bajo la próxima tormenta, con nuevo orden cada hora.",
+    "leadCity": "Las tormentas nocturnas del lago Victoria tocan tierra después del amanecer y a esta hora colocan a {city} al frente de la lista de lluvia de Uganda, con {value} mm en la ventana de previsión inmediata. Las laderas del Rwenzori y el monte Elgon exprimen sus propios chubascos durante las dos estaciones lluviosas, y las {count} ciudades de aquí se actualizan una vez por hora.",
+    "leadEmpty": "La lluvia de Uganda llega en dos estaciones, aproximadamente de marzo a mayo y de nuevo de septiembre a noviembre, mientras el norte de Karamoja se seca a partir de diciembre. Los primeros valores de la previsión inmediata ordenarán Kampala, Entebbe, Jinja, Mbale y Gulu por precipitación."
   },
   "heavy-rain-uk": {
     "title": "Lluvias intensas en el Reino Unido — Seguimiento en directo",
@@ -1126,6 +1454,14 @@
     "metaDesc": "Ranking de bochorno en directo para Japón: dónde resulta más sofocante el aire ahora mismo, según el punto de rocío, actualizado cada hora.",
     "leadCity": "El lugar más bochornoso de Japón en este momento es {city}, con un punto de rocío de {value} °C. Durante el pegajoso verano japonés, este ranking en directo enumera las {count} ciudades donde el aire resulta más sofocante, actualizado cada hora.",
     "leadEmpty": "¿Dónde hay más bochorno en Japón ahora mismo, en la llanura de Kanto o en el oeste? En cuanto lleguen las mediciones, este ranking en directo ordenará Tokio, Osaka, Nagoya, Fukuoka y más por punto de rocío."
+  },
+  "mugginess-panama": {
+    "title": "Bochorno en Panamá — Ranking de punto de rocío en directo",
+    "label": "Panamá",
+    "metaTitle": "Punto de rocío en Panamá: dónde pesa más el aire",
+    "metaDesc": "Ranking de punto de rocío en directo para Panamá: dónde resulta más agobiante el aire ahora mismo, de la orilla del golfo de Panamá a las tierras bajas de Azuero, cada hora.",
+    "leadCity": "El aire de Panamá pesa más en {city}, con un punto de rocío de {value} °C. El punto de rocío mide la humedad que el aire contiene de verdad —esa sensación pegajosa que la humedad relativa esconde— y solo afloja cuando los alisios de la estación seca barren el Arco Seco. Este ranking recoge las {count} ciudades más bochornosas, actualizado cada hora.",
+    "leadEmpty": "¿Qué costa se siente más pesada, la orilla del golfo de Panamá o las tierras bajas y más secas de Azuero? En cuanto lleguen las mediciones, este ranking ordenará Ciudad de Panamá, Chitré, Las Tablas, Aguadulce y Penonomé por punto de rocío."
   },
   "mugginess-singapore": {
     "title": "Bochorno en Singapur — Punto de rocío en directo",
@@ -1254,6 +1590,14 @@
     "metaDesc": "Ranking de temperatura del mar en directo para Italia: dónde el agua de baño está más cálida ahora mismo, desde el Adriático hasta Sicilia y Cerdeña, actualizado cada hora.",
     "leadCity": "El agua de baño más cálida de Italia en este momento está en {city}, a {value}°C. Desde el Adriático hasta las costas de Sicilia y Cerdeña, este ranking en directo enumera los {count} puntos costeros con el mar más cálido, actualizado cada hora.",
     "leadEmpty": "¿Dónde está más cálido el mar en Italia ahora mismo, en el Adriático o en torno a las islas? En cuanto lleguen las mediciones, este ranking en directo ordenará Nápoles, Palermo, Bari, Cagliari y más por temperatura del mar."
+  },
+  "sea-temperature-lebanon": {
+    "title": "Temperatura del mar en el Líbano — Ranking en directo",
+    "label": "Líbano",
+    "metaTitle": "Temperatura del mar en el Líbano: el agua más cálida",
+    "metaDesc": "Temperaturas del agua de baño en la costa mediterránea del Líbano, ordenadas de más cálida a menos para los bañistas de Trípoli a Tiro, y actualizadas cada hora.",
+    "leadCity": "El agua de baño más cálida del Líbano está frente a {city}, a {value} °C. Es la cuenca levantina, el extremo oriental del Mediterráneo, donde el mar se calienta despacio durante la primavera y luego conserva ese calor hasta bien entrado el otoño. Temperatura superficial del mar en {count} localidades costeras, con un orden nuevo cada hora.",
+    "leadEmpty": "Las condiciones para el baño cambian a medida que se baja por la carretera de la costa, de norte a sur. En cuanto lleguen las mediciones de la superficie del mar, esta página ordenará Batrún, Biblos, Jounieh, Damur y Sidón por temperatura del agua, de más cálida a menos, con revisión cada hora."
   },
   "sea-temperature-spain": {
     "title": "Temperatura del mar en España — Ranking en directo",
@@ -1391,6 +1735,14 @@
     "leadCity": "Ordenadas por velocidad del viento, las {count} ciudades de Bélgica empiezan por {city}, con {value} km/h. Los golpes más duros llegan con las borrascas que se deslizan por el sur del mar del Norte; el viento remonta después tierra adentro por el Escalda, y la desnuda meseta de las Altas Fagnes no tiene con qué pararlo. Cada hora se vuelve a construir la lista.",
     "leadEmpty": "Este ranking espera las primeras mediciones de viento. Cuando lleguen, Ostende, Brujas, Gante y Bruselas ocuparán su lugar por velocidad, con la expuesta costa del mar del Norte normalmente por delante del interior resguardado."
   },
+  "storm-cuba": {
+    "title": "Tormentas en Cuba — Seguimiento del viento en directo",
+    "label": "Cuba",
+    "metaTitle": "Tormentas en Cuba: velocidad del viento ciudad a ciudad",
+    "metaDesc": "Velocidad del viento actual en cada gran ciudad cubana, de mayor a menor, de los cayos del norte al paso de los Vientos, con el ranking rehecho cada hora.",
+    "leadCity": "Cada cifra de aquí es una velocidad del viento medida, no un aviso: {city} encabeza con {value} km/h. En una isla larga y estrecha las dos costas notan los alisios del este, aunque la Sierra Maestra resguarda el litoral del sureste mientras el cabo de San Antonio queda abierto al Golfo. Las {count} ciudades más ventosas se reordenan una vez por hora.",
+    "leadEmpty": "De junio a noviembre son los trópicos los que mueven el viento en Cuba; en invierno son los nortes, los frentes fríos que llegan desde el noroeste. Según entren las mediciones, este tablero en directo ordenará Santiago de Cuba, Pinar del Río, Cienfuegos y Matanzas por velocidad del viento."
+  },
   "storm-czechia": {
     "title": "Tormentas en Chequia — Ranking de viento en directo",
     "label": "Chequia",
@@ -1398,6 +1750,14 @@
     "metaDesc": "Viento en directo en Chequia: las borrascas atlánticas entran sobre la Selva de Bohemia y los Montes de los Gigantes, y las velocidades urbanas se recalculan cada hora.",
     "leadCity": "El viento sopla ahora con más fuerza en {city}: {value} km/h. Los terrenos expuestos son los primeros en notarlo: el reborde de los Montes Metálicos sobre la cuenca del norte de Bohemia, las crestas de los Jeseníky y las llanuras abiertas que quedan entre unos y otras. Estas son las {count} ciudades más ventosas; el orden cambia con cada actualización horaria.",
     "leadEmpty": "Las velocidades del viento aún no han llegado. Cuando lo hagan, Praga, Pilsen, Ústí nad Labem, Liberec y Hradec Králové quedarán ordenadas de mayor a menor viento, con las poblaciones de cresta normalmente bien arriba."
+  },
+  "storm-dominican-republic": {
+    "title": "Tormentas en República Dominicana — Viento en directo",
+    "label": "República Dominicana",
+    "metaTitle": "Viento en República Dominicana: dónde sopla más fuerte",
+    "metaDesc": "Ranking de viento en directo para República Dominicana: una lectura directa de con qué fuerza sopla en cada ciudad, de mayor a menor y rehecha cada hora.",
+    "leadCity": "Ahora mismo la ciudad más ventosa de República Dominicana es {city}, con {value} km/h. La temporada de huracanes va de junio a noviembre y, en invierno, los frentes fríos alcanzan la costa norte, mientras la cordillera Central rompe el flujo en el interior. Debajo aparecen las {count} ciudades más ventosas, con una nueva clasificación cada hora.",
+    "leadEmpty": "El viento de República Dominicana viene sobre todo del este, del Atlántico a uno y otro lado de la península de Samaná. En cuanto lleguen las mediciones, esta página colocará Santo Domingo, Puerto Plata, La Romana e Higüey por velocidad del viento."
   },
   "storm-france": {
     "title": "Tormentas en Francia — Viento y lluvia en directo",
@@ -1446,6 +1806,14 @@
     "metaDesc": "Ranking de viento en directo para Italia: las ciudades más ventosas desde la costa de Liguria hasta el sur, mientras soplan la tramontana y el libeccio, actualizado cada hora.",
     "leadCity": "El lugar más ventoso de Italia en este momento es {city}, con {value} km/h. Mientras la tramontana y el libeccio barren desde la costa de Liguria hasta el sur, este ranking en directo enumera las {count} ciudades más ventosas del país, actualizado cada hora.",
     "leadEmpty": "¿Cómo de tormentosa está Italia ahora mismo, en la costa noroeste o en el sur? En cuanto lleguen las mediciones, este ranking en directo ordenará Génova, Trieste, Cagliari, Bari y más por velocidad del viento."
+  },
+  "storm-jamaica": {
+    "title": "Vientos fuertes en Jamaica — Ranking en directo",
+    "label": "Jamaica",
+    "metaTitle": "Viento en Jamaica: las ciudades más ventosas hora a hora",
+    "metaDesc": "Vista en directo de dónde sopla más fuerte el viento en Jamaica: los alisios del nordeste, los trópicos del verano y los frentes del invierno, ciudad a ciudad y cada hora.",
+    "leadCity": "Encabeza el ranking de viento de Jamaica {city}, donde el aire se mueve a {value} km/h. Los alisios del nordeste llegan primero a las Montañas Azules y se derraman hacia las llanuras más secas del sur; entre junio y noviembre los trópicos añaden su propio tiempo. El orden de viento de las {count} ciudades se baraja de nuevo hora a hora.",
+    "leadEmpty": "Las brisas de Jamaica tienen nombre propio: la Doctor Breeze, que entra del mar de día, y la Undertaker's Breeze, que baja de las montañas de noche. Cuando lleguen las mediciones, esta lista en directo ordenará Kingston, Montego Bay, Spanish Town, Portmore y Mandeville por viento."
   },
   "storm-japan": {
     "title": "Tormentas y tifones en Japón — Viento y lluvia en directo",
@@ -1567,6 +1935,14 @@
     "leadCity": "La radiación UV más intensa de Australia en este momento está en {city}, con un índice UV {value}. Bajo el implacable sol australiano, del norte tropical al interior, este ranking en directo recoge las {count} ciudades con el UV más alto, con actualización horaria.",
     "leadEmpty": "¿Dónde es más intenso el UV en Australia ahora mismo, en el norte tropical o en el interior? En cuanto lleguen los datos, este ranking en directo ordenará por índice UV a Darwin, Brisbane, Perth, Alice Springs y muchas más."
   },
+  "uv-index-bolivia": {
+    "title": "UV en altura en Bolivia — Ranking en directo",
+    "label": "Bolivia",
+    "metaTitle": "Índice UV en Bolivia: el sol de altura, en directo",
+    "metaDesc": "Qué ciudades bolivianas están bajo el sol más duro en este momento y cuánto más marca el altiplano que las tierras bajas del este, con una nueva comprobación cada hora.",
+    "leadCity": "El aire fino y seco del altiplano detiene mucho menos ultravioleta que el aire a nivel del mar, y {city} encabeza Bolivia con un índice UV de {value}. El Alto y Potosí se acercan a los 4.000 m, y cada kilómetro de altitud resta aire que de otro modo lo absorbería, mientras los salares lo reflejan de vuelta hacia arriba. El ranking llega a {count} ciudades y se rehace cada hora.",
+    "leadEmpty": "Pocos lugares habitados están tan altos como el altiplano boliviano, y por encima de la cordillera Occidental queda menos aire aún para amortiguar el sol. El Alto, La Paz, Potosí, Sucre y Tarija llenarán esta página en cuanto empiecen las mediciones, con el sol más fuerte primero."
+  },
   "uv-index-chile": {
     "title": "Índice UV en Chile — Ranking en directo",
     "label": "Chile",
@@ -1574,6 +1950,14 @@
     "metaDesc": "Ranking de índice UV en directo para Chile: dónde el sol es más intenso ahora mismo —entre los UV más altos de la Tierra—, desde Atacama hacia el sur, actualizado cada hora.",
     "leadCity": "El UV más intenso de Chile en este momento está en {city}, con UV {value}. Bajo el intenso sol andino y de Atacama —entre los UV más altos de la Tierra—, este ranking en directo enumera los {count} lugares con el UV más alto, actualizado cada hora.",
     "leadEmpty": "¿Dónde es más intenso el UV en Chile ahora mismo, en Atacama o en el valle central? En cuanto lleguen las mediciones, este ranking en directo ordenará Antofagasta, Santiago, La Serena, Arica y más por índice UV."
+  },
+  "uv-index-ecuador": {
+    "title": "Sol ecuatorial en Ecuador — Índice UV en directo",
+    "label": "Ecuador",
+    "metaTitle": "Índice UV en Ecuador: el sol más fuerte, ciudad a ciudad",
+    "metaDesc": "Ranking de UV en directo para Ecuador, donde el sol del mediodía cae casi a plomo todo el año y la sierra queda muy por encima de la calima; el orden se rehace cada hora.",
+    "leadCity": "El UV de Ecuador alcanza su máximo ahora mismo en {city}, con un índice UV de {value}. Sobre la línea equinoccial el sol se acerca a la vertical al mediodía en cualquier mes, y en el callejón interandino, por encima de los 2.500 m, queda poca atmósfera que lo filtre. Aquí se enumeran las {count} lecturas más altas, actualizadas cada hora.",
+    "leadEmpty": "¿Con qué fuerza trabaja hoy el sol sobre la sierra? En cuanto lleguen las mediciones, esta página en directo ordenará Quito, Ambato, Riobamba, Cuenca, Loja y otras ciudades por índice UV, con la más intensa arriba."
   },
   "uv-index-new-zealand": {
     "title": "Índice UV en Nueva Zelanda — Ranking en directo",

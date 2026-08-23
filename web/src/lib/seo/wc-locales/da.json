@@ -167,6 +167,14 @@
     "leadCity": "Belarus er koldest i {city} for øjeblikket — {value} °C. Dybt inde i det kontinentale indland køler landet ned fra søegnene i nord ned gennem Dneprbassinet til Pripjatsumpene i Polesje, og den belarusiske højderyg løfter midten højere og koldere op. {count} byer er rangordnet, og hver time bringer en ny sortering.",
     "leadEmpty": "Hvilken belarusisk by har landets laveste måling i denne time? Når de første observationer tikker ind, rangordner denne tabel Minsk, Vitebsk, Gomel, Mogilev og Brest med den dybeste måling øverst."
   },
+  "cold-snap-bolivia": {
+    "title": "Altiplano-kulde i Bolivia — live-temperaturer",
+    "label": "Bolivia",
+    "metaTitle": "Kuldebølge i Bolivia — hvor termometeret står lavest",
+    "metaDesc": "Live-temperaturrangliste for Bolivia: klare nætter på højsletten og en surazo, der trækker nordpå fra Chaco, afgør hvem der er koldest, oplistet på ny hver time.",
+    "leadCity": "I Bolivia står termometeret lavest i {city} med {value} °C. Kulden her handler om højde snarere end om vinter i europæisk forstand: altiplanoen giver sin varme tilbage inden for få timer efter solnedgang, og når en surazo trykker nordpå, når kulden også ud i Chaco og over llanos. De {count} koldeste byer ordnes på ny, efterhånden som friske målinger kommer ind.",
+    "leadEmpty": "Bolivias kulde ligger højt og kommer hurtigt efter mørkets frembrud. I samme øjeblik observationerne kommer ind, placerer denne side Oruro, Cochabamba, Santa Cruz de la Sierra, Trinidad, Yacuiba og flere efter temperatur, koldest først."
+  },
   "cold-snap-canada": {
     "title": "Kuldebølge i Canada — live-temperaturer",
     "label": "Canada",
@@ -303,6 +311,14 @@
     "leadCity": "Den længste tørkeperiode i USA lige nu er ved {city} med {value} dage siden sidste regn. Fra det tørre Sydvesten til de sydlige sletter oplister denne live-rangliste de {count} byer, der har været længst uden regn, opdateret hver time.",
     "leadEmpty": "Hvor har det været længst uden regn i USA — i Sydvesten eller i Californien? Så snart målingerne ankommer, sorterer denne live-rangliste Phoenix, Las Vegas, Los Angeles, El Paso og flere efter dage siden regn."
   },
+  "dust-storm-sudan": {
+    "title": "Haboob-støv i Sudan — live-tracker",
+    "label": "Sudan",
+    "metaTitle": "Haboob-støv over Sudan — de højeste værdier lige nu",
+    "metaDesc": "Sudansk støv er en sommeraffære, ikke en vinterlig: denne live-rangliste viser, hvor koncentrationen af ørkenstøv er højest i haboob-sæsonen, opdateret hver time.",
+    "leadCity": "Det tungeste ørkenstøv i Sudan hænger over {city} med {value} µg/m³. Det er haboob-vejr: mellem maj og september jager en mur af sand foran sommerens uvejr, løftet fra Bayuda-ørkenen og qoz-klitterne i Kordofan, og dagslyset bliver orange en times tid eller to. {count} byer, opdateret hver hele time.",
+    "leadEmpty": "Indtil de første støvværdier lander, er der intet at rangordne. Når de er inde, stiller Khartoum, Omdurman, Port Sudan, El Fasher og Nyala op efter vægten af ørkensand i luften over hver af dem."
+  },
   "feels-like-egypt": {
     "title": "Følt varme i Egypten — live-rangliste",
     "label": "Egypten",
@@ -318,6 +334,14 @@
     "metaDesc": "Live-rangliste over følt varme i Grækenland: hvor den følte temperatur er højest lige nu, fra de indre sletter til øerne, opdateret hver time.",
     "leadCity": "Grækenland føles hedest lige nu i {city} med en følt temperatur på {value} °C. Hvor varme og fugt spiller sammen, oplister denne live-rangliste de {count} steder, der føles hedest, opdateret hver time.",
     "leadEmpty": "Hvor føles Grækenland hedest lige nu — på de indre sletter eller på øerne? Så snart målingerne ankommer, sorterer denne live-rangliste Athen, Thessaloniki, Larissa, Heraklion og flere efter følt temperatur."
+  },
+  "feels-like-israel": {
+    "title": "Følt varme i Israel — live-rangliste",
+    "label": "Israel",
+    "metaTitle": "Følt varme i Israel — de lummereste byer live",
+    "metaDesc": "Rangliste over følt temperatur i Israel, der viser, hvordan fugtig middelhavsluft over kystsletten får eftermiddagen til at føles hedere end termometeret siger.",
+    "leadCity": "{city} har Israels højeste følte temperatur, {value} °C — det tal, der folder fugten ind i varmen. Langs kystsletten holder fugtig luft fra Middelhavet sveden fra at fordampe, så Tel Aviv og Haifa ofte føles tungere end tørrere byer inde i landet. Alle {count} byer sorteres på ny hver time.",
+    "leadEmpty": "Fugtigheden afgør, hvordan kysten i virkeligheden føles. Så snart de første målinger lander, rangordner denne side Ashdod, Netanya, Ashkelon, Herzliya og Nahariya efter følt temperatur, højest først, med rækkefølgen tegnet op igen hver time."
   },
   "feels-like-italy": {
     "title": "Følt varme i Italien — live-rangliste",
@@ -439,6 +463,30 @@
     "leadCity": "Den hårdeste frost i Storbritannien i nat er ved {city}, hvor temperaturen falder til {value} °C. Fra de frostudsatte skotske dale til beskyttede lavninger i indlandet oplister denne live-rangliste de {count} koldeste steder om natten, opdateret hver time.",
     "leadEmpty": "Hvor er frosten hårdest i Storbritannien i nat — i de skotske dale eller i det indre England? Så snart målingerne ankommer, sorterer denne live-rangliste Aviemore, Braemar, Shawbury, Benson og flere efter nattens minimum."
   },
+  "harmattan-dust-ghana": {
+    "title": "Harmattan i Ghana — live-støvrangliste",
+    "label": "Ghana",
+    "metaTitle": "Harmattan i Ghana — hvor støvet er tættest",
+    "metaDesc": "Rangliste over harmattanstøvet i Ghana, når decemberdisen rækker fra græssletterne i nord helt ned til kysten, med ny sortering hver time.",
+    "leadCity": "{city} bærer i øjeblikket Ghanas tungeste støvbelastning — {value} µg/m³. Hver december driver harmattanen sydpå fra ørkenen, gør himlen grå over Tamale og Kumasi og når kysten ved Accra, hvorfra den driver videre ud over Beninbugten. {count} byer rangordnes her, genberegnet hver time.",
+    "leadEmpty": "Har harmattandisen i dag skubbet sig hele vejen til kysten? Så snart støvmodellen melder ind, sorterer denne live-rangliste Tamale, Kumasi, Accra og Cape Coast efter koncentrationen af ørkenstøv."
+  },
+  "harmattan-dust-nigeria": {
+    "title": "Harmattanstøv i Nigeria — live-tracker",
+    "label": "Nigeria",
+    "metaTitle": "Harmattanstøv i Nigeria — hvor disen er tættest",
+    "metaDesc": "Ørkenstøvrangliste for det nordlige Nigeria i harmattansæsonen: hvor saharadisen ligger tættest fra december til februar, opdateret hver time.",
+    "leadCity": "Lige nu ligger det tætteste harmattanstøv i Nigeria over {city} med {value} µg/m³. Båret sydpå fra Sahara mellem december og februar kan disen dæmpe solen i dagevis over Katsina, Tchadsø-bassinet og Jos-plateauet. Denne live-tabel rangordner {count} byer efter støvbelastning, time for time.",
+    "leadEmpty": "Harmattanen kan holde det nordlige Nigeria under en grå himmel i dagevis ad gangen. Når modelberegningerne foreligger, ordner denne side Kano, Maiduguri, Jos og Zaria efter mængden af saharastøv i luften."
+  },
+  "harmattan-dust-senegal": {
+    "title": "Harmattan over Senegal — live-støvrangliste",
+    "label": "Senegal",
+    "metaTitle": "Harmattandis over Senegal — hvor støvet er tættest",
+    "metaDesc": "Niveauet af ørkenstøv i Senegal by for by: hvor tung vinterens harmattandis er i dette øjeblik, og hvilke steder der ligger under den, opdateret hver time.",
+    "leadCity": "Med {value} µg/m³ ligger {city} under det tætteste harmattanstøv i Senegal. Fra december til februar trækker denne tørre nordøstenvind fint sand med sig fra det vestlige Sahara og de mauretanske sandhave og gør himlen hvid over Louga og Djolof i dagevis. {count} byer, med nye målinger hver time.",
+    "leadEmpty": "Der er endnu ikke kommet tal ind for støvet. Når de kommer, rangordner denne side Dakar, Thiès, Saint-Louis, Diourbel og Touba efter, hvor meget saharasand harmattanen holder i luften over dem."
+  },
   "heatwave-afghanistan": {
     "title": "Varme i Afghanistan — live-temperaturrangliste",
     "label": "Afghanistan",
@@ -462,6 +510,14 @@
     "metaDesc": "Live-varmeranglisten for Algeriet: de hedeste byer fra middelhavskysten over højsletterne til det saharanske syd, sorteret efter temperatur og opdateret hver time.",
     "leadCity": "I Algeriet fører {city} varmen lige nu med {value} °C. Fra middelhavskysten over højsletterne til det saharanske syd oplister denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er der varmest i Algeriet lige nu — kysten eller det saharanske syd? Når målingerne ankommer, sorterer denne live-rangliste Algier, Oran, Constantine, Ouargla og flere efter temperatur."
+  },
+  "heatwave-angola": {
+    "title": "Hedebølge i Angola — live-temperaturer",
+    "label": "Angola",
+    "metaTitle": "Hedebølge i Angola — tåget kyst, hedt lavland",
+    "metaDesc": "Angolas største byer rangordnet efter deres aktuelle temperatur, så det fremgår, om dagens varme ligger mod nord, mod øst i Lundaprovinserne eller nede mod Cunene.",
+    "leadCity": "Dér hvor den kolde Benguelastrøm mister sit tag, varmes Angola hurtigt op: {city} står i {value} °C, foran alle andre byer her. Kysten ved Namibe og Lobito beholder sin cacimbo-tåge, mens lavlandet inden for planaltoen klatrer opad, og denne tabel med {count} byer opdateres hver time.",
+    "leadEmpty": "Er det langs den nedre Cuanza eller ude mod øst ved Moxico, at Angola er hedest? Luanda, Huambo, Malanje, Saurimo og Menongue falder på plads her, så snart de første værdier kommer ind."
   },
   "heatwave-argentina": {
     "title": "Hedebølge i Argentina — live-temperaturer",
@@ -559,6 +615,14 @@
     "leadCity": "Varmest i Kina lige nu er {city} med {value} °C. Fra Yangtze-bassinets 'ovnbyer' til Turpan-lavningen i Xinjiang oplister denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er der varmest i Kina lige nu — i Yangtze-bassinet eller Xinjiangs ørken? Så snart målingerne kommer ind, sorterer denne live-rangliste Chongqing, Wuhan, Xi'an, Turpan og flere efter temperatur."
   },
+  "heatwave-colombia": {
+    "title": "Hedebølge i Colombia — live-temperaturer",
+    "label": "Colombia",
+    "metaTitle": "Hedebølge i Colombia — live-rangliste over de hedeste byer",
+    "metaDesc": "En live-temperaturrangliste over Colombias største byer, sorteret hedest først, så dagens virkelige yderpunkt er tydeligt med det samme og følges time for time.",
+    "leadCity": "I denne time er luften i {city} varmere end noget andet sted i Colombia, {value} °C. Varmen hører her til den caribiske slette og Magdalenadalen, fra La Guajira ned til Tatacoa-ørkenen, ikke til de kølige byer i Cordillera Oriental. De {count} hedeste byer sorteres på ny hver time.",
+    "leadEmpty": "Før de første målinger ankommer, er intet rangordnet. Colombias hedeste luft samler sig i lavlandet ved Cesar og Sinú snarere end på højsletterne, så hold øje med Barranquilla, Santa Marta, Valledupar, Montería og Neiva."
+  },
   "heatwave-croatia": {
     "title": "Hedebølge i Kroatien — live-temperaturer",
     "label": "Kroatien",
@@ -566,6 +630,14 @@
     "metaDesc": "Live-varmeranglisten for Kroatien: de hedeste byer fra Slavoniens pannoniske slette til den dalmatiske kyst, sorteret efter temperatur og opdateret hver time.",
     "leadCity": "I Kroatien måler {city} lige nu den højeste temperatur på {value} °C. Fra Slavoniens pannoniske slette til den dalmatiske kyst samler denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er der varmest i Kroatien lige nu — Slavoniens indland eller den dalmatiske kyst? Når målingerne ankommer, sorterer denne live-rangliste Zagreb, Split, Osijek og flere efter temperatur."
+  },
+  "heatwave-cuba": {
+    "title": "Hedebølge i Cuba — live-bytemperaturer",
+    "label": "Cuba",
+    "metaTitle": "Hedebølge i Cuba — de hedeste byer lige nu",
+    "metaDesc": "Live-varmerangliste for Cuba: Camagüey-sletterne og det tørre Guantánamo-bassin holder som regel dagens højeste målinger, og ranglisten bygges op igen hver time.",
+    "leadCity": "Havbrisen køler Cubas kyster gennem eftermiddagen, mens indlandet langsomt bager, og i denne time er det {city}, der har den højeste måling, {value} °C. Varmen bygger først op over Cautodalen og de lave centralsletter. De {count} hedeste byer er oplistet her, ordnet på ny hver time.",
+    "leadEmpty": "Cubas højeste temperaturer dukker som regel op inde i landet eller på den beskyttede sydkyst snarere end på nordsiden mod vinden. Havana, Holguín, Las Tunas og Bayamo rangordnes her efter lufttemperatur, hedest først, med rækkefølgen sat igen hver time."
   },
   "heatwave-cyprus": {
     "title": "Hedebølge på Cypern — live-temperaturer",
@@ -591,6 +663,14 @@
     "leadCity": "Varmest i Danmark lige nu er {city} med {value} °C. Fra Jylland over Fyn til Sjælland samler denne live-rangliste landets {count} varmeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er der varmest i Danmark lige nu — i Jylland eller på Sjælland? Så snart målingerne tikker ind, sorterer denne live-rangliste København, Aarhus, Odense, Aalborg og flere efter temperatur."
   },
+  "heatwave-dominican-republic": {
+    "title": "Hedebølge i Den Dominikanske Republik — live-rangliste",
+    "label": "Den Dominikanske Republik",
+    "metaTitle": "Varme i Den Dominikanske Republik — hedeste byer live",
+    "metaDesc": "Hvor varmen i Den Dominikanske Republik samler sig lige nu: beskyttede dale inde i landet slår som regel den luftige kyst, og rækkefølgen genberegnes hver time.",
+    "leadCity": "Varmeranglisten i Den Dominikanske Republik har lige nu {city} øverst med {value} °C. Varmen samler sig i den beskyttede Cibaodal og i den halvtørre Hoya de Enriquillo, bassinet omkring Enriquillosøen, der ligger under havets overflade. De {count} hedeste byer rangordnes her, opdateret hver time.",
+    "leadEmpty": "Varmen inde i landet og brisen ved kysten er sjældent enige i Den Dominikanske Republik. Når de første målinger er inde, fyldes tabellen nedenfor med Santiago, San Francisco de Macorís, San Juan de la Maguana og Barahona, hedest først."
+  },
   "heatwave-egypt": {
     "title": "Hedebølge i Egypten — live-temperaturer",
     "label": "Egypten",
@@ -599,6 +679,14 @@
     "leadCity": "Lige nu når {city} den højeste temperatur i Egypten med {value} °C. Langs Nilen og ud over den omgivende ørken, fra Kairo og ned til Aswan, oplister denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er der varmest i Egypten lige nu — Nildeltaet eller ørkenen mod syd? Så snart målingerne kommer ind, sorterer denne live-rangliste Kairo, Giza, Luxor, Aswan og flere efter temperatur."
   },
+  "heatwave-ethiopia": {
+    "title": "Hedebølge i Etiopien — live-temperaturer",
+    "label": "Etiopien",
+    "metaTitle": "Hedebølge i Etiopien — de hedeste byer i lavlandet",
+    "metaDesc": "Etiopiens varme hører lavlandet til, og denne rangliste følger den ud over højlandsskrænten til sletterne i Afar og Ogaden, by for by og opdateret hver time.",
+    "leadCity": "{city} topper Etiopiens varmerangliste med {value} °C. Varmen hører her til det lave land snarere end til plateauet — Danakil-sænkningen i Afar, Awashdalen og Ogadensletterne øst for skrænten — og alle {count} byer i tabellen holdes aktuelle time for time.",
+    "leadEmpty": "Etiopiens hedeste luft lægger sig sjældent på plateauet; den samler sig i lavlandet i Afar og Somali. Når målingerne ankommer, ordner denne rangliste Dire Dawa, Gode, Jijiga, Semera og Arba Minch efter temperatur."
+  },
   "heatwave-france": {
     "title": "Hedebølge i Frankrig — live-temperaturer",
     "label": "Frankrig",
@@ -606,6 +694,14 @@
     "metaDesc": "Live-varmeranglisten for Frankrig: de hedeste byer fra Rhône-dalen til Middelhavets syd og sydvest, sorteret efter temperatur og opdateret hver time.",
     "leadCity": "Varmest i Frankrig er netop nu {city} med {value} °C. Fra Rhône-dalen til Middelhavets syd og de sydvestlige sletter samler denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er Frankrig varmest lige nu — Rhône-dalen eller Middelhavets syd? Når målingerne ankommer, sorterer denne live-rangliste Paris, Marseille, Lyon, Toulouse og flere efter temperatur."
+  },
+  "heatwave-ghana": {
+    "title": "Hedebølge i Ghana — live-varmerangliste",
+    "label": "Ghana",
+    "metaTitle": "Hedebølge i Ghana — live-temperaturer by for by",
+    "metaDesc": "Live-temperaturtabel for Ghana, hvor den skarpeste varme som regel lægger sig i savannen nord for Hvide Volta, og rækkefølgen bygges op igen hver time.",
+    "leadCity": "Ghana har ikke en varmere by end {city} lige nu — {value} °C. Den åbne savanne i Upper East og Upper West varmes hurtigst op, mens skovbæltet og bredderne ved Voltasøen holder en grad eller to igen. Denne live-tabel rangordner landets {count} hedeste byer og sorterer på ny hver hele time.",
+    "leadEmpty": "Er Ghana hedest oppe i savannen eller inde bag skovbæltet? I samme øjeblik målingerne lander, rangordner denne live-tabel Bolgatanga, Wa, Sunyani og Techiman efter aktuel temperatur."
   },
   "heatwave-greece": {
     "title": "Hedebølge i Grækenland — live-temperaturer",
@@ -671,6 +767,14 @@
     "leadCity": "Varmest i Irland lige nu er {city} med {value} °C. Fra det læfyldte midtland til det solrigere sydøst oplister denne live-rangliste landets {count} varmeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er der varmest i Irland lige nu — i midtlandet eller mod sydøst? Så snart målingerne ankommer, sorterer denne live-rangliste Dublin, Cork, Limerick, Kilkenny og flere efter temperatur."
   },
+  "heatwave-israel": {
+    "title": "Hedebølge i Israel — live-temperaturer",
+    "label": "Israel",
+    "metaTitle": "Hedebølge i Israel — sharav-varme og dalbunden",
+    "metaDesc": "Live-temperaturrangliste for Israel, der følger varmen, som samler sig i Jordandalen, Dødehavsbassinet og Arava-dalen, opdateret hver time.",
+    "leadCity": "Lige nu er ingen by i Israel varmere end {city} med {value} °C. Varmen samler sig først på riftbunden — Jordandalen, Dødehavsbassinet og Arava-dalen — og når en sharav sætter ind, breder den sig vestpå over bjergene. Denne live-rangliste dækker landets {count} hedeste byer, opdateret hver time.",
+    "leadEmpty": "Arava-dalen og Jordandalen deler landets daglige maksimum imellem sig, med det nordlige Negev lige i hælene — hvem har det nu? Når observationerne ankommer, stiller denne tabel Eilat, Tiberias, Beit She'an og Beersheba op efter lufttemperatur."
+  },
   "heatwave-italy": {
     "title": "Hedebølge i Italien — live-temperaturer",
     "label": "Italien",
@@ -678,6 +782,14 @@
     "metaDesc": "Live-varmeranglisten for Italien: de hedeste byer fra Posletten ned til Sicilien og Sardinien, sorteret efter temperatur og opdateret hver time.",
     "leadCity": "Varmest i Italien er netop nu {city} med {value} °C. Fra den lumre Poslette ned til Sicilien og Sardinien samler denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er Italien varmest lige nu — Posletten eller øerne mod syd? Når målingerne ankommer, sorterer denne live-rangliste Rom, Milano, Napoli, Palermo og flere efter temperatur."
+  },
+  "heatwave-ivory-coast": {
+    "title": "Varme i Elfenbenskysten — live-byrangliste",
+    "label": "Elfenbenskysten",
+    "metaTitle": "Varme i Elfenbenskysten — landets hedeste byer live",
+    "metaDesc": "Live-varmerangliste over de største ivorianske byer, sorteret efter aktuel lufttemperatur og ordnet på ny hver time, så det ses hvor dagen er hårdest.",
+    "leadCity": "Elfenbenskystens varmeste måling tilhører {city} med {value} °C. Temperaturerne er højest i de tørre måneder før de første regnskyl, når savannen hinsides floderne Comoé og Bandama overhaler skovbæltet mod syd, og havbrisen fra Guineabugten lægger låg på lagunekysten. {count} byer, ordnet på ny hver time.",
+    "leadEmpty": "Det nordlige Elfenbenskysten er varmere end kysten, og denne rangliste viser forskellen. Når målingerne ankommer, sorterer den Korhogo, Ferkessédougou, Bouaké, Odienné og Bondoukou efter temperatur."
   },
   "heatwave-japan": {
     "title": "Hedebølge i Japan — live-temperaturer",
@@ -687,6 +799,22 @@
     "leadCity": "Varmest i Japan netop nu er {city} med {value} °C. Fra Honshus lumre indlandsbassiner til Kanto-sletten oplister denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er der varmest i Japan lige nu — i indlandsbassinerne eller på Kanto-sletten? Så snart målingerne ankommer, sorterer denne live-rangliste Tokyo, Osaka, Nagoya, Kumagaya og flere efter temperatur."
   },
+  "heatwave-jordan": {
+    "title": "Hedebølge i Jordan — live-varmerangliste",
+    "label": "Jordan",
+    "metaTitle": "Hedebølge i Jordan — fra riften til Badia-ørkenen",
+    "metaDesc": "Live-varmerangliste for Jordan: hvilke byer ligger højest, fra bunden af Wadi Araba til den basaltiske Badia mod øst, med listen bygget op igen hver time.",
+    "leadCity": "Jordans højeste temperatur i denne time står på {value} °C, i {city}. Landet deler sig mellem højlandet omkring Amman og Ajloun, der slipper varmen efter mørkets frembrud, og det lave land i Wadi Araba og den østlige Badia, hvor en khamsin kan holde temperaturen oppe dagen igennem. {count} byer, ordnet på ny hver time.",
+    "leadEmpty": "Jordans yderpunkter ligger langt fra hinanden: riftbunden, ørkenen mod syd ved Wadi Rum, plateauet mod nord. Når målingerne ankommer, placerer denne rangliste Aqaba, Ma'an, Zarqa, Mafraq og Karak efter temperatur, opdateret en gang i timen."
+  },
+  "heatwave-kenya": {
+    "title": "Hedebølge i Kenya — live-temperaturer",
+    "label": "Kenya",
+    "metaTitle": "Hedebølge i Kenya — hvor landet er hedest nu",
+    "metaDesc": "En live-temperaturrangliste over Kenyas største byer, hvor yderpunkterne som regel tilhører det tørre nord og lavlandet ved Tanafloden, opdateret hver time.",
+    "leadCity": "Ingen kenyansk by er varmere end {city} i øjeblikket — {value} °C. Varmen samler sig over tørlandet omkring Turkanasøen og Chalbi-ørkenen, før den breder sig ned over sletterne langs Tanafloden, langt fra det kølige højland, og denne rangliste dækker de {count} hedeste byer med opdatering hver time.",
+    "leadEmpty": "Ligger Kenyas varme i det yderste nord eller ude på sletterne mod øst? Så snart målingerne kommer ind, ordner denne live-rangliste Lodwar, Garissa, Wajir, Isiolo og Malindi efter lufttemperatur."
+  },
   "heatwave-kuwait": {
     "title": "Hedebølge i Kuwait — live-temperaturer",
     "label": "Kuwait",
@@ -694,6 +822,22 @@
     "metaDesc": "Live-varmeranglisten for Kuwait: de hedeste byer ved Golfens bund, blandt de varmeste steder på Jorden, sorteret efter temperatur og opdateret hver time.",
     "leadCity": "Højest på skalaen i Kuwait står lige nu {city} med {value} °C. Ved Golfens inderste kyst — hvor sommeren rangerer blandt Jordens hedeste — oplister denne live-rangliste landets {count} varmeste byer, opdateret hver time.",
     "leadEmpty": "Hvor bidsk er Kuwaits hede lige nu? Så snart målingerne kommer ind, sorterer denne live-rangliste Kuwait City, Al Ahmadi, Hawalli og flere efter temperatur."
+  },
+  "heatwave-lebanon": {
+    "title": "Hedebølge i Libanon — de hedeste byer live",
+    "label": "Libanon",
+    "metaTitle": "Hedebølge i Libanon — live-temperaturer, hedest først",
+    "metaDesc": "Temperaturrangliste over Libanons byer, fra Bekaadalen og Litani-korridoren til de vestlige skråninger af Libanonbjergene, opdateret time for time.",
+    "leadCity": "{city} viser nu {value} °C, det højeste af nogen libanesisk by i dag. Indeklemt mellem Libanonbjergene og Antilibanon stiger Bekaadalen kraftigt gennem eftermiddagen og køler hurtigt af, når solen er væk fra den, mens kysten holder sig mildere og langt mere klam. Hele listen løber op i {count} byer, sorteret på ny hver time.",
+    "leadEmpty": "Mellem kysten og Bekaadalen kører Libanon to klimaer på én gang. Når de første målinger lander, ordner denne rangliste Zahle, Baalbek, Hermel, Chtaura og Aley efter lufttemperatur, hedest først, bygget op igen hver time."
+  },
+  "heatwave-libya": {
+    "title": "Hedebølge i Libyen — live-bytemperaturer",
+    "label": "Libyen",
+    "metaTitle": "Hedebølge i Libyen — kysten mod det dybe Sahara",
+    "metaDesc": "Libyens hedeste by skifter med vinden: denne timetabel rangordner de større byer efter temperatur og viser, om dagens maksimum ligger inde i landet eller ved kysten.",
+    "leadCity": "Blandt Libyens største byer er den højeste måling i denne time {value} °C, i {city}. Det saharaiske indland omkring Fezzan og den smalle kyststribe ved Sirtebugten kan ligge langt fra hinanden, og de {count} byer her er oplistet med den hedeste først, opdateret hver time.",
+    "leadEmpty": "Når ghiblien blæser nordpå fra Sahara, kan kysten varmes hurtigere op end ørkenen bag den. Tripoli, Benghazi, Sabha, Misrata og Tobruk indtager deres pladser i tabellen, så snart de første temperaturer kommer igennem."
   },
   "heatwave-liechtenstein": {
     "title": "Hedebølge i Liechtenstein — live-temperaturer",
@@ -751,6 +895,14 @@
     "leadCity": "Øverst i Marokkos varme ligger lige nu {city} med {value} °C. Fra atlanterhavskysten over Atlasbjergene til det saharanske syd samler denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er Marokko varmest lige nu — atlanterhavskysten eller de præ-saharanske sletter? Når målingerne ankommer, sorterer denne live-rangliste Marrakesh, Casablanca, Fès og flere efter temperatur."
   },
+  "heatwave-mozambique": {
+    "title": "Varme i Mozambique — live-temperaturrangliste",
+    "label": "Mozambique",
+    "metaTitle": "Varmerangliste for Mozambique — fra Tete til Maputokysten",
+    "metaDesc": "Et live-blik på hvilke byer i Mozambique der er hedest i denne time, fra Niassa-højlandet og Nampula-plateauet til kysten ved Det Indiske Ocean, opdateret hver time.",
+    "leadCity": "Rangordnet efter lufttemperatur sætter Mozambiques største byer {city} først i denne time med {value} °C. Den skarpeste varme bygger som regel op i Zambezidalen neden for Cahora Bassa og hen over det lave Limpopo-land i Gaza, langt fra havbrisen inde fra kanalen. Denne live-rangliste dækker {count} byer og sorteres på ny hver time.",
+    "leadEmpty": "Er varmen i Mozambique skarpest langt inde i landet eller langs kysten mod Det Indiske Ocean? Når de første observationer ankommer, placerer denne rangliste Tete, Nampula, Maputo, Matola og Xai-Xai efter temperatur."
+  },
   "heatwave-myanmar": {
     "title": "Hedebølge i Myanmar — live-temperaturer",
     "label": "Myanmar",
@@ -766,6 +918,14 @@
     "metaDesc": "Live-varmeranglisten for Namibia: de hedeste byer fra Namibørkenens kyst til Kalahari-indlandet, sorteret efter temperatur og opdateret hver time.",
     "leadCity": "Varmest i Namibia netop nu er {city} med {value} °C. Mellem Namibørkenen ud mod Atlanten og Kalahari-indlandet oplister denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er der varmest i Namibia lige nu — ved ørkenkysten eller i Kalahari-indlandet? Så snart målingerne ankommer, sorterer denne live-rangliste Windhoek, Walvis Bay, Oshakati og flere efter temperatur."
+  },
+  "heatwave-nigeria": {
+    "title": "Hedebølge i Nigeria — live-temperaturer",
+    "label": "Nigeria",
+    "metaTitle": "Hedebølge i Nigeria — de hedeste byer lige nu",
+    "metaDesc": "Live-varmerangliste for Nigeria: hvilken storby er varmest i denne time, fra Sokoto-Rima-sletterne til Benuedalen, sorteret på ny hver hele time.",
+    "leadCity": "Varmen i Nigeria topper i {city} med {value} °C. Fra de tørre Sokoto-Rima-sletter i det yderste nordvest til den brede Benuedal mod øst rangordner denne live-tabel landets {count} hedeste byer efter den aktuelle lufttemperatur, og den opdateres hver time.",
+    "leadEmpty": "Hvilken nigeriansk by har den højeste temperatur i denne time — det yderste nordvest eller lavlandet ved flodsammenløbet? Så snart de første målinger ankommer, sorterer denne tabel Sokoto, Birnin Kebbi, Yola og Lokoja efter lufttemperatur."
   },
   "heatwave-north-macedonia": {
     "title": "Hedebølge i Nordmakedonien — live-varmerangliste",
@@ -790,6 +950,14 @@
     "metaDesc": "Live-varmeranglisten for Pakistan: de hedeste byer fra Sindh-sletterne til det sydlige Punjab, sorteret efter temperatur og opdateret hver time.",
     "leadCity": "Det varmeste sted i Pakistan lige nu er {city} med {value} °C. Fra Sindh-sletterne — hjemsted for nogle af Jordens højeste målinger — til det sydlige Punjab oplister denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er der varmest i Pakistan lige nu — i Sindh eller det sydlige Punjab? Så snart målingerne ankommer, sorterer denne live-rangliste Jacobabad, Sibi, Multan, Karachi og flere efter temperatur."
+  },
+  "heatwave-paraguay": {
+    "title": "Hedebølge i Paraguay — live-temperaturrangliste",
+    "label": "Paraguay",
+    "metaTitle": "Hedebølge i Paraguay — hvilke byer er hedest i dag",
+    "metaDesc": "Et live-overblik over varmen i Paraguay, fra den tørre Chaco til Paranádalen mod øst, med hver større by stillet op efter temperatur og opdateret hver time.",
+    "leadCity": "Sommeren i Paraguay løber fra december til februar, og {city} noterer nu landets højeste temperatur, {value} °C. Chacoen vest for Paraguayfloden bager hårdere end det fugtige øst, og en varm, fugtig viento norte løfter målingerne, indtil en koldfront bryder den. En ny time giver en ny rækkefølge for alle {count} byer.",
+    "leadEmpty": "Hvilken halvdel af landet er hedest i dag, den tørre Chaco eller det fugtige øst? I samme øjeblik temperaturerne ankommer, oplister denne side Asunción, Filadelfia, Mariscal Estigarribia, Concepción og Encarnación med den hedeste øverst."
   },
   "heatwave-peru": {
     "title": "Hedebølge i Peru — live-temperaturer",
@@ -855,6 +1023,14 @@
     "leadCity": "I Saudi-Arabien måler {city} lige nu den højeste temperatur på {value} °C. Fra kysten ved Røde Havet over den arabiske ørken til Riyadh samler denne live-rangliste kongerigets {count} hedeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er der varmest i Saudi-Arabien lige nu — ved Røde Havet eller i ørkenens indre? Når målingerne ankommer, sorterer denne live-rangliste Riyadh, Jidda, Mekka og flere efter temperatur."
   },
+  "heatwave-senegal": {
+    "title": "Hedebølge i Senegal — live-temperaturer",
+    "label": "Senegal",
+    "metaTitle": "Hedebølge i Senegal — de hedeste byer, time for time",
+    "metaDesc": "Til alle, der planlægger en dag inde i landet eller ved havet: en live-tabel over Senegals største byer sorteret efter aktuel lufttemperatur, opdateret hver time.",
+    "leadCity": "{city} fører Senegals varmerangliste med {value} °C. Den skarpeste varme bygger op langt inde i landet, over Ferlo-steppen og Senegalflodens mellemste dal, mens den kølige Kanariestrøm holder Cap Vert-halvøen nogle grader tilbage. Hele tabellen med {count} byer sorteres på ny hver time.",
+    "leadEmpty": "Senegals varme ligger langt inde i landet, og denne side viser præcis hvor. Så snart de første målinger ankommer, rangordner den Matam, Podor, Linguère, Tambacounda og Kaolack fra hedest til køligst og bliver ved med at sortere om."
+  },
   "heatwave-serbia": {
     "title": "Hedebølge i Serbien — live-temperaturer",
     "label": "Serbien",
@@ -911,6 +1087,14 @@
     "leadCity": "Kachchan — en varm, tør vind, der vælter ned fra det centrale højland ud over det østlige lavland — kan løfte en by dér over alle andre på øen. Denne time fører {city} med {value} °C, foran den nordlige tørre zone og landet bag Hambantota; {count} byer, sorteret igen ved hver hel time.",
     "leadEmpty": "Hvad er varmest i dag, Jaffna-halvøen eller sletterne omkring Anuradhapura? Når de første temperaturer ankommer, placerer denne live-rangliste Jaffna, Anuradhapura, Vavuniya, Trincomalee og Hambantota i rækkefølge med den hedeste først."
   },
+  "heatwave-sudan": {
+    "title": "Hedebølge i Sudan — live-temperaturrangliste",
+    "label": "Sudan",
+    "metaTitle": "Hedebølge i Sudan — live-temperaturer, hedest først",
+    "metaDesc": "En live-temperaturtabel over Sudans største byer, bygget til de brændende uger før sommerregnen ankommer, og sorteret på ny hver hele time.",
+    "leadCity": "{value} °C i {city} — ingen højere temperatur noget sted i Sudan i denne time. Den mest ubarmhjertige varme samler sig over Den Nubiske Ørken og Butana-sletten i ugerne før regnen trænger nordpå, mens Rødehavskysten bytter tør varme ud med tung fugt. Ranglisten dækker {count} byer og opdateres hver time.",
+    "leadEmpty": "Er ørkenen mod nord hedere end sletterne mod øst i dag? Tabellen fyldes ud, så snart observationerne ankommer, og placerer Dongola, Atbara, Kassala, Wad Madani og El Obeid efter temperatur."
+  },
   "heatwave-switzerland": {
     "title": "Hedebølge i Schweiz — live-temperaturer",
     "label": "Schweiz",
@@ -919,6 +1103,14 @@
     "leadCity": "Varmest i Schweiz netop nu er {city} med {value} °C. Fra solbagte Ticino syd for Alperne til Rhône- og Rhindalen oplister denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er der varmest i Schweiz lige nu — Ticino syd for Alperne eller Rhône-dalen? Når målingerne ankommer, sorterer denne live-rangliste Genève, Zürich, Basel, Lugano og flere efter temperatur."
   },
+  "heatwave-syria": {
+    "title": "Hedebølge i Syrien — live-temperaturrangliste",
+    "label": "Syrien",
+    "metaTitle": "Hedebølge i Syrien — steppevarme mod kystluft",
+    "metaDesc": "Live-temperaturrangliste for Syrien: hvor dagens yderpunkter ligger, fra Eufrats lavland og den åbne Badiya-steppe til de køligere skråninger over kysten.",
+    "leadCity": "Af de {count} syriske byer på denne liste ligger {city} øverst med {value} °C. Det lave, tørre land i Eufrats lavland og den åbne Badiya-steppe holder som regel dagens yderpunkter, mens kystbjergene bliver mildere, og rækkefølgen her ændrer sig time for time.",
+    "leadEmpty": "Syriens varme deler sig ved Jebel Ansariya, havluft på den ene side og steppe på den anden. Intet kan rangordnes, før de første observationer lander; derefter falder Damaskus, Aleppo, Homs, Deir ez-Zor og Latakia på plads efter temperatur."
+  },
   "heatwave-taiwan": {
     "title": "Ekstrem varme i Taiwan — live-byrangliste",
     "label": "Taiwan",
@@ -926,6 +1118,14 @@
     "metaDesc": "Live-temperaturrangliste for Taiwan, fra varmen der er fanget i Taipei-bassinet, til føhnvindene der vælter ned i læ af Den Centrale Bjergkæde.",
     "leadCity": "{city} er den hedeste by i Taiwan denne time med {value} °C. Varmen lægger sig i Taipei-bassinet uden nogen steder at slippe hen, mens føhnvinde, der glider ned fra Den Centrale Bjergkæde, kan løfte østkysten omkring Taitung endnu højere; de {count} varmeste byer får en ny orden time for time.",
     "leadEmpty": "Når Taiwans varme sit højeste i Taipei-bassinet eller på den beskyttede østkyst? Så snart observationerne ankommer, ordner denne live-rangliste Taipei, New Taipei, Taoyuan, Taitung og flere efter lufttemperatur."
+  },
+  "heatwave-tanzania": {
+    "title": "Hedebølge i Tanzania — live-temperaturer",
+    "label": "Tanzania",
+    "metaTitle": "Tanzanias hedeste byer lige nu — live-varmerangliste",
+    "metaDesc": "Live-temperaturrangliste over Tanzanias største byer, der viser hvor den skarpeste varme ligger, fra Maasai-steppen til Rufiji-lavlandet, opdateret hver time.",
+    "leadCity": "Intet sted i Tanzania er varmere end {city} i øjeblikket med {value} °C. Fra den lumre swahilikyst, hvor kaskazi-monsunen holder på varmen, til det tørre plateau omkring Dodoma og Singida og den lave bred ved Tanganyikasøen følger denne live-rangliste landets {count} hedeste byer time for time.",
+    "leadEmpty": "Bider Tanzanias varme hårdest ved kysten eller ude på centralplateauet? Når de første målinger lander, sorterer denne rangliste Dar es Salaam, Dodoma, Tabora, Kigoma og Mtwara efter lufttemperatur."
   },
   "heatwave-thailand": {
     "title": "Hedebølge i Thailand — live-temperaturer",
@@ -975,6 +1175,14 @@
     "leadCity": "{city} topper Ukraines varmerangliste med {value} °C. Den sydlige steppe mellem den nedre Dnepr og Sortehavet varmes op først, og den tørre sukhovej, der blæser ind over sletterne, kan presse tallene endnu højere op; denne live-liste dækker landets {count} hedeste byer og sorteres om hver time.",
     "leadEmpty": "Ukraines varme lægger sig over den sydlige steppe længe før den når skovene mod nord. Når de første målinger er inde, sætter listen nedenfor Kherson, Mykolajiv, Odesa og Zaporizjzja i temperaturorden."
   },
+  "heatwave-uruguay": {
+    "title": "Hedebølge i Uruguay — live-byrangliste",
+    "label": "Uruguay",
+    "metaTitle": "Hedebølge i Uruguay — live-temperaturer, hedest først",
+    "metaDesc": "Bygget til alle, der følger Uruguays sommervarme: landets største byer stillet op efter aktuel temperatur, sorteret forfra hver time.",
+    "leadCity": "Salto og Paysandú ved Uruguayfloden holder som regel den hedeste luft på den sydlige sommer, og i denne time kommer {city} først med {value} °C. Varmen dér holder, indtil en pampero trykker op fra sydvest. Listen løber op i {count} byer og sættes op på ny hver time.",
+    "leadEmpty": "Uruguays sommer strækker sig fra december til februar, og varmen samler sig inde i landet snarere end ved kysten. Så snart de første temperaturer kommer ind, oplistes Artigas, Rivera, Tacuarembó, Durazno og Montevideo med den hedeste først."
+  },
   "heatwave-usa": {
     "title": "Hedebølge i USA — live-temperaturer",
     "label": "USA",
@@ -991,6 +1199,14 @@
     "leadCity": "Af de {count} byer på denne rangliste er {city} den hedeste lige nu, hvor luften står på {value} °C. Mellem Kyzylkums sand, den nedre Amu-Darja og den bjergomkransede Ferganadal trækker den tørre kontinentale sommer aflæsningerne langt fra hinanden på tværs af landet. Hver times målinger blander hele listen på ny.",
     "leadEmpty": "Kyzylkums sand, den nedre Amu-Darja ved Nukus, den bjergomkransede Ferganadal: hvad af det er hedest i dette øjeblik? Fra de første målinger og frem ordner denne tabel Tasjkent, Samarkand, Bukhara, Namangan og Nukus fra hedest og ned."
   },
+  "heatwave-venezuela": {
+    "title": "Hedebølge i Venezuela — live-varmerangliste",
+    "label": "Venezuela",
+    "metaTitle": "Hedebølge i Venezuela — hvor luften er hedest nu",
+    "metaDesc": "En live-temperaturrangliste for alle, der følger Venezuelas tørtidsvarme, sorteret hedest først på tværs af landets største byer og opdateret hver time.",
+    "leadCity": "{city} ligger øverst på Venezuelas varmerangliste med {value} °C. Varmen samler sig i Maracaibo-bassinet, lukket inde af Sierra de Perijá, og breder sig østpå over llanos-sletterne mod Orinoco. Denne live-rangliste dækker de {count} hedeste byer og opdateres hver time.",
+    "leadEmpty": "Venezuelas tørtid løber fra december til april under passatvinden, og det er da, lavlandet bager hårdest. Så snart målingerne kommer ind, oplistes Maracaibo, Barquisimeto, Barinas, Maturín og Ciudad Guayana med den hedeste først."
+  },
   "heatwave-vietnam": {
     "title": "Hedebølge i Vietnam — live-temperaturer",
     "label": "Vietnam",
@@ -998,6 +1214,14 @@
     "metaDesc": "Live-varmerangliste for Vietnam: hvilke byer der bliver hedest, når gió Lào når de nordcentrale provinser og Den Røde Flods delta, med en ny orden hver time.",
     "leadCity": "Gió Lào rammer de nordcentrale provinser først — en laotisk vind, der kommer over bjergene tømt for sin regn — og derfra presser varmen nordpå ind i Den Røde Flods delta. {city} tager det værste af den med {value} °C og ligger nummer et blandt de {count} hedeste byer her, en orden der flytter sig med hver times måling.",
     "leadEmpty": "Den Røde Flods delta og den nordcentrale kyst topper sjældent samtidig. Så snart de første temperaturmålinger lander, ordner denne live-rangliste Hanoi, Haiphong, Thanh Hoa, Vinh og flere med den hedeste by først."
+  },
+  "heatwave-zambia": {
+    "title": "Hedebølge i Zambia — live-varmerangliste",
+    "label": "Zambia",
+    "metaTitle": "Hedebølge i Zambia — hvor plateauet er hedest",
+    "metaDesc": "Live-temperaturrangliste for Zambia: det høje plateau sat op mod de lave dale ved Zambezi og Luangwa, med hver større by ordnet efter varme hver time.",
+    "leadCity": "Fra bunden af Luangwadalen op på Copperbelt-plateauet er det højden, der står for det meste af sorteringen i Zambia, og i denne time ligger {city} forrest med {value} °C. {count} byer følger efter, rangordnet på den temperatur, der måles nu, og listen ordnes på ny hver time.",
+    "leadEmpty": "Oktober er Zambias varme måned, den lange optakt før regnen bryder igennem. Lusaka, Livingstone, Mongu, Chipata og Kasama ordnes fra hedest og ned, så snart der er målinger at arbejde med."
   },
   "heatwave-zimbabwe": {
     "title": "Hedebølge i Zimbabwe — live-temperaturer",
@@ -1023,6 +1247,62 @@
     "leadCity": "Den kraftigste regn i Brasilien lige nu falder i {city} med {value} mm i nowcast-vinduet. Fra Amazonas-bassinet til den regnvåde sydkyst oplister denne live-rangliste landets {count} vådeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er regnen i Brasilien kraftigst lige nu — i Amazonas eller ved sydkysten? Så snart målingerne ankommer, sorterer denne live-rangliste Belém, Manaus, Rio de Janeiro, Blumenau og flere efter nedbør."
   },
+  "heavy-rain-cameroon": {
+    "title": "Skybrud i Cameroun — live-regnrangliste",
+    "label": "Cameroun",
+    "metaTitle": "Camerouns vådeste byer — live-nedbørsrangliste",
+    "metaDesc": "Live-nedbørsrangliste for Cameroun, der dækker skovbæltet mod syd, Bamileke-højlandet og Sahel i det yderste nord omkring Maroua, opdateret hver time.",
+    "leadCity": "Regnen hober sig op over {city} hurtigere end noget andet sted i Cameroun med {value} mm ventet i de kommende par timer. Monsunluft fra Guineabugten stuver regnen op mod havsiden af Mount Cameroon, mens uvejr trækker langs Adamaoua-plateauet og Benuedalen. Alle {count} byer her ordnes på ny hver time.",
+    "leadEmpty": "Hvor falder Camerouns regn kraftigst i denne time? I samme øjeblik nowcastet har tal, rangordner denne side Douala, Kribi, Bamenda, Yaoundé og Ngaoundéré efter de millimeter, der er i vente."
+  },
+  "heavy-rain-colombia": {
+    "title": "Kraftig regn i Colombia — live-nowcast",
+    "label": "Colombia",
+    "metaTitle": "Kraftig regn i Colombia — hvor det øser hårdest ned",
+    "metaDesc": "Nedbøren i Colombias største byer, rangordnet vådest først for timerne forude: et hurtigt overblik over, hvor skybruddene lander, opdateret hver time.",
+    "leadCity": "Colombias kraftigste regn falder lige nu over {city}, hvor der ventes {value} mm i de kommende par timer. Mellem Chocó, hvor Quibdó hører til de vådeste beboede steder på Jorden, og indlandets uvejrsfyldte dale oplister denne live-rangliste landets {count} vådeste byer, opdateret hver time.",
+    "leadEmpty": "Regnen i Colombia kommer i to våde sæsoner på hver sin side af den intertropiske konvergenszone. Denne live-rangliste ordner Quibdó, Buenaventura, Cali, Medellín og Villavicencio efter den regn, nowcastet venter."
+  },
+  "heavy-rain-costa-rica": {
+    "title": "Kraftig regn i Costa Rica — live-rangliste",
+    "label": "Costa Rica",
+    "metaTitle": "Kraftig regn i Costa Rica — de vådeste byer live",
+    "metaDesc": "Den costaricanske by, der venter mest regn i de kommende par timer, ligger øverst her, med resten af ranglisten bag sig og en ny rækkefølge hver time.",
+    "leadCity": "{value} mm regn er på vej mod {city}, inden der er gået to timer, det højeste tal i Costa Rica. De kraftigste byger lander på Stillehavskysten mod syd, omkring Osa-halvøen og Golfo Dulce, hvor en temporal kan holde i dagevis, mens Valle Central ligger i læ af Talamanca-bjergene. Tabellen med {count} byer ordnes om en gang i timen.",
+    "leadEmpty": "Costa Rica presser to nedbørsregimer sammen på få hundrede kilometer bjerge, og derfor kan San José, Alajuela, Heredia, Puntarenas og Pérez Zeledón ende i næsten hvilken som helst rækkefølge her. Tabellen begynder, så snart dataene gør."
+  },
+  "heavy-rain-ecuador": {
+    "title": "Kraftig regn i Ecuador — live-nowcast",
+    "label": "Ecuador",
+    "metaTitle": "Kraftig regn i Ecuador — de vådeste byer lige nu",
+    "metaDesc": "Live-nedbørsrangliste for Ecuador: hvilke byer får de kraftigste skybrud i dette øjeblik, fra Guayas-sletten til Oriente, opdateret hver time.",
+    "leadCity": "{city} får Ecuadors kraftigste regn med {value} mm i nowcast-vinduet. Kystsletten har sine våde måneder på hver side af nytår, mens Amazonas-skråningen i Oriente holder sig fugtig året rundt, så de to flanker sjældent bliver gennemblødt samtidig. De {count} vådeste byer sorteres på ny hver time.",
+    "leadEmpty": "Kysten eller Amazonas — hvor øser det hårdest ned? Når nowcastet er fyldt ud, rangordner denne side Guayaquil, Esmeraldas, Santo Domingo, Machala, Nueva Loja og flere byer efter den nedbør, der ventes som den næste."
+  },
+  "heavy-rain-ethiopia": {
+    "title": "Kraftig regn i Etiopien — live-nowcast",
+    "label": "Etiopien",
+    "metaTitle": "Kraftig regn i Etiopien — kiremt-regn by for by",
+    "metaDesc": "Etiopiens regn i én live-liste: hvilke byer får de kraftigste byger i de kommende par timer, i højland som i lavland, opdateret hver time.",
+    "leadCity": "Den store regntid presser hårdest på {city} i denne time med {value} mm i nowcast-vinduet. Kiremt fra juni til september står for det meste af arbejdet og stuver skyerne op mod Chokebjergene og Den Blå Nils kløft, før de skyller videre mod søerne i Rift Valley. Listen over {count} byer bygges op igen hver time.",
+    "leadEmpty": "Falder Etiopiens kraftigste byger over Tanasøens bassin eller længere sydpå nede i dalen? Når nowcastet opdateres, sorterer denne rangliste Addis Abeba, Bahir Dar, Gondar, Jimma og Hawassa efter nedbør."
+  },
+  "heavy-rain-guatemala": {
+    "title": "Kraftig regn i Guatemala — live-nedbørsrangliste",
+    "label": "Guatemala",
+    "metaTitle": "Kraftig regn i Guatemala — timerne forude, rangordnet",
+    "metaDesc": "Til alle, der skal ud om lidt: guatemalanske byer stillet op efter den regn, nowcastet venter, med den vådeste øverst og ny rangordning hver time.",
+    "leadCity": "Nowcastet sætter {value} mm over {city}, mere end noget andet sted i Guatemala. Mellem maj og oktober læsser regntiden ned over Stillehavsskråningen oven for Escuintla og den caribiske side bag Izabal, mens eftermiddagens uvejr hober sig op langs Sierra Madre. {count} byer, og ranglisten laves om hver time.",
+    "leadEmpty": "Guatemalas regntid varer fra maj til oktober med en pause midtvejs, canículaen. Når nowcastet er fyldt ud, ordnes Guatemala City, Mixco, Quetzaltenango, Cobán og Puerto Barrios efter de millimeter, der ventes som de næste."
+  },
+  "heavy-rain-honduras": {
+    "title": "Kraftig regn i Honduras — live-nedbørsrangliste",
+    "label": "Honduras",
+    "metaTitle": "Nedbør i Honduras — live-rangliste over de vådeste byer",
+    "metaDesc": "Honduras by for by, efterhånden som hvert nowcast lander: hvilke steder bliver gennemblødt, hvilke holder sig tørre, og hvor meget, med ny sortering hver time.",
+    "leadCity": "Honduras' kraftigste nowcast dækker {city}, hvor {value} mm er i vente inden for to timer. Regnen bliver på den caribiske flanke — Sula-sletten, som Mitch oversvømmede i 1998, og Aguándalen bag den — hvor vinterens nortes holder den i gang længe efter, at november har lukket orkansæsonen. {count} byer, der bytter plads fra time til time.",
+    "leadEmpty": "Roatán og Islas de la Bahía fanger den samme caribiske fugt som fastlandskysten, mens Tegucigalpa ligger højt i et bjergbassin. De første tal rangordner San Pedro Sula, La Ceiba, El Progreso, Choluteca og hovedstaden efter nedbør."
+  },
   "heavy-rain-india": {
     "title": "Kraftig regn i Indien — live-tracker",
     "label": "Indien",
@@ -1047,6 +1327,14 @@
     "leadCity": "Den kraftigste regn i Japan lige nu falder i {city} med {value} mm i nowcast-vinduet. Når baiu-regnfronten og forbipasserende tyfoner gennembløder øgruppen, oplister denne live-rangliste landets {count} vådeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er regnen i Japan kraftigst lige nu — på Kyushu eller ved Stillehavskysten? Så snart målingerne ankommer, sorterer denne live-rangliste Tokyo, Osaka, Fukuoka, Kagoshima og flere efter nedbør."
   },
+  "heavy-rain-kenya": {
+    "title": "Kraftig regn i Kenya — live-nedbørsrangliste",
+    "label": "Kenya",
+    "metaTitle": "Kraftig regn i Kenya — de vådeste byer lige nu",
+    "metaDesc": "Se hvilke kenyanske byer der får regn i de kommende par timer, fra skybrud i højlandet til byger på kyststriben, sorteret på ny hver time.",
+    "leadCity": "Regnen i Kenya er kraftigst i {city} i denne time med {value} mm ventet i nowcast-vinduet. Uanset om det er den lange regntid fra marts til maj eller den korte fra oktober til december, der er på spil, rangordnes {count} byer her, fra foden af Mount Kenya til Det Indiske Ocean, og rækkefølgen tegnes op igen hver time.",
+    "leadEmpty": "Hvor i Kenya ligger det kraftigste skybrud — ved søbredden mod vest eller på skråningerne under Aberdarebjergene? Når nowcastet ankommer, sorterer denne rangliste Nairobi, Kisumu, Eldoret, Nakuru og Mombasa efter nedbør."
+  },
   "heavy-rain-malaysia": {
     "title": "Kraftig regn i Malaysia — live-nedbørsrangliste",
     "label": "Malaysia",
@@ -1054,6 +1342,30 @@
     "metaDesc": "Live-nedbørsrangliste for Malaysia til alle, der følger tengkujuh-skyllene på østkysten eller eftermiddagens tordenbyger over Sarawak, sorteret på ny hver time.",
     "leadCity": "Ingen by i Malaysia er vådere lige nu end {city} med {value} mm ventet i nowcast-vinduet. Fra Kelantan-kysten i nordøstmonsunens greb til flodbyerne i Sarawak ordner denne live-rangliste landets {count} vådeste byer, opdateret hver time.",
     "leadEmpty": "Hvilken side af landet får regnen i dette øjeblik — den tengkujuh-gennemblødte østkyst eller den fjerne bred af Det Sydkinesiske Hav? Så snart målingerne lander, sorterer denne rangliste Kuantan, Kota Bharu, Kuching, Sandakan og flere efter nedbør."
+  },
+  "heavy-rain-mozambique": {
+    "title": "Regn i Mozambique — live-nowcast",
+    "label": "Mozambique",
+    "metaTitle": "Regn over Mozambique — live-nowcast for de store byer",
+    "metaDesc": "Nedbørs-nowcast for Mozambiques største byer, der følger uvejret fra Rovuma i det yderste nord til Savedalen mod syd, med nye målinger hver time.",
+    "leadCity": "Den kraftigste regn i Mozambique falder over {city} med {value} mm ventet i nowcast-vinduet. Regnen når kysten inde fra Mozambiquekanalen, hvor cyklonsæsonen løber fra omkring november til april, og breder sig derpå ind over Zambezideltaet og Púngoès flodslette. {count} byer rangordnes, med ny sortering hver time.",
+    "leadEmpty": "Hvor meget regn er på vej mod kysten ved Mozambiquekanalen i de kommende par timer? Når nowcastet er fyldt ud, ordner denne live-side Beira, Quelimane, Nacala, Pemba og Inhambane efter ventet nedbør."
+  },
+  "heavy-rain-nigeria": {
+    "title": "Kraftig regn i Nigeria — live-nedbørsrangliste",
+    "label": "Nigeria",
+    "metaTitle": "Kraftig regn i Nigeria — hvor det øser hårdest ned",
+    "metaDesc": "Nowcast-rangliste over nedbøren i Nigeria: de byer, der får den kraftigste regn i de kommende par timer i monsunmånederne, opdateret hver time.",
+    "leadCity": "I de kommende par timer ventes den kraftigste regn i Nigeria i {city} med {value} mm. Fugt, der strømmer ind fra Bonnybugten, holder Nigerdeltaet og Cross River-bassinet vådest gennem monsunmånederne. Denne live-rangliste sorterer {count} byer efter den regn, der stadig er i vente, opdateret hver time.",
+    "leadEmpty": "Nigerias kraftigste regn i de kommende par timer kan lande alle vegne fra kystens vandløb til Mambilla-højlandet. Når nowcastet opdateres, oplister denne rangliste Port Harcourt, Warri, Calabar og Uyo efter ventet nedbør."
+  },
+  "heavy-rain-panama": {
+    "title": "Kraftig regn i Panama — live-tracker",
+    "label": "Panama",
+    "metaTitle": "Regn i Panama — hvor skybruddene er kraftigst nu",
+    "metaDesc": "Et kortsigtet blik på hvilke panamanske byer der ligger under den kraftigste regn i timerne forude, ikke et sæsonbillede, med rækkefølgen tjekket igen hver time.",
+    "leadCity": "Den vådeste måling på Panamas tavle tilhører {city} med {value} mm i de to timer, nowcastet dækker. Regn over Chagres-bassinet gør mere end at væde gaderne: den fylder Gatúnsøen, og kanalens sluser kører på det vand. Regntiden løber fra maj til midt i december. {count} byer, og rækkefølgen vender sig med timen.",
+    "leadEmpty": "Panamas caribiske side kender knap nok en tørtid, mens sletterne mod Stillehavet får en tydelig en fra januar. Colón, Changuinola, David, Santiago og La Chorrera indtager deres pladser i ranglisten nedenfor, så snart de første millimeter er inde."
   },
   "heavy-rain-philippines": {
     "title": "Kraftig regn i Filippinerne — live-tracker",
@@ -1086,6 +1398,22 @@
     "metaDesc": "Regn-nowcast for Taiwans største byer, der følger blommeregnen, sommerens tyfoner og nordøstmonsunen, bygget om hver time ud fra live-målinger.",
     "leadCity": "Taiwans kraftigste regn ligger over {city} med {value} mm ventet i nowcast-vinduet. Uanset om den falder fra forsommerens blommeregn, en forbipasserende tyfon eller nordøstmonsunen, der stuver skyer op mod bakkerne bag Lanyang-sletten, opdateres de {count} vådeste byer hver hele time.",
     "leadEmpty": "Keelung og Lanyang-sletten fanger øens vådeste vejr oftere end noget andet sted. Når nowcast-målingerne ankommer, rangordner denne tavle Keelung, Yilan, Hualien, Pingtung og flere efter den regn, der ventes næste gang."
+  },
+  "heavy-rain-tanzania": {
+    "title": "Kraftig regn i Tanzania — live-rangliste",
+    "label": "Tanzania",
+    "metaTitle": "Vuli- og masika-regn i Tanzania — nowcast hver time",
+    "metaDesc": "Nedbørs-nowcast for Tanzania: hvilke større byer venter de kraftigste byger som de næste, i den korte vuli-regntid eller midt i den våde sæson, opdateret hver time.",
+    "leadCity": "Tanzanias regntabel føres i denne time af {city} med {value} mm ventet i de kommende par timer. Bygerne bygger op over Victoriasøens bassin i masika-regntiden, hænger fast på Uluguru-bjergene og samler sig igen i det sydlige højland; {count} byer er oplistet, og rækkefølgen bygges op igen hver time.",
+    "leadEmpty": "Hvilken tanzaniansk by står over for den kraftigste byge? Så snart nowcastet har tal, rangordner denne side Mwanza, Bukoba, Morogoro, Mbeya og Arusha efter den regn, der ventes i de kommende par timer."
+  },
+  "heavy-rain-uganda": {
+    "title": "Kraftig regn i Uganda — live-regntracker",
+    "label": "Uganda",
+    "metaTitle": "Kraftig regn i Uganda — de vådeste byer ved søen",
+    "metaDesc": "Regnrangliste for Uganda i begge regntider, marts til maj og september til november: hvilke byer ligger under det næste uvejr, med ny sortering hver time.",
+    "leadCity": "Nattens uvejr over Victoriasøen går i land efter daggry, og i denne time sætter de {city} øverst på Ugandas regnliste med {value} mm i nowcast-vinduet. Rwenzoris skråninger og Mount Elgon vrider deres egne byger frem gennem begge regntider, og alle {count} byer her opdateres en gang i timen.",
+    "leadEmpty": "Ugandas regn kommer i to sæsoner, groft sagt marts til maj og igen fra september til november, mens nordet omkring Karamoja tørrer ud fra december. De første nowcast-værdier sætter Kampala, Entebbe, Jinja, Mbale og Gulu i rækkefølge efter nedbør."
   },
   "heavy-rain-uk": {
     "title": "Kraftig regn i Storbritannien — live-tracker",
@@ -1126,6 +1454,14 @@
     "metaDesc": "Live-lummerhedsrangliste for Japan: hvor luften føles mest trykkende lige nu, målt på dugpunkt, opdateret hver time.",
     "leadCity": "Det lummereste sted i Japan lige nu er {city} med et dugpunkt på {value} °C. Gennem den klæge japanske sommer oplister denne live-rangliste de {count} byer, hvor luften er mest trykkende, opdateret hver time.",
     "leadEmpty": "Hvor er der mest lummert i Japan lige nu — på Kanto-sletten eller mod vest? Så snart målingerne ankommer, sorterer denne live-rangliste Tokyo, Osaka, Nagoya, Fukuoka og flere efter dugpunkt."
+  },
+  "mugginess-panama": {
+    "title": "Lummer luft i Panama — live-dugpunktsrangliste",
+    "label": "Panama",
+    "metaTitle": "Dugpunkt i Panama — hvor luften føles tungest",
+    "metaDesc": "Live-dugpunktsrangliste for Panama: hvor luften føles mest trykkende lige nu, fra kysten ved Panamabugten til Azuero-lavlandet, opdateret hver time.",
+    "leadCity": "Luften i Panama er tungest i {city} med et dugpunkt på {value} °C. Dugpunktet måler den fugt, luften i virkeligheden bærer — den klamme fornemmelse, som den relative luftfugtighed skjuler — og den letter først, når tørtidens passatvind fejer hen over Arco Seco. Denne rangliste dækker de {count} lummereste byer, opdateret hver time.",
+    "leadEmpty": "Føles luften tungest ved Panamabugten eller i det tørrere Azuero-lavland? Så snart målingerne ankommer, sorterer denne rangliste Panama City, Chitré, Las Tablas, Aguadulce og Penonomé efter dugpunkt."
   },
   "mugginess-singapore": {
     "title": "Lummerhed i Singapore — live-dugpunkt",
@@ -1254,6 +1590,14 @@
     "metaDesc": "Live-havtemperaturrangliste for Italien: hvor badevandet er varmest lige nu, fra Adriaterhavet til Sicilien og Sardinien, opdateret hver time.",
     "leadCity": "Det varmeste badevand i Italien lige nu findes ved {city} med {value}°C. Fra Adriaterhavet til kysterne ved Sicilien og Sardinien oplister denne live-rangliste de {count} kyststeder med det varmeste hav, opdateret hver time.",
     "leadEmpty": "Hvor er havet varmest i Italien lige nu — i Adriaterhavet eller omkring øerne? Så snart målingerne ankommer, sorterer denne live-rangliste Napoli, Palermo, Bari, Cagliari og flere efter havtemperatur."
+  },
+  "sea-temperature-lebanon": {
+    "title": "Havtemperatur i Libanon — live-rangliste",
+    "label": "Libanon",
+    "metaTitle": "Havtemperatur i Libanon — det varmeste vand i dag",
+    "metaDesc": "Badevandstemperaturer langs Libanons middelhavskyst, rangordnet varmest først for badegæster fra Tripoli ned til Tyrus, og opdateret hver time.",
+    "leadCity": "Det varmeste badevand i Libanon findes ud for {city} med {value} °C. Dette er Det Levantinske Bassin, Middelhavets yderste østlige ende, hvor havet varmes langsomt op gennem foråret og derefter holder på varmen langt ind i efteråret. Havoverfladetemperaturer for {count} kystbyer, med ny rækkefølge hver time.",
+    "leadEmpty": "Badeforholdene skifter langs kystvejen fra nord til syd. Når målingerne af havoverfladen ankommer, rangordner denne side Batroun, Byblos, Jounieh, Damour og Sidon efter vandtemperatur, varmest først, tjekket hver time."
   },
   "sea-temperature-spain": {
     "title": "Havtemperatur i Spanien — live-rangliste",
@@ -1391,6 +1735,14 @@
     "leadCity": "Opstillet efter vindhastighed begynder Belgiens {count} byer med {city} på {value} km/t. De hårdeste stød følger med lavtryk, der glider ned over den sydlige Nordsø; derefter løber vinden ind i landet op ad Schelde, og det nøgne Hautes Fagnes-plateau har intet at bremse den med. Hver time bygges listen op på ny.",
     "leadEmpty": "Denne rangliste venter på de første vindmålinger. Når de tikker ind, indtager Ostende, Brugge, Gent og Bruxelles deres pladser efter vindhastighed, og den udsatte nordsøkyst ligger som regel foran det læfyldte indland."
   },
+  "storm-cuba": {
+    "title": "Storme på Cuba — live-vindtracker",
+    "label": "Cuba",
+    "metaTitle": "Storme på Cuba — live-vindhastigheder by for by",
+    "metaDesc": "Den aktuelle vindhastighed i hver større cubansk by, kraftigst først, fra de nordlige cayos til Windward-passagen, med ranglisten lavet om hver time.",
+    "leadCity": "Hvert tal her er en målt vindhastighed, ikke en varsling: {city} fører med {value} km/t. På en lang, smal ø mærker begge kyster passatvinden fra øst, men Sierra Maestra skærmer sydøstkysten, mens Cabo San Antonio ligger åbent mod Den Mexicanske Golf. De {count} mest blæsende byer sorteres på ny en gang i timen.",
+    "leadEmpty": "Fra juni til november er det troperne, der driver Cubas vind; om vinteren er det nortes, koldfronterne, der ankommer fra nordvest. Efterhånden som målingerne kommer ind, rangordner denne live-tavle Santiago de Cuba, Pinar del Río, Cienfuegos og Matanzas efter vindhastighed."
+  },
   "storm-czechia": {
     "title": "Storme i Tjekkiet — live-vindrangliste",
     "label": "Tjekkiet",
@@ -1398,6 +1750,14 @@
     "metaDesc": "Live-vindrangliste for Tjekkiet: atlantiske lavtryk trækker ind over Bøhmerskoven og Kæmpebjergenes kamme, og byernes vindhastigheder beregnes på ny hver time.",
     "leadCity": "Vinden blæser hårdest i {city} lige nu — {value} km/t. Det udsatte terræn mærker det først: Erzgebirges rand over det nordbøhmiske bassin, Jeseníkys kamme og de åbne sletter derimellem. Her er de {count} mest blæsende byer; rækkefølgen skifter med hver times opdatering.",
     "leadEmpty": "Vindhastighederne er ikke kommet ind endnu. Når de gør, bliver Prag, Plzeň, Ústí nad Labem, Liberec og Hradec Králové rangordnet fra den kraftigste vind og nedefter, og byerne oppe ved bjergkammene ligger som regel højt på listen."
+  },
+  "storm-dominican-republic": {
+    "title": "Storme i Den Dominikanske Republik — live-vind",
+    "label": "Den Dominikanske Republik",
+    "metaTitle": "Vind i Den Dominikanske Republik — hvor det blæser mest",
+    "metaDesc": "Live-vindrangliste for Den Dominikanske Republik: en nøgtern aflæsning af, hvor hårdt det blæser i hver by, ordnet fra mest blæsende og ned og bygget op igen hver time.",
+    "leadCity": "Den mest blæsende by i Den Dominikanske Republik er i øjeblikket {city} med {value} km/t. Orkansæsonen løber fra juni til november, og om vinteren når koldfronter frem til nordkysten, mens Cordillera Central bryder strømningen op inde i landet. De {count} mest blæsende byer står nedenfor, med ny sortering hver time.",
+    "leadEmpty": "Vinden i Den Dominikanske Republik kommer mest fra øst, ind fra Atlanterhavet på hver side af Samaná-halvøen. Når målingerne lander, placerer denne side Santo Domingo, Puerto Plata, La Romana og Higüey efter vindhastighed."
   },
   "storm-france": {
     "title": "Storme i Frankrig — live-vind og -regn",
@@ -1446,6 +1806,14 @@
     "metaDesc": "Live-vindrangliste for Italien: de mest blæsende byer fra den liguriske kyst til syd, når tramontana og libeccio blæser, opdateret hver time.",
     "leadCity": "Det mest blæsende sted i Italien lige nu er {city} med {value} km/t. Når tramontana- og libeccio-vindene fejer fra den liguriske kyst til syd, oplister denne live-rangliste landets {count} mest blæsende byer, opdateret hver time.",
     "leadEmpty": "Hvor stormfuldt er der i Italien lige nu — ved den nordvestlige kyst eller i syd? Så snart målingerne ankommer, sorterer denne live-rangliste Genova, Trieste, Cagliari, Bari og flere efter vindhastighed."
+  },
+  "storm-jamaica": {
+    "title": "Kraftig vind på Jamaica — live-rangliste",
+    "label": "Jamaica",
+    "metaTitle": "Vind på Jamaica — de mest blæsende byer time for time",
+    "metaDesc": "Et live-blik på hvor vinden er kraftigst på Jamaica: nordøstpassaten, sommerens troper og vinterens fronter, by for by, opdateret hver hele time.",
+    "leadCity": "Øverst på Jamaicas vindrangliste står {city}, hvor luften bevæger sig med {value} km/t. Nordøstpassaten når Blue Mountains først og skyller ned mod de tørrere sletter mod syd; troperne lægger deres eget vejr oveni mellem juni og november. Vindrækkefølgen for alle {count} byer blandes om time for time.",
+    "leadEmpty": "Jamaicas briser har deres egne navne — Doctor Breeze fra havet om dagen, Undertaker's Breeze fra bjergene om natten. Når målingerne ankommer, sætter denne live-liste Kingston, Montego Bay, Spanish Town, Portmore og Mandeville i vindrækkefølge."
   },
   "storm-japan": {
     "title": "Storme og tyfoner i Japan — live-vind og -regn",
@@ -1567,6 +1935,14 @@
     "leadCity": "Den stærkeste UV i Australien lige nu er i {city} med UV {value}. Under den bidende australske sol, fra den tropiske nord til indlandet, oplister denne live-rangliste de {count} byer med den højeste UV, opdateret hver time.",
     "leadEmpty": "Hvor er Australiens UV stærkest lige nu — i den tropiske nord eller i indlandet? Så snart målingerne ankommer, sorterer denne live-rangliste Darwin, Brisbane, Perth, Alice Springs og flere efter UV-indeks."
   },
+  "uv-index-bolivia": {
+    "title": "UV i højden i Bolivia — live-rangliste",
+    "label": "Bolivia",
+    "metaTitle": "UV-indeks i Bolivia — højdesolen rangordnet live",
+    "metaDesc": "Hvilke bolivianske byer står under den barskeste sol i dette øjeblik, og hvor meget højere altiplanoen ligger end lavlandet mod øst — tjekket igen hver time.",
+    "leadCity": "Den tynde, tørre luft over altiplanoen standser langt mindre ultraviolet stråling end luften ved havoverfladen, og {city} fører Bolivia med et UV-indeks på {value}. El Alto og Potosí ligger nær 4.000 m, hvor hver kilometers højde fjerner luft, der ellers ville optage strålingen, og salares kaster den tilbage op. Ranglisten løber op i {count} byer, skrevet om hver time.",
+    "leadEmpty": "Få beboede steder ligger så højt som den bolivianske altiplano, og over Cordillera Occidental er der endnu mindre luft til at dæmpe solen. El Alto, La Paz, Potosí, Sucre og Tarija fylder denne side, så snart målingerne begynder, med den barskeste sol først."
+  },
   "uv-index-chile": {
     "title": "UV-indeks i Chile — live-rangliste",
     "label": "Chile",
@@ -1574,6 +1950,14 @@
     "metaDesc": "Live-UV-rangliste for Chile: hvor solen er stærkest lige nu — blandt de højeste UV-værdier på Jorden, fra Atacama og sydpå — opdateret hver time.",
     "leadCity": "Det stærkeste UV i Chile lige nu er i {city} med UV {value}. Under den intense sol over Andesbjergene og Atacama — blandt de højeste UV-værdier på Jorden — oplister denne live-rangliste de {count} steder med det højeste UV, opdateret hver time.",
     "leadEmpty": "Hvor er UV-strålingen stærkest i Chile lige nu — i Atacama eller i centraldalen? Så snart målingerne ankommer, sorterer denne live-rangliste Antofagasta, Santiago, La Serena, Arica og flere efter UV-indeks."
+  },
+  "uv-index-ecuador": {
+    "title": "Ækvatorsol i Ecuador — live-UV-indeks",
+    "label": "Ecuador",
+    "metaTitle": "UV-indeks i Ecuador — den stærkeste sol, by for by",
+    "metaDesc": "Live-UV-rangliste for Ecuador, hvor middagssolen står næsten lodret året rundt, og sierraen ligger højt over disen; rækkefølgen tegnes op igen hver time.",
+    "leadCity": "Det stærkeste UV i Ecuador findes lige nu i {city} med et UV-indeks på {value}. På ækvator klatrer solen tæt på lodret midt på dagen i hver eneste måned, og i den interandinske dal over 2.500 m er der kun lidt atmosfære tilbage til at filtrere den. De {count} højeste værdier er oplistet her, opdateret hver time.",
+    "leadEmpty": "Hvor hårdt arbejder solen over sierraen i dag? Så snart målingerne ankommer, sorterer denne live-side Quito, Ambato, Riobamba, Cuenca, Loja og flere byer efter UV-indeks, med det stærkeste øverst."
   },
   "uv-index-new-zealand": {
     "title": "UV-indeks i New Zealand — live-rangliste",

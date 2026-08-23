@@ -167,6 +167,14 @@
     "leadCity": "Baltkrievijā pašlaik aukstākā ir {city} — {value} °C. Dziļi kontinenta iekšienē valsts atdziest no ziemeļu ezeraines lejup pa Dņepras baseinu līdz Polesijas Pripjatas purviem, un Baltkrievijas augstiene paceļ valsts vidieni vēl augstāk un aukstāk. Sakārtotas {count} pilsētas, un katra stunda atnes jaunu kārtojumu.",
     "leadEmpty": "Kura Baltkrievijas pilsēta šajā stundā tur valsts zemāko rādījumu? Kad pienāks pirmie novērojumi, šī tabula sakārtos Minsku, Vitebsku, Gomeļu, Mogiļovu un Brestu, ar dziļāko rādījumu augšgalā."
   },
+  "cold-snap-bolivia": {
+    "title": "Altiplano aukstums Bolīvijā — temperatūra tiešraidē",
+    "label": "Bolīvija",
+    "metaTitle": "Aukstuma vilnis Bolīvijā — kur termometrs zemākais",
+    "metaDesc": "Temperatūras reitings Bolīvijai tiešraidē: skaidras naktis augstajā plato un surazo, kas nāk no Čako uz ziemeļiem, izšķir, kurš ir aukstākais, pārrakstīts ik stundu.",
+    "leadCity": "Bolīvijas aukstuma reitinga augšgalā ir {city} ar {value} °C. Aukstums šeit ir augstuma, nevis ziemas jautājums Eiropas izpratnē: altiplano atdod savu siltumu dažu stundu laikā pēc saulrieta, un, kad surazo virzās uz ziemeļiem, dzestrums sasniedz arī Čako un ljanosus. {count} aukstākās pilsētas tiek pārkārtotas, ienākot jauniem mērījumiem.",
+    "leadEmpty": "Bolīvijas aukstums mīt augstu un iestājas strauji pēc tumsas. Tiklīdz novērojumi pienāks, šī lapa sarindos Oruro, Kočabambu, Santakrusu de la Sjerru, Trinidadu, Jakuibu un citas pilsētas pēc temperatūras, ar aukstāko pirmo."
+  },
   "cold-snap-canada": {
     "title": "Aukstuma vilnis Kanādā — temperatūra tiešraidē",
     "label": "Kanāda",
@@ -303,6 +311,14 @@
     "leadCity": "Ilgākais sausuma periods ASV pašlaik ir {city} — {value} dienas kopš pēdējā lietus. No sausajiem dienvidrietumiem līdz dienvidu līdzenumiem šis tiešraides reitings uzskaita {count} pilsētas, kur visilgāk nav lijis, atjaunots ik stundu.",
     "leadEmpty": "Kur ASV visilgāk nav lijis — dienvidrietumos vai Kalifornijā? Kad dati pienāks, šis tiešraides reitings sakārtos Fīniksu, Lasvegasu, Losandželosu, Elpaso un citas pilsētas pēc dienu skaita kopš lietus."
   },
+  "dust-storm-sudan": {
+    "title": "Habūba putekļi Sudānā — sekošana tiešraidē",
+    "label": "Sudāna",
+    "metaTitle": "Habūba putekļi pār Sudānu — augstākie līmeņi tagad",
+    "metaDesc": "Sudānas putekļi ir vasaras, nevis ziemas lieta: šis tiešraides reitings rāda, kur habūbu sezonā tuksneša putekļu koncentrācija ir visaugstākā, atjaunots ik stundu.",
+    "leadCity": "Vissmagākie tuksneša putekļi Sudānā karājas virs pilsētas {city} — {value} µg/m³. Šis ir habūbu laiks: no maija līdz septembrim smilšu siena traucas pa priekšu vasaras negaisiem, pacelta no Bajudas un Kordofānas kozas kāpām, un dienas gaisma uz stundu vai divām kļūst oranža. {count} pilsētas, atjaunotas katras stundas sākumā.",
+    "leadEmpty": "Kamēr nav pirmo putekļu vērtību, nav ko sakārtot. Tiklīdz tās pienāks, Hartūma, Omdurmāna, Portsudāna, Elfašira un Njala sarindosies pēc tuksneša smilšu daudzuma, kas karājas gaisā virs katras no tām."
+  },
   "feels-like-egypt": {
     "title": "Sajūtu karstums Ēģiptē — reitings tiešraidē",
     "label": "Ēģipte",
@@ -318,6 +334,14 @@
     "metaDesc": "Sajūtu temperatūras reitings Grieķijai tiešraidē: kur šķietamā temperatūra šobrīd ir visaugstākā, no iekšzemes līdzenumiem līdz salām, atjaunots ik stundu.",
     "leadCity": "Viskarstāk Grieķijā pašlaik sajūtas {city}, kur sajūtu temperatūra ir {value} °C. Tur, kur apvienojas karstums un mitrums, šis tiešraides reitings uzskaita {count} vietas, kur sajūtas viskarstāk, atjaunots ik stundu.",
     "leadEmpty": "Kur Grieķijā pašlaik sajūtas viskarstāk — iekšzemes līdzenumos vai salās? Kad dati pienāks, šis tiešraides reitings sakārtos Atēnas, Salonikus, Larisu, Irakliju un citas pilsētas pēc sajūtu temperatūras."
+  },
+  "feels-like-israel": {
+    "title": "Sajūtu karstums Izraēlā — reitings tiešraidē",
+    "label": "Izraēla",
+    "metaTitle": "Sajūtu karstums Izraēlā — smacīgākās pilsētas tiešraidē",
+    "metaDesc": "Sajūtu temperatūras reitings Izraēlai rāda, kā mitrais Vidusjūras gaiss piekrastes līdzenumā liek pēcpusdienai justies karstākai, nekā rāda termometrs.",
+    "leadCity": "Visaugstākā sajūtu temperatūra Izraēlā ir pilsētā {city} — {value} °C; tas ir rādītājs, kas karstumam pieskaita mitrumu. Piekrastes līdzenumā mitrs gaiss no Vidusjūras neļauj sviedriem iztvaikot, tāpēc Telaviva un Haifa bieži šķiet smagākas nekā sausākas iekšzemes pilsētas. Visas {count} pilsētas tiek pārkārtotas ik stundu.",
+    "leadEmpty": "Mitrums izšķir, kā piekraste patiesībā jūtas. Tiklīdz pienāks pirmie mērījumi, šī lapa sakārtos Ašdodu, Netāniju, Aškelonu, Hercliju un Nahariju pēc sajūtu temperatūras, augstāko augšgalā, ar secību, kas tiek pārzīmēta ik stundu."
   },
   "feels-like-italy": {
     "title": "Sajūtu karstums Itālijā — reitings tiešraidē",
@@ -439,6 +463,30 @@
     "leadCity": "Spēcīgākais sals Apvienotajā Karalistē šonakt ir {city}, kur temperatūra nokrītas līdz {value} °C. No salam pakļautajām Skotijas ielejām līdz aizvējainām iekšzemes ieplakām šis tiešraides reitings uzskaita {count} aukstākās nakts vietas, atjaunots ik stundu.",
     "leadEmpty": "Kur Apvienotajā Karalistē sals šonakt spēcīgākais — Skotijas ielejās vai Anglijas iekšzemē? Kad dati pienāks, šis tiešraides reitings sakārtos Avīmoru, Brēmaru, Šoberiju, Bensonu un citas pilsētas pēc nakts minimuma."
   },
+  "harmattan-dust-ghana": {
+    "title": "Harmatāns Ganā — putekļu reitings tiešraidē",
+    "label": "Gana",
+    "metaTitle": "Harmatāns Ganā — kur putekļi ir visblīvākie",
+    "metaDesc": "Harmatāna putekļu reitings Ganai, kad decembra dūmaka sniedzas no ziemeļu zālājiem līdz pat piekrastei, ar svaigu sakārtojumu ik stundu.",
+    "leadCity": "{city} pašlaik nes Ganas lielāko putekļu slodzi — {value} µg/m³. Katru decembri harmatāns dzen tuksneša putekļus uz dienvidiem, padara debesis pelēkas virs Tamales un Kumasi un sasniedz krastu Akrā, aizplūstot tālāk pār Beninas līci. Šeit ir sakārtotas {count} pilsētas, pārrēķinātas ik stundu.",
+    "leadEmpty": "Cik tālu harmatāna dūmaka šodien aizvirzījusies — vai jau līdz piekrastei? Tiklīdz putekļu modelis sniegs datus, šis tiešraides reitings sakārtos Tamali, Kumasi, Akru un Keipkostu pēc tuksneša putekļu koncentrācijas."
+  },
+  "harmattan-dust-nigeria": {
+    "title": "Harmatāna putekļi Nigērijā — sekošana tiešraidē",
+    "label": "Nigērija",
+    "metaTitle": "Harmatāna putekļi Nigērijā — kur dūmaka ir biezākā",
+    "metaDesc": "Tuksneša putekļu reitings Nigērijas ziemeļiem harmatāna sezonā: kur no decembra līdz februārim Sahāras dūmaka noguļas visbiezāk, ar atjaunojumu ik stundu.",
+    "leadCity": "Pašlaik biezākie harmatāna putekļi Nigērijā ir virs pilsētas {city} — {value} µg/m³. No decembra līdz februārim tos aiznes uz dienvidiem no Sahāras, un dūmaka dienām ilgi var nomākt sauli pār Katsinu, Čadas ezera baseinu un Džosas plato. Šis tiešraides reitings sakārto {count} pilsētas pēc putekļu daudzuma, stundu pēc stundas.",
+    "leadEmpty": "Harmatāns var dienām ilgi turēt Nigērijas ziemeļus zem pelēkām debesīm. Kad modeļa dati pienāks, šī lapa sakārtos Kano, Maiduguri, Džosu un Zariju pēc Sahāras putekļu daudzuma gaisā."
+  },
+  "harmattan-dust-senegal": {
+    "title": "Harmatāns pār Senegālu — putekļu reitings tiešraidē",
+    "label": "Senegāla",
+    "metaTitle": "Harmatāna dūmaka pār Senegālu — kur putekļi biezākie",
+    "metaDesc": "Tuksneša putekļu līmenis Senegālā pilsētu pa pilsētai: cik smaga šobrīd ir ziemas harmatāna dūmaka un kuras vietas atrodas zem tās, atjaunots ik stundu.",
+    "leadCity": "Ar {value} µg/m³ {city} atrodas zem biezākajiem harmatāna putekļiem Senegālā. No decembra līdz februārim šis sausais ziemeļaustrenis velk smalkas smiltis no Sahāras rietumiem un Mauritānijas ergiem, dienām ilgi balinot debesis virs Lugas un Džolofas. {count} pilsētas ar jauniem mērījumiem ik stundu.",
+    "leadEmpty": "Putekļu rādītāji vēl nav pienākuši. Kad tie būs klāt, šī lapa sakārtos Dakāru, Tjesu, Senluī, Djurbelu un Tūbu pēc tā, cik daudz Sahāras smilšu harmatāns tur gaisā virs tām."
+  },
   "heatwave-afghanistan": {
     "title": "Karstums Afganistānā — temperatūras reitings tiešraidē",
     "label": "Afganistāna",
@@ -462,6 +510,14 @@
     "metaDesc": "Karstuma reitings Alžīrijai tiešraidē: karstākās pilsētas no Vidusjūras piekrastes caur augstajiem plakankalniem līdz Sahāras dienvidiem, sakārtotas pēc temperatūras un atjaunotas ik stundu.",
     "leadCity": "Alžīrijā augstākā temperatūra pašreiz ir {city} — {value} °C. No Vidusjūras piekrastes caur augstajiem plakankalniem līdz Sahāras dienvidiem šis tiešraides reitings uzskaita valsts {count} karstākās pilsētas, atjaunots ik stundu.",
     "leadEmpty": "Kur Alžīrijā pašlaik karstāks — piekrastē vai Sahāras dienvidos? Kad dati pienāks, šis tiešraides reitings sakārtos Alžīru, Orānu, Konstantīnu, Varglu un citas pilsētas pēc temperatūras."
+  },
+  "heatwave-angola": {
+    "title": "Karstuma vilnis Angolā — temperatūra tiešraidē",
+    "label": "Angola",
+    "metaTitle": "Karstuma vilnis Angolā — miglains krasts, karsta zemiene",
+    "metaDesc": "Angolas lielākās pilsētas, sakārtotas pēc pašreizējās temperatūras, rāda, vai dienas karstums mīt ziemeļos, austrumos Lundās vai lejup pret Kuneni.",
+    "leadCity": "Tur, kur aukstā Bengelas straume zaudē savu tvērienu, Angola sasilst strauji: {city} rāda {value} °C un apsteidz visas pārējās šeit uzskaitītās pilsētas. Namibi un Lobito piekraste patur savu kasimbu miglu, kamēr zemiene aiz planalto kāpj arvien augstāk, un šī {count} pilsētu tabula tiek atsvaidzināta ik stundu.",
+    "leadEmpty": "Vai Angolā karstāk ir pie Kvanzas lejteces vai austrumos pret Mošiko? Luanda, Huambo, Malanže, Saurimo un Menongi ieņems savu vietu, tiklīdz pienāks pirmās vērtības."
   },
   "heatwave-argentina": {
     "title": "Karstuma vilnis Argentīnā — temperatūra tiešraidē",
@@ -559,6 +615,14 @@
     "leadCity": "Šobrīd karstākā pilsēta Ķīnā ir {city} ar {value} °C. No Jandzi baseina «krāsns pilsētām» līdz Turfānas ieplakai Sjiņdzjanā šis tiešraides reitings uzskaita valsts {count} karstākās pilsētas, atjaunots ik stundu.",
     "leadEmpty": "Kur Ķīnā pašlaik karstāks — Jandzi baseinā vai Sjiņdzjanas tuksnesī? Kad dati pienāks, šis tiešraides reitings sakārtos Čuncjinu, Uhaņu, Sjaņu, Turfānu un citas pilsētas pēc temperatūras."
   },
+  "heatwave-colombia": {
+    "title": "Karstuma vilnis Kolumbijā — temperatūra tiešraidē",
+    "label": "Kolumbija",
+    "metaTitle": "Karstuma vilnis Kolumbijā — karstāko pilsētu reitings",
+    "metaDesc": "Kolumbijas lielāko pilsētu temperatūras reitings tiešraidē, sakārtots ar karstāko pirmo, lai dienas patiesā galējība būtu redzama uzreiz, sekots stundu pēc stundas.",
+    "leadCity": "Kolumbijā šajā stundā nekur nav siltāks gaiss nekā pilsētā {city} — {value} °C. Karstums šeit pieder Karību līdzenumam un Magdalenas ielejai, no Laguahiras līdz Tatakoas tuksnesim, nevis vēsajām Austrumkordiljeras pilsētām. {count} karstākās pilsētas tiek pārkārtotas ik stundu.",
+    "leadEmpty": "Pirms pirmajiem mērījumiem nekas nav sakārtots. Kolumbijas karstākais gaiss krājas Sesaras un Sinu zemienēs, nevis uz plato, tāpēc vērts sekot Barankiljai, Santamartai, Valjeduparai, Monterijai un Neivai."
+  },
   "heatwave-croatia": {
     "title": "Karstuma vilnis Horvātijā — temperatūra tiešraidē",
     "label": "Horvātija",
@@ -566,6 +630,14 @@
     "metaDesc": "Karstuma reitings Horvātijai tiešraidē: karstākās pilsētas no Slavonijas Panonijas līdzenuma līdz Dalmācijas piekrastei, sakārtotas pēc temperatūras un atjaunotas ik stundu.",
     "leadCity": "Horvātijā karstākā vieta tobrīd ir {city}, kur gaiss sasilis līdz {value} °C. No Slavonijas Panonijas līdzenuma līdz Dalmācijas piekrastei šis tiešraides reitings uzskaita valsts {count} karstākās pilsētas, atjaunots ik stundu.",
     "leadEmpty": "Kur Horvātijā pašlaik karstāks — iekšzemes Slavonijā vai Dalmācijas piekrastē? Kad dati pienāks, šis tiešraides reitings sakārtos Zagrebu, Splitu, Osijeku un citas pilsētas pēc temperatūras."
+  },
+  "heatwave-cuba": {
+    "title": "Karstuma vilnis Kubā — pilsētu temperatūra tiešraidē",
+    "label": "Kuba",
+    "metaTitle": "Karstuma vilnis Kubā — karstākās pilsētas tagad",
+    "metaDesc": "Karstuma reitings Kubai tiešraidē: dienas augstākos rādījumus parasti notur Kamagvei līdzenumi un sausais Gvantanamo baseins, un reitings pārbūvējas ik stundu.",
+    "leadCity": "Jūras vējš pēcpusdienā dzesē Kubas krastus, kamēr iekšzeme lēnām cepas, un šajā stundā augstāko rādījumu notur {city} — {value} °C. Karstums vispirms krājas Kauto ielejā un zemajos centrālajos līdzenumos. Šeit ir uzskaitītas {count} karstākās pilsētas, pārkārtotas ik stundu.",
+    "leadEmpty": "Kubas augstākās temperatūras parasti parādās iekšzemē vai aizvējainajā dienvidu krastā, nevis vējainajos ziemeļos. Havana, Olgina, Lastunasa un Bajamo šeit tiek sakārtotas pēc gaisa temperatūras, karstākā pirmā, ar secību, kas tiek noteikta no jauna ik stundu."
   },
   "heatwave-cyprus": {
     "title": "Karstuma vilnis Kiprā — temperatūra tiešraidē",
@@ -591,6 +663,14 @@
     "leadCity": "Šobrīd Dānijā siltākā vieta ir {city} ar {value} °C. No Jitlandes pussalas pāri Fīnai līdz Zēlandei šis tiešraides reitings uzskaita valsts {count} siltākās pilsētas, atjaunots ik stundu.",
     "leadEmpty": "Kur Dānijā pašlaik siltāks — Jitlandē vai Zēlandē? Kad dati pienāks, šis tiešraides reitings sakārtos Kopenhāgenu, Orhūsu, Odensi, Olborgu un citas pilsētas pēc temperatūras."
   },
+  "heatwave-dominican-republic": {
+    "title": "Karstuma vilnis Dominikānā — reitings tiešraidē",
+    "label": "Dominikāna",
+    "metaTitle": "Karstums Dominikānā — karstākās pilsētas tiešraidē",
+    "metaDesc": "Kur Dominikānā šobrīd koncentrējas karstums: aizvējainās iekšzemes ielejas parasti pārspēj vējaino piekrasti, un secība tiek pārrēķināta ik stundu.",
+    "leadCity": "Dominikānā karstuma sarakstu šobrīd atver {city} ar {value} °C. Karstums krājas aizvējainajā Sibao ielejā un pussausajā Enrikiljo ieplakā, baseinā ap Enrikiljo ezeru, kas atrodas zem jūras līmeņa. Šeit ir sakārtotas {count} karstākās pilsētas ar atjaunojumu ik stundu.",
+    "leadEmpty": "Iekšzemes karstums un piekrastes vējš Dominikānā reti sader. Kad pirmie mērījumi būs klāt, tabula zemāk aizpildīsies ar Santjago, Sanfransisko de Makorisu, Sanhuanu de la Magvanu un Barahonu, ar karstāko pirmo."
+  },
   "heatwave-egypt": {
     "title": "Karstuma vilnis Ēģiptē — temperatūra tiešraidē",
     "label": "Ēģipte",
@@ -599,6 +679,14 @@
     "leadCity": "Ēģiptē karstākā vieta pašreiz ir {city}, kur termometrs rāda {value} °C. Gar Nīlu un apkārtējā tuksnesī, no Kairas līdz pat Asuānai, šis tiešraides reitings uzskaita valsts {count} karstākās pilsētas, atjaunots ik stundu.",
     "leadEmpty": "Kur Ēģiptē pašlaik karstāks — Nīlas deltā vai dienvidu tuksnesī? Kad dati pienāks, šis tiešraides reitings sakārtos Kairu, Gīzu, Luksoru, Asuānu un citas pilsētas pēc temperatūras."
   },
+  "heatwave-ethiopia": {
+    "title": "Karstuma vilnis Etiopijā — temperatūra tiešraidē",
+    "label": "Etiopija",
+    "metaTitle": "Karstuma vilnis Etiopijā — karstākās zemienes pilsētas",
+    "metaDesc": "Etiopijas karstums ir zemienes stāsts, un šis reitings seko tam no augstienes nokāpes līdz Afāras un Ogadenas līdzenumiem, pilsētu pa pilsētai, ik stundu.",
+    "leadCity": "Etiopijas karstuma tabulu vada {city} ar {value} °C. Siltums šeit pieder zemajai zemei, nevis plato — Danakilas ieplakai Afārā, Avašas ielejai un Ogadenas līdzenumiem uz austrumiem no nokāpes —, un visas {count} tabulas pilsētas tiek uzturētas aktuālas stundu pēc stundas.",
+    "leadEmpty": "Etiopijas karstākais gaiss reti noguļas uz plato; tas sakrājas Afāras un Somāles zemienēs. Kad mērījumi pienāks, šis reitings sakārtos Diredavu, Godi, Džidžigu, Semeru un Arbaminču pēc temperatūras."
+  },
   "heatwave-france": {
     "title": "Karstuma vilnis Francijā — temperatūra tiešraidē",
     "label": "Francija",
@@ -606,6 +694,14 @@
     "metaDesc": "Karstuma reitings Francijai tiešraidē: karstākās pilsētas no Ronas ielejas līdz Vidusjūras dienvidiem un dienvidrietumiem, sakārtotas pēc temperatūras un atjaunotas ik stundu.",
     "leadCity": "Francijā karstākā pilsēta šobrīd ir {city} ar {value} °C. No Ronas ielejas līdz Vidusjūras dienvidiem un dienvidrietumu līdzenumiem šis tiešraides reitings uzskaita valsts {count} karstākās pilsētas, atjaunots ik stundu.",
     "leadEmpty": "Kur Francijā pašlaik karstāks — Ronas ielejā vai Vidusjūras dienvidos? Kad dati pienāks, šis tiešraides reitings sakārtos Parīzi, Marseļu, Lionu, Tulūzu un citas pilsētas pēc temperatūras."
+  },
+  "heatwave-ghana": {
+    "title": "Karstuma vilnis Ganā — karstuma reitings tiešraidē",
+    "label": "Gana",
+    "metaTitle": "Karstuma vilnis Ganā — temperatūra pilsētās tiešraidē",
+    "metaDesc": "Ganas temperatūras tabula tiešraidē, kur asākais karstums parasti noguļas savannā virs Baltās Voltas, un secība tiek pārbūvēta ik stundu.",
+    "leadCity": "Ganā pašlaik nav siltākas pilsētas par {city} — {value} °C. Augšaustrumu un Augšrietumu apgabala atklātā savanna sasilst visātrāk, kamēr mežu josla un Voltas ezera krasti notur grādu vai divus. Šī tiešraides tabula sakārto valsts {count} karstākās pilsētas un pārkārtojas katras stundas sākumā.",
+    "leadEmpty": "Vai Ganas karstums ir stiprākais augšā savannā, vai iekšzemē aiz mežu joslas? Tiklīdz mērījumi pienāks, šī tabula sakārtos Bolgatangu, Vu, Sunjani un Tečimanu pēc pašreizējās temperatūras."
   },
   "heatwave-greece": {
     "title": "Karstuma vilnis Grieķijā — temperatūra tiešraidē",
@@ -671,6 +767,14 @@
     "leadCity": "Pašlaik Īrijā siltākā vieta ir {city}, {value} °C. No aizsegtajiem centrālajiem apgabaliem līdz saulainākajiem dienvidaustrumiem šis tiešraides reitings uzskaita valsts {count} siltākās pilsētas, atjaunots ik stundu.",
     "leadEmpty": "Kur Īrijā pašlaik siltāks — centrālajos apgabalos vai dienvidaustrumos? Kad dati pienāks, šis tiešraides reitings sakārtos Dublinu, Korku, Limeriku, Kilkeniju un citas pilsētas pēc temperatūras."
   },
+  "heatwave-israel": {
+    "title": "Karstuma vilnis Izraēlā — temperatūra tiešraidē",
+    "label": "Izraēla",
+    "metaTitle": "Karstuma vilnis Izraēlā — šaravs un ielejas dibens",
+    "metaDesc": "Temperatūras reitings Izraēlai tiešraidē, sekojot karstumam, kas sakrājas Jordānas ielejā, Nāves jūras baseinā un Aravā, atjaunots ik stundu.",
+    "leadCity": "Šobrīd Izraēlā nekas nepārspēj {city} — {value} °C. Karstums vispirms sakrājas grābena dibenā — Jordānas ielejā, Nāves jūras baseinā un Aravā —, un, kad iestājas šaravs, tas izplatās uz rietumiem pār pakalniem. Šis tiešraides reitings aptver valsts {count} karstākās pilsētas un tiek atjaunots ik stundu.",
+    "leadEmpty": "Arava un Jordānas ieleja dienas maksimumu mēdz dalīt savā starpā, un tuvu aiz tām ir Negevas ziemeļi — kuram tas pieder tagad? Kad novērojumi pienāks, šī tabula sarindos Eilatu, Tiberiādu, Bētšeanu un Bērševu pēc gaisa temperatūras."
+  },
   "heatwave-italy": {
     "title": "Karstuma vilnis Itālijā — temperatūra tiešraidē",
     "label": "Itālija",
@@ -678,6 +782,14 @@
     "metaDesc": "Karstuma reitings Itālijai tiešraidē: karstākās pilsētas no Po līdzenuma līdz Sicīlijai un Sardīnijai, sakārtotas pēc temperatūras un atjaunotas ik stundu.",
     "leadCity": "Itālijā augstākā temperatūra pašlaik ir {city}, kur gaiss sakarsis līdz {value} °C. No sutīgā Po līdzenuma līdz Sicīlijai un Sardīnijai šis tiešraides reitings uzskaita valsts {count} karstākās pilsētas, atjaunots ik stundu.",
     "leadEmpty": "Kur Itālijā pašlaik karstāks — Po līdzenumā vai dienvidu salās? Kad dati pienāks, šis tiešraides reitings sakārtos Romu, Milānu, Neapoli, Palermo un citas pilsētas pēc temperatūras."
+  },
+  "heatwave-ivory-coast": {
+    "title": "Karstums Kotdivuārā — pilsētu reitings tiešraidē",
+    "label": "Kotdivuāra",
+    "metaTitle": "Kotdivuāras karstums — karstākās pilsētas tiešraidē",
+    "metaDesc": "Karstuma reitings tiešraidē lielākajām Kotdivuāras pilsētām, sakārtots pēc pašreizējās gaisa temperatūras un pārkārtots ik stundu, lai rādītu, kur diena ir smagākā.",
+    "leadCity": "Kotdivuāras siltākais rādījums ir pilsētā {city} — {value} °C. Temperatūra ir visaugstākā sausajos mēnešos pirms pirmajām lietavām, kad savanna aiz Komoe un Bandamas upēm apsteidz dienvidu mežu joslu, bet jūras vējš no Gvinejas līča notur lagūnu piekrasti. {count} pilsētas, pārkārtotas ik stundu.",
+    "leadEmpty": "Kotdivuāras ziemeļi ir karstāki nekā piekraste, un šis reitings parāda šo starpību. Kad mērījumi pienāks, tas sakārtos Korhogo, Ferkesedugu, Buake, Odjenē un Bonduku pēc temperatūras."
   },
   "heatwave-japan": {
     "title": "Karstuma vilnis Japānā — temperatūra tiešraidē",
@@ -687,6 +799,22 @@
     "leadCity": "Pašlaik karstākā pilsēta Japānā ir {city}, {value} °C. No sutīgajām Honsjū iekšzemes ieplakām līdz Kantō līdzenumam šis tiešraides reitings uzskaita valsts {count} karstākās pilsētas, atjaunots ik stundu.",
     "leadEmpty": "Kur Japānā pašlaik karstāks — iekšzemes ieplakās vai Kantō līdzenumā? Kad dati pienāks, šis tiešraides reitings sakārtos Tokiju, Osaku, Nagoju, Kumagaju un citas pilsētas pēc temperatūras."
   },
+  "heatwave-jordan": {
+    "title": "Karstuma vilnis Jordānijā — karstuma reitings tiešraidē",
+    "label": "Jordānija",
+    "metaTitle": "Karstuma vilnis Jordānijā — no grābena līdz Bādijai",
+    "metaDesc": "Karstuma reitings Jordānijai tiešraidē: kuras pilsētas ir augšgalā — no Vadi Aravas dibena līdz bazalta Bādijai austrumos —, ar sarakstu, kas pārbūvējas ik stundu.",
+    "leadCity": "Jordānijas augstākā temperatūra šajā stundā ir {value} °C, un tā mērīta pilsētā {city}. Valsts dalās starp augstieni ap Ammānu un Adžlunu, kas siltumu atdod pēc tumsas, un Vadi Aravas un austrumu Bādijas zemieni, kur hamsīns var noturēt temperatūru augstu visu dienu. {count} pilsētas, pārkārtotas ik stundu.",
+    "leadEmpty": "Jordānijas galējības atrodas tālu cita no citas: grābena dibens, dienvidu tuksnesis pie Vadi Rumas, ziemeļu plato. Kad mērījumi pienāks, šis reitings sarindos Akabu, Maānu, Zarku, Mafraku un Karaku pēc temperatūras, atjaunojot reizi stundā."
+  },
+  "heatwave-kenya": {
+    "title": "Karstuma vilnis Kenijā — temperatūra tiešraidē",
+    "label": "Kenija",
+    "metaTitle": "Karstuma vilnis Kenijā — kur valstī tagad karstākais",
+    "metaDesc": "Kenijas lielāko pilsētu temperatūras reitings tiešraidē, kur galējības parasti pieder sausajiem ziemeļiem un Tanas upes zemienei, atjaunots ik stundu.",
+    "leadCity": "Neviena Kenijas pilsēta šobrīd nav karstāka par {city} — {value} °C. Karstums sakrājas sausajās zemēs ap Turkanas ezeru un Čalbi tuksnesī un pēc tam izplatās lejup pa Tanas upes līdzenumiem, tālu no vēsajām augstienēm; šis reitings aptver {count} karstākās pilsētas un atjaunojas ik stundu.",
+    "leadEmpty": "Vai Kenijas karstums mīt tālajos ziemeļos vai austrumu līdzenumos? Tiklīdz mērījumi pienāks, šis tiešraides reitings sakārtos Lodvaru, Garisu, Vadžīru, Isiolo un Malindi pēc gaisa temperatūras."
+  },
   "heatwave-kuwait": {
     "title": "Karstuma vilnis Kuveitā — temperatūra tiešraidē",
     "label": "Kuveita",
@@ -694,6 +822,22 @@
     "metaDesc": "Karstuma reitings Kuveitai tiešraidē: karstākās pilsētas līča galā, vienas no karstākajām vietām uz Zemes, sakārtotas pēc temperatūras un atjaunotas ik stundu.",
     "leadCity": "{city} ar {value} °C pašlaik vada karstuma sarakstu Kuveitā. Persijas līča galā, kur vasaras rādījumi ir vieni no augstākajiem pasaulē, šis tiešraides reitings uzskaita valsts {count} karstākās pilsētas, atjaunots ik stundu.",
     "leadEmpty": "Cik nežēlīgs pašlaik ir Kuveitas karstums? Kad dati pienāks, šis tiešraides reitings sakārtos Kuveitu, El Ahmadi, Havalli un citas pilsētas pēc temperatūras."
+  },
+  "heatwave-lebanon": {
+    "title": "Karstuma vilnis Libānā — karstākās pilsētas tiešraidē",
+    "label": "Libāna",
+    "metaTitle": "Karstuma vilnis Libānā — temperatūra, karstākā pirmā",
+    "metaDesc": "Libānas pilsētu temperatūras reitings no Bekāas ielejas un Litani koridora līdz Libānas kalnu rietumu nogāzēm, atjaunots stundu pēc stundas.",
+    "leadCity": "{city} tagad rāda {value} °C — augstāko no visām Libānas pilsētām šodien. Iespiesta starp Libānas kalniem un Antilibānu, Bekāas ieleja pēcpusdienā strauji uzkarst un tikpat ātri atdziest, tiklīdz saule no tās nokāpj, kamēr krasts paliek maigāks un daudz lipīgāks. Pilnajā sarakstā ir {count} pilsētas, kas pārkārtojas ik stundu.",
+    "leadEmpty": "Starp krastu un Bekāu Libāna uztur divus klimatus vienlaikus. Kad pienāks pirmie mērījumi, šis reitings sakārtos Zahli, Baalbeku, Hermeli, Štauru un Aliju pēc gaisa temperatūras, karstāko pirmo, pārbūvējot ik stundu."
+  },
+  "heatwave-libya": {
+    "title": "Karstuma vilnis Lībijā — pilsētu temperatūra tiešraidē",
+    "label": "Lībija",
+    "metaTitle": "Karstuma vilnis Lībijā — krasts pret dziļo Sahāru",
+    "metaDesc": "Lībijas karstākā pilsēta mainās līdz ar vēju: šī ik stundu atjaunotā tabula sakārto lielākās pilsētas pēc temperatūras un rāda, vai šodienas maksimums ir iekšzemē vai krastā.",
+    "leadCity": "Lībijas lielāko pilsētu vidū augstākais rādījums šajā stundā ir {value} °C — pilsētā {city}. Sahāras iekšzeme ap Fezānu un šaurā piekrastes josla pie Sirtes līča var atrasties tālu viena no otras, un šeit uzskaitītās {count} pilsētas ir sarindotas ar karstāko pirmo, ar atjaunojumu ik stundu.",
+    "leadEmpty": "Kad giblis pūš uz ziemeļiem no Sahāras, krasts var sakarst ātrāk nekā tuksnesis aiz tā. Tripole, Bengāzi, Sebha, Misrāta un Tobruka ieņems savas vietas tabulā, tiklīdz pienāks pirmās temperatūras."
   },
   "heatwave-liechtenstein": {
     "title": "Karstuma vilnis Lihtenšteinā — temperatūra tiešraidē",
@@ -751,6 +895,14 @@
     "leadCity": "Marokā šobrīd priekšgalā ir {city} ar {value} °C. No Atlantijas piekrastes caur Atlasa kalniem līdz Sahāras dienvidiem šis tiešraides reitings uzskaita valsts {count} karstākās pilsētas, atjaunots ik stundu.",
     "leadEmpty": "Kur Marokā pašlaik karstāks — Atlantijas piekrastē vai Sahāras priekškalnu līdzenumos? Kad dati pienāks, šis tiešraides reitings sakārtos Marrākešu, Kasablanku, Fesu un citas pilsētas pēc temperatūras."
   },
+  "heatwave-mozambique": {
+    "title": "Mozambikas karstums — temperatūras reitings tiešraidē",
+    "label": "Mozambika",
+    "metaTitle": "Mozambikas karstuma reitings — no Tetes līdz Maputu",
+    "metaDesc": "Tiešraides skats uz to, kuras Mozambikas pilsētas šajā stundā ir karstākās — no Niasas augstienes un Nampulas plato līdz Indijas okeāna krastam —, ik stundu.",
+    "leadCity": "Sakārtojot pēc gaisa temperatūras, Mozambikas lielo pilsētu vidū šajā stundā pirmā ir {city} ar {value} °C. Niknākais karstums parasti uzkrājas Zambezi ielejā lejpus Kaorabasas un zemajā Limpopo apvidū Gazā, tālu no jūras vēja pār šaurumu. Šis tiešraides reitings aptver {count} pilsētas un tiek pārkārtots ik stundu.",
+    "leadEmpty": "Kur Mozambikas karstums ir asāks — dziļi iekšzemē vai gar Indijas okeāna krastu? Kad pienāks pirmie novērojumi, šis reitings sarindos Teti, Nampulu, Maputu, Matolu un Šaišai pēc temperatūras."
+  },
   "heatwave-myanmar": {
     "title": "Karstuma vilnis Mjanmā — temperatūra tiešraidē",
     "label": "Mjanma",
@@ -766,6 +918,14 @@
     "metaDesc": "Karstuma reitings Namībijai tiešraidē: karstākās pilsētas no Namības tuksneša piekrastes līdz Kalahari iekšzemei, sakārtotas pēc temperatūras un atjaunotas ik stundu.",
     "leadCity": "Pašlaik Namībijā karstākā vieta ir {city}, {value} °C. Starp Namības tuksnesi Atlantijas malā un Kalahari iekšzemi šis tiešraides reitings uzskaita valsts {count} karstākās mazpilsētas, atjaunots ik stundu.",
     "leadEmpty": "Kur Namībijā pašlaik karstāks — tuksneša piekrastē vai Kalahari iekšzemē? Kad dati pienāks, šis tiešraides reitings sakārtos Vindhuku, Volvisbeju, Ošakati un citas pilsētas pēc temperatūras."
+  },
+  "heatwave-nigeria": {
+    "title": "Karstuma vilnis Nigērijā — temperatūra tiešraidē",
+    "label": "Nigērija",
+    "metaTitle": "Karstuma vilnis Nigērijā — karstākās pilsētas tagad",
+    "metaDesc": "Karstuma reitings Nigērijai tiešraidē: kura lielpilsēta šajā stundā ir vissiltākā — no sausajiem Sokoto un Rimas līdzenumiem līdz Benues ielejai —, pārkārtots ik stundu.",
+    "leadCity": "Nigērijas karstums kulminē pilsētā {city}, kur gaiss sasniedzis {value} °C. No sausajiem Sokoto un Rimas līdzenumiem tālajos ziemeļrietumos līdz plašajai Benues ielejai austrumos šis tiešraides reitings sakārto valsts {count} karstākās pilsētas pēc pašreizējās gaisa temperatūras un atjaunojas ik stundu.",
+    "leadEmpty": "Kurā Nigērijas pilsētā šajā stundā ir visaugstākā temperatūra — tālajos ziemeļrietumos vai upju satekas zemienē? Tiklīdz pienāks pirmie mērījumi, šis reitings sakārtos Sokoto, Birninkebi, Jolu un Lokodžu pēc gaisa temperatūras."
   },
   "heatwave-north-macedonia": {
     "title": "Karstuma vilnis Ziemeļmaķedonijā — karstuma reitings",
@@ -790,6 +950,14 @@
     "metaDesc": "Karstuma reitings Pakistānai tiešraidē: karstākās pilsētas no Sindas līdzenumiem līdz Pandžābas dienvidiem, sakārtotas pēc temperatūras un atjaunotas ik stundu.",
     "leadCity": "Karstākā vieta Pakistānā pašlaik ir {city} ar {value} °C. No Sindas līdzenumiem — kur reģistrēti daži no augstākajiem rādījumiem uz Zemes — līdz Pandžābas dienvidiem šis tiešraides reitings uzskaita valsts {count} karstākās pilsētas, atjaunots ik stundu.",
     "leadEmpty": "Kur Pakistānā pašlaik karstāks — Sindā vai Pandžābas dienvidos? Kad dati pienāks, šis tiešraides reitings sakārtos Džakobabādu, Sibi, Multānu, Karāči un citas pilsētas pēc temperatūras."
+  },
+  "heatwave-paraguay": {
+    "title": "Karstuma vilnis Paragvajā — temperatūras reitings tiešraidē",
+    "label": "Paragvaja",
+    "metaTitle": "Karstuma vilnis Paragvajā — kuras pilsētas karstākās",
+    "metaDesc": "Tiešraides ieskats Paragvajas karstumā — no sausā Čako līdz Paranas ielejai austrumos —, ar katru lielāko pilsētu temperatūras secībā un atjaunojumu ik stundu.",
+    "leadCity": "Vasara Paragvajā ilgst no decembra līdz februārim, un {city} tagad reģistrē valsts augstāko temperatūru — {value} °C. Čako uz rietumiem no Paragvajas upes cepas smagāk nekā mitrie austrumi, un karsts, mitrs viento norte ceļ rādītājus, līdz to pārtrauc aukstā fronte. Jauna stunda nes jaunu secību visām {count} pilsētām.",
+    "leadEmpty": "Kura valsts puse šodien ir karstāka — sausais Čako vai mitrie austrumi? Tiklīdz temperatūras pienāks, šī lapa uzskaitīs Asunsjonu, Filadelfiju, Mariskalestigarribiju, Konsepsjonu un Enkarnasjonu ar karstāko augšgalā."
   },
   "heatwave-peru": {
     "title": "Karstuma vilnis Peru — temperatūra tiešraidē",
@@ -855,6 +1023,14 @@
     "leadCity": "Visaugstāko temperatūru Saūda Arābijā tobrīd reģistrē {city} — {value} °C. No Sarkanās jūras piekrastes caur Arābijas tuksnesi līdz Rijādai šis tiešraides reitings uzskaita karalistes {count} karstākās pilsētas, atjaunots ik stundu.",
     "leadEmpty": "Kur Saūda Arābijā pašlaik karstāks — Sarkanās jūras piekrastē vai tuksneša iekšienē? Kad dati pienāks, šis tiešraides reitings sakārtos Rijādu, Džidu, Meku un citas pilsētas pēc temperatūras."
   },
+  "heatwave-senegal": {
+    "title": "Karstuma vilnis Senegālā — temperatūra tiešraidē",
+    "label": "Senegāla",
+    "metaTitle": "Karstuma vilnis Senegālā — karstākās pilsētas ik stundu",
+    "metaDesc": "Ikvienam, kas plāno dienu iekšzemē vai pie jūras: Senegālas lielāko pilsētu tabula tiešraidē, sakārtota pēc pašreizējās gaisa temperatūras un atjaunota ik stundu.",
+    "leadCity": "Senegālas karstuma sarakstā pirmā ir {city} ar {value} °C. Niknākais karstums uzkrājas dziļi iekšzemē — virs Ferlo krūmājiem un Senegālas upes vidustecē —, kamēr vēsā Kanāriju straume notur Kapvēras pussalu dažus grādus zemāk. Pilnā tabula ar {count} pilsētām pārkārtojas ik stundu.",
+    "leadEmpty": "Senegālas karstums mīt dziļi iekšzemē, un šī lapa parāda, tieši kur. Kad pienāks pirmie mērījumi, tā sakārtos Matamu, Podoru, Lingēru, Tambakundu un Kaolaku no karstākās līdz vēsākajai un turpinās tās pārkārtot."
+  },
   "heatwave-serbia": {
     "title": "Karstuma vilnis Serbijā — temperatūra tiešraidē",
     "label": "Serbija",
@@ -911,6 +1087,14 @@
     "leadCity": "Kachchan — karsts un sauss vējš, kas no centrālajām augstienēm nolaižas austrumu zemienēs — spēj kādu tur esošu pilsētu pacelt pāri visai salai. Šajā stundā vadībā ir {city} ar {value} °C, priekšā ziemeļu sausajai zonai un zemei aiz Hambantotas; {count} pilsētas tiek sakārtotas no jauna katras stundas sākumā.",
     "leadEmpty": "Kas šodien ir karstāks — Džafnas pussala vai līdzenumi ap Anurādhapuru? Kad pienāks pirmās temperatūras, šis tiešraides reitings sarindos Džafnu, Anurādhapuru, Vavuniju, Trinkomalē un Hambantotu, karstāko vispirms."
   },
+  "heatwave-sudan": {
+    "title": "Sudānas karstuma vilnis — temperatūras reitings tiešraidē",
+    "label": "Sudāna",
+    "metaTitle": "Sudānas karstuma vilnis — karstākās pilsētas tiešraidē",
+    "metaDesc": "Sudānas lielāko pilsētu temperatūras tabula tiešraidē, veidota niknajām nedēļām pirms vasaras lietavām un pārkārtota katras stundas sākumā.",
+    "leadCity": "{value} °C pilsētā {city} — šajā stundā augstākas temperatūras Sudānā nav nekur. Vissmagākais karstums sakrājas virs Nūbijas tuksneša un Butanas līdzenumiem nedēļās, pirms lietavas virzās uz ziemeļiem, kamēr Sarkanās jūras piekraste sauso karstumu maina pret smagu mitrumu. Reitings aptver {count} pilsētas un atjaunojas ik stundu.",
+    "leadEmpty": "Vai tuksnešainie ziemeļi šodien ir karstāki par austrumu līdzenumiem? Tabula aizpildās, tiklīdz pienāk novērojumi, sarindojot Dongolu, Atbaru, Kasalu, Vadmadani un Elobeidu pēc temperatūras."
+  },
   "heatwave-switzerland": {
     "title": "Karstuma vilnis Šveicē — temperatūra tiešraidē",
     "label": "Šveice",
@@ -919,6 +1103,14 @@
     "leadCity": "Šveicē šobrīd visaugstāko temperatūru uzrāda {city} — {value} °C. No saulē izkarsētā Tičīno uz dienvidiem no Alpiem līdz Ronas un Reinas ielejām šis tiešraides reitings uzskaita valsts {count} karstākās pilsētas, atjaunots ik stundu.",
     "leadEmpty": "Kur Šveicē pašlaik karstāks — Tičīno uz dienvidiem no Alpiem vai Ronas ielejā? Kad dati pienāks, šis tiešraides reitings sakārtos Ženēvu, Cīrihi, Bāzeli, Lugāno un citas pilsētas pēc temperatūras."
   },
+  "heatwave-syria": {
+    "title": "Karstuma vilnis Sīrijā — temperatūras reitings tiešraidē",
+    "label": "Sīrija",
+    "metaTitle": "Karstuma vilnis Sīrijā — stepes karstums pret krastu",
+    "metaDesc": "Temperatūras reitings Sīrijai tiešraidē: kur atrodas dienas galējības — no Eifratas ielejas un atklātās Bādijas stepes līdz vēsākajām nogāzēm virs krasta.",
+    "leadCity": "No {count} Sīrijas pilsētām šajā sarakstā augšgalā ir {city} ar {value} °C. Dienas galējības parasti notur zemā, sausā Eifratas zemiene un atklātā Bādijas stepe, kamēr piekrastes kalni paliek maigāki, un secība šeit mainās stundu pēc stundas.",
+    "leadEmpty": "Sīrijas karstums šķeļas pie Ansārijas kalniem: vienā pusē jūras gaiss, otrā — stepe. Neko nevar sakārtot, kamēr nav pienākuši pirmie novērojumi; pēc tam Damaska, Alepo, Homsa, Deirezzora un Latakija ieņem vietas pēc temperatūras."
+  },
   "heatwave-taiwan": {
     "title": "Ekstrēms karstums Taivānā — pilsētu reitings tiešraidē",
     "label": "Taivāna",
@@ -926,6 +1118,14 @@
     "metaDesc": "Temperatūras reitings Taivānai tiešraidē — no karstuma, kas ieslodzīts Taipejas ieplakā, līdz fēna vējiem Centrālās kalnu grēdas aizvējā.",
     "leadCity": "Ar {value} °C {city} šajā stundā ir karstākā pilsēta Taivānā. Taipejas ieplakā karstumam nav kur aizplūst, savukārt fēna vēji, kas nolaižas no Centrālās kalnu grēdas, austrumu piekrasti ap Taidonu var uzsildīt vēl vairāk; {count} siltākās pilsētas tiek pārkārtotas stundu pēc stundas.",
     "leadEmpty": "Vai Taivānas karstums kulminē Taipejas ieplakā vai aizvēja austrumu piekrastē? Tiklīdz pienāks novērojumi, šis tiešraides reitings sakārtos Taipeju, Jauno Taipeju, Taojuaņu, Taidonu un citas pilsētas pēc gaisa temperatūras."
+  },
+  "heatwave-tanzania": {
+    "title": "Karstuma vilnis Tanzānijā — temperatūra tiešraidē",
+    "label": "Tanzānija",
+    "metaTitle": "Tanzānijas karstākās pilsētas tagad — reitings tiešraidē",
+    "metaDesc": "Tanzānijas lielāko pilsētu temperatūras reitings tiešraidē: kur mīt asākais karstums, no Masaju stepes līdz Rufidži zemienei, atjaunots ik stundu.",
+    "leadCity": "Nekur Tanzānijā pašlaik nav siltāk kā {city} — {value} °C. No sutīgās svahili piekrastes, kur kaskazi musons notur karstumu, līdz sausajam plato ap Dodomu un Singidu un līdz zemajam Tanganjikas ezera krastam šis tiešraides reitings seko valsts {count} karstākajām pilsētām stundu pēc stundas.",
+    "leadEmpty": "Vai Tanzānijas karstums kož asāk piekrastē vai centrālajā plato? Kad pienāks pirmie mērījumi, šis reitings sakārtos Daresalāmu, Dodomu, Taboru, Kigomu un Mtvaru pēc gaisa temperatūras."
   },
   "heatwave-thailand": {
     "title": "Karstuma vilnis Taizemē — temperatūra tiešraidē",
@@ -975,6 +1175,14 @@
     "leadCity": "Ukrainā karstuma saraksta priekšgalā izvirzījusies {city} ar {value} °C. Vispirms sasilst dienvidu stepe starp Dņepras lejteci un Melno jūru, un sausais suhovejs, kas pūš no līdzenumiem, var uzdzīt rādījumus vēl augstāk; šis tiešraides saraksts aptver valsts {count} karstākās pilsētas un tiek pārkārtots ik stundu.",
     "leadEmpty": "Ukrainas karstums nolaižas pār dienvidu stepi ilgi pirms tas sasniedz ziemeļu mežus. Kad pienāks pirmie mērījumi, zemāk esošais saraksts sarindos Hersonu, Mikolajivu, Odesu un Zaporižju pēc temperatūras."
   },
+  "heatwave-uruguay": {
+    "title": "Karstuma vilnis Urugvajā — pilsētu reitings tiešraidē",
+    "label": "Urugvaja",
+    "metaTitle": "Karstuma vilnis Urugvajā — temperatūra, karstākā pirmā",
+    "metaDesc": "Veidots ikvienam, kas seko Urugvajas vasaras karstumam: valsts galvenās pilsētas, sakārtotas pēc pašreizējās temperatūras un pārkārtotas ik stundu.",
+    "leadCity": "Salto un Paisandu pie Urugvajas upes parasti notur dienvidu vasaras karstāko gaisu, un šajā stundā saraksta galvgalī ir {city} ar {value} °C. Karstums tur turas, līdz no dienvidrietumiem uzspiež pampero. Sarakstā ir {count} pilsētas, un tas tiek sastādīts no jauna ik stundu.",
+    "leadEmpty": "Urugvajas vasara ilgst no decembra līdz februārim, un karstums krājas iekšzemē, nevis krastā. Tiklīdz pienāks pirmās temperatūras, Artigasa, Rivera, Takuarembo, Durasno un Montevideo tiks uzskaitītas ar karstāko pirmo."
+  },
   "heatwave-usa": {
     "title": "Karstuma vilnis ASV — temperatūra tiešraidē",
     "label": "ASV",
@@ -991,6 +1199,14 @@
     "leadCity": "No {count} pilsētām šajā reitingā karstākā pašlaik ir {city}, kur gaiss sasilis līdz {value} °C. Starp Kizilkumas smiltīm, Amudarjas lejteci un ar kalniem ieskauto Fergānas ieleju sausā kontinentālā vasara rādījumus valsts mērogā izstiepj ļoti tālu. Katras stundas mērījumi visu sarakstu sajauc no jauna.",
     "leadEmpty": "Kizilkumas smiltis, Amudarjas lejtece pie Nukusas, ar kalniem ieskautā Fergānas ieleja — kura no tām šobrīd ir karstākā? Sākot ar pirmajiem mērījumiem, šī tabula sakārtos Taškentu, Samarkandu, Buhāru, Namanganu un Nukusu, karstāko augšgalā."
   },
+  "heatwave-venezuela": {
+    "title": "Karstuma vilnis Venecuēlā — karstuma reitings tiešraidē",
+    "label": "Venecuēla",
+    "metaTitle": "Karstuma vilnis Venecuēlā — kur gaiss tagad karstākais",
+    "metaDesc": "Temperatūras reitings tiešraidē ikvienam, kas seko Venecuēlas sausās sezonas karstumam, sakārtots ar karstāko pirmo galvenajās pilsētās un atjaunots ik stundu.",
+    "leadCity": "{city} ieņem pirmo vietu Venecuēlas karstuma reitingā ar {value} °C. Karstums sakrājas Marakaibo baseinā, ko ieslēdz Perihas kalni, un izplatās uz austrumiem pār ljanosiem pretim Orinoko. Šis tiešraides reitings aptver {count} karstākās pilsētas un atjaunojas ik stundu.",
+    "leadEmpty": "Venecuēlas sausā sezona ilgst no decembra līdz aprīlim pasātu vējos, un tieši tad zemienes cepas vissmagāk. Tiklīdz mērījumi pienāks, Marakaibo, Barkisimeto, Barinasa, Maturina un Sjudadgvajana tiks uzskaitītas ar karstāko pirmo."
+  },
   "heatwave-vietnam": {
     "title": "Karstuma vilnis Vjetnamā — temperatūra tiešraidē",
     "label": "Vjetnama",
@@ -998,6 +1214,14 @@
     "metaDesc": "Karstuma reitings Vjetnamai tiešraidē: kuras pilsētas kļūst karstākās, kad gió Lào sasniedz ziemeļu centrālās provinces un Sarkanās upes deltu; jauna secība ik stundu.",
     "leadCity": "Gió Lào — Laosas vējš, kas pāri kalniem atnāk bez lietus — vispirms sasniedz ziemeļu centrālās provinces, un no turienes karstums virzās uz ziemeļiem Sarkanās upes deltā. Vissmagāk to izjūt {city} ar {value} °C, pirmā no {count} karstākajām pilsētām; secība mainās ar katru stundas mērījumu.",
     "leadEmpty": "Sarkanās upes delta un ziemeļu centrālā piekraste maksimumu reti sasniedz vienlaikus. Tiklīdz pienāks pirmie temperatūras mērījumi, šis tiešraides reitings sakārtos Hanoju, Haifonu, Thanhhoa, Vinhu un citas pilsētas, karstāko vispirms."
+  },
+  "heatwave-zambia": {
+    "title": "Karstuma vilnis Zambijā — karstuma reitings tiešraidē",
+    "label": "Zambija",
+    "metaTitle": "Karstuma vilnis Zambijā — kur plato ir viskarstākais",
+    "metaDesc": "Temperatūras reitings Zambijai tiešraidē: augstais plato pretstatā zemajām Zambezi un Luangvas ielejām, ar visām lielajām pilsētām pārkārtotām ik stundu.",
+    "leadCity": "No Luangvas ielejas dibena augšup uz Koperbeltas plato — Zambijā sakārtojumu lielā mērā nosaka augstums, un šajā stundā priekšgalā ir {city} ar {value} °C. Tai seko {count} pilsētas, sakārtotas pēc tikko ziņotās temperatūras, un saraksts tiek pārkārtots ik stundu.",
+    "leadEmpty": "Oktobris ir Zambijas karstais mēnesis, garā uzkrāšanās pirms lietavu sākuma. Lusaka, Livingstona, Mongu, Čipata un Kasama tiks sakārtotas no karstākās lejup, tiklīdz būs mērījumi, ar ko strādāt."
   },
   "heatwave-zimbabwe": {
     "title": "Karstuma vilnis Zimbabvē — temperatūra tiešraidē",
@@ -1023,6 +1247,62 @@
     "leadCity": "Vislielākais lietus Brazīlijā pašlaik ir pilsētā {city} — {value} mm nowcast logā. No Amazones baseina līdz lietus izmērcētajai dienvidu piekrastei šis tiešraides reitings uzskaita valsts {count} lietainākās pilsētas, atjaunots ik stundu.",
     "leadEmpty": "Kur Brazīlijā pašlaik lietus visstiprākais — Amazonē vai dienvidu piekrastē? Kad dati pienāks, šis tiešraides reitings sakārtos Belēnu, Manausu, Riodežaneiro, Blumenavu un citas pilsētas pēc nokrišņu daudzuma."
   },
+  "heavy-rain-cameroon": {
+    "title": "Lietusgāzes Kamerūnā — lietus reitings tiešraidē",
+    "label": "Kamerūna",
+    "metaTitle": "Kamerūnas lietainākās pilsētas — reitings tiešraidē",
+    "metaDesc": "Nokrišņu reitings Kamerūnai tiešraidē, aptverot dienvidu mežu joslu, Bamileke augstieni un tālo ziemeļu Sāhelu ap Maruu, ar atjaunojumu ik stundu.",
+    "leadCity": "Lietus krājas virs pilsētas {city} straujāk nekā jebkur citur Kamerūnā — tuvāko divu stundu laikā gaidāmi {value} mm. Musona gaiss no Gvinejas līča uzkrauj lietu Kamerūnas kalna jūras pusē, kamēr negaisi virzās gar Adamavas plato un Benues ieleju. Visas šeit uzskaitītās {count} pilsētas tiek pārkārtotas ik stundu.",
+    "leadEmpty": "Kur Kamerūnā šajā stundā līst visstiprāk? Tiklīdz nowcast būs skaitļi, šī lapa sakārtos Dualu, Kribi, Bamendu, Jaundi un Ngaunderi pēc tuvākajā laikā gaidāmajiem milimetriem."
+  },
+  "heavy-rain-colombia": {
+    "title": "Spēcīgs lietus Kolumbijā — nowcast tiešraidē",
+    "label": "Kolumbija",
+    "metaTitle": "Spēcīgs lietus Kolumbijā — kur līst visstiprāk",
+    "metaDesc": "Nokrišņi Kolumbijas lielākajās pilsētās, sakārtoti ar lietaināko pirmo tuvākajām stundām: ātrs ieskats, kur gāž lietus, ar atjaunojumu ik stundu.",
+    "leadCity": "Kolumbijas stiprākais lietus pašlaik ir pār pilsētu {city}, kur tuvāko divu stundu laikā prognozēti {value} mm. No Čoko, kur Kibdo ir viena no lietainākajām apdzīvotajām vietām uz Zemes, līdz negaisu barotajām iekšzemes ielejām šis tiešraides reitings uzskaita valsts {count} lietainākās pilsētas, atjaunots ik stundu.",
+    "leadEmpty": "Kolumbijā lietus sadalās divās mitrajās sezonās starptropiskās konverģences zonas abās pusēs. Šis tiešraides reitings sakārtos Kibdo, Buenaventuru, Kali, Medeljinu un Viljavisensio pēc lietus, ko paredz nowcast."
+  },
+  "heavy-rain-costa-rica": {
+    "title": "Spēcīgs lietus Kostarikā — reitings tiešraidē",
+    "label": "Kostarika",
+    "metaTitle": "Spēcīgs lietus Kostarikā — lietainākās pilsētas tiešraidē",
+    "metaDesc": "Kostarikas pilsēta, kurai tuvāko divu stundu laikā gaidāms visvairāk lietus, ir šeit augšgalā, aiz tās — pārējais reitings, ar jaunu secību ik stundu.",
+    "leadCity": "{value} mm lietus tuvāko divu stundu laikā virzās uz pilsētu {city} — augstākais rādītājs Kostarikā. Vissmagākās gāzes krīt dienvidu Klusā okeāna pusē, ap Osas pussalu un Dulses līci, kur temporal var noturēties dienām, kamēr Centrālā ieleja slēpjas Talamankas aizvējā. {count} pilsētu tabula pārkārtojas reizi stundā.",
+    "leadEmpty": "Kostarika dažos simtos kilometru kalnu ietilpina divus nokrišņu režīmus, tāpēc Sanhosē, Alahuela, Eredija, Puntarenasa un Peresseledona šeit var nonākt gandrīz jebkurā secībā. Tabula sākas, tiklīdz sākas dati."
+  },
+  "heavy-rain-ecuador": {
+    "title": "Spēcīgs lietus Ekvadorā — nowcast tiešraidē",
+    "label": "Ekvadora",
+    "metaTitle": "Spēcīgs lietus Ekvadorā — lietainākās pilsētas tagad",
+    "metaDesc": "Nokrišņu reitings Ekvadorai tiešraidē: kurās pilsētās šobrīd līst vissmagākās lietusgāzes — no Gvajasas līdzenuma līdz Oriente —, ar atjaunojumu ik stundu.",
+    "leadCity": "Ekvadoras stiprāko lietu saņem {city} — {value} mm nowcast logā. Piekrastes līdzenumam mitrie mēneši ir abpus jaunajam gadam, kamēr Oriente Amazones nogāze paliek mitra visu gadu, tāpēc abas puses reti izmirkst vienlaikus. {count} lietainākās pilsētas tiek pārkārtotas ik stundu.",
+    "leadEmpty": "Piekraste vai Amazone — kur gāž visstiprāk? Kad nowcast aizpildīsies, šī lapa sakārtos Gvajakilu, Esmeraldasu, Santodomingo, Mačalu, Nuevalohu un citas pilsētas pēc tuvākajā laikā gaidāmajiem nokrišņiem."
+  },
+  "heavy-rain-ethiopia": {
+    "title": "Spēcīgs lietus Etiopijā — nowcast tiešraidē",
+    "label": "Etiopija",
+    "metaTitle": "Spēcīgs lietus Etiopijā — kiremt lietavas pilsētās",
+    "metaDesc": "Etiopijas lietus vienā tiešraides sarakstā: kurās pilsētās tuvāko divu stundu laikā gaidāmas stiprākās lietusgāzes — gan augstienē, gan zemienē —, atjaunots ik stundu.",
+    "leadCity": "Lielās lietavas šajā stundā vissmagāk gulstas uz pilsētu {city}, kur nowcast logā gaidāmi {value} mm. Lielāko daļu darba padara jūnija–septembra kiremt, kas sakrāj mākoņus pie Čokes kalniem un Zilās Nīlas aizas, pirms tie pārplūst pretim Rifta ielejas ezeriem. Saraksts ar {count} pilsētām tiek pārbūvēts ik stundu.",
+    "leadEmpty": "Kur līst Etiopijas stiprākās lietusgāzes — pār Tanas ezera baseinu vai tālāk uz dienvidiem lejup pa ieleju? Kad nowcast atjaunosies, šis reitings sakārtos Adisabebu, Bahirdaru, Gondaru, Džimu un Havasu pēc nokrišņiem."
+  },
+  "heavy-rain-guatemala": {
+    "title": "Spēcīgs lietus Gvatemalā — nokrišņu reitings tiešraidē",
+    "label": "Gvatemala",
+    "metaTitle": "Spēcīgs lietus Gvatemalā — tuvākās stundas reitingā",
+    "metaDesc": "Ikvienam, kas drīz dodas ceļā: Gvatemalas pilsētas, sakārtotas pēc lietus, ko paredz nowcast, ar lietaināko augšgalā un pārkārtojumu ik stundu.",
+    "leadCity": "Nowcast paredz {value} mm virs pilsētas {city} — vairāk nekā jebkur citur Gvatemalā. No maija līdz oktobrim lietus sezona pieber Klusā okeāna piekājes virs Eskuintlas un Karību nogāzi aiz Isabalas, kamēr pēcpusdienas negaisi krājas gar Sjerramadri. {count} pilsētas, un reitings tiek veidots no jauna ik stundu.",
+    "leadEmpty": "Gvatemalas lietavas ilgst no maija līdz oktobrim, sezonas vidū apstājoties kanikulai. Kad nowcast aizpildīsies, Gvatemala, Miksko, Kecaltenango, Kobana un Puertobarrjosa tiks sakārtotas pēc tuvākajā laikā gaidāmajiem milimetriem."
+  },
+  "heavy-rain-honduras": {
+    "title": "Spēcīgs lietus Hondurasā — nokrišņu reitings tiešraidē",
+    "label": "Hondurasa",
+    "metaTitle": "Nokrišņi Hondurasā — lietainākās pilsētas tiešraidē",
+    "metaDesc": "Hondurasa pilsētu pa pilsētai, tiklīdz pienāk katrs nowcast: kuras vietas izmirkst, kuras paliek sausas un cik daudz, ar pārkārtojumu ik stundu.",
+    "leadCity": "Vissmagākais nowcast Hondurasā aptver pilsētu {city}, kur divu stundu laikā gaidāmi {value} mm. Lietus turas Karību pusē — Sulas līdzenumā, ko 1998. gadā appludināja Mičs, un Agvanas ielejā aiz tā —, kur ziemas nortes tur to līstam vēl ilgi pēc tam, kad novembrī beigusies viesuļvētru sezona. {count} pilsētas, kas maina vietas stundu pēc stundas.",
+    "leadEmpty": "Roatana un Baijas salas uztver to pašu Karību mitrumu, ko cietzemes piekraste, kamēr Tegusigalpa atrodas augstu kalnu ieplakā. Pirmie skaitļi sakārtos Sanpedrosulu, Laseibu, Elprogreso, Čoluteku un galvaspilsētu pēc nokrišņiem."
+  },
   "heavy-rain-india": {
     "title": "Spēcīgs lietus Indijā — sekošana tiešraidē",
     "label": "Indija",
@@ -1047,6 +1327,14 @@
     "leadCity": "Vislielākais lietus Japānā pašlaik ir pilsētā {city} — {value} mm nowcast logā. Baiu lietus frontei un garām ejošiem taifūniem slacinot arhipelāgu, šis tiešraides reitings uzskaita valsts {count} lietainākās pilsētas, atjaunots ik stundu.",
     "leadEmpty": "Kur Japānā pašlaik lietus visstiprākais — Kjūsjū vai Klusā okeāna piekrastē? Kad dati pienāks, šis tiešraides reitings sakārtos Tokiju, Osaku, Fukuoku, Kagosimu un citas pilsētas pēc nokrišņu daudzuma."
   },
+  "heavy-rain-kenya": {
+    "title": "Spēcīgs lietus Kenijā — nokrišņu reitings tiešraidē",
+    "label": "Kenija",
+    "metaTitle": "Spēcīgs lietus Kenijā — lietainākās pilsētas tagad",
+    "metaDesc": "Skatiet, kurās Kenijas pilsētās tuvāko divu stundu laikā gaidāms lietus — no lietusgāzēm augstienē līdz lietum piekrastes joslā —, pārkārtots ik stundu.",
+    "leadCity": "Kenijā šajā stundā visstiprāk līst pilsētā {city}, kur nowcast logā gaidāmi {value} mm. Vai darbu dara marta–maija garās lietavas, vai oktobra–decembra īsās lietavas, šeit ir sakārtotas {count} pilsētas no Kenijas kalna pakājes līdz Indijas okeānam, un secība tiek pārzīmēta ik stundu.",
+    "leadEmpty": "Kur Kenijā lietusgāze ir spēcīgākā — ezera krastā rietumos vai nogāzēs zem Aberdēras kalniem? Kad nowcast dati pienāks, šis reitings sakārtos Nairobi, Kisumu, Eldoretu, Nakuru un Mombasu pēc nokrišņiem."
+  },
   "heavy-rain-malaysia": {
     "title": "Spēcīgs lietus Malaizijā — nokrišņu reitings tiešraidē",
     "label": "Malaizija",
@@ -1054,6 +1342,30 @@
     "metaDesc": "Nokrišņu reitings Malaizijai tiešraidē tiem, kas seko tengkujuh lietavām austrumu piekrastē vai pēcpusdienas negaisiem Saravakā; pārkārtots ik stundu.",
     "leadCity": "Neviena pilsēta Malaizijā pašlaik nav slapjāka par {city}, kur nowcast logā gaidāmi {value} mm. No Kelantanas piekrastes ziemeļaustrumu musona varā līdz Saravakas upju pilsētām šis tiešraides reitings sakārto valsts {count} lietainākās pilsētas, atjaunojot tās ik stundu.",
     "leadEmpty": "Kurā valsts pusē šobrīd līst — tengkujuh izmirkušajā austrumu piekrastē vai Dienvidķīnas jūras tālākajā krastā? Tiklīdz pienāks dati, šis reitings sakārtos Kuantanu, Kotabaru, Kučingu, Sandakanu un citas pilsētas pēc nokrišņu daudzuma."
+  },
+  "heavy-rain-mozambique": {
+    "title": "Lietus Mozambikā — nowcast tiešraidē",
+    "label": "Mozambika",
+    "metaTitle": "Lietus Mozambikā — nowcast lielākajām pilsētām",
+    "metaDesc": "Nokrišņu nowcast Mozambikas lielākajām pilsētām, sekojot negaisiem no Ruvumas tālajos ziemeļos līdz Saves ielejai dienvidos, ar svaigiem mērījumiem ik stundu.",
+    "leadCity": "Mozambikas stiprākais lietus līst pār pilsētu {city}, kur nowcast logā gaidāmi {value} mm. Lietus sasniedz krastu no Mozambikas šauruma, kur ciklonu sezona ilgst aptuveni no novembra līdz aprīlim, un pēc tam izplatās iekšzemē pār Zambezi deltu un Pungves palieni. Sakārtotas {count} pilsētas ar jaunu secību ik stundu.",
+    "leadEmpty": "Cik daudz lietus tuvāko divu stundu laikā virzās uz Mozambikas šauruma piekrasti? Kad nowcast aizpildīsies, šī tiešraides lapa sakārtos Beiru, Kelimani, Nakalu, Pembu un Injambani pēc gaidāmajiem nokrišņiem."
+  },
+  "heavy-rain-nigeria": {
+    "title": "Spēcīgs lietus Nigērijā — nokrišņu reitings tiešraidē",
+    "label": "Nigērija",
+    "metaTitle": "Spēcīgs lietus Nigērijā — kur līst visstiprāk",
+    "metaDesc": "Nokrišņu nowcast reitings Nigērijai: pilsētas, kurās tuvāko divu stundu laikā gaidāms stiprākais lietus musonu mēnešos, atjaunots ik stundu.",
+    "leadCity": "Tuvāko divu stundu laikā stiprākais lietus Nigērijā gaidāms pilsētā {city} — {value} mm. Mitrums, kas plūst no Bonijas līča, musonu mēnešos tur Nigēras deltu un Krosas upes baseinu vismitrāko. Šis tiešraides reitings sakārto {count} pilsētas pēc vēl gaidāmā lietus un atjaunojas ik stundu.",
+    "leadEmpty": "Nigērijas stiprākais lietus tuvāko divu stundu laikā var izgāzties jebkur — no piekrastes līčiem līdz Mambilas augstienei. Kad nowcast atsvaidzināsies, šis reitings uzskaitīs Portharkortu, Varri, Kalabaru un Ujo pēc gaidāmā nokrišņu daudzuma."
+  },
+  "heavy-rain-panama": {
+    "title": "Spēcīgs lietus Panamā — sekošana tiešraidē",
+    "label": "Panama",
+    "metaTitle": "Lietus Panamā — kur gāzes tagad ir vissmagākās",
+    "metaDesc": "Īstermiņa ieskats, kurās Panamas pilsētās tuvākajās stundās gaidāms vissmagākais lietus — nevis sezonāls kopskats —, ar secību, kas tiek pārbaudīta ik stundu.",
+    "leadCity": "Lietainākais rādījums Panamas tabulā pieder pilsētai {city} — {value} mm tajās divās stundās, ko aptver nowcast. Lietus Čagresas baseinā ir vairāk nekā slapjas ielas: tas piepilda Gatunas ezeru, un no šī ūdens darbojas kanāla slūžas. Lietus sezona ilgst no maija līdz decembra vidum. {count} pilsētas, un secība mainās līdz ar stundu.",
+    "leadEmpty": "Panamas Karību pusē sausā sezona gandrīz nav jūtama, kamēr Klusā okeāna līdzenumos tā no janvāra ir izteikta. Kolona, Čanginola, Davida, Santjago un Lačorrera ieņems savas vietas reitingā, tiklīdz būs pirmie milimetri."
   },
   "heavy-rain-philippines": {
     "title": "Spēcīgs lietus Filipīnās — sekošana tiešraidē",
@@ -1086,6 +1398,22 @@
     "metaDesc": "Lietus nowcast Taivānas lielākajām pilsētām, sekojot plūmju lietiem, vasaras taifūniem un ziemeļaustrumu musonam; pārbūvēts ik stundu no jauniem mērījumiem.",
     "leadCity": "Taivānā visstiprākais lietus ir virs {city}, kur nowcast logā gaidāmi {value} mm. Vai to nes agrās vasaras plūmju lieti, garām ejošs taifūns vai ziemeļaustrumu musons, kas mākoņus uzstumj pret kalniem aiz Lanjanas līdzenuma — {count} lietainākās pilsētas tiek atjaunotas katras stundas sākumā.",
     "leadEmpty": "Dzilona un Lanjanas līdzenums salas slapjāko laiku pieredz biežāk nekā jebkura cita vieta. Kad nowcast dati pienāks, šis tablo sakārtos Dzilonu, Iļaņu, Hualjaņu, Pindonu un citas pilsētas pēc gaidāmā lietus."
+  },
+  "heavy-rain-tanzania": {
+    "title": "Spēcīgs lietus Tanzānijā — reitings tiešraidē",
+    "label": "Tanzānija",
+    "metaTitle": "Vuli un masika lietus Tanzānijā — nowcast ik stundu",
+    "metaDesc": "Nokrišņu nowcast Tanzānijai: kurās lielākajās pilsētās gaidāmas stiprākās lietusgāzes — vuli īsajās lietavās vai lietus sezonas kulminācijā —, atjaunots ik stundu.",
+    "leadCity": "Tanzānijas lietus tabulas augšgalā šajā stundā ir {city} ar {value} mm, kas gaidāmi tuvāko divu stundu laikā. Masika lietavās negaisi veidojas virs Viktorijas ezera baseina, aizķeras pie Uluguru kalniem un no jauna sakrājas Dienvidu augstienē; sarakstā ir {count} pilsētas, un secība tiek pārbūvēta ik stundu.",
+    "leadEmpty": "Kurā Tanzānijas pilsētā tūlīt izgāzīsies stiprākā lietusgāze? Tiklīdz nowcast būs skaitļi, šī lapa sakārtos Mvanzu, Bukobu, Morogoro, Mbeju un Arušu pēc lietus, kas gaidāms tuvāko divu stundu laikā."
+  },
+  "heavy-rain-uganda": {
+    "title": "Spēcīgs lietus Ugandā — lietus sekošana tiešraidē",
+    "label": "Uganda",
+    "metaTitle": "Spēcīgs lietus Ugandā — lietainākās pilsētas pie ezera",
+    "metaDesc": "Lietus reitings Ugandai abās lietus sezonās, no marta līdz maijam un no septembra līdz novembrim: kuras pilsētas ir zem nākamā negaisa, ar svaigu sakārtojumu ik stundu.",
+    "leadCity": "Nakts negaisi Viktorijas ezerā izkāpj krastā pēc ausmas, un šajā stundā tie izvirza pilsētu {city} Ugandas lietus saraksta priekšgalā ar {value} mm nowcast logā. Ruvenzori nogāzes un Elgona kalns abās lietus sezonās izspiež savas lietusgāzes, un visas šeit uzskaitītās {count} pilsētas tiek atjaunotas reizi stundā.",
+    "leadEmpty": "Ugandas lietus nāk divās sezonās — aptuveni no marta līdz maijam un vēlreiz no septembra līdz novembrim —, kamēr ziemeļi ap Karamodžu no decembra izžūst. Pirmās nowcast vērtības sarindos Kampalu, Entebi, Džindžu, Mbali un Gulu pēc nokrišņiem."
   },
   "heavy-rain-uk": {
     "title": "Spēcīgs lietus Lielbritānijā — sekošana tiešraidē",
@@ -1126,6 +1454,14 @@
     "metaDesc": "Sutīguma reitings Japānai tiešraidē: kur gaiss pēc rasas punkta šobrīd šķiet vissmacīgākais, atjaunots ik stundu.",
     "leadCity": "Vissutīgākā vieta Japānā pašlaik ir {city} ar rasas punktu {value} °C. Lipīgajā Japānas vasarā šis tiešraides reitings uzskaita {count} pilsētas, kur gaiss ir vissmacīgākais, atjaunots ik stundu.",
     "leadEmpty": "Kur Japānā pašlaik sutīgāks — Kanto līdzenumā vai rietumos? Kad dati pienāks, šis tiešraides reitings sakārtos Tokiju, Osaku, Nagoju, Fukuoku un citas pilsētas pēc rasas punkta."
+  },
+  "mugginess-panama": {
+    "title": "Smacīgs gaiss Panamā — rasas punkta reitings tiešraidē",
+    "label": "Panama",
+    "metaTitle": "Rasas punkts Panamā — kur gaiss ir vissmagākais",
+    "metaDesc": "Rasas punkta reitings Panamai tiešraidē: kur gaiss šobrīd šķiet vissmacīgākais — no Panamas līča krasta līdz Asuero zemienei —, atjaunots ik stundu.",
+    "leadCity": "Panamas gaiss ir vissmagākais pilsētā {city}, kur rasas punkts ir {value} °C. Rasas punkts mēra mitrumu, ko gaiss patiešām satur — to lipīgo sajūtu, ko relatīvais mitrums noslēpj —, un tas atslābst tikai tad, kad sausās sezonas pasāti izslauka Arkoseko. Šis reitings aptver {count} vissutīgākās pilsētas, atjaunots ik stundu.",
+    "leadEmpty": "Kurš krasts jūtas smagāks — Panamas līča piekraste vai sausākā Asuero zemiene? Tiklīdz mērījumi pienāks, šis reitings sakārtos Panamu, Čitri, Lastablasu, Agvadulsi un Penonomi pēc rasas punkta."
   },
   "mugginess-singapore": {
     "title": "Sutīgums Singapūrā — rasas punkts tiešraidē",
@@ -1254,6 +1590,14 @@
     "metaDesc": "Jūras temperatūras reitings Itālijai tiešraidē: kur peldūdens šobrīd ir siltākais, no Adrijas jūras līdz Sicīlijai un Sardīnijai, atjaunots ik stundu.",
     "leadCity": "Siltākais peldūdens Itālijā pašlaik ir {city} ar {value}°C. No Adrijas jūras līdz Sicīlijas un Sardīnijas piekrastēm šis tiešraides reitings uzskaita {count} piekrastes vietas ar siltāko jūru, atjaunots ik stundu.",
     "leadEmpty": "Kur Itālijā jūra pašlaik siltākā — Adrijas jūrā vai pie salām? Kad dati pienāks, šis tiešraides reitings sakārtos Neapoli, Palermo, Bari, Kaljāri un citas pilsētas pēc jūras temperatūras."
+  },
+  "sea-temperature-lebanon": {
+    "title": "Jūras temperatūra Libānā — reitings tiešraidē",
+    "label": "Libāna",
+    "metaTitle": "Jūras temperatūra Libānā — siltākais ūdens šodien",
+    "metaDesc": "Peldūdens temperatūra gar Libānas Vidusjūras krastu, sakārtota ar siltāko pirmo — peldētājiem no Tripoles līdz Tirai —, atjaunota ik stundu.",
+    "leadCity": "Siltākais peldūdens Libānā ir pie pilsētas {city} — {value} °C. Šis ir Levantes baseins, Vidusjūras tālākais austrumu gals, kur jūra pavasarī sasilst lēni un pēc tam notur šo siltumu dziļi rudenī. Jūras virsmas temperatūra {count} piekrastes pilsētām ar jaunu secību ik stundu.",
+    "leadEmpty": "Peldēšanās apstākļi mainās, virzoties pa piekrastes ceļu no ziemeļiem uz dienvidiem. Kad jūras virsmas mērījumi pienāks, šī lapa sakārtos Batrunu, Biblosu, Džuniju, Damūru un Sidonu pēc ūdens temperatūras, siltāko pirmo, ar pārbaudi ik stundu."
   },
   "sea-temperature-spain": {
     "title": "Jūras temperatūra Spānijā — reitings tiešraidē",
@@ -1391,6 +1735,14 @@
     "leadCity": "Sakārtotas pēc vēja ātruma, Beļģijas {count} pilsētas sākas ar {city} un {value} km/h. Vissmagākās brāzmas atnes cikloni, kas slīd lejup pa Ziemeļjūras dienvidiem; tālāk vējš skrien iekšzemē augšup pa Šeldu, un kailajā Augsto purvu plato tam nekas nestājas pretī. Ik stundu saraksts tiek veidots no jauna.",
     "leadEmpty": "Šis reitings gaida pirmos vēja mērījumus. Kad tie pienāks, Ostende, Brige, Gente un Brisele ieņems savas vietas pēc vēja ātruma, un atklātā Ziemeļjūras piekraste parasti būs priekšā aizvējā esošajai iekšzemei."
   },
+  "storm-cuba": {
+    "title": "Vētras Kubā — vēja sekošana tiešraidē",
+    "label": "Kuba",
+    "metaTitle": "Vētras Kubā — vēja ātrums pa pilsētām tiešraidē",
+    "metaDesc": "Pašreizējais vēja ātrums katrā lielākajā Kubas pilsētā, ar stiprāko pirmo, no ziemeļu kajām līdz Vēja šaurumam, ar reitingu, kas tiek pārtaisīts ik stundu.",
+    "leadCity": "Katrs skaitlis šeit ir izmērīts vēja ātrums, nevis brīdinājums: pirmajā vietā ir {city} ar {value} km/h. Garā, šaurā salā pasātus no austrumiem jūt abi krasti, tomēr Sjerramaestra aizsedz dienvidaustrumu piekrasti, kamēr Sanantonio rags stāv atklāts pret Meksikas līci. {count} vējainākās pilsētas tiek pārkārtotas reizi stundā.",
+    "leadEmpty": "No jūnija līdz novembrim Kubas vēju nosaka tropi; ziemā — nortes, aukstās frontes, kas pienāk no ziemeļrietumiem. Ienākot mērījumiem, šis tiešraides panelis sakārtos Santjago de Kubu, Pinardelrio, Sjenfuegosu un Matansasu pēc vēja ātruma."
+  },
   "storm-czechia": {
     "title": "Vētras Čehijā — vēja reitings tiešraidē",
     "label": "Čehija",
@@ -1398,6 +1750,14 @@
     "metaDesc": "Vēja reitings Čehijai tiešraidē: Atlantijas cikloni ieskrien pār Šumavas un Krkonošu grēdām, un pilsētu vēja ātrumi šeit tiek pārrēķināti ik stundu.",
     "leadCity": "Vissmagāk vējš pašlaik pūš pilsētā {city} — {value} km/h. Vispirms to izjūt atklātās vietas: Rūdaskalnu mala virs Ziemeļbohēmijas ieplakas, Jeseņiku virsotnes un atklātie līdzenumi starp tiem. Lūk, {count} vējainākās pilsētas; secība mainās ar katru ikstundas atjaunojumu.",
     "leadEmpty": "Vēja ātrumi vēl nav pienākuši. Kad tie būs, Prāga, Plzeņa, Ūsti pie Labas, Libereca un Hradec Krālove tiks sakārtotas, sākot ar stiprāko vēju, un grēdu pilsētas parasti būs saraksta augšdaļā."
+  },
+  "storm-dominican-republic": {
+    "title": "Vētras Dominikānā — vējš tiešraidē",
+    "label": "Dominikāna",
+    "metaTitle": "Vējš Dominikānā — kur tas pūš visstiprāk",
+    "metaDesc": "Vēja reitings Dominikānai tiešraidē: vienkāršs rādījums par to, cik stipri katrā pilsētā pūš vējš, sakārtots no vējainākās lejup un pārbūvēts ik stundu.",
+    "leadCity": "Pašlaik vējainākā pilsēta Dominikānā ir {city} ar {value} km/h. Viesuļvētru sezona ilgst no jūnija līdz novembrim, un ziemā ziemeļu krastu sasniedz aukstās frontes, kamēr Centrālā Kordiljera iekšzemē sadala plūsmu. {count} vējainākās pilsētas redzamas zemāk ar svaigu sakārtojumu ik stundu.",
+    "leadEmpty": "Dominikānas vējš pūš galvenokārt no austrumiem, no Atlantijas okeāna abpus Samanas pussalai. Kad mērījumi pienāks, šī lapa sarindos Santodomingo, Puertoplatu, Laromanu un Igvei pēc vēja ātruma."
   },
   "storm-france": {
     "title": "Vētras Francijā — vējš un lietus tiešraidē",
@@ -1446,6 +1806,14 @@
     "metaDesc": "Vēja reitings Itālijai tiešraidē: vējainākās pilsētas no Ligūrijas piekrastes līdz dienvidiem, pūšot tramontanai un libečo, atjaunots ik stundu.",
     "leadCity": "Vējainākā vieta Itālijā pašlaik ir {city} ar {value} km/h. Tramontanas un libečo vējiem pūšot no Ligūrijas piekrastes līdz dienvidiem, šis tiešraides reitings uzskaita valsts {count} vējainākās pilsētas, atjaunots ik stundu.",
     "leadEmpty": "Cik vētrains pašlaik ir Itālijā — ziemeļrietumu piekrastē vai dienvidos? Kad dati pienāks, šis tiešraides reitings sakārtos Dženovu, Triesti, Kaljāri, Bari un citas pilsētas pēc vēja ātruma."
+  },
+  "storm-jamaica": {
+    "title": "Stiprs vējš Jamaikā — reitings tiešraidē",
+    "label": "Jamaika",
+    "metaTitle": "Vējš Jamaikā — vējainākās pilsētas stundu pēc stundas",
+    "metaDesc": "Tiešraides skats uz to, kur Jamaikā vējš ir visstiprākais: ziemeļaustrumu pasāti, vasaras tropi un ziemas frontes, pilsētu pa pilsētai, atjaunots katru stundu.",
+    "leadCity": "Visstiprākais vējš Jamaikā pašlaik ir pilsētā {city}, kur gaiss kustas ar {value} km/h. Ziemeļaustrumu pasāti vispirms sasniedz Zilos kalnus un pēc tam noslīd pretim sausākajiem dienvidu līdzenumiem; no jūnija līdz novembrim tropi pieliek savu laikapstākļu daļu. Vēja secība visās {count} pilsētās mainās stundu pēc stundas.",
+    "leadEmpty": "Jamaikas vējiem ir pašiem savi vārdi — dienā Doctor Breeze no jūras, naktī Undertaker's Breeze no kalniem. Kad mērījumi pienāks, šis tiešraides saraksts sakārtos Kingstonu, Montegobeju, Spaništaunu, Portmoru un Mandevilu pēc vēja ātruma."
   },
   "storm-japan": {
     "title": "Vētras un taifūni Japānā — vējš un lietus tiešraidē",
@@ -1567,6 +1935,14 @@
     "leadCity": "Šobrīd visspēcīgākais UV Austrālijā ir pilsētā {city} — UV {value}. Zem nežēlīgās Austrālijas saules, no tropiskajiem ziemeļiem līdz iekšzemei, šis tiešraides reitings uzskaita {count} pilsētas ar augstāko UV, atjaunots ik stundu.",
     "leadEmpty": "Kur Austrālijā pašlaik UV visspēcīgākais — tropiskajos ziemeļos vai iekšzemē? Kad dati pienāks, šis tiešraides reitings sakārtos Dārvinu, Brizbenu, Pērtu, Alisspringsu un citas pilsētas pēc UV indeksa."
   },
+  "uv-index-bolivia": {
+    "title": "UV augstkalnēs Bolīvijā — reitings tiešraidē",
+    "label": "Bolīvija",
+    "metaTitle": "UV indekss Bolīvijā — augstkalnu saule tiešraidē",
+    "metaDesc": "Kuras Bolīvijas pilsētas šobrīd atrodas zem visnežēlīgākās saules un cik daudz augstāks ir altiplano rādījums nekā austrumu zemienēs — pārbaudīts ik stundu.",
+    "leadCity": "Plānais, sausais altiplano gaiss aiztur daudz mazāk ultravioletā starojuma nekā gaiss jūras līmenī, un Bolīvijā vada {city} ar UV indeksu {value}. Elalto un Potosi atrodas ap 4000 m, un katrs augstuma kilometrs aizvāc gaisu, kas citādi to uzsūktu, bet salāri to atstaro atpakaļ. Reitingā ir {count} pilsētas, pārrakstīts ik stundu.",
+    "leadEmpty": "Maz apdzīvotu vietu atrodas tik augstu kā Bolīvijas altiplano, un virs Rietumkordiljeras ir vēl mazāk gaisa, kas saules asumu notrulinātu. Elalto, Lapasa, Potosi, Sukre un Tarija aizpildīs šo lapu, tiklīdz sāksies mērījumi, ar niknāko sauli pirmo."
+  },
   "uv-index-chile": {
     "title": "UV indekss Čīlē — reitings tiešraidē",
     "label": "Čīle",
@@ -1574,6 +1950,14 @@
     "metaDesc": "UV reitings Čīlei tiešraidē: kur saule šobrīd ir visspēcīgākā — viens no augstākajiem UV līmeņiem uz Zemes, no Atakamas uz dienvidiem —, atjaunots ik stundu.",
     "leadCity": "Visspēcīgākais UV Čīlē pašlaik ir {city} ar UV {value}. Zem intensīvās Andu un Atakamas saules — viena no augstākajiem UV līmeņiem uz Zemes — šis tiešraides reitings uzskaita {count} vietas ar visaugstāko UV, atjaunots ik stundu.",
     "leadEmpty": "Kur Čīlē UV pašlaik visspēcīgākais — Atakamā vai centrālajā ielejā? Kad dati pienāks, šis tiešraides reitings sakārtos Antofagastu, Santjago, Laserenu, Ariku un citas pilsētas pēc UV indeksa."
+  },
+  "uv-index-ecuador": {
+    "title": "Ekvatoriālā saule Ekvadorā — UV indekss tiešraidē",
+    "label": "Ekvadora",
+    "metaTitle": "UV indekss Ekvadorā — spēcīgākā saule pa pilsētām",
+    "metaDesc": "UV reitings Ekvadorai tiešraidē, kur pusdienlaika saule visu gadu stāv gandrīz virsgalā un sjerra paceļas augstu virs dūmakas; secība tiek pārzīmēta ik stundu.",
+    "leadCity": "Ekvadoras UV pašlaik ir visaugstākais pilsētā {city} ar UV indeksu {value}. Uz ekvatora saule pusdienlaikā ikvienā mēnesī paceļas gandrīz vertikāli, un starpandu koridorā virs 2500 m ir palicis maz atmosfēras, kas to filtrētu. Šeit ir uzskaitīti {count} spēcīgākie rādījumi, atjaunoti ik stundu.",
+    "leadEmpty": "Cik smagi saule strādā virs sjerras šodien? Tiklīdz mērījumi pienāks, šī tiešraides lapa sakārtos Kito, Ambato, Riobambu, Kuenku, Lohu un citas pilsētas pēc UV indeksa, ar spēcīgāko augšgalā."
   },
   "uv-index-new-zealand": {
     "title": "UV indekss Jaunzēlandē — reitings tiešraidē",

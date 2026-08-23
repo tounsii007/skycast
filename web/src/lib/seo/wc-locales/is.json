@@ -167,6 +167,14 @@
     "leadCity": "Kaldast er í {city} í Hvíta-Rússlandi um þessar mundir — {value} °C. Djúpt inni í meginlandinu kólnar landið frá norðlægu vatnasvæðunum niður Dnjeprlægðina að Pripjatmýrum Pólesíu, og Hvítrússneski hryggurinn lyftir miðjunni hærra og kaldara enn. {count} borgum er raðað og hver klukkustund færir nýja röð.",
     "leadEmpty": "Í hvaða borg Hvíta-Rússlands stendur lægsta mæling landsins þessa klukkustund? Þegar fyrstu athuganir berast raðar þessi tafla Minsk, Vítebsk, Gomel, Mogilev og Brest, með dýpstu mælinguna efsta."
   },
+  "cold-snap-bolivia": {
+    "title": "Kuldi á altiplano í Bólivíu — hitastig í rauntíma",
+    "label": "Bólivía",
+    "metaTitle": "Kuldakast í Bólivíu — hvar mælirinn stendur lægst",
+    "metaDesc": "Bein kuldaröðun fyrir Bólivíu: heiðskírar nætur á hásléttunni og surazo sem sækir norður af Chaco ráða því hver er kaldastur, endurtalið á klukkustundar fresti.",
+    "leadCity": "{city} er efst á kuldalista Bólivíu með {value} °C. Kuldinn hér snýst um hæð yfir sjó fremur en vetur í evrópskum skilningi: altiplano skilar hitanum frá sér á fáeinum klukkustundum eftir sólsetur, og þegar surazo þrýstist norður nær kælan einnig til Chaco og láglendisins. {count} köldustu borgirnar eru endurraðaðar eftir því sem nýjar mælingar berast.",
+    "leadEmpty": "Kuldinn í Bólivíu situr hátt og kemur fljótt eftir myrkur. Um leið og athuganir berast raðar þessi síða Oruro, Cochabamba, Santa Cruz de la Sierra, Trinidad, Yacuiba og fleiri borgum eftir hitastigi, kaldast efst."
+  },
   "cold-snap-canada": {
     "title": "Kuldakast í Kanada — hitastig í rauntíma",
     "label": "Kanada",
@@ -303,6 +311,14 @@
     "leadCity": "Lengsti þurrkakaflinn í Bandaríkjunum núna er við {city}, {value} daga frá síðustu rigningu. Frá þurru suðvestrinu til syðri sléttnanna telur þessi beina röðun {count} borgir sem lengst hafa verið án rigningar, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar hefur verið lengst án rigningar í Bandaríkjunum — í suðvestrinu eða Kaliforníu? Þegar mælingar berast raðar þessi beina röðun Phoenix, Las Vegas, Los Angeles, El Paso og fleirum eftir dögum frá rigningu."
   },
+  "dust-storm-sudan": {
+    "title": "Haboob-ryk í Súdan — bein vöktun",
+    "label": "Súdan",
+    "metaTitle": "Haboob-ryk yfir Súdan — mesti styrkurinn núna",
+    "metaDesc": "Rykið í Súdan er sumarfyrirbæri en ekki vetrar: þessi beina röðun sýnir hvar styrkur eyðimerkurryks er mestur á haboob-tímanum, uppfært á klukkustundar fresti.",
+    "leadCity": "Þyngsta eyðimerkurrykið í Súdan hangir yfir {city}, {value} µg/m³. Þetta er haboob-veður: frá maí til september þýtur sandveggur á undan sumarskúrunum, lyftur af Bayuda og qoz-öldunum í Kordofan, og dagsbirtan verður appelsínugul klukkustund eða tvær. {count} borgir, uppfært á heila tímanum.",
+    "leadEmpty": "Ekkert er hægt að raða fyrr en fyrstu ryktölurnar berast. Þegar þær koma stilla Kartúm, Omdurman, Port Sudan, El Fasher og Nyala sér upp eftir þyngd eyðimerkursandsins sem hangir í loftinu yfir hverri þeirra."
+  },
   "feels-like-egypt": {
     "title": "Hitakennd í Egyptalandi — bein röðun",
     "label": "Egyptaland",
@@ -318,6 +334,14 @@
     "metaDesc": "Bein hitakenndarröðun fyrir Grikkland: hvar hitinn finnst mestur núna, frá sléttunum inn til landsins til eyjanna, uppfært á klukkustundar fresti.",
     "leadCity": "Heitast finnst í Grikklandi núna í {city}, þar sem hitinn upplifist eins og {value} °C. Þar sem hiti og raki fara saman telur þessi beina röðun {count} staði þar sem heitast finnst, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar finnst heitast í Grikklandi núna — á sléttunum inn til landsins eða á eyjunum? Þegar mælingar berast raðar þessi beina röðun Aþenu, Þessaloníku, Larissu, Heraklíon og fleirum eftir hitakennd."
+  },
+  "feels-like-israel": {
+    "title": "Hitakennd í Ísrael — bein röðun",
+    "label": "Ísrael",
+    "metaTitle": "Hitakennd í Ísrael — mollulegustu borgirnar",
+    "metaDesc": "Röðun eftir hitakennd í Ísrael sem sýnir hvernig rakt Miðjarðarhafsloft á strandsléttunni lætur síðdegið finnast heitara en mælirinn segir til um.",
+    "leadCity": "Með {value} °C ber {city} hæstu hitakennd í Ísrael — töluna sem tekur rakann með í reikninginn. Á strandsléttunni heldur rakt loft af Miðjarðarhafi aftur af uppgufun svita, svo Tel Avív og Haífa finnast oft þyngri en þurrari bæir inn til landsins. Allar {count} borgirnar eru endurraðaðar á klukkustundar fresti.",
+    "leadEmpty": "Rakinn ræður því hvernig ströndin finnst í raun. Þegar fyrstu mælingar berast raðar þessi síða Ashdod, Netanya, Ashkelon, Herzliya og Nahariya eftir hitakennd, hæstu tölu efst, og röðin er endurgerð á klukkustundar fresti."
   },
   "feels-like-italy": {
     "title": "Hitakennd á Ítalíu — bein röðun",
@@ -439,6 +463,30 @@
     "leadCity": "Harðasta frostið í Bretlandi í nótt er við {city}, þar sem lágmarkið fer niður í {value} °C. Frá frostsæknu skosku dölunum til skjólsælla dæla inn til landsins telur þessi beina röðun {count} köldustu næturstaðina, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er frostið harðast í Bretlandi í nótt — í skosku dölunum eða inn til lands á Englandi? Þegar mælingar berast raðar þessi beina röðun Aviemore, Braemar, Shawbury, Benson og fleirum eftir næturlágmarki."
   },
+  "harmattan-dust-ghana": {
+    "title": "Harmattan í Gana — bein rykröðun",
+    "label": "Gana",
+    "metaTitle": "Harmattan í Gana — hvar rykið er þéttast",
+    "metaDesc": "Röðun harmattan-ryks í Gana, þegar desembermistrið nær frá graslendinu í norðri alla leið niður að ströndinni, með nýrri röðun á klukkustundar fresti.",
+    "leadCity": "{city} ber þyngsta rykfarm Gana um þessar mundir — {value} µg/m³. Á hverjum desember rekur harmattan suður af eyðimörkinni, gerir himininn gráan yfir Tamale og Kumasi og nær ströndinni við Accra, þaðan sem rykið berst út yfir Beninflóa. {count} borgum er raðað hér og reiknað upp á nýtt á klukkustundar fresti.",
+    "leadEmpty": "Hefur harmattan-mistrið náð alla leið að ströndinni í dag? Um leið og ryklíkanið skilar tölum raðar þessi beina röðun Tamale, Kumasi, Accra og Cape Coast eftir styrk eyðimerkurryks."
+  },
+  "harmattan-dust-nigeria": {
+    "title": "Harmattan-ryk í Nígeríu — bein vöktun",
+    "label": "Nígería",
+    "metaTitle": "Harmattan-ryk í Nígeríu — hvar mistrið er þykkast",
+    "metaDesc": "Röðun eyðimerkurryks í Norður-Nígeríu á harmattan-tíma: hvar Sahara-mistrið liggur þykkast frá desember til febrúar, uppfært á klukkustundar fresti.",
+    "leadCity": "Þykkasta harmattan-rykið í Nígeríu liggur núna yfir {city}, {value} µg/m³. Mistrið berst suður af Sahara frá desember til febrúar og getur deyft sólina dögum saman yfir Katsina, Tsjadvatnslægðinni og Jos-hásléttunni. Þessi beina tafla raðar {count} borgum eftir rykmagni, klukkustund fyrir klukkustund.",
+    "leadEmpty": "Harmattan getur haldið norðurhluta Nígeríu undir gráum himni marga daga í röð. Þegar spálíkanið skilar tölum raðar þessi síða Kano, Maiduguri, Jos og Zaria eftir þyngd Sahara-ryksins í loftinu."
+  },
+  "harmattan-dust-senegal": {
+    "title": "Harmattan yfir Senegal — bein rykröðun",
+    "label": "Senegal",
+    "metaTitle": "Harmattan-mistur yfir Senegal — þykkasta rykið",
+    "metaDesc": "Styrkur eyðimerkurryks í Senegal borg fyrir borg: hversu þungt vetrarmistur harmattans er á þessari stundu og hvar það liggur, uppfært á klukkustundar fresti.",
+    "leadCity": "Með {value} µg/m³ liggur {city} undir þykkasta harmattan-rykinu í Senegal. Frá desember til febrúar dregur þessi þurri norðaustanvindur fínan sand af vestanverðri Sahara og sandhöfum Máritaníu og hvítfyllir himininn yfir Louga og Djolof dögum saman. {count} borgir, með nýjum mælingum á klukkustundar fresti.",
+    "leadEmpty": "Engar ryktölur hafa enn borist. Þegar þær koma raðar þessi síða Dakar, Thiès, Saint-Louis, Diourbel og Touba eftir því hversu mikinn Sahara-sand harmattan heldur uppi í loftinu yfir þeim."
+  },
   "heatwave-afghanistan": {
     "title": "Hiti í Afganistan — bein hitaröðun",
     "label": "Afganistan",
@@ -462,6 +510,14 @@
     "metaDesc": "Bein hitaröðun fyrir Alsír: heitustu borgirnar frá Miðjarðarhafsströndinni yfir háslétturnar suður í Sahara, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
     "leadCity": "Toppsætið í Alsír skipar núna {city} með {value} °C. Frá Miðjarðarhafsströndinni yfir háslétturnar suður í Sahara telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er heitast í Alsír núna — við ströndina eða sunnan í Sahara? Þegar mælingar berast raðar þessi beina röðun Algeirsborg, Oran, Constantine, Ouargla og fleirum eftir hitastigi."
+  },
+  "heatwave-angola": {
+    "title": "Hitabylgja í Angóla — hitastig í rauntíma",
+    "label": "Angóla",
+    "metaTitle": "Hitabylgja í Angóla — þokuströnd og heitt láglendi",
+    "metaDesc": "Stærstu borgir Angóla raðaðar eftir hitastigi líðandi stundar, sem sýnir hvort hiti dagsins liggur í norðri, austur í Lunda-héruðum eða suður við Kúnene.",
+    "leadCity": "Þar sem kaldi Benguela-straumurinn sleppir tökunum hlýnar Angóla hratt: {city} stendur í {value} °C, hærra en nokkur önnur borg hér. Ströndin við Namibe og Lobito heldur cacimbo-þoku sinni á meðan láglendið innan við planalto-hásléttuna klifrar upp á við, og þessi tafla með {count} borgum er uppfærð á klukkustundar fresti.",
+    "leadEmpty": "Er heitast í Angóla meðfram neðri Kwanza eða austur í Moxico? Luanda, Huambo, Malanje, Saurimo og Menongue raðast hér um leið og fyrstu gildin berast."
   },
   "heatwave-argentina": {
     "title": "Hitabylgja í Argentínu — hitastig í rauntíma",
@@ -559,6 +615,14 @@
     "leadCity": "Heitasti staðurinn í Kína núna er {city} með {value} °C. Frá „ofnborgunum“ við Jangtse til Turpan-lægðarinnar í Xinjiang telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er heitast í Kína núna — við Jangtse eða í Xinjiang-eyðimörkinni? Þegar mælingar berast raðar þessi beina röðun Chongqing, Wuhan, Xi'an, Turpan og fleirum eftir hitastigi."
   },
+  "heatwave-colombia": {
+    "title": "Hitabylgja í Kólumbíu — hitastig í rauntíma",
+    "label": "Kólumbía",
+    "metaTitle": "Hitabylgja í Kólumbíu — bein röðun heitustu borga",
+    "metaDesc": "Bein hitaröðun stærstu borga Kólumbíu, raðað með þá heitustu efst svo öfgar dagsins sjáist í einni svipan, fylgt eftir klukkustund fyrir klukkustund.",
+    "leadCity": "Heitasta loftið í Kólumbíu mælist núna í {city}, {value} °C. Hitinn hér tilheyrir Karíbahafsláglendinu og Magdalena-dalnum, frá La Guajira suður í Tatacoa-eyðimörkina, en ekki svölum borgum Austurfjallgarðsins. {count} heitustu borgirnar eru endurraðaðar á klukkustundar fresti.",
+    "leadEmpty": "Áður en fyrstu mælingar berast er engu raðað. Heitasta loft Kólumbíu safnast á láglendinu í Cesar og við Sinú fremur en á hásléttunum, svo það er vert að fylgjast með Barranquilla, Santa Marta, Valledupar, Montería og Neiva."
+  },
   "heatwave-croatia": {
     "title": "Hitabylgja í Króatíu — hitastig í rauntíma",
     "label": "Króatía",
@@ -566,6 +630,14 @@
     "metaDesc": "Bein hitaröðun fyrir Króatíu: heitustu borgirnar frá Pannóníu-sléttunni í Slavóníu til Dalmatíuströndarinnar, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
     "leadCity": "Þessa stundina á {city} heitasta gildið í Króatíu, {value} °C. Frá Pannóníu-sléttunni í Slavóníu til Dalmatíuströndarinnar telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er heitast í Króatíu núna — inni í Slavóníu eða á Dalmatíuströndinni? Þegar mælingar berast raðar þessi beina röðun Zagreb, Split, Osijek og fleirum eftir hitastigi."
+  },
+  "heatwave-cuba": {
+    "title": "Hitabylgja á Kúbu — hitastig borganna í beinni",
+    "label": "Kúba",
+    "metaTitle": "Hitabylgja á Kúbu — heitustu borgirnar núna",
+    "metaDesc": "Hæstu tölur dagsins koma jafnan af sléttum Camagüey og úr þurru Guantánamo-lægðinni; þessi beina hitaröðun fyrir Kúbu er endurgerð á klukkustundar fresti.",
+    "leadCity": "Hafgolan kælir strendur Kúbu síðdegis á meðan innsveitirnar bakast hægt, og á þessari stundu er það {city} sem heldur hæstu tölunni, {value} °C. Hitinn byggist fyrst upp í Cauto-dalnum og á lágu miðsléttunum. {count} heitustu borgirnar eru taldar hér og endurraðaðar á klukkustundar fresti.",
+    "leadEmpty": "Hæstu hitatölur Kúbu koma yfirleitt fram inni í landi eða á skjólsælli suðurströndinni fremur en á norðurströndinni sem snýr upp í vindinn. Havana, Holguín, Las Tunas og Bayamo raðast hér eftir lofthita, heitast efst, og röðin er sett að nýju á klukkustundar fresti."
   },
   "heatwave-cyprus": {
     "title": "Hitabylgja á Kýpur — hitastig í rauntíma",
@@ -591,6 +663,14 @@
     "leadCity": "Hlýjasti staðurinn í Danmörku núna er {city} með {value} °C. Frá Jótlandsskaga um Fjón til Sjálands telur þessi beina röðun {count} hlýjustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er hlýjast í Danmörku núna — á Jótlandi eða Sjálandi? Þegar mælingar berast raðar þessi beina röðun Kaupmannahöfn, Árósum, Óðinsvéum, Álaborg og fleirum eftir hitastigi."
   },
+  "heatwave-dominican-republic": {
+    "title": "Hitabylgja í Dóminíska lýðveldinu — bein röðun",
+    "label": "Dóminíska lýðveldið",
+    "metaTitle": "Hiti í Dóminíska lýðveldinu — heitustu borgirnar",
+    "metaDesc": "Hvar hitinn í Dóminíska lýðveldinu safnast fyrir núna: skjólsælir dalir inn til landsins vinna jafnan á vindasamri ströndinni, og röðin er reiknuð á klukkustundar fresti.",
+    "leadCity": "{value} °C setja {city} í efsta sæti hitaröðunarinnar í Dóminíska lýðveldinu þessa stundina. Hitinn safnast fyrir í skjólsælum Cibao-dalnum og í hálfþurru Hoya de Enriquillo, lægðinni kringum Enriquillo-vatn sem liggur undir sjávarmáli. {count} heitustu borgirnar eru taldar hér og uppfærðar á klukkustundar fresti.",
+    "leadEmpty": "Hitinn inn til landsins og gjólan við ströndina eru sjaldan sammála í Dóminíska lýðveldinu. Þegar fyrstu mælingar liggja fyrir fyllist taflan hér að neðan af Santiago, San Francisco de Macorís, San Juan de la Maguana og Barahona, heitast efst."
+  },
   "heatwave-egypt": {
     "title": "Hitabylgja í Egyptalandi — hitastig í rauntíma",
     "label": "Egyptaland",
@@ -599,6 +679,14 @@
     "leadCity": "Meðfram Níl nær {city} hæsta hitanum í Egyptalandi, {value} °C. Frá Kaíró suður til Aswan, um ána og eyðimörkina umhverfis, telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er heitast í Egyptalandi núna — í Nílaróseyjunni eða suður í eyðimörkinni? Þegar mælingar berast raðar þessi beina röðun Kaíró, Gísa, Lúxor, Aswan og fleirum eftir hitastigi."
   },
+  "heatwave-ethiopia": {
+    "title": "Hitabylgja í Eþíópíu — hitastig í rauntíma",
+    "label": "Eþíópía",
+    "metaTitle": "Hitabylgja í Eþíópíu — heitustu láglendisborgirnar",
+    "metaDesc": "Hitinn í Eþíópíu er saga láglendisins, og þessi röðun fylgir honum niður af hálendisbrúninni út á Afar- og Ogaden-slétturnar, borg fyrir borg og uppfært á klukkustundar fresti.",
+    "leadCity": "{city} trónir á toppi hitalistans í Eþíópíu með {value} °C. Hitinn hér tilheyrir lágu landi fremur en hásléttunni — Danakil-lægðinni í Afar, Awash-dalnum og Ogaden-sléttunum austan hálendisbrúnarinnar — og allar {count} borgir töflunnar eru uppfærðar klukkustund fyrir klukkustund.",
+    "leadEmpty": "Heitasta loft Eþíópíu sest sjaldan á hásléttuna; það safnast fyrir á láglendinu í Afar og Sómalíhéraði. Þegar mælingar berast raðar þessi röðun Dire Dawa, Gode, Jijiga, Semera og Arba Minch eftir hitastigi."
+  },
   "heatwave-france": {
     "title": "Hitabylgja í Frakklandi — hitastig í rauntíma",
     "label": "Frakkland",
@@ -606,6 +694,14 @@
     "metaDesc": "Bein hitaröðun fyrir Frakkland: heitustu borgirnar frá Rhône-dalnum til Miðjarðarhafsstrandarinnar og suðvestursins, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
     "leadCity": "Í efsta sæti í Frakklandi eins og er stendur {city} með {value} °C. Frá Rhône-dalnum til Miðjarðarhafsstrandarinnar og suðvestursléttnanna telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er heitast í Frakklandi núna — í Rhône-dalnum eða við Miðjarðarhafið í suðri? Þegar mælingar berast raðar þessi beina röðun París, Marseille, Lyon, Toulouse og fleirum eftir hitastigi."
+  },
+  "heatwave-ghana": {
+    "title": "Hitabylgja í Gana — bein hitaröðun",
+    "label": "Gana",
+    "metaTitle": "Hitabylgja í Gana — hitastig borganna í beinni",
+    "metaDesc": "Bein hitatafla fyrir Gana, þar sem mesti hitinn sest jafnan í savannann norðan Hvítu Volta, og röðin er endurgerð á klukkustundar fresti.",
+    "leadCity": "Opna savannan í Efra-Austur- og Efra-Vesturhéraði hitnar hraðast, og núna er {city} hlýjust allra borga í Gana með {value} °C. Skógarbeltið og bakkar Voltavatns halda aftur af sér um gráðu eða tvær. Þessi beina tafla raðar {count} heitustu borgum landsins og endurraðar á heila tímanum.",
+    "leadEmpty": "Er hitinn í Gana mestur norður í savannanum eða inn til landsins bak við skógarbeltið? Um leið og mælingar berast raðar þessi beina tafla Bolgatanga, Wa, Sunyani og Techiman eftir hitastigi."
   },
   "heatwave-greece": {
     "title": "Hitabylgja í Grikklandi — hitastig í rauntíma",
@@ -671,6 +767,14 @@
     "leadCity": "Hlýjasti staðurinn á Írlandi núna er {city} með {value} °C. Frá skjólsælum miðhéruðunum til sólríkari suðausturhlutans telur þessi beina röðun {count} hlýjustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er hlýjast á Írlandi núna — í miðhéruðunum eða í suðaustri? Þegar mælingar berast raðar þessi beina röðun Dyflinni, Cork, Limerick, Kilkenny og fleirum eftir hitastigi."
   },
+  "heatwave-israel": {
+    "title": "Hitabylgja í Ísrael — hitastig í rauntíma",
+    "label": "Ísrael",
+    "metaTitle": "Hitabylgja í Ísrael — sharav-hiti og dalbotninn",
+    "metaDesc": "Bein hitaröðun fyrir Ísrael sem fylgir hitanum þar sem hann safnast fyrir í Jórdandalnum, Dauðahafslægðinni og Arava, uppfært á klukkustundar fresti.",
+    "leadCity": "Um þessar mundir stendur {city} hæst í Ísrael með {value} °C. Hitinn safnast fyrst fyrir á botni sigdalsins — í Jórdandalnum, Dauðahafslægðinni og Arava — og þegar sharav leggst yfir breiðist hann vestur yfir hæðirnar. Þessi beina röðun nær yfir {count} heitustu borgir landsins og er uppfærð á klukkustundar fresti.",
+    "leadEmpty": "Arava og Jórdandalurinn skiptast á um hæsta hita dagsins og norðanverður Negev fylgir fast á eftir — hver hefur hann núna? Þegar athuganir berast stillir þessi tafla Eilat, Tíberías, Beit She'an og Beerseba upp eftir lofthita."
+  },
   "heatwave-italy": {
     "title": "Hitabylgja á Ítalíu — hitastig í rauntíma",
     "label": "Ítalía",
@@ -678,6 +782,14 @@
     "metaDesc": "Bein hitaröðun fyrir Ítalíu: heitustu borgirnar frá Pó-sléttunni suður til Sikileyjar og Sardiníu, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
     "leadCity": "Heitast á Ítalíu núna er í {city}, þar sem hitinn stendur í {value} °C. Frá mollulegri Pó-sléttunni suður til Sikileyjar og Sardiníu telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er heitast á Ítalíu núna — á Pó-sléttunni eða á suðureyjunum? Þegar mælingar berast raðar þessi beina röðun Róm, Mílanó, Napólí, Palermo og fleirum eftir hitastigi."
+  },
+  "heatwave-ivory-coast": {
+    "title": "Hiti á Fílabeinsströndinni — bein borgaröðun",
+    "label": "Fílabeinsströndin",
+    "metaTitle": "Hiti á Fílabeinsströndinni — heitustu borgirnar",
+    "metaDesc": "Bein hitaröðun stærstu borga Fílabeinsstrandarinnar, raðað eftir lofthita og endurröðuð á klukkustundar fresti til að sýna hvar dagurinn er þyngstur.",
+    "leadCity": "Hæsta hitatalan á Fílabeinsströndinni tilheyrir {city}, {value} °C. Hitinn er mestur í þurrkamánuðunum fyrir fyrstu rigningar, þegar savannann handan Comoé og Bandama fer fram úr skógarbeltinu í suðri og hafgolan af Gíneuflóa setur þak á lónaströndina. {count} borgir, endurraðaðar á klukkustundar fresti.",
+    "leadEmpty": "Norðurhluti Fílabeinsstrandarinnar er heitari en ströndin og þessi röðun sýnir muninn. Þegar mælingar berast raðar hún Korhogo, Ferkessédougou, Bouaké, Odienné og Bondoukou eftir hitastigi."
   },
   "heatwave-japan": {
     "title": "Hitabylgja í Japan — hitastig í rauntíma",
@@ -687,6 +799,22 @@
     "leadCity": "Heitasti staðurinn í Japan núna er {city} með {value} °C. Frá mollulegum innlandsdölum Honsjú til Kantó-sléttunnar telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er heitast í Japan núna — í innlandsdölunum eða á Kantó-sléttunni? Þegar mælingar berast raðar þessi beina röðun Tókýó, Ósaka, Nagoya, Kumagaya og fleirum eftir hitastigi."
   },
+  "heatwave-jordan": {
+    "title": "Hitabylgja í Jórdaníu — bein hitaröðun",
+    "label": "Jórdanía",
+    "metaTitle": "Hitabylgja í Jórdaníu — frá sigdalnum í Badia",
+    "metaDesc": "Bein hitaröðun fyrir Jórdaníu: hvaða borgir standa hæst, frá botni Wadi Araba austur í basalt-Badia, með listann endurgerðan á klukkustundar fresti.",
+    "leadCity": "Í {city} mælist hæsti hiti Jórdaníu þessa stundina, {value} °C. Landið skiptist í hálendið kringum Amman og Ajloun, sem gefur frá sér hitann eftir myrkur, og lága landið í Wadi Araba og austanverðri Badia, þar sem khamsin getur haldið hitanum uppi allan daginn. {count} borgir, endurraðaðar á klukkustundar fresti.",
+    "leadEmpty": "Öfgarnar í Jórdaníu liggja langt hver frá annarri: botn sigdalsins, suðureyðimörkin við Wadi Rum, hásléttan í norðri. Þegar mælingar berast raðar þessi röðun Aqaba, Ma'an, Zarqa, Mafraq og Karak eftir hitastigi, uppfært einu sinni á klukkustund."
+  },
+  "heatwave-kenya": {
+    "title": "Hitabylgja í Kenía — hitastig í rauntíma",
+    "label": "Kenía",
+    "metaTitle": "Hitabylgja í Kenía — hvar er heitast núna",
+    "metaDesc": "Bein hitaröðun stærstu borga Kenía, þar sem öfgarnar tilheyra jafnan þurrkasvæðunum í norðri og láglendinu við Tanafljót, uppfært á klukkustundar fresti.",
+    "leadCity": "Engin borg í Kenía er heitari en {city} sem stendur — {value} °C. Hitinn safnast yfir þurrkasvæðunum kringum Túrkanavatn og Chalbi-eyðimörkina áður en hann breiðist niður á sléttur Tanafljóts, fjarri svölu hálöndunum, og þessi röðun nær yfir {count} heitustu borgirnar með uppfærslu á klukkustundar fresti.",
+    "leadEmpty": "Situr hitinn í Kenía í nyrsta hluta landsins eða úti á sléttunum í austri? Um leið og mælingar berast raðar þessi beina röðun Lodwar, Garissa, Wajir, Isiolo og Malindi eftir lofthita."
+  },
   "heatwave-kuwait": {
     "title": "Hitabylgja í Kúveit — hitastig í rauntíma",
     "label": "Kúveit",
@@ -694,6 +822,22 @@
     "metaDesc": "Bein hitaröðun fyrir Kúveit: heitustu borgirnar innst við Persaflóann, meðal heitustu staða jarðar, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
     "leadCity": "Sem stendur mælist {city} heitasti staðurinn í Kúveit, {value} °C. Innst við Persaflóann — þar sem sumarhiti er með því mesta á jörðinni — telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hversu grimmur er hitinn í Kúveit núna? Þegar mælingar berast raðar þessi beina röðun Kúveitborg, Al Ahmadi, Hawalli og fleirum eftir hitastigi."
+  },
+  "heatwave-lebanon": {
+    "title": "Hitabylgja í Líbanon — heitustu borgirnar í beinni",
+    "label": "Líbanon",
+    "metaTitle": "Hitabylgja í Líbanon — hitastig í beinni, heitast efst",
+    "metaDesc": "Hitaröðun borga í Líbanon, frá Bekaa-dalnum og Litani-dalnum til vesturhlíða Líbanonfjalla, uppfært klukkustund fyrir klukkustund.",
+    "leadCity": "{city} sýnir nú {value} °C, hæstu tölu allra borga í Líbanon í dag. Bekaa-dalurinn, klemmdur milli Líbanonfjalla og Anti-Líbanonfjalla, klifrar hratt upp síðdegis og kólnar jafn hratt þegar sólin fer af honum, á meðan ströndin helst mildari og miklu rakari. Listinn telur {count} borgir og er endurraðaður á klukkustundar fresti.",
+    "leadEmpty": "Milli strandarinnar og Bekaa gengur Líbanon með tvö loftslög í einu. Þegar fyrstu mælingar berast raðar þessi röðun Zahle, Baalbek, Hermel, Chtaura og Aley eftir lofthita, heitast efst, endurgerð á klukkustundar fresti."
+  },
+  "heatwave-libya": {
+    "title": "Hitabylgja í Líbíu — hitastig borganna í beinni",
+    "label": "Líbía",
+    "metaTitle": "Hitabylgja í Líbíu — ströndin gegn Sahara",
+    "metaDesc": "Heitasta borg Líbíu breytist með vindinum: þessi klukkustundartafla raðar stærstu borgunum eftir hita og sýnir hvort hámark dagsins liggur inni í landi eða við ströndina.",
+    "leadCity": "Meðal stærstu borga Líbíu er hæsta mælingin á þessari stundu {value} °C, í {city}. Innri Sahara kringum Fezzan og mjó strandræman við Sirteflóa geta legið langt hvor frá annarri, og {count} borgum hér er raðað með þá heitustu efst, uppfært á klukkustundar fresti.",
+    "leadEmpty": "Þegar ghibli blæs norður af Sahara getur ströndin hitnað hraðar en eyðimörkin að baki henni. Trípólí, Bengasí, Sabha, Misrata og Tobruk taka sér sæti í töflunni um leið og fyrstu hitatölur berast."
   },
   "heatwave-liechtenstein": {
     "title": "Hitabylgja í Liechtenstein — hitastig í rauntíma",
@@ -751,6 +895,14 @@
     "leadCity": "Hæsta hitastigið í Marokkó mælist núna í {city}, {value} °C. Frá Atlantshafsströndinni yfir Atlasfjöllin suður í Sahara telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er heitast í Marokkó núna — við Atlantshafsströndina eða á sléttunum við Sahara? Þegar mælingar berast raðar þessi beina röðun Marrakess, Casablanca, Fès og fleirum eftir hitastigi."
   },
+  "heatwave-mozambique": {
+    "title": "Hiti í Mósambík — bein hitaröðun",
+    "label": "Mósambík",
+    "metaTitle": "Hitaröðun Mósambík — frá Tete að strönd Maputo",
+    "metaDesc": "Bein sýn á hvaða borgir í Mósambík eru heitastar þessa stundina, frá Niassa-hálendinu og Nampula-hásléttunni út að Indlandshafi, uppfært á klukkustundar fresti.",
+    "leadCity": "Raðað eftir lofthita er {city} efst meðal stærstu borga Mósambík þessa stundina, {value} °C. Mesti hitinn byggist jafnan upp í Sambesídalnum neðan Cahora Bassa og á lágu Limpopo-landi í Gaza, fjarri hafgolunni af sundinu. Þessi beina röðun nær yfir {count} borgir og er endurröðuð á klukkustundar fresti.",
+    "leadEmpty": "Er meiri hiti langt inni í landi í Mósambík eða við strönd Indlandshafs? Þegar fyrstu athuganir berast raðast Tete, Nampula, Maputo, Matola og Xai-Xai eftir hitastigi."
+  },
   "heatwave-myanmar": {
     "title": "Hitabylgja í Mjanmar — hitastig í rauntíma",
     "label": "Mjanmar",
@@ -766,6 +918,14 @@
     "metaDesc": "Bein hitaröðun fyrir Namibíu: heitustu bæirnir frá Namibeyðimörkinni við ströndina inn í Kalaharí, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
     "leadCity": "Heitasti staðurinn í Namibíu núna er {city} með {value} °C. Milli Namibeyðimerkurinnar við Atlantshafið og Kalaharí í austri telur þessi beina röðun {count} heitustu bæi landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er heitast í Namibíu núna — við eyðimerkurströndina eða inni í Kalaharí? Þegar mælingar berast raðar þessi beina röðun Windhoek, Walvis Bay, Oshakati og fleirum eftir hitastigi."
+  },
+  "heatwave-nigeria": {
+    "title": "Hitabylgja í Nígeríu — hitastig í rauntíma",
+    "label": "Nígería",
+    "metaTitle": "Hitabylgja í Nígeríu — heitustu borgirnar núna",
+    "metaDesc": "Bein hitaröðun fyrir Nígeríu: hvaða stórborg er heitust á þessari stundu, frá Sokoto-Rima-sléttunum austur í Benue-dalinn, endurraðað á heila tímanum.",
+    "leadCity": "Hitinn í Nígeríu nær hámarki í {city}, {value} °C. Frá þurrum Sokoto-Rima-sléttunum í norðvesturhorninu austur í breiðan Benue-dalinn raðar þessi beina tafla {count} heitustu borgum landsins eftir lofthita og uppfærist á klukkustundar fresti.",
+    "leadEmpty": "Hvaða borg í Nígeríu heldur hæsta hitanum á þessari stundu — norðvesturhornið eða láglendið við ármótin? Þegar fyrstu mælingar berast raðar þessi tafla Sokoto, Birnin Kebbi, Yola og Lokoja eftir lofthita."
   },
   "heatwave-north-macedonia": {
     "title": "Hitabylgja í Norður-Makedóníu — bein hitaröðun",
@@ -790,6 +950,14 @@
     "metaDesc": "Bein hitaröðun fyrir Pakistan: heitustu borgirnar frá Sindh-sléttunum til suðurhluta Púnjab, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
     "leadCity": "Heitasti staðurinn í Pakistan núna er {city} með {value} °C. Frá Sindh-sléttunum — þar sem sum hæstu gildi jarðar mælast — til suðurhluta Púnjab telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er heitast í Pakistan núna — í Sindh eða suðurhluta Púnjab? Þegar mælingar berast raðar þessi beina röðun Jacobabad, Sibi, Multan, Karachi og fleirum eftir hitastigi."
+  },
+  "heatwave-paraguay": {
+    "title": "Hitabylgja í Paragvæ — bein hitaröðun",
+    "label": "Paragvæ",
+    "metaTitle": "Hitabylgja í Paragvæ — hvaða borgir eru heitastar",
+    "metaDesc": "Bein lesning á hitanum í Paragvæ, frá þurra Chaco vestanmegin til Paraná-dalsins í austri, með hverri stórborg raðaðri eftir hitastigi og uppfært á klukkustundar fresti.",
+    "leadCity": "Sumarið í Paragvæ stendur frá desember til febrúar, og núna mælist hæsti hiti landsins í {city}, {value} °C. Chaco, vestan Paragvæfljóts, bakast harðar en raki austurhlutinn, og heitur og rakur viento norte lyftir tölunum þar til kuldaskil brjóta hann niður. Ný klukkustund færir nýja röð á öllum {count} borgunum.",
+    "leadEmpty": "Hvor helmingur landsins er heitari í dag, þurra Chaco eða raki austurhlutinn? Um leið og hitatölur berast telur þessi síða Asunción, Filadelfia, Mariscal Estigarribia, Concepción og Encarnación, heitast efst."
   },
   "heatwave-peru": {
     "title": "Hitabylgja í Perú — hitastig í rauntíma",
@@ -855,6 +1023,14 @@
     "leadCity": "{city} leiðir hitann í Sádi-Arabíu sem stendur með {value} °C. Frá strönd Rauðahafsins yfir Arabíueyðimörkina til Ríjad telur þessi beina röðun {count} heitustu borgir konungsríkisins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er heitast í Sádi-Arabíu núna — við Rauðahafsströndina eða inni í eyðimörkinni? Þegar mælingar berast raðar þessi beina röðun Ríjad, Jidda, Mekka og fleirum eftir hitastigi."
   },
+  "heatwave-senegal": {
+    "title": "Hitabylgja í Senegal — hitastig í rauntíma",
+    "label": "Senegal",
+    "metaTitle": "Hitabylgja í Senegal — heitustu borgirnar í beinni",
+    "metaDesc": "Fyrir þá sem skipuleggja daginn inn til landsins eða við sjóinn: bein tafla yfir stærstu borgir Senegal raðaðar eftir lofthita, uppfært á klukkustundar fresti.",
+    "leadCity": "{city} leiðir hitaröðunina í Senegal með {value} °C. Mesti hitinn byggist upp langt inni í landi, yfir Ferlo-kjarrinu og í miðjum dal Senegalfljóts, á meðan svali Kanarístraumurinn heldur Cap-Vert-skaganum nokkrum gráðum neðar. Öll taflan með {count} borgum er endurröðuð á klukkustundar fresti.",
+    "leadEmpty": "Hitinn í Senegal situr langt inni í landi og þessi síða sýnir nákvæmlega hvar. Þegar fyrstu mælingar berast raðar hún Matam, Podor, Linguère, Tambacounda og Kaolack frá heitasta stað til hins svalasta og heldur áfram að endurraða."
+  },
   "heatwave-serbia": {
     "title": "Hitabylgja í Serbíu — hitastig í rauntíma",
     "label": "Serbía",
@@ -911,6 +1087,14 @@
     "leadCity": "Kachchan, heitur og þurr vindur sem steypist af miðhálendinu niður á austurláglendið, getur lyft bæ þar upp fyrir alla aðra staði á eyjunni. Þessa stundina er {city} fremst með {value} °C, á undan þurra beltinu í norðri og landinu að baki Hambantota; {count} borgir, raðaðar upp á nýtt á heila tímanum.",
     "leadEmpty": "Hvort er heitara í dag, Jaffna-skaginn eða slétturnar kringum Anuradhapura? Þegar fyrstu hitatölur berast raðar þessi beina röðun Jaffna, Anuradhapura, Vavuniya, Trincomalee og Hambantota, heitast efst."
   },
+  "heatwave-sudan": {
+    "title": "Hitabylgja í Súdan — bein hitaröðun",
+    "label": "Súdan",
+    "metaTitle": "Hitabylgja í Súdan — heitustu borgirnar fyrst",
+    "metaDesc": "Bein hitatafla fyrir stærstu borgir Súdans, gerð fyrir hörðustu vikurnar áður en sumarrigningarnar koma, og endurröðuð á heila tímanum.",
+    "leadCity": "Hærri hiti mælist hvergi í Súdan á þessari stundu en {value} °C í {city}. Steikjandi hitinn safnast yfir Núbíueyðimörkinni og Butana-sléttunum vikurnar áður en rigningarnar ýtast norður, á meðan strönd Rauðahafsins skiptir þurrum hita fyrir þungan raka. Röðunin nær yfir {count} borgir og uppfærist á klukkustundar fresti.",
+    "leadEmpty": "Er eyðimörkin í norðri heitari en slétturnar í austri í dag? Taflan fyllist um leið og athuganir berast og raðar Dongola, Atbara, Kassala, Wad Madani og El Obeid eftir hitastigi."
+  },
   "heatwave-switzerland": {
     "title": "Hitabylgja í Sviss — hitastig í rauntíma",
     "label": "Sviss",
@@ -919,6 +1103,14 @@
     "leadCity": "Sunnan Alpanna hefur {city} vinninginn í Sviss með {value} °C. Frá sólbökuðu Ticino niður í Rhône- og Rínardalina telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er heitast í Sviss núna — í Ticino sunnan Alpanna eða í Rhône-dalnum? Þegar mælingar berast raðar þessi beina röðun Genf, Zürich, Basel, Lugano og fleirum eftir hitastigi."
   },
+  "heatwave-syria": {
+    "title": "Hitabylgja í Sýrlandi — bein hitaröðun",
+    "label": "Sýrland",
+    "metaTitle": "Hitabylgja í Sýrlandi — steppuhiti og strandloft",
+    "metaDesc": "Bein hitaröðun fyrir Sýrland: hvar öfgar dagsins liggja, frá Efratlægðinni og Badiya-steppunni upp í svalari hlíðar ofan strandarinnar.",
+    "leadCity": "Af þeim {count} sýrlensku borgum sem hér eru taldar er {city} efst með {value} °C. Lága og þurra landið í Efratlægðinni og á opinni Badiya-steppunni heldur jafnan öfgum dagsins á meðan strandfjöllin haldast mildari, og röðin hér breytist klukkustund fyrir klukkustund.",
+    "leadEmpty": "Hitinn í Sýrlandi skiptist við Ansariyah-fjöllin, sjávarloft öðrum megin og steppa hinum megin. Ekkert verður raðað fyrr en fyrstu athuganir berast; eftir það setjast Damaskus, Aleppó, Homs, Deir ez-Zor og Latakía í hitaröð."
+  },
   "heatwave-taiwan": {
     "title": "Miklir hitar á Taívan — bein röðun borga",
     "label": "Taívan",
@@ -926,6 +1118,14 @@
     "metaDesc": "Bein hitaröðun fyrir Taívan, allt frá hitanum sem lokast inni í Taípei-dældinni til fallvindanna sem steypast niður hlémegin Miðfjallgarðsins.",
     "leadCity": "Með {value} °C er {city} heitasta borg Taívans þessa klukkustundina. Hitinn sest að í Taípei-dældinni og á sér hvergi undankomu, meðan hlýir fallvindar af Miðfjallgarðinum geta lyft austurströndinni við Taitung enn hærra; {count} heitustu borgirnar raðast upp á nýtt á klukkustundar fresti.",
     "leadEmpty": "Nær hitinn á Taívan hámarki í Taípei-dældinni eða á skjólsælli austurströndinni? Um leið og athuganir berast raðar þessi beina röðun Taípei, Nýja Taípei, Taoyuan, Taitung og fleirum eftir lofthita."
+  },
+  "heatwave-tanzania": {
+    "title": "Hitabylgja í Tansaníu — hitastig í rauntíma",
+    "label": "Tansanía",
+    "metaTitle": "Heitustu borgir Tansaníu núna — bein hitaröðun",
+    "metaDesc": "Bein hitaröðun stærstu borga Tansaníu sem sýnir hvar mesti hitinn liggur, frá Masaí-steppunni til láglendisins við Rufiji, uppfært á klukkustundar fresti.",
+    "leadCity": "Hvergi í Tansaníu er hlýrra en í {city} eins og sakir standa, {value} °C. Frá rakri Svahílíströndinni, þar sem kaskazi-monsúninn heldur hitanum inni, upp á þurra hásléttuna kringum Dodoma og Singida og niður að lágum bökkum Tanganjikavatns fylgir þessi beina röðun {count} heitustu borgum landsins klukkustund fyrir klukkustund.",
+    "leadEmpty": "Bítur hitinn í Tansaníu fastar við ströndina eða úti á miðhásléttunni? Þegar fyrstu mælingar berast raðar þessi röðun Dar es Salaam, Dodoma, Tabora, Kigoma og Mtwara eftir lofthita."
   },
   "heatwave-thailand": {
     "title": "Hitabylgja í Taílandi — hitastig í rauntíma",
@@ -975,6 +1175,14 @@
     "leadCity": "{city} er efst á hitalista Úkraínu með {value} °C. Suðursteppan milli neðri Dnjepr og Svartahafs hitnar fyrst, og þurr suhovej-vindurinn af sléttunum getur ýtt mælunum enn hærra; þessi beini listi nær yfir {count} heitustu borgir landsins og er endurraðað á klukkustundar fresti.",
     "leadEmpty": "Hitinn í Úkraínu leggst yfir suðursteppuna löngu áður en hann nær norðurskógunum. Þegar fyrstu mælingar liggja fyrir raðar listinn hér að neðan Kherson, Mykolajiv, Odesu og Saporisjíu eftir hitastigi."
   },
+  "heatwave-uruguay": {
+    "title": "Hitabylgja í Úrúgvæ — bein borgaröðun",
+    "label": "Úrúgvæ",
+    "metaTitle": "Hitabylgja í Úrúgvæ — heitustu borgirnar fyrst",
+    "metaDesc": "Gert fyrir þá sem fylgjast með sumarhitanum í Úrúgvæ: helstu borgir landsins raðaðar eftir hitastigi líðandi stundar, með nýrri röðun á klukkustundar fresti.",
+    "leadCity": "Salto og Paysandú við Úrúgvæfljót eiga jafnan heitasta loftið á suðurhvelssumrinu, og þessa stundina er {city} fremst með {value} °C. Hitinn þar helst þangað til pampero sækir upp úr suðvestri. Listinn telur {count} borgir og er dreginn upp á nýtt á klukkustundar fresti.",
+    "leadEmpty": "Í Úrúgvæ stendur sumarið frá desember til febrúar og hitinn safnast fyrir inn til landsins fremur en við ströndina. Um leið og fyrstu hitatölur berast raðast Artigas, Rivera, Tacuarembó, Durazno og Montevídeó með þá heitustu efst."
+  },
   "heatwave-usa": {
     "title": "Hitabylgja í Bandaríkjunum — hitastig í rauntíma",
     "label": "Bandaríkin",
@@ -991,6 +1199,14 @@
     "leadCity": "Af þeim {count} borgum sem hér eru taldar er heitast í {city}, þar sem loftið stendur í {value} °C. Milli sandanna í Kyzylkum, neðri hluta Amú Darja og Fergana-dalsins sem fjöllin umlykja dregur þurrt meginlandssumarið mælingar langt í sundur um landið. Mælingar hverrar klukkustundar stokka listann allan upp.",
     "leadEmpty": "Sandurinn í Kyzylkum, neðri hluti Amú Darja við Nukus, Fergana-dalurinn girtur fjöllum: hvar er heitast þessa stundina? Frá fyrstu mælingum raðar þessi tafla Tasjkent, Samarkand, Búkhara, Namangan og Nukus, heitast efst."
   },
+  "heatwave-venezuela": {
+    "title": "Hitabylgja í Venesúela — bein hitaröðun",
+    "label": "Venesúela",
+    "metaTitle": "Hitabylgja í Venesúela — hvar loftið er heitast",
+    "metaDesc": "Hitaröðun í beinni fyrir þá sem fylgjast með þurrkatímahitanum í Venesúela, raðað með heitasta staðinn efst yfir helstu borgir og uppfært á klukkustundar fresti.",
+    "leadCity": "{city} situr á toppi hitaröðunarinnar í Venesúela með {value} °C. Hitinn safnast fyrir í Maracaibo-lægðinni, lokaðri inni af Perijá-fjöllum, og breiðist austur yfir llanos-slétturnar í átt að Órinókó. Þessi beina röðun nær yfir {count} heitustu borgirnar og uppfærist á klukkustundar fresti.",
+    "leadEmpty": "Þurrkatíminn í Venesúela stendur frá desember til apríl undir staðvindunum, og þá bakast láglendið mest. Um leið og mælingar berast raðast Maracaibo, Barquisimeto, Barinas, Maturín og Ciudad Guayana með þá heitustu efst."
+  },
   "heatwave-vietnam": {
     "title": "Hitabylgja í Víetnam — hitastig í rauntíma",
     "label": "Víetnam",
@@ -998,6 +1214,14 @@
     "metaDesc": "Bein hitaröðun fyrir Víetnam: hvaða borgir verða heitastar þegar gió Lào nær norðanverðum miðhéruðunum og óshólmum Rauðár, ný röð á klukkustundar fresti.",
     "leadCity": "Gió Lào berst fyrst yfir norðanverð miðhéruðin — laóskur vindur sem kemur yfir hæðirnar sviptur allri vætu — og þaðan sækir hitinn norður í óshólma Rauðár. {city} fer verst út úr honum með {value} °C og er fremst þeirra {count} heitustu borga sem hér eru taldar, röð sem hnikast til með hverri mælingu.",
     "leadEmpty": "Óshólmar Rauðár og norðanverð miðströndin ná sjaldan hámarki á sama tíma. Strax og fyrstu hitamælingar berast raðar þessi beina röðun Hanoí, Haiphong, Thanh Hoa, Vinh og fleirum, heitasta borgin efst."
+  },
+  "heatwave-zambia": {
+    "title": "Hitabylgja í Sambíu — bein hitaröðun",
+    "label": "Sambía",
+    "metaTitle": "Hitabylgja í Sambíu — hvar hásléttan er heitust",
+    "metaDesc": "Bein hitaröðun fyrir Sambíu: hásléttan andspænis lágum dölum Sambesí og Luangwa, þar sem hverri stórborg er raðað eftir hita á klukkustundar fresti.",
+    "leadCity": "Frá botni Luangwa-dalsins upp á háslétturnar í Koparbeltinu ræður hæð yfir sjó mestu um röðina í Sambíu, og á þessari stundu er {city} fremst með {value} °C. {count} borgir fylgja á eftir, raðaðar eftir hitanum sem mælist núna, og listinn er endurraðaður á klukkustundar fresti.",
+    "leadEmpty": "Október er heitasti mánuðurinn í Sambíu, langa uppsöfnunin áður en rigningarnar bresta á. Lusaka, Livingstone, Mongu, Chipata og Kasama raðast frá heitasta stað og niður úr um leið og mælingar liggja fyrir."
   },
   "heatwave-zimbabwe": {
     "title": "Hitabylgja í Simbabve — hitastig í rauntíma",
@@ -1023,6 +1247,62 @@
     "leadCity": "Mesta úrkoman í Brasilíu núna er í {city}, með {value} mm á spátímabilinu. Frá Amasonlægðinni til regnvotrar suðurstrandarinnar telur þessi beina röðun {count} úrkomumestu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar rignir mest í Brasilíu núna — í Amason eða við suðurströndina? Þegar mælingar berast raðar þessi beina röðun Belém, Manaus, Rio de Janeiro, Blumenau og fleirum eftir úrkomu."
   },
+  "heavy-rain-cameroon": {
+    "title": "Úrhelli í Kamerún — bein regnröðun",
+    "label": "Kamerún",
+    "metaTitle": "Votustu borgir Kamerún — bein regnröðun",
+    "metaDesc": "Bein regnröðun fyrir Kamerún sem nær yfir skógarbeltið í suðri, Bamileke-hálendið og Sahel-svæðið kringum Maroua í norðri, uppfært á klukkustundar fresti.",
+    "leadCity": "Regnið hleðst hraðar upp yfir {city} en nokkurs staðar annars staðar í Kamerún, með {value} mm næstu tvær klukkustundirnar. Monsúnloft af Gíneuflóa hleður úrkomu upp að sjávarhlið Kamerúnfjalls, á meðan skúraklakkar rekja sig eftir Adamawa-hásléttunni og Benue-dalnum. Allar {count} borgir hér eru endurraðaðar á klukkustundar fresti.",
+    "leadEmpty": "Hvar fellur regnið í Kamerún þyngst á þessari stundu? Um leið og skammtímaspáin skilar tölum raðar þessi síða Douala, Kribi, Bamenda, Yaoundé og Ngaoundéré eftir millimetrunum sem næst eiga að falla."
+  },
+  "heavy-rain-colombia": {
+    "title": "Úrhelli í Kólumbíu — bein skammtímaspá",
+    "label": "Kólumbía",
+    "metaTitle": "Úrhelli í Kólumbíu — hvar rignir mest núna",
+    "metaDesc": "Úrkoma í stærstu borgum Kólumbíu, raðað með votasta staðinn efst fyrir næstu klukkustundir: fljótleg mynd af því hvar hellirignir, uppfært á klukkustundar fresti.",
+    "leadCity": "Úrkoman í Kólumbíu er þyngst yfir {city} núna, þar sem spáð er {value} mm næstu tvær klukkustundirnar. Milli Chocó, þar sem Quibdó er meðal votustu byggðu staða jarðar, og skúrasælla dala inn til landsins telur þessi beina röðun {count} úrkomumestu borgir landsins, uppfærð á klukkustundar fresti.",
+    "leadEmpty": "Regnið í Kólumbíu kemur í tveimur regntímum sitt hvorum megin við samleitnibelti hitabeltisins. Þessi beina röðun raðar Quibdó, Buenaventura, Cali, Medellín og Villavicencio eftir þeirri úrkomu sem skammtímaspáin gerir ráð fyrir."
+  },
+  "heavy-rain-costa-rica": {
+    "title": "Úrhelli í Kosta Ríka — bein röðun",
+    "label": "Kosta Ríka",
+    "metaTitle": "Úrhelli í Kosta Ríka — votustu borgirnar í beinni",
+    "metaDesc": "Sú borg í Kosta Ríka sem á von á mestri úrkomu næstu tvær klukkustundirnar situr hér efst, með hinar á eftir og nýja röðun á klukkustundar fresti.",
+    "leadCity": "{value} mm af regni stefna á {city} innan tveggja klukkustunda, hæsta talan í Kosta Ríka. Mest fellur á suðurhluta Kyrrahafsstrandarinnar, kringum Osa-skagann og Golfo Dulce, þar sem temporal getur haldið dögum saman, á meðan Miðdalurinn nýtur skjóls í hléi Talamanca-fjalla. Taflan með {count} borgum endurraðast einu sinni á klukkustund.",
+    "leadEmpty": "Kosta Ríka pakkar tveimur úrkomukerfum inn á fáein hundruð kílómetra af fjöllum, og þess vegna geta San José, Alajuela, Heredia, Puntarenas og Pérez Zeledón lent í nánast hvaða röð sem er hér. Taflan fer af stað um leið og gögnin gera það."
+  },
+  "heavy-rain-ecuador": {
+    "title": "Úrhelli í Ekvador — bein skammtímaspá",
+    "label": "Ekvador",
+    "metaTitle": "Úrhelli í Ekvador — votustu borgirnar núna",
+    "metaDesc": "Bein regnröðun fyrir Ekvador: hvaða borgir fá þyngstu skúrirnar á þessari stundu, frá Guayas-sléttunni austur í Oriente, uppfært á klukkustundar fresti.",
+    "leadCity": "Ekvador fær sína þyngstu skúr yfir {city}, {value} mm á spátímabilinu. Strandsléttan á sín votu tímabil sitt hvorum megin við áramótin, en Amasonhlíðin í Oriente helst rök allt árið, svo hliðarnar tvær vökna sjaldan samtímis. {count} úrkomumestu borgirnar eru endurraðaðar á klukkustundar fresti.",
+    "leadEmpty": "Strönd eða Amason — hvar hellirignir mest? Þegar skammtímaspáin fyllist raðar þessi síða Guayaquil, Esmeraldas, Santo Domingo, Machala, Nueva Loja og fleiri borgum eftir þeirri úrkomu sem næst er von á."
+  },
+  "heavy-rain-ethiopia": {
+    "title": "Úrhelli í Eþíópíu — bein skammtímaspá",
+    "label": "Eþíópía",
+    "metaTitle": "Úrhelli í Eþíópíu — kiremt-regnið borg fyrir borg",
+    "metaDesc": "Regn Eþíópíu á einum lista: hvaða borgir fá þyngstu skúrirnar næstu tvær klukkustundirnar, jafnt á hálendi sem láglendi, uppfært á klukkustundar fresti.",
+    "leadCity": "Stóru rigningarnar leggjast þyngst á {city} þessa stundina, með {value} mm á spátímabilinu. Kiremt-tíminn frá júní til september vinnur mest af verkinu, hleður skýjum upp að Choke-fjöllum og gljúfri Bláu Nílar áður en þau steypast í átt að vötnunum í Sigdalnum. Listi {count} borga er endurgerður á klukkustundar fresti.",
+    "leadEmpty": "Falla þyngstu skúrir Eþíópíu á vatnasvið Tanavatns eða sunnar niður dalinn? Þegar skammtímaspáin uppfærist raðar þessi röðun Addis Ababa, Bahir Dar, Gondar, Jimma og Hawassa eftir úrkomu."
+  },
+  "heavy-rain-guatemala": {
+    "title": "Úrhelli í Gvatemala — bein regnröðun",
+    "label": "Gvatemala",
+    "metaTitle": "Úrhelli í Gvatemala — næstu klukkustundir raðaðar",
+    "metaDesc": "Fyrir þá sem eru á leið út á næstunni: borgir Gvatemala raðaðar eftir þeirri úrkomu sem spáin gerir ráð fyrir, votast efst, endurraðað á klukkustundar fresti.",
+    "leadCity": "Spáin setur {value} mm yfir {city}, meira en nokkurs staðar annars í Gvatemala. Frá maí til október hleður regntíminn á fjallsræturnar við Kyrrahafið ofan Escuintla og á Karíbahafshlíðina að baki Izabal, á meðan síðdegisskúrir safnast upp meðfram Sierra Madre. {count} borgir, og röðunin er endurgerð á klukkustundar fresti.",
+    "leadEmpty": "Rigningarnar í Gvatemala standa frá maí til október með hléi um mitt tímabil, canículunni. Þegar skammtímaspáin fyllist raðast Gvatemalaborg, Mixco, Quetzaltenango, Cobán og Puerto Barrios eftir millimetrunum sem næst er von á."
+  },
+  "heavy-rain-honduras": {
+    "title": "Úrhelli í Hondúras — bein regnröðun",
+    "label": "Hondúras",
+    "metaTitle": "Úrkoma í Hondúras — bein röðun votustu bæja",
+    "metaDesc": "Hondúras borg fyrir borg eftir hverja skammtímaspá: hvaða staðir fá yfir sig vatnsflóð, hvaða staðir haldast þurrir og hversu miklu munar, endurraðað á klukkustundar fresti.",
+    "leadCity": "Þyngsta spáin í Hondúras nær yfir {city}, þar sem {value} mm eiga að falla innan tveggja klukkustunda. Regnið helst Karíbahafsmegin — á Sula-sléttunni sem Mitch setti undir vatn árið 1998 og í Aguán-dalnum að baki henni — þar sem vetrar-nortes halda því gangandi löngu eftir að fellibyljatímanum lýkur í nóvember. {count} borgir sem skipta um sæti klukkustund fyrir klukkustund.",
+    "leadEmpty": "Roatán og Islas de la Bahía fá sama Karíbahafsrakann og strönd meginlandsins, á meðan Tegucigalpa liggur hátt í fjalladal. Fyrstu tölurnar raða San Pedro Sula, La Ceiba, El Progreso, Choluteca og höfuðborginni eftir úrkomu."
+  },
   "heavy-rain-india": {
     "title": "Úrhelli á Indlandi — bein vöktun",
     "label": "Indland",
@@ -1047,6 +1327,14 @@
     "leadCity": "Mesta úrkoman í Japan núna er í {city}, með {value} mm á spátímabilinu. Þegar baiu-regnskilin og fellibyljir á ferð bleyta eyjaklasann telur þessi beina röðun {count} úrkomumestu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar rignir mest í Japan núna — á Kjúsjú eða við Kyrrahafsströndina? Þegar mælingar berast raðar þessi beina röðun Tókýó, Ósaka, Fukuoka, Kagoshima og fleirum eftir úrkomu."
   },
+  "heavy-rain-kenya": {
+    "title": "Úrhelli í Kenía — bein regnröðun",
+    "label": "Kenía",
+    "metaTitle": "Úrhelli í Kenía — votustu borgirnar í beinni",
+    "metaDesc": "Hvaða borgir í Kenía fá regn næstu tvær klukkustundirnar — frá úrhelli á hálendinu til skúra á strandræmunni, endurraðað á klukkustundar fresti.",
+    "leadCity": "Mest rignir í Kenía í {city} á þessari stundu, með {value} mm á spátímabilinu. Hvort sem það eru löngu rigningarnar frá mars til maí eða þær stuttu frá október til desember sem valda, er {count} borgum raðað hér, frá hlíðum Keníafjalls austur að Indlandshafi, og röðin er endurskoðuð á klukkustundar fresti.",
+    "leadEmpty": "Er þyngsta úrhellið í Kenía yfir vatnsbakkanum í vestri eða í hlíðunum undir Aberdare-fjöllum? Þegar skammtímaspáin berst raðar þessi röðun Naíróbí, Kisumu, Eldoret, Nakuru og Mombasa eftir úrkomu."
+  },
   "heavy-rain-malaysia": {
     "title": "Úrhelli í Malasíu — bein úrkomuröðun",
     "label": "Malasía",
@@ -1054,6 +1342,30 @@
     "metaDesc": "Bein úrkomuröðun fyrir Malasíu, fyrir þau sem fylgjast með tengkujuh-skúrunum á austurströndinni eða síðdegisskúrum yfir Sarawak, endurraðað á klukkustundar fresti.",
     "leadCity": "Engin borg í Malasíu fær meiri úrkomu núna en {city}, þar sem {value} mm eru í kortunum á spátímabilinu. Allt frá Kelantan-ströndinni í greipum norðaustanmonsúnsins til árbæjanna í Sarawak raðar þessi beina röðun {count} vætusömustu borgum landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvorum megin landsins rignir mest þessa stundina — á tengkujuh-blautri austurströndinni eða handan við Suður-Kínahaf? Um leið og mælingar berast raðar þessi röðun Kuantan, Kota Bharu, Kuching, Sandakan og fleirum eftir úrkomu."
+  },
+  "heavy-rain-mozambique": {
+    "title": "Regn í Mósambík — bein skammtímaspá",
+    "label": "Mósambík",
+    "metaTitle": "Regn um Mósambík — bein spá fyrir stærstu borgir",
+    "metaDesc": "Regnspá fyrir stærstu borgir Mósambík sem fylgir skúrum frá Rovuma í nyrsta hluta landsins suður í Save-dalinn, með nýjum mælingum á klukkustundar fresti.",
+    "leadCity": "Mesta úrkoman í Mósambík fellur á {city}, {value} mm á spátímabilinu. Regnið kemur að ströndinni af Mósambíksundi, þar sem fellibyljatíminn stendur gróflega frá nóvember til apríl, og breiðist svo inn yfir óseyrar Sambesí og flæðilendi Púngoè. {count} borgum er raðað, með nýrri röðun á klukkustundar fresti.",
+    "leadEmpty": "Hversu mikið regn stefnir á strönd Mósambíksunds næstu tvær klukkustundirnar? Þegar skammtímaspáin fyllist raðar þessi beina síða Beira, Quelimane, Nacala, Pemba og Inhambane eftir væntanlegri úrkomu."
+  },
+  "heavy-rain-nigeria": {
+    "title": "Úrhelli í Nígeríu — bein regnröðun",
+    "label": "Nígería",
+    "metaTitle": "Úrhelli í Nígeríu — hvar rignir mest á næstunni",
+    "metaDesc": "Bein regnröðun fyrir Nígeríu: borgirnar sem eiga von á mestri úrkomu næstu tvær klukkustundirnar á monsúntímanum, uppfært á klukkustundar fresti.",
+    "leadCity": "Næstu tvær klukkustundirnar er mestrar úrkomu í Nígeríu að vænta í {city}, {value} mm. Raki sem streymir inn af Bonny-flóa heldur Nígeróseyjunni og Cross River-lægðinni votustum alla monsúnmánuðina. Þessi beina röðun raðar {count} borgum eftir regninu sem enn á eftir að falla og uppfærist á klukkustundar fresti.",
+    "leadEmpty": "Mesta úrkoma Nígeríu næstu tvær klukkustundirnar getur allt eins fallið við strandsíkin eða á Mambilla-hálendinu. Þegar skammtímaspáin uppfærist telur þessi röðun Port Harcourt, Warri, Calabar og Uyo eftir væntanlegri úrkomu."
+  },
+  "heavy-rain-panama": {
+    "title": "Úrhelli í Panama — bein vöktun",
+    "label": "Panama",
+    "metaTitle": "Regn í Panama — hvar hellirignir mest núna",
+    "metaDesc": "Skammtímamynd af því hvaða borgir í Panama eru undir þyngsta regninu næstu klukkustundirnar, ekki árstíðamynd, með röðina athugaða á klukkustundar fresti.",
+    "leadCity": "Blautasta talan á töflu Panama tilheyrir {city}, {value} mm þær tvær klukkustundir sem spáin nær yfir. Regn á vatnasviði Chagres gerir meira en að bleyta göturnar: það fyllir Gatúnvatn, og skipastigar skurðarins ganga fyrir því vatni. Regntíminn stendur frá maí fram í miðjan desember. {count} borgir, og röðin snýst við með hverri klukkustund.",
+    "leadEmpty": "Karíbahafsmegin þekkir Panama varla þurrkatíð, á meðan Kyrrahafssléttan fær ákveðna þurrkatíð frá janúar. Colón, Changuinola, David, Santiago og La Chorrera taka sér sæti í röðuninni hér að neðan þegar fyrstu millimetrarnir liggja fyrir."
   },
   "heavy-rain-philippines": {
     "title": "Úrhelli á Filippseyjum — bein vöktun",
@@ -1086,6 +1398,22 @@
     "metaDesc": "Regnspá fyrir stærstu borgir Taívans, þar sem fylgst er með plómuregninu, fellibyljum sumarsins og norðaustanmonsúninum, endurgerð á klukkustundar fresti.",
     "leadCity": "Mesta úrkoman á Taívan er yfir {city}, með {value} mm á spátímabilinu. Hvort sem hún fellur úr plómuregni snemmsumars, fellibyl á leið hjá eða norðaustanmonsúni sem hleður skýjum upp við hæðirnar að baki Lanyang-sléttunni eru {count} vætusömustu borgirnar uppfærðar á heila tímanum.",
     "leadEmpty": "Keelung og Lanyang-sléttan fá vætusamasta veður eyjarinnar oftar en nokkur annar staður. Þegar spámælingar berast raðar þessi tafla Keelung, Yilan, Hualien, Pingtung og fleirum eftir þeirri úrkomu sem næst er von á."
+  },
+  "heavy-rain-tanzania": {
+    "title": "Úrhelli í Tansaníu — bein röðun",
+    "label": "Tansanía",
+    "metaTitle": "Vuli- og masika-regn í Tansaníu — bein skammtímaspá",
+    "metaDesc": "Regnspá fyrir Tansaníu: hvaða stórborgir eiga von á mestri úrkomu næst, í vuli-skúrunum eða á hátindi regntímans, uppfært á klukkustundar fresti.",
+    "leadCity": "Efst á regnlista Tansaníu þessa stundina er {city}, með {value} mm næstu tvær klukkustundirnar. Skúraklakkar hlaðast upp yfir vatnasviði Viktoríuvatns í masika-rigningunum, hanga í Uluguru-fjöllum og safnast aftur á Suðurhálendinu; {count} borgir eru á listanum og röðin er endurgerð á klukkustundar fresti.",
+    "leadEmpty": "Hver fær þyngstu skúrina í Tansaníu á næstunni? Um leið og skammtímaspáin skilar tölum raðar þessi síða Mwanza, Bukoba, Morogoro, Mbeya og Arusha eftir regninu sem vænta má næstu tvær klukkustundirnar."
+  },
+  "heavy-rain-uganda": {
+    "title": "Úrhelli í Úganda — bein regnvöktun",
+    "label": "Úganda",
+    "metaTitle": "Úrhelli í Úganda — votustu borgirnar við vatnið",
+    "metaDesc": "Regnröðun fyrir Úganda á báðum regntímum, mars til maí og september til nóvember: hvaða borgir eru undir næstu skúr, með nýrri röðun á klukkustundar fresti.",
+    "leadCity": "Næturskúrir yfir Viktoríuvatni ganga á land eftir dögun og setja núna {city} efst á regnlista Úganda með {value} mm á spátímabilinu. Hlíðar Rwenzori-fjalla og Elgonfjall kreista fram sínar eigin skúrir á báðum regntímum, og allar {count} borgir hér eru uppfærðar á klukkustundar fresti.",
+    "leadEmpty": "Regnið í Úganda kemur í tveimur tímabilum, gróflega frá mars til maí og aftur frá september til nóvember, á meðan norðrið kringum Karamoja þornar upp frá desember. Fyrstu tölur skammtímaspárinnar raða Kampala, Entebbe, Jinja, Mbale og Gulu eftir úrkomu."
   },
   "heavy-rain-uk": {
     "title": "Úrhelli í Bretlandi — bein vöktun",
@@ -1126,6 +1454,14 @@
     "metaDesc": "Bein rakaröðun fyrir Japan: hvar loftið er mest kæfandi núna, eftir daggarmarki, uppfært á klukkustundar fresti.",
     "leadCity": "Mollulegasti staðurinn í Japan núna er {city}, með daggarmark upp á {value} °C. Í gegnum kæfandi japanskt sumar telur þessi beina röðun {count} borgir þar sem loftið er þyngst, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er mollan mest í Japan núna — á Kanto-sléttunni eða í vestrinu? Þegar mælingar berast raðar þessi beina röðun Tókýó, Ósaka, Nagoya, Fúkúóka og fleirum eftir daggarmarki."
+  },
+  "mugginess-panama": {
+    "title": "Rakamolla í Panama — bein daggarmarksröðun",
+    "label": "Panama",
+    "metaTitle": "Daggarmark í Panama — hvar loftið er þyngst",
+    "metaDesc": "Bein daggarmarksröðun fyrir Panama: hvar loftið er mest kæfandi núna, frá strönd Panamaflóa til láglendisins á Azuero, uppfært á klukkustundar fresti.",
+    "leadCity": "Loftið í Panama er þyngst í {city}, með daggarmark upp á {value} °C. Daggarmarkið mælir þann raka sem loftið heldur í raun — klístruðu tilfinninguna sem hlutfallsraki felur — og hann léttir aðeins þegar staðvindar þurrkatímans sópa yfir Arco Seco. Þessi röðun nær yfir {count} mollulegustu borgirnar og er uppfærð á klukkustundar fresti.",
+    "leadEmpty": "Hvor ströndin er þyngri — strönd Panamaflóa eða þurrara láglendið á Azuero? Um leið og mælingar berast raðar þessi röðun Panamaborg, Chitré, Las Tablas, Aguadulce og Penonomé eftir daggarmarki."
   },
   "mugginess-singapore": {
     "title": "Rakamolla í Singapúr — daggarmark í rauntíma",
@@ -1254,6 +1590,14 @@
     "metaDesc": "Bein sjávarhitaröðun fyrir Ítalíu: hvar baðvatnið er hlýjast núna, frá Adríahafi til Sikileyjar og Sardiníu, uppfært á klukkustundar fresti.",
     "leadCity": "Hlýjasta baðvatnið á Ítalíu núna er við {city}, {value}°C. Frá Adríahafi að ströndum Sikileyjar og Sardiníu telur þessi beina röðun {count} strandstaði með hlýjasta sjóinn, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er sjórinn hlýjastur á Ítalíu núna — í Adríahafi eða við eyjarnar? Þegar mælingar berast raðar þessi beina röðun Napólí, Palermo, Bari, Cagliari og fleirum eftir sjávarhita."
+  },
+  "sea-temperature-lebanon": {
+    "title": "Sjávarhiti í Líbanon — bein röðun",
+    "label": "Líbanon",
+    "metaTitle": "Sjávarhiti í Líbanon — hlýjasta vatnið í dag",
+    "metaDesc": "Hiti baðvatnsins meðfram Miðjarðarhafsströnd Líbanons, raðað með hlýjasta staðinn efst fyrir sundfólk frá Trípólí suður til Týrosar, uppfært á klukkustundar fresti.",
+    "leadCity": "Hlýjasta baðvatnið í Líbanon er undan {city}, {value} °C. Hér er Levant-lægðin, austasti hluti Miðjarðarhafsins, þar sem sjórinn hlýnar hægt fram á vor og heldur svo hitanum langt fram á haust. Sjávarhiti fyrir {count} strandbæi, með nýrri röðun á klukkustundar fresti.",
+    "leadEmpty": "Baðskilyrðin breytast eftir strandveginum frá norðri til suðurs. Þegar mælingar á yfirborðshita berast raðar þessi síða Batroun, Byblos, Jounieh, Damour og Sídon eftir sjávarhita, hlýjast efst, athugað á klukkustundar fresti."
   },
   "sea-temperature-spain": {
     "title": "Sjávarhiti á Spáni — bein röðun",
@@ -1391,6 +1735,14 @@
     "leadCity": "Raðað eftir vindhraða byrja {count} borgir Belgíu á {city} með {value} km/klst. Verstu hviðurnar fylgja lægðum sem renna suður um Norðursjó; vindurinn hleypur síðan inn til lands upp með Schelde og bert hálendi Hautes Fagnes hefur ekkert til að brjóta hann. Á klukkustundar fresti er listinn byggður upp á nýtt.",
     "leadEmpty": "Þessi röðun bíður fyrstu vindmælinga. Þegar þær berast taka Ostende, Brugge, Gent og Brussel sér sæti eftir vindhraða, og berskjölduð Norðursjávarströndin er að jafnaði framar en skjólsælt innlandið."
   },
+  "storm-cuba": {
+    "title": "Stormar á Kúbu — bein vindvöktun",
+    "label": "Kúba",
+    "metaTitle": "Stormar á Kúbu — vindhraði borg fyrir borg",
+    "metaDesc": "Vindhraði líðandi stundar í hverri stórborg á Kúbu, hvassast efst, frá kóraleyjunum í norðri að Windward-sundinu, með röðunina endurgerða á klukkustundar fresti.",
+    "leadCity": "Hver einasta tala hér er mældur vindhraði, ekki viðvörun: {city} er efst með {value} km/klst. Á langri og mjórri eyju finna báðar strendur fyrir staðvindunum úr austri, þótt Sierra Maestra skýli suðausturströndinni á meðan Cabo San Antonio stendur opið móti Mexíkóflóa. {count} hvassviðrasömustu borgirnar eru endurraðaðar einu sinni á klukkustund.",
+    "leadEmpty": "Frá júní til nóvember ræður hitabeltið vindinum á Kúbu; á veturna eru það nortes, kuldaskilin sem koma úr norðvestri. Þegar mælingar berast raðar þessi beina tafla Santiago de Cuba, Pinar del Río, Cienfuegos og Matanzas eftir vindhraða."
+  },
   "storm-czechia": {
     "title": "Óveður í Tékklandi — bein vindröðun",
     "label": "Tékkland",
@@ -1398,6 +1750,14 @@
     "metaDesc": "Bein vindröðun fyrir Tékkland: atlantshafslægðir ganga inn yfir Šumava og Krkonoše, og vindhraði borganna hér er reiknaður upp á nýtt á klukkustundar fresti.",
     "leadCity": "Harðast blæs í {city} núna — {value} km/klst. Opin svæði finna það fyrst: brún Málmfjalla ofan Norður-Bæheimslægðarinnar, hryggir Jeseníky og slétturnar þar á milli. Hér eru {count} hvassviðrustu borgirnar; röðin færist til með hverri uppfærslu á klukkustundar fresti.",
     "leadEmpty": "Vindhraðatölur eru ekki komnar inn. Þegar þær berast verður Prag, Plzen, Ústí nad Labem, Liberec og Hradec Králové raðað frá hvassasta vindi og niður, og fjallabæirnir eru að jafnaði ofarlega á listanum."
+  },
+  "storm-dominican-republic": {
+    "title": "Stormar í Dóminíska lýðveldinu — vindur í beinni",
+    "label": "Dóminíska lýðveldið",
+    "metaTitle": "Vindur í Dóminíska lýðveldinu — hvar blæs mest",
+    "metaDesc": "Bein vindröðun fyrir Dóminíska lýðveldið: einföld lesning á því hversu hvasst er í hverri borg, raðað frá hvassasta stað og endurgerð á klukkustundar fresti.",
+    "leadCity": "Hvassasti staðurinn í Dóminíska lýðveldinu núna er {city} með {value} km/klst. Fellibyljatíminn stendur frá júní til nóvember, og á veturna ná kuldaskil norðurströndinni, á meðan Cordillera Central brýtur upp loftstrauminn inn til landsins. {count} hvassviðrasömustu borgirnar birtast hér að neðan, með nýrri röðun á klukkustundar fresti.",
+    "leadEmpty": "Vindurinn í Dóminíska lýðveldinu kemur að mestu úr austri, af Atlantshafi sitt hvorum megin við Samaná-skagann. Þegar mælingar berast raðar þessi síða Santo Domingo, Puerto Plata, La Romana og Higüey eftir vindhraða."
   },
   "storm-france": {
     "title": "Óveður í Frakklandi — vindur og regn í rauntíma",
@@ -1446,6 +1806,14 @@
     "metaDesc": "Bein vindröðun fyrir Ítalíu: hvassviðrasömustu borgirnar frá Lígúríuströndinni suður eftir, þegar tramontana og libeccio blása, uppfært á klukkustundar fresti.",
     "leadCity": "Hvassasti staðurinn á Ítalíu núna er {city} með {value} km/klst. Þegar tramontana- og libeccio-vindarnir sópa frá Lígúríuströndinni suður eftir telur þessi beina röðun {count} hvassviðrasömustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hversu stormasamt er á Ítalíu núna — við norðvesturströndina eða í suðri? Þegar mælingar berast raðar þessi beina röðun Genúa, Trieste, Cagliari, Bari og fleirum eftir vindhraða."
+  },
+  "storm-jamaica": {
+    "title": "Hvassviðri á Jamaíku — bein röðun",
+    "label": "Jamaíka",
+    "metaTitle": "Vindur á Jamaíku — hvassviðrasömustu borgirnar",
+    "metaDesc": "Bein sýn á hvar vindurinn á Jamaíku er sterkastur: norðaustanstaðvindar, hitabeltisveður sumarsins og vetrarskilin, borg fyrir borg og uppfært á heila tímanum.",
+    "leadCity": "Efst á vindröðun Jamaíku er {city}, þar sem loftið hreyfist á {value} km/klst. Norðaustanstaðvindarnir mæta Blue Mountains fyrst og steypast niður í átt að þurrari sléttunum í suðri; hitabeltið bætir við sínu eigin veðri frá júní til nóvember. Vindröðin á öllum {count} borgunum stokkast upp klukkustund fyrir klukkustund.",
+    "leadEmpty": "Golurnar á Jamaíku bera sín eigin nöfn — Doctor Breeze af hafi á daginn og Undertaker's Breeze af hæðunum á nóttunni. Þegar mælingar berast setur þessi beini listi Kingston, Montego Bay, Spanish Town, Portmore og Mandeville í vindröð."
   },
   "storm-japan": {
     "title": "Stormar og fellibyljir í Japan — vindur og regn í beinni",
@@ -1567,6 +1935,14 @@
     "leadCity": "Sterkasti UV-geislinn í Ástralíu núna er í {city}, með UV {value}. Undir brennheitri ástralskri sól, frá hitabeltinu í norðri til innlandsins, telur þessi beina röðun {count} borgir með hæsta UV-stuðulinn, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er UV sterkast í Ástralíu núna — í hitabeltinu í norðri eða í innlandinu? Þegar mælingar berast raðar þessi beina röðun Darwin, Brisbane, Perth, Alice Springs og fleirum eftir UV-stuðli."
   },
+  "uv-index-bolivia": {
+    "title": "UV í hæðinni í Bólivíu — bein röðun",
+    "label": "Bólivía",
+    "metaTitle": "UV-stuðull í Bólivíu — hálendissólin í beinni",
+    "metaDesc": "Hvaða borgir í Bólivíu standa undir hörðustu sólinni á þessari stundu og hversu miklu hærra altiplano mælist en láglendið í austri — athugað á klukkustundar fresti.",
+    "leadCity": "Þunnt og þurrt loft altiplano-hásléttunnar stöðvar mun minna útfjólublátt ljós en loft við sjávarmál, og {city} leiðir Bólivíu með UV-stuðulinn {value}. El Alto og Potosí standa í nærri 4.000 m hæð, þar sem hver kílómetri upp á við tekur burt loft sem annars myndi gleypa geislunina, og saltslétturnar endurkasta henni til baka. Röðunin nær til {count} borga og er endurskrifuð á klukkustundar fresti.",
+    "leadEmpty": "Fáir byggðir staðir liggja jafn hátt og altiplano í Bólivíu, og ofan við Vesturfjallgarðinn er enn minna loft til að deyfa sólina. El Alto, La Paz, Potosí, Sucre og Tarija fylla þessa síðu um leið og mælingar hefjast, með hörðustu sólina efst."
+  },
   "uv-index-chile": {
     "title": "UV-stuðull í Chile — bein röðun",
     "label": "Chile",
@@ -1574,6 +1950,14 @@
     "metaDesc": "Bein UV-röðun fyrir Chile: hvar sólin er sterkust núna — meðal hæsta UV á jörðinni, frá Atacama suður eftir — uppfært á klukkustundar fresti.",
     "leadCity": "Sterkasta UV-geislunin í Chile núna er í {city}, UV {value}. Undir áköfu sólinni yfir Andesfjöllum og Atacama — meðal hæsta UV á jörðinni — telur þessi beina röðun {count} staði með hæsta UV, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er UV sterkast í Chile núna — í Atacama eða miðdalnum? Þegar mælingar berast raðar þessi beina röðun Antofagasta, Santiago, La Serena, Arica og fleirum eftir UV-stuðli."
+  },
+  "uv-index-ecuador": {
+    "title": "Miðbaugssól í Ekvador — UV-stuðull í beinni",
+    "label": "Ekvador",
+    "metaTitle": "UV-stuðull í Ekvador — sterkasta sólin, borg fyrir borg",
+    "metaDesc": "Bein UV-röðun fyrir Ekvador, þar sem hádegissólin stendur nánast í hvirfilpunkti allt árið og Andeshálendið liggur hátt yfir mistrinu; röðin er endurgerð á klukkustundar fresti.",
+    "leadCity": "Sterkasta UV-geislunin í Ekvador er núna í {city}, UV {value}. Á miðbaug rís sólin nærri lóðrétt um hádegi alla mánuði ársins, og í dalnum milli Andesfjallgarðanna, í meira en 2.500 m hæð, er lítið loft eftir til að sía hana. {count} hæstu gildin eru talin hér, uppfærð á klukkustundar fresti.",
+    "leadEmpty": "Hversu fast leggst sólin á Andeshálendið í dag? Um leið og mælingar berast raðar þessi beina síða Quito, Ambato, Riobamba, Cuenca, Loja og fleiri borgum eftir UV-stuðli, með sterkustu geislunina efst."
   },
   "uv-index-new-zealand": {
     "title": "UV-stuðull á Nýja-Sjálandi — bein röðun",

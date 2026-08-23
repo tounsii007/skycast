@@ -167,6 +167,14 @@
     "leadCity": "U Bjelorusiji je trenutačno najhladnije u gradu {city} — {value} °C. Duboko u kontinentalnoj unutrašnjosti zemlja se hladi od sjevernih jezerskih visoravni preko porječja Dnjepra do pripjatskih močvara u Polesju, a Bjeloruski greben središte diže više i čini ga još hladnijim. Poredano je {count} gradova, a svaki sat donosi novo slaganje.",
     "leadEmpty": "Koji bjeloruski grad u ovom satu drži najniže očitanje u zemlji? Čim stignu prva motrenja, ova tablica slaže Minsk, Vitebsk, Gomel, Mogiljov i Brest, s najdubljim očitanjem na vrhu."
   },
+  "cold-snap-bolivia": {
+    "title": "Hladnoća altiplana u Boliviji — temperature uživo",
+    "label": "Bolivija",
+    "metaTitle": "Val hladnoće u Boliviji — gdje je termometar najniže",
+    "metaDesc": "Ljestvica temperature uživo za Boliviju: vedre noći na visokoj visoravni i surazo koji s Chaca nadire prema sjeveru odlučuju tko je najhladniji, uz novi popis svakog sata.",
+    "leadCity": "{city} je na vrhu bolivijske ljestvice hladnoće s {value} °C. Hladnoća je ovdje stvar nadmorske visine, a ne zime u europskom smislu: altiplano toplinu vraća već koji sat nakon zalaska sunca, a kad surazo krene prema sjeveru, studen dosegne i Chaco i llanose. {count} najhladnijih gradova preslaguje se kako stižu nova očitanja.",
+    "leadEmpty": "Bolivijska hladnoća sjedi visoko i stiže brzo nakon mraka. Čim stignu mjerenja, ova stranica postavlja Oruro, Cochabambu, Santa Cruz de la Sierru, Trinidad, Yacuibu i druge prema temperaturi, s najhladnijim na vrhu."
+  },
   "cold-snap-canada": {
     "title": "Val hladnoće u Kanadi — temperature uživo",
     "label": "Kanada",
@@ -303,6 +311,14 @@
     "leadCity": "Najdulje sušno razdoblje u SAD-u trenutačno je kod {city}, {value} dana od zadnje kiše. Od sušnog jugozapada do južnih ravnica, ova ljestvica uživo donosi {count} gradova koji su najdulje ostali bez kiše i osvježava se svakog sata.",
     "leadEmpty": "Gdje je SAD najdulje bez kiše — na jugozapadu ili u Kaliforniji? Čim stignu očitanja, ova ljestvica uživo poreda Phoenix, Las Vegas, Los Angeles, El Paso i druge prema broju dana bez kiše."
   },
+  "dust-storm-sudan": {
+    "title": "Habub i pustinjska prašina u Sudanu — praćenje uživo",
+    "label": "Sudan",
+    "metaTitle": "Habub nad Sudanom — najviše razine prašine uživo",
+    "metaDesc": "Sudanska je prašina ljetna, a ne zimska pojava: ova ljestvica uživo pokazuje gdje su koncentracije pustinjske prašine u sezoni habuba najviše, osvježeno svakog sata.",
+    "leadCity": "Najgušća pustinjska prašina u Sudanu nadvila se nad gradom {city}, uz {value} µg/m³. Ovo je vrijeme habuba: između svibnja i rujna zid pijeska juri ispred ljetnih oluja, podignut s pustinje Bayuda i pješčanih dina qoz u Kordofanu, pa dan na sat ili dva postane narančast. {count} gradova, uz osvježavanje svakog punog sata.",
+    "leadEmpty": "Dok ne stignu prve vrijednosti prašine, nema se što poredati. Čim stignu, Kartum, Omdurman, Port Sudan, El Fasher i Nyala poredat će se prema težini pustinjskog pijeska koji visi u zraku nad svakim od njih."
+  },
   "feels-like-egypt": {
     "title": "Osjet topline u Egiptu — ljestvica uživo",
     "label": "Egipat",
@@ -318,6 +334,14 @@
     "metaDesc": "Ljestvica osjeta topline uživo za Grčku: gdje je prividna temperatura trenutačno najviša, od unutrašnjih ravnica do otoka, osvježeno svakog sata.",
     "leadCity": "Grčka je na osjet najtoplija trenutačno u {city}, uz prividnih {value} °C. Ondje gdje se vrućina i vlaga udružuju, ova ljestvica uživo donosi {count} mjesta koja su najtoplija na osjet i osvježava se svakog sata.",
     "leadEmpty": "Gdje je Grčka na osjet najtoplija — na unutrašnjim ravnicama ili na otocima? Čim stignu očitanja, ova ljestvica uživo poreda Atenu, Solun, Larisu, Heraklion i druge prema prividnoj temperaturi."
+  },
+  "feels-like-israel": {
+    "title": "Osjet topline u Izraelu — ljestvica uživo",
+    "label": "Izrael",
+    "metaTitle": "Osjet topline u Izraelu — najsparniji gradovi uživo",
+    "metaDesc": "Ljestvica prividne temperature za Izrael, koja pokazuje kako vlažan sredozemni zrak nad obalnom ravnicom čini popodne toplijim nego što govori termometar.",
+    "leadCity": "Uz prividnih {value} °C, {city} ima najviši osjet topline u Izraelu — vrijednost koja u vrućinu uračunava i vlagu. Uz obalnu ravnicu vlažan zrak sa Sredozemlja ne da znoju da ispari, pa Tel Aviv i Haifa često djeluju teže od suših mjesta u unutrašnjosti. Svih {count} gradova preslaguje se svakog sata.",
+    "leadEmpty": "Vlaga odlučuje kako se obala doista osjeća. Čim stignu prva očitanja, ova stranica poreda Ašdod, Netanju, Aškelon, Herzliyu i Nahariyu prema prividnoj temperaturi, od najviše naniže, uz novi poredak svakog sata."
   },
   "feels-like-italy": {
     "title": "Osjet topline u Italiji — ljestvica uživo",
@@ -439,6 +463,30 @@
     "leadCity": "Najjači mraz u Ujedinjenom Kraljevstvu noćas je kod {city}, gdje najniža temperatura pada na {value} °C. Od škotskih dolina sklonih mrazu do zaklonjenih udolina u unutrašnjosti, ova ljestvica uživo donosi {count} najhladnijih noćnih točaka i osvježava se svakog sata.",
     "leadEmpty": "Gdje je mraz u Ujedinjenom Kraljevstvu noćas najjači — u škotskim dolinama ili u unutrašnjosti Engleske? Čim stignu očitanja, ova ljestvica uživo poreda Aviemore, Braemar, Shawbury, Benson i druge prema najnižoj noćnoj temperaturi."
   },
+  "harmattan-dust-ghana": {
+    "title": "Harmatan u Gani — ljestvica prašine uživo",
+    "label": "Gana",
+    "metaTitle": "Harmatan u Gani — gdje je prašina najgušća",
+    "metaDesc": "Ljestvica harmatanske prašine za Ganu, kad prosinačka izmaglica dopire od sjevernih travnjaka sve do same obale, grad po grad i uz novi poredak svakog sata.",
+    "leadCity": "{city} trenutačno nosi najveći teret prašine u Gani — {value} µg/m³. Svakog prosinca harmatan puše s pustinje prema jugu, sivi nebo nad Tamaleom i Kumasijem i dopire do obale kod Accre, odakle se dalje širi nad Beninskim zaljevom. Ovdje je poredano {count} gradova, uz ponovni izračun svakog sata.",
+    "leadEmpty": "Je li harmatanska izmaglica danas doprla sve do obale? Čim model prašine javi vrijednosti, ova ljestvica uživo slaže Tamale, Kumasi, Accru i Cape Coast prema koncentraciji pustinjske prašine."
+  },
+  "harmattan-dust-nigeria": {
+    "title": "Harmatan u Nigeriji — praćenje prašine uživo",
+    "label": "Nigerija",
+    "metaTitle": "Harmatan u Nigeriji — gdje je izmaglica najgušća",
+    "metaDesc": "Ljestvica pustinjske prašine za sjever Nigerije u sezoni harmatana: gdje je saharska izmaglica od prosinca do veljače najgušća, uz osvježavanje svakog sata.",
+    "leadCity": "Najgušća harmatanska prašina u Nigeriji trenutačno je nad gradom {city}, uz {value} µg/m³. Nošena sa Sahare prema jugu između prosinca i veljače, ta izmaglica zna danima prigušiti sunce nad Katsinom, porječjem Čadskog jezera i visoravni Jos. Ova ljestvica uživo slaže {count} gradova prema količini prašine, iz sata u sat.",
+    "leadEmpty": "Harmatan zna sjever Nigerije danima držati pod sivim nebom. Čim stignu rezultati modela, ova stranica poreda Kano, Maiduguri, Jos i Zariju prema količini saharske prašine u zraku."
+  },
+  "harmattan-dust-senegal": {
+    "title": "Harmatan nad Senegalom — ljestvica prašine uživo",
+    "label": "Senegal",
+    "metaTitle": "Harmatan nad Senegalom — gdje je prašine najviše",
+    "metaDesc": "Razine pustinjske prašine u Senegalu grad po grad: koliko je zimska harmatanska izmaglica gusta ovoga trenutka i tko leži pod njom, osvježeno svakog sata.",
+    "leadCity": "Uz {value} µg/m³, pod najgušćom harmatanskom prašinom u Senegalu leži {city}. Od prosinca do veljače taj suhi sjeveroistočnjak vuče fini pijesak sa zapadnog dijela Sahare i mauritanijskih ergova te danima bijeli nebo nad Lougom i Djoloffom. {count} gradova, uz nova očitanja svakog sata.",
+    "leadEmpty": "Vrijednosti prašine još nisu stigle. Kad stignu, ova stranica poreda Dakar, Thiès, Saint-Louis, Diourbel i Toubu prema tome koliko saharskog pijeska harmatan drži u zraku iznad njih."
+  },
   "heatwave-afghanistan": {
     "title": "Vrućina u Afganistanu — ljestvica temperatura",
     "label": "Afganistan",
@@ -462,6 +510,14 @@
     "metaDesc": "Ljestvica vrućine uživo za Alžir: najtopliji gradovi od sredozemne obale preko visoravni do saharskog juga, poredani po temperaturi i osvježeni svakog sata.",
     "leadCity": "Trenutačno je najtopliji u Alžiru {city} s {value} °C. Od sredozemne obale preko visoravni do saharskog juga, ova ljestvica uživo okuplja {count} najtoplijih gradova u zemlji, uz osvježavanje svakog sata.",
     "leadEmpty": "Gdje je u Alžiru najtoplije — na obali ili na saharskom jugu? Čim stignu očitanja, ova ljestvica uživo poreda Alžir, Oran, Constantine, Ouargla i druge gradove prema temperaturi."
+  },
+  "heatwave-angola": {
+    "title": "Toplinski val u Angoli — temperature uživo",
+    "label": "Angola",
+    "metaTitle": "Toplinski val u Angoli — maglovita obala, vruće nizine",
+    "metaDesc": "Najveći angolski gradovi poredani po trenutačnoj temperaturi: je li dnevna vrućina na sjeveru, na istoku u Lundama ili dolje prema Cuneneu, vidi se svakog sata.",
+    "leadCity": "Ondje gdje hladna Benguelska struja popušta, Angola se brzo zagrijava: {city} stoji na {value} °C, ispred svih ostalih gradova s popisa. Obala kod Namibea i Lobita zadržava svoju maglu cacimbo, dok se nizine u zaleđu planalta penju sve više, a ova tablica od {count} gradova osvježava se svakog sata.",
+    "leadEmpty": "Je li u Angoli najtoplije uz donji tok Cuanze ili na istoku prema Moxicu? Luanda, Huambo, Malanje, Saurimo i Menongue posložit će se ovdje čim stignu prve vrijednosti."
   },
   "heatwave-argentina": {
     "title": "Toplinski val u Argentini — temperature uživo",
@@ -559,6 +615,14 @@
     "leadCity": "Najtoplije mjesto u Kini trenutačno je {city} s {value} °C. Od 'gradova-peći' u bazenu Yangtzea do Turpanske depresije u Xinjiangu, ova ljestvica uživo prati {count} najtoplijih gradova u zemlji, uz osvježavanje svakog sata.",
     "leadEmpty": "Gdje je u Kini trenutačno najtoplije — u bazenu Yangtzea ili u pustinji Xinjianga? Čim stignu očitanja, ova ljestvica uživo slaže Chongqing, Wuhan, Xi'an, Turpan i druge gradove prema temperaturi."
   },
+  "heatwave-colombia": {
+    "title": "Toplinski val u Kolumbiji — temperature uživo",
+    "label": "Kolumbija",
+    "metaTitle": "Toplinski val u Kolumbiji — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica temperature uživo za najveće kolumbijske gradove, poredane od najtoplijeg, da se dnevna krajnost vidi na prvi pogled, uz praćenje iz sata u sat.",
+    "leadCity": "Zrak je ovoga sata najtopliji u {city} — {value} °C, više nego igdje drugdje u Kolumbiji. Vrućina ovdje pripada karipskoj nizini i dolini Magdalene, od La Guajire do pustinje Tatacoa, a ne svježim gradovima Istočnih Kordiljera. {count} najtoplijih gradova preslaguje se svakog sata.",
+    "leadEmpty": "Dok ne stignu prva očitanja, nema poretka. Najtopliji se kolumbijski zrak skuplja u nizinama Cesara i Sinúa, a ne na visoravnima, pa pripazite na Barranquillu, Santa Martu, Valledupar, Monteríju i Neivu."
+  },
   "heatwave-croatia": {
     "title": "Toplinski val u Hrvatskoj — temperature uživo",
     "label": "Hrvatska",
@@ -566,6 +630,14 @@
     "metaDesc": "Ljestvica vrućine uživo za Hrvatsku: najtopliji gradovi od panonske ravnice Slavonije do dalmatinske obale, poredani po temperaturi i osvježeni svakog sata.",
     "leadCity": "Najtoplije mjesto u Hrvatskoj trenutačno je {city} s {value} °C. Od panonske ravnice Slavonije do dalmatinske obale, ovaj popis uživo donosi {count} najtoplijih gradova u zemlji, osvježen svakog sata.",
     "leadEmpty": "Gdje je u Hrvatskoj najtoplije — u kontinentalnoj Slavoniji ili na dalmatinskoj obali? Čim stignu očitanja, ova ljestvica uživo slaže Zagreb, Split, Osijek i druge gradove prema temperaturi."
+  },
+  "heatwave-cuba": {
+    "title": "Toplinski val na Kubi — temperature gradova uživo",
+    "label": "Kuba",
+    "metaTitle": "Toplinski val na Kubi — gdje je danas najtoplije",
+    "metaDesc": "Ljestvica vrućine uživo za Kubu: najviše dnevne vrijednosti obično drže ravnice Camagüeya i sušna kotlina Guantánama, a poredak se sastavlja iznova svakog sata.",
+    "leadCity": "Morski povjetarac kroz popodne hladi kubanske obale dok se unutrašnjost polako peče, a ovoga sata najvišu vrijednost drži {city}, {value} °C. Vrućina se najprije nakuplja u dolini Cauta i na niskim središnjim ravnicama. Ovdje je nabrojano {count} najtoplijih gradova, uz preslagivanje svakog sata.",
+    "leadEmpty": "Najviše se kubanske temperature obično pojavljuju u unutrašnjosti ili na zaklonjenoj južnoj obali, a ne na privjetrinskoj sjevernoj. Havana, Holguín, Las Tunas i Bayamo poredani su ovdje prema temperaturi zraka, od najtoplijeg, uz novi poredak svakog sata."
   },
   "heatwave-cyprus": {
     "title": "Toplinski val na Cipru — temperature uživo",
@@ -591,6 +663,14 @@
     "leadCity": "Najtoplije mjesto u Danskoj trenutačno je {city} s {value} °C. Od poluotoka Jutland preko Fyna do Sjelanda, ova ljestvica uživo prati {count} najtoplijih gradova u zemlji, uz osvježavanje svakog sata.",
     "leadEmpty": "Gdje je u Danskoj trenutačno najtoplije — na Jutlandu ili na Sjelandu? Čim stignu očitanja, ova ljestvica uživo poreda Kopenhagen, Aarhus, Odense, Aalborg i druge gradove prema temperaturi."
   },
+  "heatwave-dominican-republic": {
+    "title": "Toplinski val u Dominikanskoj Republici — ljestvica uživo",
+    "label": "Dominikanska Republika",
+    "metaTitle": "Vrućina u Dominikanskoj Republici — najtopliji gradovi",
+    "metaDesc": "Gdje je dominikanska vrućina trenutačno najjača: zaklonjene doline u unutrašnjosti obično nadmašuju prozračnu obalu, a poredak se računa iznova svakog sata.",
+    "leadCity": "S {value} °C {city} je trenutačno na čelu ljestvice vrućine u Dominikanskoj Republici. Vrućina se skuplja u zaklonjenoj dolini Cibao i u polusušnoj Hoyi de Enriquillo, kotlini oko jezera Enriquillo koja leži ispod razine mora. Ovdje je poredano {count} najtoplijih gradova, uz osvježavanje svakog sata.",
+    "leadEmpty": "Vrućina u unutrašnjosti i povjetarac na obali u Dominikanskoj se Republici rijetko slažu. Čim stignu prva očitanja, tablica ispod popunit će se gradovima Santiago, San Francisco de Macorís, San Juan de la Maguana i Barahona, s najtoplijim na vrhu."
+  },
   "heatwave-egypt": {
     "title": "Toplinski val u Egiptu — temperature uživo",
     "label": "Egipat",
@@ -599,6 +679,14 @@
     "leadCity": "Najtoplija točka Egipta u ovom je trenutku {city} s {value} °C. Uz Nil i okolnu pustinju, od Kaira sve do Asuana, ova ljestvica uživo obuhvaća {count} najtoplijih gradova zemlje i osvježava se svakog sata.",
     "leadEmpty": "Gdje je u Egiptu najtoplije — u delti Nila ili u južnoj pustinji? Čim stignu očitanja, ova ljestvica uživo poreda Kairo, Gizu, Luksor, Asuan i druge prema temperaturi."
   },
+  "heatwave-ethiopia": {
+    "title": "Toplinski val u Etiopiji — temperature uživo",
+    "label": "Etiopija",
+    "metaTitle": "Toplinski val u Etiopiji — najtopliji nizinski gradovi",
+    "metaDesc": "Etiopska je vrućina priča nizina, a ova je ljestvica prati s ruba visoravni u ravnice Afara i Ogadena, grad po grad i uz osvježavanje svakog sata.",
+    "leadCity": "{city} predvodi etiopsku ljestvicu vrućine s {value} °C. Toplina ovdje pripada niskom tlu, a ne visoravni — Danakilskoj depresiji u Afaru, dolini Awasha i ravnicama Ogadena istočno od ruba visoravni — a svih {count} gradova u tablici drži se svježima iz sata u sat.",
+    "leadEmpty": "Najtopliji se etiopski zrak rijetko zadržava na visoravni; skuplja se u nizinama Afara i Somali. Čim stignu očitanja, ova ljestvica poreda Dire Dawu, Gode, Jijigu, Semeru i Arba Minch prema temperaturi."
+  },
   "heatwave-france": {
     "title": "Toplinski val u Francuskoj — temperature uživo",
     "label": "Francuska",
@@ -606,6 +694,14 @@
     "metaDesc": "Ljestvica vrućine uživo za Francusku: najtopliji gradovi od doline Rhône do sredozemnog juga i jugozapada, poredani po temperaturi i osvježeni svakog sata.",
     "leadCity": "Na čelu ljestvice u Francuskoj trenutačno je {city} s {value} °C. Od doline Rhône do sredozemnog juga i jugozapadnih ravnica, ovaj popis uživo donosi {count} najtoplijih gradova u zemlji i osvježava se svakog sata.",
     "leadEmpty": "Gdje je u Francuskoj najtoplije — u dolini Rhône ili na sredozemnom jugu? Čim stignu očitanja, ova ljestvica uživo slaže Pariz, Marseille, Lyon, Toulouse i druge gradove prema temperaturi."
+  },
+  "heatwave-ghana": {
+    "title": "Toplinski val u Gani — ljestvica vrućine uživo",
+    "label": "Gana",
+    "metaTitle": "Toplinski val u Gani — temperature grad po grad",
+    "metaDesc": "Tablica temperatura uživo za Ganu, gdje se najoštrija vrućina obično smjesti u savani sjeverno od Bijele Volte, a poredak se sastavlja iznova svakog sata.",
+    "leadCity": "U Gani upravo sada nema toplijeg mjesta: na vrhu je {city} s {value} °C. Otvorena savana Gornjeg istoka i Gornjeg zapada zagrijava se najbrže, dok šumski pojas i obale jezera Volta zaostaju stupanj ili dva. Ova tablica uživo prati {count} najtoplijih gradova u zemlji i mijenja poredak svakog punog sata.",
+    "leadEmpty": "Je li ganska vrućina najjača gore u savani ili u unutrašnjosti iza šumskog pojasa? Čim stignu očitanja, ova tablica uživo slaže Bolgatangu, Wa, Sunyani i Techiman prema trenutačnoj temperaturi."
   },
   "heatwave-greece": {
     "title": "Toplinski val u Grčkoj — temperature uživo",
@@ -671,6 +767,14 @@
     "leadCity": "Najtoplije mjesto u Irskoj trenutačno je {city} s {value} °C. Od zaklonjene unutrašnjosti do sunčanijeg jugoistoka, ova ljestvica uživo donosi {count} najtoplijih gradova u zemlji i osvježava se svakog sata.",
     "leadEmpty": "Gdje je u Irskoj trenutačno najtoplije — u unutrašnjosti ili na jugoistoku? Čim stignu očitanja, ova ljestvica uživo slaže Dublin, Cork, Limerick, Kilkenny i druge gradove prema temperaturi."
   },
+  "heatwave-israel": {
+    "title": "Toplinski val u Izraelu — temperature uživo",
+    "label": "Izrael",
+    "metaTitle": "Toplinski val u Izraelu — šarav i dno doline",
+    "metaDesc": "Ljestvica temperature uživo za Izrael, koja prati vrućinu što se skuplja u Jordanskoj dolini, kotlini Mrtvog mora i Aravi, osvježena svakog sata.",
+    "leadCity": "Upravo sada nijedan izraelski grad nema višu temperaturu od one u {city} — {value} °C. Vrućina se najprije skuplja na dnu rasjedne doline, u Jordanskoj dolini, kotlini Mrtvog mora i Aravi, a kad se razmaše šarav, širi se na zapad preko brda. Ova ljestvica uživo obuhvaća {count} najtoplijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Arava i Jordanska dolina izmjenjuju se na dnevnom vrhuncu, a sjeverni Negev nije daleko iza njih — tko je na redu sada? Čim stignu mjerenja, ova tablica slaže Eilat, Tiberijadu, Bet Šean i Beer Ševu prema temperaturi zraka."
+  },
   "heatwave-italy": {
     "title": "Toplinski val u Italiji — temperature uživo",
     "label": "Italija",
@@ -678,6 +782,14 @@
     "metaDesc": "Ljestvica vrućine uživo za Italiju: najtopliji gradovi od Padske nizine do Sicilije i Sardinije, poredani po temperaturi i osvježeni svakog sata.",
     "leadCity": "U Italiji trenutačno najtopliji je {city} s {value} °C. Od sparne Padske nizine pa sve do Sicilije i Sardinije, ovaj popis uživo prati {count} najtoplijih gradova u zemlji, uz osvježavanje svakog sata.",
     "leadEmpty": "Gdje je u Italiji najtoplije — u Padskoj nizini ili na južnim otocima? Čim stignu očitanja, ova ljestvica uživo slaže Rim, Milano, Napulj, Palermo i druge gradove prema temperaturi."
+  },
+  "heatwave-ivory-coast": {
+    "title": "Vrućina u Obali Bjelokosti — ljestvica gradova uživo",
+    "label": "Obala Bjelokosti",
+    "metaTitle": "Vrućina u Obali Bjelokosti — najtopliji gradovi",
+    "metaDesc": "Ljestvica vrućine uživo za najveće gradove Obale Bjelokosti, poredane po trenutačnoj temperaturi zraka i preslagane svakog sata, da se vidi gdje je dan najteži.",
+    "leadCity": "Najvišu temperaturu u Obali Bjelokosti ovoga sata ima {city}: {value} °C. Vrijednosti su najviše u sušnim mjesecima prije prvih kiša, kad savana iza rijeka Comoé i Bandama prestiže južni šumski pojas, dok morski povjetarac iz Gvinejskog zaljeva drži lagunsku obalu svježijom. {count} gradova, uz novi poredak svakog sata.",
+    "leadEmpty": "Sjever Obale Bjelokosti topliji je od obale, a ova ljestvica pokazuje koliko. Kad stignu očitanja, slaže Korhogo, Ferkessédougou, Bouaké, Odienné i Bondoukou prema temperaturi."
   },
   "heatwave-japan": {
     "title": "Toplinski val u Japanu — temperature uživo",
@@ -687,6 +799,22 @@
     "leadCity": "Najtoplije mjesto u Japanu trenutačno je {city} s {value} °C. Od sparnih kotlina u unutrašnjosti Honshua do nizine Kanto, ova ljestvica uživo donosi {count} najtoplijih gradova u zemlji, uz osvježavanje svakog sata.",
     "leadEmpty": "Gdje je u Japanu trenutačno najtoplije — u kotlinama unutrašnjosti ili u nizini Kanto? Čim stignu očitanja, ova ljestvica uživo slaže Tokio, Osaku, Nagoyu, Kumagayu i druge gradove prema temperaturi."
   },
+  "heatwave-jordan": {
+    "title": "Toplinski val u Jordanu — ljestvica vrućine uživo",
+    "label": "Jordan",
+    "metaTitle": "Toplinski val u Jordanu — od rasjeda do Badije",
+    "metaDesc": "Ljestvica vrućine uživo za Jordan: koji su gradovi najviše, od dna Wadi Arabe do bazaltne Badije na istoku, uz popis koji se sastavlja svakog sata.",
+    "leadCity": "Najviša temperatura u Jordanu ovoga sata iznosi {value} °C, i to u {city}. Zemlja se dijeli na visoravan oko Amana i Ajluna, koja toplinu otpušta nakon mraka, i na nisko tlo Wadi Arabe i istočne Badije, gdje hamsin zna držati temperaturu visokom cijeli dan. {count} gradova, uz novi poredak svakog sata.",
+    "leadEmpty": "Jordanske su krajnosti daleko jedna od druge: dno rasjedne doline, južna pustinja kod Wadi Ruma, sjeverna visoravan. Kad stignu očitanja, ova ljestvica postavlja Akabu, Ma'an, Zarqu, Mafraq i Karak prema temperaturi, uz osvježavanje jednom na sat."
+  },
+  "heatwave-kenya": {
+    "title": "Toplinski val u Keniji — temperature uživo",
+    "label": "Kenija",
+    "metaTitle": "Toplinski val u Keniji — gdje je zemlja najtoplija",
+    "metaDesc": "Ljestvica temperature uživo za najveće kenijske gradove, gdje krajnosti obično pripadaju sušnom sjeveru i nizinama rijeke Tane, osvježena svakog sata.",
+    "leadCity": "Nijedan kenijski grad trenutačno nije topliji nego {city} — {value} °C. Vrućina se skuplja nad sušnim krajevima oko jezera Turkana i pustinje Chalbi, a zatim se širi niz ravnice rijeke Tane, daleko od hladnih visoravni; ova ljestvica obuhvaća {count} najtoplijih gradova uz osvježavanje svakog sata.",
+    "leadEmpty": "Je li kenijska vrućina na krajnjem sjeveru ili vani na istočnim ravnicama? Čim stignu očitanja, ova ljestvica uživo poreda Lodwar, Garissu, Wajir, Isiolo i Malindi prema temperaturi zraka."
+  },
   "heatwave-kuwait": {
     "title": "Toplinski val u Kuvajtu — temperature uživo",
     "label": "Kuvajt",
@@ -694,6 +822,22 @@
     "metaDesc": "Ljestvica vrućine uživo za Kuvajt: najtopliji gradovi na vrhu Perzijskog zaljeva, među najtoplijim mjestima na svijetu, poredani po temperaturi i osvježeni svakog sata.",
     "leadCity": "Najviše živa termometra u Kuvajtu trenutačno pokazuje {city} s {value} °C. Na vrhu Perzijskog zaljeva, gdje ljetne vrijednosti spadaju među najviše na svijetu, ova ljestvica uživo obuhvaća {count} najtoplijih gradova, osvježena svakog sata.",
     "leadEmpty": "Koliko je žestoka vrućina u Kuvajtu upravo sada? Čim stignu očitanja, ova ljestvica uživo poreda Grad Kuvajt, Al Ahmadi, Hawalli i druge prema temperaturi."
+  },
+  "heatwave-lebanon": {
+    "title": "Toplinski val u Libanonu — najtopliji gradovi uživo",
+    "label": "Libanon",
+    "metaTitle": "Toplinski val u Libanonu — temperature, najtopliji prvi",
+    "metaDesc": "Ljestvica temperature za libanonske gradove, od doline Bekaa i toka rijeke Litani do zapadnih obronaka Libanonskog gorja, osvježena iz sata u sat.",
+    "leadCity": "{city} sada pokazuje {value} °C, najvišu vrijednost među libanonskim gradovima. Stisnuta između Libanonskog gorja i Antilibanona, dolina Bekaa kroz popodne naglo se zagrijava i brzo hladi čim sunce s nje siđe, dok je obala blaža i mnogo ljepljivija. Cijeli popis broji {count} gradova i preslaguje se svakog sata.",
+    "leadEmpty": "Između obale i Bekaa Libanon istodobno vodi dvije klime. Čim stignu prva očitanja, ova ljestvica slaže Zahle, Baalbek, Hermel, Chtauru i Aley prema temperaturi zraka, od najtoplijeg naniže, uz sastavljanje iznova svakog sata."
+  },
+  "heatwave-libya": {
+    "title": "Toplinski val u Libiji — temperature gradova uživo",
+    "label": "Libija",
+    "metaTitle": "Toplinski val u Libiji — obala naspram duboke Sahare",
+    "metaDesc": "Najtopliji libijski grad mijenja se s vjetrom: ova satna tablica slaže velike gradove po temperaturi i pokazuje je li današnji vrhunac u unutrašnjosti ili na obali.",
+    "leadCity": "Među najvećim libijskim gradovima najviša je vrijednost ovoga sata {value} °C, a bilježi je {city}. Saharska unutrašnjost oko Fezana i tanki obalni pojas uz Sirtski zaljev znaju biti vrlo daleko jedno od drugoga, a {count} gradova ovdje nabrojano je od najtoplijeg, uz osvježavanje svakog sata.",
+    "leadEmpty": "Kad gibli zapuše sa Sahare prema sjeveru, obala se zna zagrijati brže od pustinje iza nje. Tripoli, Bengazi, Sabha, Misrata i Tobruk zauzet će svoja mjesta u tablici čim stignu prve temperature."
   },
   "heatwave-liechtenstein": {
     "title": "Toplinski val u Lihtenštajnu — temperature uživo",
@@ -751,6 +895,14 @@
     "leadCity": "Na vrhu ljestvice u Maroku trenutačno je {city} s {value} °C. Od atlantske obale preko planinskog Atlasa do saharskog juga, ovaj popis uživo donosi {count} najtoplijih gradova u zemlji, osvježen svakog sata.",
     "leadEmpty": "Gdje je u Maroku najtoplije — na atlantskoj obali ili na predsaharskim ravnicama? Čim stignu očitanja, ova ljestvica uživo slaže Marakeš, Casablancu, Fès i druge gradove prema temperaturi."
   },
+  "heatwave-mozambique": {
+    "title": "Vrućina u Mozambiku — ljestvica temperature uživo",
+    "label": "Mozambik",
+    "metaTitle": "Vrućina u Mozambiku — od Tetea do obale Maputa",
+    "metaDesc": "Pogled uživo na to koji su mozambički gradovi ovoga sata najtopliji, od visoravni Niassa i Nampule do obale Indijskog oceana, uz osvježavanje svakog sata.",
+    "leadCity": "U poretku po temperaturi zraka među velikim mozambičkim gradovima ovoga je sata prvi {city}, s {value} °C. Najžešća se vrućina obično razvija u dolini Zambezija ispod Cahora Basse i po niskom porječju Limpopa u Gazi, daleko od povjetarca s Kanala. Ova ljestvica uživo obuhvaća {count} gradova i preslaguje se svakog sata.",
+    "leadEmpty": "Je li mozambička vrućina oštrija duboko u unutrašnjosti ili uz obalu Indijskog oceana? Kad stignu prva mjerenja, ova će ljestvica poredati Tete, Nampulu, Maputo, Matolu i Xai-Xai prema temperaturi."
+  },
   "heatwave-myanmar": {
     "title": "Toplinski val u Mjanmaru — temperature uživo",
     "label": "Mjanmar",
@@ -766,6 +918,14 @@
     "metaDesc": "Ljestvica vrućine uživo za Namibiju: najtoplija mjesta od obale pustinje Namib do unutrašnjosti Kalaharija, poredana po temperaturi i osvježena svakog sata.",
     "leadCity": "Najtoplije mjesto u Namibiji trenutačno je {city} s {value} °C. Između pustinje Namib na Atlantiku i unutrašnjosti Kalaharija, ova ljestvica uživo obuhvaća {count} najtoplijih mjesta u zemlji i osvježava se svakog sata.",
     "leadEmpty": "Gdje je u Namibiji trenutačno najtoplije — na pustinjskoj obali ili u unutrašnjosti Kalaharija? Čim stignu očitanja, ova ljestvica uživo slaže Windhoek, Walvis Bay, Oshakati i druga mjesta prema temperaturi."
+  },
+  "heatwave-nigeria": {
+    "title": "Toplinski val u Nigeriji — temperature uživo",
+    "label": "Nigerija",
+    "metaTitle": "Toplinski val u Nigeriji — najtopliji gradovi",
+    "metaDesc": "Ljestvica vrućine uživo za Nigeriju: gdje je ovoga sata najtoplije, od suhih nizina Sokota i Rime do široke doline rijeke Benue, osvježeno svakog sata.",
+    "leadCity": "Vrhunac vrućine u Nigeriji ovoga je sata u {city}, uz {value} °C. Od suhih nizina Sokota i Rime na krajnjem sjeverozapadu pa do široke doline rijeke Benue na istoku, ova ljestvica uživo prati {count} najtoplijih gradova u zemlji prema trenutačnoj temperaturi zraka i osvježava se svakog sata.",
+    "leadEmpty": "Koji nigerijski grad ovoga sata drži najvišu temperaturu — krajnji sjeverozapad ili nizine oko ušća Benuea u Niger? Čim stignu prva očitanja, ova ljestvica slaže Sokoto, Birnin Kebbi, Yolu i Lokoju prema temperaturi zraka."
   },
   "heatwave-north-macedonia": {
     "title": "Toplinski val u Sjevernoj Makedoniji — vrućina uživo",
@@ -790,6 +950,14 @@
     "metaDesc": "Ljestvica vrućine uživo za Pakistan: najtopliji gradovi od ravnica Sindha do južnog Punjaba, poredani po temperaturi i osvježeni svakog sata.",
     "leadCity": "Najtoplije mjesto u Pakistanu trenutačno je {city} s {value} °C. Od ravnica Sindha — gdje se bilježe neke od najviših temperatura na Zemlji — do južnog Punjaba, ova ljestvica uživo donosi {count} najtoplijih gradova u zemlji i osvježava se svakog sata.",
     "leadEmpty": "Gdje je u Pakistanu najtoplije — u Sindhu ili u južnom Punjabu? Čim stignu očitanja, ova ljestvica uživo poreda Jacobabad, Sibi, Multan, Karachi i druge prema temperaturi."
+  },
+  "heatwave-paraguay": {
+    "title": "Toplinski val u Paragvaju — ljestvica temperature uživo",
+    "label": "Paragvaj",
+    "metaTitle": "Toplinski val u Paragvaju — koji su gradovi najtopliji",
+    "metaDesc": "Pogled uživo na paragvajsku vrućinu, od suhog Chaca do doline Parane na istoku, sa svim velikim gradovima poredanima po temperaturi i osvježenima svakog sata.",
+    "leadCity": "Ljeto u Paragvaju traje od prosinca do veljače, a najvišu temperaturu u zemlji sada bilježi {city}: {value} °C. Chaco zapadno od rijeke Paragvaj peče se jače od vlažnog istoka, a vruć i vlažan viento norte diže vrijednosti dok ih hladna fronta ne prekine. Svaki novi sat donosi novi poredak za svih {count} gradova.",
+    "leadEmpty": "Koja je polovica zemlje danas toplija, suhi Chaco ili vlažni istok? Čim stignu temperature, ova stranica nabraja Asunción, Filadelfiju, Mariscal Estigarribiju, Concepción i Encarnación, s najtoplijim na vrhu."
   },
   "heatwave-peru": {
     "title": "Toplinski val u Peruu — temperature uživo",
@@ -855,6 +1023,14 @@
     "leadCity": "Trenutačno je najtoplije u {city} s {value} °C na cijelom području Saudijske Arabije. Od obale Crvenog mora preko arapske pustinje do Rijada, ovaj popis uživo okuplja {count} najtoplijih gradova kraljevine i osvježava se svakih sat vremena.",
     "leadEmpty": "Gdje je u Saudijskoj Arabiji najtoplije — na obali Crvenog mora ili u pustinjskoj unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo slaže Rijad, Džidu, Meku i druge gradove prema temperaturi."
   },
+  "heatwave-senegal": {
+    "title": "Toplinski val u Senegalu — temperature uživo",
+    "label": "Senegal",
+    "metaTitle": "Toplinski val u Senegalu — najtoplije, iz sata u sat",
+    "metaDesc": "Za sve koji planiraju dan u unutrašnjosti ili uz more: tablica najvećih senegalskih gradova poredanih po trenutačnoj temperaturi zraka, uz osvježavanje svakog sata.",
+    "leadCity": "Na čelu senegalske ljestvice vrućine je {city}, uz {value} °C. Najžešća se vrućina razvija duboko u unutrašnjosti, nad grmolikim Ferlom i srednjim tokom rijeke Senegal, dok hladna Kanarska struja poluotok Cap-Vert drži nekoliko stupnjeva niže. Cijela tablica od {count} gradova mijenja poredak svakog sata.",
+    "leadEmpty": "Senegalska vrućina sjedi duboko u unutrašnjosti, a ova stranica pokazuje točno gdje. Čim stignu prva očitanja, poreda Matam, Podor, Linguère, Tambacoundu i Kaolack od najtoplijeg prema najhladnijem i nastavlja ih preslagivati."
+  },
   "heatwave-serbia": {
     "title": "Toplinski val u Srbiji — temperature uživo",
     "label": "Srbija",
@@ -911,6 +1087,14 @@
     "leadCity": "Kachchan, vruć i suh vjetar koji se sa središnjeg gorja spušta na istočne nizine, zna ondje neki grad podignuti iznad svih ostalih na otoku. Ovog sata vodi {city}, uz {value} °C, ispred sjeverne sušne zone i zaleđa Hambantote; {count} gradova, poredanih iznova na početku svakog sata.",
     "leadEmpty": "Što je danas toplije, poluotok Jaffna ili ravnice oko Anuradhapure? Čim stignu prve temperature, ova će ljestvica uživo poredati Jaffnu, Anuradhapuru, Vavuniyu, Trincomalee i Hambantotu, od najtoplijeg."
   },
+  "heatwave-sudan": {
+    "title": "Toplinski val u Sudanu — ljestvica temperature uživo",
+    "label": "Sudan",
+    "metaTitle": "Toplinski val u Sudanu — najtopliji gradovi prvi",
+    "metaDesc": "Tablica temperature uživo za velike sudanske gradove, skrojena za žestoke tjedne prije nego što stignu ljetne kiše i preslagana na vrhu svakog punog sata.",
+    "leadCity": "{value} °C u {city} — više nigdje u Sudanu ovoga sata. Najteža se vrućina skuplja nad Nubijskom pustinjom i ravnicama Butane u tjednima prije nego što kiše krenu na sjever, dok obala Crvenog mora suhu vrućinu mijenja za tešku vlagu. Ljestvica obuhvaća {count} gradova i osvježava se svakog sata.",
+    "leadEmpty": "Je li danas pustinjski sjever topliji od istočnih ravnica? Tablica se popunjava čim stignu mjerenja i slaže Dongolu, Atbaru, Kassalu, Wad Madani i El Obeid prema temperaturi."
+  },
   "heatwave-switzerland": {
     "title": "Toplinski val u Švicarskoj — temperature uživo",
     "label": "Švicarska",
@@ -919,6 +1103,14 @@
     "leadCity": "U Švicarskoj trenutačno prednjači {city} s {value} °C. Od suncem okupanog Ticina južno od Alpa do dolina Rhône i Rajne, ova ljestvica uživo okuplja {count} najtoplijih gradova, uz osvježavanje svakog sata.",
     "leadEmpty": "Gdje je u Švicarskoj najtoplije — u Ticinu južno od Alpa ili u dolini Rhône? Čim stignu očitanja, ova ljestvica uživo poreda Ženevu, Zürich, Basel, Lugano i druge gradove prema temperaturi."
   },
+  "heatwave-syria": {
+    "title": "Toplinski val u Siriji — ljestvica temperature uživo",
+    "label": "Sirija",
+    "metaTitle": "Toplinski val u Siriji — stepa naspram obalnog zraka",
+    "metaDesc": "Ljestvica temperature uživo za Siriju: gdje su dnevne krajnosti, od doline Eufrata i otvorene stepe Badije do svježijih obronaka iznad obale.",
+    "leadCity": "Od {count} sirijskih gradova s ovog popisa na vrhu je {city} s {value} °C. Nisko i suho tlo eufratskih nizina i otvorene stepe Badije obično drži dnevne krajnosti, dok obalno gorje ostaje blaže, a poredak se ovdje mijenja iz sata u sat.",
+    "leadEmpty": "Sirijska se vrućina lomi na gorju Ansarija: s jedne strane morski zrak, s druge stepa. Dok ne stignu prva mjerenja, nema se što poredati; nakon toga Damask, Alep, Homs, Deir ez-Zor i Latakija sjedaju u poredak po temperaturi."
+  },
   "heatwave-taiwan": {
     "title": "Ekstremna vrućina na Tajvanu — ljestvica gradova uživo",
     "label": "Tajvan",
@@ -926,6 +1118,14 @@
     "metaDesc": "Ljestvica temperatura uživo za Tajvan, od vrućine zarobljene u kotlini Taipeija do fenskih vjetrova koji se spuštaju u zavjetrini Središnjeg gorja.",
     "leadCity": "Uz {value} °C, {city} je ovog sata najtopliji grad na Tajvanu. Vrućina se slegne u kotlinu Taipeija i nema kuda otjecati, dok fenski vjetrovi koji klize sa Središnjeg gorja znaju istočnu obalu oko Taitunga podignuti još više; {count} najtoplijih gradova preslaguje se iz sata u sat.",
     "leadEmpty": "Doseže li vrućina na Tajvanu vrhunac u kotlini Taipeija ili na zaklonjenoj istočnoj obali? Čim stignu mjerenja, ova ljestvica uživo slaže Taipei, Novi Taipei, Taoyuan, Taitung i druge gradove prema temperaturi zraka."
+  },
+  "heatwave-tanzania": {
+    "title": "Toplinski val u Tanzaniji — temperature uživo",
+    "label": "Tanzanija",
+    "metaTitle": "Najtopliji gradovi Tanzanije — ljestvica uživo",
+    "metaDesc": "Ljestvica temperature uživo za najveće tanzanijske gradove: gdje je vrućina najoštrija, od Masajske stepe do nizine Rufiji, osvježeno svakog sata.",
+    "leadCity": "Nigdje u Tanzaniji nije toplije nego u {city}, gdje je trenutačno {value} °C. Od sparne svahilske obale, na kojoj monsun kaskazi zadržava toplinu, preko suhe visoravni oko Dodome i Singide do niske obale jezera Tanganjike, ova ljestvica uživo prati {count} najtoplijih gradova u zemlji iz sata u sat.",
+    "leadEmpty": "Grize li tanzanijska vrućina jače na obali ili na središnjoj visoravni? Čim stignu prva očitanja, ova ljestvica poreda Dar es Salaam, Dodomu, Taboru, Kigomu i Mtwaru prema temperaturi zraka."
   },
   "heatwave-thailand": {
     "title": "Toplinski val u Tajlandu — temperature uživo",
@@ -975,6 +1175,14 @@
     "leadCity": "Ljestvicu vrućine u Ukrajini predvodi {city} s {value} °C. Južna stepa između donjeg Dnjepra i Crnoga mora zagrijava se prva, a suhi suhovej s ravnica zna podignuti očitanja još više; ovaj popis uživo obuhvaća {count} najtoplijih gradova u zemlji, uz preslagivanje svakog sata.",
     "leadEmpty": "Vrućina se u Ukrajini nastani nad južnom stepom mnogo prije nego što stigne do sjevernih šuma. Kada stignu prva očitanja, donji popis slaže Herson, Mikolajiv, Odesu i Zaporižju prema temperaturi."
   },
+  "heatwave-uruguay": {
+    "title": "Toplinski val u Urugvaju — ljestvica gradova uživo",
+    "label": "Urugvaj",
+    "metaTitle": "Vrućina u Urugvaju — ljestvica temperature uživo",
+    "metaDesc": "Za sve koji prate urugvajsku ljetnu vrućinu: glavni gradovi zemlje poredani prema trenutačnoj temperaturi zraka, od najtoplijeg, uz novo slaganje svakog sata.",
+    "leadCity": "Salto i Paysandú, uz rijeku Urugvaj, obično drže najtopliji zrak južnog ljeta, a ovoga je sata prvi {city} s {value} °C. Ondje se vrućina drži sve dok pampero ne navali s jugozapada. Popis broji {count} gradova i sastavlja se iznova svakog sata.",
+    "leadEmpty": "Urugvajsko ljeto traje od prosinca do veljače, a vrućina se skuplja u unutrašnjosti, a ne uz obalu. Čim stignu prve temperature, Artigas, Rivera, Tacuarembó, Durazno i Montevideo bit će poredani od najtoplijeg."
+  },
   "heatwave-usa": {
     "title": "Toplinski val u SAD-u — temperature uživo",
     "label": "Sjedinjene Američke Države",
@@ -991,6 +1199,14 @@
     "leadCity": "Od {count} gradova na ovoj ljestvici trenutačno je najtopliji {city}, gdje zrak stoji na {value} °C. Između pijesaka Kizilkuma, donjeg toka Amu-Darje i planinama okružene Ferganske doline suho kontinentalno ljeto razvlači očitanja diljem zemlje. Očitanja svakog sata promiješaju cijeli popis.",
     "leadEmpty": "Pijesak Kizilkuma, donji tok Amu-Darje kod Nukusa, planinama okružena Ferganska dolina: što je od toga trenutačno najtoplije? Od prvih očitanja nadalje ova tablica slaže Taškent, Samarkand, Buharu, Namangan i Nukus, od najtoplijeg naniže."
   },
+  "heatwave-venezuela": {
+    "title": "Toplinski val u Venezueli — ljestvica vrućine uživo",
+    "label": "Venezuela",
+    "metaTitle": "Toplinski val u Venezueli — gdje je zrak najtopliji",
+    "metaDesc": "Ljestvica temperature uživo za sve koji prate venezuelansku vrućinu u sušnoj sezoni, s glavnim gradovima zemlje poredanima od najtoplijeg i osvježenima svakog sata.",
+    "leadCity": "Vrh venezuelanske ljestvice vrućine drži {city}, s {value} °C. Vrućina se skuplja u kotlini Maracaiba, zatvorenoj gorjem Sierra de Perijá, i širi se na istok preko llanosa prema Orinocu. Ova ljestvica uživo obuhvaća {count} najtoplijih gradova i osvježava se svakog sata.",
+    "leadEmpty": "Venezuelanska sušna sezona traje od prosinca do travnja, pod pasatima, i tada nizine peku najjače. Čim stignu očitanja, Maracaibo, Barquisimeto, Barinas, Maturín i Ciudad Guayana bit će nabrojani od najtoplijeg."
+  },
   "heatwave-vietnam": {
     "title": "Toplinski val u Vijetnamu — temperature uživo",
     "label": "Vijetnam",
@@ -998,6 +1214,14 @@
     "metaDesc": "Ljestvica vrućine uživo za Vijetnam: koji su gradovi najtopliji kad gió Lào dopre do sjevernog središta i delte Crvene rijeke, novi poredak svakog sata.",
     "leadCity": "Gió Lào prvo dopire do sjevernih središnjih pokrajina — laoski vjetar koji preko brda dolazi ogoljen od kiše — a odande se vrućina probija na sjever u deltu Crvene rijeke. Najgore podnosi {city} s {value} °C, prvi među {count} najtoplijih gradova ovdje, a taj se poredak mijenja sa svakim satnim očitanjem.",
     "leadEmpty": "Delta Crvene rijeke i sjeverna središnja obala rijetko dosežu vrhunac istodobno. Čim stignu prva očitanja temperature, ova ljestvica uživo poreda Hanoi, Haiphong, Thanh Hoa, Vinh i druge, s najtoplijim gradom na vrhu."
+  },
+  "heatwave-zambia": {
+    "title": "Toplinski val u Zambiji — ljestvica vrućine uživo",
+    "label": "Zambija",
+    "metaTitle": "Toplinski val u Zambiji — gdje je visoravan najtoplija",
+    "metaDesc": "Ljestvica temperature uživo za Zambiju: visoka visoravan naspram niskih dolina Zambezija i Luangwe, uz novi poredak svih velikih gradova svakog sata.",
+    "leadCity": "Od dna doline Luangwe do visoravni Copperbelta velik dio posla u Zambiji obavlja nadmorska visina, a ovoga je sata na čelu {city} s {value} °C. Slijedi još {count} gradova, poredanih prema temperaturi izmjerenoj upravo sada, uz preslagivanje svakog sata.",
+    "leadEmpty": "Listopad je u Zambiji vrući mjesec, dugo iščekivanje prije nego što se kiše prolome. Lusaka, Livingstone, Mongu, Chipata i Kasama bit će poredani od najtoplijeg naniže čim stignu očitanja s kojima se može raditi."
   },
   "heatwave-zimbabwe": {
     "title": "Toplinski val u Zimbabveu — temperature uživo",
@@ -1023,6 +1247,62 @@
     "leadCity": "Po količini kiše u Brazilu trenutačno prednjači {city}, uz {value} mm u razdoblju nowcasta. Od bazena Amazone do kišom natopljene južne obale, ova ljestvica uživo donosi {count} najkišovitijih gradova u zemlji, uz osvježavanje svakog sata.",
     "leadEmpty": "Gdje u Brazilu trenutačno najjače kiši — u Amazoniji ili na južnoj obali? Čim stignu očitanja, ova ljestvica uživo slaže Belém, Manaus, Rio de Janeiro, Blumenau i druge gradove prema količini oborina."
   },
+  "heavy-rain-cameroon": {
+    "title": "Pljuskovi u Kamerunu — ljestvica kiše uživo",
+    "label": "Kamerun",
+    "metaTitle": "Najkišovitiji gradovi Kameruna — ljestvica uživo",
+    "metaDesc": "Ljestvica oborina uživo za Kamerun, od južnog šumskog pojasa preko visoravni Bamileke do sahelskog krajnjeg sjevera oko Maroue, uz osvježavanje svakog sata.",
+    "leadCity": "Kiša se nigdje u Kamerunu ne gomila brže nego u {city}, gdje se u sljedeća dva sata očekuje {value} mm. Monsunski zrak iz Gvinejskog zaljeva nabija kišu na primorsku stranu Kamerunske gore, dok oluje putuju visoravni Adamawa i dolinom rijeke Benue. Svih {count} gradova ovdje preslaguje se svakog sata.",
+    "leadEmpty": "Gdje u Kamerunu ovoga sata najjače kiši? Čim nowcast dobije brojke, ova će stranica poredati Doualu, Kribi, Bamendu, Yaoundé i Ngaoundéré prema milimetrima koji slijede."
+  },
+  "heavy-rain-colombia": {
+    "title": "Obilna kiša u Kolumbiji — nowcast uživo",
+    "label": "Kolumbija",
+    "metaTitle": "Obilna kiša u Kolumbiji — gdje najjače pljušti",
+    "metaDesc": "Kiša u najvećim kolumbijskim gradovima, poredana od najmokrijeg za sate koji dolaze: brz uvid u to gdje pljuskovi padaju, uz osvježavanje svakog sata.",
+    "leadCity": "Kolumbijska ljestvica kiše ovoga sata počinje gradom {city}, za koji nowcast predviđa {value} mm u sljedeća dva sata. Između Chocóa, gdje je Quibdó među najkišovitijim naseljenim mjestima na svijetu, i olujama natopljenih dolina u unutrašnjosti, ova ljestvica uživo nabraja {count} najkišovitijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Kiša u Kolumbiji dolazi u dvije vlažne sezone, s obiju strana intertropske zone konvergencije. Ova će ljestvica uživo poredati Quibdó, Buenaventuru, Cali, Medellín i Villavicencio prema kiši koju očekuje nowcast."
+  },
+  "heavy-rain-costa-rica": {
+    "title": "Obilna kiša u Kostarici — ljestvica uživo",
+    "label": "Kostarika",
+    "metaTitle": "Obilna kiša u Kostarici — najkišovitiji gradovi uživo",
+    "metaDesc": "Kostarikanski grad kojem u sljedeća dva sata stiže najviše kiše stoji ovdje na vrhu, s ostatkom ljestvice iza njega i novim poretkom svakog sata.",
+    "leadCity": "Kostarikanski vrh drži {city}, uz {value} mm kiše koja stiže unutar dva sata — najviše u zemlji. Najjače padaline pogađaju južni Pacifik, oko poluotoka Osa i zaljeva Golfo Dulce, gdje temporal zna potrajati danima, dok se Središnja dolina zaklanja u zavjetrini Talamance. Tablica od {count} gradova mijenja poredak jednom na sat.",
+    "leadEmpty": "Kostarika u nekoliko stotina kilometara planina pakira dva kišna režima, zbog čega San José, Alajuela, Heredia, Puntarenas i Pérez Zeledón ovdje mogu završiti u gotovo bilo kojem poretku. Tablica kreće čim krenu podaci."
+  },
+  "heavy-rain-ecuador": {
+    "title": "Obilna kiša u Ekvadoru — nowcast uživo",
+    "label": "Ekvador",
+    "metaTitle": "Obilna kiša u Ekvadoru — najkišovitiji gradovi",
+    "metaDesc": "Ljestvica oborina uživo za Ekvador: koji gradovi trenutačno dobivaju najjače pljuskove, od nizine Guayasa do Orientea, uz osvježavanje svakog sata.",
+    "leadCity": "S {value} mm u razdoblju nowcasta, {city} prima najobilniju kišu u Ekvadoru. Obalna nizina ima vlažne mjesece s obiju strana Nove godine, dok amazonska strana Orientea ostaje vlažna cijele godine, pa se dva boka rijetko kada natope istodobno. {count} najkišovitijih gradova preslaguje se svakog sata.",
+    "leadEmpty": "Obala ili Amazonija — gdje najjače lije? Čim se nowcast popuni, ova stranica poreda Guayaquil, Esmeraldas, Santo Domingo, Machalu, Nuevu Loju i druge gradove prema kiši koja se očekuje."
+  },
+  "heavy-rain-ethiopia": {
+    "title": "Obilna kiša u Etiopiji — nowcast uživo",
+    "label": "Etiopija",
+    "metaTitle": "Obilna kiša u Etiopiji — kiremt grad po grad",
+    "metaDesc": "Etiopska kiša na jednom popisu uživo: koji gradovi dobivaju najjače pljuskove u sljedeća dva sata, i na visoravnima i u nizinama, osvježeno svakog sata.",
+    "leadCity": "Ovoga sata velike kiše najjače padaju u {city}, uz {value} mm u razdoblju nowcasta. Najveći dio posla obavlja kiremt od lipnja do rujna, koji naslaguje oblake uz planine Choke i kanjon Plavog Nila prije nego što se prelije prema jezerima Riftske doline. Popis od {count} gradova sastavlja se iznova svakog sata.",
+    "leadEmpty": "Padaju li najjači etiopski pljuskovi na područje jezera Tane ili dalje na jugu, niz dolinu? Kad se nowcast osvježi, ova ljestvica slaže Adis Abebu, Bahir Dar, Gondar, Jimmu i Hawassu prema količini oborina."
+  },
+  "heavy-rain-guatemala": {
+    "title": "Obilna kiša u Gvatemali — ljestvica oborina uživo",
+    "label": "Gvatemala",
+    "metaTitle": "Obilna kiša u Gvatemali — sati koji dolaze, poredani",
+    "metaDesc": "Za sve koji uskoro izlaze: gvatemalski gradovi poredani prema kiši koju najavljuje nowcast, s najkišovitijim na vrhu i novim poretkom svakog sata.",
+    "leadCity": "Nowcast za {city} predviđa {value} mm, više nego igdje drugdje u Gvatemali. Između svibnja i listopada kišna sezona natapa pacifičko podgorje iznad Escuintle i karipske padine iza Izabala, dok se popodnevne oluje gomilaju uz Sierru Madre. {count} gradova, a ljestvica se izrađuje iznova svakog sata.",
+    "leadEmpty": "Gvatemalske kiše traju od svibnja do listopada, uz predah sredinom sezone zbog canícule. Čim se nowcast popuni, Grad Gvatemala, Mixco, Quetzaltenango, Cobán i Puerto Barrios poredat će se prema milimetrima koji slijede."
+  },
+  "heavy-rain-honduras": {
+    "title": "Obilna kiša u Hondurasu — ljestvica oborina uživo",
+    "label": "Honduras",
+    "metaTitle": "Oborine u Hondurasu — najkišovitija mjesta uživo",
+    "metaDesc": "Honduras grad po grad, kako stiže svaki novi nowcast: koja se mjesta natapaju, koja ostaju suha i za koliko milimetara, uz novi poredak svakog sata.",
+    "leadCity": "Nowcast je najobilniji u {city}, gdje se unutar dva sata očekuje {value} mm. Kiša ostaje na karipskoj strani — na nizini Sula koju je Mitch poplavio 1998. i u dolini Aguána iza nje — gdje je zimski nortesi drže dugo nakon što studeni zatvori sezonu uragana. {count} gradova, koji mijenjaju mjesta iz sata u sat.",
+    "leadEmpty": "Roatán i Islas de la Bahía hvataju istu karipsku vlagu kao i obala na kopnu, dok Tegucigalpa leži visoko u planinskoj kotlini. Prve će brojke poredati San Pedro Sulu, La Ceibu, El Progreso, Choluteku i glavni grad prema količini oborina."
+  },
   "heavy-rain-india": {
     "title": "Obilna kiša u Indiji — praćenje uživo",
     "label": "Indija",
@@ -1047,6 +1327,14 @@
     "leadCity": "Po količini kiše u Japanu trenutačno prednjači {city}, uz {value} mm u razdoblju nowcasta. Dok kišna fronta baiu i tajfuni natapaju arhipelag, ova ljestvica uživo donosi {count} najkišovitijih gradova u zemlji, uz osvježavanje svakog sata.",
     "leadEmpty": "Gdje u Japanu trenutačno najjače kiši — na Kyushuu ili uz pacifičku obalu? Čim stignu očitanja, ova ljestvica uživo slaže Tokio, Osaku, Fukuoku, Kagoshimu i druge gradove prema količini oborina."
   },
+  "heavy-rain-kenya": {
+    "title": "Obilna kiša u Keniji — ljestvica oborina uživo",
+    "label": "Kenija",
+    "metaTitle": "Obilna kiša u Keniji — najkišovitiji gradovi uživo",
+    "metaDesc": "Pogledajte koji kenijski gradovi u sljedeća dva sata dobivaju kišu, od pljuskova na visoravnima do obalnog pojasa, uz novi poredak svakog sata.",
+    "leadCity": "Kiša je u Keniji ovoga sata najobilnija u {city}, uz {value} mm koje najavljuje nowcast. Bilo da posao rade velike kiše od ožujka do svibnja ili male kiše od listopada do prosinca, ovdje je poredano {count} gradova, od podnožja planine Kenije do Indijskog oceana, a poredak se iscrtava iznova svakog sata.",
+    "leadEmpty": "Koji je kenijski grad pod najjačim pljuskom — obala jezera na zapadu ili obronci ispod gorja Aberdare? Čim stigne nowcast, ova ljestvica slaže Nairobi, Kisumu, Eldoret, Nakuru i Mombasu prema količini oborina."
+  },
   "heavy-rain-malaysia": {
     "title": "Obilna kiša u Maleziji — ljestvica oborina uživo",
     "label": "Malezija",
@@ -1054,6 +1342,30 @@
     "metaDesc": "Ljestvica oborina uživo za Maleziju, za sve koji prate pljuskove tengkujuh na istočnoj obali ili poslijepodnevne oluje nad Sarawakom, nova svakog sata.",
     "leadCity": "U Maleziji ovog sata nema kišovitijeg grada od grada {city}, uz {value} mm očekivanih u razdoblju nowcasta. Od obale Kelantana u zagrljaju sjeveroistočnog monsuna do riječnih gradića Sarawaka, ova ljestvica uživo slaže {count} najkišovitijih gradova u zemlji, uz osvježavanje svakog sata.",
     "leadEmpty": "Koja strana zemlje trenutačno prima kišu — istočna obala natopljena tengkujuhom ili daleka obala Južnokineskog mora? Čim stignu očitanja, ova će ljestvica složiti Kuantan, Kota Bharu, Kuching, Sandakan i druge prema količini oborina."
+  },
+  "heavy-rain-mozambique": {
+    "title": "Kiša u Mozambiku — nowcast uživo",
+    "label": "Mozambik",
+    "metaTitle": "Kiša nad Mozambikom — nowcast za velike gradove",
+    "metaDesc": "Nowcast kiše za najveće mozambičke gradove, koji prati oluje od Rovume na krajnjem sjeveru do doline rijeke Save na jugu, uz nova očitanja svakog sata.",
+    "leadCity": "Najobilnija kiša u Mozambiku pada u {city}, uz {value} mm u razdoblju nowcasta. Kiša stiže na obalu iz Mozambičkog kanala, gdje ciklonska sezona traje otprilike od studenoga do travnja, a zatim se širi u unutrašnjost nad deltom Zambezija i poplavnom ravnicom Púngoèa. Poredano je {count} gradova, uz novi poredak svakog sata.",
+    "leadEmpty": "Koliko kiše u sljedeća dva sata stiže na obalu Mozambičkog kanala? Čim se nowcast popuni, ova će stranica uživo poredati Beiru, Quelimane, Nacalu, Pembu i Inhambane prema očekivanoj količini oborina."
+  },
+  "heavy-rain-nigeria": {
+    "title": "Obilna kiša u Nigeriji — ljestvica oborina uživo",
+    "label": "Nigerija",
+    "metaTitle": "Obilna kiša u Nigeriji — gdje najjače pljušti",
+    "metaDesc": "Nowcast oborina za Nigeriju: gradovi kojima u sljedeća dva sata stiže najviše kiše tijekom monsunskih mjeseci, poredani po količini i osvježeni svakog sata.",
+    "leadCity": "U sljedeća dva sata najviše kiše u Nigeriji očekuje se u {city}, i to {value} mm. Vlaga koja pritječe iz zaljeva Bonny drži deltu Nigera i sliv rijeke Cross najmokrijima kroz monsunske mjesece. Ova ljestvica uživo slaže {count} gradova prema kiši koja tek dolazi i osvježava se svakog sata.",
+    "leadEmpty": "Najobilnija kiša u Nigeriji u sljedeća dva sata može pasti bilo gdje, od priobalnih rukavaca do visoravni Mambilla. Kad se nowcast osvježi, ova ljestvica nabraja Port Harcourt, Warri, Calabar i Uyo prema očekivanoj količini oborina."
+  },
+  "heavy-rain-panama": {
+    "title": "Obilna kiša u Panami — praćenje uživo",
+    "label": "Panama",
+    "metaTitle": "Kiša u Panami — gdje su pljuskovi sada najjači",
+    "metaDesc": "Kratkoročan pogled na to koji su panamski gradovi pod najjačom kišom u satima pred nama, bez sezonske slike, uz ponovnu provjeru poretka svakog sata.",
+    "leadCity": "Najveća vrijednost na panamskoj ploči pripada gradu {city}, uz {value} mm u dva sata koja pokriva nowcast. Kiša nad porječjem Chagresa čini više nego da samo smoči ulice: njome se puni jezero Gatún, a na toj vodi rade prevodnice Panamskog kanala. Kišna sezona traje od svibnja do sredine prosinca. {count} gradova, a poredak se okreće sa svakim satom.",
+    "leadEmpty": "Karipska strana Paname gotovo da ne poznaje sušnu sezonu, dok je pacifičke ravnice od siječnja dobivaju u punom obliku. Colón, Changuinola, David, Santiago i La Chorrera zauzet će svoja mjesta na ljestvici čim stignu prvi milimetri."
   },
   "heavy-rain-philippines": {
     "title": "Obilna kiša na Filipinima — praćenje uživo",
@@ -1086,6 +1398,22 @@
     "metaDesc": "Nowcast kiše za najveće tajvanske gradove, uz praćenje šljivinih kiša, ljetnih tajfuna i sjeveroistočnog monsuna, iznova složen svakog sata.",
     "leadCity": "Ovog sata najviše kiše na Tajvanu očekuje se nad gradom {city} — {value} mm u razdoblju nowcasta. Bilo da dolazi iz šljivinih kiša ranog ljeta, iz tajfuna u prolazu ili od sjeveroistočnog monsuna koji gomila oblake na brdima iza nizine Lanyang, {count} najkišovitijih gradova osvježava se svakog punog sata.",
     "leadEmpty": "Keelung i nizina Lanyang češće od bilo kojeg drugog kraja hvataju najkišovitije vrijeme na otoku. Čim stignu očitanja nowcasta, ova ploča rangira Keelung, Yilan, Hualien, Pingtung i druge prema kiši koja se očekuje."
+  },
+  "heavy-rain-tanzania": {
+    "title": "Obilna kiša u Tanzaniji — ljestvica uživo",
+    "label": "Tanzanija",
+    "metaTitle": "Kiše vuli i masika u Tanzaniji — nowcast po satu",
+    "metaDesc": "Nowcast oborina za Tanzaniju: koji veliki gradovi očekuju najjaču kišu, u malim kišama vuli ili u jeku vlažne sezone, uz osvježavanje svakog sata.",
+    "leadCity": "Na vrhu tanzanijske ljestvice kiše ovoga je sata {city}, s {value} mm koliko se očekuje u sljedeća dva sata. Oluje se u kišama masika razvijaju nad porječjem Viktorijinog jezera, zapinju o gorje Uluguru i ponovno se skupljaju u Južnom gorju; ovdje je nabrojano {count} gradova, a poredak se sastavlja iznova svakog sata.",
+    "leadEmpty": "Koji će tanzanijski grad dobiti najjači pljusak? Čim nowcast dobije brojke, ova će stranica poredati Mwanzu, Bukobu, Morogoro, Mbeyu i Arushu prema kiši koja se očekuje u sljedeća dva sata."
+  },
+  "heavy-rain-uganda": {
+    "title": "Obilna kiša u Ugandi — praćenje kiše uživo",
+    "label": "Uganda",
+    "metaTitle": "Obilna kiša u Ugandi — najkišovitiji gradovi uz jezero",
+    "metaDesc": "Ljestvica kiše za Ugandu u obje kišne sezone, od ožujka do svibnja i od rujna do studenoga: koji su gradovi pod idućom olujom, uz novi poredak svakog sata.",
+    "leadCity": "Noćne oluje s Viktorijinog jezera nakon zore izlaze na kopno, pa je ovoga sata na čelu ugandske ljestvice kiše {city}, s {value} mm u razdoblju nowcasta. Obronci Rwenzorija i planina Elgon kroz obje kišne sezone cijede vlastite pljuskove, a svih {count} gradova ovdje osvježava se jednom na sat.",
+    "leadEmpty": "Kiša u Ugandi dolazi u dvije sezone, otprilike od ožujka do svibnja te ponovno od rujna do studenoga, dok se sjever oko Karamoje od prosinca isušuje. Prve vrijednosti nowcasta poredat će Kampalu, Entebbe, Jinju, Mbale i Gulu prema količini oborina."
   },
   "heavy-rain-uk": {
     "title": "Obilna kiša u Ujedinjenom Kraljevstvu — praćenje uživo",
@@ -1126,6 +1454,14 @@
     "metaDesc": "Ljestvica sparine uživo za Japan: gdje se zrak trenutačno čini najzagušljivijim, prema rosištu, osvježeno svakog sata.",
     "leadCity": "Najsparnije mjesto u Japanu trenutačno je {city}, s rosištem od {value} °C. Kroz ljepljivo japansko ljeto, ova ljestvica uživo donosi {count} gradova u kojima je zrak najzagušljiviji i osvježava se svakog sata.",
     "leadEmpty": "Gdje je u Japanu najsparnije — na nizini Kanto ili na zapadu? Čim stignu očitanja, ova ljestvica uživo poreda Tokio, Osaku, Nagoyu, Fukuoku i druge gradove prema rosištu."
+  },
+  "mugginess-panama": {
+    "title": "Sparina u Panami — ljestvica rosišta uživo",
+    "label": "Panama",
+    "metaTitle": "Rosište u Panami — gdje je zrak najteži",
+    "metaDesc": "Ljestvica rosišta uživo za Panamu: gdje se zrak trenutačno čini najzagušljivijim, od obale Panamskog zaljeva do nizina Azuera, osvježeno svakog sata.",
+    "leadCity": "Zrak je u Panami najteži u {city}, uz rosište od {value} °C. Rosište mjeri vlagu koju zrak doista nosi — onaj ljepljivi osjećaj koji relativna vlažnost skriva — i popušta tek kad pasati sušne sezone pometu Arco Seco. Ova ljestvica obuhvaća {count} najsparnijih gradova i osvježava se svakog sata.",
+    "leadEmpty": "Koja obala djeluje teže — ona uz Panamski zaljev ili suše nizine Azuera? Čim stignu očitanja, ova ljestvica slaže grad Panamu, Chitré, Las Tablas, Aguadulce i Penonomé prema rosištu."
   },
   "mugginess-singapore": {
     "title": "Sparina u Singapuru — rosište uživo",
@@ -1254,6 +1590,14 @@
     "metaDesc": "Ljestvica temperature mora uživo za Italiju: gdje je more za kupanje trenutačno najtoplije, od Jadrana do Sicilije i Sardinije, osvježeno svakog sata.",
     "leadCity": "Najtoplije more za kupanje u Italiji trenutačno je kod {city}, na {value}°C. Od Jadrana do obala Sicilije i Sardinije, ova ljestvica uživo donosi {count} obalnih mjesta s najtoplijim morem i osvježava se svakog sata.",
     "leadEmpty": "Gdje je more u Italiji trenutačno najtoplije — na Jadranu ili oko otoka? Čim stignu očitanja, ova ljestvica uživo poreda Napulj, Palermo, Bari, Cagliari i druge prema temperaturi mora."
+  },
+  "sea-temperature-lebanon": {
+    "title": "Temperatura mora u Libanonu — ljestvica uživo",
+    "label": "Libanon",
+    "metaTitle": "Temperatura mora u Libanonu — najtoplije more danas",
+    "metaDesc": "Temperature mora za kupanje uz libanonsku sredozemnu obalu, poredane od najtoplije, za plivače od Tripolija do Tira, uz osvježavanje svakog sata.",
+    "leadCity": "Najtoplije more za kupanje u Libanonu trenutačno je kod {city}, na {value} °C. Ovo je Levantinski bazen, krajnji istok Sredozemlja, gdje se more kroz proljeće grije polako, a onda tu toplinu drži duboko u jesen. Temperature površine mora za {count} obalnih mjesta, uz novi poredak svakog sata.",
+    "leadEmpty": "Uvjeti za kupanje mijenjaju se obalnom cestom od sjevera prema jugu. Čim stignu očitanja s površine mora, ova stranica poreda Batroun, Biblos, Jounieh, Damour i Sidon prema temperaturi vode, od najtoplije, uz provjeru svakog sata."
   },
   "sea-temperature-spain": {
     "title": "Temperatura mora u Španjolskoj — ljestvica uživo",
@@ -1391,6 +1735,14 @@
     "leadCity": "Popis {count} belgijskih gradova poredan po brzini vjetra počinje s gradom {city}, gdje vjetar puše {value} km/h. Najžešći udari dolaze s depresijama koje klize niz južni dio Sjevernoga mora; vjetar zatim prodire u unutrašnjost uz Schelde, a gola visoravan Hautes Fagnes nema ga čime zaustaviti. Svakog se sata popis gradi iznova.",
     "leadEmpty": "Ova ljestvica čeka prva mjerenja vjetra. Čim ona stignu, Oostende, Brugge, Gent i Bruxelles zauzet će mjesta prema brzini vjetra, a izložena obala Sjevernoga mora obično je ispred zaklonjene unutrašnjosti."
   },
+  "storm-cuba": {
+    "title": "Oluje na Kubi — praćenje vjetra uživo",
+    "label": "Kuba",
+    "metaTitle": "Oluje na Kubi — brzine vjetra uživo, grad po grad",
+    "metaDesc": "Trenutačna brzina vjetra u svakom većem kubanskom gradu, od najjačeg, od sjevernih otočića do Windwardskog prolaza, uz novu ljestvicu svakog sata.",
+    "leadCity": "Svaka je vrijednost ovdje izmjerena brzina vjetra, a ne upozorenje: na čelu je {city} s {value} km/h. Na dugom i uskom otoku obje obale osjećaju istočne pasate, premda Sierra Maestra zaklanja jugoistočnu obalu, dok rt San Antonio stoji otvoren prema Meksičkom zaljevu. {count} najvjetrovitijih gradova preslaguje se jednom na sat.",
+    "leadEmpty": "Od lipnja do studenoga kubanski vjetar pokreću tropi; zimi su to nortesi, hladne fronte koje stižu sa sjeverozapada. Kako budu stizala očitanja, ova ploča uživo poredat će Santiago de Cubu, Pinar del Río, Cienfuegos i Matanzas prema brzini vjetra."
+  },
   "storm-czechia": {
     "title": "Oluje u Češkoj — ljestvica vjetra uživo",
     "label": "Češka",
@@ -1398,6 +1750,14 @@
     "metaDesc": "Ljestvica vjetra uživo za Češku: atlantske depresije nadiru preko Šumave i grebena Krkonoša, a brzine vjetra po gradovima ovdje se preračunavaju svakog sata.",
     "leadCity": "Vjetar trenutačno najjače puše u gradu {city} — {value} km/h. Prvo ga osjeti izloženo tlo: rub Krušnih gora nad sjevernočeškom kotlinom, vrhovi Jeseníka i otvorene ravnice između njih. Slijedi {count} najvjetrovitijih gradova; redoslijed se mijenja sa svakim satnim osvježavanjem.",
     "leadEmpty": "Brzine vjetra još nisu stigle. Kada stignu, Prag, Plzen, Ústí nad Labem, Liberec i Hradec Králové bit će poredani od najjačega vjetra prema dolje, a gradovi uz planinske grebene obično su visoko na popisu."
+  },
+  "storm-dominican-republic": {
+    "title": "Oluje u Dominikanskoj Republici — vjetar uživo",
+    "label": "Dominikanska Republika",
+    "metaTitle": "Vjetar u Dominikanskoj Republici — gdje najjače puše",
+    "metaDesc": "Ljestvica vjetra uživo za Dominikansku Republiku: jednostavan prikaz koliko jako puše u svakom gradu, od najvjetrovitijeg naniže, uz sastavljanje svakog sata.",
+    "leadCity": "Najvjetrovitiji grad Dominikanske Republike trenutačno je {city}, s {value} km/h. Sezona uragana traje od lipnja do studenoga, a zimi hladne fronte dopiru do sjeverne obale, dok Središnje Kordiljere u unutrašnjosti razbijaju strujanje. {count} najvjetrovitijih gradova nalazi se ispod, uz novi poredak svakog sata.",
+    "leadEmpty": "Vjetar u Dominikanskoj Republici dolazi većinom s istoka, s Atlantika s obiju strana poluotoka Samaná. Čim stignu mjerenja, ova će stranica poredati Santo Domingo, Puerto Platu, La Romanu i Higüey prema brzini vjetra."
   },
   "storm-france": {
     "title": "Oluje u Francuskoj — vjetar i kiša uživo",
@@ -1446,6 +1806,14 @@
     "metaDesc": "Ljestvica vjetra uživo za Italiju: najvjetrovitiji gradovi od ligurske obale do juga, dok pušu tramontana i libeccio, osvježeno svakog sata.",
     "leadCity": "Najvjetrovitije mjesto u Italiji trenutačno je {city} s {value} km/h. Dok tramontana i libeccio pušu od ligurske obale do juga, ova ljestvica uživo donosi {count} najvjetrovitijih gradova u zemlji i osvježava se svakog sata.",
     "leadEmpty": "Koliko je olujno u Italiji upravo sada — na sjeverozapadnoj obali ili na jugu? Čim stignu očitanja, ova ljestvica uživo poreda Genovu, Trst, Cagliari, Bari i druge prema brzini vjetra."
+  },
+  "storm-jamaica": {
+    "title": "Jaki vjetrovi na Jamajci — ljestvica uživo",
+    "label": "Jamajka",
+    "metaTitle": "Vjetar na Jamajci — najvjetrovitiji gradovi po satu",
+    "metaDesc": "Pogled uživo na to gdje je jamajčanski vjetar najjači: sjeveroistočni pasati, ljetni tropi i zimske fronte, grad po grad, uz osvježavanje svakog punog sata.",
+    "leadCity": "Jamajčansku ljestvicu vjetra predvodi {city}, gdje se zrak kreće brzinom od {value} km/h. Sjeveroistočni pasati prvo dosegnu Plave planine pa se prelijevaju prema suhljim južnim ravnicama, a između lipnja i studenoga tropi dodaju svoje vrijeme. Poredak vjetra u svih {count} gradova premeće se iz sata u sat.",
+    "leadEmpty": "Jamajčanski povjetarci imaju vlastita imena — Doctor Breeze koji danju puše s mora i Undertaker's Breeze koji noću silazi s brda. Čim stignu očitanja, ovaj popis uživo stavlja Kingston, Montego Bay, Spanish Town, Portmore i Mandeville u poredak po vjetru."
   },
   "storm-japan": {
     "title": "Oluje i tajfuni u Japanu — vjetar i kiša uživo",
@@ -1567,6 +1935,14 @@
     "leadCity": "Najjači UV u Australiji trenutačno ima {city}, uz UV {value}. Pod žestokim australskim suncem, od tropskog sjevera do unutrašnjosti, ova ljestvica uživo donosi {count} gradova s najjačim UV-om, uz osvježavanje svakog sata.",
     "leadEmpty": "Gdje je u Australiji UV trenutačno najjači — na tropskom sjeveru ili u unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo slaže Darwin, Brisbane, Perth, Alice Springs i druge prema UV indeksu."
   },
+  "uv-index-bolivia": {
+    "title": "UV na visini u Boliviji — ljestvica uživo",
+    "label": "Bolivija",
+    "metaTitle": "UV indeks u Boliviji — visinsko sunce uživo",
+    "metaDesc": "Koji su bolivijski gradovi trenutačno pod najžešćim suncem i koliko altiplano nadmašuje istočne nizine — ljestvica UV-a uz ponovnu provjeru svakog sata.",
+    "leadCity": "Rijedak i suh zrak altiplana zaustavlja daleko manje ultraljubičastog zračenja nego zrak na razini mora, pa Boliviju predvodi {city} s UV indeksom {value}. El Alto i Potosí stoje blizu 4000 m, a svaki kilometar visine oduzima zrak koji bi ga inače upio; solne ravnice ga uz to odbijaju natrag uvis. Ljestvica broji {count} gradova i piše se iznova svakog sata.",
+    "leadEmpty": "Malo je naseljenih mjesta tako visoko kao bolivijski altiplano, a iznad Zapadnih Kordiljera ostaje još manje zraka koji bi sunce otupio. El Alto, La Paz, Potosí, Sucre i Tarija popunit će ovu stranicu čim krenu očitanja, s najžešćim suncem na vrhu."
+  },
   "uv-index-chile": {
     "title": "UV indeks u Čileu — ljestvica uživo",
     "label": "Čile",
@@ -1574,6 +1950,14 @@
     "metaDesc": "Ljestvica UV-a uživo za Čile: gdje je sunce trenutačno najjače — među najvišim UV vrijednostima na Zemlji, od Atacame prema jugu — osvježeno svakog sata.",
     "leadCity": "Najjači UV u Čileu trenutačno je u {city}, uz UV {value}. Pod snažnim andskim i atacamskim suncem — među najvišim UV vrijednostima na Zemlji — ova ljestvica uživo donosi {count} mjesta s najvišim UV-om i osvježava se svakog sata.",
     "leadEmpty": "Gdje je UV u Čileu trenutačno najjači — u Atacami ili u središnjoj dolini? Čim stignu očitanja, ova ljestvica uživo poreda Antofagastu, Santiago, La Serenu, Aricu i druge prema UV indeksu."
+  },
+  "uv-index-ecuador": {
+    "title": "Ekvatorsko sunce u Ekvadoru — UV indeks uživo",
+    "label": "Ekvador",
+    "metaTitle": "UV indeks u Ekvadoru — najjače sunce, grad po grad",
+    "metaDesc": "Ljestvica UV-a uživo za Ekvador, gdje podnevno sunce cijele godine stoji gotovo okomito, a sierra se diže visoko iznad izmaglice; poredak se iscrtava svakog sata.",
+    "leadCity": "UV je u Ekvadoru trenutačno najjači u {city}, uz UV indeks {value}. Na ekvatoru se sunce u podne svakog mjeseca penje gotovo okomito, a u međuandskom koridoru iznad 2500 m ostaje malo atmosfere koja bi ga filtrirala. Ovdje je nabrojano {count} najjačih vrijednosti, uz osvježavanje svakog sata.",
+    "leadEmpty": "Koliko sunce danas radi nad sierrom? Čim stignu očitanja, ova stranica uživo slaže Quito, Ambato, Riobambu, Cuencu, Loju i druge gradove prema UV indeksu, s najjačim na vrhu."
   },
   "uv-index-new-zealand": {
     "title": "UV indeks na Novom Zelandu — ljestvica uživo",

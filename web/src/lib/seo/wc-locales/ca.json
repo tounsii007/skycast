@@ -167,6 +167,14 @@
     "leadCity": "Bielorússia registra el seu punt més fred a {city} en aquest moment — {value} °C. Ben endins del continent, el país es refreda de la regió dels llacs del nord fins a la conca del Dnièper i els aiguamolls del Prípiat, a Polèssia, i la Serralada Bielorussa encara enlaira i refreda més el centre. S'ordenen {count} ciutats, i cada hora en porta una nova ordenació.",
     "leadEmpty": "Quina ciutat bielorussa té la lectura més baixa del país en aquesta hora? Quan arribin les primeres observacions, aquesta taula ordenarà Minsk, Vítsebsk, Homiel, Mahiliou i Brest, amb la lectura més profunda al capdamunt."
   },
+  "cold-snap-bolivia": {
+    "title": "Fred de l'altiplà a Bolívia — Temperatures en directe",
+    "label": "Bolívia",
+    "metaTitle": "Onada de fred a Bolívia — on el termòmetre baixa més",
+    "metaDesc": "Rànquing de temperatura en directe de Bolívia: les nits clares de l'altiplà i un surazo que puja del Chaco decideixen qui passa més fred, refet cada hora.",
+    "leadCity": "{city} encapçala el rànquing de fred de Bolívia amb {value} °C. Aquí el fred és qüestió d'altitud més que no pas d'hivern en el sentit europeu: l'altiplà torna la seva calor poques hores després de la posta i, quan un surazo empeny cap al nord, la fredor arriba també al Chaco i als Llanos. Les {count} ciutats més fredes es reordenen a mesura que arriben lectures noves.",
+    "leadEmpty": "El fred de Bolívia s'asseu amunt i arriba de pressa un cop ha fosquejat. Tan bon punt entrin les observacions, aquesta pàgina situarà Oruro, Cochabamba, Santa Cruz de la Sierra, Trinidad, Yacuiba i més per ordre de temperatura, començant per la més freda."
+  },
   "cold-snap-canada": {
     "title": "Onada de fred al Canadà — Temperatures en directe",
     "label": "Canadà",
@@ -303,6 +311,14 @@
     "leadCity": "La ratxa seca més llarga dels EUA ara mateix és a {city}, {value} dies des de l'última pluja. De l'àrid sud-oest a les planes del sud, aquest rànquing en directe recull les {count} ciutats que fa més temps que no veuen la pluja, actualitzat cada hora.",
     "leadEmpty": "On fa més temps que no plou als EUA, al sud-oest o a Califòrnia? Quan arribin les lectures, aquest rànquing en directe ordenarà Phoenix, Las Vegas, Los Angeles, El Paso i més per dies sense pluja."
   },
+  "dust-storm-sudan": {
+    "title": "Pols de l'haboob al Sudan — Seguiment en directe",
+    "label": "Sudan",
+    "metaTitle": "Pols de l'haboob al Sudan — les càrregues més altes",
+    "metaDesc": "La pols del Sudan és cosa d'estiu, no d'hivern: aquest rànquing en directe mostra on són més altes les concentracions de pols del desert en temporada d'haboob, cada hora.",
+    "leadCity": "La pols del desert més densa del Sudan és damunt de {city}, amb {value} µg/m³. Això és temps d'haboob: entre maig i setembre una paret de sorra corre per davant de les tempestes d'estiu, aixecada del Bayuda i de les dunes de qoz del Kordofan, i la llum del dia es torna taronja durant una hora o dues. {count} ciutats, actualitzades cada hora.",
+    "leadEmpty": "No hi ha res per ordenar fins que arribin els primers valors de pols. Quan ho facin, Khartum, Omdurman, Port Sudan, El Fasher i Nyala s'alinearan pel pes de la sorra del desert que sura damunt de cadascuna."
+  },
   "feels-like-egypt": {
     "title": "Sensació de calor a Egipte — Rànquing en directe",
     "label": "Egipte",
@@ -318,6 +334,14 @@
     "metaDesc": "Rànquing de sensació de calor en directe de Grècia: on la temperatura aparent és més alta ara mateix, de les planes interiors a les illes, actualitzat cada hora.",
     "leadCity": "Ara mateix, Grècia nota més calor a {city}, amb una temperatura aparent de {value} °C. Allà on la calor i la humitat es combinen, aquest rànquing en directe recull els {count} llocs on es nota més calor, actualitzat cada hora.",
     "leadEmpty": "On es nota més calor a Grècia ara mateix, a les planes interiors o a les illes? Quan arribin les lectures, aquest rànquing en directe ordenarà Atenes, Tessalònica, Làrissa, Iràklio i més per temperatura aparent."
+  },
+  "feels-like-israel": {
+    "title": "Sensació de calor a Israel — Rànquing en directe",
+    "label": "Israel",
+    "metaTitle": "Sensació de calor a Israel — les ciutats més xafogoses",
+    "metaDesc": "Rànquing de temperatura aparent d'Israel, que mostra com l'aire humit del Mediterrani a la plana litoral fa que la tarda es noti més calorosa del que diu el termòmetre.",
+    "leadCity": "La temperatura aparent més alta d'Israel és la de {city}, {value} °C: la xifra que suma la humitat a la calor. A la plana litoral, l'aire humit del Mediterrani impedeix que la suor s'evapori, i per això Tel Aviv i Haifa sovint es noten més feixugues que les poblacions seques de l'interior. Les {count} ciutats es reordenen cada hora.",
+    "leadEmpty": "La humitat decideix com es nota realment la costa. Quan arribin les primeres lectures, aquesta pàgina ordenarà Ashdod, Netanya, Ashkelon, Herzliya i Nahariya per temperatura aparent, de més alta a més baixa, amb l'ordre refet cada hora."
   },
   "feels-like-italy": {
     "title": "Sensació de calor a Itàlia — Rànquing en directe",
@@ -439,6 +463,30 @@
     "leadCity": "La gelada més forta del Regne Unit aquesta nit és a {city}, on la mínima arriba als {value} °C. De les glens escoceses, propenses a la gelada, als sotals interiors arrecerats, aquest rànquing en directe recull els {count} indrets amb les nits més fredes, actualitzat cada hora.",
     "leadEmpty": "On serà més forta la gelada del Regne Unit aquesta nit, a les glens escoceses o a l'interior d'Anglaterra? Quan arribin les lectures, aquest rànquing en directe ordenarà Aviemore, Braemar, Shawbury, Benson i més per mínima nocturna."
   },
+  "harmattan-dust-ghana": {
+    "title": "Harmattan a Ghana — Rànquing de pols en directe",
+    "label": "Ghana",
+    "metaTitle": "Harmattan a Ghana — on la pols del desert és més densa",
+    "metaDesc": "Rànquing de pols de l'harmattan a Ghana, quan la boirina de desembre arriba des de les sabanes del nord fins a la mateixa costa, amb un nou ordre cada hora.",
+    "leadCity": "{city} suporta la càrrega de pols més alta de Ghana en aquest moment: {value} µg/m³. Cada desembre l'harmattan baixa del desert cap al sud, engriseix el cel de Tamale i Kumasi i arriba a la vora de mar d'Accra, i encara continua mar endins pel golf de Benín. Aquí hi ha {count} ciutats ordenades, amb el càlcul refet cada hora.",
+    "leadEmpty": "La boirina de l'harmattan ha arribat avui fins a la costa? Tan bon punt el model de pols doni xifres, aquest rànquing en directe ordenarà Tamale, Kumasi, Accra i Cape Coast per concentració de pols del desert."
+  },
+  "harmattan-dust-nigeria": {
+    "title": "Pols de l'harmattan a Nigèria — Seguiment en directe",
+    "label": "Nigèria",
+    "metaTitle": "Pols de l'harmattan a Nigèria — on la calitja és més espessa",
+    "metaDesc": "Rànquing de pols del desert al nord de Nigèria en temporada d'harmattan: on la calitja del Sàhara és més densa de desembre a febrer, actualitzat cada hora.",
+    "leadCity": "Ara mateix, la pols de l'harmattan més espessa de Nigèria és damunt de {city}, amb {value} µg/m³. Arrossegada cap al sud des del Sàhara entre desembre i febrer, la calitja pot enterbolir el sol durant dies a Katsina, a la conca del llac Txad i a l'altiplà de Jos. Aquesta taula en directe ordena {count} ciutats per càrrega de pols, hora rere hora.",
+    "leadEmpty": "L'harmattan pot mantenir el nord nigerià sota un cel gris durant dies seguits. Quan el model doni els primers resultats, aquesta pàgina ordenarà Kano, Maiduguri, Jos i Zaria pel pes de la pols del Sàhara en suspensió."
+  },
+  "harmattan-dust-senegal": {
+    "title": "Harmattan sobre el Senegal — Rànquing de pols",
+    "label": "Senegal",
+    "metaTitle": "Calitja d'harmattan al Senegal — on la pols és més densa",
+    "metaDesc": "Nivells de pols del desert al Senegal ciutat a ciutat: com de densa és la calitja hivernal de l'harmattan en aquest moment i quins llocs hi queden sota, cada hora.",
+    "leadCity": "Amb {value} µg/m³, {city} queda sota la pols d'harmattan més espessa del Senegal. De desembre a febrer, aquest vent sec del nord-est arrossega sorra fina de l'oest del Sàhara i dels ergs de Mauritània, i emblanquina el cel de Louga i del Djolof durant dies seguits. {count} ciutats, amb lectures noves cada hora.",
+    "leadEmpty": "Encara no ha arribat cap xifra de pols. Quan ho facin, aquesta pàgina ordenarà Dakar, Thiès, Saint-Louis, Diourbel i Touba segons la quantitat de sorra del Sàhara que l'harmattan manté en suspensió damunt seu."
+  },
   "heatwave-afghanistan": {
     "title": "Calor a l'Afganistan — Rànquing de temperatures en directe",
     "label": "Afganistan",
@@ -462,6 +510,14 @@
     "metaDesc": "Rànquing de calor en directe d'Algèria: les ciutats més caloroses, de la costa mediterrània als alts altiplans i el sud saharià, ordenades per temperatura i actualitzades cada hora.",
     "leadCity": "El punt més calorós d'Algèria en aquest moment és {city}, amb {value} °C. De la costa mediterrània, travessant els alts altiplans fins al sud saharià, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor a Algèria ara mateix, a la costa o al sud saharià? Quan arribin les lectures, aquest rànquing en directe ordenarà Alger, Oran, Constantina, Ouargla i més per temperatura."
+  },
+  "heatwave-angola": {
+    "title": "Onada de calor a Angola — Temperatures en directe",
+    "label": "Angola",
+    "metaTitle": "Calor a Angola — costa amb boira, terres baixes calentes",
+    "metaDesc": "Les ciutats més grans d'Angola ordenades per temperatura actual, per veure si la calor del dia és al nord, a l'est, a les Lundes, o avall cap al Cunene.",
+    "leadCity": "Allà on el fred corrent de Benguela perd la força, Angola s'escalfa de pressa: {city} marca {value} °C, per davant de qualsevol altra ciutat de la llista. El litoral de Namibe i Lobito conserva la boira del cacimbo mentre les terres baixes de l'interior del planalto s'enfilen, i aquesta taula de {count} ciutats es refresca cada hora.",
+    "leadEmpty": "Angola és més calorosa al curs baix del Cuanza o cap a l'est, al Moxico? Luanda, Huambo, Malanje, Saurimo i Menongue quedaran ordenades aquí tan bon punt arribin els primers valors."
   },
   "heatwave-argentina": {
     "title": "Onada de calor a l'Argentina — Temperatures en directe",
@@ -559,6 +615,14 @@
     "leadCity": "El punt més calorós de la Xina en aquest moment és {city}, amb {value} °C. De les 'ciutats forn' de la conca del Iang-Tsé fins a la depressió de Turpan, a Xinjiang, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor a la Xina ara mateix, a la conca del Iang-Tsé o al desert de Xinjiang? Quan arribin les lectures, aquest rànquing en directe ordenarà Chongqing, Wuhan, Xi'an, Turpan i més per temperatura."
   },
+  "heatwave-colombia": {
+    "title": "Onada de calor a Colòmbia — Temperatures en directe",
+    "label": "Colòmbia",
+    "metaTitle": "Calor a Colòmbia — rànquing de les ciutats més càlides",
+    "metaDesc": "Rànquing de temperatura en directe de les ciutats més grans de Colòmbia, de més calorosa a menys, perquè l'extrem real del dia es vegi d'un cop d'ull, hora a hora.",
+    "leadCity": "Cap punt de Colòmbia no supera {city} en aquesta hora, amb l'aire a {value} °C. Aquí la calor és cosa de la plana caribenya i de la vall del Magdalena, de la Guajira fins al desert de la Tatacoa, i no pas de les ciutats fresques de la serralada Oriental. Les {count} ciutats més caloroses es reordenen cada hora.",
+    "leadEmpty": "Abans que arribin les primeres lectures no hi ha res ordenat. L'aire més calent de Colòmbia s'aplega a les terres baixes del Cesar i del Sinú més que no pas als altiplans, així que cal mirar Barranquilla, Santa Marta, Valledupar, Montería i Neiva."
+  },
   "heatwave-croatia": {
     "title": "Onada de calor a Croàcia — Temperatures en directe",
     "label": "Croàcia",
@@ -566,6 +630,14 @@
     "metaDesc": "Rànquing de calor en directe de Croàcia: les ciutats més caloroses, de la plana panònica d'Eslavònia a la costa dàlmata, ordenades per temperatura i actualitzades cada hora.",
     "leadCity": "Ara mateix, el lloc més calorós de Croàcia és {city}, amb {value} °C. De la plana panònica d'Eslavònia fins a la costa dàlmata, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor a Croàcia ara mateix, a l'interior d'Eslavònia o a la costa dàlmata? Quan arribin les lectures, aquest rànquing en directe ordenarà Zagreb, Split, Osijek i més per temperatura."
+  },
+  "heatwave-cuba": {
+    "title": "Onada de calor a Cuba — Temperatures per ciutats",
+    "label": "Cuba",
+    "metaTitle": "Calor a Cuba — les ciutats més caloroses ara mateix",
+    "metaDesc": "Rànquing de calor en directe de Cuba: les planes de Camagüey i la conca àrida de Guantánamo solen registrar les màximes del dia, i el rànquing es refà cada hora.",
+    "leadCity": "La marinada refresca les costes de Cuba durant la tarda mentre l'interior es va rostint, i en aquesta hora és {city} qui té la lectura més alta, {value} °C. La calor es congria primer a la vall del Cauto i a les planes baixes del centre. Aquí hi ha les {count} ciutats més caloroses, reordenades cada hora.",
+    "leadEmpty": "Les temperatures més altes de Cuba solen aparèixer a l'interior o a la costa sud arrecerada, més que no pas al nord exposat al vent. L'Havana, Holguín, Las Tunas i Bayamo queden ordenades aquí per temperatura de l'aire, de més calorosa a menys, amb l'ordre fixat de nou cada hora."
   },
   "heatwave-cyprus": {
     "title": "Onada de calor a Xipre — Temperatures en directe",
@@ -591,6 +663,14 @@
     "leadCity": "El punt més càlid de Dinamarca en aquest moment és {city}, amb {value} °C. De la península de Jutlàndia, passant per Fiònia fins a Selàndia, aquest rànquing en directe recull les {count} ciutats més càlides del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor a Dinamarca ara mateix, a Jutlàndia o a Selàndia? Quan arribin les lectures, aquest rànquing en directe ordenarà Copenhaguen, Aarhus, Odense, Aalborg i més per temperatura."
   },
+  "heatwave-dominican-republic": {
+    "title": "Calor a la República Dominicana — Rànquing en directe",
+    "label": "República Dominicana",
+    "metaTitle": "Calor a la República Dominicana — ciutats més càlides",
+    "metaDesc": "On es concentra ara mateix la calor de la República Dominicana: les valls interiors arrecerades solen guanyar la costa ventosa, i l'ordre es recalcula cada hora.",
+    "leadCity": "{value} °C situen {city} al capdavant del rànquing de calor de la República Dominicana ara mateix. La calor s'aplega a la vall arrecerada del Cibao i a la semiàrida Hoya de Enriquillo, la conca del llac Enriquillo, que queda per sota del nivell del mar. Aquí hi ha ordenades les {count} ciutats més caloroses, amb actualitzacions cada hora.",
+    "leadEmpty": "A la República Dominicana la calor de l'interior i la brisa de la costa poques vegades es posen d'acord. Quan hi hagi les primeres lectures, la taula de sota s'omplirà amb Santiago, San Francisco de Macorís, San Juan de la Maguana i Barahona, de més calorosa a menys."
+  },
   "heatwave-egypt": {
     "title": "Onada de calor a Egipte — Temperatures en directe",
     "label": "Egipte",
@@ -599,6 +679,14 @@
     "leadCity": "El lloc més calorós d'Egipte en aquest moment és {city}, amb {value} °C. Al llarg del Nil i pel desert que l'envolta, del Caire fins a Assuan, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor a Egipte ara mateix, al delta del Nil o al desert del sud? Quan arribin les lectures, aquest rànquing en directe ordenarà el Caire, Gizeh, Luxor, Assuan i més per temperatura."
   },
+  "heatwave-ethiopia": {
+    "title": "Onada de calor a Etiòpia — Temperatures en directe",
+    "label": "Etiòpia",
+    "metaTitle": "Calor a Etiòpia — les ciutats més caloroses de les planes",
+    "metaDesc": "La calor d'Etiòpia és cosa de les terres baixes, i aquest rànquing la segueix escarpament avall fins a les planes de l'Afar i l'Ogaden, ciutat a ciutat i cada hora.",
+    "leadCity": "{city} és al capdamunt del rànquing de calor d'Etiòpia, amb {value} °C. Aquí la calor pertany a les terres baixes més que no pas a l'altiplà —la depressió de Danakil, a l'Afar, la vall de l'Awash i les planes de l'Ogaden, a l'est de l'escarpament—, i totes les {count} ciutats de la taula es mantenen al dia hora rere hora.",
+    "leadEmpty": "L'aire més calent d'Etiòpia poques vegades s'instal·la a l'altiplà: s'embassa a les terres baixes de l'Afar i de la regió Somali. Quan arribin les lectures, aquest rànquing ordenarà Dire Dawa, Gode, Jijiga, Semera i Arba Minch per temperatura."
+  },
   "heatwave-france": {
     "title": "Onada de calor a França — Temperatures en directe",
     "label": "França",
@@ -606,6 +694,14 @@
     "metaDesc": "Rànquing de calor en directe de França: les ciutats més caloroses, de la vall del Roine al sud mediterrani i el sud-oest, ordenades per temperatura i actualitzades cada hora.",
     "leadCity": "Ara mateix, el lloc més calorós de França és {city}, amb {value} °C. De la vall del Roine fins al sud mediterrani i les planes del sud-oest, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor a França ara mateix, a la vall del Roine o al sud mediterrani? Quan arribin les lectures, aquest rànquing en directe ordenarà París, Marsella, Lió, Tolosa de Llenguadoc i més per temperatura."
+  },
+  "heatwave-ghana": {
+    "title": "Onada de calor a Ghana — Rànquing de calor",
+    "label": "Ghana",
+    "metaTitle": "Calor a Ghana — temperatures en directe, ciutat a ciutat",
+    "metaDesc": "Taula de temperatures en directe de Ghana, on la calor més punyent sol assentar-se a la sabana per damunt del Volta Blanc, amb l'ordre refet cada hora.",
+    "leadCity": "A Ghana no hi ha cap ciutat més calorosa que {city} en aquests moments, amb {value} °C. La sabana oberta de l'Alt Est i l'Alt Oest s'escalfa més de pressa, mentre que la franja forestal i les ribes del llac Volta es queden un grau o dos enrere. Aquesta taula en directe ordena les {count} ciutats més caloroses del país i es reordena cada hora.",
+    "leadEmpty": "On és més forta la calor de Ghana, amunt, a la sabana, o terra endins, darrere la franja forestal? Tan bon punt arribin les lectures, aquesta taula en directe ordenarà Bolgatanga, Wa, Sunyani i Techiman per temperatura actual."
   },
   "heatwave-greece": {
     "title": "Onada de calor a Grècia — Temperatures en directe",
@@ -671,6 +767,14 @@
     "leadCity": "Ara mateix, el lloc més càlid d'Irlanda és {city}, amb {value} °C. De les arrecerades terres centrals fins al sud-est més assolellat, aquest rànquing en directe recull les {count} ciutats més càlides del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor a Irlanda ara mateix, a les terres centrals o al sud-est? Quan arribin les lectures, aquest rànquing en directe ordenarà Dublín, Cork, Limerick, Kilkenny i més per temperatura."
   },
+  "heatwave-israel": {
+    "title": "Onada de calor a Israel — Temperatures en directe",
+    "label": "Israel",
+    "metaTitle": "Calor a Israel — el sharav i el fons de la vall",
+    "metaDesc": "Rànquing de temperatura en directe d'Israel, seguint la calor que s'embassa a la vall del Jordà, a la conca del mar Mort i a l'Arabà, actualitzat cada hora.",
+    "leadCity": "Ara mateix cap ciutat d'Israel no és més calorosa que {city}, amb {value} °C. La calor s'embassa primer al fons de la fossa —la vall del Jordà, la conca del mar Mort i l'Arabà— i, quan s'instal·la un sharav, s'escampa cap a l'oest per damunt dels turons. Aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "L'Arabà i la vall del Jordà es reparteixen la màxima diària del país, amb el nord del Nègueb tot just al darrere: qui la té ara? Quan arribin les observacions, aquesta taula alinearà Eilat, Tiberíades, Beit She'an i Beerxeba per temperatura de l'aire."
+  },
   "heatwave-italy": {
     "title": "Onada de calor a Itàlia — Temperatures en directe",
     "label": "Itàlia",
@@ -678,6 +782,14 @@
     "metaDesc": "Rànquing de calor en directe d'Itàlia: les ciutats més caloroses, de la plana del Po fins a Sicília i Sardenya, ordenades per temperatura i actualitzades cada hora.",
     "leadCity": "Ara mateix, el lloc més calorós d'Itàlia és {city}, amb {value} °C. De la xafogosa plana del Po fins a Sicília i Sardenya, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor a Itàlia ara mateix, a la plana del Po o a les illes del sud? Quan arribin les lectures, aquest rànquing en directe ordenarà Roma, Milà, Nàpols, Palerm i més per temperatura."
+  },
+  "heatwave-ivory-coast": {
+    "title": "Calor a la Costa d'Ivori — Rànquing de ciutats",
+    "label": "Costa d'Ivori",
+    "metaTitle": "Calor a la Costa d'Ivori — les ciutats més caloroses",
+    "metaDesc": "Rànquing de calor en directe de les ciutats ivorianes més grans, ordenades per temperatura actual i reordenades cada hora per veure on el dia es fa més dur.",
+    "leadCity": "El registre més alt de la Costa d'Ivori correspon a {city}, amb {value} °C. Les temperatures pugen més durant els mesos secs previs a les primeres pluges, quan la sabana de més enllà dels rius Comoé i Bandama supera la franja forestal del sud i la marinada del golf de Guinea posa sostre a la costa de les llacunes. {count} ciutats, reordenades cada hora.",
+    "leadEmpty": "El nord de la Costa d'Ivori és més calorós que la costa, i aquest rànquing mostra la diferència. Quan arribin les lectures, ordenarà Korhogo, Ferkessédougou, Bouaké, Odienné i Bondoukou per temperatura."
   },
   "heatwave-japan": {
     "title": "Onada de calor al Japó — Temperatures en directe",
@@ -687,6 +799,22 @@
     "leadCity": "Ara mateix, el lloc més calorós del Japó és {city}, amb {value} °C. De les xafogoses conques interiors de Honshu fins a la plana de Kanto, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor al Japó ara mateix, a les conques interiors o a la plana de Kanto? Quan arribin les lectures, aquest rànquing en directe ordenarà Tòquio, Osaka, Nagoya, Kumagaya i més per temperatura."
   },
+  "heatwave-jordan": {
+    "title": "Onada de calor a Jordània — Rànquing de calor",
+    "label": "Jordània",
+    "metaTitle": "Calor a Jordània — de la fossa del Jordà a la Badia",
+    "metaDesc": "Rànquing de calor en directe de Jordània: quines ciutats van al capdavant, del fons del Wadi Arabà a la Badia basàltica de l'est, amb la llista refeta cada hora.",
+    "leadCity": "La màxima de Jordània en aquesta hora és de {value} °C, a {city}. El país es divideix entre les terres altes d'Amman i Ajloun, que deixen anar la calor després de la posta, i les terres baixes del Wadi Arabà i la Badia oriental, on un khamsin pot mantenir el mercuri amunt tot el dia. {count} ciutats, reordenades cada hora.",
+    "leadEmpty": "Els extrems de Jordània queden ben separats: el fons de la fossa, el desert del sud a prop del Wadi Rum, l'altiplà del nord. Quan arribin les lectures, aquest rànquing situarà Àqaba, Ma'an, Zarqa, Mafraq i Karak per ordre de temperatura, amb un refresc cada hora."
+  },
+  "heatwave-kenya": {
+    "title": "Onada de calor a Kenya — Temperatures en directe",
+    "label": "Kenya",
+    "metaTitle": "Onada de calor a Kenya — on fa més calor ara mateix",
+    "metaDesc": "Rànquing de temperatura en directe de les ciutats més grans de Kenya, on els extrems solen tocar a l'àrid nord i a les planes del riu Tana, actualitzat cada hora.",
+    "leadCity": "Cap ciutat kenyana no arriba als {value} °C de {city} en aquest moment. La calor s'acumula a les terres seques del llac Turkana i del desert de Chalbi abans d'estendre's per les planes del riu Tana, ben lluny de les fresques Terres Altes, i aquest rànquing recull les {count} ciutats més caloroses amb actualitzacions cada hora.",
+    "leadEmpty": "On s'instal·la la calor de Kenya, a l'extrem nord o a les planes de l'est? Tan bon punt arribin les lectures, aquest rànquing en directe ordenarà Lodwar, Garissa, Wajir, Isiolo i Malindi per temperatura de l'aire."
+  },
   "heatwave-kuwait": {
     "title": "Onada de calor a Kuwait — Temperatures en directe",
     "label": "Kuwait",
@@ -694,6 +822,22 @@
     "metaDesc": "Rànquing de calor en directe de Kuwait: les ciutats més caloroses al fons del Golf, entre els llocs més càlids del planeta, ordenades per temperatura i actualitzades cada hora.",
     "leadCity": "El lloc més calorós de Kuwait en aquest instant és {city}, amb {value} °C. Al fons del Golf —on les lectures d'estiu figuren entre les més altes del planeta—, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "Fins a quin punt és intensa la calor a Kuwait ara mateix? Quan arribin les lectures, aquest rànquing en directe ordenarà la ciutat de Kuwait, Al-Àhmadi, Hawalli i més per temperatura."
+  },
+  "heatwave-lebanon": {
+    "title": "Onada de calor al Líban — Ciutats més caloroses",
+    "label": "Líban",
+    "metaTitle": "Calor al Líban — la Bekaa contra la costa, en directe",
+    "metaDesc": "Rànquing de temperatures de les ciutats del Líban, de la vall de la Bekaa i el corredor del Litani als vessants occidentals del Mont Líban, hora rere hora.",
+    "leadCity": "{city} registra {value} °C, la temperatura més alta de cap ciutat libanesa avui. Tancada entre el Mont Líban i l'Antilíban, la vall de la Bekaa s'enfila de valent durant la tarda i es refreda de pressa quan el sol ja no hi toca, mentre que la costa es manté més suau i molt més enganxosa. La llista completa arriba a {count} ciutats i es reordena cada hora.",
+    "leadEmpty": "Entre la costa i la Bekaa, el Líban fa funcionar dos climes alhora. Quan arribin les primeres lectures, aquest rànquing ordenarà Zahlé, Baalbek, Hermel, Chtaura i Aley per temperatura de l'aire, de més calorosa a menys, refet cada hora."
+  },
+  "heatwave-libya": {
+    "title": "Onada de calor a Líbia — Temperatures per ciutats",
+    "label": "Líbia",
+    "metaTitle": "Calor a Líbia — la costa contra el Sàhara profund",
+    "metaDesc": "La ciutat més calorosa de Líbia canvia amb el vent: aquesta taula horària ordena les ciutats principals i mostra si avui la màxima és a l'interior o a la costa.",
+    "leadCity": "Entre les grans ciutats de Líbia, el valor més alt d'aquesta hora és de {value} °C, a {city}. L'interior saharià del Fezzan i la prima franja costanera del golf de Sirte poden quedar molt lluny l'un de l'altre, i les {count} ciutats d'aquí surten ordenades de més calorosa a menys, amb actualitzacions cada hora.",
+    "leadEmpty": "Quan el ghibli bufa cap al nord des del Sàhara, la costa es pot escalfar més de pressa que el desert del darrere. Trípoli, Bengasi, Sabha, Misurata i Tobruk ocuparan el seu lloc a la taula tan bon punt arribin les primeres temperatures."
   },
   "heatwave-liechtenstein": {
     "title": "Onada de calor a Liechtenstein — Temperatures en directe",
@@ -751,6 +895,14 @@
     "leadCity": "El punt més calorós del Marroc en aquest moment és {city}, amb {value} °C. De la costa atlàntica, travessant les serralades de l'Atles fins al sud saharià, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor al Marroc ara mateix, a la costa atlàntica o a les planes presaharianes? Quan arribin les lectures, aquest rànquing en directe ordenarà Marràqueix, Casablanca, Fes i més per temperatura."
   },
+  "heatwave-mozambique": {
+    "title": "Calor a Moçambic — Rànquing de temperatures",
+    "label": "Moçambic",
+    "metaTitle": "Calor a Moçambic — de Tete a la costa de Maputo",
+    "metaDesc": "Una mirada en directe a les ciutats moçambiqueses més caloroses ara mateix, de les terres altes de Niassa i l'altiplà de Nampula a l'oceà Índic, cada hora.",
+    "leadCity": "Ordenades per temperatura de l'aire, les grans ciutats de Moçambic posen {city} al davant en aquesta hora, amb {value} °C. La calor més intensa sol congriar-se a la vall del Zambeze, per sota de Cahora Bassa, i per les terres baixes del Limpopo, a Gaza, lluny de la marinada del canal de Moçambic. Aquest rànquing en directe recull {count} ciutats i es reordena cada hora.",
+    "leadEmpty": "És més punyent la calor de Moçambic ben terra endins o a la vora de l'oceà Índic? Quan arribin les primeres observacions, aquest rànquing situarà Tete, Nampula, Maputo, Matola i Xai-Xai per ordre de temperatura."
+  },
   "heatwave-myanmar": {
     "title": "Onada de calor a Myanmar — Temperatures en directe",
     "label": "Myanmar",
@@ -766,6 +918,14 @@
     "metaDesc": "Rànquing de calor en directe de Namíbia: les poblacions més caloroses, de la costa del desert del Namib a l'interior del Kalahari, ordenades per temperatura i actualitzades cada hora.",
     "leadCity": "El punt més calorós de Namíbia en aquest moment és {city}, amb {value} °C. Entre el desert del Namib, a l'Atlàntic, i l'interior del Kalahari, aquest rànquing en directe recull les {count} poblacions més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor a Namíbia ara mateix, a la costa desèrtica o a l'interior del Kalahari? Quan arribin les lectures, aquest rànquing en directe ordenarà Windhoek, Walvis Bay, Oshakati i més per temperatura."
+  },
+  "heatwave-nigeria": {
+    "title": "Onada de calor a Nigèria — Temperatures en directe",
+    "label": "Nigèria",
+    "metaTitle": "Calor a Nigèria — les ciutats més caloroses ara mateix",
+    "metaDesc": "Rànquing de calor en directe de Nigèria: quina gran ciutat és la més calorosa en aquesta hora, de les planes del Sokoto-Rima a la vall del Benue, reordenat cada hora.",
+    "leadCity": "La calor de Nigèria toca sostre a {city}, amb {value} °C. De les planes seques del Sokoto-Rima, a l'extrem nord-oest, fins a l'ampla vall del Benue, a l'est, aquesta taula en directe ordena les {count} ciutats més caloroses del país per temperatura de l'aire i es refresca cada hora.",
+    "leadEmpty": "Quina ciutat nigeriana registra la temperatura més alta en aquesta hora, la de l'extrem nord-oest o la de les terres baixes de la confluència? Quan arribin les primeres lectures, aquesta taula ordenarà Sokoto, Birnin Kebbi, Yola i Lokoja per temperatura de l'aire."
   },
   "heatwave-north-macedonia": {
     "title": "Onada de calor a Macedònia del Nord — Calor en directe",
@@ -790,6 +950,14 @@
     "metaDesc": "Rànquing de calor en directe del Pakistan: les ciutats més caloroses, de les planes del Sind al sud del Panjab, ordenades per temperatura i actualitzades cada hora.",
     "leadCity": "Ara mateix, la ciutat més calorosa del Pakistan és {city}, amb {value} °C. De les planes del Sind —que registren algunes de les lectures més altes de la Terra— al sud del Panjab, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor al Pakistan ara mateix, al Sind o al sud del Panjab? Quan arribin les lectures, aquest rànquing en directe ordenarà Jacobabad, Sibi, Multan, Karachi i més per temperatura."
+  },
+  "heatwave-paraguay": {
+    "title": "Onada de calor al Paraguai — Rànquing de temperatures",
+    "label": "Paraguai",
+    "metaTitle": "Calor al Paraguai — quines ciutats són més caloroses avui",
+    "metaDesc": "Una lectura en directe de la calor paraguaiana, del Chaco sec a la vall del Paranà, a l'est, amb cada gran ciutat ordenada per temperatura i actualitzada cada hora.",
+    "leadCity": "L'estiu al Paraguai va de desembre a febrer, i {city} registra ara la temperatura més alta del país, {value} °C. El Chaco, a l'oest del riu Paraguai, es rosteix més que l'est humit, i un viento norte càlid i humit fa pujar les lectures fins que un front fred el trenca. Cada hora nova porta un ordre nou per a les {count} ciutats.",
+    "leadEmpty": "Quina meitat del país és més calorosa avui, el Chaco sec o l'est humit? Tan bon punt arribin les temperatures, aquesta pàgina llistarà Asunción, Filadelfia, Mariscal Estigarribia, Concepción i Encarnación, amb la més calorosa al capdamunt."
   },
   "heatwave-peru": {
     "title": "Onada de calor al Perú — Temperatures en directe",
@@ -855,6 +1023,14 @@
     "leadCity": "El punt més calorós de l'Aràbia Saudita en aquest moment és {city}, amb {value} °C. De la costa de la mar Roja, travessant el desert d'Aràbia fins a Riad, aquest rànquing en directe recull les {count} ciutats més caloroses del regne, actualitzat cada hora.",
     "leadEmpty": "On fa més calor a l'Aràbia Saudita ara mateix, a la costa de la mar Roja o a l'interior desèrtic? Quan arribin les lectures, aquest rànquing en directe ordenarà Riad, Gedda, la Meca i més per temperatura."
   },
+  "heatwave-senegal": {
+    "title": "Onada de calor al Senegal — Temperatures en directe",
+    "label": "Senegal",
+    "metaTitle": "Calor al Senegal — les ciutats més caloroses, hora a hora",
+    "metaDesc": "Per a qui prepara un dia terra endins o vora el mar: taula en directe de les ciutats més grans del Senegal ordenades per temperatura actual, actualitzada cada hora.",
+    "leadCity": "{city} va al capdavant de la calor senegalesa, amb {value} °C. La calor més ferotge es congria ben terra endins, sobre la sabana del Ferlo i la vall mitjana del riu Senegal, mentre que el fred corrent de Canàries manté la península del Cap Verd uns quants graus per sota. La taula sencera de {count} ciutats es reordena cada hora.",
+    "leadEmpty": "Al Senegal la calor es concentra ben terra endins, i aquesta pàgina mostra exactament on. Quan arribin les primeres lectures, ordenarà Matam, Podor, Linguère, Tambacounda i Kaolack de més calorosa a menys i les continuarà reordenant."
+  },
   "heatwave-serbia": {
     "title": "Onada de calor a Sèrbia — Temperatures en directe",
     "label": "Sèrbia",
@@ -911,6 +1087,14 @@
     "leadCity": "El kachchan, un vent càlid i sec que baixa de les terres altes centrals cap a les planes de l'est, pot enfilar una població d'allà per sobre de la resta de l'illa. Aquesta hora el líder és {city}, amb {value} °C, per davant de la zona seca del nord i de l'interior de Hambantota; {count} ciutats, ordenades de nou al començament de cada hora.",
     "leadEmpty": "Què va més calent avui, la península de Jaffna o les planes al voltant d'Anuradhapura? Quan arribin les primeres temperatures, aquest rànquing en directe col·locarà Jaffna, Anuradhapura, Vavuniya, Trincomalee i Hambantota per ordre, de la més calorosa cap avall."
   },
+  "heatwave-sudan": {
+    "title": "Onada de calor al Sudan — Rànquing de temperatures",
+    "label": "Sudan",
+    "metaTitle": "Calor al Sudan — temperatures en directe, les més altes",
+    "metaDesc": "Taula de temperatures en directe de les grans ciutats del Sudan, pensada per a les setmanes ferotges abans de les pluges d'estiu i reordenada cada hora.",
+    "leadCity": "{value} °C a {city}: cap temperatura més alta al Sudan en aquesta hora. La calor més castigadora s'aplega sobre el desert de Núbia i les planes de la Butana les setmanes abans que les pluges empenyin cap al nord, mentre que la costa del mar Roig canvia la calor seca per una humitat feixuga. El rànquing recull {count} ciutats i es refresca cada hora.",
+    "leadEmpty": "El nord desèrtic és avui més calorós que les planes de l'est? La taula s'omple tan bon punt arriben les observacions i situa Dongola, Atbara, Kassala, Wad Madani i El Obeid per ordre de temperatura."
+  },
   "heatwave-switzerland": {
     "title": "Onada de calor a Suïssa — Temperatures en directe",
     "label": "Suïssa",
@@ -919,6 +1103,14 @@
     "leadCity": "El punt més calorós de Suïssa en aquest moment és {city}, amb {value} °C. Del Ticino assolellat, al sud dels Alps, fins a les valls del Roine i del Rin, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor a Suïssa ara mateix, al Ticino al sud dels Alps o a la vall del Roine? Quan arribin les lectures, aquest rànquing en directe ordenarà Ginebra, Zuric, Basilea, Lugano i més per temperatura."
   },
+  "heatwave-syria": {
+    "title": "Onada de calor a Síria — Rànquing de temperatures",
+    "label": "Síria",
+    "metaTitle": "Calor a Síria — l'estepa contra l'aire de la costa",
+    "metaDesc": "Rànquing de temperatura en directe de Síria: on són els extrems del dia, de la vall de l'Eufrates i l'estepa de la Badiya als vessants més frescos de sobre la costa.",
+    "leadCity": "De les {count} ciutats sirianes d'aquesta llista, {city} ocupa el primer lloc amb {value} °C. Les terres baixes i seques de l'Eufrates i l'estepa oberta de la Badiya solen concentrar els extrems del dia, mentre que la serralada litoral es manté més suau, i aquí l'ordre canvia hora rere hora.",
+    "leadEmpty": "La calor de Síria es parteix a la serralada dels Alauites: aire marí a un costat, estepa a l'altre. No es pot ordenar res fins que arribin les primeres observacions; després, Damasc, Alep, Homs, Deir ez-Zor i Latakia s'ordenaran per temperatura."
+  },
   "heatwave-taiwan": {
     "title": "Calor extrema a Taiwan — Rànquing de ciutats en directe",
     "label": "Taiwan",
@@ -926,6 +1118,14 @@
     "metaDesc": "Rànquing de temperatures en directe de Taiwan, de la calor atrapada a la conca de Taipei als vents de föhn que baixen pel vessant de sotavent de la serralada Central.",
     "leadCity": "Amb {value} °C, {city} és la ciutat més calorosa de Taiwan aquesta hora. La calor s'instal·la a la conca de Taipei sense cap sortida, mentre que els vents de föhn que llisquen des de la serralada Central poden enfilar encara més la costa est, a l'entorn de Taitung; les {count} ciutats més càlides es reordenen hora rere hora.",
     "leadEmpty": "La calor de Taiwan culmina a la conca de Taipei o a la costa est arrecerada? Així que arribin les observacions, aquest rànquing en directe ordenarà Taipei, Nova Taipei, Taoyuan, Taitung i més per temperatura de l'aire."
+  },
+  "heatwave-tanzania": {
+    "title": "Onada de calor a Tanzània — Temperatures en directe",
+    "label": "Tanzània",
+    "metaTitle": "Les ciutats més caloroses de Tanzània ara mateix",
+    "metaDesc": "Rànquing de temperatura en directe de les ciutats més grans de Tanzània: on és més punyent la calor, de l'estepa Massai a les terres baixes del Rufiji, cada hora.",
+    "leadCity": "Enlloc de Tanzània no fa més calor que a {city} en aquest moment, amb {value} °C. De la humida costa suahili, on el monsó kaskazi reté la calor, fins a l'altiplà sec de Dodoma i Singida i la riba baixa del llac Tanganyika, aquest rànquing en directe segueix les {count} ciutats més caloroses del país hora rere hora.",
+    "leadEmpty": "La costa o l'altiplà central: on mossega més fort la calor de Tanzània? Quan arribin les primeres lectures, aquest rànquing ordenarà Dar es Salaam, Dodoma, Tabora, Kigoma i Mtwara per temperatura de l'aire."
   },
   "heatwave-thailand": {
     "title": "Onada de calor a Tailàndia — Temperatures en directe",
@@ -975,6 +1175,14 @@
     "leadCity": "{city} encapçala el rànquing de calor d'Ucraïna amb {value} °C. L'estepa meridional entre el baix Dnièper i el mar Negre és la primera a escalfar-se, i el sukhovei, el vent sec que bufa de les planes, encara pot fer pujar més les lectures; aquesta llista en directe recull les {count} ciutats més caloroses del país, reordenades cada hora.",
     "leadEmpty": "La calor d'Ucraïna s'instal·la a l'estepa del sud molt abans d'arribar als boscos del nord. Amb les primeres lectures, la llista de sota situarà Kherson, Mikolaiv, Odessa i Zaporíjia per ordre de temperatura."
   },
+  "heatwave-uruguay": {
+    "title": "Onada de calor a l'Uruguai — Rànquing de ciutats",
+    "label": "Uruguai",
+    "metaTitle": "Calor a l'Uruguai — les temperatures més altes, en directe",
+    "metaDesc": "Fet per a qui segueix la calor de l'estiu uruguaià: les principals ciutats del país ordenades per temperatura actual, amb un ordre nou cada hora.",
+    "leadCity": "Salto i Paysandú, al litoral del riu Uruguai, solen concentrar l'aire més calent de l'estiu austral, i en aquesta hora {city} va primera amb {value} °C. Allà la calor es manté fins que un pampero puja des del sud-oest. La llista arriba a {count} ciutats i es torna a fer cada hora.",
+    "leadEmpty": "A l'Uruguai l'estiu ocupa de desembre a febrer, i la calor s'aplega terra endins més que no pas a la costa. Tan bon punt arribin les primeres temperatures, Artigas, Rivera, Tacuarembó, Durazno i Montevideo sortiran llistades de més calorosa a menys."
+  },
   "heatwave-usa": {
     "title": "Onada de calor als EUA — Temperatures en directe",
     "label": "els EUA",
@@ -991,6 +1199,14 @@
     "leadCity": "De les {count} ciutats d'aquest rànquing, {city} és la més calorosa en aquest moment, amb l'aire a {value} °C. Entre les sorres del Kizilkum, el curs baix de l'Amudarià i la vall de Ferganà, envoltada de muntanyes, l'estiu continental i sec separa molt les lectures d'un extrem a l'altre del país. Cada lectura horària remena tota la llista.",
     "leadEmpty": "Sorra del Kizilkum, el curs baix de l'Amudarià a Nukus, la vall de Ferganà envoltada de muntanyes: quin d'aquests indrets va més calent en aquest moment? A partir de les primeres lectures, aquesta taula ordenarà Taixkent, Samarcanda, Bukharà, Namangan i Nukus, de més calorosa cap avall."
   },
+  "heatwave-venezuela": {
+    "title": "Onada de calor a Veneçuela — Rànquing de calor",
+    "label": "Veneçuela",
+    "metaTitle": "Calor a Veneçuela — on l'aire és més calent ara mateix",
+    "metaDesc": "Rànquing de temperatura en directe per a qui segueix la calor de l'estació seca a Veneçuela, ordenat de més calorosa a menys i actualitzat cada hora.",
+    "leadCity": "El primer lloc del rànquing de calor de Veneçuela és per a {city}, amb {value} °C. La calor s'embassa a la conca de Maracaibo, tancada per la serra de Perijá, i s'escampa cap a l'est pels Llanos en direcció a l'Orinoco. Aquest rànquing en directe recull les {count} ciutats més caloroses i es refresca cada hora.",
+    "leadEmpty": "L'estació seca de Veneçuela va de desembre a abril sota els vents alisis, i és llavors quan les terres baixes bullen més. Tan bon punt arribin les lectures, Maracaibo, Barquisimeto, Barinas, Maturín i Ciudad Guayana sortiran llistades de més calorosa a menys."
+  },
   "heatwave-vietnam": {
     "title": "Onada de calor al Vietnam — Temperatures en directe",
     "label": "Vietnam",
@@ -998,6 +1214,14 @@
     "metaDesc": "Rànquing de calor en directe del Vietnam: quines ciutats cremen més quan el gió Lào arriba a les províncies del centre-nord i al delta del riu Roig, un ordre nou cada hora.",
     "leadCity": "El gió Lào toca primer les províncies del centre-nord —un vent laosià que travessa els turons i hi deixa tota la pluja— i des d'allà la calor empeny cap al nord, fins al delta del riu Roig. {city} en pateix la pitjor part, amb {value} °C, i encapçala les {count} ciutats més caloroses del país, un ordre que canvia a cada lectura horària.",
     "leadEmpty": "El delta del riu Roig i la costa del centre-nord poques vegades arriben al màxim alhora. Tan bon punt arribin les primeres temperatures, aquest rànquing en directe ordenarà Hanoi, Hai Phong, Thanh Hoa, Vinh i més, amb la ciutat més calorosa al davant."
+  },
+  "heatwave-zambia": {
+    "title": "Onada de calor a Zàmbia — Rànquing de calor",
+    "label": "Zàmbia",
+    "metaTitle": "Calor a Zàmbia — on l'altiplà s'escalfa més",
+    "metaDesc": "Rànquing de temperatura en directe de Zàmbia: l'altiplà elevat contra les valls baixes del Zambeze i el Luangwa, amb cada gran ciutat reordenada cada hora.",
+    "leadCity": "Del fons de la vall del Luangwa fins a l'altiplà del Copperbelt, a Zàmbia l'altitud fa bona part de la feina d'ordenar, i en aquesta hora {city} va al davant amb {value} °C. La segueixen {count} ciutats, ordenades per la temperatura que es registra ara, amb la llista refeta cada hora.",
+    "leadEmpty": "L'octubre és el mes calorós de Zàmbia, la llarga acumulació abans que esclatin les pluges. Lusaka, Livingstone, Mongu, Chipata i Kasama quedaran ordenades de més calorosa a menys tan bon punt hi hagi lectures per treballar."
   },
   "heatwave-zimbabwe": {
     "title": "Onada de calor a Zimbàbue — Temperatures en directe",
@@ -1023,6 +1247,62 @@
     "leadCity": "La pluja més intensa del Brasil en aquest moment és a {city}, amb {value} mm en la finestra de previsió immediata. De la conca amazònica fins a la costa sud amarada per la pluja, aquest rànquing en directe recull les {count} ciutats més plujoses del país, actualitzat cada hora.",
     "leadEmpty": "On plou amb més força al Brasil ara mateix, a l'Amazònia o a la costa sud? Quan arribin les lectures, aquest rànquing en directe ordenarà Belém, Manaus, Rio de Janeiro, Blumenau i més per precipitació."
   },
+  "heavy-rain-cameroon": {
+    "title": "Xàfecs al Camerun — Rànquing de pluja en directe",
+    "label": "Camerun",
+    "metaTitle": "Pluja al Camerun — rànquing en directe de les ciutats",
+    "metaDesc": "Rànquing de pluja en directe del Camerun, que cobreix la franja forestal del sud, l'altiplà bamileke i el Sahel de l'Extrem Nord, a l'entorn de Maroua, cada hora.",
+    "leadCity": "La pluja s'acumula sobre {city} més de pressa que enlloc del Camerun, amb {value} mm previstos per a les pròximes dues hores. L'aire monsònic del golf de Guinea amuntega pluja contra el vessant marítim del mont Camerun, mentre que les tempestes segueixen l'altiplà de l'Adamaua i la vall del Benue. Les {count} ciutats d'aquí es reordenen cada hora.",
+    "leadEmpty": "On plou amb més força al Camerun en aquesta hora? Tan bon punt la previsió immediata tingui xifres, aquesta pàgina ordenarà Douala, Kribi, Bamenda, Yaoundé i Ngaoundéré pels mil·límetres que han de caure."
+  },
+  "heavy-rain-colombia": {
+    "title": "Pluja intensa a Colòmbia — Previsió immediata",
+    "label": "Colòmbia",
+    "metaTitle": "Pluja a Colòmbia — on descarrega amb més força ara",
+    "metaDesc": "La pluja a les ciutats més grans de Colòmbia, ordenades de més plujosa a menys per a les hores vinents: on cauen els xàfecs, amb actualitzacions cada hora.",
+    "leadCity": "La pluja més intensa de Colòmbia és ara mateix sobre {city}, on es preveuen {value} mm per a les pròximes dues hores. Entre el Chocó, on Quibdó figura entre els llocs habitats més plujosos de la Terra, i les valls de l'interior alimentades per les tempestes, aquest rànquing en directe llista les {count} ciutats més plujoses del país, actualitzat cada hora.",
+    "leadEmpty": "A Colòmbia hi ha dues estacions humides, una a cada pas de la zona de convergència intertropical. Aquest rànquing en directe ordenarà Quibdó, Buenaventura, Cali, Medellín i Villavicencio per la pluja que anuncia la previsió immediata."
+  },
+  "heavy-rain-costa-rica": {
+    "title": "Pluja intensa a Costa Rica — Rànquing en directe",
+    "label": "Costa Rica",
+    "metaTitle": "Pluja a Costa Rica — les ciutats més plujoses en directe",
+    "metaDesc": "La ciutat costa-riquenya que espera més pluja en les dues hores vinents encapçala aquesta llista, amb la resta del rànquing al darrere i un ordre nou cada hora.",
+    "leadCity": "{value} mm de pluja s'acosten a {city} abans de dues hores, la xifra més alta de Costa Rica. Les precipitacions més fortes cauen al Pacífic sud, al voltant de la península d'Osa i el Golfo Dulce, on un temporal pot aguantar dies, mentre que la Vall Central s'aixopluga a sotavent de Talamanca. La taula de {count} ciutats es reordena un cop cada hora.",
+    "leadEmpty": "Costa Rica encabeix dos règims de pluja en pocs centenars de quilòmetres de muntanyes, i per això San José, Alajuela, Heredia, Puntarenas i Pérez Zeledón poden acabar en gairebé qualsevol ordre. La taula comença quan comencen les dades."
+  },
+  "heavy-rain-ecuador": {
+    "title": "Pluja intensa a l'Equador — Previsió immediata",
+    "label": "Equador",
+    "metaTitle": "Pluja a l'Equador — les ciutats més plujoses ara mateix",
+    "metaDesc": "Rànquing de pluja en directe de l'Equador: quines ciutats reben els xàfecs més forts en aquest moment, de la plana del Guayas a l'Oriente, actualitzat cada hora.",
+    "leadCity": "{city} rep la pluja més intensa de l'Equador, amb {value} mm en la finestra de previsió immediata. La plana costanera té els mesos humits a banda i banda del cap d'any, mentre que el vessant amazònic de l'Oriente es manté humit tot l'any, de manera que els dos flancs poques vegades s'amaren alhora. Les {count} ciutats més plujoses es reordenen cada hora.",
+    "leadEmpty": "Costa o Amazònia: on plou amb més força? Quan s'ompli la previsió immediata, aquesta pàgina ordenarà Guayaquil, Esmeraldas, Santo Domingo, Machala, Nueva Loja i més ciutats per la pluja que s'espera tot seguit."
+  },
+  "heavy-rain-ethiopia": {
+    "title": "Pluja intensa a Etiòpia — Previsió immediata",
+    "label": "Etiòpia",
+    "metaTitle": "Pluja a Etiòpia — els xàfecs del kiremt, ciutat a ciutat",
+    "metaDesc": "La pluja d'Etiòpia en una llista en directe: quines ciutats reben els xàfecs més forts de les pròximes hores, tant a les terres altes com a les baixes, cada hora.",
+    "leadCity": "Les grans pluges carreguen amb més força sobre {city} en aquesta hora, amb {value} mm en la finestra de previsió immediata. El kiremt de juny a setembre fa la major part de la feina: acumula núvols contra els monts Choke i la gorja del Nil Blau abans d'abocar-se cap als llacs de la Vall del Rift. La llista de {count} ciutats es refà cada hora.",
+    "leadEmpty": "Els xàfecs més forts d'Etiòpia cauen a la conca del llac Tana o més al sud, vall avall? Quan s'actualitzi la previsió immediata, aquest rànquing ordenarà Addis Abeba, Bahir Dar, Gondar, Jimma i Hawassa per precipitació."
+  },
+  "heavy-rain-guatemala": {
+    "title": "Pluja intensa a Guatemala — Rànquing de precipitació",
+    "label": "Guatemala",
+    "metaTitle": "Pluja a Guatemala — les hores vinents, ordenades",
+    "metaDesc": "Per a qui ha de sortir aviat: les ciutats guatemalenques ordenades per la pluja que preveu el model immediat, la més plujosa al capdamunt i reordenades cada hora.",
+    "leadCity": "La previsió immediata posa {value} mm damunt de {city}, més que enlloc de Guatemala. De maig a octubre l'estació humida carrega el piemont del Pacífic per damunt d'Escuintla i el vessant caribeny del darrere d'Izabal, mentre que les tempestes de tarda s'amunteguen al llarg de la Sierra Madre. {count} ciutats, amb el rànquing refet cada hora.",
+    "leadEmpty": "Les pluges de Guatemala van de maig a octubre, amb una pausa a mitja temporada per la canícula. Quan s'ompli la previsió immediata, Ciutat de Guatemala, Mixco, Quetzaltenango, Cobán i Puerto Barrios quedaran ordenades pels mil·límetres esperats."
+  },
+  "heavy-rain-honduras": {
+    "title": "Pluja intensa a Hondures — Rànquing de precipitació",
+    "label": "Hondures",
+    "metaTitle": "Pluja a Hondures — rànquing de les ciutats més plujoses",
+    "metaDesc": "Hondures ciutat a ciutat a cada nova previsió immediata: quins llocs s'amaren, quins es mantenen secs i per quant, amb una reordenació cada hora.",
+    "leadCity": "El xàfec més fort que anuncia la previsió immediata a Hondures és per a {city}, on han de caure {value} mm en menys de dues hores. La pluja es queda al vessant caribeny —la vall de Sula que el Mitch va inundar el 1998 i la vall de l'Aguán, al darrere—, on els nortes d'hivern la mantenen molt després que el novembre tanqui la temporada d'huracans. {count} ciutats que canvien de lloc d'hora en hora.",
+    "leadEmpty": "Roatán i les illes de la Badia recullen la mateixa humitat caribenya que la costa continental, mentre que Tegucigalpa seu ben amunt, en una conca de muntanya. Les primeres xifres ordenaran San Pedro Sula, La Ceiba, El Progreso, Choluteca i la capital per precipitació."
+  },
   "heavy-rain-india": {
     "title": "Pluja intensa a l'Índia — Seguiment en directe",
     "label": "Índia",
@@ -1047,6 +1327,14 @@
     "leadCity": "La pluja més intensa del Japó en aquest moment és a {city}, amb {value} mm en la finestra de previsió immediata. A mesura que el front de pluja baiu i els tifons de pas amaren l'arxipèlag, aquest rànquing en directe recull les {count} ciutats més plujoses del país, actualitzat cada hora.",
     "leadEmpty": "On plou amb més força al Japó ara mateix, a Kyushu o a la costa del Pacífic? Quan arribin les lectures, aquest rànquing en directe ordenarà Tòquio, Osaka, Fukuoka, Kagoshima i més per precipitació."
   },
+  "heavy-rain-kenya": {
+    "title": "Pluja intensa a Kenya — Rànquing de precipitació",
+    "label": "Kenya",
+    "metaTitle": "Pluja intensa a Kenya — les ciutats més plujoses ara",
+    "metaDesc": "Vegeu quines ciutats de Kenya rebran pluja en les pròximes hores, dels xàfecs de les terres altes als ruixats de la franja costanera, reordenat cada hora.",
+    "leadCity": "A Kenya, la pluja descarrega ara amb més força sobre {city}, amb {value} mm previstos en la finestra de previsió immediata. Tant si hi treballen les pluges llargues de març a maig com les curtes d'octubre a desembre, aquí hi ha {count} ciutats ordenades, del peu del mont Kenya fins a l'oceà Índic, i l'ordre es refà cada hora.",
+    "leadEmpty": "Quina ciutat kenyana està sota el xàfec més fort, la de la riba del llac, a l'oest, o la dels vessants de sota la serralada d'Aberdare? Quan arribi la previsió immediata, aquest rànquing ordenarà Nairobi, Kisumu, Eldoret, Nakuru i Mombasa per precipitació."
+  },
   "heavy-rain-malaysia": {
     "title": "Pluja intensa a Malàisia — Rànquing de precipitació en directe",
     "label": "Malàisia",
@@ -1054,6 +1342,30 @@
     "metaDesc": "Rànquing de pluja en directe de Malàisia, per a qui segueix els xàfecs del tengkujuh a la costa est o les tempestes de tarda sobre Sarawak, reordenat cada hora.",
     "leadCity": "Enlloc de Malàisia no plou ara mateix tant com a {city}, amb {value} mm previstos en la finestra de previsió immediata. De la costa de Kelantan, sota el monsó del nord-est, fins als pobles fluvials de Sarawak, aquest rànquing en directe ordena les {count} ciutats més plujoses del país, actualitzat cada hora.",
     "leadEmpty": "Quina banda del país rep la pluja en aquest moment, la costa est amarada pel tengkujuh o l'altra riba del mar de la Xina Meridional? Així que arribin les lectures, aquest rànquing ordenarà Kuantan, Kota Bharu, Kuching, Sandakan i més per precipitació."
+  },
+  "heavy-rain-mozambique": {
+    "title": "Pluja a Moçambic — Previsió immediata en directe",
+    "label": "Moçambic",
+    "metaTitle": "Pluja a Moçambic — previsió en directe per a les ciutats",
+    "metaDesc": "Previsió immediata de pluja per a les ciutats més grans de Moçambic, seguint les tempestes del Rovuma, al nord, fins a la vall del Save, al sud, cada hora.",
+    "leadCity": "A Moçambic, el xàfec més fort cau ara sobre {city}, amb {value} mm previstos en la finestra de previsió immediata. La pluja arriba a la costa des del canal de Moçambic, on la temporada de ciclons va aproximadament de novembre a abril, i després s'endinsa pel delta del Zambeze i la plana del Púngoè. Hi ha {count} ciutats ordenades, amb un ordre nou cada hora.",
+    "leadEmpty": "Quanta pluja s'acosta a la costa del canal de Moçambic en les pròximes dues hores? Quan la previsió immediata s'ompli, aquesta pàgina en directe ordenarà Beira, Quelimane, Nacala, Pemba i Inhambane per precipitació esperada."
+  },
+  "heavy-rain-nigeria": {
+    "title": "Pluja intensa a Nigèria — Rànquing de precipitació",
+    "label": "Nigèria",
+    "metaTitle": "Pluja intensa a Nigèria — on descarrega amb més força",
+    "metaDesc": "Rànquing de precipitació immediata de Nigèria: les ciutats que esperen més pluja en les pròximes hores durant els mesos del monsó, actualitzat cada hora.",
+    "leadCity": "En les pròximes dues hores, la pluja més intensa de Nigèria s'espera a {city}, amb {value} mm. La humitat que entra des de la badia de Bonny manté el delta del Níger i la conca del riu Cross com les zones més plujoses durant els mesos del monsó. Aquest rànquing en directe ordena {count} ciutats per la pluja que encara ha de caure i s'actualitza cada hora.",
+    "leadEmpty": "La pluja més forta de Nigèria de les pròximes hores pot caure tant als estuaris del litoral com a l'altiplà de Mambilla. Quan es refresqui la previsió immediata, aquest rànquing llistarà Port Harcourt, Warri, Calabar i Uyo per precipitació esperada."
+  },
+  "heavy-rain-panama": {
+    "title": "Pluja intensa a Panamà — Seguiment en directe",
+    "label": "Panamà",
+    "metaTitle": "Pluja a Panamà — on cauen ara els xàfecs més forts",
+    "metaDesc": "Una mirada de curt abast a quines ciutats panamenyes reben la pluja més forta en les hores vinents, no pas una imatge estacional, amb l'ordre revisat cada hora.",
+    "leadCity": "La lectura més plujosa del quadre de Panamà és la de {city}, amb {value} mm en les dues hores que cobreix la previsió immediata. La pluja a la conca del Chagres fa més que mullar els carrers: omple el llac Gatun, i les rescloses del Canal funcionen amb aquesta aigua. L'estació humida va de maig a mitjan desembre. {count} ciutats, i l'ordre canvia amb l'hora.",
+    "leadEmpty": "El costat caribeny de Panamà gairebé no coneix l'estació seca, mentre que les planes del Pacífic en tenen una de ben marcada a partir de gener. Colón, Changuinola, David, Santiago i La Chorrera ocuparan el seu lloc al rànquing quan arribin els primers mil·límetres."
   },
   "heavy-rain-philippines": {
     "title": "Pluja intensa a les Filipines — Seguiment en directe",
@@ -1086,6 +1398,22 @@
     "metaDesc": "Previsió immediata de pluja per a les ciutats més grans de Taiwan, que segueix les pluges de les prunes, els tifons d'estiu i el monsó del nord-est, refeta cada hora.",
     "leadCity": "La pluja més forta de Taiwan cau sobre {city}, amb {value} mm previstos en la finestra de previsió immediata. Tant si ve de les pluges de les prunes de principi d'estiu, d'un tifó de pas o del monsó del nord-est que encalla el núvol contra els turons del darrere de la plana de Lanyang, les {count} ciutats més plujoses s'actualitzen cada hora.",
     "leadEmpty": "Keelung i la plana de Lanyang reben el temps més humit de l'illa més sovint que enlloc. Quan arribin les dades de previsió immediata, aquest tauler ordenarà Keelung, Yilan, Hualien, Pingtung i més segons la pluja prevista."
+  },
+  "heavy-rain-tanzania": {
+    "title": "Pluja intensa a Tanzània — Rànquing en directe",
+    "label": "Tanzània",
+    "metaTitle": "Pluges vuli i masika a Tanzània — previsió cada hora",
+    "metaDesc": "Previsió immediata de pluja a Tanzània: quines grans ciutats esperen les precipitacions més fortes, en les pluges curtes vuli o al ple de l'estació humida, cada hora.",
+    "leadCity": "En aquesta hora, {city} obre la taula de pluja de Tanzània amb {value} mm previstos per a les pròximes dues hores. Les tempestes es formen sobre la conca del llac Victòria durant les pluges masika, s'enganxen als monts Uluguru i es tornen a aplegar a les Terres Altes del Sud; hi ha {count} ciutats llistades i l'ordre es refà cada hora.",
+    "leadEmpty": "A quina ciutat de Tanzània caurà el xàfec més fort? Tan bon punt la previsió immediata tingui xifres, aquesta pàgina ordenarà Mwanza, Bukoba, Morogoro, Mbeya i Arusha per la pluja prevista per a les pròximes dues hores."
+  },
+  "heavy-rain-uganda": {
+    "title": "Pluja intensa a Uganda — Seguiment en directe",
+    "label": "Uganda",
+    "metaTitle": "Pluja a Uganda — les ciutats més plujoses vora el llac",
+    "metaDesc": "Rànquing de pluja a Uganda en les dues estacions humides, de març a maig i de setembre a novembre: quines ciutats són sota la tempesta, amb un ordre nou cada hora.",
+    "leadCity": "Les tempestes nocturnes del llac Victòria toquen terra passada l'alba i, en aquesta hora, situen {city} al capdavant de la llista de pluja d'Uganda amb {value} mm en la finestra de previsió immediata. Els flancs del Rwenzori i el mont Elgon escorren ruixats propis durant totes dues estacions plujoses, i les {count} ciutats d'aquí s'actualitzen un cop cada hora.",
+    "leadEmpty": "La pluja d'Uganda arriba en dues estacions, aproximadament de març a maig i de setembre a novembre, mentre que el nord de Karamoja s'asseca a partir de desembre. Els primers valors de la previsió immediata posaran Kampala, Entebbe, Jinja, Mbale i Gulu en ordre de precipitació."
   },
   "heavy-rain-uk": {
     "title": "Pluja intensa al Regne Unit — Seguiment en directe",
@@ -1126,6 +1454,14 @@
     "metaDesc": "Rànquing de xafogor en directe del Japó: on l'aire se sent més opressiu ara mateix, segons el punt de rosada, actualitzat cada hora.",
     "leadCity": "El lloc més xafogós del Japó ara mateix és {city}, amb un punt de rosada de {value} °C. Durant l'enganxós estiu japonès, aquest rànquing en directe recull les {count} ciutats on l'aire és més opressiu, actualitzat cada hora.",
     "leadEmpty": "On fa més xafogor al Japó ara mateix, a la plana de Kanto o a l'oest? Quan arribin les lectures, aquest rànquing en directe ordenarà Tòquio, Osaka, Nagoya, Fukuoka i més per punt de rosada."
+  },
+  "mugginess-panama": {
+    "title": "Xafogor a Panamà — Rànquing de punt de rosada",
+    "label": "Panamà",
+    "metaTitle": "Punt de rosada a Panamà — on l'aire és més feixuc",
+    "metaDesc": "Rànquing de punt de rosada en directe de Panamà: on l'aire es nota més opressiu ara mateix, de la costa del golf de Panamà a les terres baixes d'Azuero, cada hora.",
+    "leadCity": "L'aire de Panamà és més feixuc a {city}, amb un punt de rosada de {value} °C. El punt de rosada mesura la humitat que l'aire conté realment —aquella sensació enganxosa que la humitat relativa amaga— i només afluixa quan els alisis de l'estació seca escombren l'Arco Seco. Aquest rànquing recull les {count} ciutats més xafogoses, actualitzat cada hora.",
+    "leadEmpty": "Quina costa es nota més feixuga, la vora del golf de Panamà o les terres baixes més seques d'Azuero? Tan bon punt arribin les lectures, aquest rànquing ordenarà Ciutat de Panamà, Chitré, Las Tablas, Aguadulce i Penonomé per punt de rosada."
   },
   "mugginess-singapore": {
     "title": "Xafogor a Singapur — Punt de rosada en directe",
@@ -1254,6 +1590,14 @@
     "metaDesc": "Rànquing de temperatura del mar en directe d'Itàlia: on l'aigua de bany és més càlida ara mateix, de l'Adriàtic a Sicília i Sardenya, actualitzat cada hora.",
     "leadCity": "L'aigua de bany més càlida d'Itàlia ara mateix és a {city}, a {value}°C. De l'Adriàtic a les costes de Sicília i Sardenya, aquest rànquing en directe recull els {count} punts costaners amb el mar més càlid, actualitzat cada hora.",
     "leadEmpty": "On és més càlid el mar d'Itàlia ara mateix, a l'Adriàtic o al voltant de les illes? Quan arribin les lectures, aquest rànquing en directe ordenarà Nàpols, Palerm, Bari, Càller i més per temperatura del mar."
+  },
+  "sea-temperature-lebanon": {
+    "title": "Temperatura del mar al Líban — Rànquing en directe",
+    "label": "Líban",
+    "metaTitle": "Temperatura del mar al Líban — l'aigua més càlida avui",
+    "metaDesc": "Temperatures de l'aigua de bany al litoral mediterrani del Líban, ordenades de més càlida a menys per als banyistes de Trípoli fins a Tir, actualitzades cada hora.",
+    "leadCity": "L'aigua de bany més càlida del Líban és davant de {city}, a {value} °C. Aquesta és la conca llevantina, l'extrem oriental de la Mediterrània, on el mar s'escalfa a poc a poc durant la primavera i després conserva aquesta escalfor ben entrada la tardor. Temperatura de la superfície del mar de {count} punts costaners, amb un ordre nou cada hora.",
+    "leadEmpty": "Les condicions per al bany canvien al llarg de la carretera de la costa, de nord a sud. Quan arribin les lectures de la superfície del mar, aquesta pàgina ordenarà Batroun, Biblos, Jounieh, Damour i Sidó per temperatura de l'aigua, de més càlida a menys, amb comprovació cada hora."
   },
   "sea-temperature-spain": {
     "title": "Temperatura del mar a Espanya — Rànquing en directe",
@@ -1391,6 +1735,14 @@
     "leadCity": "Ordenades per velocitat del vent, les {count} ciutats de Bèlgica comencen amb {city}, a {value} km/h. Els cops més durs arriben amb les depressions que baixen pel sud del mar del Nord; el vent es fica llavors terra endins pel curs de l'Escalda, i l'altiplà pelat dels Alts Fagnes no té res que el freni. Cada hora la llista es torna a construir.",
     "leadEmpty": "Aquest rànquing espera les primeres mesures de vent. Quan arribin, Ostende, Bruges, Gant i Brussel·les ocuparan el seu lloc per velocitat, amb la costa exposada del mar del Nord normalment per davant de l'interior arrecerat."
   },
+  "storm-cuba": {
+    "title": "Temporals a Cuba — Seguiment del vent en directe",
+    "label": "Cuba",
+    "metaTitle": "Temporals a Cuba — velocitat del vent, ciutat a ciutat",
+    "metaDesc": "Velocitat del vent actual a cada gran ciutat cubana, de més forta a menys, dels cayos del nord al pas dels Vents, amb el rànquing refet cada hora.",
+    "leadCity": "Totes les xifres d'aquí són velocitats de vent mesurades, no pas avisos: {city} va al davant amb {value} km/h. En una illa llarga i estreta, totes dues costes noten els alisis de l'est, tot i que la Sierra Maestra arrecera el litoral del sud-est mentre que el cap de San Antonio queda obert al golf de Mèxic. Les {count} ciutats amb més vent es reordenen un cop cada hora.",
+    "leadEmpty": "De juny a novembre són els tròpics els que mouen el vent de Cuba; a l'hivern, els nortes, els fronts freds que arriben del nord-oest. A mesura que entrin lectures, aquest quadre en directe ordenarà Santiago de Cuba, Pinar del Río, Cienfuegos i Matanzas per velocitat del vent."
+  },
   "storm-czechia": {
     "title": "Temporals a Txèquia — Rànquing de vent en directe",
     "label": "Txèquia",
@@ -1398,6 +1750,14 @@
     "metaDesc": "Rànquing de vent en directe de Txèquia: les depressions atlàntiques entren per la Šumava i les carenes dels Krkonoše, i les velocitats urbanes es recalculen cada hora.",
     "leadCity": "En aquest moment la ventada més forta de Txèquia es registra a {city}: {value} km/h. El terreny exposat és el primer a notar-la: la vora de les Muntanyes Metal·líferes sobre la conca del nord de Bohèmia, les crestes dels Jeseníky i les planes obertes que hi ha entremig. Aquestes són les {count} ciutats més ventoses; l'ordre canvia a cada actualització horària.",
     "leadEmpty": "Les velocitats del vent encara no han arribat. Quan ho facin, Praga, Plzeň, Ústí nad Labem, Liberec i Hradec Králové s'ordenaran del vent més fort cap avall, amb les poblacions de carena normalment ben amunt de la llista."
+  },
+  "storm-dominican-republic": {
+    "title": "Temporals a la República Dominicana — Vent en directe",
+    "label": "República Dominicana",
+    "metaTitle": "Vent a la República Dominicana — on bufa més fort",
+    "metaDesc": "Rànquing de vent en directe de la República Dominicana: una lectura clara de la força amb què bufa a cada ciutat, de més ventosa a menys i refet cada hora.",
+    "leadCity": "Ara mateix la ciutat amb més vent de la República Dominicana és {city}, amb {value} km/h. La temporada d'huracans va de juny a novembre i, a l'hivern, els fronts freds arriben a la costa nord, mentre que la serralada Central trenca el flux a l'interior. Les {count} ciutats amb més vent apareixen a sota, amb un ordre nou cada hora.",
+    "leadEmpty": "El vent de la República Dominicana ve sobretot de l'est, de l'Atlàntic, a banda i banda de la península de Samaná. Quan arribin les mesures, aquesta pàgina situarà Santo Domingo, Puerto Plata, La Romana i Higüey per ordre de velocitat del vent."
   },
   "storm-france": {
     "title": "Temporals a França — Vent i pluja en directe",
@@ -1446,6 +1806,14 @@
     "metaDesc": "Rànquing de vent en directe d'Itàlia: les ciutats amb més vent de la costa lígur al sud, mentre bufen la tramuntana i el llebeig, actualitzat cada hora.",
     "leadCity": "El lloc amb més vent d'Itàlia ara mateix és {city}, amb {value} km/h. Mentre la tramuntana i el llebeig escombren de la costa lígur al sud, aquest rànquing en directe recull les {count} ciutats amb més vent del país, actualitzat cada hora.",
     "leadEmpty": "Fins a quin punt és tempestuosa Itàlia ara mateix, a la costa nord-oest o al sud? Quan arribin les lectures, aquest rànquing en directe ordenarà Gènova, Trieste, Càller, Bari i més per velocitat del vent."
+  },
+  "storm-jamaica": {
+    "title": "Vents forts a Jamaica — Rànquing en directe",
+    "label": "Jamaica",
+    "metaTitle": "Vent a Jamaica — les ciutats més ventoses, hora a hora",
+    "metaDesc": "Una mirada en directe a on bufa més fort a Jamaica: els alisis del nord-est, els tròpics d'estiu i els fronts d'hivern, ciutat a ciutat i actualitzat cada hora.",
+    "leadCity": "Al capdamunt del rànquing de vent de Jamaica hi ha {city}, on l'aire es mou a {value} km/h. Els alisis del nord-est arriben primer a les Blue Mountains i baixen cap a les planes més seques del sud; entre juny i novembre els tròpics hi afegeixen temps propi. L'ordre del vent a les {count} ciutats es remena hora rere hora.",
+    "leadEmpty": "Les brises de Jamaica tenen nom propi: la Doctor Breeze, que ve del mar de dia, i la Undertaker's Breeze, que baixa dels turons de nit. Quan arribin les lectures, aquesta llista en directe posarà Kingston, Montego Bay, Spanish Town, Portmore i Mandeville per ordre de vent."
   },
   "storm-japan": {
     "title": "Temporals i tifons al Japó — Vent i pluja en directe",
@@ -1567,6 +1935,14 @@
     "leadCity": "Ara mateix, l'UV més intens d'Austràlia és a {city}, amb un UV {value}. Sota el sol implacable d'Austràlia, del nord tropical a l'interior, aquest rànquing en directe recull les {count} ciutats amb l'UV més alt, actualitzat cada hora.",
     "leadEmpty": "On és més intens l'UV a Austràlia ara mateix, al nord tropical o a l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Darwin, Brisbane, Perth, Alice Springs i més per índex UV."
   },
+  "uv-index-bolivia": {
+    "title": "UV d'altitud a Bolívia — Rànquing en directe",
+    "label": "Bolívia",
+    "metaTitle": "Índex UV a Bolívia — el sol d'altitud, en directe",
+    "metaDesc": "Quines ciutats bolivianes queden sota el sol més dur en aquest moment, i quant més alt marca l'altiplà que no pas les terres baixes de l'est: revisat cada hora.",
+    "leadCity": "L'aire prim i sec de l'altiplà atura molta menys radiació ultraviolada que l'aire a nivell del mar, i {city} encapçala Bolívia amb un índex UV de {value}. El Alto i Potosí s'enfilen a prop dels 4.000 m —cada quilòmetre d'altitud treu aire que altrament l'absorbiria— i els salars la reflecteixen cap amunt. El rànquing arriba a {count} ciutats i es reescriu cada hora.",
+    "leadEmpty": "Pocs llocs habitats són tan alts com l'altiplà bolivià, i per damunt de la serralada Occidental encara hi queda menys aire per esmorteir el sol. El Alto, La Paz, Potosí, Sucre i Tarija ompliran aquesta pàgina tan bon punt comencin les lectures, amb el sol més ferotge al davant."
+  },
   "uv-index-chile": {
     "title": "Índex UV a Xile — Rànquing en directe",
     "label": "Xile",
@@ -1574,6 +1950,14 @@
     "metaDesc": "Rànquing d'UV en directe de Xile: on el sol és més intens ara mateix —entre els UV més alts de la Terra—, de l'Atacama cap al sud, actualitzat cada hora.",
     "leadCity": "L'UV més intens de Xile ara mateix és a {city}, amb UV {value}. Sota el sol intens dels Andes i l'Atacama —entre els UV més alts de la Terra—, aquest rànquing en directe recull els {count} llocs amb l'UV més alt, actualitzat cada hora.",
     "leadEmpty": "On és més intens l'UV de Xile ara mateix, a l'Atacama o a la vall central? Quan arribin les lectures, aquest rànquing en directe ordenarà Antofagasta, Santiago, La Serena, Arica i més per índex UV."
+  },
+  "uv-index-ecuador": {
+    "title": "Sol equatorial a l'Equador — Índex UV en directe",
+    "label": "Equador",
+    "metaTitle": "Índex UV a l'Equador — el sol més intens, ciutat a ciutat",
+    "metaDesc": "Rànquing d'UV en directe de l'Equador, on el sol del migdia queda gairebé vertical tot l'any i la serra andina s'alça per damunt de la boirina; nou ordre cada hora.",
+    "leadCity": "L'UV més alt de l'Equador és ara mateix a {city}, amb un índex UV de {value}. A l'equador el sol s'enfila gairebé a la vertical al migdia tots els mesos de l'any, i al corredor interandí, per damunt dels 2.500 m, queda poca atmosfera per filtrar-lo. Aquí hi ha les {count} lectures més altes, actualitzades cada hora.",
+    "leadEmpty": "Amb quina força treballa avui el sol sobre la serra andina? Tan bon punt arribin les lectures, aquesta pàgina en directe ordenarà Quito, Ambato, Riobamba, Cuenca, Loja i altres ciutats per índex UV, amb el més intens al capdamunt."
   },
   "uv-index-new-zealand": {
     "title": "Índex UV a Nova Zelanda — Rànquing en directe",
