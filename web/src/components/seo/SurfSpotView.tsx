@@ -29,6 +29,7 @@ import { localizedSurfBlurb } from "@/lib/seo/surfspot-blurbs";
 import { surfDescOverride } from "@/lib/seo/surf-desc-overrides";
 import { composeMetaDesc } from "@/lib/seo/meta-description";
 import { slugify } from "@/lib/slug";
+import { localizedSurfSpotName } from "@/lib/seo/surf-names-l10n";
 import { compass, fmtNum } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
 import { HoverTip } from "@/components/ui/chart-tooltip";
@@ -102,21 +103,24 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
 
   const breakLabel = p(`surfspot.break.${spot.break}`);
   const skillLabel = p(`surfspot.skill.${spot.skill}`);
+  // The self-exclusion matches on the ENGLISH name the pool is keyed by — not the display name.
   const nearby = nearbySurfSpots(spot.lat, spot.lon, 8, spot.name);
+  // Every visible rendering of the break goes through the native name; only slugs, lookups and the
+  // nearby self-exclusion keep the English spelling. See surf-names-l10n.ts.
+  const spotName = localizedSurfSpotName(slug, spot.name, lang);
   // Flagship breaks carry a hand-written lead instead of the generated blurb; everything else
-  // keeps the blurb. Break names are proper nouns, so the name goes in unlocalized.
-  // See surf-desc-overrides.ts.
-  const descOverride = surfDescOverride(slug, lang, spot.name);
+  // keeps the blurb. See surf-desc-overrides.ts.
+  const descOverride = surfDescOverride(slug, lang, spotName);
 
   // No sea state (sheltered / micro-scale break, or the marine grid missed it) → a friendly notice
   // plus the nearby list, rather than an empty page. The metadata gate noindexes this case.
   if (!data || !hasSurfData(data)) {
     return (
       <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
-        <SetPagePlace name={spot.name} countryCode={spot.countryCode} />
-        <SurfWaveHero eyebrow={p("surfspot.breadcrumb")} title={p("surfspot.h1", { spot: spot.name })} summary={p("surfspot.unavailable", { spot: spot.name })} dir={rtl ? "rtl" : "ltr"} />
+        <SetPagePlace name={spotName} countryCode={spot.countryCode} />
+        <SurfWaveHero eyebrow={p("surfspot.breadcrumb")} title={p("surfspot.h1", { spot: spotName })} summary={p("surfspot.unavailable", { spot: spotName })} dir={rtl ? "rtl" : "ltr"} />
         {nearby.length > 0 && (
-          <NearbySection spots={nearby} prefix={prefix} heading={p("surfspot.nearby")} />
+          <NearbySection spots={nearby} prefix={prefix} heading={p("surfspot.nearby")} lang={lang} />
         )}
       </div>
     );
@@ -128,7 +132,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
   const qLabel = s(`quality.${qTier}`);
 
   const summary = p("surfspot.summary", {
-    spot: spot.name,
+    spot: spotName,
     country,
     quality: qLabel.toLowerCase(),
     wave: mtr(cur.waveH),
@@ -155,26 +159,26 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
   const seasonLabel = arc ? `${monShort(arc.start)} – ${monShort(arc.end)}` : null;
 
   // Evergreen, per-break context: the swell-generating belt — see city-vertical-context.ts.
-  const sunContext = cityVerticalContext("surf", lang as never, { name: spot.name, lat: spot.lat, countryCode: spot.countryCode });
+  const sunContext = cityVerticalContext("surf", lang as never, { name: spotName, lat: spot.lat, countryCode: spot.countryCode });
 
   const updatedIso = new Date().toISOString();
 
   const faqs = [
-    { q: p("surfspot.faqQ1", { spot: spot.name }), a: p("surfspot.faqA1", { spot: spot.name, wave: mtr(cur.waveH), period: sec(cur.waveP), quality: qLabel.toLowerCase(), break: inlineBreak(spot, lang), skill: inlineSkill(spot, lang) }) },
-    { q: p("surfspot.faqQ2", { spot: spot.name }), a: p("surfspot.faqA2", { spot: spot.name, country, break: inlineBreak(spot, lang) }) },
-    { q: p("surfspot.faqQ3", { spot: spot.name }), a: p("surfspot.faqA3", { spot: spot.name }) },
+    { q: p("surfspot.faqQ1", { spot: spotName }), a: p("surfspot.faqA1", { spot: spotName, wave: mtr(cur.waveH), period: sec(cur.waveP), quality: qLabel.toLowerCase(), break: inlineBreak(spot, lang), skill: inlineSkill(spot, lang) }) },
+    { q: p("surfspot.faqQ2", { spot: spotName }), a: p("surfspot.faqA2", { spot: spotName, country, break: inlineBreak(spot, lang) }) },
+    { q: p("surfspot.faqQ3", { spot: spotName }), a: p("surfspot.faqA3", { spot: spotName }) },
   ];
 
   const ld = jsonLdScript([
     trailLd([
       { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
       { name: p("surfspot.breadcrumb"), url: `${prefix}/surf-spots` },
-      { name: spot.name, url: path },
+      { name: spotName, url: path },
     ]),
-    webPageLd({ path, name: p("surfspot.h1", { spot: spot.name }), description: p("surfspot.metaDesc", { spot: spot.name, country }), dateModified: updatedIso, inLanguage: bcp }),
+    webPageLd({ path, name: p("surfspot.h1", { spot: spotName }), description: p("surfspot.metaDesc", { spot: spotName, country }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
-      name: p("surfspot.metaTitle", { spot: spot.name }),
-      description: p("surfspot.metaDesc", { spot: spot.name, country }),
+      name: p("surfspot.metaTitle", { spot: spotName }),
+      description: p("surfspot.metaDesc", { spot: spotName, country }),
       path,
       variables: dsVars(lang, ["Wave height (m)", "Wave period (s)", "Swell height (m)", "Wind-wave height (m)", "Sea-surface temperature (°C)"]),
       dateModified: updatedIso,
@@ -199,7 +203,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
 
   return (
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
-      <SetPagePlace name={spot.name} countryCode={spot.countryCode} />
+      <SetPagePlace name={spotName} countryCode={spot.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
@@ -207,10 +211,10 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
         <span className="mx-1.5 opacity-40">/</span>
         <Link href={`${prefix}/surf-spots`} className="transition hover:text-ink">{p("surfspot.breadcrumb")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
-        <span className="text-ink-soft">{spot.name}</span>
+        <span className="text-ink-soft">{spotName}</span>
       </nav>
 
-      <SurfWaveHero eyebrow={p("surfspot.breadcrumb")} title={p("surfspot.h1", { spot: spot.name })} summary={summary} dir={rtl ? "rtl" : "ltr"} />
+      <SurfWaveHero eyebrow={p("surfspot.breadcrumb")} title={p("surfspot.h1", { spot: spotName })} summary={summary} dir={rtl ? "rtl" : "ltr"} />
 
       {/* Evergreen, per-break context: which belt of the global circulation makes the swell that
           reaches this coast. Latitude-derived, so it is exact and never changes. */}
@@ -454,7 +458,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
       )}
 
       {/* ── Nearby surf spots + hub cross-links ─────────────────────────────── */}
-      {nearby.length > 0 && <NearbySection spots={nearby} prefix={prefix} heading={p("surfspot.nearby")} />}
+      {nearby.length > 0 && <NearbySection spots={nearby} prefix={prefix} heading={p("surfspot.nearby")} lang={lang} />}
 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{p("surfspot.moreLinks")}</h2>
@@ -478,14 +482,14 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
 }
 
 /** Curated "surf spots nearby" chip list. */
-function NearbySection({ spots, prefix, heading }: { spots: SurfSpot[]; prefix: string; heading: string }) {
+function NearbySection({ spots, prefix, heading, lang }: { spots: SurfSpot[]; prefix: string; heading: string; lang: PageLang }) {
   return (
     <section className="rounded-3xl glass p-5">
       <h2 className="text-sm font-semibold text-ink">{heading}</h2>
       <div className="mt-3 flex flex-wrap gap-2">
         {spots.map((sp) => (
           <Link key={sp.name} href={`${prefix}/surf-spots/${slugify(sp.name)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
-            {sp.name}
+            {localizedSurfSpotName(slugify(sp.name), sp.name, lang)}
           </Link>
         ))}
       </div>
@@ -501,14 +505,14 @@ export async function surfSpotMetadata(slug: string, lang: PageLang) {
   const spot = resolveSurfSpot(slug);
   if (!spot) return { title: "Surf spot not found" };
   const country = localizedCountry(spot.countryCode, lang, countryName(spot.countryCode));
-  const title = ps(lang, "surfspot.metaTitle", { spot: spot.name });
+  const spotName = localizedSurfSpotName(slug, spot.name, lang);
+  const title = ps(lang, "surfspot.metaTitle", { spot: spotName });
   // The template alone was one sentence shared by all 308 breaks, with only the spot and the
   // country swapped. Same precedence as the body's "About the break" lead: the hand-written
   // sentence where one exists, otherwise the break's own hook — so every break opens on its own
   // words, not just the flagships.
-  // Break names stay unlocalized here for the same reason as in the body — they are proper nouns.
-  const baseDesc = ps(lang, "surfspot.metaDesc", { spot: spot.name, country });
-  const lead = surfDescOverride(slug, lang, spot.name) ?? localizedSurfBlurb(spot.blurb, lang);
+  const baseDesc = ps(lang, "surfspot.metaDesc", { spot: spotName, country });
+  const lead = surfDescOverride(slug, lang, spotName) ?? localizedSurfBlurb(spot.blurb, lang);
   const description = composeMetaDesc(lead, baseDesc);
   const data = await getSurfCached(spot.lat, spot.lon);
   const noindex = !data || !hasSurfData(data);
@@ -517,7 +521,7 @@ export async function surfSpotMetadata(slug: string, lang: PageLang) {
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const images = [
     {
-      url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("Surf")}&title=${encodeURIComponent(spot.name)}&subtitle=${encodeURIComponent(country)}&k=surfspot`,
+      url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("Surf")}&title=${encodeURIComponent(spotName)}&subtitle=${encodeURIComponent(country)}&k=surfspot`,
       width: 1200,
       height: 630,
       alt: title,

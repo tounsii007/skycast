@@ -16,6 +16,7 @@ import { isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { localizedCountry } from "@/lib/place-i18n";
 import type { SurfSeed } from "@/lib/seo/surf-region";
 import type { RelatedHubs } from "@/lib/seo/region-related";
+import { localizedSurfSpotName } from "@/lib/seo/surf-names-l10n";
 
 const HUB_PATH = "/surf-spots";
 
@@ -52,7 +53,7 @@ export function SurfRegionHub({
     hubUrl: `${prefix}${HUB_PATH}`,
     regionName,
     listName: p("surfspot.regionH1", { region: regionName }),
-    items: spots.map((s) => ({ name: s.name, url: `${prefix}${HUB_PATH}/${s.slug}` })),
+    items: spots.map((s) => ({ name: localizedSurfSpotName(s.slug, s.name, lang), url: `${prefix}${HUB_PATH}/${s.slug}` })),
     faqs,
   });
 

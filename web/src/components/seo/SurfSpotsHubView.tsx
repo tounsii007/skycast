@@ -17,6 +17,7 @@ import { webPageLd, itemListLd, trailLd, faqLd, jsonLdScript } from "@/lib/seo/j
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { OG_LOCALE, isRtlLang, localizedHreflang, type PageLang } from "@/lib/seo/i18n-seo";
 import { hasSurfSpotLocale } from "@/lib/seo/surfspot-i18n";
+import { localizedSurfSpotName } from "@/lib/seo/surf-names-l10n";
 
 const HUB_PATH = "/surf-spots";
 
@@ -52,7 +53,7 @@ export function SurfSpotsHubView({ lang }: { lang: PageLang }) {
     webPageLd({ path: `${prefix}${HUB_PATH}`, name: p("surfspot.hubH1"), description: p("surfspot.hubMetaDesc") }),
     itemListLd(
       p("surfspot.hubH1"),
-      SURF_SPOTS.map((s) => ({ name: s.name, url: `${prefix}${HUB_PATH}/${slugify(s.name)}` })),
+      SURF_SPOTS.map((s) => ({ name: localizedSurfSpotName(slugify(s.name), s.name, lang), url: `${prefix}${HUB_PATH}/${slugify(s.name)}` })),
       SITE_URL,
     ),
     faqLd(faqs),
