@@ -18,6 +18,7 @@ import { ACCENTS, tint } from "@/lib/colors";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
 import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
@@ -127,7 +128,7 @@ export async function ForecastConfidence({ city, lang, slug }: { city: City; lan
       name: p("metaTitle", { city: cityLabel }),
       description: p("metaDesc", { city: cityName, country }),
       path,
-      variables: ["Median daily high (°C)", "Temperature spread p10–p90 (°C)", "Rain probability (%)", "Confidence level"],
+      variables: dsVars(lang, ["Median daily high (°C)", "Temperature spread p10–p90 (°C)", "Rain probability (%)", "Confidence level"]),
       dateModified: updatedIso,
       inLanguage: bcp,
     }),

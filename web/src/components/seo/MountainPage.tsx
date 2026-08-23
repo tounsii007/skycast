@@ -18,6 +18,7 @@ import { ACCENTS, tint } from "@/lib/colors";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { ScrubOverlay } from "@/components/ui/ScrubOverlay";
 import { trailLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -229,7 +230,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
       name: p("metaTitle", { mountain: displayName }),
       description: p("metaDesc", { mountain: displayName, country, height: `${mt.summitM} m` }),
       path,
-      variables: ["Summit temperature (°C)", "Summit wind (km/h)", "Freezing-level height (m)", "Snow line (m)", "Hiking score", "Hazard index"],
+      variables: dsVars(lang, ["Summit temperature (°C)", "Summit wind (km/h)", "Freezing-level height (m)", "Snow line (m)", "Hiking score", "Hazard index"]),
       dateModified: updatedIso,
       inLanguage: bcp,
     }),

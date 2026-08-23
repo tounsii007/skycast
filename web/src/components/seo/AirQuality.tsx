@@ -20,6 +20,7 @@ import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
 import { AIR_WORLD_POOL, spreadPool } from "@/lib/air-city-pool";
 import { aqiBand, fmtNum } from "@/lib/units";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
@@ -159,7 +160,7 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
       path: `${prefix}/air-quality/${slug.join("/")}`,
       temporalCoverage: `${new Date(Date.parse(updatedIso) - 864e5).toISOString()}/${updatedIso}`,
       spatialPlace: `${cityName}, ${country}`,
-      variables: ["European Air Quality Index (EAQI)", "PM2.5 (µg/m³)", "PM10 (µg/m³)", "Nitrogen dioxide NO₂ (µg/m³)", "Ozone O₃ (µg/m³)", "Sulphur dioxide SO₂ (µg/m³)"],
+      variables: dsVars(lang, ["European Air Quality Index (EAQI)", "PM2.5 (µg/m³)", "PM10 (µg/m³)", "Nitrogen dioxide NO₂ (µg/m³)", "Ozone O₃ (µg/m³)", "Sulphur dioxide SO₂ (µg/m³)"]),
       dateModified: updatedIso,
       inLanguage: BCP47[lang],
     }),

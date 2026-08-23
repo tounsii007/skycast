@@ -12,6 +12,7 @@ import { localizedHreflang, selfHreflang, BCP47 } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityDataRobotsLang } from "@/lib/seo/robots";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { dsVars } from "@/lib/seo/dataset-variables";
 import { BASELINE_PERIOD, FUTURE_PERIOD } from "@/lib/climate-change-projection";
 import { getClimateDict, hasClimateLocale, fmt } from "@/lib/seo/climate-change-i18n";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
@@ -110,7 +111,7 @@ export function projectionLd(seg: SubSeg, city: City, h1: string, description: s
       path,
       temporalCoverage: `${BASELINE_PERIOD.startYear}/${FUTURE_PERIOD.endYear}`,
       spatialPlace: `${localizedCity(city.name, lang)}, ${localizedCountry(city.countryCode, lang, country)}`,
-      variables,
+      variables: dsVars(lang, variables),
       dateModified: new Date().toISOString(),
       inLanguage: lang,
     }),

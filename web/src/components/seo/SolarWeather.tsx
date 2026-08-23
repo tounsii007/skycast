@@ -21,6 +21,7 @@ import { RingGauge } from "@/components/dashboard/MetricViz";
 import { fmtNum } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
@@ -185,7 +186,7 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
       path,
       temporalCoverage: `${updatedIso}/${new Date(Date.parse(updatedIso) + 7 * 864e5).toISOString()}`,
       spatialPlace: `${cityName}, ${country}`,
-      variables: ["Global horizontal irradiance GHI (W/m²)", "Direct normal irradiance DNI (W/m²)", "Diffuse horizontal irradiance (W/m²)", "Global tilted irradiance GTI (W/m²)", "PV specific yield (kWh/kWp)", "Sunshine duration (h)"],
+      variables: dsVars(lang, ["Global horizontal irradiance GHI (W/m²)", "Direct normal irradiance DNI (W/m²)", "Diffuse horizontal irradiance (W/m²)", "Global tilted irradiance GTI (W/m²)", "PV specific yield (kWh/kWp)", "Sunshine duration (h)"]),
       dateModified: updatedIso,
       inLanguage: bcp,
     }),

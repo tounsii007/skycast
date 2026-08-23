@@ -17,6 +17,7 @@ import { ACCENTS, tint } from "@/lib/colors";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { ScrubOverlay } from "@/components/ui/ScrubOverlay";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
 import { Flag } from "@/components/ui/Flag";
 import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
@@ -105,7 +106,7 @@ export async function FarmingWeather({ city, lang, slug }: { city: City; lang: P
       name: p("metaTitle", { city: cityLabel }),
       description: p("metaDesc", { city: cityName, country }),
       path,
-      variables: ["Soil temperature by depth (°C)", "Soil moisture by depth (m³/m³)", "Reference ET0 (mm)", "Precipitation (mm)", "Water balance (mm)"],
+      variables: dsVars(lang, ["Soil temperature by depth (°C)", "Soil moisture by depth (m³/m³)", "Reference ET0 (mm)", "Precipitation (mm)", "Water balance (mm)"]),
       dateModified: updatedIso,
       inLanguage: bcp,
     }),

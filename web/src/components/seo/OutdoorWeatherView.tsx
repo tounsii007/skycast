@@ -17,6 +17,7 @@ import { hasOutdoorLocale } from "@/lib/seo/outdoor-i18n";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
 import { NearbyInView } from "@/components/seo/NearbyInView";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
@@ -176,7 +177,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
       description: p("outdoor.metaDesc", { city: cityName, country }),
       path: `${prefix}${outdoorPath}`,
       spatialPlace: `${cityName}, ${country}`,
-      variables: ["Outdoor activity suitability score", "Temperature", "Wind speed", "Precipitation", "Cloud cover", "UV index"],
+      variables: dsVars(lang, ["Outdoor activity suitability score", "Temperature", "Wind speed", "Precipitation", "Cloud cover", "UV index"]),
       dateModified: new Date().toISOString(),
       inLanguage: bcp,
     }),

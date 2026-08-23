@@ -1,0 +1,148 @@
+// The measurement vocabulary behind every Dataset node's `variableMeasured`.
+//
+// Until now these 109 terms lived as inline English literals across 24 datasetLd call sites,
+// 122 occurrences in all — "Temperature (°C)" written out separately in six views. That made
+// them the last English content in the structured-data surface (breadcrumbs, WebPage names and
+// descriptions, Dataset name/description and spatialCoverage are all localized) and it made
+// translating them a 24-file edit.
+//
+// Keyed on the ENGLISH term itself, the same convention localizedCity/localizedRegion use: the
+// call sites stay readable, an untranslated term returns unchanged (never a key leaking into
+// the markup), and adding a language is a pure data change in this one file.
+//
+// A note on whether they SHOULD be translated: a variableMeasured list is a controlled
+// vocabulary, and scientific dataset catalogs (CF conventions, NASA GCMD) keep those in one
+// language on purpose — 34 divergent translations of "Global horizontal irradiance GHI (W/m²)"
+// can describe the same measurement worse than one stable English term does. Google renders the
+// dataset NAME and DESCRIPTION, not this list. Hence: infrastructure first, decision second.
+// While DS_VAR_LOCALES is empty every term falls through to English, exactly as before.
+
+/** Localized measurement terms per language, keyed on the English term. Empty by design —
+ *  see the note above. Add a language as one flat object; partial coverage is fine. */
+export const DS_VAR_LOCALES: Record<string, Record<string, string>> = {};
+
+/** The full vocabulary in English, so a coverage test can assert against a known list rather
+ *  than re-deriving it from the call sites it is meant to check. */
+export const DS_VARS_EN: readonly string[] = [
+  "Air temperature (°C)",
+  "Alder pollen (grains/m³)",
+  "Annual snowfall",
+  "Apparent temperature (°C)",
+  "Average air temperature (°C)",
+  "Birch pollen (grains/m³)",
+  "Boundary-layer height (m)",
+  "CAPE (J/kg)",
+  "Capacity factor (%)",
+  "Clear-sky UV",
+  "Cloud base (m)",
+  "Cloud cover",
+  "Confidence level",
+  "Consecutive dry days",
+  "Cooling degree-days",
+  "Daily maximum UV",
+  "Daily maximum temperature (°C)",
+  "Daily minimum temperature (°C)",
+  "Daily precipitation (mm)",
+  "Days since rain",
+  "Diffuse horizontal irradiance (W/m²)",
+  "Direct normal irradiance DNI (W/m²)",
+  "Ensemble min/median/max",
+  "European Air Quality Index (EAQI)",
+  "Extreme-heat days (≥35°C)",
+  "Fire-danger score (0–100)",
+  "Fire-weather days",
+  "Flood return levels (2/5/20-year)",
+  "Freezing-level height (m)",
+  "Frost days",
+  "Global horizontal irradiance GHI (W/m²)",
+  "Global tilted irradiance GTI (W/m²)",
+  "Grass pollen (grains/m³)",
+  "Growing-season length",
+  "Hazard index",
+  "Heat-stress days (≥30°C, ≥60% RH)",
+  "Heat-stress level (0–4)",
+  "Heating degree-days",
+  "Heavy-rain days (≥20mm)",
+  "Hiking score",
+  "Historical percentile",
+  "Hot days (≥30°C)",
+  "Hour-of-day PM2.5 profile",
+  "Hourly rain probability (%)",
+  "Hub-height wind speed (km/h)",
+  "Lifted index",
+  "Maximum temperature (°C)",
+  "Maximum wind (km/h)",
+  "Maximum wind speed (km/h)",
+  "Median daily high (°C)",
+  "Minimum humidity (%)",
+  "Minimum temperature (°C)",
+  "Monthly PM2.5 climatology",
+  "Monthly mean temperature (°C)",
+  "Monthly precipitation (mm)",
+  "Mugwort pollen (grains/m³)",
+  "Nitrogen dioxide NO₂ (µg/m³)",
+  "Olive pollen (grains/m³)",
+  "Outdoor activity suitability score",
+  "Ozone O₃ (µg/m³)",
+  "PM10 (µg/m³)",
+  "PM10 annual mean (µg/m³)",
+  "PM2.5 (µg/m³)",
+  "PM2.5 annual mean (µg/m³)",
+  "PV specific yield (kWh/kWp)",
+  "Peak UV (today)",
+  "Pollen risk level",
+  "Precipitation",
+  "Precipitation (mm)",
+  "Precipitation (mm/15 min)",
+  "Precipitation probability (%)",
+  "Ragweed pollen (grains/m³)",
+  "Rain intensity",
+  "Rain probability (%)",
+  "Rain start / stop time",
+  "Reference ET0 (mm)",
+  "Relative humidity (%)",
+  "River discharge (m³/s)",
+  "Sea-surface temperature (°C)",
+  "Seasonal normal (m³/s)",
+  "Snow line (m)",
+  "Snowfall (cm)",
+  "Soil moisture by depth (m³/m³)",
+  "Soil temperature by depth (°C)",
+  "Sulphur dioxide SO₂ (µg/m³)",
+  "Summit temperature (°C)",
+  "Summit wind (km/h)",
+  "Sunshine duration (h)",
+  "Swell height (m)",
+  "Temperature",
+  "Temperature (°C)",
+  "Temperature aloft (°C)",
+  "Temperature spread p10–p90 (°C)",
+  "Topsoil moisture",
+  "Tropical nights (≥20°C)",
+  "UV index",
+  "UV index (now)",
+  "WHO UV band",
+  "Water balance (P−ET0)",
+  "Water balance (mm)",
+  "Wave height (m)",
+  "Wave period (s)",
+  "Wet-bulb temperature (°C)",
+  "Wind aloft (km/h)",
+  "Wind direction (°)",
+  "Wind gusts (km/h)",
+  "Wind speed",
+  "Wind speed (km/h)",
+  "Wind-wave height (m)",
+] as const;
+
+const BASE = (lang: string): string => lang.split("-")[0];
+
+/**
+ * Localize a Dataset's measurement terms for the page language. Unknown language or unknown
+ * term → the English term, unchanged.
+ */
+export function dsVars(lang: string, vars: readonly string[]): string[] {
+  const table = DS_VAR_LOCALES[lang] ?? DS_VAR_LOCALES[BASE(lang)];
+  if (!table) return [...vars];
+  return vars.map((v) => table[v] ?? v);
+}

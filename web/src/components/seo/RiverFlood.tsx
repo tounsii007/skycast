@@ -21,6 +21,7 @@ import { ACCENTS, tint } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
 import { Flag } from "@/components/ui/Flag";
 import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
@@ -169,7 +170,7 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
       path: basePath,
       temporalCoverage: `${data.climoStartYear}/${data.climoEndYear}`,
       spatialPlace: `${cityName}, ${country}`,
-      variables: ["River discharge (m³/s)", "Ensemble min/median/max", "Seasonal normal (m³/s)", "Historical percentile", "Flood return levels (2/5/20-year)"],
+      variables: dsVars(lang, ["River discharge (m³/s)", "Ensemble min/median/max", "Seasonal normal (m³/s)", "Historical percentile", "Flood return levels (2/5/20-year)"]),
       dateModified: updatedIso,
       inLanguage: bcp,
     }),

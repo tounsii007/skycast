@@ -22,6 +22,7 @@ import { pollutantLevel, AQ_COLORS } from "@/lib/seo/fact-levels";
 import { ACCENTS, tint } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
@@ -154,7 +155,7 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
       path: `${prefix}${path}`,
       temporalCoverage: `${h.startDate}/${h.endDate}`,
       spatialPlace: `${cityName}, ${country}`,
-      variables: ["PM2.5 annual mean (µg/m³)", "PM10 annual mean (µg/m³)", "Nitrogen dioxide NO₂ (µg/m³)", "Ozone O₃ (µg/m³)", "Monthly PM2.5 climatology", "Hour-of-day PM2.5 profile"],
+      variables: dsVars(lang, ["PM2.5 annual mean (µg/m³)", "PM10 annual mean (µg/m³)", "Nitrogen dioxide NO₂ (µg/m³)", "Ozone O₃ (µg/m³)", "Monthly PM2.5 climatology", "Hour-of-day PM2.5 profile"]),
       dateModified: updatedIso,
       inLanguage: bcp,
     }),

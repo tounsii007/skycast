@@ -16,6 +16,7 @@ import { AIR_WORLD_POOL, POLLEN_CC, oneCountryEach } from "@/lib/air-city-pool";
 import { tint } from "@/lib/colors";
 import { fmtNum } from "@/lib/units";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
@@ -237,7 +238,7 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
           path: `${prefix}/pollen/${slug.join("/")}`,
           temporalCoverage: `${updatedIso}/${new Date(Date.parse(updatedIso) + 4 * 864e5).toISOString()}`,
           spatialPlace: `${cityName}, ${country}`,
-          variables: ["Grass pollen (grains/m³)", "Birch pollen (grains/m³)", "Alder pollen (grains/m³)", "Mugwort pollen (grains/m³)", "Ragweed pollen (grains/m³)", "Olive pollen (grains/m³)", "Pollen risk level"],
+          variables: dsVars(lang, ["Grass pollen (grains/m³)", "Birch pollen (grains/m³)", "Alder pollen (grains/m³)", "Mugwort pollen (grains/m³)", "Ragweed pollen (grains/m³)", "Olive pollen (grains/m³)", "Pollen risk level"]),
           dateModified: updatedIso,
           inLanguage: BCP47[lang],
         })]

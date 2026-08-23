@@ -16,6 +16,7 @@ import { hasWeatherRecordsLocale } from "@/lib/seo/weather-records-i18n";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { trailLd, itemListLd, countryLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { dsVars } from "@/lib/seo/dataset-variables";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FaqList } from "@/components/seo/FaqList";
@@ -148,7 +149,7 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
       description: p("records.metaDesc", { country }),
       path: `/weather-records/${cs}`,
       spatialPlace: country,
-      variables: ["Air temperature (°C)", "Wind speed (km/h)", "Precipitation probability (%)"],
+      variables: dsVars(lang, ["Air temperature (°C)", "Wind speed (km/h)", "Precipitation probability (%)"]),
       dateModified: new Date().toISOString(),
       inLanguage: bcp,
     }),

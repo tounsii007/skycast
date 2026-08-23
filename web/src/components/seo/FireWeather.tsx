@@ -20,6 +20,7 @@ import { ACCENTS, tint } from "@/lib/colors";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { ScrubOverlay } from "@/components/ui/ScrubOverlay";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
 import { Flag } from "@/components/ui/Flag";
 import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
@@ -101,7 +102,7 @@ export async function FireWeather({ city, lang, slug }: { city: City; lang: Page
       name: p("metaTitle", { city: cityLabel }),
       description: p("metaDesc", { city: cityName, country }),
       path,
-      variables: ["Fire-danger score (0–100)", "Temperature (°C)", "Minimum humidity (%)", "Maximum wind (km/h)", "Days since rain"],
+      variables: dsVars(lang, ["Fire-danger score (0–100)", "Temperature (°C)", "Minimum humidity (%)", "Maximum wind (km/h)", "Days since rain"]),
       dateModified: updatedIso,
       inLanguage: bcp,
     }),

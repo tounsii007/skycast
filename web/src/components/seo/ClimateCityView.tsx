@@ -14,6 +14,7 @@ import { hasClimateCityLocale } from "@/lib/seo/climate-city-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { dsVars } from "@/lib/seo/dataset-variables";
 import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { FaqList } from "@/components/seo/FaqList";
@@ -209,7 +210,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       path: `${prefix}/climate/${cSlug}`,
       temporalCoverage: "P10Y",
       spatialPlace: `${cityLoc}, ${country}`,
-      variables: ["Average air temperature (°C)", "Monthly precipitation (mm)"],
+      variables: dsVars(lang, ["Average air temperature (°C)", "Monthly precipitation (mm)"]),
       dateModified: new Date().toISOString(),
       inLanguage: bcp,
     }),

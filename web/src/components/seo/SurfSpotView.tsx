@@ -34,6 +34,7 @@ import { ACCENTS, tint } from "@/lib/colors";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
 import { trailLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -175,7 +176,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
       name: p("surfspot.metaTitle", { spot: spot.name }),
       description: p("surfspot.metaDesc", { spot: spot.name, country }),
       path,
-      variables: ["Wave height (m)", "Wave period (s)", "Swell height (m)", "Wind-wave height (m)", "Sea-surface temperature (°C)"],
+      variables: dsVars(lang, ["Wave height (m)", "Wave period (s)", "Swell height (m)", "Wind-wave height (m)", "Sea-surface temperature (°C)"]),
       dateModified: updatedIso,
       inLanguage: bcp,
     }),

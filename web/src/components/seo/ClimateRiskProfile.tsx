@@ -13,6 +13,7 @@ import type { ClimateRiskBrief } from "@/lib/climate-projection-server";
 import { crt, fillCr, type CrStrings } from "@/lib/seo/climate-risk-i18n";
 import { METRIC_GROUPS, fmtMetric, riskColor, senseBadgeClass, senseLabel, stripeColor } from "@/lib/seo/climate-risk-labels";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { dsVars } from "@/lib/seo/dataset-variables";
 import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { tstr } from "@/lib/i18n-server";
@@ -124,7 +125,7 @@ export async function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { c
       path: `${prefix}/climate-risk/${citySlug(city)}`,
       temporalCoverage: `${brief.baselinePeriod.start}/${brief.futurePeriod.end}`,
       spatialPlace: `${cityLoc}, ${country}`,
-      variables: ["Hot days (≥30°C)", "Extreme-heat days (≥35°C)", "Tropical nights (≥20°C)", "Heat-stress days (≥30°C, ≥60% RH)", "Frost days", "Precipitation (mm)", "Consecutive dry days", "Water balance (P−ET0)", "Fire-weather days", "Heavy-rain days (≥20mm)", "Cooling degree-days", "Heating degree-days", "Growing-season length", "Annual snowfall", "Topsoil moisture"],
+      variables: dsVars(lang, ["Hot days (≥30°C)", "Extreme-heat days (≥35°C)", "Tropical nights (≥20°C)", "Heat-stress days (≥30°C, ≥60% RH)", "Frost days", "Precipitation (mm)", "Consecutive dry days", "Water balance (P−ET0)", "Fire-weather days", "Heavy-rain days (≥20mm)", "Cooling degree-days", "Heating degree-days", "Growing-season length", "Annual snowfall", "Topsoil moisture"]),
       dateModified: new Date().toISOString(),
       inLanguage: inLang(lang),
     }),

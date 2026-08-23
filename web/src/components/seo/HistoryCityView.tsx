@@ -17,6 +17,7 @@ import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { histStr, hasHistoryLocale } from "@/lib/seo/history-locales";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
 import { NearbyInView } from "@/components/seo/NearbyInView";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
@@ -145,7 +146,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
       path: enHistoryPath,
       temporalCoverage: year ? "P1Y" : `P${h!.days.length}D`,
       spatialPlace: `${cityLoc}, ${country}`,
-      variables: ["Daily maximum temperature (°C)", "Daily minimum temperature (°C)", "Daily precipitation (mm)", "Monthly mean temperature (°C)"],
+      variables: dsVars(lang, ["Daily maximum temperature (°C)", "Daily minimum temperature (°C)", "Daily precipitation (mm)", "Monthly mean temperature (°C)"]),
       dateModified: new Date().toISOString(),
       inLanguage: bcp,
     }),
