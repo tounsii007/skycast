@@ -124,6 +124,7 @@ export async function RainNowcast({ city, lang, slug }: { city: City; lang: Page
       path,
       variables: ["Precipitation (mm/15 min)", "Rain intensity", "Rain start / stop time", "Hourly rain probability (%)"],
       dateModified: updatedIso,
+      inLanguage: bcp,
     }),
     faqLd(faqs),
   ]);

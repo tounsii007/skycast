@@ -150,6 +150,7 @@ export async function HeatStress({ city, lang, slug }: { city: City; lang: PageL
       path,
       variables: ["Apparent temperature (°C)", "Wet-bulb temperature (°C)", "Relative humidity (%)", "Heat-stress level (0–4)", "UV index"],
       dateModified: updatedIso,
+      inLanguage: bcp,
     }),
     faqLd(faqs),
   ]);

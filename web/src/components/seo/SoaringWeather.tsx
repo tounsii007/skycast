@@ -104,6 +104,7 @@ export async function SoaringWeather({ city, lang, slug }: { city: City; lang: P
       path,
       variables: ["Boundary-layer height (m)", "CAPE (J/kg)", "Lifted index", "Cloud base (m)", "Wind aloft (km/h)"],
       dateModified: updatedIso,
+      inLanguage: bcp,
     }),
     faqLd(faqs),
   ]);

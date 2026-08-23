@@ -147,6 +147,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
       spatialPlace: `${city.name}, ${countryName(city.countryCode)}`,
       variables: ["Daily maximum temperature (°C)", "Daily minimum temperature (°C)", "Daily precipitation (mm)", "Monthly mean temperature (°C)"],
       dateModified: new Date().toISOString(),
+      inLanguage: bcp,
     }),
     faqLd(faqs),
   ]);

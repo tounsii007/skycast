@@ -127,6 +127,7 @@ export async function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { c
       spatialPlace: `${city.name}, ${enCountry}`,
       variables: ["Hot days (≥30°C)", "Extreme-heat days (≥35°C)", "Tropical nights (≥20°C)", "Heat-stress days (≥30°C, ≥60% RH)", "Frost days", "Precipitation (mm)", "Consecutive dry days", "Water balance (P−ET0)", "Fire-weather days", "Heavy-rain days (≥20mm)", "Cooling degree-days", "Heating degree-days", "Growing-season length", "Annual snowfall", "Topsoil moisture"],
       dateModified: new Date().toISOString(),
+      inLanguage: inLang(lang),
     }),
     faqLd(faqs),
   ]);

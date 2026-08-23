@@ -161,6 +161,7 @@ export async function UvIndex({ city, lang, slug }: { city: City; lang: PageLang
       path,
       variables: ["UV index (now)", "Peak UV (today)", "Clear-sky UV", "Daily maximum UV", "WHO UV band"],
       dateModified: updatedIso,
+      inLanguage: bcp,
     }),
     faqLd(faqs),
   ]);

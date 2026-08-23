@@ -119,6 +119,7 @@ export async function HistoryDateView({ city, date, lang }: { city: City; date: 
       spatialPlace: `${city.name}, ${countryName(city.countryCode)}`,
       variables: ["Maximum temperature (°C)", "Minimum temperature (°C)", "Precipitation (mm)", "Maximum wind speed (km/h)"],
       dateModified: new Date().toISOString(),
+      inLanguage: bcp,
     }),
     faqLd(faqs),
   ]);

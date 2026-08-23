@@ -156,6 +156,7 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
       spatialPlace: `${city.name}, ${countryName(city.countryCode)}`,
       variables: ["PM2.5 annual mean (µg/m³)", "PM10 annual mean (µg/m³)", "Nitrogen dioxide NO₂ (µg/m³)", "Ozone O₃ (µg/m³)", "Monthly PM2.5 climatology", "Hour-of-day PM2.5 profile"],
       dateModified: updatedIso,
+      inLanguage: bcp,
     }),
     faqLd([
       { q: aht(lang, "faqQ1", { city: cityName }), a: trendSentence ?? summary },

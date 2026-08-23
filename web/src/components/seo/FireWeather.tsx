@@ -103,6 +103,7 @@ export async function FireWeather({ city, lang, slug }: { city: City; lang: Page
       path,
       variables: ["Fire-danger score (0–100)", "Temperature (°C)", "Minimum humidity (%)", "Maximum wind (km/h)", "Days since rain"],
       dateModified: updatedIso,
+      inLanguage: bcp,
     }),
     faqLd(faqs),
   ]);

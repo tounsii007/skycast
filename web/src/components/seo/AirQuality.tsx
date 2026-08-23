@@ -161,6 +161,7 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
       spatialPlace: `${city.name}, ${country}`,
       variables: ["European Air Quality Index (EAQI)", "PM2.5 (µg/m³)", "PM10 (µg/m³)", "Nitrogen dioxide NO₂ (µg/m³)", "Ozone O₃ (µg/m³)", "Sulphur dioxide SO₂ (µg/m³)"],
       dateModified: updatedIso,
+      inLanguage: BCP47[lang],
     }),
     faqLd(faqs),
   ]);

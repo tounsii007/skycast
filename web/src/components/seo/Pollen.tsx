@@ -239,6 +239,7 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
           spatialPlace: `${city.name}, ${country}`,
           variables: ["Grass pollen (grains/m³)", "Birch pollen (grains/m³)", "Alder pollen (grains/m³)", "Mugwort pollen (grains/m³)", "Ragweed pollen (grains/m³)", "Olive pollen (grains/m³)", "Pollen risk level"],
           dateModified: updatedIso,
+          inLanguage: BCP47[lang],
         })]
       : []),
     faqLd(faqs),

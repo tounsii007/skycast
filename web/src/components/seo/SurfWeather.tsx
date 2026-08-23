@@ -118,6 +118,7 @@ export async function SurfWeather({ city, lang, slug }: { city: City; lang: Page
       path,
       variables: ["Wave height (m)", "Wave period (s)", "Swell height (m)", "Wind-wave height (m)", "Sea-surface temperature (°C)"],
       dateModified: updatedIso,
+      inLanguage: bcp,
     }),
     faqLd(faqs),
   ]);

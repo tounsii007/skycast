@@ -107,6 +107,7 @@ export async function FarmingWeather({ city, lang, slug }: { city: City; lang: P
       path,
       variables: ["Soil temperature by depth (°C)", "Soil moisture by depth (m³/m³)", "Reference ET0 (mm)", "Precipitation (mm)", "Water balance (mm)"],
       dateModified: updatedIso,
+      inLanguage: bcp,
     }),
     faqLd(faqs),
   ]);

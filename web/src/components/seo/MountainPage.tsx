@@ -231,6 +231,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
       path,
       variables: ["Summit temperature (°C)", "Summit wind (km/h)", "Freezing-level height (m)", "Snow line (m)", "Hiking score", "Hazard index"],
       dateModified: updatedIso,
+      inLanguage: bcp,
     }),
     faqLd(faqs),
   ]);

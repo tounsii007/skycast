@@ -187,6 +187,7 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
       spatialPlace: `${city.name}, ${country}`,
       variables: ["Global horizontal irradiance GHI (W/m²)", "Direct normal irradiance DNI (W/m²)", "Diffuse horizontal irradiance (W/m²)", "Global tilted irradiance GTI (W/m²)", "PV specific yield (kWh/kWp)", "Sunshine duration (h)"],
       dateModified: updatedIso,
+      inLanguage: bcp,
     }),
     faqLd(faqs),
   ]);

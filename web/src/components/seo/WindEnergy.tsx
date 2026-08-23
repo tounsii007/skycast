@@ -138,6 +138,7 @@ export async function WindEnergy({ city, lang, slug }: { city: City; lang: PageL
       path,
       variables: ["Hub-height wind speed (km/h)", "Wind direction (°)", "Wind gusts (km/h)", "Capacity factor (%)"],
       dateModified: updatedIso,
+      inLanguage: bcp,
     }),
     faqLd(faqs),
   ]);

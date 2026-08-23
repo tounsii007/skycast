@@ -171,6 +171,7 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
       spatialPlace: `${city.name}, ${countryName(city.countryCode)}`,
       variables: ["River discharge (m³/s)", "Ensemble min/median/max", "Seasonal normal (m³/s)", "Historical percentile", "Flood return levels (2/5/20-year)"],
       dateModified: updatedIso,
+      inLanguage: bcp,
     }),
     faqLd(faqs),
   ]);

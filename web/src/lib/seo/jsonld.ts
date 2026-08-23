@@ -353,6 +353,10 @@ export function datasetLd(opts: {
   variables?: string[];
   dateModified?: string;
   license?: string;
+  /** BCP-47 of the page this dataset is described ON. Its absence was not cosmetic: the node
+   *  carried English prose under a `lang="ja-JP"` document and said nothing about which of the
+   *  two it meant, so Dataset Search had no way to tell the 34 twins apart. */
+  inLanguage?: string;
 }): object {
   return {
     "@context": "https://schema.org",
@@ -364,6 +368,7 @@ export function datasetLd(opts: {
     ...(opts.spatialPlace ? { spatialCoverage: { "@type": "Place", name: opts.spatialPlace } } : {}),
     ...(opts.variables && opts.variables.length ? { variableMeasured: opts.variables } : {}),
     ...(opts.dateModified ? { dateModified: opts.dateModified } : {}),
+    ...(opts.inLanguage ? { inLanguage: opts.inLanguage } : {}),
     // Google's Dataset validator rejects isPartOf → WebSite ("Invalid object type
     // for field isPartOf"): on a Dataset that field must point at a Collection/Dataset.
     // includedInDataCatalog (→ DataCatalog) is Google's recommended catalog link and

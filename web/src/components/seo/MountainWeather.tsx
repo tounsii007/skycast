@@ -100,6 +100,7 @@ export async function MountainWeather({ city, lang, slug }: { city: City; lang: 
       path,
       variables: ["Freezing-level height (m)", "Snow line (m)", "Temperature aloft (°C)", "Wind aloft (km/h)", "Snowfall (cm)"],
       dateModified: updatedIso,
+      inLanguage: bcp,
     }),
     faqLd(faqs),
   ]);

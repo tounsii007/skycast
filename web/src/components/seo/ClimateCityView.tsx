@@ -211,6 +211,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       spatialPlace: `${city.name}, ${countryName(city.countryCode)}`,
       variables: ["Average air temperature (°C)", "Monthly precipitation (mm)"],
       dateModified: new Date().toISOString(),
+      inLanguage: bcp,
     }),
     faqLd(faqs),
   ]);

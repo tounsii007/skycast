@@ -150,6 +150,7 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
       spatialPlace: countryName(cc),
       variables: ["Air temperature (°C)", "Wind speed (km/h)", "Precipitation probability (%)"],
       dateModified: new Date().toISOString(),
+      inLanguage: bcp,
     }),
     faqLd(faqs),
   ]);

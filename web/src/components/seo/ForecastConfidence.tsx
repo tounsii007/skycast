@@ -129,6 +129,7 @@ export async function ForecastConfidence({ city, lang, slug }: { city: City; lan
       path,
       variables: ["Median daily high (°C)", "Temperature spread p10–p90 (°C)", "Rain probability (%)", "Confidence level"],
       dateModified: updatedIso,
+      inLanguage: bcp,
     }),
     faqLd(faqs),
   ]);

@@ -107,6 +107,7 @@ export function projectionLd(seg: SubSeg, city: City, h1: string, description: s
       spatialPlace: `${city.name}, ${country}`,
       variables,
       dateModified: new Date().toISOString(),
+      inLanguage: lang,
     }),
     faqLd(faqs),
   ]);

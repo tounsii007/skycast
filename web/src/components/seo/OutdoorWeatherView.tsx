@@ -178,6 +178,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
       spatialPlace: `${city.name}, ${countryName(city.countryCode)}`,
       variables: ["Outdoor activity suitability score", "Temperature", "Wind speed", "Precipitation", "Cloud cover", "UV index"],
       dateModified: new Date().toISOString(),
+      inLanguage: bcp,
     }),
     faqLd(faqs),
   ]);
