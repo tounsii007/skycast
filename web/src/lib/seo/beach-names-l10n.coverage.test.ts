@@ -12,7 +12,7 @@ const SLUGS = new Set(BEACHES.map((b) => curatedSlug(b.name)));
 // than a completeness gate: rows that exist must be complete and correct, and the covered count
 // may only ever grow. Raise MIN_COVERED with each region block; when it reaches BEACHES.length,
 // swap the ratchet for the same "every beach has a row" assertion the surf and ski tables use.
-const MIN_COVERED = 1462; // Europe, the Americas, the Caribbean, Southeast and South Asia
+const MIN_COVERED = 1517; // Europe, the Americas, the Caribbean, all of Asia
 
 describe("beach-names-l10n coverage", () => {
   it("covers at least the regions landed so far, and never regresses", () => {
