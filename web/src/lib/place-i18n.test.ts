@@ -86,9 +86,12 @@ describe("city exonyms localize per language", () => {
     expect(localizedCity("Colonia", "de")).toBe("Köln");
   });
 
-  it("Marburg has no exonym → identical in every language", () => {
+  // Marburg USED to be the stand-in for "no exonym" — it is curated now (it is in the travel
+  // TOWNS pool, so v1.22.27 gave it one), and so is "Marburg an der Lahn" via the base strip.
+  // Kirchhain and Rothenburg ob der Tauber are the replacements: real places, still uncurated.
+  it("Kirchhain has no exonym → identical in every language", () => {
     for (const lang of LANGS) {
-      expect(localizedCity("Marburg", lang), `Marburg in ${lang}`).toBe("Marburg");
+      expect(localizedCity("Kirchhain", lang), `Kirchhain in ${lang}`).toBe("Kirchhain");
     }
   });
 
@@ -120,9 +123,9 @@ describe("city exonyms localize per language", () => {
   });
 
   it("leaves a full name unchanged when its base has no exonym", () => {
-    // Marburg an der Lahn / Marburg have no exonym → returned verbatim in every language.
+    // Rothenburg ob der Tauber / Rothenburg have no exonym → returned verbatim in every language.
     for (const lang of LANGS) {
-      expect(localizedCity("Marburg an der Lahn", lang), `Marburg an der Lahn in ${lang}`).toBe("Marburg an der Lahn");
+      expect(localizedCity("Rothenburg ob der Tauber", lang), `Rothenburg ob der Tauber in ${lang}`).toBe("Rothenburg ob der Tauber");
     }
   });
 
@@ -138,7 +141,7 @@ describe("city exonyms localize per language", () => {
     expect(localizedCity("Moscow", "vi")).toBe("Mạc Tư Khoa");
     expect(localizedCity("Berlin", "ja")).toBe("ベルリン");
     // A non-curated city is returned unchanged in CJK too.
-    expect(localizedCity("Marburg", "ja")).toBe("Marburg");
+    expect(localizedCity("Kirchhain", "ja")).toBe("Kirchhain");
     // The earlier core langs still work alongside the merged CJK forms.
     expect(localizedCity("Munich", "de")).toBe("München");
     expect(localizedCity("Dubai", "ar")).toBe("دبي");
@@ -268,7 +271,20 @@ describe("MAJOR exonyms — top cities in the nine non-Latin scripts", () => {
   });
 
   it("leaves an uncurated place untouched", () => {
-    expect(localizedCity("Marburg", "zh")).toBe("Marburg");
+    expect(localizedCity("Kirchhain", "zh")).toBe("Kirchhain");
+  });
+
+  it("covers the curated travel pools (TOWNS / ISLANDS / CITIES)", () => {
+    // These render on /travel AND on every weather/pollen/UV page for the same place, which is
+    // why they went into the SHARED name-keyed table rather than a per-vertical slug table.
+    expect(localizedCity("Marburg", "zh")).toBe("马尔堡");
+    expect(localizedCity("Salzburg", "ru")).toBe("Зальцбург");
+    expect(localizedCity("Santorini", "ja")).toBe("サントリーニ");
+    expect(localizedCity("Phuket", "ko")).toBe("푸껫");
+    // The locative tail is part of the KEY here, so the whole name localizes instead of a
+    // translated base being left with a German tail hanging off it.
+    expect(localizedCity("Limburg an der Lahn", "zh")).toBe("兰河畔林堡");
+    expect(localizedCity("Halle (Saale)", "ru")).toBe("Галле (Заале)");
   });
 });
 
