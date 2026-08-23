@@ -12,7 +12,7 @@ const SLUGS = new Set(BEACHES.map((b) => curatedSlug(b.name)));
 // than a completeness gate: rows that exist must be complete and correct, and the covered count
 // may only ever grow. Raise MIN_COVERED with each region block; when it reaches BEACHES.length,
 // swap the ratchet for the same "every beach has a row" assertion the surf and ski tables use.
-const MIN_COVERED = 1517; // Europe, the Americas, the Caribbean, all of Asia
+const MIN_COVERED = 1603; // Europe, the Americas, the Caribbean, all of Asia, North Africa
 
 describe("beach-names-l10n coverage", () => {
   it("covers at least the regions landed so far, and never regresses", () => {
@@ -92,12 +92,19 @@ describe("beach-names-l10n coverage", () => {
   it("never contradicts a curated city exonym for the same place", () => {
     // This table sits ABOVE localizedCity() in the fallback chain, so a divergent value would make
     // one place read two different ways depending on which view rendered it.
+    //
+    // EXCEPT when localizedCity's answer still contains Latin letters. That is not a curated
+    // spelling, it is the base-strip composing one: "Tripoli (Libya)" finds "Tripoli", translates
+    // it, and re-appends the English qualifier verbatim — 的黎波里 (Libya), صور (Sour), عدن (Gold
+    // Mohur). Overriding those half-localized strings is the entire point of keying this table by
+    // the FULL name, so they must not count as something to agree with.
+    const isCurated = (v: string) => !/[A-Za-z]/.test(v);
     for (const b of BEACHES) {
       const slug = curatedSlug(b.name);
       for (const lang of NON_LATIN) {
         const city = localizedCity(b.name, lang);
         const mine = BEACH_NAMES[slug]?.[lang];
-        if (city !== b.name && mine) expect(mine, `${slug} [${lang}]`).toBe(city);
+        if (city !== b.name && mine && isCurated(city)) expect(mine, `${slug} [${lang}]`).toBe(city);
       }
     }
   });
