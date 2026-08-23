@@ -101,7 +101,7 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
     const fbLd = jsonLdScript([
       trailLd([{ name: p("records.home"), url: prefix || "/" }, { name: country, url: `${prefix}/country/${cs}` }, { name: p("records.crumb"), url: `${prefix}/weather-records/${cs}` }]),
       countryLd(cc),
-      webPageLd({ path: `${prefix}/weather-records/${cs}`, name: p("records.h1Fallback", { country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
+      webPageLd({ path: `${prefix}/weather-records/${cs}`, name: p("records.h1Fallback", { country }), description: p("records.metaDesc", { country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     ]);
     return (
       <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
@@ -142,7 +142,7 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
     trailLd([{ name: p("records.home"), url: prefix || "/" }, { name: country, url: `${prefix}/country/${cs}` }, { name: p("records.crumb"), url: `${prefix}/weather-records/${cs}` }]),
     itemListLd(p("records.h1", { country }), ranked.map((r) => ({ name: r.name, url: `${prefix}/weather/${cs}/${r.slug}` })), "", "Descending"),
     countryLd(cc),
-    webPageLd({ path: `${prefix}/weather-records/${cs}`, name: p("records.h1", { country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
+    webPageLd({ path: `${prefix}/weather-records/${cs}`, name: p("records.h1", { country }), description: p("records.metaDesc", { country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     datasetLd({
       name: p("records.metaTitle", { country }),
       description: p("records.metaDesc", { country }),

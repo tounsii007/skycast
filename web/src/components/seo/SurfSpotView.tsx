@@ -170,7 +170,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
       { name: p("surfspot.breadcrumb"), url: `${prefix}/surf-spots` },
       { name: spot.name, url: path },
     ]),
-    webPageLd({ path, name: p("surfspot.h1", { spot: spot.name }), dateModified: updatedIso, inLanguage: bcp }),
+    webPageLd({ path, name: p("surfspot.h1", { spot: spot.name }), description: p("surfspot.metaDesc", { spot: spot.name, country }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
       name: p("surfspot.metaTitle", { spot: spot.name }),
       description: p("surfspot.metaDesc", { spot: spot.name, country }),

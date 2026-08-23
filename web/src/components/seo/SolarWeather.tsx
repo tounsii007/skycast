@@ -178,7 +178,7 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
       { name: ps(lang, "solar.breadcrumb"), url: path },
     ]),
     placeLd(city, prefix),
-    webPageLd({ path, name: ps(lang, "solar.h1", { city: cityLabel, country }), dateModified: updatedIso, inLanguage: bcp }),
+    webPageLd({ path, name: ps(lang, "solar.h1", { city: cityLabel, country }), description: ps(lang, "solar.metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
       name: ps(lang, "solar.metaTitle", { city: cityLabel }),
       description: ps(lang, "solar.metaDesc", { city: cityName, country }),

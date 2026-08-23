@@ -224,7 +224,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
       { name: displayName, url: path },
     ]),
     mountainLd,
-    webPageLd({ path, name: p("h1", { mountain: displayName }), dateModified: updatedIso, inLanguage: bcp }),
+    webPageLd({ path, name: p("h1", { mountain: displayName }), description: p("metaDesc", { mountain: displayName, country, height: `${mt.summitM} m` }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
       name: p("metaTitle", { mountain: displayName }),
       description: p("metaDesc", { mountain: displayName, country, height: `${mt.summitM} m` }),

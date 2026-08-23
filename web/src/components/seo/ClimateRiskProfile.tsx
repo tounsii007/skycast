@@ -117,7 +117,7 @@ export async function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { c
   const ld = jsonLdScript([
     trailLd([{ name: home, url: `${prefix}/` }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: t.crumb, url: `${prefix}/climate-risk/${citySlug(city)}` }]),
     placeLd(city, prefix),
-    webPageLd({ path: `${prefix}/climate-risk/${citySlug(city)}`, name: fillCr(t.h1, { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: inLang(lang) }),
+    webPageLd({ path: `${prefix}/climate-risk/${citySlug(city)}`, name: fillCr(t.h1, { city: cityLoc, country }), description: fillCr(t.metaDesc, { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: inLang(lang) }),
     datasetLd({
       name: fillCr(t.metaTitle, { city: cityLoc }),
       description: fillCr(t.metaDesc, { city: cityLoc, country }),
@@ -249,7 +249,7 @@ export function ClimateRiskFallback({ city, slug, lang = "en" }: { city: City; s
   const fbLd = jsonLdScript([
     trailLd([{ name: home, url: `${prefix}/` }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: t.crumb, url: `${prefix}/climate-risk/${citySlug(city)}` }]),
     placeLd(city, prefix),
-    webPageLd({ path: `${prefix}/climate-risk/${citySlug(city)}`, name: fillCr(t.h1, { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: inLang(lang) }),
+    webPageLd({ path: `${prefix}/climate-risk/${citySlug(city)}`, name: fillCr(t.h1, { city: cityLoc, country }), description: fillCr(t.metaDesc, { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: inLang(lang) }),
   ]);
   return (
     <div className="space-y-5 pb-6">

@@ -82,7 +82,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
     const fbLd = jsonLdScript([
       trailLd([{ name: p("climate.city.home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: p("climate.city.crumb"), url: `${prefix}/climate/${cSlug}` }]),
       placeLd(city, prefix),
-      webPageLd({ path: `${prefix}/climate/${cSlug}`, name: p("climate.city.h1", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
+      webPageLd({ path: `${prefix}/climate/${cSlug}`, name: p("climate.city.h1", { city: cityLoc, country }), description: p("climate.city.metaDesc", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     ]);
     return (
       <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
@@ -202,7 +202,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
   const ld = jsonLdScript([
     trailLd([{ name: p("climate.city.home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: p("climate.city.crumb"), url: `${prefix}/climate/${cSlug}` }]),
     placeLd(city, prefix),
-    webPageLd({ path: `${prefix}/climate/${cSlug}`, name: p("climate.city.h1", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
+    webPageLd({ path: `${prefix}/climate/${cSlug}`, name: p("climate.city.h1", { city: cityLoc, country }), description: p("climate.city.metaDesc", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     datasetLd({
       name: p("climate.city.metaTitle", { city: cityLoc }),
       description: p("climate.city.metaDesc", { city: cityLoc, country }),

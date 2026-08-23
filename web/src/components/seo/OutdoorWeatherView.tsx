@@ -100,7 +100,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
     const fbLd = jsonLdScript([
       trailLd([{ name: p("outdoor.home"), url: prefix || "/" }, { name: cityName, url: `${prefix}${basePath}` }, { name: p("outdoor.crumb"), url: `${prefix}${outdoorPath}` }]),
       placeLd(city),
-      webPageLd({ path: `${prefix}${outdoorPath}`, name: p("outdoor.h1Fallback", { city: cityLabel, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
+      webPageLd({ path: `${prefix}${outdoorPath}`, name: p("outdoor.h1Fallback", { city: cityLabel, country }), description: p("outdoor.metaDesc", { city: cityName, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     ]);
     return (
       <div dir={rtl ? "rtl" : "ltr"} className="pb-6">
@@ -168,7 +168,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   const ld = jsonLdScript([
     trailLd([{ name: p("outdoor.home"), url: prefix || "/" }, { name: cityName, url: `${prefix}${basePath}` }, { name: p("outdoor.crumb"), url: `${prefix}${outdoorPath}` }]),
     placeLd(city),
-    webPageLd({ path: `${prefix}${outdoorPath}`, name: p("outdoor.h1", { city: cityLabel, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
+    webPageLd({ path: `${prefix}${outdoorPath}`, name: p("outdoor.h1", { city: cityLabel, country }), description: p("outdoor.metaDesc", { city: cityName, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     // Dataset LD for the per-activity suitability scores this page renders — the structured-data
     // gap that held it below its sibling per-city views (climate/air-quality all ship Dataset).
     datasetLd({

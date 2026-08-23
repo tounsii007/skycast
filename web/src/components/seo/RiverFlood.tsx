@@ -162,7 +162,7 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
           ],
     ),
     placeLd(city, prefix),
-    webPageLd({ path: basePath, name: river ? pv("h1River", { river: cityName }) : pv("h1", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }),
+    webPageLd({ path: basePath, name: river ? pv("h1River", { river: cityName }) : pv("h1", { city: cityName, country }), description: pv("metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
       name: river ? pv("metaTitleRiver", { river: cityName }) : pv("metaTitle", { city: cityName }),
       description: pv("metaDesc", { city: cityName, country }),

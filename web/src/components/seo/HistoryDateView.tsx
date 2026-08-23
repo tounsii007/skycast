@@ -110,7 +110,7 @@ export async function HistoryDateView({ city, date, lang }: { city: City; date: 
   const ld = jsonLdScript([
     trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: s("crumb"), url: histPath }, { name: shortD(date, bcp), url: dPath }]),
     placeLd(city, prefix),
-    webPageLd({ path: dPath, name: s("dateMetaTitle", { city: cityLoc, date: pretty(date, bcp) }), dateModified: new Date().toISOString(), inLanguage: bcp }),
+    webPageLd({ path: dPath, name: s("dateMetaTitle", { city: cityLoc, date: pretty(date, bcp) }), description: s("dateMetaDesc", { city: cityLoc, country, date: pretty(date, bcp) }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     datasetLd({
       name: s("dateMetaTitle", { city: cityLoc, date: pretty(date, bcp) }),
       description: s("dateMetaDesc", { city: cityLoc, country, date: pretty(date, bcp) }),

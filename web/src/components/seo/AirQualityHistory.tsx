@@ -147,7 +147,7 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
       { name: aht(lang, "breadcrumb"), url: `${prefix}${path}` },
     ]),
     placeLd(city, prefix),
-    webPageLd({ path: `${prefix}${path}`, name: aht(lang, "h1", { city: cityLabel, country }), dateModified: updatedIso, inLanguage: bcp }),
+    webPageLd({ path: `${prefix}${path}`, name: aht(lang, "h1", { city: cityLabel, country }), description: aht(lang, "metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
       name: aht(lang, "metaTitle", { city: cityLabel }),
       description: aht(lang, "metaDesc", { city: cityName, country }),
