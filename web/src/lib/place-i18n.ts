@@ -16,6 +16,37 @@ import { MAJOR_EXONYMS } from "./place-major-exonyms";
 import { EU_REGION_EXONYMS } from "./place-region-exonyms";
 import { pinnedRegionName } from "./region-names";
 
+// The server serializes the route language's region-name table into the page
+// (components/i18n/RegionSeed) so the client never has to recompute a name its own ICU may not
+// have. Read lazily and cached: the data island is inert JSON that is already in the parsed
+// document before React hydrates, so the very first lookup during the hydration render sees it.
+//
+// On the SERVER `document` is undefined and this returns undefined — there the ICU tables ARE
+// the source, and the seed is built FROM them. A locale we did not seed also returns undefined
+// and falls through to the same path as before, so this is purely additive.
+let seededRegions: Record<string, Record<string, string>> | null = null;
+function seededRegionName(cc: string, locale: string): string | undefined {
+  if (typeof document === "undefined") return undefined;
+  if (!seededRegions) {
+    seededRegions = {};
+    try {
+      document.querySelectorAll<HTMLScriptElement>("script[data-wv-regions]").forEach((el) => {
+        const loc = el.dataset.wvRegions;
+        if (!loc || !el.textContent) return;
+        try {
+          seededRegions![loc] = JSON.parse(el.textContent) as Record<string, string>;
+        } catch {
+          /* a truncated island is not worth failing a render over — fall back to ICU */
+        }
+      });
+    } catch {
+      /* no DOM access (worker, test harness) → ICU as before */
+    }
+  }
+  const base = locale.split("-")[0];
+  return seededRegions[locale]?.[cc] ?? seededRegions[base]?.[cc];
+}
+
 const regionCache = new Map<string, Intl.DisplayNames | null>();
 function regionNames(locale: string): Intl.DisplayNames | null {
   if (regionCache.has(locale)) return regionCache.get(locale)!;
@@ -35,9 +66,17 @@ function regionNames(locale: string): Intl.DisplayNames | null {
 export function localizedCountry(code: string | undefined, locale: string, fallback = ""): string {
   const cc = (code || "").trim().toUpperCase();
   if (cc.length !== 2) return fallback;
-  // Pinned first: for four codes Intl.DisplayNames answers differently in Node than in the
-  // browser, which turns every hydrated country label into a #418 and — because the browse
-  // lists SORT by this string — reorders whole grids. See lib/region-names.ts.
+  // What the SERVER rendered wins, when it sent it. Intl.DisplayNames is not a pure function of
+  // (cc, locale) — it is only as good as the runtime's CLDR — so on a localized route the client
+  // reads the server's own table instead of recomputing. Closes the case pinning cannot: a
+  // browser with NO data for the language (Electron has none for `is`) answered in English for
+  // all 255 codes where the server answered natively.
+  const seeded = seededRegionName(cc, locale);
+  if (seeded) return seeded;
+  // Then the pins: four codes whose CLDR spelling differs between every Node and every browser,
+  // which turns a hydrated country label into a #418 and — because the browse lists SORT by this
+  // string — reorders whole grids. See lib/region-names.ts. (The seed already contains them; this
+  // covers the English tree and anything rendered before a seed exists.)
   const pinned = pinnedRegionName(cc, locale);
   if (pinned) return pinned;
   try {

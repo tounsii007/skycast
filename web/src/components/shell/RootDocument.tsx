@@ -26,6 +26,7 @@ import { ServiceWorker } from "@/components/shell/ServiceWorker";
 import { WebVitals } from "@/components/shell/WebVitals";
 import { AdSenseScript, AdblockNotice } from "@/components/ads";
 import { I18nSeed } from "@/components/i18n/I18nSeed";
+import { RegionSeed } from "@/components/i18n/RegionSeed";
 import { RouteDictProvider } from "@/components/i18n/RouteDictProvider";
 import { InstallPrompt } from "@/components/shell/InstallPrompt";
 import { ResourceHints } from "@/components/shell/ResourceHints";
@@ -118,6 +119,14 @@ export function RootDocument({
             (no all-languages bundle). A localized route seeds its own language on top. */}
         <I18nSeed locale="en" />
         {seedLocale && seedLocale !== "en" ? <I18nSeed locale={seedLocale} /> : null}
+        {/* Country names, same idea, same mechanism — but only for a localized route. The client
+            resolves them through Intl.DisplayNames, whose data is the RUNTIME's, not ours: four
+            codes are spelled differently by every browser (pinned in lib/region-names.ts) and a
+            browser can carry no data for the language at all — Electron has none for `is`, so it
+            answered /is/ pages in English for all 255 codes while the server answered natively,
+            reordering every list that sorts or buckets by that name. 5.2 KB for German, 2.5 KB
+            gzipped, on a page already carrying 88.7 KB of dictionary. English needs none. */}
+        {seedLocale && seedLocale !== "en" ? <RegionSeed locale={seedLocale} /> : null}
         {/* Site-wide Organization + WebSite(SearchAction) identity graph — one entity
             home for the whole 1.15M-page footprint; enables the sitelinks searchbox. */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(siteIdentityLd()) }} />
