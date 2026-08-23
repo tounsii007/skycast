@@ -156,8 +156,8 @@ export async function UvIndex({ city, lang, slug }: { city: City; lang: PageLang
     placeLd(city, prefix),
     webPageLd({ path, name: p("h1", { city: cityLabel, country }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
-      name: `${city.name} UV index — sun-safety forecast`,
-      description: `UV-index forecast for ${city.name}, ${countryName(city.countryCode)}: the UV index now and its clear-sky reference, today's peak UV and time, the sun-protection window, and a 7-day daily-maximum UV outlook with WHO bands.`,
+      name: p("metaTitle", { city: cityLabel }),
+      description: p("metaDesc", { city: cityName, country }),
       path,
       variables: ["UV index (now)", "Peak UV (today)", "Clear-sky UV", "Daily maximum UV", "WHO UV band"],
       dateModified: updatedIso,

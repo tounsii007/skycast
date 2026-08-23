@@ -124,8 +124,8 @@ export async function ForecastConfidence({ city, lang, slug }: { city: City; lan
     placeLd(city, prefix),
     webPageLd({ path, name: p("h1", { city: cityLabel, country }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
-      name: `${city.name} forecast confidence — ensemble spread & agreement`,
-      description: `Forecast-confidence data for ${city.name}, ${countryName(city.countryCode)} from the Open-Meteo ${data.model} ensemble (${data.memberCount} members): the day-by-day temperature spread (p10–p90 of the daily high), rain probability from member agreement, and a confidence rating.`,
+      name: p("metaTitle", { city: cityLabel }),
+      description: p("metaDesc", { city: cityName, country }),
       path,
       variables: ["Median daily high (°C)", "Temperature spread p10–p90 (°C)", "Rain probability (%)", "Confidence level"],
       dateModified: updatedIso,

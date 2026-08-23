@@ -95,8 +95,8 @@ export async function MountainWeather({ city, lang, slug }: { city: City; lang: 
     placeLd(city, prefix),
     webPageLd({ path, name: p("h1", { city: cityLabel, country }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
-      name: `${city.name} mountain weather — freezing level, snow line & winds aloft`,
-      description: `Altitude weather for ${city.name}, ${countryName(city.countryCode)} from the Open-Meteo forecast model: freezing-level height, modelled snow line, and temperature + wind at standard pressure levels (real heights from geopotential height), plus a 7-day snowfall outlook.`,
+      name: p("metaTitle", { city: cityLabel }),
+      description: p("metaDesc", { city: cityName, country }),
       path,
       variables: ["Freezing-level height (m)", "Snow line (m)", "Temperature aloft (°C)", "Wind aloft (km/h)", "Snowfall (cm)"],
       dateModified: updatedIso,

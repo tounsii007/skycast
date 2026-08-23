@@ -98,8 +98,8 @@ export async function FireWeather({ city, lang, slug }: { city: City; lang: Page
     placeLd(city, prefix),
     webPageLd({ path, name: p("h1", { city: cityLabel, country }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
-      name: `${city.name} fire weather — wildfire danger score & outlook`,
-      description: `Fire-weather conditions for ${city.name}, ${countryName(city.countryCode)}: a derived wildfire-danger score from heat, humidity, wind and days since rain, with the driving ingredients and a 7-day outlook. Model guidance, not an official fire warning.`,
+      name: p("metaTitle", { city: cityLabel }),
+      description: p("metaDesc", { city: cityName, country }),
       path,
       variables: ["Fire-danger score (0–100)", "Temperature (°C)", "Minimum humidity (%)", "Maximum wind (km/h)", "Days since rain"],
       dateModified: updatedIso,

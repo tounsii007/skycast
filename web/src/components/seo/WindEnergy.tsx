@@ -133,8 +133,8 @@ export async function WindEnergy({ city, lang, slug }: { city: City; lang: PageL
     placeLd(city, prefix),
     webPageLd({ path, name: p("h1", { city: cityLabel, country }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
-      name: `${city.name} wind-energy weather — hub-height wind & capacity factor`,
-      description: `Wind-energy conditions for ${city.name}, ${countryName(city.countryCode)} from the Open-Meteo forecast model: wind speed and direction at 10/80/120/180 m, gusts, and an estimated capacity factor for a generic onshore turbine, plus a 7-day generation outlook.`,
+      name: p("metaTitle", { city: cityLabel }),
+      description: p("metaDesc", { city: cityName, country }),
       path,
       variables: ["Hub-height wind speed (km/h)", "Wind direction (°)", "Wind gusts (km/h)", "Capacity factor (%)"],
       dateModified: updatedIso,

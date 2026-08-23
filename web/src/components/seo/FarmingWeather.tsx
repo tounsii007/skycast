@@ -102,8 +102,8 @@ export async function FarmingWeather({ city, lang, slug }: { city: City; lang: P
     placeLd(city, prefix),
     webPageLd({ path, name: p("h1", { city: cityLabel, country }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
-      name: `${city.name} farming weather — soil temperature, soil moisture & water balance`,
-      description: `Agricultural weather for ${city.name}, ${countryName(city.countryCode)} from the Open-Meteo forecast model: soil temperature and soil moisture by depth, reference evapotranspiration (ET0 FAO) and a 7-day rain-minus-demand water balance, plus a frost watch.`,
+      name: p("metaTitle", { city: cityLabel }),
+      description: p("metaDesc", { city: cityName, country }),
       path,
       variables: ["Soil temperature by depth (°C)", "Soil moisture by depth (m³/m³)", "Reference ET0 (mm)", "Precipitation (mm)", "Water balance (mm)"],
       dateModified: updatedIso,

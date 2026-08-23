@@ -99,8 +99,8 @@ export async function SoaringWeather({ city, lang, slug }: { city: City; lang: P
     placeLd(city, prefix),
     webPageLd({ path, name: p("h1", { city: cityLabel, country }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
-      name: `${city.name} soaring & thermal weather — boundary-layer height, instability & winds aloft`,
-      description: `Thermal soaring forecast for ${city.name}, ${countryName(city.countryCode)} from the Open-Meteo forecast model: convective boundary-layer height (thermal top), CAPE and lifted index, the best thermal window of the day, cumulus cloud base and wind at the 10 m / 925 hPa / 850 hPa flight levels.`,
+      name: p("metaTitle", { city: cityLabel }),
+      description: p("metaDesc", { city: cityName, country }),
       path,
       variables: ["Boundary-layer height (m)", "CAPE (J/kg)", "Lifted index", "Cloud base (m)", "Wind aloft (km/h)"],
       dateModified: updatedIso,
