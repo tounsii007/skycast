@@ -12,7 +12,7 @@ const SLUGS = new Set(BEACHES.map((b) => curatedSlug(b.name)));
 // than a completeness gate: rows that exist must be complete and correct, and the covered count
 // may only ever grow. Raise MIN_COVERED with each region block; when it reaches BEACHES.length,
 // swap the ratchet for the same "every beach has a row" assertion the surf and ski tables use.
-const MIN_COVERED = 587; // 4a Mediterranean + Iberia + Adriatic, 4b rest of Europe
+const MIN_COVERED = 660; // 4a Mediterranean, 4b rest of Europe, 4c-i US + Canada
 
 describe("beach-names-l10n coverage", () => {
   it("covers at least the regions landed so far, and never regresses", () => {
@@ -31,7 +31,12 @@ describe("beach-names-l10n coverage", () => {
     }
   });
 
-  it("no value is left as plain ASCII — an untranslated row hiding in plain sight", () => {
+  it("no value contains a Latin letter — catches partial contamination, not just untranslated rows", () => {
+    // An all-ASCII check only finds a row nobody translated. The real defects were subtler and all
+    // three were invisible in a diff: a Chinese Reynisfjara that kept the English word "black"
+    // inside the hanzi, and Cyrillic values with a Latin homoglyph spliced in (Виламoура with a
+    // Latin o, Хусавік (Фареři)). Those break search and screen readers while looking fine,
+    // so the gate is ANY Latin letter, not just an all-ASCII value.
     for (const [slug, row] of Object.entries(BEACH_NAMES)) {
       for (const lang of NON_LATIN) {
         const v = row[lang]!;
