@@ -79,11 +79,16 @@ describe("Dataset measurement vocabulary", () => {
   // comes back byte-identical to its English key is a translator who skipped a row.
   const IDENTICAL_BY_DESIGN = new Set(["CAPE (J/kg)", "Lifted index", "Ensemble min/median/max"]);
 
+  // Per-language coincidences: the correct translation happens to BE the English string. Listed
+  // one by one rather than exempted globally, so the same term staying English in a language
+  // where it should not is still a failure.
+  const SAME_WORD_IN = new Set(["fr: Ozone O₃ (µg/m³)"]);
+
   it("no translation is a copy of its English key", () => {
     const echoes: string[] = [];
     for (const [lang, table] of Object.entries(DS_VAR_LOCALES)) {
       for (const [en, loc] of Object.entries(table)) {
-        if (IDENTICAL_BY_DESIGN.has(en)) continue;
+        if (IDENTICAL_BY_DESIGN.has(en) || SAME_WORD_IN.has(`${lang}: ${en}`)) continue;
         // A units-only term may legitimately match; one with a translatable word may not.
         const words = en.replace(/\(.*?\)/g, "");
         if (loc === en && /[A-Za-z]{4,}/.test(words)) echoes.push(`${lang}: ${en}`);

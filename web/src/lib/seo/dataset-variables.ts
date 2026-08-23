@@ -18,6 +18,7 @@
 // While DS_VAR_LOCALES is empty every term falls through to English, exactly as before.
 
 import { DS_VAR_GERMANIC } from "./dataset-var-loc-germanic";
+import { DS_VAR_ROMANCE } from "./dataset-var-loc-romance";
 
 /** One language's terms, keyed on the English term. */
 export type DsVarTable = Record<string, string>;
@@ -26,6 +27,7 @@ export type DsVarTable = Record<string, string>;
  *  air-history and beach locales are, so one language family is one reviewable file. */
 export const DS_VAR_LOCALES: Record<string, DsVarTable> = {
   ...DS_VAR_GERMANIC,
+  ...DS_VAR_ROMANCE,
 };
 
 /** The full vocabulary in English, so a coverage test can assert against a known list rather
