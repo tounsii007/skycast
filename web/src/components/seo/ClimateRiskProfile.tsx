@@ -41,7 +41,7 @@ export function climateRiskFaqs(city: City, brief: ClimateRiskBrief, lang: strin
   const trop = byKey.get("tropicalNights");
   const cooling = byKey.get("cooling");
   const model = modelPhrase(t, brief);
-  const base = { city: city.name, warming: signed(brief.warming, 1), b1: brief.baselinePeriod.start, b2: brief.baselinePeriod.end, f1: brief.futurePeriod.start, f2: brief.futurePeriod.end, model };
+  const base = { city: localizedCity(city.name, lang), warming: signed(brief.warming, 1), b1: brief.baselinePeriod.start, b2: brief.baselinePeriod.end, f1: brief.futurePeriod.start, f2: brief.futurePeriod.end, model };
   return [
     { q: fillCr(t.faqWarmQ, base), a: fillCr(t.faqWarmA, base) },
     ...(heat ? [{ q: fillCr(t.faqHeatQ, base), a: fillCr(t.faqHeatA, { ...base, base: fmtMetric("heat", heat.baseline, lang), fut: fmtMetric("heat", heat.future, lang), word: t.trend[heat.trend].word }) }] : []),
@@ -55,6 +55,11 @@ export async function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { c
   const t = crt(lang);
   const prefix = lang && lang !== "en" && lang !== "en-US" ? `/${lang}` : "";
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
+  // This view addressed the reader in their language and then named the city in the raw store
+  // spelling throughout — heading, lead, FAQ, breadcrumb rung and JSON-LD alike ("首页 > Beijing
+  // > 气候风险"). One localized name, used everywhere the city is DISPLAYED. The `others` filter
+  // below still compares store names, and the Dataset node still describes itself in English.
+  const cityLoc = localizedCity(city.name, lang);
   // Onward internal-linking pools — both use the single-slug /climate-risk/<citySlug> form the
   // route (`[slug]`) and the hub resolve, NOT the multi-segment cityPath used by catch-all views.
   const others = (await topCitiesOf(city.countryCode, 16)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12);
@@ -82,7 +87,7 @@ export async function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { c
     // capitalise common nouns, so an English-style lower-case transform would be ungrammatical.
     .map((m) => `${t.metrics[m.key].label} ${t.trend[m.trend].word}`);
   const summary =
-    fillCr(t.summaryLead, { city: city.name, country, warming: signed(warming, 1), b1: brief.baselinePeriod.start, b2: brief.baselinePeriod.end, f1: brief.futurePeriod.start, f2: brief.futurePeriod.end, model: modelPhrase(t, brief) }) +
+    fillCr(t.summaryLead, { city: cityLoc, country, warming: signed(warming, 1), b1: brief.baselinePeriod.start, b2: brief.baselinePeriod.end, f1: brief.futurePeriod.start, f2: brief.futurePeriod.end, model: modelPhrase(t, brief) }) +
     (movers.length ? fillCr(t.summaryShifts, { movers: movers.join(", ") }) : "");
 
   // Dynamic assessment: a data-driven synthesis that names the sharpest RISING hazards and any
@@ -101,22 +106,19 @@ export async function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { c
     .map(namedMover);
   const assessment = adverseMovers.length
     ? fillCr(t.assessBody, {
-        city: city.name,
+        city: cityLoc,
         hazards: adverseMovers.join(", "),
         easing: benignMovers.length ? fillCr(t.assessEasing, { easing: benignMovers.join(", ") }) : "",
       })
     : null;
 
   const enCountry = countryName(city.countryCode);
-  // The crumb rung sat next to a localized home label and a localized leaf, in the raw
-  // store name — "首页 > Beijing > 气候风险". The visible trail localizes it; so must this.
-  const cityLoc = localizedCity(city.name, lang);
   const home = tstr(lang, "nav.home");
   const faqs = climateRiskFaqs(city, brief, lang);
   const ld = jsonLdScript([
     trailLd([{ name: home, url: `${prefix}/` }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: t.crumb, url: `${prefix}/climate-risk/${citySlug(city)}` }]),
     placeLd(city, prefix),
-    webPageLd({ path: `${prefix}/climate-risk/${citySlug(city)}`, name: fillCr(t.h1, { city: city.name, country }), dateModified: new Date().toISOString(), inLanguage: inLang(lang) }),
+    webPageLd({ path: `${prefix}/climate-risk/${citySlug(city)}`, name: fillCr(t.h1, { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: inLang(lang) }),
     datasetLd({
       name: `${city.name} climate-change risk indicators to 2050`,
       description: `Projected change in heat, extreme-heat and heat-stress days, tropical nights, frost, precipitation, drought, climatic water balance, fire-weather days, heavy rain, cooling and heating demand, growing season, snowfall and soil moisture for ${city.name}, ${enCountry}, from downscaled CMIP6 climate models (${brief.model}).`,
@@ -138,18 +140,18 @@ export async function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { c
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
         <Link href={`${prefix}/`} className="transition hover:text-ink">{home}</Link>
         <span className="mx-1.5 opacity-40">/</span>
-        <Link href={`${prefix}${cityPath(city)}`} className="transition hover:text-ink">{city.name}</Link>
+        <Link href={`${prefix}${cityPath(city)}`} className="transition hover:text-ink">{cityLoc}</Link>
         <span className="mx-1.5 opacity-40">/</span>
         <span className="text-ink-soft">{t.crumb}</span>
       </nav>
 
-      <ViewHero view="climate-risk" eyebrow={t.crumb} title={fillCr(t.h1, { city: city.name, country })} summary={summary} />
+      <ViewHero view="climate-risk" eyebrow={t.crumb} title={fillCr(t.h1, { city: cityLoc, country })} summary={summary} />
 
-      <WarmingHero brief={brief} t={t} lang={lang} nAdverse={nAdverse} nBenign={nBenign} cityName={city.name} />
+      <WarmingHero brief={brief} t={t} lang={lang} nAdverse={nAdverse} nBenign={nBenign} cityName={cityLoc} />
 
       {assessment && (
-        <section className="rounded-3xl glass p-5" aria-label={fillCr(t.assessTitle, { city: city.name })}>
-          <h2 className="text-sm font-semibold text-ink">{fillCr(t.assessTitle, { city: city.name })}</h2>
+        <section className="rounded-3xl glass p-5" aria-label={fillCr(t.assessTitle, { city: cityLoc })}>
+          <h2 className="text-sm font-semibold text-ink">{fillCr(t.assessTitle, { city: cityLoc })}</h2>
           <p className="mt-1 text-sm text-ink-soft">{assessment}</p>
         </section>
       )}
@@ -173,7 +175,7 @@ export async function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { c
         <h2 className="text-sm font-semibold text-ink">{t.howTitle}</h2>
         <p className="mt-1 text-sm text-ink-soft">
           {fillCr(t.howBody, {
-            city: city.name,
+            city: cityLoc,
             models: brief.models.join(", "),
             b1: brief.baselinePeriod.start,
             b2: brief.baselinePeriod.end,
@@ -185,7 +187,7 @@ export async function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { c
       </section>
 
       <section className="rounded-3xl glass p-5">
-        <h2 className="text-sm font-semibold text-ink">{fillCr(t.moreTitle, { city: city.name })}</h2>
+        <h2 className="text-sm font-semibold text-ink">{fillCr(t.moreTitle, { city: cityLoc })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkForecast}</Link>
           {/* climate + best-time share the 50k gate — link only where indexable. */}
@@ -247,7 +249,7 @@ export function ClimateRiskFallback({ city, slug, lang = "en" }: { city: City; s
   const fbLd = jsonLdScript([
     trailLd([{ name: home, url: `${prefix}/` }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: t.crumb, url: `${prefix}/climate-risk/${citySlug(city)}` }]),
     placeLd(city, prefix),
-    webPageLd({ path: `${prefix}/climate-risk/${citySlug(city)}`, name: fillCr(t.h1, { city: city.name, country }), dateModified: new Date().toISOString(), inLanguage: inLang(lang) }),
+    webPageLd({ path: `${prefix}/climate-risk/${citySlug(city)}`, name: fillCr(t.h1, { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: inLang(lang) }),
   ]);
   return (
     <div className="space-y-5 pb-6">
@@ -256,11 +258,11 @@ export function ClimateRiskFallback({ city, slug, lang = "en" }: { city: City; s
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
         <Link href={`${prefix}/`} className="transition hover:text-ink">{home}</Link>
         <span className="mx-1.5 opacity-40">/</span>
-        <Link href={`${prefix}${cityPath(city)}`} className="transition hover:text-ink">{city.name}</Link>
+        <Link href={`${prefix}${cityPath(city)}`} className="transition hover:text-ink">{cityLoc}</Link>
         <span className="mx-1.5 opacity-40">/</span>
         <span className="text-ink-soft">{t.crumb}</span>
       </nav>
-      <ViewHero view="climate-risk" eyebrow={t.crumb} title={fillCr(t.h1, { city: city.name, country })} summary={fillCr(t.fallbackLead, { city: city.name })} />
+      <ViewHero view="climate-risk" eyebrow={t.crumb} title={fillCr(t.h1, { city: cityLoc, country })} summary={fillCr(t.fallbackLead, { city: cityLoc })} />
       <div className="flex flex-wrap gap-2">
         <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkForecast}</Link>
         <Link href={`${prefix}/climate/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkClimate}</Link>

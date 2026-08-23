@@ -102,7 +102,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
       { name: country, url: `${prefix}/country/${cs}` },
       { name: ps(lang, "best.breadcrumb"), url: `${prefix}/best-weather/${cs}` },
     ]),
-    itemListLd(`Best weather in ${countryEn}`, ranked.map((r) => ({ name: r.city.name, url: cityPath(r.city) })), prefix, "Descending"),
+    itemListLd(ps(lang, "best.h1", { country }), ranked.map((r) => ({ name: localizedCity(r.city.name, lang), url: cityPath(r.city) })), prefix, "Descending"),
     webPageLd({ path: `${prefix}/best-weather/${cs}`, name: ps(lang, "best.h1", { country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     faqLd(faqs),
   ]);
