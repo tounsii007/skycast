@@ -319,6 +319,22 @@
   "leadCity": "La ratxa seca més llarga d'Austràlia ara mateix és a {city}, {value} dies des de l'última pluja. Per l'interior ressec i el sud, aquest rànquing en directe recull els {count} llocs que fa més temps que no veuen la pluja, actualitzat cada hora.",
   "leadEmpty": "On fa més temps que no plou a Austràlia, a l'interior o al sud? Quan arribin les lectures, aquest rànquing en directe ordenarà Alice Springs, Adelaida, Perth, Mildura i més per dies sense pluja."
  },
+ "dry-spell-brazil": {
+  "title": "Sequera al Brasil — Rànquing en Directe",
+  "label": "Brasil",
+  "metaTitle": "Sequera al Brasil — la ratxa més llarga sense pluja en directe",
+  "metaDesc": "Rànquing de sequera en directe del Brasil: on fa més temps que no plou, del sertão semiàrid del Nordeste a les planes del sud, actualitzat cada hora.",
+  "leadCity": "La ratxa més llarga sense pluja del Brasil és a {city}, ja {value} dies des de l'última pluja de debò. El sertão del Nordeste hi conviu: un interior semiàrid tan gran com França, on les pluges fallen prou sovint perquè tota la regió estigui pensada al voltant d'aquesta possibilitat. {count} ciutats ordenades per dies sense pluja.",
+  "leadEmpty": "La sequera del Nordeste del 2012 al 2018 va durar sis anys i va buidar els embassaments de nou estats. Quan arribin les mesures, aquest rànquing mostrarà la ratxa actual ciutat per ciutat, comptant els dies des de l'últim mil·límetre."
+ },
+ "dry-spell-mexico": {
+  "title": "Sequera a Mèxic — Rànquing en Directe",
+  "label": "Mèxic",
+  "metaTitle": "Sequera a Mèxic — la ratxa més llarga sense pluja en directe",
+  "metaDesc": "Rànquing de sequera en directe de Mèxic: on fa més temps que no plou, del desert de Chihuahua a l'altiplà central, actualitzat cada hora.",
+  "leadCity": "La ratxa més llarga sense pluja de Mèxic és a {city}, {value} dies des de l'última pluja de debò. Al nord del Tròpic de Càncer el país és desert, i allà l'estació seca va de novembre fins al juny — la pregunta no és si farà sec, sinó fins a quin punt de l'estiu s'allargarà l'espera. {count} ciutats ordenades per dies sense pluja.",
+  "leadEmpty": "Dos terços de Mèxic són àrids o semiàrids, i els embassaments que abasteixen Monterrey i el Bajío es reomplen en una estació de pluges de només uns quants mesos. Quan arribin les mesures, aquest rànquing comptarà els dies des de l'últim mil·límetre, ciutat per ciutat."
+ },
  "dry-spell-spain": {
   "title": "Ratxa seca a Espanya — Rànquing en directe",
   "label": "Espanya",
@@ -406,6 +422,14 @@
   "metaDesc": "Rànquing de sensació de calor en directe dels Emirats Àrabs Units: on la temperatura aparent és més alta ara mateix, mentre la humitat del Golf agreuja la calor, actualitzat cada hora.",
   "leadCity": "Ara mateix, els EAU noten més calor a {city}, amb una temperatura aparent de {value} °C. Mentre l'aire humit del Golf agreuja la calor del desert, aquest rànquing en directe recull els {count} llocs on es nota més calor, actualitzat cada hora.",
   "leadEmpty": "On noten més calor els EAU ara mateix, a la costa o a l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Dubai, Abu Dhabi, Sharjah, Al-Ain i més per temperatura aparent."
+ },
+ "fire-brazil": {
+  "title": "Risc d'Incendi al Brasil — Rànquing en Directe",
+  "label": "Brasil",
+  "metaTitle": "Risc d'incendi al Brasil — on el risc és més alt en directe",
+  "metaDesc": "Rànquing del risc d'incendi en directe del Brasil: on la calor, la sequedat i el vent se sumen en el risc més alt ara mateix, del Cerrado al sud de l'Amazònia, actualitzat cada hora.",
+  "leadCity": "El risc d'incendi més alt del Brasil és ara a {city}, amb un índex de {value}. Els mesos crítics són agost i setembre, quan el Cerrado fa setmanes que és sec i el vent s'aixeca — i l'arc de la desforestació, al sud de l'Amazònia, crema en la mateixa finestra. {count} ciutats ordenades per índex de risc d'incendi.",
+  "leadEmpty": "L'índex reuneix temperatura, humitat, vent i dies des de l'última pluja en una sola xifra, perquè cap d'aquests factors no obre tot sol una temporada de focs. Les xifres del Cerrado, el Pantanal i el sud de l'Amazònia arribaran així que hi hagi mesures."
  },
  "fire-weather-australia": {
   "title": "Risc d'incendi a Austràlia — Rànquing en directe",
@@ -1415,6 +1439,14 @@
   "leadCity": "Enlloc de Malàisia no plou ara mateix tant com a {city}, amb {value} mm previstos en la finestra de previsió immediata. De la costa de Kelantan, sota el monsó del nord-est, fins als pobles fluvials de Sarawak, aquest rànquing en directe ordena les {count} ciutats més plujoses del país, actualitzat cada hora.",
   "leadEmpty": "Quina banda del país rep la pluja en aquest moment, la costa est amarada pel tengkujuh o l'altra riba del mar de la Xina Meridional? Així que arribin les lectures, aquest rànquing ordenarà Kuantan, Kota Bharu, Kuching, Sandakan i més per precipitació."
  },
+ "heavy-rain-mexico": {
+  "title": "Pluges Intenses a Mèxic — Rànquing en Directe",
+  "label": "Mèxic",
+  "metaTitle": "Pluges intenses a Mèxic — les ciutats més plujoses en directe",
+  "metaDesc": "Rànquing de pluja en directe de Mèxic: on les dues hores vinents deixen més aigua, de la costa del Golf al vessant del Pacífic sota el monsó d'estiu, actualitzat cada hora.",
+  "leadCity": "La pluja més intensa de Mèxic cau ara sobre {city}, amb {value} mm previstos en dues hores. Gairebé tota la pluja del país cau entre juny i octubre i quasi res fora d'aquests mesos — una estació humida tan concentrada que una sola tempesta pot descarregar en una tarda el total d'un mes. {count} ciutats, reordenades cada hora.",
+  "leadEmpty": "La Sierra Madre parteix en dos la pluja del país: el vessant del Golf recull la humitat de l'est, el del Pacífic espera el monsó i els sistemes tropicals que el segueixen. Quan arribi el nowcast, el rànquing ordenarà Ciutat de Mèxic, Veracruz, Villahermosa, Acapulco i més per mil·límetres."
+ },
  "heavy-rain-mozambique": {
   "title": "Pluja a Moçambic — Previsió immediata en directe",
   "label": "Moçambic",
@@ -1839,6 +1871,14 @@
   "leadCity": "Ordenades per velocitat del vent, les {count} ciutats de Bèlgica comencen amb {city}, a {value} km/h. Els cops més durs arriben amb les depressions que baixen pel sud del mar del Nord; el vent es fica llavors terra endins pel curs de l'Escalda, i l'altiplà pelat dels Alts Fagnes no té res que el freni. Cada hora la llista es torna a construir.",
   "leadEmpty": "Aquest rànquing espera les primeres mesures de vent. Quan arribin, Ostende, Bruges, Gant i Brussel·les ocuparan el seu lloc per velocitat, amb la costa exposada del mar del Nord normalment per davant de l'interior arrecerat."
  },
+ "storm-brazil": {
+  "title": "Temporals al Brasil — Rànquing de Vent en Directe",
+  "label": "Brasil",
+  "metaTitle": "Temporals al Brasil — les ciutats més ventoses en directe",
+  "metaDesc": "Rànquing de vent en directe del Brasil: quines ciutats reben el vent més fort quan els ciclons del sud es formen davant la costa, de Rio Grande do Sul al litoral de São Paulo, actualitzat cada hora.",
+  "leadCity": "El vent més fort del Brasil bufa ara a {city}, amb {value} km/h. Els sistemes que fan mal neixen al sud, on l'aire fred de la Pampa troba l'aigua càlida de l'Atlàntic — la mateixa configuració que va donar Catarina el 2004, l'únic huracà mai registrat a l'Atlàntic Sud. {count} ciutats, ordenades per velocitat del vent.",
+  "leadEmpty": "A l'Amazònia rarament bufa fort; al sud, sí. Santa Catarina i Rio Grande do Sul reben els ciclons extratropicals que es formen davant d'aquesta costa cada hivern. Quan arribin les mesures, el rànquing ordenarà les ciutats brasileres per velocitat del vent."
+ },
  "storm-china": {
   "title": "Tifons i temporals a la Xina — classificació de vent en directe",
   "label": "Xina",
@@ -1942,6 +1982,14 @@
   "metaDesc": "Rànquing de vent en directe del Japó: les ciutats amb més vent mentre els tifons i els fronts estacionals pugen per l'arxipèlag, actualitzat cada hora.",
   "leadCity": "El lloc amb més vent del Japó ara mateix és {city}, amb {value} km/h. Mentre els tifons i els fronts estacionals pugen per l'arxipèlag, aquest rànquing en directe recull les {count} ciutats amb més vent del país, actualitzat cada hora.",
   "leadEmpty": "Fins a quin punt és tempestuós el Japó ara mateix, a Okinawa i Kyushu o a la costa del Pacífic? Quan arribin les lectures, aquest rànquing en directe ordenarà Naha, Kagoshima, Tòquio, Osaka i més per velocitat del vent."
+ },
+ "storm-mexico": {
+  "title": "Huracans i Tempestes a Mèxic — Rànquing de Vent en Directe",
+  "label": "Mèxic",
+  "metaTitle": "Huracans i tempestes a Mèxic — les ciutats més ventoses en directe",
+  "metaDesc": "Rànquing de vent en directe de Mèxic: quines ciutats reben el vent més fort, de la costa dels huracans al Pacífic fins al Yucatán i el Golf, actualitzat cada hora.",
+  "leadCity": "El vent més fort de Mèxic bufa a {city}, amb {value} km/h. Pocs països estan exposats a dues conques d'huracans alhora: el Pacífic oriental és la més activa de les dues, i el Yucatán mira l'Atlàntic per damunt d'aigua càlida i oberta. {count} ciutats, ordenades per velocitat del vent.",
+  "leadEmpty": "Baixa Califòrnia Sud, la costa de Guerrero i la península del Yucatán són en tres rutes d'aproximació diferents, i poques temporades les perdonen totes tres. Les mesures ordenaran les ciutats mexicanes per velocitat del vent tan bon punt arribin."
  },
  "storm-netherlands": {
   "title": "Temporals als Països Baixos — Vent i pluja en directe",

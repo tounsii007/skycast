@@ -319,6 +319,22 @@
   "leadCity": "Den lengste tørkeperioden i Australia akkurat nå er ved {city}, {value} døgn siden siste regn. Over det uttørkede innlandet og i sør lister denne sanntidsrangeringen de {count} stedene som har gått lengst uten regn, oppdatert hver time.",
   "leadEmpty": "Hvor har det gått lengst uten regn i Australia — innlandet eller sør? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Alice Springs, Adelaide, Perth, Mildura og flere etter døgn siden regn."
  },
+ "dry-spell-brazil": {
+  "title": "Tørkeperiode i Brasil — sanntidsrangering",
+  "label": "Brasil",
+  "metaTitle": "Tørkeperiode i Brasil — lengste tid uten regn, live",
+  "metaDesc": "Sanntids tørkerangering for Brasil: hvor det har gått lengst uten regn, fra den halvtørre sertãoen i nordøst til slettene i sør, oppdatert hver time.",
+  "leadCity": "Den lengste tørkeperioden i Brasil løper i {city}, nå {value} døgn siden siste ordentlige regn. Sertãoen i nordøst lever med det: et halvtørt innland på størrelse med Frankrike, der regnet uteblir så ofte at hele regionen er bygd rundt den muligheten. {count} byer etter døgn siden regn.",
+  "leadEmpty": "Tørken i nordøst varte fra 2012 til 2018 i seks år og tømte magasinene i ni delstater. Rangeringen teller den pågående perioden by for by i døgn siden siste millimeter, så snart målingene kommer inn."
+ },
+ "dry-spell-mexico": {
+  "title": "Tørkeperiode i Mexico — sanntidsrangering",
+  "label": "Mexico",
+  "metaTitle": "Tørkeperiode i Mexico — lengste tid uten regn, live",
+  "metaDesc": "Sanntids tørkerangering for Mexico: hvor det har gått lengst uten regn, fra Chihuahua-ørkenen til det sentrale høylandet, oppdatert hver time.",
+  "leadCity": "Den lengste tørkeperioden i Mexico løper i {city}, {value} døgn siden siste ordentlige regn. Nord for Krepsens vendekrets er landet ørken, og tørketiden går der fra november rett inn i juni — spørsmålet er ikke om det blir tørt, men hvor langt ut i sommeren ventingen varer. {count} byer etter døgn siden regn.",
+  "leadEmpty": "To tredeler av Mexico er tørt eller halvtørt, og magasinene som forsyner Monterrey og Bajío fylles av en regntid på bare noen få måneder. Her telles døgnene siden siste millimeter, by for by, så snart målingene er inne."
+ },
  "dry-spell-spain": {
   "title": "Tørkeperiode i Spania — sanntidsrangering",
   "label": "Spania",
@@ -406,6 +422,14 @@
   "metaDesc": "Sanntids rangering av følt temperatur i De forente arabiske emirater: hvor den følte temperaturen er høyest akkurat nå, når fukten fra Gulfen forsterker heten, oppdatert hver time.",
   "leadCity": "Emiratene føles varmest akkurat nå i {city}, med en følt temperatur på {value} °C. Når den fuktige gulfluften forsterker ørkenheten, lister denne sanntidsrangeringen de {count} stedene som føles varmest, oppdatert hver time.",
   "leadEmpty": "Hvor føles det varmest i Emiratene nå — kysten eller innlandet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Dubai, Abu Dhabi, Sharjah, Al Ain og flere etter følt temperatur."
+ },
+ "fire-brazil": {
+  "title": "Brannfare i Brasil — sanntidsrangering",
+  "label": "Brasil",
+  "metaTitle": "Brannfare i Brasil — hvor risikoen er høyest, live",
+  "metaDesc": "Sanntidsrangering av brannfare for Brasil: hvor varme, tørke og vind akkurat nå går sammen til høyest risiko, fra Cerradoen til sørlige Amazonas, oppdatert hver time.",
+  "leadCity": "Høyest brannfare i Brasil gjelder nå {city}, med verdien {value}. August og september er de farlige månedene, når Cerradoen har ligget tørr i uker og vinden tar seg opp — og hogstbuen langs sørlige Amazonas brenner i det samme vinduet. {count} byer etter brannfareverdi.",
+  "leadEmpty": "Temperatur, luftfuktighet, vind og dagene siden siste regn samles her i ett tall, for ingen av dem starter en brannsesong alene. Så snart målingene er inne, følger tallene for Cerradoen, Pantanal og sørlige Amazonas."
  },
  "fire-weather-australia": {
   "title": "Brannfare i Australia — sanntidsrangering",
@@ -1407,6 +1431,14 @@
   "leadCity": "Ingen by i Malaysia er våtere akkurat nå enn {city}, med {value} mm ventet i varselvinduet. Fra Kelantan-kysten i grepet på nordøstmonsunen til elvebyene i Sarawak ordner denne sanntidsrangeringen landets {count} våteste byer, oppdatert hver time.",
   "leadEmpty": "Hvilken side av landet får regnet i dette øyeblikket — den tengkujuh-våte østkysten, eller den andre bredden av Sørkinahavet? Straks målingene lander, sorterer denne rangeringen Kuantan, Kota Bharu, Kuching, Sandakan og flere etter nedbør."
  },
+ "heavy-rain-mexico": {
+  "title": "Kraftig regn i Mexico — sanntidsrangering",
+  "label": "Mexico",
+  "metaTitle": "Kraftig regn i Mexico — de våteste byene live",
+  "metaDesc": "Sanntids regnrangering for Mexico: hvor de neste to timene gir mest regn, fra Mexicogolfens kyst til stillehavssiden under sommermonsunen, oppdatert hver time.",
+  "leadCity": "Kraftigst regner det i Mexico over {city}, med {value} mm innen to timer. Mesteparten av landets regn faller mellom juni og oktober og nesten ingenting utenom — en regntid så konsentrert at ett enkelt tordenvær kan levere en månedssum på en ettermiddag. {count} byer, omsortert hver time.",
+  "leadEmpty": "Sierra Madre deler landets regn i to: golfsiden fanger den østlige fuktigheten, stillehavssiden venter på monsunen og de tropiske systemene bak den. Så snart nowcastet er inne, sorterer rangeringen Mexico by, Veracruz, Villahermosa, Acapulco og flere etter millimeter."
+ },
  "heavy-rain-mozambique": {
   "title": "Regn i Mosambik — sanntidsvarsel",
   "label": "Mosambik",
@@ -1823,6 +1855,14 @@
   "leadCity": "Sortert etter vindstyrke begynner lista over Belgias {count} byer med {city} på {value} km/t. De hardeste kastene kommer med lavtrykk som glir sørover i Nordsjøen; vinden løper så innover langs Schelde, og det nakne platået Hautes Fagnes har ingenting å bryte den med. Hver time bygges lista opp på nytt.",
   "leadEmpty": "Denne rangeringen venter på de første vindmålingene. Når de først tikker inn, tar Ostende, Brugge, Gent og Brussel plassene sine etter vindstyrke, og den værutsatte nordsjøkysten ligger som regel foran det lune innlandet."
  },
+ "storm-brazil": {
+  "title": "Stormer i Brasil — sanntids vindrangering",
+  "label": "Brasil",
+  "metaTitle": "Stormer i Brasil — de mest vindfulle byene live",
+  "metaDesc": "Sanntids vindrangering for Brasil: hvilke byer får hardest vind når sørlige sykloner dannes utenfor kysten, fra Rio Grande do Sul til kysten ved São Paulo, oppdatert hver time.",
+  "leadCity": "Hardest blåser det i Brasil ved {city}, {value} km/t. De skadelige systemene dannes i sør, der kaldluft fra Pampas møter varmt atlanterhavsvann — samme oppstilling som ga Catarina i 2004, den eneste orkanen som noen gang er målt i Sør-Atlanteren. {count} byer, sortert etter vindhastighet.",
+  "leadEmpty": "I Amazonas blåser det sjelden hardt; i sør gjør det. Santa Catarina og Rio Grande do Sul tar imot de ekstratropiske syklonene som dannes utenfor denne kysten hver vinter. Så snart målingene er inne, sorterer rangeringen Brasils byer etter vindhastighet."
+ },
  "storm-china": {
   "title": "Tyfoner og stormer i Kina — sanntids vindrangering",
   "label": "Kina",
@@ -1926,6 +1966,14 @@
   "metaDesc": "Sanntids vindrangering for Japan: de mest vindfulle byene mens tyfoner og sesongfronter trekker opp langs øyriket, oppdatert hver time.",
   "leadCity": "Det mest vindfulle stedet i Japan akkurat nå er {city} med {value} km/t. Mens tyfoner og sesongfronter trekker opp langs øyriket, lister denne sanntidsrangeringen landets {count} mest vindfulle byer, oppdatert hver time.",
   "leadEmpty": "Hvor stormfullt er det i Japan nå — Okinawa og Kyushu eller Stillehavskysten? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Naha, Kagoshima, Tokyo, Osaka og flere etter vindstyrke."
+ },
+ "storm-mexico": {
+  "title": "Orkaner og stormer i Mexico — sanntids vindrangering",
+  "label": "Mexico",
+  "metaTitle": "Orkaner og stormer i Mexico — de mest vindfulle byene live",
+  "metaDesc": "Sanntids vindrangering for Mexico: hvilke byer får hardest vind, fra stillehavskystens orkanbelte til Yucatán og Mexicogolfen, oppdatert hver time.",
+  "leadCity": "Hardest blåser det i Mexico ved {city}, {value} km/t. Få land ligger ved to orkanbassenger samtidig: det østlige Stillehavet er det travleste av de to, og Yucatán vender mot Atlanteren over åpent varmt vann. {count} byer, sortert etter vindhastighet.",
+  "leadEmpty": "Baja California Sur, kysten i Guerrero og Yucatán-halvøya ligger på tre ulike innflygninger, og en sesong sparer sjelden alle tre. Målingene rangerer Mexicos byer etter vindhastighet så snart de er inne."
  },
  "storm-netherlands": {
   "title": "Stormer i Nederland — vind og regn live",

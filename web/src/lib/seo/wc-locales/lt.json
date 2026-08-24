@@ -319,6 +319,22 @@
   "leadCity": "Ilgiausias sausros ruožas Australijoje dabar — {city}, {value} d. nuo paskutinio lietaus. Išdžiūvusiame krašto viduje ir pietuose šis tiesioginis reitingas išvardija {count} vietas, ilgiausiai išbuvusias be lietaus, ir atnaujinamas kas valandą.",
   "leadEmpty": "Kur Australijoje ilgiausiai nelijo — krašto viduje ar pietuose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal dienas be lietaus surikiuos Alis Springsą, Adelaidę, Pertą, Mildūrą ir kitus."
  },
+ "dry-spell-brazil": {
+  "title": "Sausra Brazilijoje — tiesioginė lentelė",
+  "label": "Brazilija",
+  "metaTitle": "Sausra Brazilijoje — ilgiausia serija be lietaus tiesiogiai",
+  "metaDesc": "Brazilijos sausros lentelė tiesiogiai: kur ilgiausiai nelijo, nuo šiaurės rytų pusiau sausos sertanos iki pietinių lygumų, atnaujinama kas valandą.",
+  "leadCity": "Ilgiausia sausros serija Brazilijoje tęsiasi mieste {city} — jau {value} dienų nuo paskutinio tikro lietaus. Šiaurės rytų sertana su tuo gyvena: Prancūzijos dydžio pusiau sausas vidus, kur lietūs nepasirodo pakankamai dažnai, kad visas kraštas būtų sudėliotas aplink tokią galimybę. {count} miestai pagal dienas be lietaus.",
+  "leadEmpty": "Šiaurės rytų sausra nuo 2012 iki 2018 metų truko šešerius metus ir ištuštino tvenkinius devyniose valstijose. Kai tik ateis matavimai, ši lentelė parodys dabartinę seriją miestas po miesto, skaičiuodama dienas nuo paskutinio milimetro."
+ },
+ "dry-spell-mexico": {
+  "title": "Sausra Meksikoje — tiesioginė lentelė",
+  "label": "Meksika",
+  "metaTitle": "Sausra Meksikoje — ilgiausia serija be lietaus tiesiogiai",
+  "metaDesc": "Meksikos sausros lentelė tiesiogiai: kur ilgiausiai nelijo, nuo Čiuavos dykumos iki centrinės aukštumos, atnaujinama kas valandą.",
+  "leadCity": "Ilgiausia sausros serija Meksikoje tęsiasi mieste {city} — {value} dienų nuo paskutinio tikro lietaus. Į šiaurę nuo Vėžio atogrąžos šalis yra dykuma, ir sausasis sezonas ten tęsiasi nuo lapkričio iki pat birželio: klausimas ne ar bus sausa, o kaip giliai į vasarą nusitęs laukimas. {count} miestai pagal dienas be lietaus.",
+  "leadEmpty": "Du trečdaliai Meksikos yra sausi arba pusiau sausi, o tvenkinius, maitinančius Monterėjų ir Bachijo, pripildo vos kelių mėnesių lietaus sezonas. Kai tik ateis matavimai, ši lentelė skaičiuos dienas nuo paskutinio milimetro kiekviename mieste."
+ },
  "dry-spell-spain": {
   "title": "Sausros ruožas Ispanijoje — tiesioginis reitingas",
   "label": "Ispanija",
@@ -406,6 +422,14 @@
   "metaDesc": "Tiesioginis juntamosios temperatūros reitingas Jungtiniams Arabų Emyratams: kur juntamoji temperatūra šiuo metu aukščiausia, Persijos įlankos drėgmei aštrinant karštį, atnaujinama kas valandą.",
   "leadCity": "Karščiausia Jungtiniuose Arabų Emyratuose dabar jaučiama {city}, kur juntamoji temperatūra siekia {value} °C. Drėgnam Persijos įlankos orui dar labiau paaštrinant dykumos karštį, šis tiesioginis reitingas išvardija {count} vietas, kuriose jaučiama karščiausia, ir atnaujinamas kas valandą.",
   "leadEmpty": "Kur šiuo metu Emyratuose jaučiama karščiausia — pakrantėje ar krašto viduje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal juntamąją temperatūrą surikiuos Dubajų, Abu Dabį, Šardžą, Al Ainą ir kitus."
+ },
+ "fire-brazil": {
+  "title": "Gaisrų pavojus Brazilijoje — tiesioginė lentelė",
+  "label": "Brazilija",
+  "metaTitle": "Gaisrų pavojus Brazilijoje — kur rizika didžiausia tiesiogiai",
+  "metaDesc": "Brazilijos gaisrų pavojaus lentelė tiesiogiai: kur karštis, sausra ir vėjas dabar susideda į didžiausią riziką, nuo Seradų iki pietinės Amazonės, atnaujinama kas valandą.",
+  "leadCity": "Didžiausias gaisrų pavojus Brazilijoje dabar yra mieste {city}, rodiklis {value}. Kritiniai mėnesiai — rugpjūtis ir rugsėjis, kai Seradai jau savaites sausi ir stiprėja vėjas, o tuo pačiu metu dega pietinės Amazonės kirtimų lankas. {count} miestai pagal gaisrų pavojaus rodiklį.",
+  "leadEmpty": "Rodiklis sujungia temperatūrą, drėgmę, vėją ir dienas nuo paskutinio lietaus į vieną skaičių, nes nė vienas iš šių veiksnių vienas gaisrų sezono neatveria. Seradų, Pantanalio ir pietinės Amazonės reikšmės pasirodys, kai tik ateis matavimai."
  },
  "fire-weather-australia": {
   "title": "Gaisrų pavojus Australijoje — tiesioginis reitingas",
@@ -1415,6 +1439,14 @@
   "leadCity": "Nė viename Malaizijos mieste dabar nelyja smarkiau nei {city} — artimiausiame prognozės lange laukiama {value} mm. Nuo šiaurės rytų musono spaudžiamos Kelantano pakrantės iki Saravako upių miestelių šis tiesioginis reitingas rikiuoja {count} lietingiausius šalies miestus ir atnaujinamas kas valandą.",
   "leadEmpty": "Kuriai šalies pusei šią akimirką tenka lietus — tengkujuh permerktai rytinei pakrantei ar tolimajam Pietų Kinijos jūros krantui? Vos gavus matavimus, šis reitingas pagal kritulius surikiuos Kuantaną, Kota Bharu, Kučingą, Sandakaną ir kitus."
  },
+ "heavy-rain-mexico": {
+  "title": "Smarkus lietus Meksikoje — tiesioginė lentelė",
+  "label": "Meksika",
+  "metaTitle": "Smarkus lietus Meksikoje — lietingiausi miestai tiesiogiai",
+  "metaDesc": "Meksikos lietaus lentelė tiesiogiai: kur artimiausios dvi valandos duos daugiausia vandens, nuo Meksikos įlankos kranto iki Ramiojo vandenyno šlaitų po vasaros musonu, atnaujinama kas valandą.",
+  "leadCity": "Smarkiausiai Meksikoje dabar lyja virš miesto {city} — {value} mm per dvi valandas. Beveik visas šalies lietus iškrenta nuo birželio iki spalio, o už šio tarpo — beveik nieko: lietaus sezonas toks suspaustas, kad viena audra per popietę gali išlieti mėnesio normą. {count} miestai, perrikiuojami kas valandą.",
+  "leadEmpty": "Siera Madrė perskiria šalies lietų pusiau: įlankos pusė gaudo drėgmę iš rytų, Ramiojo vandenyno šlaitas laukia musono ir paskui jį einančių atogrąžų sistemų. Kai ateis nowcast, lentelė surikiuos Meksiką, Verakrusą, Viljaermosą, Akapulką ir kitus pagal milimetrus."
+ },
  "heavy-rain-mozambique": {
   "title": "Lietus Mozambike — tiesioginė artimiausių valandų prognozė",
   "label": "Mozambikas",
@@ -1839,6 +1871,14 @@
   "leadCity": "Pagal vėjo greitį surikiuotų {count} Belgijos miestų sąrašą pradeda {city} — {value} km/h. Stipriausi šuorai ateina su ciklonais, slenkančiais pietine Šiaurės jūra; paskui vėjas Šeldos vaga pasuka į vidų, o plikoje Hautes Fagnes plynaukštėje jo niekas nesulaiko. Kas valandą sąrašas sudaromas iš naujo.",
   "leadEmpty": "Šis reitingas laukia pirmųjų vėjo matavimų. Kai jie ateis, Ostendė, Briugė, Gentas ir Briuselis užims vietas pagal vėjo greitį, o atvira Šiaurės jūros pakrantė paprastai lenkia užuovėjingą šalies vidų."
  },
+ "storm-brazil": {
+  "title": "Audringas vėjas Brazilijoje — tiesioginė lentelė",
+  "label": "Brazilija",
+  "metaTitle": "Audringas vėjas Brazilijoje — vėjuoti miestai tiesiogiai",
+  "metaDesc": "Brazilijos vėjo lentelė tiesiogiai: kurie miestai gauna stipriausią vėją, kai prie kranto gimsta pietiniai ciklonai, nuo Rio Grandė do Sulo iki San Paulo pakrantės, atnaujinama kas valandą.",
+  "leadCity": "Stipriausiai Brazilijoje dabar pučia mieste {city} — {value} km/val. Griaunančios sistemos gimsta pietuose, kur šaltas oras nuo Pampos susitinka su šiltu Atlanto vandeniu: būtent tokia sandara 2004 m. davė Katariną, vienintelį kada nors Pietų Atlante užfiksuotą uraganą. {count} miestai, surikiuoti pagal vėjo greitį.",
+  "leadEmpty": "Amazonėje stipriai pučia retai, o pietuose taip. Santa Katarina ir Rio Grandė do Sulas priima užatogrąžių ciklonus, kurie prie šio kranto susidaro kas žiemą. Kai tik ateis matavimai, lentelė surikiuos Brazilijos miestus pagal vėjo greitį."
+ },
  "storm-china": {
   "title": "Taifūnai ir audros Kinijoje — tiesioginė vėjo rikiuotė",
   "label": "Kinija",
@@ -1942,6 +1982,14 @@
   "metaDesc": "Tiesioginis vėjo reitingas Japonijai: vėjuotiausi miestai taifūnams ir sezoniniams frontams slenkant per archipelagą, atnaujinama kas valandą.",
   "leadCity": "Vėjuotiausia Japonijoje vieta dabar — {city}, {value} km/h. Taifūnams ir sezoniniams frontams slenkant per archipelagą, šis tiesioginis reitingas išvardija {count} vėjuotiausius šalies miestus ir atnaujinamas kas valandą.",
   "leadEmpty": "Kokios audros dabar Japonijoje — Okinavoje ir Kiušiu ar Ramiojo vandenyno pakrantėje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal vėjo greitį surikiuos Nahą, Kagošimą, Tokiją, Osaką ir kitus."
+ },
+ "storm-mexico": {
+  "title": "Uraganai ir audros Meksikoje — tiesioginė vėjo lentelė",
+  "label": "Meksika",
+  "metaTitle": "Uraganai ir audros Meksikoje — vėjuoti miestai tiesiogiai",
+  "metaDesc": "Meksikos vėjo lentelė tiesiogiai: kurie miestai gauna stipriausią vėją, nuo Ramiojo vandenyno uraganų kranto iki Jukatano ir įlankos, atnaujinama kas valandą.",
+  "leadCity": "Stipriausiai Meksikoje pučia mieste {city} — {value} km/val. Nedaug šalių yra atviros dviem uraganų baseinams iš karto: rytinis Ramusis vandenynas iš jų judresnis, o Jukatanas žvelgia į Atlantą per atvirą šiltą vandenį. {count} miestai, surikiuoti pagal vėjo greitį.",
+  "leadEmpty": "Pietinė Žemutinė Kalifornija, Gerero pakrantė ir Jukatano pusiasalis guli ant trijų skirtingų priartėjimo kelių, o sezonas retai pasigaili visų trijų. Matavimai surikiuos Meksikos miestus pagal vėjo greitį, kai tik ateis."
  },
  "storm-netherlands": {
   "title": "Audros Nyderlanduose — tiesioginiai vėjas ir lietus",

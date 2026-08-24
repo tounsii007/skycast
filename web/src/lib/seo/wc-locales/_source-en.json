@@ -184,17 +184,17 @@
   "leadEmpty": "Where is Canada coldest right now — the Prairies or the far north? Once readings arrive, this live ranking sorts Winnipeg, Edmonton, Regina, Yellowknife and more by temperature."
  },
  "cold-snap-china": {
-  "title": "Cold Wave in China â Live Ranking",
+  "title": "Cold Wave in China — Live Ranking",
   "label": "China",
-  "metaTitle": "Cold wave in China â the coldest cities live",
+  "metaTitle": "Cold wave in China — the coldest cities live",
   "metaDesc": "Live cold ranking for China: where the air is coldest as Siberian air pushes south, from Heilongjiang to the Yangtze, updated hourly.",
   "leadCity": "The coldest city in China right now is {city} at {value} °C. A cold wave pushes down out of Siberia and crosses the whole country in a few days: Harbin feels it first and hardest, and the line where it finally stalls is usually somewhere near the Yangtze. {count} cities, sorted by temperature and updated hourly.",
-  "leadEmpty": "China's heating line follows the Qinling mountains and the Huai river â north of it buildings have central heating, south of it they do not, which is why the same cold wave is lived so differently on either side. The ranking will place Harbin, Shenyang, Beijing, Shanghai and more once readings arrive."
+  "leadEmpty": "China's heating line follows the Qinling mountains and the Huai river — north of it buildings have central heating, south of it they do not, which is why the same cold wave is lived so differently on either side. The ranking will place Harbin, Shenyang, Beijing, Shanghai and more once readings arrive."
  },
  "cold-snap-denmark": {
-  "title": "Cold Snap in Denmark â Live Ranking",
+  "title": "Cold Snap in Denmark — Live Ranking",
   "label": "Denmark",
-  "metaTitle": "Cold snap in Denmark â the coldest towns live",
+  "metaTitle": "Cold snap in Denmark — the coldest towns live",
   "metaDesc": "Live cold ranking for Denmark: where the air is coldest as easterly air crosses the Baltic, from inland Jutland to the islands, updated hourly.",
   "leadCity": "{city} is Denmark's coldest town right now, at {value} °C. Danish cold comes from the east, and the sea decides who feels it: inland Jutland gives up its warmth quickly, while the islands hold the water's heat a while longer. {count} towns, sorted by temperature and updated hourly.",
   "leadEmpty": "No part of Denmark lies more than about 52 km from salt water, so a cold snap here is really a question of how long the sea can hold out. The ranking places Karup, Billund, Aalborg, Copenhagen and the others once readings arrive."
@@ -216,12 +216,12 @@
   "leadEmpty": "Where is Finland coldest right now — Lapland or the interior? Once readings arrive, this live ranking sorts Sodankylä, Kuusamo, Rovaniemi, Helsinki and more by temperature."
  },
  "cold-snap-iceland": {
-  "title": "Cold Snap in Iceland â Live Ranking",
+  "title": "Cold Snap in Iceland — Live Ranking",
   "label": "Iceland",
-  "metaTitle": "Cold snap in Iceland â the coldest places live",
+  "metaTitle": "Cold snap in Iceland — the coldest places live",
   "metaDesc": "Live cold ranking for Iceland: where the air is coldest right now, from the inland highlands to the current-warmed coast, updated hourly.",
   "leadCity": "The coldest air in Iceland is sitting over {city} at {value} °C. Iceland reaches 66° north and ought to be far colder than it is — the Irminger Current keeps the coast unreasonably mild, so the real cold lives inland, away from the water. {count} places sorted by temperature.",
-  "leadEmpty": "ReykjavÃ­k's January average is milder than Warsaw's, a city twelve degrees of latitude further south â that is the ocean's doing. Away from the coast the arithmetic changes completely, and the ranking will show by how much once readings arrive."
+  "leadEmpty": "Reykjavík's January average is milder than Warsaw's, a city twelve degrees of latitude further south — that is the ocean's doing. Away from the coast the arithmetic changes completely, and the ranking will show by how much once readings arrive."
  },
  "cold-snap-kazakhstan": {
   "title": "Cold Snap in Kazakhstan — Live Temperatures",
@@ -319,6 +319,22 @@
   "leadCity": "The longest dry spell in Australia right now is at {city}, {value} days since the last rain. Across the parched interior and the south, this live ranking lists the {count} places that have gone longest without rain, updated hourly.",
   "leadEmpty": "Where has Australia gone longest without rain — the interior or the south? Once readings arrive, this live ranking sorts Alice Springs, Adelaide, Perth, Mildura and more by days since rain."
  },
+ "dry-spell-brazil": {
+  "title": "Dry Spell in Brazil — Live Ranking",
+  "label": "Brazil",
+  "metaTitle": "Dry spell in Brazil — the longest run without rain live",
+  "metaDesc": "Live dry-spell ranking for Brazil: where it has gone longest without rain, from the semi-arid sertão of the Northeast to the southern plains, updated hourly.",
+  "leadCity": "The longest dry spell in Brazil is at {city}, now {value} days since the last real rain. The sertão of the Northeast lives with this: a semi-arid interior the size of France where the rains fail often enough that the whole region is built around the possibility. {count} cities ranked by days since rain.",
+  "leadEmpty": "The Northeast's drought of 2012 to 2018 ran for six years and emptied reservoirs across nine states. This ranks the current run city by city, counting days since the last millimetre, as soon as the readings arrive."
+ },
+ "dry-spell-mexico": {
+  "title": "Dry Spell in Mexico — Live Ranking",
+  "label": "Mexico",
+  "metaTitle": "Dry spell in Mexico — the longest run without rain live",
+  "metaDesc": "Live dry-spell ranking for Mexico: where it has gone longest without rain, from the Chihuahuan desert to the central highlands, updated hourly.",
+  "leadCity": "The longest dry spell in Mexico is at {city}, {value} days since the last real rain. North of the Tropic of Cancer the country is desert, and the dry season there runs from November clean through to June — the question is not whether it will be dry but how far into the summer the wait goes. {count} cities ranked by days since rain.",
+  "leadEmpty": "Two-thirds of Mexico is arid or semi-arid, and the reservoirs that supply Monterrey and the Bajío are refilled by a wet season that is only a few months long. This counts the days since the last millimetre, city by city, once readings arrive."
+ },
  "dry-spell-spain": {
   "title": "Dry Spell in Spain — Live Ranking",
   "label": "Spain",
@@ -336,12 +352,12 @@
   "leadEmpty": "Where has the USA gone longest without rain — the Southwest or California? Once readings arrive, this live ranking sorts Phoenix, Las Vegas, Los Angeles, El Paso and more by days since rain."
  },
  "dust-storm-china": {
-  "title": "Sandstorms in China â Live Ranking",
+  "title": "Sandstorms in China — Live Ranking",
   "label": "China",
-  "metaTitle": "Sandstorms in China â where the dust is thickest live",
+  "metaTitle": "Sandstorms in China — where the dust is thickest live",
   "metaDesc": "Live desert-dust ranking for China: where the air carries the most sand as spring winds lift the Gobi, from Inner Mongolia to Beijing, updated hourly.",
   "leadCity": "The thickest dust in China right now is over {city}, at {value} µg/m³. Spring is sandstorm season: a cold front crossing the Gobi and the Taklamakan lifts the surface and carries it east, and Beijing has woken under an orange sky more than once in April. {count} cities ranked by desert-dust concentration.",
-  "leadEmpty": "This ranks the sand itself rather than general pollution â the CAMS desert-dust field, so a spring storm off the Gobi shows up as what it is instead of being folded into the AQI. Figures follow as soon as the model run lands."
+  "leadEmpty": "This ranks the sand itself rather than general pollution — the CAMS desert-dust field, so a spring storm off the Gobi shows up as what it is instead of being folded into the AQI. Figures follow as soon as the model run lands."
  },
  "dust-storm-sudan": {
   "title": "Haboob Dust in Sudan — Live Tracker",
@@ -406,6 +422,14 @@
   "metaDesc": "Live feels-like ranking for the United Arab Emirates: where the apparent temperature is highest right now, as Gulf humidity compounds the heat, updated hourly.",
   "leadCity": "The UAE feels hottest right now in {city}, at an apparent {value} °C. As the humid Gulf air compounds the desert heat, this live ranking lists the {count} places that feel hottest, updated hourly.",
   "leadEmpty": "Where does the UAE feel hottest right now — the coast or the interior? Once readings arrive, this live ranking sorts Dubai, Abu Dhabi, Sharjah, Al Ain and more by apparent temperature."
+ },
+ "fire-brazil": {
+  "title": "Fire Danger in Brazil — Live Ranking",
+  "label": "Brazil",
+  "metaTitle": "Fire danger in Brazil — where the risk is highest live",
+  "metaDesc": "Live fire-danger ranking for Brazil: where heat, dryness and wind combine into the highest risk right now, from the Cerrado to the southern Amazon, updated hourly.",
+  "leadCity": "The highest fire danger in Brazil right now is at {city}, scoring {value}. The dangerous months are August and September, when the Cerrado has been dry for weeks and the wind picks up — and the arc of clearing along the southern Amazon burns in the same window. {count} cities ranked by fire-danger score.",
+  "leadEmpty": "This combines temperature, humidity, wind and the days since rain into one number, because no single one of them starts a fire season. Figures follow for the Cerrado, the Pantanal and the southern Amazon as soon as readings land."
  },
  "fire-weather-australia": {
   "title": "Fire Weather in Australia — Live Ranking",
@@ -488,12 +512,12 @@
   "leadEmpty": "Where is Ireland's frost hardest tonight — the midlands or the west? Once readings arrive, this live ranking sorts Athlone, Mullingar, Birr, Kilkenny and more by overnight low."
  },
  "frost-norway": {
-  "title": "Frost in Norway â Live Ranking",
+  "title": "Frost in Norway — Live Ranking",
   "label": "Norway",
-  "metaTitle": "Frost in Norway â the coldest nights live",
+  "metaTitle": "Frost in Norway — the coldest nights live",
   "metaDesc": "Live frost ranking for Norway: where tonight's low is deepest, from the inland valleys where cold air pools to the northern plateaus, updated hourly.",
   "leadCity": "Tonight's hardest frost in Norway is at {city}, where the low reaches {value} °C. Cold air is heavy and Norway is built of valleys: on a clear, calm night it drains off the slopes and settles on the valley floor, which is why the records are inland and never on the coast. {count} places ranked by overnight low.",
-  "leadEmpty": "Norway's cold record, â51.4 Â°C, was set at Karasjok on New Year's Day 1886 in exactly this way â a clear night, no wind, and a valley floor for the cold to collect in. Tonight's lows will be ranked as soon as the forecasts arrive."
+  "leadEmpty": "Norway's cold record, −51.4 °C, was set at Karasjok on New Year's Day 1886 in exactly this way — a clear night, no wind, and a valley floor for the cold to collect in. Tonight's lows will be ranked as soon as the forecasts arrive."
  },
  "frost-uk": {
   "title": "Frost in the UK — Live Ranking",
@@ -1136,12 +1160,12 @@
   "leadEmpty": "Is the desert north hotter than the eastern plains today? The table fills in as soon as observations arrive, placing Dongola, Atbara, Kassala, Wad Madani and El Obeid in order of temperature."
  },
  "heatwave-sweden": {
-  "title": "Heatwave in Sweden â Live Temperatures",
+  "title": "Heatwave in Sweden — Live Temperatures",
   "label": "Sweden",
-  "metaTitle": "Heatwave in Sweden â the hottest towns live",
-  "metaDesc": "Live heat ranking for Sweden: the warmest towns from the SkÃ¥ne plains to the MÃ¤laren valley â and how far north the heat is reaching, updated hourly.",
+  "metaTitle": "Heatwave in Sweden — the hottest towns live",
+  "metaDesc": "Live heat ranking for Sweden: the warmest towns from the Skåne plains to the Mälaren valley — and how far north the heat is reaching, updated hourly.",
   "leadCity": "Sweden's warmest town right now is {city} at {value} °C. Swedish heat is a long-daylight business: at this latitude midsummer gives Stockholm more than eighteen hours of sun, and the short nights never quite hand the warmth back. {count} towns ranked by temperature, updated hourly.",
-  "leadEmpty": "The summer of 2018 pushed 30 Â°C past the Arctic Circle and set the forests alight â Swedish heat has not been only a southern story for some time. The ranking sorts MalmÃ¶, VÃ¤xjÃ¶, Stockholm, Uppsala and towns a good deal further north once readings arrive."
+  "leadEmpty": "The summer of 2018 pushed 30 °C past the Arctic Circle and set the forests alight — Swedish heat has not been only a southern story for some time. The ranking sorts Malmö, Växjö, Stockholm, Uppsala and towns a good deal further north once readings arrive."
  },
  "heatwave-switzerland": {
   "title": "Heatwave in Switzerland — Live Temperatures",
@@ -1242,8 +1266,8 @@
  "heatwave-uzbekistan": {
   "title": "Heatwave in Uzbekistan — Live Heat Tracker",
   "label": "Uzbekistan",
-  "metaDesc": "Live temperature ranking for Uzbekistan, from the Kyzylkum sands to the Fergana valley, showing which city bears the worst of the heat, updated on the hour.",
   "metaTitle": "Heatwave in Uzbekistan — where the country is hottest",
+  "metaDesc": "Live temperature ranking for Uzbekistan, from the Kyzylkum sands to the Fergana valley, showing which city bears the worst of the heat, updated on the hour.",
   "leadCity": "Of the {count} cities in this ranking, {city} is the hottest right now, where the air stands at {value} °C. Between the Kyzylkum sands, the lower Amu Darya and the mountain-ringed Fergana valley, the dry continental summer pushes readings far apart across the country. Each hour's readings reshuffle the whole list.",
   "leadEmpty": "Kyzylkum sand, the lower Amu Darya at Nukus, the mountain-ringed Fergana valley: which of them is running hottest at this moment? From the first readings on, this table orders Tashkent, Samarkand, Bukhara, Namangan and Nukus, hottest down."
  },
@@ -1304,9 +1328,9 @@
   "leadEmpty": "Where is Cameroon's rain falling hardest at this hour? The moment the nowcast has figures, this page will rank Douala, Kribi, Bamenda, Yaoundé and Ngaoundéré by the millimetres due next."
  },
  "heavy-rain-china": {
-  "title": "Heavy Rain in China â Live Ranking",
+  "title": "Heavy Rain in China — Live Ranking",
   "label": "China",
-  "metaTitle": "Heavy rain in China â the wettest cities live",
+  "metaTitle": "Heavy rain in China — the wettest cities live",
   "metaDesc": "Live rain ranking for China: where the next two hours bring the most rain, from the Yangtze basin under the meiyu front to the southern coast, updated hourly.",
   "leadCity": "The heaviest rain in China right now is over {city}, with {value} mm due inside two hours. From June the meiyu front stalls across the Yangtze — a band of rain that can sit over the same provinces for weeks, which is why the country's worst floods are a summer story. {count} cities, re-sorted every hour.",
   "leadEmpty": "The plum-rain front parks itself along the Yangtze each June and barely moves, while the far south is already into typhoon season. Once the nowcast lands, this ranking sorts Shanghai, Wuhan, Chongqing, Guangzhou and the rest by millimetres."
@@ -1328,12 +1352,12 @@
   "leadEmpty": "Costa Rica packs two rainfall regimes into a few hundred kilometres of mountains, which is why San José, Alajuela, Heredia, Puntarenas and Pérez Zeledón can end up in almost any order here. The table starts as soon as the data does."
  },
  "heavy-rain-denmark": {
-  "title": "Heavy Rain in Denmark â Live Ranking",
+  "title": "Heavy Rain in Denmark — Live Ranking",
   "label": "Denmark",
-  "metaTitle": "Heavy rain in Denmark â the wettest towns live",
+  "metaTitle": "Heavy rain in Denmark — the wettest towns live",
   "metaDesc": "Live rain ranking for Denmark: where the next two hours bring the most rain, from a Jutland cloudburst to the drains of Copenhagen, updated hourly.",
   "leadCity": "{city} is taking Denmark's heaviest rain right now — {value} mm due inside two hours. A skybrud does its damage in minutes here: the land is flat, so what falls has to go down the drains rather than run off somewhere else. {count} towns ranked by rainfall, hour by hour.",
-  "leadEmpty": "Denmark's rain problem is drainage, not slope â the cloudburst of 2 July 2011 put roughly 150 mm on Copenhagen in about two hours. Once the nowcast arrives, this ranking sorts Aarhus, Odense, Aalborg, Copenhagen and the rest by millimetres."
+  "leadEmpty": "Denmark's rain problem is drainage, not slope — the cloudburst of 2 July 2011 put roughly 150 mm on Copenhagen in about two hours. Once the nowcast arrives, this ranking sorts Aarhus, Odense, Aalborg, Copenhagen and the rest by millimetres."
  },
  "heavy-rain-ecuador": {
   "title": "Heavy Rain in Ecuador — Live Nowcast",
@@ -1368,12 +1392,12 @@
   "leadEmpty": "Roatán and the Islas de la Bahía catch the same Caribbean moisture as the mainland coast, while Tegucigalpa sits high in a mountain basin. The first figures will rank San Pedro Sula, La Ceiba, El Progreso, Choluteca and the capital by rainfall."
  },
  "heavy-rain-iceland": {
-  "title": "Heavy Rain in Iceland â Live Ranking",
+  "title": "Heavy Rain in Iceland — Live Ranking",
   "label": "Iceland",
-  "metaTitle": "Heavy rain in Iceland â the wettest places live",
+  "metaTitle": "Heavy rain in Iceland — the wettest places live",
   "metaDesc": "Live rain ranking for Iceland: where the next two hours bring the most rain, from the south coast under the ice caps to the drier north, updated hourly.",
   "leadCity": "Right now the rain is heaviest at {city} in Iceland — {value} mm inside two hours. The south coast catches nearly all of it: Atlantic air runs straight into Mýrdalsjökull and Vatnajökull and drops its water climbing over them, which leaves the north in the rain shadow behind. {count} places, updated hourly.",
-  "leadEmpty": "VÃ­k Ã­ MÃ½rdal takes well over 2,000 mm a year while Akureyri, a few hundred kilometres north behind the ice caps, gets a small fraction of it. The ranking will show today's split once the nowcast lands."
+  "leadEmpty": "Vík í Mýrdal takes well over 2,000 mm a year while Akureyri, a few hundred kilometres north behind the ice caps, gets a small fraction of it. The ranking will show today's split once the nowcast lands."
  },
  "heavy-rain-india": {
   "title": "Heavy Rain in India — Live Tracker",
@@ -1415,6 +1439,14 @@
   "leadCity": "No city in Malaysia is wetter right now than {city}, with {value} mm expected in the nowcast window. From the Kelantan coast in the grip of the north-east monsoon to the river towns of Sarawak, this live ranking orders the country's {count} wettest cities, refreshed each hour.",
   "leadEmpty": "Which side of the country is taking the rain at this moment — the tengkujuh-soaked east coast, or the far shore of the South China Sea? As soon as readings land, this ranking will sort Kuantan, Kota Bharu, Kuching, Sandakan and more by rainfall."
  },
+ "heavy-rain-mexico": {
+  "title": "Heavy Rain in Mexico — Live Ranking",
+  "label": "Mexico",
+  "metaTitle": "Heavy rain in Mexico — the wettest cities live",
+  "metaDesc": "Live rain ranking for Mexico: where the next two hours bring the most rain, from the Gulf coast to the Pacific slope under the summer monsoon, updated hourly.",
+  "leadCity": "The heaviest rain in Mexico right now is over {city}, with {value} mm due inside two hours. Most of the country's rain falls between June and October and almost none outside it — a wet season so concentrated that a single storm can deliver a month's total in an afternoon. {count} cities, re-sorted every hour.",
+  "leadEmpty": "The Sierra Madre splits the country's rain in two: the Gulf side catches the easterly moisture, the Pacific slope waits for the monsoon and the tropical systems behind it. The ranking sorts Mexico City, Veracruz, Villahermosa, Acapulco and more by millimetres once the nowcast lands."
+ },
  "heavy-rain-mozambique": {
   "title": "Rain in Mozambique — Live Nowcast",
   "label": "Mozambique",
@@ -1432,12 +1464,12 @@
   "leadEmpty": "Nigeria's heaviest rain over the next couple of hours could land anywhere from the coastal creeks to the Mambilla highlands. When the nowcast refreshes, this ranking lists Port Harcourt, Warri, Calabar and Uyo by expected rainfall."
  },
  "heavy-rain-norway": {
-  "title": "Heavy Rain in Norway â Live Ranking",
+  "title": "Heavy Rain in Norway — Live Ranking",
   "label": "Norway",
-  "metaTitle": "Heavy rain in Norway â the wettest towns live",
+  "metaTitle": "Heavy rain in Norway — the wettest towns live",
   "metaDesc": "Live rain ranking for Norway: where the next two hours bring the most rain as Atlantic moisture climbs the western slopes, updated hourly.",
   "leadCity": "Norway's wettest place this hour is {city}, with {value} mm expected inside two hours. The mechanism never changes on this coast: moist Atlantic air meets the first mountain wall, has nowhere to go but up, and up means rain. {count} towns, re-ranked every hour.",
-  "leadEmpty": "Bergen takes around 2,250 mm a year and once went 85 straight days without a dry one â the western slopes wring out every Atlantic front that reaches them. The ranking sorts Bergen, Ãlesund, FlorÃ¸, Stavanger and the rest by millimetres once the nowcast lands."
+  "leadEmpty": "Bergen takes around 2,250 mm a year and once went 85 straight days without a dry one — the western slopes wring out every Atlantic front that reaches them. The ranking sorts Bergen, Ålesund, Florø, Stavanger and the rest by millimetres once the nowcast lands."
  },
  "heavy-rain-panama": {
   "title": "Heavy Rain in Panama — Live Tracker",
@@ -1472,12 +1504,12 @@
   "leadEmpty": "Is the island's rain falling hardest on the south-western wet zone or over the eastern plains? The ranking fills in with the first nowcast: Colombo, Ratnapura, Galle, Kalutara and Matara, wettest city first."
  },
  "heavy-rain-sweden": {
-  "title": "Heavy Rain in Sweden â Live Ranking",
+  "title": "Heavy Rain in Sweden — Live Ranking",
   "label": "Sweden",
-  "metaTitle": "Heavy rain in Sweden â the wettest towns live",
+  "metaTitle": "Heavy rain in Sweden — the wettest towns live",
   "metaDesc": "Live rain ranking for Sweden: where the next two hours bring the most rain, from stalled summer storms inland to Atlantic fronts on the west coast, updated hourly.",
   "leadCity": "The nowcast puts Sweden's heaviest rain on {city}: {value} mm within two hours. Sweden's worst rain is not the frontal kind that soaks the west coast for a day — it is the summer storm that stops moving over one town, as Gävle found in August 2021 with over 160 mm in a night. {count} towns, re-sorted hourly.",
-  "leadEmpty": "A stalled thunderstorm can put a month of rain on one Swedish town while the next one stays dry â which is why this is ranked town by town rather than by region. Figures follow as soon as the nowcast lands."
+  "leadEmpty": "A stalled thunderstorm can put a month of rain on one Swedish town while the next one stays dry — which is why this is ranked town by town rather than by region. Figures follow as soon as the nowcast lands."
  },
  "heavy-rain-taiwan": {
   "title": "Downpours in Taiwan — Live Rain Tracker",
@@ -1720,12 +1752,12 @@
   "leadEmpty": "Where is Canada getting the most snow right now — the Rockies or the Quebec snowbelt? Once readings arrive, this live ranking sorts Quebec City, St. John's, Sudbury, Whistler and more by fresh snow."
  },
  "snow-denmark": {
-  "title": "Snow in Denmark â Live Ranking",
+  "title": "Snow in Denmark — Live Ranking",
   "label": "Denmark",
-  "metaTitle": "Snow in Denmark â the snowiest towns live",
+  "metaTitle": "Snow in Denmark — the snowiest towns live",
   "metaDesc": "Live snow ranking for Denmark: where the most fresh snow is falling, from Bornholm out in the Baltic to the open fields of Jutland, updated hourly.",
   "leadCity": "Most of Denmark's fresh snow is falling on {city} — {value} cm in the week ahead. Depth is only half the story on open Danish farmland: with no shelter to stop it, the wind rebuilds the drifts about as fast as the ploughs clear them. {count} towns ranked by snowfall.",
-  "leadEmpty": "Bornholm sits far enough into the Baltic to take the full weight of an easterly snowfall â drifts closed it off for days in early 2010 â while Jutland usually gets the milder Atlantic version. Totals will rank the towns as soon as they land."
+  "leadEmpty": "Bornholm sits far enough into the Baltic to take the full weight of an easterly snowfall — drifts closed it off for days in early 2010 — while Jutland usually gets the milder Atlantic version. Totals will rank the towns as soon as they land."
  },
  "snow-finland": {
   "title": "Fresh Snow in Finland — Live Ranking",
@@ -1736,12 +1768,12 @@
   "leadEmpty": "Where is Finland getting the most snow right now — Lapland or the south? Once readings arrive, this live ranking sorts Levi, Kuusamo, Rovaniemi, Kajaani and more by fresh snow."
  },
  "snow-iceland": {
-  "title": "Snow in Iceland â Live Ranking",
+  "title": "Snow in Iceland — Live Ranking",
   "label": "Iceland",
-  "metaTitle": "Snow in Iceland â the snowiest places live",
-  "metaDesc": "Live snow ranking for Iceland: where the most fresh snow is falling, from the TrÃ¶llaskagi peninsula in the north to the mountain passes, updated hourly.",
+  "metaTitle": "Snow in Iceland — the snowiest places live",
+  "metaDesc": "Live snow ranking for Iceland: where the most fresh snow is falling, from the Tröllaskagi peninsula in the north to the mountain passes, updated hourly.",
   "leadCity": "Iceland's heaviest snowfall is at {city} — {value} cm in the week ahead. The north takes most of it: the fjords of Tröllaskagi hold snow into summer, while Reykjavík on the mild south-west shore spends the winter switching between rain and slush. {count} places ranked by snowfall.",
-  "leadEmpty": "In Iceland the question is rarely how deep the snow is but which road it closes â ÃxnadalsheiÃ°i and the northern passes shut on a snowfall the capital would barely notice. Totals will rank the places as soon as they land."
+  "leadEmpty": "In Iceland the question is rarely how deep the snow is but which road it closes — Öxnadalsheiði and the northern passes shut on a snowfall the capital would barely notice. Totals will rank the places as soon as they land."
  },
  "snow-japan": {
   "title": "Fresh Snow in Japan — Live Ranking",
@@ -1839,10 +1871,18 @@
   "leadCity": "Listed in order of wind speed, Belgium's {count} cities begin with {city} at {value} km/h. The hardest blows arrive with depressions sliding down the southern North Sea; the wind then runs inland up the Scheldt, and the bare High Fens plateau has nothing to break it. Every hour the list is built again.",
   "leadEmpty": "This ranking waits on the first wind measurements. Once they come through, Ostend, Bruges, Ghent and Brussels take their places by wind speed, with the exposed North Sea coast usually ahead of the sheltered interior."
  },
+ "storm-brazil": {
+  "title": "Storms in Brazil — Live Wind Ranking",
+  "label": "Brazil",
+  "metaTitle": "Storms in Brazil — the windiest cities live",
+  "metaDesc": "Live wind ranking for Brazil: which cities are taking the strongest wind as southern cyclones spin up off the coast, from Rio Grande do Sul to the São Paulo seaboard, updated hourly.",
+  "leadCity": "Brazil's strongest wind right now is at {city}, {value} km/h. The damaging systems form in the south, where cold air off the Pampas meets warm Atlantic water — the same setup that produced Catarina in 2004, the only hurricane ever recorded in the South Atlantic. {count} cities, sorted by wind speed.",
+  "leadEmpty": "The Amazon rarely blows hard; the south does. Santa Catarina and Rio Grande do Sul take the extratropical cyclones that spin up off this coast every winter. The ranking sorts Brazil's cities by wind speed once readings arrive."
+ },
  "storm-china": {
-  "title": "Typhoons and Storms in China â Live Wind Ranking",
+  "title": "Typhoons and Storms in China — Live Wind Ranking",
   "label": "China",
-  "metaTitle": "Typhoons and storms in China â the windiest cities live",
+  "metaTitle": "Typhoons and storms in China — the windiest cities live",
   "metaDesc": "Live wind ranking for China: which cities are taking the strongest wind as typhoons come ashore on the southeast coast, from Hainan to the Yangtze delta, updated hourly.",
   "leadCity": "China's strongest wind right now is at {city}, {value} km/h. The southeast coast takes seven or eight landfalling typhoons in an average year, and the warm water that feeds them runs the whole way from Hainan up to the Yangtze delta. {count} cities, sorted by wind speed.",
   "leadEmpty": "Guangdong, Fujian and Zhejiang face the open Pacific and take most of what a season sends; Hainan sits furthest out in it. Readings will rank them by wind speed as soon as they arrive."
@@ -1864,12 +1904,12 @@
   "leadEmpty": "Wind speeds have not come in yet. When they do, Prague, Plzeň, Ústí nad Labem, Liberec and Hradec Králové will be ranked from the strongest wind down, with the ridge towns usually well up the list."
  },
  "storm-denmark": {
-  "title": "Storms in Denmark â Live Wind Ranking",
+  "title": "Storms in Denmark — Live Wind Ranking",
   "label": "Denmark",
-  "metaTitle": "Storms in Denmark â the windiest towns live",
+  "metaTitle": "Storms in Denmark — the windiest towns live",
   "metaDesc": "Live wind ranking for Denmark: which towns are taking the strongest wind as North Sea lows track across, from the Jutland dunes to the Sound, updated hourly.",
   "leadCity": "Denmark's strongest wind right now is at {city}, {value} km/h. Nothing on this coast breaks the fetch: a low crossing the North Sea meets the Jutland dunes head-on and carries straight through to the Sound. {count} towns, re-sorted every hour.",
-  "leadEmpty": "Skagen, where the Skagerrak meets the Kattegat, usually wins a Danish blow â but a westerly reaches Esbjerg and Hvide Sande first. The ranking sorts them by wind speed as soon as the readings land."
+  "leadEmpty": "Skagen, where the Skagerrak meets the Kattegat, usually wins a Danish blow — but a westerly reaches Esbjerg and Hvide Sande first. The ranking sorts them by wind speed as soon as the readings land."
  },
  "storm-dominican-republic": {
   "title": "Storms in the Dominican Republic — Live Winds",
@@ -1943,6 +1983,14 @@
   "leadCity": "The windiest place in Japan right now is {city} at {value} km/h. As typhoons and seasonal fronts track up the archipelago, this live ranking lists the country's {count} windiest cities, updated hourly.",
   "leadEmpty": "How stormy is Japan right now — Okinawa and Kyushu or the Pacific coast? Once readings arrive, this live ranking sorts Naha, Kagoshima, Tokyo, Osaka and more by wind speed."
  },
+ "storm-mexico": {
+  "title": "Hurricanes and Storms in Mexico — Live Wind Ranking",
+  "label": "Mexico",
+  "metaTitle": "Hurricanes and storms in Mexico — the windiest cities live",
+  "metaDesc": "Live wind ranking for Mexico: which cities are taking the strongest wind, from the Pacific hurricane coast to the Yucatán and the Gulf, updated hourly.",
+  "leadCity": "Mexico's strongest wind right now is at {city}, {value} km/h. Few countries are exposed on two hurricane basins at once: the eastern Pacific is the busier of the two, and the Yucatán faces the Atlantic across open warm water. {count} cities, sorted by wind speed.",
+  "leadEmpty": "Baja California Sur, the Guerrero coast and the Yucatán peninsula sit on three different approaches, and a season rarely spares all three. Readings will rank Mexico's cities by wind speed as soon as they arrive."
+ },
  "storm-netherlands": {
   "title": "Storms in the Netherlands — Live Wind & Rain",
   "label": "Netherlands",
@@ -1992,12 +2040,12 @@
   "leadEmpty": "How stormy is Spain right now — Galicia or the Strait of Gibraltar? Once readings arrive, this live ranking sorts A Coruña, Bilbao, Tarifa, Barcelona and more by wind speed."
  },
  "storm-sweden": {
-  "title": "Storms in Sweden â Live Wind Ranking",
+  "title": "Storms in Sweden — Live Wind Ranking",
   "label": "Sweden",
-  "metaTitle": "Storms in Sweden â the windiest towns live",
-  "metaDesc": "Live wind ranking for Sweden: which towns are taking the strongest wind as Atlantic lows cross, from the SkÃ¥ne coast to the Bothnian shore, updated hourly.",
+  "metaTitle": "Storms in Sweden — the windiest towns live",
+  "metaDesc": "Live wind ranking for Sweden: which towns are taking the strongest wind as Atlantic lows cross, from the Skåne coast to the Bothnian shore, updated hourly.",
   "leadCity": "{city} is taking Sweden's strongest wind at {value} km/h. Sweden's damaging storms arrive from the south-west and reach the forest belt before anything else — Gudrun felled some 75 million cubic metres of timber in a single January night in 2005. {count} towns, sorted by wind speed.",
-  "leadEmpty": "The exposed west coast around Gothenburg usually posts the highest numbers, but it is SmÃ¥land's forests that pay for a south-westerly. Once readings arrive, this ranking sorts Sweden's towns by wind speed."
+  "leadEmpty": "The exposed west coast around Gothenburg usually posts the highest numbers, but it is Småland's forests that pay for a south-westerly. Once readings arrive, this ranking sorts Sweden's towns by wind speed."
  },
  "storm-uk": {
   "title": "Storms in the UK — Live Wind & Rain",
@@ -2120,20 +2168,20 @@
   "leadEmpty": "Where does Finland feel coldest right now — Lapland or the interior? Once readings arrive, this live ranking sorts Sodankylä, Kuusamo, Rovaniemi, Kajaani and more by wind chill."
  },
  "wind-chill-iceland": {
-  "title": "Wind Chill in Iceland â Live Ranking",
+  "title": "Wind Chill in Iceland — Live Ranking",
   "label": "Iceland",
-  "metaTitle": "Wind chill in Iceland â the coldest felt temperatures live",
-  "metaDesc": "Live wind-chill ranking for Iceland: where it feels coldest once the wind is counted â the figure that matters more here than the thermometer, updated hourly.",
+  "metaTitle": "Wind chill in Iceland — the coldest felt temperatures live",
+  "metaDesc": "Live wind-chill ranking for Iceland: where it feels coldest once the wind is counted — the figure that matters more here than the thermometer, updated hourly.",
   "leadCity": "{city} has Iceland's harshest wind chill at the moment: {value} °C. Temperature alone tells you very little on this island — a mild 2 °C with a full gale behind it strips warmth faster than a still −10 °C in shelter. {count} places, ranked by what it actually feels like.",
   "leadEmpty": "Icelandic forecasts lead with the wind for a reason: the thermometer rarely goes very low, and the wind almost always does the damage. This ranking puts the two together, as soon as both readings arrive."
  },
  "wind-chill-norway": {
-  "title": "Wind Chill in Norway â Live Ranking",
+  "title": "Wind Chill in Norway — Live Ranking",
   "label": "Norway",
-  "metaTitle": "Wind chill in Norway â the coldest felt temperatures live",
+  "metaTitle": "Wind chill in Norway — the coldest felt temperatures live",
   "metaDesc": "Live wind-chill ranking for Norway: where it feels coldest once the wind is counted, from the Finnmark coast to the mountain plateaus, updated hourly.",
   "leadCity": "With the wind counted, the coldest place in Norway is {city} at {value} °C. On the Finnmark coast the thermometer is rarely the problem — it is the air coming off the Barents Sea that takes the last of the warmth with it. {count} places, ranked by felt temperature and updated hourly.",
-  "leadEmpty": "The thermometer is the wrong instrument on an exposed Norwegian coast: â10 Â°C with a gale behind it empties a body faster than a still â30 Â°C inland ever will. This ranking sorts Norwegian places by felt temperature as soon as wind and temperature arrive together."
+  "leadEmpty": "The thermometer is the wrong instrument on an exposed Norwegian coast: −10 °C with a gale behind it empties a body faster than a still −30 °C inland ever will. This ranking sorts Norwegian places by felt temperature as soon as wind and temperature arrive together."
  },
  "wind-chill-russia": {
   "title": "Wind Chill in Russia — Live Ranking",
@@ -2144,9 +2192,9 @@
   "leadEmpty": "Where does Russia feel coldest right now — Siberia or the Urals? Once readings arrive, this live ranking sorts Yakutsk, Novosibirsk, Omsk, Chelyabinsk and more by wind chill."
  },
  "wind-chill-sweden": {
-  "title": "Wind Chill in Sweden â Live Ranking",
+  "title": "Wind Chill in Sweden — Live Ranking",
   "label": "Sweden",
-  "metaTitle": "Wind chill in Sweden â the coldest felt temperatures live",
+  "metaTitle": "Wind chill in Sweden — the coldest felt temperatures live",
   "metaDesc": "Live wind-chill ranking for Sweden: where it feels coldest once the wind is counted, from the Norrland interior to the exposed Bothnian coast, updated hourly.",
   "leadCity": "It feels coldest in Sweden at {city} right now — {value} °C once the wind is counted. Inland Norrland supplies the low numbers, but it is the open Bothnian coast that turns a merely cold day into one you cannot stand still in. {count} places ranked by felt temperature.",
   "leadEmpty": "Swedish winter has two quite different faces: the dry, still, very deep cold of the interior, and the wind off the Gulf of Bothnia that makes a milder reading feel far worse. This ranking measures the second one, as soon as wind and temperature land together."

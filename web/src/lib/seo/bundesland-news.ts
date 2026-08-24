@@ -7790,6 +7790,96 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Brazil — whole-country STORM ranking (country "BR") ══
+  {
+    slug: "storm-brazil", kind: "storm", country: "BR", wholeCountry: true, regionSlug: "brazil", regionEn: "Brazil", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Brazil — Live Wind Ranking",
+        label: "Brazil",
+        metaTitle: "Storms in Brazil — the windiest cities live",
+        metaDesc: "Live wind ranking for Brazil: which cities are taking the strongest wind as southern cyclones spin up off the coast, from Rio Grande do Sul to the São Paulo seaboard, updated hourly.",
+        lead: (d) => d.city
+          ? `Brazil's strongest wind right now is at ${d.city}, ${round(d.value!)} km/h. The damaging systems form in the south, where cold air off the Pampas meets warm Atlantic water — the same setup that produced Catarina in 2004, the only hurricane ever recorded in the South Atlantic. ${d.count} cities, sorted by wind speed.`
+          : "The Amazon rarely blows hard; the south does. Santa Catarina and Rio Grande do Sul take the extratropical cyclones that spin up off this coast every winter. The ranking sorts Brazil's cities by wind speed once readings arrive.",
+      },
+    },
+  },
+  // ══ Brazil — whole-country FIRE ranking (country "BR") ══
+  {
+    slug: "fire-brazil", kind: "fire", country: "BR", wholeCountry: true, regionSlug: "brazil", regionEn: "Brazil", inSitemap: true,
+    copy: {
+      en: {
+        title: "Fire Danger in Brazil — Live Ranking",
+        label: "Brazil",
+        metaTitle: "Fire danger in Brazil — where the risk is highest live",
+        metaDesc: "Live fire-danger ranking for Brazil: where heat, dryness and wind combine into the highest risk right now, from the Cerrado to the southern Amazon, updated hourly.",
+        lead: (d) => d.city
+          ? `The highest fire danger in Brazil right now is at ${d.city}, scoring ${round(d.value!)}. The dangerous months are August and September, when the Cerrado has been dry for weeks and the wind picks up — and the arc of clearing along the southern Amazon burns in the same window. ${d.count} cities ranked by fire-danger score.`
+          : "This combines temperature, humidity, wind and the days since rain into one number, because no single one of them starts a fire season. Figures follow for the Cerrado, the Pantanal and the southern Amazon as soon as readings land.",
+      },
+    },
+  },
+  // ══ Brazil — whole-country DROUGHT ranking (country "BR") ══
+  {
+    slug: "dry-spell-brazil", kind: "drought", country: "BR", wholeCountry: true, regionSlug: "brazil", regionEn: "Brazil", inSitemap: true,
+    copy: {
+      en: {
+        title: "Dry Spell in Brazil — Live Ranking",
+        label: "Brazil",
+        metaTitle: "Dry spell in Brazil — the longest run without rain live",
+        metaDesc: "Live dry-spell ranking for Brazil: where it has gone longest without rain, from the semi-arid sertão of the Northeast to the southern plains, updated hourly.",
+        lead: (d) => d.city
+          ? `The longest dry spell in Brazil is at ${d.city}, now ${round(d.value!)} days since the last real rain. The sertão of the Northeast lives with this: a semi-arid interior the size of France where the rains fail often enough that the whole region is built around the possibility. ${d.count} cities ranked by days since rain.`
+          : "The Northeast's drought of 2012 to 2018 ran for six years and emptied reservoirs across nine states. This ranks the current run city by city, counting days since the last millimetre, as soon as the readings arrive.",
+      },
+    },
+  },
+  // ══ Mexico — whole-country RAIN ranking (country "MX") ══
+  {
+    slug: "heavy-rain-mexico", kind: "rain", country: "MX", wholeCountry: true, regionSlug: "mexico", regionEn: "Mexico", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heavy Rain in Mexico — Live Ranking",
+        label: "Mexico",
+        metaTitle: "Heavy rain in Mexico — the wettest cities live",
+        metaDesc: "Live rain ranking for Mexico: where the next two hours bring the most rain, from the Gulf coast to the Pacific slope under the summer monsoon, updated hourly.",
+        lead: (d) => d.city
+          ? `The heaviest rain in Mexico right now is over ${d.city}, with ${round(d.value!)} mm due inside two hours. Most of the country's rain falls between June and October and almost none outside it — a wet season so concentrated that a single storm can deliver a month's total in an afternoon. ${d.count} cities, re-sorted every hour.`
+          : "The Sierra Madre splits the country's rain in two: the Gulf side catches the easterly moisture, the Pacific slope waits for the monsoon and the tropical systems behind it. The ranking sorts Mexico City, Veracruz, Villahermosa, Acapulco and more by millimetres once the nowcast lands.",
+      },
+    },
+  },
+  // ══ Mexico — whole-country STORM ranking (country "MX") ══
+  {
+    slug: "storm-mexico", kind: "storm", country: "MX", wholeCountry: true, regionSlug: "mexico", regionEn: "Mexico", inSitemap: true,
+    copy: {
+      en: {
+        title: "Hurricanes and Storms in Mexico — Live Wind Ranking",
+        label: "Mexico",
+        metaTitle: "Hurricanes and storms in Mexico — the windiest cities live",
+        metaDesc: "Live wind ranking for Mexico: which cities are taking the strongest wind, from the Pacific hurricane coast to the Yucatán and the Gulf, updated hourly.",
+        lead: (d) => d.city
+          ? `Mexico's strongest wind right now is at ${d.city}, ${round(d.value!)} km/h. Few countries are exposed on two hurricane basins at once: the eastern Pacific is the busier of the two, and the Yucatán faces the Atlantic across open warm water. ${d.count} cities, sorted by wind speed.`
+          : "Baja California Sur, the Guerrero coast and the Yucatán peninsula sit on three different approaches, and a season rarely spares all three. Readings will rank Mexico's cities by wind speed as soon as they arrive.",
+      },
+    },
+  },
+  // ══ Mexico — whole-country DROUGHT ranking (country "MX") ══
+  {
+    slug: "dry-spell-mexico", kind: "drought", country: "MX", wholeCountry: true, regionSlug: "mexico", regionEn: "Mexico", inSitemap: true,
+    copy: {
+      en: {
+        title: "Dry Spell in Mexico — Live Ranking",
+        label: "Mexico",
+        metaTitle: "Dry spell in Mexico — the longest run without rain live",
+        metaDesc: "Live dry-spell ranking for Mexico: where it has gone longest without rain, from the Chihuahuan desert to the central highlands, updated hourly.",
+        lead: (d) => d.city
+          ? `The longest dry spell in Mexico is at ${d.city}, ${round(d.value!)} days since the last real rain. North of the Tropic of Cancer the country is desert, and the dry season there runs from November clean through to June — the question is not whether it will be dry but how far into the summer the wait goes. ${d.count} cities ranked by days since rain.`
+          : "Two-thirds of Mexico is arid or semi-arid, and the reservoirs that supply Monterrey and the Bajío are refilled by a wet season that is only a few months long. This counts the days since the last millimetre, city by city, once readings arrive.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────

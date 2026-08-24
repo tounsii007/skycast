@@ -319,6 +319,22 @@
   "leadCity": "Najdulje sušno razdoblje u Australiji trenutačno je kod {city}, {value} dana od zadnje kiše. Po isušenoj unutrašnjosti i jugu, ova ljestvica uživo donosi {count} mjesta koja su najdulje ostala bez kiše i osvježava se svakog sata.",
   "leadEmpty": "Gdje je Australija najdulje bez kiše — u unutrašnjosti ili na jugu? Čim stignu očitanja, ova ljestvica uživo poreda Alice Springs, Adelaide, Perth, Milduru i druge prema broju dana bez kiše."
  },
+ "dry-spell-brazil": {
+  "title": "Suša u Brazilu — Ljestvica Uživo",
+  "label": "Brazil",
+  "metaTitle": "Suša u Brazilu — najdulji niz bez kiše uživo",
+  "metaDesc": "Ljestvica suše uživo za Brazil: gdje najdulje nije pala kiša, od polusuhog sertãa na sjeveroistoku do južnih ravnica, osvježava se svakog sata.",
+  "leadCity": "Najdulja suša u Brazilu je u gradu {city} — već {value} dana od posljednje prave kiše. Sertão na sjeveroistoku živi s tim: polusuho zaleđe veličine Francuske, gdje kiše izostaju dovoljno često da je cijela regija posložena oko te mogućnosti. {count} gradova poredanih po danima bez kiše.",
+  "leadEmpty": "Suša na sjeveroistoku od 2012. do 2018. trajala je šest godina i ispraznila akumulacije u devet država. Čim stignu mjerenja, ova ljestvica pokazuje trenutačni niz grad po grad, brojeći dane od posljednjeg milimetra."
+ },
+ "dry-spell-mexico": {
+  "title": "Suša u Meksiku — Ljestvica Uživo",
+  "label": "Meksiko",
+  "metaTitle": "Suša u Meksiku — najdulji niz bez kiše uživo",
+  "metaDesc": "Ljestvica suše uživo za Meksiko: gdje najdulje nije pala kiša, od pustinje Chihuahua do središnje visoravni, osvježava se svakog sata.",
+  "leadCity": "Najdulja suša u Meksiku je u gradu {city} — {value} dana od posljednje prave kiše. Sjeverno od Rakove obratnice zemlja je pustinja, a sušno doba ondje traje od studenoga sve do lipnja — pitanje nije hoće li biti suho, nego koliko duboko u ljeto seže čekanje. {count} gradova poredanih po danima bez kiše.",
+  "leadEmpty": "Dvije trećine Meksika su suhe ili polusuhe, a akumulacije koje opskrbljuju Monterrey i Bajío puni kišno doba dugo tek nekoliko mjeseci. Čim stignu mjerenja, ova ljestvica broji dane od posljednjeg milimetra, grad po grad."
+ },
  "dry-spell-spain": {
   "title": "Sušno razdoblje u Španjolskoj — ljestvica uživo",
   "label": "Španjolska",
@@ -406,6 +422,14 @@
   "metaDesc": "Ljestvica osjeta topline uživo za Ujedinjene Arapske Emirate: gdje je prividna temperatura trenutačno najviša, dok vlaga sa Zaljeva pojačava vrućinu, osvježeno svakog sata.",
   "leadCity": "UAE je na osjet najtopliji trenutačno u {city}, uz prividnih {value} °C. Dok vlažan zrak sa Zaljeva pojačava pustinjsku vrućinu, ova ljestvica uživo donosi {count} mjesta koja su najtoplija na osjet i osvježava se svakog sata.",
   "leadEmpty": "Gdje je UAE na osjet najtopliji — na obali ili u unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo poreda Dubai, Abu Dhabi, Sharjah, Al Ain i druge prema prividnoj temperaturi."
+ },
+ "fire-brazil": {
+  "title": "Opasnost od Požara u Brazilu — Ljestvica Uživo",
+  "label": "Brazil",
+  "metaTitle": "Opasnost od požara u Brazilu — gdje je rizik najveći uživo",
+  "metaDesc": "Ljestvica opasnosti od požara uživo za Brazil: gdje se vrućina, suša i vjetar upravo sada slažu u najveći rizik, od Cerrada do južne Amazonije, osvježava se svakog sata.",
+  "leadCity": "Najveća opasnost od požara u Brazilu sada je u gradu {city}, s indeksom {value}. Kritični su mjeseci kolovoz i rujan, kada je Cerrado tjednima suh i vjetar jača — a u istom prozoru gori luk krčenja na jugu Amazonije. {count} gradova poredanih po indeksu opasnosti od požara.",
+  "leadEmpty": "Indeks slaže temperaturu, vlagu, vjetar i dane od posljednje kiše u jedan broj, jer nijedan od tih čimbenika sam ne otvara sezonu požara. Vrijednosti za Cerrado, Pantanal i jug Amazonije slijede čim stignu mjerenja."
  },
  "fire-weather-australia": {
   "title": "Opasnost od požara u Australiji — ljestvica uživo",
@@ -1415,6 +1439,14 @@
   "leadCity": "U Maleziji ovog sata nema kišovitijeg grada od grada {city}, uz {value} mm očekivanih u razdoblju nowcasta. Od obale Kelantana u zagrljaju sjeveroistočnog monsuna do riječnih gradića Sarawaka, ova ljestvica uživo slaže {count} najkišovitijih gradova u zemlji, uz osvježavanje svakog sata.",
   "leadEmpty": "Koja strana zemlje trenutačno prima kišu — istočna obala natopljena tengkujuhom ili daleka obala Južnokineskog mora? Čim stignu očitanja, ova će ljestvica složiti Kuantan, Kota Bharu, Kuching, Sandakan i druge prema količini oborina."
  },
+ "heavy-rain-mexico": {
+  "title": "Obilna Kiša u Meksiku — Ljestvica Uživo",
+  "label": "Meksiko",
+  "metaTitle": "Obilna kiša u Meksiku — najkišovitiji gradovi uživo",
+  "metaDesc": "Ljestvica kiše uživo za Meksiko: gdje sljedeća dva sata donose najviše vode, od obale Meksičkog zaljeva do pacifičkih obronaka pod ljetnim monsunom, osvježava se svakog sata.",
+  "leadCity": "Najjača kiša u Meksiku pada sada nad gradom {city}, s {value} mm u sljedeća dva sata. Gotovo sva kiša u zemlji padne između lipnja i listopada, a izvan toga gotovo ništa — kišno doba toliko zbijeno da jedno nevrijeme zna u jedno poslijepodne izliti mjesečnu količinu. {count} gradova, presloženo svakog sata.",
+  "leadEmpty": "Sierra Madre dijeli kišu zemlje nadvoje: strana prema zaljevu hvata vlagu s istoka, pacifički obronak čeka monsun i tropske sustave iza njega. Kada stigne nowcast, ljestvica poreda Ciudad de México, Veracruz, Villahermosu, Acapulco i druge po milimetrima."
+ },
  "heavy-rain-mozambique": {
   "title": "Kiša u Mozambiku — nowcast uživo",
   "label": "Mozambik",
@@ -1839,6 +1871,14 @@
   "leadCity": "Popis {count} belgijskih gradova poredan po brzini vjetra počinje s gradom {city}, gdje vjetar puše {value} km/h. Najžešći udari dolaze s depresijama koje klize niz južni dio Sjevernoga mora; vjetar zatim prodire u unutrašnjost uz Schelde, a gola visoravan Hautes Fagnes nema ga čime zaustaviti. Svakog se sata popis gradi iznova.",
   "leadEmpty": "Ova ljestvica čeka prva mjerenja vjetra. Čim ona stignu, Oostende, Brugge, Gent i Bruxelles zauzet će mjesta prema brzini vjetra, a izložena obala Sjevernoga mora obično je ispred zaklonjene unutrašnjosti."
  },
+ "storm-brazil": {
+  "title": "Olujni Vjetar u Brazilu — Ljestvica Uživo",
+  "label": "Brazil",
+  "metaTitle": "Olujni vjetar u Brazilu — najvjetrovitiji gradovi uživo",
+  "metaDesc": "Ljestvica vjetra uživo za Brazil: koji gradovi primaju najjači vjetar dok se uz obalu rađaju južne ciklone, od Rio Grande do Sula do obale São Paula, osvježava se svakog sata.",
+  "leadCity": "Najjače u Brazilu trenutačno puše u gradu {city}, {value} km/h. Razorni sustavi nastaju na jugu, gdje hladan zrak s Pampe susreće toplu vodu Atlantika — upravo je takav raspored 2004. dao Catarinu, jedini uragan ikad zabilježen u južnom Atlantiku. {count} gradova poredanih po brzini vjetra.",
+  "leadEmpty": "U Amazoniji rijetko puše jako, na jugu da. Santa Catarina i Rio Grande do Sul primaju izvantropske ciklone koje se pred ovom obalom stvaraju svake zime. Čim stignu mjerenja, ljestvica će poredati brazilske gradove po brzini vjetra."
+ },
  "storm-china": {
   "title": "Tajfuni i oluje u Kini — ljestvica vjetra uživo",
   "label": "Kina",
@@ -1942,6 +1982,14 @@
   "metaDesc": "Ljestvica vjetra uživo za Japan: najvjetrovitiji gradovi dok tajfuni i sezonske fronte putuju arhipelagom, osvježeno svakog sata.",
   "leadCity": "Najvjetrovitije mjesto u Japanu trenutačno je {city} s {value} km/h. Dok tajfuni i sezonske fronte putuju arhipelagom prema sjeveru, ova ljestvica uživo donosi {count} najvjetrovitijih gradova u zemlji i osvježava se svakog sata.",
   "leadEmpty": "Koliko je olujno u Japanu upravo sada — na Okinawi i Kyushuu ili na pacifičkoj obali? Čim stignu očitanja, ova ljestvica uživo poreda Nahu, Kagoshimu, Tokio, Osaku i druge prema brzini vjetra."
+ },
+ "storm-mexico": {
+  "title": "Uragani i Oluje u Meksiku — Ljestvica Vjetra Uživo",
+  "label": "Meksiko",
+  "metaTitle": "Uragani i oluje u Meksiku — najvjetrovitiji gradovi uživo",
+  "metaDesc": "Ljestvica vjetra uživo za Meksiko: koji gradovi primaju najjači vjetar, od pacifičke uraganske obale do Yucatána i zaljeva, osvježava se svakog sata.",
+  "leadCity": "Najjače u Meksiku puše u gradu {city}, {value} km/h. Malo je zemalja izloženih dvama uraganskim bazenima odjednom: istočni Pacifik je prometniji od njih dvaju, a Yucatán gleda na Atlantik preko otvorene tople vode. {count} gradova poredanih po brzini vjetra.",
+  "leadEmpty": "Južna Donja Kalifornija, obala Guerrera i poluotok Yucatán leže na tri različita prilaza, a sezona rijetko poštedi sva tri. Mjerenja će poredati meksičke gradove po brzini vjetra čim stignu."
  },
  "storm-netherlands": {
   "title": "Oluje u Nizozemskoj — vjetar i kiša uživo",

@@ -319,6 +319,22 @@
   "leadCity": "In questo momento la siccità più lunga in Australia è a {city}, {value} giorni dall'ultima pioggia. Nell'arido entroterra e nel sud, questa classifica in diretta elenca le {count} località in cui non piove da più tempo, aggiornata ogni ora.",
   "leadEmpty": "Dove non piove da più tempo in Australia, nell'entroterra o nel sud? Appena arrivano i dati, questa classifica in diretta ordina Alice Springs, Adelaide, Perth, Mildura e altre località per giorni senza pioggia."
  },
+ "dry-spell-brazil": {
+  "title": "Siccità in Brasile — Classifica Live",
+  "label": "Brasile",
+  "metaTitle": "Siccità in Brasile — la serie più lunga senza pioggia in diretta",
+  "metaDesc": "Classifica della siccità in tempo reale per il Brasile: dove non piove da più tempo, dal sertão semiarido del Nordeste alle pianure del sud, aggiornata ogni ora.",
+  "leadCity": "La serie più lunga senza pioggia del Brasile è a {city}, ormai {value} giorni dall'ultima pioggia vera. Il sertão del Nordeste ci convive: un entroterra semiarido grande come la Francia, dove le piogge mancano abbastanza spesso da aver plasmato l'organizzazione dell'intera regione. {count} città ordinate per giorni senza pioggia.",
+  "leadEmpty": "La siccità del Nordeste dal 2012 al 2018 durò sei anni e svuotò gli invasi di nove stati. Appena arrivano le misure, questa classifica mostra la serie in corso città per città, contando i giorni dall'ultimo millimetro."
+ },
+ "dry-spell-mexico": {
+  "title": "Siccità in Messico — Classifica Live",
+  "label": "Messico",
+  "metaTitle": "Siccità in Messico — la serie più lunga senza pioggia in diretta",
+  "metaDesc": "Classifica della siccità in tempo reale per il Messico: dove non piove da più tempo, dal deserto di Chihuahua all'altopiano centrale, aggiornata ogni ora.",
+  "leadCity": "La serie più lunga senza pioggia del Messico è a {city}, {value} giorni dall'ultima pioggia vera. A nord del Tropico del Cancro il paese è deserto, e lì la stagione secca va da novembre fino a giugno — la domanda non è se sarà secco, ma fino a che punto dell'estate si allungherà l'attesa. {count} città ordinate per giorni senza pioggia.",
+  "leadEmpty": "Due terzi del Messico sono aridi o semiaridi, e gli invasi che riforniscono Monterrey e il Bajío si riempiono in una stagione delle piogge lunga pochi mesi. Appena arrivano le misure, questa classifica conta i giorni dall'ultimo millimetro, città per città."
+ },
  "dry-spell-spain": {
   "title": "Siccità in Spagna — Classifica in diretta",
   "label": "Spagna",
@@ -406,6 +422,14 @@
   "metaDesc": "Classifica del caldo percepito in tempo reale per gli Emirati Arabi Uniti: dove la temperatura percepita è più alta in questo momento, mentre l'umidità del Golfo amplifica la calura, aggiornata ogni ora.",
   "leadCity": "Negli Emirati Arabi Uniti il caldo si fa sentire di più in questo momento a {city}, con una temperatura percepita di {value} °C. Mentre l'aria umida del Golfo amplifica la calura del deserto, questa classifica in diretta elenca le {count} località dove si avverte più caldo, aggiornata ogni ora.",
   "leadEmpty": "Dove fa più caldo negli Emirati Arabi Uniti in questo momento, sulla costa o nell'entroterra? Appena arrivano i dati, questa classifica in diretta ordina Dubai, Abu Dhabi, Sharjah, Al Ain e altre località per temperatura percepita."
+ },
+ "fire-brazil": {
+  "title": "Rischio Incendi in Brasile — Classifica Live",
+  "label": "Brasile",
+  "metaTitle": "Rischio incendi in Brasile — dove il rischio è più alto in diretta",
+  "metaDesc": "Classifica del rischio incendi in tempo reale per il Brasile: dove caldo, siccità e vento si sommano nel rischio più alto in questo momento, dal Cerrado all'Amazzonia meridionale, aggiornata ogni ora.",
+  "leadCity": "Il rischio incendi più alto del Brasile è ora a {city}, con un indice di {value}. I mesi critici sono agosto e settembre, quando il Cerrado è secco da settimane e il vento rinforza — e l'arco del disboscamento, nel sud dell'Amazzonia, brucia nella stessa finestra. {count} città ordinate per indice di rischio incendi.",
+  "leadEmpty": "L'indice unisce temperatura, umidità, vento e giorni trascorsi dall'ultima pioggia in un solo numero, perché nessuno di questi fattori da solo apre una stagione di roghi. I valori del Cerrado, del Pantanal e del sud dell'Amazzonia seguiranno appena arrivano le misure."
  },
  "fire-weather-australia": {
   "title": "Rischio incendi in Australia — Classifica in diretta",
@@ -1415,6 +1439,14 @@
   "leadCity": "La città più bagnata della Malaysia in questo momento è {city}, con {value} mm attesi nell'intervallo del nowcast. Dalla costa del Kelantan stretta nel monsone di nord-est alle città fluviali del Sarawak, questa classifica in diretta ordina le {count} località più piovose del Paese, aggiornata ogni ora.",
   "leadEmpty": "Da che parte del Paese sta piovendo adesso — sulla costa orientale inzuppata dal tengkujuh o sull'altra sponda del Mar Cinese Meridionale? Appena arrivano i dati, questa classifica ordina Kuantan, Kota Bharu, Kuching, Sandakan e altre città per pioggia."
  },
+ "heavy-rain-mexico": {
+  "title": "Piogge Intense in Messico — Classifica Live",
+  "label": "Messico",
+  "metaTitle": "Piogge intense in Messico — le città più piovose in diretta",
+  "metaDesc": "Classifica della pioggia in tempo reale per il Messico: dove le prossime due ore portano più acqua, dalla costa del Golfo al versante pacifico sotto il monsone estivo, aggiornata ogni ora.",
+  "leadCity": "La pioggia più intensa del Messico cade ora su {city}, con {value} mm attesi in due ore. Quasi tutta la pioggia del paese cade tra giugno e ottobre e quasi nulla al di fuori — una stagione umida così concentrata che un solo temporale può scaricare in un pomeriggio il totale di un mese. {count} città, riordinate ogni ora.",
+  "leadEmpty": "La Sierra Madre divide in due la pioggia del paese: il lato del Golfo raccoglie l'umidità da est, il versante pacifico aspetta il monsone e i sistemi tropicali che lo seguono. Quando arriva il nowcast, la classifica ordina Città del Messico, Veracruz, Villahermosa, Acapulco e altre per millimetri."
+ },
  "heavy-rain-mozambique": {
   "title": "Pioggia in Mozambico — Nowcast in diretta",
   "label": "Mozambico",
@@ -1839,6 +1871,14 @@
   "leadCity": "Ordinate per velocità del vento, le {count} città del Belgio si aprono con {city} a {value} km/h. Le raffiche più dure arrivano con le depressioni che scivolano lungo il Mare del Nord meridionale; il vento risale poi la Schelda verso l'interno, e il nudo altopiano delle Alte Fagne non ha nulla da opporgli. Ogni ora l'elenco viene ricostruito.",
   "leadEmpty": "Questa classifica attende le prime misurazioni del vento. Quando arriveranno, Ostenda, Bruges, Gand e Bruxelles prenderanno posto secondo la velocità del vento, con la costa esposta del Mare del Nord di solito davanti all'interno riparato."
  },
+ "storm-brazil": {
+  "title": "Tempeste di Vento in Brasile — Classifica Live",
+  "label": "Brasile",
+  "metaTitle": "Tempeste di vento in Brasile — le città più ventose in diretta",
+  "metaDesc": "Classifica del vento in tempo reale per il Brasile: quali città prendono il vento più forte quando i cicloni meridionali si formano al largo, dal Rio Grande do Sul alla costa di San Paolo, aggiornata ogni ora.",
+  "leadCity": "Il vento più forte del Brasile soffia ora a {city}, a {value} km/h. I sistemi che fanno danni nascono al sud, dove l'aria fredda della Pampa incontra l'acqua calda dell'Atlantico — la stessa configurazione che nel 2004 produsse Catarina, l'unico uragano mai registrato nell'Atlantico meridionale. {count} città, ordinate per velocità del vento.",
+  "leadEmpty": "In Amazzonia il vento raramente rinforza; al sud sì. Santa Catarina e il Rio Grande do Sul incassano i cicloni extratropicali che ogni inverno si formano davanti a questa costa. Appena arrivano le misure, la classifica ordina le città brasiliane per velocità del vento."
+ },
  "storm-china": {
   "title": "Tifoni e tempeste in Cina — classifica del vento in tempo reale",
   "label": "Cina",
@@ -1942,6 +1982,14 @@
   "metaDesc": "Classifica del vento in tempo reale per il Giappone: le città più ventose mentre tifoni e fronti stagionali risalgono l'arcipelago, aggiornata ogni ora.",
   "leadCity": "In questo momento la località più ventosa del Giappone è {city}, con {value} km/h. Mentre tifoni e fronti stagionali risalgono l'arcipelago, questa classifica in diretta elenca le {count} città più ventose del Paese, aggiornata ogni ora.",
   "leadEmpty": "Quanto è tempestoso il Giappone in questo momento, tra Okinawa e Kyushu o sulla costa del Pacifico? Appena arrivano i dati, questa classifica in diretta ordina Naha, Kagoshima, Tokyo, Osaka e altre città per velocità del vento."
+ },
+ "storm-mexico": {
+  "title": "Uragani e Tempeste in Messico — Classifica del Vento Live",
+  "label": "Messico",
+  "metaTitle": "Uragani e tempeste in Messico — le città più ventose in diretta",
+  "metaDesc": "Classifica del vento in tempo reale per il Messico: quali città prendono il vento più forte, dalla costa pacifica degli uragani allo Yucatán e al Golfo, aggiornata ogni ora.",
+  "leadCity": "Il vento più forte del Messico soffia a {city}, a {value} km/h. Pochi paesi sono esposti a due bacini di uragani insieme: il Pacifico orientale è il più attivo dei due, e lo Yucatán guarda l'Atlantico oltre un tratto di acqua calda e aperta. {count} città, ordinate per velocità del vento.",
+  "leadEmpty": "La Bassa California del Sud, la costa del Guerrero e la penisola dello Yucatán stanno su tre rotte di avvicinamento diverse, e una stagione raramente le risparmia tutte e tre. Le misure ordineranno le città messicane per velocità del vento appena arrivano."
  },
  "storm-netherlands": {
   "title": "Tempeste nei Paesi Bassi — vento e pioggia in tempo reale",

@@ -319,6 +319,22 @@
   "leadCity": "Die längste Trockenperiode in Australien gibt es derzeit in {city}, seit {value} Tage kein Regen mehr. Über das ausgedörrte Landesinnere und den Süden hinweg führt dieses Live-Ranking die {count} Orte auf, an denen es am längsten nicht geregnet hat, stündlich aktualisiert.",
   "leadEmpty": "Wo hat es in Australien am längsten nicht geregnet — im Landesinneren oder im Süden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Alice Springs, Adelaide, Perth, Mildura und weitere nach Tagen seit dem letzten Regen."
  },
+ "dry-spell-brazil": {
+  "title": "Trockenperiode in Brasilien — Live-Rangliste",
+  "label": "Brasilien",
+  "metaTitle": "Trockenperiode in Brasilien — die längste Zeit ohne Regen, live",
+  "metaDesc": "Live-Trockenheits-Ranking für Brasilien: wo es am längsten nicht geregnet hat, vom halbtrockenen Sertão des Nordostens bis in die Ebenen des Südens, stündlich aktualisiert.",
+  "leadCity": "Die längste Trockenperiode Brasiliens läuft in {city}, inzwischen {value} Tage seit dem letzten nennenswerten Regen. Der Sertão des Nordostens lebt damit: ein halbtrockenes Binnenland von der Größe Frankreichs, in dem die Regen so oft ausbleiben, dass die ganze Region um diese Möglichkeit herum gebaut ist. {count} Städte nach Tagen seit dem letzten Regen.",
+  "leadEmpty": "Die Dürre im Nordosten dauerte von 2012 bis 2018 sechs Jahre und leerte die Stauseen in neun Bundesstaaten. Dieses Ranking zählt den laufenden Zeitraum Stadt für Stadt, in Tagen seit dem letzten Millimeter, sobald Messwerte eintreffen."
+ },
+ "dry-spell-mexico": {
+  "title": "Trockenperiode in Mexiko — Live-Rangliste",
+  "label": "Mexiko",
+  "metaTitle": "Trockenperiode in Mexiko — die längste Zeit ohne Regen, live",
+  "metaDesc": "Live-Trockenheits-Ranking für Mexiko: wo es am längsten nicht geregnet hat, von der Chihuahua-Wüste bis ins zentrale Hochland, stündlich aktualisiert.",
+  "leadCity": "Die längste Trockenperiode Mexikos läuft in {city}, {value} Tage seit dem letzten nennenswerten Regen. Nördlich des Wendekreises des Krebses ist das Land Wüste, und die Trockenzeit läuft dort von November glatt bis in den Juni — die Frage ist nicht, ob es trocken wird, sondern wie weit in den Sommer hinein das Warten geht. {count} Städte nach Tagen seit dem letzten Regen.",
+  "leadEmpty": "Zwei Drittel Mexikos sind arid oder semiarid, und die Stauseen, die Monterrey und den Bajío versorgen, füllt eine Regenzeit von nur wenigen Monaten. Gezählt werden die Tage seit dem letzten Millimeter, Stadt für Stadt, sobald Messwerte eintreffen."
+ },
  "dry-spell-spain": {
   "title": "Trockenperiode in Spanien — Live-Ranking",
   "label": "Spanien",
@@ -406,6 +422,14 @@
   "metaDesc": "Live-Ranking der gefühlten Temperatur für die Vereinigten Arabischen Emirate: wo die gefühlte Temperatur gerade am höchsten ist, wenn die Golffeuchte die Hitze verstärkt, stündlich aktualisiert.",
   "leadCity": "Am heißesten fühlen sich die VAE derzeit in {city} an, bei gefühlten {value} °C. Wenn die feuchte Golfluft die Wüstenhitze verstärkt, führt dieses Live-Ranking die {count} Orte auf, an denen es sich am heißesten anfühlt, stündlich aktualisiert.",
   "leadEmpty": "Wo fühlen sich die VAE gerade am heißesten an — an der Küste oder im Landesinneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Dubai, Abu Dhabi, Schardscha, Al Ain und weitere nach gefühlter Temperatur."
+ },
+ "fire-brazil": {
+  "title": "Waldbrandgefahr in Brasilien — Live-Rangliste",
+  "label": "Brasilien",
+  "metaTitle": "Waldbrandgefahr in Brasilien — wo das Risiko am höchsten ist, live",
+  "metaDesc": "Live-Ranking der Waldbrandgefahr für Brasilien: wo Hitze, Trockenheit und Wind sich gerade zum höchsten Risiko verbinden, vom Cerrado bis in den südlichen Amazonas, stündlich aktualisiert.",
+  "leadCity": "Die höchste Waldbrandgefahr Brasiliens herrscht derzeit in {city}, mit einem Wert von {value}. Gefährlich sind August und September, wenn der Cerrado seit Wochen trocken liegt und der Wind auffrischt — und der Rodungsbogen am südlichen Amazonas brennt im selben Zeitfenster. {count} Städte nach Waldbrandgefahr-Wert.",
+  "leadEmpty": "Hier fließen Temperatur, Luftfeuchte, Wind und die Tage seit dem letzten Regen in eine Zahl, weil keine davon allein eine Brandsaison auslöst. Sobald Messwerte vorliegen, folgen die Zahlen für Cerrado, Pantanal und den südlichen Amazonas."
  },
  "fire-weather-australia": {
   "title": "Waldbrandwetter in Australien — Live-Ranking",
@@ -1415,6 +1439,14 @@
   "leadCity": "Keine Stadt in Malaysia ist derzeit nasser als {city}, mit {value} mm im Nowcast-Zeitfenster. Von der Küste Kelantans im Griff des Nordostmonsuns bis zu den Flussstädten Sarawaks ordnet dieses Live-Ranking die {count} regenreichsten Städte des Landes, stündlich aktualisiert.",
   "leadEmpty": "Welche Seite des Landes bekommt den Regen gerade ab — die vom Tengkujuh durchnässte Ostküste oder das andere Ufer des Südchinesischen Meeres? Sobald Messwerte eintreffen, sortiert dieses Ranking Kuantan, Kota Bharu, Kuching, Sandakan und weitere nach Niederschlag."
  },
+ "heavy-rain-mexico": {
+  "title": "Starkregen in Mexiko — Live-Rangliste",
+  "label": "Mexiko",
+  "metaTitle": "Starkregen in Mexiko — die nassesten Städte live",
+  "metaDesc": "Live-Regenranking für Mexiko: wo die nächsten zwei Stunden den meisten Regen bringen, von der Golfküste bis zum pazifischen Abhang unter dem Sommermonsun, stündlich aktualisiert.",
+  "leadCity": "Den stärksten Regen Mexikos bekommt derzeit {city} ab, mit {value} mm binnen zwei Stunden. Der meiste Regen des Landes fällt zwischen Juni und Oktober und außerhalb davon fast keiner — eine so konzentrierte Regenzeit, dass ein einziges Gewitter an einem Nachmittag eine Monatssumme abladen kann. {count} Städte, stündlich neu sortiert.",
+  "leadEmpty": "Die Sierra Madre teilt den Regen des Landes in zwei Hälften: Die Golfseite fängt die östliche Feuchte ab, der pazifische Abhang wartet auf den Monsun und die tropischen Systeme dahinter. Sobald der Nowcast vorliegt, sortiert das Ranking Mexiko-Stadt, Veracruz, Villahermosa, Acapulco und mehr nach Millimetern."
+ },
  "heavy-rain-mozambique": {
   "title": "Regen in Mosambik — Live-Nowcast",
   "label": "Mosambik",
@@ -1839,6 +1871,14 @@
   "leadCity": "Nach Windgeschwindigkeit geordnet beginnen Belgiens {count} Städte mit {city} bei {value} km/h. Die heftigsten Böen kommen mit Tiefs, die über die südliche Nordsee ziehen; der Wind läuft dann die Schelde landeinwärts, und das kahle Hohe Venn setzt ihm nichts entgegen. Stündlich wird die Liste neu aufgebaut.",
   "leadEmpty": "Dieses Ranking wartet auf die ersten Windmessungen. Sobald sie durchkommen, nehmen Ostende, Brügge, Gent und Brüssel ihre Plätze nach Windgeschwindigkeit ein, wobei die exponierte Nordseeküste dem geschützten Binnenland meist voraus ist."
  },
+ "storm-brazil": {
+  "title": "Stürme in Brasilien — Live-Windranking",
+  "label": "Brasilien",
+  "metaTitle": "Stürme in Brasilien — die windigsten Städte live",
+  "metaDesc": "Live-Windranking für Brasilien: welche Städte den stärksten Wind abbekommen, wenn sich vor der Küste südliche Zyklonen bilden, von Rio Grande do Sul bis zur Küste von São Paulo, stündlich aktualisiert.",
+  "leadCity": "Am stärksten weht es in Brasilien gerade in {city}, mit {value} km/h. Die schadenbringenden Systeme entstehen im Süden, wo Kaltluft aus den Pampas auf warmes Atlantikwasser trifft — dieselbe Konstellation, die 2004 Catarina hervorbrachte, den einzigen je im Südatlantik gemessenen Hurrikan. {count} Städte, nach Windgeschwindigkeit sortiert.",
+  "leadEmpty": "Im Amazonasgebiet weht es selten hart, im Süden dagegen schon. Santa Catarina und Rio Grande do Sul bekommen die außertropischen Zyklonen ab, die sich vor dieser Küste jeden Winter bilden. Sobald Messwerte vorliegen, sortiert das Ranking Brasiliens Städte nach Windgeschwindigkeit."
+ },
  "storm-china": {
   "title": "Taifune und Stürme in China — Live-Windranking",
   "label": "China",
@@ -1942,6 +1982,14 @@
   "metaDesc": "Live-Windranking für Japan: die windigsten Städte, während Taifune und saisonale Fronten den Archipel hinaufziehen, stündlich aktualisiert.",
   "leadCity": "Am windigsten ist es in Japan derzeit in {city} bei {value} km/h. Während Taifune und saisonale Fronten den Archipel hinaufziehen, führt dieses Live-Ranking die {count} windigsten Städte des Landes auf, stündlich aktualisiert.",
   "leadEmpty": "Wie stürmisch ist es in Japan gerade — auf Okinawa und Kyushu oder an der Pazifikküste? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Naha, Kagoshima, Tokio, Osaka und weitere nach Windgeschwindigkeit."
+ },
+ "storm-mexico": {
+  "title": "Hurrikane und Stürme in Mexiko — Live-Windranking",
+  "label": "Mexiko",
+  "metaTitle": "Hurrikane und Stürme in Mexiko — die windigsten Städte live",
+  "metaDesc": "Live-Windranking für Mexiko: welche Städte den stärksten Wind abbekommen, von der pazifischen Hurrikanküste bis nach Yucatán und an den Golf, stündlich aktualisiert.",
+  "leadCity": "Am stärksten weht es in Mexiko gerade in {city}, mit {value} km/h. Wenige Länder liegen gleichzeitig an zwei Hurrikanbecken: Der Ostpazifik ist das aktivere von beiden, und Yucatán blickt über offenes warmes Wasser auf den Atlantik. {count} Städte, nach Windgeschwindigkeit sortiert.",
+  "leadEmpty": "Baja California Sur, die Küste von Guerrero und die Halbinsel Yucatán liegen an drei verschiedenen Anmarschwegen, und eine Saison verschont selten alle drei. Sobald Messwerte vorliegen, ordnet das Ranking Mexikos Städte nach Windgeschwindigkeit."
  },
  "storm-netherlands": {
   "title": "Stürme in den Niederlanden — Live-Wind und -Regen",

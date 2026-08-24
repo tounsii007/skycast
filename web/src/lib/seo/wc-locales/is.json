@@ -311,6 +311,22 @@
   "leadCity": "Lengsti þurrkakaflinn í Ástralíu núna er við {city}, {value} daga frá síðustu rigningu. Um skrælnað innlandið og suðurhlutann telur þessi beina röðun {count} staði sem lengst hafa verið án rigningar, uppfærð á klukkustundar fresti.",
   "leadEmpty": "Hvar hefur verið lengst án rigningar í Ástralíu — í innlandinu eða suðurhlutanum? Þegar mælingar berast raðar þessi beina röðun Alice Springs, Adelaide, Perth, Mildura og fleirum eftir dögum frá rigningu."
  },
+ "dry-spell-brazil": {
+  "title": "Þurrkatíð í Brasilíu — rauntímaröðun",
+  "label": "Brasilía",
+  "metaTitle": "Þurrkatíð í Brasilíu — lengsti tíminn án rigningar í rauntíma",
+  "metaDesc": "Rauntímaröðun eftir þurrki fyrir Brasilíu: hvar lengst hefur liðið án rigningar, frá hálfþurru sertão í norðaustri að sléttunum í suðri, uppfært á klukkustundar fresti.",
+  "leadCity": "Lengsta þurrkatíðin í Brasilíu stendur í {city}, nú {value} dagar frá síðustu almennilegu rigningu. Sertão í norðaustri lifir með þessu: hálfþurrt innland á stærð við Frakkland, þar sem rigningin bregst svo oft að allt svæðið er byggt í kringum þann möguleika. {count} borgir eftir dögum frá rigningu.",
+  "leadEmpty": "Þurrkurinn í norðaustri stóð frá 2012 til 2018 í sex ár og tæmdi uppistöðulón í níu fylkjum. Listinn telur yfirstandandi tímabil borg fyrir borg í dögum frá síðasta millimetra, um leið og mælingar berast."
+ },
+ "dry-spell-mexico": {
+  "title": "Þurrkatíð í Mexíkó — rauntímaröðun",
+  "label": "Mexíkó",
+  "metaTitle": "Þurrkatíð í Mexíkó — lengsti tíminn án rigningar í rauntíma",
+  "metaDesc": "Rauntímaröðun eftir þurrki fyrir Mexíkó: hvar lengst hefur liðið án rigningar, frá Chihuahua-eyðimörkinni að miðhálendinu, uppfært á klukkustundar fresti.",
+  "leadCity": "Lengsta þurrkatíðin í Mexíkó stendur í {city}, {value} dagar frá síðustu almennilegu rigningu. Norðan krabbabaugs er landið eyðimörk, og þurrkatíðin þar stendur frá nóvember alla leið fram í júní — spurningin er ekki hvort þorni heldur hversu langt fram á sumar biðin nær. {count} borgir eftir dögum frá rigningu.",
+  "leadEmpty": "Tveir þriðju Mexíkó eru þurrir eða hálfþurrir, og lónin sem sjá Monterrey og Bajío fyrir vatni fyllast af regntíð sem varir aðeins fáa mánuði. Hér eru taldir dagar frá síðasta millimetra, borg fyrir borg, um leið og mælingar berast."
+ },
  "dry-spell-spain": {
   "title": "Þurrkakafli á Spáni — bein röðun",
   "label": "Spánn",
@@ -398,6 +414,14 @@
   "metaDesc": "Bein hitakenndarröðun fyrir Sameinuðu arabísku furstadæmin: hvar hitinn finnst mestur núna, þegar rakinn frá Persaflóa magnar hitann, uppfært á klukkustundar fresti.",
   "leadCity": "Heitast finnst í furstadæmunum núna í {city}, þar sem hitinn upplifist eins og {value} °C. Þegar rakt Persaflóaloftið magnar eyðimerkurhitann telur þessi beina röðun {count} staði þar sem heitast finnst, uppfærð á klukkustundar fresti.",
   "leadEmpty": "Hvar finnst heitast í furstadæmunum núna — við ströndina eða inni í landinu? Þegar mælingar berast raðar þessi beina röðun Dúbaí, Abú Dabí, Sharjah, Al Ain og fleirum eftir hitakennd."
+ },
+ "fire-brazil": {
+  "title": "Eldhætta í Brasilíu — rauntímaröðun",
+  "label": "Brasilía",
+  "metaTitle": "Eldhætta í Brasilíu — hvar hættan er mest í rauntíma",
+  "metaDesc": "Rauntímaröðun eftir eldhættu fyrir Brasilíu: hvar hiti, þurrkur og vindur fara saman í mestu hættuna núna, frá Cerrado að suðurhluta Amasónas, uppfært á klukkustundar fresti.",
+  "leadCity": "Mesta eldhættan í Brasilíu er núna við {city}, með gildið {value}. Ágúst og september eru hættulegu mánuðirnir, þegar Cerrado hefur legið þurrt vikum saman og vindinn herðir — og ruðningsboginn meðfram suðurhluta Amasónas brennur á sama tíma. {count} borgir raðað eftir eldhættugildi.",
+  "leadEmpty": "Hiti, raki, vindur og dagar frá síðustu rigningu renna hér saman í eina tölu, því ekkert eitt þeirra kveikir eldtímabil. Um leið og mælingar berast fylgja tölur fyrir Cerrado, Pantanal og suðurhluta Amasónas."
  },
  "fire-weather-australia": {
   "title": "Gróðureldahætta í Ástralíu — bein röðun",
@@ -1399,6 +1423,14 @@
   "leadCity": "Engin borg í Malasíu fær meiri úrkomu núna en {city}, þar sem {value} mm eru í kortunum á spátímabilinu. Allt frá Kelantan-ströndinni í greipum norðaustanmonsúnsins til árbæjanna í Sarawak raðar þessi beina röðun {count} vætusömustu borgum landsins, uppfærð á klukkustundar fresti.",
   "leadEmpty": "Hvorum megin landsins rignir mest þessa stundina — á tengkujuh-blautri austurströndinni eða handan við Suður-Kínahaf? Um leið og mælingar berast raðar þessi röðun Kuantan, Kota Bharu, Kuching, Sandakan og fleirum eftir úrkomu."
  },
+ "heavy-rain-mexico": {
+  "title": "Úrhelli í Mexíkó — rauntímaröðun",
+  "label": "Mexíkó",
+  "metaTitle": "Úrhelli í Mexíkó — blautustu borgirnar í rauntíma",
+  "metaDesc": "Rauntímaröðun eftir úrkomu fyrir Mexíkó: hvar næstu tvær klukkustundir gefa mesta rigningu, frá Mexíkóflóaströndinni að Kyrrahafshlíðinni undir sumarmonsúninum, uppfært á klukkustundar fresti.",
+  "leadCity": "Mesta rigningin í Mexíkó fellur núna yfir {city}, með {value} mm innan tveggja klukkustunda. Mestöll úrkoma landsins fellur milli júní og október og nánast engin utan þess — regntíð svo þjöppuð að eitt þrumuveður getur skilað mánaðarmagni á einum eftirmiðdegi. {count} borgir, endurraðað á klukkustundar fresti.",
+  "leadEmpty": "Sierra Madre skiptir úrkomu landsins í tvennt: flóahliðin grípur rakann að austan, Kyrrahafshlíðin bíður monsúnsins og hitabeltiskerfanna á eftir honum. Um leið og spáin berst raðar listinn Mexíkóborg, Veracruz, Villahermosa, Acapulco og fleirum eftir millimetrum."
+ },
  "heavy-rain-mozambique": {
   "title": "Regn í Mósambík — bein skammtímaspá",
   "label": "Mósambík",
@@ -1815,6 +1847,14 @@
   "leadCity": "Raðað eftir vindhraða byrja {count} borgir Belgíu á {city} með {value} km/klst. Verstu hviðurnar fylgja lægðum sem renna suður um Norðursjó; vindurinn hleypur síðan inn til lands upp með Schelde og bert hálendi Hautes Fagnes hefur ekkert til að brjóta hann. Á klukkustundar fresti er listinn byggður upp á nýtt.",
   "leadEmpty": "Þessi röðun bíður fyrstu vindmælinga. Þegar þær berast taka Ostende, Brugge, Gent og Brussel sér sæti eftir vindhraða, og berskjölduð Norðursjávarströndin er að jafnaði framar en skjólsælt innlandið."
  },
+ "storm-brazil": {
+  "title": "Stormar í Brasilíu — rauntímaröðun eftir vindi",
+  "label": "Brasilía",
+  "metaTitle": "Stormar í Brasilíu — vindasömustu borgirnar í rauntíma",
+  "metaDesc": "Rauntímaröðun eftir vindi fyrir Brasilíu: hvaða borgir fá hvassasta vindinn þegar suðlægar lægðir myndast undan ströndinni, frá Rio Grande do Sul að strönd São Paulo, uppfært á klukkustundar fresti.",
+  "leadCity": "Hvassast er í Brasilíu við {city}, {value} km/klst. Kerfin sem valda tjóni myndast í suðri, þar sem kalt loft af Pampas mætir heitum Atlantshafssjó — sama uppstilling og skapaði Catarina árið 2004, eina fellibylinn sem mælst hefur í Suður-Atlantshafi. {count} borgir, raðað eftir vindhraða.",
+  "leadEmpty": "Í Amasónas hvessir sjaldan; í suðri gerir það það. Santa Catarina og Rio Grande do Sul taka við utanhitabeltislægðunum sem myndast undan þessari strönd hvern vetur. Um leið og mælingar berast raðar listinn brasilískum borgum eftir vindhraða."
+ },
  "storm-china": {
   "title": "Fellibyljir og stormar í Kína — rauntímaröðun eftir vindi",
   "label": "Kína",
@@ -1918,6 +1958,14 @@
   "metaDesc": "Bein vindröðun fyrir Japan: hvassviðrasömustu borgirnar þegar fellibyljir og árstíðaskil rekja sig upp eyjaklasann, uppfært á klukkustundar fresti.",
   "leadCity": "Hvassasti staðurinn í Japan núna er {city} með {value} km/klst. Þegar fellibyljir og árstíðabundnar skilalínur rekja sig upp eyjaklasann telur þessi beina röðun {count} hvassviðrasömustu borgir landsins, uppfærð á klukkustundar fresti.",
   "leadEmpty": "Hversu stormasamt er í Japan núna — á Okinawa og Kjúsjú eða við Kyrrahafsströndina? Þegar mælingar berast raðar þessi beina röðun Naha, Kagoshima, Tókýó, Ósaka og fleirum eftir vindhraða."
+ },
+ "storm-mexico": {
+  "title": "Fellibyljir og stormar í Mexíkó — rauntímaröðun eftir vindi",
+  "label": "Mexíkó",
+  "metaTitle": "Fellibyljir og stormar í Mexíkó — vindasömustu borgirnar í rauntíma",
+  "metaDesc": "Rauntímaröðun eftir vindi fyrir Mexíkó: hvaða borgir fá hvassasta vindinn, frá fellibyljaströnd Kyrrahafsins að Yucatán og Mexíkóflóa, uppfært á klukkustundar fresti.",
+  "leadCity": "Hvassast er í Mexíkó við {city}, {value} km/klst. Fá lönd liggja að tveimur fellibyljasvæðum í einu: austanvert Kyrrahaf er annasamara þeirra, og Yucatán snýr að Atlantshafi yfir opinn heitan sjó. {count} borgir, raðað eftir vindhraða.",
+  "leadEmpty": "Baja California Sur, Guerrero-ströndin og Yucatán-skagi liggja á þremur ólíkum aðflugsleiðum, og tímabil hlífir sjaldan öllum þremur. Mælingar raða borgum Mexíkó eftir vindhraða um leið og þær berast."
  },
  "storm-netherlands": {
   "title": "Óveður í Hollandi — vindur og regn í rauntíma",

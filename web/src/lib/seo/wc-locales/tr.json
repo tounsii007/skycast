@@ -319,6 +319,22 @@
   "leadCity": "Avustralya'da şu an en uzun kurak dönem {city}, son yağıştan bu yana {value} gün. Kavrulan iç kesimler ve güney boyunca bu canlı sıralama, en uzun süredir yağış almayan {count} yeri saat başı güncelleyerek listeler.",
   "leadEmpty": "Avustralya en uzun nerede yağışsız kaldı — iç kesimlerde mi, güneyde mi? Ölçümler geldiğinde bu canlı sıralama Alice Springs, Adelaide, Perth, Mildura ve daha fazlasını son yağıştan bu yana geçen güne göre dizer."
  },
+ "dry-spell-brazil": {
+  "title": "Brezilya'da Kuraklık — Canlı Sıralama",
+  "label": "Brezilya",
+  "metaTitle": "Brezilya'da kuraklık — yağmursuz en uzun seri canlı",
+  "metaDesc": "Brezilya için canlı kuraklık sıralaması: en uzun süredir yağmur almayan yerler, Kuzeydoğu'nun yarı kurak sertão'sundan güney ovalarına, saatlik güncellenir.",
+  "leadCity": "Brezilya'nın en uzun kurak serisi {city} kentinde: son gerçek yağmurdan bu yana {value} gün. Kuzeydoğu'nun sertão'su bununla yaşar — Fransa büyüklüğünde yarı kurak bir iç bölge; yağmurlar öyle sık aksar ki bütün bölge bu ihtimalin üzerine kurulmuştur. {count} şehir, yağmursuz güne göre sıralı.",
+  "leadEmpty": "Kuzeydoğu'nun 2012–2018 kuraklığı altı yıl sürdü ve dokuz eyalette barajları boşalttı. Ölçümler gelir gelmez bu sıralama, son milimetreden bu yana geçen günleri sayarak süren seriyi şehir şehir gösterecek."
+ },
+ "dry-spell-mexico": {
+  "title": "Meksika'da Kuraklık — Canlı Sıralama",
+  "label": "Meksika",
+  "metaTitle": "Meksika'da kuraklık — yağmursuz en uzun seri canlı",
+  "metaDesc": "Meksika için canlı kuraklık sıralaması: en uzun süredir yağmur almayan yerler, Chihuahua çölünden orta yaylalara, saatlik güncellenir.",
+  "leadCity": "Meksika'nın en uzun kurak serisi {city} kentinde: son gerçek yağmurdan bu yana {value} gün. Yengeç Dönencesi'nin kuzeyinde ülke çöldür ve kurak mevsim orada kasımdan haziranın sonuna dek sürer — soru kurak olup olmayacağı değil, bekleyişin yazın neresine kadar uzayacağıdır. {count} şehir, yağmursuz güne göre sıralı.",
+  "leadEmpty": "Meksika'nın üçte ikisi kurak ya da yarı kuraktır; Monterrey'i ve Bajío'yu besleyen barajları yalnızca birkaç ay süren bir yağış mevsimi doldurur. Ölçümler gelir gelmez bu sıralama, son milimetreden bu yana geçen günleri şehir şehir sayacak."
+ },
  "dry-spell-spain": {
   "title": "İspanya'da Kurak Dönem — Canlı Sıralama",
   "label": "İspanya",
@@ -406,6 +422,14 @@
   "metaDesc": "Birleşik Arap Emirlikleri için canlı hissedilen sıcaklık sıralaması: Körfez nemi sıcağı katmerlerken hissedilen sıcaklığın şu an en yüksek olduğu yerler, saat başı güncellenir.",
   "leadCity": "BAE'de şu an en sıcak hissedilen yer {city}, hissedilen sıcaklık {value} °C. Nemli Körfez havası çöl sıcağını katmerlerken bu canlı sıralama, en sıcak hissedilen {count} yeri saat başı güncelleyerek listeler.",
   "leadEmpty": "BAE şu an en sıcak nerede hissediliyor — kıyıda mı, iç kesimlerde mi? Ölçümler geldiğinde bu canlı sıralama Dubai, Abu Dabi, Şarika, El Ayn ve daha fazlasını hissedilen sıcaklığa göre dizer."
+ },
+ "fire-brazil": {
+  "title": "Brezilya'da Yangın Tehlikesi — Canlı Sıralama",
+  "label": "Brezilya",
+  "metaTitle": "Brezilya'da yangın tehlikesi — risk nerede en yüksek, canlı",
+  "metaDesc": "Brezilya için canlı yangın tehlikesi sıralaması: sıcak, kuraklık ve rüzgârın şu anda en yüksek riski oluşturduğu yerler, Cerrado'dan güney Amazon'a, saatlik güncellenir.",
+  "leadCity": "Brezilya'da en yüksek yangın tehlikesi şu an {city} kentinde, {value} puanla. Kritik aylar ağustos ve eylül; Cerrado haftalardır kurudur ve rüzgâr güçlenir — aynı pencerede güney Amazon'un açma yayı da yanar. {count} şehir, yangın tehlikesi puanına göre sıralı.",
+  "leadEmpty": "Puan; sıcaklığı, nemi, rüzgârı ve son yağmurdan bu yana geçen günleri tek bir sayıda toplar, çünkü bunların hiçbiri tek başına bir yangın mevsimi açmaz. Cerrado, Pantanal ve güney Amazon değerleri ölçümler ulaşır ulaşmaz gelecek."
  },
  "fire-weather-australia": {
   "title": "Avustralya'da Yangın Havası — Canlı Sıralama",
@@ -1415,6 +1439,14 @@
   "leadCity": "Malezya'da şu anda hiçbir şehir {city} kadar yağış almıyor; nowcast penceresinde {value} mm bekleniyor. Kuzeydoğu musonunun pençesindeki Kelantan kıyısından Sarawak'ın nehir kasabalarına uzanan bu canlı sıralama, ülkenin en yağışlı {count} şehrini saat başı tazelenerek diziyor.",
   "leadEmpty": "Yağışı şu anda ülkenin hangi yakası alıyor — tengkujuh'a teslim olmuş doğu kıyısı mı, Güney Çin Denizi'nin öte kıyısı mı? Ölçümler tabloya düştüğü anda bu sıralama Kuantan, Kota Bharu, Kuching, Sandakan ve daha fazlasını yağış miktarına göre dizecek."
  },
+ "heavy-rain-mexico": {
+  "title": "Meksika'da Şiddetli Yağmur — Canlı Sıralama",
+  "label": "Meksika",
+  "metaTitle": "Meksika'da şiddetli yağmur — en yağışlı şehirler canlı",
+  "metaDesc": "Meksika için canlı yağmur sıralaması: önümüzdeki iki saatte en çok suyu nerelerin alacağı, Körfez kıyısından yaz musonu altındaki Pasifik yamaçlarına, saatlik güncellenir.",
+  "leadCity": "Meksika'da en şiddetli yağmur şu an {city} üzerine düşüyor: iki saat içinde {value} mm. Ülkenin yağmurunun neredeyse tamamı haziran ile ekim arasında düşer, dışında neredeyse hiç — o kadar sıkışık bir yağış mevsimi ki tek bir sağanak bir öğleden sonrada aylık toplamı boşaltabilir. {count} şehir, her saat yeniden sıralanır.",
+  "leadEmpty": "Sierra Madre ülkenin yağmurunu ikiye böler: Körfez tarafı doğudan gelen nemi yakalar, Pasifik yamacı musonu ve arkasındaki tropik sistemleri bekler. Nowcast ulaştığında sıralama Meksiko, Veracruz, Villahermosa, Acapulco ve diğerlerini milimetreye göre dizecek."
+ },
  "heavy-rain-mozambique": {
   "title": "Mozambik'te Yağmur — Canlı Nowcast",
   "label": "Mozambik",
@@ -1839,6 +1871,14 @@
   "leadCity": "Belçika'nın {count} şehri rüzgâr hızına göre dizildiğinde listenin başında {value} km/s ile {city} yer alıyor. En sert darbeler Kuzey Denizi'nin güneyinden kayan alçak basınçlarla gelir; rüzgâr sonra Schelde boyunca iç kesime yürür ve çıplak Hautes Fagnes platosunda onu kıracak hiçbir şey bulamaz. Liste her saat yeniden kuruluyor.",
   "leadEmpty": "Bu sıralama ilk rüzgâr ölçümlerini bekliyor. Ölçümler ulaştığında Ostend, Brugge, Gent ve Brüksel rüzgâr hızına göre yerlerini alacak; açık Kuzey Denizi kıyısı genellikle korunaklı iç kesimin önünde olur."
  },
+ "storm-brazil": {
+  "title": "Brezilya'da Fırtına Rüzgârı — Canlı Sıralama",
+  "label": "Brezilya",
+  "metaTitle": "Brezilya'da fırtına rüzgârı — en rüzgârlı şehirler canlı",
+  "metaDesc": "Brezilya için canlı rüzgâr sıralaması: kıyı açıklarında güney siklonları doğarken en sert rüzgârı hangi şehirler alıyor, Rio Grande do Sul'dan São Paulo kıyısına, saatlik güncellenir.",
+  "leadCity": "Brezilya'da şu an en sert rüzgâr {city} kentinde, saatte {value} km. Yıkıcı sistemler güneyde doğar; Pampa üzerinden gelen soğuk hava Atlantik'in ılık suyuyla orada buluşur — 2004'te Catarina'yı, Güney Atlantik'te şimdiye dek kaydedilmiş tek kasırgayı doğuran düzen tam olarak budur. {count} şehir, rüzgâr hızına göre sıralı.",
+  "leadEmpty": "Amazon'da sert rüzgâr nadirdir, güneyde ise değil. Santa Catarina ve Rio Grande do Sul, her kış bu kıyının açığında oluşan tropik dışı siklonları karşılar. Ölçümler gelir gelmez sıralama Brezilya şehirlerini rüzgâr hızına göre dizecek."
+ },
  "storm-china": {
   "title": "Çin'de tayfunlar ve fırtınalar — canlı rüzgâr sıralaması",
   "label": "Çin",
@@ -1942,6 +1982,14 @@
   "metaDesc": "Japonya için canlı rüzgâr sıralaması: tayfunlar ve mevsimsel cepheler takımadayı boydan boya geçerken en rüzgârlı şehirler, saat başı güncellenir.",
   "leadCity": "Japonya'da şu an en rüzgârlı yer {value} km/s ile {city}. Tayfunlar ve mevsimsel cepheler takımadayı boydan boya geçerken bu canlı sıralama, ülkenin en rüzgârlı {count} şehrini saat başı güncelleyerek listeler.",
   "leadEmpty": "Japonya şu an ne kadar fırtınalı — Okinawa ve Kyushu mu, Pasifik kıyısı mı? Ölçümler geldiğinde bu canlı sıralama Naha, Kagoshima, Tokyo, Osaka ve daha fazlasını rüzgâr hızına göre dizer."
+ },
+ "storm-mexico": {
+  "title": "Meksika'da Kasırga ve Fırtına — Canlı Rüzgâr Sıralaması",
+  "label": "Meksika",
+  "metaTitle": "Meksika'da kasırga ve fırtına — en rüzgârlı şehirler canlı",
+  "metaDesc": "Meksika için canlı rüzgâr sıralaması: en sert rüzgârı hangi şehirler alıyor, Pasifik'in kasırga kıyısından Yucatán'a ve Körfez'e, saatlik güncellenir.",
+  "leadCity": "Meksika'da en sert rüzgâr {city} kentinde, saatte {value} km. Aynı anda iki kasırga havzasına açık ülke azdır: ikisinden yoğun olanı doğu Pasifik'tir, Yucatán ise Atlantik'e açık ılık suyun üzerinden bakar. {count} şehir, rüzgâr hızına göre sıralı.",
+  "leadEmpty": "Güney Aşağı Kaliforniya, Guerrero kıyısı ve Yucatán yarımadası üç ayrı yaklaşma hattı üzerindedir ve bir mevsim üçünü birden nadiren bağışlar. Ölçümler ulaşır ulaşmaz Meksika şehirlerini rüzgâr hızına göre dizecek."
  },
  "storm-netherlands": {
   "title": "Hollanda'da Fırtınalar — Anlık Rüzgâr ve Yağış",

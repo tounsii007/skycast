@@ -319,6 +319,22 @@
   "leadCity": "O período seco mais longo na Austrália neste momento está em {city}, com {value} dias desde a última chuva. Pelo interior ressequido e pelo sul, este ranking em direto reúne os {count} lugares que estão há mais tempo sem chover, atualizado de hora a hora.",
   "leadEmpty": "Onde está a Austrália há mais tempo sem chuva — no interior ou no sul? Assim que chegarem os dados, este ranking em direto ordena Alice Springs, Adelaide, Perth, Mildura e outras por dias sem chuva."
  },
+ "dry-spell-brazil": {
+  "title": "Estiagem no Brasil — Ranking ao Vivo",
+  "label": "Brasil",
+  "metaTitle": "Estiagem no Brasil — a maior sequência sem chuva ao vivo",
+  "metaDesc": "Ranking de estiagem ao vivo do Brasil: onde faz mais tempo que não chove, do sertão semiárido do Nordeste às planícies do Sul, atualizado a cada hora.",
+  "leadCity": "A maior estiagem do Brasil está em {city}, já com {value} dias desde a última chuva de verdade. O sertão nordestino convive com isso: um interior semiárido do tamanho da França onde as chuvas falham com frequência suficiente para que toda a região seja organizada em torno dessa possibilidade. {count} cidades ordenadas pelos dias sem chuva.",
+  "leadEmpty": "A seca do Nordeste de 2012 a 2018 durou seis anos e esvaziou reservatórios em nove estados. Assim que as medições chegarem, este ranking mostra a sequência atual cidade por cidade, contando os dias desde o último milímetro."
+ },
+ "dry-spell-mexico": {
+  "title": "Estiagem no México — Ranking ao Vivo",
+  "label": "México",
+  "metaTitle": "Estiagem no México — a maior sequência sem chuva ao vivo",
+  "metaDesc": "Ranking de estiagem ao vivo do México: onde faz mais tempo que não chove, do deserto de Chihuahua ao altiplano central, atualizado a cada hora.",
+  "leadCity": "A maior estiagem do México está em {city}, com {value} dias desde a última chuva de verdade. Ao norte do Trópico de Câncer o país é deserto, e ali a estação seca vai de novembro até junho — a dúvida não é se vai secar, mas até que ponto do verão a espera se estende. {count} cidades ordenadas pelos dias sem chuva.",
+  "leadEmpty": "Dois terços do México são áridos ou semiáridos, e os reservatórios que abastecem Monterrey e o Bajío dependem de uma estação úmida de poucos meses. Assim que as medições chegarem, este ranking conta os dias desde o último milímetro, cidade por cidade."
+ },
  "dry-spell-spain": {
   "title": "Período seco em Espanha — Ranking em direto",
   "label": "Espanha",
@@ -406,6 +422,14 @@
   "metaDesc": "Ranking da temperatura aparente em direto nos Emirados Árabes Unidos: onde a sensação de calor é maior neste momento, à medida que a humidade do Golfo agrava o calor, atualizado de hora a hora.",
   "leadCity": "Os Emirados Árabes Unidos sentem-se mais quentes neste momento em {city}, com uma temperatura aparente de {value} °C. À medida que o ar húmido do Golfo agrava o calor do deserto, este ranking em direto reúne os {count} lugares onde mais calor se sente, atualizado de hora a hora.",
   "leadEmpty": "Onde se sente mais calor nos Emirados agora — na costa ou no interior? Assim que chegarem os dados, este ranking em direto ordena o Dubai, Abu Dhabi, Sharjah, Al Ain e outras por temperatura aparente."
+ },
+ "fire-brazil": {
+  "title": "Risco de Incêndio no Brasil — Ranking ao Vivo",
+  "label": "Brasil",
+  "metaTitle": "Risco de incêndio no Brasil — onde o risco está maior ao vivo",
+  "metaDesc": "Ranking de risco de incêndio ao vivo do Brasil: onde calor, seca e vento se somam no maior risco neste momento, do Cerrado ao sul da Amazônia, atualizado a cada hora.",
+  "leadCity": "O maior risco de incêndio no Brasil agora está em {city}, com índice {value}. Os meses críticos são agosto e setembro, quando o Cerrado já passou semanas sem chuva e o vento aumenta — e o arco do desmatamento, no sul da Amazônia, queima na mesma janela. {count} cidades ordenadas pelo índice de risco de incêndio.",
+  "leadEmpty": "O índice combina temperatura, umidade, vento e os dias desde a última chuva em um número só, porque nenhum desses fatores sozinho abre uma temporada de queimadas. Os valores do Cerrado, do Pantanal e do sul da Amazônia aparecem assim que as medições chegarem."
  },
  "fire-weather-australia": {
   "title": "Risco de incêndio na Austrália — Ranking em direto",
@@ -1415,6 +1439,14 @@
   "leadCity": "De todo o país, é {city} que está a levar mais água agora: {value} mm previstos na janela de previsão imediata. Da costa de Kelantan, à mercê da monção de nordeste, às vilas ribeirinhas do Sarawak, este ranking em direto ordena as {count} cidades mais chuvosas da Malásia, atualizado a cada hora.",
   "leadEmpty": "Que lado do país está a apanhar a chuva neste momento — a costa leste encharcada pelo tengkujuh ou a outra margem do mar da China Meridional? Assim que houver leituras, este ranking ordena Kuantan, Kota Bharu, Kuching, Sandakan e outras por precipitação."
  },
+ "heavy-rain-mexico": {
+  "title": "Chuva Forte no México — Ranking ao Vivo",
+  "label": "México",
+  "metaTitle": "Chuva forte no México — as cidades mais chuvosas ao vivo",
+  "metaDesc": "Ranking de chuva ao vivo do México: onde as próximas duas horas trazem mais chuva, da costa do Golfo à vertente do Pacífico sob a monção de verão, atualizado a cada hora.",
+  "leadCity": "A chuva mais forte do México agora cai sobre {city}, com {value} mm previstos em duas horas. Quase toda a chuva do país cai entre junho e outubro e quase nada fora disso — uma estação úmida tão concentrada que uma só tempestade despeja o total de um mês numa tarde. {count} cidades, reordenadas a cada hora.",
+  "leadEmpty": "A Sierra Madre divide a chuva do país em duas: o lado do Golfo colhe a umidade que vem de leste, a vertente do Pacífico espera a monção e os sistemas tropicais que vêm atrás. Quando o nowcast chegar, o ranking ordena Cidade do México, Veracruz, Villahermosa, Acapulco e outras por milímetros."
+ },
  "heavy-rain-mozambique": {
   "title": "Chuva em Moçambique — Previsão imediata em direto",
   "label": "Moçambique",
@@ -1839,6 +1871,14 @@
   "leadCity": "Ordenadas por velocidade do vento, as {count} cidades belgas começam por {city}, com {value} km/h. As rajadas mais duras chegam com as depressões que descem o sul do mar do Norte; o vento entra depois pelo Escalda adentro, e o planalto nu das Altas Fagnes não tem nada que o quebre. A cada hora a lista é construída de novo.",
   "leadEmpty": "Este ranking espera pelas primeiras medições de vento. Quando elas chegarem, Ostende, Bruges, Gante e Bruxelas tomam os seus lugares por velocidade, com o litoral exposto do mar do Norte em geral à frente do interior abrigado."
  },
+ "storm-brazil": {
+  "title": "Ventania no Brasil — Ranking de Vento ao Vivo",
+  "label": "Brasil",
+  "metaTitle": "Ventania no Brasil — as cidades mais ventosas ao vivo",
+  "metaDesc": "Ranking de vento ao vivo do Brasil: quais cidades estão levando o vento mais forte quando os ciclones do Sul se formam junto à costa, do Rio Grande do Sul ao litoral paulista, atualizado a cada hora.",
+  "leadCity": "O vento mais forte do Brasil agora está em {city}, com {value} km/h. Os sistemas que causam estrago nascem no Sul, onde o ar frio vindo dos pampas encontra a água quente do Atlântico — o mesmo arranjo que gerou o Catarina em 2004, o único furacão já registrado no Atlântico Sul. {count} cidades, ordenadas pela velocidade do vento.",
+  "leadEmpty": "Na Amazônia raramente venta forte; no Sul, sim. Santa Catarina e o Rio Grande do Sul recebem os ciclones extratropicais que se formam diante dessa costa todo inverno. Assim que chegarem as medições, o ranking ordena as cidades brasileiras pela velocidade do vento."
+ },
  "storm-china": {
   "title": "Tufões e tempestades na China — ranking do vento em direto",
   "label": "China",
@@ -1942,6 +1982,14 @@
   "metaDesc": "Ranking do vento em direto no Japão: as cidades mais ventosas à medida que tufões e frentes sazonais sobem pelo arquipélago, atualizado de hora a hora.",
   "leadCity": "O lugar mais ventoso do Japão neste momento é {city}, com {value} km/h. À medida que tufões e frentes sazonais sobem pelo arquipélago, este ranking em direto reúne as {count} cidades mais ventosas do país, atualizado de hora a hora.",
   "leadEmpty": "Quão tempestuoso está o Japão agora — em Okinawa e Kyushu ou na costa do Pacífico? Assim que chegarem os dados, este ranking em direto ordena Naha, Kagoshima, Tóquio, Osaka e outras por velocidade do vento."
+ },
+ "storm-mexico": {
+  "title": "Furacões e Tempestades no México — Ranking de Vento ao Vivo",
+  "label": "México",
+  "metaTitle": "Furacões e tempestades no México — as cidades mais ventosas ao vivo",
+  "metaDesc": "Ranking de vento ao vivo do México: quais cidades estão levando o vento mais forte, da costa pacífica dos furacões a Yucatán e ao Golfo, atualizado a cada hora.",
+  "leadCity": "O vento mais forte do México agora está em {city}, com {value} km/h. Poucos países ficam expostos a duas bacias de furacões ao mesmo tempo: o Pacífico oriental é a mais movimentada das duas, e Yucatán encara o Atlântico através de água quente e aberta. {count} cidades, ordenadas pela velocidade do vento.",
+  "leadEmpty": "A Baixa Califórnia Sul, o litoral de Guerrero e a península de Yucatán ficam em três rotas de aproximação diferentes, e é raro uma temporada poupar as três. As medições vão ordenar as cidades mexicanas pela velocidade do vento assim que chegarem."
  },
  "storm-netherlands": {
   "title": "Tempestades nos Países Baixos — Vento e chuva em direto",

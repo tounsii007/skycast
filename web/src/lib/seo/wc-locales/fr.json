@@ -319,6 +319,22 @@
   "leadCity": "La plus longue période sans pluie d'Australie concerne en ce moment {city}, {value} jours depuis la dernière pluie. À travers l'intérieur desséché et le Sud, ce classement en direct recense les {count} lieux qui attendent la pluie depuis le plus longtemps, actualisé chaque heure.",
   "leadEmpty": "Où n'a-t-il pas plu depuis le plus longtemps en Australie — dans l'intérieur ou dans le Sud ? Dès l'arrivée des relevés, ce classement en direct trie Alice Springs, Adélaïde, Perth, Mildura et d'autres par nombre de jours sans pluie."
  },
+ "dry-spell-brazil": {
+  "title": "Sécheresse au Brésil — Classement en Direct",
+  "label": "Brésil",
+  "metaTitle": "Sécheresse au Brésil — la plus longue série sans pluie en direct",
+  "metaDesc": "Classement de la sécheresse en direct pour le Brésil : où il n'a pas plu depuis le plus longtemps, du sertão semi-aride du Nordeste aux plaines du Sud, actualisé toutes les heures.",
+  "leadCity": "La plus longue série sans pluie du Brésil est à {city}, désormais {value} jours depuis la dernière vraie pluie. Le sertão du Nordeste vit avec cela : un intérieur semi-aride grand comme la France, où les pluies manquent assez souvent pour que toute la région soit organisée autour de cette éventualité. {count} villes classées par jours sans pluie.",
+  "leadEmpty": "La sécheresse du Nordeste de 2012 à 2018 a duré six ans et vidé les réservoirs de neuf États. Dès l'arrivée des relevés, ce classement montrera la série en cours ville par ville, en comptant les jours depuis le dernier millimètre."
+ },
+ "dry-spell-mexico": {
+  "title": "Sécheresse au Mexique — Classement en Direct",
+  "label": "Mexique",
+  "metaTitle": "Sécheresse au Mexique — la plus longue série sans pluie en direct",
+  "metaDesc": "Classement de la sécheresse en direct pour le Mexique : où il n'a pas plu depuis le plus longtemps, du désert de Chihuahua aux hauts plateaux centraux, actualisé toutes les heures.",
+  "leadCity": "La plus longue série sans pluie du Mexique est à {city}, {value} jours depuis la dernière vraie pluie. Au nord du tropique du Cancer le pays est désertique, et la saison sèche y court de novembre jusqu'en juin — la question n'est pas s'il fera sec, mais jusqu'où dans l'été l'attente se prolongera. {count} villes classées par jours sans pluie.",
+  "leadEmpty": "Deux tiers du Mexique sont arides ou semi-arides, et les réservoirs qui alimentent Monterrey et le Bajío se remplissent lors d'une saison des pluies de quelques mois seulement. Dès l'arrivée des relevés, ce classement comptera les jours depuis le dernier millimètre, ville par ville."
+ },
  "dry-spell-spain": {
   "title": "Sécheresse en Espagne — classement en direct",
   "label": "Espagne",
@@ -406,6 +422,14 @@
   "metaDesc": "Classement de la température ressentie en direct pour les Émirats arabes unis : où la température apparente est la plus élevée en ce moment, alors que l'humidité du Golfe accentue la chaleur, actualisé chaque heure.",
   "leadCity": "C'est à {city} qu'il fait le plus chaud ressenti aux Émirats arabes unis en ce moment, avec une température apparente de {value} °C. Alors que l'air humide du Golfe accentue la chaleur du désert, ce classement en direct recense les {count} lieux au ressenti le plus étouffant, actualisé chaque heure.",
   "leadEmpty": "Où le ressenti est-il le plus chaud aux Émirats arabes unis en ce moment — sur la côte ou à l'intérieur ? Dès l'arrivée des relevés, ce classement en direct trie Dubaï, Abou Dabi, Charjah, Al Aïn et d'autres par température apparente."
+ },
+ "fire-brazil": {
+  "title": "Risque d'Incendie au Brésil — Classement en Direct",
+  "label": "Brésil",
+  "metaTitle": "Risque d'incendie au Brésil — où le risque est le plus élevé en direct",
+  "metaDesc": "Classement du risque d'incendie en direct pour le Brésil : où la chaleur, la sécheresse et le vent se conjuguent en un risque maximal, du Cerrado au sud de l'Amazonie, actualisé toutes les heures.",
+  "leadCity": "Le risque d'incendie le plus élevé du Brésil se trouve à {city}, avec un indice de {value}. Les mois critiques sont août et septembre, quand le Cerrado est sec depuis des semaines et que le vent se lève — et l'arc de déforestation du sud amazonien brûle dans la même fenêtre. {count} villes classées par indice de risque d'incendie.",
+  "leadEmpty": "L'indice réunit température, humidité, vent et nombre de jours depuis la dernière pluie en un seul chiffre, car aucun de ces facteurs ne déclenche à lui seul une saison des feux. Les valeurs du Cerrado, du Pantanal et du sud de l'Amazonie suivront dès la réception des relevés."
  },
  "fire-weather-australia": {
   "title": "Risque d'incendie en Australie — classement en direct",
@@ -1415,6 +1439,14 @@
   "leadCity": "{city} est la ville la plus arrosée de Malaisie à cette heure, avec {value} mm attendus sur la fenêtre de prévision immédiate. De la côte du Kelantan prise dans la mousson de nord-est aux villes fluviales du Sarawak, ce classement en direct ordonne les {count} villes les plus arrosées du pays, actualisé chaque heure.",
   "leadEmpty": "De quel côté du pays la pluie tombe-t-elle à cette heure — sur la côte est détrempée par le tengkujuh ou sur l'autre rive de la mer de Chine méridionale ? Dès l'arrivée des relevés, ce classement triera Kuantan, Kota Bharu, Kuching, Sandakan et d'autres par précipitations."
  },
+ "heavy-rain-mexico": {
+  "title": "Fortes Pluies au Mexique — Classement en Direct",
+  "label": "Mexique",
+  "metaTitle": "Fortes pluies au Mexique — les villes les plus arrosées en direct",
+  "metaDesc": "Classement des pluies en direct pour le Mexique : où les deux prochaines heures apportent le plus d'eau, de la côte du Golfe au versant pacifique sous la mousson d'été, actualisé toutes les heures.",
+  "leadCity": "La pluie la plus forte du Mexique tombe en ce moment sur {city}, avec {value} mm attendus en deux heures. L'essentiel des précipitations du pays tombe entre juin et octobre et presque rien en dehors — une saison des pluies si concentrée qu'un seul orage peut livrer un cumul mensuel en un après-midi. {count} villes, reclassées chaque heure.",
+  "leadEmpty": "La Sierra Madre coupe la pluie du pays en deux : le versant du Golfe capte l'humidité d'est, celui du Pacifique attend la mousson et les systèmes tropicaux qui la suivent. Dès que le nowcast arrive, le classement trie Mexico, Veracruz, Villahermosa, Acapulco et d'autres par millimètres."
+ },
  "heavy-rain-mozambique": {
   "title": "Pluies au Mozambique — prévision immédiate en direct",
   "label": "Mozambique",
@@ -1839,6 +1871,14 @@
   "leadCity": "Classées par vitesse du vent, les {count} villes belges commencent par {city}, à {value} km/h. Les coups de vent les plus durs accompagnent les dépressions qui glissent sur le sud de la mer du Nord ; le vent remonte ensuite l'Escaut vers l'intérieur, et le plateau dénudé des Hautes Fagnes n'a rien pour le briser. Chaque heure, la liste est reconstruite.",
   "leadEmpty": "Ce classement attend les premières mesures de vent. Dès leur arrivée, Ostende, Bruges, Gand et Bruxelles prendront leur place selon la vitesse du vent, la côte exposée de la mer du Nord devançant d'ordinaire l'intérieur abrité."
  },
+ "storm-brazil": {
+  "title": "Tempêtes au Brésil — Classement des Vents en Direct",
+  "label": "Brésil",
+  "metaTitle": "Tempêtes au Brésil — les villes les plus venteuses en direct",
+  "metaDesc": "Classement des vents en direct pour le Brésil : quelles villes reçoivent le vent le plus fort quand les cyclones du Sud se forment au large, du Rio Grande do Sul au littoral de São Paulo, actualisé toutes les heures.",
+  "leadCity": "Le vent le plus fort du Brésil souffle en ce moment à {city}, à {value} km/h. Les systèmes destructeurs naissent dans le Sud, là où l'air froid venu de la Pampa rencontre l'eau chaude de l'Atlantique — la configuration même qui a donné Catarina en 2004, le seul ouragan jamais observé dans l'Atlantique Sud. {count} villes, classées par vitesse du vent.",
+  "leadEmpty": "En Amazonie le vent forcit rarement ; dans le Sud, si. Santa Catarina et le Rio Grande do Sul encaissent les cyclones extratropicaux qui se forment au large de cette côte chaque hiver. Dès l'arrivée des relevés, le classement triera les villes brésiliennes par vitesse du vent."
+ },
  "storm-china": {
   "title": "Typhons et tempêtes en Chine — classement du vent en direct",
   "label": "Chine",
@@ -1942,6 +1982,14 @@
   "metaDesc": "Classement du vent en direct pour le Japon : les villes les plus ventées alors que typhons et fronts saisonniers remontent l'archipel, actualisé chaque heure.",
   "leadCity": "L'endroit le plus venté du Japon est en ce moment {city}, avec {value} km/h. Alors que typhons et fronts saisonniers remontent l'archipel, ce classement en direct recense les {count} villes les plus ventées du pays, actualisé chaque heure.",
   "leadEmpty": "Quelle est l'intensité des tempêtes au Japon en ce moment — à Okinawa et Kyushu ou sur la côte pacifique ? Dès l'arrivée des relevés, ce classement en direct trie Naha, Kagoshima, Tokyo, Osaka et d'autres par vitesse du vent."
+ },
+ "storm-mexico": {
+  "title": "Ouragans et Tempêtes au Mexique — Classement des Vents en Direct",
+  "label": "Mexique",
+  "metaTitle": "Ouragans et tempêtes au Mexique — les villes les plus venteuses en direct",
+  "metaDesc": "Classement des vents en direct pour le Mexique : quelles villes reçoivent le vent le plus fort, de la côte pacifique des ouragans au Yucatán et au Golfe, actualisé toutes les heures.",
+  "leadCity": "Le vent le plus fort du Mexique souffle à {city}, à {value} km/h. Peu de pays sont exposés à deux bassins cycloniques à la fois : le Pacifique oriental est le plus actif des deux, et le Yucatán fait face à l'Atlantique par-dessus une eau chaude et dégagée. {count} villes, classées par vitesse du vent.",
+  "leadEmpty": "La Basse-Californie du Sud, la côte du Guerrero et la péninsule du Yucatán se trouvent sur trois axes d'approche différents, et une saison épargne rarement les trois. Les relevés classeront les villes mexicaines par vitesse du vent dès leur arrivée."
  },
  "storm-netherlands": {
   "title": "Tempêtes aux Pays-Bas — vent et pluie en direct",

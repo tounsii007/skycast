@@ -319,6 +319,22 @@
   "leadCity": "Najdaljše sušno obdobje je v Avstraliji ta hip v kraju {city}, {value} dni od zadnjega dežja. Po izsušeni notranjosti in na jugu ta lestvica v živo našteje {count} krajev, ki so najdlje brez dežja, in se posodablja vsako uro.",
   "leadEmpty": "Kje je Avstralija najdlje brez dežja — v notranjosti ali na jugu? Ko prispejo meritve, ta lestvica v živo razvrsti Alice Springs, Adelaide, Perth, Mildura in druge kraje po številu dni brez dežja."
  },
+ "dry-spell-brazil": {
+  "title": "Suša v Braziliji — Lestvica v Živo",
+  "label": "Brazilija",
+  "metaTitle": "Suša v Braziliji — najdaljši niz brez dežja v živo",
+  "metaDesc": "Lestvica suše v živo za Brazilijo: kje najdlje ni deževalo, od polsuhega sertãa na severovzhodu do južnih ravnin, osvežuje se vsako uro.",
+  "leadCity": "Najdaljša suša v Braziliji je v mestu {city} — že {value} dni od zadnjega pravega dežja. Sertão na severovzhodu živi s tem: polsuho zaledje velikosti Francije, kjer dež izostane dovolj pogosto, da je vsa pokrajina urejena okoli te možnosti. {count} mest, razvrščenih po dnevih brez dežja.",
+  "leadEmpty": "Suša na severovzhodu med letoma 2012 in 2018 je trajala šest let in izpraznila zadrževalnike v devetih zveznih državah. Takoj ko prispejo meritve, ta lestvica pokaže trenutni niz mesto za mestom in šteje dneve od zadnjega milimetra."
+ },
+ "dry-spell-mexico": {
+  "title": "Suša v Mehiki — Lestvica v Živo",
+  "label": "Mehika",
+  "metaTitle": "Suša v Mehiki — najdaljši niz brez dežja v živo",
+  "metaDesc": "Lestvica suše v živo za Mehiko: kje najdlje ni deževalo, od Chihuahuanske puščave do osrednjega višavja, osvežuje se vsako uro.",
+  "leadCity": "Najdaljša suša v Mehiki je v mestu {city} — {value} dni od zadnjega pravega dežja. Severno od Rakovega povratnika je država puščava in sušna doba tam teče od novembra vse do junija — vprašanje ni, ali bo suho, ampak kako globoko v poletje seže čakanje. {count} mest, razvrščenih po dnevih brez dežja.",
+  "leadEmpty": "Dve tretjini Mehike sta sušni ali polsušni, zadrževalnike, ki napajajo Monterrey in Bajío, pa polni deževna doba, dolga le nekaj mesecev. Takoj ko prispejo meritve, ta lestvica šteje dneve od zadnjega milimetra, mesto za mestom."
+ },
  "dry-spell-spain": {
   "title": "Sušno obdobje v Španiji — lestvica v živo",
   "label": "Španija",
@@ -406,6 +422,14 @@
   "metaDesc": "Lestvica občutka vročine za Združene arabske emirate v živo: kje je navidezna temperatura trenutno najvišja, ko zalivska vlaga stopnjuje vročino, posodobljeno vsako uro.",
   "leadCity": "Najbolj vroče se v ZAE ta hip zdi v mestu {city}, kjer navidezna temperatura znaša {value} °C. Ko vlažni zalivski zrak stopnjuje puščavsko vročino, ta lestvica v živo našteje {count} krajev z najbolj vročim občutkom in se posodablja vsako uro.",
   "leadEmpty": "Kje se ZAE zdaj zdijo najbolj vroči — ob obali ali v notranjosti? Ko prispejo meritve, ta lestvica v živo razvrsti Dubaj, Abu Dabi, Šardžo, Al Ain in druga mesta po navidezni temperaturi."
+ },
+ "fire-brazil": {
+  "title": "Nevarnost Požarov v Braziliji — Lestvica v Živo",
+  "label": "Brazilija",
+  "metaTitle": "Nevarnost požarov v Braziliji — kje je tveganje največje v živo",
+  "metaDesc": "Lestvica nevarnosti požarov v živo za Brazilijo: kje se vročina, suša in veter prav zdaj sestavljajo v največje tveganje, od Cerrada do južne Amazonije, osvežuje se vsako uro.",
+  "leadCity": "Največja nevarnost požarov v Braziliji je zdaj v mestu {city}, z indeksom {value}. Kritična meseca sta avgust in september, ko je Cerrado že tedne suh in veter krepi — v istem oknu pa gori lok krčenja na jugu Amazonije. {count} mest, razvrščenih po indeksu nevarnosti požarov.",
+  "leadEmpty": "Indeks sestavi temperaturo, vlago, veter in dneve od zadnjega dežja v eno samo številko, kajti noben od teh dejavnikov sam ne odpre sezone požarov. Vrednosti za Cerrado, Pantanal in jug Amazonije sledijo, takoj ko prispejo meritve."
  },
  "fire-weather-australia": {
   "title": "Požarna ogroženost v Avstraliji — lestvica v živo",
@@ -1415,6 +1439,14 @@
   "leadCity": "Ta hip v Maleziji ni bolj mokrega mesta kot {city}, kjer napoved v svojem oknu pričakuje {value} mm. Od obale Kelantana v primežu severovzhodnega monsuna do rečnih mest Sarawaka ta živa lestvica ureja {count} najbolj namočenih mest v državi in se osveži vsako uro.",
   "leadEmpty": "Kateri del države ta trenutek dobiva dež — vzhodna obala, prepojena s tengkujuhom, ali daljni breg Južnokitajskega morja? Takoj ko prispejo meritve, bo ta lestvica po padavinah razvrstila mesta Kuantan, Kota Bharu, Kuching, Sandakan in druga."
  },
+ "heavy-rain-mexico": {
+  "title": "Močan Dež v Mehiki — Lestvica v Živo",
+  "label": "Mehika",
+  "metaTitle": "Močan dež v Mehiki — najbolj deževna mesta v živo",
+  "metaDesc": "Lestvica dežja v živo za Mehiko: kje naslednji dve uri prineseta največ vode, od obale Mehiškega zaliva do pacifiških pobočij pod poletnim monsunom, osvežuje se vsako uro.",
+  "leadCity": "Najmočnejši dež v Mehiki pada zdaj nad mestom {city}, z {value} mm v naslednjih dveh urah. Skoraj ves dež v državi pade med junijem in oktobrom, zunaj tega pa skoraj nič — deževna doba tako stisnjena, da ena sama nevihta v popoldnevu izlije mesečno količino. {count} mest, prerazvrščeno vsako uro.",
+  "leadEmpty": "Sierra Madre razdeli dež države na dvoje: stran proti zalivu lovi vlago z vzhoda, pacifiško pobočje čaka monsun in tropske sisteme za njim. Ko prispe nowcast, lestvica razvrsti Ciudad de México, Veracruz, Villahermoso, Acapulco in druge po milimetrih."
+ },
  "heavy-rain-mozambique": {
   "title": "Dež v Mozambiku — napoved v živo",
   "label": "Mozambik",
@@ -1839,6 +1871,14 @@
   "leadCity": "Po hitrosti vetra razvrščenih {count} belgijskih mest se začne s krajem {city} in {value} km/h. Najhujši sunki pridejo z depresijami, ki drsijo po južnem Severnem morju; veter nato po Šeldi zavije v notranjost, gola planota Hautes Fagnes pa mu ne postavi ničesar nasproti. Seznam se vsako uro sestavi na novo.",
   "leadEmpty": "Ta lestvica čaka na prve meritve vetra. Ko prispejo, bodo Oostende, Brugge, Gent in Bruselj zasedli svoja mesta po hitrosti vetra, izpostavljena obala Severnega morja pa je običajno pred zavetrno notranjostjo."
  },
+ "storm-brazil": {
+  "title": "Viharni Veter v Braziliji — Lestvica v Živo",
+  "label": "Brazilija",
+  "metaTitle": "Viharni veter v Braziliji — najbolj vetrovna mesta v živo",
+  "metaDesc": "Lestvica vetra v živo za Brazilijo: katera mesta dobivajo najmočnejši veter, ko se ob obali rojevajo južni cikloni, od Rio Grande do Sula do obale São Paula, osvežuje se vsako uro.",
+  "leadCity": "Najmočneje v Braziliji trenutno piha v mestu {city}, {value} km/h. Rušilni sistemi nastajajo na jugu, kjer hladen zrak s Pampe sreča toplo vodo Atlantika — prav taka razporeditev je leta 2004 dala Catarino, edini orkan, kdaj koli zabeležen v južnem Atlantiku. {count} mest, razvrščenih po hitrosti vetra.",
+  "leadEmpty": "V Amazoniji redko piha močno, na jugu pa. Santa Catarina in Rio Grande do Sul prejemata izventropske ciklone, ki se pred to obalo oblikujejo vsako zimo. Takoj ko prispejo meritve, bo lestvica razvrstila brazilska mesta po hitrosti vetra."
+ },
  "storm-china": {
   "title": "Tajfuni in neurja na Kitajskem — lestvica vetra v živo",
   "label": "Kitajska",
@@ -1942,6 +1982,14 @@
   "metaDesc": "Lestvica vetra za Japonsko v živo: najbolj vetrovna mesta, ko tajfuni in sezonske fronte potujejo po otočju navzgor, posodobljeno vsako uro.",
   "leadCity": "Najbolj vetroven kraj na Japonskem je ta hip {city} s {value} km/h. Ko tajfuni in sezonske fronte potujejo po otočju navzgor, ta lestvica v živo našteje {count} najbolj vetrovnih mest v državi in se posodablja vsako uro.",
   "leadEmpty": "Kako viharno je zdaj na Japonskem — na Okinavi in Kjušuju ali ob pacifiški obali? Ko prispejo meritve, ta lestvica v živo razvrsti Naho, Kagoshimo, Tokio, Osako in druga mesta po hitrosti vetra."
+ },
+ "storm-mexico": {
+  "title": "Orkani in Nevihte v Mehiki — Lestvica Vetra v Živo",
+  "label": "Mehika",
+  "metaTitle": "Orkani in nevihte v Mehiki — najbolj vetrovna mesta v živo",
+  "metaDesc": "Lestvica vetra v živo za Mehiko: katera mesta dobivajo najmočnejši veter, od pacifiške orkanske obale do Yucatána in zaliva, osvežuje se vsako uro.",
+  "leadCity": "Najmočneje v Mehiki piha v mestu {city}, {value} km/h. Malo držav je hkrati izpostavljenih dvema orkanskima bazenoma: vzhodni Pacifik je prometnejši od obeh, Yucatán pa gleda na Atlantik čez odprto toplo vodo. {count} mest, razvrščenih po hitrosti vetra.",
+  "leadEmpty": "Južna Spodnja Kalifornija, obala Guerrera in polotok Yucatán ležijo na treh različnih dohodih, sezona pa redko prizanese vsem trem. Meritve bodo razvrstile mehiška mesta po hitrosti vetra, takoj ko prispejo."
  },
  "storm-netherlands": {
   "title": "Nevihte na Nizozemskem — veter in dež v živo",

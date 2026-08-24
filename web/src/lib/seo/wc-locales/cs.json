@@ -319,6 +319,22 @@
   "leadCity": "Nejdelší období sucha má právě teď v Austrálii {city}, {value} dní od posledního deště. Napříč vyprahlým vnitrozemím a na jihu tento živý žebříček uvádí {count} míst, kde nepršelo nejdéle, aktualizováno každou hodinu.",
   "leadEmpty": "Kde v Austrálii nepršelo nejdéle — ve vnitrozemí, nebo na jihu? Jakmile dorazí měření, tento živý žebříček seřadí města jako Alice Springs, Adelaide, Perth či Mildura podle počtu dní bez deště."
  },
+ "dry-spell-brazil": {
+  "title": "Sucho v Brazílii — Živý Žebříček",
+  "label": "Brazílie",
+  "metaTitle": "Sucho v Brazílii — nejdelší série bez deště živě",
+  "metaDesc": "Živý žebříček sucha pro Brazílii: kde neprší nejdéle, od polosuchého sertãa na severovýchodě po jižní roviny, aktualizováno každou hodinu.",
+  "leadCity": "Nejdelší sucho v Brazílii je v {city} — už {value} dní od posledního pořádného deště. Sertão na severovýchodě s tím žije: polosuché vnitrozemí velikosti Francie, kde deště selhávají dost často na to, aby byl kolem té možnosti postavený celý region. {count} měst seřazených podle dnů bez deště.",
+  "leadEmpty": "Sucho na severovýchodě v letech 2012 až 2018 trvalo šest let a vyprázdnilo nádrže v devíti státech. Jakmile dorazí měření, tenhle žebříček ukáže současnou sérii město po městě a spočítá dny od posledního milimetru."
+ },
+ "dry-spell-mexico": {
+  "title": "Sucho v Mexiku — Živý Žebříček",
+  "label": "Mexiko",
+  "metaTitle": "Sucho v Mexiku — nejdelší série bez deště živě",
+  "metaDesc": "Živý žebříček sucha pro Mexiko: kde neprší nejdéle, od Chihuahuánské pouště po centrální náhorní plošinu, aktualizováno každou hodinu.",
+  "leadCity": "Nejdelší sucho v Mexiku je v {city} — {value} dní od posledního pořádného deště. Severně od obratníku Raka je země pouští a suché období tam běží od listopadu až do června — otázka není, jestli bude sucho, ale jak hluboko do léta se čekání protáhne. {count} měst seřazených podle dnů bez deště.",
+  "leadEmpty": "Dvě třetiny Mexika jsou suché nebo polosuché a nádrže zásobující Monterrey a Bajío plní období dešťů dlouhé jen pár měsíců. Jakmile dorazí měření, žebříček spočítá dny od posledního milimetru město po městě."
+ },
  "dry-spell-spain": {
   "title": "Období sucha ve Španělsku — živý žebříček",
   "label": "Španělsko",
@@ -406,6 +422,14 @@
   "metaDesc": "Živý žebříček pocitové teploty pro Spojené arabské emiráty: kde je právě teď pocitová teplota nejvyšší, jak vlhkost od Zálivu umocňuje horko, aktualizováno každou hodinu.",
   "leadCity": "Nejtepleji je pocitově právě teď ve SAE ve městě {city}, s pocitovou teplotou {value} °C. Jak vlhký vzduch od Perského zálivu umocňuje pouštní horko, tento živý žebříček uvádí {count} pocitově nejteplejších míst, aktualizováno každou hodinu.",
   "leadEmpty": "Kde je ve SAE pocitově nejtepleji — na pobřeží, nebo ve vnitrozemí? Jakmile dorazí měření, tento živý žebříček seřadí města jako Dubaj, Abú Dhabí, Šardžá či Al Ajn podle pocitové teploty."
+ },
+ "fire-brazil": {
+  "title": "Riziko Požárů v Brazílii — Živý Žebříček",
+  "label": "Brazílie",
+  "metaTitle": "Riziko požárů v Brazílii — kde je riziko nejvyšší živě",
+  "metaDesc": "Živý žebříček rizika požárů pro Brazílii: kde se horko, sucho a vítr právě teď skládají do nejvyššího rizika, od Cerrada po jižní Amazonii, aktualizováno každou hodinu.",
+  "leadCity": "Nejvyšší riziko požárů je v Brazílii teď v {city} s indexem {value}. Kritické měsíce jsou srpen a září, kdy je Cerrado už týdny vyschlé a vítr sílí — a ve stejném okně hoří oblouk mýcení na jihu Amazonie. {count} měst seřazených podle indexu rizika požárů.",
+  "leadEmpty": "Index skládá teplotu, vlhkost, vítr a počet dnů od posledního deště do jediného čísla, protože žádný z těch činitelů sám o sobě sezonu požárů neotevře. Hodnoty pro Cerrado, Pantanal a jižní Amazonii přijdou, jakmile dorazí měření."
  },
  "fire-weather-australia": {
   "title": "Požární počasí v Austrálii — živý žebříček",
@@ -1415,6 +1439,14 @@
   "leadCity": "Nejvíce srážek hlásí v Malajsii právě teď {city}, {value} mm v okně nowcastu. Od pobřeží Kelantanu sevřeného severovýchodním monzunem po říční města Sarawaku řadí tento živý žebříček {count} nejdeštivějších měst země, obnovovaný každou hodinu.",
   "leadEmpty": "Která strana země právě teď dostává déšť — východní pobřeží promáčené tengkujuhem, nebo druhý břeh Jihočínského moře? Jakmile dorazí měření, tento žebříček seřadí Kuantan, Kota Bharu, Kuching, Sandakan a další podle srážek."
  },
+ "heavy-rain-mexico": {
+  "title": "Přívalové Deště v Mexiku — Živý Žebříček",
+  "label": "Mexiko",
+  "metaTitle": "Přívalové deště v Mexiku — nejdeštivější města živě",
+  "metaDesc": "Živý žebříček deště pro Mexiko: kde nejbližší dvě hodiny přinesou nejvíc vody, od pobřeží Mexického zálivu po tichomořské svahy pod letním monzunem, aktualizováno každou hodinu.",
+  "leadCity": "Nejsilnější déšť v Mexiku padá teď nad {city} — {value} mm do dvou hodin. Skoro všechen déšť v zemi spadne mezi červnem a říjnem a mimo to téměř nic — období tak stlačené, že jediná bouřka vylije za odpoledne měsíční úhrn. {count} měst, přerovnáno každou hodinu.",
+  "leadEmpty": "Sierra Madre dělí déšť země na dvě půlky: strana zálivu chytá vlhkost od východu, tichomořský svah čeká na monzun a tropické systémy za ním. Až dorazí nowcast, žebříček seřadí Ciudad de México, Veracruz, Villahermosu, Acapulco a další podle milimetrů."
+ },
  "heavy-rain-mozambique": {
   "title": "Déšť v Mosambiku — živý nowcast",
   "label": "Mosambik",
@@ -1839,6 +1871,14 @@
   "leadCity": "V pořadí podle rychlosti větru otevírá {count} belgických měst {city} s {value} km/h. Nejtvrdší poryvy přicházejí s tlakovými nížemi, které klesají jižní částí Severního moře; vítr pak proniká do vnitrozemí proti proudu Šeldy a na holé plošině Vysokých Fenn nemá co by ho zlomilo. Každou hodinu se seznam sestavuje znovu.",
   "leadEmpty": "Tento žebříček čeká na první měření větru. Jakmile dorazí, zaujmou Ostende, Bruggy, Gent a Brusel svá místa podle rychlosti větru, přičemž exponované pobřeží Severního moře bývá před chráněným vnitrozemím."
  },
+ "storm-brazil": {
+  "title": "Vichřice v Brazílii — Živý Žebříček Větru",
+  "label": "Brazílie",
+  "metaTitle": "Vichřice v Brazílii — největrnější města živě",
+  "metaDesc": "Živý žebříček větru pro Brazílii: která města dostávají nejsilnější vítr, když se u pobřeží rodí jižní cyklony, od Rio Grande do Sul po pobřeží São Paula, aktualizováno každou hodinu.",
+  "leadCity": "Nejsilněji teď v Brazílii fouká v {city}, {value} km/h. Ničivé systémy vznikají na jihu, kde se studený vzduch od Pamp setkává s teplou vodou Atlantiku — právě tahle situace dala v roce 2004 Catarinu, jediný hurikán kdy zaznamenaný v jižním Atlantiku. {count} měst seřazených podle rychlosti větru.",
+  "leadEmpty": "V Amazonii fouká zřídka silně, na jihu ano. Santa Catarina a Rio Grande do Sul přijímají mimotropické cyklony, které se u tohoto pobřeží tvoří každou zimu. Jakmile dorazí měření, žebříček seřadí brazilská města podle rychlosti větru."
+ },
  "storm-china": {
   "title": "Tajfuny a vichřice v Číně — živý žebříček větru",
   "label": "Čína",
@@ -1942,6 +1982,14 @@
   "metaDesc": "Živý žebříček větru pro Japonsko: největrnější města, jak tajfuny a sezonní fronty postupují souostrovím, aktualizováno každou hodinu.",
   "leadCity": "Největrnějším místem v Japonsku je právě teď {city} s {value} km/h. Jak tajfuny a sezonní fronty postupují souostrovím, tento živý žebříček uvádí {count} největrnějších měst země, aktualizováno každou hodinu.",
   "leadEmpty": "Jak bouřlivo je právě teď v Japonsku — na Okinawě a Kjúšú, nebo na pacifickém pobřeží? Jakmile dorazí měření, tento živý žebříček seřadí města jako Naha, Kagošima, Tokio či Ósaka podle rychlosti větru."
+ },
+ "storm-mexico": {
+  "title": "Hurikány a Bouře v Mexiku — Živý Žebříček Větru",
+  "label": "Mexiko",
+  "metaTitle": "Hurikány a bouře v Mexiku — největrnější města živě",
+  "metaDesc": "Živý žebříček větru pro Mexiko: která města dostávají nejsilnější vítr, od tichomořského hurikánového pobřeží po Yucatán a záliv, aktualizováno každou hodinu.",
+  "leadCity": "Nejsilněji v Mexiku fouká v {city}, {value} km/h. Málokterá země je vystavená dvěma hurikánovým pánvím naráz: východní Pacifik je z těch dvou rušnější a Yucatán hledí na Atlantik přes otevřenou teplou vodu. {count} měst seřazených podle rychlosti větru.",
+  "leadEmpty": "Jižní Dolní Kalifornie, pobřeží Guerrera a poloostrov Yucatán leží na třech různých přístupových drahách a sezona jen zřídka ušetří všechny tři. Měření seřadí mexická města podle rychlosti větru, jakmile dorazí."
  },
  "storm-netherlands": {
   "title": "Bouře v Nizozemsku — vítr a déšť živě",

@@ -319,6 +319,22 @@
   "leadCity": "Ausztrália leghosszabb szárazsága jelenleg {city} térségében tart, {value} nap telt el az utolsó eső óta. A kiszáradt belső vidéken és délen ez az élő ranglista azt a {count} helyet sorolja fel, ahol a leghosszabb ideje nem esett, óránként frissítve.",
   "leadEmpty": "Hol nem esett a leghosszabb ideje Ausztráliában — a belső vidéken vagy délen? Amint megérkeznek a mérések, ez az élő ranglista az eső óta eltelt napok szerint rangsorolja Alice Springst, Adelaide-et, Perthet, Mildurát és a többit."
  },
+ "dry-spell-brazil": {
+  "title": "Szárazság Brazíliában — élő rangsor",
+  "label": "Brazília",
+  "metaTitle": "Szárazság Brazíliában — a leghosszabb eső nélküli sorozat élőben",
+  "metaDesc": "Élő szárazságrangsor Brazíliára: hol nem esett a legrégebb óta, az északkeleti félszáraz sertãótól a déli síkságokig, óránként frissül.",
+  "leadCity": "Brazília leghosszabb száraz sorozata {city} városban tart, immár {value} napja az utolsó igazi eső óta. Az északkeleti sertão együtt él ezzel: Franciaország méretű félszáraz belső vidék, ahol az esők elég gyakran maradnak el ahhoz, hogy az egész régió erre a lehetőségre épüljön. {count} város az eső nélküli napok szerint.",
+  "leadEmpty": "Az északkeleti aszály 2012 és 2018 között hat évig tartott, és kilenc államban ürítette ki a tározókat. Amint megérkeznek a mérések, ez a rangsor városonként mutatja a futó sorozatot, az utolsó milliméter óta eltelt napokat számolva."
+ },
+ "dry-spell-mexico": {
+  "title": "Szárazság Mexikóban — élő rangsor",
+  "label": "Mexikó",
+  "metaTitle": "Szárazság Mexikóban — a leghosszabb eső nélküli sorozat élőben",
+  "metaDesc": "Élő szárazságrangsor Mexikóra: hol nem esett a legrégebb óta, a Chihuahuai-sivatagtól a középső fennsíkig, óránként frissül.",
+  "leadCity": "Mexikó leghosszabb száraz sorozata {city} városban tart, {value} napja az utolsó igazi eső óta. A Ráktérítőtől északra az ország sivatag, és ott a száraz évszak novembertől egészen júniusig húzódik — a kérdés nem az, lesz-e szárazság, hanem hogy a nyár melyik pontjáig nyúlik a várakozás. {count} város az eső nélküli napok szerint.",
+  "leadEmpty": "Mexikó kétharmada száraz vagy félszáraz, és a Monterreyt és a Bajíót ellátó tározókat mindössze néhány hónapos esős évszak tölti fel. Amint megérkeznek a mérések, ez a rangsor városonként számolja a napokat az utolsó milliméter óta."
+ },
  "dry-spell-spain": {
   "title": "Szárazság Spanyolországban — élő ranglista",
   "label": "Spanyolország",
@@ -406,6 +422,14 @@
   "metaDesc": "Élő hőérzetranglista az Egyesült Arab Emírségekről: hol a legmagasabb most a hőérzet, ahogy az Öböl páratartalma fokozza a hőséget, óránként frissítve.",
   "leadCity": "Az Egyesült Arab Emírségekben most {city} a legforróbb érzetű, {value} °C hőérzettel. Ahogy a párás öbölbeli levegő tovább fokozza a sivatagi hőséget, ez az élő ranglista a legforróbb érzetű {count} helyet sorolja fel, óránként frissítve.",
   "leadEmpty": "Hol a legforróbb az érzet most az Egyesült Arab Emírségekben — a parton vagy a belső vidéken? Amint megérkeznek a mérések, ez az élő ranglista hőérzet szerint rangsorolja Dubajt, Abu-Dzabit, Sardzsát, Al-Aint és a többit."
+ },
+ "fire-brazil": {
+  "title": "Tűzveszély Brazíliában — élő rangsor",
+  "label": "Brazília",
+  "metaTitle": "Tűzveszély Brazíliában — hol a legnagyobb a kockázat élőben",
+  "metaDesc": "Élő tűzveszély-rangsor Brazíliára: hol áll össze most a hőségből, a szárazságból és a szélből a legnagyobb kockázat, a Cerradótól Amazónia déli pereméig, óránként frissül.",
+  "leadCity": "Brazíliában most {city} a legtűzveszélyesebb, {value}-es mutatóval. A kritikus hónapok augusztus és szeptember, amikor a Cerrado már hetek óta száraz, és feltámad a szél — és ugyanebben az ablakban ég Amazónia déli irtásíve is. {count} város a tűzveszély-mutató szerint.",
+  "leadEmpty": "A mutató a hőmérsékletet, a páratartalmat, a szelet és az utolsó eső óta eltelt napokat vonja egyetlen számba, mert egyik tényező sem nyit meg magában tűzszezont. A Cerrado, a Pantanal és Amazónia déli részének értékei akkor jelennek meg, amint befutnak a mérések."
  },
  "fire-weather-australia": {
   "title": "Tűzveszély Ausztráliában — élő ranglista",
@@ -1415,6 +1439,14 @@
   "leadCity": "Az északkeleti monszun szorításában lévő kelantani parttól Sarawak folyó menti városaiig most {city} kapja a legtöbb esőt: a nowcast-időablakban {value} mm várható ott. Ez az élő ranglista az ország {count} legcsapadékosabb települését rendezi sorba, óránként frissítve.",
   "leadEmpty": "Az ország melyik fele kapja most az esőt — a tengkujuhtól ázó keleti part vagy a Dél-kínai-tenger túlsó oldala? Amint befutnak a mérések, ez a ranglista csapadék szerint sorolja Kuantant, Kota Bharut, Kuchingot, Sandakant és a többit."
  },
+ "heavy-rain-mexico": {
+  "title": "Heves eső Mexikóban — élő rangsor",
+  "label": "Mexikó",
+  "metaTitle": "Heves eső Mexikóban — a legcsapadékosabb városok élőben",
+  "metaDesc": "Élő esőrangsor Mexikóra: hol hoz a következő két óra a legtöbb vizet, az Öböl partjától a Csendes-óceáni lejtőkig a nyári monszun alatt, óránként frissül.",
+  "leadCity": "Mexikóban most {city} fölött esik a legerősebben, {value} mm várható két órán belül. Az ország csapadékának szinte egésze júniustól októberig hullik, azon kívül szinte semmi — olyan sűrített esős évszak, hogy egyetlen zivatar egy délután alatt lead egy havi mennyiséget. {count} város, óránként újrarendezve.",
+  "leadEmpty": "A Sierra Madre kettévágja az ország esőjét: az Öböl felőli oldal fogja meg a keletről érkező nedvességet, a csendes-óceáni lejtő a monszunra és a mögötte jövő trópusi rendszerekre vár. Amint megérkezik a nowcast, a rangsor milliméter szerint rendezi Mexikóvárost, Veracruzt, Villahermosát, Acapulcót és a többit."
+ },
  "heavy-rain-mozambique": {
   "title": "Eső Mozambikban — élő nowcast",
   "label": "Mozambik",
@@ -1839,6 +1871,14 @@
   "leadCity": "Szélsebesség szerint sorba állítva Belgium {count} városa {city} nevével kezdődik, ahol a szél {value} km/h. A legkeményebb lökések az Északi-tenger déli medencéjén lecsúszó ciklonokkal érkeznek; a szél ezután a Schelde mentén fut be a szárazföld belsejébe, a kopár Hautes Fagnes fennsíkon pedig semmi nem töri meg. A lista óránként újra felépül.",
   "leadEmpty": "Ez a ranglista az első szélmérésekre vár. Amint megjönnek, Oostende, Brugge, Gent és Brüsszel elfoglalja a helyét a szélsebesség szerinti sorban, és a kitett északi-tengeri part rendszerint megelőzi a védett belső területeket."
  },
+ "storm-brazil": {
+  "title": "Viharos szél Brazíliában — élő szélrangsor",
+  "label": "Brazília",
+  "metaTitle": "Viharos szél Brazíliában — a legszelesebb városok élőben",
+  "metaDesc": "Élő szélrangsor Brazíliára: mely városok kapják a legerősebb szelet, amikor a parttól délre ciklonok születnek, Rio Grande do Sultól São Paulo partvidékéig, óránként frissül.",
+  "leadCity": "Brazíliában most {city} kapja a legerősebb szelet, {value} km/h-val. A pusztító rendszerek délen születnek, ahol a Pampák felől érkező hideg levegő találkozik az Atlanti-óceán meleg vizével — pontosan ez az elrendezés adta 2004-ben a Catarinát, az egyetlen hurrikánt, amelyet valaha a Dél-Atlantikumon mértek. {count} város szélsebesség szerint rendezve.",
+  "leadEmpty": "Amazóniában ritkán fúj erősen, délen viszont igen. Santa Catarina és Rio Grande do Sul kapja azokat a mérsékelt övi ciklonokat, amelyek e part előtt minden télen kialakulnak. Amint megérkeznek a mérések, a rangsor szélsebesség szerint rendezi a brazil városokat."
+ },
  "storm-china": {
   "title": "Tájfunok és viharok Kínában — élő szélrangsor",
   "label": "Kína",
@@ -1942,6 +1982,14 @@
   "metaDesc": "Élő szélranglista Japánról: a legszelesebb városok, ahogy a tájfunok és a szezonális frontok végigvonulnak a szigetvilágon, óránként frissítve.",
   "leadCity": "Japán legszelesebb helye jelenleg {city}, ahol {value} km/h fúj a szél. Ahogy a tájfunok és a szezonális frontok végigvonulnak a szigetvilágon, ez az élő ranglista az ország {count} legszelesebb városát sorolja fel, óránként frissítve.",
   "leadEmpty": "Mennyire viharos most Japán — Okinaván és Kjúsún vagy a csendes-óceáni parton? Amint megérkeznek a mérések, ez az élő ranglista szélsebesség szerint rangsorolja Nahát, Kagosimát, Tokiót, Oszakát és a többit."
+ },
+ "storm-mexico": {
+  "title": "Hurrikánok és viharok Mexikóban — élő szélrangsor",
+  "label": "Mexikó",
+  "metaTitle": "Hurrikánok és viharok Mexikóban — a legszelesebb városok élőben",
+  "metaDesc": "Élő szélrangsor Mexikóra: mely városok kapják a legerősebb szelet, a csendes-óceáni hurrikánparttól a Yucatánig és az Öbölig, óránként frissül.",
+  "leadCity": "Mexikóban {city} kapja a legerősebb szelet, {value} km/h-val. Kevés ország van egyszerre két hurrikánmedencének kitéve: a kettő közül a keleti Csendes-óceán a forgalmasabb, a Yucatán pedig nyílt meleg vízen át néz az Atlantikumra. {count} város szélsebesség szerint rendezve.",
+  "leadEmpty": "Alsó-Kalifornia déli része, Guerrero partja és a Yucatán-félsziget három különböző közelítési útvonalon fekszik, és egy szezon ritkán kíméli mind a hármat. A mérések szélsebesség szerint rendezik a mexikói városokat, amint befutnak."
  },
  "storm-netherlands": {
   "title": "Viharok Hollandiában — élő szél és eső",

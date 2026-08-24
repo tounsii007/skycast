@@ -319,6 +319,22 @@
   "leadCity": "Längst torrperiod i Australien just nu råder vid {city}, {value} dygn sedan senaste regn. Över det uttorkade inlandet och söder listar denna liveranking de {count} platser som gått längst utan regn, uppdaterad varje timme.",
   "leadEmpty": "Var har det gått längst utan regn i Australien — i inlandet eller i söder? Så snart mätvärden kommer in sorterar denna liveranking Alice Springs, Adelaide, Perth, Mildura med flera efter antal dygn sedan regn."
  },
+ "dry-spell-brazil": {
+  "title": "Torrperiod i Brasilien — liveranking",
+  "label": "Brasilien",
+  "metaTitle": "Torrperiod i Brasilien — längsta tiden utan regn, live",
+  "metaDesc": "Liveranking efter torka för Brasilien: var det gått längst utan regn, från den halvtorra sertãon i nordost till slätterna i söder, uppdaterad varje hel timme.",
+  "leadCity": "Den längsta torrperioden i Brasilien pågår i {city}, nu {value} dygn sedan senaste riktiga regn. Sertãon i nordost lever med det: ett halvtorrt inland lika stort som Frankrike, där regnen uteblir så ofta att hela regionen är byggd kring den möjligheten. {count} städer efter dygn sedan regn.",
+  "leadEmpty": "Torkan i nordost varade från 2012 till 2018 i sex år och tömde magasinen i nio delstater. Rankingen räknar den pågående perioden ort för ort i dygn sedan senaste millimetern, så snart mätvärdena kommer in."
+ },
+ "dry-spell-mexico": {
+  "title": "Torrperiod i Mexiko — liveranking",
+  "label": "Mexiko",
+  "metaTitle": "Torrperiod i Mexiko — längsta tiden utan regn, live",
+  "metaDesc": "Liveranking efter torka för Mexiko: var det gått längst utan regn, från Chihuahuaöknen till det centrala höglandet, uppdaterad varje hel timme.",
+  "leadCity": "Den längsta torrperioden i Mexiko pågår i {city}, {value} dygn sedan senaste riktiga regn. Norr om Kräftans vändkrets är landet öken, och torrtiden löper där från november rakt in i juni — frågan är inte om det blir torrt utan hur långt in på sommaren väntan går. {count} städer efter dygn sedan regn.",
+  "leadEmpty": "Två tredjedelar av Mexiko är torrt eller halvtorrt, och de magasin som försörjer Monterrey och Bajío fylls av en regnperiod på bara några månader. Här räknas dygnen sedan senaste millimetern, ort för ort, så snart mätvärdena är inne."
+ },
  "dry-spell-spain": {
   "title": "Torrperiod i Spanien — liveranking",
   "label": "Spanien",
@@ -406,6 +422,14 @@
   "metaDesc": "Live-ranking över upplevd temperatur i Förenade Arabemiraten: var det känns hetast just nu, när Gulfens fukt förstärker hettan, uppdaterad varje timme.",
   "leadCity": "Hetast känns Förenade Arabemiraten just nu i {city}, med en upplevd temperatur på {value} °C. När den fuktiga Gulfluften förstärker ökenhettan listar denna liveranking de {count} platser som känns hetast, uppdaterad varje timme.",
   "leadEmpty": "Var känns Förenade Arabemiraten hetast just nu — vid kusten eller i inlandet? Så snart mätvärden kommer in sorterar denna liveranking Dubai, Abu Dhabi, Sharjah, Al Ain med flera efter upplevd temperatur."
+ },
+ "fire-brazil": {
+  "title": "Brandrisk i Brasilien — liveranking",
+  "label": "Brasilien",
+  "metaTitle": "Brandrisk i Brasilien — var risken är högst, live",
+  "metaDesc": "Liveranking av brandrisk för Brasilien: var värme, torka och vind just nu förenas till högsta risk, från Cerradon till södra Amazonas, uppdaterad varje hel timme.",
+  "leadCity": "Högst brandrisk i Brasilien gäller nu {city}, med värdet {value}. Augusti och september är de farliga månaderna, när Cerradon legat torr i veckor och vinden tilltar — och avverkningsbågen längs södra Amazonas brinner i samma fönster. {count} städer efter brandriskvärde.",
+  "leadEmpty": "Temperatur, luftfuktighet, vind och dagarna sedan senaste regn vägs här samman till ett tal, eftersom ingen av dem ensam startar en brandsäsong. Så snart mätvärdena är inne följer siffrorna för Cerradon, Pantanal och södra Amazonas."
  },
  "fire-weather-australia": {
   "title": "Brandrisk i Australien — liveranking",
@@ -1407,6 +1431,14 @@
   "leadCity": "Ingen stad i Malaysia är blötare just nu än {city}, med {value} mm väntade i nowcast-fönstret. Från Kelantans kust i nordostmonsunens grepp till flodstäderna i Sarawak ordnar denna liveranking landets {count} blötaste städer, uppdaterad varje timme.",
   "leadEmpty": "Vilken sida av landet tar regnet i detta ögonblick — den tengkujuh-dränkta östkusten eller andra sidan Sydkinesiska sjön? Så snart mätvärdena landar sorterar denna ranking Kuantan, Kota Bharu, Kuching, Sandakan med flera efter nederbörd."
  },
+ "heavy-rain-mexico": {
+  "title": "Kraftigt regn i Mexiko — liveranking",
+  "label": "Mexiko",
+  "metaTitle": "Kraftigt regn i Mexiko — de blötaste städerna live",
+  "metaDesc": "Liveranking efter regn för Mexiko: var de närmaste två timmarna ger mest regn, från Mexikanska golfens kust till Stillahavssluttningen under sommarmonsunen, uppdaterad varje hel timme.",
+  "leadCity": "Kraftigast regnar det i Mexiko över {city}, med {value} mm inom två timmar. Det mesta av landets regn faller mellan juni och oktober och nästan inget utanför — en regnperiod så koncentrerad att ett enda åskväder kan leverera en månadssumma på en eftermiddag. {count} städer, omsorterade varje timme.",
+  "leadEmpty": "Sierra Madre delar landets regn i två: golfsidan fångar den östliga fukten, Stillahavssluttningen väntar på monsunen och de tropiska systemen bakom den. Så snart nowcasten är inne sorterar rankingen Mexico City, Veracruz, Villahermosa, Acapulco och fler efter millimeter."
+ },
  "heavy-rain-mozambique": {
   "title": "Regn i Moçambique — live-nowcast",
   "label": "Moçambique",
@@ -1823,6 +1855,14 @@
   "leadCity": "Ordnade efter vindhastighet inleds Belgiens {count} städer med {city} på {value} km/h. De hårdaste vindarna kommer med lågtryck som glider ner över södra Nordsjön; vinden löper sedan inåt land uppför Schelde, och det kala högplatået Hautes Fagnes har inget som bryter den. Varje timme byggs listan om.",
   "leadEmpty": "Denna ranking väntar på de första vindmätningarna. När de kommer in intar Oostende, Brygge, Gent och Bryssel sina platser efter vindhastighet, där den utsatta nordsjökusten oftast ligger före det skyddade inlandet."
  },
+ "storm-brazil": {
+  "title": "Stormar i Brasilien — live vindranking",
+  "label": "Brasilien",
+  "metaTitle": "Stormar i Brasilien — de blåsigaste städerna live",
+  "metaDesc": "Liveranking efter vind för Brasilien: vilka städer får hårdast vind när sydliga cykloner bildas utanför kusten, från Rio Grande do Sul till São Paulos kust, uppdaterad varje hel timme.",
+  "leadCity": "Hårdast blåser det i Brasilien vid {city}, {value} km/h. De skadliga systemen bildas i söder, där kalluft från Pampas möter varmt atlantvatten — samma uppställning som 2004 gav Catarina, den enda orkan som någonsin uppmätts i Sydatlanten. {count} städer, sorterade efter vindhastighet.",
+  "leadEmpty": "I Amazonas blåser det sällan hårt; i söder gör det. Santa Catarina och Rio Grande do Sul tar emot de utomtropiska cykloner som bildas utanför den här kusten varje vinter. Så snart mätvärdena är inne sorterar rankingen Brasiliens städer efter vindhastighet."
+ },
  "storm-china": {
   "title": "Tyfoner och stormar i Kina — live vindranking",
   "label": "Kina",
@@ -1926,6 +1966,14 @@
   "metaDesc": "Live-vindranking för Japan: de blåsigaste städerna när tyfoner och årstidsfronter drar norrut över övärlden, uppdaterad varje timme.",
   "leadCity": "Blåsigast i Japan just nu är {city} med {value} km/h. När tyfoner och årstidsfronter drar norrut över övärlden listar denna liveranking landets {count} blåsigaste städer, uppdaterad varje timme.",
   "leadEmpty": "Hur stormigt är det i Japan just nu — på Okinawa och Kyushu eller längs Stillahavskusten? Så snart mätvärden kommer in sorterar denna liveranking Naha, Kagoshima, Tokyo, Osaka med flera efter vindhastighet."
+ },
+ "storm-mexico": {
+  "title": "Orkaner och stormar i Mexiko — live vindranking",
+  "label": "Mexiko",
+  "metaTitle": "Orkaner och stormar i Mexiko — de blåsigaste städerna live",
+  "metaDesc": "Liveranking efter vind för Mexiko: vilka städer får hårdast vind, från Stillahavets orkankust till Yucatán och golfen, uppdaterad varje hel timme.",
+  "leadCity": "Hårdast blåser det i Mexiko vid {city}, {value} km/h. Få länder ligger vid två orkanbassänger samtidigt: östra Stilla havet är den livligare av de två, och Yucatán vetter mot Atlanten över öppet varmt vatten. {count} städer, sorterade efter vindhastighet.",
+  "leadEmpty": "Baja California Sur, Guerreros kust och Yucatánhalvön ligger på tre olika inflygningar, och en säsong skonar sällan alla tre. Mätvärdena rangordnar Mexikos städer efter vindhastighet så snart de är inne."
  },
  "storm-netherlands": {
   "title": "Stormar i Nederländerna — live-vind och regn",

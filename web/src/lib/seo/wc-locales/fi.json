@@ -319,6 +319,22 @@
   "leadCity": "Juuri nyt Australian pisin kuivuusjakso on kohteessa {city}, {value} vrk edellisestä sateesta. Paahtavassa sisämaassa ja etelässä tämä reaaliaikainen listaus kokoaa {count} paikkaa, jotka ovat olleet pisimpään ilman sadetta, ja päivittyy tunneittain.",
   "leadEmpty": "Missä Australiassa on ollut pisimpään ilman sadetta — sisämaassa vai etelässä? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Alice Springsin, Adelaiden, Perthin, Milduran ja muut sateettomien vuorokausien mukaan."
  },
+ "dry-spell-brazil": {
+  "title": "Poutajakso Brasiliassa — Live-lista",
+  "label": "Brasilia",
+  "metaTitle": "Poutajakso Brasiliassa — pisin sateeton putki livenä",
+  "metaDesc": "Brasilian live-poutalista: missä on ollut pisimpään sateetta, koillisen puolikuivasta sertãosta etelän tasangoille, päivittyy tunneittain.",
+  "leadCity": "Brasilian pisin poutajakso on paikassa {city} — jo {value} vuorokautta viime kunnon sateesta. Koillisen sertão elää tämän kanssa: Ranskan kokoinen puolikuiva sisämaa, jossa sateet pettävät niin usein, että koko seutu on rakennettu tuon mahdollisuuden varaan. {count} kaupunkia sateettomien päivien mukaan.",
+  "leadEmpty": "Koillis-Brasilian kuivuus vuosina 2012–2018 kesti kuusi vuotta ja tyhjensi tekoaltaat yhdeksässä osavaltiossa. Heti kun mittaukset saapuvat, tämä lista näyttää nykyisen putken kaupunki kerrallaan ja laskee päivät viime millimetristä."
+ },
+ "dry-spell-mexico": {
+  "title": "Poutajakso Meksikossa — Live-lista",
+  "label": "Meksiko",
+  "metaTitle": "Poutajakso Meksikossa — pisin sateeton putki livenä",
+  "metaDesc": "Meksikon live-poutalista: missä on ollut pisimpään sateetta, Chihuahuan aavikolta keskiylängölle, päivittyy tunneittain.",
+  "leadCity": "Meksikon pisin poutajakso on paikassa {city} — {value} vuorokautta viime kunnon sateesta. Kravun kääntöpiirin pohjoispuolella maa on aavikkoa, ja kuiva kausi kestää siellä marraskuusta aina kesäkuulle — kysymys ei ole tuleeko kuivaa, vaan kuinka pitkälle kesään odotus venyy. {count} kaupunkia sateettomien päivien mukaan.",
+  "leadEmpty": "Kaksi kolmasosaa Meksikosta on kuivaa tai puolikuivaa, ja Monterreytä ja Bajíota syöttävät altaat täyttää vain muutaman kuukauden mittainen sadekausi. Heti kun mittaukset saapuvat, tämä lista laskee päivät viime millimetristä kaupungeittain."
+ },
  "dry-spell-spain": {
   "title": "Kuivuusjakso Espanjassa — reaaliaikainen listaus",
   "label": "Espanja",
@@ -406,6 +422,14 @@
   "metaDesc": "Arabiemiraattien reaaliaikainen listaus tuntuvasta lämpötilasta: missä tuntuva lämpötila on korkein juuri nyt, kun Persianlahden kosteus voimistaa helteen, päivittyy tunneittain.",
   "leadCity": "Juuri nyt Arabiemiraateissa tuntuu kuumimmalta paikkakunnalla {city}, tuntuva lämpötila {value} °C. Kun Persianlahden kostea ilma voimistaa aavikon helteen, tämä reaaliaikainen listaus kokoaa {count} paikkaa, joissa tuntuu kuumimmalta, ja päivittyy tunneittain.",
   "leadEmpty": "Missä Arabiemiraateissa tuntuu kuumimmalta juuri nyt — rannikolla vai sisämaassa? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Dubain, Abu Dhabin, Sharjahin, Al Ainin ja muut tuntuvan lämpötilan mukaan."
+ },
+ "fire-brazil": {
+  "title": "Maastopalovaara Brasiliassa — Live-lista",
+  "label": "Brasilia",
+  "metaTitle": "Maastopalovaara Brasiliassa — missä riski on suurin livenä",
+  "metaDesc": "Brasilian live-palovaaralista: missä kuumuus, kuivuus ja tuuli yhdistyvät juuri nyt suurimmaksi riskiksi, Cerradosta eteläiselle Amazonille, päivittyy tunneittain.",
+  "leadCity": "Suurin maastopalovaara Brasiliassa on nyt paikassa {city}, lukemalla {value}. Kriittiset kuukaudet ovat elokuu ja syyskuu, kun Cerrado on ollut viikkoja kuiva ja tuuli yltyy — ja samassa ikkunassa palaa eteläisen Amazonin raivauskaari. {count} kaupunkia palovaaraluvun mukaan.",
+  "leadEmpty": "Luku kokoaa lämpötilan, kosteuden, tuulen ja viime sateesta kuluneet päivät yhdeksi numeroksi, koska mikään niistä ei yksin avaa palokautta. Cerradon, Pantanalin ja eteläisen Amazonin lukemat tulevat heti, kun mittauksia saadaan."
  },
  "fire-weather-australia": {
   "title": "Palovaara Australiassa — reaaliaikainen listaus",
@@ -1415,6 +1439,14 @@
   "leadCity": "Yksikään Malesian kaupunki ei ole juuri nyt märempi kuin {city}, jonne odotetaan {value} mm nowcast-jakson aikana. Koillismonsuunin kourissa olevalta Kelantanin rannikolta Sarawakin jokikaupunkeihin – tämä reaaliaikainen listaus järjestää maan {count} sateisinta kaupunkia ja päivittyy tunneittain.",
   "leadEmpty": "Kummalla puolella maata sataa tällä hetkellä – tengkujuhin liottamalla itärannikolla vai Etelä-Kiinan meren toisella rannalla? Heti kun lukemat saapuvat, tämä listaus järjestää Kuantanin, Kota Bharun, Kuchingin, Sandakanin ja muut sademäärän mukaan."
  },
+ "heavy-rain-mexico": {
+  "title": "Rankkasateet Meksikossa — Live-lista",
+  "label": "Meksiko",
+  "metaTitle": "Rankkasateet Meksikossa — sateisimmat kaupungit livenä",
+  "metaDesc": "Meksikon live-sadelista: missä seuraavat kaksi tuntia tuovat eniten vettä, Meksikonlahden rannikolta Tyynenmeren rinteille kesämonsuunin alla, päivittyy tunneittain.",
+  "leadCity": "Rankimmin sataa Meksikossa juuri nyt paikassa {city} — {value} mm kahden tunnin sisällä. Lähes kaikki maan sade tulee kesäkuun ja lokakuun välillä eikä juuri lainkaan sen ulkopuolella — sadekausi on niin tiivis, että yksi ukkonen voi kaataa iltapäivässä kuukauden summan. {count} kaupunkia, järjestys päivittyy tunneittain.",
+  "leadEmpty": "Sierra Madre jakaa maan sateen kahtia: lahden puoli nappaa idästä tulevan kosteuden, Tyynenmeren rinne odottaa monsuunia ja sen perässä tulevia trooppisia järjestelmiä. Kun nowcast saapuu, lista järjestää Méxicon, Veracruzin, Villahermosan, Acapulcon ja muut millimetrien mukaan."
+ },
  "heavy-rain-mozambique": {
   "title": "Sateet Mosambikissa — reaaliaikainen nowcast",
   "label": "Mosambik",
@@ -1839,6 +1871,14 @@
   "leadCity": "Tuulennopeuden mukaan järjestettynä Belgian {count} kaupungin lista alkaa kaupungista {city}, jossa tuulee {value} km/h. Kovimmat puuskat saapuvat matalapaineiden mukana eteläiseltä Pohjanmereltä; sieltä tuuli jatkaa sisämaahan Schelden vartta pitkin, eikä paljas Hautes Fagnes'n ylätasanko sitä katkaise. Lista rakennetaan uudelleen joka tunti.",
   "leadEmpty": "Tämä lista odottaa ensimmäisiä tuulimittauksia. Kun ne saapuvat, Oostende, Brugge, Gent ja Bryssel asettuvat paikoilleen tuulennopeuden mukaan, ja altis Pohjanmeren rannikko on yleensä suojaisan sisämaan edellä."
  },
+ "storm-brazil": {
+  "title": "Myrskytuulet Brasiliassa — Live-tuulilista",
+  "label": "Brasilia",
+  "metaTitle": "Myrskytuulet Brasiliassa — tuulisimmat kaupungit livenä",
+  "metaDesc": "Brasilian live-tuulilista: mitkä kaupungit ottavat kovimman tuulen, kun eteläiset syklonit syntyvät rannikon edustalla, Rio Grande do Sulista São Paulon rannikolle, päivittyy tunneittain.",
+  "leadCity": "Kovimmin tuulee Brasiliassa juuri nyt paikassa {city}, {value} km/h. Vaaralliset järjestelmät syntyvät etelässä, missä Pampan yltä tuleva kylmä ilma kohtaa Atlantin lämpimän veden — juuri tämä asetelma tuotti vuonna 2004 Catarinan, ainoan eteläiseltä Atlantilta koskaan mitatun hurrikaanin. {count} kaupunkia tuulennopeuden mukaan.",
+  "leadEmpty": "Amazonilla tuulee harvoin kovaa, etelässä kyllä. Santa Catarina ja Rio Grande do Sul ottavat vastaan ekstratrooppiset syklonit, joita tämän rannikon edustalla syntyy joka talvi. Heti kun mittaukset saapuvat, lista järjestää Brasilian kaupungit tuulennopeuden mukaan."
+ },
  "storm-china": {
   "title": "Taifuunit ja myrskyt Kiinassa — tuulen liveranking",
   "label": "Kiina",
@@ -1942,6 +1982,14 @@
   "metaDesc": "Japanin reaaliaikainen tuulilistaus: tuulisimmat kaupungit, kun taifuunit ja kausirintamat kulkevat saariston yli, päivittyy tunneittain.",
   "leadCity": "Juuri nyt Japanin tuulisin paikka on {city}, {value} km/h. Kun taifuunit ja kausirintamat kulkevat saariston yli, tämä reaaliaikainen listaus kokoaa maan {count} tuulisinta kaupunkia ja päivittyy tunneittain.",
   "leadEmpty": "Kuinka myrskyisää Japanissa on juuri nyt — Okinawalla ja Kyūshūlla vai Tyynenmeren rannikolla? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Nahan, Kagoshiman, Tokion, Osakan ja muut tuulennopeuden mukaan."
+ },
+ "storm-mexico": {
+  "title": "Hurrikaanit ja myrskyt Meksikossa — Live-tuulilista",
+  "label": "Meksiko",
+  "metaTitle": "Hurrikaanit ja myrskyt Meksikossa — tuulisimmat kaupungit livenä",
+  "metaDesc": "Meksikon live-tuulilista: mitkä kaupungit ottavat kovimman tuulen, Tyynenmeren hurrikaanirannikolta Yucatánille ja lahdelle, päivittyy tunneittain.",
+  "leadCity": "Kovimmin tuulee Meksikossa paikassa {city}, {value} km/h. Harva maa on alttiina kahdelle hurrikaanialtaalle yhtä aikaa: itäinen Tyynimeri on niistä vilkkaampi, ja Yucatán katsoo Atlantille avoimen lämpimän veden yli. {count} kaupunkia tuulennopeuden mukaan.",
+  "leadEmpty": "Etelä-Ala-Kalifornia, Guerreron rannikko ja Yucatánin niemimaa ovat kolmella eri lähestymisreitillä, ja harvoin kausi säästää kaikki kolme. Mittaukset järjestävät Meksikon kaupungit tuulennopeuden mukaan heti saavuttuaan."
  },
  "storm-netherlands": {
   "title": "Myrskyt Alankomaissa – tuuli ja sade reaaliajassa",

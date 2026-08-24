@@ -319,6 +319,22 @@
   "leadCity": "Đợt khô hạn dài nhất nước Úc lúc này là ở {city}, đã {value} ngày kể từ trận mưa gần nhất. Khắp vùng nội địa khô nẻ và miền nam, bảng xếp hạng trực tiếp này liệt kê {count} nơi lâu nhất chưa có mưa, cập nhật mỗi giờ.",
   "leadEmpty": "Nơi nào ở Úc lâu nhất chưa có mưa — vùng nội địa hay miền nam? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Alice Springs, Adelaide, Perth, Mildura và nhiều nơi khác theo số ngày không mưa."
  },
+ "dry-spell-brazil": {
+  "title": "Đợt khô hạn ở Brazil — Bảng xếp hạng trực tiếp",
+  "label": "Brazil",
+  "metaTitle": "Đợt khô hạn ở Brazil — chuỗi ngày không mưa dài nhất, trực tiếp",
+  "metaDesc": "Bảng xếp hạng khô hạn trực tiếp của Brazil: nơi lâu nhất chưa có mưa, từ vùng sertão bán khô hạn ở đông bắc tới các đồng bằng phía nam, cập nhật hằng giờ.",
+  "leadCity": "Chuỗi khô dài nhất Brazil đang ở {city}, đã {value} ngày kể từ trận mưa thực sự cuối cùng. Vùng sertão đông bắc sống chung với điều đó: một nội địa bán khô hạn rộng bằng nước Pháp, nơi mưa lỡ hẹn đủ thường xuyên để cả vùng được dựng lên quanh khả năng ấy. {count} thành phố xếp theo số ngày không mưa.",
+  "leadEmpty": "Đợt hạn ở đông bắc từ 2012 đến 2018 kéo dài sáu năm và vét cạn hồ chứa của chín bang. Ngay khi có số đo, bảng này sẽ hiện chuỗi đang chạy theo từng thành phố, đếm ngày kể từ milimét cuối cùng."
+ },
+ "dry-spell-mexico": {
+  "title": "Đợt khô hạn ở Mexico — Bảng xếp hạng trực tiếp",
+  "label": "Mexico",
+  "metaTitle": "Đợt khô hạn ở Mexico — chuỗi ngày không mưa dài nhất, trực tiếp",
+  "metaDesc": "Bảng xếp hạng khô hạn trực tiếp của Mexico: nơi lâu nhất chưa có mưa, từ sa mạc Chihuahua tới cao nguyên trung tâm, cập nhật hằng giờ.",
+  "leadCity": "Chuỗi khô dài nhất Mexico đang ở {city}, {value} ngày kể từ trận mưa thực sự cuối cùng. Phía bắc chí tuyến Bắc, đất nước là sa mạc, và mùa khô ở đó chạy từ tháng 11 thẳng tới tháng 6 — câu hỏi không phải có khô hay không, mà là sự chờ đợi kéo sâu tới đâu trong mùa hè. {count} thành phố xếp theo số ngày không mưa.",
+  "leadEmpty": "Hai phần ba Mexico là khô hoặc bán khô, và những hồ chứa nuôi Monterrey cùng vùng Bajío chỉ được nạp lại bởi một mùa mưa dài vài tháng. Ngay khi có số đo, bảng này sẽ đếm số ngày kể từ milimét cuối cùng, theo từng thành phố."
+ },
  "dry-spell-spain": {
   "title": "Đợt khô hạn ở Tây Ban Nha — Bảng xếp hạng trực tiếp",
   "label": "Tây Ban Nha",
@@ -406,6 +422,14 @@
   "metaDesc": "Bảng xếp hạng nhiệt độ cảm nhận trực tiếp của Các Tiểu vương quốc Ả Rập Thống nhất: nơi nhiệt độ cảm nhận cao nhất ngay lúc này, khi độ ẩm từ Vịnh Ba Tư khiến cái nóng thêm gay gắt, cập nhật mỗi giờ.",
   "leadCity": "UAE oi nóng nhất ngay bây giờ ở {city}, với nhiệt độ cảm nhận {value} °C. Khi không khí ẩm từ Vịnh Ba Tư khiến cái nóng sa mạc thêm gay gắt, bảng xếp hạng trực tiếp này liệt kê {count} nơi có cảm giác nóng nhất, cập nhật mỗi giờ.",
   "leadEmpty": "UAE đang oi nóng nhất nơi đâu — vùng ven biển hay sa mạc nội địa? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Dubai, Abu Dhabi, Sharjah, Al Ain và nhiều nơi khác theo nhiệt độ cảm nhận."
+ },
+ "fire-brazil": {
+  "title": "Nguy cơ cháy rừng ở Brazil — Bảng xếp hạng trực tiếp",
+  "label": "Brazil",
+  "metaTitle": "Nguy cơ cháy rừng ở Brazil — nơi nào rủi ro cao nhất, trực tiếp",
+  "metaDesc": "Bảng xếp hạng nguy cơ cháy trực tiếp của Brazil: nơi nắng nóng, khô hạn và gió đang cộng lại thành rủi ro cao nhất, từ Cerrado tới nam Amazon, cập nhật hằng giờ.",
+  "leadCity": "Nguy cơ cháy cao nhất Brazil lúc này ở {city}, chỉ số {value}. Hai tháng căng nhất là tháng 8 và tháng 9, khi Cerrado đã khô hàng tuần và gió mạnh lên — cũng trong khung ấy, vòng cung phá rừng ở nam Amazon bốc cháy. {count} thành phố xếp theo chỉ số nguy cơ cháy.",
+  "leadEmpty": "Chỉ số gộp nhiệt độ, độ ẩm, gió và số ngày kể từ trận mưa cuối vào một con số, bởi không yếu tố nào một mình mở ra được một mùa cháy. Số liệu cho Cerrado, Pantanal và nam Amazon sẽ hiện ngay khi có số đo."
  },
  "fire-weather-australia": {
   "title": "Thời tiết cháy rừng ở Úc — Bảng xếp hạng trực tiếp",
@@ -1415,6 +1439,14 @@
   "leadCity": "Từ bờ biển Kelantan trong gọng gió mùa đông bắc tới các thị trấn ven sông ở Sarawak, mưa đang trút mạnh nhất xuống {city}, với {value} mm dự kiến trong khung dự báo tức thời. Bảng xếp hạng trực tiếp này sắp {count} thành phố mưa nhiều nhất cả nước, làm mới mỗi giờ.",
   "leadEmpty": "Lúc này phía nào của đất nước đang hứng mưa — bờ đông đẫm tengkujuh hay bờ bên kia Biển Đông? Ngay khi có số liệu, bảng xếp hạng này sẽ sắp Kuantan, Kota Bharu, Kuching, Sandakan và nhiều nơi khác theo lượng mưa."
  },
+ "heavy-rain-mexico": {
+  "title": "Mưa lớn ở Mexico — Bảng xếp hạng trực tiếp",
+  "label": "Mexico",
+  "metaTitle": "Mưa lớn ở Mexico — những thành phố mưa nhiều nhất, trực tiếp",
+  "metaDesc": "Bảng xếp hạng mưa trực tiếp của Mexico: hai giờ tới nơi nào mưa nhiều nhất, từ bờ vịnh Mexico tới sườn Thái Bình Dương dưới gió mùa hè, cập nhật hằng giờ.",
+  "leadCity": "Mưa lớn nhất Mexico lúc này đang trút xuống {city}, {value} mm trong hai giờ tới. Gần như toàn bộ lượng mưa của nước này rơi từ tháng 6 đến tháng 10 và hầu như không có gì ngoài khoảng đó — mùa mưa dồn nén đến mức một cơn giông có thể đổ hết lượng của cả tháng chỉ trong một buổi chiều. {count} thành phố, sắp lại mỗi giờ.",
+  "leadEmpty": "Dãy Sierra Madre chia đôi lượng mưa của cả nước: phía vịnh hứng hơi ẩm từ đông, sườn Thái Bình Dương chờ gió mùa và các hệ thống nhiệt đới đi sau. Khi bản tin cực ngắn về tới, bảng sẽ xếp Mexico City, Veracruz, Villahermosa, Acapulco và nhiều nơi khác theo milimét."
+ },
  "heavy-rain-mozambique": {
   "title": "Mưa ở Mozambique — Dự báo tức thời trực tiếp",
   "label": "Mozambique",
@@ -1839,6 +1871,14 @@
   "leadCity": "Xếp theo tốc độ gió, {count} thành phố của Bỉ mở đầu bằng {city} với {value} km/h. Những trận mạnh nhất đến cùng các vùng áp thấp trượt xuống phía nam Biển Bắc; gió sau đó chạy vào nội địa dọc sông Schelde, và cao nguyên trơ trụi Hautes Fagnes chẳng có gì cản nó. Mỗi giờ danh sách lại được dựng lại.",
   "leadEmpty": "Bảng xếp hạng này đang chờ những phép đo gió đầu tiên. Khi chúng về, Oostende, Brugge, Gent và Brussels sẽ vào chỗ theo tốc độ gió, với dải bờ Biển Bắc lộng gió thường vượt lên trên vùng nội địa khuất gió."
  },
+ "storm-brazil": {
+  "title": "Gió bão ở Brazil — Bảng xếp hạng trực tiếp",
+  "label": "Brazil",
+  "metaTitle": "Gió bão ở Brazil — những thành phố lộng gió nhất theo thời gian thực",
+  "metaDesc": "Bảng xếp hạng gió trực tiếp của Brazil: thành phố nào đang hứng gió mạnh nhất khi các xoáy thuận phương nam hình thành ngoài khơi, từ Rio Grande do Sul tới ven biển São Paulo, cập nhật hằng giờ.",
+  "leadCity": "Gió mạnh nhất Brazil lúc này ở {city}, {value} km/h. Những hệ thống gây thiệt hại sinh ra ở phía nam, nơi khối khí lạnh từ đồng cỏ Pampas gặp nước ấm Đại Tây Dương — chính thế trận ấy đã tạo ra Catarina năm 2004, cơn bão duy nhất từng được ghi nhận ở Nam Đại Tây Dương. {count} thành phố, sắp theo tốc độ gió.",
+  "leadEmpty": "Ở Amazon hiếm khi gió giật mạnh, còn miền nam thì khác. Santa Catarina và Rio Grande do Sul hứng những xoáy thuận ngoại nhiệt đới hình thành ngoài khơi bờ biển này mỗi mùa đông. Ngay khi có số đo, bảng sẽ xếp các thành phố Brazil theo tốc độ gió."
+ },
  "storm-china": {
   "title": "Bão và gió mạnh ở Trung Quốc — bảng xếp hạng gió trực tiếp",
   "label": "Trung Quốc",
@@ -1942,6 +1982,14 @@
   "metaDesc": "Bảng xếp hạng gió trực tiếp của Nhật Bản: những thành phố lộng gió nhất khi bão nhiệt đới và các front theo mùa tràn dọc quần đảo, cập nhật mỗi giờ.",
   "leadCity": "Nơi lộng gió nhất Nhật Bản lúc này là {city} với {value} km/h. Khi bão nhiệt đới và các front theo mùa tràn dọc quần đảo, bảng xếp hạng trực tiếp này liệt kê {count} thành phố lộng gió nhất cả nước, cập nhật mỗi giờ.",
   "leadEmpty": "Nhật Bản đang giông bão đến đâu — Okinawa và Kyushu hay bờ Thái Bình Dương? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Naha, Kagoshima, Tokyo, Osaka và nhiều nơi khác theo tốc độ gió."
+ },
+ "storm-mexico": {
+  "title": "Bão và gió mạnh ở Mexico — Bảng xếp hạng gió trực tiếp",
+  "label": "Mexico",
+  "metaTitle": "Bão và gió mạnh ở Mexico — những thành phố lộng gió nhất, trực tiếp",
+  "metaDesc": "Bảng xếp hạng gió trực tiếp của Mexico: thành phố nào đang hứng gió mạnh nhất, từ bờ bão Thái Bình Dương tới Yucatán và vịnh Mexico, cập nhật hằng giờ.",
+  "leadCity": "Gió mạnh nhất Mexico đang ở {city}, {value} km/h. Ít nước nào cùng lúc phơi ra trước hai vùng bão: đông Thái Bình Dương là vùng nhộn nhịp hơn trong hai, còn Yucatán nhìn ra Đại Tây Dương qua một vạt nước ấm rộng mở. {count} thành phố, sắp theo tốc độ gió.",
+  "leadEmpty": "Baja California Sur, bờ biển Guerrero và bán đảo Yucatán nằm trên ba hướng tiếp cận khác nhau, và hiếm mùa nào tha cả ba. Số đo sẽ xếp các thành phố Mexico theo tốc độ gió ngay khi về tới."
  },
  "storm-netherlands": {
   "title": "Bão ở Hà Lan — Gió & Mưa trực tiếp",

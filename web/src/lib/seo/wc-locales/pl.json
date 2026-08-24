@@ -319,6 +319,22 @@
   "leadCity": "Najdłuższa susza w Australii trwa teraz w miejscowości {city} — {value} dni od ostatniego deszczu. W spieczonym wnętrzu kontynentu i na południu ten ranking na żywo wymienia {count} miejsc, w których najdłużej nie padało, aktualizowany co godzinę.",
   "leadEmpty": "Gdzie w Australii najdłużej nie padało — w głębi lądu czy na południu? Gdy napłyną odczyty, ten ranking na żywo uszereguje Alice Springs, Adelaide, Perth, Mildura i inne według liczby dni bez deszczu."
  },
+ "dry-spell-brazil": {
+  "title": "Susza w Brazylii — Ranking na Żywo",
+  "label": "Brazylia",
+  "metaTitle": "Susza w Brazylii — najdłuższa passa bez deszczu na żywo",
+  "metaDesc": "Ranking suszy na żywo dla Brazylii: gdzie najdłużej nie padało, od półpustynnego sertão na północnym wschodzie po równiny południa, aktualizowany co godzinę.",
+  "leadCity": "Najdłuższa passa bez deszczu w Brazylii trwa w mieście {city} — już {value} dni od ostatniego prawdziwego deszczu. Sertão na północnym wschodzie z tym żyje: półsuchy interior wielkości Francji, gdzie deszcze zawodzą na tyle często, że cały region jest zbudowany wokół tej ewentualności. {count} miast uszeregowanych według dni bez deszczu.",
+  "leadEmpty": "Susza na północnym wschodzie w latach 2012–2018 trwała sześć lat i opróżniła zbiorniki w dziewięciu stanach. Gdy tylko napłyną pomiary, ranking pokaże obecną passę miasto po mieście, licząc dni od ostatniego milimetra."
+ },
+ "dry-spell-mexico": {
+  "title": "Susza w Meksyku — Ranking na Żywo",
+  "label": "Meksyk",
+  "metaTitle": "Susza w Meksyku — najdłuższa passa bez deszczu na żywo",
+  "metaDesc": "Ranking suszy na żywo dla Meksyku: gdzie najdłużej nie padało, od pustyni Chihuahua po wyżyny centralne, aktualizowany co godzinę.",
+  "leadCity": "Najdłuższa passa bez deszczu w Meksyku trwa w mieście {city} — {value} dni od ostatniego prawdziwego deszczu. Na północ od zwrotnika Raka kraj jest pustynią, a pora sucha ciągnie się tam od listopada aż po czerwiec — pytanie nie brzmi, czy będzie sucho, lecz jak głęboko w lato sięgnie czekanie. {count} miast uszeregowanych według dni bez deszczu.",
+  "leadEmpty": "Dwie trzecie Meksyku to obszary suche lub półsuche, a zbiorniki zasilające Monterrey i Bajío napełnia pora deszczowa trwająca zaledwie kilka miesięcy. Gdy tylko napłyną pomiary, ranking policzy dni od ostatniego milimetra, miasto po mieście."
+ },
  "dry-spell-spain": {
   "title": "Susza w Hiszpanii — ranking na żywo",
   "label": "Hiszpania",
@@ -406,6 +422,14 @@
   "metaDesc": "Ranking temperatury odczuwalnej dla Zjednoczonych Emiratów Arabskich na żywo: gdzie temperatura odczuwalna jest teraz najwyższa, gdy wilgoć znad Zatoki potęguje upał, aktualizacja co godzinę.",
   "leadCity": "Odczuwalnie najgoręcej w Emiratach jest teraz w miejscowości {city} — temperatura odczuwalna sięga {value} °C. Gdy wilgotne powietrze znad Zatoki Perskiej potęguje pustynny upał, ten ranking na żywo wymienia {count} miejsc, w których jest najgoręcej, aktualizowany co godzinę.",
   "leadEmpty": "Gdzie w Emiratach jest teraz odczuwalnie najgoręcej — na wybrzeżu czy w głębi kraju? Gdy napłyną odczyty, ten ranking na żywo uszereguje Dubaj, Abu Zabi, Szardżę, Al Ain i inne według temperatury odczuwalnej."
+ },
+ "fire-brazil": {
+  "title": "Zagrożenie Pożarowe w Brazylii — Ranking na Żywo",
+  "label": "Brazylia",
+  "metaTitle": "Zagrożenie pożarowe w Brazylii — gdzie ryzyko jest najwyższe na żywo",
+  "metaDesc": "Ranking zagrożenia pożarowego na żywo dla Brazylii: gdzie upał, susza i wiatr składają się teraz na najwyższe ryzyko, od Cerrado po południową Amazonię, aktualizowany co godzinę.",
+  "leadCity": "Najwyższe zagrożenie pożarowe w Brazylii jest teraz w mieście {city}, ze wskaźnikiem {value}. Krytyczne miesiące to sierpień i wrzesień, gdy Cerrado od tygodni jest suche, a wiatr się wzmaga — i w tym samym oknie płonie łuk wylesiania na południu Amazonii. {count} miast uszeregowanych według wskaźnika zagrożenia pożarowego.",
+  "leadEmpty": "Wskaźnik łączy temperaturę, wilgotność, wiatr i liczbę dni od ostatniego deszczu w jedną liczbę, bo żaden z tych czynników sam nie otwiera sezonu pożarów. Wartości dla Cerrado, Pantanalu i południowej Amazonii pojawią się, gdy tylko napłyną pomiary."
  },
  "fire-weather-australia": {
   "title": "Zagrożenie pożarowe w Australii — ranking na żywo",
@@ -1415,6 +1439,14 @@
   "leadCity": "Najwięcej deszczu w Malezji ma w tej chwili spaść w mieście {city} — {value} mm w oknie nowcastu. Od wybrzeża Kelantanu w uścisku monsunu północno-wschodniego po nadrzeczne miasteczka Sarawaku ten ranking na żywo zestawia {count} najbardziej deszczowych miast kraju, odświeżany co godzinę.",
   "leadEmpty": "Po której stronie kraju pada w tej chwili — na przemoczonym przez tengkujuh wschodnim wybrzeżu czy na drugim brzegu Morza Południowochińskiego? Gdy tylko napłyną pomiary, ten ranking uszereguje Kuantan, Kota Bharu, Kuching, Sandakan i inne miasta według sumy opadów."
  },
+ "heavy-rain-mexico": {
+  "title": "Ulewy w Meksyku — Ranking na Żywo",
+  "label": "Meksyk",
+  "metaTitle": "Ulewy w Meksyku — najbardziej deszczowe miasta na żywo",
+  "metaDesc": "Ranking deszczu na żywo dla Meksyku: gdzie najbliższe dwie godziny przyniosą najwięcej wody, od wybrzeża Zatoki po pacyficzne stoki pod letnim monsunem, aktualizowany co godzinę.",
+  "leadCity": "Najsilniejszy deszcz w Meksyku pada teraz nad miastem {city} — {value} mm w ciągu dwóch godzin. Niemal cały deszcz w tym kraju spada między czerwcem a październikiem i prawie nic poza tym — pora deszczowa tak skoncentrowana, że jedna burza potrafi wylać w popołudnie miesięczną sumę. {count} miast, sortowanych co godzinę na nowo.",
+  "leadEmpty": "Sierra Madre dzieli deszcz kraju na dwoje: strona Zatoki łapie wilgoć ze wschodu, stok pacyficzny czeka na monsun i idące za nim układy tropikalne. Gdy nadejdzie nowcast, ranking uszereguje Meksyk, Veracruz, Villahermosę, Acapulco i inne według milimetrów."
+ },
  "heavy-rain-mozambique": {
   "title": "Deszcz w Mozambiku — nowcast na żywo",
   "label": "Mozambik",
@@ -1839,6 +1871,14 @@
   "leadCity": "Na liście {count} belgijskich miast uszeregowanych według prędkości wiatru pierwsze miejsce zajmuje {city} z wynikiem {value} km/h. Najsilniejsze podmuchy przychodzą z niżami schodzącymi południową częścią Morza Północnego; wiatr wchodzi potem w głąb lądu doliną Skaldy, a nagi płaskowyż Hautes Fagnes nie ma czym go zatrzymać. Co godzinę lista powstaje od nowa.",
   "leadEmpty": "Ten ranking czeka na pierwsze pomiary wiatru. Gdy nadejdą, Ostenda, Brugia, Gandawa i Bruksela zajmą miejsca według prędkości wiatru, a odsłonięte wybrzeże Morza Północnego zwykle wyprzedza zaciszne wnętrze kraju."
  },
+ "storm-brazil": {
+  "title": "Wichury w Brazylii — Ranking Wiatru na Żywo",
+  "label": "Brazylia",
+  "metaTitle": "Wichury w Brazylii — najbardziej wietrzne miasta na żywo",
+  "metaDesc": "Ranking wiatru na żywo dla Brazylii: które miasta dostają najsilniejszy wiatr, gdy przy wybrzeżu formują się cyklony południowe, od Rio Grande do Sul po wybrzeże São Paulo, aktualizowany co godzinę.",
+  "leadCity": "Najsilniej wieje teraz w Brazylii w mieście {city}, {value} km/h. Groźne układy rodzą się na południu, gdzie chłodne powietrze znad Pampy spotyka ciepłą wodę Atlantyku — dokładnie ten sam układ dał w 2004 roku Catarinę, jedyny huragan zanotowany kiedykolwiek na południowym Atlantyku. {count} miast, uszeregowanych według prędkości wiatru.",
+  "leadEmpty": "W Amazonii rzadko wieje mocno, na południu owszem. Santa Catarina i Rio Grande do Sul przyjmują cyklony pozazwrotnikowe, które co zimę tworzą się u tego wybrzeża. Gdy tylko napłyną pomiary, ranking uszereguje brazylijskie miasta według prędkości wiatru."
+ },
  "storm-china": {
   "title": "Tajfuny i wichury w Chinach — ranking wiatru na żywo",
   "label": "Chiny",
@@ -1942,6 +1982,14 @@
   "metaDesc": "Ranking wiatru dla Japonii na żywo: najbardziej wietrzne miasta, gdy tajfuny i sezonowe fronty przemieszczają się w górę archipelagu, aktualizacja co godzinę.",
   "leadCity": "Najbardziej wietrznym miejscem w Japonii jest teraz {city} — {value} km/h. Gdy tajfuny i sezonowe fronty przemieszczają się w górę archipelagu, ten ranking na żywo wymienia {count} najbardziej wietrznych miast kraju, aktualizowany co godzinę.",
   "leadEmpty": "Jak sztormowo jest teraz w Japonii — na Okinawie i Kiusiu czy na wybrzeżu Pacyfiku? Gdy napłyną odczyty, ten ranking na żywo uszereguje Nahę, Kagoshimę, Tokio, Osakę i inne według prędkości wiatru."
+ },
+ "storm-mexico": {
+  "title": "Huragany i Wichury w Meksyku — Ranking Wiatru na Żywo",
+  "label": "Meksyk",
+  "metaTitle": "Huragany i wichury w Meksyku — najbardziej wietrzne miasta na żywo",
+  "metaDesc": "Ranking wiatru na żywo dla Meksyku: które miasta dostają najsilniejszy wiatr, od pacyficznego wybrzeża huraganów po Jukatan i Zatokę, aktualizowany co godzinę.",
+  "leadCity": "Najsilniej wieje w Meksyku w mieście {city}, {value} km/h. Niewiele krajów jest wystawionych na dwa baseny huraganowe naraz: wschodni Pacyfik jest ruchliwszym z nich, a Jukatan patrzy na Atlantyk przez otwartą ciepłą wodę. {count} miast, uszeregowanych według prędkości wiatru.",
+  "leadEmpty": "Kalifornia Dolna Południowa, wybrzeże Guerrero i półwysep Jukatan leżą na trzech różnych torach podejścia, a sezon rzadko oszczędza wszystkie trzy. Pomiary uszeregują meksykańskie miasta według prędkości wiatru, gdy tylko napłyną."
  },
  "storm-netherlands": {
   "title": "Sztormy w Holandii — wiatr i deszcz na żywo",

@@ -57,9 +57,32 @@ const DENSE = new Set(["ja", "zh", "ko"]);
 // The exemption list is for names and units that STAY Latin in every language — AQI, UV, PM, CAMS
 // (the Copernicus model the dust field comes from), the unit abbreviations. It is not a place to
 // silence a real finding: if a word belongs in the target script, translate it instead.
+// Mojibake: UTF-8 bytes that were decoded one byte at a time somewhere upstream, so "—" arrives
+// as "â€”" and "ã" as "Ã£". Latin-script languages legitimately write Â and Ã, so the character
+// class alone would cry wolf — a run only counts when re-encoding it through latin-1 yields valid
+// UTF-8 that decodes to something *different*, which is the signature of a double encoding.
+const MOJIBAKE = /[Â-ô][-¿]{1,3}/g;
+const isMojibake = (run) => {
+  const bytes = Uint8Array.from(run, (c) => c.charCodeAt(0));
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes) !== run;
+  } catch {
+    return false;
+  }
+};
+
 const NON_LATIN_LANGS = new Set(["ru", "uk", "bg", "ja", "zh", "ko"]);
 const LATIN_OK = /(km\/h|km\/t|km|mm|cm|AQI|UV|PM|CAMS|°C|°|https?|Weathervio|skybrud|Skybrud|\{city\}|\{value\}|\{valueKm\}|\{count\})/;
 const SCRIPT_MIX = /[Ѐ-ӿ぀-ヿ一-鿿가-힯][A-Za-z]{2,}|[A-Za-z]{2,}[Ѐ-ӿ぀-ヿ一-鿿가-힯]/g;
+
+// A single character from the wrong *non-Latin* script — a stray 活 dropped into a Russian
+// sentence, or a Cyrillic а typed into a Japanese one. SCRIPT_MIX above only sees Latin next to
+// non-Latin, so it walks straight past this; nothing else can either, because the entry is the
+// right length, is not English, and keeps every token. Korean and Japanese legitimately carry
+// Han characters, so the rule is only that Cyrillic and CJK/Hangul never appear in each other.
+const CYRILLIC = /[Ѐ-ӿ]/;
+const CJK_HANGUL = /[぀-ヿ㐀-鿿가-힯]/;
+const FOREIGN_SCRIPT = { ru: CJK_HANGUL, uk: CJK_HANGUL, bg: CJK_HANGUL, ja: CYRILLIC, zh: CYRILLIC, ko: CYRILLIC };
 
 const source = JSON.parse(readFileSync(join(dir, "_source-en.json"), "utf8"));
 /** Topics whose English copy puts a unit immediately after the value (heat °C, storm km/h, snow cm…). */
@@ -76,6 +99,18 @@ if (!files.length) {
 
 const problems = [];
 let checked = 0;
+
+// The English reference gets the same encoding check as the translations. It is the string every
+// length and unit rule is measured against, so mojibake here silently moves the goalposts for all
+// 33 languages — and it is the one file the per-language loop below never opens.
+for (const [slug, fields] of Object.entries(source)) {
+  for (const [f, v] of Object.entries(fields)) {
+    if (typeof v !== "string") continue;
+    for (const m of v.matchAll(MOJIBAKE)) {
+      if (isMojibake(m[0])) problems.push(`_source-en/${slug}: ${f} has mojibake "${m[0]}"`);
+    }
+  }
+}
 
 for (const file of files.sort()) {
   const lang = file.slice(0, 2);
@@ -127,8 +162,19 @@ for (const file of files.sort()) {
       }
     }
 
+    for (const f of FIELDS) {
+      for (const m of e[f].matchAll(MOJIBAKE)) {
+        if (isMojibake(m[0])) bad(slug, `${f} has mojibake "${m[0]}" — the file was written as latin-1`);
+      }
+    }
+
     if (NON_LATIN_LANGS.has(lang)) {
       for (const f of FIELDS) {
+        const stray = e[f].match(FOREIGN_SCRIPT[lang]);
+        if (stray) {
+          const i = e[f].indexOf(stray[0]);
+          bad(slug, `${f} has a stray "${stray[0]}" from another script: "…${e[f].slice(Math.max(0, i - 12), i + 13)}…"`);
+        }
         for (const m of e[f].matchAll(SCRIPT_MIX)) {
           const ctx = e[f].slice(Math.max(0, m.index - 12), m.index + m[0].length + 12);
           if (!LATIN_OK.test(ctx)) bad(slug, `${f} mixes scripts: "…${ctx}…"`);

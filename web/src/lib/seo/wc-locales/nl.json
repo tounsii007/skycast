@@ -319,6 +319,22 @@
   "leadCity": "De langste droge periode in Australië is nu bij {city}, {value} dagen sinds de laatste regen. In het verdorde binnenland en het zuiden toont deze live ranglijst de {count} plaatsen waar het het langst niet heeft geregend, elk uur bijgewerkt.",
   "leadEmpty": "Waar heeft het in Australië het langst niet geregend — het binnenland of het zuiden? Zodra er metingen binnenkomen, sorteert deze live ranglijst Alice Springs, Adelaide, Perth, Mildura en meer op dagen sinds de laatste regen."
  },
+ "dry-spell-brazil": {
+  "title": "Droogteperiode in Brazilië — live ranglijst",
+  "label": "Brazilië",
+  "metaTitle": "Droogteperiode in Brazilië — de langste tijd zonder regen, live",
+  "metaDesc": "Live droogteranglijst voor Brazilië: waar het het langst niet heeft geregend, van de halfdroge sertão van het noordoosten tot de zuidelijke vlaktes, elk uur bijgewerkt.",
+  "leadCity": "De langste droogteperiode van Brazilië loopt in {city}, inmiddels {value} dagen sinds de laatste echte regen. De sertão van het noordoosten leeft ermee: een halfdroog binnenland zo groot als Frankrijk, waar de regens zo vaak uitblijven dat de hele streek om die mogelijkheid heen is gebouwd. {count} steden op dagen sinds regen.",
+  "leadEmpty": "De droogte in het noordoosten duurde van 2012 tot 2018 zes jaar en leegde de stuwmeren in negen deelstaten. Deze ranglijst telt de lopende reeks stad voor stad, in dagen sinds de laatste millimeter, zodra de metingen binnenkomen."
+ },
+ "dry-spell-mexico": {
+  "title": "Droogteperiode in Mexico — live ranglijst",
+  "label": "Mexico",
+  "metaTitle": "Droogteperiode in Mexico — de langste tijd zonder regen, live",
+  "metaDesc": "Live droogteranglijst voor Mexico: waar het het langst niet heeft geregend, van de Chihuahuawoestijn tot het centrale hoogland, elk uur bijgewerkt.",
+  "leadCity": "De langste droogteperiode van Mexico loopt in {city}, {value} dagen sinds de laatste echte regen. Ten noorden van de Kreeftskeerkring is het land woestijn, en het droge seizoen loopt daar van november glad door tot juni — de vraag is niet of het droog wordt maar hoe ver de zomer in het wachten duurt. {count} steden op dagen sinds regen.",
+  "leadEmpty": "Twee derde van Mexico is aride of semi-aride, en de stuwmeren die Monterrey en de Bajío voeden worden gevuld door een nat seizoen van maar een paar maanden. Dit telt de dagen sinds de laatste millimeter, stad voor stad, zodra de metingen binnen zijn."
+ },
  "dry-spell-spain": {
   "title": "Droge periode in Spanje — live ranglijst",
   "label": "Spanje",
@@ -406,6 +422,14 @@
   "metaDesc": "Live gevoelstemperatuurranglijst voor de Verenigde Arabische Emiraten: waar de gevoelstemperatuur op dit moment het hoogst is, nu de vochtigheid van de Golf de hitte versterkt, elk uur bijgewerkt.",
   "leadCity": "De VAE voelt nu het heetst aan in {city}, met een gevoelstemperatuur van {value} °C. Nu de vochtige Golflucht de woestijnhitte versterkt, toont deze live ranglijst de {count} plaatsen die het heetst aanvoelen, elk uur bijgewerkt.",
   "leadEmpty": "Waar voelt de VAE nu het heetst aan — de kust of het binnenland? Zodra er metingen binnenkomen, sorteert deze live ranglijst Dubai, Abu Dhabi, Sharjah, Al Ain en meer op gevoelstemperatuur."
+ },
+ "fire-brazil": {
+  "title": "Brandgevaar in Brazilië — live ranglijst",
+  "label": "Brazilië",
+  "metaTitle": "Brandgevaar in Brazilië — waar het risico het hoogst is, live",
+  "metaDesc": "Live ranglijst van het brandgevaar voor Brazilië: waar hitte, droogte en wind zich nu tot het hoogste risico verenigen, van de Cerrado tot het zuidelijke Amazonegebied, elk uur bijgewerkt.",
+  "leadCity": "Het hoogste brandgevaar van Brazilië geldt nu voor {city}, met een score van {value}. Augustus en september zijn de gevaarlijke maanden, wanneer de Cerrado al weken droog ligt en de wind aantrekt — en de kapboog langs het zuidelijke Amazonegebied brandt in datzelfde venster. {count} steden op brandgevaarscore.",
+  "leadEmpty": "Temperatuur, luchtvochtigheid, wind en de dagen sinds de laatste regen komen hier samen in één getal, want geen van die vier begint in zijn eentje een brandseizoen. Zodra de metingen binnen zijn volgen de cijfers voor de Cerrado, de Pantanal en het zuidelijke Amazonegebied."
  },
  "fire-weather-australia": {
   "title": "Natuurbrandgevaar in Australië — live ranglijst",
@@ -1415,6 +1439,14 @@
   "leadCity": "De natste plek van Maleisië is op dit moment {city}, met {value} mm verwacht in het nowcastvenster. Van de kust van Kelantan in de greep van de noordoostmoesson tot de rivierstadjes van Sarawak zet dit live klassement de {count} natste steden van het land op een rij, elk uur ververst.",
   "leadEmpty": "Aan welke kant van het land valt de regen op dit moment — aan de door de tengkujuh doorweekte oostkust of aan de overkant van de Zuid-Chinese Zee? Zodra de metingen binnenkomen, sorteert dit klassement Kuantan, Kota Bharu, Kuching, Sandakan en meer op neerslag."
  },
+ "heavy-rain-mexico": {
+  "title": "Zware regen in Mexico — live ranglijst",
+  "label": "Mexico",
+  "metaTitle": "Zware regen in Mexico — de natste steden live",
+  "metaDesc": "Live regenranglijst voor Mexico: waar de komende twee uur de meeste regen brengen, van de Golfkust tot de Pacifische helling onder de zomermoesson, elk uur bijgewerkt.",
+  "leadCity": "De zwaarste regen van Mexico valt nu op {city}, met {value} mm binnen twee uur. Het meeste van de landelijke regen valt tussen juni en oktober en daarbuiten vrijwel niets — een natte tijd zo geconcentreerd dat één bui op een middag een maandtotaal kan afleveren. {count} steden, elk uur opnieuw gesorteerd.",
+  "leadEmpty": "De Sierra Madre splitst de regen van het land in tweeën: de Golfzijde vangt het oostelijke vocht op, de Pacifische helling wacht op de moesson en de tropische systemen daarachter. Zodra de nowcast er is, sorteert de ranglijst Mexico-Stad, Veracruz, Villahermosa, Acapulco en meer op millimeters."
+ },
  "heavy-rain-mozambique": {
   "title": "Regen in Mozambique — Live nowcast",
   "label": "Mozambique",
@@ -1839,6 +1871,14 @@
   "leadCity": "Op volgorde van windsnelheid beginnen de {count} Belgische steden met {city}, op {value} km/h. De zwaarste klappen komen met depressies die over de zuidelijke Noordzee naar beneden schuiven; de wind loopt daarna landinwaarts de Schelde op, en het kale plateau van de Hoge Venen heeft niets om hem te breken. Elk uur wordt de lijst opnieuw opgebouwd.",
   "leadEmpty": "Dit klassement wacht op de eerste windmetingen. Zodra die binnenkomen, nemen Oostende, Brugge, Gent en Brussel hun plaats in op windsnelheid, waarbij de open Noordzeekust het meestal wint van het beschutte binnenland."
  },
+ "storm-brazil": {
+  "title": "Stormen in Brazilië — live windranglijst",
+  "label": "Brazilië",
+  "metaTitle": "Stormen in Brazilië — de winderigste steden live",
+  "metaDesc": "Live windranglijst voor Brazilië: welke steden de hardste wind krijgen wanneer zuidelijke cyclonen zich voor de kust vormen, van Rio Grande do Sul tot de kust van São Paulo, elk uur bijgewerkt.",
+  "leadCity": "De hardste wind van Brazilië staat nu bij {city}, {value} km/h. De schadelijke systemen ontstaan in het zuiden, waar koude lucht van de Pampa's warm Atlantisch water ontmoet — dezelfde opstelling die in 2004 Catarina voortbracht, de enige orkaan ooit gemeten in de Zuid-Atlantische Oceaan. {count} steden, gesorteerd op windsnelheid.",
+  "leadEmpty": "In het Amazonegebied waait het zelden hard; in het zuiden wel. Santa Catarina en Rio Grande do Sul vangen de buitentropische cyclonen op die zich elke winter voor deze kust vormen. Zodra de metingen binnen zijn, sorteert de ranglijst de Braziliaanse steden op windsnelheid."
+ },
  "storm-china": {
   "title": "Tyfoons en stormen in China — live windranglijst",
   "label": "China",
@@ -1942,6 +1982,14 @@
   "metaDesc": "Live windranglijst voor Japan: de winderigste steden terwijl tyfoons en seizoensfronten over de archipel trekken, elk uur bijgewerkt.",
   "leadCity": "De winderigste plek in Japan is nu {city} met {value} km/h. Terwijl tyfoons en seizoensfronten over de archipel trekken, toont deze live ranglijst de {count} winderigste steden van het land, elk uur bijgewerkt.",
   "leadEmpty": "Hoe stormachtig is het nu in Japan — Okinawa en Kyushu of de Pacifische kust? Zodra er metingen binnenkomen, sorteert deze live ranglijst Naha, Kagoshima, Tokio, Osaka en meer op windsnelheid."
+ },
+ "storm-mexico": {
+  "title": "Orkanen en stormen in Mexico — live windranglijst",
+  "label": "Mexico",
+  "metaTitle": "Orkanen en stormen in Mexico — de winderigste steden live",
+  "metaDesc": "Live windranglijst voor Mexico: welke steden de hardste wind krijgen, van de Pacifische orkaankust tot Yucatán en de Golf, elk uur bijgewerkt.",
+  "leadCity": "De hardste wind van Mexico staat nu bij {city}, {value} km/h. Weinig landen liggen tegelijk aan twee orkaanbekkens: de oostelijke Stille Oceaan is de drukste van de twee, en Yucatán kijkt over open warm water uit op de Atlantische Oceaan. {count} steden, gesorteerd op windsnelheid.",
+  "leadEmpty": "Baja California Sur, de kust van Guerrero en het schiereiland Yucatán liggen op drie verschillende aanvliegroutes, en een seizoen spaart zelden alle drie. Metingen rangschikken de Mexicaanse steden op windsnelheid zodra ze binnen zijn."
  },
  "storm-netherlands": {
   "title": "Storm in Nederland — Live wind en regen",

@@ -319,6 +319,22 @@
   "leadCity": "Ilgākais sausuma periods Austrālijā pašlaik ir {city} — {value} dienas kopš pēdējā lietus. Izkaltušajā iekšzemē un dienvidos šis tiešraides reitings uzskaita {count} vietas, kur visilgāk nav lijis, atjaunots ik stundu.",
   "leadEmpty": "Kur Austrālijā visilgāk nav lijis — iekšzemē vai dienvidos? Kad dati pienāks, šis tiešraides reitings sakārtos Alisspringsu, Adelaidi, Pērtu, Mildūru un citas pilsētas pēc dienu skaita kopš lietus."
  },
+ "dry-spell-brazil": {
+  "title": "Sausums Brazīlijā — Tiešraides Reitings",
+  "label": "Brazīlija",
+  "metaTitle": "Sausums Brazīlijā — garākā sērija bez lietus tiešraidē",
+  "metaDesc": "Brazīlijas sausuma reitings tiešraidē: kur visilgāk nav lijis, no ziemeļaustrumu pussausās sertanas līdz dienvidu līdzenumiem, atjaunināts katru stundu.",
+  "leadCity": "Garākā sausuma sērija Brazīlijā ir pilsētā {city} — jau {value} dienas kopš pēdējā īstā lietus. Ziemeļaustrumu sertana ar to sadzīvo: Francijas lieluma pussauss iekšzemes apgabals, kur lieti izpaliek pietiekami bieži, lai visa reģiona dzīve būtu veidota ap šo iespēju. {count} pilsētas pēc dienām bez lietus.",
+  "leadEmpty": "Ziemeļaustrumu sausums no 2012. līdz 2018. gadam ilga sešus gadus un iztukšoja ūdenskrātuves deviņos štatos. Tiklīdz pienāks mērījumi, šis reitings rādīs pašreizējo sēriju pilsētu pa pilsētai, skaitot dienas kopš pēdējā milimetra."
+ },
+ "dry-spell-mexico": {
+  "title": "Sausums Meksikā — Tiešraides Reitings",
+  "label": "Meksika",
+  "metaTitle": "Sausums Meksikā — garākā sērija bez lietus tiešraidē",
+  "metaDesc": "Meksikas sausuma reitings tiešraidē: kur visilgāk nav lijis, no Čiuauas tuksneša līdz centrālajam augstienei, atjaunināts katru stundu.",
+  "leadCity": "Garākā sausuma sērija Meksikā ir pilsētā {city} — {value} dienas kopš pēdējā īstā lietus. Uz ziemeļiem no Vēža tropika valsts ir tuksnesis, un sausā sezona tur velkas no novembra līdz pat jūnijam — jautājums nav, vai būs sauss, bet cik dziļi vasarā aizstiepsies gaidīšana. {count} pilsētas pēc dienām bez lietus.",
+  "leadEmpty": "Divas trešdaļas Meksikas ir sausas vai pussausas, un ūdenskrātuves, kas baro Monterreju un Bahio, piepilda tikai dažus mēnešus gara lietus sezona. Tiklīdz pienāks mērījumi, šis reitings skaitīs dienas kopš pēdējā milimetra katrā pilsētā."
+ },
  "dry-spell-spain": {
   "title": "Sausuma periods Spānijā — reitings tiešraidē",
   "label": "Spānija",
@@ -406,6 +422,14 @@
   "metaDesc": "Sajūtu temperatūras reitings Apvienotajiem Arābu Emirātiem tiešraidē: kur šķietamā temperatūra šobrīd ir visaugstākā, Persijas līča mitrumam pastiprinot karstumu, atjaunots ik stundu.",
   "leadCity": "Viskarstāk Apvienotajos Arābu Emirātos pašlaik sajūtas {city}, kur sajūtu temperatūra ir {value} °C. Persijas līča mitrajam gaisam pastiprinot tuksneša karstumu, šis tiešraides reitings uzskaita {count} vietas, kur sajūtas viskarstāk, atjaunots ik stundu.",
   "leadEmpty": "Kur AAE pašlaik sajūtas viskarstāk — piekrastē vai iekšzemē? Kad dati pienāks, šis tiešraides reitings sakārtos Dubaiju, Abudabī, Šārdžu, Elainu un citas pilsētas pēc sajūtu temperatūras."
+ },
+ "fire-brazil": {
+  "title": "Ugunsbīstamība Brazīlijā — Tiešraides Reitings",
+  "label": "Brazīlija",
+  "metaTitle": "Ugunsbīstamība Brazīlijā — kur risks ir lielākais tiešraidē",
+  "metaDesc": "Brazīlijas ugunsbīstamības reitings tiešraidē: kur karstums, sausums un vējš šobrīd saliekas lielākajā riskā, no Serradu līdz Amazones dienvidiem, atjaunināts katru stundu.",
+  "leadCity": "Lielākā ugunsbīstamība Brazīlijā šobrīd ir pilsētā {city} ar rādītāju {value}. Kritiskie mēneši ir augusts un septembris, kad Serradu jau nedēļām ir sauss un vējš pastiprinās — un tajā pašā logā deg izciršanas loks Amazones dienvidos. {count} pilsētas pēc ugunsbīstamības rādītāja.",
+  "leadEmpty": "Rādītājs savieno temperatūru, mitrumu, vēju un dienas kopš pēdējā lietus vienā skaitlī, jo neviens no šiem faktoriem viens pats ugunsgrēku sezonu neatver. Serradu, Pantanalas un Amazones dienvidu vērtības parādīsies, tiklīdz pienāks mērījumi."
  },
  "fire-weather-australia": {
   "title": "Ugunsbīstamība Austrālijā — reitings tiešraidē",
@@ -1415,6 +1439,14 @@
   "leadCity": "Neviena pilsēta Malaizijā pašlaik nav slapjāka par {city}, kur nowcast logā gaidāmi {value} mm. No Kelantanas piekrastes ziemeļaustrumu musona varā līdz Saravakas upju pilsētām šis tiešraides reitings sakārto valsts {count} lietainākās pilsētas, atjaunojot tās ik stundu.",
   "leadEmpty": "Kurā valsts pusē šobrīd līst — tengkujuh izmirkušajā austrumu piekrastē vai Dienvidķīnas jūras tālākajā krastā? Tiklīdz pienāks dati, šis reitings sakārtos Kuantanu, Kotabaru, Kučingu, Sandakanu un citas pilsētas pēc nokrišņu daudzuma."
  },
+ "heavy-rain-mexico": {
+  "title": "Stipras Lietusgāzes Meksikā — Tiešraides Reitings",
+  "label": "Meksika",
+  "metaTitle": "Stipras lietusgāzes Meksikā — lietainākās pilsētas tiešraidē",
+  "metaDesc": "Meksikas lietus reitings tiešraidē: kur nākamajās divās stundās sagaidāms visvairāk ūdens, no Meksikas līča piekrastes līdz Klusā okeāna nogāzēm zem vasaras musona, atjaunināts katru stundu.",
+  "leadCity": "Visstiprāk Meksikā šobrīd līst pār pilsētu {city} — {value} mm divu stundu laikā. Gandrīz viss valsts lietus nokrīt no jūnija līdz oktobrim un ārpus tā gandrīz nekas: lietus sezona tik saspiesta, ka viens negaiss vienā pēcpusdienā spēj izliet mēneša normu. {count} pilsētas, pārkārtotas katru stundu.",
+  "leadEmpty": "Sjerra Madre pārdala valsts lietu uz pusēm: līča puse noķer mitrumu no austrumiem, Klusā okeāna nogāze gaida musonu un tam sekojošās tropu sistēmas. Kad pienāks nowcast, reitings sakārtos Mehiko, Verakrusu, Viljaermosu, Akapulko un citas pēc milimetriem."
+ },
  "heavy-rain-mozambique": {
   "title": "Lietus Mozambikā — nowcast tiešraidē",
   "label": "Mozambika",
@@ -1839,6 +1871,14 @@
   "leadCity": "Sakārtotas pēc vēja ātruma, Beļģijas {count} pilsētas sākas ar {city} un {value} km/h. Vissmagākās brāzmas atnes cikloni, kas slīd lejup pa Ziemeļjūras dienvidiem; tālāk vējš skrien iekšzemē augšup pa Šeldu, un kailajā Augsto purvu plato tam nekas nestājas pretī. Ik stundu saraksts tiek veidots no jauna.",
   "leadEmpty": "Šis reitings gaida pirmos vēja mērījumus. Kad tie pienāks, Ostende, Brige, Gente un Brisele ieņems savas vietas pēc vēja ātruma, un atklātā Ziemeļjūras piekraste parasti būs priekšā aizvējā esošajai iekšzemei."
  },
+ "storm-brazil": {
+  "title": "Vētrains vējš Brazīlijā — Tiešraides Reitings",
+  "label": "Brazīlija",
+  "metaTitle": "Vētrains vējš Brazīlijā — vējainākās pilsētas tiešraidē",
+  "metaDesc": "Brazīlijas vēja reitings tiešraidē: kuras pilsētas saņem stiprāko vēju, kad pie krasta dzimst dienvidu cikloni, no Riugrandi du Sulas līdz Sanpaulu piekrastei, atjaunināts katru stundu.",
+  "leadCity": "Stiprākais vējš Brazīlijā šobrīd pūš pilsētā {city} — {value} km/h. Postošās sistēmas dzimst dienvidos, kur aukstais gaiss no Pampas sastopas ar siltajiem Atlantijas ūdeņiem: tieši šāds izkārtojums 2004. gadā deva Katarīnu, vienīgo Dienvidatlantijā jebkad reģistrēto viesuļvētru. {count} pilsētas, sakārtotas pēc vēja ātruma.",
+  "leadEmpty": "Amazonē stipri pūš reti, dienvidos gan. Santakatarina un Riugrandi du Sula saņem ārpustropu ciklonus, kas pie šī krasta veidojas katru ziemu. Tiklīdz pienāks mērījumi, reitings sakārtos Brazīlijas pilsētas pēc vēja ātruma."
+ },
  "storm-china": {
   "title": "Taifūni un vētras Ķīnā — tiešsaistes vēja reitings",
   "label": "Ķīna",
@@ -1942,6 +1982,14 @@
   "metaDesc": "Vēja reitings Japānai tiešraidē: vējainākās pilsētas, taifūniem un sezonālajām frontēm virzoties augšup pa arhipelāgu, atjaunots ik stundu.",
   "leadCity": "Vējainākā vieta Japānā pašlaik ir {city} ar {value} km/h. Taifūniem un sezonālajām frontēm virzoties augšup pa arhipelāgu, šis tiešraides reitings uzskaita valsts {count} vējainākās pilsētas, atjaunots ik stundu.",
   "leadEmpty": "Cik vētrains pašlaik ir Japānā — Okinavā un Kjūsjū vai Klusā okeāna piekrastē? Kad dati pienāks, šis tiešraides reitings sakārtos Nahu, Kagošimu, Tokiju, Osaku un citas pilsētas pēc vēja ātruma."
+ },
+ "storm-mexico": {
+  "title": "Viesuļvētras un Vētras Meksikā — Vēja Tiešraides Reitings",
+  "label": "Meksika",
+  "metaTitle": "Viesuļvētras un vētras Meksikā — vējainākās pilsētas tiešraidē",
+  "metaDesc": "Meksikas vēja reitings tiešraidē: kuras pilsētas saņem stiprāko vēju, no Klusā okeāna viesuļvētru piekrastes līdz Jukatanai un līcim, atjaunināts katru stundu.",
+  "leadCity": "Stiprākais vējš Meksikā pūš pilsētā {city} — {value} km/h. Retai valstij nākas būt pakļautai divām viesuļvētru baseiniem reizē: austrumu Klusais okeāns no tiem ir rosīgākais, bet Jukatana raugās uz Atlantiju pāri atklātam siltam ūdenim. {count} pilsētas, sakārtotas pēc vēja ātruma.",
+  "leadEmpty": "Dienvidu Lejaskalifornija, Gerrero piekraste un Jukatanas pussala atrodas uz trim dažādiem pievirzīšanās ceļiem, un sezona reti saudzē visus trīs. Mērījumi sakārtos Meksikas pilsētas pēc vēja ātruma, tiklīdz tie pienāks."
  },
  "storm-netherlands": {
   "title": "Vētras Nīderlandē — vējš un lietus tiešraidē",
