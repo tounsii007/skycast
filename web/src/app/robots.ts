@@ -78,6 +78,11 @@ const BLOCKED_SEO_CRAWLERS = [
   "SemrushBot",
   "MJ12bot",
   "DotBot",
+  // serpstatbot describes itself in its own UA as an "advanced backlink tracking bot", which puts
+  // it in this category by its operator's own description rather than by our inference. Only 4
+  // requests on 2026-08-23, but a backlink crawler that has found the site walks all of it sooner
+  // or later, and the whole point of this list is that the walk buys us nothing.
+  "serpstatbot",
 ];
 
 /**
