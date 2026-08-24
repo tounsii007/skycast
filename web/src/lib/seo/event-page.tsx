@@ -40,6 +40,7 @@ import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { OktoberfestView } from "@/components/seo/OktoberfestView";
 import { currentEdition, THERESIENWIESE, OKTOBERFEST_FACTS, BAVARIA_PLACES, type FestPlaceLink } from "@/lib/seo/oktoberfest";
 import { getFestWeather } from "@/lib/oktoberfest-server";
+import { dsVars } from "@/lib/seo/dataset-variables";
 
 const round = (n: number) => Math.round(n);
 const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
@@ -344,7 +345,7 @@ export async function EventPageBody({ slug, lang }: { slug: string; lang: PageLa
           name: interp(m.datasetTpl, { name }),
           description: interp(m.datasetDescTpl, { name, city: lCity, country: lCountry }),
           temporalCoverage: `${edition.start}/${edition.end}`,
-          variables: ["temperature_2m_max", "temperature_2m_min", "precipitation_sum", "wind_speed_10m_max", "cloud_cover_mean"],
+          variables: dsVars(lang, ["Daily maximum temperature (°C)", "Daily minimum temperature (°C)", "Daily precipitation (mm)", "Maximum wind speed (km/h)", "Cloud cover"]),
         }
       : undefined,
     faqs,
@@ -487,7 +488,7 @@ async function OktoberfestPage({ lang }: { lang: PageLang }) {
           name: interp(m.datasetTpl, { name }),
           description: interp(m.datasetDescTpl, { name, city: lCity, country: lCountry }),
           temporalCoverage: `${ed.start}/${ed.end}`,
-          variables: ["temperature_2m_max", "temperature_2m_min", "precipitation_sum", "wind_speed_10m_max", "cloud_cover_mean"],
+          variables: dsVars(lang, ["Daily maximum temperature (°C)", "Daily minimum temperature (°C)", "Daily precipitation (mm)", "Maximum wind speed (km/h)", "Cloud cover"]),
         }
       : undefined,
     faqs,
