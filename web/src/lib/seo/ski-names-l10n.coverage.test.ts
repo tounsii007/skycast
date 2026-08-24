@@ -38,12 +38,19 @@ describe("ski-names-l10n coverage", () => {
     // Oukaïmeden and The Cedars already carry a natively reviewed Arabic spelling in the MENA
     // table. This table sits ABOVE localizedCity() in the fallback chain, so a divergent value
     // would make one place read two different ways depending on which view rendered it.
+    //
+    // EXCEPT when localizedCity's answer still contains Latin letters. That is not a curated
+    // spelling, it is the base-strip composing one: "Banff (Sunshine)" finds "Banff",
+    // translates it, and re-appends the English qualifier verbatim — 班夫 (Sunshine).
+    // Overriding those half-localized strings is the whole point of keying this table by the
+    // full name, so they must not count as something to agree with.
+    const isCurated = (v: string) => !/[A-Za-z]/.test(v);
     for (const r of SKI) {
       const slug = curatedSlug(r.name);
       for (const lang of NON_LATIN) {
         const city = localizedCity(r.name, lang);
         const mine = SKI_RESORT_NAMES[slug]?.[lang];
-        if (city !== r.name && mine) expect(mine, `${slug} [${lang}]`).toBe(city);
+        if (city !== r.name && mine && isCurated(city)) expect(mine, `${slug} [${lang}]`).toBe(city);
       }
     }
   });
