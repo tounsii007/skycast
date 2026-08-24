@@ -6,6 +6,7 @@ import type { City } from "@/lib/world-cities";
 import type { ClimateProjection } from "@/lib/climate-change-projection";
 import { warmingCategory, heatClassKey, type SubSeg } from "@/lib/seo/climate-change";
 import { fmt, type ClimateChangeDict } from "@/lib/seo/climate-change-i18n";
+import { dsVars } from "@/lib/seo/dataset-variables";
 
 /** Signed number with the app's typographic minus (language-independent latn digits). */
 export const signed = (v: number, digits = 1): string => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(digits)}`;
@@ -67,7 +68,7 @@ export function buildContent(seg: SubSeg, city: City, country: string, proj: Cli
       return {
         h1: fmt(d.future.h1, v), lead: fmt(d.future.lead, v), context: fmt(pickContext(d.future.context, city, seg), v),
         faqs: d.future.faq.map((f) => ({ q: fmt(f.q, v), a: fmt(f.a, v) })),
-        variables: ["Mean temperature change (°C)", "Hot days per year", "Tropical nights per year", "Annual precipitation change (%)"],
+        variables: dsVars(lang, ["Annual mean temperature change (°C)", "Hot days (≥30°C)", "Tropical nights (≥20°C)", "Annual precipitation change (%)"]),
       };
     }
     case "temperature-change": {
@@ -85,7 +86,7 @@ export function buildContent(seg: SubSeg, city: City, country: string, proj: Cli
       return {
         h1: fmt(d.temperature.h1, v), lead: fmt(d.temperature.lead, v), context: fmt(pickContext(d.temperature.context, city, seg), v),
         faqs: d.temperature.faq.map((f) => ({ q: fmt(f.q, v), a: fmt(f.a, v) })),
-        variables: ["Annual mean temperature change (°C)", "Seasonal temperature change (°C)"],
+        variables: dsVars(lang, ["Annual mean temperature change (°C)", "Seasonal temperature change (°C)"]),
       };
     }
     case "heat-risk": {
@@ -102,7 +103,7 @@ export function buildContent(seg: SubSeg, city: City, country: string, proj: Cli
       return {
         h1: fmt(d.heatRisk.h1, v), lead: fmt(d.heatRisk.lead, v), context: fmt(pickContext(d.heatRisk.context, city, seg), v),
         faqs: d.heatRisk.faq.map((f) => ({ q: fmt(f.q, v), a: fmt(f.a, v) })),
-        variables: ["Hot days per year", "Tropical nights per year", "Cooling degree-days change (%)"],
+        variables: dsVars(lang, ["Hot days (≥30°C)", "Tropical nights (≥20°C)", "Cooling degree-days change (%)"]),
       };
     }
     case "rainfall-change": {
@@ -118,7 +119,7 @@ export function buildContent(seg: SubSeg, city: City, country: string, proj: Cli
       return {
         h1: fmt(d.rainfall.h1, v), lead: fmt(d.rainfall.lead, v), context: fmt(pickContext(d.rainfall.context, city, seg), v),
         faqs: d.rainfall.faq.map((f) => ({ q: fmt(f.q, v), a: fmt(f.a, v) })),
-        variables: ["Annual precipitation change (%)", "Seasonal precipitation change (%)", "Heavy-rain days per year", "Wettest-day precipitation (mm)"],
+        variables: dsVars(lang, ["Annual precipitation change (%)", "Seasonal precipitation change (%)", "Heavy-rain days (≥20mm)", "Wettest-day precipitation (mm)"]),
       };
     }
   }
