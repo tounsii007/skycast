@@ -32,6 +32,7 @@ import { METRIC_CFG, type NewsMetric } from "@/lib/seo/news-metrics";
 import { NewsRanking } from "@/app/(en)/weather-news/[slug]/NewsRanking";
 import { NewsHeader } from "@/app/(en)/weather-news/[slug]/NewsHeader";
 import { NewsDistribution } from "@/components/seo/NewsDistribution";
+import { NewsScene } from "@/components/seo/NewsScene";
 import { ALPS_RESORTS } from "@/lib/seo/news-city-pools";
 import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
 import { AdInArticle } from "@/components/ads";
@@ -379,6 +380,11 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
   // National data topic → its descriptor (fetch source + metric); Bundesland → wind|heat; else hub.
   const def = !bl && slug !== "weather" ? NEWS_DEFS[slug as Exclude<NewsTopic, "weather">] : null;
   const metric: NewsMetric | undefined = bl ? BUNDESLAND_METRIC[bl.kind] : def?.metric;
+  // Which country's geometry the hero scene is built from. A whole-country or regional topic names
+  // its own; the Europe-wide topics have no single one, so their pool's anchor stands in — Germany
+  // for the German and Alpine pools, and for "europe" the continent's population centre of gravity,
+  // which is close enough to Germany that the same anchor is honest.
+  const sceneCountry = bl ? bundeslandCountry(bl) : "DE";
   const title = bl ? bundeslandCopy(bl, lang).metaTitle : p(`${TOPIC_KEY[slug as NewsTopic]}.metaTitle`);
   const ogLabel = bl ? bundeslandCopy(bl, lang).label : p("news.weather.label");
 
@@ -445,13 +451,21 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
         <span className="text-ink-soft">{p("news.crumb")}</span>
       </nav>
 
-      <NewsHeader
-        topic={slug}
-        lang={heroLang}
-        lead={ranked[0] ? { city: ranked[0].name, value: ranked[0].value, count: ranked.length } : {}}
-        metric={metric}
-        generatedAt={ranked.length ? Date.parse(nowIso) : undefined}
-      />
+      {/* The hero sits on its own scene: the palette says what is ranked, the geometry where. Both
+          are derived on the server from (metric, country), so the page a crawler reads is the page
+          a reader sees, and two topics of the same country never look alike. */}
+      <div className="relative isolate overflow-hidden rounded-3xl px-4 py-5 sm:px-6 sm:py-7">
+        <NewsScene metric={metric} cc={sceneCountry} />
+        <div className="relative">
+          <NewsHeader
+            topic={slug}
+            lang={heroLang}
+            lead={ranked[0] ? { city: ranked[0].name, value: ranked[0].value, count: ranked.length } : {}}
+            metric={metric}
+            generatedAt={ranked.length ? Date.parse(nowIso) : undefined}
+          />
+        </div>
+      </div>
 
       {metric && ranked.length >= 3 && (
         <NewsDistribution

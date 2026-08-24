@@ -685,8 +685,28 @@ body {
   .card-interactive:hover .card-edge-spotlight { opacity: 1; }
 }
 
+/* /weather-news hero scene (NewsScene.tsx). The palette and motif come from the metric, the
+   geometry from the country — see news-scene.ts. Four motions cover twelve motifs: settle, drift
+   across, breathe, rise. Each element carries its own duration and a NEGATIVE delay, so the frame
+   is already mid-motion on first paint instead of starting from a synchronised standstill.
+   Collapsed entirely by the prefers-reduced-motion block below — the wash and the motif stay, they
+   simply stop moving, which keeps the per-topic identity intact for readers who opt out. */
+.news-scene { mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); }
+.news-scene .ns-fall > * { animation: ns-fall linear infinite; }
+.news-scene .ns-blow > * { animation: ns-blow ease-in-out infinite alternate; }
+.news-scene .ns-pulse > * { animation: ns-pulse ease-in-out infinite alternate; }
+.news-scene .ns-rise > * { animation: ns-rise ease-out infinite; }
+@keyframes ns-fall { from { transform: translateY(-14%); } to { transform: translateY(114%); } }
+@keyframes ns-blow { from { transform: translateX(-5%); } to { transform: translateX(5%); } }
+@keyframes ns-pulse { from { opacity: 0.35; } to { opacity: 1; } }
+@keyframes ns-rise { from { transform: translateY(20%); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(-90%); opacity: 0; } }
+
 /* Reduced motion: no orbit, no breath — just a crisp static tinted ring. */
 @media (prefers-reduced-motion: reduce) {
+  .news-scene .ns-fall > *,
+  .news-scene .ns-blow > *,
+  .news-scene .ns-pulse > *,
+  .news-scene .ns-rise > * { animation: none !important; opacity: 0.5; }
   .card-edge-spinner { animation: none !important; }
   .card-edge-breathe { animation: none !important; opacity: 0.62; }
   .card-edge-aurora .card-edge-spinner {

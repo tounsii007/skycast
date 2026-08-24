@@ -3,6 +3,7 @@
 import { useLocale } from "@/lib/i18n";
 import { bundeslandCopy, getBundeslandTopic } from "@/lib/seo/bundesland-news";
 import { METRIC_CFG, type NewsMetric } from "@/lib/seo/news-metrics";
+import { METRIC_ACCENT } from "@/lib/seo/news-scene";
 import { NewsFreshness } from "@/components/seo/NewsFreshness";
 
 export type NewsTopic =
@@ -226,15 +227,25 @@ export function NewsHeader({ topic, lead, lang, metric, generatedAt }: {
   // the lead directly above it already say what is being ranked, so a label would only repeat them.
   const cfg = metric ? METRIC_CFG[metric] : null;
   const showLeader = cfg && lead.city != null && lead.value != null;
+  // The metric's signature colour, the same one the scene behind this header is washed in. Carried
+  // down as a CSS variable so the rule under the heading and the leader pill's edge pick it up
+  // without either of them having to know which metric they are on.
+  const accent = metric ? METRIC_ACCENT[metric] : "var(--color-brand)";
   return (
-    <header>
+    <header style={{ ["--news-accent" as string]: accent }}>
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{entry.title}</h1>
         {generatedAt != null && <NewsFreshness ts={generatedAt} className="mt-1 shrink-0" />}
       </div>
-      <p className="mt-2 text-sm text-ink-soft">{entry.lead(lead)}</p>
+      {/* A short rule in the metric's colour. It is the smallest mark that ties the heading to the
+          scene behind it, and it is the one piece of chrome that differs on every topic. */}
+      <span aria-hidden className="mt-2.5 block h-[3px] w-14 rounded-full" style={{ background: "linear-gradient(90deg, var(--news-accent), transparent)" }} />
+      <p className="mt-2.5 text-sm text-ink-soft">{entry.lead(lead)}</p>
       {showLeader && (
-        <p className="mt-3 inline-flex items-baseline gap-2.5 rounded-2xl glass px-4 py-2">
+        <p
+          className="mt-3.5 inline-flex items-baseline gap-2.5 rounded-2xl glass px-4 py-2"
+          style={{ boxShadow: "inset 0 0 0 1px color-mix(in srgb, var(--news-accent) 34%, transparent)" }}
+        >
           <span className="text-sm font-medium text-ink">{lead.city}</span>
           <span className="tnum text-xl font-semibold leading-none" style={{ color: cfg.color(lead.value!) }}>
             {cfg.fmt(lead.value!)}
