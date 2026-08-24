@@ -1298,7 +1298,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "wind": "風",
   },
   "ko": {
-    "blurbLead": "{name} 지역은 {blurb}로 유명합니다.",
+    "blurbLead": "{name} 지역이 유명한 이유는 {blurb}입니다.",
     "season": "{name}의 스키 시즌은 보통 {from}부터 {to}까지입니다.",
     "altAllSnow": "설선이 베이스보다 낮음: 전 구간 눈",
     "altBare": "노출",

@@ -3043,7 +3043,7 @@ registerPhrases({
     "a.weekDay": "{day}: {cond}, {min}~{max}(강수 {prob}%)",
     "a.swimYes": "{place}에서는 수영하기 좋습니다. {temp}에 잔잔합니다.",
     "a.swimNo": "지금 {place}에서 수영하기에는 별로입니다({temp}).",
-    "a.greeting": "안녕하세요! {place}를 위한 WEATHERVIO 날씨 코파일럿입니다. 비, 옷차림, 등산, 공기질, 자외선 지수 등 무엇이든 물어보세요.",
+    "a.greeting": "안녕하세요! {place} 지역을 위한 WEATHERVIO 날씨 코파일럿입니다. 비, 옷차림, 등산, 공기질, 자외선 지수 등 무엇이든 물어보세요.",
     "a.fallback": "잘 이해하지 못했어요. {place}의 날씨에 대해 답해 드립니다. 비, 옷차림, 등산, 공기질, 자외선 지수를 물어보세요. 다른 곳이 궁금하면 상단에서 검색하세요.",
     "r.cloth.heavy.t": "두꺼운 겨울옷", "r.cloth.heavy.d": "보온 코트와 모자, 장갑을: 매우 춥습니다.",
     "r.cloth.jacket.t": "따뜻한 재킷", "r.cloth.jacket.d": "제대로 된 코트나 겹쳐 입은 플리스면 편안합니다.",

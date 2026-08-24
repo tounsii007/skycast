@@ -187,7 +187,7 @@ export const LOC_CJK: Record<string, Record<string, string>> = {
     moreForPollen: "꽃가루 예보",
     faqQ1: "{city}의 대기질이 개선되었나요?",
     faqQ2: "{city}에서 가장 오염된 달은 언제인가요?",
-    faqQ3: "{city}는 WHO 대기질 권고치와 비교하면 어떤가요?",
+    faqQ3: "{city} 지역은 WHO 대기질 권고치와 비교하면 어떤가요?",
   },
   vi: {
     metaTitle: "Lịch sử chất lượng không khí {city} — Xu hướng, mùa & PM2.5",

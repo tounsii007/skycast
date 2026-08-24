@@ -387,7 +387,7 @@ export const NEWS_EXTRA_LOCALES: Partial<Record<PageLang, Record<string, string>
     "news.cold.metaTitle": "유럽 한파: 실시간 기온",
     "news.cold.metaDesc": "유럽을 덮친 현재의 추위를 추적합니다. 지금 가장 추운 도시를 실시간으로, 매시간 업데이트합니다.",
     "news.cold.label": "유럽 한파",
-    "news.cold.lead": "지금 유럽에서 가장 추운 대도시는 {city}로, 기온은 {value} °C입니다. {count}개 유럽 도시를 대상으로 한 실시간 추위 순위를 매시간 업데이트해 전해 드립니다.",
+    "news.cold.lead": "지금 유럽에서 가장 추운 대도시는 {city}, 기온은 {value} °C입니다. {count}개 유럽 도시를 대상으로 한 실시간 추위 순위를 매시간 업데이트해 전해 드립니다.",
     "news.dist.title": "실시간 분포",
     "news.dist.caption": "추적 중인 {count}개 도시가 지금 척도상 어디에 있는지: 선두 도시를 강조 표시했습니다.",
     "news.heat.explainTitle": "폭염이란 무엇인가요?",

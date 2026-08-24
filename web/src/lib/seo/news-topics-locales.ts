@@ -646,11 +646,11 @@ export const NEWS_TOPICS_LOCALES: Partial<Record<PageLang, Record<string, string
     "news.heat.metaTitle": `유럽 폭염: 실시간 기온`,
     "news.heat.metaDesc": `유럽 전역의 현재 더위를 추적: 지금 가장 더운 도시를 매시간 실시간으로 업데이트합니다.`,
     "news.heat.label": `유럽 폭염`,
-    "news.heat.lead": `지금 유럽 주요 도시 중 가장 더운 곳은 {city}로 {value} °C입니다. 유럽 {count}개 도시의 실시간 더위 순위를 매시간 업데이트해 전해 드립니다.`,
+    "news.heat.lead": `지금 유럽 주요 도시 중 가장 더운 곳은 {city}, {value} °C입니다. 유럽 {count}개 도시의 실시간 더위 순위를 매시간 업데이트해 전해 드립니다.`,
     "news.storm.metaTitle": `독일 폭풍: 실시간 바람과 비`,
     "news.storm.metaDesc": `독일 전역의 궂은 날씨를 추적: 지금 바람이 가장 강하고 비가 가장 많은 도시를 매시간 실시간으로 업데이트합니다.`,
     "news.storm.label": `독일 폭풍`,
-    "news.storm.lead": `지금 독일에서 바람이 가장 강한 도시는 {city}로 {value} km/h입니다. 독일 {count}개 도시의 실시간 바람·비 순위를 매시간 업데이트해 전해 드립니다.`,
+    "news.storm.lead": `지금 독일에서 바람이 가장 강한 도시는 {city}, {value} km/h입니다. 독일 {count}개 도시의 실시간 바람·비 순위를 매시간 업데이트해 전해 드립니다.`,
   },
   vi: {
     "news.crumbHome": `Trang chủ`,

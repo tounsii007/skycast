@@ -1052,7 +1052,7 @@ export const POLLEN_PROD_L10N: Partial<Record<PageLang, Record<PollenProdKey, st
     lvlMod: "보통",
     lvlPoor: "나쁨",
     q4: "오늘 {city}의 공기 중에는 어떤 꽃가루가 있나요?",
-    a4: "오늘 {city}의 공기 중 꽃가루는 주로 {types}입니다. 가장 강한 것은 {type}로 {count}개/m³({risk})입니다.",
+    a4: "오늘 {city}의 공기 중 꽃가루는 주로 {types}입니다. 가장 강한 것은 {type}, {count}개/m³({risk})입니다.",
     a4None: "현재 {city}의 공기 중에는 유의미한 꽃가루가 없습니다. 알레르기가 있는 분들에게 좋은 날입니다.",
     q5: "앞으로 며칠간 {city}의 꽃가루는 어떻게 변할까요?",
     a5: "앞으로 며칠간 {city}의 꽃가루 전망: {list}.",

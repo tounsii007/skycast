@@ -1333,7 +1333,7 @@ export const FAQ_CITY_LOCALES: Partial<Record<PageLang, Record<string, string>>>
     "aUvLow": ` 이 수준에서는 자외선 차단이 필수는 아닙니다.`,
     "aUvPeak": ` 정오 무렵 최고 약 {uvmax}에 이릅니다.`,
     "qSun": `{city}의 일출과 일몰 시각은 언제인가요?`,
-    "aSun": `오늘 {city}의 일출은 {sunrise}, 일몰은 {sunset}이며, 낮 길이는 {dh}시간 {dm}분입니다.`,
+    "aSun": `오늘 {city}의 일출은 {sunrise}, 일몰은 {sunset}, 낮 길이는 {dh}시간 {dm}분입니다.`,
     "qAccuracy": `{city}의 날씨 예보는 얼마나 정확한가요?`,
     "aAccuracy": `Weathervio는 세계 유수의 글로벌 모델(Open-Meteo / ECMWF & GFS)을 결합합니다. {city}의 예보는 향후 1–3일간 매우 신뢰할 수 있고, 약 7일까지는 믿을 만하며, 그 이후로는 참고용입니다. 예보 기간이 길어질수록 정확도는 자연히 낮아집니다.`,
   },
