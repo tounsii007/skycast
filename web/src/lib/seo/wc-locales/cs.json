@@ -1111,6 +1111,14 @@
   "leadCity": "{value} °C ve městě {city} — vyšší teplota se v tuto hodinu nikde v Súdánu neměří. Nejtvrdší vedro se hromadí nad Núbijskou pouští a pláněmi Butány v týdnech předtím, než deště postoupí na sever, zatímco pobřeží Rudého moře vyměňuje suché horko za těžkou vlhkost. Žebříček zahrnuje {count} měst a obnovuje se každou hodinu.",
   "leadEmpty": "Bude dnes pouštní sever teplejší než východní pláně? Tabulka se naplní, jakmile dorazí pozorování, a seřadí Dongolu, Atbaru, Kassalu, Wad Madani a Al-Ubajjid podle teploty."
  },
+ "heatwave-sweden": {
+  "title": "Vlna veder ve Švédsku — teploty živě",
+  "label": "Švédsko",
+  "metaTitle": "Vlna veder ve Švédsku — nejteplejší místa živě",
+  "metaDesc": "Živý žebříček veder pro Švédsko: nejteplejší místa od rovin Skåne po údolí Mälaren — a jak daleko na sever vedro sahá, aktualizováno každou hodinu.",
+  "leadCity": "Nejteplejším místem Švédska je právě teď {city} s {value} °C. Švédské vedro je věcí dlouhého světla: na téhle šířce dá vrcholné léto Stockholmu přes osmnáct hodin slunce a krátké noci teplo nikdy úplně nevrátí. {count} míst podle teploty, obnovováno každou hodinu.",
+  "leadEmpty": "Léto 2018 protlačilo 30 °C za polární kruh a zapálilo lesy — švédské vedro už dávno není jen jižní záležitost. Jakmile dorazí naměřené hodnoty, žebříček seřadí Malmö, Växjö, Stockholm, Uppsalu a místa o pořádný kus severněji."
+ },
  "heatwave-switzerland": {
   "title": "Vlna veder ve Švýcarsku — teploty živě",
   "label": "Švýcarsko",
@@ -1422,6 +1430,14 @@
   "metaDesc": "Živý nowcast srážek pro Srí Lanku pro všechny, kdo sledují, zda to horší schytává vlhká zóna, nebo východní nížiny; pořadí se mění každou hodinu.",
   "leadCity": "{city} schytává právě teď nejvydatnější déšť na Srí Lance — v nejbližších dvou hodinách se tam čeká {value} mm. Oblačnost může být opřená o kopce vlhké zóny za Ratnapurou, nebo přijíždět se severovýchodním monzunem na pobřeží u Batticaloy; tak či tak {count} nejdeštivějších měst ostrova mění pořadí s každým hodinovým nowcastem.",
   "leadEmpty": "Padá déšť na ostrově nejsilněji na jihozápadní vlhké zóně, nebo nad východními pláněmi? Žebříček se naplní s prvním nowcastem: Kolombo, Ratnapura, Galle, Kalutara a Matara, od nejdeštivějšího města."
+ },
+ "heavy-rain-sweden": {
+  "title": "Přívalový déšť ve Švédsku — živý žebříček",
+  "label": "Švédsko",
+  "metaTitle": "Přívalový déšť ve Švédsku — nejmokřejší místa živě",
+  "metaDesc": "Živý žebříček srážek pro Švédsko: kde nejbližší dvě hodiny přinesou nejvíc deště, od stojící letní bouřky ve vnitrozemí po atlantské fronty na západním pobřeží, aktualizováno každou hodinu.",
+  "leadCity": "Krátkodobá předpověď klade nejsilnější déšť Švédska na {city}: {value} mm během dvou hodin. Nejhorší švédský déšť není ten frontální, co promáčí západní pobřeží celý den — je to letní bouřka, která se přestane hýbat nad jediným místem, jak zažilo Gävle v srpnu 2021 s více než 160 mm za noc. {count} míst, přeskupovaných každou hodinu.",
+  "leadEmpty": "Stojící bouřka dokáže vylít na jedno švédské město měsíční srážky, zatímco sousední zůstane suché — proto se tu řadí město po městě, a ne po krajích. Čísla přijdou spolu s předpovědí."
  },
  "heavy-rain-taiwan": {
   "title": "Přívalové deště na Tchaj-wanu — živý přehled",
@@ -1919,6 +1935,14 @@
   "leadCity": "Největrnějším místem ve Španělsku je právě teď {city} s {value} km/h. Od atlantického severozápadu po větrný Gibraltarský průliv tento živý žebříček uvádí {count} největrnějších měst země, aktualizováno každou hodinu.",
   "leadEmpty": "Jak bouřlivo je právě teď ve Španělsku — v Galicii, nebo v Gibraltarském průlivu? Jakmile dorazí měření, tento živý žebříček seřadí města jako A Coruña, Bilbao, Tarifa či Barcelona podle rychlosti větru."
  },
+ "storm-sweden": {
+  "title": "Vichřice ve Švédsku — živý žebříček větru",
+  "label": "Švédsko",
+  "metaTitle": "Vichřice ve Švédsku — největrnější místa živě",
+  "metaDesc": "Živý žebříček větru pro Švédsko: kde fouká nejsilněji, když přicházejí atlantské tlakové níže, od pobřeží Skåne po Botnický záliv, aktualizováno každou hodinu.",
+  "leadCity": "{city} dostává právě teď nejsilnější vítr ve Švédsku, {value} km/h. Švédské vichřice, které napáchají škodu, přicházejí z jihozápadu a k lesnímu pásu dorazí dřív než kamkoli jinam — Gudrun položila za jedinou lednovou noc roku 2005 zhruba 75 milionů kubíků dřeva. {count} míst, seřazených podle rychlosti větru.",
+  "leadEmpty": "Otevřené západní pobřeží kolem Göteborgu dává obvykle nejvyšší čísla, ale za jihozápadní vítr platí lesy Smålandu. Jakmile přijdou naměřené hodnoty, žebříček seřadí švédská místa podle rychlosti větru."
+ },
  "storm-uk": {
   "title": "Bouře ve Spojeném království — vítr a déšť živě",
   "label": "Spojené království",
@@ -2054,5 +2078,13 @@
   "metaDesc": "Živý žebříček pocitové teploty pro Rusko: kde je právě teď nejchladněji po započtení větru, od Sibiře po Ural, aktualizováno každou hodinu.",
   "leadCity": "Nejchladněji je právě teď v Rusku ve městě {city}, s pocitovou teplotou {value} °C. Od sibiřského vnitrozemí po Ural tento živý žebříček uvádí {count} míst, kde je nejchladněji, aktualizováno každou hodinu.",
   "leadEmpty": "Kde je v Rusku právě teď nejchladněji — na Sibiři, nebo na Uralu? Jakmile dorazí měření, tento živý žebříček seřadí města jako Jakutsk, Novosibirsk, Omsk či Čeljabinsk podle pocitové teploty."
+ },
+ "wind-chill-sweden": {
+  "title": "Pocitová teplota ve Švédsku — živý žebříček",
+  "label": "Švédsko",
+  "metaTitle": "Pocitová teplota ve Švédsku — nejnižší hodnoty živě",
+  "metaDesc": "Živý žebříček ochlazení větrem pro Švédsko: kde je nejchladněji, jakmile se započítá vítr, z vnitrozemí Norrlandu po otevřené pobřeží Botnického zálivu, aktualizováno každou hodinu.",
+  "leadCity": "Nejhůř je právě teď ve Švédsku v {city} — {value} °C se započítaným větrem. Nízká čísla dodá vnitrozemí Norrlandu, ale je to otevřené pobřeží Botnického zálivu, co promění jen chladný den v den, ve kterém se nedá stát na místě. {count} míst podle pocitové teploty.",
+  "leadEmpty": "Švédská zima má dvě zcela odlišné tváře: suchý, bezvětrný a velmi hluboký mráz vnitrozemí a vítr z Botnického zálivu, kvůli kterému mírnější hodnota působí mnohem hůř. Tenhle žebříček měří to druhé, jakmile vítr a teplota dorazí spolu."
  }
 }

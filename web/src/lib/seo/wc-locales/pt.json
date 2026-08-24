@@ -1111,6 +1111,14 @@
   "leadCity": "{value} °C em {city} — não há temperatura mais alta em todo o Sudão a esta hora. O calor mais castigador junta-se sobre o deserto da Núbia e as planícies do Butana nas semanas anteriores à subida das chuvas para norte, enquanto a costa do mar Vermelho troca o calor seco por muita humidade. O ranking cobre {count} cidades e atualiza-se de hora a hora.",
   "leadEmpty": "O norte desértico está hoje mais quente do que as planícies do leste? A tabela preenche-se mal cheguem as observações, colocando Dongola, Atbara, Kassala, Wad Madani e El Obeid por ordem de temperatura."
  },
+ "heatwave-sweden": {
+  "title": "Onda de calor na Suécia — temperaturas em direto",
+  "label": "Suécia",
+  "metaTitle": "Onda de calor na Suécia — as localidades mais quentes em direto",
+  "metaDesc": "Ranking do calor em direto para a Suécia: as localidades mais quentes das planícies da Escânia ao vale do Mälaren, e até onde o calor sobe para norte, atualizado a cada hora.",
+  "leadCity": "A localidade mais quente da Suécia neste momento é {city}, com {value} °C. O calor sueco é uma questão de luz longa: nesta latitude o pino do verão dá a Estocolmo mais de dezoito horas de sol, e as noites curtas nunca devolvem por completo o calor. {count} localidades por temperatura, atualizadas a cada hora.",
+  "leadEmpty": "O verão de 2018 empurrou os 30 °C para lá do círculo polar e pôs as florestas a arder: há muito que o calor sueco deixou de ser um assunto do sul. Assim que houver leituras, o ranking ordena Malmö, Växjö, Estocolmo, Uppsala e localidades bem mais a norte."
+ },
  "heatwave-switzerland": {
   "title": "Onda de calor na Suíça — Temperaturas em direto",
   "label": "Suíça",
@@ -1422,6 +1430,14 @@
   "metaDesc": "Previsão imediata de chuva no Sri Lanka, para quem quer saber se é a zona húmida ou as terras baixas do leste que estão a levar a maior molha, reordenada a cada hora.",
   "leadCity": "{city} está a apanhar a chuva mais forte do Sri Lanka neste momento — {value} mm previstos ali para as próximas horas. As nuvens tanto podem estar encostadas às colinas da zona húmida atrás de Ratnapura como a chegar com a monção de nordeste à costa de Batticaloa; de qualquer forma, as {count} cidades mais chuvosas da ilha trocam de ordem a cada previsão horária.",
   "leadEmpty": "A chuva da ilha está a cair com mais força na zona húmida do sudoeste ou nas planícies do leste? O ranking preenche-se com a primeira previsão imediata: Colombo, Ratnapura, Galle, Kalutara e Matara, a mais chuvosa em primeiro."
+ },
+ "heavy-rain-sweden": {
+  "title": "Chuva forte na Suécia — ranking em direto",
+  "label": "Suécia",
+  "metaTitle": "Chuva forte na Suécia — as localidades mais chuvosas em direto",
+  "metaDesc": "Ranking da chuva em direto para a Suécia: onde as próximas duas horas trazem mais água, da trovoada de verão parada no interior às frentes atlânticas da costa oeste, atualizado a cada hora.",
+  "leadCity": "O nowcast pousa a chuva mais forte da Suécia sobre {city}: {value} mm em duas horas. A pior chuva sueca não é a frontal que encharca a costa oeste durante um dia inteiro — é a trovoada de verão que deixa de andar por cima de uma só localidade, como Gävle viveu em agosto de 2021 com mais de 160 mm numa noite. {count} localidades, reordenadas a cada hora.",
+  "leadEmpty": "Uma trovoada parada pode despejar a chuva de um mês sobre uma localidade sueca enquanto a vizinha fica seca — daí ordenar-se aqui localidade a localidade e não por província. Os números chegam assim que chegar o nowcast."
  },
  "heavy-rain-taiwan": {
   "title": "Chuvadas em Taiwan — Monitor de chuva em direto",
@@ -1919,6 +1935,14 @@
   "leadCity": "O lugar mais ventoso de Espanha neste momento é {city}, com {value} km/h. Do noroeste atlântico ao corredor de vento do estreito de Gibraltar, este ranking em direto reúne as {count} cidades mais ventosas do país, atualizado de hora a hora.",
   "leadEmpty": "Quão tempestuoso está Espanha agora — na Galiza ou no estreito de Gibraltar? Assim que chegarem os dados, este ranking em direto ordena Corunha, Bilbau, Tarifa, Barcelona e outras por velocidade do vento."
  },
+ "storm-sweden": {
+  "title": "Tempestade na Suécia — ranking do vento em direto",
+  "label": "Suécia",
+  "metaTitle": "Tempestade na Suécia — as localidades mais ventosas em direto",
+  "metaDesc": "Ranking do vento em direto para a Suécia: onde sopra mais forte quando entram as depressões atlânticas, da costa da Escânia ao golfo de Bótnia, atualizado a cada hora.",
+  "leadCity": "É {city} que está a apanhar o vento mais forte da Suécia, {value} km/h. As tempestades suecas que fazem estragos vêm de sudoeste e chegam ao cinturão florestal antes de tudo o resto: a Gudrun deitou abaixo cerca de 75 milhões de metros cúbicos de madeira numa única noite de janeiro de 2005. {count} localidades, ordenadas por velocidade do vento.",
+  "leadEmpty": "A costa oeste exposta em redor de Gotemburgo costuma dar os números mais altos, mas quem paga um sudoeste são as florestas da Småland. Assim que houver leituras, este ranking ordena as localidades suecas por velocidade do vento."
+ },
  "storm-uk": {
   "title": "Tempestades no Reino Unido — Vento e chuva em direto",
   "label": "Reino Unido",
@@ -2054,5 +2078,13 @@
   "metaDesc": "Ranking da sensação térmica em direto na Rússia: onde faz mais frio neste momento, já contando com o vento, da Sibéria aos Urais, atualizado de hora a hora.",
   "leadCity": "Neste momento, o maior frio na Rússia sente-se em {city}, com uma sensação térmica de {value} °C. Do interior siberiano aos Urais, este ranking em direto reúne os {count} lugares onde faz mais frio, atualizado de hora a hora.",
   "leadEmpty": "Onde faz mais frio na Rússia agora — na Sibéria ou nos Urais? Assim que chegarem os dados, este ranking em direto ordena Iakutsk, Novosibirsk, Omsk, Cheliabinsk e outras por sensação térmica."
+ },
+ "wind-chill-sweden": {
+  "title": "Sensação térmica na Suécia — ranking em direto",
+  "label": "Suécia",
+  "metaTitle": "Sensação térmica na Suécia — os valores mais frios em direto",
+  "metaDesc": "Ranking do arrefecimento pelo vento em direto para a Suécia: onde está mais frio depois de contar o vento, do interior da Norrlândia à costa aberta do golfo de Bótnia, atualizado a cada hora.",
+  "leadCity": "O sítio onde pior se está agora na Suécia é {city}: {value} °C com o vento contado. Os números baixos vêm do interior da Norrlândia, mas é a costa aberta do golfo de Bótnia que transforma um dia meramente frio num em que não se pode ficar parado. {count} localidades por sensação térmica.",
+  "leadEmpty": "O inverno sueco tem duas caras muito diferentes: o frio seco, parado e fundíssimo do interior, e o vento do golfo de Bótnia que faz uma leitura mais branda parecer bem pior. Este ranking mede a segunda, assim que vento e temperatura chegarem juntos."
  }
 }

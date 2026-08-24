@@ -1111,6 +1111,14 @@
   "leadCity": "{value} °C w mieście {city} — nigdzie w Sudanie nie jest o tej godzinie cieplej. Najbardziej bezlitosny upał zbiera się nad Pustynią Nubijską i równinami Butany w tygodniach, zanim deszcze przesuną się na północ, podczas gdy wybrzeże Morza Czerwonego zamienia suchy żar na ciężką wilgoć. Ranking obejmuje {count} miast i odświeża się co godzinę.",
   "leadEmpty": "Czy pustynna północ jest dziś gorętsza od wschodnich równin? Tabela wypełni się, gdy tylko napłyną obserwacje, ustawiając Dongolę, Atbarę, Kassalę, Wad Madani i Al-Ubajjid w kolejności według temperatury."
  },
+ "heatwave-sweden": {
+  "title": "Fala upałów w Szwecji — temperatury na żywo",
+  "label": "Szwecja",
+  "metaTitle": "Fala upałów w Szwecji — najcieplejsze miejscowości na żywo",
+  "metaDesc": "Ranking upałów na żywo dla Szwecji: najcieplejsze miejscowości od równin Skanii po dolinę Melaru — i jak daleko na północ sięga ciepło, aktualizowany co godzinę.",
+  "leadCity": "Najcieplejszą miejscowością Szwecji jest w tej chwili {city} z {value} °C. Szwedzkie ciepło to sprawa długiego światła: na tej szerokości pełnia lata daje Sztokholmowi ponad osiemnaście godzin słońca, a krótkie noce nigdy do końca nie oddają zgromadzonego ciepła. {count} miejscowości według temperatury, odświeżanych co godzinę.",
+  "leadEmpty": "Lato 2018 przepchnęło 30 °C za koło podbiegunowe i podpaliło lasy — szwedzkie ciepło już dawno przestało być sprawą wyłącznie południa. Gdy tylko spłyną pomiary, ranking ustawi Malmö, Växjö, Sztokholm, Uppsalę i miejscowości znacznie dalej na północ."
+ },
  "heatwave-switzerland": {
   "title": "Fala upałów w Szwajcarii — temperatury na żywo",
   "label": "Szwajcaria",
@@ -1422,6 +1430,14 @@
   "metaDesc": "Nowcast opadów dla Sri Lanki na żywo, dla śledzących, czy mocniej leje w strefie wilgotnej, czy na wschodnich nizinach — przestawiany co godzinę.",
   "leadCity": "Pod największą ulewą na Sri Lance jest teraz {city} — {value} mm ma tam spaść w ciągu najbliższych dwóch godzin. Chmury mogą piętrzyć się o wzgórza strefy wilgotnej za Ratnapurą albo nadciągać z monsunem północno-wschodnim na wybrzeże Batticaloa; tak czy inaczej {count} najbardziej mokrych miast wyspy zmienia kolejność z każdym godzinnym nowcastem.",
   "leadEmpty": "Czy deszcz na wyspie pada najmocniej w południowo-zachodniej strefie wilgotnej, czy nad wschodnimi równinami? Ranking wypełni się przy pierwszym nowcaście: Kolombo, Ratnapura, Galle, Kalutara i Matara, od najbardziej mokrego miasta."
+ },
+ "heavy-rain-sweden": {
+  "title": "Ulewy w Szwecji — ranking na żywo",
+  "label": "Szwecja",
+  "metaTitle": "Ulewy w Szwecji — najbardziej mokre miejscowości na żywo",
+  "metaDesc": "Ranking opadów na żywo dla Szwecji: gdzie najbliższe dwie godziny przyniosą najwięcej deszczu, od stojącej burzy letniej w głębi kraju po atlantyckie fronty na zachodnim wybrzeżu, aktualizowany co godzinę.",
+  "leadCity": "Prognoza krótkoterminowa kładzie najmocniejszy deszcz Szwecji na {city}: {value} mm w ciągu dwóch godzin. Najgorszy szwedzki deszcz to nie ten frontowy, który moczy zachodnie wybrzeże przez cały dzień — to letnia burza, która przestaje się przesuwać nad jedną miejscowością, jak przekonało się Gävle w sierpniu 2021 z ponad 160 mm w ciągu nocy. {count} miejscowości, przestawianych co godzinę.",
+  "leadEmpty": "Stojąca burza potrafi wylać na jedną szwedzką miejscowość miesięczny opad, podczas gdy sąsiednia zostaje sucha — dlatego ranking idzie miejscowość po miejscowości, a nie po prowincjach. Liczby pojawią się razem z prognozą."
  },
  "heavy-rain-taiwan": {
   "title": "Ulewy na Tajwanie — monitoring opadów na żywo",
@@ -1919,6 +1935,14 @@
   "leadCity": "Najbardziej wietrznym miejscem w Hiszpanii jest teraz {city} — {value} km/h. Od atlantyckiego północnego zachodu po wiatrowy tunel Cieśniny Gibraltarskiej ten ranking na żywo wymienia {count} najbardziej wietrznych miast kraju, aktualizowany co godzinę.",
   "leadEmpty": "Jak sztormowo jest teraz w Hiszpanii — w Galicji czy nad Cieśniną Gibraltarską? Gdy napłyną odczyty, ten ranking na żywo uszereguje A Coruñę, Bilbao, Tarifę, Barcelonę i inne według prędkości wiatru."
  },
+ "storm-sweden": {
+  "title": "Wichura w Szwecji — ranking wiatru na żywo",
+  "label": "Szwecja",
+  "metaTitle": "Wichura w Szwecji — najbardziej wietrzne miejscowości na żywo",
+  "metaDesc": "Ranking wiatru na żywo dla Szwecji: gdzie wieje najmocniej, gdy wchodzą atlantyckie niże, od wybrzeża Skanii po Zatokę Botnicką, aktualizowany co godzinę.",
+  "leadCity": "{city} dostaje w tej chwili najmocniejszy wiatr w Szwecji, {value} km/h. Szwedzkie wichury, które robią szkody, przychodzą z południowego zachodu i docierają do pasa lasów wcześniej niż gdziekolwiek indziej — Gudrun powaliła w jedną styczniową noc 2005 roku około 75 milionów metrów sześciennych drewna. {count} miejscowości, uszeregowanych według prędkości wiatru.",
+  "leadEmpty": "Otwarte zachodnie wybrzeże wokół Göteborga daje zwykle najwyższe liczby, ale za wiatr z południowego zachodu płacą lasy Smalandii. Gdy tylko spłyną pomiary, ranking ustawi szwedzkie miejscowości według prędkości wiatru."
+ },
  "storm-uk": {
   "title": "Sztormy w Wielkiej Brytanii — wiatr i deszcz na żywo",
   "label": "Wielka Brytania",
@@ -2054,5 +2078,13 @@
   "metaDesc": "Ranking wychłodzenia wiatrem dla Rosji na żywo: gdzie po uwzględnieniu wiatru jest teraz najzimniej, od Syberii po Ural, aktualizacja co godzinę.",
   "leadCity": "Odczuwalnie najzimniej w Rosji jest teraz w miejscowości {city} — temperatura odczuwalna wynosi {value} °C. Od syberyjskiego wnętrza kraju po Ural ten ranking na żywo wymienia {count} miejsc, w których jest najzimniej, aktualizowany co godzinę.",
   "leadEmpty": "Gdzie w Rosji jest teraz odczuwalnie najzimniej — na Syberii czy na Uralu? Gdy napłyną odczyty, ten ranking na żywo uszereguje Jakuck, Nowosybirsk, Omsk, Czelabińsk i inne według temperatury odczuwalnej."
+ },
+ "wind-chill-sweden": {
+  "title": "Odczuwalna temperatura w Szwecji — ranking na żywo",
+  "label": "Szwecja",
+  "metaTitle": "Odczuwalna temperatura w Szwecji — najzimniejsze wartości na żywo",
+  "metaDesc": "Ranking odczuwalnej temperatury na żywo dla Szwecji: gdzie jest najzimniej, gdy doliczy się wiatr, od wnętrza Norrlandu po otwarte wybrzeże Zatoki Botnickiej, aktualizowany co godzinę.",
+  "leadCity": "Najzimniej odczuwalnie jest w Szwecji w tej chwili w {city} — {value} °C z doliczonym wiatrem. Niskie liczby daje wnętrze Norrlandu, ale to otwarte wybrzeże Zatoki Botnickiej zamienia dzień po prostu zimny w taki, w którym nie da się stać w miejscu. {count} miejscowości według odczuwalnej.",
+  "leadEmpty": "Szwedzka zima ma dwie zupełnie różne twarze: suche, bezwietrzne i bardzo głębokie zimno wnętrza kraju oraz wiatr znad Zatoki Botnickiej, przez który łagodniejszy pomiar wydaje się o wiele gorszy. Ten ranking mierzy to drugie, gdy tylko wiatr i temperatura spłyną razem."
  }
 }

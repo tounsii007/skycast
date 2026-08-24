@@ -1111,6 +1111,14 @@
   "leadCity": "{value} °C paikkakunnalla {city} — korkeampaa lämpötilaa ei tällä tunnilla mitata missään Sudanissa. Armottomin kuumuus kerääntyy Nubian aavikolle ja Butanan tasangoille viikkoina ennen kuin sateet työntyvät pohjoiseen, kun taas Punaisenmeren rannikko vaihtaa kuivan helteen raskaaseen kosteuteen. Listaus kattaa {count} kaupunkia ja päivittyy tunneittain.",
   "leadEmpty": "Onko aavikkoinen pohjoinen tänään itäisiä tasankoja kuumempi? Taulukko täyttyy heti kun havainnot saapuvat ja asettaa Dongolan, Atbaran, Kassalan, Wad Madanin ja El Obeidin lämpötilan mukaiseen järjestykseen."
  },
+ "heatwave-sweden": {
+  "title": "Helleaalto Ruotsissa — lämpötilat livenä",
+  "label": "Ruotsi",
+  "metaTitle": "Helleaalto Ruotsissa — lämpimimmät paikkakunnat livenä",
+  "metaDesc": "Helteen liveranking Ruotsille: lämpimimmät paikkakunnat Skånen tasangoilta Mälarenin laaksoon — ja kuinka pitkälle pohjoiseen helle yltää, päivittyy tunneittain.",
+  "leadCity": "Ruotsin lämpimin paikkakunta on juuri nyt {city}, {value} °C. Ruotsalainen helle on pitkän valon asia: tällä leveydellä keskikesä antaa Tukholmalle yli kahdeksantoista tuntia aurinkoa, eivätkä lyhyet yöt ehdi koskaan palauttaa lämpöä kokonaan. {count} paikkakuntaa lämpötilan mukaan, päivitetty tunneittain.",
+  "leadEmpty": "Kesä 2018 työnsi 30 °C napapiirin taakse ja sytytti metsät — ruotsalainen helle ei ole pitkään aikaan ollut pelkkä eteläinen juttu. Heti kun mittaukset saapuvat, ranking järjestää Malmön, Växjön, Tukholman, Uppsalan ja paikkakuntia reilusti pohjoisempana."
+ },
  "heatwave-switzerland": {
   "title": "Helleaalto Sveitsissä — lämpötilat reaaliajassa",
   "label": "Sveitsi",
@@ -1422,6 +1430,14 @@
   "metaDesc": "Sri Lankan reaaliaikainen sade-ennuste kaikille, jotka seuraavat, kumpi saa kovemman ryöpyn, märkä vyöhyke vai itäiset alangot, uudelleen järjestettynä joka tunti.",
   "leadCity": "Sri Lankan rankimmat sateet osuvat juuri nyt kaupunkiin {city} – sinne on tulossa {value} mm seuraavan parin tunnin aikana. Pilvet voivat olla patoutuneina märän vyöhykkeen kukkuloihin Ratnapuran takana tai ratsastaa koillismonsuunilla Batticaloan rannikolle; kummin tahansa, saaren {count} sateisinta kaupunkia vaihtavat järjestystä jokaisen tunnin nowcastin myötä.",
   "leadEmpty": "Sataako saarella kovimmin lounaisella märällä vyöhykkeellä vai itäisillä tasangoilla? Listaus täyttyy ensimmäisen nowcastin myötä: Colombo, Ratnapura, Galle, Kalutara ja Matara, sateisin kaupunki ensin."
+ },
+ "heavy-rain-sweden": {
+  "title": "Rankkasade Ruotsissa — liveranking",
+  "label": "Ruotsi",
+  "metaTitle": "Rankkasade Ruotsissa — märimmät paikkakunnat livenä",
+  "metaDesc": "Sateen liveranking Ruotsille: missä lähimmät kaksi tuntia tuovat eniten vettä, sisämaan paikallaan seisovasta kesäukkosesta länsirannikon atlanttisiin rintamiin, päivittyy tunneittain.",
+  "leadCity": "Lyhyen aikavälin ennuste laskee Ruotsin rankimman sateen paikkakunnalle {city}: {value} mm kahden tunnin sisällä. Ruotsin pahin sade ei ole se rintamien mukana tuleva, joka liottaa länsirannikkoa koko päivän — se on kesäukkonen, joka lakkaa liikkumasta yhden paikkakunnan yllä, kuten Gävle sai kokea elokuussa 2021 yli 160 millimetrillä yhdessä yössä. {count} paikkakuntaa, järjestys uusitaan tunneittain.",
+  "leadEmpty": "Paikallaan seisova ukkonen voi kaataa kuukauden sateet yhdelle ruotsalaiselle paikkakunnalle naapurin pysyessä kuivana — siksi tässä järjestetään paikkakunta kerrallaan eikä lääneittäin. Luvut tulevat ennusteen mukana."
  },
  "heavy-rain-taiwan": {
   "title": "Kaatosateet Taiwanissa – reaaliaikainen sadeseuranta",
@@ -1919,6 +1935,14 @@
   "leadCity": "Juuri nyt Espanjan tuulisin paikka on {city}, {value} km/h. Atlantin luoteesta Gibraltarinsalmen tuulikanavalle tämä reaaliaikainen listaus kokoaa maan {count} tuulisinta kaupunkia ja päivittyy tunneittain.",
   "leadEmpty": "Kuinka myrskyisää Espanjassa on juuri nyt — Galiciassa vai Gibraltarinsalmella? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää A Coruñan, Bilbaon, Tarifan, Barcelonan ja muut tuulennopeuden mukaan."
  },
+ "storm-sweden": {
+  "title": "Myrsky Ruotsissa — tuulen liveranking",
+  "label": "Ruotsi",
+  "metaTitle": "Myrsky Ruotsissa — tuulisimmat paikkakunnat livenä",
+  "metaDesc": "Tuulen liveranking Ruotsille: missä tuulee kovimmin, kun atlanttiset matalapaineet saapuvat, Skånen rannikolta Perämerelle, päivittyy tunneittain.",
+  "leadCity": "{city} ottaa juuri nyt Ruotsin kovimman tuulen, {value} km/h. Ne ruotsalaiset myrskyt, jotka tekevät tuhoa, tulevat lounaasta ja saavuttavat metsävyöhykkeen ennen muuta — Gudrun kaatoi yhtenä tammikuun yönä 2005 noin 75 miljoonaa kuutiometriä puuta. {count} paikkakuntaa, järjestetty tuulen nopeuden mukaan.",
+  "leadEmpty": "Avoin länsirannikko Göteborgin ympärillä antaa yleensä korkeimmat luvut, mutta lounaistuulesta maksavat Smålandin metsät. Heti kun mittaukset saapuvat, ranking järjestää ruotsalaiset paikkakunnat tuulen nopeuden mukaan."
+ },
  "storm-uk": {
   "title": "Myrskyt Britanniassa – tuuli ja sade reaaliajassa",
   "label": "Iso-Britannia",
@@ -2054,5 +2078,13 @@
   "metaDesc": "Venäjän reaaliaikainen listaus pakkasen purevuudesta: missä tuntuu kylmimmältä juuri nyt, kun tuuli otetaan huomioon, Siperiasta Uralille, päivittyy tunneittain.",
   "leadCity": "Juuri nyt Venäjällä tuntuu kylmimmältä kohteessa {city}, pakkasen purevuus {value} °C. Siperian sisämaasta Uralille tämä reaaliaikainen listaus kokoaa {count} paikkaa, joissa tuntuu kylmimmältä, ja päivittyy tunneittain.",
   "leadEmpty": "Missä Venäjällä tuntuu kylmimmältä juuri nyt — Siperiassa vai Uralilla? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Jakutskin, Novosibirskin, Omskin, Tšeljabinskin ja muut pakkasen purevuuden mukaan."
+ },
+ "wind-chill-sweden": {
+  "title": "Pakkasen purevuus Ruotsissa — liveranking",
+  "label": "Ruotsi",
+  "metaTitle": "Pakkasen purevuus Ruotsissa — kylmimmät tuntemukset livenä",
+  "metaDesc": "Tuulen viileysvaikutuksen liveranking Ruotsille: missä tuntuu kylmimmältä, kun tuuli lasketaan mukaan, Norrlannin sisämaasta avoimelle Perämeren rannikolle, päivittyy tunneittain.",
+  "leadCity": "Kylmimmältä tuntuu Ruotsissa juuri nyt paikkakunnalla {city} — {value} °C tuuli mukaan laskettuna. Matalat luvut tulevat Norrlannin sisämaasta, mutta avoin Perämeren rannikko on se, joka tekee pelkästä kylmästä päivästä sellaisen, jossa ei voi seistä paikallaan. {count} paikkakuntaa tuntuman mukaan.",
+  "leadEmpty": "Ruotsalaisella talvella on kaksi aivan eri kasvoa: sisämaan kuiva, tyyni ja hyvin syvä pakkanen sekä Pohjanlahdelta tuleva tuuli, joka saa leudomman lukeman tuntumaan paljon pahemmalta. Tämä ranking mittaa jälkimmäistä, heti kun tuuli ja lämpötila saapuvat yhdessä."
  }
 }

@@ -1111,6 +1111,14 @@
   "leadCity": "{value} °C a {city}: cap temperatura més alta al Sudan en aquesta hora. La calor més castigadora s'aplega sobre el desert de Núbia i les planes de la Butana les setmanes abans que les pluges empenyin cap al nord, mentre que la costa del mar Roig canvia la calor seca per una humitat feixuga. El rànquing recull {count} ciutats i es refresca cada hora.",
   "leadEmpty": "El nord desèrtic és avui més calorós que les planes de l'est? La taula s'omple tan bon punt arriben les observacions i situa Dongola, Atbara, Kassala, Wad Madani i El Obeid per ordre de temperatura."
  },
+ "heatwave-sweden": {
+  "title": "Onada de calor a Suècia — temperatures en directe",
+  "label": "Suècia",
+  "metaTitle": "Onada de calor a Suècia — les localitats més càlides en directe",
+  "metaDesc": "Classificació de calor en directe per a Suècia: les localitats més càlides de les planes d'Escània a la vall del Mälaren, i fins on arriba la calor cap al nord, actualitzada cada hora.",
+  "leadCity": "La localitat més càlida de Suècia ara mateix és {city}, amb {value} °C. La calor sueca és cosa de llum llarga: en aquesta latitud el ple estiu dona a Estocolm més de divuit hores de sol, i les nits curtes no tornen mai del tot la calor. {count} localitats per temperatura, actualitzades cada hora.",
+  "leadEmpty": "L'estiu del 2018 va empènyer els 30 °C més enllà del cercle polar i va calar foc als boscos: fa temps que la calor sueca ha deixat de ser un assumpte del sud. Tan bon punt arribin les lectures, la classificació ordenarà Malmö, Växjö, Estocolm, Uppsala i localitats força més al nord."
+ },
  "heatwave-switzerland": {
   "title": "Onada de calor a Suïssa — Temperatures en directe",
   "label": "Suïssa",
@@ -1422,6 +1430,14 @@
   "metaDesc": "Previsió immediata de pluja en directe per a Sri Lanka, per a qui mira si el xàfec més fort cau a la zona humida o a les terres baixes de l'est, reordenada cada hora.",
   "leadCity": "{city} rep la pluja més forta de Sri Lanka ara mateix: {value} mm previstos allà en les pròximes hores. El núvol pot estar encallat contra els turons de la zona humida, darrere de Ratnapura, o arribar amb el monsó del nord-est a la costa de Batticaloa; sigui com sigui, les {count} ciutats més plujoses de l'illa canvien d'ordre a cada previsió immediata horària.",
   "leadEmpty": "La pluja de l'illa cau amb més força a la zona humida del sud-oest o sobre les planes de l'est? El rànquing s'omple amb la primera previsió immediata: Colombo, Ratnapura, Galle, Kalutara i Matara, amb la ciutat més plujosa al davant."
+ },
+ "heavy-rain-sweden": {
+  "title": "Pluges intenses a Suècia — classificació en directe",
+  "label": "Suècia",
+  "metaTitle": "Pluges intenses a Suècia — les localitats més plujoses en directe",
+  "metaDesc": "Classificació de pluja en directe per a Suècia: on cauran més mil·límetres les dues hores vinents, de la tempesta d'estiu aturada a l'interior als fronts atlàntics de la costa oest, actualitzada cada hora.",
+  "leadCity": "El nowcast deixa la pluja més intensa de Suècia sobre {city}: {value} mm en dues hores. La pitjor pluja sueca no és la frontal que amara la costa oest tot un dia, sinó la tempesta d'estiu que deixa d'avançar damunt d'una sola localitat, com va viure Gävle l'agost del 2021 amb més de 160 mm en una nit. {count} localitats, reordenades cada hora.",
+  "leadEmpty": "Una tempesta aturada pot deixar la pluja d'un mes sobre una localitat sueca mentre la veïna es queda seca: per això aquí s'ordena localitat per localitat i no per província. Les xifres arribaran quan ho faci el nowcast."
  },
  "heavy-rain-taiwan": {
   "title": "Xàfecs a Taiwan — Seguiment de pluja en directe",
@@ -1919,6 +1935,14 @@
   "leadCity": "El lloc amb més vent d'Espanya ara mateix és {city}, amb {value} km/h. Del nord-oest atlàntic a l'embut de vent de l'estret de Gibraltar, aquest rànquing en directe recull les {count} ciutats amb més vent del país, actualitzat cada hora.",
   "leadEmpty": "Fins a quin punt és tempestuosa Espanya ara mateix, a Galícia o a l'estret de Gibraltar? Quan arribin les lectures, aquest rànquing en directe ordenarà la Corunya, Bilbao, Tarifa, Barcelona i més per velocitat del vent."
  },
+ "storm-sweden": {
+  "title": "Temporal a Suècia — classificació de vent en directe",
+  "label": "Suècia",
+  "metaTitle": "Temporal a Suècia — les localitats més ventoses en directe",
+  "metaDesc": "Classificació de vent en directe per a Suècia: on bufa més fort quan entren les depressions atlàntiques, de la costa d'Escània al golf de Bòtnia, actualitzada cada hora.",
+  "leadCity": "{city} s'emporta ara mateix el vent més fort de Suècia, {value} km/h. Els temporals suecs que fan mal arriben del sud-oest i toquen el cinturó forestal abans que res: la Gudrun va tombar uns 75 milions de metres cúbics de fusta en una sola nit de gener del 2005. {count} localitats, ordenades per velocitat del vent.",
+  "leadEmpty": "La costa oest oberta al voltant de Göteborg sol donar les xifres més altes, però qui paga un sud-oest són els boscos d'Småland. Tan bon punt arribin les lectures, aquesta classificació ordenarà les localitats sueques per velocitat del vent."
+ },
  "storm-uk": {
   "title": "Temporals al Regne Unit — Vent i pluja en directe",
   "label": "el Regne Unit",
@@ -2054,5 +2078,13 @@
   "metaDesc": "Rànquing de sensació de fred en directe de Rússia: on es nota més fred ara mateix amb el vent tingut en compte, de Sibèria als Urals, actualitzat cada hora.",
   "leadCity": "Ara mateix, on fa més fred a Rússia és a {city}, amb una sensació de {value} °C. De l'interior siberià als Urals, aquest rànquing en directe recull els {count} llocs on es nota més fred, actualitzat cada hora.",
   "leadEmpty": "On es nota més fred a Rússia ara mateix, a Sibèria o als Urals? Quan arribin les lectures, aquest rànquing en directe ordenarà Iakutsk, Novosibirsk, Omsk, Cheliàbinsk i més per sensació de fred."
+ },
+ "wind-chill-sweden": {
+  "title": "Sensació tèrmica a Suècia — classificació en directe",
+  "label": "Suècia",
+  "metaTitle": "Sensació tèrmica a Suècia — els valors més freds en directe",
+  "metaDesc": "Classificació del refredament pel vent en directe per a Suècia: on fa més fred un cop compta el vent, de l'interior de Norrland a la costa oberta del golf de Bòtnia, actualitzada cada hora.",
+  "leadCity": "El lloc on ara mateix es passa pitjor a Suècia és {city}: {value} °C comptant el vent. Les xifres baixes les posa l'interior de Norrland, però és la costa oberta del golf de Bòtnia la que converteix un dia només fred en un dia en què no pots quedar-te quiet. {count} localitats per sensació tèrmica.",
+  "leadEmpty": "L'hivern suec té dues cares ben diferents: el fred sec, quiet i profundíssim de l'interior, i el vent del golf de Bòtnia que fa que una lectura més suau es faci molt més dura. Aquesta classificació mesura la segona, tan bon punt arribin junts vent i temperatura."
  }
 }

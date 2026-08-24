@@ -1111,6 +1111,14 @@
   "leadCity": "{value} °C v mestu {city} — višje temperature ta hip ni nikjer v Sudanu. Najhujša vročina se zbere nad Nubijsko puščavo in ravnicami Butane v tednih, preden dež potisne proti severu, obala Rdečega morja pa suho vročino zamenja za težko vlago. Lestvica zajema {count} mest in se osveži vsako uro.",
   "leadEmpty": "Kaj je danes bolj vroče, puščavski sever ali vzhodne ravnice? Razpredelnica se izpolni, takoj ko prispejo opazovanja, in postavi mesta Dongola, Atbara, Kassala, Wad Madani in El Obeid v vrstni red po temperaturi."
  },
+ "heatwave-sweden": {
+  "title": "Vročinski val na Švedskem — temperature v živo",
+  "label": "Švedska",
+  "metaTitle": "Vročinski val na Švedskem — najtoplejši kraji v živo",
+  "metaDesc": "Lestvica vročine v živo za Švedsko: najtoplejši kraji od ravnin Skånea do doline Mälaren — in kako daleč na sever seže vročina, osveženo vsako uro.",
+  "leadCity": "Najtoplejši kraj na Švedskem je trenutno {city} z {value} °C. Švedska vročina je stvar dolge svetlobe: na tej širini vrhunec poletja da Stockholmu več kot osemnajst ur sonca, kratke noči pa toplote nikoli povsem ne vrnejo. {count} krajev po temperaturi, osveženih vsako uro.",
+  "leadEmpty": "Poletje 2018 je 30 °C potisnilo čez polarni krog in zanetilo gozdove — švedska vročina že dolgo ni več samo južna zgodba. Takoj ko pridejo izmerjene vrednosti, bo lestvica razvrstila Malmö, Växjö, Stockholm, Uppsalo in kraje precej severneje."
+ },
  "heatwave-switzerland": {
   "title": "Vročinski val v Švici — temperature v živo",
   "label": "Švica",
@@ -1422,6 +1430,14 @@
   "metaDesc": "Živa napoved padavin za Šrilanko za vse, ki spremljajo, ali hujšo namočitev dobiva jugozahodni vlažni pas ali vzhodna nižina, prerazvrščena vsako uro.",
   "leadCity": "Največ dežja na Šrilanki ta hip dobiva {city}, kjer je v naslednjih nekaj urah napovedanih {value} mm. Oblaki so lahko naslonjeni na hribe vlažnega pasu za Ratnapuro ali pa jahajo severovzhodni monsun na obalo pri Batticaloi; tako ali drugače {count} najbolj namočenih mest otoka menja vrstni red z vsako urno napovedjo.",
   "leadEmpty": "Pada dež na otoku najmočneje na jugozahodnem vlažnem pasu ali nad vzhodnimi ravninami? Lestvica se napolni s prvo napovedjo: Kolombo, Ratnapura, Galle, Kalutara in Matara, najbolj mokro mesto najprej."
+ },
+ "heavy-rain-sweden": {
+  "title": "Močan dež na Švedskem — lestvica v živo",
+  "label": "Švedska",
+  "metaTitle": "Močan dež na Švedskem — najbolj mokri kraji v živo",
+  "metaDesc": "Lestvica padavin v živo za Švedsko: kje bosta naslednji dve uri dali največ dežja, od obstalega poletnega neurja v notranjosti do atlantskih front na zahodni obali, osveženo vsako uro.",
+  "leadCity": "Kratkoročna napoved položi najmočnejši dež na Švedskem na {city}: {value} mm v dveh urah. Najhujši švedski dež ni tisti frontalni, ki zahodno obalo namaka cel dan — je poletno neurje, ki se neha premikati nad enim samim krajem, kot je Gävle doživel avgusta 2021 z več kot 160 mm v eni noči. {count} krajev, prerazvrščenih vsako uro.",
+  "leadEmpty": "Obstalo neurje zna na en sam švedski kraj zliti mesečno količino dežja, medtem ko sosednji ostane suh — zato se tu razvršča kraj za krajem in ne po pokrajinah. Številke pridejo skupaj z napovedjo."
  },
  "heavy-rain-taiwan": {
   "title": "Nalivi na Tajvanu — sledilnik dežja v živo",
@@ -1919,6 +1935,14 @@
   "leadCity": "Najbolj vetroven kraj v Španiji je ta hip {city} s {value} km/h. Od atlantskega severozahoda do vetrovne Gibraltarske ožine ta lestvica v živo našteje {count} najbolj vetrovnih mest v državi in se posodablja vsako uro.",
   "leadEmpty": "Kako viharno je zdaj v Španiji — v Galiciji ali v Gibraltarski ožini? Ko prispejo meritve, ta lestvica v živo razvrsti A Coruño, Bilbao, Tarifo, Barcelono in druga mesta po hitrosti vetra."
  },
+ "storm-sweden": {
+  "title": "Neurje na Švedskem — lestvica vetra v živo",
+  "label": "Švedska",
+  "metaTitle": "Neurje na Švedskem — najbolj vetrovni kraji v živo",
+  "metaDesc": "Lestvica vetra v živo za Švedsko: kje piha najmočneje, ko prihajajo atlantski cikloni, od obale Skånea do Botnijskega zaliva, osveženo vsako uro.",
+  "leadCity": "{city} prejema trenutno najmočnejši veter na Švedskem, {value} km/h. Švedska neurja, ki povzročijo škodo, prihajajo z jugozahoda in do gozdnega pasu pridejo prej kot kamor koli drugam — Gudrun je v eni sami januarski noči leta 2005 podrla okoli 75 milijonov kubičnih metrov lesa. {count} krajev, razvrščenih po hitrosti vetra.",
+  "leadEmpty": "Odprta zahodna obala okoli Göteborga navadno daje najvišje številke, a za jugozahodnik plačajo gozdovi Smålanda. Takoj ko pridejo izmerjene vrednosti, bo lestvica razvrstila švedske kraje po hitrosti vetra."
+ },
  "storm-uk": {
   "title": "Nevihte v Združenem kraljestvu — veter in dež v živo",
   "label": "Združeno kraljestvo",
@@ -2054,5 +2078,13 @@
   "metaDesc": "Lestvica veternega hladu za Rusijo v živo: kje je občutek najhladnejši, ko upoštevamo veter, od Sibirije do Urala, posodobljeno vsako uro.",
   "leadCity": "Najhladnejši občutek je v Rusiji ta hip v kraju {city}, veterni hlad {value} °C. Od notranjosti Sibirije do Urala ta lestvica v živo našteje {count} krajev z najhladnejšim občutkom in se posodablja vsako uro.",
   "leadEmpty": "Kje je občutek v Rusiji zdaj najhladnejši — v Sibiriji ali na Uralu? Ko prispejo meritve, ta lestvica v živo razvrsti Jakutsk, Novosibirsk, Omsk, Čeljabinsk in druge kraje po veternem hladu."
+ },
+ "wind-chill-sweden": {
+  "title": "Občutek mraza na Švedskem — lestvica v živo",
+  "label": "Švedska",
+  "metaTitle": "Občutek mraza na Švedskem — najnižje vrednosti v živo",
+  "metaDesc": "Lestvica ohlajanja z vetrom v živo za Švedsko: kje je najhladneje, ko se upošteva veter, iz notranjosti Norrlanda do odprte obale Botnijskega zaliva, osveženo vsako uro.",
+  "leadCity": "Najhuje je trenutno na Švedskem v {city} — {value} °C z upoštevanim vetrom. Nizke številke da notranjost Norrlanda, a odprta obala Botnijskega zaliva je tista, ki zgolj hladen dan spremeni v dan, v katerem ni mogoče stati pri miru. {count} krajev po občutku.",
+  "leadEmpty": "Švedska zima ima dva povsem različna obraza: suh, miren in zelo globok mraz notranjosti ter veter z Botnijskega zaliva, zaradi katerega se blažja vrednost zdi precej hujša. Ta lestvica meri drugega, takoj ko veter in temperatura prispeta skupaj."
  }
 }

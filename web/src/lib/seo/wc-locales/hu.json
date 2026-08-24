@@ -1111,6 +1111,14 @@
   "leadCity": "{value} °C {city} városában — ebben az órában sehol Szudánban nincs magasabb hőmérséklet. A legkíméletlenebb hőség a Núbiai-sivatag és a Butana síksága felett gyűlik össze azokban a hetekben, mielőtt az esők észak felé nyomulnának, míg a vörös-tengeri part a száraz hőséget nehéz páratartalomra cseréli. A ranglista {count} várost fog át, és óránként frissül.",
   "leadEmpty": "Forróbb ma a sivatagos észak, mint a keleti síkságok? A táblázat azonnal kitöltődik, amint észlelések érkeznek, és hőmérséklet szerint sorolja Dongolát, Atbarát, Kasszalát, Wad Madanit és El-Obeidet."
  },
+ "heatwave-sweden": {
+  "title": "Hőhullám Svédországban — élő hőmérsékletek",
+  "label": "Svédország",
+  "metaTitle": "Hőhullám Svédországban — a legmelegebb települések élőben",
+  "metaDesc": "Élő hőségrangsor Svédországhoz: a legmelegebb települések Skåne síkságaitól a Mälaren völgyéig — és meddig ér el a hőség észak felé, óránként frissítve.",
+  "leadCity": "Svédország legmelegebb települése jelenleg {city}, {value} °C. A svéd hőség a hosszú fény ügye: ezen a szélességen a nyár dereka Stockholmnak tizennyolc óránál is több napsütést ad, a rövid éjszakák pedig soha nem adják vissza egészen a meleget. {count} település hőmérséklet szerint, óránként frissítve.",
+  "leadEmpty": "A 2018-as nyár a 30 °C-ot a sarkkörön túlra tolta, és lángra lobbantotta az erdőket — a svéd hőség régóta nem csupán déli történet. Amint megérkeznek a mérések, a rangsor besorolja Malmőt, Växjőt, Stockholmot, Uppsalát és jóval északabbi településeket."
+ },
  "heatwave-switzerland": {
   "title": "Hőhullám Svájcban — élő hőmérsékletek",
   "label": "Svájc",
@@ -1422,6 +1430,14 @@
   "metaDesc": "Élő csapadék-nowcast Srí Lankáról mindazoknak, akik azt figyelik, a nedves övezet vagy a keleti alföld kap-e nagyobb áztatást, óránként újrarendezve.",
   "leadCity": "Srí Lankán most {city} kapja a legkeményebb esőt — {value} mm várható ott a következő pár órában. A felhőzet torlódhat a Ratnapura mögötti nedves övezeti hegyeknek, vagy az északkeleti monszunnal érkezhet Batticaloa partjára; a sziget {count} legcsapadékosabb városa mindkét esetben minden órás nowcastnál sorrendet vált.",
   "leadEmpty": "A sziget délnyugati nedves övezetében vagy a keleti síkságon esik ma a legerősebben? A ranglista az első nowcasttal töltődik fel: Colombo, Ratnapura, Galle, Kalutara és Matara, a legcsapadékosabb várossal az élen."
+ },
+ "heavy-rain-sweden": {
+  "title": "Heves eső Svédországban — élő rangsor",
+  "label": "Svédország",
+  "metaTitle": "Heves eső Svédországban — a legcsapadékosabb települések élőben",
+  "metaDesc": "Élő csapadékrangsor Svédországhoz: hol hoz a következő két óra a legtöbb esőt, a belső területek megálló nyári zivatarától a nyugati part atlanti frontjaiig, óránként frissítve.",
+  "leadCity": "A rövid távú előrejelzés Svédország legerősebb esőjét {city} fölé teszi: {value} mm két órán belül. A legrosszabb svéd eső nem a frontális fajta, amely egy egész napon át áztatja a nyugati partot — hanem a nyári zivatar, amely megáll egyetlen település fölött, ahogy Gävle megtapasztalta 2021 augusztusában, egyetlen éjszaka alatt több mint 160 mm-rel. {count} település, óránként újrarendezve.",
+  "leadEmpty": "Egy megálló zivatar egyetlen svéd településre lehozhatja egy hónap esőjét, míg a szomszédos száraz marad — ezért itt település szerint rangsorolunk, nem megyénként. A számok az előrejelzéssel együtt érkeznek."
  },
  "heavy-rain-taiwan": {
   "title": "Felhőszakadások Tajvanon — élő esőfigyelő",
@@ -1919,6 +1935,14 @@
   "leadCity": "Spanyolország legszelesebb helye jelenleg {city}, ahol {value} km/h fúj a szél. Az atlanti északnyugattól a Gibraltári-szoros szélcsatornájáig ez az élő ranglista az ország {count} legszelesebb városát sorolja fel, óránként frissítve.",
   "leadEmpty": "Mennyire viharos most Spanyolország — Galiciában vagy a Gibraltári-szorosnál? Amint megérkeznek a mérések, ez az élő ranglista szélsebesség szerint rangsorolja A Coruñát, Bilbaót, Tarifát, Barcelonát és a többit."
  },
+ "storm-sweden": {
+  "title": "Vihar Svédországban — élő szélrangsor",
+  "label": "Svédország",
+  "metaTitle": "Vihar Svédországban — a legszelesebb települések élőben",
+  "metaDesc": "Élő szélrangsor Svédországhoz: hol fúj a legerősebben, amikor atlanti ciklonok érkeznek, Skåne partjaitól a Botteni-öbölig, óránként frissítve.",
+  "leadCity": "{city} kapja most Svédország legerősebb szelét, {value} km/h. Azok a svéd viharok, amelyek kárt okoznak, délnyugat felől jönnek, és az erdősávot érik el mindennél előbb — a Gudrun egyetlen 2005-ös januári éjszaka alatt mintegy 75 millió köbméter fát döntött ki. {count} település, szélsebesség szerint rendezve.",
+  "leadEmpty": "A Göteborg körüli nyílt nyugati part adja rendszerint a legmagasabb számokat, de a délnyugati szélért Småland erdei fizetnek. Amint megérkeznek a mérések, a rangsor szélsebesség szerint állítja sorba a svéd településeket."
+ },
  "storm-uk": {
   "title": "Viharok az Egyesült Királyságban — élő szél és eső",
   "label": "Egyesült Királyság",
@@ -2054,5 +2078,13 @@
   "metaDesc": "Élő szélhidegérzet-ranglista Oroszországról: hol a leghidegebb most az érzet a széllel együtt, Szibériától az Urálig, óránként frissítve.",
   "leadCity": "Oroszországban jelenleg {city} a leghidegebb érzetű, ahol a szélhidegérzet {value} °C. A szibériai belső vidéktől az Urálig ez az élő ranglista a {count} leghidegebb érzetű helyet sorolja fel, óránként frissítve.",
   "leadEmpty": "Hol a leghidegebb az érzet most Oroszországban — Szibériában vagy az Urálban? Amint megérkeznek a mérések, ez az élő ranglista szélhidegérzet szerint rangsorolja Jakutszkot, Novoszibirszket, Omszkot, Cseljabinszkot és a többit."
+ },
+ "wind-chill-sweden": {
+  "title": "Hőérzet Svédországban — élő rangsor",
+  "label": "Svédország",
+  "metaTitle": "Hőérzet Svédországban — a leghidegebb értékek élőben",
+  "metaDesc": "Élő szélhűtés-rangsor Svédországhoz: hol a leghidegebb, ha a szél is beleszámít, Norrland belsejétől a Botteni-öböl nyílt partjáig, óránként frissítve.",
+  "leadCity": "Most Svédországban {city} településen a legrosszabb: {value} °C a széllel együtt. Az alacsony számokat Norrland belseje adja, de a Botteni-öböl nyílt partja az, amely egy csak éppen hideg napot olyanná tesz, amelyen nem lehet egy helyben megállni. {count} település hőérzet szerint.",
+  "leadEmpty": "A svéd télnek két egészen különböző arca van: a belső területek száraz, szélcsendes és nagyon mély hidege, és a Botteni-öböl felőli szél, amitől egy enyhébb érték sokkal rosszabbnak hat. Ez a rangsor a másodikat méri, amint a szél és a hőmérséklet együtt megérkezik."
  }
 }

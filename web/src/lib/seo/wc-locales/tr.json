@@ -1111,6 +1111,14 @@
   "leadCity": "{value} °C, {city} — bu saatte Sudan'da daha yükseği yok. En yakıcı sıcak, yağmurlar kuzeye ilerlemeden önceki haftalarda Nubya Çölü ve Butana ovaları üzerinde toplanıyor; Kızıldeniz kıyısı ise kuru sıcağı ağır bir nemle takas ediyor. Sıralama {count} şehri kapsıyor ve saatlik yenileniyor.",
   "leadEmpty": "Bugün çöl kuzeyi doğu ovalarından daha mı sıcak? Gözlemler gelir gelmez tablo dolar ve Dongola, Atbara, Kassala, Wad Madani ile El Obeid sıcaklık sırasına girer."
  },
+ "heatwave-sweden": {
+  "title": "İsveç'te sıcak dalgası — canlı sıcaklıklar",
+  "label": "İsveç",
+  "metaTitle": "İsveç'te sıcak dalgası — en sıcak yerler canlı",
+  "metaDesc": "İsveç için canlı sıcaklık sıralaması: Skåne ovalarından Mälaren vadisine en sıcak yerler ve sıcağın kuzeyde nereye kadar ulaştığı, saat başı güncellenir.",
+  "leadCity": "İsveç'in şu andaki en sıcak yeri {city}, {value} °C. İsveç sıcağı uzun ışığın işidir: bu enlemde yaz ortası Stockholm'e on sekiz saatten fazla güneş verir ve kısa geceler ısıyı hiçbir zaman tam olarak geri vermez. {count} yer sıcaklığa göre, saat başı güncelleniyor.",
+  "leadEmpty": "2018 yazı 30 °C'yi Kuzey Kutup Dairesi'nin ötesine itti ve ormanları tutuşturdu — İsveç sıcağı çoktandır yalnızca güneye ait bir hikâye değil. Ölçümler gelir gelmez sıralama Malmö, Växjö, Stockholm, Uppsala ve epeyce daha kuzeydeki yerleri dizecek."
+ },
  "heatwave-switzerland": {
   "title": "İsviçre'de Sıcak Hava Dalgası — Canlı Sıcaklıklar",
   "label": "İsviçre",
@@ -1422,6 +1430,14 @@
   "metaDesc": "Sri Lanka için canlı yağış nowcast'i: daha sert ıslanmayı yağışlı bölgenin mi yoksa doğudaki ovaların mı aldığını izleyenler için, saat başı yeniden dizilir.",
   "leadCity": "Sri Lanka'nın en şiddetli yağışını şu anda {city} alıyor — önümüzdeki birkaç saatte oraya {value} mm bekleniyor. Bulutlar ister Ratnapura'nın ardındaki yağışlı bölge tepelerine yaslanmış olsun, ister kuzeydoğu musonuna binip Batticaloa kıyısına insin; adanın en yağışlı {count} şehri her saatlik nowcast ile yer değiştirir.",
   "leadEmpty": "Adanın yağışı en sert güneybatıdaki yağışlı bölgeye mi, yoksa doğu ovalarına mı düşüyor? Sıralama ilk nowcast ile dolar: Kolombo, Ratnapura, Galle, Kalutara ve Matara, en yağışlı şehir başta."
+ },
+ "heavy-rain-sweden": {
+  "title": "İsveç'te şiddetli yağmur — canlı sıralama",
+  "label": "İsveç",
+  "metaTitle": "İsveç'te şiddetli yağmur — en ıslak yerler canlı",
+  "metaDesc": "İsveç için canlı yağış sıralaması: önümüzdeki iki saatte en çok yağmurun nereye düşeceği, iç kesimde takılıp kalan yaz fırtınasından batı kıyısındaki Atlantik cephelerine, saat başı güncellenir.",
+  "leadCity": "Kısa vadeli tahmin İsveç'in en şiddetli yağmurunu {city} üzerine koyuyor: iki saat içinde {value} mm. İsveç'in en kötü yağmuru, batı kıyısını bütün gün ıslatan cephesel tür değil — tek bir yerin üzerinde hareket etmeyi bırakan yaz fırtınasıdır; Gävle bunu Ağustos 2021'de bir gecede 160 mm'yi aşan yağışla yaşadı. {count} yer, saat başı yeniden sıralanıyor.",
+  "leadEmpty": "Takılıp kalan bir fırtına tek bir İsveç kasabasına bir aylık yağmuru bırakabilirken komşusu kuru kalır — bu yüzden burada il il değil, yer yer sıralanır. Sayılar tahminle birlikte gelecek."
  },
  "heavy-rain-taiwan": {
   "title": "Tayvan'da Sağanaklar — Canlı Yağış Takibi",
@@ -1919,6 +1935,14 @@
   "leadCity": "İspanya'da şu an en rüzgârlı yer {value} km/s ile {city}. Atlantik kuzeybatısından Cebelitarık Boğazı'nın rüzgâr hunisine bu canlı sıralama, ülkenin en rüzgârlı {count} şehrini saat başı güncelleyerek listeler.",
   "leadEmpty": "İspanya şu an ne kadar fırtınalı — Galiçya mı, Cebelitarık Boğazı mı? Ölçümler geldiğinde bu canlı sıralama A Coruña, Bilbao, Tarifa, Barselona ve daha fazlasını rüzgâr hızına göre dizer."
  },
+ "storm-sweden": {
+  "title": "İsveç'te fırtına — canlı rüzgâr sıralaması",
+  "label": "İsveç",
+  "metaTitle": "İsveç'te fırtına — en rüzgârlı yerler canlı",
+  "metaDesc": "İsveç için canlı rüzgâr sıralaması: Atlantik alçak basınçları geldiğinde nerede en sert estiği, Skåne kıyısından Botni Körfezi'ne, saat başı güncellenir.",
+  "leadCity": "{city} şu anda İsveç'in en sert rüzgârını alıyor, {value} km/sa. İsveç'te hasar veren fırtınalar güneybatıdan gelir ve orman kuşağına her yerden önce ulaşır — Gudrun, 2005 Ocak'ında tek bir gecede yaklaşık 75 milyon metreküp keresteyi devirdi. {count} yer, rüzgâr hızına göre dizilmiş.",
+  "leadEmpty": "Göteborg çevresindeki açık batı kıyısı genelde en yüksek sayıları verir, ama bir güneybatı rüzgârının bedelini Småland'ın ormanları öder. Ölçümler gelir gelmez sıralama İsveç yerlerini rüzgâr hızına göre dizecek."
+ },
  "storm-uk": {
   "title": "Birleşik Krallık'ta Fırtınalar — Anlık Rüzgâr ve Yağış",
   "label": "Birleşik Krallık",
@@ -2054,5 +2078,13 @@
   "metaDesc": "Rusya için canlı rüzgâr soğuğu sıralaması: rüzgâr da hesaba katıldığında şu an en soğuk hissedilen yerler, Sibirya'dan Urallar'a, saat başı güncellenir.",
   "leadCity": "Rusya'da şu an en soğuk hissedilen yer {city}, rüzgâr soğuğu {value} °C. Sibirya içlerinden Urallar'a bu canlı sıralama, en soğuk hissedilen {count} yeri saat başı güncelleyerek listeler.",
   "leadEmpty": "Rusya şu an en soğuk nerede hissediliyor — Sibirya'da mı, Urallar'da mı? Ölçümler geldiğinde bu canlı sıralama Yakutsk, Novosibirsk, Omsk, Çelyabinsk ve daha fazlasını rüzgâr soğuğuna göre dizer."
+ },
+ "wind-chill-sweden": {
+  "title": "İsveç'te hissedilen sıcaklık — canlı sıralama",
+  "label": "İsveç",
+  "metaTitle": "İsveç'te hissedilen sıcaklık — en düşük değerler canlı",
+  "metaDesc": "İsveç için canlı rüzgâr soğutması sıralaması: rüzgâr hesaba katıldığında nerenin en soğuk olduğu, Norrland'ın içlerinden Botni Körfezi'nin açık kıyısına, saat başı güncellenir.",
+  "leadCity": "İsveç'te şu anda en zor yer {city}: rüzgâr hesaba katıldığında {value} °C. Düşük sayıları Norrland'ın içleri verir, ama sadece soğuk bir günü, yerinde duramayacağınız bir güne çeviren şey Botni Körfezi'nin açık kıyısıdır. {count} yer, hissedilen sıcaklığa göre.",
+  "leadEmpty": "İsveç kışının birbirinden çok farklı iki yüzü vardır: iç kesimlerin kuru, durgun ve çok derin soğuğu ile Botni Körfezi'nden gelen ve daha ılıman bir ölçümü çok daha kötü hissettiren rüzgâr. Bu sıralama ikincisini ölçer, rüzgâr ile sıcaklık birlikte geldiği anda."
  }
 }

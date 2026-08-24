@@ -1111,6 +1111,14 @@
   "leadCity": "{value} °C ở {city} — không đâu trên đất Sudan nóng hơn vào giờ này. Cái nóng tàn khốc nhất dồn trên sa mạc Nubia và đồng bằng Butana trong những tuần trước khi mưa đẩy lên phía bắc, còn bờ Biển Đỏ thì đổi cái nóng khô lấy độ ẩm nặng nề. Bảng xếp hạng gồm {count} thành phố và cập nhật mỗi giờ.",
   "leadEmpty": "Hôm nay sa mạc phía bắc có nóng hơn đồng bằng phía đông không? Bảng sẽ được điền ngay khi có quan trắc, đặt Dongola, Atbara, Kassala, Wad Madani và El Obeid theo thứ tự nhiệt độ."
  },
+ "heatwave-sweden": {
+  "title": "Nắng nóng ở Thụy Điển — nhiệt độ trực tiếp",
+  "label": "Thụy Điển",
+  "metaTitle": "Nắng nóng ở Thụy Điển — những nơi nóng nhất theo thời gian thực",
+  "metaDesc": "Bảng xếp hạng nắng nóng trực tiếp cho Thụy Điển: những nơi nóng nhất từ đồng bằng Skåne tới thung lũng Mälaren — và cái nóng vươn lên phía bắc tới đâu, cập nhật mỗi giờ.",
+  "leadCity": "Nơi nóng nhất Thụy Điển lúc này là {city} với {value} °C. Cái nóng Thụy Điển là chuyện của ánh sáng dài: ở vĩ độ này, giữa hè cho Stockholm hơn mười tám giờ nắng, còn những đêm ngắn thì chẳng bao giờ trả lại hết hơi nóng. {count} địa phương theo nhiệt độ, cập nhật mỗi giờ.",
+  "leadEmpty": "Mùa hè 2018 đẩy 30 °C vượt qua vòng Bắc Cực và châm lửa vào những cánh rừng — cái nóng Thụy Điển đã từ lâu không còn là câu chuyện riêng của miền nam. Ngay khi có số đo, bảng xếp hạng sẽ sắp Malmö, Växjö, Stockholm, Uppsala và những nơi xa hơn nhiều về phía bắc."
+ },
  "heatwave-switzerland": {
   "title": "Nắng nóng ở Thụy Sĩ — Nhiệt độ trực tiếp",
   "label": "Thụy Sĩ",
@@ -1422,6 +1430,14 @@
   "metaDesc": "Dự báo mưa tức thời trực tiếp cho Sri Lanka, dành cho ai muốn biết vùng ẩm hay vùng đất thấp phía đông đang ướt hơn, sắp lại sau mỗi giờ.",
   "leadCity": "{city} đang hứng trận mưa lớn nhất Sri Lanka lúc này — {value} mm dự kiến ở đó trong vài giờ tới. Mây có thể dồn vào những ngọn đồi vùng ẩm sau Ratnapura hoặc cưỡi gió mùa đông bắc ập vào bờ biển Batticaloa; dù thế nào, {count} thành phố mưa nhiều nhất đảo cũng đổi thứ tự theo từng bản dự báo tức thời hằng giờ.",
   "leadEmpty": "Mưa trên đảo đang trút mạnh nhất ở vùng ẩm tây nam hay trên đồng bằng phía đông? Bảng xếp hạng sẽ được lấp đầy bằng bản dự báo tức thời đầu tiên: Colombo, Ratnapura, Galle, Kalutara và Matara, mưa nhiều nhất lên đầu."
+ },
+ "heavy-rain-sweden": {
+  "title": "Mưa lớn ở Thụy Điển — bảng xếp hạng trực tiếp",
+  "label": "Thụy Điển",
+  "metaTitle": "Mưa lớn ở Thụy Điển — những nơi mưa nhiều nhất theo thời gian thực",
+  "metaDesc": "Bảng xếp hạng mưa trực tiếp cho Thụy Điển: hai giờ tới nơi nào mưa nhiều nhất, từ cơn dông hè đứng yên trong nội địa tới các front Đại Tây Dương ở bờ tây, cập nhật mỗi giờ.",
+  "leadCity": "Dự báo cực ngắn đặt trận mưa mạnh nhất Thụy Điển lên {city}: {value} mm trong hai giờ. Trận mưa tệ nhất ở Thụy Điển không phải kiểu front làm ướt sũng bờ tây suốt một ngày — mà là cơn dông hè ngừng di chuyển trên đúng một địa phương, như Gävle đã trải qua vào tháng 8 năm 2021 với hơn 160 mm trong một đêm. {count} địa phương, xếp lại mỗi giờ.",
+  "leadEmpty": "Một cơn dông đứng yên có thể trút lượng mưa cả tháng xuống một thị trấn Thụy Điển trong khi nơi bên cạnh vẫn khô — vì thế ở đây xếp theo từng địa phương chứ không theo tỉnh. Các con số sẽ đến cùng dự báo."
  },
  "heavy-rain-taiwan": {
   "title": "Mưa xối xả ở Đài Loan — Theo dõi mưa trực tiếp",
@@ -1919,6 +1935,14 @@
   "leadCity": "Nơi lộng gió nhất Tây Ban Nha lúc này là {city} với {value} km/h. Từ vùng tây bắc Đại Tây Dương tới eo biển Gibraltar hút gió, bảng xếp hạng trực tiếp này liệt kê {count} thành phố lộng gió nhất cả nước, cập nhật mỗi giờ.",
   "leadEmpty": "Tây Ban Nha đang giông bão đến đâu — vùng Galicia hay eo biển Gibraltar? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp A Coruña, Bilbao, Tarifa, Barcelona và nhiều nơi khác theo tốc độ gió."
  },
+ "storm-sweden": {
+  "title": "Gió mạnh ở Thụy Điển — bảng xếp hạng gió trực tiếp",
+  "label": "Thụy Điển",
+  "metaTitle": "Gió mạnh ở Thụy Điển — những nơi lộng gió nhất theo thời gian thực",
+  "metaDesc": "Bảng xếp hạng gió trực tiếp cho Thụy Điển: gió mạnh nhất ở đâu khi áp thấp Đại Tây Dương tràn vào, từ bờ biển Skåne tới vịnh Bothnia, cập nhật mỗi giờ.",
+  "leadCity": "{city} đang hứng cơn gió mạnh nhất Thụy Điển, {value} km/h. Những trận bão gây thiệt hại ở Thụy Điển đến từ hướng tây nam và chạm vào vành đai rừng trước bất cứ nơi nào khác — chỉ trong một đêm tháng Giêng năm 2005, Gudrun quật đổ khoảng 75 triệu mét khối gỗ. {count} địa phương, xếp theo tốc độ gió.",
+  "leadEmpty": "Bờ tây trống trải quanh Göteborg thường cho con số cao nhất, nhưng kẻ phải trả giá cho một cơn gió tây nam lại là những cánh rừng Småland. Ngay khi có số đo, bảng xếp hạng sẽ sắp các địa phương Thụy Điển theo tốc độ gió."
+ },
  "storm-uk": {
   "title": "Bão ở Anh — Gió & Mưa trực tiếp",
   "label": "Anh",
@@ -2054,5 +2078,13 @@
   "metaDesc": "Bảng xếp hạng gió lạnh trực tiếp của Nga: nơi cảm giác lạnh nhất ngay lúc này khi tính cả sức gió, từ Siberia tới dãy Ural, cập nhật mỗi giờ.",
   "leadCity": "Cảm giác lạnh nhất nước Nga ngay bây giờ là ở {city}, với chỉ số gió lạnh {value} °C. Từ vùng nội địa Siberia tới dãy Ural, bảng xếp hạng trực tiếp này liệt kê {count} nơi có cảm giác lạnh nhất, cập nhật mỗi giờ.",
   "leadEmpty": "Nước Nga đang lạnh buốt nhất nơi đâu — Siberia hay dãy Ural? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Yakutsk, Novosibirsk, Omsk, Chelyabinsk và nhiều nơi khác theo chỉ số gió lạnh."
+ },
+ "wind-chill-sweden": {
+  "title": "Nhiệt độ cảm nhận ở Thụy Điển — bảng xếp hạng trực tiếp",
+  "label": "Thụy Điển",
+  "metaTitle": "Nhiệt độ cảm nhận ở Thụy Điển — những giá trị lạnh nhất theo thời gian thực",
+  "metaDesc": "Bảng xếp hạng gió lạnh trực tiếp cho Thụy Điển: nơi nào lạnh nhất khi tính cả gió, từ nội địa Norrland tới bờ biển trống trải của vịnh Bothnia, cập nhật mỗi giờ.",
+  "leadCity": "Nơi khó chịu nhất Thụy Điển lúc này là {city}: {value} °C khi tính cả gió. Những con số thấp đến từ nội địa Norrland, nhưng thứ biến một ngày chỉ đơn thuần là lạnh thành ngày không thể đứng yên lại là bờ biển trống trải của vịnh Bothnia. {count} địa phương theo nhiệt độ cảm nhận.",
+  "leadEmpty": "Mùa đông Thụy Điển có hai gương mặt rất khác nhau: cái lạnh khô, lặng gió và rất sâu của nội địa, và ngọn gió từ vịnh Bothnia khiến một số đo dịu hơn lại thấy tệ hơn nhiều. Bảng xếp hạng này đo cái thứ hai, ngay khi gió và nhiệt độ cùng về."
  }
 }

@@ -1103,6 +1103,14 @@
   "leadCity": "{value} °C i {city} — ingen højere temperatur noget sted i Sudan i denne time. Den mest ubarmhjertige varme samler sig over Den Nubiske Ørken og Butana-sletten i ugerne før regnen trænger nordpå, mens Rødehavskysten bytter tør varme ud med tung fugt. Ranglisten dækker {count} byer og opdateres hver time.",
   "leadEmpty": "Er ørkenen mod nord hedere end sletterne mod øst i dag? Tabellen fyldes ud, så snart observationerne ankommer, og placerer Dongola, Atbara, Kassala, Wad Madani og El Obeid efter temperatur."
  },
+ "heatwave-sweden": {
+  "title": "Hedebølge i Sverige — live temperaturer",
+  "label": "Sverige",
+  "metaTitle": "Hedebølge i Sverige — de varmeste byer live",
+  "metaDesc": "Live varmerangliste for Sverige: de varmeste byer fra Skånes sletter til Mälardalen — og hvor langt nordpå varmen når, opdateret hver time.",
+  "leadCity": "Sveriges varmeste by er lige nu {city} med {value} °C. Svensk varme handler om langt dagslys: på denne breddegrad giver midsommeren Stockholm over atten timers sol, og de korte nætter når aldrig helt at give varmen tilbage. {count} byer efter temperatur, opdateret hver time.",
+  "leadEmpty": "Sommeren 2018 skubbede 30 °C forbi polarcirklen og satte skovene i brand — svensk varme har længe ikke kun været en sydlig historie. Så snart målingerne kommer ind, sorterer ranglisten Malmö, Växjö, Stockholm, Uppsala og byer et godt stykke længere mod nord."
+ },
  "heatwave-switzerland": {
   "title": "Hedebølge i Schweiz — live-temperaturer",
   "label": "Schweiz",
@@ -1406,6 +1414,14 @@
   "metaDesc": "Live-nedbørsnowcast for Sri Lanka til alle, der følger med i, om den våde zone eller det østlige lavland får den hårdeste omgang, sorteret på ny hver time.",
   "leadCity": "{city} tager Sri Lankas kraftigste regn lige nu — {value} mm ventes der i løbet af de næste par timer. Skyerne kan stuve op mod den våde zones bakker bag Ratnapura eller ride med nordøstmonsunen ind på kysten ved Batticaloa; uanset hvad skifter øens {count} vådeste byer orden med hvert times nowcast.",
   "leadEmpty": "Falder øens regn hårdest på den sydvestlige våde zone eller over de østlige sletter? Ranglisten fyldes ud med det første nowcast: Colombo, Ratnapura, Galle, Kalutara og Matara med den vådeste by først."
+ },
+ "heavy-rain-sweden": {
+  "title": "Kraftig regn i Sverige — live rangliste",
+  "label": "Sverige",
+  "metaTitle": "Kraftig regn i Sverige — de vådeste byer live",
+  "metaDesc": "Live regnrangliste for Sverige: hvor de næste to timer giver mest regn, fra stillestående sommertordenvejr i indlandet til atlantiske fronter på vestkysten, opdateret hver time.",
+  "leadCity": "Nowcastet lægger Sveriges kraftigste regn på {city}: {value} mm inden for to timer. Sveriges værste regn er ikke den frontale slags, der gennemvæder vestkysten en hel dag — det er sommertordenvejret, der holder op med at bevæge sig over én by, som Gävle oplevede i august 2021 med over 160 mm på en nat. {count} byer, omsorteret hver time.",
+  "leadEmpty": "Et stillestående tordenvejr kan lægge en måneds regn over én svensk by, mens nabobyen forbliver tør — derfor rangordnes der her by for by og ikke amtsvis. Tallene følger, så snart nowcastet er inde."
  },
  "heavy-rain-taiwan": {
   "title": "Skybrud i Taiwan — live-regntracker",
@@ -1887,6 +1903,14 @@
   "leadCity": "Det mest blæsende sted i Spanien lige nu er {city} med {value} km/t. Fra det atlantiske nordvest til vindtragten ved Gibraltarstrædet oplister denne live-rangliste landets {count} mest blæsende byer, opdateret hver time.",
   "leadEmpty": "Hvor stormfuldt er der i Spanien lige nu — i Galicien eller ved Gibraltarstrædet? Så snart målingerne ankommer, sorterer denne live-rangliste A Coruña, Bilbao, Tarifa, Barcelona og flere efter vindhastighed."
  },
+ "storm-sweden": {
+  "title": "Storm i Sverige — live vindrangliste",
+  "label": "Sverige",
+  "metaTitle": "Storm i Sverige — de mest blæsende byer live",
+  "metaDesc": "Live vindrangliste for Sverige: hvor det blæser hårdest, når atlantiske lavtryk trækker ind, fra Skånes kyst til Bottenvikens bredder, opdateret hver time.",
+  "leadCity": "{city} tager Sveriges hårdeste vind lige nu, {value} km/t. De svenske storme, der gør skade, kommer sydvestfra og når skovbæltet før alt andet — Gudrun væltede omkring 75 millioner kubikmeter træ på en enkelt januarnat i 2005. {count} byer, sorteret efter vindhastighed.",
+  "leadEmpty": "Den åbne vestkyst omkring Göteborg leverer som regel de højeste tal, men det er Smålands skove, der betaler for en sydvestlig. Så snart målingerne er inde, sorterer ranglisten de svenske byer efter vindhastighed."
+ },
  "storm-uk": {
   "title": "Storme i Storbritannien — live-vind og -regn",
   "label": "Storbritannien",
@@ -2022,5 +2046,13 @@
   "metaDesc": "Live-vindafkølingsrangliste for Rusland: hvor det føles koldest lige nu, når vinden regnes med, fra Sibirien til Ural, opdateret hver time.",
   "leadCity": "Det føles koldest i Rusland lige nu ved {city} med en vindafkøling på {value} °C. Fra det sibiriske indre til Ural oplister denne live-rangliste de {count} steder, der føles koldest, opdateret hver time.",
   "leadEmpty": "Hvor føles Rusland koldest lige nu — i Sibirien eller ved Ural? Så snart målingerne ankommer, sorterer denne live-rangliste Jakutsk, Novosibirsk, Omsk, Tjeljabinsk og flere efter vindafkøling."
+ },
+ "wind-chill-sweden": {
+  "title": "Vindafkøling i Sverige — live rangliste",
+  "label": "Sverige",
+  "metaTitle": "Vindafkøling i Sverige — de koldeste følte temperaturer live",
+  "metaDesc": "Live rangliste over vindafkøling for Sverige: hvor det føles koldest, når vinden regnes med, fra Norrlands indland til den åbne Bottenvikskyst, opdateret hver time.",
+  "leadCity": "Koldest føles det i Sverige ved {city} lige nu — {value} °C med vinden regnet med. De lave tal kommer fra Norrlands indland, men det er den åbne Bottenvikskyst, der gør en blot kold dag til en, man ikke kan stå stille i. {count} steder efter følt temperatur.",
+  "leadEmpty": "Den svenske vinter har to helt forskellige ansigter: indlandets tørre, stille og meget dybe kulde, og vinden fra Den Botniske Bugt, der får en mildere måling til at føles langt værre. Denne rangliste måler det andet, så snart vind og temperatur lander sammen."
  }
 }

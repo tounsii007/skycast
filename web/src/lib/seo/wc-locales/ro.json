@@ -1111,6 +1111,14 @@
   "leadCity": "{value} °C la {city} — nicăieri în Sudan nu este mai cald la această oră. Căldura cea mai apăsătoare se adună peste Deșertul Nubian și câmpia Butana în săptămânile dinaintea urcării ploilor spre nord, în timp ce coasta Mării Roșii schimbă căldura uscată pe o umiditate grea. Clasamentul acoperă {count} orașe și se reîmprospătează din oră în oră.",
   "leadEmpty": "Nordul deșertic este astăzi mai fierbinte decât câmpiile din est? Tabelul se completează de îndată ce sosesc observațiile, așezând Dongola, Atbara, Kassala, Wad Madani și El Obeid în ordinea temperaturii."
  },
+ "heatwave-sweden": {
+  "title": "Val de căldură în Suedia — temperaturi în timp real",
+  "label": "Suedia",
+  "metaTitle": "Val de căldură în Suedia — cele mai calde localități în timp real",
+  "metaDesc": "Clasament al căldurii în timp real pentru Suedia: cele mai calde localități de la câmpiile Scaniei la valea Mälaren și cât de departe spre nord ajunge căldura, actualizat din oră în oră.",
+  "leadCity": "Cea mai caldă localitate din Suedia în acest moment este {city}, cu {value} °C. Căldura suedeză ține de lumina lungă: la latitudinea asta miezul verii îi dă Stockholmului peste optsprezece ore de soare, iar nopțile scurte nu apucă niciodată să dea căldura înapoi de tot. {count} localități după temperatură, actualizate din oră în oră.",
+  "leadEmpty": "Vara lui 2018 a împins 30 °C dincolo de Cercul Polar și a dat foc pădurilor: de mult căldura suedeză nu mai e o poveste doar sudică. Imediat ce sosesc măsurătorile, clasamentul ordonează Malmö, Växjö, Stockholm, Uppsala și localități mult mai la nord."
+ },
  "heatwave-switzerland": {
   "title": "Val de căldură în Elveția — temperaturi în timp real",
   "label": "Elveția",
@@ -1422,6 +1430,14 @@
   "metaDesc": "Prognoză imediată live a precipitațiilor pentru Sri Lanka, pentru cine urmărește dacă zona umedă sau câmpiile din est primesc udătura mai serioasă, reordonată din oră în oră.",
   "leadCity": "{city} primește acum cea mai puternică ploaie din Sri Lanka — {value} mm sunt așteptați acolo în următoarele două ore. Norii pot fi îngrămădiți pe dealurile din zona umedă, în spatele orașului Ratnapura, sau purtați de musonul de nord-est spre coasta Batticaloa; oricum ar fi, cele mai ploioase {count} orașe ale insulei își schimbă ordinea la fiecare prognoză imediată orară.",
   "leadEmpty": "Cade ploaia insulei mai tare pe zona umedă din sud-vest sau peste câmpiile din est? Clasamentul se completează cu prima prognoză imediată: Colombo, Ratnapura, Galle, Kalutara și Matara, cu orașul cel mai plouat în frunte."
+ },
+ "heavy-rain-sweden": {
+  "title": "Ploi torențiale în Suedia — clasament în timp real",
+  "label": "Suedia",
+  "metaTitle": "Ploi torențiale în Suedia — cele mai ude localități în timp real",
+  "metaDesc": "Clasament al ploii în timp real pentru Suedia: unde următoarele două ore aduc cea mai multă apă, de la furtuna de vară oprită în interior până la fronturile atlantice de pe coasta de vest, actualizat din oră în oră.",
+  "leadCity": "Prognoza pe termen scurt așază cea mai puternică ploaie din Suedia peste {city}: {value} mm în două ore. Cea mai rea ploaie suedeză nu e cea frontală, care udă coasta de vest o zi întreagă — e furtuna de vară care se oprește deasupra unei singure localități, cum a pățit Gävle în august 2021, cu peste 160 mm într-o noapte. {count} localități, reordonate din oră în oră.",
+  "leadEmpty": "O furtună oprită poate lăsa ploaia unei luni peste o singură localitate suedeză, în timp ce vecina rămâne uscată — de aceea se ordonează aici localitate cu localitate, nu pe județe. Cifrele urmează imediat ce sosește prognoza."
  },
  "heavy-rain-taiwan": {
   "title": "Averse torențiale în Taiwan — monitor live al ploii",
@@ -1919,6 +1935,14 @@
   "leadCity": "Cel mai vântos loc din Spania chiar acum este {city}, la {value} km/h. Din nord-vestul atlantic până în pâlnia de vânt a Strâmtorii Gibraltar, acest clasament în timp real listează cele {count} cele mai vântoase orașe ale țării, actualizat din oră în oră.",
   "leadEmpty": "Cât de furtunoasă este Spania chiar acum — Galiția sau Strâmtoarea Gibraltar? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează A Coruña, Bilbao, Tarifa, Barcelona și altele după viteza vântului."
  },
+ "storm-sweden": {
+  "title": "Furtună în Suedia — clasament al vântului în timp real",
+  "label": "Suedia",
+  "metaTitle": "Furtună în Suedia — cele mai vântoase localități în timp real",
+  "metaDesc": "Clasament al vântului în timp real pentru Suedia: unde bate cel mai tare când intră depresiunile atlantice, de la coasta Scaniei până în Golful Botnic, actualizat din oră în oră.",
+  "leadCity": "{city} primește acum cel mai puternic vânt din Suedia, {value} km/h. Furtunile suedeze care fac pagube vin dinspre sud-vest și ajung la centura de păduri înaintea oricărui alt loc: Gudrun a doborât vreo 75 de milioane de metri cubi de lemn într-o singură noapte de ianuarie 2005. {count} localități, ordonate după viteza vântului.",
+  "leadEmpty": "Coasta vestică expusă din jurul Göteborgului dă de obicei cifrele cele mai mari, dar cel care plătește un vânt de sud-vest sunt pădurile din Småland. Imediat ce sosesc măsurătorile, clasamentul ordonează localitățile suedeze după viteza vântului."
+ },
  "storm-uk": {
   "title": "Furtuni în Regatul Unit — vânt și ploaie live",
   "label": "Regatul Unit",
@@ -2054,5 +2078,13 @@
   "metaDesc": "Clasament în timp real al temperaturii resimțite cu vânt pentru Rusia: unde se simte cel mai frig chiar acum ținând cont de vânt, din Siberia până în Munții Ural, actualizat din oră în oră.",
   "leadCity": "Cel mai frig se simte în Rusia chiar acum la {city}, o temperatură resimțită de {value} °C. Din interiorul siberian până în Munții Ural, acest clasament în timp real listează cele {count} locuri unde se simte cel mai frig, actualizat din oră în oră.",
   "leadEmpty": "Unde se simte cel mai frig în Rusia acum — Siberia sau Munții Ural? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Iakutsk, Novosibirsk, Omsk, Celeabinsk și altele după temperatura resimțită cu vânt."
+ },
+ "wind-chill-sweden": {
+  "title": "Temperatura resimțită în Suedia — clasament în timp real",
+  "label": "Suedia",
+  "metaTitle": "Temperatura resimțită în Suedia — cele mai reci valori în timp real",
+  "metaDesc": "Clasament al răcirii eoliene în timp real pentru Suedia: unde e cel mai frig după ce se pune vântul la socoteală, din interiorul Norrlandului până pe coasta deschisă a Golfului Botnic, actualizat din oră în oră.",
+  "leadCity": "Locul în care se stă cel mai greu acum în Suedia este {city}: {value} °C cu vântul pus la socoteală. Cifrele mici vin din interiorul Norrlandului, dar coasta deschisă a Golfului Botnic e cea care preface o zi doar rece într-una în care nu poți sta locului. {count} localități după temperatura resimțită.",
+  "leadEmpty": "Iarna suedeză are două fețe foarte diferite: frigul uscat, liniștit și foarte adânc al interiorului, și vântul dinspre Golful Botnic, care face o valoare mai blândă să pară cu mult mai rea. Clasamentul măsoară a doua, imediat ce vântul și temperatura ajung împreună."
  }
 }

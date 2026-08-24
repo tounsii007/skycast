@@ -1111,6 +1111,14 @@
   "leadCity": "{value} °C v meste {city} — vyššiu teplotu nehlási v túto hodinu nikde v Sudáne. Najkrutejšie teplo sa hromadí nad Núbijskou púšťou a rovinami Butana v týždňoch pred tým, než dažde postúpia na sever, kým pobrežie Červeného mora vymieňa suché teplo za ťaživú vlhkosť. Rebríček pokrýva {count} miest a obnovuje sa každú hodinu.",
   "leadEmpty": "Prekonáva dnes púštny sever východné roviny? Tabuľka sa naplní hneď, ako dorazia pozorovania, a zaradí Dongolu, Atbaru, Kassalu, Wad Madani a El Obeid podľa teploty."
  },
+ "heatwave-sweden": {
+  "title": "Vlna horúčav vo Švédsku — teploty naživo",
+  "label": "Švédsko",
+  "metaTitle": "Vlna horúčav vo Švédsku — najteplejšie miesta naživo",
+  "metaDesc": "Živý rebríček horúčav pre Švédsko: najteplejšie miesta od rovín Skåne po údolie Mälaren — a ako ďaleko na sever horúčava siaha, aktualizované každú hodinu.",
+  "leadCity": "Najteplejším miestom Švédska je práve teraz {city} s {value} °C. Švédska horúčava je vecou dlhého svetla: na tejto šírke dá vrcholné leto Štokholmu vyše osemnásť hodín slnka a krátke noci teplo nikdy celkom nevrátia. {count} miest podľa teploty, obnovované každú hodinu.",
+  "leadEmpty": "Leto 2018 pretlačilo 30 °C za polárny kruh a zapálilo lesy — švédska horúčava už dávno nie je len južná záležitosť. Len čo dorazia namerané hodnoty, rebríček zoradí Malmö, Växjö, Štokholm, Uppsalu a miesta o poriadny kus severnejšie."
+ },
  "heatwave-switzerland": {
   "title": "Horúčavy vo Švajčiarsku — teploty naživo",
   "label": "Švajčiarsko",
@@ -1422,6 +1430,14 @@
   "metaDesc": "Živý nowcast zrážok pre Srí Lanku pre všetkých, čo sledujú, či dostáva tvrdšie namočenie vlhká zóna, alebo východné nížiny, s novým poradím každú hodinu.",
   "leadCity": "{city} znáša práve teraz najvýdatnejší dážď na Srí Lanke — v najbližších dvoch hodinách sa tu očakáva {value} mm. Oblačnosť môže byť opretá o kopce vlhkej zóny za Ratnapurou alebo prichádzať so severovýchodným monzúnom na pobrežie pri Batticaloe; tak či onak, {count} najdaždivejších miest ostrova mení poradie s každým hodinovým nowcastom.",
   "leadEmpty": "Padá dážď na ostrove najsilnejšie na juhozápadnú vlhkú zónu, alebo na východné roviny? Rebríček sa naplní s prvým nowcastom: Kolombo, Ratnapura, Galle, Kalutara a Matara, na čele s najdaždivejším mestom."
+ },
+ "heavy-rain-sweden": {
+  "title": "Prívalový dážď vo Švédsku — živý rebríček",
+  "label": "Švédsko",
+  "metaTitle": "Prívalový dážď vo Švédsku — najmokrejšie miesta naživo",
+  "metaDesc": "Živý rebríček zrážok pre Švédsko: kde najbližšie dve hodiny prinesú najviac dažďa, od stojacej letnej búrky vo vnútrozemí po atlantické fronty na západnom pobreží, aktualizované každú hodinu.",
+  "leadCity": "Krátkodobá predpoveď kladie najsilnejší dážď Švédska na {city}: {value} mm počas dvoch hodín. Najhorší švédsky dážď nie je ten frontálny, čo premočí západné pobrežie celý deň — je to letná búrka, ktorá sa prestane hýbať nad jediným miestom, ako zažilo Gävle v auguste 2021 s vyše 160 mm za noc. {count} miest, preraďovaných každú hodinu.",
+  "leadEmpty": "Stojaca búrka dokáže vyliať na jedno švédske mesto mesačné zrážky, kým susedné zostane suché — preto sa tu radí mesto po meste, a nie po krajoch. Čísla prídu spolu s predpoveďou."
  },
  "heavy-rain-taiwan": {
   "title": "Prívalové dažde na Taiwane — sledovanie naživo",
@@ -1919,6 +1935,14 @@
   "leadCity": "Najveternejším miestom Španielska je práve teraz {city} s {value} km/h. Od atlantického severozápadu po veterný Gibraltársky prieliv uvádza tento živý rebríček {count} najveternejších miest krajiny, s hodinovou aktualizáciou.",
   "leadEmpty": "Aké búrlivé je práve teraz Španielsko — Galícia, alebo Gibraltársky prieliv? Len čo dorazia merania, tento živý rebríček zoradí A Coruñu, Bilbao, Tarifu, Barcelonu a ďalšie podľa rýchlosti vetra."
  },
+ "storm-sweden": {
+  "title": "Víchrica vo Švédsku — živý rebríček vetra",
+  "label": "Švédsko",
+  "metaTitle": "Víchrica vo Švédsku — najveternejšie miesta naživo",
+  "metaDesc": "Živý rebríček vetra pre Švédsko: kde fúka najsilnejšie, keď prichádzajú atlantické tlakové níže, od pobrežia Skåne po Botnický záliv, aktualizované každú hodinu.",
+  "leadCity": "{city} dostáva práve teraz najsilnejší vietor vo Švédsku, {value} km/h. Švédske víchrice, ktoré narobia škodu, prichádzajú z juhozápadu a k lesnému pásu dorazia skôr než kamkoľvek inam — Gudrun položila za jedinú januárovú noc roku 2005 asi 75 miliónov kubíkov dreva. {count} miest, zoradených podľa rýchlosti vetra.",
+  "leadEmpty": "Otvorené západné pobrežie okolo Göteborgu dáva zvyčajne najvyššie čísla, ale za juhozápadný vietor platia lesy Smålandu. Len čo prídu namerané hodnoty, rebríček zoradí švédske miesta podľa rýchlosti vetra."
+ },
  "storm-uk": {
   "title": "Búrky v Spojenom kráľovstve — vietor a dážď naživo",
   "label": "Spojené kráľovstvo",
@@ -2054,5 +2078,13 @@
   "metaDesc": "Živý rebríček pocitového chladu pre Rusko: kde je po započítaní vetra práve pocitovo najchladnejšie, od Sibíri po Ural, aktualizované každú hodinu.",
   "leadCity": "Pocitovo najchladnejšie je v Rusku práve teraz v meste {city} s pocitovou teplotou {value} °C. Od sibírskeho vnútrozemia po Ural uvádza tento živý rebríček {count} miest, kde je pocitovo najchladnejšie, s hodinovou aktualizáciou.",
   "leadEmpty": "Kde je v Rusku pocitovo najchladnejšie — na Sibíri, alebo na Urale? Len čo pribudnú merania, tento živý rebríček zoradí Jakutsk, Novosibirsk, Omsk, Čeľabinsk a ďalšie podľa pocitového chladu."
+ },
+ "wind-chill-sweden": {
+  "title": "Pocitová teplota vo Švédsku — živý rebríček",
+  "label": "Švédsko",
+  "metaTitle": "Pocitová teplota vo Švédsku — najnižšie hodnoty naživo",
+  "metaDesc": "Živý rebríček ochladenia vetrom pre Švédsko: kde je najchladnejšie, keď sa započíta vietor, z vnútrozemia Norrlandu po otvorené pobrežie Botnického zálivu, aktualizované každú hodinu.",
+  "leadCity": "Najhoršie je práve teraz vo Švédsku v {city} — {value} °C so započítaným vetrom. Nízke čísla dodá vnútrozemie Norrlandu, no je to otvorené pobrežie Botnického zálivu, čo premení iba chladný deň na deň, v ktorom sa nedá stáť na mieste. {count} miest podľa pocitovej teploty.",
+  "leadEmpty": "Švédska zima má dve celkom odlišné tváre: suchý, bezveterný a veľmi hlboký mráz vnútrozemia a vietor z Botnického zálivu, pre ktorý miernejšia hodnota pôsobí oveľa horšie. Tento rebríček meria to druhé, len čo vietor a teplota dorazia spolu."
  }
 }

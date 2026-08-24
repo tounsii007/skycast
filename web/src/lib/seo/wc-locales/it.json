@@ -1111,6 +1111,14 @@
   "leadCity": "{value} °C a {city}: in questa ora non c'è temperatura più alta in tutto il Sudan. Il caldo più duro si raccoglie sul deserto di Nubia e sulle pianure della Butana nelle settimane che precedono la risalita delle piogge verso nord, mentre la costa del Mar Rosso baratta il caldo secco con un'umidità pesante. La classifica copre {count} città e si aggiorna ogni ora.",
   "leadEmpty": "Il deserto del nord è più caldo delle pianure orientali oggi? La tabella si riempie non appena arrivano le osservazioni, mettendo in ordine di temperatura Dongola, Atbara, Kassala, Wad Madani ed El Obeid."
  },
+ "heatwave-sweden": {
+  "title": "Ondata di calore in Svezia — temperature in tempo reale",
+  "label": "Svezia",
+  "metaTitle": "Ondata di calore in Svezia — le località più calde in tempo reale",
+  "metaDesc": "Classifica del caldo in tempo reale per la Svezia: le località più calde dalle pianure della Scania alla valle del Mälaren, e quanto in alto verso nord arriva il caldo, aggiornata ogni ora.",
+  "leadCity": "La località più calda della Svezia in questo momento è {city}, con {value} °C. Il caldo svedese è una questione di luce lunga: a questa latitudine il pieno estate regala a Stoccolma più di diciotto ore di sole, e le notti brevi non restituiscono mai del tutto il calore. {count} località per temperatura, aggiornate ogni ora.",
+  "leadEmpty": "L'estate del 2018 spinse i 30 °C oltre il circolo polare e diede fuoco alle foreste: il caldo svedese ha smesso da tempo di essere una faccenda meridionale. Appena arrivano i rilevamenti la classifica ordina Malmö, Växjö, Stoccolma, Uppsala e località parecchio più a nord."
+ },
  "heatwave-switzerland": {
   "title": "Ondata di caldo in Svizzera — Temperature in diretta",
   "label": "Svizzera",
@@ -1422,6 +1430,14 @@
   "metaDesc": "Nowcast delle piogge in tempo reale per lo Sri Lanka, per chi vuole capire se a prendersi l'acquazzone è la zona umida o le pianure orientali, riordinato ogni ora.",
   "leadCity": "{city} sta prendendo la pioggia più forte dello Sri Lanka in questo momento: {value} mm attesi lì nelle prossime due ore. Le nubi possono essere addossate ai rilievi della zona umida dietro Ratnapura oppure cavalcare il monsone di nord-est fino alla costa di Batticaloa; in ogni caso le {count} città più piovose dell'isola cambiano ordine a ogni nowcast orario.",
   "leadEmpty": "La pioggia dell'isola cade più forte sulla zona umida sud-occidentale o sulle pianure orientali? La classifica si riempie con il primo nowcast: Colombo, Ratnapura, Galle, Kalutara e Matara, dalla città più bagnata."
+ },
+ "heavy-rain-sweden": {
+  "title": "Pioggia intensa in Svezia — classifica in tempo reale",
+  "label": "Svezia",
+  "metaTitle": "Pioggia intensa in Svezia — le località più bagnate in tempo reale",
+  "metaDesc": "Classifica della pioggia in tempo reale per la Svezia: dove le prossime due ore porteranno più acqua, dal temporale estivo fermo nell'interno ai fronti atlantici della costa occidentale, aggiornata ogni ora.",
+  "leadCity": "Il nowcast posa la pioggia più intensa della Svezia su {city}: {value} mm entro due ore. La peggior pioggia svedese non è quella frontale che inzuppa la costa occidentale per un giorno intero, è il temporale estivo che smette di muoversi sopra una sola località, come capitò a Gävle nell'agosto 2021 con oltre 160 mm in una notte. {count} località, riordinate ogni ora.",
+  "leadEmpty": "Un temporale fermo può scaricare la pioggia di un mese su una località svedese mentre quella accanto resta asciutta: per questo qui si ordina località per località e non per contea. Le cifre seguiranno appena arriva il nowcast."
  },
  "heavy-rain-taiwan": {
   "title": "Rovesci a Taiwan — Monitoraggio pioggia in tempo reale",
@@ -1919,6 +1935,14 @@
   "leadCity": "In questo momento la località più ventosa della Spagna è {city}, con {value} km/h. Dal nord-ovest atlantico all'imbuto di vento dello Stretto di Gibilterra, questa classifica in diretta elenca le {count} città più ventose del Paese, aggiornata ogni ora.",
   "leadEmpty": "Quanto è tempestosa la Spagna in questo momento, in Galizia o sullo Stretto di Gibilterra? Appena arrivano i dati, questa classifica in diretta ordina La Coruña, Bilbao, Tarifa, Barcellona e altre città per velocità del vento."
  },
+ "storm-sweden": {
+  "title": "Tempesta in Svezia — classifica del vento in tempo reale",
+  "label": "Svezia",
+  "metaTitle": "Tempesta in Svezia — le località più ventose in tempo reale",
+  "metaDesc": "Classifica del vento in tempo reale per la Svezia: dove soffia più forte quando arrivano le depressioni atlantiche, dalla costa della Scania al golfo di Botnia, aggiornata ogni ora.",
+  "leadCity": "È {city} a prendersi il vento più forte della Svezia, {value} km/h. Le tempeste svedesi che fanno danni arrivano da sud-ovest e raggiungono la fascia boschiva prima di ogni altra cosa: Gudrun abbatté circa 75 milioni di metri cubi di legname in una sola notte di gennaio del 2005. {count} località, ordinate per velocità del vento.",
+  "leadEmpty": "La costa occidentale esposta attorno a Göteborg dà quasi sempre i numeri più alti, ma a pagare un vento di sud-ovest sono i boschi dello Småland. Appena arrivano i rilevamenti, questa classifica ordina le località svedesi per velocità del vento."
+ },
  "storm-uk": {
   "title": "Tempeste nel Regno Unito — vento e pioggia in tempo reale",
   "label": "Regno Unito",
@@ -2054,5 +2078,13 @@
   "metaDesc": "Classifica del freddo percepito in tempo reale per la Russia: dove fa più freddo in questo momento tenendo conto del vento, dalla Siberia agli Urali, aggiornata ogni ora.",
   "leadCity": "In questo momento in Russia il freddo più pungente si sente a {city}, con una temperatura percepita di {value} °C. Dall'entroterra siberiano agli Urali, questa classifica in diretta elenca le {count} località dove fa più freddo, aggiornata ogni ora.",
   "leadEmpty": "Dove fa più freddo in Russia in questo momento, in Siberia o sugli Urali? Appena arrivano i dati, questa classifica in diretta ordina Jakutsk, Novosibirsk, Omsk, Čeljabinsk e altre località per temperatura percepita."
+ },
+ "wind-chill-sweden": {
+  "title": "Temperatura percepita in Svezia — classifica in tempo reale",
+  "label": "Svezia",
+  "metaTitle": "Temperatura percepita in Svezia — i valori più freddi in tempo reale",
+  "metaDesc": "Classifica del raffreddamento da vento in tempo reale per la Svezia: dove fa più freddo una volta contato il vento, dall'interno del Norrland alla costa aperta del golfo di Botnia, aggiornata ogni ora.",
+  "leadCity": "Il punto in cui in Svezia si soffre di più adesso è {city}: {value} °C con il vento contato. I numeri bassi li mette l'interno del Norrland, ma è la costa aperta del golfo di Botnia a trasformare una giornata semplicemente fredda in una in cui non si può stare fermi. {count} località per percepita.",
+  "leadEmpty": "L'inverno svedese ha due volti molto diversi: il freddo secco, immobile e profondissimo dell'interno, e il vento dal golfo di Botnia che rende un valore più mite molto peggiore. Questa classifica misura il secondo, appena vento e temperatura arrivano insieme."
  }
 }

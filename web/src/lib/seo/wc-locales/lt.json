@@ -1111,6 +1111,14 @@
   "leadCity": "{value} °C mieste {city} — aukštesnės temperatūros šią valandą Sudane niekur nėra. Alinamiausias karštis telkiasi virš Nubijos dykumos ir Butanos lygumų tomis savaitėmis, kol liūtys dar nepastūmėjo į šiaurę, o Raudonosios jūros pakrantė sausą karštį iškeičia į sunkią drėgmę. Reitingas apima {count} miestus ir atnaujinamas kas valandą.",
   "leadEmpty": "Ar dykumų šiaurė šiandien karštesnė už rytų lygumas? Lentelė užsipildys, vos pasirodžius stebėjimams, ir pagal temperatūrą sustatys Dongolą, Atbarą, Kasalą, Vad Madanį ir El Obeidą."
  },
+ "heatwave-sweden": {
+  "title": "Karščio banga Švedijoje — tiesioginės temperatūros",
+  "label": "Švedija",
+  "metaTitle": "Karščio banga Švedijoje — šilčiausios vietovės tiesiogiai",
+  "metaDesc": "Tiesioginė karščio rikiuotė Švedijai: šilčiausios vietovės nuo Skonės lygumų iki Meliareno slėnio — ir kaip toli į šiaurę karštis nusidriekia, atnaujinama kas valandą.",
+  "leadCity": "Šilčiausia vietovė Švedijoje dabar yra {city} su {value} °C. Švedų karštis yra ilgos šviesos reikalas: šioje platumoje vasaros įkarštis duoda Stokholmui daugiau nei aštuoniolika saulės valandų, o trumpos naktys šilumos niekada iki galo nebegrąžina. {count} vietovių pagal temperatūrą, atnaujinama kas valandą.",
+  "leadEmpty": "2018-ųjų vasara nustūmė 30 °C už poliarinio rato ir padegė miškus — švedų karštis jau seniai nebėra vien pietietiška istorija. Kai tik ateis matavimai, rikiuotė surikiuos Malmę, Vekšę, Stokholmą, Upsalą ir vietoves gerokai toliau į šiaurę."
+ },
  "heatwave-switzerland": {
   "title": "Karščio banga Šveicarijoje — tiesioginės temperatūros",
   "label": "Šveicarija",
@@ -1422,6 +1430,14 @@
   "metaDesc": "Tiesioginė lietaus prognozė Šri Lankai tiems, kas stebi, kur merkia labiau — pietvakarių drėgnojoje zonoje ar rytų žemumose, perrikiuojama kas valandą.",
   "leadCity": "{city} šiuo metu sulaukia smarkiausio Šri Lankos lietaus — artimiausiomis valandomis ten laukiama {value} mm. Debesys gali būti prigludę prie drėgnosios zonos kalvų už Ratnapuros arba šiaurės rytų musono nešami ant Batikaloa pakrantės; bet kuriuo atveju {count} lietingiausi salos miestai keičia tvarką su kiekviena valandine prognoze.",
   "leadEmpty": "Kur salos lietus krinta smarkiausiai — pietvakarių drėgnojoje zonoje ar virš rytų lygumų? Reitingas užsipildys su pirmąja artimiausio meto prognoze: Kolombas, Ratnapura, Galė, Kalutara ir Matara, lietingiausias miestas priekyje."
+ },
+ "heavy-rain-sweden": {
+  "title": "Smarkus lietus Švedijoje — tiesioginė rikiuotė",
+  "label": "Švedija",
+  "metaTitle": "Smarkus lietus Švedijoje — šlapiausios vietovės tiesiogiai",
+  "metaDesc": "Tiesioginė kritulių rikiuotė Švedijai: kur artimiausios dvi valandos duos daugiausia lietaus, nuo gilumoje sustojusios vasaros audros iki Atlanto frontų vakarinėje pakrantėje, atnaujinama kas valandą.",
+  "leadCity": "Trumpalaikė prognozė deda stipriausią Švedijos lietų ant {city}: {value} mm per dvi valandas. Blogiausias švedų lietus nėra tas frontinis, kuris vakarinę pakrantę mirko visą dieną — tai vasaros audra, kuri nustoja judėti virš vienos vienintelės vietovės, kaip Jevlė patyrė 2021-ųjų rugpjūtį su daugiau kaip 160 mm per naktį. {count} vietovių, perrikiuojamų kas valandą.",
+  "leadEmpty": "Sustojusi audra gali ant vienos švedų vietovės išlieti mėnesio kritulius, kol kaimyninė lieka sausa — todėl čia rikiuojama vietovė po vietovės, o ne pagal apskritis. Skaičiai ateis kartu su prognoze."
  },
  "heavy-rain-taiwan": {
   "title": "Liūtys Taivane — tiesioginis lietaus sekiklis",
@@ -1919,6 +1935,14 @@
   "leadCity": "Vėjuotiausia Ispanijoje vieta dabar — {city}, {value} km/h. Nuo Atlanto šiaurės vakarų iki vėjų koridoriaus prie Gibraltaro sąsiaurio šis tiesioginis reitingas išvardija {count} vėjuotiausius šalies miestus ir atnaujinamas kas valandą.",
   "leadEmpty": "Kokios audros dabar Ispanijoje — Galisijoje ar prie Gibraltaro sąsiaurio? Kai pasirodys matavimai, šis tiesioginis reitingas pagal vėjo greitį surikiuos A Korunją, Bilbao, Tarifą, Barseloną ir kitus."
  },
+ "storm-sweden": {
+  "title": "Audra Švedijoje — tiesioginė vėjo rikiuotė",
+  "label": "Švedija",
+  "metaTitle": "Audra Švedijoje — vėjuočiausios vietovės tiesiogiai",
+  "metaDesc": "Tiesioginė vėjo rikiuotė Švedijai: kur pučia stipriausiai, kai ateina Atlanto ciklonai, nuo Skonės pakrantės iki Botnijos įlankos, atnaujinama kas valandą.",
+  "leadCity": "{city} dabar gauna stipriausią vėją Švedijoje, {value} km/val. Tos švedų audros, kurios daro žalą, ateina iš pietvakarių ir miškų juostą pasiekia anksčiau nei bet kurią kitą vietą — Gudrun per vieną 2005-ųjų sausio naktį išvertė apie 75 milijonus kubinių metrų medienos. {count} vietovių, surikiuotų pagal vėjo greitį.",
+  "leadEmpty": "Atvira vakarinė pakrantė aplink Geteborgą paprastai duoda didžiausius skaičius, bet už pietvakarių vėją moka Smolando miškai. Kai tik ateis matavimai, rikiuotė surikiuos Švedijos vietoves pagal vėjo greitį."
+ },
  "storm-uk": {
   "title": "Audros Jungtinėje Karalystėje — tiesioginiai vėjas ir lietus",
   "label": "Jungtinė Karalystė",
@@ -2054,5 +2078,13 @@
   "metaDesc": "Tiesioginis vėjo pojūčio temperatūros reitingas Rusijai: kur šiuo metu jaučiama šalčiausia įvertinus vėją, nuo Sibiro iki Uralo, atnaujinama kas valandą.",
   "leadCity": "Šalčiausia Rusijoje dabar jaučiama {city}, kur vėjo pojūčio temperatūra siekia {value} °C. Nuo Sibiro gilumos iki Uralo šis tiesioginis reitingas išvardija {count} vietas, kuriose jaučiama šalčiausia, ir atnaujinamas kas valandą.",
   "leadEmpty": "Kur šiuo metu Rusijoje jaučiama šalčiausia — Sibire ar Urale? Kai pasirodys matavimai, šis tiesioginis reitingas pagal vėjo pojūčio temperatūrą surikiuos Jakutską, Novosibirską, Omską, Čeliabinską ir kitus."
+ },
+ "wind-chill-sweden": {
+  "title": "Vėjo vėsa Švedijoje — tiesioginė rikiuotė",
+  "label": "Švedija",
+  "metaTitle": "Vėjo vėsa Švedijoje — šalčiausi pojūčiai tiesiogiai",
+  "metaDesc": "Tiesioginė vėjo vėsos rikiuotė Švedijai: kur šalčiausia įskaičiavus vėją, nuo Norlando gilumos iki atviros Botnijos įlankos pakrantės, atnaujinama kas valandą.",
+  "leadCity": "Sunkiausia dabar Švedijoje yra {city}: {value} °C su įskaičiuotu vėju. Mažus skaičius duoda Norlando giluma, bet būtent atvira Botnijos įlankos pakrantė paverčia paprasčiausiai šaltą dieną tokia, kurioje negali pastovėti vietoje. {count} vietovių pagal pojūtį.",
+  "leadEmpty": "Švedų žiema turi du visiškai skirtingus veidus: sausą, bevėją ir labai gilų šalį gilumoje bei vėją nuo Botnijos įlankos, dėl kurio švelnesnis rodmuo jaučiasi kur kas blogiau. Ši rikiuotė matuoja antrąjį, kai tik vėjas ir temperatūra ateina kartu."
  }
 }

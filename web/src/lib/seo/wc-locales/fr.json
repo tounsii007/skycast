@@ -1111,6 +1111,14 @@
   "leadCity": "{value} °C à {city} — aucune température plus élevée au Soudan à cette heure. La chaleur la plus éprouvante s'installe sur le désert de Nubie et les plaines de la Butana dans les semaines qui précèdent la remontée des pluies, tandis que la côte de la mer Rouge échange la chaleur sèche contre une lourde humidité. Le classement couvre {count} villes et s'actualise chaque heure.",
   "leadEmpty": "Le nord désertique est-il plus chaud que les plaines de l'Est aujourd'hui ? Le tableau se remplit dès l'arrivée des observations, plaçant Dongola, Atbara, Kassala, Wad Madani et El-Obeid en ordre de température."
  },
+ "heatwave-sweden": {
+  "title": "Canicule en Suède — températures en direct",
+  "label": "Suède",
+  "metaTitle": "Canicule en Suède — les localités les plus chaudes en direct",
+  "metaDesc": "Classement de la chaleur en direct pour la Suède : les localités les plus chaudes des plaines de Scanie à la vallée du Mälar, et jusqu'où la chaleur remonte vers le nord, actualisé chaque heure.",
+  "leadCity": "La localité la plus chaude de Suède en ce moment est {city}, à {value} °C. La chaleur suédoise est affaire de longue lumière : à cette latitude, le plein été donne à Stockholm plus de dix-huit heures de soleil, et les nuits courtes ne rendent jamais tout à fait la chaleur. {count} localités par température, actualisées chaque heure.",
+  "leadEmpty": "L'été 2018 a poussé les 30 °C au-delà du cercle polaire et enflammé les forêts : la chaleur suédoise n'est plus depuis longtemps une affaire méridionale. Dès l'arrivée des relevés, le classement triera Malmö, Växjö, Stockholm, Uppsala et des localités bien plus au nord."
+ },
  "heatwave-switzerland": {
   "title": "Canicule en Suisse — températures en direct",
   "label": "Suisse",
@@ -1422,6 +1430,14 @@
   "metaDesc": "Prévision immédiate des pluies pour le Sri Lanka : qui, de la zone humide ou des basses terres de l'Est, prend la plus forte saucée ? Le classement est retrié chaque heure.",
   "leadCity": "{city} reçoit les pluies les plus fortes du Sri Lanka en ce moment — {value} mm y sont attendus dans les deux prochaines heures. Les nuages peuvent être bloqués contre les collines de la zone humide derrière Ratnapura ou portés par la mousson de nord-est sur la côte de Batticaloa ; dans les deux cas, les {count} villes les plus arrosées de l'île changent d'ordre à chaque prévision immédiate horaire.",
   "leadEmpty": "La pluie de l'île tombe-t-elle plus fort sur la zone humide du Sud-Ouest ou sur les plaines de l'Est ? Le classement se remplira à la première prévision immédiate : Colombo, Ratnapura, Galle, Kalutara et Matara, la ville la plus arrosée en tête."
+ },
+ "heavy-rain-sweden": {
+  "title": "Fortes pluies en Suède — classement en direct",
+  "label": "Suède",
+  "metaTitle": "Fortes pluies en Suède — les localités les plus arrosées en direct",
+  "metaDesc": "Classement des pluies en direct pour la Suède : où les deux prochaines heures apporteront le plus d'eau, de l'orage d'été bloqué à l'intérieur aux fronts atlantiques de la côte ouest, actualisé chaque heure.",
+  "leadCity": "Le nowcast pose la pluie la plus forte de Suède sur {city} : {value} mm en deux heures. La pire pluie suédoise n'est pas celle des fronts qui trempent la côte ouest une journée entière — c'est l'orage d'été qui cesse d'avancer au-dessus d'une seule localité, comme Gävle l'a vécu en août 2021 avec plus de 160 mm en une nuit. {count} localités, reclassées toutes les heures.",
+  "leadEmpty": "Un orage bloqué peut déverser un mois de pluie sur une localité suédoise pendant que la voisine reste au sec — d'où un classement localité par localité plutôt que par province. Les chiffres suivront dès l'arrivée du nowcast."
  },
  "heavy-rain-taiwan": {
   "title": "Pluies diluviennes à Taïwan — suivi en direct",
@@ -1919,6 +1935,14 @@
   "leadCity": "L'endroit le plus venté d'Espagne est en ce moment {city}, avec {value} km/h. Du nord-ouest atlantique au couloir venteux du détroit de Gibraltar, ce classement en direct recense les {count} villes les plus ventées du pays, actualisé chaque heure.",
   "leadEmpty": "Quelle est l'intensité des tempêtes en Espagne en ce moment — en Galice ou au détroit de Gibraltar ? Dès l'arrivée des relevés, ce classement en direct trie La Corogne, Bilbao, Tarifa, Barcelone et d'autres par vitesse du vent."
  },
+ "storm-sweden": {
+  "title": "Tempête en Suède — classement du vent en direct",
+  "label": "Suède",
+  "metaTitle": "Tempête en Suède — les localités les plus venteuses en direct",
+  "metaDesc": "Classement du vent en direct pour la Suède : où le vent souffle le plus fort quand les dépressions atlantiques arrivent, de la côte de Scanie au golfe de Botnie, actualisé chaque heure.",
+  "leadCity": "C'est {city} qui prend le vent le plus fort de Suède, {value} km/h. Les tempêtes suédoises qui font des dégâts viennent du sud-ouest et atteignent la ceinture forestière avant tout le reste : Gudrun a jeté à terre quelque 75 millions de mètres cubes de bois en une seule nuit de janvier 2005. {count} localités, triées par vitesse du vent.",
+  "leadEmpty": "La côte ouest exposée autour de Göteborg donne le plus souvent les chiffres les plus élevés, mais ce sont les forêts du Småland qui paient un vent de sud-ouest. Dès l'arrivée des relevés, ce classement triera les localités suédoises par vitesse du vent."
+ },
  "storm-uk": {
   "title": "Tempêtes au Royaume-Uni — vent et pluie en direct",
   "label": "Royaume-Uni",
@@ -2054,5 +2078,13 @@
   "metaDesc": "Classement du refroidissement éolien en direct pour la Russie : où le froid ressenti est le plus vif en ce moment une fois le vent pris en compte, de la Sibérie à l'Oural, actualisé chaque heure.",
   "leadCity": "C'est à {city} que le froid ressenti est le plus mordant en Russie en ce moment, avec un refroidissement éolien de {value} °C. De l'intérieur sibérien à l'Oural, ce classement en direct recense les {count} lieux où le froid ressenti est le plus vif, actualisé chaque heure.",
   "leadEmpty": "Où le froid ressenti est-il le plus vif en Russie en ce moment — en Sibérie ou dans l'Oural ? Dès l'arrivée des relevés, ce classement en direct trie Iakoutsk, Novossibirsk, Omsk, Tcheliabinsk et d'autres par refroidissement éolien."
+ },
+ "wind-chill-sweden": {
+  "title": "Refroidissement éolien en Suède — classement en direct",
+  "label": "Suède",
+  "metaTitle": "Refroidissement éolien en Suède — les ressentis les plus froids en direct",
+  "metaDesc": "Classement du refroidissement éolien en direct pour la Suède : où il fait le plus froid une fois le vent compté, de l'intérieur du Norrland à la côte ouverte du golfe de Botnie, actualisé chaque heure.",
+  "leadCity": "En Suède, l'endroit le plus rude en ce moment est {city} : {value} °C une fois le vent compté. Les chiffres bas viennent de l'intérieur du Norrland, mais c'est la côte ouverte du golfe de Botnie qui transforme une journée simplement froide en une journée où l'on ne peut pas rester immobile. {count} localités par ressenti.",
+  "leadEmpty": "L'hiver suédois a deux visages très différents : le froid sec, calme et très profond de l'intérieur, et le vent du golfe de Botnie qui rend un relevé plus doux nettement plus pénible. Ce classement mesure le second, dès que vent et température arrivent ensemble."
  }
 }

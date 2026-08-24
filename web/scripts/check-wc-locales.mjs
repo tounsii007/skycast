@@ -47,6 +47,16 @@ const ASCII_IN_CJK = /(?<=[぀-ヿ一-鿿])[,?;:]|[,?;:](?=[぀-ヿ一-鿿])/;
 /** CJK and Korean pack far more meaning per character; measured floors are ~0.24 (zh) / 0.36 (ja). */
 const DENSE = new Set(["ja", "zh", "ko"]);
 
+// Script mixing. Writing a Cyrillic or CJK sentence on a Latin keyboard makes it very easy to
+// leave one word behind in the wrong alphabet — "за една januарска нощ", "从北land内陆". Both
+// render, both read as a typo to a native speaker, and nothing else here notices: the string is
+// present, the right length, not English, and carries its tokens. Units, brand names, place names
+// in Latin script and the {tokens} are legitimate, so the check exempts the ones we actually use
+// and flags a Latin run of two or more letters welded to a non-Latin word.
+const NON_LATIN_LANGS = new Set(["ru", "uk", "bg", "ja", "zh", "ko"]);
+const LATIN_OK = /(km\/h|km\/t|km|mm|cm|AQI|UV|PM|°C|°|https?|Weathervio|skybrud|Skybrud|\{city\}|\{value\}|\{valueKm\}|\{count\})/;
+const SCRIPT_MIX = /[Ѐ-ӿ぀-ヿ一-鿿가-힯][A-Za-z]{2,}|[A-Za-z]{2,}[Ѐ-ӿ぀-ヿ一-鿿가-힯]/g;
+
 const source = JSON.parse(readFileSync(join(dir, "_source-en.json"), "utf8"));
 /** Topics whose English copy puts a unit immediately after the value (heat °C, storm km/h, snow cm…). */
 const valueTok = (s) => (s.includes("{valueKm}") ? "{valueKm}" : "{value}");
@@ -110,6 +120,15 @@ for (const file of files.sort()) {
     if (lang === "ja" || lang === "zh") {
       for (const f of FIELDS) {
         if (CJK.test(e[f]) && ASCII_IN_CJK.test(e[f])) bad(slug, `${f} uses ASCII punctuation inside CJK — use ，？；：`);
+      }
+    }
+
+    if (NON_LATIN_LANGS.has(lang)) {
+      for (const f of FIELDS) {
+        for (const m of e[f].matchAll(SCRIPT_MIX)) {
+          const ctx = e[f].slice(Math.max(0, m.index - 12), m.index + m[0].length + 12);
+          if (!LATIN_OK.test(ctx)) bad(slug, `${f} mixes scripts: "…${ctx}…"`);
+        }
       }
     }
 

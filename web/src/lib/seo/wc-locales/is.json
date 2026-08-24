@@ -1111,6 +1111,14 @@
   "leadCity": "Hærri hiti mælist hvergi í Súdan á þessari stundu en {value} °C í {city}. Steikjandi hitinn safnast yfir Núbíueyðimörkinni og Butana-sléttunum vikurnar áður en rigningarnar ýtast norður, á meðan strönd Rauðahafsins skiptir þurrum hita fyrir þungan raka. Röðunin nær yfir {count} borgir og uppfærist á klukkustundar fresti.",
   "leadEmpty": "Er eyðimörkin í norðri heitari en slétturnar í austri í dag? Taflan fyllist um leið og athuganir berast og raðar Dongola, Atbara, Kassala, Wad Madani og El Obeid eftir hitastigi."
  },
+ "heatwave-sweden": {
+  "title": "Hitabylgja í Svíþjóð — rauntímahiti",
+  "label": "Svíþjóð",
+  "metaTitle": "Hitabylgja í Svíþjóð — heitustu staðirnir í rauntíma",
+  "metaDesc": "Rauntímaröðun eftir hita fyrir Svíþjóð: heitustu staðirnir frá sléttum Skánar að Mälardalen — og hversu langt norður hitinn nær, uppfært á klukkustundar fresti.",
+  "leadCity": "Heitasti staður Svíþjóðar núna er {city} með {value} °C. Sænskur hiti snýst um langa birtu: á þessari breiddargráðu gefur hásumarið Stokkhólmi rúmar átján stundir af sól, og stuttu næturnar ná aldrei alveg að skila hitanum til baka. {count} staðir eftir hita, uppfært á klukkustundar fresti.",
+  "leadEmpty": "Sumarið 2018 ýtti 30 °C norður fyrir heimskautsbaug og kveikti í skógunum — sænskur hiti hefur lengi ekki verið eingöngu sunnlensk saga. Um leið og mælingar berast raðar listinn Malmö, Växjö, Stokkhólmi, Uppsölum og stöðum talsvert norðar."
+ },
  "heatwave-switzerland": {
   "title": "Hitabylgja í Sviss — hitastig í rauntíma",
   "label": "Sviss",
@@ -1422,6 +1430,14 @@
   "metaDesc": "Bein úrkomuspá fyrir Srí Lanka, fyrir þau sem fylgjast með hvort vota beltið eða láglendið í austri fær harðari dembu, endurraðað á klukkustundar fresti.",
   "leadCity": "{city} fær þyngstu úrkomuna á Srí Lanka núna — {value} mm er von þar næstu klukkustundirnar. Skýin geta hlaðist upp við hæðirnar í vota beltinu að baki Ratnapura eða borist með norðaustanmonsúninum inn á Batticaloa-ströndina; hvort heldur sem er breyta {count} vætusömustu borgir eyjarinnar um röð með hverri klukkustundarspá.",
   "leadEmpty": "Fellur mesta rigningin á eyjunni í vota beltinu í suðvestri eða á austursléttunum? Röðunin fyllist með fyrstu spánni: Kólombó, Ratnapura, Galle, Kalutara og Matara, vætusamasta borgin efst."
+ },
+ "heavy-rain-sweden": {
+  "title": "Úrhelli í Svíþjóð — rauntímaröðun",
+  "label": "Svíþjóð",
+  "metaTitle": "Úrhelli í Svíþjóð — blautustu staðirnir í rauntíma",
+  "metaDesc": "Rauntímaröðun eftir úrkomu fyrir Svíþjóð: hvar næstu tvær klukkustundir gefa mesta rigningu, frá kyrrstæðum sumarþrumuveðrum inn til lands að atlantshafsskilum á vesturströndinni, uppfært á klukkustundar fresti.",
+  "leadCity": "Spáin leggur mesta rigningu Svíþjóðar á {city}: {value} mm innan tveggja klukkustunda. Versta rigning Svíþjóðar er ekki sú sem fylgir skilum og bleytir vesturströndina heilan dag — það er sumarþrumuveðrið sem hættir að hreyfast yfir einum bæ, eins og Gävle fékk að reyna í ágúst 2021 með rúmum 160 mm á einni nóttu. {count} staðir, endurraðað á klukkustundar fresti.",
+  "leadEmpty": "Kyrrstætt þrumuveður getur lagt mánaðarúrkomu á einn sænskan bæ meðan næsti bær helst þurr — þess vegna er raðað bæ fyrir bæ en ekki eftir léni. Tölurnar fylgja um leið og spáin berst."
  },
  "heavy-rain-taiwan": {
   "title": "Steypiregn á Taívan — bein regnvöktun",
@@ -1919,6 +1935,14 @@
   "leadCity": "Hvassasti staðurinn á Spáni núna er {city} með {value} km/klst. Frá Atlantshafsnorðvestrinu að vindtrekktu Gíbraltarsundi telur þessi beina röðun {count} hvassviðrasömustu borgir landsins, uppfærð á klukkustundar fresti.",
   "leadEmpty": "Hversu stormasamt er á Spáni núna — í Galisíu eða við Gíbraltarsund? Þegar mælingar berast raðar þessi beina röðun A Coruña, Bilbao, Tarifa, Barselóna og fleirum eftir vindhraða."
  },
+ "storm-sweden": {
+  "title": "Stormur í Svíþjóð — rauntímaröðun eftir vindi",
+  "label": "Svíþjóð",
+  "metaTitle": "Stormur í Svíþjóð — vindasömustu staðirnir í rauntíma",
+  "metaDesc": "Rauntímaröðun eftir vindi fyrir Svíþjóð: hvar hvassast er þegar atlantshafslægðir ganga inn, frá strönd Skánar að Helsingjabotni, uppfært á klukkustundar fresti.",
+  "leadCity": "{city} fær hvassasta vindinn í Svíþjóð núna, {value} km/klst. Þeir sænsku stormar sem valda tjóni koma úr suðvestri og ná skógarbeltinu á undan öllu öðru — Gudrun felldi um 75 milljónir rúmmetra af timbri á einni janúarnótt árið 2005. {count} staðir, raðað eftir vindhraða.",
+  "leadEmpty": "Opna vesturströndin kringum Gautaborg skilar oftast hæstu tölunum, en það eru skógar Smálanda sem borga fyrir suðvestanátt. Um leið og mælingar berast raðar listinn sænsku stöðunum eftir vindhraða."
+ },
  "storm-uk": {
   "title": "Óveður í Bretlandi — vindur og regn í rauntíma",
   "label": "Bretland",
@@ -2054,5 +2078,13 @@
   "metaDesc": "Bein vindkælingarröðun fyrir Rússland: hvar það finnst kaldast núna með vindinn tekinn með, frá Síberíu til Úralfjalla, uppfært á klukkustundar fresti.",
   "leadCity": "Kaldast finnst í Rússlandi núna við {city}, vindkæling upp á {value} °C. Frá innsta hluta Síberíu til Úralfjalla telur þessi beina röðun {count} staði þar sem kaldast finnst, uppfærð á klukkustundar fresti.",
   "leadEmpty": "Hvar finnst kaldast í Rússlandi núna — í Síberíu eða við Úralfjöll? Þegar mælingar berast raðar þessi beina röðun Jakútsk, Novosibírsk, Omsk, Tsjeljabinsk og fleirum eftir vindkælingu."
+ },
+ "wind-chill-sweden": {
+  "title": "Vindkæling í Svíþjóð — rauntímaröðun",
+  "label": "Svíþjóð",
+  "metaTitle": "Vindkæling í Svíþjóð — kaldasta upplifaða hitastigið í rauntíma",
+  "metaDesc": "Rauntímaröðun eftir vindkælingu fyrir Svíþjóð: hvar kaldast er þegar vindurinn er talinn með, frá innhéruðum Norrlands að opinni strönd Helsingjabotns, uppfært á klukkustundar fresti.",
+  "leadCity": "Kaldast finnst í Svíþjóð við {city} núna — {value} °C þegar vindurinn er talinn með. Lágu tölurnar koma úr innhéruðum Norrlands, en það er opna ströndin við Helsingjabotn sem breytir bara köldum degi í dag sem enginn stendur kyrr í. {count} staðir eftir upplifuðum hita.",
+  "leadEmpty": "Sænskur vetur hefur tvö gjörólík andlit: þurran, kyrran og mjög djúpan kulda innhéraðanna, og vindinn af Helsingjabotni sem lætur mildari mælingu virðast miklu verri. Þessi listi mælir hið síðara, um leið og vindur og hiti berast saman."
  }
 }

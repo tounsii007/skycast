@@ -1111,6 +1111,14 @@
   "leadCity": "{value} °C in {city} — höher steht das Thermometer in dieser Stunde nirgendwo im Sudan. Die härteste Hitze sammelt sich über der Nubischen Wüste und den Butana-Ebenen in den Wochen, bevor die Regen nach Norden vorstoßen, während die Küste am Roten Meer trockene Hitze gegen schwere Schwüle tauscht. Das Ranking umfasst {count} Städte und wird stündlich erneuert.",
   "leadEmpty": "Ist der Wüstennorden heute heißer als die Ebenen im Osten? Die Tabelle füllt sich, sobald Beobachtungen eingehen, und stellt Dongola, Atbara, Kassala, Wad Madani und El Obeid in die Reihenfolge nach Temperatur."
  },
+ "heatwave-sweden": {
+  "title": "Hitzewelle in Schweden — Live-Temperaturen",
+  "label": "Schweden",
+  "metaTitle": "Hitzewelle in Schweden — die wärmsten Orte live",
+  "metaDesc": "Live-Hitzeranking für Schweden: die wärmsten Orte von den Ebenen Schonens bis ins Mälartal — und wie weit nach Norden die Hitze reicht, stündlich aktualisiert.",
+  "leadCity": "Der wärmste Ort Schwedens ist gerade {city} mit {value} °C. Schwedische Hitze ist eine Sache des langen Tageslichts: Auf dieser Breite gibt der Hochsommer Stockholm über achtzehn Stunden Sonne, und die kurzen Nächte geben die Wärme nie ganz zurück. {count} Orte nach Temperatur, stündlich aktualisiert.",
+  "leadEmpty": "Der Sommer 2018 schob 30 °C über den Polarkreis und setzte die Wälder in Brand — schwedische Hitze ist längst keine reine Südgeschichte mehr. Sobald Messwerte eintreffen, sortiert das Ranking Malmö, Växjö, Stockholm, Uppsala und Orte ein gutes Stück weiter nördlich."
+ },
  "heatwave-switzerland": {
   "title": "Hitze in der Schweiz — Live-Temperaturen",
   "label": "Schweiz",
@@ -1422,6 +1430,14 @@
   "metaDesc": "Live-Regen-Nowcast für Sri Lanka, für alle, die verfolgen, ob die Feuchtzone oder das östliche Flachland stärker durchnässt wird, stündlich neu sortiert.",
   "leadCity": "{city} bekommt gerade Sri Lankas stärksten Regen ab — {value} mm werden dort in den nächsten Stunden erwartet. Die Wolken können sich an den Bergen der Feuchtzone hinter Ratnapura stauen oder mit dem Nordostmonsun auf die Küste von Batticaloa ziehen; so oder so ändern die {count} regenreichsten Städte der Insel mit jedem stündlichen Nowcast ihre Reihenfolge.",
   "leadEmpty": "Fällt der Regen der Insel heute am stärksten über der südwestlichen Feuchtzone oder über den östlichen Ebenen? Mit dem ersten Nowcast füllt sich das Ranking: Colombo, Ratnapura, Galle, Kalutara und Matara, die nasseste Stadt zuerst."
+ },
+ "heavy-rain-sweden": {
+  "title": "Starkregen in Schweden — Live-Rangliste",
+  "label": "Schweden",
+  "metaTitle": "Starkregen in Schweden — die nassesten Orte live",
+  "metaDesc": "Live-Regenranking für Schweden: wo die nächsten zwei Stunden den meisten Regen bringen, vom stehenden Sommergewitter im Binnenland bis zu atlantischen Fronten an der Westküste, stündlich aktualisiert.",
+  "leadCity": "Der Nowcast legt Schwedens stärksten Regen auf {city}: {value} mm binnen zwei Stunden. Schwedens schlimmster Regen ist nicht die frontale Sorte, die die Westküste einen Tag lang durchnässt — es ist das Sommergewitter, das über einem einzigen Ort stehen bleibt, wie Gävle im August 2021 mit über 160 mm in einer Nacht erfuhr. {count} Orte, stündlich neu sortiert.",
+  "leadEmpty": "Ein stehendes Gewitter kann einem schwedischen Ort einen Monatsregen bringen, während der Nachbarort trocken bleibt — deshalb wird hier Ort für Ort gereiht und nicht nach Provinz. Die Zahlen folgen, sobald der Nowcast vorliegt."
  },
  "heavy-rain-taiwan": {
   "title": "Wolkenbrüche in Taiwan — Live-Regen-Tracker",
@@ -1919,6 +1935,14 @@
   "leadCity": "Am windigsten ist es in Spanien derzeit in {city} bei {value} km/h. Vom atlantischen Nordwesten bis zur Düse der Straße von Gibraltar führt dieses Live-Ranking die {count} windigsten Städte des Landes auf, stündlich aktualisiert.",
   "leadEmpty": "Wie stürmisch ist es in Spanien gerade — in Galicien oder an der Straße von Gibraltar? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking A Coruña, Bilbao, Tarifa, Barcelona und weitere nach Windgeschwindigkeit."
  },
+ "storm-sweden": {
+  "title": "Sturm in Schweden — Live-Windranking",
+  "label": "Schweden",
+  "metaTitle": "Sturm in Schweden — die windigsten Orte live",
+  "metaDesc": "Live-Windranking für Schweden: wo es am stärksten weht, wenn atlantische Tiefs hereinziehen, von der Küste Schonens bis an den Bottnischen Meerbusen, stündlich aktualisiert.",
+  "leadCity": "{city} bekommt gerade Schwedens stärksten Wind ab, {value} km/h. Die schwedischen Stürme, die Schaden anrichten, kommen aus Südwest und erreichen den Waldgürtel vor allem anderen — Gudrun warf in einer einzigen Januarnacht 2005 rund 75 Millionen Kubikmeter Holz. {count} Orte, nach Windgeschwindigkeit sortiert.",
+  "leadEmpty": "Die offene Westküste um Göteborg liefert meist die höchsten Zahlen, doch bezahlen muss einen Südwestwind der Wald Smålands. Sobald Messwerte vorliegen, sortiert dieses Ranking die schwedischen Orte nach Windgeschwindigkeit."
+ },
  "storm-uk": {
   "title": "Stürme im Vereinigten Königreich — Live-Wind und -Regen",
   "label": "Vereinigtes Königreich",
@@ -2054,5 +2078,13 @@
   "metaDesc": "Live-Wind-Chill-Ranking für Russland: wo es sich gerade am kältesten anfühlt, wenn der Wind einberechnet wird, von Sibirien bis zum Ural, stündlich aktualisiert.",
   "leadCity": "Am kältesten fühlt es sich in Russland derzeit in {city} an, bei einem Wind-Chill von {value} °C. Vom sibirischen Landesinneren bis zum Ural führt dieses Live-Ranking die {count} Orte auf, an denen es sich am kältesten anfühlt, stündlich aktualisiert.",
   "leadEmpty": "Wo fühlt es sich in Russland gerade am kältesten an — in Sibirien oder am Ural? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Jakutsk, Nowosibirsk, Omsk, Tscheljabinsk und weitere nach Wind-Chill."
+ },
+ "wind-chill-sweden": {
+  "title": "Windchill in Schweden — Live-Rangliste",
+  "label": "Schweden",
+  "metaTitle": "Windchill in Schweden — die kältesten gefühlten Temperaturen live",
+  "metaDesc": "Live-Windchill-Ranking für Schweden: wo es sich am kältesten anfühlt, sobald der Wind mitzählt, vom Inneren Norrlands bis an die offene Bottenwiek-Küste, stündlich aktualisiert.",
+  "leadCity": "In {city} beißt der Wind derzeit am stärksten: {value} °C mit gerechnetem Wind. Die tiefen Zahlen liefert das Innere Norrlands, doch es ist die offene Küste am Bottnischen Meerbusen, die aus einem bloß kalten Tag einen macht, an dem man nicht stehen bleiben kann. {count} Orte nach gefühlter Temperatur.",
+  "leadEmpty": "Der schwedische Winter hat zwei ganz verschiedene Gesichter: die trockene, windstille, sehr tiefe Kälte des Binnenlands und den Wind vom Bottnischen Meerbusen, der einen milderen Messwert weit schlimmer wirken lässt. Dieses Ranking misst das zweite, sobald Wind und Temperatur zusammen vorliegen."
  }
 }

@@ -7502,6 +7502,102 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Sweden — whole-country WIND ranking (country "SE", kind storm, en) ══
+  {
+    slug: "storm-sweden", kind: "storm", country: "SE", wholeCountry: true, regionSlug: "sweden", regionEn: "Sweden", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Sweden — Live Wind Ranking",
+        label: "Sweden",
+        metaTitle: "Storms in Sweden — the windiest towns live",
+        metaDesc: "Live wind ranking for Sweden: which towns are taking the strongest wind as Atlantic lows cross, from the Skåne coast to the Bothnian shore, updated hourly.",
+        lead: (d) => d.city
+          ? `${d.city} is taking Sweden's strongest wind at ${round(d.value!)} km/h. Sweden's damaging storms arrive from the south-west and reach the forest belt before anything else — Gudrun felled some 75 million cubic metres of timber in a single January night in 2005. ${d.count} towns, sorted by wind speed.`
+          : "The exposed west coast around Gothenburg usually posts the highest numbers, but it is Småland's forests that pay for a south-westerly. Once readings arrive, this ranking sorts Sweden's towns by wind speed.",
+      },
+      sv: {
+        title: "Storm i Sverige – live vindranking",
+        label: "Sverige",
+        metaTitle: "Storm i Sverige – de blåsigaste orterna live",
+        metaDesc: "Liveranking efter vind för Sverige: var det blåser hårdast när atlantiska lågtryck drar in, från Skånes kust till Bottenvikens stränder, uppdaterad varje hel timme.",
+        lead: (d) => d.city
+          ? `${d.city} tar Sveriges hårdaste vind just nu, ${round(d.value!)} km/h. De svenska stormar som gör skada kommer sydvästifrån och når skogsbältet före allt annat — Gudrun fällde omkring 75 miljoner kubikmeter virke på en enda januarinatt 2005. ${d.count} orter, sorterade efter vindhastighet.`
+          : "Den utsatta västkusten kring Göteborg brukar visa de högsta siffrorna, men det är Smålands skogar som får betala för en sydvästlig. Så snart mätvärdena finns sorterar rankingen de svenska orterna efter vindhastighet.",
+      },
+    },
+  },
+  // ══ Sweden — whole-country HEAT ranking (country "SE", kind heat, en) ══
+  {
+    slug: "heatwave-sweden", kind: "heat", country: "SE", wholeCountry: true, regionSlug: "sweden", regionEn: "Sweden", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Sweden — Live Temperatures",
+        label: "Sweden",
+        metaTitle: "Heatwave in Sweden — the hottest towns live",
+        metaDesc: "Live heat ranking for Sweden: the warmest towns from the Skåne plains to the Mälaren valley — and how far north the heat is reaching, updated hourly.",
+        lead: (d) => d.city
+          ? `Sweden's warmest town right now is ${d.city} at ${round(d.value!)} °C. Swedish heat is a long-daylight business: at this latitude midsummer gives Stockholm more than eighteen hours of sun, and the short nights never quite hand the warmth back. ${d.count} towns ranked by temperature, updated hourly.`
+          : "The summer of 2018 pushed 30 °C past the Arctic Circle and set the forests alight — Swedish heat has not been only a southern story for some time. The ranking sorts Malmö, Växjö, Stockholm, Uppsala and towns a good deal further north once readings arrive.",
+      },
+      sv: {
+        title: "Värmebölja i Sverige – live temperaturer",
+        label: "Sverige",
+        metaTitle: "Värmebölja i Sverige – de varmaste orterna live",
+        metaDesc: "Liveranking efter värme för Sverige: de varmaste orterna från Skånes slätter till Mälardalen — och hur långt norrut värmen når, uppdaterad varje hel timme.",
+        lead: (d) => d.city
+          ? `Sveriges varmaste ort just nu är ${d.city} med ${round(d.value!)} °C. Svensk värme handlar om långt dagsljus: på den här breddgraden ger midsommaren Stockholm över arton timmars sol, och de korta nätterna hinner aldrig riktigt lämna tillbaka värmen. ${d.count} orter rangordnade efter temperatur, uppdaterade varje timme.`
+          : "Sommaren 2018 sköt 30 °C förbi polcirkeln och satte skogarna i brand — svensk värme har inte varit enbart en sydlig historia på länge. Rankingen sorterar Malmö, Växjö, Stockholm, Uppsala och orter en bra bit längre norrut så snart mätvärdena kommer in.",
+      },
+    },
+  },
+  // ══ Sweden — whole-country WIND-CHILL ranking (country "SE", kind windChill, en) ══
+  {
+    slug: "wind-chill-sweden", kind: "windChill", country: "SE", wholeCountry: true, regionSlug: "sweden", regionEn: "Sweden", inSitemap: true,
+    copy: {
+      en: {
+        title: "Wind Chill in Sweden — Live Ranking",
+        label: "Sweden",
+        metaTitle: "Wind chill in Sweden — the coldest felt temperatures live",
+        metaDesc: "Live wind-chill ranking for Sweden: where it feels coldest once the wind is counted, from the Norrland interior to the exposed Bothnian coast, updated hourly.",
+        lead: (d) => d.city
+          ? `It feels coldest in Sweden at ${d.city} right now — ${round(d.value!)} °C once the wind is counted. Inland Norrland supplies the low numbers, but it is the open Bothnian coast that turns a merely cold day into one you cannot stand still in. ${d.count} places ranked by felt temperature.`
+          : "Swedish winter has two quite different faces: the dry, still, very deep cold of the interior, and the wind off the Gulf of Bothnia that makes a milder reading feel far worse. This ranking measures the second one, as soon as wind and temperature land together.",
+      },
+      sv: {
+        title: "Vindavkylning i Sverige – liveranking",
+        label: "Sverige",
+        metaTitle: "Vindavkylning i Sverige – de kallaste upplevda temperaturerna live",
+        metaDesc: "Liveranking av vindavkylning för Sverige: var det känns kallast när vinden räknas in, från Norrlands inland till den öppna Bottenvikskusten, uppdaterad varje hel timme.",
+        lead: (d) => d.city
+          ? `Kallast känns det i Sverige vid ${d.city} just nu — ${round(d.value!)} °C med vinden inräknad. Norrlands inland levererar de låga talen, men det är den öppna Bottenvikskusten som gör en bara kall dag till en man inte kan stå stilla i. ${d.count} platser rangordnade efter upplevd temperatur.`
+          : "Den svenska vintern har två helt olika ansikten: inlandets torra, stilla och mycket djupa kyla, och vinden från Bottniska viken som får ett mildare värde att kännas långt värre. Den här rankingen mäter det andra, så snart vind och temperatur landar tillsammans.",
+      },
+    },
+  },
+  // ══ Sweden — whole-country RAIN ranking (country "SE", kind rain, en) ══
+  {
+    slug: "heavy-rain-sweden", kind: "rain", country: "SE", wholeCountry: true, regionSlug: "sweden", regionEn: "Sweden", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heavy Rain in Sweden — Live Ranking",
+        label: "Sweden",
+        metaTitle: "Heavy rain in Sweden — the wettest towns live",
+        metaDesc: "Live rain ranking for Sweden: where the next two hours bring the most rain, from stalled summer storms inland to Atlantic fronts on the west coast, updated hourly.",
+        lead: (d) => d.city
+          ? `The nowcast puts Sweden's heaviest rain on ${d.city}: ${round(d.value!)} mm within two hours. Sweden's worst rain is not the frontal kind that soaks the west coast for a day — it is the summer storm that stops moving over one town, as Gävle found in August 2021 with over 160 mm in a night. ${d.count} towns, re-sorted hourly.`
+          : "A stalled thunderstorm can put a month of rain on one Swedish town while the next one stays dry — which is why this is ranked town by town rather than by region. Figures follow as soon as the nowcast lands.",
+      },
+      sv: {
+        title: "Kraftigt regn i Sverige – liveranking",
+        label: "Sverige",
+        metaTitle: "Kraftigt regn i Sverige – de blötaste orterna live",
+        metaDesc: "Liveranking efter regn för Sverige: var de närmaste två timmarna ger mest regn, från stillastående sommaråskväder i inlandet till atlantiska fronter på västkusten, uppdaterad varje hel timme.",
+        lead: (d) => d.city
+          ? `Nowcasten lägger Sveriges kraftigaste regn på ${d.city}: ${round(d.value!)} mm inom två timmar. Sveriges värsta regn är inte den frontala sorten som blöter ner västkusten en hel dag — det är sommarovädret som slutar röra sig över en enda ort, som Gävle fick erfara i augusti 2021 med över 160 mm på en natt. ${d.count} orter, omsorterade varje timme.`
+          : "Ett stillastående åskväder kan lägga en månads regn på en svensk ort medan grannorten förblir torr — därför rangordnas det här ort för ort och inte länsvis. Siffrorna följer så snart nowcasten är inne.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────

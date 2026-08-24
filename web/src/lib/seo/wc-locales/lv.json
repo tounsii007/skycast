@@ -1111,6 +1111,14 @@
   "leadCity": "{value} °C pilsētā {city} — šajā stundā augstākas temperatūras Sudānā nav nekur. Vissmagākais karstums sakrājas virs Nūbijas tuksneša un Butanas līdzenumiem nedēļās, pirms lietavas virzās uz ziemeļiem, kamēr Sarkanās jūras piekraste sauso karstumu maina pret smagu mitrumu. Reitings aptver {count} pilsētas un atjaunojas ik stundu.",
   "leadEmpty": "Vai tuksnešainie ziemeļi šodien ir karstāki par austrumu līdzenumiem? Tabula aizpildās, tiklīdz pienāk novērojumi, sarindojot Dongolu, Atbaru, Kasalu, Vadmadani un Elobeidu pēc temperatūras."
  },
+ "heatwave-sweden": {
+  "title": "Karstuma vilnis Zviedrijā — tiešsaistes temperatūras",
+  "label": "Zviedrija",
+  "metaTitle": "Karstuma vilnis Zviedrijā — siltākās vietas tiešsaistē",
+  "metaDesc": "Tiešsaistes karstuma reitings Zviedrijai: siltākās vietas no Skones līdzenumiem līdz Melarenas ielejai — un cik tālu uz ziemeļiem karstums sniedzas, atjaunināts katru stundu.",
+  "leadCity": "Siltākā vieta Zviedrijā šobrīd ir {city} ar {value} °C. Zviedru karstums ir garās gaismas lieta: šajā platumā vasaras vidus dod Stokholmai vairāk nekā astoņpadsmit saules stundas, un īsās naktis siltumu nekad pilnībā neatdod atpakaļ. {count} vietas pēc temperatūras, atjauninātas ik stundu.",
+  "leadEmpty": "2018. gada vasara aizstūma 30 °C aiz polārā loka un aizdedzināja mežus — zviedru karstums sen vairs nav tikai dienvidu stāsts. Tiklīdz pienāks mērījumi, reitings sakārtos Malmi, Veksjē, Stokholmu, Upsalu un vietas krietni tālāk uz ziemeļiem."
+ },
  "heatwave-switzerland": {
   "title": "Karstuma vilnis Šveicē — temperatūra tiešraidē",
   "label": "Šveice",
@@ -1422,6 +1430,14 @@
   "metaDesc": "Lietus nowcast Šrilankai tiešraidē tiem, kas vēro, vai stiprāk līst mitrajā zonā vai austrumu zemienēs; pārkārtots ik stundu.",
   "leadCity": "{city} pašlaik saņem Šrilankas stiprāko lietu — {value} mm tuvāko pāris stundu laikā. Mākoņi var būt uzkrājušies pret mitrās zonas kalniem aiz Ratnapuras vai jāt ziemeļaustrumu musonā uz Batikaloas piekrasti; tā vai citādi, salas {count} lietainākās pilsētas maina secību ar katru stundas nowcast.",
   "leadEmpty": "Kura salas daļa saņem stiprāko lietu — dienvidrietumu mitrā zona vai austrumu līdzenumi? Reitings aizpildīsies ar pirmo nowcast: Kolombo, Ratnapura, Galle, Kalutara un Matara, lietainākā pilsēta pirmā."
+ },
+ "heavy-rain-sweden": {
+  "title": "Stiprs lietus Zviedrijā — tiešsaistes reitings",
+  "label": "Zviedrija",
+  "metaTitle": "Stiprs lietus Zviedrijā — mitrākās vietas tiešsaistē",
+  "metaDesc": "Tiešsaistes nokrišņu reitings Zviedrijai: kur tuvākās divas stundas dos visvairāk lietus, no iekšzemē apstājušās vasaras pērkona negaisa līdz Atlantijas frontēm rietumu piekrastē, atjaunināts katru stundu.",
+  "leadCity": "Īstermiņa prognoze noliek Zviedrijas stiprāko lietu uz {city}: {value} mm divu stundu laikā. Sliktākais zviedru lietus nav tas frontālais, kas rietumu piekrasti mērcē visu dienu — tas ir vasaras negaiss, kas pārstāj kustēties virs vienas vienīgas vietas, kā Jēvle piedzīvoja 2021. gada augustā ar vairāk nekā 160 mm vienā naktī. {count} vietas, pārkārtotas ik stundu.",
+  "leadEmpty": "Apstājies negaiss spēj uz vienu zviedru pilsētiņu izliet mēneša nokrišņus, kamēr kaimiņu vieta paliek sausa — tāpēc šeit kārto vietu pēc vietas, nevis pa lēņiem. Skaitļi nāks kopā ar prognozi."
  },
  "heavy-rain-taiwan": {
   "title": "Lietusgāzes Taivānā — lietus sekošana tiešraidē",
@@ -1919,6 +1935,14 @@
   "leadCity": "Vējainākā vieta Spānijā pašlaik ir {city} ar {value} km/h. No Atlantijas ziemeļrietumiem līdz Gibraltāra šauruma vēja koridoram šis tiešraides reitings uzskaita valsts {count} vējainākās pilsētas, atjaunots ik stundu.",
   "leadEmpty": "Cik vētrains pašlaik ir Spānijā — Galisijā vai Gibraltāra šaurumā? Kad dati pienāks, šis tiešraides reitings sakārtos Akoruņu, Bilbao, Tarifu, Barselonu un citas pilsētas pēc vēja ātruma."
  },
+ "storm-sweden": {
+  "title": "Vētra Zviedrijā — tiešsaistes vēja reitings",
+  "label": "Zviedrija",
+  "metaTitle": "Vētra Zviedrijā — vējainākās vietas tiešsaistē",
+  "metaDesc": "Tiešsaistes vēja reitings Zviedrijai: kur pūš visstiprāk, kad nāk Atlantijas cikloni, no Skones piekrastes līdz Botnijas līcim, atjaunināts katru stundu.",
+  "leadCity": "{city} šobrīd saņem stiprāko vēju Zviedrijā, {value} km/h. Tās zviedru vētras, kas nodara postu, nāk no dienvidrietumiem un mežu joslu sasniedz agrāk nekā jebkuru citu vietu — Gudrūna vienā 2005. gada janvāra naktī nogāza ap 75 miljoniem kubikmetru koksnes. {count} vietas, sakārtotas pēc vēja ātruma.",
+  "leadEmpty": "Atklātā rietumu piekraste ap Gēteborgu parasti dod visaugstākos skaitļus, bet par dienvidrietumu vēju maksā Smolandes meži. Tiklīdz pienāks mērījumi, reitings sakārtos Zviedrijas vietas pēc vēja ātruma."
+ },
  "storm-uk": {
   "title": "Vētras Lielbritānijā — vējš un lietus tiešraidē",
   "label": "Lielbritānija",
@@ -2054,5 +2078,13 @@
   "metaDesc": "Vēja atdzišanas reitings Krievijai tiešraidē: kur šobrīd sajūtas visaukstāk, ņemot vērā vēju, no Sibīrijas līdz Urāliem, atjaunots ik stundu.",
   "leadCity": "Visaukstāk Krievijā pašlaik sajūtas {city}, kur vēja radītā atdzišana ir {value} °C. No Sibīrijas iekšzemes līdz Urāliem šis tiešraides reitings uzskaita {count} vietas, kur sajūtas visaukstāk, atjaunots ik stundu.",
   "leadEmpty": "Kur Krievijā pašlaik sajūtas visaukstāk — Sibīrijā vai Urālos? Kad dati pienāks, šis tiešraides reitings sakārtos Jakutsku, Novosibirsku, Omsku, Čeļabinsku un citas pilsētas pēc vēja atdzišanas."
+ },
+ "wind-chill-sweden": {
+  "title": "Vēja atdzesējums Zviedrijā — tiešsaistes reitings",
+  "label": "Zviedrija",
+  "metaTitle": "Vēja atdzesējums Zviedrijā — aukstākās sajūtas tiešsaistē",
+  "metaDesc": "Tiešsaistes vēja atdzesējuma reitings Zviedrijai: kur ir visaukstāk, kad ierēķina vēju, no Norlandes iekšzemes līdz atklātajai Botnijas līča piekrastei, atjaunināts katru stundu.",
+  "leadCity": "Vissmagāk Zviedrijā šobrīd ir {city}: {value} °C ar ierēķinātu vēju. Zemos skaitļus dod Norlandes iekšzeme, taču tieši atklātā Botnijas līča piekraste pārvērš vienkārši aukstu dienu tādā, kurā nevar nostāvēt uz vietas. {count} vietas pēc sajūtas.",
+  "leadEmpty": "Zviedru ziemai ir divas pavisam atšķirīgas sejas: iekšzemes sausais, bezvēja un ļoti dziļais aukstums un vējš no Botnijas līča, kura dēļ maigāks rādījums jūtas daudz sliktāk. Šis reitings mēra otro, tiklīdz vējš un temperatūra pienāk kopā."
  }
 }

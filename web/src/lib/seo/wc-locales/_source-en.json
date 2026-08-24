@@ -1111,6 +1111,14 @@
   "leadCity": "{value} °C in {city} — no higher temperature anywhere in Sudan at this hour. The most punishing heat gathers over the Nubian Desert and the Butana plains in the weeks before the rains push north, while the Red Sea coast trades dry heat for heavy humidity. The ranking covers {count} cities and refreshes hourly.",
   "leadEmpty": "Is the desert north hotter than the eastern plains today? The table fills in as soon as observations arrive, placing Dongola, Atbara, Kassala, Wad Madani and El Obeid in order of temperature."
  },
+ "heatwave-sweden": {
+  "title": "Heatwave in Sweden â Live Temperatures",
+  "label": "Sweden",
+  "metaTitle": "Heatwave in Sweden â the hottest towns live",
+  "metaDesc": "Live heat ranking for Sweden: the warmest towns from the SkÃ¥ne plains to the MÃ¤laren valley â and how far north the heat is reaching, updated hourly.",
+  "leadCity": "Sweden's warmest town right now is {city} at {value} °C. Swedish heat is a long-daylight business: at this latitude midsummer gives Stockholm more than eighteen hours of sun, and the short nights never quite hand the warmth back. {count} towns ranked by temperature, updated hourly.",
+  "leadEmpty": "The summer of 2018 pushed 30 Â°C past the Arctic Circle and set the forests alight â Swedish heat has not been only a southern story for some time. The ranking sorts MalmÃ¶, VÃ¤xjÃ¶, Stockholm, Uppsala and towns a good deal further north once readings arrive."
+ },
  "heatwave-switzerland": {
   "title": "Heatwave in Switzerland — Live Temperatures",
   "label": "Switzerland",
@@ -1422,6 +1430,14 @@
   "metaDesc": "Live rainfall nowcast for Sri Lanka, for anyone watching whether the wet zone or the eastern lowlands is taking the harder soaking, re-sorted every hour.",
   "leadCity": "{city} is taking Sri Lanka's heaviest rain right now — {value} mm due there in the next couple of hours. Cloud may be banked against the wet-zone hills behind Ratnapura or riding the north-east monsoon onto the Batticaloa coast; either way, the island's {count} wettest cities change order with each hourly nowcast.",
   "leadEmpty": "Is the island's rain falling hardest on the south-western wet zone or over the eastern plains? The ranking fills in with the first nowcast: Colombo, Ratnapura, Galle, Kalutara and Matara, wettest city first."
+ },
+ "heavy-rain-sweden": {
+  "title": "Heavy Rain in Sweden â Live Ranking",
+  "label": "Sweden",
+  "metaTitle": "Heavy rain in Sweden â the wettest towns live",
+  "metaDesc": "Live rain ranking for Sweden: where the next two hours bring the most rain, from stalled summer storms inland to Atlantic fronts on the west coast, updated hourly.",
+  "leadCity": "The nowcast puts Sweden's heaviest rain on {city}: {value} mm within two hours. Sweden's worst rain is not the frontal kind that soaks the west coast for a day — it is the summer storm that stops moving over one town, as Gävle found in August 2021 with over 160 mm in a night. {count} towns, re-sorted hourly.",
+  "leadEmpty": "A stalled thunderstorm can put a month of rain on one Swedish town while the next one stays dry â which is why this is ranked town by town rather than by region. Figures follow as soon as the nowcast lands."
  },
  "heavy-rain-taiwan": {
   "title": "Downpours in Taiwan — Live Rain Tracker",
@@ -1919,6 +1935,14 @@
   "leadCity": "The windiest place in Spain right now is {city} at {value} km/h. From the Atlantic north-west to the wind-funnel of the Strait of Gibraltar, this live ranking lists the country's {count} windiest cities, updated hourly.",
   "leadEmpty": "How stormy is Spain right now — Galicia or the Strait of Gibraltar? Once readings arrive, this live ranking sorts A Coruña, Bilbao, Tarifa, Barcelona and more by wind speed."
  },
+ "storm-sweden": {
+  "title": "Storms in Sweden â Live Wind Ranking",
+  "label": "Sweden",
+  "metaTitle": "Storms in Sweden â the windiest towns live",
+  "metaDesc": "Live wind ranking for Sweden: which towns are taking the strongest wind as Atlantic lows cross, from the SkÃ¥ne coast to the Bothnian shore, updated hourly.",
+  "leadCity": "{city} is taking Sweden's strongest wind at {value} km/h. Sweden's damaging storms arrive from the south-west and reach the forest belt before anything else — Gudrun felled some 75 million cubic metres of timber in a single January night in 2005. {count} towns, sorted by wind speed.",
+  "leadEmpty": "The exposed west coast around Gothenburg usually posts the highest numbers, but it is SmÃ¥land's forests that pay for a south-westerly. Once readings arrive, this ranking sorts Sweden's towns by wind speed."
+ },
  "storm-uk": {
   "title": "Storms in the UK — Live Wind & Rain",
   "label": "United Kingdom",
@@ -2054,5 +2078,13 @@
   "metaDesc": "Live wind-chill ranking for Russia: where it feels coldest right now with the wind factored in, from Siberia to the Urals, updated hourly.",
   "leadCity": "It feels coldest in Russia right now at {city}, a wind chill of {value} °C. From the Siberian interior to the Urals, this live ranking lists the {count} places that feel coldest, updated hourly.",
   "leadEmpty": "Where does Russia feel coldest right now — Siberia or the Urals? Once readings arrive, this live ranking sorts Yakutsk, Novosibirsk, Omsk, Chelyabinsk and more by wind chill."
+ },
+ "wind-chill-sweden": {
+  "title": "Wind Chill in Sweden â Live Ranking",
+  "label": "Sweden",
+  "metaTitle": "Wind chill in Sweden â the coldest felt temperatures live",
+  "metaDesc": "Live wind-chill ranking for Sweden: where it feels coldest once the wind is counted, from the Norrland interior to the exposed Bothnian coast, updated hourly.",
+  "leadCity": "It feels coldest in Sweden at {city} right now — {value} °C once the wind is counted. Inland Norrland supplies the low numbers, but it is the open Bothnian coast that turns a merely cold day into one you cannot stand still in. {count} places ranked by felt temperature.",
+  "leadEmpty": "Swedish winter has two quite different faces: the dry, still, very deep cold of the interior, and the wind off the Gulf of Bothnia that makes a milder reading feel far worse. This ranking measures the second one, as soon as wind and temperature land together."
  }
 }

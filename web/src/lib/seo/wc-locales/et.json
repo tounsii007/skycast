@@ -1111,6 +1111,14 @@
   "leadCity": "{value} °C linnas {city} — kõrgemat temperatuuri ei ole sel tunnil kusagil Sudaanis. Kõige piinavam kuumus koguneb Nuubia kõrbe ja Butana tasandike kohale nädalatel enne seda, kui vihmad põhja poole nihkuvad, samal ajal kui Punase mere rannik vahetab kuiva kuumuse ränga niiskuse vastu. Edetabel hõlmab {count} linna ja uueneb iga tunni tagant.",
   "leadEmpty": "Kas kõrbene põhi on täna kuumem kui idapoolsed tasandikud? Tabel täitub niipea, kui vaatlused saabuvad, seades Dongola, Atbara, Kassala, Wad Madani ja El Obeidi temperatuuri järjekorda."
  },
+ "heatwave-sweden": {
+  "title": "Kuumalaine Rootsis — temperatuurid otse",
+  "label": "Rootsi",
+  "metaTitle": "Kuumalaine Rootsis — kõige soojemad kohad otse",
+  "metaDesc": "Kuumuse otsepingerida Rootsi kohta: kõige soojemad kohad Skåne tasandikelt Mälareni oruni — ja kui kaugele põhja kuumus ulatub, uueneb iga tund.",
+  "leadCity": "Rootsi kõige soojem koht on praegu {city}, {value} °C. Rootsi kuumus on pika valguse asi: sellel laiuskraadil annab südasuvi Stockholmile üle kaheksateistkümne tunni päikest ja lühikesed ööd ei jõua soojust kunagi päris tagasi anda. {count} kohta temperatuuri järgi, uuendatud iga tund.",
+  "leadEmpty": "2018. aasta suvi lükkas 30 °C põhjapolaarjoonest kaugemale ja süütas metsad — Rootsi kuumus pole ammu enam üksnes lõunapoolne lugu. Niipea kui mõõtmised saabuvad, järjestab pingerida Malmö, Växjö, Stockholmi, Uppsala ja kohad tublisti põhja pool."
+ },
  "heatwave-switzerland": {
   "title": "Kuumalaine Šveitsis — temperatuurid otse",
   "label": "Šveits",
@@ -1422,6 +1430,14 @@
   "metaDesc": "Sri Lanka reaalajas sademete lähiprognoos neile, kes jälgivad, kas rängema leotuse saab märgvöönd või idapoolsed madalikud, ümber reastatud iga tunni tagant.",
   "leadCity": "Sri Lanka kõige rängema saju saab praegu {city}, kuhu järgmise paari tunni jooksul on oodata {value} mm. Pilved võivad olla kuhjunud Ratnapura taguste märgvööndi mägede vastu või sõita kirdemussooniga Batticaloa rannikule; nii või teisiti muudavad saare {count} vihmarikkaimat linna iga tunnise lähiprognoosiga järjestust.",
   "leadEmpty": "Kas saare vihm sajab kõige kõvemini edelapoolses märgvööndis või idatasandikel? Edetabel täitub esimese lähiprognoosiga: Colombo, Ratnapura, Galle, Kalutara ja Matara, vihmarikkaim linn eespool."
+ },
+ "heavy-rain-sweden": {
+  "title": "Paduvihm Rootsis — otsepingerida",
+  "label": "Rootsi",
+  "metaTitle": "Paduvihm Rootsis — kõige märjemad kohad otse",
+  "metaDesc": "Sademete otsepingerida Rootsi kohta: kus toovad lähimad kaks tundi kõige rohkem vihma, sisemaa paigale jäänud suvisest äikesest lääneranniku Atlandi frontideni, uueneb iga tund.",
+  "leadCity": "Lühiajaline prognoos paneb Rootsi kõige tugevama vihma {city} peale: {value} mm kahe tunni jooksul. Rootsi halvim vihm ei ole see frondiga käiv, mis leotab läänerannikut terve päeva — see on suvine äike, mis jääb ühe koha kohale seisma, nagu Gävle sai kogeda 2021. aasta augustis, üle 160 mm ühe ööga. {count} kohta, järjestus uueneb iga tund.",
+  "leadEmpty": "Paigale jäänud äike suudab ühele Rootsi kohale valada kuu sademed, samal ajal kui naaberkoht jääb kuivaks — sellepärast järjestatakse siin koht kohalt, mitte lääni kaupa. Numbrid tulevad koos prognoosiga."
  },
  "heavy-rain-taiwan": {
   "title": "Paduvihmad Taiwanis — vihmajälgija otse",
@@ -1919,6 +1935,14 @@
   "leadCity": "Praegu on Hispaania tuulisim paik {city}, {value} km/h. Atlandi loodest Gibraltari väina tuulekoridorini loetleb see reaalajas edetabel riigi {count} tuulisimat linna, uuendatuna iga tunni tagant.",
   "leadEmpty": "Kui tormine on Hispaania praegu — Galicias või Gibraltari väinas? Kohe kui näidud saabuvad, reastab see reaalajas edetabel A Coruña, Bilbao, Tarifa, Barcelona ja teised tuulekiiruse järgi."
  },
+ "storm-sweden": {
+  "title": "Torm Rootsis — otsepingerida tuule järgi",
+  "label": "Rootsi",
+  "metaTitle": "Torm Rootsis — kõige tuulisemad kohad otse",
+  "metaDesc": "Tuule otsepingerida Rootsi kohta: kus puhub kõige kõvemini, kui saabuvad Atlandi madalrõhkkonnad, Skåne rannikult Botnia laheni, uueneb iga tund.",
+  "leadCity": "{city} saab praegu Rootsi kõige kõvema tuule, {value} km/h. Need Rootsi tormid, mis kahju teevad, tulevad edelast ja jõuavad metsavööndini enne kõike muud — Gudrun murdis ühe 2005. aasta jaanuariöö jooksul umbes 75 miljonit kuupmeetrit puitu. {count} kohta, järjestatud tuule kiiruse järgi.",
+  "leadEmpty": "Avatud läänerannik Göteborgi ümber annab tavaliselt kõige kõrgemad numbrid, kuid edelatuule eest maksavad Smålandi metsad. Niipea kui mõõtmised saabuvad, järjestab pingerida Rootsi kohad tuule kiiruse järgi."
+ },
  "storm-uk": {
   "title": "Tormid Ühendkuningriigis — tuul ja vihm reaalajas",
   "label": "Ühendkuningriik",
@@ -2054,5 +2078,13 @@
   "metaDesc": "Venemaa reaalajas tuulekülma edetabel: kus tundub praegu kõige külmem, kui tuul arvesse võtta, Siberist Uuraliteni, uuendatud iga tund.",
   "leadCity": "Praegu tundub Venemaal kõige külmem kohas {city}, kus tuulekülm on {value} °C. Siberi sisemaalt Uuraliteni loetleb see reaalajas edetabel {count} paika, kus tundub kõige külmem, uuendatuna iga tunni tagant.",
   "leadEmpty": "Kus tundub Venemaal praegu kõige külmem — Siberis või Uuralites? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Jakutski, Novosibirski, Omski, Tšeljabinski ja teised tuulekülma järgi."
+ },
+ "wind-chill-sweden": {
+  "title": "Tuulekülm Rootsis — otsepingerida",
+  "label": "Rootsi",
+  "metaTitle": "Tuulekülm Rootsis — kõige külmemad tajutavad väärtused otse",
+  "metaDesc": "Tuulekülma otsepingerida Rootsi kohta: kus on kõige külmem, kui tuul kaasa arvata, Norrlandi sisemaalt Botnia lahe avatud rannikuni, uueneb iga tund.",
+  "leadCity": "Kõige hullem on praegu Rootsis {city}: {value} °C koos tuulega. Madalad numbrid annab Norrlandi sisemaa, kuid just Botnia lahe avatud rannik teeb lihtsalt külmast päevast sellise, kus paigal seista ei saa. {count} kohta tajutava temperatuuri järgi.",
+  "leadEmpty": "Rootsi talvel on kaks täiesti erinevat nägu: sisemaa kuiv, tuulevaikne ja väga sügav külm ning Botnia lahelt tulev tuul, mille tõttu pehmem näit tundub palju hullem. See pingerida mõõdab teist, niipea kui tuul ja temperatuur koos saabuvad."
  }
 }

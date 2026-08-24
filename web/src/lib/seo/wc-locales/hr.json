@@ -1111,6 +1111,14 @@
   "leadCity": "{value} °C u {city} — više nigdje u Sudanu ovoga sata. Najteža se vrućina skuplja nad Nubijskom pustinjom i ravnicama Butane u tjednima prije nego što kiše krenu na sjever, dok obala Crvenog mora suhu vrućinu mijenja za tešku vlagu. Ljestvica obuhvaća {count} gradova i osvježava se svakog sata.",
   "leadEmpty": "Je li danas pustinjski sjever topliji od istočnih ravnica? Tablica se popunjava čim stignu mjerenja i slaže Dongolu, Atbaru, Kassalu, Wad Madani i El Obeid prema temperaturi."
  },
+ "heatwave-sweden": {
+  "title": "Toplinski val u Švedskoj — temperature uživo",
+  "label": "Švedska",
+  "metaTitle": "Toplinski val u Švedskoj — najtoplija mjesta uživo",
+  "metaDesc": "Ljestvica vrućine uživo za Švedsku: najtoplija mjesta od ravnica Skånea do doline Mälarena — i koliko daleko na sjever vrućina doseže, osvježava se svaki sat.",
+  "leadCity": "Najtoplije mjesto u Švedskoj trenutačno je {city} s {value} °C. Švedska vrućina stvar je duge svjetlosti: na ovoj širini vrhunac ljeta daje Stockholmu preko osamnaest sati sunca, a kratke noći toplinu nikad sasvim ne vrate. {count} mjesta po temperaturi, osvježavanih svaki sat.",
+  "leadEmpty": "Ljeto 2018. progurilo je 30 °C iza polarnog kruga i zapalilo šume — švedska vrućina odavno nije samo južna priča. Čim stignu izmjerene vrijednosti, ljestvica će poredati Malmö, Växjö, Stockholm, Uppsalu i mjesta znatno sjevernije."
+ },
  "heatwave-switzerland": {
   "title": "Toplinski val u Švicarskoj — temperature uživo",
   "label": "Švicarska",
@@ -1422,6 +1430,14 @@
   "metaDesc": "Nowcast oborina uživo za Šri Lanku, za sve koji prate hvata li jače vlažna zona ili istočne nizine, uz preslagivanje ljestvice svakog sata.",
   "leadCity": "Najjaču kišu na Šri Lanki trenutačno prima {city} — ondje se u sljedećih nekoliko sati očekuje {value} mm. Oblaci se možda gomilaju na brdima vlažne zone iza Ratnapure ili jašu sjeveroistočni monsun na obalu Batticaloe; kako god, {count} najkišovitijih gradova otoka mijenja poredak sa svakim satnim nowcastom.",
   "leadEmpty": "Pada li kiša na otoku najjače na jugozapadnoj vlažnoj zoni ili nad istočnim ravnicama? Ljestvica se popunjava s prvim nowcastom: Colombo, Ratnapura, Galle, Kalutara i Matara, s najkišovitijim gradom na vrhu."
+ },
+ "heavy-rain-sweden": {
+  "title": "Obilna kiša u Švedskoj — ljestvica uživo",
+  "label": "Švedska",
+  "metaTitle": "Obilna kiša u Švedskoj — najmokrija mjesta uživo",
+  "metaDesc": "Ljestvica oborina uživo za Švedsku: gdje će sljedeća dva sata dati najviše kiše, od zaustavljenog ljetnog nevremena u unutrašnjosti do atlantskih fronta na zapadnoj obali, osvježava se svaki sat.",
+  "leadCity": "Kratkoročna prognoza spušta najjaču kišu u Švedskoj na {city}: {value} mm unutar dva sata. Najgora švedska kiša nije ona frontalna koja natapa zapadnu obalu cijeli dan — nego ljetno nevrijeme koje se prestane micati nad jednim jedinim mjestom, kako je Gävle doživio u kolovozu 2021. s više od 160 mm u jednoj noći. {count} mjesta, presloženih svakoga sata.",
+  "leadEmpty": "Zaustavljeno nevrijeme može izliti mjesečnu kišu na jedno švedsko mjesto dok susjedno ostane suho — zato se ovdje slaže mjesto po mjesto, a ne po županijama. Brojke stižu zajedno s prognozom."
  },
  "heavy-rain-taiwan": {
   "title": "Pljuskovi na Tajvanu — praćenje kiše uživo",
@@ -1919,6 +1935,14 @@
   "leadCity": "Najvjetrovitije mjesto u Španjolskoj trenutačno je {city} s {value} km/h. Od atlantskog sjeverozapada do vjetrovitog Gibraltarskog tjesnaca, ova ljestvica uživo donosi {count} najvjetrovitijih gradova u zemlji i osvježava se svakog sata.",
   "leadEmpty": "Koliko je olujno u Španjolskoj upravo sada — u Galiciji ili na Gibraltarskom tjesnacu? Čim stignu očitanja, ova ljestvica uživo poreda A Coruñu, Bilbao, Tarifu, Barcelonu i druge prema brzini vjetra."
  },
+ "storm-sweden": {
+  "title": "Oluja u Švedskoj — ljestvica vjetra uživo",
+  "label": "Švedska",
+  "metaTitle": "Oluja u Švedskoj — najvjetrovitija mjesta uživo",
+  "metaDesc": "Ljestvica vjetra uživo za Švedsku: gdje puše najjače kad nadiru atlantske ciklone, od obale Skånea do Botničkog zaljeva, osvježava se svaki sat.",
+  "leadCity": "{city} prima trenutačno najjači vjetar u Švedskoj, {value} km/h. Švedske oluje koje čine štetu dolaze s jugozapada i do šumskog pojasa stižu prije nego bilo kamo drugamo — Gudrun je u jednoj siječanjskoj noći 2005. oborila oko 75 milijuna kubika drva. {count} mjesta, poredanih po brzini vjetra.",
+  "leadEmpty": "Otvorena zapadna obala oko Göteborga obično daje najviše brojke, ali za jugozapadni vjetar plaćaju šume Smålanda. Čim stignu izmjerene vrijednosti, ljestvica će poredati švedska mjesta po brzini vjetra."
+ },
  "storm-uk": {
   "title": "Oluje u Ujedinjenom Kraljevstvu — vjetar i kiša uživo",
   "label": "Ujedinjeno Kraljevstvo",
@@ -2054,5 +2078,13 @@
   "metaDesc": "Ljestvica vjetrovnog hlada uživo za Rusiju: gdje je na osjet trenutačno najhladnije kad se uračuna vjetar, od Sibira do Urala, osvježeno svakog sata.",
   "leadCity": "Na osjet je u Rusiji trenutačno najhladnije kod {city}, uz vjetrovni hlad od {value} °C. Od sibirske unutrašnjosti do Urala, ova ljestvica uživo donosi {count} mjesta na kojima je najhladnije na osjet i osvježava se svakog sata.",
   "leadEmpty": "Gdje je u Rusiji na osjet najhladnije — u Sibiru ili na Uralu? Čim stignu očitanja, ova ljestvica uživo poreda Jakutsk, Novosibirsk, Omsk, Čeljabinsk i druge prema vjetrovnom hladu."
+ },
+ "wind-chill-sweden": {
+  "title": "Osjet hladnoće u Švedskoj — ljestvica uživo",
+  "label": "Švedska",
+  "metaTitle": "Osjet hladnoće u Švedskoj — najniže vrijednosti uživo",
+  "metaDesc": "Ljestvica hlađenja vjetrom uživo za Švedsku: gdje je najhladnije kad se uračuna vjetar, od unutrašnjosti Norrlanda do otvorene obale Botničkog zaljeva, osvježava se svaki sat.",
+  "leadCity": "Najteže je trenutačno u Švedskoj u {city} — {value} °C s uračunatim vjetrom. Niske brojke daje unutrašnjost Norrlanda, ali otvorena obala Botničkog zaljeva ona je koja pretvara tek hladan dan u dan u kojem se ne može stajati na mjestu. {count} mjesta po osjetu.",
+  "leadEmpty": "Švedska zima ima dva posve različita lica: suhu, mirnu i vrlo duboku hladnoću unutrašnjosti i vjetar s Botničkog zaljeva zbog kojeg blaža vrijednost djeluje mnogo gore. Ova ljestvica mjeri ovo drugo, čim vjetar i temperatura stignu zajedno."
  }
 }

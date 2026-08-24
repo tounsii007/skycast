@@ -1111,6 +1111,14 @@
   "leadCity": "{value} °C in {city} — nergens in Soedan is het dit uur heter. De meest meedogenloze hitte verzamelt zich boven de Nubische Woestijn en de Butanavlakte in de weken voordat de regens naar het noorden schuiven, terwijl de kust van de Rode Zee droge hitte inruilt voor zware vochtigheid. Het klassement omvat {count} steden en wordt elk uur ververst.",
   "leadEmpty": "Is het woestijnnoorden vandaag heter dan de oostelijke vlakten? De tabel vult zich zodra er waarnemingen binnenkomen en zet Dongola, Atbara, Kassala, Wad Madani en El Obeid op volgorde van temperatuur."
  },
+ "heatwave-sweden": {
+  "title": "Hittegolf in Zweden — live temperaturen",
+  "label": "Zweden",
+  "metaTitle": "Hittegolf in Zweden — de warmste plaatsen live",
+  "metaDesc": "Live hitteranglijst voor Zweden: de warmste plaatsen van de vlaktes van Skåne tot het Mälardal — en hoe ver naar het noorden de hitte reikt, elk uur bijgewerkt.",
+  "leadCity": "De warmste plaats van Zweden is op dit moment {city} met {value} °C. Zweedse hitte draait om lang daglicht: op deze breedte geeft midzomer Stockholm meer dan achttien uur zon, en de korte nachten geven de warmte nooit helemaal terug. {count} plaatsen op temperatuur, elk uur bijgewerkt.",
+  "leadEmpty": "De zomer van 2018 duwde 30 °C voorbij de poolcirkel en zette de bossen in brand — Zweedse hitte is al lang geen zuidelijk verhaal meer. Zodra de metingen binnenkomen, sorteert de ranglijst Malmö, Växjö, Stockholm, Uppsala en plaatsen een flink stuk noordelijker."
+ },
  "heatwave-switzerland": {
   "title": "Hittegolf in Zwitserland — Live temperaturen",
   "label": "Zwitserland",
@@ -1422,6 +1430,14 @@
   "metaDesc": "Live regennowcast voor Sri Lanka, voor wie wil weten of de natte zone of de oostelijke laaglanden de zwaarste bui te verwerken krijgt, elk uur opnieuw gesorteerd.",
   "leadCity": "{city} krijgt op dit moment de zwaarste regen van Sri Lanka te verwerken — daar wordt {value} mm verwacht in de komende paar uur. De wolken kunnen tegen de heuvels van de natte zone achter Ratnapura opstuwen of op de noordoostmoesson de kust bij Batticaloa op rijden; hoe dan ook wisselen de {count} natste steden van het eiland bij elke uurlijkse nowcast van volgorde.",
   "leadEmpty": "Valt de regen op het eiland het hardst in de zuidwestelijke natte zone of boven de oostelijke vlakten? Het klassement vult zich met de eerste nowcast: Colombo, Ratnapura, Galle, Kalutara en Matara, de natste stad eerst."
+ },
+ "heavy-rain-sweden": {
+  "title": "Zware regen in Zweden — live ranglijst",
+  "label": "Zweden",
+  "metaTitle": "Zware regen in Zweden — de natste plaatsen live",
+  "metaDesc": "Live regenranglijst voor Zweden: waar de komende twee uur de meeste regen brengen, van stilstaand zomeronweer in het binnenland tot Atlantische fronten aan de westkust, elk uur bijgewerkt.",
+  "leadCity": "De nowcast legt de zwaarste regen van Zweden op {city}: {value} mm binnen twee uur. De ergste Zweedse regen is niet de frontale soort die de westkust een dag lang doorweekt — het is het zomeronweer dat boven één plaats blijft hangen, zoals Gävle in augustus 2021 met ruim 160 mm in één nacht ondervond. {count} plaatsen, elk uur opnieuw gesorteerd.",
+  "leadEmpty": "Een stilstaand onweer kan één Zweedse plaats een maandregen bezorgen terwijl de buurplaats droog blijft — daarom wordt hier plaats voor plaats gerangschikt en niet per provincie. De cijfers volgen zodra de nowcast er is."
  },
  "heavy-rain-taiwan": {
   "title": "Stortbuien in Taiwan — Live regentracker",
@@ -1919,6 +1935,14 @@
   "leadCity": "De winderigste plek in Spanje is nu {city} met {value} km/h. Van het Atlantische noordwesten tot de windtrechter van de Straat van Gibraltar toont deze live ranglijst de {count} winderigste steden van het land, elk uur bijgewerkt.",
   "leadEmpty": "Hoe stormachtig is het nu in Spanje — Galicië of de Straat van Gibraltar? Zodra er metingen binnenkomen, sorteert deze live ranglijst A Coruña, Bilbao, Tarifa, Barcelona en meer op windsnelheid."
  },
+ "storm-sweden": {
+  "title": "Storm in Zweden — live windranglijst",
+  "label": "Zweden",
+  "metaTitle": "Storm in Zweden — de winderigste plaatsen live",
+  "metaDesc": "Live windranglijst voor Zweden: waar het het hardst waait wanneer Atlantische depressies binnentrekken, van de kust van Skåne tot de Botnische Golf, elk uur bijgewerkt.",
+  "leadCity": "De hardste wind van Zweden staat op dit moment bij {city}, {value} km/h. De Zweedse stormen die schade aanrichten komen uit het zuidwesten en bereiken de bosgordel eerder dan wat ook — Gudrun velde in één januarinacht in 2005 zo'n 75 miljoen kubieke meter hout. {count} plaatsen, gesorteerd op windsnelheid.",
+  "leadEmpty": "De open westkust rond Göteborg levert meestal de hoogste cijfers, maar het zijn de bossen van Småland die voor een zuidwester betalen. Zodra de metingen binnen zijn, sorteert deze ranglijst de Zweedse plaatsen op windsnelheid."
+ },
  "storm-uk": {
   "title": "Storm in het Verenigd Koninkrijk — Live wind en regen",
   "label": "Verenigd Koninkrijk",
@@ -2054,5 +2078,13 @@
   "metaDesc": "Live windchillranglijst voor Rusland: waar het op dit moment het koudst aanvoelt met de wind meegerekend, van Siberië tot de Oeral, elk uur bijgewerkt.",
   "leadCity": "Het voelt nu het koudst aan in Rusland bij {city}, met een gevoelstemperatuur van {value} °C. Van het Siberische binnenland tot de Oeral toont deze live ranglijst de {count} plaatsen die het koudst aanvoelen, elk uur bijgewerkt.",
   "leadEmpty": "Waar voelt Rusland nu het koudst aan — Siberië of de Oeral? Zodra er metingen binnenkomen, sorteert deze live ranglijst Jakoetsk, Novosibirsk, Omsk, Tsjeljabinsk en meer op gevoelstemperatuur."
+ },
+ "wind-chill-sweden": {
+  "title": "Gevoelstemperatuur in Zweden — live ranglijst",
+  "label": "Zweden",
+  "metaTitle": "Gevoelstemperatuur in Zweden — de koudste waarden live",
+  "metaDesc": "Live ranglijst van de windkoeling voor Zweden: waar het het koudst aanvoelt zodra de wind meetelt, van het binnenland van Norrland tot de open kust aan de Botnische Golf, elk uur bijgewerkt.",
+  "leadCity": "Het voelt in Zweden nu het koudst aan bij {city} — {value} °C met de wind meegerekend. De lage cijfers komen uit het binnenland van Norrland, maar het is de open kust aan de Botnische Golf die van een gewoon koude dag er een maakt waarop je niet stil kunt blijven staan. {count} plaatsen op gevoelstemperatuur.",
+  "leadEmpty": "De Zweedse winter heeft twee heel verschillende gezichten: de droge, windstille, zeer diepe kou van het binnenland, en de wind van de Botnische Golf die een mildere waarde veel erger laat aanvoelen. Deze ranglijst meet het tweede, zodra wind en temperatuur samen binnen zijn."
  }
 }
