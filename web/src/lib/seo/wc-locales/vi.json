@@ -183,6 +183,14 @@
   "leadCity": "Nơi lạnh nhất Canada ngay bây giờ là {city} với {value} °C. Từ vùng Prairie lộng gió tới các lãnh thổ phía bắc, bảng xếp hạng trực tiếp này liệt kê {count} thành phố lạnh nhất cả nước, cập nhật mỗi giờ.",
   "leadEmpty": "Canada đang lạnh nhất ở đâu — vùng Prairie hay vùng cực bắc? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Winnipeg, Edmonton, Regina, Yellowknife và nhiều nơi khác theo nhiệt độ."
  },
+ "cold-snap-china": {
+  "title": "Đợt rét ở Trung Quốc — bảng xếp hạng trực tiếp",
+  "label": "Trung Quốc",
+  "metaTitle": "Đợt rét ở Trung Quốc — những thành phố lạnh nhất theo thời gian thực",
+  "metaDesc": "Bảng xếp hạng rét trực tiếp cho Trung Quốc: không khí lạnh nhất ở đâu khi khối khí Siberia tràn xuống nam, từ Hắc Long Giang tới Trường Giang, cập nhật mỗi giờ.",
+  "leadCity": "Thành phố lạnh nhất Trung Quốc lúc này là {city} với {value} °C. Một đợt rét đẩy xuống từ Siberia và băng qua cả nước trong vài ngày: Cáp Nhĩ Tân cảm nhận đầu tiên và nặng nhất, còn đường ranh nơi nó cuối cùng dừng lại thường rơi đâu đó gần Trường Giang. {count} thành phố, xếp theo nhiệt độ và cập nhật mỗi giờ.",
+  "leadEmpty": "Đường sưởi của Trung Quốc chạy theo dãy Tần Lĩnh và sông Hoài: phía bắc nó các tòa nhà có sưởi trung tâm, phía nam thì không, và vì thế cùng một đợt rét lại được sống rất khác nhau ở hai bên. Bảng xếp hạng sẽ đặt Cáp Nhĩ Tân, Thẩm Dương, Bắc Kinh, Thượng Hải và những nơi khác vào chỗ ngay khi có số đo."
+ },
  "cold-snap-denmark": {
   "title": "Đợt rét ở Đan Mạch — bảng xếp hạng trực tiếp",
   "label": "Đan Mạch",
@@ -326,6 +334,14 @@
   "metaDesc": "Bảng xếp hạng đợt khô hạn trực tiếp của Hoa Kỳ: nơi lâu nhất chưa có mưa, lan từ vùng Tây Nam ra khắp nơi, cập nhật mỗi giờ.",
   "leadCity": "Đợt khô hạn dài nhất Hoa Kỳ lúc này là ở {city}, đã {value} ngày kể từ trận mưa gần nhất. Từ vùng Tây Nam khô cằn tới Đồng bằng phía nam, bảng xếp hạng trực tiếp này liệt kê {count} thành phố lâu nhất chưa có mưa, cập nhật mỗi giờ.",
   "leadEmpty": "Nơi nào ở Hoa Kỳ lâu nhất chưa có mưa — vùng Tây Nam hay California? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Phoenix, Las Vegas, Los Angeles, El Paso và nhiều nơi khác theo số ngày không mưa."
+ },
+ "dust-storm-china": {
+  "title": "Bão cát ở Trung Quốc — bảng xếp hạng trực tiếp",
+  "label": "Trung Quốc",
+  "metaTitle": "Bão cát ở Trung Quốc — nơi bụi dày nhất theo thời gian thực",
+  "metaDesc": "Bảng xếp hạng bụi sa mạc trực tiếp cho Trung Quốc: không khí mang nhiều cát nhất ở đâu khi gió xuân bốc sa mạc Gobi lên, từ Nội Mông tới Bắc Kinh, cập nhật mỗi giờ.",
+  "leadCity": "Lớp bụi dày nhất Trung Quốc lúc này nằm trên {city}, ở mức {value} µg/m³. Mùa xuân là mùa bão cát: một front lạnh băng qua Gobi và Taklamakan bốc bề mặt lên rồi mang về phía đông, và Bắc Kinh đã hơn một lần thức dậy dưới bầu trời cam vào tháng Tư. {count} thành phố theo nồng độ bụi sa mạc.",
+  "leadEmpty": "Ở đây xếp hạng chính cát chứ không phải ô nhiễm nói chung — trường bụi sa mạc của CAMS, để một trận bão xuân từ Gobi hiện ra đúng như nó vốn là thay vì tan vào chỉ số AQI. Các con số sẽ theo sau ngay khi mô hình chạy xong."
  },
  "dust-storm-sudan": {
   "title": "Bão bụi haboob ở Sudan — Theo dõi trực tiếp",
@@ -1287,6 +1303,14 @@
   "leadCity": "Mưa đang dồn xuống {city} nhanh hơn bất cứ nơi nào khác ở Cameroon, với {value} mm dự kiến trong vài giờ tới. Không khí gió mùa từ vịnh Guinea chất mưa lên sườn hướng biển của núi Cameroon, trong khi giông đi dọc cao nguyên Adamawa và thung lũng Benue. Cả {count} thành phố ở đây đều được xếp lại mỗi giờ.",
   "leadEmpty": "Cameroon đang mưa nặng nhất ở đâu vào giờ này? Ngay khi bản dự báo tức thời có số liệu, trang này sẽ xếp Douala, Kribi, Bamenda, Yaoundé và Ngaoundéré theo số milimét sắp tới."
  },
+ "heavy-rain-china": {
+  "title": "Mưa lớn ở Trung Quốc — bảng xếp hạng trực tiếp",
+  "label": "Trung Quốc",
+  "metaTitle": "Mưa lớn ở Trung Quốc — những thành phố mưa nhiều nhất theo thời gian thực",
+  "metaDesc": "Bảng xếp hạng mưa trực tiếp cho Trung Quốc: hai giờ tới nơi nào mưa nhiều nhất, từ lưu vực Trường Giang dưới front mai vũ tới bờ biển phía nam, cập nhật mỗi giờ.",
+  "leadCity": "Trận mưa nặng nhất Trung Quốc lúc này đang trút xuống {city}, với {value} mm dự kiến trong hai giờ. Từ tháng Sáu, front mai vũ dừng lại trên Trường Giang: một dải mưa có thể nằm hàng tuần trên cùng những tỉnh ấy, và đó là lý do những trận lụt tệ nhất của nước này là câu chuyện mùa hè. {count} thành phố, xếp lại mỗi giờ.",
+  "leadEmpty": "Front mưa mận mỗi tháng Sáu lại đậu dọc Trường Giang và hầu như không nhúc nhích, trong khi cực nam đã bước vào mùa bão. Ngay khi có dự báo cực ngắn, bảng xếp hạng sẽ sắp Thượng Hải, Vũ Hán, Trùng Khánh, Quảng Châu và những nơi còn lại theo milimét."
+ },
  "heavy-rain-colombia": {
   "title": "Mưa lớn ở Colombia — Dự báo tức thời trực tiếp",
   "label": "Colombia",
@@ -1814,6 +1838,14 @@
   "metaDesc": "Gió ở Bỉ như một phép đo chứ không phải một dự báo: tốc độ hiện tại ở từng thành phố trong bảng, sắp từ mạnh nhất tới lặng nhất, làm mới mỗi giờ.",
   "leadCity": "Xếp theo tốc độ gió, {count} thành phố của Bỉ mở đầu bằng {city} với {value} km/h. Những trận mạnh nhất đến cùng các vùng áp thấp trượt xuống phía nam Biển Bắc; gió sau đó chạy vào nội địa dọc sông Schelde, và cao nguyên trơ trụi Hautes Fagnes chẳng có gì cản nó. Mỗi giờ danh sách lại được dựng lại.",
   "leadEmpty": "Bảng xếp hạng này đang chờ những phép đo gió đầu tiên. Khi chúng về, Oostende, Brugge, Gent và Brussels sẽ vào chỗ theo tốc độ gió, với dải bờ Biển Bắc lộng gió thường vượt lên trên vùng nội địa khuất gió."
+ },
+ "storm-china": {
+  "title": "Bão và gió mạnh ở Trung Quốc — bảng xếp hạng gió trực tiếp",
+  "label": "Trung Quốc",
+  "metaTitle": "Bão và gió mạnh ở Trung Quốc — những thành phố lộng gió nhất theo thời gian thực",
+  "metaDesc": "Bảng xếp hạng gió trực tiếp cho Trung Quốc: thành phố nào hứng gió mạnh nhất khi bão đổ bộ vào bờ đông nam, từ Hải Nam tới đồng bằng Trường Giang, cập nhật mỗi giờ.",
+  "leadCity": "Gió mạnh nhất Trung Quốc lúc này thổi ở {city}, {value} km/h. Một năm trung bình có bảy hoặc tám cơn bão đổ bộ vào bờ đông nam, và vùng nước ấm nuôi chúng trải dài từ Hải Nam lên tận đồng bằng Trường Giang. {count} thành phố, xếp theo tốc độ gió.",
+  "leadEmpty": "Quảng Đông, Phúc Kiến và Chiết Giang quay ra Thái Bình Dương rộng mở và hứng phần lớn những gì một mùa gửi tới; Hải Nam nằm xa nhất ngoài đó. Số đo sẽ xếp chúng theo tốc độ gió ngay khi về."
  },
  "storm-cuba": {
   "title": "Giông bão ở Cuba — Theo dõi gió trực tiếp",

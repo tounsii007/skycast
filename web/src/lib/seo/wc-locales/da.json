@@ -183,6 +183,14 @@
   "leadCity": "Koldest i Canada lige nu er {city} med {value} °C. Fra den vindblæste prærie til de nordlige territorier oplister denne live-rangliste landets {count} koldeste byer, opdateret hver time.",
   "leadEmpty": "Hvor er der koldest i Canada lige nu — på prærien eller i det høje nord? Så snart målingerne ankommer, sorterer denne live-rangliste Winnipeg, Edmonton, Regina, Yellowknife og flere efter temperatur."
  },
+ "cold-snap-china": {
+  "title": "Kuldebølge i Kina — live rangliste",
+  "label": "Kina",
+  "metaTitle": "Kuldebølge i Kina — de koldeste byer live",
+  "metaDesc": "Live kulderangliste for Kina: hvor luften er koldest, når sibirisk luft presser sydpå, fra Heilongjiang til Yangtze, opdateret hver time.",
+  "leadCity": "Den koldeste by i Kina er lige nu {city} med {value} °C. En kuldebølge presser ned fra Sibirien og krydser hele landet på få dage: Harbin mærker den først og hårdest, og linjen, hvor den til sidst går i stå, ligger som regel et sted nær Yangtze. {count} byer, sorteret efter temperatur og opdateret hver time.",
+  "leadEmpty": "Kinas varmelinje følger Qinling-bjergene og Huai-floden: nord for den har bygninger fjernvarme, syd for den ikke, og derfor leves den samme kuldebølge så forskelligt på hver side. Ranglisten placerer Harbin, Shenyang, Beijing, Shanghai og flere, så snart målingerne kommer ind."
+ },
  "cold-snap-estonia": {
   "title": "Kuldebølge i Estland — live-byrangliste",
   "label": "Estland",
@@ -318,6 +326,14 @@
   "metaDesc": "Live-tørkerangliste for USA: hvor der er gået længst uden regn, fra Sydvesten og udad, opdateret hver time.",
   "leadCity": "Den længste tørkeperiode i USA lige nu er ved {city} med {value} dage siden sidste regn. Fra det tørre Sydvesten til de sydlige sletter oplister denne live-rangliste de {count} byer, der har været længst uden regn, opdateret hver time.",
   "leadEmpty": "Hvor har det været længst uden regn i USA — i Sydvesten eller i Californien? Så snart målingerne ankommer, sorterer denne live-rangliste Phoenix, Las Vegas, Los Angeles, El Paso og flere efter dage siden regn."
+ },
+ "dust-storm-china": {
+  "title": "Sandstorme i Kina — live rangliste",
+  "label": "Kina",
+  "metaTitle": "Sandstorme i Kina — hvor støvet er tættest, live",
+  "metaDesc": "Live ørkenstøvrangliste for Kina: hvor luften bærer mest sand, når forårsvinde løfter Gobi, fra Indre Mongoliet til Beijing, opdateret hver time.",
+  "leadCity": "Det tætteste støv i Kina ligger nu over {city}, ved {value} µg/m³. Foråret er sandstormsæson: en koldfront hen over Gobi og Taklamakan løfter overfladen og fører den mod øst, og Beijing er mere end én gang vågnet under en orange himmel i april. {count} byer efter ørkenstøvkoncentration.",
+  "leadEmpty": "Her rangordnes sandet selv, ikke forurening i almindelighed — CAMS' ørkenstøvfelt, så en forårsstorm fra Gobi optræder som det, den er, i stedet for at gå op i AQI'en. Tallene følger, så snart modelkørslen er inde."
  },
  "dust-storm-sudan": {
   "title": "Haboob-støv i Sudan — live-tracker",
@@ -1279,6 +1295,14 @@
   "leadCity": "Regnen hober sig op over {city} hurtigere end noget andet sted i Cameroun med {value} mm ventet i de kommende par timer. Monsunluft fra Guineabugten stuver regnen op mod havsiden af Mount Cameroon, mens uvejr trækker langs Adamaoua-plateauet og Benuedalen. Alle {count} byer her ordnes på ny hver time.",
   "leadEmpty": "Hvor falder Camerouns regn kraftigst i denne time? I samme øjeblik nowcastet har tal, rangordner denne side Douala, Kribi, Bamenda, Yaoundé og Ngaoundéré efter de millimeter, der er i vente."
  },
+ "heavy-rain-china": {
+  "title": "Kraftig regn i Kina — live rangliste",
+  "label": "Kina",
+  "metaTitle": "Kraftig regn i Kina — de vådeste byer live",
+  "metaDesc": "Live regnrangliste for Kina: hvor de næste to timer giver mest regn, fra Yangtze-bassinet under meiyu-fronten til sydkysten, opdateret hver time.",
+  "leadCity": "Den kraftigste regn i Kina falder nu over {city}, med {value} mm inden for to timer. Fra juni står meiyu-fronten stille over Yangtze: et regnbælte, der kan ligge uger over de samme provinser, og derfor er landets værste oversvømmelser en sommerhistorie. {count} byer, omsorteret hver time.",
+  "leadEmpty": "Blommeregnsfronten parkerer hver juni langs Yangtze og rører sig næsten ikke, mens det yderste syd allerede er i tyfonsæson. Så snart nowcastet er inde, sorterer ranglisten Shanghai, Wuhan, Chongqing, Guangzhou og resten efter millimeter."
+ },
  "heavy-rain-colombia": {
   "title": "Kraftig regn i Colombia — live-nowcast",
   "label": "Colombia",
@@ -1790,6 +1814,14 @@
   "metaDesc": "Vind i Belgien som måling frem for prognose: den aktuelle hastighed i hver by på listen, ordnet fra kraftigst til roligst og opdateret hver time.",
   "leadCity": "Opstillet efter vindhastighed begynder Belgiens {count} byer med {city} på {value} km/t. De hårdeste stød følger med lavtryk, der glider ned over den sydlige Nordsø; derefter løber vinden ind i landet op ad Schelde, og det nøgne Hautes Fagnes-plateau har intet at bremse den med. Hver time bygges listen op på ny.",
   "leadEmpty": "Denne rangliste venter på de første vindmålinger. Når de tikker ind, indtager Ostende, Brugge, Gent og Bruxelles deres pladser efter vindhastighed, og den udsatte nordsøkyst ligger som regel foran det læfyldte indland."
+ },
+ "storm-china": {
+  "title": "Tyfoner og storme i Kina — live vindrangliste",
+  "label": "Kina",
+  "metaTitle": "Tyfoner og storme i Kina — de mest blæsende byer live",
+  "metaDesc": "Live vindrangliste for Kina: hvilke byer får den hårdeste vind, når tyfoner rammer land på sydøstkysten, fra Hainan til Yangtze-deltaet, opdateret hver time.",
+  "leadCity": "Den hårdeste vind i Kina er nu ved {city}, {value} km/t. På et gennemsnitligt år rammer syv eller otte tyfoner land på sydøstkysten, og det varme vand, der føder dem, løber fra Hainan hele vejen op til Yangtze-deltaet. {count} byer, sorteret efter vindhastighed.",
+  "leadEmpty": "Guangdong, Fujian og Zhejiang vender mod det åbne Stillehav og tager det meste af, hvad en sæson sender; Hainan ligger længst ude i det. Målingerne rangordner dem efter vindhastighed, så snart de er inde."
  },
  "storm-cuba": {
   "title": "Storme på Cuba — live-vindtracker",

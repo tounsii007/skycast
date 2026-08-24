@@ -183,6 +183,14 @@
   "leadCity": "Najzimniejszym miejscem w Kanadzie jest w tej chwili {city} z odczytem {value} °C. Od smaganych wiatrem prerii po terytoria północne ten ranking na żywo zestawia {count} najzimniejszych miast kraju, aktualizowany co godzinę.",
   "leadEmpty": "Gdzie jest teraz najzimniej w Kanadzie — na preriach czy na dalekiej północy? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Winnipeg, Edmonton, Reginę, Yellowknife i inne miasta według temperatury."
  },
+ "cold-snap-china": {
+  "title": "Fala mrozu w Chinach — ranking na żywo",
+  "label": "Chiny",
+  "metaTitle": "Fala mrozu w Chinach — najzimniejsze miasta na żywo",
+  "metaDesc": "Ranking chłodu na żywo dla Chin: gdzie powietrze jest najzimniejsze, gdy syberyjskie powietrze napiera na południe, od Heilongjiangu po Jangcy, aktualizowany co godzinę.",
+  "leadCity": "Najzimniejszym miastem Chin jest w tej chwili {city} z {value} °C. Fala mrozu spycha się z Syberii i przecina cały kraj w kilka dni: Harbin czuje ją pierwszy i najmocniej, a linia, na której w końcu staje, wypada zwykle gdzieś przy Jangcy. {count} miast, uszeregowanych według temperatury i odświeżanych co godzinę.",
+  "leadEmpty": "Chińska linia ogrzewania biegnie wzdłuż gór Qinling i rzeki Huai: na północ od niej budynki mają centralne ogrzewanie, na południe nie — i dlatego tę samą falę mrozu przeżywa się po obu stronach tak różnie. Ranking ustawi Harbin, Shenyang, Pekin, Szanghaj i inne, gdy tylko spłyną pomiary."
+ },
  "cold-snap-denmark": {
   "title": "Fala chłodu w Danii — ranking na żywo",
   "label": "Dania",
@@ -326,6 +334,14 @@
   "metaDesc": "Ranking suszy dla Stanów Zjednoczonych na żywo: gdzie najdłużej nie padało, od południowego zachodu w głąb kraju, aktualizacja co godzinę.",
   "leadCity": "Najdłuższa susza w USA trwa teraz w miejscowości {city} — {value} dni od ostatniego deszczu. Od suchego południowego zachodu po południowe równiny ten ranking na żywo wymienia {count} miast, w których najdłużej nie padało, aktualizowany co godzinę.",
   "leadEmpty": "Gdzie w USA najdłużej nie padało — na południowym zachodzie czy w Kalifornii? Gdy napłyną odczyty, ten ranking na żywo uszereguje Phoenix, Las Vegas, Los Angeles, El Paso i inne według liczby dni bez deszczu."
+ },
+ "dust-storm-china": {
+  "title": "Burze piaskowe w Chinach — ranking na żywo",
+  "label": "Chiny",
+  "metaTitle": "Burze piaskowe w Chinach — gdzie pył jest najgęstszy, na żywo",
+  "metaDesc": "Ranking pyłu pustynnego na żywo dla Chin: gdzie powietrze niesie najwięcej piasku, gdy wiosenne wiatry podnoszą Gobi, od Mongolii Wewnętrznej po Pekin, aktualizowany co godzinę.",
+  "leadCity": "Najgęstszy pył w Chinach wisi teraz nad {city}, przy {value} µg/m³. Wiosna to sezon burz piaskowych: chłodny front przechodzący nad Gobi i Takla Makan podrywa powierzchnię i niesie ją na wschód, a Pekin nieraz budził się w kwietniu pod pomarańczowym niebem. {count} miast według stężenia pyłu pustynnego.",
+  "leadEmpty": "Rankingowany jest tu sam piasek, a nie ogólne zanieczyszczenie — pole pyłu pustynnego CAMS, żeby wiosenna burza znad Gobi pojawiła się jako to, czym jest, zamiast rozpłynąć się w AQI. Liczby pojawią się razem z przebiegiem modelu."
  },
  "dust-storm-sudan": {
   "title": "Pył haboob w Sudanie — monitoring na żywo",
@@ -1287,6 +1303,14 @@
   "leadCity": "Deszcz piętrzy się nad miastem {city} szybciej niż gdziekolwiek indziej w Kamerunie — {value} mm spodziewane w ciągu najbliższych dwóch godzin. Monsunowe powietrze znad Zatoki Gwinejskiej wypycha opad na morski stok Góry Kamerun, a burze wędrują wzdłuż Wyżyny Adamawa i doliny Benue. Zestawienie {count} miast jest tu przestawiane co godzinę.",
   "leadEmpty": "W którym miejscu Kamerunu leje o tej godzinie najmocniej? Gdy tylko nowcast poda liczby, ta strona uszereguje Dualę, Kribi, Bamendę, Jaunde i Ngaoundéré według milimetrów spodziewanych w najbliższym czasie."
  },
+ "heavy-rain-china": {
+  "title": "Ulewy w Chinach — ranking na żywo",
+  "label": "Chiny",
+  "metaTitle": "Ulewy w Chinach — najbardziej mokre miasta na żywo",
+  "metaDesc": "Ranking opadów na żywo dla Chin: gdzie najbliższe dwie godziny przyniosą najwięcej deszczu, od dorzecza Jangcy pod frontem meiyu po południowe wybrzeże, aktualizowany co godzinę.",
+  "leadCity": "Najsilniejszy deszcz w Chinach pada teraz nad {city} — {value} mm w ciągu dwóch godzin. Od czerwca front meiyu zatrzymuje się nad Jangcy: pas deszczu, który potrafi tygodniami leżeć nad tymi samymi prowincjami, i dlatego najgorsze powodzie w kraju to historia letnia. {count} miast, przestawianych co godzinę.",
+  "leadEmpty": "Front śliwkowych deszczów parkuje co czerwiec wzdłuż Jangcy i prawie się nie rusza, podczas gdy daleki południe jest już w sezonie tajfunów. Gdy tylko pojawi się prognoza krótkoterminowa, ranking ustawi Szanghaj, Wuhan, Chongqing, Kanton i resztę według milimetrów."
+ },
  "heavy-rain-colombia": {
   "title": "Ulewne deszcze w Kolumbii — nowcast na żywo",
   "label": "Kolumbia",
@@ -1814,6 +1838,14 @@
   "metaDesc": "Wiatr w Belgii jako pomiar, nie prognoza: aktualna prędkość w każdym mieście z zestawienia, od najsilniejszego do najspokojniejszego, z odświeżaniem co godzinę.",
   "leadCity": "Na liście {count} belgijskich miast uszeregowanych według prędkości wiatru pierwsze miejsce zajmuje {city} z wynikiem {value} km/h. Najsilniejsze podmuchy przychodzą z niżami schodzącymi południową częścią Morza Północnego; wiatr wchodzi potem w głąb lądu doliną Skaldy, a nagi płaskowyż Hautes Fagnes nie ma czym go zatrzymać. Co godzinę lista powstaje od nowa.",
   "leadEmpty": "Ten ranking czeka na pierwsze pomiary wiatru. Gdy nadejdą, Ostenda, Brugia, Gandawa i Bruksela zajmą miejsca według prędkości wiatru, a odsłonięte wybrzeże Morza Północnego zwykle wyprzedza zaciszne wnętrze kraju."
+ },
+ "storm-china": {
+  "title": "Tajfuny i wichury w Chinach — ranking wiatru na żywo",
+  "label": "Chiny",
+  "metaTitle": "Tajfuny i wichury w Chinach — najbardziej wietrzne miasta na żywo",
+  "metaDesc": "Ranking wiatru na żywo dla Chin: które miasta dostają najmocniejszy wiatr, gdy tajfuny wychodzą na ląd na południowo-wschodnim wybrzeżu, od Hainanu po deltę Jangcy, aktualizowany co godzinę.",
+  "leadCity": "Najmocniej wieje w Chinach w tej chwili w {city} — {value} km/h. W przeciętnym roku południowo-wschodnie wybrzeże przyjmuje siedem lub osiem tajfunów wchodzących na ląd, a ciepła woda, która je karmi, ciągnie się od Hainanu aż po deltę Jangcy. {count} miast, uszeregowanych według prędkości wiatru.",
+  "leadEmpty": "Guangdong, Fujian i Zhejiang są otwarte na Pacyfik i przyjmują większość tego, co przynosi sezon; Hainan leży najdalej w nim. Pomiary uszeregują je według prędkości wiatru, gdy tylko spłyną."
  },
  "storm-cuba": {
   "title": "Sztormy na Kubie — monitoring wiatru na żywo",

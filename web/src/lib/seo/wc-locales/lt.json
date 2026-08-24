@@ -183,6 +183,14 @@
   "leadCity": "Šiuo metu šalčiausia Kanados vieta — {city}, {value} °C. Nuo vėjų košiamų prerijų iki šiaurinių teritorijų šis tiesioginis reitingas išvardija {count} šalčiausius šalies miestus ir atnaujinamas kas valandą.",
   "leadEmpty": "Kur dabar Kanadoje šalčiausia — prerijose ar tolimojoje šiaurėje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Vinipegą, Edmontoną, Redžiną, Jelounaifą ir kitus."
  },
+ "cold-snap-china": {
+  "title": "Šalčio banga Kinijoje — tiesioginė rikiuotė",
+  "label": "Kinija",
+  "metaTitle": "Šalčio banga Kinijoje — šalčiausi miestai tiesiogiai",
+  "metaDesc": "Tiesioginė šalčio rikiuotė Kinijai: kur oras šalčiausias, kai Sibiro oras spaudžia į pietus, nuo Heilundziango iki Jangdzės, atnaujinama kas valandą.",
+  "leadCity": "Šalčiausias Kinijos miestas dabar yra {city} su {value} °C. Šalčio banga spaudžiasi žemyn iš Sibiro ir per kelias dienas perkerta visą šalį: Harbinas pajunta ją pirmas ir sunkiausiai, o linija, ties kuria ji galiausiai sustoja, dažniausiai krinta kažkur prie Jangdzės. {count} miestų, surikiuotų pagal temperatūrą ir atnaujinamų kas valandą.",
+  "leadEmpty": "Kinijos šildymo linija eina Činlino kalnais ir Huaihės upe: į šiaurę nuo jos pastatuose yra centrinis šildymas, į pietus — ne, ir todėl ta pati šalčio banga abipus išgyvenama taip skirtingai. Rikiuotė įtrauks Harbiną, Šenjangą, Pekiną, Šanchajų ir kitus, kai tik ateis matavimai."
+ },
  "cold-snap-denmark": {
   "title": "Šalčio banga Danijoje — tiesioginė rikiuotė",
   "label": "Danija",
@@ -326,6 +334,14 @@
   "metaDesc": "Tiesioginis sausros reitingas Jungtinėms Valstijoms: kur ilgiausiai neteko lietaus, nuo Pietvakarių tolyn, atnaujinama kas valandą.",
   "leadCity": "Ilgiausias sausros ruožas JAV dabar — {city}, {value} d. nuo paskutinio lietaus. Nuo sauso Pietvakarių iki pietinių Didžiųjų lygumų šis tiesioginis reitingas išvardija {count} miestus, ilgiausiai išbuvusius be lietaus, ir atnaujinamas kas valandą.",
   "leadEmpty": "Kur JAV ilgiausiai nelijo — Pietvakariuose ar Kalifornijoje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal dienas be lietaus surikiuos Finiksą, Las Vegasą, Los Andželą, El Pasą ir kitus."
+ },
+ "dust-storm-china": {
+  "title": "Smėlio audros Kinijoje — tiesioginė rikiuotė",
+  "label": "Kinija",
+  "metaTitle": "Smėlio audros Kinijoje — kur dulkės tirščiausios, tiesiogiai",
+  "metaDesc": "Tiesioginė dykumos dulkių rikiuotė Kinijai: kur oras neša daugiausia smėlio, kai pavasario vėjai kelia Gobį, nuo Vidinės Mongolijos iki Pekino, atnaujinama kas valandą.",
+  "leadCity": "Tirščiausios dulkės Kinijoje dabar stovi virš {city}, ties {value} µg/m³. Pavasaris — smėlio audrų metas: šaltasis frontas, einantis per Gobį ir Taklamakaną, pakelia paviršių ir neša jį į rytus, o Pekinas balandį ne kartą nubudo po oranžiniu dangumi. {count} miestų pagal dykumos dulkių koncentraciją.",
+  "leadEmpty": "Čia rikiuojamas pats smėlis, o ne tarša apskritai — CAMS dykumos dulkių laukas, kad pavasario audra nuo Gobio pasirodytų tokia, kokia yra, o ne ištirptų AQI. Skaičiai ateis kartu su modelio paleidimu."
  },
  "dust-storm-sudan": {
   "title": "Habubo dulkės Sudane — tiesioginis sekiklis",
@@ -1287,6 +1303,14 @@
   "leadCity": "Lietus virš {city} kaupiasi sparčiau nei bet kur kitur Kamerūne — artimiausiomis dviem valandomis laukiama {value} mm. Musoninis oras nuo Gvinėjos įlankos guldo lietų ant jūrinio Kamerūno kalno šlaito, o audros slenka Adamavos plynaukšte ir Benuės slėniu. Visi {count} čia esantys miestai perrikiuojami kas valandą.",
   "leadEmpty": "Kur šią valandą Kamerūne lyja smarkiausiai? Vos prognozei pateikus skaičius, šis puslapis pagal laukiamus milimetrus surikiuos Dualą, Kribį, Bamendą, Jaundę ir Ngaunderę."
  },
+ "heavy-rain-china": {
+  "title": "Smarkus lietus Kinijoje — tiesioginė rikiuotė",
+  "label": "Kinija",
+  "metaTitle": "Smarkus lietus Kinijoje — šlapiausi miestai tiesiogiai",
+  "metaDesc": "Tiesioginė kritulių rikiuotė Kinijai: kur artimiausios dvi valandos duos daugiausia lietaus, nuo Jangdzės baseino po meiju frontu iki pietinės pakrantės, atnaujinama kas valandą.",
+  "leadCity": "Smarkiausiai Kinijoje dabar lyja virš {city}, {value} mm per dvi valandas. Nuo birželio meiju frontas sustoja virš Jangdzės: lietaus juosta, gebanti savaites gulėti virš tų pačių provincijų, todėl blogiausi šalies potvyniai yra vasaros istorija. {count} miestų, perrikiuojamų kas valandą.",
+  "leadEmpty": "Slyvų lietų frontas kas birželį pastato palei Jangdzę ir beveik nejuda, o tolimieji pietūs jau taifūnų sezone. Kai tik ateis trumpalaikė prognozė, rikiuotė surikiuos Šanchajų, Uhaną, Čongčingą, Guangdžou ir kitus pagal milimetrus."
+ },
  "heavy-rain-colombia": {
   "title": "Smarkus lietus Kolumbijoje — tiesioginė prognozė",
   "label": "Kolumbija",
@@ -1814,6 +1838,14 @@
   "metaDesc": "Vėjas Belgijoje kaip matavimas, o ne prognozė: dabartinis greitis kiekviename reitingo mieste, nuo stipriausio iki ramiausio, atnaujinama kas valandą.",
   "leadCity": "Pagal vėjo greitį surikiuotų {count} Belgijos miestų sąrašą pradeda {city} — {value} km/h. Stipriausi šuorai ateina su ciklonais, slenkančiais pietine Šiaurės jūra; paskui vėjas Šeldos vaga pasuka į vidų, o plikoje Hautes Fagnes plynaukštėje jo niekas nesulaiko. Kas valandą sąrašas sudaromas iš naujo.",
   "leadEmpty": "Šis reitingas laukia pirmųjų vėjo matavimų. Kai jie ateis, Ostendė, Briugė, Gentas ir Briuselis užims vietas pagal vėjo greitį, o atvira Šiaurės jūros pakrantė paprastai lenkia užuovėjingą šalies vidų."
+ },
+ "storm-china": {
+  "title": "Taifūnai ir audros Kinijoje — tiesioginė vėjo rikiuotė",
+  "label": "Kinija",
+  "metaTitle": "Taifūnai ir audros Kinijoje — vėjuočiausi miestai tiesiogiai",
+  "metaDesc": "Tiesioginė vėjo rikiuotė Kinijai: kurie miestai gauna stipriausią vėją, kai taifūnai išeina į sausumą pietryčių pakrantėje, nuo Hainano iki Jangdzės deltos, atnaujinama kas valandą.",
+  "leadCity": "Stipriausiai Kinijoje dabar pučia {city}, {value} km/val. Vidutiniais metais į pietryčių pakrantę išeina septyni ar aštuoni taifūnai, o šiltas vanduo, kuris juos maitina, driekiasi nuo Hainano iki pat Jangdzės deltos. {count} miestų, surikiuotų pagal vėjo greitį.",
+  "leadEmpty": "Guangdunas, Fudzianas ir Džedziangas atsiveria į atvirą Ramųjį vandenyną ir priima didžiąją dalį to, ką siunčia sezonas; Hainanas stovi toliausiai jame. Matavimai surikiuos juos pagal vėjo greitį, kai tik ateis."
  },
  "storm-cuba": {
   "title": "Audros Kuboje — tiesioginis vėjo sekiklis",

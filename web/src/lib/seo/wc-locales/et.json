@@ -183,6 +183,14 @@
   "leadCity": "Praegu on Kanadas kõige külmem paik {city}, kus on {value} °C. Tuulistelt preeriatelt põhjaterritooriumideni loetleb see reaalajas edetabel riigi {count} külmimat linna, mida uuendatakse iga tunni tagant.",
   "leadEmpty": "Kus on Kanadas praegu kõige külmem — preeriates või kaugpõhjas? Kui andmed saabuvad, järjestab see reaalajas edetabel temperatuuri järgi Winnipegi, Edmontoni, Regina, Yellowknife'i ja teised linnad."
  },
+ "cold-snap-china": {
+  "title": "Külmalaine Hiinas — otsepingerida",
+  "label": "Hiina",
+  "metaTitle": "Külmalaine Hiinas — kõige külmemad linnad otse",
+  "metaDesc": "Külma otsepingerida Hiina kohta: kus on õhk kõige külmem, kui Siberi õhk surub lõunasse, Heilongjiangist Jangtseni, uueneb iga tund.",
+  "leadCity": "Hiina kõige külmem linn on praegu {city}, {value} °C. Külmalaine surub Siberist alla ja läbib kogu riigi mõne päevaga: Harbin tunneb seda esimesena ja kõige kõvemini, ja joon, kus see lõpuks peatub, langeb tavaliselt kuhugi Jangtse kanti. {count} linna, järjestatud temperatuuri järgi ja uuendatud iga tund.",
+  "leadEmpty": "Hiina küttepiir järgib Qinlingi mäestikku ja Huai jõge: sellest põhja pool on hoonetel kaugküte, lõuna pool mitte, ja seepärast elatakse sama külmalainet mõlemal pool nii erinevalt. Pingerida paigutab Harbini, Shenyangi, Pekingi, Shanghai ja teised niipea, kui mõõtmised saabuvad."
+ },
  "cold-snap-denmark": {
   "title": "Külmalaine Taanis — otsepingerida",
   "label": "Taani",
@@ -326,6 +334,14 @@
   "metaDesc": "USA reaalajas põuaperioodi edetabel: kus on kõige kauem ilma vihmata oldud, edelast kaugemale, uuendatud iga tund.",
   "leadCity": "Praegu kestab USA pikim põud kohas {city} — {value} päeva viimasest vihmast. Kuivast edelast lõunapoolsete tasandikeni loetleb see reaalajas edetabel {count} linna, kus on kõige kauem vihma ootatud, uuendatuna iga tunni tagant.",
   "leadEmpty": "Kus on USA-s kõige kauem vihma ootama pidanud — edelas või Californias? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Phoenixi, Las Vegase, Los Angelese, El Paso ja teised viimasest vihmast möödunud päevade järgi."
+ },
+ "dust-storm-china": {
+  "title": "Liivatormid Hiinas — otsepingerida",
+  "label": "Hiina",
+  "metaTitle": "Liivatormid Hiinas — kus tolm on kõige tihedam, otse",
+  "metaDesc": "Kõrbetolmu otsepingerida Hiina kohta: kus õhk kannab kõige rohkem liiva, kui kevadtuuled tõstavad Gobi, Sise-Mongooliast Pekingini, uueneb iga tund.",
+  "leadCity": "Hiina kõige tihedam tolm seisab praegu {city} kohal, väärtusel {value} µg/m³. Kevad on liivatormide hooaeg: Gobi ja Taklamakani ületav külmafront tõstab pinna üles ja kannab selle itta, ning Peking on aprillis rohkem kui korra ärganud oranži taeva all. {count} linna kõrbetolmu kontsentratsiooni järgi.",
+  "leadEmpty": "Siin järjestatakse liiv ise, mitte üldine saaste — CAMSi kõrbetolmu väli, et Gobilt tulev kevadtorm ilmuks sellisena, nagu ta on, mitte ei sulaks AQI sisse. Numbrid tulevad koos mudeli käivitusega."
  },
  "dust-storm-sudan": {
   "title": "Haboobi tolm Sudaanis — jälgija reaalajas",
@@ -1287,6 +1303,14 @@
   "leadCity": "Vihm kuhjub linna {city} kohale kiiremini kui kusagil mujal Kamerunis: järgmise paari tunni jooksul on oodata {value} mm. Guinea lahelt saabuv mussooniõhk surub vihma Kameruni mäe merepoolsele küljele, samal ajal kui tormid liiguvad mööda Adamaoua platood ja Benue orgu. Kõik {count} siinset linna järjestatakse ümber iga tunni tagant.",
   "leadEmpty": "Kus sajab Kamerunis sel tunnil kõige kõvemini? Niipea kui lähiprognoosil on numbrid, järjestab see leht Douala, Kribi, Bamenda, Yaoundé ja Ngaoundéré järgmisena oodatavate millimeetrite järgi."
  },
+ "heavy-rain-china": {
+  "title": "Paduvihm Hiinas — otsepingerida",
+  "label": "Hiina",
+  "metaTitle": "Paduvihm Hiinas — kõige märjemad linnad otse",
+  "metaDesc": "Sademete otsepingerida Hiina kohta: kus toovad lähimad kaks tundi kõige rohkem vihma, Jangtse vesikonnast meiyu-frondi all lõunarannikuni, uueneb iga tund.",
+  "leadCity": "Kõige tugevamalt sajab Hiinas praegu {city} kohal, {value} mm kahe tunni jooksul. Juunist peatub meiyu-front Jangtse kohal: vihmavöönd, mis võib nädalaid samade provintside kohal lebada, ja seepärast on riigi hullemad üleujutused suvine lugu. {count} linna, järjestus uueneb iga tund.",
+  "leadEmpty": "Ploomivihmade front pargib igal juunil Jangtse äärde ega liigu peaaegu üldse, samal ajal kui kaugem lõuna on juba taifuunihooajal. Niipea kui lühiajaline prognoos saabub, järjestab pingerida Shanghai, Wuhani, Chongqingi, Kantoni ja ülejäänud millimeetrite järgi."
+ },
  "heavy-rain-colombia": {
   "title": "Paduvihm Colombias — lähiprognoos otse",
   "label": "Colombia",
@@ -1814,6 +1838,14 @@
   "metaDesc": "Tuul Belgias mõõtmisena, mitte prognoosina: praegune kiirus igas edetabeli linnas, järjestatuna tugevaimast vaikseimani, värskendatuna iga tunni tagant.",
   "leadCity": "Tuulekiiruse järgi reastatuna algab Belgia {count} linna nimekiri linnaga {city}, kus tuul on {value} km/h. Kõvimad puhangud saabuvad koos madalrõhkkondadega, mis libisevad mööda Põhjamere lõunaosa; seejärel jookseb tuul mööda Scheldet sisemaale ja lagedal Hautes Fagnes'i platool pole midagi, mis seda murraks. Iga tunni tagant koostatakse nimekiri uuesti.",
   "leadEmpty": "See edetabel ootab esimesi tuulemõõtmisi. Kui need kohale jõuavad, võtavad Oostende, Brugge, Gent ja Brüssel tuulekiiruse järgi oma kohad sisse ning avatud Põhjamere rannik on tavaliselt varjulisest sisemaast eespool."
+ },
+ "storm-china": {
+  "title": "Taifuunid ja tormid Hiinas — otsepingerida tuule järgi",
+  "label": "Hiina",
+  "metaTitle": "Taifuunid ja tormid Hiinas — kõige tuulisemad linnad otse",
+  "metaDesc": "Tuule otsepingerida Hiina kohta: millised linnad saavad kõige kõvema tuule, kui taifuunid jõuavad maale kagurannikul, Hainanist Jangtse deltani, uueneb iga tund.",
+  "leadCity": "Kõige kõvemini puhub Hiinas praegu {city} juures, {value} km/h. Keskmisel aastal jõuab kagurannikule maale seitse või kaheksa taifuuni, ja soe vesi, mis neid toidab, ulatub Hainanist kuni Jangtse deltani. {count} linna, järjestatud tuule kiiruse järgi.",
+  "leadEmpty": "Guangdong, Fujian ja Zhejiang vaatavad avatud Vaiksele ookeanile ja võtavad vastu enamiku sellest, mida hooaeg saadab; Hainan on kõige kaugemal sees. Mõõtmised järjestavad nad tuule kiiruse järgi niipea, kui saabuvad."
  },
  "storm-cuba": {
   "title": "Tormid Kuubal — tuulejälgija reaalajas",

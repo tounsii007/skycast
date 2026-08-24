@@ -183,6 +183,14 @@
   "leadCity": "Najhladnije mjesto u Kanadi trenutačno je {city} s {value} °C. Od vjetrovitih prerija do sjevernih teritorija, ova ljestvica uživo donosi {count} najhladnijih gradova u zemlji, uz osvježavanje svakog sata.",
   "leadEmpty": "Gdje je u Kanadi trenutačno najhladnije — na prerijama ili na dalekom sjeveru? Čim stignu očitanja, ova ljestvica uživo slaže Winnipeg, Edmonton, Reginu, Yellowknife i druge gradove prema temperaturi."
  },
+ "cold-snap-china": {
+  "title": "Val hladnoće u Kini — ljestvica uživo",
+  "label": "Kina",
+  "metaTitle": "Val hladnoće u Kini — najhladniji gradovi uživo",
+  "metaDesc": "Ljestvica hladnoće uživo za Kinu: gdje je zrak najhladniji dok sibirski zrak gura prema jugu, od Heilongjianga do Jangcea, osvježava se svaki sat.",
+  "leadCity": "Najhladniji grad Kine trenutačno je {city} s {value} °C. Val hladnoće spušta se iz Sibira i prijeđe cijelu zemlju u nekoliko dana: Harbin ga osjeti prvi i najjače, a crta na kojoj se naposljetku zaustavi obično padne negdje uz Jangce. {count} gradova, poredanih po temperaturi i osvježavanih svaki sat.",
+  "leadEmpty": "Kineska linija grijanja prati planine Qinling i rijeku Huai: sjeverno od nje zgrade imaju centralno grijanje, južno nemaju, i zato se isti val hladnoće živi s obje strane posve različito. Ljestvica će smjestiti Harbin, Shenyang, Peking, Šangaj i druge čim stignu izmjerene vrijednosti."
+ },
  "cold-snap-denmark": {
   "title": "Zahladnjenje u Danskoj — ljestvica uživo",
   "label": "Danska",
@@ -326,6 +334,14 @@
   "metaDesc": "Ljestvica sušnog razdoblja uživo za Sjedinjene Američke Države: gdje je najdulje prošlo bez kiše, od jugozapada prema unutrašnjosti, osvježeno svakog sata.",
   "leadCity": "Najdulje sušno razdoblje u SAD-u trenutačno je kod {city}, {value} dana od zadnje kiše. Od sušnog jugozapada do južnih ravnica, ova ljestvica uživo donosi {count} gradova koji su najdulje ostali bez kiše i osvježava se svakog sata.",
   "leadEmpty": "Gdje je SAD najdulje bez kiše — na jugozapadu ili u Kaliforniji? Čim stignu očitanja, ova ljestvica uživo poreda Phoenix, Las Vegas, Los Angeles, El Paso i druge prema broju dana bez kiše."
+ },
+ "dust-storm-china": {
+  "title": "Pješčane oluje u Kini — ljestvica uživo",
+  "label": "Kina",
+  "metaTitle": "Pješčane oluje u Kini — gdje je prašina najgušća, uživo",
+  "metaDesc": "Ljestvica pustinjske prašine uživo za Kinu: gdje zrak nosi najviše pijeska kad proljetni vjetrovi dižu Gobi, od Unutarnje Mongolije do Pekinga, osvježava se svaki sat.",
+  "leadCity": "Najgušća prašina u Kini stoji sada nad {city}, pri {value} µg/m³. Proljeće je sezona pješčanih oluja: hladna fronta preko Gobija i Takla Makana podiže površinu i nosi je na istok, a Peking se u travnju više puta probudio pod narančastim nebom. {count} gradova po koncentraciji pustinjske prašine.",
+  "leadEmpty": "Ovdje se rangira sam pijesak, a ne onečišćenje općenito — CAMS-ovo polje pustinjske prašine, da se proljetna oluja s Gobija pojavi kao ono što jest umjesto da se rastopi u AQI-ju. Brojke stižu zajedno s pokretanjem modela."
  },
  "dust-storm-sudan": {
   "title": "Habub i pustinjska prašina u Sudanu — praćenje uživo",
@@ -1287,6 +1303,14 @@
   "leadCity": "Kiša se nigdje u Kamerunu ne gomila brže nego u {city}, gdje se u sljedeća dva sata očekuje {value} mm. Monsunski zrak iz Gvinejskog zaljeva nabija kišu na primorsku stranu Kamerunske gore, dok oluje putuju visoravni Adamawa i dolinom rijeke Benue. Svih {count} gradova ovdje preslaguje se svakog sata.",
   "leadEmpty": "Gdje u Kamerunu ovoga sata najjače kiši? Čim nowcast dobije brojke, ova će stranica poredati Doualu, Kribi, Bamendu, Yaoundé i Ngaoundéré prema milimetrima koji slijede."
  },
+ "heavy-rain-china": {
+  "title": "Obilna kiša u Kini — ljestvica uživo",
+  "label": "Kina",
+  "metaTitle": "Obilna kiša u Kini — najmokriji gradovi uživo",
+  "metaDesc": "Ljestvica oborina uživo za Kinu: gdje će sljedeća dva sata dati najviše kiše, od porječja Jangcea pod frontom meiyu do južne obale, osvježava se svaki sat.",
+  "leadCity": "Najjače u Kini trenutačno kiši nad {city}, s {value} mm unutar dva sata. Od lipnja se front meiyu zaustavi nad Jangceom: pojas kiše koji zna tjednima ležati nad istim pokrajinama, i zato su najgore poplave u zemlji ljetna priča. {count} gradova, presloženih svakoga sata.",
+  "leadEmpty": "Front šljivinih kiša svakoga se lipnja parkira uz Jangce i jedva se miče, dok je krajnji jug već u sezoni tajfuna. Čim stigne kratkoročna prognoza, ljestvica će poredati Šangaj, Wuhan, Chongqing, Guangzhou i ostale po milimetrima."
+ },
  "heavy-rain-colombia": {
   "title": "Obilna kiša u Kolumbiji — nowcast uživo",
   "label": "Kolumbija",
@@ -1814,6 +1838,14 @@
   "metaDesc": "Vjetar u Belgiji kao mjerenje, a ne prognoza: trenutačna brzina u svakom gradu s ljestvice, od najjačega do najmirnijega, uz osvježavanje svakog sata.",
   "leadCity": "Popis {count} belgijskih gradova poredan po brzini vjetra počinje s gradom {city}, gdje vjetar puše {value} km/h. Najžešći udari dolaze s depresijama koje klize niz južni dio Sjevernoga mora; vjetar zatim prodire u unutrašnjost uz Schelde, a gola visoravan Hautes Fagnes nema ga čime zaustaviti. Svakog se sata popis gradi iznova.",
   "leadEmpty": "Ova ljestvica čeka prva mjerenja vjetra. Čim ona stignu, Oostende, Brugge, Gent i Bruxelles zauzet će mjesta prema brzini vjetra, a izložena obala Sjevernoga mora obično je ispred zaklonjene unutrašnjosti."
+ },
+ "storm-china": {
+  "title": "Tajfuni i oluje u Kini — ljestvica vjetra uživo",
+  "label": "Kina",
+  "metaTitle": "Tajfuni i oluje u Kini — najvjetrovitiji gradovi uživo",
+  "metaDesc": "Ljestvica vjetra uživo za Kinu: koji gradovi primaju najjači vjetar kad tajfuni izlaze na kopno na jugoistočnoj obali, od Hainana do delte Jangcea, osvježava se svaki sat.",
+  "leadCity": "Najjače u Kini trenutačno puše u {city} — {value} km/h. U prosječnoj godini na jugoistočnu obalu izađe sedam ili osam tajfuna, a topla voda koja ih hrani proteže se od Hainana sve do delte Jangcea. {count} gradova, poredanih po brzini vjetra.",
+  "leadEmpty": "Guangdong, Fujian i Zhejiang okrenuti su otvorenom Pacifiku i primaju najveći dio onoga što sezona pošalje; Hainan stoji najdalje u njemu. Izmjerene vrijednosti poredat će ih po brzini vjetra čim stignu."
  },
  "storm-cuba": {
   "title": "Oluje na Kubi — praćenje vjetra uživo",

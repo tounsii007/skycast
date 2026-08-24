@@ -183,6 +183,14 @@
   "leadCity": "Kanada'da şu anda en soğuk yer {value} °C ile {city}. Rüzgârın kamçıladığı Preri'lerden kuzey topraklarına kadar bu canlı sıralama, ülkenin en soğuk {count} şehrini saatlik güncellemeyle listeliyor.",
   "leadEmpty": "Kanada şu anda nerede en soğuk — Preri'ler mi yoksa uzak kuzey mi? Ölçümler geldiğinde bu canlı sıralama Winnipeg, Edmonton, Regina, Yellowknife ve daha fazlasını sıcaklığa göre sıralar."
  },
+ "cold-snap-china": {
+  "title": "Çin'de soğuk dalgası — canlı sıralama",
+  "label": "Çin",
+  "metaTitle": "Çin'de soğuk dalgası — en soğuk şehirler canlı",
+  "metaDesc": "Çin için canlı soğuk sıralaması: Sibirya havası güneye bastırırken havanın en soğuk olduğu yerler, Heilongjiang'dan Yangtze'ye, saat başı güncellenir.",
+  "leadCity": "Çin'in şu andaki en soğuk şehri {city}, {value} °C. Bir soğuk dalgası Sibirya'dan aşağı bastırır ve birkaç günde bütün ülkeyi geçer: Harbin onu ilk ve en sert hisseder, sonunda takıldığı çizgi ise genellikle Yangtze yakınlarına düşer. {count} şehir, sıcaklığa göre dizilmiş ve saat başı güncelleniyor.",
+  "leadEmpty": "Çin'in ısıtma hattı Qinling dağlarını ve Huai nehrini izler: kuzeyinde binalarda merkezi ısıtma vardır, güneyinde yoktur; aynı soğuk dalgasının iki yakada bu kadar farklı yaşanmasının sebebi budur. Ölçümler gelir gelmez sıralama Harbin, Shenyang, Pekin, Şanghay ve diğerlerini yerleştirecek."
+ },
  "cold-snap-denmark": {
   "title": "Danimarka'da soğuk dalgası — canlı sıralama",
   "label": "Danimarka",
@@ -326,6 +334,14 @@
   "metaDesc": "Amerika Birleşik Devletleri için canlı kurak dönem sıralaması: en uzun süredir yağış almayan yerler, Güneybatı'dan dışarıya, saat başı güncellenir.",
   "leadCity": "ABD'de şu an en uzun kurak dönem {city}, son yağıştan bu yana {value} gün. Kurak Güneybatı'dan güney Ovaları'na bu canlı sıralama, en uzun süredir yağış almayan {count} şehri saat başı güncelleyerek listeler.",
   "leadEmpty": "ABD en uzun nerede yağışsız kaldı — Güneybatı'da mı, Kaliforniya'da mı? Ölçümler geldiğinde bu canlı sıralama Phoenix, Las Vegas, Los Angeles, El Paso ve daha fazlasını son yağıştan bu yana geçen güne göre dizer."
+ },
+ "dust-storm-china": {
+  "title": "Çin'de kum fırtınaları — canlı sıralama",
+  "label": "Çin",
+  "metaTitle": "Çin'de kum fırtınaları — tozun en yoğun olduğu yer, canlı",
+  "metaDesc": "Çin için canlı çöl tozu sıralaması: bahar rüzgârları Gobi'yi kaldırırken havanın en çok kumu nerede taşıdığı, İç Moğolistan'dan Pekin'e, saat başı güncellenir.",
+  "leadCity": "Çin'in en yoğun tozu şu anda {city} üzerinde, {value} µg/m³. Bahar kum fırtınası mevsimidir: Gobi ve Taklamakan üzerinden geçen bir soğuk cephe yüzeyi kaldırıp doğuya taşır; Pekin nisan ayında bir kereden fazla turuncu bir gökyüzünün altında uyandı. {count} şehir, çöl tozu yoğunluğuna göre.",
+  "leadEmpty": "Burada sıralanan kumun kendisidir, genel kirlilik değil — CAMS'ın çöl tozu alanı, böylece Gobi'den gelen bir bahar fırtınası AQI içinde erimek yerine olduğu gibi görünür. Sayılar model koşusuyla birlikte gelecek."
  },
  "dust-storm-sudan": {
   "title": "Sudan'da Habub Tozu — Canlı Takip",
@@ -1287,6 +1303,14 @@
   "leadCity": "Yağmur Kamerun'da en hızlı {city} üzerinde birikiyor; önümüzdeki birkaç saatte {value} mm bekleniyor. Gine Körfezi'nden gelen muson havası yağışı Kamerun Dağı'nın denize bakan yamacına yığarken fırtınalar Adamawa Platosu ve Benue vadisi boyunca ilerliyor. Buradaki {count} şehrin tamamı saatlik olarak yeniden sıralanıyor.",
   "leadEmpty": "Kamerun'da bu saatte yağmur en sert nereye düşüyor? Nowcast rakamları çıkar çıkmaz bu sayfa Douala, Kribi, Bamenda, Yaoundé ve Ngaoundéré'yi beklenen milimetrelere göre sıralayacak."
  },
+ "heavy-rain-china": {
+  "title": "Çin'de şiddetli yağmur — canlı sıralama",
+  "label": "Çin",
+  "metaTitle": "Çin'de şiddetli yağmur — en ıslak şehirler canlı",
+  "metaDesc": "Çin için canlı yağış sıralaması: önümüzdeki iki saatte en çok yağmurun nereye düşeceği, meiyu cephesi altındaki Yangtze havzasından güney kıyısına, saat başı güncellenir.",
+  "leadCity": "Çin'de şu anda en şiddetli yağmur {city} üzerine düşüyor; iki saat içinde {value} mm bekleniyor. Haziran'dan itibaren meiyu cephesi Yangtze üzerinde durur: aynı eyaletlerin üstünde haftalarca kalabilen bir yağmur kuşağı, ülkenin en ağır sellerinin bir yaz hikâyesi olmasının sebebi budur. {count} şehir, saat başı yeniden sıralanıyor.",
+  "leadEmpty": "Erik yağmurları cephesi her haziran Yangtze boyunca park eder ve neredeyse kımıldamaz; uzak güney ise çoktan tayfun mevsimindedir. Kısa vadeli tahmin gelir gelmez bu sıralama Şanghay, Vuhan, Çongçing, Kanton ve diğerlerini milimetreye göre dizecek."
+ },
  "heavy-rain-colombia": {
   "title": "Kolombiya'da Şiddetli Yağış — Canlı Nowcast",
   "label": "Kolombiya",
@@ -1814,6 +1838,14 @@
   "metaDesc": "Belçika'da rüzgâr, tahmin değil ölçüm olarak: sıralanan her şehirdeki güncel hız, en güçlüsünden en sakinine doğru, saatlik yenilemeyle verilir.",
   "leadCity": "Belçika'nın {count} şehri rüzgâr hızına göre dizildiğinde listenin başında {value} km/s ile {city} yer alıyor. En sert darbeler Kuzey Denizi'nin güneyinden kayan alçak basınçlarla gelir; rüzgâr sonra Schelde boyunca iç kesime yürür ve çıplak Hautes Fagnes platosunda onu kıracak hiçbir şey bulamaz. Liste her saat yeniden kuruluyor.",
   "leadEmpty": "Bu sıralama ilk rüzgâr ölçümlerini bekliyor. Ölçümler ulaştığında Ostend, Brugge, Gent ve Brüksel rüzgâr hızına göre yerlerini alacak; açık Kuzey Denizi kıyısı genellikle korunaklı iç kesimin önünde olur."
+ },
+ "storm-china": {
+  "title": "Çin'de tayfunlar ve fırtınalar — canlı rüzgâr sıralaması",
+  "label": "Çin",
+  "metaTitle": "Çin'de tayfunlar ve fırtınalar — en rüzgârlı şehirler canlı",
+  "metaDesc": "Çin için canlı rüzgâr sıralaması: tayfunlar güneydoğu kıyısında karaya çıkarken hangi şehirlerin en sert rüzgârı aldığı, Hainan'dan Yangtze deltasına, saat başı güncellenir.",
+  "leadCity": "Çin'de şu anda en sert rüzgâr {city} çevresinde esiyor, {value} km/sa. Ortalama bir yılda güneydoğu kıyısına yedi sekiz tayfun karaya çıkar ve onları besleyen ılık su Hainan'dan Yangtze deltasına kadar uzanır. {count} şehir, rüzgâr hızına göre dizilmiş.",
+  "leadEmpty": "Guangdong, Fujian ve Zhejiang açık Pasifik'e bakar ve bir mevsimin gönderdiğinin çoğunu üstlenir; Hainan en dışarıda durur. Ölçümler geldiği anda onları rüzgâr hızına göre dizecek."
  },
  "storm-cuba": {
   "title": "Küba'da Fırtınalar — Canlı Rüzgâr Takibi",

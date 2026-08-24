@@ -183,6 +183,14 @@
   "leadCity": "Šobrīd aukstākā pilsēta Kanādā ir {city} ar {value} °C. No vēju plosītajām prērijām līdz ziemeļu teritorijām šis tiešraides reitings uzskaita valsts {count} aukstākās pilsētas, atjaunots ik stundu.",
   "leadEmpty": "Kur Kanādā pašlaik aukstāks — prērijās vai tālajos ziemeļos? Kad dati pienāks, šis tiešraides reitings sakārtos Vinipegu, Edmontonu, Redžainu, Jelounaifu un citas pilsētas pēc temperatūras."
  },
+ "cold-snap-china": {
+  "title": "Aukstuma vilnis Ķīnā — tiešsaistes reitings",
+  "label": "Ķīna",
+  "metaTitle": "Aukstuma vilnis Ķīnā — aukstākās pilsētas tiešsaistē",
+  "metaDesc": "Tiešsaistes aukstuma reitings Ķīnai: kur gaiss ir visaukstākais, kad Sibīrijas gaiss spiež uz dienvidiem, no Heilundzjanas līdz Jandzi, atjaunināts katru stundu.",
+  "leadCity": "Aukstākā pilsēta Ķīnā šobrīd ir {city} ar {value} °C. Aukstuma vilnis spiežas lejup no Sibīrijas un dažās dienās šķērso visu valsti: Harbina to sajūt pirmā un vissmagāk, bet līnija, kur tas beidzot apstājas, parasti krīt kaut kur pie Jandzi. {count} pilsētas, sakārtotas pēc temperatūras un atjauninātas ik stundu.",
+  "leadEmpty": "Ķīnas apkures līnija seko Cjiņliņas kalniem un Huaihes upei: uz ziemeļiem no tās ēkām ir centrālapkure, uz dienvidiem nav, un tāpēc viens un tas pats aukstuma vilnis abās pusēs tiek pārdzīvots tik atšķirīgi. Reitings ierindos Harbinu, Šeņjanu, Pekinu, Šanhaju un citas, tiklīdz pienāks mērījumi."
+ },
  "cold-snap-denmark": {
   "title": "Auksta gaisa iebrukums Dānijā — tiešsaistes reitings",
   "label": "Dānija",
@@ -326,6 +334,14 @@
   "metaDesc": "Sausuma perioda reitings ASV tiešraidē: kur visilgāk nav lijis, sākot no dienvidrietumiem, atjaunots ik stundu.",
   "leadCity": "Ilgākais sausuma periods ASV pašlaik ir {city} — {value} dienas kopš pēdējā lietus. No sausajiem dienvidrietumiem līdz dienvidu līdzenumiem šis tiešraides reitings uzskaita {count} pilsētas, kur visilgāk nav lijis, atjaunots ik stundu.",
   "leadEmpty": "Kur ASV visilgāk nav lijis — dienvidrietumos vai Kalifornijā? Kad dati pienāks, šis tiešraides reitings sakārtos Fīniksu, Lasvegasu, Losandželosu, Elpaso un citas pilsētas pēc dienu skaita kopš lietus."
+ },
+ "dust-storm-china": {
+  "title": "Smilšu vētras Ķīnā — tiešsaistes reitings",
+  "label": "Ķīna",
+  "metaTitle": "Smilšu vētras Ķīnā — kur putekļi ir visblīvākie, tiešsaistē",
+  "metaDesc": "Tiešsaistes tuksneša putekļu reitings Ķīnai: kur gaiss nes visvairāk smilšu, kad pavasara vēji paceļ Gobi, no Iekšējās Mongolijas līdz Pekinai, atjaunināts katru stundu.",
+  "leadCity": "Visblīvākie putekļi Ķīnā šobrīd stāv virs {city}, pie {value} µg/m³. Pavasaris ir smilšu vētru sezona: aukstā fronte, kas šķērso Gobi un Taklamakanu, paceļ virsmu un nes to uz austrumiem, un Pekina aprīlī ne reizi vien ir pamodusies zem oranžām debesīm. {count} pilsētas pēc tuksneša putekļu koncentrācijas.",
+  "leadEmpty": "Šeit tiek kārtotas pašas smiltis, nevis piesārņojums vispār — CAMS tuksneša putekļu lauks, lai pavasara vētra no Gobi parādītos kā tāda, kāda tā ir, nevis izšķīstu AQI. Skaitļi nāks kopā ar modeļa palaidienu."
  },
  "dust-storm-sudan": {
   "title": "Habūba putekļi Sudānā — sekošana tiešraidē",
@@ -1287,6 +1303,14 @@
   "leadCity": "Lietus krājas virs pilsētas {city} straujāk nekā jebkur citur Kamerūnā — tuvāko divu stundu laikā gaidāmi {value} mm. Musona gaiss no Gvinejas līča uzkrauj lietu Kamerūnas kalna jūras pusē, kamēr negaisi virzās gar Adamavas plato un Benues ieleju. Visas šeit uzskaitītās {count} pilsētas tiek pārkārtotas ik stundu.",
   "leadEmpty": "Kur Kamerūnā šajā stundā līst visstiprāk? Tiklīdz nowcast būs skaitļi, šī lapa sakārtos Dualu, Kribi, Bamendu, Jaundi un Ngaunderi pēc tuvākajā laikā gaidāmajiem milimetriem."
  },
+ "heavy-rain-china": {
+  "title": "Stiprs lietus Ķīnā — tiešsaistes reitings",
+  "label": "Ķīna",
+  "metaTitle": "Stiprs lietus Ķīnā — mitrākās pilsētas tiešsaistē",
+  "metaDesc": "Tiešsaistes nokrišņu reitings Ķīnai: kur tuvākās divas stundas dos visvairāk lietus, no Jandzi baseina zem meiju frontes līdz dienvidu piekrastei, atjaunināts katru stundu.",
+  "leadCity": "Visstiprāk Ķīnā šobrīd līst virs {city}, ar {value} mm divu stundu laikā. No jūnija meiju fronte apstājas virs Jandzi: lietus josla, kas spēj nedēļām gulēt virs tām pašām provincēm, un tāpēc valsts smagākie plūdi ir vasaras stāsts. {count} pilsētas, pārkārtotas ik stundu.",
+  "leadEmpty": "Plūmju lietus fronte katru jūniju nostājas gar Jandzi un gandrīz nekustas, kamēr tālie dienvidi jau ir taifūnu sezonā. Tiklīdz pienāks īstermiņa prognoze, reitings sakārtos Šanhaju, Uhaņu, Čuncjinu, Guandžou un pārējās pēc milimetriem."
+ },
  "heavy-rain-colombia": {
   "title": "Spēcīgs lietus Kolumbijā — nowcast tiešraidē",
   "label": "Kolumbija",
@@ -1814,6 +1838,14 @@
   "metaDesc": "Vējš Beļģijā kā mērījums, nevis prognoze: pašreizējais ātrums katrā sarindotajā pilsētā, no stiprākā līdz klusākajam, ar atjaunojumu ik stundu.",
   "leadCity": "Sakārtotas pēc vēja ātruma, Beļģijas {count} pilsētas sākas ar {city} un {value} km/h. Vissmagākās brāzmas atnes cikloni, kas slīd lejup pa Ziemeļjūras dienvidiem; tālāk vējš skrien iekšzemē augšup pa Šeldu, un kailajā Augsto purvu plato tam nekas nestājas pretī. Ik stundu saraksts tiek veidots no jauna.",
   "leadEmpty": "Šis reitings gaida pirmos vēja mērījumus. Kad tie pienāks, Ostende, Brige, Gente un Brisele ieņems savas vietas pēc vēja ātruma, un atklātā Ziemeļjūras piekraste parasti būs priekšā aizvējā esošajai iekšzemei."
+ },
+ "storm-china": {
+  "title": "Taifūni un vētras Ķīnā — tiešsaistes vēja reitings",
+  "label": "Ķīna",
+  "metaTitle": "Taifūni un vētras Ķīnā — vējainākās pilsētas tiešsaistē",
+  "metaDesc": "Tiešsaistes vēja reitings Ķīnai: kuras pilsētas saņem stiprāko vēju, kad taifūni nāk uz sauszemes dienvidaustrumu piekrastē, no Hainaņas līdz Jandzi deltai, atjaunināts katru stundu.",
+  "leadCity": "Visstiprāk Ķīnā šobrīd pūš {city}, {value} km/h. Vidējā gadā dienvidaustrumu piekrastē uz sauszemes nonāk septiņi vai astoņi taifūni, un siltais ūdens, kas tos baro, stiepjas no Hainaņas līdz pat Jandzi deltai. {count} pilsētas, sakārtotas pēc vēja ātruma.",
+  "leadEmpty": "Guanduna, Fudzjaņa un Džedzjana raugās uz atklāto Kluso okeānu un uzņem lielāko daļu no tā, ko sūta sezona; Hainaņa stāv vistālāk tajā. Mērījumi tās sakārtos pēc vēja ātruma, tiklīdz pienāks."
  },
  "storm-cuba": {
   "title": "Vētras Kubā — vēja sekošana tiešraidē",

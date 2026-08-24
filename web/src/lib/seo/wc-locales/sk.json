@@ -183,6 +183,14 @@
   "leadCity": "Najchladnejším miestom Kanady je práve {city} s {value} °C. Od vetrom bičovaných prérií až po severné teritóriá zoraďuje tento živý rebríček {count} najchladnejších miest krajiny s hodinovou aktualizáciou.",
   "leadEmpty": "Kde je teraz v Kanade najchladnejšie — v prériách, alebo na ďalekom severe? Len čo dorazia merania, tento živý rebríček zoradí Winnipeg, Edmonton, Reginu, Yellowknife a ďalšie podľa teploty."
  },
+ "cold-snap-china": {
+  "title": "Vlna mrazu v Číne — živý rebríček",
+  "label": "Čína",
+  "metaTitle": "Vlna mrazu v Číne — najchladnejšie mestá naživo",
+  "metaDesc": "Živý rebríček chladu pre Čínu: kde je vzduch najstudenší, keď sibírsky vzduch tlačí na juh, z Chej-lung-ťiang až k Jang-c'-ťiang, aktualizované každú hodinu.",
+  "leadCity": "Najchladnejším mestom Číny je práve {city} s {value} °C. Vlna mrazu sa tlačí dolu zo Sibíri a prejde celou krajinou za pár dní: Charbin ju cíti prvý a najtvrdšie a čiara, kde sa napokon zastaví, padne zvyčajne niekam k Jang-c'-ťiang. {count} miest, zoradených podľa teploty a obnovovaných každú hodinu.",
+  "leadEmpty": "Čínska vykurovacia línia sleduje pohorie Čchin-ling a rieku Chuaj: severne od nej majú budovy diaľkové kúrenie, južne nie, a preto sa tá istá vlna mrazu žije na oboch stranách tak odlišne. Rebríček zaradí Charbin, Šen-jang, Peking, Šanghaj a ďalšie, len čo dorazia namerané hodnoty."
+ },
  "cold-snap-denmark": {
   "title": "Ochladenie v Dánsku — živý rebríček",
   "label": "Dánsko",
@@ -326,6 +334,14 @@
   "metaDesc": "Živý rebríček obdobia sucha pre Spojené štáty: kde najdlhšie nepršalo, od Juhozápadu ďalej, aktualizované každú hodinu.",
   "leadCity": "Najdlhšie obdobie sucha majú v Spojených štátoch práve teraz v meste {city} — od posledného dažďa už {value} dní. Od vyprahnutého Juhozápadu po južné prérie uvádza tento živý rebríček {count} miest, kde najdlhšie nepršalo, s hodinovou aktualizáciou.",
   "leadEmpty": "Kde v Spojených štátoch najdlhšie nepršalo — na Juhozápade, alebo v Kalifornii? Len čo pribudnú merania, tento živý rebríček zoradí Phoenix, Las Vegas, Los Angeles, El Paso a ďalšie podľa počtu dní bez dažďa."
+ },
+ "dust-storm-china": {
+  "title": "Piesočné búrky v Číne — živý rebríček",
+  "label": "Čína",
+  "metaTitle": "Piesočné búrky v Číne — kde je prach najhustejší, naživo",
+  "metaDesc": "Živý rebríček púštneho prachu pre Čínu: kde vzduch nesie najviac piesku, keď jarné vetry dvíhajú Gobi, z Vnútorného Mongolska po Peking, aktualizované každú hodinu.",
+  "leadCity": "Najhustejší prach v Číne visí práve nad {city}, pri {value} µg/m³. Jar je sezónou piesočných búrok: studený front prechádzajúci cez Gobi a Taklamakan zdvihne povrch a nesie ho na východ, a Peking sa v apríli neraz zobudil pod oranžovou oblohou. {count} miest podľa koncentrácie púštneho prachu.",
+  "leadEmpty": "Radí sa tu piesok sám, nie znečistenie vo všeobecnosti — pole púštneho prachu CAMS, aby jarná búrka od Gobi vystúpila ako to, čím je, namiesto toho, aby sa rozplynula v AQI. Čísla prídu spolu s behom modelu."
  },
  "dust-storm-sudan": {
   "title": "Prach haboob v Sudáne — živé sledovanie",
@@ -1287,6 +1303,14 @@
   "leadCity": "Dážď sa hromadí nad mestom {city} rýchlejšie než kdekoľvek inde v Kamerune — v najbližších dvoch hodinách sa tam očakáva {value} mm. Monzúnový vzduch z Guinejského zálivu vrství zrážky na morský svah Kamerunskej hory, kým búrky putujú po náhornej plošine Adamaua a údolím rieky Benue. Všetkých {count} miest sa tu prezoraďuje každú hodinu.",
   "leadEmpty": "V ktorej časti Kamerunu prší v túto hodinu najsilnejšie? Len čo bude mať nowcast čísla, táto stránka zoradí Doualu, Kribi, Bamendu, Yaoundé a Ngaoundéré podľa milimetrov, ktoré majú spadnúť."
  },
+ "heavy-rain-china": {
+  "title": "Prívalový dážď v Číne — živý rebríček",
+  "label": "Čína",
+  "metaTitle": "Prívalový dážď v Číne — najmokrejšie mestá naživo",
+  "metaDesc": "Živý rebríček zrážok pre Čínu: kde najbližšie dve hodiny prinesú najviac dažďa, z povodia Jang-c'-ťiang pod frontou mej-jü až k južnému pobrežiu, aktualizované každú hodinu.",
+  "leadCity": "Najsilnejšie v Číne práve prší nad {city}, s {value} mm počas dvoch hodín. Od júna sa fronta mej-jü zastaví nad Jang-c'-ťiang: pás dažďa, ktorý dokáže ležať týždne nad tými istými provinciami, a preto sú najhoršie povodne krajiny letná záležitosť. {count} miest, preraďovaných každú hodinu.",
+  "leadEmpty": "Fronta slivkových dažďov každý jún zaparkuje pozdĺž Jang-c'-ťiang a sotva sa pohne, kým ďaleký juh je už v sezóne tajfúnov. Len čo dorazí krátkodobá predpoveď, rebríček zoradí Šanghaj, Wu-chan, Čchung-čching, Kanton a ostatné podľa milimetrov."
+ },
  "heavy-rain-colombia": {
   "title": "Výdatný dážď v Kolumbii — živý nowcast",
   "label": "Kolumbia",
@@ -1814,6 +1838,14 @@
   "metaDesc": "Vietor v Belgicku ako meranie, nie ako predpoveď: aktuálna rýchlosť v každom meste rebríčka, zoradená od najsilnejšej po najpokojnejšiu, s hodinovou obnovou.",
   "leadCity": "Zoradených podľa rýchlosti vetra začína {count} belgických miest mestom {city} s {value} km/h. Najtvrdšie nárazy prichádzajú s tlakovými nížami, ktoré sa zosúvajú južnou časťou Severného mora; vietor potom postupuje do vnútrozemia proti toku Šeldy a na holej plošine Hautes Fagnes ho nemá čo zabrzdiť. Zoznam sa každú hodinu zostavuje nanovo.",
   "leadEmpty": "Tento rebríček čaká na prvé merania vetra. Len čo dorazia, zaujmú Ostende, Bruggy, Gent a Brusel svoje miesta podľa rýchlosti vetra, pričom exponované pobrežie Severného mora býva pred závetrným vnútrozemím."
+ },
+ "storm-china": {
+  "title": "Tajfúny a víchrice v Číne — živý rebríček vetra",
+  "label": "Čína",
+  "metaTitle": "Tajfúny a víchrice v Číne — najveternejšie mestá naživo",
+  "metaDesc": "Živý rebríček vetra pre Čínu: ktoré mestá dostávajú najsilnejší vietor, keď tajfúny prichádzajú na pevninu na juhovýchodnom pobreží, od Chaj-nanu po deltu Jang-c'-ťiang, aktualizované každú hodinu.",
+  "leadCity": "Najsilnejšie v Číne práve fúka v {city} — {value} km/h. V priemernom roku dorazí na juhovýchodné pobrežie sedem alebo osem tajfúnov, a teplá voda, ktorá ich živí, sa tiahne od Chaj-nanu až k delte Jang-c'-ťiang. {count} miest, zoradených podľa rýchlosti vetra.",
+  "leadEmpty": "Kuang-tung, Fu-ťien a Če-ťiang smerujú do otvoreného Pacifiku a schytajú väčšinu toho, čo sezóna pošle; Chaj-nan leží najďalej v ňom. Namerané hodnoty ich zoradia podľa rýchlosti vetra, len čo prídu."
  },
  "storm-cuba": {
   "title": "Búrky na Kube — živé sledovanie vetra",

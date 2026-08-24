@@ -183,6 +183,14 @@
   "leadCity": "The coldest place in Canada right now is {city} at {value} °C. From the wind-swept Prairies to the northern territories, this live ranking lists the country's {count} coldest cities, updated hourly.",
   "leadEmpty": "Where is Canada coldest right now — the Prairies or the far north? Once readings arrive, this live ranking sorts Winnipeg, Edmonton, Regina, Yellowknife and more by temperature."
  },
+ "cold-snap-china": {
+  "title": "Cold Wave in China â Live Ranking",
+  "label": "China",
+  "metaTitle": "Cold wave in China â the coldest cities live",
+  "metaDesc": "Live cold ranking for China: where the air is coldest as Siberian air pushes south, from Heilongjiang to the Yangtze, updated hourly.",
+  "leadCity": "The coldest city in China right now is {city} at {value} °C. A cold wave pushes down out of Siberia and crosses the whole country in a few days: Harbin feels it first and hardest, and the line where it finally stalls is usually somewhere near the Yangtze. {count} cities, sorted by temperature and updated hourly.",
+  "leadEmpty": "China's heating line follows the Qinling mountains and the Huai river â north of it buildings have central heating, south of it they do not, which is why the same cold wave is lived so differently on either side. The ranking will place Harbin, Shenyang, Beijing, Shanghai and more once readings arrive."
+ },
  "cold-snap-denmark": {
   "title": "Cold Snap in Denmark â Live Ranking",
   "label": "Denmark",
@@ -326,6 +334,14 @@
   "metaDesc": "Live dry-spell ranking for the United States: where it has gone longest without rain, from the Southwest outward, updated hourly.",
   "leadCity": "The longest dry spell in the USA right now is at {city}, {value} days since the last rain. From the arid Southwest to the southern Plains, this live ranking lists the {count} cities that have gone longest without rain, updated hourly.",
   "leadEmpty": "Where has the USA gone longest without rain — the Southwest or California? Once readings arrive, this live ranking sorts Phoenix, Las Vegas, Los Angeles, El Paso and more by days since rain."
+ },
+ "dust-storm-china": {
+  "title": "Sandstorms in China â Live Ranking",
+  "label": "China",
+  "metaTitle": "Sandstorms in China â where the dust is thickest live",
+  "metaDesc": "Live desert-dust ranking for China: where the air carries the most sand as spring winds lift the Gobi, from Inner Mongolia to Beijing, updated hourly.",
+  "leadCity": "The thickest dust in China right now is over {city}, at {value} µg/m³. Spring is sandstorm season: a cold front crossing the Gobi and the Taklamakan lifts the surface and carries it east, and Beijing has woken under an orange sky more than once in April. {count} cities ranked by desert-dust concentration.",
+  "leadEmpty": "This ranks the sand itself rather than general pollution â the CAMS desert-dust field, so a spring storm off the Gobi shows up as what it is instead of being folded into the AQI. Figures follow as soon as the model run lands."
  },
  "dust-storm-sudan": {
   "title": "Haboob Dust in Sudan — Live Tracker",
@@ -1287,6 +1303,14 @@
   "leadCity": "Rain is stacking up over {city} faster than anywhere else in Cameroon, with {value} mm expected in the next couple of hours. Monsoon air off the Gulf of Guinea piles rain against the seaward flank of Mount Cameroon, while storms track along the Adamawa plateau and the Benue valley. All {count} cities here are re-ranked hourly.",
   "leadEmpty": "Where is Cameroon's rain falling hardest at this hour? The moment the nowcast has figures, this page will rank Douala, Kribi, Bamenda, Yaoundé and Ngaoundéré by the millimetres due next."
  },
+ "heavy-rain-china": {
+  "title": "Heavy Rain in China â Live Ranking",
+  "label": "China",
+  "metaTitle": "Heavy rain in China â the wettest cities live",
+  "metaDesc": "Live rain ranking for China: where the next two hours bring the most rain, from the Yangtze basin under the meiyu front to the southern coast, updated hourly.",
+  "leadCity": "The heaviest rain in China right now is over {city}, with {value} mm due inside two hours. From June the meiyu front stalls across the Yangtze — a band of rain that can sit over the same provinces for weeks, which is why the country's worst floods are a summer story. {count} cities, re-sorted every hour.",
+  "leadEmpty": "The plum-rain front parks itself along the Yangtze each June and barely moves, while the far south is already into typhoon season. Once the nowcast lands, this ranking sorts Shanghai, Wuhan, Chongqing, Guangzhou and the rest by millimetres."
+ },
  "heavy-rain-colombia": {
   "title": "Heavy Rain in Colombia — Live Nowcast",
   "label": "Colombia",
@@ -1814,6 +1838,14 @@
   "metaDesc": "Wind in Belgium as measurement rather than forecast: the current speed in every ranked city, ordered strongest to calmest, with an hourly refresh.",
   "leadCity": "Listed in order of wind speed, Belgium's {count} cities begin with {city} at {value} km/h. The hardest blows arrive with depressions sliding down the southern North Sea; the wind then runs inland up the Scheldt, and the bare High Fens plateau has nothing to break it. Every hour the list is built again.",
   "leadEmpty": "This ranking waits on the first wind measurements. Once they come through, Ostend, Bruges, Ghent and Brussels take their places by wind speed, with the exposed North Sea coast usually ahead of the sheltered interior."
+ },
+ "storm-china": {
+  "title": "Typhoons and Storms in China â Live Wind Ranking",
+  "label": "China",
+  "metaTitle": "Typhoons and storms in China â the windiest cities live",
+  "metaDesc": "Live wind ranking for China: which cities are taking the strongest wind as typhoons come ashore on the southeast coast, from Hainan to the Yangtze delta, updated hourly.",
+  "leadCity": "China's strongest wind right now is at {city}, {value} km/h. The southeast coast takes seven or eight landfalling typhoons in an average year, and the warm water that feeds them runs the whole way from Hainan up to the Yangtze delta. {count} cities, sorted by wind speed.",
+  "leadEmpty": "Guangdong, Fujian and Zhejiang face the open Pacific and take most of what a season sends; Hainan sits furthest out in it. Readings will rank them by wind speed as soon as they arrive."
  },
  "storm-cuba": {
   "title": "Storms in Cuba — Live Wind Tracker",

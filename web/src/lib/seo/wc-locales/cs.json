@@ -183,6 +183,14 @@
   "leadCity": "Nejchladnějším místem v Kanadě je právě teď {city} s teplotou {value} °C. Od větrem bičovaných prérií po severní teritoria přináší tento živý žebříček {count} nejchladnějších měst země, aktualizovaný každou hodinu.",
   "leadEmpty": "Kde je v Kanadě právě teď nejchladněji — na prériích, nebo na dalekém severu? Jakmile dorazí měření, tento živý žebříček seřadí Winnipeg, Edmonton, Reginu, Yellowknife a další podle teploty."
  },
+ "cold-snap-china": {
+  "title": "Vlna mrazu v Číně — živý žebříček",
+  "label": "Čína",
+  "metaTitle": "Vlna mrazu v Číně — nejchladnější města živě",
+  "metaDesc": "Živý žebříček chladu pro Čínu: kde je vzduch nejstudenější, když sibiřský vzduch tlačí na jih, z Chej-lung-ťiang až k Jang-c'-ťiang, aktualizováno každou hodinu.",
+  "leadCity": "Nejchladnějším městem Číny je právě {city} s {value} °C. Vlna mrazu se tlačí dolů ze Sibiře a projde celou zemí za pár dní: Charbin ji cítí první a nejtvrději a čára, kde se nakonec zastaví, padne obvykle někam k Jang-c'-ťiang. {count} měst, seřazených podle teploty a obnovovaných každou hodinu.",
+  "leadEmpty": "Čínská topná linie sleduje pohoří Čchin-ling a řeku Chuaj: severně od ní mají budovy dálkové topení, jižně nikoli, a proto se stejná vlna mrazu žije na obou stranách tak odlišně. Žebříček zařadí Charbin, Šen-jang, Peking, Šanghaj a další, jakmile dorazí naměřené hodnoty."
+ },
  "cold-snap-denmark": {
   "title": "Ochlazení v Dánsku — živý žebříček",
   "label": "Dánsko",
@@ -326,6 +334,14 @@
   "metaDesc": "Živý žebříček období sucha pro Spojené státy: kde nepršelo nejdéle, od Jihozápadu dál, aktualizováno každou hodinu.",
   "leadCity": "Nejdelší období sucha má právě teď v USA {city}, {value} dní od posledního deště. Od vyprahlého Jihozápadu po jižní Velké pláně tento živý žebříček uvádí {count} měst, kde nepršelo nejdéle, aktualizováno každou hodinu.",
   "leadEmpty": "Kde v USA nepršelo nejdéle — na Jihozápadě, nebo v Kalifornii? Jakmile dorazí měření, tento živý žebříček seřadí města jako Phoenix, Las Vegas, Los Angeles či El Paso podle počtu dní bez deště."
+ },
+ "dust-storm-china": {
+  "title": "Písečné bouře v Číně — živý žebříček",
+  "label": "Čína",
+  "metaTitle": "Písečné bouře v Číně — kde je prach nejhustší, živě",
+  "metaDesc": "Živý žebříček pouštního prachu pro Čínu: kde vzduch nese nejvíc písku, když jarní větry zvedají Gobi, z Vnitřního Mongolska po Peking, aktualizováno každou hodinu.",
+  "leadCity": "Nejhustší prach v Číně visí právě nad {city}, při {value} µg/m³. Jaro je sezonou písečných bouří: studená fronta přecházející Gobi a Taklamakan zvedne povrch a nese ho na východ, a Peking se v dubnu nejednou probudil pod oranžovou oblohou. {count} měst podle koncentrace pouštního prachu.",
+  "leadEmpty": "Řadí se tu písek sám, ne znečištění obecně — pole pouštního prachu CAMS, aby jarní bouře od Gobi vystoupila jako to, čím je, místo aby se rozpustila v AQI. Čísla přijdou spolu s během modelu."
  },
  "dust-storm-sudan": {
   "title": "Prach habúbů v Súdánu — živý tracker",
@@ -1287,6 +1303,14 @@
   "leadCity": "Nad městem {city} se déšť hromadí rychleji než kdekoli jinde v Kamerunu — v nejbližších dvou hodinách se čeká {value} mm. Monzunový vzduch od Guinejského zálivu vrší srážky na přímořský svah Kamerunské hory, zatímco bouřky putují po náhorní plošině Adamaua a údolím Benue. Všech {count} měst se zde přeskládá každou hodinu.",
   "leadEmpty": "Kde v Kamerunu prší tuto hodinu nejsilněji? Jakmile bude mít nowcast čísla, seřadí tato stránka Doualu, Kribi, Bamendu, Yaoundé a Ngaoundéré podle milimetrů, které mají spadnout."
  },
+ "heavy-rain-china": {
+  "title": "Přívalový déšť v Číně — živý žebříček",
+  "label": "Čína",
+  "metaTitle": "Přívalový déšť v Číně — nejmokřejší města živě",
+  "metaDesc": "Živý žebříček srážek pro Čínu: kde nejbližší dvě hodiny přinesou nejvíc deště, z povodí Jang-c'-ťiang pod frontou mej-jü až k jižnímu pobřeží, aktualizováno každou hodinu.",
+  "leadCity": "Nejsilněji v Číně právě prší nad {city}, s {value} mm během dvou hodin. Od června se fronta mej-jü zastaví nad Jang-c'-ťiang: pás deště, který dokáže ležet týdny nad stejnými provinciemi, a proto jsou nejhorší povodně země letní záležitost. {count} měst, přeskupovaných každou hodinu.",
+  "leadEmpty": "Fronta švestkových dešťů každý červen zaparkuje podél Jang-c'-ťiang a sotva se hne, zatímco dálný jih je už v sezoně tajfunů. Jakmile dorazí krátkodobá předpověď, žebříček seřadí Šanghaj, Wu-chan, Čchung-čching, Kanton a ostatní podle milimetrů."
+ },
  "heavy-rain-colombia": {
   "title": "Vydatný déšť v Kolumbii — živý nowcast",
   "label": "Kolumbie",
@@ -1814,6 +1838,14 @@
   "metaDesc": "Vítr v Belgii jako měření, ne jako předpověď: aktuální rychlost v každém městě žebříčku, od nejsilnějšího po bezvětří, s hodinovou obnovou.",
   "leadCity": "V pořadí podle rychlosti větru otevírá {count} belgických měst {city} s {value} km/h. Nejtvrdší poryvy přicházejí s tlakovými nížemi, které klesají jižní částí Severního moře; vítr pak proniká do vnitrozemí proti proudu Šeldy a na holé plošině Vysokých Fenn nemá co by ho zlomilo. Každou hodinu se seznam sestavuje znovu.",
   "leadEmpty": "Tento žebříček čeká na první měření větru. Jakmile dorazí, zaujmou Ostende, Bruggy, Gent a Brusel svá místa podle rychlosti větru, přičemž exponované pobřeží Severního moře bývá před chráněným vnitrozemím."
+ },
+ "storm-china": {
+  "title": "Tajfuny a vichřice v Číně — živý žebříček větru",
+  "label": "Čína",
+  "metaTitle": "Tajfuny a vichřice v Číně — největrnější města živě",
+  "metaDesc": "Živý žebříček větru pro Čínu: která města dostávají nejsilnější vítr, když tajfuny přicházejí na pevninu na jihovýchodním pobřeží, od Chaj-nanu po deltu Jang-c'-ťiang, aktualizováno každou hodinu.",
+  "leadCity": "Nejsilněji v Číně právě fouká v {city} — {value} km/h. V průměrném roce dorazí na jihovýchodní pobřeží sedm nebo osm tajfunů, a teplá voda, která je živí, se táhne od Chaj-nanu až k deltě Jang-c'-ťiang. {count} měst, seřazených podle rychlosti větru.",
+  "leadEmpty": "Kuang-tung, Fu-ťien a Če-ťiang míří do otevřeného Pacifiku a schytají většinu toho, co sezona pošle; Chaj-nan leží nejdál v něm. Naměřené hodnoty je seřadí podle rychlosti větru, jakmile přijdou."
  },
  "storm-cuba": {
   "title": "Bouře na Kubě — živý tracker větru",

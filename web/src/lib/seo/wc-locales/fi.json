@@ -183,6 +183,14 @@
   "leadCity": "Kanadan kylmin paikka juuri nyt on {city}, jossa mitataan {value} °C. Tuulisilta preerioilta pohjoisiin territorioihin – tämä reaaliaikainen lista kokoaa maan {count} kylmintä kaupunkia ja päivittyy tunneittain.",
   "leadEmpty": "Missä Kanadassa on nyt kylmintä – preerioilla vai kaukana pohjoisessa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Winnipegin, Edmontonin, Reginan, Yellowknifen ja muut lämpötilan mukaan."
  },
+ "cold-snap-china": {
+  "title": "Kylmä aalto Kiinassa — liveranking",
+  "label": "Kiina",
+  "metaTitle": "Kylmä aalto Kiinassa — kylmimmät kaupungit livenä",
+  "metaDesc": "Kylmyyden liveranking Kiinalle: missä ilma on kylmintä, kun siperialainen ilma työntyy etelään, Heilongjiangista Jangtselle, päivittyy tunneittain.",
+  "leadCity": "Kiinan kylmin kaupunki on juuri nyt {city}, {value} °C. Kylmä aalto työntyy alas Siperiasta ja ylittää koko maan muutamassa päivässä: Harbin tuntee sen ensimmäisenä ja kovimmin, ja se raja, johon se lopulta pysähtyy, osuu yleensä jonnekin Jangtsen tienoille. {count} kaupunkia, järjestetty lämpötilan mukaan ja päivitetty tunneittain.",
+  "leadEmpty": "Kiinan lämmitysraja seuraa Qinling-vuoria ja Huai-jokea: sen pohjoispuolella rakennuksissa on kaukolämpö, eteläpuolella ei, ja siksi sama kylmä aalto eletään puolin ja toisin niin eri tavalla. Ranking sijoittaa Harbinin, Shenyangin, Pekingin, Shanghain ja muita heti kun mittaukset saapuvat."
+ },
  "cold-snap-denmark": {
   "title": "Kylmä jakso Tanskassa — liveranking",
   "label": "Tanska",
@@ -326,6 +334,14 @@
   "metaDesc": "Yhdysvaltain reaaliaikainen kuivuusjaksolistaus: missä on ollut pisimpään ilman sadetta, lounaasta ulospäin, päivittyy tunneittain.",
   "leadCity": "Juuri nyt Yhdysvaltain pisin kuivuusjakso on kohteessa {city}, {value} vrk edellisestä sateesta. Kuivalta lounaalta eteläisille tasangoille tämä reaaliaikainen listaus kokoaa {count} kaupunkia, jotka ovat olleet pisimpään ilman sadetta, ja päivittyy tunneittain.",
   "leadEmpty": "Missä Yhdysvalloissa on ollut pisimpään ilman sadetta — lounaassa vai Kaliforniassa? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Phoenixin, Las Vegasin, Los Angelesin, El Pason ja muut sateettomien vuorokausien mukaan."
+ },
+ "dust-storm-china": {
+  "title": "Hiekkamyrskyt Kiinassa — liveranking",
+  "label": "Kiina",
+  "metaTitle": "Hiekkamyrskyt Kiinassa — missä pöly on sakeinta, livenä",
+  "metaDesc": "Aavikkopölyn liveranking Kiinalle: missä ilma kantaa eniten hiekkaa, kun kevättuulet nostavat Gobin, Sisä-Mongoliasta Pekingiin, päivittyy tunneittain.",
+  "leadCity": "Sakein pöly Kiinassa leijuu nyt paikkakunnan {city} yllä, arvolla {value} µg/m³. Kevät on hiekkamyrskykausi: Gobin ja Taklamakanin yli kulkeva kylmä rintama nostaa pinnan ja vie sen itään, ja Peking on herännyt huhtikuussa useammin kuin kerran oranssin taivaan alla. {count} kaupunkia aavikkopölypitoisuuden mukaan.",
+  "leadEmpty": "Tässä järjestetään hiekka itse, ei saastuminen yleisesti — CAMSin aavikkopölykenttä, jotta Gobilta tuleva kevätmyrsky näyttäytyy sinä mitä se on eikä sula AQI:hin. Luvut tulevat mallin ajon mukana."
  },
  "dust-storm-sudan": {
   "title": "Haboob-pöly Sudanissa — reaaliaikainen seuranta",
@@ -1287,6 +1303,14 @@
   "leadCity": "Sade kasautuu paikkakunnan {city} ylle nopeammin kuin minnekään muualle Kamerunissa: seuraavan parin tunnin aikana odotetaan {value} mm. Guineanlahdelta tuleva monsuuni-ilma kasaa sateen Kamerunvuoren merenpuoleiselle rinteelle, ja myrskyt kulkevat Adamawan ylätasangon ja Benuen laakson suuntaisesti. Kaikki {count} kaupunkia järjestetään uudelleen tunneittain.",
   "leadEmpty": "Missä Kamerunissa sataa tällä tunnilla kovimmin? Heti kun nowcastilla on lukuja, tämä sivu järjestää Doualan, Kribin, Bamendan, Yaoundén ja Ngaoundérén seuraavaksi odotettujen millimetrien mukaan."
  },
+ "heavy-rain-china": {
+  "title": "Rankkasade Kiinassa — liveranking",
+  "label": "Kiina",
+  "metaTitle": "Rankkasade Kiinassa — märimmät kaupungit livenä",
+  "metaDesc": "Sateen liveranking Kiinalle: missä lähimmät kaksi tuntia tuovat eniten vettä, Jangtsen altaasta meiyu-rintaman alta etelärannikolle, päivittyy tunneittain.",
+  "leadCity": "Rankimmin Kiinassa sataa juuri nyt paikkakunnan {city} yllä, {value} mm kahden tunnin sisällä. Kesäkuusta alkaen meiyu-rintama pysähtyy Jangtsen ylle: sadevyöhyke, joka voi maata viikkoja samojen maakuntien päällä, ja siksi maan pahimmat tulvat ovat kesätarina. {count} kaupunkia, järjestys uusitaan tunneittain.",
+  "leadEmpty": "Luumusateiden rintama parkkeeraa joka kesäkuu Jangtsen varrelle eikä juuri liiku, kun taas kaukainen etelä on jo taifuunikaudessa. Heti kun lyhyen aikavälin ennuste saapuu, ranking järjestää Shanghain, Wuhanin, Chongqingin, Kantonin ja muut millimetrien mukaan."
+ },
  "heavy-rain-colombia": {
   "title": "Rankkasateet Kolumbiassa — reaaliaikainen nowcast",
   "label": "Kolumbia",
@@ -1814,6 +1838,14 @@
   "metaDesc": "Belgian tuuli mittauksena eikä ennusteena: jokaisen listatun kaupungin nykyinen tuulennopeus kovimmasta tyynimpään, ja lista päivittyy tunneittain.",
   "leadCity": "Tuulennopeuden mukaan järjestettynä Belgian {count} kaupungin lista alkaa kaupungista {city}, jossa tuulee {value} km/h. Kovimmat puuskat saapuvat matalapaineiden mukana eteläiseltä Pohjanmereltä; sieltä tuuli jatkaa sisämaahan Schelden vartta pitkin, eikä paljas Hautes Fagnes'n ylätasanko sitä katkaise. Lista rakennetaan uudelleen joka tunti.",
   "leadEmpty": "Tämä lista odottaa ensimmäisiä tuulimittauksia. Kun ne saapuvat, Oostende, Brugge, Gent ja Bryssel asettuvat paikoilleen tuulennopeuden mukaan, ja altis Pohjanmeren rannikko on yleensä suojaisan sisämaan edellä."
+ },
+ "storm-china": {
+  "title": "Taifuunit ja myrskyt Kiinassa — tuulen liveranking",
+  "label": "Kiina",
+  "metaTitle": "Taifuunit ja myrskyt Kiinassa — tuulisimmat kaupungit livenä",
+  "metaDesc": "Tuulen liveranking Kiinalle: mitkä kaupungit saavat kovimman tuulen, kun taifuunit rantautuvat kaakkoisrannikolle, Hainanista Jangtsen suistoon, päivittyy tunneittain.",
+  "leadCity": "Kovimmin Kiinassa tuulee juuri nyt paikkakunnalla {city}, {value} km/h. Keskimääräisenä vuonna kaakkoisrannikolle rantautuu seitsemän tai kahdeksan taifuunia, ja niitä ruokkiva lämmin vesi ulottuu Hainanista aina Jangtsen suistoon. {count} kaupunkia, järjestetty tuulen nopeuden mukaan.",
+  "leadEmpty": "Guangdong, Fujian ja Zhejiang avautuvat Tyynellemerelle ja ottavat vastaan suurimman osan siitä, mitä kausi lähettää; Hainan on kauimpana ulkona. Mittaukset järjestävät ne tuulen nopeuden mukaan heti kun saapuvat."
  },
  "storm-cuba": {
   "title": "Myrskyt Kuubassa — reaaliaikainen tuuliseuranta",

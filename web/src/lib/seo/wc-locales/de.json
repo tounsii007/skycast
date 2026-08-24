@@ -183,6 +183,14 @@
   "leadCity": "Der kälteste Ort in Kanada ist derzeit {city} mit {value} °C. Von den windgepeitschten Prärien bis zu den nördlichen Territorien listet dieses Live-Ranking die {count} kältesten Städte des Landes, stündlich aktualisiert.",
   "leadEmpty": "Wo ist es in Kanada gerade am kältesten — in den Prärien oder im hohen Norden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Winnipeg, Edmonton, Regina, Yellowknife und weitere nach Temperatur."
  },
+ "cold-snap-china": {
+  "title": "Kältewelle in China — Live-Rangliste",
+  "label": "China",
+  "metaTitle": "Kältewelle in China — die kältesten Städte live",
+  "metaDesc": "Live-Kälteranking für China: wo die Luft am kältesten ist, wenn sibirische Luft nach Süden drückt, von Heilongjiang bis zum Jangtse, stündlich aktualisiert.",
+  "leadCity": "Die kälteste Stadt Chinas ist gerade {city} mit {value} °C. Eine Kältewelle drückt aus Sibirien herunter und durchquert das ganze Land in wenigen Tagen: Harbin spürt sie zuerst und am härtesten, und die Linie, an der sie schließlich stehen bleibt, liegt meist irgendwo am Jangtse. {count} Städte, nach Temperatur sortiert und stündlich aktualisiert.",
+  "leadEmpty": "Chinas Heizlinie folgt dem Qinling-Gebirge und dem Huai-Fluss — nördlich davon haben die Gebäude Zentralheizung, südlich nicht, weshalb dieselbe Kältewelle auf beiden Seiten so verschieden erlebt wird. Das Ranking ordnet Harbin, Shenyang, Peking, Shanghai und mehr ein, sobald Messwerte eintreffen."
+ },
  "cold-snap-denmark": {
   "title": "Kälteeinbruch in Dänemark — Live-Rangliste",
   "label": "Dänemark",
@@ -326,6 +334,14 @@
   "metaDesc": "Live-Trockenperioden-Ranking für die Vereinigten Staaten: wo es am längsten nicht geregnet hat, vom Südwesten ausgehend, stündlich aktualisiert.",
   "leadCity": "Die längste Trockenperiode in den USA gibt es derzeit in {city}, seit {value} Tage kein Regen mehr. Vom trockenen Südwesten bis zu den südlichen Plains führt dieses Live-Ranking die {count} Städte auf, in denen es am längsten nicht geregnet hat, stündlich aktualisiert.",
   "leadEmpty": "Wo hat es in den USA am längsten nicht geregnet — im Südwesten oder in Kalifornien? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Phoenix, Las Vegas, Los Angeles, El Paso und weitere nach Tagen seit dem letzten Regen."
+ },
+ "dust-storm-china": {
+  "title": "Sandstürme in China — Live-Rangliste",
+  "label": "China",
+  "metaTitle": "Sandstürme in China — wo der Staub am dichtesten ist, live",
+  "metaDesc": "Live-Wüstenstaub-Ranking für China: wo die Luft am meisten Sand trägt, wenn Frühjahrswinde die Gobi aufwirbeln, von der Inneren Mongolei bis Peking, stündlich aktualisiert.",
+  "leadCity": "Der dichteste Staub Chinas liegt derzeit über {city}, bei {value} µg/m³. Das Frühjahr ist Sandsturmsaison: Eine Kaltfront über der Gobi und der Taklamakan hebt die Oberfläche an und trägt sie nach Osten, und Peking ist im April mehr als einmal unter einem orangefarbenen Himmel aufgewacht. {count} Städte nach Wüstenstaub-Konzentration.",
+  "leadEmpty": "Gerankt wird hier der Sand selbst, nicht die allgemeine Belastung — das CAMS-Wüstenstaubfeld, damit ein Frühjahrssturm aus der Gobi als das erscheint, was er ist, statt im AQI aufzugehen. Die Zahlen folgen, sobald der Modelllauf vorliegt."
  },
  "dust-storm-sudan": {
   "title": "Haboob-Staub im Sudan — Live-Tracker",
@@ -1287,6 +1303,14 @@
   "leadCity": "Nirgendwo in Kamerun türmt sich der Regen so schnell auf wie über {city}: {value} mm sind für die nächsten zwei Stunden zu erwarten. Monsunluft aus dem Golf von Guinea staut den Regen an der Meerseite des Kamerunbergs, während Gewitter über das Adamaua-Hochland und das Benue-Tal ziehen. Alle {count} Städte hier werden stündlich neu sortiert.",
   "leadEmpty": "Wo fällt Kameruns Regen in dieser Stunde am kräftigsten? Sowie der Nowcast Zahlen liefert, ordnet diese Seite Douala, Kribi, Bamenda, Yaoundé und Ngaoundéré nach den Millimetern, die als Nächstes fallen."
  },
+ "heavy-rain-china": {
+  "title": "Starkregen in China — Live-Rangliste",
+  "label": "China",
+  "metaTitle": "Starkregen in China — die nassesten Städte live",
+  "metaDesc": "Live-Regenranking für China: wo die nächsten zwei Stunden den meisten Regen bringen, vom Jangtse-Becken unter der Meiyu-Front bis an die Südküste, stündlich aktualisiert.",
+  "leadCity": "Den stärksten Regen Chinas bekommt derzeit {city} ab, mit {value} mm binnen zwei Stunden. Ab Juni bleibt die Meiyu-Front über dem Jangtse stehen — ein Regenband, das wochenlang über denselben Provinzen liegen kann, weshalb die schwersten Fluten des Landes eine Sommergeschichte sind. {count} Städte, stündlich neu sortiert.",
+  "leadEmpty": "Die Pflaumenregenfront parkt sich jeden Juni am Jangtse und rührt sich kaum, während der äußerste Süden längst in der Taifunsaison steckt. Sobald der Nowcast vorliegt, sortiert dieses Ranking Shanghai, Wuhan, Chongqing, Guangzhou und die übrigen nach Millimetern."
+ },
  "heavy-rain-colombia": {
   "title": "Starkregen in Kolumbien — Live-Nowcast",
   "label": "Kolumbien",
@@ -1814,6 +1838,14 @@
   "metaDesc": "Wind in Belgien als Messung statt als Vorhersage: die aktuelle Geschwindigkeit in jeder gelisteten Stadt, vom stärksten zum ruhigsten Ort, stündlich erneuert.",
   "leadCity": "Nach Windgeschwindigkeit geordnet beginnen Belgiens {count} Städte mit {city} bei {value} km/h. Die heftigsten Böen kommen mit Tiefs, die über die südliche Nordsee ziehen; der Wind läuft dann die Schelde landeinwärts, und das kahle Hohe Venn setzt ihm nichts entgegen. Stündlich wird die Liste neu aufgebaut.",
   "leadEmpty": "Dieses Ranking wartet auf die ersten Windmessungen. Sobald sie durchkommen, nehmen Ostende, Brügge, Gent und Brüssel ihre Plätze nach Windgeschwindigkeit ein, wobei die exponierte Nordseeküste dem geschützten Binnenland meist voraus ist."
+ },
+ "storm-china": {
+  "title": "Taifune und Stürme in China — Live-Windranking",
+  "label": "China",
+  "metaTitle": "Taifune und Stürme in China — die windigsten Städte live",
+  "metaDesc": "Live-Windranking für China: welche Städte den stärksten Wind abbekommen, wenn Taifune an der Südostküste auf Land treffen, von Hainan bis ins Jangtse-Delta, stündlich aktualisiert.",
+  "leadCity": "Am stärksten weht es in China gerade in {city}, mit {value} km/h. Die Südostküste bekommt in einem durchschnittlichen Jahr sieben oder acht Taifune ab, die auf Land treffen, und das warme Wasser, das sie speist, reicht von Hainan bis hinauf ins Jangtse-Delta. {count} Städte, nach Windgeschwindigkeit sortiert.",
+  "leadEmpty": "Guangdong, Fujian und Zhejiang liegen offen zum Pazifik und nehmen das meiste hin, was eine Saison schickt; Hainan steht am weitesten draußen. Sobald Messwerte vorliegen, ordnet das Ranking sie nach Windgeschwindigkeit."
  },
  "storm-cuba": {
   "title": "Stürme in Kuba — Live-Windtracker",

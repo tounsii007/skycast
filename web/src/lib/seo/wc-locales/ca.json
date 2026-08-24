@@ -183,6 +183,14 @@
   "leadCity": "Ara mateix, el lloc més fred del Canadà és {city}, amb {value} °C. De les praderies batudes pel vent fins als territoris del nord, aquest rànquing en directe recull les {count} ciutats més fredes del país, actualitzat cada hora.",
   "leadEmpty": "On fa més fred al Canadà ara mateix, a les praderies o a l'extrem nord? Quan arribin les lectures, aquest rànquing en directe ordenarà Winnipeg, Edmonton, Regina, Yellowknife i més per temperatura."
  },
+ "cold-snap-china": {
+  "title": "Onada de fred a la Xina — classificació en directe",
+  "label": "Xina",
+  "metaTitle": "Onada de fred a la Xina — les ciutats més fredes en directe",
+  "metaDesc": "Classificació de fred en directe per a la Xina: on l'aire és més fred quan l'aire siberià empeny cap al sud, de Heilongjiang al Iang-Tsé, actualitzada cada hora.",
+  "leadCity": "La ciutat més freda de la Xina ara mateix és {city}, amb {value} °C. Una onada de fred baixa de Sibèria i travessa tot el país en pocs dies: Harbin la nota primer i amb més duresa, i la línia on acaba aturant-se sol quedar prop del Iang-Tsé. {count} ciutats, ordenades per temperatura i actualitzades cada hora.",
+  "leadEmpty": "La línia de la calefacció xinesa segueix les muntanyes Qinling i el riu Huai: al nord els edificis tenen calefacció central i al sud no, i per això una mateixa onada de fred es viu de manera tan diferent a cada banda. La classificació situarà Harbin, Shenyang, Pequín, Xangai i més tan bon punt arribin les lectures."
+ },
  "cold-snap-denmark": {
   "title": "Onada de fred a Dinamarca — classificació en directe",
   "label": "Dinamarca",
@@ -326,6 +334,14 @@
   "metaDesc": "Rànquing de ratxa seca en directe dels Estats Units: on fa més temps que no plou, des del sud-oest cap enfora, actualitzat cada hora.",
   "leadCity": "La ratxa seca més llarga dels EUA ara mateix és a {city}, {value} dies des de l'última pluja. De l'àrid sud-oest a les planes del sud, aquest rànquing en directe recull les {count} ciutats que fa més temps que no veuen la pluja, actualitzat cada hora.",
   "leadEmpty": "On fa més temps que no plou als EUA, al sud-oest o a Califòrnia? Quan arribin les lectures, aquest rànquing en directe ordenarà Phoenix, Las Vegas, Los Angeles, El Paso i més per dies sense pluja."
+ },
+ "dust-storm-china": {
+  "title": "Tempestes de sorra a la Xina — classificació en directe",
+  "label": "Xina",
+  "metaTitle": "Tempestes de sorra a la Xina — on la pols és més densa, en directe",
+  "metaDesc": "Classificació de pols del desert en directe per a la Xina: on l'aire porta més sorra quan els vents de primavera aixequen el Gobi, de Mongòlia Interior a Pequín, actualitzada cada hora.",
+  "leadCity": "La pols més densa de la Xina és ara damunt de {city}, a {value} µg/m³. La primavera és la temporada de tempestes de sorra: un front fred que travessa el Gobi i el Taklamakan aixeca la superfície i se l'endú cap a l'est, i Pequín s'ha despertat més d'un cop sota un cel taronja a l'abril. {count} ciutats ordenades per concentració de pols del desert.",
+  "leadEmpty": "Aquí s'ordena la sorra mateixa, no la contaminació en general: el camp de pols del desert de CAMS, perquè una tempesta de primavera vinguda del Gobi hi aparegui pel que és en lloc de diluir-se dins l'AQI. Les xifres arribaran amb la passada del model."
  },
  "dust-storm-sudan": {
   "title": "Pols de l'haboob al Sudan — Seguiment en directe",
@@ -1287,6 +1303,14 @@
   "leadCity": "La pluja s'acumula sobre {city} més de pressa que enlloc del Camerun, amb {value} mm previstos per a les pròximes dues hores. L'aire monsònic del golf de Guinea amuntega pluja contra el vessant marítim del mont Camerun, mentre que les tempestes segueixen l'altiplà de l'Adamaua i la vall del Benue. Les {count} ciutats d'aquí es reordenen cada hora.",
   "leadEmpty": "On plou amb més força al Camerun en aquesta hora? Tan bon punt la previsió immediata tingui xifres, aquesta pàgina ordenarà Douala, Kribi, Bamenda, Yaoundé i Ngaoundéré pels mil·límetres que han de caure."
  },
+ "heavy-rain-china": {
+  "title": "Pluges intenses a la Xina — classificació en directe",
+  "label": "Xina",
+  "metaTitle": "Pluges intenses a la Xina — les ciutats més plujoses en directe",
+  "metaDesc": "Classificació de pluja en directe per a la Xina: on cauran més mil·límetres les dues hores vinents, de la conca del Iang-Tsé sota el front meiyu a la costa meridional, actualitzada cada hora.",
+  "leadCity": "La pluja més intensa de la Xina cau ara sobre {city}, amb {value} mm previstos en dues hores. Des del juny el front meiyu s'atura damunt del Iang-Tsé: una franja de pluja capaç de quedar-se setmanes sobre les mateixes províncies, i per això les pitjors riuades del país són cosa de l'estiu. {count} ciutats, reordenades cada hora.",
+  "leadEmpty": "El front de les pluges de les prunes s'aparca cada juny al llarg del Iang-Tsé i gairebé no es mou, mentre que l'extrem sud ja és en temporada de tifons. Tan bon punt arribi el nowcast, aquesta classificació ordenarà Xangai, Wuhan, Chongqing, Canton i la resta per mil·límetres."
+ },
  "heavy-rain-colombia": {
   "title": "Pluja intensa a Colòmbia — Previsió immediata",
   "label": "Colòmbia",
@@ -1814,6 +1838,14 @@
   "metaDesc": "El vent a Bèlgica com a mesura i no com a pronòstic: la velocitat actual de cada ciutat del rànquing, de la més ventosa a la més encalmada, amb refresc cada hora.",
   "leadCity": "Ordenades per velocitat del vent, les {count} ciutats de Bèlgica comencen amb {city}, a {value} km/h. Els cops més durs arriben amb les depressions que baixen pel sud del mar del Nord; el vent es fica llavors terra endins pel curs de l'Escalda, i l'altiplà pelat dels Alts Fagnes no té res que el freni. Cada hora la llista es torna a construir.",
   "leadEmpty": "Aquest rànquing espera les primeres mesures de vent. Quan arribin, Ostende, Bruges, Gant i Brussel·les ocuparan el seu lloc per velocitat, amb la costa exposada del mar del Nord normalment per davant de l'interior arrecerat."
+ },
+ "storm-china": {
+  "title": "Tifons i temporals a la Xina — classificació de vent en directe",
+  "label": "Xina",
+  "metaTitle": "Tifons i temporals a la Xina — les ciutats més ventoses en directe",
+  "metaDesc": "Classificació de vent en directe per a la Xina: quines ciutats reben el vent més fort quan els tifons toquen terra a la costa sud-est, de Hainan al delta del Iang-Tsé, actualitzada cada hora.",
+  "leadCity": "El vent més fort de la Xina bufa ara a {city}, a {value} km/h. En un any normal la costa sud-est rep set o vuit tifons que toquen terra, i l'aigua càlida que els alimenta va de Hainan fins al delta del Iang-Tsé. {count} ciutats, ordenades per velocitat del vent.",
+  "leadEmpty": "Canton, Fujian i Zhejiang donen al Pacífic obert i s'emporten gairebé tot el que envia una temporada; Hainan és el que queda més enfora. Les lectures les ordenaran per velocitat del vent tan bon punt arribin."
  },
  "storm-cuba": {
   "title": "Temporals a Cuba — Seguiment del vent en directe",

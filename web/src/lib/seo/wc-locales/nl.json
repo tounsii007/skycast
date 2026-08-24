@@ -183,6 +183,14 @@
   "leadCity": "De koudste plek in Canada is op dit moment {city} met {value} °C. Van de winderige Prairies tot de noordelijke territoria zet dit live klassement de {count} koudste steden van het land op een rij, elk uur bijgewerkt.",
   "leadEmpty": "Waar is het nu het koudst in Canada — op de Prairies of in het hoge noorden? Zodra de metingen binnenkomen, rangschikt dit live klassement Winnipeg, Edmonton, Regina, Yellowknife en meer op temperatuur."
  },
+ "cold-snap-china": {
+  "title": "Koudegolf in China — live ranglijst",
+  "label": "China",
+  "metaTitle": "Koudegolf in China — de koudste steden live",
+  "metaDesc": "Live kouderanglijst voor China: waar de lucht het koudst is wanneer Siberische lucht naar het zuiden duwt, van Heilongjiang tot de Yangtze, elk uur bijgewerkt.",
+  "leadCity": "De koudste stad van China is nu {city} met {value} °C. Een koudegolf duwt vanuit Siberië omlaag en doorkruist het hele land in een paar dagen: Harbin voelt hem het eerst en het hardst, en de lijn waar hij uiteindelijk blijft steken ligt meestal ergens bij de Yangtze. {count} steden, op temperatuur gesorteerd en elk uur bijgewerkt.",
+  "leadEmpty": "De Chinese verwarmingslijn volgt het Qinling-gebergte en de Huai-rivier: ten noorden ervan hebben gebouwen centrale verwarming, ten zuiden niet, en daarom wordt dezelfde koudegolf aan weerszijden zo anders beleefd. De ranglijst plaatst Harbin, Shenyang, Peking, Shanghai en meer zodra de metingen binnenkomen."
+ },
  "cold-snap-denmark": {
   "title": "Koudegolf in Denemarken — live ranglijst",
   "label": "Denemarken",
@@ -326,6 +334,14 @@
   "metaDesc": "Live ranglijst van droge periodes voor de Verenigde Staten: waar het het langst niet heeft geregend, vanaf het Zuidwesten naar buiten, elk uur bijgewerkt.",
   "leadCity": "De langste droge periode in de VS is nu bij {city}, {value} dagen sinds de laatste regen. Van het dorre Zuidwesten tot de zuidelijke Great Plains toont deze live ranglijst de {count} steden waar het het langst niet heeft geregend, elk uur bijgewerkt.",
   "leadEmpty": "Waar heeft het in de VS het langst niet geregend — het Zuidwesten of Californië? Zodra er metingen binnenkomen, sorteert deze live ranglijst Phoenix, Las Vegas, Los Angeles, El Paso en meer op dagen sinds de laatste regen."
+ },
+ "dust-storm-china": {
+  "title": "Zandstormen in China — live ranglijst",
+  "label": "China",
+  "metaTitle": "Zandstormen in China — waar het stof het dichtst is, live",
+  "metaDesc": "Live woestijnstofranglijst voor China: waar de lucht het meeste zand draagt wanneer voorjaarswinden de Gobi optillen, van Binnen-Mongolië tot Peking, elk uur bijgewerkt.",
+  "leadCity": "Het dichtste stof van China hangt nu boven {city}, bij {value} µg/m³. De lente is het zandstormseizoen: een koufront dat over de Gobi en de Taklamakan trekt, tilt het oppervlak op en voert het naar het oosten, en Peking is in april meer dan eens onder een oranje hemel wakker geworden. {count} steden op woestijnstofconcentratie.",
+  "leadEmpty": "Hier wordt het zand zelf gerangschikt, niet de vervuiling in het algemeen — het CAMS-woestijnstofveld, zodat een voorjaarsstorm uit de Gobi verschijnt als wat hij is in plaats van op te gaan in de AQI. De cijfers volgen zodra de modelrun er is."
  },
  "dust-storm-sudan": {
   "title": "Haboobstof in Soedan — live tracker",
@@ -1287,6 +1303,14 @@
   "leadCity": "Boven {city} stapelt de regen zich sneller op dan waar ook in Kameroen, met {value} mm in de komende twee uur. Moessonlucht uit de Golf van Guinee stuwt de regen tegen de zeezijde van de Kameroenberg, terwijl buien over het Adamawa-plateau en het dal van de Benue trekken. Alle {count} steden hier worden elk uur opnieuw gerangschikt.",
   "leadEmpty": "Waar valt de regen in Kameroen dit uur het hardst? Zodra de nowcast cijfers heeft, rangschikt deze pagina Douala, Kribi, Bamenda, Yaoundé en Ngaoundéré op de millimeters die er nog aankomen."
  },
+ "heavy-rain-china": {
+  "title": "Zware regen in China — live ranglijst",
+  "label": "China",
+  "metaTitle": "Zware regen in China — de natste steden live",
+  "metaDesc": "Live regenranglijst voor China: waar de komende twee uur de meeste regen brengen, van het Yangtze-bekken onder het meiyu-front tot de zuidkust, elk uur bijgewerkt.",
+  "leadCity": "De zwaarste regen van China valt nu op {city}, met {value} mm binnen twee uur. Vanaf juni blijft het meiyu-front boven de Yangtze hangen: een regenband die weken boven dezelfde provincies kan liggen, en daarom zijn de ergste overstromingen van het land een zomerverhaal. {count} steden, elk uur opnieuw gesorteerd.",
+  "leadEmpty": "Het pruimenregenfront parkeert zich elke juni langs de Yangtze en verroert zich nauwelijks, terwijl het uiterste zuiden al in het tyfoonseizoen zit. Zodra de nowcast er is, sorteert deze ranglijst Shanghai, Wuhan, Chongqing, Kanton en de rest op millimeters."
+ },
  "heavy-rain-colombia": {
   "title": "Zware regen in Colombia — Live nowcast",
   "label": "Colombia",
@@ -1814,6 +1838,14 @@
   "metaDesc": "Wind in België als meting en niet als verwachting: de actuele snelheid in elke stad in de lijst, van hardst naar rustigst, met elk uur een verversing.",
   "leadCity": "Op volgorde van windsnelheid beginnen de {count} Belgische steden met {city}, op {value} km/h. De zwaarste klappen komen met depressies die over de zuidelijke Noordzee naar beneden schuiven; de wind loopt daarna landinwaarts de Schelde op, en het kale plateau van de Hoge Venen heeft niets om hem te breken. Elk uur wordt de lijst opnieuw opgebouwd.",
   "leadEmpty": "Dit klassement wacht op de eerste windmetingen. Zodra die binnenkomen, nemen Oostende, Brugge, Gent en Brussel hun plaats in op windsnelheid, waarbij de open Noordzeekust het meestal wint van het beschutte binnenland."
+ },
+ "storm-china": {
+  "title": "Tyfoons en stormen in China — live windranglijst",
+  "label": "China",
+  "metaTitle": "Tyfoons en stormen in China — de winderigste steden live",
+  "metaDesc": "Live windranglijst voor China: welke steden de hardste wind krijgen wanneer tyfoons aan land komen op de zuidoostkust, van Hainan tot de Yangtze-delta, elk uur bijgewerkt.",
+  "leadCity": "De hardste wind van China staat nu bij {city}, {value} km/h. In een gemiddeld jaar krijgt de zuidoostkust zeven of acht tyfoons aan land, en het warme water dat ze voedt loopt van Hainan helemaal tot de Yangtze-delta. {count} steden, gesorteerd op windsnelheid.",
+  "leadEmpty": "Guangdong, Fujian en Zhejiang liggen open naar de Stille Oceaan en vangen het meeste op wat een seizoen stuurt; Hainan ligt er het verst in. Metingen rangschikken ze op windsnelheid zodra ze binnen zijn."
  },
  "storm-cuba": {
   "title": "Stormen op Cuba — live windtracker",

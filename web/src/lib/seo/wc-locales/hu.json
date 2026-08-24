@@ -183,6 +183,14 @@
   "leadCity": "Jelenleg Kanada leghidegebb helye {city}, ahol {value} °C van. A szélfútta préritől az északi területekig ez az élő ranglista az ország {count} leghidegebb városát sorolja fel, óránként frissítve.",
   "leadEmpty": "Hol a leghidegebb most Kanadában — a prériken vagy a messzi északon? Amint megérkeznek az adatok, ez az élő ranglista hőmérséklet szerint rendezi Winnipeget, Edmontont, Reginát, Yellowknife-ot és a többit."
  },
+ "cold-snap-china": {
+  "title": "Hideghullám Kínában — élő rangsor",
+  "label": "Kína",
+  "metaTitle": "Hideghullám Kínában — a leghidegebb városok élőben",
+  "metaDesc": "Élő hidegrangsor Kínához: hol a leghidegebb a levegő, amikor szibériai levegő nyomul dél felé, Hejlungcsiangtól a Jangcéig, óránként frissítve.",
+  "leadCity": "Kína leghidegebb városa jelenleg {city}, {value} °C. Egy hideghullám leszorul Szibériából, és néhány nap alatt átszeli az egész országot: Harbin érzi meg elsőként és a legkeményebben, az a vonal pedig, ahol végül megáll, rendszerint valahol a Jangce közelébe esik. {count} város, hőmérséklet szerint rendezve és óránként frissítve.",
+  "leadEmpty": "Kína fűtési vonala a Csinling-hegységet és a Huaj folyót követi: tőle északra az épületeknek van távfűtésük, délre nincs, és ezért élik meg ugyanazt a hideghullámot a két oldalon annyira másképp. A rangsor besorolja Harbint, Senjangot, Pekinget, Sanghajt és másokat, amint megérkeznek a mérések."
+ },
  "cold-snap-denmark": {
   "title": "Lehűlés Dániában — élő rangsor",
   "label": "Dánia",
@@ -326,6 +334,14 @@
   "metaDesc": "Élő szárazságranglista az Egyesült Államokról: hol nem esett a leghosszabb ideje, a délnyugattól kifelé, óránként frissítve.",
   "leadCity": "Az Egyesült Államok leghosszabb szárazsága jelenleg {city} térségében tart, {value} nap telt el az utolsó eső óta. Az aszályos délnyugattól a déli síkságokig ez az élő ranglista azt a {count} várost sorolja fel, ahol a leghosszabb ideje nem esett, óránként frissítve.",
   "leadEmpty": "Hol nem esett a leghosszabb ideje az Egyesült Államokban — a délnyugaton vagy Kaliforniában? Amint megérkeznek a mérések, ez az élő ranglista az eső óta eltelt napok szerint rangsorolja Phoenixet, Las Vegast, Los Angelest, El Pasót és a többit."
+ },
+ "dust-storm-china": {
+  "title": "Homokviharok Kínában — élő rangsor",
+  "label": "Kína",
+  "metaTitle": "Homokviharok Kínában — hol a legsűrűbb a por, élőben",
+  "metaDesc": "Élő sivatagipor-rangsor Kínához: hol hordja a levegő a legtöbb homokot, amikor tavaszi szelek felemelik a Góbit, Belső-Mongóliától Pekingig, óránként frissítve.",
+  "leadCity": "Kína legsűrűbb pora most {city} fölött áll, {value} µg/m³ értéken. A tavasz a homokviharok évszaka: a Góbin és a Takla-Makánon átvonuló hidegfront felemeli a felszínt és keletre viszi, Peking pedig áprilisban nem egyszer ébredt narancsszínű ég alatt. {count} város sivatagipor-koncentráció szerint.",
+  "leadEmpty": "Itt maga a homok kerül rangsorba, nem az általános szennyezés — a CAMS sivatagipor-mezője, hogy egy Góbiról érkező tavaszi vihar annak látsszon, ami, ahelyett hogy feloldódna az AQI-ban. A számok a modellfuttatással együtt érkeznek."
  },
  "dust-storm-sudan": {
   "title": "Haboob-por Szudánban — élő nyomkövető",
@@ -1287,6 +1303,14 @@
   "leadCity": "{city} felett gyűlik az eső a leggyorsabban egész Kamerunban: {value} mm várható a következő pár órában. A Guineai-öböl felől érkező monszunlevegő a Kamerun-hegy tenger felé néző oldalára torlaszolja a csapadékot, míg a zivatarok az Adamaua-fennsík és a Benue völgye mentén vonulnak. Az itt szereplő mind a {count} város óránként újrarangsorolódik.",
   "leadEmpty": "Hol esik ebben az órában a legerősebben Kamerunban? Amint a nowcast adatokat ad, ez az oldal a következő milliméterek szerint rangsorolja Doualát, Kribit, Bamendát, Yaoundét és Ngaoundérét."
  },
+ "heavy-rain-china": {
+  "title": "Heves eső Kínában — élő rangsor",
+  "label": "Kína",
+  "metaTitle": "Heves eső Kínában — a legcsapadékosabb városok élőben",
+  "metaDesc": "Élő csapadékrangsor Kínához: hol hoz a következő két óra a legtöbb esőt, a meijü-front alatti Jangce-medencétől a déli partig, óránként frissítve.",
+  "leadCity": "Kína legerősebb esője most {city} fölött esik, két órán belül {value} mm-rel. Júniustól a meijü-front megáll a Jangce fölött: olyan esősáv, amely hetekig ülhet ugyanazokon a tartományokon, és ezért az ország legsúlyosabb árvizei nyári történetek. {count} város, óránként újrarendezve.",
+  "leadEmpty": "A szilvaesők frontja minden júniusban leparkol a Jangce mentén és alig mozdul, miközben a távoli dél már a tájfunszezonban jár. Amint megérkezik a rövid távú előrejelzés, a rangsor milliméter szerint sorolja be Sanghajt, Vuhant, Csungkinget, Kantont és a többit."
+ },
  "heavy-rain-colombia": {
   "title": "Heves esőzés Kolumbiában — élő nowcast",
   "label": "Kolumbia",
@@ -1814,6 +1838,14 @@
   "metaDesc": "A belgiumi szél mérésként, nem előrejelzésként: az aktuális sebesség minden rangsorolt városban, a legerősebbtől a legszélcsendesebbig, óránkénti frissítéssel.",
   "leadCity": "Szélsebesség szerint sorba állítva Belgium {count} városa {city} nevével kezdődik, ahol a szél {value} km/h. A legkeményebb lökések az Északi-tenger déli medencéjén lecsúszó ciklonokkal érkeznek; a szél ezután a Schelde mentén fut be a szárazföld belsejébe, a kopár Hautes Fagnes fennsíkon pedig semmi nem töri meg. A lista óránként újra felépül.",
   "leadEmpty": "Ez a ranglista az első szélmérésekre vár. Amint megjönnek, Oostende, Brugge, Gent és Brüsszel elfoglalja a helyét a szélsebesség szerinti sorban, és a kitett északi-tengeri part rendszerint megelőzi a védett belső területeket."
+ },
+ "storm-china": {
+  "title": "Tájfunok és viharok Kínában — élő szélrangsor",
+  "label": "Kína",
+  "metaTitle": "Tájfunok és viharok Kínában — a legszelesebb városok élőben",
+  "metaDesc": "Élő szélrangsor Kínához: mely városok kapják a legerősebb szelet, amikor tájfunok érnek partot a délkeleti parton, Hajnantól a Jangce deltájáig, óránként frissítve.",
+  "leadCity": "Kína legerősebb szele most {city} településen fúj, {value} km/h. Egy átlagos évben hét-nyolc tájfun ér partot a délkeleti parton, és a meleg víz, amely táplálja őket, Hajnantól egészen a Jangce deltájáig húzódik. {count} város, szélsebesség szerint rendezve.",
+  "leadEmpty": "Kuangtung, Fucsien és Csöcsiang a nyílt Csendes-óceánra néz, és elviszi annak javát, amit egy szezon küld; Hajnan áll a legkijjebb benne. A mérések szélsebesség szerint sorolják be őket, amint megérkeznek."
  },
  "storm-cuba": {
   "title": "Viharok Kubában — élő szélnyomkövető",

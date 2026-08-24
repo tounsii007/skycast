@@ -183,6 +183,14 @@
   "leadCity": "O local mais frio do Canadá neste momento é {city}, com {value} °C. Das pradarias fustigadas pelo vento aos territórios do norte, este ranking em direto lista as {count} cidades mais frias do país, atualizado de hora a hora.",
   "leadEmpty": "Onde está o Canadá mais frio agora — nas pradarias ou no extremo norte? Assim que chegarem os dados, este ranking em direto ordena Winnipeg, Edmonton, Regina, Yellowknife e muitas outras por temperatura."
  },
+ "cold-snap-china": {
+  "title": "Vaga de frio na China — ranking em direto",
+  "label": "China",
+  "metaTitle": "Vaga de frio na China — as cidades mais frias em direto",
+  "metaDesc": "Ranking do frio em direto para a China: onde o ar está mais frio quando o ar siberiano empurra para sul, de Heilongjiang ao Yangtzé, atualizado a cada hora.",
+  "leadCity": "A cidade mais fria da China neste momento é {city}, com {value} °C. Uma vaga de frio desce da Sibéria e atravessa o país inteiro em poucos dias: Harbin sente-a primeiro e com mais dureza, e a linha onde acaba por parar fica quase sempre perto do Yangtzé. {count} cidades, ordenadas por temperatura e atualizadas a cada hora.",
+  "leadEmpty": "A linha do aquecimento chinesa segue as montanhas Qinling e o rio Huai: a norte os edifícios têm aquecimento central, a sul não, e por isso a mesma vaga de frio vive-se de maneira tão diferente de cada lado. O ranking colocará Harbin, Shenyang, Pequim, Xangai e outras assim que houver leituras."
+ },
  "cold-snap-denmark": {
   "title": "Vaga de frio na Dinamarca — ranking em direto",
   "label": "Dinamarca",
@@ -326,6 +334,14 @@
   "metaDesc": "Ranking do período seco em direto nos Estados Unidos: onde há mais tempo sem chover neste momento, a partir do sudoeste, atualizado de hora a hora.",
   "leadCity": "O período seco mais longo nos EUA neste momento está em {city}, com {value} dias desde a última chuva. Do árido sudoeste às planícies do sul, este ranking em direto reúne as {count} cidades que estão há mais tempo sem chover, atualizado de hora a hora.",
   "leadEmpty": "Onde estão os EUA há mais tempo sem chuva — no sudoeste ou na Califórnia? Assim que chegarem os dados, este ranking em direto ordena Phoenix, Las Vegas, Los Angeles, El Paso e outras por dias sem chuva."
+ },
+ "dust-storm-china": {
+  "title": "Tempestades de areia na China — ranking em direto",
+  "label": "China",
+  "metaTitle": "Tempestades de areia na China — onde o pó está mais denso, em direto",
+  "metaDesc": "Ranking do pó do deserto em direto para a China: onde o ar leva mais areia quando os ventos de primavera levantam o Gobi, da Mongólia Interior a Pequim, atualizado a cada hora.",
+  "leadCity": "O pó mais denso da China está agora sobre {city}, com {value} µg/m³. A primavera é a época das tempestades de areia: uma frente fria a atravessar o Gobi e o Taklamakan levanta a superfície e leva-a para leste, e Pequim já acordou mais do que uma vez sob um céu cor de laranja em abril. {count} cidades ordenadas por concentração de pó do deserto.",
+  "leadEmpty": "Aqui ordena-se a areia em si, não a poluição em geral: o campo de pó do deserto do CAMS, para que uma tempestade de primavera vinda do Gobi apareça pelo que é em vez de se diluir no AQI. Os números seguem assim que sair a corrida do modelo."
  },
  "dust-storm-sudan": {
   "title": "Poeira do haboob no Sudão — Monitor em direto",
@@ -1287,6 +1303,14 @@
   "leadCity": "A chuva acumula-se sobre {city} mais depressa do que em qualquer outro ponto dos Camarões, com {value} mm previstos para as próximas duas horas. O ar de monção do golfo da Guiné descarrega na vertente virada ao mar do monte Camarões, enquanto as trovoadas seguem pelo planalto do Adamaua e pelo vale do Benué. Todas as {count} cidades aqui presentes são reordenadas de hora a hora.",
   "leadEmpty": "Onde chove com mais intensidade nos Camarões a esta hora? Mal a previsão imediata tenha números, esta página ordena Douala, Kribi, Bamenda, Iaundé e Ngaoundéré pelos milímetros que se seguem."
  },
+ "heavy-rain-china": {
+  "title": "Chuva forte na China — ranking em direto",
+  "label": "China",
+  "metaTitle": "Chuva forte na China — as cidades mais chuvosas em direto",
+  "metaDesc": "Ranking da chuva em direto para a China: onde as próximas duas horas trazem mais água, da bacia do Yangtzé sob a frente meiyu à costa sul, atualizado a cada hora.",
+  "leadCity": "A chuva mais forte da China cai agora sobre {city}, com {value} mm previstos em duas horas. A partir de junho a frente meiyu para em cima do Yangtzé: uma faixa de chuva capaz de ficar semanas sobre as mesmas províncias, e é por isso que as piores cheias do país são coisa de verão. {count} cidades, reordenadas a cada hora.",
+  "leadEmpty": "A frente das chuvas das ameixas estaciona todos os junhos ao longo do Yangtzé e quase não se mexe, enquanto o extremo sul já entrou na época dos tufões. Assim que chegar o nowcast, este ranking ordena Xangai, Wuhan, Chongqing, Cantão e as restantes por milímetros."
+ },
  "heavy-rain-colombia": {
   "title": "Chuva forte na Colômbia — Previsão imediata em direto",
   "label": "Colômbia",
@@ -1814,6 +1838,14 @@
   "metaDesc": "O vento na Bélgica como medição e não como previsão: a velocidade atual em cada cidade ordenada, da mais forte à mais calma, com atualização de hora a hora.",
   "leadCity": "Ordenadas por velocidade do vento, as {count} cidades belgas começam por {city}, com {value} km/h. As rajadas mais duras chegam com as depressões que descem o sul do mar do Norte; o vento entra depois pelo Escalda adentro, e o planalto nu das Altas Fagnes não tem nada que o quebre. A cada hora a lista é construída de novo.",
   "leadEmpty": "Este ranking espera pelas primeiras medições de vento. Quando elas chegarem, Ostende, Bruges, Gante e Bruxelas tomam os seus lugares por velocidade, com o litoral exposto do mar do Norte em geral à frente do interior abrigado."
+ },
+ "storm-china": {
+  "title": "Tufões e tempestades na China — ranking do vento em direto",
+  "label": "China",
+  "metaTitle": "Tufões e tempestades na China — as cidades mais ventosas em direto",
+  "metaDesc": "Ranking do vento em direto para a China: que cidades apanham o vento mais forte quando os tufões chegam a terra na costa sudeste, de Hainão ao delta do Yangtzé, atualizado a cada hora.",
+  "leadCity": "O vento mais forte da China sopra agora em {city}, a {value} km/h. Num ano médio a costa sudeste apanha sete ou oito tufões em terra, e a água quente que os alimenta corre desde Hainão até ao delta do Yangtzé. {count} cidades, ordenadas por velocidade do vento.",
+  "leadEmpty": "Cantão, Fujian e Zhejiang dão para o Pacífico aberto e levam quase tudo o que uma época manda; Hainão fica mais para fora. As leituras ordená-las-ão por velocidade do vento assim que chegarem."
  },
  "storm-cuba": {
   "title": "Tempestades em Cuba — Monitor do vento em direto",

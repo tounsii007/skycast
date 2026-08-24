@@ -183,6 +183,14 @@
   "leadCity": "Kaldasti staðurinn í Kanada núna er {city} með {value} °C. Frá vindbörðum sléttunum til norðurhéraðanna telur þessi beina röðun {count} köldustu borgir landsins, uppfærð á klukkustundar fresti.",
   "leadEmpty": "Hvar er kaldast í Kanada núna — á sléttunum eða í norðri? Þegar mælingar berast raðar þessi beina röðun Winnipeg, Edmonton, Regina, Yellowknife og fleirum eftir hitastigi."
  },
+ "cold-snap-china": {
+  "title": "Kuldabylgja í Kína — rauntímaröðun",
+  "label": "Kína",
+  "metaTitle": "Kuldabylgja í Kína — köldustu borgirnar í rauntíma",
+  "metaDesc": "Rauntímaröðun eftir kulda fyrir Kína: hvar loftið er kaldast þegar síberískt loft þrýstist suður, frá Heilongjiang að Jangtse, uppfært á klukkustundar fresti.",
+  "leadCity": "Kaldasta borg Kína núna er {city} með {value} °C. Kuldabylgja þrýstist niður frá Síberíu og fer þvert yfir landið á fáum dögum: Harbin finnur hana fyrst og harðast, og línan þar sem hún loks stöðvast liggur oftast einhvers staðar við Jangtse. {count} borgir, raðað eftir hita og uppfært á klukkustundar fresti.",
+  "leadEmpty": "Hitunarlína Kína fylgir Qinling-fjöllum og Huai-fljóti: norðan hennar eru byggingar með hitaveitu, sunnan hennar ekki, og þess vegna er sama kuldabylgjan upplifuð svo ólíkt sitt hvorum megin. Listinn raðar Harbin, Shenyang, Peking, Sjanghæ og fleirum um leið og mælingar berast."
+ },
  "cold-snap-denmark": {
   "title": "Kuldakast í Danmörku — rauntímaröðun",
   "label": "Danmörk",
@@ -318,6 +326,14 @@
   "metaDesc": "Bein þurrkaröðun fyrir Bandaríkin: hvar hefur verið lengst án rigningar, frá suðvestrinu og út frá því, uppfært á klukkustundar fresti.",
   "leadCity": "Lengsti þurrkakaflinn í Bandaríkjunum núna er við {city}, {value} daga frá síðustu rigningu. Frá þurru suðvestrinu til syðri sléttnanna telur þessi beina röðun {count} borgir sem lengst hafa verið án rigningar, uppfærð á klukkustundar fresti.",
   "leadEmpty": "Hvar hefur verið lengst án rigningar í Bandaríkjunum — í suðvestrinu eða Kaliforníu? Þegar mælingar berast raðar þessi beina röðun Phoenix, Las Vegas, Los Angeles, El Paso og fleirum eftir dögum frá rigningu."
+ },
+ "dust-storm-china": {
+  "title": "Sandstormar í Kína — rauntímaröðun",
+  "label": "Kína",
+  "metaTitle": "Sandstormar í Kína — hvar rykið er þéttast í rauntíma",
+  "metaDesc": "Rauntímaröðun eftir eyðimerkurryki fyrir Kína: hvar loftið ber mestan sand þegar vorvindar lyfta Gobi, frá Innri-Mongólíu til Peking, uppfært á klukkustundar fresti.",
+  "leadCity": "Þéttasta rykið í Kína liggur núna yfir {city}, við {value} µg/m³. Vorið er sandstormatíð: kuldaskil sem fara yfir Gobi og Taklamakan lyfta yfirborðinu og bera það austur, og Peking hefur oftar en einu sinni vaknað undir appelsínugulum himni í apríl. {count} borgir raðað eftir styrk eyðimerkurryks.",
+  "leadEmpty": "Hér er raðað eftir sandinum sjálfum, ekki almennri mengun — eyðimerkurryksviði CAMS, svo vorstormur frá Gobi birtist eins og hann er í stað þess að hverfa inn í AQI. Tölurnar fylgja um leið og keyrslan liggur fyrir."
  },
  "dust-storm-sudan": {
   "title": "Haboob-ryk í Súdan — bein vöktun",
@@ -1279,6 +1295,14 @@
   "leadCity": "Regnið hleðst hraðar upp yfir {city} en nokkurs staðar annars staðar í Kamerún, með {value} mm næstu tvær klukkustundirnar. Monsúnloft af Gíneuflóa hleður úrkomu upp að sjávarhlið Kamerúnfjalls, á meðan skúraklakkar rekja sig eftir Adamawa-hásléttunni og Benue-dalnum. Allar {count} borgir hér eru endurraðaðar á klukkustundar fresti.",
   "leadEmpty": "Hvar fellur regnið í Kamerún þyngst á þessari stundu? Um leið og skammtímaspáin skilar tölum raðar þessi síða Douala, Kribi, Bamenda, Yaoundé og Ngaoundéré eftir millimetrunum sem næst eiga að falla."
  },
+ "heavy-rain-china": {
+  "title": "Úrhelli í Kína — rauntímaröðun",
+  "label": "Kína",
+  "metaTitle": "Úrhelli í Kína — blautustu borgirnar í rauntíma",
+  "metaDesc": "Rauntímaröðun eftir úrkomu fyrir Kína: hvar næstu tvær klukkustundir gefa mesta rigningu, frá Jangtse-dalnum undir meiyu-skilunum að suðurströndinni, uppfært á klukkustundar fresti.",
+  "leadCity": "Mesta rigningin í Kína fellur núna yfir {city}, með {value} mm von á innan tveggja klukkustunda. Frá júní stöðvast meiyu-skilin yfir Jangtse: regnbelti sem getur legið vikum saman yfir sömu héruðunum, og þess vegna eru verstu flóð landsins sumarsaga. {count} borgir, endurraðað á klukkustundar fresti.",
+  "leadEmpty": "Plómuregnsskilin leggjast á hverju ári í júní meðfram Jangtse og hreyfast varla, á meðan syðsti hlutinn er þegar kominn í fellibyljatíð. Um leið og spáin berst raðar listinn Sjanghæ, Wuhan, Chongqing, Guangzhou og hinum eftir millimetrum."
+ },
  "heavy-rain-colombia": {
   "title": "Úrhelli í Kólumbíu — bein skammtímaspá",
   "label": "Kólumbía",
@@ -1790,6 +1814,14 @@
   "metaDesc": "Vindur í Belgíu sem mæling fremur en spá: núverandi hraði í hverri borg á listanum, raðað frá hvössustu til lygnustu, með uppfærslu á klukkustundar fresti.",
   "leadCity": "Raðað eftir vindhraða byrja {count} borgir Belgíu á {city} með {value} km/klst. Verstu hviðurnar fylgja lægðum sem renna suður um Norðursjó; vindurinn hleypur síðan inn til lands upp með Schelde og bert hálendi Hautes Fagnes hefur ekkert til að brjóta hann. Á klukkustundar fresti er listinn byggður upp á nýtt.",
   "leadEmpty": "Þessi röðun bíður fyrstu vindmælinga. Þegar þær berast taka Ostende, Brugge, Gent og Brussel sér sæti eftir vindhraða, og berskjölduð Norðursjávarströndin er að jafnaði framar en skjólsælt innlandið."
+ },
+ "storm-china": {
+  "title": "Fellibyljir og stormar í Kína — rauntímaröðun eftir vindi",
+  "label": "Kína",
+  "metaTitle": "Fellibyljir og stormar í Kína — vindasömustu borgirnar í rauntíma",
+  "metaDesc": "Rauntímaröðun eftir vindi fyrir Kína: hvaða borgir fá hvassasta vindinn þegar fellibyljir ganga á land á suðausturströndinni, frá Hainan að Jangtse-ósum, uppfært á klukkustundar fresti.",
+  "leadCity": "Hvassast er í Kína við {city}, {value} km/klst. Í meðalári ganga sjö eða átta fellibyljir á land á suðausturströndinni, og hlýi sjórinn sem nærir þá liggur frá Hainan alla leið upp að Jangtse-ósum. {count} borgir, raðað eftir vindhraða.",
+  "leadEmpty": "Guangdong, Fujian og Zhejiang snúa að opnu Kyrrahafi og taka mest af því sem hvert tímabil sendir; Hainan liggur lengst út í því. Mælingar raða þeim eftir vindhraða um leið og þær berast."
  },
  "storm-cuba": {
   "title": "Stormar á Kúbu — bein vindvöktun",

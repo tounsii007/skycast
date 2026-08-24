@@ -53,8 +53,12 @@ const DENSE = new Set(["ja", "zh", "ko"]);
 // present, the right length, not English, and carries its tokens. Units, brand names, place names
 // in Latin script and the {tokens} are legitimate, so the check exempts the ones we actually use
 // and flags a Latin run of two or more letters welded to a non-Latin word.
+//
+// The exemption list is for names and units that STAY Latin in every language — AQI, UV, PM, CAMS
+// (the Copernicus model the dust field comes from), the unit abbreviations. It is not a place to
+// silence a real finding: if a word belongs in the target script, translate it instead.
 const NON_LATIN_LANGS = new Set(["ru", "uk", "bg", "ja", "zh", "ko"]);
-const LATIN_OK = /(km\/h|km\/t|km|mm|cm|AQI|UV|PM|°C|°|https?|Weathervio|skybrud|Skybrud|\{city\}|\{value\}|\{valueKm\}|\{count\})/;
+const LATIN_OK = /(km\/h|km\/t|km|mm|cm|AQI|UV|PM|CAMS|°C|°|https?|Weathervio|skybrud|Skybrud|\{city\}|\{value\}|\{valueKm\}|\{count\})/;
 const SCRIPT_MIX = /[Ѐ-ӿ぀-ヿ一-鿿가-힯][A-Za-z]{2,}|[A-Za-z]{2,}[Ѐ-ӿ぀-ヿ一-鿿가-힯]/g;
 
 const source = JSON.parse(readFileSync(join(dir, "_source-en.json"), "utf8"));

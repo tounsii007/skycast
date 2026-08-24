@@ -183,6 +183,14 @@
   "leadCity": "Najhladneje je v Kanadi trenutno v mestu {city}, kjer je {value} °C. Od vetrovnih prerij do severnih ozemelj ta živa lestvica prikazuje {count} najhladnejših mest v državi in se posodablja vsako uro.",
   "leadEmpty": "Kje je v Kanadi trenutno najhladneje — v prerijah ali na skrajnem severu? Ko prispejo meritve, ta živa lestvica razvrsti Winnipeg, Edmonton, Regino, Yellowknife in druga mesta po temperaturi."
  },
+ "cold-snap-china": {
+  "title": "Val mraza na Kitajskem — lestvica v živo",
+  "label": "Kitajska",
+  "metaTitle": "Val mraza na Kitajskem — najhladnejša mesta v živo",
+  "metaDesc": "Lestvica mraza v živo za Kitajsko: kje je zrak najhladnejši, ko sibirski zrak pritiska proti jugu, od Heilongjianga do Jangceja, osveženo vsako uro.",
+  "leadCity": "Najhladnejše mesto Kitajske je trenutno {city} z {value} °C. Val mraza se spusti iz Sibirije in prečka vso državo v nekaj dneh: Harbin ga občuti prvi in najhuje, črta, kjer se naposled ustavi, pa pade običajno nekam k Jangceju. {count} mest, razvrščenih po temperaturi in osveženih vsako uro.",
+  "leadEmpty": "Kitajska ogrevalna črta sledi gorovju Qinling in reki Huai: severno od nje imajo stavbe daljinsko ogrevanje, južno ne, in zato se isti val mraza na obeh straneh živi tako različno. Lestvica bo umestila Harbin, Shenyang, Peking, Šanghaj in druge takoj, ko pridejo izmerjene vrednosti."
+ },
  "cold-snap-denmark": {
   "title": "Ohladitev na Danskem — lestvica v živo",
   "label": "Danska",
@@ -326,6 +334,14 @@
   "metaDesc": "Lestvica sušnega obdobja za ZDA v živo: kje je najdlje brez dežja, od Jugozahoda navzven, posodobljeno vsako uro.",
   "leadCity": "Najdaljše sušno obdobje je v ZDA ta hip v kraju {city}, {value} dni od zadnjega dežja. Od sušnega Jugozahoda do južnih planjav ta lestvica v živo našteje {count} mest, ki so najdlje brez dežja, in se posodablja vsako uro.",
   "leadEmpty": "Kje so ZDA najdlje brez dežja — na Jugozahodu ali v Kaliforniji? Ko prispejo meritve, ta lestvica v živo razvrsti Phoenix, Las Vegas, Los Angeles, El Paso in druga mesta po številu dni brez dežja."
+ },
+ "dust-storm-china": {
+  "title": "Peščeni viharji na Kitajskem — lestvica v živo",
+  "label": "Kitajska",
+  "metaTitle": "Peščeni viharji na Kitajskem — kje je prah najgostejši, v živo",
+  "metaDesc": "Lestvica puščavskega prahu v živo za Kitajsko: kje zrak nosi največ peska, ko spomladanski vetrovi dvigajo Gobi, od Notranje Mongolije do Pekinga, osveženo vsako uro.",
+  "leadCity": "Najgostejši prah na Kitajskem visi zdaj nad {city}, pri {value} µg/m³. Pomlad je sezona peščenih viharjev: hladna fronta čez Gobi in Taklamakan dvigne površje in ga odnese na vzhod, Peking pa se je aprila že večkrat zbudil pod oranžnim nebom. {count} mest po koncentraciji puščavskega prahu.",
+  "leadEmpty": "Tu se razvršča pesek sam, ne onesnaženje na splošno — polje puščavskega prahu CAMS, da se spomladanski vihar z Gobija pokaže kot to, kar je, namesto da se raztopi v AQI. Številke pridejo skupaj z zagonom modela."
  },
  "dust-storm-sudan": {
   "title": "Prah habubov v Sudanu — sledilnik v živo",
@@ -1287,6 +1303,14 @@
   "leadCity": "Dež se nad mestom {city} kopiči hitreje kot kjer koli drugje v Kamerunu, saj je v naslednjih dveh urah pričakovanih {value} mm. Monsunski zrak iz Gvinejskega zaliva nabija dež ob morsko stran gore Kamerun, nevihte pa potujejo po planoti Adamava in dolini Benue. Vseh {count} mest tukaj se preuredi vsako uro.",
   "leadEmpty": "Kam v Kamerunu pada ta hip največ dežja? Takoj ko bo napoved imela številke, bo ta stran razvrstila mesta Douala, Kribi, Bamenda, Yaoundé in Ngaoundéré po milimetrih, ki jih je pričakovati."
  },
+ "heavy-rain-china": {
+  "title": "Močan dež na Kitajskem — lestvica v živo",
+  "label": "Kitajska",
+  "metaTitle": "Močan dež na Kitajskem — najbolj mokra mesta v živo",
+  "metaDesc": "Lestvica padavin v živo za Kitajsko: kje bosta naslednji dve uri dali največ dežja, od porečja Jangceja pod fronto meiju do južne obale, osveženo vsako uro.",
+  "leadCity": "Najmočneje na Kitajskem trenutno dežuje nad {city}, z {value} mm v dveh urah. Od junija se fronta meiju ustavi nad Jangcejem: pas dežja, ki zna tedne ležati nad istimi provincami, in zato so najhujše poplave v državi poletna zgodba. {count} mest, prerazvrščenih vsako uro.",
+  "leadEmpty": "Fronta slivovega dežja se vsak junij ustavi ob Jangceju in se komaj premakne, medtem ko je skrajni jug že v sezoni tajfunov. Takoj ko pride kratkoročna napoved, bo lestvica razvrstila Šanghaj, Wuhan, Chongqing, Guangzhou in druge po milimetrih."
+ },
  "heavy-rain-colombia": {
   "title": "Močan dež v Kolumbiji — napoved v živo",
   "label": "Kolumbija",
@@ -1814,6 +1838,14 @@
   "metaDesc": "Veter v Belgiji kot meritev in ne kot napoved: trenutna hitrost v vsakem uvrščenem mestu, od najmočnejšega do najmirnejšega, z osvežitvijo vsako uro.",
   "leadCity": "Po hitrosti vetra razvrščenih {count} belgijskih mest se začne s krajem {city} in {value} km/h. Najhujši sunki pridejo z depresijami, ki drsijo po južnem Severnem morju; veter nato po Šeldi zavije v notranjost, gola planota Hautes Fagnes pa mu ne postavi ničesar nasproti. Seznam se vsako uro sestavi na novo.",
   "leadEmpty": "Ta lestvica čaka na prve meritve vetra. Ko prispejo, bodo Oostende, Brugge, Gent in Bruselj zasedli svoja mesta po hitrosti vetra, izpostavljena obala Severnega morja pa je običajno pred zavetrno notranjostjo."
+ },
+ "storm-china": {
+  "title": "Tajfuni in neurja na Kitajskem — lestvica vetra v živo",
+  "label": "Kitajska",
+  "metaTitle": "Tajfuni in neurja na Kitajskem — najbolj vetrovna mesta v živo",
+  "metaDesc": "Lestvica vetra v živo za Kitajsko: katera mesta dobijo najmočnejši veter, ko tajfuni pridejo na kopno na jugovzhodni obali, od Hainana do delte Jangceja, osveženo vsako uro.",
+  "leadCity": "Najmočneje na Kitajskem trenutno piha v {city} — {value} km/h. V povprečnem letu na jugovzhodno obalo pride sedem ali osem tajfunov, topla voda, ki jih hrani, pa se razteza od Hainana vse do delte Jangceja. {count} mest, razvrščenih po hitrosti vetra.",
+  "leadEmpty": "Guangdong, Fujian in Zhejiang gledajo v odprti Tihi ocean in prevzamejo večino tega, kar pošlje sezona; Hainan stoji najdlje v njem. Izmerjene vrednosti jih bodo razvrstile po hitrosti vetra takoj, ko pridejo."
  },
  "storm-cuba": {
   "title": "Nevihte na Kubi — sledilnik vetra v živo",

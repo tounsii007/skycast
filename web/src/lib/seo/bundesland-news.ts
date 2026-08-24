@@ -7694,6 +7694,102 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ China — whole-country RAIN ranking (country "CN", kind rain, en) ══
+  {
+    slug: "heavy-rain-china", kind: "rain", country: "CN", wholeCountry: true, regionSlug: "china", regionEn: "China", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heavy Rain in China — Live Ranking",
+        label: "China",
+        metaTitle: "Heavy rain in China — the wettest cities live",
+        metaDesc: "Live rain ranking for China: where the next two hours bring the most rain, from the Yangtze basin under the meiyu front to the southern coast, updated hourly.",
+        lead: (d) => d.city
+          ? `The heaviest rain in China right now is over ${d.city}, with ${round(d.value!)} mm due inside two hours. From June the meiyu front stalls across the Yangtze — a band of rain that can sit over the same provinces for weeks, which is why the country's worst floods are a summer story. ${d.count} cities, re-sorted every hour.`
+          : "The plum-rain front parks itself along the Yangtze each June and barely moves, while the far south is already into typhoon season. Once the nowcast lands, this ranking sorts Shanghai, Wuhan, Chongqing, Guangzhou and the rest by millimetres.",
+      },
+      zh: {
+        title: "中国强降雨——实时排行",
+        label: "中国",
+        metaTitle: "中国强降雨——雨量最大的城市实时排行",
+        metaDesc: "中国实时降雨排行：未来两小时哪里雨最大，从梅雨锋下的长江流域到南方沿海，每小时更新。",
+        lead: (d) => d.city
+          ? `此刻中国雨势最强的是${d.city}，未来两小时预计 ${round(d.value!)} mm。入梅之后，梅雨锋常常横亘长江一线滞留不动——同一片省份可以连下数周，这也是全国最严重的洪涝多发生在夏天的原因。${d.count} 座城市，每小时重新排序。`
+          : "每年六月梅雨锋在长江沿线停住几乎不挪窝，而华南早已进入台风季。短时预报一到，这份排行就把上海、武汉、重庆、广州等按毫米排开。",
+      },
+    },
+  },
+  // ══ China — whole-country WIND ranking (country "CN", kind storm, en) ══
+  {
+    slug: "storm-china", kind: "storm", country: "CN", wholeCountry: true, regionSlug: "china", regionEn: "China", inSitemap: true,
+    copy: {
+      en: {
+        title: "Typhoons and Storms in China — Live Wind Ranking",
+        label: "China",
+        metaTitle: "Typhoons and storms in China — the windiest cities live",
+        metaDesc: "Live wind ranking for China: which cities are taking the strongest wind as typhoons come ashore on the southeast coast, from Hainan to the Yangtze delta, updated hourly.",
+        lead: (d) => d.city
+          ? `China's strongest wind right now is at ${d.city}, ${round(d.value!)} km/h. The southeast coast takes seven or eight landfalling typhoons in an average year, and the warm water that feeds them runs the whole way from Hainan up to the Yangtze delta. ${d.count} cities, sorted by wind speed.`
+          : "Guangdong, Fujian and Zhejiang face the open Pacific and take most of what a season sends; Hainan sits furthest out in it. Readings will rank them by wind speed as soon as they arrive.",
+      },
+      zh: {
+        title: "中国台风与大风——实时风速排行",
+        label: "中国",
+        metaTitle: "中国台风与大风——风力最强的城市实时排行",
+        metaDesc: "中国实时风速排行：台风在东南沿海登陆时哪里风最猛，从海南到长江三角洲，每小时更新。",
+        lead: (d) => d.city
+          ? `中国此刻风最猛的是${d.city}，${round(d.value!)} km/h。常年有七八个台风在东南沿海登陆，而给它们供能的暖水一路从海南延伸到长江三角洲。${d.count} 座城市按风速排序。`
+          : "广东、福建、浙江正对开阔的太平洋，一个台风季的大部分都由它们承受，海南则挺在最外面。实测值一到，就按风速把它们排开。",
+      },
+    },
+  },
+  // ══ China — whole-country COLD ranking (country "CN", kind cold, en) ══
+  {
+    slug: "cold-snap-china", kind: "cold", country: "CN", wholeCountry: true, regionSlug: "china", regionEn: "China", inSitemap: true,
+    copy: {
+      en: {
+        title: "Cold Wave in China — Live Ranking",
+        label: "China",
+        metaTitle: "Cold wave in China — the coldest cities live",
+        metaDesc: "Live cold ranking for China: where the air is coldest as Siberian air pushes south, from Heilongjiang to the Yangtze, updated hourly.",
+        lead: (d) => d.city
+          ? `The coldest city in China right now is ${d.city} at ${round(d.value!)} °C. A cold wave pushes down out of Siberia and crosses the whole country in a few days: Harbin feels it first and hardest, and the line where it finally stalls is usually somewhere near the Yangtze. ${d.count} cities, sorted by temperature and updated hourly.`
+          : "China's heating line follows the Qinling mountains and the Huai river — north of it buildings have central heating, south of it they do not, which is why the same cold wave is lived so differently on either side. The ranking will place Harbin, Shenyang, Beijing, Shanghai and more once readings arrive.",
+      },
+      zh: {
+        title: "中国寒潮——实时排行",
+        label: "中国",
+        metaTitle: "中国寒潮——最冷的城市实时排行",
+        metaDesc: "中国实时低温排行：西伯利亚冷空气南下时哪里最冷，从黑龙江到长江，每小时更新。",
+        lead: (d) => d.city
+          ? `中国此刻最冷的城市是${d.city}，${round(d.value!)} °C。一股寒潮从西伯利亚压下来，几天之内就能纵贯全国：哈尔滨最先也最重地挨上，而它最终停住的那条线，通常落在长江附近。${d.count} 座城市按气温排序，每小时更新。`
+          : "中国的供暖线沿着秦岭和淮河：以北的楼房有集中供暖，以南没有——同一股寒潮跨过这条线，两边过的日子完全不一样。实测值一到，排行就会安排哈尔滨、沈阳、北京、上海等的位置。",
+      },
+    },
+  },
+  // ══ China — whole-country DUST ranking (country "CN", kind dust, en) ══
+  {
+    slug: "dust-storm-china", kind: "dust", country: "CN", wholeCountry: true, regionSlug: "china", regionEn: "China", inSitemap: true,
+    copy: {
+      en: {
+        title: "Sandstorms in China — Live Ranking",
+        label: "China",
+        metaTitle: "Sandstorms in China — where the dust is thickest live",
+        metaDesc: "Live desert-dust ranking for China: where the air carries the most sand as spring winds lift the Gobi, from Inner Mongolia to Beijing, updated hourly.",
+        lead: (d) => d.city
+          ? `The thickest dust in China right now is over ${d.city}, at ${round(d.value!)} µg/m³. Spring is sandstorm season: a cold front crossing the Gobi and the Taklamakan lifts the surface and carries it east, and Beijing has woken under an orange sky more than once in April. ${d.count} cities ranked by desert-dust concentration.`
+          : "This ranks the sand itself rather than general pollution — the CAMS desert-dust field, so a spring storm off the Gobi shows up as what it is instead of being folded into the AQI. Figures follow as soon as the model run lands.",
+      },
+      zh: {
+        title: "中国沙尘暴——实时排行",
+        label: "中国",
+        metaTitle: "中国沙尘暴——沙尘最浓的城市实时排行",
+        metaDesc: "中国实时沙尘排行：春季大风扬起戈壁沙源时哪里空气里的沙最多，从内蒙古到北京，每小时更新。",
+        lead: (d) => d.city
+          ? `中国此刻沙尘最浓的是${d.city}，${round(d.value!)} µg/m³。春天是沙尘暴的季节：冷锋扫过戈壁和塔克拉玛干，把地表的沙扬起来一路东送，北京不止一次在四月的橙色天空下醒来。${d.count} 座城市按沙尘浓度排序。`
+          : "这里排的是沙本身，不是笼统的污染——用的是 CAMS 的沙尘场，所以一场戈壁来的春季沙暴会以它本来的样子出现，而不是被并进 AQI 里。模式一跑完，数字就跟上。",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────

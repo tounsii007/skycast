@@ -183,6 +183,14 @@
   "leadCity": "Cel mai rece loc din Canada în acest moment este {city}, cu {value} °C. De la preriile biciuite de vânt până la teritoriile nordice, acest clasament live enumeră cele mai reci {count} orașe ale țării, actualizate din oră în oră.",
   "leadEmpty": "Unde este cel mai frig în Canada acum — în prerii sau în nordul îndepărtat? De îndată ce sosesc datele, acest clasament live ordonează după temperatură orașe precum Winnipeg, Edmonton, Regina, Yellowknife și altele."
  },
+ "cold-snap-china": {
+  "title": "Val de frig în China — clasament în timp real",
+  "label": "China",
+  "metaTitle": "Val de frig în China — cele mai reci orașe în timp real",
+  "metaDesc": "Clasament al frigului în timp real pentru China: unde aerul este cel mai rece când aerul siberian împinge spre sud, din Heilongjiang până la Yangtze, actualizat din oră în oră.",
+  "leadCity": "Cel mai rece oraș din China în acest moment este {city}, cu {value} °C. Un val de frig coboară din Siberia și traversează toată țara în câteva zile: Harbinul îl simte primul și cel mai dur, iar linia unde se oprește în cele din urmă cade de obicei pe undeva pe lângă Yangtze. {count} orașe, ordonate după temperatură și actualizate din oră în oră.",
+  "leadEmpty": "Linia încălzirii din China urmează munții Qinling și râul Huai: la nord clădirile au încălzire centralizată, la sud nu, și de aceea același val de frig se trăiește atât de diferit de o parte și de alta. Clasamentul va așeza Harbin, Shenyang, Beijing, Shanghai și altele imediat ce sosesc măsurătorile."
+ },
  "cold-snap-denmark": {
   "title": "Val de frig în Danemarca — clasament în timp real",
   "label": "Danemarca",
@@ -326,6 +334,14 @@
   "metaDesc": "Clasament în timp real al perioadelor secetoase pentru Statele Unite: unde a trecut cel mai mult timp fără ploaie, dinspre sud-vest spre exterior, actualizat din oră în oră.",
   "leadCity": "Cea mai lungă perioadă secetoasă din Statele Unite chiar acum este la {city}, {value} zile de la ultima ploaie. Din sud-vestul arid până în Marile Câmpii sudice, acest clasament în timp real listează cele {count} orașe care au petrecut cel mai mult timp fără ploaie, actualizat din oră în oră.",
   "leadEmpty": "Unde a trecut cel mai mult timp fără ploaie în Statele Unite — sud-vestul sau California? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Phoenix, Las Vegas, Los Angeles, El Paso și altele după zilele de la ultima ploaie."
+ },
+ "dust-storm-china": {
+  "title": "Furtuni de nisip în China — clasament în timp real",
+  "label": "China",
+  "metaTitle": "Furtuni de nisip în China — unde praful e cel mai dens, în timp real",
+  "metaDesc": "Clasament al prafului deșertic în timp real pentru China: unde aerul poartă cel mai mult nisip când vânturile de primăvară ridică Gobi, din Mongolia Interioară până la Beijing, actualizat din oră în oră.",
+  "leadCity": "Cel mai dens praf din China stă acum deasupra {city}, la {value} µg/m³. Primăvara e sezonul furtunilor de nisip: un front rece care traversează Gobi și Taklamakan ridică suprafața și o duce spre est, iar Beijingul s-a trezit de mai multe ori sub un cer portocaliu în aprilie. {count} orașe ordonate după concentrația de praf deșertic.",
+  "leadEmpty": "Aici se ordonează nisipul în sine, nu poluarea în general — câmpul de praf deșertic CAMS, ca o furtună de primăvară venită din Gobi să apară drept ceea ce este, în loc să fie topită în AQI. Cifrele urmează imediat ce iese rularea modelului."
  },
  "dust-storm-sudan": {
   "title": "Praful de haboob în Sudan — monitor live",
@@ -1287,6 +1303,14 @@
   "leadCity": "Ploaia se adună peste {city} mai repede decât oriunde altundeva în Camerun, cu {value} mm așteptați în următoarele două ore. Aerul musonic dinspre Golful Guineei îngrămădește ploaia pe flancul dinspre mare al Muntelui Camerun, în timp ce furtunile urmează Podișul Adamawa și valea Benue. Toate cele {count} orașe de aici sunt reclasate din oră în oră.",
   "leadEmpty": "Unde plouă cel mai tare în Camerun la această oră? În clipa în care prognoza imediată are cifre, această pagină va clasa Douala, Kribi, Bamenda, Yaoundé și Ngaoundéré după milimetrii care urmează."
  },
+ "heavy-rain-china": {
+  "title": "Ploi torențiale în China — clasament în timp real",
+  "label": "China",
+  "metaTitle": "Ploi torențiale în China — cele mai ude orașe în timp real",
+  "metaDesc": "Clasament al ploii în timp real pentru China: unde următoarele două ore aduc cea mai multă apă, din bazinul Yangtze de sub frontul meiyu până pe coasta sudică, actualizat din oră în oră.",
+  "leadCity": "Cea mai puternică ploaie din China cade acum peste {city}, cu {value} mm așteptați în două ore. Din iunie frontul meiyu se oprește deasupra Yangtze-ului: o fâșie de ploaie care poate sta săptămâni peste aceleași provincii, și de aceea cele mai grele inundații ale țării sunt o poveste de vară. {count} orașe, reordonate din oră în oră.",
+  "leadEmpty": "Frontul ploilor prunelor parchează în fiecare iunie de-a lungul Yangtze-ului și aproape nu se clintește, în timp ce sudul îndepărtat e deja în sezonul taifunurilor. Imediat ce sosește prognoza pe termen scurt, clasamentul ordonează Shanghai, Wuhan, Chongqing, Guangzhou și restul după milimetri."
+ },
  "heavy-rain-colombia": {
   "title": "Ploi abundente în Columbia — prognoză imediată live",
   "label": "Columbia",
@@ -1814,6 +1838,14 @@
   "metaDesc": "Vântul din Belgia ca măsurătoare, nu ca prognoză: viteza actuală din fiecare oraș clasat, de la cel mai puternic la cel mai liniștit, cu împrospătare orară.",
   "leadCity": "Ordonate după viteza vântului, cele {count} orașe ale Belgiei încep cu {city}, la {value} km/h. Cele mai dure rafale sosesc cu depresiunile care coboară peste sudul Mării Nordului; vântul urcă apoi spre interior pe valea Escautului, iar platoul golaș Hautes Fagnes nu are cu ce să-l frâneze. În fiecare oră lista se construiește din nou.",
   "leadEmpty": "Acest clasament așteaptă primele măsurători de vânt. Odată sosite, Ostende, Bruges, Gent și Bruxelles își ocupă locurile după viteză, iar coasta expusă a Mării Nordului trece de obicei înaintea interiorului adăpostit."
+ },
+ "storm-china": {
+  "title": "Taifunuri și furtuni în China — clasament al vântului în timp real",
+  "label": "China",
+  "metaTitle": "Taifunuri și furtuni în China — cele mai vântoase orașe în timp real",
+  "metaDesc": "Clasament al vântului în timp real pentru China: ce orașe primesc cel mai puternic vânt când taifunurile ating uscatul pe coasta de sud-est, din Hainan până în delta Yangtze, actualizat din oră în oră.",
+  "leadCity": "Cel mai puternic vânt din China bate acum la {city}, cu {value} km/h. Într-un an obișnuit, coasta de sud-est primește șapte sau opt taifunuri care ating uscatul, iar apa caldă care le hrănește merge de la Hainan până în delta Yangtze. {count} orașe, ordonate după viteza vântului.",
+  "leadEmpty": "Guangdong, Fujian și Zhejiang dau spre Pacificul deschis și încasează mai tot ce trimite un sezon; Hainan stă cel mai în afară. Măsurătorile le vor ordona după viteza vântului de îndată ce sosesc."
  },
  "storm-cuba": {
   "title": "Furtuni în Cuba — monitor live al vântului",
