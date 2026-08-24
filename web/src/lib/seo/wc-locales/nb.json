@@ -207,6 +207,14 @@
   "leadCity": "Det kaldeste stedet i Finland akkurat nå er {city} med {value} °C. Fra fjellene i Lappland og ned til sørkysten viser denne sanntidsrangeringen landets {count} kaldeste tettsteder, oppdatert hver time.",
   "leadEmpty": "Hvor er det kaldest i Finland akkurat nå — i Lappland eller i innlandet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Sodankylä, Kuusamo, Rovaniemi, Helsinki med flere etter temperatur."
  },
+ "cold-snap-iceland": {
+  "title": "Kuldebølge på Island — sanntidsrangering",
+  "label": "Island",
+  "metaTitle": "Kuldebølge på Island — de kaldeste stedene live",
+  "metaDesc": "Sanntids kulderangering for Island: hvor lufta er kaldest akkurat nå, fra det ubebodde innlandet til kysten som en havstrøm holder mild, oppdatert hver time.",
+  "leadCity": "Den kaldeste lufta på Island ligger nå over {city}, {value} °C. Island når 66° nord og burde vært langt kaldere enn det er — Irmingerstrømmen holder kysten urimelig mild, så den egentlige kulda bor inne i landet, borte fra vannet. {count} steder etter temperatur.",
+  "leadEmpty": "Januargjennomsnittet i Reykjavík er mildere enn i Warszawa, en by tolv breddegrader lenger sør — det er havets verk. Borte fra kysten ser regnestykket helt annerledes ut, og rangeringen viser hvor mye så snart målingene er inne."
+ },
  "cold-snap-kazakhstan": {
   "title": "Kuldebølge i Kasakhstan — sanntidstemperaturer",
   "label": "Kasakhstan",
@@ -1327,6 +1335,14 @@
   "leadCity": "Det kraftigste varselet i Honduras dekker {city}, der {value} mm ventes innen to timer. Regnet holder seg på karibiensida — Sula-sletta som Mitch la under vann i 1998, og Aguándalen bak den — der vinterens nortes holder det gående lenge etter at orkansesongen er over i november. {count} byer, som bytter plass fra time til time.",
   "leadEmpty": "Roatán og Islas de la Bahía fanger den samme karibiske fukten som fastlandskysten, mens Tegucigalpa ligger høyt i et fjellbasseng. De første tallene rangerer San Pedro Sula, La Ceiba, El Progreso, Choluteca og hovedstaden etter nedbør."
  },
+ "heavy-rain-iceland": {
+  "title": "Kraftig regn på Island — sanntidsrangering",
+  "label": "Island",
+  "metaTitle": "Kraftig regn på Island — de våteste stedene live",
+  "metaDesc": "Sanntids regnrangering for Island: hvor de neste to timene gir mest regn, fra sørkysten under isbreene til det tørrere nord, oppdatert hver time.",
+  "leadCity": "Akkurat nå regner det kraftigst ved {city} på Island — {value} mm innen to timer. Sørkysten fanger nesten alt: atlanterhavsluft går rett inn i Mýrdalsjökull og Vatnajökull og mister vannet sitt på vei opp, noe som lar nord ligge igjen i regnskyggen bak. {count} steder, oppdatert hver time.",
+  "leadEmpty": "Vík í Mýrdal får godt over 2 000 mm i året, mens Akureyri et par hundre kilometer lenger nord bak isbreene får en brøkdel. Så snart nowcastet er inne, viser rangeringen dagens fordeling."
+ },
  "heavy-rain-india": {
   "title": "Kraftig regn i India — sanntidssporing",
   "label": "India",
@@ -1678,6 +1694,14 @@
   "metaDesc": "Sanntids snørangering for Finland: hvor det faller mest nysnø akkurat nå, fra Lappland og sørover, oppdatert hver time.",
   "leadCity": "Mest nysnø i Finland akkurat nå faller i {city}, med {value} cm ventet den kommende uka. Fra fjellene i Lappland og sørover viser denne sanntidsrangeringen landets {count} snørikeste tettsteder, oppdatert hver time.",
   "leadEmpty": "Hvor får Finland mest snø akkurat nå — i Lappland eller i sør? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Levi, Kuusamo, Rovaniemi, Kajaani med flere etter nysnø."
+ },
+ "snow-iceland": {
+  "title": "Snø på Island — sanntidsrangering",
+  "label": "Island",
+  "metaTitle": "Snø på Island — de mest snørike stedene live",
+  "metaDesc": "Sanntids snørangering for Island: hvor det faller mest nysnø, fra halvøya Tröllaskagi i nord til fjellovergangene, oppdatert hver time.",
+  "leadCity": "Islands kraftigste snøfall ligger ved {city} — {value} cm i uka som kommer. Nord får mesteparten: fjordene på Tröllaskagi holder på snøen inn i sommeren, mens Reykjavík på den milde sørvestkysten tilbringer vinteren mellom regn og sørpe. {count} steder etter snøfall.",
+  "leadEmpty": "På Island er spørsmålet sjelden hvor dyp snøen er, men hvilken vei den stenger — Öxnadalsheiði og overgangene i nord stenger ved et snøfall hovedstaden knapt ville merke. Så snart summene er inne, rangeres stedene."
  },
  "snow-japan": {
   "title": "Nysnø i Japan — sanntidsrangering",
@@ -2046,6 +2070,14 @@
   "metaDesc": "Sanntids rangering av vindavkjøling i Finland: hvor det føles kaldest akkurat nå når vinden regnes med, fra Lappland og sørover, oppdatert hver time.",
   "leadCity": "Det føles kaldest i Finland akkurat nå ved {city}, en vindavkjøling på {value} °C. Med vinden regnet med fra Lappland og sørover lister denne sanntidsrangeringen de {count} stedene som føles kaldest, oppdatert hver time.",
   "leadEmpty": "Hvor føles det kaldest i Finland nå — Lappland eller innlandet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Sodankylä, Kuusamo, Rovaniemi, Kajaani og flere etter vindavkjøling."
+ },
+ "wind-chill-iceland": {
+  "title": "Vindavkjøling på Island — sanntidsrangering",
+  "label": "Island",
+  "metaTitle": "Vindavkjøling på Island — de kaldeste følte temperaturene live",
+  "metaDesc": "Sanntidsrangering av vindavkjøling for Island: hvor det kjennes kaldest når vinden er regnet med — tallet som betyr mer her enn gradestokken, oppdatert hver time.",
+  "leadCity": "{city} har akkurat nå Islands hardeste vindavkjøling: {value} °C. Temperaturen alene sier svært lite på denne øya — milde 2 °C med full storm bak seg trekker varmen ut fortere enn vindstille −10 °C i le. {count} steder, rangert etter hvordan det faktisk kjennes.",
+  "leadEmpty": "Islandske varsler begynner med vinden av en grunn: gradestokken går sjelden særlig lavt, og vinden gjør nesten alltid skaden. Denne rangeringen legger de to sammen, så snart begge målingene er inne."
  },
  "wind-chill-russia": {
   "title": "Vindavkjøling i Russland — sanntidsrangering",

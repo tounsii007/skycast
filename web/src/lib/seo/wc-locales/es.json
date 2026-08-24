@@ -207,6 +207,14 @@
   "leadCity": "El lugar más frío de Finlandia en este momento es {city}, con {value} °C. Desde las colinas de Laponia hasta la costa sur, este ranking en directo recoge las {count} localidades más frías del país, con actualización horaria.",
   "leadEmpty": "¿Dónde hace más frío en Finlandia ahora mismo, en Laponia o en el interior? En cuanto lleguen los datos, este ranking en directo ordenará por temperatura a Sodankylä, Kuusamo, Rovaniemi, Helsinki y muchas más."
  },
+ "cold-snap-iceland": {
+  "title": "Ola de frío en Islandia — clasificación en directo",
+  "label": "Islandia",
+  "metaTitle": "Ola de frío en Islandia — los puntos más fríos en directo",
+  "metaDesc": "Clasificación de frío en directo para Islandia: dónde está el aire más frío ahora mismo, del interior deshabitado a la costa que templa una corriente marina, actualizada cada hora.",
+  "leadCity": "El aire más frío de Islandia está ahora sobre {city}, {value} °C. Islandia llega a los 66° norte y debería ser mucho más fría de lo que es: la corriente de Irminger mantiene la costa irracionalmente templada, así que el frío de verdad vive tierra adentro, lejos del agua. {count} puntos por temperatura.",
+  "leadEmpty": "La media de enero de Reikiavik es más suave que la de Varsovia, una ciudad doce grados de latitud más al sur: obra del océano. Lejos de la costa la cuenta cambia por completo, y la clasificación mostrará cuánto en cuanto lleguen las lecturas."
+ },
  "cold-snap-kazakhstan": {
   "title": "Ola de frío en Kazajistán — Temperaturas en directo",
   "label": "Kazajistán",
@@ -1335,6 +1343,14 @@
   "leadCity": "El mayor acumulado previsto en Honduras corresponde a {city}, donde se esperan {value} mm en menos de dos horas. La lluvia se queda en la vertiente caribeña —el valle de Sula que inundó el Mitch en 1998 y el valle del Aguán, detrás—, donde los nortes del invierno la mantienen mucho después de que noviembre cierre la temporada de huracanes. {count} ciudades que cambian de puesto de hora en hora.",
   "leadEmpty": "Roatán y las Islas de la Bahía reciben la misma humedad caribeña que la costa continental, mientras Tegucigalpa se sitúa en alto, en una cuenca de montaña. Las primeras cifras ordenarán San Pedro Sula, La Ceiba, El Progreso, Choluteca y la capital por precipitación."
  },
+ "heavy-rain-iceland": {
+  "title": "Lluvias intensas en Islandia — clasificación en directo",
+  "label": "Islandia",
+  "metaTitle": "Lluvias intensas en Islandia — los puntos más lluviosos en directo",
+  "metaDesc": "Clasificación de lluvia en directo para Islandia: dónde caerá más agua en las próximas dos horas, de la costa sur bajo los casquetes al norte más seco, actualizada cada hora.",
+  "leadCity": "Ahora mismo llueve con más fuerza en {city}, en Islandia: {value} mm en dos horas. La costa sur se queda casi con todo: el aire atlántico va directo contra el Mýrdalsjökull y el Vatnajökull y suelta su agua al remontarlos, lo que deja el norte en la sombra de lluvia de detrás. {count} puntos, actualizados cada hora.",
+  "leadEmpty": "Vík í Mýrdal recoge bastante más de 2.000 mm al año, mientras que Akureyri, unos cientos de kilómetros al norte y detrás de los casquetes, se lleva una fracción. En cuanto llegue el nowcast, la clasificación mostrará el reparto de hoy."
+ },
  "heavy-rain-india": {
   "title": "Lluvias intensas en la India — Seguimiento en directo",
   "label": "India",
@@ -1694,6 +1710,14 @@
   "metaDesc": "Ranking de nieve en directo para Finlandia: dónde cae más nieve fresca ahora mismo, desde Laponia hacia el sur, actualizado cada hora.",
   "leadCity": "La mayor cantidad de nieve fresca de Finlandia en este momento se registra en {city}, con {value} cm previstos para la próxima semana. Desde las colinas de Laponia hacia el sur, este ranking en directo recoge las {count} localidades más nevadas del país, con actualización horaria.",
   "leadEmpty": "¿Dónde nieva más en Finlandia ahora mismo, en Laponia o en el sur? En cuanto lleguen los datos, este ranking en directo ordenará por nieve fresca a Levi, Kuusamo, Rovaniemi, Kajaani y muchas más."
+ },
+ "snow-iceland": {
+  "title": "Nieve en Islandia — clasificación en directo",
+  "label": "Islandia",
+  "metaTitle": "Nieve en Islandia — los puntos con más nieve en directo",
+  "metaDesc": "Clasificación de nieve en directo para Islandia: dónde cae más nieve fresca, de la península de Tröllaskagi en el norte a los puertos de montaña, actualizada cada hora.",
+  "leadCity": "La nevada más fuerte de Islandia está en {city}: {value} cm en la semana que viene. El norte se lleva casi todo: los fiordos del Tröllaskagi conservan la nieve hasta el verano, mientras Reikiavik, en la suave costa suroeste, pasa el invierno entre lluvia y aguanieve. {count} puntos por nevada.",
+  "leadEmpty": "En Islandia la pregunta rara vez es cuánta nieve hay, sino qué carretera cierra: Öxnadalsheiði y los puertos del norte se cierran con una nevada que la capital apenas notaría. Los totales ordenarán los puntos en cuanto lleguen."
  },
  "snow-japan": {
   "title": "Nieve fresca en Japón — Ranking en directo",
@@ -2062,6 +2086,14 @@
   "metaDesc": "Ranking de sensación térmica por el viento en directo para Finlandia: dónde hace más frío ahora mismo con el viento incluido, desde Laponia hacia el sur, actualizado cada hora.",
   "leadCity": "Donde más frío hace en Finlandia en este momento es en {city}, con una sensación térmica de {value} °C. Con el viento incluido, desde Laponia hacia el sur, este ranking en directo enumera los {count} lugares donde más frío hace, actualizado cada hora.",
   "leadEmpty": "¿Dónde hace más frío en Finlandia ahora mismo, en Laponia o en el interior? En cuanto lleguen las mediciones, este ranking en directo ordenará Sodankylä, Kuusamo, Rovaniemi, Kajaani y más por sensación térmica."
+ },
+ "wind-chill-iceland": {
+  "title": "Sensación térmica en Islandia — clasificación en directo",
+  "label": "Islandia",
+  "metaTitle": "Sensación térmica en Islandia — los valores más fríos en directo",
+  "metaDesc": "Clasificación de la sensación térmica en directo para Islandia: dónde hace más frío una vez que cuenta el viento, la cifra que aquí importa más que el termómetro, actualizada cada hora.",
+  "leadCity": "{city} tiene ahora mismo la sensación térmica más dura de Islandia: {value} °C. La temperatura por sí sola dice muy poco en esta isla: unos suaves 2 °C con un temporal detrás roban el calor más rápido que −10 °C en calma y al abrigo. {count} puntos, ordenados por lo que de verdad se siente.",
+  "leadEmpty": "Las previsiones islandesas empiezan por el viento con razón: el termómetro rara vez baja mucho, y el viento casi siempre hace el daño. Esta clasificación junta los dos, en cuanto lleguen ambas lecturas."
  },
  "wind-chill-norway": {
   "title": "Sensación térmica en Noruega — clasificación en directo",

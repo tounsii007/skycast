@@ -207,6 +207,14 @@
   "leadCity": "L'endroit le plus froid de Finlande en ce moment est {city}, à {value} °C. Des fjells de Laponie jusqu'à la côte méridionale, ce classement en direct répertorie les {count} localités les plus froides du pays, actualisé toutes les heures.",
   "leadEmpty": "Où fait-il le plus froid en Finlande en ce moment — en Laponie ou à l'intérieur ? Dès l'arrivée des relevés, ce classement en direct trie Sodankylä, Kuusamo, Rovaniemi, Helsinki et bien d'autres par température."
  },
+ "cold-snap-iceland": {
+  "title": "Coup de froid en Islande — classement en direct",
+  "label": "Islande",
+  "metaTitle": "Coup de froid en Islande — les points les plus froids en direct",
+  "metaDesc": "Classement du froid en direct pour l'Islande : où l'air est le plus froid en ce moment, de l'intérieur inhabité à la côte qu'un courant marin garde douce, actualisé chaque heure.",
+  "leadCity": "L'air le plus froid d'Islande se trouve en ce moment au-dessus de {city}, {value} °C. L'Islande monte jusqu'à 66° nord et devrait être bien plus froide qu'elle ne l'est : le courant d'Irminger garde la côte déraisonnablement douce, si bien que le vrai froid habite l'intérieur, loin de l'eau. {count} points par température.",
+  "leadEmpty": "La moyenne de janvier de Reykjavik est plus douce que celle de Varsovie, une ville douze degrés de latitude plus au sud : c'est l'œuvre de l'océan. Loin de la côte, le calcul change du tout au tout, et le classement montrera de combien dès l'arrivée des relevés."
+ },
  "cold-snap-kazakhstan": {
   "title": "Vague de froid au Kazakhstan — températures en direct",
   "label": "Kazakhstan",
@@ -1335,6 +1343,14 @@
   "leadCity": "Au Honduras, c'est {city} que vise la prévision immédiate la plus lourde, avec {value} mm attendus d'ici deux heures. La pluie reste sur le flanc caraïbe — la plaine de Sula que Mitch a inondée en 1998, la vallée de l'Aguán derrière elle —, où les nortes de l'hiver la font tomber bien après la fin de la saison des ouragans en novembre. {count} villes, qui changent de place d'heure en heure.",
   "leadEmpty": "Roatán et les îles de la Baie captent la même humidité caraïbe que la côte du continent, tandis que Tegucigalpa se tient en altitude dans une cuvette de montagne. Les premiers chiffres classeront San Pedro Sula, La Ceiba, El Progreso, Choluteca et la capitale par précipitations."
  },
+ "heavy-rain-iceland": {
+  "title": "Fortes pluies en Islande — classement en direct",
+  "label": "Islande",
+  "metaTitle": "Fortes pluies en Islande — les points les plus arrosés en direct",
+  "metaDesc": "Classement des pluies en direct pour l'Islande : où les deux prochaines heures apporteront le plus d'eau, de la côte sud sous les calottes au nord plus sec, actualisé chaque heure.",
+  "leadCity": "C'est en ce moment à {city}, en Islande, qu'il pleut le plus fort : {value} mm en deux heures. La côte sud capte presque tout : l'air atlantique va droit dans le Mýrdalsjökull et le Vatnajökull et lâche son eau en les remontant, ce qui laisse le nord dans l'ombre pluviométrique derrière. {count} points, actualisés chaque heure.",
+  "leadEmpty": "Vík í Mýrdal reçoit bien plus de 2 000 mm par an, quand Akureyri, quelques centaines de kilomètres au nord derrière les calottes, n'en récupère qu'une fraction. Dès l'arrivée du nowcast, le classement montrera le partage du jour."
+ },
  "heavy-rain-india": {
   "title": "Fortes pluies en Inde — suivi en direct",
   "label": "Inde",
@@ -1694,6 +1710,14 @@
   "metaDesc": "Classement de la neige en direct pour la Finlande : là où il tombe le plus de neige fraîche en ce moment, de la Laponie vers le sud, actualisé toutes les heures.",
   "leadCity": "C'est à {city} qu'il tombe le plus de neige fraîche en Finlande en ce moment, avec {value} cm attendus au cours de la semaine à venir. Des fjells de Laponie vers le sud, ce classement en direct répertorie les {count} localités les plus enneigées du pays, actualisé toutes les heures.",
   "leadEmpty": "Où tombe-t-il le plus de neige en Finlande en ce moment — en Laponie ou au sud ? Dès l'arrivée des relevés, ce classement en direct trie Levi, Kuusamo, Rovaniemi, Kajaani et bien d'autres par neige fraîche."
+ },
+ "snow-iceland": {
+  "title": "Neige en Islande — classement en direct",
+  "label": "Islande",
+  "metaTitle": "Neige en Islande — les points les plus enneigés en direct",
+  "metaDesc": "Classement de la neige en direct pour l'Islande : où il tombe le plus de neige fraîche, de la péninsule de Tröllaskagi au nord aux cols de montagne, actualisé chaque heure.",
+  "leadCity": "C'est à {city} que la neige tombe le plus fort en Islande : {value} cm dans la semaine à venir. Le nord en prend l'essentiel : les fjords du Tröllaskagi gardent la neige jusqu'à l'été, tandis que Reykjavik, sur la douce côte sud-ouest, passe l'hiver entre pluie et neige fondue. {count} points par chutes de neige.",
+  "leadEmpty": "En Islande, la question est rarement l'épaisseur de la neige mais la route qu'elle ferme : l'Öxnadalsheiði et les cols du nord ferment sous une chute que la capitale remarquerait à peine. Les cumuls classeront les points dès leur arrivée."
  },
  "snow-japan": {
   "title": "Neige fraîche au Japon — classement en direct",
@@ -2062,6 +2086,14 @@
   "metaDesc": "Classement du refroidissement éolien en direct pour la Finlande : où le froid ressenti est le plus vif en ce moment une fois le vent pris en compte, de la Laponie vers le sud, actualisé chaque heure.",
   "leadCity": "C'est à {city} que le froid ressenti est le plus mordant en Finlande en ce moment, avec un refroidissement éolien de {value} °C. Une fois le vent pris en compte, de la Laponie vers le sud, ce classement en direct recense les {count} lieux où le froid ressenti est le plus vif, actualisé chaque heure.",
   "leadEmpty": "Où le froid ressenti est-il le plus vif en Finlande en ce moment — en Laponie ou à l'intérieur des terres ? Dès l'arrivée des relevés, ce classement en direct trie Sodankylä, Kuusamo, Rovaniemi, Kajaani et d'autres par refroidissement éolien."
+ },
+ "wind-chill-iceland": {
+  "title": "Refroidissement éolien en Islande — classement en direct",
+  "label": "Islande",
+  "metaTitle": "Refroidissement éolien en Islande — les ressentis les plus froids en direct",
+  "metaDesc": "Classement du refroidissement éolien en direct pour l'Islande : où il fait le plus froid une fois le vent compté, le chiffre qui compte ici plus que le thermomètre, actualisé chaque heure.",
+  "leadCity": "{city} connaît en ce moment le refroidissement éolien le plus dur d'Islande : {value} °C. La température seule ne dit pas grand-chose sur cette île : de doux 2 °C avec une tempête derrière vident la chaleur plus vite que −10 °C sans vent et à l'abri. {count} points, classés selon le ressenti réel.",
+  "leadEmpty": "Les prévisions islandaises commencent par le vent, et pour cause : le thermomètre descend rarement très bas, tandis que le vent fait presque toujours les dégâts. Ce classement réunit les deux, dès que les deux relevés arrivent."
  },
  "wind-chill-norway": {
   "title": "Refroidissement éolien en Norvège — classement en direct",

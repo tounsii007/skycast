@@ -207,6 +207,14 @@
   "leadCity": "Cel mai rece loc din Finlanda în acest moment este {city}, cu {value} °C. De la colinele Laponiei până la coasta sudică, acest clasament live enumeră cele mai reci {count} localități ale țării, actualizate din oră în oră.",
   "leadEmpty": "Unde este cel mai frig în Finlanda acum — în Laponia sau în interior? De îndată ce sosesc datele, acest clasament live ordonează după temperatură localități precum Sodankylä, Kuusamo, Rovaniemi, Helsinki și altele."
  },
+ "cold-snap-iceland": {
+  "title": "Val de frig în Islanda — clasament în timp real",
+  "label": "Islanda",
+  "metaTitle": "Val de frig în Islanda — cele mai reci puncte în timp real",
+  "metaDesc": "Clasament al frigului în timp real pentru Islanda: unde aerul e cel mai rece acum, din interiorul nelocuit până la coasta pe care un curent marin o ține blândă, actualizat din oră în oră.",
+  "leadCity": "Cel mai rece aer din Islanda stă acum deasupra {city}, {value} °C. Islanda ajunge la 66° nord și ar trebui să fie mult mai rece decât este: curentul Irminger ține coasta nefiresc de blândă, așa că frigul adevărat locuiește în interior, departe de apă. {count} puncte după temperatură.",
+  "leadEmpty": "Media lui ianuarie la Reykjavík e mai blândă decât la Varșovia, un oraș cu douăsprezece grade de latitudine mai la sud — e opera oceanului. Departe de coastă socoteala se schimbă complet, iar clasamentul va arăta cu cât imediat ce sosesc măsurătorile."
+ },
  "cold-snap-kazakhstan": {
   "title": "Val de frig în Kazahstan — temperaturi live",
   "label": "Kazahstan",
@@ -1335,6 +1343,14 @@
   "leadCity": "Cea mai mare cantitate prognozată în Honduras acoperă orașul {city}, unde sunt așteptați {value} mm în mai puțin de două ore. Ploaia rămâne pe flancul caraibian — câmpia Sula, inundată de Mitch în 1998, și valea Aguán din spatele ei — unde vânturile nortes de iarnă o fac să cadă mult după ce noiembrie închide sezonul uraganelor. {count} orașe, care își schimbă locurile de la o oră la alta.",
   "leadEmpty": "Roatán și Islas de la Bahía prind aceeași umezeală caraibiană ca și coasta continentală, în timp ce Tegucigalpa stă sus, într-un bazin montan. Primele cifre vor clasa San Pedro Sula, La Ceiba, El Progreso, Choluteca și capitala după cantitatea de precipitații."
  },
+ "heavy-rain-iceland": {
+  "title": "Ploi torențiale în Islanda — clasament în timp real",
+  "label": "Islanda",
+  "metaTitle": "Ploi torențiale în Islanda — cele mai ude puncte în timp real",
+  "metaDesc": "Clasament al ploii în timp real pentru Islanda: unde următoarele două ore aduc cea mai multă apă, de la coasta sudică de sub calote până în nordul mai uscat, actualizat din oră în oră.",
+  "leadCity": "Acum plouă cel mai tare la {city}, în Islanda — {value} mm în două ore. Coasta sudică prinde aproape tot: aerul atlantic intră direct în Mýrdalsjökull și Vatnajökull și își lasă apa urcându-le, ceea ce lasă nordul în umbra de ploaie din spate. {count} puncte, actualizate din oră în oră.",
+  "leadEmpty": "Vík í Mýrdal primește binișor peste 2000 mm pe an, în timp ce Akureyri, la câteva sute de kilometri mai la nord, în spatele calotelor, prinde o fracțiune. Imediat ce sosește prognoza, clasamentul arată împărțirea de azi."
+ },
  "heavy-rain-india": {
   "title": "Ploi abundente în India — monitor live",
   "label": "India",
@@ -1694,6 +1710,14 @@
   "metaDesc": "Clasament live al zăpezii pentru Finlanda: unde ninge cel mai mult în acest moment, din Laponia spre sud, actualizat din oră în oră.",
   "leadCity": "Cea mai multă zăpadă proaspătă din Finlanda în acest moment este la {city}, cu {value} cm așteptați în săptămâna care urmează. De la colinele Laponiei spre sud, acest clasament live enumeră cele mai înzăpezite {count} localități ale țării, actualizate din oră în oră.",
   "leadEmpty": "Unde ninge cel mai mult în Finlanda acum — în Laponia sau în sud? De îndată ce sosesc datele, acest clasament live ordonează după zăpada proaspătă localități precum Levi, Kuusamo, Rovaniemi, Kajaani și altele."
+ },
+ "snow-iceland": {
+  "title": "Zăpadă în Islanda — clasament în timp real",
+  "label": "Islanda",
+  "metaTitle": "Zăpadă în Islanda — cele mai înzăpezite puncte în timp real",
+  "metaDesc": "Clasament al zăpezii în timp real pentru Islanda: unde cade cea mai multă zăpadă proaspătă, de la peninsula Tröllaskagi din nord până la trecătorile de munte, actualizat din oră în oră.",
+  "leadCity": "Cea mai puternică ninsoare din Islanda e la {city}: {value} cm în săptămâna care vine. Nordul ia aproape tot: fiordurile din Tröllaskagi țin zăpada până în vară, în timp ce Reykjavík, pe coasta blândă de sud-vest, își petrece iarna între ploaie și lapoviță. {count} puncte după ninsoare.",
+  "leadEmpty": "În Islanda întrebarea rareori e cât de mare e stratul, ci ce drum închide: Öxnadalsheiði și trecătorile din nord se închid la o ninsoare pe care capitala abia ar observa-o. Totalurile vor ordona punctele de îndată ce sosesc."
  },
  "snow-japan": {
   "title": "Zăpadă proaspătă în Japonia — clasament live",
@@ -2062,6 +2086,14 @@
   "metaDesc": "Clasament în timp real al temperaturii resimțite cu vânt pentru Finlanda: unde se simte cel mai frig chiar acum ținând cont de vânt, dinspre Laponia spre sud, actualizat din oră în oră.",
   "leadCity": "Cel mai frig se simte în Finlanda chiar acum la {city}, o temperatură resimțită de {value} °C. Ținând cont de vânt din Laponia spre sud, acest clasament în timp real listează cele {count} locuri unde se simte cel mai frig, actualizat din oră în oră.",
   "leadEmpty": "Unde se simte cel mai frig în Finlanda acum — Laponia sau interiorul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Sodankylä, Kuusamo, Rovaniemi, Kajaani și altele după temperatura resimțită cu vânt."
+ },
+ "wind-chill-iceland": {
+  "title": "Temperatura resimțită în Islanda — clasament în timp real",
+  "label": "Islanda",
+  "metaTitle": "Temperatura resimțită în Islanda — cele mai reci valori în timp real",
+  "metaDesc": "Clasament al răcirii eoliene în timp real pentru Islanda: unde e cel mai frig după ce se pune vântul la socoteală, cifra care aici contează mai mult decât termometrul, actualizat din oră în oră.",
+  "leadCity": "{city} are acum cea mai aspră răcire eoliană din Islanda: {value} °C. Temperatura singură spune foarte puțin pe insula asta: 2 °C blânzi cu o vijelie în spate scot căldura mai repede decât −10 °C fără vânt și la adăpost. {count} puncte, ordonate după cum se simte de fapt.",
+  "leadEmpty": "Prognozele islandeze încep cu vântul dintr-un motiv: termometrul coboară rar foarte jos, iar vântul face aproape întotdeauna paguba. Clasamentul le pune pe amândouă laolaltă, imediat ce sosesc ambele măsurători."
  },
  "wind-chill-norway": {
   "title": "Temperatura resimțită în Norvegia — clasament în timp real",

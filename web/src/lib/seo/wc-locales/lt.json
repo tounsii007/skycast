@@ -207,6 +207,14 @@
   "leadCity": "Šiuo metu šalčiausia Suomijos vieta — {city}, {value} °C. Nuo Laplandijos fjeldų iki pietinės pakrantės šis tiesioginis reitingas išvardija {count} šalčiausius šalies miestelius ir atnaujinamas kas valandą.",
   "leadEmpty": "Kur dabar Suomijoje šalčiausia — Laplandijoje ar šalies viduryje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Sodankiulę, Kūsamą, Rovaniemį, Helsinkį ir kitus."
  },
+ "cold-snap-iceland": {
+  "title": "Šalčio banga Islandijoje — tiesioginė rikiuotė",
+  "label": "Islandija",
+  "metaTitle": "Šalčio banga Islandijoje — šalčiausi taškai tiesiogiai",
+  "metaDesc": "Tiesioginė šalčio rikiuotė Islandijai: kur oras šalčiausias dabar, nuo negyvenamos gilumos iki pakrantės, kurią jūros srovė laiko švelnią, atnaujinama kas valandą.",
+  "leadCity": "Šalčiausias Islandijos oras dabar yra virš {city}, {value} °C. Islandija siekia 66° šiaurės platumos ir turėtų būti kur kas šaltesnė, nei yra: Irmingerio srovė laiko pakrantę neprotingai švelnią, tad tikrasis šaltis gyvena salos gilumoje, toli nuo vandens. {count} taškų pagal temperatūrą.",
+  "leadEmpty": "Reikjaviko sausio vidurkis švelnesnis nei Varšuvos, o Varšuva guli dvylika platumos laipsnių piečiau — tai vandenyno darbas. Toliau nuo pakrantės skaičiavimas atrodo visai kitaip, ir rikiuotė parodys kiek, kai tik ateis matavimai."
+ },
  "cold-snap-kazakhstan": {
   "title": "Šalčio banga Kazachstane — tiesioginės temperatūros",
   "label": "Kazachstanas",
@@ -1335,6 +1343,14 @@
   "leadCity": "Smarkiausią Hondūro prognozę gauna {city}, kur per dvi valandas laukiama {value} mm. Lietus laikosi Karibų šlaito — Sulos lygumos, kurią 1998 m. užliejo Mičas, ir už jos esančio Agvano slėnio, — kur žiemos nortes jį palaiko dar ilgai po to, kai lapkritį baigiasi uraganų sezonas. {count} miestai, keičiantys vietas valanda po valandos.",
   "leadEmpty": "Roatanas ir Bahijos salos sugeria tą pačią Karibų drėgmę kaip ir žemyno pakrantė, o Tegusigalpa sėdi aukštai kalnų dubenyje. Pirmieji skaičiai pagal kritulius surikiuos San Pedro Sulą, La Seibą, El Progresą, Čoluteką ir sostinę."
  },
+ "heavy-rain-iceland": {
+  "title": "Smarkus lietus Islandijoje — tiesioginė rikiuotė",
+  "label": "Islandija",
+  "metaTitle": "Smarkus lietus Islandijoje — šlapiausi taškai tiesiogiai",
+  "metaDesc": "Tiesioginė kritulių rikiuotė Islandijai: kur artimiausios dvi valandos duos daugiausia lietaus, nuo pietinės pakrantės po ledynais iki sausesnės šiaurės, atnaujinama kas valandą.",
+  "leadCity": "Dabar smarkiausiai lyja prie {city} Islandijoje — {value} mm per dvi valandas. Pietinė pakrantė sugauna beveik viską: Atlanto oras eina tiesiai į Mirdalsjokudlį ir Vatnajokudlį ir kildamas praranda vandenį, palikdamas šiaurę lietaus šešėlyje už jų. {count} taškų, atnaujinama kas valandą.",
+  "leadEmpty": "Vikas i Mirdalis gauna gerokai daugiau nei 2000 mm per metus, o Akurėjris, pora šimtų kilometrų šiauriau už ledynų, sugauna dalelę to. Kai tik ateis trumpalaikė prognozė, rikiuotė parodys šiandienos pasiskirstymą."
+ },
  "heavy-rain-india": {
   "title": "Smarkus lietus Indijoje — tiesioginis sekiklis",
   "label": "Indija",
@@ -1694,6 +1710,14 @@
   "metaDesc": "Tiesioginis sniego reitingas Suomijai: kur šiuo metu iškrenta daugiausia šviežio sniego, nuo Laplandijos link pietų, atnaujinamas kas valandą.",
   "leadCity": "Daugiausia šviežio sniego Suomijoje šiuo metu — mieste {city}, kur artimiausią savaitę laukiama {value} cm. Nuo Laplandijos fjeldų link pietų šis tiesioginis reitingas išvardija {count} sniegingiausius šalies miestelius ir atnaujinamas kas valandą.",
   "leadEmpty": "Kur Suomijoje dabar iškrenta daugiausia sniego — Laplandijoje ar pietuose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal šviežią sniegą surikiuos Levį, Kūsamą, Rovaniemį, Kajanį ir kitus."
+ },
+ "snow-iceland": {
+  "title": "Sniegas Islandijoje — tiesioginė rikiuotė",
+  "label": "Islandija",
+  "metaTitle": "Sniegas Islandijoje — sniegingiausi taškai tiesiogiai",
+  "metaDesc": "Tiesioginė sniego rikiuotė Islandijai: kur sninga daugiausia šviežio sniego, nuo Tredlaskaijo pusiasalio šiaurėje iki kalnų perėjų, atnaujinama kas valandą.",
+  "leadCity": "Stipriausias snygis Islandijoje yra prie {city} — {value} cm per ateinančią savaitę. Šiaurė paima beveik viską: Tredlaskaijo fiordai laiko sniegą iki pat vasaros, o Reikjavikas švelnioje pietvakarių pakrantėje žiemą praleidžia tarp lietaus ir šlapdribos. {count} taškų pagal snygį.",
+  "leadEmpty": "Islandijoje klausimas retai būna, koks gilus sniegas, o kurį kelią jis uždaro — Echsnadalsheidis ir šiaurės perėjos užsidaro nuo snygio, kurio sostinė vos pastebėtų. Sumos surikiuos taškus, kai tik bus žinomos."
  },
  "snow-japan": {
   "title": "Šviežias sniegas Japonijoje — tiesioginis reitingas",
@@ -2062,6 +2086,14 @@
   "metaDesc": "Tiesioginis vėjo pojūčio temperatūros reitingas Suomijai: kur šiuo metu jaučiama šalčiausia įvertinus vėją, nuo Laplandijos į pietus, atnaujinama kas valandą.",
   "leadCity": "Šalčiausia Suomijoje dabar jaučiama {city}, kur vėjo pojūčio temperatūra siekia {value} °C. Įvertinus vėją nuo Laplandijos į pietus, šis tiesioginis reitingas išvardija {count} vietas, kuriose jaučiama šalčiausia, ir atnaujinamas kas valandą.",
   "leadEmpty": "Kur šiuo metu Suomijoje jaučiama šalčiausia — Laplandijoje ar krašto viduje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal vėjo pojūčio temperatūrą surikiuos Sodankiulę, Kuusamą, Rovaniemį, Kajanį ir kitus."
+ },
+ "wind-chill-iceland": {
+  "title": "Vėjo vėsa Islandijoje — tiesioginė rikiuotė",
+  "label": "Islandija",
+  "metaTitle": "Vėjo vėsa Islandijoje — šalčiausi pojūčiai tiesiogiai",
+  "metaDesc": "Tiesioginė vėjo vėsos rikiuotė Islandijai: kur šalčiausia įskaičiavus vėją — skaičius, kuris čia reiškia daugiau nei termometras, atnaujinama kas valandą.",
+  "leadCity": "{city} dabar patiria atšiauriausią vėjo vėsą Islandijoje: {value} °C. Vien temperatūra šioje saloje pasako labai mažai: švelnūs 2 °C su pilna audra už nugaros ištraukia šilumą greičiau nei bevėjis −10 °C priedangoje. {count} taškų, surikiuotų pagal tai, kaip iš tikrųjų yra.",
+  "leadEmpty": "Islandijos prognozės prasideda nuo vėjo ne be reikalo: termometras retai nusileidžia labai žemai, o žalą beveik visada padaro vėjas. Ši rikiuotė sudeda abu, kai tik ateina abu matavimai."
  },
  "wind-chill-norway": {
   "title": "Vėjo vėsa Norvegijoje — tiesioginė rikiuotė",

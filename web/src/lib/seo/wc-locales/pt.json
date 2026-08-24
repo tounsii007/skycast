@@ -207,6 +207,14 @@
   "leadCity": "O local mais frio da Finlândia neste momento é {city}, com {value} °C. Das colinas da Lapónia até à costa sul, este ranking em direto lista as {count} vilas mais frias do país, atualizado de hora a hora.",
   "leadEmpty": "Onde está a Finlândia mais fria agora — na Lapónia ou no interior? Assim que chegarem os dados, este ranking em direto ordena Sodankylä, Kuusamo, Rovaniemi, Helsínquia e muitas outras por temperatura."
  },
+ "cold-snap-iceland": {
+  "title": "Vaga de frio na Islândia — ranking em direto",
+  "label": "Islândia",
+  "metaTitle": "Vaga de frio na Islândia — os pontos mais frios em direto",
+  "metaDesc": "Ranking do frio em direto para a Islândia: onde o ar está mais frio neste momento, do interior desabitado à costa que uma corrente marítima mantém amena, atualizado a cada hora.",
+  "leadCity": "O ar mais frio da Islândia está agora sobre {city}, {value} °C. A Islândia chega aos 66° norte e devia ser bem mais fria do que é: a corrente de Irminger mantém a costa desmesuradamente amena, por isso o frio a sério mora no interior, longe da água. {count} pontos por temperatura.",
+  "leadEmpty": "A média de janeiro de Reiquiavique é mais amena do que a de Varsóvia, uma cidade doze graus de latitude mais a sul — obra do oceano. Longe da costa a conta muda por completo, e o ranking mostrará quanto assim que houver leituras."
+ },
  "cold-snap-kazakhstan": {
   "title": "Vaga de frio no Cazaquistão — Temperaturas em direto",
   "label": "Cazaquistão",
@@ -1335,6 +1343,14 @@
   "leadCity": "A previsão imediata mais forte de Honduras é para {city}, onde se esperam {value} mm em menos de duas horas. A chuva fica na vertente das Caraíbas — a planície de Sula que o Mitch inundou em 1998, o vale do Aguán logo atrás —, onde os nortes de inverno a mantêm a cair muito depois de novembro fechar a época dos furacões. São {count} cidades, a trocar de lugar de hora a hora.",
   "leadEmpty": "Roatán e as ilhas da Baía apanham a mesma humidade das Caraíbas que a costa continental, enquanto Tegucigalpa fica no alto, numa bacia de montanha. Os primeiros números vão ordenar San Pedro Sula, La Ceiba, El Progreso, Choluteca e a capital por precipitação."
  },
+ "heavy-rain-iceland": {
+  "title": "Chuva forte na Islândia — ranking em direto",
+  "label": "Islândia",
+  "metaTitle": "Chuva forte na Islândia — os pontos mais chuvosos em direto",
+  "metaDesc": "Ranking da chuva em direto para a Islândia: onde as próximas duas horas trazem mais água, da costa sul sob os glaciares ao norte mais seco, atualizado a cada hora.",
+  "leadCity": "Neste momento chove com mais força em {city}, na Islândia: {value} mm em duas horas. A costa sul apanha quase tudo: o ar atlântico vai direito ao Mýrdalsjökull e ao Vatnajökull e larga a água ao subi-los, o que deixa o norte na sombra de chuva por trás. {count} pontos, atualizados a cada hora.",
+  "leadEmpty": "Vík í Mýrdal recebe bem mais de 2000 mm por ano, ao passo que Akureyri, umas centenas de quilómetros a norte por trás dos glaciares, apanha uma fração. Assim que chegar o nowcast, o ranking mostra a divisão de hoje."
+ },
  "heavy-rain-india": {
   "title": "Chuva forte na Índia — Monitor em direto",
   "label": "Índia",
@@ -1694,6 +1710,14 @@
   "metaDesc": "Ranking de neve em direto da Finlândia: onde cai mais neve fresca neste momento, da Lapónia para sul, atualizado de hora a hora.",
   "leadCity": "A maior queda de neve fresca na Finlândia neste momento é em {city}, com {value} cm previstos ao longo da próxima semana. Das colinas da Lapónia para sul, este ranking em direto lista as {count} vilas com mais neve do país, atualizado de hora a hora.",
   "leadEmpty": "Onde cai mais neve na Finlândia agora — na Lapónia ou no sul? Assim que chegarem os dados, este ranking em direto ordena Levi, Kuusamo, Rovaniemi, Kajaani e muitas outras por neve fresca."
+ },
+ "snow-iceland": {
+  "title": "Neve na Islândia — ranking em direto",
+  "label": "Islândia",
+  "metaTitle": "Neve na Islândia — os pontos com mais neve em direto",
+  "metaDesc": "Ranking da neve em direto para a Islândia: onde cai mais neve fresca, da península de Tröllaskagi a norte aos desfiladeiros de montanha, atualizado a cada hora.",
+  "leadCity": "A queda de neve mais forte da Islândia está em {city}: {value} cm na semana que vem. O norte fica com quase tudo: os fiordes de Tröllaskagi seguram a neve até ao verão, ao passo que Reiquiavique, na branda costa sudoeste, passa o inverno entre chuva e água-neve. {count} pontos por queda de neve.",
+  "leadEmpty": "Na Islândia a pergunta raramente é a espessura da neve, mas que estrada ela fecha: Öxnadalsheiði e os desfiladeiros do norte fecham com uma queda que a capital mal notaria. Os totais ordenarão os pontos assim que chegarem."
  },
  "snow-japan": {
   "title": "Neve fresca no Japão — Ranking em direto",
@@ -2062,6 +2086,14 @@
   "metaDesc": "Ranking da sensação térmica em direto na Finlândia: onde faz mais frio neste momento, já contando com o vento, da Lapónia para sul, atualizado de hora a hora.",
   "leadCity": "Neste momento, o maior frio na Finlândia sente-se em {city}, com uma sensação térmica de {value} °C. Já contando com o vento, da Lapónia para sul, este ranking em direto reúne os {count} lugares onde faz mais frio, atualizado de hora a hora.",
   "leadEmpty": "Onde faz mais frio na Finlândia agora — na Lapónia ou no interior? Assim que chegarem os dados, este ranking em direto ordena Sodankylä, Kuusamo, Rovaniemi, Kajaani e outras por sensação térmica."
+ },
+ "wind-chill-iceland": {
+  "title": "Sensação térmica na Islândia — ranking em direto",
+  "label": "Islândia",
+  "metaTitle": "Sensação térmica na Islândia — os valores mais frios em direto",
+  "metaDesc": "Ranking do arrefecimento pelo vento em direto para a Islândia: onde está mais frio depois de contar o vento, o número que aqui conta mais do que o termómetro, atualizado a cada hora.",
+  "leadCity": "{city} tem neste momento o arrefecimento pelo vento mais duro da Islândia: {value} °C. A temperatura sozinha diz muito pouco nesta ilha: uns brandos 2 °C com uma tempestade atrás tiram o calor mais depressa do que −10 °C sem vento e ao abrigo. {count} pontos, ordenados pelo que realmente se sente.",
+  "leadEmpty": "As previsões islandesas começam pelo vento por um motivo: o termómetro raramente desce muito, e o vento faz quase sempre o estrago. Este ranking junta os dois, assim que chegarem ambas as leituras."
  },
  "wind-chill-norway": {
   "title": "Sensação térmica na Noruega — ranking em direto",

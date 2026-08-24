@@ -207,6 +207,14 @@
   "leadCity": "Ara mateix, el lloc més fred de Finlàndia és {city}, amb {value} °C. De les muntanyes de Lapònia fins a la costa sud, aquest rànquing en directe recull les {count} poblacions més fredes del país, actualitzat cada hora.",
   "leadEmpty": "On fa més fred a Finlàndia ara mateix, a Lapònia o a l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Sodankylä, Kuusamo, Rovaniemi, Hèlsinki i més per temperatura."
  },
+ "cold-snap-iceland": {
+  "title": "Onada de fred a Islàndia — classificació en directe",
+  "label": "Islàndia",
+  "metaTitle": "Onada de fred a Islàndia — els punts més freds en directe",
+  "metaDesc": "Classificació de fred en directe per a Islàndia: on l'aire és més fred ara mateix, de l'interior deshabitat a la costa que un corrent marí manté suau, actualitzada cada hora.",
+  "leadCity": "L'aire més fred d'Islàndia és ara sobre {city}, {value} °C. Islàndia arriba als 66° nord i hauria de ser molt més freda del que és: el corrent d'Irminger manté la costa desmesuradament suau, de manera que el fred de debò viu terra endins, lluny de l'aigua. {count} punts per temperatura.",
+  "leadEmpty": "La mitjana de gener de Reykjavík és més suau que la de Varsòvia, una ciutat dotze graus de latitud més al sud: obra de l'oceà. Lluny de la costa el compte canvia del tot, i la classificació mostrarà quant tan bon punt arribin les lectures."
+ },
  "cold-snap-kazakhstan": {
   "title": "Onada de fred al Kazakhstan — Temperatures en directe",
   "label": "el Kazakhstan",
@@ -1335,6 +1343,14 @@
   "leadCity": "El xàfec més fort que anuncia la previsió immediata a Hondures és per a {city}, on han de caure {value} mm en menys de dues hores. La pluja es queda al vessant caribeny —la vall de Sula que el Mitch va inundar el 1998 i la vall de l'Aguán, al darrere—, on els nortes d'hivern la mantenen molt després que el novembre tanqui la temporada d'huracans. {count} ciutats que canvien de lloc d'hora en hora.",
   "leadEmpty": "Roatán i les illes de la Badia recullen la mateixa humitat caribenya que la costa continental, mentre que Tegucigalpa seu ben amunt, en una conca de muntanya. Les primeres xifres ordenaran San Pedro Sula, La Ceiba, El Progreso, Choluteca i la capital per precipitació."
  },
+ "heavy-rain-iceland": {
+  "title": "Pluges intenses a Islàndia — classificació en directe",
+  "label": "Islàndia",
+  "metaTitle": "Pluges intenses a Islàndia — els punts més plujosos en directe",
+  "metaDesc": "Classificació de pluja en directe per a Islàndia: on cauran més mil·límetres les dues hores vinents, de la costa sud sota els casquets al nord més sec, actualitzada cada hora.",
+  "leadCity": "La pluja més forta d'Islàndia cau ara sobre {city}: {value} mm en dues hores. La costa sud n'atrapa gairebé tot: l'aire atlàntic va de dret contra el Mýrdalsjökull i el Vatnajökull i deixa l'aigua en pujar-los, cosa que deixa el nord a l'ombra de pluja del darrere. {count} punts, actualitzats cada hora.",
+  "leadEmpty": "Vík í Mýrdal recull força més de 2.000 mm l'any, mentre que Akureyri, uns centenars de quilòmetres al nord i darrere els casquets, en rep una fracció. Tan bon punt arribi el nowcast, la classificació mostrarà el repartiment d'avui."
+ },
  "heavy-rain-india": {
   "title": "Pluja intensa a l'Índia — Seguiment en directe",
   "label": "Índia",
@@ -1694,6 +1710,14 @@
   "metaDesc": "Rànquing de neu en directe de Finlàndia: on cau més neu fresca ara mateix, de Lapònia cap al sud, actualitzat cada hora.",
   "leadCity": "La nevada fresca més abundant de Finlàndia en aquest moment és a {city}, amb {value} cm previstos durant la setmana vinent. De les muntanyes de Lapònia cap al sud, aquest rànquing en directe recull les {count} poblacions més nevades del país, actualitzat cada hora.",
   "leadEmpty": "On neva més a Finlàndia ara mateix, a Lapònia o al sud? Quan arribin les lectures, aquest rànquing en directe ordenarà Levi, Kuusamo, Rovaniemi, Kajaani i més per neu fresca."
+ },
+ "snow-iceland": {
+  "title": "Neu a Islàndia — classificació en directe",
+  "label": "Islàndia",
+  "metaTitle": "Neu a Islàndia — els punts amb més neu en directe",
+  "metaDesc": "Classificació de neu en directe per a Islàndia: on cau més neu fresca, de la península de Tröllaskagi al nord als colls de muntanya, actualitzada cada hora.",
+  "leadCity": "La nevada més forta d'Islàndia és a {city}: {value} cm la setmana vinent. El nord se n'emporta gairebé tot: els fiords de Tröllaskagi conserven la neu fins a l'estiu, mentre que Reykjavík, a la suau costa sud-oest, passa l'hivern entre pluja i aiguaneu. {count} punts per nevada.",
+  "leadEmpty": "A Islàndia la pregunta poques vegades és quanta neu hi ha, sinó quina carretera tanca: l'Öxnadalsheiði i els colls del nord tanquen amb una nevada que la capital tot just notaria. Els totals ordenaran els punts així que arribin."
  },
  "snow-japan": {
   "title": "Neu fresca al Japó — Rànquing en directe",
@@ -2062,6 +2086,14 @@
   "metaDesc": "Rànquing de sensació de fred en directe de Finlàndia: on es nota més fred ara mateix amb el vent tingut en compte, de Lapònia cap al sud, actualitzat cada hora.",
   "leadCity": "Ara mateix, on fa més fred a Finlàndia és a {city}, amb una sensació de {value} °C. Amb el vent tingut en compte, de Lapònia cap al sud, aquest rànquing en directe recull els {count} llocs on es nota més fred, actualitzat cada hora.",
   "leadEmpty": "On es nota més fred a Finlàndia ara mateix, a Lapònia o a l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Sodankylä, Kuusamo, Rovaniemi, Kajaani i més per sensació de fred."
+ },
+ "wind-chill-iceland": {
+  "title": "Sensació tèrmica a Islàndia — classificació en directe",
+  "label": "Islàndia",
+  "metaTitle": "Sensació tèrmica a Islàndia — els valors més freds en directe",
+  "metaDesc": "Classificació del refredament pel vent en directe per a Islàndia: on fa més fred un cop compta el vent, la xifra que aquí importa més que el termòmetre, actualitzada cada hora.",
+  "leadCity": "{city} té ara mateix el refredament pel vent més dur d'Islàndia: {value} °C. La temperatura tota sola diu ben poc en aquesta illa: uns suaus 2 °C amb un temporal al darrere treuen la calor més de pressa que −10 °C en calma i a recer. {count} punts, ordenats pel que realment es nota.",
+  "leadEmpty": "Les previsions islandeses comencen pel vent per una raó: el termòmetre poques vegades baixa gaire, i el vent gairebé sempre fa el mal. Aquesta classificació ajunta tots dos, tan bon punt arribin les dues lectures."
  },
  "wind-chill-norway": {
   "title": "Sensació tèrmica a Noruega — classificació en directe",

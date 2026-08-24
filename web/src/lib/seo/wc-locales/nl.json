@@ -207,6 +207,14 @@
   "leadCity": "De koudste plek in Finland is nu {city} met {value} °C. Van de fjällen van Lapland tot de zuidkust zet dit live klassement de {count} koudste plaatsen van het land op een rij, elk uur bijgewerkt.",
   "leadEmpty": "Waar is het nu het koudst in Finland — in Lapland of in het binnenland? Zodra de metingen binnenkomen, rangschikt dit live klassement Sodankylä, Kuusamo, Rovaniemi, Helsinki en meer op temperatuur."
  },
+ "cold-snap-iceland": {
+  "title": "Koudegolf in IJsland — live ranglijst",
+  "label": "IJsland",
+  "metaTitle": "Koudegolf in IJsland — de koudste plaatsen live",
+  "metaDesc": "Live kouderanglijst voor IJsland: waar de lucht op dit moment het koudst is, van het onbewoonde binnenland tot de kust die een zeestroom mild houdt, elk uur bijgewerkt.",
+  "leadCity": "De koudste lucht van IJsland ligt nu boven {city}, {value} °C. IJsland reikt tot 66° noord en zou veel kouder moeten zijn dan het is — de Irmingerstroom houdt de kust onredelijk mild, waardoor de echte kou in het binnenland woont, ver van het water. {count} plaatsen op temperatuur.",
+  "leadEmpty": "Het januarigemiddelde van Reykjavík is milder dan dat van Warschau, een stad twaalf breedtegraden zuidelijker — dat is het werk van de oceaan. Weg van de kust ziet de rekensom er heel anders uit, en de ranglijst laat zien hoeveel zodra de metingen binnen zijn."
+ },
  "cold-snap-kazakhstan": {
   "title": "Koudegolf in Kazachstan — Live temperaturen",
   "label": "Kazachstan",
@@ -1335,6 +1343,14 @@
   "leadCity": "De zwaarste nowcast van Honduras geldt voor {city}, waar {value} mm wordt verwacht binnen twee uur. De regen blijft aan de Caribische flank — de Sulavlakte die Mitch in 1998 onder water zette, en het dal van de Aguán daarachter — waar de winterse nortes hem lang na het einde van het orkaanseizoen in november laten doorvallen. {count} steden, die van uur tot uur van plaats wisselen.",
   "leadEmpty": "Roatán en de Islas de la Bahía vangen hetzelfde Caribische vocht op als de kust op het vasteland, terwijl Tegucigalpa hoog in een bergbekken ligt. De eerste cijfers rangschikken San Pedro Sula, La Ceiba, El Progreso, Choluteca en de hoofdstad op neerslag."
  },
+ "heavy-rain-iceland": {
+  "title": "Zware regen in IJsland — live ranglijst",
+  "label": "IJsland",
+  "metaTitle": "Zware regen in IJsland — de natste plaatsen live",
+  "metaDesc": "Live regenranglijst voor IJsland: waar de komende twee uur de meeste regen brengen, van de zuidkust onder de ijskappen tot het drogere noorden, elk uur bijgewerkt.",
+  "leadCity": "Op dit moment regent het bij {city} in IJsland het hardst — {value} mm binnen twee uur. De zuidkust vangt bijna alles op: Atlantische lucht loopt recht de Mýrdalsjökull en de Vatnajökull in en verliest haar water op weg omhoog, wat het noorden in de regenschaduw erachter laat. {count} plaatsen, elk uur bijgewerkt.",
+  "leadEmpty": "Vík í Mýrdal krijgt ruim 2.000 mm per jaar, terwijl Akureyri, een paar honderd kilometer noordelijker achter de ijskappen, er maar een fractie van vangt. Zodra de nowcast er is, toont de ranglijst de verdeling van vandaag."
+ },
  "heavy-rain-india": {
   "title": "Zware regen in India — Live tracker",
   "label": "India",
@@ -1694,6 +1710,14 @@
   "metaDesc": "Live sneeuwklassement voor Finland: waar nu de meeste verse sneeuw valt, van Lapland zuidwaarts, elk uur bijgewerkt.",
   "leadCity": "De meeste verse sneeuw in Finland valt nu bij {city}, met {value} cm verwacht in de komende week. Van de fjällen van Lapland zuidwaarts zet dit live klassement de {count} sneeuwrijkste plaatsen van het land op een rij, elk uur bijgewerkt.",
   "leadEmpty": "Waar valt nu de meeste sneeuw in Finland — in Lapland of in het zuiden? Zodra de metingen binnenkomen, rangschikt dit live klassement Levi, Kuusamo, Rovaniemi, Kajaani en meer op verse sneeuw."
+ },
+ "snow-iceland": {
+  "title": "Sneeuw in IJsland — live ranglijst",
+  "label": "IJsland",
+  "metaTitle": "Sneeuw in IJsland — de sneeuwrijkste plaatsen live",
+  "metaDesc": "Live sneeuwranglijst voor IJsland: waar de meeste verse sneeuw valt, van het schiereiland Tröllaskagi in het noorden tot de bergpassen, elk uur bijgewerkt.",
+  "leadCity": "IJslands zwaarste sneeuwval ligt bij {city} — {value} cm in de komende week. Het noorden krijgt het leeuwendeel: de fjorden van Tröllaskagi houden de sneeuw tot in de zomer vast, terwijl Reykjavík aan de milde zuidwestkust de winter tussen regen en smurrie doorbrengt. {count} plaatsen op sneeuwval.",
+  "leadEmpty": "In IJsland is de vraag zelden hoe diep de sneeuw ligt, maar welke weg hij afsluit — de Öxnadalsheiði en de noordelijke passen gaan dicht bij een sneeuwval die de hoofdstad amper zou merken. Zodra de totalen er zijn, worden de plaatsen gerangschikt."
  },
  "snow-japan": {
   "title": "Verse sneeuw in Japan — Live klassement",
@@ -2062,6 +2086,14 @@
   "metaDesc": "Live windchillranglijst voor Finland: waar het op dit moment het koudst aanvoelt met de wind meegerekend, van Lapland zuidwaarts, elk uur bijgewerkt.",
   "leadCity": "Het voelt nu het koudst aan in Finland bij {city}, met een gevoelstemperatuur van {value} °C. Met de wind meegerekend, van Lapland zuidwaarts, toont deze live ranglijst de {count} plaatsen die het koudst aanvoelen, elk uur bijgewerkt.",
   "leadEmpty": "Waar voelt Finland nu het koudst aan — Lapland of het binnenland? Zodra er metingen binnenkomen, sorteert deze live ranglijst Sodankylä, Kuusamo, Rovaniemi, Kajaani en meer op gevoelstemperatuur."
+ },
+ "wind-chill-iceland": {
+  "title": "Gevoelstemperatuur in IJsland — live ranglijst",
+  "label": "IJsland",
+  "metaTitle": "Gevoelstemperatuur in IJsland — de koudste waarden live",
+  "metaDesc": "Live ranglijst van de windkoeling voor IJsland: waar het het koudst aanvoelt zodra de wind meetelt — het getal dat hier meer telt dan de thermometer, elk uur bijgewerkt.",
+  "leadCity": "De hardste windkoeling van IJsland zit op dit moment bij {city}: {value} °C. De temperatuur alleen zegt op dit eiland maar weinig — een milde 2 °C met volle storm erachter trekt de warmte sneller weg dan windstille −10 °C in de luwte. {count} plaatsen, gerangschikt naar hoe het werkelijk aanvoelt.",
+  "leadEmpty": "IJslandse verwachtingen beginnen niet voor niets met de wind: de thermometer zakt zelden erg diep, de wind richt bijna altijd de schade aan. Deze ranglijst brengt beide samen, zodra beide metingen binnen zijn."
  },
  "wind-chill-norway": {
   "title": "Gevoelstemperatuur in Noorwegen — live ranglijst",

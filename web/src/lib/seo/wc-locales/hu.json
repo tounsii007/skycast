@@ -207,6 +207,14 @@
   "leadCity": "Jelenleg Finnország leghidegebb helye {city}, ahol {value} °C van. Lappföld tarvidékeitől le a déli partvidékig ez az élő ranglista az ország {count} leghidegebb települését sorolja fel, óránként frissítve.",
   "leadEmpty": "Hol a leghidegebb most Finnországban — Lappföldön vagy a belső területeken? Amint megérkeznek az adatok, ez az élő ranglista hőmérséklet szerint rendezi Sodankylät, Kuusamót, Rovaniemit, Helsinkit és a többit."
  },
+ "cold-snap-iceland": {
+  "title": "Lehűlés Izlandon — élő rangsor",
+  "label": "Izland",
+  "metaTitle": "Lehűlés Izlandon — a leghidegebb pontok élőben",
+  "metaDesc": "Élő hidegrangsor Izlandhoz: hol a leghidegebb a levegő éppen most, a lakatlan belső területektől a partig, amelyet egy tengeráram enyhén tart, óránként frissítve.",
+  "leadCity": "Izland leghidegebb levegője most {city} fölött van, {value} °C. Izland eléri a 66. szélességi fokot, és jóval hidegebbnek kellene lennie, mint amilyen: az Irminger-áramlat ésszerűtlenül enyhén tartja a partot, így az igazi hideg a belső területeken lakik, távol a víztől. {count} pont hőmérséklet szerint.",
+  "leadEmpty": "Reykjavík januári átlaga enyhébb Varsóénál, pedig Varsó tizenkét szélességi fokkal délebbre fekszik — ez az óceán műve. A parttól távol a számítás egészen másképp fest, és a rangsor megmutatja, mennyivel, amint megérkeznek a mérések."
+ },
  "cold-snap-kazakhstan": {
   "title": "Hidegbetörés Kazahsztánban — élő hőmérsékletek",
   "label": "Kazahsztán",
@@ -1335,6 +1343,14 @@
   "leadCity": "Honduras legerősebb nowcast-értéke {city} városára vonatkozik, ahol {value} mm eső várható két órán belül. Az eső a karibi oldalon marad — a Sula-síkságon, amelyet 1998-ban a Mitch árasztott el, és a mögötte fekvő Aguán völgyében —, ahol a téli nortes még jóval azután is hullatja, hogy november lezárta a hurrikánszezont. {count} város, óráról órára cserélődő helyekkel.",
   "leadEmpty": "Roatán és a Bahía-szigetek ugyanazt a karibi nedvességet fogják be, mint a szárazföldi part, míg Tegucigalpa magasan, hegyi medencében fekszik. Az első értékek csapadék szerint rangsorolják San Pedro Sulát, La Ceibát, El Progresót, Cholutecát és a fővárost."
  },
+ "heavy-rain-iceland": {
+  "title": "Heves eső Izlandon — élő rangsor",
+  "label": "Izland",
+  "metaTitle": "Heves eső Izlandon — a legcsapadékosabb pontok élőben",
+  "metaDesc": "Élő csapadékrangsor Izlandhoz: hol hoz a következő két óra a legtöbb esőt, a jégsapkák alatti déli parttól a szárazabb északig, óránként frissítve.",
+  "leadCity": "Most {city} környékén esik a legerősebben Izlandon — {value} mm két órán belül. A déli part fogja fel szinte az egészet: az atlanti levegő egyenesen a Mýrdalsjökullnak és a Vatnajökullnak megy, és felfelé kapaszkodva leadja a vizét, ami az északot a mögöttük lévő esőárnyékban hagyja. {count} pont, óránként frissítve.",
+  "leadEmpty": "Vík í Mýrdal jóval 2000 mm fölött kap évente, míg Akureyri pár száz kilométerrel északabbra, a jégsapkák mögött, ennek töredékét. Amint megérkezik a rövid távú előrejelzés, a rangsor megmutatja a mai megoszlást."
+ },
  "heavy-rain-india": {
   "title": "Heves esőzés Indiában — élő nyomkövető",
   "label": "India",
@@ -1694,6 +1710,14 @@
   "metaDesc": "Élő hóranglista Finnországról: hol esik most a legtöbb friss hó, Lappföldtől dél felé, óránként frissítve.",
   "leadCity": "Jelenleg Finnországban {city} kapja a legtöbb friss havat, ahol {value} cm várható a következő héten. Lappföld tarvidékeitől dél felé ez az élő ranglista az ország {count} leghavasabb települését sorolja fel, óránként frissítve.",
   "leadEmpty": "Hol esik most a legtöbb hó Finnországban — Lappföldön vagy délen? Amint megérkeznek az adatok, ez az élő ranglista friss hó szerint rendezi Levit, Kuusamót, Rovaniemit, Kajaanit és a többit."
+ },
+ "snow-iceland": {
+  "title": "Hó Izlandon — élő rangsor",
+  "label": "Izland",
+  "metaTitle": "Hó Izlandon — a leghavasabb pontok élőben",
+  "metaDesc": "Élő hórangsor Izlandhoz: hol esik a legtöbb friss hó, az északi Tröllaskagi-félszigettől a hegyi hágókig, óránként frissítve.",
+  "leadCity": "Izland legerősebb havazása {city} környékén van: {value} cm a következő héten. Az észak viszi szinte az egészet: a Tröllaskagi fjordjai nyárig tartják a havat, míg Reykjavík az enyhe délnyugati parton eső és latyak között tölti a telet. {count} pont hóesés szerint.",
+  "leadEmpty": "Izlandon a kérdés ritkán az, milyen mély a hó, hanem hogy melyik utat zárja el — az Öxnadalsheiði és az északi hágók olyan havazásnál zárnak, amit a főváros alig venne észre. Az összegek besorolják a pontokat, amint elérhetők."
  },
  "snow-japan": {
   "title": "Friss hó Japánban — élő ranglista",
@@ -2062,6 +2086,14 @@
   "metaDesc": "Élő szélhidegérzet-ranglista Finnországról: hol a leghidegebb most az érzet a széllel együtt, Lappföldtől délig, óránként frissítve.",
   "leadCity": "Finnországban jelenleg {city} a leghidegebb érzetű, ahol a szélhidegérzet {value} °C. A széllel együtt Lappföldtől délig ez az élő ranglista a {count} leghidegebb érzetű helyet sorolja fel, óránként frissítve.",
   "leadEmpty": "Hol a leghidegebb az érzet most Finnországban — Lappföldön vagy a belső vidéken? Amint megérkeznek a mérések, ez az élő ranglista szélhidegérzet szerint rangsorolja Sodankylät, Kuusamót, Rovaniemit, Kajaanit és a többit."
+ },
+ "wind-chill-iceland": {
+  "title": "Hőérzet Izlandon — élő rangsor",
+  "label": "Izland",
+  "metaTitle": "Hőérzet Izlandon — a leghidegebb értékek élőben",
+  "metaDesc": "Élő szélhűtés-rangsor Izlandhoz: hol a leghidegebb, ha a szél is beleszámít — az a szám, amely itt többet jelent a hőmérőnél, óránként frissítve.",
+  "leadCity": "{city} éli meg most Izland legkeményebb szélhűtését: {value} °C. A hőmérséklet önmagában nagyon keveset mond ezen a szigeten: egy enyhe 2 °C teljes viharral a háta mögött gyorsabban vonja el a meleget, mint a szélcsendes −10 °C védett helyen. {count} pont, aszerint rendezve, milyen valójában.",
+  "leadEmpty": "Az izlandi előrejelzések nem véletlenül a széllel kezdenek: a hőmérő ritkán megy nagyon mélyre, a kárt pedig szinte mindig a szél okozza. Ez a rangsor összeadja a kettőt, amint mindkét mérés megérkezik."
  },
  "wind-chill-norway": {
   "title": "Hőérzet Norvégiában — élő rangsor",

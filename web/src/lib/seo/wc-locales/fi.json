@@ -207,6 +207,14 @@
   "leadCity": "Suomen kylmin paikka juuri nyt on {city}, jossa mitataan {value} °C. Lapin tuntureilta etelärannikolle – tämä reaaliaikainen lista kokoaa maan {count} kylmintä paikkakuntaa ja päivittyy tunneittain.",
   "leadEmpty": "Missä Suomessa on nyt kylmintä – Lapissa vai sisämaassa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Sodankylän, Kuusamon, Rovaniemen, Helsingin ja muut lämpötilan mukaan."
  },
+ "cold-snap-iceland": {
+  "title": "Kylmä jakso Islannissa — liveranking",
+  "label": "Islanti",
+  "metaTitle": "Kylmä jakso Islannissa — kylmimmät paikat livenä",
+  "metaDesc": "Kylmyyden liveranking Islannille: missä ilma on juuri nyt kylmintä, asumattomasta sisämaasta rannikolle, jonka merivirta pitää leutona, päivittyy tunneittain.",
+  "leadCity": "Islannin kylmin ilma on nyt paikkakunnan {city} yllä, {value} °C. Islanti yltää 66. leveyspiirille ja sen pitäisi olla paljon kylmempi kuin se on: Irmingerin virta pitää rannikon järjettömän leutona, joten oikea kylmyys asuu sisämaassa, kaukana vedestä. {count} paikkaa lämpötilan mukaan.",
+  "leadEmpty": "Reykjavíkin tammikuun keskiarvo on leudompi kuin Varsovan, kaupungin kaksitoista leveysastetta etelämpänä — se on valtameren työtä. Kaukana rannikosta laskelma näyttää aivan toiselta, ja ranking kertoo kuinka paljon heti kun mittaukset saapuvat."
+ },
  "cold-snap-kazakhstan": {
   "title": "Pakkasaalto Kazakstanissa – reaaliaikaiset lämpötilat",
   "label": "Kazakstan",
@@ -1335,6 +1343,14 @@
   "leadCity": "Hondurasin rankin nowcast koskee kaupunkia {city}, jonne on tulossa {value} mm kahden tunnin sisällä. Sade pysyy Karibian puoleisella kyljellä — Sulan tasangolla, jonka Mitch tulvitti vuonna 1998, ja sen takaisessa Aguánin laaksossa — jossa talven nortes pitää sateen käynnissä kauan sen jälkeen kun marraskuu on sulkenut hirmumyrskykauden. {count} kaupunkia, jotka vaihtavat paikkaa tunnista toiseen.",
   "leadEmpty": "Roatán ja Bahían saaret saavat saman Karibian kosteuden kuin mannerrannikko, kun taas Tegucigalpa sijaitsee korkealla vuoristoaltaassa. Ensimmäiset luvut järjestävät San Pedro Sulan, La Ceiban, El Progreson, Cholutecan ja pääkaupungin sademäärän mukaan."
  },
+ "heavy-rain-iceland": {
+  "title": "Rankkasade Islannissa — liveranking",
+  "label": "Islanti",
+  "metaTitle": "Rankkasade Islannissa — märimmät paikat livenä",
+  "metaDesc": "Sateen liveranking Islannille: missä lähimmät kaksi tuntia tuovat eniten vettä, jäätiköiden alaiselta etelärannikolta kuivemmalle pohjoiselle, päivittyy tunneittain.",
+  "leadCity": "Juuri nyt sataa rankimmin paikkakunnalla {city} Islannissa — {value} mm kahden tunnin sisällä. Etelärannikko nappaa lähes kaiken: atlanttinen ilma menee suoraan Mýrdalsjökulliin ja Vatnajökulliin ja jättää vetensä noustessaan, mikä jättää pohjoisen sadevarjoon niiden taakse. {count} paikkaa, päivitetty tunneittain.",
+  "leadEmpty": "Vík í Mýrdal saa reilusti yli 2 000 mm vuodessa, kun taas Akureyri parisataa kilometriä pohjoisempana jäätiköiden takana saa murto-osan. Heti kun lyhyen aikavälin ennuste saapuu, ranking näyttää tämän päivän jaon."
+ },
  "heavy-rain-india": {
   "title": "Rankkasateet Intiassa – reaaliaikainen seuranta",
   "label": "Intia",
@@ -1694,6 +1710,14 @@
   "metaDesc": "Suomen reaaliaikainen lumilista: missä sataa nyt eniten tuoretta lunta, Lapista etelään, tunneittain päivittyvänä.",
   "leadCity": "Eniten tuoretta lunta Suomessa on juuri nyt paikassa {city}, jonne odotetaan {value} cm tulevan viikon aikana. Lapin tuntureilta etelään – tämä reaaliaikainen lista kokoaa maan {count} lumisinta paikkakuntaa ja päivittyy tunneittain.",
   "leadEmpty": "Missä Suomessa sataa nyt eniten lunta – Lapissa vai etelässä? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Levin, Kuusamon, Rovaniemen, Kajaanin ja muut tuoreen lumen mukaan."
+ },
+ "snow-iceland": {
+  "title": "Lumi Islannissa — liveranking",
+  "label": "Islanti",
+  "metaTitle": "Lumi Islannissa — lumisimmat paikat livenä",
+  "metaDesc": "Lumen liveranking Islannille: missä sataa eniten uutta lunta, pohjoisen Tröllaskagin niemimaalta vuoristosolille, päivittyy tunneittain.",
+  "leadCity": "Islannin rankin lumisade on paikkakunnalla {city} — {value} cm tulevan viikon aikana. Pohjoinen saa siitä lähes kaiken: Tröllaskagin vuonot pitävät lumen kesään asti, kun taas Reykjavík leudolla lounaisrannikolla viettää talven sateen ja sohjon välissä. {count} paikkaa lumisateen mukaan.",
+  "leadEmpty": "Islannissa kysymys on harvoin lumen syvyys vaan se, minkä tien se sulkee: Öxnadalsheiði ja pohjoisen solat menevät kiinni lumisateesta, jota pääkaupunki tuskin huomaisi. Kertymät järjestävät paikat heti kun ne ovat saatavilla."
  },
  "snow-japan": {
   "title": "Tuoretta lunta Japanissa – reaaliaikainen lista",
@@ -2062,6 +2086,14 @@
   "metaDesc": "Suomen reaaliaikainen listaus pakkasen purevuudesta: missä tuntuu kylmimmältä juuri nyt, kun tuuli otetaan huomioon, Lapista etelään, päivittyy tunneittain.",
   "leadCity": "Juuri nyt Suomessa tuntuu kylmimmältä kohteessa {city}, pakkasen purevuus {value} °C. Kun tuuli otetaan huomioon Lapista etelään, tämä reaaliaikainen listaus kokoaa {count} paikkaa, joissa tuntuu kylmimmältä, ja päivittyy tunneittain.",
   "leadEmpty": "Missä Suomessa tuntuu kylmimmältä juuri nyt — Lapissa vai sisämaassa? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Sodankylän, Kuusamon, Rovaniemen, Kajaanin ja muut pakkasen purevuuden mukaan."
+ },
+ "wind-chill-iceland": {
+  "title": "Pakkasen purevuus Islannissa — liveranking",
+  "label": "Islanti",
+  "metaTitle": "Pakkasen purevuus Islannissa — kylmimmät tuntemukset livenä",
+  "metaDesc": "Tuulen viileysvaikutuksen liveranking Islannille: missä tuntuu kylmimmältä, kun tuuli lasketaan mukaan — luku, joka merkitsee täällä enemmän kuin lämpömittari, päivittyy tunneittain.",
+  "leadCity": "{city} kokee juuri nyt Islannin ankarimman tuulen viileysvaikutuksen: {value} °C. Pelkkä lämpötila kertoo tällä saarella hyvin vähän: leudot 2 °C täyden myrskyn kanssa vievät lämmön nopeammin kuin tyyni −10 °C suojassa. {count} paikkaa, järjestettynä sen mukaan miltä oikeasti tuntuu.",
+  "leadEmpty": "Islantilaiset ennusteet alkavat tuulesta syystä: lämpömittari laskee harvoin kovin alas, ja vahingon tekee lähes aina tuuli. Tämä ranking laskee molemmat yhteen heti kun kumpikin mittaus saapuu."
  },
  "wind-chill-norway": {
   "title": "Pakkasen purevuus Norjassa — liveranking",

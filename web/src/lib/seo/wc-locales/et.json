@@ -207,6 +207,14 @@
   "leadCity": "Praegu on Soomes kõige külmem paik {city}, kus on {value} °C. Lapimaa tunturitelt lõunarannikuni loetleb see reaalajas edetabel riigi {count} külmimat asulat, mida uuendatakse iga tunni tagant.",
   "leadEmpty": "Kus on Soomes praegu kõige külmem — Lapimaal või sisemaal? Kui andmed saabuvad, järjestab see reaalajas edetabel temperatuuri järgi Sodankylä, Kuusamo, Rovaniemi, Helsingi ja teised asulad."
  },
+ "cold-snap-iceland": {
+  "title": "Külmalaine Islandil — otsepingerida",
+  "label": "Island",
+  "metaTitle": "Külmalaine Islandil — kõige külmemad punktid otse",
+  "metaDesc": "Külma otsepingerida Islandi kohta: kus on õhk praegu kõige külmem, asustamata sisemaalt rannikuni, mida hoiab pehmena merehoovus, uueneb iga tund.",
+  "leadCity": "Islandi kõige külmem õhk on praegu {city} kohal, {value} °C. Island ulatub 66. laiuskraadini ja peaks olema palju külmem, kui ta on: Irmingeri hoovus hoiab rannikut ebamõistlikult pehmena, nii et päris külm elab sisemaal, veest eemal. {count} punkti temperatuuri järgi.",
+  "leadEmpty": "Reykjavíki jaanuari keskmine on pehmem kui Varssavi oma, ehkki Varssavi asub kaksteist laiuskraadi lõuna pool — see on ookeani töö. Rannikust eemal näeb arvutus hoopis teistsugune välja ja pingerida näitab, kui palju, niipea kui mõõtmised saabuvad."
+ },
  "cold-snap-kazakhstan": {
   "title": "Külmalaine Kasahstanis — temperatuurid reaalajas",
   "label": "Kasahstan",
@@ -1335,6 +1343,14 @@
   "leadCity": "Hondurase kõige tugevam lähiprognoos katab linna {city}, kuhu on kahe tunni jooksul oodata {value} mm. Vihm püsib Kariibi mere poolsel küljel: Sula tasandikul, mille Mitch 1998. aastal üle ujutas, ja selle taga oleval Aguáni orul, kus talvised nortes'id hoiavad saju käimas veel kaua pärast seda, kui november orkaanihooaja lõpetab. {count} linna, mis vahetavad tunnist tundi kohti.",
   "leadEmpty": "Roatán ja teised Bahía saared püüavad sama Kariibi niiskust nagu mandriosa rannik, Tegucigalpa asub aga kõrgel mäenõos. Esimesed numbrid järjestavad sademete järgi San Pedro Sula, La Ceiba, El Progreso, Choluteca ja pealinna."
  },
+ "heavy-rain-iceland": {
+  "title": "Paduvihm Islandil — otsepingerida",
+  "label": "Island",
+  "metaTitle": "Paduvihm Islandil — kõige märjemad punktid otse",
+  "metaDesc": "Sademete otsepingerida Islandi kohta: kus toovad lähimad kaks tundi kõige rohkem vihma, liustikukilpide all olevast lõunarannikust kuivema põhjani, uueneb iga tund.",
+  "leadCity": "Praegu sajab kõige tugevamalt {city} juures Islandil — {value} mm kahe tunni jooksul. Lõunarannik püüab peaaegu kõik kinni: Atlandi õhk läheb otse Mýrdalsjökullisse ja Vatnajökullisse ning kaotab tõustes oma vee, mis jätab põhja nende taha vihmavarju. {count} punkti, uuendatud iga tund.",
+  "leadEmpty": "Vík í Mýrdal saab kõvasti üle 2000 mm aastas, samal ajal kui Akureyri paarsada kilomeetrit põhja pool liustike taga püüab murdosa. Niipea kui lühiajaline prognoos saabub, näitab pingerida tänast jaotust."
+ },
  "heavy-rain-india": {
   "title": "Paduvihm Indias — jälgija reaalajas",
   "label": "India",
@@ -1694,6 +1710,14 @@
   "metaDesc": "Reaalajas lumeedetabel Soome kohta: kus sajab praegu kõige rohkem värsket lund, Lapimaalt lõunasse, uuendatud iga tunni tagant.",
   "leadCity": "Praegu sajab Soomes kõige rohkem värsket lund kohas {city}, kuhu on eeloleva nädala jooksul oodata {value} cm. Lapimaa tunturitelt lõunasse loetleb see reaalajas edetabel riigi {count} lumerikkaimat asulat, mida uuendatakse iga tunni tagant.",
   "leadEmpty": "Kus sajab Soomes praegu kõige rohkem lund — Lapimaal või lõunas? Kui andmed saabuvad, järjestab see reaalajas edetabel värske lume järgi Levi, Kuusamo, Rovaniemi, Kajaani ja teised asulad."
+ },
+ "snow-iceland": {
+  "title": "Lumi Islandil — otsepingerida",
+  "label": "Island",
+  "metaTitle": "Lumi Islandil — kõige lumisemad punktid otse",
+  "metaDesc": "Lume otsepingerida Islandi kohta: kus sajab kõige rohkem värsket lund, põhjapoolselt Tröllaskagi poolsaarelt mäekurudeni, uueneb iga tund.",
+  "leadCity": "Islandi tugevaim lumesadu on {city} juures — {value} cm tuleval nädalal. Põhi saab sellest peaaegu kõik: Tröllaskagi fjordid hoiavad lund suveni, samal ajal kui Reykjavík pehmel edelarannikul veedab talve vihma ja lörtsi vahel. {count} punkti lumesaju järgi.",
+  "leadEmpty": "Islandil ei ole küsimus harva selles, kui sügav on lumi, vaid selles, millise tee ta sulgeb — Öxnadalsheiði ja põhja kurud lähevad kinni lumesajuga, mida pealinn vaevu märkaks. Summad järjestavad punktid niipea, kui need on olemas."
  },
  "snow-japan": {
   "title": "Värske lumi Jaapanis — edetabel reaalajas",
@@ -2062,6 +2086,14 @@
   "metaDesc": "Soome reaalajas tuulekülma edetabel: kus tundub praegu kõige külmem, kui tuul arvesse võtta, Lapimaalt lõunasse, uuendatud iga tund.",
   "leadCity": "Praegu tundub Soomes kõige külmem kohas {city}, kus tuulekülm on {value} °C. Kui Lapimaalt lõunasse tuul arvesse võtta, loetleb see reaalajas edetabel {count} paika, kus tundub kõige külmem, uuendatuna iga tunni tagant.",
   "leadEmpty": "Kus tundub Soomes praegu kõige külmem — Lapimaal või sisemaal? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Sodankylä, Kuusamo, Rovaniemi, Kajaani ja teised tuulekülma järgi."
+ },
+ "wind-chill-iceland": {
+  "title": "Tuulekülm Islandil — otsepingerida",
+  "label": "Island",
+  "metaTitle": "Tuulekülm Islandil — kõige külmemad tajutavad väärtused otse",
+  "metaDesc": "Tuulekülma otsepingerida Islandi kohta: kus on kõige külmem, kui tuul kaasa arvata — number, mis tähendab siin rohkem kui kraadiklaas, uueneb iga tund.",
+  "leadCity": "{city} kogeb praegu Islandi karmimat tuulekülma: {value} °C. Temperatuur üksi ütleb sellel saarel väga vähe: pehme 2 °C täistormiga selja taga tõmbab sooja kiiremini kui tuulevaikne −10 °C varjus. {count} punkti, järjestatud selle järgi, kuidas tegelikult on.",
+  "leadEmpty": "Islandi prognoosid algavad tuulest põhjusega: kraadiklaas ei lange harva väga madalale ja kahju teeb peaaegu alati tuul. See pingerida liidab mõlemad kokku niipea, kui mõlemad mõõtmised saabuvad."
  },
  "wind-chill-norway": {
   "title": "Tuulekülm Norras — otsepingerida",

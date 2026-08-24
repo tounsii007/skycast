@@ -207,6 +207,14 @@
   "leadCity": "Finlandiya'da şu anda en soğuk yer {value} °C ile {city}. Laponya'nın çıplak tepelerinden güney kıyısına kadar bu canlı sıralama, ülkenin en soğuk {count} kasabasını saatlik güncellemeyle listeliyor.",
   "leadEmpty": "Finlandiya şu anda nerede en soğuk — Laponya mı yoksa iç kesimler mi? Ölçümler geldiğinde bu canlı sıralama Sodankylä, Kuusamo, Rovaniemi, Helsinki ve daha fazlasını sıcaklığa göre sıralar."
  },
+ "cold-snap-iceland": {
+  "title": "İzlanda'da soğuk dalgası — canlı sıralama",
+  "label": "İzlanda",
+  "metaTitle": "İzlanda'da soğuk dalgası — en soğuk noktalar canlı",
+  "metaDesc": "İzlanda için canlı soğuk sıralaması: havanın şu anda en soğuk olduğu yerler, ıssız iç kesimlerden bir deniz akıntısının ılıman tuttuğu kıyıya, saat başı güncellenir.",
+  "leadCity": "İzlanda'nın en soğuk havası şu anda {city} üzerinde, {value} °C. İzlanda 66° kuzeye kadar uzanır ve olduğundan çok daha soğuk olması gerekirdi: Irminger akıntısı kıyıyı akıl almaz biçimde ılıman tutar, bu yüzden asıl soğuk sudan uzakta, iç kesimlerde oturur. {count} nokta, sıcaklığa göre.",
+  "leadEmpty": "Reykjavík'in ocak ortalaması, on iki enlem derecesi güneydeki Varşova'nınkinden daha ılıktır — bu okyanusun işi. Kıyıdan uzaklaşınca hesap tamamen değişir; ölçümler gelir gelmez sıralama ne kadar değiştiğini gösterecek."
+ },
  "cold-snap-kazakhstan": {
   "title": "Kazakistan'da Soğuk Hava Dalgası — Anlık Sıcaklıklar",
   "label": "Kazakistan",
@@ -1335,6 +1343,14 @@
   "leadCity": "Honduras'ta en yüklü nowcast {city} için: iki saat içinde {value} mm bekleniyor. Yağmur Karayip yamacında kalıyor — Mitch'in 1998'de su bastığı Sula ovası ve gerisindeki Aguán vadisi — ve kış nortesleri, kasım kasırga mevsimini kapattıktan çok sonra bile yağışı sürdürüyor. {count} şehir, saatten saate yer değiştiriyor.",
   "leadEmpty": "Roatán ve Bahía Adaları anakara kıyısıyla aynı Karayip nemini yakalar, Tegucigalpa ise yüksek bir dağ havzasında oturur. İlk rakamlar San Pedro Sula, La Ceiba, El Progreso, Choluteca ve başkenti yağışa göre sıralayacak."
  },
+ "heavy-rain-iceland": {
+  "title": "İzlanda'da şiddetli yağmur — canlı sıralama",
+  "label": "İzlanda",
+  "metaTitle": "İzlanda'da şiddetli yağmur — en ıslak noktalar canlı",
+  "metaDesc": "İzlanda için canlı yağış sıralaması: önümüzdeki iki saatte en çok yağmurun nereye düşeceği, buzul başlıklarının altındaki güney kıyısından daha kurak kuzeye, saat başı güncellenir.",
+  "leadCity": "Şu anda İzlanda'da en şiddetli yağmur {city} çevresinde — iki saat içinde {value} mm. Güney kıyısı neredeyse hepsini yakalar: Atlantik havası doğrudan Mýrdalsjökull ve Vatnajökull'a girer ve tırmanırken suyunu bırakır, bu da kuzeyi arkalarındaki yağmur gölgesinde bırakır. {count} nokta, saat başı güncelleniyor.",
+  "leadEmpty": "Vík í Mýrdal yılda 2.000 mm'nin epey üzerinde alırken, buzulların ardında birkaç yüz kilometre kuzeydeki Akureyri bunun küçük bir kısmını yakalar. Kısa vadeli tahmin gelir gelmez sıralama bugünkü paylaşımı gösterecek."
+ },
  "heavy-rain-india": {
   "title": "Hindistan'da Şiddetli Yağış — Canlı Takip",
   "label": "Hindistan",
@@ -1694,6 +1710,14 @@
   "metaDesc": "Finlandiya için canlı kar sıralaması: şu anda en fazla taze kar nereye yağıyor, Laponya'dan güneye kadar, saatlik güncellenir.",
   "leadCity": "Finlandiya'da şu anda en fazla taze kar, önümüzdeki hafta beklenen {value} cm ile {city}. Laponya'nın çıplak tepelerinden güneye doğru bu canlı sıralama, ülkenin en karlı {count} kasabasını saatlik güncellemeyle listeliyor.",
   "leadEmpty": "Finlandiya şu anda en çok karı nerede alıyor — Laponya mı yoksa güney mi? Ölçümler geldiğinde bu canlı sıralama Levi, Kuusamo, Rovaniemi, Kajaani ve daha fazlasını taze kara göre sıralar."
+ },
+ "snow-iceland": {
+  "title": "İzlanda'da kar — canlı sıralama",
+  "label": "İzlanda",
+  "metaTitle": "İzlanda'da kar — en karlı noktalar canlı",
+  "metaDesc": "İzlanda için canlı kar sıralaması: en çok taze karın nereye yağdığı, kuzeydeki Tröllaskagi yarımadasından dağ geçitlerine, saat başı güncellenir.",
+  "leadCity": "İzlanda'nın en yoğun kar yağışı {city} çevresinde: önümüzdeki hafta {value} cm. Kuzey neredeyse hepsini alır: Tröllaskagi'nin fiyortları karı yaza kadar tutar, Reykjavík ise ılıman güneybatı kıyısında kışı yağmurla sulusepken arasında geçirir. {count} nokta, kar yağışına göre.",
+  "leadEmpty": "İzlanda'da soru nadiren karın ne kadar derin olduğudur; hangi yolu kapattığıdır. Öxnadalsheiði ve kuzey geçitleri, başkentin fark bile etmeyeceği bir yağışta kapanır. Toplamlar geldiği anda noktaları sıralayacak."
  },
  "snow-japan": {
   "title": "Japonya'da Taze Kar — Canlı Sıralama",
@@ -2062,6 +2086,14 @@
   "metaDesc": "Finlandiya için canlı rüzgâr soğuğu sıralaması: rüzgâr da hesaba katıldığında şu an en soğuk hissedilen yerler, Laponya'dan güneye, saat başı güncellenir.",
   "leadCity": "Finlandiya'da şu an en soğuk hissedilen yer {city}, rüzgâr soğuğu {value} °C. Laponya'dan güneye rüzgâr da hesaba katıldığında bu canlı sıralama, en soğuk hissedilen {count} yeri saat başı güncelleyerek listeler.",
   "leadEmpty": "Finlandiya şu an en soğuk nerede hissediliyor — Laponya'da mı, iç kesimlerde mi? Ölçümler geldiğinde bu canlı sıralama Sodankylä, Kuusamo, Rovaniemi, Kajaani ve daha fazlasını rüzgâr soğuğuna göre dizer."
+ },
+ "wind-chill-iceland": {
+  "title": "İzlanda'da hissedilen sıcaklık — canlı sıralama",
+  "label": "İzlanda",
+  "metaTitle": "İzlanda'da hissedilen sıcaklık — en düşük değerler canlı",
+  "metaDesc": "İzlanda için canlı rüzgâr soğutması sıralaması: rüzgâr hesaba katıldığında nerenin en soğuk olduğu — burada termometreden daha çok anlam taşıyan sayı, saat başı güncellenir.",
+  "leadCity": "{city} şu anda İzlanda'nın en sert rüzgâr soğutmasını yaşıyor: {value} °C. Bu adada sıcaklık tek başına çok az şey söyler: arkasında tam bir fırtına olan ılıman 2 °C, siperdeki rüzgârsız −10 °C'den daha hızlı ısı çeker. {count} nokta, gerçekte nasıl olduğuna göre dizilmiş.",
+  "leadEmpty": "İzlanda tahminleri rüzgârla başlar, boşuna değil: termometre nadiren çok aşağı iner, zararı ise neredeyse her zaman rüzgâr verir. Bu sıralama, iki ölçüm birlikte geldiği anda ikisini bir araya getirir."
  },
  "wind-chill-norway": {
   "title": "Norveç'te hissedilen sıcaklık — canlı sıralama",

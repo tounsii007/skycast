@@ -207,6 +207,14 @@
   "leadCity": "Nejchladnějším místem ve Finsku je právě teď {city} s teplotou {value} °C. Od laponských fjeldů po jižní pobřeží přináší tento živý žebříček {count} nejchladnějších obcí země, aktualizovaný každou hodinu.",
   "leadEmpty": "Kde je ve Finsku právě teď nejchladněji — v Laponsku, nebo ve vnitrozemí? Jakmile dorazí měření, tento živý žebříček seřadí Sodankylä, Kuusamo, Rovaniemi, Helsinky a další podle teploty."
  },
+ "cold-snap-iceland": {
+  "title": "Ochlazení na Islandu — živý žebříček",
+  "label": "Island",
+  "metaTitle": "Ochlazení na Islandu — nejchladnější body živě",
+  "metaDesc": "Živý žebříček chladu pro Island: kde je vzduch právě nejstudenější, od neobydleného vnitrozemí po pobřeží, které mírní mořský proud, aktualizováno každou hodinu.",
+  "leadCity": "Nejstudenější vzduch Islandu leží teď nad {city} — {value} °C. Island sahá k 66° severní šířky a měl by být mnohem chladnější, než je: Irmingerův proud drží pobřeží nerozumně mírné, takže opravdový mráz bydlí ve vnitrozemí, daleko od vody. {count} bodů podle teploty.",
+  "leadEmpty": "Lednový průměr Reykjavíku je mírnější než varšavský, přičemž Varšava leží o dvanáct stupňů šířky jižněji — je to práce oceánu. Daleko od pobřeží vypadá výpočet úplně jinak a žebříček ukáže o kolik, jakmile přijdou naměřené hodnoty."
+ },
  "cold-snap-kazakhstan": {
   "title": "Vlna mrazů v Kazachstánu — teploty živě",
   "label": "Kazachstán",
@@ -1335,6 +1343,14 @@
   "leadCity": "Nejvydatnější nowcast v Hondurasu se týká města {city}, kde má do dvou hodin spadnout {value} mm. Déšť zůstává na karibské straně — na nížině Sula, kterou v roce 1998 zaplavil hurikán Mitch, a v údolí Aguánu za ní — kde jej zimní nortes udrží ještě dlouho poté, co listopad uzavře sezonu hurikánů. {count} měst, která si hodinu po hodině mění místa.",
   "leadEmpty": "Roatán a Islas de la Bahía chytají stejnou karibskou vlhkost jako pevninské pobřeží, zatímco Tegucigalpa leží vysoko v horské kotlině. První čísla seřadí San Pedro Sula, La Ceibu, El Progreso, Cholutecu a hlavní město podle srážek."
  },
+ "heavy-rain-iceland": {
+  "title": "Přívalový déšť na Islandu — živý žebříček",
+  "label": "Island",
+  "metaTitle": "Přívalový déšť na Islandu — nejmokřejší body živě",
+  "metaDesc": "Živý žebříček srážek pro Island: kde nejbližší dvě hodiny přinesou nejvíc deště, od jižního pobřeží pod ledovcovými čepicemi po sušší sever, aktualizováno každou hodinu.",
+  "leadCity": "Nejsilněji teď prší u {city} na Islandu — {value} mm během dvou hodin. Jižní pobřeží zachytí skoro všechno: atlantský vzduch jde přímo do Mýrdalsjökullu a Vatnajökullu a při stoupání ztrácí vodu, což nechává sever ve srážkovém stínu za nimi. {count} bodů, obnovováno každou hodinu.",
+  "leadEmpty": "Vík í Mýrdal dostane pořádně přes 2000 mm ročně, zatímco Akureyri pár set kilometrů severněji za ledovcovými čepicemi chytí zlomek. Jakmile přijde krátkodobá předpověď, žebříček ukáže dnešní rozdělení."
+ },
  "heavy-rain-india": {
   "title": "Vydatný déšť v Indii — živý přehled",
   "label": "Indie",
@@ -1694,6 +1710,14 @@
   "metaDesc": "Živý žebříček sněhu pro Finsko: kde právě teď padá nejvíc čerstvého sněhu, od Laponska na jih, aktualizovaný každou hodinu.",
   "leadCity": "Nejvíc čerstvého sněhu hlásí ve Finsku právě teď {city}, kde se v příštím týdnu očekává {value} cm. Od laponských fjeldů směrem na jih přináší tento živý žebříček {count} nejzasněženějších obcí země, aktualizovaný každou hodinu.",
   "leadEmpty": "Kde ve Finsku právě teď padá nejvíc sněhu — v Laponsku, nebo na jihu? Jakmile dorazí měření, tento živý žebříček seřadí Levi, Kuusamo, Rovaniemi, Kajaani a další podle čerstvého sněhu."
+ },
+ "snow-iceland": {
+  "title": "Sníh na Islandu — živý žebříček",
+  "label": "Island",
+  "metaTitle": "Sníh na Islandu — nejzasněženější body živě",
+  "metaDesc": "Živý žebříček sněhu pro Island: kde padá nejvíc čerstvého sněhu, od poloostrova Tröllaskagi na severu po horské průsmyky, aktualizováno každou hodinu.",
+  "leadCity": "Nejsilnější sněžení na Islandu je u {city} — {value} cm v nadcházejícím týdnu. Sever bere skoro všechno: fjordy Tröllaskagi drží sníh až do léta, zatímco Reykjavík na mírném jihozápadním pobřeží tráví zimu mezi deštěm a břečkou. {count} bodů podle sněžení.",
+  "leadEmpty": "Na Islandu otázka málokdy zní, jak hluboký je sníh, ale kterou silnici zavře — Öxnadalsheiði a severní průsmyky zavírají při sněžení, kterého by si hlavní město sotva všimlo. Úhrny seřadí body, jakmile budou k dispozici."
  },
  "snow-japan": {
   "title": "Čerstvý sníh v Japonsku — živý žebříček",
@@ -2062,6 +2086,14 @@
   "metaDesc": "Živý žebříček pocitové teploty pro Finsko: kde je právě teď nejchladněji po započtení větru, od Laponska na jih, aktualizováno každou hodinu.",
   "leadCity": "Nejchladněji je právě teď ve Finsku ve městě {city}, s pocitovou teplotou {value} °C. Po započtení větru od Laponska na jih tento živý žebříček uvádí {count} míst, kde je nejchladněji, aktualizováno každou hodinu.",
   "leadEmpty": "Kde je ve Finsku právě teď nejchladněji — v Laponsku, nebo ve vnitrozemí? Jakmile dorazí měření, tento živý žebříček seřadí města jako Sodankylä, Kuusamo, Rovaniemi či Kajaani podle pocitové teploty."
+ },
+ "wind-chill-iceland": {
+  "title": "Pocitová teplota na Islandu — živý žebříček",
+  "label": "Island",
+  "metaTitle": "Pocitová teplota na Islandu — nejnižší hodnoty živě",
+  "metaDesc": "Živý žebříček ochlazení větrem pro Island: kde je nejchladněji, jakmile se započítá vítr — číslo, které tu znamená víc než teploměr, aktualizováno každou hodinu.",
+  "leadCity": "{city} má právě teď nejtvrdší ochlazení větrem na Islandu: {value} °C. Samotná teplota na tomhle ostrově říká velmi málo: mírné 2 °C s plnou vichřicí v zádech vytáhnou teplo rychleji než bezvětrných −10 °C v závětří. {count} bodů, seřazených podle toho, jak to doopravdy je.",
+  "leadEmpty": "Islandské předpovědi začínají větrem z dobrého důvodu: teploměr klesá zřídka moc nízko a škodu skoro vždycky nadělá vítr. Tenhle žebříček dává obojí dohromady, jakmile dorazí obě hodnoty."
  },
  "wind-chill-norway": {
   "title": "Pocitová teplota v Norsku — živý žebříček",

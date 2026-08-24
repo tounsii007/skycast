@@ -207,6 +207,14 @@
   "leadCity": "Najchladnejším miestom Fínska je práve {city} s {value} °C. Od laponských holí až dolu na južné pobrežie zoraďuje tento živý rebríček {count} najchladnejších obcí krajiny s hodinovou aktualizáciou.",
   "leadEmpty": "Kde je teraz vo Fínsku najchladnejšie — v Laponsku, alebo vo vnútrozemí? Len čo dorazia merania, tento živý rebríček zoradí Sodankylä, Kuusamo, Rovaniemi, Helsinki a ďalšie podľa teploty."
  },
+ "cold-snap-iceland": {
+  "title": "Ochladenie na Islande — živý rebríček",
+  "label": "Island",
+  "metaTitle": "Ochladenie na Islande — najchladnejšie body naživo",
+  "metaDesc": "Živý rebríček chladu pre Island: kde je vzduch práve najstudenší, od neobývaného vnútrozemia po pobrežie, ktoré mierni morský prúd, aktualizované každú hodinu.",
+  "leadCity": "Najstudenší vzduch Islandu leží teraz nad {city} — {value} °C. Island siaha k 66° severnej šírky a mal by byť oveľa chladnejší, než je: Irmingerov prúd drží pobrežie nerozumne mierne, takže naozajstný mráz býva vo vnútrozemí, ďaleko od vody. {count} bodov podľa teploty.",
+  "leadEmpty": "Januárový priemer Reykjavíku je miernejší než varšavský, pričom Varšava leží o dvanásť stupňov šírky južnejšie — je to práca oceánu. Ďaleko od pobrežia vyzerá výpočet úplne inak a rebríček ukáže o koľko, len čo prídu namerané hodnoty."
+ },
  "cold-snap-kazakhstan": {
   "title": "Vlna mrazu v Kazachstane — teploty naživo",
   "label": "Kazachstan",
@@ -1335,6 +1343,14 @@
   "leadCity": "Najvýdatnejší nowcast v Hondurase pokrýva {city}, kde má do dvoch hodín spadnúť {value} mm. Dážď zostáva na karibskej strane — na Sulskej nížine, ktorú v roku 1998 zaplavil hurikán Mitch, a v údolí rieky Aguán za ňou — kde zimné nortes udržiavajú zrážky dlho po tom, čo november uzavrie sezónu hurikánov. {count} miest, ktoré si menia poradie hodinu po hodine.",
   "leadEmpty": "Roatán a Zálivové ostrovy chytajú tú istú karibskú vlhkosť ako pobrežie pevniny, kým Tegucigalpa leží vysoko v horskej kotline. Prvé čísla zoradia San Pedro Sulu, La Ceibu, El Progreso, Choluteku a hlavné mesto podľa úhrnu zrážok."
  },
+ "heavy-rain-iceland": {
+  "title": "Prívalový dážď na Islande — živý rebríček",
+  "label": "Island",
+  "metaTitle": "Prívalový dážď na Islande — najmokrejšie body naživo",
+  "metaDesc": "Živý rebríček zrážok pre Island: kde najbližšie dve hodiny prinesú najviac dažďa, od južného pobrežia pod ľadovcovými čiapkami po suchší sever, aktualizované každú hodinu.",
+  "leadCity": "Najsilnejšie teraz prší pri {city} na Islande — {value} mm počas dvoch hodín. Južné pobrežie zachytí takmer všetko: atlantický vzduch ide priamo do Mýrdalsjökullu a Vatnajökullu a pri stúpaní stráca vodu, čo necháva sever v zrážkovom tieni za nimi. {count} bodov, obnovované každú hodinu.",
+  "leadEmpty": "Vík í Mýrdal dostane poriadne cez 2000 mm ročne, kým Akureyri pár sto kilometrov severnejšie za ľadovcovými čiapkami chytí zlomok. Len čo príde krátkodobá predpoveď, rebríček ukáže dnešné rozdelenie."
+ },
  "heavy-rain-india": {
   "title": "Výdatný dážď v Indii — sledovanie naživo",
   "label": "India",
@@ -1694,6 +1710,14 @@
   "metaDesc": "Živý rebríček snehu vo Fínsku: kde práve teraz padá najviac čerstvého snehu, od Laponska smerom na juh, aktualizované každú hodinu.",
   "leadCity": "Najviac čerstvého snehu má práve teraz vo Fínsku {city}, kde sa v nadchádzajúcom týždni očakáva {value} cm. Od laponských holí smerom na juh zoraďuje tento živý rebríček {count} najzasneženejších obcí krajiny s hodinovou aktualizáciou.",
   "leadEmpty": "Kde vo Fínsku teraz padá najviac snehu — v Laponsku, alebo na juhu? Len čo dorazia merania, tento živý rebríček zoradí Levi, Kuusamo, Rovaniemi, Kajaani a ďalšie podľa čerstvého snehu."
+ },
+ "snow-iceland": {
+  "title": "Sneh na Islande — živý rebríček",
+  "label": "Island",
+  "metaTitle": "Sneh na Islande — najzasneženejšie body naživo",
+  "metaDesc": "Živý rebríček snehu pre Island: kde padá najviac čerstvého snehu, od polostrova Tröllaskagi na severe po horské priesmyky, aktualizované každú hodinu.",
+  "leadCity": "Najsilnejšie sneženie na Islande je pri {city} — {value} cm v nadchádzajúcom týždni. Sever berie takmer všetko: fjordy Tröllaskagi držia sneh až do leta, kým Reykjavík na miernom juhozápadnom pobreží trávi zimu medzi dažďom a kašou. {count} bodov podľa sneženia.",
+  "leadEmpty": "Na Islande otázka málokedy znie, aký hlboký je sneh, ale ktorú cestu zavrie — Öxnadalsheiði a severné priesmyky zatvárajú pri snežení, ktoré by hlavné mesto sotva zbadalo. Úhrny zoradia body, len čo budú k dispozícii."
  },
  "snow-japan": {
   "title": "Čerstvý sneh v Japonsku — rebríček naživo",
@@ -2062,6 +2086,14 @@
   "metaDesc": "Živý rebríček pocitového chladu pre Fínsko: kde je po započítaní vetra práve pocitovo najchladnejšie, od Laponska smerom na juh, aktualizované každú hodinu.",
   "leadCity": "Pocitovo najchladnejšie je vo Fínsku práve teraz v meste {city} s pocitovou teplotou {value} °C. Po započítaní vetra od Laponska smerom na juh uvádza tento živý rebríček {count} miest, kde je pocitovo najchladnejšie, s hodinovou aktualizáciou.",
   "leadEmpty": "Kde je vo Fínsku pocitovo najchladnejšie — v Laponsku, alebo vo vnútrozemí? Len čo pribudnú merania, tento živý rebríček zoradí Sodankylä, Kuusamo, Rovaniemi, Kajaani a ďalšie podľa pocitového chladu."
+ },
+ "wind-chill-iceland": {
+  "title": "Pocitová teplota na Islande — živý rebríček",
+  "label": "Island",
+  "metaTitle": "Pocitová teplota na Islande — najnižšie hodnoty naživo",
+  "metaDesc": "Živý rebríček ochladenia vetrom pre Island: kde je najchladnejšie, keď sa započíta vietor — číslo, ktoré tu znamená viac než teplomer, aktualizované každú hodinu.",
+  "leadCity": "{city} má práve teraz najtvrdšie ochladenie vetrom na Islande: {value} °C. Samotná teplota na tomto ostrove hovorí veľmi málo: mierne 2 °C s plnou víchricou v chrbte vytiahnu teplo rýchlejšie než bezvetrných −10 °C v závetrí. {count} bodov, zoradených podľa toho, aké to naozaj je.",
+  "leadEmpty": "Islandské predpovede sa začínajú vetrom z dobrého dôvodu: teplomer klesá zriedka veľmi nízko a škodu takmer vždy narobí vietor. Tento rebríček dáva oboje dokopy, len čo dorazia obe hodnoty."
  },
  "wind-chill-norway": {
   "title": "Pocitová teplota v Nórsku — živý rebríček",

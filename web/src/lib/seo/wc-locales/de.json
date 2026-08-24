@@ -207,6 +207,14 @@
   "leadCity": "Der kälteste Ort in Finnland ist derzeit {city} mit {value} °C. Von den Fjells Lapplands bis zur Südküste listet dieses Live-Ranking die {count} kältesten Orte des Landes, stündlich aktualisiert.",
   "leadEmpty": "Wo ist es in Finnland gerade am kältesten — in Lappland oder im Landesinneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Sodankylä, Kuusamo, Rovaniemi, Helsinki und weitere nach Temperatur."
  },
+ "cold-snap-iceland": {
+  "title": "Kälteeinbruch in Island — Live-Rangliste",
+  "label": "Island",
+  "metaTitle": "Kälteeinbruch in Island — die kältesten Orte live",
+  "metaDesc": "Live-Kälteranking für Island: wo die Luft gerade am kältesten ist, vom unbewohnten Hochland bis zur Küste, die eine Meeresströmung mild hält, stündlich aktualisiert.",
+  "leadCity": "Die kälteste Luft Islands liegt derzeit über {city}, {value} °C. Island reicht bis 66° Nord und müsste weit kälter sein, als es ist — der Irmingerstrom hält die Küste unvernünftig mild, weshalb die eigentliche Kälte im Landesinneren wohnt, fern vom Wasser. {count} Orte nach Temperatur.",
+  "leadEmpty": "Reykjavíks Januarmittel ist milder als das von Warschau, einer Stadt zwölf Breitengrade weiter südlich — das ist das Werk des Ozeans. Abseits der Küste sieht die Rechnung völlig anders aus, und das Ranking zeigt um wie viel, sobald Messwerte eintreffen."
+ },
  "cold-snap-kazakhstan": {
   "title": "Kälteeinbruch in Kasachstan — Live-Temperaturen",
   "label": "Kasachstan",
@@ -1335,6 +1343,14 @@
   "leadCity": "Der kräftigste Nowcast in Honduras liegt über {city}: Dort sind {value} mm binnen zwei Stunden fällig. Der Regen bleibt auf der karibischen Seite — der Sula-Ebene, die Mitch 1998 überflutete, und dem Aguán-Tal dahinter —, wo winterliche Nortes ihn noch lange fallen lassen, nachdem der November die Hurrikansaison beendet hat. {count} Städte, die stündlich die Plätze tauschen.",
   "leadEmpty": "Roatán und die Islas de la Bahía fangen dieselbe karibische Feuchte ab wie die Küste des Festlands, während Tegucigalpa hoch in einem Bergbecken liegt. Die ersten Zahlen reihen San Pedro Sula, La Ceiba, El Progreso, Choluteca und die Hauptstadt nach Niederschlag."
  },
+ "heavy-rain-iceland": {
+  "title": "Starkregen in Island — Live-Rangliste",
+  "label": "Island",
+  "metaTitle": "Starkregen in Island — die nassesten Orte live",
+  "metaDesc": "Live-Regenranking für Island: wo die nächsten zwei Stunden den meisten Regen bringen, von der Südküste unter den Eiskappen bis in den trockeneren Norden, stündlich aktualisiert.",
+  "leadCity": "Gerade regnet es bei {city} in Island am stärksten — {value} mm binnen zwei Stunden. Die Südküste fängt beinahe alles ab: Atlantikluft läuft direkt in Mýrdalsjökull und Vatnajökull hinein und verliert ihr Wasser beim Aufsteigen, was den Norden im Regenschatten dahinter zurücklässt. {count} Orte, stündlich aktualisiert.",
+  "leadEmpty": "Vík í Mýrdal bekommt weit über 2.000 mm im Jahr, während Akureyri, ein paar hundert Kilometer nördlich hinter den Eiskappen, nur einen Bruchteil abbekommt. Sobald der Nowcast vorliegt, zeigt das Ranking die heutige Aufteilung."
+ },
  "heavy-rain-india": {
   "title": "Starkregen in Indien — Live-Tracker",
   "label": "Indien",
@@ -1694,6 +1710,14 @@
   "metaDesc": "Live-Schneeranking für Finnland: wo gerade der meiste Neuschnee fällt, von Lappland südwärts, stündlich aktualisiert.",
   "leadCity": "Den meisten Neuschnee in Finnland gibt es derzeit in {city}, mit {value} cm in der kommenden Woche. Von den Fjells Lapplands südwärts listet dieses Live-Ranking die {count} schneereichsten Orte des Landes, stündlich aktualisiert.",
   "leadEmpty": "Wo fällt in Finnland gerade der meiste Schnee — in Lappland oder im Süden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Levi, Kuusamo, Rovaniemi, Kajaani und weitere nach Neuschnee."
+ },
+ "snow-iceland": {
+  "title": "Schnee in Island — Live-Rangliste",
+  "label": "Island",
+  "metaTitle": "Schnee in Island — die schneereichsten Orte live",
+  "metaDesc": "Live-Schneeranking für Island: wo der meiste Neuschnee fällt, von der Halbinsel Tröllaskagi im Norden bis zu den Gebirgspässen, stündlich aktualisiert.",
+  "leadCity": "Islands stärkster Schneefall liegt bei {city} — {value} cm in der kommenden Woche. Der Norden bekommt das meiste davon: Die Fjorde des Tröllaskagi halten den Schnee bis in den Sommer, während Reykjavík an der milden Südwestküste den Winter zwischen Regen und Matsch verbringt. {count} Orte nach Schneefall.",
+  "leadEmpty": "In Island lautet die Frage selten, wie tief der Schnee liegt, sondern welche Straße er sperrt — die Öxnadalsheiði und die Pässe des Nordens schließen bei einem Schneefall, den die Hauptstadt kaum bemerken würde. Sobald die Summen vorliegen, werden die Orte gereiht."
  },
  "snow-japan": {
   "title": "Neuschnee in Japan — Live-Ranking",
@@ -2062,6 +2086,14 @@
   "metaDesc": "Live-Wind-Chill-Ranking für Finnland: wo es sich gerade am kältesten anfühlt, wenn der Wind einberechnet wird, von Lappland südwärts, stündlich aktualisiert.",
   "leadCity": "Am kältesten fühlt es sich in Finnland derzeit in {city} an, bei einem Wind-Chill von {value} °C. Mit einberechnetem Wind von Lappland südwärts führt dieses Live-Ranking die {count} Orte auf, an denen es sich am kältesten anfühlt, stündlich aktualisiert.",
   "leadEmpty": "Wo fühlt es sich in Finnland gerade am kältesten an — in Lappland oder im Landesinneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Sodankylä, Kuusamo, Rovaniemi, Kajaani und weitere nach Wind-Chill."
+ },
+ "wind-chill-iceland": {
+  "title": "Windchill in Island — Live-Rangliste",
+  "label": "Island",
+  "metaTitle": "Windchill in Island — die kältesten gefühlten Temperaturen live",
+  "metaDesc": "Live-Windchill-Ranking für Island: wo es sich am kältesten anfühlt, sobald der Wind mitzählt — die Zahl, die hier mehr zählt als das Thermometer, stündlich aktualisiert.",
+  "leadCity": "{city} hat derzeit den härtesten Windchill Islands: {value} °C. Die Temperatur allein sagt auf dieser Insel sehr wenig — milde 2 °C mit vollem Sturm dahinter ziehen die Wärme schneller ab als windstille −10 °C im Schutz. {count} Orte, danach gereiht, wie es sich tatsächlich anfühlt.",
+  "leadEmpty": "Isländische Vorhersagen beginnen aus gutem Grund mit dem Wind: Das Thermometer geht selten sehr tief, der Wind richtet fast immer den Schaden an. Dieses Ranking bringt beides zusammen, sobald beide Messwerte vorliegen."
  },
  "wind-chill-norway": {
   "title": "Windchill in Norwegen — Live-Rangliste",

@@ -207,6 +207,14 @@
   "leadCity": "Najzimniejszym miejscem w Finlandii jest w tej chwili {city} z odczytem {value} °C. Od fjeldów Laponii po południowe wybrzeże ten ranking na żywo zestawia {count} najzimniejszych miejscowości kraju, aktualizowany co godzinę.",
   "leadEmpty": "Gdzie jest teraz najzimniej w Finlandii — w Laponii czy w głębi kraju? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Sodankylä, Kuusamo, Rovaniemi, Helsinki i inne miejscowości według temperatury."
  },
+ "cold-snap-iceland": {
+  "title": "Fala chłodu na Islandii — ranking na żywo",
+  "label": "Islandia",
+  "metaTitle": "Fala chłodu na Islandii — najzimniejsze punkty na żywo",
+  "metaDesc": "Ranking chłodu na żywo dla Islandii: gdzie powietrze jest w tej chwili najzimniejsze, od niezamieszkanego wnętrza po wybrzeże, które łagodzi prąd morski, aktualizowany co godzinę.",
+  "leadCity": "Najzimniejsze powietrze Islandii leży teraz nad {city} — {value} °C. Islandia sięga 66° szerokości północnej i powinna być o wiele zimniejsza, niż jest: Prąd Irmingera utrzymuje wybrzeże nierozsądnie łagodne, więc prawdziwe zimno mieszka w głębi wyspy, z dala od wody. {count} punktów według temperatury.",
+  "leadEmpty": "Styczniowa średnia Reykjavíku jest łagodniejsza niż warszawska, a Warszawa leży dwanaście stopni szerokości dalej na południe — to dzieło oceanu. Z dala od wybrzeża rachunek wygląda zupełnie inaczej, a ranking pokaże o ile, gdy tylko spłyną pomiary."
+ },
  "cold-snap-kazakhstan": {
   "title": "Atak mrozu w Kazachstanie — temperatury na żywo",
   "label": "Kazachstan",
@@ -1335,6 +1343,14 @@
   "leadCity": "Najwyższy nowcast w Hondurasie obejmuje miasto {city}, gdzie w ciągu dwóch godzin ma spaść {value} mm. Deszcz trzyma się karaibskiego skrzydła — doliny Sula, którą Mitch zalał w 1998 roku, i leżącej za nią doliny Aguán — gdzie zimowe nortes każą mu padać długo po tym, jak listopad zamknie sezon huraganowy. {count} miast zmieniających miejsca z godziny na godzinę.",
   "leadEmpty": "Roatán i Islas de la Bahía łapią tę samą karaibską wilgoć co wybrzeże kontynentu, podczas gdy Tegucigalpa leży wysoko w górskiej kotlinie. Pierwsze liczby uszeregują San Pedro Sulę, La Ceibę, El Progreso, Cholutecę i stolicę według opadu."
  },
+ "heavy-rain-iceland": {
+  "title": "Ulewy na Islandii — ranking na żywo",
+  "label": "Islandia",
+  "metaTitle": "Ulewy na Islandii — najbardziej mokre punkty na żywo",
+  "metaDesc": "Ranking opadów na żywo dla Islandii: gdzie najbliższe dwie godziny przyniosą najwięcej deszczu, od południowego wybrzeża pod czapami lodowymi po suchszą północ, aktualizowany co godzinę.",
+  "leadCity": "Najmocniej pada teraz przy {city} na Islandii — {value} mm w ciągu dwóch godzin. Południowe wybrzeże przechwytuje niemal wszystko: powietrze atlantyckie wchodzi prosto w Mýrdalsjökull i Vatnajökull i gubi wodę przy wznoszeniu, co zostawia północ w cieniu opadowym za nimi. {count} punktów, odświeżanych co godzinę.",
+  "leadEmpty": "Vík í Mýrdal dostaje grubo ponad 2000 mm rocznie, podczas gdy Akureyri, kilkaset kilometrów dalej na północ za czapami lodowymi, łapie ułamek tego. Gdy tylko pojawi się prognoza krótkoterminowa, ranking pokaże dzisiejszy podział."
+ },
  "heavy-rain-india": {
   "title": "Ulewne deszcze w Indiach — monitoring na żywo",
   "label": "Indie",
@@ -1694,6 +1710,14 @@
   "metaDesc": "Ranking śniegu w Finlandii na żywo: gdzie spada teraz najwięcej świeżego śniegu, od Laponii ku południu, aktualizowany co godzinę.",
   "leadCity": "Najwięcej świeżego śniegu w Finlandii spada obecnie w miejscowości {city} — {value} cm spodziewane w nadchodzącym tygodniu. Od fjeldów Laponii ku południu ten ranking na żywo zestawia {count} najbardziej ośnieżonych miejscowości kraju, aktualizowany co godzinę.",
   "leadEmpty": "Gdzie w Finlandii spada teraz najwięcej śniegu — w Laponii czy na południu? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Levi, Kuusamo, Rovaniemi, Kajaani i inne miejscowości według świeżego śniegu."
+ },
+ "snow-iceland": {
+  "title": "Śnieg na Islandii — ranking na żywo",
+  "label": "Islandia",
+  "metaTitle": "Śnieg na Islandii — najbardziej ośnieżone punkty na żywo",
+  "metaDesc": "Ranking śniegu na żywo dla Islandii: gdzie sypie najwięcej świeżego śniegu, od półwyspu Tröllaskagi na północy po przełęcze górskie, aktualizowany co godzinę.",
+  "leadCity": "Najmocniejszy opad śniegu na Islandii jest przy {city} — {value} cm w nadchodzącym tygodniu. Północ bierze prawie wszystko: fiordy Tröllaskagi trzymają śnieg aż do lata, podczas gdy Reykjavík na łagodnym południowo-zachodnim wybrzeżu spędza zimę między deszczem a breją. {count} punktów według opadu śniegu.",
+  "leadEmpty": "Na Islandii pytanie rzadko brzmi, jak głęboki jest śnieg, tylko którą drogę zamyka — Öxnadalsheiði i przełęcze północy zamykają się przy opadzie, którego stolica ledwie by zauważyła. Sumy uszeregują punkty, gdy tylko spłyną."
  },
  "snow-japan": {
   "title": "Świeży śnieg w Japonii — ranking na żywo",
@@ -2062,6 +2086,14 @@
   "metaDesc": "Ranking wychłodzenia wiatrem dla Finlandii na żywo: gdzie po uwzględnieniu wiatru jest teraz najzimniej, od Laponii na południe, aktualizacja co godzinę.",
   "leadCity": "Odczuwalnie najzimniej w Finlandii jest teraz w miejscowości {city} — temperatura odczuwalna wynosi {value} °C. Po uwzględnieniu wiatru od Laponii na południe ten ranking na żywo wymienia {count} miejsc, w których jest najzimniej, aktualizowany co godzinę.",
   "leadEmpty": "Gdzie w Finlandii jest teraz odczuwalnie najzimniej — w Laponii czy w głębi kraju? Gdy napłyną odczyty, ten ranking na żywo uszereguje Sodankylä, Kuusamo, Rovaniemi, Kajaani i inne według temperatury odczuwalnej."
+ },
+ "wind-chill-iceland": {
+  "title": "Odczuwalna temperatura na Islandii — ranking na żywo",
+  "label": "Islandia",
+  "metaTitle": "Odczuwalna temperatura na Islandii — najzimniejsze wartości na żywo",
+  "metaDesc": "Ranking odczuwalnej temperatury na żywo dla Islandii: gdzie jest najzimniej, gdy doliczy się wiatr — liczba, która znaczy tu więcej niż termometr, aktualizowany co godzinę.",
+  "leadCity": "{city} ma w tej chwili najostrzejsze odczucie chłodu na Islandii: {value} °C. Sama temperatura mówi na tej wyspie bardzo niewiele — łagodne 2 °C z pełnym sztormem za plecami wysysają ciepło szybciej niż bezwietrzne −10 °C w osłonie. {count} punktów, uszeregowanych według tego, jak jest naprawdę.",
+  "leadEmpty": "Islandzkie prognozy zaczynają od wiatru nie bez powodu: termometr rzadko schodzi bardzo nisko, a szkody prawie zawsze robi wiatr. Ten ranking łączy jedno z drugim, gdy tylko spłyną oba pomiary."
  },
  "wind-chill-norway": {
   "title": "Odczuwalna temperatura w Norwegii — ranking na żywo",

@@ -207,6 +207,14 @@
   "leadCity": "Najhladneje je na Finskem trenutno v mestu {city}, kjer je {value} °C. Od finske Laponske do južne obale ta živa lestvica prikazuje {count} najhladnejših krajev v državi in se posodablja vsako uro.",
   "leadEmpty": "Kje je na Finskem trenutno najhladneje — na Laponskem ali v notranjosti? Ko prispejo meritve, ta živa lestvica razvrsti Sodankylä, Kuusamo, Rovaniemi, Helsinki in druge kraje po temperaturi."
  },
+ "cold-snap-iceland": {
+  "title": "Ohladitev na Islandiji — lestvica v živo",
+  "label": "Islandija",
+  "metaTitle": "Ohladitev na Islandiji — najhladnejše točke v živo",
+  "metaDesc": "Lestvica mraza v živo za Islandijo: kje je zrak najhladnejši prav zdaj, od nenaseljene notranjosti do obale, ki jo morski tok ohranja blago, osveženo vsako uro.",
+  "leadCity": "Najhladnejši zrak Islandije leži zdaj nad {city} — {value} °C. Islandija sega do 66° severne širine in bi morala biti veliko hladnejša, kot je: Irmingerjev tok drži obalo nerazumno blago, zato pravi mraz prebiva v notranjosti, stran od vode. {count} točk po temperaturi.",
+  "leadEmpty": "Januarsko povprečje Reykjavíka je blažje od varšavskega, Varšava pa leži dvanajst stopinj širine južneje — delo oceana. Stran od obale je račun povsem drugačen, in lestvica bo pokazala za koliko takoj, ko pridejo izmerjene vrednosti."
+ },
  "cold-snap-kazakhstan": {
   "title": "Ohladitev v Kazahstanu — temperature v živo",
   "label": "Kazahstan",
@@ -1335,6 +1343,14 @@
   "leadCity": "Napoved v Hondurasu daje največ dežja mestu {city}, in sicer {value} mm v dveh urah. Dež ostaja na karibski strani — na ravnini Sula, ki jo je leta 1998 poplavil Mitch, in v dolini Aguána za njo — kjer ga zimski nortes ohranjajo še dolgo potem, ko se novembra konča sezona orkanov. {count} mest, ki si menjajo mesta iz ure v uro.",
   "leadEmpty": "Roatán in Zalivski otoki lovijo isto karibsko vlago kot obala na celini, Tegucigalpa pa leži visoko v gorski kotlini. Prve številke bodo razvrstile San Pedro Sulo, La Ceibo, El Progreso, Choluteco in glavno mesto po padavinah."
  },
+ "heavy-rain-iceland": {
+  "title": "Močan dež na Islandiji — lestvica v živo",
+  "label": "Islandija",
+  "metaTitle": "Močan dež na Islandiji — najbolj mokre točke v živo",
+  "metaDesc": "Lestvica padavin v živo za Islandijo: kje bosta naslednji dve uri dali največ dežja, od južne obale pod ledenimi kapami do bolj suhega severa, osveženo vsako uro.",
+  "leadCity": "Najmočneje trenutno dežuje pri {city} na Islandiji — {value} mm v dveh urah. Južna obala prestreže skoraj vse: atlantski zrak gre naravnost v Mýrdalsjökull in Vatnajökull ter med vzpenjanjem izgubi vodo, kar sever pusti v dežni senci zadaj. {count} točk, osveženih vsako uro.",
+  "leadEmpty": "Vík í Mýrdal dobi krepko čez 2000 mm na leto, medtem ko Akureyri, nekaj sto kilometrov severneje za ledenimi kapami, ujame le delček. Takoj ko pride kratkoročna napoved, lestvica pokaže današnjo razdelitev."
+ },
  "heavy-rain-india": {
   "title": "Močan dež v Indiji — sledilnik v živo",
   "label": "Indija",
@@ -1694,6 +1710,14 @@
   "metaDesc": "Živa lestvica snega za Finsko: kje trenutno pada največ svežega snega, od Laponske proti jugu, posodobljena vsako uro.",
   "leadCity": "Največ svežega snega na Finskem je trenutno v mestu {city}, kjer v prihodnjem tednu pričakujejo {value} cm. Od finske Laponske proti jugu ta živa lestvica prikazuje {count} najbolj zasneženih krajev v državi in se posodablja vsako uro.",
   "leadEmpty": "Kje na Finskem trenutno pada največ snega — na Laponskem ali na jugu? Ko prispejo meritve, ta živa lestvica razvrsti Levi, Kuusamo, Rovaniemi, Kajaani in druge kraje po svežem snegu."
+ },
+ "snow-iceland": {
+  "title": "Sneg na Islandiji — lestvica v živo",
+  "label": "Islandija",
+  "metaTitle": "Sneg na Islandiji — najbolj zasnežene točke v živo",
+  "metaDesc": "Lestvica snega v živo za Islandijo: kje pade največ svežega snega, od polotoka Tröllaskagi na severu do gorskih prelazov, osveženo vsako uro.",
+  "leadCity": "Najmočneje sneži na Islandiji pri {city} — {value} cm v prihodnjem tednu. Sever pobere skoraj vse: fjordi Tröllaskagija držijo sneg vse do poletja, medtem ko Reykjavík na blagi jugozahodni obali zimo preživi med dežjem in brozgo. {count} točk po sneženju.",
+  "leadEmpty": "Na Islandiji se vprašanje redko glasi, kako globok je sneg, temveč katero cesto zapre — Öxnadalsheiði in severni prelazi se zaprejo ob sneženju, ki bi ga prestolnica komaj opazila. Vsote bodo točke razvrstile takoj, ko bodo na voljo."
  },
  "snow-japan": {
   "title": "Sveži sneg na Japonskem — lestvica v živo",
@@ -2062,6 +2086,14 @@
   "metaDesc": "Lestvica veternega hladu za Finsko v živo: kje je občutek najhladnejši, ko upoštevamo veter, od Laponske proti jugu, posodobljeno vsako uro.",
   "leadCity": "Najhladnejši občutek je na Finskem ta hip v kraju {city}, veterni hlad {value} °C. Ko od Laponske proti jugu upoštevamo še veter, ta lestvica v živo našteje {count} krajev z najhladnejšim občutkom in se posodablja vsako uro.",
   "leadEmpty": "Kje je občutek na Finskem zdaj najhladnejši — na Laponskem ali v notranjosti? Ko prispejo meritve, ta lestvica v živo razvrsti Sodankylä, Kuusamo, Rovaniemi, Kajaani in druge kraje po veternem hladu."
+ },
+ "wind-chill-iceland": {
+  "title": "Občutek mraza na Islandiji — lestvica v živo",
+  "label": "Islandija",
+  "metaTitle": "Občutek mraza na Islandiji — najnižje vrednosti v živo",
+  "metaDesc": "Lestvica ohlajanja z vetrom v živo za Islandijo: kje je najhladneje, ko se upošteva veter — številka, ki tu pomeni več kot termometer, osveženo vsako uro.",
+  "leadCity": "{city} ima trenutno najostrejše ohlajanje z vetrom na Islandiji: {value} °C. Sama temperatura na tem otoku pove zelo malo: blagi 2 °C s polnim viharjem za hrbtom potegnejo toploto hitreje kot brezvetrnih −10 °C v zavetju. {count} točk, razvrščenih po tem, kako v resnici je.",
+  "leadEmpty": "Islandske napovedi se začnejo z vetrom z razlogom: termometer redko pade zelo nizko, škodo pa skoraj vedno naredi veter. Ta lestvica združi oboje, takoj ko prispeta obe izmerjeni vrednosti."
  },
  "wind-chill-norway": {
   "title": "Občutek mraza na Norveškem — lestvica v živo",

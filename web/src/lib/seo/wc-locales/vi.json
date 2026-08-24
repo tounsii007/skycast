@@ -207,6 +207,14 @@
   "leadCity": "Nơi lạnh nhất Phần Lan lúc này là {city} với {value} °C. Từ các đồi fell của Lapland xuống bờ biển phía nam, bảng xếp hạng trực tiếp này liệt kê {count} thị trấn lạnh nhất cả nước, cập nhật mỗi giờ.",
   "leadEmpty": "Phần Lan đang lạnh nhất ở đâu — Lapland hay vùng nội địa? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Sodankylä, Kuusamo, Rovaniemi, Helsinki và nhiều nơi khác theo nhiệt độ."
  },
+ "cold-snap-iceland": {
+  "title": "Đợt rét ở Iceland — bảng xếp hạng trực tiếp",
+  "label": "Iceland",
+  "metaTitle": "Đợt rét ở Iceland — những điểm lạnh nhất theo thời gian thực",
+  "metaDesc": "Bảng xếp hạng rét trực tiếp cho Iceland: không khí lạnh nhất ở đâu lúc này, từ vùng nội địa không người ở tới bờ biển mà một dòng hải lưu giữ cho ôn hòa, cập nhật mỗi giờ.",
+  "leadCity": "Khối không khí lạnh nhất Iceland lúc này nằm trên {city}, {value} °C. Iceland vươn tới vĩ độ 66 bắc và lẽ ra phải lạnh hơn nhiều so với thực tế: dòng Irminger giữ cho bờ biển ôn hòa một cách vô lý, nên cái lạnh thật sự cư ngụ trong nội địa, xa mặt nước. {count} điểm theo nhiệt độ.",
+  "leadEmpty": "Nhiệt độ trung bình tháng Giêng của Reykjavík còn dịu hơn Warszawa, một thành phố nằm thấp hơn mười hai vĩ độ — đó là công của đại dương. Rời xa bờ biển, phép tính đổi hoàn toàn, và bảng xếp hạng sẽ cho thấy đổi bao nhiêu ngay khi có số đo."
+ },
  "cold-snap-kazakhstan": {
   "title": "Đợt rét ở Kazakhstan — Nhiệt độ trực tiếp",
   "label": "Kazakhstan",
@@ -1335,6 +1343,14 @@
   "leadCity": "Mưa bám ở sườn Caribe, và {value} mm sắp trút xuống {city} trong vòng hai giờ, nhiều nhất Honduras. Đó là đồng bằng Sula mà bão Mitch làm ngập năm 1998 và thung lũng Aguán phía sau nó, nơi các đợt nortes mùa đông giữ mưa còn rơi mãi sau khi tháng 11 khép lại mùa bão. {count} thành phố, đổi chỗ theo từng giờ.",
   "leadEmpty": "Roatán và quần đảo Islas de la Bahía đón cùng khối ẩm Caribe như dải bờ biển đất liền, còn Tegucigalpa thì nằm cao trong một lòng chảo núi. Những con số đầu tiên sẽ xếp San Pedro Sula, La Ceiba, El Progreso, Choluteca và thủ đô theo lượng mưa."
  },
+ "heavy-rain-iceland": {
+  "title": "Mưa lớn ở Iceland — bảng xếp hạng trực tiếp",
+  "label": "Iceland",
+  "metaTitle": "Mưa lớn ở Iceland — những điểm mưa nhiều nhất theo thời gian thực",
+  "metaDesc": "Bảng xếp hạng mưa trực tiếp cho Iceland: hai giờ tới nơi nào mưa nhiều nhất, từ bờ nam dưới các mũ băng tới miền bắc khô hơn, cập nhật mỗi giờ.",
+  "leadCity": "Lúc này mưa nặng nhất quanh {city} ở Iceland — {value} mm trong hai giờ. Bờ nam hứng gần như trọn vẹn: không khí Đại Tây Dương đâm thẳng vào Mýrdalsjökull và Vatnajökull rồi trút nước khi leo qua, để lại miền bắc trong bóng mưa phía sau. {count} điểm, cập nhật mỗi giờ.",
+  "leadEmpty": "Vík í Mýrdal nhận hơn 2.000 mm mỗi năm, còn Akureyri cách vài trăm kilômét về phía bắc sau các mũ băng chỉ hứng một phần nhỏ. Ngay khi có dự báo cực ngắn, bảng xếp hạng sẽ cho thấy cách chia hôm nay."
+ },
  "heavy-rain-india": {
   "title": "Mưa lớn ở Ấn Độ — Theo dõi trực tiếp",
   "label": "Ấn Độ",
@@ -1694,6 +1710,14 @@
   "metaDesc": "Bảng xếp hạng tuyết trực tiếp của Phần Lan: nơi tuyết mới rơi nhiều nhất ngay lúc này, từ Lapland xuống miền nam, cập nhật mỗi giờ.",
   "leadCity": "Tuyết mới nhiều nhất Phần Lan lúc này là ở {city}, với {value} cm dự kiến trong tuần tới. Từ các đồi fell của Lapland xuống miền nam, bảng xếp hạng trực tiếp này liệt kê {count} thị trấn nhiều tuyết nhất cả nước, cập nhật mỗi giờ.",
   "leadEmpty": "Phần Lan đang có nhiều tuyết nhất ở đâu — Lapland hay miền nam? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Levi, Kuusamo, Rovaniemi, Kajaani và nhiều nơi khác theo lượng tuyết mới."
+ },
+ "snow-iceland": {
+  "title": "Tuyết ở Iceland — bảng xếp hạng trực tiếp",
+  "label": "Iceland",
+  "metaTitle": "Tuyết ở Iceland — những điểm nhiều tuyết nhất theo thời gian thực",
+  "metaDesc": "Bảng xếp hạng tuyết trực tiếp cho Iceland: tuyết mới rơi nhiều nhất ở đâu, từ bán đảo Tröllaskagi phía bắc tới các đèo núi, cập nhật mỗi giờ.",
+  "leadCity": "Trận tuyết mạnh nhất Iceland ở quanh {city} — {value} cm trong tuần tới. Phía bắc nhận gần như tất cả: các vịnh hẹp của Tröllaskagi giữ tuyết đến tận mùa hè, trong khi Reykjavík trên bờ tây nam ôn hòa trải qua mùa đông giữa mưa và tuyết nhão. {count} điểm theo lượng tuyết rơi.",
+  "leadEmpty": "Ở Iceland, câu hỏi hiếm khi là tuyết dày bao nhiêu mà là nó chặn con đường nào — Öxnadalsheiði và các đèo phía bắc đóng lại vì một trận tuyết mà thủ đô gần như không để ý. Các tổng lượng sẽ xếp hạng những điểm này ngay khi có."
  },
  "snow-japan": {
   "title": "Tuyết mới ở Nhật Bản — Xếp hạng trực tiếp",
@@ -2062,6 +2086,14 @@
   "metaDesc": "Bảng xếp hạng gió lạnh trực tiếp của Phần Lan: nơi cảm giác lạnh nhất ngay lúc này khi tính cả sức gió, từ Lapland xuôi xuống phía nam, cập nhật mỗi giờ.",
   "leadCity": "Cảm giác lạnh nhất Phần Lan ngay bây giờ là ở {city}, với chỉ số gió lạnh {value} °C. Khi tính cả sức gió từ Lapland xuôi xuống phía nam, bảng xếp hạng trực tiếp này liệt kê {count} nơi có cảm giác lạnh nhất, cập nhật mỗi giờ.",
   "leadEmpty": "Phần Lan đang lạnh buốt nhất nơi đâu — Lapland hay vùng nội địa? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Sodankylä, Kuusamo, Rovaniemi, Kajaani và nhiều nơi khác theo chỉ số gió lạnh."
+ },
+ "wind-chill-iceland": {
+  "title": "Nhiệt độ cảm nhận ở Iceland — bảng xếp hạng trực tiếp",
+  "label": "Iceland",
+  "metaTitle": "Nhiệt độ cảm nhận ở Iceland — những giá trị lạnh nhất theo thời gian thực",
+  "metaDesc": "Bảng xếp hạng gió lạnh trực tiếp cho Iceland: nơi nào lạnh nhất khi tính cả gió — con số ở đây có ý nghĩa hơn cả nhiệt kế, cập nhật mỗi giờ.",
+  "leadCity": "{city} đang chịu mức gió lạnh khắc nghiệt nhất Iceland: {value} °C. Trên hòn đảo này, riêng nhiệt độ nói lên rất ít: mức 2 °C ôn hòa với một trận cuồng phong phía sau rút nhiệt nhanh hơn mức −10 °C lặng gió ở nơi khuất. {count} điểm, xếp theo thực tế cảm nhận.",
+  "leadEmpty": "Dự báo Iceland mở đầu bằng gió là có lý do: nhiệt kế hiếm khi xuống rất thấp, còn thứ gây thiệt hại gần như luôn là gió. Bảng xếp hạng này gộp cả hai lại, ngay khi có đủ hai số đo."
  },
  "wind-chill-norway": {
   "title": "Nhiệt độ cảm nhận ở Na Uy — bảng xếp hạng trực tiếp",

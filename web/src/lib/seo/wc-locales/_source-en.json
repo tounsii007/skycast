@@ -207,6 +207,14 @@
   "leadCity": "The coldest place in Finland right now is {city} at {value} °C. From the fells of Lapland down to the southern coast, this live ranking lists the country's {count} coldest towns, updated hourly.",
   "leadEmpty": "Where is Finland coldest right now — Lapland or the interior? Once readings arrive, this live ranking sorts Sodankylä, Kuusamo, Rovaniemi, Helsinki and more by temperature."
  },
+ "cold-snap-iceland": {
+  "title": "Cold Snap in Iceland â Live Ranking",
+  "label": "Iceland",
+  "metaTitle": "Cold snap in Iceland â the coldest places live",
+  "metaDesc": "Live cold ranking for Iceland: where the air is coldest right now, from the inland highlands to the current-warmed coast, updated hourly.",
+  "leadCity": "The coldest air in Iceland is sitting over {city} at {value} °C. Iceland reaches 66° north and ought to be far colder than it is — the Irminger Current keeps the coast unreasonably mild, so the real cold lives inland, away from the water. {count} places sorted by temperature.",
+  "leadEmpty": "ReykjavÃ­k's January average is milder than Warsaw's, a city twelve degrees of latitude further south â that is the ocean's doing. Away from the coast the arithmetic changes completely, and the ranking will show by how much once readings arrive."
+ },
  "cold-snap-kazakhstan": {
   "title": "Cold Snap in Kazakhstan — Live Temperatures",
   "label": "Kazakhstan",
@@ -1335,6 +1343,14 @@
   "leadCity": "The heaviest nowcast in Honduras covers {city}, where {value} mm is due inside two hours. The rain stays on the Caribbean flank — the Sula plain Mitch flooded in 1998, the Aguán valley behind it — where winter nortes keep it falling long after November closes the hurricane season. {count} cities, changing places hour to hour.",
   "leadEmpty": "Roatán and the Islas de la Bahía catch the same Caribbean moisture as the mainland coast, while Tegucigalpa sits high in a mountain basin. The first figures will rank San Pedro Sula, La Ceiba, El Progreso, Choluteca and the capital by rainfall."
  },
+ "heavy-rain-iceland": {
+  "title": "Heavy Rain in Iceland â Live Ranking",
+  "label": "Iceland",
+  "metaTitle": "Heavy rain in Iceland â the wettest places live",
+  "metaDesc": "Live rain ranking for Iceland: where the next two hours bring the most rain, from the south coast under the ice caps to the drier north, updated hourly.",
+  "leadCity": "Right now the rain is heaviest at {city} in Iceland — {value} mm inside two hours. The south coast catches nearly all of it: Atlantic air runs straight into Mýrdalsjökull and Vatnajökull and drops its water climbing over them, which leaves the north in the rain shadow behind. {count} places, updated hourly.",
+  "leadEmpty": "VÃ­k Ã­ MÃ½rdal takes well over 2,000 mm a year while Akureyri, a few hundred kilometres north behind the ice caps, gets a small fraction of it. The ranking will show today's split once the nowcast lands."
+ },
  "heavy-rain-india": {
   "title": "Heavy Rain in India — Live Tracker",
   "label": "India",
@@ -1694,6 +1710,14 @@
   "metaDesc": "Live snow ranking for Finland: where the most fresh snow is falling right now, from Lapland southward, updated hourly.",
   "leadCity": "The most fresh snow in Finland right now is at {city}, with {value} cm expected over the coming week. From the fells of Lapland southward, this live ranking lists the country's {count} snowiest towns, updated hourly.",
   "leadEmpty": "Where is Finland getting the most snow right now — Lapland or the south? Once readings arrive, this live ranking sorts Levi, Kuusamo, Rovaniemi, Kajaani and more by fresh snow."
+ },
+ "snow-iceland": {
+  "title": "Snow in Iceland â Live Ranking",
+  "label": "Iceland",
+  "metaTitle": "Snow in Iceland â the snowiest places live",
+  "metaDesc": "Live snow ranking for Iceland: where the most fresh snow is falling, from the TrÃ¶llaskagi peninsula in the north to the mountain passes, updated hourly.",
+  "leadCity": "Iceland's heaviest snowfall is at {city} — {value} cm in the week ahead. The north takes most of it: the fjords of Tröllaskagi hold snow into summer, while Reykjavík on the mild south-west shore spends the winter switching between rain and slush. {count} places ranked by snowfall.",
+  "leadEmpty": "In Iceland the question is rarely how deep the snow is but which road it closes â ÃxnadalsheiÃ°i and the northern passes shut on a snowfall the capital would barely notice. Totals will rank the places as soon as they land."
  },
  "snow-japan": {
   "title": "Fresh Snow in Japan — Live Ranking",
@@ -2062,6 +2086,14 @@
   "metaDesc": "Live wind-chill ranking for Finland: where it feels coldest right now with the wind factored in, from Lapland southward, updated hourly.",
   "leadCity": "It feels coldest in Finland right now at {city}, a wind chill of {value} °C. With the wind factored in from Lapland southward, this live ranking lists the {count} places that feel coldest, updated hourly.",
   "leadEmpty": "Where does Finland feel coldest right now — Lapland or the interior? Once readings arrive, this live ranking sorts Sodankylä, Kuusamo, Rovaniemi, Kajaani and more by wind chill."
+ },
+ "wind-chill-iceland": {
+  "title": "Wind Chill in Iceland â Live Ranking",
+  "label": "Iceland",
+  "metaTitle": "Wind chill in Iceland â the coldest felt temperatures live",
+  "metaDesc": "Live wind-chill ranking for Iceland: where it feels coldest once the wind is counted â the figure that matters more here than the thermometer, updated hourly.",
+  "leadCity": "{city} has Iceland's harshest wind chill at the moment: {value} °C. Temperature alone tells you very little on this island — a mild 2 °C with a full gale behind it strips warmth faster than a still −10 °C in shelter. {count} places, ranked by what it actually feels like.",
+  "leadEmpty": "Icelandic forecasts lead with the wind for a reason: the thermometer rarely goes very low, and the wind almost always does the damage. This ranking puts the two together, as soon as both readings arrive."
  },
  "wind-chill-norway": {
   "title": "Wind Chill in Norway â Live Ranking",

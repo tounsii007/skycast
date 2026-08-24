@@ -207,6 +207,14 @@
   "leadCity": "Kallast i Finland just nu är {city} med {value} °C. Från Lapplands fjäll ner till den södra kusten listar denna liveranking landets {count} kallaste orter, uppdaterad varje timme.",
   "leadEmpty": "Var är det kallast i Finland just nu — i Lappland eller i inlandet? Så snart mätvärden kommer in sorterar denna liveranking Sodankylä, Kuusamo, Rovaniemi, Helsingfors med flera efter temperatur."
  },
+ "cold-snap-iceland": {
+  "title": "Köldknäpp på Island — liveranking",
+  "label": "Island",
+  "metaTitle": "Köldknäpp på Island — de kallaste platserna live",
+  "metaDesc": "Liveranking efter kyla för Island: var luften är kallast just nu, från det obebodda inlandet till kusten som en havsström håller mild, uppdaterad varje hel timme.",
+  "leadCity": "Den kallaste luften på Island ligger nu över {city}, {value} °C. Island når 66° nord och borde vara långt kallare än det är — Irmingerströmmen håller kusten orimligt mild, så den verkliga kylan bor i inlandet, borta från vattnet. {count} platser efter temperatur.",
+  "leadEmpty": "Reykjavíks januarimedel är mildare än Warszawas, en stad tolv breddgrader längre söderut — det är havets verk. Borta från kusten ser räkningen helt annorlunda ut, och rankingen visar hur mycket så snart mätvärdena är inne."
+ },
  "cold-snap-kazakhstan": {
   "title": "Köldknäpp i Kazakstan — livetemperaturer",
   "label": "Kazakstan",
@@ -1327,6 +1335,14 @@
   "leadCity": "Den kraftigaste nowcasten i Honduras täcker {city}, där {value} mm väntas inom två timmar. Regnet håller sig på den karibiska sidan — Sulaslätten som Mitch dränkte 1998 och Aguándalen bakom den — där vinterns nortes håller det fallande långt efter att november stängt orkansäsongen. {count} städer som byter plats från timme till timme.",
   "leadEmpty": "Roatán och Bahíaöarna fångar upp samma karibiska fukt som fastlandskusten, medan Tegucigalpa ligger högt i ett bergsbäcken. De första siffrorna rangordnar San Pedro Sula, La Ceiba, El Progreso, Choluteca och huvudstaden efter nederbörd."
  },
+ "heavy-rain-iceland": {
+  "title": "Kraftigt regn på Island — liveranking",
+  "label": "Island",
+  "metaTitle": "Kraftigt regn på Island — de blötaste platserna live",
+  "metaDesc": "Liveranking efter regn för Island: var de närmaste två timmarna ger mest regn, från sydkusten under jöklarna till det torrare norr, uppdaterad varje hel timme.",
+  "leadCity": "Just nu regnar det kraftigast vid {city} på Island — {value} mm inom två timmar. Sydkusten fångar nästan allt: atlantluft går rakt in i Mýrdalsjökull och Vatnajökull och tappar sitt vatten på väg upp, vilket lämnar norr i regnskuggan bakom. {count} platser, uppdaterade varje timme.",
+  "leadEmpty": "Vík í Mýrdal får en bra bit över 2 000 mm om året medan Akureyri, ett par hundra kilometer längre norrut bakom jöklarna, får en bråkdel. Så snart nowcasten är inne visar rankingen dagens fördelning."
+ },
  "heavy-rain-india": {
   "title": "Kraftigt regn i Indien — livespårning",
   "label": "Indien",
@@ -1678,6 +1694,14 @@
   "metaDesc": "Live-snöranking för Finland: var mest nysnö faller just nu, från Lappland och söderut, uppdaterad varje timme.",
   "leadCity": "Mest nysnö i Finland just nu faller i {city}, med {value} cm väntat den kommande veckan. Från Lapplands fjäll och söderut listar denna liveranking landets {count} snörikaste orter, uppdaterad varje timme.",
   "leadEmpty": "Var får Finland mest snö just nu — i Lappland eller i söder? Så snart mätvärden kommer in sorterar denna liveranking Levi, Kuusamo, Rovaniemi, Kajana med flera efter nysnö."
+ },
+ "snow-iceland": {
+  "title": "Snö på Island — liveranking",
+  "label": "Island",
+  "metaTitle": "Snö på Island — de snörikaste platserna live",
+  "metaDesc": "Liveranking efter snö för Island: var mest nysnö faller, från halvön Tröllaskagi i norr till fjällpassen, uppdaterad varje hel timme.",
+  "leadCity": "Islands kraftigaste snöfall ligger vid {city} — {value} cm den kommande veckan. Norr får det mesta: fjordarna på Tröllaskagi håller kvar snön in på sommaren, medan Reykjavík på den milda sydvästkusten tillbringar vintern mellan regn och slask. {count} platser efter snöfall.",
+  "leadEmpty": "På Island är frågan sällan hur djup snön är utan vilken väg den stänger — Öxnadalsheiði och passen i norr stänger vid ett snöfall som huvudstaden knappt skulle märka. Så snart summorna finns rangordnas platserna."
  },
  "snow-japan": {
   "title": "Nysnö i Japan — liveranking",
@@ -2038,6 +2062,14 @@
   "metaDesc": "Live-ranking över vindavkylningen i Finland: var det känns kallast just nu när vinden räknas in, från Lappland och söderut, uppdaterad varje timme.",
   "leadCity": "Kallast känns det i Finland just nu vid {city}, en vindavkylning på {value} °C. När vinden räknas in från Lappland och söderut listar denna liveranking de {count} platser där det känns kallast, uppdaterad varje timme.",
   "leadEmpty": "Var känns det kallast i Finland just nu — i Lappland eller i inlandet? Så snart mätvärden kommer in sorterar denna liveranking Sodankylä, Kuusamo, Rovaniemi, Kajaani med flera efter vindavkylning."
+ },
+ "wind-chill-iceland": {
+  "title": "Vindavkylning på Island — liveranking",
+  "label": "Island",
+  "metaTitle": "Vindavkylning på Island — de kallaste upplevda temperaturerna live",
+  "metaDesc": "Liveranking av vindavkylning för Island: var det känns kallast när vinden räknas in — talet som betyder mer här än termometern, uppdaterad varje hel timme.",
+  "leadCity": "{city} har just nu Islands hårdaste vindavkylning: {value} °C. Temperaturen ensam säger mycket lite på den här ön — milda 2 °C med full storm bakom sig drar ur värmen fortare än vindstilla −10 °C i lä. {count} platser, rangordnade efter hur det faktiskt känns.",
+  "leadEmpty": "Isländska prognoser börjar med vinden av ett skäl: termometern går sällan särskilt lågt, och vinden gör nästan alltid skadan. Den här rankingen lägger ihop de två, så snart båda mätvärdena är inne."
  },
  "wind-chill-norway": {
   "title": "Vindavkylning i Norge — liveranking",

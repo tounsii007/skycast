@@ -7598,6 +7598,102 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Iceland — whole-country COLD ranking (country "IS", kind cold, en) ══
+  {
+    slug: "cold-snap-iceland", kind: "cold", country: "IS", wholeCountry: true, regionSlug: "iceland", regionEn: "Iceland", inSitemap: true,
+    copy: {
+      en: {
+        title: "Cold Snap in Iceland — Live Ranking",
+        label: "Iceland",
+        metaTitle: "Cold snap in Iceland — the coldest places live",
+        metaDesc: "Live cold ranking for Iceland: where the air is coldest right now, from the inland highlands to the current-warmed coast, updated hourly.",
+        lead: (d) => d.city
+          ? `The coldest air in Iceland is sitting over ${d.city} at ${round(d.value!)} °C. Iceland reaches 66° north and ought to be far colder than it is — the Irminger Current keeps the coast unreasonably mild, so the real cold lives inland, away from the water. ${d.count} places sorted by temperature.`
+          : "Reykjavík's January average is milder than Warsaw's, a city twelve degrees of latitude further south — that is the ocean's doing. Away from the coast the arithmetic changes completely, and the ranking will show by how much once readings arrive.",
+      },
+      is: {
+        title: "Kuldakast á Íslandi – rauntímaröðun",
+        label: "Ísland",
+        metaTitle: "Kuldakast á Íslandi – köldustu staðirnir í rauntíma",
+        metaDesc: "Rauntímaröðun eftir kulda fyrir Ísland: hvar loftið er kaldast núna, frá hálendinu inn til landsins að ströndinni sem hafstraumurinn heldur mildri, uppfært á klukkustundar fresti.",
+        lead: (d) => d.city
+          ? `Kaldasta loftið á Íslandi liggur núna yfir ${d.city}, ${round(d.value!)} °C. Ísland nær 66. breiddargráðu og ætti að vera miklu kaldara en það er — Irmingerstraumurinn heldur ströndinni ósanngjarnlega mildri, svo raunverulegi kuldinn býr inn til landsins, fjarri sjónum. ${d.count} staðir raðað eftir hita.`
+          : "Janúarmeðaltalið í Reykjavík er mildara en í Varsjá, borg tólf breiddargráðum sunnar — það er verk hafsins. Fjarri ströndinni breytist reikningsdæmið algjörlega, og listinn sýnir hversu mikið um leið og mælingar berast.",
+      },
+    },
+  },
+  // ══ Iceland — whole-country SNOW ranking (country "IS", kind snow, en) ══
+  {
+    slug: "snow-iceland", kind: "snow", country: "IS", wholeCountry: true, regionSlug: "iceland", regionEn: "Iceland", inSitemap: true,
+    copy: {
+      en: {
+        title: "Snow in Iceland — Live Ranking",
+        label: "Iceland",
+        metaTitle: "Snow in Iceland — the snowiest places live",
+        metaDesc: "Live snow ranking for Iceland: where the most fresh snow is falling, from the Tröllaskagi peninsula in the north to the mountain passes, updated hourly.",
+        lead: (d) => d.city
+          ? `Iceland's heaviest snowfall is at ${d.city} — ${round(d.value!)} cm in the week ahead. The north takes most of it: the fjords of Tröllaskagi hold snow into summer, while Reykjavík on the mild south-west shore spends the winter switching between rain and slush. ${d.count} places ranked by snowfall.`
+          : "In Iceland the question is rarely how deep the snow is but which road it closes — Öxnadalsheiði and the northern passes shut on a snowfall the capital would barely notice. Totals will rank the places as soon as they land.",
+      },
+      is: {
+        title: "Snjór á Íslandi – rauntímaröðun",
+        label: "Ísland",
+        metaTitle: "Snjór á Íslandi – snjóþyngstu staðirnir í rauntíma",
+        metaDesc: "Rauntímaröðun eftir snjó fyrir Ísland: hvar mestur nýsnjór fellur, frá Tröllaskaga norðanlands að fjallvegunum, uppfært á klukkustundar fresti.",
+        lead: (d) => d.city
+          ? `Mesta snjókoman á Íslandi er við ${d.city} — ${round(d.value!)} cm í komandi viku. Norðrið fær bróðurpartinn: firðirnir á Tröllaskaga halda snjó fram á sumar, meðan Reykjavík á mildri suðvesturströndinni skiptist á rigningu og krapa allan veturinn. ${d.count} staðir raðað eftir snjókomu.`
+          : "Á Íslandi snýst spurningin sjaldan um dýptina heldur um hvaða veg snjórinn lokar — Öxnadalsheiði og norðanverðir fjallvegir loka í snjókomu sem höfuðborgin tæki varla eftir. Tölurnar raða stöðunum um leið og þær berast.",
+      },
+    },
+  },
+  // ══ Iceland — whole-country WIND-CHILL ranking (country "IS", kind windChill, en) ══
+  {
+    slug: "wind-chill-iceland", kind: "windChill", country: "IS", wholeCountry: true, regionSlug: "iceland", regionEn: "Iceland", inSitemap: true,
+    copy: {
+      en: {
+        title: "Wind Chill in Iceland — Live Ranking",
+        label: "Iceland",
+        metaTitle: "Wind chill in Iceland — the coldest felt temperatures live",
+        metaDesc: "Live wind-chill ranking for Iceland: where it feels coldest once the wind is counted — the figure that matters more here than the thermometer, updated hourly.",
+        lead: (d) => d.city
+          ? `${d.city} has Iceland's harshest wind chill at the moment: ${round(d.value!)} °C. Temperature alone tells you very little on this island — a mild 2 °C with a full gale behind it strips warmth faster than a still −10 °C in shelter. ${d.count} places, ranked by what it actually feels like.`
+          : "Icelandic forecasts lead with the wind for a reason: the thermometer rarely goes very low, and the wind almost always does the damage. This ranking puts the two together, as soon as both readings arrive.",
+      },
+      is: {
+        title: "Vindkæling á Íslandi – rauntímaröðun",
+        label: "Ísland",
+        metaTitle: "Vindkæling á Íslandi – kaldasta upplifaða hitastigið í rauntíma",
+        metaDesc: "Rauntímaröðun eftir vindkælingu fyrir Ísland: hvar kaldast er þegar vindurinn er talinn með — talan sem skiptir hér meira máli en hitamælirinn, uppfært á klukkustundar fresti.",
+        lead: (d) => d.city
+          ? `${d.city} býr við hörðustu vindkælingu landsins núna: ${round(d.value!)} °C. Hitinn einn og sér segir sáralítið á þessari eyju — mild 2 °C með fullum stormi á eftir sér ná hlýjunni af manni hraðar en logn og −10 °C í skjóli. ${d.count} staðir, raðað eftir því hvernig það er í raun.`
+          : "Íslenskar veðurspár byrja á vindinum af ástæðu: hitamælirinn fer sjaldan mjög lágt, en vindurinn veldur nánast alltaf skaðanum. Þessi listi leggur tvennt saman um leið og báðar mælingar berast.",
+      },
+    },
+  },
+  // ══ Iceland — whole-country RAIN ranking (country "IS", kind rain, en) ══
+  {
+    slug: "heavy-rain-iceland", kind: "rain", country: "IS", wholeCountry: true, regionSlug: "iceland", regionEn: "Iceland", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heavy Rain in Iceland — Live Ranking",
+        label: "Iceland",
+        metaTitle: "Heavy rain in Iceland — the wettest places live",
+        metaDesc: "Live rain ranking for Iceland: where the next two hours bring the most rain, from the south coast under the ice caps to the drier north, updated hourly.",
+        lead: (d) => d.city
+          ? `Right now the rain is heaviest at ${d.city} in Iceland — ${round(d.value!)} mm inside two hours. The south coast catches nearly all of it: Atlantic air runs straight into Mýrdalsjökull and Vatnajökull and drops its water climbing over them, which leaves the north in the rain shadow behind. ${d.count} places, updated hourly.`
+          : "Vík í Mýrdal takes well over 2,000 mm a year while Akureyri, a few hundred kilometres north behind the ice caps, gets a small fraction of it. The ranking will show today's split once the nowcast lands.",
+      },
+      is: {
+        title: "Úrhelli á Íslandi – rauntímaröðun",
+        label: "Ísland",
+        metaTitle: "Úrhelli á Íslandi – blautustu staðirnir í rauntíma",
+        metaDesc: "Rauntímaröðun eftir úrkomu fyrir Ísland: hvar næstu tvær klukkustundir gefa mesta rigningu, frá suðurströndinni undir jöklunum að þurrara norðrinu, uppfært á klukkustundar fresti.",
+        lead: (d) => d.city
+          ? `Núna rignir mest við ${d.city} — ${round(d.value!)} mm innan tveggja klukkustunda. Suðurströndin fær nánast allt: Atlantshafsloft gengur beint á Mýrdalsjökul og Vatnajökul og fellir vatnið á leiðinni upp, sem skilur norðrið eftir í regnskugganum. ${d.count} staðir, uppfært á klukkustundar fresti.`
+          : "Vík í Mýrdal fær vel yfir 2.000 mm á ári meðan Akureyri, nokkur hundruð kílómetrum norðar bak við jöklana, fær brot af því. Listinn sýnir skiptinguna í dag um leið og spáin berst.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────

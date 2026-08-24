@@ -207,6 +207,14 @@
   "leadCity": "Šobrīd aukstākā vieta Somijā ir {city} ar {value} °C. No Lapzemes kalniem līdz dienvidu piekrastei šis tiešraides reitings uzskaita valsts {count} aukstākās mazpilsētas, atjaunots ik stundu.",
   "leadEmpty": "Kur Somijā pašlaik aukstāks — Lapzemē vai iekšzemē? Kad dati pienāks, šis tiešraides reitings sakārtos Sodankilju, Kūsamo, Rovaniemi, Helsinki un citas pilsētas pēc temperatūras."
  },
+ "cold-snap-iceland": {
+  "title": "Auksta gaisa iebrukums Islandē — tiešsaistes reitings",
+  "label": "Islande",
+  "metaTitle": "Auksta gaisa iebrukums Islandē — aukstākie punkti tiešsaistē",
+  "metaDesc": "Tiešsaistes aukstuma reitings Islandei: kur gaiss ir visaukstākais šobrīd, no neapdzīvotās iekšzemes līdz piekrastei, ko silta jūras straume tur maigu, atjaunināts katru stundu.",
+  "leadCity": "Islandes aukstākais gaiss šobrīd ir virs {city}, {value} °C. Islande sniedzas līdz 66° ziemeļu platuma un tai vajadzētu būt daudz aukstākai, nekā tā ir: Irmingera straume tur piekrasti nesaprātīgi maigu, tāpēc īstais aukstums mājo iekšzemē, tālāk no ūdens. {count} punkti pēc temperatūras.",
+  "leadEmpty": "Reikjavīkas janvāra vidējais rādītājs ir maigāks nekā Varšavas, pilsētas divpadsmit platuma grādus tālāk uz dienvidiem — tas ir okeāna darbs. Tālāk no piekrastes rēķins izskatās pavisam citāds, un reitings parādīs, cik daudz, tiklīdz pienāks mērījumi."
+ },
  "cold-snap-kazakhstan": {
   "title": "Aukstuma vilnis Kazahstānā — temperatūra tiešraidē",
   "label": "Kazahstāna",
@@ -1335,6 +1343,14 @@
   "leadCity": "Vissmagākais nowcast Hondurasā aptver pilsētu {city}, kur divu stundu laikā gaidāmi {value} mm. Lietus turas Karību pusē — Sulas līdzenumā, ko 1998. gadā appludināja Mičs, un Agvanas ielejā aiz tā —, kur ziemas nortes tur to līstam vēl ilgi pēc tam, kad novembrī beigusies viesuļvētru sezona. {count} pilsētas, kas maina vietas stundu pēc stundas.",
   "leadEmpty": "Roatana un Baijas salas uztver to pašu Karību mitrumu, ko cietzemes piekraste, kamēr Tegusigalpa atrodas augstu kalnu ieplakā. Pirmie skaitļi sakārtos Sanpedrosulu, Laseibu, Elprogreso, Čoluteku un galvaspilsētu pēc nokrišņiem."
  },
+ "heavy-rain-iceland": {
+  "title": "Stiprs lietus Islandē — tiešsaistes reitings",
+  "label": "Islande",
+  "metaTitle": "Stiprs lietus Islandē — mitrākie punkti tiešsaistē",
+  "metaDesc": "Tiešsaistes nokrišņu reitings Islandei: kur tuvākās divas stundas dos visvairāk lietus, no dienvidu piekrastes zem ledus cepurēm līdz sausākiem ziemeļiem, atjaunināts katru stundu.",
+  "leadCity": "Šobrīd visstiprāk līst pie {city} Islandē — {value} mm divu stundu laikā. Dienvidu piekraste noķer gandrīz visu: Atlantijas gaiss iet taisni Mīrdalsjēkidlā un Vatnajēkidlā un, kāpjot pāri, zaudē savu ūdeni, atstājot ziemeļus lietus ēnā aiz tiem. {count} punkti, atjaunināti ik stundu.",
+  "leadEmpty": "Vīka i Mīrdala saņem krietni vairāk nekā 2000 mm gadā, kamēr Akureiri, pāris simtu kilometru tālāk uz ziemeļiem aiz ledus cepurēm, noķer nelielu daļu. Tiklīdz pienāks īstermiņa prognoze, reitings parādīs šodienas sadalījumu."
+ },
  "heavy-rain-india": {
   "title": "Spēcīgs lietus Indijā — sekošana tiešraidē",
   "label": "Indija",
@@ -1694,6 +1710,14 @@
   "metaDesc": "Sniega reitings Somijai tiešraidē: kur pašlaik snieg visvairāk, no Lapzemes uz dienvidiem, atjaunots ik stundu.",
   "leadCity": "Visvairāk svaiga sniega Somijā pašlaik ir vietā {city} — {value} cm gaidāmi tuvākajā nedēļā. No Lapzemes kalniem uz dienvidiem šis tiešraides reitings uzskaita valsts {count} sniegotākās mazpilsētas, atjaunots ik stundu.",
   "leadEmpty": "Kur Somijā pašlaik snieg visvairāk — Lapzemē vai dienvidos? Kad dati pienāks, šis tiešraides reitings sakārtos Levi, Kūsamo, Rovaniemi, Kajāni un citas pilsētas pēc svaigā sniega."
+ },
+ "snow-iceland": {
+  "title": "Sniegs Islandē — tiešsaistes reitings",
+  "label": "Islande",
+  "metaTitle": "Sniegs Islandē — sniegotākie punkti tiešsaistē",
+  "metaDesc": "Tiešsaistes sniega reitings Islandei: kur snieg visvairāk svaiga sniega, no Trœdlaskāgi pussalas ziemeļos līdz kalnu pārejām, atjaunināts katru stundu.",
+  "leadCity": "Islandes spēcīgākā snigšana ir pie {city} — {value} cm nākamajā nedēļā. Ziemeļi paņem gandrīz visu: Trœdlaskāgi fjordi tur sniegu līdz pat vasarai, kamēr Reikjavīka maigajā dienvidrietumu piekrastē pavada ziemu starp lietu un šķīdoni. {count} punkti pēc snigšanas.",
+  "leadEmpty": "Islandē jautājums reti ir par sniega dziļumu, bet gan par to, kuru ceļu tas aizver — Ehsnadalshaidi un ziemeļu pārejas aizveras pie snigšanas, ko galvaspilsēta gandrīz nepamanītu. Summas ierindos punktus, tiklīdz tās būs pieejamas."
  },
  "snow-japan": {
   "title": "Svaigs sniegs Japānā — reitings tiešraidē",
@@ -2062,6 +2086,14 @@
   "metaDesc": "Vēja atdzišanas reitings Somijai tiešraidē: kur šobrīd sajūtas visaukstāk, ņemot vērā vēju, no Lapzemes uz dienvidiem, atjaunots ik stundu.",
   "leadCity": "Visaukstāk Somijā pašlaik sajūtas {city}, kur vēja radītā atdzišana ir {value} °C. Ņemot vērā vēju no Lapzemes uz dienvidiem, šis tiešraides reitings uzskaita {count} vietas, kur sajūtas visaukstāk, atjaunots ik stundu.",
   "leadEmpty": "Kur Somijā pašlaik sajūtas visaukstāk — Lapzemē vai iekšzemē? Kad dati pienāks, šis tiešraides reitings sakārtos Sodankilu, Kūsamo, Rovaniemi, Kajāni un citas pilsētas pēc vēja atdzišanas."
+ },
+ "wind-chill-iceland": {
+  "title": "Vēja atdzesējums Islandē — tiešsaistes reitings",
+  "label": "Islande",
+  "metaTitle": "Vēja atdzesējums Islandē — aukstākās sajūtas tiešsaistē",
+  "metaDesc": "Tiešsaistes vēja atdzesējuma reitings Islandei: kur ir visaukstāk, kad ierēķina vēju — skaitlis, kas šeit nozīmē vairāk nekā termometrs, atjaunināts katru stundu.",
+  "leadCity": "{city} šobrīd piedzīvo Islandes bargāko vēja atdzesējumu: {value} °C. Temperatūra viena pati uz šīs salas pasaka ļoti maz: maigi 2 °C ar pilnu vētru aiz muguras izvelk siltumu ātrāk nekā bezvēja −10 °C aizvējā. {count} punkti, sakārtoti pēc tā, kā patiesībā ir.",
+  "leadEmpty": "Islandes prognozes sākas ar vēju ar iemeslu: termometrs reti nokrīt ļoti zemu, bet postu gandrīz vienmēr nodara vējš. Šis reitings saliek abus kopā, tiklīdz pienāk abi mērījumi."
  },
  "wind-chill-norway": {
   "title": "Vēja atdzesējums Norvēģijā — tiešsaistes reitings",
