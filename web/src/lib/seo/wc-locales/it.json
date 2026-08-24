@@ -159,6 +159,14 @@
   "leadCity": "In questo momento l'aria peggiore degli Stati Uniti è a {city}, con un AQI statunitense di {value}. Che si tratti dello smog estivo o del fumo degli incendi trasportato dal vento, questa classifica in tempo reale elenca le {count} città più inquinate del Paese, aggiornata ogni ora.",
   "leadEmpty": "Dov'è peggiore l'aria negli Stati Uniti in questo momento — lo smog della California o il fumo degli incendi nell'entroterra? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Los Angeles, Fresno, Phoenix, New York e altre città secondo l'AQI statunitense."
  },
+ "cold-snap-argentina": {
+  "title": "Ondata di freddo in Argentina — classifica live",
+  "label": "Argentina",
+  "metaTitle": "Ondata di freddo in Argentina — i luoghi più freddi in diretta",
+  "metaDesc": "Classifica del freddo in tempo reale per l'Argentina: i luoghi più freddi in questo momento, dalla Terra del Fuoco e dalla steppa patagonica all'altiplano andino, aggiornata ogni ora.",
+  "leadCity": "Il luogo più freddo dell'Argentina è ora {city}, con {value} °C. Nessuna terra continentale fuori dal Cile arriva così a sud, e qui il freddo entra da due parti insieme: risalendo dall'Oceano Antartico e scendendo dalle Ande. {count} luoghi ordinati per temperatura.",
+  "leadEmpty": "Ushuaia è la risposta abituale, ma una notte serena d'inverno sulla steppa patagonica o sulla Puna, a quattromila metri, fa di meglio. Appena arrivano le misure, questa classifica ordina i luoghi dell'Argentina per temperatura."
+ },
  "cold-snap-belarus": {
   "title": "Ondata di freddo in Bielorussia — le città più fredde in diretta",
   "label": "Bielorussia",
@@ -223,6 +231,14 @@
   "leadCity": "L'aria più fredda dell'Islanda sta ora sopra {city}, {value} °C. L'Islanda arriva a 66° nord e dovrebbe essere molto più fredda di quanto sia: la corrente di Irminger tiene la costa irragionevolmente mite, così il freddo vero abita l'interno, lontano dall'acqua. {count} punti per temperatura.",
   "leadEmpty": "La media di gennaio di Reykjavík è più mite di quella di Varsavia, città dodici gradi di latitudine più a sud: è opera dell'oceano. Lontano dalla costa il conto cambia del tutto, e la classifica mostrerà di quanto appena arrivano i rilevamenti."
  },
+ "cold-snap-iran": {
+  "title": "Ondata di freddo in Iran — classifica live",
+  "label": "Iran",
+  "metaTitle": "Ondata di freddo in Iran — i luoghi più freddi in diretta",
+  "metaDesc": "Classifica del freddo in tempo reale per l'Iran: i luoghi più freddi in questo momento, dagli altopiani di Ardabil e dallo Zagros all'altopiano nordorientale, aggiornata ogni ora.",
+  "leadCity": "Il luogo più freddo dell'Iran è ora {city}, con {value} °C. Il nordovest è il polo del freddo del paese: Ardabil e le pendici del Sabalan stanno sopra i 1.500 metri e prendono l'aria direttamente dagli altopiani armeni. {count} luoghi ordinati per temperatura.",
+  "leadEmpty": "L'Iran è un paese alto prima che caldo: l'altopiano sta in media ben oltre i 1.000 metri, e lo Zagros come l'Alborz trattengono la neve fino a primavera. Appena arrivano le misure, questa classifica ordina i luoghi dell'Iran per temperatura."
+ },
  "cold-snap-kazakhstan": {
   "title": "Ondata di freddo in Kazakistan — temperature in tempo reale",
   "label": "Kazakistan",
@@ -270,6 +286,14 @@
   "metaDesc": "Classifica del freddo in tempo reale per la Norvegia: le cittadine più fredde, dall'altopiano del Finnmark e dalle valli interne alla costa, ordinate per temperatura e aggiornate ogni ora.",
   "leadCity": "In questo momento il luogo più freddo della Norvegia è {city} con {value} °C. Dall'altopiano del Finnmark e dalle valli interne alla costa più mite, questa classifica in tempo reale elenca le {count} cittadine più fredde del Paese, aggiornata ogni ora.",
   "leadEmpty": "Dov'è più freddo la Norvegia in questo momento — sull'altopiano del Finnmark o nelle valli interne? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Karasjok, Røros, Lillehammer, Oslo e altre località per temperatura."
+ },
+ "cold-snap-pakistan": {
+  "title": "Ondata di freddo in Pakistan — classifica live",
+  "label": "Pakistan",
+  "metaTitle": "Ondata di freddo in Pakistan — i luoghi più freddi in diretta",
+  "metaDesc": "Classifica del freddo in tempo reale per il Pakistan: i luoghi più freddi in questo momento, dalle valli del Karakorum e dall'altopiano di Quetta alla nebbia invernale del Punjab, aggiornata ogni ora.",
+  "leadCity": "Il luogo più freddo del Pakistan è ora {city}, con {value} °C. Un paese noto soprattutto per il caldo custodisce anche alcune delle valli abitate più alte della Terra: Skardu e Gilgit passano l'inverno ben sotto lo zero, mentre Karachi, mille chilometri più a sud, non ha mai visto una gelata. {count} luoghi ordinati per temperatura.",
+  "leadEmpty": "L'inverno in Pakistan è questione di quota, non di latitudine. Le valli del Karakorum e l'altopiano di Quetta scendono decisamente sotto zero; nella piana dell'Indo resta la nebbia e un freddo che di rado arriva alla gelata. I numeri seguiranno appena ci saranno misure."
  },
  "cold-snap-russia": {
   "title": "Ondata di freddo in Russia — temperature in tempo reale",
@@ -327,6 +351,14 @@
   "leadCity": "La serie più lunga senza pioggia del Brasile è a {city}, ormai {value} giorni dall'ultima pioggia vera. Il sertão del Nordeste ci convive: un entroterra semiarido grande come la Francia, dove le piogge mancano abbastanza spesso da aver plasmato l'organizzazione dell'intera regione. {count} città ordinate per giorni senza pioggia.",
   "leadEmpty": "La siccità del Nordeste dal 2012 al 2018 durò sei anni e svuotò gli invasi di nove stati. Appena arrivano le misure, questa classifica mostra la serie in corso città per città, contando i giorni dall'ultimo millimetro."
  },
+ "dry-spell-iran": {
+  "title": "Siccità in Iran — classifica live",
+  "label": "Iran",
+  "metaTitle": "Siccità in Iran — la serie più lunga senza pioggia in diretta",
+  "metaDesc": "Classifica della siccità in tempo reale per l'Iran: dove non piove da più tempo, dai deserti centrali al bacino di Urmia, aggiornata ogni ora.",
+  "leadCity": "La serie più lunga senza pioggia dell'Iran è a {city}, {value} giorni dall'ultima pioggia vera. Due deserti riempiono il centro del paese — il Dasht-e Kavir e il Dasht-e Lut — e tutt'intorno la pioggia arriva in una breve finestra invernale oppure non arriva. {count} città ordinate per giorni senza pioggia.",
+  "leadEmpty": "Il lago di Urmia fu il più grande del Medio Oriente e in due decenni ha perso quasi tutta la sua superficie. Appena arrivano le misure, questa classifica mostra la serie in corso città per città, contando i giorni dall'ultimo millimetro."
+ },
  "dry-spell-mexico": {
   "title": "Siccità in Messico — Classifica Live",
   "label": "Messico",
@@ -334,6 +366,14 @@
   "metaDesc": "Classifica della siccità in tempo reale per il Messico: dove non piove da più tempo, dal deserto di Chihuahua all'altopiano centrale, aggiornata ogni ora.",
   "leadCity": "La serie più lunga senza pioggia del Messico è a {city}, {value} giorni dall'ultima pioggia vera. A nord del Tropico del Cancro il paese è deserto, e lì la stagione secca va da novembre fino a giugno — la domanda non è se sarà secco, ma fino a che punto dell'estate si allungherà l'attesa. {count} città ordinate per giorni senza pioggia.",
   "leadEmpty": "Due terzi del Messico sono aridi o semiaridi, e gli invasi che riforniscono Monterrey e il Bajío si riempiono in una stagione delle piogge lunga pochi mesi. Appena arrivano le misure, questa classifica conta i giorni dall'ultimo millimetro, città per città."
+ },
+ "dry-spell-pakistan": {
+  "title": "Siccità in Pakistan — classifica live",
+  "label": "Pakistan",
+  "metaTitle": "Siccità in Pakistan — la serie più lunga senza pioggia in diretta",
+  "metaDesc": "Classifica della siccità in tempo reale per il Pakistan: dove non piove da più tempo, dal deserto del Thar all'altopiano del Belucistan, aggiornata ogni ora.",
+  "leadCity": "La serie più lunga senza pioggia del Pakistan è a {city}, {value} giorni dall'ultima pioggia vera. Gran parte del paese è arida: il solo Belucistan copre quasi metà della superficie pakistana e riceve in un anno meno pioggia di quanta ne scarichi su Lahore un singolo pomeriggio di monsone. {count} città ordinate per giorni senza pioggia.",
+  "leadEmpty": "Il Pakistan coltiva con l'acqua di fusione, non con la pioggia: l'Indo e i suoi affluenti portano il manto nevoso del Karakorum giù verso campi che altrimenti sarebbero deserto. Questa classifica conta i giorni dall'ultimo millimetro, città per città."
  },
  "dry-spell-spain": {
   "title": "Siccità in Spagna — Classifica in diretta",
@@ -358,6 +398,14 @@
   "metaDesc": "Classifica della polvere desertica in tempo reale per la Cina: dove l'aria porta più sabbia quando i venti di primavera sollevano il Gobi, dalla Mongolia Interna a Pechino, aggiornata ogni ora.",
   "leadCity": "La polvere più densa della Cina sta adesso sopra {city}, a {value} µg/m³. La primavera è la stagione delle tempeste di sabbia: un fronte freddo che attraversa il Gobi e il Taklamakan solleva la superficie e la porta a est, e Pechino si è svegliata più di una volta sotto un cielo arancione ad aprile. {count} città ordinate per concentrazione di polvere desertica.",
   "leadEmpty": "Qui si ordina la sabbia in sé, non l'inquinamento in generale: il campo di polvere desertica di CAMS, così che una tempesta primaverile venuta dal Gobi compaia per quello che è invece di sciogliersi nell'AQI. Le cifre seguiranno appena esce la corsa del modello."
+ },
+ "dust-storm-iran": {
+  "title": "Tempeste di sabbia in Iran — classifica live",
+  "label": "Iran",
+  "metaTitle": "Tempeste di sabbia in Iran — dove l'aria è più densa in diretta",
+  "metaDesc": "Classifica della polvere desertica in tempo reale per l'Iran: dove la polvere sospesa è più densa in questo momento, dal Khuzestan al bacino del Sistan, aggiornata ogni ora.",
+  "leadCity": "La polvere più densa dell'Iran sta ora sopra {city}, con {value} µg/m³. Il Khuzestan è il più colpito: la polvere sollevata dalle paludi prosciugate dell'Iraq varca il confine con vento da ovest e blocca Ahvaz per giorni. {count} città ordinate per concentrazione di polvere.",
+  "leadEmpty": "Il Sistan vive sotto il bād-e sad-o-bist-ruz, il vento dei 120 giorni, che soffia per tutta l'estate e solleva il letto di un lago in gran parte prosciugato. Appena arrivano i dati CAMS, questa classifica ordina le città iraniane per concentrazione di polvere desertica."
  },
  "dust-storm-sudan": {
   "title": "Polvere degli haboob in Sudan — Monitoraggio in diretta",
@@ -1303,6 +1351,14 @@
   "leadCity": "In questo momento il luogo più caldo dello Zimbabwe è {city} con {value} °C. Dalla valle dello Zambesi e dal lowveld meridionale fino all'altopiano del Highveld, questa classifica in tempo reale elenca le {count} città più calde del Paese, aggiornata ogni ora.",
   "leadEmpty": "Dov'è più caldo lo Zimbabwe in questo momento — nel lowveld dello Zambesi o sul Highveld? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Harare, Bulawayo, Mutare e altre città per temperatura."
  },
+ "heavy-rain-argentina": {
+  "title": "Piogge intense in Argentina — classifica live",
+  "label": "Argentina",
+  "metaTitle": "Piogge intense in Argentina — le città più piovose in diretta",
+  "metaDesc": "Classifica della pioggia in tempo reale per l'Argentina: dove le prossime due ore portano più acqua, dal Litoral e dalla Pampa al Cuyo arido, aggiornata ogni ora.",
+  "leadCity": "La pioggia più intensa dell'Argentina cade ora su {city}, con {value} mm attesi in due ore. Le precipitazioni calano da nordest a sudovest attraverso il paese: Misiones riceve quasi due metri l'anno, Mendoza sì e no un quinto di metro. {count} città, riordinate ogni ora.",
+  "leadEmpty": "La Pampa produce pioggia in quantità più che in frequenza: una linea temporalesca estiva può scaricare cento millimetri su un paese e lasciare all'asciutto quello accanto. Appena arriva il nowcast, la classifica ordina Buenos Aires, Rosario, Córdoba, Posadas e altre per millimetri."
+ },
  "heavy-rain-bangladesh": {
   "title": "Piogge intense in Bangladesh — Classifica delle precipitazioni",
   "label": "Bangladesh",
@@ -1470,6 +1526,14 @@
   "metaDesc": "Classifica della pioggia in tempo reale per la Norvegia: dove le prossime due ore porteranno più acqua quando l'umidità atlantica risale i versanti occidentali, aggiornata ogni ora.",
   "leadCity": "Il posto più bagnato della Norvegia in quest'ora è {city}, con {value} mm attesi entro due ore. Su quella costa il meccanismo non cambia mai: l'aria atlantica umida sbatte contro la prima parete di montagna, non ha altra strada che salire, e salire vuol dire pioggia. {count} località, riordinate ogni ora.",
   "leadEmpty": "Bergen prende circa 2.250 mm all'anno e una volta ha messo insieme 85 giorni di fila senza uno asciutto: i versanti occidentali strizzano ogni fronte atlantico che li raggiunge. Appena arriva il nowcast la classifica ordina Bergen, Ålesund, Florø, Stavanger e le altre per millimetri."
+ },
+ "heavy-rain-pakistan": {
+  "title": "Piogge intense in Pakistan — classifica live",
+  "label": "Pakistan",
+  "metaTitle": "Piogge intense in Pakistan — le città più piovose in diretta",
+  "metaDesc": "Classifica della pioggia in tempo reale per il Pakistan: dove le prossime due ore portano più acqua, dalla pianura del Punjab al delta del Sindh sotto il monsone estivo, aggiornata ogni ora.",
+  "leadCity": "La pioggia più intensa del Pakistan cade ora su {city}, con {value} mm attesi in due ore. Il monsone arriva a luglio e se ne va a settembre, e quello che cade in quelle settimane decide l'anno: nel 2022 mise sott'acqua un terzo del paese. {count} città, riordinate ogni ora.",
+  "leadEmpty": "In Pakistan la pioggia è questione di settimane, non di mesi: il monsone arriva da sudest, si rompe sulle propaggini dell'Himalaya e lascia il Belucistan quasi intatto. Appena arriva il nowcast, la classifica ordina Karachi, Lahore, Islamabad, Peshawar e altre per millimetri."
  },
  "heavy-rain-panama": {
   "title": "Piogge intense a Panama — Monitoraggio in diretta",
@@ -1854,6 +1918,14 @@
   "metaDesc": "Classifica della neve in tempo reale per gli Stati Uniti: dove cade più neve fresca in questo momento, dalle Montagne Rocciose alla fascia nevosa dei Grandi Laghi, aggiornata ogni ora.",
   "leadCity": "In questo momento la maggiore quantità di neve fresca negli Stati Uniti è a {city}, con {value} cm attesi nella prossima settimana. Dalle Montagne Rocciose del Colorado alla fascia nevosa dei Grandi Laghi, questa classifica in diretta elenca le {count} città più nevose del Paese, aggiornata ogni ora.",
   "leadEmpty": "Dove nevica di più negli Stati Uniti in questo momento, sulle Montagne Rocciose o nella fascia nevosa dei Grandi Laghi? Appena arrivano i dati, questa classifica in diretta ordina Denver, Buffalo, Syracuse, Salt Lake City e altre città per neve fresca."
+ },
+ "storm-argentina": {
+  "title": "Tempeste di vento in Argentina — classifica live",
+  "label": "Argentina",
+  "metaTitle": "Tempeste di vento in Argentina — le città più ventose in diretta",
+  "metaDesc": "Classifica del vento in tempo reale per l'Argentina: quali città prendono il vento più forte, dalla steppa patagonica alla fascia temporalesca della Pampa, aggiornata ogni ora.",
+  "leadCity": "Il vento più forte dell'Argentina soffia ora a {city}, a {value} km/h. Il paese ha due venti distinti: in Patagonia soffiare forte è quasi la norma, mentre la Pampa riceve la sua violenza in raffiche brevi, da alcuni dei temporali più alti mai misurati sulla Terra. {count} città, ordinate per velocità del vento.",
+  "leadEmpty": "Il pampero entra dietro un fronte freddo e può far scendere la temperatura di quindici gradi in un'ora; la sudestada spinge il Río de la Plata contro Buenos Aires. Appena arrivano le misure, la classifica ordina le città argentine per velocità del vento."
  },
  "storm-australia": {
   "title": "Tempeste in Australia — Vento e pioggia in diretta",

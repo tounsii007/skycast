@@ -159,6 +159,14 @@
   "leadCity": "Mengaðasta loftið í Bandaríkjunum núna er í {city}, með AQI í BNA {value}. Hvort sem um er að ræða sumarmengun eða reik gróðureldareyk telur þessi beina röðun {count} mengaðustu borgir landsins, uppfærð á klukkustundar fresti.",
   "leadEmpty": "Hvar er loftið verst í Bandaríkjunum núna — mengun í Kaliforníu eða gróðureldareykur inn til lands? Þegar mælingar berast raðar þessi beina röðun Los Angeles, Fresno, Phoenix, New York og fleirum eftir AQI í BNA."
  },
+ "cold-snap-argentina": {
+  "title": "Kuldakast í Argentínu — beinn listi",
+  "label": "Argentína",
+  "metaTitle": "Kuldakast í Argentínu — köldustu staðirnir beint",
+  "metaDesc": "Beinn kuldalisti fyrir Argentínu: köldustu staðirnir núna, frá Eldlandi og patagónsku steppunni að altiplano Andesfjalla, uppfært á klukkutíma fresti.",
+  "leadCity": "Kaldast í Argentínu er núna {city} með {value} °C. Ekkert meginland utan Chile nær lengra suður, og kuldinn kemur hér úr tveimur áttum í senn — upp af Suðurhafi og niður af Andesfjöllum. {count} staðir raðaðir eftir hita.",
+  "leadEmpty": "Ushuaia er venjulega svarið, en heiðskír vetrarnótt á patagónsku steppunni eða á Puna í fjögur þúsund metrum slær það út. Um leið og mælingar berast raðar þessi listi stöðum Argentínu eftir hita."
+ },
  "cold-snap-belarus": {
   "title": "Kuldakast í Hvíta-Rússlandi — köldustu borgirnar í beinni",
   "label": "Hvíta-Rússland",
@@ -215,6 +223,14 @@
   "leadCity": "Kaldasti staðurinn í Finnlandi núna er {city} með {value} °C. Frá fjöllum Lapplands suður að strönd telur þessi beina röðun {count} köldustu bæi landsins, uppfærð á klukkustundar fresti.",
   "leadEmpty": "Hvar er kaldast í Finnlandi núna — í Lapplandi eða inni í landi? Þegar mælingar berast raðar þessi beina röðun Sodankylä, Kuusamo, Rovaniemi, Helsinki og fleirum eftir hitastigi."
  },
+ "cold-snap-iran": {
+  "title": "Kuldakast í Íran — beinn listi",
+  "label": "Íran",
+  "metaTitle": "Kuldakast í Íran — köldustu staðirnir beint",
+  "metaDesc": "Beinn kuldalisti fyrir Íran: köldustu staðirnir núna, frá hálendinu við Ardabil og Zagros að norðausturhásléttunni, uppfært á klukkutíma fresti.",
+  "leadCity": "Kaldast í Íran er núna {city} með {value} °C. Norðvesturhlutinn er kuldapóll landsins — Ardabil og hlíðar Sabalan liggja yfir 1.500 metrum og fá loftið beint af armenska hálendinu. {count} staðir raðaðir eftir hita.",
+  "leadEmpty": "Íran er hátt land áður en það er heitt: hásléttan liggur að meðaltali vel yfir 1.000 metrum, og Zagros og Elburz halda snjónum fram á vor. Um leið og mælingar berast raðar þessi listi stöðum Írans eftir hita."
+ },
  "cold-snap-kazakhstan": {
   "title": "Kuldakast í Kasakstan — hitastig í rauntíma",
   "label": "Kasakstan",
@@ -262,6 +278,14 @@
   "metaDesc": "Bein kuldaröðun fyrir Noreg: köldustu bæirnir frá Finnmerkurhásléttunni og innlandsdölunum til strandarinnar, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
   "leadCity": "Kaldasti staðurinn í Noregi núna er {city} með {value} °C. Frá Finnmerkurhásléttunni og innlandsdölunum til mildari strandarinnar telur þessi beina röðun {count} köldustu bæi landsins, uppfærð á klukkustundar fresti.",
   "leadEmpty": "Hvar er kaldast í Noregi núna — á Finnmerkurhásléttunni eða í innlandsdölunum? Þegar mælingar berast raðar þessi beina röðun Karasjok, Røros, Lillehammer, Ósló og fleirum eftir hitastigi."
+ },
+ "cold-snap-pakistan": {
+  "title": "Kuldakast í Pakistan — beinn listi",
+  "label": "Pakistan",
+  "metaTitle": "Kuldakast í Pakistan — köldustu staðirnir beint",
+  "metaDesc": "Beinn kuldalisti fyrir Pakistan: köldustu staðirnir núna, frá Karakoram-dölunum og Quetta-hásléttunni að vetrarþokunni í Púnjab, uppfært á klukkutíma fresti.",
+  "leadCity": "Kaldast í Pakistan er núna {city} með {value} °C. Land sem er frekar þekkt fyrir hitann geymir líka nokkra af hæstu byggðu dölum jarðar: Skardu og Gilgit liggja veturinn út vel undir frostmarki, en Karachi þúsund kílómetrum sunnar hefur aldrei séð frost. {count} staðir raðaðir eftir hita.",
+  "leadEmpty": "Vetur í Pakistan snýst um hæð, ekki breiddargráðu. Karakoram-dalirnir og Quetta-hásléttan fara hressilega undir núll; á Indus-sléttunni verður eftir þoka og svali sem nær sjaldan frosti. Tölur fylgja um leið og mælingar berast."
  },
  "cold-snap-russia": {
   "title": "Kuldakast í Rússlandi — hitastig í rauntíma",
@@ -319,6 +343,14 @@
   "leadCity": "Lengsta þurrkatíðin í Brasilíu stendur í {city}, nú {value} dagar frá síðustu almennilegu rigningu. Sertão í norðaustri lifir með þessu: hálfþurrt innland á stærð við Frakkland, þar sem rigningin bregst svo oft að allt svæðið er byggt í kringum þann möguleika. {count} borgir eftir dögum frá rigningu.",
   "leadEmpty": "Þurrkurinn í norðaustri stóð frá 2012 til 2018 í sex ár og tæmdi uppistöðulón í níu fylkjum. Listinn telur yfirstandandi tímabil borg fyrir borg í dögum frá síðasta millimetra, um leið og mælingar berast."
  },
+ "dry-spell-iran": {
+  "title": "Þurrkakafli í Íran — beinn listi",
+  "label": "Íran",
+  "metaTitle": "Þurrkakafli í Íran — lengsta rigningarleysið beint",
+  "metaDesc": "Beinn þurrkalisti fyrir Íran: hvar hefur lengst ekki rignt, frá eyðimörkunum í miðju landsins að Úrmía-dældinni, uppfært á klukkutíma fresti.",
+  "leadCity": "Lengst án rigningar í Íran er {city}, {value} dagar frá síðustu almennilegu rigningu. Tvær eyðimerkur fylla miðju landsins — Dasht-e Kavir og Dasht-e Lut — og umhverfis þær kemur regnið í stuttum vetrarglugga eða alls ekki. {count} borgir eftir dögum án rigningar.",
+  "leadEmpty": "Úrmíavatn var eitt sinn stærsta stöðuvatn Mið-Austurlanda og tapaði á tveimur áratugum megninu af yfirborði sínu. Um leið og mælingar berast sýnir þessi listi yfirstandandi kafla borg fyrir borg og telur dagana frá síðasta millimetra."
+ },
  "dry-spell-mexico": {
   "title": "Þurrkatíð í Mexíkó — rauntímaröðun",
   "label": "Mexíkó",
@@ -326,6 +358,14 @@
   "metaDesc": "Rauntímaröðun eftir þurrki fyrir Mexíkó: hvar lengst hefur liðið án rigningar, frá Chihuahua-eyðimörkinni að miðhálendinu, uppfært á klukkustundar fresti.",
   "leadCity": "Lengsta þurrkatíðin í Mexíkó stendur í {city}, {value} dagar frá síðustu almennilegu rigningu. Norðan krabbabaugs er landið eyðimörk, og þurrkatíðin þar stendur frá nóvember alla leið fram í júní — spurningin er ekki hvort þorni heldur hversu langt fram á sumar biðin nær. {count} borgir eftir dögum frá rigningu.",
   "leadEmpty": "Tveir þriðju Mexíkó eru þurrir eða hálfþurrir, og lónin sem sjá Monterrey og Bajío fyrir vatni fyllast af regntíð sem varir aðeins fáa mánuði. Hér eru taldir dagar frá síðasta millimetra, borg fyrir borg, um leið og mælingar berast."
+ },
+ "dry-spell-pakistan": {
+  "title": "Þurrkakafli í Pakistan — beinn listi",
+  "label": "Pakistan",
+  "metaTitle": "Þurrkakafli í Pakistan — lengsta rigningarleysið beint",
+  "metaDesc": "Beinn þurrkalisti fyrir Pakistan: hvar hefur lengst ekki rignt, frá Thar-eyðimörkinni að hásléttu Balúkistans, uppfært á klukkutíma fresti.",
+  "leadCity": "Lengst án rigningar í Pakistan er {city}, nú {value} dagar frá síðustu almennilegu rigningu. Meirihluti landsins er þurr: Balúkistan eitt er nærri helmingur flatarmáls Pakistans og fær á ári minni úrkomu en einn monsúneftirmiðdagur skilar yfir Lahore. {count} borgir eftir dögum án rigningar.",
+  "leadEmpty": "Pakistan ræktar á leysingavatni, ekki úrkomu — Indus og þverár hennar bera snjóinn úr Karakoram niður á akra sem annars væru eyðimörk. Þessi listi telur dagana frá síðasta millimetra, borg fyrir borg."
  },
  "dry-spell-spain": {
   "title": "Þurrkakafli á Spáni — bein röðun",
@@ -350,6 +390,14 @@
   "metaDesc": "Rauntímaröðun eftir eyðimerkurryki fyrir Kína: hvar loftið ber mestan sand þegar vorvindar lyfta Gobi, frá Innri-Mongólíu til Peking, uppfært á klukkustundar fresti.",
   "leadCity": "Þéttasta rykið í Kína liggur núna yfir {city}, við {value} µg/m³. Vorið er sandstormatíð: kuldaskil sem fara yfir Gobi og Taklamakan lyfta yfirborðinu og bera það austur, og Peking hefur oftar en einu sinni vaknað undir appelsínugulum himni í apríl. {count} borgir raðað eftir styrk eyðimerkurryks.",
   "leadEmpty": "Hér er raðað eftir sandinum sjálfum, ekki almennri mengun — eyðimerkurryksviði CAMS, svo vorstormur frá Gobi birtist eins og hann er í stað þess að hverfa inn í AQI. Tölurnar fylgja um leið og keyrslan liggur fyrir."
+ },
+ "dust-storm-iran": {
+  "title": "Rykstormar í Íran — beinn listi",
+  "label": "Íran",
+  "metaTitle": "Rykstormar í Íran — hvar loftið er þykkast, beint",
+  "metaDesc": "Beinn eyðimerkurryks-listi fyrir Íran: hvar rykið í loftinu stendur þéttast núna, frá Khuzestan að Sistan-dældinni, uppfært á klukkutíma fresti.",
+  "leadCity": "Þéttasta rykið í Íran stendur núna yfir {city}, {value} µg/m³. Khuzestan verður verst úti: ryk sem lyftist af framræstum mýrum Íraks fer yfir landamærin með vestanátt og lokar Ahvaz dögum saman. {count} borgir eftir rykstyrk.",
+  "leadEmpty": "Sistan lifir undir bād-e sad-o-bist-rooz, vindi hinna 120 daga, sem blæs sumarið út og lyftir botni stöðuvatns sem að mestu er þornað upp. Um leið og CAMS-mælingar berast raðar þessi listi borgum Írans eftir styrk eyðimerkurryks."
  },
  "dust-storm-sudan": {
   "title": "Haboob-ryk í Súdan — bein vöktun",
@@ -1295,6 +1343,14 @@
   "leadCity": "Heitasti staðurinn í Simbabve núna er {city} með {value} °C. Frá Sambesídalnum og láglendinu í suðri upp á háslétturnar telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
   "leadEmpty": "Hvar er heitast í Simbabve núna — á Sambesí-láglendinu eða á háslétturnar? Þegar mælingar berast raðar þessi beina röðun Harare, Bulawayo, Mutare og fleirum eftir hitastigi."
  },
+ "heavy-rain-argentina": {
+  "title": "Úrhelli í Argentínu — beinn listi",
+  "label": "Argentína",
+  "metaTitle": "Úrhelli í Argentínu — blautustu borgirnar beint",
+  "metaDesc": "Beinn regnlisti fyrir Argentínu: hvar næstu tvær klukkustundir gefa mesta úrkomu, frá Litoral og Pampas að þurra Cuyo, uppfært á klukkutíma fresti.",
+  "leadCity": "Mesta úrhellið í Argentínu fellur núna yfir {city}, {value} mm á tveimur klukkustundum. Úrkoman minnkar frá norðaustri til suðvesturs þvert yfir landið: Misiones fær nærri tvo metra á ári, Mendoza vart fimmtung úr einum. {count} borgir, raðað upp á nýtt á klukkutíma fresti.",
+  "leadEmpty": "Pampas gefur regn í magni fremur en tíðni — sumarleg þrumulína getur skilað hundrað millimetrum á einn bæ og farið þurrum fótum framhjá þeim næsta. Um leið og skammtímaspáin berst raðar listinn Buenos Aires, Rosario, Córdoba, Posadas og fleirum eftir millimetrum."
+ },
  "heavy-rain-bangladesh": {
   "title": "Úrhelli í Bangladess — bein úrkomuröðun",
   "label": "Bangladess",
@@ -1454,6 +1510,14 @@
   "metaDesc": "Rauntímaröðun eftir úrkomu fyrir Noreg: hvar næstu tvær klukkustundir gefa mesta rigningu þegar rakt Atlantshafsloft þrýstist upp vesturhlíðarnar, uppfært á klukkustundar fresti.",
   "leadCity": "Blautasti staður Noregs þessa stundina er {city}, með {value} mm von á innan tveggja klukkustunda. Ferlið er alltaf hið sama á þessari strönd: rakt Atlantshafsloft mætir fyrsta fjallveggnum, á enga leið nema upp, og upp þýðir rigningu. {count} staðir, endurraðað á klukkustundar fresti.",
   "leadEmpty": "Bergen fær um 2.250 mm á ári og fór einu sinni 85 daga í röð án þurrs dags — vesturhlíðarnar vinda hverja Atlantshafslægð sem nær þangað. Um leið og spáin berst raðar listinn Bergen, Ålesund, Florø, Stavanger og hinum eftir millimetrum."
+ },
+ "heavy-rain-pakistan": {
+  "title": "Úrhelli í Pakistan — beinn listi",
+  "label": "Pakistan",
+  "metaTitle": "Úrhelli í Pakistan — blautustu borgirnar beint",
+  "metaDesc": "Beinn regnlisti fyrir Pakistan: hvar næstu tvær klukkustundir gefa mesta úrkomu, frá Púnjab-sléttunni að Sindh-ósunum undir sumarmonsúninum, uppfært á klukkutíma fresti.",
+  "leadCity": "Mesta úrhellið í Pakistan fellur núna yfir {city}, {value} mm á tveimur klukkustundum. Monsúninn nær landinu í júlí og hverfur í september, og það sem fellur þessar vikur ræður árinu — 2022 setti hann þriðjung landsins undir vatn. {count} borgir, raðað upp á nýtt á klukkutíma fresti.",
+  "leadEmpty": "Regn í Pakistan er spurning um vikur, ekki mánuði: monsúninn kemur úr suðaustri, brotnar á rótum Himalajafjalla og lætur Balúkistan nánast ósnert. Um leið og skammtímaspáin berst raðar listinn Karachi, Lahore, Islamabad, Peshawar og fleirum eftir millimetrum."
  },
  "heavy-rain-panama": {
   "title": "Úrhelli í Panama — bein vöktun",
@@ -1830,6 +1894,14 @@
   "metaDesc": "Bein snjóröðun fyrir Bandaríkin: hvar mestur nýr snjór fellur núna, frá Klettafjöllum til snjóbeltis Vötnanna miklu, uppfært á klukkustundar fresti.",
   "leadCity": "Mesti nýi snjórinn í Bandaríkjunum núna er við {city}, með {value} cm væntanlega næstu vikuna. Frá Klettafjöllum Colorado til snjóbeltis Vötnanna miklu telur þessi beina röðun {count} snjóþyngstu borgir landsins, uppfærð á klukkustundar fresti.",
   "leadEmpty": "Hvar fá Bandaríkin mestan snjó núna — í Klettafjöllum eða snjóbelti Vötnanna miklu? Þegar mælingar berast raðar þessi beina röðun Denver, Buffalo, Syracuse, Salt Lake City og fleirum eftir nýjum snjó."
+ },
+ "storm-argentina": {
+  "title": "Hvassviðri í Argentínu — beinn vindlisti",
+  "label": "Argentína",
+  "metaTitle": "Hvassviðri í Argentínu — vindasömustu borgirnar beint",
+  "metaDesc": "Beinn vindlisti fyrir Argentínu: hvaða borgir taka mesta vindinn, frá patagónsku steppunni að þrumubelti Pampas, uppfært á klukkutíma fresti.",
+  "leadCity": "Mest hvessir í Argentínu núna í {city}, {value} km/klst. Landið hefur tvenns konar vind: í Patagóníu er hvasst nánast grunntónninn, en Pampas fær ofsann í stuttum hviðum — úr nokkrum af hæstu þrumuskýjum sem mælst hafa nokkurs staðar á jörðinni. {count} borgir, raðað eftir vindhraða.",
+  "leadEmpty": "Pampero kemur inn á eftir kuldaskilum og getur fellt hitann um fimmtán gráður á einni klukkustund; sudestada þrýstir Río de la Plata upp að Buenos Aires. Um leið og mælingar berast raðar listinn borgum Argentínu eftir vindhraða."
  },
  "storm-australia": {
   "title": "Stormar í Ástralíu — vindur og regn í beinni",

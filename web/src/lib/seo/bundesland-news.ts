@@ -7880,6 +7880,195 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Pakistan — whole-country RAIN ranking (country "PK") ══
+  {
+    slug: "heavy-rain-pakistan", kind: "rain", country: "PK", wholeCountry: true, regionSlug: "pakistan", regionEn: "Pakistan", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heavy Rain in Pakistan — Live Ranking",
+        label: "Pakistan",
+        metaTitle: "Heavy rain in Pakistan — the wettest cities live",
+        metaDesc: "Live rain ranking for Pakistan: where the next two hours bring the most rain, from the Punjab plains to the Sindh delta under the summer monsoon, updated hourly.",
+        lead: (d) => d.city
+          ? `The heaviest rain in Pakistan right now is over ${d.city}, with ${round(d.value!)} mm due inside two hours. The monsoon reaches here in July and leaves in September, and what falls in those weeks decides the year — in 2022 it put a third of the country under water. ${d.count} cities, re-sorted every hour.`
+          : "Rain in Pakistan is a matter of weeks, not months: the monsoon arrives from the southeast, breaks against the Himalayan foothills, and leaves Balochistan almost untouched. The ranking sorts Karachi, Lahore, Islamabad, Peshawar and more by millimetres once the nowcast lands.",
+      },
+    },
+  },
+  // ══ Pakistan — whole-country COLD ranking (country "PK") ══
+  {
+    slug: "cold-snap-pakistan", kind: "cold", country: "PK", wholeCountry: true, regionSlug: "pakistan", regionEn: "Pakistan", inSitemap: true,
+    copy: {
+      en: {
+        title: "Cold Snap in Pakistan — Live Ranking",
+        label: "Pakistan",
+        metaTitle: "Cold snap in Pakistan — the coldest places live",
+        metaDesc: "Live cold ranking for Pakistan: the coldest places right now, from the Karakoram valleys and the Quetta plateau to the winter fog of the Punjab, updated hourly.",
+        lead: (d) => d.city
+          ? `The coldest place in Pakistan right now is ${d.city} at ${round(d.value!)} °C. A country better known for its heat also holds some of the highest inhabited valleys on earth: Skardu and Gilgit spend the winter well below freezing while Karachi, a thousand kilometres south, never has. ${d.count} places ranked by temperature.`
+          : "Winter in Pakistan is a question of altitude, not latitude. The Karakoram valleys and the Quetta plateau go hard below zero; the Indus plain gets fog and a chill that rarely reaches frost. Figures follow as soon as readings arrive.",
+      },
+    },
+  },
+  // ══ Pakistan — whole-country DROUGHT ranking (country "PK") ══
+  {
+    slug: "dry-spell-pakistan", kind: "drought", country: "PK", wholeCountry: true, regionSlug: "pakistan", regionEn: "Pakistan", inSitemap: true,
+    copy: {
+      en: {
+        title: "Dry Spell in Pakistan — Live Ranking",
+        label: "Pakistan",
+        metaTitle: "Dry spell in Pakistan — the longest run without rain live",
+        metaDesc: "Live dry-spell ranking for Pakistan: where it has gone longest without rain, from the Thar desert to the Balochistan plateau, updated hourly.",
+        lead: (d) => d.city
+          ? `The longest dry spell in Pakistan is at ${d.city}, ${round(d.value!)} days since the last real rain. Most of the country is arid: Balochistan alone is nearly half of Pakistan's land and receives less rain in a year than a single monsoon afternoon drops on Lahore. ${d.count} cities ranked by days since rain.`
+          : "Pakistan farms on meltwater, not rainfall — the Indus and its tributaries carry the Karakoram snowpack down to fields that would otherwise be desert. This ranks the current run city by city, counting days since the last millimetre.",
+      },
+    },
+  },
+  // ══ Iran — whole-country DUST ranking (country "IR") ══
+  {
+    slug: "dust-storm-iran", kind: "dust", country: "IR", wholeCountry: true, regionSlug: "iran", regionEn: "Iran", inSitemap: true,
+    copy: {
+      en: {
+        title: "Dust Storms in Iran — Live Ranking",
+        label: "Iran",
+        metaTitle: "Dust storms in Iran — where the air is thickest live",
+        metaDesc: "Live desert-dust ranking for Iran: where airborne dust is thickest right now, from Khuzestan to the Sistan basin, updated hourly.",
+        lead: (d) => d.city
+          ? `The thickest dust in Iran right now is over ${d.city}, at ${round(d.value!)} µg/m³. Khuzestan takes it worst: dust lifted off the drained marshes of Iraq crosses the border on a west wind and shuts Ahvaz down for days at a time. ${d.count} cities ranked by dust concentration.`
+          : "Sistan lives under the bād-e sad-o-bist-roz, the wind of 120 days, which blows through summer and lifts the bed of a lake that has largely dried. Once CAMS readings arrive, this ranks Iran's cities by desert-dust concentration.",
+      },
+      fa: {
+        title: "توفان گردوغبار در ایران — رتبه‌بندی زنده",
+        label: "ایران",
+        metaTitle: "توفان گردوغبار در ایران — غلیظ‌ترین هوا به‌صورت زنده",
+        metaDesc: "رتبه‌بندی زندهٔ گردوغبار برای ایران: هم‌اکنون غبار کجا غلیظ‌تر است، از خوزستان تا گودال سیستان، هر ساعت به‌روز می‌شود.",
+        lead: (d) => d.city
+          ? `غلیظ‌ترین گردوغبار ایران هم‌اکنون بر فراز ${d.city} است، با ${round(d.value!)} میکروگرم بر مترمکعب. خوزستان بیشترین سهم را می‌برد: غباری که از تالاب‌های خشکیدهٔ عراق برمی‌خیزد با باد غربی از مرز می‌گذرد و اهواز را روزها از کار می‌اندازد. ${d.count} شهر بر پایهٔ غلظت گردوغبار.`
+          : "سیستان زیر باد صدوبیست‌روزه زندگی می‌کند؛ بادی که تابستان را می‌وزد و بستر دریاچه‌ای را که بیشترش خشکیده به هوا می‌برد. با رسیدن داده‌های CAMS، این رتبه‌بندی شهرهای ایران را بر پایهٔ غلظت گردوغبار مرتب می‌کند.",
+      },
+    },
+  },
+  // ══ Iran — whole-country COLD ranking (country "IR") ══
+  {
+    slug: "cold-snap-iran", kind: "cold", country: "IR", wholeCountry: true, regionSlug: "iran", regionEn: "Iran", inSitemap: true,
+    copy: {
+      en: {
+        title: "Cold Snap in Iran — Live Ranking",
+        label: "Iran",
+        metaTitle: "Cold snap in Iran — the coldest places live",
+        metaDesc: "Live cold ranking for Iran: the coldest places right now, from the Ardabil highlands and the Zagros to the northeastern plateau, updated hourly.",
+        lead: (d) => d.city
+          ? `The coldest place in Iran right now is ${d.city} at ${round(d.value!)} °C. The northwest is the country's cold pole — Ardabil and the Sabalan foothills sit above 1,500 metres and take air straight off the Armenian highlands. ${d.count} places ranked by temperature.`
+          : "Iran is a high country before it is a hot one: the plateau averages well over 1,000 metres, and the Zagros and Alborz ranges keep snow into spring. Once readings arrive, this ranking sorts Iran's places by temperature.",
+      },
+      fa: {
+        title: "سرمای شدید در ایران — رتبه‌بندی زنده",
+        label: "ایران",
+        metaTitle: "سرمای شدید در ایران — سردترین نقاط به‌صورت زنده",
+        metaDesc: "رتبه‌بندی زندهٔ سرما برای ایران: هم‌اکنون کجا سردتر است، از ارتفاعات اردبیل و زاگرس تا فلات شمال شرق، هر ساعت به‌روز می‌شود.",
+        lead: (d) => d.city
+          ? `سردترین نقطهٔ ایران هم‌اکنون ${d.city} است با ${round(d.value!)} °C. شمال غرب قطب سرمای کشور است؛ اردبیل و دامنه‌های سبلان بالای هزار و پانصد متر نشسته‌اند و هوا را یکراست از ارتفاعات ارمنستان می‌گیرند. ${d.count} نقطه بر پایهٔ دما.`
+          : "ایران پیش از آنکه کشوری گرم باشد، کشوری مرتفع است: میانگین ارتفاع فلات بیش از هزار متر است و زاگرس و البرز برف را تا بهار نگه می‌دارند. با رسیدن داده‌ها، این رتبه‌بندی نقاط ایران را بر پایهٔ دما مرتب می‌کند.",
+      },
+    },
+  },
+  // ══ Iran — whole-country DROUGHT ranking (country "IR") ══
+  {
+    slug: "dry-spell-iran", kind: "drought", country: "IR", wholeCountry: true, regionSlug: "iran", regionEn: "Iran", inSitemap: true,
+    copy: {
+      en: {
+        title: "Dry Spell in Iran — Live Ranking",
+        label: "Iran",
+        metaTitle: "Dry spell in Iran — the longest run without rain live",
+        metaDesc: "Live dry-spell ranking for Iran: where it has gone longest without rain, from the central deserts to the Urmia basin, updated hourly.",
+        lead: (d) => d.city
+          ? `The longest dry spell in Iran is at ${d.city}, ${round(d.value!)} days since the last real rain. Two deserts fill the middle of the country — the Dasht-e Kavir and the Dasht-e Lut — and around them the rain comes in a short winter window or not at all. ${d.count} cities ranked by days since rain.`
+          : "Lake Urmia was once the largest lake in the Middle East and lost most of its surface within two decades. This ranks the current run city by city, counting days since the last millimetre, as soon as readings land.",
+      },
+      fa: {
+        title: "خشکسالی در ایران — رتبه‌بندی زنده",
+        label: "ایران",
+        metaTitle: "خشکسالی در ایران — طولانی‌ترین دورهٔ بی‌باران، زنده",
+        metaDesc: "رتبه‌بندی زندهٔ خشکسالی برای ایران: کجا بیشترین زمان بدون باران گذشته است، از کویرهای مرکزی تا حوضهٔ ارومیه، هر ساعت به‌روز می‌شود.",
+        lead: (d) => d.city
+          ? `طولانی‌ترین دورهٔ بی‌باران ایران در ${d.city} است؛ ${round(d.value!)} روز از آخرین باران واقعی گذشته. دو کویر میانهٔ کشور را پر کرده‌اند — دشت کویر و دشت لوت — و گرداگرد آنها باران یا در پنجرهٔ کوتاه زمستان می‌آید یا اصلاً نمی‌آید. ${d.count} شهر بر پایهٔ روزهای بی‌باران.`
+          : "دریاچهٔ ارومیه روزگاری بزرگ‌ترین دریاچهٔ خاورمیانه بود و در دو دهه بیشتر پهنه‌اش را از دست داد. به‌محض رسیدن داده‌ها، این رتبه‌بندی دورهٔ جاری را شهر به شهر نشان می‌دهد و روزها را از آخرین میلی‌متر می‌شمارد.",
+      },
+    },
+  },
+  // ══ Argentina — whole-country STORM ranking (country "AR") ══
+  {
+    slug: "storm-argentina", kind: "storm", country: "AR", wholeCountry: true, regionSlug: "argentina", regionEn: "Argentina", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Argentina — Live Wind Ranking",
+        label: "Argentina",
+        metaTitle: "Storms in Argentina — the windiest cities live",
+        metaDesc: "Live wind ranking for Argentina: which cities are taking the strongest wind, from the Patagonian steppe to the Pampas storm belt, updated hourly.",
+        lead: (d) => d.city
+          ? `Argentina's strongest wind right now is at ${d.city}, ${round(d.value!)} km/h. The country runs two different kinds of wind: Patagonia blows hard almost as a baseline, while the Pampas get their violence in short bursts from some of the tallest thunderstorms measured anywhere on earth. ${d.count} cities, sorted by wind speed.`
+          : "The pampero arrives behind a cold front and can drop the temperature by fifteen degrees in an hour; the sudestada pushes the Río de la Plata back up against Buenos Aires. The ranking sorts Argentina's cities by wind speed once readings arrive.",
+      },
+      es: {
+        title: "Tormentas de viento en Argentina — ranking en vivo",
+        label: "Argentina",
+        metaTitle: "Tormentas de viento en Argentina — las ciudades más ventosas en vivo",
+        metaDesc: "Ranking de viento en vivo para Argentina: qué ciudades reciben el viento más fuerte, de la estepa patagónica al corredor de tormentas pampeano, actualizado cada hora.",
+        lead: (d) => d.city
+          ? `El viento más fuerte de Argentina sopla ahora en ${d.city}, con ${round(d.value!)} km/h. El país tiene dos vientos distintos: en la Patagonia soplar fuerte es casi la norma, mientras que en la Pampa la violencia llega en ráfagas cortas, desde algunas de las tormentas más altas medidas en el planeta. ${d.count} ciudades, ordenadas por velocidad del viento.`
+          : "El pampero entra detrás de un frente frío y puede bajar quince grados en una hora; la sudestada empuja el Río de la Plata contra Buenos Aires. En cuanto lleguen las mediciones, el ranking ordenará las ciudades argentinas por velocidad del viento.",
+      },
+    },
+  },
+  // ══ Argentina — whole-country RAIN ranking (country "AR") ══
+  {
+    slug: "heavy-rain-argentina", kind: "rain", country: "AR", wholeCountry: true, regionSlug: "argentina", regionEn: "Argentina", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heavy Rain in Argentina — Live Ranking",
+        label: "Argentina",
+        metaTitle: "Heavy rain in Argentina — the wettest cities live",
+        metaDesc: "Live rain ranking for Argentina: where the next two hours bring the most rain, from the Litoral and the Pampas to the dry Cuyo, updated hourly.",
+        lead: (d) => d.city
+          ? `The heaviest rain in Argentina right now is over ${d.city}, with ${round(d.value!)} mm due inside two hours. Rainfall falls away from northeast to southwest across the country: Misiones takes nearly two metres a year, Mendoza barely a fifth of a metre. ${d.count} cities, re-sorted every hour.`
+          : "The Pampas produce rain in quantity rather than in frequency — a summer storm line can deliver a hundred millimetres to one town and leave the next one dry. The ranking sorts Buenos Aires, Rosario, Córdoba, Posadas and more by millimetres once the nowcast lands.",
+      },
+      es: {
+        title: "Lluvias intensas en Argentina — ranking en vivo",
+        label: "Argentina",
+        metaTitle: "Lluvias intensas en Argentina — las ciudades más lluviosas en vivo",
+        metaDesc: "Ranking de lluvia en vivo para Argentina: dónde dejan más agua las próximas dos horas, del Litoral y la Pampa al Cuyo seco, actualizado cada hora.",
+        lead: (d) => d.city
+          ? `La lluvia más intensa de Argentina cae ahora sobre ${d.city}, con ${round(d.value!)} mm previstos en dos horas. Las precipitaciones bajan del noreste al suroeste del país: Misiones recibe casi dos metros al año, Mendoza apenas la quinta parte de uno. ${d.count} ciudades, reordenadas cada hora.`
+          : "La Pampa produce lluvia en cantidad más que en frecuencia: una línea de tormentas de verano puede dejar cien milímetros en un pueblo y pasar de largo por el siguiente. Cuando llegue el nowcast, el ranking ordenará Buenos Aires, Rosario, Córdoba, Posadas y más por milímetros.",
+      },
+    },
+  },
+  // ══ Argentina — whole-country COLD ranking (country "AR") ══
+  {
+    slug: "cold-snap-argentina", kind: "cold", country: "AR", wholeCountry: true, regionSlug: "argentina", regionEn: "Argentina", inSitemap: true,
+    copy: {
+      en: {
+        title: "Cold Snap in Argentina — Live Ranking",
+        label: "Argentina",
+        metaTitle: "Cold snap in Argentina — the coldest places live",
+        metaDesc: "Live cold ranking for Argentina: the coldest places right now, from Tierra del Fuego and the Patagonian steppe to the Andean altiplano, updated hourly.",
+        lead: (d) => d.city
+          ? `The coldest place in Argentina right now is ${d.city} at ${round(d.value!)} °C. The country reaches further south than any other mainland outside Chile, and its cold comes from two directions at once — up from the Southern Ocean and down off the Andes. ${d.count} places ranked by temperature.`
+          : "Ushuaia is the usual answer, but a clear winter night on the Patagonian steppe or the Puna at four thousand metres will beat it. Once readings arrive, this ranking sorts Argentina's places by temperature.",
+      },
+      es: {
+        title: "Ola de frío en Argentina — ranking en vivo",
+        label: "Argentina",
+        metaTitle: "Ola de frío en Argentina — los lugares más fríos en vivo",
+        metaDesc: "Ranking de frío en vivo para Argentina: dónde hace más frío ahora mismo, de Tierra del Fuego y la estepa patagónica al altiplano andino, actualizado cada hora.",
+        lead: (d) => d.city
+          ? `El lugar más frío de Argentina ahora mismo es ${d.city}, con ${round(d.value!)} °C. El país llega más al sur que cualquier otro territorio continental fuera de Chile, y su frío entra por dos lados a la vez: desde el océano Austral y bajando de los Andes. ${d.count} lugares ordenados por temperatura.`
+          : "Ushuaia es la respuesta habitual, pero una noche despejada de invierno en la estepa patagónica o en la Puna, a cuatro mil metros, la supera. En cuanto lleguen las mediciones, el ranking ordenará los lugares de Argentina por temperatura.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────

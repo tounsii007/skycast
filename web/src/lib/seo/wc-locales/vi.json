@@ -159,6 +159,14 @@
   "leadCity": "Ngay lúc này, không khí ô nhiễm nhất nước Mỹ là ở {city}, với AQI Hoa Kỳ {value}. Dù là khói mù mùa hè hay khói cháy rừng trôi dạt, bảng xếp hạng trực tiếp này liệt kê {count} thành phố ô nhiễm nhất cả nước, cập nhật mỗi giờ.",
   "leadEmpty": "Không khí Mỹ đang tệ nhất ở đâu — khói mù California hay khói cháy rừng vùng nội địa? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Los Angeles, Fresno, Phoenix, New York và nhiều nơi khác theo AQI Hoa Kỳ."
  },
+ "cold-snap-argentina": {
+  "title": "Đợt rét ở Argentina — Bảng xếp hạng trực tiếp",
+  "label": "Argentina",
+  "metaTitle": "Đợt rét ở Argentina — những nơi lạnh nhất, trực tiếp",
+  "metaDesc": "Bảng xếp hạng rét trực tiếp của Argentina: những nơi lạnh nhất lúc này, từ Tierra del Fuego và thảo nguyên Patagonia tới altiplano của dãy Andes, cập nhật hằng giờ.",
+  "leadCity": "Nơi lạnh nhất Argentina lúc này là {city} với {value} °C. Ngoài Chile, không phần đất liền nào vươn xa xuống nam đến thế, và cái lạnh ở đây vào từ hai phía cùng lúc — dâng lên từ Nam Đại Dương và đổ xuống từ dãy Andes. {count} nơi xếp theo nhiệt độ.",
+  "leadEmpty": "Ushuaia là câu trả lời quen thuộc, nhưng một đêm đông quang mây trên thảo nguyên Patagonia hay trên Puna ở bốn nghìn mét còn vượt hơn. Ngay khi có số đo, bảng này sẽ xếp các địa điểm ở Argentina theo nhiệt độ."
+ },
  "cold-snap-belarus": {
   "title": "Đợt rét ở Belarus — Thành phố lạnh nhất trực tiếp",
   "label": "Belarus",
@@ -223,6 +231,14 @@
   "leadCity": "Khối không khí lạnh nhất Iceland lúc này nằm trên {city}, {value} °C. Iceland vươn tới vĩ độ 66 bắc và lẽ ra phải lạnh hơn nhiều so với thực tế: dòng Irminger giữ cho bờ biển ôn hòa một cách vô lý, nên cái lạnh thật sự cư ngụ trong nội địa, xa mặt nước. {count} điểm theo nhiệt độ.",
   "leadEmpty": "Nhiệt độ trung bình tháng Giêng của Reykjavík còn dịu hơn Warszawa, một thành phố nằm thấp hơn mười hai vĩ độ — đó là công của đại dương. Rời xa bờ biển, phép tính đổi hoàn toàn, và bảng xếp hạng sẽ cho thấy đổi bao nhiêu ngay khi có số đo."
  },
+ "cold-snap-iran": {
+  "title": "Đợt rét ở Iran — Bảng xếp hạng trực tiếp",
+  "label": "Iran",
+  "metaTitle": "Đợt rét ở Iran — những nơi lạnh nhất, trực tiếp",
+  "metaDesc": "Bảng xếp hạng rét trực tiếp của Iran: những nơi lạnh nhất lúc này, từ vùng cao Ardabil và dãy Zagros tới cao nguyên đông bắc, cập nhật hằng giờ.",
+  "leadCity": "Nơi lạnh nhất Iran lúc này là {city} với {value} °C. Tây bắc là cực lạnh của đất nước: Ardabil và các sườn Sabalan nằm trên 1.500 mét và hứng không khí thẳng từ cao nguyên Armenia. {count} nơi xếp theo nhiệt độ.",
+  "leadEmpty": "Iran là một xứ cao trước khi là một xứ nóng: cao nguyên trung bình vượt xa 1.000 mét, và cả Zagros lẫn Alborz đều giữ tuyết đến tận mùa xuân. Ngay khi có số đo, bảng này sẽ xếp các địa điểm ở Iran theo nhiệt độ."
+ },
  "cold-snap-kazakhstan": {
   "title": "Đợt rét ở Kazakhstan — Nhiệt độ trực tiếp",
   "label": "Kazakhstan",
@@ -270,6 +286,14 @@
   "metaDesc": "Bảng xếp hạng rét trực tiếp của Na Uy: các thị trấn lạnh nhất từ cao nguyên Finnmark và các thung lũng nội địa tới bờ biển, sắp theo nhiệt độ và cập nhật mỗi giờ.",
   "leadCity": "Nơi lạnh nhất Na Uy hiện giờ là {city} với {value} °C. Từ cao nguyên Finnmark và các thung lũng nội địa tới bờ biển ôn hòa hơn, bảng xếp hạng trực tiếp này liệt kê {count} thị trấn lạnh nhất cả nước, cập nhật mỗi giờ.",
   "leadEmpty": "Na Uy đang lạnh nhất ở đâu — cao nguyên Finnmark hay các thung lũng nội địa? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Karasjok, Røros, Lillehammer, Oslo và nhiều nơi khác theo nhiệt độ."
+ },
+ "cold-snap-pakistan": {
+  "title": "Đợt rét ở Pakistan — Bảng xếp hạng trực tiếp",
+  "label": "Pakistan",
+  "metaTitle": "Đợt rét ở Pakistan — những nơi lạnh nhất, trực tiếp",
+  "metaDesc": "Bảng xếp hạng rét trực tiếp của Pakistan: những nơi lạnh nhất lúc này, từ các thung lũng Karakoram và cao nguyên Quetta tới sương mù mùa đông ở Punjab, cập nhật hằng giờ.",
+  "leadCity": "Nơi lạnh nhất Pakistan lúc này là {city} với {value} °C. Một đất nước được biết đến nhiều hơn vì cái nóng lại giữ trong mình vài thung lũng có người ở cao nhất địa cầu: Skardu và Gilgit suốt mùa đông nằm sâu dưới 0 độ, còn Karachi cách đó nghìn cây số về phía nam thì chưa từng thấy sương giá. {count} nơi xếp theo nhiệt độ.",
+  "leadEmpty": "Mùa đông ở Pakistan là chuyện độ cao, không phải vĩ độ. Các thung lũng Karakoram và cao nguyên Quetta xuống hẳn dưới 0; ở đồng bằng sông Ấn thì dừng lại ở sương mù và cái lạnh hiếm khi chạm tới sương giá. Số liệu sẽ có ngay khi có số đo."
  },
  "cold-snap-russia": {
   "title": "Đợt rét ở Nga — Nhiệt độ trực tiếp",
@@ -327,6 +351,14 @@
   "leadCity": "Chuỗi khô dài nhất Brazil đang ở {city}, đã {value} ngày kể từ trận mưa thực sự cuối cùng. Vùng sertão đông bắc sống chung với điều đó: một nội địa bán khô hạn rộng bằng nước Pháp, nơi mưa lỡ hẹn đủ thường xuyên để cả vùng được dựng lên quanh khả năng ấy. {count} thành phố xếp theo số ngày không mưa.",
   "leadEmpty": "Đợt hạn ở đông bắc từ 2012 đến 2018 kéo dài sáu năm và vét cạn hồ chứa của chín bang. Ngay khi có số đo, bảng này sẽ hiện chuỗi đang chạy theo từng thành phố, đếm ngày kể từ milimét cuối cùng."
  },
+ "dry-spell-iran": {
+  "title": "Đợt khô hạn ở Iran — Bảng xếp hạng trực tiếp",
+  "label": "Iran",
+  "metaTitle": "Đợt khô hạn ở Iran — chuỗi ngày không mưa dài nhất, trực tiếp",
+  "metaDesc": "Bảng xếp hạng khô hạn trực tiếp của Iran: nơi lâu nhất chưa có mưa, từ các sa mạc miền trung tới lòng chảo Urmia, cập nhật hằng giờ.",
+  "leadCity": "Chuỗi khô dài nhất Iran đang ở {city}, {value} ngày kể từ trận mưa thực sự cuối cùng. Hai sa mạc lấp đầy phần giữa đất nước — Dasht-e Kavir và Dasht-e Lut — và quanh chúng, mưa hoặc đến trong một khung cửa mùa đông ngắn ngủi, hoặc không đến. {count} thành phố xếp theo số ngày không mưa.",
+  "leadEmpty": "Hồ Urmia từng là hồ lớn nhất Trung Đông và đã mất phần lớn diện tích chỉ trong hai thập niên. Ngay khi có số đo, bảng này sẽ hiện chuỗi đang chạy theo từng thành phố, đếm ngày kể từ milimét cuối cùng."
+ },
  "dry-spell-mexico": {
   "title": "Đợt khô hạn ở Mexico — Bảng xếp hạng trực tiếp",
   "label": "Mexico",
@@ -334,6 +366,14 @@
   "metaDesc": "Bảng xếp hạng khô hạn trực tiếp của Mexico: nơi lâu nhất chưa có mưa, từ sa mạc Chihuahua tới cao nguyên trung tâm, cập nhật hằng giờ.",
   "leadCity": "Chuỗi khô dài nhất Mexico đang ở {city}, {value} ngày kể từ trận mưa thực sự cuối cùng. Phía bắc chí tuyến Bắc, đất nước là sa mạc, và mùa khô ở đó chạy từ tháng 11 thẳng tới tháng 6 — câu hỏi không phải có khô hay không, mà là sự chờ đợi kéo sâu tới đâu trong mùa hè. {count} thành phố xếp theo số ngày không mưa.",
   "leadEmpty": "Hai phần ba Mexico là khô hoặc bán khô, và những hồ chứa nuôi Monterrey cùng vùng Bajío chỉ được nạp lại bởi một mùa mưa dài vài tháng. Ngay khi có số đo, bảng này sẽ đếm số ngày kể từ milimét cuối cùng, theo từng thành phố."
+ },
+ "dry-spell-pakistan": {
+  "title": "Đợt khô hạn ở Pakistan — Bảng xếp hạng trực tiếp",
+  "label": "Pakistan",
+  "metaTitle": "Đợt khô hạn ở Pakistan — chuỗi ngày không mưa dài nhất, trực tiếp",
+  "metaDesc": "Bảng xếp hạng khô hạn trực tiếp của Pakistan: nơi lâu nhất chưa có mưa, từ sa mạc Thar tới cao nguyên Balochistan, cập nhật hằng giờ.",
+  "leadCity": "Chuỗi khô dài nhất Pakistan đang ở {city}, {value} ngày kể từ trận mưa thực sự cuối cùng. Phần lớn đất nước là khô hạn: riêng Balochistan đã chiếm gần nửa diện tích Pakistan và cả năm nhận ít mưa hơn lượng một buổi chiều gió mùa trút xuống Lahore. {count} thành phố xếp theo số ngày không mưa.",
+  "leadEmpty": "Pakistan canh tác bằng nước tan chảy, không phải bằng mưa: sông Ấn và các phụ lưu đưa lớp tuyết Karakoram xuống những cánh đồng lẽ ra đã là sa mạc. Bảng này đếm số ngày kể từ milimét cuối cùng, theo từng thành phố."
  },
  "dry-spell-spain": {
   "title": "Đợt khô hạn ở Tây Ban Nha — Bảng xếp hạng trực tiếp",
@@ -358,6 +398,14 @@
   "metaDesc": "Bảng xếp hạng bụi sa mạc trực tiếp cho Trung Quốc: không khí mang nhiều cát nhất ở đâu khi gió xuân bốc sa mạc Gobi lên, từ Nội Mông tới Bắc Kinh, cập nhật mỗi giờ.",
   "leadCity": "Lớp bụi dày nhất Trung Quốc lúc này nằm trên {city}, ở mức {value} µg/m³. Mùa xuân là mùa bão cát: một front lạnh băng qua Gobi và Taklamakan bốc bề mặt lên rồi mang về phía đông, và Bắc Kinh đã hơn một lần thức dậy dưới bầu trời cam vào tháng Tư. {count} thành phố theo nồng độ bụi sa mạc.",
   "leadEmpty": "Ở đây xếp hạng chính cát chứ không phải ô nhiễm nói chung — trường bụi sa mạc của CAMS, để một trận bão xuân từ Gobi hiện ra đúng như nó vốn là thay vì tan vào chỉ số AQI. Các con số sẽ theo sau ngay khi mô hình chạy xong."
+ },
+ "dust-storm-iran": {
+  "title": "Bão bụi ở Iran — Bảng xếp hạng trực tiếp",
+  "label": "Iran",
+  "metaTitle": "Bão bụi ở Iran — nơi không khí đặc nhất, trực tiếp",
+  "metaDesc": "Bảng xếp hạng bụi sa mạc trực tiếp của Iran: nơi bụi trong không khí đặc nhất lúc này, từ Khuzestan tới lòng chảo Sistan, cập nhật hằng giờ.",
+  "leadCity": "Bụi đặc nhất Iran lúc này đang ở trên {city}, {value} µg/m³. Khuzestan chịu nặng nhất: bụi bốc lên từ những đầm lầy đã bị tháo cạn của Iraq theo gió tây vượt biên giới và làm Ahvaz đình trệ nhiều ngày. {count} thành phố xếp theo nồng độ bụi.",
+  "leadEmpty": "Sistan sống dưới bād-e sad-o-bist-ruz, ngọn gió 120 ngày, thổi suốt mùa hè và bốc lên lòng một cái hồ phần lớn đã cạn. Ngay khi có dữ liệu CAMS, bảng này sẽ xếp các thành phố Iran theo nồng độ bụi sa mạc."
  },
  "dust-storm-sudan": {
   "title": "Bão bụi haboob ở Sudan — Theo dõi trực tiếp",
@@ -1303,6 +1351,14 @@
   "leadCity": "Nơi nóng nhất Zimbabwe lúc này là {city} với {value} °C. Từ vùng lowveld thung lũng Zambezi và miền nam lên tới cao nguyên Highveld, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
   "leadEmpty": "Zimbabwe đang nóng nhất ở đâu — vùng lowveld Zambezi hay cao nguyên Highveld? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Harare, Bulawayo, Mutare và nhiều nơi khác theo nhiệt độ."
  },
+ "heavy-rain-argentina": {
+  "title": "Mưa lớn ở Argentina — Bảng xếp hạng trực tiếp",
+  "label": "Argentina",
+  "metaTitle": "Mưa lớn ở Argentina — những thành phố mưa nhiều nhất, trực tiếp",
+  "metaDesc": "Bảng xếp hạng mưa trực tiếp của Argentina: hai giờ tới nơi nào mưa nhiều nhất, từ Litoral và Pampas tới vùng Cuyo khô hạn, cập nhật hằng giờ.",
+  "leadCity": "Mưa lớn nhất Argentina lúc này đang trút xuống {city}, {value} mm trong hai giờ tới. Lượng mưa giảm dần từ đông bắc xuống tây nam qua suốt đất nước: Misiones nhận gần hai mét mỗi năm, Mendoza chưa nổi một phần năm mét. {count} thành phố, sắp lại mỗi giờ.",
+  "leadEmpty": "Pampas cho mưa bằng lượng chứ không bằng tần suất: một dải dông mùa hè có thể đổ trăm milimét xuống một thị trấn rồi khô ráo đi ngang thị trấn kế bên. Khi bản tin cực ngắn về tới, bảng sẽ xếp Buenos Aires, Rosario, Córdoba, Posadas và nhiều nơi khác theo milimét."
+ },
  "heavy-rain-bangladesh": {
   "title": "Mưa lớn ở Bangladesh — Bảng xếp hạng lượng mưa trực tiếp",
   "label": "Bangladesh",
@@ -1470,6 +1526,14 @@
   "metaDesc": "Bảng xếp hạng mưa trực tiếp cho Na Uy: hai giờ tới nơi nào mưa nhiều nhất khi hơi ẩm Đại Tây Dương bị đẩy lên các sườn tây, cập nhật mỗi giờ.",
   "leadCity": "Nơi mưa nhiều nhất Na Uy trong giờ này là {city}, với {value} mm dự kiến trong hai giờ. Trên dải bờ ấy cơ chế không bao giờ đổi: không khí ẩm Đại Tây Dương đâm vào bức tường núi đầu tiên, chẳng còn lối nào ngoài đi lên, mà đi lên nghĩa là mưa. {count} địa phương, xếp lại mỗi giờ.",
   "leadEmpty": "Bergen nhận khoảng 2.250 mm mỗi năm và từng trải qua 85 ngày liên tiếp không có lấy một ngày khô — các sườn tây vắt kiệt mọi front Đại Tây Dương chạm tới chúng. Ngay khi có dự báo cực ngắn, bảng xếp hạng sẽ sắp Bergen, Ålesund, Florø, Stavanger và những nơi còn lại theo milimét."
+ },
+ "heavy-rain-pakistan": {
+  "title": "Mưa lớn ở Pakistan — Bảng xếp hạng trực tiếp",
+  "label": "Pakistan",
+  "metaTitle": "Mưa lớn ở Pakistan — những thành phố mưa nhiều nhất, trực tiếp",
+  "metaDesc": "Bảng xếp hạng mưa trực tiếp của Pakistan: hai giờ tới nơi nào mưa nhiều nhất, từ đồng bằng Punjab tới châu thổ Sindh dưới gió mùa hè, cập nhật hằng giờ.",
+  "leadCity": "Mưa lớn nhất Pakistan lúc này đang trút xuống {city}, {value} mm trong hai giờ tới. Gió mùa tới đây vào tháng 7 và rút đi vào tháng 9; lượng rơi trong mấy tuần ấy quyết định cả năm — năm 2022 nó nhấn chìm một phần ba đất nước. {count} thành phố, sắp lại mỗi giờ.",
+  "leadEmpty": "Mưa ở Pakistan là chuyện của tuần, không phải của tháng: gió mùa vào từ đông nam, vỡ ra ở chân dãy Himalaya và gần như bỏ qua Balochistan. Khi bản tin cực ngắn về tới, bảng sẽ xếp Karachi, Lahore, Islamabad, Peshawar và nhiều nơi khác theo milimét."
  },
  "heavy-rain-panama": {
   "title": "Mưa lớn ở Panama — Theo dõi trực tiếp",
@@ -1854,6 +1918,14 @@
   "metaDesc": "Bảng xếp hạng tuyết trực tiếp của Hoa Kỳ: nơi tuyết mới rơi nhiều nhất ngay lúc này, từ dãy Rocky tới vành đai tuyết Ngũ Đại Hồ, cập nhật mỗi giờ.",
   "leadCity": "Tuyết mới nhiều nhất Hoa Kỳ lúc này là ở {city}, với dự kiến {value} cm trong tuần tới. Từ dãy Rocky ở Colorado tới vành đai tuyết Ngũ Đại Hồ, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nhiều tuyết nhất cả nước, cập nhật mỗi giờ.",
   "leadEmpty": "Nơi nào ở Hoa Kỳ đang có nhiều tuyết nhất — dãy Rocky hay vành đai tuyết Ngũ Đại Hồ? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Denver, Buffalo, Syracuse, Salt Lake City và nhiều nơi khác theo lượng tuyết mới."
+ },
+ "storm-argentina": {
+  "title": "Gió bão ở Argentina — Bảng xếp hạng trực tiếp",
+  "label": "Argentina",
+  "metaTitle": "Gió bão ở Argentina — những thành phố lộng gió nhất, trực tiếp",
+  "metaDesc": "Bảng xếp hạng gió trực tiếp của Argentina: thành phố nào đang hứng gió mạnh nhất, từ thảo nguyên Patagonia tới vành đai dông của Pampas, cập nhật hằng giờ.",
+  "leadCity": "Gió mạnh nhất Argentina lúc này ở {city}, {value} km/h. Đất nước này có hai kiểu gió: ở Patagonia, gió mạnh gần như là nền, còn Pampas nhận sự dữ dội của mình bằng những cơn giật ngắn — từ vài đám mây dông cao nhất từng đo được ở bất cứ đâu trên Trái Đất. {count} thành phố, sắp theo tốc độ gió.",
+  "leadEmpty": "Pampero vào sau một front lạnh và có thể kéo nhiệt độ xuống mười lăm độ trong một giờ; sudestada thì đẩy sông Río de la Plata ngược về phía Buenos Aires. Ngay khi có số đo, bảng sẽ xếp các thành phố Argentina theo tốc độ gió."
  },
  "storm-australia": {
   "title": "Bão ở Úc — Gió và mưa trực tiếp",

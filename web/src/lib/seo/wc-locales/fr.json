@@ -159,6 +159,14 @@
   "leadCity": "En ce moment, l'air le plus mauvais des États-Unis se trouve à {city}, avec un IQA américain de {value}. Qu'il s'agisse du smog estival ou des fumées d'incendies qui dérivent, ce classement en direct répertorie les {count} villes les plus polluées du pays, actualisé toutes les heures.",
   "leadEmpty": "Où l'air est-il le plus mauvais aux États-Unis en ce moment — le smog californien ou les fumées d'incendies de l'intérieur ? Dès l'arrivée des relevés, ce classement en direct trie Los Angeles, Fresno, Phoenix, New York et bien d'autres par IQA américain."
  },
+ "cold-snap-argentina": {
+  "title": "Vague de froid en Argentine — classement en direct",
+  "label": "Argentine",
+  "metaTitle": "Vague de froid en Argentine — les endroits les plus froids en direct",
+  "metaDesc": "Classement du froid en direct pour l'Argentine : les endroits les plus froids en ce moment, de la Terre de Feu et de la steppe patagonienne à l'altiplano andin, actualisé toutes les heures.",
+  "leadCity": "L'endroit le plus froid d'Argentine est actuellement {city}, à {value} °C. Aucune terre continentale hors du Chili ne descend aussi loin vers le sud, et le froid y vient de deux directions à la fois — remontant de l'océan Austral et descendant des Andes. {count} lieux classés par température.",
+  "leadEmpty": "Ushuaia est la réponse habituelle, mais une nuit d'hiver dégagée sur la steppe patagonienne ou sur la Puna, à quatre mille mètres, fait mieux. Dès l'arrivée des relevés, ce classement trie les lieux d'Argentine par température."
+ },
  "cold-snap-belarus": {
   "title": "Vague de froid en Biélorussie — villes les plus froides en direct",
   "label": "Biélorussie",
@@ -223,6 +231,14 @@
   "leadCity": "L'air le plus froid d'Islande se trouve en ce moment au-dessus de {city}, {value} °C. L'Islande monte jusqu'à 66° nord et devrait être bien plus froide qu'elle ne l'est : le courant d'Irminger garde la côte déraisonnablement douce, si bien que le vrai froid habite l'intérieur, loin de l'eau. {count} points par température.",
   "leadEmpty": "La moyenne de janvier de Reykjavik est plus douce que celle de Varsovie, une ville douze degrés de latitude plus au sud : c'est l'œuvre de l'océan. Loin de la côte, le calcul change du tout au tout, et le classement montrera de combien dès l'arrivée des relevés."
  },
+ "cold-snap-iran": {
+  "title": "Vague de froid en Iran — classement en direct",
+  "label": "Iran",
+  "metaTitle": "Vague de froid en Iran — les endroits les plus froids en direct",
+  "metaDesc": "Classement du froid en direct pour l'Iran : les endroits les plus froids en ce moment, des hauts plateaux d'Ardabil et du Zagros au plateau du nord-est, actualisé toutes les heures.",
+  "leadCity": "L'endroit le plus froid d'Iran est actuellement {city}, à {value} °C. Le nord-ouest est le pôle de froid du pays — Ardabil et les pentes du Sabalan dépassent 1 500 mètres et reçoivent l'air directement des hautes terres arméniennes. {count} lieux classés par température.",
+  "leadEmpty": "L'Iran est un pays haut avant d'être un pays chaud : le plateau se situe en moyenne bien au-dessus de 1 000 mètres, et le Zagros comme l'Elbourz gardent la neige jusqu'au printemps. Dès l'arrivée des relevés, ce classement trie les lieux d'Iran par température."
+ },
  "cold-snap-kazakhstan": {
   "title": "Vague de froid au Kazakhstan — températures en direct",
   "label": "Kazakhstan",
@@ -270,6 +286,14 @@
   "metaDesc": "Classement du froid en direct pour la Norvège : les localités les plus froides, du plateau du Finnmark et des vallées intérieures à la côte, triées par température et actualisées toutes les heures.",
   "leadCity": "L'endroit le plus froid de Norvège en ce moment est {city}, à {value} °C. Du plateau du Finnmark et des vallées intérieures à la côte plus clémente, ce classement en direct répertorie les {count} localités les plus froides du pays, actualisé toutes les heures.",
   "leadEmpty": "Où fait-il le plus froid en Norvège en ce moment — sur le plateau du Finnmark ou dans les vallées intérieures ? Dès l'arrivée des relevés, ce classement en direct trie Karasjok, Røros, Lillehammer, Oslo et bien d'autres par température."
+ },
+ "cold-snap-pakistan": {
+  "title": "Vague de froid au Pakistan — classement en direct",
+  "label": "Pakistan",
+  "metaTitle": "Vague de froid au Pakistan — les endroits les plus froids en direct",
+  "metaDesc": "Classement du froid en direct pour le Pakistan : les endroits les plus froids en ce moment, des vallées du Karakoram et du plateau de Quetta au brouillard hivernal du Pendjab, actualisé toutes les heures.",
+  "leadCity": "L'endroit le plus froid du Pakistan est actuellement {city}, à {value} °C. Un pays surtout connu pour sa chaleur abrite aussi certaines des vallées habitées les plus hautes du monde : Skardu et Gilgit passent l'hiver bien au-dessous de zéro, tandis que Karachi, mille kilomètres plus au sud, n'a jamais connu de gel. {count} lieux classés par température.",
+  "leadEmpty": "L'hiver au Pakistan est affaire d'altitude, pas de latitude. Les vallées du Karakoram et le plateau de Quetta descendent nettement sous zéro ; dans la plaine de l'Indus, cela s'arrête au brouillard et à une fraîcheur qui atteint rarement le gel. Les chiffres suivront dès les premiers relevés."
  },
  "cold-snap-russia": {
   "title": "Vague de froid en Russie — températures en direct",
@@ -327,6 +351,14 @@
   "leadCity": "La plus longue série sans pluie du Brésil est à {city}, désormais {value} jours depuis la dernière vraie pluie. Le sertão du Nordeste vit avec cela : un intérieur semi-aride grand comme la France, où les pluies manquent assez souvent pour que toute la région soit organisée autour de cette éventualité. {count} villes classées par jours sans pluie.",
   "leadEmpty": "La sécheresse du Nordeste de 2012 à 2018 a duré six ans et vidé les réservoirs de neuf États. Dès l'arrivée des relevés, ce classement montrera la série en cours ville par ville, en comptant les jours depuis le dernier millimètre."
  },
+ "dry-spell-iran": {
+  "title": "Sécheresse en Iran — classement en direct",
+  "label": "Iran",
+  "metaTitle": "Sécheresse en Iran — la plus longue série sans pluie en direct",
+  "metaDesc": "Classement de la sécheresse en direct pour l'Iran : où il n'a pas plu depuis le plus longtemps, des déserts centraux au bassin d'Ourmia, actualisé toutes les heures.",
+  "leadCity": "La plus longue série sans pluie d'Iran est à {city}, {value} jours depuis la dernière vraie pluie. Deux déserts occupent le centre du pays — le Dasht-e Kavir et le Dasht-e Lut — et tout autour, la pluie vient dans une brève fenêtre hivernale ou pas du tout. {count} villes classées par jours sans pluie.",
+  "leadEmpty": "Le lac d'Ourmia fut le plus grand lac du Moyen-Orient et a perdu l'essentiel de sa surface en deux décennies. Dès l'arrivée des relevés, ce classement montre la série en cours ville par ville, en comptant les jours depuis le dernier millimètre."
+ },
  "dry-spell-mexico": {
   "title": "Sécheresse au Mexique — Classement en Direct",
   "label": "Mexique",
@@ -334,6 +366,14 @@
   "metaDesc": "Classement de la sécheresse en direct pour le Mexique : où il n'a pas plu depuis le plus longtemps, du désert de Chihuahua aux hauts plateaux centraux, actualisé toutes les heures.",
   "leadCity": "La plus longue série sans pluie du Mexique est à {city}, {value} jours depuis la dernière vraie pluie. Au nord du tropique du Cancer le pays est désertique, et la saison sèche y court de novembre jusqu'en juin — la question n'est pas s'il fera sec, mais jusqu'où dans l'été l'attente se prolongera. {count} villes classées par jours sans pluie.",
   "leadEmpty": "Deux tiers du Mexique sont arides ou semi-arides, et les réservoirs qui alimentent Monterrey et le Bajío se remplissent lors d'une saison des pluies de quelques mois seulement. Dès l'arrivée des relevés, ce classement comptera les jours depuis le dernier millimètre, ville par ville."
+ },
+ "dry-spell-pakistan": {
+  "title": "Sécheresse au Pakistan — classement en direct",
+  "label": "Pakistan",
+  "metaTitle": "Sécheresse au Pakistan — la plus longue série sans pluie en direct",
+  "metaDesc": "Classement de la sécheresse en direct pour le Pakistan : où il n'a pas plu depuis le plus longtemps, du désert du Thar au plateau du Baloutchistan, actualisé toutes les heures.",
+  "leadCity": "La plus longue série sans pluie du Pakistan est à {city}, {value} jours depuis la dernière vraie pluie. L'essentiel du pays est aride : le Baloutchistan à lui seul représente près de la moitié du territoire et reçoit en un an moins de pluie qu'un seul après-midi de mousson n'en déverse sur Lahore. {count} villes classées par jours sans pluie.",
+  "leadEmpty": "Le Pakistan cultive avec l'eau de fonte, pas avec la pluie — l'Indus et ses affluents descendent le manteau neigeux du Karakoram vers des champs qui seraient sinon du désert. Ce classement compte les jours depuis le dernier millimètre, ville par ville."
  },
  "dry-spell-spain": {
   "title": "Sécheresse en Espagne — classement en direct",
@@ -358,6 +398,14 @@
   "metaDesc": "Classement de la poussière désertique en direct pour la Chine : où l'air porte le plus de sable quand les vents de printemps soulèvent le Gobi, de la Mongolie-Intérieure à Pékin, actualisé chaque heure.",
   "leadCity": "La poussière la plus dense de Chine se trouve en ce moment au-dessus de {city}, à {value} µg/m³. Le printemps est la saison des tempêtes de sable : un front froid traversant le Gobi et le Taklamakan soulève la surface et l'emporte vers l'est, et Pékin s'est réveillée plus d'une fois sous un ciel orange en avril. {count} villes classées par concentration de poussière désertique.",
   "leadEmpty": "Ce classement porte sur le sable lui-même et non sur la pollution en général : le champ de poussière désertique de CAMS, pour qu'une tempête de printemps venue du Gobi apparaisse pour ce qu'elle est au lieu d'être noyée dans l'AQI. Les chiffres suivront dès la sortie du modèle."
+ },
+ "dust-storm-iran": {
+  "title": "Tempêtes de poussière en Iran — classement en direct",
+  "label": "Iran",
+  "metaTitle": "Tempêtes de poussière en Iran — où l'air est le plus chargé en direct",
+  "metaDesc": "Classement des poussières désertiques en direct pour l'Iran : où la poussière en suspension est la plus dense en ce moment, du Khouzestan au bassin du Sistan, actualisé toutes les heures.",
+  "leadCity": "La poussière la plus dense d'Iran se trouve en ce moment au-dessus de {city}, à {value} µg/m³. Le Khouzestan est le plus touché : la poussière soulevée des marais asséchés d'Irak franchit la frontière par vent d'ouest et paralyse Ahvaz pendant des jours. {count} villes classées par concentration de poussière.",
+  "leadEmpty": "Le Sistan vit sous le bād-e sad-o-bist-rouz, le vent des 120 jours, qui souffle tout l'été et soulève le lit d'un lac en grande partie asséché. Dès l'arrivée des mesures CAMS, ce classement trie les villes iraniennes par concentration de poussière désertique."
  },
  "dust-storm-sudan": {
   "title": "Haboob au Soudan — suivi de la poussière en direct",
@@ -1303,6 +1351,14 @@
   "leadCity": "L'endroit le plus chaud du Zimbabwe en ce moment est {city}, à {value} °C. De la vallée du Zambèze et du lowveld méridional jusqu'au Highveld, ce classement en direct répertorie les {count} villes les plus chaudes du pays, actualisé toutes les heures.",
   "leadEmpty": "Où fait-il le plus chaud au Zimbabwe en ce moment — dans le lowveld du Zambèze ou sur le Highveld ? Dès l'arrivée des relevés, ce classement en direct trie Harare, Bulawayo, Mutare et bien d'autres par température."
  },
+ "heavy-rain-argentina": {
+  "title": "Fortes pluies en Argentine — classement en direct",
+  "label": "Argentine",
+  "metaTitle": "Fortes pluies en Argentine — les villes les plus arrosées en direct",
+  "metaDesc": "Classement des pluies en direct pour l'Argentine : où les deux prochaines heures apportent le plus d'eau, du Litoral et de la Pampa au Cuyo aride, actualisé toutes les heures.",
+  "leadCity": "La pluie la plus forte d'Argentine tombe en ce moment sur {city}, avec {value} mm attendus en deux heures. Les précipitations décroissent du nord-est vers le sud-ouest en traversant le pays : Misiones reçoit près de deux mètres par an, Mendoza à peine un cinquième de mètre. {count} villes, reclassées chaque heure.",
+  "leadEmpty": "La Pampa produit la pluie en quantité plutôt qu'en fréquence — une ligne d'orages d'été peut livrer cent millimètres à une ville et laisser la suivante au sec. Dès que le nowcast arrive, le classement trie Buenos Aires, Rosario, Córdoba, Posadas et d'autres par millimètres."
+ },
  "heavy-rain-bangladesh": {
   "title": "Fortes pluies au Bangladesh — classement des cumuls",
   "label": "Bangladesh",
@@ -1470,6 +1526,14 @@
   "metaDesc": "Classement des pluies en direct pour la Norvège : où les deux prochaines heures apporteront le plus d'eau quand l'humidité atlantique remonte les versants ouest, actualisé chaque heure.",
   "leadCity": "L'endroit le plus arrosé de Norvège cette heure-ci est {city}, avec {value} mm attendus en deux heures. Le mécanisme ne change jamais sur cette côte : l'air atlantique humide bute sur le premier mur de montagne, n'a d'autre issue que de monter, et monter veut dire pluie. {count} localités, reclassées toutes les heures.",
   "leadEmpty": "Bergen reçoit environ 2 250 mm par an et a connu 85 jours d'affilée sans un seul au sec : les versants ouest essorent chaque front atlantique qui les atteint. Dès l'arrivée du nowcast, le classement triera Bergen, Ålesund, Florø, Stavanger et les autres par millimètres."
+ },
+ "heavy-rain-pakistan": {
+  "title": "Fortes pluies au Pakistan — classement en direct",
+  "label": "Pakistan",
+  "metaTitle": "Fortes pluies au Pakistan — les villes les plus arrosées en direct",
+  "metaDesc": "Classement des pluies en direct pour le Pakistan : où les deux prochaines heures apportent le plus d'eau, de la plaine du Pendjab au delta du Sind sous la mousson d'été, actualisé toutes les heures.",
+  "leadCity": "La pluie la plus forte du Pakistan tombe en ce moment sur {city}, avec {value} mm attendus en deux heures. La mousson atteint le pays en juillet et repart en septembre, et ce qui tombe pendant ces semaines décide de l'année — en 2022, elle a mis un tiers du pays sous l'eau. {count} villes, reclassées chaque heure.",
+  "leadEmpty": "Au Pakistan, la pluie se compte en semaines, pas en mois : la mousson arrive du sud-est, se brise sur les contreforts de l'Himalaya et laisse le Baloutchistan presque intact. Dès que le nowcast arrive, le classement trie Karachi, Lahore, Islamabad, Peshawar et d'autres par millimètres."
  },
  "heavy-rain-panama": {
   "title": "Fortes pluies au Panama — suivi en direct",
@@ -1854,6 +1918,14 @@
   "metaDesc": "Classement de la neige en direct pour les États-Unis : où il tombe le plus de neige fraîche en ce moment, des Rocheuses au snowbelt des Grands Lacs, actualisé chaque heure.",
   "leadCity": "C'est à {city} qu'il tombe le plus de neige fraîche aux États-Unis en ce moment, avec {value} cm attendus au cours de la semaine à venir. Des Rocheuses du Colorado au snowbelt des Grands Lacs, ce classement en direct recense les {count} villes les plus enneigées du pays, actualisé chaque heure.",
   "leadEmpty": "Où tombe-t-il le plus de neige aux États-Unis en ce moment — dans les Rocheuses ou dans le snowbelt des Grands Lacs ? Dès l'arrivée des relevés, ce classement en direct trie Denver, Buffalo, Syracuse, Salt Lake City et d'autres par neige fraîche."
+ },
+ "storm-argentina": {
+  "title": "Tempêtes en Argentine — classement des vents en direct",
+  "label": "Argentine",
+  "metaTitle": "Tempêtes en Argentine — les villes les plus venteuses en direct",
+  "metaDesc": "Classement des vents en direct pour l'Argentine : quelles villes reçoivent le vent le plus fort, de la steppe patagonienne à la ceinture orageuse de la Pampa, actualisé toutes les heures.",
+  "leadCity": "Le vent le plus fort d'Argentine souffle en ce moment à {city}, à {value} km/h. Le pays connaît deux vents distincts : en Patagonie, souffler fort est presque la norme, tandis que la Pampa reçoit sa violence par courtes rafales, issues de certains des orages les plus hauts jamais mesurés sur Terre. {count} villes, classées par vitesse du vent.",
+  "leadEmpty": "Le pampero arrive derrière un front froid et peut faire chuter la température de quinze degrés en une heure ; la sudestada refoule le Río de la Plata contre Buenos Aires. Dès l'arrivée des relevés, le classement trie les villes argentines par vitesse du vent."
  },
  "storm-australia": {
   "title": "Tempêtes en Australie — vent et pluie en direct",

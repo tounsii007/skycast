@@ -159,6 +159,14 @@
   "leadCity": "Nejšpinavější vzduch je v USA právě teď ve městě {city}, americké AQI {value}. Ať už jde o letní smog, nebo unášený dým z lesních požárů, tento živý žebříček přináší {count} nejznečištěnějších měst země, aktualizovaný každou hodinu.",
   "leadEmpty": "Kde je v USA právě teď nejhorší vzduch — kalifornský smog, nebo dým z požárů ve vnitrozemí? Jakmile dorazí měření, tento živý žebříček seřadí Los Angeles, Fresno, Phoenix, New York a další podle amerického AQI."
  },
+ "cold-snap-argentina": {
+  "title": "Vlna chladu v Argentině — živý žebříček",
+  "label": "Argentina",
+  "metaTitle": "Vlna chladu v Argentině — nejchladnější místa živě",
+  "metaDesc": "Živý žebříček chladu pro Argentinu: nejchladnější místa právě teď, z Ohňové země a patagonské stepi až po andské altiplano, aktualizováno každou hodinu.",
+  "leadCity": "Nejchladněji je v Argentině teď v {city} — {value} °C. Žádná pevnina mimo Chile nesahá dál na jih a chlad sem přichází ze dvou stran naráz — zdola od Jižního oceánu a shora z And. {count} míst podle teploty.",
+  "leadEmpty": "Ushuaia je obvyklá odpověď, ale jasná zimní noc na patagonské stepi nebo na Puně ve čtyřech tisících metrech ji přebije. Jakmile budou měření, tenhle žebříček seřadí argentinská místa podle teploty."
+ },
  "cold-snap-belarus": {
   "title": "Vlna mrazů v Bělorusku — nejchladnější města živě",
   "label": "Bělorusko",
@@ -223,6 +231,14 @@
   "leadCity": "Nejstudenější vzduch Islandu leží teď nad {city} — {value} °C. Island sahá k 66° severní šířky a měl by být mnohem chladnější, než je: Irmingerův proud drží pobřeží nerozumně mírné, takže opravdový mráz bydlí ve vnitrozemí, daleko od vody. {count} bodů podle teploty.",
   "leadEmpty": "Lednový průměr Reykjavíku je mírnější než varšavský, přičemž Varšava leží o dvanáct stupňů šířky jižněji — je to práce oceánu. Daleko od pobřeží vypadá výpočet úplně jinak a žebříček ukáže o kolik, jakmile přijdou naměřené hodnoty."
  },
+ "cold-snap-iran": {
+  "title": "Vlna chladu v Íránu — živý žebříček",
+  "label": "Írán",
+  "metaTitle": "Vlna chladu v Íránu — nejchladnější místa živě",
+  "metaDesc": "Živý žebříček chladu pro Írán: nejchladnější místa právě teď, z vysočiny u Ardabílu a Zagrosu až po severovýchodní plošinu, aktualizováno každou hodinu.",
+  "leadCity": "Nejchladněji je v Íránu teď v {city} — {value} °C. Severozápad je pólem chladu země: Ardabíl a svahy Sabalánu leží nad 1500 metry a berou vzduch přímo z arménské vysočiny. {count} míst podle teploty.",
+  "leadEmpty": "Írán je zemí vysokou dřív než horkou: plošina leží v průměru pořádně nad 1000 metry a Zagros i Elborz drží sníh až do jara. Jakmile budou měření, tenhle žebříček seřadí íránská místa podle teploty."
+ },
  "cold-snap-kazakhstan": {
   "title": "Vlna mrazů v Kazachstánu — teploty živě",
   "label": "Kazachstán",
@@ -270,6 +286,14 @@
   "metaDesc": "Živý žebříček mrazů pro Norsko: nejchladnější obce od plošiny Finnmark a vnitrozemských údolí po pobřeží, seřazené podle teploty a aktualizované každou hodinu.",
   "leadCity": "Nejchladnějším místem v Norsku je právě teď {city} s teplotou {value} °C. Od plošiny Finnmark a vnitrozemských údolí po mírnější pobřeží přináší tento živý žebříček {count} nejchladnějších obcí země, aktualizovaný každou hodinu.",
   "leadEmpty": "Kde je v Norsku právě teď nejchladněji — na plošině Finnmark, nebo ve vnitrozemských údolích? Jakmile dorazí měření, tento živý žebříček seřadí Karasjok, Røros, Lillehammer, Oslo a další podle teploty."
+ },
+ "cold-snap-pakistan": {
+  "title": "Vlna chladu v Pákistánu — živý žebříček",
+  "label": "Pákistán",
+  "metaTitle": "Vlna chladu v Pákistánu — nejchladnější místa živě",
+  "metaDesc": "Živý žebříček chladu pro Pákistán: nejchladnější místa právě teď, z údolí Karákóramu a plošiny Kvéta až po zimní mlhu v Pandžábu, aktualizováno každou hodinu.",
+  "leadCity": "Nejchladněji je v Pákistánu teď v {city} — {value} °C. Země známá spíš vedrem drží zároveň některá z nejvýše obydlených údolí na světě: Skardu a Gilgit stojí celou zimu hluboko pod nulou, zatímco Karáčí o tisíc kilometrů jižněji mráz nikdy nezažilo. {count} míst podle teploty.",
+  "leadEmpty": "Zima je v Pákistánu otázkou nadmořské výšky, ne zeměpisné šířky. Údolí Karákóramu a plošina Kvéta jdou pořádně pod nulu; na indské rovině zůstane mlha a chlad, který k mrazu skoro nedojde. Čísla přijdou, jakmile budou měření."
  },
  "cold-snap-russia": {
   "title": "Vlna mrazů v Rusku — teploty živě",
@@ -327,6 +351,14 @@
   "leadCity": "Nejdelší sucho v Brazílii je v {city} — už {value} dní od posledního pořádného deště. Sertão na severovýchodě s tím žije: polosuché vnitrozemí velikosti Francie, kde deště selhávají dost často na to, aby byl kolem té možnosti postavený celý region. {count} měst seřazených podle dnů bez deště.",
   "leadEmpty": "Sucho na severovýchodě v letech 2012 až 2018 trvalo šest let a vyprázdnilo nádrže v devíti státech. Jakmile dorazí měření, tenhle žebříček ukáže současnou sérii město po městě a spočítá dny od posledního milimetru."
  },
+ "dry-spell-iran": {
+  "title": "Sucho v Íránu — živý žebříček",
+  "label": "Írán",
+  "metaTitle": "Sucho v Íránu — nejdelší série bez deště živě",
+  "metaDesc": "Živý žebříček sucha pro Írán: kde neprší nejdéle, ze středních pouští až po urmijskou pánev, aktualizováno každou hodinu.",
+  "leadCity": "Nejdelší sucho v Íránu je v {city} — {value} dní od posledního pořádného deště. Střed země vyplňují dvě pouště — Dašt-e Kavír a Dašt-e Lút — a kolem nich přichází déšť v krátkém zimním okně, nebo vůbec. {count} měst podle dnů bez deště.",
+  "leadEmpty": "Urmijské jezero bývalo největším jezerem Blízkého východu a za dvě desetiletí ztratilo většinu své plochy. Jakmile dorazí měření, tenhle žebříček ukáže probíhající sérii město po městě a spočítá dny od posledního milimetru."
+ },
  "dry-spell-mexico": {
   "title": "Sucho v Mexiku — Živý Žebříček",
   "label": "Mexiko",
@@ -334,6 +366,14 @@
   "metaDesc": "Živý žebříček sucha pro Mexiko: kde neprší nejdéle, od Chihuahuánské pouště po centrální náhorní plošinu, aktualizováno každou hodinu.",
   "leadCity": "Nejdelší sucho v Mexiku je v {city} — {value} dní od posledního pořádného deště. Severně od obratníku Raka je země pouští a suché období tam běží od listopadu až do června — otázka není, jestli bude sucho, ale jak hluboko do léta se čekání protáhne. {count} měst seřazených podle dnů bez deště.",
   "leadEmpty": "Dvě třetiny Mexika jsou suché nebo polosuché a nádrže zásobující Monterrey a Bajío plní období dešťů dlouhé jen pár měsíců. Jakmile dorazí měření, žebříček spočítá dny od posledního milimetru město po městě."
+ },
+ "dry-spell-pakistan": {
+  "title": "Sucho v Pákistánu — živý žebříček",
+  "label": "Pákistán",
+  "metaTitle": "Sucho v Pákistánu — nejdelší série bez deště živě",
+  "metaDesc": "Živý žebříček sucha pro Pákistán: kde neprší nejdéle, z pouště Thár až po balúčistánskou plošinu, aktualizováno každou hodinu.",
+  "leadCity": "Nejdelší sucho v Pákistánu je v {city} — {value} dní od posledního pořádného deště. Většina země je vyprahlá: samotný Balúčistán zabírá téměř polovinu rozlohy Pákistánu a za rok dostane míň deště, než jediné monzunové odpoledne vylije na Láhaur. {count} měst podle dnů bez deště.",
+  "leadEmpty": "Pákistán hospodaří s vodou z tání, ne se srážkami: Indus a jeho přítoky snášejí sněhovou pokrývku Karákóramu dolů na pole, která by jinak byla poušť. Tenhle žebříček počítá dny od posledního milimetru, město po městě."
  },
  "dry-spell-spain": {
   "title": "Období sucha ve Španělsku — živý žebříček",
@@ -358,6 +398,14 @@
   "metaDesc": "Živý žebříček pouštního prachu pro Čínu: kde vzduch nese nejvíc písku, když jarní větry zvedají Gobi, z Vnitřního Mongolska po Peking, aktualizováno každou hodinu.",
   "leadCity": "Nejhustší prach v Číně visí právě nad {city}, při {value} µg/m³. Jaro je sezonou písečných bouří: studená fronta přecházející Gobi a Taklamakan zvedne povrch a nese ho na východ, a Peking se v dubnu nejednou probudil pod oranžovou oblohou. {count} měst podle koncentrace pouštního prachu.",
   "leadEmpty": "Řadí se tu písek sám, ne znečištění obecně — pole pouštního prachu CAMS, aby jarní bouře od Gobi vystoupila jako to, čím je, místo aby se rozpustila v AQI. Čísla přijdou spolu s během modelu."
+ },
+ "dust-storm-iran": {
+  "title": "Prachové bouře v Íránu — živý žebříček",
+  "label": "Írán",
+  "metaTitle": "Prachové bouře v Íránu — kde je vzduch nejhustší živě",
+  "metaDesc": "Živý žebříček pouštního prachu pro Írán: kde je prach ve vzduchu právě teď nejhustší, z Chúzestánu až po sístánskou pánev, aktualizováno každou hodinu.",
+  "leadCity": "Nejhustší prach v Íránu stojí teď nad {city} — {value} µg/m³. Chúzestán to schytává nejhůř: prach zvednutý z vysušených bažin Iráku překračuje hranici se západním větrem a na několik dní zastaví Ahváz. {count} měst podle koncentrace prachu.",
+  "leadEmpty": "Sístán žije pod bād-e sad-o-bist-rúz, větrem 120 dnů, který vane celé léto a zvedá dno z velké části vyschlého jezera. Jakmile budou data z CAMS, tenhle žebříček seřadí íránská města podle koncentrace pouštního prachu."
  },
  "dust-storm-sudan": {
   "title": "Prach habúbů v Súdánu — živý tracker",
@@ -1303,6 +1351,14 @@
   "leadCity": "Nejteplejším místem v Zimbabwe je právě teď {city} s teplotou {value} °C. Od údolí Zambezi a jižních nížin až po náhorní plošinu Highveld přináší tento živý žebříček {count} nejteplejších měst země, aktualizovaný každou hodinu.",
   "leadEmpty": "Kde je v Zimbabwe právě teď nejtepleji — v nížinách Zambezi, nebo na Highveldu? Jakmile dorazí měření, tento živý žebříček seřadí Harare, Bulawayo, Mutare a další podle teploty."
  },
+ "heavy-rain-argentina": {
+  "title": "Přívalové deště v Argentině — živý žebříček",
+  "label": "Argentina",
+  "metaTitle": "Přívalové deště v Argentině — nejdeštivější města živě",
+  "metaDesc": "Živý žebříček deště pro Argentinu: kde nejbližší dvě hodiny přinesou nejvíc vody, z Litoralu a Pampy až po suché Cuyo, aktualizováno každou hodinu.",
+  "leadCity": "Nejsilnější déšť v Argentině padá teď nad {city} — {value} mm do dvou hodin. Srážky ubývají od severovýchodu k jihozápadu napříč zemí: Misiones dostane skoro dva metry ročně, Mendoza sotva pětinu metru. {count} měst, přerovnáno každou hodinu.",
+  "leadEmpty": "Pampa dává déšť množstvím spíš než četností: letní bouřková čára dokáže složit sto milimetrů na jedno město a to vedlejší minout suchou nohou. Až dorazí nowcast, žebříček seřadí Buenos Aires, Rosario, Córdobu, Posadas a další podle milimetrů."
+ },
  "heavy-rain-bangladesh": {
   "title": "Vydatný déšť v Bangladéši — živý žebříček srážek",
   "label": "Bangladéš",
@@ -1470,6 +1526,14 @@
   "metaDesc": "Živý žebříček srážek pro Norsko: kde nejbližší dvě hodiny přinesou nejvíc deště, když atlantská vlhkost stoupá po západních svazích, aktualizováno každou hodinu.",
   "leadCity": "Nejmokřejším místem Norska je v tuto hodinu {city}, kde se během dvou hodin čeká {value} mm. Na tom pobřeží se mechanismus nikdy nemění: vlhký atlantský vzduch narazí na první horskou stěnu, jinou cestu než vzhůru nemá, a vzhůru znamená déšť. {count} míst, přeskupovaných každou hodinu.",
   "leadEmpty": "Bergen dostane kolem 2250 mm ročně a jednou vydržel 85 dní po sobě bez jediného suchého — západní svahy vyždímají každou atlantskou frontu, která k nim dorazí. Jakmile přijde krátkodobá předpověď, žebříček seřadí Bergen, Ålesund, Florø, Stavanger a ostatní podle milimetrů."
+ },
+ "heavy-rain-pakistan": {
+  "title": "Přívalové deště v Pákistánu — živý žebříček",
+  "label": "Pákistán",
+  "metaTitle": "Přívalové deště v Pákistánu — nejdeštivější města živě",
+  "metaDesc": "Živý žebříček deště pro Pákistán: kde nejbližší dvě hodiny přinesou nejvíc vody, z pandžábské roviny až po deltu Sindhu pod letním monzunem, aktualizováno každou hodinu.",
+  "leadCity": "Nejsilnější déšť v Pákistánu padá teď nad {city} — {value} mm do dvou hodin. Monzun sem dorazí v červenci a v září odejde, a co spadne během těch týdnů, rozhodne rok: v roce 2022 dal pod vodu třetinu země. {count} měst, přerovnáno každou hodinu.",
+  "leadEmpty": "Déšť je v Pákistánu věcí týdnů, ne měsíců: monzun přichází od jihovýchodu, láme se o podhůří Himálaje a Balúčistán nechává skoro nedotčený. Až dorazí nowcast, žebříček seřadí Karáčí, Láhaur, Islámábád, Péšávar a další podle milimetrů."
  },
  "heavy-rain-panama": {
   "title": "Vydatný déšť v Panamě — živý tracker",
@@ -1854,6 +1918,14 @@
   "metaDesc": "Živý žebříček sněhu pro Spojené státy: kde právě teď padá nejvíce čerstvého sněhu, od Skalnatých hor po sněhový pás u Velkých jezer, aktualizováno každou hodinu.",
   "leadCity": "Nejvíce čerstvého sněhu má právě teď v USA {city}, s {value} cm očekávanými v příštím týdnu. Od coloradských Skalnatých hor po sněhový pás u Velkých jezer tento živý žebříček uvádí {count} nejzasněženějších měst země, aktualizováno každou hodinu.",
   "leadEmpty": "Kde v USA padá právě teď nejvíce sněhu — ve Skalnatých horách, nebo ve sněhovém pásu u Velkých jezer? Jakmile dorazí měření, tento živý žebříček seřadí města jako Denver, Buffalo, Syracuse či Salt Lake City podle čerstvého sněhu."
+ },
+ "storm-argentina": {
+  "title": "Vichřice v Argentině — živý žebříček větru",
+  "label": "Argentina",
+  "metaTitle": "Vichřice v Argentině — největrnější města živě",
+  "metaDesc": "Živý žebříček větru pro Argentinu: která města dostávají nejsilnější vítr, z patagonské stepi až po bouřkový pás Pampy, aktualizováno každou hodinu.",
+  "leadCity": "Nejsilněji fouká v Argentině teď v {city} — {value} km/h. Země má dva různé větry: v Patagonii je silný vítr skoro základní stav, zatímco Pampa dostává svou prudkost v krátkých nárazech — z některých nejvyšších bouřek, jaké kde na Zemi změřili. {count} měst seřazených podle rychlosti větru.",
+  "leadEmpty": "Pampero přichází za studenou frontou a dokáže srazit teplotu o patnáct stupňů za hodinu; sudestada tlačí Río de la Plata zpátky proti Buenos Aires. Jakmile budou měření, žebříček seřadí argentinská města podle rychlosti větru."
  },
  "storm-australia": {
   "title": "Bouře v Austrálii — živý vítr a déšť",

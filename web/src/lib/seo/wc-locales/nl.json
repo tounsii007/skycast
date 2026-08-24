@@ -159,6 +159,14 @@
   "leadCity": "De slechtste lucht in de VS is op dit moment in {city}, met een Amerikaanse AQI van {value}. Of het nu zomersmog of overwaaiende bosbrandrook is, dit live klassement zet de {count} meest vervuilde steden van het land op een rij, elk uur bijgewerkt.",
   "leadEmpty": "Waar is de lucht in de VS nu het slechtst — Californische smog of bosbrandrook in het binnenland? Zodra de metingen binnenkomen, rangschikt dit live klassement Los Angeles, Fresno, Phoenix, New York en meer op Amerikaanse AQI."
  },
+ "cold-snap-argentina": {
+  "title": "Koudegolf in Argentinië — live ranglijst",
+  "label": "Argentinië",
+  "metaTitle": "Koudegolf in Argentinië — de koudste plekken live",
+  "metaDesc": "Live kouderanglijst voor Argentinië: de koudste plekken van dit moment, van Vuurland en de Patagonische steppe tot de Andes-altiplano, elk uur bijgewerkt.",
+  "leadCity": "De koudste plek van Argentinië is nu {city} met {value} °C. Geen vasteland buiten Chili reikt verder naar het zuiden, en de kou komt hier uit twee richtingen tegelijk — omhoog vanaf de Zuidelijke Oceaan en omlaag van de Andes. {count} plaatsen op temperatuur gesorteerd.",
+  "leadEmpty": "Ushuaia is het gebruikelijke antwoord, maar een heldere winternacht op de Patagonische steppe of op de Puna, op vierduizend meter, verslaat het. Zodra er metingen zijn, sorteert deze ranglijst de Argentijnse plaatsen op temperatuur."
+ },
  "cold-snap-belarus": {
   "title": "Koudegolf in Belarus — Koudste steden live",
   "label": "Belarus",
@@ -223,6 +231,14 @@
   "leadCity": "De koudste lucht van IJsland ligt nu boven {city}, {value} °C. IJsland reikt tot 66° noord en zou veel kouder moeten zijn dan het is — de Irmingerstroom houdt de kust onredelijk mild, waardoor de echte kou in het binnenland woont, ver van het water. {count} plaatsen op temperatuur.",
   "leadEmpty": "Het januarigemiddelde van Reykjavík is milder dan dat van Warschau, een stad twaalf breedtegraden zuidelijker — dat is het werk van de oceaan. Weg van de kust ziet de rekensom er heel anders uit, en de ranglijst laat zien hoeveel zodra de metingen binnen zijn."
  },
+ "cold-snap-iran": {
+  "title": "Koudegolf in Iran — live ranglijst",
+  "label": "Iran",
+  "metaTitle": "Koudegolf in Iran — de koudste plekken live",
+  "metaDesc": "Live kouderanglijst voor Iran: de koudste plekken van dit moment, van het hoogland bij Ardabil en de Zagros tot het noordoostelijke plateau, elk uur bijgewerkt.",
+  "leadCity": "De koudste plek van Iran is nu {city} met {value} °C. Het noordwesten is de koudepool van het land — Ardabil en de flanken van de Sabalan liggen boven de 1.500 meter en krijgen hun lucht rechtstreeks van het Armeense hoogland. {count} plaatsen op temperatuur gesorteerd.",
+  "leadEmpty": "Iran is eerst een hoog land en pas daarna een heet: het plateau ligt gemiddeld ruim boven de 1.000 meter, en de Zagros en de Elboers houden de sneeuw tot in het voorjaar vast. Zodra er metingen zijn, sorteert deze ranglijst de Iraanse plaatsen op temperatuur."
+ },
  "cold-snap-kazakhstan": {
   "title": "Koudegolf in Kazachstan — Live temperaturen",
   "label": "Kazachstan",
@@ -270,6 +286,14 @@
   "metaDesc": "Live koudeklassement voor Noorwegen: de koudste plaatsen van het Finnmark-plateau en de binnenlandse valleien tot de kust, gerangschikt op temperatuur en elk uur bijgewerkt.",
   "leadCity": "De koudste plek in Noorwegen is nu {city} met {value} °C. Van het Finnmark-plateau en de binnenlandse valleien tot de mildere kust zet dit live klassement de {count} koudste plaatsen van het land op een rij, elk uur bijgewerkt.",
   "leadEmpty": "Waar is het nu het koudst in Noorwegen — op het Finnmark-plateau of in de binnenlandse valleien? Zodra de metingen binnenkomen, rangschikt dit live klassement Karasjok, Røros, Lillehammer, Oslo en meer op temperatuur."
+ },
+ "cold-snap-pakistan": {
+  "title": "Koudegolf in Pakistan — live ranglijst",
+  "label": "Pakistan",
+  "metaTitle": "Koudegolf in Pakistan — de koudste plekken live",
+  "metaDesc": "Live kouderanglijst voor Pakistan: de koudste plekken van dit moment, van de Karakorumdalen en het plateau van Quetta tot de wintermist in Punjab, elk uur bijgewerkt.",
+  "leadCity": "De koudste plek van Pakistan is nu {city} met {value} °C. Een land dat vooral om zijn hitte bekendstaat, heeft tegelijk enkele van de hoogst bewoonde dalen ter wereld: Skardu en Gilgit zitten de winter door ruim onder nul, terwijl Karachi duizend kilometer zuidelijker er nog nooit een heeft gezien. {count} plaatsen op temperatuur gesorteerd.",
+  "leadEmpty": "Winter is in Pakistan een kwestie van hoogte, niet van breedtegraad. De Karakorumdalen en het plateau van Quetta gaan hard onder nul; op de Indusvlakte blijft het bij mist en een kilte die zelden vorst haalt. Cijfers volgen zodra er metingen zijn."
  },
  "cold-snap-russia": {
   "title": "Koudegolf in Rusland — Live temperaturen",
@@ -327,6 +351,14 @@
   "leadCity": "De langste droogteperiode van Brazilië loopt in {city}, inmiddels {value} dagen sinds de laatste echte regen. De sertão van het noordoosten leeft ermee: een halfdroog binnenland zo groot als Frankrijk, waar de regens zo vaak uitblijven dat de hele streek om die mogelijkheid heen is gebouwd. {count} steden op dagen sinds regen.",
   "leadEmpty": "De droogte in het noordoosten duurde van 2012 tot 2018 zes jaar en leegde de stuwmeren in negen deelstaten. Deze ranglijst telt de lopende reeks stad voor stad, in dagen sinds de laatste millimeter, zodra de metingen binnenkomen."
  },
+ "dry-spell-iran": {
+  "title": "Droogte in Iran — live ranglijst",
+  "label": "Iran",
+  "metaTitle": "Droogte in Iran — de langste reeks zonder regen live",
+  "metaDesc": "Live droogteranglijst voor Iran: waar het het langst niet heeft geregend, van de centrale woestijnen tot het bekken van Urmia, elk uur bijgewerkt.",
+  "leadCity": "Het langst zonder regen zit in Iran {city}, al {value} dagen. Twee woestijnen vullen het midden van het land — de Dasht-e Kavir en de Dasht-e Lut — en daaromheen komt de regen in een kort wintervenster of helemaal niet. {count} steden op dagen zonder regen.",
+  "leadEmpty": "Het Urmiameer was ooit het grootste meer van het Midden-Oosten en verloor binnen twee decennia het grootste deel van zijn oppervlak. Zodra er metingen binnenkomen, toont deze ranglijst de lopende reeks stad voor stad, tellend vanaf de laatste millimeter."
+ },
  "dry-spell-mexico": {
   "title": "Droogteperiode in Mexico — live ranglijst",
   "label": "Mexico",
@@ -334,6 +366,14 @@
   "metaDesc": "Live droogteranglijst voor Mexico: waar het het langst niet heeft geregend, van de Chihuahuawoestijn tot het centrale hoogland, elk uur bijgewerkt.",
   "leadCity": "De langste droogteperiode van Mexico loopt in {city}, {value} dagen sinds de laatste echte regen. Ten noorden van de Kreeftskeerkring is het land woestijn, en het droge seizoen loopt daar van november glad door tot juni — de vraag is niet of het droog wordt maar hoe ver de zomer in het wachten duurt. {count} steden op dagen sinds regen.",
   "leadEmpty": "Twee derde van Mexico is aride of semi-aride, en de stuwmeren die Monterrey en de Bajío voeden worden gevuld door een nat seizoen van maar een paar maanden. Dit telt de dagen sinds de laatste millimeter, stad voor stad, zodra de metingen binnen zijn."
+ },
+ "dry-spell-pakistan": {
+  "title": "Droogte in Pakistan — live ranglijst",
+  "label": "Pakistan",
+  "metaTitle": "Droogte in Pakistan — de langste reeks zonder regen live",
+  "metaDesc": "Live droogteranglijst voor Pakistan: waar het het langst niet heeft geregend, van de Tharwoestijn tot het plateau van Beloetsjistan, elk uur bijgewerkt.",
+  "leadCity": "Het langst zonder regen zit in Pakistan {city}, al {value} dagen. Het grootste deel van het land is aride: Beloetsjistan alleen al beslaat bijna de helft van het grondgebied en krijgt in een jaar minder regen dan één moessonmiddag boven Lahore uitstort. {count} steden op dagen zonder regen.",
+  "leadEmpty": "Pakistan boert op smeltwater, niet op neerslag — de Indus en zijn zijrivieren voeren de sneeuw van de Karakorum omlaag naar akkers die anders woestijn zouden zijn. Deze ranglijst telt de dagen sinds de laatste millimeter, stad voor stad."
  },
  "dry-spell-spain": {
   "title": "Droge periode in Spanje — live ranglijst",
@@ -358,6 +398,14 @@
   "metaDesc": "Live woestijnstofranglijst voor China: waar de lucht het meeste zand draagt wanneer voorjaarswinden de Gobi optillen, van Binnen-Mongolië tot Peking, elk uur bijgewerkt.",
   "leadCity": "Het dichtste stof van China hangt nu boven {city}, bij {value} µg/m³. De lente is het zandstormseizoen: een koufront dat over de Gobi en de Taklamakan trekt, tilt het oppervlak op en voert het naar het oosten, en Peking is in april meer dan eens onder een oranje hemel wakker geworden. {count} steden op woestijnstofconcentratie.",
   "leadEmpty": "Hier wordt het zand zelf gerangschikt, niet de vervuiling in het algemeen — het CAMS-woestijnstofveld, zodat een voorjaarsstorm uit de Gobi verschijnt als wat hij is in plaats van op te gaan in de AQI. De cijfers volgen zodra de modelrun er is."
+ },
+ "dust-storm-iran": {
+  "title": "Stofstormen in Iran — live ranglijst",
+  "label": "Iran",
+  "metaTitle": "Stofstormen in Iran — waar de lucht het dikst is, live",
+  "metaDesc": "Live woestijnstofranglijst voor Iran: waar het stof in de lucht nu het dichtst staat, van Chuzestan tot het Sistanbekken, elk uur bijgewerkt.",
+  "leadCity": "Het dichtste stof van Iran hangt nu boven {city}, met {value} µg/m³. Chuzestan krijgt het het zwaarst: stof van de drooggelegde moerassen van Irak steekt met westenwind de grens over en legt Ahvaz dagenlang plat. {count} steden op stofconcentratie.",
+  "leadEmpty": "Sistan leeft onder de bād-e sad-o-bist-rooz, de wind van 120 dagen, die de zomer door waait en de bodem van een grotendeels opgedroogd meer de lucht in tilt. Zodra er CAMS-waarden zijn, sorteert deze ranglijst de Iraanse steden op woestijnstofconcentratie."
  },
  "dust-storm-sudan": {
   "title": "Haboobstof in Soedan — live tracker",
@@ -1303,6 +1351,14 @@
   "leadCity": "De heetste plek in Zimbabwe is nu {city} met {value} °C. Van het Zambezidal en het zuidelijke lowveld tot de Highveld zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
   "leadEmpty": "Waar is het nu het heetst in Zimbabwe — in het lowveld van de Zambezi of op de Highveld? Zodra de metingen binnenkomen, rangschikt dit live klassement Harare, Bulawayo, Mutare en meer op temperatuur."
  },
+ "heavy-rain-argentina": {
+  "title": "Zware regen in Argentinië — live ranglijst",
+  "label": "Argentinië",
+  "metaTitle": "Zware regen in Argentinië — de natste steden live",
+  "metaDesc": "Live regenranglijst voor Argentinië: waar de komende twee uur de meeste regen valt, van het Litoral en de Pampa tot het droge Cuyo, elk uur bijgewerkt.",
+  "leadCity": "De zwaarste regen van Argentinië valt nu boven {city}, met {value} mm binnen twee uur. De neerslag loopt van noordoost naar zuidwest dwars door het land terug: Misiones krijgt bijna twee meter per jaar, Mendoza amper een vijfde daarvan. {count} steden, elk uur opnieuw gesorteerd.",
+  "leadEmpty": "De Pampa levert regen in hoeveelheid, niet in frequentie — een zomerse onweerslijn kan honderd millimeter op één plaats leggen en de volgende droog laten. Zodra de nowcast binnen is, sorteert de ranglijst Buenos Aires, Rosario, Córdoba, Posadas en meer op millimeters."
+ },
  "heavy-rain-bangladesh": {
   "title": "Zware regen in Bangladesh — Live neerslagklassement",
   "label": "Bangladesh",
@@ -1470,6 +1526,14 @@
   "metaDesc": "Live regenranglijst voor Noorwegen: waar de komende twee uur de meeste regen brengen wanneer Atlantisch vocht tegen de westhellingen omhoog wordt geduwd, elk uur bijgewerkt.",
   "leadCity": "De natste plaats van Noorwegen is dit uur {city}, met {value} mm binnen twee uur. Het mechanisme is aan deze kust altijd hetzelfde: vochtige Atlantische lucht loopt tegen de eerste bergwand, kan alleen nog omhoog, en omhoog betekent regen. {count} plaatsen, elk uur opnieuw gerangschikt.",
   "leadEmpty": "Bergen krijgt zo'n 2.250 mm per jaar en had ooit 85 dagen achter elkaar zonder een droge — de westhellingen wringen elk Atlantisch front uit dat ze bereikt. Zodra de nowcast er is, sorteert de ranglijst Bergen, Ålesund, Florø, Stavanger en de rest op millimeters."
+ },
+ "heavy-rain-pakistan": {
+  "title": "Zware regen in Pakistan — live ranglijst",
+  "label": "Pakistan",
+  "metaTitle": "Zware regen in Pakistan — de natste steden live",
+  "metaDesc": "Live regenranglijst voor Pakistan: waar de komende twee uur de meeste regen valt, van de Punjabvlakte tot de Sindhdelta onder de zomermoesson, elk uur bijgewerkt.",
+  "leadCity": "De zwaarste regen van Pakistan valt nu boven {city}, met {value} mm binnen twee uur. De moesson bereikt het land in juli en vertrekt in september; wat er in die weken valt, bepaalt het jaar — in 2022 zette hij een derde van het land onder water. {count} steden, elk uur opnieuw gesorteerd.",
+  "leadEmpty": "Regen is in Pakistan een kwestie van weken, niet van maanden: de moesson komt uit het zuidoosten, breekt op de uitlopers van de Himalaya en laat Beloetsjistan vrijwel onberoerd. Zodra de nowcast binnen is, sorteert de ranglijst Karachi, Lahore, Islamabad, Peshawar en meer op millimeters."
  },
  "heavy-rain-panama": {
   "title": "Zware regen in Panama — Live tracker",
@@ -1854,6 +1918,14 @@
   "metaDesc": "Live sneeuwranglijst voor de Verenigde Staten: waar op dit moment de meeste verse sneeuw valt, van de Rockies tot de sneeuwgordel bij de Grote Meren, elk uur bijgewerkt.",
   "leadCity": "De meeste verse sneeuw in de VS valt nu bij {city}, met {value} cm verwacht in de komende week. Van de Colorado Rockies tot de sneeuwgordel bij de Grote Meren toont deze live ranglijst de {count} sneeuwrijkste steden van het land, elk uur bijgewerkt.",
   "leadEmpty": "Waar valt in de VS nu de meeste sneeuw — de Rockies of de sneeuwgordel bij de Grote Meren? Zodra er metingen binnenkomen, sorteert deze live ranglijst Denver, Buffalo, Syracuse, Salt Lake City en meer op verse sneeuw."
+ },
+ "storm-argentina": {
+  "title": "Stormwind in Argentinië — live ranglijst",
+  "label": "Argentinië",
+  "metaTitle": "Stormwind in Argentinië — de winderigste steden live",
+  "metaDesc": "Live windranglijst voor Argentinië: welke steden de hardste wind vangen, van de Patagonische steppe tot de onweersgordel van de Pampa, elk uur bijgewerkt.",
+  "leadCity": "Het hardst waait het in Argentinië nu in {city}, met {value} km/h. Het land kent twee soorten wind: in Patagonië is hard waaien bijna de grondtoon, terwijl de Pampa haar geweld in korte vlagen krijgt, uit enkele van de hoogste onweersbuien die waar ook ter wereld zijn gemeten. {count} steden, op windsnelheid gesorteerd.",
+  "leadEmpty": "De pampero komt achter een koufront binnen en kan de temperatuur in een uur vijftien graden laten vallen; de sudestada stuwt de Río de la Plata terug tegen Buenos Aires. Zodra er metingen zijn, sorteert de ranglijst de Argentijnse steden op windsnelheid."
  },
  "storm-australia": {
   "title": "Storm in Australië — live wind & regen",

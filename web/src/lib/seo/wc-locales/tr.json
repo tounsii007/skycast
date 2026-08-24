@@ -159,6 +159,14 @@
   "leadCity": "ABD'de şu anda en kirli hava, ABD AQI {value} ile {city}. İster yaz sisi ister sürüklenen orman yangını dumanı olsun, bu canlı sıralama ülkenin en kirli havaya sahip {count} şehrini saatlik güncellemeyle listeliyor.",
   "leadEmpty": "ABD'nin havası şu anda nerede en kötü — Kaliforniya sisi mi yoksa iç kesimlerdeki orman yangını dumanı mı? Ölçümler geldiğinde bu canlı sıralama Los Angeles, Fresno, Phoenix, New York ve daha fazlasını ABD AQI değerine göre sıralar."
  },
+ "cold-snap-argentina": {
+  "title": "Arjantin'de Soğuk Dalgası — Canlı Sıralama",
+  "label": "Arjantin",
+  "metaTitle": "Arjantin'de soğuk dalgası — en soğuk yerler canlı",
+  "metaDesc": "Arjantin için canlı soğuk sıralaması: şu an en soğuk yerler, Ateş Toprakları ve Patagonya bozkırından And altiplanosuna, saatlik güncellenir.",
+  "leadCity": "Arjantin'de şu an en soğuk yer {city}, {value} °C. Şili dışında hiçbir anakara bu kadar güneye inmez ve soğuk buraya aynı anda iki yönden gelir — aşağıdan Güney Okyanusu'ndan ve yukarıdan And Dağları'ndan. {count} yer, sıcaklığa göre sıralı.",
+  "leadEmpty": "Ushuaia alışılmış cevaptır, ama Patagonya bozkırında ya da dört bin metredeki Puna'da açık bir kış gecesi onu geçer. Ölçümler geldiğinde bu sıralama Arjantin'deki yerleri sıcaklığa göre dizecek."
+ },
  "cold-snap-belarus": {
   "title": "Belarus'ta Soğuk Dalgası — En Soğuk Şehirler Canlı",
   "label": "Belarus",
@@ -223,6 +231,14 @@
   "leadCity": "İzlanda'nın en soğuk havası şu anda {city} üzerinde, {value} °C. İzlanda 66° kuzeye kadar uzanır ve olduğundan çok daha soğuk olması gerekirdi: Irminger akıntısı kıyıyı akıl almaz biçimde ılıman tutar, bu yüzden asıl soğuk sudan uzakta, iç kesimlerde oturur. {count} nokta, sıcaklığa göre.",
   "leadEmpty": "Reykjavík'in ocak ortalaması, on iki enlem derecesi güneydeki Varşova'nınkinden daha ılıktır — bu okyanusun işi. Kıyıdan uzaklaşınca hesap tamamen değişir; ölçümler gelir gelmez sıralama ne kadar değiştiğini gösterecek."
  },
+ "cold-snap-iran": {
+  "title": "İran'da Soğuk Dalgası — Canlı Sıralama",
+  "label": "İran",
+  "metaTitle": "İran'da soğuk dalgası — en soğuk yerler canlı",
+  "metaDesc": "İran için canlı soğuk sıralaması: şu an en soğuk yerler, Erdebil yaylalarından ve Zagros'tan kuzeydoğu platosuna, saatlik güncellenir.",
+  "leadCity": "İran'da şu an en soğuk yer {city}, {value} °C. Kuzeybatı ülkenin soğuk kutbudur: Erdebil ve Sebelan'ın yamaçları 1.500 metrenin üzerinde oturur ve havayı doğrudan Ermeni yaylasından alır. {count} yer, sıcaklığa göre sıralı.",
+  "leadEmpty": "İran sıcak bir ülke olmadan önce yüksek bir ülkedir: plato ortalama 1.000 metrenin hayli üzerindedir, Zagros da Elburz da karı bahara kadar tutar. Ölçümler geldiğinde bu sıralama İran'daki yerleri sıcaklığa göre dizecek."
+ },
  "cold-snap-kazakhstan": {
   "title": "Kazakistan'da Soğuk Hava Dalgası — Anlık Sıcaklıklar",
   "label": "Kazakistan",
@@ -270,6 +286,14 @@
   "metaDesc": "Norveç için canlı soğuk sıralaması: Finnmark yaylası ve iç vadilerden kıyıya kadar en soğuk kasabalar, sıcaklığa göre sıralanır ve saatlik güncellenir.",
   "leadCity": "Norveç'te şu anda en soğuk yer {value} °C ile {city}. Finnmark yaylası ve iç vadilerden daha ılıman kıyıya kadar bu canlı sıralama, ülkenin en soğuk {count} kasabasını saatlik güncellemeyle listeliyor.",
   "leadEmpty": "Norveç şu anda nerede en soğuk — Finnmark yaylası mı yoksa iç vadiler mi? Ölçümler geldiğinde bu canlı sıralama Karasjok, Røros, Lillehammer, Oslo ve daha fazlasını sıcaklığa göre sıralar."
+ },
+ "cold-snap-pakistan": {
+  "title": "Pakistan'da Soğuk Dalgası — Canlı Sıralama",
+  "label": "Pakistan",
+  "metaTitle": "Pakistan'da soğuk dalgası — en soğuk yerler canlı",
+  "metaDesc": "Pakistan için canlı soğuk sıralaması: şu an en soğuk yerler, Karakurum vadilerinden ve Quetta yaylasından Pencap'ın kış sisine, saatlik güncellenir.",
+  "leadCity": "Pakistan'da şu an en soğuk yer {city}, {value} °C. Daha çok sıcağıyla bilinen bir ülke aynı zamanda dünyanın en yüksek yerleşik vadilerinden birkaçını da barındırır: Skardu ve Gilgit kış boyunca sıfırın hayli altında durur, bin kilometre güneydeki Karaçi ise donu hiç görmemiştir. {count} yer, sıcaklığa göre sıralı.",
+  "leadEmpty": "Pakistan'da kış bir yükseklik meselesidir, enlem değil. Karakurum vadileri ve Quetta yaylası sıfırın epeyce altına iner; İndus ovasında iş sis ve dona pek varmayan bir serinlikte kalır. Rakamlar ölçüm gelir gelmez eklenecek."
  },
  "cold-snap-russia": {
   "title": "Rusya'da Soğuk Hava Dalgası — Anlık Sıcaklıklar",
@@ -327,6 +351,14 @@
   "leadCity": "Brezilya'nın en uzun kurak serisi {city} kentinde: son gerçek yağmurdan bu yana {value} gün. Kuzeydoğu'nun sertão'su bununla yaşar — Fransa büyüklüğünde yarı kurak bir iç bölge; yağmurlar öyle sık aksar ki bütün bölge bu ihtimalin üzerine kurulmuştur. {count} şehir, yağmursuz güne göre sıralı.",
   "leadEmpty": "Kuzeydoğu'nun 2012–2018 kuraklığı altı yıl sürdü ve dokuz eyalette barajları boşalttı. Ölçümler gelir gelmez bu sıralama, son milimetreden bu yana geçen günleri sayarak süren seriyi şehir şehir gösterecek."
  },
+ "dry-spell-iran": {
+  "title": "İran'da Kuraklık — Canlı Sıralama",
+  "label": "İran",
+  "metaTitle": "İran'da kuraklık — yağmursuz en uzun seri canlı",
+  "metaDesc": "İran için canlı kuraklık sıralaması: en uzun süredir yağmur almayan yerler, orta çöllerden Urmiye havzasına, saatlik güncellenir.",
+  "leadCity": "İran'ın en uzun kurak serisi {city} kentinde: son gerçek yağmurdan bu yana {value} gün. Ülkenin ortasını iki çöl doldurur — Deşt-i Kevir ve Deşt-i Lut — ve çevrelerinde yağmur ya kısa bir kış penceresinde gelir ya da hiç gelmez. {count} şehir, yağmursuz güne göre sıralı.",
+  "leadEmpty": "Urmiye Gölü bir zamanlar Orta Doğu'nun en büyük gölüydü ve yüzeyinin çoğunu yirmi yılda yitirdi. Ölçümler ulaştığında bu sıralama, son milimetreden bu yana geçen günleri sayarak süren seriyi şehir şehir gösterecek."
+ },
  "dry-spell-mexico": {
   "title": "Meksika'da Kuraklık — Canlı Sıralama",
   "label": "Meksika",
@@ -334,6 +366,14 @@
   "metaDesc": "Meksika için canlı kuraklık sıralaması: en uzun süredir yağmur almayan yerler, Chihuahua çölünden orta yaylalara, saatlik güncellenir.",
   "leadCity": "Meksika'nın en uzun kurak serisi {city} kentinde: son gerçek yağmurdan bu yana {value} gün. Yengeç Dönencesi'nin kuzeyinde ülke çöldür ve kurak mevsim orada kasımdan haziranın sonuna dek sürer — soru kurak olup olmayacağı değil, bekleyişin yazın neresine kadar uzayacağıdır. {count} şehir, yağmursuz güne göre sıralı.",
   "leadEmpty": "Meksika'nın üçte ikisi kurak ya da yarı kuraktır; Monterrey'i ve Bajío'yu besleyen barajları yalnızca birkaç ay süren bir yağış mevsimi doldurur. Ölçümler gelir gelmez bu sıralama, son milimetreden bu yana geçen günleri şehir şehir sayacak."
+ },
+ "dry-spell-pakistan": {
+  "title": "Pakistan'da Kuraklık — Canlı Sıralama",
+  "label": "Pakistan",
+  "metaTitle": "Pakistan'da kuraklık — yağmursuz en uzun seri canlı",
+  "metaDesc": "Pakistan için canlı kuraklık sıralaması: en uzun süredir yağmur almayan yerler, Thar çölünden Belucistan yaylasına, saatlik güncellenir.",
+  "leadCity": "Pakistan'ın en uzun kurak serisi {city} kentinde: son gerçek yağmurdan bu yana {value} gün. Ülkenin büyük bölümü kurak: tek başına Belucistan Pakistan yüzölçümünün neredeyse yarısı ve bir yılda, tek bir muson öğleden sonrasının Lahor'a boşalttığından daha az yağmur alıyor. {count} şehir, yağmursuz güne göre sıralı.",
+  "leadEmpty": "Pakistan yağışla değil, erime suyuyla tarım yapar: İndus ve kolları Karakurum'un kar örtüsünü aşağıya, yoksa çöl olacak tarlalara taşır. Bu sıralama son milimetreden bu yana geçen günleri şehir şehir sayar."
  },
  "dry-spell-spain": {
   "title": "İspanya'da Kurak Dönem — Canlı Sıralama",
@@ -358,6 +398,14 @@
   "metaDesc": "Çin için canlı çöl tozu sıralaması: bahar rüzgârları Gobi'yi kaldırırken havanın en çok kumu nerede taşıdığı, İç Moğolistan'dan Pekin'e, saat başı güncellenir.",
   "leadCity": "Çin'in en yoğun tozu şu anda {city} üzerinde, {value} µg/m³. Bahar kum fırtınası mevsimidir: Gobi ve Taklamakan üzerinden geçen bir soğuk cephe yüzeyi kaldırıp doğuya taşır; Pekin nisan ayında bir kereden fazla turuncu bir gökyüzünün altında uyandı. {count} şehir, çöl tozu yoğunluğuna göre.",
   "leadEmpty": "Burada sıralanan kumun kendisidir, genel kirlilik değil — CAMS'ın çöl tozu alanı, böylece Gobi'den gelen bir bahar fırtınası AQI içinde erimek yerine olduğu gibi görünür. Sayılar model koşusuyla birlikte gelecek."
+ },
+ "dust-storm-iran": {
+  "title": "İran'da Toz Fırtınaları — Canlı Sıralama",
+  "label": "İran",
+  "metaTitle": "İran'da toz fırtınaları — hava nerede en yoğun, canlı",
+  "metaDesc": "İran için canlı çöl tozu sıralaması: havadaki toz şu an nerede en yoğun, Huzistan'dan Sistan çanağına, saatlik güncellenir.",
+  "leadCity": "İran'ın en yoğun tozu şu an {city} üzerinde, {value} µg/m³. En ağırını Huzistan çeker: Irak'ın kurutulmuş bataklıklarından kalkan toz batı rüzgârıyla sınırı geçer ve Ahvaz'ı günlerce durdurur. {count} şehir, toz yoğunluğuna göre sıralı.",
+  "leadEmpty": "Sistan, bād-e sad-o-bist-ruz'un, yani 120 gün rüzgârının altında yaşar; yaz boyunca eser ve büyük ölçüde kurumuş bir gölün tabanını havaya kaldırır. CAMS verileri geldiğinde bu sıralama İran şehirlerini çöl tozu yoğunluğuna göre dizecek."
  },
  "dust-storm-sudan": {
   "title": "Sudan'da Habub Tozu — Canlı Takip",
@@ -1303,6 +1351,14 @@
   "leadCity": "Zimbabve'de şu anda en sıcak yer {value} °C ile {city}. Zambezi vadisi ve güneydeki alçak ovalardan Highveld'e kadar bu canlı sıralama, ülkenin en sıcak {count} şehrini saatlik güncellemeyle listeliyor.",
   "leadEmpty": "Zimbabve şu anda nerede daha sıcak — Zambezi alçak ovaları mı yoksa Highveld mi? Ölçümler geldiğinde bu canlı sıralama Harare, Bulawayo, Mutare ve daha fazlasını sıcaklığa göre sıralar."
  },
+ "heavy-rain-argentina": {
+  "title": "Arjantin'de Şiddetli Yağmur — Canlı Sıralama",
+  "label": "Arjantin",
+  "metaTitle": "Arjantin'de şiddetli yağmur — en yağışlı şehirler canlı",
+  "metaDesc": "Arjantin için canlı yağmur sıralaması: önümüzdeki iki saatte en çok suyu nerelerin alacağı, Litoral ve Pampa'dan kurak Cuyo'ya, saatlik güncellenir.",
+  "leadCity": "Arjantin'de en şiddetli yağmur şu an {city} üzerine düşüyor: iki saat içinde {value} mm. Yağış kuzeydoğudan güneybatıya ülke boyunca azalır: Misiones yılda neredeyse iki metre alır, Mendoza ise bir metrenin ancak beşte birini. {count} şehir, her saat yeniden sıralanır.",
+  "leadEmpty": "Pampa yağmuru sıklıkla değil miktarla verir: bir yaz fırtına hattı bir kasabaya yüz milimetre bırakıp yanındakini kuru geçebilir. Nowcast ulaştığında sıralama Buenos Aires, Rosario, Córdoba, Posadas ve diğerlerini milimetreye göre dizecek."
+ },
  "heavy-rain-bangladesh": {
   "title": "Bangladeş'te Şiddetli Yağış — Canlı Yağmur Sıralaması",
   "label": "Bangladeş",
@@ -1470,6 +1526,14 @@
   "metaDesc": "Norveç için canlı yağış sıralaması: Atlantik nemi batı yamaçlarına tırmanırken önümüzdeki iki saatte en çok yağmurun nereye düşeceği, saat başı güncellenir.",
   "leadCity": "Norveç'in bu saatteki en ıslak yeri {city}; iki saat içinde {value} mm bekleniyor. O kıyıda mekanizma hiç değişmez: nemli Atlantik havası ilk dağ duvarına toslar, yukarıdan başka yolu kalmaz, yukarısı ise yağmur demektir. {count} yer, saat başı yeniden sıralanıyor.",
   "leadEmpty": "Bergen yılda 2.250 mm kadar alır ve bir keresinde tek bir kuru gün görmeden 85 gün geçirdi — batı yamaçları kendisine ulaşan her Atlantik cephesini sıkar. Kısa vadeli tahmin gelir gelmez sıralama Bergen, Ålesund, Florø, Stavanger ve diğerlerini milimetreye göre dizecek."
+ },
+ "heavy-rain-pakistan": {
+  "title": "Pakistan'da Şiddetli Yağmur — Canlı Sıralama",
+  "label": "Pakistan",
+  "metaTitle": "Pakistan'da şiddetli yağmur — en yağışlı şehirler canlı",
+  "metaDesc": "Pakistan için canlı yağmur sıralaması: önümüzdeki iki saatte en çok suyu nerelerin alacağı, Pencap ovasından yaz musonu altındaki Sind deltasına, saatlik güncellenir.",
+  "leadCity": "Pakistan'da en şiddetli yağmur şu an {city} üzerine düşüyor: iki saat içinde {value} mm. Muson temmuzda gelir, eylülde çekilir; o haftalarda düşen yağış yılı belirler — 2022'de ülkenin üçte birini suyun altında bıraktı. {count} şehir, her saat yeniden sıralanır.",
+  "leadEmpty": "Pakistan'da yağmur hafta meselesidir, ay değil: muson güneydoğudan gelir, Himalaya eteklerinde kırılır ve Belucistan'ı neredeyse hiç ıslatmaz. Nowcast ulaştığında sıralama Karaçi, Lahor, İslamabad, Peşaver ve diğerlerini milimetreye göre dizecek."
  },
  "heavy-rain-panama": {
   "title": "Panama'da Şiddetli Yağış — Canlı Takip",
@@ -1854,6 +1918,14 @@
   "metaDesc": "Amerika Birleşik Devletleri için canlı kar sıralaması: şu an en çok taze karın yağdığı yerler, Kayalık Dağlar'dan Büyük Göller kar kuşağına, saat başı güncellenir.",
   "leadCity": "ABD'de şu an en çok taze kar {city}, önümüzdeki hafta {value} cm bekleniyor. Colorado'daki Kayalık Dağlar'dan Büyük Göller kar kuşağına bu canlı sıralama, ülkenin en karlı {count} şehrini saat başı güncelleyerek listeler.",
   "leadEmpty": "ABD şu an en çok kar nerede alıyor — Kayalık Dağlar'da mı, Büyük Göller kar kuşağında mı? Ölçümler geldiğinde bu canlı sıralama Denver, Buffalo, Syracuse, Salt Lake City ve daha fazlasını taze kara göre dizer."
+ },
+ "storm-argentina": {
+  "title": "Arjantin'de Fırtına Rüzgârı — Canlı Sıralama",
+  "label": "Arjantin",
+  "metaTitle": "Arjantin'de fırtına rüzgârı — en rüzgârlı şehirler canlı",
+  "metaDesc": "Arjantin için canlı rüzgâr sıralaması: en sert rüzgârı hangi şehirler alıyor, Patagonya bozkırından Pampa'nın fırtına kuşağına, saatlik güncellenir.",
+  "leadCity": "Arjantin'de en sert rüzgâr şu an {city} kentinde, saatte {value} km. Ülkede iki ayrı rüzgâr vardır: Patagonya'da sert esiş neredeyse temel haldir, Pampa ise şiddetini kısa hamlelerde alır — dünyanın herhangi bir yerinde ölçülmüş en yüksek fırtına bulutlarının bazılarından. {count} şehir, rüzgâr hızına göre sıralı.",
+  "leadEmpty": "Pampero soğuk cephenin ardından girer ve sıcaklığı bir saatte on beş derece düşürebilir; sudestada Río de la Plata'yı Buenos Aires'e doğru geri iter. Ölçümler geldiğinde sıralama Arjantin şehirlerini rüzgâr hızına göre dizecek."
  },
  "storm-australia": {
   "title": "Avustralya'da Fırtınalar — Canlı Rüzgâr ve Yağış",

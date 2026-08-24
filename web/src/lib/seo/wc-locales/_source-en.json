@@ -159,6 +159,14 @@
   "leadCity": "Right now the worst air in the USA is in {city}, at a US AQI of {value}. Whether summer smog or drifting wildfire smoke, this live ranking lists the country's {count} most polluted cities, updated hourly.",
   "leadEmpty": "Where is US air worst right now — California smog or wildfire smoke in the interior? Once readings arrive, this live ranking sorts Los Angeles, Fresno, Phoenix, New York and more by US AQI."
  },
+ "cold-snap-argentina": {
+  "title": "Cold Snap in Argentina — Live Ranking",
+  "label": "Argentina",
+  "metaTitle": "Cold snap in Argentina — the coldest places live",
+  "metaDesc": "Live cold ranking for Argentina: the coldest places right now, from Tierra del Fuego and the Patagonian steppe to the Andean altiplano, updated hourly.",
+  "leadCity": "The coldest place in Argentina right now is {city} at {value} °C. The country reaches further south than any other mainland outside Chile, and its cold comes from two directions at once — up from the Southern Ocean and down off the Andes. {count} places ranked by temperature.",
+  "leadEmpty": "Ushuaia is the usual answer, but a clear winter night on the Patagonian steppe or the Puna at four thousand metres will beat it. Once readings arrive, this ranking sorts Argentina's places by temperature."
+ },
  "cold-snap-belarus": {
   "title": "Cold Snap in Belarus — Coldest Cities Live",
   "label": "Belarus",
@@ -223,6 +231,14 @@
   "leadCity": "The coldest air in Iceland is sitting over {city} at {value} °C. Iceland reaches 66° north and ought to be far colder than it is — the Irminger Current keeps the coast unreasonably mild, so the real cold lives inland, away from the water. {count} places sorted by temperature.",
   "leadEmpty": "Reykjavík's January average is milder than Warsaw's, a city twelve degrees of latitude further south — that is the ocean's doing. Away from the coast the arithmetic changes completely, and the ranking will show by how much once readings arrive."
  },
+ "cold-snap-iran": {
+  "title": "Cold Snap in Iran — Live Ranking",
+  "label": "Iran",
+  "metaTitle": "Cold snap in Iran — the coldest places live",
+  "metaDesc": "Live cold ranking for Iran: the coldest places right now, from the Ardabil highlands and the Zagros to the northeastern plateau, updated hourly.",
+  "leadCity": "The coldest place in Iran right now is {city} at {value} °C. The northwest is the country's cold pole — Ardabil and the Sabalan foothills sit above 1,500 metres and take air straight off the Armenian highlands. {count} places ranked by temperature.",
+  "leadEmpty": "Iran is a high country before it is a hot one: the plateau averages well over 1,000 metres, and the Zagros and Alborz ranges keep snow into spring. Once readings arrive, this ranking sorts Iran's places by temperature."
+ },
  "cold-snap-kazakhstan": {
   "title": "Cold Snap in Kazakhstan — Live Temperatures",
   "label": "Kazakhstan",
@@ -270,6 +286,14 @@
   "metaDesc": "Live cold ranking for Norway: the coldest towns from the Finnmark plateau and inland valleys to the coast, sorted by temperature and updated hourly.",
   "leadCity": "The coldest place in Norway right now is {city} at {value} °C. From the Finnmark plateau and the inland valleys to the milder coast, this live ranking lists the country's {count} coldest towns, updated hourly.",
   "leadEmpty": "Where is Norway coldest right now — the Finnmark plateau or the interior valleys? Once readings arrive, this live ranking sorts Karasjok, Røros, Lillehammer, Oslo and more by temperature."
+ },
+ "cold-snap-pakistan": {
+  "title": "Cold Snap in Pakistan — Live Ranking",
+  "label": "Pakistan",
+  "metaTitle": "Cold snap in Pakistan — the coldest places live",
+  "metaDesc": "Live cold ranking for Pakistan: the coldest places right now, from the Karakoram valleys and the Quetta plateau to the winter fog of the Punjab, updated hourly.",
+  "leadCity": "The coldest place in Pakistan right now is {city} at {value} °C. A country better known for its heat also holds some of the highest inhabited valleys on earth: Skardu and Gilgit spend the winter well below freezing while Karachi, a thousand kilometres south, never has. {count} places ranked by temperature.",
+  "leadEmpty": "Winter in Pakistan is a question of altitude, not latitude. The Karakoram valleys and the Quetta plateau go hard below zero; the Indus plain gets fog and a chill that rarely reaches frost. Figures follow as soon as readings arrive."
  },
  "cold-snap-russia": {
   "title": "Cold Snap in Russia — Live Temperatures",
@@ -327,6 +351,14 @@
   "leadCity": "The longest dry spell in Brazil is at {city}, now {value} days since the last real rain. The sertão of the Northeast lives with this: a semi-arid interior the size of France where the rains fail often enough that the whole region is built around the possibility. {count} cities ranked by days since rain.",
   "leadEmpty": "The Northeast's drought of 2012 to 2018 ran for six years and emptied reservoirs across nine states. This ranks the current run city by city, counting days since the last millimetre, as soon as the readings arrive."
  },
+ "dry-spell-iran": {
+  "title": "Dry Spell in Iran — Live Ranking",
+  "label": "Iran",
+  "metaTitle": "Dry spell in Iran — the longest run without rain live",
+  "metaDesc": "Live dry-spell ranking for Iran: where it has gone longest without rain, from the central deserts to the Urmia basin, updated hourly.",
+  "leadCity": "The longest dry spell in Iran is at {city}, {value} days since the last real rain. Two deserts fill the middle of the country — the Dasht-e Kavir and the Dasht-e Lut — and around them the rain comes in a short winter window or not at all. {count} cities ranked by days since rain.",
+  "leadEmpty": "Lake Urmia was once the largest lake in the Middle East and lost most of its surface within two decades. This ranks the current run city by city, counting days since the last millimetre, as soon as readings land."
+ },
  "dry-spell-mexico": {
   "title": "Dry Spell in Mexico — Live Ranking",
   "label": "Mexico",
@@ -334,6 +366,14 @@
   "metaDesc": "Live dry-spell ranking for Mexico: where it has gone longest without rain, from the Chihuahuan desert to the central highlands, updated hourly.",
   "leadCity": "The longest dry spell in Mexico is at {city}, {value} days since the last real rain. North of the Tropic of Cancer the country is desert, and the dry season there runs from November clean through to June — the question is not whether it will be dry but how far into the summer the wait goes. {count} cities ranked by days since rain.",
   "leadEmpty": "Two-thirds of Mexico is arid or semi-arid, and the reservoirs that supply Monterrey and the Bajío are refilled by a wet season that is only a few months long. This counts the days since the last millimetre, city by city, once readings arrive."
+ },
+ "dry-spell-pakistan": {
+  "title": "Dry Spell in Pakistan — Live Ranking",
+  "label": "Pakistan",
+  "metaTitle": "Dry spell in Pakistan — the longest run without rain live",
+  "metaDesc": "Live dry-spell ranking for Pakistan: where it has gone longest without rain, from the Thar desert to the Balochistan plateau, updated hourly.",
+  "leadCity": "The longest dry spell in Pakistan is at {city}, {value} days since the last real rain. Most of the country is arid: Balochistan alone is nearly half of Pakistan's land and receives less rain in a year than a single monsoon afternoon drops on Lahore. {count} cities ranked by days since rain.",
+  "leadEmpty": "Pakistan farms on meltwater, not rainfall — the Indus and its tributaries carry the Karakoram snowpack down to fields that would otherwise be desert. This ranks the current run city by city, counting days since the last millimetre."
  },
  "dry-spell-spain": {
   "title": "Dry Spell in Spain — Live Ranking",
@@ -358,6 +398,14 @@
   "metaDesc": "Live desert-dust ranking for China: where the air carries the most sand as spring winds lift the Gobi, from Inner Mongolia to Beijing, updated hourly.",
   "leadCity": "The thickest dust in China right now is over {city}, at {value} µg/m³. Spring is sandstorm season: a cold front crossing the Gobi and the Taklamakan lifts the surface and carries it east, and Beijing has woken under an orange sky more than once in April. {count} cities ranked by desert-dust concentration.",
   "leadEmpty": "This ranks the sand itself rather than general pollution — the CAMS desert-dust field, so a spring storm off the Gobi shows up as what it is instead of being folded into the AQI. Figures follow as soon as the model run lands."
+ },
+ "dust-storm-iran": {
+  "title": "Dust Storms in Iran — Live Ranking",
+  "label": "Iran",
+  "metaTitle": "Dust storms in Iran — where the air is thickest live",
+  "metaDesc": "Live desert-dust ranking for Iran: where airborne dust is thickest right now, from Khuzestan to the Sistan basin, updated hourly.",
+  "leadCity": "The thickest dust in Iran right now is over {city}, at {value} µg/m³. Khuzestan takes it worst: dust lifted off the drained marshes of Iraq crosses the border on a west wind and shuts Ahvaz down for days at a time. {count} cities ranked by dust concentration.",
+  "leadEmpty": "Sistan lives under the bād-e sad-o-bist-roz, the wind of 120 days, which blows through summer and lifts the bed of a lake that has largely dried. Once CAMS readings arrive, this ranks Iran's cities by desert-dust concentration."
  },
  "dust-storm-sudan": {
   "title": "Haboob Dust in Sudan — Live Tracker",
@@ -1303,6 +1351,14 @@
   "leadCity": "The hottest place in Zimbabwe right now is {city} at {value} °C. From the Zambezi valley and the southern lowveld up to the Highveld, this live ranking lists the country's {count} hottest cities, updated hourly.",
   "leadEmpty": "Where is Zimbabwe hottest right now — the Zambezi lowveld or the Highveld? Once readings arrive, this live ranking sorts Harare, Bulawayo, Mutare and more by temperature."
  },
+ "heavy-rain-argentina": {
+  "title": "Heavy Rain in Argentina — Live Ranking",
+  "label": "Argentina",
+  "metaTitle": "Heavy rain in Argentina — the wettest cities live",
+  "metaDesc": "Live rain ranking for Argentina: where the next two hours bring the most rain, from the Litoral and the Pampas to the dry Cuyo, updated hourly.",
+  "leadCity": "The heaviest rain in Argentina right now is over {city}, with {value} mm due inside two hours. Rainfall falls away from northeast to southwest across the country: Misiones takes nearly two metres a year, Mendoza barely a fifth of a metre. {count} cities, re-sorted every hour.",
+  "leadEmpty": "The Pampas produce rain in quantity rather than in frequency — a summer storm line can deliver a hundred millimetres to one town and leave the next one dry. The ranking sorts Buenos Aires, Rosario, Córdoba, Posadas and more by millimetres once the nowcast lands."
+ },
  "heavy-rain-bangladesh": {
   "title": "Heavy Rain in Bangladesh — Live Rainfall Ranking",
   "label": "Bangladesh",
@@ -1470,6 +1526,14 @@
   "metaDesc": "Live rain ranking for Norway: where the next two hours bring the most rain as Atlantic moisture climbs the western slopes, updated hourly.",
   "leadCity": "Norway's wettest place this hour is {city}, with {value} mm expected inside two hours. The mechanism never changes on this coast: moist Atlantic air meets the first mountain wall, has nowhere to go but up, and up means rain. {count} towns, re-ranked every hour.",
   "leadEmpty": "Bergen takes around 2,250 mm a year and once went 85 straight days without a dry one — the western slopes wring out every Atlantic front that reaches them. The ranking sorts Bergen, Ålesund, Florø, Stavanger and the rest by millimetres once the nowcast lands."
+ },
+ "heavy-rain-pakistan": {
+  "title": "Heavy Rain in Pakistan — Live Ranking",
+  "label": "Pakistan",
+  "metaTitle": "Heavy rain in Pakistan — the wettest cities live",
+  "metaDesc": "Live rain ranking for Pakistan: where the next two hours bring the most rain, from the Punjab plains to the Sindh delta under the summer monsoon, updated hourly.",
+  "leadCity": "The heaviest rain in Pakistan right now is over {city}, with {value} mm due inside two hours. The monsoon reaches here in July and leaves in September, and what falls in those weeks decides the year — in 2022 it put a third of the country under water. {count} cities, re-sorted every hour.",
+  "leadEmpty": "Rain in Pakistan is a matter of weeks, not months: the monsoon arrives from the southeast, breaks against the Himalayan foothills, and leaves Balochistan almost untouched. The ranking sorts Karachi, Lahore, Islamabad, Peshawar and more by millimetres once the nowcast lands."
  },
  "heavy-rain-panama": {
   "title": "Heavy Rain in Panama — Live Tracker",
@@ -1854,6 +1918,14 @@
   "metaDesc": "Live snow ranking for the United States: where the most fresh snow is falling right now, from the Rockies to the Great Lakes snowbelt, updated hourly.",
   "leadCity": "The most fresh snow in the USA right now is at {city}, with {value} cm expected over the coming week. From the Colorado Rockies to the Great Lakes snowbelt, this live ranking lists the country's {count} snowiest cities, updated hourly.",
   "leadEmpty": "Where is the USA getting the most snow right now — the Rockies or the Great Lakes snowbelt? Once readings arrive, this live ranking sorts Denver, Buffalo, Syracuse, Salt Lake City and more by fresh snow."
+ },
+ "storm-argentina": {
+  "title": "Storms in Argentina — Live Wind Ranking",
+  "label": "Argentina",
+  "metaTitle": "Storms in Argentina — the windiest cities live",
+  "metaDesc": "Live wind ranking for Argentina: which cities are taking the strongest wind, from the Patagonian steppe to the Pampas storm belt, updated hourly.",
+  "leadCity": "Argentina's strongest wind right now is at {city}, {value} km/h. The country runs two different kinds of wind: Patagonia blows hard almost as a baseline, while the Pampas get their violence in short bursts from some of the tallest thunderstorms measured anywhere on earth. {count} cities, sorted by wind speed.",
+  "leadEmpty": "The pampero arrives behind a cold front and can drop the temperature by fifteen degrees in an hour; the sudestada pushes the Río de la Plata back up against Buenos Aires. The ranking sorts Argentina's cities by wind speed once readings arrive."
  },
  "storm-australia": {
   "title": "Storms in Australia — Live Wind & Rain",

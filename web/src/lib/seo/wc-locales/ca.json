@@ -159,6 +159,14 @@
   "leadCity": "Ara mateix, l'aire més contaminat dels EUA és a {city}, amb un AQI dels EUA de {value}. Sigui pel boirum estival o pel fum dels incendis forestals, aquest rànquing en directe recull les {count} ciutats més contaminades del país, actualitzat cada hora.",
   "leadEmpty": "On és pitjor l'aire als EUA ara mateix, el boirum de Califòrnia o el fum dels incendis de l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Los Angeles, Fresno, Phoenix, Nova York i més per l'AQI dels EUA."
  },
+ "cold-snap-argentina": {
+  "title": "Onada de fred a l'Argentina — rànquing en directe",
+  "label": "Argentina",
+  "metaTitle": "Onada de fred a l'Argentina — els llocs més freds en directe",
+  "metaDesc": "Rànquing de fred en directe de l'Argentina: els llocs més freds ara mateix, de la Terra del Foc i l'estepa patagònica a l'altiplà andí, actualitzat cada hora.",
+  "leadCity": "El lloc més fred de l'Argentina és ara {city}, amb {value} °C. Cap terra continental fora de Xile no arriba tan al sud, i aquí el fred entra per dos costats alhora: pujant de l'oceà Antàrtic i baixant dels Andes. {count} llocs ordenats per temperatura.",
+  "leadEmpty": "Ushuaia és la resposta habitual, però una nit clara d'hivern a l'estepa patagònica o a la Puna, a quatre mil metres, la supera. Quan hi hagi mesures, aquest rànquing ordenarà els llocs de l'Argentina per temperatura."
+ },
  "cold-snap-belarus": {
   "title": "Onada de fred a Bielorússia — Ciutats més fredes en directe",
   "label": "Bielorússia",
@@ -223,6 +231,14 @@
   "leadCity": "L'aire més fred d'Islàndia és ara sobre {city}, {value} °C. Islàndia arriba als 66° nord i hauria de ser molt més freda del que és: el corrent d'Irminger manté la costa desmesuradament suau, de manera que el fred de debò viu terra endins, lluny de l'aigua. {count} punts per temperatura.",
   "leadEmpty": "La mitjana de gener de Reykjavík és més suau que la de Varsòvia, una ciutat dotze graus de latitud més al sud: obra de l'oceà. Lluny de la costa el compte canvia del tot, i la classificació mostrarà quant tan bon punt arribin les lectures."
  },
+ "cold-snap-iran": {
+  "title": "Onada de fred a l'Iran — rànquing en directe",
+  "label": "Iran",
+  "metaTitle": "Onada de fred a l'Iran — els llocs més freds en directe",
+  "metaDesc": "Rànquing de fred en directe de l'Iran: els llocs més freds ara mateix, de les terres altes d'Ardabil i els Zagros a l'altiplà del nord-est, actualitzat cada hora.",
+  "leadCity": "El lloc més fred de l'Iran és ara {city}, amb {value} °C. El nord-oest és el pol de fred del país: Ardabil i els vessants del Sabalan s'assenten per damunt dels 1.500 metres i reben l'aire directament de les terres altes armènies. {count} llocs ordenats per temperatura.",
+  "leadEmpty": "L'Iran és un país alt abans que un país calorós: l'altiplà se situa de mitjana ben per sobre dels 1.000 metres, i tant els Zagros com l'Alborz retenen la neu fins a la primavera. Quan hi hagi mesures, aquest rànquing ordenarà els llocs de l'Iran per temperatura."
+ },
  "cold-snap-kazakhstan": {
   "title": "Onada de fred al Kazakhstan — Temperatures en directe",
   "label": "el Kazakhstan",
@@ -270,6 +286,14 @@
   "metaDesc": "Rànquing de fred en directe de Noruega: les poblacions més fredes, de l'altiplà de Finnmark i les valls interiors fins a la costa, ordenades per temperatura i actualitzades cada hora.",
   "leadCity": "El punt més fred de Noruega en aquest moment és {city}, amb {value} °C. De l'altiplà de Finnmark i les valls interiors fins a la costa més suau, aquest rànquing en directe recull les {count} poblacions més fredes del país, actualitzat cada hora.",
   "leadEmpty": "On fa més fred a Noruega ara mateix, a l'altiplà de Finnmark o a les valls interiors? Quan arribin les lectures, aquest rànquing en directe ordenarà Karasjok, Røros, Lillehammer, Oslo i més per temperatura."
+ },
+ "cold-snap-pakistan": {
+  "title": "Onada de fred al Pakistan — rànquing en directe",
+  "label": "Pakistan",
+  "metaTitle": "Onada de fred al Pakistan — els llocs més freds en directe",
+  "metaDesc": "Rànquing de fred en directe del Pakistan: els llocs més freds ara mateix, de les valls del Karakoram i l'altiplà de Quetta a la boira d'hivern del Panjab, actualitzat cada hora.",
+  "leadCity": "El lloc més fred del Pakistan és ara {city}, amb {value} °C. Un país conegut sobretot per la calor guarda també algunes de les valls habitades més altes del planeta: Skardu i Gilgit passen l'hivern ben per sota de zero, mentre que Karachi, mil quilòmetres al sud, no ha vist mai una gelada. {count} llocs ordenats per temperatura.",
+  "leadEmpty": "L'hivern al Pakistan és qüestió d'altitud, no de latitud. Les valls del Karakoram i l'altiplà de Quetta baixen decididament de zero; a la plana de l'Indus tot queda en boira i un fred que rarament arriba a gelada. Les xifres arribaran quan hi hagi mesures."
  },
  "cold-snap-russia": {
   "title": "Onada de fred a Rússia — Temperatures en directe",
@@ -327,6 +351,14 @@
   "leadCity": "La ratxa més llarga sense pluja del Brasil és a {city}, ja {value} dies des de l'última pluja de debò. El sertão del Nordeste hi conviu: un interior semiàrid tan gran com França, on les pluges fallen prou sovint perquè tota la regió estigui pensada al voltant d'aquesta possibilitat. {count} ciutats ordenades per dies sense pluja.",
   "leadEmpty": "La sequera del Nordeste del 2012 al 2018 va durar sis anys i va buidar els embassaments de nou estats. Quan arribin les mesures, aquest rànquing mostrarà la ratxa actual ciutat per ciutat, comptant els dies des de l'últim mil·límetre."
  },
+ "dry-spell-iran": {
+  "title": "Sequera a l'Iran — rànquing en directe",
+  "label": "Iran",
+  "metaTitle": "Sequera a l'Iran — la ratxa més llarga sense pluja en directe",
+  "metaDesc": "Rànquing de sequera en directe de l'Iran: on fa més temps que no plou, dels deserts centrals a la conca de l'Urmia, actualitzat cada hora.",
+  "leadCity": "La ratxa més llarga sense pluja de l'Iran és a {city}, amb {value} dies des de l'última pluja de debò. Dos deserts omplen el centre del país —el Dasht-e Kavir i el Dasht-e Lut— i al seu voltant la pluja arriba en una curta finestra d'hivern o no arriba. {count} ciutats ordenades per dies sense pluja.",
+  "leadEmpty": "El llac Urmia va ser el més gran de l'Orient Mitjà i va perdre la major part de la seva superfície en dues dècades. Quan hi hagi mesures, aquest rànquing mostrarà la ratxa en curs ciutat per ciutat, comptant els dies des de l'últim mil·límetre."
+ },
  "dry-spell-mexico": {
   "title": "Sequera a Mèxic — Rànquing en Directe",
   "label": "Mèxic",
@@ -334,6 +366,14 @@
   "metaDesc": "Rànquing de sequera en directe de Mèxic: on fa més temps que no plou, del desert de Chihuahua a l'altiplà central, actualitzat cada hora.",
   "leadCity": "La ratxa més llarga sense pluja de Mèxic és a {city}, {value} dies des de l'última pluja de debò. Al nord del Tròpic de Càncer el país és desert, i allà l'estació seca va de novembre fins al juny — la pregunta no és si farà sec, sinó fins a quin punt de l'estiu s'allargarà l'espera. {count} ciutats ordenades per dies sense pluja.",
   "leadEmpty": "Dos terços de Mèxic són àrids o semiàrids, i els embassaments que abasteixen Monterrey i el Bajío es reomplen en una estació de pluges de només uns quants mesos. Quan arribin les mesures, aquest rànquing comptarà els dies des de l'últim mil·límetre, ciutat per ciutat."
+ },
+ "dry-spell-pakistan": {
+  "title": "Sequera al Pakistan — rànquing en directe",
+  "label": "Pakistan",
+  "metaTitle": "Sequera al Pakistan — la ratxa més llarga sense pluja en directe",
+  "metaDesc": "Rànquing de sequera en directe del Pakistan: on fa més temps que no plou, del desert de Thar a l'altiplà del Balutxistan, actualitzat cada hora.",
+  "leadCity": "La ratxa més llarga sense pluja del Pakistan és a {city}, amb {value} dies des de l'última pluja de debò. Bona part del país és àrida: només el Balutxistan ocupa gairebé la meitat del territori i rep en un any menys pluja de la que descarrega sobre Lahore una sola tarda de monsó. {count} ciutats ordenades per dies sense pluja.",
+  "leadEmpty": "El Pakistan conrea amb aigua de desglaç, no amb pluja: l'Indus i els seus afluents baixen la neu del Karakoram fins a camps que altrament serien desert. Aquest rànquing compta els dies des de l'últim mil·límetre, ciutat per ciutat."
  },
  "dry-spell-spain": {
   "title": "Ratxa seca a Espanya — Rànquing en directe",
@@ -358,6 +398,14 @@
   "metaDesc": "Classificació de pols del desert en directe per a la Xina: on l'aire porta més sorra quan els vents de primavera aixequen el Gobi, de Mongòlia Interior a Pequín, actualitzada cada hora.",
   "leadCity": "La pols més densa de la Xina és ara damunt de {city}, a {value} µg/m³. La primavera és la temporada de tempestes de sorra: un front fred que travessa el Gobi i el Taklamakan aixeca la superfície i se l'endú cap a l'est, i Pequín s'ha despertat més d'un cop sota un cel taronja a l'abril. {count} ciutats ordenades per concentració de pols del desert.",
   "leadEmpty": "Aquí s'ordena la sorra mateixa, no la contaminació en general: el camp de pols del desert de CAMS, perquè una tempesta de primavera vinguda del Gobi hi aparegui pel que és en lloc de diluir-se dins l'AQI. Les xifres arribaran amb la passada del model."
+ },
+ "dust-storm-iran": {
+  "title": "Tempestes de pols a l'Iran — rànquing en directe",
+  "label": "Iran",
+  "metaTitle": "Tempestes de pols a l'Iran — on l'aire és més carregat en directe",
+  "metaDesc": "Rànquing de pols del desert en directe de l'Iran: on la pols en suspensió és més densa ara mateix, del Khuzestan a la conca del Sistan, actualitzat cada hora.",
+  "leadCity": "La pols més densa de l'Iran és ara sobre {city}, amb {value} µg/m³. El Khuzestan se'n porta la pitjor part: la pols aixecada dels aiguamolls dessecats de l'Iraq travessa la frontera amb vent de ponent i paralitza Ahvaz durant dies. {count} ciutats ordenades per concentració de pols.",
+  "leadEmpty": "El Sistan viu sota el bād-e sad-o-bist-ruz, el vent dels 120 dies, que bufa tot l'estiu i aixeca el llit d'un llac que s'ha assecat gairebé del tot. Quan hi hagi dades del CAMS, aquest rànquing ordenarà les ciutats iranianes per concentració de pols del desert."
  },
  "dust-storm-sudan": {
   "title": "Pols de l'haboob al Sudan — Seguiment en directe",
@@ -1303,6 +1351,14 @@
   "leadCity": "El punt més calorós de Zimbàbue en aquest moment és {city}, amb {value} °C. De la vall del Zambezi i el lowveld del sud fins a l'Highveld, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
   "leadEmpty": "On fa més calor a Zimbàbue ara mateix, al lowveld del Zambezi o a l'Highveld? Quan arribin les lectures, aquest rànquing en directe ordenarà Harare, Bulawayo, Mutare i més per temperatura."
  },
+ "heavy-rain-argentina": {
+  "title": "Pluges intenses a l'Argentina — rànquing en directe",
+  "label": "Argentina",
+  "metaTitle": "Pluges intenses a l'Argentina — les ciutats més plujoses en directe",
+  "metaDesc": "Rànquing de pluja en directe de l'Argentina: on les dues hores vinents deixen més aigua, del Litoral i la Pampa al Cuyo sec, actualitzat cada hora.",
+  "leadCity": "La pluja més intensa de l'Argentina cau ara sobre {city}, amb {value} mm previstos en dues hores. La precipitació decreix del nord-est al sud-oest travessant el país: Misiones rep gairebé dos metres l'any, Mendoza tot just una cinquena part d'un. {count} ciutats, reordenades cada hora.",
+  "leadEmpty": "La Pampa dona pluja en quantitat més que en freqüència: una línia de tempestes d'estiu pot deixar cent mil·límetres en un poble i passar de llarg pel següent. Quan arribi el nowcast, el rànquing ordenarà Buenos Aires, Rosario, Córdoba, Posadas i més per mil·límetres."
+ },
  "heavy-rain-bangladesh": {
   "title": "Pluja intensa a Bangladesh — Rànquing de precipitació en directe",
   "label": "Bangladesh",
@@ -1470,6 +1526,14 @@
   "metaDesc": "Classificació de pluja en directe per a Noruega: on cauran més mil·límetres les dues hores vinents quan la humitat atlàntica puja pels vessants occidentals, actualitzada cada hora.",
   "leadCity": "El punt més plujós de Noruega en aquesta hora és {city}, amb {value} mm previstos en dues hores. En aquella costa el mecanisme no canvia mai: l'aire atlàntic humit topa amb la primera paret de muntanya, no li queda més camí que amunt, i amunt vol dir pluja. {count} localitats, reordenades cada hora.",
   "leadEmpty": "Bergen recull uns 2.250 mm l'any i va arribar a encadenar 85 dies sense cap de sec: els vessants occidentals escorren cada front atlàntic que hi arriba. Tan bon punt arribi el nowcast, la classificació ordenarà Bergen, Ålesund, Florø, Stavanger i la resta per mil·límetres."
+ },
+ "heavy-rain-pakistan": {
+  "title": "Pluges intenses al Pakistan — rànquing en directe",
+  "label": "Pakistan",
+  "metaTitle": "Pluges intenses al Pakistan — les ciutats més plujoses en directe",
+  "metaDesc": "Rànquing de pluja en directe del Pakistan: on les dues hores vinents deixen més aigua, de la plana del Panjab al delta del Sind sota el monsó d'estiu, actualitzat cada hora.",
+  "leadCity": "La pluja més intensa del Pakistan cau ara sobre {city}, amb {value} mm previstos en dues hores. El monsó arriba al juliol i se'n va al setembre, i el que cau aquelles setmanes decideix l'any: el 2022 va deixar sota l'aigua un terç del país. {count} ciutats, reordenades cada hora.",
+  "leadEmpty": "Al Pakistan la pluja és cosa de setmanes, no de mesos: el monsó entra pel sud-est, es trenca contra els contraforts de l'Himàlaia i deixa el Balutxistan gairebé intacte. Quan arribi el nowcast, el rànquing ordenarà Karachi, Lahore, Islamabad, Peshawar i més per mil·límetres."
  },
  "heavy-rain-panama": {
   "title": "Pluja intensa a Panamà — Seguiment en directe",
@@ -1854,6 +1918,14 @@
   "metaDesc": "Rànquing de neu en directe dels Estats Units: on cau més neu fresca ara mateix, de les Rocalloses al cinturó de neu dels Grans Llacs, actualitzat cada hora.",
   "leadCity": "La major nevada fresca dels EUA ara mateix és a {city}, amb {value} cm previstos per a la setmana vinent. De les Rocalloses de Colorado al cinturó de neu dels Grans Llacs, aquest rànquing en directe recull les {count} ciutats amb més neu del país, actualitzat cada hora.",
   "leadEmpty": "On està nevant més als EUA ara mateix, a les Rocalloses o al cinturó de neu dels Grans Llacs? Quan arribin les lectures, aquest rànquing en directe ordenarà Denver, Buffalo, Syracuse, Salt Lake City i més per neu fresca."
+ },
+ "storm-argentina": {
+  "title": "Temporals de vent a l'Argentina — rànquing en directe",
+  "label": "Argentina",
+  "metaTitle": "Temporals de vent a l'Argentina — les ciutats més ventoses en directe",
+  "metaDesc": "Rànquing de vent en directe de l'Argentina: quines ciutats reben el vent més fort, de l'estepa patagònica al cinturó de tempestes de la Pampa, actualitzat cada hora.",
+  "leadCity": "El vent més fort de l'Argentina bufa ara a {city}, amb {value} km/h. El país té dos vents diferents: a la Patagònia bufar fort és gairebé la norma, mentre que la Pampa rep la seva violència en ratxes curtes, sortides d'algunes de les tempestes més altes mesurades enlloc del planeta. {count} ciutats, ordenades per velocitat del vent.",
+  "leadEmpty": "El pampero entra darrere d'un front fred i pot fer baixar quinze graus en una hora; la sudestada empeny el Riu de la Plata contra Buenos Aires. Quan hi hagi mesures, el rànquing ordenarà les ciutats argentines per velocitat del vent."
  },
  "storm-australia": {
   "title": "Temporals a Austràlia — Vent i pluja en directe",

@@ -14,6 +14,14 @@ import { METRIC_CFG } from "./news-metrics";
 // 350+ topics × up to 34 languages is far past reading, so assert it instead. This runs over the
 // ASSEMBLED table (inline copy plus the generated locales merged in), which is what actually ships.
 
+// `undefined` and `NaN` are not words in any of the 34 languages, so they always mean a leak.
+// A bare `null` does not: it is the ordinary word for zero in German, Norwegian and Estonian, and
+// "unter null"/"under null" is exactly how a cold-snap lead says "below freezing". Flagging it there
+// would push the copy into worse phrasing to satisfy the check, so those languages are exempt from
+// the `null` rule alone — a nullish value reaching one of their templates would still surface as
+// `undefined` or `NaN` in the far more common cases.
+const NULL_IS_A_WORD = new Set<BundeslandLang>(["de", "nb", "et"]);
+
 const CITY = "Testville";
 const VALUE = 37;
 const COUNT = 24;
@@ -31,7 +39,8 @@ describe("weather-news topic leads", () => {
         const empty = copy.lead({});
         for (const [label, text] of [["lead(city)", withCity], ["lead({})", empty]] as const) {
           if (/\{[a-zA-Z]+\}/.test(text)) bad.push(`${topic.slug}/${lang} ${label}: un-interpolated token in "${text.slice(0, 90)}…"`);
-          if (/\bundefined\b|\bNaN\b|\bnull\b/.test(text)) bad.push(`${topic.slug}/${lang} ${label}: leaked a JS value`);
+          if (/\bundefined\b|\bNaN\b/.test(text)) bad.push(`${topic.slug}/${lang} ${label}: leaked a JS value`);
+          if (!NULL_IS_A_WORD.has(lang) && /\bnull\b/.test(text)) bad.push(`${topic.slug}/${lang} ${label}: leaked a JS value`);
           if (!text.trim()) bad.push(`${topic.slug}/${lang} ${label}: empty`);
         }
         // The winner branch must actually name the winner; the empty branch must not invent one.

@@ -159,6 +159,14 @@
   "leadCity": "Šobrīd sliktākais gaiss ASV ir pilsētā {city} — ASV AQI {value}. Vai tas būtu vasaras smogs vai aizdrīvējušies mežu ugunsgrēku dūmi, šis tiešraides reitings uzskaita valsts {count} piesārņotākās pilsētas, atjaunots ik stundu.",
   "leadEmpty": "Kur ASV pašlaik gaiss sliktākais — Kalifornijas smogs vai mežu dūmi iekšzemē? Kad dati pienāks, šis tiešraides reitings sakārtos Losandželosu, Fresno, Fīniksu, Ņujorku un citas pilsētas pēc ASV AQI."
  },
+ "cold-snap-argentina": {
+  "title": "Aukstuma Vilnis Argentīnā — Tiešraides Reitings",
+  "label": "Argentīna",
+  "metaTitle": "Aukstuma vilnis Argentīnā — aukstākās vietas tiešraidē",
+  "metaDesc": "Argentīnas aukstuma reitings tiešraidē: aukstākās vietas šobrīd, no Ugunszemes un Patagonijas stepes līdz Andu altiplano, atjaunināts katru stundu.",
+  "leadCity": "Aukstākā vieta Argentīnā šobrīd ir {city} ar {value} °C. Neviena kontinentāla zeme ārpus Čīles nesniedzas tik tālu uz dienvidiem, un aukstums šeit nāk no divām pusēm reizē — augšup no Dienvidu okeāna un lejup no Andiem. {count} vietas pēc temperatūras.",
+  "leadEmpty": "Ušuaja ir ierastā atbilde, bet skaidra ziemas nakts Patagonijas stepē vai Punā, četru tūkstošu metru augstumā, to pārspēj. Tiklīdz būs mērījumi, šis reitings sakārtos Argentīnas vietas pēc temperatūras."
+ },
  "cold-snap-belarus": {
   "title": "Aukstuma vilnis Baltkrievijā — aukstākās pilsētas tiešraidē",
   "label": "Baltkrievija",
@@ -223,6 +231,14 @@
   "leadCity": "Islandes aukstākais gaiss šobrīd ir virs {city}, {value} °C. Islande sniedzas līdz 66° ziemeļu platuma un tai vajadzētu būt daudz aukstākai, nekā tā ir: Irmingera straume tur piekrasti nesaprātīgi maigu, tāpēc īstais aukstums mājo iekšzemē, tālāk no ūdens. {count} punkti pēc temperatūras.",
   "leadEmpty": "Reikjavīkas janvāra vidējais rādītājs ir maigāks nekā Varšavas, pilsētas divpadsmit platuma grādus tālāk uz dienvidiem — tas ir okeāna darbs. Tālāk no piekrastes rēķins izskatās pavisam citāds, un reitings parādīs, cik daudz, tiklīdz pienāks mērījumi."
  },
+ "cold-snap-iran": {
+  "title": "Aukstuma Vilnis Irānā — Tiešraides Reitings",
+  "label": "Irāna",
+  "metaTitle": "Aukstuma vilnis Irānā — aukstākās vietas tiešraidē",
+  "metaDesc": "Irānas aukstuma reitings tiešraidē: aukstākās vietas šobrīd, no Ardabīlas augstienes un Zagrosa līdz ziemeļaustrumu plakankalnei, atjaunināts katru stundu.",
+  "leadCity": "Aukstākā vieta Irānā šobrīd ir {city} ar {value} °C. Ziemeļrietumi ir valsts aukstuma pols: Ardabīla un Sabalānas nogāzes atrodas virs 1500 metriem un ņem gaisu tieši no Armēnijas augstienes. {count} vietas pēc temperatūras.",
+  "leadEmpty": "Irāna ir augsta zeme, pirms tā ir karsta: plakankalne vidēji ir krietni virs 1000 metriem, un gan Zagross, gan Elburss tur sniegu līdz pavasarim. Tiklīdz būs mērījumi, šis reitings sakārtos Irānas vietas pēc temperatūras."
+ },
  "cold-snap-kazakhstan": {
   "title": "Aukstuma vilnis Kazahstānā — temperatūra tiešraidē",
   "label": "Kazahstāna",
@@ -270,6 +286,14 @@
   "metaDesc": "Aukstuma reitings Norvēģijai tiešraidē: aukstākās pilsētas no Finnmarkas plato un iekšzemes ielejām līdz piekrastei, sakārtotas pēc temperatūras un atjaunotas ik stundu.",
   "leadCity": "Šobrīd aukstākā vieta Norvēģijā ir {city} ar {value} °C. No Finnmarkas plato un iekšzemes ielejām līdz maigākajai piekrastei šis tiešraides reitings uzskaita valsts {count} aukstākās mazpilsētas, atjaunots ik stundu.",
   "leadEmpty": "Kur Norvēģijā pašlaik aukstāks — Finnmarkas plato vai iekšzemes ielejās? Kad dati pienāks, šis tiešraides reitings sakārtos Karasjoku, Rērosu, Lillehammeru, Oslo un citas pilsētas pēc temperatūras."
+ },
+ "cold-snap-pakistan": {
+  "title": "Aukstuma Vilnis Pakistānā — Tiešraides Reitings",
+  "label": "Pakistāna",
+  "metaTitle": "Aukstuma vilnis Pakistānā — aukstākās vietas tiešraidē",
+  "metaDesc": "Pakistānas aukstuma reitings tiešraidē: aukstākās vietas šobrīd, no Karakoruma ielejām un Kvetas plakankalnes līdz ziemas miglai Pendžābā, atjaunināts katru stundu.",
+  "leadCity": "Aukstākā vieta Pakistānā šobrīd ir {city} ar {value} °C. Valsts, ko pazīst drīzāk pēc karstuma, glabā arī dažas no augstāk apdzīvotajām ielejām pasaulē: Skardu un Gilgita visu ziemu stāv krietni zem nulles, kamēr Karāči tūkstoš kilometrus tālāk uz dienvidiem salnu nav redzējusi nekad. {count} vietas pēc temperatūras.",
+  "leadEmpty": "Ziema Pakistānā ir augstuma, nevis platuma grāda jautājums. Karakoruma ielejas un Kvetas plakankalne iet krietni zem nulles; Indas līdzenumā paliek migla un vēsums, kas līdz salnai tikpat kā nenonāk. Skaitļi sekos, tiklīdz būs mērījumi."
  },
  "cold-snap-russia": {
   "title": "Aukstuma vilnis Krievijā — temperatūra tiešraidē",
@@ -327,6 +351,14 @@
   "leadCity": "Garākā sausuma sērija Brazīlijā ir pilsētā {city} — jau {value} dienas kopš pēdējā īstā lietus. Ziemeļaustrumu sertana ar to sadzīvo: Francijas lieluma pussauss iekšzemes apgabals, kur lieti izpaliek pietiekami bieži, lai visa reģiona dzīve būtu veidota ap šo iespēju. {count} pilsētas pēc dienām bez lietus.",
   "leadEmpty": "Ziemeļaustrumu sausums no 2012. līdz 2018. gadam ilga sešus gadus un iztukšoja ūdenskrātuves deviņos štatos. Tiklīdz pienāks mērījumi, šis reitings rādīs pašreizējo sēriju pilsētu pa pilsētai, skaitot dienas kopš pēdējā milimetra."
  },
+ "dry-spell-iran": {
+  "title": "Sausums Irānā — Tiešraides Reitings",
+  "label": "Irāna",
+  "metaTitle": "Sausums Irānā — garākā sērija bez lietus tiešraidē",
+  "metaDesc": "Irānas sausuma reitings tiešraidē: kur visilgāk nav lijis, no centrālajiem tuksnešiem līdz Urmijas ieplakai, atjaunināts katru stundu.",
+  "leadCity": "Garākā sausuma sērija Irānā ir pilsētā {city} — {value} dienas kopš pēdējā īstā lietus. Valsts vidu aizpilda divi tuksneši — Dašt-e Kavīra un Dašt-e Lūta — un tiem apkārt lietus nāk īsā ziemas logā vai nenāk nemaz. {count} pilsētas pēc dienām bez lietus.",
+  "leadEmpty": "Urmijas ezers savulaik bija lielākais Tuvajos Austrumos un divās desmitgadēs zaudēja lielāko daļu savas platības. Tiklīdz pienāks mērījumi, šis reitings rādīs notiekošo sēriju pilsētu pa pilsētai, skaitot dienas kopš pēdējā milimetra."
+ },
  "dry-spell-mexico": {
   "title": "Sausums Meksikā — Tiešraides Reitings",
   "label": "Meksika",
@@ -334,6 +366,14 @@
   "metaDesc": "Meksikas sausuma reitings tiešraidē: kur visilgāk nav lijis, no Čiuauas tuksneša līdz centrālajam augstienei, atjaunināts katru stundu.",
   "leadCity": "Garākā sausuma sērija Meksikā ir pilsētā {city} — {value} dienas kopš pēdējā īstā lietus. Uz ziemeļiem no Vēža tropika valsts ir tuksnesis, un sausā sezona tur velkas no novembra līdz pat jūnijam — jautājums nav, vai būs sauss, bet cik dziļi vasarā aizstiepsies gaidīšana. {count} pilsētas pēc dienām bez lietus.",
   "leadEmpty": "Divas trešdaļas Meksikas ir sausas vai pussausas, un ūdenskrātuves, kas baro Monterreju un Bahio, piepilda tikai dažus mēnešus gara lietus sezona. Tiklīdz pienāks mērījumi, šis reitings skaitīs dienas kopš pēdējā milimetra katrā pilsētā."
+ },
+ "dry-spell-pakistan": {
+  "title": "Sausums Pakistānā — Tiešraides Reitings",
+  "label": "Pakistāna",
+  "metaTitle": "Sausums Pakistānā — garākā sērija bez lietus tiešraidē",
+  "metaDesc": "Pakistānas sausuma reitings tiešraidē: kur visilgāk nav lijis, no Tāras tuksneša līdz Beludžistānas plakankalnei, atjaunināts katru stundu.",
+  "leadCity": "Garākā sausuma sērija Pakistānā ir pilsētā {city} — {value} dienas kopš pēdējā īstā lietus. Lielākā daļa valsts ir sausa: viena pati Beludžistāna aizņem gandrīz pusi Pakistānas platības un gadā saņem mazāk lietus, nekā viena vienīga musona pēcpusdiena izgāž pār Lahoru. {count} pilsētas pēc dienām bez lietus.",
+  "leadEmpty": "Pakistāna saimnieko ar kūstošo ūdeni, nevis ar nokrišņiem: Inda un tās pietekas nes Karakoruma sniega segu lejup uz laukiem, kas citādi būtu tuksnesis. Šis reitings skaita dienas kopš pēdējā milimetra, pilsētu pa pilsētai."
  },
  "dry-spell-spain": {
   "title": "Sausuma periods Spānijā — reitings tiešraidē",
@@ -358,6 +398,14 @@
   "metaDesc": "Tiešsaistes tuksneša putekļu reitings Ķīnai: kur gaiss nes visvairāk smilšu, kad pavasara vēji paceļ Gobi, no Iekšējās Mongolijas līdz Pekinai, atjaunināts katru stundu.",
   "leadCity": "Visblīvākie putekļi Ķīnā šobrīd stāv virs {city}, pie {value} µg/m³. Pavasaris ir smilšu vētru sezona: aukstā fronte, kas šķērso Gobi un Taklamakanu, paceļ virsmu un nes to uz austrumiem, un Pekina aprīlī ne reizi vien ir pamodusies zem oranžām debesīm. {count} pilsētas pēc tuksneša putekļu koncentrācijas.",
   "leadEmpty": "Šeit tiek kārtotas pašas smiltis, nevis piesārņojums vispār — CAMS tuksneša putekļu lauks, lai pavasara vētra no Gobi parādītos kā tāda, kāda tā ir, nevis izšķīstu AQI. Skaitļi nāks kopā ar modeļa palaidienu."
+ },
+ "dust-storm-iran": {
+  "title": "Putekļu Vētras Irānā — Tiešraides Reitings",
+  "label": "Irāna",
+  "metaTitle": "Putekļu vētras Irānā — kur gaiss ir biezākais tiešraidē",
+  "metaDesc": "Irānas tuksneša putekļu reitings tiešraidē: kur putekļi gaisā šobrīd ir visbiezākie, no Huzestānas līdz Sistānas ieplakai, atjaunināts katru stundu.",
+  "leadCity": "Visbiezākie putekļi Irānā šobrīd stāv pār pilsētu {city} — {value} µg/m³. Huzestānai klājas vissliktāk: putekļi, kas pacelti no Irākas nosusinātajiem purviem, ar rietumu vēju šķērso robežu un uz vairākām dienām aptur Ahvāzu. {count} pilsētas pēc putekļu koncentrācijas.",
+  "leadEmpty": "Sistāna dzīvo zem bād-e sad-o-bist-ruz, 120 dienu vēja, kas pūš cauri vasarai un ceļ gaisā lielā mērā izžuvuša ezera gultni. Tiklīdz būs CAMS dati, šis reitings sakārtos Irānas pilsētas pēc tuksneša putekļu koncentrācijas."
  },
  "dust-storm-sudan": {
   "title": "Habūba putekļi Sudānā — sekošana tiešraidē",
@@ -1303,6 +1351,14 @@
   "leadCity": "Pašlaik Zimbabvē karstākā pilsēta ir {city}, {value} °C. No Zambezi ielejas un dienvidu zemienes līdz Augstzemes plato šis tiešraides reitings uzskaita valsts {count} karstākās pilsētas, atjaunots ik stundu.",
   "leadEmpty": "Kur Zimbabvē pašlaik karstāks — Zambezi zemienē vai Augstzemē? Kad dati pienāks, šis tiešraides reitings sakārtos Harari, Bulavajo, Mutari un citas pilsētas pēc temperatūras."
  },
+ "heavy-rain-argentina": {
+  "title": "Stipras Lietusgāzes Argentīnā — Tiešraides Reitings",
+  "label": "Argentīna",
+  "metaTitle": "Stipras lietusgāzes Argentīnā — lietainākās pilsētas tiešraidē",
+  "metaDesc": "Argentīnas lietus reitings tiešraidē: kur nākamajās divās stundās sagaidāms visvairāk ūdens, no Litorālas un Pampas līdz sausajam Kujo, atjaunināts katru stundu.",
+  "leadCity": "Visstiprāk Argentīnā šobrīd līst pār pilsētu {city} — {value} mm divu stundu laikā. Nokrišņi sarūk no ziemeļaustrumiem uz dienvidrietumiem cauri visai valstij: Misjonesa saņem gandrīz divus metrus gadā, Mendosa tikko piektdaļu no viena. {count} pilsētas, pārkārtotas katru stundu.",
+  "leadEmpty": "Pampa dod lietu daudzumā, nevis biežumā: vasaras negaisu līnija spēj nolikt simt milimetrus pār vienu pilsētiņu un sausu apiet nākamo. Kad pienāks nowcast, reitings sakārtos Buenosairesu, Rosario, Kordovu, Posadasu un citas pēc milimetriem."
+ },
  "heavy-rain-bangladesh": {
   "title": "Spēcīgs lietus Bangladešā — nokrišņu reitings tiešraidē",
   "label": "Bangladeša",
@@ -1470,6 +1526,14 @@
   "metaDesc": "Tiešsaistes nokrišņu reitings Norvēģijai: kur tuvākās divas stundas dos visvairāk lietus, kad Atlantijas mitrums kāpj augšup pa rietumu nogāzēm, atjaunināts katru stundu.",
   "leadCity": "Mitrākā vieta Norvēģijā šajā stundā ir {city}, kur divu stundu laikā gaidāmi {value} mm. Šajā piekrastē mehānisms nemainās nekad: mitrs Atlantijas gaiss atduras pret pirmo kalnu sienu, cita ceļa kā augšup tam nav, bet augšup nozīmē lietu. {count} vietas, pārkārtotas ik stundu.",
   "leadEmpty": "Bergena saņem ap 2250 mm gadā un reiz izturēja 85 dienas pēc kārtas bez nevienas sausas — rietumu nogāzes izspiež katru Atlantijas fronti, kas līdz tām nonāk. Tiklīdz pienāks īstermiņa prognoze, reitings sakārtos Bergenu, Olesunni, Fluru, Stavangeru un pārējās pēc milimetriem."
+ },
+ "heavy-rain-pakistan": {
+  "title": "Stipras Lietusgāzes Pakistānā — Tiešraides Reitings",
+  "label": "Pakistāna",
+  "metaTitle": "Stipras lietusgāzes Pakistānā — lietainākās pilsētas tiešraidē",
+  "metaDesc": "Pakistānas lietus reitings tiešraidē: kur nākamajās divās stundās sagaidāms visvairāk ūdens, no Pendžābas līdzenuma līdz Sindas deltai zem vasaras musona, atjaunināts katru stundu.",
+  "leadCity": "Visstiprāk Pakistānā šobrīd līst pār pilsētu {city} — {value} mm divu stundu laikā. Musons atnāk jūlijā un aiziet septembrī, un tas, kas nokrīt šajās nedēļās, izšķir gadu: 2022. gadā tas nolika zem ūdens trešdaļu valsts. {count} pilsētas, pārkārtotas katru stundu.",
+  "leadEmpty": "Lietus Pakistānā ir nedēļu, nevis mēnešu jautājums: musons nāk no dienvidaustrumiem, lūzt pret Himalaju priekškalniem un Beludžistānu atstāj gandrīz neskartu. Kad pienāks nowcast, reitings sakārtos Karāči, Lahoru, Islamabadu, Pešāvaru un citas pēc milimetriem."
  },
  "heavy-rain-panama": {
   "title": "Spēcīgs lietus Panamā — sekošana tiešraidē",
@@ -1854,6 +1918,14 @@
   "metaDesc": "Sniega reitings ASV tiešraidē: kur pašlaik snieg visvairāk svaiga sniega, no Klinšu kalniem līdz Lielo ezeru sniega joslai, atjaunots ik stundu.",
   "leadCity": "Visvairāk svaiga sniega ASV pašlaik ir {city} ar {value} cm, kas gaidāmi nākamās nedēļas laikā. No Kolorādo Klinšu kalniem līdz Lielo ezeru sniega joslai šis tiešraides reitings uzskaita valsts {count} sniegotākās pilsētas, atjaunots ik stundu.",
   "leadEmpty": "Kur ASV pašlaik snieg visvairāk — Klinšu kalnos vai Lielo ezeru sniega joslā? Kad dati pienāks, šis tiešraides reitings sakārtos Denveru, Bufalo, Sirakūzas, Soltleiksitiju un citas pilsētas pēc svaigā sniega."
+ },
+ "storm-argentina": {
+  "title": "Vētrains Vējš Argentīnā — Tiešraides Reitings",
+  "label": "Argentīna",
+  "metaTitle": "Vētrains vējš Argentīnā — vējainākās pilsētas tiešraidē",
+  "metaDesc": "Argentīnas vēja reitings tiešraidē: kuras pilsētas saņem stiprāko vēju, no Patagonijas stepes līdz Pampas negaisu joslai, atjaunināts katru stundu.",
+  "leadCity": "Stiprākais vējš Argentīnā šobrīd pūš pilsētā {city} — {value} km/h. Valstij ir divu veidu vējš: Patagonijā stiprs vējš ir gandrīz pamatstāvoklis, kamēr Pampa savu niknumu saņem īsās brāzmās — no dažiem augstākajiem negaisa mākoņiem, kādi jebkur uz Zemes mērīti. {count} pilsētas, sakārtotas pēc vēja ātruma.",
+  "leadEmpty": "Pampero ienāk aiz aukstās frontes un spēj vienā stundā nolaist temperatūru par piecpadsmit grādiem; sudestada spiež Rio de la Platu atpakaļ pret Buenosairesu. Tiklīdz būs mērījumi, reitings sakārtos Argentīnas pilsētas pēc vēja ātruma."
  },
  "storm-australia": {
   "title": "Vētras Austrālijā — vējš un lietus tiešraidē",

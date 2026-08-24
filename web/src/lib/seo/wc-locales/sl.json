@@ -159,6 +159,14 @@
   "leadCity": "Prav zdaj je najslabši zrak v ZDA v mestu {city}, kjer znaša ameriški AQI {value}. Naj gre za poletni smog ali za zanašajoči se dim gozdnih požarov, ta živa lestvica prikazuje {count} najbolj onesnaženih mest v državi in se posodablja vsako uro.",
   "leadEmpty": "Kje je v ZDA trenutno zrak najslabši — kalifornijski smog ali dim gozdnih požarov v notranjosti? Ko prispejo meritve, ta živa lestvica razvrsti Los Angeles, Fresno, Phoenix, New York in druga mesta po ameriškem AQI."
  },
+ "cold-snap-argentina": {
+  "title": "Val mraza v Argentini — lestvica v živo",
+  "label": "Argentina",
+  "metaTitle": "Val mraza v Argentini — najhladnejši kraji v živo",
+  "metaDesc": "Lestvica mraza v živo za Argentino: najhladnejši kraji prav zdaj, od Ognjene zemlje in patagonske stepe do andskega altiplana, osvežuje se vsako uro.",
+  "leadCity": "Najhladneje je v Argentini zdaj v mestu {city}, {value} °C. Nobeno celinsko kopno zunaj Čila ne seže tako daleč na jug, mraz pa vstopa sem z dveh strani hkrati — od spodaj z Južnega oceana in od zgoraj z Andov. {count} krajev, razvrščenih po temperaturi.",
+  "leadEmpty": "Ushuaia je običajen odgovor, a jasna zimska noč na patagonski stepi ali na Puni, na štiri tisoč metrih, ga prekaša. Takoj ko bodo meritve, ta lestvica razvrsti argentinske kraje po temperaturi."
+ },
  "cold-snap-belarus": {
   "title": "Ohladitev v Belorusiji — najhladnejša mesta v živo",
   "label": "Belorusija",
@@ -223,6 +231,14 @@
   "leadCity": "Najhladnejši zrak Islandije leži zdaj nad {city} — {value} °C. Islandija sega do 66° severne širine in bi morala biti veliko hladnejša, kot je: Irmingerjev tok drži obalo nerazumno blago, zato pravi mraz prebiva v notranjosti, stran od vode. {count} točk po temperaturi.",
   "leadEmpty": "Januarsko povprečje Reykjavíka je blažje od varšavskega, Varšava pa leži dvanajst stopinj širine južneje — delo oceana. Stran od obale je račun povsem drugačen, in lestvica bo pokazala za koliko takoj, ko pridejo izmerjene vrednosti."
  },
+ "cold-snap-iran": {
+  "title": "Val mraza v Iranu — lestvica v živo",
+  "label": "Iran",
+  "metaTitle": "Val mraza v Iranu — najhladnejši kraji v živo",
+  "metaDesc": "Lestvica mraza v živo za Iran: najhladnejši kraji prav zdaj, od višavja pri Ardabilu in Zagrosa do severovzhodne planote, osvežuje se vsako uro.",
+  "leadCity": "Najhladneje je v Iranu zdaj v mestu {city}, {value} °C. Severozahod je pol mraza te države: Ardabil in pobočja Sabalana ležijo nad 1500 metri in zrak jemljejo naravnost z armenskega višavja. {count} krajev, razvrščenih po temperaturi.",
+  "leadEmpty": "Iran je visoka država, preden je vroča: planota leži v povprečju krepko nad 1000 metri, Zagros in Elburz pa držita sneg v pomlad. Takoj ko bodo meritve, ta lestvica razvrsti iranske kraje po temperaturi."
+ },
  "cold-snap-kazakhstan": {
   "title": "Ohladitev v Kazahstanu — temperature v živo",
   "label": "Kazahstan",
@@ -270,6 +286,14 @@
   "metaDesc": "Živa lestvica mraza za Norveško: najhladnejši kraji od planote Finnmark in notranjih dolin do obale, razvrščeni po temperaturi in posodobljeni vsako uro.",
   "leadCity": "Najhladneje je na Norveškem trenutno v mestu {city}, kjer je {value} °C. Od planote Finnmark in notranjih dolin do milejše obale ta živa lestvica prikazuje {count} najhladnejših krajev v državi in se posodablja vsako uro.",
   "leadEmpty": "Kje je na Norveškem trenutno najhladneje — na planoti Finnmark ali v notranjih dolinah? Ko prispejo meritve, ta živa lestvica razvrsti Karasjok, Røros, Lillehammer, Oslo in druge kraje po temperaturi."
+ },
+ "cold-snap-pakistan": {
+  "title": "Val mraza v Pakistanu — lestvica v živo",
+  "label": "Pakistan",
+  "metaTitle": "Val mraza v Pakistanu — najhladnejši kraji v živo",
+  "metaDesc": "Lestvica mraza v živo za Pakistan: najhladnejši kraji prav zdaj, od dolin Karakoruma in planote Quetta do zimske megle v Pandžabu, osvežuje se vsako uro.",
+  "leadCity": "Najhladneje je v Pakistanu zdaj v mestu {city}, {value} °C. Država, znana bolj po vročini, hrani tudi nekatere najvišje poseljene doline na svetu: Skardu in Gilgit vso zimo stojita globoko pod ničlo, medtem ko Karači tisoč kilometrov južneje slane ni videl nikoli. {count} krajev, razvrščenih po temperaturi.",
+  "leadEmpty": "Zima je v Pakistanu vprašanje nadmorske višine, ne zemljepisne širine. Doline Karakoruma in planota Quetta gredo krepko pod ničlo; v Indski nižini ostane megla in hlad, ki do slane redko seže. Številke sledijo, takoj ko bodo meritve."
  },
  "cold-snap-russia": {
   "title": "Ohladitev v Rusiji — temperature v živo",
@@ -327,6 +351,14 @@
   "leadCity": "Najdaljša suša v Braziliji je v mestu {city} — že {value} dni od zadnjega pravega dežja. Sertão na severovzhodu živi s tem: polsuho zaledje velikosti Francije, kjer dež izostane dovolj pogosto, da je vsa pokrajina urejena okoli te možnosti. {count} mest, razvrščenih po dnevih brez dežja.",
   "leadEmpty": "Suša na severovzhodu med letoma 2012 in 2018 je trajala šest let in izpraznila zadrževalnike v devetih zveznih državah. Takoj ko prispejo meritve, ta lestvica pokaže trenutni niz mesto za mestom in šteje dneve od zadnjega milimetra."
  },
+ "dry-spell-iran": {
+  "title": "Suša v Iranu — lestvica v živo",
+  "label": "Iran",
+  "metaTitle": "Suša v Iranu — najdaljši niz brez dežja v živo",
+  "metaDesc": "Lestvica suše v živo za Iran: kje najdlje ni deževalo, od osrednjih puščav do urmijske kotline, osvežuje se vsako uro.",
+  "leadCity": "Najdaljša suša v Iranu je v mestu {city} — {value} dni od zadnjega pravega dežja. Sredino države zapolnjujeta dve puščavi — Dašt-e Kavir in Dašt-e Lut — okoli njiju pa dež pride v kratkem zimskem oknu ali pa sploh ne. {count} mest, razvrščenih po dnevih brez dežja.",
+  "leadEmpty": "Urmijsko jezero je bilo nekoč največje na Bližnjem vzhodu in je v dveh desetletjih izgubilo večino svoje površine. Takoj ko prispejo meritve, ta lestvica pokaže tekoči niz mesto za mestom in šteje dneve od zadnjega milimetra."
+ },
  "dry-spell-mexico": {
   "title": "Suša v Mehiki — Lestvica v Živo",
   "label": "Mehika",
@@ -334,6 +366,14 @@
   "metaDesc": "Lestvica suše v živo za Mehiko: kje najdlje ni deževalo, od Chihuahuanske puščave do osrednjega višavja, osvežuje se vsako uro.",
   "leadCity": "Najdaljša suša v Mehiki je v mestu {city} — {value} dni od zadnjega pravega dežja. Severno od Rakovega povratnika je država puščava in sušna doba tam teče od novembra vse do junija — vprašanje ni, ali bo suho, ampak kako globoko v poletje seže čakanje. {count} mest, razvrščenih po dnevih brez dežja.",
   "leadEmpty": "Dve tretjini Mehike sta sušni ali polsušni, zadrževalnike, ki napajajo Monterrey in Bajío, pa polni deževna doba, dolga le nekaj mesecev. Takoj ko prispejo meritve, ta lestvica šteje dneve od zadnjega milimetra, mesto za mestom."
+ },
+ "dry-spell-pakistan": {
+  "title": "Suša v Pakistanu — lestvica v živo",
+  "label": "Pakistan",
+  "metaTitle": "Suša v Pakistanu — najdaljši niz brez dežja v živo",
+  "metaDesc": "Lestvica suše v živo za Pakistan: kje najdlje ni deževalo, od puščave Thar do beludžistanske planote, osvežuje se vsako uro.",
+  "leadCity": "Najdaljša suša v Pakistanu je v mestu {city} — {value} dni od zadnjega pravega dežja. Večji del države je suh: sam Beludžistan zavzema skoraj polovico površine Pakistana in v letu dni dobi manj dežja, kot ga eno samo monsunsko popoldne izlije na Lahore. {count} mest, razvrščenih po dnevih brez dežja.",
+  "leadEmpty": "Pakistan gospodari s talno vodo, ne s padavinami: Ind in njegovi pritoki nosijo snežno odejo Karakoruma navzdol na polja, ki bi bila sicer puščava. Ta lestvica šteje dneve od zadnjega milimetra, mesto za mestom."
  },
  "dry-spell-spain": {
   "title": "Sušno obdobje v Španiji — lestvica v živo",
@@ -358,6 +398,14 @@
   "metaDesc": "Lestvica puščavskega prahu v živo za Kitajsko: kje zrak nosi največ peska, ko spomladanski vetrovi dvigajo Gobi, od Notranje Mongolije do Pekinga, osveženo vsako uro.",
   "leadCity": "Najgostejši prah na Kitajskem visi zdaj nad {city}, pri {value} µg/m³. Pomlad je sezona peščenih viharjev: hladna fronta čez Gobi in Taklamakan dvigne površje in ga odnese na vzhod, Peking pa se je aprila že večkrat zbudil pod oranžnim nebom. {count} mest po koncentraciji puščavskega prahu.",
   "leadEmpty": "Tu se razvršča pesek sam, ne onesnaženje na splošno — polje puščavskega prahu CAMS, da se spomladanski vihar z Gobija pokaže kot to, kar je, namesto da se raztopi v AQI. Številke pridejo skupaj z zagonom modela."
+ },
+ "dust-storm-iran": {
+  "title": "Prašni viharji v Iranu — lestvica v živo",
+  "label": "Iran",
+  "metaTitle": "Prašni viharji v Iranu — kje je zrak najgostejši v živo",
+  "metaDesc": "Lestvica puščavskega prahu v živo za Iran: kje je prah v zraku prav zdaj najgostejši, od Huzestana do sistanske kotline, osvežuje se vsako uro.",
+  "leadCity": "Najgostejši prah v Iranu stoji zdaj nad mestom {city}, {value} µg/m³. Huzestan jo skupi najhuje: prah, dvignjen z osušenih močvirij Iraka, prečka mejo z zahodnim vetrom in za več dni ustavi Ahvaz. {count} mest, razvrščenih po koncentraciji prahu.",
+  "leadEmpty": "Sistan živi pod bād-e sad-o-bist-ruz, vetrom 120 dni, ki piha vse poletje in dviguje dno jezera, ki se je v veliki meri posušilo. Takoj ko bodo podatki CAMS, ta lestvica razvrsti iranska mesta po koncentraciji puščavskega prahu."
  },
  "dust-storm-sudan": {
   "title": "Prah habubov v Sudanu — sledilnik v živo",
@@ -1303,6 +1351,14 @@
   "leadCity": "Najbolj vroče je v Zimbabveju trenutno v mestu {city}, kjer je {value} °C. Od doline Zambezija in južnega nižavja do planote Highveld ta živa lestvica prikazuje {count} najbolj vročih mest v državi in se posodablja vsako uro.",
   "leadEmpty": "Kje je v Zimbabveju trenutno najbolj vroče — v nižavju Zambezija ali na planoti Highveld? Ko prispejo meritve, ta živa lestvica razvrsti Harare, Bulawayo, Mutare in druga mesta po temperaturi."
  },
+ "heavy-rain-argentina": {
+  "title": "Močan dež v Argentini — lestvica v živo",
+  "label": "Argentina",
+  "metaTitle": "Močan dež v Argentini — najbolj deževna mesta v živo",
+  "metaDesc": "Lestvica dežja v živo za Argentino: kje naslednji dve uri prineseta največ vode, od Litorala in Pampe do suhega Cuya, osvežuje se vsako uro.",
+  "leadCity": "Najmočnejši dež v Argentini pada zdaj nad mestom {city}, z {value} mm v naslednjih dveh urah. Padavine upadajo od severovzhoda proti jugozahodu čez vso državo: Misiones dobi skoraj dva metra na leto, Mendoza komaj petino metra. {count} mest, prerazvrščeno vsako uro.",
+  "leadEmpty": "Pampa daje dež v količini prej kot v pogostosti: poletna nevihtna črta zna izliti sto milimetrov na en kraj in suha mimo naslednjega. Ko prispe nowcast, lestvica razvrsti Buenos Aires, Rosario, Córdobo, Posadas in druge po milimetrih."
+ },
  "heavy-rain-bangladesh": {
   "title": "Močan dež v Bangladešu — lestvica padavin v živo",
   "label": "Bangladeš",
@@ -1470,6 +1526,14 @@
   "metaDesc": "Lestvica padavin v živo za Norveško: kje bosta naslednji dve uri dali največ dežja, ko se atlantska vlaga vzpenja po zahodnih pobočjih, osveženo vsako uro.",
   "leadCity": "Najbolj moker kraj na Norveškem je to uro {city}, kjer se v dveh urah pričakuje {value} mm. Na tisti obali se mehanizem nikoli ne spremeni: vlažen atlantski zrak zadene ob prvo gorsko steno, druge poti kot navzgor nima, navzgor pa pomeni dež. {count} krajev, prerazvrščenih vsako uro.",
   "leadEmpty": "Bergen dobi okoli 2250 mm na leto in je nekoč zdržal 85 dni zapored brez enega samega suhega — zahodna pobočja ožmejo vsako atlantsko fronto, ki jih doseže. Takoj ko pride kratkoročna napoved, bo lestvica razvrstila Bergen, Ålesund, Florø, Stavanger in druge po milimetrih."
+ },
+ "heavy-rain-pakistan": {
+  "title": "Močan dež v Pakistanu — lestvica v živo",
+  "label": "Pakistan",
+  "metaTitle": "Močan dež v Pakistanu — najbolj deževna mesta v živo",
+  "metaDesc": "Lestvica dežja v živo za Pakistan: kje naslednji dve uri prineseta največ vode, od pandžabske nižine do delte Sindha pod poletnim monsunom, osvežuje se vsako uro.",
+  "leadCity": "Najmočnejši dež v Pakistanu pada zdaj nad mestom {city}, z {value} mm v naslednjih dveh urah. Monsun pride sem julija in odide septembra, in kar pade v teh tednih, odloči leto: leta 2022 je pod vodo postavil tretjino države. {count} mest, prerazvrščeno vsako uro.",
+  "leadEmpty": "Dež je v Pakistanu stvar tednov, ne mesecev: monsun pride z jugovzhoda, se zlomi ob vznožju Himalaje in Beludžistan pusti skoraj nedotaknjen. Ko prispe nowcast, lestvica razvrsti Karači, Lahore, Islamabad, Pešavar in druge po milimetrih."
  },
  "heavy-rain-panama": {
   "title": "Močan dež v Panami — sledilnik v živo",
@@ -1854,6 +1918,14 @@
   "metaDesc": "Lestvica snega za ZDA v živo: kje trenutno pada največ svežega snega, od Skalnega gorovja do snežnega pasu Velikih jezer, posodobljeno vsako uro.",
   "leadCity": "Največ svežega snega je v ZDA ta hip v kraju {city}, s pričakovanimi {value} cm v prihodnjem tednu. Od koloradskega Skalnega gorovja do snežnega pasu Velikih jezer ta lestvica v živo našteje {count} najbolj zasneženih mest v državi in se posodablja vsako uro.",
   "leadEmpty": "Kje v ZDA zdaj pada največ snega — v Skalnem gorovju ali v snežnem pasu Velikih jezer? Ko prispejo meritve, ta lestvica v živo razvrsti Denver, Buffalo, Syracuse, Salt Lake City in druga mesta po svežem snegu."
+ },
+ "storm-argentina": {
+  "title": "Viharni veter v Argentini — lestvica v živo",
+  "label": "Argentina",
+  "metaTitle": "Viharni veter v Argentini — najbolj vetrovna mesta v živo",
+  "metaDesc": "Lestvica vetra v živo za Argentino: katera mesta dobivajo najmočnejši veter, od patagonske stepe do neviht v pasu Pampe, osvežuje se vsako uro.",
+  "leadCity": "Najmočneje v Argentini zdaj piha v mestu {city}, {value} km/h. Država ima dve vrsti vetra: v Patagoniji je močan veter skoraj osnovno stanje, medtem ko Pampa svojo silovitost dobi v kratkih sunkih — iz nekaterih najvišjih neviht, izmerjenih kjer koli na Zemlji. {count} mest, razvrščenih po hitrosti vetra.",
+  "leadEmpty": "Pampero pride za hladno fronto in zna v eni uri spustiti temperaturo za petnajst stopinj; sudestada potiska Río de la Plata nazaj proti Buenos Airesu. Takoj ko bodo meritve, lestvica razvrsti argentinska mesta po hitrosti vetra."
  },
  "storm-australia": {
   "title": "Nevihte v Avstraliji — veter in dež v živo",

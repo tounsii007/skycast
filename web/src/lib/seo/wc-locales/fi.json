@@ -159,6 +159,14 @@
   "leadCity": "Juuri nyt Yhdysvaltain saastunein kaupunki on {city}, jonka yhdysvaltain AQI on {value}. Oli kyse kesän savusumusta tai ajelehtivasta maastopalojen savusta, tämä reaaliaikainen lista kokoaa maan {count} saastuneinta kaupunkia ja päivittyy tunneittain.",
   "leadEmpty": "Missä Yhdysvalloissa on nyt huonoin ilma – Kalifornian savusumu vai sisämaan maastopalojen savu? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Los Angelesin, Fresnon, Phoenixin, New Yorkin ja muut yhdysvaltain AQI:n mukaan."
  },
+ "cold-snap-argentina": {
+  "title": "Kylmä jakso Argentiinassa — Live-lista",
+  "label": "Argentiina",
+  "metaTitle": "Kylmä jakso Argentiinassa — kylmimmät paikat livenä",
+  "metaDesc": "Argentiinan live-kylmälista: kylmimmät paikat juuri nyt, Tulimaalta ja Patagonian aroilta Andien altiplanolle, päivittyy tunneittain.",
+  "leadCity": "Kylmintä on Argentiinassa nyt paikassa {city}, {value} °C. Mikään mannermaa Chileä lukuun ottamatta ei ulotu näin etelään, ja kylmä tulee tänne kahdelta suunnalta yhtä aikaa — ylös Eteläiseltä jäämereltä ja alas Andeilta. {count} paikkaa lämpötilan mukaan.",
+  "leadEmpty": "Ushuaia on tavallinen vastaus, mutta kirkas talviyö Patagonian arolla tai Punalla neljässä tuhannessa metrissä voittaa sen. Heti kun mittauksia on, tämä lista järjestää Argentiinan paikat lämpötilan mukaan."
+ },
  "cold-snap-belarus": {
   "title": "Pakkasaalto Valko-Venäjällä — kylmimmät kaupungit",
   "label": "Valko-Venäjä",
@@ -223,6 +231,14 @@
   "leadCity": "Islannin kylmin ilma on nyt paikkakunnan {city} yllä, {value} °C. Islanti yltää 66. leveyspiirille ja sen pitäisi olla paljon kylmempi kuin se on: Irmingerin virta pitää rannikon järjettömän leutona, joten oikea kylmyys asuu sisämaassa, kaukana vedestä. {count} paikkaa lämpötilan mukaan.",
   "leadEmpty": "Reykjavíkin tammikuun keskiarvo on leudompi kuin Varsovan, kaupungin kaksitoista leveysastetta etelämpänä — se on valtameren työtä. Kaukana rannikosta laskelma näyttää aivan toiselta, ja ranking kertoo kuinka paljon heti kun mittaukset saapuvat."
  },
+ "cold-snap-iran": {
+  "title": "Kylmä jakso Iranissa — Live-lista",
+  "label": "Iran",
+  "metaTitle": "Kylmä jakso Iranissa — kylmimmät paikat livenä",
+  "metaDesc": "Iranin live-kylmälista: kylmimmät paikat juuri nyt, Ardabilin ylängöiltä ja Zagrokselta koillisen tasangolle, päivittyy tunneittain.",
+  "leadCity": "Kylmintä on Iranissa nyt paikassa {city}, {value} °C. Luoteisosa on maan kylmänapa: Ardabil ja Sabalanin rinteet ovat yli 1 500 metrissä ja saavat ilmansa suoraan Armenian ylängöltä. {count} paikkaa lämpötilan mukaan.",
+  "leadEmpty": "Iran on korkea maa ennen kuin se on kuuma: ylänkö on keskimäärin reilusti yli 1 000 metrissä, ja Zagros samoin kuin Elburz pitävät lumen kevääseen asti. Heti kun mittauksia on, tämä lista järjestää Iranin paikat lämpötilan mukaan."
+ },
  "cold-snap-kazakhstan": {
   "title": "Pakkasaalto Kazakstanissa – reaaliaikaiset lämpötilat",
   "label": "Kazakstan",
@@ -270,6 +286,14 @@
   "metaDesc": "Norjan reaaliaikainen pakkaslista: kylmimmät paikkakunnat Finnmarkin tunturiylängöltä ja sisämaan laaksoista rannikolle, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
   "leadCity": "Norjan kylmin paikka juuri nyt on {city}, jossa mitataan {value} °C. Finnmarkin ylängöltä ja sisämaan laaksoista leudommalle rannikolle – tämä reaaliaikainen lista kokoaa maan {count} kylmintä paikkakuntaa ja päivittyy tunneittain.",
   "leadEmpty": "Missä Norjassa on nyt kylmintä – Finnmarkin ylängöllä vai sisämaan laaksoissa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Karasjokin, Rørosin, Lillehammerin, Oslon ja muut lämpötilan mukaan."
+ },
+ "cold-snap-pakistan": {
+  "title": "Kylmä jakso Pakistanissa — Live-lista",
+  "label": "Pakistan",
+  "metaTitle": "Kylmä jakso Pakistanissa — kylmimmät paikat livenä",
+  "metaDesc": "Pakistanin live-kylmälista: kylmimmät paikat juuri nyt, Karakorumin laaksoista ja Quettan ylängöltä Punjabin talvisumuun, päivittyy tunneittain.",
+  "leadCity": "Kylmintä on Pakistanissa nyt paikassa {city}, {value} °C. Maa, joka tunnetaan ennemmin helteestään, pitää myös joitakin maailman korkeimmalla asutuista laaksoista: Skardu ja Gilgit ovat koko talven reilusti pakkasella, kun taas Karachi tuhat kilometriä etelämpänä ei ole nähnyt hallaa kertaakaan. {count} paikkaa lämpötilan mukaan.",
+  "leadEmpty": "Talvi on Pakistanissa korkeuden, ei leveysasteen kysymys. Karakorumin laaksot ja Quettan ylänkö menevät reilusti pakkasen puolelle; Indusin tasangolla jäädään sumuun ja viileyteen, joka harvoin yltää hallaan. Luvut tulevat heti, kun mittauksia saadaan."
  },
  "cold-snap-russia": {
   "title": "Pakkasaalto Venäjällä – reaaliaikaiset lämpötilat",
@@ -327,6 +351,14 @@
   "leadCity": "Brasilian pisin poutajakso on paikassa {city} — jo {value} vuorokautta viime kunnon sateesta. Koillisen sertão elää tämän kanssa: Ranskan kokoinen puolikuiva sisämaa, jossa sateet pettävät niin usein, että koko seutu on rakennettu tuon mahdollisuuden varaan. {count} kaupunkia sateettomien päivien mukaan.",
   "leadEmpty": "Koillis-Brasilian kuivuus vuosina 2012–2018 kesti kuusi vuotta ja tyhjensi tekoaltaat yhdeksässä osavaltiossa. Heti kun mittaukset saapuvat, tämä lista näyttää nykyisen putken kaupunki kerrallaan ja laskee päivät viime millimetristä."
  },
+ "dry-spell-iran": {
+  "title": "Poutajakso Iranissa — Live-lista",
+  "label": "Iran",
+  "metaTitle": "Poutajakso Iranissa — pisin sateeton putki livenä",
+  "metaDesc": "Iranin live-poutalista: missä on ollut pisimpään sateetta, keskiosan aavikoilta Urmian altaaseen, päivittyy tunneittain.",
+  "leadCity": "Iranin pisin poutajakso on paikassa {city} — {value} vuorokautta viime kunnon sateesta. Maan keskustan täyttää kaksi aavikkoa — Dasht-e Kavir ja Dasht-e Lut — ja niiden ympärillä sade tulee lyhyessä talvi-ikkunassa tai ei lainkaan. {count} kaupunkia sateettomien päivien mukaan.",
+  "leadEmpty": "Urmiajärvi oli aikoinaan Lähi-idän suurin järvi ja menetti kahdessa vuosikymmenessä suurimman osan pinta-alastaan. Heti kun mittauksia saapuu, tämä lista näyttää käynnissä olevan putken kaupunki kerrallaan ja laskee päivät viime millimetristä."
+ },
  "dry-spell-mexico": {
   "title": "Poutajakso Meksikossa — Live-lista",
   "label": "Meksiko",
@@ -334,6 +366,14 @@
   "metaDesc": "Meksikon live-poutalista: missä on ollut pisimpään sateetta, Chihuahuan aavikolta keskiylängölle, päivittyy tunneittain.",
   "leadCity": "Meksikon pisin poutajakso on paikassa {city} — {value} vuorokautta viime kunnon sateesta. Kravun kääntöpiirin pohjoispuolella maa on aavikkoa, ja kuiva kausi kestää siellä marraskuusta aina kesäkuulle — kysymys ei ole tuleeko kuivaa, vaan kuinka pitkälle kesään odotus venyy. {count} kaupunkia sateettomien päivien mukaan.",
   "leadEmpty": "Kaksi kolmasosaa Meksikosta on kuivaa tai puolikuivaa, ja Monterreytä ja Bajíota syöttävät altaat täyttää vain muutaman kuukauden mittainen sadekausi. Heti kun mittaukset saapuvat, tämä lista laskee päivät viime millimetristä kaupungeittain."
+ },
+ "dry-spell-pakistan": {
+  "title": "Poutajakso Pakistanissa — Live-lista",
+  "label": "Pakistan",
+  "metaTitle": "Poutajakso Pakistanissa — pisin sateeton putki livenä",
+  "metaDesc": "Pakistanin live-poutalista: missä on ollut pisimpään sateetta, Tharin aavikolta Belutšistanin ylängölle, päivittyy tunneittain.",
+  "leadCity": "Pakistanin pisin poutajakso on paikassa {city} — {value} vuorokautta viime kunnon sateesta. Suurin osa maasta on kuivaa: yksin Belutšistan on lähes puolet Pakistanin pinta-alasta ja saa vuodessa vähemmän sadetta kuin yksi monsuuni-iltapäivä kaataa Lahoren ylle. {count} kaupunkia sateettomien päivien mukaan.",
+  "leadEmpty": "Pakistan viljelee sulamisvedellä, ei sateella: Indus ja sen sivujoet tuovat Karakorumin lumipeitteen alas pelloille, jotka olisivat muuten aavikkoa. Tämä lista laskee päivät viime millimetristä kaupungeittain."
  },
  "dry-spell-spain": {
   "title": "Kuivuusjakso Espanjassa — reaaliaikainen listaus",
@@ -358,6 +398,14 @@
   "metaDesc": "Aavikkopölyn liveranking Kiinalle: missä ilma kantaa eniten hiekkaa, kun kevättuulet nostavat Gobin, Sisä-Mongoliasta Pekingiin, päivittyy tunneittain.",
   "leadCity": "Sakein pöly Kiinassa leijuu nyt paikkakunnan {city} yllä, arvolla {value} µg/m³. Kevät on hiekkamyrskykausi: Gobin ja Taklamakanin yli kulkeva kylmä rintama nostaa pinnan ja vie sen itään, ja Peking on herännyt huhtikuussa useammin kuin kerran oranssin taivaan alla. {count} kaupunkia aavikkopölypitoisuuden mukaan.",
   "leadEmpty": "Tässä järjestetään hiekka itse, ei saastuminen yleisesti — CAMSin aavikkopölykenttä, jotta Gobilta tuleva kevätmyrsky näyttäytyy sinä mitä se on eikä sula AQI:hin. Luvut tulevat mallin ajon mukana."
+ },
+ "dust-storm-iran": {
+  "title": "Pölymyrskyt Iranissa — Live-lista",
+  "label": "Iran",
+  "metaTitle": "Pölymyrskyt Iranissa — missä ilma on sakeinta livenä",
+  "metaDesc": "Iranin live-aavikkopölylista: missä ilman pöly on juuri nyt sakeinta, Khuzestanista Sistanin altaaseen, päivittyy tunneittain.",
+  "leadCity": "Sakeinta pöly on Iranissa nyt paikan {city} yllä, {value} µg/m³. Khuzestan saa pahimman osansa: Irakin kuivatuilta soilta noussut pöly ylittää rajan lännenpuoleisella tuulella ja pysäyttää Ahvazin päiväkausiksi. {count} kaupunkia pölypitoisuuden mukaan.",
+  "leadEmpty": "Sistan elää bād-e sad-o-bist-ruzin, 120 päivän tuulen alla, joka puhaltaa läpi kesän ja nostaa ilmaan pohjan järvestä, joka on suurelta osin kuivunut. Heti kun CAMS-arvoja on, tämä lista järjestää Iranin kaupungit aavikkopölyn pitoisuuden mukaan."
  },
  "dust-storm-sudan": {
   "title": "Haboob-pöly Sudanissa — reaaliaikainen seuranta",
@@ -1303,6 +1351,14 @@
   "leadCity": "Zimbabwen kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Zambesin laaksosta ja eteläisiltä alangoilta ylös Highveldin tasangolle – tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
   "leadEmpty": "Missä Zimbabwessa on nyt kuuminta – Zambesin alangoilla vai ylätasangolla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Hararen, Bulawayon, Mutaren ja muut lämpötilan mukaan."
  },
+ "heavy-rain-argentina": {
+  "title": "Rankkasateet Argentiinassa — Live-lista",
+  "label": "Argentiina",
+  "metaTitle": "Rankkasateet Argentiinassa — sateisimmat kaupungit livenä",
+  "metaDesc": "Argentiinan live-sadelista: missä seuraavat kaksi tuntia tuovat eniten vettä, Litoralista ja Pampalta kuivaan Cuyoon, päivittyy tunneittain.",
+  "leadCity": "Rankimmin sataa Argentiinassa nyt paikassa {city} — {value} mm kahden tunnin sisällä. Sademäärä vähenee koillisesta lounaaseen halki maan: Misiones saa lähes kaksi metriä vuodessa, Mendoza tuskin viidenneksen metristä. {count} kaupunkia, järjestys päivittyy tunneittain.",
+  "leadEmpty": "Pampa tuottaa sadetta määrällä eikä tiheydellä: kesäinen ukkoslinja voi kaataa sata millimetriä yhteen kaupunkiin ja ohittaa seuraavan kuivin jaloin. Kun nowcast saapuu, lista järjestää Buenos Airesin, Rosarion, Córdoban, Posadasin ja muut millimetrien mukaan."
+ },
  "heavy-rain-bangladesh": {
   "title": "Rankkasateet Bangladeshissa – reaaliaikainen sadelista",
   "label": "Bangladesh",
@@ -1470,6 +1526,14 @@
   "metaDesc": "Sateen liveranking Norjalle: missä lähimmät kaksi tuntia tuovat eniten vettä, kun atlanttinen kosteus nousee länsirinteitä ylös, päivittyy tunneittain.",
   "leadCity": "Norjan märin paikka tällä tunnilla on {city}, jossa kahden tunnin sisällä odotetaan {value} mm. Tuolla rannikolla mekanismi ei muutu koskaan: kostea atlanttinen ilma törmää ensimmäiseen vuorenseinämään, muuta reittiä kuin ylös ei ole, ja ylös tarkoittaa sadetta. {count} paikkakuntaa, järjestys uusitaan tunneittain.",
   "leadEmpty": "Bergeniin tulee noin 2 250 mm vuodessa, ja kerran siellä oli 85 päivää putkeen ilman yhtäkään poutaista — länsirinteet vääntävät kuiviin jokaisen atlanttisen rintaman, joka niille asti pääsee. Heti kun lyhyen aikavälin ennuste saapuu, ranking järjestää Bergenin, Ålesundin, Florøn, Stavangerin ja muut millimetrien mukaan."
+ },
+ "heavy-rain-pakistan": {
+  "title": "Rankkasateet Pakistanissa — Live-lista",
+  "label": "Pakistan",
+  "metaTitle": "Rankkasateet Pakistanissa — sateisimmat kaupungit livenä",
+  "metaDesc": "Pakistanin live-sadelista: missä seuraavat kaksi tuntia tuovat eniten vettä, Punjabin tasangolta Sindhin suistoon kesämonsuunin alla, päivittyy tunneittain.",
+  "leadCity": "Rankimmin sataa Pakistanissa juuri nyt paikassa {city} — {value} mm kahden tunnin sisällä. Monsuuni saapuu heinäkuussa ja lähtee syyskuussa, ja se mitä noiden viikkojen aikana tulee, ratkaisee vuoden: vuonna 2022 se pani kolmanneksen maasta veden alle. {count} kaupunkia, järjestys päivittyy tunneittain.",
+  "leadEmpty": "Sade on Pakistanissa viikkojen, ei kuukausien asia: monsuuni tulee kaakosta, murtuu Himalajan etuvuoriin ja jättää Belutšistanin lähes koskematta. Kun nowcast saapuu, lista järjestää Karachin, Lahoren, Islamabadin, Peshawarin ja muut millimetrien mukaan."
  },
  "heavy-rain-panama": {
   "title": "Rankkasateet Panamassa — reaaliaikainen seuranta",
@@ -1854,6 +1918,14 @@
   "metaDesc": "Yhdysvaltain reaaliaikainen lumilistaus: missä tuoretta lunta sataa eniten juuri nyt, Kalliovuorilta Suurten järvien lumivyöhykkeelle, päivittyy tunneittain.",
   "leadCity": "Juuri nyt eniten tuoretta lunta Yhdysvalloissa on kohteessa {city}, {value} cm odotettavissa tulevan viikon aikana. Coloradon Kalliovuorilta Suurten järvien lumivyöhykkeelle tämä reaaliaikainen listaus kokoaa maan {count} lumisinta kaupunkia ja päivittyy tunneittain.",
   "leadEmpty": "Missä Yhdysvalloissa sataa eniten lunta juuri nyt — Kalliovuorilla vai Suurten järvien lumivyöhykkeellä? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Denverin, Buffalon, Syracusen, Salt Lake Cityn ja muut tuoreen lumen mukaan."
+ },
+ "storm-argentina": {
+  "title": "Myrskytuulet Argentiinassa — Live-tuulilista",
+  "label": "Argentiina",
+  "metaTitle": "Myrskytuulet Argentiinassa — tuulisimmat kaupungit livenä",
+  "metaDesc": "Argentiinan live-tuulilista: mitkä kaupungit ottavat kovimman tuulen, Patagonian aroilta Pampan ukkosvyöhykkeelle, päivittyy tunneittain.",
+  "leadCity": "Kovimmin tuulee Argentiinassa nyt paikassa {city}, {value} km/h. Maassa on kahdenlaista tuulta: Patagoniassa kova tuuli on lähes perustila, kun taas Pampa saa rajuutensa lyhyinä puuskina — joistakin korkeimmista ukkospilvistä, joita missään päin maailmaa on mitattu. {count} kaupunkia tuulennopeuden mukaan.",
+  "leadEmpty": "Pampero tulee kylmän rintaman takana ja pystyy pudottamaan lämpötilan viisitoista astetta tunnissa; sudestada työntää Río de la Platan takaisin Buenos Airesia vasten. Heti kun mittauksia on, lista järjestää Argentiinan kaupungit tuulennopeuden mukaan."
  },
  "storm-australia": {
   "title": "Myrskyt Australiassa — tuuli ja sade reaaliajassa",

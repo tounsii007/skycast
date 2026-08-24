@@ -159,6 +159,14 @@
   "leadCity": "Najgorsze powietrze w Stanach Zjednoczonych jest w tej chwili w mieście {city}, gdzie wskaźnik osiąga amerykański AQI {value}. Czy to letni smog, czy niesiony wiatrem dym z pożarów lasów, ten ranking na żywo zestawia {count} najbardziej zanieczyszczonych miast kraju, aktualizowany co godzinę.",
   "leadEmpty": "Gdzie w Stanach Zjednoczonych powietrze jest teraz najgorsze — kalifornijski smog czy dym z pożarów w głębi lądu? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Los Angeles, Fresno, Phoenix, Nowy Jork i inne miasta według amerykańskiego AQI."
  },
+ "cold-snap-argentina": {
+  "title": "Fala chłodu w Argentynie — ranking na żywo",
+  "label": "Argentyna",
+  "metaTitle": "Fala chłodu w Argentynie — najzimniejsze miejsca na żywo",
+  "metaDesc": "Ranking chłodu na żywo dla Argentyny: najzimniejsze miejsca w tej chwili, od Ziemi Ognistej i stepu patagońskiego po andyjskie altiplano, aktualizowany co godzinę.",
+  "leadCity": "Najzimniej w Argentynie jest teraz w mieście {city} — {value} °C. Żaden ląd stały poza Chile nie sięga dalej na południe, a chłód wchodzi tu z dwóch stron naraz — od Oceanu Południowego w górę i z Andów w dół. {count} miejsc uszeregowanych według temperatury.",
+  "leadEmpty": "Ushuaia to zwykła odpowiedź, ale pogodna zimowa noc na stepie patagońskim albo na Punie, na czterech tysiącach metrów, bije ją. Gdy tylko napłyną pomiary, ten ranking uszereguje miejsca Argentyny według temperatury."
+ },
  "cold-snap-belarus": {
   "title": "Atak mrozu na Białorusi — najzimniejsze miasta na żywo",
   "label": "Białoruś",
@@ -223,6 +231,14 @@
   "leadCity": "Najzimniejsze powietrze Islandii leży teraz nad {city} — {value} °C. Islandia sięga 66° szerokości północnej i powinna być o wiele zimniejsza, niż jest: Prąd Irmingera utrzymuje wybrzeże nierozsądnie łagodne, więc prawdziwe zimno mieszka w głębi wyspy, z dala od wody. {count} punktów według temperatury.",
   "leadEmpty": "Styczniowa średnia Reykjavíku jest łagodniejsza niż warszawska, a Warszawa leży dwanaście stopni szerokości dalej na południe — to dzieło oceanu. Z dala od wybrzeża rachunek wygląda zupełnie inaczej, a ranking pokaże o ile, gdy tylko spłyną pomiary."
  },
+ "cold-snap-iran": {
+  "title": "Fala chłodu w Iranie — ranking na żywo",
+  "label": "Iran",
+  "metaTitle": "Fala chłodu w Iranie — najzimniejsze miejsca na żywo",
+  "metaDesc": "Ranking chłodu na żywo dla Iranu: najzimniejsze miejsca w tej chwili, od wyżyn wokół Ardabilu i Zagrosu po płaskowyż północno-wschodni, aktualizowany co godzinę.",
+  "leadCity": "Najzimniej w Iranie jest teraz w mieście {city} — {value} °C. Północny zachód to biegun zimna kraju: Ardabil i stoki Sabalanu leżą powyżej 1500 metrów i biorą powietrze wprost z wyżyn Armenii. {count} miejsc uszeregowanych według temperatury.",
+  "leadEmpty": "Iran jest krajem wysokim, zanim jest gorącym: płaskowyż leży średnio znacznie powyżej 1000 metrów, a Zagros i Elburs trzymają śnieg aż do wiosny. Gdy tylko napłyną pomiary, ten ranking uszereguje miejsca Iranu według temperatury."
+ },
  "cold-snap-kazakhstan": {
   "title": "Atak mrozu w Kazachstanie — temperatury na żywo",
   "label": "Kazachstan",
@@ -270,6 +286,14 @@
   "metaDesc": "Ranking mrozu w Norwegii na żywo: najzimniejsze miejscowości od płaskowyżu Finnmark i dolin śródlądowych po wybrzeże, uszeregowane według temperatury i aktualizowane co godzinę.",
   "leadCity": "Najzimniejszym miejscem w Norwegii jest obecnie {city} z odczytem {value} °C. Od płaskowyżu Finnmark i śródlądowych dolin po łagodniejsze wybrzeże ten ranking na żywo zestawia {count} najzimniejszych miejscowości kraju, aktualizowany co godzinę.",
   "leadEmpty": "Gdzie jest teraz najzimniej w Norwegii — na płaskowyżu Finnmark czy w dolinach śródlądowych? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Karasjok, Røros, Lillehammer, Oslo i inne miejscowości według temperatury."
+ },
+ "cold-snap-pakistan": {
+  "title": "Fala chłodu w Pakistanie — ranking na żywo",
+  "label": "Pakistan",
+  "metaTitle": "Fala chłodu w Pakistanie — najzimniejsze miejsca na żywo",
+  "metaDesc": "Ranking chłodu na żywo dla Pakistanu: najzimniejsze miejsca w tej chwili, od dolin Karakorum i wyżyny Kwety po zimową mgłę w Pendżabie, aktualizowany co godzinę.",
+  "leadCity": "Najzimniej w Pakistanie jest teraz w mieście {city} — {value} °C. Kraj znany raczej z upału mieści zarazem jedne z najwyżej zamieszkanych dolin świata: Skardu i Gilgit stoją całą zimę głęboko poniżej zera, a Karaczi tysiąc kilometrów dalej na południe nie widziało przymrozku nigdy. {count} miejsc uszeregowanych według temperatury.",
+  "leadEmpty": "Zima jest w Pakistanie kwestią wysokości, nie szerokości geograficznej. Doliny Karakorum i wyżyna Kwety schodzą mocno poniżej zera; na równinie Indusu zostaje mgła i chłód, który rzadko sięga mrozu. Liczby pojawią się, gdy tylko napłyną pomiary."
  },
  "cold-snap-russia": {
   "title": "Atak mrozu w Rosji — temperatury na żywo",
@@ -327,6 +351,14 @@
   "leadCity": "Najdłuższa passa bez deszczu w Brazylii trwa w mieście {city} — już {value} dni od ostatniego prawdziwego deszczu. Sertão na północnym wschodzie z tym żyje: półsuchy interior wielkości Francji, gdzie deszcze zawodzą na tyle często, że cały region jest zbudowany wokół tej ewentualności. {count} miast uszeregowanych według dni bez deszczu.",
   "leadEmpty": "Susza na północnym wschodzie w latach 2012–2018 trwała sześć lat i opróżniła zbiorniki w dziewięciu stanach. Gdy tylko napłyną pomiary, ranking pokaże obecną passę miasto po mieście, licząc dni od ostatniego milimetra."
  },
+ "dry-spell-iran": {
+  "title": "Susza w Iranie — ranking na żywo",
+  "label": "Iran",
+  "metaTitle": "Susza w Iranie — najdłuższa passa bez deszczu na żywo",
+  "metaDesc": "Ranking suszy na żywo dla Iranu: gdzie najdłużej nie padało, od pustyń środkowych po kotlinę Urmii, aktualizowany co godzinę.",
+  "leadCity": "Najdłuższa passa bez deszczu w Iranie trwa w mieście {city} — {value} dni od ostatniego prawdziwego deszczu. Środek kraju wypełniają dwie pustynie — Daszt-e Kawir i Daszt-e Lut — a wokół nich deszcz przychodzi w krótkim zimowym oknie albo wcale. {count} miast uszeregowanych według dni bez deszczu.",
+  "leadEmpty": "Jezioro Urmia było niegdyś największym jeziorem Bliskiego Wschodu i w dwie dekady straciło większość powierzchni. Gdy tylko napłyną pomiary, ranking pokaże trwającą passę miasto po mieście, licząc dni od ostatniego milimetra."
+ },
  "dry-spell-mexico": {
   "title": "Susza w Meksyku — Ranking na Żywo",
   "label": "Meksyk",
@@ -334,6 +366,14 @@
   "metaDesc": "Ranking suszy na żywo dla Meksyku: gdzie najdłużej nie padało, od pustyni Chihuahua po wyżyny centralne, aktualizowany co godzinę.",
   "leadCity": "Najdłuższa passa bez deszczu w Meksyku trwa w mieście {city} — {value} dni od ostatniego prawdziwego deszczu. Na północ od zwrotnika Raka kraj jest pustynią, a pora sucha ciągnie się tam od listopada aż po czerwiec — pytanie nie brzmi, czy będzie sucho, lecz jak głęboko w lato sięgnie czekanie. {count} miast uszeregowanych według dni bez deszczu.",
   "leadEmpty": "Dwie trzecie Meksyku to obszary suche lub półsuche, a zbiorniki zasilające Monterrey i Bajío napełnia pora deszczowa trwająca zaledwie kilka miesięcy. Gdy tylko napłyną pomiary, ranking policzy dni od ostatniego milimetra, miasto po mieście."
+ },
+ "dry-spell-pakistan": {
+  "title": "Susza w Pakistanie — ranking na żywo",
+  "label": "Pakistan",
+  "metaTitle": "Susza w Pakistanie — najdłuższa passa bez deszczu na żywo",
+  "metaDesc": "Ranking suszy na żywo dla Pakistanu: gdzie najdłużej nie padało, od pustyni Thar po wyżynę Beludżystanu, aktualizowany co godzinę.",
+  "leadCity": "Najdłuższa passa bez deszczu w Pakistanie trwa w mieście {city} — {value} dni od ostatniego prawdziwego deszczu. Większość kraju jest sucha: sam Beludżystan to niemal połowa powierzchni Pakistanu i dostaje w ciągu roku mniej deszczu, niż jedno monsunowe popołudnie zrzuca na Lahaur. {count} miast uszeregowanych według dni bez deszczu.",
+  "leadEmpty": "Pakistan gospodaruje wodą z topnienia, nie opadem — Indus i jego dopływy znoszą pokrywę śnieżną Karakorum na pola, które inaczej byłyby pustynią. Ten ranking liczy dni od ostatniego milimetra, miasto po mieście."
  },
  "dry-spell-spain": {
   "title": "Susza w Hiszpanii — ranking na żywo",
@@ -358,6 +398,14 @@
   "metaDesc": "Ranking pyłu pustynnego na żywo dla Chin: gdzie powietrze niesie najwięcej piasku, gdy wiosenne wiatry podnoszą Gobi, od Mongolii Wewnętrznej po Pekin, aktualizowany co godzinę.",
   "leadCity": "Najgęstszy pył w Chinach wisi teraz nad {city}, przy {value} µg/m³. Wiosna to sezon burz piaskowych: chłodny front przechodzący nad Gobi i Takla Makan podrywa powierzchnię i niesie ją na wschód, a Pekin nieraz budził się w kwietniu pod pomarańczowym niebem. {count} miast według stężenia pyłu pustynnego.",
   "leadEmpty": "Rankingowany jest tu sam piasek, a nie ogólne zanieczyszczenie — pole pyłu pustynnego CAMS, żeby wiosenna burza znad Gobi pojawiła się jako to, czym jest, zamiast rozpłynąć się w AQI. Liczby pojawią się razem z przebiegiem modelu."
+ },
+ "dust-storm-iran": {
+  "title": "Burze pyłowe w Iranie — ranking na żywo",
+  "label": "Iran",
+  "metaTitle": "Burze pyłowe w Iranie — gdzie powietrze jest najgęstsze, na żywo",
+  "metaDesc": "Ranking pyłu pustynnego na żywo dla Iranu: gdzie pył w powietrzu stoi teraz najgęściej, od Chuzestanu po kotlinę Sistanu, aktualizowany co godzinę.",
+  "leadCity": "Najgęstszy pył w Iranie stoi teraz nad miastem {city} — {value} µg/m³. Chuzestan obrywa najmocniej: pył podniesiony z osuszonych mokradeł Iraku przekracza granicę z wiatrem zachodnim i unieruchamia Ahwaz na całe dni. {count} miast według stężenia pyłu.",
+  "leadEmpty": "Sistan żyje pod bād-e sad-o-bist-ruz, wiatrem 120 dni, który wieje przez całe lato i unosi dno jeziora w większości już wyschniętego. Gdy tylko pojawią się dane CAMS, ten ranking uszereguje irańskie miasta według stężenia pyłu pustynnego."
  },
  "dust-storm-sudan": {
   "title": "Pył haboob w Sudanie — monitoring na żywo",
@@ -1303,6 +1351,14 @@
   "leadCity": "Najgorętszym miejscem w Zimbabwe jest obecnie {city} z temperaturą {value} °C. Od doliny Zambezi i południowego lowveldu po płaskowyż Highveld ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
   "leadEmpty": "Gdzie jest teraz najgoręcej w Zimbabwe — na nizinach Zambezi czy na płaskowyżu Highveld? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Harare, Bulawayo, Mutare i inne miasta według temperatury."
  },
+ "heavy-rain-argentina": {
+  "title": "Ulewy w Argentynie — ranking na żywo",
+  "label": "Argentyna",
+  "metaTitle": "Ulewy w Argentynie — najbardziej deszczowe miasta na żywo",
+  "metaDesc": "Ranking deszczu na żywo dla Argentyny: gdzie najbliższe dwie godziny przyniosą najwięcej wody, od Litoralu i Pampy po suche Cuyo, aktualizowany co godzinę.",
+  "leadCity": "Najsilniejszy deszcz w Argentynie pada teraz nad miastem {city} — {value} mm w ciągu dwóch godzin. Opad maleje z północnego wschodu ku południowemu zachodowi w poprzek kraju: Misiones dostaje blisko dwóch metrów rocznie, Mendoza ledwie piątą część metra. {count} miast, sortowanych co godzinę na nowo.",
+  "leadEmpty": "Pampa daje deszcz ilością, nie częstotliwością — letnia linia burz potrafi zrzucić sto milimetrów na jedno miasteczko i ominąć następne. Gdy nadejdzie nowcast, ranking uszereguje Buenos Aires, Rosario, Córdobę, Posadas i inne według milimetrów."
+ },
  "heavy-rain-bangladesh": {
   "title": "Ulewne deszcze w Bangladeszu — ranking opadów na żywo",
   "label": "Bangladesz",
@@ -1470,6 +1526,14 @@
   "metaDesc": "Ranking opadów na żywo dla Norwegii: gdzie najbliższe dwie godziny przyniosą najwięcej deszczu, gdy atlantycka wilgoć wspina się po zachodnich stokach, aktualizowany co godzinę.",
   "leadCity": "Najbardziej mokrym miejscem Norwegii jest w tej godzinie {city}, z {value} mm spodziewanymi w ciągu dwóch godzin. Na tym wybrzeżu mechanizm nigdy się nie zmienia: wilgotne powietrze atlantyckie uderza w pierwszą ścianę gór, nie ma innej drogi niż w górę, a w górę znaczy deszcz. {count} miejscowości, przestawianych co godzinę.",
   "leadEmpty": "Bergen dostaje około 2250 mm rocznie i miało kiedyś 85 dni z rzędu bez ani jednego suchego — zachodnie stoki wyżymają każdy front atlantycki, który tam dociera. Gdy tylko pojawi się prognoza krótkoterminowa, ranking ustawi Bergen, Ålesund, Florø, Stavanger i resztę według milimetrów."
+ },
+ "heavy-rain-pakistan": {
+  "title": "Ulewy w Pakistanie — ranking na żywo",
+  "label": "Pakistan",
+  "metaTitle": "Ulewy w Pakistanie — najbardziej deszczowe miasta na żywo",
+  "metaDesc": "Ranking deszczu na żywo dla Pakistanu: gdzie najbliższe dwie godziny przyniosą najwięcej wody, od równiny Pendżabu po deltę Sindhu pod letnim monsunem, aktualizowany co godzinę.",
+  "leadCity": "Najsilniejszy deszcz w Pakistanie pada teraz nad miastem {city} — {value} mm w ciągu dwóch godzin. Monsun dociera tu w lipcu i odchodzi we wrześniu, a to, co spadnie w tych tygodniach, rozstrzyga rok — w 2022 zalał jedną trzecią kraju. {count} miast, sortowanych co godzinę na nowo.",
+  "leadEmpty": "Deszcz to w Pakistanie sprawa tygodni, nie miesięcy: monsun nadciąga z południowego wschodu, rozbija się o przedgórze Himalajów i niemal omija Beludżystan. Gdy nadejdzie nowcast, ranking uszereguje Karaczi, Lahaur, Islamabad, Peszawar i inne według milimetrów."
  },
  "heavy-rain-panama": {
   "title": "Ulewne deszcze w Panamie — monitoring na żywo",
@@ -1854,6 +1918,14 @@
   "metaDesc": "Ranking śniegu dla Stanów Zjednoczonych na żywo: gdzie pada teraz najwięcej świeżego śniegu, od Gór Skalistych po pas śnieżny Wielkich Jezior, aktualizacja co godzinę.",
   "leadCity": "Najwięcej świeżego śniegu w USA jest teraz w miejscowości {city} — w nadchodzącym tygodniu spodziewane jest {value} cm. Od Gór Skalistych Kolorado po pas śnieżny Wielkich Jezior ten ranking na żywo wymienia {count} najbardziej ośnieżonych miast kraju, aktualizowany co godzinę.",
   "leadEmpty": "Gdzie w USA pada teraz najwięcej śniegu — w Górach Skalistych czy w pasie śnieżnym Wielkich Jezior? Gdy napłyną odczyty, ten ranking na żywo uszereguje Denver, Buffalo, Syracuse, Salt Lake City i inne według świeżego śniegu."
+ },
+ "storm-argentina": {
+  "title": "Wichury w Argentynie — ranking wiatru na żywo",
+  "label": "Argentyna",
+  "metaTitle": "Wichury w Argentynie — najbardziej wietrzne miasta na żywo",
+  "metaDesc": "Ranking wiatru na żywo dla Argentyny: które miasta dostają najsilniejszy wiatr, od stepu patagońskiego po burzowy pas Pampy, aktualizowany co godzinę.",
+  "leadCity": "Najsilniej wieje w Argentynie teraz w mieście {city} — {value} km/h. Kraj ma dwa rodzaje wiatru: w Patagonii mocny wiew jest niemal stanem podstawowym, a Pampa dostaje swoją gwałtowność w krótkich porywach — z jednych z najwyższych burz, jakie zmierzono gdziekolwiek na Ziemi. {count} miast, uszeregowanych według prędkości wiatru.",
+  "leadEmpty": "Pampero wchodzi za chłodnym frontem i potrafi zbić temperaturę o piętnaście stopni w godzinę; sudestada spiętrza Río de la Plata pod Buenos Aires. Gdy tylko napłyną pomiary, ranking uszereguje argentyńskie miasta według prędkości wiatru."
  },
  "storm-australia": {
   "title": "Sztormy w Australii — wiatr i deszcz na żywo",

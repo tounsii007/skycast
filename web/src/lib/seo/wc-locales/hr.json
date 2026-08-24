@@ -159,6 +159,14 @@
   "leadCity": "Najzagađeniji zrak u SAD-u trenutačno ima {city}, uz američki AQI {value}. Bilo da je riječ o ljetnom smogu ili dimu šumskih požara, ova ljestvica uživo donosi {count} najzagađenijih gradova u zemlji, uz osvježavanje svakog sata.",
   "leadEmpty": "Gdje je zrak u SAD-u trenutačno najgori — kalifornijski smog ili dim šumskih požara u unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo slaže Los Angeles, Fresno, Phoenix, New York i druge prema američkom AQI-ju."
  },
+ "cold-snap-argentina": {
+  "title": "Val hladnoće u Argentini — ljestvica uživo",
+  "label": "Argentina",
+  "metaTitle": "Val hladnoće u Argentini — najhladnija mjesta uživo",
+  "metaDesc": "Ljestvica hladnoće uživo za Argentinu: najhladnija mjesta upravo sada, od Ognjene zemlje i patagonske stepe do andskog altiplana, osvježava se svakog sata.",
+  "leadCity": "Najhladnije je u Argentini sada u gradu {city}, {value} °C. Nijedno kopno izvan Čilea ne seže toliko na jug, a hladnoća ovamo ulazi s dvije strane odjednom — odozdo s Južnog oceana i odozgo s Anda. {count} mjesta poredanih po temperaturi.",
+  "leadEmpty": "Ushuaia je uobičajen odgovor, ali vedra zimska noć na patagonskoj stepi ili na Puni, na četiri tisuće metara, nadmašuje ga. Čim bude mjerenja, ova ljestvica poreda argentinska mjesta po temperaturi."
+ },
  "cold-snap-belarus": {
   "title": "Val hladnoće u Bjelorusiji — najhladniji gradovi uživo",
   "label": "Bjelorusija",
@@ -223,6 +231,14 @@
   "leadCity": "Najhladniji zrak Islanda leži sada nad {city} — {value} °C. Island seže do 66° sjeverne širine i trebao bi biti mnogo hladniji nego što jest: Irmingerova struja drži obalu nerazumno blagom, pa prava hladnoća stanuje u unutrašnjosti, daleko od vode. {count} točaka po temperaturi.",
   "leadEmpty": "Siječanjski prosjek Reykjavíka blaži je od varšavskog, a Varšava leži dvanaest stupnjeva širine južnije — djelo je to oceana. Daleko od obale račun izgleda posve drukčije, a ljestvica će pokazati koliko čim stignu izmjerene vrijednosti."
  },
+ "cold-snap-iran": {
+  "title": "Val hladnoće u Iranu — ljestvica uživo",
+  "label": "Iran",
+  "metaTitle": "Val hladnoće u Iranu — najhladnija mjesta uživo",
+  "metaDesc": "Ljestvica hladnoće uživo za Iran: najhladnija mjesta upravo sada, od visočja kod Ardabila i Zagrosa do sjeveroistočne visoravni, osvježava se svakog sata.",
+  "leadCity": "Najhladnije je u Iranu sada u gradu {city}, {value} °C. Sjeverozapad je pol hladnoće te zemlje: Ardabil i obronci Sabalana leže iznad 1500 metara i zrak uzimaju ravno s armenskog visočja. {count} mjesta poredanih po temperaturi.",
+  "leadEmpty": "Iran je visoka zemlja prije nego što je vruća: visoravan je u prosjeku znatno iznad 1000 metara, a Zagros i Elburz drže snijeg do proljeća. Čim bude mjerenja, ova ljestvica poreda iranska mjesta po temperaturi."
+ },
  "cold-snap-kazakhstan": {
   "title": "Val hladnoće u Kazahstanu — temperature uživo",
   "label": "Kazahstan",
@@ -270,6 +286,14 @@
   "metaDesc": "Ljestvica hladnoće uživo za Norvešku: najhladnija mjesta od visoravni Finnmark i unutrašnjih dolina do obale, poredana po temperaturi i osvježena svakog sata.",
   "leadCity": "Najhladnije mjesto u Norveškoj trenutačno je {city} s {value} °C. Od visoravni Finnmark i unutrašnjih dolina do blaže obale, ova ljestvica uživo prati {count} najhladnijih mjesta u zemlji, uz osvježavanje svakog sata.",
   "leadEmpty": "Gdje je u Norveškoj trenutačno najhladnije — na visoravni Finnmark ili u unutrašnjim dolinama? Čim stignu očitanja, ova ljestvica uživo slaže Karasjok, Røros, Lillehammer, Oslo i druga mjesta prema temperaturi."
+ },
+ "cold-snap-pakistan": {
+  "title": "Val hladnoće u Pakistanu — ljestvica uživo",
+  "label": "Pakistan",
+  "metaTitle": "Val hladnoće u Pakistanu — najhladnija mjesta uživo",
+  "metaDesc": "Ljestvica hladnoće uživo za Pakistan: najhladnija mjesta upravo sada, od dolina Karakoruma i visoravni Quette do zimske magle u Pandžabu, osvježava se svakog sata.",
+  "leadCity": "Najhladnije je u Pakistanu sada u gradu {city}, {value} °C. Zemlja poznatija po vrućini čuva i neke od najviše naseljenih dolina na svijetu: Skardu i Gilgit stoje cijelu zimu duboko ispod nule, dok Karachi tisuću kilometara južnije mraz nije vidio nijednom. {count} mjesta poredanih po temperaturi.",
+  "leadEmpty": "Zima je u Pakistanu pitanje nadmorske visine, ne zemljopisne širine. Doline Karakoruma i visoravan Quette idu čvrsto ispod nule; u Indskoj nizini ostaje magla i hladnoća koja do mraza rijetko dopre. Brojke slijede čim bude mjerenja."
  },
  "cold-snap-russia": {
   "title": "Val hladnoće u Rusiji — temperature uživo",
@@ -327,6 +351,14 @@
   "leadCity": "Najdulja suša u Brazilu je u gradu {city} — već {value} dana od posljednje prave kiše. Sertão na sjeveroistoku živi s tim: polusuho zaleđe veličine Francuske, gdje kiše izostaju dovoljno često da je cijela regija posložena oko te mogućnosti. {count} gradova poredanih po danima bez kiše.",
   "leadEmpty": "Suša na sjeveroistoku od 2012. do 2018. trajala je šest godina i ispraznila akumulacije u devet država. Čim stignu mjerenja, ova ljestvica pokazuje trenutačni niz grad po grad, brojeći dane od posljednjeg milimetra."
  },
+ "dry-spell-iran": {
+  "title": "Suša u Iranu — ljestvica uživo",
+  "label": "Iran",
+  "metaTitle": "Suša u Iranu — najdulji niz bez kiše uživo",
+  "metaDesc": "Ljestvica suše uživo za Iran: gdje najdulje nije pala kiša, od središnjih pustinja do urmijske zavale, osvježava se svakog sata.",
+  "leadCity": "Najdulja suša u Iranu je u gradu {city} — {value} dana od posljednje prave kiše. Sredinu zemlje ispunjavaju dvije pustinje — Dašt-e Kavir i Dašt-e Lut — a oko njih kiša dolazi u kratkom zimskom prozoru ili nikako. {count} gradova poredanih po danima bez kiše.",
+  "leadEmpty": "Urmijsko jezero bilo je nekoć najveće na Bliskom istoku i u dva desetljeća izgubilo je većinu svoje površine. Čim stignu mjerenja, ova ljestvica pokazuje tekući niz grad po grad, brojeći dane od posljednjeg milimetra."
+ },
  "dry-spell-mexico": {
   "title": "Suša u Meksiku — Ljestvica Uživo",
   "label": "Meksiko",
@@ -334,6 +366,14 @@
   "metaDesc": "Ljestvica suše uživo za Meksiko: gdje najdulje nije pala kiša, od pustinje Chihuahua do središnje visoravni, osvježava se svakog sata.",
   "leadCity": "Najdulja suša u Meksiku je u gradu {city} — {value} dana od posljednje prave kiše. Sjeverno od Rakove obratnice zemlja je pustinja, a sušno doba ondje traje od studenoga sve do lipnja — pitanje nije hoće li biti suho, nego koliko duboko u ljeto seže čekanje. {count} gradova poredanih po danima bez kiše.",
   "leadEmpty": "Dvije trećine Meksika su suhe ili polusuhe, a akumulacije koje opskrbljuju Monterrey i Bajío puni kišno doba dugo tek nekoliko mjeseci. Čim stignu mjerenja, ova ljestvica broji dane od posljednjeg milimetra, grad po grad."
+ },
+ "dry-spell-pakistan": {
+  "title": "Suša u Pakistanu — ljestvica uživo",
+  "label": "Pakistan",
+  "metaTitle": "Suša u Pakistanu — najdulji niz bez kiše uživo",
+  "metaDesc": "Ljestvica suše uživo za Pakistan: gdje najdulje nije pala kiša, od pustinje Thar do beludžistanske visoravni, osvježava se svakog sata.",
+  "leadCity": "Najdulja suša u Pakistanu je u gradu {city} — {value} dana od posljednje prave kiše. Veći dio zemlje je sušan: sam Beludžistan zauzima gotovo polovicu površine Pakistana i u godinu dana dobije manje kiše nego što je jedno jedino monsunsko poslijepodne izlije na Lahore. {count} gradova poredanih po danima bez kiše.",
+  "leadEmpty": "Pakistan gospodari otopljenom vodom, ne oborinom: Ind i njegove pritoke nose snježni pokrivač Karakoruma dolje na polja koja bi inače bila pustinja. Ova ljestvica broji dane od posljednjeg milimetra, grad po grad."
  },
  "dry-spell-spain": {
   "title": "Sušno razdoblje u Španjolskoj — ljestvica uživo",
@@ -358,6 +398,14 @@
   "metaDesc": "Ljestvica pustinjske prašine uživo za Kinu: gdje zrak nosi najviše pijeska kad proljetni vjetrovi dižu Gobi, od Unutarnje Mongolije do Pekinga, osvježava se svaki sat.",
   "leadCity": "Najgušća prašina u Kini stoji sada nad {city}, pri {value} µg/m³. Proljeće je sezona pješčanih oluja: hladna fronta preko Gobija i Takla Makana podiže površinu i nosi je na istok, a Peking se u travnju više puta probudio pod narančastim nebom. {count} gradova po koncentraciji pustinjske prašine.",
   "leadEmpty": "Ovdje se rangira sam pijesak, a ne onečišćenje općenito — CAMS-ovo polje pustinjske prašine, da se proljetna oluja s Gobija pojavi kao ono što jest umjesto da se rastopi u AQI-ju. Brojke stižu zajedno s pokretanjem modela."
+ },
+ "dust-storm-iran": {
+  "title": "Prašne oluje u Iranu — ljestvica uživo",
+  "label": "Iran",
+  "metaTitle": "Prašne oluje u Iranu — gdje je zrak najgušći uživo",
+  "metaDesc": "Ljestvica pustinjske prašine uživo za Iran: gdje je prašina u zraku upravo sada najgušća, od Huzestana do sistanske zavale, osvježava se svakog sata.",
+  "leadCity": "Najgušća prašina u Iranu stoji sada nad gradom {city}, {value} µg/m³. Huzestan strada najviše: prašina podignuta s isušenih močvara Iraka prelazi granicu sa zapadnim vjetrom i zaustavlja Ahvaz danima. {count} gradova poredanih po koncentraciji prašine.",
+  "leadEmpty": "Sistan živi pod bād-e sad-o-bist-ruz, vjetrom od 120 dana, koji puše cijelo ljeto i diže dno jezera koje se većim dijelom isušilo. Čim stignu podaci CAMS-a, ova ljestvica poreda iranske gradove po koncentraciji pustinjske prašine."
  },
  "dust-storm-sudan": {
   "title": "Habub i pustinjska prašina u Sudanu — praćenje uživo",
@@ -1303,6 +1351,14 @@
   "leadCity": "Najtoplije mjesto u Zimbabveu trenutačno je {city} s {value} °C. Od doline Zambezija i južnih nizina do visoravni Highvelda, ova ljestvica uživo prati {count} najtoplijih gradova u zemlji, uz osvježavanje svakog sata.",
   "leadEmpty": "Gdje je u Zimbabveu trenutačno najtoplije — u nizinama Zambezija ili na visoravni Highvelda? Čim stignu očitanja, ova ljestvica uživo slaže Harare, Bulawayo, Mutare i druge gradove prema temperaturi."
  },
+ "heavy-rain-argentina": {
+  "title": "Obilna kiša u Argentini — ljestvica uživo",
+  "label": "Argentina",
+  "metaTitle": "Obilna kiša u Argentini — najkišovitiji gradovi uživo",
+  "metaDesc": "Ljestvica kiše uživo za Argentinu: gdje sljedeća dva sata donose najviše vode, od Litorala i Pampe do suhog Cuyoa, osvježava se svakog sata.",
+  "leadCity": "Najjača kiša u Argentini pada sada nad gradom {city}, s {value} mm u sljedeća dva sata. Oborine opadaju od sjeveroistoka prema jugozapadu preko cijele zemlje: Misiones dobiva blizu dva metra godišnje, Mendoza jedva petinu metra. {count} gradova, presloženo svakog sata.",
+  "leadEmpty": "Pampa daje kišu količinom, a ne učestalošću: ljetna olujna linija zna izliti sto milimetara na jedno mjesto i suho proći pokraj sljedećeg. Kada stigne nowcast, ljestvica poreda Buenos Aires, Rosario, Córdobu, Posadas i druge po milimetrima."
+ },
  "heavy-rain-bangladesh": {
   "title": "Obilna kiša u Bangladešu — ljestvica oborina uživo",
   "label": "Bangladeš",
@@ -1470,6 +1526,14 @@
   "metaDesc": "Ljestvica oborina uživo za Norvešku: gdje će sljedeća dva sata dati najviše kiše dok se atlantska vlaga penje zapadnim obroncima, osvježava se svaki sat.",
   "leadCity": "Najmokrije mjesto u Norveškoj ovoga sata je {city}, gdje se u dva sata očekuje {value} mm. Na toj obali mehanizam se nikad ne mijenja: vlažan atlantski zrak udari u prvi planinski zid, drugog puta osim uvis nema, a uvis znači kišu. {count} mjesta, presloženih svakoga sata.",
   "leadEmpty": "Bergen dobiva oko 2250 mm godišnje i jednom je izdržao 85 dana zaredom bez ijednog suhog — zapadni obronci iscijede svaku atlantsku frontu koja dopre do njih. Čim stigne kratkoročna prognoza, ljestvica će poredati Bergen, Ålesund, Florø, Stavanger i ostale po milimetrima."
+ },
+ "heavy-rain-pakistan": {
+  "title": "Obilna kiša u Pakistanu — ljestvica uživo",
+  "label": "Pakistan",
+  "metaTitle": "Obilna kiša u Pakistanu — najkišovitiji gradovi uživo",
+  "metaDesc": "Ljestvica kiše uživo za Pakistan: gdje sljedeća dva sata donose najviše vode, od pandžapske nizine do delte Sindha pod ljetnim monsunom, osvježava se svakog sata.",
+  "leadCity": "Najjača kiša u Pakistanu pada sada nad gradom {city}, s {value} mm u sljedeća dva sata. Monsun stiže u srpnju i odlazi u rujnu, a ono što padne tih tjedana odlučuje godinu: 2022. stavio je pod vodu trećinu zemlje. {count} gradova, presloženo svakog sata.",
+  "leadEmpty": "Kiša je u Pakistanu stvar tjedana, ne mjeseci: monsun dolazi s jugoistoka, lomi se o obronke Himalaje i Beludžistan ostavlja gotovo netaknutim. Kada stigne nowcast, ljestvica poreda Karachi, Lahore, Islamabad, Peshawar i druge po milimetrima."
  },
  "heavy-rain-panama": {
   "title": "Obilna kiša u Panami — praćenje uživo",
@@ -1854,6 +1918,14 @@
   "metaDesc": "Ljestvica snijega uživo za Sjedinjene Američke Države: gdje trenutačno pada najviše svježeg snijega, od Stjenjaka do snježnog pojasa Velikih jezera, osvježeno svakog sata.",
   "leadCity": "Najviše svježeg snijega u SAD-u trenutačno je kod {city}, uz {value} cm očekivanih tijekom idućeg tjedna. Od Stjenjaka u Coloradu do snježnog pojasa Velikih jezera, ova ljestvica uživo donosi {count} najsnježnijih gradova u zemlji i osvježava se svakog sata.",
   "leadEmpty": "Gdje u SAD-u trenutačno pada najviše snijega — u Stjenjaku ili u snježnom pojasu Velikih jezera? Čim stignu očitanja, ova ljestvica uživo poreda Denver, Buffalo, Syracuse, Salt Lake City i druge prema svježem snijegu."
+ },
+ "storm-argentina": {
+  "title": "Olujni vjetar u Argentini — ljestvica uživo",
+  "label": "Argentina",
+  "metaTitle": "Olujni vjetar u Argentini — najvjetrovitiji gradovi uživo",
+  "metaDesc": "Ljestvica vjetra uživo za Argentinu: koji gradovi primaju najjači vjetar, od patagonske stepe do olujnog pojasa Pampe, osvježava se svakog sata.",
+  "leadCity": "Najjače u Argentini sada puše u gradu {city}, {value} km/h. Zemlja ima dvije vrste vjetra: u Patagoniji je jako puhanje gotovo osnovno stanje, dok Pampa svoju žestinu dobiva u kratkim udarima — iz nekih od najviših grmljavinskih oblaka izmjerenih bilo gdje na Zemlji. {count} gradova poredanih po brzini vjetra.",
+  "leadEmpty": "Pampero ulazi iza hladne fronte i može spustiti temperaturu petnaest stupnjeva u jedan sat; sudestada gura Río de la Platu natrag prema Buenos Airesu. Čim bude mjerenja, ljestvica poreda argentinske gradove po brzini vjetra."
  },
  "storm-australia": {
   "title": "Oluje u Australiji — vjetar i kiša uživo",

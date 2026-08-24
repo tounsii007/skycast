@@ -159,6 +159,14 @@
   "leadCity": "Jelenleg az USA-ban {city} levegője a legszennyezettebb, ahol az amerikai AQI {value}. Legyen szó nyári szmogról vagy távolról érkező erdőtűz-füstről, ez az élő ranglista az ország {count} legszennyezettebb levegőjű városát sorolja fel, óránként frissítve.",
   "leadEmpty": "Hol a legrosszabb most a levegő az USA-ban — a kaliforniai szmogban vagy a belső területek erdőtűz-füstjében? Amint megérkeznek az adatok, ez az élő ranglista amerikai AQI szerint rendezi Los Angelest, Fresnót, Phoenixet, New Yorkot és a többit."
  },
+ "cold-snap-argentina": {
+  "title": "Hideghullám Argentínában — élő rangsor",
+  "label": "Argentína",
+  "metaTitle": "Hideghullám Argentínában — a leghidegebb helyek élőben",
+  "metaDesc": "Élő hidegrangsor Argentínára: a leghidegebb helyek épp most, a Tűzföldtől és a patagóniai sztyeppétől az andoki altiplanóig, óránként frissül.",
+  "leadCity": "Argentínában most {city} a leghidegebb, {value} °C-kal. Chilén kívül egyetlen szárazföld sem ér ilyen messze délre, és a hideg itt két irányból egyszerre jön — felfelé a Déli-óceán felől és lefelé az Andokból. {count} hely hőmérséklet szerint.",
+  "leadEmpty": "Ushuaia a szokásos válasz, de egy derült téli éjszaka a patagóniai sztyeppén vagy a Punán, négyezer méteren, megveri. Amint lesznek mérések, ez a rangsor hőmérséklet szerint rendezi Argentína helyeit."
+ },
  "cold-snap-belarus": {
   "title": "Hidegbetörés Fehéroroszországban — a leghidegebb városok",
   "label": "Fehéroroszország",
@@ -223,6 +231,14 @@
   "leadCity": "Izland leghidegebb levegője most {city} fölött van, {value} °C. Izland eléri a 66. szélességi fokot, és jóval hidegebbnek kellene lennie, mint amilyen: az Irminger-áramlat ésszerűtlenül enyhén tartja a partot, így az igazi hideg a belső területeken lakik, távol a víztől. {count} pont hőmérséklet szerint.",
   "leadEmpty": "Reykjavík januári átlaga enyhébb Varsóénál, pedig Varsó tizenkét szélességi fokkal délebbre fekszik — ez az óceán műve. A parttól távol a számítás egészen másképp fest, és a rangsor megmutatja, mennyivel, amint megérkeznek a mérések."
  },
+ "cold-snap-iran": {
+  "title": "Hideghullám Iránban — élő rangsor",
+  "label": "Irán",
+  "metaTitle": "Hideghullám Iránban — a leghidegebb helyek élőben",
+  "metaDesc": "Élő hidegrangsor Iránra: a leghidegebb helyek épp most, az ardabíli felföldtől és a Zagrosztól az északkeleti fennsíkig, óránként frissül.",
+  "leadCity": "Iránban most {city} a leghidegebb, {value} °C-kal. Az északnyugat az ország hidegpólusa: Ardabíl és a Szabalán lejtői 1500 méter fölött ülnek, és a levegőt egyenesen az örmény felföldről kapják. {count} hely hőmérséklet szerint.",
+  "leadEmpty": "Irán előbb magas ország, mint forró: a fennsík átlagosan jóval 1000 méter fölött van, a Zagrosz és az Elburz pedig tavaszig tartja a havat. Amint lesznek mérések, ez a rangsor hőmérséklet szerint rendezi Irán helyeit."
+ },
  "cold-snap-kazakhstan": {
   "title": "Hidegbetörés Kazahsztánban — élő hőmérsékletek",
   "label": "Kazahsztán",
@@ -270,6 +286,14 @@
   "metaDesc": "Élő hidegranglista Norvégiáról: a leghidegebb települések a Finnmark-fennsíktól és a belső völgyektől a partig, hőmérséklet szerint rendezve, óránként frissítve.",
   "leadCity": "Jelenleg Norvégia leghidegebb helye {city}, ahol {value} °C van. A Finnmark-fennsíktól és a belső völgyektől az enyhébb partvidékig ez az élő ranglista az ország {count} leghidegebb települését sorolja fel, óránként frissítve.",
   "leadEmpty": "Hol a leghidegebb most Norvégiában — a Finnmark-fennsíkon vagy a belső völgyekben? Amint megérkeznek az adatok, ez az élő ranglista hőmérséklet szerint rendezi Karasjokot, Rørost, Lillehammert, Oslót és a többit."
+ },
+ "cold-snap-pakistan": {
+  "title": "Hideghullám Pakisztánban — élő rangsor",
+  "label": "Pakisztán",
+  "metaTitle": "Hideghullám Pakisztánban — a leghidegebb helyek élőben",
+  "metaDesc": "Élő hidegrangsor Pakisztánra: a leghidegebb helyek épp most, a Karakorum völgyeitől és a kvettai fennsíktól a pandzsábi téli ködig, óránként frissül.",
+  "leadCity": "Pakisztánban most {city} a leghidegebb, {value} °C-kal. Egy ország, amelyet inkább a hőségéről ismernek, egyben a Föld legmagasabban lakott völgyei közül is őriz néhányat: Szkardu és Gilgit egész télen jócskán fagypont alatt áll, míg Karacsi ezer kilométerrel délebbre soha nem látott fagyot. {count} hely hőmérséklet szerint.",
+  "leadEmpty": "A tél Pakisztánban a magasság, nem a szélesség kérdése. A Karakorum völgyei és a kvettai fennsík rendesen fagypont alá mennek; az Indus-síkságon marad a köd és egy hűvösség, amely ritkán jut el a fagyig. A számok akkor jönnek, amint lesznek mérések."
  },
  "cold-snap-russia": {
   "title": "Hidegbetörés Oroszországban — élő hőmérsékletek",
@@ -327,6 +351,14 @@
   "leadCity": "Brazília leghosszabb száraz sorozata {city} városban tart, immár {value} napja az utolsó igazi eső óta. Az északkeleti sertão együtt él ezzel: Franciaország méretű félszáraz belső vidék, ahol az esők elég gyakran maradnak el ahhoz, hogy az egész régió erre a lehetőségre épüljön. {count} város az eső nélküli napok szerint.",
   "leadEmpty": "Az északkeleti aszály 2012 és 2018 között hat évig tartott, és kilenc államban ürítette ki a tározókat. Amint megérkeznek a mérések, ez a rangsor városonként mutatja a futó sorozatot, az utolsó milliméter óta eltelt napokat számolva."
  },
+ "dry-spell-iran": {
+  "title": "Szárazság Iránban — élő rangsor",
+  "label": "Irán",
+  "metaTitle": "Szárazság Iránban — a leghosszabb eső nélküli sorozat élőben",
+  "metaDesc": "Élő szárazságrangsor Iránra: hol nem esett a legrégebb óta, a középső sivatagoktól az Urmia-medencéig, óránként frissül.",
+  "leadCity": "Irán leghosszabb száraz sorozata {city} városban tart, {value} napja az utolsó igazi eső óta. Az ország közepét két sivatag tölti ki — a Dast-e Kavír és a Dast-e Lút —, körülöttük pedig az eső egy rövid téli ablakban jön, vagy egyáltalán nem. {count} város az eső nélküli napok szerint.",
+  "leadEmpty": "Az Urmia-tó egykor a Közel-Kelet legnagyobb tava volt, és két évtized alatt elvesztette felületének nagy részét. Amint megérkeznek a mérések, ez a rangsor városonként mutatja a futó sorozatot, az utolsó milliméter óta eltelt napokat számolva."
+ },
  "dry-spell-mexico": {
   "title": "Szárazság Mexikóban — élő rangsor",
   "label": "Mexikó",
@@ -334,6 +366,14 @@
   "metaDesc": "Élő szárazságrangsor Mexikóra: hol nem esett a legrégebb óta, a Chihuahuai-sivatagtól a középső fennsíkig, óránként frissül.",
   "leadCity": "Mexikó leghosszabb száraz sorozata {city} városban tart, {value} napja az utolsó igazi eső óta. A Ráktérítőtől északra az ország sivatag, és ott a száraz évszak novembertől egészen júniusig húzódik — a kérdés nem az, lesz-e szárazság, hanem hogy a nyár melyik pontjáig nyúlik a várakozás. {count} város az eső nélküli napok szerint.",
   "leadEmpty": "Mexikó kétharmada száraz vagy félszáraz, és a Monterreyt és a Bajíót ellátó tározókat mindössze néhány hónapos esős évszak tölti fel. Amint megérkeznek a mérések, ez a rangsor városonként számolja a napokat az utolsó milliméter óta."
+ },
+ "dry-spell-pakistan": {
+  "title": "Szárazság Pakisztánban — élő rangsor",
+  "label": "Pakisztán",
+  "metaTitle": "Szárazság Pakisztánban — a leghosszabb eső nélküli sorozat élőben",
+  "metaDesc": "Élő szárazságrangsor Pakisztánra: hol nem esett a legrégebb óta, a Thar-sivatagtól a beludzsisztáni fennsíkig, óránként frissül.",
+  "leadCity": "Pakisztán leghosszabb száraz sorozata {city} városban tart, {value} napja az utolsó igazi eső óta. Az ország nagy része száraz: egyedül Beludzsisztán az ország területének csaknem fele, és egy év alatt kevesebb esőt kap, mint amennyit egyetlen monszunos délután lezúdít Lahórra. {count} város az eső nélküli napok szerint.",
+  "leadEmpty": "Pakisztán olvadékvízzel gazdálkodik, nem csapadékkal: az Indus és mellékfolyói a Karakorum hótakaróját hordják le olyan földekre, amelyek különben sivatagok lennének. Ez a rangsor városonként számolja a napokat az utolsó milliméter óta."
  },
  "dry-spell-spain": {
   "title": "Szárazság Spanyolországban — élő ranglista",
@@ -358,6 +398,14 @@
   "metaDesc": "Élő sivatagipor-rangsor Kínához: hol hordja a levegő a legtöbb homokot, amikor tavaszi szelek felemelik a Góbit, Belső-Mongóliától Pekingig, óránként frissítve.",
   "leadCity": "Kína legsűrűbb pora most {city} fölött áll, {value} µg/m³ értéken. A tavasz a homokviharok évszaka: a Góbin és a Takla-Makánon átvonuló hidegfront felemeli a felszínt és keletre viszi, Peking pedig áprilisban nem egyszer ébredt narancsszínű ég alatt. {count} város sivatagipor-koncentráció szerint.",
   "leadEmpty": "Itt maga a homok kerül rangsorba, nem az általános szennyezés — a CAMS sivatagipor-mezője, hogy egy Góbiról érkező tavaszi vihar annak látsszon, ami, ahelyett hogy feloldódna az AQI-ban. A számok a modellfuttatással együtt érkeznek."
+ },
+ "dust-storm-iran": {
+  "title": "Porviharok Iránban — élő rangsor",
+  "label": "Irán",
+  "metaTitle": "Porviharok Iránban — hol a legsűrűbb a levegő, élőben",
+  "metaDesc": "Élő sivatagipor-rangsor Iránra: hol a legsűrűbb most a levegőben a por, Huzesztántól a Szisztán-medencéig, óránként frissül.",
+  "leadCity": "Iránban most {city} fölött áll a legsűrűbb por, {value} µg/m³. Huzesztán kapja a legrosszabbat: az Irak lecsapolt mocsarairól felkapott por nyugati széllel lépi át a határt, és napokra megbénítja Ahvázt. {count} város a por koncentrációja szerint.",
+  "leadEmpty": "Szisztán a bād-e szad-o-biszt-ruz, a 120 nap szele alatt él, amely a nyáron át fúj, és egy jórészt kiszáradt tó medrét emeli a levegőbe. Amint lesznek CAMS-adatok, ez a rangsor a sivatagi por koncentrációja szerint rendezi Irán városait."
  },
  "dust-storm-sudan": {
   "title": "Haboob-por Szudánban — élő nyomkövető",
@@ -1303,6 +1351,14 @@
   "leadCity": "Jelenleg Zimbabwe legmelegebb helye {city}, ahol {value} °C van. A Zambézi-völgytől és a déli alföldtől a magasföldig ez az élő ranglista az ország {count} legmelegebb városát sorolja fel, óránként frissítve.",
   "leadEmpty": "Hol a legmelegebb most Zimbabwében — a Zambézi-völgy alföldjén vagy a magasföldön? Amint megérkeznek az adatok, ez az élő ranglista hőmérséklet szerint rendezi Hararét, Bulawayót, Mutarét és a többit."
  },
+ "heavy-rain-argentina": {
+  "title": "Heves eső Argentínában — élő rangsor",
+  "label": "Argentína",
+  "metaTitle": "Heves eső Argentínában — a legcsapadékosabb városok élőben",
+  "metaDesc": "Élő esőrangsor Argentínára: hol hoz a következő két óra a legtöbb vizet, a Litoraltól és a Pampától a száraz Cuyóig, óránként frissül.",
+  "leadCity": "Argentínában most {city} fölött esik a legerősebben, {value} mm várható két órán belül. A csapadék északkeletről délnyugat felé csökken az országon át: Misiones csaknem két métert kap évente, Mendoza alig egyötödét egynek. {count} város, óránként újrarendezve.",
+  "leadEmpty": "A Pampa mennyiségben ad esőt, nem gyakoriságban: egy nyári zivatarvonal száz millimétert tehet le egy városra, és szárazon hagyhatja a következőt. Amint megérkezik a nowcast, a rangsor milliméter szerint rendezi Buenos Airest, Rosariót, Córdobát, Posadast és a többit."
+ },
  "heavy-rain-bangladesh": {
   "title": "Heves esőzés Bangladesben — élő csapadékranglista",
   "label": "Banglades",
@@ -1470,6 +1526,14 @@
   "metaDesc": "Élő csapadékrangsor Norvégiához: hol hoz a következő két óra a legtöbb esőt, amikor az atlanti nedvesség felkúszik a nyugati lejtőkön, óránként frissítve.",
   "leadCity": "Norvégia legcsapadékosabb helye ebben az órában {city}, ahol két órán belül {value} mm várható. Azon a parton a mechanizmus soha nem változik: a nedves atlanti levegő nekiütközik az első hegyfalnak, felfelé kívül nincs más útja, felfelé pedig esőt jelent. {count} település, óránként újrarendezve.",
   "leadEmpty": "Bergen évente nagyjából 2250 mm-t kap, és egyszer 85 napot húzott le sorban egyetlen száraz nap nélkül — a nyugati lejtők kicsavarnak minden atlanti frontot, amely elér hozzájuk. Amint megérkezik a rövid távú előrejelzés, a rangsor milliméter szerint sorolja be Bergent, Ålesundot, Florøt, Stavangert és a többit."
+ },
+ "heavy-rain-pakistan": {
+  "title": "Heves eső Pakisztánban — élő rangsor",
+  "label": "Pakisztán",
+  "metaTitle": "Heves eső Pakisztánban — a legcsapadékosabb városok élőben",
+  "metaDesc": "Élő esőrangsor Pakisztánra: hol hoz a következő két óra a legtöbb vizet, a Pandzsáb-síkságtól a Szindh-deltáig a nyári monszun alatt, óránként frissül.",
+  "leadCity": "Pakisztánban most {city} fölött esik a legerősebben, {value} mm várható két órán belül. A monszun júliusban ér ide és szeptemberben távozik, és ami azokon a heteken lehullik, az dönti el az évet: 2022-ben az ország harmadát víz alá tette. {count} város, óránként újrarendezve.",
+  "leadEmpty": "Pakisztánban az eső hetek, nem hónapok kérdése: a monszun délkeletről érkezik, megtörik a Himalája előhegyein, és Beludzsisztánt szinte érintetlenül hagyja. Amint megérkezik a nowcast, a rangsor milliméter szerint rendezi Karacsit, Lahórt, Iszlámábádot, Pesávart és a többit."
  },
  "heavy-rain-panama": {
   "title": "Heves esőzés Panamában — élő nyomkövető",
@@ -1854,6 +1918,14 @@
   "metaDesc": "Élő hóranglista az Egyesült Államokról: hol esik most a legtöbb friss hó, a Sziklás-hegységtől a Nagy-tavak hóövezetéig, óránként frissítve.",
   "leadCity": "Az Egyesült Államokban jelenleg {city} kapja a legtöbb friss havat, ahol {value} cm várható a következő héten. A coloradói Sziklás-hegységtől a Nagy-tavak hóövezetéig ez az élő ranglista az ország {count} leghavasabb városát sorolja fel, óránként frissítve.",
   "leadEmpty": "Hol esik most a legtöbb hó az Egyesült Államokban — a Sziklás-hegységben vagy a Nagy-tavak hóövezetében? Amint megérkeznek a mérések, ez az élő ranglista friss hó szerint rangsorolja Denvert, Buffalót, Syracuse-t, Salt Lake Cityt és a többit."
+ },
+ "storm-argentina": {
+  "title": "Viharos szél Argentínában — élő szélrangsor",
+  "label": "Argentína",
+  "metaTitle": "Viharos szél Argentínában — a legszelesebb városok élőben",
+  "metaDesc": "Élő szélrangsor Argentínára: mely városok kapják a legerősebb szelet, a patagóniai sztyeppétől a Pampa viharövéig, óránként frissül.",
+  "leadCity": "Argentínában most {city} kapja a legerősebb szelet, {value} km/h-val. Az országnak kétféle szele van: Patagóniában az erős fújás szinte alaphelyzet, míg a Pampa a hevességét rövid lökésekben kapja — a Földön valaha mért legmagasabb zivatarok közül néhányból. {count} város szélsebesség szerint rendezve.",
+  "leadEmpty": "A pampero hidegfront mögött érkezik, és egy óra alatt tizenöt fokot tud ejteni a hőmérsékleten; a sudestada a Río de la Platát Buenos Airesnek tolja vissza. Amint lesznek mérések, a rangsor szélsebesség szerint rendezi Argentína városait."
  },
  "storm-australia": {
   "title": "Viharok Ausztráliában — élő szél és eső",

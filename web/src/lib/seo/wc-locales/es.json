@@ -223,6 +223,14 @@
   "leadCity": "El aire más frío de Islandia está ahora sobre {city}, {value} °C. Islandia llega a los 66° norte y debería ser mucho más fría de lo que es: la corriente de Irminger mantiene la costa irracionalmente templada, así que el frío de verdad vive tierra adentro, lejos del agua. {count} puntos por temperatura.",
   "leadEmpty": "La media de enero de Reikiavik es más suave que la de Varsovia, una ciudad doce grados de latitud más al sur: obra del océano. Lejos de la costa la cuenta cambia por completo, y la clasificación mostrará cuánto en cuanto lleguen las lecturas."
  },
+ "cold-snap-iran": {
+  "title": "Ola de frío en Irán — ranking en directo",
+  "label": "Irán",
+  "metaTitle": "Ola de frío en Irán — los lugares más fríos en directo",
+  "metaDesc": "Ranking de frío en directo de Irán: los lugares más fríos ahora mismo, de las tierras altas de Ardebil y los Zagros a la meseta del noreste, actualizado cada hora.",
+  "leadCity": "El lugar más frío de Irán ahora mismo es {city}, con {value} °C. El noroeste es el polo de frío del país: Ardebil y las laderas del Sabalán se asientan por encima de los 1.500 metros y reciben el aire directamente de las tierras altas de Armenia. {count} lugares ordenados por temperatura.",
+  "leadEmpty": "Irán es un país alto antes que un país caluroso: la meseta ronda de media bastante más de 1.000 metros, y los Zagros y el Elburz retienen la nieve hasta la primavera. En cuanto lleguen las mediciones, este ranking ordenará los lugares de Irán por temperatura."
+ },
  "cold-snap-kazakhstan": {
   "title": "Ola de frío en Kazajistán — Temperaturas en directo",
   "label": "Kazajistán",
@@ -270,6 +278,14 @@
   "metaDesc": "Ranking de frío en directo para Noruega: las localidades más frías, desde la meseta de Finnmark y los valles del interior hasta la costa, ordenadas por temperatura y actualizadas cada hora.",
   "leadCity": "El lugar más frío de Noruega en este momento es {city}, con {value} °C. Desde la meseta de Finnmark y los valles del interior hasta la costa, más templada, este ranking en directo recoge las {count} localidades más frías del país, con actualización horaria.",
   "leadEmpty": "¿Dónde hace más frío en Noruega ahora mismo, en la meseta de Finnmark o en los valles del interior? En cuanto lleguen los datos, este ranking en directo ordenará por temperatura a Karasjok, Røros, Lillehammer, Oslo y muchas más."
+ },
+ "cold-snap-pakistan": {
+  "title": "Ola de frío en Pakistán — ranking en directo",
+  "label": "Pakistán",
+  "metaTitle": "Ola de frío en Pakistán — los lugares más fríos en directo",
+  "metaDesc": "Ranking de frío en directo de Pakistán: los lugares más fríos ahora mismo, de los valles del Karakórum y la meseta de Quetta a la niebla invernal del Punyab, actualizado cada hora.",
+  "leadCity": "El lugar más frío de Pakistán ahora mismo es {city}, con {value} °C. Un país conocido sobre todo por su calor guarda también algunos de los valles habitados más altos del planeta: Skardu y Gilgit pasan el invierno muy por debajo de cero, mientras que Karachi, mil kilómetros al sur, nunca ha visto una helada. {count} lugares ordenados por temperatura.",
+  "leadEmpty": "El invierno en Pakistán es cuestión de altitud, no de latitud. Los valles del Karakórum y la meseta de Quetta se hunden bajo cero; en la llanura del Indo todo queda en niebla y un frío que rara vez llega a helada. Las cifras llegarán en cuanto haya mediciones."
  },
  "cold-snap-russia": {
   "title": "Ola de frío en Rusia — Temperaturas en directo",
@@ -327,6 +343,14 @@
   "leadCity": "La racha más larga sin lluvia de Brasil se da en {city}, ya con {value} días desde la última lluvia de verdad. El sertão del Nordeste convive con esto: un interior semiárido del tamaño de Francia donde las lluvias fallan con la frecuencia suficiente para que toda la región esté organizada en torno a esa posibilidad. {count} ciudades ordenadas por días sin lluvia.",
   "leadEmpty": "La sequía del Nordeste de 2012 a 2018 duró seis años y vació los embalses de nueve estados. En cuanto lleguen las mediciones, este ranking mostrará la racha actual ciudad por ciudad, contando los días desde el último milímetro."
  },
+ "dry-spell-iran": {
+  "title": "Sequía en Irán — ranking en directo",
+  "label": "Irán",
+  "metaTitle": "Sequía en Irán — la racha más larga sin lluvia en directo",
+  "metaDesc": "Ranking de sequía en directo de Irán: dónde lleva más tiempo sin llover, de los desiertos centrales a la cuenca del Urmía, actualizado cada hora.",
+  "leadCity": "La racha más larga sin lluvia de Irán se da en {city}, con {value} días desde la última lluvia de verdad. Dos desiertos llenan el centro del país —el Dasht-e Kavir y el Dasht-e Lut— y a su alrededor la lluvia llega en una corta ventana invernal o no llega. {count} ciudades ordenadas por días sin lluvia.",
+  "leadEmpty": "El lago Urmía fue en su día el mayor de Oriente Medio y perdió la mayor parte de su superficie en dos décadas. En cuanto haya mediciones, este ranking mostrará la racha en curso ciudad por ciudad, contando los días desde el último milímetro."
+ },
  "dry-spell-mexico": {
   "title": "Sequía en México — Ranking en Directo",
   "label": "México",
@@ -334,6 +358,14 @@
   "metaDesc": "Ranking de sequía en directo de México: dónde lleva más tiempo sin llover, del desierto de Chihuahua al altiplano central, actualizado cada hora.",
   "leadCity": "La racha más larga sin lluvia de México se da en {city}, con {value} días desde la última lluvia de verdad. Al norte del Trópico de Cáncer el país es desierto, y allí la estación seca va de noviembre hasta junio — la pregunta no es si hará seco, sino hasta qué punto del verano se alarga la espera. {count} ciudades ordenadas por días sin lluvia.",
   "leadEmpty": "Dos tercios de México son áridos o semiáridos, y las presas que abastecen a Monterrey y al Bajío dependen de una temporada de lluvias de apenas unos meses. En cuanto lleguen las mediciones, este ranking contará los días desde el último milímetro, ciudad por ciudad."
+ },
+ "dry-spell-pakistan": {
+  "title": "Sequía en Pakistán — ranking en directo",
+  "label": "Pakistán",
+  "metaTitle": "Sequía en Pakistán — la racha más larga sin lluvia en directo",
+  "metaDesc": "Ranking de sequía en directo de Pakistán: dónde lleva más tiempo sin llover, del desierto de Thar a la meseta de Baluchistán, actualizado cada hora.",
+  "leadCity": "La racha más larga sin lluvia de Pakistán se da en {city}, con {value} días desde la última lluvia de verdad. Buena parte del país es árida: solo Baluchistán ocupa casi la mitad del territorio y recibe en un año menos lluvia de la que una sola tarde de monzón descarga sobre Lahore. {count} ciudades ordenadas por días sin lluvia.",
+  "leadEmpty": "Pakistán cultiva con agua de deshielo, no con lluvia: el Indo y sus afluentes bajan la nieve del Karakórum hasta campos que de otro modo serían desierto. Este ranking cuenta los días desde el último milímetro, ciudad por ciudad."
  },
  "dry-spell-spain": {
   "title": "Racha seca en España — Ranking en directo",
@@ -358,6 +390,14 @@
   "metaDesc": "Clasificación de polvo desértico en directo para China: dónde el aire lleva más arena cuando los vientos de primavera levantan el Gobi, de Mongolia Interior a Pekín, actualizada cada hora.",
   "leadCity": "El polvo más denso de China está ahora sobre {city}, con {value} µg/m³. La primavera es la temporada de tormentas de arena: un frente frío que cruza el Gobi y el Taklamakán levanta la superficie y la lleva al este, y Pekín ha amanecido más de una vez bajo un cielo naranja en abril. {count} ciudades ordenadas por concentración de polvo desértico.",
   "leadEmpty": "Aquí se ordena la arena en sí, no la contaminación general: el campo de polvo desértico de CAMS, para que una tormenta de primavera salida del Gobi aparezca como lo que es en lugar de diluirse en el AQI. Las cifras llegarán con la pasada del modelo."
+ },
+ "dust-storm-iran": {
+  "title": "Tormentas de polvo en Irán — ranking en directo",
+  "label": "Irán",
+  "metaTitle": "Tormentas de polvo en Irán — dónde el aire está más cargado en directo",
+  "metaDesc": "Ranking de polvo desértico en directo de Irán: dónde el polvo en suspensión es más denso ahora mismo, de Juzestán a la cuenca del Sistán, actualizado cada hora.",
+  "leadCity": "El polvo más denso de Irán está ahora sobre {city}, con {value} µg/m³. Juzestán se lleva la peor parte: el polvo levantado de las marismas desecadas de Irak cruza la frontera con viento del oeste y paraliza Ahvaz durante días. {count} ciudades ordenadas por concentración de polvo.",
+  "leadEmpty": "El Sistán vive bajo el bād-e sad-o-bist-ruz, el viento de los 120 días, que sopla todo el verano y levanta el lecho de un lago que se ha secado casi por completo. En cuanto lleguen los datos de CAMS, este ranking ordenará las ciudades iraníes por concentración de polvo desértico."
  },
  "dust-storm-sudan": {
   "title": "Polvo de los haboob en Sudán — Seguimiento en directo",
@@ -1470,6 +1510,14 @@
   "metaDesc": "Clasificación de lluvia en directo para Noruega: dónde caerá más agua en las próximas dos horas cuando la humedad atlántica sube por las laderas occidentales, actualizada cada hora.",
   "leadCity": "El punto más lluvioso de Noruega en esta hora es {city}, con {value} mm previstos en dos horas. El mecanismo no cambia nunca en esa costa: el aire atlántico húmedo choca con la primera pared de montaña, no le queda más camino que hacia arriba, y arriba significa lluvia. {count} localidades, reordenadas cada hora.",
   "leadEmpty": "Bergen recoge unos 2.250 mm al año y llegó a encadenar 85 días sin uno seco: las laderas occidentales escurren cada frente atlántico que las alcanza. En cuanto llegue el nowcast, la clasificación ordenará Bergen, Ålesund, Florø, Stavanger y el resto por milímetros."
+ },
+ "heavy-rain-pakistan": {
+  "title": "Lluvias intensas en Pakistán — ranking en directo",
+  "label": "Pakistán",
+  "metaTitle": "Lluvias intensas en Pakistán — las ciudades más lluviosas en directo",
+  "metaDesc": "Ranking de lluvia en directo de Pakistán: dónde dejan más agua las próximas dos horas, de la llanura del Punyab al delta del Sind bajo el monzón de verano, actualizado cada hora.",
+  "leadCity": "La lluvia más intensa de Pakistán cae ahora sobre {city}, con {value} mm previstos en dos horas. El monzón llega en julio y se marcha en septiembre, y lo que cae en esas semanas decide el año: en 2022 dejó bajo el agua un tercio del país. {count} ciudades, reordenadas cada hora.",
+  "leadEmpty": "En Pakistán la lluvia es cosa de semanas, no de meses: el monzón entra desde el sureste, rompe contra las estribaciones del Himalaya y deja Baluchistán casi intacto. Cuando llegue el nowcast, el ranking ordenará Karachi, Lahore, Islamabad, Peshawar y más por milímetros."
  },
  "heavy-rain-panama": {
   "title": "Lluvias intensas en Panamá — Seguimiento en directo",

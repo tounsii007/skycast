@@ -159,6 +159,14 @@
   "leadCity": "Neste momento, o pior ar dos EUA está em {city}, com um IQA dos EUA de {value}. Seja o smog de verão ou o fumo dos incêndios florestais, este ranking em direto lista as {count} cidades mais poluídas do país, atualizado de hora a hora.",
   "leadEmpty": "Onde está o ar dos EUA pior agora — no smog da Califórnia ou no fumo dos incêndios do interior? Assim que chegarem os dados, este ranking em direto ordena Los Angeles, Fresno, Phoenix, Nova Iorque e muitas outras pelo IQA dos EUA."
  },
+ "cold-snap-argentina": {
+  "title": "Onda de frio na Argentina — ranking ao vivo",
+  "label": "Argentina",
+  "metaTitle": "Onda de frio na Argentina — os lugares mais frios ao vivo",
+  "metaDesc": "Ranking de frio ao vivo da Argentina: os lugares mais frios neste momento, da Terra do Fogo e da estepe patagónica ao altiplano andino, atualizado a cada hora.",
+  "leadCity": "O lugar mais frio da Argentina é agora {city}, com {value} °C. Nenhuma terra continental fora do Chile chega tão a sul, e aqui o frio entra por dois lados ao mesmo tempo: subindo do oceano Antártico e descendo dos Andes. {count} lugares ordenados por temperatura.",
+  "leadEmpty": "Ushuaia é a resposta habitual, mas uma noite limpa de inverno na estepe patagónica ou na Puna, a quatro mil metros, faz melhor. Assim que houver medições, este ranking ordena os lugares da Argentina por temperatura."
+ },
  "cold-snap-belarus": {
   "title": "Vaga de frio na Bielorrússia — Cidades mais frias em direto",
   "label": "Bielorrússia",
@@ -223,6 +231,14 @@
   "leadCity": "O ar mais frio da Islândia está agora sobre {city}, {value} °C. A Islândia chega aos 66° norte e devia ser bem mais fria do que é: a corrente de Irminger mantém a costa desmesuradamente amena, por isso o frio a sério mora no interior, longe da água. {count} pontos por temperatura.",
   "leadEmpty": "A média de janeiro de Reiquiavique é mais amena do que a de Varsóvia, uma cidade doze graus de latitude mais a sul — obra do oceano. Longe da costa a conta muda por completo, e o ranking mostrará quanto assim que houver leituras."
  },
+ "cold-snap-iran": {
+  "title": "Onda de frio no Irão — ranking ao vivo",
+  "label": "Irão",
+  "metaTitle": "Onda de frio no Irão — os lugares mais frios ao vivo",
+  "metaDesc": "Ranking de frio ao vivo do Irão: os lugares mais frios neste momento, das terras altas de Ardabil e dos Zagros ao planalto do nordeste, atualizado a cada hora.",
+  "leadCity": "O lugar mais frio do Irão é agora {city}, com {value} °C. O noroeste é o polo de frio do país: Ardabil e as encostas do Sabalan ficam acima dos 1.500 metros e recebem o ar diretamente das terras altas arménias. {count} lugares ordenados por temperatura.",
+  "leadEmpty": "O Irão é um país alto antes de ser um país quente: o planalto fica em média bem acima dos 1.000 metros, e tanto os Zagros como o Alborz seguram a neve até à primavera. Assim que houver medições, este ranking ordena os lugares do Irão por temperatura."
+ },
  "cold-snap-kazakhstan": {
   "title": "Vaga de frio no Cazaquistão — Temperaturas em direto",
   "label": "Cazaquistão",
@@ -270,6 +286,14 @@
   "metaDesc": "Ranking de frio em direto da Noruega: as vilas mais frias, do planalto de Finnmark e dos vales interiores à costa, ordenadas por temperatura e atualizadas de hora a hora.",
   "leadCity": "O local mais frio da Noruega neste momento é {city}, com {value} °C. Do planalto de Finnmark e dos vales interiores à costa mais amena, este ranking em direto lista as {count} vilas mais frias do país, atualizado de hora a hora.",
   "leadEmpty": "Onde está a Noruega mais fria agora — no planalto de Finnmark ou nos vales interiores? Assim que chegarem os dados, este ranking em direto ordena Karasjok, Røros, Lillehammer, Oslo e muitas outras por temperatura."
+ },
+ "cold-snap-pakistan": {
+  "title": "Onda de frio no Paquistão — ranking ao vivo",
+  "label": "Paquistão",
+  "metaTitle": "Onda de frio no Paquistão — os lugares mais frios ao vivo",
+  "metaDesc": "Ranking de frio ao vivo do Paquistão: os lugares mais frios neste momento, dos vales do Caracórum e do planalto de Quetta à névoa de inverno do Punjab, atualizado a cada hora.",
+  "leadCity": "O lugar mais frio do Paquistão é agora {city}, com {value} °C. Um país mais conhecido pelo calor guarda também alguns dos vales habitados mais altos do planeta: Skardu e Gilgit passam o inverno bem abaixo de zero, enquanto Carachi, mil quilómetros a sul, nunca viu uma geada. {count} lugares ordenados por temperatura.",
+  "leadEmpty": "O inverno no Paquistão é questão de altitude, não de latitude. Os vales do Caracórum e o planalto de Quetta descem bem abaixo de zero; na planície do Indo fica-se pela névoa e por um frio que raramente chega a geada. Os números seguem assim que houver medições."
  },
  "cold-snap-russia": {
   "title": "Vaga de frio na Rússia — Temperaturas em direto",
@@ -327,6 +351,14 @@
   "leadCity": "A maior estiagem do Brasil está em {city}, já com {value} dias desde a última chuva de verdade. O sertão nordestino convive com isso: um interior semiárido do tamanho da França onde as chuvas falham com frequência suficiente para que toda a região seja organizada em torno dessa possibilidade. {count} cidades ordenadas pelos dias sem chuva.",
   "leadEmpty": "A seca do Nordeste de 2012 a 2018 durou seis anos e esvaziou reservatórios em nove estados. Assim que as medições chegarem, este ranking mostra a sequência atual cidade por cidade, contando os dias desde o último milímetro."
  },
+ "dry-spell-iran": {
+  "title": "Estiagem no Irão — ranking ao vivo",
+  "label": "Irão",
+  "metaTitle": "Estiagem no Irão — a maior sequência sem chuva ao vivo",
+  "metaDesc": "Ranking de estiagem ao vivo do Irão: onde faz mais tempo que não chove, dos desertos centrais à bacia de Urmia, atualizado a cada hora.",
+  "leadCity": "A maior estiagem do Irão está em {city}, com {value} dias desde a última chuva de verdade. Dois desertos preenchem o centro do país — o Dasht-e Kavir e o Dasht-e Lut — e à volta deles a chuva vem numa curta janela de inverno ou não vem de todo. {count} cidades ordenadas pelos dias sem chuva.",
+  "leadEmpty": "O lago Urmia foi o maior do Médio Oriente e perdeu a maior parte da sua superfície em duas décadas. Assim que houver medições, este ranking mostra a sequência em curso cidade a cidade, contando os dias desde o último milímetro."
+ },
  "dry-spell-mexico": {
   "title": "Estiagem no México — Ranking ao Vivo",
   "label": "México",
@@ -334,6 +366,14 @@
   "metaDesc": "Ranking de estiagem ao vivo do México: onde faz mais tempo que não chove, do deserto de Chihuahua ao altiplano central, atualizado a cada hora.",
   "leadCity": "A maior estiagem do México está em {city}, com {value} dias desde a última chuva de verdade. Ao norte do Trópico de Câncer o país é deserto, e ali a estação seca vai de novembro até junho — a dúvida não é se vai secar, mas até que ponto do verão a espera se estende. {count} cidades ordenadas pelos dias sem chuva.",
   "leadEmpty": "Dois terços do México são áridos ou semiáridos, e os reservatórios que abastecem Monterrey e o Bajío dependem de uma estação úmida de poucos meses. Assim que as medições chegarem, este ranking conta os dias desde o último milímetro, cidade por cidade."
+ },
+ "dry-spell-pakistan": {
+  "title": "Estiagem no Paquistão — ranking ao vivo",
+  "label": "Paquistão",
+  "metaTitle": "Estiagem no Paquistão — a maior sequência sem chuva ao vivo",
+  "metaDesc": "Ranking de estiagem ao vivo do Paquistão: onde faz mais tempo que não chove, do deserto de Thar ao planalto do Baluchistão, atualizado a cada hora.",
+  "leadCity": "A maior estiagem do Paquistão está em {city}, com {value} dias desde a última chuva de verdade. Grande parte do país é árida: só o Baluchistão ocupa quase metade do território e recebe num ano menos chuva do que uma única tarde de monção despeja sobre Lahore. {count} cidades ordenadas pelos dias sem chuva.",
+  "leadEmpty": "O Paquistão cultiva com água de degelo, não com chuva: o Indo e os seus afluentes descem o manto de neve do Caracórum até campos que de outro modo seriam deserto. Este ranking conta os dias desde o último milímetro, cidade a cidade."
  },
  "dry-spell-spain": {
   "title": "Período seco em Espanha — Ranking em direto",
@@ -358,6 +398,14 @@
   "metaDesc": "Ranking do pó do deserto em direto para a China: onde o ar leva mais areia quando os ventos de primavera levantam o Gobi, da Mongólia Interior a Pequim, atualizado a cada hora.",
   "leadCity": "O pó mais denso da China está agora sobre {city}, com {value} µg/m³. A primavera é a época das tempestades de areia: uma frente fria a atravessar o Gobi e o Taklamakan levanta a superfície e leva-a para leste, e Pequim já acordou mais do que uma vez sob um céu cor de laranja em abril. {count} cidades ordenadas por concentração de pó do deserto.",
   "leadEmpty": "Aqui ordena-se a areia em si, não a poluição em geral: o campo de pó do deserto do CAMS, para que uma tempestade de primavera vinda do Gobi apareça pelo que é em vez de se diluir no AQI. Os números seguem assim que sair a corrida do modelo."
+ },
+ "dust-storm-iran": {
+  "title": "Tempestades de poeira no Irão — ranking ao vivo",
+  "label": "Irão",
+  "metaTitle": "Tempestades de poeira no Irão — onde o ar está mais carregado ao vivo",
+  "metaDesc": "Ranking de poeira do deserto ao vivo do Irão: onde a poeira em suspensão está mais densa neste momento, do Cuzistão à bacia do Sistão, atualizado a cada hora.",
+  "leadCity": "A poeira mais densa do Irão está agora sobre {city}, com {value} µg/m³. O Cuzistão é o mais atingido: a poeira levantada dos pântanos drenados do Iraque atravessa a fronteira com vento de oeste e paralisa Ahvaz durante dias. {count} cidades ordenadas por concentração de poeira.",
+  "leadEmpty": "O Sistão vive sob o bād-e sad-o-bist-ruz, o vento dos 120 dias, que sopra todo o verão e levanta o leito de um lago que secou em grande parte. Assim que houver dados do CAMS, este ranking ordena as cidades iranianas por concentração de poeira do deserto."
  },
  "dust-storm-sudan": {
   "title": "Poeira do haboob no Sudão — Monitor em direto",
@@ -1303,6 +1351,14 @@
   "leadCity": "O local mais quente do Zimbabué neste momento é {city}, com {value} °C. Do vale do Zambeze e das terras baixas do sul até ao Highveld, este ranking em direto lista as {count} cidades mais quentes do país, atualizado de hora a hora.",
   "leadEmpty": "Onde está o Zimbabué mais quente agora — nas terras baixas do Zambeze ou no Highveld? Assim que chegarem os dados, este ranking em direto ordena Harare, Bulawayo, Mutare e muitas outras por temperatura."
  },
+ "heavy-rain-argentina": {
+  "title": "Chuva forte na Argentina — ranking ao vivo",
+  "label": "Argentina",
+  "metaTitle": "Chuva forte na Argentina — as cidades mais chuvosas ao vivo",
+  "metaDesc": "Ranking de chuva ao vivo da Argentina: onde as próximas duas horas trazem mais água, do Litoral e dos Pampas ao Cuyo seco, atualizado a cada hora.",
+  "leadCity": "A chuva mais forte da Argentina cai agora sobre {city}, com {value} mm previstos em duas horas. A precipitação decresce de nordeste para sudoeste ao atravessar o país: Misiones recebe quase dois metros por ano, Mendoza mal um quinto de metro. {count} cidades, reordenadas a cada hora.",
+  "leadEmpty": "Os Pampas dão chuva em quantidade mais do que em frequência: uma linha de trovoadas de verão pode largar cem milímetros numa vila e passar ao lado da seguinte. Assim que o nowcast chegar, o ranking ordena Buenos Aires, Rosário, Córdova, Posadas e outras por milímetros."
+ },
  "heavy-rain-bangladesh": {
   "title": "Chuva forte no Bangladesh — Ranking de precipitação",
   "label": "Bangladesh",
@@ -1470,6 +1526,14 @@
   "metaDesc": "Ranking da chuva em direto para a Noruega: onde as próximas duas horas trazem mais água quando a humidade atlântica sobe as encostas ocidentais, atualizado a cada hora.",
   "leadCity": "O ponto mais chuvoso da Noruega nesta hora é {city}, com {value} mm previstos em duas horas. Naquela costa o mecanismo nunca muda: o ar atlântico húmido embate na primeira parede de montanha, não lhe resta caminho senão subir, e subir quer dizer chuva. {count} localidades, reordenadas a cada hora.",
   "leadEmpty": "Bergen recebe cerca de 2250 mm por ano e chegou a somar 85 dias seguidos sem um seco: as encostas ocidentais espremem todas as frentes atlânticas que ali chegam. Assim que chegar o nowcast, o ranking ordena Bergen, Ålesund, Florø, Stavanger e as restantes por milímetros."
+ },
+ "heavy-rain-pakistan": {
+  "title": "Chuva forte no Paquistão — ranking ao vivo",
+  "label": "Paquistão",
+  "metaTitle": "Chuva forte no Paquistão — as cidades mais chuvosas ao vivo",
+  "metaDesc": "Ranking de chuva ao vivo do Paquistão: onde as próximas duas horas trazem mais água, da planície do Punjab ao delta do Sinde sob a monção de verão, atualizado a cada hora.",
+  "leadCity": "A chuva mais forte do Paquistão cai agora sobre {city}, com {value} mm previstos em duas horas. A monção chega em julho e vai embora em setembro, e o que cai nessas semanas decide o ano: em 2022 deixou um terço do país debaixo de água. {count} cidades, reordenadas a cada hora.",
+  "leadEmpty": "No Paquistão a chuva é assunto de semanas, não de meses: a monção vem do sudeste, quebra nos contrafortes do Himalaia e deixa o Baluchistão quase intocado. Assim que o nowcast chegar, o ranking ordena Carachi, Lahore, Islamabade, Peshawar e outras por milímetros."
  },
  "heavy-rain-panama": {
   "title": "Chuva forte no Panamá — Monitor em direto",
@@ -1854,6 +1918,14 @@
   "metaDesc": "Ranking da neve em direto nos Estados Unidos: onde está a cair mais neve fresca neste momento, das Montanhas Rochosas ao cinturão de neve dos Grandes Lagos, atualizado de hora a hora.",
   "leadCity": "A maior queda de neve fresca nos EUA neste momento é em {city}, com {value} cm previstos para a próxima semana. Das Montanhas Rochosas do Colorado ao cinturão de neve dos Grandes Lagos, este ranking em direto reúne as {count} cidades com mais neve do país, atualizado de hora a hora.",
   "leadEmpty": "Onde está a nevar mais nos EUA agora — nas Montanhas Rochosas ou no cinturão de neve dos Grandes Lagos? Assim que chegarem os dados, este ranking em direto ordena Denver, Buffalo, Syracuse, Salt Lake City e outras por neve fresca."
+ },
+ "storm-argentina": {
+  "title": "Ventania na Argentina — ranking de vento ao vivo",
+  "label": "Argentina",
+  "metaTitle": "Ventania na Argentina — as cidades mais ventosas ao vivo",
+  "metaDesc": "Ranking de vento ao vivo da Argentina: quais cidades levam o vento mais forte, da estepe patagónica ao corredor de tempestades dos Pampas, atualizado a cada hora.",
+  "leadCity": "O vento mais forte da Argentina está agora em {city}, com {value} km/h. O país tem dois ventos distintos: na Patagónia soprar forte é quase a norma, ao passo que os Pampas recebem a sua violência em rajadas curtas, saídas de algumas das trovoadas mais altas já medidas no planeta. {count} cidades, ordenadas pela velocidade do vento.",
+  "leadEmpty": "O pampero entra atrás de uma frente fria e pode baixar quinze graus numa hora; a sudestada empurra o Rio da Prata contra Buenos Aires. Assim que houver medições, o ranking ordena as cidades argentinas pela velocidade do vento."
  },
  "storm-australia": {
   "title": "Tempestades na Austrália — Vento e chuva em direto",

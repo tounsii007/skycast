@@ -159,6 +159,14 @@
   "leadCity": "Akkurat nå er lufta dårligst i USA i {city}, med en amerikansk AQI på {value}. Enten det er sommersmog eller drivende skogbrannrøyk, viser denne sanntidsrangeringen landets {count} mest forurensede byer, oppdatert hver time.",
   "leadEmpty": "Hvor er lufta dårligst i USA akkurat nå — californisk smog eller skogbrannrøyk i innlandet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Los Angeles, Fresno, Phoenix, New York med flere etter amerikansk AQI."
  },
+ "cold-snap-argentina": {
+  "title": "Kuldebølge i Argentina — liveliste",
+  "label": "Argentina",
+  "metaTitle": "Kuldebølge i Argentina — de kaldeste stedene live",
+  "metaDesc": "Live kuldeliste for Argentina: de kaldeste stedene akkurat nå, fra Ildlandet og den patagonske steppen til Andes-altiplanoen, oppdatert hver time.",
+  "leadCity": "Kaldest i Argentina er nå {city} med {value} °C. Ingen fastlandsstat utenom Chile når lenger sør, og kulda kommer her fra to kanter samtidig — opp fra Sørishavet og ned fra Andes. {count} steder sortert etter temperatur.",
+  "leadEmpty": "Ushuaia er det vanlige svaret, men en klar vinternatt på den patagonske steppen eller på Punaen i fire tusen meters høyde slår det. Så snart det finnes målinger, sorterer denne lista Argentinas steder etter temperatur."
+ },
  "cold-snap-belarus": {
   "title": "Kuldebølge i Belarus — de kaldeste byene live",
   "label": "Belarus",
@@ -223,6 +231,14 @@
   "leadCity": "Den kaldeste lufta på Island ligger nå over {city}, {value} °C. Island når 66° nord og burde vært langt kaldere enn det er — Irmingerstrømmen holder kysten urimelig mild, så den egentlige kulda bor inne i landet, borte fra vannet. {count} steder etter temperatur.",
   "leadEmpty": "Januargjennomsnittet i Reykjavík er mildere enn i Warszawa, en by tolv breddegrader lenger sør — det er havets verk. Borte fra kysten ser regnestykket helt annerledes ut, og rangeringen viser hvor mye så snart målingene er inne."
  },
+ "cold-snap-iran": {
+  "title": "Kuldebølge i Iran — liveliste",
+  "label": "Iran",
+  "metaTitle": "Kuldebølge i Iran — de kaldeste stedene live",
+  "metaDesc": "Live kuldeliste for Iran: de kaldeste stedene akkurat nå, fra høylandet ved Ardabil og Zagros til det nordøstlige platået, oppdatert hver time.",
+  "leadCity": "Kaldest i Iran er nå {city} med {value} °C. Nordvest er landets kuldepol — Ardabil og liene under Sabalan ligger over 1500 meter og får lufta rett fra det armenske høylandet. {count} steder sortert etter temperatur.",
+  "leadEmpty": "Iran er et høyt land før det er et hett: platået ligger i snitt godt over 1000 meter, og Zagros og Elburz holder på snøen inn i våren. Så snart det finnes målinger, sorterer denne lista Irans steder etter temperatur."
+ },
  "cold-snap-kazakhstan": {
   "title": "Kuldebølge i Kasakhstan — sanntidstemperaturer",
   "label": "Kasakhstan",
@@ -270,6 +286,14 @@
   "metaDesc": "Sanntids kulderangering for Norge: de kaldeste tettstedene fra Finnmarksvidda og innlandsdalene til kysten, sortert etter temperatur og oppdatert hver time.",
   "leadCity": "Det kaldeste stedet i Norge akkurat nå er {city} med {value} °C. Fra Finnmarksvidda og innlandsdalene til den mildere kysten viser denne sanntidsrangeringen landets {count} kaldeste tettsteder, oppdatert hver time.",
   "leadEmpty": "Hvor er det kaldest i Norge akkurat nå — på Finnmarksvidda eller i innlandsdalene? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Karasjok, Røros, Lillehammer, Oslo med flere etter temperatur."
+ },
+ "cold-snap-pakistan": {
+  "title": "Kuldebølge i Pakistan — liveliste",
+  "label": "Pakistan",
+  "metaTitle": "Kuldebølge i Pakistan — de kaldeste stedene live",
+  "metaDesc": "Live kuldeliste for Pakistan: de kaldeste stedene akkurat nå, fra Karakoram-dalene og Quetta-platået til vintertåka i Punjab, oppdatert hver time.",
+  "leadCity": "Kaldest i Pakistan er nå {city} med {value} °C. Et land man helst kjenner for varmen, rommer også noen av jordas høyest bebodde daler: Skardu og Gilgit ligger vinteren gjennom godt under null, mens Karachi hundre mil lenger sør aldri har sett frost. {count} steder sortert etter temperatur.",
+  "leadEmpty": "Vinter er i Pakistan et spørsmål om høyde, ikke om breddegrad. Karakoram-dalene og Quetta-platået går hardt under null; på Indus-sletta blir det med tåke og en kulde som sjelden når frost. Tall følger så snart det finnes målinger."
  },
  "cold-snap-russia": {
   "title": "Kuldebølge i Russland — sanntidstemperaturer",
@@ -327,6 +351,14 @@
   "leadCity": "Den lengste tørkeperioden i Brasil løper i {city}, nå {value} døgn siden siste ordentlige regn. Sertãoen i nordøst lever med det: et halvtørt innland på størrelse med Frankrike, der regnet uteblir så ofte at hele regionen er bygd rundt den muligheten. {count} byer etter døgn siden regn.",
   "leadEmpty": "Tørken i nordøst varte fra 2012 til 2018 i seks år og tømte magasinene i ni delstater. Rangeringen teller den pågående perioden by for by i døgn siden siste millimeter, så snart målingene kommer inn."
  },
+ "dry-spell-iran": {
+  "title": "Tørkeperiode i Iran — liveliste",
+  "label": "Iran",
+  "metaTitle": "Tørkeperiode i Iran — lengste strekk uten regn live",
+  "metaDesc": "Live tørkeliste for Iran: hvor det har gått lengst uten regn, fra de sentrale ørkenene til Urmia-bassenget, oppdatert hver time.",
+  "leadCity": "Lengst uten regn i Iran er {city}, {value} døgn siden siste skikkelige regn. To ørkener fyller landets midte — Dasht-e Kavir og Dasht-e Lut — og rundt dem kommer regnet i et kort vindu om vinteren eller ikke i det hele tatt. {count} byer etter døgn uten regn.",
+  "leadEmpty": "Urmiasjøen var en gang Midtøstens største innsjø og mistet i løpet av to tiår mesteparten av flata si. Så snart målinger kommer inn, viser denne lista det pågående strekket by for by og teller døgnene siden siste millimeter."
+ },
  "dry-spell-mexico": {
   "title": "Tørkeperiode i Mexico — sanntidsrangering",
   "label": "Mexico",
@@ -334,6 +366,14 @@
   "metaDesc": "Sanntids tørkerangering for Mexico: hvor det har gått lengst uten regn, fra Chihuahua-ørkenen til det sentrale høylandet, oppdatert hver time.",
   "leadCity": "Den lengste tørkeperioden i Mexico løper i {city}, {value} døgn siden siste ordentlige regn. Nord for Krepsens vendekrets er landet ørken, og tørketiden går der fra november rett inn i juni — spørsmålet er ikke om det blir tørt, men hvor langt ut i sommeren ventingen varer. {count} byer etter døgn siden regn.",
   "leadEmpty": "To tredeler av Mexico er tørt eller halvtørt, og magasinene som forsyner Monterrey og Bajío fylles av en regntid på bare noen få måneder. Her telles døgnene siden siste millimeter, by for by, så snart målingene er inne."
+ },
+ "dry-spell-pakistan": {
+  "title": "Tørkeperiode i Pakistan — liveliste",
+  "label": "Pakistan",
+  "metaTitle": "Tørkeperiode i Pakistan — lengste strekk uten regn live",
+  "metaDesc": "Live tørkeliste for Pakistan: hvor det har gått lengst uten regn, fra Thar-ørkenen til Baluchistans platå, oppdatert hver time.",
+  "leadCity": "Lengst uten regn i Pakistan er {city}, nå {value} døgn siden siste skikkelige regn. Mesteparten av landet er tørt: Baluchistan alene utgjør nesten halve Pakistans areal og får på et år mindre regn enn én eneste monsunettermiddag legger over Lahore. {count} byer etter døgn uten regn.",
+  "leadEmpty": "Pakistan driver jordbruk på smeltevann, ikke nedbør — Indus og sidegreinene fører snødekket fra Karakoram ned til jorder som ellers ville vært ørken. Denne lista teller døgnene siden siste millimeter, by for by."
  },
  "dry-spell-spain": {
   "title": "Tørkeperiode i Spania — sanntidsrangering",
@@ -358,6 +398,14 @@
   "metaDesc": "Sanntids ørkenstøvrangering for Kina: hvor lufta bærer mest sand når vårvinder løfter Gobi, fra Indre Mongolia til Beijing, oppdatert hver time.",
   "leadCity": "Tettest støv i Kina ligger nå over {city}, ved {value} µg/m³. Våren er sandstormsesong: en kaldfront over Gobi og Taklamakan løfter overflata og fører den østover, og Beijing har mer enn én gang våknet under en oransje himmel i april. {count} byer etter ørkenstøvkonsentrasjon.",
   "leadEmpty": "Her rangeres sanden selv, ikke forurensning generelt — CAMS' ørkenstøvfelt, slik at en vårstorm fra Gobi opptrer som det den er i stedet for å gå opp i AQI-en. Tallene følger så snart modellkjøringa er inne."
+ },
+ "dust-storm-iran": {
+  "title": "Støvstormer i Iran — liveliste",
+  "label": "Iran",
+  "metaTitle": "Støvstormer i Iran — hvor lufta er tykkest, live",
+  "metaDesc": "Live ørkenstøvliste for Iran: hvor støvet i lufta står tettest nå, fra Khuzestan til Sistan-bassenget, oppdatert hver time.",
+  "leadCity": "Tettest støv i Iran står nå over {city}, med {value} µg/m³. Khuzestan rammes hardest: støv løftet fra Iraks tørrlagte sumper krysser grensa med vestavind og stenger Ahvaz i dagevis. {count} byer etter støvkonsentrasjon.",
+  "leadEmpty": "Sistan lever under bād-e sad-o-bist-rooz, vinden på 120 dager, som blåser sommeren gjennom og løfter bunnen av en innsjø som stort sett har tørket inn. Så snart CAMS-verdier foreligger, sorterer denne lista Irans byer etter ørkenstøvkonsentrasjon."
  },
  "dust-storm-sudan": {
   "title": "Haboob-støv i Sudan — sanntidssporing",
@@ -1295,6 +1343,14 @@
   "leadCity": "Det heteste stedet i Zimbabwe akkurat nå er {city} med {value} °C. Fra Zambezi-dalen og det sørlige lavlandet opp til Highveld viser denne sanntidsrangeringen landets {count} heteste byer, oppdatert hver time.",
   "leadEmpty": "Hvor er det varmest i Zimbabwe akkurat nå — i Zambezis lavland eller på Highveld? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Harare, Bulawayo, Mutare med flere etter temperatur."
  },
+ "heavy-rain-argentina": {
+  "title": "Kraftig regn i Argentina — liveliste",
+  "label": "Argentina",
+  "metaTitle": "Kraftig regn i Argentina — de våteste byene live",
+  "metaDesc": "Live regnliste for Argentina: hvor de neste to timene gir mest regn, fra Litoral og Pampas til tørre Cuyo, oppdatert hver time.",
+  "leadCity": "Det kraftigste regnet i Argentina faller nå over {city}, med {value} mm i løpet av to timer. Nedbøren avtar fra nordøst mot sørvest tvers gjennom landet: Misiones får nær to meter i året, Mendoza knapt en femtedel av en. {count} byer, sortert på nytt hver time.",
+  "leadEmpty": "Pampas gir regn i mengde heller enn i hyppighet — en sommerlig tordenlinje kan legge hundre millimeter over ett sted og gå tørrskodd forbi det neste. Så snart nowcasten er inne, sorterer lista Buenos Aires, Rosario, Córdoba, Posadas og flere etter millimeter."
+ },
  "heavy-rain-bangladesh": {
   "title": "Kraftig regn i Bangladesh — sanntids nedbørrangering",
   "label": "Bangladesh",
@@ -1454,6 +1510,14 @@
   "metaDesc": "Nedbørvarsel for Nigeria time for time: byene som venter det kraftigste regnet de neste par timene i monsunmånedene, oppdatert hver time.",
   "leadCity": "De neste par timene ventes det kraftigste regnet i Nigeria i {city}, med {value} mm. Fuktig luft inn fra Bonnybukta holder Nigerdeltaet og Cross River-bassenget våtest gjennom monsunmånedene. Denne sanntidsrangeringen sorterer {count} byer etter regnet som gjenstår, og oppdateres hver time.",
   "leadEmpty": "Nigerias kraftigste regn de neste par timene kan falle hvor som helst fra kystens mangrovekanaler til Mambilla-høylandet. Når varselet oppdateres, lister denne rangeringen Port Harcourt, Warri, Calabar og Uyo etter ventet nedbør."
+ },
+ "heavy-rain-pakistan": {
+  "title": "Kraftig regn i Pakistan — liveliste",
+  "label": "Pakistan",
+  "metaTitle": "Kraftig regn i Pakistan — de våteste byene live",
+  "metaDesc": "Live regnliste for Pakistan: hvor de neste to timene gir mest regn, fra Punjab-sletta til Sindh-deltaet under sommermonsunen, oppdatert hver time.",
+  "leadCity": "Det kraftigste regnet i Pakistan faller nå over {city}, med {value} mm i løpet av to timer. Monsunen når landet i juli og trekker bort i september, og det som faller i de ukene avgjør året — i 2022 satte den en tredjedel av landet under vann. {count} byer, sortert på nytt hver time.",
+  "leadEmpty": "Regn er i Pakistan et spørsmål om uker, ikke måneder: monsunen kommer fra sørøst, brytes mot Himalayas forfjell og lar Baluchistan stort sett være. Så snart nowcasten er inne, sorterer lista Karachi, Lahore, Islamabad, Peshawar og flere etter millimeter."
  },
  "heavy-rain-panama": {
   "title": "Kraftig regn i Panama — sanntidssporing",
@@ -1838,6 +1902,14 @@
   "metaDesc": "Sanntids snørangering for USA: hvor det faller mest nysnø akkurat nå, fra Rocky Mountains til snøbeltet ved De store sjøer, oppdatert hver time.",
   "leadCity": "Mest nysnø i USA akkurat nå er ved {city}, med {value} cm ventet den kommende uken. Fra Rocky Mountains i Colorado til snøbeltet ved De store sjøer lister denne sanntidsrangeringen landets {count} snørikeste byer, oppdatert hver time.",
   "leadEmpty": "Hvor kommer det mest snø i USA nå — Rocky Mountains eller snøbeltet ved De store sjøer? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Denver, Buffalo, Syracuse, Salt Lake City og flere etter nysnø."
+ },
+ "storm-argentina": {
+  "title": "Stormkast i Argentina — live vindliste",
+  "label": "Argentina",
+  "metaTitle": "Stormkast i Argentina — de mest vindutsatte byene live",
+  "metaDesc": "Live vindliste for Argentina: hvilke byer som tar den hardeste vinden, fra den patagonske steppen til tordenbeltet over Pampas, oppdatert hver time.",
+  "leadCity": "Hardest blåser det i Argentina nå i {city}, med {value} km/t. Landet har to slags vind: i Patagonia er hard vind nærmest grunntonen, mens Pampas får volden sin i korte kast — fra noen av de høyeste tordenbygene som er målt noe sted på jorda. {count} byer, sortert etter vindstyrke.",
+  "leadEmpty": "Pamperoen kommer inn bak en kaldfront og kan senke temperaturen femten grader på en time; sudestadaen presser Río de la Plata tilbake mot Buenos Aires. Så snart det finnes målinger, sorterer lista Argentinas byer etter vindstyrke."
  },
  "storm-australia": {
   "title": "Storm i Australia — sanntids vind og regn",

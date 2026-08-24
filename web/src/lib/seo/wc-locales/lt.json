@@ -159,6 +159,14 @@
   "leadCity": "Šiuo metu prasčiausias oras JAV — mieste {city}, kur JAV AQI {value}. Nesvarbu, ar tai vasaros smogas, ar atslenkantys miškų gaisrų dūmai, šis tiesioginis reitingas išvardija {count} labiausiai užterštus šalies miestus ir atnaujinamas kas valandą.",
   "leadEmpty": "Kur dabar JAV oras prasčiausias — Kalifornijos smogas ar miškų gaisrų dūmai šalies gilumoje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal JAV AQI surikiuos Los Andželą, Fresną, Finiksą, Niujorką ir kitus."
  },
+ "cold-snap-argentina": {
+  "title": "Šalčio banga Argentinoje — tiesioginė lentelė",
+  "label": "Argentina",
+  "metaTitle": "Šalčio banga Argentinoje — šalčiausios vietos tiesiogiai",
+  "metaDesc": "Argentinos šalčio lentelė tiesiogiai: šalčiausios vietos dabar, nuo Ugnies Žemės ir Patagonijos stepės iki Andų altiplano, atnaujinama kas valandą.",
+  "leadCity": "Šalčiausia Argentinoje dabar mieste {city} — {value} °C. Jokia žemyninė žemė už Čilės ribų nesiekia taip toli į pietus, o šaltis čia ateina iš dviejų pusių iš karto — aukštyn nuo Pietų vandenyno ir žemyn nuo Andų. {count} vietos pagal temperatūrą.",
+  "leadEmpty": "Ušuaja – įprastas atsakymas, bet giedra žiemos naktis Patagonijos stepėje arba Punoje, keturių tūkstančių metrų aukštyje, jį pranoksta. Kai tik bus matavimų, ši lentelė surikiuos Argentinos vietas pagal temperatūrą."
+ },
  "cold-snap-belarus": {
   "title": "Šalčio banga Baltarusijoje — šalčiausi miestai tiesiogiai",
   "label": "Baltarusija",
@@ -223,6 +231,14 @@
   "leadCity": "Šalčiausias Islandijos oras dabar yra virš {city}, {value} °C. Islandija siekia 66° šiaurės platumos ir turėtų būti kur kas šaltesnė, nei yra: Irmingerio srovė laiko pakrantę neprotingai švelnią, tad tikrasis šaltis gyvena salos gilumoje, toli nuo vandens. {count} taškų pagal temperatūrą.",
   "leadEmpty": "Reikjaviko sausio vidurkis švelnesnis nei Varšuvos, o Varšuva guli dvylika platumos laipsnių piečiau — tai vandenyno darbas. Toliau nuo pakrantės skaičiavimas atrodo visai kitaip, ir rikiuotė parodys kiek, kai tik ateis matavimai."
  },
+ "cold-snap-iran": {
+  "title": "Šalčio banga Irane — tiesioginė lentelė",
+  "label": "Iranas",
+  "metaTitle": "Šalčio banga Irane — šalčiausios vietos tiesiogiai",
+  "metaDesc": "Irano šalčio lentelė tiesiogiai: šalčiausios vietos dabar, nuo Ardabilio aukštumų ir Zagroso iki šiaurės rytų plynaukštės, atnaujinama kas valandą.",
+  "leadCity": "Šalčiausia Irane dabar mieste {city} — {value} °C. Šiaurės vakarai yra šalies šalčio polius: Ardabilis ir Sabalano šlaitai sėdi virš 1500 metrų ir orą ima tiesiai iš Armėnijos aukštumų. {count} vietos pagal temperatūrą.",
+  "leadEmpty": "Iranas pirmiau yra aukšta šalis nei karšta: plynaukštė vidutiniškai gerokai virš 1000 metrų, o Zagrosas ir Elburzas laiko sniegą iki pavasario. Kai tik bus matavimų, ši lentelė surikiuos Irano vietas pagal temperatūrą."
+ },
  "cold-snap-kazakhstan": {
   "title": "Šalčio banga Kazachstane — tiesioginės temperatūros",
   "label": "Kazachstanas",
@@ -270,6 +286,14 @@
   "metaDesc": "Tiesioginis šalčio reitingas Norvegijai: šalčiausi miesteliai nuo Finmarko plynaukštės ir vidaus slėnių iki pakrantės, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
   "leadCity": "Šalčiausia šiuo metu Norvegijoje — {city}, {value} °C. Nuo Finmarko plynaukštės ir vidaus slėnių iki švelnesnės pakrantės šis tiesioginis reitingas išvardija {count} šalčiausius šalies miestelius ir atnaujinamas kas valandą.",
   "leadEmpty": "Kur dabar Norvegijoje šalčiausia — Finmarko plynaukštėje ar vidaus slėniuose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Karasjoką, Rerosą, Lilehamerį, Oslą ir kitus."
+ },
+ "cold-snap-pakistan": {
+  "title": "Šalčio banga Pakistane — tiesioginė lentelė",
+  "label": "Pakistanas",
+  "metaTitle": "Šalčio banga Pakistane — šalčiausios vietos tiesiogiai",
+  "metaDesc": "Pakistano šalčio lentelė tiesiogiai: šalčiausios vietos dabar, nuo Karakorumo slėnių ir Kvetos plynaukštės iki žiemos rūko Pandžabe, atnaujinama kas valandą.",
+  "leadCity": "Šalčiausia Pakistane dabar mieste {city} — {value} °C. Šalis, žinoma veikiau dėl karščio, saugo ir kelis aukščiausiai apgyvendintus pasaulio slėnius: Skardu ir Gilgitas visą žiemą stovi gerokai žemiau nulio, o Karačis tūkstančiu kilometrų piečiau šalnos nematė nė karto. {count} vietos pagal temperatūrą.",
+  "leadEmpty": "Žiema Pakistane – aukščio, o ne platumos klausimas. Karakorumo slėniai ir Kvetos plynaukštė nusileidžia gerokai žemiau nulio; Indo lygumoje lieka rūkas ir vėsa, kuri iki šalnos beveik nepriauga. Skaičiai atsiras, kai tik bus matavimų."
  },
  "cold-snap-russia": {
   "title": "Šalčio banga Rusijoje — tiesioginės temperatūros",
@@ -327,6 +351,14 @@
   "leadCity": "Ilgiausia sausros serija Brazilijoje tęsiasi mieste {city} — jau {value} dienų nuo paskutinio tikro lietaus. Šiaurės rytų sertana su tuo gyvena: Prancūzijos dydžio pusiau sausas vidus, kur lietūs nepasirodo pakankamai dažnai, kad visas kraštas būtų sudėliotas aplink tokią galimybę. {count} miestai pagal dienas be lietaus.",
   "leadEmpty": "Šiaurės rytų sausra nuo 2012 iki 2018 metų truko šešerius metus ir ištuštino tvenkinius devyniose valstijose. Kai tik ateis matavimai, ši lentelė parodys dabartinę seriją miestas po miesto, skaičiuodama dienas nuo paskutinio milimetro."
  },
+ "dry-spell-iran": {
+  "title": "Sausra Irane — tiesioginė lentelė",
+  "label": "Iranas",
+  "metaTitle": "Sausra Irane — ilgiausia serija be lietaus tiesiogiai",
+  "metaDesc": "Irano sausros lentelė tiesiogiai: kur ilgiausiai nelijo, nuo centrinių dykumų iki Urmijos įdubos, atnaujinama kas valandą.",
+  "leadCity": "Ilgiausia sausros serija Irane tęsiasi mieste {city} — {value} dienų nuo paskutinio tikro lietaus. Šalies vidurį užpildo dvi dykumos — Dašt e Kavyras ir Dašt e Lutas — o aplink jas lietus ateina trumpame žiemos lange arba visai neateina. {count} miestai pagal dienas be lietaus.",
+  "leadEmpty": "Urmijos ežeras kadaise buvo didžiausias Artimuosiuose Rytuose ir per du dešimtmečius neteko didžiosios dalies savo ploto. Kai tik ateis matavimai, ši lentelė parodys vykstančią seriją miestas po miesto, skaičiuodama dienas nuo paskutinio milimetro."
+ },
  "dry-spell-mexico": {
   "title": "Sausra Meksikoje — tiesioginė lentelė",
   "label": "Meksika",
@@ -334,6 +366,14 @@
   "metaDesc": "Meksikos sausros lentelė tiesiogiai: kur ilgiausiai nelijo, nuo Čiuavos dykumos iki centrinės aukštumos, atnaujinama kas valandą.",
   "leadCity": "Ilgiausia sausros serija Meksikoje tęsiasi mieste {city} — {value} dienų nuo paskutinio tikro lietaus. Į šiaurę nuo Vėžio atogrąžos šalis yra dykuma, ir sausasis sezonas ten tęsiasi nuo lapkričio iki pat birželio: klausimas ne ar bus sausa, o kaip giliai į vasarą nusitęs laukimas. {count} miestai pagal dienas be lietaus.",
   "leadEmpty": "Du trečdaliai Meksikos yra sausi arba pusiau sausi, o tvenkinius, maitinančius Monterėjų ir Bachijo, pripildo vos kelių mėnesių lietaus sezonas. Kai tik ateis matavimai, ši lentelė skaičiuos dienas nuo paskutinio milimetro kiekviename mieste."
+ },
+ "dry-spell-pakistan": {
+  "title": "Sausra Pakistane — tiesioginė lentelė",
+  "label": "Pakistanas",
+  "metaTitle": "Sausra Pakistane — ilgiausia serija be lietaus tiesiogiai",
+  "metaDesc": "Pakistano sausros lentelė tiesiogiai: kur ilgiausiai nelijo, nuo Taro dykumos iki Beludžistano plynaukštės, atnaujinama kas valandą.",
+  "leadCity": "Ilgiausia sausros serija Pakistane tęsiasi mieste {city} — {value} dienų nuo paskutinio tikro lietaus. Didesnė šalies dalis yra sausa: vien Beludžistanas užima beveik pusę Pakistano ploto ir per metus gauna mažiau lietaus, nei vienas musono popietis išlieja ant Lahoro. {count} miestai pagal dienas be lietaus.",
+  "leadEmpty": "Pakistanas ūkininkauja tirpsmo vandeniu, o ne krituliais: Indas ir jo intakai neša Karakorumo sniegą žemyn į laukus, kurie kitaip būtų dykuma. Ši lentelė skaičiuoja dienas nuo paskutinio milimetro, mieste po miesto."
  },
  "dry-spell-spain": {
   "title": "Sausros ruožas Ispanijoje — tiesioginis reitingas",
@@ -358,6 +398,14 @@
   "metaDesc": "Tiesioginė dykumos dulkių rikiuotė Kinijai: kur oras neša daugiausia smėlio, kai pavasario vėjai kelia Gobį, nuo Vidinės Mongolijos iki Pekino, atnaujinama kas valandą.",
   "leadCity": "Tirščiausios dulkės Kinijoje dabar stovi virš {city}, ties {value} µg/m³. Pavasaris — smėlio audrų metas: šaltasis frontas, einantis per Gobį ir Taklamakaną, pakelia paviršių ir neša jį į rytus, o Pekinas balandį ne kartą nubudo po oranžiniu dangumi. {count} miestų pagal dykumos dulkių koncentraciją.",
   "leadEmpty": "Čia rikiuojamas pats smėlis, o ne tarša apskritai — CAMS dykumos dulkių laukas, kad pavasario audra nuo Gobio pasirodytų tokia, kokia yra, o ne ištirptų AQI. Skaičiai ateis kartu su modelio paleidimu."
+ },
+ "dust-storm-iran": {
+  "title": "Dulkių audros Irane — tiesioginė lentelė",
+  "label": "Iranas",
+  "metaTitle": "Dulkių audros Irane — kur oras tirščiausias tiesiogiai",
+  "metaDesc": "Irano dykumos dulkių lentelė tiesiogiai: kur dulkės ore dabar tirščiausios, nuo Chuzestano iki Sistano įdubos, atnaujinama kas valandą.",
+  "leadCity": "Tirščiausios dulkės Irane dabar stovi virš miesto {city} — {value} µg/m³. Chuzestanui tenka sunkiausiai: nuo nusausintų Irako pelkių pakeltos dulkės su vakarų vėju kerta sieną ir kelioms dienoms sustabdo Ahvazą. {count} miestai pagal dulkių koncentraciją.",
+  "leadEmpty": "Sistanas gyvena po bād-e sad-o-bist-ruz, 120 dienų vėju, kuris pučia visą vasarą ir kelia į orą didele dalimi išdžiūvusio ežero dugną. Kai tik bus CAMS duomenys, ši lentelė surikiuos Irano miestus pagal dykumos dulkių koncentraciją."
  },
  "dust-storm-sudan": {
   "title": "Habubo dulkės Sudane — tiesioginis sekiklis",
@@ -1303,6 +1351,14 @@
   "leadCity": "Šiuo metu karščiausia Zimbabvėje — {city}, {value} °C. Nuo Zambezės slėnio ir pietinių žemumų iki Aukštojo veldo šis tiesioginis reitingas išvardija {count} karščiausius šalies miestus ir atnaujinamas kas valandą.",
   "leadEmpty": "Kur dabar Zimbabvėje karščiausia — Zambezės žemumose ar Aukštajame velde? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Hararę, Bulavajų, Mutarę ir kitus."
  },
+ "heavy-rain-argentina": {
+  "title": "Smarkus lietus Argentinoje — tiesioginė lentelė",
+  "label": "Argentina",
+  "metaTitle": "Smarkus lietus Argentinoje — lietingiausi miestai tiesiogiai",
+  "metaDesc": "Argentinos lietaus lentelė tiesiogiai: kur artimiausios dvi valandos duos daugiausia vandens, nuo Litoralio ir Pampos iki sauso Kujo, atnaujinama kas valandą.",
+  "leadCity": "Smarkiausiai Argentinoje dabar lyja virš miesto {city} — {value} mm per dvi valandas. Krituliai mažėja iš šiaurės rytų į pietvakarius per visą šalį: Misjonesas gauna beveik du metrus per metus, Mendosa vos penktadalį vieno. {count} miestai, perrikiuojami kas valandą.",
+  "leadEmpty": "Pampa duoda lietų kiekiu, o ne dažnumu: vasaros audrų linija gali išlieti šimtą milimetrų ant vieno miestelio ir sausa praeiti pro kitą. Kai ateis nowcast, lentelė surikiuos Buenos Aires, Rosarijų, Kordobą, Posadasą ir kitus pagal milimetrus."
+ },
  "heavy-rain-bangladesh": {
   "title": "Smarkus lietus Bangladeše — tiesioginis kritulių reitingas",
   "label": "Bangladešas",
@@ -1470,6 +1526,14 @@
   "metaDesc": "Tiesioginė kritulių rikiuotė Norvegijai: kur artimiausios dvi valandos duos daugiausia lietaus, kai Atlanto drėgmė kopia vakariniais šlaitais, atnaujinama kas valandą.",
   "leadCity": "Šlapiausia vieta Norvegijoje šią valandą yra {city}, kur per dvi valandas laukiama {value} mm. Toje pakrantėje mechanizmas nesikeičia niekada: drėgnas Atlanto oras atsimuša į pirmą kalnų sieną, kito kelio nei aukštyn neturi, o aukštyn reiškia lietų. {count} vietovių, perrikiuojamų kas valandą.",
   "leadEmpty": "Bergenas per metus gauna apie 2250 mm ir kartą ištvėrė 85 dienas iš eilės be nė vienos sausos — vakariniai šlaitai išgręžia kiekvieną Atlanto frontą, kuris juos pasiekia. Kai tik ateis trumpalaikė prognozė, rikiuotė surikiuos Bergeną, Olesundą, Fliorą, Stavangerį ir kitas pagal milimetrus."
+ },
+ "heavy-rain-pakistan": {
+  "title": "Smarkus lietus Pakistane — tiesioginė lentelė",
+  "label": "Pakistanas",
+  "metaTitle": "Smarkus lietus Pakistane — lietingiausi miestai tiesiogiai",
+  "metaDesc": "Pakistano lietaus lentelė tiesiogiai: kur artimiausios dvi valandos duos daugiausia vandens, nuo Pandžabo lygumos iki Sindo deltos po vasaros musonu, atnaujinama kas valandą.",
+  "leadCity": "Smarkiausiai Pakistane dabar lyja virš miesto {city} — {value} mm per dvi valandas. Musonas atkeliauja liepą ir pasitraukia rugsėjį, o tai, kas iškrenta per tas savaites, nulemia metus: 2022-aisiais jis paskandino trečdalį šalies. {count} miestai, perrikiuojami kas valandą.",
+  "leadEmpty": "Lietus Pakistane – savaičių, o ne mėnesių reikalas: musonas ateina iš pietryčių, lūžta į Himalajų priekalnes ir Beludžistaną palieka beveik nepaliestą. Kai ateis nowcast, lentelė surikiuos Karačį, Lahorą, Islamabadą, Pešavarą ir kitus pagal milimetrus."
  },
  "heavy-rain-panama": {
   "title": "Smarkus lietus Panamoje — tiesioginis sekiklis",
@@ -1854,6 +1918,14 @@
   "metaDesc": "Tiesioginis sniego reitingas Jungtinėms Valstijoms: kur šiuo metu iškrenta daugiausia šviežio sniego, nuo Uolinių kalnų iki Didžiųjų ežerų sniego juostos, atnaujinama kas valandą.",
   "leadCity": "Daugiausia šviežio sniego JAV dabar — {city}, kur artimiausią savaitę prognozuojama {value} cm. Nuo Kolorado Uolinių kalnų iki Didžiųjų ežerų sniego juostos šis tiesioginis reitingas išvardija {count} sniegingiausius šalies miestus ir atnaujinamas kas valandą.",
   "leadEmpty": "Kur JAV dabar iškrenta daugiausia sniego — Uoliniuose kalnuose ar Didžiųjų ežerų sniego juostoje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal šviežią sniegą surikiuos Denverį, Bafalą, Sirakūzus, Solt Leik Sitį ir kitus."
+ },
+ "storm-argentina": {
+  "title": "Audringas vėjas Argentinoje — tiesioginė lentelė",
+  "label": "Argentina",
+  "metaTitle": "Audringas vėjas Argentinoje — vėjuoti miestai tiesiogiai",
+  "metaDesc": "Argentinos vėjo lentelė tiesiogiai: kurie miestai gauna stipriausią vėją, nuo Patagonijos stepės iki Pampos audrų juostos, atnaujinama kas valandą.",
+  "leadCity": "Stipriausiai Argentinoje dabar pučia mieste {city} — {value} km/val. Šalyje esti dvejopas vėjas: Patagonijoje stiprus pūtimas beveik pamatinė būsena, o Pampa savo įniršį gauna trumpais gūsiais — iš vienų aukščiausių perkūnijos debesų, kokie kur nors Žemėje išmatuoti. {count} miestai, surikiuoti pagal vėjo greitį.",
+  "leadEmpty": "Pamperas įeina už šalto fronto ir per valandą gali numušti temperatūrą penkiolika laipsnių; sudestada stumia La Platą atgal į Buenos Aires. Kai tik bus matavimų, lentelė surikiuos Argentinos miestus pagal vėjo greitį."
  },
  "storm-australia": {
   "title": "Audros Australijoje — tiesiogiai vėjas ir lietus",

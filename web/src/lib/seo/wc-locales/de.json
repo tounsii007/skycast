@@ -159,6 +159,14 @@
   "leadCity": "Die derzeit schlechteste Luft in den USA herrscht in {city}, mit einem US-AQI von {value}. Ob Sommersmog oder herandriftender Waldbrandrauch — dieses Live-Ranking listet die {count} am stärksten belasteten Städte des Landes, stündlich aktualisiert.",
   "leadEmpty": "Wo ist die Luft in den USA gerade am schlechtesten — kalifornischer Smog oder Waldbrandrauch im Landesinneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Los Angeles, Fresno, Phoenix, New York und weitere nach US-AQI."
  },
+ "cold-snap-argentina": {
+  "title": "Kältewelle in Argentinien — Live-Rangliste",
+  "label": "Argentinien",
+  "metaTitle": "Kältewelle in Argentinien — die kältesten Orte live",
+  "metaDesc": "Live-Kälteranking für Argentinien: die kältesten Orte gerade jetzt, von Feuerland und der patagonischen Steppe bis zum andinen Altiplano, stündlich aktualisiert.",
+  "leadCity": "Der kälteste Ort Argentiniens ist derzeit {city} mit {value} °C. Kein Festland außer Chile reicht weiter nach Süden, und die Kälte kommt hier aus zwei Richtungen zugleich — herauf vom Südpolarmeer und herunter von den Anden. {count} Orte nach Temperatur sortiert.",
+  "leadEmpty": "Ushuaia ist die übliche Antwort, aber eine klare Winternacht in der patagonischen Steppe oder auf der Puna in viertausend Metern schlägt sie. Sobald Messwerte vorliegen, sortiert diese Rangliste Argentiniens Orte nach Temperatur."
+ },
  "cold-snap-belarus": {
   "title": "Kälteeinbruch in Belarus — die kältesten Städte live",
   "label": "Belarus",
@@ -223,6 +231,14 @@
   "leadCity": "Die kälteste Luft Islands liegt derzeit über {city}, {value} °C. Island reicht bis 66° Nord und müsste weit kälter sein, als es ist — der Irmingerstrom hält die Küste unvernünftig mild, weshalb die eigentliche Kälte im Landesinneren wohnt, fern vom Wasser. {count} Orte nach Temperatur.",
   "leadEmpty": "Reykjavíks Januarmittel ist milder als das von Warschau, einer Stadt zwölf Breitengrade weiter südlich — das ist das Werk des Ozeans. Abseits der Küste sieht die Rechnung völlig anders aus, und das Ranking zeigt um wie viel, sobald Messwerte eintreffen."
  },
+ "cold-snap-iran": {
+  "title": "Kältewelle im Iran — Live-Rangliste",
+  "label": "Iran",
+  "metaTitle": "Kältewelle im Iran — die kältesten Orte live",
+  "metaDesc": "Live-Kälteranking für den Iran: die kältesten Orte gerade jetzt, vom Hochland um Ardabil und dem Zagros bis zur nordöstlichen Hochebene, stündlich aktualisiert.",
+  "leadCity": "Der kälteste Ort im Iran ist derzeit {city} mit {value} °C. Der Nordwesten ist der Kältepol des Landes — Ardabil und die Hänge des Sabalan liegen über 1.500 Metern und bekommen die Luft direkt vom armenischen Hochland. {count} Orte nach Temperatur sortiert.",
+  "leadEmpty": "Der Iran ist ein hohes Land, bevor er ein heißes ist: Die Hochebene liegt im Mittel weit über 1.000 Metern, und Zagros wie Elburs halten den Schnee bis ins Frühjahr. Sobald Messwerte vorliegen, sortiert diese Rangliste Irans Orte nach Temperatur."
+ },
  "cold-snap-kazakhstan": {
   "title": "Kälteeinbruch in Kasachstan — Live-Temperaturen",
   "label": "Kasachstan",
@@ -270,6 +286,14 @@
   "metaDesc": "Live-Kälteranking für Norwegen: die kältesten Orte von der Finnmark-Hochebene und den Binnentälern bis zur Küste, nach Temperatur sortiert und stündlich aktualisiert.",
   "leadCity": "Der kälteste Ort in Norwegen ist derzeit {city} mit {value} °C. Von der Finnmark-Hochebene und den Binnentälern bis zur milderen Küste listet dieses Live-Ranking die {count} kältesten Orte des Landes, stündlich aktualisiert.",
   "leadEmpty": "Wo ist es in Norwegen gerade am kältesten — auf der Finnmark-Hochebene oder in den Binnentälern? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Karasjok, Røros, Lillehammer, Oslo und weitere nach Temperatur."
+ },
+ "cold-snap-pakistan": {
+  "title": "Kältewelle in Pakistan — Live-Rangliste",
+  "label": "Pakistan",
+  "metaTitle": "Kältewelle in Pakistan — die kältesten Orte live",
+  "metaDesc": "Live-Kälteranking für Pakistan: die kältesten Orte gerade jetzt, von den Karakorum-Tälern und dem Hochland um Quetta bis zum Winternebel im Punjab, stündlich aktualisiert.",
+  "leadCity": "Der kälteste Ort Pakistans ist derzeit {city} mit {value} °C. Ein Land, das man eher für seine Hitze kennt, hat zugleich einige der höchstgelegenen bewohnten Täler der Erde: Skardu und Gilgit liegen den Winter über deutlich im Frost, während Karachi tausend Kilometer weiter südlich noch nie einen gesehen hat. {count} Orte nach Temperatur sortiert.",
+  "leadEmpty": "Winter ist in Pakistan eine Frage der Höhe, nicht der Breite. Die Karakorum-Täler und das Hochland von Quetta gehen hart unter null; in der Indus-Ebene bleibt es bei Nebel und einer Kühle, die kaum je Frost erreicht. Zahlen folgen, sobald Messwerte vorliegen."
  },
  "cold-snap-russia": {
   "title": "Kälteeinbruch in Russland — Live-Temperaturen",
@@ -327,6 +351,14 @@
   "leadCity": "Die längste Trockenperiode Brasiliens läuft in {city}, inzwischen {value} Tage seit dem letzten nennenswerten Regen. Der Sertão des Nordostens lebt damit: ein halbtrockenes Binnenland von der Größe Frankreichs, in dem die Regen so oft ausbleiben, dass die ganze Region um diese Möglichkeit herum gebaut ist. {count} Städte nach Tagen seit dem letzten Regen.",
   "leadEmpty": "Die Dürre im Nordosten dauerte von 2012 bis 2018 sechs Jahre und leerte die Stauseen in neun Bundesstaaten. Dieses Ranking zählt den laufenden Zeitraum Stadt für Stadt, in Tagen seit dem letzten Millimeter, sobald Messwerte eintreffen."
  },
+ "dry-spell-iran": {
+  "title": "Trockenphase im Iran — Live-Rangliste",
+  "label": "Iran",
+  "metaTitle": "Trockenphase im Iran — die längste Zeit ohne Regen live",
+  "metaDesc": "Live-Trockenranking für den Iran: wo es am längsten nicht geregnet hat, von den zentralen Wüsten bis zum Becken des Urmiasees, stündlich aktualisiert.",
+  "leadCity": "Am längsten ohne Regen ist im Iran {city}, seit {value} Tagen. Zwei Wüsten füllen die Landesmitte — Dascht-e Kawir und Dascht-e Lut — und ringsherum kommt der Regen in einem kurzen Winterfenster oder gar nicht. {count} Städte nach Tagen ohne Regen.",
+  "leadEmpty": "Der Urmiasee war einst der größte See des Nahen Ostens und verlor binnen zweier Jahrzehnte den größten Teil seiner Fläche. Sobald Messwerte eintreffen, zeigt diese Rangliste die laufende Phase Stadt für Stadt und zählt die Tage seit dem letzten Millimeter."
+ },
  "dry-spell-mexico": {
   "title": "Trockenperiode in Mexiko — Live-Rangliste",
   "label": "Mexiko",
@@ -334,6 +366,14 @@
   "metaDesc": "Live-Trockenheits-Ranking für Mexiko: wo es am längsten nicht geregnet hat, von der Chihuahua-Wüste bis ins zentrale Hochland, stündlich aktualisiert.",
   "leadCity": "Die längste Trockenperiode Mexikos läuft in {city}, {value} Tage seit dem letzten nennenswerten Regen. Nördlich des Wendekreises des Krebses ist das Land Wüste, und die Trockenzeit läuft dort von November glatt bis in den Juni — die Frage ist nicht, ob es trocken wird, sondern wie weit in den Sommer hinein das Warten geht. {count} Städte nach Tagen seit dem letzten Regen.",
   "leadEmpty": "Zwei Drittel Mexikos sind arid oder semiarid, und die Stauseen, die Monterrey und den Bajío versorgen, füllt eine Regenzeit von nur wenigen Monaten. Gezählt werden die Tage seit dem letzten Millimeter, Stadt für Stadt, sobald Messwerte eintreffen."
+ },
+ "dry-spell-pakistan": {
+  "title": "Trockenphase in Pakistan — Live-Rangliste",
+  "label": "Pakistan",
+  "metaTitle": "Trockenphase in Pakistan — die längste Zeit ohne Regen live",
+  "metaDesc": "Live-Trockenranking für Pakistan: wo es am längsten nicht geregnet hat, von der Wüste Thar bis zum Hochland Belutschistans, stündlich aktualisiert.",
+  "leadCity": "Am längsten ohne Regen ist in Pakistan {city}, seit {value} Tagen. Der größte Teil des Landes ist arid: Belutschistan allein macht fast die Hälfte der Landesfläche aus und bekommt in einem Jahr weniger Regen ab, als ein einziger Monsunnachmittag über Lahore ablädt. {count} Städte nach Tagen ohne Regen.",
+  "leadEmpty": "Pakistan bewirtschaftet Schmelzwasser, nicht Niederschlag — der Indus und seine Zuflüsse tragen die Schneedecke des Karakorum hinunter auf Felder, die sonst Wüste wären. Diese Rangliste zählt die Tage seit dem letzten Millimeter, Stadt für Stadt."
  },
  "dry-spell-spain": {
   "title": "Trockenperiode in Spanien — Live-Ranking",
@@ -358,6 +398,14 @@
   "metaDesc": "Live-Wüstenstaub-Ranking für China: wo die Luft am meisten Sand trägt, wenn Frühjahrswinde die Gobi aufwirbeln, von der Inneren Mongolei bis Peking, stündlich aktualisiert.",
   "leadCity": "Der dichteste Staub Chinas liegt derzeit über {city}, bei {value} µg/m³. Das Frühjahr ist Sandsturmsaison: Eine Kaltfront über der Gobi und der Taklamakan hebt die Oberfläche an und trägt sie nach Osten, und Peking ist im April mehr als einmal unter einem orangefarbenen Himmel aufgewacht. {count} Städte nach Wüstenstaub-Konzentration.",
   "leadEmpty": "Gerankt wird hier der Sand selbst, nicht die allgemeine Belastung — das CAMS-Wüstenstaubfeld, damit ein Frühjahrssturm aus der Gobi als das erscheint, was er ist, statt im AQI aufzugehen. Die Zahlen folgen, sobald der Modelllauf vorliegt."
+ },
+ "dust-storm-iran": {
+  "title": "Staubstürme im Iran — Live-Rangliste",
+  "label": "Iran",
+  "metaTitle": "Staubstürme im Iran — wo die Luft am dichtesten ist, live",
+  "metaDesc": "Live-Wüstenstaubranking für den Iran: wo der Staub in der Luft gerade am dichtesten steht, von Chuzestan bis zum Sistan-Becken, stündlich aktualisiert.",
+  "leadCity": "Am dichtesten steht der Staub im Iran derzeit über {city}, mit {value} µg/m³. Chuzestan trifft es am härtesten: Staub von den trockengelegten Marschen des Irak zieht mit Westwind über die Grenze und legt Ahvaz tagelang lahm. {count} Städte nach Staubkonzentration.",
+  "leadEmpty": "Sistan lebt unter dem Bād-e sad-o-bist-rooz, dem Wind der 120 Tage, der den Sommer über weht und das Bett eines weitgehend ausgetrockneten Sees in die Luft hebt. Sobald CAMS-Werte vorliegen, sortiert diese Rangliste Irans Städte nach Wüstenstaubkonzentration."
  },
  "dust-storm-sudan": {
   "title": "Haboob-Staub im Sudan — Live-Tracker",
@@ -1303,6 +1351,14 @@
   "leadCity": "Der heißeste Ort in Simbabwe ist derzeit {city} mit {value} °C. Vom Sambesi-Tal und dem südlichen Lowveld hinauf zum Highveld listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
   "leadEmpty": "Wo ist es in Simbabwe gerade am heißesten — im Lowveld des Sambesi oder auf dem Highveld? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Harare, Bulawayo, Mutare und weitere nach Temperatur."
  },
+ "heavy-rain-argentina": {
+  "title": "Starkregen in Argentinien — Live-Rangliste",
+  "label": "Argentinien",
+  "metaTitle": "Starkregen in Argentinien — die nassesten Städte live",
+  "metaDesc": "Live-Regenranking für Argentinien: wo die nächsten zwei Stunden den meisten Regen bringen, vom Litoral und der Pampa bis zum trockenen Cuyo, stündlich aktualisiert.",
+  "leadCity": "Den stärksten Regen Argentiniens bekommt derzeit {city} ab, mit {value} mm binnen zwei Stunden. Der Niederschlag nimmt von Nordosten nach Südwesten quer durchs Land ab: Misiones bekommt fast zwei Meter im Jahr, Mendoza kaum ein Fünftel davon. {count} Städte, stündlich neu sortiert.",
+  "leadEmpty": "Die Pampa bringt Regen in Menge, nicht in Häufigkeit — eine sommerliche Gewitterlinie kann einem Ort hundert Millimeter abladen und den nächsten trocken lassen. Sobald der Nowcast vorliegt, sortiert das Ranking Buenos Aires, Rosario, Córdoba, Posadas und mehr nach Millimetern."
+ },
  "heavy-rain-bangladesh": {
   "title": "Starkregen in Bangladesch — Live-Niederschlags-Ranking",
   "label": "Bangladesch",
@@ -1470,6 +1526,14 @@
   "metaDesc": "Live-Regenranking für Norwegen: wo die nächsten zwei Stunden den meisten Regen bringen, wenn atlantische Feuchte die Westhänge hinaufgedrückt wird, stündlich aktualisiert.",
   "leadCity": "Der nasseste Ort Norwegens ist in dieser Stunde {city}, mit {value} mm binnen zwei Stunden. Der Mechanismus ist an dieser Küste immer derselbe: feuchte Atlantikluft trifft die erste Bergwand, hat keinen anderen Weg als nach oben, und oben heißt Regen. {count} Orte, stündlich neu gereiht.",
   "leadEmpty": "Bergen bekommt rund 2.250 mm im Jahr und hatte einmal 85 Tage am Stück ohne einen trockenen — die Westhänge wringen jede atlantische Front aus, die sie erreicht. Sobald der Nowcast vorliegt, sortiert das Ranking Bergen, Ålesund, Florø, Stavanger und die übrigen nach Millimetern."
+ },
+ "heavy-rain-pakistan": {
+  "title": "Starkregen in Pakistan — Live-Rangliste",
+  "label": "Pakistan",
+  "metaTitle": "Starkregen in Pakistan — die nassesten Städte live",
+  "metaDesc": "Live-Regenranking für Pakistan: wo die nächsten zwei Stunden den meisten Regen bringen, von der Punjab-Ebene bis zum Sindh-Delta unter dem Sommermonsun, stündlich aktualisiert.",
+  "leadCity": "Den stärksten Regen Pakistans bekommt derzeit {city} ab, mit {value} mm binnen zwei Stunden. Der Monsun erreicht das Land im Juli und zieht im September wieder ab; was in diesen Wochen fällt, entscheidet das Jahr — 2022 setzte er ein Drittel des Landes unter Wasser. {count} Städte, stündlich neu sortiert.",
+  "leadEmpty": "Regen ist in Pakistan eine Sache von Wochen, nicht von Monaten: Der Monsun kommt aus Südosten, bricht sich am Himalaya-Vorland und lässt Belutschistan fast unberührt. Sobald der Nowcast vorliegt, sortiert das Ranking Karachi, Lahore, Islamabad, Peshawar und mehr nach Millimetern."
  },
  "heavy-rain-panama": {
   "title": "Starkregen in Panama — Live-Tracker",
@@ -1854,6 +1918,14 @@
   "metaDesc": "Live-Schneeranking für die Vereinigten Staaten: wo gerade der meiste Neuschnee fällt, von den Rocky Mountains bis zum Schneegürtel der Großen Seen, stündlich aktualisiert.",
   "leadCity": "Den meisten Neuschnee in den USA gibt es derzeit in {city}, mit {value} cm im Lauf der kommenden Woche erwartet. Von den Colorado Rockies bis zum Schneegürtel der Großen Seen führt dieses Live-Ranking die {count} schneereichsten Städte des Landes auf, stündlich aktualisiert.",
   "leadEmpty": "Wo fällt in den USA gerade der meiste Schnee — in den Rocky Mountains oder im Schneegürtel der Großen Seen? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Denver, Buffalo, Syracuse, Salt Lake City und weitere nach Neuschnee."
+ },
+ "storm-argentina": {
+  "title": "Stürme in Argentinien — Live-Windranking",
+  "label": "Argentinien",
+  "metaTitle": "Stürme in Argentinien — die windigsten Städte live",
+  "metaDesc": "Live-Windranking für Argentinien: welche Städte den stärksten Wind abbekommen, von der patagonischen Steppe bis zum Gewittergürtel der Pampa, stündlich aktualisiert.",
+  "leadCity": "Am stärksten weht es in Argentinien gerade in {city}, mit {value} km/h. Das Land kennt zwei Arten von Wind: In Patagonien ist starker Wind fast der Normalzustand, während die Pampa ihre Heftigkeit in kurzen Stößen bekommt — aus einigen der höchsten Gewitter, die weltweit je gemessen wurden. {count} Städte, nach Windgeschwindigkeit sortiert.",
+  "leadEmpty": "Der Pampero kommt hinter einer Kaltfront herein und kann die Temperatur in einer Stunde um fünfzehn Grad drücken; die Sudestada staut den Río de la Plata gegen Buenos Aires. Sobald Messwerte vorliegen, sortiert das Ranking Argentiniens Städte nach Windgeschwindigkeit."
  },
  "storm-australia": {
   "title": "Stürme in Australien — Live-Wind & Regen",
