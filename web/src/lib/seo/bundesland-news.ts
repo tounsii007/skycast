@@ -7334,6 +7334,102 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Denmark — whole-country WIND ranking (country "DK", kind storm, en) ══
+  {
+    slug: "storm-denmark", kind: "storm", country: "DK", wholeCountry: true, regionSlug: "denmark", regionEn: "Denmark", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Denmark — Live Wind Ranking",
+        label: "Denmark",
+        metaTitle: "Storms in Denmark — the windiest towns live",
+        metaDesc: "Live wind ranking for Denmark: which towns are taking the strongest wind as North Sea lows track across, from the Jutland dunes to the Sound, updated hourly.",
+        lead: (d) => d.city
+          ? `Denmark's strongest wind right now is at ${d.city}, ${round(d.value!)} km/h. Nothing on this coast breaks the fetch: a low crossing the North Sea meets the Jutland dunes head-on and carries straight through to the Sound. ${d.count} towns, re-sorted every hour.`
+          : "Skagen, where the Skagerrak meets the Kattegat, usually wins a Danish blow — but a westerly reaches Esbjerg and Hvide Sande first. The ranking sorts them by wind speed as soon as the readings land.",
+      },
+      da: {
+        title: "Storm i Danmark – live vindrangliste",
+        label: "Danmark",
+        metaTitle: "Storm i Danmark – de mest blæsende byer live",
+        metaDesc: "Live vindrangliste for Danmark: hvor det blæser hårdest, når lavtrykkene trækker ind over Nordsøen, fra klitterne i Vestjylland til Øresund, opdateret hver time.",
+        lead: (d) => d.city
+          ? `Det blæser hårdest i Danmark ved ${d.city} lige nu, ${round(d.value!)} km/t. Ingenting bremser strygelængden på den kyst: et lavtryk over Nordsøen rammer de jyske klitter direkte og fortsætter tværs over landet til Øresund. ${d.count} byer, sorteret på ny hver time.`
+          : "Skagen, hvor Skagerrak møder Kattegat, plejer at vinde en dansk storm — men en vestenvind når Esbjerg og Hvide Sande først. Ranglisten sorterer dem efter vindhastighed, så snart målingerne er inde.",
+      },
+    },
+  },
+  // ══ Denmark — whole-country RAIN ranking (country "DK", kind rain, en) ══
+  {
+    slug: "heavy-rain-denmark", kind: "rain", country: "DK", wholeCountry: true, regionSlug: "denmark", regionEn: "Denmark", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heavy Rain in Denmark — Live Ranking",
+        label: "Denmark",
+        metaTitle: "Heavy rain in Denmark — the wettest towns live",
+        metaDesc: "Live rain ranking for Denmark: where the next two hours bring the most rain, from a Jutland cloudburst to the drains of Copenhagen, updated hourly.",
+        lead: (d) => d.city
+          ? `${d.city} is taking Denmark's heaviest rain right now — ${round(d.value!)} mm due inside two hours. A skybrud does its damage in minutes here: the land is flat, so what falls has to go down the drains rather than run off somewhere else. ${d.count} towns ranked by rainfall, hour by hour.`
+          : "Denmark's rain problem is drainage, not slope — the cloudburst of 2 July 2011 put roughly 150 mm on Copenhagen in about two hours. Once the nowcast arrives, this ranking sorts Aarhus, Odense, Aalborg, Copenhagen and the rest by millimetres.",
+      },
+      da: {
+        title: "Kraftig regn i Danmark – live rangliste",
+        label: "Danmark",
+        metaTitle: "Kraftig regn i Danmark – de vådeste byer live",
+        metaDesc: "Live regnrangliste for Danmark: hvor de næste to timer giver mest regn, fra et jysk skybrud til kloakkerne i København, opdateret hver time.",
+        lead: (d) => d.city
+          ? `${d.city} får Danmarks kraftigste regn lige nu — ${round(d.value!)} mm ventes inden for to timer. Et skybrud når at gøre skade på minutter her: landet er fladt, så det, der falder, skal ned gennem kloakkerne i stedet for at løbe væk et andet sted hen. ${d.count} byer efter nedbør, time for time.`
+          : "Danmarks regnproblem er afvanding, ikke hældning — skybruddet den 2. juli 2011 lagde omkring 150 mm over København på cirka to timer. Så snart nowcastet er inde, sorterer ranglisten Aarhus, Odense, Aalborg, København og resten efter millimeter.",
+      },
+    },
+  },
+  // ══ Denmark — whole-country COLD ranking (country "DK", kind cold, en) ══
+  {
+    slug: "cold-snap-denmark", kind: "cold", country: "DK", wholeCountry: true, regionSlug: "denmark", regionEn: "Denmark", inSitemap: true,
+    copy: {
+      en: {
+        title: "Cold Snap in Denmark — Live Ranking",
+        label: "Denmark",
+        metaTitle: "Cold snap in Denmark — the coldest towns live",
+        metaDesc: "Live cold ranking for Denmark: where the air is coldest as easterly air crosses the Baltic, from inland Jutland to the islands, updated hourly.",
+        lead: (d) => d.city
+          ? `${d.city} is Denmark's coldest town right now, at ${round(d.value!)} °C. Danish cold comes from the east, and the sea decides who feels it: inland Jutland gives up its warmth quickly, while the islands hold the water's heat a while longer. ${d.count} towns, sorted by temperature and updated hourly.`
+          : "No part of Denmark lies more than about 52 km from salt water, so a cold snap here is really a question of how long the sea can hold out. The ranking places Karup, Billund, Aalborg, Copenhagen and the others once readings arrive.",
+      },
+      da: {
+        title: "Kuldeperiode i Danmark – live rangliste",
+        label: "Danmark",
+        metaTitle: "Kuldeperiode i Danmark – de koldeste byer live",
+        metaDesc: "Live kulderangliste for Danmark: hvor luften er koldest, når østenvinden kommer over Østersøen, fra det indre Jylland til øerne, opdateret hver time.",
+        lead: (d) => d.city
+          ? `${d.city} er Danmarks koldeste by lige nu med ${round(d.value!)} °C. Dansk kulde kommer østfra, og havet afgør, hvem der mærker den: det indre Jylland slipper hurtigt sin varme, mens øerne holder på vandets varme lidt længere. ${d.count} byer, sorteret efter temperatur og opdateret hver time.`
+          : "Ingen del af Danmark ligger mere end omkring 52 km fra saltvand, så en kuldeperiode her er i virkeligheden et spørgsmål om, hvor længe havet kan holde stand. Ranglisten placerer Karup, Billund, Aalborg, København og de øvrige, når målingerne kommer ind.",
+      },
+    },
+  },
+  // ══ Denmark — whole-country SNOW ranking (country "DK", kind snow, en) ══
+  {
+    slug: "snow-denmark", kind: "snow", country: "DK", wholeCountry: true, regionSlug: "denmark", regionEn: "Denmark", inSitemap: true,
+    copy: {
+      en: {
+        title: "Snow in Denmark — Live Ranking",
+        label: "Denmark",
+        metaTitle: "Snow in Denmark — the snowiest towns live",
+        metaDesc: "Live snow ranking for Denmark: where the most fresh snow is falling, from Bornholm out in the Baltic to the open fields of Jutland, updated hourly.",
+        lead: (d) => d.city
+          ? `Most of Denmark's fresh snow is falling on ${d.city} — ${round(d.value!)} cm in the week ahead. Depth is only half the story on open Danish farmland: with no shelter to stop it, the wind rebuilds the drifts about as fast as the ploughs clear them. ${d.count} towns ranked by snowfall.`
+          : "Bornholm sits far enough into the Baltic to take the full weight of an easterly snowfall — drifts closed it off for days in early 2010 — while Jutland usually gets the milder Atlantic version. Totals will rank the towns as soon as they land.",
+      },
+      da: {
+        title: "Sne i Danmark – live rangliste",
+        label: "Danmark",
+        metaTitle: "Sne i Danmark – de mest snefyldte byer live",
+        metaDesc: "Live snerangliste for Danmark: hvor der falder mest frisk sne, fra Bornholm ude i Østersøen til de åbne marker i Jylland, opdateret hver time.",
+        lead: (d) => d.city
+          ? `Det meste af Danmarks friske sne falder over ${d.city} — ${round(d.value!)} cm i den kommende uge. Dybden er kun det halve af historien på åbent dansk landbrugsland: uden læ bygger vinden fygningerne op igen omtrent lige så hurtigt, som plovene rydder dem. ${d.count} byer efter snefald.`
+          : "Bornholm ligger langt nok ude i Østersøen til at tage den fulde vægt af et snefald fra øst — fygningen lukkede øen af i dagevis i begyndelsen af 2010 — mens Jylland som regel får den mildere atlantiske udgave. Tallene rangordner byerne, så snart de er inde.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────
