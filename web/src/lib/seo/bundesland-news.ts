@@ -7430,6 +7430,78 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Norway — whole-country WIND-CHILL ranking (country "NO", kind windChill, en) ══
+  {
+    slug: "wind-chill-norway", kind: "windChill", country: "NO", wholeCountry: true, regionSlug: "norway", regionEn: "Norway", inSitemap: true,
+    copy: {
+      en: {
+        title: "Wind Chill in Norway — Live Ranking",
+        label: "Norway",
+        metaTitle: "Wind chill in Norway — the coldest felt temperatures live",
+        metaDesc: "Live wind-chill ranking for Norway: where it feels coldest once the wind is counted, from the Finnmark coast to the mountain plateaus, updated hourly.",
+        lead: (d) => d.city
+          ? `With the wind counted, the coldest place in Norway is ${d.city} at ${round(d.value!)} °C. On the Finnmark coast the thermometer is rarely the problem — it is the air coming off the Barents Sea that takes the last of the warmth with it. ${d.count} places, ranked by felt temperature and updated hourly.`
+          : "The thermometer is the wrong instrument on an exposed Norwegian coast: −10 °C with a gale behind it empties a body faster than a still −30 °C inland ever will. This ranking sorts Norwegian places by felt temperature as soon as wind and temperature arrive together.",
+      },
+      nb: {
+        title: "Vindavkjøling i Norge – sanntidsrangering",
+        label: "Norge",
+        metaTitle: "Vindavkjøling i Norge – de kaldeste følte temperaturene live",
+        metaDesc: "Sanntidsrangering av vindavkjøling for Norge: hvor det kjennes kaldest når vinden er regnet med, fra Finnmarkskysten til fjellvidda, oppdatert hver time.",
+        lead: (d) => d.city
+          ? `Med vinden regnet med er ${d.city} det kaldeste stedet i Norge, ${round(d.value!)} °C. På Finnmarkskysten er det sjelden gradestokken som er problemet — det er lufta fra Barentshavet som tar med seg den siste varmen. ${d.count} steder, rangert etter følt temperatur og oppdatert hver time.`
+          : "Gradestokken er feil måleinstrument på en utsatt norsk kyst: −10 °C med kuling bak seg tømmer en kropp fortere enn stille −30 °C i innlandet noen gang gjør. Denne rangeringen sorterer norske steder etter følt temperatur så snart vind og temperatur kommer inn sammen.",
+      },
+    },
+  },
+  // ══ Norway — whole-country RAIN ranking (country "NO", kind rain, en) ══
+  {
+    slug: "heavy-rain-norway", kind: "rain", country: "NO", wholeCountry: true, regionSlug: "norway", regionEn: "Norway", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heavy Rain in Norway — Live Ranking",
+        label: "Norway",
+        metaTitle: "Heavy rain in Norway — the wettest towns live",
+        metaDesc: "Live rain ranking for Norway: where the next two hours bring the most rain as Atlantic moisture climbs the western slopes, updated hourly.",
+        lead: (d) => d.city
+          ? `Norway's wettest place this hour is ${d.city}, with ${round(d.value!)} mm expected inside two hours. The mechanism never changes on this coast: moist Atlantic air meets the first mountain wall, has nowhere to go but up, and up means rain. ${d.count} towns, re-ranked every hour.`
+          : "Bergen takes around 2,250 mm a year and once went 85 straight days without a dry one — the western slopes wring out every Atlantic front that reaches them. The ranking sorts Bergen, Ålesund, Florø, Stavanger and the rest by millimetres once the nowcast lands.",
+      },
+      nb: {
+        title: "Kraftig regn i Norge – sanntidsrangering",
+        label: "Norge",
+        metaTitle: "Kraftig regn i Norge – de våteste stedene live",
+        metaDesc: "Sanntids regnrangering for Norge: hvor de neste to timene gir mest regn når atlantisk fuktighet presses opp vestsiden, oppdatert hver time.",
+        lead: (d) => d.city
+          ? `Det våteste stedet i Norge denne timen er ${d.city}, med ${round(d.value!)} mm ventet innen to timer. Mekanismen er alltid den samme på denne kysten: fuktig atlanterhavsluft møter den første fjellveggen, har ingen annen vei enn opp, og opp betyr regn. ${d.count} steder, rangert på nytt hver time.`
+          : "Bergen får rundt 2 250 mm i året og hadde en gang 85 dager på rad uten en tørr dag — vestsiden vrir ut hver atlantisk front som når fram. Rangeringen sorterer Bergen, Ålesund, Florø, Stavanger og resten etter millimeter så snart nowcastet er inne.",
+      },
+    },
+  },
+  // ══ Norway — whole-country FROST ranking (country "NO", kind frost, en) ══
+  {
+    slug: "frost-norway", kind: "frost", country: "NO", wholeCountry: true, regionSlug: "norway", regionEn: "Norway", inSitemap: true,
+    copy: {
+      en: {
+        title: "Frost in Norway — Live Ranking",
+        label: "Norway",
+        metaTitle: "Frost in Norway — the coldest nights live",
+        metaDesc: "Live frost ranking for Norway: where tonight's low is deepest, from the inland valleys where cold air pools to the northern plateaus, updated hourly.",
+        lead: (d) => d.city
+          ? `Tonight's hardest frost in Norway is at ${d.city}, where the low reaches ${round(d.value!)} °C. Cold air is heavy and Norway is built of valleys: on a clear, calm night it drains off the slopes and settles on the valley floor, which is why the records are inland and never on the coast. ${d.count} places ranked by overnight low.`
+          : "Norway's cold record, −51.4 °C, was set at Karasjok on New Year's Day 1886 in exactly this way — a clear night, no wind, and a valley floor for the cold to collect in. Tonight's lows will be ranked as soon as the forecasts arrive.",
+      },
+      nb: {
+        title: "Frost i Norge – sanntidsrangering",
+        label: "Norge",
+        metaTitle: "Frost i Norge – de kaldeste nettene live",
+        metaDesc: "Sanntids frostrangering for Norge: hvor natta blir kaldest, fra innlandsdalene der kaldlufta samler seg til viddene i nord, oppdatert hver time.",
+        lead: (d) => d.city
+          ? `Hardest frost i Norge i natt er i ${d.city}, der minimumet når ${round(d.value!)} °C. Kald luft er tung og Norge er bygd av daler: en klar, vindstille natt renner den nedover liene og legger seg i bunnen, og det er derfor rekordene står i innlandet og aldri på kysten. ${d.count} steder rangert etter nattens minimum.`
+          : "Norges kulderekord, −51,4 °C, ble satt i Karasjok nyttårsdag 1886 på nøyaktig denne måten — klar natt, vindstille, og en dalbunn for kulda å samle seg i. Nattens minimumer rangeres så snart varslene er inne.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────

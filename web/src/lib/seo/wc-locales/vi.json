@@ -463,6 +463,14 @@
   "leadCity": "Sương giá nặng nhất Ireland đêm nay là ở {city}, nơi nhiệt độ thấp xuống {value} °C. Từ vùng trung du dễ đọng sương giá tới những lòng chảo nội địa khuất gió, bảng xếp hạng trực tiếp này liệt kê {count} nơi có đêm lạnh nhất, cập nhật mỗi giờ.",
   "leadEmpty": "Sương giá ở Ireland đang nặng nhất đêm nay nơi đâu — vùng trung du hay miền tây? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Athlone, Mullingar, Birr, Kilkenny và nhiều nơi khác theo nhiệt độ thấp ban đêm."
  },
+ "frost-norway": {
+  "title": "Sương giá ở Na Uy — bảng xếp hạng trực tiếp",
+  "label": "Na Uy",
+  "metaTitle": "Sương giá ở Na Uy — những đêm lạnh nhất theo thời gian thực",
+  "metaDesc": "Bảng xếp hạng sương giá trực tiếp cho Na Uy: nhiệt độ thấp nhất ban đêm xuống sâu nhất ở đâu, từ các thung lũng nội địa nơi khí lạnh đọng lại tới cao nguyên phía bắc, cập nhật mỗi giờ.",
+  "leadCity": "Sương giá nặng nhất Na Uy đêm nay ở {city}, nơi nhiệt độ thấp nhất chạm {value} °C. Không khí lạnh thì nặng, mà Na Uy lại được dựng nên từ các thung lũng: trong một đêm quang mây lặng gió, nó chảy xuống theo sườn dốc rồi đọng lại dưới đáy — vì thế các kỷ lục đều đứng trong nội địa chứ không bao giờ ở bờ biển. {count} địa phương theo nhiệt độ thấp nhất ban đêm.",
+  "leadEmpty": "Kỷ lục lạnh của Na Uy, −51,4 °C, được lập ở Karasjok đúng ngày đầu năm 1886 theo cách hệt như vậy: đêm quang, lặng gió, và một đáy thung lũng để cái lạnh dồn lại. Nhiệt độ thấp nhất đêm nay sẽ được xếp hạng ngay khi có dự báo."
+ },
  "frost-uk": {
   "title": "Sương giá ở Vương quốc Anh — Bảng xếp hạng trực tiếp",
   "label": "Vương quốc Anh",
@@ -1375,6 +1383,14 @@
   "leadCity": "Trong vài giờ tới, mưa to nhất Nigeria được dự báo ở {city}, với {value} mm. Hơi ẩm tràn vào từ vịnh Bonny giữ cho châu thổ sông Niger và lưu vực sông Cross ẩm ướt nhất suốt các tháng gió mùa. Bảng xếp hạng trực tiếp này sắp {count} thành phố theo lượng mưa còn tới, cập nhật mỗi giờ.",
   "leadEmpty": "Mưa lớn nhất Nigeria trong vài giờ tới có thể rơi ở bất cứ đâu, từ những lạch nước ven biển đến cao nguyên Mambilla. Khi bản dự báo tức thời làm mới, bảng này sẽ liệt kê Port Harcourt, Warri, Calabar và Uyo theo lượng mưa dự kiến."
  },
+ "heavy-rain-norway": {
+  "title": "Mưa lớn ở Na Uy — bảng xếp hạng trực tiếp",
+  "label": "Na Uy",
+  "metaTitle": "Mưa lớn ở Na Uy — những nơi mưa nhiều nhất theo thời gian thực",
+  "metaDesc": "Bảng xếp hạng mưa trực tiếp cho Na Uy: hai giờ tới nơi nào mưa nhiều nhất khi hơi ẩm Đại Tây Dương bị đẩy lên các sườn tây, cập nhật mỗi giờ.",
+  "leadCity": "Nơi mưa nhiều nhất Na Uy trong giờ này là {city}, với {value} mm dự kiến trong hai giờ. Trên dải bờ ấy cơ chế không bao giờ đổi: không khí ẩm Đại Tây Dương đâm vào bức tường núi đầu tiên, chẳng còn lối nào ngoài đi lên, mà đi lên nghĩa là mưa. {count} địa phương, xếp lại mỗi giờ.",
+  "leadEmpty": "Bergen nhận khoảng 2.250 mm mỗi năm và từng trải qua 85 ngày liên tiếp không có lấy một ngày khô — các sườn tây vắt kiệt mọi front Đại Tây Dương chạm tới chúng. Ngay khi có dự báo cực ngắn, bảng xếp hạng sẽ sắp Bergen, Ålesund, Florø, Stavanger và những nơi còn lại theo milimét."
+ },
  "heavy-rain-panama": {
   "title": "Mưa lớn ở Panama — Theo dõi trực tiếp",
   "label": "Panama",
@@ -2022,6 +2038,14 @@
   "metaDesc": "Bảng xếp hạng gió lạnh trực tiếp của Phần Lan: nơi cảm giác lạnh nhất ngay lúc này khi tính cả sức gió, từ Lapland xuôi xuống phía nam, cập nhật mỗi giờ.",
   "leadCity": "Cảm giác lạnh nhất Phần Lan ngay bây giờ là ở {city}, với chỉ số gió lạnh {value} °C. Khi tính cả sức gió từ Lapland xuôi xuống phía nam, bảng xếp hạng trực tiếp này liệt kê {count} nơi có cảm giác lạnh nhất, cập nhật mỗi giờ.",
   "leadEmpty": "Phần Lan đang lạnh buốt nhất nơi đâu — Lapland hay vùng nội địa? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Sodankylä, Kuusamo, Rovaniemi, Kajaani và nhiều nơi khác theo chỉ số gió lạnh."
+ },
+ "wind-chill-norway": {
+  "title": "Nhiệt độ cảm nhận ở Na Uy — bảng xếp hạng trực tiếp",
+  "label": "Na Uy",
+  "metaTitle": "Nhiệt độ cảm nhận ở Na Uy — những giá trị lạnh nhất theo thời gian thực",
+  "metaDesc": "Bảng xếp hạng gió lạnh trực tiếp cho Na Uy: nơi nào lạnh nhất khi tính cả gió, từ bờ biển Finnmark tới các cao nguyên, cập nhật mỗi giờ.",
+  "leadCity": "Tính cả gió, nơi lạnh nhất Na Uy là {city}: {value} °C. Trên bờ biển Finnmark, nhiệt kế hiếm khi là vấn đề — chính luồng không khí từ biển Barents mới là thứ mang đi chút hơi ấm cuối cùng. {count} địa phương, xếp theo nhiệt độ cảm nhận và cập nhật mỗi giờ.",
+  "leadEmpty": "Trên một bờ biển Na Uy trống trải, nhiệt kế là dụng cụ sai: −10 °C với một trận gió mạnh phía sau rút cạn hơi ấm của cơ thể nhanh hơn mức −30 °C lặng gió trong nội địa từng làm được. Bảng xếp hạng sẽ sắp các địa phương Na Uy theo nhiệt độ cảm nhận ngay khi gió và nhiệt độ cùng về."
  },
  "wind-chill-russia": {
   "title": "Gió lạnh ở Nga — Bảng xếp hạng trực tiếp",

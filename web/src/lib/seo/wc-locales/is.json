@@ -463,6 +463,14 @@
   "leadCity": "Harðasta frostið á Írlandi í nótt er við {city}, þar sem lágmarkið fer niður í {value} °C. Frá frostsæknum miðhéruðunum til skjólsælla dæla inn til landsins telur þessi beina röðun {count} köldustu næturstaðina, uppfærð á klukkustundar fresti.",
   "leadEmpty": "Hvar er frostið harðast á Írlandi í nótt — í miðhéruðunum eða vestrinu? Þegar mælingar berast raðar þessi beina röðun Athlone, Mullingar, Birr, Kilkenny og fleirum eftir næturlágmarki."
  },
+ "frost-norway": {
+  "title": "Frost í Noregi — rauntímaröðun",
+  "label": "Noregur",
+  "metaTitle": "Frost í Noregi — köldustu næturnar í rauntíma",
+  "metaDesc": "Rauntímaröðun eftir frosti fyrir Noreg: hvar næturlágmarkið verður dýpst, frá innlandsdölunum þar sem kalt loft safnast fyrir að heiðunum í norðri, uppfært á klukkustundar fresti.",
+  "leadCity": "Harðasta frostið í Noregi í nótt er í {city}, þar sem lágmarkið fer í {value} °C. Kalt loft er þungt og Noregur er byggður úr dölum: heiða, logna nótt rennur það niður hlíðarnar og sest í dalbotninn — þess vegna standa metin inn til landsins en aldrei við ströndina. {count} staðir raðað eftir næturlágmarki.",
+  "leadEmpty": "Kuldamet Noregs, −51,4 °C, var sett í Karasjok á nýársdag 1886 nákvæmlega svona — heiður himinn, logn, og dalbotn fyrir kuldann að safnast í. Næturlágmörkin raðast um leið og spárnar berast."
+ },
  "frost-uk": {
   "title": "Frost í Bretlandi — bein röðun",
   "label": "Bretland",
@@ -1375,6 +1383,14 @@
   "leadCity": "Næstu tvær klukkustundirnar er mestrar úrkomu í Nígeríu að vænta í {city}, {value} mm. Raki sem streymir inn af Bonny-flóa heldur Nígeróseyjunni og Cross River-lægðinni votustum alla monsúnmánuðina. Þessi beina röðun raðar {count} borgum eftir regninu sem enn á eftir að falla og uppfærist á klukkustundar fresti.",
   "leadEmpty": "Mesta úrkoma Nígeríu næstu tvær klukkustundirnar getur allt eins fallið við strandsíkin eða á Mambilla-hálendinu. Þegar skammtímaspáin uppfærist telur þessi röðun Port Harcourt, Warri, Calabar og Uyo eftir væntanlegri úrkomu."
  },
+ "heavy-rain-norway": {
+  "title": "Úrhelli í Noregi — rauntímaröðun",
+  "label": "Noregur",
+  "metaTitle": "Úrhelli í Noregi — blautustu staðirnir í rauntíma",
+  "metaDesc": "Rauntímaröðun eftir úrkomu fyrir Noreg: hvar næstu tvær klukkustundir gefa mesta rigningu þegar rakt Atlantshafsloft þrýstist upp vesturhlíðarnar, uppfært á klukkustundar fresti.",
+  "leadCity": "Blautasti staður Noregs þessa stundina er {city}, með {value} mm von á innan tveggja klukkustunda. Ferlið er alltaf hið sama á þessari strönd: rakt Atlantshafsloft mætir fyrsta fjallveggnum, á enga leið nema upp, og upp þýðir rigningu. {count} staðir, endurraðað á klukkustundar fresti.",
+  "leadEmpty": "Bergen fær um 2.250 mm á ári og fór einu sinni 85 daga í röð án þurrs dags — vesturhlíðarnar vinda hverja Atlantshafslægð sem nær þangað. Um leið og spáin berst raðar listinn Bergen, Ålesund, Florø, Stavanger og hinum eftir millimetrum."
+ },
  "heavy-rain-panama": {
   "title": "Úrhelli í Panama — bein vöktun",
   "label": "Panama",
@@ -2022,6 +2038,14 @@
   "metaDesc": "Bein vindkælingarröðun fyrir Finnland: hvar það finnst kaldast núna með vindinn tekinn með, frá Lapplandi suður eftir, uppfært á klukkustundar fresti.",
   "leadCity": "Kaldast finnst í Finnlandi núna við {city}, vindkæling upp á {value} °C. Þegar vindurinn er tekinn með frá Lapplandi suður eftir telur þessi beina röðun {count} staði þar sem kaldast finnst, uppfærð á klukkustundar fresti.",
   "leadEmpty": "Hvar finnst kaldast í Finnlandi núna — í Lapplandi eða innlandinu? Þegar mælingar berast raðar þessi beina röðun Sodankylä, Kuusamo, Rovaniemi, Kajaani og fleirum eftir vindkælingu."
+ },
+ "wind-chill-norway": {
+  "title": "Vindkæling í Noregi — rauntímaröðun",
+  "label": "Noregur",
+  "metaTitle": "Vindkæling í Noregi — kaldasta upplifaða hitastigið í rauntíma",
+  "metaDesc": "Rauntímaröðun eftir vindkælingu fyrir Noreg: hvar kaldast er þegar vindurinn er talinn með, frá Finnmerkurströnd að heiðunum, uppfært á klukkustundar fresti.",
+  "leadCity": "Þegar vindurinn er talinn með er {city} kaldasti staður Noregs: {value} °C. Á Finnmerkurströnd er hitamælirinn sjaldnast vandinn — það er loftið af Barentshafi sem tekur með sér síðustu hlýjuna. {count} staðir, raðað eftir upplifuðum hita og uppfært á klukkustundar fresti.",
+  "leadEmpty": "Á opinni norskri strönd er hitamælirinn rangt mælitæki: −10 °C með roki á eftir sér tæmir líkama hraðar en logn og −30 °C inn til landsins gera nokkru sinni. Þessi listi raðar norskum stöðum eftir upplifuðum hita um leið og vindur og hiti berast saman."
  },
  "wind-chill-russia": {
   "title": "Vindkæling í Rússlandi — bein röðun",

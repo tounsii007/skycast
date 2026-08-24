@@ -463,6 +463,14 @@
   "leadCity": "The hardest frost in Ireland tonight is at {city}, where the low reaches {value} °C. From the frost-prone midlands to sheltered inland hollows, this live ranking lists the {count} coldest overnight spots, updated hourly.",
   "leadEmpty": "Where is Ireland's frost hardest tonight — the midlands or the west? Once readings arrive, this live ranking sorts Athlone, Mullingar, Birr, Kilkenny and more by overnight low."
  },
+ "frost-norway": {
+  "title": "Frost in Norway â Live Ranking",
+  "label": "Norway",
+  "metaTitle": "Frost in Norway â the coldest nights live",
+  "metaDesc": "Live frost ranking for Norway: where tonight's low is deepest, from the inland valleys where cold air pools to the northern plateaus, updated hourly.",
+  "leadCity": "Tonight's hardest frost in Norway is at {city}, where the low reaches {value} °C. Cold air is heavy and Norway is built of valleys: on a clear, calm night it drains off the slopes and settles on the valley floor, which is why the records are inland and never on the coast. {count} places ranked by overnight low.",
+  "leadEmpty": "Norway's cold record, â51.4 Â°C, was set at Karasjok on New Year's Day 1886 in exactly this way â a clear night, no wind, and a valley floor for the cold to collect in. Tonight's lows will be ranked as soon as the forecasts arrive."
+ },
  "frost-uk": {
   "title": "Frost in the UK — Live Ranking",
   "label": "United Kingdom",
@@ -1375,6 +1383,14 @@
   "leadCity": "Over the next couple of hours the heaviest rain in Nigeria is expected in {city}, with {value} mm. Moisture streaming in off the Bight of Bonny keeps the Niger Delta and the Cross River basin wettest through the monsoon months. This live ranking sorts {count} cities by the rain still to come, updating every hour.",
   "leadEmpty": "Nigeria's heaviest rain over the next couple of hours could land anywhere from the coastal creeks to the Mambilla highlands. When the nowcast refreshes, this ranking lists Port Harcourt, Warri, Calabar and Uyo by expected rainfall."
  },
+ "heavy-rain-norway": {
+  "title": "Heavy Rain in Norway â Live Ranking",
+  "label": "Norway",
+  "metaTitle": "Heavy rain in Norway â the wettest towns live",
+  "metaDesc": "Live rain ranking for Norway: where the next two hours bring the most rain as Atlantic moisture climbs the western slopes, updated hourly.",
+  "leadCity": "Norway's wettest place this hour is {city}, with {value} mm expected inside two hours. The mechanism never changes on this coast: moist Atlantic air meets the first mountain wall, has nowhere to go but up, and up means rain. {count} towns, re-ranked every hour.",
+  "leadEmpty": "Bergen takes around 2,250 mm a year and once went 85 straight days without a dry one â the western slopes wring out every Atlantic front that reaches them. The ranking sorts Bergen, Ãlesund, FlorÃ¸, Stavanger and the rest by millimetres once the nowcast lands."
+ },
  "heavy-rain-panama": {
   "title": "Heavy Rain in Panama — Live Tracker",
   "label": "Panama",
@@ -2022,6 +2038,14 @@
   "metaDesc": "Live wind-chill ranking for Finland: where it feels coldest right now with the wind factored in, from Lapland southward, updated hourly.",
   "leadCity": "It feels coldest in Finland right now at {city}, a wind chill of {value} °C. With the wind factored in from Lapland southward, this live ranking lists the {count} places that feel coldest, updated hourly.",
   "leadEmpty": "Where does Finland feel coldest right now — Lapland or the interior? Once readings arrive, this live ranking sorts Sodankylä, Kuusamo, Rovaniemi, Kajaani and more by wind chill."
+ },
+ "wind-chill-norway": {
+  "title": "Wind Chill in Norway â Live Ranking",
+  "label": "Norway",
+  "metaTitle": "Wind chill in Norway â the coldest felt temperatures live",
+  "metaDesc": "Live wind-chill ranking for Norway: where it feels coldest once the wind is counted, from the Finnmark coast to the mountain plateaus, updated hourly.",
+  "leadCity": "With the wind counted, the coldest place in Norway is {city} at {value} °C. On the Finnmark coast the thermometer is rarely the problem — it is the air coming off the Barents Sea that takes the last of the warmth with it. {count} places, ranked by felt temperature and updated hourly.",
+  "leadEmpty": "The thermometer is the wrong instrument on an exposed Norwegian coast: â10 Â°C with a gale behind it empties a body faster than a still â30 Â°C inland ever will. This ranking sorts Norwegian places by felt temperature as soon as wind and temperature arrive together."
  },
  "wind-chill-russia": {
   "title": "Wind Chill in Russia — Live Ranking",

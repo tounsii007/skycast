@@ -463,6 +463,14 @@
   "leadCity": "Nejtužší mráz má dnes v noci v Irsku {city}, kde minimum klesá na {value} °C. Od mrazivého středu země po chráněné vnitrozemské kotliny tento živý žebříček uvádí {count} nejchladnějších nočních míst, aktualizováno každou hodinu.",
   "leadEmpty": "Kde je v Irsku mráz dnes v noci nejtužší — ve středu země, nebo na západě? Jakmile dorazí měření, tento živý žebříček seřadí města jako Athlone, Mullingar, Birr či Kilkenny podle nočního minima."
  },
+ "frost-norway": {
+  "title": "Mráz v Norsku — živý žebříček",
+  "label": "Norsko",
+  "metaTitle": "Mráz v Norsku — nejchladnější noci živě",
+  "metaDesc": "Živý žebříček mrazu pro Norsko: kde noční minimum klesá nejhlouběji, od vnitrozemských údolí, kde se studený vzduch shromažďuje, po severní plošiny, aktualizováno každou hodinu.",
+  "leadCity": "Nejtužší mráz v Norsku bude dnes v noci v {city}, kde minimum sahá na {value} °C. Studený vzduch je těžký a Norsko je postavené z údolí: za jasné bezvětrné noci stéká po svazích a usazuje se na dně — proto rekordy stojí ve vnitrozemí a nikdy na pobřeží. {count} míst podle nočního minima.",
+  "leadEmpty": "Norský rekord chladu, −51,4 °C, padl v Karasjoku na Nový rok 1886 přesně takhle — jasná noc, bezvětří a dno údolí, kde se chlad mohl nashromáždit. Noční minima se seřadí, jakmile dorazí předpovědi."
+ },
  "frost-uk": {
   "title": "Mráz ve Spojeném království — živý žebříček",
   "label": "Spojené království",
@@ -1375,6 +1383,14 @@
   "leadCity": "V nejbližších dvou hodinách se nejvydatnější déšť v Nigérii očekává ve městě {city}, {value} mm. Vlhký vzduch proudící od Bonnyského zálivu drží deltu Nigeru a povodí řeky Cross v monzunových měsících nejmokřejší. Tento živý žebříček řadí {count} měst podle srážek, které teprve přijdou, a obnovuje se každou hodinu.",
   "leadEmpty": "Nejvydatnější nigerijský déšť příštích dvou hodin může spadnout kdekoli od pobřežních ramen až po vysočinu Mambilla. Až se nowcast obnoví, uvede tento žebříček Port Harcourt, Warri, Calabar a Uyo podle očekávaných srážek."
  },
+ "heavy-rain-norway": {
+  "title": "Přívalový déšť v Norsku — živý žebříček",
+  "label": "Norsko",
+  "metaTitle": "Přívalový déšť v Norsku — nejmokřejší místa živě",
+  "metaDesc": "Živý žebříček srážek pro Norsko: kde nejbližší dvě hodiny přinesou nejvíc deště, když atlantská vlhkost stoupá po západních svazích, aktualizováno každou hodinu.",
+  "leadCity": "Nejmokřejším místem Norska je v tuto hodinu {city}, kde se během dvou hodin čeká {value} mm. Na tom pobřeží se mechanismus nikdy nemění: vlhký atlantský vzduch narazí na první horskou stěnu, jinou cestu než vzhůru nemá, a vzhůru znamená déšť. {count} míst, přeskupovaných každou hodinu.",
+  "leadEmpty": "Bergen dostane kolem 2250 mm ročně a jednou vydržel 85 dní po sobě bez jediného suchého — západní svahy vyždímají každou atlantskou frontu, která k nim dorazí. Jakmile přijde krátkodobá předpověď, žebříček seřadí Bergen, Ålesund, Florø, Stavanger a ostatní podle milimetrů."
+ },
  "heavy-rain-panama": {
   "title": "Vydatný déšť v Panamě — živý tracker",
   "label": "Panama",
@@ -2022,6 +2038,14 @@
   "metaDesc": "Živý žebříček pocitové teploty pro Finsko: kde je právě teď nejchladněji po započtení větru, od Laponska na jih, aktualizováno každou hodinu.",
   "leadCity": "Nejchladněji je právě teď ve Finsku ve městě {city}, s pocitovou teplotou {value} °C. Po započtení větru od Laponska na jih tento živý žebříček uvádí {count} míst, kde je nejchladněji, aktualizováno každou hodinu.",
   "leadEmpty": "Kde je ve Finsku právě teď nejchladněji — v Laponsku, nebo ve vnitrozemí? Jakmile dorazí měření, tento živý žebříček seřadí města jako Sodankylä, Kuusamo, Rovaniemi či Kajaani podle pocitové teploty."
+ },
+ "wind-chill-norway": {
+  "title": "Pocitová teplota v Norsku — živý žebříček",
+  "label": "Norsko",
+  "metaTitle": "Pocitová teplota v Norsku — nejnižší hodnoty živě",
+  "metaDesc": "Živý žebříček ochlazení větrem pro Norsko: kde je nejchladněji, jakmile se započítá vítr, od pobřeží Finnmarku po náhorní plošiny, aktualizováno každou hodinu.",
+  "leadCity": "Se započítaným větrem je nejchladnějším místem Norska {city}: {value} °C. Na pobřeží Finnmarku bývá problémem málokdy teploměr — poslední zbytek tepla odnese vzduch z Barentsova moře. {count} míst, seřazených podle pocitové teploty a obnovovaných každou hodinu.",
+  "leadEmpty": "Na otevřeném norském pobřeží je teploměr špatný přístroj: −10 °C s vichřicí v zádech vysají teplo rychleji, než to kdy dokáže bezvětrných −30 °C ve vnitrozemí. Žebříček seřadí norská místa podle pocitové teploty, jakmile vítr a teplota dorazí spolu."
  },
  "wind-chill-russia": {
   "title": "Pocitová teplota v Rusku — živý žebříček",

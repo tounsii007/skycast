@@ -463,6 +463,14 @@
   "leadCity": "Najtuhší mráz je v Írsku dnes v noci v meste {city}, kde teplota klesne na {value} °C. Od mrazivých centrálnych nížin po závetrné vnútrozemské kotliny uvádza tento živý rebríček {count} miest s najchladnejšou nocou, s hodinovou aktualizáciou.",
   "leadEmpty": "Kde je v Írsku dnes v noci najtuhší mráz — v centrálnych nížinách, alebo na západe? Len čo pribudnú merania, tento živý rebríček zoradí Athlone, Mullingar, Birr, Kilkenny a ďalšie podľa nočného minima."
  },
+ "frost-norway": {
+  "title": "Mráz v Nórsku — živý rebríček",
+  "label": "Nórsko",
+  "metaTitle": "Mráz v Nórsku — najchladnejšie noci naživo",
+  "metaDesc": "Živý rebríček mrazu pre Nórsko: kde nočné minimum klesá najhlbšie, od vnútrozemských dolín, kde sa studený vzduch zhromažďuje, po severné plošiny, aktualizované každú hodinu.",
+  "leadCity": "Najtuhší mráz v Nórsku bude dnes v noci v {city}, kde minimum siaha na {value} °C. Studený vzduch je ťažký a Nórsko je postavené z dolín: za jasnej bezvetrnej noci stečie po svahoch a usadí sa na dne — preto rekordy stoja vo vnútrozemí a nikdy na pobreží. {count} miest podľa nočného minima.",
+  "leadEmpty": "Nórsky rekord chladu, −51,4 °C, padol v Karasjoku na Nový rok 1886 presne takto — jasná noc, bezvetrie a dno doliny, kde sa chlad mohol nazhromaždiť. Nočné minimá sa zoradia, len čo dorazia predpovede."
+ },
  "frost-uk": {
   "title": "Mráz v Spojenom kráľovstve — živý rebríček",
   "label": "Spojené kráľovstvo",
@@ -1375,6 +1383,14 @@
   "leadCity": "V najbližších dvoch hodinách sa najvýdatnejší dážď v Nigérii očakáva v meste {city} s {value} mm. Vlhký vzduch prúdiaci z Bonnského zálivu udržiava deltu Nigeru a povodie rieky Cross počas monzúnových mesiacov najmokrejšie. Tento živý rebríček zoraďuje {count} miest podľa dažďa, ktorý má ešte prísť, s hodinovou aktualizáciou.",
   "leadEmpty": "Najvýdatnejší nigérijský dážď najbližších dvoch hodín môže spadnúť kdekoľvek od pobrežných ramien až po vysočinu Mambilla. Po obnovení nowcastu tento rebríček vypíše Port Harcourt, Warri, Calabar a Uyo podľa očakávaného úhrnu zrážok."
  },
+ "heavy-rain-norway": {
+  "title": "Prívalový dážď v Nórsku — živý rebríček",
+  "label": "Nórsko",
+  "metaTitle": "Prívalový dážď v Nórsku — najmokrejšie miesta naživo",
+  "metaDesc": "Živý rebríček zrážok pre Nórsko: kde najbližšie dve hodiny prinesú najviac dažďa, keď atlantická vlhkosť stúpa po západných svahoch, aktualizované každú hodinu.",
+  "leadCity": "Najmokrejším miestom Nórska je v túto hodinu {city}, kde sa počas dvoch hodín čaká {value} mm. Na tom pobreží sa mechanizmus nikdy nemení: vlhký atlantický vzduch narazí na prvú horskú stenu, inú cestu než nahor nemá, a nahor znamená dážď. {count} miest, preraďovaných každú hodinu.",
+  "leadEmpty": "Bergen dostane okolo 2250 mm ročne a raz vydržal 85 dní po sebe bez jediného suchého — západné svahy vyžmýkajú každý atlantický front, ktorý k nim dorazí. Len čo príde krátkodobá predpoveď, rebríček zoradí Bergen, Ålesund, Florø, Stavanger a ostatné podľa milimetrov."
+ },
  "heavy-rain-panama": {
   "title": "Výdatný dážď v Paname — živé sledovanie",
   "label": "Panama",
@@ -2022,6 +2038,14 @@
   "metaDesc": "Živý rebríček pocitového chladu pre Fínsko: kde je po započítaní vetra práve pocitovo najchladnejšie, od Laponska smerom na juh, aktualizované každú hodinu.",
   "leadCity": "Pocitovo najchladnejšie je vo Fínsku práve teraz v meste {city} s pocitovou teplotou {value} °C. Po započítaní vetra od Laponska smerom na juh uvádza tento živý rebríček {count} miest, kde je pocitovo najchladnejšie, s hodinovou aktualizáciou.",
   "leadEmpty": "Kde je vo Fínsku pocitovo najchladnejšie — v Laponsku, alebo vo vnútrozemí? Len čo pribudnú merania, tento živý rebríček zoradí Sodankylä, Kuusamo, Rovaniemi, Kajaani a ďalšie podľa pocitového chladu."
+ },
+ "wind-chill-norway": {
+  "title": "Pocitová teplota v Nórsku — živý rebríček",
+  "label": "Nórsko",
+  "metaTitle": "Pocitová teplota v Nórsku — najnižšie hodnoty naživo",
+  "metaDesc": "Živý rebríček ochladenia vetrom pre Nórsko: kde je najchladnejšie, keď sa započíta vietor, od pobrežia Finnmarku po náhorné plošiny, aktualizované každú hodinu.",
+  "leadCity": "So započítaným vetrom je najchladnejším miestom Nórska {city}: {value} °C. Na pobreží Finnmarku býva problémom málokedy teplomer — posledný zvyšok tepla odnesie vzduch z Barentsovho mora. {count} miest, zoradených podľa pocitovej teploty a obnovovaných každú hodinu.",
+  "leadEmpty": "Na otvorenom nórskom pobreží je teplomer nesprávny prístroj: −10 °C s víchricou v chrbte vysajú teplo rýchlejšie, než to kedy dokáže bezvetrných −30 °C vo vnútrozemí. Rebríček zoradí nórske miesta podľa pocitovej teploty, len čo vietor a teplota dorazia spolu."
  },
  "wind-chill-russia": {
   "title": "Pocitový chlad v Rusku — živý rebríček",

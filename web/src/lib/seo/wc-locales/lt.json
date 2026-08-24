@@ -463,6 +463,14 @@
   "leadCity": "Stipriausia šalna Airijoje šiąnakt — {city}, kur minimumas nukrenta iki {value} °C. Nuo šalnoms imlių vidurio lygumų iki priedangoje esančių žemumų šis tiesioginis reitingas išvardija {count} šalčiausias nakties vietas ir atnaujinamas kas valandą.",
   "leadEmpty": "Kur šiąnakt Airijoje stipriausia šalna — vidurio lygumose ar vakaruose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal nakties minimumą surikiuos Athlone, Mullingar, Birr, Kilkenny ir kitus."
  },
+ "frost-norway": {
+  "title": "Šalnos Norvegijoje — tiesioginė rikiuotė",
+  "label": "Norvegija",
+  "metaTitle": "Šalnos Norvegijoje — šalčiausios naktys tiesiogiai",
+  "metaDesc": "Tiesioginė šalnų rikiuotė Norvegijai: kur nakties minimumas nusileidžia žemiausiai, nuo vidaus slėnių, kuriuose kaupiasi šaltas oras, iki šiaurės plynaukščių, atnaujinama kas valandą.",
+  "leadCity": "Stipriausia šalna Norvegijoje šiąnakt bus {city}, kur minimumas siekia {value} °C. Šaltas oras sunkus, o Norvegija sudėta iš slėnių: giedrą, bevėją naktį jis nuteka šlaitais ir nusėda dugne — todėl rekordai stovi šalies gilumoje, o niekada pakrantėje. {count} vietovių pagal nakties minimumą.",
+  "leadEmpty": "Norvegijos šalčio rekordas, −51,4 °C, buvo pasiektas Karasjoke 1886-ųjų Naujųjų metų dieną būtent taip — giedra naktis, bevėjis ir slėnio dugnas, kuriame šaltis galėjo susikaupti. Nakties minimumai bus surikiuoti, kai tik ateis prognozės."
+ },
  "frost-uk": {
   "title": "Šalna Jungtinėje Karalystėje — tiesioginis reitingas",
   "label": "Jungtinė Karalystė",
@@ -1375,6 +1383,14 @@
   "leadCity": "Artimiausiomis dviem valandomis smarkiausio lietaus Nigerijoje tikimasi mieste {city} — {value} mm. Nuo Bonio įlankos plūstanti drėgmė musonų mėnesiais šlapiausius palieka Nigerio deltą ir Kroso upės baseiną. Šis tiesioginis reitingas rikiuoja {count} miestus pagal dar laukiamą lietų ir atnaujinamas kas valandą.",
   "leadEmpty": "Smarkiausias artimiausių valandų lietus Nigerijoje gali iškristi bet kur — nuo pajūrio protakų iki Mambilos aukštumų. Kai prognozė atsinaujins, šis reitingas pagal laukiamus kritulius išvardys Port Harkortą, Varį, Kalabarą ir Ują."
  },
+ "heavy-rain-norway": {
+  "title": "Smarkus lietus Norvegijoje — tiesioginė rikiuotė",
+  "label": "Norvegija",
+  "metaTitle": "Smarkus lietus Norvegijoje — šlapiausios vietovės tiesiogiai",
+  "metaDesc": "Tiesioginė kritulių rikiuotė Norvegijai: kur artimiausios dvi valandos duos daugiausia lietaus, kai Atlanto drėgmė kopia vakariniais šlaitais, atnaujinama kas valandą.",
+  "leadCity": "Šlapiausia vieta Norvegijoje šią valandą yra {city}, kur per dvi valandas laukiama {value} mm. Toje pakrantėje mechanizmas nesikeičia niekada: drėgnas Atlanto oras atsimuša į pirmą kalnų sieną, kito kelio nei aukštyn neturi, o aukštyn reiškia lietų. {count} vietovių, perrikiuojamų kas valandą.",
+  "leadEmpty": "Bergenas per metus gauna apie 2250 mm ir kartą ištvėrė 85 dienas iš eilės be nė vienos sausos — vakariniai šlaitai išgręžia kiekvieną Atlanto frontą, kuris juos pasiekia. Kai tik ateis trumpalaikė prognozė, rikiuotė surikiuos Bergeną, Olesundą, Fliorą, Stavangerį ir kitas pagal milimetrus."
+ },
  "heavy-rain-panama": {
   "title": "Smarkus lietus Panamoje — tiesioginis sekiklis",
   "label": "Panama",
@@ -2022,6 +2038,14 @@
   "metaDesc": "Tiesioginis vėjo pojūčio temperatūros reitingas Suomijai: kur šiuo metu jaučiama šalčiausia įvertinus vėją, nuo Laplandijos į pietus, atnaujinama kas valandą.",
   "leadCity": "Šalčiausia Suomijoje dabar jaučiama {city}, kur vėjo pojūčio temperatūra siekia {value} °C. Įvertinus vėją nuo Laplandijos į pietus, šis tiesioginis reitingas išvardija {count} vietas, kuriose jaučiama šalčiausia, ir atnaujinamas kas valandą.",
   "leadEmpty": "Kur šiuo metu Suomijoje jaučiama šalčiausia — Laplandijoje ar krašto viduje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal vėjo pojūčio temperatūrą surikiuos Sodankiulę, Kuusamą, Rovaniemį, Kajanį ir kitus."
+ },
+ "wind-chill-norway": {
+  "title": "Vėjo vėsa Norvegijoje — tiesioginė rikiuotė",
+  "label": "Norvegija",
+  "metaTitle": "Vėjo vėsa Norvegijoje — šalčiausi pojūčiai tiesiogiai",
+  "metaDesc": "Tiesioginė vėjo vėsos rikiuotė Norvegijai: kur šalčiausia įskaičiavus vėją, nuo Finmarko pakrantės iki plynaukščių, atnaujinama kas valandą.",
+  "leadCity": "Įskaičiavus vėją, šalčiausia vieta Norvegijoje yra {city}: {value} °C. Finmarko pakrantėje termometras retai būna bėda — paskutinę šilumą nusineša oras nuo Barenco jūros. {count} vietovių, surikiuotų pagal pojūtį ir atnaujinamų kas valandą.",
+  "leadEmpty": "Atviroje Norvegijos pakrantėje termometras yra netinkamas prietaisas: −10 °C su audra už nugaros ištuština kūną greičiau, nei kada nors padarys bevėjis −30 °C šalies gilumoje. Rikiuotė surikiuos Norvegijos vietoves pagal pojūtį, kai tik vėjas ir temperatūra ateis kartu."
  },
  "wind-chill-russia": {
   "title": "Vėjo pojūčio temperatūra Rusijoje — tiesioginis reitingas",

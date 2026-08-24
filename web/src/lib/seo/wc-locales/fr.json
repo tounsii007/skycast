@@ -463,6 +463,14 @@
   "leadCity": "La gelée la plus forte d'Irlande cette nuit se situe à {city}, où le mercure descend à {value} °C. Des Midlands sujets au gel aux cuvettes abritées de l'intérieur, ce classement en direct recense les {count} lieux les plus froids de la nuit, actualisé chaque heure.",
   "leadEmpty": "Où la gelée est-elle la plus forte en Irlande cette nuit — dans les Midlands ou dans l'ouest ? Dès l'arrivée des relevés, ce classement en direct trie Athlone, Mullingar, Birr, Kilkenny et d'autres par minimale nocturne."
  },
+ "frost-norway": {
+  "title": "Gel en Norvège — classement en direct",
+  "label": "Norvège",
+  "metaTitle": "Gel en Norvège — les nuits les plus froides en direct",
+  "metaDesc": "Classement du gel en direct pour la Norvège : où la minimale nocturne descend le plus bas, des vallées intérieures où l'air froid s'accumule aux plateaux du nord, actualisé chaque heure.",
+  "leadCity": "Le gel le plus dur de Norvège cette nuit est à {city}, où la minimale atteint {value} °C. L'air froid est lourd et la Norvège est faite de vallées : par nuit claire et sans vent, il descend les pentes et se dépose au fond, et c'est pourquoi les records sont à l'intérieur et jamais sur la côte. {count} localités classées par minimale nocturne.",
+  "leadEmpty": "Le record de froid norvégien, −51,4 °C, a été établi à Karasjok le jour de l'An 1886 exactement ainsi : nuit claire, pas de vent, et un fond de vallée où le froid a pu s'accumuler. Les minimales de la nuit seront classées dès l'arrivée des prévisions."
+ },
  "frost-uk": {
   "title": "Gelées au Royaume-Uni — classement en direct",
   "label": "Royaume-Uni",
@@ -1375,6 +1383,14 @@
   "leadCity": "Dans les deux prochaines heures, les pluies les plus fortes du Nigeria sont attendues à {city}, avec {value} mm. L'humidité venue de la baie de Bonny maintient le delta du Niger et le bassin de la Cross River au premier rang des régions arrosées pendant les mois de mousson. Ce classement en direct trie {count} villes selon la pluie encore à venir, avec une actualisation toutes les heures.",
   "leadEmpty": "Les pluies les plus fortes du Nigeria dans les deux heures à venir peuvent tomber n'importe où, des criques du littoral aux hautes terres de Mambilla. À la prochaine actualisation de la prévision immédiate, ce classement répertorie Port Harcourt, Warri, Calabar et Uyo selon les précipitations attendues."
  },
+ "heavy-rain-norway": {
+  "title": "Fortes pluies en Norvège — classement en direct",
+  "label": "Norvège",
+  "metaTitle": "Fortes pluies en Norvège — les localités les plus arrosées en direct",
+  "metaDesc": "Classement des pluies en direct pour la Norvège : où les deux prochaines heures apporteront le plus d'eau quand l'humidité atlantique remonte les versants ouest, actualisé chaque heure.",
+  "leadCity": "L'endroit le plus arrosé de Norvège cette heure-ci est {city}, avec {value} mm attendus en deux heures. Le mécanisme ne change jamais sur cette côte : l'air atlantique humide bute sur le premier mur de montagne, n'a d'autre issue que de monter, et monter veut dire pluie. {count} localités, reclassées toutes les heures.",
+  "leadEmpty": "Bergen reçoit environ 2 250 mm par an et a connu 85 jours d'affilée sans un seul au sec : les versants ouest essorent chaque front atlantique qui les atteint. Dès l'arrivée du nowcast, le classement triera Bergen, Ålesund, Florø, Stavanger et les autres par millimètres."
+ },
  "heavy-rain-panama": {
   "title": "Fortes pluies au Panama — suivi en direct",
   "label": "Panama",
@@ -2022,6 +2038,14 @@
   "metaDesc": "Classement du refroidissement éolien en direct pour la Finlande : où le froid ressenti est le plus vif en ce moment une fois le vent pris en compte, de la Laponie vers le sud, actualisé chaque heure.",
   "leadCity": "C'est à {city} que le froid ressenti est le plus mordant en Finlande en ce moment, avec un refroidissement éolien de {value} °C. Une fois le vent pris en compte, de la Laponie vers le sud, ce classement en direct recense les {count} lieux où le froid ressenti est le plus vif, actualisé chaque heure.",
   "leadEmpty": "Où le froid ressenti est-il le plus vif en Finlande en ce moment — en Laponie ou à l'intérieur des terres ? Dès l'arrivée des relevés, ce classement en direct trie Sodankylä, Kuusamo, Rovaniemi, Kajaani et d'autres par refroidissement éolien."
+ },
+ "wind-chill-norway": {
+  "title": "Refroidissement éolien en Norvège — classement en direct",
+  "label": "Norvège",
+  "metaTitle": "Refroidissement éolien en Norvège — les ressentis les plus froids en direct",
+  "metaDesc": "Classement du refroidissement éolien en direct pour la Norvège : où il fait le plus froid une fois le vent compté, de la côte du Finnmark aux hauts plateaux, actualisé chaque heure.",
+  "leadCity": "Le vent compté, l'endroit le plus froid de Norvège est {city} : {value} °C. Sur la côte du Finnmark, le thermomètre est rarement le problème — c'est l'air venu de la mer de Barents qui emporte le dernier reste de chaleur. {count} localités, classées par ressenti et actualisées chaque heure.",
+  "leadEmpty": "Sur une côte norvégienne exposée, le thermomètre est le mauvais instrument : −10 °C avec un coup de vent derrière vident un corps plus vite que −30 °C sans vent à l'intérieur des terres. Ce classement trie les localités norvégiennes par ressenti dès que vent et température arrivent ensemble."
  },
  "wind-chill-russia": {
   "title": "Refroidissement éolien en Russie — classement en direct",

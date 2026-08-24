@@ -463,6 +463,14 @@
   "leadCity": "İrlanda'da bu gece en sert ayaz {city}, gece en düşüğü {value} °C. Ayaza yatkın orta bölgeden korunaklı iç çukurlara bu canlı sıralama, gece en soğuk {count} noktayı saat başı güncelleyerek listeler.",
   "leadEmpty": "İrlanda'da ayaz bu gece en sert nerede — orta bölgede mi, batıda mı? Ölçümler geldiğinde bu canlı sıralama Athlone, Mullingar, Birr, Kilkenny ve daha fazlasını gece en düşük sıcaklığına göre dizer."
  },
+ "frost-norway": {
+  "title": "Norveç'te don — canlı sıralama",
+  "label": "Norveç",
+  "metaTitle": "Norveç'te don — en soğuk geceler canlı",
+  "metaDesc": "Norveç için canlı don sıralaması: gece en düşük değerin nerede en aşağı indiği, soğuk havanın biriktiği iç vadilerden kuzeyin yaylalarına, saat başı güncellenir.",
+  "leadCity": "Norveç'in bu geceki en sert donu {city} çevresinde; en düşük değer {value} °C'ye iniyor. Soğuk hava ağırdır ve Norveç vadilerden kuruludur: açık, rüzgârsız bir gecede yamaçlardan aşağı akar ve vadi tabanına oturur — rekorların iç kesimde durmasının, kıyıda hiç görülmemesinin sebebi budur. {count} yer gece en düşüğüne göre.",
+  "leadEmpty": "Norveç'in soğuk rekoru olan −51,4 °C, 1886 yılbaşında Karasjok'ta tam olarak böyle kırıldı: açık gece, rüzgârsızlık ve soğuğun birikebileceği bir vadi tabanı. Bu gecenin en düşükleri, tahminler gelir gelmez sıralanacak."
+ },
  "frost-uk": {
   "title": "Birleşik Krallık'ta Ayaz — Canlı Sıralama",
   "label": "Birleşik Krallık",
@@ -1375,6 +1383,14 @@
   "leadCity": "Önümüzdeki birkaç saatte Nijerya'nın en şiddetli yağışı {value} mm ile {city} için bekleniyor. Bonny Körfezi'nden akan nem, muson ayları boyunca Nijer Deltası'nı ve Cross River havzasını en ıslak bölgeler olarak tutuyor. Bu canlı sıralama {count} şehri gelmekte olan yağışa göre diziyor ve her saat güncelleniyor.",
   "leadEmpty": "Nijerya'da önümüzdeki birkaç saatin en şiddetli yağışı kıyı derelerinden Mambilla yaylalarına kadar her yere düşebilir. Nowcast yenilendiğinde bu sıralama Port Harcourt, Warri, Calabar ve Uyo'yu beklenen yağış miktarına göre listeler."
  },
+ "heavy-rain-norway": {
+  "title": "Norveç'te şiddetli yağmur — canlı sıralama",
+  "label": "Norveç",
+  "metaTitle": "Norveç'te şiddetli yağmur — en ıslak yerler canlı",
+  "metaDesc": "Norveç için canlı yağış sıralaması: Atlantik nemi batı yamaçlarına tırmanırken önümüzdeki iki saatte en çok yağmurun nereye düşeceği, saat başı güncellenir.",
+  "leadCity": "Norveç'in bu saatteki en ıslak yeri {city}; iki saat içinde {value} mm bekleniyor. O kıyıda mekanizma hiç değişmez: nemli Atlantik havası ilk dağ duvarına toslar, yukarıdan başka yolu kalmaz, yukarısı ise yağmur demektir. {count} yer, saat başı yeniden sıralanıyor.",
+  "leadEmpty": "Bergen yılda 2.250 mm kadar alır ve bir keresinde tek bir kuru gün görmeden 85 gün geçirdi — batı yamaçları kendisine ulaşan her Atlantik cephesini sıkar. Kısa vadeli tahmin gelir gelmez sıralama Bergen, Ålesund, Florø, Stavanger ve diğerlerini milimetreye göre dizecek."
+ },
  "heavy-rain-panama": {
   "title": "Panama'da Şiddetli Yağış — Canlı Takip",
   "label": "Panama",
@@ -2022,6 +2038,14 @@
   "metaDesc": "Finlandiya için canlı rüzgâr soğuğu sıralaması: rüzgâr da hesaba katıldığında şu an en soğuk hissedilen yerler, Laponya'dan güneye, saat başı güncellenir.",
   "leadCity": "Finlandiya'da şu an en soğuk hissedilen yer {city}, rüzgâr soğuğu {value} °C. Laponya'dan güneye rüzgâr da hesaba katıldığında bu canlı sıralama, en soğuk hissedilen {count} yeri saat başı güncelleyerek listeler.",
   "leadEmpty": "Finlandiya şu an en soğuk nerede hissediliyor — Laponya'da mı, iç kesimlerde mi? Ölçümler geldiğinde bu canlı sıralama Sodankylä, Kuusamo, Rovaniemi, Kajaani ve daha fazlasını rüzgâr soğuğuna göre dizer."
+ },
+ "wind-chill-norway": {
+  "title": "Norveç'te hissedilen sıcaklık — canlı sıralama",
+  "label": "Norveç",
+  "metaTitle": "Norveç'te hissedilen sıcaklık — en düşük değerler canlı",
+  "metaDesc": "Norveç için canlı rüzgâr soğutması sıralaması: rüzgâr hesaba katıldığında nerenin en soğuk olduğu, Finnmark kıyısından yaylalara, saat başı güncellenir.",
+  "leadCity": "Rüzgâr hesaba katıldığında Norveç'in en soğuk yeri {city}: {value} °C. Finnmark kıyısında sorun nadiren termometredir — son kalan sıcaklığı Barents Denizi'nden gelen hava alıp götürür. {count} yer, hissedilen sıcaklığa göre dizilmiş ve saat başı güncelleniyor.",
+  "leadEmpty": "Açık bir Norveç kıyısında termometre yanlış alettir: arkasında fırtına olan −10 °C, iç kesimdeki rüzgârsız −30 °C'nin hiçbir zaman yapamayacağı hızda bir bedeni boşaltır. Bu sıralama, rüzgâr ile sıcaklık birlikte geldiği anda Norveç yerlerini hissedilen sıcaklığa göre dizecek."
  },
  "wind-chill-russia": {
   "title": "Rusya'da Rüzgâr Soğuğu — Canlı Sıralama",

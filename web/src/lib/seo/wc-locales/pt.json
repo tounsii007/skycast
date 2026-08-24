@@ -463,6 +463,14 @@
   "leadCity": "A geada mais intensa na Irlanda esta noite é em {city}, onde a mínima chega aos {value} °C. Das terras centrais propensas à geada às depressões abrigadas do interior, este ranking em direto reúne os {count} pontos mais frios da noite, atualizado de hora a hora.",
   "leadEmpty": "Onde é mais intensa a geada na Irlanda esta noite — nas terras centrais ou no oeste? Assim que chegarem os dados, este ranking em direto ordena Athlone, Mullingar, Birr, Kilkenny e outras por mínima noturna."
  },
+ "frost-norway": {
+  "title": "Geada na Noruega — ranking em direto",
+  "label": "Noruega",
+  "metaTitle": "Geada na Noruega — as noites mais frias em direto",
+  "metaDesc": "Ranking da geada em direto para a Noruega: onde a mínima noturna desce mais, dos vales interiores onde o ar frio se acumula aos planaltos do norte, atualizado a cada hora.",
+  "leadCity": "A geada mais dura da Noruega esta noite é em {city}, onde a mínima chega a {value} °C. O ar frio é pesado e a Noruega é feita de vales: numa noite limpa e sem vento desce pelas encostas e assenta no fundo, e é por isso que os recordes estão no interior e nunca na costa. {count} localidades ordenadas pela mínima noturna.",
+  "leadEmpty": "O recorde de frio norueguês, −51,4 °C, foi marcado em Karasjok no dia de Ano Novo de 1886 exatamente assim: noite limpa, sem vento e um fundo de vale onde o frio se pôde juntar. As mínimas desta noite serão ordenadas assim que chegarem as previsões."
+ },
  "frost-uk": {
   "title": "Geada no Reino Unido — Ranking em direto",
   "label": "Reino Unido",
@@ -1375,6 +1383,14 @@
   "leadCity": "Nas próximas duas horas, a chuva mais forte da Nigéria é esperada em {city}, com {value} mm. A humidade que entra pela baía de Bonny mantém o delta do Níger e a bacia do rio Cross como as zonas mais chuvosas ao longo dos meses de monção. Este ranking em direto ordena {count} cidades pela chuva que ainda está para cair e atualiza-se a cada hora.",
   "leadEmpty": "A chuva mais forte das próximas duas horas na Nigéria tanto pode cair nos esteiros do litoral como nos planaltos de Mambila. Quando a previsão imediata for atualizada, este ranking lista Port Harcourt, Warri, Calabar e Uyo pela precipitação esperada."
  },
+ "heavy-rain-norway": {
+  "title": "Chuva forte na Noruega — ranking em direto",
+  "label": "Noruega",
+  "metaTitle": "Chuva forte na Noruega — as localidades mais chuvosas em direto",
+  "metaDesc": "Ranking da chuva em direto para a Noruega: onde as próximas duas horas trazem mais água quando a humidade atlântica sobe as encostas ocidentais, atualizado a cada hora.",
+  "leadCity": "O ponto mais chuvoso da Noruega nesta hora é {city}, com {value} mm previstos em duas horas. Naquela costa o mecanismo nunca muda: o ar atlântico húmido embate na primeira parede de montanha, não lhe resta caminho senão subir, e subir quer dizer chuva. {count} localidades, reordenadas a cada hora.",
+  "leadEmpty": "Bergen recebe cerca de 2250 mm por ano e chegou a somar 85 dias seguidos sem um seco: as encostas ocidentais espremem todas as frentes atlânticas que ali chegam. Assim que chegar o nowcast, o ranking ordena Bergen, Ålesund, Florø, Stavanger e as restantes por milímetros."
+ },
  "heavy-rain-panama": {
   "title": "Chuva forte no Panamá — Monitor em direto",
   "label": "Panamá",
@@ -2022,6 +2038,14 @@
   "metaDesc": "Ranking da sensação térmica em direto na Finlândia: onde faz mais frio neste momento, já contando com o vento, da Lapónia para sul, atualizado de hora a hora.",
   "leadCity": "Neste momento, o maior frio na Finlândia sente-se em {city}, com uma sensação térmica de {value} °C. Já contando com o vento, da Lapónia para sul, este ranking em direto reúne os {count} lugares onde faz mais frio, atualizado de hora a hora.",
   "leadEmpty": "Onde faz mais frio na Finlândia agora — na Lapónia ou no interior? Assim que chegarem os dados, este ranking em direto ordena Sodankylä, Kuusamo, Rovaniemi, Kajaani e outras por sensação térmica."
+ },
+ "wind-chill-norway": {
+  "title": "Sensação térmica na Noruega — ranking em direto",
+  "label": "Noruega",
+  "metaTitle": "Sensação térmica na Noruega — os valores mais frios em direto",
+  "metaDesc": "Ranking em direto do arrefecimento pelo vento para a Noruega: onde está mais frio depois de contar o vento, da costa de Finnmark aos planaltos, atualizado a cada hora.",
+  "leadCity": "Contando o vento, o lugar mais frio da Noruega é {city}: {value} °C. Na costa de Finnmark o termómetro raramente é o problema — é o ar vindo do mar de Barents que leva o último resto de calor. {count} localidades, ordenadas por sensação térmica e atualizadas a cada hora.",
+  "leadEmpty": "Numa costa norueguesa exposta o termómetro é o instrumento errado: −10 °C com uma ventania atrás esvaziam um corpo mais depressa do que alguma vez farão −30 °C sem vento no interior. Este ranking ordena as localidades norueguesas por sensação térmica assim que vento e temperatura chegarem juntos."
  },
  "wind-chill-russia": {
   "title": "Sensação térmica na Rússia — Ranking em direto",

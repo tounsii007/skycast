@@ -463,6 +463,14 @@
   "leadCity": "La gelata più intensa in Irlanda questa notte è a {city}, dove la minima scende a {value} °C. Dalle Midlands soggette alle gelate alle conche interne riparate, questa classifica in diretta elenca le {count} località più fredde della notte, aggiornata ogni ora.",
   "leadEmpty": "Dove la gelata è più intensa in Irlanda questa notte, nelle Midlands o a ovest? Appena arrivano i dati, questa classifica in diretta ordina Athlone, Mullingar, Birr, Kilkenny e altre località per minima notturna."
  },
+ "frost-norway": {
+  "title": "Gelo in Norvegia — classifica in tempo reale",
+  "label": "Norvegia",
+  "metaTitle": "Gelo in Norvegia — le notti più fredde in tempo reale",
+  "metaDesc": "Classifica del gelo in tempo reale per la Norvegia: dove la minima notturna scende più in basso, dalle valli interne dove l'aria fredda ristagna agli altopiani del nord, aggiornata ogni ora.",
+  "leadCity": "Il gelo più duro della Norvegia stanotte è a {city}, dove la minima tocca {value} °C. L'aria fredda è pesante e la Norvegia è fatta di valli: in una notte serena e senza vento scende lungo i pendii e si posa sul fondo, ed è per questo che i record stanno nell'entroterra e mai sulla costa. {count} località ordinate per minima notturna.",
+  "leadEmpty": "Il record di freddo norvegese, −51,4 °C, fu fissato a Karasjok il primo gennaio del 1886 esattamente così: notte serena, niente vento e un fondovalle in cui il freddo poté raccogliersi. Le minime di stanotte saranno ordinate appena arrivano le previsioni."
+ },
  "frost-uk": {
   "title": "Gelo nel Regno Unito — Classifica in diretta",
   "label": "Regno Unito",
@@ -1375,6 +1383,14 @@
   "leadCity": "Nelle prossime due ore la pioggia più intensa della Nigeria è attesa a {city}, con {value} mm. L'umidità che risale dal golfo di Bonny tiene il delta del Niger e il bacino del Cross River fra le zone più bagnate per tutti i mesi del monsone. Questa classifica in diretta ordina {count} città per la pioggia ancora attesa, con aggiornamento ogni ora.",
   "leadEmpty": "Nelle prossime due ore la pioggia più forte della Nigeria può cadere ovunque, dai canali costieri all'altopiano di Mambilla. Quando il nowcast si aggiorna, questa classifica elenca Port Harcourt, Warri, Calabar e Uyo per pioggia prevista."
  },
+ "heavy-rain-norway": {
+  "title": "Pioggia intensa in Norvegia — classifica in tempo reale",
+  "label": "Norvegia",
+  "metaTitle": "Pioggia intensa in Norvegia — le località più bagnate in tempo reale",
+  "metaDesc": "Classifica della pioggia in tempo reale per la Norvegia: dove le prossime due ore porteranno più acqua quando l'umidità atlantica risale i versanti occidentali, aggiornata ogni ora.",
+  "leadCity": "Il posto più bagnato della Norvegia in quest'ora è {city}, con {value} mm attesi entro due ore. Su quella costa il meccanismo non cambia mai: l'aria atlantica umida sbatte contro la prima parete di montagna, non ha altra strada che salire, e salire vuol dire pioggia. {count} località, riordinate ogni ora.",
+  "leadEmpty": "Bergen prende circa 2.250 mm all'anno e una volta ha messo insieme 85 giorni di fila senza uno asciutto: i versanti occidentali strizzano ogni fronte atlantico che li raggiunge. Appena arriva il nowcast la classifica ordina Bergen, Ålesund, Florø, Stavanger e le altre per millimetri."
+ },
  "heavy-rain-panama": {
   "title": "Piogge intense a Panama — Monitoraggio in diretta",
   "label": "Panama",
@@ -2022,6 +2038,14 @@
   "metaDesc": "Classifica del freddo percepito in tempo reale per la Finlandia: dove fa più freddo in questo momento tenendo conto del vento, dalla Lapponia verso sud, aggiornata ogni ora.",
   "leadCity": "In questo momento in Finlandia il freddo più pungente si sente a {city}, con una temperatura percepita di {value} °C. Tenendo conto del vento dalla Lapponia verso sud, questa classifica in diretta elenca le {count} località dove fa più freddo, aggiornata ogni ora.",
   "leadEmpty": "Dove fa più freddo in Finlandia in questo momento, in Lapponia o nell'entroterra? Appena arrivano i dati, questa classifica in diretta ordina Sodankylä, Kuusamo, Rovaniemi, Kajaani e altre località per temperatura percepita."
+ },
+ "wind-chill-norway": {
+  "title": "Temperatura percepita in Norvegia — classifica in tempo reale",
+  "label": "Norvegia",
+  "metaTitle": "Temperatura percepita in Norvegia — i valori più freddi in tempo reale",
+  "metaDesc": "Classifica in tempo reale del raffreddamento da vento per la Norvegia: dove fa più freddo una volta contato il vento, dalla costa del Finnmark agli altopiani, aggiornata ogni ora.",
+  "leadCity": "Contando il vento, il posto più freddo della Norvegia è {city}: {value} °C. Sulla costa del Finnmark il termometro non è quasi mai il problema — è l'aria che arriva dal mare di Barents a portare via l'ultimo calore rimasto. {count} località, ordinate per percepita e aggiornate ogni ora.",
+  "leadEmpty": "Su una costa norvegese esposta il termometro è lo strumento sbagliato: −10 °C con una burrasca alle spalle svuotano un corpo più in fretta di quanto facciano −30 °C senza vento nell'entroterra. Questa classifica ordina le località norvegesi per percepita non appena vento e temperatura arrivano insieme."
  },
  "wind-chill-russia": {
   "title": "Temperatura percepita in Russia — Classifica in diretta",

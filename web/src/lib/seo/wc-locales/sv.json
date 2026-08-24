@@ -463,6 +463,14 @@
   "leadCity": "Hårdast frost på Irland i natt råder vid {city}, där temperaturen sjunker till {value} °C. Från det frostbenägna Midlands till skyddade inlandssänkor listar denna liveranking de {count} kallaste nattplatserna, uppdaterad varje timme.",
   "leadEmpty": "Var är frosten hårdast på Irland i natt — i Midlands eller i väster? Så snart mätvärden kommer in sorterar denna liveranking Athlone, Mullingar, Birr, Kilkenny med flera efter nattens lägsta temperatur."
  },
+ "frost-norway": {
+  "title": "Frost i Norge — liveranking",
+  "label": "Norge",
+  "metaTitle": "Frost i Norge — de kallaste nätterna live",
+  "metaDesc": "Liveranking efter frost för Norge: var nattens lägsta blir kallast, från inlandsdalarna där kalluften samlas till vidderna i norr, uppdaterad varje hel timme.",
+  "leadCity": "Hårdast frost i Norge i natt blir det i {city}, där minimum når {value} °C. Kall luft är tung och Norge är byggt av dalar: en klar, vindstilla natt rinner den nedför sluttningarna och lägger sig i botten — därför står rekorden i inlandet och aldrig vid kusten. {count} platser efter nattens lägsta.",
+  "leadEmpty": "Norges köldrekord, −51,4 °C, sattes i Karasjok på nyårsdagen 1886 på precis det sättet — klar natt, vindstilla och en dalbotten för kylan att samlas i. Nattens lägsta rangordnas så snart prognoserna är inne."
+ },
  "frost-uk": {
   "title": "Frost i Storbritannien — liveranking",
   "label": "Storbritannien",
@@ -1375,6 +1383,14 @@
   "leadCity": "De närmaste timmarna väntas Nigerias kraftigaste regn falla i {city}, med {value} mm. Fuktig luft som strömmar in från Bonnybukten håller Nigerdeltat och Cross Rivers flodområde blötast genom monsunmånaderna. Denna liveranking sorterar {count} städer efter det regn som återstår, uppdaterad varje timme.",
   "leadEmpty": "Nigerias kraftigaste regn de närmaste timmarna kan hamna var som helst mellan kustens flodarmar och Mambillahöglandet. När nowcasten uppdateras listar denna ranking Port Harcourt, Warri, Calabar och Uyo efter väntad nederbörd."
  },
+ "heavy-rain-norway": {
+  "title": "Kraftigt regn i Norge — liveranking",
+  "label": "Norge",
+  "metaTitle": "Kraftigt regn i Norge — de blötaste platserna live",
+  "metaDesc": "Liveranking efter regn för Norge: var de närmaste två timmarna ger mest regn när atlantisk fukt pressas upp längs västsidan, uppdaterad varje hel timme.",
+  "leadCity": "Blötast i Norge den här timmen är {city}, med {value} mm väntat inom två timmar. Mekanismen är alltid densamma på den kusten: fuktig atlantluft möter den första fjällväggen, har ingen annan väg än uppåt, och uppåt betyder regn. {count} platser, omrangordnade varje timme.",
+  "leadEmpty": "Bergen får omkring 2 250 mm om året och hade en gång 85 dagar i rad utan en torr — västsidan vrider ur varje atlantisk front som når fram. Så snart nowcasten är inne sorterar rankingen Bergen, Ålesund, Florø, Stavanger och de övriga efter millimeter."
+ },
  "heavy-rain-panama": {
   "title": "Kraftigt regn i Panama — livespårning",
   "label": "Panama",
@@ -2022,6 +2038,14 @@
   "metaDesc": "Live-ranking över vindavkylningen i Finland: var det känns kallast just nu när vinden räknas in, från Lappland och söderut, uppdaterad varje timme.",
   "leadCity": "Kallast känns det i Finland just nu vid {city}, en vindavkylning på {value} °C. När vinden räknas in från Lappland och söderut listar denna liveranking de {count} platser där det känns kallast, uppdaterad varje timme.",
   "leadEmpty": "Var känns det kallast i Finland just nu — i Lappland eller i inlandet? Så snart mätvärden kommer in sorterar denna liveranking Sodankylä, Kuusamo, Rovaniemi, Kajaani med flera efter vindavkylning."
+ },
+ "wind-chill-norway": {
+  "title": "Vindavkylning i Norge — liveranking",
+  "label": "Norge",
+  "metaTitle": "Vindavkylning i Norge — de kallaste upplevda temperaturerna live",
+  "metaDesc": "Liveranking av vindavkylning för Norge: var det känns kallast när vinden räknas in, från Finnmarkskusten till fjällvidderna, uppdaterad varje hel timme.",
+  "leadCity": "Med vinden inräknad är {city} den kallaste platsen i Norge: {value} °C. På Finnmarkskusten är det sällan termometern som är problemet — det är luften från Barents hav som tar med sig den sista värmen. {count} platser, rangordnade efter upplevd temperatur och uppdaterade varje timme.",
+  "leadEmpty": "På en utsatt norsk kust är termometern fel mätinstrument: −10 °C med kuling bakom sig tömmer en kropp fortare än stilla −30 °C i inlandet någonsin gör. Rankingen sorterar norska platser efter upplevd temperatur så snart vind och temperatur kommer in tillsammans."
  },
  "wind-chill-russia": {
   "title": "Vindavkylning i Ryssland — liveranking",

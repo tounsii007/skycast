@@ -463,6 +463,14 @@
   "leadCity": "Najjači mraz u Irskoj noćas je kod {city}, gdje najniža temperatura pada na {value} °C. Od središnjih ravnica sklonih mrazu do zaklonjenih udolina u unutrašnjosti, ova ljestvica uživo donosi {count} najhladnijih noćnih točaka i osvježava se svakog sata.",
   "leadEmpty": "Gdje je mraz u Irskoj noćas najjači — u središnjoj Irskoj ili na zapadu? Čim stignu očitanja, ova ljestvica uživo poreda Athlone, Mullingar, Birr, Kilkenny i druge prema najnižoj noćnoj temperaturi."
  },
+ "frost-norway": {
+  "title": "Mraz u Norveškoj — ljestvica uživo",
+  "label": "Norveška",
+  "metaTitle": "Mraz u Norveškoj — najhladnije noći uživo",
+  "metaDesc": "Ljestvica mraza uživo za Norvešku: gdje noćni minimum pada najniže, od unutrašnjih dolina u kojima se skuplja hladan zrak do visoravni na sjeveru, osvježava se svaki sat.",
+  "leadCity": "Najjači mraz u Norveškoj noćas je u {city}, gdje minimum doseže {value} °C. Hladan zrak je težak, a Norveška je sazdana od dolina: vedre noći bez vjetra on otječe niz obronke i slegne se na dno — zato rekordi stoje u unutrašnjosti, a nikad na obali. {count} mjesta po noćnom minimumu.",
+  "leadEmpty": "Norveški rekord hladnoće, −51,4 °C, postavljen je u Karasjoku na Novu godinu 1886. upravo tako — vedra noć, bez vjetra i dno doline u kojem se hladnoća mogla skupiti. Noćni minimumi poredat će se čim stignu prognoze."
+ },
  "frost-uk": {
   "title": "Mraz u Ujedinjenom Kraljevstvu — ljestvica uživo",
   "label": "Ujedinjeno Kraljevstvo",
@@ -1375,6 +1383,14 @@
   "leadCity": "U sljedeća dva sata najviše kiše u Nigeriji očekuje se u {city}, i to {value} mm. Vlaga koja pritječe iz zaljeva Bonny drži deltu Nigera i sliv rijeke Cross najmokrijima kroz monsunske mjesece. Ova ljestvica uživo slaže {count} gradova prema kiši koja tek dolazi i osvježava se svakog sata.",
   "leadEmpty": "Najobilnija kiša u Nigeriji u sljedeća dva sata može pasti bilo gdje, od priobalnih rukavaca do visoravni Mambilla. Kad se nowcast osvježi, ova ljestvica nabraja Port Harcourt, Warri, Calabar i Uyo prema očekivanoj količini oborina."
  },
+ "heavy-rain-norway": {
+  "title": "Obilna kiša u Norveškoj — ljestvica uživo",
+  "label": "Norveška",
+  "metaTitle": "Obilna kiša u Norveškoj — najmokrija mjesta uživo",
+  "metaDesc": "Ljestvica oborina uživo za Norvešku: gdje će sljedeća dva sata dati najviše kiše dok se atlantska vlaga penje zapadnim obroncima, osvježava se svaki sat.",
+  "leadCity": "Najmokrije mjesto u Norveškoj ovoga sata je {city}, gdje se u dva sata očekuje {value} mm. Na toj obali mehanizam se nikad ne mijenja: vlažan atlantski zrak udari u prvi planinski zid, drugog puta osim uvis nema, a uvis znači kišu. {count} mjesta, presloženih svakoga sata.",
+  "leadEmpty": "Bergen dobiva oko 2250 mm godišnje i jednom je izdržao 85 dana zaredom bez ijednog suhog — zapadni obronci iscijede svaku atlantsku frontu koja dopre do njih. Čim stigne kratkoročna prognoza, ljestvica će poredati Bergen, Ålesund, Florø, Stavanger i ostale po milimetrima."
+ },
  "heavy-rain-panama": {
   "title": "Obilna kiša u Panami — praćenje uživo",
   "label": "Panama",
@@ -2022,6 +2038,14 @@
   "metaDesc": "Ljestvica vjetrovnog hlada uživo za Finsku: gdje je na osjet trenutačno najhladnije kad se uračuna vjetar, od Laponije prema jugu, osvježeno svakog sata.",
   "leadCity": "Na osjet je u Finskoj trenutačno najhladnije kod {city}, uz vjetrovni hlad od {value} °C. Kad se uračuna vjetar, od Laponije prema jugu, ova ljestvica uživo donosi {count} mjesta na kojima je najhladnije na osjet i osvježava se svakog sata.",
   "leadEmpty": "Gdje je u Finskoj na osjet najhladnije — u Laponiji ili u unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo poreda Sodankylä, Kuusamo, Rovaniemi, Kajaani i druge prema vjetrovnom hladu."
+ },
+ "wind-chill-norway": {
+  "title": "Osjet hladnoće u Norveškoj — ljestvica uživo",
+  "label": "Norveška",
+  "metaTitle": "Osjet hladnoće u Norveškoj — najniže vrijednosti uživo",
+  "metaDesc": "Ljestvica hlađenja vjetrom uživo za Norvešku: gdje je najhladnije kad se uračuna vjetar, od obale Finnmarka do visoravni, osvježava se svaki sat.",
+  "leadCity": "S uračunatim vjetrom najhladnije je mjesto u Norveškoj {city}: {value} °C. Na obali Finnmarka termometar rijetko je problem — posljednji ostatak topline odnosi zrak s Barentsova mora. {count} mjesta, poredanih po osjetu i osvježavanih svaki sat.",
+  "leadEmpty": "Na otvorenoj norveškoj obali termometar je krivi instrument: −10 °C s olujom za leđima isisa toplinu brže nego što će to ikad učiniti bezvjetrnih −30 °C u unutrašnjosti. Ljestvica poreda norveška mjesta po osjetu čim vjetar i temperatura stignu zajedno."
  },
  "wind-chill-russia": {
   "title": "Vjetrovni hlad u Rusiji — ljestvica uživo",

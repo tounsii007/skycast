@@ -463,6 +463,14 @@
   "leadCity": "Cel mai puternic îngheț din Irlanda la noapte este la {city}, unde minima ajunge la {value} °C. Din regiunile centrale predispuse la îngheț până la adânciturile adăpostite din interior, acest clasament în timp real listează cele {count} cele mai reci locuri nocturne, actualizat din oră în oră.",
   "leadEmpty": "Unde este înghețul cel mai puternic în Irlanda la noapte — regiunile centrale sau vestul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Athlone, Mullingar, Birr, Kilkenny și altele după minima nocturnă."
  },
+ "frost-norway": {
+  "title": "Îngheț în Norvegia — clasament în timp real",
+  "label": "Norvegia",
+  "metaTitle": "Îngheț în Norvegia — cele mai reci nopți în timp real",
+  "metaDesc": "Clasament al înghețului în timp real pentru Norvegia: unde minima nopții coboară cel mai jos, din văile interioare unde se adună aerul rece până pe platourile din nord, actualizat din oră în oră.",
+  "leadCity": "Cel mai puternic îngheț din Norvegia în noaptea asta este la {city}, unde minima ajunge la {value} °C. Aerul rece e greu, iar Norvegia e făcută din văi: într-o noapte senină și fără vânt el coboară pe versanți și se așază pe fundul văii — de aceea recordurile stau în interior și niciodată pe coastă. {count} localități ordonate după minima nopții.",
+  "leadEmpty": "Recordul de frig al Norvegiei, −51,4 °C, a fost stabilit la Karasjok în ziua de Anul Nou 1886 exact așa: noapte senină, fără vânt și un fund de vale în care frigul s-a putut aduna. Minimele nopții vor fi ordonate imediat ce sosesc prognozele."
+ },
  "frost-uk": {
   "title": "Îngheț în Regatul Unit — clasament în timp real",
   "label": "Regatul Unit",
@@ -1375,6 +1383,14 @@
   "leadCity": "În următoarele două ore, cea mai abundentă ploaie din Nigeria este așteptată la {city}, cu {value} mm. Umezeala care urcă dinspre Golful Bonny ține Delta Nigerului și bazinul râului Cross cele mai ude în lunile musonice. Acest clasament live ordonează {count} orașe după ploaia care mai urmează, actualizându-se la fiecare oră.",
   "leadEmpty": "Cea mai abundentă ploaie din Nigeria din următoarele două ore poate cădea oriunde, de la canalele de coastă până la podișul Mambilla. Când se reîmprospătează prognoza imediată, acest clasament listează Port Harcourt, Warri, Calabar și Uyo după cantitatea de precipitații așteptată."
  },
+ "heavy-rain-norway": {
+  "title": "Ploi torențiale în Norvegia — clasament în timp real",
+  "label": "Norvegia",
+  "metaTitle": "Ploi torențiale în Norvegia — cele mai ude localități în timp real",
+  "metaDesc": "Clasament al ploii în timp real pentru Norvegia: unde următoarele două ore aduc cea mai multă apă când umezeala atlantică urcă versanții vestici, actualizat din oră în oră.",
+  "leadCity": "Cel mai ud loc din Norvegia în ora aceasta este {city}, cu {value} mm așteptați în două ore. Pe coasta aceea mecanismul nu se schimbă niciodată: aerul atlantic umed se izbește de primul perete de munte, nu mai are altă cale decât în sus, iar în sus înseamnă ploaie. {count} localități, reordonate din oră în oră.",
+  "leadEmpty": "Bergen primește în jur de 2250 mm pe an și a adunat cândva 85 de zile la rând fără una uscată: versanții vestici storc fiecare front atlantic care ajunge acolo. Imediat ce sosește prognoza pe termen scurt, clasamentul ordonează Bergen, Ålesund, Florø, Stavanger și restul după milimetri."
+ },
  "heavy-rain-panama": {
   "title": "Ploi abundente în Panama — monitor live",
   "label": "Panama",
@@ -2022,6 +2038,14 @@
   "metaDesc": "Clasament în timp real al temperaturii resimțite cu vânt pentru Finlanda: unde se simte cel mai frig chiar acum ținând cont de vânt, dinspre Laponia spre sud, actualizat din oră în oră.",
   "leadCity": "Cel mai frig se simte în Finlanda chiar acum la {city}, o temperatură resimțită de {value} °C. Ținând cont de vânt din Laponia spre sud, acest clasament în timp real listează cele {count} locuri unde se simte cel mai frig, actualizat din oră în oră.",
   "leadEmpty": "Unde se simte cel mai frig în Finlanda acum — Laponia sau interiorul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Sodankylä, Kuusamo, Rovaniemi, Kajaani și altele după temperatura resimțită cu vânt."
+ },
+ "wind-chill-norway": {
+  "title": "Temperatura resimțită în Norvegia — clasament în timp real",
+  "label": "Norvegia",
+  "metaTitle": "Temperatura resimțită în Norvegia — cele mai reci valori în timp real",
+  "metaDesc": "Clasament în timp real al răcirii eoliene pentru Norvegia: unde e cel mai frig după ce se pune vântul la socoteală, de la coasta Finnmark până pe platouri, actualizat din oră în oră.",
+  "leadCity": "Cu vântul pus la socoteală, cel mai rece loc din Norvegia este {city}: {value} °C. Pe coasta Finnmark termometrul e rareori problema — aerul venit dinspre Marea Barents duce cu el ultima urmă de căldură. {count} localități, ordonate după temperatura resimțită și actualizate din oră în oră.",
+  "leadEmpty": "Pe o coastă norvegiană expusă termometrul e instrumentul greșit: −10 °C cu vijelie în spate golesc un corp mai repede decât o vor face vreodată −30 °C fără vânt în interior. Clasamentul ordonează localitățile norvegiene după temperatura resimțită imediat ce vântul și temperatura sosesc împreună."
  },
  "wind-chill-russia": {
   "title": "Temperatura resimțită cu vânt în Rusia — clasament în timp real",

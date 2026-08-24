@@ -463,6 +463,14 @@
   "leadCity": "Najsilniejszy przymrozek w Irlandii jest tej nocy w miejscowości {city}, gdzie minimum spada do {value} °C. Od podatnej na przymrozki środkowej części kraju po osłonięte kotliny ten ranking na żywo wymienia {count} najzimniejszych miejsc nocą, aktualizowany co godzinę.",
   "leadEmpty": "Gdzie w Irlandii przymrozek jest tej nocy najsilniejszy — w środkowej części kraju czy na zachodzie? Gdy napłyną odczyty, ten ranking na żywo uszereguje Athlone, Mullingar, Birr, Kilkenny i inne według nocnego minimum."
  },
+ "frost-norway": {
+  "title": "Mróz w Norwegii — ranking na żywo",
+  "label": "Norwegia",
+  "metaTitle": "Mróz w Norwegii — najzimniejsze noce na żywo",
+  "metaDesc": "Ranking mrozu na żywo dla Norwegii: gdzie nocne minimum spada najniżej, od śródlądowych dolin, w których zbiera się zimne powietrze, po wysoczyzny północy, aktualizowany co godzinę.",
+  "leadCity": "Najtęższy mróz w Norwegii tej nocy jest w {city}, gdzie minimum sięga {value} °C. Zimne powietrze jest ciężkie, a Norwegia zbudowana jest z dolin: w pogodną, bezwietrzną noc spływa po zboczach i osiada na dnie — dlatego rekordy stoją w głębi lądu, a nigdy na wybrzeżu. {count} miejscowości według nocnego minimum.",
+  "leadEmpty": "Norweski rekord zimna, −51,4 °C, padł w Karasjok w Nowy Rok 1886 dokładnie w ten sposób — pogodna noc, bezwietrznie i dno doliny, w którym chłód mógł się zebrać. Nocne minima zostaną uszeregowane, gdy tylko spłyną prognozy."
+ },
  "frost-uk": {
   "title": "Przymrozki w Wielkiej Brytanii — ranking na żywo",
   "label": "Wielka Brytania",
@@ -1375,6 +1383,14 @@
   "leadCity": "W ciągu najbliższych dwóch godzin najobfitszy deszcz w Nigerii spadnie w mieście {city} — {value} mm. Wilgoć napływająca znad Zatoki Bonny utrzymuje deltę Nigru i dorzecze rzeki Cross jako najbardziej mokre przez cały sezon monsunowy. Ten ranking na żywo porządkuje {count} miast według zapowiadanego opadu i aktualizuje się co godzinę.",
   "leadEmpty": "Najsilniejszy deszcz w Nigerii może w najbliższych dwóch godzinach spaść wszędzie — od nadmorskich rozlewisk po Płaskowyż Mambilla. Po odświeżeniu nowcastu ten ranking wymieni Port Harcourt, Warri, Calabar i Uyo według spodziewanej sumy opadów."
  },
+ "heavy-rain-norway": {
+  "title": "Ulewy w Norwegii — ranking na żywo",
+  "label": "Norwegia",
+  "metaTitle": "Ulewy w Norwegii — najbardziej mokre miejscowości na żywo",
+  "metaDesc": "Ranking opadów na żywo dla Norwegii: gdzie najbliższe dwie godziny przyniosą najwięcej deszczu, gdy atlantycka wilgoć wspina się po zachodnich stokach, aktualizowany co godzinę.",
+  "leadCity": "Najbardziej mokrym miejscem Norwegii jest w tej godzinie {city}, z {value} mm spodziewanymi w ciągu dwóch godzin. Na tym wybrzeżu mechanizm nigdy się nie zmienia: wilgotne powietrze atlantyckie uderza w pierwszą ścianę gór, nie ma innej drogi niż w górę, a w górę znaczy deszcz. {count} miejscowości, przestawianych co godzinę.",
+  "leadEmpty": "Bergen dostaje około 2250 mm rocznie i miało kiedyś 85 dni z rzędu bez ani jednego suchego — zachodnie stoki wyżymają każdy front atlantycki, który tam dociera. Gdy tylko pojawi się prognoza krótkoterminowa, ranking ustawi Bergen, Ålesund, Florø, Stavanger i resztę według milimetrów."
+ },
  "heavy-rain-panama": {
   "title": "Ulewne deszcze w Panamie — monitoring na żywo",
   "label": "Panama",
@@ -2022,6 +2038,14 @@
   "metaDesc": "Ranking wychłodzenia wiatrem dla Finlandii na żywo: gdzie po uwzględnieniu wiatru jest teraz najzimniej, od Laponii na południe, aktualizacja co godzinę.",
   "leadCity": "Odczuwalnie najzimniej w Finlandii jest teraz w miejscowości {city} — temperatura odczuwalna wynosi {value} °C. Po uwzględnieniu wiatru od Laponii na południe ten ranking na żywo wymienia {count} miejsc, w których jest najzimniej, aktualizowany co godzinę.",
   "leadEmpty": "Gdzie w Finlandii jest teraz odczuwalnie najzimniej — w Laponii czy w głębi kraju? Gdy napłyną odczyty, ten ranking na żywo uszereguje Sodankylä, Kuusamo, Rovaniemi, Kajaani i inne według temperatury odczuwalnej."
+ },
+ "wind-chill-norway": {
+  "title": "Odczuwalna temperatura w Norwegii — ranking na żywo",
+  "label": "Norwegia",
+  "metaTitle": "Odczuwalna temperatura w Norwegii — najzimniejsze wartości na żywo",
+  "metaDesc": "Ranking odczuwalnej temperatury na żywo dla Norwegii: gdzie jest najzimniej, gdy doliczy się wiatr, od wybrzeża Finnmarku po wysoczyzny, aktualizowany co godzinę.",
+  "leadCity": "Po doliczeniu wiatru najzimniejszym miejscem w Norwegii jest {city} — {value} °C. Na wybrzeżu Finnmarku termometr rzadko bywa problemem; to powietrze znad Morza Barentsa zabiera resztkę ciepła. {count} miejscowości, uszeregowanych według odczuwalnej i odświeżanych co godzinę.",
+  "leadEmpty": "Na otwartym norweskim wybrzeżu termometr to niewłaściwy przyrząd: −10 °C z wichurą za plecami wysysa ciepło szybciej, niż zrobi to bezwietrzne −30 °C w głębi lądu. Ranking ustawia norweskie miejscowości według odczuwalnej, gdy tylko wiatr i temperatura spłyną razem."
  },
  "wind-chill-russia": {
   "title": "Wychłodzenie wiatrem w Rosji — ranking na żywo",

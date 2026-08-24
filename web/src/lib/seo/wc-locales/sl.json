@@ -463,6 +463,14 @@
   "leadCity": "Najmočnejša zmrzal je nocoj na Irskem v kraju {city}, kjer se temperatura spusti do {value} °C. Od pozebi izpostavljene osrednje Irske do zavetnih celinskih kotanj ta lestvica v živo našteje {count} najhladnejših nočnih krajev in se posodablja vsako uro.",
   "leadEmpty": "Kje je nocoj na Irskem zmrzal najmočnejša — v osrednji Irski ali na zahodu? Ko prispejo meritve, ta lestvica v živo razvrsti Athlone, Mullingar, Birr, Kilkenny in druge kraje po najnižji nočni temperaturi."
  },
+ "frost-norway": {
+  "title": "Zmrzal na Norveškem — lestvica v živo",
+  "label": "Norveška",
+  "metaTitle": "Zmrzal na Norveškem — najhladnejše noči v živo",
+  "metaDesc": "Lestvica zmrzali v živo za Norveško: kje nočni minimum pade najgloblje, od notranjih dolin, kjer se nabira hladen zrak, do planot na severu, osveženo vsako uro.",
+  "leadCity": "Najhujša zmrzal na Norveškem bo nocoj v {city}, kjer minimum seže na {value} °C. Hladen zrak je težak, Norveška pa je zgrajena iz dolin: v jasni brezvetrni noči steče po pobočjih in se usede na dno — zato rekordi stojijo v notranjosti in nikoli na obali. {count} krajev po nočnem minimumu.",
+  "leadEmpty": "Norveški mrazni rekord, −51,4 °C, je bil postavljen v Karasjoku na novoletni dan 1886 prav tako — jasna noč, brezvetrje in dno doline, kjer se je mraz lahko nabral. Nočni minimumi se bodo razvrstili takoj, ko pridejo napovedi."
+ },
  "frost-uk": {
   "title": "Zmrzal v Združenem kraljestvu — lestvica v živo",
   "label": "Združeno kraljestvo",
@@ -1375,6 +1383,14 @@
   "leadCity": "V naslednjih dveh urah je najmočnejši dež v Nigeriji pričakovati v mestu {city}, in sicer {value} mm. Vlaga, ki priteka iz Biafrskega zaliva, ohranja delto Nigra in porečje reke Cross najbolj namočena skozi monsunske mesece. Ta živa lestvica razvrsti {count} mest po dežju, ki še prihaja, in se posodablja vsako uro.",
   "leadEmpty": "Najmočnejši dež v Nigeriji lahko v naslednjih dveh urah pade kjer koli — od obalnih rokavov do višavja Mambila. Ko se napoved osveži, ta lestvica našteje Port Harcourt, Warri, Calabar in Uyo po pričakovanih padavinah."
  },
+ "heavy-rain-norway": {
+  "title": "Močan dež na Norveškem — lestvica v živo",
+  "label": "Norveška",
+  "metaTitle": "Močan dež na Norveškem — najbolj mokri kraji v živo",
+  "metaDesc": "Lestvica padavin v živo za Norveško: kje bosta naslednji dve uri dali največ dežja, ko se atlantska vlaga vzpenja po zahodnih pobočjih, osveženo vsako uro.",
+  "leadCity": "Najbolj moker kraj na Norveškem je to uro {city}, kjer se v dveh urah pričakuje {value} mm. Na tisti obali se mehanizem nikoli ne spremeni: vlažen atlantski zrak zadene ob prvo gorsko steno, druge poti kot navzgor nima, navzgor pa pomeni dež. {count} krajev, prerazvrščenih vsako uro.",
+  "leadEmpty": "Bergen dobi okoli 2250 mm na leto in je nekoč zdržal 85 dni zapored brez enega samega suhega — zahodna pobočja ožmejo vsako atlantsko fronto, ki jih doseže. Takoj ko pride kratkoročna napoved, bo lestvica razvrstila Bergen, Ålesund, Florø, Stavanger in druge po milimetrih."
+ },
  "heavy-rain-panama": {
   "title": "Močan dež v Panami — sledilnik v živo",
   "label": "Panama",
@@ -2022,6 +2038,14 @@
   "metaDesc": "Lestvica veternega hladu za Finsko v živo: kje je občutek najhladnejši, ko upoštevamo veter, od Laponske proti jugu, posodobljeno vsako uro.",
   "leadCity": "Najhladnejši občutek je na Finskem ta hip v kraju {city}, veterni hlad {value} °C. Ko od Laponske proti jugu upoštevamo še veter, ta lestvica v živo našteje {count} krajev z najhladnejšim občutkom in se posodablja vsako uro.",
   "leadEmpty": "Kje je občutek na Finskem zdaj najhladnejši — na Laponskem ali v notranjosti? Ko prispejo meritve, ta lestvica v živo razvrsti Sodankylä, Kuusamo, Rovaniemi, Kajaani in druge kraje po veternem hladu."
+ },
+ "wind-chill-norway": {
+  "title": "Občutek mraza na Norveškem — lestvica v živo",
+  "label": "Norveška",
+  "metaTitle": "Občutek mraza na Norveškem — najnižje vrednosti v živo",
+  "metaDesc": "Lestvica ohlajanja z vetrom v živo za Norveško: kje je najhladneje, ko se upošteva veter, od obale Finnmarka do planot, osveženo vsako uro.",
+  "leadCity": "Z upoštevanim vetrom je najhladnejši kraj na Norveškem {city}: {value} °C. Na obali Finnmarka termometer redko je težava — zadnji ostanek toplote odnese zrak z Barentsovega morja. {count} krajev, razvrščenih po občutku in osveženih vsako uro.",
+  "leadEmpty": "Na odprti norveški obali je termometer napačen instrument: −10 °C z viharjem za hrbtom izčrpa toploto hitreje, kot bo to kdaj storilo brezvetrnih −30 °C v notranjosti. Lestvica razvrsti norveške kraje po občutku takoj, ko veter in temperatura prispeta skupaj."
  },
  "wind-chill-russia": {
   "title": "Veterni hlad v Rusiji — lestvica v živo",

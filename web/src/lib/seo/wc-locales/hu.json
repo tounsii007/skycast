@@ -463,6 +463,14 @@
   "leadCity": "Ma éjjel Írország legkeményebb fagya {city} térségében várható, ahol a minimum {value} °C-ig süllyed. A fagyra hajlamos középső vidéktől a védett belső mélyedésekig ez az élő ranglista a {count} leghidegebb éjszakai helyet sorolja fel, óránként frissítve.",
   "leadEmpty": "Hol a legkeményebb ma éjjel a fagy Írországban — a középső vidéken vagy nyugaton? Amint megérkeznek a mérések, ez az élő ranglista éjszakai minimum szerint rangsorolja Athlone-t, Mullingart, Birrt, Kilkennyt és a többit."
  },
+ "frost-norway": {
+  "title": "Fagy Norvégiában — élő rangsor",
+  "label": "Norvégia",
+  "metaTitle": "Fagy Norvégiában — a leghidegebb éjszakák élőben",
+  "metaDesc": "Élő fagyrangsor Norvégiához: hol süllyed legmélyebbre az éjszakai minimum, a hideg levegőt összegyűjtő belső völgyektől az északi fennsíkokig, óránként frissítve.",
+  "leadCity": "Norvégia legkeményebb fagya ma éjjel {city} településen lesz, ahol a minimum {value} °C-ot ér el. A hideg levegő nehéz, Norvégia pedig völgyekből épül: derült, szélcsendes éjszakán lefolyik a lejtőkön és megül a völgy alján — ezért állnak a rekordok a szárazföld belsejében, és soha a parton. {count} település az éjszakai minimum szerint.",
+  "leadEmpty": "Norvégia hidegrekordja, −51,4 °C, Karasjokban született 1886 újév napján pontosan így — derült éjszaka, szélcsend és egy völgytalp, amelyben a hideg összegyűlhetett. Az éjszakai minimumok besorolása az előrejelzések megérkezésekor indul."
+ },
  "frost-uk": {
   "title": "Fagy az Egyesült Királyságban — élő ranglista",
   "label": "Egyesült Királyság",
@@ -1375,6 +1383,14 @@
   "leadCity": "A következő pár órában Nigériában {city} kaphatja a legtöbb esőt, {value} mm-t. A Bonny-öböl felől áramló nedvesség a monszunhónapokban a Niger-deltát és a Cross-folyó vízgyűjtőjét áztatja a legjobban. Ez az élő ranglista {count} várost sorol a még hátralévő csapadék szerint, óránkénti frissítéssel.",
   "leadEmpty": "Nigéria legerősebb esője a következő pár órában a parti csatornavidéktől a Mambilla-fennsíkig bárhol lehullhat. Amint frissül a nowcast, ez a ranglista a várható csapadék szerint sorolja fel Port Harcourtot, Warrit, Calabart és Uyót."
  },
+ "heavy-rain-norway": {
+  "title": "Heves eső Norvégiában — élő rangsor",
+  "label": "Norvégia",
+  "metaTitle": "Heves eső Norvégiában — a legcsapadékosabb települések élőben",
+  "metaDesc": "Élő csapadékrangsor Norvégiához: hol hoz a következő két óra a legtöbb esőt, amikor az atlanti nedvesség felkúszik a nyugati lejtőkön, óránként frissítve.",
+  "leadCity": "Norvégia legcsapadékosabb helye ebben az órában {city}, ahol két órán belül {value} mm várható. Azon a parton a mechanizmus soha nem változik: a nedves atlanti levegő nekiütközik az első hegyfalnak, felfelé kívül nincs más útja, felfelé pedig esőt jelent. {count} település, óránként újrarendezve.",
+  "leadEmpty": "Bergen évente nagyjából 2250 mm-t kap, és egyszer 85 napot húzott le sorban egyetlen száraz nap nélkül — a nyugati lejtők kicsavarnak minden atlanti frontot, amely elér hozzájuk. Amint megérkezik a rövid távú előrejelzés, a rangsor milliméter szerint sorolja be Bergent, Ålesundot, Florøt, Stavangert és a többit."
+ },
  "heavy-rain-panama": {
   "title": "Heves esőzés Panamában — élő nyomkövető",
   "label": "Panama",
@@ -2022,6 +2038,14 @@
   "metaDesc": "Élő szélhidegérzet-ranglista Finnországról: hol a leghidegebb most az érzet a széllel együtt, Lappföldtől délig, óránként frissítve.",
   "leadCity": "Finnországban jelenleg {city} a leghidegebb érzetű, ahol a szélhidegérzet {value} °C. A széllel együtt Lappföldtől délig ez az élő ranglista a {count} leghidegebb érzetű helyet sorolja fel, óránként frissítve.",
   "leadEmpty": "Hol a leghidegebb az érzet most Finnországban — Lappföldön vagy a belső vidéken? Amint megérkeznek a mérések, ez az élő ranglista szélhidegérzet szerint rangsorolja Sodankylät, Kuusamót, Rovaniemit, Kajaanit és a többit."
+ },
+ "wind-chill-norway": {
+  "title": "Hőérzet Norvégiában — élő rangsor",
+  "label": "Norvégia",
+  "metaTitle": "Hőérzet Norvégiában — a leghidegebb értékek élőben",
+  "metaDesc": "Élő szélhűtés-rangsor Norvégiához: hol a leghidegebb, ha a szél is beleszámít, a Finnmark partjaitól a fennsíkokig, óránként frissítve.",
+  "leadCity": "A szelet beleszámítva Norvégia leghidegebb helye {city}: {value} °C. A Finnmark partján ritkán a hőmérő a gond — a Barents-tenger felől érkező levegő viszi el az utolsó maradék meleget is. {count} település, hőérzet szerint rendezve és óránként frissítve.",
+  "leadEmpty": "Egy nyílt norvég parton a hőmérő a rossz műszer: −10 °C viharral a háta mögött gyorsabban üríti ki a testet, mint valaha is tenné a szélcsendes −30 °C a szárazföld belsejében. A rangsor hőérzet szerint sorolja be a norvég településeket, amint a szél és a hőmérséklet együtt megérkezik."
  },
  "wind-chill-russia": {
   "title": "Szélhidegérzet Oroszországban — élő ranglista",

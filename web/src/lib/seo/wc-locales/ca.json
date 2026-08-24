@@ -463,6 +463,14 @@
   "leadCity": "La gelada més forta d'Irlanda aquesta nit és a {city}, on la mínima arriba als {value} °C. De les Midlands, propenses a la gelada, als sotals interiors arrecerats, aquest rànquing en directe recull els {count} indrets amb les nits més fredes, actualitzat cada hora.",
   "leadEmpty": "On serà més forta la gelada d'Irlanda aquesta nit, a les Midlands o a l'oest? Quan arribin les lectures, aquest rànquing en directe ordenarà Athlone, Mullingar, Birr, Kilkenny i més per mínima nocturna."
  },
+ "frost-norway": {
+  "title": "Gelada a Noruega — classificació en directe",
+  "label": "Noruega",
+  "metaTitle": "Gelada a Noruega — les nits més fredes en directe",
+  "metaDesc": "Classificació de gelades en directe per a Noruega: on baixa més la mínima nocturna, de les valls interiors on s'embassa l'aire fred als altiplans del nord, actualitzada cada hora.",
+  "leadCity": "La gelada més dura de Noruega aquesta nit és a {city}, on la mínima arriba a {value} °C. L'aire fred pesa i Noruega és feta de valls: en una nit clara i sense vent baixa pels vessants i s'asseu al fons, i per això els rècords són a l'interior i mai a la costa. {count} localitats ordenades per mínima nocturna.",
+  "leadEmpty": "El rècord de fred noruec, −51,4 °C, es va marcar a Karasjok el dia de Cap d'Any de 1886 exactament així: nit clara, sense vent i un fons de vall on el fred es va poder acumular. Les mínimes d'aquesta nit s'ordenaran tan bon punt arribin les previsions."
+ },
  "frost-uk": {
   "title": "Gelades al Regne Unit — Rànquing en directe",
   "label": "Regne Unit",
@@ -1375,6 +1383,14 @@
   "leadCity": "En les pròximes dues hores, la pluja més intensa de Nigèria s'espera a {city}, amb {value} mm. La humitat que entra des de la badia de Bonny manté el delta del Níger i la conca del riu Cross com les zones més plujoses durant els mesos del monsó. Aquest rànquing en directe ordena {count} ciutats per la pluja que encara ha de caure i s'actualitza cada hora.",
   "leadEmpty": "La pluja més forta de Nigèria de les pròximes hores pot caure tant als estuaris del litoral com a l'altiplà de Mambilla. Quan es refresqui la previsió immediata, aquest rànquing llistarà Port Harcourt, Warri, Calabar i Uyo per precipitació esperada."
  },
+ "heavy-rain-norway": {
+  "title": "Pluges intenses a Noruega — classificació en directe",
+  "label": "Noruega",
+  "metaTitle": "Pluges intenses a Noruega — les localitats més plujoses en directe",
+  "metaDesc": "Classificació de pluja en directe per a Noruega: on cauran més mil·límetres les dues hores vinents quan la humitat atlàntica puja pels vessants occidentals, actualitzada cada hora.",
+  "leadCity": "El punt més plujós de Noruega en aquesta hora és {city}, amb {value} mm previstos en dues hores. En aquella costa el mecanisme no canvia mai: l'aire atlàntic humit topa amb la primera paret de muntanya, no li queda més camí que amunt, i amunt vol dir pluja. {count} localitats, reordenades cada hora.",
+  "leadEmpty": "Bergen recull uns 2.250 mm l'any i va arribar a encadenar 85 dies sense cap de sec: els vessants occidentals escorren cada front atlàntic que hi arriba. Tan bon punt arribi el nowcast, la classificació ordenarà Bergen, Ålesund, Florø, Stavanger i la resta per mil·límetres."
+ },
  "heavy-rain-panama": {
   "title": "Pluja intensa a Panamà — Seguiment en directe",
   "label": "Panamà",
@@ -2022,6 +2038,14 @@
   "metaDesc": "Rànquing de sensació de fred en directe de Finlàndia: on es nota més fred ara mateix amb el vent tingut en compte, de Lapònia cap al sud, actualitzat cada hora.",
   "leadCity": "Ara mateix, on fa més fred a Finlàndia és a {city}, amb una sensació de {value} °C. Amb el vent tingut en compte, de Lapònia cap al sud, aquest rànquing en directe recull els {count} llocs on es nota més fred, actualitzat cada hora.",
   "leadEmpty": "On es nota més fred a Finlàndia ara mateix, a Lapònia o a l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Sodankylä, Kuusamo, Rovaniemi, Kajaani i més per sensació de fred."
+ },
+ "wind-chill-norway": {
+  "title": "Sensació tèrmica a Noruega — classificació en directe",
+  "label": "Noruega",
+  "metaTitle": "Sensació tèrmica a Noruega — els valors més freds en directe",
+  "metaDesc": "Classificació en directe del refredament pel vent per a Noruega: on fa més fred un cop compta el vent, de la costa de Finnmark als altiplans, actualitzada cada hora.",
+  "leadCity": "Comptant el vent, el lloc més fred de Noruega és {city}: {value} °C. A la costa de Finnmark el termòmetre poques vegades és el problema; és l'aire que arriba del mar de Barents el que s'endú l'última escalfor. {count} localitats, ordenades per sensació tèrmica i actualitzades cada hora.",
+  "leadEmpty": "En una costa noruega exposada el termòmetre és l'instrument equivocat: −10 °C amb un temporal al darrere buiden un cos més de pressa del que ho faran mai −30 °C en calma terra endins. Aquesta classificació ordena les localitats noruegues per sensació tèrmica tan bon punt arribin junts vent i temperatura."
  },
  "wind-chill-russia": {
   "title": "Sensació de fred a Rússia — Rànquing en directe",

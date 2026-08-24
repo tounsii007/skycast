@@ -463,6 +463,14 @@
   "leadCity": "Tänä yönä kovin halla Irlannissa on kohteessa {city}, jossa alin lämpötila laskee arvoon {value} °C. Hallanaroilta keskitasangoilta suojaisiin sisämaan notkoihin tämä reaaliaikainen listaus kokoaa {count} kylmintä yöpaikkaa ja päivittyy tunneittain.",
   "leadEmpty": "Missä Irlannin halla on kovin tänä yönä — keskitasangoilla vai lännessä? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Athlonen, Mullingarin, Birrin, Kilkennyn ja muut yön alimman lämpötilan mukaan."
  },
+ "frost-norway": {
+  "title": "Halla Norjassa — liveranking",
+  "label": "Norja",
+  "metaTitle": "Halla Norjassa — kylmimmät yöt livenä",
+  "metaDesc": "Hallan liveranking Norjalle: missä yön minimi painuu syvimmälle, sisämaan laaksoista, joihin kylmä ilma kerääntyy, pohjoisen tuntureille, päivittyy tunneittain.",
+  "leadCity": "Norjan kovin halla on tänä yönä paikkakunnalla {city}, jossa minimi yltää {value} °C:seen. Kylmä ilma on raskasta ja Norja on rakennettu laaksoista: selkeänä, tyynenä yönä se valuu rinteitä alas ja asettuu pohjalle — siksi ennätykset ovat sisämaassa eivätkä koskaan rannikolla. {count} paikkakuntaa yön minimin mukaan.",
+  "leadEmpty": "Norjan pakkasennätys, −51,4 °C, syntyi Kaarasjoella uudenvuodenpäivänä 1886 juuri näin — selkeä yö, tyyntä ja laaksonpohja, johon kylmä pääsi kerääntymään. Yön minimit järjestetään heti kun ennusteet saapuvat."
+ },
  "frost-uk": {
   "title": "Halla Yhdistyneessä kuningaskunnassa — reaaliaikainen listaus",
   "label": "Yhdistynyt kuningaskunta",
@@ -1375,6 +1383,14 @@
   "leadCity": "Seuraavan parin tunnin aikana Nigerian rankin sade on odotettavissa paikkakunnalla {city}, jonne kertyy {value} mm. Bonnynlahdelta virtaava kosteus pitää Nigerin suiston ja Cross-joen altaan sateisimpina läpi monsuunikuukausien. Tämä reaaliaikainen listaus järjestää {count} kaupunkia vielä tulossa olevan sateen mukaan ja päivittyy tunneittain.",
   "leadEmpty": "Nigerian rankin sade voi seuraavan parin tunnin aikana osua minne tahansa rannikon vesiväyliltä Mambillan ylängöille. Kun nowcast päivittyy, tämä listaus luettelee Port Harcourtin, Warrin, Calabarin ja Uyon odotetun sademäärän mukaan."
  },
+ "heavy-rain-norway": {
+  "title": "Rankkasade Norjassa — liveranking",
+  "label": "Norja",
+  "metaTitle": "Rankkasade Norjassa — märimmät paikkakunnat livenä",
+  "metaDesc": "Sateen liveranking Norjalle: missä lähimmät kaksi tuntia tuovat eniten vettä, kun atlanttinen kosteus nousee länsirinteitä ylös, päivittyy tunneittain.",
+  "leadCity": "Norjan märin paikka tällä tunnilla on {city}, jossa kahden tunnin sisällä odotetaan {value} mm. Tuolla rannikolla mekanismi ei muutu koskaan: kostea atlanttinen ilma törmää ensimmäiseen vuorenseinämään, muuta reittiä kuin ylös ei ole, ja ylös tarkoittaa sadetta. {count} paikkakuntaa, järjestys uusitaan tunneittain.",
+  "leadEmpty": "Bergeniin tulee noin 2 250 mm vuodessa, ja kerran siellä oli 85 päivää putkeen ilman yhtäkään poutaista — länsirinteet vääntävät kuiviin jokaisen atlanttisen rintaman, joka niille asti pääsee. Heti kun lyhyen aikavälin ennuste saapuu, ranking järjestää Bergenin, Ålesundin, Florøn, Stavangerin ja muut millimetrien mukaan."
+ },
  "heavy-rain-panama": {
   "title": "Rankkasateet Panamassa — reaaliaikainen seuranta",
   "label": "Panama",
@@ -2022,6 +2038,14 @@
   "metaDesc": "Suomen reaaliaikainen listaus pakkasen purevuudesta: missä tuntuu kylmimmältä juuri nyt, kun tuuli otetaan huomioon, Lapista etelään, päivittyy tunneittain.",
   "leadCity": "Juuri nyt Suomessa tuntuu kylmimmältä kohteessa {city}, pakkasen purevuus {value} °C. Kun tuuli otetaan huomioon Lapista etelään, tämä reaaliaikainen listaus kokoaa {count} paikkaa, joissa tuntuu kylmimmältä, ja päivittyy tunneittain.",
   "leadEmpty": "Missä Suomessa tuntuu kylmimmältä juuri nyt — Lapissa vai sisämaassa? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Sodankylän, Kuusamon, Rovaniemen, Kajaanin ja muut pakkasen purevuuden mukaan."
+ },
+ "wind-chill-norway": {
+  "title": "Pakkasen purevuus Norjassa — liveranking",
+  "label": "Norja",
+  "metaTitle": "Pakkasen purevuus Norjassa — kylmimmät tuntemukset livenä",
+  "metaDesc": "Tuulen viileysvaikutuksen liveranking Norjalle: missä tuntuu kylmimmältä, kun tuuli lasketaan mukaan, Finnmarkin rannikolta tuntureille, päivittyy tunneittain.",
+  "leadCity": "Tuuli mukaan laskettuna Norjan kylmin paikka on {city}: {value} °C. Finnmarkin rannikolla lämpömittari on harvoin ongelma — Barentsinmereltä tuleva ilma vie viimeisenkin lämmön mennessään. {count} paikkakuntaa, järjestetty tuntuman mukaan ja päivitetty tunneittain.",
+  "leadEmpty": "Avoimella Norjan rannikolla lämpömittari on väärä mittalaite: −10 °C myrskyn kanssa tyhjentää kehon nopeammin kuin tyyni −30 °C sisämaassa koskaan. Ranking järjestää norjalaiset paikkakunnat tuntuman mukaan heti kun tuuli ja lämpötila saapuvat yhdessä."
  },
  "wind-chill-russia": {
   "title": "Pakkasen purevuus Venäjällä — reaaliaikainen listaus",

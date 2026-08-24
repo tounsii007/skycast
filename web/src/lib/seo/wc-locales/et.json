@@ -463,6 +463,14 @@
   "leadCity": "Kõva öökülm valitseb täna öösel Iirimaal kohas {city}, kus miinimum langeb {value} °C-ni. Öökülmadele altist keskmaalt varjatud sisemaa nõgudeni loetleb see reaalajas edetabel {count} külmimat ööpaika, uuendatuna iga tunni tagant.",
   "leadEmpty": "Kus on Iirimaal täna öösel öökülm kõige kõvem — keskmaal või läänes? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Athlone'i, Mullingari, Birri, Kilkenny ja teised öise miinimumi järgi."
  },
+ "frost-norway": {
+  "title": "Külmakraadid Norras — otsepingerida",
+  "label": "Norra",
+  "metaTitle": "Külmakraadid Norras — kõige külmemad ööd otse",
+  "metaDesc": "Külmakraadide otsepingerida Norra kohta: kus öine miinimum langeb kõige sügavamale, sisemaa orgudest, kuhu külm õhk koguneb, põhja kõrgustikeni, uueneb iga tund.",
+  "leadCity": "Kõige kangem külm Norras on täna öösel {city}, kus miinimum ulatub {value} °C-ni. Külm õhk on raske ja Norra on ehitatud orgudest: selgel tuulevaiksel ööl voolab see nõlvadest alla ja jääb oru põhja pidama — sellepärast seisavad rekordid sisemaal ega kunagi rannikul. {count} kohta öise miinimumi järgi.",
+  "leadEmpty": "Norra külmarekord, −51,4 °C, saadi Karasjokis 1886. aasta uusaastapäeval täpselt nõnda — selge öö, tuulevaikus ja oru põhi, kuhu külm sai koguneda. Öised miinimumid järjestatakse niipea, kui prognoosid saabuvad."
+ },
  "frost-uk": {
   "title": "Öökülm Ühendkuningriigis — edetabel otse",
   "label": "Ühendkuningriik",
@@ -1375,6 +1383,14 @@
   "leadCity": "Järgmise paari tunni jooksul on Nigeeria tugevaim vihm oodata linna {city}, {value} mm. Bonny lahelt sisse voolav niiskus hoiab mussoonikuudel kõige märjemana Nigeri deltat ja Cross Riveri vesikonda. See reaalajas edetabel järjestab {count} linna veel tuleva vihma järgi ja uueneb iga tunni tagant.",
   "leadEmpty": "Nigeeria kõige tugevam vihm võib järgmise paari tunni jooksul sadada kus tahes rannikujõgede harudest kuni Mambilla kõrgustikuni. Kui lähiprognoos uueneb, loetleb see edetabel oodatava sademehulga järgi Port Harcourt, Warri, Calabar ja Uyo."
  },
+ "heavy-rain-norway": {
+  "title": "Paduvihm Norras — otsepingerida",
+  "label": "Norra",
+  "metaTitle": "Paduvihm Norras — kõige märjemad kohad otse",
+  "metaDesc": "Sademete otsepingerida Norra kohta: kus toovad lähimad kaks tundi kõige rohkem vihma, kui Atlandi niiskus surutakse läänenõlvadest üles, uueneb iga tund.",
+  "leadCity": "Norra kõige märjem koht sel tunnil on {city}, kus kahe tunni jooksul oodatakse {value} mm. Sellel rannikul ei muutu mehhanism kunagi: niiske Atlandi õhk põrkab esimese mäeseina vastu, muud teed peale ülespoole tal ei ole, ülespoole aga tähendab vihma. {count} kohta, järjestus uueneb iga tund.",
+  "leadEmpty": "Bergen saab aastas umbes 2250 mm ja pidas kord vastu 85 päeva järjest ilma ühegi kuivata — läänenõlvad väänavad kuivaks iga Atlandi frondi, mis nendeni jõuab. Niipea kui lühiajaline prognoos saabub, järjestab pingerida Bergeni, Ålesundi, Florø, Stavangeri ja ülejäänud millimeetrite järgi."
+ },
  "heavy-rain-panama": {
   "title": "Paduvihm Panamas — jälgija reaalajas",
   "label": "Panama",
@@ -2022,6 +2038,14 @@
   "metaDesc": "Soome reaalajas tuulekülma edetabel: kus tundub praegu kõige külmem, kui tuul arvesse võtta, Lapimaalt lõunasse, uuendatud iga tund.",
   "leadCity": "Praegu tundub Soomes kõige külmem kohas {city}, kus tuulekülm on {value} °C. Kui Lapimaalt lõunasse tuul arvesse võtta, loetleb see reaalajas edetabel {count} paika, kus tundub kõige külmem, uuendatuna iga tunni tagant.",
   "leadEmpty": "Kus tundub Soomes praegu kõige külmem — Lapimaal või sisemaal? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Sodankylä, Kuusamo, Rovaniemi, Kajaani ja teised tuulekülma järgi."
+ },
+ "wind-chill-norway": {
+  "title": "Tuulekülm Norras — otsepingerida",
+  "label": "Norra",
+  "metaTitle": "Tuulekülm Norras — kõige külmemad tajutavad väärtused otse",
+  "metaDesc": "Tuulekülma otsepingerida Norra kohta: kus on kõige külmem, kui tuul kaasa arvata, Finnmarki rannikult kõrgustikeni, uueneb iga tund.",
+  "leadCity": "Tuul kaasa arvatud on Norra kõige külmem koht {city}: {value} °C. Finnmarki rannikul on kraadiklaas harva probleem — viimase soojuse viib kaasa Barentsi merelt tulev õhk. {count} kohta, järjestatud tajutava temperatuuri järgi ja uuendatud iga tund.",
+  "leadEmpty": "Avatud Norra rannikul on kraadiklaas vale mõõteriist: −10 °C tormiga selja taga tühjendab keha kiiremini, kui tuulevaikne −30 °C sisemaal seda kunagi teeb. Pingerida järjestab Norra kohad tajutava temperatuuri järgi niipea, kui tuul ja temperatuur koos saabuvad."
  },
  "wind-chill-russia": {
   "title": "Tuulekülm Venemaal — edetabel otse",

@@ -463,6 +463,14 @@
   "leadCity": "De strengste vorst in Ierland vannacht is bij {city}, waar het minimum tot {value} °C zakt. Van de vorstgevoelige Midlands tot beschutte binnenlandse laagtes toont deze live ranglijst de {count} koudste plekken van de nacht, elk uur bijgewerkt.",
   "leadEmpty": "Waar is de vorst in Ierland vannacht het strengst — de Midlands of het westen? Zodra er metingen binnenkomen, sorteert deze live ranglijst Athlone, Mullingar, Birr, Kilkenny en meer op nachtelijke minimumtemperatuur."
  },
+ "frost-norway": {
+  "title": "Vorst in Noorwegen — live ranglijst",
+  "label": "Noorwegen",
+  "metaTitle": "Vorst in Noorwegen — de koudste nachten live",
+  "metaDesc": "Live vorstranglijst voor Noorwegen: waar het nachtelijk minimum het diepst zakt, van de binnendalen waar koude lucht zich verzamelt tot de hoogvlakten van het noorden, elk uur bijgewerkt.",
+  "leadCity": "De strengste vorst van Noorwegen valt vannacht in {city}, waar het minimum {value} °C bereikt. Koude lucht is zwaar en Noorwegen bestaat uit dalen: in een heldere, windstille nacht stroomt ze de hellingen af en blijft op de dalbodem liggen — daarom staan de records in het binnenland en nooit aan de kust. {count} plaatsen op nachtelijk minimum.",
+  "leadEmpty": "Het Noorse kouderecord, −51,4 °C, ontstond op nieuwjaarsdag 1886 in Karasjok precies zo: heldere nacht, geen wind, en een dalbodem waarin de kou zich kon verzamelen. Zodra de verwachtingen binnen zijn, worden de nachtminima gerangschikt."
+ },
  "frost-uk": {
   "title": "Vorst in het VK — live ranglijst",
   "label": "Verenigd Koninkrijk",
@@ -1375,6 +1383,14 @@
   "leadCity": "In de komende twee uur valt de zwaarste regen van Nigeria naar verwachting in {city}, met {value} mm. Vochtige lucht vanuit de Bocht van Bonny houdt de Nigerdelta en het stroomgebied van de Cross River in de moessonmaanden het natst. Dit live klassement sorteert {count} steden op de regen die nog moet vallen, elk uur bijgewerkt.",
   "leadEmpty": "De zwaarste regen van de komende twee uur kan in Nigeria overal vallen, van de kustkreken tot het Mambilla-hoogland. Zodra de nowcast is ververst, zet dit klassement Port Harcourt, Warri, Calabar en Uyo op volgorde van de verwachte neerslag."
  },
+ "heavy-rain-norway": {
+  "title": "Zware regen in Noorwegen — live ranglijst",
+  "label": "Noorwegen",
+  "metaTitle": "Zware regen in Noorwegen — de natste plaatsen live",
+  "metaDesc": "Live regenranglijst voor Noorwegen: waar de komende twee uur de meeste regen brengen wanneer Atlantisch vocht tegen de westhellingen omhoog wordt geduwd, elk uur bijgewerkt.",
+  "leadCity": "De natste plaats van Noorwegen is dit uur {city}, met {value} mm binnen twee uur. Het mechanisme is aan deze kust altijd hetzelfde: vochtige Atlantische lucht loopt tegen de eerste bergwand, kan alleen nog omhoog, en omhoog betekent regen. {count} plaatsen, elk uur opnieuw gerangschikt.",
+  "leadEmpty": "Bergen krijgt zo'n 2.250 mm per jaar en had ooit 85 dagen achter elkaar zonder een droge — de westhellingen wringen elk Atlantisch front uit dat ze bereikt. Zodra de nowcast er is, sorteert de ranglijst Bergen, Ålesund, Florø, Stavanger en de rest op millimeters."
+ },
  "heavy-rain-panama": {
   "title": "Zware regen in Panama — Live tracker",
   "label": "Panama",
@@ -2022,6 +2038,14 @@
   "metaDesc": "Live windchillranglijst voor Finland: waar het op dit moment het koudst aanvoelt met de wind meegerekend, van Lapland zuidwaarts, elk uur bijgewerkt.",
   "leadCity": "Het voelt nu het koudst aan in Finland bij {city}, met een gevoelstemperatuur van {value} °C. Met de wind meegerekend, van Lapland zuidwaarts, toont deze live ranglijst de {count} plaatsen die het koudst aanvoelen, elk uur bijgewerkt.",
   "leadEmpty": "Waar voelt Finland nu het koudst aan — Lapland of het binnenland? Zodra er metingen binnenkomen, sorteert deze live ranglijst Sodankylä, Kuusamo, Rovaniemi, Kajaani en meer op gevoelstemperatuur."
+ },
+ "wind-chill-norway": {
+  "title": "Gevoelstemperatuur in Noorwegen — live ranglijst",
+  "label": "Noorwegen",
+  "metaTitle": "Gevoelstemperatuur in Noorwegen — de koudste waarden live",
+  "metaDesc": "Live ranglijst van de windkoeling voor Noorwegen: waar het het koudst aanvoelt zodra de wind meetelt, van de kust van Finnmark tot de hoogvlakten, elk uur bijgewerkt.",
+  "leadCity": "Met de wind meegerekend is {city} de koudste plaats van Noorwegen: {value} °C. Aan de kust van Finnmark is de thermometer zelden het probleem — het is de lucht van de Barentszzee die het laatste beetje warmte meeneemt. {count} plaatsen, gerangschikt op gevoelstemperatuur en elk uur bijgewerkt.",
+  "leadEmpty": "Aan een open Noorse kust is de thermometer het verkeerde instrument: −10 °C met storm erachter haalt de warmte sneller uit een lichaam dan windstille −30 °C in het binnenland. Deze ranglijst sorteert Noorse plaatsen op gevoelstemperatuur zodra wind en temperatuur samen binnen zijn."
  },
  "wind-chill-russia": {
   "title": "Gevoelstemperatuur door wind in Rusland — live ranglijst",

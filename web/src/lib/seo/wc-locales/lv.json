@@ -463,6 +463,14 @@
   "leadCity": "Spēcīgākais sals Īrijā šonakt ir {city}, kur temperatūra nokrītas līdz {value} °C. No salam pakļautās vidienes līdz aizvējainām iekšzemes ieplakām šis tiešraides reitings uzskaita {count} aukstākās nakts vietas, atjaunots ik stundu.",
   "leadEmpty": "Kur Īrijā sals šonakt spēcīgākais — vidienē vai rietumos? Kad dati pienāks, šis tiešraides reitings sakārtos Atloni, Malingāru, Bīru, Kilkenniju un citas pilsētas pēc nakts minimuma."
  },
+ "frost-norway": {
+  "title": "Salna Norvēģijā — tiešsaistes reitings",
+  "label": "Norvēģija",
+  "metaTitle": "Salna Norvēģijā — aukstākās naktis tiešsaistē",
+  "metaDesc": "Tiešsaistes salnas reitings Norvēģijai: kur nakts minimums nokrīt viszemāk, no iekšzemes ielejām, kur sakrājas aukstais gaiss, līdz ziemeļu augstienēm, atjaunināts katru stundu.",
+  "leadCity": "Bargākā salna Norvēģijā šonakt ir {city}, kur minimums sasniedz {value} °C. Aukstais gaiss ir smags, un Norvēģija ir būvēta no ielejām: skaidrā, bezvēja naktī tas notek lejup pa nogāzēm un noguļas ielejas dibenā — tāpēc rekordi stāv iekšzemē un nekad piekrastē. {count} vietas pēc nakts minimuma.",
+  "leadEmpty": "Norvēģijas aukstuma rekords, −51,4 °C, tika sasniegts Karašjukā 1886. gada Jaungada dienā tieši šādi — skaidra nakts, bezvējš un ielejas dibens, kurā aukstums varēja sakrāties. Nakts minimumi tiks sakārtoti, tiklīdz pienāks prognozes."
+ },
  "frost-uk": {
   "title": "Sals Apvienotajā Karalistē — reitings tiešraidē",
   "label": "Apvienotā Karaliste",
@@ -1375,6 +1383,14 @@
   "leadCity": "Tuvāko divu stundu laikā stiprākais lietus Nigērijā gaidāms pilsētā {city} — {value} mm. Mitrums, kas plūst no Bonijas līča, musonu mēnešos tur Nigēras deltu un Krosas upes baseinu vismitrāko. Šis tiešraides reitings sakārto {count} pilsētas pēc vēl gaidāmā lietus un atjaunojas ik stundu.",
   "leadEmpty": "Nigērijas stiprākais lietus tuvāko divu stundu laikā var izgāzties jebkur — no piekrastes līčiem līdz Mambilas augstienei. Kad nowcast atsvaidzināsies, šis reitings uzskaitīs Portharkortu, Varri, Kalabaru un Ujo pēc gaidāmā nokrišņu daudzuma."
  },
+ "heavy-rain-norway": {
+  "title": "Stiprs lietus Norvēģijā — tiešsaistes reitings",
+  "label": "Norvēģija",
+  "metaTitle": "Stiprs lietus Norvēģijā — mitrākās vietas tiešsaistē",
+  "metaDesc": "Tiešsaistes nokrišņu reitings Norvēģijai: kur tuvākās divas stundas dos visvairāk lietus, kad Atlantijas mitrums kāpj augšup pa rietumu nogāzēm, atjaunināts katru stundu.",
+  "leadCity": "Mitrākā vieta Norvēģijā šajā stundā ir {city}, kur divu stundu laikā gaidāmi {value} mm. Šajā piekrastē mehānisms nemainās nekad: mitrs Atlantijas gaiss atduras pret pirmo kalnu sienu, cita ceļa kā augšup tam nav, bet augšup nozīmē lietu. {count} vietas, pārkārtotas ik stundu.",
+  "leadEmpty": "Bergena saņem ap 2250 mm gadā un reiz izturēja 85 dienas pēc kārtas bez nevienas sausas — rietumu nogāzes izspiež katru Atlantijas fronti, kas līdz tām nonāk. Tiklīdz pienāks īstermiņa prognoze, reitings sakārtos Bergenu, Olesunni, Fluru, Stavangeru un pārējās pēc milimetriem."
+ },
  "heavy-rain-panama": {
   "title": "Spēcīgs lietus Panamā — sekošana tiešraidē",
   "label": "Panama",
@@ -2022,6 +2038,14 @@
   "metaDesc": "Vēja atdzišanas reitings Somijai tiešraidē: kur šobrīd sajūtas visaukstāk, ņemot vērā vēju, no Lapzemes uz dienvidiem, atjaunots ik stundu.",
   "leadCity": "Visaukstāk Somijā pašlaik sajūtas {city}, kur vēja radītā atdzišana ir {value} °C. Ņemot vērā vēju no Lapzemes uz dienvidiem, šis tiešraides reitings uzskaita {count} vietas, kur sajūtas visaukstāk, atjaunots ik stundu.",
   "leadEmpty": "Kur Somijā pašlaik sajūtas visaukstāk — Lapzemē vai iekšzemē? Kad dati pienāks, šis tiešraides reitings sakārtos Sodankilu, Kūsamo, Rovaniemi, Kajāni un citas pilsētas pēc vēja atdzišanas."
+ },
+ "wind-chill-norway": {
+  "title": "Vēja atdzesējums Norvēģijā — tiešsaistes reitings",
+  "label": "Norvēģija",
+  "metaTitle": "Vēja atdzesējums Norvēģijā — aukstākās sajūtas tiešsaistē",
+  "metaDesc": "Tiešsaistes vēja atdzesējuma reitings Norvēģijai: kur ir visaukstāk, kad ierēķina vēju, no Finnmarkas piekrastes līdz augstienēm, atjaunināts katru stundu.",
+  "leadCity": "Ierēķinot vēju, aukstākā vieta Norvēģijā ir {city}: {value} °C. Finnmarkas piekrastē termometrs reti ir problēma — pēdējo siltumu aiznes gaiss no Barenca jūras. {count} vietas, sakārtotas pēc sajūtas un atjauninātas ik stundu.",
+  "leadEmpty": "Atklātā Norvēģijas piekrastē termometrs ir nepareizais instruments: −10 °C ar vētru aiz muguras iztukšo ķermeni ātrāk, nekā to jebkad izdarīs bezvēja −30 °C iekšzemē. Reitings sakārto Norvēģijas vietas pēc sajūtas, tiklīdz vējš un temperatūra pienāk kopā."
  },
  "wind-chill-russia": {
   "title": "Vēja atdzišana Krievijā — reitings tiešraidē",

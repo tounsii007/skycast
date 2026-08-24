@@ -463,6 +463,14 @@
   "leadCity": "Den stärksten Frost in Irland gibt es heute Nacht in {city}, wo das Minimum {value} °C erreicht. Von den frostanfälligen Midlands bis zu geschützten Senken im Binnenland führt dieses Live-Ranking die {count} kältesten Orte der Nacht auf, stündlich aktualisiert.",
   "leadEmpty": "Wo ist der Frost in Irland heute Nacht am stärksten — in den Midlands oder im Westen? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Athlone, Mullingar, Birr, Kilkenny und weitere nach nächtlichem Minimum."
  },
+ "frost-norway": {
+  "title": "Frost in Norwegen — Live-Rangliste",
+  "label": "Norwegen",
+  "metaTitle": "Frost in Norwegen — die kältesten Nächte live",
+  "metaDesc": "Live-Frost-Ranking für Norwegen: wo das nächtliche Minimum am tiefsten sinkt, von den Binnentälern mit ihren Kaltluftseen bis zu den Hochebenen des Nordens, stündlich aktualisiert.",
+  "leadCity": "Am stärksten friert es in Norwegen heute Nacht in {city}, wo das Minimum auf {value} °C fällt. Kalte Luft ist schwer und Norwegen besteht aus Tälern: In einer klaren, windstillen Nacht fließt sie die Hänge hinab und sammelt sich am Talboden — deshalb stehen die Rekorde im Binnenland und nie an der Küste. {count} Orte nach nächtlichem Minimum.",
+  "leadEmpty": "Norwegens Kälterekord, −51,4 °C, entstand am Neujahrstag 1886 in Karasjok genau so: klare Nacht, kein Wind, und ein Talboden, in dem sich die Kälte sammeln konnte. Sobald die Prognosen vorliegen, werden die nächtlichen Minima gereiht."
+ },
  "frost-uk": {
   "title": "Frost im Vereinigten Königreich — Live-Ranking",
   "label": "Vereinigtes Königreich",
@@ -1375,6 +1383,14 @@
   "leadCity": "In den kommenden zwei Stunden fällt der stärkste Regen Nigerias voraussichtlich in {city}, mit {value} mm. Feuchte Luft aus der Bucht von Bonny hält das Nigerdelta und das Becken des Cross River durch die Monsunmonate hindurch am nassesten. Dieses Live-Ranking sortiert {count} Städte nach dem noch erwarteten Regen, stündlich aktualisiert.",
   "leadEmpty": "Nigerias stärkster Regen der nächsten zwei Stunden kann überall fallen — in den Küstenprielen ebenso wie im Mambilla-Hochland. Wenn der Nowcast aktualisiert, listet dieses Ranking Port Harcourt, Warri, Calabar und Uyo nach erwartetem Niederschlag."
  },
+ "heavy-rain-norway": {
+  "title": "Starkregen in Norwegen — Live-Rangliste",
+  "label": "Norwegen",
+  "metaTitle": "Starkregen in Norwegen — die nassesten Orte live",
+  "metaDesc": "Live-Regenranking für Norwegen: wo die nächsten zwei Stunden den meisten Regen bringen, wenn atlantische Feuchte die Westhänge hinaufgedrückt wird, stündlich aktualisiert.",
+  "leadCity": "Der nasseste Ort Norwegens ist in dieser Stunde {city}, mit {value} mm binnen zwei Stunden. Der Mechanismus ist an dieser Küste immer derselbe: feuchte Atlantikluft trifft die erste Bergwand, hat keinen anderen Weg als nach oben, und oben heißt Regen. {count} Orte, stündlich neu gereiht.",
+  "leadEmpty": "Bergen bekommt rund 2.250 mm im Jahr und hatte einmal 85 Tage am Stück ohne einen trockenen — die Westhänge wringen jede atlantische Front aus, die sie erreicht. Sobald der Nowcast vorliegt, sortiert das Ranking Bergen, Ålesund, Florø, Stavanger und die übrigen nach Millimetern."
+ },
  "heavy-rain-panama": {
   "title": "Starkregen in Panama — Live-Tracker",
   "label": "Panama",
@@ -2022,6 +2038,14 @@
   "metaDesc": "Live-Wind-Chill-Ranking für Finnland: wo es sich gerade am kältesten anfühlt, wenn der Wind einberechnet wird, von Lappland südwärts, stündlich aktualisiert.",
   "leadCity": "Am kältesten fühlt es sich in Finnland derzeit in {city} an, bei einem Wind-Chill von {value} °C. Mit einberechnetem Wind von Lappland südwärts führt dieses Live-Ranking die {count} Orte auf, an denen es sich am kältesten anfühlt, stündlich aktualisiert.",
   "leadEmpty": "Wo fühlt es sich in Finnland gerade am kältesten an — in Lappland oder im Landesinneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Sodankylä, Kuusamo, Rovaniemi, Kajaani und weitere nach Wind-Chill."
+ },
+ "wind-chill-norway": {
+  "title": "Windchill in Norwegen — Live-Rangliste",
+  "label": "Norwegen",
+  "metaTitle": "Windchill in Norwegen — die kältesten gefühlten Temperaturen live",
+  "metaDesc": "Live-Windchill-Ranking für Norwegen: wo es sich am kältesten anfühlt, sobald der Wind mitzählt, von der Finnmarkküste bis auf die Hochebenen, stündlich aktualisiert.",
+  "leadCity": "Rechnet man den Wind mit, ist {city} der kälteste Ort Norwegens: {value} °C. An der Finnmarkküste ist selten das Thermometer das Problem — es ist die Luft von der Barentssee, die den letzten Rest Wärme mitnimmt. {count} Orte, nach gefühlter Temperatur sortiert und stündlich aktualisiert.",
+  "leadEmpty": "An einer offenen norwegischen Küste ist das Thermometer das falsche Messgerät: −10 °C mit Sturm dahinter entziehen dem Körper schneller Wärme als windstille −30 °C im Binnenland. Dieses Ranking sortiert norwegische Orte nach der gefühlten Temperatur, sobald Wind und Temperatur zusammen vorliegen."
  },
  "wind-chill-russia": {
   "title": "Wind-Chill in Russland — Live-Ranking",
