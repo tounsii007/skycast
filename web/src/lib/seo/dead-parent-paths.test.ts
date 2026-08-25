@@ -39,7 +39,6 @@ const NOT_A_VERTICAL = new Set(["weather"]);
  *  decision on the record, not a place to park a dead end: every one of these answers 404 today
  *  while its children are indexed, and the list is meant to reach zero. */
 const PENDING_HUB: Record<string, string> = {
-  "airport-weather": "thousands of /airport-weather/<iata> pages, linked only from country pages — hub next",
   faq: "per-city FAQ pages exist in 34 languages; hub pending",
   "outdoor-weather": "per-city activity scores; hub pending",
   "air-quality-history": "per-city AQ history; hub pending",

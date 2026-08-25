@@ -1,0 +1,248 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { SITE_URL } from "@/lib/site";
+import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
+import { ogCityImage } from "@/lib/seo/og-url";
+import { localizedCountry } from "@/lib/place-i18n";
+import { countrySlugFromCode } from "@/lib/slug";
+import { trailLd, faqLd, itemListLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { FaqList } from "@/components/seo/FaqList";
+import { hubStrings } from "@/lib/seo/hub-i18n";
+import { apStr } from "@/lib/seo/airport-locales";
+import { airportHubStr, hasAirportHubLocale } from "@/lib/seo/airport-hub-locales";
+import { allAirports, type Airport } from "@/lib/seo/airports";
+import { AdInArticle } from "@/components/ads";
+
+/**
+ * ── /airport-weather — 8,606 pages that had no index above them ────────────────────────────
+ *
+ * The per-airport pages are indexable and sitemap-listed, but their only HTML inbound link was
+ * the country hub's airport tier, which lists six per country. That left roughly 7,200 airports
+ * reachable by crawler only through the XML sitemap — discoverable, but with no place in the
+ * site's link graph and no page asserting that they belong together. Measured live 25.08.2026,
+ * `/airport-weather` itself answered 404.
+ *
+ * TWO LEVELS, and the first draft taught me why. Listing all 8,606 airports on one page produced
+ * 9.7 MB of HTML — one chip and one ItemList entry each — a page no crawler should be asked to
+ * fetch and no phone should be asked to render, which would have undone the very crawl-budget work
+ * this vertical is part of. So the hub lists the 238 COUNTRIES and each country page lists its own
+ * airports (the largest, the United States, holds ~1,800). Every airport still gains exactly one
+ * inbound link; the bytes are spread over 239 pages instead of stacked on one. That is also the
+ * shape /beach-weather and /ski-weather already use.
+ *
+ * The FAQ is the per-airport set with no airport interpolated — the same four questions the
+ * detail pages answer, asked once at the top of the family instead of 8,606 times.
+ */
+
+/** How many airports a country page names in its ItemList. See the note at the call site. */
+const LD_ITEM_CAP = 100;
+
+interface CountryGroup {
+  cc: string;
+  heading: string;
+  airports: Airport[];
+}
+
+/** Every airport grouped by country, countries sorted by their localized name and airports by
+ *  theirs, so the order a reader scans matches the language they are reading in. */
+export function airportGroups(lang: PageLang): CountryGroup[] {
+  const byCc = new Map<string, Airport[]>();
+  for (const a of allAirports()) {
+    const list = byCc.get(a.countryCode) ?? [];
+    list.push(a);
+    byCc.set(a.countryCode, list);
+  }
+  return [...byCc.entries()]
+    .map(([cc, airports]) => ({
+      cc,
+      heading: localizedCountry(cc, lang),
+      airports: airports.sort((x, y) => x.name.localeCompare(y.name, lang)),
+    }))
+    .sort((x, y) => x.heading.localeCompare(y.heading, lang));
+}
+
+/** Per-country metadata for /airport-weather/country/<slug>. */
+export function airportCountryMetadata(lang: PageLang, cc: string): Metadata {
+  const country = localizedCountry(cc, lang);
+  const title = airportHubStr(lang, "countryMetaTitle", { country });
+  const description = airportHubStr(lang, "countryMetaDesc", { country });
+  const translated = lang !== "en" && hasAirportHubLocale(lang);
+  const path = `/airport-weather/country/${countrySlugFromCode(cc)}`;
+  const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${path}`;
+  const images = ogCityImage(country, "", translated ? lang : "en", title, { kind: "airport", cc });
+  return {
+    title,
+    description,
+    alternates: { canonical, languages: localizedHreflang(path, SITE_URL, hasAirportHubLocale) },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[(translated ? lang : "en") as PageLang], type: "website", images },
+    twitter: { card: "summary_large_image", title, description, images },
+  };
+}
+
+/** Country slugs the directory has a page for, and the reverse lookup its route needs.
+ *
+ *  Built from the airport dataset rather than the country roster: a country with no airport in the
+ *  set must not get an empty page, and the slug↔code mapping has to agree with the links the hub
+ *  emits or half the directory 404s. */
+export function airportCountryCodes(): string[] {
+  return [...new Set(allAirports().map((a) => a.countryCode))].map(countrySlugFromCode).filter(Boolean).sort();
+}
+
+/** The ISO-2 code for an airport-directory country slug, or null when nothing matches. */
+export function airportCountryFromSlug(slug: string): string | null {
+  const want = slug.toLowerCase();
+  for (const cc of new Set(allAirports().map((a) => a.countryCode))) {
+    if (countrySlugFromCode(cc) === want) return cc;
+  }
+  return null;
+}
+
+export function airportHubMetadata(lang: PageLang): Metadata {
+  const title = airportHubStr(lang, "hubMetaTitle");
+  const description = airportHubStr(lang, "hubMetaDesc");
+  const translated = lang !== "en" && hasAirportHubLocale(lang);
+  const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}/airport-weather`;
+  const images = ogCityImage(title, "", translated ? lang : "en", title, { kind: "airport" });
+  return {
+    title,
+    description,
+    alternates: { canonical, languages: localizedHreflang("/airport-weather", SITE_URL, hasAirportHubLocale) },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[(translated ? lang : "en") as PageLang], type: "website", images },
+    twitter: { card: "summary_large_image", title, description, images },
+  };
+}
+
+export function AirportHubView({ lang }: { lang: PageLang }) {
+  const prefix = lang === "en" ? "" : `/${lang}`;
+  const rtl = isRtlLang(lang);
+  const groups = airportGroups(lang);
+  const title = airportHubStr(lang, "hubMetaTitle");
+  const description = airportHubStr(lang, "hubMetaDesc");
+  const hub = hubStrings(lang);
+  const ap = (k: string) => apStr(lang, k);
+
+  const items = groups.map((g) => ({ name: g.heading, url: `/airport-weather/country/${countrySlugFromCode(g.cc)}` }));
+  const ld = jsonLdScript([
+    trailLd([
+      { name: ap("home"), url: prefix || "/" },
+      { name: title, url: `${prefix}/airport-weather` },
+    ]),
+    webPageLd({ path: `${prefix}/airport-weather`, name: title, description, inLanguage: BCP47[lang], speakable: ["[data-speakable]"] }),
+    itemListLd(title, items, prefix),
+  ]);
+
+  return (
+    <div dir={rtl ? "rtl" : "ltr"} className="space-y-6 pb-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+
+      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+        <Link href={prefix || "/"} className="transition hover:text-ink">{ap("home")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">{title}</span>
+      </nav>
+
+      <header className="space-y-2">
+        <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{title}</h1>
+        <p data-speakable className="max-w-3xl text-sm leading-relaxed text-ink-soft">{description}</p>
+      </header>
+
+      <section className="space-y-2">
+        <h2 className="text-sm font-semibold text-ink">{hub("beach.byCountry")}</h2>
+        <ul className="flex flex-wrap gap-1.5">
+          {groups.map((g) => (
+            <li key={g.cc}>
+              <Link
+                href={`${prefix}/airport-weather/country/${countrySlugFromCode(g.cc)}`}
+                className="inset-surface inline-block rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30"
+              >
+                {g.heading} <span className="font-mono opacity-60">{g.airports.length}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <AdInArticle />
+    </div>
+  );
+}
+
+/** One country&apos;s airports — where the 8,606 chips actually live, spread over 238 pages. */
+export function AirportCountryView({ lang, cc }: { lang: PageLang; cc: string }) {
+  const prefix = lang === "en" ? "" : `/${lang}`;
+  const rtl = isRtlLang(lang);
+  const country = localizedCountry(cc, lang);
+  const title = airportHubStr(lang, "countryMetaTitle", { country });
+  const description = airportHubStr(lang, "countryMetaDesc", { country });
+  const hubTitle = airportHubStr(lang, "hubMetaTitle");
+  const ap = (k: string) => apStr(lang, k);
+  const airports = airportGroups(lang).find((g) => g.cc === cc)?.airports ?? [];
+
+  // The detail pages own four questions, asked once for the country. Any question whose text needs
+  // a specific airport still carries its {airport}/{iata} placeholder after apStr, so it is dropped
+  // rather than shown with a hole in it.
+  const faqs = (["Cats", "Metar", "Weather", "Loc"] as const)
+    .map((k) => ({ q: ap(`faq${k}Q`), a: ap(`faq${k}A`) }))
+    .filter((f) => f.q && f.a && !/\{[a-zA-Z]+\}/.test(f.q) && !/\{[a-zA-Z]+\}/.test(f.a));
+
+  const path = `/airport-weather/country/${countrySlugFromCode(cc)}`;
+  const ld = jsonLdScript([
+    trailLd([
+      { name: ap("home"), url: prefix || "/" },
+      { name: hubTitle, url: `${prefix}/airport-weather` },
+      { name: country, url: `${prefix}${path}` },
+    ]),
+    webPageLd({ path: `${prefix}${path}`, name: title, description, inLanguage: BCP47[lang], speakable: ["[data-speakable]"] }),
+    // Capped, unlike the HTML list below it. The United States alone holds ~1,800 airports, and
+    // 1,800 ItemList members are ~200 KB of JSON-LD that buys nothing: a plain ItemList of links
+    // produces no rich result, it only restates what the anchors already say. The anchors are what
+    // carries crawl, and they stay complete. The node describes itself honestly: numberOfItems
+    // counts the members it actually lists, so it is a sample rather than a claim about the page.
+    itemListLd(
+      title,
+      airports.slice(0, LD_ITEM_CAP).map((a) => ({ name: `${a.name} (${a.iata})`, url: `/airport-weather/${a.iata.toLowerCase()}` })),
+      prefix,
+    ),
+    ...(faqs.length ? [faqLd(faqs)] : []),
+  ]);
+
+  return (
+    <div dir={rtl ? "rtl" : "ltr"} className="space-y-6 pb-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+
+      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+        <Link href={prefix || "/"} className="transition hover:text-ink">{ap("home")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={`${prefix}/airport-weather`} className="transition hover:text-ink">{hubTitle}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">{country}</span>
+      </nav>
+
+      <header className="space-y-2">
+        <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{title}</h1>
+        <p data-speakable className="max-w-3xl text-sm leading-relaxed text-ink-soft">{description}</p>
+      </header>
+
+      <ul className="flex flex-wrap gap-1.5">
+        {airports.map((a) => (
+          <li key={a.iata}>
+            <Link
+              href={`${prefix}/airport-weather/${a.iata.toLowerCase()}`}
+              className="inset-surface inline-block rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30"
+            >
+              {a.name} <span className="font-mono opacity-70">{a.iata}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      {/* Back up to the country weather hub — its airport tier links down here too. */}
+      <p className="text-xs text-ink-dim">
+        <Link href={`${prefix}/country/${countrySlugFromCode(cc)}`} className="text-accent hover:underline">{country}</Link>
+      </p>
+
+      <AdInArticle />
+      {faqs.length > 0 && <FaqList faqs={faqs} lang={lang} />}
+    </div>
+  );
+}
