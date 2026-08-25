@@ -3129,7 +3129,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "mountain.faqQ2": "Hogyan becsülik meg a magassági hőmérsékletet?",
     "mountain.faqA2": "Az egyes magassági sávok hőmérséklete és szele az időjárási modell nyomásiszint-mezőiből származik, és minden sáv pontos magassága a modell geopotenciál-magassága az adott nyomásszinthez – így a valós magasságot tükrözi, nem egy rögzített hőmérsékletgradiens-feltételezést.",
     "mountain.faqQ3": "Ez egy csúcs-előrejelzés {city} számára?",
-    "mountain.faqA3": "Ez a {city} feletti magassági profil: a helyszín saját magasságán uralkodó viszonyok, plusz minden magasabb sáv. Egy adott csúcshoz olvassa le a magasságához legközelebbi sávot. Az értékek modellalapú iránymutatások, a nap folyamán frissülnek.",
+    "mountain.faqA3": "Ez a(z) {city} feletti magassági profil: a helyszín saját magasságán uralkodó viszonyok, plusz minden magasabb sáv. Egy adott csúcshoz olvassa le a magasságához legközelebbi sávot. Az értékek modellalapú iránymutatások, a nap folyamán frissülnek.",
     "nowcast.metaTitle": "{city} eső-nowcast – fog-e esni a következő 2 órában?",
     "nowcast.metaDesc": "Percről percre eső-nowcast {city} ({country}) térségére: esik-e most, mikor kezdődik és áll el az eső, a csúcsintenzitás, valamint az eső óránkénti valószínűsége.",
     "nowcast.h1": "Eső-nowcast – {city}, {country}",
@@ -3189,7 +3189,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "nowcast.faqA1": "A fenti állapotcsempe és a 15 perces idővonal pontosan erre válaszol {city} esetében: hogy esik-e most, és ha nem, akkor nagyjából hány perc múlva várható az eső kezdete. Az óránkénti esővalószínűség-oszlopok tovább nyújtják az előrejelzést a napba.",
     "nowcast.faqQ2": "Mennyire pontos az eső-nowcast?",
     "nowcast.faqA2": "A nowcast rövid távú, modellalapú iránymutatás a következő pár órára, így az első cseppek időzítése általában jó, de 10–20 perccel eltolódhat, különösen záporok és zivatarok esetén. Tekintse a kezdés/elállás időpontokat legjobb becslésnek, és ellenőrizze újra, ahogy az időablak közeledik.",
-    "nowcast.faqQ3": "Honnan származnak a {city} nowcast-adatai?",
+    "nowcast.faqQ3": "Honnan származnak a(z) {city} nowcast-adatai?",
     "nowcast.faqA3": "Az Open-Meteo 15 perces csapadéksorozatából épül fel, ahol elérhető, egyébként az óránkénti előrejelzésre visszaesve, plusz a modell óránkénti esővalószínűsége. Minden a nap folyamán frissül.",
     "soaring.metaTitle": "{city} vitorlázórepülési előrejelzés – termikek, felhőalap és magassági szél",
     "soaring.metaDesc": "Termikvitorlázási előrejelzés {city} ({country}) térségére: a konvektív határréteg magassága (termikcsúcs), CAPE- és emeltindex-instabilitás, a nap legjobb termikablaka, a gomolyfelhő-alap és a szél a 10 m / 925 / 850 hPa repülési szinteken.",
@@ -3352,7 +3352,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "A hullámok {city} közelében körülbelül {wave} magasak {period} periódussal, ami {quality} szörfnek minősül. A hosszabb periódusok tisztább, erőteljesebb hullámokat jelentenek; a fenti alaphullámzás–szélhullám felosztás megmutatja, mennyire rendezett a mai tenger.",
     "surf.faqQ2": "Mi a különbség az alaphullámzás és a szélhullám között?",
     "surf.faqA2": "Az alaphullámzás hosszú periódusú energia, amely távoli viharokból utazott, és tiszta, rendezett hullámokként érkezik – ez a jó szörf. A szélhullám rövid periódusú fodrozódás, amelyet a helyi szél kelt a tetején. Minél nagyobb az alaphullámzás aránya, annál tisztább a szörf.",
-    "surf.faqQ3": "Honnan származik a {city} szörf-előrejelzése?",
+    "surf.faqQ3": "Honnan származik a(z) {city} szörf-előrejelzése?",
     "surf.faqA3": "A hullámmagasság, periódus, alaphullámzás, szélhullám, irány és tengervíz-hőmérséklet az Open-Meteo tengeri modelljéből származik, a nap folyamán frissül. A partvonalakat és a nyílt óceánt fedi le, így a szárazföldi pontok nem mutatnak adatot."
   },
   "sv": {

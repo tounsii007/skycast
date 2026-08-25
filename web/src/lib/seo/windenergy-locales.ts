@@ -570,8 +570,8 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "A szél {height} agymagasságban {city} közelében jelenleg {hub} körül van, ami egy általános szárazföldi turbinát a névleges teljesítménye nagyjából {cf} részére állít. A szél a magassággal erősödik, így az agymagasságú szél erősebb a felszíni szélnél – lásd a fenti profilt.",
     "windenergy.faqQ2": "Miért a 120 m-es szelet használjuk a talajszint helyett?",
     "windenergy.faqA2": "Egy turbina rotorja nagyjából 100–180 m magasan söpör, ahol a talajsúrlódás már nem lassítja a szelet, így az érezhetően erősebb, mint a 10 m-es szél, amelyet egy időjárás-alkalmazás általában mutat. A szélteljesítmény a sebesség köbével arányos, ezért ez a különbség döntő – emiatt olvassa ez a nézet a szelet agymagasságban.",
-    "windenergy.faqQ3": "A {city} kapacitástényezője egy valós szélparkhoz kötődik?",
-    "windenergy.faqA3": "Nem – egy általános, modern szárazföldi turbina teljesítménygörbéjét alkalmazza a {city}-nél modellezett szélre, így tájékoztató jellegű kapacitástényező, nem pedig egy konkrét gép teljesítménye. Egy valódi park turbinatípusa, agymagassága és elhelyezése módosítaná a számokat, de a profil és az előrejelzés így is megmutatja, mikor jó a szél."
+    "windenergy.faqQ3": "A(z) {city} kapacitástényezője egy valós szélparkhoz kötődik?",
+    "windenergy.faqA3": "Nem – egy általános, modern szárazföldi turbina teljesítménygörbéjét alkalmazza a(z) {city}-nél modellezett szélre, így tájékoztató jellegű kapacitástényező, nem pedig egy konkrét gép teljesítménye. Egy valódi park turbinatípusa, agymagassága és elhelyezése módosítaná a számokat, de a profil és az előrejelzés így is megmutatja, mikor jó a szél."
   },
   "sv": {
     "windenergy.metaTitle": "{city} vindenergi – vind på navhöjd och kapacitetsfaktor",

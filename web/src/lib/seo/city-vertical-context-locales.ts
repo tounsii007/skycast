@@ -3007,7 +3007,7 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
     ],
     air: [
       "A levegőminőség éppúgy szellőzési kérdés, mint kibocsátási. A(z) {lat} szélességen az a keringés, amely {city} levegőjét átöblíti, {belt} – ez szabja meg, milyen gyorsan kerül el az, amit egy város a levegőbe juttat.",
-      "Minden mérés mögött két állandó áll: a {city} fölötti uralkodó keringés {belt}, a déli nap pedig {solsticeMonth} táján {maxElev}°-ig emelkedik. Az első a szellőzést szabályozza, a második azt, milyen gyorsan alakítja a napfény a kipufogógázt ózonná.",
+      "Minden mérés mögött két állandó áll: a(z) {city} fölötti uralkodó keringés {belt}, a déli nap pedig {solsticeMonth} táján {maxElev}°-ig emelkedik. Az első a szellőzést szabályozza, a második azt, milyen gyorsan alakítja a napfény a kipufogógázt ózonná.",
       "A nap {solsticeMonth} folyamán {maxElev}°-ra, a napéjegyenlőségek idején {eqElev}°-ra emelkedik {city} fölött, és ez a szög a fotokémiai szmog motorja. Szétteríti pedig az a rendszer, amelyben {city} a(z) {lat} szélességen fekszik, vagyis {belt}.",
     ],
     outdoor: [
