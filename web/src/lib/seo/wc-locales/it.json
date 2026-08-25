@@ -551,6 +551,14 @@
     "leadCity": "{city} ha la visibilità peggiore della Germania in quest'ora, scesa a {valueKm} km. L'aria fredda si deposita nella pianura del Reno superiore e nel bacino del Danubio fra Ulma e Ratisbona, e quando a novembre l'Hochnebel, la nebbia alta, si chiude sull'avampaese alpino può durare tutto il giorno; qui sono classificate {count} località, ricostruite ogni ora.",
     "leadEmpty": "Dove la Germania perde per prima la vista — nella pianura renana o nel bacino del Danubio sotto Ulma? Quando arrivano i dati di visibilità, questa classifica ordina Monaco di Baviera, Colonia, Friburgo, Ratisbona e Brema dalla più nebbiosa."
   },
+  "fog-india": {
+    "title": "Nebbia in India — Classifica della visibilità in diretta",
+    "label": "India",
+    "metaTitle": "Nebbia in India — la visibilità più bassa adesso",
+    "metaDesc": "Dove l'India è avvolta dalla nebbia in questo momento: classifica della visibilità in tempo reale dalla pianura indogangetica alla valle del Brahmaputra, ogni ora.",
+    "leadCity": "La visibilità è scesa a {valueKm} km a {city}, la peggiore di tutta l'India in questo momento. Fra dicembre e febbraio un'inversione chiude la pianura indogangetica e trattiene aria fredda e umida che fumo e polvere rendono opaca — cedono per primi le piste di Delhi e gli orari della Northern Railway — e qui sono classificate le {count} località più chiuse, ricostruite ogni ora.",
+    "leadEmpty": "La nebbia più fitta oggi è sulla pianura del Punjab o è già arrivata in Bihar e in Assam? Quando arrivano i dati di visibilità, questa classifica ordina Delhi, Lucknow, Kanpur, Patna e Amritsar, dalla più nebbiosa."
+  },
   "fog-italy": {
     "title": "Nebbia in Italia — Classifica della visibilità in tempo reale",
     "label": "Italia",
@@ -558,6 +566,14 @@
     "metaDesc": "Classifica della visibilità in tempo reale per l'Italia, dove la nebbia padana d'inverno è fitta al punto da chiudere le autostrade: città in ordine, aggiornate ogni ora.",
     "leadCity": "In questo momento in Italia non si vede meno che a {city}, con la visibilità scesa a {valueKm} km. La Pianura Padana trattiene l'aria umida fra Alpi e Appennini per giorni interi, da Torino a Milano e Bologna fino alle lagune venete; qui sotto {count} città in classifica, riordinate ogni ora.",
     "leadEmpty": "Fin dove arriva oggi la nebbia in Pianura Padana — fino a Torino o solo in Veneto? Quando arrivano i dati di visibilità, questa classifica dispone Milano, Bologna, Torino, Venezia e Parma in ordine, dalla più fitta."
+  },
+  "fog-uae": {
+    "title": "Nebbia negli Emirati Arabi Uniti — Classifica della visibilità in diretta",
+    "label": "Emirati Arabi Uniti",
+    "metaTitle": "Nebbia negli Emirati — la visibilità più bassa adesso",
+    "metaDesc": "Dove gli Emirati sono avvolti dalla nebbia in questo momento: classifica della visibilità in tempo reale dalla costa del Golfo ad Al Ain e all'interno, ogni ora.",
+    "leadCity": "La visibilità è scesa a {valueKm} km a {city}, la peggiore di tutti gli Emirati in questo momento. L'aria che di giorno si carica di umidità sul Golfo si raffredda in fretta sul deserto dopo la mezzanotte, e da ottobre a marzo la nebbia che ne nasce può chiudere la Sheikh Zayed Road e bloccare le piste di Abu Dhabi e Dubai finché il sole non la brucia; qui sono classificate le {count} località più chiuse, ricostruite ogni ora.",
+    "leadEmpty": "Stamattina la nebbia arriverà alle città della costa o resterà sull'interno attorno ad Al Ain? Quando arrivano i dati di visibilità, questa classifica ordina Abu Dhabi, Dubai, Sharjah, Al Ain e Ras al-Khaima, dalla più nebbiosa."
   },
   "fog-uk": {
     "title": "Nebbia nel Regno Unito — Classifica della visibilità",

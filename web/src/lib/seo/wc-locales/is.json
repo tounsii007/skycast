@@ -543,6 +543,14 @@
     "leadCity": "{city} býr við lakasta skyggnið í Þýskalandi þessa klukkustundina, niður í {valueKm} km. Kalt loft sest í efri Rínarsléttuna og Dónárdældina kringum Ulm og Regensburg, og þegar Hochnebel-þokan í nóvember lokast yfir forlandi Alpanna getur hún haldist allan daginn; {count} staðir eru raðaðir hér og listinn endurgerður á klukkustundar fresti.",
     "leadEmpty": "Hvar hverfur útsýnið fyrst í Þýskalandi — á Rínarsléttunni eða í Dónárdældinni neðan Ulm? Þegar skyggnismælingar berast raðar þessi röðun München, Köln, Freiburg, Regensburg og Bremen, dimmast efst."
   },
+  "fog-india": {
+    "title": "Þoka á Indlandi — bein skyggnisröðun",
+    "label": "Indland",
+    "metaTitle": "Þoka á Indlandi — minnsta skyggnið núna",
+    "metaDesc": "Hvar Indland er þokufullt núna: bein skyggnisröðun sem nær frá Indus-Ganges-sléttunni að Brahmaputra-dalnum, endurgerð á klukkustundar fresti.",
+    "leadCity": "Skyggnið er komið niður í {valueKm} km við {city}, það lakasta á öllu Indlandi þessa stundina. Frá desember til febrúar leggst hitahvörf yfir Indus-Ganges-sléttuna og halda köldu, röku lofti sem reykur og ryk gera ógegnsætt — flugbrautirnar í Delí og áætlun Northern Railway gefa sig fyrst — og hér eru {count} dimmustu staðirnir, endurgerðir á klukkustundar fresti.",
+    "leadEmpty": "Er þokan þéttust yfir Púnjab-sléttunni í dag eða er hún þegar komin til Bihar og Assam? Þegar skyggnismælingar berast raðar þessi röðun Delí, Lucknow, Kanpur, Patna og Amritsar, dimmast efst."
+  },
   "fog-italy": {
     "title": "Þoka á Ítalíu — bein skyggnisröðun",
     "label": "Ítalía",
@@ -550,6 +558,14 @@
     "metaDesc": "Bein skyggnisröðun fyrir Ítalíu, þar sem vetrarþokan á Pó-sléttunni verður svo þétt að hraðbrautum er lokað: borgirnar raðast dimmastar efst, uppfært á klukkustundar fresti.",
     "leadCity": "Hvergi á Ítalíu er skyggnið verra en í {city} þessa stundina, komið niður í {valueKm} km. Pó-sléttan fangar rakt loft milli Alpanna og Appennínafjalla dögum saman, allt frá Tórínó um Mílanó og Bologna út í lónin í Veneto, og {count} borgir eru raðaðar hér að neðan, endurraðað á klukkustundar fresti.",
     "leadEmpty": "Hversu langt inn á Pó-sléttuna nær þokan í dag — alla leið til Tórínó eða aðeins yfir Veneto? Þegar skyggnismælingar berast raðar þessi röðun Mílanó, Bologna, Tórínó, Feneyjum og Parma, dimmast efst."
+  },
+  "fog-uae": {
+    "title": "Þoka í Sameinuðu arabísku furstadæmunum — bein skyggnisröðun",
+    "label": "Sameinuðu arabísku furstadæmin",
+    "metaTitle": "Þoka í Furstadæmunum — minnsta skyggnið núna",
+    "metaDesc": "Hvar Furstadæmin eru þokufull núna: bein skyggnisröðun sem nær frá Flóaströndinni til Al Ain og inn í landið, endurgerð á klukkustundar fresti.",
+    "leadCity": "Skyggnið er komið niður í {valueKm} km við {city}, það lakasta í öllum Furstadæmunum þessa stundina. Loft sem drekkur í sig raka yfir Flóanum að degi kólnar hratt yfir eyðimörkinni eftir miðnætti, og frá október fram í mars getur þokan sem þá myndast lokað Sheikh Zayed Road og stöðvað flugbrautirnar í Abú Dabí og Dúbaí uns sólin brennir hana burt; hér eru {count} dimmustu staðirnir, endurgerðir á klukkustundar fresti.",
+    "leadEmpty": "Nær þokan til strandborganna í morgunsárið eða heldur hún sig inni í landi kringum Al Ain? Þegar skyggnismælingar berast raðar þessi röðun Abú Dabí, Dúbaí, Sjarja, Al Ain og Ras al-Khaimah, dimmast efst."
   },
   "fog-uk": {
     "title": "Þoka í Bretlandi — bein skyggnisröðun",

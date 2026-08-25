@@ -551,6 +551,14 @@
     "leadCity": "{city} on tällä tunnilla Saksan huonoimman näkyvyyden paikka, sillä se on painunut {valueKm} kilometriin. Kylmä ilma laskeutuu Ylä-Reinin alangolle ja Tonavan altaaseen Ulmin ja Regensburgin seudulla, ja kun marraskuun sankka Hochnebel-sumupilvi sulkeutuu Alppien esimaaston ylle, se voi pysyä koko päivän; {count} paikkaa on järjestetty tähän ja kootaan uudelleen tunneittain.",
     "leadEmpty": "Missä Saksa menettää näkyvyytensä ensimmäisenä – Reinin alangolla vai Tonavan altaassa Ulmin alapuolella? Kun näkyvyyslukemat saapuvat, tämä listaus järjestää Münchenin, Kölnin, Freiburgin, Regensburgin ja Bremenin sumuisimmasta alkaen."
   },
+  "fog-india": {
+    "title": "Sumu Intiassa — reaaliaikainen näkyvyyslista",
+    "label": "Intia",
+    "metaTitle": "Sumu Intiassa — huonoin näkyvyys juuri nyt",
+    "metaDesc": "Missä Intiassa on nyt sumua: reaaliaikainen näkyvyyslista Intian–Gangesin tasangolta Brahmaputran laaksoon, ja lista kootaan uudelleen tunneittain.",
+    "leadCity": "Näkyvyys on pudonnut {valueKm} kilometriin kohteessa {city}, koko Intian huonoin tällä tunnilla. Joulukuusta helmikuuhun inversio sulkee Intian–Gangesin tasangon ja pitää kylmää, kosteaa ilmaa, jonka savu ja pöly muuttavat läpinäkymättömäksi — ensin pysähtyvät Delhin kiitotiet ja Northern Railwayn aikataulu. Alla on {count} sumuisinta paikkaa, ja lista kootaan uudelleen tunneittain.",
+    "leadEmpty": "Onko sumu tänään sakeinta Punjabin tasangolla vai onko se jo yltänyt Biharin ja Assamin ylle? Kun näkyvyyslukemat saapuvat, tämä listaus järjestää Delhin, Lucknow'n, Kanpurin, Patnan ja Amritsarin sumuisimmasta alkaen."
+  },
   "fog-italy": {
     "title": "Sumu Italiassa – reaaliaikainen näkyvyyslista",
     "label": "Italia",
@@ -558,6 +566,14 @@
     "metaDesc": "Italian reaaliaikainen näkyvyyslista: Pon tasangon talvisumu on niin sankkaa, että se sulkee moottoriteitä – kaupungit sumuisin ensin, tunneittain päivittyen.",
     "leadCity": "Yhdessäkään Italian kaupungissa ei nähdä tällä hetkellä yhtä huonosti kuin kaupungissa {city}, jossa näkyvyys on painunut {valueKm} kilometriin. Pon tasanko vangitsee kostean ilman Alppien ja Apenniinien väliin päiväkausiksi, Torinosta Milanon ja Bolognan kautta Veneton laguuneille, ja alla on {count} kaupunkia järjestettynä uudelleen joka tunti.",
     "leadEmpty": "Kuinka pitkälle Pon tasangolle sumu ulottuu tänään – Torinoon asti vai vain Venetoon? Kun näkyvyyslukemat saapuvat, tämä listaus asettaa Milanon, Bolognan, Torinon, Venetsian ja Parman järjestykseen sumuisin ensin."
+  },
+  "fog-uae": {
+    "title": "Sumu Arabiemiirikunnissa — reaaliaikainen näkyvyyslista",
+    "label": "Arabiemiirikunnat",
+    "metaTitle": "Sumu Emiraateissa — huonoin näkyvyys juuri nyt",
+    "metaDesc": "Missä Emiraateissa on nyt sumua: reaaliaikainen näkyvyyslista Persianlahden rannikolta Al Ainiin ja sisämaahan, ja lista kootaan uudelleen tunneittain.",
+    "leadCity": "Näkyvyys on pudonnut {valueKm} kilometriin kohteessa {city}, koko Emiraattien huonoin tällä tunnilla. Päivän mittaan Persianlahdelta kosteutta imenyt ilma jäähtyy autiomaan yllä nopeasti keskiyön jälkeen, ja lokakuusta maaliskuuhun syntyvä sumu voi sulkea Sheikh Zayed Roadin ja pysäyttää Abu Dhabin ja Dubain kiitotiet, kunnes aurinko polttaa sen pois. Alla on {count} sumuisinta paikkaa, ja lista kootaan uudelleen tunneittain.",
+    "leadEmpty": "Yltääkö sumu tänä aamuna rannikkokaupunkeihin vai pysyykö se sisämaassa Al Ainin seudulla? Kun näkyvyyslukemat saapuvat, tämä listaus järjestää Abu Dhabin, Dubain, Sharjahin, Al Ainin ja Ras al-Khaimahin sumuisimmasta alkaen."
   },
   "fog-uk": {
     "title": "Sumu Yhdistyneessä kuningaskunnassa – reaaliaikainen näkyvyyslista",

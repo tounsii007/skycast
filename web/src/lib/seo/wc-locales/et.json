@@ -551,6 +551,14 @@
     "leadCity": "Kõige halvem nähtavus on sel tunnil linnas {city}, kus see on langenud {valueKm} km-ni. Külm õhk settib Ülem-Reini madalikule ja Doonau nõkku Ulmi ning Regensburgi ümbruses, ja kui novembrikuine kõrgudu ehk Hochnebel Alpide eelmaa kohal sulgub, võib see püsida terve päeva; siin on reastatud {count} paika ja tabel koostatakse iga tund uuesti.",
     "leadEmpty": "Kus kaob Saksamaal vaade esimesena — Reini tasandikul või Doonau nõos Ulmi all? Kui nähtavuse näidud saabuvad, järjestab see edetabel Müncheni, Kölni, Freiburgi, Regensburgi ja Bremeni kõige udusemast alates."
   },
+  "fog-india": {
+    "title": "Udu Indias — nähtavuse edetabel reaalajas",
+    "label": "India",
+    "metaTitle": "Udu Indias — kus on nähtavus praegu halvim",
+    "metaDesc": "Kus India on praegu udus: reaalajas nähtavuse edetabel Indo-Gangese madalikult Brahmaputra oruni, tabel koostatakse iga tund uuesti.",
+    "leadCity": "Nähtavus on linnas {city} langenud {valueKm} km-ni, kogu India halvim sel tunnil. Detsembrist veebruarini katab inversioon Indo-Gangese madaliku ja hoiab kinni külma niiske õhu, mille suits ja tolm läbipaistmatuks muudavad — esimesena seisavad Delhi lennurajad ja Northern Railway sõiduplaan. Allpool on reastatud {count} kõige udusemat paika ja tabel koostatakse iga tund uuesti.",
+    "leadEmpty": "Kas kõige tihedam udu on täna Pandžabi tasandiku kohal või on see juba jõudnud Bihari ja Assamini? Kui nähtavuse näidud saabuvad, järjestab see edetabel Delhi, Lucknow, Kanpuri, Patna ja Amritsari kõige udusemast alates."
+  },
   "fog-italy": {
     "title": "Udu Itaalias — nähtavuse edetabel otse",
     "label": "Itaalia",
@@ -558,6 +566,14 @@
     "metaDesc": "Itaalia reaalajas nähtavuse edetabel, kus Po tasandiku talvine udu on nii tihe, et sulgeb kiirteid: linnad kõige udusemast alates, värskendatud iga tunni tagant.",
     "leadCity": "Itaalias pole nähtavus hetkel kusagil halvem kui linnas {city}, kus see on langenud {valueKm} km-ni. Po tasandik püüab niiske õhu Alpide ja Apenniinide vahele päevadeks kinni, Torinost läbi Milano ja Bologna Veneto laguunideni, ja allpool on reastatud {count} linna, mis järjestatakse iga tunni tagant ümber.",
     "leadEmpty": "Kui kaugele Po tasandikku udu täna ulatub — kas Torinoni või ainult Venetoni? Kui nähtavuse näidud kohale jõuavad, seab see edetabel Milano, Bologna, Torino, Veneetsia ja Parma ritta, kõige udusem eespool."
+  },
+  "fog-uae": {
+    "title": "Udu Araabia Ühendemiraatides — nähtavuse edetabel reaalajas",
+    "label": "Araabia Ühendemiraadid",
+    "metaTitle": "Udu Emiraatides — kus on nähtavus praegu halvim",
+    "metaDesc": "Kus Emiraadid on praegu udus: reaalajas nähtavuse edetabel Pärsia lahe rannikult Al Ainini ja sisemaale, tabel koostatakse iga tund uuesti.",
+    "leadCity": "Nähtavus on linnas {city} langenud {valueKm} km-ni, kogu Emiraatide halvim sel tunnil. Õhk, mis päeval lahe kohal niiskust endasse ahmib, jahtub kõrbe kohal pärast keskööd kiiresti, ja oktoobrist märtsini suudab tekkinud udu sulgeda Sheikh Zayed Roadi ning seisata Abu Dhabi ja Dubai lennurajad, kuni päike selle ära põletab. Allpool on reastatud {count} kõige udusemat paika ja tabel koostatakse iga tund uuesti.",
+    "leadEmpty": "Kas udu jõuab täna hommikul rannikulinnadeni või püsib sisemaal Al Aini kandis? Kui nähtavuse näidud saabuvad, järjestab see edetabel Abu Dhabi, Dubai, Sharjah, Al Aini ja Ras al-Khaimah' kõige udusemast alates."
   },
   "fog-uk": {
     "title": "Udu Ühendkuningriigis — nähtavuse edetabel otse",

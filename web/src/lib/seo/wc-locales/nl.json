@@ -551,6 +551,14 @@
     "leadCity": "{city} heeft dit uur het slechtste zicht van Duitsland, tot {valueKm} km. Koude lucht zakt weg in de Bovenrijnse Laagvlakte en in het Donaubekken rond Ulm en Regensburg, en zodra zich in november een hoge mistlaag over het Alpenvoorland sluit, kan de dichte mist de hele dag blijven liggen; {count} plaatsen staan hier op volgorde, elk uur opnieuw opgebouwd.",
     "leadEmpty": "Waar verliest Duitsland het eerst zijn uitzicht — in de Rijnvlakte of in het Donaubekken beneden Ulm? Zodra de zichtmetingen binnenkomen, sorteert dit klassement München, Keulen, Freiburg, Regensburg en Bremen, de mistigste eerst."
   },
+  "fog-india": {
+    "title": "Mist in India — Live zichtklassement",
+    "label": "India",
+    "metaTitle": "Mist in India — waar het zicht nu het slechtst is",
+    "metaDesc": "Waar India nu in de mist ligt: een live zichtklassement van de Indo-Gangesvlakte tot het Brahmaputradal, elk uur opnieuw op volgorde gezet.",
+    "leadCity": "Het zicht is in {city} gezakt tot {valueKm} km, het slechtste van heel India op dit moment. Tussen december en februari legt een inversie zich over de Indo-Gangesvlakte en houdt koude, vochtige lucht vast die rook en stof ondoorzichtig maken — de banen van Delhi en de dienstregeling van de Northern Railway gaan als eerste plat — en de {count} mistigste plaatsen staan hier, elk uur opnieuw opgebouwd.",
+    "leadEmpty": "Ligt de dichtste mist vandaag boven de vlakte van Punjab, of heeft hij Bihar en Assam al bereikt? Zodra de zichtmetingen binnenkomen, sorteert dit klassement Delhi, Lucknow, Kanpur, Patna en Amritsar, de mistigste eerst."
+  },
   "fog-italy": {
     "title": "Mist in Italië — Live zichtklassement",
     "label": "Italië",
@@ -558,6 +566,14 @@
     "metaDesc": "Een live zichtklassement voor Italië, waar de wintermist in de Povlakte dicht genoeg is om snelwegen te sluiten: steden op volgorde, de mistigste eerst, elk uur.",
     "leadCity": "Nergens in Italië is minder te zien dan in {city} op dit moment, met een zicht van nog maar {valueKm} km. De Povlakte houdt de vochtige lucht dagenlang gevangen tussen de Alpen en de Apennijnen, van Turijn via Milaan en Bologna tot de lagunes van Veneto, en hieronder staan {count} steden op volgorde, elk uur opnieuw gesorteerd.",
     "leadEmpty": "Hoe ver reikt de dichte mist vandaag de Povlakte in — tot Turijn of alleen tot Veneto? Als de zichtmetingen binnenkomen, zet dit klassement Milaan, Bologna, Turijn, Venetië en Parma op volgorde, de mistigste eerst."
+  },
+  "fog-uae": {
+    "title": "Mist in de Verenigde Arabische Emiraten — Live zichtklassement",
+    "label": "Verenigde Arabische Emiraten",
+    "metaTitle": "Mist in de Emiraten — waar het zicht nu het slechtst is",
+    "metaDesc": "Waar de Emiraten nu in de mist liggen: een live zichtklassement van de Golfkust tot Al Ain en het binnenland, elk uur opnieuw opgebouwd.",
+    "leadCity": "Het zicht is in {city} gezakt tot {valueKm} km, het slechtste van de hele Emiraten op dit moment. Lucht die overdag boven de Golf vol vocht loopt, koelt na middernacht snel af boven de woestijn, en van oktober tot maart kan de mist die zo ontstaat de Sheikh Zayed Road dichtgooien en de banen van Abu Dhabi en Dubai stilleggen tot de zon hem wegbrandt; de {count} mistigste plaatsen staan hier, elk uur opnieuw opgebouwd.",
+    "leadEmpty": "Haalt de mist vanochtend de kuststeden, of blijft hij boven het binnenland rond Al Ain hangen? Zodra de zichtmetingen binnenkomen, sorteert dit klassement Abu Dhabi, Dubai, Sharjah, Al Ain en Ras al-Khaimah, de mistigste eerst."
   },
   "fog-uk": {
     "title": "Mist in het Verenigd Koninkrijk — Live zichtklassement",

@@ -551,6 +551,14 @@
     "leadCity": "Skozi meglo se v tej uri najslabše vidi v mestu {city}, kjer je vidljivost padla na {valueKm} km. Hladen zrak se useda v Zgornjerensko nižino in v Podonavje okoli Ulma in Regensburga, ko pa se novembra nad alpskim predgorjem zapre visoka megla (Hochnebel), lahko vztraja ves dan; {count} krajev je uvrščenih tukaj in sestavljenih na novo vsako uro.",
     "leadEmpty": "Kje Nemčija najprej izgubi razgled — v Renski nižini ali v Podonavju pod Ulmom? Ko prispejo meritve vidljivosti, ta lestvica razvrsti München, Köln, Freiburg, Regensburg in Bremen po vidljivosti, najgostejša megla gre na vrh."
   },
+  "fog-india": {
+    "title": "Megla v Indiji — lestvica vidljivosti v živo",
+    "label": "Indija",
+    "metaTitle": "Megla v Indiji — kje je vidljivost najslabša",
+    "metaDesc": "Kje je Indija prav zdaj v megli: živa lestvica vidljivosti od Indo-Gangeške nižine do doline Brahmaputre, sestavljena na novo vsako uro.",
+    "leadCity": "Vidljivost je v kraju {city} padla na {valueKm} km, najnižje v vsej Indiji v tej uri. Med decembrom in februarjem inverzija pokrije Indo-Gangeško nižino in zadrži hladen, vlažen zrak, ki ga dim in prah naredita neprediren — prve odpovejo steze v Delhiju in vozni red Northern Railwaya — spodaj pa je uvrščenih {count} najbolj motnih krajev, sestavljenih na novo vsako uro.",
+    "leadEmpty": "Je najgostejša megla danes nad Pandžabsko nižino ali je že segla do Biharja in Asama? Ko prispejo meritve vidljivosti, ta lestvica razvrsti Delhi, Lucknow, Kanpur, Patno in Amritsar, najgostejša megla gre na vrh."
+  },
   "fog-italy": {
     "title": "Megla v Italiji — lestvica vidljivosti v živo",
     "label": "Italija",
@@ -558,6 +566,14 @@
     "metaDesc": "Živa lestvica vidljivosti za Italijo, kjer je zimska megla v Padski nižini dovolj gosta, da zapira avtoceste: mesta urejena od najbolj motnega, osvežena vsako uro.",
     "leadCity": "Slabše kot v mestu {city} ta trenutek v Italiji ne vidi nihče: vidljivost je padla na {valueKm} km. Padska nižina zadržuje vlažen zrak med Alpami in Apenini po več dni skupaj, od Torina prek Milana in Bologne do beneških lagun; {count} mest je uvrščenih spodaj in prerazvrščenih vsako uro.",
     "leadEmpty": "Do kam v Padski nižini sega megla danes — vse do Torina ali le do Veneta? Ko pridejo meritve vidljivosti, ta lestvica postavi Milano, Bologno, Torino, Benetke in Parmo v vrstni red, najgostejša megla najprej."
+  },
+  "fog-uae": {
+    "title": "Megla v Združenih arabskih emiratih — lestvica vidljivosti v živo",
+    "label": "Združeni arabski emirati",
+    "metaTitle": "Megla v Emiratih — kje je vidljivost najslabša",
+    "metaDesc": "Kje so Emirati prav zdaj v megli: živa lestvica vidljivosti od obale Zaliva do Al Aina in notranjosti, sestavljena na novo vsako uro.",
+    "leadCity": "Vidljivost je v kraju {city} padla na {valueKm} km, najnižje v vseh Emiratih v tej uri. Zrak, ki se čez dan nad Zalivom napije vlage, se po polnoči nad puščavo hitro ohladi, in od oktobra do marca zna nastala megla zapreti Sheikh Zayed Road ter ustaviti steze Abu Dabija in Dubaja, dokler je sonce ne požge; spodaj je uvrščenih {count} najbolj motnih krajev, sestavljenih na novo vsako uro.",
+    "leadEmpty": "Bo megla to jutro segla do obalnih mest ali bo vztrajala v notranjosti okoli Al Aina? Ko prispejo meritve vidljivosti, ta lestvica razvrsti Abu Dabi, Dubaj, Šardžo, Al Ain in Ras al Haimo, najgostejša megla gre na vrh."
   },
   "fog-uk": {
     "title": "Megla v Združenem kraljestvu — lestvica vidljivosti v živo",

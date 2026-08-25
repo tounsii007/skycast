@@ -551,6 +551,14 @@
     "leadCity": "{city} tem a pior visibilidade da Alemanha nesta hora, reduzida a {valueKm} km. O ar frio assenta na planície do Alto Reno e na bacia do Danúbio, em redor de Ulm e Ratisbona, e, quando o Hochnebel de novembro fecha sobre o antepaís alpino, pode aguentar-se o dia inteiro; {count} localidades são aqui ordenadas e a lista é refeita de hora a hora.",
     "leadEmpty": "Onde perde a Alemanha a vista primeiro — na planície do Reno ou na bacia do Danúbio, a jusante de Ulm? Quando chegarem as leituras de visibilidade, este ranking ordena Munique, Colónia, Freiburg, Ratisbona e Bremen a partir da mais cerrada."
   },
+  "fog-india": {
+    "title": "Nevoeiro na Índia — Ranking de visibilidade",
+    "label": "Índia",
+    "metaTitle": "Nevoeiro na Índia — a visibilidade mais baixa agora",
+    "metaDesc": "Onde é que a Índia está fechada pelo nevoeiro: ranking de visibilidade em direto, da planície indo-gangética ao vale do Brahmaputra, refeito de hora a hora.",
+    "leadCity": "A visibilidade caiu para {valueKm} km em {city}, a mais baixa de toda a Índia neste momento. Entre dezembro e fevereiro uma inversão tapa a planície indo-gangética e prende ar frio e húmido que o fumo e o pó tornam opaco — as pistas de Deli e os horários do Northern Railway cedem primeiro — e as {count} localidades mais cerradas ficam aqui, refeitas de hora a hora.",
+    "leadEmpty": "O nevoeiro mais denso está hoje sobre a planície do Punjab ou já chegou ao Bihar e ao Assam? Quando chegarem as leituras de visibilidade, este ranking ordena Deli, Lucknow, Kanpur, Patna e Amritsar a partir da mais cerrada."
+  },
   "fog-italy": {
     "title": "Nevoeiro em Itália — Ranking de visibilidade",
     "label": "Itália",
@@ -558,6 +566,14 @@
     "metaDesc": "Ranking de visibilidade em direto em Itália, onde o nevoeiro de inverno na planície do Pó é denso ao ponto de fechar autoestradas: as cidades mais cerradas primeiro, a cada hora.",
     "leadCity": "Não há em Itália sítio onde se veja menos do que em {city} neste momento, com a visibilidade a descer para {valueKm} km. A planície do Pó prende o ar húmido entre os Alpes e os Apeninos durante dias seguidos, de Turim a Milão e Bolonha até às lagunas do Véneto, e as {count} cidades abaixo são reordenadas a cada hora.",
     "leadEmpty": "Até onde chega hoje o nevoeiro na planície do Pó — até Turim ou só ao Véneto? Quando entrarem as leituras de visibilidade, este ranking coloca Milão, Bolonha, Turim, Veneza e Parma por ordem, a mais cerrada em primeiro."
+  },
+  "fog-uae": {
+    "title": "Nevoeiro nos Emirados Árabes Unidos — Ranking de visibilidade",
+    "label": "Emirados Árabes Unidos",
+    "metaTitle": "Nevoeiro nos Emirados — a visibilidade mais baixa agora",
+    "metaDesc": "Onde é que os Emirados estão fechados pelo nevoeiro: ranking de visibilidade em direto, da costa do Golfo a Al Ain e ao interior, refeito de hora a hora.",
+    "leadCity": "A visibilidade caiu para {valueKm} km em {city}, a mais baixa de todos os Emirados neste momento. O ar que durante o dia se carrega de humidade sobre o Golfo arrefece depressa sobre o deserto depois da meia-noite e, de outubro a março, o nevoeiro que daí nasce chega a fechar a Sheikh Zayed Road e a prender as pistas de Abu Dhabi e do Dubai até o sol o desfazer; as {count} localidades mais cerradas ficam aqui, refeitas de hora a hora.",
+    "leadEmpty": "O nevoeiro chegará esta manhã às cidades da costa ou ficará no interior, à volta de Al Ain? Quando chegarem as leituras de visibilidade, este ranking ordena Abu Dhabi, Dubai, Sharjah, Al Ain e Ras al-Khaimah a partir da mais cerrada."
   },
   "fog-uk": {
     "title": "Nevoeiro no Reino Unido — Ranking de visibilidade",

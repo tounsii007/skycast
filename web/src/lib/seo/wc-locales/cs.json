@@ -551,6 +551,14 @@
     "leadCity": "Nejhorší dohlednost v Německu má v této hodině {city}, jen {valueKm} km. Studený vzduch se usazuje v Hornorýnské nížině a v Podunají kolem Ulmu a Řezna, a jakmile se nad alpským předhůřím zavře listopadová vysoká mlha, dokáže vydržet celý den; {count} míst je zde seřazeno a přestavuje se každou hodinu.",
     "leadEmpty": "Kde v Německu mizí výhled první — v Rýnské nížině, nebo v Podunají pod Ulmem? Jakmile dorazí měření dohlednosti, tento žebříček seřadí Mnichov, Kolín nad Rýnem, Freiburg, Řezno a Brémy od nejzakalenějšího."
   },
+  "fog-india": {
+    "title": "Mlha v Indii — živý žebříček dohlednosti",
+    "label": "Indie",
+    "metaTitle": "Mlha v Indii — kde je právě teď nejnižší dohlednost",
+    "metaDesc": "Kde je právě teď Indie v mlze: živý žebříček dohlednosti od Indoganžské nížiny až po údolí Brahmaputry, přestavovaný každou hodinu.",
+    "leadCity": "Dohlednost klesla ve městě {city} na {valueKm} km, nejníže v celé Indii v této hodině. Od prosince do února přiklopí Indoganžskou nížinu inverze a udrží studený vlhký vzduch, který kouř a prach promění v neprůhlednou stěnu — nejdřív stojí dráhy v Dillí a jízdní řád Northern Railway. Níže je seřazeno {count} nejzakalenějších míst a přestavuje se každou hodinu.",
+    "leadEmpty": "Leží nejhustší mlha dnes nad Paňdžábskou nížinou, nebo už dosáhla Biháru a Ásámu? Jakmile dorazí měření dohlednosti, tento žebříček seřadí Dillí, Lakhnaú, Kánpur, Patnu a Amritsar od nejzakalenějšího."
+  },
   "fog-italy": {
     "title": "Mlha v Itálii — živý žebříček dohlednosti",
     "label": "Itálie",
@@ -558,6 +566,14 @@
     "metaDesc": "Živý žebříček dohlednosti pro Itálii, kde je zimní mlha v Pádské nížině tak hustá, že zavírá dálnice: města seřazená od nejzakalenějšího, obnova každou hodinu.",
     "leadCity": "Nikde v Itálii není teď vidět míň než ve městě {city}, kde dohlednost klesla na {valueKm} km. Pádská nížina drží vlhký vzduch sevřený mezi Alpami a Apeninami i několik dní v kuse, od Turína přes Milán a Boloňu až k benátským lagunám, a {count} měst je seřazeno níže, s novým pořadím každou hodinu.",
     "leadEmpty": "Kam až do Pádské nížiny mlha dnes dosáhne — k Turínu, nebo jen do Benátska? Jakmile dorazí měření dohlednosti, tento žebříček seřadí Milán, Boloňu, Turín, Benátky a Parmu, od nejzakalenějšího."
+  },
+  "fog-uae": {
+    "title": "Mlha ve Spojených arabských emirátech — živý žebříček dohlednosti",
+    "label": "Spojené arabské emiráty",
+    "metaTitle": "Mlha v Emirátech — kde je právě teď nejnižší dohlednost",
+    "metaDesc": "Kde jsou právě teď Emiráty v mlze: živý žebříček dohlednosti od pobřeží Zálivu přes Al Ajn až do vnitrozemí, přestavovaný každou hodinu.",
+    "leadCity": "Dohlednost klesla ve městě {city} na {valueKm} km, nejníže v celých Emirátech v této hodině. Vzduch, který se přes den nad Zálivem nasytí vlhkostí, se po půlnoci nad pouští rychle ochladí a od října do března vzniklá mlha dokáže zavřít Sheikh Zayed Road a zastavit dráhy v Abú Zabí a Dubaji, dokud ji slunce nespálí. Níže je seřazeno {count} nejzakalenějších míst a přestavuje se každou hodinu.",
+    "leadEmpty": "Dosáhne mlha dnes ráno na pobřežní města, nebo se udrží ve vnitrozemí kolem Al Ajnu? Jakmile dorazí měření dohlednosti, tento žebříček seřadí Abú Zabí, Dubaj, Šardžá, Al Ajn a Rás al-Chajma od nejzakalenějšího."
   },
   "fog-uk": {
     "title": "Mlha ve Spojeném království — dohlednost živě",

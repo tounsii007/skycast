@@ -551,6 +551,14 @@
     "leadCity": "{city} has the poorest visibility in Germany this hour, down to {valueKm} km. Cold air settles into the Upper Rhine plain and the Danube basin around Ulm and Regensburg, and once the November Hochnebel closes over the Alpine foreland it can hold all day; {count} places are ranked here and rebuilt hourly.",
     "leadEmpty": "Where does Germany lose its view first — the Rhine plain or the Danube basin below Ulm? Once visibility readings arrive, this ranking sorts Munich, Cologne, Freiburg, Regensburg and Bremen from murkiest up."
   },
+  "fog-india": {
+    "title": "Fog in India — Live Visibility Ranking",
+    "label": "India",
+    "metaTitle": "Fog in India — where visibility is lowest now",
+    "metaDesc": "Live visibility ranking for India: which cities are fogged in right now, from the Indo-Gangetic plain to the Brahmaputra valley, re-sorted every hour.",
+    "leadCity": "Visibility has fallen to {valueKm} km at {city}, the lowest anywhere in India right now. Between December and February an inversion caps the Indo-Gangetic plain and holds cold, damp air that smoke and dust turn opaque — Delhi's runways and the Northern Railway timetable go first — and the {count} murkiest places are listed below, refreshed each hour.",
+    "leadEmpty": "Is the fog thickest over the Punjab plain today, or has it reached Bihar and Assam? As soon as visibility readings come in, this ranking orders Delhi, Lucknow, Kanpur, Patna and Amritsar from murkiest up."
+  },
   "fog-italy": {
     "title": "Fog in Italy — Live Visibility Ranking",
     "label": "Italy",
@@ -558,6 +566,14 @@
     "metaDesc": "A live visibility ranking for Italy, where the Po valley's winter fog is dense enough to close motorways: cities ordered murkiest first, refreshed each hour.",
     "leadCity": "Nowhere in Italy can see less than {city} at the moment, with visibility down to {valueKm} km. The Po valley traps damp air between the Alps and the Apennines for days at a time, from Turin through Milan and Bologna to the Veneto lagoons, and {count} cities are ranked below, re-sorted every hour.",
     "leadEmpty": "How far into the Po valley does the fog reach today — as far as Turin, or only the Veneto? When visibility readings land, this ranking places Milan, Bologna, Turin, Venice and Parma in order, murkiest first."
+  },
+  "fog-uae": {
+    "title": "Fog in the UAE — Live Visibility Ranking",
+    "label": "United Arab Emirates",
+    "metaTitle": "Fog in the UAE — where visibility is lowest now",
+    "metaDesc": "Live visibility ranking for the United Arab Emirates: where the dawn fog is thickest right now, from the Gulf coast to Al Ain and the interior, updated hourly.",
+    "leadCity": "Visibility has dropped to {valueKm} km at {city}, the lowest anywhere in the UAE right now. Air that spends the day taking up moisture from the Gulf cools fast over the desert after midnight, and from October to March the fog it forms can close Sheikh Zayed Road and hold the Abu Dhabi and Dubai runways until the sun burns it off; the {count} murkiest places are listed below, refreshed each hour.",
+    "leadEmpty": "Will the fog reach the coastal cities this morning, or hold over the interior around Al Ain? Once visibility readings arrive, this ranking orders Abu Dhabi, Dubai, Sharjah, Al Ain and Ras Al Khaimah from murkiest up."
   },
   "fog-uk": {
     "title": "Fog in the UK — Live Visibility Ranking",

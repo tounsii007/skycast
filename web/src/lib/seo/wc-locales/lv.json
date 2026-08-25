@@ -551,6 +551,14 @@
     "leadCity": "Vissliktākā redzamība Vācijā šajā stundā ir pilsētā {city} — līdz {valueKm} km. Aukstais gaiss nosēžas Augšreinas līdzenumā un Donavas baseinā ap Ulmu un Rēgensburgu, un, kad novembrī pār Alpu priekškalni aizveras zemā mākoņu sega Hochnebel, tā var noturēties visu dienu; šeit sakārtotas {count} vietas, pārbūvētas ik stundu.",
     "leadEmpty": "Kur Vācija skatu zaudē vispirms — Reinas līdzenumā vai Donavas baseinā zem Ulmas? Kad pienāks redzamības mērījumi, šis reitings sakārtos Minheni, Ķelni, Freiburgu, Rēgensburgu un Brēmeni, miglainākās vispirms."
   },
+  "fog-india": {
+    "title": "Migla Indijā — redzamības reitings tiešraidē",
+    "label": "Indija",
+    "metaTitle": "Migla Indijā — kur redzamība ir vissliktākā",
+    "metaDesc": "Kur Indijā pašlaik valda migla: redzamības reitings tiešraidē no Indas–Gangas līdzenuma līdz Brahmaputras ielejai, pārbūvēts ik stundu.",
+    "leadCity": "Redzamība pilsētā {city} nokritusi līdz {valueKm} km — vissliktākā visā Indijā šajā stundā. No decembra līdz februārim inversija noslēdz Indas–Gangas līdzenumu un notur aukstu, mitru gaisu, ko dūmi un putekļi padara necaurredzamu: pirmie apstājas Deli skrejceļi un Ziemeļu dzelzceļa saraksts. Šeit sakārtotas {count} miglainākās vietas, pārbūvētas ik stundu.",
+    "leadEmpty": "Vai visbiezākā migla šodien ir virs Pendžabas līdzenuma, vai tā jau sasniegusi Biháru un Asamu? Kad pienāks redzamības mērījumi, šis reitings sakārtos Deli, Laknau, Kānpuru, Patnu un Amritsaru, miglainākās vispirms."
+  },
   "fog-italy": {
     "title": "Migla Itālijā — redzamības reitings tiešraidē",
     "label": "Itālija",
@@ -558,6 +566,14 @@
     "metaDesc": "Redzamības reitings Itālijai tiešraidē, kur Po līdzenuma ziemas migla ir tik bieza, ka slēdz autostrādes: pilsētas sakārtotas miglainākās vispirms, ik stundu.",
     "leadCity": "Vismazāk pašlaik Itālijā var saredzēt pilsētā {city}, kur redzamība nokritusies līdz {valueKm} km. Po līdzenums mitro gaisu starp Alpiem un Apenīniem notur dienām ilgi, no Turīnas caur Milānu un Boloņu līdz Veneto lagūnām, un zemāk sakārtotas {count} pilsētas, pārkārtotas ik stundu.",
     "leadEmpty": "Līdz kurienei Po līdzenumā šodien sniedzas migla — līdz pat Turīnai vai tikai līdz Veneto? Kad pienāks redzamības mērījumi, šis reitings sarindos Milānu, Boloņu, Turīnu, Venēciju un Parmu, miglainākās vispirms."
+  },
+  "fog-uae": {
+    "title": "Migla Apvienotajos Arābu Emirātos — redzamības reitings tiešraidē",
+    "label": "Apvienotie Arābu Emirāti",
+    "metaTitle": "Migla Emirātos — kur redzamība ir vissliktākā",
+    "metaDesc": "Kur Emirātos pašlaik valda migla: redzamības reitings tiešraidē no Līča piekrastes līdz Al Ainai un iekšzemei, pārbūvēts ik stundu.",
+    "leadCity": "Redzamība pilsētā {city} nokritusi līdz {valueKm} km — vissliktākā visos Emirātos šajā stundā. Gaiss, kas dienā virs Līča piesūcas ar mitrumu, pēc pusnakts virs tuksneša strauji atdziest, un no oktobra līdz martam radusies migla spēj slēgt Sheikh Zayed Road un apturēt Abū Dabī un Dubaijas skrejceļus, līdz saule to izdedzina. Šeit sakārtotas {count} miglainākās vietas, pārbūvētas ik stundu.",
+    "leadEmpty": "Vai migla šorīt sasniegs piekrastes pilsētas, vai noturēsies iekšzemē ap Al Ainu? Kad pienāks redzamības mērījumi, šis reitings sakārtos Abū Dabī, Dubaiju, Šārdžu, Al Ainu un Rasalhaimu, miglainākās vispirms."
   },
   "fog-uk": {
     "title": "Migla Apvienotajā Karalistē — redzamība tiešraidē",

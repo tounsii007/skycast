@@ -4219,6 +4219,45 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ India — whole-country FOG ranking (country "IN", kind fog, en) ══════════════
+  {
+    slug: "fog-india", kind: "fog", country: "IN", wholeCountry: true, regionSlug: "india", regionEn: "India", inSitemap: true,
+    copy: {
+      en: {
+        title: "Fog in India — Live Visibility Ranking",
+        label: "India",
+        metaTitle: "Fog in India — where visibility is lowest now",
+        metaDesc: "Live visibility ranking for India: which cities are fogged in right now, from the Indo-Gangetic plain to the Brahmaputra valley, re-sorted every hour.",
+        lead: (d) => d.city
+          ? `Visibility has fallen to ${Math.round(d.value! / 100) / 10} km at ${d.city}, the lowest anywhere in India right now. Between December and February an inversion caps the Indo-Gangetic plain and holds cold, damp air that smoke and dust turn opaque — Delhi's runways and the Northern Railway timetable go first — and the ${d.count} murkiest places are listed below, refreshed each hour.`
+          : "Is the fog thickest over the Punjab plain today, or has it reached Bihar and Assam? As soon as visibility readings come in, this ranking orders Delhi, Lucknow, Kanpur, Patna and Amritsar from murkiest up.",
+      },
+    },
+  },
+  // ══ United Arab Emirates — whole-country FOG ranking (country "AE", fog, en+ar) ══
+  {
+    slug: "fog-uae", kind: "fog", country: "AE", wholeCountry: true, regionSlug: "united-arab-emirates", regionEn: "United Arab Emirates", inSitemap: true,
+    copy: {
+      en: {
+        title: "Fog in the UAE — Live Visibility Ranking",
+        label: "United Arab Emirates",
+        metaTitle: "Fog in the UAE — where visibility is lowest now",
+        metaDesc: "Live visibility ranking for the United Arab Emirates: where the dawn fog is thickest right now, from the Gulf coast to Al Ain and the interior, updated hourly.",
+        lead: (d) => d.city
+          ? `Visibility has dropped to ${Math.round(d.value! / 100) / 10} km at ${d.city}, the lowest anywhere in the UAE right now. Air that spends the day taking up moisture from the Gulf cools fast over the desert after midnight, and from October to March the fog it forms can close Sheikh Zayed Road and hold the Abu Dhabi and Dubai runways until the sun burns it off; the ${d.count} murkiest places are listed below, refreshed each hour.`
+          : "Will the fog reach the coastal cities this morning, or hold over the interior around Al Ain? Once visibility readings arrive, this ranking orders Abu Dhabi, Dubai, Sharjah, Al Ain and Ras Al Khaimah from murkiest up.",
+      },
+      ar: {
+        title: "الضباب في الإمارات — تصنيف مباشر لمدى الرؤية",
+        label: "الإمارات",
+        metaTitle: "الضباب في الإمارات — أدنى مدى رؤية في هذه اللحظة",
+        metaDesc: "أين يغمر الضباب الإمارات الآن: تصنيف مباشر لمدى الرؤية من ساحل الخليج إلى العين والمناطق الداخلية، ويُحدَّث كل ساعة.",
+        lead: (d) => d.city
+          ? `هبط مدى الرؤية إلى ${Math.round(d.value! / 100) / 10} km عند ${d.city}، وهو الأدنى في الإمارات كلها هذه الساعة. فالهواء الذي يتشبّع نهاراً برطوبة الخليج يبرد سريعاً فوق الصحراء بعد منتصف الليل، ومن أكتوبر إلى مارس يقدر الضباب الناشئ عن ذلك أن يغلق شارع الشيخ زايد ويوقف مدارج أبوظبي ودبي حتى تحرقه الشمس؛ وفي الأسفل ${d.count} موقعاً هي الأشد عكارة، تُبنى من جديد كل ساعة.`
+          : "هل يبلغ الضباب مدن الساحل هذا الصباح أم يبقى فوق الداخل حول العين؟ حالما تصل قراءات مدى الرؤية، يرتّب هذا التصنيف أبوظبي ودبي والشارقة والعين ورأس الخيمة من الأشد عكارة صعوداً.",
+      },
+    },
+  },
   // ══ Spain — whole-country FEELS-LIKE ranking (country "ES", kind feels, en+es) ═══
   {
     slug: "feels-like-spain", kind: "feels", country: "ES", wholeCountry: true, regionSlug: "spain", regionEn: "Spain", inSitemap: true,

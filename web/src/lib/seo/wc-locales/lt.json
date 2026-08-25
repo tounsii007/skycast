@@ -551,6 +551,14 @@
     "leadCity": "Prasčiausias matomumas Vokietijoje šią valandą — mieste {city}, iki {valueKm} km. Šaltas oras susigula Aukštutinio Reino žemumoje ir Dunojaus baseine ties Ulmu bei Rėgensburgu, o lapkritį virš Alpių priekalnių užsivėręs aukštutinis rūkas (Hochnebel) gali išsilaikyti visą dieną; čia rikiuojamos {count} vietos, o lentelė perbraižoma kas valandą.",
     "leadEmpty": "Kur Vokietija pirmiausia praranda vaizdą — Reino žemumoje ar Dunojaus baseine žemiau Ulmo? Kai pasirodys matomumo matavimai, šis reitingas nuo tirščiausio rūko išrikiuos Miuncheną, Kelną, Freiburgą, Rėgensburgą ir Brėmeną."
   },
+  "fog-india": {
+    "title": "Rūkas Indijoje — tiesioginis matomumo reitingas",
+    "label": "Indija",
+    "metaTitle": "Rūkas Indijoje — prasčiausias matomumas dabar",
+    "metaDesc": "Kur Indija dabar skendi rūke: tiesioginis matomumo reitingas nuo Indo ir Gango lygumos iki Brahmaputros slėnio, perbraižomas kas valandą.",
+    "leadCity": "Matomumas mieste {city} nukrito iki {valueKm} km — prasčiausias visoje Indijoje šią valandą. Nuo gruodžio iki vasario inversija uždengia Indo ir Gango lygumą ir sulaiko šaltą drėgną orą, kurį dūmai bei dulkės paverčia nepermatomu: pirmiausia sustoja Delio kilimo takai ir Šiaurės geležinkelio tvarkaraštis. Žemiau rikiuojamos {count} tirščiausio rūko vietos, o lentelė perbraižoma kas valandą.",
+    "leadEmpty": "Ar tirščiausias rūkas šiandien tvyro virš Pandžabo lygumos, ar jau pasiekė Biharą ir Asamą? Kai pasirodys matomumo matavimai, šis reitingas nuo tirščiausio rūko išrikiuos Delį, Lakhnau, Kanpurą, Patną ir Amritsarą."
+  },
   "fog-italy": {
     "title": "Rūkas Italijoje — tiesioginis matomumo reitingas",
     "label": "Italija",
@@ -558,6 +566,14 @@
     "metaDesc": "Tiesioginis matomumo reitingas Italijai, kur žiemos rūkas Po lygumoje būna toks tirštas, kad uždaromos automagistralės: miestai rikiuojami kas valandą.",
     "leadCity": "Niekur Italijoje nematyti taip prastai kaip mieste {city} — matomumas nukritęs iki {valueKm} km. Po lyguma tarp Alpių ir Apeninų drėgną orą laiko įstrigusį dienų dienas: nuo Turino per Milaną ir Boloniją iki Veneto lagūnų; žemiau surikiuoti {count} miestai, o tvarka keičiama kas valandą.",
     "leadEmpty": "Iki kur šiandien nusidriekia Po lygumos rūkas — ar pasiekia Turiną, ar laikosi vien Venete? Kai ateis matomumo matavimai, šis reitingas išrikiuos Milaną, Boloniją, Turiną, Veneciją ir Parmą — tirščiausias rūkas viršuje."
+  },
+  "fog-uae": {
+    "title": "Rūkas Jungtiniuose Arabų Emyratuose — tiesioginis matomumo reitingas",
+    "label": "Jungtiniai Arabų Emyratai",
+    "metaTitle": "Rūkas Emyratuose — prasčiausias matomumas dabar",
+    "metaDesc": "Kur Emyratai dabar skendi rūke: tiesioginis matomumo reitingas nuo Įlankos pakrantės iki Al Aino ir šalies gilumos, perbraižomas kas valandą.",
+    "leadCity": "Matomumas mieste {city} nukrito iki {valueKm} km — prasčiausias visuose Emyratuose šią valandą. Oras, per dieną prisisotinęs drėgmės virš Įlankos, po vidurnakčio virš dykumos greitai atvėsta, o nuo spalio iki kovo gimęs rūkas pajėgia uždaryti Sheikh Zayed Road ir sustabdyti Abu Dabio bei Dubajaus kilimo takus, kol saulė jį išdegina. Žemiau rikiuojamos {count} tirščiausio rūko vietos, o lentelė perbraižoma kas valandą.",
+    "leadEmpty": "Ar rūkas šįryt pasieks pakrantės miestus, ar išsilaikys šalies gilumoje ties Al Ainu? Kai pasirodys matomumo matavimai, šis reitingas nuo tirščiausio rūko išrikiuos Abu Dabį, Dubajų, Šardžą, Al Ainą ir Ras al Chaimą."
   },
   "fog-uk": {
     "title": "Rūkas Jungtinėje Karalystėje — tiesioginis matomumo reitingas",

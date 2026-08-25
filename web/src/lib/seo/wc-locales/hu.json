@@ -551,6 +551,14 @@
     "leadCity": "Ebben az órában {city} környékén a legrosszabb a látástávolság Németországban: {valueKm} km. A hideg levegő a Felső-Rajna-síkságon és az Ulm, illetve Regensburg körüli Duna-völgyben ülepszik meg, és ha novemberben ráborul az Alpok előterére a magasköd, akár egész nap kitarthat; itt {count} település szerepel a rangsorban, óránként újraépítve.",
     "leadEmpty": "Hol veszíti el először a kilátást Németország — a Rajna-síkságon vagy az Ulm alatti Duna-völgyben? Amint megérkeznek a látástávolsági mérések, ez a ranglista Münchent, Kölnt, Freiburgot, Regensburgot és Brémát sorolja a legködösebbtől felfelé."
   },
+  "fog-india": {
+    "title": "Köd Indiában — élő látástávolság-ranglista",
+    "label": "India",
+    "metaTitle": "Köd Indiában — hol a legkisebb most a látástávolság",
+    "metaDesc": "Hol ült meg most a köd Indiában: élő látástávolság-ranglista az Indus-Gangesz-alföldtől a Brahmaputra völgyéig, óránként újraépítve.",
+    "leadCity": "A látástávolság {city} környékén {valueKm} km-re esett, ez most a legkisebb egész Indiában. December és február között inverzió zárja le az Indus-Gangesz-alföldet, és bent tartja azt a hideg, nedves levegőt, amelyet a füst és a por átláthatatlanná tesz — előbb Delhi kifutópályái és a Northern Railway menetrendje áll le. Alább {count} település szerepel a rangsorban, óránként újraépítve.",
+    "leadEmpty": "Ma a Pandzsáb-síkság fölött a legsűrűbb a köd, vagy már elérte Bihárt és Asszámot? Amint megérkeznek a látástávolsági mérések, ez a ranglista Delhit, Lakhnaút, Kanpurt, Patnát és Amritszárt sorolja a legködösebbtől felfelé."
+  },
   "fog-italy": {
     "title": "Köd Olaszországban — élő látástávolság-ranglista",
     "label": "Olaszország",
@@ -558,6 +566,14 @@
     "metaDesc": "Élő látástávolság-ranglista Olaszországról, ahol a Pó-síkság téli ködje elég sűrű az autópályák lezárásához: a városok a legködösebbel kezdve, óránként frissítve.",
     "leadCity": "Olaszországban jelenleg sehol sem látni kevesebbet, mint {city} környékén, ahol a látástávolság {valueKm} km-re esett vissza. A Pó-síkság napokra beszorítja a nedves levegőt az Alpok és az Appenninek közé, Torinótól Milánón és Bolognán át a venetói lagúnákig; alább {count} város szerepel a rangsorban, óránként újrarendezve.",
     "leadEmpty": "Meddig ér ma a köd a Pó-síkságon — egészen Torinóig, vagy csak Venetóig? Amikor megérkeznek a látástávolsági mérések, ez a ranglista Milánót, Bolognát, Torinót, Velencét és Parmát állítja sorba, a legködösebbel az élen."
+  },
+  "fog-uae": {
+    "title": "Köd az Egyesült Arab Emírségekben — élő látástávolság-ranglista",
+    "label": "Egyesült Arab Emírségek",
+    "metaTitle": "Köd az Emírségekben — hol a legkisebb most a látástávolság",
+    "metaDesc": "Hol ült meg most a köd az Emírségekben: élő látástávolság-ranglista az Öböl partjától Al-Ainig és a belső területekig, óránként újraépítve.",
+    "leadCity": "A látástávolság {city} környékén {valueKm} km-re esett, ez most a legkisebb az egész Emírségekben. Az a levegő, amely napközben az Öböl fölött szívja magába a nedvességet, éjfél után gyorsan lehűl a sivatag fölött, és októbertől márciusig a belőle született köd le tudja zárni a Sheikh Zayed Roadot, és megállítja Abu-Dzabi és Dubaj kifutópályáit, míg a nap ki nem égeti. Alább {count} település szerepel a rangsorban, óránként újraépítve.",
+    "leadEmpty": "Eléri ma reggel a köd a parti városokat, vagy a belső vidéken marad Al-Ain körül? Amint megérkeznek a látástávolsági mérések, ez a ranglista Abu-Dzabit, Dubajt, Sardzsát, Al-Aint és Rász el-Hajmát sorolja a legködösebbtől felfelé."
   },
   "fog-uk": {
     "title": "Köd az Egyesült Királyságban — élő látástávolság-ranglista",
