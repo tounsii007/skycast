@@ -1736,12 +1736,12 @@
     "leadEmpty": "Kur Indijā pašlaik sutīgāks — piekrastēs vai Gangas līdzenumā? Kad dati pienāks, šis tiešraides reitings sakārtos Mumbaju, Kolkatu, Čennaju, Kočinu un citas pilsētas pēc rasas punkta."
   },
   "mugginess-japan": {
-    "title": "Sutīgums Japānā — mitruma reitings tiešraidē",
+    "title": "Smacīgums Japānā — rasas punkta rangs tiešraidē",
     "label": "Japāna",
-    "metaTitle": "Sutīgums Japānā — kur gaiss ir vissmacīgākais tiešraidē",
-    "metaDesc": "Sutīguma reitings Japānai tiešraidē: kur gaiss pēc rasas punkta šobrīd šķiet vissmacīgākais, atjaunots ik stundu.",
-    "leadCity": "Vissutīgākā vieta Japānā pašlaik ir {city} ar rasas punktu {value} °C. Lipīgajā Japānas vasarā šis tiešraides reitings uzskaita {count} pilsētas, kur gaiss ir vissmacīgākais, atjaunots ik stundu.",
-    "leadEmpty": "Kur Japānā pašlaik sutīgāks — Kanto līdzenumā vai rietumos? Kad dati pienāks, šis tiešraides reitings sakārtos Tokiju, Osaku, Nagoju, Fukuoku un citas pilsētas pēc rasas punkta."
+    "metaTitle": "Smacīgums Japānā — kur gaiss ir vissmagākais",
+    "metaDesc": "Japānas rasas punkta rangs tiešraidē: kur gaiss šobrīd ir vissmacīgākais, no cuju lietiem līdz vasaras beigu naktīm, ko jūra tur siltas, atjaunots ik stundu.",
+    "leadCity": "Nekur Japānā gaiss šobrīd nav tik smags kā pilsētā {city}: rasas punkts {value} °C. Zeme ir smacīga tāpēc, ka to ieskauj jūra — Klusā okeāna augstspiediena apgabals dzen piesātinātu gaisu uz ziemeļiem pār Kurosio straumi, un pat Japānas jūras piekrastē, kur fēns gaisu ceļā pār kalniem izžāvē, siltā Cušimas straume naktis aizver atpakaļ. {count} pilsētas, pārkārtotas ik stundu.",
+    "leadEmpty": "Tam, ka «mušiacui» ir atsevišķs vārds blakus «acui», ir iemesls: japāņu augustā miegu atņem rasas punkts, nevis termometrs, un jūra to notur augstu ilgi pēc cuju lietu beigām. Tiklīdz pienāk mērījumi, šis rangs sakārto Tokiju, Osaku, Nagoju, Fukuoku un citas pēc tā, cik smacīgs jūtas gaiss."
   },
   "mugginess-panama": {
     "title": "Smacīgs gaiss Panamā — rasas punkta reitings tiešraidē",

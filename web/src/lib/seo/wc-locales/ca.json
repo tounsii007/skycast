@@ -1736,12 +1736,12 @@
     "leadEmpty": "On fa més xafogor a l'Índia ara mateix, a les costes o a la plana del Ganges? Quan arribin les lectures, aquest rànquing en directe ordenarà Bombai, Calcuta, Chennai, Kochi i més per punt de rosada."
   },
   "mugginess-japan": {
-    "title": "Xafogor al Japó — Rànquing d'humitat en directe",
+    "title": "Xafogor al Japó — rànquing del punt de rosada en directe",
     "label": "Japó",
-    "metaTitle": "Xafogor al Japó — on l'aire és més opressiu en directe",
-    "metaDesc": "Rànquing de xafogor en directe del Japó: on l'aire se sent més opressiu ara mateix, segons el punt de rosada, actualitzat cada hora.",
-    "leadCity": "El lloc més xafogós del Japó ara mateix és {city}, amb un punt de rosada de {value} °C. Durant l'enganxós estiu japonès, aquest rànquing en directe recull les {count} ciutats on l'aire és més opressiu, actualitzat cada hora.",
-    "leadEmpty": "On fa més xafogor al Japó ara mateix, a la plana de Kanto o a l'oest? Quan arribin les lectures, aquest rànquing en directe ordenarà Tòquio, Osaka, Nagoya, Fukuoka i més per punt de rosada."
+    "metaTitle": "Xafogor al Japó — on pesa més l'aire",
+    "metaDesc": "Rànquing del punt de rosada en directe per al Japó: on l'aire és més xafogós ara mateix, de les pluges del tsuyu a les nits de finals d'estiu que el mar manté càlides, actualitzat cada hora.",
+    "leadCity": "Enlloc del Japó l'aire no pesa tant com a {city} ara mateix, amb un punt de rosada de {value} °C. El país és xafogós perquè està envoltat: l'anticicló del Pacífic empeny aire saturat cap al nord per damunt del corrent de Kuroshio, i fins i tot la costa del mar del Japó, on el föhn asseca l'aire en travessar les muntanyes, veu com el càlid corrent de Tsushima torna a tancar les nits. {count} ciutats, reordenades cada hora.",
+    "leadEmpty": "Que «mushiatsui» sigui una paraula diferent d'«atsui» té la seva raó: el que treu la son en un agost japonès és el punt de rosada, no el termòmetre, i el mar el manté alt molt després que acabin les pluges del tsuyu. Tan bon punt arribin les mesures, aquest rànquing en directe col·locarà Tòquio, Osaka, Nagoya, Fukuoka i més segons com de xafogós és l'aire."
   },
   "mugginess-panama": {
     "title": "Xafogor a Panamà — Rànquing de punt de rosada",

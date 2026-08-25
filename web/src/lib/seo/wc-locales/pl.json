@@ -1736,12 +1736,12 @@
     "leadEmpty": "Gdzie w Indiach jest teraz najbardziej parno — na wybrzeżach czy na Nizinie Gangesu? Gdy napłyną odczyty, ten ranking na żywo uszereguje Mumbaj, Kalkutę, Chennai, Koczin i inne według punktu rosy."
   },
   "mugginess-japan": {
-    "title": "Parność w Japonii — ranking wilgotności na żywo",
+    "title": "Parno w Japonii — ranking punktu rosy na żywo",
     "label": "Japonia",
-    "metaTitle": "Parność w Japonii — gdzie powietrze jest teraz najbardziej duszne",
-    "metaDesc": "Ranking parności dla Japonii na żywo: gdzie powietrze jest teraz najbardziej duszne według punktu rosy, aktualizacja co godzinę.",
-    "leadCity": "Najbardziej parno w Japonii jest teraz w miejscowości {city}, gdzie punkt rosy wynosi {value} °C. Przez całe lepkie japońskie lato ten ranking na żywo wymienia {count} miast, w których powietrze jest najbardziej duszne, aktualizowany co godzinę.",
-    "leadEmpty": "Gdzie w Japonii jest teraz najbardziej parno — na równinie Kanto czy na zachodzie? Gdy napłyną odczyty, ten ranking na żywo uszereguje Tokio, Osakę, Nagoję, Fukuokę i inne według punktu rosy."
+    "metaTitle": "Parno w Japonii — gdzie powietrze jest najcięższe",
+    "metaDesc": "Ranking punktu rosy na żywo dla Japonii: gdzie powietrze jest teraz najbardziej duszne, od deszczów tsuyu po późnoletnie noce, które morze trzyma ciepłe, aktualizowany co godzinę.",
+    "leadCity": "Nigdzie w Japonii powietrze nie jest teraz tak ciężkie jak w mieście {city}: punkt rosy {value} °C. Kraj jest parny, bo jest osaczony — wyż pacyficzny pcha nasycone powietrze na północ nad Kuroshio, a nawet wybrzeże Morza Japońskiego, gdzie fen osusza powietrze w drodze przez góry, ma noce zamykane z powrotem przez ciepły Prąd Cuszimski. {count} miast, przestawianych co godzinę.",
+    "leadEmpty": "To, że „mushiatsui” jest osobnym słowem obok „atsui”, ma powód: japoński sierpień odbiera sen przez punkt rosy, nie przez termometr, a morze trzyma go wysoko długo po końcu deszczów tsuyu. Gdy tylko napłyną pomiary, ten ranking ustawi Tokio, Osakę, Nagoyę, Fukuokę i inne według tego, jak duszne jest powietrze."
   },
   "mugginess-panama": {
     "title": "Parne powietrze w Panamie — punkt rosy na żywo",

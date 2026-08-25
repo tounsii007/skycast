@@ -1736,12 +1736,12 @@
     "leadEmpty": "Wo ist es in Indien gerade am schwülsten — an den Küsten oder in der Gangesebene? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Mumbai, Kolkata, Chennai, Kochi und weitere nach Taupunkt."
   },
   "mugginess-japan": {
-    "title": "Schwüle in Japan — Live-Feuchte-Ranking",
+    "title": "Schwüle in Japan — Live-Taupunkt-Ranking",
     "label": "Japan",
-    "metaTitle": "Schwüle in Japan — wo die Luft live am drückendsten ist",
-    "metaDesc": "Live-Schwüleranking für Japan: wo sich die Luft gerade am drückendsten anfühlt, nach Taupunkt, stündlich aktualisiert.",
-    "leadCity": "Am schwülsten ist es in Japan derzeit in {city}, mit einem Taupunkt von {value} °C. Durch den klebrigen japanischen Sommer hindurch führt dieses Live-Ranking die {count} Städte auf, in denen die Luft am drückendsten ist, stündlich aktualisiert.",
-    "leadEmpty": "Wo ist es in Japan gerade am schwülsten — in der Kanto-Ebene oder im Westen? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Tokio, Osaka, Nagoya, Fukuoka und weitere nach Taupunkt."
+    "metaTitle": "Schwüle in Japan — wo die Luft am schwersten liegt",
+    "metaDesc": "Live-Taupunkt-Ranking für Japan: Wo die Luft gerade am drückendsten ist, vom Tsuyu-Regen bis zu den Spätsommernächten, die das Meer warm hält, stündlich aktualisiert.",
+    "leadCity": "Nirgends in Japan liegt die Luft gerade so schwer wie in {city}: Taupunkt {value} °C. Schwül ist das Land, weil es umschlossen ist — das Pazifikhoch treibt gesättigte Luft über den Kuroshio nach Norden, und selbst an der Japanmeerküste, wo der Föhn die Luft auf dem Weg über die Berge trocknet, schließt die warme Tsushima-Strömung die Nächte wieder zu. {count} Städte, stündlich neu sortiert.",
+    "leadEmpty": "Dass „mushiatsui“ ein eigenes Wort neben „atsui“ ist, hat einen Grund: Was einen japanischen August schlaflos macht, ist der Taupunkt und nicht das Thermometer — und das Meer hält ihn hoch, lange nachdem der Tsuyu-Regen vorbei ist. Sobald Messwerte eintreffen, ordnet dieses Live-Ranking Tokio, Osaka, Nagoya, Fukuoka und weitere danach, wie drückend die Luft ist."
   },
   "mugginess-panama": {
     "title": "Schwüle Luft in Panama — Live-Taupunkt-Ranking",

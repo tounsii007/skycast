@@ -1720,12 +1720,12 @@
     "leadEmpty": "Hvar er mollan mest á Indlandi núna — við ströndina eða á Gangessléttunni? Þegar mælingar berast raðar þessi beina röðun Mumbaí, Kolkata, Chennai, Kochi og fleirum eftir daggarmarki."
   },
   "mugginess-japan": {
-    "title": "Rakamolla í Japan — bein rakaröðun",
+    "title": "Mollulegt í Japan — beinn daggarmarkslisti",
     "label": "Japan",
-    "metaTitle": "Rakamolla í Japan — hvar loftið er mollulegast í beinni",
-    "metaDesc": "Bein rakaröðun fyrir Japan: hvar loftið er mest kæfandi núna, eftir daggarmarki, uppfært á klukkustundar fresti.",
-    "leadCity": "Mollulegasti staðurinn í Japan núna er {city}, með daggarmark upp á {value} °C. Í gegnum kæfandi japanskt sumar telur þessi beina röðun {count} borgir þar sem loftið er þyngst, uppfærð á klukkustundar fresti.",
-    "leadEmpty": "Hvar er mollan mest í Japan núna — á Kanto-sléttunni eða í vestrinu? Þegar mælingar berast raðar þessi beina röðun Tókýó, Ósaka, Nagoya, Fúkúóka og fleirum eftir daggarmarki."
+    "metaTitle": "Mollulegt í Japan — hvar loftið er þyngst",
+    "metaDesc": "Beinn daggarmarkslisti fyrir Japan: hvar loftið er þyngst núna, frá tsuyu-rigningunum til síðsumarnóttanna sem hafið heldur hlýjum, uppfært á klukkustundar fresti.",
+    "leadCity": "Hvergi í Japan er loftið jafn þungt og í borginni {city} núna: daggarmark {value} °C. Landið er mollulegt af því að það er umkringt — hæðin yfir Kyrrahafi ýtir mettuðu lofti norður yfir Kuroshio-strauminn, og jafnvel ströndin við Japanshaf, þar sem hnjúkaþeyrinn þurrkar loftið á leið yfir fjöllin, fær nóttina lokaða aftur af hlýjum Tsushima-straumnum. {count} borgir, endurraðað á klukkustundar fresti.",
+    "leadEmpty": "Það er ástæða fyrir því að „mushiatsui“ er sérstakt orð við hliðina á „atsui“: það sem heldur vöku fyrir fólki í japönskum ágúst er daggarmarkið en ekki hitamælirinn, og hafið heldur því háu löngu eftir að tsuyu-rigningunum lýkur. Um leið og mælingar berast raðar þessi beini listi Tókýó, Ósaka, Nagoja, Fúkúoka og fleirum eftir því hversu þungt loftið er."
   },
   "mugginess-panama": {
     "title": "Rakamolla í Panama — bein daggarmarksröðun",

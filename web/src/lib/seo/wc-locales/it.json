@@ -1736,12 +1736,12 @@
     "leadEmpty": "Dove c'è più afa in India in questo momento, sulle coste o nella pianura del Gange? Appena arrivano i dati, questa classifica in diretta ordina Mumbai, Calcutta, Chennai, Kochi e altre città per punto di rugiada."
   },
   "mugginess-japan": {
-    "title": "Afa in Giappone — Classifica umidità in diretta",
+    "title": "Afa in Giappone — classifica del punto di rugiada in tempo reale",
     "label": "Giappone",
-    "metaTitle": "Afa in Giappone — dove l'aria è più opprimente in diretta",
-    "metaDesc": "Classifica dell'afa in tempo reale per il Giappone: dove l'aria è più opprimente in questo momento, in base al punto di rugiada, aggiornata ogni ora.",
-    "leadCity": "La località più afosa del Giappone in questo momento è {city}, con un punto di rugiada di {value} °C. Nell'appiccicosa estate giapponese, questa classifica in diretta elenca le {count} città in cui l'aria è più opprimente, aggiornata ogni ora.",
-    "leadEmpty": "Dove c'è più afa in Giappone adesso, nella piana del Kanto o a ovest? Appena arrivano i dati, questa classifica in diretta ordina Tokyo, Osaka, Nagoya, Fukuoka e altre città per punto di rugiada."
+    "metaTitle": "Afa in Giappone — dove l'aria pesa di più",
+    "metaDesc": "Classifica del punto di rugiada in tempo reale per il Giappone: dove l'aria è più opprimente adesso, dalle piogge del tsuyu alle notti di fine estate che il mare tiene calde, aggiornata ogni ora.",
+    "leadCity": "In nessun posto del Giappone l'aria pesa quanto a {city} in questo momento, con un punto di rugiada di {value} °C. Il paese è afoso perché è circondato: l'anticiclone del Pacifico spinge aria satura verso nord sopra la Kuroshio, e perfino la costa del Mar del Giappone, dove il föhn asciuga l'aria scavalcando le montagne, si ritrova le notti richiuse dalla calda corrente di Tsushima. {count} città, riordinate ogni ora.",
+    "leadEmpty": "Che «mushiatsui» sia una parola diversa da «atsui» ha un motivo: a rendere insonne un agosto giapponese è il punto di rugiada, non il termometro, e il mare lo tiene alto ben oltre la fine delle piogge del tsuyu. Appena arrivano i dati, questa classifica in tempo reale mette Tokyo, Osaka, Nagoya, Fukuoka e altre in ordine di quanto opprimente sia l'aria."
   },
   "mugginess-panama": {
     "title": "Afa a Panama — Classifica del punto di rugiada",

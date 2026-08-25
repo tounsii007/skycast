@@ -1736,12 +1736,12 @@
     "leadEmpty": "Ấn Độ đang oi bức nhất nơi đâu — các bờ biển hay đồng bằng sông Hằng? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Mumbai, Kolkata, Chennai, Kochi và nhiều nơi khác theo điểm sương."
   },
   "mugginess-japan": {
-    "title": "Oi bức ở Nhật Bản — Bảng xếp hạng độ ẩm trực tiếp",
+    "title": "Oi bức ở Nhật Bản — bảng xếp hạng điểm sương trực tiếp",
     "label": "Nhật Bản",
-    "metaTitle": "Oi bức ở Nhật Bản — nơi không khí ngột ngạt nhất trực tiếp",
-    "metaDesc": "Bảng xếp hạng oi bức trực tiếp của Nhật Bản: nơi không khí ngột ngạt nhất ngay lúc này, tính theo điểm sương, cập nhật mỗi giờ.",
-    "leadCity": "Nơi oi bức nhất Nhật Bản hiện giờ là {city}, với điểm sương {value} °C. Suốt mùa hè ẩm dính của Nhật, bảng xếp hạng trực tiếp này liệt kê {count} thành phố có không khí ngột ngạt nhất, cập nhật mỗi giờ.",
-    "leadEmpty": "Nhật Bản đang oi bức nhất ở đâu — đồng bằng Kanto hay miền tây? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Tokyo, Osaka, Nagoya, Fukuoka và nhiều nơi khác theo điểm sương."
+    "metaTitle": "Oi bức ở Nhật Bản — nơi không khí nặng nhất",
+    "metaDesc": "Bảng xếp hạng điểm sương trực tiếp cho Nhật Bản: nơi nào không khí ngột ngạt nhất lúc này, từ mùa mưa tsuyu đến những đêm cuối hè được biển giữ ấm, cập nhật hằng giờ.",
+    "leadCity": "Không nơi nào ở Nhật Bản không khí nặng như {city} lúc này, với điểm sương {value} °C. Xứ này oi vì bị biển vây quanh: áp cao Thái Bình Dương đẩy khối khí bão hòa đi lên phía bắc ngang dòng Kuroshio, và ngay cả bờ biển Nhật Bản, nơi gió föhn làm khô không khí khi vượt núi, cũng bị dòng Tsushima ấm khép lại những đêm oi. {count} thành phố, sắp lại mỗi giờ.",
+    "leadEmpty": "Việc tiếng Nhật có riêng từ mushiatsui bên cạnh atsui là có lý do: thứ khiến người ta mất ngủ trong tháng Tám ở Nhật là điểm sương chứ không phải nhiệt kế, và biển giữ nó ở mức cao rất lâu sau khi mùa mưa tsuyu kết thúc. Ngay khi có số liệu, bảng xếp hạng sẽ đặt Tokyo, Osaka, Nagoya, Fukuoka và nhiều nơi khác theo mức nặng của không khí."
   },
   "mugginess-panama": {
     "title": "Không khí oi bức ở Panama — Xếp hạng điểm sương trực tiếp",

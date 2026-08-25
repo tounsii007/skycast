@@ -1736,12 +1736,12 @@
     "leadEmpty": "Hindistan şu an en çok nerede bunaltıyor — kıyılarda mı, Ganj ovasında mı? Ölçümler geldiğinde bu canlı sıralama Mumbai, Kalküta, Chennai, Kochi ve daha fazlasını çiy noktasına göre dizer."
   },
   "mugginess-japan": {
-    "title": "Japonya'da Bunaltıcı Nem — Canlı Nem Sıralaması",
+    "title": "Japonya'da bunaltıcı nem — canlı çiy noktası sıralaması",
     "label": "Japonya",
-    "metaTitle": "Japonya'da bunaltıcı nem — havanın en boğucu olduğu yer canlı",
-    "metaDesc": "Japonya için canlı bunaltıcı nem sıralaması: havanın çiy noktasına göre şu an en boğucu hissedildiği yerler, saat başı güncellenir.",
-    "leadCity": "Japonya'da şu an en bunaltıcı yer {city}, çiy noktası {value} °C. Yapışkan Japon yazı boyunca bu canlı sıralama, havanın en boğucu olduğu {count} şehri saat başı güncelleyerek listeler.",
-    "leadEmpty": "Japonya şu an en çok nerede bunaltıyor — Kanto ovasında mı, batıda mı? Ölçümler geldiğinde bu canlı sıralama Tokyo, Osaka, Nagoya, Fukuoka ve daha fazlasını çiy noktasına göre dizer."
+    "metaTitle": "Japonya'da bunaltıcı nem — havanın en ağır olduğu yer",
+    "metaDesc": "Japonya için canlı çiy noktası sıralaması: hava şu anda nerede en bunaltıcı, tsuyu yağmurlarından denizin ılık tuttuğu yaz sonu gecelerine, saatlik güncellenir.",
+    "leadCity": "Japonya'da hava şu anda hiçbir yerde {city} kentindeki kadar ağır değil: çiy noktası {value} °C. Ülke, çevrelenmiş olduğu için bunaltıcıdır — Pasifik yüksek basıncı doymuş havayı Kuroshio akıntısı üzerinden kuzeye sürer; fönün havayı dağları aşarken kuruttuğu Japon Denizi kıyısında bile geceleri ılık Tsushima akıntısı yeniden kapatır. {count} kent, her saat yeniden sıralanır.",
+    "leadEmpty": "Japoncada mushiatsui'nin atsui'den ayrı bir sözcük olmasının bir nedeni var: Japon ağustosunda uykuyu kaçıran, termometre değil çiy noktasıdır ve deniz onu tsuyu yağmurları bittikten çok sonra bile yüksek tutar. Ölçümler gelir gelmez bu canlı sıralama Tokyo, Osaka, Nagoya, Fukuoka ve diğerlerini havanın ne kadar bunaltıcı olduğuna göre dizer."
   },
   "mugginess-panama": {
     "title": "Panama'da Bunaltıcı Nem — Canlı Çiy Noktası Sıralaması",

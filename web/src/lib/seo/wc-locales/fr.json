@@ -1736,12 +1736,12 @@
     "leadEmpty": "Où l'air est-il le plus lourd en Inde en ce moment — sur les côtes ou dans la plaine indo-gangétique ? Dès l'arrivée des relevés, ce classement en direct trie Bombay, Calcutta, Chennai, Kochi et d'autres par point de rosée."
   },
   "mugginess-japan": {
-    "title": "Air lourd au Japon — classement humidité en direct",
+    "title": "Air lourd au Japon — classement du point de rosée en direct",
     "label": "Japon",
-    "metaTitle": "Air lourd au Japon — où l'atmosphère est la plus étouffante en direct",
-    "metaDesc": "Classement de l'air lourd en direct pour le Japon : où l'atmosphère est la plus étouffante en ce moment, selon le point de rosée, actualisé chaque heure.",
-    "leadCity": "L'endroit le plus moite du Japon est actuellement {city}, avec un point de rosée de {value} °C. Durant l'été japonais poisseux, ce classement en direct recense les {count} villes où l'air est le plus étouffant, actualisé chaque heure.",
-    "leadEmpty": "Où l'air est-il le plus lourd au Japon en ce moment — dans la plaine du Kanto ou dans l'ouest ? Dès l'arrivée des relevés, ce classement en direct trie Tokyo, Osaka, Nagoya, Fukuoka et d'autres par point de rosée."
+    "metaTitle": "Air lourd au Japon — où l'air pèse le plus",
+    "metaDesc": "Classement du point de rosée en direct pour le Japon : où l'air est le plus étouffant en ce moment, des pluies du tsuyu aux nuits de fin d'été que la mer garde tièdes, mis à jour chaque heure.",
+    "leadCity": "Nulle part au Japon l'air n'est aussi lourd qu'à {city} en ce moment, avec un point de rosée de {value} °C. Le pays est moite parce qu'il est cerné : l'anticyclone du Pacifique pousse vers le nord un air saturé au-dessus du Kuroshio, et même la côte de la mer du Japon, où le foehn assèche l'air en franchissant les montagnes, voit le courant chaud de Tsushima refermer les nuits. {count} villes, reclassées chaque heure.",
+    "leadEmpty": "Si « mushiatsui » est un mot distinct de « atsui », ce n'est pas un hasard : ce qui empêche de dormir en août au Japon, c'est le point de rosée et non le thermomètre, et la mer le maintient haut longtemps après la fin des pluies du tsuyu. Dès que les relevés arrivent, ce classement en direct place Tokyo, Osaka, Nagoya, Fukuoka et d'autres selon la lourdeur de l'air."
   },
   "mugginess-panama": {
     "title": "Air lourd au Panama — classement du point de rosée en direct",

@@ -1736,12 +1736,12 @@
     "leadEmpty": "Gdje je u Indiji najsparnije — uz obale ili na Gangeškoj nizini? Čim stignu očitanja, ova ljestvica uživo poreda Mumbai, Kolkatu, Chennai, Kochi i druge gradove prema rosištu."
   },
   "mugginess-japan": {
-    "title": "Sparina u Japanu — ljestvica vlažnosti uživo",
+    "title": "Sparina u Japanu — ljestvica rosišta uživo",
     "label": "Japan",
-    "metaTitle": "Sparina u Japanu — gdje je zrak najzagušljiviji uživo",
-    "metaDesc": "Ljestvica sparine uživo za Japan: gdje se zrak trenutačno čini najzagušljivijim, prema rosištu, osvježeno svakog sata.",
-    "leadCity": "Najsparnije mjesto u Japanu trenutačno je {city}, s rosištem od {value} °C. Kroz ljepljivo japansko ljeto, ova ljestvica uživo donosi {count} gradova u kojima je zrak najzagušljiviji i osvježava se svakog sata.",
-    "leadEmpty": "Gdje je u Japanu najsparnije — na nizini Kanto ili na zapadu? Čim stignu očitanja, ova ljestvica uživo poreda Tokio, Osaku, Nagoyu, Fukuoku i druge gradove prema rosištu."
+    "metaTitle": "Sparina u Japanu — gdje je zrak najteži",
+    "metaDesc": "Ljestvica rosišta uživo za Japan: gdje je zrak upravo sada najzagušljiviji, od kiša tsuyua do kasnoljetnih noći koje more drži toplima, osvježava se svaki sat.",
+    "leadCity": "Nigdje u Japanu zrak nije tako težak kao u gradu {city} upravo sada: rosište {value} °C. Zemlja je sparna jer je opkoljena — pacifička anticiklona tjera zasićeni zrak na sjever iznad struje Kuroshio, a i obala Japanskog mora, gdje fen isuši zrak preko planina, gleda kako topla Tsushimska struja noći ponovno zatvara. {count} gradova, presloženih svaki sat.",
+    "leadEmpty": "To što je „mushiatsui” zasebna riječ uz „atsui” ima razlog: japanski kolovoz ne da spavati zbog rosišta, a ne zbog termometra, i more ga drži visoko dugo nakon što kiše tsuyua prestanu. Čim stignu mjerenja, ova ljestvica slaže Tokio, Osaku, Nagoyu, Fukuoku i druge prema tome koliko je zrak zagušljiv."
   },
   "mugginess-panama": {
     "title": "Sparina u Panami — ljestvica rosišta uživo",

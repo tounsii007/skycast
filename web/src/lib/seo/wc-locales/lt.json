@@ -1736,12 +1736,12 @@
     "leadEmpty": "Kur dabar Indijoje tvankiausia — pakrantėse ar Gango lygumoje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal rasos tašką surikiuos Mumbajų, Kolkatą, Čenajų, Kočį ir kitus."
   },
   "mugginess-japan": {
-    "title": "Tvankumas Japonijoje — tiesioginis drėgmės reitingas",
+    "title": "Tvanku Japonijoje — tiesioginė rasos taško rikiuotė",
     "label": "Japonija",
-    "metaTitle": "Tvankumas Japonijoje — kur oras slegia labiausiai tiesiogiai",
-    "metaDesc": "Tiesioginis tvankumo reitingas Japonijai: kur oras šiuo metu slegia labiausiai, pagal rasos tašką, atnaujinama kas valandą.",
-    "leadCity": "Tvankiausia vieta Japonijoje dabar — {city}, kur rasos taškas siekia {value} °C. Tvankią Japonijos vasarą šis tiesioginis reitingas išvardija {count} miestus, kuriuose oras slegia labiausiai, ir atnaujinamas kas valandą.",
-    "leadEmpty": "Kur dabar Japonijoje tvankiausia — Kanto lygumoje ar vakaruose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal rasos tašką surikiuos Tokiją, Osaką, Nagoją, Fukuoką ir kitus."
+    "metaTitle": "Tvanku Japonijoje — kur oras sunkiausias",
+    "metaDesc": "Tiesioginė Japonijos rasos taško rikiuotė: kur oras dabar tvankiausias, nuo cuju lietų iki vasaros pabaigos naktų, kurias jūra laiko šiltas, atnaujinama kas valandą.",
+    "leadCity": "Niekur Japonijoje oras dabar nėra toks sunkus kaip mieste {city}: rasos taškas {value} °C. Šalis tvanki todėl, kad yra apsupta: Ramiojo vandenyno anticiklonas varo prisotintą orą į šiaurę virš Kurosijo srovės, o net Japonijos jūros pakrantėje, kur fenas orą per kalnus išdžiovina, šilta Cušimos srovė naktis vėl uždaro. {count} miestai, perrikiuojami kas valandą.",
+    "leadEmpty": "Tai, kad „mushiatsui“ yra atskiras žodis šalia „atsui“, turi priežastį: japonišką rugpjūtį miego neduoda rasos taškas, o ne termometras, ir jūra jį laiko aukštai dar ilgai po cuju lietų pabaigos. Vos gavusi matavimus, ši rikiuotė išdėsto Tokiją, Osaką, Nagoją, Fukuoką ir kitus pagal tai, koks tvankus jaučiasi oras."
   },
   "mugginess-panama": {
     "title": "Tvankus oras Panamoje — tiesioginis rasos taško reitingas",

@@ -1736,12 +1736,12 @@
     "leadEmpty": "Kje je zdaj v Indiji najbolj soparno — ob obalah ali v Gangeški nižini? Ko prispejo meritve, ta lestvica v živo razvrsti Mumbaj, Kolkato, Chennai, Kochi in druga mesta po rosišču."
   },
   "mugginess-japan": {
-    "title": "Soparnost na Japonskem — lestvica vlažnosti v živo",
+    "title": "Soparno na Japonskem — lestvica rosišča v živo",
     "label": "Japonska",
-    "metaTitle": "Soparnost na Japonskem — kje je zrak najbolj soparen, v živo",
-    "metaDesc": "Lestvica soparnosti za Japonsko v živo: kje je zrak trenutno najbolj zatohel glede na rosišče, posodobljeno vsako uro.",
-    "leadCity": "Najbolj soparno je na Japonskem ta hip v mestu {city}, kjer rosišče znaša {value} °C. Skozi lepljivo japonsko poletje ta lestvica v živo našteje {count} mest z najbolj zatohlim zrakom in se posodablja vsako uro.",
-    "leadEmpty": "Kje je zdaj na Japonskem najbolj soparno — na ravnini Kanto ali na zahodu? Ko prispejo meritve, ta lestvica v živo razvrsti Tokio, Osako, Nagojo, Fukuoko in druga mesta po rosišču."
+    "metaTitle": "Soparno na Japonskem — kje je zrak najtežji",
+    "metaDesc": "Lestvica rosišča v živo za Japonsko: kje je zrak prav zdaj najbolj zatohel, od dežja tsuyu do poznopoletnih noči, ki jih morje drži tople, osveženo vsako uro.",
+    "leadCity": "Nikjer na Japonskem zrak ni tako težak kot v mestu {city} prav zdaj: rosišče {value} °C. Dežela je soparna, ker je obdana z morjem: pacifiški anticiklon poganja nasičen zrak proti severu nad tokom Kuroshio, in celo obala Japonskega morja, kjer fen zrak čez gore posuši, ima noči znova zaprte s toplim Cušimskim tokom. {count} mest, ki se prerazvrstijo vsako uro.",
+    "leadEmpty": "To, da je „mushiatsui“ ločena beseda od „atsui“, ima svoj razlog: v japonskem avgustu spanec vzame rosišče in ne termometer, morje pa ga drži visoko še dolgo po koncu dežja tsuyu. Takoj ko pridejo meritve, ta lestvica razvrsti Tokio, Osako, Nagojo, Fukuoko in druge po tem, kako zatohel je zrak."
   },
   "mugginess-panama": {
     "title": "Soparen zrak v Panami — lestvica rosišča v živo",

@@ -3714,22 +3714,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     slug: "mugginess-japan", kind: "mugginess", country: "JP", wholeCountry: true, regionSlug: "japan", regionEn: "Japan", inSitemap: true,
     copy: {
       en: {
-        title: "Mugginess in Japan — Live Humidity Ranking",
+        title: "Mugginess in Japan — Live Dew Point Ranking",
         label: "Japan",
-        metaTitle: "Mugginess in Japan — where the air is most oppressive live",
-        metaDesc: "Live mugginess ranking for Japan: where the air feels most oppressive right now, by dew point, updated hourly.",
+        metaTitle: "Mugginess in Japan — where the air feels heaviest",
+        metaDesc: "Live dew point ranking for Japan: where the air is most oppressive right now, from the tsuyu rains to the late-summer nights the sea keeps warm, updated hourly.",
         lead: (d) => d.city
-          ? `The muggiest place in Japan right now is ${d.city}, with a dew point of ${round(d.value!)} °C. Through the sticky Japanese summer, this live ranking lists the ${d.count} cities where the air is most oppressive, updated hourly.`
-          : "Where is Japan muggiest right now — the Kanto plain or the west? Once readings arrive, this live ranking sorts Tokyo, Osaka, Nagoya, Fukuoka and more by dew point.",
-      },
-      ja: {
-        title: "日本の蒸し暑さ——リアルタイム湿度ランキング",
-        label: "日本",
-        metaTitle: "日本の蒸し暑さ——最も蒸す都市をライブで",
-        metaDesc: "日本のリアルタイム蒸し暑さランキング。露点で見て今どこが最も蒸すか、毎時更新。",
-        lead: (d) => d.city
-          ? `現在日本で最も蒸し暑いのは${d.city}で、露点は ${round(d.value!)} °C です。じめじめした日本の夏のなか、この実時間ランキングは空気が最も蒸す全国 ${d.count} 都市を毎時更新でお届けします。`
-          : "いま日本で最も蒸し暑いのは関東平野か、それとも西日本か——データが届き次第、東京・大阪・名古屋・福岡などを露点順に並べます。",
+          ? `Nowhere in Japan feels heavier than ${d.city} right now, with a dew point of ${round(d.value!)} °C. The country is muggy because it is surrounded: the Pacific high drives saturated air north over the Kuroshio, and even the Sea of Japan coast, where the föhn dries the air on its way across the mountains, has the warm Tsushima Current closing the nights back in. ${d.count} cities, re-sorted every hour.`
+          : "Mushiatsui is a separate word from atsui for a reason: what makes a Japanese August hard to sleep through is the dew point rather than the thermometer, and the sea holds it high long after the tsuyu rains have ended. Once readings come in, this live ranking places Tokyo, Osaka, Nagoya, Fukuoka and more in order of how oppressive the air feels.",
       },
     },
   },

@@ -1736,12 +1736,12 @@
     "leadEmpty": "Hol a legfülledtebb most India — a partokon vagy a Gangesz-síkságon? Amint megérkeznek a mérések, ez az élő ranglista harmatpont szerint rangsorolja Mumbait, Kolkatát, Chennait, Kochit és a többit."
   },
   "mugginess-japan": {
-    "title": "Fülledtség Japánban — élő páratartalom-ranglista",
+    "title": "Fülledtség Japánban — élő harmatpont-rangsor",
     "label": "Japán",
-    "metaTitle": "Fülledtség Japánban — hol a legnyomasztóbb a levegő élőben",
-    "metaDesc": "Élő fülledtségranglista Japánról: hol a legnyomasztóbb most a levegő a harmatpont szerint, óránként frissítve.",
-    "leadCity": "Japán legfülledtebb helye jelenleg {city}, ahol a harmatpont {value} °C. A ragadós japán nyáron át ez az élő ranglista azt a {count} várost sorolja fel, ahol a levegő a legnyomasztóbb, óránként frissítve.",
-    "leadEmpty": "Hol a legfülledtebb most Japán — a Kantó-síkságon vagy nyugaton? Amint megérkeznek a mérések, ez az élő ranglista harmatpont szerint rangsorolja Tokiót, Oszakát, Nagoját, Fukuokát és a többit."
+    "metaTitle": "Fülledtség Japánban — hol nehezebb a levegő",
+    "metaDesc": "Élő harmatpont-rangsor Japánról: hol a legnyomasztóbb most a levegő, a tsuyu esőitől a nyárvégi éjszakákig, amelyeket a tenger tart melegen, óránként frissítve.",
+    "leadCity": "Sehol Japánban nem nehezebb most a levegő, mint {city} városában: a harmatpont {value} °C. Az ország azért fülledt, mert körül van zárva: a csendes-óceáni magasnyomás telített levegőt hajt észak felé a Kuroshio fölött, és még a Japán-tenger partján is, ahol a főn a hegyeken átkelve kiszárítja a levegőt, a meleg Tsushima-áramlat zárja vissza az éjszakákat. {count} város, óránként újrarendezve.",
+    "leadEmpty": "Nem véletlen, hogy a „mushiatsui” külön szó az „atsui” mellett: egy japán augusztusban a harmatpont veszi el az álmot, nem a hőmérő, és a tenger jóval a tsuyu esőinek vége után is magasan tartja. Amint megérkeznek a mérések, ez az élő rangsor Tokiót, Oszakát, Nagoját, Fukuokát és a többieket aszerint sorolja be, mennyire nyomasztó a levegő."
   },
   "mugginess-panama": {
     "title": "Fülledt levegő Panamában — élő harmatpont-ranglista",

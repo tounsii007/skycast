@@ -1736,12 +1736,12 @@
     "leadEmpty": "Kus on Indias praegu kõige lämbem — rannikutel või Gangese tasandikul? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Mumbai, Kolkata, Chennai, Kochi ja teised kastepunkti järgi."
   },
   "mugginess-japan": {
-    "title": "Lämbus Jaapanis — niiskuse edetabel otse",
+    "title": "Lämbus Jaapanis — kastepunkti otseedetabel",
     "label": "Jaapan",
-    "metaTitle": "Lämbus Jaapanis — kus on õhk kõige rõhuvam",
-    "metaDesc": "Jaapani reaalajas lämbuse edetabel: kus tundub õhk praegu kõige rõhuvam, kastepunkti järgi, uuendatud iga tund.",
-    "leadCity": "Praegu on Jaapani lämbeim paik {city}, kus kastepunkt on {value} °C. Kleepuva Jaapani suve keskel loetleb see reaalajas edetabel {count} linna, kus õhk on kõige rõhuvam, uuendatuna iga tunni tagant.",
-    "leadEmpty": "Kus on Jaapanis praegu kõige lämbem — Kantō tasandikul või läänes? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Tokyo, Osaka, Nagoya, Fukuoka ja teised kastepunkti järgi."
+    "metaTitle": "Lämbus Jaapanis — kus õhk on kõige raskem",
+    "metaDesc": "Jaapani kastepunkti edetabel otse: kus õhk on praegu kõige rõhuvam, tsuyu vihmadest hilissuve öödeni, mida meri soojana hoiab, uueneb iga tund.",
+    "leadCity": "Kusagil Jaapanis pole õhk praegu nii raske kui linnas {city}: kastepunkt {value} °C. Maa on lämbe sellepärast, et ta on ümbritsetud — Vaikse ookeani kõrgrõhkkond ajab küllastunud õhku põhja poole üle Kuroshio hoovuse ja isegi Jaapani mere rannikul, kus föön õhu mägede kohal kuivaks kraabib, sulgeb soe Tsushima hoovus ööd taas kinni. {count} linna, järjestus uueneb iga tund.",
+    "leadEmpty": "Sel, et „mushiatsui” on „atsui” kõrval omaette sõna, on põhjus: Jaapani augustis röövib une kastepunkt, mitte kraadiklaas, ja meri hoiab seda kõrgel ammu pärast tsuyu vihmade lõppu. Niipea kui mõõtmised saabuvad, seab see edetabel Tokyo, Osaka, Nagoya, Fukuoka ja teised ritta selle järgi, kui rõhuv õhk tundub."
   },
   "mugginess-panama": {
     "title": "Lämbe õhk Panamas — kastepunkti edetabel otse",
