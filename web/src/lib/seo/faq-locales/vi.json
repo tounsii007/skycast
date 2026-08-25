@@ -1,0 +1,154 @@
+{
+ "heat": {
+  "q1": "Bảng xếp hạng {topic} đo điều gì?",
+  "a1": "Nhiệt độ không khí ngay tại thời điểm này, tính tại chính tọa độ của từng thành phố, theo °C — không phải mức cao nhất dự báo trong ngày, cũng không phải số liệu mượn từ trạm quan trắc của thị trấn bên cạnh. Các thành phố được xếp từ nóng nhất trở xuống, nên đứng đầu là nơi đang nóng nhất lúc này chứ không phải nơi được dự báo sẽ lên cao nhất về sau.",
+  "q2": "Bảng xếp hạng {topic} thay đổi thường xuyên đến mức nào?",
+  "a2": "Nó làm mới theo nhịp của dự báo thời gian thực, khoảng mỗi giờ một lần, và thứ tự thật sự xê dịch: một thành phố nằm sâu trong đất liền tăng nhiệt nhanh suốt buổi chiều có thể vượt qua một thành phố ven biển đã dẫn đầu cả buổi sáng. Xem hai lần trong ngày là thấy hai danh sách khác nhau.",
+  "q3": "Số liệu nhiệt độ đứng sau {topic} lấy từ đâu?",
+  "a3": "Từ các mô hình dự báo số trị toàn cầu được cung cấp qua Open-Meteo, và khi Open-Meteo bị giới hạn lưu lượng thì mô hình của MET Norway thay thế. Cả hai đều được tính tại đúng vĩ độ và kinh độ của từng thành phố, nên một vùng đô thị lớn và thị trấn nhỏ ngay bên cạnh đều có con số riêng."
+ },
+ "cold": {
+  "q1": "Bảng xếp hạng {topic} đo điều gì?",
+  "a1": "Nhiệt độ không khí hiện tại theo °C, xếp từ lạnh nhất — nghịch đảo của bảng xếp hạng nắng nóng, lấy từ cùng một trường số liệu. Đó là nhiệt độ ngoài trời đúng lúc bạn đọc, không phải nhiệt độ thấp nhất trong đêm: giờ lạnh nhất của một ngày mùa đông thường rơi vào quãng rạng sáng, nên bảng xếp hạng lúc giữa trưa và lúc trước bình minh trông khá khác nhau.",
+  "q2": "Bảng xếp hạng {topic} thay đổi thường xuyên đến mức nào?",
+  "a2": "Mỗi giờ, cùng với dự báo thời gian thực. Bảng xếp hạng giá rét chuyển động theo nhịp ngày nhiều hơn nhịp tuần, bởi khối khí lạnh nhất đọng lại qua đêm trong những thung lũng khuất gió rồi tan đi trong một hai giờ sau khi mặt trời mọc.",
+  "q3": "Số liệu nhiệt độ đứng sau {topic} lấy từ đâu?",
+  "a3": "Cùng những mô hình toàn cầu chạy mọi bản dự báo trên Weathervio, qua Open-Meteo, với MET Norway làm phương án dự phòng. Dẫn đầu thường là các thung lũng và lòng chảo trên cao; và vì mỗi thành phố được tính tại tọa độ của chính nó chứ không phải tại một giá trị trung bình vùng, những hõm lạnh ấy không bị san phẳng."
+ },
+ "wind": {
+  "q1": "Bảng xếp hạng {topic} đo điều gì?",
+  "a1": "Tốc độ gió duy trì theo km/h tại từng thành phố ngay lúc này — gió đều, không phải gió giật cực đại, vốn thường mạnh hơn từ một phần ba đến một nửa. Các thành phố xếp từ mạnh nhất, nên dưới cùng một cơn bão thì một bờ biển trống trải thường đứng trên một thành phố nằm trong đất liền.",
+  "q2": "Bảng xếp hạng {topic} thay đổi thường xuyên đến mức nào?",
+  "a2": "Mỗi giờ. Gió là bảng xếp hạng biến động nhanh nhất ở đây: một front đi ngang qua đất nước sẽ sắp xếp lại toàn bộ danh sách chỉ trong vài giờ, và nơi dẫn đầu lúc ăn sáng thường chẳng còn ở đâu gần đỉnh bảng vào buổi tối.",
+  "q3": "Số liệu tốc độ gió đứng sau {topic} lấy từ đâu?",
+  "a3": "Từ các mô hình toàn cầu qua Open-Meteo, cùng mô hình phân giải cao của MET Norway ở những nơi nó bao phủ — điều này với gió còn quan trọng hơn với hầu hết các trường khác, bởi địa hình dẫn hướng gió, còn lưới thô thì san phẳng đúng những thung lũng và mũi đất làm gió tăng tốc."
+ },
+ "uv": {
+  "q1": "Bảng xếp hạng {topic} đo điều gì?",
+  "a1": "Chỉ số UV ở mức cực đại trong ngày — đỉnh mà mặt trời sẽ đạt tới quanh giữa trưa, không phải giá trị tại thời điểm bạn mở trang. Đó là chủ ý: con số đáng để lên kế hoạch là con số bạn sẽ phơi mình dưới nó vào buổi trưa, và đến khi đo được thì việc phơi nhiễm đã xảy ra rồi.",
+  "q2": "Bảng xếp hạng {topic} thay đổi thường xuyên đến mức nào?",
+  "a2": "Mức đỉnh là một con số theo ngày, được làm mới trong chu kỳ dự báo hằng giờ khi lượng mây trong mô hình thay đổi. Từ ngày này sang ngày khác, nó dịch chuyển theo mùa và theo góc mặt trời, nên bảng xếp hạng này ổn định hơn nhiều so với bảng gió hay bảng mưa.",
+  "q3": "Chỉ số UV đứng sau {topic} lấy từ đâu?",
+  "a3": "Từ các mô hình dự báo qua Open-Meteo, vốn suy ra nó từ độ cao mặt trời, cột ozone và lượng mây mô phỏng. Độ cao địa hình nâng nó lên đáng kể — chừng một phần mười cho mỗi nghìn mét — và đó là lý do các thị trấn miền núi xếp trên các thành phố ven biển ở cùng vĩ độ."
+ },
+ "aqi": {
+  "q1": "Bảng xếp hạng {topic} đo điều gì?",
+  "a1": "Chất lượng không khí theo thang US AQI, một chỉ số từ 0 đến 500 lấy chất ô nhiễm đang tệ nhất — thường là bụi mịn hoặc ozone — và báo cáo riêng chất đó. Vì thế một thành phố có thể dẫn đầu bảng này vào một buổi chiều hè vì ozone, rồi lại dẫn đầu vào mùa đông vì khói củi, với những lý do hoàn toàn khác nhau.",
+  "q2": "Bảng xếp hạng {topic} thay đổi thường xuyên đến mức nào?",
+  "a2": "Mỗi giờ. Chất lượng không khí có nhịp ngày rất rõ: giao thông đạt đỉnh vào sáng và chiều tối, ozone tích tụ dần qua một buổi chiều nắng, còn nghịch nhiệt mùa đông có thể giữ nguyên mọi thứ tại chỗ suốt nhiều ngày mà bảng xếp hạng gần như không nhúc nhích.",
+  "q3": "Dữ liệu chất lượng không khí đứng sau {topic} lấy từ đâu?",
+  "a3": "Từ Copernicus CAMS, dịch vụ giám sát khí quyển của châu Âu, cung cấp qua API chất lượng không khí của Open-Meteo. Đây là nồng độ mô phỏng trên lưới chứ không phải số đo của một trạm quan trắc ven đường cụ thể, nên nó mô tả bầu không khí trên một thành phố chứ không phải không khí tại một ngã tư trong thành phố đó."
+ },
+ "pollen": {
+  "q1": "Bảng xếp hạng {topic} đo điều gì?",
+  "a1": "Nồng độ phấn hoa trong không khí theo mô hình phấn hoa CAMS, xếp từ cao nhất. Nó bao gồm các nhóm gây dị ứng chính của mùa — bạch dương và các cây thân gỗ khác vào mùa xuân, họ hòa thảo đầu hè, cỏ phấn hương và ngải cứu cuối mùa — nên thành phố dẫn đầu thay đổi không chỉ ở lượng mà còn ở loại phấn hoa gây ra điều đó.",
+  "q2": "Bảng xếp hạng {topic} thay đổi thường xuyên đến mức nào?",
+  "a2": "Mỗi giờ theo chu kỳ dự báo, dù bên dưới vẫn là một nhịp mùa. Trong một ngày, những buổi chiều khô ấm có gió nhẹ mang theo nhiều phấn hoa nhất; mưa rửa sạch không khí trong vòng một giờ và có thể kéo một thành phố tụt vài bậc.",
+  "q3": "Dữ liệu phấn hoa đứng sau {topic} lấy từ đâu?",
+  "a3": "Từ mô hình phấn hoa châu Âu của CAMS qua Open-Meteo, nguồn duy nhất trong hệ thống này có dữ liệu phấn hoa — MET Norway không mô phỏng phấn hoa. Miền phấn hoa của CAMS là châu Âu, nên bảng xếp hạng có ý nghĩa với các thành phố châu Âu và thưa thớt hoặc trống rỗng ở nơi khác."
+ },
+ "dust": {
+  "q1": "Bảng xếp hạng {topic} đo điều gì?",
+  "a1": "Nồng độ bụi sa mạc theo µg/m³ — chính lượng bụi khoáng được mô phỏng, không phải tổng PM10. Chính sự phân biệt đó là điểm mấu chốt của trang này: PM10 gộp bụi sa mạc chung với hạt từ giao thông và đốt cháy, nên một thành phố có thể có PM10 xấu mà gần như không có bụi sa mạc, hoặc đang nằm dưới một luồng bụi thực sự mà chỉ số ô nhiễm chung hầu như không thấy gì bất thường.",
+  "q2": "Bảng xếp hạng {topic} thay đổi thường xuyên đến mức nào?",
+  "a2": "Mỗi giờ. Một đợt bụi là sự kiện di chuyển chứ không phải điều kiện tại chỗ: luồng bụi bốc lên từ sa mạc có thể vượt biển qua một đêm, đưa vài thành phố lên đầu bảng trong một hai ngày, rồi đến cuối tuần đã tan hết.",
+  "q3": "Dữ liệu bụi đứng sau {topic} lấy từ đâu?",
+  "a3": "Từ trường bụi của Copernicus CAMS qua API chất lượng không khí của Open-Meteo — chính mô hình theo dõi bụi Sahara băng qua Địa Trung Hải. Vì là mô hình chứ không phải mạng lưới trạm đo, nó bao phủ cả những vùng nguồn phát, nơi thiết bị mặt đất rất thưa."
+ },
+ "rain": {
+  "q1": "Bảng xếp hạng {topic} đo điều gì?",
+  "a1": "Lượng mưa của mười lăm phút dữ dội nhất được dự báo trong khoảng ba giờ tới, tính bằng milimét — đỉnh của trận mưa, không phải tổng lượng cả giai đoạn. Nó được đọc từ chuỗi mưa 15 phút của mô hình, nên một thành phố sắp hứng một trận xối xả mười phút sẽ xếp trên một thành phố mưa nhẹ đều suốt buổi chiều.",
+  "q2": "Bảng xếp hạng {topic} thay đổi thường xuyên đến mức nào?",
+  "a2": "Mỗi giờ, và đây là bảng xếp hạng biến động nhất trên trang. Một cơn mưa rào đối lưu sống chưa đầy một giờ; thành phố đứng đầu lúc này có thể chẳng còn giọt nào rơi xuống khi bản cập nhật tiếp theo tới, trong khi một thị trấn vốn đang khô đã vươn lên vị trí đầu.",
+  "q3": "Dự báo mưa đứng sau {topic} lấy từ đâu?",
+  "a3": "Từ trường mưa 15 phút của các mô hình dự báo qua Open-Meteo. Độ phân giải đó không có ở mọi mô hình hay mọi khu vực, nên bảng xếp hạng sắc nét nhất ở nơi có mô hình khu vực phân giải cao và thô hơn ở nơi chỉ có mô hình toàn cầu."
+ },
+ "snow": {
+  "q1": "Bảng xếp hạng {topic} đo điều gì?",
+  "a1": "Lượng tuyết mới tính bằng xăng-ti-mét, tích lũy trong cửa sổ bảy ngày — bao nhiêu tuyết mới đã rơi, chứ không phải lớp tuyết trên mặt đất dày bao nhiêu. Một khu trượt tuyết có nền hai mét nhưng cả tuần lặng lẽ sẽ xếp dưới một thị trấn vừa nhận 20 cm qua đêm, và đó mới là câu trả lời đúng cho câu hỏi mà trang này đặt ra.",
+  "q2": "Bảng xếp hạng {topic} thay đổi thường xuyên đến mức nào?",
+  "a2": "Mỗi giờ theo chu kỳ dự báo, nhưng cửa sổ bảy ngày khiến nó dịch chuyển chậm: một trận bão tuyết có thể giữ một thành phố ở đỉnh bảng suốt nhiều ngày, và bảng chỉ thực sự đảo lộn khi hệ thống thời tiết tiếp theo kéo tới.",
+  "q3": "Lượng tuyết rơi đứng sau {topic} lấy từ đâu?",
+  "a3": "Từ các mô hình dự báo qua Open-Meteo, cùng MET Norway ở nơi nó bao phủ — điều quan trọng ở vùng núi, bởi lượng tuyết rơi phụ thuộc rất mạnh vào độ cao, còn lưới thô lại đặt cả một thung lũng ở một độ cao mà nó không hề có."
+ },
+ "warmNight": {
+  "q1": "Bảng xếp hạng {topic} đo điều gì?",
+  "a1": "Nhiệt độ thấp nhất trong đêm theo °C, xếp từ ấm nhất — ngưỡng mà thành phố không hạ xuống dưới được, chứ không phải mức cao nhất nó đạt tới. Đêm nhiệt đới, theo quy ước là đêm giữ trên 20 °C, chính là con số quyết định người ta có ngủ được hay không, và là chỉ số nắng nóng duy nhất mà nhiệt độ cao nhất ban ngày không bao giờ cho thấy.",
+  "q2": "Bảng xếp hạng {topic} thay đổi thường xuyên đến mức nào?",
+  "a2": "Nó làm mới hằng giờ cùng dự báo, nhưng con số nền tảng là con số của một đêm. Thứ hạng dịch chuyển chậm hơn bảng nắng nóng ban ngày: những trung tâm đô thị dày đặc và các vùng ven biển giữ hơi ấm đêm này qua đêm khác, trong khi các thị trấn trong đất liền nguội đi đều đặn.",
+  "q3": "Nhiệt độ thấp nhất đứng sau {topic} lấy từ đâu?",
+  "a3": "Từ các mô hình toàn cầu qua Open-Meteo, MET Norway làm phương án dự phòng, tại chính tọa độ của từng thành phố. Xin lưu ý đây là con số mô phỏng cho vị trí đó chứ không phải số đo trên một mái nhà giữa phố, nên hiệu ứng đảo nhiệt đô thị gay gắt nhất ở lõi trung tâm sẽ được thể hiện nhẹ hơn thực tế."
+ },
+ "feels": {
+  "q1": "Bảng xếp hạng {topic} đo điều gì?",
+  "a1": "Nhiệt độ biểu kiến theo °C — cảm giác thực của không khí sau khi tính đến độ ẩm, gió và bức xạ, chứ không phải điều một nhiệt kế trong bóng râm chỉ ra. Trong cái nóng ẩm, giá trị biểu kiến vượt khá xa nhiệt độ thực, bởi mồ hôi bay hơi kém khi không khí đã gần bão hòa.",
+  "q2": "Bảng xếp hạng {topic} thay đổi thường xuyên đến mức nào?",
+  "a2": "Mỗi giờ. Nó có thể tách khỏi bảng nhiệt độ thuần túy chỉ trong một buổi chiều: gió biển nổi lên kéo giá trị biểu kiến xuống trong khi nhiệt độ đo được vẫn giữ nguyên, thế là một thành phố ven biển trượt xuống trong danh sách này mà không hề mát đi lấy một độ.",
+  "q3": "Nhiệt độ biểu kiến đứng sau {topic} lấy từ đâu?",
+  "a3": "Nó được các mô hình dự báo tính từ nhiệt độ, độ ẩm tương đối, tốc độ gió và bức xạ, cung cấp qua Open-Meteo. Vì gộp bốn trường số liệu vào một con số, nó có thể cao vì những lý do khá khác nhau ở hai thành phố đứng cạnh nhau trong bảng."
+ },
+ "mugginess": {
+  "q1": "Bảng xếp hạng {topic} đo điều gì?",
+  "a1": "Điểm sương theo °C, không phải độ ẩm tương đối — và chính khác biệt ấy quyết định trang này. Độ ẩm tương đối là một tỷ lệ, ban đêm nó tăng chỉ vì không khí nguội đi, nên 90 % lúc rạng sáng có thể hoàn toàn dễ chịu. Điểm sương đo lượng nước không khí thực sự đang giữ: trên khoảng 20 °C là thấy ngột ngạt, bất kể nhiệt kế nói gì.",
+  "q2": "Bảng xếp hạng {topic} thay đổi thường xuyên đến mức nào?",
+  "a2": "Mỗi giờ. Điểm sương ổn định hơn nhiều so với độ ẩm tương đối trong suốt một ngày, nên bảng xếp hạng này trôi dần chứ không nhảy vọt — nó đổi khi khối khí đổi, thường là lúc một front hay gió biển tới, chứ không phải chỉ vì mặt trời đã lặn.",
+  "q3": "Điểm sương đứng sau {topic} lấy từ đâu?",
+  "a3": "Ở đây nó được suy ra từ nhiệt độ và độ ẩm tương đối của mô hình cho từng thành phố, bằng công thức Magnus tiêu chuẩn, trên dữ liệu từ Open-Meteo với MET Norway làm phương án dự phòng. Nghĩa là nó được tính tại chính tọa độ của từng thành phố chứ không đọc ra từ một bản đồ vùng."
+ },
+ "sea": {
+  "q1": "Bảng xếp hạng {topic} đo điều gì?",
+  "a1": "Nhiệt độ mặt nước biển theo °C tại vùng nước ngoài khơi từng thành phố ven biển — nhiệt độ nước để tắm, xếp từ ấm nhất. Các thành phố trong đất liền không có giá trị biển nào và rơi hẳn khỏi danh sách, nên bảng xếp hạng này là một đường bờ biển chứ không phải một quốc gia.",
+  "q2": "Bảng xếp hạng {topic} thay đổi thường xuyên đến mức nào?",
+  "a2": "Nó làm mới hằng giờ nhưng dịch chuyển chậm, vì nước có nhiệt dung lớn hơn không khí rất nhiều. Nhiệt độ biển trễ so với mùa chừng một tháng — đó là lý do cuối hè tắm dễ chịu hơn giữa hè, và cũng là lý do một tuần nắng nóng gần như không để lại dấu vết ở đây.",
+  "q3": "Nhiệt độ nước biển đứng sau {topic} lấy từ đâu?",
+  "a3": "Từ lưới dự báo hải văn qua Open-Meteo, lấy mẫu tại chính điểm của từng thành phố ven biển. Đó là nhiệt độ lớp nước mặt ngoài khơi gần thành phố chứ không phải của một vịnh kín cụ thể, nơi có thể ấm hơn vài độ vào một ngày nắng lặng gió."
+ },
+ "sun": {
+  "q1": "Bảng xếp hạng {topic} đo điều gì?",
+  "a1": "Số giờ nắng dự kiến trong hôm nay, xếp từ dài nhất. Nó đếm khoảng thời gian có nắng trực tiếp chứ không phải khoảng thời gian không mây, nên một ngày có mây ti mỏng trên cao vẫn có thể đạt điểm tốt, còn một ngày ngắn dưới mây thấp dày thì gần bằng không.",
+  "q2": "Bảng xếp hạng {topic} thay đổi thường xuyên đến mức nào?",
+  "a2": "Nó làm mới hằng giờ, nhưng con số là tổng của cả ngày, nên nó chắc dần theo thời gian trôi qua thay vì dao động qua lại. Xét cả năm, bảng xếp hạng bị chi phối bởi độ dài ngày không kém gì bởi mây — giữa mùa hè, một thành phố phương bắc có thể vượt tổng số giờ của một thành phố Địa Trung Hải.",
+  "q3": "Thời lượng nắng đứng sau {topic} lấy từ đâu?",
+  "a3": "Từ trường thời lượng nắng theo ngày của các mô hình dự báo qua Open-Meteo, tính tại tọa độ của từng thành phố. Đó là một đại lượng mô phỏng suy ra từ bức xạ và mây, không phải số đo của một máy ghi nắng."
+ },
+ "fire": {
+  "q1": "Bảng xếp hạng {topic} đo điều gì?",
+  "a1": "Một điểm nguy cơ cháy tổng hợp 0–100 dựng từ bốn thành phần: nhiệt độ cao nhất trong ngày, độ ẩm tương đối thấp nhất, tốc độ gió mạnh nhất và số ngày kể từ trận mưa đáng kể gần nhất. Không thành phần nào một mình mở ra một mùa cháy, và đó chính là lý do chúng được gộp lại thay vì xếp hạng riêng.",
+  "q2": "Bảng xếp hạng {topic} thay đổi thường xuyên đến mức nào?",
+  "a2": "Mỗi giờ theo chu kỳ dự báo, nhưng có trí nhớ: vì số ngày không mưa tham gia vào điểm số, một vùng đất đã khô hạn nhiều tuần vẫn ở mức cao ngay cả trong một ngày lặng gió, còn một ngày mưa kéo điểm số xuống rất mạnh.",
+  "q3": "Các dữ liệu đầu vào đứng sau {topic} lấy từ đâu?",
+  "a3": "Cả bốn đầu vào đều đến từ các mô hình dự báo qua Open-Meteo, và việc gộp thành điểm số được thực hiện ở đây chứ không phải ở đầu nguồn. Các ngưỡng là cố định — 20 là trung bình, 40 là cao, 60 là rất cao, 80 là cực đoan — nên một điểm số có thể so sánh giữa hai quốc gia, điều mà một chỉ số cháy rừng quốc gia không làm được."
+ },
+ "drought": {
+  "q1": "Bảng xếp hạng {topic} đo điều gì?",
+  "a1": "Số ngày kể từ trận mưa đáng kể gần nhất — ít nhất một milimét — đếm ngược từ hiện tại và xếp từ dài nhất. Một chút mưa phùn đủ làm ướt mặt đường không đặt lại bộ đếm, bởi nó cũng không xuống tới tầng rễ.",
+  "q2": "Bảng xếp hạng {topic} thay đổi thường xuyên đến mức nào?",
+  "a2": "Mỗi giờ, dù bảng xếp hạng đợt khô về bản chất là chậm: một thành phố leo lên từng ngày một và rời khỏi đó chỉ trong một buổi chiều. Vì thế thứ tự thường giữ nguyên hàng tuần rồi đột ngột sắp xếp lại khi một front cuối cùng cũng đi qua.",
+  "q3": "Chuỗi số liệu mưa đứng sau {topic} lấy từ đâu?",
+  "a3": "Từ chuỗi mưa gần đây trong các mô hình dự báo qua Open-Meteo, tại chính tọa độ của từng thành phố. Bộ đếm chạy trên một cửa sổ gần đây có giới hạn chứ không phải cả năm, nên nó mô tả đợt khô hiện tại chứ không phải mức thiếu hụt mưa cả mùa."
+ },
+ "windChill": {
+  "q1": "Bảng xếp hạng {topic} đo điều gì?",
+  "a1": "Nhiệt độ biểu kiến theo °C, xếp từ lạnh nhất — không khí lạnh đến mức nào trên da trần khi đã tính đến gió. Không khí chuyển động tước đi lớp ấm mỏng mà cơ thể duy trì, nên −5 °C trong gió mạnh có thể lấy nhiệt khỏi da nhanh gần bằng −15 °C trong không khí lặng.",
+  "q2": "Bảng xếp hạng {topic} thay đổi thường xuyên đến mức nào?",
+  "a2": "Mỗi giờ, và nó dịch chuyển theo gió chứ không theo nhiệt độ. Một đêm lạnh lặng gió dần có thể nâng các giá trị của bảng xếp hạng này lên mười độ mà nhiệt kế không hề nhúc nhích, và đó đúng là lý do bảng giá rét thuần túy được tách thành một trang riêng.",
+  "q3": "Giá trị gió lạnh đứng sau {topic} lấy từ đâu?",
+  "a3": "Đó là nhiệt độ biểu kiến do các mô hình dự báo tính từ nhiệt độ, gió và độ ẩm, cung cấp qua Open-Meteo với MET Norway làm phương án dự phòng. Tốc độ gió là đầu vào nhạy cảm nhất, và nó phụ thuộc mạnh vào địa hình, nên một mô hình phân giải cao rất có ý nghĩa ở đây."
+ },
+ "frost": {
+  "q1": "Bảng xếp hạng {topic} đo điều gì?",
+  "a1": "Nhiệt độ thấp nhất trong đêm theo °C, xếp từ lạnh nhất — cùng trường số liệu mà bảng đêm nhiệt đới sắp xếp theo chiều ngược lại. Điều quan trọng với sương giá không phải là trung bình ngày mà là mức thấp nhất có vượt qua mốc không độ hay không, bởi chính ngưỡng ấy làm hỏng hoa và làm nứt đường ống.",
+  "q2": "Bảng xếp hạng {topic} thay đổi thường xuyên đến mức nào?",
+  "a2": "Nó làm mới hằng giờ, nhưng con số mô tả đêm sắp tới, nên thời điểm hữu ích để đọc là buổi tối hôm trước. Những đêm quang mây lặng gió tạo ra sương giá gắt nhất; một lớp mây hay một làn gió nhẹ có thể giữ một thành phố cao hơn các nơi lân cận vài độ.",
+  "q3": "Nhiệt độ thấp nhất đứng sau {topic} lấy từ đâu?",
+  "a3": "Từ các mô hình toàn cầu qua Open-Meteo, với MET Norway làm phương án dự phòng, tại tọa độ của từng thành phố. Sương giá mặt đất có thể xảy ra ngay khi nhiệt độ không khí vẫn trên không độ một hai độ, nên bảng xếp hạng này là chỉ dẫn về nhiệt độ thấp nhất của không khí chứ không phải dự báo sương giá trên mặt cỏ."
+ },
+ "fog": {
+  "q1": "Bảng xếp hạng {topic} đo điều gì?",
+  "a1": "Tầm nhìn ngang tính bằng mét, xếp từ thấp nhất — bảng xếp hạng duy nhất trên trang mà con số nhỏ mới là bên thắng. Dưới 1.000 m được coi là sương mù theo quy ước, dưới 200 m là sương mù dày và cũng là ngưỡng mà giao thông đường bộ và sân bay bắt đầu bị đình trệ thực sự.",
+  "q2": "Bảng xếp hạng {topic} thay đổi thường xuyên đến mức nào?",
+  "a2": "Mỗi giờ, và sương mù đột ngột một cách khác thường: một thung lũng ven sông có thể từ quang đãng xuống còn 100 m chỉ trong một giờ sau hoàng hôn, rồi tan đi cũng nhanh như thế vào giữa buổi sáng. Bảng đọc lúc 08:00 và bảng đọc lúc 11:00 có thể gần như không chung một thành phố nào.",
+  "q3": "Số liệu tầm nhìn đứng sau {topic} lấy từ đâu?",
+  "a3": "Từ trường tầm nhìn của các mô hình dự báo qua Open-Meteo, tại chính tọa độ của từng thành phố. Sương mù mang tính địa phương rất mạnh — đáy thung lũng có thể chỉ còn 50 m trong khi sườn dốc phía trên vẫn quang — nên một giá trị mô phỏng trên lưới là chỉ dẫn về điều kiện trong khu vực chứ không phải số đo tại sân bay."
+ }
+}

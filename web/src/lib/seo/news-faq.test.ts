@@ -114,6 +114,23 @@ describe("newsFaq resolver", () => {
     expect(newsFaq(null, "en", { topic: "Weather" }, generic).map((f) => f.a)).toEqual(["generic a1", "generic a2", "generic a3"]);
   });
 
+  it("covers every language and every metric — the generic fallback is now unreachable", () => {
+    // The fallback tests below skip themselves once coverage is complete, which is correct but
+    // leaves nothing watching the gap they used to watch. This is that watch: if a language file
+    // or a metric is ever dropped, the fallback silently starts serving the site-wide boilerplate
+    // again on real pages, and only this assertion notices.
+    const missing: string[] = [];
+    for (const lang of TRANSLATION_LANGS) {
+      const entries = NEWS_FAQ_LOCALES[lang];
+      if (!entries) {
+        missing.push(lang);
+        continue;
+      }
+      for (const m of NEWS_FAQ_METRICS) if (!entries[m]) missing.push(`${lang}.${m}`);
+    }
+    expect(missing).toEqual([]);
+  });
+
   it("falls back to the localized generic set for an untranslated language", () => {
     // A page must never show two localized questions and one English one. The language is picked
     // from the data rather than hard-coded, so this keeps testing the fallback as translations land
