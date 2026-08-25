@@ -35,9 +35,17 @@ const FAQ_SURFACE = new Set([
 ]);
 
 /** Pre-existing debt outside the FAQ surface. May only shrink.
- *  Concentrated in event-copy/zh.ts (210) and mountain-desc-overrides.ts (68); the rest is a
- *  scatter of single marks across the event-copy locales. None of it is FAQ copy. */
-const BASELINE = 340;
+ *  Was 340, concentrated in event-copy/zh.ts (210), mountain-desc-overrides.ts (68),
+ *  air-history-loc-cjk.ts (19) and mountains-l10n.ts (19). Those 321 are now full-width.
+ *
+ *  The 18 that remain are NOT the same kind of defect and must not be "fixed": they are
+ *  European-language strings that quote a single CJK glyph, where the Latin comma belongs to
+ *  the Latin sentence around it — events.ts has "its layout traces the character 上, and
+ *  turns one to three storeys high", and the event-copy locales carry the same sentence in
+ *  bg/da/el/fi/fr/hr/lt/nb/pl/ro/ru/sl/sv/uk/vi. The rule below sees only the adjacency, not
+ *  the surrounding script, so it flags them; converting them would put a full-width comma
+ *  into a Danish sentence. */
+const BASELINE = 18;
 
 /** FAQ_SURFACE entries are matched on the path tail, so "locales/ja.ts" is unambiguous. */
 function inFaqSurface(file: string): boolean {

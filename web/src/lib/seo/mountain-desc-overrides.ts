@@ -3498,7 +3498,7 @@ const OVERRIDES: Record<string, DescMap> = {
     ja: "{name}はインドのウッタラカンド州、ガルワール・ヒマラヤに6,855メートルでそびえ、聖域南縁のトリシュル近くでナンダ・デヴィ山群の上に立ち上がる。",
     ko: "{name}는 인도 우타라칸드주의 가르왈 히말라야에서 6,855미터에 이르며, 성역 남쪽 가장자리의 트리술 인근에서 난다데비 산군 위로 솟아오른다.",
     vi: "{name} cao 6.855 m thuộc dãy Garhwal Himalaya ở Uttarakhand, Ấn Độ, vươn lên phía trên nhóm núi Nanda Devi gần Trishul ở rìa phía nam của khu bảo tồn.",
-    zh: "{name}海拔6,855米,矗立于印度北阿坎德邦的加瓦尔喜马拉雅,在圣域南缘的特里舒尔附近高耸于楠达德维山群之上。",
+    zh: "{name}海拔6,855米，矗立于印度北阿坎德邦的加瓦尔喜马拉雅，在圣域南缘的特里舒尔附近高耸于楠达德维山群之上。",
   },
   "peak-baku-commissars": {
     en: "{name} rises to 6,848 m in the Academy of Sciences range of the Pamir in Tajikistan, a glaciated summit among the high icefields at the heart of the range.",
@@ -3534,7 +3534,7 @@ const OVERRIDES: Record<string, DescMap> = {
     ja: "{name}はタジキスタンのパミール、科学アカデミー山脈に6,848メートルでそびえ、山脈中心部の高所の氷原に囲まれた氷雪に覆われた頂である。",
     ko: "{name}은 타지키스탄 파미르의 과학아카데미산맥에서 6,848미터로 솟아 있으며, 산맥 중심부의 높은 빙원에 둘러싸인 빙하로 뒤덮인 봉우리이다.",
     vi: "{name} vươn tới 6.848 m trong dãy Academy of Sciences của vùng Pamir ở Tajikistan, một đỉnh phủ băng nằm giữa các cánh đồng băng cao ở trung tâm dãy núi.",
-    zh: "{name}海拔6,848米,耸立于塔吉克斯坦帕米尔的科学院山脉,是一座被山脉腹地高大冰原环抱、冰雪覆盖的山峰。",
+    zh: "{name}海拔6,848米，耸立于塔吉克斯坦帕米尔的科学院山脉，是一座被山脉腹地高大冰原环抱、冰雪覆盖的山峰。",
   },
   "koh-e-bandaka": {
     en: "{name} reaches 6,843 m in the eastern Hindu Kush of Badakhshan, Afghanistan, a steep massif rising with a prominence of nearly 1,900 m above the surrounding valleys.",
@@ -3570,7 +3570,7 @@ const OVERRIDES: Record<string, DescMap> = {
     ja: "{name}はアフガニスタンのバダフシャン、東ヒンドゥークシュに6,843メートルで達し、周囲の谷から約1,900メートルの相対高度で立ち上がる急峻な山塊である。",
     ko: "{name}는 아프가니스탄 바다흐샨의 동부 힌두쿠시에서 6,843미터에 이르며, 주변 계곡 위로 약 1,900미터의 상대고도로 솟아오르는 가파른 산괴이다.",
     vi: "{name} đạt 6.843 m ở phía đông dãy Hindu Kush thuộc Badakhshan, Afghanistan, một khối núi dốc đứng vươn lên với độ nổi bật gần 1.900 m so với các thung lũng xung quanh.",
-    zh: "{name}海拔6,843米,位于阿富汗巴达赫尚的东兴都库什,是一座陡峭的山体,以近1,900米的相对高度高耸于周边谷地之上。",
+    zh: "{name}海拔6,843米，位于阿富汗巴达赫尚的东兴都库什，是一座陡峭的山体，以近1,900米的相对高度高耸于周边谷地之上。",
   },
   "reo-purgyil": {
     en: "{name} stands 6,816 m high on the border between Himachal Pradesh, India and Tibet, the highest mountain in Himachal Pradesh, rising above the Spiti and Sutlej valleys.",
@@ -3606,7 +3606,7 @@ const OVERRIDES: Record<string, DescMap> = {
     ja: "{name}はインドのヒマーチャル・プラデーシュ州とチベットの境界に6,816メートルの高さでそびえ、ヒマーチャル・プラデーシュ州最高峰として、スピティ谷とサトレジ谷の上に立ち上がる。",
     ko: "{name}은 인도 히마찰프라데시주와 티베트의 경계에서 6,816미터 높이로 솟아 있으며, 히마찰프라데시주 최고봉으로서 스피티강과 수틀레지강 계곡 위로 솟아오른다.",
     vi: "{name} cao 6.816 m trên biên giới giữa Himachal Pradesh, Ấn Độ và Tây Tạng, là ngọn núi cao nhất Himachal Pradesh, vươn lên phía trên các thung lũng Spiti và Sutlej.",
-    zh: "{name}海拔6,816米,坐落于印度喜马偕尔邦与西藏的边界,是喜马偕尔邦的最高峰,高耸于斯皮提河谷与萨特莱杰河谷之上。",
+    zh: "{name}海拔6,816米，坐落于印度喜马偕尔邦与西藏的边界，是喜马偕尔邦的最高峰，高耸于斯皮提河谷与萨特莱杰河谷之上。",
   },
   "simvo": {
     en: "{name} reaches 6,812 m in the eastern Himalaya of Sikkim, India, a steep peak standing just east of Kangchenjunga above the Zemu glacier.",
@@ -3642,7 +3642,7 @@ const OVERRIDES: Record<string, DescMap> = {
     ja: "{name}はインドのシッキム、東ヒマラヤに6,812メートルで達し、カンチェンジュンガのすぐ東でゼム氷河の上に立つ急峻な峰である。",
     ko: "{name}는 인도 시킴의 동부 히말라야에서 6,812미터에 이르며, 칸첸중가 바로 동쪽에서 제무빙하 위로 솟은 가파른 봉우리이다.",
     vi: "{name} đạt 6.812 m ở phía đông dãy Himalaya thuộc Sikkim, Ấn Độ, một đỉnh dốc đứng nằm ngay phía đông Kangchenjunga, phía trên sông băng Zemu.",
-    zh: "{name}海拔6,812米,位于印度锡金的东喜马拉雅,是一座陡峭的山峰,矗立于干城章嘉以东、泽姆冰川之上。",
+    zh: "{name}海拔6,812米，位于印度锡金的东喜马拉雅，是一座陡峭的山峰，矗立于干城章嘉以东、泽姆冰川之上。",
   },
   "peak-moskva": {
     en: "{name} rises to 6,785 m in the Peter the First Range of the Pamir in Tajikistan, a heavily glaciated peak on the northern rampart of the range.",
@@ -3678,7 +3678,7 @@ const OVERRIDES: Record<string, DescMap> = {
     ja: "{name}はタジキスタンのパミール、ピョートル1世山脈に6,785メートルでそびえ、山脈北縁の防壁に位置する厚く氷河に覆われた峰である。",
     ko: "{name}은 타지키스탄 파미르의 표트르1세산맥에서 6,785미터로 솟아 있으며, 산맥 북쪽 성벽에 자리한 두껍게 빙하로 뒤덮인 봉우리이다.",
     vi: "{name} vươn tới 6.785 m trong dãy Peter the First của vùng Pamir ở Tajikistan, một đỉnh núi phủ băng dày đặc trên thành lũy phía bắc của dãy.",
-    zh: "{name}海拔6,785米,耸立于塔吉克斯坦帕米尔的彼得一世山脉,是一座冰川广布的山峰,位于山脉北缘的壁垒之上。",
+    zh: "{name}海拔6,785米，耸立于塔吉克斯坦帕米尔的彼得一世山脉，是一座冰川广布的山峰，位于山脉北缘的壁垒之上。",
   },
   "kangtega": {
     en: "{name} reaches 6,782 m in the Khumbu region of Nepal, a striking saddle-shaped summit whose name means the snow saddle, rising near Ama Dablam and Thamserku.",
@@ -3714,7 +3714,7 @@ const OVERRIDES: Record<string, DescMap> = {
     ja: "{name}はネパールのクンブ地方に6,782メートルで達し、名は「雪の鞍」を意味する特徴的な鞍状の頂で、アマ・ダブラムとタムセルクの近くにそびえる。",
     ko: "{name}는 네팔 쿰부 지역에서 6,782미터에 이르며, 그 이름이 '눈의 안장'을 뜻하는 인상적인 안장 모양의 정상으로, 아마다블람과 탐세르쿠 인근에 솟아 있다.",
     vi: "{name} đạt 6.782 m ở vùng Khumbu của Nepal, một đỉnh núi hình yên ngựa nổi bật mà tên gọi có nghĩa là yên ngựa tuyết, vươn lên gần Ama Dablam và Thamserku.",
-    zh: "{name}海拔6,782米,位于尼泊尔的昆布地区,是一座轮廓鲜明的马鞍形山峰,其名意为「雪鞍」,耸立于阿玛达布拉姆与塔姆塞库附近。",
+    zh: "{name}海拔6,782米，位于尼泊尔的昆布地区，是一座轮廓鲜明的马鞍形山峰，其名意为「雪鞍」，耸立于阿玛达布拉姆与塔姆塞库附近。",
   },
   "biarchedi": {
     en: "{name} stands 6,781 m high in the Karakoram of Pakistan, a snowy peak rising south of the Baltoro glacier near the Masherbrum group.",
@@ -3750,7 +3750,7 @@ const OVERRIDES: Record<string, DescMap> = {
     ja: "{name}はパキスタンのカラコルムに6,781メートルの高さで立ち、バルトロ氷河の南、マッシャーブルム山群の近くにそびえる雪に覆われた峰である。",
     ko: "{name}는 파키스탄 카라코람에서 6,781미터 높이로 솟아 있으며, 발토로빙하 남쪽 마셔브룸 산군 인근에 솟은 눈 덮인 봉우리이다.",
     vi: "{name} cao 6.781 m trong dãy Karakoram của Pakistan, một đỉnh núi phủ tuyết vươn lên ở phía nam sông băng Baltoro, gần nhóm núi Masherbrum.",
-    zh: "{name}海拔6,781米,位于巴基斯坦的喀喇昆仑,是一座白雪皑皑的山峰,矗立于巴尔托洛冰川以南、玛夏布洛姆山群附近。",
+    zh: "{name}海拔6,781米，位于巴基斯坦的喀喇昆仑，是一座白雪皑皑的山峰，矗立于巴尔托洛冰川以南、玛夏布洛姆山群附近。",
   },
   "bhrigupanth": {
     en: "{name} reaches 6,772 m in the Gangotri group of the Garhwal Himalaya, India, a sharp peak standing beside Thalay Sagar above the glacial lake of Kedar Tal.",
@@ -3786,7 +3786,7 @@ const OVERRIDES: Record<string, DescMap> = {
     ja: "{name}はインドのガルワール・ヒマラヤ、ガンゴトリ山群に6,772メートルで達し、氷河湖ケダール・タールの上でタライ・サガルに寄り添う鋭い峰である。",
     ko: "{name}는 인도 가르왈 히말라야의 강고트리 산군에서 6,772미터에 이르며, 빙하호 케다르탈 위로 탈라이사가르 곁에 솟은 날카로운 봉우리이다.",
     vi: "{name} đạt 6.772 m trong nhóm núi Gangotri của dãy Garhwal Himalaya, Ấn Độ, một đỉnh núi nhọn nằm bên cạnh Thalay Sagar, phía trên hồ băng Kedar Tal.",
-    zh: "{name}海拔6,772米,位于印度加瓦尔喜马拉雅的冈戈特里山群,是一座尖峭的山峰,紧邻塔莱萨加尔,高耸于冰川湖凯达尔湖之上。",
+    zh: "{name}海拔6,772米，位于印度加瓦尔喜马拉雅的冈戈特里山群，是一座尖峭的山峰，紧邻塔莱萨加尔，高耸于冰川湖凯达尔湖之上。",
   },
   "cerro-bonete": {
     en: "{name} rises to 6,759 m in the Puna de Atacama of La Rioja, Argentina, one of the highest peaks of the Andes, standing on the arid high plateau near the Chilean border.",
@@ -3822,7 +3822,7 @@ const OVERRIDES: Record<string, DescMap> = {
     ja: "{name}はアルゼンチンのラ・リオハ州、プナ・デ・アタカマに6,759メートルでそびえ、アンデス有数の高峰として、チリ国境近くの乾燥した高原に立つ。",
     ko: "{name}는 아르헨티나 라리오하주의 푸나데아타카마에서 6,759미터로 솟아 있으며, 안데스에서 손꼽히는 고봉으로 칠레 국경 인근의 건조한 고원에 자리한다.",
     vi: "{name} vươn tới 6.759 m ở vùng Puna de Atacama thuộc La Rioja, Argentina, một trong những đỉnh cao nhất của dãy Andes, nằm trên cao nguyên khô cằn gần biên giới Chile.",
-    zh: "{name}海拔6,759米,耸立于阿根廷拉里奥哈的阿塔卡马普纳高原,是安第斯最高的山峰之一,矗立于智利边界附近干旱的高原之上。",
+    zh: "{name}海拔6,759米，耸立于阿根廷拉里奥哈的阿塔卡马普纳高原，是安第斯最高的山峰之一，矗立于智利边界附近干旱的高原之上。",
   },
   "nampa": {
     en: "{name} reaches 6,757 m in far-western Nepal, a glaciated peak in the Byas Rikhi Himal close to Api near the Indian border.",
@@ -3858,7 +3858,7 @@ const OVERRIDES: Record<string, DescMap> = {
     ja: "{name}はネパール最西部に6,757メートルで達し、インド国境近くのアピに接するビャス・リキ・ヒマールの氷河に覆われた峰である。",
     ko: "{name}는 네팔 최서부에서 6,757미터에 이르며, 인도 국경 인근 아피 곁의 뱌스리키히말에 자리한 빙하로 뒤덮인 봉우리이다.",
     vi: "{name} đạt 6.757 m ở vùng viễn tây Nepal, một đỉnh phủ băng thuộc dãy Byas Rikhi Himal, gần Api và biên giới Ấn Độ.",
-    zh: "{name}海拔6,757米,位于尼泊尔最西部,是比亚斯里基山中一座冰川覆盖的山峰,靠近印度边界附近的阿皮。",
+    zh: "{name}海拔6,757米，位于尼泊尔最西部，是比亚斯里基山中一座冰川覆盖的山峰，靠近印度边界附近的阿皮。",
   },
   "tres-cruces": {
     en: "{name} rises to 6,749 m on the border between Argentina and Chile in the Atacama, a volcanic massif standing close to Ojos del Salado in the high central Andes.",
@@ -3894,7 +3894,7 @@ const OVERRIDES: Record<string, DescMap> = {
     ja: "{name}はアタカマにおけるアルゼンチンとチリの境界に6,749メートルでそびえ、中央アンデス高所でオホス・デル・サラードの近くに立つ火山性の山塊である。",
     ko: "{name}는 아타카마의 아르헨티나와 칠레 경계에서 6,749미터로 솟아 있으며, 중앙 안데스 고지대에서 오호스델살라도 인근에 자리한 화산성 산괴이다.",
     vi: "{name} vươn tới 6.749 m trên biên giới giữa Argentina và Chile ở vùng Atacama, một khối núi lửa nằm gần Ojos del Salado ở vùng trung Andes cao.",
-    zh: "{name}海拔6,749米,坐落于阿塔卡马的阿根廷与智利边界,是一座火山山体,矗立于中安第斯高地奥霍斯-德尔萨拉多附近。",
+    zh: "{name}海拔6,749米，坐落于阿塔卡马的阿根廷与智利边界，是一座火山山体，矗立于中安第斯高地奥霍斯-德尔萨拉多附近。",
   },
   "cho-polu": {
     en: "{name} reaches 6,734 m in the Khumbu region of Nepal, a glaciated peak set between Makalu and Baruntse east of the Everest massif.",
@@ -3930,7 +3930,7 @@ const OVERRIDES: Record<string, DescMap> = {
     ja: "{name}はネパールのクンブ地方に6,734メートルで達し、エベレスト山塊の東、マカルーとバルンツェの間に位置する氷河に覆われた峰である。",
     ko: "{name}는 네팔 쿰부 지역에서 6,734미터에 이르며, 에베레스트 산괴 동쪽에서 마칼루와 바룬체 사이에 자리한 빙하로 뒤덮인 봉우리이다.",
     vi: "{name} đạt 6.734 m ở vùng Khumbu của Nepal, một đỉnh phủ băng nằm giữa Makalu và Baruntse, phía đông khối núi Everest.",
-    zh: "{name}海拔6,734米,位于尼泊尔的昆布地区,是一座冰川覆盖的山峰,坐落于珠穆朗玛山体以东、马卡鲁与巴伦孜之间。",
+    zh: "{name}海拔6,734米，位于尼泊尔的昆布地区，是一座冰川覆盖的山峰，坐落于珠穆朗玛山体以东、马卡鲁与巴伦孜之间。",
   },
   "karl-marx-peak": {
     en: "{name} rises to 6,726 m in the Shakhdara Range of the southwestern Pamir in Tajikistan, a steep glaciated peak above the valleys of the Wakhan.",
@@ -3966,7 +3966,7 @@ const OVERRIDES: Record<string, DescMap> = {
     ja: "{name}はタジキスタンの南西パミール、シャフダラ山脈に6,726メートルでそびえ、ワハンの谷の上に立ち上がる急峻な氷河に覆われた峰である。",
     ko: "{name}은 타지키스탄 남서부 파미르의 샤흐다라산맥에서 6,726미터로 솟아 있으며, 와한의 계곡 위로 솟아오르는 가파른 빙하 봉우리이다.",
     vi: "{name} vươn tới 6.726 m trong dãy Shakhdara ở phía tây nam Pamir thuộc Tajikistan, một đỉnh dốc đứng phủ băng phía trên các thung lũng của vùng Wakhan.",
-    zh: "{name}海拔6,726米,耸立于塔吉克斯坦西南帕米尔的沙赫达拉山脉,是一座陡峭的冰川山峰,高耸于瓦罕的谷地之上。",
+    zh: "{name}海拔6,726米，耸立于塔吉克斯坦西南帕米尔的沙赫达拉山脉，是一座陡峭的冰川山峰，高耸于瓦罕的谷地之上。",
   },
   "peak-dzerzhinsky": {
     en: "{name} reaches 6,717 m in the Trans-Alay range on the border between Tajikistan and Kyrgyzstan, standing on the high glaciated crest not far from Peak Lenin.",
@@ -4002,7 +4002,7 @@ const OVERRIDES: Record<string, DescMap> = {
     ja: "{name}はタジキスタンとキルギスの境界にあるトランスアライ山脈に6,717メートルで達し、レーニン峰からほど近い高所の氷河に覆われた稜線上に立つ。",
     ko: "{name}은 타지키스탄과 키르기스스탄 경계의 자알라이산맥에서 6,717미터에 이르며, 레닌봉에서 멀지 않은 높은 빙하 능선 위에 자리한다.",
     vi: "{name} đạt 6.717 m trong dãy Trans-Alay trên biên giới giữa Tajikistan và Kyrgyzstan, nằm trên sống núi cao phủ băng, không xa Peak Lenin.",
-    zh: "{name}海拔6,717米,位于塔吉克斯坦与吉尔吉斯斯坦边界的外阿赖山脉,矗立于列宁峰不远处的高大冰川山脊之上。",
+    zh: "{name}海拔6,717米，位于塔吉克斯坦与吉尔吉斯斯坦边界的外阿赖山脉，矗立于列宁峰不远处的高大冰川山脊之上。",
   },
   "jitchu-drake": {
     en: "{name} rises to 6,714 m on the border between Bhutan and Tibet, a sharp, steep peak standing beside Chomolhari in the northwestern Bhutanese Himalaya.",
@@ -4038,7 +4038,7 @@ const OVERRIDES: Record<string, DescMap> = {
     ja: "{name}はブータンとチベットの境界に6,714メートルでそびえ、ブータン北西部ヒマラヤでチョモラーリに寄り添う鋭く急峻な峰である。",
     ko: "{name}는 부탄과 티베트의 경계에서 6,714미터로 솟아 있으며, 부탄 북서부 히말라야에서 초몰하리 곁에 선 날카롭고 가파른 봉우리이다.",
     vi: "{name} vươn tới 6.714 m trên biên giới giữa Bhutan và Tây Tạng, một đỉnh nhọn dốc đứng nằm bên cạnh Chomolhari ở phía tây bắc dãy Himalaya thuộc Bhutan.",
-    zh: "{name}海拔6,714米,坐落于不丹与西藏的边界,是一座尖峭陡峻的山峰,矗立于不丹西北喜马拉雅的卓木拉日之侧。",
+    zh: "{name}海拔6,714米，坐落于不丹与西藏的边界，是一座尖峭陡峻的山峰，矗立于不丹西北喜马拉雅的卓木拉日之侧。",
   },
   "rathong": {
     en: "{name} reaches 6,678 m in the eastern Himalaya of Sikkim, India, a glaciated peak in the group of summits south of Kangchenjunga near the Kabru ridge.",
@@ -4074,7 +4074,7 @@ const OVERRIDES: Record<string, DescMap> = {
     ja: "{name}はインドのシッキム、東ヒマラヤに6,678メートルで達し、カンチェンジュンガの南、カブル稜近くの峰群に属する氷河に覆われた峰である。",
     ko: "{name}은 인도 시킴의 동부 히말라야에서 6,678미터에 이르며, 칸첸중가 남쪽 카브루 능선 인근 봉우리 무리에 속한 빙하로 뒤덮인 봉우리이다.",
     vi: "{name} đạt 6.678 m ở phía đông dãy Himalaya thuộc Sikkim, Ấn Độ, một đỉnh phủ băng trong nhóm các đỉnh núi phía nam Kangchenjunga, gần sống núi Kabru.",
-    zh: "{name}海拔6,678米,位于印度锡金的东喜马拉雅,是一座冰川覆盖的山峰,属于干城章嘉以南、卡布鲁山脊附近的峰群。",
+    zh: "{name}海拔6,678米，位于印度锡金的东喜马拉雅，是一座冰川覆盖的山峰，属于干城章嘉以南、卡布鲁山脊附近的峰群。",
   },
   "panwali-dwar": {
     en: "{name} stands 6,663 m high in the Garhwal Himalaya of Uttarakhand, India, a peak on the southern rim of the Nanda Devi group near Nanda Kot.",
@@ -4110,7 +4110,7 @@ const OVERRIDES: Record<string, DescMap> = {
     ja: "{name}はインドのウッタラカンド州、ガルワール・ヒマラヤに6,663メートルの高さで立ち、ナンダ・コート近くのナンダ・デヴィ山群南縁に位置する峰である。",
     ko: "{name}는 인도 우타라칸드주의 가르왈 히말라야에서 6,663미터 높이로 솟아 있으며, 난다코트 인근 난다데비 산군 남쪽 가장자리에 자리한 봉우리이다.",
     vi: "{name} cao 6.663 m trong dãy Garhwal Himalaya ở Uttarakhand, Ấn Độ, một đỉnh núi nằm trên rìa phía nam của nhóm núi Nanda Devi, gần Nanda Kot.",
-    zh: "{name}海拔6,663米,矗立于印度北阿坎德邦的加瓦尔喜马拉雅,是楠达德维山群南缘的一座山峰,靠近楠达科特。",
+    zh: "{name}海拔6,663米，矗立于印度北阿坎德邦的加瓦尔喜马拉雅，是楠达德维山群南缘的一座山峰，靠近楠达科特。",
   },
   "walther-penck": {
     en: "{name} reaches 6,658 m in the Puna de Atacama of Catamarca, Argentina, a remote high peak on the arid plateau of the central Andes.",
@@ -4146,7 +4146,7 @@ const OVERRIDES: Record<string, DescMap> = {
     ja: "{name}はアルゼンチンのカタマルカ州、プナ・デ・アタカマに6,658メートルで達し、中央アンデスの乾燥した高原にある人里離れた高峰である。",
     ko: "{name}는 아르헨티나 카타마르카주의 푸나데아타카마에서 6,658미터에 이르며, 중앙 안데스의 건조한 고원에 자리한 외딴 고봉이다.",
     vi: "{name} đạt 6.658 m ở vùng Puna de Atacama thuộc Catamarca, Argentina, một đỉnh núi cao hẻo lánh trên cao nguyên khô cằn của vùng trung Andes.",
-    zh: "{name}海拔6,658米,位于阿根廷卡塔马卡的阿塔卡马普纳高原,是中安第斯干旱高原上一座偏远的高峰。",
+    zh: "{name}海拔6,658米，位于阿根廷卡塔马卡的阿塔卡马普纳高原，是中安第斯干旱高原上一座偏远的高峰。",
   },
   "xuelian-peak": {
     en: "{name} rises to 6,627 m in the Tian Shan of Xinjiang, China, the high point of a remote glaciated massif with a prominence of over 2,350 m.",
@@ -4182,7 +4182,7 @@ const OVERRIDES: Record<string, DescMap> = {
     ja: "{name}は中国の新疆、天山に6,627メートルでそびえ、相対高度2,350メートルを超える人里離れた氷河に覆われた山塊の最高点である。",
     ko: "{name}은 중국 신장의 톈산에서 6,627미터로 솟아 있으며, 상대고도 2,350미터가 넘는 외딴 빙하 산괴의 최고점이다.",
     vi: "{name} vươn tới 6.627 m trong dãy Thiên Sơn ở Tân Cương, Trung Quốc, điểm cao nhất của một khối núi phủ băng hẻo lánh với độ nổi bật hơn 2.350 m.",
-    zh: "{name}海拔6,627米,耸立于中国新疆的天山,是一座偏远的冰川山体的最高点,相对高度超过2,350米。",
+    zh: "{name}海拔6,627米，耸立于中国新疆的天山，是一座偏远的冰川山体的最高点，相对高度超过2,350米。",
   },
   "incahuasi": {
     en: "{name} rises to 6,621 m on the border between Argentina and Chile, a large volcano on the high Atacama plateau near Ojos del Salado in the central Andes.",
@@ -4218,7 +4218,7 @@ const OVERRIDES: Record<string, DescMap> = {
     ja: "{name}はアルゼンチンとチリの境界に6,621メートルでそびえ、中央アンデスのオホス・デル・サラード近く、アタカマ高原に立つ大きな火山である。",
     ko: "{name}는 아르헨티나와 칠레의 경계에서 6,621미터로 솟아 있으며, 중앙 안데스의 오호스델살라도 인근 아타카마 고원에 자리한 거대한 화산이다.",
     vi: "{name} vươn tới 6.621 m trên biên giới giữa Argentina và Chile, một ngọn núi lửa lớn trên cao nguyên Atacama cao gần Ojos del Salado ở vùng trung Andes.",
-    zh: "{name}海拔6,621米,坐落于阿根廷与智利的边界,是中安第斯奥霍斯-德尔萨拉多附近阿塔卡马高原上的一座大型火山。",
+    zh: "{name}海拔6,621米，坐落于阿根廷与智利的边界，是中安第斯奥霍斯-德尔萨拉多附近阿塔卡马高原上的一座大型火山。",
   },
   "kurumdy": {
     en: "{name} reaches 6,614 m in the Trans-Alay range on the border between Tajikistan and Kyrgyzstan, rising with a prominence of over 1,600 m at the western end of the range.",
@@ -4254,7 +4254,7 @@ const OVERRIDES: Record<string, DescMap> = {
     ja: "{name}はタジキスタンとキルギスの境界にあるトランスアライ山脈に6,614メートルで達し、山脈西端で1,600メートルを超える相対高度でそびえる。",
     ko: "{name}는 타지키스탄과 키르기스스탄 경계의 자알라이산맥에서 6,614미터에 이르며, 산맥 서쪽 끝에서 1,600미터가 넘는 상대고도로 솟아오른다.",
     vi: "{name} đạt 6.614 m trong dãy Trans-Alay trên biên giới giữa Tajikistan và Kyrgyzstan, vươn lên với độ nổi bật hơn 1.600 m ở đầu phía tây của dãy.",
-    zh: "{name}海拔6,614米,位于塔吉克斯坦与吉尔吉斯斯坦边界的外阿赖山脉,在山脉西端以超过1,600米的相对高度高耸而起。",
+    zh: "{name}海拔6,614米，位于塔吉克斯坦与吉尔吉斯斯坦边界的外阿赖山脉，在山脉西端以超过1,600米的相对高度高耸而起。",
   },
   "thamserku": {
     en: "{name} stands 6,608 m high in the Khumbu region of Nepal, a steep, elegant peak rising above Namche Bazaar on the trail toward Everest.",
@@ -4290,7 +4290,7 @@ const OVERRIDES: Record<string, DescMap> = {
     ja: "{name}はネパールのクンブ地方に6,608メートルの高さで立ち、エベレストへ向かう道沿いのナムチェ・バザールの上にそびえる急峻で優美な峰である。",
     ko: "{name}는 네팔 쿰부 지역에서 6,608미터 높이로 솟아 있으며, 에베레스트로 향하는 길목의 남체바자르 위로 솟은 가파르고 우아한 봉우리이다.",
     vi: "{name} cao 6.608 m ở vùng Khumbu của Nepal, một đỉnh núi dốc đứng thanh nhã vươn lên phía trên Namche Bazaar trên đường mòn dẫn tới Everest.",
-    zh: "{name}海拔6,608米,位于尼泊尔的昆布地区,是一座陡峭而优雅的山峰,耸立于通往珠穆朗玛之路上的南崎巴札之上。",
+    zh: "{name}海拔6,608米，位于尼泊尔的昆布地区，是一座陡峭而优雅的山峰，耸立于通往珠穆朗玛之路上的南崎巴札之上。",
   },
   "peak-garmo": {
     en: "{name} rises to 6,595 m in the Academy of Sciences range of the Pamir in Tajikistan, a glaciated peak above the Garmo glacier in the interior of the range.",
@@ -4326,7 +4326,7 @@ const OVERRIDES: Record<string, DescMap> = {
     ja: "{name}はタジキスタンのパミール、科学アカデミー山脈に6,595メートルでそびえ、山脈内部のガルモ氷河の上に立つ氷河に覆われた峰である。",
     ko: "{name}은 타지키스탄 파미르의 과학아카데미산맥에서 6,595미터로 솟아 있으며, 산맥 내부의 가르모빙하 위에 자리한 빙하로 뒤덮인 봉우리이다.",
     vi: "{name} vươn tới 6.595 m trong dãy Academy of Sciences của vùng Pamir ở Tajikistan, một đỉnh phủ băng phía trên sông băng Garmo trong lòng dãy núi.",
-    zh: "{name}海拔6,595米,耸立于塔吉克斯坦帕米尔的科学院山脉,是一座冰川覆盖的山峰,位于山脉内部的加尔莫冰川之上。",
+    zh: "{name}海拔6,595米，耸立于塔吉克斯坦帕米尔的科学院山脉，是一座冰川覆盖的山峰，位于山脉内部的加尔莫冰川之上。",
   },
 };
 

@@ -45,12 +45,12 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
       "Tiempo en directo en todos los aeropuertos de {country}: categoría de vuelo (VFR/MVFR/IFR/LIFR), techo, visibilidad, viento y el último METAR.",
   },
   fr: {
-    hubMetaTitle: "Météo des aéroports — catégorie de vol et METAR",
-    hubMetaDesc:
-      "Météo en direct dans les aéroports du monde : catégorie de vol (VFR/MVFR/IFR/LIFR), plafond, visibilité, vent et dernier METAR, classés par pays.",
-    countryMetaTitle: "Météo des aéroports en {country}",
-    countryMetaDesc:
-      "Météo en direct dans tous les aéroports de {country} : catégorie de vol (VFR/MVFR/IFR/LIFR), plafond, visibilité, vent et dernier METAR.",
+    hubMetaTitle : "Météo des aéroports — catégorie de vol et METAR",
+    hubMetaDesc :
+      "Météo en direct dans les aéroports du monde : catégorie de vol (VFR/MVFR/IFR/LIFR), plafond, visibilité, vent et dernier METAR, classés par pays.",
+    countryMetaTitle : "Météo des aéroports en {country}",
+    countryMetaDesc :
+      "Météo en direct dans tous les aéroports de {country} : catégorie de vol (VFR/MVFR/IFR/LIFR), plafond, visibilité, vent et dernier METAR.",
   },
   it: {
     hubMetaTitle: "Meteo aeroporti — categoria di volo e METAR",

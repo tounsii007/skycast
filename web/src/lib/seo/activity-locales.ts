@@ -967,7 +967,7 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "crumbHome": "ホーム",
   "crumbBest": "{act}に最適な天気",
   "title": "今、{name}に最適な天気：都市ライブランキング",
-  "description": "今日、{act}に最適な天気の都市はどこ？ 気温・雨・風・空模様から{act}に理想的なコンディションの都市を世界中からライブでランキング。",
+  "description": "今日、{act}に最適な天気の都市はどこ？気温・雨・風・空模様から{act}に理想的なコンディションの都市を世界中からライブでランキング。",
   "h1": "今、{name}に最適な天気",
   "summaryBest": "現在、{act}に最も適した天気は{city}（{score}/100）。{act}に理想的なコンディションで世界の主要都市をライブランキング、毎時更新。",
   "summaryNone": "{act}に理想的なコンディションで世界の都市をライブランキング。",

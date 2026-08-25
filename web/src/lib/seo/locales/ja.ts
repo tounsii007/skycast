@@ -102,7 +102,7 @@ export const psStrings: Record<string, string> = {
  "region.h1": "{region}（{country}）の天気",
  "region.cities": "{region}の都市",
  "best.metaTitle": "今、{country}で最も天気が良い場所 — リアルタイム都市ランキング",
- "best.metaDesc": "今日、{country}で天気が一番良いのはどこ？ 気温・日照・降水をもとにした都市別ランキングを毎時更新。",
+ "best.metaDesc": "今日、{country}で天気が一番良いのはどこ？気温・日照・降水をもとにした都市別ランキングを毎時更新。",
  "best.h1": "今、{country}で最も天気が良い場所",
  "best.breadcrumb": "天気が良い場所",
  "best.scoreNote": "スコアは、快適な気温・低い降水確率・晴天を総合して算出しています。"

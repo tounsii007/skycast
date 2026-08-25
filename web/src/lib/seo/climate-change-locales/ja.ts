@@ -32,7 +32,7 @@ export const ja: ClimateChangeDict = {
   },
   explore: { title: "{city}を探る", currentClimate: "現在の気候と記録", forecast: "天気予報", bestTime: "訪れるのに最適な時期" },
   footer: {
-    sources: "{models}個のダウンスケールされたCMIP6気候モデルのアンサンブルによる予測 · データ: Open-Meteo Climate API（HighResMIP / CMIP6）",
+    sources: "{models}個のダウンスケールされたCMIP6気候モデルのアンサンブルによる予測 · データ：Open-Meteo Climate API（HighResMIP / CMIP6）",
     computed: "算出時点 {when}",
   },
   metrics: {
@@ -104,7 +104,7 @@ export const ja: ClimateChangeDict = {
   },
   heatRisk: {
     h1: "{city}の将来の高温リスク",
-    lead: "2031–2050年までに、{country}の{city}では真夏日（30 °C超）が年間約{hotFut}日、熱帯夜（20 °C超）が{tropFut}日になると予測されます。1991–2020年の基準期間の{hotBase}日と{tropBase}日からの増加です。予測される高温曝露: {heatClass}。{models}個のモデルによるアンサンブルに基づきます。",
+    lead: "2031–2050年までに、{country}の{city}では真夏日（30 °C超）が年間約{hotFut}日、熱帯夜（20 °C超）が{tropFut}日になると予測されます。1991–2020年の基準期間の{hotBase}日と{tropBase}日からの増加です。予測される高温曝露：{heatClass}。{models}個のモデルによるアンサンブルに基づきます。",
     context: ["負荷は昼と同じだけ夜にもかかります。だからこそ冷房需要は{cddPct}変わり、暖房需要は{hddPct}動きます。霜の夜は年間{frostDelta}、真冬日は{iceDelta}変化し、寒い季節が暑い季節を相殺しなくなります。", "この水準の負荷を重くしているのは夜です。冷房需要{cddPct}に対して暖房需要{hddPct}、年間{frostDelta}の霜の夜——{city}の一年は、暑い半分が広がる一方で冷たい重しを失っていきます。", "二つの数は合わせて読みます。真夏日は年間{hotBase}日から{hotFut}日へ、熱帯夜は{tropBase}夜から{tropFut}夜へ動きます。{city}の暑い時期が日没後に和らぐかどうかを決めるのは、後者の数字です。", "{models}個のモデルは真夏日の変化を年間{low}日から{high}日の間に置いており、これがこの推定の正直な幅です。あわせて熱帯夜は年間{tropDelta}夜、冬日は{frostDelta}日変化します。",
       "その一方で、一年の寒い側は削られていきます。{city}では霜の夜が年間{frostDelta}夜、真冬日が{iceDelta}日変化します。高温リスクの高まりと冬の緩みは、一つの変化を両端から見たものです。",
       "{city}の熱帯夜は年間{tropBase}夜から{tropFut}夜へ移ります。暑さが長く続いて体を削るのは眠りのあいだで、この夜数はそれに最も近い物差しです。",
@@ -115,7 +115,7 @@ export const ja: ClimateChangeDict = {
     exposureIn: "{city}では、{note}。",
     hotDaysUnit: "真夏日 / 年",
     nightsUnit: "熱帯夜 / 年",
-    typicalYear: "{city}の平年の姿: 現在対21世紀半ば",
+    typicalYear: "{city}の平年の姿：現在対21世紀半ば",
     indicators: "高温・低温指標",
     agreeTitle: "真夏日についてモデルはどれくらい一致していますか？",
     agreeBody: "{models}個のモデル全体で、{city}の真夏日の変化は年間{low}日から{high}日にわたり、アンサンブル平均は{hotDelta}日です。バーはこのばらつきを示します。",

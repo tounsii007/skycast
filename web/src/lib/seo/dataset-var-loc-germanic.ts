@@ -51,7 +51,7 @@ export const DS_VAR_GERMANIC: Record<string, DsVarTable> = {
     "Grass pollen (grains/m³)": "Gräserpollen (Pollen/m³)",
     "Growing-season length": "Länge der Vegetationsperiode",
     "Hazard index": "Gefahrenindex",
-    "Heat-stress days (≥30 °C, ≥60% RH)": "Hitzestresstage (≥30 °C, ≥60 % rF)",
+    "Heat-stress days (≥30 °C, ≥60% RH)": "Hitzestresstage (≥30 °C, ≥60 % rF)",
     "Heat-stress level (0–4)": "Hitzestress-Stufe (0–4)",
     "Heating degree-days": "Heizgradtage",
     "Heavy-rain days (≥20mm)": "Starkregentage (≥20 mm)",
