@@ -160,11 +160,11 @@
     "leadEmpty": "Kus on USA õhk praegu halvim — California sudu või sisemaa metsapõlengute suits? Kui andmed saabuvad, järjestab see reaalajas edetabel USA AQI järgi Los Angelese, Fresno, Phoenixi, New Yorgi ja teised linnad."
   },
   "cold-snap-argentina": {
-    "title": "Külmalaine Argentiinas — Otseedetabel",
+    "title": "Külmalaine Argentinas — edetabel otse",
     "label": "Argentina",
-    "metaTitle": "Külmalaine Argentiinas — kõige külmemad kohad otse",
+    "metaTitle": "Külmalaine Argentinas — kõige külmemad kohad otse",
     "metaDesc": "Argentina külma otseedetabel: kõige külmemad kohad praegu, Tulemaalt ja Patagoonia steppidest Andide altiplanole, uueneb iga tund.",
-    "leadCity": "Kõige külmem on Argentiinas praegu linnas {city}, {value} °C. Ükski mander väljaspool Tšiilit ei ulatu nii kaugele lõunasse, ja külm tuleb siia kahest suunast korraga — alt Lõunaodeanilt ja ülalt Andidest. {count} kohta temperatuuri järgi.",
+    "leadCity": "Kõige külmem on Argentinas praegu linnas {city}, {value} °C. Ükski mander väljaspool Tšiilit ei ulatu nii kaugele lõunasse, ja külm tuleb siia kahest suunast korraga — alt Lõunaodeanilt ja ülalt Andidest. {count} kohta temperatuuri järgi.",
     "leadEmpty": "Ushuaia on tavaline vastus, aga selge talveöö Patagoonia stepis või Punal neljal tuhandel meetril lööb selle üle. Niipea kui mõõtmisi on, järjestab see edetabel Argentina kohad temperatuuri järgi."
   },
   "cold-snap-belarus": {
@@ -192,7 +192,7 @@
     "leadEmpty": "Kus on Kanadas praegu kõige külmem — preeriates või kaugpõhjas? Kui andmed saabuvad, järjestab see reaalajas edetabel temperatuuri järgi Winnipegi, Edmontoni, Regina, Yellowknife'i ja teised linnad."
   },
   "cold-snap-china": {
-    "title": "Külmalaine Hiinas — otsepingerida",
+    "title": "Külmalaine Hiinas — edetabel otse",
     "label": "Hiina",
     "metaTitle": "Külmalaine Hiinas — kõige külmemad linnad otse",
     "metaDesc": "Külma otsepingerida Hiina kohta: kus on õhk kõige külmem, kui Siberi õhk surub lõunasse, Heilongjiangist Jangtseni, uueneb iga tund.",
@@ -200,7 +200,7 @@
     "leadEmpty": "Hiina küttepiir järgib Qinlingi mäestikku ja Huai jõge: sellest põhja pool on hoonetel kaugküte, lõuna pool mitte, ja seepärast elatakse sama külmalainet mõlemal pool nii erinevalt. Pingerida paigutab Harbini, Shenyangi, Pekingi, Shanghai ja teised niipea, kui mõõtmised saabuvad."
   },
   "cold-snap-denmark": {
-    "title": "Külmalaine Taanis — otsepingerida",
+    "title": "Külmalaine Taanis — edetabel otse",
     "label": "Taani",
     "metaTitle": "Külmalaine Taanis — kõige külmemad kohad otse",
     "metaDesc": "Külma otsepingerida Taani kohta: kus on õhk kõige külmem, kui idavool tuleb üle Läänemere, Jüütimaa sisemaalt saartele, uueneb iga tund.",
@@ -224,7 +224,7 @@
     "leadEmpty": "Kus on Soomes praegu kõige külmem — Lapimaal või sisemaal? Kui andmed saabuvad, järjestab see reaalajas edetabel temperatuuri järgi Sodankylä, Kuusamo, Rovaniemi, Helsingi ja teised asulad."
   },
   "cold-snap-iceland": {
-    "title": "Külmalaine Islandil — otsepingerida",
+    "title": "Külmalaine Islandil — edetabel otse",
     "label": "Island",
     "metaTitle": "Külmalaine Islandil — kõige külmemad punktid otse",
     "metaDesc": "Külma otsepingerida Islandi kohta: kus on õhk praegu kõige külmem, asustamata sisemaalt rannikuni, mida hoiab pehmena merehoovus, uueneb iga tund.",
@@ -232,7 +232,7 @@
     "leadEmpty": "Reykjavíki jaanuari keskmine on pehmem kui Varssavi oma, ehkki Varssavi asub kaksteist laiuskraadi lõuna pool — see on ookeani töö. Rannikust eemal näeb arvutus hoopis teistsugune välja ja pingerida näitab, kui palju, niipea kui mõõtmised saabuvad."
   },
   "cold-snap-iran": {
-    "title": "Külmalaine Iraanis — Otseedetabel",
+    "title": "Külmalaine Iraanis — edetabel otse",
     "label": "Iraan",
     "metaTitle": "Külmalaine Iraanis — kõige külmemad kohad otse",
     "metaDesc": "Iraani külma otseedetabel: kõige külmemad kohad praegu, Ardabili kõrgustikult ja Zagrosest kirdeplatoole, uueneb iga tund.",
@@ -288,7 +288,7 @@
     "leadEmpty": "Kus on Norras praegu kõige külmem — Finnmarki platool või sisemaa orgudes? Kui andmed saabuvad, järjestab see reaalajas edetabel temperatuuri järgi Karasjoki, Rørose, Lillehammeri, Oslo ja teised asulad."
   },
   "cold-snap-pakistan": {
-    "title": "Külmalaine Pakistanis — Otseedetabel",
+    "title": "Külmalaine Pakistanis — edetabel otse",
     "label": "Pakistan",
     "metaTitle": "Külmalaine Pakistanis — kõige külmemad kohad otse",
     "metaDesc": "Pakistani külma otseedetabel: kõige külmemad kohad praegu, Karakorumi orgudest ja Quetta platoolt Pandžabi talvise uduni, uueneb iga tund.",
@@ -336,7 +336,7 @@
     "leadEmpty": "Kus on USA-s praegu kõige külmem — ülemises Kesk-Läänes või Kaljumägedes? Kui andmed saabuvad, järjestab see reaalajas edetabel temperatuuri järgi Minneapolise, Fargo, Bismarcki, International Fallsi ja teised linnad."
   },
   "dry-spell-australia": {
-    "title": "Põuaperiood Austraalias — edetabel otse",
+    "title": "Põud Austraalias — edetabel otse",
     "label": "Austraalia",
     "metaTitle": "Põuaperiood Austraalias — pikim aeg ilma vihmata otse",
     "metaDesc": "Austraalia reaalajas põuaperioodi edetabel: kus on kõige kauem ilma vihmata oldud, sisemaal ja lõunas, uuendatud iga tund.",
@@ -344,7 +344,7 @@
     "leadEmpty": "Kus on Austraalias kõige kauem vihma ootama pidanud — sisemaal või lõunas? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Alice Springsi, Adelaide'i, Perthi, Mildura ja teised viimasest vihmast möödunud päevade järgi."
   },
   "dry-spell-brazil": {
-    "title": "Põud Brasiilias — Otseedetabel",
+    "title": "Põud Brasiilias — edetabel otse",
     "label": "Brasiilia",
     "metaTitle": "Põud Brasiilias — pikim vihmata seeria otse",
     "metaDesc": "Brasiilia põua otseedetabel: kus pole kõige kauem sadanud, kirdeosa poolkuivast sertãost lõunatasandikeni, uueneb iga tund.",
@@ -352,7 +352,7 @@
     "leadEmpty": "Kirde põud aastatel 2012–2018 kestis kuus aastat ja tühjendas veehoidlad üheksas osariigis. Niipea kui mõõtmised saabuvad, näitab see edetabel käimasolevat seeriat linnade kaupa, lugedes päevi viimasest millimeetrist."
   },
   "dry-spell-chile": {
-    "title": "Põud Tšiilis — otseedetabel",
+    "title": "Põud Tšiilis — edetabel otse",
     "label": "Tšiili",
     "metaTitle": "Põud Tšiilis — pikim vihmata periood",
     "metaDesc": "Tšiili põua edetabel otse: kus pole kõige kauem sadanud, Atacamast läbi keskoru vihmase lõunani, uueneb iga tund.",
@@ -360,7 +360,7 @@
     "leadEmpty": "Kesk-Tšiilis kestab sademete puudujääk 2010. aastast — see on mõõteridade pikim põud ja Santiago kohal olevad veehoidlad pole sellest ajast täitunud. Niipea kui mõõtmised saabuvad, jälgib edetabel käimasolevat perioodi linna kaupa ja loeb päevi viimasest millimeetrist."
   },
   "dry-spell-india": {
-    "title": "Põud Indias — otseedetabel",
+    "title": "Põud Indias — edetabel otse",
     "label": "India",
     "metaTitle": "Põud Indias — pikim vihmata periood",
     "metaDesc": "India põua edetabel otse: kus pole kõige kauem sadanud, Tharist ja Dekkani vihmavarjust Gangese tasandikuni, uueneb iga tund.",
@@ -368,7 +368,7 @@
     "leadEmpty": "2016. aasta suvel toodi Marathwada linna Laturisse joogivesi rongiga, kui kaks nõrka mussooni järjest olid Dekkani veehoidlad tühjaks kurnanud. Niipea kui mõõtmised saabuvad, jälgib edetabel käimasolevat perioodi linna kaupa ja loeb päevi viimasest millimeetrist."
   },
   "dry-spell-iran": {
-    "title": "Põud Iraanis — Otseedetabel",
+    "title": "Põud Iraanis — edetabel otse",
     "label": "Iraan",
     "metaTitle": "Põud Iraanis — pikim vihmata seeria otse",
     "metaDesc": "Iraani põua otseedetabel: kus pole kõige kauem sadanud, keskosa kõrbetest Urmia nõkku, uueneb iga tund.",
@@ -376,7 +376,7 @@
     "leadEmpty": "Urmia järv oli kunagi Lähis-Ida suurim järv ja kaotas kahe aastakümnega suurema osa oma pinnast. Niipea kui mõõtmised saabuvad, näitab see edetabel käimasolevat seeriat linnade kaupa, lugedes päevi viimasest millimeetrist."
   },
   "dry-spell-mexico": {
-    "title": "Põud Mehhikos — Otseedetabel",
+    "title": "Põud Mehhikos — edetabel otse",
     "label": "Mehhiko",
     "metaTitle": "Põud Mehhikos — pikim vihmata seeria otse",
     "metaDesc": "Mehhiko põua otseedetabel: kus pole kõige kauem sadanud, Chihuahua kõrbest kesk-kõrgustikuni, uueneb iga tund.",
@@ -384,7 +384,7 @@
     "leadEmpty": "Kaks kolmandikku Mehhikost on kuiv või poolkuiv ning Monterreyt ja Bajíot toitvad veehoidlad täidab vaid mõnekuine vihmaperiood. Niipea kui mõõtmised saabuvad, loeb see edetabel päevi viimasest millimeetrist linnade kaupa."
   },
   "dry-spell-morocco": {
-    "title": "Põud Marokos — otseedetabel",
+    "title": "Põud Marokos — edetabel otse",
     "label": "Maroko",
     "metaTitle": "Põud Marokos — pikim vihmata periood",
     "metaDesc": "Maroko põua edetabel otse: kus pole kõige kauem sadanud, Atlandi tasandikest üle Atlase kuni Sahara-eelse lõunani, uueneb iga tund.",
@@ -392,7 +392,7 @@
     "leadEmpty": "Rida kuivi talvi tõmbas Al Massira, riigi suuruselt teise veehoidla, mõne protsendini selle mahust ja koos sellega langes teraviljasaak. Niipea kui mõõtmised saabuvad, jälgib edetabel käimasolevat perioodi linna kaupa ja loeb päevi viimasest millimeetrist."
   },
   "dry-spell-pakistan": {
-    "title": "Põud Pakistanis — Otseedetabel",
+    "title": "Põud Pakistanis — edetabel otse",
     "label": "Pakistan",
     "metaTitle": "Põud Pakistanis — pikim vihmata seeria otse",
     "metaDesc": "Pakistani põua otseedetabel: kus pole kõige kauem sadanud, Thari kõrbest Belutšistani platoole, uueneb iga tund.",
@@ -400,7 +400,7 @@
     "leadEmpty": "Pakistan majandab sulaveega, mitte sademetega: Indus ja tema lisajõed toovad Karakorumi lumikatte alla põldudele, mis muidu oleksid kõrb. See edetabel loeb päevi viimasest millimeetrist, linnade kaupa."
   },
   "dry-spell-south-africa": {
-    "title": "Põud Lõuna-Aafrikas — otseedetabel",
+    "title": "Põud Lõuna-Aafrikas — edetabel otse",
     "label": "Lõuna-Aafrika",
     "metaTitle": "Põud Lõuna-Aafrikas — pikim vihmata periood",
     "metaDesc": "Lõuna-Aafrika põua edetabel otse: kus pole kõige kauem sadanud, talviste vihmade Kapimaast suviste vihmade Highveldini, uueneb iga tund.",
@@ -408,7 +408,7 @@
     "leadEmpty": "Kaplinn luges 2018. aasta suvel päevi nullpäevani, kuupäevani, mil linna kraanid pidi kinni keeratama ja elanikud veejaotuspunktidesse saadetama; sinnani jäi umbes kolm kuud. Niipea kui mõõtmised saabuvad, jälgib edetabel käimasolevat perioodi linna kaupa ja loeb päevi viimasest millimeetrist."
   },
   "dry-spell-spain": {
-    "title": "Põuaperiood Hispaanias — edetabel otse",
+    "title": "Põud Hispaanias — edetabel otse",
     "label": "Hispaania",
     "metaTitle": "Põuaperiood Hispaanias — pikim aeg ilma vihmata otse",
     "metaDesc": "Hispaania reaalajas põuaperioodi edetabel: kus on kõige kauem ilma vihmata oldud, kagust sisemaani, uuendatud iga tund.",
@@ -416,15 +416,15 @@
     "leadEmpty": "Kus on Hispaanias kõige kauem vihma ootama pidanud — kagus või sisemaal? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Almería, Murcia, Alicante, Madridi ja teised viimasest vihmast möödunud päevade järgi."
   },
   "dry-spell-usa": {
-    "title": "Põuaperiood USA-s — edetabel otse",
-    "label": "Ameerika Ühendriigid",
+    "title": "Põud USA-s — edetabel otse",
+    "label": "USA",
     "metaTitle": "Põuaperiood USA-s — pikim aeg ilma vihmata otse",
     "metaDesc": "USA reaalajas põuaperioodi edetabel: kus on kõige kauem ilma vihmata oldud, edelast kaugemale, uuendatud iga tund.",
     "leadCity": "Praegu kestab USA pikim põud kohas {city} — {value} päeva viimasest vihmast. Kuivast edelast lõunapoolsete tasandikeni loetleb see reaalajas edetabel {count} linna, kus on kõige kauem vihma ootatud, uuendatuna iga tunni tagant.",
     "leadEmpty": "Kus on USA-s kõige kauem vihma ootama pidanud — edelas või Californias? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Phoenixi, Las Vegase, Los Angelese, El Paso ja teised viimasest vihmast möödunud päevade järgi."
   },
   "dust-storm-china": {
-    "title": "Liivatormid Hiinas — otsepingerida",
+    "title": "Liivatormid Hiinas — edetabel otse",
     "label": "Hiina",
     "metaTitle": "Liivatormid Hiinas — kus tolm on kõige tihedam, otse",
     "metaDesc": "Kõrbetolmu otsepingerida Hiina kohta: kus õhk kannab kõige rohkem liiva, kui kevadtuuled tõstavad Gobi, Sise-Mongooliast Pekingini, uueneb iga tund.",
@@ -432,7 +432,7 @@
     "leadEmpty": "Siin järjestatakse liiv ise, mitte üldine saaste — CAMSi kõrbetolmu väli, et Gobilt tulev kevadtorm ilmuks sellisena, nagu ta on, mitte ei sulaks AQI sisse. Numbrid tulevad koos mudeli käivitusega."
   },
   "dust-storm-iran": {
-    "title": "Tolmutormid Iraanis — Otseedetabel",
+    "title": "Tolmutormid Iraanis — edetabel otse",
     "label": "Iraan",
     "metaTitle": "Tolmutormid Iraanis — kus õhk on kõige tihedam otse",
     "metaDesc": "Iraani kõrbetolmu otseedetabel: kus on tolm õhus praegu kõige tihedam, Huzestanist Sistani nõkku, uueneb iga tund.",
@@ -493,7 +493,7 @@
     "metaTitle": "Tajutav kuumus Türgis — kus tundub kõige palavam otse",
     "metaDesc": "Türgi reaalajas tajutava temperatuuri edetabel: kus on tajutav temperatuur praegu kõrgeim, kagust Egeuse ja Vahemere rannikuni, uuendatud iga tund.",
     "leadCity": "Türgis tundub praegu kõige palavam linnas {city}, kus tajutav temperatuur on {value} °C. Seal, kus kuumus ja ranniku niiskus kokku langevad, loetleb see reaalajas edetabel {count} paika, kus tundub kõige palavam, uuendatuna iga tunni tagant.",
-    "leadEmpty": "Kus tundub Türgis praegu kõige palavam — kagus või Egeuse rannikul? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Istanbuli, Adana, Izmiri, Şanlıurfa ja teised tajutava temperatuuri järgi."
+    "leadEmpty": "Kus tundub Türgis praegu kõige palavam — kagus või Egeuse rannikul? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Istanbuli, Adana, İzmiri, Şanlıurfa ja teised tajutava temperatuuri järgi."
   },
   "feels-like-uae": {
     "title": "Tajutav kuumus Araabia Ühendemiraatides — edetabel otse",
@@ -504,7 +504,7 @@
     "leadEmpty": "Kus tundub Araabia Ühendemiraatides praegu kõige palavam — rannikul või sisemaal? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Dubai, Abu Dhabi, Sharjah, Al Aini ja teised tajutava temperatuuri järgi."
   },
   "fire-brazil": {
-    "title": "Tuleoht Brasiilias — Otseedetabel",
+    "title": "Tuleoht Brasiilias — edetabel otse",
     "label": "Brasiilia",
     "metaTitle": "Tuleoht Brasiilias — kus on risk kõige suurem otse",
     "metaDesc": "Brasiilia tuleohu otseedetabel: kus kuumus, kuivus ja tuul liituvad praegu suurimaks riskiks, Cerradost Amazonase lõunaservani, uueneb iga tund.",
@@ -553,7 +553,7 @@
   },
   "fire-weather-usa": {
     "title": "Tuleoht USA-s — edetabel otse",
-    "label": "Ameerika Ühendriigid",
+    "label": "USA",
     "metaTitle": "Tuleoht USA-s — suurim maastikupõlengu oht otse",
     "metaDesc": "USA reaalajas tuleohu edetabel: kus on maastikupõlengu ilm praegu kõige ohtlikum, Californiast sisemaisesse läände, uuendatud iga tund.",
     "leadCity": "Praegu on USA suurim tuleoht kohas {city}, kus tuleohu skoor on {value}. Kui kuumus, tuul ja põud Californias ja sisemaises läänes kokku langevad, loetleb see reaalajas edetabel {count} kõige ohtlikumat paika, uuendatuna iga tunni tagant.",
@@ -616,7 +616,7 @@
     "leadEmpty": "Kas udu on täna kõige tihedam jõeorgudes või lasub haar idarannikul? Niipea kui nähtavuse näidud laekuvad, järjestab see edetabel Londoni, Manchesteri, Bristoli, Yorki ja Aberdeeni kõige udusemast alates."
   },
   "frost-brazil": {
-    "title": "Külmakraadid Brasiilias — otsepingerida",
+    "title": "Külmakraadid Brasiilias — edetabel otse",
     "label": "Brasiilia",
     "metaTitle": "Külmakraadid Brasiilias — külmimad ööd otse",
     "metaDesc": "Külma otsepingerida Brasiilia kohta: kus langeb täna öösel miinimum kõige sügavamale, lõunapoolsetes osariikides ja kohvivööndis, uuendatakse iga tund.",
@@ -624,7 +624,7 @@
     "leadEmpty": "Brasiilia on troopiline riik külmaprobleemiga: lõuna kiltmaa asub piisavalt kõrgel ja piisavalt kaugel ekvaatorist, et lõunast tulev külmafront viiks kohvivööndi nullist allapoole. Niipea kui mõõtmised saabuvad, järjestab pingerida Curitiba, Porto Alegre, São Paulo, Belo Horizonte ja teised öise miinimumi järgi."
   },
   "frost-france": {
-    "title": "Külmakraadid Prantsusmaal — otsepingerida",
+    "title": "Külmakraadid Prantsusmaal — edetabel otse",
     "label": "Prantsusmaa",
     "metaTitle": "Külmakraadid Prantsusmaal — külmimad ööd otse",
     "metaDesc": "Külma otsepingerida Prantsusmaa kohta: kus langeb täna öösel miinimum kõige sügavamale, idapoolsetest orgudest viinamarjaistandusteni, uuendatakse iga tund.",
@@ -648,7 +648,7 @@
     "leadEmpty": "Kus on Iirimaal täna öösel öökülm kõige kõvem — keskmaal või läänes? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Athlone'i, Mullingari, Birri, Kilkenny ja teised öise miinimumi järgi."
   },
   "frost-norway": {
-    "title": "Külmakraadid Norras — otsepingerida",
+    "title": "Külmakraadid Norras — edetabel otse",
     "label": "Norra",
     "metaTitle": "Külmakraadid Norras — kõige külmemad ööd otse",
     "metaDesc": "Külmakraadide otsepingerida Norra kohta: kus öine miinimum langeb kõige sügavamale, sisemaa orgudest, kuhu külm õhk koguneb, põhja kõrgustikeni, uueneb iga tund.",
@@ -656,7 +656,7 @@
     "leadEmpty": "Norra külmarekord, −51,4 °C, saadi Karasjokis 1886. aasta uusaastapäeval täpselt nõnda — selge öö, tuulevaikus ja oru põhi, kuhu külm sai koguneda. Öised miinimumid järjestatakse niipea, kui prognoosid saabuvad."
   },
   "frost-spain": {
-    "title": "Külmakraadid Hispaanias — otsepingerida",
+    "title": "Külmakraadid Hispaanias — edetabel otse",
     "label": "Hispaania",
     "metaTitle": "Külmakraadid Hispaanias — külmimad ööd otse",
     "metaDesc": "Külma otsepingerida Hispaania kohta: kus langeb täna öösel miinimum kõige sügavamale, Mesetalt rannikule, uuendatakse iga tund.",
@@ -664,7 +664,7 @@
     "leadEmpty": "Mandri-Hispaania on kõrge kiltmaa, mille ümber jookseb rannikuriba, ja neil kahel on erinev talv: Teruel ja Molina de Aragón registreerivad poolsaare madalaimad näidud, kui Málaga on samal ööl kümme kraadi kõrgemal. Niipea kui mõõtmised saabuvad, järjestab pingerida Madridi, Burgose, Zaragoza, Valladolidi ja teised öise miinimumi järgi."
   },
   "frost-turkey": {
-    "title": "Külmakraadid Türgis — otsepingerida",
+    "title": "Külmakraadid Türgis — edetabel otse",
     "label": "Türgi",
     "metaTitle": "Külmakraadid Türgis — külmimad ööd otse",
     "metaDesc": "Külma otsepingerida Türgi kohta: kus langeb täna öösel miinimum kõige sügavamale, Ida-Anatooliast Egeuse rannikuni, uuendatakse iga tund.",
@@ -808,7 +808,7 @@
     "leadEmpty": "Bulgaaria kuumus jaotub harva ühtlaselt: tasandikud küpsevad, mäelinnad hoiavad tagasi. Kui esimesed mõõtmised laekuvad, reastab see edetabel temperatuuri järgi Plovdivi, Stara Zagora, Ruse, Haskovo ja Sofia."
   },
   "heatwave-cambodia": {
-    "title": "Äärmuslik kuumus Kambodžas — edetabel reaalajas",
+    "title": "Äärmuslik kuumus Kambodžas — edetabel otse",
     "label": "Kambodža",
     "metaTitle": "Äärmuslik kuumus Kambodžas — linnade temperatuurid",
     "metaDesc": "Kambodža provintsilinnade ja pealinna reaalajas kuumuse edetabel, mis näitab, kus praegu kõige rängemalt küpsetatakse, uue järjestusega iga tunni tagant.",
@@ -925,7 +925,7 @@
     "metaTitle": "Kuumalaine Kreekas — kuumimad linnad otse",
     "metaDesc": "Kreeka reaalajas kuumuse edetabel: kõige palavamad linnad Tessaalia tasandikust Egeuse saarte ja Kreetani, järjestatud temperatuuri järgi ja uuendatud iga tund.",
     "leadCity": "Kreekas juhib kuumade linnade edetabelit praegu {city} — {value} °C. Sisemaa Tessaalia tasandikust Egeuse saarte ja Kreetani loetleb see reaalajas edetabel riigi {count} kuumimat linna, uuendatuna iga tunni tagant.",
-    "leadEmpty": "Kus on Kreekas praegu kõige kuumem — sisemaa tasandikel või Egeuse saartel? Näitude laekudes reastab see reaalajas edetabel Ateena, Thessaloníki, Larísa ja teised temperatuuri järgi."
+    "leadEmpty": "Kus on Kreekas praegu kõige kuumem — sisemaa tasandikel või Egeuse saartel? Näitude laekudes reastab see reaalajas edetabel Ateena, Thessaloniki, Larissa ja teised temperatuuri järgi."
   },
   "heatwave-hong-kong": {
     "title": "Kuumalaine Hongkongis — kuumuse edetabel otse",
@@ -1011,9 +1011,9 @@
     "title": "Kuumalaine Jaapanis — temperatuurid reaalajas",
     "label": "Jaapan",
     "metaTitle": "Kuumalaine Jaapanis — kuumimad linnad reaalajas",
-    "metaDesc": "Reaalajas kuumaedetabel Jaapani kohta: kuumimad linnad Honshū sisemaa nõgudest Kantō tasandikuni, järjestatud temperatuuri järgi ja uuendatud iga tunni tagant.",
-    "leadCity": "Praegu on Jaapanis kõige kuumem paik {city}, kus on {value} °C. Honshū lämbetest sisemaa nõgudest Kantō tasandikuni loetleb see reaalajas edetabel riigi {count} kuumimat linna, mida uuendatakse iga tunni tagant.",
-    "leadEmpty": "Kus on Jaapanis praegu kõige kuumem — sisemaa nõgudes või Kantō tasandikul? Kui andmed saabuvad, järjestab see reaalajas edetabel temperatuuri järgi Tōkyō, Ōsaka, Nagoya, Kumagaya ja teised linnad."
+    "metaDesc": "Reaalajas kuumaedetabel Jaapani kohta: kuumimad linnad Honshu sisemaa nõgudest Kanto tasandikuni, järjestatud temperatuuri järgi ja uuendatud iga tunni tagant.",
+    "leadCity": "Praegu on Jaapanis kõige kuumem paik {city}, kus on {value} °C. Honshu lämbetest sisemaa nõgudest Kanto tasandikuni loetleb see reaalajas edetabel riigi {count} kuumimat linna, mida uuendatakse iga tunni tagant.",
+    "leadEmpty": "Kus on Jaapanis praegu kõige kuumem — sisemaa nõgudes või Kanto tasandikul? Kui andmed saabuvad, järjestab see reaalajas edetabel temperatuuri järgi Tokyo, Osaka, Nagoya, Kumagaya ja teised linnad."
   },
   "heatwave-jordan": {
     "title": "Kuumalaine Jordaanias — kuumuse edetabel otse",
@@ -1093,7 +1093,7 @@
     "metaTitle": "Kuumalaine Mehhikos — kuumimad linnad reaalajas",
     "metaDesc": "Reaalajas kuumaedetabel Mehhiko kohta: kuumimad linnad põhjaosa Sonora kõrbest Balsase nõoni, järjestatud temperatuuri järgi ja uuendatud iga tunni tagant.",
     "leadCity": "Praegu on Mehhikos kõige kuumem paik {city}, kus on {value} °C. Põhjaosa Sonora kõrbest Balsase nõoni loetleb see reaalajas edetabel riigi {count} kuumimat linna, mida uuendatakse iga tunni tagant.",
-    "leadEmpty": "Kus on Mehhikos praegu kõige kuumem — põhja kõrbetes või Vaikse ookeani madalikel? Kui andmed saabuvad, järjestab see reaalajas edetabel temperatuuri järgi México, Guadalajara, Monterrey, Mexicali ja teised linnad."
+    "leadEmpty": "Kus on Mehhikos praegu kõige kuumem — põhja kõrbetes või Vaikse ookeani madalikel? Kui andmed saabuvad, järjestab see reaalajas edetabel temperatuuri järgi Mexico, Guadalajara, Monterrey, Mexicali ja teised linnad."
   },
   "heatwave-moldova": {
     "title": "Kuumalaine Moldovas — kuumaedetabel reaalajas",
@@ -1456,12 +1456,12 @@
     "leadEmpty": "Kus on Zimbabwes praegu kõige kuumem — Zambezi madalikul või kõrgmaal (Highveld)? Kui andmed saabuvad, järjestab see reaalajas edetabel temperatuuri järgi Harare, Bulawayo, Mutare ja teised linnad."
   },
   "heavy-rain-argentina": {
-    "title": "Paduvihm Argentiinas — Otseedetabel",
+    "title": "Paduvihm Argentinas — edetabel otse",
     "label": "Argentina",
-    "metaTitle": "Paduvihm Argentiinas — kõige vihmasemad linnad otse",
+    "metaTitle": "Paduvihm Argentinas — kõige vihmasemad linnad otse",
     "metaDesc": "Argentina vihma otseedetabel: kus toovad järgmised kaks tundi kõige rohkem vett, Litoralist ja Pampast kuiva Cuyoni, uueneb iga tund.",
-    "leadCity": "Kõige kõvemini sajab Argentiinas praegu linna {city} kohal — {value} mm kahe tunni jooksul. Sademed kahanevad kirdest edelasse üle kogu riigi: Misiones saab peaaegu kaks meetrit aastas, Mendoza vaevu viiendiku ühest. {count} linna, järjestus uueneb iga tund.",
-    "leadEmpty": "Pampa annab vihma pigem hulgana kui sagedusena: suvine äikeserida võib jätta sada millimeetrit ühte linna ja mööduda järgmisest kuiva jalaga. Kui nowcast saabub, järjestab edetabel Buenos Airese, Rosario, Córdoba, Posadase ja teised millimeetrite järgi."
+    "leadCity": "Kõige kõvemini sajab Argentinas praegu linna {city} kohal — {value} mm kahe tunni jooksul. Sademed kahanevad kirdest edelasse üle kogu riigi: Misiones saab peaaegu kaks meetrit aastas, Mendoza vaevu viiendiku ühest. {count} linna, järjestus uueneb iga tund.",
+    "leadEmpty": "Pampa annab vihma pigem hulgana kui sagedusena: suvine äikeserida võib jätta sada millimeetrit ühte linna ja mööduda järgmisest kuiva jalaga. Kui lähiprognoos saabub, järjestab edetabel Buenos Airese, Rosario, Córdoba, Posadase ja teised millimeetrite järgi."
   },
   "heavy-rain-bangladesh": {
     "title": "Paduvihm Bangladeshis — sademete edetabel otse",
@@ -1488,7 +1488,7 @@
     "leadEmpty": "Kus sajab Kamerunis sel tunnil kõige kõvemini? Niipea kui lähiprognoosil on numbrid, järjestab see leht Douala, Kribi, Bamenda, Yaoundé ja Ngaoundéré järgmisena oodatavate millimeetrite järgi."
   },
   "heavy-rain-china": {
-    "title": "Paduvihm Hiinas — otsepingerida",
+    "title": "Paduvihm Hiinas — edetabel otse",
     "label": "Hiina",
     "metaTitle": "Paduvihm Hiinas — kõige märjemad linnad otse",
     "metaDesc": "Sademete otsepingerida Hiina kohta: kus toovad lähimad kaks tundi kõige rohkem vihma, Jangtse vesikonnast meiyu-frondi all lõunarannikuni, uueneb iga tund.",
@@ -1512,7 +1512,7 @@
     "leadEmpty": "Costa Rica mahutab paarisajasse kilomeetrisse mägesid kaks sademerežiimi ja just seetõttu võivad San José, Alajuela, Heredia, Puntarenas ja Pérez Zeledón siin lõpetada peaaegu igasuguses järjekorras. Tabel algab kohe, kui algavad andmed."
   },
   "heavy-rain-denmark": {
-    "title": "Paduvihm Taanis — otsepingerida",
+    "title": "Paduvihm Taanis — edetabel otse",
     "label": "Taani",
     "metaTitle": "Paduvihm Taanis — kõige märjemad kohad otse",
     "metaDesc": "Sademete otsepingerida Taani kohta: kus toovad lähimad kaks tundi kõige rohkem vihma, Jüütimaa paduvihmast Kopenhaageni kanalisatsioonini, uueneb iga tund.",
@@ -1552,7 +1552,7 @@
     "leadEmpty": "Roatán ja teised Bahía saared püüavad sama Kariibi niiskust nagu mandriosa rannik, Tegucigalpa asub aga kõrgel mäenõos. Esimesed numbrid järjestavad sademete järgi San Pedro Sula, La Ceiba, El Progreso, Choluteca ja pealinna."
   },
   "heavy-rain-iceland": {
-    "title": "Paduvihm Islandil — otsepingerida",
+    "title": "Paduvihm Islandil — edetabel otse",
     "label": "Island",
     "metaTitle": "Paduvihm Islandil — kõige märjemad punktid otse",
     "metaDesc": "Sademete otsepingerida Islandi kohta: kus toovad lähimad kaks tundi kõige rohkem vihma, liustikukilpide all olevast lõunarannikust kuivema põhjani, uueneb iga tund.",
@@ -1579,9 +1579,9 @@
     "title": "Paduvihm Jaapanis — jälgija reaalajas",
     "label": "Jaapan",
     "metaTitle": "Paduvihm Jaapanis — kus sajab praegu kõige kõvemini",
-    "metaDesc": "Reaalajas vihmaedetabel Jaapani kohta: kus baiu-front ja taifuunivihmad on praegu kõige tugevamad, Kyūshūst põhja poole, uuendatud iga tunni tagant.",
+    "metaDesc": "Reaalajas vihmaedetabel Jaapani kohta: kus baiu-front ja taifuunivihmad on praegu kõige tugevamad, Kyushust põhja poole, uuendatud iga tunni tagant.",
     "leadCity": "Praegu sajab Jaapanis kõige rohkem linnas {city}, kus lähiprognoosi aknas on {value} mm. Kui baiu vihmafront ja mööduvad taifuunid saarestikku leotavad, loetleb see reaalajas edetabel riigi {count} vihmarikkaimat linna, mida uuendatakse iga tunni tagant.",
-    "leadEmpty": "Kus sajab Jaapanis praegu kõige kõvemini — Kyūshūl või Vaikse ookeani rannikul? Kui andmed saabuvad, järjestab see reaalajas edetabel sademete järgi Tōkyō, Ōsaka, Fukuoka, Kagoshima ja teised linnad."
+    "leadEmpty": "Kus sajab Jaapanis praegu kõige kõvemini — Kyushul või Vaikse ookeani rannikul? Kui andmed saabuvad, järjestab see reaalajas edetabel sademete järgi Tokyo, Osaka, Fukuoka, Kagoshima ja teised linnad."
   },
   "heavy-rain-kenya": {
     "title": "Paduvihm Keenias — sademete edetabel otse",
@@ -1592,7 +1592,7 @@
     "leadEmpty": "Millises Keenia linnas valab praegu kõige rängemalt — läänes järve ääres või Aberdare'i mäestiku all olevatel nõlvadel? Kui lähiprognoos saabub, reastab see edetabel sademete järgi Nairobi, Kisumu, Eldoret, Nakuru ja Mombasa."
   },
   "heavy-rain-malaysia": {
-    "title": "Paduvihm Malaisias — sademete edetabel reaalajas",
+    "title": "Paduvihm Malaisias — sademete edetabel otse",
     "label": "Malaisia",
     "metaTitle": "Paduvihm Malaisias — vihmarikkaimad linnad praegu",
     "metaDesc": "Malaisia reaalajas sademete edetabel neile, kes jälgivad idaranniku tengkujuh-valinguid või Sarawaki pärastlõunaseid äikesi, ümber reastatud iga tunni tagant.",
@@ -1600,12 +1600,12 @@
     "leadEmpty": "Kummal pool riiki sajab praegu — tengkujuh'ist läbimärjal idarannikul või Lõuna-Hiina mere teisel kaldal? Niipea kui näidud laekuvad, järjestab see edetabel sademete järgi Kuantani, Kota Bharu, Kuchingi, Sandakani ja teised linnad."
   },
   "heavy-rain-mexico": {
-    "title": "Paduvihm Mehhikos — Otseedetabel",
+    "title": "Paduvihm Mehhikos — edetabel otse",
     "label": "Mehhiko",
     "metaTitle": "Paduvihm Mehhikos — kõige vihmasemad linnad otse",
     "metaDesc": "Mehhiko vihma otseedetabel: kus toovad järgmised kaks tundi kõige rohkem vett, Mehhiko lahe rannikult Vaikse ookeani nõlvadeni suvise mussooni all, uueneb iga tund.",
     "leadCity": "Kõige kõvemini sajab Mehhikos praegu linna {city} kohal — {value} mm kahe tunni jooksul. Peaaegu kogu riigi vihm tuleb juuni ja oktoobri vahel ja väljaspool seda peaaegu mitte midagi — vihmaperiood on nii kokku surutud, et üksainus äike võib ühe pärastlõunaga anda kuu summa. {count} linna, järjestus uueneb iga tund.",
-    "leadEmpty": "Sierra Madre lõikab riigi vihma pooleks: lahepoolne külg püüab idast tuleva niiskuse, Vaikse ookeani nõlv ootab mussooni ja selle taga tulevaid troopilisi süsteeme. Kui nowcast saabub, järjestab edetabel México, Veracruzi, Villahermosa, Acapulco ja teised millimeetrite järgi."
+    "leadEmpty": "Sierra Madre lõikab riigi vihma pooleks: lahepoolne külg püüab idast tuleva niiskuse, Vaikse ookeani nõlv ootab mussooni ja selle taga tulevaid troopilisi süsteeme. Kui lähiprognoos saabub, järjestab edetabel Mexico, Veracruzi, Villahermosa, Acapulco ja teised millimeetrite järgi."
   },
   "heavy-rain-mozambique": {
     "title": "Vihm Mosambiigis — lähiprognoos otse",
@@ -1624,7 +1624,7 @@
     "leadEmpty": "Nigeeria kõige tugevam vihm võib järgmise paari tunni jooksul sadada kus tahes rannikujõgede harudest kuni Mambilla kõrgustikuni. Kui lähiprognoos uueneb, loetleb see edetabel oodatava sademehulga järgi Port Harcourt, Warri, Calabar ja Uyo."
   },
   "heavy-rain-norway": {
-    "title": "Paduvihm Norras — otsepingerida",
+    "title": "Paduvihm Norras — edetabel otse",
     "label": "Norra",
     "metaTitle": "Paduvihm Norras — kõige märjemad kohad otse",
     "metaDesc": "Sademete otsepingerida Norra kohta: kus toovad lähimad kaks tundi kõige rohkem vihma, kui Atlandi niiskus surutakse läänenõlvadest üles, uueneb iga tund.",
@@ -1632,12 +1632,12 @@
     "leadEmpty": "Bergen saab aastas umbes 2250 mm ja pidas kord vastu 85 päeva järjest ilma ühegi kuivata — läänenõlvad väänavad kuivaks iga Atlandi frondi, mis nendeni jõuab. Niipea kui lühiajaline prognoos saabub, järjestab pingerida Bergeni, Ålesundi, Florø, Stavangeri ja ülejäänud millimeetrite järgi."
   },
   "heavy-rain-pakistan": {
-    "title": "Paduvihm Pakistanis — Otseedetabel",
+    "title": "Paduvihm Pakistanis — edetabel otse",
     "label": "Pakistan",
     "metaTitle": "Paduvihm Pakistanis — kõige vihmasemad linnad otse",
     "metaDesc": "Pakistani vihma otseedetabel: kus toovad järgmised kaks tundi kõige rohkem vett, Pandžabi tasandikult Sindhi deltasse suvise mussooni all, uueneb iga tund.",
     "leadCity": "Kõige kõvemini sajab Pakistanis praegu linna {city} kohal — {value} mm kahe tunni jooksul. Mussoon jõuab siia juulis ja lahkub septembris, ning see, mis nende nädalate jooksul sajab, otsustab aasta: 2022. aastal pani see kolmandiku riigist vee alla. {count} linna, järjestus uueneb iga tund.",
-    "leadEmpty": "Vihm on Pakistanis nädalate, mitte kuude küsimus: mussoon tuleb kagust, murdub Himaalaja jalamil ja jätab Belutšistani peaaegu puutumata. Kui nowcast saabub, järjestab edetabel Karachi, Lahore, Islamabadi, Peshawari ja teised millimeetrite järgi."
+    "leadEmpty": "Vihm on Pakistanis nädalate, mitte kuude küsimus: mussoon tuleb kagust, murdub Himaalaja jalamil ja jätab Belutšistani peaaegu puutumata. Kui lähiprognoos saabub, järjestab edetabel Karachi, Lahore, Islamabadi, Peshawari ja teised millimeetrite järgi."
   },
   "heavy-rain-panama": {
     "title": "Paduvihm Panamas — jälgija reaalajas",
@@ -1672,7 +1672,7 @@
     "leadEmpty": "Kas saare vihm sajab kõige kõvemini edelapoolses märgvööndis või idatasandikel? Edetabel täitub esimese lähiprognoosiga: Colombo, Ratnapura, Galle, Kalutara ja Matara, vihmarikkaim linn eespool."
   },
   "heavy-rain-sweden": {
-    "title": "Paduvihm Rootsis — otsepingerida",
+    "title": "Paduvihm Rootsis — edetabel otse",
     "label": "Rootsi",
     "metaTitle": "Paduvihm Rootsis — kõige märjemad kohad otse",
     "metaDesc": "Sademete otsepingerida Rootsi kohta: kus toovad lähimad kaks tundi kõige rohkem vihma, sisemaa paigale jäänud suvisest äikesest lääneranniku Atlandi frontideni, uueneb iga tund.",
@@ -1793,7 +1793,7 @@
   },
   "mugginess-usa": {
     "title": "Lämbus USA-s — niiskuse edetabel otse",
-    "label": "Ameerika Ühendriigid",
+    "label": "USA",
     "metaTitle": "Lämbus USA-s — kus on õhk kõige rõhuvam",
     "metaDesc": "USA reaalajas lämbuse edetabel: kus tundub õhk praegu kõige rõhuvam, kastepunkti järgi, Mehhiko lahe rannikult kaugemale, uuendatud iga tund.",
     "leadCity": "Praegu on USA lämbeim paik {city}, kus kastepunkt on {value} °C. Mehhiko lahe rannikust niiske Kesk-Lääneni loetleb see reaalajas edetabel {count} linna, kus õhk on kõige rõhuvam, uuendatuna iga tunni tagant.",
@@ -1853,7 +1853,7 @@
     "metaTitle": "Õietolm Jaapanis — kus on näit praegu kõrgeim",
     "metaDesc": "Jaapani reaalajas õietolmuedetabel: kus on heinapalaviku koormus praegu kõige suurem, kui seedri ja küpressi õietolm haripunkti jõuab, uuendatud iga tund.",
     "leadCity": "Praegu on Jaapani suurim õietolmukoormus linnas {city}, kus näit ulatub {value} õietolmutera/m³. Kui sugi (jaapani krüptomeeria) ja hinoki (küpressi) õietolm üle riigi levib, koondab see reaalajas edetabel {count} linna, kus õietolmu on kõige rohkem, uuendatuna iga tunni tagant.",
-    "leadEmpty": "Kus on Jaapanis praegu õietolmu kõige rohkem — Kantōs või läänes? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Tokyo, Osaka, Nagoya, Fukuoka ja teised õietolmu hulga järgi."
+    "leadEmpty": "Kus on Jaapanis praegu õietolmu kõige rohkem — Kantos või läänes? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Tokyo, Osaka, Nagoya, Fukuoka ja teised õietolmu hulga järgi."
   },
   "pollen-norway": {
     "title": "Õietolm Norras — kontsentratsiooni edetabel otse",
@@ -1889,7 +1889,7 @@
   },
   "pollen-usa": {
     "title": "Õietolm USA-s — allergiaedetabel otse",
-    "label": "Ameerika Ühendriigid",
+    "label": "USA",
     "metaTitle": "Õietolm USA-s — kus on näit praegu kõrgeim",
     "metaDesc": "USA reaalajas õietolmuedetabel: kus on allergiakoormus praegu kõige suurem, lõunast Kesk-Läände, uuendatud iga tund.",
     "leadCity": "Praegu on USA suurim õietolmukoormus linnas {city}, kus näit ulatub {value} õietolmutera/m³. Kui puude, kõrreliste ja ambroosia õietolm lõunast Kesk-Lääneni haripunkti jõuab, koondab see reaalajas edetabel {count} linna, kus õietolmu on kõige rohkem, uuendatuna iga tunni tagant.",
@@ -1920,7 +1920,7 @@
     "leadEmpty": "Kui soe on Vahemeri täna Küprose ümber — lõunakuurortides või läänepoolsetes lahtedes? Kui esimesed näidud laekuvad, seab see edetabel Limassoli, Larnaca, Ayia Napa, Protarase ja Paphose mereveetemperatuuri järgi ritta."
   },
   "sea-temperature-egypt": {
-    "title": "Merevee temperatuur Egiptuses — otsepingerida",
+    "title": "Merevee temperatuur Egiptuses — edetabel otse",
     "label": "Egiptus",
     "metaTitle": "Merevee temperatuur Egiptuses — kõige soojem suplusvesi otse",
     "metaDesc": "Merevee temperatuuri otsepingerida Egiptuse kohta: kus on vesi praegu kõige soojem, Vahemere ja Punase mere rannikul, uuendatakse iga tund.",
@@ -1960,7 +1960,7 @@
     "leadEmpty": "Kus on Hispaania meri praegu kõige soojem — Vahemeres või Kanaari saarte ümber? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Málaga, Valencia, Palma, Las Palmase ja teised mereveetemperatuuri järgi."
   },
   "sea-temperature-thailand": {
-    "title": "Merevee temperatuur Taimaal — otsepingerida",
+    "title": "Merevee temperatuur Taimaal — edetabel otse",
     "label": "Tai",
     "metaTitle": "Merevee temperatuur Taimaal — kõige soojem suplusvesi otse",
     "metaDesc": "Merevee temperatuuri otsepingerida Tai kohta: kus on vesi praegu kõige soojem, Tai lahe ja Andamani mere rannikul, uuendatakse iga tund.",
@@ -1973,10 +1973,10 @@
     "metaTitle": "Mereveetemperatuur Türgis — soojeim suplusvesi otse",
     "metaDesc": "Türgi reaalajas mereveetemperatuuri edetabel: kus on suplusvesi praegu kõige soojem, Egeuse merest Vahemere rannikuni, uuendatud iga tund.",
     "leadCity": "Praegu on Türgi soojeim suplusvesi kohas {city}, {value}°C. Egeuse mere ja türkiissinise Vahemere ranniku ääres loetleb see reaalajas edetabel {count} rannikupaika, kus meri on kõige soojem, uuendatuna iga tunni tagant.",
-    "leadEmpty": "Kus on Türgi meri praegu kõige soojem — Egeuse või Vahemere rannikul? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Antalya, Izmiri, Bodrumi, Mersini ja teised mereveetemperatuuri järgi."
+    "leadEmpty": "Kus on Türgi meri praegu kõige soojem — Egeuse või Vahemere rannikul? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Antalya, İzmiri, Bodrumi, Mersini ja teised mereveetemperatuuri järgi."
   },
   "snow-austria": {
-    "title": "Värske lumi Austrias — edetabel reaalajas",
+    "title": "Värske lumi Austrias — edetabel otse",
     "label": "Austria",
     "metaTitle": "Värske lumi Austrias — lumerikkaimad paigad reaalajas",
     "metaDesc": "Reaalajas lumeedetabel Austria kohta: kus sajab praegu kõige rohkem värsket lund üle Tirooli ja Alpide, uuendatud iga tunni tagant.",
@@ -1984,7 +1984,7 @@
     "leadEmpty": "Kus sajab Austrias praegu kõige rohkem lund — Arlbergis või Tauernites? Kui andmed saabuvad, järjestab see reaalajas edetabel värske lume järgi Innsbrucki, St. Antoni, Söldeni, Lienzi ja teised paigad."
   },
   "snow-canada": {
-    "title": "Värske lumi Kanadas — edetabel reaalajas",
+    "title": "Värske lumi Kanadas — edetabel otse",
     "label": "Kanada",
     "metaTitle": "Värske lumi Kanadas — lumerikkaimad linnad reaalajas",
     "metaDesc": "Reaalajas lumeedetabel Kanada kohta: kus sajab praegu kõige rohkem värsket lund, Kaljumägedest Québeci lumevööni, uuendatud iga tunni tagant.",
@@ -1992,7 +1992,7 @@
     "leadEmpty": "Kus sajab Kanadas praegu kõige rohkem lund — Kaljumägedes või Québeci lumevöös? Kui andmed saabuvad, järjestab see reaalajas edetabel värske lume järgi Québeci, St. John'si, Sudbury, Whistleri ja teised linnad."
   },
   "snow-denmark": {
-    "title": "Lumi Taanis — otsepingerida",
+    "title": "Lumi Taanis — edetabel otse",
     "label": "Taani",
     "metaTitle": "Lumi Taanis — kõige lumisemad kohad otse",
     "metaDesc": "Lume otsepingerida Taani kohta: kus sajab kõige rohkem värsket lund, Läänemere keskel asuvalt Bornholmilt Jüütimaa lagedatele põldudele, uueneb iga tund.",
@@ -2000,7 +2000,7 @@
     "leadEmpty": "Bornholm asub Läänemerel piisavalt kaugel, et saada idast tuleva lumesaju täies jõus — 2010. aasta alguses lõikasid hanged saare päevadeks ära — Jüütimaa saab aga tavaliselt pehmema atlandi variandi. Summad järjestavad kohad niipea, kui need on olemas."
   },
   "snow-finland": {
-    "title": "Värske lumi Soomes — edetabel reaalajas",
+    "title": "Värske lumi Soomes — edetabel otse",
     "label": "Soome",
     "metaTitle": "Värske lumi Soomes — lumerikkaimad asulad reaalajas",
     "metaDesc": "Reaalajas lumeedetabel Soome kohta: kus sajab praegu kõige rohkem värsket lund, Lapimaalt lõunasse, uuendatud iga tunni tagant.",
@@ -2008,7 +2008,7 @@
     "leadEmpty": "Kus sajab Soomes praegu kõige rohkem lund — Lapimaal või lõunas? Kui andmed saabuvad, järjestab see reaalajas edetabel värske lume järgi Levi, Kuusamo, Rovaniemi, Kajaani ja teised asulad."
   },
   "snow-iceland": {
-    "title": "Lumi Islandil — otsepingerida",
+    "title": "Lumi Islandil — edetabel otse",
     "label": "Island",
     "metaTitle": "Lumi Islandil — kõige lumisemad punktid otse",
     "metaDesc": "Lume otsepingerida Islandi kohta: kus sajab kõige rohkem värsket lund, põhjapoolselt Tröllaskagi poolsaarelt mäekurudeni, uueneb iga tund.",
@@ -2016,15 +2016,15 @@
     "leadEmpty": "Islandil ei ole küsimus harva selles, kui sügav on lumi, vaid selles, millise tee ta sulgeb — Öxnadalsheiði ja põhja kurud lähevad kinni lumesajuga, mida pealinn vaevu märkaks. Summad järjestavad punktid niipea, kui need on olemas."
   },
   "snow-japan": {
-    "title": "Värske lumi Jaapanis — edetabel reaalajas",
+    "title": "Värske lumi Jaapanis — edetabel otse",
     "label": "Jaapan",
     "metaTitle": "Värske lumi Jaapanis — lumerikkaimad linnad reaalajas",
     "metaDesc": "Reaalajas lumeedetabel Jaapani kohta: kus sajab praegu kõige rohkem värsket lund, Hokkaidost Jaapani mere rannikuni, uuendatud iga tunni tagant.",
-    "leadCity": "Praegu sajab Jaapanis kõige rohkem värsket lund kohas {city}, kuhu on eeloleva nädala jooksul oodata {value} cm. Hokkaidō pulberlumest Jaapani mere lumevööni loetleb see reaalajas edetabel riigi {count} lumerikkaimat linna, mida uuendatakse iga tunni tagant.",
+    "leadCity": "Praegu sajab Jaapanis kõige rohkem värsket lund kohas {city}, kuhu on eeloleva nädala jooksul oodata {value} cm. Hokkaido pulberlumest Jaapani mere lumevööni loetleb see reaalajas edetabel riigi {count} lumerikkaimat linna, mida uuendatakse iga tunni tagant.",
     "leadEmpty": "Kus sajab Jaapanis praegu kõige rohkem lund — Hokkaidol või Jaapani mere rannikul? Kui andmed saabuvad, järjestab see reaalajas edetabel värske lume järgi Sapporo, Aomori, Niigata, Nagano ja teised linnad."
   },
   "snow-norway": {
-    "title": "Värske lumi Norras — edetabel reaalajas",
+    "title": "Värske lumi Norras — edetabel otse",
     "label": "Norra",
     "metaTitle": "Värske lumi Norras — lumerikkaimad asulad reaalajas",
     "metaDesc": "Reaalajas lumeedetabel Norra kohta: kus sajab praegu kõige rohkem värsket lund, läänemägedest kaugpõhja, uuendatud iga tunni tagant.",
@@ -2032,7 +2032,7 @@
     "leadEmpty": "Kus sajab Norras praegu kõige rohkem lund — mägedes või põhjas? Kui andmed saabuvad, järjestab see reaalajas edetabel värske lume järgi Tromsø, Lillehammeri, Bodø, Rørose ja teised asulad."
   },
   "snow-poland": {
-    "title": "Värske lumi Poolas — edetabel reaalajas",
+    "title": "Värske lumi Poolas — edetabel otse",
     "label": "Poola",
     "metaTitle": "Lumeprognoos Poolale — kuhu sajab kõige rohkem",
     "metaDesc": "Seitsme päeva värske lume väljavaade Poolale: linnad on järjestatud oodatava uue lume hulga järgi, kõige paksem ees, ja arvud vaadatakse üle iga tunni tagant.",
@@ -2056,7 +2056,7 @@
     "leadEmpty": "Kus sajab Venemaal praegu kõige rohkem lund — Euroopa tasandikul või Siberis? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Moskva, Jekaterinburgi, Novosibirski, Murmanski ja teised värske lume järgi."
   },
   "snow-slovakia": {
-    "title": "Värske lumi Slovakkias — edetabel reaalajas",
+    "title": "Värske lumi Slovakkias — edetabel otse",
     "label": "Slovakkia",
     "metaTitle": "Lumi Slovakkias — kuhu on oodata kõige rohkem",
     "metaDesc": "Kuhu Slovakkias järgmise seitsme päeva jooksul lund sajab: Kõrg-Tatratest ja Oravast Spiši ning Liptovi linnadeni, kogused arvutatakse ümber iga tunni tagant.",
@@ -2072,7 +2072,7 @@
     "leadEmpty": "Lume hulga otsustab siin kõrgus merepinnast: orulinnad võivad jääda puhtaks, samal ajal kui nende kohal olevad mäeharjad kattuvad. Edetabel täitub prognooside saabudes ja seab Jesenice, Kranji, Škofja Loka, Velenje ja Celje oodatava lumesaju järgi ritta."
   },
   "snow-sweden": {
-    "title": "Värske lumi Rootsis — edetabel reaalajas",
+    "title": "Värske lumi Rootsis — edetabel otse",
     "label": "Rootsi",
     "metaTitle": "Värske lumi Rootsis — lumerikkaimad asulad reaalajas",
     "metaDesc": "Reaalajas lumeedetabel Rootsi kohta: kus sajab praegu kõige rohkem värsket lund, Norrlandi tunturitelt lõunasse, uuendatud iga tunni tagant.",
@@ -2080,7 +2080,7 @@
     "leadEmpty": "Kus sajab Rootsis praegu kõige rohkem lund — Norrlandi tunturitel või lõunas? Kui andmed saabuvad, järjestab see reaalajas edetabel värske lume järgi Kiruna, Östersundi, Åre, Umeå ja teised asulad."
   },
   "snow-switzerland": {
-    "title": "Värske lumi Šveitsis — edetabel reaalajas",
+    "title": "Värske lumi Šveitsis — edetabel otse",
     "label": "Šveits",
     "metaTitle": "Värske lumi Šveitsis — lumerikkaimad paigad reaalajas",
     "metaDesc": "Reaalajas lumeedetabel Šveitsi kohta: kus sajab praegu kõige rohkem värsket lund üle Alpide, uuendatud iga tunni tagant.",
@@ -2089,18 +2089,18 @@
   },
   "snow-usa": {
     "title": "Värske lumi USA-s — edetabel otse",
-    "label": "Ameerika Ühendriigid",
+    "label": "USA",
     "metaTitle": "Värske lumi USA-s — lumerohkeimad linnad otse",
     "metaDesc": "USA reaalajas lumeedetabel: kus sajab praegu kõige rohkem värsket lund, Kaljumäestikust Suurte järvede lumevööndini, uuendatud iga tund.",
     "leadCity": "Praegu on USA-s kõige rohkem värsket lund kohas {city}, kus lähinädalal oodatakse {value} cm. Colorado Kaljumäestikust Suurte järvede lumevööndini loetleb see reaalajas edetabel riigi {count} lumerohkeimat linna, uuendatuna iga tunni tagant.",
     "leadEmpty": "Kus sajab USA-s praegu kõige rohkem lund — Kaljumäestikus või Suurte järvede lumevööndis? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Denveri, Buffalo, Syracuse'i, Salt Lake City ja teised värske lume järgi."
   },
   "storm-argentina": {
-    "title": "Tormituul Argentiinas — Tuule Otseedetabel",
+    "title": "Tormid Argentinas — tuule otseedetabel",
     "label": "Argentina",
-    "metaTitle": "Tormituul Argentiinas — kõige tuulisemad linnad otse",
+    "metaTitle": "Tormituul Argentinas — kõige tuulisemad linnad otse",
     "metaDesc": "Argentina tuule otseedetabel: millised linnad saavad kõige kõvema tuule, Patagoonia steppidest Pampa äikesevööndisse, uueneb iga tund.",
-    "leadCity": "Kõige kõvemini puhub Argentiinas praegu linnas {city}, {value} km/h. Riigis on kahesugust tuult: Patagoonias on kõva tuul peaaegu põhiseisund, samas kui Pampa saab oma raevu lühikeste puhangutena — mõnest kõrgeimast äikesepilvest, mida kusagil maailmas on mõõdetud. {count} linna tuule kiiruse järgi.",
+    "leadCity": "Kõige kõvemini puhub Argentinas praegu linnas {city}, {value} km/h. Riigis on kahesugust tuult: Patagoonias on kõva tuul peaaegu põhiseisund, samas kui Pampa saab oma raevu lühikeste puhangutena — mõnest kõrgeimast äikesepilvest, mida kusagil maailmas on mõõdetud. {count} linna tuule kiiruse järgi.",
     "leadEmpty": "Pampero tuleb külmafrondi taga ja suudab tunniga langetada temperatuuri viisteist kraadi; sudestada surub Río de la Plata Buenos Airese vastu tagasi. Niipea kui mõõtmisi on, järjestab edetabel Argentina linnad tuule kiiruse järgi."
   },
   "storm-australia": {
@@ -2120,7 +2120,7 @@
     "leadEmpty": "See edetabel ootab esimesi tuulemõõtmisi. Kui need kohale jõuavad, võtavad Oostende, Brugge, Gent ja Brüssel tuulekiiruse järgi oma kohad sisse ning avatud Põhjamere rannik on tavaliselt varjulisest sisemaast eespool."
   },
   "storm-brazil": {
-    "title": "Tormituul Brasiilias — Otseedetabel",
+    "title": "Tormid Brasiilias — otseedetabel",
     "label": "Brasiilia",
     "metaTitle": "Tormituul Brasiilias — kõige tuulisemad linnad otse",
     "metaDesc": "Brasiilia tuule otseedetabel: millised linnad saavad kõige kõvema tuule, kui ranniku lähedal sünnivad lõunapoolsed tsüklonid, Rio Grande do Sulist São Paulo rannikuni, uueneb iga tund.",
@@ -2152,7 +2152,7 @@
     "leadEmpty": "Tuulekiirused pole veel kohale jõudnud. Kui need saabuvad, järjestatakse Praha, Plzeň, Ústí nad Labem, Liberec ja Hradec Králové tugevaimast tuulest alates ning mäeharjade linnad on tabelis tavaliselt kõrgel."
   },
   "storm-denmark": {
-    "title": "Torm Taanis — otsepingerida tuule järgi",
+    "title": "Tormid Taanis — otsepingerida tuule järgi",
     "label": "Taani",
     "metaTitle": "Torm Taanis — kõige tuulisemad kohad otse",
     "metaDesc": "Tuule otsepingerida Taani kohta: kus puhub kõige kõvemini, kui madalrõhkkonnad liiguvad üle Põhjamere, Jüütimaa luidetest Sundini, uueneb iga tund.",
@@ -2229,10 +2229,10 @@
     "metaTitle": "Tormid Jaapanis — tuulisimad linnad otse",
     "metaDesc": "Jaapani reaalajas tuuleedetabel: tuulisimad linnad, kui taifuunid ja hooajalised frondid mööda saarestikku liiguvad, uuendatud iga tund.",
     "leadCity": "Praegu on Jaapani tuulisim paik {city}, {value} km/h. Kui taifuunid ja hooajalised frondid mööda saarestikku põhja poole liiguvad, loetleb see reaalajas edetabel riigi {count} tuulisimat linna, uuendatuna iga tunni tagant.",
-    "leadEmpty": "Kui tormine on Jaapan praegu — Okinawal ja Kyūshūl või Vaikse ookeani rannikul? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Naha, Kagoshima, Tokyo, Osaka ja teised tuulekiiruse järgi."
+    "leadEmpty": "Kui tormine on Jaapan praegu — Okinawal ja Kyushul või Vaikse ookeani rannikul? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Naha, Kagoshima, Tokyo, Osaka ja teised tuulekiiruse järgi."
   },
   "storm-mexico": {
-    "title": "Orkaanid ja Tormid Mehhikos — Tuule Otseedetabel",
+    "title": "Orkaanid ja tormid Mehhikos — tuule otseedetabel",
     "label": "Mehhiko",
     "metaTitle": "Orkaanid ja tormid Mehhikos — kõige tuulisemad linnad otse",
     "metaDesc": "Mehhiko tuule otseedetabel: millised linnad saavad kõige kõvema tuule, Vaikse ookeani orkaanirannikult Yucatánini ja laheni, uueneb iga tund.",
@@ -2288,7 +2288,7 @@
     "leadEmpty": "Kui tormine on Hispaania praegu — Galicias või Gibraltari väinas? Kohe kui näidud saabuvad, reastab see reaalajas edetabel A Coruña, Bilbao, Tarifa, Barcelona ja teised tuulekiiruse järgi."
   },
   "storm-sweden": {
-    "title": "Torm Rootsis — otsepingerida tuule järgi",
+    "title": "Tormid Rootsis — otsepingerida tuule järgi",
     "label": "Rootsi",
     "metaTitle": "Torm Rootsis — kõige tuulisemad kohad otse",
     "metaDesc": "Tuule otsepingerida Rootsi kohta: kus puhub kõige kõvemini, kui saabuvad Atlandi madalrõhkkonnad, Skåne rannikult Botnia laheni, uueneb iga tund.",
@@ -2336,7 +2336,7 @@
     "leadEmpty": "Kus on Hispaanias täna kõige päikselisem — Andaluusias või kagurannikul? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Sevilla, Alicante, Murcia, Almería ja teised päikesepaistetundide järgi."
   },
   "tropical-nights-cyprus": {
-    "title": "Troopilised ööd Küprosel — otsepingerida",
+    "title": "Troopilised ööd Küprosel — edetabel otse",
     "label": "Küpros",
     "metaTitle": "Troopilised ööd Küprosel — kus ööd püsivad kõige kuumemad otse",
     "metaDesc": "Troopiliste ööde otsepingerida Küprose kohta: kus püsib öine miinimum praegu kõige kõrgemal, Mesaoria tasandikult Troodose mäestikku, uuendatakse iga tund.",
@@ -2344,7 +2344,7 @@
     "leadEmpty": "Kus on ööd Küprosel praegu kõige soojemad — Mesaoria tasandikul või rannikul? Niipea kui mõõtmised saabuvad, järjestab see otsepingerida Nikosia, Limassoli, Larnaka, Paphose ja teised öise miinimumi järgi."
   },
   "tropical-nights-egypt": {
-    "title": "Troopilised ööd Egiptuses — otsepingerida",
+    "title": "Troopilised ööd Egiptuses — edetabel otse",
     "label": "Egiptus",
     "metaTitle": "Troopilised ööd Egiptuses — kus ööd püsivad kõige kuumemad otse",
     "metaDesc": "Troopiliste ööde otsepingerida Egiptuse kohta: kus püsib öine miinimum praegu kõige kõrgemal, Suur-Kairost Punase mere rannikuni, uuendatakse iga tund.",
@@ -2352,7 +2352,7 @@
     "leadEmpty": "Kus on ööd Egiptuses praegu kõige soojemad — Suur-Kairos või Punase mere rannikul? Niipea kui mõõtmised saabuvad, järjestab see otsepingerida Kairo, Aleksandria, Giza, Luxori ja teised öise miinimumi järgi."
   },
   "tropical-nights-france": {
-    "title": "Troopilised ööd Prantsusmaal — otsepingerida",
+    "title": "Troopilised ööd Prantsusmaal — edetabel otse",
     "label": "Prantsusmaa",
     "metaTitle": "Troopilised ööd Prantsusmaal — kus ööd püsivad kõige kuumemad otse",
     "metaDesc": "Troopiliste ööde otsepingerida Prantsusmaa kohta: kus püsib öine miinimum praegu kõige kõrgemal, Vahemere rannikult Pariisi kesklinnani, uuendatakse iga tund.",
@@ -2360,15 +2360,15 @@
     "leadEmpty": "Kus on ööd Prantsusmaal praegu kõige soojemad — Vahemere rannikul või Pariisi kesklinnas? Niipea kui mõõtmised saabuvad, järjestab see otsepingerida Pariisi, Marseille', Lyoni, Nice'i ja teised öise miinimumi järgi."
   },
   "tropical-nights-greece": {
-    "title": "Troopilised ööd Kreekas — otsepingerida",
+    "title": "Troopilised ööd Kreekas — edetabel otse",
     "label": "Kreeka",
     "metaTitle": "Troopilised ööd Kreekas — kus ööd püsivad kõige kuumemad otse",
     "metaDesc": "Troopiliste ööde otsepingerida Kreeka kohta: kus püsib öine miinimum praegu kõige kõrgemal, Ateena nõost Egeuse mere saarteni, uuendatakse iga tund.",
     "leadCity": "Kõige soojem öö Kreekas on praegu linnas {city}, kus miinimum langeb ainult {value} °C-ni. Ateena nõgu piiravad mäed, mis hoiavad päeva kuumust sees veel kaua pärast pimedat, ja ainus, mis selle kindlalt välja tuulutab, on meltemi. Need on {count} kohta kõige kuumemate öödega, uuendatud iga tund.",
-    "leadEmpty": "Kus on ööd Kreekas praegu kõige soojemad — Ateena nõos või Egeuse mere saartel? Niipea kui mõõtmised saabuvad, järjestab see otsepingerida Ateena, Thessaloníki, Irákleio, Pátra ja teised öise miinimumi järgi."
+    "leadEmpty": "Kus on ööd Kreekas praegu kõige soojemad — Ateena nõos või Egeuse mere saartel? Niipea kui mõõtmised saabuvad, järjestab see otsepingerida Ateena, Thessaloniki, Iraklio, Patrase ja teised öise miinimumi järgi."
   },
   "tropical-nights-iraq": {
-    "title": "Troopilised ööd Iraagis — otsepingerida",
+    "title": "Troopilised ööd Iraagis — edetabel otse",
     "label": "Iraak",
     "metaTitle": "Troopilised ööd Iraagis — kus ööd püsivad kõige kuumemad otse",
     "metaDesc": "Troopiliste ööde otsepingerida Iraagi kohta: kus püsib öine miinimum praegu kõige kõrgemal, Shatt al-Arabist põhjapoolsete küngasteni, uuendatakse iga tund.",
@@ -2376,7 +2376,7 @@
     "leadEmpty": "Kus on ööd Iraagis praegu kõige soojemad — lõunas Shatt al-Arabi ääres või Bagdadi ümbruse tasandikel? Niipea kui mõõtmised saabuvad, järjestab see otsepingerida Bagdadi, Basra, Mosuli, Najafi ja teised öise miinimumi järgi."
   },
   "tropical-nights-israel": {
-    "title": "Troopilised ööd Iisraelis — otsepingerida",
+    "title": "Troopilised ööd Iisraelis — edetabel otse",
     "label": "Iisrael",
     "metaTitle": "Troopilised ööd Iisraelis — kus ööd püsivad kõige kuumemad otse",
     "metaDesc": "Troopiliste ööde otsepingerida Iisraeli kohta: kus püsib öine miinimum praegu kõige kõrgemal, Vahemere rannikult Jordani lõhestusorguni, uuendatakse iga tund.",
@@ -2392,15 +2392,15 @@
     "leadEmpty": "Kus on Itaalias praegu ööd kõige soojemad — rannikutel või Po tasandikul? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Rooma, Napoli, Palermo, Milano ja teised öise miinimumi järgi."
   },
   "tropical-nights-japan": {
-    "title": "Troopilised ööd Jaapanis — otsepingerida",
+    "title": "Troopilised ööd Jaapanis — edetabel otse",
     "label": "Jaapan",
     "metaTitle": "Troopilised ööd Jaapanis — kus ööd püsivad kõige kuumemad otse",
-    "metaDesc": "Troopiliste ööde otsepingerida Jaapani kohta: kus püsib öine miinimum praegu kõige kõrgemal, Tōkyō lahest lõunapoolsete saarteni, uuendatakse iga tund.",
+    "metaDesc": "Troopiliste ööde otsepingerida Jaapani kohta: kus püsib öine miinimum praegu kõige kõrgemal, Tokyo lahest lõunapoolsete saarteni, uuendatakse iga tund.",
     "leadCity": "Kõige soojem öö Jaapanis on praegu linnas {city}, kus miinimum langeb ainult {value} °C-ni. Jaapani ilmateenistusel on oma sõna öö kohta, mis ei lange kunagi alla 25 °C — nettaiya — ja neid loetakse igal suvel tervisenäitajana. Need on {count} kohta, mis hoiavad kõige rohkem soojust, uuendatud iga tund.",
-    "leadEmpty": "Kus on ööd Jaapanis praegu kõige soojemad — Kantō tasandikul või lõunapoolsetel saartel? Niipea kui mõõtmised saabuvad, järjestab see otsepingerida Tōkyō, Ōsaka, Nagoya, Fukuoka ja teised öise miinimumi järgi."
+    "leadEmpty": "Kus on ööd Jaapanis praegu kõige soojemad — Kanto tasandikul või lõunapoolsetel saartel? Niipea kui mõõtmised saabuvad, järjestab see otsepingerida Tokyo, Osaka, Nagoya, Fukuoka ja teised öise miinimumi järgi."
   },
   "tropical-nights-portugal": {
-    "title": "Troopilised ööd Portugalis — otsepingerida",
+    "title": "Troopilised ööd Portugalis — edetabel otse",
     "label": "Portugal",
     "metaTitle": "Troopilised ööd Portugalis — kus ööd püsivad kõige kuumemad otse",
     "metaDesc": "Troopiliste ööde otsepingerida Portugali kohta: kus püsib öine miinimum praegu kõige kõrgemal, Alentejo sisemaalt Atlandi rannikuni, uuendatakse iga tund.",
@@ -2408,7 +2408,7 @@
     "leadEmpty": "Kus on ööd Portugalis praegu kõige soojemad — Alentejo sisemaal või Atlandi rannikul? Niipea kui mõõtmised saabuvad, järjestab see otsepingerida Lissaboni, Porto, Braga, Faro ja teised öise miinimumi järgi."
   },
   "tropical-nights-saudi-arabia": {
-    "title": "Troopilised ööd Saudi Araabias — otsepingerida",
+    "title": "Troopilised ööd Saudi Araabias — edetabel otse",
     "label": "Saudi Araabia",
     "metaTitle": "Troopilised ööd Saudi Araabias — kus ööd püsivad kõige kuumemad otse",
     "metaDesc": "Troopiliste ööde otsepingerida Saudi Araabia kohta: kus püsib öine miinimum praegu kõige kõrgemal, Punase mere rannikult Najdi kiltmaale, uuendatakse iga tund.",
@@ -2416,7 +2416,7 @@
     "leadEmpty": "Kus on ööd Saudi Araabias praegu kõige soojemad — Punase mere rannikul või Najdi kiltmaal? Niipea kui mõõtmised saabuvad, järjestab see otsepingerida Rijadi, Jidda, Meka, Dammami ja teised öise miinimumi järgi."
   },
   "tropical-nights-south-korea": {
-    "title": "Troopilised ööd Lõuna-Koreas — otsepingerida",
+    "title": "Troopilised ööd Lõuna-Koreas — edetabel otse",
     "label": "Lõuna-Korea",
     "metaTitle": "Troopilised ööd Lõuna-Koreas — kus ööd püsivad kõige kuumemad otse",
     "metaDesc": "Troopiliste ööde otsepingerida Lõuna-Korea kohta: kus püsib öine miinimum praegu kõige kõrgemal, Souli tihedalt hoonestatud südamest lõunarannikuni, uuendatakse iga tund.",
@@ -2432,15 +2432,15 @@
     "leadEmpty": "Kus on Hispaanias praegu ööd kõige soojemad — Vahemere rannikul või Andaluusias? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Barcelona, Valencia, Málaga, Palma ja teised öise miinimumi järgi."
   },
   "tropical-nights-turkey": {
-    "title": "Troopilised ööd Türgis — otsepingerida",
+    "title": "Troopilised ööd Türgis — edetabel otse",
     "label": "Türgi",
     "metaTitle": "Troopilised ööd Türgis — kus ööd püsivad kõige kuumemad otse",
     "metaDesc": "Troopiliste ööde otsepingerida Türgi kohta: kus püsib öine miinimum praegu kõige kõrgemal, Egeuse ja Vahemere rannikult Anatoolia kiltmaani, uuendatakse iga tund.",
     "leadCity": "Kõige soojem öö Türgis on praegu linnas {city}, kus miinimum langeb ainult {value} °C-ni. Selle pingerea otsustab kõrgus rohkem kui laiuskraad: Egeuse ja Vahemere rannik hoiab oma soojust, samas kui Anatoolia kiltmaa asub piisavalt kõrgel, et see pärast pimedat täies mahus tagasi anda. Need on {count} kõige soojemat kohta, uuendatud iga tund.",
-    "leadEmpty": "Kus on ööd Türgis praegu kõige soojemad — Vahemere rannikul või Anatoolia kiltmaal? Niipea kui mõõtmised saabuvad, järjestab see otsepingerida Istanbuli, Izmiri, Antalya, Adana ja teised öise miinimumi järgi."
+    "leadEmpty": "Kus on ööd Türgis praegu kõige soojemad — Vahemere rannikul või Anatoolia kiltmaal? Niipea kui mõõtmised saabuvad, järjestab see otsepingerida Istanbuli, İzmiri, Antalya, Adana ja teised öise miinimumi järgi."
   },
   "tropical-nights-uae": {
-    "title": "Troopilised ööd Araabia Ühendemiraatides — otsepingerida",
+    "title": "Troopilised ööd Araabia Ühendemiraatides — edetabel otse",
     "label": "Araabia Ühendemiraadid",
     "metaTitle": "Troopilised ööd Emiraatides — kus ööd püsivad kõige kuumemad otse",
     "metaDesc": "Troopiliste ööde otsepingerida Araabia Ühendemiraatide kohta: kus püsib öine miinimum praegu kõige kõrgemal, Lahe rannikult kõrbesse sisemaal, uuendatakse iga tund.",
@@ -2497,7 +2497,7 @@
   },
   "uv-index-south-africa": {
     "title": "UV-indeks Lõuna-Aafrika Vabariigis — edetabel otse",
-    "label": "Lõuna-Aafrika Vabariik",
+    "label": "Lõuna-Aafrika",
     "metaTitle": "UV-indeks Lõuna-Aafrika Vabariigis — kus on päike kõige tugevam otse",
     "metaDesc": "Lõuna-Aafrika Vabariigi reaalajas UV-edetabel: kus on päike praegu kõige tugevam, Highveldist Northern Cape'ini, uuendatud iga tund.",
     "leadCity": "Praegu on Lõuna-Aafrika Vabariigi tugevaim UV linnas {city}, UV {value}. Kõrgel Highveldil ja Northern Cape'i päikese all loetleb see reaalajas edetabel {count} paika, kus UV on kõige tugevam, uuendatuna iga tunni tagant.",
@@ -2520,7 +2520,7 @@
     "leadEmpty": "Kus tundub Soomes praegu kõige külmem — Lapimaal või sisemaal? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Sodankylä, Kuusamo, Rovaniemi, Kajaani ja teised tuulekülma järgi."
   },
   "wind-chill-iceland": {
-    "title": "Tuulekülm Islandil — otsepingerida",
+    "title": "Tuulekülm Islandil — edetabel otse",
     "label": "Island",
     "metaTitle": "Tuulekülm Islandil — kõige külmemad tajutavad väärtused otse",
     "metaDesc": "Tuulekülma otsepingerida Islandi kohta: kus on kõige külmem, kui tuul kaasa arvata — number, mis tähendab siin rohkem kui kraadiklaas, uueneb iga tund.",
@@ -2528,7 +2528,7 @@
     "leadEmpty": "Islandi prognoosid algavad tuulest põhjusega: kraadiklaas ei lange harva väga madalale ja kahju teeb peaaegu alati tuul. See pingerida liidab mõlemad kokku niipea, kui mõlemad mõõtmised saabuvad."
   },
   "wind-chill-kazakhstan": {
-    "title": "Tuulekülm Kasahstanis — otsepingerida",
+    "title": "Tuulekülm Kasahstanis — edetabel otse",
     "label": "Kasahstan",
     "metaTitle": "Tuulekülm Kasahstanis — kus tundub kõige külmem otse",
     "metaDesc": "Tuulekülma otsepingerida Kasahstani kohta: kus õhk hammustab praegu kõige valusamalt katmata nahka, põhjapoolsest stepist lõunasse, uuendatakse iga tund.",
@@ -2536,7 +2536,7 @@
     "leadEmpty": "Kasahstani külm on pigem tuule kui temperatuuri küsimus: stepp ei paku varju ja tavaline −20 °C öö Astanas võtab nahalt soojust nagu −35 °C tuulevaikuses. Niipea kui mõõtmised saabuvad, järjestab pingerida Almatõ, Astana, Šõmkenti, Karaganda ja teised tajutava temperatuuri järgi."
   },
   "wind-chill-mongolia": {
-    "title": "Tuulekülm Mongoolias — otsepingerida",
+    "title": "Tuulekülm Mongoolias — edetabel otse",
     "label": "Mongoolia",
     "metaTitle": "Tuulekülm Mongoolias — kus tundub kõige külmem otse",
     "metaDesc": "Tuulekülma otsepingerida Mongoolia kohta: kus õhk hammustab praegu kõige valusamalt katmata nahka, Ulaanbaatarist steppi, uuendatakse iga tund.",
@@ -2544,7 +2544,7 @@
     "leadEmpty": "Ulaanbaatar on maailma külmim pealinn, kuid talved on seal enamasti tuulevaiksed: kõrgrõhkkond seisab nädalaid Mongoolia kohal ja õhk lakkab liikumast. Just see teeb tuulised päevad ohtlikuks, mitte üksnes külmaks. Niipea kui mõõtmised saabuvad, järjestab pingerida Ulaanbaatari, Erdeneti, Darhani, Tšoibalsani ja teised tajutava temperatuuri järgi."
   },
   "wind-chill-norway": {
-    "title": "Tuulekülm Norras — otsepingerida",
+    "title": "Tuulekülm Norras — edetabel otse",
     "label": "Norra",
     "metaTitle": "Tuulekülm Norras — kõige külmemad tajutavad väärtused otse",
     "metaDesc": "Tuulekülma otsepingerida Norra kohta: kus on kõige külmem, kui tuul kaasa arvata, Finnmarki rannikult kõrgustikeni, uueneb iga tund.",
@@ -2560,7 +2560,7 @@
     "leadEmpty": "Kus tundub Venemaal praegu kõige külmem — Siberis või Uuralites? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Jakutski, Novosibirski, Omski, Tšeljabinski ja teised tuulekülma järgi."
   },
   "wind-chill-sweden": {
-    "title": "Tuulekülm Rootsis — otsepingerida",
+    "title": "Tuulekülm Rootsis — edetabel otse",
     "label": "Rootsi",
     "metaTitle": "Tuulekülm Rootsis — kõige külmemad tajutavad väärtused otse",
     "metaDesc": "Tuulekülma otsepingerida Rootsi kohta: kus on kõige külmem, kui tuul kaasa arvata, Norrlandi sisemaalt Botnia lahe avatud rannikuni, uueneb iga tund.",
@@ -2568,11 +2568,11 @@
     "leadEmpty": "Rootsi talvel on kaks täiesti erinevat nägu: sisemaa kuiv, tuulevaikne ja väga sügav külm ning Botnia lahelt tulev tuul, mille tõttu pehmem näit tundub palju hullem. See pingerida mõõdab teist, niipea kui tuul ja temperatuur koos saabuvad."
   },
   "wind-chill-ukraine": {
-    "title": "Tuulekülm Ukrainas — otsepingerida",
+    "title": "Tuulekülm Ukrainas — edetabel otse",
     "label": "Ukraina",
     "metaTitle": "Tuulekülm Ukrainas — kus tundub kõige külmem otse",
     "metaDesc": "Tuulekülma otsepingerida Ukraina kohta: kus õhk hammustab praegu kõige valusamalt katmata nahka, idapoolsest stepist Musta mere rannikuni, uuendatakse iga tund.",
-    "leadCity": "Kõige lõikavam õhk Ukrainas on praegu linnas {city} — tundub nagu {value} °C. Kõva külm saabub siia kirdest ja idapoolsel stepil pole midagi, millega seda murda — samal ajal kui Musta mere rannik, termomeetril vaid mõne kraadi võrra pehmem, võib selles nimekirjas kõrgel seista, sest tuul teeb seal vähem tööd. {count} linna, uuendatud iga tund.",
+    "leadCity": "Kõige lõikavam õhk Ukrainas on praegu linnas {city} — tundub nagu {value} °C. Kõva külm saabub siia kirdest ja idapoolsel stepil pole midagi, millega seda murda — samal ajal kui Musta mere rannik, termomeetril vaid mõne kraadi võrra pehmem, võib selles nimekirjas märksa allpool seista, sest tuul teeb seal vähem tööd. {count} linna, uuendatud iga tund.",
     "leadEmpty": "Sama talveöö on Harkivis teine öö kui Odessas: külm saabub kirdest üle avatud stepi ja kui palju sellest nahani jõuab, otsustab tuul, mitte näit. Niipea kui mõõtmised saabuvad, järjestab pingerida Kiievi, Harkivi, Odessa, Lvivi ja teised tajutava temperatuuri järgi."
   }
 }

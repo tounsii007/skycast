@@ -160,7 +160,7 @@
     "leadEmpty": "Kur dabar JAV oras prasčiausias — Kalifornijos smogas ar miškų gaisrų dūmai šalies gilumoje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal JAV AQI surikiuos Los Andželą, Fresną, Finiksą, Niujorką ir kitus."
   },
   "cold-snap-argentina": {
-    "title": "Šalčio banga Argentinoje — tiesioginė lentelė",
+    "title": "Šalčio banga Argentinoje — tiesioginis reitingas",
     "label": "Argentina",
     "metaTitle": "Šalčio banga Argentinoje — šalčiausios vietos tiesiogiai",
     "metaDesc": "Argentinos šalčio lentelė tiesiogiai: šalčiausios vietos dabar, nuo Ugnies Žemės ir Patagonijos stepės iki Andų altiplano, atnaujinama kas valandą.",
@@ -192,7 +192,7 @@
     "leadEmpty": "Kur dabar Kanadoje šalčiausia — prerijose ar tolimojoje šiaurėje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Vinipegą, Edmontoną, Redžiną, Jelounaifą ir kitus."
   },
   "cold-snap-china": {
-    "title": "Šalčio banga Kinijoje — tiesioginė rikiuotė",
+    "title": "Šalčio banga Kinijoje — tiesioginis reitingas",
     "label": "Kinija",
     "metaTitle": "Šalčio banga Kinijoje — šalčiausi miestai tiesiogiai",
     "metaDesc": "Tiesioginė šalčio rikiuotė Kinijai: kur oras šalčiausias, kai Sibiro oras spaudžia į pietus, nuo Heilundziango iki Jangdzės, atnaujinama kas valandą.",
@@ -200,7 +200,7 @@
     "leadEmpty": "Kinijos šildymo linija eina Činlino kalnais ir Huaihės upe: į šiaurę nuo jos pastatuose yra centrinis šildymas, į pietus — ne, ir todėl ta pati šalčio banga abipus išgyvenama taip skirtingai. Rikiuotė įtrauks Harbiną, Šenjangą, Pekiną, Šanchajų ir kitus, kai tik ateis matavimai."
   },
   "cold-snap-denmark": {
-    "title": "Šalčio banga Danijoje — tiesioginė rikiuotė",
+    "title": "Šalčio banga Danijoje — tiesioginis reitingas",
     "label": "Danija",
     "metaTitle": "Šalčio banga Danijoje — šalčiausios vietovės tiesiogiai",
     "metaDesc": "Tiesioginė šalčio rikiuotė Danijai: kur oras šalčiausias, kai rytų srautas eina per Baltijos jūrą, nuo Jutlandijos vidaus iki salų, atnaujinama kas valandą.",
@@ -224,7 +224,7 @@
     "leadEmpty": "Kur dabar Suomijoje šalčiausia — Laplandijoje ar šalies viduryje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Sodankiulę, Kūsamą, Rovaniemį, Helsinkį ir kitus."
   },
   "cold-snap-iceland": {
-    "title": "Šalčio banga Islandijoje — tiesioginė rikiuotė",
+    "title": "Šalčio banga Islandijoje — tiesioginis reitingas",
     "label": "Islandija",
     "metaTitle": "Šalčio banga Islandijoje — šalčiausi taškai tiesiogiai",
     "metaDesc": "Tiesioginė šalčio rikiuotė Islandijai: kur oras šalčiausias dabar, nuo negyvenamos gilumos iki pakrantės, kurią jūros srovė laiko švelnią, atnaujinama kas valandą.",
@@ -232,7 +232,7 @@
     "leadEmpty": "Reikjaviko sausio vidurkis švelnesnis nei Varšuvos, o Varšuva guli dvylika platumos laipsnių piečiau — tai vandenyno darbas. Toliau nuo pakrantės skaičiavimas atrodo visai kitaip, ir rikiuotė parodys kiek, kai tik ateis matavimai."
   },
   "cold-snap-iran": {
-    "title": "Šalčio banga Irane — tiesioginė lentelė",
+    "title": "Šalčio banga Irane — tiesioginis reitingas",
     "label": "Iranas",
     "metaTitle": "Šalčio banga Irane — šalčiausios vietos tiesiogiai",
     "metaDesc": "Irano šalčio lentelė tiesiogiai: šalčiausios vietos dabar, nuo Ardabilio aukštumų ir Zagroso iki šiaurės rytų plynaukštės, atnaujinama kas valandą.",
@@ -288,7 +288,7 @@
     "leadEmpty": "Kur dabar Norvegijoje šalčiausia — Finmarko plynaukštėje ar vidaus slėniuose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Karasjoką, Rerosą, Lilehamerį, Oslą ir kitus."
   },
   "cold-snap-pakistan": {
-    "title": "Šalčio banga Pakistane — tiesioginė lentelė",
+    "title": "Šalčio banga Pakistane — tiesioginis reitingas",
     "label": "Pakistanas",
     "metaTitle": "Šalčio banga Pakistane — šalčiausios vietos tiesiogiai",
     "metaDesc": "Pakistano šalčio lentelė tiesiogiai: šalčiausios vietos dabar, nuo Karakorumo slėnių ir Kvetos plynaukštės iki žiemos rūko Pandžabe, atnaujinama kas valandą.",
@@ -336,15 +336,15 @@
     "leadEmpty": "Kur dabar JAV šalčiausia — Aukštutiniame Vidurio Vakaruose ar Uoliniuose kalnuose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Mineapolį, Fargą, Bismarką, Interneišonal Folsą ir kitus."
   },
   "dry-spell-australia": {
-    "title": "Sausros ruožas Australijoje — tiesioginis reitingas",
+    "title": "Sausra Australijoje — tiesioginis reitingas",
     "label": "Australija",
-    "metaTitle": "Sausros ruožas Australijoje — ilgiausiai be lietaus tiesiogiai",
+    "metaTitle": "Sausra Australijoje — ilgiausiai be lietaus tiesiogiai",
     "metaDesc": "Tiesioginis sausros reitingas Australijai: kur ilgiausiai neteko lietaus, krašto viduje ir pietuose, atnaujinama kas valandą.",
     "leadCity": "Ilgiausias sausros ruožas Australijoje dabar — {city}, {value} d. nuo paskutinio lietaus. Išdžiūvusiame krašto viduje ir pietuose šis tiesioginis reitingas išvardija {count} vietas, ilgiausiai išbuvusias be lietaus, ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur Australijoje ilgiausiai nelijo — krašto viduje ar pietuose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal dienas be lietaus surikiuos Alis Springsą, Adelaidę, Pertą, Mildūrą ir kitus."
   },
   "dry-spell-brazil": {
-    "title": "Sausra Brazilijoje — tiesioginė lentelė",
+    "title": "Sausra Brazilijoje — tiesioginis reitingas",
     "label": "Brazilija",
     "metaTitle": "Sausra Brazilijoje — ilgiausia serija be lietaus tiesiogiai",
     "metaDesc": "Brazilijos sausros lentelė tiesiogiai: kur ilgiausiai nelijo, nuo šiaurės rytų pusiau sausos sertanos iki pietinių lygumų, atnaujinama kas valandą.",
@@ -352,7 +352,7 @@
     "leadEmpty": "Šiaurės rytų sausra nuo 2012 iki 2018 metų truko šešerius metus ir ištuštino tvenkinius devyniose valstijose. Kai tik ateis matavimai, ši lentelė parodys dabartinę seriją miestas po miesto, skaičiuodama dienas nuo paskutinio milimetro."
   },
   "dry-spell-chile": {
-    "title": "Sausra Čilėje — tiesioginė rikiuotė",
+    "title": "Sausra Čilėje — tiesioginis reitingas",
     "label": "Čilė",
     "metaTitle": "Sausra Čilėje — ilgiausias laikotarpis be lietaus",
     "metaDesc": "Tiesioginė Čilės sausros rikiuotė: kur ilgiausiai nelijo, nuo Atakamos per centrinį slėnį iki lietingų pietų, atnaujinama kas valandą.",
@@ -360,7 +360,7 @@
     "leadEmpty": "Vidurio Čilėje kritulių trūkumas tęsiasi nuo 2010 metų — tai ilgiausia sausra matavimų istorijoje, o tvenkiniai virš Santjago nuo tada nebeprisipildė. Vos gavusi matavimus, rikiuotė stebi vykstantį laikotarpį miestas po miesto ir skaičiuoja dienas nuo paskutinio milimetro."
   },
   "dry-spell-india": {
-    "title": "Sausra Indijoje — tiesioginė rikiuotė",
+    "title": "Sausra Indijoje — tiesioginis reitingas",
     "label": "Indija",
     "metaTitle": "Sausra Indijoje — ilgiausias laikotarpis be lietaus",
     "metaDesc": "Tiesioginė Indijos sausros rikiuotė: kur ilgiausiai nelijo, nuo Taro dykumos ir Dekano lietaus šešėlio iki Gangos lygumos, atnaujinama kas valandą.",
@@ -368,7 +368,7 @@
     "leadEmpty": "2016-ųjų vasarą Marathvados miestui Laturui geriamąjį vandenį vežė traukiniu, kai du silpni musonai iš eilės ištuštino Dekano tvenkinius. Vos gavusi matavimus, rikiuotė stebi vykstantį laikotarpį miestas po miesto ir skaičiuoja dienas nuo paskutinio milimetro."
   },
   "dry-spell-iran": {
-    "title": "Sausra Irane — tiesioginė lentelė",
+    "title": "Sausra Irane — tiesioginis reitingas",
     "label": "Iranas",
     "metaTitle": "Sausra Irane — ilgiausia serija be lietaus tiesiogiai",
     "metaDesc": "Irano sausros lentelė tiesiogiai: kur ilgiausiai nelijo, nuo centrinių dykumų iki Urmijos įdubos, atnaujinama kas valandą.",
@@ -376,7 +376,7 @@
     "leadEmpty": "Urmijos ežeras kadaise buvo didžiausias Artimuosiuose Rytuose ir per du dešimtmečius neteko didžiosios dalies savo ploto. Kai tik ateis matavimai, ši lentelė parodys vykstančią seriją miestas po miesto, skaičiuodama dienas nuo paskutinio milimetro."
   },
   "dry-spell-mexico": {
-    "title": "Sausra Meksikoje — tiesioginė lentelė",
+    "title": "Sausra Meksikoje — tiesioginis reitingas",
     "label": "Meksika",
     "metaTitle": "Sausra Meksikoje — ilgiausia serija be lietaus tiesiogiai",
     "metaDesc": "Meksikos sausros lentelė tiesiogiai: kur ilgiausiai nelijo, nuo Čiuavos dykumos iki centrinės aukštumos, atnaujinama kas valandą.",
@@ -384,7 +384,7 @@
     "leadEmpty": "Du trečdaliai Meksikos yra sausi arba pusiau sausi, o tvenkinius, maitinančius Monterėjų ir Bachijo, pripildo vos kelių mėnesių lietaus sezonas. Kai tik ateis matavimai, ši lentelė skaičiuos dienas nuo paskutinio milimetro kiekviename mieste."
   },
   "dry-spell-morocco": {
-    "title": "Sausra Maroke — tiesioginė rikiuotė",
+    "title": "Sausra Maroke — tiesioginis reitingas",
     "label": "Marokas",
     "metaTitle": "Sausra Maroke — ilgiausias laikotarpis be lietaus",
     "metaDesc": "Tiesioginė Maroko sausros rikiuotė: kur ilgiausiai nelijo, nuo Atlanto lygumų per Atlasą iki priešsacharinių pietų, atnaujinama kas valandą.",
@@ -392,7 +392,7 @@
     "leadEmpty": "Sausų žiemų virtinė nuleido Al Masyrą, antrą pagal dydį šalies tvenkinį, iki kelių procentų tūrio, o kartu su juo krito ir grūdų derlius. Vos gavusi matavimus, rikiuotė stebi vykstantį laikotarpį miestas po miesto ir skaičiuoja dienas nuo paskutinio milimetro."
   },
   "dry-spell-pakistan": {
-    "title": "Sausra Pakistane — tiesioginė lentelė",
+    "title": "Sausra Pakistane — tiesioginis reitingas",
     "label": "Pakistanas",
     "metaTitle": "Sausra Pakistane — ilgiausia serija be lietaus tiesiogiai",
     "metaDesc": "Pakistano sausros lentelė tiesiogiai: kur ilgiausiai nelijo, nuo Taro dykumos iki Beludžistano plynaukštės, atnaujinama kas valandą.",
@@ -400,7 +400,7 @@
     "leadEmpty": "Pakistanas ūkininkauja tirpsmo vandeniu, o ne krituliais: Indas ir jo intakai neša Karakorumo sniegą žemyn į laukus, kurie kitaip būtų dykuma. Ši lentelė skaičiuoja dienas nuo paskutinio milimetro, mieste po miesto."
   },
   "dry-spell-south-africa": {
-    "title": "Sausra Pietų Afrikoje — tiesioginė rikiuotė",
+    "title": "Sausra Pietų Afrikoje — tiesioginis reitingas",
     "label": "Pietų Afrika",
     "metaTitle": "Sausra Pietų Afrikoje — ilgiausias laikotarpis be lietaus",
     "metaDesc": "Tiesioginė Pietų Afrikos sausros rikiuotė: kur ilgiausiai nelijo, nuo žiemos lietų Kapo iki vasaros lietų Haivelde, atnaujinama kas valandą.",
@@ -408,23 +408,23 @@
     "leadEmpty": "Keiptaunas visą 2018-ųjų vasarą skaičiavo dienas iki nulinės dienos — datos, kai turėjo būti užsukti miesto čiaupai, o gyventojai nusiųsti prie vandens dalijimo punktų; iki jos liko apie tris mėnesius. Vos gavusi matavimus, rikiuotė stebi vykstantį laikotarpį miestas po miesto ir skaičiuoja dienas nuo paskutinio milimetro."
   },
   "dry-spell-spain": {
-    "title": "Sausros ruožas Ispanijoje — tiesioginis reitingas",
+    "title": "Sausra Ispanijoje — tiesioginis reitingas",
     "label": "Ispanija",
-    "metaTitle": "Sausros ruožas Ispanijoje — ilgiausiai be lietaus tiesiogiai",
+    "metaTitle": "Sausra Ispanijoje — ilgiausiai be lietaus tiesiogiai",
     "metaDesc": "Tiesioginis sausros reitingas Ispanijai: kur ilgiausiai neteko lietaus, nuo pietryčių iki krašto vidaus, atnaujinama kas valandą.",
     "leadCity": "Ilgiausias sausros ruožas Ispanijoje dabar — {city}, {value} d. nuo paskutinio lietaus. Nuo sauso pietryčių iki krašto vidaus šis tiesioginis reitingas išvardija {count} miestus, ilgiausiai išbuvusius be lietaus, ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur Ispanijoje ilgiausiai nelijo — pietryčiuose ar krašto viduje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal dienas be lietaus surikiuos Almeriją, Mursiją, Alikantę, Madridą ir kitus."
   },
   "dry-spell-usa": {
-    "title": "Sausros ruožas JAV — tiesioginis reitingas",
-    "label": "Jungtinės Valstijos",
-    "metaTitle": "Sausros ruožas JAV — ilgiausiai be lietaus tiesiogiai",
+    "title": "Sausra JAV — tiesioginis reitingas",
+    "label": "JAV",
+    "metaTitle": "Sausra JAV — ilgiausiai be lietaus tiesiogiai",
     "metaDesc": "Tiesioginis sausros reitingas Jungtinėms Valstijoms: kur ilgiausiai neteko lietaus, nuo Pietvakarių tolyn, atnaujinama kas valandą.",
     "leadCity": "Ilgiausias sausros ruožas JAV dabar — {city}, {value} d. nuo paskutinio lietaus. Nuo sauso Pietvakarių iki pietinių Didžiųjų lygumų šis tiesioginis reitingas išvardija {count} miestus, ilgiausiai išbuvusius be lietaus, ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur JAV ilgiausiai nelijo — Pietvakariuose ar Kalifornijoje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal dienas be lietaus surikiuos Finiksą, Las Vegasą, Los Andželą, El Pasą ir kitus."
   },
   "dust-storm-china": {
-    "title": "Smėlio audros Kinijoje — tiesioginė rikiuotė",
+    "title": "Smėlio audros Kinijoje — tiesioginis reitingas",
     "label": "Kinija",
     "metaTitle": "Smėlio audros Kinijoje — kur dulkės tirščiausios, tiesiogiai",
     "metaDesc": "Tiesioginė dykumos dulkių rikiuotė Kinijai: kur oras neša daugiausia smėlio, kai pavasario vėjai kelia Gobį, nuo Vidinės Mongolijos iki Pekino, atnaujinama kas valandą.",
@@ -432,7 +432,7 @@
     "leadEmpty": "Čia rikiuojamas pats smėlis, o ne tarša apskritai — CAMS dykumos dulkių laukas, kad pavasario audra nuo Gobio pasirodytų tokia, kokia yra, o ne ištirptų AQI. Skaičiai ateis kartu su modelio paleidimu."
   },
   "dust-storm-iran": {
-    "title": "Dulkių audros Irane — tiesioginė lentelė",
+    "title": "Dulkių audros Irane — tiesioginis reitingas",
     "label": "Iranas",
     "metaTitle": "Dulkių audros Irane — kur oras tirščiausias tiesiogiai",
     "metaDesc": "Irano dykumos dulkių lentelė tiesiogiai: kur dulkės ore dabar tirščiausios, nuo Chuzestano iki Sistano įdubos, atnaujinama kas valandą.",
@@ -493,7 +493,7 @@
     "metaTitle": "Juntamasis karštis Turkijoje — kur jaučiama karščiausia tiesiogiai",
     "metaDesc": "Tiesioginis juntamosios temperatūros reitingas Turkijai: kur juntamoji temperatūra šiuo metu aukščiausia, nuo pietryčių iki Egėjo ir Viduržemio jūros pakrančių, atnaujinama kas valandą.",
     "leadCity": "Karščiausia Turkijoje dabar jaučiama {city}, kur juntamoji temperatūra siekia {value} °C. Ten, kur karštis ir pajūrio drėgmė susilieja, šis tiesioginis reitingas išvardija {count} vietas, kuriose jaučiama karščiausia, ir atnaujinamas kas valandą.",
-    "leadEmpty": "Kur šiuo metu Turkijoje jaučiama karščiausia — pietryčiuose ar prie Egėjo jūros? Kai pasirodys matavimai, šis tiesioginis reitingas pagal juntamąją temperatūrą surikiuos Stambulą, Adaną, Izmirą, Šanlurfą ir kitus."
+    "leadEmpty": "Kur šiuo metu Turkijoje jaučiama karščiausia — pietryčiuose ar prie Egėjo jūros? Kai pasirodys matavimai, šis tiesioginis reitingas pagal juntamąją temperatūrą surikiuos Stambulą, Adaną, Izmirą, Šanliurfą ir kitus."
   },
   "feels-like-uae": {
     "title": "Juntamasis karštis Jungtiniuose Arabų Emyratuose — tiesioginis reitingas",
@@ -504,7 +504,7 @@
     "leadEmpty": "Kur šiuo metu Emyratuose jaučiama karščiausia — pakrantėje ar krašto viduje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal juntamąją temperatūrą surikiuos Dubajų, Abu Dabį, Šardžą, Al Ainą ir kitus."
   },
   "fire-brazil": {
-    "title": "Gaisrų pavojus Brazilijoje — tiesioginė lentelė",
+    "title": "Gaisrų pavojus Brazilijoje — tiesioginis reitingas",
     "label": "Brazilija",
     "metaTitle": "Gaisrų pavojus Brazilijoje — kur rizika didžiausia tiesiogiai",
     "metaDesc": "Brazilijos gaisrų pavojaus lentelė tiesiogiai: kur karštis, sausra ir vėjas dabar susideda į didžiausią riziką, nuo Seradų iki pietinės Amazonės, atnaujinama kas valandą.",
@@ -553,7 +553,7 @@
   },
   "fire-weather-usa": {
     "title": "Gaisrų pavojus JAV — tiesioginis reitingas",
-    "label": "Jungtinės Valstijos",
+    "label": "JAV",
     "metaTitle": "Gaisrų pavojus JAV — didžiausias miško gaisrų pavojus tiesiogiai",
     "metaDesc": "Tiesioginis gaisrų pavojaus reitingas Jungtinėms Valstijoms: kur miško gaisrų sąlygos šiuo metu pavojingiausios, nuo Kalifornijos iki Vakarų krašto vidaus, atnaujinama kas valandą.",
     "leadCity": "Didžiausias gaisrų pavojus JAV dabar — {city}, kur gaisrų pavojaus balas siekia {value}. Karščiui, vėjui ir sausrai susidėjus Kalifornijoje ir Vakarų krašto viduje, šis tiesioginis reitingas išvardija {count} pavojingiausias vietas ir atnaujinamas kas valandą.",
@@ -616,7 +616,7 @@
     "leadEmpty": "Kur šiandien tirščiau — rūkas upių slėniuose ar haaras rytinėje pakrantėje? Vos pasirodžius matomumo matavimams, šis reitingas išrikiuos Londoną, Mančesterį, Bristolį, Jorką ir Aberdyną — nuo tirščiausio rūko."
   },
   "frost-brazil": {
-    "title": "Šalnos Brazilijoje — tiesioginė rikiuotė",
+    "title": "Šalnos Brazilijoje — tiesioginis reitingas",
     "label": "Brazilija",
     "metaTitle": "Šalnos Brazilijoje — šalčiausios naktys tiesiogiai",
     "metaDesc": "Tiesioginė šalnų rikiuotė Brazilijai: kur šiąnakt minimumas nukrenta žemiausiai, pietinėse valstijose ir kavos juostoje, atnaujinama kas valandą.",
@@ -624,7 +624,7 @@
     "leadEmpty": "Brazilija — atogrąžų šalis su šalnų problema: pietų plynaukštė guli pakankamai aukštai ir pakankamai toli nuo pusiaujo, kad šaltas frontas iš pietų nustumtų kavos juostą žemiau nulio. Vos gavus matavimus, rikiuotė surikiuos Kuritibą, Porto Alegrę, San Paulą, Belo Horizontę ir kitus pagal nakties minimumą."
   },
   "frost-france": {
-    "title": "Šalnos Prancūzijoje — tiesioginė rikiuotė",
+    "title": "Šalnos Prancūzijoje — tiesioginis reitingas",
     "label": "Prancūzija",
     "metaTitle": "Šalnos Prancūzijoje — šalčiausios naktys tiesiogiai",
     "metaDesc": "Tiesioginė šalnų rikiuotė Prancūzijai: kur šiąnakt minimumas nukrenta žemiausiai, nuo rytinių slėnių iki vynuogynų, atnaujinama kas valandą.",
@@ -648,7 +648,7 @@
     "leadEmpty": "Kur šiąnakt Airijoje stipriausia šalna — vidurio lygumose ar vakaruose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal nakties minimumą surikiuos Athlone, Mullingar, Birr, Kilkenny ir kitus."
   },
   "frost-norway": {
-    "title": "Šalnos Norvegijoje — tiesioginė rikiuotė",
+    "title": "Šalnos Norvegijoje — tiesioginis reitingas",
     "label": "Norvegija",
     "metaTitle": "Šalnos Norvegijoje — šalčiausios naktys tiesiogiai",
     "metaDesc": "Tiesioginė šalnų rikiuotė Norvegijai: kur nakties minimumas nusileidžia žemiausiai, nuo vidaus slėnių, kuriuose kaupiasi šaltas oras, iki šiaurės plynaukščių, atnaujinama kas valandą.",
@@ -656,7 +656,7 @@
     "leadEmpty": "Norvegijos šalčio rekordas, −51,4 °C, buvo pasiektas Karasjoke 1886-ųjų Naujųjų metų dieną būtent taip — giedra naktis, bevėjis ir slėnio dugnas, kuriame šaltis galėjo susikaupti. Nakties minimumai bus surikiuoti, kai tik ateis prognozės."
   },
   "frost-spain": {
-    "title": "Šalnos Ispanijoje — tiesioginė rikiuotė",
+    "title": "Šalnos Ispanijoje — tiesioginis reitingas",
     "label": "Ispanija",
     "metaTitle": "Šalnos Ispanijoje — šalčiausios naktys tiesiogiai",
     "metaDesc": "Tiesioginė šalnų rikiuotė Ispanijai: kur šiąnakt minimumas nukrenta žemiausiai, nuo Mesetos iki pakrantės, atnaujinama kas valandą.",
@@ -664,7 +664,7 @@
     "leadEmpty": "Žemyninė Ispanija yra aukšta plynaukštė su pakrantės juosta aplinkui, ir jųdviejų žiemos skiriasi: Teruelis ir Molina de Aragonas fiksuoja žemiausius pusiasalio rodmenis, o Malaga tą pačią naktį stovi dešimčia laipsnių aukščiau. Vos gavus matavimus, rikiuotė surikiuos Madridą, Burgosą, Saragosą, Valjadolidą ir kitus pagal nakties minimumą."
   },
   "frost-turkey": {
-    "title": "Šalnos Turkijoje — tiesioginė rikiuotė",
+    "title": "Šalnos Turkijoje — tiesioginis reitingas",
     "label": "Turkija",
     "metaTitle": "Šalnos Turkijoje — šalčiausios naktys tiesiogiai",
     "metaDesc": "Tiesioginė šalnų rikiuotė Turkijai: kur šiąnakt minimumas nukrenta žemiausiai, nuo rytų Anatolijos iki Egėjo pakrantės, atnaujinama kas valandą.",
@@ -1133,7 +1133,7 @@
     "metaTitle": "Karščio banga Namibijoje — karščiausi miesteliai tiesiogiai",
     "metaDesc": "Tiesioginis karščio reitingas Namibijai: karščiausi miesteliai nuo Namibo dykumos pakrantės iki Kalahario gilumos, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
     "leadCity": "Šiuo metu karščiausia Namibijos vieta — {city}, {value} °C. Tarp Namibo dykumos prie Atlanto ir Kalahario gilumos šis tiesioginis reitingas išvardija {count} karščiausius šalies miestelius ir atnaujinamas kas valandą.",
-    "leadEmpty": "Kur dabar Namibijoje karščiausia — dykumos pakrantėje ar Kalahario gilumoje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Vindhuką, Valvis Bėjų, Ošakatį ir kitus."
+    "leadEmpty": "Kur dabar Namibijoje karščiausia — dykumos pakrantėje ar Kalahario gilumoje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Vindhuką, Volvis Bėjų, Ošakatį ir kitus."
   },
   "heatwave-nigeria": {
     "title": "Karščio banga Nigerijoje — tiesioginės temperatūros",
@@ -1144,7 +1144,7 @@
     "leadEmpty": "Kuriame Nigerijos mieste šią valandą aukščiausia temperatūra — tolimuosiuose šiaurės vakaruose ar upių santakos žemumose? Kai pasirodys pirmieji matavimai, šis reitingas pagal oro temperatūrą surikiuos Sokotą, Birnin Kebį, Jolą ir Lokoją."
   },
   "heatwave-north-macedonia": {
-    "title": "Karščio banga Šiaurės Makedonijoje — tiesioginis reitingas",
+    "title": "Karščio banga Šiaurės Makedonijoje — tiesioginis karščio reitingas",
     "label": "Šiaurės Makedonija",
     "metaTitle": "Karščio banga Šiaurės Makedonijoje — karščiausi miestai",
     "metaDesc": "Kur Šiaurės Makedonijos karštis pasiekia piką — Vardaro koridoriuje ties Graikijos siena ar Strumicos baseine — pateikta kaip tiesioginis temperatūrų sąrašas, atnaujinamas kas valandą.",
@@ -1187,9 +1187,9 @@
     "title": "Karščio banga Filipinuose — tiesioginės temperatūros",
     "label": "Filipinai",
     "metaTitle": "Karščio banga Filipinuose — karščiausi miestai tiesiogiai",
-    "metaDesc": "Tiesioginis karščio reitingas Filipinams: karščiausi miestai Lusone, Visajuose ir Mindanao saloje, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
-    "leadCity": "Karščiausia Filipinuose vieta dabar — {city}, {value} °C. Centrinio Lusono lygumose, Visajuose ir Mindanao saloje šis tiesioginis reitingas išvardija {count} karščiausius šalies miestus ir atnaujinamas kas valandą.",
-    "leadEmpty": "Kur dabar Filipinuose karščiausia — Lusono lygumose ar Mindanao saloje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Manilą, Tugegarają, Sebu, Davao ir kitus."
+    "metaDesc": "Tiesioginis karščio reitingas Filipinams: karščiausi miestai Luzone, Visajuose ir Mindanao saloje, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
+    "leadCity": "Karščiausia Filipinuose vieta dabar — {city}, {value} °C. Centrinio Luzono lygumose, Visajuose ir Mindanao saloje šis tiesioginis reitingas išvardija {count} karščiausius šalies miestus ir atnaujinamas kas valandą.",
+    "leadEmpty": "Kur dabar Filipinuose karščiausia — Luzono lygumose ar Mindanao saloje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Manilą, Tugegarają, Sebu, Davao ir kitus."
   },
   "heatwave-poland": {
     "title": "Karščio banga Lenkijoje — tiesioginės temperatūros",
@@ -1456,12 +1456,12 @@
     "leadEmpty": "Kur dabar Zimbabvėje karščiausia — Zambezės žemumose ar Aukštajame velde? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Hararę, Bulavajų, Mutarę ir kitus."
   },
   "heavy-rain-argentina": {
-    "title": "Smarkus lietus Argentinoje — tiesioginė lentelė",
+    "title": "Smarkus lietus Argentinoje — tiesioginis reitingas",
     "label": "Argentina",
     "metaTitle": "Smarkus lietus Argentinoje — lietingiausi miestai tiesiogiai",
     "metaDesc": "Argentinos lietaus lentelė tiesiogiai: kur artimiausios dvi valandos duos daugiausia vandens, nuo Litoralio ir Pampos iki sauso Kujo, atnaujinama kas valandą.",
     "leadCity": "Smarkiausiai Argentinoje dabar lyja virš miesto {city} — {value} mm per dvi valandas. Krituliai mažėja iš šiaurės rytų į pietvakarius per visą šalį: Misjonesas gauna beveik du metrus per metus, Mendosa vos penktadalį vieno. {count} miestai, perrikiuojami kas valandą.",
-    "leadEmpty": "Pampa duoda lietų kiekiu, o ne dažnumu: vasaros audrų linija gali išlieti šimtą milimetrų ant vieno miestelio ir sausa praeiti pro kitą. Kai ateis nowcast, lentelė surikiuos Buenos Aires, Rosarijų, Kordobą, Posadasą ir kitus pagal milimetrus."
+    "leadEmpty": "Pampa duoda lietų kiekiu, o ne dažnumu: vasaros audrų linija gali išlieti šimtą milimetrų ant vieno miestelio ir sausa praeiti pro kitą. Kai ateis artimiausių valandų prognozė, lentelė surikiuos Buenos Aires, Rosarijų, Kordobą, Posadasą ir kitus pagal milimetrus."
   },
   "heavy-rain-bangladesh": {
     "title": "Smarkus lietus Bangladeše — tiesioginis kritulių reitingas",
@@ -1488,12 +1488,12 @@
     "leadEmpty": "Kur šią valandą Kamerūne lyja smarkiausiai? Vos prognozei pateikus skaičius, šis puslapis pagal laukiamus milimetrus surikiuos Dualą, Kribį, Bamendą, Jaundę ir Ngaunderę."
   },
   "heavy-rain-china": {
-    "title": "Smarkus lietus Kinijoje — tiesioginė rikiuotė",
+    "title": "Smarkus lietus Kinijoje — tiesioginis reitingas",
     "label": "Kinija",
     "metaTitle": "Smarkus lietus Kinijoje — šlapiausi miestai tiesiogiai",
     "metaDesc": "Tiesioginė kritulių rikiuotė Kinijai: kur artimiausios dvi valandos duos daugiausia lietaus, nuo Jangdzės baseino po meiju frontu iki pietinės pakrantės, atnaujinama kas valandą.",
     "leadCity": "Smarkiausiai Kinijoje dabar lyja virš {city}, {value} mm per dvi valandas. Nuo birželio meiju frontas sustoja virš Jangdzės: lietaus juosta, gebanti savaites gulėti virš tų pačių provincijų, todėl blogiausi šalies potvyniai yra vasaros istorija. {count} miestų, perrikiuojamų kas valandą.",
-    "leadEmpty": "Slyvų lietų frontas kas birželį pastato palei Jangdzę ir beveik nejuda, o tolimieji pietūs jau taifūnų sezone. Kai tik ateis trumpalaikė prognozė, rikiuotė surikiuos Šanchajų, Uhaną, Čongčingą, Guangdžou ir kitus pagal milimetrus."
+    "leadEmpty": "Slyvų lietų frontas kas birželį pastato palei Jangdzę ir beveik nejuda, o tolimieji pietūs jau taifūnų sezone. Kai tik ateis artimiausių valandų prognozė, rikiuotė surikiuos Šanchajų, Uhaną, Čongčingą, Guangdžou ir kitus pagal milimetrus."
   },
   "heavy-rain-colombia": {
     "title": "Smarkus lietus Kolumbijoje — tiesioginė prognozė",
@@ -1512,12 +1512,12 @@
     "leadEmpty": "Kosta Rika keliuose šimtuose kalnuotų kilometrų sutalpina du kritulių režimus, todėl San Chosė, Alachuela, Eredija, Puntarenasas ir Peres Seledonas čia gali atsidurti bet kokia eile. Lentelė prasideda kartu su duomenimis."
   },
   "heavy-rain-denmark": {
-    "title": "Smarkus lietus Danijoje — tiesioginė rikiuotė",
+    "title": "Smarkus lietus Danijoje — tiesioginis reitingas",
     "label": "Danija",
     "metaTitle": "Smarkus lietus Danijoje — šlapiausios vietovės tiesiogiai",
     "metaDesc": "Tiesioginė kritulių rikiuotė Danijai: kur artimiausios dvi valandos duos daugiausia lietaus, nuo Jutlandijos liūties iki Kopenhagos kanalizacijos, atnaujinama kas valandą.",
     "leadCity": "{city} dabar gauna stipriausią lietų Danijoje: {value} mm laukiama per dvi valandas. Skybrud čia spėja pridaryti žalos per kelias minutes, nes reljefas lygus — tai, kas nukrenta, turi nueiti į kanalizaciją, o ne nutekėti kur kitur. {count} vietovių pagal kritulius, valanda po valandos.",
-    "leadEmpty": "Danijos bėda su lietumi yra nuvedimas, o ne nuolydis: 2011 m. liepos 2 d. liūtis paliko Kopenhagai apie 150 mm maždaug per dvi valandas. Kai tik ateis trumpalaikė prognozė, rikiuotė surikiuos Orhusą, Odensę, Olborgą, Kopenhagą ir kitas pagal milimetrus."
+    "leadEmpty": "Danijos bėda su lietumi yra nuvedimas, o ne nuolydis: 2011 m. liepos 2 d. liūtis paliko Kopenhagai apie 150 mm maždaug per dvi valandas. Kai tik ateis artimiausių valandų prognozė, rikiuotė surikiuos Orhusą, Odensę, Olborgą, Kopenhagą ir kitas pagal milimetrus."
   },
   "heavy-rain-ecuador": {
     "title": "Smarkus lietus Ekvadore — tiesioginė prognozė",
@@ -1552,12 +1552,12 @@
     "leadEmpty": "Roatanas ir Bahijos salos sugeria tą pačią Karibų drėgmę kaip ir žemyno pakrantė, o Tegusigalpa sėdi aukštai kalnų dubenyje. Pirmieji skaičiai pagal kritulius surikiuos San Pedro Sulą, La Seibą, El Progresą, Čoluteką ir sostinę."
   },
   "heavy-rain-iceland": {
-    "title": "Smarkus lietus Islandijoje — tiesioginė rikiuotė",
+    "title": "Smarkus lietus Islandijoje — tiesioginis reitingas",
     "label": "Islandija",
     "metaTitle": "Smarkus lietus Islandijoje — šlapiausi taškai tiesiogiai",
     "metaDesc": "Tiesioginė kritulių rikiuotė Islandijai: kur artimiausios dvi valandos duos daugiausia lietaus, nuo pietinės pakrantės po ledynais iki sausesnės šiaurės, atnaujinama kas valandą.",
     "leadCity": "Dabar smarkiausiai lyja prie {city} Islandijoje — {value} mm per dvi valandas. Pietinė pakrantė sugauna beveik viską: Atlanto oras eina tiesiai į Mirdalsjokudlį ir Vatnajokudlį ir kildamas praranda vandenį, palikdamas šiaurę lietaus šešėlyje už jų. {count} taškų, atnaujinama kas valandą.",
-    "leadEmpty": "Vikas i Mirdalis gauna gerokai daugiau nei 2000 mm per metus, o Akurėjris, pora šimtų kilometrų šiauriau už ledynų, sugauna dalelę to. Kai tik ateis trumpalaikė prognozė, rikiuotė parodys šiandienos pasiskirstymą."
+    "leadEmpty": "Vikas i Mirdalis gauna gerokai daugiau nei 2000 mm per metus, o Akurėjris, pora šimtų kilometrų šiauriau už ledynų, sugauna dalelę to. Kai tik ateis artimiausių valandų prognozė, rikiuotė parodys šiandienos pasiskirstymą."
   },
   "heavy-rain-india": {
     "title": "Smarkus lietus Indijoje — tiesioginis sekiklis",
@@ -1600,12 +1600,12 @@
     "leadEmpty": "Kuriai šalies pusei šią akimirką tenka lietus — tengkujuh permerktai rytinei pakrantei ar tolimajam Pietų Kinijos jūros krantui? Vos gavus matavimus, šis reitingas pagal kritulius surikiuos Kuantaną, Kota Bharu, Kučingą, Sandakaną ir kitus."
   },
   "heavy-rain-mexico": {
-    "title": "Smarkus lietus Meksikoje — tiesioginė lentelė",
+    "title": "Smarkus lietus Meksikoje — tiesioginis reitingas",
     "label": "Meksika",
     "metaTitle": "Smarkus lietus Meksikoje — lietingiausi miestai tiesiogiai",
     "metaDesc": "Meksikos lietaus lentelė tiesiogiai: kur artimiausios dvi valandos duos daugiausia vandens, nuo Meksikos įlankos kranto iki Ramiojo vandenyno šlaitų po vasaros musonu, atnaujinama kas valandą.",
     "leadCity": "Smarkiausiai Meksikoje dabar lyja virš miesto {city} — {value} mm per dvi valandas. Beveik visas šalies lietus iškrenta nuo birželio iki spalio, o už šio tarpo — beveik nieko: lietaus sezonas toks suspaustas, kad viena audra per popietę gali išlieti mėnesio normą. {count} miestai, perrikiuojami kas valandą.",
-    "leadEmpty": "Siera Madrė perskiria šalies lietų pusiau: įlankos pusė gaudo drėgmę iš rytų, Ramiojo vandenyno šlaitas laukia musono ir paskui jį einančių atogrąžų sistemų. Kai ateis nowcast, lentelė surikiuos Meksiką, Verakrusą, Viljaermosą, Akapulką ir kitus pagal milimetrus."
+    "leadEmpty": "Siera Madrė perskiria šalies lietų pusiau: įlankos pusė gaudo drėgmę iš rytų, Ramiojo vandenyno šlaitas laukia musono ir paskui jį einančių atogrąžų sistemų. Kai ateis artimiausių valandų prognozė, lentelė surikiuos Meksiką, Verakrusą, Viljaermosą, Akapulką ir kitus pagal milimetrus."
   },
   "heavy-rain-mozambique": {
     "title": "Lietus Mozambike — tiesioginė artimiausių valandų prognozė",
@@ -1624,26 +1624,26 @@
     "leadEmpty": "Smarkiausias artimiausių valandų lietus Nigerijoje gali iškristi bet kur — nuo pajūrio protakų iki Mambilos aukštumų. Kai prognozė atsinaujins, šis reitingas pagal laukiamus kritulius išvardys Port Harkortą, Varį, Kalabarą ir Ują."
   },
   "heavy-rain-norway": {
-    "title": "Smarkus lietus Norvegijoje — tiesioginė rikiuotė",
+    "title": "Smarkus lietus Norvegijoje — tiesioginis reitingas",
     "label": "Norvegija",
     "metaTitle": "Smarkus lietus Norvegijoje — šlapiausios vietovės tiesiogiai",
     "metaDesc": "Tiesioginė kritulių rikiuotė Norvegijai: kur artimiausios dvi valandos duos daugiausia lietaus, kai Atlanto drėgmė kopia vakariniais šlaitais, atnaujinama kas valandą.",
     "leadCity": "Šlapiausia vieta Norvegijoje šią valandą yra {city}, kur per dvi valandas laukiama {value} mm. Toje pakrantėje mechanizmas nesikeičia niekada: drėgnas Atlanto oras atsimuša į pirmą kalnų sieną, kito kelio nei aukštyn neturi, o aukštyn reiškia lietų. {count} vietovių, perrikiuojamų kas valandą.",
-    "leadEmpty": "Bergenas per metus gauna apie 2250 mm ir kartą ištvėrė 85 dienas iš eilės be nė vienos sausos — vakariniai šlaitai išgręžia kiekvieną Atlanto frontą, kuris juos pasiekia. Kai tik ateis trumpalaikė prognozė, rikiuotė surikiuos Bergeną, Olesundą, Fliorą, Stavangerį ir kitas pagal milimetrus."
+    "leadEmpty": "Bergenas per metus gauna apie 2250 mm ir kartą ištvėrė 85 dienas iš eilės be nė vienos sausos — vakariniai šlaitai išgręžia kiekvieną Atlanto frontą, kuris juos pasiekia. Kai tik ateis artimiausių valandų prognozė, rikiuotė surikiuos Bergeną, Olesundą, Fliorą, Stavangerį ir kitas pagal milimetrus."
   },
   "heavy-rain-pakistan": {
-    "title": "Smarkus lietus Pakistane — tiesioginė lentelė",
+    "title": "Smarkus lietus Pakistane — tiesioginis reitingas",
     "label": "Pakistanas",
     "metaTitle": "Smarkus lietus Pakistane — lietingiausi miestai tiesiogiai",
     "metaDesc": "Pakistano lietaus lentelė tiesiogiai: kur artimiausios dvi valandos duos daugiausia vandens, nuo Pandžabo lygumos iki Sindo deltos po vasaros musonu, atnaujinama kas valandą.",
     "leadCity": "Smarkiausiai Pakistane dabar lyja virš miesto {city} — {value} mm per dvi valandas. Musonas atkeliauja liepą ir pasitraukia rugsėjį, o tai, kas iškrenta per tas savaites, nulemia metus: 2022-aisiais jis paskandino trečdalį šalies. {count} miestai, perrikiuojami kas valandą.",
-    "leadEmpty": "Lietus Pakistane – savaičių, o ne mėnesių reikalas: musonas ateina iš pietryčių, lūžta į Himalajų priekalnes ir Beludžistaną palieka beveik nepaliestą. Kai ateis nowcast, lentelė surikiuos Karačį, Lahorą, Islamabadą, Pešavarą ir kitus pagal milimetrus."
+    "leadEmpty": "Lietus Pakistane – savaičių, o ne mėnesių reikalas: musonas ateina iš pietryčių, lūžta į Himalajų priekalnes ir Beludžistaną palieka beveik nepaliestą. Kai ateis artimiausių valandų prognozė, lentelė surikiuos Karačį, Lahorą, Islamabadą, Pešavarą ir kitus pagal milimetrus."
   },
   "heavy-rain-panama": {
     "title": "Smarkus lietus Panamoje — tiesioginis sekiklis",
     "label": "Panama",
     "metaTitle": "Lietus Panamoje — kur liūtys dabar smarkiausios",
-    "metaDesc": "Trumpalaikis žvilgsnis, kuriuos Panamos miestus artimiausiomis valandomis merks smarkiausias lietus — ne sezoninis vaizdas; eilė tikrinama kas valandą.",
+    "metaDesc": "Artimiausių valandų prognozė rodo, kuriuos Panamos miestus merks smarkiausias lietus — ne sezoninis vaizdas; eilė tikrinama kas valandą.",
     "leadCity": "Lietingiausias rodmuo Panamos lentoje tenka {city} — {value} mm per tas dvi valandas, kurias apima prognozė. Lietus Čagreso baseine ne tik sušlapina gatves: jis pripildo Gatuno ežerą, o tuo vandeniu veikia kanalo šliuzai. Lietaus sezonas trunka nuo gegužės iki gruodžio vidurio. {count} miestai, o eilė apsiverčia kartu su valanda.",
     "leadEmpty": "Karibų pusė Panamoje sausojo sezono beveik nepažįsta, o Ramiojo vandenyno lygumos jį nuo sausio gauna tvirtą. Kolonas, Čangvinola, Davidas, Santjagas ir La Čorera vietas žemiau esančiame reitinge užims, vos atėjus pirmiesiems milimetrams."
   },
@@ -1672,11 +1672,11 @@
     "leadEmpty": "Kur salos lietus krinta smarkiausiai — pietvakarių drėgnojoje zonoje ar virš rytų lygumų? Reitingas užsipildys su pirmąja artimiausio meto prognoze: Kolombas, Ratnapura, Galė, Kalutara ir Matara, lietingiausias miestas priekyje."
   },
   "heavy-rain-sweden": {
-    "title": "Smarkus lietus Švedijoje — tiesioginė rikiuotė",
+    "title": "Smarkus lietus Švedijoje — tiesioginis reitingas",
     "label": "Švedija",
     "metaTitle": "Smarkus lietus Švedijoje — šlapiausios vietovės tiesiogiai",
     "metaDesc": "Tiesioginė kritulių rikiuotė Švedijai: kur artimiausios dvi valandos duos daugiausia lietaus, nuo gilumoje sustojusios vasaros audros iki Atlanto frontų vakarinėje pakrantėje, atnaujinama kas valandą.",
-    "leadCity": "Trumpalaikė prognozė deda stipriausią Švedijos lietų ant {city}: {value} mm per dvi valandas. Blogiausias švedų lietus nėra tas frontinis, kuris vakarinę pakrantę mirko visą dieną — tai vasaros audra, kuri nustoja judėti virš vienos vienintelės vietovės, kaip Jevlė patyrė 2021-ųjų rugpjūtį su daugiau kaip 160 mm per naktį. {count} vietovių, perrikiuojamų kas valandą.",
+    "leadCity": "Artimiausių valandų prognozė rodo smarkiausią Švedijos lietų vietovėje {city}: {value} mm per dvi valandas. Blogiausias švedų lietus nėra tas frontinis, kuris vakarinę pakrantę mirko visą dieną — tai vasaros audra, kuri nustoja judėti virš vienos vienintelės vietovės, kaip Jevlė patyrė 2021-ųjų rugpjūtį su daugiau kaip 160 mm per naktį. {count} vietovių, perrikiuojamų kas valandą.",
     "leadEmpty": "Sustojusi audra gali ant vienos švedų vietovės išlieti mėnesio kritulius, kol kaimyninė lieka sausa — todėl čia rikiuojama vietovė po vietovės, o ne pagal apskritis. Skaičiai ateis kartu su prognoze."
   },
   "heavy-rain-taiwan": {
@@ -1793,7 +1793,7 @@
   },
   "mugginess-usa": {
     "title": "Tvankumas JAV — tiesioginis drėgmės reitingas",
-    "label": "Jungtinės Valstijos",
+    "label": "JAV",
     "metaTitle": "Tvankumas JAV — kur oras slegia labiausiai tiesiogiai",
     "metaDesc": "Tiesioginis tvankumo reitingas Jungtinėms Valstijoms: kur oras šiuo metu slegia labiausiai, pagal rasos tašką, nuo Meksikos įlankos pakrantės tolyn, atnaujinama kas valandą.",
     "leadCity": "Tvankiausia vieta JAV dabar — {city}, kur rasos taškas siekia {value} °C. Nuo Meksikos įlankos pakrantės iki drėgno Vidurio Vakarų šis tiesioginis reitingas išvardija {count} miestus, kuriuose oras slegia labiausiai, ir atnaujinamas kas valandą.",
@@ -1889,7 +1889,7 @@
   },
   "pollen-usa": {
     "title": "Žiedadulkės JAV — tiesioginis alergijų reitingas",
-    "label": "Jungtinės Valstijos",
+    "label": "JAV",
     "metaTitle": "Žiedadulkės JAV — kur koncentracija didžiausia tiesiogiai",
     "metaDesc": "Tiesioginis žiedadulkių reitingas Jungtinėms Valstijoms: kur alergijų našta šiuo metu didžiausia, nuo pietų iki Vidurio Vakarų, atnaujinama kas valandą.",
     "leadCity": "Šiuo metu didžiausia žiedadulkių koncentracija JAV yra {city} — {value} žiedadulkių/m³. Medžių, žolių ir ambrozijų žiedadulkėms pasiekus piką nuo pietų iki Vidurio Vakarų, šis tiesioginis reitingas išvardija {count} miestus su prasčiausiomis žiedadulkėmis ir atnaujinamas kas valandą.",
@@ -1920,7 +1920,7 @@
     "leadEmpty": "Kur šiandien Viduržemio jūra aplink Kiprą šilčiausia — pietų kurortuose ar vakarų įlankose? Vos pasirodžius pirmiesiems rodmenims, šis reitingas pagal jūros temperatūrą išdėstys Limasolį, Larnaką, Aja Napą, Protarą ir Pafą."
   },
   "sea-temperature-egypt": {
-    "title": "Jūros temperatūra Egipte — tiesioginė rikiuotė",
+    "title": "Jūros temperatūra Egipte — tiesioginis reitingas",
     "label": "Egiptas",
     "metaTitle": "Jūros temperatūra Egipte — šilčiausias maudymosi vanduo tiesiogiai",
     "metaDesc": "Tiesioginė jūros temperatūros rikiuotė Egiptui: kur vanduo šiuo metu šilčiausias, Viduržemio ir Raudonosios jūros pakrantėse, atnaujinama kas valandą.",
@@ -1960,7 +1960,7 @@
     "leadEmpty": "Kur šiuo metu Ispanijos jūra šilčiausia — Viduržemio jūroje ar prie Kanarų? Kai pasirodys matavimai, šis tiesioginis reitingas pagal jūros temperatūrą surikiuos Malagą, Valensiją, Palmą, Las Palmasą ir kitus."
   },
   "sea-temperature-thailand": {
-    "title": "Jūros temperatūra Tailande — tiesioginė rikiuotė",
+    "title": "Jūros temperatūra Tailande — tiesioginis reitingas",
     "label": "Tailandas",
     "metaTitle": "Jūros temperatūra Tailande — šilčiausias maudymosi vanduo tiesiogiai",
     "metaDesc": "Tiesioginė jūros temperatūros rikiuotė Tailandui: kur vanduo šiuo metu šilčiausias, įlankos ir Andamanų jūros pakrantėse, atnaujinama kas valandą.",
@@ -1992,7 +1992,7 @@
     "leadEmpty": "Kur Kanadoje dabar iškrenta daugiausia sniego — Uoliniuose kalnuose ar Kvebeko sniego juostoje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal šviežią sniegą surikiuos Kvebeką, Sent Džonsą, Sadberį, Vislerį ir kitus."
   },
   "snow-denmark": {
-    "title": "Sniegas Danijoje — tiesioginė rikiuotė",
+    "title": "Sniegas Danijoje — tiesioginis reitingas",
     "label": "Danija",
     "metaTitle": "Sniegas Danijoje — sniegingiausios vietovės tiesiogiai",
     "metaDesc": "Tiesioginė sniego rikiuotė Danijai: kur pusto daugiausia šviežio sniego, nuo Bornholmo Baltijos viduryje iki atvirų Jutlandijos laukų, atnaujinama kas valandą.",
@@ -2008,7 +2008,7 @@
     "leadEmpty": "Kur Suomijoje dabar iškrenta daugiausia sniego — Laplandijoje ar pietuose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal šviežią sniegą surikiuos Levį, Kūsamą, Rovaniemį, Kajanį ir kitus."
   },
   "snow-iceland": {
-    "title": "Sniegas Islandijoje — tiesioginė rikiuotė",
+    "title": "Sniegas Islandijoje — tiesioginis reitingas",
     "label": "Islandija",
     "metaTitle": "Sniegas Islandijoje — sniegingiausi taškai tiesiogiai",
     "metaDesc": "Tiesioginė sniego rikiuotė Islandijai: kur sninga daugiausia šviežio sniego, nuo Tredlaskaijo pusiasalio šiaurėje iki kalnų perėjų, atnaujinama kas valandą.",
@@ -2089,7 +2089,7 @@
   },
   "snow-usa": {
     "title": "Šviežias sniegas JAV — tiesioginis reitingas",
-    "label": "Jungtinės Valstijos",
+    "label": "JAV",
     "metaTitle": "Šviežias sniegas JAV — sniegingiausi miestai tiesiogiai",
     "metaDesc": "Tiesioginis sniego reitingas Jungtinėms Valstijoms: kur šiuo metu iškrenta daugiausia šviežio sniego, nuo Uolinių kalnų iki Didžiųjų ežerų sniego juostos, atnaujinama kas valandą.",
     "leadCity": "Daugiausia šviežio sniego JAV dabar — {city}, kur artimiausią savaitę prognozuojama {value} cm. Nuo Kolorado Uolinių kalnų iki Didžiųjų ežerų sniego juostos šis tiesioginis reitingas išvardija {count} sniegingiausius šalies miestus ir atnaujinamas kas valandą.",
@@ -2152,7 +2152,7 @@
     "leadEmpty": "Vėjo greičiai kol kas neatkeliavo. Kai atkeliaus, Praha, Plzenė, Ūstis prie Labės, Liberecas ir Hradec Kralovė bus surikiuoti nuo stipriausio vėjo, o kalnagūbrių miesteliai paprastai atsiduria sąrašo viršuje."
   },
   "storm-denmark": {
-    "title": "Audra Danijoje — tiesioginė vėjo rikiuotė",
+    "title": "Audros Danijoje — tiesioginė vėjo rikiuotė",
     "label": "Danija",
     "metaTitle": "Audra Danijoje — vėjuočiausios vietovės tiesiogiai",
     "metaDesc": "Tiesioginė vėjo rikiuotė Danijai: kur pučia stipriausiai, kai ciklonai eina per Šiaurės jūrą, nuo Jutlandijos kopų iki Sundo, atnaujinama kas valandą.",
@@ -2288,7 +2288,7 @@
     "leadEmpty": "Kokios audros dabar Ispanijoje — Galisijoje ar prie Gibraltaro sąsiaurio? Kai pasirodys matavimai, šis tiesioginis reitingas pagal vėjo greitį surikiuos A Korunją, Bilbao, Tarifą, Barseloną ir kitus."
   },
   "storm-sweden": {
-    "title": "Audra Švedijoje — tiesioginė vėjo rikiuotė",
+    "title": "Audros Švedijoje — tiesioginė vėjo rikiuotė",
     "label": "Švedija",
     "metaTitle": "Audra Švedijoje — vėjuočiausios vietovės tiesiogiai",
     "metaDesc": "Tiesioginė vėjo rikiuotė Švedijai: kur pučia stipriausiai, kai ateina Atlanto ciklonai, nuo Skonės pakrantės iki Botnijos įlankos, atnaujinama kas valandą.",
@@ -2336,7 +2336,7 @@
     "leadEmpty": "Kur šiandien Ispanijoje saulėčiausia — Andalūzijoje ar pietrytinėje pakrantėje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal saulės valandas surikiuos Seviliją, Alikantę, Mursiją, Almeriją ir kitus."
   },
   "tropical-nights-cyprus": {
-    "title": "Tropinės naktys Kipre — tiesioginė rikiuotė",
+    "title": "Tropinės naktys Kipre — tiesioginis reitingas",
     "label": "Kipras",
     "metaTitle": "Tropinės naktys Kipre — kur naktys išlieka karščiausios tiesiogiai",
     "metaDesc": "Tiesioginė tropinių naktų rikiuotė Kiprui: kur nakties minimumas šiuo metu laikosi aukščiausiai, nuo Mesaorijos lygumos iki Trodo kalnų, atnaujinama kas valandą.",
@@ -2344,7 +2344,7 @@
     "leadEmpty": "Kur naktys Kipre šiuo metu šilčiausios — Mesaorijos lygumoje ar pakrantėje? Vos gavus matavimus, ši tiesioginė rikiuotė surikiuos Nikosiją, Limasolį, Larnaką, Pafą ir kitus pagal nakties minimumą."
   },
   "tropical-nights-egypt": {
-    "title": "Tropinės naktys Egipte — tiesioginė rikiuotė",
+    "title": "Tropinės naktys Egipte — tiesioginis reitingas",
     "label": "Egiptas",
     "metaTitle": "Tropinės naktys Egipte — kur naktys išlieka karščiausios tiesiogiai",
     "metaDesc": "Tiesioginė tropinių naktų rikiuotė Egiptui: kur nakties minimumas šiuo metu laikosi aukščiausiai, nuo Didžiojo Kairo iki Raudonosios jūros pakrantės, atnaujinama kas valandą.",
@@ -2352,7 +2352,7 @@
     "leadEmpty": "Kur naktys Egipte šiuo metu šilčiausios — Didžiajame Kaire ar Raudonosios jūros pakrantėje? Vos gavus matavimus, ši tiesioginė rikiuotė surikiuos Kairą, Aleksandriją, Gizą, Luksorą ir kitus pagal nakties minimumą."
   },
   "tropical-nights-france": {
-    "title": "Tropinės naktys Prancūzijoje — tiesioginė rikiuotė",
+    "title": "Tropinės naktys Prancūzijoje — tiesioginis reitingas",
     "label": "Prancūzija",
     "metaTitle": "Tropinės naktys Prancūzijoje — kur naktys išlieka karščiausios tiesiogiai",
     "metaDesc": "Tiesioginė tropinių naktų rikiuotė Prancūzijai: kur nakties minimumas šiuo metu laikosi aukščiausiai, nuo Viduržemio jūros pakrantės iki Paryžiaus centro, atnaujinama kas valandą.",
@@ -2360,7 +2360,7 @@
     "leadEmpty": "Kur naktys Prancūzijoje šiuo metu šilčiausios — Viduržemio jūros pakrantėje ar Paryžiaus centre? Vos gavus matavimus, ši tiesioginė rikiuotė surikiuos Paryžių, Marselį, Lioną, Nicą ir kitus pagal nakties minimumą."
   },
   "tropical-nights-greece": {
-    "title": "Tropinės naktys Graikijoje — tiesioginė rikiuotė",
+    "title": "Tropinės naktys Graikijoje — tiesioginis reitingas",
     "label": "Graikija",
     "metaTitle": "Tropinės naktys Graikijoje — kur naktys išlieka karščiausios tiesiogiai",
     "metaDesc": "Tiesioginė tropinių naktų rikiuotė Graikijai: kur nakties minimumas šiuo metu laikosi aukščiausiai, nuo Atėnų slėnio iki Egėjo jūros salų, atnaujinama kas valandą.",
@@ -2368,7 +2368,7 @@
     "leadEmpty": "Kur naktys Graikijoje šiuo metu šilčiausios — Atėnų slėnyje ar Egėjo jūros salose? Vos gavus matavimus, ši tiesioginė rikiuotė surikiuos Atėnus, Salonikus, Heraklioną, Patrus ir kitus pagal nakties minimumą."
   },
   "tropical-nights-iraq": {
-    "title": "Tropinės naktys Irake — tiesioginė rikiuotė",
+    "title": "Tropinės naktys Irake — tiesioginis reitingas",
     "label": "Irakas",
     "metaTitle": "Tropinės naktys Irake — kur naktys išlieka karščiausios tiesiogiai",
     "metaDesc": "Tiesioginė tropinių naktų rikiuotė Irakui: kur nakties minimumas šiuo metu laikosi aukščiausiai, nuo Šat al Arabo iki šiaurinių kalvų, atnaujinama kas valandą.",
@@ -2376,7 +2376,7 @@
     "leadEmpty": "Kur naktys Irake šiuo metu šilčiausios — prie Šat al Arabo pietuose ar lygumose aplink Bagdadą? Vos gavus matavimus, ši tiesioginė rikiuotė surikiuos Bagdadą, Basrą, Mosulą, Nadžafą ir kitus pagal nakties minimumą."
   },
   "tropical-nights-israel": {
-    "title": "Tropinės naktys Izraelyje — tiesioginė rikiuotė",
+    "title": "Tropinės naktys Izraelyje — tiesioginis reitingas",
     "label": "Izraelis",
     "metaTitle": "Tropinės naktys Izraelyje — kur naktys išlieka karščiausios tiesiogiai",
     "metaDesc": "Tiesioginė tropinių naktų rikiuotė Izraeliui: kur nakties minimumas šiuo metu laikosi aukščiausiai, nuo Viduržemio jūros pakrantės iki Jordano lūžio, atnaujinama kas valandą.",
@@ -2392,15 +2392,15 @@
     "leadEmpty": "Kur šiuo metu Italijos naktys šilčiausios — pakrantėse ar Po lygumoje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal nakties minimumą surikiuos Romą, Neapolį, Palermą, Milaną ir kitus."
   },
   "tropical-nights-japan": {
-    "title": "Tropinės naktys Japonijoje — tiesioginė rikiuotė",
+    "title": "Tropinės naktys Japonijoje — tiesioginis reitingas",
     "label": "Japonija",
     "metaTitle": "Tropinės naktys Japonijoje — kur naktys išlieka karščiausios tiesiogiai",
     "metaDesc": "Tiesioginė tropinių naktų rikiuotė Japonijai: kur nakties minimumas šiuo metu laikosi aukščiausiai, nuo Tokijo įlankos iki pietinių salų, atnaujinama kas valandą.",
     "leadCity": "Šilčiausia naktis Japonijoje šiuo metu yra mieste {city}, kur minimumas nukrenta tik iki {value} °C. Japonijos meteorologijos tarnyba turi atskirą žodį nakčiai, kuri niekada nenukrenta žemiau 25 °C — nettaiya — ir kiekvieną vasarą jas skaičiuoja kaip sveikatos rodiklį. Tai {count} vietos, sulaikančios daugiausia šilumos, atnaujinama kas valandą.",
-    "leadEmpty": "Kur naktys Japonijoje šiuo metu šilčiausios — Kantō lygumoje ar pietinėse salose? Vos gavus matavimus, ši tiesioginė rikiuotė surikiuos Tokiją, Osaką, Nagoją, Fukuoką ir kitus pagal nakties minimumą."
+    "leadEmpty": "Kur naktys Japonijoje šiuo metu šilčiausios — Kanto lygumoje ar pietinėse salose? Vos gavus matavimus, ši tiesioginė rikiuotė surikiuos Tokiją, Osaką, Nagoją, Fukuoką ir kitus pagal nakties minimumą."
   },
   "tropical-nights-portugal": {
-    "title": "Tropinės naktys Portugalijoje — tiesioginė rikiuotė",
+    "title": "Tropinės naktys Portugalijoje — tiesioginis reitingas",
     "label": "Portugalija",
     "metaTitle": "Tropinės naktys Portugalijoje — kur naktys išlieka karščiausios tiesiogiai",
     "metaDesc": "Tiesioginė tropinių naktų rikiuotė Portugalijai: kur nakties minimumas šiuo metu laikosi aukščiausiai, nuo Alentežo vidaus iki Atlanto pakrantės, atnaujinama kas valandą.",
@@ -2408,7 +2408,7 @@
     "leadEmpty": "Kur naktys Portugalijoje šiuo metu šilčiausios — Alentežo viduje ar Atlanto pakrantėje? Vos gavus matavimus, ši tiesioginė rikiuotė surikiuos Lisaboną, Portą, Bragą, Farą ir kitus pagal nakties minimumą."
   },
   "tropical-nights-saudi-arabia": {
-    "title": "Tropinės naktys Saudo Arabijoje — tiesioginė rikiuotė",
+    "title": "Tropinės naktys Saudo Arabijoje — tiesioginis reitingas",
     "label": "Saudo Arabija",
     "metaTitle": "Tropinės naktys Saudo Arabijoje — kur naktys išlieka karščiausios tiesiogiai",
     "metaDesc": "Tiesioginė tropinių naktų rikiuotė Saudo Arabijai: kur nakties minimumas šiuo metu laikosi aukščiausiai, nuo Raudonosios jūros pakrantės iki Nedždo plynaukštės, atnaujinama kas valandą.",
@@ -2416,7 +2416,7 @@
     "leadEmpty": "Kur naktys Saudo Arabijoje šiuo metu šilčiausios — Raudonosios jūros pakrantėje ar Nedždo plynaukštėje? Vos gavus matavimus, ši tiesioginė rikiuotė surikiuos Rijadą, Džidą, Meką, Damamą ir kitus pagal nakties minimumą."
   },
   "tropical-nights-south-korea": {
-    "title": "Tropinės naktys Pietų Korėjoje — tiesioginė rikiuotė",
+    "title": "Tropinės naktys Pietų Korėjoje — tiesioginis reitingas",
     "label": "Pietų Korėja",
     "metaTitle": "Tropinės naktys Pietų Korėjoje — kur naktys išlieka karščiausios tiesiogiai",
     "metaDesc": "Tiesioginė tropinių naktų rikiuotė Pietų Korėjai: kur nakties minimumas šiuo metu laikosi aukščiausiai, nuo tankiai užstatyto Seulo branduolio iki pietinės pakrantės, atnaujinama kas valandą.",
@@ -2432,7 +2432,7 @@
     "leadEmpty": "Kur šiuo metu Ispanijos naktys šilčiausios — Viduržemio jūros pakrantėje ar Andalūzijoje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal nakties minimumą surikiuos Barseloną, Valensiją, Malagą, Palmą ir kitus."
   },
   "tropical-nights-turkey": {
-    "title": "Tropinės naktys Turkijoje — tiesioginė rikiuotė",
+    "title": "Tropinės naktys Turkijoje — tiesioginis reitingas",
     "label": "Turkija",
     "metaTitle": "Tropinės naktys Turkijoje — kur naktys išlieka karščiausios tiesiogiai",
     "metaDesc": "Tiesioginė tropinių naktų rikiuotė Turkijai: kur nakties minimumas šiuo metu laikosi aukščiausiai, nuo Egėjo ir Viduržemio jūros pakrančių iki Anatolijos plynaukštės, atnaujinama kas valandą.",
@@ -2440,7 +2440,7 @@
     "leadEmpty": "Kur naktys Turkijoje šiuo metu šilčiausios — Viduržemio jūros pakrantėje ar Anatolijos plynaukštėje? Vos gavus matavimus, ši tiesioginė rikiuotė surikiuos Stambulą, Izmirą, Antaliją, Adaną ir kitus pagal nakties minimumą."
   },
   "tropical-nights-uae": {
-    "title": "Tropinės naktys Jungtiniuose Arabų Emyratuose — tiesioginė rikiuotė",
+    "title": "Tropinės naktys Jungtiniuose Arabų Emyratuose — tiesioginis reitingas",
     "label": "Jungtiniai Arabų Emyratai",
     "metaTitle": "Tropinės naktys Emyratuose — kur naktys išlieka karščiausios tiesiogiai",
     "metaDesc": "Tiesioginė tropinių naktų rikiuotė Jungtiniams Arabų Emyratams: kur nakties minimumas šiuo metu laikosi aukščiausiai, nuo Įlankos pakrantės iki dykumos šalies viduje, atnaujinama kas valandą.",
@@ -2517,10 +2517,10 @@
     "metaTitle": "Vėjo pojūčio temperatūra Suomijoje — kur jaučiama šalčiausia tiesiogiai",
     "metaDesc": "Tiesioginis vėjo pojūčio temperatūros reitingas Suomijai: kur šiuo metu jaučiama šalčiausia įvertinus vėją, nuo Laplandijos į pietus, atnaujinama kas valandą.",
     "leadCity": "Šalčiausia Suomijoje dabar jaučiama {city}, kur vėjo pojūčio temperatūra siekia {value} °C. Įvertinus vėją nuo Laplandijos į pietus, šis tiesioginis reitingas išvardija {count} vietas, kuriose jaučiama šalčiausia, ir atnaujinamas kas valandą.",
-    "leadEmpty": "Kur šiuo metu Suomijoje jaučiama šalčiausia — Laplandijoje ar krašto viduje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal vėjo pojūčio temperatūrą surikiuos Sodankiulę, Kuusamą, Rovaniemį, Kajanį ir kitus."
+    "leadEmpty": "Kur šiuo metu Suomijoje jaučiama šalčiausia — Laplandijoje ar krašto viduje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal vėjo pojūčio temperatūrą surikiuos Sodankiulę, Kūsamą, Rovaniemį, Kajanį ir kitus."
   },
   "wind-chill-iceland": {
-    "title": "Vėjo vėsa Islandijoje — tiesioginė rikiuotė",
+    "title": "Vėjo vėsa Islandijoje — tiesioginis reitingas",
     "label": "Islandija",
     "metaTitle": "Vėjo vėsa Islandijoje — šalčiausi pojūčiai tiesiogiai",
     "metaDesc": "Tiesioginė vėjo vėsos rikiuotė Islandijai: kur šalčiausia įskaičiavus vėją — skaičius, kuris čia reiškia daugiau nei termometras, atnaujinama kas valandą.",
@@ -2528,7 +2528,7 @@
     "leadEmpty": "Islandijos prognozės prasideda nuo vėjo ne be reikalo: termometras retai nusileidžia labai žemai, o žalą beveik visada padaro vėjas. Ši rikiuotė sudeda abu, kai tik ateina abu matavimai."
   },
   "wind-chill-kazakhstan": {
-    "title": "Vėjo sukeltas šaltis Kazachstane — tiesioginė rikiuotė",
+    "title": "Vėjo sukeltas šaltis Kazachstane — tiesioginis reitingas",
     "label": "Kazachstanas",
     "metaTitle": "Vėjo sukeltas šaltis Kazachstane — kur jaučiasi šalčiausia tiesiogiai",
     "metaDesc": "Tiesioginė vėjo sukelto šalčio rikiuotė Kazachstanui: kur oras dabar labiausiai gelia neapsaugotą odą, nuo šiaurinės stepės iki pietų, atnaujinama kas valandą.",
@@ -2536,7 +2536,7 @@
     "leadEmpty": "Kazachstano šaltis labiau vėjo nei temperatūros klausimas: stepė neduoda priedangos, o įprasta −20 °C naktis Astanoje traukia iš odos šilumą taip pat, kaip −35 °C be vėjo. Vos gavus matavimus, rikiuotė surikiuos Almatą, Astaną, Šimkentą, Karagandą ir kitus pagal juntamą temperatūrą."
   },
   "wind-chill-mongolia": {
-    "title": "Vėjo sukeltas šaltis Mongolijoje — tiesioginė rikiuotė",
+    "title": "Vėjo sukeltas šaltis Mongolijoje — tiesioginis reitingas",
     "label": "Mongolija",
     "metaTitle": "Vėjo sukeltas šaltis Mongolijoje — kur jaučiasi šalčiausia tiesiogiai",
     "metaDesc": "Tiesioginė vėjo sukelto šalčio rikiuotė Mongolijai: kur oras dabar labiausiai gelia neapsaugotą odą, nuo Ulan Batoro iki stepės, atnaujinama kas valandą.",
@@ -2544,7 +2544,7 @@
     "leadEmpty": "Ulan Batoras yra šalčiausia pasaulio sostinė, bet žiemos ten dažniausiai bevėjės: anticiklonas savaitėmis stovi virš Mongolijos ir oras nustoja judėti. Būtent tai daro vėjuotas dienas pavojingas, o ne vien šaltas. Vos gavus matavimus, rikiuotė surikiuos Ulan Batorą, Erdenetą, Darchaną, Čoibalsaną ir kitus pagal juntamą temperatūrą."
   },
   "wind-chill-norway": {
-    "title": "Vėjo vėsa Norvegijoje — tiesioginė rikiuotė",
+    "title": "Vėjo vėsa Norvegijoje — tiesioginis reitingas",
     "label": "Norvegija",
     "metaTitle": "Vėjo vėsa Norvegijoje — šalčiausi pojūčiai tiesiogiai",
     "metaDesc": "Tiesioginė vėjo vėsos rikiuotė Norvegijai: kur šalčiausia įskaičiavus vėją, nuo Finmarko pakrantės iki plynaukščių, atnaujinama kas valandą.",
@@ -2560,7 +2560,7 @@
     "leadEmpty": "Kur šiuo metu Rusijoje jaučiama šalčiausia — Sibire ar Urale? Kai pasirodys matavimai, šis tiesioginis reitingas pagal vėjo pojūčio temperatūrą surikiuos Jakutską, Novosibirską, Omską, Čeliabinską ir kitus."
   },
   "wind-chill-sweden": {
-    "title": "Vėjo vėsa Švedijoje — tiesioginė rikiuotė",
+    "title": "Vėjo vėsa Švedijoje — tiesioginis reitingas",
     "label": "Švedija",
     "metaTitle": "Vėjo vėsa Švedijoje — šalčiausi pojūčiai tiesiogiai",
     "metaDesc": "Tiesioginė vėjo vėsos rikiuotė Švedijai: kur šalčiausia įskaičiavus vėją, nuo Norlando gilumos iki atviros Botnijos įlankos pakrantės, atnaujinama kas valandą.",
@@ -2568,11 +2568,11 @@
     "leadEmpty": "Švedų žiema turi du visiškai skirtingus veidus: sausą, bevėją ir labai gilų šalį gilumoje bei vėją nuo Botnijos įlankos, dėl kurio švelnesnis rodmuo jaučiasi kur kas blogiau. Ši rikiuotė matuoja antrąjį, kai tik vėjas ir temperatūra ateina kartu."
   },
   "wind-chill-ukraine": {
-    "title": "Vėjo sukeltas šaltis Ukrainoje — tiesioginė rikiuotė",
+    "title": "Vėjo sukeltas šaltis Ukrainoje — tiesioginis reitingas",
     "label": "Ukraina",
     "metaTitle": "Vėjo sukeltas šaltis Ukrainoje — kur jaučiasi šalčiausia tiesiogiai",
     "metaDesc": "Tiesioginė vėjo sukelto šalčio rikiuotė Ukrainai: kur oras dabar labiausiai gelia neapsaugotą odą, nuo rytinės stepės iki Juodosios jūros pakrantės, atnaujinama kas valandą.",
-    "leadCity": "Aštriausias oras Ukrainoje šiuo metu yra mieste {city} — jaučiasi kaip {value} °C. Stiprus šaltis čia ateina iš šiaurės rytų, o rytinė stepė neturi kuo jo palaužti — tuo tarpu Juodosios jūros pakrantė, termometre švelnesnė vos keliais laipsniais, gali stovėti šiame sąraše aukštai, nes vėjas ten dirba mažiau. {count} miestai, atnaujinama kas valandą.",
+    "leadCity": "Aštriausias oras Ukrainoje šiuo metu yra mieste {city} — jaučiasi kaip {value} °C. Stiprus šaltis čia ateina iš šiaurės rytų, o rytinė stepė neturi kuo jo palaužti — tuo tarpu Juodosios jūros pakrantė, termometre švelnesnė vos keliais laipsniais, gali šiame sąraše atsidurti gerokai žemiau, nes vėjas ten dirba mažiau. {count} miestai, atnaujinama kas valandą.",
     "leadEmpty": "Ta pati žiemos naktis Charkive yra kita naktis nei Odesoje: šaltis ateina iš šiaurės rytų per atvirą stepę, o kiek jo pasieks odą, sprendžia vėjas, o ne rodmuo. Vos gavus matavimus, rikiuotė surikiuos Kyjivą, Charkivą, Odesą, Lvivą ir kitus pagal juntamą temperatūrą."
   }
 }

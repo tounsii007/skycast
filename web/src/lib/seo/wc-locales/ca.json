@@ -17,7 +17,7 @@
   },
   "air-quality-china": {
     "title": "Qualitat de l'aire a la Xina — Rànquing d'AQI en directe",
-    "label": "la Xina",
+    "label": "Xina",
     "metaTitle": "Qualitat de l'aire a la Xina — les ciutats més contaminades en directe",
     "metaDesc": "Rànquing de qualitat de l'aire en directe de la Xina: les ciutats amb l'aire més contaminat ara mateix segons l'AQI dels EUA, de la plana del nord de la Xina cap enfora, actualitzat cada hora.",
     "leadCity": "Ara mateix, l'aire més contaminat de la Xina és a {city}, amb un AQI dels EUA de {value}. De la plana del nord de la Xina fins al cor industrial del país, aquest rànquing en directe recull les {count} ciutats més contaminades, actualitzat cada hora.",
@@ -57,11 +57,11 @@
   },
   "air-quality-iran": {
     "title": "Qualitat de l'aire a l'Iran — Rànquing d'AQI en directe",
-    "label": "l'Iran",
+    "label": "Iran",
     "metaTitle": "Qualitat de l'aire a l'Iran — les ciutats més contaminades en directe",
     "metaDesc": "Rànquing de qualitat de l'aire en directe de l'Iran: les ciutats amb l'aire més contaminat ara mateix segons l'AQI dels EUA, de la conca de Teheran cap enfora, actualitzat cada hora.",
     "leadCity": "Ara mateix, l'aire més contaminat de l'Iran és a {city}, amb un AQI dels EUA de {value}. De la conca de Teheran a les ciutats industrials, aquest rànquing en directe recull les {count} ciutats més contaminades del país, actualitzat cada hora.",
-    "leadEmpty": "On és pitjor l'aire de l'Iran ara mateix, a la conca de Teheran o en un altre lloc? Quan arribin les lectures, aquest rànquing en directe ordenarà Teheran, Ahwaz, Isfahan, Karaj i més per l'AQI dels EUA."
+    "leadEmpty": "On és pitjor l'aire de l'Iran ara mateix, a la conca de Teheran o en un altre lloc? Quan arribin les lectures, aquest rànquing en directe ordenarà Teheran, Ahvaz, Isfahan, Karaj i més per l'AQI dels EUA."
   },
   "air-quality-malaysia": {
     "title": "Qualitat de l'aire a Malàisia — Rànquing d'AQI en directe",
@@ -153,14 +153,14 @@
   },
   "air-quality-usa": {
     "title": "Qualitat de l'aire als EUA — Rànquing d'AQI en directe",
-    "label": "els EUA",
+    "label": "Estats Units",
     "metaTitle": "Qualitat de l'aire als EUA — les ciutats més contaminades en directe",
     "metaDesc": "Rànquing de qualitat de l'aire en directe dels EUA: les ciutats amb l'aire més contaminat ara mateix segons l'AQI dels EUA —tant el boirum estival com el fum dels incendis—, actualitzat cada hora.",
     "leadCity": "Ara mateix, l'aire més contaminat dels EUA és a {city}, amb un AQI dels EUA de {value}. Sigui pel boirum estival o pel fum dels incendis forestals, aquest rànquing en directe recull les {count} ciutats més contaminades del país, actualitzat cada hora.",
     "leadEmpty": "On és pitjor l'aire als EUA ara mateix, el boirum de Califòrnia o el fum dels incendis de l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Los Angeles, Fresno, Phoenix, Nova York i més per l'AQI dels EUA."
   },
   "cold-snap-argentina": {
-    "title": "Onada de fred a l'Argentina — rànquing en directe",
+    "title": "Onada de fred a l'Argentina — Rànquing en directe",
     "label": "Argentina",
     "metaTitle": "Onada de fred a l'Argentina — els llocs més freds en directe",
     "metaDesc": "Rànquing de fred en directe de l'Argentina: els llocs més freds ara mateix, de la Terra del Foc i l'estepa patagònica a l'altiplà andí, actualitzat cada hora.",
@@ -192,7 +192,7 @@
     "leadEmpty": "On fa més fred al Canadà ara mateix, a les praderies o a l'extrem nord? Quan arribin les lectures, aquest rànquing en directe ordenarà Winnipeg, Edmonton, Regina, Yellowknife i més per temperatura."
   },
   "cold-snap-china": {
-    "title": "Onada de fred a la Xina — classificació en directe",
+    "title": "Onada de fred a la Xina — Rànquing en directe",
     "label": "Xina",
     "metaTitle": "Onada de fred a la Xina — les ciutats més fredes en directe",
     "metaDesc": "Classificació de fred en directe per a la Xina: on l'aire és més fred quan l'aire siberià empeny cap al sud, de Heilongjiang al Iang-Tsé, actualitzada cada hora.",
@@ -200,7 +200,7 @@
     "leadEmpty": "La línia de la calefacció xinesa segueix les muntanyes Qinling i el riu Huai: al nord els edificis tenen calefacció central i al sud no, i per això una mateixa onada de fred es viu de manera tan diferent a cada banda. La classificació situarà Harbin, Shenyang, Pequín, Xangai i més tan bon punt arribin les lectures."
   },
   "cold-snap-denmark": {
-    "title": "Onada de fred a Dinamarca — classificació en directe",
+    "title": "Onada de fred a Dinamarca — Rànquing en directe",
     "label": "Dinamarca",
     "metaTitle": "Onada de fred a Dinamarca — les localitats més fredes en directe",
     "metaDesc": "Classificació de fred en directe per a Dinamarca: on l'aire és més fred quan entra vent de llevant sobre el Bàltic, de l'interior de Jutlàndia a les illes, actualitzada cada hora.",
@@ -224,7 +224,7 @@
     "leadEmpty": "On fa més fred a Finlàndia ara mateix, a Lapònia o a l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Sodankylä, Kuusamo, Rovaniemi, Hèlsinki i més per temperatura."
   },
   "cold-snap-iceland": {
-    "title": "Onada de fred a Islàndia — classificació en directe",
+    "title": "Onada de fred a Islàndia — Rànquing en directe",
     "label": "Islàndia",
     "metaTitle": "Onada de fred a Islàndia — els punts més freds en directe",
     "metaDesc": "Classificació de fred en directe per a Islàndia: on l'aire és més fred ara mateix, de l'interior deshabitat a la costa que un corrent marí manté suau, actualitzada cada hora.",
@@ -232,7 +232,7 @@
     "leadEmpty": "La mitjana de gener de Reykjavík és més suau que la de Varsòvia, una ciutat dotze graus de latitud més al sud: obra de l'oceà. Lluny de la costa el compte canvia del tot, i la classificació mostrarà quant tan bon punt arribin les lectures."
   },
   "cold-snap-iran": {
-    "title": "Onada de fred a l'Iran — rànquing en directe",
+    "title": "Onada de fred a l'Iran — Rànquing en directe",
     "label": "Iran",
     "metaTitle": "Onada de fred a l'Iran — els llocs més freds en directe",
     "metaDesc": "Rànquing de fred en directe de l'Iran: els llocs més freds ara mateix, de les terres altes d'Ardabil i els Zagros a l'altiplà del nord-est, actualitzat cada hora.",
@@ -241,7 +241,7 @@
   },
   "cold-snap-kazakhstan": {
     "title": "Onada de fred al Kazakhstan — Temperatures en directe",
-    "label": "el Kazakhstan",
+    "label": "Kazakhstan",
     "metaTitle": "Onada de fred al Kazakhstan — les ciutats més fredes en directe",
     "metaDesc": "Rànquing de fred en directe del Kazakhstan: les ciutats més fredes de l'estepa del nord, ordenades per temperatura i actualitzades cada hora.",
     "leadCity": "Ara mateix, el lloc més fred del Kazakhstan és {city}, amb {value} °C. Per l'estepa del nord batuda pel vent, aquest rànquing en directe recull les {count} ciutats més fredes del país, actualitzat cada hora.",
@@ -288,7 +288,7 @@
     "leadEmpty": "On fa més fred a Noruega ara mateix, a l'altiplà de Finnmark o a les valls interiors? Quan arribin les lectures, aquest rànquing en directe ordenarà Karasjok, Røros, Lillehammer, Oslo i més per temperatura."
   },
   "cold-snap-pakistan": {
-    "title": "Onada de fred al Pakistan — rànquing en directe",
+    "title": "Onada de fred al Pakistan — Rànquing en directe",
     "label": "Pakistan",
     "metaTitle": "Onada de fred al Pakistan — els llocs més freds en directe",
     "metaDesc": "Rànquing de fred en directe del Pakistan: els llocs més freds ara mateix, de les valls del Karakoram i l'altiplà de Quetta a la boira d'hivern del Panjab, actualitzat cada hora.",
@@ -329,22 +329,22 @@
   },
   "cold-snap-usa": {
     "title": "Onada de fred als EUA — Temperatures en directe",
-    "label": "els EUA",
+    "label": "Estats Units",
     "metaTitle": "Onada de fred als EUA — les ciutats més fredes en directe",
     "metaDesc": "Rànquing de fred en directe dels EUA: les ciutats més fredes, de l'Alt Mig Oest i les planes del nord a les Rocalloses, ordenades per temperatura i actualitzades cada hora.",
     "leadCity": "El punt més fred dels EUA en aquest moment és {city}, amb {value} °C. De l'Alt Mig Oest i les planes del nord fins a les altes Rocalloses, aquest rànquing en directe recull les {count} ciutats més fredes del país, actualitzat cada hora.",
     "leadEmpty": "On fa més fred als EUA ara mateix, a l'Alt Mig Oest o a les Rocalloses? Quan arribin les lectures, aquest rànquing en directe ordenarà Minneapolis, Fargo, Bismarck, International Falls i més per temperatura."
   },
   "dry-spell-australia": {
-    "title": "Ratxa seca a Austràlia — Rànquing en directe",
+    "title": "Sequera a Austràlia — Rànquing en directe",
     "label": "Austràlia",
-    "metaTitle": "Ratxa seca a Austràlia — on fa més temps que no plou en directe",
+    "metaTitle": "Sequera a Austràlia — on fa més temps que no plou en directe",
     "metaDesc": "Rànquing de ratxa seca en directe d'Austràlia: on fa més temps que no plou, per l'interior i el sud, actualitzat cada hora.",
     "leadCity": "La ratxa seca més llarga d'Austràlia ara mateix és a {city}, {value} dies des de l'última pluja. Per l'interior ressec i el sud, aquest rànquing en directe recull els {count} llocs que fa més temps que no veuen la pluja, actualitzat cada hora.",
     "leadEmpty": "On fa més temps que no plou a Austràlia, a l'interior o al sud? Quan arribin les lectures, aquest rànquing en directe ordenarà Alice Springs, Adelaida, Perth, Mildura i més per dies sense pluja."
   },
   "dry-spell-brazil": {
-    "title": "Sequera al Brasil — Rànquing en Directe",
+    "title": "Sequera al Brasil — Rànquing en directe",
     "label": "Brasil",
     "metaTitle": "Sequera al Brasil — la ratxa més llarga sense pluja en directe",
     "metaDesc": "Rànquing de sequera en directe del Brasil: on fa més temps que no plou, del sertão semiàrid del Nordeste a les planes del sud, actualitzat cada hora.",
@@ -352,7 +352,7 @@
     "leadEmpty": "La sequera del Nordeste del 2012 al 2018 va durar sis anys i va buidar els embassaments de nou estats. Quan arribin les mesures, aquest rànquing mostrarà la ratxa actual ciutat per ciutat, comptant els dies des de l'últim mil·límetre."
   },
   "dry-spell-chile": {
-    "title": "Sequera a Xile — rànquing en directe",
+    "title": "Sequera a Xile — Rànquing en directe",
     "label": "Xile",
     "metaTitle": "Sequera a Xile — la ratxa més llarga sense pluja",
     "metaDesc": "Rànquing de la sequera en directe per a Xile: on fa més temps que no plou, d'Atacama a la vall central i al sud plujós, actualitzat cada hora.",
@@ -360,7 +360,7 @@
     "leadEmpty": "El Xile central arrossega un dèficit de pluja des del 2010, la sequera més llarga del seu registre instrumental, i els embassaments que abasteixen Santiago no s'han tornat a omplir. Tan bon punt arribin les mesures, aquest rànquing seguirà la ratxa actual ciutat per ciutat, comptant els dies des de l'últim mil·límetre."
   },
   "dry-spell-india": {
-    "title": "Sequera a l'Índia — rànquing en directe",
+    "title": "Sequera a l'Índia — Rànquing en directe",
     "label": "Índia",
     "metaTitle": "Sequera a l'Índia — la ratxa més llarga sense pluja",
     "metaDesc": "Rànquing de la sequera en directe per a l'Índia: on fa més temps que no plou, del Thar i l'ombra de pluja del Dècan a la plana del Ganges, actualitzat cada hora.",
@@ -368,7 +368,7 @@
     "leadEmpty": "L'estiu del 2016 la ciutat de Latur, al Marathwada, va rebre l'aigua potable en tren, després que dos monsons febles seguits buidessin els embassaments del Dècan. Tan bon punt arribin les mesures, aquest rànquing seguirà la ratxa actual ciutat per ciutat, comptant els dies des de l'últim mil·límetre."
   },
   "dry-spell-iran": {
-    "title": "Sequera a l'Iran — rànquing en directe",
+    "title": "Sequera a l'Iran — Rànquing en directe",
     "label": "Iran",
     "metaTitle": "Sequera a l'Iran — la ratxa més llarga sense pluja en directe",
     "metaDesc": "Rànquing de sequera en directe de l'Iran: on fa més temps que no plou, dels deserts centrals a la conca de l'Urmia, actualitzat cada hora.",
@@ -376,7 +376,7 @@
     "leadEmpty": "El llac Urmia va ser el més gran de l'Orient Mitjà i va perdre la major part de la seva superfície en dues dècades. Quan hi hagi mesures, aquest rànquing mostrarà la ratxa en curs ciutat per ciutat, comptant els dies des de l'últim mil·límetre."
   },
   "dry-spell-mexico": {
-    "title": "Sequera a Mèxic — Rànquing en Directe",
+    "title": "Sequera a Mèxic — Rànquing en directe",
     "label": "Mèxic",
     "metaTitle": "Sequera a Mèxic — la ratxa més llarga sense pluja en directe",
     "metaDesc": "Rànquing de sequera en directe de Mèxic: on fa més temps que no plou, del desert de Chihuahua a l'altiplà central, actualitzat cada hora.",
@@ -384,7 +384,7 @@
     "leadEmpty": "Dos terços de Mèxic són àrids o semiàrids, i els embassaments que abasteixen Monterrey i el Bajío es reomplen en una estació de pluges de només uns quants mesos. Quan arribin les mesures, aquest rànquing comptarà els dies des de l'últim mil·límetre, ciutat per ciutat."
   },
   "dry-spell-morocco": {
-    "title": "Sequera al Marroc — rànquing en directe",
+    "title": "Sequera al Marroc — Rànquing en directe",
     "label": "Marroc",
     "metaTitle": "Sequera al Marroc — la ratxa més llarga sense pluja",
     "metaDesc": "Rànquing de la sequera en directe per al Marroc: on fa més temps que no plou, de les planes atlàntiques al sud presaharià passant per l'Atles, actualitzat cada hora.",
@@ -392,7 +392,7 @@
     "leadEmpty": "Una sèrie d'hiverns secs va deixar Al Massira, el segon embassament del país, en un petit percentatge de la seva capacitat, i la collita de cereal hi va caure al darrere. Tan bon punt arribin les mesures, aquest rànquing seguirà la ratxa actual ciutat per ciutat, comptant els dies des de l'últim mil·límetre."
   },
   "dry-spell-pakistan": {
-    "title": "Sequera al Pakistan — rànquing en directe",
+    "title": "Sequera al Pakistan — Rànquing en directe",
     "label": "Pakistan",
     "metaTitle": "Sequera al Pakistan — la ratxa més llarga sense pluja en directe",
     "metaDesc": "Rànquing de sequera en directe del Pakistan: on fa més temps que no plou, del desert de Thar a l'altiplà del Balutxistan, actualitzat cada hora.",
@@ -400,7 +400,7 @@
     "leadEmpty": "El Pakistan conrea amb aigua de desglaç, no amb pluja: l'Indus i els seus afluents baixen la neu del Karakoram fins a camps que altrament serien desert. Aquest rànquing compta els dies des de l'últim mil·límetre, ciutat per ciutat."
   },
   "dry-spell-south-africa": {
-    "title": "Sequera a Sud-àfrica — rànquing en directe",
+    "title": "Sequera a Sud-àfrica — Rànquing en directe",
     "label": "Sud-àfrica",
     "metaTitle": "Sequera a Sud-àfrica — la ratxa més llarga sense pluja",
     "metaDesc": "Rànquing de la sequera en directe per a Sud-àfrica: on fa més temps que no plou, del Cap de pluges d'hivern al Highveld de pluges d'estiu, actualitzat cada hora.",
@@ -408,23 +408,23 @@
     "leadEmpty": "Ciutat del Cap va passar l'estiu del 2018 comptant enrere cap al Dia Zero, la data en què s'havien de tancar les aixetes municipals i enviar la ciutat als punts de repartiment; s'hi va quedar a uns tres mesos. Tan bon punt arribin les mesures, aquest rànquing seguirà la ratxa actual ciutat per ciutat, comptant els dies des de l'últim mil·límetre."
   },
   "dry-spell-spain": {
-    "title": "Ratxa seca a Espanya — Rànquing en directe",
+    "title": "Sequera a Espanya — Rànquing en directe",
     "label": "Espanya",
-    "metaTitle": "Ratxa seca a Espanya — on fa més temps que no plou en directe",
+    "metaTitle": "Sequera a Espanya — on fa més temps que no plou en directe",
     "metaDesc": "Rànquing de ratxa seca en directe d'Espanya: on fa més temps que no plou, del sud-est a l'interior, actualitzat cada hora.",
     "leadCity": "La ratxa seca més llarga d'Espanya ara mateix és a {city}, {value} dies des de l'última pluja. De l'àrid sud-est a l'interior, aquest rànquing en directe recull les {count} ciutats que fa més temps que no veuen la pluja, actualitzat cada hora.",
     "leadEmpty": "On fa més temps que no plou a Espanya, al sud-est o a l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Almeria, Múrcia, Alacant, Madrid i més per dies sense pluja."
   },
   "dry-spell-usa": {
-    "title": "Ratxa seca als EUA — Rànquing en directe",
+    "title": "Sequera als EUA — Rànquing en directe",
     "label": "Estats Units",
-    "metaTitle": "Ratxa seca als EUA — on fa més temps que no plou en directe",
+    "metaTitle": "Sequera als EUA — on fa més temps que no plou en directe",
     "metaDesc": "Rànquing de ratxa seca en directe dels Estats Units: on fa més temps que no plou, des del sud-oest cap enfora, actualitzat cada hora.",
     "leadCity": "La ratxa seca més llarga dels EUA ara mateix és a {city}, {value} dies des de l'última pluja. De l'àrid sud-oest a les planes del sud, aquest rànquing en directe recull les {count} ciutats que fa més temps que no veuen la pluja, actualitzat cada hora.",
     "leadEmpty": "On fa més temps que no plou als EUA, al sud-oest o a Califòrnia? Quan arribin les lectures, aquest rànquing en directe ordenarà Phoenix, Las Vegas, Los Angeles, El Paso i més per dies sense pluja."
   },
   "dust-storm-china": {
-    "title": "Tempestes de sorra a la Xina — classificació en directe",
+    "title": "Tempestes de sorra a la Xina — Rànquing en directe",
     "label": "Xina",
     "metaTitle": "Tempestes de sorra a la Xina — on la pols és més densa, en directe",
     "metaDesc": "Classificació de pols del desert en directe per a la Xina: on l'aire porta més sorra quan els vents de primavera aixequen el Gobi, de Mongòlia Interior a Pequín, actualitzada cada hora.",
@@ -432,7 +432,7 @@
     "leadEmpty": "Aquí s'ordena la sorra mateixa, no la contaminació en general: el camp de pols del desert de CAMS, perquè una tempesta de primavera vinguda del Gobi hi aparegui pel que és en lloc de diluir-se dins l'AQI. Les xifres arribaran amb la passada del model."
   },
   "dust-storm-iran": {
-    "title": "Tempestes de pols a l'Iran — rànquing en directe",
+    "title": "Tempestes de pols a l'Iran — Rànquing en directe",
     "label": "Iran",
     "metaTitle": "Tempestes de pols a l'Iran — on l'aire és més carregat en directe",
     "metaDesc": "Rànquing de pols del desert en directe de l'Iran: on la pols en suspensió és més densa ara mateix, del Khuzestan a la conca del Sistan, actualitzat cada hora.",
@@ -504,7 +504,7 @@
     "leadEmpty": "On noten més calor els EAU ara mateix, a la costa o a l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Dubai, Abu Dhabi, Sharjah, Al-Ain i més per temperatura aparent."
   },
   "fire-brazil": {
-    "title": "Risc d'Incendi al Brasil — Rànquing en Directe",
+    "title": "Risc d'incendi al Brasil — Rànquing en directe",
     "label": "Brasil",
     "metaTitle": "Risc d'incendi al Brasil — on el risc és més alt en directe",
     "metaDesc": "Rànquing del risc d'incendi en directe del Brasil: on la calor, la sequedat i el vent se sumen en el risc més alt ara mateix, del Cerrado al sud de l'Amazònia, actualitzat cada hora.",
@@ -616,7 +616,7 @@
     "leadEmpty": "Avui la boira és més densa a les valls fluvials o la haar s'ha assegut a la costa est? Així que arribin les lectures de visibilitat, aquest rànquing ordenarà Londres, Manchester, Bristol, York i Aberdeen, del lloc més emboirat cap avall."
   },
   "frost-brazil": {
-    "title": "Glaçades al Brasil — classificació en directe",
+    "title": "Glaçades al Brasil — Rànquing en directe",
     "label": "Brasil",
     "metaTitle": "Glaçades al Brasil — les nits més fredes en directe",
     "metaDesc": "Classificació de glaçades en directe per al Brasil: on baixa més la mínima d'aquesta nit, als estats del sud i al cinturó cafeter, actualitzada cada hora.",
@@ -624,7 +624,7 @@
     "leadEmpty": "El Brasil és un país tropical amb un problema de glaçades: l'altiplà del sud queda prou alt, i prou lluny de l'equador, perquè un front fred del sud posi el cinturó cafeter sota zero. Tan bon punt arriben les dades, la classificació ordena Curitiba, Porto Alegre, São Paulo, Belo Horizonte i més per mínima nocturna."
   },
   "frost-france": {
-    "title": "Glaçades a França — classificació en directe",
+    "title": "Glaçades a França — Rànquing en directe",
     "label": "França",
     "metaTitle": "Glaçades a França — les nits més fredes en directe",
     "metaDesc": "Classificació de glaçades en directe per a França: on baixa més la mínima d'aquesta nit, de les valls de l'est als vinyars, actualitzada cada hora.",
@@ -648,7 +648,7 @@
     "leadEmpty": "On serà més forta la gelada d'Irlanda aquesta nit, a les Midlands o a l'oest? Quan arribin les lectures, aquest rànquing en directe ordenarà Athlone, Mullingar, Birr, Kilkenny i més per mínima nocturna."
   },
   "frost-norway": {
-    "title": "Gelada a Noruega — classificació en directe",
+    "title": "Gelada a Noruega — Rànquing en directe",
     "label": "Noruega",
     "metaTitle": "Gelada a Noruega — les nits més fredes en directe",
     "metaDesc": "Classificació de gelades en directe per a Noruega: on baixa més la mínima nocturna, de les valls interiors on s'embassa l'aire fred als altiplans del nord, actualitzada cada hora.",
@@ -656,7 +656,7 @@
     "leadEmpty": "El rècord de fred noruec, −51,4 °C, es va marcar a Karasjok el dia de Cap d'Any de 1886 exactament així: nit clara, sense vent i un fons de vall on el fred es va poder acumular. Les mínimes d'aquesta nit s'ordenaran tan bon punt arribin les previsions."
   },
   "frost-spain": {
-    "title": "Glaçades a Espanya — classificació en directe",
+    "title": "Glaçades a Espanya — Rànquing en directe",
     "label": "Espanya",
     "metaTitle": "Glaçades a Espanya — les nits més fredes en directe",
     "metaDesc": "Classificació de glaçades en directe per a Espanya: on baixa més la mínima d'aquesta nit, de la Meseta al litoral, actualitzada cada hora.",
@@ -664,7 +664,7 @@
     "leadEmpty": "L'Espanya peninsular és un altiplà amb una vora de costa al voltant, i tots dos tenen hiverns diferents: Terol i Molina de Aragón registren les mínimes més baixes de la península mentre Màlaga es queda deu graus per damunt aquella mateixa nit. Tan bon punt arriben les dades, la classificació ordena Madrid, Burgos, Saragossa, Valladolid i més per mínima nocturna."
   },
   "frost-turkey": {
-    "title": "Glaçades a Turquia — classificació en directe",
+    "title": "Glaçades a Turquia — Rànquing en directe",
     "label": "Turquia",
     "metaTitle": "Glaçades a Turquia — les nits més fredes en directe",
     "metaDesc": "Classificació de glaçades en directe per a Turquia: on baixa més la mínima d'aquesta nit, d'Anatòlia oriental al litoral egeu, actualitzada cada hora.",
@@ -825,7 +825,7 @@
   },
   "heatwave-china": {
     "title": "Onada de calor a la Xina — Temperatures en directe",
-    "label": "la Xina",
+    "label": "Xina",
     "metaTitle": "Onada de calor a la Xina — les ciutats més caloroses en directe",
     "metaDesc": "Rànquing de calor en directe de la Xina: les ciutats més caloroses, de les 'ciutats forn' de la conca del Iang-Tsé a la depressió de Turpan, ordenades per temperatura i actualitzades cada hora.",
     "leadCity": "El punt més calorós de la Xina en aquest moment és {city}, amb {value} °C. De les 'ciutats forn' de la conca del Iang-Tsé fins a la depressió de Turpan, a Xinjiang, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
@@ -1171,7 +1171,7 @@
     "title": "Onada de calor al Paraguai — Rànquing de temperatures",
     "label": "Paraguai",
     "metaTitle": "Calor al Paraguai — quines ciutats són més caloroses avui",
-    "metaDesc": "Una lectura en directe de la calor paraguaiana, del Chaco sec a la vall del Paranà, a l'est, amb cada gran ciutat ordenada per temperatura i actualitzada cada hora.",
+    "metaDesc": "Una lectura en directe de la calor paraguaiana, del Chaco sec a la vall del Paraná, a l'est, amb cada gran ciutat ordenada per temperatura i actualitzada cada hora.",
     "leadCity": "L'estiu al Paraguai va de desembre a febrer, i {city} registra ara la temperatura més alta del país, {value} °C. El Chaco, a l'oest del riu Paraguai, es rosteix més que l'est humit, i un viento norte càlid i humit fa pujar les lectures fins que un front fred el trenca. Cada hora nova porta un ordre nou per a les {count} ciutats.",
     "leadEmpty": "Quina meitat del país és més calorosa avui, el Chaco sec o l'est humit? Tan bon punt arribin les temperatures, aquesta pàgina llistarà Asunción, Filadelfia, Mariscal Estigarribia, Concepción i Encarnación, amb la més calorosa al capdamunt."
   },
@@ -1195,7 +1195,7 @@
     "title": "Onada de calor a Polònia — Temperatures en directe",
     "label": "Polònia",
     "metaTitle": "Calor a Polònia — les ciutats amb la lectura més alta",
-    "metaDesc": "La calor de Polònia, hora a hora: les grans ciutats ordenades per temperatura, de més calorosa a menys, de les terres baixes de l'oest fins a Mazòvia, reordenades cada hora.",
+    "metaDesc": "La calor de Polònia, hora a hora: les grans ciutats ordenades per temperatura, de més calorosa a menys, de les terres baixes de l'oest fins a Masòvia, reordenades cada hora.",
     "leadCity": "Enlloc de Polònia no fa ara mateix més calor que a {city}, amb {value} °C. La xafogor s'acumula primer a les terres baixes de la Gran Polònia i al curs mitjà del Vístula, on la plana oberta no ofereix cap resistència al sol; aquesta taula en directe ordena les {count} ciutats més caloroses del país i es refà cada hora.",
     "leadEmpty": "Quina ciutat polonesa és avui la més calorosa, una de la plana del Warta o una de la vall del Vístula? Tan bon punt arribin les primeres lectures, aquesta taula en directe ordenarà Poznań, Wrocław, Varsòvia, Zielona Góra i més per temperatura."
   },
@@ -1312,7 +1312,7 @@
     "leadEmpty": "El nord desèrtic és avui més calorós que les planes de l'est? La taula s'omple tan bon punt arriben les observacions i situa Dongola, Atbara, Kassala, Wad Madani i El Obeid per ordre de temperatura."
   },
   "heatwave-sweden": {
-    "title": "Onada de calor a Suècia — temperatures en directe",
+    "title": "Onada de calor a Suècia — Temperatures en directe",
     "label": "Suècia",
     "metaTitle": "Onada de calor a Suècia — les localitats més càlides en directe",
     "metaDesc": "Classificació de calor en directe per a Suècia: les localitats més càlides de les planes d'Escània a la vall del Mälaren, i fins on arriba la calor cap al nord, actualitzada cada hora.",
@@ -1385,7 +1385,7 @@
   },
   "heatwave-uk": {
     "title": "Onada de calor al Regne Unit — Temperatures en directe",
-    "label": "el Regne Unit",
+    "label": "Regne Unit",
     "metaTitle": "Onada de calor al Regne Unit — les ciutats més caloroses en directe",
     "metaDesc": "Rànquing de calor en directe del Regne Unit: les ciutats més caloroses, del sud-est d'Anglaterra cap al nord, ordenades per temperatura i actualitzades cada hora.",
     "leadCity": "Ara mateix, el lloc més calorós del Regne Unit és {city}, amb {value} °C. Del sud-est d'Anglaterra —on la calor britànica arriba al màxim— cap al nord del país, aquest rànquing en directe recull les {count} ciutats més caloroses, actualitzat cada hora.",
@@ -1409,7 +1409,7 @@
   },
   "heatwave-usa": {
     "title": "Onada de calor als EUA — Temperatures en directe",
-    "label": "els EUA",
+    "label": "Estats Units",
     "metaTitle": "Onada de calor als EUA — les ciutats més caloroses en directe",
     "metaDesc": "Rànquing de calor en directe dels EUA: les ciutats més caloroses, del sud-oest desèrtic a les planes del sud, ordenades per temperatura i actualitzades cada hora.",
     "leadCity": "Ara mateix, el lloc més calorós dels EUA és {city}, amb {value} °C. Del sud-oest desèrtic i la Vall de la Mort fins a les planes del sud, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
@@ -1456,12 +1456,12 @@
     "leadEmpty": "On fa més calor a Zimbàbue ara mateix, al lowveld del Zambezi o a l'Highveld? Quan arribin les lectures, aquest rànquing en directe ordenarà Harare, Bulawayo, Mutare i més per temperatura."
   },
   "heavy-rain-argentina": {
-    "title": "Pluges intenses a l'Argentina — rànquing en directe",
+    "title": "Pluja intensa a l'Argentina — Rànquing en directe",
     "label": "Argentina",
     "metaTitle": "Pluges intenses a l'Argentina — les ciutats més plujoses en directe",
     "metaDesc": "Rànquing de pluja en directe de l'Argentina: on les dues hores vinents deixen més aigua, del Litoral i la Pampa al Cuyo sec, actualitzat cada hora.",
     "leadCity": "La pluja més intensa de l'Argentina cau ara sobre {city}, amb {value} mm previstos en dues hores. La precipitació decreix del nord-est al sud-oest travessant el país: Misiones rep gairebé dos metres l'any, Mendoza tot just una cinquena part d'un. {count} ciutats, reordenades cada hora.",
-    "leadEmpty": "La Pampa dona pluja en quantitat més que en freqüència: una línia de tempestes d'estiu pot deixar cent mil·límetres en un poble i passar de llarg pel següent. Quan arribi el nowcast, el rànquing ordenarà Buenos Aires, Rosario, Córdoba, Posadas i més per mil·límetres."
+    "leadEmpty": "La Pampa dona pluja en quantitat més que en freqüència: una línia de tempestes d'estiu pot deixar cent mil·límetres en un poble i passar de llarg pel següent. Quan arribi la previsió immediata, el rànquing ordenarà Buenos Aires, Rosario, Córdoba, Posadas i més per mil·límetres."
   },
   "heavy-rain-bangladesh": {
     "title": "Pluja intensa a Bangladesh — Rànquing de precipitació en directe",
@@ -1488,12 +1488,12 @@
     "leadEmpty": "On plou amb més força al Camerun en aquesta hora? Tan bon punt la previsió immediata tingui xifres, aquesta pàgina ordenarà Douala, Kribi, Bamenda, Yaoundé i Ngaoundéré pels mil·límetres que han de caure."
   },
   "heavy-rain-china": {
-    "title": "Pluges intenses a la Xina — classificació en directe",
+    "title": "Pluges intenses a la Xina — Rànquing en directe",
     "label": "Xina",
     "metaTitle": "Pluges intenses a la Xina — les ciutats més plujoses en directe",
     "metaDesc": "Classificació de pluja en directe per a la Xina: on cauran més mil·límetres les dues hores vinents, de la conca del Iang-Tsé sota el front meiyu a la costa meridional, actualitzada cada hora.",
     "leadCity": "La pluja més intensa de la Xina cau ara sobre {city}, amb {value} mm previstos en dues hores. Des del juny el front meiyu s'atura damunt del Iang-Tsé: una franja de pluja capaç de quedar-se setmanes sobre les mateixes províncies, i per això les pitjors riuades del país són cosa de l'estiu. {count} ciutats, reordenades cada hora.",
-    "leadEmpty": "El front de les pluges de les prunes s'aparca cada juny al llarg del Iang-Tsé i gairebé no es mou, mentre que l'extrem sud ja és en temporada de tifons. Tan bon punt arribi el nowcast, aquesta classificació ordenarà Xangai, Wuhan, Chongqing, Canton i la resta per mil·límetres."
+    "leadEmpty": "El front de les pluges de les prunes s'aparca cada juny al llarg del Iang-Tsé i gairebé no es mou, mentre que l'extrem sud ja és en temporada de tifons. Tan bon punt arribi la previsió immediata, aquesta classificació ordenarà Xangai, Wuhan, Chongqing, Canton i la resta per mil·límetres."
   },
   "heavy-rain-colombia": {
     "title": "Pluja intensa a Colòmbia — Previsió immediata",
@@ -1512,12 +1512,12 @@
     "leadEmpty": "Costa Rica encabeix dos règims de pluja en pocs centenars de quilòmetres de muntanyes, i per això San José, Alajuela, Heredia, Puntarenas i Pérez Zeledón poden acabar en gairebé qualsevol ordre. La taula comença quan comencen les dades."
   },
   "heavy-rain-denmark": {
-    "title": "Pluges intenses a Dinamarca — classificació en directe",
+    "title": "Pluja intensa a Dinamarca — Rànquing en directe",
     "label": "Dinamarca",
     "metaTitle": "Pluges intenses a Dinamarca — les localitats més plujoses en directe",
     "metaDesc": "Classificació de pluja en directe per a Dinamarca: on cauran més mil·límetres les dues hores vinents, de l'aiguat jutlandès al clavegueram de Copenhaguen, actualitzada cada hora.",
     "leadCity": "{city} s'emporta ara mateix la pluja més intensa de Dinamarca: {value} mm previstos en dues hores. Un skybrud fa mal en minuts aquí perquè el terreny és pla, de manera que allò que cau ha de baixar pel clavegueram en lloc d'escolar-se cap a un altre lloc. {count} localitats per precipitació, hora rere hora.",
-    "leadEmpty": "El problema danès amb la pluja és el drenatge, no el pendent: l'aiguat del 2 de juliol de 2011 va deixar uns 150 mm sobre Copenhaguen en un parell d'hores. Tan bon punt arribi el nowcast, aquesta classificació ordenarà Aarhus, Odense, Aalborg, Copenhaguen i la resta per mil·límetres."
+    "leadEmpty": "El problema danès amb la pluja és el drenatge, no el pendent: l'aiguat del 2 de juliol de 2011 va deixar uns 150 mm sobre Copenhaguen en un parell d'hores. Tan bon punt arribi la previsió immediata, aquesta classificació ordenarà Aarhus, Odense, Aalborg, Copenhaguen i la resta per mil·límetres."
   },
   "heavy-rain-ecuador": {
     "title": "Pluja intensa a l'Equador — Previsió immediata",
@@ -1552,12 +1552,12 @@
     "leadEmpty": "Roatán i les illes de la Badia recullen la mateixa humitat caribenya que la costa continental, mentre que Tegucigalpa seu ben amunt, en una conca de muntanya. Les primeres xifres ordenaran San Pedro Sula, La Ceiba, El Progreso, Choluteca i la capital per precipitació."
   },
   "heavy-rain-iceland": {
-    "title": "Pluges intenses a Islàndia — classificació en directe",
+    "title": "Pluja intensa a Islàndia — Rànquing en directe",
     "label": "Islàndia",
     "metaTitle": "Pluges intenses a Islàndia — els punts més plujosos en directe",
     "metaDesc": "Classificació de pluja en directe per a Islàndia: on cauran més mil·límetres les dues hores vinents, de la costa sud sota els casquets al nord més sec, actualitzada cada hora.",
     "leadCity": "La pluja més forta d'Islàndia cau ara sobre {city}: {value} mm en dues hores. La costa sud n'atrapa gairebé tot: l'aire atlàntic va de dret contra el Mýrdalsjökull i el Vatnajökull i deixa l'aigua en pujar-los, cosa que deixa el nord a l'ombra de pluja del darrere. {count} punts, actualitzats cada hora.",
-    "leadEmpty": "Vík í Mýrdal recull força més de 2.000 mm l'any, mentre que Akureyri, uns centenars de quilòmetres al nord i darrere els casquets, en rep una fracció. Tan bon punt arribi el nowcast, la classificació mostrarà el repartiment d'avui."
+    "leadEmpty": "Vík í Mýrdal recull força més de 2.000 mm l'any, mentre que Akureyri, uns centenars de quilòmetres al nord i darrere els casquets, en rep una fracció. Tan bon punt arribi la previsió immediata, la classificació mostrarà el repartiment d'avui."
   },
   "heavy-rain-india": {
     "title": "Pluja intensa a l'Índia — Seguiment en directe",
@@ -1600,12 +1600,12 @@
     "leadEmpty": "Quina banda del país rep la pluja en aquest moment, la costa est amarada pel tengkujuh o l'altra riba del mar de la Xina Meridional? Així que arribin les lectures, aquest rànquing ordenarà Kuantan, Kota Bharu, Kuching, Sandakan i més per precipitació."
   },
   "heavy-rain-mexico": {
-    "title": "Pluges Intenses a Mèxic — Rànquing en Directe",
+    "title": "Pluja intensa a Mèxic — Rànquing en directe",
     "label": "Mèxic",
     "metaTitle": "Pluges intenses a Mèxic — les ciutats més plujoses en directe",
     "metaDesc": "Rànquing de pluja en directe de Mèxic: on les dues hores vinents deixen més aigua, de la costa del Golf al vessant del Pacífic sota el monsó d'estiu, actualitzat cada hora.",
     "leadCity": "La pluja més intensa de Mèxic cau ara sobre {city}, amb {value} mm previstos en dues hores. Gairebé tota la pluja del país cau entre juny i octubre i quasi res fora d'aquests mesos — una estació humida tan concentrada que una sola tempesta pot descarregar en una tarda el total d'un mes. {count} ciutats, reordenades cada hora.",
-    "leadEmpty": "La Sierra Madre parteix en dos la pluja del país: el vessant del Golf recull la humitat de l'est, el del Pacífic espera el monsó i els sistemes tropicals que el segueixen. Quan arribi el nowcast, el rànquing ordenarà Ciutat de Mèxic, Veracruz, Villahermosa, Acapulco i més per mil·límetres."
+    "leadEmpty": "La Sierra Madre parteix en dos la pluja del país: el vessant del Golf recull la humitat de l'est, el del Pacífic espera el monsó i els sistemes tropicals que el segueixen. Quan arribi la previsió immediata, el rànquing ordenarà Ciutat de Mèxic, Veracruz, Villahermosa, Acapulco i més per mil·límetres."
   },
   "heavy-rain-mozambique": {
     "title": "Pluja a Moçambic — Previsió immediata en directe",
@@ -1624,20 +1624,20 @@
     "leadEmpty": "La pluja més forta de Nigèria de les pròximes hores pot caure tant als estuaris del litoral com a l'altiplà de Mambilla. Quan es refresqui la previsió immediata, aquest rànquing llistarà Port Harcourt, Warri, Calabar i Uyo per precipitació esperada."
   },
   "heavy-rain-norway": {
-    "title": "Pluges intenses a Noruega — classificació en directe",
+    "title": "Pluja intensa a Noruega — Rànquing en directe",
     "label": "Noruega",
     "metaTitle": "Pluges intenses a Noruega — les localitats més plujoses en directe",
     "metaDesc": "Classificació de pluja en directe per a Noruega: on cauran més mil·límetres les dues hores vinents quan la humitat atlàntica puja pels vessants occidentals, actualitzada cada hora.",
     "leadCity": "El punt més plujós de Noruega en aquesta hora és {city}, amb {value} mm previstos en dues hores. En aquella costa el mecanisme no canvia mai: l'aire atlàntic humit topa amb la primera paret de muntanya, no li queda més camí que amunt, i amunt vol dir pluja. {count} localitats, reordenades cada hora.",
-    "leadEmpty": "Bergen recull uns 2.250 mm l'any i va arribar a encadenar 85 dies sense cap de sec: els vessants occidentals escorren cada front atlàntic que hi arriba. Tan bon punt arribi el nowcast, la classificació ordenarà Bergen, Ålesund, Florø, Stavanger i la resta per mil·límetres."
+    "leadEmpty": "Bergen recull uns 2.250 mm l'any i va arribar a encadenar 85 dies sense cap de sec: els vessants occidentals escorren cada front atlàntic que hi arriba. Tan bon punt arribi la previsió immediata, la classificació ordenarà Bergen, Ålesund, Florø, Stavanger i la resta per mil·límetres."
   },
   "heavy-rain-pakistan": {
-    "title": "Pluges intenses al Pakistan — rànquing en directe",
+    "title": "Pluja intensa al Pakistan — Rànquing en directe",
     "label": "Pakistan",
     "metaTitle": "Pluges intenses al Pakistan — les ciutats més plujoses en directe",
     "metaDesc": "Rànquing de pluja en directe del Pakistan: on les dues hores vinents deixen més aigua, de la plana del Panjab al delta del Sind sota el monsó d'estiu, actualitzat cada hora.",
     "leadCity": "La pluja més intensa del Pakistan cau ara sobre {city}, amb {value} mm previstos en dues hores. El monsó arriba al juliol i se'n va al setembre, i el que cau aquelles setmanes decideix l'any: el 2022 va deixar sota l'aigua un terç del país. {count} ciutats, reordenades cada hora.",
-    "leadEmpty": "Al Pakistan la pluja és cosa de setmanes, no de mesos: el monsó entra pel sud-est, es trenca contra els contraforts de l'Himàlaia i deixa el Balutxistan gairebé intacte. Quan arribi el nowcast, el rànquing ordenarà Karachi, Lahore, Islamabad, Peshawar i més per mil·límetres."
+    "leadEmpty": "Al Pakistan la pluja és cosa de setmanes, no de mesos: el monsó entra pel sud-est, es trenca contra els contraforts de l'Himàlaia i deixa el Balutxistan gairebé intacte. Quan arribi la previsió immediata, el rànquing ordenarà Karachi, Lahore, Islamabad, Peshawar i més per mil·límetres."
   },
   "heavy-rain-panama": {
     "title": "Pluja intensa a Panamà — Seguiment en directe",
@@ -1649,7 +1649,7 @@
   },
   "heavy-rain-philippines": {
     "title": "Pluja intensa a les Filipines — Seguiment en directe",
-    "label": "les Filipines",
+    "label": "Filipines",
     "metaTitle": "Pluja intensa a les Filipines — on plou amb més força en directe",
     "metaDesc": "Rànquing de pluja en directe de les Filipines: on les pluges del monsó i dels tifons són més intenses ara mateix a les illes, actualitzat cada hora.",
     "leadCity": "Ara mateix, la pluja més intensa de les Filipines és a {city}, amb {value} mm en la finestra de previsió immediata. A mesura que el monsó habagat i els tifons de pas amaren les illes, aquest rànquing en directe recull les {count} ciutats més plujoses del país, actualitzat cada hora.",
@@ -1672,12 +1672,12 @@
     "leadEmpty": "La pluja de l'illa cau amb més força a la zona humida del sud-oest o sobre les planes de l'est? El rànquing s'omple amb la primera previsió immediata: Colombo, Ratnapura, Galle, Kalutara i Matara, amb la ciutat més plujosa al davant."
   },
   "heavy-rain-sweden": {
-    "title": "Pluges intenses a Suècia — classificació en directe",
+    "title": "Pluja intensa a Suècia — Rànquing en directe",
     "label": "Suècia",
     "metaTitle": "Pluges intenses a Suècia — les localitats més plujoses en directe",
     "metaDesc": "Classificació de pluja en directe per a Suècia: on cauran més mil·límetres les dues hores vinents, de la tempesta d'estiu aturada a l'interior als fronts atlàntics de la costa oest, actualitzada cada hora.",
-    "leadCity": "El nowcast deixa la pluja més intensa de Suècia sobre {city}: {value} mm en dues hores. La pitjor pluja sueca no és la frontal que amara la costa oest tot un dia, sinó la tempesta d'estiu que deixa d'avançar damunt d'una sola localitat, com va viure Gävle l'agost del 2021 amb més de 160 mm en una nit. {count} localitats, reordenades cada hora.",
-    "leadEmpty": "Una tempesta aturada pot deixar la pluja d'un mes sobre una localitat sueca mentre la veïna es queda seca: per això aquí s'ordena localitat per localitat i no per província. Les xifres arribaran quan ho faci el nowcast."
+    "leadCity": "La previsió immediata deixa la pluja més intensa de Suècia sobre {city}: {value} mm en dues hores. La pitjor pluja sueca no és la frontal que amara la costa oest tot un dia, sinó la tempesta d'estiu que deixa d'avançar damunt d'una sola localitat, com va viure Gävle l'agost del 2021 amb més de 160 mm en una nit. {count} localitats, reordenades cada hora.",
+    "leadEmpty": "Una tempesta aturada pot deixar la pluja d'un mes sobre una localitat sueca mentre la veïna es queda seca: per això aquí s'ordena localitat per localitat i no per província. Les xifres arribaran quan ho faci la previsió immediata."
   },
   "heavy-rain-taiwan": {
     "title": "Xàfecs a Taiwan — Seguiment de pluja en directe",
@@ -1705,7 +1705,7 @@
   },
   "heavy-rain-uk": {
     "title": "Pluja intensa al Regne Unit — Seguiment en directe",
-    "label": "el Regne Unit",
+    "label": "Regne Unit",
     "metaTitle": "Pluja intensa al Regne Unit — on plou amb més força en directe",
     "metaDesc": "Rànquing de pluja en directe del Regne Unit: on els fronts atlàntics descarreguen més pluja ara mateix, dels turons de l'oest cap a l'est, actualitzat cada hora.",
     "leadCity": "Ara mateix, la pluja més intensa del Regne Unit és a {city}, amb {value} mm en la finestra de previsió immediata. A mesura que els fronts atlàntics s'amunteguen als turons de l'oest, aquest rànquing en directe recull les {count} ciutats més plujoses del país, actualitzat cada hora.",
@@ -1920,7 +1920,7 @@
     "leadEmpty": "Com és de càlida la Mediterrània al voltant de Xipre avui, als centres turístics del sud o a les badies de l'oest? Quan arribin les primeres lectures, aquest rànquing situarà Limassol, Làrnaca, Agia Napa, Protaras i Pafos per temperatura del mar."
   },
   "sea-temperature-egypt": {
-    "title": "Temperatura del mar a Egipte — classificació en directe",
+    "title": "Temperatura del mar a Egipte — Rànquing en directe",
     "label": "Egipte",
     "metaTitle": "Temperatura del mar a Egipte — l'aigua de bany més càlida en directe",
     "metaDesc": "Classificació en directe de la temperatura del mar per a Egipte: on l'aigua és més càlida ara mateix, a les costes del Mediterrani i del mar Roig, actualitzada cada hora.",
@@ -1960,7 +1960,7 @@
     "leadEmpty": "On és més càlid el mar d'Espanya ara mateix, al Mediterrani o a les Canàries? Quan arribin les lectures, aquest rànquing en directe ordenarà Màlaga, València, Palma, Las Palmas i més per temperatura del mar."
   },
   "sea-temperature-thailand": {
-    "title": "Temperatura del mar a Tailàndia — classificació en directe",
+    "title": "Temperatura del mar a Tailàndia — Rànquing en directe",
     "label": "Tailàndia",
     "metaTitle": "Temperatura del mar a Tailàndia — l'aigua de bany més càlida en directe",
     "metaDesc": "Classificació en directe de la temperatura del mar per a Tailàndia: on l'aigua és més càlida ara mateix, a les costes del golf i del mar d'Andaman, actualitzada cada hora.",
@@ -1992,7 +1992,7 @@
     "leadEmpty": "On neva més al Canadà ara mateix, a les Rocalloses o al cinturó de neu del Quebec? Quan arribin les lectures, aquest rànquing en directe ordenarà Ciutat de Quebec, St. John's, Sudbury, Whistler i més per neu fresca."
   },
   "snow-denmark": {
-    "title": "Neu a Dinamarca — classificació en directe",
+    "title": "Neu a Dinamarca — Rànquing en directe",
     "label": "Dinamarca",
     "metaTitle": "Neu a Dinamarca — les localitats amb més neu en directe",
     "metaDesc": "Classificació de neu en directe per a Dinamarca: on cau més neu fresca, de Bornholm en ple Bàltic als camps oberts de Jutlàndia, actualitzada cada hora.",
@@ -2008,7 +2008,7 @@
     "leadEmpty": "On neva més a Finlàndia ara mateix, a Lapònia o al sud? Quan arribin les lectures, aquest rànquing en directe ordenarà Levi, Kuusamo, Rovaniemi, Kajaani i més per neu fresca."
   },
   "snow-iceland": {
-    "title": "Neu a Islàndia — classificació en directe",
+    "title": "Neu a Islàndia — Rànquing en directe",
     "label": "Islàndia",
     "metaTitle": "Neu a Islàndia — els punts amb més neu en directe",
     "metaDesc": "Classificació de neu en directe per a Islàndia: on cau més neu fresca, de la península de Tröllaskagi al nord als colls de muntanya, actualitzada cada hora.",
@@ -2053,7 +2053,7 @@
     "metaTitle": "Neu fresca a Rússia — les ciutats amb més neu en directe",
     "metaDesc": "Rànquing de neu en directe de Rússia: on cau més neu fresca ara mateix, de la plana europea a Sibèria, actualitzat cada hora.",
     "leadCity": "La major nevada fresca de Rússia ara mateix és a {city}, amb {value} cm previstos per a la setmana vinent. De la plana europea als Urals i Sibèria, aquest rànquing en directe recull les {count} ciutats amb més neu del país, actualitzat cada hora.",
-    "leadEmpty": "On està nevant més a Rússia ara mateix, a la plana europea o a Sibèria? Quan arribin les lectures, aquest rànquing en directe ordenarà Moscou, Iekaterinburg, Novosibirsk, Múrmansk i més per neu fresca."
+    "leadEmpty": "On està nevant més a Rússia ara mateix, a la plana europea o a Sibèria? Quan arribin les lectures, aquest rànquing en directe ordenarà Moscou, Iekaterinburg, Novossibirsk, Múrmansk i més per neu fresca."
   },
   "snow-slovakia": {
     "title": "Neu fresca a Eslovàquia — Rànquing en directe",
@@ -2120,7 +2120,7 @@
     "leadEmpty": "Aquest rànquing espera les primeres mesures de vent. Quan arribin, Ostende, Bruges, Gant i Brussel·les ocuparan el seu lloc per velocitat, amb la costa exposada del mar del Nord normalment per davant de l'interior arrecerat."
   },
   "storm-brazil": {
-    "title": "Temporals al Brasil — Rànquing de Vent en Directe",
+    "title": "Temporals al Brasil — Rànquing de vent en directe",
     "label": "Brasil",
     "metaTitle": "Temporals al Brasil — les ciutats més ventoses en directe",
     "metaDesc": "Rànquing de vent en directe del Brasil: quines ciutats reben el vent més fort quan els ciclons del sud es formen davant la costa, de Rio Grande do Sul al litoral de São Paulo, actualitzat cada hora.",
@@ -2152,7 +2152,7 @@
     "leadEmpty": "Les velocitats del vent encara no han arribat. Quan ho facin, Praga, Plzeň, Ústí nad Labem, Liberec i Hradec Králové s'ordenaran del vent més fort cap avall, amb les poblacions de carena normalment ben amunt de la llista."
   },
   "storm-denmark": {
-    "title": "Temporal a Dinamarca — classificació de vent en directe",
+    "title": "Temporals a Dinamarca — classificació de vent en directe",
     "label": "Dinamarca",
     "metaTitle": "Temporal a Dinamarca — les localitats més ventoses en directe",
     "metaDesc": "Classificació de vent en directe per a Dinamarca: on bufa més fort quan les depressions travessen el mar del Nord, de les dunes de Jutlàndia fins al Sund, actualitzada cada hora.",
@@ -2232,7 +2232,7 @@
     "leadEmpty": "Fins a quin punt és tempestuós el Japó ara mateix, a Okinawa i Kyushu o a la costa del Pacífic? Quan arribin les lectures, aquest rànquing en directe ordenarà Naha, Kagoshima, Tòquio, Osaka i més per velocitat del vent."
   },
   "storm-mexico": {
-    "title": "Huracans i Tempestes a Mèxic — Rànquing de Vent en Directe",
+    "title": "Huracans i tempestes a Mèxic — Rànquing de vent en directe",
     "label": "Mèxic",
     "metaTitle": "Huracans i tempestes a Mèxic — les ciutats més ventoses en directe",
     "metaDesc": "Rànquing de vent en directe de Mèxic: quines ciutats reben el vent més fort, de la costa dels huracans al Pacífic fins al Yucatán i el Golf, actualitzat cada hora.",
@@ -2288,7 +2288,7 @@
     "leadEmpty": "Fins a quin punt és tempestuosa Espanya ara mateix, a Galícia o a l'estret de Gibraltar? Quan arribin les lectures, aquest rànquing en directe ordenarà la Corunya, Bilbao, Tarifa, Barcelona i més per velocitat del vent."
   },
   "storm-sweden": {
-    "title": "Temporal a Suècia — classificació de vent en directe",
+    "title": "Temporals a Suècia — classificació de vent en directe",
     "label": "Suècia",
     "metaTitle": "Temporal a Suècia — les localitats més ventoses en directe",
     "metaDesc": "Classificació de vent en directe per a Suècia: on bufa més fort quan entren les depressions atlàntiques, de la costa d'Escània al golf de Bòtnia, actualitzada cada hora.",
@@ -2297,7 +2297,7 @@
   },
   "storm-uk": {
     "title": "Temporals al Regne Unit — Vent i pluja en directe",
-    "label": "el Regne Unit",
+    "label": "Regne Unit",
     "metaTitle": "Temporals al Regne Unit — les ciutats més ventoses en directe",
     "metaDesc": "Rànquing de vent en directe del Regne Unit: les ciutats més ventoses quan passen les depressions atlàntiques, de la costa oest exposada cap a l'interior, actualitzat cada hora.",
     "leadCity": "Ara mateix, el lloc més ventós del Regne Unit és {city}, amb {value} km/h. A mesura que les depressions atlàntiques entren des de l'oest, aquest rànquing en directe recull les {count} ciutats més ventoses del país, actualitzat cada hora.",
@@ -2336,7 +2336,7 @@
     "leadEmpty": "On fa més sol a Espanya avui, a Andalusia o a la costa del sud-est? Quan arribin les lectures, aquest rànquing en directe ordenarà Sevilla, Alacant, Múrcia, Almeria i més per hores de sol."
   },
   "tropical-nights-cyprus": {
-    "title": "Nits tropicals a Xipre — classificació en directe",
+    "title": "Nits tropicals a Xipre — Rànquing en directe",
     "label": "Xipre",
     "metaTitle": "Nits tropicals a Xipre — on les nits es mantenen més càlides en directe",
     "metaDesc": "Classificació de nits tropicals en directe per a Xipre: on la mínima nocturna es manté més alta ara, de la plana de Mesaoria als monts Troodos, actualitzada cada hora.",
@@ -2344,7 +2344,7 @@
     "leadEmpty": "On són més càlides les nits a Xipre ara mateix — a la plana de Mesaoria o a la costa? Tan bon punt arriben les dades, aquesta classificació en directe ordena Nicòsia, Limassol, Làrnaca, Pafos i més per mínima nocturna."
   },
   "tropical-nights-egypt": {
-    "title": "Nits tropicals a Egipte — classificació en directe",
+    "title": "Nits tropicals a Egipte — Rànquing en directe",
     "label": "Egipte",
     "metaTitle": "Nits tropicals a Egipte — on les nits es mantenen més càlides en directe",
     "metaDesc": "Classificació de nits tropicals en directe per a Egipte: on la mínima nocturna es manté més alta ara, del Gran Caire a la costa del mar Roig, actualitzada cada hora.",
@@ -2352,7 +2352,7 @@
     "leadEmpty": "On són més càlides les nits a Egipte ara mateix — al Gran Caire o a la costa del mar Roig? Tan bon punt arriben les dades, aquesta classificació en directe ordena el Caire, Alexandria, Gizeh, Luxor i més per mínima nocturna."
   },
   "tropical-nights-france": {
-    "title": "Nits tropicals a França — classificació en directe",
+    "title": "Nits tropicals a França — Rànquing en directe",
     "label": "França",
     "metaTitle": "Nits tropicals a França — on les nits es mantenen més càlides en directe",
     "metaDesc": "Classificació de nits tropicals en directe per a França: on la mínima nocturna es manté més alta ara, de la costa mediterrània al centre de París, actualitzada cada hora.",
@@ -2360,7 +2360,7 @@
     "leadEmpty": "On són més càlides les nits a França ara mateix — a la costa mediterrània o al centre de París? Tan bon punt arriben les dades, aquesta classificació en directe ordena París, Marsella, Lió, Niça i més per mínima nocturna."
   },
   "tropical-nights-greece": {
-    "title": "Nits tropicals a Grècia — classificació en directe",
+    "title": "Nits tropicals a Grècia — Rànquing en directe",
     "label": "Grècia",
     "metaTitle": "Nits tropicals a Grècia — on les nits es mantenen més càlides en directe",
     "metaDesc": "Classificació de nits tropicals en directe per a Grècia: on la mínima nocturna es manté més alta ara, de la conca d'Atenes a les illes de l'Egeu, actualitzada cada hora.",
@@ -2368,7 +2368,7 @@
     "leadEmpty": "On són més càlides les nits a Grècia ara mateix — a la conca d'Atenes o a les illes de l'Egeu? Tan bon punt arriben les dades, aquesta classificació en directe ordena Atenes, Tessalònica, Iràklio, Patres i més per mínima nocturna."
   },
   "tropical-nights-iraq": {
-    "title": "Nits tropicals a l'Iraq — classificació en directe",
+    "title": "Nits tropicals a l'Iraq — Rànquing en directe",
     "label": "Iraq",
     "metaTitle": "Nits tropicals a l'Iraq — on les nits es mantenen més càlides en directe",
     "metaDesc": "Classificació de nits tropicals en directe per a l'Iraq: on la mínima nocturna es manté més alta ara, del Xatt al-Arab als turons del nord, actualitzada cada hora.",
@@ -2376,7 +2376,7 @@
     "leadEmpty": "On són més càlides les nits a l'Iraq ara mateix — al Xatt al-Arab del sud o a les planes al voltant de Bagdad? Tan bon punt arriben les dades, aquesta classificació en directe ordena Bagdad, Bàssora, Mossul, Najaf i més per mínima nocturna."
   },
   "tropical-nights-israel": {
-    "title": "Nits tropicals a Israel — classificació en directe",
+    "title": "Nits tropicals a Israel — Rànquing en directe",
     "label": "Israel",
     "metaTitle": "Nits tropicals a Israel — on les nits es mantenen més càlides en directe",
     "metaDesc": "Classificació de nits tropicals en directe per a Israel: on la mínima nocturna es manté més alta ara, de la costa mediterrània a la vall del Jordà, actualitzada cada hora.",
@@ -2392,15 +2392,15 @@
     "leadEmpty": "On són més caloroses les nits d'Itàlia ara mateix, a les costes o a la plana del Po? Quan arribin les lectures, aquest rànquing en directe ordenarà Roma, Nàpols, Palerm, Milà i més per mínima nocturna."
   },
   "tropical-nights-japan": {
-    "title": "Nits tropicals al Japó — classificació en directe",
+    "title": "Nits tropicals al Japó — Rànquing en directe",
     "label": "Japó",
     "metaTitle": "Nits tropicals al Japó — on les nits es mantenen més càlides en directe",
     "metaDesc": "Classificació de nits tropicals en directe per al Japó: on la mínima nocturna es manté més alta ara, de la badia de Tòquio a les illes del sud, actualitzada cada hora.",
     "leadCity": "La nit més càlida al Japó en aquest moment és a {city}, on la mínima només baixa fins als {value} °C. L'agència meteorològica japonesa té una paraula pròpia per a la nit que no baixa mai dels 25 °C — nettaiya — i les compta cada estiu com a indicador de salut pública. Aquests són els {count} llocs que retenen més calor, actualitzat cada hora.",
-    "leadEmpty": "On són més càlides les nits al Japó ara mateix — a la plana de Kantō o a les illes del sud? Tan bon punt arriben les dades, aquesta classificació en directe ordena Tòquio, Osaka, Nagoya, Fukuoka i més per mínima nocturna."
+    "leadEmpty": "On són més càlides les nits al Japó ara mateix — a la plana de Kanto o a les illes del sud? Tan bon punt arriben les dades, aquesta classificació en directe ordena Tòquio, Osaka, Nagoya, Fukuoka i més per mínima nocturna."
   },
   "tropical-nights-portugal": {
-    "title": "Nits tropicals a Portugal — classificació en directe",
+    "title": "Nits tropicals a Portugal — Rànquing en directe",
     "label": "Portugal",
     "metaTitle": "Nits tropicals a Portugal — on les nits es mantenen més càlides en directe",
     "metaDesc": "Classificació de nits tropicals en directe per a Portugal: on la mínima nocturna es manté més alta ara, de l'interior de l'Alentejo a la costa atlàntica, actualitzada cada hora.",
@@ -2408,7 +2408,7 @@
     "leadEmpty": "On són més càlides les nits a Portugal ara mateix — a l'interior de l'Alentejo o a la costa atlàntica? Tan bon punt arriben les dades, aquesta classificació en directe ordena Lisboa, Porto, Braga, Faro i més per mínima nocturna."
   },
   "tropical-nights-saudi-arabia": {
-    "title": "Nits tropicals a l'Aràbia Saudita — classificació en directe",
+    "title": "Nits tropicals a l'Aràbia Saudita — Rànquing en directe",
     "label": "Aràbia Saudita",
     "metaTitle": "Nits tropicals a l'Aràbia Saudita — on les nits es mantenen més càlides en directe",
     "metaDesc": "Classificació de nits tropicals en directe per a l'Aràbia Saudita: on la mínima nocturna es manté més alta ara, de la costa del mar Roig a l'altiplà del Najd, actualitzada cada hora.",
@@ -2416,7 +2416,7 @@
     "leadEmpty": "On són més càlides les nits a l'Aràbia Saudita ara mateix — a la costa del mar Roig o a l'altiplà del Najd? Tan bon punt arriben les dades, aquesta classificació en directe ordena Riad, Jidda, la Meca, Dammam i més per mínima nocturna."
   },
   "tropical-nights-south-korea": {
-    "title": "Nits tropicals a Corea del Sud — classificació en directe",
+    "title": "Nits tropicals a Corea del Sud — Rànquing en directe",
     "label": "Corea del Sud",
     "metaTitle": "Nits tropicals a Corea del Sud — on les nits es mantenen més càlides en directe",
     "metaDesc": "Classificació de nits tropicals en directe per a Corea del Sud: on la mínima nocturna es manté més alta ara, del nucli dens de Seül a la costa sud, actualitzada cada hora.",
@@ -2432,7 +2432,7 @@
     "leadEmpty": "On són més caloroses les nits d'Espanya ara mateix, al litoral mediterrani o a Andalusia? Quan arribin les lectures, aquest rànquing en directe ordenarà Barcelona, València, Màlaga, Palma i més per mínima nocturna."
   },
   "tropical-nights-turkey": {
-    "title": "Nits tropicals a Turquia — classificació en directe",
+    "title": "Nits tropicals a Turquia — Rànquing en directe",
     "label": "Turquia",
     "metaTitle": "Nits tropicals a Turquia — on les nits es mantenen més càlides en directe",
     "metaDesc": "Classificació de nits tropicals en directe per a Turquia: on la mínima nocturna es manté més alta ara, de les costes egea i mediterrània a l'altiplà d'Anatòlia, actualitzada cada hora.",
@@ -2440,7 +2440,7 @@
     "leadEmpty": "On són més càlides les nits a Turquia ara mateix — a la costa mediterrània o a l'altiplà d'Anatòlia? Tan bon punt arriben les dades, aquesta classificació en directe ordena Istanbul, Esmirna, Antalya, Adana i més per mínima nocturna."
   },
   "tropical-nights-uae": {
-    "title": "Nits tropicals als EAU — classificació en directe",
+    "title": "Nits tropicals als EAU — Rànquing en directe",
     "label": "Emirats Àrabs Units",
     "metaTitle": "Nits tropicals als EAU — on les nits es mantenen més càlides en directe",
     "metaDesc": "Classificació de nits tropicals en directe per als Emirats Àrabs Units: on la mínima nocturna es manté més alta ara, de la costa del Golf al desert interior, actualitzada cada hora.",
@@ -2468,7 +2468,7 @@
     "label": "Xile",
     "metaTitle": "Índex UV a Xile — el sol més fort de l'Atacama cap al sud",
     "metaDesc": "Rànquing UV en directe per a Xile: al nord la radiació ultraviolada més alta mesurada mai en superfície, a l'extrem sud el forat d'ozó — revisat cada hora.",
-    "leadCity": "Xile s'estén per més de 4000 km de latitud, i ara mateix és {city} qui és sota el sol més fort de tots, amb un índex UV de {value}. L'Atacama guarda la radiació ultraviolada més alta mesurada mai a la superfície terrestre: altitud, un cel gairebé sense núvols i un aire tan sec que amb prou feines queda res que absorbeixi la radiació. Molt al sud hi actua el mecanisme contrari — a la primavera, el forat d'ozó antàrtic pot desplaçar-se damunt de Magallanes i apujar els valors on ningú no els espera. Els {count} més intensos es reordenen cada hora.",
+    "leadCity": "Xile s'estén per més de 4.000 km de latitud, i ara mateix és {city} qui és sota el sol més fort de tots, amb un índex UV de {value}. L'Atacama guarda la radiació ultraviolada més alta mesurada mai a la superfície terrestre: altitud, un cel gairebé sense núvols i un aire tan sec que amb prou feines queda res que absorbeixi la radiació. Molt al sud hi actua el mecanisme contrari — a la primavera, el forat d'ozó antàrtic pot desplaçar-se damunt de Magallanes i apujar els valors on ningú no els espera. Els {count} més intensos es reordenen cada hora.",
     "leadEmpty": "De l'altiplà fins a l'estret de Magallanes, Xile recorre gairebé tots els règims ultraviolats que existeixen. En el moment en què comencin les lectures, Arica, Iquique, Antofagasta, La Serena, Santiago i Punta Arenas s'ordenaran aquí per índex UV, el més dur al capdavant."
   },
   "uv-index-ecuador": {
@@ -2491,8 +2491,8 @@
     "title": "UV als Andes peruans — índex en directe",
     "label": "Perú",
     "metaTitle": "Índex UV al Perú — el sol de la serra en directe",
-    "metaDesc": "Rànquing UV en directe per al Perú: quant més fort treballa el sol per damunt dels 3000 m que a la costa coberta de boira, ciutat per ciutat, revisat cada hora.",
-    "leadCity": "{city} es troba ara mateix sota la radiació ultraviolada més intensa del Perú, amb un índex UV de {value}. El país queda prou a prop de l'equador perquè el sol del migdia estigui gairebé vertical tots els mesos de l'any, i la serra encara li treu per sobre un terç de l'atmosfera: Cusco, Juliaca i Puno s'alcen per damunt dels 3300 m en aire prim i sec, amb nevats que retornen la radiació cap amunt. A la costa, la garúa —la capa d'estrats que manté Lima grisa durant mesos— és l'única cosa que li lleva el fil de manera fiable. Els {count} valors més alts es reordenen cada hora.",
+    "metaDesc": "Rànquing UV en directe per al Perú: quant més fort treballa el sol per damunt dels 3.000 m que a la costa coberta de boira, ciutat per ciutat, revisat cada hora.",
+    "leadCity": "{city} es troba ara mateix sota la radiació ultraviolada més intensa del Perú, amb un índex UV de {value}. El país queda prou a prop de l'equador perquè el sol del migdia estigui gairebé vertical tots els mesos de l'any, i la serra encara li treu per sobre un terç de l'atmosfera: Cusco, Juliaca i Puno s'alcen per damunt dels 3.300 m en aire prim i sec, amb nevats que retornen la radiació cap amunt. A la costa, la garúa —la capa d'estrats que manté Lima grisa durant mesos— és l'única cosa que li lleva el fil de manera fiable. Els {count} valors més alts es reordenen cada hora.",
     "leadEmpty": "El Perú acull tres sols diferents: una costa sota els núvols, una serra on s'acaba l'aire i l'Amazònia a l'est. Tan bon punt arribin les lectures, Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima i Iquitos s'ordenaran aquí per índex UV, el més fort al capdavant."
   },
   "uv-index-south-africa": {
@@ -2520,7 +2520,7 @@
     "leadEmpty": "On es nota més fred a Finlàndia ara mateix, a Lapònia o a l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Sodankylä, Kuusamo, Rovaniemi, Kajaani i més per sensació de fred."
   },
   "wind-chill-iceland": {
-    "title": "Sensació tèrmica a Islàndia — classificació en directe",
+    "title": "Sensació tèrmica a Islàndia — Rànquing en directe",
     "label": "Islàndia",
     "metaTitle": "Sensació tèrmica a Islàndia — els valors més freds en directe",
     "metaDesc": "Classificació del refredament pel vent en directe per a Islàndia: on fa més fred un cop compta el vent, la xifra que aquí importa més que el termòmetre, actualitzada cada hora.",
@@ -2528,7 +2528,7 @@
     "leadEmpty": "Les previsions islandeses comencen pel vent per una raó: el termòmetre poques vegades baixa gaire, i el vent gairebé sempre fa el mal. Aquesta classificació ajunta tots dos, tan bon punt arribin les dues lectures."
   },
   "wind-chill-kazakhstan": {
-    "title": "Sensació de fred pel vent al Kazakhstan — classificació en directe",
+    "title": "Sensació de fred pel vent al Kazakhstan — Rànquing en directe",
     "label": "Kazakhstan",
     "metaTitle": "Sensació de fred pel vent al Kazakhstan — on fa més fred en directe",
     "metaDesc": "Classificació en directe de la sensació de fred pel vent per al Kazakhstan: on l'aire mossega més la pell descoberta ara mateix, de l'estepa del nord al sud, actualitzada cada hora.",
@@ -2536,15 +2536,15 @@
     "leadEmpty": "El fred kazakh és més un problema de vent que de temperatura: l'estepa no ofereix recer, i una nit corrent de −20 °C a Astanà roba escalfor a la pell com ho faria −35 °C sense vent. Tan bon punt arriben les dades, la classificació ordena Almati, Astanà, Ximkent, Karagandà i més per sensació tèrmica."
   },
   "wind-chill-mongolia": {
-    "title": "Sensació de fred pel vent a Mongòlia — classificació en directe",
+    "title": "Sensació de fred pel vent a Mongòlia — Rànquing en directe",
     "label": "Mongòlia",
     "metaTitle": "Sensació de fred pel vent a Mongòlia — on fa més fred en directe",
     "metaDesc": "Classificació en directe de la sensació de fred pel vent per a Mongòlia: on l'aire mossega més la pell descoberta ara mateix, d'Ulan Bator a l'estepa, actualitzada cada hora.",
     "leadCity": "L'aire més tallant de Mongòlia és ara a {city}: se sent com {value} °C. Mongòlia és el país on aquesta classificació coincideix més sovint amb la del fred pur: l'anticicló siberià que porta el fred porta també aire completament quiet, de manera que aquí el termòmetre diu gairebé tota la veritat — fins que torna el vent i la diferència s'obre en poques hores. {count} ciutats, actualitzat cada hora.",
-    "leadEmpty": "Ulan Bator és la capital més freda del món, però els seus hiverns solen ser de calma: un anticicló s'instal·la setmanes damunt de Mongòlia i l'aire deixa de moure's. És justament això el que fa perillosos els dies de vent, i no només freds. Tan bon punt arriben les dades, la classificació ordena Ulan Bator, Erdenet, Darhan, Choibalsan i més per sensació tèrmica."
+    "leadEmpty": "Ulan Bator és la capital més freda del món, però els seus hiverns solen ser de calma: un anticicló s'instal·la setmanes damunt de Mongòlia i l'aire deixa de moure's. És justament això el que fa perillosos els dies de vent, i no només freds. Tan bon punt arriben les dades, la classificació ordena Ulan Bator, Erdenet, Darkhan, Choibalsan i més per sensació tèrmica."
   },
   "wind-chill-norway": {
-    "title": "Sensació tèrmica a Noruega — classificació en directe",
+    "title": "Sensació tèrmica a Noruega — Rànquing en directe",
     "label": "Noruega",
     "metaTitle": "Sensació tèrmica a Noruega — els valors més freds en directe",
     "metaDesc": "Classificació en directe del refredament pel vent per a Noruega: on fa més fred un cop compta el vent, de la costa de Finnmark als altiplans, actualitzada cada hora.",
@@ -2557,10 +2557,10 @@
     "metaTitle": "Sensació de fred a Rússia — on es nota més fred en directe",
     "metaDesc": "Rànquing de sensació de fred en directe de Rússia: on es nota més fred ara mateix amb el vent tingut en compte, de Sibèria als Urals, actualitzat cada hora.",
     "leadCity": "Ara mateix, on fa més fred a Rússia és a {city}, amb una sensació de {value} °C. De l'interior siberià als Urals, aquest rànquing en directe recull els {count} llocs on es nota més fred, actualitzat cada hora.",
-    "leadEmpty": "On es nota més fred a Rússia ara mateix, a Sibèria o als Urals? Quan arribin les lectures, aquest rànquing en directe ordenarà Iakutsk, Novosibirsk, Omsk, Cheliàbinsk i més per sensació de fred."
+    "leadEmpty": "On es nota més fred a Rússia ara mateix, a Sibèria o als Urals? Quan arribin les lectures, aquest rànquing en directe ordenarà Iakutsk, Novossibirsk, Omsk, Cheliàbinsk i més per sensació de fred."
   },
   "wind-chill-sweden": {
-    "title": "Sensació tèrmica a Suècia — classificació en directe",
+    "title": "Sensació tèrmica a Suècia — Rànquing en directe",
     "label": "Suècia",
     "metaTitle": "Sensació tèrmica a Suècia — els valors més freds en directe",
     "metaDesc": "Classificació del refredament pel vent en directe per a Suècia: on fa més fred un cop compta el vent, de l'interior de Norrland a la costa oberta del golf de Bòtnia, actualitzada cada hora.",
@@ -2568,11 +2568,11 @@
     "leadEmpty": "L'hivern suec té dues cares ben diferents: el fred sec, quiet i profundíssim de l'interior, i el vent del golf de Bòtnia que fa que una lectura més suau es faci molt més dura. Aquesta classificació mesura la segona, tan bon punt arribin junts vent i temperatura."
   },
   "wind-chill-ukraine": {
-    "title": "Sensació de fred pel vent a Ucraïna — classificació en directe",
+    "title": "Sensació de fred pel vent a Ucraïna — Rànquing en directe",
     "label": "Ucraïna",
     "metaTitle": "Sensació de fred pel vent a Ucraïna — on fa més fred en directe",
     "metaDesc": "Classificació en directe de la sensació de fred pel vent per a Ucraïna: on l'aire mossega més la pell descoberta ara mateix, de l'estepa oriental a la costa del mar Negre, actualitzada cada hora.",
-    "leadCity": "L'aire més tallant d'Ucraïna és ara a {city}: se sent com {value} °C. El fred dur arriba aquí del nord-est, i l'estepa oriental no té res que el trenqui — mentre que la costa del mar Negre, tot just uns graus més suau al termòmetre, pot quedar molt amunt en aquesta llista perquè allà el vent fa menys feina. {count} ciutats, actualitzat cada hora.",
+    "leadCity": "L'aire més tallant d'Ucraïna és ara a {city}: se sent com {value} °C. El fred dur arriba aquí del nord-est, i l'estepa oriental no té res que el trenqui — mentre que la costa del mar Negre, tot just uns graus més suau al termòmetre, pot quedar molt avall en aquesta llista perquè allà el vent fa menys feina. {count} ciutats, actualitzat cada hora.",
     "leadEmpty": "La mateixa nit d'hivern és una altra nit a Khàrkiv que a Odessa: el fred arriba del nord-est damunt d'estepa oberta, i quanta part arriba a la pell ho decideix el vent, no la lectura. Tan bon punt arriben les dades, la classificació ordena Kíiv, Khàrkiv, Odessa, Lviv i més per sensació tèrmica."
   }
 }

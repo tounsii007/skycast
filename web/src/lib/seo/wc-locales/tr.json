@@ -192,7 +192,7 @@
     "leadEmpty": "Kanada şu anda nerede en soğuk — Preri'ler mi yoksa uzak kuzey mi? Ölçümler geldiğinde bu canlı sıralama Winnipeg, Edmonton, Regina, Yellowknife ve daha fazlasını sıcaklığa göre sıralar."
   },
   "cold-snap-china": {
-    "title": "Çin'de soğuk dalgası — canlı sıralama",
+    "title": "Çin'de soğuk dalgası — Canlı Sıralama",
     "label": "Çin",
     "metaTitle": "Çin'de soğuk dalgası — en soğuk şehirler canlı",
     "metaDesc": "Çin için canlı soğuk sıralaması: Sibirya havası güneye bastırırken havanın en soğuk olduğu yerler, Heilongjiang'dan Yangtze'ye, saat başı güncellenir.",
@@ -200,7 +200,7 @@
     "leadEmpty": "Çin'in ısıtma hattı Qinling dağlarını ve Huai nehrini izler: kuzeyinde binalarda merkezi ısıtma vardır, güneyinde yoktur; aynı soğuk dalgasının iki yakada bu kadar farklı yaşanmasının sebebi budur. Ölçümler gelir gelmez sıralama Harbin, Shenyang, Pekin, Şanghay ve diğerlerini yerleştirecek."
   },
   "cold-snap-denmark": {
-    "title": "Danimarka'da soğuk dalgası — canlı sıralama",
+    "title": "Danimarka'da soğuk dalgası — Canlı Sıralama",
     "label": "Danimarka",
     "metaTitle": "Danimarka'da soğuk dalgası — en soğuk yerler canlı",
     "metaDesc": "Danimarka için canlı soğuk sıralaması: doğu akımı Baltık üzerinden gelirken havanın en soğuk olduğu yerler, Jutland içlerinden adalara, saat başı güncellenir.",
@@ -224,7 +224,7 @@
     "leadEmpty": "Finlandiya şu anda nerede en soğuk — Laponya mı yoksa iç kesimler mi? Ölçümler geldiğinde bu canlı sıralama Sodankylä, Kuusamo, Rovaniemi, Helsinki ve daha fazlasını sıcaklığa göre sıralar."
   },
   "cold-snap-iceland": {
-    "title": "İzlanda'da soğuk dalgası — canlı sıralama",
+    "title": "İzlanda'da soğuk dalgası — Canlı Sıralama",
     "label": "İzlanda",
     "metaTitle": "İzlanda'da soğuk dalgası — en soğuk noktalar canlı",
     "metaDesc": "İzlanda için canlı soğuk sıralaması: havanın şu anda en soğuk olduğu yerler, ıssız iç kesimlerden bir deniz akıntısının ılıman tuttuğu kıyıya, saat başı güncellenir.",
@@ -352,7 +352,7 @@
     "leadEmpty": "Kuzeydoğu'nun 2012–2018 kuraklığı altı yıl sürdü ve dokuz eyalette barajları boşalttı. Ölçümler gelir gelmez bu sıralama, son milimetreden bu yana geçen günleri sayarak süren seriyi şehir şehir gösterecek."
   },
   "dry-spell-chile": {
-    "title": "Şili'de kuraklık — canlı sıralama",
+    "title": "Şili'de kuraklık — Canlı Sıralama",
     "label": "Şili",
     "metaTitle": "Şili'de kuraklık — yağmursuz en uzun dönem",
     "metaDesc": "Şili için canlı kuraklık sıralaması: en uzun süredir nerede yağmur yağmadı, Atacama'dan orta vadiye ve yağmurlu güneye kadar, saatlik güncellenir.",
@@ -360,7 +360,7 @@
     "leadEmpty": "Orta Şili 2010'dan beri yağış açığıyla yaşıyor; bu, ölçüm tarihindeki en uzun kuraklık ve Santiago'nun yukarısındaki barajlar o zamandan beri dolmadı. Ölçümler gelir gelmez bu sıralama, süren dönemi kent kent izleyip son milimetreden bu yana geçen günleri sayar."
   },
   "dry-spell-india": {
-    "title": "Hindistan'da kuraklık — canlı sıralama",
+    "title": "Hindistan'da kuraklık — Canlı Sıralama",
     "label": "Hindistan",
     "metaTitle": "Hindistan'da kuraklık — yağmursuz en uzun dönem",
     "metaDesc": "Hindistan için canlı kuraklık sıralaması: en uzun süredir nerede yağmur yağmadı, Thar Çölü ve Dekkan'ın yağmur gölgesinden Ganj Ovası'na, saatlik güncellenir.",
@@ -384,7 +384,7 @@
     "leadEmpty": "Meksika'nın üçte ikisi kurak ya da yarı kuraktır; Monterrey'i ve Bajío'yu besleyen barajları yalnızca birkaç ay süren bir yağış mevsimi doldurur. Ölçümler gelir gelmez bu sıralama, son milimetreden bu yana geçen günleri şehir şehir sayacak."
   },
   "dry-spell-morocco": {
-    "title": "Fas'ta kuraklık — canlı sıralama",
+    "title": "Fas'ta kuraklık — Canlı Sıralama",
     "label": "Fas",
     "metaTitle": "Fas'ta kuraklık — yağmursuz en uzun dönem",
     "metaDesc": "Fas için canlı kuraklık sıralaması: en uzun süredir nerede yağmur yağmadı, Atlantik ovalarından Atlas'ı aşıp Sahra öncesi güneye kadar, saatlik güncellenir.",
@@ -400,7 +400,7 @@
     "leadEmpty": "Pakistan yağışla değil, erime suyuyla tarım yapar: İndus ve kolları Karakurum'un kar örtüsünü aşağıya, yoksa çöl olacak tarlalara taşır. Bu sıralama son milimetreden bu yana geçen günleri şehir şehir sayar."
   },
   "dry-spell-south-africa": {
-    "title": "Güney Afrika'da kuraklık — canlı sıralama",
+    "title": "Güney Afrika'da kuraklık — Canlı Sıralama",
     "label": "Güney Afrika",
     "metaTitle": "Güney Afrika'da kuraklık — yağmursuz en uzun dönem",
     "metaDesc": "Güney Afrika için canlı kuraklık sıralaması: en uzun süredir nerede yağmur yağmadı, kış yağışlı Kap'tan yaz yağışlı Highveld'e, saatlik güncellenir.",
@@ -417,14 +417,14 @@
   },
   "dry-spell-usa": {
     "title": "ABD'de Kurak Dönem — Canlı Sıralama",
-    "label": "Amerika Birleşik Devletleri",
+    "label": "ABD",
     "metaTitle": "ABD'de kurak dönem — en uzun yağışsız süre canlı",
-    "metaDesc": "Amerika Birleşik Devletleri için canlı kurak dönem sıralaması: en uzun süredir yağış almayan yerler, Güneybatı'dan dışarıya, saat başı güncellenir.",
+    "metaDesc": "ABD için canlı kurak dönem sıralaması: en uzun süredir yağış almayan yerler, Güneybatı'dan dışarıya, saat başı güncellenir.",
     "leadCity": "ABD'de şu an en uzun kurak dönem {city}, son yağıştan bu yana {value} gün. Kurak Güneybatı'dan güney Ovaları'na bu canlı sıralama, en uzun süredir yağış almayan {count} şehri saat başı güncelleyerek listeler.",
     "leadEmpty": "ABD en uzun nerede yağışsız kaldı — Güneybatı'da mı, Kaliforniya'da mı? Ölçümler geldiğinde bu canlı sıralama Phoenix, Las Vegas, Los Angeles, El Paso ve daha fazlasını son yağıştan bu yana geçen güne göre dizer."
   },
   "dust-storm-china": {
-    "title": "Çin'de kum fırtınaları — canlı sıralama",
+    "title": "Çin'de kum fırtınaları — Canlı Sıralama",
     "label": "Çin",
     "metaTitle": "Çin'de kum fırtınaları — tozun en yoğun olduğu yer, canlı",
     "metaDesc": "Çin için canlı çöl tozu sıralaması: bahar rüzgârları Gobi'yi kaldırırken havanın en çok kumu nerede taşıdığı, İç Moğolistan'dan Pekin'e, saat başı güncellenir.",
@@ -553,9 +553,9 @@
   },
   "fire-weather-usa": {
     "title": "ABD'de Yangın Havası — Canlı Sıralama",
-    "label": "Amerika Birleşik Devletleri",
+    "label": "ABD",
     "metaTitle": "ABD'de yangın havası — en yüksek orman yangını tehlikesi canlı",
-    "metaDesc": "Amerika Birleşik Devletleri için canlı yangın tehlikesi sıralaması: orman yangını koşullarının şu an en tehlikeli olduğu yerler, Kaliforniya'dan iç Batı'ya, saat başı güncellenir.",
+    "metaDesc": "ABD için canlı yangın tehlikesi sıralaması: orman yangını koşullarının şu an en tehlikeli olduğu yerler, Kaliforniya'dan iç Batı'ya, saat başı güncellenir.",
     "leadCity": "ABD'de şu an en yüksek yangın tehlikesi {city}, yangın-hava puanı {value}. Kaliforniya ve iç Batı boyunca sıcak, rüzgâr ve kuraklık birleşirken bu canlı sıralama, en tehlikeli {count} yeri saat başı güncelleyerek listeler.",
     "leadEmpty": "ABD'de yangın tehlikesi şu an en yüksek nerede — Kaliforniya'da mı, iç Batı'da mı? Ölçümler geldiğinde bu canlı sıralama Los Angeles, Sacramento, Phoenix, Denver ve daha fazlasını yangın-hava puanına göre dizer."
   },
@@ -616,7 +616,7 @@
     "leadEmpty": "Sis bugün en yoğun nehir vadilerinde mi, yoksa haar doğu kıyısına mı çökmüş durumda? Görüş mesafesi ölçümleri geldiğinde bu sıralama Londra, Manchester, Bristol, York ve Aberdeen'i görüşün en kapalı olduğu yerden yukarı doğru dizer."
   },
   "frost-brazil": {
-    "title": "Brezilya'da don — canlı sıralama",
+    "title": "Brezilya'da don — Canlı Sıralama",
     "label": "Brezilya",
     "metaTitle": "Brezilya'da don — en soğuk geceler canlı",
     "metaDesc": "Brezilya için canlı don sıralaması: bu gecenin en düşük sıcaklığının en aşağı indiği yerler, güney eyaletlerinde ve kahve kuşağında, saatlik güncellenir.",
@@ -624,7 +624,7 @@
     "leadEmpty": "Brezilya, don sorunu olan bir tropik ülkedir: güneydeki plato, güneyden gelen soğuk bir cephenin kahve kuşağını sıfırın altına indirebileceği kadar yüksekte ve ekvatordan yeterince uzaktadır. Ölçümler geldiğinde sıralama Curitiba, Porto Alegre, São Paulo, Belo Horizonte ve diğerlerini gece en düşük sıcaklığa göre dizer."
   },
   "frost-france": {
-    "title": "Fransa'da don — canlı sıralama",
+    "title": "Fransa'da don — Canlı Sıralama",
     "label": "Fransa",
     "metaTitle": "Fransa'da don — en soğuk geceler canlı",
     "metaDesc": "Fransa için canlı don sıralaması: bu gecenin en düşük sıcaklığının en aşağı indiği yerler, doğudaki vadilerden bağlara, saatlik güncellenir.",
@@ -648,7 +648,7 @@
     "leadEmpty": "İrlanda'da ayaz bu gece en sert nerede — orta bölgede mi, batıda mı? Ölçümler geldiğinde bu canlı sıralama Athlone, Mullingar, Birr, Kilkenny ve daha fazlasını gece en düşük sıcaklığına göre dizer."
   },
   "frost-norway": {
-    "title": "Norveç'te don — canlı sıralama",
+    "title": "Norveç'te don — Canlı Sıralama",
     "label": "Norveç",
     "metaTitle": "Norveç'te don — en soğuk geceler canlı",
     "metaDesc": "Norveç için canlı don sıralaması: gece en düşük değerin nerede en aşağı indiği, soğuk havanın biriktiği iç vadilerden kuzeyin yaylalarına, saat başı güncellenir.",
@@ -656,7 +656,7 @@
     "leadEmpty": "Norveç'in soğuk rekoru olan −51,4 °C, 1886 yılbaşında Karasjok'ta tam olarak böyle kırıldı: açık gece, rüzgârsızlık ve soğuğun birikebileceği bir vadi tabanı. Bu gecenin en düşükleri, tahminler gelir gelmez sıralanacak."
   },
   "frost-spain": {
-    "title": "İspanya'da don — canlı sıralama",
+    "title": "İspanya'da don — Canlı Sıralama",
     "label": "İspanya",
     "metaTitle": "İspanya'da don — en soğuk geceler canlı",
     "metaDesc": "İspanya için canlı don sıralaması: bu gecenin en düşük sıcaklığının en aşağı indiği yerler, Meseta'dan kıyıya, saatlik güncellenir.",
@@ -664,7 +664,7 @@
     "leadEmpty": "Kara İspanya, çevresinde ince bir kıyı şeridi bulunan yüksek bir platodur ve ikisinin kışı farklıdır: Teruel ile Molina de Aragón yarımadanın en düşük değerlerini kaydederken Málaga aynı gece on derece yukarıda kalır. Ölçümler geldiğinde sıralama Madrid, Burgos, Zaragoza, Valladolid ve diğerlerini gece en düşük sıcaklığa göre dizer."
   },
   "frost-turkey": {
-    "title": "Türkiye'de don — canlı sıralama",
+    "title": "Türkiye'de don — Canlı Sıralama",
     "label": "Türkiye",
     "metaTitle": "Türkiye'de don — en soğuk geceler canlı",
     "metaDesc": "Türkiye için canlı don sıralaması: bu gecenin en düşük sıcaklığının en aşağı indiği yerler, Doğu Anadolu'dan Ege kıyısına, saatlik güncellenir.",
@@ -749,7 +749,7 @@
     "metaTitle": "Avustralya'da sıcak hava dalgası — en sıcak şehirler canlı",
     "metaDesc": "Avustralya için canlı sıcaklık sıralaması: iç kesimdeki Outback'ten kıyı başkentlerine kadar en sıcak şehirler ve kasabalar, sıcaklığa göre sıralanır ve saatlik güncellenir.",
     "leadCity": "Avustralya'da şu an en sıcak yer {value} °C ile {city}. Kurak Outback'in iç kesimlerinden kıyıdaki başkentlere kadar bu canlı sıralama, ülkenin en sıcak {count} şehrini saatlik güncellemeyle listeliyor.",
-    "leadEmpty": "Avustralya şu anda nerede daha sıcak — Outback mi yoksa kıyı mı? Ölçümler geldiğinde bu canlı sıralama Sidney, Melbourne, Perth, Adelaide ve daha fazlasını sıcaklığa göre sıralar."
+    "leadEmpty": "Avustralya şu anda nerede daha sıcak — Outback mi yoksa kıyı mı? Ölçümler geldiğinde bu canlı sıralama Sydney, Melbourne, Perth, Adelaide ve daha fazlasını sıcaklığa göre sıralar."
   },
   "heatwave-bahrain": {
     "title": "Bahreyn'de Sıcak Hava Dalgası — Canlı Sıcaklıklar",
@@ -827,9 +827,9 @@
     "title": "Çin'de Sıcak Hava Dalgası — Anlık Sıcaklıklar",
     "label": "Çin",
     "metaTitle": "Çin'de sıcak hava dalgası — en sıcak şehirler canlı",
-    "metaDesc": "Çin için canlı sıcaklık sıralaması: Yangçe havzasının 'fırın şehirleri'nden Turfan çöküntüsüne kadar en sıcak şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
-    "leadCity": "Çin'de şu anda en sıcak yer {value} °C ile {city}. Yangçe havzasının 'fırın şehirleri'nden Sincan'daki Turfan çöküntüsüne kadar bu canlı sıralama, ülkenin en sıcak {count} şehrini saatlik güncellemeyle listeliyor.",
-    "leadEmpty": "Çin şu anda nerede daha sıcak — Yangçe havzası mı yoksa Sincan çölü mü? Ölçümler geldiğinde bu canlı sıralama Chongqing, Wuhan, Xi'an, Turfan ve daha fazlasını sıcaklığa göre sıralar."
+    "metaDesc": "Çin için canlı sıcaklık sıralaması: Yangtze havzasının 'fırın şehirleri'nden Turfan çöküntüsüne kadar en sıcak şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+    "leadCity": "Çin'de şu anda en sıcak yer {value} °C ile {city}. Yangtze havzasının 'fırın şehirleri'nden Sincan'daki Turfan çöküntüsüne kadar bu canlı sıralama, ülkenin en sıcak {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Çin şu anda nerede daha sıcak — Yangtze havzası mı yoksa Sincan çölü mü? Ölçümler geldiğinde bu canlı sıralama Chongqing, Wuhan, Xi'an, Turfan ve daha fazlasını sıcaklığa göre sıralar."
   },
   "heatwave-colombia": {
     "title": "Kolombiya'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
@@ -912,7 +912,7 @@
     "leadEmpty": "Fransa'da en sıcak yer şu an Rhône vadisi mi, Akdeniz güneyi mi? Ölçümler geldiğinde bu canlı sıralama Paris, Marsilya, Lyon, Toulouse ve daha fazlasını sıcaklığa göre dizer."
   },
   "heatwave-ghana": {
-    "title": "Gana'da Sıcak Hava Dalgası — Canlı Sıcaklık Sıralaması",
+    "title": "Gana'da Sıcak Hava Dalgası — Canlı Sıcak Sıralaması",
     "label": "Gana",
     "metaTitle": "Gana'da sıcak hava dalgası — şehir şehir sıcaklıklar",
     "metaDesc": "Gana için canlı sıcaklık tablosu; en keskin sıcak genellikle Beyaz Volta'nın yukarısındaki savanda yerleşir ve dizilim her saat yeniden kurulur.",
@@ -1144,7 +1144,7 @@
     "leadEmpty": "Bu saatte Nijerya'nın en yüksek sıcaklığı nerede — uzak kuzeybatıda mı, iki ırmağın birleştiği alçak ovalarda mı? İlk ölçümler geldiğinde bu tablo Sokoto, Birnin Kebbi, Yola ve Lokoja'yı hava sıcaklığına göre sıralar."
   },
   "heatwave-north-macedonia": {
-    "title": "Kuzey Makedonya'da Sıcak Hava Dalgası — Canlı Sıralama",
+    "title": "Kuzey Makedonya'da Sıcak Hava Dalgası — Canlı Sıcak Sıralaması",
     "label": "Kuzey Makedonya",
     "metaTitle": "Kuzey Makedonya'da sıcaklar — en sıcak kasabalar canlı",
     "metaDesc": "Kuzey Makedonya'da sıcak nerede zirve yapıyor — Yunanistan sınırındaki Vardar koridorunda mı, Ustrumca havzasında mı: saatlik yenilenen canlı sıcaklık listesi.",
@@ -1456,7 +1456,7 @@
     "leadEmpty": "Zimbabve şu anda nerede daha sıcak — Zambezi alçak ovaları mı yoksa Highveld mi? Ölçümler geldiğinde bu canlı sıralama Harare, Bulawayo, Mutare ve daha fazlasını sıcaklığa göre sıralar."
   },
   "heavy-rain-argentina": {
-    "title": "Arjantin'de Şiddetli Yağmur — Canlı Sıralama",
+    "title": "Arjantin'de Şiddetli Yağış — Canlı Sıralama",
     "label": "Arjantin",
     "metaTitle": "Arjantin'de şiddetli yağmur — en yağışlı şehirler canlı",
     "metaDesc": "Arjantin için canlı yağmur sıralaması: önümüzdeki iki saatte en çok suyu nerelerin alacağı, Litoral ve Pampa'dan kurak Cuyo'ya, saatlik güncellenir.",
@@ -1488,12 +1488,12 @@
     "leadEmpty": "Kamerun'da bu saatte yağmur en sert nereye düşüyor? Nowcast rakamları çıkar çıkmaz bu sayfa Douala, Kribi, Bamenda, Yaoundé ve Ngaoundéré'yi beklenen milimetrelere göre sıralayacak."
   },
   "heavy-rain-china": {
-    "title": "Çin'de şiddetli yağmur — canlı sıralama",
+    "title": "Çin'de şiddetli yağış — Canlı Sıralama",
     "label": "Çin",
     "metaTitle": "Çin'de şiddetli yağmur — en ıslak şehirler canlı",
     "metaDesc": "Çin için canlı yağış sıralaması: önümüzdeki iki saatte en çok yağmurun nereye düşeceği, meiyu cephesi altındaki Yangtze havzasından güney kıyısına, saat başı güncellenir.",
     "leadCity": "Çin'de şu anda en şiddetli yağmur {city} üzerine düşüyor; iki saat içinde {value} mm bekleniyor. Haziran'dan itibaren meiyu cephesi Yangtze üzerinde durur: aynı eyaletlerin üstünde haftalarca kalabilen bir yağmur kuşağı, ülkenin en ağır sellerinin bir yaz hikâyesi olmasının sebebi budur. {count} şehir, saat başı yeniden sıralanıyor.",
-    "leadEmpty": "Erik yağmurları cephesi her haziran Yangtze boyunca park eder ve neredeyse kımıldamaz; uzak güney ise çoktan tayfun mevsimindedir. Kısa vadeli tahmin gelir gelmez bu sıralama Şanghay, Vuhan, Çongçing, Kanton ve diğerlerini milimetreye göre dizecek."
+    "leadEmpty": "Erik yağmurları cephesi her haziran Yangtze boyunca park eder ve neredeyse kımıldamaz; uzak güney ise çoktan tayfun mevsimindedir. Kısa vadeli tahmin gelir gelmez bu sıralama Şanghay, Wuhan, Chongqing, Kanton ve diğerlerini milimetreye göre dizecek."
   },
   "heavy-rain-colombia": {
     "title": "Kolombiya'da Şiddetli Yağış — Canlı Nowcast",
@@ -1512,7 +1512,7 @@
     "leadEmpty": "Kosta Rika birkaç yüz kilometrelik dağlara iki ayrı yağış rejimi sığdırıyor; San José, Alajuela, Heredia, Puntarenas ve Pérez Zeledón'un burada neredeyse her sıraya girebilmesinin nedeni bu. Tablo, veri gelir gelmez başlıyor."
   },
   "heavy-rain-denmark": {
-    "title": "Danimarka'da şiddetli yağmur — canlı sıralama",
+    "title": "Danimarka'da şiddetli yağış — Canlı Sıralama",
     "label": "Danimarka",
     "metaTitle": "Danimarka'da şiddetli yağmur — en ıslak yerler canlı",
     "metaDesc": "Danimarka için canlı yağış sıralaması: önümüzdeki iki saatte en çok yağmurun nereye düşeceği, Jutland sağanağından Kopenhag kanalizasyonuna, saat başı güncellenir.",
@@ -1552,7 +1552,7 @@
     "leadEmpty": "Roatán ve Bahía Adaları anakara kıyısıyla aynı Karayip nemini yakalar, Tegucigalpa ise yüksek bir dağ havzasında oturur. İlk rakamlar San Pedro Sula, La Ceiba, El Progreso, Choluteca ve başkenti yağışa göre sıralayacak."
   },
   "heavy-rain-iceland": {
-    "title": "İzlanda'da şiddetli yağmur — canlı sıralama",
+    "title": "İzlanda'da şiddetli yağış — Canlı Sıralama",
     "label": "İzlanda",
     "metaTitle": "İzlanda'da şiddetli yağmur — en ıslak noktalar canlı",
     "metaDesc": "İzlanda için canlı yağış sıralaması: önümüzdeki iki saatte en çok yağmurun nereye düşeceği, buzul başlıklarının altındaki güney kıyısından daha kurak kuzeye, saat başı güncellenir.",
@@ -1600,7 +1600,7 @@
     "leadEmpty": "Yağışı şu anda ülkenin hangi yakası alıyor — tengkujuh'a teslim olmuş doğu kıyısı mı, Güney Çin Denizi'nin öte kıyısı mı? Ölçümler tabloya düştüğü anda bu sıralama Kuantan, Kota Bharu, Kuching, Sandakan ve daha fazlasını yağış miktarına göre dizecek."
   },
   "heavy-rain-mexico": {
-    "title": "Meksika'da Şiddetli Yağmur — Canlı Sıralama",
+    "title": "Meksika'da Şiddetli Yağış — Canlı Sıralama",
     "label": "Meksika",
     "metaTitle": "Meksika'da şiddetli yağmur — en yağışlı şehirler canlı",
     "metaDesc": "Meksika için canlı yağmur sıralaması: önümüzdeki iki saatte en çok suyu nerelerin alacağı, Körfez kıyısından yaz musonu altındaki Pasifik yamaçlarına, saatlik güncellenir.",
@@ -1624,7 +1624,7 @@
     "leadEmpty": "Nijerya'da önümüzdeki birkaç saatin en şiddetli yağışı kıyı derelerinden Mambilla yaylalarına kadar her yere düşebilir. Nowcast yenilendiğinde bu sıralama Port Harcourt, Warri, Calabar ve Uyo'yu beklenen yağış miktarına göre listeler."
   },
   "heavy-rain-norway": {
-    "title": "Norveç'te şiddetli yağmur — canlı sıralama",
+    "title": "Norveç'te şiddetli yağış — Canlı Sıralama",
     "label": "Norveç",
     "metaTitle": "Norveç'te şiddetli yağmur — en ıslak yerler canlı",
     "metaDesc": "Norveç için canlı yağış sıralaması: Atlantik nemi batı yamaçlarına tırmanırken önümüzdeki iki saatte en çok yağmurun nereye düşeceği, saat başı güncellenir.",
@@ -1632,7 +1632,7 @@
     "leadEmpty": "Bergen yılda 2.250 mm kadar alır ve bir keresinde tek bir kuru gün görmeden 85 gün geçirdi — batı yamaçları kendisine ulaşan her Atlantik cephesini sıkar. Kısa vadeli tahmin gelir gelmez sıralama Bergen, Ålesund, Florø, Stavanger ve diğerlerini milimetreye göre dizecek."
   },
   "heavy-rain-pakistan": {
-    "title": "Pakistan'da Şiddetli Yağmur — Canlı Sıralama",
+    "title": "Pakistan'da Şiddetli Yağış — Canlı Sıralama",
     "label": "Pakistan",
     "metaTitle": "Pakistan'da şiddetli yağmur — en yağışlı şehirler canlı",
     "metaDesc": "Pakistan için canlı yağmur sıralaması: önümüzdeki iki saatte en çok suyu nerelerin alacağı, Pencap ovasından yaz musonu altındaki Sind deltasına, saatlik güncellenir.",
@@ -1672,7 +1672,7 @@
     "leadEmpty": "Adanın yağışı en sert güneybatıdaki yağışlı bölgeye mi, yoksa doğu ovalarına mı düşüyor? Sıralama ilk nowcast ile dolar: Kolombo, Ratnapura, Galle, Kalutara ve Matara, en yağışlı şehir başta."
   },
   "heavy-rain-sweden": {
-    "title": "İsveç'te şiddetli yağmur — canlı sıralama",
+    "title": "İsveç'te şiddetli yağış — Canlı Sıralama",
     "label": "İsveç",
     "metaTitle": "İsveç'te şiddetli yağmur — en ıslak yerler canlı",
     "metaDesc": "İsveç için canlı yağış sıralaması: önümüzdeki iki saatte en çok yağmurun nereye düşeceği, iç kesimde takılıp kalan yaz fırtınasından batı kıyısındaki Atlantik cephelerine, saat başı güncellenir.",
@@ -1793,9 +1793,9 @@
   },
   "mugginess-usa": {
     "title": "ABD'de Bunaltıcı Nem — Canlı Nem Sıralaması",
-    "label": "Amerika Birleşik Devletleri",
+    "label": "ABD",
     "metaTitle": "ABD'de bunaltıcı nem — havanın en boğucu olduğu yer canlı",
-    "metaDesc": "Amerika Birleşik Devletleri için canlı bunaltıcı nem sıralaması: Meksika Körfezi kıyısından içerilere, çiy noktasına göre havanın en boğucu olduğu yerler, saat başı güncellenir.",
+    "metaDesc": "ABD için canlı bunaltıcı nem sıralaması: Meksika Körfezi kıyısından içerilere, çiy noktasına göre havanın en boğucu olduğu yerler, saat başı güncellenir.",
     "leadCity": "ABD'de şu an en bunaltıcı yer {city}, çiy noktası {value} °C. Meksika Körfezi kıyısından nemli Ortabatı'ya bu canlı sıralama, havanın en boğucu olduğu {count} şehri saat başı güncelleyerek listeler.",
     "leadEmpty": "ABD şu an en çok nerede bunaltıyor — Körfez kıyısında mı, Ortabatı'da mı? Ölçümler geldiğinde bu canlı sıralama Houston, New Orleans, Miami, Chicago ve daha fazlasını çiy noktasına göre dizer."
   },
@@ -1869,7 +1869,7 @@
     "metaTitle": "Polonya'da polen — şehir şehir en yüksek sayımlar",
     "metaDesc": "Polonya için canlı polen sıralaması: huş, çayır otları ve ikisine de ekleyen karasal rüzgâr, şehir şehir ve her saat güncelleniyor.",
     "leadCity": "Polonya'nın en ağır poleni şu anda {city} üzerinde, {value} tane/m³. Bu bir ova mevsimi ve hızlı ilerliyor: fındık ile kızılağaç şubatta açıyor, huş nisanın iki haftasında bütün ülkeyi alıyor, çayır otları da Mazovya ve Büyük Polonya ovalarını haziran sonuna kadar tutuyor. Doğuya doğru önünde hiçbir engel bulunmadığı için karasal bir akım, sınırın ötesinden taşınan huş polenini yerli ağaçların zaten saldığı yükün üstüne serebiliyor. En yüksek {count} değer her saat yenileniyor.",
-    "leadEmpty": "Polonya baharı bir anda geliyor, huş da onunla birlikte. Sayımlar geçer geçmez Varşova, Krakov, Lodz, Vroclav, Poznan, Gdansk ve Lublin burada en ağır polen yükünden aşağıya doğru sıralanacak."
+    "leadEmpty": "Polonya baharı bir anda geliyor, huş da onunla birlikte. Sayımlar geçer geçmez Varşova, Krakov, Łódź, Wrocław, Poznań, Gdańsk ve Lublin burada en ağır polen yükünden aşağıya doğru sıralanacak."
   },
   "pollen-sweden": {
     "title": "İsveç'te Polen — Canlı Huş Mevsimi Sıralaması",
@@ -1889,9 +1889,9 @@
   },
   "pollen-usa": {
     "title": "ABD'de Polen — Canlı Alerji Sıralaması",
-    "label": "Amerika Birleşik Devletleri",
+    "label": "ABD",
     "metaTitle": "ABD'de polen — sayımın şu an en yüksek olduğu yer",
-    "metaDesc": "Amerika Birleşik Devletleri için canlı polen sıralaması: alerji yükünün şu an en ağır olduğu yerler, Güney'den Ortabatı'ya, saat başı güncellenir.",
+    "metaDesc": "ABD için canlı polen sıralaması: alerji yükünün şu an en ağır olduğu yerler, Güney'den Ortabatı'ya, saat başı güncellenir.",
     "leadCity": "ABD'de şu an en yüksek polen yükünü {city} taşıyor: polen {value}/m³. Ağaç, çayır ve kısır otu poleni Güney'den Ortabatı'ya zirveye çıkarken bu canlı sıralama, poleni en kötü {count} şehri saat başı güncelleyerek listeler.",
     "leadEmpty": "ABD'de polen şu an en kötü nerede — Güney'de mi, Ortabatı'da mı? Ölçümler geldiğinde bu canlı sıralama Atlanta, Dallas, Houston, Kansas City ve daha fazlasını polen sayımına göre dizer."
   },
@@ -1920,7 +1920,7 @@
     "leadEmpty": "Kıbrıs çevresinde Akdeniz bugün ne kadar sıcak — güneydeki tatil yerlerinde mi, batı koylarında mı? İlk ölçümler geldiğinde bu sıralama Limasol, Larnaka, Ayia Napa, Protaras ve Baf'ı deniz sıcaklığına göre yerleştirir."
   },
   "sea-temperature-egypt": {
-    "title": "Mısır'da deniz suyu sıcaklığı — canlı sıralama",
+    "title": "Mısır'da deniz suyu sıcaklığı — Canlı Sıralama",
     "label": "Mısır",
     "metaTitle": "Mısır'da deniz suyu sıcaklığı — en sıcak deniz suyu canlı",
     "metaDesc": "Mısır için canlı deniz suyu sıcaklığı sıralaması: suyun şu anda en sıcak olduğu yerler, Akdeniz ve Kızıldeniz kıyılarında, saatlik güncellenir.",
@@ -1957,10 +1957,10 @@
     "metaTitle": "İspanya'da deniz sıcaklığı — en sıcak yüzme suyu canlı",
     "metaDesc": "İspanya için canlı deniz suyu sıcaklığı sıralaması: yüzme suyunun şu an en sıcak olduğu yerler, Akdeniz'den Kanarya Adaları'na, saat başı güncellenir.",
     "leadCity": "İspanya'da şu an en sıcak yüzme suyu {value}°C ile {city} açıklarında. Akdeniz kıyısından Kanarya Adaları'na bu canlı sıralama, denizi en sıcak olan {count} kıyı noktasını saat başı güncelleyerek listeler.",
-    "leadEmpty": "İspanya'da deniz şu an en sıcak nerede — Akdeniz'de mi, Kanarya'da mı? Ölçümler geldiğinde bu canlı sıralama Malaga, Valensiya, Palma, Las Palmas ve daha fazlasını deniz sıcaklığına göre dizer."
+    "leadEmpty": "İspanya'da deniz şu an en sıcak nerede — Akdeniz'de mi, Kanarya'da mı? Ölçümler geldiğinde bu canlı sıralama Málaga, Valensiya, Palma, Las Palmas ve daha fazlasını deniz sıcaklığına göre dizer."
   },
   "sea-temperature-thailand": {
-    "title": "Tayland'da deniz suyu sıcaklığı — canlı sıralama",
+    "title": "Tayland'da deniz suyu sıcaklığı — Canlı Sıralama",
     "label": "Tayland",
     "metaTitle": "Tayland'da deniz suyu sıcaklığı — en sıcak deniz suyu canlı",
     "metaDesc": "Tayland için canlı deniz suyu sıcaklığı sıralaması: suyun şu anda en sıcak olduğu yerler, Körfez ve Andaman Denizi kıyılarında, saatlik güncellenir.",
@@ -1992,7 +1992,7 @@
     "leadEmpty": "Kanada şu anda en çok karı nerede alıyor — Kayalık Dağlar mı yoksa Quebec kar kuşağı mı? Ölçümler geldiğinde bu canlı sıralama Quebec, St. John's, Sudbury, Whistler ve daha fazlasını taze kara göre sıralar."
   },
   "snow-denmark": {
-    "title": "Danimarka'da kar — canlı sıralama",
+    "title": "Danimarka'da kar — Canlı Sıralama",
     "label": "Danimarka",
     "metaTitle": "Danimarka'da kar — en karlı yerler canlı",
     "metaDesc": "Danimarka için canlı kar sıralaması: en çok taze karın nereye yağdığı, Baltık'ın ortasındaki Bornholm'dan Jutland'ın açık tarlalarına, saat başı güncellenir.",
@@ -2008,7 +2008,7 @@
     "leadEmpty": "Finlandiya şu anda en çok karı nerede alıyor — Laponya mı yoksa güney mi? Ölçümler geldiğinde bu canlı sıralama Levi, Kuusamo, Rovaniemi, Kajaani ve daha fazlasını taze kara göre sıralar."
   },
   "snow-iceland": {
-    "title": "İzlanda'da kar — canlı sıralama",
+    "title": "İzlanda'da kar — Canlı Sıralama",
     "label": "İzlanda",
     "metaTitle": "İzlanda'da kar — en karlı noktalar canlı",
     "metaDesc": "İzlanda için canlı kar sıralaması: en çok taze karın nereye yağdığı, kuzeydeki Tröllaskagi yarımadasından dağ geçitlerine, saat başı güncellenir.",
@@ -2089,9 +2089,9 @@
   },
   "snow-usa": {
     "title": "ABD'de Taze Kar — Canlı Sıralama",
-    "label": "Amerika Birleşik Devletleri",
+    "label": "ABD",
     "metaTitle": "ABD'de taze kar — en karlı şehirler canlı",
-    "metaDesc": "Amerika Birleşik Devletleri için canlı kar sıralaması: şu an en çok taze karın yağdığı yerler, Kayalık Dağlar'dan Büyük Göller kar kuşağına, saat başı güncellenir.",
+    "metaDesc": "ABD için canlı kar sıralaması: şu an en çok taze karın yağdığı yerler, Kayalık Dağlar'dan Büyük Göller kar kuşağına, saat başı güncellenir.",
     "leadCity": "ABD'de şu an en çok taze kar {city}, önümüzdeki hafta {value} cm bekleniyor. Colorado'daki Kayalık Dağlar'dan Büyük Göller kar kuşağına bu canlı sıralama, ülkenin en karlı {count} şehrini saat başı güncelleyerek listeler.",
     "leadEmpty": "ABD şu an en çok kar nerede alıyor — Kayalık Dağlar'da mı, Büyük Göller kar kuşağında mı? Ölçümler geldiğinde bu canlı sıralama Denver, Buffalo, Syracuse, Salt Lake City ve daha fazlasını taze kara göre dizer."
   },
@@ -2152,7 +2152,7 @@
     "leadEmpty": "Rüzgâr hızları henüz gelmedi. Geldiklerinde Prag, Plzeň, Ústí nad Labem, Liberec ve Hradec Králové en güçlü rüzgârdan aşağı doğru sıralanacak; sırt kasabaları genellikle listenin üst basamaklarında olur."
   },
   "storm-denmark": {
-    "title": "Danimarka'da fırtına — canlı rüzgâr sıralaması",
+    "title": "Danimarka'da fırtınalar — canlı rüzgâr sıralaması",
     "label": "Danimarka",
     "metaTitle": "Danimarka'da fırtına — en rüzgârlı yerler canlı",
     "metaDesc": "Danimarka için canlı rüzgâr sıralaması: alçak basınçlar Kuzey Denizi'ni geçerken nerede en sert estiği, Jutland kumullarından Sund'a, saat başı güncellenir.",
@@ -2260,8 +2260,8 @@
     "label": "Polonya",
     "metaTitle": "Polonya'da fırtınalar — kıyıdan Tatralara canlı rüzgâr",
     "metaDesc": "Polonya için rüzgâr takibi: Baltık limanları, Pomeranya kıyısı ve dağ etekleri şehir şehir karşılaştırılır, en güçlü rüzgâr her zaman listenin başında tutulur.",
-    "leadCity": "En yüksek rüzgâr şu anda {city} kentinde ölçülüyor: {value} km/s. Polonya'nın en sert darbeleri çoğunlukla Baltık'tan gelir, Hel Yarımadası'nı sıyırıp Gdansk Körfezi'ne dolar; halny föni ise Tatra Dağları'nın kuzey yamacından aşağı boşalır. Ülkenin en rüzgârlı {count} şehri burada sıralanıyor ve her saat tazeleniyor.",
-    "leadEmpty": "En güçlü rüzgâr şu an Pomeranya kıyısında mı, yoksa Tatralardan inen halny'de mi? Ölçümler gelmeye başladığında bu sıralama Gdansk, Szczecin, Gdynia, Koszalin ve diğerlerini rüzgâr hızına göre dizecek."
+    "leadCity": "En yüksek rüzgâr şu anda {city} kentinde ölçülüyor: {value} km/s. Polonya'nın en sert darbeleri çoğunlukla Baltık'tan gelir, Hel Yarımadası'nı sıyırıp Gdańsk Körfezi'ne dolar; halny föni ise Tatra Dağları'nın kuzey yamacından aşağı boşalır. Ülkenin en rüzgârlı {count} şehri burada sıralanıyor ve her saat tazeleniyor.",
+    "leadEmpty": "En güçlü rüzgâr şu an Pomeranya kıyısında mı, yoksa Tatralardan inen halny'de mi? Ölçümler gelmeye başladığında bu sıralama Gdańsk, Szczecin, Gdynia, Koszalin ve diğerlerini rüzgâr hızına göre dizecek."
   },
   "storm-portugal": {
     "title": "Portekiz'de Fırtınalar — Canlı Rüzgâr ve Yağış",
@@ -2288,7 +2288,7 @@
     "leadEmpty": "İspanya şu an ne kadar fırtınalı — Galiçya mı, Cebelitarık Boğazı mı? Ölçümler geldiğinde bu canlı sıralama A Coruña, Bilbao, Tarifa, Barselona ve daha fazlasını rüzgâr hızına göre dizer."
   },
   "storm-sweden": {
-    "title": "İsveç'te fırtına — canlı rüzgâr sıralaması",
+    "title": "İsveç'te fırtınalar — canlı rüzgâr sıralaması",
     "label": "İsveç",
     "metaTitle": "İsveç'te fırtına — en rüzgârlı yerler canlı",
     "metaDesc": "İsveç için canlı rüzgâr sıralaması: Atlantik alçak basınçları geldiğinde nerede en sert estiği, Skåne kıyısından Botni Körfezi'ne, saat başı güncellenir.",
@@ -2336,7 +2336,7 @@
     "leadEmpty": "İspanya bugün en güneşli nerede — Endülüs'te mi, güneydoğu kıyısında mı? Ölçümler geldiğinde bu canlı sıralama Sevilla, Alicante, Murcia, Almería ve daha fazlasını güneşlenme süresine göre dizer."
   },
   "tropical-nights-cyprus": {
-    "title": "Kıbrıs'ta tropikal geceler — canlı sıralama",
+    "title": "Kıbrıs'ta tropikal geceler — Canlı Sıralama",
     "label": "Kıbrıs",
     "metaTitle": "Kıbrıs'ta tropikal geceler — gecelerin en sıcak kaldığı yerler canlı",
     "metaDesc": "Kıbrıs için canlı tropikal gece sıralaması: gece en düşük sıcaklığın şu anda en yüksek kaldığı yerler, Mesarya Ovası'ndan Trodos Dağları'na, saatlik güncellenir.",
@@ -2344,7 +2344,7 @@
     "leadEmpty": "Kıbrıs'ta geceler şu anda nerede en sıcak — Mesarya Ovası'nda mı, kıyıda mı? Ölçümler geldiğinde bu canlı sıralama Lefkoşa, Limasol, Larnaka, Baf ve diğerlerini gece en düşük sıcaklığa göre sıralar."
   },
   "tropical-nights-egypt": {
-    "title": "Mısır'da tropikal geceler — canlı sıralama",
+    "title": "Mısır'da tropikal geceler — Canlı Sıralama",
     "label": "Mısır",
     "metaTitle": "Mısır'da tropikal geceler — gecelerin en sıcak kaldığı yerler canlı",
     "metaDesc": "Mısır için canlı tropikal gece sıralaması: gece en düşük sıcaklığın şu anda en yüksek kaldığı yerler, Büyük Kahire'den Kızıldeniz kıyısına, saatlik güncellenir.",
@@ -2352,7 +2352,7 @@
     "leadEmpty": "Mısır'da geceler şu anda nerede en sıcak — Büyük Kahire'de mi, Kızıldeniz kıyısında mı? Ölçümler geldiğinde bu canlı sıralama Kahire, İskenderiye, Giza, Luksor ve diğerlerini gece en düşük sıcaklığa göre sıralar."
   },
   "tropical-nights-france": {
-    "title": "Fransa'da tropikal geceler — canlı sıralama",
+    "title": "Fransa'da tropikal geceler — Canlı Sıralama",
     "label": "Fransa",
     "metaTitle": "Fransa'da tropikal geceler — gecelerin en sıcak kaldığı yerler canlı",
     "metaDesc": "Fransa için canlı tropikal gece sıralaması: gece en düşük sıcaklığın şu anda en yüksek kaldığı yerler, Akdeniz kıyısından Paris'in merkezine, saatlik güncellenir.",
@@ -2360,7 +2360,7 @@
     "leadEmpty": "Fransa'da geceler şu anda nerede en sıcak — Akdeniz kıyısında mı, Paris'in merkezinde mi? Ölçümler geldiğinde bu canlı sıralama Paris, Marsilya, Lyon, Nice ve diğerlerini gece en düşük sıcaklığa göre sıralar."
   },
   "tropical-nights-greece": {
-    "title": "Yunanistan'da tropikal geceler — canlı sıralama",
+    "title": "Yunanistan'da tropikal geceler — Canlı Sıralama",
     "label": "Yunanistan",
     "metaTitle": "Yunanistan'da tropikal geceler — gecelerin en sıcak kaldığı yerler canlı",
     "metaDesc": "Yunanistan için canlı tropikal gece sıralaması: gece en düşük sıcaklığın şu anda en yüksek kaldığı yerler, Atina havzasından Ege adalarına, saatlik güncellenir.",
@@ -2368,7 +2368,7 @@
     "leadEmpty": "Yunanistan'da geceler şu anda nerede en sıcak — Atina havzasında mı, Ege adalarında mı? Ölçümler geldiğinde bu canlı sıralama Atina, Selanik, Kandiye, Patras ve diğerlerini gece en düşük sıcaklığa göre sıralar."
   },
   "tropical-nights-iraq": {
-    "title": "Irak'ta tropikal geceler — canlı sıralama",
+    "title": "Irak'ta tropikal geceler — Canlı Sıralama",
     "label": "Irak",
     "metaTitle": "Irak'ta tropikal geceler — gecelerin en sıcak kaldığı yerler canlı",
     "metaDesc": "Irak için canlı tropikal gece sıralaması: gece en düşük sıcaklığın şu anda en yüksek kaldığı yerler, Şattülarap'tan kuzeydeki tepelere, saatlik güncellenir.",
@@ -2376,7 +2376,7 @@
     "leadEmpty": "Irak'ta geceler şu anda nerede en sıcak — güneyde Şattülarap'ta mı, Bağdat çevresindeki ovalarda mı? Ölçümler geldiğinde bu canlı sıralama Bağdat, Basra, Musul, Necef ve diğerlerini gece en düşük sıcaklığa göre sıralar."
   },
   "tropical-nights-israel": {
-    "title": "İsrail'de tropikal geceler — canlı sıralama",
+    "title": "İsrail'de tropikal geceler — Canlı Sıralama",
     "label": "İsrail",
     "metaTitle": "İsrail'de tropikal geceler — gecelerin en sıcak kaldığı yerler canlı",
     "metaDesc": "İsrail için canlı tropikal gece sıralaması: gece en düşük sıcaklığın şu anda en yüksek kaldığı yerler, Akdeniz kıyısından Ürdün Yarığı'na, saatlik güncellenir.",
@@ -2384,7 +2384,7 @@
     "leadEmpty": "İsrail'de geceler şu anda nerede en sıcak — Akdeniz kıyısında mı, Ürdün Yarığı'nda mı? Ölçümler geldiğinde bu canlı sıralama Tel Aviv, Kudüs, Hayfa, Eilat ve diğerlerini gece en düşük sıcaklığa göre sıralar."
   },
   "tropical-nights-italy": {
-    "title": "İtalya'da Tropik Geceler — Canlı Sıralama",
+    "title": "İtalya'da Tropikal Geceler — Canlı Sıralama",
     "label": "İtalya",
     "metaTitle": "İtalya'da tropik geceler — gecelerin en sıcak kaldığı yer canlı",
     "metaDesc": "İtalya için canlı tropik gece sıralaması: gece en düşük sıcaklığın şu an en yüksek kaldığı yerler, kıyılardan Po Ovası'na, saat başı güncellenir.",
@@ -2392,15 +2392,15 @@
     "leadEmpty": "İtalya'da geceler şu an en sıcak nerede — kıyılarda mı, Po Ovası'nda mı? Ölçümler geldiğinde bu canlı sıralama Roma, Napoli, Palermo, Milano ve daha fazlasını gece en düşük sıcaklığına göre dizer."
   },
   "tropical-nights-japan": {
-    "title": "Japonya'da tropikal geceler — canlı sıralama",
+    "title": "Japonya'da tropikal geceler — Canlı Sıralama",
     "label": "Japonya",
     "metaTitle": "Japonya'da tropikal geceler — gecelerin en sıcak kaldığı yerler canlı",
     "metaDesc": "Japonya için canlı tropikal gece sıralaması: gece en düşük sıcaklığın şu anda en yüksek kaldığı yerler, Tokyo Körfezi'nden güney adalarına, saatlik güncellenir.",
     "leadCity": "Japonya'da şu anda en sıcak gece {city} şehrinde; en düşük sıcaklık yalnızca {value} °C'ye iniyor. Japon meteoroloji kurumunun, hiç 25 °C'nin altına inmeyen gece için kendi sözcüğü var — nettaiya — ve bunları her yaz bir halk sağlığı göstergesi olarak sayıyor. En çok ısıyı tutan {count} yer, saatlik güncellenir.",
-    "leadEmpty": "Japonya'da geceler şu anda nerede en sıcak — Kantō Ovası'nda mı, güney adalarında mı? Ölçümler geldiğinde bu canlı sıralama Tokyo, Osaka, Nagoya, Fukuoka ve diğerlerini gece en düşük sıcaklığa göre sıralar."
+    "leadEmpty": "Japonya'da geceler şu anda nerede en sıcak — Kanto ovasında mı, güney adalarında mı? Ölçümler geldiğinde bu canlı sıralama Tokyo, Osaka, Nagoya, Fukuoka ve diğerlerini gece en düşük sıcaklığa göre sıralar."
   },
   "tropical-nights-portugal": {
-    "title": "Portekiz'de tropikal geceler — canlı sıralama",
+    "title": "Portekiz'de tropikal geceler — Canlı Sıralama",
     "label": "Portekiz",
     "metaTitle": "Portekiz'de tropikal geceler — gecelerin en sıcak kaldığı yerler canlı",
     "metaDesc": "Portekiz için canlı tropikal gece sıralaması: gece en düşük sıcaklığın şu anda en yüksek kaldığı yerler, Alentejo'nun iç kesimlerinden Atlantik kıyısına, saatlik güncellenir.",
@@ -2408,7 +2408,7 @@
     "leadEmpty": "Portekiz'de geceler şu anda nerede en sıcak — Alentejo'nun iç kesimlerinde mi, Atlantik kıyısında mı? Ölçümler geldiğinde bu canlı sıralama Lizbon, Porto, Braga, Faro ve diğerlerini gece en düşük sıcaklığa göre sıralar."
   },
   "tropical-nights-saudi-arabia": {
-    "title": "Suudi Arabistan'da tropikal geceler — canlı sıralama",
+    "title": "Suudi Arabistan'da tropikal geceler — Canlı Sıralama",
     "label": "Suudi Arabistan",
     "metaTitle": "Suudi Arabistan'da tropikal geceler — gecelerin en sıcak kaldığı yerler canlı",
     "metaDesc": "Suudi Arabistan için canlı tropikal gece sıralaması: gece en düşük sıcaklığın şu anda en yüksek kaldığı yerler, Kızıldeniz kıyısından Necid platosuna, saatlik güncellenir.",
@@ -2416,7 +2416,7 @@
     "leadEmpty": "Suudi Arabistan'da geceler şu anda nerede en sıcak — Kızıldeniz kıyısında mı, Necid platosunda mı? Ölçümler geldiğinde bu canlı sıralama Riyad, Cidde, Mekke, Dammam ve diğerlerini gece en düşük sıcaklığa göre sıralar."
   },
   "tropical-nights-south-korea": {
-    "title": "Güney Kore'de tropikal geceler — canlı sıralama",
+    "title": "Güney Kore'de tropikal geceler — Canlı Sıralama",
     "label": "Güney Kore",
     "metaTitle": "Güney Kore'de tropikal geceler — gecelerin en sıcak kaldığı yerler canlı",
     "metaDesc": "Güney Kore için canlı tropikal gece sıralaması: gece en düşük sıcaklığın şu anda en yüksek kaldığı yerler, Seul'ün sık yapılaşmış merkezinden güney kıyısına, saatlik güncellenir.",
@@ -2424,15 +2424,15 @@
     "leadEmpty": "Güney Kore'de geceler şu anda nerede en sıcak — Seul'ün sık yapılaşmış merkezinde mi, güney kıyısında mı? Ölçümler geldiğinde bu canlı sıralama Seul, Busan, Daegu, Incheon ve diğerlerini gece en düşük sıcaklığa göre sıralar."
   },
   "tropical-nights-spain": {
-    "title": "İspanya'da Tropik Geceler — Canlı Sıralama",
+    "title": "İspanya'da Tropikal Geceler — Canlı Sıralama",
     "label": "İspanya",
     "metaTitle": "İspanya'da tropik geceler — gecelerin en sıcak kaldığı yer canlı",
     "metaDesc": "İspanya için canlı tropik gece sıralaması: gece en düşük sıcaklığın şu an en yüksek kaldığı yerler, Akdeniz kıyısından içerilere, saat başı güncellenir.",
     "leadCity": "İspanya'da şu an en sıcak geceyi {city} yaşıyor: en düşük sıcaklık {value} °C ile sınırlı kalıyor. Akdeniz kıyısı ve güney şehirleri boyunca bu canlı sıralama, gecelerin en sıcak geçtiği {count} yeri saat başı güncelleyerek listeler.",
-    "leadEmpty": "İspanya'da geceler şu an en sıcak nerede — Akdeniz kıyısında mı, Endülüs'te mi? Ölçümler geldiğinde bu canlı sıralama Barselona, Valensiya, Malaga, Palma ve daha fazlasını gece en düşük sıcaklığına göre dizer."
+    "leadEmpty": "İspanya'da geceler şu an en sıcak nerede — Akdeniz kıyısında mı, Endülüs'te mi? Ölçümler geldiğinde bu canlı sıralama Barselona, Valensiya, Málaga, Palma ve daha fazlasını gece en düşük sıcaklığına göre dizer."
   },
   "tropical-nights-turkey": {
-    "title": "Türkiye'de tropikal geceler — canlı sıralama",
+    "title": "Türkiye'de tropikal geceler — Canlı Sıralama",
     "label": "Türkiye",
     "metaTitle": "Türkiye'de tropikal geceler — gecelerin en sıcak kaldığı yerler canlı",
     "metaDesc": "Türkiye için canlı tropikal gece sıralaması: gece en düşük sıcaklığın şu anda en yüksek kaldığı yerler, Ege ve Akdeniz kıyılarından Anadolu yaylasına, saatlik güncellenir.",
@@ -2440,7 +2440,7 @@
     "leadEmpty": "Türkiye'de geceler şu anda nerede en sıcak — Akdeniz kıyısında mı, Anadolu yaylasında mı? Ölçümler geldiğinde bu canlı sıralama İstanbul, İzmir, Antalya, Adana ve diğerlerini gece en düşük sıcaklığa göre sıralar."
   },
   "tropical-nights-uae": {
-    "title": "Birleşik Arap Emirlikleri'nde tropikal geceler — canlı sıralama",
+    "title": "Birleşik Arap Emirlikleri'nde tropikal geceler — Canlı Sıralama",
     "label": "Birleşik Arap Emirlikleri",
     "metaTitle": "Emirlikler'de tropikal geceler — gecelerin en sıcak kaldığı yerler canlı",
     "metaDesc": "Birleşik Arap Emirlikleri için canlı tropikal gece sıralaması: gece en düşük sıcaklığın şu anda en yüksek kaldığı yerler, Körfez kıyısından iç kesimdeki çöle, saatlik güncellenir.",
@@ -2520,7 +2520,7 @@
     "leadEmpty": "Finlandiya şu an en soğuk nerede hissediliyor — Laponya'da mı, iç kesimlerde mi? Ölçümler geldiğinde bu canlı sıralama Sodankylä, Kuusamo, Rovaniemi, Kajaani ve daha fazlasını rüzgâr soğuğuna göre dizer."
   },
   "wind-chill-iceland": {
-    "title": "İzlanda'da hissedilen sıcaklık — canlı sıralama",
+    "title": "İzlanda'da hissedilen sıcaklık — Canlı Sıralama",
     "label": "İzlanda",
     "metaTitle": "İzlanda'da hissedilen sıcaklık — en düşük değerler canlı",
     "metaDesc": "İzlanda için canlı rüzgâr soğutması sıralaması: rüzgâr hesaba katıldığında nerenin en soğuk olduğu — burada termometreden daha çok anlam taşıyan sayı, saat başı güncellenir.",
@@ -2528,7 +2528,7 @@
     "leadEmpty": "İzlanda tahminleri rüzgârla başlar, boşuna değil: termometre nadiren çok aşağı iner, zararı ise neredeyse her zaman rüzgâr verir. Bu sıralama, iki ölçüm birlikte geldiği anda ikisini bir araya getirir."
   },
   "wind-chill-kazakhstan": {
-    "title": "Kazakistan'da hissedilen soğuk — canlı sıralama",
+    "title": "Kazakistan'da hissedilen soğuk — Canlı Sıralama",
     "label": "Kazakistan",
     "metaTitle": "Kazakistan'da hissedilen soğuk — en soğuk hissedilen yerler canlı",
     "metaDesc": "Kazakistan için canlı hissedilen soğuk sıralaması: havanın açık tene şu anda en sert vurduğu yerler, kuzey bozkırından güneye, saatlik güncellenir.",
@@ -2536,7 +2536,7 @@
     "leadEmpty": "Kazakistan'ın soğuğu sıcaklıktan çok bir rüzgâr meselesidir: bozkır hiç siper vermez ve Astana'da sıradan bir −20 °C gecesi, rüzgârsız havadaki −35 °C gibi tenden ısı çeker. Ölçümler geldiğinde sıralama Almatı, Astana, Şımkent, Karagandı ve diğerlerini hissedilen sıcaklığa göre dizer."
   },
   "wind-chill-mongolia": {
-    "title": "Moğolistan'da hissedilen soğuk — canlı sıralama",
+    "title": "Moğolistan'da hissedilen soğuk — Canlı Sıralama",
     "label": "Moğolistan",
     "metaTitle": "Moğolistan'da hissedilen soğuk — en soğuk hissedilen yerler canlı",
     "metaDesc": "Moğolistan için canlı hissedilen soğuk sıralaması: havanın açık tene şu anda en sert vurduğu yerler, Ulanbatur'dan bozkıra, saatlik güncellenir.",
@@ -2544,7 +2544,7 @@
     "leadEmpty": "Ulanbatur dünyanın en soğuk başkentidir, ama oradaki kışlar çoğu zaman rüzgârsızdır: bir yüksek basınç haftalarca Moğolistan'ın üzerine yerleşir ve hava durur. Rüzgârlı günleri yalnızca soğuk değil tehlikeli kılan da tam olarak budur. Ölçümler geldiğinde sıralama Ulanbatur, Erdenet, Darhan, Çoybalsan ve diğerlerini hissedilen sıcaklığa göre dizer."
   },
   "wind-chill-norway": {
-    "title": "Norveç'te hissedilen sıcaklık — canlı sıralama",
+    "title": "Norveç'te hissedilen sıcaklık — Canlı Sıralama",
     "label": "Norveç",
     "metaTitle": "Norveç'te hissedilen sıcaklık — en düşük değerler canlı",
     "metaDesc": "Norveç için canlı rüzgâr soğutması sıralaması: rüzgâr hesaba katıldığında nerenin en soğuk olduğu, Finnmark kıyısından yaylalara, saat başı güncellenir.",
@@ -2560,7 +2560,7 @@
     "leadEmpty": "Rusya şu an en soğuk nerede hissediliyor — Sibirya'da mı, Urallar'da mı? Ölçümler geldiğinde bu canlı sıralama Yakutsk, Novosibirsk, Omsk, Çelyabinsk ve daha fazlasını rüzgâr soğuğuna göre dizer."
   },
   "wind-chill-sweden": {
-    "title": "İsveç'te hissedilen sıcaklık — canlı sıralama",
+    "title": "İsveç'te hissedilen sıcaklık — Canlı Sıralama",
     "label": "İsveç",
     "metaTitle": "İsveç'te hissedilen sıcaklık — en düşük değerler canlı",
     "metaDesc": "İsveç için canlı rüzgâr soğutması sıralaması: rüzgâr hesaba katıldığında nerenin en soğuk olduğu, Norrland'ın içlerinden Botni Körfezi'nin açık kıyısına, saat başı güncellenir.",
@@ -2568,11 +2568,11 @@
     "leadEmpty": "İsveç kışının birbirinden çok farklı iki yüzü vardır: iç kesimlerin kuru, durgun ve çok derin soğuğu ile Botni Körfezi'nden gelen ve daha ılıman bir ölçümü çok daha kötü hissettiren rüzgâr. Bu sıralama ikincisini ölçer, rüzgâr ile sıcaklık birlikte geldiği anda."
   },
   "wind-chill-ukraine": {
-    "title": "Ukrayna'da hissedilen soğuk — canlı sıralama",
+    "title": "Ukrayna'da hissedilen soğuk — Canlı Sıralama",
     "label": "Ukrayna",
     "metaTitle": "Ukrayna'da hissedilen soğuk — en soğuk hissedilen yerler canlı",
     "metaDesc": "Ukrayna için canlı hissedilen soğuk sıralaması: havanın açık tene şu anda en sert vurduğu yerler, doğu bozkırından Karadeniz kıyısına, saatlik güncellenir.",
-    "leadCity": "Ukrayna'da en keskin hava şu anda {city} şehrinde; {value} °C gibi hissediliyor. Sert soğuk buraya kuzeydoğudan gelir ve doğu bozkırının onu kıracak hiçbir şeyi yoktur — oysa termometrede yalnızca birkaç derece ılıman olan Karadeniz kıyısı, rüzgârın orada daha az iş görmesi sayesinde bu listede epey yukarıda durabilir. {count} şehir, saatlik güncellenir.",
+    "leadCity": "Ukrayna'da en keskin hava şu anda {city} şehrinde; {value} °C gibi hissediliyor. Sert soğuk buraya kuzeydoğudan gelir ve doğu bozkırının onu kıracak hiçbir şeyi yoktur — oysa termometrede yalnızca birkaç derece ılıman olan Karadeniz kıyısı, rüzgârın orada daha az iş görmesi sayesinde bu listede çok daha aşağıda kalabilir. {count} şehir, saatlik güncellenir.",
     "leadEmpty": "Aynı kış gecesi Harkiv'de başka, Odesa'da başkadır: soğuk kuzeydoğudan açık bozkırın üzerinden gelir ve bunun ne kadarının tene ulaşacağına rüzgâr karar verir, ölçüm değil. Ölçümler geldiğinde sıralama Kiev, Harkiv, Odesa, Lviv ve diğerlerini hissedilen sıcaklığa göre dizer."
   }
 }

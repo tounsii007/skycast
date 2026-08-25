@@ -160,7 +160,7 @@
     "leadEmpty": "Hvor er den amerikanske luft værst lige nu — Californiens smog eller skovbrandsrøg i indlandet? Så snart målingerne ankommer, sorterer denne live-rangliste Los Angeles, Fresno, Phoenix, New York og flere efter amerikansk AQI."
   },
   "cold-snap-argentina": {
-    "title": "Kuldebølge i Argentina — live rangliste",
+    "title": "Kuldebølge i Argentina — live-rangliste",
     "label": "Argentina",
     "metaTitle": "Kuldebølge i Argentina — de koldeste steder live",
     "metaDesc": "Live kulderangliste for Argentina: de koldeste steder lige nu, fra Ildlandet og den patagonske steppe til Andesbjergenes altiplano, opdateret hver time.",
@@ -192,7 +192,7 @@
     "leadEmpty": "Hvor er der koldest i Canada lige nu — på prærien eller i det høje nord? Så snart målingerne ankommer, sorterer denne live-rangliste Winnipeg, Edmonton, Regina, Yellowknife og flere efter temperatur."
   },
   "cold-snap-china": {
-    "title": "Kuldebølge i Kina — live rangliste",
+    "title": "Kuldebølge i Kina — live-rangliste",
     "label": "Kina",
     "metaTitle": "Kuldebølge i Kina — de koldeste byer live",
     "metaDesc": "Live kulderangliste for Kina: hvor luften er koldest, når sibirisk luft presser sydpå, fra Heilongjiang til Yangtze, opdateret hver time.",
@@ -216,7 +216,7 @@
     "leadEmpty": "Hvor er der koldest i Finland lige nu — i Lapland eller i indlandet? Så snart målingerne ankommer, sorterer denne live-rangliste Sodankylä, Kuusamo, Rovaniemi, Helsinki og flere efter temperatur."
   },
   "cold-snap-iceland": {
-    "title": "Kuldeperiode på Island — live rangliste",
+    "title": "Kuldeperiode på Island — live-rangliste",
     "label": "Island",
     "metaTitle": "Kuldeperiode på Island — de koldeste steder live",
     "metaDesc": "Live kulderangliste for Island: hvor luften er koldest lige nu, fra det ubeboede indland til kysten, som en havstrøm holder mild, opdateret hver time.",
@@ -224,7 +224,7 @@
     "leadEmpty": "Reykjavíks januargennemsnit er mildere end Warszawas, en by tolv breddegrader længere sydpå — det er havets værk. Væk fra kysten ser regnestykket helt anderledes ud, og ranglisten viser hvor meget, så snart målingerne er inde."
   },
   "cold-snap-iran": {
-    "title": "Kuldebølge i Iran — live rangliste",
+    "title": "Kuldebølge i Iran — live-rangliste",
     "label": "Iran",
     "metaTitle": "Kuldebølge i Iran — de koldeste steder live",
     "metaDesc": "Live kulderangliste for Iran: de koldeste steder lige nu, fra højlandet ved Ardabil og Zagros til det nordøstlige plateau, opdateret hver time.",
@@ -280,7 +280,7 @@
     "leadEmpty": "Hvor er der koldest i Norge lige nu — på Finnmarksvidda eller i indlandsdalene? Så snart målingerne kommer ind, sorterer denne live-rangliste Karasjok, Røros, Lillehammer, Oslo og flere efter temperatur."
   },
   "cold-snap-pakistan": {
-    "title": "Kuldebølge i Pakistan — live rangliste",
+    "title": "Kuldebølge i Pakistan — live-rangliste",
     "label": "Pakistan",
     "metaTitle": "Kuldebølge i Pakistan — de koldeste steder live",
     "metaDesc": "Live kulderangliste for Pakistan: de koldeste steder lige nu, fra Karakoram-dalene og Quetta-plateauet til vintertågen i Punjab, opdateret hver time.",
@@ -336,7 +336,7 @@
     "leadEmpty": "Hvor har det været længst uden regn i Australien — i det indre eller i syd? Så snart målingerne ankommer, sorterer denne live-rangliste Alice Springs, Adelaide, Perth, Mildura og flere efter dage siden regn."
   },
   "dry-spell-brazil": {
-    "title": "Tørkeperiode i Brasilien — live rangliste",
+    "title": "Tørkeperiode i Brasilien — live-rangliste",
     "label": "Brasilien",
     "metaTitle": "Tørkeperiode i Brasilien — den længste tid uden regn, live",
     "metaDesc": "Live tørkerangliste for Brasilien: hvor der længst ikke har været regn, fra den halvtørre sertão i nordøst til sletterne i syd, opdateret hver time.",
@@ -360,7 +360,7 @@
     "leadEmpty": "I sommeren 2016 fik byen Latur i Marathwada sit drikkevand leveret med tog, efter at to svage monsuner i træk havde tømt Deccans magasiner. Så snart målingerne kommer ind, følger ranglisten den igangværende periode by for by og tæller døgnene siden sidste millimeter."
   },
   "dry-spell-iran": {
-    "title": "Tørkeperiode i Iran — live rangliste",
+    "title": "Tørkeperiode i Iran — live-rangliste",
     "label": "Iran",
     "metaTitle": "Tørkeperiode i Iran — den længste stime uden regn live",
     "metaDesc": "Live tørkerangliste for Iran: hvor der længst ikke har været regn, fra de centrale ørkener til Urmia-bassinet, opdateret hver time.",
@@ -368,7 +368,7 @@
     "leadEmpty": "Urmiasøen var engang Mellemøstens største sø og mistede på to årtier størstedelen af sin overflade. Så snart der kommer målinger, viser denne rangliste den igangværende stime by for by og tæller dagene siden sidste millimeter."
   },
   "dry-spell-mexico": {
-    "title": "Tørkeperiode i Mexico — live rangliste",
+    "title": "Tørkeperiode i Mexico — live-rangliste",
     "label": "Mexico",
     "metaTitle": "Tørkeperiode i Mexico — den længste tid uden regn, live",
     "metaDesc": "Live tørkerangliste for Mexico: hvor der længst ikke har været regn, fra Chihuahua-ørkenen til det centrale højland, opdateret hver time.",
@@ -384,7 +384,7 @@
     "leadEmpty": "En række tørre vintre trak Al Massira, landets næststørste magasin, ned på nogle få procent af kapaciteten, og kornhøsten fulgte med. Så snart målingerne kommer ind, følger ranglisten den igangværende periode by for by og tæller døgnene siden sidste millimeter."
   },
   "dry-spell-pakistan": {
-    "title": "Tørkeperiode i Pakistan — live rangliste",
+    "title": "Tørkeperiode i Pakistan — live-rangliste",
     "label": "Pakistan",
     "metaTitle": "Tørkeperiode i Pakistan — den længste stime uden regn live",
     "metaDesc": "Live tørkerangliste for Pakistan: hvor der længst ikke har været regn, fra Tharørkenen til Baluchistans plateau, opdateret hver time.",
@@ -416,7 +416,7 @@
     "leadEmpty": "Hvor har det været længst uden regn i USA — i Sydvesten eller i Californien? Så snart målingerne ankommer, sorterer denne live-rangliste Phoenix, Las Vegas, Los Angeles, El Paso og flere efter dage siden regn."
   },
   "dust-storm-china": {
-    "title": "Sandstorme i Kina — live rangliste",
+    "title": "Sandstorme i Kina — live-rangliste",
     "label": "Kina",
     "metaTitle": "Sandstorme i Kina — hvor støvet er tættest, live",
     "metaDesc": "Live ørkenstøvrangliste for Kina: hvor luften bærer mest sand, når forårsvinde løfter Gobi, fra Indre Mongoliet til Beijing, opdateret hver time.",
@@ -424,7 +424,7 @@
     "leadEmpty": "Her rangordnes sandet selv, ikke forurening i almindelighed — CAMS' ørkenstøvfelt, så en forårsstorm fra Gobi optræder som det, den er, i stedet for at gå op i AQI'en. Tallene følger, så snart modelkørslen er inde."
   },
   "dust-storm-iran": {
-    "title": "Støvstorme i Iran — live rangliste",
+    "title": "Støvstorme i Iran — live-rangliste",
     "label": "Iran",
     "metaTitle": "Støvstorme i Iran — hvor luften er tykkest, live",
     "metaDesc": "Live ørkenstøvrangliste for Iran: hvor støvet i luften står tættest lige nu, fra Khuzestan til Sistan-bassinet, opdateret hver time.",
@@ -496,7 +496,7 @@
     "leadEmpty": "Hvor føles Emiraterne hedest lige nu — ved kysten eller i det indre? Så snart målingerne ankommer, sorterer denne live-rangliste Dubai, Abu Dhabi, Sharjah, Al Ain og flere efter følt temperatur."
   },
   "fire-brazil": {
-    "title": "Brandfare i Brasilien — live rangliste",
+    "title": "Brandfare i Brasilien — live-rangliste",
     "label": "Brasilien",
     "metaTitle": "Brandfare i Brasilien — hvor risikoen er højest, live",
     "metaDesc": "Live rangliste over brandfare for Brasilien: hvor varme, tørke og vind lige nu forenes til den højeste risiko, fra Cerradoen til det sydlige Amazonas, opdateret hver time.",
@@ -640,7 +640,7 @@
     "leadEmpty": "Hvor er frosten hårdest i Irland i nat — i midlands eller i vest? Så snart målingerne ankommer, sorterer denne live-rangliste Athlone, Mullingar, Birr, Kilkenny og flere efter nattens minimum."
   },
   "frost-norway": {
-    "title": "Frost i Norge — live rangliste",
+    "title": "Frost i Norge — live-rangliste",
     "label": "Norge",
     "metaTitle": "Frost i Norge — de koldeste nætter live",
     "metaDesc": "Live frostrangliste for Norge: hvor nattens minimum bliver koldest, fra indlandsdalene hvor kuldeluften samler sig til vidderne i nord, opdateret hver time.",
@@ -899,9 +899,9 @@
     "title": "Hedebølge i Frankrig — live-temperaturer",
     "label": "Frankrig",
     "metaTitle": "Hedebølge i Frankrig — de varmeste byer live",
-    "metaDesc": "Live-varmeranglisten for Frankrig: de hedeste byer fra Rhône-dalen til Middelhavets syd og sydvest, sorteret efter temperatur og opdateret hver time.",
-    "leadCity": "Varmest i Frankrig er netop nu {city} med {value} °C. Fra Rhône-dalen til Middelhavets syd og de sydvestlige sletter samler denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
-    "leadEmpty": "Hvor er Frankrig varmest lige nu — Rhône-dalen eller Middelhavets syd? Når målingerne ankommer, sorterer denne live-rangliste Paris, Marseille, Lyon, Toulouse og flere efter temperatur."
+    "metaDesc": "Live-varmeranglisten for Frankrig: de hedeste byer fra Rhônedalen til Middelhavets syd og sydvest, sorteret efter temperatur og opdateret hver time.",
+    "leadCity": "Varmest i Frankrig er netop nu {city} med {value} °C. Fra Rhônedalen til Middelhavets syd og de sydvestlige sletter samler denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
+    "leadEmpty": "Hvor er Frankrig varmest lige nu — Rhônedalen eller Middelhavets syd? Når målingerne ankommer, sorterer denne live-rangliste Paris, Marseille, Lyon, Toulouse og flere efter temperatur."
   },
   "heatwave-ghana": {
     "title": "Hedebølge i Ghana — live-varmerangliste",
@@ -1304,7 +1304,7 @@
     "leadEmpty": "Er ørkenen mod nord hedere end sletterne mod øst i dag? Tabellen fyldes ud, så snart observationerne ankommer, og placerer Dongola, Atbara, Kassala, Wad Madani og El Obeid efter temperatur."
   },
   "heatwave-sweden": {
-    "title": "Hedebølge i Sverige — live temperaturer",
+    "title": "Hedebølge i Sverige — live-temperaturer",
     "label": "Sverige",
     "metaTitle": "Hedebølge i Sverige — de varmeste byer live",
     "metaDesc": "Live varmerangliste for Sverige: de varmeste byer fra Skånes sletter til Mälardalen — og hvor langt nordpå varmen når, opdateret hver time.",
@@ -1317,7 +1317,7 @@
     "metaTitle": "Hedebølge i Schweiz — de varmeste byer live",
     "metaDesc": "Live-varmeranglisten for Schweiz: de hedeste byer fra Ticino syd for Alperne til Rhône- og Rhindalen, sorteret efter temperatur og opdateret hver time.",
     "leadCity": "Varmest i Schweiz netop nu er {city} med {value} °C. Fra solbagte Ticino syd for Alperne til Rhône- og Rhindalen oplister denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
-    "leadEmpty": "Hvor er der varmest i Schweiz lige nu — Ticino syd for Alperne eller Rhône-dalen? Når målingerne ankommer, sorterer denne live-rangliste Genève, Zürich, Basel, Lugano og flere efter temperatur."
+    "leadEmpty": "Hvor er der varmest i Schweiz lige nu — Ticino syd for Alperne eller Rhônedalen? Når målingerne ankommer, sorterer denne live-rangliste Genève, Zürich, Basel, Lugano og flere efter temperatur."
   },
   "heatwave-syria": {
     "title": "Hedebølge i Syrien — live-temperaturrangliste",
@@ -1448,7 +1448,7 @@
     "leadEmpty": "Hvor er der varmest i Zimbabwe lige nu — i Zambezis lavland eller på Highveldet? Så snart målingerne kommer ind, sorterer denne live-rangliste Harare, Bulawayo, Mutare og flere efter temperatur."
   },
   "heavy-rain-argentina": {
-    "title": "Kraftig regn i Argentina — live rangliste",
+    "title": "Kraftig regn i Argentina — live-rangliste",
     "label": "Argentina",
     "metaTitle": "Kraftig regn i Argentina — de vådeste byer live",
     "metaDesc": "Live regnrangliste for Argentina: hvor de næste to timer giver mest regn, fra Litoral og Pampaen til det tørre Cuyo, opdateret hver time.",
@@ -1480,7 +1480,7 @@
     "leadEmpty": "Hvor falder Camerouns regn kraftigst i denne time? I samme øjeblik nowcastet har tal, rangordner denne side Douala, Kribi, Bamenda, Yaoundé og Ngaoundéré efter de millimeter, der er i vente."
   },
   "heavy-rain-china": {
-    "title": "Kraftig regn i Kina — live rangliste",
+    "title": "Kraftig regn i Kina — live-rangliste",
     "label": "Kina",
     "metaTitle": "Kraftig regn i Kina — de vådeste byer live",
     "metaDesc": "Live regnrangliste for Kina: hvor de næste to timer giver mest regn, fra Yangtze-bassinet under meiyu-fronten til sydkysten, opdateret hver time.",
@@ -1536,7 +1536,7 @@
     "leadEmpty": "Roatán og Islas de la Bahía fanger den samme caribiske fugt som fastlandskysten, mens Tegucigalpa ligger højt i et bjergbassin. De første tal rangordner San Pedro Sula, La Ceiba, El Progreso, Choluteca og hovedstaden efter nedbør."
   },
   "heavy-rain-iceland": {
-    "title": "Kraftig regn på Island — live rangliste",
+    "title": "Kraftig regn på Island — live-rangliste",
     "label": "Island",
     "metaTitle": "Kraftig regn på Island — de vådeste steder live",
     "metaDesc": "Live regnrangliste for Island: hvor de næste to timer giver mest regn, fra sydkysten under iskapperne til det tørrere nord, opdateret hver time.",
@@ -1584,7 +1584,7 @@
     "leadEmpty": "Hvilken side af landet får regnen i dette øjeblik — den tengkujuh-gennemblødte østkyst eller den fjerne bred af Det Sydkinesiske Hav? Så snart målingerne lander, sorterer denne rangliste Kuantan, Kota Bharu, Kuching, Sandakan og flere efter nedbør."
   },
   "heavy-rain-mexico": {
-    "title": "Kraftig regn i Mexico — live rangliste",
+    "title": "Kraftig regn i Mexico — live-rangliste",
     "label": "Mexico",
     "metaTitle": "Kraftig regn i Mexico — de vådeste byer live",
     "metaDesc": "Live regnrangliste for Mexico: hvor de næste to timer giver mest regn, fra Golfkysten til Stillehavsskråningen under sommermonsunen, opdateret hver time.",
@@ -1608,7 +1608,7 @@
     "leadEmpty": "Nigerias kraftigste regn i de kommende par timer kan lande alle vegne fra kystens vandløb til Mambilla-højlandet. Når nowcastet opdateres, oplister denne rangliste Port Harcourt, Warri, Calabar og Uyo efter ventet nedbør."
   },
   "heavy-rain-norway": {
-    "title": "Kraftig regn i Norge — live rangliste",
+    "title": "Kraftig regn i Norge — live-rangliste",
     "label": "Norge",
     "metaTitle": "Kraftig regn i Norge — de vådeste steder live",
     "metaDesc": "Live regnrangliste for Norge: hvor de næste to timer giver mest regn, når atlantisk fugt presses op ad vestsiden, opdateret hver time.",
@@ -1616,7 +1616,7 @@
     "leadEmpty": "Bergen får omkring 2.250 mm om året og havde engang 85 dage i træk uden en tør — vestsiden vrider hver atlantisk front, der når frem. Så snart nowcastet er inde, sorterer ranglisten Bergen, Ålesund, Florø, Stavanger og resten efter millimeter."
   },
   "heavy-rain-pakistan": {
-    "title": "Kraftig regn i Pakistan — live rangliste",
+    "title": "Kraftig regn i Pakistan — live-rangliste",
     "label": "Pakistan",
     "metaTitle": "Kraftig regn i Pakistan — de vådeste byer live",
     "metaDesc": "Live regnrangliste for Pakistan: hvor de næste to timer giver mest regn, fra Punjabsletten til Sindh-deltaet under sommermonsunen, opdateret hver time.",
@@ -1656,7 +1656,7 @@
     "leadEmpty": "Falder øens regn hårdest på den sydvestlige våde zone eller over de østlige sletter? Ranglisten fyldes ud med det første nowcast: Colombo, Ratnapura, Galle, Kalutara og Matara med den vådeste by først."
   },
   "heavy-rain-sweden": {
-    "title": "Kraftig regn i Sverige — live rangliste",
+    "title": "Kraftig regn i Sverige — live-rangliste",
     "label": "Sverige",
     "metaTitle": "Kraftig regn i Sverige — de vådeste byer live",
     "metaDesc": "Live regnrangliste for Sverige: hvor de næste to timer giver mest regn, fra stillestående sommertordenvejr i indlandet til atlantiske fronter på vestkysten, opdateret hver time.",
@@ -1904,7 +1904,7 @@
     "leadEmpty": "Hvor varmt er Middelhavet omkring Cypern i dag — ved badebyerne mod syd eller i bugterne mod vest? Når de første målinger kommer ind, placerer denne rangliste Limassol, Larnaca, Ayia Napa, Protaras og Paphos efter havtemperatur."
   },
   "sea-temperature-egypt": {
-    "title": "Vandtemperatur i Egypten — live-rangliste",
+    "title": "Havtemperatur i Egypten — live-rangliste",
     "label": "Egypten",
     "metaTitle": "Vandtemperatur i Egypten — det varmeste badevand live",
     "metaDesc": "Live-rangliste over vandtemperaturen for Egypten: hvor vandet er varmest lige nu, langs Middelhavs- og Rødehavskysten, opdateret hver time.",
@@ -1944,7 +1944,7 @@
     "leadEmpty": "Hvor er havet varmest i Spanien lige nu — ved Middelhavet eller De Kanariske Øer? Så snart målingerne ankommer, sorterer denne live-rangliste Málaga, Valencia, Palma, Las Palmas og flere efter havtemperatur."
   },
   "sea-temperature-thailand": {
-    "title": "Vandtemperatur i Thailand — live-rangliste",
+    "title": "Havtemperatur i Thailand — live-rangliste",
     "label": "Thailand",
     "metaTitle": "Vandtemperatur i Thailand — det varmeste badevand live",
     "metaDesc": "Live-rangliste over vandtemperaturen for Thailand: hvor vandet er varmest lige nu, langs Golf- og Andamankysten, opdateret hver time.",
@@ -1984,7 +1984,7 @@
     "leadEmpty": "Hvor får Finland mest sne lige nu — i Lapland eller mod syd? Så snart målingerne ankommer, sorterer denne live-rangliste Levi, Kuusamo, Rovaniemi, Kajaani og flere efter frisk sne."
   },
   "snow-iceland": {
-    "title": "Sne på Island — live rangliste",
+    "title": "Sne på Island — live-rangliste",
     "label": "Island",
     "metaTitle": "Sne på Island — de mest snefyldte steder live",
     "metaDesc": "Live snerangliste for Island: hvor der falder mest frisk sne, fra halvøen Tröllaskagi i nord til fjeldpassene, opdateret hver time.",
@@ -2024,7 +2024,7 @@
     "leadEmpty": "Denne side fyldes ud, så snart prognoserne for de kommende syv døgn er indlæst, og rangordner Brașov, Miercurea Ciuc, Sibiu, Suceava og Baia Mare efter mængden af frisk sne, der ventes i den kommende uge."
   },
   "snow-russia": {
-    "title": "Nyfalden sne i Rusland — live-rangliste",
+    "title": "Frisk sne i Rusland — live-rangliste",
     "label": "Rusland",
     "metaTitle": "Nyfalden sne i Rusland — de mest snefyldte byer live",
     "metaDesc": "Live-snerangliste for Rusland: hvor der falder mest nysne lige nu, fra den europæiske slette til Sibirien, opdateret hver time.",
@@ -2064,7 +2064,7 @@
     "leadEmpty": "Hvor får Schweiz mest sne lige nu — Valais eller Graubünden? Så snart målingerne ankommer, sorterer denne live-rangliste Davos, Zermatt, St. Moritz, Andermatt og flere efter frisk sne."
   },
   "snow-usa": {
-    "title": "Nyfalden sne i USA — live-rangliste",
+    "title": "Frisk sne i USA — live-rangliste",
     "label": "USA",
     "metaTitle": "Nyfalden sne i USA — de mest snefyldte byer live",
     "metaDesc": "Live-snerangliste for USA: hvor der falder mest nysne lige nu, fra Rocky Mountains til De Store Søers snebælte, opdateret hver time.",
@@ -2072,7 +2072,7 @@
     "leadEmpty": "Hvor får USA mest sne lige nu — i Rocky Mountains eller De Store Søers snebælte? Så snart målingerne ankommer, sorterer denne live-rangliste Denver, Buffalo, Syracuse, Salt Lake City og flere efter nyfalden sne."
   },
   "storm-argentina": {
-    "title": "Storm i Argentina — live vindrangliste",
+    "title": "Storme i Argentina — live vindrangliste",
     "label": "Argentina",
     "metaTitle": "Storm i Argentina — de mest blæsende byer live",
     "metaDesc": "Live vindrangliste for Argentina: hvilke byer der får den hårdeste vind, fra den patagonske steppe til Pampaens tordenbælte, opdateret hver time.",
@@ -2256,7 +2256,7 @@
     "leadEmpty": "Hvor stormfuldt er der i Spanien lige nu — i Galicien eller ved Gibraltarstrædet? Så snart målingerne ankommer, sorterer denne live-rangliste A Coruña, Bilbao, Tarifa, Barcelona og flere efter vindhastighed."
   },
   "storm-sweden": {
-    "title": "Storm i Sverige — live vindrangliste",
+    "title": "Storme i Sverige — live vindrangliste",
     "label": "Sverige",
     "metaTitle": "Storm i Sverige — de mest blæsende byer live",
     "metaDesc": "Live vindrangliste for Sverige: hvor det blæser hårdest, når atlantiske lavtryk trækker ind, fra Skånes kyst til Bottenvikens bredder, opdateret hver time.",
@@ -2365,7 +2365,7 @@
     "metaTitle": "Tropenætter i Japan — hvor nætterne holder sig varmest live",
     "metaDesc": "Live-rangliste over tropenætter for Japan: hvor nattens minimum lige nu holder sig højest, fra Tokyobugten til de sydlige øer, opdateret hver time.",
     "leadCity": "Den varmeste nat i Japan lige nu er i {city}, hvor minimum kun når ned på {value} °C. Japans vejrtjeneste har sit eget ord for en nat, der aldrig falder under 25 °C — nettaiya — og tæller dem hver sommer som et sundhedstal. Det er de {count} steder, der holder mest på varmen, opdateret hver time.",
-    "leadEmpty": "Hvor er nætterne i Japan varmest lige nu — på Kantō-sletten eller på de sydlige øer? Så snart der kommer målinger, sorterer denne live-rangliste Tokyo, Osaka, Nagoya, Fukuoka og flere efter nattens minimum."
+    "leadEmpty": "Hvor er nætterne i Japan varmest lige nu — på Kanto-sletten eller på de sydlige øer? Så snart der kommer målinger, sorterer denne live-rangliste Tokyo, Osaka, Nagoya, Fukuoka og flere efter nattens minimum."
   },
   "tropical-nights-portugal": {
     "title": "Tropenætter i Portugal — live-rangliste",
@@ -2409,7 +2409,7 @@
   },
   "tropical-nights-uae": {
     "title": "Tropenætter i Emiraterne — live-rangliste",
-    "label": "Forenede Arabiske Emirater",
+    "label": "De Forenede Arabiske Emirater",
     "metaTitle": "Tropenætter i Emiraterne — hvor nætterne holder sig varmest live",
     "metaDesc": "Live-rangliste over tropenætter for De Forenede Arabiske Emirater: hvor nattens minimum lige nu holder sig højest, fra Golfkysten til ørkenen i indlandet, opdateret hver time.",
     "leadCity": "Den varmeste nat i Emiraterne lige nu er i {city}, hvor minimum kun når ned på {value} °C. Sidst på sommeren ligger selve Golfen tæt på 34 °C, og luft over så varmt vand har intet at køle af mod — derfor holder kysten sine nætter oppe, mens det tørre indland stråler sin varme væk under klar himmel. Det er de {count} varmeste steder, opdateret hver time.",
@@ -2436,7 +2436,7 @@
     "label": "Chile",
     "metaTitle": "UV-indeks i Chile — den kraftigste sol fra Atacama og sydpå",
     "metaDesc": "Live UV-rangliste for Chile: mod nord den højeste ultraviolette stråling nogensinde målt ved jordoverfladen, mod syd ozonhullet — tjekket hver time.",
-    "leadCity": "Chile strækker sig over mere end 4000 km breddegrader, og lige nu står {city} under den kraftigste sol af dem alle, ved UV {value}. Atacama rummer den højeste ultraviolette stråling, der nogensinde er målt ved jordoverfladen: højde, en næsten skyfri himmel og luft så tør, at der næsten intet er tilbage til at optage strålerne. Langt mod syd virker den modsatte mekanisme — om foråret kan det antarktiske ozonhul drive ind over Magallanes og løfte målingerne dér, hvor ingen venter det. De {count} kraftigste ordnes på ny hver time.",
+    "leadCity": "Chile strækker sig over mere end 4.000 km breddegrader, og lige nu står {city} under den kraftigste sol af dem alle, ved UV {value}. Atacama rummer den højeste ultraviolette stråling, der nogensinde er målt ved jordoverfladen: højde, en næsten skyfri himmel og luft så tør, at der næsten intet er tilbage til at optage strålerne. Langt mod syd virker den modsatte mekanisme — om foråret kan det antarktiske ozonhul drive ind over Magallanes og løfte målingerne dér, hvor ingen venter det. De {count} kraftigste ordnes på ny hver time.",
     "leadEmpty": "Fra altiplanoen ned til Magellanstrædet spænder Chile over næsten alle de ultraviolette regimer, der findes. I det øjeblik målingerne begynder, bliver Arica, Iquique, Antofagasta, La Serena, Santiago og Punta Arenas rangordnet her efter UV-indeks, den hårdeste først."
   },
   "uv-index-ecuador": {
@@ -2459,8 +2459,8 @@
     "title": "UV i de peruanske Andesbjerge — live-indeks",
     "label": "Peru",
     "metaTitle": "UV-indeks i Peru — sierraens sol rangordnet live",
-    "metaDesc": "Live UV-rangliste for Peru: hvor meget hårdere solen arbejder over 3000 m end ved den tågede kyst, by for by, tjekket på ny hver time.",
-    "leadCity": "{city} står lige nu under Perus kraftigste ultraviolette stråling, ved UV {value}. Landet ligger tæt nok på ækvator til, at middagssolen står næsten lodret hver eneste måned, og sierraen fjerner oven i købet en tredjedel af atmosfæren: Cusco, Juliaca og Puno ligger over 3300 m i tynd, tør luft, med snemarker der kaster strålingen tilbage. Ved kysten er garúaen, den lave stratus der holder Lima grå i månedsvis, det eneste der pålideligt tager brodden af den. De {count} højeste målinger sorteres på ny hver time.",
+    "metaDesc": "Live UV-rangliste for Peru: hvor meget hårdere solen arbejder over 3.000 m end ved den tågede kyst, by for by, tjekket på ny hver time.",
+    "leadCity": "{city} står lige nu under Perus kraftigste ultraviolette stråling, ved UV {value}. Landet ligger tæt nok på ækvator til, at middagssolen står næsten lodret hver eneste måned, og sierraen fjerner oven i købet en tredjedel af atmosfæren: Cusco, Juliaca og Puno ligger over 3.300 m i tynd, tør luft, med snemarker der kaster strålingen tilbage. Ved kysten er garúaen, den lave stratus der holder Lima grå i månedsvis, det eneste der pålideligt tager brodden af den. De {count} højeste målinger sorteres på ny hver time.",
     "leadEmpty": "Peru rummer tre forskellige sole: en kyst under skyer, en sierra hvor luften slipper op, og Amazonas mod øst. Så snart målingerne tikker ind, bliver Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima og Iquitos rangordnet her efter UV-indeks, den kraftigste først."
   },
   "uv-index-south-africa": {
@@ -2488,7 +2488,7 @@
     "leadEmpty": "Hvor føles Finland koldest lige nu — i Lapland eller i det indre? Så snart målingerne ankommer, sorterer denne live-rangliste Sodankylä, Kuusamo, Rovaniemi, Kajaani og flere efter vindafkøling."
   },
   "wind-chill-iceland": {
-    "title": "Vindafkøling på Island — live rangliste",
+    "title": "Vindafkøling på Island — live-rangliste",
     "label": "Island",
     "metaTitle": "Vindafkøling på Island — de koldeste følte temperaturer live",
     "metaDesc": "Live rangliste over vindafkøling for Island: hvor det føles koldest, når vinden regnes med — det tal, der her betyder mere end termometeret, opdateret hver time.",
@@ -2512,7 +2512,7 @@
     "leadEmpty": "Ulaanbaatar er verdens koldeste hovedstad, men vintrene er som regel stille: et højtryk parkerer over Mongoliet i uger, og luften holder op med at bevæge sig. Det er præcis det, der gør de blæsende dage farlige og ikke bare kolde. Så snart der kommer målinger, sorterer ranglisten Ulaanbaatar, Erdenet, Darkhan, Choibalsan og flere efter følt temperatur."
   },
   "wind-chill-norway": {
-    "title": "Vindafkøling i Norge — live rangliste",
+    "title": "Vindafkøling i Norge — live-rangliste",
     "label": "Norge",
     "metaTitle": "Vindafkøling i Norge — de koldeste følte temperaturer live",
     "metaDesc": "Live rangliste over vindafkøling for Norge: hvor det føles koldest, når vinden regnes med, fra Finnmarkskysten til fjeldvidderne, opdateret hver time.",
@@ -2528,7 +2528,7 @@
     "leadEmpty": "Hvor føles Rusland koldest lige nu — i Sibirien eller ved Ural? Så snart målingerne ankommer, sorterer denne live-rangliste Jakutsk, Novosibirsk, Omsk, Tjeljabinsk og flere efter vindafkøling."
   },
   "wind-chill-sweden": {
-    "title": "Vindafkøling i Sverige — live rangliste",
+    "title": "Vindafkøling i Sverige — live-rangliste",
     "label": "Sverige",
     "metaTitle": "Vindafkøling i Sverige — de koldeste følte temperaturer live",
     "metaDesc": "Live rangliste over vindafkøling for Sverige: hvor det føles koldest, når vinden regnes med, fra Norrlands indland til den åbne Bottenvikskyst, opdateret hver time.",
@@ -2540,7 +2540,7 @@
     "label": "Ukraine",
     "metaTitle": "Kuldeindeks i Ukraine — hvor det føles koldest live",
     "metaDesc": "Live-rangliste over kuldeindekset for Ukraine: hvor luften lige nu bider hårdest på ubeskyttet hud, fra steppen i øst til Sortehavskysten, opdateret hver time.",
-    "leadCity": "Luften bider hårdest i Ukraine lige nu i {city} — det føles som {value} °C. Den hårde kulde kommer her med nordøstenvind, og steppen i øst har intet at bryde den med — mens Sortehavskysten, kun få grader mildere på termometeret, kan ligge langt oppe på listen, fordi vinden dér gør mindre. {count} byer, opdateret hver time.",
+    "leadCity": "Luften bider hårdest i Ukraine lige nu i {city} — det føles som {value} °C. Den hårde kulde kommer her med nordøstenvind, og steppen i øst har intet at bryde den med — mens Sortehavskysten, kun få grader mildere på termometeret, kan ligge langt nede på listen, fordi vinden dér gør mindre. {count} byer, opdateret hver time.",
     "leadEmpty": "Den samme vinternat er en anden nat i Kharkiv end i Odesa: kulden kommer fra nordøst hen over åben steppe, og hvor meget af den der når huden, afgøres af vinden og ikke af aflæsningen. Så snart der kommer målinger, sorterer ranglisten Kyiv, Kharkiv, Odesa, Lviv og flere efter følt temperatur."
   }
 }

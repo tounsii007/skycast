@@ -67,7 +67,7 @@
   "q1": "Was misst die Rangliste zu {topic}?",
   "a1": "Den Neuschnee in Zentimetern, aufsummiert über ein Fenster von sieben Tagen — wie viel frischer Schnee gefallen ist, nicht wie hoch die Decke am Boden liegt. Ein Ort mit zwei Metern Unterlage und einer ruhigen Woche steht unter einem, der gerade über Nacht 20 cm bekommen hat, und das ist für die Frage dieser Seite die richtige Antwort.",
   "q2": "Wie oft ändert sich {topic}?",
-  "a2": "Stündlich im Vorhersagezyklus, doch das Sieben-Tage-Fenster macht sie träge: Ein einziger Sturm kann eine Stadt mehrere Tage an der Spitze halten, und wirklich um sortiert sich die Liste erst, wenn das nächste System kommt.",
+  "a2": "Stündlich im Vorhersagezyklus, doch das Sieben-Tage-Fenster macht sie träge: Ein einziger Sturm kann eine Stadt mehrere Tage an der Spitze halten, und wirklich umsortiert wird die Liste erst, wenn das nächste System kommt.",
   "q3": "Woher stammt der Schneefall hinter {topic}?",
   "a3": "Aus den Vorhersagemodellen über Open-Meteo, mit MET Norway, wo es die Region abdeckt — was in den Bergen zählt, denn Schneefall hängt steil von der Höhe ab, und ein grobes Gitter legt ein ganzes Tal auf eine Höhe, die es nicht hat."
  },

@@ -20,7 +20,7 @@
     "label": "China",
     "metaTitle": "Calidad del aire en China — las ciudades más contaminadas en directo",
     "metaDesc": "Ranking de calidad del aire en directo para China: las ciudades con el aire más contaminado ahora mismo según el ICA de EE. UU., desde la llanura del Norte de China hacia fuera, actualizado cada hora.",
-    "leadCity": "Ahora mismo el aire más contaminado de China está en {city}, con un US AQI of {value}. Desde la llanura del Norte de China hasta el corazón industrial, este ranking en directo recoge las {count} ciudades más contaminadas del país, con actualización horaria.",
+    "leadCity": "Ahora mismo el aire más contaminado de China está en {city}, con un ICA de EE. UU. de {value}. Desde la llanura del Norte de China hasta el corazón industrial, este ranking en directo recoge las {count} ciudades más contaminadas del país, con actualización horaria.",
     "leadEmpty": "¿Dónde está peor el aire de China ahora mismo, en la llanura del Norte o en el este industrial? En cuanto lleguen los datos, este ranking en directo ordenará según el ICA de EE. UU. a Pekín, Shanghái, Chengdu, Shijiazhuang y muchas más."
   },
   "air-quality-czechia": {
@@ -32,19 +32,19 @@
     "leadEmpty": "Antes de que lleguen los primeros valores del índice, esta página no tiene nada que ordenar. Cuando informen las estaciones, Ostrava, Karviná, Havířov, Frýdek-Místek y Třinec se colocarán en orden, con el peor aire arriba."
   },
   "air-quality-egypt": {
-    "title": "Calidad del aire en Egipto — Ranking de AQI en directo",
+    "title": "Calidad del aire en Egipto — Ranking de ICA en directo",
     "label": "Egipto",
     "metaTitle": "Calidad del aire en Egipto: las ciudades más contaminadas en directo",
-    "metaDesc": "Ranking de calidad del aire en directo para Egipto: las ciudades con el peor aire ahora mismo según el US AQI, desde el esmog del Gran Cairo hasta el delta del Nilo, actualizado cada hora.",
-    "leadCity": "Ahora mismo el peor aire de Egipto está en {city}, con un US AQI de {value}. Desde el esmog del Gran Cairo hasta el delta del Nilo, este ranking en directo enumera las {count} ciudades más contaminadas del país, actualizado cada hora.",
-    "leadEmpty": "¿Dónde está peor el aire de Egipto ahora mismo, en el Gran Cairo o en el Delta? En cuanto lleguen las mediciones, este ranking en directo ordenará El Cairo, Guiza, Alejandría, Shubra El Kheima y más por US AQI."
+    "metaDesc": "Ranking de calidad del aire en directo para Egipto: las ciudades con el peor aire ahora mismo según el ICA de EE. UU., desde el esmog del Gran Cairo hasta el delta del Nilo, actualizado cada hora.",
+    "leadCity": "Ahora mismo el peor aire de Egipto está en {city}, con un ICA de EE. UU. de {value}. Desde el esmog del Gran Cairo hasta el delta del Nilo, este ranking en directo enumera las {count} ciudades más contaminadas del país, actualizado cada hora.",
+    "leadEmpty": "¿Dónde está peor el aire de Egipto ahora mismo, en el Gran Cairo o en el Delta? En cuanto lleguen las mediciones, este ranking en directo ordenará El Cairo, Guiza, Alejandría, Shubra El Kheima y más por ICA de EE. UU."
   },
   "air-quality-india": {
     "title": "Calidad del aire en la India — Ranking de ICA en directo",
     "label": "India",
     "metaTitle": "Calidad del aire en la India — las ciudades más contaminadas en directo",
     "metaDesc": "Ranking de calidad del aire en directo para la India: las ciudades con el aire más contaminado ahora mismo según el ICA de EE. UU., desde la llanura indogangética hacia fuera, actualizado cada hora.",
-    "leadCity": "Ahora mismo el aire más contaminado de la India está en {city}, con un US AQI of {value}. En la llanura indogangética y en las grandes metrópolis, este ranking en directo recoge las {count} ciudades más contaminadas del país, con actualización horaria.",
+    "leadCity": "Ahora mismo el aire más contaminado de la India está en {city}, con un ICA de EE. UU. de {value}. En la llanura indogangética y en las grandes metrópolis, este ranking en directo recoge las {count} ciudades más contaminadas del país, con actualización horaria.",
     "leadEmpty": "¿Dónde está peor el aire de la India ahora mismo, en Delhi y las llanuras del norte o en otra parte? En cuanto lleguen los datos, este ranking en directo ordenará según el ICA de EE. UU. a Delhi, Bombay, Calcuta, Kanpur y muchas más."
   },
   "air-quality-indonesia": {
@@ -52,7 +52,7 @@
     "label": "Indonesia",
     "metaTitle": "Calidad del aire en Indonesia — las ciudades más contaminadas en directo",
     "metaDesc": "Ranking de calidad del aire en directo para Indonesia: las ciudades con el aire más contaminado ahora mismo según el ICA de EE. UU., desde Yakarta hasta la calima de la temporada de incendios, actualizado cada hora.",
-    "leadCity": "Ahora mismo el aire más contaminado de Indonesia está en {city}, con un US AQI of {value}. Desde el esmog del tráfico de Yakarta hasta la calima de los incendios de turba sobre Sumatra y Kalimantan, este ranking en directo recoge las {count} ciudades más contaminadas del país, con actualización horaria.",
+    "leadCity": "Ahora mismo el aire más contaminado de Indonesia está en {city}, con un ICA de EE. UU. de {value}. Desde el esmog del tráfico de Yakarta hasta la calima de los incendios de turba sobre Sumatra y Kalimantan, este ranking en directo recoge las {count} ciudades más contaminadas del país, con actualización horaria.",
     "leadEmpty": "¿Dónde está peor el aire de Indonesia ahora mismo, en Yakarta o por la calima de la temporada de incendios? En cuanto lleguen los datos, este ranking en directo ordenará según el ICA de EE. UU. a Yakarta, Bandung, Palembang, Pekanbaru y muchas más."
   },
   "air-quality-iran": {
@@ -60,7 +60,7 @@
     "label": "Irán",
     "metaTitle": "Calidad del aire en Irán — las ciudades más contaminadas en directo",
     "metaDesc": "Ranking de calidad del aire en directo para Irán: las ciudades con el aire más contaminado ahora mismo según el ICA de EE. UU., desde la cuenca de Teherán hacia fuera, actualizado cada hora.",
-    "leadCity": "Ahora mismo el aire más contaminado de Irán está en {city}, con un US AQI of {value}. Desde la cuenca de Teherán hasta las ciudades industriales, este ranking en directo recoge las {count} ciudades más contaminadas del país, con actualización horaria.",
+    "leadCity": "Ahora mismo el aire más contaminado de Irán está en {city}, con un ICA de EE. UU. de {value}. Desde la cuenca de Teherán hasta las ciudades industriales, este ranking en directo recoge las {count} ciudades más contaminadas del país, con actualización horaria.",
     "leadEmpty": "¿Dónde está peor el aire de Irán ahora mismo, en la cuenca de Teherán o en otra parte? En cuanto lleguen los datos, este ranking en directo ordenará según el ICA de EE. UU. a Teherán, Ahvaz, Isfahán, Karaj y muchas más."
   },
   "air-quality-malaysia": {
@@ -72,15 +72,15 @@
     "leadEmpty": "¿Dónde está hoy peor el aire de Malasia, en la costa oeste industrial o en las localidades del norte de Borneo? Cuando lleguen las primeras mediciones, esta tabla en directo ordenará Kuala Lumpur, Petaling Jaya, Malaca, Miri y más según el ICA de EE. UU."
   },
   "air-quality-mexico": {
-    "title": "Calidad del aire en México — Ranking de AQI en directo",
+    "title": "Calidad del aire en México — Ranking de ICA en directo",
     "label": "México",
     "metaTitle": "Calidad del aire en México: las ciudades más contaminadas en directo",
-    "metaDesc": "Ranking de calidad del aire en directo para México: las ciudades con el peor aire ahora mismo según el US AQI, desde el valle de México hasta el industrial Bajío, actualizado cada hora.",
-    "leadCity": "Ahora mismo el peor aire de México está en {city}, con un US AQI de {value}. Desde el valle de México, a gran altitud, hasta el industrial Bajío, este ranking en directo enumera las {count} ciudades más contaminadas del país, actualizado cada hora.",
-    "leadEmpty": "¿Dónde está peor el aire de México ahora mismo, en el valle de México o en el Bajío? En cuanto lleguen las mediciones, este ranking en directo ordenará Ciudad de México, Toluca, Guadalajara, Monterrey y más por US AQI."
+    "metaDesc": "Ranking de calidad del aire en directo para México: las ciudades con el peor aire ahora mismo según el ICA de EE. UU., desde el valle de México hasta el industrial Bajío, actualizado cada hora.",
+    "leadCity": "Ahora mismo el peor aire de México está en {city}, con un ICA de EE. UU. de {value}. Desde el valle de México, a gran altitud, hasta el industrial Bajío, este ranking en directo enumera las {count} ciudades más contaminadas del país, actualizado cada hora.",
+    "leadEmpty": "¿Dónde está peor el aire de México ahora mismo, en el valle de México o en el Bajío? En cuanto lleguen las mediciones, este ranking en directo ordenará Ciudad de México, Toluca, Guadalajara, Monterrey y más por ICA de EE. UU."
   },
   "air-quality-mongolia": {
-    "title": "Contaminación del aire en Mongolia — Ranking de ICA",
+    "title": "Contaminación del aire en Mongolia — Ranking de ICA en directo",
     "label": "Mongolia",
     "metaTitle": "Contaminación en Mongolia — el peor aire ahora mismo",
     "metaDesc": "Ranking en directo del ICA de EE. UU. para Mongolia, donde el humo de carbón de los barrios de gers de Ulán Bator dispara las partículas finas en invierno, cada hora.",
@@ -108,7 +108,7 @@
     "label": "Pakistán",
     "metaTitle": "Calidad del aire en Pakistán — las ciudades más contaminadas en directo",
     "metaDesc": "Ranking de calidad del aire en directo para Pakistán: las ciudades con el aire más contaminado ahora mismo según el ICA de EE. UU., desde el cinturón de esmog del Punyab hacia fuera, actualizado cada hora.",
-    "leadCity": "Ahora mismo el aire más contaminado de Pakistán está en {city}, con un US AQI of {value}. En el cinturón de esmog del Punyab y en las grandes ciudades, este ranking en directo recoge las {count} ciudades más contaminadas del país, con actualización horaria.",
+    "leadCity": "Ahora mismo el aire más contaminado de Pakistán está en {city}, con un ICA de EE. UU. de {value}. En el cinturón de esmog del Punyab y en las grandes ciudades, este ranking en directo recoge las {count} ciudades más contaminadas del país, con actualización horaria.",
     "leadEmpty": "¿Dónde está peor el aire de Pakistán ahora mismo, en Lahore y el Punyab o en otra parte? En cuanto lleguen los datos, este ranking en directo ordenará según el ICA de EE. UU. a Lahore, Karachi, Faisalabad, Peshawar y muchas más."
   },
   "air-quality-poland": {
@@ -140,23 +140,23 @@
     "label": "Tailandia",
     "metaTitle": "Calidad del aire en Tailandia — las ciudades más contaminadas en directo",
     "metaDesc": "Ranking de calidad del aire en directo para Tailandia: las ciudades con el aire más contaminado ahora mismo según el ICA de EE. UU., desde Bangkok hasta la temporada de quemas del norte, actualizado cada hora.",
-    "leadCity": "Ahora mismo el aire más contaminado de Tailandia está en {city}, con un US AQI of {value}. Desde la calima del tráfico de Bangkok hasta la temporada de quema de rastrojos del norte, este ranking en directo recoge las {count} ciudades más contaminadas del país, con actualización horaria.",
+    "leadCity": "Ahora mismo el aire más contaminado de Tailandia está en {city}, con un ICA de EE. UU. de {value}. Desde la calima del tráfico de Bangkok hasta la temporada de quema de rastrojos del norte, este ranking en directo recoge las {count} ciudades más contaminadas del país, con actualización horaria.",
     "leadEmpty": "¿Dónde está peor el aire de Tailandia ahora mismo, en Bangkok o en el humeante norte? En cuanto lleguen los datos, este ranking en directo ordenará según el ICA de EE. UU. a Bangkok, Chiang Mai, Nonthaburi, Chiang Rai y muchas más."
   },
   "air-quality-turkey": {
-    "title": "Calidad del aire en Turquía — Ranking de AQI en directo",
+    "title": "Calidad del aire en Turquía — Ranking de ICA en directo",
     "label": "Turquía",
     "metaTitle": "Calidad del aire en Turquía: las ciudades más contaminadas en directo",
-    "metaDesc": "Ranking de calidad del aire en directo para Turquía: las ciudades con el peor aire ahora mismo según el US AQI, desde Estambul hasta el interior calentado con carbón, actualizado cada hora.",
-    "leadCity": "Ahora mismo el peor aire de Turquía está en {city}, con un US AQI de {value}. Desde la calima de tráfico de Estambul hasta el interior calentado con carbón, este ranking en directo enumera las {count} ciudades más contaminadas del país, actualizado cada hora.",
-    "leadEmpty": "¿Dónde está peor el aire de Turquía ahora mismo, en Estambul o en el interior? En cuanto lleguen las mediciones, este ranking en directo ordenará Estambul, Ankara, Bursa, Konya y más por US AQI."
+    "metaDesc": "Ranking de calidad del aire en directo para Turquía: las ciudades con el peor aire ahora mismo según el ICA de EE. UU., desde Estambul hasta el interior calentado con carbón, actualizado cada hora.",
+    "leadCity": "Ahora mismo el peor aire de Turquía está en {city}, con un ICA de EE. UU. de {value}. Desde la calima de tráfico de Estambul hasta el interior calentado con carbón, este ranking en directo enumera las {count} ciudades más contaminadas del país, actualizado cada hora.",
+    "leadEmpty": "¿Dónde está peor el aire de Turquía ahora mismo, en Estambul o en el interior? En cuanto lleguen las mediciones, este ranking en directo ordenará Estambul, Ankara, Bursa, Konya y más por ICA de EE. UU."
   },
   "air-quality-usa": {
     "title": "Calidad del aire en EE. UU. — Ranking de ICA en directo",
     "label": "Estados Unidos",
     "metaTitle": "Calidad del aire en EE. UU. — las ciudades más contaminadas en directo",
     "metaDesc": "Ranking de calidad del aire en directo para Estados Unidos: las ciudades con el aire más contaminado ahora mismo según el ICA de EE. UU. —tanto por la contaminación estival como por el humo de los incendios—, actualizado cada hora.",
-    "leadCity": "Ahora mismo el aire más contaminado de EE. UU. está en {city}, con un US AQI of {value}. Ya sea por la contaminación del verano o por el humo de los incendios forestales, este ranking en directo recoge las {count} ciudades más contaminadas del país, con actualización horaria.",
+    "leadCity": "Ahora mismo el aire más contaminado de EE. UU. está en {city}, con un ICA de EE. UU. de {value}. Ya sea por la contaminación del verano o por el humo de los incendios forestales, este ranking en directo recoge las {count} ciudades más contaminadas del país, con actualización horaria.",
     "leadEmpty": "¿Dónde está peor el aire de EE. UU. ahora mismo, por la contaminación de California o por el humo de los incendios del interior? En cuanto lleguen los datos, este ranking en directo ordenará según el ICA de EE. UU. a Los Ángeles, Fresno, Phoenix, Nueva York y muchas más."
   },
   "cold-snap-belarus": {
@@ -184,7 +184,7 @@
     "leadEmpty": "¿Dónde hace más frío en Canadá ahora mismo, en las praderas o en el extremo norte? En cuanto lleguen los datos, este ranking en directo ordenará por temperatura a Winnipeg, Edmonton, Regina, Yellowknife y muchas más."
   },
   "cold-snap-china": {
-    "title": "Ola de frío en China — clasificación en directo",
+    "title": "Ola de frío en China — Ranking en directo",
     "label": "China",
     "metaTitle": "Ola de frío en China — las ciudades más frías en directo",
     "metaDesc": "Clasificación de frío en directo para China: dónde el aire está más frío cuando el aire siberiano empuja hacia el sur, de Heilongjiang al Yangtsé, actualizada cada hora.",
@@ -192,7 +192,7 @@
     "leadEmpty": "La línea de calefacción china sigue los montes Qinling y el río Huai: al norte los edificios tienen calefacción central y al sur no, y por eso una misma ola de frío se vive de forma tan distinta a cada lado. La clasificación situará Harbin, Shenyang, Pekín, Shanghái y más en cuanto lleguen las lecturas."
   },
   "cold-snap-denmark": {
-    "title": "Ola de frío en Dinamarca — clasificación en directo",
+    "title": "Ola de frío en Dinamarca — Ranking en directo",
     "label": "Dinamarca",
     "metaTitle": "Ola de frío en Dinamarca — las localidades más frías en directo",
     "metaDesc": "Clasificación de frío en directo para Dinamarca: dónde el aire está más frío cuando entra viento del este sobre el Báltico, del interior de Jutlandia a las islas, actualizada cada hora.",
@@ -216,7 +216,7 @@
     "leadEmpty": "¿Dónde hace más frío en Finlandia ahora mismo, en Laponia o en el interior? En cuanto lleguen los datos, este ranking en directo ordenará por temperatura a Sodankylä, Kuusamo, Rovaniemi, Helsinki y muchas más."
   },
   "cold-snap-iceland": {
-    "title": "Ola de frío en Islandia — clasificación en directo",
+    "title": "Ola de frío en Islandia — Ranking en directo",
     "label": "Islandia",
     "metaTitle": "Ola de frío en Islandia — los puntos más fríos en directo",
     "metaDesc": "Clasificación de frío en directo para Islandia: dónde está el aire más frío ahora mismo, del interior deshabitado a la costa que templa una corriente marina, actualizada cada hora.",
@@ -224,12 +224,12 @@
     "leadEmpty": "La media de enero de Reikiavik es más suave que la de Varsovia, una ciudad doce grados de latitud más al sur: obra del océano. Lejos de la costa la cuenta cambia por completo, y la clasificación mostrará cuánto en cuanto lleguen las lecturas."
   },
   "cold-snap-iran": {
-    "title": "Ola de frío en Irán — ranking en directo",
+    "title": "Ola de frío en Irán — Ranking en directo",
     "label": "Irán",
     "metaTitle": "Ola de frío en Irán — los lugares más fríos en directo",
     "metaDesc": "Ranking de frío en directo de Irán: los lugares más fríos ahora mismo, de las tierras altas de Ardebil y los Zagros a la meseta del noreste, actualizado cada hora.",
-    "leadCity": "El lugar más frío de Irán ahora mismo es {city}, con {value} °C. El noroeste es el polo de frío del país: Ardebil y las laderas del Sabalán se asientan por encima de los 1.500 metros y reciben el aire directamente de las tierras altas de Armenia. {count} lugares ordenados por temperatura.",
-    "leadEmpty": "Irán es un país alto antes que un país caluroso: la meseta ronda de media bastante más de 1.000 metros, y los Zagros y el Elburz retienen la nieve hasta la primavera. En cuanto lleguen las mediciones, este ranking ordenará los lugares de Irán por temperatura."
+    "leadCity": "El lugar más frío de Irán ahora mismo es {city}, con {value} °C. El noroeste es el polo de frío del país: Ardebil y las laderas del Sabalán se asientan por encima de los 1500 metros y reciben el aire directamente de las tierras altas de Armenia. {count} lugares ordenados por temperatura.",
+    "leadEmpty": "Irán es un país alto antes que un país caluroso: la meseta ronda de media bastante más de 1000 metros, y los Zagros y el Elburz retienen la nieve hasta la primavera. En cuanto lleguen las mediciones, este ranking ordenará los lugares de Irán por temperatura."
   },
   "cold-snap-kazakhstan": {
     "title": "Ola de frío en Kazajistán — Temperaturas en directo",
@@ -280,7 +280,7 @@
     "leadEmpty": "¿Dónde hace más frío en Noruega ahora mismo, en la meseta de Finnmark o en los valles del interior? En cuanto lleguen los datos, este ranking en directo ordenará por temperatura a Karasjok, Røros, Lillehammer, Oslo y muchas más."
   },
   "cold-snap-pakistan": {
-    "title": "Ola de frío en Pakistán — ranking en directo",
+    "title": "Ola de frío en Pakistán — Ranking en directo",
     "label": "Pakistán",
     "metaTitle": "Ola de frío en Pakistán — los lugares más fríos en directo",
     "metaDesc": "Ranking de frío en directo de Pakistán: los lugares más fríos ahora mismo, de los valles del Karakórum y la meseta de Quetta a la niebla invernal del Punyab, actualizado cada hora.",
@@ -328,15 +328,15 @@
     "leadEmpty": "¿Dónde hace más frío en EE. UU. ahora mismo, en el Alto Medio Oeste o en las Rocosas? En cuanto lleguen los datos, este ranking en directo ordenará por temperatura a Minneapolis, Fargo, Bismarck, International Falls y muchas más."
   },
   "dry-spell-australia": {
-    "title": "Racha seca en Australia — Ranking en directo",
+    "title": "Sequía en Australia — Ranking en directo",
     "label": "Australia",
-    "metaTitle": "Racha seca en Australia: la más larga sin lluvia en directo",
+    "metaTitle": "Sequía en Australia: la más larga sin lluvia en directo",
     "metaDesc": "Ranking de racha seca en directo para Australia: dónde lleva más tiempo sin llover, por el interior y el sur, actualizado cada hora.",
     "leadCity": "La racha seca más larga de Australia en este momento está en {city}, con {value} días desde la última lluvia. Por el reseco interior y el sur, este ranking en directo enumera los {count} lugares que llevan más tiempo sin llover, actualizado cada hora.",
     "leadEmpty": "¿Dónde lleva más tiempo sin llover en Australia, en el interior o en el sur? En cuanto lleguen las mediciones, este ranking en directo ordenará Alice Springs, Adelaida, Perth, Mildura y más por días sin lluvia."
   },
   "dry-spell-brazil": {
-    "title": "Sequía en Brasil — Ranking en Directo",
+    "title": "Sequía en Brasil — Ranking en directo",
     "label": "Brasil",
     "metaTitle": "Sequía en Brasil — la racha más larga sin lluvia en directo",
     "metaDesc": "Ranking de sequía en directo de Brasil: dónde lleva más tiempo sin llover, del sertão semiárido del Nordeste a las llanuras del sur, actualizado cada hora.",
@@ -344,7 +344,7 @@
     "leadEmpty": "La sequía del Nordeste de 2012 a 2018 duró seis años y vació los embalses de nueve estados. En cuanto lleguen las mediciones, este ranking mostrará la racha actual ciudad por ciudad, contando los días desde el último milímetro."
   },
   "dry-spell-chile": {
-    "title": "Sequía en Chile — ranking en vivo",
+    "title": "Sequía en Chile — Ranking en directo",
     "label": "Chile",
     "metaTitle": "Sequía en Chile — la racha más larga sin lluvia",
     "metaDesc": "Ranking de sequía en vivo para Chile: dónde lleva más tiempo sin llover, del desierto de Atacama al sur lluvioso pasando por el valle central, actualizado cada hora.",
@@ -352,7 +352,7 @@
     "leadEmpty": "La zona central de Chile arrastra un déficit de lluvia desde 2010, la sequía más larga de su registro instrumental, y los embalses cordilleranos que abastecen Santiago no han vuelto a llenarse. En cuanto lleguen las mediciones, este ranking seguirá la racha actual ciudad por ciudad, contando los días desde el último milímetro."
   },
   "dry-spell-india": {
-    "title": "Sequía en la India — ranking en vivo",
+    "title": "Sequía en la India — Ranking en directo",
     "label": "India",
     "metaTitle": "Sequía en la India — la racha más larga sin lluvia",
     "metaDesc": "Ranking de sequía en vivo para la India: dónde lleva más tiempo sin llover, del Thar y la sombra de lluvia del Decán a la llanura del Ganges, actualizado cada hora.",
@@ -360,7 +360,7 @@
     "leadEmpty": "En el verano de 2016 la ciudad de Latur, en Marathwada, recibió su agua potable en tren, después de que dos monzones flojos seguidos vaciaran los embalses del Decán. En cuanto lleguen las mediciones, este ranking seguirá la racha actual ciudad por ciudad, contando los días desde el último milímetro."
   },
   "dry-spell-iran": {
-    "title": "Sequía en Irán — ranking en directo",
+    "title": "Sequía en Irán — Ranking en directo",
     "label": "Irán",
     "metaTitle": "Sequía en Irán — la racha más larga sin lluvia en directo",
     "metaDesc": "Ranking de sequía en directo de Irán: dónde lleva más tiempo sin llover, de los desiertos centrales a la cuenca del Urmía, actualizado cada hora.",
@@ -368,15 +368,15 @@
     "leadEmpty": "El lago Urmía fue en su día el mayor de Oriente Medio y perdió la mayor parte de su superficie en dos décadas. En cuanto haya mediciones, este ranking mostrará la racha en curso ciudad por ciudad, contando los días desde el último milímetro."
   },
   "dry-spell-mexico": {
-    "title": "Sequía en México — Ranking en Directo",
+    "title": "Sequía en México — Ranking en directo",
     "label": "México",
     "metaTitle": "Sequía en México — la racha más larga sin lluvia en directo",
     "metaDesc": "Ranking de sequía en directo de México: dónde lleva más tiempo sin llover, del desierto de Chihuahua al altiplano central, actualizado cada hora.",
-    "leadCity": "La racha más larga sin lluvia de México se da en {city}, con {value} días desde la última lluvia de verdad. Al norte del Trópico de Cáncer el país es desierto, y allí la estación seca va de noviembre hasta junio — la pregunta no es si hará seco, sino hasta qué punto del verano se alarga la espera. {count} ciudades ordenadas por días sin lluvia.",
+    "leadCity": "La racha más larga sin lluvia de México se da en {city}, con {value} días desde la última lluvia de verdad. Al norte del Trópico de Cáncer el país es desierto, y allí la estación seca va de noviembre hasta junio — la pregunta no es si habrá sequía, sino hasta qué punto del verano se alarga la espera. {count} ciudades ordenadas por días sin lluvia.",
     "leadEmpty": "Dos tercios de México son áridos o semiáridos, y las presas que abastecen a Monterrey y al Bajío dependen de una temporada de lluvias de apenas unos meses. En cuanto lleguen las mediciones, este ranking contará los días desde el último milímetro, ciudad por ciudad."
   },
   "dry-spell-morocco": {
-    "title": "Sequía en Marruecos — ranking en vivo",
+    "title": "Sequía en Marruecos — Ranking en directo",
     "label": "Marruecos",
     "metaTitle": "Sequía en Marruecos — la racha más larga sin lluvia",
     "metaDesc": "Ranking de sequía en vivo para Marruecos: dónde lleva más tiempo sin llover, de las llanuras atlánticas al sur presahariano pasando por el Atlas, actualizado cada hora.",
@@ -384,7 +384,7 @@
     "leadEmpty": "Una sucesión de inviernos secos dejó Al Massira, el segundo embalse del país, en un pequeño porcentaje de su capacidad, y la cosecha de cereal cayó con él. En cuanto lleguen las mediciones, este ranking seguirá la racha actual ciudad por ciudad, contando los días desde el último milímetro."
   },
   "dry-spell-pakistan": {
-    "title": "Sequía en Pakistán — ranking en directo",
+    "title": "Sequía en Pakistán — Ranking en directo",
     "label": "Pakistán",
     "metaTitle": "Sequía en Pakistán — la racha más larga sin lluvia en directo",
     "metaDesc": "Ranking de sequía en directo de Pakistán: dónde lleva más tiempo sin llover, del desierto de Thar a la meseta de Baluchistán, actualizado cada hora.",
@@ -392,7 +392,7 @@
     "leadEmpty": "Pakistán cultiva con agua de deshielo, no con lluvia: el Indo y sus afluentes bajan la nieve del Karakórum hasta campos que de otro modo serían desierto. Este ranking cuenta los días desde el último milímetro, ciudad por ciudad."
   },
   "dry-spell-south-africa": {
-    "title": "Sequía en Sudáfrica — ranking en vivo",
+    "title": "Sequía en Sudáfrica — Ranking en directo",
     "label": "Sudáfrica",
     "metaTitle": "Sequía en Sudáfrica — la racha más larga sin lluvia",
     "metaDesc": "Ranking de sequía en vivo para Sudáfrica: dónde lleva más tiempo sin llover, del Cabo de lluvias invernales al Highveld de lluvias de verano, actualizado cada hora.",
@@ -400,31 +400,31 @@
     "leadEmpty": "Ciudad del Cabo pasó el verano de 2018 contando hacia el Día Cero, la fecha en que se cerrarían los grifos municipales y la ciudad tendría que recoger el agua en puntos de reparto; se quedó a unos tres meses. En cuanto lleguen las mediciones, este ranking seguirá la racha actual ciudad por ciudad, contando los días desde el último milímetro."
   },
   "dry-spell-spain": {
-    "title": "Racha seca en España — Ranking en directo",
+    "title": "Sequía en España — Ranking en directo",
     "label": "España",
-    "metaTitle": "Racha seca en España: la más larga sin lluvia en directo",
+    "metaTitle": "Sequía en España: la más larga sin lluvia en directo",
     "metaDesc": "Ranking de racha seca en directo para España: dónde lleva más tiempo sin llover, desde el sureste hasta el interior, actualizado cada hora.",
     "leadCity": "La racha seca más larga de España en este momento está en {city}, con {value} días desde la última lluvia. Desde el árido sureste hasta el interior, este ranking en directo enumera las {count} ciudades que llevan más tiempo sin llover, actualizado cada hora.",
     "leadEmpty": "¿Dónde lleva más tiempo sin llover en España, en el sureste o en el interior? En cuanto lleguen las mediciones, este ranking en directo ordenará Almería, Murcia, Alicante, Madrid y más por días sin lluvia."
   },
   "dry-spell-usa": {
-    "title": "Racha seca en Estados Unidos — Ranking en directo",
+    "title": "Sequía en Estados Unidos — Ranking en directo",
     "label": "Estados Unidos",
-    "metaTitle": "Racha seca en Estados Unidos: la más larga sin lluvia en directo",
+    "metaTitle": "Sequía en Estados Unidos: la más larga sin lluvia en directo",
     "metaDesc": "Ranking de racha seca en directo para Estados Unidos: dónde lleva más tiempo sin llover, desde el suroeste hacia el exterior, actualizado cada hora.",
     "leadCity": "La racha seca más larga de Estados Unidos en este momento está en {city}, con {value} días desde la última lluvia. Desde el árido suroeste hasta las llanuras del sur, este ranking en directo enumera las {count} ciudades que llevan más tiempo sin llover, actualizado cada hora.",
     "leadEmpty": "¿Dónde lleva más tiempo sin llover en Estados Unidos, en el suroeste o en California? En cuanto lleguen las mediciones, este ranking en directo ordenará Phoenix, Las Vegas, Los Ángeles, El Paso y más por días sin lluvia."
   },
   "dust-storm-china": {
-    "title": "Tormentas de arena en China — clasificación en directo",
+    "title": "Tormentas de arena en China — Ranking en directo",
     "label": "China",
     "metaTitle": "Tormentas de arena en China — dónde el polvo es más denso, en directo",
     "metaDesc": "Clasificación de polvo desértico en directo para China: dónde el aire lleva más arena cuando los vientos de primavera levantan el Gobi, de Mongolia Interior a Pekín, actualizada cada hora.",
     "leadCity": "El polvo más denso de China está ahora sobre {city}, con {value} µg/m³. La primavera es la temporada de tormentas de arena: un frente frío que cruza el Gobi y el Taklamakán levanta la superficie y la lleva al este, y Pekín ha amanecido más de una vez bajo un cielo naranja en abril. {count} ciudades ordenadas por concentración de polvo desértico.",
-    "leadEmpty": "Aquí se ordena la arena en sí, no la contaminación general: el campo de polvo desértico de CAMS, para que una tormenta de primavera salida del Gobi aparezca como lo que es en lugar de diluirse en el AQI. Las cifras llegarán con la pasada del modelo."
+    "leadEmpty": "Aquí se ordena la arena en sí, no la contaminación general: el campo de polvo desértico de CAMS, para que una tormenta de primavera salida del Gobi aparezca como lo que es en lugar de diluirse en el ICA. Las cifras llegarán con la pasada del modelo."
   },
   "dust-storm-iran": {
-    "title": "Tormentas de polvo en Irán — ranking en directo",
+    "title": "Tormentas de polvo en Irán — Ranking en directo",
     "label": "Irán",
     "metaTitle": "Tormentas de polvo en Irán — dónde el aire está más cargado en directo",
     "metaDesc": "Ranking de polvo desértico en directo de Irán: dónde el polvo en suspensión es más denso ahora mismo, de Juzestán a la cuenca del Sistán, actualizado cada hora.",
@@ -496,7 +496,7 @@
     "leadEmpty": "¿Dónde se siente más calor en los Emiratos Árabes Unidos ahora mismo, en la costa o en el interior? En cuanto lleguen las mediciones, este ranking en directo ordenará Dubái, Abu Dabi, Sharjah, Al Ain y más por temperatura aparente."
   },
   "fire-brazil": {
-    "title": "Riesgo de Incendio en Brasil — Ranking en Directo",
+    "title": "Riesgo de incendio en Brasil — Ranking en directo",
     "label": "Brasil",
     "metaTitle": "Riesgo de incendio en Brasil — dónde es mayor en directo",
     "metaDesc": "Ranking de riesgo de incendio en directo de Brasil: dónde el calor, la sequedad y el viento se combinan en el mayor riesgo ahora mismo, del Cerrado al sur de la Amazonia, actualizado cada hora.",
@@ -512,7 +512,7 @@
     "leadEmpty": "¿Dónde es mayor el peligro de incendios en Australia ahora mismo, en el sureste o en el interior? En cuanto lleguen las mediciones, este ranking en directo ordenará Sídney, Adelaida, Canberra, Perth y más por índice de riesgo de incendios."
   },
   "fire-weather-chile": {
-    "title": "Riesgo de incendio en Chile — clasificación en directo",
+    "title": "Riesgo de incendio en Chile — Ranking en directo",
     "label": "Chile",
     "metaTitle": "Riesgo de incendio en Chile — dónde el peligro es mayor en directo",
     "metaDesc": "Clasificación del riesgo de incendio en directo para Chile: dónde el tiempo favorece los incendios ahora, del valle central al sur forestal, actualizada cada hora.",
@@ -580,7 +580,7 @@
     "label": "Namibia",
     "metaTitle": "Niebla en Namibia — la visibilidad más baja ahora",
     "metaDesc": "Dónde está Namibia tomada por la niebla ahora mismo: ranking de visibilidad en directo de Walvis Bay a la Costa de los Esqueletos, rehecho cada hora.",
-    "leadCity": "La visibilidad ha caído a {valueKm} km en {city}, la más baja de toda Namibia en este momento. La fría corriente de Benguela enfría el aire sobre el Namib hasta que condensa, y el banco que se forma avanza decenas de kilómetros tierra adentro durante la noche — el único agua con la que cuentan las dunas, y la razón por la que aquí los escarabajos beben de su propio lomo — hasta que el sol lo despeja; aquí se clasifican los {count} lugares más cerrados, rehechos cada hora.",
+    "leadCity": "La visibilidad ha caído a {valueKm} km en {city}, la más baja de toda Namibia en este momento. La fría corriente de Benguela enfría el aire sobre el Namib hasta que condensa, y el banco que se forma avanza decenas de kilómetros tierra adentro durante la noche — la única agua con la que cuentan las dunas, y la razón por la que aquí los escarabajos beben de su propio lomo — hasta que el sol lo despeja; aquí se clasifican los {count} lugares más cerrados, rehechos cada hora.",
     "leadEmpty": "¿Se mantiene hoy la niebla en la costa, en Walvis Bay y Swakopmund, o ha entrado tierra adentro sobre las dunas? En cuanto lleguen las medidas de visibilidad, esta clasificación ordenará Walvis Bay, Swakopmund, Lüderitz, Henties Bay y Windhoek empezando por la más cerrada."
   },
   "fog-peru": {
@@ -608,7 +608,7 @@
     "leadEmpty": "¿Está hoy la niebla más densa en los valles fluviales o el haar se ha posado en la costa este? En cuanto lleguen los datos de visibilidad, esta clasificación ordenará Londres, Mánchester, Bristol, York y Aberdeen de menor a mayor visibilidad."
   },
   "frost-brazil": {
-    "title": "Heladas en Brasil — clasificación en directo",
+    "title": "Heladas en Brasil — Ranking en directo",
     "label": "Brasil",
     "metaTitle": "Heladas en Brasil — las noches más frías en directo",
     "metaDesc": "Clasificación de heladas en directo para Brasil: dónde cae más la mínima de esta noche, en los estados del sur y el cinturón cafetero, actualizada cada hora.",
@@ -616,7 +616,7 @@
     "leadEmpty": "Brasil es un país tropical con un problema de heladas: la meseta del sur está lo bastante alta, y lo bastante lejos del ecuador, para que un frente frío del sur meta el cinturón cafetero por debajo de cero. En cuanto llegan los datos, la clasificación ordena Curitiba, Porto Alegre, São Paulo, Belo Horizonte y más por la mínima nocturna."
   },
   "frost-france": {
-    "title": "Heladas en Francia — clasificación en directo",
+    "title": "Heladas en Francia — Ranking en directo",
     "label": "Francia",
     "metaTitle": "Heladas en Francia — las noches más frías en directo",
     "metaDesc": "Clasificación de heladas en directo para Francia: dónde cae más la mínima de esta noche, de los valles del este a los viñedos, actualizada cada hora.",
@@ -640,7 +640,7 @@
     "leadEmpty": "¿Dónde es más intensa la helada de Irlanda esta noche, en las tierras centrales o en el oeste? En cuanto lleguen las mediciones, este ranking en directo ordenará Athlone, Mullingar, Birr, Kilkenny y más por mínima nocturna."
   },
   "frost-norway": {
-    "title": "Helada en Noruega — clasificación en directo",
+    "title": "Helada en Noruega — Ranking en directo",
     "label": "Noruega",
     "metaTitle": "Helada en Noruega — las noches más frías en directo",
     "metaDesc": "Clasificación de heladas en directo para Noruega: dónde baja más la mínima nocturna, de los valles interiores donde se embalsa el aire frío a las mesetas del norte, actualizada cada hora.",
@@ -648,7 +648,7 @@
     "leadEmpty": "El récord de frío noruego, −51,4 °C, se marcó en Karasjok el día de Año Nuevo de 1886 exactamente así: noche despejada, sin viento y un fondo de valle donde el frío pudo acumularse. Las mínimas de esta noche se ordenarán en cuanto lleguen las previsiones."
   },
   "frost-spain": {
-    "title": "Heladas en España — clasificación en directo",
+    "title": "Heladas en España — Ranking en directo",
     "label": "España",
     "metaTitle": "Heladas en España — las noches más frías en directo",
     "metaDesc": "Clasificación de heladas en directo para España: dónde cae más la mínima de esta noche, de la Meseta al litoral, actualizada cada hora.",
@@ -656,7 +656,7 @@
     "leadEmpty": "La España peninsular es una meseta alta con un reborde de costa alrededor, y las dos tienen inviernos distintos: Teruel y Molina de Aragón registran las mínimas más bajas de la península mientras Málaga se queda diez grados por encima esa misma noche. En cuanto llegan los datos, la clasificación ordena Madrid, Burgos, Zaragoza, Valladolid y más por la mínima nocturna."
   },
   "frost-turkey": {
-    "title": "Heladas en Turquía — clasificación en directo",
+    "title": "Heladas en Turquía — Ranking en directo",
     "label": "Turquía",
     "metaTitle": "Heladas en Turquía — las noches más frías en directo",
     "metaDesc": "Clasificación de heladas en directo para Turquía: dónde cae más la mínima de esta noche, de Anatolia oriental al litoral egeo, actualizada cada hora.",
@@ -800,7 +800,7 @@
     "leadEmpty": "En Bulgaria el calor rara vez se reparte por igual: las llanuras se cuecen mientras las localidades de montaña se contienen. Cuando lleguen las primeras mediciones, este ranking ordenará por temperatura a Plovdiv, Stara Zagora, Ruse, Haskovo y Sofía."
   },
   "heatwave-cambodia": {
-    "title": "Calor extremo en Camboya — Clasificación en directo",
+    "title": "Calor extremo en Camboya — Ranking en directo",
     "label": "Camboya",
     "metaTitle": "Calor extremo en Camboya — ranking de temperaturas",
     "metaDesc": "Ranking de calor en directo para la capital y las capitales de provincia de Camboya: cuál soporta el calor más intenso ahora mismo, con el orden rehecho cada hora.",
@@ -852,7 +852,7 @@
     "label": "Chipre",
     "metaTitle": "Ola de calor en Chipre — las localidades más calurosas",
     "metaDesc": "Qué localidades chipriotas reciben el alivio de la brisa marina de la tarde y cuáles aguantan el calor sin ella: temperaturas en directo, reordenadas cada hora.",
-    "leadCity": "Chipre alcanza {value} °C en {city} en esta hora, el registro más alto de la isla. El calor se acumula en la llanura de Mesaoria, en torno a Nicosia, encajada entre el macizo del Tróodos y la cordillera de Kirenia, y solo afloja donde la costa deja pasar el aire del mar; el ranking cubre {count} localidades, con un orden nuevo publicado cada hora.",
+    "leadCity": "Chipre alcanza {value} °C en {city} en esta hora, el registro más alto de la isla. El calor se acumula en la llanura de Mesaoria, en torno a Nicosia, encajada entre el macizo del Troodos y la cordillera de Kirenia, y solo afloja donde la costa deja pasar el aire del mar; el ranking cubre {count} localidades, con un orden nuevo publicado cada hora.",
     "leadEmpty": "La tabla permanece vacía hasta que se publiquen las primeras temperaturas. Después, Nicosia, Strovolos, Lakatamia y Aradippou aparecerán de mayor a menor, y los municipios del interior suelen superar a cualquier punto de la costa."
   },
   "heatwave-czechia": {
@@ -1011,8 +1011,8 @@
     "title": "Ola de calor en Jordania — Ranking de calor en directo",
     "label": "Jordania",
     "metaTitle": "Ola de calor en Jordania: del valle del Rift a la Badia",
-    "metaDesc": "Ranking de calor en directo para Jordania: qué ciudades marcan más, del fondo del Wadi Araba a la Badia basáltica del este, con la lista rehecha cada hora.",
-    "leadCity": "La temperatura más alta de Jordania a esta hora es de {value} °C, en {city}. El país se parte entre las tierras altas de Ammán y Ajlún, que se desprenden del calor al caer la noche, y las tierras bajas del Wadi Araba y la Badia oriental, donde un jamsín puede sostener las cifras todo el día. {count} ciudades, reordenadas cada hora.",
+    "metaDesc": "Ranking de calor en directo para Jordania: qué ciudades marcan más, del fondo del Wadi Arabá a la Badia basáltica del este, con la lista rehecha cada hora.",
+    "leadCity": "La temperatura más alta de Jordania a esta hora es de {value} °C, en {city}. El país se parte entre las tierras altas de Ammán y Ajlún, que se desprenden del calor al caer la noche, y las tierras bajas del Wadi Arabá y la Badia oriental, donde un jamsín puede sostener las cifras todo el día. {count} ciudades, reordenadas cada hora.",
     "leadEmpty": "Los extremos de Jordania quedan muy lejos unos de otros: el fondo de la fosa, el desierto del sur junto a Wadi Rum, la meseta del norte. Cuando lleguen las mediciones, este ranking colocará Áqaba, Maan, Zarqa, Mafraq y Karak por orden de temperatura, con actualización cada hora."
   },
   "heatwave-kenya": {
@@ -1136,7 +1136,7 @@
     "leadEmpty": "¿Qué ciudad nigeriana registra la temperatura más alta a esta hora, el extremo noroeste o las tierras bajas de la confluencia? En cuanto lleguen las primeras mediciones, esta tabla ordenará Sokoto, Birnin Kebbi, Yola y Lokoja por temperatura del aire."
   },
   "heatwave-north-macedonia": {
-    "title": "Ola de calor en Macedonia del Norte — Ranking en directo",
+    "title": "Ola de calor en Macedonia del Norte — Ranking de calor en directo",
     "label": "Macedonia del Norte",
     "metaTitle": "Calor en Macedonia del Norte — las más calurosas, en directo",
     "metaDesc": "Dónde toca techo el calor en Macedonia del Norte, en el corredor del Vardar junto a la frontera griega o en la cuenca de Strumica: lista en directo, cada hora.",
@@ -1173,7 +1173,7 @@
     "metaTitle": "Ola de calor en Perú — las ciudades más calurosas en directo",
     "metaDesc": "Ranking de calor en directo para Perú: las ciudades más calurosas, desde la costa desértica del norte hasta la selva amazónica, ordenadas por temperatura y actualizadas cada hora.",
     "leadCity": "El lugar más caluroso de Perú en este momento es {city}, con {value} °C. Desde la costa desértica del norte hasta la selva amazónica, este ranking en directo recoge las {count} ciudades más calurosas del país, con actualización horaria.",
-    "leadEmpty": "¿Dónde hace más calor en Perú ahora mismo, en la costa norte o en la Amazonía? En cuanto lleguen los datos, este ranking en directo ordenará por temperatura a Lima, Piura, Trujillo, Iquitos y muchas más."
+    "leadEmpty": "¿Dónde hace más calor en Perú ahora mismo, en la costa norte o en la Amazonia? En cuanto lleguen los datos, este ranking en directo ordenará por temperatura a Lima, Piura, Trujillo, Iquitos y muchas más."
   },
   "heatwave-philippines": {
     "title": "Ola de calor en Filipinas — Temperaturas en directo",
@@ -1189,7 +1189,7 @@
     "metaTitle": "Ola de calor en Polonia — las ciudades más calurosas",
     "metaDesc": "El calor de Polonia, hora a hora: las principales ciudades ordenadas por temperatura del aire, de las llanuras occidentales a Mazovia, reordenadas cada hora.",
     "leadCity": "Ningún punto de Polonia está más caluroso que {city} ahora mismo, con {value} °C. El calor se acumula primero en las llanuras de la Gran Polonia y a lo largo del curso medio del Vístula, donde el llano abierto no le opone nada; esta tabla en directo ordena las {count} ciudades más calurosas del país y se rehace cada hora.",
-    "leadEmpty": "¿Qué ciudad polaca registra hoy más calor, una de la llanura del Warta o una del valle del Vístula? En cuanto lleguen las primeras mediciones, esta tabla en directo ordenará por temperatura a Poznan, Breslavia, Varsovia, Zielona Góra y otras."
+    "leadEmpty": "¿Qué ciudad polaca registra hoy más calor, una de la llanura del Warta o una del valle del Vístula? En cuanto lleguen las primeras mediciones, esta tabla en directo ordenará por temperatura a Poznań, Breslavia, Varsovia, Zielona Góra y otras."
   },
   "heatwave-portugal": {
     "title": "Ola de calor en Portugal — Temperaturas en directo",
@@ -1304,7 +1304,7 @@
     "leadEmpty": "¿Hoy es más caluroso el norte desértico o las llanuras del este? La tabla se completa en cuanto lleguen las observaciones y colocará Dongola, Atbara, Kassala, Wad Madani y El Obeid por orden de temperatura."
   },
   "heatwave-sweden": {
-    "title": "Ola de calor en Suecia — temperaturas en directo",
+    "title": "Ola de calor en Suecia — Temperaturas en directo",
     "label": "Suecia",
     "metaTitle": "Ola de calor en Suecia — las localidades más cálidas en directo",
     "metaDesc": "Clasificación de calor en directo para Suecia: las localidades más cálidas de las llanuras de Escania al valle del Mälaren, y hasta dónde llega el calor hacia el norte, actualizada cada hora.",
@@ -1459,9 +1459,9 @@
     "title": "Lluvias intensas en Brasil — Seguimiento en directo",
     "label": "Brasil",
     "metaTitle": "Lluvias intensas en Brasil — dónde llueve con más fuerza en directo",
-    "metaDesc": "Ranking de lluvia en directo para Brasil: dónde son más intensos los aguaceros tropicales ahora mismo, desde la Amazonía hasta la costa sur, actualizado cada hora.",
+    "metaDesc": "Ranking de lluvia en directo para Brasil: dónde son más intensos los aguaceros tropicales ahora mismo, desde la Amazonia hasta la costa sur, actualizado cada hora.",
     "leadCity": "La lluvia más intensa de Brasil en este momento se registra en {city}, con {value} mm en la ventana de previsión inmediata. Desde la cuenca amazónica hasta la anegada costa sur, este ranking en directo recoge las {count} ciudades más lluviosas del país, con actualización horaria.",
-    "leadEmpty": "¿Dónde llueve con más fuerza en Brasil ahora mismo, en la Amazonía o en la costa sur? En cuanto lleguen los datos, este ranking en directo ordenará por precipitación a Belém, Manaos, Río de Janeiro, Blumenau y muchas más."
+    "leadEmpty": "¿Dónde llueve con más fuerza en Brasil ahora mismo, en la Amazonia o en la costa sur? En cuanto lleguen los datos, este ranking en directo ordenará por precipitación a Belém, Manaos, Río de Janeiro, Blumenau y muchas más."
   },
   "heavy-rain-cameroon": {
     "title": "Aguaceros en Camerún — Ranking de lluvia en directo",
@@ -1472,12 +1472,12 @@
     "leadEmpty": "¿Dónde llueve con más fuerza en Camerún a esta hora? En cuanto la previsión inmediata tenga cifras, esta página ordenará Duala, Kribi, Bamenda, Yaundé y Ngaoundéré por los milímetros que vienen."
   },
   "heavy-rain-china": {
-    "title": "Lluvias intensas en China — clasificación en directo",
+    "title": "Lluvias intensas en China — Ranking en directo",
     "label": "China",
     "metaTitle": "Lluvias intensas en China — las ciudades más lluviosas en directo",
     "metaDesc": "Clasificación de lluvia en directo para China: dónde caerá más agua en las próximas dos horas, de la cuenca del Yangtsé bajo el frente meiyu a la costa meridional, actualizada cada hora.",
     "leadCity": "La lluvia más intensa de China cae ahora sobre {city}, con {value} mm previstos en dos horas. Desde junio el frente meiyu se detiene sobre el Yangtsé: una banda de lluvia capaz de quedarse semanas sobre las mismas provincias, y por eso las peores inundaciones del país son cosa del verano. {count} ciudades, reordenadas cada hora.",
-    "leadEmpty": "El frente de las lluvias de las ciruelas se aparca cada junio junto al Yangtsé y apenas se mueve, mientras el extremo sur ya está en temporada de tifones. En cuanto llegue el nowcast, esta clasificación ordenará Shanghái, Wuhan, Chongqing, Cantón y el resto por milímetros."
+    "leadEmpty": "El frente de las lluvias de las ciruelas se aparca cada junio junto al Yangtsé y apenas se mueve, mientras el extremo sur ya está en temporada de tifones. En cuanto llegue la previsión inmediata, esta clasificación ordenará Shanghái, Wuhan, Chongqing, Cantón y el resto por milímetros."
   },
   "heavy-rain-colombia": {
     "title": "Lluvias intensas en Colombia — Previsión en directo",
@@ -1496,12 +1496,12 @@
     "leadEmpty": "Costa Rica concentra dos regímenes de lluvia en unos pocos cientos de kilómetros de montaña, y por eso San José, Alajuela, Heredia, Puntarenas y Pérez Zeledón pueden acabar aquí en casi cualquier orden. La tabla arranca en cuanto lo hacen los datos."
   },
   "heavy-rain-denmark": {
-    "title": "Lluvias intensas en Dinamarca — clasificación en directo",
+    "title": "Lluvias intensas en Dinamarca — Ranking en directo",
     "label": "Dinamarca",
     "metaTitle": "Lluvias intensas en Dinamarca — las localidades más lluviosas en directo",
     "metaDesc": "Clasificación de lluvia en directo para Dinamarca: dónde caerá más agua en las próximas dos horas, del aguacero jutlandés al alcantarillado de Copenhague, actualizada cada hora.",
     "leadCity": "{city} se lleva ahora mismo la lluvia más intensa de Dinamarca: {value} mm previstos en dos horas. Un skybrud hace daño en minutos aquí porque el terreno es llano, así que lo que cae tiene que irse por el alcantarillado en lugar de escurrir a otra parte. {count} localidades por precipitación, hora tras hora.",
-    "leadEmpty": "El problema danés con la lluvia es el drenaje, no la pendiente: el aguacero del 2 de julio de 2011 dejó unos 150 mm sobre Copenhague en cosa de dos horas. En cuanto llegue el nowcast, esta clasificación ordenará Aarhus, Odense, Aalborg, Copenhague y el resto por milímetros."
+    "leadEmpty": "El problema danés con la lluvia es el drenaje, no la pendiente: el aguacero del 2 de julio de 2011 dejó unos 150 mm sobre Copenhague en cosa de dos horas. En cuanto llegue la previsión inmediata, esta clasificación ordenará Aarhus, Odense, Aalborg, Copenhague y el resto por milímetros."
   },
   "heavy-rain-ecuador": {
     "title": "Lluvias intensas en Ecuador — Previsión inmediata",
@@ -1509,7 +1509,7 @@
     "metaTitle": "Lluvias en Ecuador: las ciudades más lluviosas ahora",
     "metaDesc": "Ranking de lluvia en directo para Ecuador: qué ciudades reciben los aguaceros más fuertes en este momento, de la llanura del Guayas al Oriente, con actualización cada hora.",
     "leadCity": "Con {value} mm en la ventana de previsión inmediata, {city} recibe la lluvia más intensa de Ecuador. La llanura costera tiene sus meses húmedos a uno y otro lado del cambio de año, mientras que la vertiente amazónica del Oriente se mantiene mojada todo el año, así que rara vez se empapan las dos a la vez. Las {count} ciudades más lluviosas se reordenan cada hora.",
-    "leadEmpty": "¿Costa o Amazonía, dónde llueve con más fuerza? En cuanto se complete la previsión inmediata, esta página ordenará Guayaquil, Esmeraldas, Santo Domingo, Machala, Nueva Loja y más ciudades por la lluvia que se espera."
+    "leadEmpty": "¿Costa o Amazonia, dónde llueve con más fuerza? En cuanto se complete la previsión inmediata, esta página ordenará Guayaquil, Esmeraldas, Santo Domingo, Machala, Nueva Loja y más ciudades por la lluvia que se espera."
   },
   "heavy-rain-ethiopia": {
     "title": "Lluvias intensas en Etiopía — Previsión inmediata",
@@ -1536,12 +1536,12 @@
     "leadEmpty": "Roatán y las Islas de la Bahía reciben la misma humedad caribeña que la costa continental, mientras Tegucigalpa se sitúa en alto, en una cuenca de montaña. Las primeras cifras ordenarán San Pedro Sula, La Ceiba, El Progreso, Choluteca y la capital por precipitación."
   },
   "heavy-rain-iceland": {
-    "title": "Lluvias intensas en Islandia — clasificación en directo",
+    "title": "Lluvias intensas en Islandia — Ranking en directo",
     "label": "Islandia",
     "metaTitle": "Lluvias intensas en Islandia — los puntos más lluviosos en directo",
     "metaDesc": "Clasificación de lluvia en directo para Islandia: dónde caerá más agua en las próximas dos horas, de la costa sur bajo los casquetes al norte más seco, actualizada cada hora.",
     "leadCity": "Ahora mismo llueve con más fuerza en {city}, en Islandia: {value} mm en dos horas. La costa sur se queda casi con todo: el aire atlántico va directo contra el Mýrdalsjökull y el Vatnajökull y suelta su agua al remontarlos, lo que deja el norte en la sombra de lluvia de detrás. {count} puntos, actualizados cada hora.",
-    "leadEmpty": "Vík í Mýrdal recoge bastante más de 2.000 mm al año, mientras que Akureyri, unos cientos de kilómetros al norte y detrás de los casquetes, se lleva una fracción. En cuanto llegue el nowcast, la clasificación mostrará el reparto de hoy."
+    "leadEmpty": "Vík í Mýrdal recoge bastante más de 2000 mm al año, mientras que Akureyri, unos cientos de kilómetros al norte y detrás de los casquetes, se lleva una fracción. En cuanto llegue la previsión inmediata, la clasificación mostrará el reparto de hoy."
   },
   "heavy-rain-india": {
     "title": "Lluvias intensas en la India — Seguimiento en directo",
@@ -1557,7 +1557,7 @@
     "metaTitle": "Lluvias intensas en Indonesia — dónde llueve con más fuerza en directo",
     "metaDesc": "Ranking de lluvia en directo para Indonesia: dónde son más intensos los aguaceros tropicales ahora mismo en Java, Sumatra y más allá, actualizado cada hora.",
     "leadCity": "La lluvia más intensa de Indonesia en este momento se registra en {city}, con {value} mm en la ventana de previsión inmediata. En Java, Sumatra y el cinturón tropical del archipiélago, este ranking en directo recoge las {count} ciudades más lluviosas del país, con actualización horaria.",
-    "leadEmpty": "¿Dónde llueve con más fuerza en Indonesia ahora mismo, en Java o en Sumatra? En cuanto lleguen los datos, este ranking en directo ordenará por precipitación a Yakarta, Bandung, Medán, Surabaya y muchas más."
+    "leadEmpty": "¿Dónde llueve con más fuerza en Indonesia ahora mismo, en Java o en Sumatra? En cuanto lleguen los datos, este ranking en directo ordenará por precipitación a Yakarta, Bandung, Medan, Surabaya y muchas más."
   },
   "heavy-rain-japan": {
     "title": "Lluvias intensas en Japón — Seguimiento en directo",
@@ -1584,12 +1584,12 @@
     "leadEmpty": "¿Qué lado del país recibe la lluvia en este momento, la costa este empapada por el tengkujuh o la orilla lejana del mar de China Meridional? En cuanto lleguen los datos, esta clasificación ordenará Kuantan, Kota Bharu, Kuching, Sandakan y más por precipitación."
   },
   "heavy-rain-mexico": {
-    "title": "Lluvias Intensas en México — Ranking en Directo",
+    "title": "Lluvias intensas en México — Ranking en directo",
     "label": "México",
     "metaTitle": "Lluvias intensas en México — las ciudades más lluviosas en directo",
     "metaDesc": "Ranking de lluvia en directo de México: dónde las próximas dos horas dejan más agua, de la costa del Golfo a la vertiente del Pacífico bajo el monzón de verano, actualizado cada hora.",
     "leadCity": "La lluvia más intensa de México cae ahora sobre {city}, con {value} mm previstos en dos horas. Casi toda el agua del país cae entre junio y octubre y casi nada fuera de esos meses — una temporada de lluvias tan concentrada que una sola tormenta descarga en una tarde el total de un mes. {count} ciudades, reordenadas cada hora.",
-    "leadEmpty": "La Sierra Madre parte en dos la lluvia del país: la vertiente del Golfo recoge la humedad del este, la del Pacífico espera al monzón y a los sistemas tropicales que vienen detrás. Cuando llegue el nowcast, el ranking ordenará la Ciudad de México, Veracruz, Villahermosa, Acapulco y más por milímetros."
+    "leadEmpty": "La Sierra Madre parte en dos la lluvia del país: la vertiente del Golfo recoge la humedad del este, la del Pacífico espera al monzón y a los sistemas tropicales que vienen detrás. Cuando llegue la previsión inmediata, el ranking ordenará la Ciudad de México, Veracruz, Villahermosa, Acapulco y más por milímetros."
   },
   "heavy-rain-mozambique": {
     "title": "Lluvia en Mozambique — Previsión inmediata en directo",
@@ -1608,20 +1608,20 @@
     "leadEmpty": "La lluvia más fuerte de Nigeria en las próximas dos horas puede caer en cualquier punto, de los esteros costeros a las tierras altas de Mambilla. Cuando se actualice la previsión inmediata, este ranking enumerará Port Harcourt, Warri, Calabar y Uyo por precipitación esperada."
   },
   "heavy-rain-norway": {
-    "title": "Lluvias intensas en Noruega — clasificación en directo",
+    "title": "Lluvias intensas en Noruega — Ranking en directo",
     "label": "Noruega",
     "metaTitle": "Lluvias intensas en Noruega — las localidades más lluviosas en directo",
     "metaDesc": "Clasificación de lluvia en directo para Noruega: dónde caerá más agua en las próximas dos horas cuando la humedad atlántica sube por las laderas occidentales, actualizada cada hora.",
     "leadCity": "El punto más lluvioso de Noruega en esta hora es {city}, con {value} mm previstos en dos horas. El mecanismo no cambia nunca en esa costa: el aire atlántico húmedo choca con la primera pared de montaña, no le queda más camino que hacia arriba, y arriba significa lluvia. {count} localidades, reordenadas cada hora.",
-    "leadEmpty": "Bergen recoge unos 2.250 mm al año y llegó a encadenar 85 días sin uno seco: las laderas occidentales escurren cada frente atlántico que las alcanza. En cuanto llegue el nowcast, la clasificación ordenará Bergen, Ålesund, Florø, Stavanger y el resto por milímetros."
+    "leadEmpty": "Bergen recoge unos 2250 mm al año y llegó a encadenar 85 días sin uno seco: las laderas occidentales escurren cada frente atlántico que las alcanza. En cuanto llegue la previsión inmediata, la clasificación ordenará Bergen, Ålesund, Florø, Stavanger y el resto por milímetros."
   },
   "heavy-rain-pakistan": {
-    "title": "Lluvias intensas en Pakistán — ranking en directo",
+    "title": "Lluvias intensas en Pakistán — Ranking en directo",
     "label": "Pakistán",
     "metaTitle": "Lluvias intensas en Pakistán — las ciudades más lluviosas en directo",
     "metaDesc": "Ranking de lluvia en directo de Pakistán: dónde dejan más agua las próximas dos horas, de la llanura del Punyab al delta del Sind bajo el monzón de verano, actualizado cada hora.",
     "leadCity": "La lluvia más intensa de Pakistán cae ahora sobre {city}, con {value} mm previstos en dos horas. El monzón llega en julio y se marcha en septiembre, y lo que cae en esas semanas decide el año: en 2022 dejó bajo el agua un tercio del país. {count} ciudades, reordenadas cada hora.",
-    "leadEmpty": "En Pakistán la lluvia es cosa de semanas, no de meses: el monzón entra desde el sureste, rompe contra las estribaciones del Himalaya y deja Baluchistán casi intacto. Cuando llegue el nowcast, el ranking ordenará Karachi, Lahore, Islamabad, Peshawar y más por milímetros."
+    "leadEmpty": "En Pakistán la lluvia es cosa de semanas, no de meses: el monzón entra desde el sureste, rompe contra las estribaciones del Himalaya y deja Baluchistán casi intacto. Cuando llegue la previsión inmediata, el ranking ordenará Karachi, Lahore, Islamabad, Peshawar y más por milímetros."
   },
   "heavy-rain-panama": {
     "title": "Lluvias intensas en Panamá — Seguimiento en directo",
@@ -1656,12 +1656,12 @@
     "leadEmpty": "¿La lluvia de la isla descarga con más fuerza sobre la zona húmeda del suroeste o sobre las llanuras del este? La clasificación se completa con la primera previsión inmediata: Colombo, Ratnapura, Galle, Kalutara y Matara, la más lluviosa primero."
   },
   "heavy-rain-sweden": {
-    "title": "Lluvias intensas en Suecia — clasificación en directo",
+    "title": "Lluvias intensas en Suecia — Ranking en directo",
     "label": "Suecia",
     "metaTitle": "Lluvias intensas en Suecia — las localidades más lluviosas en directo",
     "metaDesc": "Clasificación de lluvia en directo para Suecia: dónde caerá más agua en las próximas dos horas, de la tormenta de verano estancada en el interior a los frentes atlánticos de la costa oeste, actualizada cada hora.",
-    "leadCity": "El nowcast deja la lluvia más intensa de Suecia sobre {city}: {value} mm en dos horas. La peor lluvia sueca no es la frontal que empapa la costa oeste durante un día, sino la tormenta de verano que deja de moverse sobre una sola localidad, como le pasó a Gävle en agosto de 2021 con más de 160 mm en una noche. {count} localidades, reordenadas cada hora.",
-    "leadEmpty": "Una tormenta estancada puede dejar la lluvia de un mes sobre una localidad sueca mientras la vecina sigue seca; por eso aquí se ordena localidad por localidad y no por provincia. Las cifras llegarán en cuanto lo haga el nowcast."
+    "leadCity": "La previsión inmediata deja la lluvia más intensa de Suecia sobre {city}: {value} mm en dos horas. La peor lluvia sueca no es la frontal que empapa la costa oeste durante un día, sino la tormenta de verano que deja de moverse sobre una sola localidad, como le pasó a Gävle en agosto de 2021 con más de 160 mm en una noche. {count} localidades, reordenadas cada hora.",
+    "leadEmpty": "Una tormenta estancada puede dejar la lluvia de un mes sobre una localidad sueca mientras la vecina sigue seca; por eso aquí se ordena localidad por localidad y no por provincia. Las cifras llegarán en cuanto lo haga la previsión inmediata."
   },
   "heavy-rain-taiwan": {
     "title": "Aguaceros en Taiwán — Seguimiento de lluvia en directo",
@@ -1904,7 +1904,7 @@
     "leadEmpty": "¿Cómo de cálido está hoy el Mediterráneo en Chipre, en los destinos del sur o en las bahías del oeste? En cuanto lleguen las primeras mediciones, este ranking situará a Limasol, Lárnaca, Ayia Napa, Protaras y Pafos por temperatura del mar."
   },
   "sea-temperature-egypt": {
-    "title": "Temperatura del mar en Egipto — clasificación en directo",
+    "title": "Temperatura del mar en Egipto — Ranking en directo",
     "label": "Egipto",
     "metaTitle": "Temperatura del mar en Egipto — el agua de baño más cálida en directo",
     "metaDesc": "Clasificación en directo de la temperatura del mar para Egipto: dónde está el agua más cálida ahora mismo, en las costas del Mediterráneo y del mar Rojo, actualizada cada hora.",
@@ -1944,7 +1944,7 @@
     "leadEmpty": "¿Dónde está más cálido el mar en España ahora mismo, en el Mediterráneo o en Canarias? En cuanto lleguen las mediciones, este ranking en directo ordenará Málaga, Valencia, Palma, Las Palmas y más por temperatura del mar."
   },
   "sea-temperature-thailand": {
-    "title": "Temperatura del mar en Tailandia — clasificación en directo",
+    "title": "Temperatura del mar en Tailandia — Ranking en directo",
     "label": "Tailandia",
     "metaTitle": "Temperatura del mar en Tailandia — el agua de baño más cálida en directo",
     "metaDesc": "Clasificación en directo de la temperatura del mar para Tailandia: dónde está el agua más cálida ahora mismo, en las costas del golfo y del mar de Andamán, actualizada cada hora.",
@@ -1976,7 +1976,7 @@
     "leadEmpty": "¿Dónde nieva más en Canadá ahora mismo, en las Rocosas o en el cinturón nevado de Quebec? En cuanto lleguen los datos, este ranking en directo ordenará por nieve fresca a Quebec, San Juan de Terranova, Sudbury, Whistler y muchas más."
   },
   "snow-denmark": {
-    "title": "Nieve en Dinamarca — clasificación en directo",
+    "title": "Nieve en Dinamarca — Ranking en directo",
     "label": "Dinamarca",
     "metaTitle": "Nieve en Dinamarca — las localidades con más nieve en directo",
     "metaDesc": "Clasificación de nieve en directo para Dinamarca: dónde cae más nieve fresca, de Bornholm en pleno Báltico a los campos abiertos de Jutlandia, actualizada cada hora.",
@@ -1992,7 +1992,7 @@
     "leadEmpty": "¿Dónde nieva más en Finlandia ahora mismo, en Laponia o en el sur? En cuanto lleguen los datos, este ranking en directo ordenará por nieve fresca a Levi, Kuusamo, Rovaniemi, Kajaani y muchas más."
   },
   "snow-iceland": {
-    "title": "Nieve en Islandia — clasificación en directo",
+    "title": "Nieve en Islandia — Ranking en directo",
     "label": "Islandia",
     "metaTitle": "Nieve en Islandia — los puntos con más nieve en directo",
     "metaDesc": "Clasificación de nieve en directo para Islandia: dónde cae más nieve fresca, de la península de Tröllaskagi en el norte a los puertos de montaña, actualizada cada hora.",
@@ -2096,7 +2096,7 @@
     "leadEmpty": "Este ranking espera las primeras mediciones de viento. Cuando lleguen, Ostende, Brujas, Gante y Bruselas ocuparán su lugar por velocidad, con la expuesta costa del mar del Norte normalmente por delante del interior resguardado."
   },
   "storm-brazil": {
-    "title": "Temporales en Brasil — Ranking de Viento en Directo",
+    "title": "Temporales en Brasil — Ranking de viento en directo",
     "label": "Brasil",
     "metaTitle": "Temporales en Brasil — las ciudades más ventosas en directo",
     "metaDesc": "Ranking de viento en directo de Brasil: qué ciudades reciben el viento más fuerte cuando los ciclones del sur se forman frente a la costa, de Rio Grande do Sul al litoral de São Paulo, actualizado cada hora.",
@@ -2109,7 +2109,7 @@
     "metaTitle": "Tifones y temporales en China — las ciudades más ventosas en directo",
     "metaDesc": "Clasificación de viento en directo para China: qué ciudades reciben el viento más fuerte cuando los tifones tocan tierra en la costa sudeste, de Hainán al delta del Yangtsé, actualizada cada hora.",
     "leadCity": "El viento más fuerte de China sopla ahora en {city}, a {value} km/h. La costa sudeste recibe siete u ocho tifones en tierra en un año normal, y el agua cálida que los alimenta va desde Hainán hasta el delta del Yangtsé. {count} ciudades, ordenadas por velocidad del viento.",
-    "leadEmpty": "Cantón, Fujian y Zhejiang dan al Pacífico abierto y se llevan casi todo lo que manda una temporada; Hainán está lo más afuera. Las lecturas las ordenarán por velocidad del viento en cuanto lleguen."
+    "leadEmpty": "Guangdong, Fujian y Zhejiang dan al Pacífico abierto y se llevan casi todo lo que manda una temporada; Hainán es la que queda más afuera. Las lecturas las ordenarán por velocidad del viento en cuanto lleguen."
   },
   "storm-cuba": {
     "title": "Tormentas en Cuba — Seguimiento del viento en directo",
@@ -2128,7 +2128,7 @@
     "leadEmpty": "Las velocidades del viento aún no han llegado. Cuando lo hagan, Praga, Pilsen, Ústí nad Labem, Liberec y Hradec Králové quedarán ordenadas de mayor a menor viento, con las poblaciones de cresta normalmente bien arriba."
   },
   "storm-denmark": {
-    "title": "Temporal en Dinamarca — clasificación de viento en directo",
+    "title": "Tormentas en Dinamarca — clasificación de viento en directo",
     "label": "Dinamarca",
     "metaTitle": "Temporal en Dinamarca — las localidades más ventosas en directo",
     "metaDesc": "Clasificación de viento en directo para Dinamarca: dónde sopla más fuerte cuando las borrascas cruzan el mar del Norte, de las dunas de Jutlandia al Sund, actualizada cada hora.",
@@ -2208,7 +2208,7 @@
     "leadEmpty": "¿Cómo de tormentoso está Japón ahora mismo, en Okinawa y Kyushu o en la costa del Pacífico? En cuanto lleguen las mediciones, este ranking en directo ordenará Naha, Kagoshima, Tokio, Osaka y más por velocidad del viento."
   },
   "storm-mexico": {
-    "title": "Huracanes y Tormentas en México — Ranking de Viento en Directo",
+    "title": "Huracanes y tormentas en México — Ranking de viento en directo",
     "label": "México",
     "metaTitle": "Huracanes y tormentas en México — las ciudades más ventosas en directo",
     "metaDesc": "Ranking de viento en directo de México: qué ciudades reciben el viento más fuerte, de la costa huracanada del Pacífico a Yucatán y el Golfo, actualizado cada hora.",
@@ -2236,8 +2236,8 @@
     "label": "Polonia",
     "metaTitle": "Tormentas en Polonia — del Báltico a los Tatras",
     "metaDesc": "Vigilancia del viento en Polonia: puertos bálticos, costa de Pomerania y estribaciones de montaña comparados ciudad a ciudad, con el viento más fuerte siempre arriba.",
-    "leadCity": "Las rachas tocan techo en {city}: {value} km/h. Los golpes más duros de Polonia suelen llegar del Báltico, encajonados junto a la península de Hel hacia la bahía de Gdansk, mientras el halny se descuelga por la vertiente norte de los Tatras; aquí se ordenan las {count} ciudades más ventosas del país, con actualización horaria.",
-    "leadEmpty": "¿Sopla ahora el viento más fuerte en la costa de Pomerania o baja el halny de los Tatras? En cuanto empiecen a llegar las mediciones, este ranking ordenará por velocidad del viento a Gdansk, Szczecin, Gdynia, Koszalin y más."
+    "leadCity": "Las rachas tocan techo en {city}: {value} km/h. Los golpes más duros de Polonia suelen llegar del Báltico, encajonados junto a la península de Hel hacia la bahía de Gdańsk, mientras el halny se descuelga por la vertiente norte de los Tatras; aquí se ordenan las {count} ciudades más ventosas del país, con actualización horaria.",
+    "leadEmpty": "¿Sopla ahora el viento más fuerte en la costa de Pomerania o baja el halny de los Tatras? En cuanto empiecen a llegar las mediciones, este ranking ordenará por velocidad del viento a Gdańsk, Szczecin, Gdynia, Koszalin y más."
   },
   "storm-portugal": {
     "title": "Tormentas en Portugal — Viento y lluvia en directo",
@@ -2264,7 +2264,7 @@
     "leadEmpty": "¿Cómo de tormentosa está España ahora mismo, en Galicia o en el Estrecho de Gibraltar? En cuanto lleguen las mediciones, este ranking en directo ordenará A Coruña, Bilbao, Tarifa, Barcelona y más por velocidad del viento."
   },
   "storm-sweden": {
-    "title": "Temporal en Suecia — clasificación de viento en directo",
+    "title": "Tormentas en Suecia — clasificación de viento en directo",
     "label": "Suecia",
     "metaTitle": "Temporal en Suecia — las localidades más ventosas en directo",
     "metaDesc": "Clasificación de viento en directo para Suecia: dónde sopla más fuerte cuando entran las borrascas atlánticas, de la costa de Escania al golfo de Botnia, actualizada cada hora.",
@@ -2312,7 +2312,7 @@
     "leadEmpty": "¿Dónde luce más el sol en España hoy, en Andalucía o en la costa sureste? En cuanto lleguen las mediciones, este ranking en directo ordenará Sevilla, Alicante, Murcia, Almería y más por horas de sol."
   },
   "tropical-nights-cyprus": {
-    "title": "Noches tropicales en Chipre — clasificación en directo",
+    "title": "Noches tropicales en Chipre — Ranking en directo",
     "label": "Chipre",
     "metaTitle": "Noches tropicales en Chipre — dónde las noches son más cálidas en directo",
     "metaDesc": "Clasificación de noches tropicales en directo para Chipre: dónde la mínima nocturna se mantiene más alta ahora, de la llanura de Mesaoria a los montes Troodos, actualizada cada hora.",
@@ -2320,7 +2320,7 @@
     "leadEmpty": "¿Dónde son más cálidas las noches en Chipre ahora mismo, en la llanura de Mesaoria o en la costa? En cuanto llegan los datos, esta clasificación en directo ordena Nicosia, Limasol, Lárnaca, Pafos y más por la mínima nocturna."
   },
   "tropical-nights-egypt": {
-    "title": "Noches tropicales en Egipto — clasificación en directo",
+    "title": "Noches tropicales en Egipto — Ranking en directo",
     "label": "Egipto",
     "metaTitle": "Noches tropicales en Egipto — dónde las noches son más cálidas en directo",
     "metaDesc": "Clasificación de noches tropicales en directo para Egipto: dónde la mínima nocturna se mantiene más alta ahora, del Gran El Cairo al litoral del mar Rojo, actualizada cada hora.",
@@ -2328,7 +2328,7 @@
     "leadEmpty": "¿Dónde son más cálidas las noches en Egipto ahora mismo, en el Gran El Cairo o en el litoral del mar Rojo? En cuanto llegan los datos, esta clasificación en directo ordena El Cairo, Alejandría, Guiza, Luxor y más por la mínima nocturna."
   },
   "tropical-nights-france": {
-    "title": "Noches tropicales en Francia — clasificación en directo",
+    "title": "Noches tropicales en Francia — Ranking en directo",
     "label": "Francia",
     "metaTitle": "Noches tropicales en Francia — dónde las noches son más cálidas en directo",
     "metaDesc": "Clasificación de noches tropicales en directo para Francia: dónde la mínima nocturna se mantiene más alta ahora, del litoral mediterráneo al centro de París, actualizada cada hora.",
@@ -2336,7 +2336,7 @@
     "leadEmpty": "¿Dónde son más cálidas las noches en Francia ahora mismo, en el litoral mediterráneo o en el centro de París? En cuanto llegan los datos, esta clasificación en directo ordena París, Marsella, Lyon, Niza y más por la mínima nocturna."
   },
   "tropical-nights-greece": {
-    "title": "Noches tropicales en Grecia — clasificación en directo",
+    "title": "Noches tropicales en Grecia — Ranking en directo",
     "label": "Grecia",
     "metaTitle": "Noches tropicales en Grecia — dónde las noches son más cálidas en directo",
     "metaDesc": "Clasificación de noches tropicales en directo para Grecia: dónde la mínima nocturna se mantiene más alta ahora, de la cuenca de Atenas a las islas del Egeo, actualizada cada hora.",
@@ -2344,7 +2344,7 @@
     "leadEmpty": "¿Dónde son más cálidas las noches en Grecia ahora mismo, en la cuenca de Atenas o en las islas del Egeo? En cuanto llegan los datos, esta clasificación en directo ordena Atenas, Tesalónica, Heraclión, Patras y más por la mínima nocturna."
   },
   "tropical-nights-iraq": {
-    "title": "Noches tropicales en Irak — clasificación en directo",
+    "title": "Noches tropicales en Irak — Ranking en directo",
     "label": "Irak",
     "metaTitle": "Noches tropicales en Irak — dónde las noches son más cálidas en directo",
     "metaDesc": "Clasificación de noches tropicales en directo para Irak: dónde la mínima nocturna se mantiene más alta ahora, del Chat al-Arab a las colinas del norte, actualizada cada hora.",
@@ -2352,7 +2352,7 @@
     "leadEmpty": "¿Dónde son más cálidas las noches en Irak ahora mismo, en el Chat al-Arab del sur o en las llanuras de Bagdad? En cuanto llegan los datos, esta clasificación en directo ordena Bagdad, Basora, Mosul, Nayaf y más por la mínima nocturna."
   },
   "tropical-nights-israel": {
-    "title": "Noches tropicales en Israel — clasificación en directo",
+    "title": "Noches tropicales en Israel — Ranking en directo",
     "label": "Israel",
     "metaTitle": "Noches tropicales en Israel — dónde las noches son más cálidas en directo",
     "metaDesc": "Clasificación de noches tropicales en directo para Israel: dónde la mínima nocturna se mantiene más alta ahora, del litoral mediterráneo al valle del Jordán, actualizada cada hora.",
@@ -2368,15 +2368,15 @@
     "leadEmpty": "¿Dónde son más cálidas las noches en Italia ahora mismo, en las costas o en la llanura del Po? En cuanto lleguen las mediciones, este ranking en directo ordenará Roma, Nápoles, Palermo, Milán y más por mínima nocturna."
   },
   "tropical-nights-japan": {
-    "title": "Noches tropicales en Japón — clasificación en directo",
+    "title": "Noches tropicales en Japón — Ranking en directo",
     "label": "Japón",
     "metaTitle": "Noches tropicales en Japón — dónde las noches son más cálidas en directo",
     "metaDesc": "Clasificación de noches tropicales en directo para Japón: dónde la mínima nocturna se mantiene más alta ahora, de la bahía de Tokio a las islas del sur, actualizada cada hora.",
     "leadCity": "La noche más cálida de Japón en este momento es en {city}, donde la mínima no baja de {value} °C. La agencia meteorológica japonesa tiene una palabra propia para la noche que nunca cae por debajo de 25 °C — nettaiya — y las cuenta cada verano como indicador de salud pública. Estos son los {count} lugares que más calor retienen, actualizado cada hora.",
-    "leadEmpty": "¿Dónde son más cálidas las noches en Japón ahora mismo, en la llanura de Kantō o en las islas del sur? En cuanto llegan los datos, esta clasificación en directo ordena Tokio, Osaka, Nagoya, Fukuoka y más por la mínima nocturna."
+    "leadEmpty": "¿Dónde son más cálidas las noches en Japón ahora mismo, en la llanura de Kanto o en las islas del sur? En cuanto llegan los datos, esta clasificación en directo ordena Tokio, Osaka, Nagoya, Fukuoka y más por la mínima nocturna."
   },
   "tropical-nights-portugal": {
-    "title": "Noches tropicales en Portugal — clasificación en directo",
+    "title": "Noches tropicales en Portugal — Ranking en directo",
     "label": "Portugal",
     "metaTitle": "Noches tropicales en Portugal — dónde las noches son más cálidas en directo",
     "metaDesc": "Clasificación de noches tropicales en directo para Portugal: dónde la mínima nocturna se mantiene más alta ahora, del interior alentejano a la costa atlántica, actualizada cada hora.",
@@ -2384,7 +2384,7 @@
     "leadEmpty": "¿Dónde son más cálidas las noches en Portugal ahora mismo, en el interior alentejano o en la costa atlántica? En cuanto llegan los datos, esta clasificación en directo ordena Lisboa, Oporto, Braga, Faro y más por la mínima nocturna."
   },
   "tropical-nights-saudi-arabia": {
-    "title": "Noches tropicales en Arabia Saudí — clasificación en directo",
+    "title": "Noches tropicales en Arabia Saudí — Ranking en directo",
     "label": "Arabia Saudí",
     "metaTitle": "Noches tropicales en Arabia Saudí — dónde las noches son más cálidas en directo",
     "metaDesc": "Clasificación de noches tropicales en directo para Arabia Saudí: dónde la mínima nocturna se mantiene más alta ahora, del litoral del mar Rojo a la meseta del Nechd, actualizada cada hora.",
@@ -2392,7 +2392,7 @@
     "leadEmpty": "¿Dónde son más cálidas las noches en Arabia Saudí ahora mismo, en el litoral del mar Rojo o en la meseta del Nechd? En cuanto llegan los datos, esta clasificación en directo ordena Riad, Yeda, La Meca, Dammam y más por la mínima nocturna."
   },
   "tropical-nights-south-korea": {
-    "title": "Noches tropicales en Corea del Sur — clasificación en directo",
+    "title": "Noches tropicales en Corea del Sur — Ranking en directo",
     "label": "Corea del Sur",
     "metaTitle": "Noches tropicales en Corea del Sur — dónde las noches son más cálidas en directo",
     "metaDesc": "Clasificación de noches tropicales en directo para Corea del Sur: dónde la mínima nocturna se mantiene más alta ahora, del núcleo denso de Seúl a la costa sur, actualizada cada hora.",
@@ -2408,7 +2408,7 @@
     "leadEmpty": "¿Dónde son más cálidas las noches en España ahora mismo, en la costa mediterránea o en Andalucía? En cuanto lleguen las mediciones, este ranking en directo ordenará Barcelona, Valencia, Málaga, Palma y más por mínima nocturna."
   },
   "tropical-nights-turkey": {
-    "title": "Noches tropicales en Turquía — clasificación en directo",
+    "title": "Noches tropicales en Turquía — Ranking en directo",
     "label": "Turquía",
     "metaTitle": "Noches tropicales en Turquía — dónde las noches son más cálidas en directo",
     "metaDesc": "Clasificación de noches tropicales en directo para Turquía: dónde la mínima nocturna se mantiene más alta ahora, del litoral egeo y mediterráneo a la meseta de Anatolia, actualizada cada hora.",
@@ -2416,7 +2416,7 @@
     "leadEmpty": "¿Dónde son más cálidas las noches en Turquía ahora mismo, en el litoral mediterráneo o en la meseta de Anatolia? En cuanto llegan los datos, esta clasificación en directo ordena Estambul, Esmirna, Antalya, Adana y más por la mínima nocturna."
   },
   "tropical-nights-uae": {
-    "title": "Noches tropicales en los EAU — clasificación en directo",
+    "title": "Noches tropicales en los EAU — Ranking en directo",
     "label": "Emiratos Árabes Unidos",
     "metaTitle": "Noches tropicales en los EAU — dónde las noches son más cálidas en directo",
     "metaDesc": "Clasificación de noches tropicales en directo para los Emiratos Árabes Unidos: dónde la mínima nocturna se mantiene más alta ahora, del litoral del Golfo al desierto interior, actualizada cada hora.",
@@ -2436,7 +2436,7 @@
     "label": "Bolivia",
     "metaTitle": "Índice UV en Bolivia: el sol de altura, en directo",
     "metaDesc": "Qué ciudades bolivianas están bajo el sol más duro en este momento y cuánto más marca el altiplano que las tierras bajas del este, con una nueva comprobación cada hora.",
-    "leadCity": "El aire fino y seco del altiplano detiene mucho menos ultravioleta que el aire a nivel del mar, y {city} encabeza Bolivia con un índice UV de {value}. El Alto y Potosí se acercan a los 4.000 m, y cada kilómetro de altitud resta aire que de otro modo lo absorbería, mientras los salares lo reflejan de vuelta hacia arriba. El ranking llega a {count} ciudades y se rehace cada hora.",
+    "leadCity": "El aire fino y seco del altiplano detiene mucho menos ultravioleta que el aire a nivel del mar, y {city} encabeza Bolivia con un índice UV de {value}. El Alto y Potosí se acercan a los 4000 m, y cada kilómetro de altitud resta aire que de otro modo lo absorbería, mientras los salares lo reflejan de vuelta hacia arriba. El ranking llega a {count} ciudades y se rehace cada hora.",
     "leadEmpty": "Pocos lugares habitados están tan altos como el altiplano boliviano, y por encima de la cordillera Occidental queda menos aire aún para amortiguar el sol. El Alto, La Paz, Potosí, Sucre y Tarija llenarán esta página en cuanto empiecen las mediciones, con el sol más fuerte primero."
   },
   "uv-index-chile": {
@@ -2452,7 +2452,7 @@
     "label": "Ecuador",
     "metaTitle": "Índice UV en Ecuador: el sol más fuerte, ciudad a ciudad",
     "metaDesc": "Ranking de UV en directo para Ecuador, donde el sol del mediodía cae casi a plomo todo el año y la sierra queda muy por encima de la calima; el orden se rehace cada hora.",
-    "leadCity": "El UV de Ecuador alcanza su máximo ahora mismo en {city}, con un índice UV de {value}. Sobre la línea equinoccial el sol se acerca a la vertical al mediodía en cualquier mes, y en el callejón interandino, por encima de los 2.500 m, queda poca atmósfera que lo filtre. Aquí se enumeran las {count} lecturas más altas, actualizadas cada hora.",
+    "leadCity": "El UV de Ecuador alcanza su máximo ahora mismo en {city}, con un índice UV de {value}. Sobre la línea equinoccial el sol se acerca a la vertical al mediodía en cualquier mes, y en el callejón interandino, por encima de los 2500 m, queda poca atmósfera que lo filtre. Aquí se enumeran las {count} lecturas más altas, actualizadas cada hora.",
     "leadEmpty": "¿Con qué fuerza trabaja hoy el sol sobre la sierra? En cuanto lleguen las mediciones, esta página en directo ordenará Quito, Ambato, Riobamba, Cuenca, Loja y otras ciudades por índice UV, con la más intensa arriba."
   },
   "uv-index-new-zealand": {
@@ -2469,7 +2469,7 @@
     "metaTitle": "Índice UV en Perú — el sol de la sierra en directo",
     "metaDesc": "Ranking UV en directo para Perú: cuánto más duro trabaja el sol por encima de los 3000 m que en la costa cubierta de bruma, ciudad por ciudad, revisado cada hora.",
     "leadCity": "{city} está ahora mismo bajo la radiación ultravioleta más intensa de Perú, con UV {value}. El país queda lo bastante cerca del ecuador para que el sol del mediodía esté casi vertical todos los meses del año, y la sierra le quita encima un tercio de la atmósfera: Cusco, Juliaca y Puno se levantan por encima de los 3300 m en aire fino y seco, con nevados que devuelven la radiación hacia arriba. En la costa, la garúa —esa capa de estratos que mantiene gris a Lima durante meses— es lo único que le quita filo de forma fiable. Los {count} valores más altos se reordenan cada hora.",
-    "leadEmpty": "Perú alberga tres soles distintos: una costa bajo nubes, una sierra donde se acaba el aire y la Amazonía al este. En cuanto lleguen los datos, Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima e Iquitos se ordenarán aquí por índice UV, el más fuerte primero."
+    "leadEmpty": "Perú alberga tres soles distintos: una costa bajo nubes, una sierra donde se acaba el aire y la Amazonia al este. En cuanto lleguen los datos, Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima e Iquitos se ordenarán aquí por índice UV, el más fuerte primero."
   },
   "uv-index-south-africa": {
     "title": "Índice UV en Sudáfrica — Ranking en directo",
@@ -2496,7 +2496,7 @@
     "leadEmpty": "¿Dónde hace más frío en Finlandia ahora mismo, en Laponia o en el interior? En cuanto lleguen las mediciones, este ranking en directo ordenará Sodankylä, Kuusamo, Rovaniemi, Kajaani y más por sensación térmica."
   },
   "wind-chill-iceland": {
-    "title": "Sensación térmica en Islandia — clasificación en directo",
+    "title": "Sensación térmica en Islandia — Ranking en directo",
     "label": "Islandia",
     "metaTitle": "Sensación térmica en Islandia — los valores más fríos en directo",
     "metaDesc": "Clasificación de la sensación térmica en directo para Islandia: dónde hace más frío una vez que cuenta el viento, la cifra que aquí importa más que el termómetro, actualizada cada hora.",
@@ -2504,7 +2504,7 @@
     "leadEmpty": "Las previsiones islandesas empiezan por el viento con razón: el termómetro rara vez baja mucho, y el viento casi siempre hace el daño. Esta clasificación junta los dos, en cuanto lleguen ambas lecturas."
   },
   "wind-chill-kazakhstan": {
-    "title": "Sensación de frío en Kazajistán — clasificación en directo",
+    "title": "Sensación de frío en Kazajistán — Ranking en directo",
     "label": "Kazajistán",
     "metaTitle": "Sensación de frío en Kazajistán — dónde más frío hace en directo",
     "metaDesc": "Clasificación en directo de la sensación de frío para Kazajistán: dónde el aire muerde más la piel descubierta ahora mismo, de la estepa del norte al sur, actualizada cada hora.",
@@ -2512,7 +2512,7 @@
     "leadEmpty": "El frío de Kazajistán es más un problema de viento que de temperatura: la estepa no ofrece abrigo, y una noche corriente de −20 °C en Astaná roba calor a la piel como lo haría −35 °C sin viento. En cuanto llegan los datos, la clasificación ordena Almatý, Astaná, Shymkent, Karagandá y más por sensación térmica."
   },
   "wind-chill-mongolia": {
-    "title": "Sensación de frío en Mongolia — clasificación en directo",
+    "title": "Sensación de frío en Mongolia — Ranking en directo",
     "label": "Mongolia",
     "metaTitle": "Sensación de frío en Mongolia — dónde más frío hace en directo",
     "metaDesc": "Clasificación en directo de la sensación de frío para Mongolia: dónde el aire muerde más la piel descubierta ahora mismo, de Ulán Bator a la estepa, actualizada cada hora.",
@@ -2520,7 +2520,7 @@
     "leadEmpty": "Ulán Bator es la capital más fría del mundo, pero sus inviernos suelen ser de calma: un anticiclón se instala sobre Mongolia durante semanas y el aire deja de moverse. Eso es justo lo que vuelve peligrosos los días de viento, y no solo fríos. En cuanto llegan los datos, la clasificación ordena Ulán Bator, Erdenet, Darjan, Choibalsan y más por sensación térmica."
   },
   "wind-chill-norway": {
-    "title": "Sensación térmica en Noruega — clasificación en directo",
+    "title": "Sensación térmica en Noruega — Ranking en directo",
     "label": "Noruega",
     "metaTitle": "Sensación térmica en Noruega — los valores más fríos en directo",
     "metaDesc": "Clasificación en directo de la sensación térmica para Noruega: dónde hace más frío una vez que cuenta el viento, de la costa de Finnmark a las mesetas, actualizada cada hora.",
@@ -2536,7 +2536,7 @@
     "leadEmpty": "¿Dónde hace más frío en Rusia ahora mismo, en Siberia o en los Urales? En cuanto lleguen las mediciones, este ranking en directo ordenará Yakutsk, Novosibirsk, Omsk, Cheliábinsk y más por sensación térmica."
   },
   "wind-chill-sweden": {
-    "title": "Sensación térmica en Suecia — clasificación en directo",
+    "title": "Sensación térmica en Suecia — Ranking en directo",
     "label": "Suecia",
     "metaTitle": "Sensación térmica en Suecia — los valores más fríos en directo",
     "metaDesc": "Clasificación de la sensación térmica en directo para Suecia: dónde hace más frío una vez que cuenta el viento, del interior de Norrland a la costa abierta del golfo de Botnia, actualizada cada hora.",
@@ -2544,11 +2544,11 @@
     "leadEmpty": "El invierno sueco tiene dos caras muy distintas: el frío seco, quieto y muy profundo del interior, y el viento del golfo de Botnia que hace que una lectura más suave se sienta mucho peor. Esta clasificación mide la segunda, en cuanto viento y temperatura lleguen juntos."
   },
   "wind-chill-ukraine": {
-    "title": "Sensación de frío en Ucrania — clasificación en directo",
+    "title": "Sensación de frío en Ucrania — Ranking en directo",
     "label": "Ucrania",
     "metaTitle": "Sensación de frío en Ucrania — dónde más frío hace en directo",
     "metaDesc": "Clasificación en directo de la sensación de frío para Ucrania: dónde el aire muerde más la piel descubierta ahora mismo, de la estepa oriental a la costa del mar Negro, actualizada cada hora.",
-    "leadCity": "El aire más cortante de Ucrania está ahora en {city}: se siente como {value} °C. El frío duro llega aquí con viento del nordeste, y la estepa oriental no tiene nada que lo rompa, mientras que la costa del mar Negro, apenas unos grados más suave en el termómetro, puede quedar muy arriba en esta lista porque allí el viento hace menos. {count} ciudades, actualizado cada hora.",
+    "leadCity": "El aire más cortante de Ucrania está ahora en {city}: se siente como {value} °C. El frío duro llega aquí con viento del nordeste, y la estepa oriental no tiene nada que lo rompa, mientras que la costa del mar Negro, apenas unos grados más suave en el termómetro, puede quedar mucho más abajo en esta lista porque allí el viento hace menos. {count} ciudades, actualizado cada hora.",
     "leadEmpty": "La misma noche de invierno es otra noche en Járkov que en Odesa: el frío llega del nordeste sobre estepa abierta, y cuánto de él alcanza la piel lo decide el viento, no la lectura. En cuanto llegan los datos, la clasificación ordena Kiev, Járkov, Odesa, Leópolis y más por sensación térmica."
   }
 }

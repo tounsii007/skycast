@@ -67,7 +67,7 @@
   "q1": "Wat meet de ranglijst van {topic}?",
   "a1": "Verse sneeuw in centimeters, opgeteld over een venster van zeven dagen — hoeveel nieuwe sneeuw er is gevallen, niet hoe diep het pak op de grond ligt. Een plaats met twee meter onderlaag en een rustige week staat onder een die net 20 cm in één nacht kreeg, en dat is voor de vraag van deze pagina het juiste antwoord.",
   "q2": "Hoe vaak verandert {topic}?",
-  "a2": "Elk uur in de verwachtingscyclus, maar het venster van zeven dagen maakt hem traag: één storm kan een stad meerdere dagen bovenaan houden, en de lijst keert pas echt om als het volgende systeem aankomt.",
+  "a2": "Elk uur in de verwachtingscyclus, maar het venster van zeven dagen maakt hem traag: één storm kan een stad meerdere dagen bovenaan houden, en de lijst wordt pas echt herschikt als het volgende systeem aankomt.",
   "q3": "Waar komt de sneeuwval achter {topic} vandaan?",
   "a3": "Uit de verwachtingsmodellen via Open-Meteo, met MET Norway waar dat het gebied dekt — wat in de bergen telt, want sneeuwval hangt steil van de hoogte af, en een grof rooster legt een heel dal op één hoogte die het niet heeft."
  },

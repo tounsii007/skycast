@@ -200,7 +200,7 @@
     "leadEmpty": "La ligne de chauffage chinoise suit les monts Qinling et la rivière Huai : au nord les immeubles ont le chauffage central, au sud non, et c'est pourquoi la même vague de froid se vit si différemment de part et d'autre. Le classement placera Harbin, Shenyang, Pékin, Shanghai et d'autres dès l'arrivée des relevés."
   },
   "cold-snap-denmark": {
-    "title": "Coup de froid au Danemark — classement en direct",
+    "title": "Vague de froid au Danemark — classement en direct",
     "label": "Danemark",
     "metaTitle": "Coup de froid au Danemark — les localités les plus froides en direct",
     "metaDesc": "Classement du froid en direct pour le Danemark : où l'air est le plus froid quand le vent d'est traverse la Baltique, de l'intérieur du Jutland aux îles, actualisé chaque heure.",
@@ -224,7 +224,7 @@
     "leadEmpty": "Où fait-il le plus froid en Finlande en ce moment — en Laponie ou à l'intérieur ? Dès l'arrivée des relevés, ce classement en direct trie Sodankylä, Kuusamo, Rovaniemi, Helsinki et bien d'autres par température."
   },
   "cold-snap-iceland": {
-    "title": "Coup de froid en Islande — classement en direct",
+    "title": "Vague de froid en Islande — classement en direct",
     "label": "Islande",
     "metaTitle": "Coup de froid en Islande — les points les plus froids en direct",
     "metaDesc": "Classement du froid en direct pour l'Islande : où l'air est le plus froid en ce moment, de l'intérieur inhabité à la côte qu'un courant marin garde douce, actualisé chaque heure.",
@@ -344,7 +344,7 @@
     "leadEmpty": "Où n'a-t-il pas plu depuis le plus longtemps en Australie — dans l'intérieur ou dans le Sud ? Dès l'arrivée des relevés, ce classement en direct trie Alice Springs, Adélaïde, Perth, Mildura et d'autres par nombre de jours sans pluie."
   },
   "dry-spell-brazil": {
-    "title": "Sécheresse au Brésil — Classement en Direct",
+    "title": "Sécheresse au Brésil — classement en direct",
     "label": "Brésil",
     "metaTitle": "Sécheresse au Brésil — la plus longue série sans pluie en direct",
     "metaDesc": "Classement de la sécheresse en direct pour le Brésil : où il n'a pas plu depuis le plus longtemps, du sertão semi-aride du Nordeste aux plaines du Sud, actualisé toutes les heures.",
@@ -376,7 +376,7 @@
     "leadEmpty": "Le lac d'Ourmia fut le plus grand lac du Moyen-Orient et a perdu l'essentiel de sa surface en deux décennies. Dès l'arrivée des relevés, ce classement montre la série en cours ville par ville, en comptant les jours depuis le dernier millimètre."
   },
   "dry-spell-mexico": {
-    "title": "Sécheresse au Mexique — Classement en Direct",
+    "title": "Sécheresse au Mexique — classement en direct",
     "label": "Mexique",
     "metaTitle": "Sécheresse au Mexique — la plus longue série sans pluie en direct",
     "metaDesc": "Classement de la sécheresse en direct pour le Mexique : où il n'a pas plu depuis le plus longtemps, du désert de Chihuahua aux hauts plateaux centraux, actualisé toutes les heures.",
@@ -429,7 +429,7 @@
     "metaTitle": "Tempêtes de sable en Chine — où la poussière est la plus dense, en direct",
     "metaDesc": "Classement de la poussière désertique en direct pour la Chine : où l'air porte le plus de sable quand les vents de printemps soulèvent le Gobi, de la Mongolie-Intérieure à Pékin, actualisé chaque heure.",
     "leadCity": "La poussière la plus dense de Chine se trouve en ce moment au-dessus de {city}, à {value} µg/m³. Le printemps est la saison des tempêtes de sable : un front froid traversant le Gobi et le Taklamakan soulève la surface et l'emporte vers l'est, et Pékin s'est réveillée plus d'une fois sous un ciel orange en avril. {count} villes classées par concentration de poussière désertique.",
-    "leadEmpty": "Ce classement porte sur le sable lui-même et non sur la pollution en général : le champ de poussière désertique de CAMS, pour qu'une tempête de printemps venue du Gobi apparaisse pour ce qu'elle est au lieu d'être noyée dans l'AQI. Les chiffres suivront dès la sortie du modèle."
+    "leadEmpty": "Ce classement porte sur le sable lui-même et non sur la pollution en général : le champ de poussière désertique de CAMS, pour qu'une tempête de printemps venue du Gobi apparaisse pour ce qu'elle est au lieu d'être noyée dans l'IQA. Les chiffres suivront dès la sortie du modèle."
   },
   "dust-storm-iran": {
     "title": "Tempêtes de poussière en Iran — classement en direct",
@@ -440,7 +440,7 @@
     "leadEmpty": "Le Sistan vit sous le bād-e sad-o-bist-rouz, le vent des 120 jours, qui souffle tout l'été et soulève le lit d'un lac en grande partie asséché. Dès l'arrivée des mesures CAMS, ce classement trie les villes iraniennes par concentration de poussière désertique."
   },
   "dust-storm-sudan": {
-    "title": "Haboob au Soudan — suivi de la poussière en direct",
+    "title": "Haboob au Soudan — suivi en direct",
     "label": "Soudan",
     "metaTitle": "Poussière des haboobs au Soudan — les charges les plus fortes",
     "metaDesc": "Au Soudan, la poussière est une affaire d'été et non d'hiver : ce classement en direct montre où les concentrations de poussière du désert sont les plus fortes en saison des haboobs, actualisé toutes les heures.",
@@ -504,7 +504,7 @@
     "leadEmpty": "Où le ressenti est-il le plus chaud aux Émirats arabes unis en ce moment — sur la côte ou à l'intérieur ? Dès l'arrivée des relevés, ce classement en direct trie Dubaï, Abou Dabi, Charjah, Al Aïn et d'autres par température apparente."
   },
   "fire-brazil": {
-    "title": "Risque d'Incendie au Brésil — Classement en Direct",
+    "title": "Risque d'incendie au Brésil — classement en direct",
     "label": "Brésil",
     "metaTitle": "Risque d'incendie au Brésil — où le risque est le plus élevé en direct",
     "metaDesc": "Classement du risque d'incendie en direct pour le Brésil : où la chaleur, la sécheresse et le vent se conjuguent en un risque maximal, du Cerrado au sud de l'Amazonie, actualisé toutes les heures.",
@@ -661,7 +661,7 @@
     "metaTitle": "Gel en Espagne — les nuits les plus froides en direct",
     "metaDesc": "Classement du gel en direct pour l'Espagne : où le minimum de cette nuit descend le plus bas, de la Meseta au littoral, actualisé toutes les heures.",
     "leadCity": "La nuit la plus froide en Espagne en ce moment est à {city}, avec un minimum de {value} °C. Le froid espagnol est affaire d'altitude et non de latitude : la Meseta qui occupe le centre du pays se tient à six ou sept cents mètres et, par une nuit d'hiver claire et calme, rayonne sa chaleur droit vers l'espace tandis que le littoral, sur le même parallèle, ne descend presque pas. {count} villes, actualisé toutes les heures.",
-    "leadEmpty": "L'Espagne continentale est un haut plateau bordé d'un liseré de côte, et les deux n'ont pas le même hiver : Teruel et Molina de Aragón enregistrent les relevés les plus bas de la péninsule quand Málaga se tient dix degrés au-dessus la même nuit. Dès que les relevés arrivent, le classement trie Madrid, Burgos, Saragosse, Valladolid et d'autres selon le minimum nocturne."
+    "leadEmpty": "L'Espagne continentale est un haut plateau bordé d'un liseré de côte, et les deux n'ont pas le même hiver : Teruel et Molina de Aragón enregistrent les relevés les plus bas de la péninsule quand Malaga se tient dix degrés au-dessus la même nuit. Dès que les relevés arrivent, le classement trie Madrid, Burgos, Saragosse, Valladolid et d'autres selon le minimum nocturne."
   },
   "frost-turkey": {
     "title": "Gel en Turquie — classement en direct",
@@ -812,7 +812,7 @@
     "label": "Cambodge",
     "metaTitle": "Chaleur extrême au Cambodge — températures ville par ville",
     "metaDesc": "Classement de la chaleur en direct pour les chefs-lieux de province et la capitale du Cambodge : lequel cuit le plus en ce moment, l'ordre étant redessiné chaque heure.",
-    "leadCity": "Avril, dernière étendue sans air avant que la mousson de sud-ouest n'éclate, est le moment où le Cambodge cuit le plus, et cette heure-ci {city} affiche le relevé le plus élevé, à {value} °C. La plaine inondable du Tonlé Sap et les basses terres du Mékong vers Kratié gardent leur chaleur le plus longtemps. Les {count} villes les plus chaudes du pays sont retriées à neuf chaque heure.",
+    "leadCity": "Avril, dernière période sans un souffle d'air avant que la mousson de sud-ouest n'éclate, est le moment où le Cambodge cuit le plus, et cette heure-ci {city} affiche le relevé le plus élevé, à {value} °C. La plaine inondable du Tonlé Sap et les basses terres du Mékong vers Kratié gardent leur chaleur le plus longtemps. Les {count} villes les plus chaudes du pays sont retriées à neuf chaque heure.",
     "leadEmpty": "La chaleur pèse-t-elle davantage autour du Grand Lac ou sur la plaine du Nord ? Dès l'arrivée des premiers relevés, ce classement place Phnom Penh, Battambang, Siem Reap, Kompong Cham et Kratié selon la chaleur qu'il y fait à cet instant."
   },
   "heatwave-canada": {
@@ -1144,7 +1144,7 @@
     "leadEmpty": "Quelle ville nigériane détient la température la plus élevée à cette heure — l'extrême nord-ouest ou les basses terres du confluent ? Dès l'arrivée des premiers relevés, ce tableau classe Sokoto, Birnin Kebbi, Yola et Lokoja par température de l'air."
   },
   "heatwave-north-macedonia": {
-    "title": "Canicule en Macédoine du Nord — classement de la chaleur",
+    "title": "Canicule en Macédoine du Nord — classement de la chaleur en direct",
     "label": "Macédoine du Nord",
     "metaTitle": "Canicule en Macédoine du Nord — les localités les plus chaudes",
     "metaDesc": "Où la chaleur culmine en Macédoine du Nord — le corridor du Vardar près de la frontière grecque ou le bassin de Strumica — sous forme de liste actualisée chaque heure.",
@@ -1461,7 +1461,7 @@
     "metaTitle": "Fortes pluies en Argentine — les villes les plus arrosées en direct",
     "metaDesc": "Classement des pluies en direct pour l'Argentine : où les deux prochaines heures apportent le plus d'eau, du Litoral et de la Pampa au Cuyo aride, actualisé toutes les heures.",
     "leadCity": "La pluie la plus forte d'Argentine tombe en ce moment sur {city}, avec {value} mm attendus en deux heures. Les précipitations décroissent du nord-est vers le sud-ouest en traversant le pays : Misiones reçoit près de deux mètres par an, Mendoza à peine un cinquième de mètre. {count} villes, reclassées chaque heure.",
-    "leadEmpty": "La Pampa produit la pluie en quantité plutôt qu'en fréquence — une ligne d'orages d'été peut livrer cent millimètres à une ville et laisser la suivante au sec. Dès que le nowcast arrive, le classement trie Buenos Aires, Rosario, Córdoba, Posadas et d'autres par millimètres."
+    "leadEmpty": "La Pampa produit la pluie en quantité plutôt qu'en fréquence — une ligne d'orages d'été peut livrer cent millimètres à une ville et laisser la suivante au sec. Dès que la prévision immédiate arrive, le classement trie Buenos Aires, Rosario, Córdoba, Posadas et d'autres par millimètres."
   },
   "heavy-rain-bangladesh": {
     "title": "Fortes pluies au Bangladesh — classement des cumuls",
@@ -1493,7 +1493,7 @@
     "metaTitle": "Fortes pluies en Chine — les villes les plus arrosées en direct",
     "metaDesc": "Classement des pluies en direct pour la Chine : où les deux prochaines heures apporteront le plus d'eau, du bassin du Yangtsé sous le front meiyu à la côte méridionale, actualisé chaque heure.",
     "leadCity": "La pluie la plus forte de Chine tombe en ce moment sur {city}, avec {value} mm attendus en deux heures. À partir de juin, le front meiyu se bloque sur le Yangtsé : une bande de pluie capable de rester des semaines au-dessus des mêmes provinces, et c'est pourquoi les pires crues du pays sont une affaire d'été. {count} villes, reclassées toutes les heures.",
-    "leadEmpty": "Le front des pluies des prunes se gare chaque juin le long du Yangtsé et n'en bouge presque pas, tandis que l'extrême sud est déjà en saison des typhons. Dès l'arrivée du nowcast, ce classement triera Shanghai, Wuhan, Chongqing, Canton et les autres par millimètres."
+    "leadEmpty": "Le front des pluies des prunes se gare chaque juin le long du Yangtsé et n'en bouge presque pas, tandis que l'extrême sud est déjà en saison des typhons. Dès l'arrivée de la prévision immédiate, ce classement triera Shanghai, Wuhan, Chongqing, Canton et les autres par millimètres."
   },
   "heavy-rain-colombia": {
     "title": "Fortes pluies en Colombie — la pluie à venir en direct",
@@ -1517,7 +1517,7 @@
     "metaTitle": "Fortes pluies au Danemark — les localités les plus arrosées en direct",
     "metaDesc": "Classement des pluies en direct pour le Danemark : où les deux prochaines heures apporteront le plus d'eau, de l'averse jutlandaise aux égouts de Copenhague, actualisé chaque heure.",
     "leadCity": "C'est {city} qui reçoit la pluie la plus forte du Danemark en ce moment : {value} mm attendus en deux heures. Un skybrud fait ses dégâts en quelques minutes ici, car le terrain est plat : ce qui tombe doit descendre dans les égouts au lieu de ruisseler ailleurs. {count} localités classées par précipitations, heure après heure.",
-    "leadEmpty": "Le problème danois avec la pluie tient au drainage, pas à la pente : l'averse du 2 juillet 2011 a déversé environ 150 mm sur Copenhague en deux heures. Dès l'arrivée du nowcast, ce classement triera Aarhus, Odense, Aalborg, Copenhague et les autres par millimètres."
+    "leadEmpty": "Le problème danois avec la pluie tient au drainage, pas à la pente : l'averse du 2 juillet 2011 a déversé environ 150 mm sur Copenhague en deux heures. Dès l'arrivée de la prévision immédiate, ce classement triera Aarhus, Odense, Aalborg, Copenhague et les autres par millimètres."
   },
   "heavy-rain-ecuador": {
     "title": "Fortes pluies en Équateur — prévision immédiate",
@@ -1557,7 +1557,7 @@
     "metaTitle": "Fortes pluies en Islande — les points les plus arrosés en direct",
     "metaDesc": "Classement des pluies en direct pour l'Islande : où les deux prochaines heures apporteront le plus d'eau, de la côte sud sous les calottes au nord plus sec, actualisé chaque heure.",
     "leadCity": "C'est en ce moment à {city}, en Islande, qu'il pleut le plus fort : {value} mm en deux heures. La côte sud capte presque tout : l'air atlantique va droit dans le Mýrdalsjökull et le Vatnajökull et lâche son eau en les remontant, ce qui laisse le nord dans l'ombre pluviométrique derrière. {count} points, actualisés chaque heure.",
-    "leadEmpty": "Vík í Mýrdal reçoit bien plus de 2 000 mm par an, quand Akureyri, quelques centaines de kilomètres au nord derrière les calottes, n'en récupère qu'une fraction. Dès l'arrivée du nowcast, le classement montrera le partage du jour."
+    "leadEmpty": "Vík í Mýrdal reçoit bien plus de 2 000 mm par an, quand Akureyri, quelques centaines de kilomètres au nord derrière les calottes, n'en récupère qu'une fraction. Dès l'arrivée de la prévision immédiate, le classement montrera le partage du jour."
   },
   "heavy-rain-india": {
     "title": "Fortes pluies en Inde — suivi en direct",
@@ -1600,12 +1600,12 @@
     "leadEmpty": "De quel côté du pays la pluie tombe-t-elle à cette heure — sur la côte est détrempée par le tengkujuh ou sur l'autre rive de la mer de Chine méridionale ? Dès l'arrivée des relevés, ce classement triera Kuantan, Kota Bharu, Kuching, Sandakan et d'autres par précipitations."
   },
   "heavy-rain-mexico": {
-    "title": "Fortes Pluies au Mexique — Classement en Direct",
+    "title": "Fortes pluies au Mexique — classement en direct",
     "label": "Mexique",
     "metaTitle": "Fortes pluies au Mexique — les villes les plus arrosées en direct",
     "metaDesc": "Classement des pluies en direct pour le Mexique : où les deux prochaines heures apportent le plus d'eau, de la côte du Golfe au versant pacifique sous la mousson d'été, actualisé toutes les heures.",
     "leadCity": "La pluie la plus forte du Mexique tombe en ce moment sur {city}, avec {value} mm attendus en deux heures. L'essentiel des précipitations du pays tombe entre juin et octobre et presque rien en dehors — une saison des pluies si concentrée qu'un seul orage peut livrer un cumul mensuel en un après-midi. {count} villes, reclassées chaque heure.",
-    "leadEmpty": "La Sierra Madre coupe la pluie du pays en deux : le versant du Golfe capte l'humidité d'est, celui du Pacifique attend la mousson et les systèmes tropicaux qui la suivent. Dès que le nowcast arrive, le classement trie Mexico, Veracruz, Villahermosa, Acapulco et d'autres par millimètres."
+    "leadEmpty": "La Sierra Madre coupe la pluie du pays en deux : le versant du Golfe capte l'humidité d'est, celui du Pacifique attend la mousson et les systèmes tropicaux qui la suivent. Dès que la prévision immédiate arrive, le classement trie Mexico, Veracruz, Villahermosa, Acapulco et d'autres par millimètres."
   },
   "heavy-rain-mozambique": {
     "title": "Pluies au Mozambique — prévision immédiate en direct",
@@ -1629,7 +1629,7 @@
     "metaTitle": "Fortes pluies en Norvège — les localités les plus arrosées en direct",
     "metaDesc": "Classement des pluies en direct pour la Norvège : où les deux prochaines heures apporteront le plus d'eau quand l'humidité atlantique remonte les versants ouest, actualisé chaque heure.",
     "leadCity": "L'endroit le plus arrosé de Norvège cette heure-ci est {city}, avec {value} mm attendus en deux heures. Le mécanisme ne change jamais sur cette côte : l'air atlantique humide bute sur le premier mur de montagne, n'a d'autre issue que de monter, et monter veut dire pluie. {count} localités, reclassées toutes les heures.",
-    "leadEmpty": "Bergen reçoit environ 2 250 mm par an et a connu 85 jours d'affilée sans un seul au sec : les versants ouest essorent chaque front atlantique qui les atteint. Dès l'arrivée du nowcast, le classement triera Bergen, Ålesund, Florø, Stavanger et les autres par millimètres."
+    "leadEmpty": "Bergen reçoit environ 2 250 mm par an et a connu 85 jours d'affilée sans un seul au sec : les versants ouest essorent chaque front atlantique qui les atteint. Dès l'arrivée de la prévision immédiate, le classement triera Bergen, Ålesund, Florø, Stavanger et les autres par millimètres."
   },
   "heavy-rain-pakistan": {
     "title": "Fortes pluies au Pakistan — classement en direct",
@@ -1637,7 +1637,7 @@
     "metaTitle": "Fortes pluies au Pakistan — les villes les plus arrosées en direct",
     "metaDesc": "Classement des pluies en direct pour le Pakistan : où les deux prochaines heures apportent le plus d'eau, de la plaine du Pendjab au delta du Sind sous la mousson d'été, actualisé toutes les heures.",
     "leadCity": "La pluie la plus forte du Pakistan tombe en ce moment sur {city}, avec {value} mm attendus en deux heures. La mousson atteint le pays en juillet et repart en septembre, et ce qui tombe pendant ces semaines décide de l'année — en 2022, elle a mis un tiers du pays sous l'eau. {count} villes, reclassées chaque heure.",
-    "leadEmpty": "Au Pakistan, la pluie se compte en semaines, pas en mois : la mousson arrive du sud-est, se brise sur les contreforts de l'Himalaya et laisse le Baloutchistan presque intact. Dès que le nowcast arrive, le classement trie Karachi, Lahore, Islamabad, Peshawar et d'autres par millimètres."
+    "leadEmpty": "Au Pakistan, la pluie se compte en semaines, pas en mois : la mousson arrive du sud-est, se brise sur les contreforts de l'Himalaya et laisse le Baloutchistan presque intact. Dès que la prévision immédiate arrive, le classement trie Karachi, Lahore, Islamabad, Peshawar et d'autres par millimètres."
   },
   "heavy-rain-panama": {
     "title": "Fortes pluies au Panama — suivi en direct",
@@ -1676,8 +1676,8 @@
     "label": "Suède",
     "metaTitle": "Fortes pluies en Suède — les localités les plus arrosées en direct",
     "metaDesc": "Classement des pluies en direct pour la Suède : où les deux prochaines heures apporteront le plus d'eau, de l'orage d'été bloqué à l'intérieur aux fronts atlantiques de la côte ouest, actualisé chaque heure.",
-    "leadCity": "Le nowcast pose la pluie la plus forte de Suède sur {city} : {value} mm en deux heures. La pire pluie suédoise n'est pas celle des fronts qui trempent la côte ouest une journée entière — c'est l'orage d'été qui cesse d'avancer au-dessus d'une seule localité, comme Gävle l'a vécu en août 2021 avec plus de 160 mm en une nuit. {count} localités, reclassées toutes les heures.",
-    "leadEmpty": "Un orage bloqué peut déverser un mois de pluie sur une localité suédoise pendant que la voisine reste au sec — d'où un classement localité par localité plutôt que par province. Les chiffres suivront dès l'arrivée du nowcast."
+    "leadCity": "La prévision immédiate pose la pluie la plus forte de Suède sur {city} : {value} mm en deux heures. La pire pluie suédoise n'est pas celle des fronts qui trempent la côte ouest une journée entière — c'est l'orage d'été qui cesse d'avancer au-dessus d'une seule localité, comme Gävle l'a vécu en août 2021 avec plus de 160 mm en une nuit. {count} localités, reclassées toutes les heures.",
+    "leadEmpty": "Un orage bloqué peut déverser un mois de pluie sur une localité suédoise pendant que la voisine reste au sec — d'où un classement localité par localité plutôt que par province. Les chiffres suivront dès l'arrivée de la prévision immédiate."
   },
   "heavy-rain-taiwan": {
     "title": "Pluies diluviennes à Taïwan — suivi en direct",
@@ -1853,7 +1853,7 @@
     "metaTitle": "Pollen au Japon — où les taux sont les plus élevés en direct",
     "metaDesc": "Classement pollinique en direct pour le Japon : où la charge de rhume des foins est la plus forte en ce moment, alors que les pollens de cèdre et de cyprès culminent, actualisé chaque heure.",
     "leadCity": "La charge pollinique la plus élevée du Japon se trouve en ce moment à {city}, avec {value} grains/m³. Alors que les pollens de sugi (cèdre) et de hinoki (cyprès) balaient le pays, ce classement en direct recense les {count} villes les plus touchées, actualisé chaque heure.",
-    "leadEmpty": "Où le pollen est-il le plus virulent au Japon en ce moment — dans le Kanto ou dans l'ouest ? Dès l'arrivée des relevés, ce classement en direct trie Tokyo, Osaka, Nagoya, Fukuoka et d'autres par taux de pollen."
+    "leadEmpty": "Où le pollen est-il le plus virulent au Japon en ce moment — dans le Kantō ou dans l'ouest ? Dès l'arrivée des relevés, ce classement en direct trie Tokyo, Osaka, Nagoya, Fukuoka et d'autres par taux de pollen."
   },
   "pollen-norway": {
     "title": "Pollens en Norvège — classement des taux en direct",
@@ -2120,7 +2120,7 @@
     "leadEmpty": "Ce classement attend les premières mesures de vent. Dès leur arrivée, Ostende, Bruges, Gand et Bruxelles prendront leur place selon la vitesse du vent, la côte exposée de la mer du Nord devançant d'ordinaire l'intérieur abrité."
   },
   "storm-brazil": {
-    "title": "Tempêtes au Brésil — Classement des Vents en Direct",
+    "title": "Tempêtes au Brésil — classement des vents en direct",
     "label": "Brésil",
     "metaTitle": "Tempêtes au Brésil — les villes les plus venteuses en direct",
     "metaDesc": "Classement des vents en direct pour le Brésil : quelles villes reçoivent le vent le plus fort quand les cyclones du Sud se forment au large, du Rio Grande do Sul au littoral de São Paulo, actualisé toutes les heures.",
@@ -2133,7 +2133,7 @@
     "metaTitle": "Typhons et tempêtes en Chine — les villes les plus venteuses en direct",
     "metaDesc": "Classement du vent en direct pour la Chine : quelles villes prennent le vent le plus fort quand les typhons touchent terre sur la côte sud-est, de Hainan au delta du Yangtsé, actualisé chaque heure.",
     "leadCity": "En Chine, le vent le plus fort souffle en ce moment à {city}, à {value} km/h. La côte sud-est reçoit sept ou huit typhons à l'atterrissage dans une année moyenne, et l'eau chaude qui les alimente court de Hainan jusqu'au delta du Yangtsé. {count} villes, triées par vitesse du vent.",
-    "leadEmpty": "Le Guangdong, le Fujian et le Zhejiang font face au Pacifique ouvert et encaissent l'essentiel de ce qu'une saison envoie ; Hainan est le plus avancé dedans. Les relevés les classeront par vitesse du vent dès leur arrivée."
+    "leadEmpty": "Le Guangdong, le Fujian et le Zhejiang font face au Pacifique ouvert et encaissent l'essentiel de ce qu'une saison envoie ; Hainan s'avance le plus au large. Les relevés les classeront par vitesse du vent dès leur arrivée."
   },
   "storm-cuba": {
     "title": "Tempêtes à Cuba — suivi du vent en direct",
@@ -2152,7 +2152,7 @@
     "leadEmpty": "Les vitesses de vent ne sont pas encore parvenues. Quand elles le seront, Prague, Pilsen, Ústí nad Labem, Liberec et Hradec Králové seront classées du vent le plus fort au plus faible, les villes de crête occupant en général le haut de la liste."
   },
   "storm-denmark": {
-    "title": "Tempête au Danemark — classement du vent en direct",
+    "title": "Tempêtes au Danemark — classement du vent en direct",
     "label": "Danemark",
     "metaTitle": "Tempête au Danemark — les localités les plus venteuses en direct",
     "metaDesc": "Classement du vent en direct pour le Danemark : où le vent souffle le plus fort quand les dépressions traversent la mer du Nord, des dunes du Jutland au Sund, actualisé chaque heure.",
@@ -2197,7 +2197,7 @@
     "metaTitle": "Tempêtes en Islande — les localités les plus venteuses en direct",
     "metaDesc": "Classement du vent en direct pour l'Islande : les localités les plus venteuses lorsque de profondes dépressions de l'Atlantique Nord frappent les côtes et les hautes terres, actualisé toutes les heures.",
     "leadCity": "L'endroit le plus venteux d'Islande en ce moment est {city}, à {value} km/h. Tandis que de profondes dépressions de l'Atlantique Nord frappent les côtes et les hautes terres, ce classement en direct répertorie les {count} localités les plus venteuses du pays, actualisé toutes les heures.",
-    "leadEmpty": "Quelle est l'intensité des tempêtes en Islande en ce moment — sur la côte sud exposée ou dans les hautes terres ? Dès l'arrivée des relevés, ce classement en direct trie Reykjavík, Akureyri, Vík, Höfn et bien d'autres par vitesse du vent."
+    "leadEmpty": "Quelle est l'intensité des tempêtes en Islande en ce moment — sur la côte sud exposée ou dans les hautes terres ? Dès l'arrivée des relevés, ce classement en direct trie Reykjavik, Akureyri, Vík, Höfn et bien d'autres par vitesse du vent."
   },
   "storm-ireland": {
     "title": "Tempêtes en Irlande — vent et pluie en direct",
@@ -2229,10 +2229,10 @@
     "metaTitle": "Tempêtes au Japon — les villes les plus ventées en direct",
     "metaDesc": "Classement du vent en direct pour le Japon : les villes les plus ventées alors que typhons et fronts saisonniers remontent l'archipel, actualisé chaque heure.",
     "leadCity": "L'endroit le plus venté du Japon est en ce moment {city}, avec {value} km/h. Alors que typhons et fronts saisonniers remontent l'archipel, ce classement en direct recense les {count} villes les plus ventées du pays, actualisé chaque heure.",
-    "leadEmpty": "Quelle est l'intensité des tempêtes au Japon en ce moment — à Okinawa et Kyushu ou sur la côte pacifique ? Dès l'arrivée des relevés, ce classement en direct trie Naha, Kagoshima, Tokyo, Osaka et d'autres par vitesse du vent."
+    "leadEmpty": "Quelle est l'intensité des tempêtes au Japon en ce moment — à Okinawa et Kyūshū ou sur la côte pacifique ? Dès l'arrivée des relevés, ce classement en direct trie Naha, Kagoshima, Tokyo, Osaka et d'autres par vitesse du vent."
   },
   "storm-mexico": {
-    "title": "Ouragans et Tempêtes au Mexique — Classement des Vents en Direct",
+    "title": "Ouragans et tempêtes au Mexique — classement des vents en direct",
     "label": "Mexique",
     "metaTitle": "Ouragans et tempêtes au Mexique — les villes les plus venteuses en direct",
     "metaDesc": "Classement des vents en direct pour le Mexique : quelles villes reçoivent le vent le plus fort, de la côte pacifique des ouragans au Yucatán et au Golfe, actualisé toutes les heures.",
@@ -2288,7 +2288,7 @@
     "leadEmpty": "Quelle est l'intensité des tempêtes en Espagne en ce moment — en Galice ou au détroit de Gibraltar ? Dès l'arrivée des relevés, ce classement en direct trie La Corogne, Bilbao, Tarifa, Barcelone et d'autres par vitesse du vent."
   },
   "storm-sweden": {
-    "title": "Tempête en Suède — classement du vent en direct",
+    "title": "Tempêtes en Suède — classement du vent en direct",
     "label": "Suède",
     "metaTitle": "Tempête en Suède — les localités les plus venteuses en direct",
     "metaDesc": "Classement du vent en direct pour la Suède : où le vent souffle le plus fort quand les dépressions atlantiques arrivent, de la côte de Scanie au golfe de Botnie, actualisé chaque heure.",
@@ -2468,7 +2468,7 @@
     "label": "Chili",
     "metaTitle": "Indice UV au Chili — le soleil le plus fort de l'Atacama vers le sud",
     "metaDesc": "Classement UV en direct pour le Chili : au nord le plus fort ultraviolet jamais mesuré au sol, à l'extrême sud le trou d'ozone — revérifié chaque heure.",
-    "leadCity": "Le Chili s'étend sur plus de 4000 km de latitude, et en ce moment c'est {city} qui se tient sous le soleil le plus fort de tous, avec un indice UV de {value}. L'Atacama détient l'ultraviolet le plus élevé jamais mesuré à la surface du globe : l'altitude, un ciel presque sans nuages et un air si sec qu'il ne reste presque rien pour absorber le rayonnement. Loin au sud, c'est le mécanisme inverse qui joue — au printemps, le trou d'ozone antarctique peut dériver au-dessus de Magallanes et faire monter les valeurs là où personne ne les attend. Les {count} plus fortes sont réordonnées chaque heure.",
+    "leadCity": "Le Chili s'étend sur plus de 4 000 km de latitude, et en ce moment c'est {city} qui se tient sous le soleil le plus fort de tous, avec un indice UV de {value}. L'Atacama détient l'ultraviolet le plus élevé jamais mesuré à la surface du globe : l'altitude, un ciel presque sans nuages et un air si sec qu'il ne reste presque rien pour absorber le rayonnement. Loin au sud, c'est le mécanisme inverse qui joue — au printemps, le trou d'ozone antarctique peut dériver au-dessus de Magallanes et faire monter les valeurs là où personne ne les attend. Les {count} plus fortes sont réordonnées chaque heure.",
     "leadEmpty": "De l'altiplano jusqu'au détroit de Magellan, le Chili traverse presque tous les régimes d'ultraviolet qui existent. Dès que les relevés commencent, Arica, Iquique, Antofagasta, La Serena, Santiago et Punta Arenas sont classés ici selon l'indice UV, le plus dur en tête."
   },
   "uv-index-ecuador": {
@@ -2491,8 +2491,8 @@
     "title": "UV dans les Andes péruviennes — indice en direct",
     "label": "Pérou",
     "metaTitle": "Indice UV au Pérou — le soleil de la sierra classé en direct",
-    "metaDesc": "Classement UV en direct pour le Pérou : combien le soleil travaille plus dur au-dessus de 3000 m que sur la côte noyée de brume, ville par ville, revérifié chaque heure.",
-    "leadCity": "{city} se trouve en ce moment sous l'ultraviolet le plus intense du Pérou, avec un indice UV de {value}. Le pays est assez proche de l'équateur pour que le soleil de midi soit presque à la verticale tous les mois de l'année, et la sierra retire par-dessus le marché un tiers de l'atmosphère : Cusco, Juliaca et Puno dépassent 3300 m, dans un air mince et sec, avec des névés qui renvoient le rayonnement vers le haut. Sur la côte, la garúa — cette couche de stratus qui garde Lima grise pendant des mois — est la seule chose qui en émousse vraiment la pointe. Les {count} valeurs les plus élevées sont reclassées chaque heure.",
+    "metaDesc": "Classement UV en direct pour le Pérou : combien le soleil travaille plus dur au-dessus de 3 000 m que sur la côte noyée de brume, ville par ville, revérifié chaque heure.",
+    "leadCity": "{city} se trouve en ce moment sous l'ultraviolet le plus intense du Pérou, avec un indice UV de {value}. Le pays est assez proche de l'équateur pour que le soleil de midi soit presque à la verticale tous les mois de l'année, et la sierra retire par-dessus le marché un tiers de l'atmosphère : Cusco, Juliaca et Puno dépassent 3 300 m, dans un air mince et sec, avec des névés qui renvoient le rayonnement vers le haut. Sur la côte, la garúa — cette couche de stratus qui garde Lima grise pendant des mois — est la seule chose qui en émousse vraiment la pointe. Les {count} valeurs les plus élevées sont reclassées chaque heure.",
     "leadEmpty": "Le Pérou abrite trois soleils différents : une côte sous les nuages, une sierra où l'air vient à manquer, et l'Amazonie à l'est. Dès l'arrivée des relevés, Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima et Iquitos seront classés ici selon l'indice UV, le plus fort en tête."
   },
   "uv-index-south-africa": {
@@ -2501,7 +2501,7 @@
     "metaTitle": "Indice UV en Afrique du Sud — où le soleil est le plus intense en direct",
     "metaDesc": "Classement UV en direct pour l'Afrique du Sud : où le soleil est le plus intense en ce moment, du Highveld au Cap-Nord, actualisé chaque heure.",
     "leadCity": "L'UV le plus fort d'Afrique du Sud se situe en ce moment à {city}, à UV {value}. Sous le soleil d'altitude du Highveld et du Cap-Nord, ce classement en direct recense les {count} lieux aux UV les plus élevés, actualisé chaque heure.",
-    "leadEmpty": "Où les UV sont-ils les plus forts en Afrique du Sud en ce moment — sur le Highveld ou dans le Cap-Nord ? Dès l'arrivée des relevés, ce classement en direct trie Johannesbourg, Pretoria, Bloemfontein, Upington et d'autres par indice UV."
+    "leadEmpty": "Où les UV sont-ils les plus forts en Afrique du Sud en ce moment — sur le Highveld ou dans le Cap-Nord ? Dès l'arrivée des relevés, ce classement en direct trie Johannesburg, Pretoria, Bloemfontein, Upington et d'autres par indice UV."
   },
   "wind-chill-canada": {
     "title": "Refroidissement éolien au Canada — classement en direct",
@@ -2572,7 +2572,7 @@
     "label": "Ukraine",
     "metaTitle": "Refroidissement éolien en Ukraine — où il fait le plus froid ressenti en direct",
     "metaDesc": "Classement en direct du refroidissement éolien pour l'Ukraine : où l'air mord le plus la peau nue en ce moment, de la steppe orientale à la côte de la mer Noire, actualisé toutes les heures.",
-    "leadCity": "L'air le plus mordant en Ukraine est en ce moment à {city} : ressenti {value} °C. Le grand froid arrive ici par le nord-est, et la steppe orientale n'a rien pour le briser — tandis que la côte de la mer Noire, à peine plus douce au thermomètre, peut se placer très haut dans cette liste parce que le vent y travaille moins. {count} villes, actualisé toutes les heures.",
+    "leadCity": "L'air le plus mordant en Ukraine est en ce moment à {city} : ressenti {value} °C. Le grand froid arrive ici par le nord-est, et la steppe orientale n'a rien pour le briser — tandis que la côte de la mer Noire, à peine plus douce au thermomètre, peut se placer bien plus bas dans cette liste parce que le vent y travaille moins. {count} villes, actualisé toutes les heures.",
     "leadEmpty": "La même nuit d'hiver est une autre nuit à Kharkiv qu'à Odessa : le froid arrive du nord-est au-dessus de la steppe ouverte, et la part qui atteint la peau dépend du vent, pas du relevé. Dès que les relevés arrivent, le classement trie Kyiv, Kharkiv, Odessa, Lviv et d'autres selon la température ressentie."
   }
 }

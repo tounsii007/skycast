@@ -32,7 +32,7 @@
     "leadEmpty": "Finché non arrivano i primi valori dell'indice, questa pagina non ha nulla da ordinare. Quando le centraline trasmetteranno, Ostrava, Karviná, Havířov, Frýdek-Místek e Třinec si disporranno in ordine, con l'aria peggiore in cima."
   },
   "air-quality-egypt": {
-    "title": "Qualità dell'aria in Egitto — Classifica AQI in diretta",
+    "title": "Qualità dell'aria in Egitto — classifica AQI in diretta",
     "label": "Egitto",
     "metaTitle": "Qualità dell'aria in Egitto — le città più inquinate in diretta",
     "metaDesc": "Classifica della qualità dell'aria in tempo reale per l'Egitto: le città con l'aria peggiore in questo momento secondo l'AQI statunitense, dallo smog della Grande Cairo al Delta del Nilo, aggiornata ogni ora.",
@@ -72,7 +72,7 @@
     "leadEmpty": "Dov'è peggiore oggi l'aria della Malaysia — sulla costa occidentale industriale o nelle città del Borneo settentrionale? Con i primi dati, questa tabella in diretta ordina Kuala Lumpur, Petaling Jaya, Malacca, Miri e altre città secondo l'AQI statunitense."
   },
   "air-quality-mexico": {
-    "title": "Qualità dell'aria in Messico — Classifica AQI in diretta",
+    "title": "Qualità dell'aria in Messico — classifica AQI in diretta",
     "label": "Messico",
     "metaTitle": "Qualità dell'aria in Messico — le città più inquinate in diretta",
     "metaDesc": "Classifica della qualità dell'aria in tempo reale per il Messico: le città con l'aria peggiore in questo momento secondo l'AQI statunitense, dalla Valle del Messico al Bajío industriale, aggiornata ogni ora.",
@@ -144,7 +144,7 @@
     "leadEmpty": "Dov'è peggiore l'aria della Thailandia in questo momento — a Bangkok o nel nord fumoso? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Bangkok, Chiang Mai, Nonthaburi, Chiang Rai e altre città secondo l'AQI statunitense."
   },
   "air-quality-turkey": {
-    "title": "Qualità dell'aria in Turchia — Classifica AQI in diretta",
+    "title": "Qualità dell'aria in Turchia — classifica AQI in diretta",
     "label": "Turchia",
     "metaTitle": "Qualità dell'aria in Turchia — le città più inquinate in diretta",
     "metaDesc": "Classifica della qualità dell'aria in tempo reale per la Turchia: le città con l'aria peggiore in questo momento secondo l'AQI statunitense, da Istanbul all'entroterra riscaldato a carbone, aggiornata ogni ora.",
@@ -160,7 +160,7 @@
     "leadEmpty": "Dov'è peggiore l'aria negli Stati Uniti in questo momento — lo smog della California o il fumo degli incendi nell'entroterra? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Los Angeles, Fresno, Phoenix, New York e altre città secondo l'AQI statunitense."
   },
   "cold-snap-argentina": {
-    "title": "Ondata di freddo in Argentina — classifica live",
+    "title": "Ondata di freddo in Argentina — classifica in diretta",
     "label": "Argentina",
     "metaTitle": "Ondata di freddo in Argentina — i luoghi più freddi in diretta",
     "metaDesc": "Classifica del freddo in tempo reale per l'Argentina: i luoghi più freddi in questo momento, dalla Terra del Fuoco e dalla steppa patagonica all'altiplano andino, aggiornata ogni ora.",
@@ -176,7 +176,7 @@
     "leadEmpty": "Quale città bielorussa registra in quest'ora il minimo nazionale? Quando arriveranno le prime osservazioni, questa tabella ordinerà Minsk, Vitebsk, Gomel, Mogilev e Brest, con il valore più basso in cima."
   },
   "cold-snap-bolivia": {
-    "title": "Freddo dell'altiplano in Bolivia — Temperature in diretta",
+    "title": "Freddo dell'altiplano in Bolivia — temperature in diretta",
     "label": "Bolivia",
     "metaTitle": "Ondata di freddo in Bolivia — dove la colonnina è più bassa",
     "metaDesc": "Classifica in diretta delle temperature per la Bolivia: le notti serene dell'altopiano e un surazo che risale dal Chaco decidono chi è più freddo, con nuovo elenco ogni ora.",
@@ -192,7 +192,7 @@
     "leadEmpty": "Dov'è più freddo il Canada in questo momento — nelle praterie o nell'estremo nord? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Winnipeg, Edmonton, Regina, Yellowknife e altre città per temperatura."
   },
   "cold-snap-china": {
-    "title": "Ondata di freddo in Cina — classifica in tempo reale",
+    "title": "Ondata di freddo in Cina — classifica in diretta",
     "label": "Cina",
     "metaTitle": "Ondata di freddo in Cina — le città più fredde in tempo reale",
     "metaDesc": "Classifica del freddo in tempo reale per la Cina: dove l'aria è più fredda quando l'aria siberiana spinge verso sud, dall'Heilongjiang allo Yangtze, aggiornata ogni ora.",
@@ -200,12 +200,12 @@
     "leadEmpty": "La linea del riscaldamento cinese segue i monti Qinling e il fiume Huai: a nord gli edifici hanno il riscaldamento centralizzato, a sud no, ed è per questo che la stessa ondata di freddo si vive in modo così diverso ai due lati. La classifica collocherà Harbin, Shenyang, Pechino, Shanghai e altre appena arrivano i rilevamenti."
   },
   "cold-snap-denmark": {
-    "title": "Ondata di freddo in Danimarca — classifica in tempo reale",
+    "title": "Ondata di freddo in Danimarca — classifica in diretta",
     "label": "Danimarca",
     "metaTitle": "Ondata di freddo in Danimarca — le località più fredde in tempo reale",
     "metaDesc": "Classifica del freddo in tempo reale per la Danimarca: dove l'aria è più fredda quando l'aria orientale attraversa il Baltico, dall'interno dello Jutland alle isole, aggiornata ogni ora.",
     "leadCity": "{city} è in questo momento la località più fredda della Danimarca, con {value} °C. Il freddo danese arriva da est ed è il mare a decidere chi lo sente: l'interno dello Jutland cede in fretta il proprio calore, mentre le isole trattengono ancora un po' quello dell'acqua. {count} località, ordinate per temperatura e aggiornate ogni ora.",
-    "leadEmpty": "Nessun punto della Danimarca dista più di una cinquantina di chilometri dall'acqua salata: un'ondata di freddo qui è soprattutto questione di quanto resiste il mare. La classifica collocherà Karup, Billund, Aalborg, Copenaghen e le altre appena arrivano i rilevamenti."
+    "leadEmpty": "Nessun punto della Danimarca dista più di 52 km dall'acqua salata: un'ondata di freddo qui è soprattutto questione di quanto resiste il mare. La classifica collocherà Karup, Billund, Aalborg, Copenaghen e le altre appena arrivano i rilevamenti."
   },
   "cold-snap-estonia": {
     "title": "Ondata di freddo in Estonia — classifica delle città in diretta",
@@ -224,7 +224,7 @@
     "leadEmpty": "Dov'è più freddo la Finlandia in questo momento — in Lapponia o nell'entroterra? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Sodankylä, Kuusamo, Rovaniemi, Helsinki e altre località per temperatura."
   },
   "cold-snap-iceland": {
-    "title": "Ondata di freddo in Islanda — classifica in tempo reale",
+    "title": "Ondata di freddo in Islanda — classifica in diretta",
     "label": "Islanda",
     "metaTitle": "Ondata di freddo in Islanda — i punti più freddi in tempo reale",
     "metaDesc": "Classifica del freddo in tempo reale per l'Islanda: dove l'aria è più fredda in questo momento, dall'interno disabitato alla costa che una corrente marina tiene mite, aggiornata ogni ora.",
@@ -232,7 +232,7 @@
     "leadEmpty": "La media di gennaio di Reykjavík è più mite di quella di Varsavia, città dodici gradi di latitudine più a sud: è opera dell'oceano. Lontano dalla costa il conto cambia del tutto, e la classifica mostrerà di quanto appena arrivano i rilevamenti."
   },
   "cold-snap-iran": {
-    "title": "Ondata di freddo in Iran — classifica live",
+    "title": "Ondata di freddo in Iran — classifica in diretta",
     "label": "Iran",
     "metaTitle": "Ondata di freddo in Iran — i luoghi più freddi in diretta",
     "metaDesc": "Classifica del freddo in tempo reale per l'Iran: i luoghi più freddi in questo momento, dagli altopiani di Ardabil e dallo Zagros all'altopiano nordorientale, aggiornata ogni ora.",
@@ -264,7 +264,7 @@
     "leadEmpty": "Entroterra lituano o riva del Baltico: dov'è più pungente il freddo in quest'ora? Appena arrivano i primi dati, questa classifica in diretta ordina Vilnius, Kaunas, Utena, Alytus e Klaipėda a partire dalla temperatura più bassa."
   },
   "cold-snap-mongolia": {
-    "title": "Gelo intenso in Mongolia — Classifica delle temperature",
+    "title": "Gelo intenso in Mongolia — classifica delle temperature",
     "label": "Mongolia",
     "metaTitle": "Ondata di freddo in Mongolia — le città più fredde",
     "metaDesc": "Classifica delle temperature in tempo reale per la Mongolia: quando si insedia l'anticiclone siberiano, le conche del Khangai e la depressione di Uvs sono le più fredde.",
@@ -272,7 +272,7 @@
     "leadEmpty": "Quanto è scesa la temperatura nelle conche settentrionali, e Ulaangom è più fredda della steppa orientale? Appena arrivano i dati, questa classifica in diretta ordina Ulaangom, Mörön, Choibalsan, Darkhan ed Erdenet, dalla più fredda in su."
   },
   "cold-snap-nepal": {
-    "title": "Ondata di freddo in Nepal — Temperature in diretta",
+    "title": "Ondata di freddo in Nepal — temperature in diretta",
     "label": "Nepal",
     "metaTitle": "Ondata di freddo in Nepal — le città più fredde ora",
     "metaDesc": "Dicembre e gennaio portano il freddo più pungente del Nepal, e la pianura può segnare quanto le città di collina: qui le città in ordine, con aggiornamento orario.",
@@ -288,7 +288,7 @@
     "leadEmpty": "Dov'è più freddo la Norvegia in questo momento — sull'altopiano del Finnmark o nelle valli interne? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Karasjok, Røros, Lillehammer, Oslo e altre località per temperatura."
   },
   "cold-snap-pakistan": {
-    "title": "Ondata di freddo in Pakistan — classifica live",
+    "title": "Ondata di freddo in Pakistan — classifica in diretta",
     "label": "Pakistan",
     "metaTitle": "Ondata di freddo in Pakistan — i luoghi più freddi in diretta",
     "metaDesc": "Classifica del freddo in tempo reale per il Pakistan: i luoghi più freddi in questo momento, dalle valli del Karakorum e dall'altopiano di Quetta alla nebbia invernale del Punjab, aggiornata ogni ora.",
@@ -304,7 +304,7 @@
     "leadEmpty": "Dov'è più freddo la Russia in questo momento — in Siberia o negli Urali? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Jakutsk, Noril'sk, Novosibirsk, Omsk e altre città per temperatura."
   },
   "cold-snap-south-korea": {
-    "title": "Ondata di freddo in Corea del Sud — Classifica delle temperature",
+    "title": "Ondata di freddo in Corea del Sud — classifica delle temperature",
     "label": "Corea del Sud",
     "metaTitle": "Ondata di freddo in Corea del Sud — le città più fredde",
     "metaDesc": "L'anticiclone siberiano scivola sull'entroterra settentrionale e sulla catena dei Taebaek: le città più fredde della Corea del Sud per temperatura, ricostruite ogni ora.",
@@ -336,7 +336,7 @@
     "leadEmpty": "Dov'è più freddo negli Stati Uniti in questo momento — nell'Alto Midwest o sulle Montagne Rocciose? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Minneapolis, Fargo, Bismarck, International Falls e altre città per temperatura."
   },
   "dry-spell-australia": {
-    "title": "Siccità in Australia — Classifica in diretta",
+    "title": "Siccità in Australia — classifica in diretta",
     "label": "Australia",
     "metaTitle": "Siccità in Australia — la più lunga senza pioggia in diretta",
     "metaDesc": "Classifica della siccità in tempo reale per l'Australia: dove non piove da più tempo, nell'entroterra e nel sud, aggiornata ogni ora.",
@@ -344,7 +344,7 @@
     "leadEmpty": "Dove non piove da più tempo in Australia, nell'entroterra o nel sud? Appena arrivano i dati, questa classifica in diretta ordina Alice Springs, Adelaide, Perth, Mildura e altre località per giorni senza pioggia."
   },
   "dry-spell-brazil": {
-    "title": "Siccità in Brasile — Classifica Live",
+    "title": "Siccità in Brasile — classifica in diretta",
     "label": "Brasile",
     "metaTitle": "Siccità in Brasile — la serie più lunga senza pioggia in diretta",
     "metaDesc": "Classifica della siccità in tempo reale per il Brasile: dove non piove da più tempo, dal sertão semiarido del Nordeste alle pianure del sud, aggiornata ogni ora.",
@@ -352,7 +352,7 @@
     "leadEmpty": "La siccità del Nordeste dal 2012 al 2018 durò sei anni e svuotò gli invasi di nove stati. Appena arrivano le misure, questa classifica mostra la serie in corso città per città, contando i giorni dall'ultimo millimetro."
   },
   "dry-spell-chile": {
-    "title": "Siccità in Cile — classifica in tempo reale",
+    "title": "Siccità in Cile — classifica in diretta",
     "label": "Cile",
     "metaTitle": "Siccità in Cile — il periodo più lungo senza pioggia",
     "metaDesc": "Classifica della siccità in tempo reale per il Cile: dove non piove da più tempo, dall'Atacama alla valle centrale fino al sud piovoso, aggiornata ogni ora.",
@@ -360,7 +360,7 @@
     "leadEmpty": "Il Cile centrale accumula un deficit di pioggia dal 2010, la siccità più lunga della sua serie strumentale, e gli invasi che alimentano Santiago non si sono più riempiti. Appena arrivano i dati, questa classifica segue il periodo in corso città per città, contando i giorni dall'ultimo millimetro."
   },
   "dry-spell-india": {
-    "title": "Siccità in India — classifica in tempo reale",
+    "title": "Siccità in India — classifica in diretta",
     "label": "India",
     "metaTitle": "Siccità in India — il periodo più lungo senza pioggia",
     "metaDesc": "Classifica della siccità in tempo reale per l'India: dove non piove da più tempo, dal Thar e dall'ombra pluviometrica del Deccan alla pianura del Gange, aggiornata ogni ora.",
@@ -368,7 +368,7 @@
     "leadEmpty": "Nell'estate del 2016 la città di Latur, nel Marathwada, si fece portare l'acqua potabile in treno, dopo che due monsoni deboli di fila avevano svuotato gli invasi del Deccan. Appena arrivano i dati, questa classifica segue il periodo in corso città per città, contando i giorni dall'ultimo millimetro."
   },
   "dry-spell-iran": {
-    "title": "Siccità in Iran — classifica live",
+    "title": "Siccità in Iran — classifica in diretta",
     "label": "Iran",
     "metaTitle": "Siccità in Iran — la serie più lunga senza pioggia in diretta",
     "metaDesc": "Classifica della siccità in tempo reale per l'Iran: dove non piove da più tempo, dai deserti centrali al bacino di Urmia, aggiornata ogni ora.",
@@ -376,7 +376,7 @@
     "leadEmpty": "Il lago di Urmia fu il più grande del Medio Oriente e in due decenni ha perso quasi tutta la sua superficie. Appena arrivano le misure, questa classifica mostra la serie in corso città per città, contando i giorni dall'ultimo millimetro."
   },
   "dry-spell-mexico": {
-    "title": "Siccità in Messico — Classifica Live",
+    "title": "Siccità in Messico — classifica in diretta",
     "label": "Messico",
     "metaTitle": "Siccità in Messico — la serie più lunga senza pioggia in diretta",
     "metaDesc": "Classifica della siccità in tempo reale per il Messico: dove non piove da più tempo, dal deserto di Chihuahua all'altopiano centrale, aggiornata ogni ora.",
@@ -384,7 +384,7 @@
     "leadEmpty": "Due terzi del Messico sono aridi o semiaridi, e gli invasi che riforniscono Monterrey e il Bajío si riempiono in una stagione delle piogge lunga pochi mesi. Appena arrivano le misure, questa classifica conta i giorni dall'ultimo millimetro, città per città."
   },
   "dry-spell-morocco": {
-    "title": "Siccità in Marocco — classifica in tempo reale",
+    "title": "Siccità in Marocco — classifica in diretta",
     "label": "Marocco",
     "metaTitle": "Siccità in Marocco — il periodo più lungo senza pioggia",
     "metaDesc": "Classifica della siccità in tempo reale per il Marocco: dove non piove da più tempo, dalle pianure atlantiche al sud presahariano passando per l'Atlante, aggiornata ogni ora.",
@@ -392,7 +392,7 @@
     "leadEmpty": "Una serie di inverni asciutti ha ridotto Al Massira, il secondo invaso del paese, a pochi punti percentuali della sua capacità, e con esso è caduto il raccolto di cereali. Appena arrivano i dati, questa classifica segue il periodo in corso città per città, contando i giorni dall'ultimo millimetro."
   },
   "dry-spell-pakistan": {
-    "title": "Siccità in Pakistan — classifica live",
+    "title": "Siccità in Pakistan — classifica in diretta",
     "label": "Pakistan",
     "metaTitle": "Siccità in Pakistan — la serie più lunga senza pioggia in diretta",
     "metaDesc": "Classifica della siccità in tempo reale per il Pakistan: dove non piove da più tempo, dal deserto del Thar all'altopiano del Belucistan, aggiornata ogni ora.",
@@ -400,7 +400,7 @@
     "leadEmpty": "Il Pakistan coltiva con l'acqua di fusione, non con la pioggia: l'Indo e i suoi affluenti portano il manto nevoso del Karakorum giù verso campi che altrimenti sarebbero deserto. Questa classifica conta i giorni dall'ultimo millimetro, città per città."
   },
   "dry-spell-south-africa": {
-    "title": "Siccità in Sudafrica — classifica in tempo reale",
+    "title": "Siccità in Sudafrica — classifica in diretta",
     "label": "Sudafrica",
     "metaTitle": "Siccità in Sudafrica — il periodo più lungo senza pioggia",
     "metaDesc": "Classifica della siccità in tempo reale per il Sudafrica: dove non piove da più tempo, dal Capo delle piogge invernali all'Highveld delle piogge estive, aggiornata ogni ora.",
@@ -408,7 +408,7 @@
     "leadEmpty": "Città del Capo passò l'estate del 2018 a contare i giorni verso il Day Zero, la data in cui i rubinetti comunali sarebbero stati chiusi e la città mandata ai punti di raccolta: ci mancarono circa tre mesi. Appena arrivano i dati, questa classifica segue il periodo in corso città per città, contando i giorni dall'ultimo millimetro."
   },
   "dry-spell-spain": {
-    "title": "Siccità in Spagna — Classifica in diretta",
+    "title": "Siccità in Spagna — classifica in diretta",
     "label": "Spagna",
     "metaTitle": "Siccità in Spagna — la più lunga senza pioggia in diretta",
     "metaDesc": "Classifica della siccità in tempo reale per la Spagna: dove non piove da più tempo, dal sud-est all'entroterra, aggiornata ogni ora.",
@@ -416,7 +416,7 @@
     "leadEmpty": "Dove non piove da più tempo in Spagna, nel sud-est o nell'entroterra? Appena arrivano i dati, questa classifica in diretta ordina Almeria, Murcia, Alicante, Madrid e altre città per giorni senza pioggia."
   },
   "dry-spell-usa": {
-    "title": "Siccità negli Stati Uniti — Classifica in diretta",
+    "title": "Siccità negli Stati Uniti — classifica in diretta",
     "label": "Stati Uniti",
     "metaTitle": "Siccità negli Stati Uniti — la più lunga senza pioggia in diretta",
     "metaDesc": "Classifica della siccità in tempo reale per gli Stati Uniti: dove non piove da più tempo, a partire dal Sud-Ovest, aggiornata ogni ora.",
@@ -424,7 +424,7 @@
     "leadEmpty": "Dove non piove da più tempo negli Stati Uniti, nel Sud-Ovest o in California? Appena arrivano i dati, questa classifica in diretta ordina Phoenix, Las Vegas, Los Angeles, El Paso e altre città per giorni senza pioggia."
   },
   "dust-storm-china": {
-    "title": "Tempeste di sabbia in Cina — classifica in tempo reale",
+    "title": "Tempeste di sabbia in Cina — classifica in diretta",
     "label": "Cina",
     "metaTitle": "Tempeste di sabbia in Cina — dove la polvere è più densa, in tempo reale",
     "metaDesc": "Classifica della polvere desertica in tempo reale per la Cina: dove l'aria porta più sabbia quando i venti di primavera sollevano il Gobi, dalla Mongolia Interna a Pechino, aggiornata ogni ora.",
@@ -432,7 +432,7 @@
     "leadEmpty": "Qui si ordina la sabbia in sé, non l'inquinamento in generale: il campo di polvere desertica di CAMS, così che una tempesta primaverile venuta dal Gobi compaia per quello che è invece di sciogliersi nell'AQI. Le cifre seguiranno appena esce la corsa del modello."
   },
   "dust-storm-iran": {
-    "title": "Tempeste di sabbia in Iran — classifica live",
+    "title": "Tempeste di sabbia in Iran — classifica in diretta",
     "label": "Iran",
     "metaTitle": "Tempeste di sabbia in Iran — dove l'aria è più densa in diretta",
     "metaDesc": "Classifica della polvere desertica in tempo reale per l'Iran: dove la polvere sospesa è più densa in questo momento, dal Khuzestan al bacino del Sistan, aggiornata ogni ora.",
@@ -440,7 +440,7 @@
     "leadEmpty": "Il Sistan vive sotto il bād-e sad-o-bist-ruz, il vento dei 120 giorni, che soffia per tutta l'estate e solleva il letto di un lago in gran parte prosciugato. Appena arrivano i dati CAMS, questa classifica ordina le città iraniane per concentrazione di polvere desertica."
   },
   "dust-storm-sudan": {
-    "title": "Polvere degli haboob in Sudan — Monitoraggio in diretta",
+    "title": "Polvere degli haboob in Sudan — monitoraggio in diretta",
     "label": "Sudan",
     "metaTitle": "Haboob in Sudan — le concentrazioni di polvere più alte",
     "metaDesc": "In Sudan la polvere è una faccenda estiva, non invernale: questa classifica in diretta mostra dove la polvere del deserto è più concentrata nella stagione degli haboob, aggiornata ogni ora.",
@@ -448,7 +448,7 @@
     "leadEmpty": "Non c'è nulla da ordinare finché non arrivano i primi valori di polvere. Quando arriveranno, Khartoum, Omdurman, Port Sudan, El Fasher e Nyala si metteranno in fila per la quantità di sabbia del deserto sospesa nell'aria sopra ciascuna di esse."
   },
   "feels-like-egypt": {
-    "title": "Caldo percepito in Egitto — Classifica in diretta",
+    "title": "Caldo percepito in Egitto — classifica in diretta",
     "label": "Egitto",
     "metaTitle": "Caldo percepito in Egitto — dove fa più caldo in diretta",
     "metaDesc": "Classifica del caldo percepito in tempo reale per l'Egitto: dove la temperatura percepita è più alta in questo momento, lungo la costa umida e nelle città del Nilo, aggiornata ogni ora.",
@@ -456,7 +456,7 @@
     "leadEmpty": "Dove fa più caldo in Egitto in questo momento, sulla costa umida o nelle città dell'interno? Appena arrivano i dati, questa classifica in diretta ordina Il Cairo, Alessandria d'Egitto, Luxor, Assuan e altre località per temperatura percepita."
   },
   "feels-like-greece": {
-    "title": "Caldo percepito in Grecia — Classifica in diretta",
+    "title": "Caldo percepito in Grecia — classifica in diretta",
     "label": "Grecia",
     "metaTitle": "Caldo percepito in Grecia — dove fa più caldo in diretta",
     "metaDesc": "Classifica del caldo percepito in tempo reale per la Grecia: dove la temperatura percepita è più alta in questo momento, dalle pianure interne alle isole, aggiornata ogni ora.",
@@ -464,7 +464,7 @@
     "leadEmpty": "Dove fa più caldo in Grecia in questo momento, nelle pianure interne o sulle isole? Appena arrivano i dati, questa classifica in diretta ordina Atene, Salonicco, Larissa, Iraklion e altre località per temperatura percepita."
   },
   "feels-like-israel": {
-    "title": "Caldo percepito in Israele — Classifica in diretta",
+    "title": "Caldo percepito in Israele — classifica in diretta",
     "label": "Israele",
     "metaTitle": "Caldo percepito in Israele — le città più afose",
     "metaDesc": "Classifica della temperatura percepita in Israele: come l'aria umida del Mediterraneo sulla pianura costiera renda il pomeriggio più caldo di quanto dica il termometro.",
@@ -472,7 +472,7 @@
     "leadEmpty": "È l'umidità a decidere come si sta davvero sulla costa. Appena arrivano i primi dati, questa pagina ordina Ashdod, Netanya, Ashkelon, Herzliya e Nahariya per temperatura percepita, dalla più alta, con l'ordine ridisegnato ogni ora."
   },
   "feels-like-italy": {
-    "title": "Caldo percepito in Italia — Classifica in diretta",
+    "title": "Caldo percepito in Italia — classifica in diretta",
     "label": "Italia",
     "metaTitle": "Caldo percepito in Italia — dove fa più caldo in diretta",
     "metaDesc": "Classifica del caldo percepito in tempo reale per l'Italia: dove la temperatura percepita è più alta in questo momento, dalla pianura padana al Sud, aggiornata ogni ora.",
@@ -480,7 +480,7 @@
     "leadEmpty": "Dove fa più caldo in Italia in questo momento, nella pianura padana o al Sud? Appena arrivano i dati, questa classifica in diretta ordina Roma, Napoli, Bologna, Palermo e altre località per temperatura percepita."
   },
   "feels-like-spain": {
-    "title": "Caldo percepito in Spagna — Classifica in diretta",
+    "title": "Caldo percepito in Spagna — classifica in diretta",
     "label": "Spagna",
     "metaTitle": "Caldo percepito in Spagna — dove fa più caldo in diretta",
     "metaDesc": "Classifica del caldo percepito in tempo reale per la Spagna: dove la temperatura percepita è più alta in questo momento, dall'Andalusia al Levante, aggiornata ogni ora.",
@@ -488,7 +488,7 @@
     "leadEmpty": "Dove fa più caldo in Spagna in questo momento, in Andalusia o nel Levante? Appena arrivano i dati, questa classifica in diretta ordina Siviglia, Cordova, Murcia, Valencia e altre località per temperatura percepita."
   },
   "feels-like-turkey": {
-    "title": "Caldo percepito in Turchia — Classifica in diretta",
+    "title": "Caldo percepito in Turchia — classifica in diretta",
     "label": "Turchia",
     "metaTitle": "Caldo percepito in Turchia — dove fa più caldo in diretta",
     "metaDesc": "Classifica del caldo percepito in tempo reale per la Turchia: dove la temperatura percepita è più alta in questo momento, dal sud-est alle coste dell'Egeo e del Mediterraneo, aggiornata ogni ora.",
@@ -496,7 +496,7 @@
     "leadEmpty": "Dove fa più caldo in Turchia in questo momento, nel sud-est o sull'Egeo? Appena arrivano i dati, questa classifica in diretta ordina Istanbul, Adana, Smirne, Şanlıurfa e altre località per temperatura percepita."
   },
   "feels-like-uae": {
-    "title": "Caldo percepito negli Emirati Arabi Uniti — Classifica in diretta",
+    "title": "Caldo percepito negli Emirati Arabi Uniti — classifica in diretta",
     "label": "Emirati Arabi Uniti",
     "metaTitle": "Caldo percepito negli Emirati Arabi Uniti — dove fa più caldo in diretta",
     "metaDesc": "Classifica del caldo percepito in tempo reale per gli Emirati Arabi Uniti: dove la temperatura percepita è più alta in questo momento, mentre l'umidità del Golfo amplifica la calura, aggiornata ogni ora.",
@@ -504,7 +504,7 @@
     "leadEmpty": "Dove fa più caldo negli Emirati Arabi Uniti in questo momento, sulla costa o nell'entroterra? Appena arrivano i dati, questa classifica in diretta ordina Dubai, Abu Dhabi, Sharjah, Al Ain e altre località per temperatura percepita."
   },
   "fire-brazil": {
-    "title": "Rischio Incendi in Brasile — Classifica Live",
+    "title": "Rischio incendi in Brasile — classifica in diretta",
     "label": "Brasile",
     "metaTitle": "Rischio incendi in Brasile — dove il rischio è più alto in diretta",
     "metaDesc": "Classifica del rischio incendi in tempo reale per il Brasile: dove caldo, siccità e vento si sommano nel rischio più alto in questo momento, dal Cerrado all'Amazzonia meridionale, aggiornata ogni ora.",
@@ -512,7 +512,7 @@
     "leadEmpty": "L'indice unisce temperatura, umidità, vento e giorni trascorsi dall'ultima pioggia in un solo numero, perché nessuno di questi fattori da solo apre una stagione di roghi. I valori del Cerrado, del Pantanal e del sud dell'Amazzonia seguiranno appena arrivano le misure."
   },
   "fire-weather-australia": {
-    "title": "Rischio incendi in Australia — Classifica in diretta",
+    "title": "Rischio incendi in Australia — classifica in diretta",
     "label": "Australia",
     "metaTitle": "Rischio incendi in Australia — il pericolo di bushfire più alto in diretta",
     "metaDesc": "Classifica del rischio incendi in tempo reale per l'Australia: dove le condizioni per i bushfire sono più pericolose in questo momento, dall'entroterra al sud-est, aggiornata ogni ora.",
@@ -520,7 +520,7 @@
     "leadEmpty": "Dove il rischio incendi è più alto in Australia in questo momento, nel sud-est o nell'entroterra? Appena arrivano i dati, questa classifica in diretta ordina Sydney, Adelaide, Canberra, Perth e altre località per indice di rischio incendi."
   },
   "fire-weather-chile": {
-    "title": "Rischio incendi in Cile — Classifica in diretta",
+    "title": "Rischio incendi in Cile — classifica in diretta",
     "label": "Cile",
     "metaTitle": "Rischio incendi in Cile — il pericolo più alto in diretta",
     "metaDesc": "Classifica in diretta del rischio incendi in Cile: dove il tempo favorisce di più i roghi in questo momento, dalla valle centrale al sud delle piantagioni, ogni ora.",
@@ -528,7 +528,7 @@
     "leadEmpty": "Dove è più alto il rischio incendi in Cile adesso — nella valle centrale o nella fascia delle piantagioni del Sud? Appena arrivano i dati, questa classifica in diretta ordina Santiago, Valparaíso, Concepción, Temuco e altre località per indice di rischio incendi."
   },
   "fire-weather-greece": {
-    "title": "Rischio incendi in Grecia — Classifica in diretta",
+    "title": "Rischio incendi in Grecia — classifica in diretta",
     "label": "Grecia",
     "metaTitle": "Rischio incendi in Grecia — il pericolo di incendi boschivi più alto in diretta",
     "metaDesc": "Classifica del rischio incendi in tempo reale per la Grecia: dove le condizioni per gli incendi boschivi sono più pericolose in questo momento, mentre il caldo e il meltemi inaridiscono il paesaggio, aggiornata ogni ora.",
@@ -536,7 +536,7 @@
     "leadEmpty": "Dove il rischio incendi è più alto in Grecia in questo momento, in Attica o sulle isole? Appena arrivano i dati, questa classifica in diretta ordina Atene, Patrasso, Iraklion, Volos e altre località per indice di rischio incendi."
   },
   "fire-weather-portugal": {
-    "title": "Rischio incendi in Portogallo — Classifica in diretta",
+    "title": "Rischio incendi in Portogallo — classifica in diretta",
     "label": "Portogallo",
     "metaTitle": "Rischio incendi in Portogallo — il pericolo di incendi boschivi più alto in diretta",
     "metaDesc": "Classifica del rischio incendi in tempo reale per il Portogallo: dove le condizioni per gli incendi boschivi sono più pericolose in questo momento, nell'entroterra e nel nord, aggiornata ogni ora.",
@@ -544,7 +544,7 @@
     "leadEmpty": "Dove il rischio incendi è più alto in Portogallo in questo momento, nell'entroterra o nel nord? Appena arrivano i dati, questa classifica in diretta ordina Lisbona, Porto, Coimbra, Vila Real e altre località per indice di rischio incendi."
   },
   "fire-weather-spain": {
-    "title": "Rischio incendi in Spagna — Classifica in diretta",
+    "title": "Rischio incendi in Spagna — classifica in diretta",
     "label": "Spagna",
     "metaTitle": "Rischio incendi in Spagna — il pericolo di incendi boschivi più alto in diretta",
     "metaDesc": "Classifica del rischio incendi in tempo reale per la Spagna: dove le condizioni per gli incendi boschivi sono più pericolose in questo momento, nell'entroterra e nel nord-ovest, aggiornata ogni ora.",
@@ -552,7 +552,7 @@
     "leadEmpty": "Dove il rischio incendi è più alto in Spagna in questo momento, nell'entroterra o nel nord-ovest? Appena arrivano i dati, questa classifica in diretta ordina Ourense, Cáceres, Cordova, Zamora e altre località per indice di rischio incendi."
   },
   "fire-weather-usa": {
-    "title": "Rischio incendi negli Stati Uniti — Classifica in diretta",
+    "title": "Rischio incendi negli Stati Uniti — classifica in diretta",
     "label": "Stati Uniti",
     "metaTitle": "Rischio incendi negli Stati Uniti — il pericolo di incendi boschivi più alto in diretta",
     "metaDesc": "Classifica del rischio incendi in tempo reale per gli Stati Uniti: dove le condizioni per gli incendi boschivi sono più pericolose in questo momento, dalla California all'Ovest interno, aggiornata ogni ora.",
@@ -560,7 +560,7 @@
     "leadEmpty": "Dove il rischio incendi è più alto negli Stati Uniti in questo momento, in California o nell'Ovest interno? Appena arrivano i dati, questa classifica in diretta ordina Los Angeles, Sacramento, Phoenix, Denver e altre località per indice di rischio incendi."
   },
   "fog-germany": {
-    "title": "Nebbia in Germania — Classifica della visibilità in diretta",
+    "title": "Nebbia in Germania — classifica della visibilità in diretta",
     "label": "Germania",
     "metaTitle": "Nebbia in Germania — la visibilità più bassa adesso",
     "metaDesc": "Dove la Germania è avvolta dalla nebbia in questo momento: classifica della visibilità in tempo reale dalla pianura del Reno superiore al bacino del Danubio, ogni ora.",
@@ -568,7 +568,7 @@
     "leadEmpty": "Dove la Germania perde per prima la vista — nella pianura renana o nel bacino del Danubio sotto Ulma? Quando arrivano i dati di visibilità, questa classifica ordina Monaco di Baviera, Colonia, Friburgo, Ratisbona e Brema dalla più nebbiosa."
   },
   "fog-india": {
-    "title": "Nebbia in India — Classifica della visibilità in diretta",
+    "title": "Nebbia in India — classifica della visibilità in diretta",
     "label": "India",
     "metaTitle": "Nebbia in India — la visibilità più bassa adesso",
     "metaDesc": "Dove l'India è avvolta dalla nebbia in questo momento: classifica della visibilità in tempo reale dalla pianura indogangetica alla valle del Brahmaputra, ogni ora.",
@@ -576,7 +576,7 @@
     "leadEmpty": "La nebbia più fitta oggi è sulla pianura del Punjab o è già arrivata in Bihar e in Assam? Quando arrivano i dati di visibilità, questa classifica ordina Delhi, Lucknow, Kanpur, Patna e Amritsar, dalla più nebbiosa."
   },
   "fog-italy": {
-    "title": "Nebbia in Italia — Classifica della visibilità in tempo reale",
+    "title": "Nebbia in Italia — classifica della visibilità in tempo reale",
     "label": "Italia",
     "metaTitle": "Nebbia in Italia — dov'è più fitta in Pianura Padana",
     "metaDesc": "Classifica della visibilità in tempo reale per l'Italia, dove la nebbia padana d'inverno è fitta al punto da chiudere le autostrade: città in ordine, aggiornate ogni ora.",
@@ -584,7 +584,7 @@
     "leadEmpty": "Fin dove arriva oggi la nebbia in Pianura Padana — fino a Torino o solo in Veneto? Quando arrivano i dati di visibilità, questa classifica dispone Milano, Bologna, Torino, Venezia e Parma in ordine, dalla più fitta."
   },
   "fog-namibia": {
-    "title": "Nebbia in Namibia — Classifica della visibilità in diretta",
+    "title": "Nebbia in Namibia — classifica della visibilità in diretta",
     "label": "Namibia",
     "metaTitle": "Nebbia in Namibia — la visibilità più bassa adesso",
     "metaDesc": "Dove la Namibia è avvolta dalla nebbia in questo momento: classifica della visibilità in tempo reale da Walvis Bay alla Costa degli Scheletri, ogni ora.",
@@ -592,7 +592,7 @@
     "leadEmpty": "Oggi la nebbia resta sulla costa, a Walvis Bay e Swakopmund, o è entrata nell'interno sopra le dune? Quando arrivano i dati di visibilità, questa classifica ordina Walvis Bay, Swakopmund, Lüderitz, Henties Bay e Windhoek, dalla più nebbiosa."
   },
   "fog-peru": {
-    "title": "Nebbia in Perù — Classifica della visibilità in diretta",
+    "title": "Nebbia in Perù — classifica della visibilità in diretta",
     "label": "Perù",
     "metaTitle": "Nebbia in Perù — la visibilità più bassa adesso",
     "metaDesc": "Dove il Perù è avvolto dalla nebbia in questo momento: classifica della visibilità in tempo reale da Lima al deserto del nord, ogni ora.",
@@ -600,7 +600,7 @@
     "leadEmpty": "Oggi la garúa sta su Lima o è risalita verso Trujillo e Chiclayo? Quando arrivano i dati di visibilità, questa classifica ordina Lima, Callao, Trujillo, Chimbote e Ica, dalla più nebbiosa."
   },
   "fog-uae": {
-    "title": "Nebbia negli Emirati Arabi Uniti — Classifica della visibilità in diretta",
+    "title": "Nebbia negli Emirati Arabi Uniti — classifica della visibilità in diretta",
     "label": "Emirati Arabi Uniti",
     "metaTitle": "Nebbia negli Emirati — la visibilità più bassa adesso",
     "metaDesc": "Dove gli Emirati sono avvolti dalla nebbia in questo momento: classifica della visibilità in tempo reale dalla costa del Golfo ad Al Ain e all'interno, ogni ora.",
@@ -608,7 +608,7 @@
     "leadEmpty": "Stamattina la nebbia arriverà alle città della costa o resterà sull'interno attorno ad Al Ain? Quando arrivano i dati di visibilità, questa classifica ordina Abu Dhabi, Dubai, Sharjah, Al Ain e Ras al-Khaima, dalla più nebbiosa."
   },
   "fog-uk": {
-    "title": "Nebbia nel Regno Unito — Classifica della visibilità",
+    "title": "Nebbia nel Regno Unito — classifica della visibilità",
     "label": "Regno Unito",
     "metaTitle": "Nebbia nel Regno Unito — dove la visibilità è minore",
     "metaDesc": "Classifica della visibilità in tempo reale per il Regno Unito: dove c'è nebbia adesso, dalla nebbia da irraggiamento delle valli alla nebbia marina haar del Mare del Nord.",
@@ -632,7 +632,7 @@
     "leadEmpty": "Una gelata francese si giudica dalla data, non dall'intensità. Gennaio sotto zero è ordinario; la stessa lettura ad aprile, dopo il germogliamento, è la differenza tra un'annata e una perdita secca. Appena arrivano i dati, la classifica ordina Parigi, Lione, Strasburgo, Clermont-Ferrand e altre per minima notturna."
   },
   "frost-germany": {
-    "title": "Gelo in Germania — Classifica in diretta",
+    "title": "Gelo in Germania — classifica in diretta",
     "label": "Germania",
     "metaTitle": "Gelo in Germania — le notti più fredde in diretta",
     "metaDesc": "Classifica del gelo in tempo reale per la Germania: dove la minima notturna è più bassa in questo momento, dall'avampaese alpino alle pianure orientali, aggiornata ogni ora.",
@@ -640,7 +640,7 @@
     "leadEmpty": "Dove la gelata è più intensa in Germania questa notte, nell'avampaese alpino o nelle pianure orientali? Appena arrivano i dati, questa classifica in diretta ordina Monaco di Baviera, Oberstdorf, Dresda, Cottbus e altre località per minima notturna."
   },
   "frost-ireland": {
-    "title": "Gelo in Irlanda — Classifica in diretta",
+    "title": "Gelo in Irlanda — classifica in diretta",
     "label": "Irlanda",
     "metaTitle": "Gelo in Irlanda — le notti più fredde in diretta",
     "metaDesc": "Classifica del gelo in tempo reale per l'Irlanda: dove la minima notturna è più bassa in questo momento, dalle Midlands alle valli riparate, aggiornata ogni ora.",
@@ -648,7 +648,7 @@
     "leadEmpty": "Dove la gelata è più intensa in Irlanda questa notte, nelle Midlands o a ovest? Appena arrivano i dati, questa classifica in diretta ordina Athlone, Mullingar, Birr, Kilkenny e altre località per minima notturna."
   },
   "frost-norway": {
-    "title": "Gelo in Norvegia — classifica in tempo reale",
+    "title": "Gelo in Norvegia — classifica in diretta",
     "label": "Norvegia",
     "metaTitle": "Gelo in Norvegia — le notti più fredde in tempo reale",
     "metaDesc": "Classifica del gelo in tempo reale per la Norvegia: dove la minima notturna scende più in basso, dalle valli interne dove l'aria fredda ristagna agli altopiani del nord, aggiornata ogni ora.",
@@ -661,7 +661,7 @@
     "metaTitle": "Gelate in Spagna — le notti più fredde in diretta",
     "metaDesc": "Classifica delle gelate in diretta per la Spagna: dove la minima di stanotte scende di più, dalla Meseta alla costa, aggiornata ogni ora.",
     "leadCity": "La notte più fredda in Spagna in questo momento è a {city}, con una minima di {value} °C. Il freddo spagnolo è questione di quota, non di latitudine: la Meseta che riempie il centro del paese sta a sei o settecento metri e in una notte d'inverno serena e senza vento irraggia il proprio calore dritto nello spazio, mentre la costa, sullo stesso parallelo, scende appena. {count} città, aggiornato ogni ora.",
-    "leadEmpty": "La Spagna peninsulare è un altopiano con un bordo di costa attorno, e i due hanno inverni diversi: Teruel e Molina de Aragón registrano le minime più basse della penisola mentre Málaga sta dieci gradi più in alto la stessa notte. Appena arrivano i dati, la classifica ordina Madrid, Burgos, Saragozza, Valladolid e altre per minima notturna."
+    "leadEmpty": "La Spagna peninsulare è un altopiano con un bordo di costa attorno, e i due hanno inverni diversi: Teruel e Molina de Aragón registrano le minime più basse della penisola mentre Malaga sta dieci gradi più in alto la stessa notte. Appena arrivano i dati, la classifica ordina Madrid, Burgos, Saragozza, Valladolid e altre per minima notturna."
   },
   "frost-turkey": {
     "title": "Gelate in Turchia — classifica in diretta",
@@ -672,7 +672,7 @@
     "leadEmpty": "La Turchia tiene una costa mediterranea e un altopiano subartico dentro lo stesso confine, e d'inverno i due sono a stento lo stesso paese. Appena arrivano i dati, la classifica ordina Istanbul, Ankara, Erzurum, Konya e altre per minima notturna."
   },
   "frost-uk": {
-    "title": "Gelo nel Regno Unito — Classifica in diretta",
+    "title": "Gelo nel Regno Unito — classifica in diretta",
     "label": "Regno Unito",
     "metaTitle": "Gelo nel Regno Unito — le notti più fredde in diretta",
     "metaDesc": "Classifica del gelo in tempo reale per il Regno Unito: dove la minima notturna è più bassa in questo momento, dalle valli scozzesi verso sud, aggiornata ogni ora.",
@@ -680,7 +680,7 @@
     "leadEmpty": "Dove la gelata è più intensa nel Regno Unito questa notte, nelle valli scozzesi o nell'Inghilterra interna? Appena arrivano i dati, questa classifica in diretta ordina Aviemore, Braemar, Shawbury, Benson e altre località per minima notturna."
   },
   "harmattan-dust-ghana": {
-    "title": "Harmattan in Ghana — Classifica della polvere in diretta",
+    "title": "Harmattan in Ghana — classifica della polvere in diretta",
     "label": "Ghana",
     "metaTitle": "Harmattan in Ghana — dove la polvere è più densa",
     "metaDesc": "Classifica della polvere dell'harmattan per il Ghana, quando la foschia di dicembre arriva dalle praterie del nord fino alla costa, con un nuovo ordinamento ogni ora.",
@@ -688,7 +688,7 @@
     "leadEmpty": "Oggi la foschia dell'harmattan è arrivata fino alla costa? Non appena il modello della polvere fornisce i dati, questa classifica in diretta ordina Tamale, Kumasi, Accra e Cape Coast per concentrazione di polvere del deserto."
   },
   "harmattan-dust-nigeria": {
-    "title": "Polvere dell'harmattan in Nigeria — Monitoraggio in diretta",
+    "title": "Polvere dell'harmattan in Nigeria — monitoraggio in diretta",
     "label": "Nigeria",
     "metaTitle": "Harmattan in Nigeria — dove la foschia è più densa",
     "metaDesc": "Classifica della polvere del deserto nel nord della Nigeria durante la stagione dell'harmattan: dove la foschia sahariana è più densa da dicembre a febbraio, aggiornata ogni ora.",
@@ -696,7 +696,7 @@
     "leadEmpty": "L'harmattan può tenere il nord della Nigeria sotto un cielo grigio per giorni di seguito. Quando arrivano i dati del modello, questa pagina ordina Kano, Maiduguri, Jos e Zaria per quantità di sabbia sahariana sospesa nell'aria."
   },
   "harmattan-dust-senegal": {
-    "title": "Harmattan sul Senegal — Classifica della polvere in diretta",
+    "title": "Harmattan sul Senegal — classifica della polvere in diretta",
     "label": "Senegal",
     "metaTitle": "Foschia dell'harmattan in Senegal — dove è più densa",
     "metaDesc": "Livelli di polvere del deserto in Senegal città per città: quanto è densa in questo momento la foschia invernale dell'harmattan e quali località si trovano sotto di essa, aggiornati ogni ora.",
@@ -704,7 +704,7 @@
     "leadEmpty": "Non è ancora arrivato nessun dato sulla polvere. Quando arriveranno, questa pagina ordinerà Dakar, Thiès, Saint-Louis, Diourbel e Touba in base alla quantità di sabbia sahariana che l'harmattan tiene sospesa nell'aria sopra di esse."
   },
   "heatwave-afghanistan": {
-    "title": "Caldo in Afghanistan — Classifica delle temperature",
+    "title": "Caldo in Afghanistan — classifica delle temperature",
     "label": "Afghanistan",
     "metaTitle": "Caldo in Afghanistan — classifica oraria delle città",
     "metaDesc": "Temperature città per città in tempo reale per l'Afghanistan: quanto il Sud di pianura sta davanti alle città d'altura nel corso del pomeriggio, con aggiornamenti orari.",
@@ -720,7 +720,7 @@
     "leadEmpty": "Quale angolo dell'Albania cuoce di più, la pianura della Myzeqe o la conca di Elbasan lungo lo Shkumbin? Quando arriveranno i primi valori, questa classifica ordinerà Tirana, Durazzo, Fier, Elbasan e Scutari per temperatura."
   },
   "heatwave-algeria": {
-    "title": "Ondata di caldo in Algeria — Temperature in diretta",
+    "title": "Ondata di caldo in Algeria — temperature in diretta",
     "label": "Algeria",
     "metaTitle": "Ondata di caldo in Algeria — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per l'Algeria: le città più roventi dalla costa mediterranea, attraverso gli altipiani, fino al Sud sahariano, ordinate per temperatura e aggiornate ogni ora.",
@@ -728,7 +728,7 @@
     "leadEmpty": "Dove fa più caldo adesso in Algeria, sulla costa o nel Sud sahariano? Appena arrivano i dati, questa classifica in diretta ordina Algeri, Orano, Costantina, Ouargla e altre città per temperatura."
   },
   "heatwave-angola": {
-    "title": "Ondata di caldo in Angola — Temperature in diretta",
+    "title": "Ondata di caldo in Angola — temperature in diretta",
     "label": "Angola",
     "metaTitle": "Caldo in Angola — costa nebbiosa, entroterra rovente",
     "metaDesc": "Le maggiori città dell'Angola ordinate per temperatura attuale, per capire se il caldo della giornata sta a nord, a est nelle Lunda o giù verso il Cunene.",
@@ -736,7 +736,7 @@
     "leadEmpty": "L'Angola è più calda lungo il basso Cuanza o a est verso il Moxico? Luanda, Huambo, Malanje, Saurimo e Menongue troveranno il loro posto qui non appena arriveranno i primi valori."
   },
   "heatwave-argentina": {
-    "title": "Ondata di calore in Argentina — temperature in tempo reale",
+    "title": "Ondata di caldo in Argentina — temperature in tempo reale",
     "label": "Argentina",
     "metaTitle": "Ondata di calore in Argentina — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per l'Argentina: le città più calde, dal Chaco settentrionale alla Pampa, ordinate per temperatura e aggiornate ogni ora.",
@@ -744,7 +744,7 @@
     "leadEmpty": "Dov'è più caldo l'Argentina in questo momento — nel Chaco settentrionale o nella Pampa? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Buenos Aires, Córdoba, Rosario, Santiago del Estero e altre città per temperatura."
   },
   "heatwave-australia": {
-    "title": "Ondata di calore in Australia — temperature in tempo reale",
+    "title": "Ondata di caldo in Australia — temperature in tempo reale",
     "label": "Australia",
     "metaTitle": "Ondata di calore in Australia — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per l'Australia: le città e le cittadine più calde, dall'entroterra dell'Outback alle capitali costiere, ordinate per temperatura e aggiornate ogni ora.",
@@ -752,7 +752,7 @@
     "leadEmpty": "Dov'è più caldo l'Australia in questo momento — nell'Outback o sulla costa? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Sydney, Melbourne, Perth, Adelaide e altre città per temperatura."
   },
   "heatwave-bahrain": {
-    "title": "Ondata di caldo in Bahrein — Temperature in diretta",
+    "title": "Ondata di caldo in Bahrein — temperature in diretta",
     "label": "Bahrein",
     "metaTitle": "Ondata di caldo in Bahrein — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per il Bahrein: le località più roventi dell'isola del Golfo, da Manama al sud, ordinate per temperatura e aggiornate ogni ora.",
@@ -760,7 +760,7 @@
     "leadEmpty": "Quanto è intenso il caldo in Bahrein proprio ora? Appena arrivano i dati, questa classifica in diretta ordina Manama, Riffa, Muharraq e altre località per temperatura."
   },
   "heatwave-bangladesh": {
-    "title": "Ondata di caldo in Bangladesh — Temperature in diretta",
+    "title": "Ondata di caldo in Bangladesh — temperature in diretta",
     "label": "Bangladesh",
     "metaTitle": "Ondata di caldo in Bangladesh — dove il caldo è massimo",
     "metaDesc": "Classifica delle temperature per il Bangladesh: quali distretti subiscono il peggio del caldo pre-monsonico prima che arrivino le piogge, aggiornata ogni ora.",
@@ -784,7 +784,7 @@
     "leadEmpty": "Mostar e Čapljina, in fondo alla valle della Neretva, sono le solite favorite, con Trebinje, Bijeljina e Banja Luka poco dietro. Quando arriveranno i dati, questa classifica in diretta ordinerà le località del Paese per temperatura."
   },
   "heatwave-botswana": {
-    "title": "Ondata di calore in Botswana — temperature in tempo reale",
+    "title": "Ondata di caldo in Botswana — temperature in tempo reale",
     "label": "Botswana",
     "metaTitle": "Ondata di calore in Botswana — le cittadine più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per il Botswana: le cittadine più calde, nel Kalahari e lungo i margini dell'Okavango, ordinate per temperatura e aggiornate ogni ora.",
@@ -792,7 +792,7 @@
     "leadEmpty": "Dov'è più caldo il Botswana in questo momento — nel Kalahari o al nord? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Gaborone, Francistown, Maun e altre località per temperatura."
   },
   "heatwave-brazil": {
-    "title": "Ondata di calore in Brasile — temperature in tempo reale",
+    "title": "Ondata di caldo in Brasile — temperature in tempo reale",
     "label": "Brasile",
     "metaTitle": "Ondata di calore in Brasile — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per il Brasile: le città più calde, dal sertão nordorientale al Centro-Ovest, ordinate per temperatura e aggiornate ogni ora.",
@@ -808,7 +808,7 @@
     "leadEmpty": "Il caldo bulgaro si distribuisce di rado in modo uniforme: le pianure cuociono mentre i centri di montagna restano indietro. Quando arriveranno le prime misurazioni, questa classifica ordinerà Plovdiv, Stara Zagora, Ruse, Haskovo e Sofia per temperatura."
   },
   "heatwave-cambodia": {
-    "title": "Caldo estremo in Cambogia — Classifica in diretta",
+    "title": "Caldo estremo in Cambogia — classifica in diretta",
     "label": "Cambogia",
     "metaTitle": "Caldo estremo in Cambogia — classifica delle temperature",
     "metaDesc": "Classifica del caldo in tempo reale per la capitale e i capoluoghi di provincia cambogiani: quale di essi sta soffrendo di più adesso, con l'ordine rifatto ogni ora.",
@@ -816,7 +816,7 @@
     "leadEmpty": "Il caldo pesa di più attorno al grande lago o sulla pianura settentrionale? Appena arrivano le prime misure, questa classifica dispone Phnom Penh, Battambang, Siem Reap, Kampong Cham e Kratié in ordine di temperatura del momento."
   },
   "heatwave-canada": {
-    "title": "Ondata di calore in Canada — temperature in tempo reale",
+    "title": "Ondata di caldo in Canada — temperature in tempo reale",
     "label": "Canada",
     "metaTitle": "Ondata di calore in Canada — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per il Canada: le città più calde, dalle praterie meridionali all'Ontario fino all'entroterra della Columbia Britannica, ordinate per temperatura e aggiornate ogni ora.",
@@ -824,7 +824,7 @@
     "leadEmpty": "Dov'è più caldo il Canada in questo momento — nelle praterie o nell'entroterra della Columbia Britannica? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Toronto, Montréal, Winnipeg, Kelowna e altre città per temperatura."
   },
   "heatwave-china": {
-    "title": "Ondata di calore in Cina — temperature in tempo reale",
+    "title": "Ondata di caldo in Cina — temperature in tempo reale",
     "label": "Cina",
     "metaTitle": "Ondata di calore in Cina — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per la Cina: le città più calde, dalle «città fornace» del bacino dello Yangtze alla depressione di Turfan, ordinate per temperatura e aggiornate ogni ora.",
@@ -832,7 +832,7 @@
     "leadEmpty": "Dov'è più caldo la Cina in questo momento — nel bacino dello Yangtze o nel deserto del Xinjiang? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Chongqing, Wuhan, Xi'an, Turfan e altre città per temperatura."
   },
   "heatwave-colombia": {
-    "title": "Ondata di caldo in Colombia — Temperature in diretta",
+    "title": "Ondata di caldo in Colombia — temperature in diretta",
     "label": "Colombia",
     "metaTitle": "Caldo in Colombia — classifica in diretta delle città",
     "metaDesc": "Classifica in diretta delle temperature nelle maggiori città della Colombia, ordinate dalla più calda, così l'estremo reale della giornata è chiaro a colpo d'occhio, ora per ora.",
@@ -840,7 +840,7 @@
     "leadEmpty": "Prima che arrivino i primi dati non c'è nulla in classifica. L'aria più calda della Colombia si raccoglie nelle terre basse del Cesar e del Sinú più che sugli altipiani, quindi vale la pena osservare Barranquilla, Santa Marta, Valledupar, Montería e Neiva."
   },
   "heatwave-croatia": {
-    "title": "Ondata di caldo in Croazia — Temperature in diretta",
+    "title": "Ondata di caldo in Croazia — temperature in diretta",
     "label": "Croazia",
     "metaTitle": "Ondata di caldo in Croazia — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per la Croazia: le città più roventi dalla pianura pannonica della Slavonia alla costa dalmata, ordinate per temperatura e aggiornate ogni ora.",
@@ -848,7 +848,7 @@
     "leadEmpty": "Dove fa più caldo adesso in Croazia, nell'entroterra della Slavonia o sulla costa dalmata? Appena arrivano i dati, questa classifica in diretta ordina Zagabria, Spalato, Osijek e altre città per temperatura."
   },
   "heatwave-cuba": {
-    "title": "Ondata di caldo a Cuba — Temperature delle città",
+    "title": "Ondata di caldo a Cuba — temperature delle città",
     "label": "Cuba",
     "metaTitle": "Caldo a Cuba — le città più roventi in questo momento",
     "metaDesc": "Classifica in diretta del caldo per Cuba: le pianure di Camagüey e l'arido bacino di Guantánamo tengono di solito i valori più alti della giornata, rifatta ogni ora.",
@@ -872,7 +872,7 @@
     "leadEmpty": "L'estate ceca prende il suo calore da sud-est, dove il territorio si apre verso il bacino pannonico e cominciano i vigneti. La classifica si riempie man mano che vengono registrate le prime temperature: Brno, Znojmo, Břeclav, Hodonín e Uherské Hradiště, dalla più calda."
   },
   "heatwave-denmark": {
-    "title": "Ondata di calore in Danimarca — temperature in tempo reale",
+    "title": "Ondata di caldo in Danimarca — temperature in tempo reale",
     "label": "Danimarca",
     "metaTitle": "Ondata di calore in Danimarca — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per la Danimarca: le città più calde, dalla penisola dello Jutland alla Selandia, ordinate per temperatura e aggiornate ogni ora.",
@@ -880,7 +880,7 @@
     "leadEmpty": "Dov'è più caldo la Danimarca in questo momento — nello Jutland o in Selandia? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Copenaghen, Aarhus, Odense, Aalborg e altre città per temperatura."
   },
   "heatwave-dominican-republic": {
-    "title": "Caldo nella Repubblica Dominicana — Classifica in diretta",
+    "title": "Caldo nella Repubblica Dominicana — classifica in diretta",
     "label": "Repubblica Dominicana",
     "metaTitle": "Caldo nella Repubblica Dominicana — le città più roventi",
     "metaDesc": "Dove si concentra in questo momento il caldo della Repubblica Dominicana: le valli interne riparate battono di solito la costa ventilata, e l'ordine è ricalcolato ogni ora.",
@@ -888,7 +888,7 @@
     "leadEmpty": "Caldo dell'interno e brezza costiera vanno di rado d'accordo nella Repubblica Dominicana. Appena arrivano i primi dati, la tabella qui sotto si riempie con Santiago, San Francisco de Macorís, San Juan de la Maguana e Barahona, dalla più calda."
   },
   "heatwave-egypt": {
-    "title": "Ondata di caldo in Egitto — Temperature in diretta",
+    "title": "Ondata di caldo in Egitto — temperature in diretta",
     "label": "Egitto",
     "metaTitle": "Ondata di caldo in Egitto — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per l'Egitto: le città più roventi lungo il Nilo e nel deserto, dal Cairo ad Assuan, ordinate per temperatura e aggiornate ogni ora.",
@@ -896,7 +896,7 @@
     "leadEmpty": "Dove fa più caldo adesso in Egitto, nel Delta del Nilo o nel deserto meridionale? Appena arrivano i dati, questa classifica in diretta ordina Il Cairo, Giza, Luxor, Assuan e altre città per temperatura."
   },
   "heatwave-ethiopia": {
-    "title": "Ondata di caldo in Etiopia — Temperature in diretta",
+    "title": "Ondata di caldo in Etiopia — temperature in diretta",
     "label": "Etiopia",
     "metaTitle": "Caldo in Etiopia — le città più roventi delle terre basse",
     "metaDesc": "In Etiopia il caldo è una faccenda di terre basse, e questa classifica lo segue giù dalla scarpata dell'altopiano fino alle piane dell'Afar e dell'Ogaden, città per città e ora per ora.",
@@ -904,7 +904,7 @@
     "leadEmpty": "L'aria più calda dell'Etiopia raramente si posa sull'altopiano: ristagna nei bassopiani dell'Afar e della regione Somali. Appena arrivano i dati, questa classifica ordina Dire Dawa, Gode, Jijiga, Semera e Arba Minch per temperatura."
   },
   "heatwave-france": {
-    "title": "Ondata di caldo in Francia — Temperature in diretta",
+    "title": "Ondata di caldo in Francia — temperature in diretta",
     "label": "Francia",
     "metaTitle": "Ondata di caldo in Francia — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per la Francia: le città più roventi dalla valle del Rodano al Mezzogiorno mediterraneo e al Sud-Ovest, ordinate per temperatura e aggiornate ogni ora.",
@@ -912,7 +912,7 @@
     "leadEmpty": "Dove fa più caldo adesso in Francia, nella valle del Rodano o nel Mezzogiorno mediterraneo? Appena arrivano i dati, questa classifica in diretta ordina Parigi, Marsiglia, Lione, Tolosa e altre città per temperatura."
   },
   "heatwave-ghana": {
-    "title": "Ondata di caldo in Ghana — Le temperature più alte in diretta",
+    "title": "Ondata di caldo in Ghana — le temperature più alte in diretta",
     "label": "Ghana",
     "metaTitle": "Caldo in Ghana — temperature in diretta città per città",
     "metaDesc": "Tabella in diretta delle temperature per il Ghana, dove il caldo più forte si insedia di solito nella savana sopra il Volta Bianco, con l'ordine ricostruito ogni ora.",
@@ -920,7 +920,7 @@
     "leadEmpty": "La savana del nord o l'entroterra dietro la fascia forestale: dov'è più forte il caldo in Ghana? Non appena arrivano i dati, questa tabella in diretta ordina Bolgatanga, Wa, Sunyani e Techiman per temperatura attuale."
   },
   "heatwave-greece": {
-    "title": "Ondata di caldo in Grecia — Temperature in diretta",
+    "title": "Ondata di caldo in Grecia — temperature in diretta",
     "label": "Grecia",
     "metaTitle": "Ondata di caldo in Grecia — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per la Grecia: le città più roventi dalla piana della Tessaglia alle isole dell'Egeo e a Creta, ordinate per temperatura e aggiornate ogni ora.",
@@ -928,7 +928,7 @@
     "leadEmpty": "Dove fa più caldo adesso in Grecia, nelle pianure interne o nelle isole dell'Egeo? Appena arrivano i dati, questa classifica in diretta ordina Atene, Salonicco, Larissa e altre città per temperatura."
   },
   "heatwave-hong-kong": {
-    "title": "Ondata di caldo a Hong Kong — Classifica del caldo in diretta",
+    "title": "Ondata di caldo a Hong Kong — classifica del caldo in diretta",
     "label": "Hong Kong",
     "metaTitle": "Ondata di caldo a Hong Kong — i distretti più caldi",
     "metaDesc": "Classifica delle temperature in tempo reale per Hong Kong: quale fra Kowloon, i Nuovi Territori e i distretti periferici è il più caldo, con un nuovo ordine ogni ora.",
@@ -944,7 +944,7 @@
     "leadEmpty": "Szeged, Kecskemét, Szolnok, Debrecen: le grandi città della pianura si contendono tutte i pomeriggi più caldi dell'Ungheria. Questa classifica scioglierà la questione in base alla temperatura dell'aria appena arriveranno i primi valori."
   },
   "heatwave-india": {
-    "title": "Ondata di calore in India — temperature in tempo reale",
+    "title": "Ondata di caldo in India — temperature in tempo reale",
     "label": "India",
     "metaTitle": "Ondata di calore in India — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per l'India: le città più calde, dall'arido nord-ovest del Rajasthan alla pianura indo-gangetica, ordinate per temperatura e aggiornate ogni ora.",
@@ -952,7 +952,7 @@
     "leadEmpty": "Dov'è più caldo l'India in questo momento — nel deserto del Rajasthan o nelle pianure centrali? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Delhi, Jaipur, Nagpur, Hyderabad e altre città per temperatura."
   },
   "heatwave-indonesia": {
-    "title": "Ondata di caldo in Indonesia — Temperature in diretta",
+    "title": "Ondata di caldo in Indonesia — temperature in diretta",
     "label": "Indonesia",
     "metaTitle": "Ondata di caldo in Indonesia — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per l'Indonesia: le città più roventi tra Giava, Sumatra e l'arcipelago, ordinate per temperatura e aggiornate ogni ora.",
@@ -960,7 +960,7 @@
     "leadEmpty": "Dove fa più caldo in Indonesia in questo momento, a Giava o a Sumatra? Appena arrivano i dati, questa classifica in diretta ordina Giacarta, Surabaya, Semarang, Medan e altre città per temperatura."
   },
   "heatwave-iran": {
-    "title": "Ondata di caldo in Iran — Temperature in diretta",
+    "title": "Ondata di caldo in Iran — temperature in diretta",
     "label": "Iran",
     "metaTitle": "Ondata di caldo in Iran — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per l'Iran: le città più roventi dalla piana del Khuzestan ai deserti meridionali, ordinate per temperatura e aggiornate ogni ora.",
@@ -968,7 +968,7 @@
     "leadEmpty": "Dove fa più caldo in Iran in questo momento, nel Khuzestan o nei deserti meridionali? Appena arrivano i dati, questa classifica in diretta ordina Ahvaz, Bandar Abbas, Zahedan, Teheran e altre città per temperatura."
   },
   "heatwave-iraq": {
-    "title": "Ondata di caldo in Iraq — Temperature in diretta",
+    "title": "Ondata di caldo in Iraq — temperature in diretta",
     "label": "Iraq",
     "metaTitle": "Ondata di caldo in Iraq — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per l'Iraq: le città più roventi della pianura mesopotamica, da Baghdad a Bassora — tra le più calde della Terra — ordinate per temperatura e aggiornate ogni ora.",
@@ -976,7 +976,7 @@
     "leadEmpty": "Dove fa più caldo adesso in Iraq, a Baghdad o nelle pianure meridionali attorno a Bassora? Appena arrivano i dati, questa classifica in diretta ordina Baghdad, Bassora, Mosul e altre città per temperatura."
   },
   "heatwave-ireland": {
-    "title": "Ondata di calore in Irlanda — temperature in tempo reale",
+    "title": "Ondata di caldo in Irlanda — temperature in tempo reale",
     "label": "Irlanda",
     "metaTitle": "Ondata di calore in Irlanda — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per l'Irlanda: le città e le cittadine più calde, dalle riparate Midlands al sud-est, ordinate per temperatura e aggiornate ogni ora.",
@@ -984,7 +984,7 @@
     "leadEmpty": "Dov'è più caldo l'Irlanda in questo momento — nelle Midlands o nel sud-est? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Dublino, Cork, Limerick, Kilkenny e altre città per temperatura."
   },
   "heatwave-israel": {
-    "title": "Ondata di caldo in Israele — Temperature in diretta",
+    "title": "Ondata di caldo in Israele — temperature in diretta",
     "label": "Israele",
     "metaTitle": "Caldo in Israele — lo sharav e il fondo della valle",
     "metaDesc": "Classifica in diretta delle temperature per Israele, che segue il caldo ristagnante nella valle del Giordano, nel bacino del Mar Morto e nell'Arava, aggiornata ogni ora.",
@@ -992,7 +992,7 @@
     "leadEmpty": "L'Arava e la valle del Giordano si contendono ogni giorno il massimo nazionale, con il Negev settentrionale poco dietro: a chi tocca adesso? Appena arrivano le osservazioni, questa tabella allinea Eilat, Tiberiade, Beit She'an e Beer Sheva per temperatura dell'aria."
   },
   "heatwave-italy": {
-    "title": "Ondata di caldo in Italia — Temperature in diretta",
+    "title": "Ondata di caldo in Italia — temperature in diretta",
     "label": "Italia",
     "metaTitle": "Ondata di caldo in Italia — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per l'Italia: le città più roventi dalla Pianura Padana fino a Sicilia e Sardegna, ordinate per temperatura e aggiornate ogni ora.",
@@ -1000,7 +1000,7 @@
     "leadEmpty": "Dove fa più caldo adesso in Italia, nella Pianura Padana o nelle isole del Sud? Appena arrivano i dati, questa classifica in diretta ordina Roma, Milano, Napoli, Palermo e altre città per temperatura."
   },
   "heatwave-ivory-coast": {
-    "title": "Caldo in Costa d'Avorio — Classifica delle città in diretta",
+    "title": "Caldo in Costa d'Avorio — classifica delle città in diretta",
     "label": "Costa d'Avorio",
     "metaTitle": "Caldo in Costa d'Avorio — le città più roventi in diretta",
     "metaDesc": "Classifica in diretta del caldo per le maggiori città ivoriane, ordinate per temperatura attuale dell'aria e riordinate ogni ora per mostrare dove la giornata è più dura.",
@@ -1008,7 +1008,7 @@
     "leadEmpty": "Il nord della Costa d'Avorio è più caldo della costa, e questa classifica mostra quanto. Quando arrivano i dati ordina Korhogo, Ferkessédougou, Bouaké, Odienné e Bondoukou per temperatura."
   },
   "heatwave-japan": {
-    "title": "Ondata di calore in Giappone — temperature in tempo reale",
+    "title": "Ondata di caldo in Giappone — temperature in tempo reale",
     "label": "Giappone",
     "metaTitle": "Ondata di calore in Giappone — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per il Giappone: le città più calde, dalle conche interne di Honshū alla pianura del Kantō, ordinate per temperatura e aggiornate ogni ora.",
@@ -1016,7 +1016,7 @@
     "leadEmpty": "Dov'è più caldo il Giappone in questo momento — nelle conche interne o nella pianura del Kantō? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Tokyo, Osaka, Nagoya, Kumagaya e altre città per temperatura."
   },
   "heatwave-jordan": {
-    "title": "Ondata di caldo in Giordania — Le temperature più alte in diretta",
+    "title": "Ondata di caldo in Giordania — le temperature più alte in diretta",
     "label": "Giordania",
     "metaTitle": "Caldo in Giordania — dalla fossa del Rift alla Badia",
     "metaDesc": "Classifica in diretta del caldo per la Giordania: quali città segnano i valori più alti, dal fondo del Wadi Araba alla Badia basaltica a est, con l'elenco ricostruito ogni ora.",
@@ -1024,7 +1024,7 @@
     "leadEmpty": "Gli estremi della Giordania stanno molto distanti: il fondo della fossa, il deserto meridionale vicino al Wadi Rum, l'altopiano settentrionale. Quando arrivano i dati, questa classifica mette in ordine di temperatura Aqaba, Ma'an, Zarqa, Mafraq e Karak, una volta all'ora."
   },
   "heatwave-kenya": {
-    "title": "Ondata di caldo in Kenya — Temperature in diretta",
+    "title": "Ondata di caldo in Kenya — temperature in diretta",
     "label": "Kenya",
     "metaTitle": "Caldo in Kenya — dove il Paese è più rovente adesso",
     "metaDesc": "Classifica in diretta delle temperature nelle maggiori città del Kenya, dove gli estremi appartengono di solito al nord arido e alle pianure del fiume Tana, aggiornata ogni ora.",
@@ -1032,7 +1032,7 @@
     "leadEmpty": "Il caldo del Kenya si trova nell'estremo nord o sulle pianure orientali? Appena arrivano i dati, questa classifica in diretta ordina Lodwar, Garissa, Wajir, Isiolo e Malindi per temperatura dell'aria."
   },
   "heatwave-kuwait": {
-    "title": "Ondata di caldo in Kuwait — Temperature in diretta",
+    "title": "Ondata di caldo in Kuwait — temperature in diretta",
     "label": "Kuwait",
     "metaTitle": "Ondata di caldo in Kuwait — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per il Kuwait: le città più roventi in fondo al Golfo, tra i luoghi più caldi della Terra, ordinate per temperatura e aggiornate ogni ora.",
@@ -1040,7 +1040,7 @@
     "leadEmpty": "Quanto è feroce il caldo in Kuwait proprio ora? Appena arrivano i dati, questa classifica in diretta ordina Kuwait City, Al Ahmadi, Hawalli e altre città per temperatura."
   },
   "heatwave-lebanon": {
-    "title": "Ondata di caldo in Libano — Le città più calde in diretta",
+    "title": "Ondata di caldo in Libano — le città più calde in diretta",
     "label": "Libano",
     "metaTitle": "Caldo in Libano — temperature in diretta, prima le più alte",
     "metaDesc": "Classifica delle temperature per le città del Libano, dalla valle della Bekaa e dal corridoio del Litani ai versanti occidentali del Monte Libano, aggiornata ora per ora.",
@@ -1048,7 +1048,7 @@
     "leadEmpty": "Tra la costa e la Bekaa, il Libano vive due climi insieme. Quando arrivano i primi dati, questa classifica ordina Zahle, Baalbek, Hermel, Chtaura e Aley per temperatura dell'aria, dalla più alta, ricostruita ogni ora."
   },
   "heatwave-libya": {
-    "title": "Ondata di caldo in Libia — Temperature delle città",
+    "title": "Ondata di caldo in Libia — temperature delle città",
     "label": "Libia",
     "metaTitle": "Caldo in Libia — la costa contro il Sahara profondo",
     "metaDesc": "In Libia la città più calda cambia con il vento: questa tabella oraria ordina le maggiori città per temperatura e mostra se il massimo di oggi è nell'interno o sulla costa.",
@@ -1056,15 +1056,15 @@
     "leadEmpty": "Quando il ghibli soffia verso nord dal Sahara, la costa può scaldarsi più in fretta del deserto alle sue spalle. Tripoli, Bengasi, Sabha, Misurata e Tobruk prenderanno posto nella tabella appena arriveranno le prime temperature."
   },
   "heatwave-liechtenstein": {
-    "title": "Ondata di caldo in Liechtenstein — Temperature in diretta",
+    "title": "Ondata di caldo in Liechtenstein — temperature in diretta",
     "label": "Liechtenstein",
-    "metaTitle": "Ondata di caldo in Liechtenstein — Temperature in diretta",
+    "metaTitle": "Ondata di caldo in Liechtenstein — temperature in diretta",
     "metaDesc": "Panoramica del caldo in tempo reale per il Liechtenstein: quanto sale la temperatura nella valle alpina del Reno, da Vaduz a Schaan, aggiornata ogni ora.",
     "leadCity": "Il luogo più caldo del Liechtenstein in questo momento è {city}, con {value} °C. Nella riparata valle alpina del Reno, questa classifica in diretta segue le {count} località più calde del principato, aggiornata ogni ora.",
     "leadEmpty": "Quanto sale la temperatura nella valle alpina del Reno in Liechtenstein? Appena arrivano i dati, questa classifica in diretta ordina Vaduz, Schaan, Triesen e altre località per temperatura."
   },
   "heatwave-luxembourg": {
-    "title": "Ondata di caldo in Lussemburgo — Temperature in diretta",
+    "title": "Ondata di caldo in Lussemburgo — temperature in diretta",
     "label": "Lussemburgo",
     "metaTitle": "Ondata di caldo in Lussemburgo — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per il Lussemburgo: le località più calde dalla valle della Mosella alla capitale e all'Éislek, ordinate per temperatura e aggiornate ogni ora.",
@@ -1072,7 +1072,7 @@
     "leadEmpty": "Dove fa più caldo adesso in Lussemburgo, nella valle della Mosella o nella capitale? Appena arrivano i dati, questa classifica in diretta ordina Lussemburgo, Esch-sur-Alzette, Differdange e altre località per temperatura."
   },
   "heatwave-malaysia": {
-    "title": "Ondata di caldo in Malaysia — Temperature in diretta",
+    "title": "Ondata di caldo in Malaysia — temperature in diretta",
     "label": "Malaysia",
     "metaTitle": "Caldo in Malaysia — le città più calde in classifica",
     "metaDesc": "Il caldo in Malaysia culmina nel primo pomeriggio e di solito si spezza sotto un temporale: questa classifica oraria mostra quale città è in cima prima della pioggia.",
@@ -1080,7 +1080,7 @@
     "leadEmpty": "Fra un monsone e l'altro il caldo malese culmina sulle pianure del Nord o nelle città fluviali dell'interno? Appena arrivano i dati, questa classifica in diretta ordina Alor Setar, Ipoh, Johor Bahru, Sibu e altre città per temperatura."
   },
   "heatwave-malta": {
-    "title": "Ondata di calore a Malta — temperature in tempo reale",
+    "title": "Ondata di caldo a Malta — temperature in tempo reale",
     "label": "Malta",
     "metaTitle": "Ondata di calore a Malta — le località più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per Malta: le località più calde delle isole quando soffia lo scirocco, ordinate per temperatura e aggiornate ogni ora.",
@@ -1088,7 +1088,7 @@
     "leadEmpty": "Quanto fa caldo a Malta in questo momento, con lo scirocco che soffia dal mare? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà La Valletta, Birkirkara, Mosta, Sliema e altre località per temperatura."
   },
   "heatwave-mexico": {
-    "title": "Ondata di calore in Messico — temperature in tempo reale",
+    "title": "Ondata di caldo in Messico — temperature in tempo reale",
     "label": "Messico",
     "metaTitle": "Ondata di calore in Messico — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per il Messico: le città più calde, dal deserto di Sonora, a nord, alla depressione del Balsas, ordinate per temperatura e aggiornate ogni ora.",
@@ -1104,7 +1104,7 @@
     "leadEmpty": "La boscosa regione dei Codri, al centro della Moldavia, resta un grado o due indietro rispetto alle campagne aperte che la circondano, perciò Chișinău è di rado in testa. Quando i dati cominceranno ad arrivare, Bălți, Cahul, Comrat e Soroca la raggiungeranno in ordine di temperatura."
   },
   "heatwave-morocco": {
-    "title": "Ondata di caldo in Marocco — Temperature in diretta",
+    "title": "Ondata di caldo in Marocco — temperature in diretta",
     "label": "Marocco",
     "metaTitle": "Ondata di caldo in Marocco — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per il Marocco: le città più roventi dalla costa atlantica, oltre l'Atlante, fino al Sud sahariano, ordinate per temperatura e aggiornate ogni ora.",
@@ -1112,7 +1112,7 @@
     "leadEmpty": "Dove fa più caldo adesso in Marocco, sulla costa atlantica o nelle pianure pre-sahariane? Appena arrivano i dati, questa classifica in diretta ordina Marrakech, Casablanca, Fès e altre città per temperatura."
   },
   "heatwave-mozambique": {
-    "title": "Caldo in Mozambico — Classifica delle temperature",
+    "title": "Caldo in Mozambico — classifica delle temperature",
     "label": "Mozambico",
     "metaTitle": "Caldo in Mozambico — da Tete alla costa di Maputo",
     "metaDesc": "Uno sguardo in diretta alle città mozambicane più calde di questa ora, dagli altopiani del Niassa e dall'altopiano di Nampula fino alla costa dell'Oceano Indiano, ogni ora.",
@@ -1120,7 +1120,7 @@
     "leadEmpty": "È più pungente il caldo dell'entroterra profondo o quello della costa dell'Oceano Indiano, in Mozambico? Quando arriveranno le prime osservazioni, questa classifica metterà in ordine di temperatura Tete, Nampula, Maputo, Matola e Xai-Xai."
   },
   "heatwave-myanmar": {
-    "title": "Ondata di caldo in Myanmar — Temperature in diretta",
+    "title": "Ondata di caldo in Myanmar — temperature in diretta",
     "label": "Myanmar",
     "metaTitle": "Ondata di caldo in Myanmar — le città più calde adesso",
     "metaDesc": "Classifica delle temperature in tempo reale per il Myanmar: qual è la città più calda adesso e come sta l'interno rispetto al delta, con tutto riordinato ogni ora.",
@@ -1128,7 +1128,7 @@
     "leadEmpty": "Mandalay, Monywa, Magway, Naypyidaw, Yangon: l'ordine cambia in continuazione e, finché non arrivano le prime misure, non c'è nulla da ordinare. Quando arrivano, la città più calda del Myanmar va in cima all'elenco."
   },
   "heatwave-namibia": {
-    "title": "Ondata di calore in Namibia — temperature in tempo reale",
+    "title": "Ondata di caldo in Namibia — temperature in tempo reale",
     "label": "Namibia",
     "metaTitle": "Ondata di calore in Namibia — le cittadine più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per la Namibia: le cittadine più calde, dalla costa del deserto del Namib all'entroterra del Kalahari, ordinate per temperatura e aggiornate ogni ora.",
@@ -1136,7 +1136,7 @@
     "leadEmpty": "Dov'è più caldo la Namibia in questo momento — sulla costa desertica o nell'entroterra del Kalahari? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Windhoek, Walvis Bay, Oshakati e altre località per temperatura."
   },
   "heatwave-nigeria": {
-    "title": "Ondata di caldo in Nigeria — Temperature in diretta",
+    "title": "Ondata di caldo in Nigeria — temperature in diretta",
     "label": "Nigeria",
     "metaTitle": "Ondata di caldo in Nigeria — le città più calde adesso",
     "metaDesc": "Classifica del caldo in tempo reale per la Nigeria: la grande città più rovente in questa ora, dalle pianure del Sokoto-Rima alla valle del Benue, riordinata ogni ora.",
@@ -1152,7 +1152,7 @@
     "leadEmpty": "I bassopiani del basso Vardar e la conca di Strumica sono il punto in cui il Paese cuoce: c'è da attendersi Gevgelija, Valandovo, Demir Kapija, Kavadarci e Veles nelle prime posizioni non appena la classifica in diretta avrà dati da ordinare."
   },
   "heatwave-oman": {
-    "title": "Ondata di caldo in Oman — Temperature in diretta",
+    "title": "Ondata di caldo in Oman — temperature in diretta",
     "label": "Oman",
     "metaTitle": "Ondata di caldo in Oman — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per l'Oman: le città più roventi dalla costa della Batina al deserto interno e alle montagne dell'Hajar, ordinate per temperatura e aggiornate ogni ora.",
@@ -1160,7 +1160,7 @@
     "leadEmpty": "Dove fa più caldo adesso in Oman, sulla costa o nel deserto interno? Appena arrivano i dati, questa classifica in diretta ordina Mascate, Seeb, Salalah, Sohar e altre città per temperatura."
   },
   "heatwave-pakistan": {
-    "title": "Ondata di caldo in Pakistan — Temperature in diretta",
+    "title": "Ondata di caldo in Pakistan — temperature in diretta",
     "label": "Pakistan",
     "metaTitle": "Ondata di caldo in Pakistan — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per il Pakistan: le città più roventi dalle pianure del Sindh al Punjab meridionale, ordinate per temperatura e aggiornate ogni ora.",
@@ -1168,7 +1168,7 @@
     "leadEmpty": "Dove fa più caldo in Pakistan in questo momento, nel Sindh o nel Punjab meridionale? Appena arrivano i dati, questa classifica in diretta ordina Jacobabad, Sibi, Multan, Karachi e altre città per temperatura."
   },
   "heatwave-paraguay": {
-    "title": "Ondata di caldo in Paraguay — Classifica delle temperature",
+    "title": "Ondata di caldo in Paraguay — classifica delle temperature",
     "label": "Paraguay",
     "metaTitle": "Caldo in Paraguay — quali città sono più roventi oggi",
     "metaDesc": "Una lettura in diretta del caldo paraguaiano, dal Chaco secco alla valle del Paraná a est, con ogni grande città messa in ordine di temperatura e aggiornata ogni ora.",
@@ -1176,7 +1176,7 @@
     "leadEmpty": "Quale metà del Paese è più calda oggi, il Chaco secco o l'est umido? Nel momento in cui arrivano le temperature, questa pagina elenca Asunción, Filadelfia, Mariscal Estigarribia, Concepción ed Encarnación, con la più calda in cima."
   },
   "heatwave-peru": {
-    "title": "Ondata di calore in Perù — temperature in tempo reale",
+    "title": "Ondata di caldo in Perù — temperature in tempo reale",
     "label": "Perù",
     "metaTitle": "Ondata di calore in Perù — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per il Perù: le città più calde, dalla costa desertica settentrionale alla selva amazzonica, ordinate per temperatura e aggiornate ogni ora.",
@@ -1184,7 +1184,7 @@
     "leadEmpty": "Dov'è più caldo il Perù in questo momento — sulla costa settentrionale o in Amazzonia? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Lima, Piura, Trujillo, Iquitos e altre città per temperatura."
   },
   "heatwave-philippines": {
-    "title": "Ondata di caldo nelle Filippine — Temperature in diretta",
+    "title": "Ondata di caldo nelle Filippine — temperature in diretta",
     "label": "Filippine",
     "metaTitle": "Ondata di caldo nelle Filippine — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per le Filippine: le città più roventi tra Luzon, le Visayas e Mindanao, ordinate per temperatura e aggiornate ogni ora.",
@@ -1200,7 +1200,7 @@
     "leadEmpty": "Quale città polacca è la più calda oggi: una nella pianura della Warta o una giù nella valle della Vistola? Non appena arriveranno i primi dati, questa tabella in tempo reale ordinerà Poznań, Breslavia, Varsavia, Zielona Góra e altre città per temperatura."
   },
   "heatwave-portugal": {
-    "title": "Ondata di caldo in Portogallo — Temperature in diretta",
+    "title": "Ondata di caldo in Portogallo — temperature in diretta",
     "label": "Portogallo",
     "metaTitle": "Ondata di caldo in Portogallo — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per il Portogallo: le città più roventi dalle piane dell'Alentejo all'Algarve e all'entroterra, ordinate per temperatura e aggiornate ogni ora.",
@@ -1208,7 +1208,7 @@
     "leadEmpty": "Dove fa più caldo adesso in Portogallo, nell'entroterra dell'Alentejo o in Algarve? Appena arrivano i dati, questa classifica in diretta ordina Lisbona, Évora, Beja, Faro e altre città per temperatura."
   },
   "heatwave-qatar": {
-    "title": "Ondata di caldo in Qatar — Temperature in diretta",
+    "title": "Ondata di caldo in Qatar — temperature in diretta",
     "label": "Qatar",
     "metaTitle": "Ondata di caldo in Qatar — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per il Qatar: le città più roventi della penisola sul Golfo, da Doha all'entroterra desertico, ordinate per temperatura e aggiornate ogni ora.",
@@ -1224,7 +1224,7 @@
     "leadEmpty": "I pomeriggi più feroci della Romania appartengono al sud-ovest, dove il bassopiano del Banato si stende piatto tra il Mureș e il Timiș senza nulla che lo ripari. Questa pagina ordina Craiova, Drobeta-Turnu Severin, Timișoara, Alexandria e Giurgiu non appena ciascuna trasmette i propri dati."
   },
   "heatwave-russia": {
-    "title": "Ondata di calore in Russia — temperature in tempo reale",
+    "title": "Ondata di caldo in Russia — temperature in tempo reale",
     "label": "Russia",
     "metaTitle": "Ondata di calore in Russia — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per la Russia: le città più calde, dalla steppa meridionale del Volga e del Don all'entroterra, ordinate per temperatura e aggiornate ogni ora.",
@@ -1232,7 +1232,7 @@
     "leadEmpty": "Dov'è più caldo la Russia in questo momento — nella steppa meridionale o nell'entroterra? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Mosca, Volgograd, Rostov sul Don, Astrachan' e altre città per temperatura."
   },
   "heatwave-saudi-arabia": {
-    "title": "Ondata di caldo in Arabia Saudita — Temperature in diretta",
+    "title": "Ondata di caldo in Arabia Saudita — temperature in diretta",
     "label": "Arabia Saudita",
     "metaTitle": "Ondata di caldo in Arabia Saudita — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per l'Arabia Saudita: le città più roventi dalla costa del Mar Rosso, attraverso il deserto arabico, fino a Riad, ordinate per temperatura e aggiornate ogni ora.",
@@ -1240,7 +1240,7 @@
     "leadEmpty": "Dove fa più caldo adesso in Arabia Saudita, sulla costa del Mar Rosso o nel deserto interno? Appena arrivano i dati, questa classifica in diretta ordina Riad, Gedda, La Mecca e altre città per temperatura."
   },
   "heatwave-senegal": {
-    "title": "Ondata di caldo in Senegal — Temperature in diretta",
+    "title": "Ondata di caldo in Senegal — temperature in diretta",
     "label": "Senegal",
     "metaTitle": "Caldo in Senegal — le città più roventi, ora per ora",
     "metaDesc": "Per chi programma una giornata nell'entroterra o al mare: la tabella in diretta delle maggiori città del Senegal ordinate per temperatura attuale dell'aria, aggiornata ogni ora.",
@@ -1272,7 +1272,7 @@
     "leadEmpty": "D'estate l'est pannonico della Slovenia supera di solito di parecchi gradi il nord-ovest alpino. Con i primi dati a disposizione, l'elenco ordina Murska Sobota, Ptuj, Novo mesto, Maribor e Lubiana per temperatura."
   },
   "heatwave-south-africa": {
-    "title": "Ondata di calore in Sudafrica — temperature in tempo reale",
+    "title": "Ondata di caldo in Sudafrica — temperature in tempo reale",
     "label": "Sudafrica",
     "metaTitle": "Ondata di calore in Sudafrica — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per il Sudafrica: le città più calde, dal Capo Settentrionale e dal lowveld del Limpopo all'altopiano del Highveld, ordinate per temperatura e aggiornate ogni ora.",
@@ -1280,7 +1280,7 @@
     "leadEmpty": "Dov'è più caldo il Sudafrica in questo momento — nel Capo Settentrionale o nel lowveld del Limpopo? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Johannesburg, Pretoria, Durban, Polokwane e altre città per temperatura."
   },
   "heatwave-south-korea": {
-    "title": "Ondata di caldo in Corea del Sud — Temperature in diretta",
+    "title": "Ondata di caldo in Corea del Sud — temperature in diretta",
     "label": "Corea del Sud",
     "metaTitle": "Ondata di caldo in Corea del Sud — le città più calde",
     "metaDesc": "Classifica delle temperature in tempo reale per la Corea del Sud: il caldo più intenso si concentra nella conca interna di Daegu, non sulla costa. Aggiornata ora per ora.",
@@ -1288,7 +1288,7 @@
     "leadEmpty": "Dove morde più forte il caldo coreano, nella conca di Daegu o nel sud-est industriale? Appena arrivano i dati, questa classifica in diretta ordina Daegu, Gumi, Changwon, Ulsan e altre città per temperatura dell'aria."
   },
   "heatwave-spain": {
-    "title": "Ondata di caldo in Spagna — Temperature in diretta",
+    "title": "Ondata di caldo in Spagna — temperature in diretta",
     "label": "Spagna",
     "metaTitle": "Ondata di caldo in Spagna — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per la Spagna: le città più roventi dalla valle del Guadalquivir in Andalusia all'altopiano centrale, ordinate per temperatura e aggiornate ogni ora.",
@@ -1296,7 +1296,7 @@
     "leadEmpty": "Dove fa più caldo adesso in Spagna, nella valle del Guadalquivir in Andalusia o sull'altopiano centrale? Appena arrivano i dati, questa classifica in diretta ordina Siviglia, Cordova, Madrid e altre città per temperatura."
   },
   "heatwave-sri-lanka": {
-    "title": "Ondata di caldo in Sri Lanka — Classifica delle temperature",
+    "title": "Ondata di caldo in Sri Lanka — classifica delle temperature",
     "label": "Sri Lanka",
     "metaTitle": "Caldo in Sri Lanka — le città più calde ora per ora",
     "metaDesc": "Fra un monsone e l'altro il caldo cresce nel pomeriggio: questa pagina mostra quale città dello Sri Lanka è in testa in ogni momento, con dati nuovi ogni ora.",
@@ -1304,7 +1304,7 @@
     "leadEmpty": "Fa più caldo oggi nella penisola di Jaffna o nelle pianure attorno ad Anuradhapura? Con le prime temperature, questa classifica in diretta dispone Jaffna, Anuradhapura, Vavuniya, Trincomalee e Hambantota in ordine, dalla più calda."
   },
   "heatwave-sudan": {
-    "title": "Ondata di caldo in Sudan — Classifica delle temperature",
+    "title": "Ondata di caldo in Sudan — classifica delle temperature",
     "label": "Sudan",
     "metaTitle": "Caldo in Sudan — temperature in diretta, prima le più alte",
     "metaDesc": "Tabella in diretta delle temperature per le maggiori città del Sudan, pensata per le settimane feroci che precedono le piogge estive e riordinata allo scoccare di ogni ora.",
@@ -1312,7 +1312,7 @@
     "leadEmpty": "Il deserto del nord è più caldo delle pianure orientali oggi? La tabella si riempie non appena arrivano le osservazioni, mettendo in ordine di temperatura Dongola, Atbara, Kassala, Wad Madani ed El Obeid."
   },
   "heatwave-sweden": {
-    "title": "Ondata di calore in Svezia — temperature in tempo reale",
+    "title": "Ondata di caldo in Svezia — temperature in tempo reale",
     "label": "Svezia",
     "metaTitle": "Ondata di calore in Svezia — le località più calde in tempo reale",
     "metaDesc": "Classifica del caldo in tempo reale per la Svezia: le località più calde dalle pianure della Scania alla valle del Mälaren, e quanto in alto verso nord arriva il caldo, aggiornata ogni ora.",
@@ -1320,7 +1320,7 @@
     "leadEmpty": "L'estate del 2018 spinse i 30 °C oltre il circolo polare e diede fuoco alle foreste: il caldo svedese ha smesso da tempo di essere una faccenda meridionale. Appena arrivano i rilevamenti la classifica ordina Malmö, Växjö, Stoccolma, Uppsala e località parecchio più a nord."
   },
   "heatwave-switzerland": {
-    "title": "Ondata di caldo in Svizzera — Temperature in diretta",
+    "title": "Ondata di caldo in Svizzera — temperature in diretta",
     "label": "Svizzera",
     "metaTitle": "Ondata di caldo in Svizzera — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per la Svizzera: le città più calde dal Ticino a sud delle Alpi alle valli del Rodano e del Reno, ordinate per temperatura e aggiornate ogni ora.",
@@ -1328,7 +1328,7 @@
     "leadEmpty": "Dove fa più caldo adesso in Svizzera, nel Ticino a sud delle Alpi o nella valle del Rodano? Appena arrivano i dati, questa classifica in diretta ordina Ginevra, Zurigo, Basilea, Lugano e altre città per temperatura."
   },
   "heatwave-syria": {
-    "title": "Ondata di caldo in Siria — Classifica delle temperature",
+    "title": "Ondata di caldo in Siria — classifica delle temperature",
     "label": "Siria",
     "metaTitle": "Caldo in Siria — la steppa contro l'aria della costa",
     "metaDesc": "Classifica in diretta delle temperature per la Siria: dove stanno gli estremi della giornata, dalla valle dell'Eufrate e dalla steppa della Badiya ai versanti più freschi sopra la costa.",
@@ -1336,7 +1336,7 @@
     "leadEmpty": "Sul Gebel Ansarieh la Siria si spacca in due: aria di mare da un lato, steppa dall'altro. Non si può ordinare nulla finché non arrivano le prime osservazioni; dopodiché Damasco, Aleppo, Homs, Deir ez-Zor e Latakia si sistemano in ordine di temperatura."
   },
   "heatwave-taiwan": {
-    "title": "Caldo estremo a Taiwan — Classifica delle città in diretta",
+    "title": "Caldo estremo a Taiwan — classifica delle città in diretta",
     "label": "Taiwan",
     "metaTitle": "Ondata di caldo a Taiwan — le città più calde dell'isola",
     "metaDesc": "Classifica delle temperature in tempo reale per Taiwan, dal caldo intrappolato nel bacino di Taipei al favonio che scende sottovento alla Catena Centrale dell'isola.",
@@ -1344,7 +1344,7 @@
     "leadEmpty": "Il caldo di Taiwan culmina nel bacino di Taipei o sulla costa orientale riparata? Non appena arrivano le osservazioni, questa classifica in diretta ordina Taipei, Nuova Taipei, Taoyuan, Taitung e altre città per temperatura dell'aria."
   },
   "heatwave-tanzania": {
-    "title": "Ondata di caldo in Tanzania — Temperature in diretta",
+    "title": "Ondata di caldo in Tanzania — temperature in diretta",
     "label": "Tanzania",
     "metaTitle": "Le città più calde della Tanzania — classifica in diretta",
     "metaDesc": "Classifica in diretta delle temperature nelle maggiori città della Tanzania: dove si concentra il caldo più intenso, dalla steppa dei Masai alle pianure del Rufiji, aggiornata ogni ora.",
@@ -1352,7 +1352,7 @@
     "leadEmpty": "In Tanzania il caldo morde più forte sulla costa o sull'altopiano centrale? Appena arrivano i primi dati, questa classifica ordinerà Dar es Salaam, Dodoma, Tabora, Kigoma e Mtwara per temperatura dell'aria."
   },
   "heatwave-thailand": {
-    "title": "Ondata di caldo in Thailandia — Temperature in diretta",
+    "title": "Ondata di caldo in Thailandia — temperature in diretta",
     "label": "Thailandia",
     "metaTitle": "Ondata di caldo in Thailandia — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per la Thailandia: le città più roventi dalle pianure centrali al nord, ordinate per temperatura e aggiornate ogni ora.",
@@ -1360,7 +1360,7 @@
     "leadEmpty": "Dove fa più caldo in Thailandia in questo momento, nelle pianure centrali o nel nord? Appena arrivano i dati, questa classifica in diretta ordina Bangkok, Nakhon Ratchasima, Udon Thani, Lampang e altre città per temperatura."
   },
   "heatwave-tunisia": {
-    "title": "Ondata di caldo in Tunisia — Temperature in diretta",
+    "title": "Ondata di caldo in Tunisia — temperature in diretta",
     "label": "Tunisia",
     "metaTitle": "Ondata di caldo in Tunisia — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per la Tunisia: le città più roventi dalla costa mediterranea al Sud sahariano, ordinate per temperatura e aggiornate ogni ora.",
@@ -1368,7 +1368,7 @@
     "leadEmpty": "Dove fa più caldo adesso in Tunisia, sulla costa o nel Sud sahariano? Appena arrivano i dati, questa classifica in diretta ordina Tunisi, Sfax, Sousse e altre città per temperatura."
   },
   "heatwave-turkey": {
-    "title": "Ondata di calore in Turchia — temperature in tempo reale",
+    "title": "Ondata di caldo in Turchia — temperature in tempo reale",
     "label": "Turchia",
     "metaTitle": "Ondata di calore in Turchia — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per la Turchia: le città più calde, dal bacino dell'Anatolia sud-orientale all'Egeo, ordinate per temperatura e aggiornate ogni ora.",
@@ -1376,7 +1376,7 @@
     "leadEmpty": "Dov'è più caldo la Turchia in questo momento — nel sud-est o sull'Egeo? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Istanbul, Ankara, Smirne, Şanlıurfa e altre città per temperatura."
   },
   "heatwave-uae": {
-    "title": "Ondata di caldo negli Emirati Arabi Uniti — Temperature in diretta",
+    "title": "Ondata di caldo negli Emirati Arabi Uniti — temperature in diretta",
     "label": "Emirati Arabi Uniti",
     "metaTitle": "Ondata di caldo negli Emirati Arabi Uniti — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per gli Emirati Arabi Uniti: le città più roventi dalla costa del Golfo al deserto interno, ordinate per temperatura e aggiornate ogni ora.",
@@ -1384,7 +1384,7 @@
     "leadEmpty": "Dove fa più caldo adesso negli Emirati Arabi Uniti, sull'umida costa o nel deserto interno? Appena arrivano i dati, questa classifica in diretta ordina Dubai, Abu Dhabi, Sharjah, Al Ain e altre città per temperatura."
   },
   "heatwave-uk": {
-    "title": "Ondata di calore nel Regno Unito — temperature in tempo reale",
+    "title": "Ondata di caldo nel Regno Unito — temperature in tempo reale",
     "label": "Regno Unito",
     "metaTitle": "Ondata di calore nel Regno Unito — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per il Regno Unito: le città più calde, dal Sud-Est dell'Inghilterra verso nord, ordinate per temperatura e aggiornate ogni ora.",
@@ -1392,15 +1392,15 @@
     "leadEmpty": "Dov'è più caldo il Regno Unito in questo momento — nel Sud-Est o nelle Midlands? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Londra, Birmingham, Manchester, Cardiff e altre città per temperatura."
   },
   "heatwave-ukraine": {
-    "title": "Caldo in Ucraina — classifica delle temperature in tempo reale",
+    "title": "Caldo in Ucraina — classifica delle temperature",
     "label": "Ucraina",
     "metaTitle": "Ondata di caldo in Ucraina — dove la steppa è più rovente",
     "metaDesc": "Dove il caldo morde di più in Ucraina oggi: la steppa meridionale, le città sul Dnepr e le foreste settentrionali a confronto, ordinate per temperatura dell'aria, dalle più calde.",
     "leadCity": "{city} guida la classifica del caldo in Ucraina con {value} °C. La steppa meridionale tra il basso Dnepr e il Mar Nero si scalda per prima, e il secco sukhovej che soffia dalle pianure può far salire ancora i valori; questo elenco in tempo reale copre le {count} città più calde del Paese, riordinate ogni ora.",
-    "leadEmpty": "In Ucraina il caldo si insedia sulla steppa meridionale molto prima di raggiungere le foreste del nord. Con i primi dati a disposizione, l'elenco qui sotto dispone Cherson, Mykolaiv, Odessa e Zaporizhzhia in ordine di temperatura."
+    "leadEmpty": "In Ucraina il caldo si insedia sulla steppa meridionale molto prima di raggiungere le foreste del nord. Con i primi dati a disposizione, l'elenco qui sotto dispone Cherson, Mykolaiv, Odesa e Zaporizhzhia in ordine di temperatura."
   },
   "heatwave-uruguay": {
-    "title": "Ondata di caldo in Uruguay — Classifica delle città in diretta",
+    "title": "Ondata di caldo in Uruguay — classifica delle città in diretta",
     "label": "Uruguay",
     "metaTitle": "Caldo in Uruguay — temperature in diretta, le più alte prima",
     "metaDesc": "Pensata per chi segue il caldo estivo dell'Uruguay: le principali città del Paese messe in ordine di temperatura attuale, riordinate di nuovo ogni ora.",
@@ -1416,7 +1416,7 @@
     "leadEmpty": "Dov'è più caldo negli Stati Uniti in questo momento — nel Sud-Ovest desertico o nelle Grandi Pianure meridionali? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Phoenix, Las Vegas, Dallas, Sacramento e altre città per temperatura."
   },
   "heatwave-uzbekistan": {
-    "title": "Ondata di caldo in Uzbekistan — Monitoraggio in diretta",
+    "title": "Ondata di caldo in Uzbekistan — monitoraggio in diretta",
     "label": "Uzbekistan",
     "metaTitle": "Ondata di caldo in Uzbekistan — dove fa più caldo",
     "metaDesc": "Classifica delle temperature in tempo reale per l'Uzbekistan, dalle sabbie del Kyzylkum alla valle di Fergana: quale città subisce il caldo peggiore, aggiornata ogni ora.",
@@ -1424,7 +1424,7 @@
     "leadEmpty": "Le sabbie del Kyzylkum, il basso Amu Darya a Nukus, la valle di Fergana chiusa fra le montagne: quale di questi luoghi è il più caldo adesso? Dalle prime misure in poi, questa tabella ordina Tashkent, Samarcanda, Bukhara, Namangan e Nukus, dalla più calda."
   },
   "heatwave-venezuela": {
-    "title": "Ondata di caldo in Venezuela — Le temperature più alte in diretta",
+    "title": "Ondata di caldo in Venezuela — le temperature più alte in diretta",
     "label": "Venezuela",
     "metaTitle": "Caldo in Venezuela — dove l'aria è più rovente adesso",
     "metaDesc": "Una classifica in diretta delle temperature per chi segue il caldo della stagione secca in Venezuela, ordinata dalla più calda tra le principali città e aggiornata ogni ora.",
@@ -1432,7 +1432,7 @@
     "leadEmpty": "La stagione secca del Venezuela va da dicembre ad aprile sotto gli alisei, ed è allora che le terre basse cuociono di più. Non appena arriveranno i dati, Maracaibo, Barquisimeto, Barinas, Maturín e Ciudad Guayana saranno elencate dalla più calda."
   },
   "heatwave-vietnam": {
-    "title": "Ondata di caldo in Vietnam — Temperature in diretta",
+    "title": "Ondata di caldo in Vietnam — temperature in diretta",
     "label": "Vietnam",
     "metaTitle": "Ondata di caldo in Vietnam — le città più calde ora",
     "metaDesc": "Classifica del caldo per il Vietnam: quali città soffrono di più quando il gió Lào raggiunge il Centro-Nord e il delta del Fiume Rosso, con un nuovo ordine ogni ora.",
@@ -1440,7 +1440,7 @@
     "leadEmpty": "Il delta del Fiume Rosso e la costa centro-settentrionale raggiungono di rado il massimo insieme. Non appena arrivano le prime temperature, questa classifica in diretta ordina Hanoi, Hải Phòng, Thanh Hóa, Vinh e altre città, dalla più calda."
   },
   "heatwave-zambia": {
-    "title": "Ondata di caldo in Zambia — Le temperature più alte in diretta",
+    "title": "Ondata di caldo in Zambia — le temperature più alte in diretta",
     "label": "Zambia",
     "metaTitle": "Caldo in Zambia — dove l'altopiano è più rovente",
     "metaDesc": "Classifica in diretta delle temperature per lo Zambia: l'alto altopiano contro le basse valli dello Zambesi e del Luangwa, con ogni grande città riordinata per caldo ogni ora.",
@@ -1448,7 +1448,7 @@
     "leadEmpty": "Ottobre è il mese caldo dello Zambia, la lunga attesa prima che scoppino le piogge. Lusaka, Livingstone, Mongu, Chipata e Kasama saranno ordinate dalla più calda in giù non appena ci saranno dati su cui lavorare."
   },
   "heatwave-zimbabwe": {
-    "title": "Ondata di calore in Zimbabwe — temperature in tempo reale",
+    "title": "Ondata di caldo in Zimbabwe — temperature in tempo reale",
     "label": "Zimbabwe",
     "metaTitle": "Ondata di calore in Zimbabwe — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per lo Zimbabwe: le città più calde, dal lowveld della valle dello Zambesi all'altopiano del Highveld, ordinate per temperatura e aggiornate ogni ora.",
@@ -1456,7 +1456,7 @@
     "leadEmpty": "Dov'è più caldo lo Zimbabwe in questo momento — nel lowveld dello Zambesi o sul Highveld? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Harare, Bulawayo, Mutare e altre città per temperatura."
   },
   "heavy-rain-argentina": {
-    "title": "Piogge intense in Argentina — classifica live",
+    "title": "Piogge intense in Argentina — classifica in diretta",
     "label": "Argentina",
     "metaTitle": "Piogge intense in Argentina — le città più piovose in diretta",
     "metaDesc": "Classifica della pioggia in tempo reale per l'Argentina: dove le prossime due ore portano più acqua, dal Litoral e dalla Pampa al Cuyo arido, aggiornata ogni ora.",
@@ -1464,7 +1464,7 @@
     "leadEmpty": "La Pampa produce pioggia in quantità più che in frequenza: una linea temporalesca estiva può scaricare cento millimetri su un paese e lasciare all'asciutto quello accanto. Appena arriva il nowcast, la classifica ordina Buenos Aires, Rosario, Córdoba, Posadas e altre per millimetri."
   },
   "heavy-rain-bangladesh": {
-    "title": "Piogge intense in Bangladesh — Classifica delle precipitazioni",
+    "title": "Piogge intense in Bangladesh — classifica delle precipitazioni",
     "label": "Bangladesh",
     "metaTitle": "Piogge intense in Bangladesh — dove piove di più",
     "metaDesc": "Nowcast delle piogge in tempo reale per il Bangladesh, per chi deve incastrare un viaggio fra un rovescio e l'altro, dagli haor del nord-est alla costa del golfo, ogni ora.",
@@ -1480,7 +1480,7 @@
     "leadEmpty": "Dove piove di più in Brasile in questo momento — in Amazzonia o sulla costa meridionale? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Belém, Manaus, Rio de Janeiro, Blumenau e altre città per quantità di pioggia."
   },
   "heavy-rain-cameroon": {
-    "title": "Rovesci in Camerun — Classifica delle piogge in diretta",
+    "title": "Rovesci in Camerun — classifica delle piogge in diretta",
     "label": "Camerun",
     "metaTitle": "Le città più piovose del Camerun — classifica in diretta",
     "metaDesc": "Classifica in diretta delle piogge per il Camerun, dalla fascia forestale meridionale agli altopiani Bamileke fino al Sahel dell'Estremo Nord attorno a Maroua, con aggiornamenti ogni ora.",
@@ -1488,7 +1488,7 @@
     "leadEmpty": "Dove cade la pioggia più forte del Camerun in questa ora? Non appena il nowcast avrà i valori, questa pagina ordinerà Douala, Kribi, Bamenda, Yaoundé e Ngaoundéré per i millimetri attesi."
   },
   "heavy-rain-china": {
-    "title": "Pioggia intensa in Cina — classifica in tempo reale",
+    "title": "Piogge intense in Cina — classifica in diretta",
     "label": "Cina",
     "metaTitle": "Pioggia intensa in Cina — le città più bagnate in tempo reale",
     "metaDesc": "Classifica della pioggia in tempo reale per la Cina: dove le prossime due ore porteranno più acqua, dal bacino dello Yangtze sotto il fronte meiyu alla costa meridionale, aggiornata ogni ora.",
@@ -1496,7 +1496,7 @@
     "leadEmpty": "Il fronte delle piogge delle prugne si parcheggia ogni giugno lungo lo Yangtze e non si muove quasi, mentre l'estremo sud è già in stagione dei tifoni. Appena arriva il nowcast questa classifica ordina Shanghai, Wuhan, Chongqing, Canton e le altre per millimetri."
   },
   "heavy-rain-colombia": {
-    "title": "Piogge intense in Colombia — Nowcast in diretta",
+    "title": "Piogge intense in Colombia — nowcast in diretta",
     "label": "Colombia",
     "metaTitle": "Piogge in Colombia — dove cade più forte in questo momento",
     "metaDesc": "Le piogge nelle maggiori città della Colombia, ordinate dalla più bagnata per le ore che verranno: una lettura rapida di dove stanno cadendo i rovesci, con aggiornamenti ogni ora.",
@@ -1504,7 +1504,7 @@
     "leadEmpty": "In Colombia la pioggia arriva in due stagioni umide, ai due lati del passaggio della zona di convergenza intertropicale. Questa classifica in diretta ordinerà Quibdó, Buenaventura, Cali, Medellín e Villavicencio per la pioggia attesa dal nowcast."
   },
   "heavy-rain-costa-rica": {
-    "title": "Piogge intense in Costa Rica — Classifica in diretta",
+    "title": "Piogge intense in Costa Rica — classifica in diretta",
     "label": "Costa Rica",
     "metaTitle": "Piogge in Costa Rica — le città più bagnate in diretta",
     "metaDesc": "La città costaricana attesa dalla maggiore quantità di pioggia nelle due ore che verranno sta qui in cima, con il resto della classifica dietro e un nuovo ordine ogni ora.",
@@ -1512,7 +1512,7 @@
     "leadEmpty": "La Costa Rica concentra due regimi di pioggia in poche centinaia di chilometri di montagne, ed è per questo che San José, Alajuela, Heredia, Puntarenas e Pérez Zeledón possono finire qui in quasi qualsiasi ordine. La tabella parte appena partono i dati."
   },
   "heavy-rain-denmark": {
-    "title": "Pioggia intensa in Danimarca — classifica in tempo reale",
+    "title": "Piogge intense in Danimarca — classifica in diretta",
     "label": "Danimarca",
     "metaTitle": "Pioggia intensa in Danimarca — le località più bagnate in tempo reale",
     "metaDesc": "Classifica della pioggia in tempo reale per la Danimarca: dove le prossime due ore porteranno più acqua, dal nubifragio jutlandese alle fogne di Copenaghen, aggiornata ogni ora.",
@@ -1520,7 +1520,7 @@
     "leadEmpty": "Il problema danese con la pioggia è il drenaggio, non la pendenza: il nubifragio del 2 luglio 2011 scaricò circa 150 mm su Copenaghen in un paio d'ore. Appena arriva il nowcast questa classifica ordina Aarhus, Odense, Aalborg, Copenaghen e le altre per millimetri."
   },
   "heavy-rain-ecuador": {
-    "title": "Piogge intense in Ecuador — Nowcast in diretta",
+    "title": "Piogge intense in Ecuador — nowcast in diretta",
     "label": "Ecuador",
     "metaTitle": "Piogge in Ecuador — le città più bagnate in questo momento",
     "metaDesc": "Classifica in diretta delle piogge per l'Ecuador: quali città ricevono i rovesci più forti in questo momento, dalla pianura del Guayas all'Oriente, con aggiornamenti ogni ora.",
@@ -1528,7 +1528,7 @@
     "leadEmpty": "Costa o Amazzonia, dove piove più forte? Quando il nowcast si sarà completato, questa pagina ordina Guayaquil, Esmeraldas, Santo Domingo, Machala, Nueva Loja e altre città per la pioggia attesa."
   },
   "heavy-rain-ethiopia": {
-    "title": "Piogge intense in Etiopia — Nowcast in diretta",
+    "title": "Piogge intense in Etiopia — nowcast in diretta",
     "label": "Etiopia",
     "metaTitle": "Piogge in Etiopia — i rovesci del kiremt città per città",
     "metaDesc": "Le piogge dell'Etiopia in un'unica classifica in diretta: quali città ricevono i rovesci più forti delle prossime due ore, sugli altopiani come nelle terre basse, aggiornata ogni ora.",
@@ -1536,7 +1536,7 @@
     "leadEmpty": "I rovesci più forti dell'Etiopia cadono sul bacino del lago Tana o più a sud lungo la valle? Quando il nowcast si aggiorna, questa classifica ordina Addis Abeba, Bahir Dar, Gondar, Jimma e Hawassa per quantità di pioggia."
   },
   "heavy-rain-guatemala": {
-    "title": "Piogge intense in Guatemala — Classifica delle precipitazioni in diretta",
+    "title": "Piogge intense in Guatemala — classifica delle precipitazioni in diretta",
     "label": "Guatemala",
     "metaTitle": "Piogge in Guatemala — le prossime ore, in classifica",
     "metaDesc": "Per chi sta per uscire: le città guatemalteche messe in ordine per la pioggia attesa dal nowcast, con la più bagnata in cima e un nuovo ordinamento ogni ora.",
@@ -1544,7 +1544,7 @@
     "leadEmpty": "Le piogge del Guatemala vanno da maggio a ottobre, con la pausa di metà stagione della canícula. Quando il nowcast si sarà completato, Città del Guatemala, Mixco, Quetzaltenango, Cobán e Puerto Barrios saranno ordinate per i millimetri attesi."
   },
   "heavy-rain-honduras": {
-    "title": "Piogge intense in Honduras — Classifica delle precipitazioni in diretta",
+    "title": "Piogge intense in Honduras — classifica delle precipitazioni in diretta",
     "label": "Honduras",
     "metaTitle": "Piogge in Honduras — le località più bagnate in classifica",
     "metaDesc": "L'Honduras città per città a ogni nuovo nowcast: quali località si stanno inzuppando, quali restano asciutte e di quanto, con un riordino ogni ora.",
@@ -1552,7 +1552,7 @@
     "leadEmpty": "Roatán e le Islas de la Bahía raccolgono la stessa umidità caraibica della costa continentale, mentre Tegucigalpa sta in alto in una conca montana. I primi valori ordineranno per pioggia San Pedro Sula, La Ceiba, El Progreso, Choluteca e la capitale."
   },
   "heavy-rain-iceland": {
-    "title": "Pioggia intensa in Islanda — classifica in tempo reale",
+    "title": "Piogge intense in Islanda — classifica in diretta",
     "label": "Islanda",
     "metaTitle": "Pioggia intensa in Islanda — i punti più bagnati in tempo reale",
     "metaDesc": "Classifica della pioggia in tempo reale per l'Islanda: dove le prossime due ore porteranno più acqua, dalla costa sud sotto le calotte al nord più asciutto, aggiornata ogni ora.",
@@ -1584,7 +1584,7 @@
     "leadEmpty": "Dove piove di più in Giappone in questo momento — nel Kyūshū o sulla costa pacifica? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Tokyo, Osaka, Fukuoka, Kagoshima e altre città per quantità di pioggia."
   },
   "heavy-rain-kenya": {
-    "title": "Piogge intense in Kenya — Classifica delle precipitazioni in diretta",
+    "title": "Piogge intense in Kenya — classifica delle precipitazioni in diretta",
     "label": "Kenya",
     "metaTitle": "Piogge intense in Kenya — le città più bagnate adesso",
     "metaDesc": "Le città keniote che riceveranno pioggia nelle prossime due ore, dai rovesci sugli altopiani agli scrosci della fascia costiera, in una classifica riordinata ogni ora.",
@@ -1592,7 +1592,7 @@
     "leadEmpty": "Dov'è il rovescio più forte del Kenya, sulla sponda del lago a ovest o sui versanti sotto la catena degli Aberdare? Appena arriva il nowcast, questa classifica ordina Nairobi, Kisumu, Eldoret, Nakuru e Mombasa per quantità di pioggia."
   },
   "heavy-rain-malaysia": {
-    "title": "Piogge intense in Malaysia — Classifica delle precipitazioni",
+    "title": "Piogge intense in Malaysia — classifica delle precipitazioni",
     "label": "Malaysia",
     "metaTitle": "Piogge intense in Malaysia — le città più bagnate ora",
     "metaDesc": "Classifica delle piogge in tempo reale per la Malaysia: gli acquazzoni del tengkujuh sulla costa orientale e i temporali pomeridiani del Sarawak, riordinata ogni ora.",
@@ -1600,7 +1600,7 @@
     "leadEmpty": "Da che parte del Paese sta piovendo adesso — sulla costa orientale inzuppata dal tengkujuh o sull'altra sponda del Mar Cinese Meridionale? Appena arrivano i dati, questa classifica ordina Kuantan, Kota Bharu, Kuching, Sandakan e altre città per pioggia."
   },
   "heavy-rain-mexico": {
-    "title": "Piogge Intense in Messico — Classifica Live",
+    "title": "Piogge intense in Messico — classifica in diretta",
     "label": "Messico",
     "metaTitle": "Piogge intense in Messico — le città più piovose in diretta",
     "metaDesc": "Classifica della pioggia in tempo reale per il Messico: dove le prossime due ore portano più acqua, dalla costa del Golfo al versante pacifico sotto il monsone estivo, aggiornata ogni ora.",
@@ -1608,7 +1608,7 @@
     "leadEmpty": "La Sierra Madre divide in due la pioggia del paese: il lato del Golfo raccoglie l'umidità da est, il versante pacifico aspetta il monsone e i sistemi tropicali che lo seguono. Quando arriva il nowcast, la classifica ordina Città del Messico, Veracruz, Villahermosa, Acapulco e altre per millimetri."
   },
   "heavy-rain-mozambique": {
-    "title": "Pioggia in Mozambico — Nowcast in diretta",
+    "title": "Pioggia in Mozambico — nowcast in diretta",
     "label": "Mozambico",
     "metaTitle": "Pioggia in Mozambico — il nowcast delle grandi città",
     "metaDesc": "Nowcast delle piogge per le maggiori città del Mozambico, con i temporali seguiti dal Rovuma all'estremo nord fino alla valle del Save a sud, con dati nuovi ogni ora.",
@@ -1616,7 +1616,7 @@
     "leadEmpty": "Quanta pioggia è diretta verso la costa del Canale di Mozambico nelle prossime due ore? Quando il nowcast si sarà completato, questa pagina in diretta ordinerà Beira, Quelimane, Nacala, Pemba e Inhambane per pioggia prevista."
   },
   "heavy-rain-nigeria": {
-    "title": "Piogge intense in Nigeria — Classifica delle precipitazioni in diretta",
+    "title": "Piogge intense in Nigeria — classifica delle precipitazioni in diretta",
     "label": "Nigeria",
     "metaTitle": "Piogge intense in Nigeria — dove cade di più adesso",
     "metaDesc": "Classifica nowcast delle piogge per la Nigeria: le città attese dalle precipitazioni più forti nelle prossime due ore nei mesi del monsone, aggiornata ogni ora.",
@@ -1624,7 +1624,7 @@
     "leadEmpty": "Nelle prossime due ore la pioggia più forte della Nigeria può cadere ovunque, dai canali costieri all'altopiano di Mambilla. Quando il nowcast si aggiorna, questa classifica elenca Port Harcourt, Warri, Calabar e Uyo per pioggia prevista."
   },
   "heavy-rain-norway": {
-    "title": "Pioggia intensa in Norvegia — classifica in tempo reale",
+    "title": "Piogge intense in Norvegia — classifica in diretta",
     "label": "Norvegia",
     "metaTitle": "Pioggia intensa in Norvegia — le località più bagnate in tempo reale",
     "metaDesc": "Classifica della pioggia in tempo reale per la Norvegia: dove le prossime due ore porteranno più acqua quando l'umidità atlantica risale i versanti occidentali, aggiornata ogni ora.",
@@ -1632,7 +1632,7 @@
     "leadEmpty": "Bergen prende circa 2.250 mm all'anno e una volta ha messo insieme 85 giorni di fila senza uno asciutto: i versanti occidentali strizzano ogni fronte atlantico che li raggiunge. Appena arriva il nowcast la classifica ordina Bergen, Ålesund, Florø, Stavanger e le altre per millimetri."
   },
   "heavy-rain-pakistan": {
-    "title": "Piogge intense in Pakistan — classifica live",
+    "title": "Piogge intense in Pakistan — classifica in diretta",
     "label": "Pakistan",
     "metaTitle": "Piogge intense in Pakistan — le città più piovose in diretta",
     "metaDesc": "Classifica della pioggia in tempo reale per il Pakistan: dove le prossime due ore portano più acqua, dalla pianura del Punjab al delta del Sindh sotto il monsone estivo, aggiornata ogni ora.",
@@ -1640,7 +1640,7 @@
     "leadEmpty": "In Pakistan la pioggia è questione di settimane, non di mesi: il monsone arriva da sudest, si rompe sulle propaggini dell'Himalaya e lascia il Belucistan quasi intatto. Appena arriva il nowcast, la classifica ordina Karachi, Lahore, Islamabad, Peshawar e altre per millimetri."
   },
   "heavy-rain-panama": {
-    "title": "Piogge intense a Panama — Monitoraggio in diretta",
+    "title": "Piogge intense a Panama — monitoraggio in diretta",
     "label": "Panama",
     "metaTitle": "Pioggia a Panama — dove i rovesci sono più forti adesso",
     "metaDesc": "Uno sguardo a breve termine sulle città panamensi sotto la pioggia più intensa nelle ore immediate, non un quadro stagionale, con l'ordine ricontrollato ogni ora.",
@@ -1656,7 +1656,7 @@
     "leadEmpty": "Dove piove di più nelle Filippine in questo momento — a Luzon o nelle Visayas? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Manila, Baguio, Cebu, Davao e altre città per quantità di pioggia."
   },
   "heavy-rain-singapore": {
-    "title": "Piogge intense a Singapore — Classifica in diretta",
+    "title": "Piogge intense a Singapore — classifica in diretta",
     "label": "Singapore",
     "metaTitle": "Piogge intense a Singapore — i quartieri più bagnati",
     "metaDesc": "Nowcast delle piogge per i quartieri di Singapore: un controllo rapido su quali zone stanno prendendo il rovescio mentre il resto dell'isola resta asciutto, ogni ora.",
@@ -1664,7 +1664,7 @@
     "leadEmpty": "Qui la pioggia cade a macchie: il bacino centrale può essere sotto un rovescio mentre i quartieri orientali restano asciutti. Con i primi dati del nowcast, questa classifica ordina Bukit Timah, Ang Mo Kio, Clementi, Changi e altre località per pioggia."
   },
   "heavy-rain-sri-lanka": {
-    "title": "Piogge intense in Sri Lanka — Monitoraggio in diretta",
+    "title": "Piogge intense in Sri Lanka — monitoraggio in diretta",
     "label": "Sri Lanka",
     "metaTitle": "Piogge in Sri Lanka — le città più colpite in diretta",
     "metaDesc": "Nowcast delle piogge in tempo reale per lo Sri Lanka, per chi vuole capire se a prendersi l'acquazzone è la zona umida o le pianure orientali, riordinato ogni ora.",
@@ -1672,7 +1672,7 @@
     "leadEmpty": "La pioggia dell'isola cade più forte sulla zona umida sud-occidentale o sulle pianure orientali? La classifica si riempie con il primo nowcast: Colombo, Ratnapura, Galle, Kalutara e Matara, dalla città più bagnata."
   },
   "heavy-rain-sweden": {
-    "title": "Pioggia intensa in Svezia — classifica in tempo reale",
+    "title": "Piogge intense in Svezia — classifica in diretta",
     "label": "Svezia",
     "metaTitle": "Pioggia intensa in Svezia — le località più bagnate in tempo reale",
     "metaDesc": "Classifica della pioggia in tempo reale per la Svezia: dove le prossime due ore porteranno più acqua, dal temporale estivo fermo nell'interno ai fronti atlantici della costa occidentale, aggiornata ogni ora.",
@@ -1680,7 +1680,7 @@
     "leadEmpty": "Un temporale fermo può scaricare la pioggia di un mese su una località svedese mentre quella accanto resta asciutta: per questo qui si ordina località per località e non per contea. Le cifre seguiranno appena arriva il nowcast."
   },
   "heavy-rain-taiwan": {
-    "title": "Rovesci a Taiwan — Monitoraggio pioggia in tempo reale",
+    "title": "Rovesci a Taiwan — monitoraggio pioggia in tempo reale",
     "label": "Taiwan",
     "metaTitle": "Rovesci a Taiwan — classifica delle piogge sull'isola",
     "metaDesc": "Nowcast delle piogge per le maggiori città di Taiwan: piogge delle prugne, tifoni estivi e monsone di nord-est, con la classifica ricostruita ogni ora sui dati in diretta.",
@@ -1688,7 +1688,7 @@
     "leadEmpty": "Keelung e la piana di Lanyang prendono il tempo più piovoso dell'isola più spesso di qualunque altro luogo. Quando arrivano i dati del nowcast, questo quadro ordina Keelung, Yilan, Hualien, Pingtung e altre città per la pioggia attesa."
   },
   "heavy-rain-tanzania": {
-    "title": "Piogge intense in Tanzania — Classifica in diretta",
+    "title": "Piogge intense in Tanzania — classifica in diretta",
     "label": "Tanzania",
     "metaTitle": "Piogge vuli e masika in Tanzania — il nowcast ogni ora",
     "metaDesc": "Nowcast delle piogge per la Tanzania: quali grandi città attendono le precipitazioni più forti, nelle piogge brevi vuli o nel pieno della stagione umida, aggiornato ogni ora.",
@@ -1696,7 +1696,7 @@
     "leadEmpty": "Quale città tanzaniana sta per ricevere il rovescio più forte? Non appena il nowcast avrà dei valori, questa pagina ordinerà Mwanza, Bukoba, Morogoro, Mbeya e Arusha per la pioggia attesa nelle prossime due ore."
   },
   "heavy-rain-uganda": {
-    "title": "Piogge intense in Uganda — Monitoraggio dei rovesci in diretta",
+    "title": "Piogge intense in Uganda — monitoraggio dei rovesci in diretta",
     "label": "Uganda",
     "metaTitle": "Piogge in Uganda — le città più bagnate sul lago",
     "metaDesc": "Classifica delle piogge per l'Uganda nelle due stagioni umide, da marzo a maggio e da settembre a novembre: quali città sono sotto il prossimo temporale, con un nuovo ordine ogni ora.",
@@ -1712,7 +1712,7 @@
     "leadEmpty": "Dove piove di più nel Regno Unito in questo momento — sulle colline occidentali o al sud? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Cardiff, Manchester, Glasgow, Belfast e altre città per quantità di pioggia."
   },
   "heavy-rain-vietnam": {
-    "title": "Piogge intense in Vietnam — Classifica in tempo reale",
+    "title": "Piogge intense in Vietnam — classifica in tempo reale",
     "label": "Vietnam",
     "metaTitle": "Piogge intense in Vietnam — pioggia città per città",
     "metaDesc": "Nowcast delle piogge per il Vietnam, per chi guarda alla costa centrale, dove le nubi addossate alla Catena Annamita scaricano le precipitazioni più forti del Paese.",
@@ -1720,7 +1720,7 @@
     "leadEmpty": "La pioggia più forte è ferma sul passo di Hải Vân o più a sud lungo la costa? Quando arrivano i dati del nowcast, questo quadro in diretta ordina Huế, Đà Nẵng, Quy Nhơn, Nha Trang e altre città per la pioggia attesa nelle prossime due ore."
   },
   "mugginess-hong-kong": {
-    "title": "Afa a Hong Kong — Classifica del punto di rugiada",
+    "title": "Afa a Hong Kong — classifica del punto di rugiada",
     "label": "Hong Kong",
     "metaTitle": "Afa a Hong Kong — dove l'aria è più pesante",
     "metaDesc": "Le percentuali di umidità lo nascondono, il punto di rugiada no: questa classifica mostra quali distretti di Hong Kong hanno l'aria più pesante adesso, rifatta ogni ora.",
@@ -1728,7 +1728,7 @@
     "leadEmpty": "Gli umidi venti meridionali di primavera e il monsone estivo lasciano il territorio appiccicoso per giorni interi. Con i primi dati, questa classifica ordina Tsim Sha Tsui, Kwun Tong, Tuen Mun, Cheung Chau e altri distretti per punto di rugiada."
   },
   "mugginess-india": {
-    "title": "Afa in India — Classifica umidità in diretta",
+    "title": "Afa in India — classifica umidità in diretta",
     "label": "India",
     "metaTitle": "Afa in India — dove l'aria è più opprimente in diretta",
     "metaDesc": "Classifica dell'afa in tempo reale per l'India: dove l'aria è più opprimente in questo momento, in base al punto di rugiada, lungo le coste e la pianura del Gange, aggiornata ogni ora.",
@@ -1744,7 +1744,7 @@
     "leadEmpty": "Che «mushiatsui» sia una parola diversa da «atsui» ha un motivo: a rendere insonne un agosto giapponese è il punto di rugiada, non il termometro, e il mare lo tiene alto ben oltre la fine delle piogge del tsuyu. Appena arrivano i dati, questa classifica in tempo reale mette Tokyo, Osaka, Nagoya, Fukuoka e altre in ordine di quanto opprimente sia l'aria."
   },
   "mugginess-panama": {
-    "title": "Afa a Panama — Classifica del punto di rugiada",
+    "title": "Afa a Panama — classifica del punto di rugiada",
     "label": "Panama",
     "metaTitle": "Punto di rugiada a Panama — dove l'aria pesa di più",
     "metaDesc": "Classifica in diretta del punto di rugiada per Panama: dove l'aria è più opprimente in questo momento, dalla costa del golfo di Panama alle pianure dell'Azuero, ogni ora.",
@@ -1760,7 +1760,7 @@
     "leadEmpty": "Il PAGASA avverte sull'indice di calore e non sulla temperatura, perché sono i 34 °C con un punto di rugiada sui venticinque a far rientrare la gente in casa. Appena arrivano i dati, questa classifica in tempo reale mette Manila, Cebu, Davao, Zamboanga e altre in ordine di quanto opprimente sia l'aria."
   },
   "mugginess-singapore": {
-    "title": "Afa a Singapore — Punto di rugiada in diretta",
+    "title": "Afa a Singapore — punto di rugiada in diretta",
     "label": "Singapore",
     "metaTitle": "Afa a Singapore — i quartieri più opprimenti ora",
     "metaDesc": "A Singapore il punto di rugiada cala appena dopo il tramonto: a mezzanotte si soffoca come a metà pomeriggio. Qui i quartieri dell'isola in classifica, rifatta ogni ora.",
@@ -1768,7 +1768,7 @@
     "leadEmpty": "Anche su un'isola così piccola c'è sempre un quartiere più opprimente degli altri. Appena cominciano ad arrivare i valori del punto di rugiada, Woodlands, Yishun, Tampines, Jurong West e altre località prendono posto qui, dalla più afosa."
   },
   "mugginess-south-korea": {
-    "title": "Afa in Corea del Sud — Classifica del punto di rugiada",
+    "title": "Afa in Corea del Sud — classifica del punto di rugiada",
     "label": "Corea del Sud",
     "metaTitle": "Afa in Corea del Sud — dove l'aria pesa di più",
     "metaDesc": "Classifica del punto di rugiada per le settimane del jangma, quando la costa meridionale e Jeju non si rinfrescano di notte e l'aria di mare pesa: riordinata ogni ora.",
@@ -1776,7 +1776,7 @@
     "leadEmpty": "Durante il jangma le notti sulla costa meridionale non si rinfrescano quasi mai. Appena arrivano i dati, questa classifica in diretta ordina Busan, Yeosu, Mokpo, Jeju e altre città per punto di rugiada, mettendo in cima l'aria più pesante."
   },
   "mugginess-taiwan": {
-    "title": "Aria appiccicosa a Taiwan — Punto di rugiada in diretta",
+    "title": "Aria appiccicosa a Taiwan — punto di rugiada in diretta",
     "label": "Taiwan",
     "metaTitle": "Afa a Taiwan — dove il punto di rugiada sale di più",
     "metaDesc": "Classifica del punto di rugiada per Taiwan: mostra quali città diventano opprimenti per prime, di solito la piana di Chianan e la costa sud-occidentale attorno a Kaohsiung.",
@@ -1792,7 +1792,7 @@
     "leadEmpty": "Le ore più dure di Bangkok non sono le più calde. Il caldo culmina nel primo pomeriggio, ma il punto di rugiada regge per tutta la sera, e i quartieri centrali restituiscono di notte ciò che il loro cemento ha assorbito di giorno. Appena arrivano i dati, questa classifica in tempo reale mette Bangkok, Nonthaburi, Hat Yai, Pattaya e altre in ordine di quanto opprimente sia l'aria."
   },
   "mugginess-usa": {
-    "title": "Afa negli Stati Uniti — Classifica umidità in diretta",
+    "title": "Afa negli Stati Uniti — classifica umidità in diretta",
     "label": "Stati Uniti",
     "metaTitle": "Afa negli Stati Uniti — dove l'aria è più opprimente in diretta",
     "metaDesc": "Classifica dell'afa in tempo reale per gli Stati Uniti: dove l'aria è più opprimente in questo momento, in base al punto di rugiada, a partire dalla costa del Golfo, aggiornata ogni ora.",
@@ -1800,7 +1800,7 @@
     "leadEmpty": "Dove c'è più afa negli Stati Uniti adesso, sulla costa del Golfo o nel Midwest? Appena arrivano i dati, questa classifica in diretta ordina Houston, New Orleans, Miami, Chicago e altre città per punto di rugiada."
   },
   "mugginess-vietnam": {
-    "title": "Afa in Vietnam — Classifica del punto di rugiada in diretta",
+    "title": "Afa in Vietnam — classifica del punto di rugiada in diretta",
     "label": "Vietnam",
     "metaTitle": "Afa in Vietnam — il punto di rugiada nel Sud",
     "metaDesc": "Classifica dell'afa per il Vietnam: il delta del Mekong e la costa sul golfo di Thailandia trattengono l'aria più pesante, e questa pagina mostra dove si trova ora.",
@@ -1848,12 +1848,12 @@
     "leadEmpty": "La sensibilizzazione all'ambrosia è più diffusa in Ungheria che quasi ovunque altrove in Europa, e la pianura che la coltiva comincia a rilasciare in agosto. Appena arrivano le conte, Budapest, Szeged, Kecskemét, Debrecen, Pécs, Győr e Miskolc vengono ordinate qui dal carico più pesante in giù."
   },
   "pollen-japan": {
-    "title": "Polline in Giappone — Classifica allergie in diretta",
+    "title": "Polline in Giappone — classifica allergie in diretta",
     "label": "Giappone",
     "metaTitle": "Polline in Giappone — dove la concentrazione è più alta in diretta",
     "metaDesc": "Classifica del polline in tempo reale per il Giappone: dove il carico da febbre da fieno è più alto in questo momento, mentre il polline di cedro e cipresso raggiunge il picco, aggiornata ogni ora.",
     "leadCity": "In questo momento la maggiore concentrazione di polline in Giappone si registra a {city}, con {value} granuli/m³. Mentre il polline di sugi (cedro) e hinoki (cipresso) invade il Paese, questa classifica in diretta elenca le {count} città con il polline peggiore, aggiornata ogni ora.",
-    "leadEmpty": "Dove il polline è peggiore in Giappone in questo momento, nel Kanto o a ovest? Appena arrivano i dati, questa classifica in diretta ordina Tokyo, Osaka, Nagoya, Fukuoka e altre città per concentrazione di polline."
+    "leadEmpty": "Dove il polline è peggiore in Giappone in questo momento, nel Kantō o a ovest? Appena arrivano i dati, questa classifica in diretta ordina Tokyo, Osaka, Nagoya, Fukuoka e altre città per concentrazione di polline."
   },
   "pollen-norway": {
     "title": "Polline in Norvegia — classifica delle concentrazioni in diretta",
@@ -1880,7 +1880,7 @@
     "leadEmpty": "La stagione pollinica svedese viaggia verso nord, quindi dove colpisce più forte dipende tanto dalla settimana quanto dal luogo. Appena arrivano le conte, Malmö, Göteborg, Stoccolma, Uppsala, Örebro, Sundsvall e Umeå vengono ordinate qui dal carico più pesante in giù."
   },
   "pollen-uk": {
-    "title": "Polline nel Regno Unito — Classifica allergie in diretta",
+    "title": "Polline nel Regno Unito — classifica allergie in diretta",
     "label": "Regno Unito",
     "metaTitle": "Polline nel Regno Unito — dove la concentrazione è più alta in diretta",
     "metaDesc": "Classifica del polline in tempo reale per il Regno Unito: dove il carico da febbre da fieno è più alto in questo momento, aggiornata ogni ora.",
@@ -1888,7 +1888,7 @@
     "leadEmpty": "Dove il polline è peggiore nel Regno Unito in questo momento, nel sud o nelle Midlands? Appena arrivano i dati, questa classifica in diretta ordina Londra, Birmingham, Bristol, Nottingham e altre città per concentrazione di polline."
   },
   "pollen-usa": {
-    "title": "Polline negli Stati Uniti — Classifica allergie in diretta",
+    "title": "Polline negli Stati Uniti — classifica allergie in diretta",
     "label": "Stati Uniti",
     "metaTitle": "Polline negli Stati Uniti — dove la concentrazione è più alta in diretta",
     "metaDesc": "Classifica del polline in tempo reale per gli Stati Uniti: dove il carico allergenico è più alto in questo momento, dal Sud al Midwest, aggiornata ogni ora.",
@@ -1904,7 +1904,7 @@
     "leadEmpty": "L'acqua di balneazione del Mar Nero si scalda lentamente durante la primavera e conserva il calore fino a settembre. Appena i dati sono disponibili, questa pagina ordina Varna, Burgas, Nessebar, Pomorie e Primorsko per temperatura del mare."
   },
   "sea-temperature-croatia": {
-    "title": "Temperatura del mare in Croazia — Classifica in diretta",
+    "title": "Temperatura del mare in Croazia — classifica in diretta",
     "label": "Croazia",
     "metaTitle": "Temperatura del mare in Croazia — l'acqua di balneazione più calda in diretta",
     "metaDesc": "Classifica della temperatura del mare in tempo reale per la Croazia: dove l'acqua dell'Adriatico è più calda in questo momento, dall'Istria alla Dalmazia, aggiornata ogni ora.",
@@ -1912,7 +1912,7 @@
     "leadEmpty": "Dove il mare è più caldo in Croazia adesso, in Istria o in Dalmazia? Appena arrivano i dati, questa classifica in diretta ordina Spalato, Dubrovnik, Zara, Fiume e altre località per temperatura del mare."
   },
   "sea-temperature-cyprus": {
-    "title": "Temperatura del mare a Cipro — classifica in tempo reale",
+    "title": "Temperatura del mare a Cipro — classifica in diretta",
     "label": "Cipro",
     "metaTitle": "Temperatura del mare a Cipro — l'acqua più calda in diretta",
     "metaDesc": "Classifica in diretta della temperatura del mare a Cipro: quanto è caldo il Mediterraneo in ogni località balneare, dalla costa meridionale alle baie occidentali, con riordino ogni ora.",
@@ -1928,7 +1928,7 @@
     "leadEmpty": "Alessandria e Hurghada stanno nello stesso paese e in acque diverse: il Mediterraneo si raffredda durante l'inverno, il Mar Rosso quasi per nulla. Appena arrivano i dati, questa classifica ordina le città costiere egiziane per temperatura dell'acqua; quelle dell'interno non hanno alcun valore marino ed escono dall'elenco."
   },
   "sea-temperature-greece": {
-    "title": "Temperatura del mare in Grecia — Classifica in diretta",
+    "title": "Temperatura del mare in Grecia — classifica in diretta",
     "label": "Grecia",
     "metaTitle": "Temperatura del mare in Grecia — l'acqua di balneazione più calda in diretta",
     "metaDesc": "Classifica della temperatura del mare in tempo reale per la Grecia: dove l'acqua per il bagno è più calda in questo momento, tra l'Egeo e lo Ionio, aggiornata ogni ora.",
@@ -1936,7 +1936,7 @@
     "leadEmpty": "Dove il mare è più caldo in Grecia adesso, nell'Egeo o nello Ionio? Appena arrivano i dati, questa classifica in diretta ordina Atene, Salonicco, Iraklion, Rodi e altre località per temperatura del mare."
   },
   "sea-temperature-italy": {
-    "title": "Temperatura del mare in Italia — Classifica in diretta",
+    "title": "Temperatura del mare in Italia — classifica in diretta",
     "label": "Italia",
     "metaTitle": "Temperatura del mare in Italia — l'acqua di balneazione più calda in diretta",
     "metaDesc": "Classifica della temperatura del mare in tempo reale per l'Italia: dove l'acqua per il bagno è più calda in questo momento, dall'Adriatico alla Sicilia e alla Sardegna, aggiornata ogni ora.",
@@ -1944,7 +1944,7 @@
     "leadEmpty": "Dove il mare è più caldo in Italia adesso, nell'Adriatico o intorno alle isole? Appena arrivano i dati, questa classifica in diretta ordina Napoli, Palermo, Bari, Cagliari e altre località per temperatura del mare."
   },
   "sea-temperature-lebanon": {
-    "title": "Temperatura del mare in Libano — Classifica in diretta",
+    "title": "Temperatura del mare in Libano — classifica in diretta",
     "label": "Libano",
     "metaTitle": "Temperatura del mare in Libano — l'acqua più calda oggi",
     "metaDesc": "Temperature dell'acqua di balneazione lungo la costa mediterranea del Libano, ordinate dalla più calda per chi nuota da Tripoli fino a Tiro, aggiornate ogni ora.",
@@ -1952,7 +1952,7 @@
     "leadEmpty": "Le condizioni per il bagno cambiano lungo la strada costiera da nord a sud. Appena arrivano i dati sulla temperatura superficiale, questa pagina ordina Batroun, Biblo, Jounieh, Damour e Sidone per temperatura dell'acqua, dalla più calda, con controllo ogni ora."
   },
   "sea-temperature-spain": {
-    "title": "Temperatura del mare in Spagna — Classifica in diretta",
+    "title": "Temperatura del mare in Spagna — classifica in diretta",
     "label": "Spagna",
     "metaTitle": "Temperatura del mare in Spagna — l'acqua di balneazione più calda in diretta",
     "metaDesc": "Classifica della temperatura del mare in tempo reale per la Spagna: dove l'acqua per il bagno è più calda in questo momento, dal Mediterraneo alle Canarie, aggiornata ogni ora.",
@@ -1968,7 +1968,7 @@
     "leadEmpty": "La temperatura del mare thailandese si muove pochissimo nell'arco dell'anno: è il monsone, non l'acqua, a decidere su quale costa stare. Appena arrivano i dati, questa classifica ordina le città costiere thailandesi per temperatura dell'acqua; quelle dell'interno non hanno alcun valore marino ed escono dall'elenco."
   },
   "sea-temperature-turkey": {
-    "title": "Temperatura del mare in Turchia — Classifica in diretta",
+    "title": "Temperatura del mare in Turchia — classifica in diretta",
     "label": "Turchia",
     "metaTitle": "Temperatura del mare in Turchia — l'acqua di balneazione più calda in diretta",
     "metaDesc": "Classifica della temperatura del mare in tempo reale per la Turchia: dove l'acqua per il bagno è più calda in questo momento, dall'Egeo alla costa mediterranea, aggiornata ogni ora.",
@@ -1976,7 +1976,7 @@
     "leadEmpty": "Dove il mare è più caldo in Turchia adesso, sull'Egeo o sulla costa mediterranea? Appena arrivano i dati, questa classifica in diretta ordina Antalya, Smirne, Bodrum, Mersin e altre località per temperatura del mare."
   },
   "snow-austria": {
-    "title": "Neve fresca in Austria — classifica in tempo reale",
+    "title": "Neve fresca in Austria — classifica in diretta",
     "label": "Austria",
     "metaTitle": "Neve fresca in Austria — le località più nevose in diretta",
     "metaDesc": "Classifica della neve in tempo reale per l'Austria: dove cade più neve fresca in questo momento sul Tirolo e sulle Alpi, aggiornata ogni ora.",
@@ -1984,7 +1984,7 @@
     "leadEmpty": "Dove nevica di più in Austria in questo momento — sull'Arlberg o sui Tauri? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Innsbruck, St. Anton, Sölden, Lienz e altre località per neve fresca."
   },
   "snow-canada": {
-    "title": "Neve fresca in Canada — classifica in tempo reale",
+    "title": "Neve fresca in Canada — classifica in diretta",
     "label": "Canada",
     "metaTitle": "Neve fresca in Canada — le città più nevose in diretta",
     "metaDesc": "Classifica della neve in tempo reale per il Canada: dove cade più neve fresca in questo momento, dalle Montagne Rocciose alla fascia nevosa del Québec, aggiornata ogni ora.",
@@ -1992,7 +1992,7 @@
     "leadEmpty": "Dove nevica di più in Canada in questo momento — sulle Montagne Rocciose o nella fascia nevosa del Québec? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Québec, St. John's, Sudbury, Whistler e altre città per neve fresca."
   },
   "snow-denmark": {
-    "title": "Neve in Danimarca — classifica in tempo reale",
+    "title": "Neve in Danimarca — classifica in diretta",
     "label": "Danimarca",
     "metaTitle": "Neve in Danimarca — le località più innevate in tempo reale",
     "metaDesc": "Classifica della neve in tempo reale per la Danimarca: dove cade più neve fresca, da Bornholm in pieno Baltico ai campi aperti dello Jutland, aggiornata ogni ora.",
@@ -2000,7 +2000,7 @@
     "leadEmpty": "Bornholm è abbastanza dentro il Baltico da prendere in pieno una nevicata da est — nei primi mesi del 2010 i cumuli la isolarono per giorni — mentre lo Jutland riceve di solito la versione atlantica, più mite. I totali ordineranno le località appena disponibili."
   },
   "snow-finland": {
-    "title": "Neve fresca in Finlandia — classifica in tempo reale",
+    "title": "Neve fresca in Finlandia — classifica in diretta",
     "label": "Finlandia",
     "metaTitle": "Neve fresca in Finlandia — le cittadine più nevose in diretta",
     "metaDesc": "Classifica della neve in tempo reale per la Finlandia: dove cade più neve fresca in questo momento, dalla Lapponia verso sud, aggiornata ogni ora.",
@@ -2008,7 +2008,7 @@
     "leadEmpty": "Dove nevica di più in Finlandia in questo momento — in Lapponia o al sud? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Levi, Kuusamo, Rovaniemi, Kajaani e altre località per neve fresca."
   },
   "snow-iceland": {
-    "title": "Neve in Islanda — classifica in tempo reale",
+    "title": "Neve in Islanda — classifica in diretta",
     "label": "Islanda",
     "metaTitle": "Neve in Islanda — i punti più innevati in tempo reale",
     "metaDesc": "Classifica della neve in tempo reale per l'Islanda: dove cade più neve fresca, dalla penisola di Tröllaskagi a nord ai valichi di montagna, aggiornata ogni ora.",
@@ -2016,7 +2016,7 @@
     "leadEmpty": "In Islanda la domanda raramente è quanta neve ci sia, ma quale strada chiuda: l'Öxnadalsheiði e i valichi del nord chiudono per una nevicata che la capitale noterebbe appena. I totali ordineranno i punti appena disponibili."
   },
   "snow-japan": {
-    "title": "Neve fresca in Giappone — classifica in tempo reale",
+    "title": "Neve fresca in Giappone — classifica in diretta",
     "label": "Giappone",
     "metaTitle": "Neve fresca in Giappone — le città più nevose in diretta",
     "metaDesc": "Classifica della neve in tempo reale per il Giappone: dove cade più neve fresca in questo momento, dall'Hokkaidō alla costa del Mar del Giappone, aggiornata ogni ora.",
@@ -2024,7 +2024,7 @@
     "leadEmpty": "Dove nevica di più in Giappone in questo momento — nell'Hokkaidō o sulla costa del Mar del Giappone? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Sapporo, Aomori, Niigata, Nagano e altre città per neve fresca."
   },
   "snow-norway": {
-    "title": "Neve fresca in Norvegia — classifica in tempo reale",
+    "title": "Neve fresca in Norvegia — classifica in diretta",
     "label": "Norvegia",
     "metaTitle": "Neve fresca in Norvegia — le cittadine più nevose in diretta",
     "metaDesc": "Classifica della neve in tempo reale per la Norvegia: dove cade più neve fresca in questo momento, dalle montagne occidentali all'estremo nord, aggiornata ogni ora.",
@@ -2032,7 +2032,7 @@
     "leadEmpty": "Dove nevica di più in Norvegia in questo momento — sulle montagne o al nord? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Tromsø, Lillehammer, Bodø, Røros e altre località per neve fresca."
   },
   "snow-poland": {
-    "title": "Neve fresca in Polonia — classifica in tempo reale",
+    "title": "Neve fresca in Polonia — classifica in diretta",
     "label": "Polonia",
     "metaTitle": "Neve in Polonia — dove ne cadrà di più nei prossimi giorni",
     "metaDesc": "Previsione di neve fresca a sette giorni per la Polonia: le città ordinate per quantità di neve attesa, dalla più abbondante, con i valori ricontrollati ogni ora.",
@@ -2048,7 +2048,7 @@
     "leadEmpty": "Questa pagina si riempirà appena saranno caricate le previsioni a sette giorni, ordinando Brașov, Miercurea Ciuc, Sibiu, Suceava e Baia Mare in base allo spessore di neve fresca atteso nella settimana che viene."
   },
   "snow-russia": {
-    "title": "Neve fresca in Russia — Classifica in diretta",
+    "title": "Neve fresca in Russia — classifica in diretta",
     "label": "Russia",
     "metaTitle": "Neve fresca in Russia — le città più nevose in diretta",
     "metaDesc": "Classifica della neve in tempo reale per la Russia: dove cade più neve fresca in questo momento, dalla pianura europea alla Siberia, aggiornata ogni ora.",
@@ -2056,7 +2056,7 @@
     "leadEmpty": "Dove nevica di più in Russia in questo momento, nella pianura europea o in Siberia? Appena arrivano i dati, questa classifica in diretta ordina Mosca, Ekaterinburg, Novosibirsk, Murmansk e altre città per neve fresca."
   },
   "snow-slovakia": {
-    "title": "Neve fresca in Slovacchia — classifica in tempo reale",
+    "title": "Neve fresca in Slovacchia — classifica in diretta",
     "label": "Slovacchia",
     "metaTitle": "Neve in Slovacchia — quali località ne attendono di più",
     "metaDesc": "Previsione di neve fresca a sette giorni per la Slovacchia, dagli Alti Tatra e dall'Orava fino alle località dello Spiš e del Liptov, con i totali ricalcolati ogni ora.",
@@ -2072,7 +2072,7 @@
     "leadEmpty": "Quanta neve cada qui lo decide la quota: le località di fondovalle possono restare all'asciutto mentre le creste sopra di loro si riempiono. La classifica si riempie via via che arrivano le previsioni, disponendo Jesenice, Kranj, Škofja Loka, Velenje e Celje secondo la neve attesa."
   },
   "snow-sweden": {
-    "title": "Neve fresca in Svezia — classifica in tempo reale",
+    "title": "Neve fresca in Svezia — classifica in diretta",
     "label": "Svezia",
     "metaTitle": "Neve fresca in Svezia — le cittadine più nevose in diretta",
     "metaDesc": "Classifica della neve in tempo reale per la Svezia: dove cade più neve fresca in questo momento, dalle alture del Norrland al sud, aggiornata ogni ora.",
@@ -2080,7 +2080,7 @@
     "leadEmpty": "Dove nevica di più in Svezia in questo momento — sulle alture del Norrland o al sud? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Kiruna, Östersund, Åre, Umeå e altre località per neve fresca."
   },
   "snow-switzerland": {
-    "title": "Neve fresca in Svizzera — classifica in tempo reale",
+    "title": "Neve fresca in Svizzera — classifica in diretta",
     "label": "Svizzera",
     "metaTitle": "Neve fresca in Svizzera — le località più nevose in diretta",
     "metaDesc": "Classifica della neve in tempo reale per la Svizzera: dove cade più neve fresca in questo momento sulle Alpi, aggiornata ogni ora.",
@@ -2088,7 +2088,7 @@
     "leadEmpty": "Dove nevica di più in Svizzera in questo momento — nel Vallese o nei Grigioni? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Davos, Zermatt, St. Moritz, Andermatt e altre località per neve fresca."
   },
   "snow-usa": {
-    "title": "Neve fresca negli Stati Uniti — Classifica in diretta",
+    "title": "Neve fresca negli Stati Uniti — classifica in diretta",
     "label": "Stati Uniti",
     "metaTitle": "Neve fresca negli Stati Uniti — le città più nevose in diretta",
     "metaDesc": "Classifica della neve in tempo reale per gli Stati Uniti: dove cade più neve fresca in questo momento, dalle Montagne Rocciose alla fascia nevosa dei Grandi Laghi, aggiornata ogni ora.",
@@ -2104,7 +2104,7 @@
     "leadEmpty": "Il pampero entra dietro un fronte freddo e può far scendere la temperatura di quindici gradi in un'ora; la sudestada spinge il Río de la Plata contro Buenos Aires. Appena arrivano le misure, la classifica ordina le città argentine per velocità del vento."
   },
   "storm-australia": {
-    "title": "Tempeste in Australia — Vento e pioggia in diretta",
+    "title": "Tempeste in Australia — vento e pioggia in diretta",
     "label": "Australia",
     "metaTitle": "Tempeste in Australia — le città più ventose in diretta",
     "metaDesc": "Classifica del vento in tempo reale per l'Australia: le città più ventose mentre le depressioni della costa orientale e i cicloni tropicali attraversano il Paese, aggiornata ogni ora.",
@@ -2120,7 +2120,7 @@
     "leadEmpty": "Questa classifica attende le prime misurazioni del vento. Quando arriveranno, Ostenda, Bruges, Gand e Bruxelles prenderanno posto secondo la velocità del vento, con la costa esposta del Mare del Nord di solito davanti all'interno riparato."
   },
   "storm-brazil": {
-    "title": "Tempeste di Vento in Brasile — Classifica Live",
+    "title": "Tempeste di vento in Brasile — classifica live",
     "label": "Brasile",
     "metaTitle": "Tempeste di vento in Brasile — le città più ventose in diretta",
     "metaDesc": "Classifica del vento in tempo reale per il Brasile: quali città prendono il vento più forte quando i cicloni meridionali si formano al largo, dal Rio Grande do Sul alla costa di San Paolo, aggiornata ogni ora.",
@@ -2136,7 +2136,7 @@
     "leadEmpty": "Guangdong, Fujian e Zhejiang guardano il Pacifico aperto e si prendono quasi tutto quello che una stagione manda; Hainan sta più in fuori di tutti. I rilevamenti le ordineranno per velocità del vento appena arrivano."
   },
   "storm-cuba": {
-    "title": "Tempeste a Cuba — Monitoraggio del vento in diretta",
+    "title": "Tempeste a Cuba — monitoraggio del vento in diretta",
     "label": "Cuba",
     "metaTitle": "Tempeste a Cuba — velocità del vento città per città",
     "metaDesc": "La velocità del vento attuale in ogni grande città cubana, dalla più forte, dai cayos settentrionali al Passaggio di Sopravento, con la classifica rifatta ogni ora.",
@@ -2152,7 +2152,7 @@
     "leadEmpty": "Le velocità del vento non sono ancora arrivate. Quando lo saranno, Praga, Pilsen, Ústí nad Labem, Liberec e Hradec Králové verranno ordinate a partire dal vento più forte, con i centri di crinale di solito nelle prime posizioni."
   },
   "storm-denmark": {
-    "title": "Tempesta in Danimarca — classifica del vento in tempo reale",
+    "title": "Tempeste in Danimarca — classifica del vento in tempo reale",
     "label": "Danimarca",
     "metaTitle": "Tempesta in Danimarca — le località più ventose in tempo reale",
     "metaDesc": "Classifica del vento in tempo reale per la Danimarca: dove soffia più forte quando le depressioni attraversano il mare del Nord, dalle dune dello Jutland all'Øresund, aggiornata ogni ora.",
@@ -2160,7 +2160,7 @@
     "leadEmpty": "Skagen, dove lo Skagerrak incontra il Kattegat, di solito vince una tempesta danese, ma un vento da ovest arriva prima a Esbjerg e a Hvide Sande. Appena arrivano i rilevamenti la classifica le ordina per velocità del vento."
   },
   "storm-dominican-republic": {
-    "title": "Tempeste nella Repubblica Dominicana — Venti in diretta",
+    "title": "Tempeste nella Repubblica Dominicana — venti in diretta",
     "label": "Repubblica Dominicana",
     "metaTitle": "Vento nella Repubblica Dominicana — dove soffia più forte",
     "metaDesc": "Classifica del vento in diretta per la Repubblica Dominicana: una lettura semplice di quanto soffia in ogni città, ordinata dalla più ventosa e ricostruita ogni ora.",
@@ -2176,7 +2176,7 @@
     "leadEmpty": "Quanto è tempestosa la Francia in questo momento — la costa atlantica o il Mistral del sud? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Brest, Marsiglia, Nantes, Lilla e altre città per velocità del vento."
   },
   "storm-greece": {
-    "title": "Tempeste in Grecia — Vento e pioggia in diretta",
+    "title": "Tempeste in Grecia — vento e pioggia in diretta",
     "label": "Grecia",
     "metaTitle": "Tempeste in Grecia — le città più ventose in diretta",
     "metaDesc": "Classifica del vento in tempo reale per la Grecia: le città più ventose mentre il meltemi soffia impetuoso sull'Egeo, aggiornata ogni ora.",
@@ -2208,7 +2208,7 @@
     "leadEmpty": "Quanto è tempestosa l'Irlanda in questo momento — l'ovest atlantico o l'est? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Galway, Cork, Limerick, Dublino e altre città per velocità del vento."
   },
   "storm-italy": {
-    "title": "Tempeste in Italia — Vento e pioggia in diretta",
+    "title": "Tempeste in Italia — vento e pioggia in diretta",
     "label": "Italia",
     "metaTitle": "Tempeste in Italia — le città più ventose in diretta",
     "metaDesc": "Classifica del vento in tempo reale per l'Italia: le città più ventose dalla costa ligure al Sud, mentre soffiano la tramontana e il libeccio, aggiornata ogni ora.",
@@ -2216,7 +2216,7 @@
     "leadEmpty": "Quanto è tempestosa l'Italia in questo momento, sulla costa nord-occidentale o al Sud? Appena arrivano i dati, questa classifica in diretta ordina Genova, Trieste, Cagliari, Bari e altre città per velocità del vento."
   },
   "storm-jamaica": {
-    "title": "Venti forti in Giamaica — Classifica in diretta",
+    "title": "Venti forti in Giamaica — classifica in diretta",
     "label": "Giamaica",
     "metaTitle": "Vento in Giamaica — le città più ventose ora per ora",
     "metaDesc": "Uno sguardo in diretta a dove il vento è più forte in Giamaica: gli alisei di nord-est, i sistemi tropicali dell'estate e i fronti invernali, città per città, ogni ora.",
@@ -2224,15 +2224,15 @@
     "leadEmpty": "Le brezze della Giamaica hanno nomi tutti loro: la Doctor Breeze che di giorno arriva dal mare, l'Undertaker's Breeze che di notte scende dalle colline. Quando arrivano i dati, questo elenco in diretta mette Kingston, Montego Bay, Spanish Town, Portmore e Mandeville in ordine di vento."
   },
   "storm-japan": {
-    "title": "Tempeste e tifoni in Giappone — Vento e pioggia in diretta",
+    "title": "Tempeste e tifoni in Giappone — vento e pioggia in diretta",
     "label": "Giappone",
     "metaTitle": "Tempeste in Giappone — le città più ventose in diretta",
     "metaDesc": "Classifica del vento in tempo reale per il Giappone: le città più ventose mentre tifoni e fronti stagionali risalgono l'arcipelago, aggiornata ogni ora.",
     "leadCity": "In questo momento la località più ventosa del Giappone è {city}, con {value} km/h. Mentre tifoni e fronti stagionali risalgono l'arcipelago, questa classifica in diretta elenca le {count} città più ventose del Paese, aggiornata ogni ora.",
-    "leadEmpty": "Quanto è tempestoso il Giappone in questo momento, tra Okinawa e Kyushu o sulla costa del Pacifico? Appena arrivano i dati, questa classifica in diretta ordina Naha, Kagoshima, Tokyo, Osaka e altre città per velocità del vento."
+    "leadEmpty": "Quanto è tempestoso il Giappone in questo momento, tra Okinawa e Kyūshū o sulla costa del Pacifico? Appena arrivano i dati, questa classifica in diretta ordina Naha, Kagoshima, Tokyo, Osaka e altre città per velocità del vento."
   },
   "storm-mexico": {
-    "title": "Uragani e Tempeste in Messico — Classifica del Vento Live",
+    "title": "Uragani e tempeste in Messico — classifica del vento live",
     "label": "Messico",
     "metaTitle": "Uragani e tempeste in Messico — le città più ventose in diretta",
     "metaDesc": "Classifica del vento in tempo reale per il Messico: quali città prendono il vento più forte, dalla costa pacifica degli uragani allo Yucatán e al Golfo, aggiornata ogni ora.",
@@ -2264,7 +2264,7 @@
     "leadEmpty": "In questo momento il vento più forte soffia sulla costa della Pomerania oppure è l'halny a scendere dai Tatra? Quando cominceranno ad arrivare le misurazioni, questa classifica ordinerà Danzica, Stettino, Gdynia, Koszalin e altre città per velocità del vento."
   },
   "storm-portugal": {
-    "title": "Tempeste in Portogallo — Vento e pioggia in diretta",
+    "title": "Tempeste in Portogallo — vento e pioggia in diretta",
     "label": "Portogallo",
     "metaTitle": "Tempeste in Portogallo — le città più ventose in diretta",
     "metaDesc": "Classifica del vento in tempo reale per il Portogallo: le città più ventose mentre le perturbazioni atlantiche spazzano la costa, dal nord all'Algarve, aggiornata ogni ora.",
@@ -2280,7 +2280,7 @@
     "leadEmpty": "Il crivăț è il vento invernale della Romania: entra da nord-est sulla pianura moldava e prende velocità dove il Siret confluisce nel Danubio. Quando arriveranno le velocità, questa pagina ordinerà Costanza, Tulcea, Galați, Brăila e Buzău, dalla più ventosa."
   },
   "storm-spain": {
-    "title": "Tempeste in Spagna — Vento e pioggia in diretta",
+    "title": "Tempeste in Spagna — vento e pioggia in diretta",
     "label": "Spagna",
     "metaTitle": "Tempeste in Spagna — le città più ventose in diretta",
     "metaDesc": "Classifica del vento in tempo reale per la Spagna: le città più ventose dal nord-ovest atlantico allo Stretto di Gibilterra e al Mediterraneo, aggiornata ogni ora.",
@@ -2288,7 +2288,7 @@
     "leadEmpty": "Quanto è tempestosa la Spagna in questo momento, in Galizia o sullo Stretto di Gibilterra? Appena arrivano i dati, questa classifica in diretta ordina La Coruña, Bilbao, Tarifa, Barcellona e altre città per velocità del vento."
   },
   "storm-sweden": {
-    "title": "Tempesta in Svezia — classifica del vento in tempo reale",
+    "title": "Tempeste in Svezia — classifica del vento in tempo reale",
     "label": "Svezia",
     "metaTitle": "Tempesta in Svezia — le località più ventose in tempo reale",
     "metaDesc": "Classifica del vento in tempo reale per la Svezia: dove soffia più forte quando arrivano le depressioni atlantiche, dalla costa della Scania al golfo di Botnia, aggiornata ogni ora.",
@@ -2307,12 +2307,12 @@
     "title": "Tempeste in Ucraina — vento e pioggia in tempo reale",
     "label": "Ucraina",
     "metaTitle": "Tempeste in Ucraina — le città con il vento più forte",
-    "metaDesc": "Classifica del vento in tempo reale per l'Ucraina: quali città stanno prendendo le raffiche più forti, dalla riva dell'Azov alla pianura di Kharkiv, con le più ventose in testa.",
+    "metaDesc": "Classifica del vento in tempo reale per l'Ucraina: quali città stanno prendendo le raffiche più forti, dalla riva dell'Azov alla pianura di Charkiv, con le più ventose in testa.",
     "leadCity": "Un vento di {value} km/h mette {city} in testa alla classifica delle tempeste in Ucraina. Poco lo ostacola: la steppa aperta, gli ampi bacini del Dnepr e la riva bassa del Mar d'Azov lo lasciano correre, e le burrasche autunnali ammassano l'acqua nelle secche dell'Azov; {count} città, aggiornate una volta all'ora.",
-    "leadEmpty": "Le burrasche ucraine corrono indisturbate sulla steppa aperta, sopra i bacini del Dnepr e lungo la riva bassa del Mar d'Azov. Non appena gli anemometri trasmetteranno i dati, questa tabella allineerà Kharkiv, Dnipro, Poltava e Vinnytsia per velocità del vento."
+    "leadEmpty": "Le burrasche ucraine corrono indisturbate sulla steppa aperta, sopra i bacini del Dnepr e lungo la riva bassa del Mar d'Azov. Non appena gli anemometri trasmetteranno i dati, questa tabella allineerà Charkiv, Dnipro, Poltava e Vinnytsia per velocità del vento."
   },
   "sunshine-hours-australia": {
-    "title": "Ore di sole in Australia — Classifica in diretta",
+    "title": "Ore di sole in Australia — classifica in diretta",
     "label": "Australia",
     "metaTitle": "Ore di sole in Australia — le città più soleggiate in diretta",
     "metaDesc": "Classifica del sole in tempo reale per l'Australia: dove il sole ha brillato più a lungo oggi, dall'entroterra alle coste, aggiornata ogni ora.",
@@ -2320,7 +2320,7 @@
     "leadEmpty": "Dove c'è più sole in Australia oggi, nell'entroterra o sulla costa? Appena arrivano i dati, questa classifica in diretta ordina Perth, Adelaide, Alice Springs, Brisbane e altre città per ore di sole."
   },
   "sunshine-hours-egypt": {
-    "title": "Ore di sole in Egitto — Classifica in diretta",
+    "title": "Ore di sole in Egitto — classifica in diretta",
     "label": "Egitto",
     "metaTitle": "Ore di sole in Egitto — le città più soleggiate in diretta",
     "metaDesc": "Classifica del sole in tempo reale per l'Egitto: dove il sole ha brillato più a lungo oggi, lungo il Nilo e nel deserto, aggiornata ogni ora.",
@@ -2328,7 +2328,7 @@
     "leadEmpty": "Dove c'è più sole in Egitto oggi, nel deserto o sulla costa? Appena arrivano i dati, questa classifica in diretta ordina Assuan, Luxor, Il Cairo, Asyut e altre città per ore di sole."
   },
   "sunshine-hours-spain": {
-    "title": "Ore di sole in Spagna — Classifica in diretta",
+    "title": "Ore di sole in Spagna — classifica in diretta",
     "label": "Spagna",
     "metaTitle": "Ore di sole in Spagna — le città più soleggiate in diretta",
     "metaDesc": "Classifica del sole in tempo reale per la Spagna: dove il sole ha brillato più a lungo oggi, dall'Andalusia all'altopiano centrale, aggiornata ogni ora.",
@@ -2384,7 +2384,7 @@
     "leadEmpty": "Dove le notti sono più calde in Israele adesso — sulla costa mediterranea o nella valle del Giordano? Appena arrivano i dati, questa classifica in diretta ordina Tel Aviv, Gerusalemme, Haifa, Eilat e altri per minima notturna."
   },
   "tropical-nights-italy": {
-    "title": "Notti tropicali in Italia — Classifica in diretta",
+    "title": "Notti tropicali in Italia — classifica in diretta",
     "label": "Italia",
     "metaTitle": "Notti tropicali in Italia — dove le notti restano più calde in diretta",
     "metaDesc": "Classifica delle notti tropicali in tempo reale per l'Italia: dove la minima notturna resta più alta in questo momento, tra le coste e la pianura padana, aggiornata ogni ora.",
@@ -2424,7 +2424,7 @@
     "leadEmpty": "Dove le notti sono più calde in Corea del Sud adesso — nel denso centro di Seul o sulla costa meridionale? Appena arrivano i dati, questa classifica in diretta ordina Seul, Busan, Daegu, Incheon e altri per minima notturna."
   },
   "tropical-nights-spain": {
-    "title": "Notti tropicali in Spagna — Classifica in diretta",
+    "title": "Notti tropicali in Spagna — classifica in diretta",
     "label": "Spagna",
     "metaTitle": "Notti tropicali in Spagna — dove le notti restano più calde in diretta",
     "metaDesc": "Classifica delle notti tropicali in tempo reale per la Spagna: dove la minima notturna resta più alta in questo momento, a partire dalla costa mediterranea, aggiornata ogni ora.",
@@ -2456,7 +2456,7 @@
     "leadEmpty": "L'Australia misura il suo sole in minuti alla scottatura, non in ore di soleggiamento. Appena arrivano le misure, Darwin, Cairns, Brisbane, Perth, Alice Springs e le altre vengono ordinate qui per indice UV, dalla più dura in giù."
   },
   "uv-index-bolivia": {
-    "title": "UV in quota in Bolivia — Classifica in diretta",
+    "title": "UV in quota in Bolivia — classifica in diretta",
     "label": "Bolivia",
     "metaTitle": "Indice UV in Bolivia — il sole d'alta quota in diretta",
     "metaDesc": "Quali città boliviane si trovano sotto il sole più duro in questo momento, e quanto l'altiplano superi le terre basse orientali: verifica rinnovata ogni ora.",
@@ -2468,11 +2468,11 @@
     "label": "Cile",
     "metaTitle": "Indice UV in Cile — il sole più forte dall'Atacama verso sud",
     "metaDesc": "Classifica UV in diretta per il Cile: a nord la più alta radiazione ultravioletta mai misurata al suolo, all'estremo sud il buco dell'ozono — riverificata ogni ora.",
-    "leadCity": "Il Cile si allunga per più di 4000 km di latitudine, e in questo momento è {city} a stare sotto il sole più forte di tutti, con un indice UV di {value}. L'Atacama detiene la più alta radiazione ultravioletta mai misurata alla superficie terrestre: quota, un cielo quasi senza nubi e aria così secca che resta ben poco ad assorbire la radiazione. Molto più a sud vale il meccanismo opposto — in primavera il buco dell'ozono antartico può spostarsi sopra Magallanes e alzare i valori dove nessuno se li aspetta. I {count} più intensi vengono riordinati ogni ora.",
+    "leadCity": "Il Cile si allunga per più di 4.000 km di latitudine, e in questo momento è {city} a stare sotto il sole più forte di tutti, con un indice UV di {value}. L'Atacama detiene la più alta radiazione ultravioletta mai misurata alla superficie terrestre: quota, un cielo quasi senza nubi e aria così secca che resta ben poco ad assorbire la radiazione. Molto più a sud vale il meccanismo opposto — in primavera il buco dell'ozono antartico può spostarsi sopra Magallanes e alzare i valori dove nessuno se li aspetta. I {count} più intensi vengono riordinati ogni ora.",
     "leadEmpty": "Dall'altiplano fino allo stretto di Magellano, il Cile attraversa quasi ogni regime ultravioletto esistente. Nel momento in cui iniziano le misure, Arica, Iquique, Antofagasta, La Serena, Santiago e Punta Arenas vengono ordinate qui per indice UV, dalla più dura in giù."
   },
   "uv-index-ecuador": {
-    "title": "Sole equatoriale in Ecuador — Indice UV in diretta",
+    "title": "Sole equatoriale in Ecuador — indice UV in diretta",
     "label": "Ecuador",
     "metaTitle": "Indice UV in Ecuador — il sole più forte, città per città",
     "metaDesc": "Classifica UV in diretta per l'Ecuador, dove il sole di mezzogiorno resta quasi allo zenit tutto l'anno e la sierra sta ben sopra la foschia; l'ordine è ridisegnato ogni ora.",
@@ -2491,12 +2491,12 @@
     "title": "UV sulle Ande peruviane — indice in diretta",
     "label": "Perù",
     "metaTitle": "Indice UV in Perù — il sole della sierra in classifica live",
-    "metaDesc": "Classifica UV in diretta per il Perù: quanto lavora più duro il sole sopra i 3000 m rispetto alla costa avvolta dalla foschia, città per città, riverificata ogni ora.",
-    "leadCity": "{city} si trova in questo momento sotto l'ultravioletto più intenso del Perù, con un indice UV di {value}. Il paese è abbastanza vicino all'equatore perché il sole di mezzogiorno stia quasi a picco in ogni mese dell'anno, e la sierra toglie per giunta un terzo dell'atmosfera: Cusco, Juliaca e Puno stanno sopra i 3300 m in aria sottile e secca, con nevai che rimandano la radiazione verso l'alto. Sulla costa la garúa, quello strato di stratocumuli che tiene Lima grigia per mesi, è l'unica cosa che ne smussa davvero la punta. I {count} valori più alti vengono riordinati ogni ora.",
+    "metaDesc": "Classifica UV in diretta per il Perù: quanto lavora più duro il sole sopra i 3.000 m rispetto alla costa avvolta dalla foschia, città per città, riverificata ogni ora.",
+    "leadCity": "{city} si trova in questo momento sotto l'ultravioletto più intenso del Perù, con un indice UV di {value}. Il paese è abbastanza vicino all'equatore perché il sole di mezzogiorno stia quasi a picco in ogni mese dell'anno, e la sierra toglie per giunta un terzo dell'atmosfera: Cusco, Juliaca e Puno stanno sopra i 3.300 m in aria sottile e secca, con nevai che rimandano la radiazione verso l'alto. Sulla costa la garúa, quello strato di stratocumuli che tiene Lima grigia per mesi, è l'unica cosa che ne smussa davvero la punta. I {count} valori più alti vengono riordinati ogni ora.",
     "leadEmpty": "Il Perù custodisce tre soli diversi: una costa sotto le nubi, una sierra dove l'aria finisce e l'Amazzonia a est. Appena arrivano le misure, Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima e Iquitos vengono ordinate qui per indice UV, dal sole più forte in giù."
   },
   "uv-index-south-africa": {
-    "title": "Indice UV in Sudafrica — Classifica in diretta",
+    "title": "Indice UV in Sudafrica — classifica in diretta",
     "label": "Sudafrica",
     "metaTitle": "Indice UV in Sudafrica — dove il sole è più intenso in diretta",
     "metaDesc": "Classifica dell'indice UV in tempo reale per il Sudafrica: dove il sole è più intenso in questo momento, dall'Highveld al Capo Settentrionale, aggiornata ogni ora.",
@@ -2504,7 +2504,7 @@
     "leadEmpty": "Dove l'UV è più intenso in Sudafrica in questo momento, nell'Highveld o nel Capo Settentrionale? Appena arrivano i dati, questa classifica in diretta ordina Johannesburg, Pretoria, Bloemfontein, Upington e altre località per indice UV."
   },
   "wind-chill-canada": {
-    "title": "Temperatura percepita in Canada — Classifica in diretta",
+    "title": "Temperatura percepita in Canada — classifica in diretta",
     "label": "Canada",
     "metaTitle": "Temperatura percepita in Canada — dove fa più freddo in diretta",
     "metaDesc": "Classifica del freddo percepito in tempo reale per il Canada: dove fa più freddo in questo momento tenendo conto del vento, dalle praterie al nord, aggiornata ogni ora.",
@@ -2512,7 +2512,7 @@
     "leadEmpty": "Dove fa più freddo in Canada in questo momento, nelle praterie o nel nord? Appena arrivano i dati, questa classifica in diretta ordina Winnipeg, Regina, Edmonton, Yellowknife e altre località per temperatura percepita."
   },
   "wind-chill-finland": {
-    "title": "Temperatura percepita in Finlandia — Classifica in diretta",
+    "title": "Temperatura percepita in Finlandia — classifica in diretta",
     "label": "Finlandia",
     "metaTitle": "Temperatura percepita in Finlandia — dove fa più freddo in diretta",
     "metaDesc": "Classifica del freddo percepito in tempo reale per la Finlandia: dove fa più freddo in questo momento tenendo conto del vento, dalla Lapponia verso sud, aggiornata ogni ora.",
@@ -2520,7 +2520,7 @@
     "leadEmpty": "Dove fa più freddo in Finlandia in questo momento, in Lapponia o nell'entroterra? Appena arrivano i dati, questa classifica in diretta ordina Sodankylä, Kuusamo, Rovaniemi, Kajaani e altre località per temperatura percepita."
   },
   "wind-chill-iceland": {
-    "title": "Temperatura percepita in Islanda — classifica in tempo reale",
+    "title": "Temperatura percepita in Islanda — classifica in diretta",
     "label": "Islanda",
     "metaTitle": "Temperatura percepita in Islanda — i valori più freddi in tempo reale",
     "metaDesc": "Classifica del raffreddamento da vento in tempo reale per l'Islanda: dove fa più freddo una volta contato il vento, la cifra che qui conta più del termometro, aggiornata ogni ora.",
@@ -2544,7 +2544,7 @@
     "leadEmpty": "Ulan Bator è la capitale più fredda del mondo, ma i suoi inverni sono di solito senza vento: un anticiclone staziona per settimane sulla Mongolia e l'aria smette di muoversi. È esattamente ciò che rende pericolose le giornate ventose, e non soltanto fredde. Appena arrivano i dati, la classifica ordina Ulan Bator, Erdenet, Darkhan, Choibalsan e altre per temperatura percepita."
   },
   "wind-chill-norway": {
-    "title": "Temperatura percepita in Norvegia — classifica in tempo reale",
+    "title": "Temperatura percepita in Norvegia — classifica in diretta",
     "label": "Norvegia",
     "metaTitle": "Temperatura percepita in Norvegia — i valori più freddi in tempo reale",
     "metaDesc": "Classifica in tempo reale del raffreddamento da vento per la Norvegia: dove fa più freddo una volta contato il vento, dalla costa del Finnmark agli altopiani, aggiornata ogni ora.",
@@ -2552,7 +2552,7 @@
     "leadEmpty": "Su una costa norvegese esposta il termometro è lo strumento sbagliato: −10 °C con una burrasca alle spalle svuotano un corpo più in fretta di quanto facciano −30 °C senza vento nell'entroterra. Questa classifica ordina le località norvegesi per percepita non appena vento e temperatura arrivano insieme."
   },
   "wind-chill-russia": {
-    "title": "Temperatura percepita in Russia — Classifica in diretta",
+    "title": "Temperatura percepita in Russia — classifica in diretta",
     "label": "Russia",
     "metaTitle": "Temperatura percepita in Russia — dove fa più freddo in diretta",
     "metaDesc": "Classifica del freddo percepito in tempo reale per la Russia: dove fa più freddo in questo momento tenendo conto del vento, dalla Siberia agli Urali, aggiornata ogni ora.",
@@ -2560,7 +2560,7 @@
     "leadEmpty": "Dove fa più freddo in Russia in questo momento, in Siberia o sugli Urali? Appena arrivano i dati, questa classifica in diretta ordina Jakutsk, Novosibirsk, Omsk, Čeljabinsk e altre località per temperatura percepita."
   },
   "wind-chill-sweden": {
-    "title": "Temperatura percepita in Svezia — classifica in tempo reale",
+    "title": "Temperatura percepita in Svezia — classifica in diretta",
     "label": "Svezia",
     "metaTitle": "Temperatura percepita in Svezia — i valori più freddi in tempo reale",
     "metaDesc": "Classifica del raffreddamento da vento in tempo reale per la Svezia: dove fa più freddo una volta contato il vento, dall'interno del Norrland alla costa aperta del golfo di Botnia, aggiornata ogni ora.",
@@ -2572,7 +2572,7 @@
     "label": "Ucraina",
     "metaTitle": "Temperatura percepita dal vento in Ucraina — dove fa più freddo in diretta",
     "metaDesc": "Classifica in diretta della temperatura percepita dal vento per l'Ucraina: dove l'aria morde di più la pelle scoperta adesso, dalla steppa orientale alla costa del Mar Nero, aggiornata ogni ora.",
-    "leadCity": "L'aria più pungente in Ucraina è adesso a {city}: si percepiscono {value} °C. Il freddo duro qui arriva da nordest, e la steppa orientale non ha nulla per spezzarlo — mentre la costa del Mar Nero, appena qualche grado più mite al termometro, può stare molto in alto in questo elenco perché lì il vento lavora meno. {count} città, aggiornato ogni ora.",
+    "leadCity": "L'aria più pungente in Ucraina è adesso a {city}: si percepiscono {value} °C. Il freddo duro qui arriva da nordest, e la steppa orientale non ha nulla per spezzarlo — mentre la costa del Mar Nero, appena qualche grado più mite al termometro, può stare molto più in basso in questo elenco perché lì il vento lavora meno. {count} città, aggiornato ogni ora.",
     "leadEmpty": "La stessa notte d'inverno è una notte diversa a Charkiv e a Odesa: il freddo arriva da nordest sulla steppa aperta, e quanto ne raggiunga la pelle lo decide il vento, non la lettura. Appena arrivano i dati, la classifica ordina Kiev, Charkiv, Odesa, Leopoli e altre per temperatura percepita."
   }
 }

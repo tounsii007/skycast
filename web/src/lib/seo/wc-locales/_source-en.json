@@ -1908,7 +1908,7 @@
     "label": "Croatia",
     "metaTitle": "Sea temperature in Croatia — the warmest bathing water live",
     "metaDesc": "Live sea-temperature ranking for Croatia: where the Adriatic bathing water is warmest right now, from Istria to Dalmatia, updated hourly.",
-    "leadCity": "The warmest bathing water in Croatia right now is at {city}, at {value}°C. Along the Adriatic from Istria to Dalmatia, this live ranking lists the {count} coastal spots with the warmest sea, updated hourly.",
+    "leadCity": "The warmest bathing water in Croatia right now is at {city}, at {value} °C. Along the Adriatic from Istria to Dalmatia, this live ranking lists the {count} coastal spots with the warmest sea, updated hourly.",
     "leadEmpty": "Where is Croatia's sea warmest right now — Istria or Dalmatia? Once readings arrive, this live ranking sorts Split, Dubrovnik, Zadar, Rijeka and more by sea temperature."
   },
   "sea-temperature-cyprus": {
@@ -1932,7 +1932,7 @@
     "label": "Greece",
     "metaTitle": "Sea temperature in Greece — the warmest bathing water live",
     "metaDesc": "Live sea-temperature ranking for Greece: where the bathing water is warmest right now, across the Aegean and Ionian, updated hourly.",
-    "leadCity": "The warmest bathing water in Greece right now is at {city}, at {value}°C. Across the Aegean and the Ionian islands, this live ranking lists the {count} coastal spots with the warmest sea, updated hourly.",
+    "leadCity": "The warmest bathing water in Greece right now is at {city}, at {value} °C. Across the Aegean and the Ionian islands, this live ranking lists the {count} coastal spots with the warmest sea, updated hourly.",
     "leadEmpty": "Where is Greece's sea warmest right now — the Aegean or the Ionian? Once readings arrive, this live ranking sorts Athens, Thessaloniki, Heraklion, Rhodes and more by sea temperature."
   },
   "sea-temperature-italy": {
@@ -1940,7 +1940,7 @@
     "label": "Italy",
     "metaTitle": "Sea temperature in Italy — the warmest bathing water live",
     "metaDesc": "Live sea-temperature ranking for Italy: where the bathing water is warmest right now, from the Adriatic to Sicily and Sardinia, updated hourly.",
-    "leadCity": "The warmest bathing water in Italy right now is at {city}, at {value}°C. From the Adriatic to the coasts of Sicily and Sardinia, this live ranking lists the {count} coastal spots with the warmest sea, updated hourly.",
+    "leadCity": "The warmest bathing water in Italy right now is at {city}, at {value} °C. From the Adriatic to the coasts of Sicily and Sardinia, this live ranking lists the {count} coastal spots with the warmest sea, updated hourly.",
     "leadEmpty": "Where is Italy's sea warmest right now — the Adriatic or around the islands? Once readings arrive, this live ranking sorts Naples, Palermo, Bari, Cagliari and more by sea temperature."
   },
   "sea-temperature-lebanon": {
@@ -1956,7 +1956,7 @@
     "label": "Spain",
     "metaTitle": "Sea temperature in Spain — the warmest bathing water live",
     "metaDesc": "Live sea-temperature ranking for Spain: where the bathing water is warmest right now, from the Mediterranean to the Canaries, updated hourly.",
-    "leadCity": "The warmest bathing water in Spain right now is at {city}, at {value}°C. From the Mediterranean coast to the Canary Islands, this live ranking lists the {count} coastal spots with the warmest sea, updated hourly.",
+    "leadCity": "The warmest bathing water in Spain right now is at {city}, at {value} °C. From the Mediterranean coast to the Canary Islands, this live ranking lists the {count} coastal spots with the warmest sea, updated hourly.",
     "leadEmpty": "Where is Spain's sea warmest right now — the Mediterranean or the Canaries? Once readings arrive, this live ranking sorts Málaga, Valencia, Palma, Las Palmas and more by sea temperature."
   },
   "sea-temperature-thailand": {
@@ -1972,7 +1972,7 @@
     "label": "Türkiye",
     "metaTitle": "Sea temperature in Türkiye — the warmest bathing water live",
     "metaDesc": "Live sea-temperature ranking for Türkiye: where the bathing water is warmest right now, from the Aegean to the Mediterranean coast, updated hourly.",
-    "leadCity": "The warmest bathing water in Türkiye right now is at {city}, at {value}°C. Along the Aegean and the Turquoise Mediterranean coast, this live ranking lists the {count} coastal spots with the warmest sea, updated hourly.",
+    "leadCity": "The warmest bathing water in Türkiye right now is at {city}, at {value} °C. Along the Aegean and the Turquoise Mediterranean coast, this live ranking lists the {count} coastal spots with the warmest sea, updated hourly.",
     "leadEmpty": "Where is Türkiye's sea warmest right now — the Aegean or the Mediterranean coast? Once readings arrive, this live ranking sorts Antalya, Izmir, Bodrum, Mersin and more by sea temperature."
   },
   "snow-austria": {
@@ -2572,7 +2572,7 @@
     "label": "Ukraine",
     "metaTitle": "Wind chill in Ukraine — where it feels coldest live",
     "metaDesc": "Live wind-chill ranking for Ukraine: where the air bites hardest on exposed skin right now, from the eastern steppe to the Black Sea coast, updated hourly.",
-    "leadCity": "The bitterest air in Ukraine right now is at {city}, feeling like {value} °C. Ukraine's hard cold arrives on a northeasterly, and the eastern steppe has nothing to break it — while the Black Sea coast, only a few degrees milder on the thermometer, can sit far higher on this list because the wind there is doing less. {count} cities, updated hourly.",
+    "leadCity": "The bitterest air in Ukraine right now is at {city}, feeling like {value} °C. Ukraine's hard cold arrives on a northeasterly, and the eastern steppe has nothing to break it — while the Black Sea coast, only a few degrees milder on the thermometer, can sit far further down this list because the wind there is doing less. {count} cities, updated hourly.",
     "leadEmpty": "The same winter night is a different night in Kharkiv and in Odesa: the cold arrives from the northeast across open steppe, and how much of it reaches skin depends on the wind rather than the reading. The ranking sorts Kyiv, Kharkiv, Odesa, Lviv and more by apparent temperature once readings arrive."
   }
 }

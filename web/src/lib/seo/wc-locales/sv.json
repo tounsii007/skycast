@@ -32,12 +32,12 @@
     "leadEmpty": "Innan de första indexvärdena landar har sidan ingenting att sortera. När mätstationerna väl rapporterar faller Ostrava, Karviná, Havířov, Frýdek-Místek och Třinec på plats, sämst luft först."
   },
   "air-quality-egypt": {
-    "title": "Luftkvalitet i Egypten — AQI-ranking live",
+    "title": "Luftkvalitet i Egypten — live-AQI-ranking",
     "label": "Egypten",
     "metaTitle": "Luftkvalitet i Egypten — de mest förorenade städerna live",
-    "metaDesc": "Live-luftkvalitetsranking för Egypten: städerna med sämst luft just nu enligt amerikanskt AQI, från Stor-Kairos smog till Nildeltat, uppdaterad varje timme.",
-    "leadCity": "Just nu är luften sämst i Egypten i {city}, med ett amerikanskt AQI på {value}. Från Stor-Kairos smog till Nildeltat listar denna liveranking landets {count} mest förorenade städer, uppdaterad varje timme.",
-    "leadEmpty": "Var är luften sämst i Egypten just nu — i Stor-Kairo eller i deltat? Så snart mätvärden kommer in sorterar denna liveranking Kairo, Giza, Alexandria, Shubra El Kheima med flera efter amerikanskt AQI."
+    "metaDesc": "Live-luftkvalitetsranking för Egypten: städerna med sämst luft just nu enligt amerikanskt AQI, från Storkairos smog till Nildeltat, uppdaterad varje timme.",
+    "leadCity": "Just nu är luften sämst i Egypten i {city}, med ett amerikanskt AQI på {value}. Från Storkairos smog till Nildeltat listar denna liveranking landets {count} mest förorenade städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är luften sämst i Egypten just nu — i Storkairo eller i deltat? Så snart mätvärden kommer in sorterar denna liveranking Kairo, Giza, Alexandria, Shubra El Kheima med flera efter amerikanskt AQI."
   },
   "air-quality-india": {
     "title": "Luftkvalitet i Indien — live-AQI-ranking",
@@ -72,7 +72,7 @@
     "leadEmpty": "Var är luften sämst i Malaysia i dag — på den industriella västkusten eller i städerna på norra Borneo? När de första mätvärdena kommer in rangordnar denna livetabell Kuala Lumpur, Petaling Jaya, Malacka, Miri med flera efter amerikanskt AQI."
   },
   "air-quality-mexico": {
-    "title": "Luftkvalitet i Mexiko — AQI-ranking live",
+    "title": "Luftkvalitet i Mexiko — live-AQI-ranking",
     "label": "Mexiko",
     "metaTitle": "Luftkvalitet i Mexiko — de mest förorenade städerna live",
     "metaDesc": "Live-luftkvalitetsranking för Mexiko: städerna med sämst luft just nu enligt amerikanskt AQI, från Mexikodalen till det industriella Bajío, uppdaterad varje timme.",
@@ -144,7 +144,7 @@
     "leadEmpty": "Var är luften sämst i Thailand just nu — i Bangkok eller i det rökiga norr? Så snart mätvärden kommer in sorterar denna liveranking Bangkok, Chiang Mai, Nonthaburi, Chiang Rai med flera efter amerikanskt AQI."
   },
   "air-quality-turkey": {
-    "title": "Luftkvalitet i Turkiet — AQI-ranking live",
+    "title": "Luftkvalitet i Turkiet — live-AQI-ranking",
     "label": "Turkiet",
     "metaTitle": "Luftkvalitet i Turkiet — de mest förorenade städerna live",
     "metaDesc": "Live-luftkvalitetsranking för Turkiet: städerna med sämst luft just nu enligt amerikanskt AQI, från Istanbul till det koleldade inlandet, uppdaterad varje timme.",
@@ -160,7 +160,7 @@
     "leadEmpty": "Var är luften sämst i USA just nu — kaliforniensk smog eller skogsbrandsrök i inlandet? Så snart mätvärden kommer in sorterar denna liveranking Los Angeles, Fresno, Phoenix, New York med flera efter amerikanskt AQI."
   },
   "cold-snap-argentina": {
-    "title": "Köldknäpp i Argentina — livelista",
+    "title": "Köldknäpp i Argentina — liveranking",
     "label": "Argentina",
     "metaTitle": "Köldknäpp i Argentina — de kallaste platserna live",
     "metaDesc": "Live köldlista för Argentina: de kallaste platserna just nu, från Eldslandet och den patagoniska stäppen till Andernas altiplano, uppdateras varje timme.",
@@ -232,12 +232,12 @@
     "leadEmpty": "Reykjavíks januarimedel är mildare än Warszawas, en stad tolv breddgrader längre söderut — det är havets verk. Borta från kusten ser räkningen helt annorlunda ut, och rankingen visar hur mycket så snart mätvärdena är inne."
   },
   "cold-snap-iran": {
-    "title": "Köldknäpp i Iran — livelista",
+    "title": "Köldknäpp i Iran — liveranking",
     "label": "Iran",
     "metaTitle": "Köldknäpp i Iran — de kallaste platserna live",
     "metaDesc": "Live köldlista för Iran: de kallaste platserna just nu, från högländerna vid Ardabil och Zagros till den nordöstra platån, uppdateras varje timme.",
-    "leadCity": "Kallast i Iran är just nu {city} med {value} °C. Nordväst är landets köldpol — Ardabil och Sabalans sluttningar ligger över 1 500 meter och får luften rakt från det armeniska höglandet. {count} platser sorterade efter temperatur.",
-    "leadEmpty": "Iran är ett högt land innan det är ett hett: platån ligger i snitt en bra bit över 1 000 meter, och Zagros och Elburz håller snön in i våren. Så snart det finns mätvärden sorterar den här listan Irans platser efter temperatur."
+    "leadCity": "Kallast i Iran är just nu {city} med {value} °C. Nordväst är landets köldpol — Ardabil och Sabalans sluttningar ligger över 1500 meter och får luften rakt från det armeniska höglandet. {count} platser sorterade efter temperatur.",
+    "leadEmpty": "Iran är ett högt land innan det är ett hett: platån ligger i snitt en bra bit över 1000 meter, och Zagros och Elburz håller snön in i våren. Så snart det finns mätvärden sorterar den här listan Irans platser efter temperatur."
   },
   "cold-snap-kazakhstan": {
     "title": "Köldknäpp i Kazakstan — livetemperaturer",
@@ -269,7 +269,7 @@
     "metaTitle": "Köldknäpp i Mongoliet — de kallaste städerna live",
     "metaDesc": "Live-temperaturranking för Mongoliet: när det sibiriska högtrycket lägger sig blir Changajs bäcken och låglandet kring Uvs kallast av alla, med timvisa uppdateringar.",
     "leadCity": "Mongoliets kyla är djupast i {city}, med {value} °C. När det sibiriska högtrycket väl lägger sig över landet samlas luften i Changajbergens bäcken och längs Kerulen, och en så hård vinter kan slå över i en dzud för boskapsskötarna på stäppen; denna liveranking listar de {count} kallaste städerna och uppdateras varje hel timme.",
-    "leadEmpty": "Hur långt har temperaturen fallit i de norra bäckenen, och är Ulaangom kallare än den östra stäppen? Så snart mätvärden landar ordnar denna liveranking Ulaangom, Mörön, Choibalsan, Darkhan och Erdenet från kallast och uppåt."
+    "leadEmpty": "Hur långt har temperaturen fallit i de norra bäckenen, och är Ulaangom kallare än den östra stäppen? Så snart mätvärden landar ordnar denna liveranking Ulaangom, Mörön, Tjojbalsan, Darchan och Erdenet från kallast och uppåt."
   },
   "cold-snap-nepal": {
     "title": "Köldknäpp i Nepal — livetemperaturer",
@@ -288,7 +288,7 @@
     "leadEmpty": "Var är det kallast i Norge just nu — på Finnmarksvidda eller i inlandsdalarna? Så snart mätvärden kommer in sorterar denna liveranking Karasjok, Røros, Lillehammer, Oslo med flera efter temperatur."
   },
   "cold-snap-pakistan": {
-    "title": "Köldknäpp i Pakistan — livelista",
+    "title": "Köldknäpp i Pakistan — liveranking",
     "label": "Pakistan",
     "metaTitle": "Köldknäpp i Pakistan — de kallaste platserna live",
     "metaDesc": "Live köldlista för Pakistan: de kallaste platserna just nu, från Karakoramdalarna och Quettaplatån till vinterdimman i Punjab, uppdateras varje timme.",
@@ -352,7 +352,7 @@
     "leadEmpty": "Torkan i nordost varade från 2012 till 2018 i sex år och tömde magasinen i nio delstater. Rankingen räknar den pågående perioden ort för ort i dygn sedan senaste millimetern, så snart mätvärdena kommer in."
   },
   "dry-spell-chile": {
-    "title": "Torka i Chile — live-ranking",
+    "title": "Torka i Chile — liveranking",
     "label": "Chile",
     "metaTitle": "Torka i Chile — längsta perioden utan regn",
     "metaDesc": "Live-ranking av torkan i Chile: var det har gått längst utan regn, från Atacama genom centraldalen till den regniga södern, uppdaterad varje timme.",
@@ -360,7 +360,7 @@
     "leadEmpty": "Centrala Chile har haft nederbördsunderskott sedan 2010, den längsta torkan i mätserien, och magasinen ovanför Santiago har inte fyllts sedan dess. Så snart mätvärdena kommer in följer rankingen den pågående perioden stad för stad och räknar dagarna sedan den senaste millimetern."
   },
   "dry-spell-india": {
-    "title": "Torka i Indien — live-ranking",
+    "title": "Torka i Indien — liveranking",
     "label": "Indien",
     "metaTitle": "Torka i Indien — längsta perioden utan regn",
     "metaDesc": "Live-ranking av torkan i Indien: var det har gått längst utan regn, från Thar och Deckans regnskugga till Gangesslätten, uppdaterad varje timme.",
@@ -368,7 +368,7 @@
     "leadEmpty": "Sommaren 2016 fick staden Latur i Marathwada sitt dricksvatten levererat med tåg, sedan två svaga monsuner i rad tömt Deckans magasin. Så snart mätvärdena kommer in följer rankingen den pågående perioden stad för stad och räknar dagarna sedan den senaste millimetern."
   },
   "dry-spell-iran": {
-    "title": "Torrperiod i Iran — livelista",
+    "title": "Torrperiod i Iran — liveranking",
     "label": "Iran",
     "metaTitle": "Torrperiod i Iran — längsta sviten utan regn live",
     "metaDesc": "Live torrlista för Iran: var det gått längst utan regn, från de centrala öknarna till Urmiabäckenet, uppdateras varje timme.",
@@ -384,7 +384,7 @@
     "leadEmpty": "Två tredjedelar av Mexiko är torrt eller halvtorrt, och de magasin som försörjer Monterrey och Bajío fylls av en regnperiod på bara några månader. Här räknas dygnen sedan senaste millimetern, ort för ort, så snart mätvärdena är inne."
   },
   "dry-spell-morocco": {
-    "title": "Torka i Marocko — live-ranking",
+    "title": "Torka i Marocko — liveranking",
     "label": "Marocko",
     "metaTitle": "Torka i Marocko — längsta perioden utan regn",
     "metaDesc": "Live-ranking av torkan i Marocko: var det har gått längst utan regn, från de atlantiska slätterna över Atlas till den försahariska södern, uppdaterad varje timme.",
@@ -392,7 +392,7 @@
     "leadEmpty": "En rad torra vintrar drog ner Al Massira, landets näst största magasin, till några få procent av sin kapacitet, och spannmålsskörden följde med. Så snart mätvärdena kommer in följer rankingen den pågående perioden stad för stad och räknar dagarna sedan den senaste millimetern."
   },
   "dry-spell-pakistan": {
-    "title": "Torrperiod i Pakistan — livelista",
+    "title": "Torrperiod i Pakistan — liveranking",
     "label": "Pakistan",
     "metaTitle": "Torrperiod i Pakistan — längsta sviten utan regn live",
     "metaDesc": "Live torrlista för Pakistan: var det gått längst utan regn, från Tharöknen till Baluchistans platå, uppdateras varje timme.",
@@ -400,7 +400,7 @@
     "leadEmpty": "Pakistan brukar smältvatten, inte nederbörd — Indus och dess bifloder för Karakorams snötäcke ner till fält som annars vore öken. Den här listan räknar dygnen sedan senaste millimetern, stad för stad."
   },
   "dry-spell-south-africa": {
-    "title": "Torka i Sydafrika — live-ranking",
+    "title": "Torka i Sydafrika — liveranking",
     "label": "Sydafrika",
     "metaTitle": "Torka i Sydafrika — längsta perioden utan regn",
     "metaDesc": "Live-ranking av torkan i Sydafrika: var det har gått längst utan regn, från Kapprovinsens vinterregn till Highvelds sommarregn, uppdaterad varje timme.",
@@ -432,7 +432,7 @@
     "leadEmpty": "Här rangordnas sanden själv, inte föroreningar i allmänhet — CAMS ökendammfält, så att en vårstorm från Gobi framträder som det den är i stället för att gå upp i AQI:t. Siffrorna följer så snart modellkörningen är inne."
   },
   "dust-storm-iran": {
-    "title": "Sandstormar i Iran — livelista",
+    "title": "Sandstormar i Iran — liveranking",
     "label": "Iran",
     "metaTitle": "Sandstormar i Iran — var luften är tjockast, live",
     "metaDesc": "Live ökendammlista för Iran: var dammet i luften står tätast just nu, från Khuzestan till Sistanbäckenet, uppdateras varje timme.",
@@ -616,20 +616,20 @@
     "leadEmpty": "Är dimman tätast i floddalarna i dag, eller ligger haar kvar över östkusten? Så snart siktvärdena kommer in ordnar denna ranking London, Manchester, Bristol, York och Aberdeen från sämst sikt och uppåt."
   },
   "frost-brazil": {
-    "title": "Frost i Brasilien — liverankning",
+    "title": "Frost i Brasilien — liveranking",
     "label": "Brasilien",
     "metaTitle": "Frost i Brasilien — de kallaste nätterna live",
-    "metaDesc": "Liverankning över frost för Brasilien: var nattens lägsta temperatur faller djupast, i de södra delstaterna och kaffebältet, uppdaterad varje timme.",
+    "metaDesc": "Liveranking över frost för Brasilien: var nattens lägsta temperatur faller djupast, i de södra delstaterna och kaffebältet, uppdaterad varje timme.",
     "leadCity": "Den kallaste natten i Brasilien just nu är i {city}, med ett minimum på {value} °C. Frost är här lika mycket en ekonomisk som en meteorologisk händelse: kall luft som skjuts upp från Patagonien bakom en front når kaffebältet i Paraná, São Paulo och Minas Gerais, och en hård geada har mer än en gång rört världsmarknadspriset på kaffe. {count} städer, uppdaterat varje timme.",
-    "leadEmpty": "Brasilien är ett tropiskt land med ett frostproblem: sydens högplatå ligger högt nog, och tillräckligt långt från ekvatorn, för att en kallfront söderifrån ska kunna trycka kaffebältet under noll. Så snart mätvärden kommer in sorterar rankningen Curitiba, Porto Alegre, São Paulo, Belo Horizonte och fler efter nattens lägsta temperatur."
+    "leadEmpty": "Brasilien är ett tropiskt land med ett frostproblem: sydens högplatå ligger högt nog, och tillräckligt långt från ekvatorn, för att en kallfront söderifrån ska kunna trycka kaffebältet under noll. Så snart mätvärden kommer in sorterar rankingen Curitiba, Porto Alegre, São Paulo, Belo Horizonte och fler efter nattens lägsta temperatur."
   },
   "frost-france": {
-    "title": "Frost i Frankrike — liverankning",
+    "title": "Frost i Frankrike — liveranking",
     "label": "Frankrike",
     "metaTitle": "Frost i Frankrike — de kallaste nätterna live",
-    "metaDesc": "Liverankning över frost för Frankrike: var nattens lägsta temperatur faller djupast, från dalgångarna i öster till vinodlingarna, uppdaterad varje timme.",
+    "metaDesc": "Liveranking över frost för Frankrike: var nattens lägsta temperatur faller djupast, från dalgångarna i öster till vinodlingarna, uppdaterad varje timme.",
     "leadCity": "Den kallaste natten i Frankrike just nu är i {city}, med ett minimum på {value} °C. Det är den sena frosten som väger tyngst här: en aprilnatt under noll, efter att vinrankorna knoppats, kostar mer än en hel vinter med hård frost — därför tänder vinodlarna ljus mellan raderna när en klar och vindstilla natt är aviserad. {count} städer, uppdaterat varje timme.",
-    "leadEmpty": "En fransk frost bedöms efter tidpunkten, inte efter djupet. Januari under noll är alldagligt; samma avläsning i april, efter knoppsprickningen, är skillnaden mellan en årgång och en total förlust. Så snart mätvärden kommer in sorterar rankningen Paris, Lyon, Strasbourg, Clermont-Ferrand och fler efter nattens lägsta temperatur."
+    "leadEmpty": "En fransk frost bedöms efter tidpunkten, inte efter djupet. Januari under noll är alldagligt; samma avläsning i april, efter knoppsprickningen, är skillnaden mellan en årgång och en total förlust. Så snart mätvärden kommer in sorterar rankingen Paris, Lyon, Strasbourg, Clermont-Ferrand och fler efter nattens lägsta temperatur."
   },
   "frost-germany": {
     "title": "Frost i Tyskland — liveranking",
@@ -656,20 +656,20 @@
     "leadEmpty": "Norges köldrekord, −51,4 °C, sattes i Karasjok på nyårsdagen 1886 på precis det sättet — klar natt, vindstilla och en dalbotten för kylan att samlas i. Nattens lägsta rangordnas så snart prognoserna är inne."
   },
   "frost-spain": {
-    "title": "Frost i Spanien — liverankning",
+    "title": "Frost i Spanien — liveranking",
     "label": "Spanien",
     "metaTitle": "Frost i Spanien — de kallaste nätterna live",
-    "metaDesc": "Liverankning över frost för Spanien: var nattens lägsta temperatur faller djupast, från Mesetan till kusten, uppdaterad varje timme.",
+    "metaDesc": "Liveranking över frost för Spanien: var nattens lägsta temperatur faller djupast, från Mesetan till kusten, uppdaterad varje timme.",
     "leadCity": "Den kallaste natten i Spanien just nu är i {city}, med ett minimum på {value} °C. Den spanska kylan är en fråga om höjd, inte om breddgrad: Mesetan som fyller landets mitt ligger på sex- till sjuhundra meter och strålar bort sin värme rakt ut i rymden en klar och vindstilla vinternatt, medan kusten på samma breddgrad knappt sjunker alls. {count} städer, uppdaterat varje timme.",
-    "leadEmpty": "Fastlandsspanien är en högplatå med en kustbård runt om, och de två har olika vintrar: Teruel och Molina de Aragón noterar halvöns lägsta värden medan Málaga ligger tio grader högre samma natt. Så snart mätvärden kommer in sorterar rankningen Madrid, Burgos, Zaragoza, Valladolid och fler efter nattens lägsta temperatur."
+    "leadEmpty": "Fastlandsspanien är en högplatå med en kustbård runt om, och de två har olika vintrar: Teruel och Molina de Aragón noterar halvöns lägsta värden medan Málaga ligger tio grader högre samma natt. Så snart mätvärden kommer in sorterar rankingen Madrid, Burgos, Zaragoza, Valladolid och fler efter nattens lägsta temperatur."
   },
   "frost-turkey": {
-    "title": "Frost i Turkiet — liverankning",
+    "title": "Frost i Turkiet — liveranking",
     "label": "Turkiet",
     "metaTitle": "Frost i Turkiet — de kallaste nätterna live",
-    "metaDesc": "Liverankning över frost för Turkiet: var nattens lägsta temperatur faller djupast, från östra Anatolien till egeiska kusten, uppdaterad varje timme.",
+    "metaDesc": "Liveranking över frost för Turkiet: var nattens lägsta temperatur faller djupast, från östra Anatolien till egeiska kusten, uppdaterad varje timme.",
     "leadCity": "Den kallaste natten i Turkiet just nu är i {city}, med ett minimum på {value} °C. Östra Anatolien är överraskningen för var och en som föreställer sig Turkiet som ett medelhavsland: Erzurum och Kars ligger nära tvåtusen meter och tillbringar vintern i en verkligt subarktisk kyla, medan egeiska kusten knappt någonsin ser frost. {count} städer, uppdaterat varje timme.",
-    "leadEmpty": "Turkiet rymmer både en medelhavskust och en subarktisk högplatå innanför en och samma gräns, och på vintern är de två knappast samma land. Så snart mätvärden kommer in sorterar rankningen Istanbul, Ankara, Erzurum, Konya och fler efter nattens lägsta temperatur."
+    "leadEmpty": "Turkiet rymmer både en medelhavskust och en subarktisk högplatå innanför en och samma gräns, och på vintern är de två knappast samma land. Så snart mätvärden kommer in sorterar rankingen Istanbul, Ankara, Erzurum, Konya och fler efter nattens lägsta temperatur."
   },
   "frost-uk": {
     "title": "Frost i Storbritannien — liveranking",
@@ -1237,7 +1237,7 @@
     "metaTitle": "Värmebölja i Saudiarabien — de hetaste städerna live",
     "metaDesc": "Live-värmeranking för Saudiarabien: de hetaste städerna från Röda havets kust genom den arabiska öknen till Riyadh, sorterade efter temperatur och uppdaterade varje timme.",
     "leadCity": "I Saudiarabien leder {city} värmen just nu med {value} °C. Från Röda havets kust tvärs över den arabiska öknen till Riyadh listar denna liveranking kungadömets {count} hetaste städer, uppdaterad varje timme.",
-    "leadEmpty": "Var är det hetast i Saudiarabien just nu — vid Röda havet eller i ökeninlandet? Så snart mätvärden kommer in sorterar denna liveranking Riyadh, Jidda, Mecka med flera efter temperatur."
+    "leadEmpty": "Var är det hetast i Saudiarabien just nu — vid Röda havet eller i ökeninlandet? Så snart mätvärden kommer in sorterar denna liveranking Riyadh, Jidda, Mekka med flera efter temperatur."
   },
   "heatwave-senegal": {
     "title": "Värmebölja i Senegal — livetemperaturer",
@@ -1448,7 +1448,7 @@
     "leadEmpty": "Var är det hetast i Zimbabwe just nu — i Zambezis lågland eller på Highveld? Så snart mätvärden kommer in sorterar denna liveranking Harare, Bulawayo, Mutare med flera efter temperatur."
   },
   "heavy-rain-argentina": {
-    "title": "Kraftigt regn i Argentina — livelista",
+    "title": "Kraftigt regn i Argentina — liveranking",
     "label": "Argentina",
     "metaTitle": "Kraftigt regn i Argentina — de blötaste städerna live",
     "metaDesc": "Live regnlista för Argentina: var de närmaste två timmarna ger mest regn, från Litoral och Pampas till torra Cuyo, uppdateras varje timme.",
@@ -1483,7 +1483,7 @@
     "title": "Kraftigt regn i Kina — liveranking",
     "label": "Kina",
     "metaTitle": "Kraftigt regn i Kina — de blötaste städerna live",
-    "metaDesc": "Liveranking efter regn för Kina: var de närmaste två timmarna ger mest regn, från Yangtze-bäckenet under meiyu-fronten till sydkusten, uppdaterad varje hel timme.",
+    "metaDesc": "Liveranking efter regn för Kina: var de närmaste två timmarna ger mest regn, från Yangtzebäckenet under meiyu-fronten till sydkusten, uppdaterad varje hel timme.",
     "leadCity": "Kraftigast regnar det i Kina över {city} just nu, med {value} mm väntat inom två timmar. Från juni står meiyu-fronten stilla över Yangtze: ett regnband som kan ligga veckor över samma provinser, och därför är landets värsta översvämningar en sommarhistoria. {count} städer, omsorterade varje timme.",
     "leadEmpty": "Plommonregnsfronten parkerar varje juni längs Yangtze och rör sig knappt, medan den yttersta södern redan är inne i tyfonsäsongen. Så snart nowcasten är inne sorterar rankingen Shanghai, Wuhan, Chongqing, Guangzhou och de övriga efter millimeter."
   },
@@ -1509,7 +1509,7 @@
     "metaTitle": "Kraftigt regn i Danmark — de blötaste orterna live",
     "metaDesc": "Liveranking efter regn för Danmark: var de närmaste två timmarna ger mest regn, från ett jylländskt skyfall till Köpenhamns avlopp, uppdaterad varje hel timme.",
     "leadCity": "{city} får Danmarks kraftigaste regn just nu — {value} mm väntas inom två timmar. Ett skyfall hinner göra skada på minuter här: landet är platt, så det som faller måste ner i avloppen i stället för att rinna undan någon annanstans. {count} orter efter nederbörd, timme för timme.",
-    "leadEmpty": "Danmarks regnproblem är avvattning, inte lutning — skyfallet den 2 juli 2011 lade omkring 150 mm över Köpenhamn på ungefär två timmar. Så snart nowcasten är inne sorterar rankingen Aarhus, Odense, Aalborg, Köpenhamn och de övriga efter millimeter."
+    "leadEmpty": "Danmarks regnproblem är avvattning, inte lutning — skyfallet den 2 juli 2011 lade omkring 150 mm över Köpenhamn på ungefär två timmar. Så snart nowcasten är inne sorterar rankingen Århus, Odense, Aalborg, Köpenhamn och de övriga efter millimeter."
   },
   "heavy-rain-ecuador": {
     "title": "Kraftigt regn i Ecuador — live-nowcast",
@@ -1549,7 +1549,7 @@
     "metaTitle": "Kraftigt regn på Island — de blötaste platserna live",
     "metaDesc": "Liveranking efter regn för Island: var de närmaste två timmarna ger mest regn, från sydkusten under jöklarna till det torrare norr, uppdaterad varje hel timme.",
     "leadCity": "Just nu regnar det kraftigast vid {city} på Island — {value} mm inom två timmar. Sydkusten fångar nästan allt: atlantluft går rakt in i Mýrdalsjökull och Vatnajökull och tappar sitt vatten på väg upp, vilket lämnar norr i regnskuggan bakom. {count} platser, uppdaterade varje timme.",
-    "leadEmpty": "Vík í Mýrdal får en bra bit över 2 000 mm om året medan Akureyri, ett par hundra kilometer längre norrut bakom jöklarna, får en bråkdel. Så snart nowcasten är inne visar rankingen dagens fördelning."
+    "leadEmpty": "Vík í Mýrdal får en bra bit över 2000 mm om året medan Akureyri, ett par hundra kilometer längre norrut bakom jöklarna, får en bråkdel. Så snart nowcasten är inne visar rankingen dagens fördelning."
   },
   "heavy-rain-india": {
     "title": "Kraftigt regn i Indien — livespårning",
@@ -1621,10 +1621,10 @@
     "metaTitle": "Kraftigt regn i Norge — de blötaste platserna live",
     "metaDesc": "Liveranking efter regn för Norge: var de närmaste två timmarna ger mest regn när atlantisk fukt pressas upp längs västsidan, uppdaterad varje hel timme.",
     "leadCity": "Blötast i Norge den här timmen är {city}, med {value} mm väntat inom två timmar. Mekanismen är alltid densamma på den kusten: fuktig atlantluft möter den första fjällväggen, har ingen annan väg än uppåt, och uppåt betyder regn. {count} platser, omrangordnade varje timme.",
-    "leadEmpty": "Bergen får omkring 2 250 mm om året och hade en gång 85 dagar i rad utan en torr — västsidan vrider ur varje atlantisk front som når fram. Så snart nowcasten är inne sorterar rankingen Bergen, Ålesund, Florø, Stavanger och de övriga efter millimeter."
+    "leadEmpty": "Bergen får omkring 2250 mm om året och hade en gång 85 dagar i rad utan en torr — västsidan vrider ur varje atlantisk front som når fram. Så snart nowcasten är inne sorterar rankingen Bergen, Ålesund, Florø, Stavanger och de övriga efter millimeter."
   },
   "heavy-rain-pakistan": {
-    "title": "Kraftigt regn i Pakistan — livelista",
+    "title": "Kraftigt regn i Pakistan — liveranking",
     "label": "Pakistan",
     "metaTitle": "Kraftigt regn i Pakistan — de blötaste städerna live",
     "metaDesc": "Live regnlista för Pakistan: var de närmaste två timmarna ger mest regn, från Punjabslätten till Sindhdeltat under sommarmonsunen, uppdateras varje timme.",
@@ -1904,12 +1904,12 @@
     "leadEmpty": "Hur varmt är Medelhavet runt Cypern i dag — vid badorterna i söder eller i vikarna i väster? När de första mätvärdena kommer in placerar denna ranking Limassol, Larnaca, Ayia Napa, Protaras och Paphos i ordning efter havstemperatur."
   },
   "sea-temperature-egypt": {
-    "title": "Havstemperatur i Egypten — liverankning",
+    "title": "Havstemperatur i Egypten — liveranking",
     "label": "Egypten",
     "metaTitle": "Havstemperatur i Egypten — det varmaste badvattnet live",
-    "metaDesc": "Liverankning över havstemperaturen för Egypten: var vattnet är varmast just nu, längs Medelhavs- och Rödahavskusten, uppdaterad varje timme.",
+    "metaDesc": "Liveranking över havstemperaturen för Egypten: var vattnet är varmast just nu, längs Medelhavs- och Rödahavskusten, uppdaterad varje timme.",
     "leadCity": "Det varmaste vattnet i Egypten ligger just nu utanför {city}, vid {value} °C. Egypten är ett sällsynt fall: ett land vid två hav som beter sig olika. Röda havet ligger flera grader över Medelhavet och svalnar knappt om vintern — därför stänger dyksäsongen där aldrig riktigt. {count} kuststäder, uppdaterat varje timme.",
-    "leadEmpty": "Alexandria och Hurghada ligger i samma land och i olika vatten — Medelhavet svalnar genom vintern, Röda havet knappast alls. Så snart mätvärden kommer in sorterar den här rankningen Egyptens kuststäder efter vattentemperatur; städer i inlandet har inget marint värde och faller bort."
+    "leadEmpty": "Alexandria och Hurghada ligger i samma land och i olika vatten — Medelhavet svalnar genom vintern, Röda havet knappast alls. Så snart mätvärden kommer in sorterar den här rankingen Egyptens kuststäder efter vattentemperatur; städer i inlandet har inget marint värde och faller bort."
   },
   "sea-temperature-greece": {
     "title": "Havstemperatur i Grekland — liveranking",
@@ -1944,12 +1944,12 @@
     "leadEmpty": "Var är havet varmast i Spanien just nu — i Medelhavet eller vid Kanarieöarna? Så snart mätvärden kommer in sorterar denna liveranking Málaga, Valencia, Palma, Las Palmas med flera efter havstemperatur."
   },
   "sea-temperature-thailand": {
-    "title": "Havstemperatur i Thailand — liverankning",
+    "title": "Havstemperatur i Thailand — liveranking",
     "label": "Thailand",
     "metaTitle": "Havstemperatur i Thailand — det varmaste badvattnet live",
-    "metaDesc": "Liverankning över havstemperaturen för Thailand: var vattnet är varmast just nu, längs Siamvikens och Andamansjöns kuster, uppdaterad varje timme.",
-    "leadCity": "Det varmaste vattnet i Thailand ligger just nu utanför {city}, vid {value} °C. Thailands två kuster vetter åt var sitt håll och deras monsuner ligger ungefär ett halvår isär — när den ena sidan piskas upp är den andra oftast lugn. Vattnet självt håller sig nära 29 °C på båda, vilket gör den här rankningen ovanligt tät. {count} kuststäder, uppdaterat varje timme.",
-    "leadEmpty": "Thailands havstemperatur rör sig knappt över året — det är monsunen och inte vattnet som avgör vilken kust man ska vara vid. Så snart mätvärden kommer in sorterar den här rankningen Thailands kuststäder efter vattentemperatur; städer i inlandet har inget marint värde och faller bort."
+    "metaDesc": "Liveranking över havstemperaturen för Thailand: var vattnet är varmast just nu, längs Siamvikens och Andamansjöns kuster, uppdaterad varje timme.",
+    "leadCity": "Det varmaste vattnet i Thailand ligger just nu utanför {city}, vid {value} °C. Thailands två kuster vetter åt var sitt håll och deras monsuner ligger ungefär ett halvår isär — när den ena sidan piskas upp är den andra oftast lugn. Vattnet självt håller sig nära 29 °C på båda, vilket gör den här rankingen ovanligt tät. {count} kuststäder, uppdaterat varje timme.",
+    "leadEmpty": "Thailands havstemperatur rör sig knappt över året — det är monsunen och inte vattnet som avgör vilken kust man ska vara vid. Så snart mätvärden kommer in sorterar den här rankingen Thailands kuststäder efter vattentemperatur; städer i inlandet har inget marint värde och faller bort."
   },
   "sea-temperature-turkey": {
     "title": "Havstemperatur i Turkiet — liveranking",
@@ -2312,52 +2312,52 @@
     "leadEmpty": "Var är det soligast i Spanien idag — i Andalusien eller vid sydöstkusten? Så snart mätvärden kommer in sorterar denna liveranking Sevilla, Alicante, Murcia, Almería med flera efter soltimmar."
   },
   "tropical-nights-cyprus": {
-    "title": "Tropiska nätter på Cypern — liverankning",
+    "title": "Tropiska nätter på Cypern — liveranking",
     "label": "Cypern",
     "metaTitle": "Tropiska nätter på Cypern — var nätterna håller sig varmast live",
-    "metaDesc": "Liverankning över tropiska nätter för Cypern: var nattens lägsta temperatur just nu håller sig högst, från Mesaoriaslätten till Troodosbergen, uppdaterad varje timme.",
+    "metaDesc": "Liveranking över tropiska nätter för Cypern: var nattens lägsta temperatur just nu håller sig högst, från Mesaoriaslätten till Troodosbergen, uppdaterad varje timme.",
     "leadCity": "Den varmaste natten på Cypern just nu är i {city}, där minimum bara går ner till {value} °C. På en så liten ö borde havet jämna ut allt, men Mesaoriaslätten kring Nicosia ligger tillräckligt långt in i landet för att undkomma sjöbrisen, och bara Troodos — högt nog för att hålla snö på vintern — svalnar pålitligt om natten. Det här är de {count} varmaste platserna, uppdaterat varje timme.",
-    "leadEmpty": "Var är nätterna varmast på Cypern just nu — på Mesaoriaslätten eller vid kusten? Så snart mätvärden kommer in sorterar den här liverankningen Nicosia, Limassol, Larnaca, Paphos och fler efter nattens lägsta temperatur."
+    "leadEmpty": "Var är nätterna varmast på Cypern just nu — på Mesaoriaslätten eller vid kusten? Så snart mätvärden kommer in sorterar den här liverankingen Nicosia, Limassol, Larnaca, Paphos och fler efter nattens lägsta temperatur."
   },
   "tropical-nights-egypt": {
-    "title": "Tropiska nätter i Egypten — liverankning",
+    "title": "Tropiska nätter i Egypten — liveranking",
     "label": "Egypten",
     "metaTitle": "Tropiska nätter i Egypten — var nätterna håller sig varmast live",
-    "metaDesc": "Liverankning över tropiska nätter för Egypten: var nattens lägsta temperatur just nu håller sig högst, från Storkairo till Röda havets kust, uppdaterad varje timme.",
+    "metaDesc": "Liveranking över tropiska nätter för Egypten: var nattens lägsta temperatur just nu håller sig högst, från Storkairo till Röda havets kust, uppdaterad varje timme.",
     "leadCity": "Den varmaste natten i Egypten just nu är i {city}, där minimum bara går ner till {value} °C. Storkairo är regionens tydligaste urbana värmeö — tjugo miljoner människor, betong och asfalt som lämnar ifrån sig dagens värme hela natten — medan den öppna öknen en timme bort kyls av skarpt. Det här är de {count} varmaste platserna, uppdaterat varje timme.",
-    "leadEmpty": "Var är nätterna varmast i Egypten just nu — i Storkairo eller vid Röda havets kust? Så snart mätvärden kommer in sorterar den här liverankningen Kairo, Alexandria, Giza, Luxor och fler efter nattens lägsta temperatur."
+    "leadEmpty": "Var är nätterna varmast i Egypten just nu — i Storkairo eller vid Röda havets kust? Så snart mätvärden kommer in sorterar den här liverankingen Kairo, Alexandria, Giza, Luxor och fler efter nattens lägsta temperatur."
   },
   "tropical-nights-france": {
-    "title": "Tropiska nätter i Frankrike — liverankning",
+    "title": "Tropiska nätter i Frankrike — liveranking",
     "label": "Frankrike",
     "metaTitle": "Tropiska nätter i Frankrike — var nätterna håller sig varmast live",
-    "metaDesc": "Liverankning över tropiska nätter för Frankrike: var nattens lägsta temperatur just nu håller sig högst, från medelhavskusten till centrala Paris, uppdaterad varje timme.",
+    "metaDesc": "Liveranking över tropiska nätter för Frankrike: var nattens lägsta temperatur just nu håller sig högst, från medelhavskusten till centrala Paris, uppdaterad varje timme.",
     "leadCity": "Den varmaste natten i Frankrike just nu är i {city}, där minimum bara går ner till {value} °C. Franska meteorologer talar om en nuit tropicale när temperaturen aldrig går under 20 °C, och det är lika mycket ett Parisproblem som ett medelhavsproblem: sten och zink ger tillbaka dagens värme hela natten. Det här är de {count} varmaste platserna, uppdaterat varje timme.",
-    "leadEmpty": "Var är nätterna varmast i Frankrike just nu — vid medelhavskusten eller i centrala Paris? Så snart mätvärden kommer in sorterar den här liverankningen Paris, Marseille, Lyon, Nice och fler efter nattens lägsta temperatur."
+    "leadEmpty": "Var är nätterna varmast i Frankrike just nu — vid medelhavskusten eller i centrala Paris? Så snart mätvärden kommer in sorterar den här liverankingen Paris, Marseille, Lyon, Nice och fler efter nattens lägsta temperatur."
   },
   "tropical-nights-greece": {
-    "title": "Tropiska nätter i Grekland — liverankning",
+    "title": "Tropiska nätter i Grekland — liveranking",
     "label": "Grekland",
     "metaTitle": "Tropiska nätter i Grekland — var nätterna håller sig varmast live",
-    "metaDesc": "Liverankning över tropiska nätter för Grekland: var nattens lägsta temperatur just nu håller sig högst, från Atenbäckenet till öarna i Egeiska havet, uppdaterad varje timme.",
+    "metaDesc": "Liveranking över tropiska nätter för Grekland: var nattens lägsta temperatur just nu håller sig högst, från Atenbäckenet till öarna i Egeiska havet, uppdaterad varje timme.",
     "leadCity": "Den varmaste natten i Grekland just nu är i {city}, där minimum bara går ner till {value} °C. Atenbäckenet omges av berg som håller kvar dagens värme långt efter mörkrets inbrott, och det enda som pålitligt vädrar ut den är meltemin. Det här är de {count} platser med de hetaste nätterna, uppdaterat varje timme.",
-    "leadEmpty": "Var är nätterna varmast i Grekland just nu — i Atenbäckenet eller på öarna i Egeiska havet? Så snart mätvärden kommer in sorterar den här liverankningen Aten, Thessaloniki, Heraklion, Patras och fler efter nattens lägsta temperatur."
+    "leadEmpty": "Var är nätterna varmast i Grekland just nu — i Atenbäckenet eller på öarna i Egeiska havet? Så snart mätvärden kommer in sorterar den här liverankingen Aten, Thessaloniki, Heraklion, Patras och fler efter nattens lägsta temperatur."
   },
   "tropical-nights-iraq": {
-    "title": "Tropiska nätter i Irak — liverankning",
+    "title": "Tropiska nätter i Irak — liveranking",
     "label": "Irak",
     "metaTitle": "Tropiska nätter i Irak — var nätterna håller sig varmast live",
-    "metaDesc": "Liverankning över tropiska nätter för Irak: var nattens lägsta temperatur just nu håller sig högst, från Shatt al-Arab till kullarna i norr, uppdaterad varje timme.",
+    "metaDesc": "Liveranking över tropiska nätter för Irak: var nattens lägsta temperatur just nu håller sig högst, från Shatt al-Arab till kullarna i norr, uppdaterad varje timme.",
     "leadCity": "Den varmaste natten i Irak just nu är i {city}, där minimum bara går ner till {value} °C. Södern är landets svåra fall: Basra ligger vid Shatt al-Arab med viken strax nedströms, och det vattnet hindrar natten från att falla så som den gör över de torra slätterna längre upp. Det här är de {count} varmaste platserna, uppdaterat varje timme.",
-    "leadEmpty": "Var är nätterna varmast i Irak just nu — vid Shatt al-Arab i söder eller på slätterna kring Bagdad? Så snart mätvärden kommer in sorterar den här liverankningen Bagdad, Basra, Mosul, Najaf och fler efter nattens lägsta temperatur."
+    "leadEmpty": "Var är nätterna varmast i Irak just nu — vid Shatt al-Arab i söder eller på slätterna kring Bagdad? Så snart mätvärden kommer in sorterar den här liverankingen Bagdad, Basra, Mosul, Najaf och fler efter nattens lägsta temperatur."
   },
   "tropical-nights-israel": {
-    "title": "Tropiska nätter i Israel — liverankning",
+    "title": "Tropiska nätter i Israel — liveranking",
     "label": "Israel",
     "metaTitle": "Tropiska nätter i Israel — var nätterna håller sig varmast live",
-    "metaDesc": "Liverankning över tropiska nätter för Israel: var nattens lägsta temperatur just nu håller sig högst, från medelhavskusten till Jordangraven, uppdaterad varje timme.",
+    "metaDesc": "Liveranking över tropiska nätter för Israel: var nattens lägsta temperatur just nu håller sig högst, från medelhavskusten till Jordangraven, uppdaterad varje timme.",
     "leadCity": "Den varmaste natten i Israel just nu är i {city}, där minimum bara går ner till {value} °C. Landet trycker in tre klimat på åttio kilometer: fuktig kust, Jerusalem åttahundra meter upp där natten faktiskt svalnar, och Jordangraven under havsytan, där den inte gör det. Det här är de {count} varmaste platserna, uppdaterat varje timme.",
-    "leadEmpty": "Var är nätterna varmast i Israel just nu — vid medelhavskusten eller i Jordangraven? Så snart mätvärden kommer in sorterar den här liverankningen Tel Aviv, Jerusalem, Haifa, Eilat och fler efter nattens lägsta temperatur."
+    "leadEmpty": "Var är nätterna varmast i Israel just nu — vid medelhavskusten eller i Jordangraven? Så snart mätvärden kommer in sorterar den här liverankingen Tel Aviv, Jerusalem, Haifa, Eilat och fler efter nattens lägsta temperatur."
   },
   "tropical-nights-italy": {
     "title": "Tropiska nätter i Italien — liveranking",
@@ -2368,36 +2368,36 @@
     "leadEmpty": "Var är nätterna varmast i Italien just nu — vid kusterna eller på Poslätten? Så snart mätvärden kommer in sorterar denna liveranking Rom, Neapel, Palermo, Milano med flera efter nattens lägsta temperatur."
   },
   "tropical-nights-japan": {
-    "title": "Tropiska nätter i Japan — liverankning",
+    "title": "Tropiska nätter i Japan — liveranking",
     "label": "Japan",
     "metaTitle": "Tropiska nätter i Japan — var nätterna håller sig varmast live",
-    "metaDesc": "Liverankning över tropiska nätter för Japan: var nattens lägsta temperatur just nu håller sig högst, från Tokyobukten till de sydliga öarna, uppdaterad varje timme.",
+    "metaDesc": "Liveranking över tropiska nätter för Japan: var nattens lägsta temperatur just nu håller sig högst, från Tokyobukten till de sydliga öarna, uppdaterad varje timme.",
     "leadCity": "Den varmaste natten i Japan just nu är i {city}, där minimum bara går ner till {value} °C. Japans vädermyndighet har ett eget ord för en natt som aldrig faller under 25 °C — nettaiya — och räknar dem varje sommar som ett hälsotal. Det här är de {count} platser som håller kvar mest värme, uppdaterat varje timme.",
-    "leadEmpty": "Var är nätterna varmast i Japan just nu — på Kantōslätten eller på de sydliga öarna? Så snart mätvärden kommer in sorterar den här liverankningen Tokyo, Osaka, Nagoya, Fukuoka och fler efter nattens lägsta temperatur."
+    "leadEmpty": "Var är nätterna varmast i Japan just nu — på Kantoslätten eller på de sydliga öarna? Så snart mätvärden kommer in sorterar den här liverankingen Tokyo, Osaka, Nagoya, Fukuoka och fler efter nattens lägsta temperatur."
   },
   "tropical-nights-portugal": {
-    "title": "Tropiska nätter i Portugal — liverankning",
+    "title": "Tropiska nätter i Portugal — liveranking",
     "label": "Portugal",
     "metaTitle": "Tropiska nätter i Portugal — var nätterna håller sig varmast live",
-    "metaDesc": "Liverankning över tropiska nätter för Portugal: var nattens lägsta temperatur just nu håller sig högst, från Alentejos inland till atlantkusten, uppdaterad varje timme.",
+    "metaDesc": "Liveranking över tropiska nätter för Portugal: var nattens lägsta temperatur just nu håller sig högst, från Alentejos inland till atlantkusten, uppdaterad varje timme.",
     "leadCity": "Den varmaste natten i Portugal just nu är i {city}, där minimum bara går ner till {value} °C. Portugal vänder på det vanliga medelhavsmönstret: här är det inlandet som håller kvar värmen, eftersom Atlanten och nortadan som blåser längs kusten kyler kustremsan över natten. Det här är de {count} varmaste platserna, uppdaterat varje timme.",
-    "leadEmpty": "Var är nätterna varmast i Portugal just nu — i Alentejos inland eller vid atlantkusten? Så snart mätvärden kommer in sorterar den här liverankningen Lissabon, Porto, Braga, Faro och fler efter nattens lägsta temperatur."
+    "leadEmpty": "Var är nätterna varmast i Portugal just nu — i Alentejos inland eller vid atlantkusten? Så snart mätvärden kommer in sorterar den här liverankingen Lissabon, Porto, Braga, Faro och fler efter nattens lägsta temperatur."
   },
   "tropical-nights-saudi-arabia": {
-    "title": "Tropiska nätter i Saudiarabien — liverankning",
+    "title": "Tropiska nätter i Saudiarabien — liveranking",
     "label": "Saudiarabien",
     "metaTitle": "Tropiska nätter i Saudiarabien — var nätterna håller sig varmast live",
-    "metaDesc": "Liverankning över tropiska nätter för Saudiarabien: var nattens lägsta temperatur just nu håller sig högst, från Röda havets kust till Najdplatån, uppdaterad varje timme.",
+    "metaDesc": "Liveranking över tropiska nätter för Saudiarabien: var nattens lägsta temperatur just nu håller sig högst, från Röda havets kust till Najdplatån, uppdaterad varje timme.",
     "leadCity": "Den varmaste natten i Saudiarabien just nu är i {city}, där minimum bara går ner till {value} °C. Riyadh når den högre eftermiddagstemperaturen, men Jidda behåller den varmare natten: torr ökenluft lämnar ifrån sig sin värme till en klar himmel efter mörkrets inbrott, fuktig luft från Röda havet kan inte det. Det här är de {count} varmaste platserna, uppdaterat varje timme.",
-    "leadEmpty": "Var är nätterna varmast i Saudiarabien just nu — vid Röda havets kust eller på Najdplatån? Så snart mätvärden kommer in sorterar den här liverankningen Riyadh, Jidda, Mekka, Dammam och fler efter nattens lägsta temperatur."
+    "leadEmpty": "Var är nätterna varmast i Saudiarabien just nu — vid Röda havets kust eller på Najdplatån? Så snart mätvärden kommer in sorterar den här liverankingen Riyadh, Jidda, Mekka, Dammam och fler efter nattens lägsta temperatur."
   },
   "tropical-nights-south-korea": {
-    "title": "Tropiska nätter i Sydkorea — liverankning",
+    "title": "Tropiska nätter i Sydkorea — liveranking",
     "label": "Sydkorea",
     "metaTitle": "Tropiska nätter i Sydkorea — var nätterna håller sig varmast live",
-    "metaDesc": "Liverankning över tropiska nätter för Sydkorea: var nattens lägsta temperatur just nu håller sig högst, från Seouls tätbebyggda kärna till sydkusten, uppdaterad varje timme.",
+    "metaDesc": "Liveranking över tropiska nätter för Sydkorea: var nattens lägsta temperatur just nu håller sig högst, från Seouls tätbebyggda kärna till sydkusten, uppdaterad varje timme.",
     "leadCity": "Den varmaste natten i Sydkorea just nu är i {city}, där minimum bara går ner till {value} °C. En natt som håller sig över 25 °C kallar koreanska meteorologer en yeoldaeya, och i Seoul kommer de numera i serier snarare än en och en. Det här är de {count} platser där sömnen är svårast, uppdaterat varje timme.",
-    "leadEmpty": "Var är nätterna varmast i Sydkorea just nu — i Seouls tätbebyggda kärna eller vid sydkusten? Så snart mätvärden kommer in sorterar den här liverankningen Seoul, Busan, Daegu, Incheon och fler efter nattens lägsta temperatur."
+    "leadEmpty": "Var är nätterna varmast i Sydkorea just nu — i Seouls tätbebyggda kärna eller vid sydkusten? Så snart mätvärden kommer in sorterar den här liverankingen Seoul, Busan, Daegu, Incheon och fler efter nattens lägsta temperatur."
   },
   "tropical-nights-spain": {
     "title": "Tropiska nätter i Spanien — liveranking",
@@ -2408,20 +2408,20 @@
     "leadEmpty": "Var är nätterna varmast i Spanien just nu — vid medelhavskusten eller i Andalusien? Så snart mätvärden kommer in sorterar denna liveranking Barcelona, Valencia, Málaga, Palma med flera efter nattens lägsta temperatur."
   },
   "tropical-nights-turkey": {
-    "title": "Tropiska nätter i Turkiet — liverankning",
+    "title": "Tropiska nätter i Turkiet — liveranking",
     "label": "Turkiet",
     "metaTitle": "Tropiska nätter i Turkiet — var nätterna håller sig varmast live",
-    "metaDesc": "Liverankning över tropiska nätter för Turkiet: var nattens lägsta temperatur just nu håller sig högst, från den egeiska och den turkiska medelhavskusten till den anatoliska högplatån, uppdaterad varje timme.",
-    "leadCity": "Den varmaste natten i Turkiet just nu är i {city}, där minimum bara går ner till {value} °C. Höjden avgör den här rankningen mer än breddgraden gör: den egeiska och den turkiska medelhavskusten behåller sin värme, medan den anatoliska högplatån ligger tillräckligt högt för att ge tillbaka den efter mörkrets inbrott. Det här är de {count} varmaste platserna, uppdaterat varje timme.",
-    "leadEmpty": "Var är nätterna varmast i Turkiet just nu — vid medelhavskusten eller på den anatoliska högplatån? Så snart mätvärden kommer in sorterar den här liverankningen Istanbul, Izmir, Antalya, Adana och fler efter nattens lägsta temperatur."
+    "metaDesc": "Liveranking över tropiska nätter för Turkiet: var nattens lägsta temperatur just nu håller sig högst, från den egeiska och den turkiska medelhavskusten till den anatoliska högplatån, uppdaterad varje timme.",
+    "leadCity": "Den varmaste natten i Turkiet just nu är i {city}, där minimum bara går ner till {value} °C. Höjden avgör den här rankingen mer än breddgraden gör: den egeiska och den turkiska medelhavskusten behåller sin värme, medan den anatoliska högplatån ligger tillräckligt högt för att ge tillbaka den efter mörkrets inbrott. Det här är de {count} varmaste platserna, uppdaterat varje timme.",
+    "leadEmpty": "Var är nätterna varmast i Turkiet just nu — vid medelhavskusten eller på den anatoliska högplatån? Så snart mätvärden kommer in sorterar den här liverankingen Istanbul, Izmir, Antalya, Adana och fler efter nattens lägsta temperatur."
   },
   "tropical-nights-uae": {
-    "title": "Tropiska nätter i Förenade Arabemiraten — liverankning",
+    "title": "Tropiska nätter i Förenade Arabemiraten — liveranking",
     "label": "Förenade Arabemiraten",
     "metaTitle": "Tropiska nätter i Förenade Arabemiraten — var nätterna håller sig varmast live",
-    "metaDesc": "Liverankning över tropiska nätter för Förenade Arabemiraten: var nattens lägsta temperatur just nu håller sig högst, från Persiska vikens kust till öknen i inlandet, uppdaterad varje timme.",
+    "metaDesc": "Liveranking över tropiska nätter för Förenade Arabemiraten: var nattens lägsta temperatur just nu håller sig högst, från Persiska vikens kust till öknen i inlandet, uppdaterad varje timme.",
     "leadCity": "Den varmaste natten i Emiraten just nu är i {city}, där minimum bara går ner till {value} °C. På sensommaren ligger själva viken nära 34 °C, och luft över så varmt vatten har ingenting att kylas mot — därför håller kusten sina nätter uppe medan det torra inlandet strålar bort sin värme under klar himmel. Det här är de {count} varmaste platserna, uppdaterat varje timme.",
-    "leadEmpty": "Var är nätterna varmast i Emiraten just nu — vid den fuktiga kusten eller i ökeninlandet? Så snart mätvärden kommer in sorterar den här liverankningen Dubai, Abu Dhabi, Sharjah, Al Ain och fler efter nattens lägsta temperatur."
+    "leadEmpty": "Var är nätterna varmast i Emiraten just nu — vid den fuktiga kusten eller i ökeninlandet? Så snart mätvärden kommer in sorterar den här liverankingen Dubai, Abu Dhabi, Sharjah, Al Ain och fler efter nattens lägsta temperatur."
   },
   "uv-index-australia": {
     "title": "Australiens sol — liveranking av UV-index",
@@ -2436,7 +2436,7 @@
     "label": "Bolivia",
     "metaTitle": "UV-index i Bolivia — höghöjdssolen rankad live",
     "metaDesc": "Vilka bolivianska städer som står under den hårdaste solen i detta ögonblick, och hur mycket högre altiplanot ligger än låglandet i öster — kontrollerat varje timme.",
-    "leadCity": "Den tunna, torra luften på altiplanot stoppar långt mindre ultraviolett strålning än luft vid havsnivå, och {city} leder Bolivia med UV-index {value}. El Alto och Potosí ligger nära 4 000 m, där varje kilometer höjd tar bort luft som annars hade absorberat strålningen, och saltöknarna kastar tillbaka den uppåt. Rankingen omfattar {count} städer och skrivs om varje timme.",
+    "leadCity": "Den tunna, torra luften på altiplanot stoppar långt mindre ultraviolett strålning än luft vid havsnivå, och {city} leder Bolivia med UV-index {value}. El Alto och Potosí ligger nära 4000 m, där varje kilometer höjd tar bort luft som annars hade absorberat strålningen, och saltöknarna kastar tillbaka den uppåt. Rankingen omfattar {count} städer och skrivs om varje timme.",
     "leadEmpty": "Få bebodda platser ligger så högt som det bolivianska altiplanot, och ovanför Cordillera Occidental finns det ännu mindre luft kvar som kan dämpa solen. El Alto, La Paz, Potosí, Sucre och Tarija fyller denna sida så snart mätvärdena börjar komma in, med den hårdaste solen först."
   },
   "uv-index-chile": {
@@ -2452,7 +2452,7 @@
     "label": "Ecuador",
     "metaTitle": "UV-index i Ecuador — starkaste solen, stad för stad",
     "metaDesc": "Live-UV-ranking för Ecuador, där middagssolen står nästan rakt uppe året om och sierran ligger högt ovanför diset; ordningen ritas om varje timme.",
-    "leadCity": "Ecuadors UV toppar just nu i {city}, med UV-index {value}. På ekvatorn klättrar solen nära lodrätt vid middagstid varje månad på året, och i den interandinska dalgången ovanför 2 500 m finns det knappt någon atmosfär kvar som kan filtrera den. De {count} högsta värdena listas här, uppdaterade varje timme.",
+    "leadCity": "Ecuadors UV toppar just nu i {city}, med UV-index {value}. På ekvatorn klättrar solen nära lodrätt vid middagstid varje månad på året, och i den interandinska dalgången ovanför 2500 m finns det knappt någon atmosfär kvar som kan filtrera den. De {count} högsta värdena listas här, uppdaterade varje timme.",
     "leadEmpty": "Hur hårt arbetar solen över sierran i dag? Så snart mätvärden kommer in sorterar denna livesida Quito, Ambato, Riobamba, Cuenca, Loja och fler städer efter UV-index, med det starkaste överst."
   },
   "uv-index-new-zealand": {
@@ -2504,20 +2504,20 @@
     "leadEmpty": "Isländska prognoser börjar med vinden av ett skäl: termometern går sällan särskilt lågt, och vinden gör nästan alltid skadan. Den här rankingen lägger ihop de två, så snart båda mätvärdena är inne."
   },
   "wind-chill-kazakhstan": {
-    "title": "Vindavkylning i Kazakstan — liverankning",
+    "title": "Vindavkylning i Kazakstan — liveranking",
     "label": "Kazakstan",
     "metaTitle": "Vindavkylning i Kazakstan — var det känns kallast live",
-    "metaDesc": "Liverankning över vindavkylningen för Kazakstan: var luften just nu biter hårdast på bar hud, från den norra stäppen till söder, uppdaterad varje timme.",
+    "metaDesc": "Liveranking över vindavkylningen för Kazakstan: var luften just nu biter hårdast på bar hud, från den norra stäppen till söder, uppdaterad varje timme.",
     "leadCity": "Bittrast är luften i Kazakstan just nu i {city} — det känns som {value} °C. Mellan Arktis och den norra stäppen står ingenting högt nog att bromsa vinden, och just därför hör Astana till världens kallaste huvudstäder på ett mått som termometern ensam aldrig visar. {count} städer, uppdaterat varje timme.",
-    "leadEmpty": "Kylan i Kazakstan är mer ett vindproblem än ett temperaturproblem: stäppen ger inget skydd, och en vanlig natt på −20 °C i Astana drar värme ur huden som −35 °C i vindstilla. Så snart mätvärden kommer in sorterar rankningen Almaty, Astana, Sjymkent, Karaganda och fler efter upplevd temperatur."
+    "leadEmpty": "Kylan i Kazakstan är mer ett vindproblem än ett temperaturproblem: stäppen ger inget skydd, och en vanlig natt på −20 °C i Astana drar värme ur huden som −35 °C i vindstilla. Så snart mätvärden kommer in sorterar rankingen Almaty, Astana, Sjymkent, Karaganda och fler efter upplevd temperatur."
   },
   "wind-chill-mongolia": {
-    "title": "Vindavkylning i Mongoliet — liverankning",
+    "title": "Vindavkylning i Mongoliet — liveranking",
     "label": "Mongoliet",
     "metaTitle": "Vindavkylning i Mongoliet — var det känns kallast live",
-    "metaDesc": "Liverankning över vindavkylningen för Mongoliet: var luften just nu biter hårdast på bar hud, från Ulaanbaatar till stäppen, uppdaterad varje timme.",
-    "leadCity": "Bittrast är luften i Mongoliet just nu i {city} — det känns som {value} °C. Mongoliet är landet där den här rankningen oftast håller med den rena kylrankningen: det sibiriska högtrycket som levererar kylan levererar också alldeles stilla luft, så termometern säger nästan hela sanningen här — tills vinden återvänder och glappet öppnar sig på några timmar. {count} städer, uppdaterat varje timme.",
-    "leadEmpty": "Ulaanbaatar är världens kallaste huvudstad, men vintrarna där är oftast vindstilla: ett högtryck parkerar över Mongoliet i veckor och luften slutar röra sig. Det är precis det som gör de blåsiga dagarna farliga och inte bara kalla. Så snart mätvärden kommer in sorterar rankningen Ulaanbaatar, Erdenet, Darchan, Tjojbalsan och fler efter upplevd temperatur."
+    "metaDesc": "Liveranking över vindavkylningen för Mongoliet: var luften just nu biter hårdast på bar hud, från Ulaanbaatar till stäppen, uppdaterad varje timme.",
+    "leadCity": "Bittrast är luften i Mongoliet just nu i {city} — det känns som {value} °C. Mongoliet är landet där den här rankingen oftast håller med den rena kylrankingen: det sibiriska högtrycket som levererar kylan levererar också alldeles stilla luft, så termometern säger nästan hela sanningen här — tills vinden återvänder och glappet öppnar sig på några timmar. {count} städer, uppdaterat varje timme.",
+    "leadEmpty": "Ulaanbaatar är världens kallaste huvudstad, men vintrarna där är oftast vindstilla: ett högtryck parkerar över Mongoliet i veckor och luften slutar röra sig. Det är precis det som gör de blåsiga dagarna farliga och inte bara kalla. Så snart mätvärden kommer in sorterar rankingen Ulaanbaatar, Erdenet, Darchan, Tjojbalsan och fler efter upplevd temperatur."
   },
   "wind-chill-norway": {
     "title": "Vindavkylning i Norge — liveranking",
@@ -2536,11 +2536,11 @@
     "leadEmpty": "Var känns det kallast i Ryssland just nu — i Sibirien eller vid Ural? Så snart mätvärden kommer in sorterar denna liveranking Jakutsk, Novosibirsk, Omsk, Tjeljabinsk med flera efter vindavkylning."
   },
   "wind-chill-ukraine": {
-    "title": "Vindavkylning i Ukraina — liverankning",
+    "title": "Vindavkylning i Ukraina — liveranking",
     "label": "Ukraina",
     "metaTitle": "Vindavkylning i Ukraina — var det känns kallast live",
-    "metaDesc": "Liverankning över vindavkylningen för Ukraina: var luften just nu biter hårdast på bar hud, från stäppen i öster till Svartahavskusten, uppdaterad varje timme.",
-    "leadCity": "Bittrast är luften i Ukraina just nu i {city} — det känns som {value} °C. Den hårda kylan kommer här med nordostvind, och stäppen i öster har inget att bryta den med — medan Svartahavskusten, bara några grader mildare på termometern, kan ligga högt på den här listan eftersom vinden där gör mindre. {count} städer, uppdaterat varje timme.",
-    "leadEmpty": "Samma vinternatt är en annan natt i Charkiv än i Odesa: kylan kommer från nordost över öppen stäpp, och hur mycket av den som når huden avgörs av vinden och inte av avläsningen. Så snart mätvärden kommer in sorterar rankningen Kiev, Charkiv, Odesa, Lviv och fler efter upplevd temperatur."
+    "metaDesc": "Liveranking över vindavkylningen för Ukraina: var luften just nu biter hårdast på bar hud, från stäppen i öster till Svartahavskusten, uppdaterad varje timme.",
+    "leadCity": "Bittrast är luften i Ukraina just nu i {city} — det känns som {value} °C. Den hårda kylan kommer här med nordostvind, och stäppen i öster har inget att bryta den med — medan Svartahavskusten, bara några grader mildare på termometern, kan ligga betydligt längre ner på den här listan eftersom vinden där biter mindre. {count} städer, uppdaterat varje timme.",
+    "leadEmpty": "Samma vinternatt är en annan natt i Charkiv än i Odesa: kylan kommer från nordost över öppen stäpp, och hur mycket av den som når huden avgörs av vinden och inte av avläsningen. Så snart mätvärden kommer in sorterar rankingen Kiev, Charkiv, Odesa, Lviv och fler efter upplevd temperatur."
   }
 }

@@ -43,7 +43,7 @@
     "title": "Luftqualität in Indien — Live-AQI-Ranking",
     "label": "Indien",
     "metaTitle": "Luftqualität in Indien — die am stärksten belasteten Städte live",
-    "metaDesc": "Live-Luftqualitätsranking für Indien: die Städte mit der derzeit schlechtesten Luft nach US-AQI, von der Ganges-Ebene ausgehend, stündlich aktualisiert.",
+    "metaDesc": "Live-Luftqualitätsranking für Indien: die Städte mit der derzeit schlechtesten Luft nach US-AQI, von der Gangesebene ausgehend, stündlich aktualisiert.",
     "leadCity": "Die derzeit schlechteste Luft in Indien herrscht in {city}, mit einem US-AQI von {value}. Über die indogangetische Tiefebene und die großen Metropolen hinweg listet dieses Live-Ranking die {count} am stärksten belasteten Städte des Landes, stündlich aktualisiert.",
     "leadEmpty": "Wo ist die Luft in Indien gerade am schlechtesten — in Delhi und den nördlichen Ebenen oder anderswo? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Delhi, Mumbai, Kolkata, Kanpur und weitere nach US-AQI."
   },
@@ -160,7 +160,7 @@
     "leadEmpty": "Wo ist die Luft in den USA gerade am schlechtesten — kalifornischer Smog oder Waldbrandrauch im Landesinneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Los Angeles, Fresno, Phoenix, New York und weitere nach US-AQI."
   },
   "cold-snap-argentina": {
-    "title": "Kältewelle in Argentinien — Live-Rangliste",
+    "title": "Kälteeinbruch in Argentinien — Live-Ranking",
     "label": "Argentinien",
     "metaTitle": "Kältewelle in Argentinien — die kältesten Orte live",
     "metaDesc": "Live-Kälteranking für Argentinien: die kältesten Orte gerade jetzt, von Feuerland und der patagonischen Steppe bis zum andinen Altiplano, stündlich aktualisiert.",
@@ -192,15 +192,15 @@
     "leadEmpty": "Wo ist es in Kanada gerade am kältesten — in den Prärien oder im hohen Norden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Winnipeg, Edmonton, Regina, Yellowknife und weitere nach Temperatur."
   },
   "cold-snap-china": {
-    "title": "Kältewelle in China — Live-Rangliste",
+    "title": "Kältewelle in China — Live-Ranking",
     "label": "China",
     "metaTitle": "Kältewelle in China — die kältesten Städte live",
     "metaDesc": "Live-Kälteranking für China: wo die Luft am kältesten ist, wenn sibirische Luft nach Süden drückt, von Heilongjiang bis zum Jangtse, stündlich aktualisiert.",
     "leadCity": "Die kälteste Stadt Chinas ist gerade {city} mit {value} °C. Eine Kältewelle drückt aus Sibirien herunter und durchquert das ganze Land in wenigen Tagen: Harbin spürt sie zuerst und am härtesten, und die Linie, an der sie schließlich stehen bleibt, liegt meist irgendwo am Jangtse. {count} Städte, nach Temperatur sortiert und stündlich aktualisiert.",
-    "leadEmpty": "Chinas Heizlinie folgt dem Qinling-Gebirge und dem Huai-Fluss — nördlich davon haben die Gebäude Zentralheizung, südlich nicht, weshalb dieselbe Kältewelle auf beiden Seiten so verschieden erlebt wird. Das Ranking ordnet Harbin, Shenyang, Peking, Shanghai und mehr ein, sobald Messwerte eintreffen."
+    "leadEmpty": "Chinas Heizlinie folgt dem Qinling-Gebirge und dem Huai-Fluss — nördlich davon haben die Gebäude Zentralheizung, südlich nicht, weshalb dieselbe Kältewelle auf beiden Seiten so verschieden erlebt wird. Das Ranking ordnet Harbin, Shenyang, Peking, Shanghai und weitere ein, sobald Messwerte eintreffen."
   },
   "cold-snap-denmark": {
-    "title": "Kälteeinbruch in Dänemark — Live-Rangliste",
+    "title": "Kälteeinbruch in Dänemark — Live-Ranking",
     "label": "Dänemark",
     "metaTitle": "Kälteeinbruch in Dänemark — die kältesten Orte live",
     "metaDesc": "Live-Kälteranking für Dänemark: wo die Luft am kältesten ist, wenn Ostluft über die Ostsee kommt, vom jütländischen Binnenland bis auf die Inseln, stündlich aktualisiert.",
@@ -224,7 +224,7 @@
     "leadEmpty": "Wo ist es in Finnland gerade am kältesten — in Lappland oder im Landesinneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Sodankylä, Kuusamo, Rovaniemi, Helsinki und weitere nach Temperatur."
   },
   "cold-snap-iceland": {
-    "title": "Kälteeinbruch in Island — Live-Rangliste",
+    "title": "Kälteeinbruch in Island — Live-Ranking",
     "label": "Island",
     "metaTitle": "Kälteeinbruch in Island — die kältesten Orte live",
     "metaDesc": "Live-Kälteranking für Island: wo die Luft gerade am kältesten ist, vom unbewohnten Hochland bis zur Küste, die eine Meeresströmung mild hält, stündlich aktualisiert.",
@@ -232,12 +232,12 @@
     "leadEmpty": "Reykjavíks Januarmittel ist milder als das von Warschau, einer Stadt zwölf Breitengrade weiter südlich — das ist das Werk des Ozeans. Abseits der Küste sieht die Rechnung völlig anders aus, und das Ranking zeigt um wie viel, sobald Messwerte eintreffen."
   },
   "cold-snap-iran": {
-    "title": "Kältewelle im Iran — Live-Rangliste",
+    "title": "Kälteeinbruch im Iran — Live-Ranking",
     "label": "Iran",
     "metaTitle": "Kältewelle im Iran — die kältesten Orte live",
     "metaDesc": "Live-Kälteranking für den Iran: die kältesten Orte gerade jetzt, vom Hochland um Ardabil und dem Zagros bis zur nordöstlichen Hochebene, stündlich aktualisiert.",
-    "leadCity": "Der kälteste Ort im Iran ist derzeit {city} mit {value} °C. Der Nordwesten ist der Kältepol des Landes — Ardabil und die Hänge des Sabalan liegen über 1.500 Metern und bekommen die Luft direkt vom armenischen Hochland. {count} Orte nach Temperatur sortiert.",
-    "leadEmpty": "Der Iran ist ein hohes Land, bevor er ein heißes ist: Die Hochebene liegt im Mittel weit über 1.000 Metern, und Zagros wie Elburs halten den Schnee bis ins Frühjahr. Sobald Messwerte vorliegen, sortiert diese Rangliste Irans Orte nach Temperatur."
+    "leadCity": "Der kälteste Ort im Iran ist derzeit {city} mit {value} °C. Der Nordwesten ist der Kältepol des Landes — Ardabil und die Hänge des Sabalan liegen über 1500 Metern und bekommen die Luft direkt vom armenischen Hochland. {count} Orte nach Temperatur sortiert.",
+    "leadEmpty": "Der Iran ist ein hohes Land, bevor er ein heißes ist: Die Hochebene liegt im Mittel weit über 1000 Metern, und Zagros wie Elburs halten den Schnee bis ins Frühjahr. Sobald Messwerte vorliegen, sortiert diese Rangliste Irans Orte nach Temperatur."
   },
   "cold-snap-kazakhstan": {
     "title": "Kälteeinbruch in Kasachstan — Live-Temperaturen",
@@ -288,11 +288,11 @@
     "leadEmpty": "Wo ist es in Norwegen gerade am kältesten — auf der Finnmark-Hochebene oder in den Binnentälern? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Karasjok, Røros, Lillehammer, Oslo und weitere nach Temperatur."
   },
   "cold-snap-pakistan": {
-    "title": "Kältewelle in Pakistan — Live-Rangliste",
+    "title": "Kälteeinbruch in Pakistan — Live-Ranking",
     "label": "Pakistan",
     "metaTitle": "Kältewelle in Pakistan — die kältesten Orte live",
     "metaDesc": "Live-Kälteranking für Pakistan: die kältesten Orte gerade jetzt, von den Karakorum-Tälern und dem Hochland um Quetta bis zum Winternebel im Punjab, stündlich aktualisiert.",
-    "leadCity": "Der kälteste Ort Pakistans ist derzeit {city} mit {value} °C. Ein Land, das man eher für seine Hitze kennt, hat zugleich einige der höchstgelegenen bewohnten Täler der Erde: Skardu und Gilgit liegen den Winter über deutlich im Frost, während Karachi tausend Kilometer weiter südlich noch nie einen gesehen hat. {count} Orte nach Temperatur sortiert.",
+    "leadCity": "Der kälteste Ort Pakistans ist derzeit {city} mit {value} °C. Ein Land, das man eher für seine Hitze kennt, hat zugleich einige der höchstgelegenen bewohnten Täler der Erde: Skardu und Gilgit liegen den Winter über deutlich im Frost, während Karatschi tausend Kilometer weiter südlich noch nie einen gesehen hat. {count} Orte nach Temperatur sortiert.",
     "leadEmpty": "Winter ist in Pakistan eine Frage der Höhe, nicht der Breite. Die Karakorum-Täler und das Hochland von Quetta gehen hart unter null; in der Indus-Ebene bleibt es bei Nebel und einer Kühle, die kaum je Frost erreicht. Zahlen folgen, sobald Messwerte vorliegen."
   },
   "cold-snap-russia": {
@@ -344,7 +344,7 @@
     "leadEmpty": "Wo hat es in Australien am längsten nicht geregnet — im Landesinneren oder im Süden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Alice Springs, Adelaide, Perth, Mildura und weitere nach Tagen seit dem letzten Regen."
   },
   "dry-spell-brazil": {
-    "title": "Trockenperiode in Brasilien — Live-Rangliste",
+    "title": "Trockenperiode in Brasilien — Live-Ranking",
     "label": "Brasilien",
     "metaTitle": "Trockenperiode in Brasilien — die längste Zeit ohne Regen, live",
     "metaDesc": "Live-Trockenheits-Ranking für Brasilien: wo es am längsten nicht geregnet hat, vom halbtrockenen Sertão des Nordostens bis in die Ebenen des Südens, stündlich aktualisiert.",
@@ -368,7 +368,7 @@
     "leadEmpty": "Im Sommer 2016 bekam die Stadt Latur in Marathwada ihr Trinkwasser per Zug geliefert, nachdem zwei schwache Monsune hintereinander die Stauseen des Dekkan geleert hatten. Sobald Messwerte vorliegen, verfolgt dieses Ranking die laufende Trockenphase Stadt für Stadt und zählt die Tage seit dem letzten Millimeter."
   },
   "dry-spell-iran": {
-    "title": "Trockenphase im Iran — Live-Rangliste",
+    "title": "Trockenphase im Iran — Live-Ranking",
     "label": "Iran",
     "metaTitle": "Trockenphase im Iran — die längste Zeit ohne Regen live",
     "metaDesc": "Live-Trockenranking für den Iran: wo es am längsten nicht geregnet hat, von den zentralen Wüsten bis zum Becken des Urmiasees, stündlich aktualisiert.",
@@ -376,7 +376,7 @@
     "leadEmpty": "Der Urmiasee war einst der größte See des Nahen Ostens und verlor binnen zweier Jahrzehnte den größten Teil seiner Fläche. Sobald Messwerte eintreffen, zeigt diese Rangliste die laufende Phase Stadt für Stadt und zählt die Tage seit dem letzten Millimeter."
   },
   "dry-spell-mexico": {
-    "title": "Trockenperiode in Mexiko — Live-Rangliste",
+    "title": "Trockenperiode in Mexiko — Live-Ranking",
     "label": "Mexiko",
     "metaTitle": "Trockenperiode in Mexiko — die längste Zeit ohne Regen, live",
     "metaDesc": "Live-Trockenheits-Ranking für Mexiko: wo es am längsten nicht geregnet hat, von der Chihuahua-Wüste bis ins zentrale Hochland, stündlich aktualisiert.",
@@ -392,7 +392,7 @@
     "leadEmpty": "Eine Reihe trockener Winter zog Al Massira, den zweitgrößten Stausee des Landes, auf wenige Prozent seines Fassungsvermögens herunter, und die Getreideernte fiel mit. Sobald Messwerte vorliegen, verfolgt dieses Ranking die laufende Trockenphase Stadt für Stadt und zählt die Tage seit dem letzten Millimeter."
   },
   "dry-spell-pakistan": {
-    "title": "Trockenphase in Pakistan — Live-Rangliste",
+    "title": "Trockenphase in Pakistan — Live-Ranking",
     "label": "Pakistan",
     "metaTitle": "Trockenphase in Pakistan — die längste Zeit ohne Regen live",
     "metaDesc": "Live-Trockenranking für Pakistan: wo es am längsten nicht geregnet hat, von der Wüste Thar bis zum Hochland Belutschistans, stündlich aktualisiert.",
@@ -405,7 +405,7 @@
     "metaTitle": "Trockenheit in Südafrika — die längste Zeit ohne Regen",
     "metaDesc": "Live-Ranking der Trockenheit in Südafrika: Wo es am längsten nicht geregnet hat, vom Winterregengebiet am Kap bis zum Sommerregen des Highveld, stündlich aktualisiert.",
     "leadCity": "Südafrikas längste Trockenphase läuft derzeit in {city}: {value} Tage seit dem letzten nennenswerten Regen. Das Land führt zwei Regenkalender gleichzeitig — das Westkap füllt seine Talsperren im Winter aus atlantischen Fronten, das Highveld und der Osten warten auf die Sommergewitter —, dieselben zwei trockenen Wochen bedeuten an beiden Enden also Gegensätzliches. {count} Städte nach Tagen ohne Regen.",
-    "leadEmpty": "Kapstadt zählte im Sommer 2018 auf den Day Zero zu, den Tag, an dem die Wasserhähne abgedreht und die Stadt an Zapfstellen geschickt werden sollte; rund drei Monate fehlten noch. Sobald Messwerte vorliegen, verfolgt dieses Ranking die laufende Trockenphase Stadt für Stadt und zählt die Tage seit dem letzten Millimeter."
+    "leadEmpty": "Kapstadt steuerte im Sommer 2018 auf den Day Zero zu, den Tag, an dem die Wasserhähne abgedreht und die Stadt an Zapfstellen geschickt werden sollte; rund drei Monate fehlten noch. Sobald Messwerte vorliegen, verfolgt dieses Ranking die laufende Trockenphase Stadt für Stadt und zählt die Tage seit dem letzten Millimeter."
   },
   "dry-spell-spain": {
     "title": "Trockenperiode in Spanien — Live-Ranking",
@@ -424,7 +424,7 @@
     "leadEmpty": "Wo hat es in den USA am längsten nicht geregnet — im Südwesten oder in Kalifornien? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Phoenix, Las Vegas, Los Angeles, El Paso und weitere nach Tagen seit dem letzten Regen."
   },
   "dust-storm-china": {
-    "title": "Sandstürme in China — Live-Rangliste",
+    "title": "Sandstürme in China — Live-Ranking",
     "label": "China",
     "metaTitle": "Sandstürme in China — wo der Staub am dichtesten ist, live",
     "metaDesc": "Live-Wüstenstaub-Ranking für China: wo die Luft am meisten Sand trägt, wenn Frühjahrswinde die Gobi aufwirbeln, von der Inneren Mongolei bis Peking, stündlich aktualisiert.",
@@ -432,7 +432,7 @@
     "leadEmpty": "Gerankt wird hier der Sand selbst, nicht die allgemeine Belastung — das CAMS-Wüstenstaubfeld, damit ein Frühjahrssturm aus der Gobi als das erscheint, was er ist, statt im AQI aufzugehen. Die Zahlen folgen, sobald der Modelllauf vorliegt."
   },
   "dust-storm-iran": {
-    "title": "Staubstürme im Iran — Live-Rangliste",
+    "title": "Staubstürme im Iran — Live-Ranking",
     "label": "Iran",
     "metaTitle": "Staubstürme im Iran — wo die Luft am dichtesten ist, live",
     "metaDesc": "Live-Wüstenstaubranking für den Iran: wo der Staub in der Luft gerade am dichtesten steht, von Chuzestan bis zum Sistan-Becken, stündlich aktualisiert.",
@@ -504,7 +504,7 @@
     "leadEmpty": "Wo fühlen sich die VAE gerade am heißesten an — an der Küste oder im Landesinneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Dubai, Abu Dhabi, Schardscha, Al Ain und weitere nach gefühlter Temperatur."
   },
   "fire-brazil": {
-    "title": "Waldbrandgefahr in Brasilien — Live-Rangliste",
+    "title": "Waldbrandgefahr in Brasilien — Live-Ranking",
     "label": "Brasilien",
     "metaTitle": "Waldbrandgefahr in Brasilien — wo das Risiko am höchsten ist, live",
     "metaDesc": "Live-Ranking der Waldbrandgefahr für Brasilien: wo Hitze, Trockenheit und Wind sich gerade zum höchsten Risiko verbinden, vom Cerrado bis in den südlichen Amazonas, stündlich aktualisiert.",
@@ -525,7 +525,7 @@
     "metaTitle": "Waldbrandwetter in Chile — höchste Waldbrandgefahr live",
     "metaDesc": "Live-Ranking der Waldbrandgefahr in Chile: wo das Wetter Brände gerade am stärksten begünstigt, vom Zentraltal bis in den Plantagensüden, stündlich aktualisiert.",
     "leadCity": "Die höchste Waldbrandgefahr in Chile herrscht derzeit in {city}, mit einem Waldbrandwetter-Wert von {value}. Wenn der trockene Puelche von den Anden ins Zentraltal fällt und die Kiefern- und Eukalyptusplantagen von Biobío und La Araucanía erreicht, führt dieses Live-Ranking die {count} Orte mit dem gefährlichsten Brandwetter auf, stündlich aktualisiert.",
-    "leadEmpty": "Wo ist die Waldbrandgefahr in Chile gerade am größten — im Zentraltal oder im Plantagengürtel des Südens? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Santiago, Valparaíso, Concepción, Temuco und mehr nach dem Waldbrandwetter-Wert."
+    "leadEmpty": "Wo ist die Waldbrandgefahr in Chile gerade am größten — im Zentraltal oder im Plantagengürtel des Südens? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Santiago, Valparaíso, Concepción, Temuco und weitere nach dem Waldbrandwetter-Wert."
   },
   "fire-weather-greece": {
     "title": "Waldbrandwetter in Griechenland — Live-Ranking",
@@ -578,10 +578,10 @@
   "fog-italy": {
     "title": "Nebel in Italien — Live-Sichtweiten-Ranking",
     "label": "Italien",
-    "metaTitle": "Nebel in Italien — wo die Po-Ebene am dichtesten ist",
-    "metaDesc": "Ein Live-Sichtweiten-Ranking für Italien, wo der Winternebel der Po-Ebene dicht genug für Autobahnsperrungen ist: Städte trübste zuerst, stündlich aktualisiert.",
-    "leadCity": "Nirgendwo in Italien reicht der Blick derzeit so wenig weit wie in {city}, wo die Sichtweite auf {valueKm} km gesunken ist. Die Po-Ebene hält feuchte Luft tagelang zwischen Alpen und Apennin fest, von Turin über Mailand und Bologna bis zu den Lagunen Venetiens, und {count} Städte stehen unten im Ranking, stündlich neu sortiert.",
-    "leadEmpty": "Wie weit reicht der Nebel heute in die Po-Ebene hinein — bis Turin oder nur bis Venetien? Wenn Sichtweiten eintreffen, reiht dieses Ranking Mailand, Bologna, Turin, Venedig und Parma, der dichteste Nebel zuerst."
+    "metaTitle": "Nebel in Italien — wo er in der Poebene am dichtesten ist",
+    "metaDesc": "Ein Live-Sichtweiten-Ranking für Italien, wo der Winternebel der Poebene dicht genug für Autobahnsperrungen ist: die trübste Stadt zuerst, stündlich aktualisiert.",
+    "leadCity": "Nirgendwo in Italien reicht der Blick derzeit so wenig weit wie in {city}, wo die Sichtweite auf {valueKm} km gesunken ist. Die Poebene hält feuchte Luft tagelang zwischen Alpen und Apennin fest, von Turin über Mailand und Bologna bis zu den Lagunen Venetiens, und {count} Städte stehen unten im Ranking, stündlich neu sortiert.",
+    "leadEmpty": "Wie weit reicht der Nebel heute in die Poebene hinein — bis Turin oder nur bis Venetien? Wenn Sichtweiten eintreffen, reiht dieses Ranking Mailand, Bologna, Turin, Venedig und Parma, der dichteste Nebel zuerst."
   },
   "fog-namibia": {
     "title": "Nebel in Namibia — Live-Sichtweiten-Ranking",
@@ -648,7 +648,7 @@
     "leadEmpty": "Wo ist der Frost in Irland heute Nacht am stärksten — in den Midlands oder im Westen? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Athlone, Mullingar, Birr, Kilkenny und weitere nach nächtlichem Minimum."
   },
   "frost-norway": {
-    "title": "Frost in Norwegen — Live-Rangliste",
+    "title": "Frost in Norwegen — Live-Ranking",
     "label": "Norwegen",
     "metaTitle": "Frost in Norwegen — die kältesten Nächte live",
     "metaDesc": "Live-Frost-Ranking für Norwegen: wo das nächtliche Minimum am tiefsten sinkt, von den Binnentälern mit ihren Kaltluftseen bis zu den Hochebenen des Nordens, stündlich aktualisiert.",
@@ -923,9 +923,9 @@
     "title": "Hitze in Griechenland — Live-Temperaturen",
     "label": "Griechenland",
     "metaTitle": "Hitze in Griechenland — die heißesten Städte live",
-    "metaDesc": "Live-Hitze-Ranking für Griechenland: die heißesten Städte von der Thessalischen Ebene bis zu den Ägäis-Inseln und Kreta, nach Temperatur sortiert und stündlich aktualisiert.",
-    "leadCity": "Griechenlands Hitzepol liegt gerade in {city} mit {value} °C. Von der Thessalischen Ebene im Landesinneren bis zu den Ägäis-Inseln und Kreta versammelt dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
-    "leadEmpty": "Wo ist es in Griechenland gerade am heißesten — in den Ebenen des Binnenlands oder auf den Ägäis-Inseln? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Athen, Thessaloniki, Larisa und weitere nach Temperatur."
+    "metaDesc": "Live-Hitze-Ranking für Griechenland: die heißesten Städte von der Thessalischen Ebene bis zu den Ägäisinseln und Kreta, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Griechenlands Hitzepol liegt gerade in {city} mit {value} °C. Von der Thessalischen Ebene im Landesinneren bis zu den Ägäisinseln und Kreta versammelt dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Griechenland gerade am heißesten — in den Ebenen des Binnenlands oder auf den Ägäisinseln? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Athen, Thessaloniki, Larisa und weitere nach Temperatur."
   },
   "heatwave-hong-kong": {
     "title": "Hitzewelle in Hongkong — Live-Hitze-Ranking",
@@ -947,7 +947,7 @@
     "title": "Hitzewelle in Indien — Live-Temperaturen",
     "label": "Indien",
     "metaTitle": "Hitzewelle in Indien — die heißesten Städte live",
-    "metaDesc": "Live-Hitzeranking für Indien: die heißesten Städte vom trockenen Nordwesten Rajasthans über die Ganges-Ebene, nach Temperatur sortiert und stündlich aktualisiert.",
+    "metaDesc": "Live-Hitzeranking für Indien: die heißesten Städte vom trockenen Nordwesten Rajasthans über die Gangesebene, nach Temperatur sortiert und stündlich aktualisiert.",
     "leadCity": "Der heißeste Ort in Indien ist derzeit {city} mit {value} °C. Vom trockenen Nordwesten Rajasthans über die indogangetische Tiefebene listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
     "leadEmpty": "Wo ist es in Indien gerade am heißesten — in der Wüste Rajasthans oder auf den zentralen Ebenen? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Delhi, Jaipur, Nagpur, Hyderabad und weitere nach Temperatur."
   },
@@ -995,9 +995,9 @@
     "title": "Hitze in Italien — Live-Temperaturen",
     "label": "Italien",
     "metaTitle": "Hitze in Italien — die heißesten Städte live",
-    "metaDesc": "Live-Hitze-Ranking für Italien: die heißesten Städte von der Po-Ebene bis nach Sizilien und Sardinien, nach Temperatur sortiert und stündlich aktualisiert.",
-    "leadCity": "Der heißeste Ort in Italien ist gerade {city} mit {value} °C. Von der schwülen Po-Ebene bis hinunter nach Sizilien und Sardinien listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
-    "leadEmpty": "Wo ist es in Italien gerade am heißesten — in der Po-Ebene oder auf den südlichen Inseln? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Rom, Mailand, Neapel, Palermo und weitere nach Temperatur."
+    "metaDesc": "Live-Hitze-Ranking für Italien: die heißesten Städte von der Poebene bis nach Sizilien und Sardinien, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der heißeste Ort in Italien ist gerade {city} mit {value} °C. Von der schwülen Poebene bis hinunter nach Sizilien und Sardinien listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Italien gerade am heißesten — in der Poebene oder auf den südlichen Inseln? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Rom, Mailand, Neapel, Palermo und weitere nach Temperatur."
   },
   "heatwave-ivory-coast": {
     "title": "Hitze an der Elfenbeinküste — Live-Städteranking",
@@ -1052,7 +1052,7 @@
     "label": "Libyen",
     "metaTitle": "Hitze in Libyen — die Küste gegen die tiefe Sahara",
     "metaDesc": "Libyens heißeste Stadt wechselt mit dem Wind: Diese stündliche Tabelle reiht die großen Städte nach Temperatur — Landesinneres oder Küste, der Höchstwert wandert.",
-    "leadCity": "Quer über Libyens größte Städte steht die Höchstmarke dieser Stunde bei {value} °C — in {city}. Das Innere der Sahara um den Fezzan und der schmale Küstenstreifen an der Großen Syrte können weit auseinanderliegen; die {count} Städte hier sind mit der höchsten Temperatur zuerst gelistet, stündlich aktualisiert.",
+    "leadCity": "Unter Libyens größten Städten liegt die Höchstmarke dieser Stunde bei {value} °C — in {city}. Das Innere der Sahara um den Fezzan und der schmale Küstenstreifen an der Großen Syrte können weit auseinanderliegen; die {count} Städte hier sind mit der höchsten Temperatur zuerst gelistet, stündlich aktualisiert.",
     "leadEmpty": "Wenn der Ghibli aus der Sahara nach Norden weht, kann sich die Küste schneller aufheizen als die Wüste dahinter. Tripolis, Bengasi, Sabha, Misrata und Tobruk nehmen ihre Plätze in der Tabelle ein, sobald die ersten Temperaturen eintreffen."
   },
   "heatwave-liechtenstein": {
@@ -1456,12 +1456,12 @@
     "leadEmpty": "Wo ist es in Simbabwe gerade am heißesten — im Lowveld des Sambesi oder auf dem Highveld? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Harare, Bulawayo, Mutare und weitere nach Temperatur."
   },
   "heavy-rain-argentina": {
-    "title": "Starkregen in Argentinien — Live-Rangliste",
+    "title": "Starkregen in Argentinien — Live-Ranking",
     "label": "Argentinien",
     "metaTitle": "Starkregen in Argentinien — die nassesten Städte live",
     "metaDesc": "Live-Regenranking für Argentinien: wo die nächsten zwei Stunden den meisten Regen bringen, vom Litoral und der Pampa bis zum trockenen Cuyo, stündlich aktualisiert.",
-    "leadCity": "Den stärksten Regen Argentiniens bekommt derzeit {city} ab, mit {value} mm binnen zwei Stunden. Der Niederschlag nimmt von Nordosten nach Südwesten quer durchs Land ab: Misiones bekommt fast zwei Meter im Jahr, Mendoza kaum ein Fünftel davon. {count} Städte, stündlich neu sortiert.",
-    "leadEmpty": "Die Pampa bringt Regen in Menge, nicht in Häufigkeit — eine sommerliche Gewitterlinie kann einem Ort hundert Millimeter abladen und den nächsten trocken lassen. Sobald der Nowcast vorliegt, sortiert das Ranking Buenos Aires, Rosario, Córdoba, Posadas und mehr nach Millimetern."
+    "leadCity": "Den stärksten Regen Argentiniens bekommt derzeit {city} ab, mit {value} mm binnen zwei Stunden. Der Niederschlag nimmt von Nordosten nach Südwesten quer durchs Land ab: Misiones bekommt fast zwei Meter im Jahr, Mendoza kaum ein Fünftel eines Meters. {count} Städte, stündlich neu sortiert.",
+    "leadEmpty": "Die Pampa bringt Regen in Menge, nicht in Häufigkeit — eine sommerliche Gewitterlinie kann einem Ort hundert Millimeter abladen und den nächsten trocken lassen. Sobald der Nowcast vorliegt, sortiert das Ranking Buenos Aires, Rosario, Córdoba, Posadas und weitere nach Millimetern."
   },
   "heavy-rain-bangladesh": {
     "title": "Starkregen in Bangladesch — Live-Niederschlags-Ranking",
@@ -1488,7 +1488,7 @@
     "leadEmpty": "Wo fällt Kameruns Regen in dieser Stunde am kräftigsten? Sowie der Nowcast Zahlen liefert, ordnet diese Seite Douala, Kribi, Bamenda, Yaoundé und Ngaoundéré nach den Millimetern, die als Nächstes fallen."
   },
   "heavy-rain-china": {
-    "title": "Starkregen in China — Live-Rangliste",
+    "title": "Starkregen in China — Live-Ranking",
     "label": "China",
     "metaTitle": "Starkregen in China — die nassesten Städte live",
     "metaDesc": "Live-Regenranking für China: wo die nächsten zwei Stunden den meisten Regen bringen, vom Jangtse-Becken unter der Meiyu-Front bis an die Südküste, stündlich aktualisiert.",
@@ -1512,7 +1512,7 @@
     "leadEmpty": "Costa Rica packt zwei Niederschlagsregime in wenige hundert Kilometer Gebirge, weshalb San José, Alajuela, Heredia, Puntarenas und Pérez Zeledón hier in fast jeder Reihenfolge landen können. Die Tabelle startet, sobald die Daten es tun."
   },
   "heavy-rain-denmark": {
-    "title": "Starkregen in Dänemark — Live-Rangliste",
+    "title": "Starkregen in Dänemark — Live-Ranking",
     "label": "Dänemark",
     "metaTitle": "Starkregen in Dänemark — die nassesten Orte live",
     "metaDesc": "Live-Regenranking für Dänemark: wo die nächsten zwei Stunden den meisten Regen bringen, vom jütländischen Wolkenbruch bis in die Kopenhagener Kanalisation, stündlich aktualisiert.",
@@ -1533,14 +1533,14 @@
     "metaTitle": "Starkregen in Äthiopien — Kiremt-Güsse Stadt für Stadt",
     "metaDesc": "Äthiopiens Regen in einer Live-Liste: Welche Städte bekommen in den nächsten zwei Stunden die kräftigsten Schauer ab, im Hochland wie im Tiefland? Stündlich aktualisiert.",
     "leadCity": "Die großen Regen drücken in dieser Stunde am härtesten auf {city}, mit {value} mm im Nowcast-Zeitfenster. Den größten Teil davon leistet der Kiremt von Juni bis September, der die Wolken gegen die Choke-Berge und die Schlucht des Blauen Nils staut, ehe sie zu den Seen des Ostafrikanischen Grabens überschwappen. Die Liste mit {count} Städten wird stündlich neu aufgebaut.",
-    "leadEmpty": "Fallen Äthiopiens kräftigste Schauer über dem Becken des Tanasees oder weiter südlich im Tal? Wenn der Nowcast aktualisiert, sortiert dieses Ranking Addis Abeba, Bahir Dar, Gonder, Jimma und Hawassa nach Niederschlag."
+    "leadEmpty": "Fallen Äthiopiens kräftigste Schauer über dem Becken des Tanasees oder weiter südlich im Tal? Sobald sich der Nowcast aktualisiert, sortiert dieses Ranking Addis Abeba, Bahir Dar, Gonder, Jimma und Hawassa nach Niederschlag."
   },
   "heavy-rain-guatemala": {
     "title": "Starkregen in Guatemala — Live-Regenranking",
     "label": "Guatemala",
     "metaTitle": "Starkregen in Guatemala — die nächsten Stunden gereiht",
     "metaDesc": "Für alle, die gleich losmüssen: Guatemalas Städte in der Reihenfolge des Regens, den der Nowcast erwartet, der nasseste oben, stündlich neu gereiht.",
-    "leadCity": "Der Nowcast setzt {value} mm über {city} an, mehr als irgendwo sonst in Guatemala. Zwischen Mai und Oktober lädt die Regenzeit den pazifischen Vorgebirgsgürtel oberhalb von Escuintla und den karibischen Abhang hinter Izabal, während sich Nachmittagsgewitter entlang der Sierra Madre auftürmen. {count} Städte, und das Ranking entsteht stündlich neu.",
+    "leadCity": "Der Nowcast setzt {value} mm über {city} an, mehr als irgendwo sonst in Guatemala. Zwischen Mai und Oktober durchtränkt die Regenzeit den pazifischen Vorgebirgsgürtel oberhalb von Escuintla und den karibischen Abhang hinter Izabal, während sich Nachmittagsgewitter entlang der Sierra Madre auftürmen. {count} Städte, und das Ranking entsteht stündlich neu.",
     "leadEmpty": "Guatemalas Regen läuft von Mai bis Oktober, mit der Canícula als Pause mitten in der Saison. Sobald sich der Nowcast füllt, werden Guatemala-Stadt, Mixco, Quetzaltenango, Cobán und Puerto Barrios nach den als Nächstes erwarteten Millimetern geordnet."
   },
   "heavy-rain-honduras": {
@@ -1552,12 +1552,12 @@
     "leadEmpty": "Roatán und die Islas de la Bahía fangen dieselbe karibische Feuchte ab wie die Küste des Festlands, während Tegucigalpa hoch in einem Bergbecken liegt. Die ersten Zahlen reihen San Pedro Sula, La Ceiba, El Progreso, Choluteca und die Hauptstadt nach Niederschlag."
   },
   "heavy-rain-iceland": {
-    "title": "Starkregen in Island — Live-Rangliste",
+    "title": "Starkregen in Island — Live-Ranking",
     "label": "Island",
     "metaTitle": "Starkregen in Island — die nassesten Orte live",
     "metaDesc": "Live-Regenranking für Island: wo die nächsten zwei Stunden den meisten Regen bringen, von der Südküste unter den Eiskappen bis in den trockeneren Norden, stündlich aktualisiert.",
     "leadCity": "Gerade regnet es bei {city} in Island am stärksten — {value} mm binnen zwei Stunden. Die Südküste fängt beinahe alles ab: Atlantikluft läuft direkt in Mýrdalsjökull und Vatnajökull hinein und verliert ihr Wasser beim Aufsteigen, was den Norden im Regenschatten dahinter zurücklässt. {count} Orte, stündlich aktualisiert.",
-    "leadEmpty": "Vík í Mýrdal bekommt weit über 2.000 mm im Jahr, während Akureyri, ein paar hundert Kilometer nördlich hinter den Eiskappen, nur einen Bruchteil abbekommt. Sobald der Nowcast vorliegt, zeigt das Ranking die heutige Aufteilung."
+    "leadEmpty": "Vík í Mýrdal bekommt weit über 2000 mm im Jahr, während Akureyri, ein paar hundert Kilometer nördlich hinter den Eiskappen, nur einen Bruchteil abbekommt. Sobald der Nowcast vorliegt, zeigt das Ranking die heutige Aufteilung."
   },
   "heavy-rain-india": {
     "title": "Starkregen in Indien — Live-Tracker",
@@ -1600,12 +1600,12 @@
     "leadEmpty": "Welche Seite des Landes bekommt den Regen gerade ab — die vom Tengkujuh durchnässte Ostküste oder das andere Ufer des Südchinesischen Meeres? Sobald Messwerte eintreffen, sortiert dieses Ranking Kuantan, Kota Bharu, Kuching, Sandakan und weitere nach Niederschlag."
   },
   "heavy-rain-mexico": {
-    "title": "Starkregen in Mexiko — Live-Rangliste",
+    "title": "Starkregen in Mexiko — Live-Ranking",
     "label": "Mexiko",
     "metaTitle": "Starkregen in Mexiko — die nassesten Städte live",
     "metaDesc": "Live-Regenranking für Mexiko: wo die nächsten zwei Stunden den meisten Regen bringen, von der Golfküste bis zum pazifischen Abhang unter dem Sommermonsun, stündlich aktualisiert.",
     "leadCity": "Den stärksten Regen Mexikos bekommt derzeit {city} ab, mit {value} mm binnen zwei Stunden. Der meiste Regen des Landes fällt zwischen Juni und Oktober und außerhalb davon fast keiner — eine so konzentrierte Regenzeit, dass ein einziges Gewitter an einem Nachmittag eine Monatssumme abladen kann. {count} Städte, stündlich neu sortiert.",
-    "leadEmpty": "Die Sierra Madre teilt den Regen des Landes in zwei Hälften: Die Golfseite fängt die östliche Feuchte ab, der pazifische Abhang wartet auf den Monsun und die tropischen Systeme dahinter. Sobald der Nowcast vorliegt, sortiert das Ranking Mexiko-Stadt, Veracruz, Villahermosa, Acapulco und mehr nach Millimetern."
+    "leadEmpty": "Die Sierra Madre teilt den Regen des Landes in zwei Hälften: Die Golfseite fängt die östliche Feuchte ab, der pazifische Abhang wartet auf den Monsun und die tropischen Systeme dahinter. Sobald der Nowcast vorliegt, sortiert das Ranking Mexiko-Stadt, Veracruz, Villahermosa, Acapulco und weitere nach Millimetern."
   },
   "heavy-rain-mozambique": {
     "title": "Regen in Mosambik — Live-Nowcast",
@@ -1621,23 +1621,23 @@
     "metaTitle": "Starkregen in Nigeria — wo es am stärksten schüttet",
     "metaDesc": "Nowcast-Regenranking für Nigeria: die Städte mit dem stärksten Regen in den nächsten zwei Stunden während der Monsunmonate, stündlich aktualisiert.",
     "leadCity": "In den kommenden zwei Stunden fällt der stärkste Regen Nigerias voraussichtlich in {city}, mit {value} mm. Feuchte Luft aus der Bucht von Bonny hält das Nigerdelta und das Becken des Cross River durch die Monsunmonate hindurch am nassesten. Dieses Live-Ranking sortiert {count} Städte nach dem noch erwarteten Regen, stündlich aktualisiert.",
-    "leadEmpty": "Nigerias stärkster Regen der nächsten zwei Stunden kann überall fallen — in den Küstenprielen ebenso wie im Mambilla-Hochland. Wenn der Nowcast aktualisiert, listet dieses Ranking Port Harcourt, Warri, Calabar und Uyo nach erwartetem Niederschlag."
+    "leadEmpty": "Nigerias stärkster Regen der nächsten zwei Stunden kann überall fallen — in den Küstenprielen ebenso wie im Mambilla-Hochland. Sobald sich der Nowcast aktualisiert, listet dieses Ranking Port Harcourt, Warri, Calabar und Uyo nach erwartetem Niederschlag."
   },
   "heavy-rain-norway": {
-    "title": "Starkregen in Norwegen — Live-Rangliste",
+    "title": "Starkregen in Norwegen — Live-Ranking",
     "label": "Norwegen",
     "metaTitle": "Starkregen in Norwegen — die nassesten Orte live",
     "metaDesc": "Live-Regenranking für Norwegen: wo die nächsten zwei Stunden den meisten Regen bringen, wenn atlantische Feuchte die Westhänge hinaufgedrückt wird, stündlich aktualisiert.",
     "leadCity": "Der nasseste Ort Norwegens ist in dieser Stunde {city}, mit {value} mm binnen zwei Stunden. Der Mechanismus ist an dieser Küste immer derselbe: feuchte Atlantikluft trifft die erste Bergwand, hat keinen anderen Weg als nach oben, und oben heißt Regen. {count} Orte, stündlich neu gereiht.",
-    "leadEmpty": "Bergen bekommt rund 2.250 mm im Jahr und hatte einmal 85 Tage am Stück ohne einen trockenen — die Westhänge wringen jede atlantische Front aus, die sie erreicht. Sobald der Nowcast vorliegt, sortiert das Ranking Bergen, Ålesund, Florø, Stavanger und die übrigen nach Millimetern."
+    "leadEmpty": "Bergen bekommt rund 2250 mm im Jahr und hatte einmal 85 Tage am Stück ohne einen trockenen — die Westhänge wringen jede atlantische Front aus, die sie erreicht. Sobald der Nowcast vorliegt, sortiert das Ranking Bergen, Ålesund, Florø, Stavanger und die übrigen nach Millimetern."
   },
   "heavy-rain-pakistan": {
-    "title": "Starkregen in Pakistan — Live-Rangliste",
+    "title": "Starkregen in Pakistan — Live-Ranking",
     "label": "Pakistan",
     "metaTitle": "Starkregen in Pakistan — die nassesten Städte live",
     "metaDesc": "Live-Regenranking für Pakistan: wo die nächsten zwei Stunden den meisten Regen bringen, von der Punjab-Ebene bis zum Sindh-Delta unter dem Sommermonsun, stündlich aktualisiert.",
     "leadCity": "Den stärksten Regen Pakistans bekommt derzeit {city} ab, mit {value} mm binnen zwei Stunden. Der Monsun erreicht das Land im Juli und zieht im September wieder ab; was in diesen Wochen fällt, entscheidet das Jahr — 2022 setzte er ein Drittel des Landes unter Wasser. {count} Städte, stündlich neu sortiert.",
-    "leadEmpty": "Regen ist in Pakistan eine Sache von Wochen, nicht von Monaten: Der Monsun kommt aus Südosten, bricht sich am Himalaya-Vorland und lässt Belutschistan fast unberührt. Sobald der Nowcast vorliegt, sortiert das Ranking Karachi, Lahore, Islamabad, Peshawar und mehr nach Millimetern."
+    "leadEmpty": "Regen ist in Pakistan eine Sache von Wochen, nicht von Monaten: Der Monsun kommt aus Südosten, bricht sich am Himalaya-Vorland und lässt Belutschistan fast unberührt. Sobald der Nowcast vorliegt, sortiert das Ranking Karatschi, Lahore, Islamabad, Peschawar und weitere nach Millimetern."
   },
   "heavy-rain-panama": {
     "title": "Starkregen in Panama — Live-Tracker",
@@ -1672,7 +1672,7 @@
     "leadEmpty": "Fällt der Regen der Insel heute am stärksten über der südwestlichen Feuchtzone oder über den östlichen Ebenen? Mit dem ersten Nowcast füllt sich das Ranking: Colombo, Ratnapura, Galle, Kalutara und Matara, die nasseste Stadt zuerst."
   },
   "heavy-rain-sweden": {
-    "title": "Starkregen in Schweden — Live-Rangliste",
+    "title": "Starkregen in Schweden — Live-Ranking",
     "label": "Schweden",
     "metaTitle": "Starkregen in Schweden — die nassesten Orte live",
     "metaDesc": "Live-Regenranking für Schweden: wo die nächsten zwei Stunden den meisten Regen bringen, vom stehenden Sommergewitter im Binnenland bis zu atlantischen Fronten an der Westküste, stündlich aktualisiert.",
@@ -1992,7 +1992,7 @@
     "leadEmpty": "Wo fällt in Kanada gerade der meiste Schnee — in den Rocky Mountains oder im Schneegürtel Québecs? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Québec, St. John's, Sudbury, Whistler und weitere nach Neuschnee."
   },
   "snow-denmark": {
-    "title": "Schnee in Dänemark — Live-Rangliste",
+    "title": "Schnee in Dänemark — Live-Ranking",
     "label": "Dänemark",
     "metaTitle": "Schnee in Dänemark — die schneereichsten Orte live",
     "metaDesc": "Live-Schneeranking für Dänemark: wo der meiste Neuschnee fällt, von Bornholm draußen in der Ostsee bis auf die offenen Felder Jütlands, stündlich aktualisiert.",
@@ -2008,7 +2008,7 @@
     "leadEmpty": "Wo fällt in Finnland gerade der meiste Schnee — in Lappland oder im Süden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Levi, Kuusamo, Rovaniemi, Kajaani und weitere nach Neuschnee."
   },
   "snow-iceland": {
-    "title": "Schnee in Island — Live-Rangliste",
+    "title": "Schnee in Island — Live-Ranking",
     "label": "Island",
     "metaTitle": "Schnee in Island — die schneereichsten Orte live",
     "metaDesc": "Live-Schneeranking für Island: wo der meiste Neuschnee fällt, von der Halbinsel Tröllaskagi im Norden bis zu den Gebirgspässen, stündlich aktualisiert.",
@@ -2152,7 +2152,7 @@
     "leadEmpty": "Windgeschwindigkeiten liegen noch nicht vor. Sobald sie eintreffen, werden Prag, Pilsen, Ústí nad Labem, Liberec und Hradec Králové vom stärksten Wind abwärts sortiert, wobei die Orte auf den Kämmen meist weit oben stehen."
   },
   "storm-denmark": {
-    "title": "Sturm in Dänemark — Live-Windranking",
+    "title": "Stürme in Dänemark — Live-Windranking",
     "label": "Dänemark",
     "metaTitle": "Sturm in Dänemark — die windigsten Orte live",
     "metaDesc": "Live-Windranking für Dänemark: wo es am stärksten weht, wenn die Tiefs über die Nordsee ziehen, von den westjütländischen Dünen bis zum Öresund, stündlich aktualisiert.",
@@ -2288,7 +2288,7 @@
     "leadEmpty": "Wie stürmisch ist es in Spanien gerade — in Galicien oder an der Straße von Gibraltar? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking A Coruña, Bilbao, Tarifa, Barcelona und weitere nach Windgeschwindigkeit."
   },
   "storm-sweden": {
-    "title": "Sturm in Schweden — Live-Windranking",
+    "title": "Stürme in Schweden — Live-Windranking",
     "label": "Schweden",
     "metaTitle": "Sturm in Schweden — die windigsten Orte live",
     "metaDesc": "Live-Windranking für Schweden: wo es am stärksten weht, wenn atlantische Tiefs hereinziehen, von der Küste Schonens bis an den Bottnischen Meerbusen, stündlich aktualisiert.",
@@ -2363,9 +2363,9 @@
     "title": "Tropennächte in Griechenland — Live-Ranking",
     "label": "Griechenland",
     "metaTitle": "Tropennächte in Griechenland — wo die Nächte live am heißesten bleiben",
-    "metaDesc": "Live-Tropennacht-Ranking für Griechenland: wo das nächtliche Minimum gerade am höchsten bleibt, vom Becken von Athen bis zu den Ägäis-Inseln, stündlich aktualisiert.",
+    "metaDesc": "Live-Tropennacht-Ranking für Griechenland: wo das nächtliche Minimum gerade am höchsten bleibt, vom Becken von Athen bis zu den Ägäisinseln, stündlich aktualisiert.",
     "leadCity": "Die wärmste Nacht in Griechenland gibt es derzeit in {city}, wo das Minimum nur auf {value} °C fällt. Das Becken von Athen ist von Bergen umschlossen, die die Tageshitze bis lange nach Sonnenuntergang festhalten; zuverlässig ausräumen kann sie nur der Meltemi. Dies sind die {count} Orte mit den heißesten Nächten, stündlich aktualisiert.",
-    "leadEmpty": "Wo sind die Nächte in Griechenland gerade am wärmsten — im Becken von Athen oder auf den Ägäis-Inseln? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Athen, Thessaloniki, Heraklion, Patras und weitere nach nächtlichem Minimum."
+    "leadEmpty": "Wo sind die Nächte in Griechenland gerade am wärmsten — im Becken von Athen oder auf den Ägäisinseln? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Athen, Thessaloniki, Heraklion, Patras und weitere nach nächtlichem Minimum."
   },
   "tropical-nights-iraq": {
     "title": "Tropennächte im Irak — Live-Ranking",
@@ -2397,7 +2397,7 @@
     "metaTitle": "Tropennächte in Japan — wo die Nächte live am heißesten bleiben",
     "metaDesc": "Live-Tropennacht-Ranking für Japan: wo das nächtliche Minimum gerade am höchsten bleibt, von der Bucht von Tokio bis zu den Südinseln, stündlich aktualisiert.",
     "leadCity": "Die wärmste Nacht in Japan gibt es derzeit in {city}, wo das Minimum nur auf {value} °C fällt. Japans Wetterdienst hat ein eigenes Wort für eine Nacht, die nie unter 25 °C sinkt — nettaiya — und zählt sie jeden Sommer als Gesundheitskennzahl. Dies sind die {count} Orte, die die meiste Wärme halten, stündlich aktualisiert.",
-    "leadEmpty": "Wo sind die Nächte in Japan gerade am wärmsten — in der Kantō-Ebene oder auf den Südinseln? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Tokio, Osaka, Nagoya, Fukuoka und weitere nach nächtlichem Minimum."
+    "leadEmpty": "Wo sind die Nächte in Japan gerade am wärmsten — in der Kanto-Ebene oder auf den Südinseln? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Tokio, Osaka, Nagoya, Fukuoka und weitere nach nächtlichem Minimum."
   },
   "tropical-nights-portugal": {
     "title": "Tropennächte in Portugal — Live-Ranking",
@@ -2520,7 +2520,7 @@
     "leadEmpty": "Wo fühlt es sich in Finnland gerade am kältesten an — in Lappland oder im Landesinneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Sodankylä, Kuusamo, Rovaniemi, Kajaani und weitere nach Wind-Chill."
   },
   "wind-chill-iceland": {
-    "title": "Windchill in Island — Live-Rangliste",
+    "title": "Windchill in Island — Live-Ranking",
     "label": "Island",
     "metaTitle": "Windchill in Island — die kältesten gefühlten Temperaturen live",
     "metaDesc": "Live-Windchill-Ranking für Island: wo es sich am kältesten anfühlt, sobald der Wind mitzählt — die Zahl, die hier mehr zählt als das Thermometer, stündlich aktualisiert.",
@@ -2544,7 +2544,7 @@
     "leadEmpty": "Ulaanbaatar ist die kälteste Hauptstadt der Welt, doch die Winter dort sind meist windstill: Ein Hoch parkt wochenlang über der Mongolei, und die Luft steht. Genau das macht die windigen Tage gefährlich und nicht bloß kalt. Sobald Messwerte vorliegen, sortiert das Ranking Ulaanbaatar, Erdenet, Darchan, Tschoibalsan und weitere nach gefühlter Temperatur."
   },
   "wind-chill-norway": {
-    "title": "Windchill in Norwegen — Live-Rangliste",
+    "title": "Windchill in Norwegen — Live-Ranking",
     "label": "Norwegen",
     "metaTitle": "Windchill in Norwegen — die kältesten gefühlten Temperaturen live",
     "metaDesc": "Live-Windchill-Ranking für Norwegen: wo es sich am kältesten anfühlt, sobald der Wind mitzählt, von der Finnmarkküste bis auf die Hochebenen, stündlich aktualisiert.",
@@ -2560,7 +2560,7 @@
     "leadEmpty": "Wo fühlt es sich in Russland gerade am kältesten an — in Sibirien oder am Ural? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Jakutsk, Nowosibirsk, Omsk, Tscheljabinsk und weitere nach Wind-Chill."
   },
   "wind-chill-sweden": {
-    "title": "Windchill in Schweden — Live-Rangliste",
+    "title": "Windchill in Schweden — Live-Ranking",
     "label": "Schweden",
     "metaTitle": "Windchill in Schweden — die kältesten gefühlten Temperaturen live",
     "metaDesc": "Live-Windchill-Ranking für Schweden: wo es sich am kältesten anfühlt, sobald der Wind mitzählt, vom Inneren Norrlands bis an die offene Bottenwiek-Küste, stündlich aktualisiert.",
@@ -2572,7 +2572,7 @@
     "label": "Ukraine",
     "metaTitle": "Windchill in der Ukraine — wo es sich live am kältesten anfühlt",
     "metaDesc": "Live-Windchill-Ranking für die Ukraine: wo die Luft gerade am stärksten auf ungeschützter Haut beißt, von der Steppe im Osten bis zur Schwarzmeerküste, stündlich aktualisiert.",
-    "leadCity": "Am bissigsten ist die Luft in der Ukraine derzeit in {city} — gefühlt {value} °C. Die harte Kälte kommt hier mit Nordostwind, und die Steppe im Osten hat nichts, was ihn bricht — während die Schwarzmeerküste, auf dem Thermometer nur wenige Grad milder, in dieser Liste weit oben stehen kann, weil der Wind dort weniger tut. {count} Städte, stündlich aktualisiert.",
+    "leadCity": "Am bissigsten ist die Luft in der Ukraine derzeit in {city} — gefühlt {value} °C. Die harte Kälte kommt hier mit Nordostwind, und die Steppe im Osten hat nichts, was ihn bricht — während die Schwarzmeerküste, auf dem Thermometer nur wenige Grad milder, in dieser Liste weiter unten stehen kann, weil der Wind dort weniger tut. {count} Städte, stündlich aktualisiert.",
     "leadEmpty": "Dieselbe Winternacht ist in Charkiw eine andere als in Odessa: Die Kälte kommt aus Nordosten über offene Steppe, und wie viel davon die Haut erreicht, entscheidet der Wind, nicht der Messwert. Sobald Messwerte vorliegen, sortiert das Ranking Kyjiw, Charkiw, Odessa, Lwiw und weitere nach gefühlter Temperatur."
   }
 }

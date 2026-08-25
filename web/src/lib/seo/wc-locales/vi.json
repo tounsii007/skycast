@@ -32,7 +32,7 @@
     "leadEmpty": "Trước khi các chỉ số đầu tiên về, trang này chưa có gì để sắp. Khi các trạm quan trắc báo số, Ostrava, Karviná, Havířov, Frýdek-Místek và Třinec sẽ vào hàng, không khí bẩn nhất lên đầu."
   },
   "air-quality-egypt": {
-    "title": "Chất lượng không khí ở Ai Cập — Bảng xếp hạng AQI trực tiếp",
+    "title": "Chất lượng không khí ở Ai Cập — Xếp hạng AQI trực tiếp",
     "label": "Ai Cập",
     "metaTitle": "Chất lượng không khí ở Ai Cập — những thành phố ô nhiễm nhất trực tiếp",
     "metaDesc": "Bảng xếp hạng chất lượng không khí trực tiếp của Ai Cập: các thành phố có không khí xấu nhất ngay lúc này theo AQI Hoa Kỳ, từ khói mù Đại Cairo tới đồng bằng sông Nile, cập nhật mỗi giờ.",
@@ -72,7 +72,7 @@
     "leadEmpty": "Nơi nào của Malaysia có không khí tệ nhất hôm nay — dải bờ tây công nghiệp hay các thị trấn bắc Borneo? Khi có số liệu đầu tiên, bảng trực tiếp này sẽ xếp Kuala Lumpur, Petaling Jaya, Melaka, Miri và nhiều nơi khác theo AQI Hoa Kỳ."
   },
   "air-quality-mexico": {
-    "title": "Chất lượng không khí ở Mexico — Bảng xếp hạng AQI trực tiếp",
+    "title": "Chất lượng không khí ở Mexico — Xếp hạng AQI trực tiếp",
     "label": "Mexico",
     "metaTitle": "Chất lượng không khí ở Mexico — những thành phố ô nhiễm nhất trực tiếp",
     "metaDesc": "Bảng xếp hạng chất lượng không khí trực tiếp của Mexico: các thành phố có không khí xấu nhất ngay lúc này theo AQI Hoa Kỳ, từ Thung lũng Mexico tới vùng công nghiệp Bajío, cập nhật mỗi giờ.",
@@ -144,7 +144,7 @@
     "leadEmpty": "Không khí Thái Lan đang tệ nhất ở đâu — Bangkok hay miền bắc mù khói? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Bangkok, Chiang Mai, Nonthaburi, Chiang Rai và nhiều nơi khác theo AQI Hoa Kỳ."
   },
   "air-quality-turkey": {
-    "title": "Chất lượng không khí ở Thổ Nhĩ Kỳ — Bảng xếp hạng AQI trực tiếp",
+    "title": "Chất lượng không khí ở Thổ Nhĩ Kỳ — Xếp hạng AQI trực tiếp",
     "label": "Thổ Nhĩ Kỳ",
     "metaTitle": "Chất lượng không khí ở Thổ Nhĩ Kỳ — những thành phố ô nhiễm nhất trực tiếp",
     "metaDesc": "Bảng xếp hạng chất lượng không khí trực tiếp của Thổ Nhĩ Kỳ: các thành phố có không khí xấu nhất ngay lúc này theo AQI Hoa Kỳ, từ Istanbul tới vùng nội địa sưởi bằng than, cập nhật mỗi giờ.",
@@ -192,7 +192,7 @@
     "leadEmpty": "Canada đang lạnh nhất ở đâu — vùng Prairie hay vùng cực bắc? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Winnipeg, Edmonton, Regina, Yellowknife và nhiều nơi khác theo nhiệt độ."
   },
   "cold-snap-china": {
-    "title": "Đợt rét ở Trung Quốc — bảng xếp hạng trực tiếp",
+    "title": "Đợt rét ở Trung Quốc — Bảng xếp hạng trực tiếp",
     "label": "Trung Quốc",
     "metaTitle": "Đợt rét ở Trung Quốc — những thành phố lạnh nhất theo thời gian thực",
     "metaDesc": "Bảng xếp hạng rét trực tiếp cho Trung Quốc: không khí lạnh nhất ở đâu khi khối khí Siberia tràn xuống nam, từ Hắc Long Giang tới Trường Giang, cập nhật mỗi giờ.",
@@ -200,7 +200,7 @@
     "leadEmpty": "Đường sưởi của Trung Quốc chạy theo dãy Tần Lĩnh và sông Hoài: phía bắc nó các tòa nhà có sưởi trung tâm, phía nam thì không, và vì thế cùng một đợt rét lại được sống rất khác nhau ở hai bên. Bảng xếp hạng sẽ đặt Cáp Nhĩ Tân, Thẩm Dương, Bắc Kinh, Thượng Hải và những nơi khác vào chỗ ngay khi có số đo."
   },
   "cold-snap-denmark": {
-    "title": "Đợt rét ở Đan Mạch — bảng xếp hạng trực tiếp",
+    "title": "Đợt rét ở Đan Mạch — Bảng xếp hạng trực tiếp",
     "label": "Đan Mạch",
     "metaTitle": "Đợt rét ở Đan Mạch — những nơi lạnh nhất theo thời gian thực",
     "metaDesc": "Bảng xếp hạng rét trực tiếp cho Đan Mạch: không khí lạnh nhất ở đâu khi luồng gió đông vượt biển Baltic, từ nội địa Jutland ra các đảo, cập nhật mỗi giờ.",
@@ -224,7 +224,7 @@
     "leadEmpty": "Phần Lan đang lạnh nhất ở đâu — Lapland hay vùng nội địa? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Sodankylä, Kuusamo, Rovaniemi, Helsinki và nhiều nơi khác theo nhiệt độ."
   },
   "cold-snap-iceland": {
-    "title": "Đợt rét ở Iceland — bảng xếp hạng trực tiếp",
+    "title": "Đợt rét ở Iceland — Bảng xếp hạng trực tiếp",
     "label": "Iceland",
     "metaTitle": "Đợt rét ở Iceland — những điểm lạnh nhất theo thời gian thực",
     "metaDesc": "Bảng xếp hạng rét trực tiếp cho Iceland: không khí lạnh nhất ở đâu lúc này, từ vùng nội địa không người ở tới bờ biển mà một dòng hải lưu giữ cho ôn hòa, cập nhật mỗi giờ.",
@@ -352,7 +352,7 @@
     "leadEmpty": "Đợt hạn ở đông bắc từ 2012 đến 2018 kéo dài sáu năm và vét cạn hồ chứa của chín bang. Ngay khi có số đo, bảng này sẽ hiện chuỗi đang chạy theo từng thành phố, đếm ngày kể từ milimét cuối cùng."
   },
   "dry-spell-chile": {
-    "title": "Hạn hán ở Chile — bảng xếp hạng trực tiếp",
+    "title": "Hạn hán ở Chile — Bảng xếp hạng trực tiếp",
     "label": "Chile",
     "metaTitle": "Hạn hán ở Chile — nơi lâu chưa mưa nhất",
     "metaDesc": "Bảng xếp hạng hạn hán trực tiếp cho Chile: nơi nào lâu chưa mưa nhất, từ sa mạc Atacama qua thung lũng trung tâm đến miền nam nhiều mưa, cập nhật hằng giờ.",
@@ -360,7 +360,7 @@
     "leadEmpty": "Miền trung Chile thiếu hụt lượng mưa liên tục từ năm 2010, đợt hạn dài nhất trong lịch sử quan trắc, và các hồ chứa phía trên Santiago từ đó chưa đầy lại. Ngay khi có số liệu, bảng xếp hạng sẽ theo dõi đợt khô hiện tại theo từng thành phố, đếm số ngày kể từ milimét mưa cuối cùng."
   },
   "dry-spell-india": {
-    "title": "Hạn hán ở Ấn Độ — bảng xếp hạng trực tiếp",
+    "title": "Hạn hán ở Ấn Độ — Bảng xếp hạng trực tiếp",
     "label": "Ấn Độ",
     "metaTitle": "Hạn hán ở Ấn Độ — nơi lâu chưa mưa nhất",
     "metaDesc": "Bảng xếp hạng hạn hán trực tiếp cho Ấn Độ: nơi nào lâu chưa mưa nhất, từ sa mạc Thar và vùng khuất mưa của cao nguyên Deccan đến đồng bằng sông Hằng, cập nhật hằng giờ.",
@@ -384,7 +384,7 @@
     "leadEmpty": "Hai phần ba Mexico là khô hoặc bán khô, và những hồ chứa nuôi Monterrey cùng vùng Bajío chỉ được nạp lại bởi một mùa mưa dài vài tháng. Ngay khi có số đo, bảng này sẽ đếm số ngày kể từ milimét cuối cùng, theo từng thành phố."
   },
   "dry-spell-morocco": {
-    "title": "Hạn hán ở Maroc — bảng xếp hạng trực tiếp",
+    "title": "Hạn hán ở Maroc — Bảng xếp hạng trực tiếp",
     "label": "Maroc",
     "metaTitle": "Hạn hán ở Maroc — nơi lâu chưa mưa nhất",
     "metaDesc": "Bảng xếp hạng hạn hán trực tiếp cho Maroc: nơi nào lâu chưa mưa nhất, từ đồng bằng ven Đại Tây Dương qua dãy Atlas đến miền nam giáp Sahara, cập nhật hằng giờ.",
@@ -400,7 +400,7 @@
     "leadEmpty": "Pakistan canh tác bằng nước tan chảy, không phải bằng mưa: sông Ấn và các phụ lưu đưa lớp tuyết Karakoram xuống những cánh đồng lẽ ra đã là sa mạc. Bảng này đếm số ngày kể từ milimét cuối cùng, theo từng thành phố."
   },
   "dry-spell-south-africa": {
-    "title": "Hạn hán ở Nam Phi — bảng xếp hạng trực tiếp",
+    "title": "Hạn hán ở Nam Phi — Bảng xếp hạng trực tiếp",
     "label": "Nam Phi",
     "metaTitle": "Hạn hán ở Nam Phi — nơi lâu chưa mưa nhất",
     "metaDesc": "Bảng xếp hạng hạn hán trực tiếp cho Nam Phi: nơi nào lâu chưa mưa nhất, từ vùng Cape mưa mùa đông đến cao nguyên Highveld mưa mùa hè, cập nhật hằng giờ.",
@@ -417,14 +417,14 @@
   },
   "dry-spell-usa": {
     "title": "Đợt khô hạn ở Hoa Kỳ — Bảng xếp hạng trực tiếp",
-    "label": "Hoa Kỳ",
+    "label": "Mỹ",
     "metaTitle": "Đợt khô hạn ở Hoa Kỳ — chuỗi ngày không mưa dài nhất trực tiếp",
     "metaDesc": "Bảng xếp hạng đợt khô hạn trực tiếp của Hoa Kỳ: nơi lâu nhất chưa có mưa, lan từ vùng Tây Nam ra khắp nơi, cập nhật mỗi giờ.",
     "leadCity": "Đợt khô hạn dài nhất Hoa Kỳ lúc này là ở {city}, đã {value} ngày kể từ trận mưa gần nhất. Từ vùng Tây Nam khô cằn tới Đồng bằng phía nam, bảng xếp hạng trực tiếp này liệt kê {count} thành phố lâu nhất chưa có mưa, cập nhật mỗi giờ.",
     "leadEmpty": "Nơi nào ở Hoa Kỳ lâu nhất chưa có mưa — vùng Tây Nam hay California? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Phoenix, Las Vegas, Los Angeles, El Paso và nhiều nơi khác theo số ngày không mưa."
   },
   "dust-storm-china": {
-    "title": "Bão cát ở Trung Quốc — bảng xếp hạng trực tiếp",
+    "title": "Bão cát ở Trung Quốc — Bảng xếp hạng trực tiếp",
     "label": "Trung Quốc",
     "metaTitle": "Bão cát ở Trung Quốc — nơi bụi dày nhất theo thời gian thực",
     "metaDesc": "Bảng xếp hạng bụi sa mạc trực tiếp cho Trung Quốc: không khí mang nhiều cát nhất ở đâu khi gió xuân bốc sa mạc Gobi lên, từ Nội Mông tới Bắc Kinh, cập nhật mỗi giờ.",
@@ -553,7 +553,7 @@
   },
   "fire-weather-usa": {
     "title": "Thời tiết cháy rừng ở Hoa Kỳ — Bảng xếp hạng trực tiếp",
-    "label": "Hoa Kỳ",
+    "label": "Mỹ",
     "metaTitle": "Thời tiết cháy rừng ở Hoa Kỳ — nguy cơ cháy rừng cao nhất trực tiếp",
     "metaDesc": "Bảng xếp hạng nguy cơ cháy trực tiếp của Hoa Kỳ: nơi thời tiết cháy rừng nguy hiểm nhất ngay lúc này, từ California tới miền Tây nội địa, cập nhật mỗi giờ.",
     "leadCity": "Nguy cơ cháy cao nhất Hoa Kỳ lúc này là ở {city}, với điểm nguy cơ cháy {value}. Khi nắng nóng, gió và khô hạn cộng hưởng khắp California và miền Tây nội địa, bảng xếp hạng trực tiếp này liệt kê {count} nơi nguy hiểm nhất, cập nhật mỗi giờ.",
@@ -609,14 +609,14 @@
   },
   "fog-uk": {
     "title": "Sương mù ở Anh — Bảng xếp hạng tầm nhìn xa trực tiếp",
-    "label": "Vương quốc Anh",
+    "label": "Anh",
     "metaTitle": "Sương mù ở Anh — nơi tầm nhìn xa thấp nhất lúc này",
     "metaDesc": "Bảng xếp hạng tầm nhìn xa trực tiếp của Vương quốc Anh: những thị trấn nào đang chìm trong sương mù, từ sương mù bức xạ trong thung lũng tới haar biển Bắc, sắp lại mỗi giờ.",
     "leadCity": "Tầm nhìn xa đã giảm còn {valueKm} km ở {city}, thấp nhất Vương quốc Anh vào lúc này. Những đêm lặng gió lấp đầy các thung lũng sông Thames, Severn và Trent trước tiên, trong khi haar cuốn từ biển Bắc vào bờ đông bất kể mùa nào; {count} nơi mù mịt nhất được liệt kê bên dưới, làm mới mỗi giờ.",
     "leadEmpty": "Hôm nay sương mù dày đặc nhất trong các thung lũng sông, hay haar đang nằm trên bờ đông? Ngay khi có số liệu tầm nhìn xa, bảng xếp hạng này sẽ sắp London, Manchester, Bristol, York và Aberdeen từ mù mịt nhất trở lên."
   },
   "frost-brazil": {
-    "title": "Sương giá ở Brazil — bảng xếp hạng trực tiếp",
+    "title": "Sương giá ở Brazil — Bảng xếp hạng trực tiếp",
     "label": "Brazil",
     "metaTitle": "Sương giá ở Brazil — những đêm lạnh nhất, trực tiếp",
     "metaDesc": "Bảng xếp hạng sương giá trực tiếp cho Brazil: nơi nhiệt độ thấp nhất đêm nay xuống sâu nhất, ở các bang miền nam và vành đai cà phê, cập nhật mỗi giờ.",
@@ -624,7 +624,7 @@
     "leadEmpty": "Brazil là một nước nhiệt đới có vấn đề sương giá: cao nguyên miền nam nằm đủ cao và đủ xa xích đạo để một front lạnh từ phía nam kéo vành đai cà phê xuống dưới không độ. Ngay khi số liệu về, bảng xếp hạng sẽ sắp Curitiba, Porto Alegre, São Paulo, Belo Horizonte và nhiều nơi khác theo nhiệt độ thấp nhất trong đêm."
   },
   "frost-france": {
-    "title": "Sương giá ở Pháp — bảng xếp hạng trực tiếp",
+    "title": "Sương giá ở Pháp — Bảng xếp hạng trực tiếp",
     "label": "Pháp",
     "metaTitle": "Sương giá ở Pháp — những đêm lạnh nhất, trực tiếp",
     "metaDesc": "Bảng xếp hạng sương giá trực tiếp cho Pháp: nơi nhiệt độ thấp nhất đêm nay xuống sâu nhất, từ các thung lũng phía đông tới những vườn nho, cập nhật mỗi giờ.",
@@ -648,7 +648,7 @@
     "leadEmpty": "Sương giá ở Ireland đang nặng nhất đêm nay nơi đâu — vùng trung du hay miền tây? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Athlone, Mullingar, Birr, Kilkenny và nhiều nơi khác theo nhiệt độ thấp ban đêm."
   },
   "frost-norway": {
-    "title": "Sương giá ở Na Uy — bảng xếp hạng trực tiếp",
+    "title": "Sương giá ở Na Uy — Bảng xếp hạng trực tiếp",
     "label": "Na Uy",
     "metaTitle": "Sương giá ở Na Uy — những đêm lạnh nhất theo thời gian thực",
     "metaDesc": "Bảng xếp hạng sương giá trực tiếp cho Na Uy: nhiệt độ thấp nhất ban đêm xuống sâu nhất ở đâu, từ các thung lũng nội địa nơi khí lạnh đọng lại tới cao nguyên phía bắc, cập nhật mỗi giờ.",
@@ -656,7 +656,7 @@
     "leadEmpty": "Kỷ lục lạnh của Na Uy, −51,4 °C, được lập ở Karasjok đúng ngày đầu năm 1886 theo cách hệt như vậy: đêm quang, lặng gió, và một đáy thung lũng để cái lạnh dồn lại. Nhiệt độ thấp nhất đêm nay sẽ được xếp hạng ngay khi có dự báo."
   },
   "frost-spain": {
-    "title": "Sương giá ở Tây Ban Nha — bảng xếp hạng trực tiếp",
+    "title": "Sương giá ở Tây Ban Nha — Bảng xếp hạng trực tiếp",
     "label": "Tây Ban Nha",
     "metaTitle": "Sương giá ở Tây Ban Nha — những đêm lạnh nhất, trực tiếp",
     "metaDesc": "Bảng xếp hạng sương giá trực tiếp cho Tây Ban Nha: nơi nhiệt độ thấp nhất đêm nay xuống sâu nhất, từ cao nguyên Meseta tới vùng ven biển, cập nhật mỗi giờ.",
@@ -664,7 +664,7 @@
     "leadEmpty": "Tây Ban Nha lục địa là một cao nguyên với vành ven biển bao quanh, và hai bên có mùa đông khác nhau: Teruel và Molina de Aragón ghi những con số thấp nhất bán đảo trong khi Málaga cùng đêm ấy cao hơn mười độ. Ngay khi số liệu về, bảng xếp hạng sẽ sắp Madrid, Burgos, Zaragoza, Valladolid và nhiều nơi khác theo nhiệt độ thấp nhất trong đêm."
   },
   "frost-turkey": {
-    "title": "Sương giá ở Thổ Nhĩ Kỳ — bảng xếp hạng trực tiếp",
+    "title": "Sương giá ở Thổ Nhĩ Kỳ — Bảng xếp hạng trực tiếp",
     "label": "Thổ Nhĩ Kỳ",
     "metaTitle": "Sương giá ở Thổ Nhĩ Kỳ — những đêm lạnh nhất, trực tiếp",
     "metaDesc": "Bảng xếp hạng sương giá trực tiếp cho Thổ Nhĩ Kỳ: nơi nhiệt độ thấp nhất đêm nay xuống sâu nhất, từ đông Anatolia tới bờ Aegean, cập nhật mỗi giờ.",
@@ -673,7 +673,7 @@
   },
   "frost-uk": {
     "title": "Sương giá ở Vương quốc Anh — Bảng xếp hạng trực tiếp",
-    "label": "Vương quốc Anh",
+    "label": "Anh",
     "metaTitle": "Sương giá ở Vương quốc Anh — những đêm lạnh nhất trực tiếp",
     "metaDesc": "Bảng xếp hạng sương giá trực tiếp của Vương quốc Anh: nơi nhiệt độ thấp ban đêm lạnh nhất ngay lúc này, từ các thung lũng Scotland xuôi xuống phía nam, cập nhật mỗi giờ.",
     "leadCity": "Sương giá nặng nhất Vương quốc Anh đêm nay là ở {city}, nơi nhiệt độ thấp xuống {value} °C. Từ các thung lũng Scotland dễ đọng sương giá tới những lòng chảo nội địa khuất gió, bảng xếp hạng trực tiếp này liệt kê {count} nơi có đêm lạnh nhất, cập nhật mỗi giờ.",
@@ -808,7 +808,7 @@
     "leadEmpty": "Nhiệt ở Bulgaria hiếm khi trải đều: đồng bằng nung nấu trong khi các thị trấn miền núi giữ mình. Khi có những phép đo đầu tiên, bảng xếp hạng này sẽ sắp Plovdiv, Stara Zagora, Ruse, Haskovo và Sofia theo nhiệt độ."
   },
   "heatwave-cambodia": {
-    "title": "Nắng nóng gay gắt ở Campuchia — Xếp hạng trực tiếp",
+    "title": "Nắng nóng gay gắt ở Campuchia — Bảng xếp hạng trực tiếp",
     "label": "Campuchia",
     "metaTitle": "Nắng nóng gay gắt ở Campuchia — xếp hạng nhiệt trực tiếp",
     "metaDesc": "Bảng xếp hạng nhiệt trực tiếp cho các tỉnh lỵ và thủ đô Campuchia, cho thấy nơi nào đang hầm hập nhất ngay lúc này, với thứ tự vẽ lại sau mỗi giờ.",
@@ -880,7 +880,7 @@
     "leadEmpty": "Đan Mạch đang ấm nhất ở đâu — Jutland hay Zealand? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Copenhagen, Aarhus, Odense, Aalborg và nhiều nơi khác theo nhiệt độ."
   },
   "heatwave-dominican-republic": {
-    "title": "Nắng nóng ở Cộng hòa Dominica — Xếp hạng trực tiếp",
+    "title": "Nắng nóng ở Cộng hòa Dominica — Bảng xếp hạng trực tiếp",
     "label": "Cộng hòa Dominica",
     "metaTitle": "Nắng nóng ở Cộng hòa Dominica — thành phố nóng nhất",
     "metaDesc": "Cái nóng của Cộng hòa Dominica đang tập trung ở đâu ngay lúc này: các thung lũng khuất gió trong đất liền thường thắng vùng ven biển lộng gió, thứ tự tính lại mỗi giờ.",
@@ -1244,7 +1244,7 @@
     "label": "Senegal",
     "metaTitle": "Nắng nóng ở Senegal — thành phố nóng nhất từng giờ",
     "metaDesc": "Dành cho ai định đi sâu vào đất liền hay ra biển: bảng trực tiếp xếp các thành phố lớn của Senegal theo nhiệt độ không khí hiện tại, cập nhật mỗi giờ.",
-    "leadCity": "{city} dẫn đầu bảng nhiệt của Senegal với {value} °C. Cái nóng dữ dội nhất hình thành sâu trong đất liền, trên vùng cây bụi Ferlo và thung lũng giữa sông Sénégal, còn dòng hải lưu Canary mát giữ bán đảo Cap-Vert thấp hơn vài độ. Bảng đầy đủ gồm {count} thành phố, sắp lại mỗi giờ.",
+    "leadCity": "{city} dẫn đầu bảng nhiệt của Senegal với {value} °C. Cái nóng dữ dội nhất hình thành sâu trong đất liền, trên vùng cây bụi Ferlo và thung lũng giữa sông Senegal, còn dòng hải lưu Canary mát giữ bán đảo Cap-Vert thấp hơn vài độ. Bảng đầy đủ gồm {count} thành phố, sắp lại mỗi giờ.",
     "leadEmpty": "Senegal nóng nhất ở sâu trong đất liền, và trang này cho thấy chính xác là ở đâu. Khi những số liệu đầu tiên về, nó sẽ xếp Matam, Podor, Linguère, Tambacounda và Kaolack từ nóng nhất xuống mát nhất rồi liên tục sắp lại."
   },
   "heatwave-serbia": {
@@ -1312,7 +1312,7 @@
     "leadEmpty": "Hôm nay sa mạc phía bắc có nóng hơn đồng bằng phía đông không? Bảng sẽ được điền ngay khi có quan trắc, đặt Dongola, Atbara, Kassala, Wad Madani và El Obeid theo thứ tự nhiệt độ."
   },
   "heatwave-sweden": {
-    "title": "Nắng nóng ở Thụy Điển — nhiệt độ trực tiếp",
+    "title": "Nắng nóng ở Thụy Điển — Nhiệt độ trực tiếp",
     "label": "Thụy Điển",
     "metaTitle": "Nắng nóng ở Thụy Điển — những nơi nóng nhất theo thời gian thực",
     "metaDesc": "Bảng xếp hạng nắng nóng trực tiếp cho Thụy Điển: những nơi nóng nhất từ đồng bằng Skåne tới thung lũng Mälaren — và cái nóng vươn lên phía bắc tới đâu, cập nhật mỗi giờ.",
@@ -1488,7 +1488,7 @@
     "leadEmpty": "Cameroon đang mưa nặng nhất ở đâu vào giờ này? Ngay khi bản dự báo tức thời có số liệu, trang này sẽ xếp Douala, Kribi, Bamenda, Yaoundé và Ngaoundéré theo số milimét sắp tới."
   },
   "heavy-rain-china": {
-    "title": "Mưa lớn ở Trung Quốc — bảng xếp hạng trực tiếp",
+    "title": "Mưa lớn ở Trung Quốc — Bảng xếp hạng trực tiếp",
     "label": "Trung Quốc",
     "metaTitle": "Mưa lớn ở Trung Quốc — những thành phố mưa nhiều nhất theo thời gian thực",
     "metaDesc": "Bảng xếp hạng mưa trực tiếp cho Trung Quốc: hai giờ tới nơi nào mưa nhiều nhất, từ lưu vực Trường Giang dưới front mai vũ tới bờ biển phía nam, cập nhật mỗi giờ.",
@@ -1512,7 +1512,7 @@
     "leadEmpty": "Costa Rica dồn hai chế độ mưa vào vài trăm kilômét núi non, và đó là lý do San José, Alajuela, Heredia, Puntarenas và Pérez Zeledón có thể xếp theo gần như bất kỳ thứ tự nào ở đây. Bảng bắt đầu ngay khi dữ liệu bắt đầu."
   },
   "heavy-rain-denmark": {
-    "title": "Mưa lớn ở Đan Mạch — bảng xếp hạng trực tiếp",
+    "title": "Mưa lớn ở Đan Mạch — Bảng xếp hạng trực tiếp",
     "label": "Đan Mạch",
     "metaTitle": "Mưa lớn ở Đan Mạch — những nơi mưa nhiều nhất theo thời gian thực",
     "metaDesc": "Bảng xếp hạng mưa trực tiếp cho Đan Mạch: hai giờ tới nơi nào mưa nhiều nhất, từ trận mưa xối xả ở Jutland tới hệ thống cống Copenhagen, cập nhật mỗi giờ.",
@@ -1552,7 +1552,7 @@
     "leadEmpty": "Roatán và quần đảo Islas de la Bahía đón cùng khối ẩm Caribe như dải bờ biển đất liền, còn Tegucigalpa thì nằm cao trong một lòng chảo núi. Những con số đầu tiên sẽ xếp San Pedro Sula, La Ceiba, El Progreso, Choluteca và thủ đô theo lượng mưa."
   },
   "heavy-rain-iceland": {
-    "title": "Mưa lớn ở Iceland — bảng xếp hạng trực tiếp",
+    "title": "Mưa lớn ở Iceland — Bảng xếp hạng trực tiếp",
     "label": "Iceland",
     "metaTitle": "Mưa lớn ở Iceland — những điểm mưa nhiều nhất theo thời gian thực",
     "metaDesc": "Bảng xếp hạng mưa trực tiếp cho Iceland: hai giờ tới nơi nào mưa nhiều nhất, từ bờ nam dưới các mũ băng tới miền bắc khô hơn, cập nhật mỗi giờ.",
@@ -1624,7 +1624,7 @@
     "leadEmpty": "Mưa lớn nhất Nigeria trong vài giờ tới có thể rơi ở bất cứ đâu, từ những lạch nước ven biển đến cao nguyên Mambilla. Khi bản dự báo tức thời làm mới, bảng này sẽ liệt kê Port Harcourt, Warri, Calabar và Uyo theo lượng mưa dự kiến."
   },
   "heavy-rain-norway": {
-    "title": "Mưa lớn ở Na Uy — bảng xếp hạng trực tiếp",
+    "title": "Mưa lớn ở Na Uy — Bảng xếp hạng trực tiếp",
     "label": "Na Uy",
     "metaTitle": "Mưa lớn ở Na Uy — những nơi mưa nhiều nhất theo thời gian thực",
     "metaDesc": "Bảng xếp hạng mưa trực tiếp cho Na Uy: hai giờ tới nơi nào mưa nhiều nhất khi hơi ẩm Đại Tây Dương bị đẩy lên các sườn tây, cập nhật mỗi giờ.",
@@ -1672,7 +1672,7 @@
     "leadEmpty": "Mưa trên đảo đang trút mạnh nhất ở vùng ẩm tây nam hay trên đồng bằng phía đông? Bảng xếp hạng sẽ được lấp đầy bằng bản dự báo tức thời đầu tiên: Colombo, Ratnapura, Galle, Kalutara và Matara, mưa nhiều nhất lên đầu."
   },
   "heavy-rain-sweden": {
-    "title": "Mưa lớn ở Thụy Điển — bảng xếp hạng trực tiếp",
+    "title": "Mưa lớn ở Thụy Điển — Bảng xếp hạng trực tiếp",
     "label": "Thụy Điển",
     "metaTitle": "Mưa lớn ở Thụy Điển — những nơi mưa nhiều nhất theo thời gian thực",
     "metaDesc": "Bảng xếp hạng mưa trực tiếp cho Thụy Điển: hai giờ tới nơi nào mưa nhiều nhất, từ cơn dông hè đứng yên trong nội địa tới các front Đại Tây Dương ở bờ tây, cập nhật mỗi giờ.",
@@ -1793,7 +1793,7 @@
   },
   "mugginess-usa": {
     "title": "Oi bức ở Hoa Kỳ — Bảng xếp hạng độ ẩm trực tiếp",
-    "label": "Hoa Kỳ",
+    "label": "Mỹ",
     "metaTitle": "Oi bức ở Hoa Kỳ — nơi không khí ngột ngạt nhất trực tiếp",
     "metaDesc": "Bảng xếp hạng oi bức trực tiếp của Hoa Kỳ: nơi không khí ngột ngạt nhất ngay lúc này, tính theo điểm sương, lan từ vùng Duyên hải Vịnh ra khắp nơi, cập nhật mỗi giờ.",
     "leadCity": "Nơi oi bức nhất Hoa Kỳ hiện giờ là {city}, với điểm sương {value} °C. Từ Duyên hải Vịnh tới vùng Trung Tây ẩm thấp, bảng xếp hạng trực tiếp này liệt kê {count} thành phố có không khí ngột ngạt nhất, cập nhật mỗi giờ.",
@@ -1843,8 +1843,8 @@
     "title": "Phấn hoa ở Hungary — xếp hạng cỏ phấn hương trực tiếp",
     "label": "Hungary",
     "metaTitle": "Phấn hoa ở Hungary — nơi cỏ phấn hương cao nhất",
-    "metaDesc": "Bảng xếp hạng phấn hoa trực tiếp cho Hungary: những đô thị nào của Đại Bình nguyên và lòng chảo Kárpát đang gánh nặng nhất, đếm lại mỗi giờ.",
-    "leadCity": "Với {value} hạt/m³, {city} lúc này gánh tải lượng phấn hoa nặng nhất Hungary. Không nước nào ở châu Âu sống chung với cỏ phấn hương như nước này: bờ ruộng của Đại Bình nguyên Hungary chứa những quần thể cỏ phấn hương dày đặc nhất lục địa, và từ giữa tháng Tám lòng chảo Kárpát — một cái bát bị núi khép kín mọi phía — giữ tải lượng ấy lơ lửng trên các đô thị thay vì để gió cuốn đi. Tống quán sủi và bạch dương vào tháng Ba cùng cỏ hòa thảo vào tháng Sáu lấp nốt phần còn lại của lịch. {count} thành phố chịu ảnh hưởng nặng nhất được đếm lại mỗi giờ.",
+    "metaDesc": "Bảng xếp hạng phấn hoa trực tiếp cho Hungary: những đô thị nào của Đại Bình nguyên và lòng chảo Karpat đang gánh nặng nhất, đếm lại mỗi giờ.",
+    "leadCity": "Với {value} hạt/m³, {city} lúc này gánh tải lượng phấn hoa nặng nhất Hungary. Không nước nào ở châu Âu sống chung với cỏ phấn hương như nước này: bờ ruộng của Đại Bình nguyên Hungary chứa những quần thể cỏ phấn hương dày đặc nhất lục địa, và từ giữa tháng Tám lòng chảo Karpat — một cái bát bị núi khép kín mọi phía — giữ tải lượng ấy lơ lửng trên các đô thị thay vì để gió cuốn đi. Tống quán sủi và bạch dương vào tháng Ba cùng cỏ hòa thảo vào tháng Sáu lấp nốt phần còn lại của lịch. {count} thành phố chịu ảnh hưởng nặng nhất được đếm lại mỗi giờ.",
     "leadEmpty": "Mẫn cảm với cỏ phấn hương ở Hungary phổ biến hơn hầu như bất kỳ đâu tại châu Âu, và vùng bình nguyên nuôi nó bắt đầu phát tán từ tháng Tám. Ngay khi có số liệu, Budapest, Szeged, Kecskemét, Debrecen, Pécs, Győr và Miskolc sẽ được xếp ở đây từ tải lượng nặng nhất trở xuống."
   },
   "pollen-japan": {
@@ -1881,7 +1881,7 @@
   },
   "pollen-uk": {
     "title": "Phấn hoa ở Vương quốc Anh — Bảng xếp hạng dị ứng trực tiếp",
-    "label": "Vương quốc Anh",
+    "label": "Anh",
     "metaTitle": "Phấn hoa ở Vương quốc Anh — nơi mật độ cao nhất trực tiếp",
     "metaDesc": "Bảng xếp hạng phấn hoa trực tiếp của Vương quốc Anh: nơi tải lượng gây sốt cỏ khô cao nhất ngay lúc này, cập nhật mỗi giờ.",
     "leadCity": "Tải lượng phấn hoa cao nhất Vương quốc Anh ngay lúc này là ở {city}, với {value} hạt/m³. Khi phấn hoa cỏ đạt đỉnh trên khắp cả nước, bảng xếp hạng trực tiếp này liệt kê {count} thành phố có tải lượng sốt cỏ khô nặng nhất, cập nhật mỗi giờ.",
@@ -1889,14 +1889,14 @@
   },
   "pollen-usa": {
     "title": "Phấn hoa ở Hoa Kỳ — Bảng xếp hạng dị ứng trực tiếp",
-    "label": "Hoa Kỳ",
+    "label": "Mỹ",
     "metaTitle": "Phấn hoa ở Hoa Kỳ — nơi mật độ cao nhất trực tiếp",
     "metaDesc": "Bảng xếp hạng phấn hoa trực tiếp của Hoa Kỳ: nơi tải lượng gây dị ứng cao nhất ngay lúc này, từ miền Nam tới vùng Trung Tây, cập nhật mỗi giờ.",
     "leadCity": "Tải lượng phấn hoa cao nhất Hoa Kỳ ngay lúc này là ở {city}, với {value} hạt/m³. Khi phấn hoa cây, cỏ và cỏ phấn hương đạt đỉnh từ miền Nam tới vùng Trung Tây, bảng xếp hạng trực tiếp này liệt kê {count} thành phố có phấn hoa nặng nhất, cập nhật mỗi giờ.",
     "leadEmpty": "Phấn hoa ở Hoa Kỳ đang nặng nhất nơi đâu — miền Nam hay vùng Trung Tây? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Atlanta, Dallas, Houston, Kansas City và nhiều nơi khác theo mật độ phấn hoa."
   },
   "sea-temperature-bulgaria": {
-    "title": "Nhiệt độ nước biển ở Bulgaria — Xếp hạng trực tiếp",
+    "title": "Nhiệt độ nước biển ở Bulgaria — Bảng xếp hạng trực tiếp",
     "label": "Bulgaria",
     "metaTitle": "Nước tắm Biển Đen — bờ biển Bulgaria trực tiếp",
     "metaDesc": "Nhiệt độ nước biển tại các khu nghỉ ven Biển Đen của Bulgaria, từ Balchik ở phía bắc tới Sozopol và bờ Strandzha, xếp ấm nhất lên đầu, số đo mỗi giờ.",
@@ -1912,7 +1912,7 @@
     "leadEmpty": "Biển Croatia đang ấm nhất nơi đâu — Istria hay Dalmatia? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Split, Dubrovnik, Zadar, Rijeka và nhiều nơi khác theo nhiệt độ nước biển."
   },
   "sea-temperature-cyprus": {
-    "title": "Nhiệt độ nước biển ở Síp — Xếp hạng trực tiếp",
+    "title": "Nhiệt độ nước biển ở Síp — Bảng xếp hạng trực tiếp",
     "label": "Síp",
     "metaTitle": "Nhiệt độ nước biển ở Síp — nước tắm ấm nhất trực tiếp",
     "metaDesc": "Xếp hạng nhiệt độ mặt biển trực tiếp cho Síp: Địa Trung Hải ấm đến đâu ở từng khu nghỉ, từ bờ nam tới các vịnh phía tây, sắp mới mỗi giờ một lần.",
@@ -1920,7 +1920,7 @@
     "leadEmpty": "Hôm nay Địa Trung Hải quanh đảo Síp ấm đến đâu — các khu nghỉ phía nam hay những vịnh phía tây? Khi có số đo đầu tiên, bảng xếp hạng này sẽ đặt Limassol, Larnaca, Ayia Napa, Protaras và Paphos theo thứ tự nhiệt độ nước biển."
   },
   "sea-temperature-egypt": {
-    "title": "Nhiệt độ nước biển ở Ai Cập — bảng xếp hạng trực tiếp",
+    "title": "Nhiệt độ nước biển ở Ai Cập — Bảng xếp hạng trực tiếp",
     "label": "Ai Cập",
     "metaTitle": "Nhiệt độ nước biển ở Ai Cập — vùng nước tắm ấm nhất, trực tiếp",
     "metaDesc": "Bảng xếp hạng nhiệt độ nước biển trực tiếp cho Ai Cập: nơi nước ấm nhất lúc này, dọc bờ Địa Trung Hải và Biển Đỏ, cập nhật mỗi giờ.",
@@ -1960,7 +1960,7 @@
     "leadEmpty": "Biển Tây Ban Nha đang ấm nhất nơi đâu — Địa Trung Hải hay quần đảo Canary? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Málaga, Valencia, Palma, Las Palmas và nhiều nơi khác theo nhiệt độ nước biển."
   },
   "sea-temperature-thailand": {
-    "title": "Nhiệt độ nước biển ở Thái Lan — bảng xếp hạng trực tiếp",
+    "title": "Nhiệt độ nước biển ở Thái Lan — Bảng xếp hạng trực tiếp",
     "label": "Thái Lan",
     "metaTitle": "Nhiệt độ nước biển ở Thái Lan — vùng nước tắm ấm nhất, trực tiếp",
     "metaDesc": "Bảng xếp hạng nhiệt độ nước biển trực tiếp cho Thái Lan: nơi nước ấm nhất lúc này, dọc bờ vịnh Thái Lan và biển Andaman, cập nhật mỗi giờ.",
@@ -1976,7 +1976,7 @@
     "leadEmpty": "Biển Thổ Nhĩ Kỳ đang ấm nhất nơi đâu — bờ Aegea hay bờ Địa Trung Hải? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Antalya, Izmir, Bodrum, Mersin và nhiều nơi khác theo nhiệt độ nước biển."
   },
   "snow-austria": {
-    "title": "Tuyết mới ở Áo — Xếp hạng trực tiếp",
+    "title": "Tuyết mới ở Áo — Bảng xếp hạng trực tiếp",
     "label": "Áo",
     "metaTitle": "Tuyết mới ở Áo — những nơi nhiều tuyết nhất trực tiếp",
     "metaDesc": "Bảng xếp hạng tuyết trực tiếp của Áo: nơi tuyết mới rơi nhiều nhất ngay lúc này khắp Tyrol và dãy Alps, cập nhật mỗi giờ.",
@@ -1984,7 +1984,7 @@
     "leadEmpty": "Nước Áo đang có nhiều tuyết nhất ở đâu — Arlberg hay dãy Tauern? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Innsbruck, St. Anton, Sölden, Lienz và nhiều nơi khác theo lượng tuyết mới."
   },
   "snow-canada": {
-    "title": "Tuyết mới ở Canada — Xếp hạng trực tiếp",
+    "title": "Tuyết mới ở Canada — Bảng xếp hạng trực tiếp",
     "label": "Canada",
     "metaTitle": "Tuyết mới ở Canada — những thành phố nhiều tuyết nhất trực tiếp",
     "metaDesc": "Bảng xếp hạng tuyết trực tiếp của Canada: nơi tuyết mới rơi nhiều nhất ngay lúc này, từ rặng Rocky tới vành đai tuyết Quebec, cập nhật mỗi giờ.",
@@ -1992,7 +1992,7 @@
     "leadEmpty": "Canada đang có nhiều tuyết nhất ở đâu — rặng Rocky hay vành đai tuyết Quebec? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Quebec City, St. John's, Sudbury, Whistler và nhiều nơi khác theo lượng tuyết mới."
   },
   "snow-denmark": {
-    "title": "Tuyết ở Đan Mạch — bảng xếp hạng trực tiếp",
+    "title": "Tuyết ở Đan Mạch — Bảng xếp hạng trực tiếp",
     "label": "Đan Mạch",
     "metaTitle": "Tuyết ở Đan Mạch — những nơi nhiều tuyết nhất theo thời gian thực",
     "metaDesc": "Bảng xếp hạng tuyết trực tiếp cho Đan Mạch: tuyết mới rơi nhiều nhất ở đâu, từ Bornholm giữa biển Baltic tới những cánh đồng trống của Jutland, cập nhật mỗi giờ.",
@@ -2000,7 +2000,7 @@
     "leadEmpty": "Bornholm nằm đủ sâu trong biển Baltic để hứng trọn một trận tuyết từ phía đông — đầu năm 2010 những đống tuyết đã cắt đứt hòn đảo suốt nhiều ngày — trong khi Jutland thường nhận bản Đại Tây Dương dịu hơn. Các tổng lượng sẽ xếp hạng những nơi này ngay khi có."
   },
   "snow-finland": {
-    "title": "Tuyết mới ở Phần Lan — Xếp hạng trực tiếp",
+    "title": "Tuyết mới ở Phần Lan — Bảng xếp hạng trực tiếp",
     "label": "Phần Lan",
     "metaTitle": "Tuyết mới ở Phần Lan — những thị trấn nhiều tuyết nhất trực tiếp",
     "metaDesc": "Bảng xếp hạng tuyết trực tiếp của Phần Lan: nơi tuyết mới rơi nhiều nhất ngay lúc này, từ Lapland xuống miền nam, cập nhật mỗi giờ.",
@@ -2008,7 +2008,7 @@
     "leadEmpty": "Phần Lan đang có nhiều tuyết nhất ở đâu — Lapland hay miền nam? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Levi, Kuusamo, Rovaniemi, Kajaani và nhiều nơi khác theo lượng tuyết mới."
   },
   "snow-iceland": {
-    "title": "Tuyết ở Iceland — bảng xếp hạng trực tiếp",
+    "title": "Tuyết ở Iceland — Bảng xếp hạng trực tiếp",
     "label": "Iceland",
     "metaTitle": "Tuyết ở Iceland — những điểm nhiều tuyết nhất theo thời gian thực",
     "metaDesc": "Bảng xếp hạng tuyết trực tiếp cho Iceland: tuyết mới rơi nhiều nhất ở đâu, từ bán đảo Tröllaskagi phía bắc tới các đèo núi, cập nhật mỗi giờ.",
@@ -2016,7 +2016,7 @@
     "leadEmpty": "Ở Iceland, câu hỏi hiếm khi là tuyết dày bao nhiêu mà là nó chặn con đường nào — Öxnadalsheiði và các đèo phía bắc đóng lại vì một trận tuyết mà thủ đô gần như không để ý. Các tổng lượng sẽ xếp hạng những điểm này ngay khi có."
   },
   "snow-japan": {
-    "title": "Tuyết mới ở Nhật Bản — Xếp hạng trực tiếp",
+    "title": "Tuyết mới ở Nhật Bản — Bảng xếp hạng trực tiếp",
     "label": "Nhật Bản",
     "metaTitle": "Tuyết mới ở Nhật Bản — những thành phố nhiều tuyết nhất trực tiếp",
     "metaDesc": "Bảng xếp hạng tuyết trực tiếp của Nhật Bản: nơi tuyết mới rơi nhiều nhất ngay lúc này, từ Hokkaido tới bờ Biển Nhật Bản, cập nhật mỗi giờ.",
@@ -2024,7 +2024,7 @@
     "leadEmpty": "Nhật Bản đang có nhiều tuyết nhất ở đâu — Hokkaido hay bờ Biển Nhật Bản? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Sapporo, Aomori, Niigata, Nagano và nhiều nơi khác theo lượng tuyết mới."
   },
   "snow-norway": {
-    "title": "Tuyết mới ở Na Uy — Xếp hạng trực tiếp",
+    "title": "Tuyết mới ở Na Uy — Bảng xếp hạng trực tiếp",
     "label": "Na Uy",
     "metaTitle": "Tuyết mới ở Na Uy — những thị trấn nhiều tuyết nhất trực tiếp",
     "metaDesc": "Bảng xếp hạng tuyết trực tiếp của Na Uy: nơi tuyết mới rơi nhiều nhất ngay lúc này, từ vùng núi phía tây tới cực bắc, cập nhật mỗi giờ.",
@@ -2032,7 +2032,7 @@
     "leadEmpty": "Na Uy đang có nhiều tuyết nhất ở đâu — vùng núi hay miền bắc? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Tromsø, Lillehammer, Bodø, Røros và nhiều nơi khác theo lượng tuyết mới."
   },
   "snow-poland": {
-    "title": "Tuyết mới ở Ba Lan — Xếp hạng trực tiếp",
+    "title": "Tuyết mới ở Ba Lan — Bảng xếp hạng trực tiếp",
     "label": "Ba Lan",
     "metaTitle": "Dự báo tuyết Ba Lan — nơi tuyết rơi dày nhất",
     "metaDesc": "Dự báo tuyết mới bảy ngày cho Ba Lan, xếp các thành phố theo lượng tuyết mới dự kiến, dày nhất lên đầu, với các con số được kiểm lại mỗi giờ.",
@@ -2056,7 +2056,7 @@
     "leadEmpty": "Nơi nào ở Nga đang có nhiều tuyết nhất — đồng bằng châu Âu hay Siberia? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Moscow, Yekaterinburg, Novosibirsk, Murmansk và nhiều nơi khác theo lượng tuyết mới."
   },
   "snow-slovakia": {
-    "title": "Tuyết mới ở Slovakia — Xếp hạng trực tiếp",
+    "title": "Tuyết mới ở Slovakia — Bảng xếp hạng trực tiếp",
     "label": "Slovakia",
     "metaTitle": "Tuyết ở Slovakia — thị trấn nào sắp đón nhiều nhất",
     "metaDesc": "Dự báo tuyết mới bảy ngày cho Slovakia, từ dãy Tatra Cao và vùng Orava xuống các thị trấn Spiš và Liptov, với tổng lượng được tính lại mỗi giờ.",
@@ -2072,7 +2072,7 @@
     "leadEmpty": "Ở đây tuyết rơi bao nhiêu là do độ cao quyết định: các thị trấn thung lũng có thể sạch tuyết trong khi sống núi phía trên đã phủ trắng. Bảng sẽ đầy khi dự báo về, đặt Jesenice, Kranj, Škofja Loka, Velenje và Celje theo lượng tuyết dự kiến."
   },
   "snow-sweden": {
-    "title": "Tuyết mới ở Thụy Điển — Xếp hạng trực tiếp",
+    "title": "Tuyết mới ở Thụy Điển — Bảng xếp hạng trực tiếp",
     "label": "Thụy Điển",
     "metaTitle": "Tuyết mới ở Thụy Điển — những thị trấn nhiều tuyết nhất trực tiếp",
     "metaDesc": "Bảng xếp hạng tuyết trực tiếp của Thụy Điển: nơi tuyết mới rơi nhiều nhất ngay lúc này, từ các đồi fell Norrland xuống miền nam, cập nhật mỗi giờ.",
@@ -2080,7 +2080,7 @@
     "leadEmpty": "Thụy Điển đang có nhiều tuyết nhất ở đâu — các đồi fell Norrland hay miền nam? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Kiruna, Östersund, Åre, Umeå và nhiều nơi khác theo lượng tuyết mới."
   },
   "snow-switzerland": {
-    "title": "Tuyết mới ở Thụy Sĩ — Xếp hạng trực tiếp",
+    "title": "Tuyết mới ở Thụy Sĩ — Bảng xếp hạng trực tiếp",
     "label": "Thụy Sĩ",
     "metaTitle": "Tuyết mới ở Thụy Sĩ — những nơi nhiều tuyết nhất trực tiếp",
     "metaDesc": "Bảng xếp hạng tuyết trực tiếp của Thụy Sĩ: nơi tuyết mới rơi nhiều nhất ngay lúc này khắp dãy Alps, cập nhật mỗi giờ.",
@@ -2089,7 +2089,7 @@
   },
   "snow-usa": {
     "title": "Tuyết mới ở Hoa Kỳ — Bảng xếp hạng trực tiếp",
-    "label": "Hoa Kỳ",
+    "label": "Mỹ",
     "metaTitle": "Tuyết mới ở Hoa Kỳ — những thành phố nhiều tuyết nhất trực tiếp",
     "metaDesc": "Bảng xếp hạng tuyết trực tiếp của Hoa Kỳ: nơi tuyết mới rơi nhiều nhất ngay lúc này, từ dãy Rocky tới vành đai tuyết Ngũ Đại Hồ, cập nhật mỗi giờ.",
     "leadCity": "Tuyết mới nhiều nhất Hoa Kỳ lúc này là ở {city}, với dự kiến {value} cm trong tuần tới. Từ dãy Rocky ở Colorado tới vành đai tuyết Ngũ Đại Hồ, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nhiều tuyết nhất cả nước, cập nhật mỗi giờ.",
@@ -2336,7 +2336,7 @@
     "leadEmpty": "Tây Ban Nha đang nhiều nắng nhất nơi đâu — Andalusia hay bờ đông nam? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Sevilla, Alicante, Murcia, Almería và nhiều nơi khác theo số giờ nắng."
   },
   "tropical-nights-cyprus": {
-    "title": "Đêm nhiệt đới ở Síp — bảng xếp hạng trực tiếp",
+    "title": "Đêm nhiệt đới ở Síp — Bảng xếp hạng trực tiếp",
     "label": "Síp",
     "metaTitle": "Đêm nhiệt đới ở Síp — nơi đêm giữ nóng nhất, trực tiếp",
     "metaDesc": "Bảng xếp hạng đêm nhiệt đới trực tiếp cho Síp: nơi nhiệt độ thấp nhất trong đêm đang giữ ở mức cao nhất, từ đồng bằng Mesaoria tới dãy Troodos, cập nhật mỗi giờ.",
@@ -2344,7 +2344,7 @@
     "leadEmpty": "Đêm ở Síp đang nóng nhất tại đâu — đồng bằng Mesaoria hay vùng ven biển? Ngay khi số liệu về, bảng xếp hạng trực tiếp này sẽ sắp Nicosia, Limassol, Larnaca, Paphos và nhiều nơi khác theo nhiệt độ thấp nhất trong đêm."
   },
   "tropical-nights-egypt": {
-    "title": "Đêm nhiệt đới ở Ai Cập — bảng xếp hạng trực tiếp",
+    "title": "Đêm nhiệt đới ở Ai Cập — Bảng xếp hạng trực tiếp",
     "label": "Ai Cập",
     "metaTitle": "Đêm nhiệt đới ở Ai Cập — nơi đêm giữ nóng nhất, trực tiếp",
     "metaDesc": "Bảng xếp hạng đêm nhiệt đới trực tiếp cho Ai Cập: nơi nhiệt độ thấp nhất trong đêm đang giữ ở mức cao nhất, từ Đại Cairo tới bờ Biển Đỏ, cập nhật mỗi giờ.",
@@ -2352,7 +2352,7 @@
     "leadEmpty": "Đêm ở Ai Cập đang nóng nhất tại đâu — Đại Cairo hay bờ Biển Đỏ? Ngay khi số liệu về, bảng xếp hạng trực tiếp này sẽ sắp Cairo, Alexandria, Giza, Luxor và nhiều nơi khác theo nhiệt độ thấp nhất trong đêm."
   },
   "tropical-nights-france": {
-    "title": "Đêm nhiệt đới ở Pháp — bảng xếp hạng trực tiếp",
+    "title": "Đêm nhiệt đới ở Pháp — Bảng xếp hạng trực tiếp",
     "label": "Pháp",
     "metaTitle": "Đêm nhiệt đới ở Pháp — nơi đêm giữ nóng nhất, trực tiếp",
     "metaDesc": "Bảng xếp hạng đêm nhiệt đới trực tiếp cho Pháp: nơi nhiệt độ thấp nhất trong đêm đang giữ ở mức cao nhất, từ bờ Địa Trung Hải tới trung tâm Paris, cập nhật mỗi giờ.",
@@ -2360,7 +2360,7 @@
     "leadEmpty": "Đêm ở Pháp đang nóng nhất tại đâu — bờ Địa Trung Hải hay trung tâm Paris? Ngay khi số liệu về, bảng xếp hạng trực tiếp này sẽ sắp Paris, Marseille, Lyon, Nice và nhiều nơi khác theo nhiệt độ thấp nhất trong đêm."
   },
   "tropical-nights-greece": {
-    "title": "Đêm nhiệt đới ở Hy Lạp — bảng xếp hạng trực tiếp",
+    "title": "Đêm nhiệt đới ở Hy Lạp — Bảng xếp hạng trực tiếp",
     "label": "Hy Lạp",
     "metaTitle": "Đêm nhiệt đới ở Hy Lạp — nơi đêm giữ nóng nhất, trực tiếp",
     "metaDesc": "Bảng xếp hạng đêm nhiệt đới trực tiếp cho Hy Lạp: nơi nhiệt độ thấp nhất trong đêm đang giữ ở mức cao nhất, từ lòng chảo Athens tới các đảo Aegean, cập nhật mỗi giờ.",
@@ -2368,7 +2368,7 @@
     "leadEmpty": "Đêm ở Hy Lạp đang nóng nhất tại đâu — lòng chảo Athens hay các đảo Aegean? Ngay khi số liệu về, bảng xếp hạng trực tiếp này sẽ sắp Athens, Thessaloniki, Heraklion, Patras và nhiều nơi khác theo nhiệt độ thấp nhất trong đêm."
   },
   "tropical-nights-iraq": {
-    "title": "Đêm nhiệt đới ở Iraq — bảng xếp hạng trực tiếp",
+    "title": "Đêm nhiệt đới ở Iraq — Bảng xếp hạng trực tiếp",
     "label": "Iraq",
     "metaTitle": "Đêm nhiệt đới ở Iraq — nơi đêm giữ nóng nhất, trực tiếp",
     "metaDesc": "Bảng xếp hạng đêm nhiệt đới trực tiếp cho Iraq: nơi nhiệt độ thấp nhất trong đêm đang giữ ở mức cao nhất, từ Shatt al-Arab tới các ngọn đồi phía bắc, cập nhật mỗi giờ.",
@@ -2376,7 +2376,7 @@
     "leadEmpty": "Đêm ở Iraq đang nóng nhất tại đâu — bên Shatt al-Arab ở phía nam hay trên các đồng bằng quanh Baghdad? Ngay khi số liệu về, bảng xếp hạng trực tiếp này sẽ sắp Baghdad, Basra, Mosul, Najaf và nhiều nơi khác theo nhiệt độ thấp nhất trong đêm."
   },
   "tropical-nights-israel": {
-    "title": "Đêm nhiệt đới ở Israel — bảng xếp hạng trực tiếp",
+    "title": "Đêm nhiệt đới ở Israel — Bảng xếp hạng trực tiếp",
     "label": "Israel",
     "metaTitle": "Đêm nhiệt đới ở Israel — nơi đêm giữ nóng nhất, trực tiếp",
     "metaDesc": "Bảng xếp hạng đêm nhiệt đới trực tiếp cho Israel: nơi nhiệt độ thấp nhất trong đêm đang giữ ở mức cao nhất, từ bờ Địa Trung Hải tới Thung lũng tách giãn Jordan, cập nhật mỗi giờ.",
@@ -2392,15 +2392,15 @@
     "leadEmpty": "Đêm ở Ý đang nóng nhất nơi đâu — các bờ biển hay đồng bằng sông Po? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Roma, Napoli, Palermo, Milano và nhiều nơi khác theo nhiệt độ thấp ban đêm."
   },
   "tropical-nights-japan": {
-    "title": "Đêm nhiệt đới ở Nhật Bản — bảng xếp hạng trực tiếp",
+    "title": "Đêm nhiệt đới ở Nhật Bản — Bảng xếp hạng trực tiếp",
     "label": "Nhật Bản",
     "metaTitle": "Đêm nhiệt đới ở Nhật Bản — nơi đêm giữ nóng nhất, trực tiếp",
     "metaDesc": "Bảng xếp hạng đêm nhiệt đới trực tiếp cho Nhật Bản: nơi nhiệt độ thấp nhất trong đêm đang giữ ở mức cao nhất, từ vịnh Tokyo tới các đảo phía nam, cập nhật mỗi giờ.",
     "leadCity": "Đêm nóng nhất ở Nhật Bản lúc này là tại {city}, nơi mức thấp nhất chỉ xuống tới {value} °C. Cơ quan khí tượng Nhật Bản có hẳn một từ riêng cho đêm không bao giờ xuống dưới 25 °C — nettaiya — và mỗi mùa hè lại đếm chúng như một chỉ số sức khỏe. Đây là {count} nơi giữ lại nhiều nhiệt nhất, cập nhật mỗi giờ.",
-    "leadEmpty": "Đêm ở Nhật Bản đang nóng nhất tại đâu — đồng bằng Kantō hay các đảo phía nam? Ngay khi số liệu về, bảng xếp hạng trực tiếp này sẽ sắp Tokyo, Osaka, Nagoya, Fukuoka và nhiều nơi khác theo nhiệt độ thấp nhất trong đêm."
+    "leadEmpty": "Đêm ở Nhật Bản đang nóng nhất tại đâu — đồng bằng Kanto hay các đảo phía nam? Ngay khi số liệu về, bảng xếp hạng trực tiếp này sẽ sắp Tokyo, Osaka, Nagoya, Fukuoka và nhiều nơi khác theo nhiệt độ thấp nhất trong đêm."
   },
   "tropical-nights-portugal": {
-    "title": "Đêm nhiệt đới ở Bồ Đào Nha — bảng xếp hạng trực tiếp",
+    "title": "Đêm nhiệt đới ở Bồ Đào Nha — Bảng xếp hạng trực tiếp",
     "label": "Bồ Đào Nha",
     "metaTitle": "Đêm nhiệt đới ở Bồ Đào Nha — nơi đêm giữ nóng nhất, trực tiếp",
     "metaDesc": "Bảng xếp hạng đêm nhiệt đới trực tiếp cho Bồ Đào Nha: nơi nhiệt độ thấp nhất trong đêm đang giữ ở mức cao nhất, từ vùng nội địa Alentejo tới bờ Đại Tây Dương, cập nhật mỗi giờ.",
@@ -2408,7 +2408,7 @@
     "leadEmpty": "Đêm ở Bồ Đào Nha đang nóng nhất tại đâu — vùng nội địa Alentejo hay bờ Đại Tây Dương? Ngay khi số liệu về, bảng xếp hạng trực tiếp này sẽ sắp Lisbon, Porto, Braga, Faro và nhiều nơi khác theo nhiệt độ thấp nhất trong đêm."
   },
   "tropical-nights-saudi-arabia": {
-    "title": "Đêm nhiệt đới ở Ả Rập Xê Út — bảng xếp hạng trực tiếp",
+    "title": "Đêm nhiệt đới ở Ả Rập Xê Út — Bảng xếp hạng trực tiếp",
     "label": "Ả Rập Xê Út",
     "metaTitle": "Đêm nhiệt đới ở Ả Rập Xê Út — nơi đêm giữ nóng nhất, trực tiếp",
     "metaDesc": "Bảng xếp hạng đêm nhiệt đới trực tiếp cho Ả Rập Xê Út: nơi nhiệt độ thấp nhất trong đêm đang giữ ở mức cao nhất, từ bờ Biển Đỏ tới cao nguyên Najd, cập nhật mỗi giờ.",
@@ -2416,7 +2416,7 @@
     "leadEmpty": "Đêm ở Ả Rập Xê Út đang nóng nhất tại đâu — bờ Biển Đỏ hay cao nguyên Najd? Ngay khi số liệu về, bảng xếp hạng trực tiếp này sẽ sắp Riyadh, Jeddah, Mecca, Dammam và nhiều nơi khác theo nhiệt độ thấp nhất trong đêm."
   },
   "tropical-nights-south-korea": {
-    "title": "Đêm nhiệt đới ở Hàn Quốc — bảng xếp hạng trực tiếp",
+    "title": "Đêm nhiệt đới ở Hàn Quốc — Bảng xếp hạng trực tiếp",
     "label": "Hàn Quốc",
     "metaTitle": "Đêm nhiệt đới ở Hàn Quốc — nơi đêm giữ nóng nhất, trực tiếp",
     "metaDesc": "Bảng xếp hạng đêm nhiệt đới trực tiếp cho Hàn Quốc: nơi nhiệt độ thấp nhất trong đêm đang giữ ở mức cao nhất, từ lõi đô thị dày đặc của Seoul tới bờ biển phía nam, cập nhật mỗi giờ.",
@@ -2432,7 +2432,7 @@
     "leadEmpty": "Đêm ở Tây Ban Nha đang nóng nhất nơi đâu — bờ Địa Trung Hải hay vùng Andalusia? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Barcelona, Valencia, Málaga, Palma và nhiều nơi khác theo nhiệt độ thấp ban đêm."
   },
   "tropical-nights-turkey": {
-    "title": "Đêm nhiệt đới ở Thổ Nhĩ Kỳ — bảng xếp hạng trực tiếp",
+    "title": "Đêm nhiệt đới ở Thổ Nhĩ Kỳ — Bảng xếp hạng trực tiếp",
     "label": "Thổ Nhĩ Kỳ",
     "metaTitle": "Đêm nhiệt đới ở Thổ Nhĩ Kỳ — nơi đêm giữ nóng nhất, trực tiếp",
     "metaDesc": "Bảng xếp hạng đêm nhiệt đới trực tiếp cho Thổ Nhĩ Kỳ: nơi nhiệt độ thấp nhất trong đêm đang giữ ở mức cao nhất, từ bờ Aegean và Địa Trung Hải tới cao nguyên Anatolia, cập nhật mỗi giờ.",
@@ -2440,7 +2440,7 @@
     "leadEmpty": "Đêm ở Thổ Nhĩ Kỳ đang nóng nhất tại đâu — bờ Địa Trung Hải hay cao nguyên Anatolia? Ngay khi số liệu về, bảng xếp hạng trực tiếp này sẽ sắp Istanbul, Izmir, Antalya, Adana và nhiều nơi khác theo nhiệt độ thấp nhất trong đêm."
   },
   "tropical-nights-uae": {
-    "title": "Đêm nhiệt đới ở UAE — bảng xếp hạng trực tiếp",
+    "title": "Đêm nhiệt đới ở UAE — Bảng xếp hạng trực tiếp",
     "label": "Các Tiểu vương quốc Ả Rập Thống nhất",
     "metaTitle": "Đêm nhiệt đới ở UAE — nơi đêm giữ nóng nhất, trực tiếp",
     "metaDesc": "Bảng xếp hạng đêm nhiệt đới trực tiếp cho Các Tiểu vương quốc Ả Rập Thống nhất: nơi nhiệt độ thấp nhất trong đêm đang giữ ở mức cao nhất, từ bờ Vịnh tới sa mạc nội địa, cập nhật mỗi giờ.",
@@ -2520,7 +2520,7 @@
     "leadEmpty": "Phần Lan đang lạnh buốt nhất nơi đâu — Lapland hay vùng nội địa? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Sodankylä, Kuusamo, Rovaniemi, Kajaani và nhiều nơi khác theo chỉ số gió lạnh."
   },
   "wind-chill-iceland": {
-    "title": "Nhiệt độ cảm nhận ở Iceland — bảng xếp hạng trực tiếp",
+    "title": "Nhiệt độ cảm nhận ở Iceland — Bảng xếp hạng trực tiếp",
     "label": "Iceland",
     "metaTitle": "Nhiệt độ cảm nhận ở Iceland — những giá trị lạnh nhất theo thời gian thực",
     "metaDesc": "Bảng xếp hạng gió lạnh trực tiếp cho Iceland: nơi nào lạnh nhất khi tính cả gió — con số ở đây có ý nghĩa hơn cả nhiệt kế, cập nhật mỗi giờ.",
@@ -2528,7 +2528,7 @@
     "leadEmpty": "Dự báo Iceland mở đầu bằng gió là có lý do: nhiệt kế hiếm khi xuống rất thấp, còn thứ gây thiệt hại gần như luôn là gió. Bảng xếp hạng này gộp cả hai lại, ngay khi có đủ hai số đo."
   },
   "wind-chill-kazakhstan": {
-    "title": "Cảm giác lạnh do gió ở Kazakhstan — bảng xếp hạng trực tiếp",
+    "title": "Cảm giác lạnh do gió ở Kazakhstan — Bảng xếp hạng trực tiếp",
     "label": "Kazakhstan",
     "metaTitle": "Cảm giác lạnh do gió ở Kazakhstan — nơi lạnh nhất, trực tiếp",
     "metaDesc": "Bảng xếp hạng cảm giác lạnh do gió trực tiếp cho Kazakhstan: nơi không khí cắn vào da trần mạnh nhất lúc này, từ thảo nguyên phía bắc xuống phía nam, cập nhật mỗi giờ.",
@@ -2536,7 +2536,7 @@
     "leadEmpty": "Cái lạnh Kazakhstan là chuyện của gió hơn là của nhiệt độ: thảo nguyên chẳng che chắn gì, và một đêm −20 °C bình thường ở Astana rút nhiệt khỏi da nhanh như −35 °C khi lặng gió. Ngay khi số liệu về, bảng xếp hạng sẽ sắp Almaty, Astana, Shymkent, Karaganda và nhiều nơi khác theo nhiệt độ cảm nhận."
   },
   "wind-chill-mongolia": {
-    "title": "Cảm giác lạnh do gió ở Mông Cổ — bảng xếp hạng trực tiếp",
+    "title": "Cảm giác lạnh do gió ở Mông Cổ — Bảng xếp hạng trực tiếp",
     "label": "Mông Cổ",
     "metaTitle": "Cảm giác lạnh do gió ở Mông Cổ — nơi lạnh nhất, trực tiếp",
     "metaDesc": "Bảng xếp hạng cảm giác lạnh do gió trực tiếp cho Mông Cổ: nơi không khí cắn vào da trần mạnh nhất lúc này, từ Ulaanbaatar ra thảo nguyên, cập nhật mỗi giờ.",
@@ -2544,7 +2544,7 @@
     "leadEmpty": "Ulaanbaatar là thủ đô lạnh nhất thế giới, nhưng mùa đông ở đó thường lặng gió: một khối áp cao đậu trên Mông Cổ hàng tuần và không khí ngừng chuyển động. Chính điều đó khiến những ngày có gió trở nên nguy hiểm chứ không đơn thuần là lạnh. Ngay khi số liệu về, bảng xếp hạng sẽ sắp Ulaanbaatar, Erdenet, Darkhan, Choibalsan và nhiều nơi khác theo nhiệt độ cảm nhận."
   },
   "wind-chill-norway": {
-    "title": "Nhiệt độ cảm nhận ở Na Uy — bảng xếp hạng trực tiếp",
+    "title": "Nhiệt độ cảm nhận ở Na Uy — Bảng xếp hạng trực tiếp",
     "label": "Na Uy",
     "metaTitle": "Nhiệt độ cảm nhận ở Na Uy — những giá trị lạnh nhất theo thời gian thực",
     "metaDesc": "Bảng xếp hạng gió lạnh trực tiếp cho Na Uy: nơi nào lạnh nhất khi tính cả gió, từ bờ biển Finnmark tới các cao nguyên, cập nhật mỗi giờ.",
@@ -2560,7 +2560,7 @@
     "leadEmpty": "Nước Nga đang lạnh buốt nhất nơi đâu — Siberia hay dãy Ural? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Yakutsk, Novosibirsk, Omsk, Chelyabinsk và nhiều nơi khác theo chỉ số gió lạnh."
   },
   "wind-chill-sweden": {
-    "title": "Nhiệt độ cảm nhận ở Thụy Điển — bảng xếp hạng trực tiếp",
+    "title": "Nhiệt độ cảm nhận ở Thụy Điển — Bảng xếp hạng trực tiếp",
     "label": "Thụy Điển",
     "metaTitle": "Nhiệt độ cảm nhận ở Thụy Điển — những giá trị lạnh nhất theo thời gian thực",
     "metaDesc": "Bảng xếp hạng gió lạnh trực tiếp cho Thụy Điển: nơi nào lạnh nhất khi tính cả gió, từ nội địa Norrland tới bờ biển trống trải của vịnh Bothnia, cập nhật mỗi giờ.",
@@ -2568,11 +2568,11 @@
     "leadEmpty": "Mùa đông Thụy Điển có hai gương mặt rất khác nhau: cái lạnh khô, lặng gió và rất sâu của nội địa, và ngọn gió từ vịnh Bothnia khiến một số đo dịu hơn lại thấy tệ hơn nhiều. Bảng xếp hạng này đo cái thứ hai, ngay khi gió và nhiệt độ cùng về."
   },
   "wind-chill-ukraine": {
-    "title": "Cảm giác lạnh do gió ở Ukraina — bảng xếp hạng trực tiếp",
-    "label": "Ukraina",
+    "title": "Cảm giác lạnh do gió ở Ukraina — Bảng xếp hạng trực tiếp",
+    "label": "Ukraine",
     "metaTitle": "Cảm giác lạnh do gió ở Ukraina — nơi lạnh nhất, trực tiếp",
     "metaDesc": "Bảng xếp hạng cảm giác lạnh do gió trực tiếp cho Ukraina: nơi không khí cắn vào da trần mạnh nhất lúc này, từ thảo nguyên phía đông tới bờ Biển Đen, cập nhật mỗi giờ.",
-    "leadCity": "Không khí cắt da nhất ở Ukraina lúc này là tại {city}, cảm giác như {value} °C. Cái rét gắt vào đây từ hướng đông bắc, và thảo nguyên phía đông chẳng có gì để chặn nó lại — trong khi bờ Biển Đen, trên nhiệt kế chỉ dịu hơn vài độ, lại có thể đứng cao trong danh sách này vì gió ở đó làm ít việc hơn. {count} thành phố, cập nhật mỗi giờ.",
+    "leadCity": "Không khí cắt da nhất ở Ukraina lúc này là tại {city}, cảm giác như {value} °C. Cái rét gắt vào đây từ hướng đông bắc, và thảo nguyên phía đông chẳng có gì để chặn nó lại — trong khi bờ Biển Đen, trên nhiệt kế chỉ dịu hơn vài độ, lại có thể nằm thấp hơn trong danh sách này vì gió ở đó làm ít việc hơn. {count} thành phố, cập nhật mỗi giờ.",
     "leadEmpty": "Cùng một đêm đông, Kharkiv và Odesa là hai đêm khác nhau: cái lạnh đến từ đông bắc băng qua thảo nguyên trống, và bao nhiêu trong đó chạm tới da là do gió quyết định, không phải con số. Ngay khi số liệu về, bảng xếp hạng sẽ sắp Kyiv, Kharkiv, Odesa, Lviv và nhiều nơi khác theo nhiệt độ cảm nhận."
   }
 }

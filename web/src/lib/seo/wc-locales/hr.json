@@ -205,7 +205,7 @@
     "metaTitle": "Zahladnjenje u Danskoj — najhladnija mjesta uživo",
     "metaDesc": "Ljestvica hladnoće uživo za Dansku: gdje je zrak najhladniji dok istočno strujanje ide preko Baltika, od unutrašnjosti Jutlanda do otoka, osvježava se svaki sat.",
     "leadCity": "{city} je trenutačno najhladnije mjesto u Danskoj, {value} °C. Danska hladnoća dolazi s istoka, a more odlučuje tko će je osjetiti: unutrašnjost Jutlanda brzo preda svoju toplinu, dok otoci toplinu vode drže još neko vrijeme. {count} mjesta, poredanih po temperaturi i osvježavanih svaki sat.",
-    "leadEmpty": "Nijedna točka Danske nije udaljena više od pedesetak kilometara od slane vode, pa je zahladnjenje ovdje prije svega pitanje koliko more izdrži. Ljestvica će smjestiti Karup, Billund, Aalborg, Kopenhagen i ostale čim stignu izmjerene vrijednosti."
+    "leadEmpty": "Nijedna točka Danske nije udaljena više od 52 km od slane vode, pa je zahladnjenje ovdje prije svega pitanje koliko more izdrži. Ljestvica će smjestiti Karup, Billund, Aalborg, Kopenhagen i ostale čim stignu izmjerene vrijednosti."
   },
   "cold-snap-estonia": {
     "title": "Val hladnoće u Estoniji — ljestvica gradova uživo",
@@ -336,15 +336,15 @@
     "leadEmpty": "Gdje je u SAD-u trenutačno najhladnije — na gornjem Srednjem zapadu ili u Stjenjaku? Čim stignu očitanja, ova ljestvica uživo slaže Minneapolis, Fargo, Bismarck, International Falls i druge gradove prema temperaturi."
   },
   "dry-spell-australia": {
-    "title": "Sušno razdoblje u Australiji — ljestvica uživo",
+    "title": "Suša u Australiji — ljestvica uživo",
     "label": "Australija",
-    "metaTitle": "Sušno razdoblje u Australiji — najdulje bez kiše uživo",
+    "metaTitle": "Suša u Australiji — najdulje bez kiše uživo",
     "metaDesc": "Ljestvica sušnog razdoblja uživo za Australiju: gdje je najdulje prošlo bez kiše, po unutrašnjosti i jugu, osvježeno svakog sata.",
     "leadCity": "Najdulje sušno razdoblje u Australiji trenutačno je kod {city}, {value} dana od zadnje kiše. Po isušenoj unutrašnjosti i jugu, ova ljestvica uživo donosi {count} mjesta koja su najdulje ostala bez kiše i osvježava se svakog sata.",
     "leadEmpty": "Gdje je Australija najdulje bez kiše — u unutrašnjosti ili na jugu? Čim stignu očitanja, ova ljestvica uživo poreda Alice Springs, Adelaide, Perth, Milduru i druge prema broju dana bez kiše."
   },
   "dry-spell-brazil": {
-    "title": "Suša u Brazilu — Ljestvica Uživo",
+    "title": "Suša u Brazilu — ljestvica uživo",
     "label": "Brazil",
     "metaTitle": "Suša u Brazilu — najdulji niz bez kiše uživo",
     "metaDesc": "Ljestvica suše uživo za Brazil: gdje najdulje nije pala kiša, od polusuhog sertãa na sjeveroistoku do južnih ravnica, osvježava se svakog sata.",
@@ -376,7 +376,7 @@
     "leadEmpty": "Urmijsko jezero bilo je nekoć najveće na Bliskom istoku i u dva desetljeća izgubilo je većinu svoje površine. Čim stignu mjerenja, ova ljestvica pokazuje tekući niz grad po grad, brojeći dane od posljednjeg milimetra."
   },
   "dry-spell-mexico": {
-    "title": "Suša u Meksiku — Ljestvica Uživo",
+    "title": "Suša u Meksiku — ljestvica uživo",
     "label": "Meksiko",
     "metaTitle": "Suša u Meksiku — najdulji niz bez kiše uživo",
     "metaDesc": "Ljestvica suše uživo za Meksiko: gdje najdulje nije pala kiša, od pustinje Chihuahua do središnje visoravni, osvježava se svakog sata.",
@@ -408,17 +408,17 @@
     "leadEmpty": "Cape Town je cijelo ljeto 2018. odbrojavao do Dana nula, datuma kad su gradske slavine trebale biti zatvorene, a stanovnici upućeni na mjesta podjele vode; nedostajala su mu oko tri mjeseca. Čim stignu mjerenja, ljestvica prati trenutačno razdoblje grad po grad i broji dane od posljednjeg milimetra."
   },
   "dry-spell-spain": {
-    "title": "Sušno razdoblje u Španjolskoj — ljestvica uživo",
+    "title": "Suša u Španjolskoj — ljestvica uživo",
     "label": "Španjolska",
-    "metaTitle": "Sušno razdoblje u Španjolskoj — najdulje bez kiše uživo",
+    "metaTitle": "Suša u Španjolskoj — najdulje bez kiše uživo",
     "metaDesc": "Ljestvica sušnog razdoblja uživo za Španjolsku: gdje je najdulje prošlo bez kiše, od jugoistoka do unutrašnjosti, osvježeno svakog sata.",
     "leadCity": "Najdulje sušno razdoblje u Španjolskoj trenutačno je kod {city}, {value} dana od zadnje kiše. Od sušnog jugoistoka do unutrašnjosti, ova ljestvica uživo donosi {count} gradova koji su najdulje ostali bez kiše i osvježava se svakog sata.",
     "leadEmpty": "Gdje je Španjolska najdulje bez kiše — na jugoistoku ili u unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo poreda Almeríju, Murciju, Alicante, Madrid i druge prema broju dana bez kiše."
   },
   "dry-spell-usa": {
-    "title": "Sušno razdoblje u SAD-u — ljestvica uživo",
+    "title": "Suša u SAD-u — ljestvica uživo",
     "label": "Sjedinjene Američke Države",
-    "metaTitle": "Sušno razdoblje u SAD-u — najdulje bez kiše uživo",
+    "metaTitle": "Suša u SAD-u — najdulje bez kiše uživo",
     "metaDesc": "Ljestvica sušnog razdoblja uživo za Sjedinjene Američke Države: gdje je najdulje prošlo bez kiše, od jugozapada prema unutrašnjosti, osvježeno svakog sata.",
     "leadCity": "Najdulje sušno razdoblje u SAD-u trenutačno je kod {city}, {value} dana od zadnje kiše. Od sušnog jugozapada do južnih ravnica, ova ljestvica uživo donosi {count} gradova koji su najdulje ostali bez kiše i osvježava se svakog sata.",
     "leadEmpty": "Gdje je SAD najdulje bez kiše — na jugozapadu ili u Kaliforniji? Čim stignu očitanja, ova ljestvica uživo poreda Phoenix, Las Vegas, Los Angeles, El Paso i druge prema broju dana bez kiše."
@@ -504,7 +504,7 @@
     "leadEmpty": "Gdje je UAE na osjet najtopliji — na obali ili u unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo poreda Dubai, Abu Dhabi, Sharjah, Al Ain i druge prema prividnoj temperaturi."
   },
   "fire-brazil": {
-    "title": "Opasnost od Požara u Brazilu — Ljestvica Uživo",
+    "title": "Opasnost od požara u Brazilu — ljestvica uživo",
     "label": "Brazil",
     "metaTitle": "Opasnost od požara u Brazilu — gdje je rizik najveći uživo",
     "metaDesc": "Ljestvica opasnosti od požara uživo za Brazil: gdje se vrućina, suša i vjetar upravo sada slažu u najveći rizik, od Cerrada do južne Amazonije, osvježava se svakog sata.",
@@ -608,7 +608,7 @@
     "leadEmpty": "Hoće li magla jutros stići do obalnih gradova ili će se zadržati u unutrašnjosti oko Al Aina? Čim stignu očitanja vidljivosti, ova ljestvica slaže Abu Dhabi, Dubai, Sharjah, Al Ain i Ras al-Khaimah, od najmutnijeg naviše."
   },
   "fog-uk": {
-    "title": "Magla u Ujedinjenom Kraljevstvu — vidljivost uživo",
+    "title": "Magla u Ujedinjenom Kraljevstvu — ljestvica vidljivosti uživo",
     "label": "Ujedinjeno Kraljevstvo",
     "metaTitle": "Magla u Ujedinjenom Kraljevstvu — najmanja vidljivost",
     "metaDesc": "Ljestvica vidljivosti uživo za Ujedinjeno Kraljevstvo: koji su gradovi u magli, od radijacijske magle u dolinama do haara sa Sjevernog mora, nova svakog sata.",
@@ -688,7 +688,7 @@
     "leadEmpty": "Je li harmatanska izmaglica danas doprla sve do obale? Čim model prašine javi vrijednosti, ova ljestvica uživo slaže Tamale, Kumasi, Accru i Cape Coast prema koncentraciji pustinjske prašine."
   },
   "harmattan-dust-nigeria": {
-    "title": "Harmatan u Nigeriji — praćenje prašine uživo",
+    "title": "Harmatan u Nigeriji — praćenje uživo",
     "label": "Nigerija",
     "metaTitle": "Harmatan u Nigeriji — gdje je izmaglica najgušća",
     "metaDesc": "Ljestvica pustinjske prašine za sjever Nigerije u sezoni harmatana: gdje je saharska izmaglica od prosinca do veljače najgušća, uz osvježavanje svakog sata.",
@@ -1144,7 +1144,7 @@
     "leadEmpty": "Koji nigerijski grad ovoga sata drži najvišu temperaturu — krajnji sjeverozapad ili nizine oko ušća Benuea u Niger? Čim stignu prva očitanja, ova ljestvica slaže Sokoto, Birnin Kebbi, Yolu i Lokoju prema temperaturi zraka."
   },
   "heatwave-north-macedonia": {
-    "title": "Toplinski val u Sjevernoj Makedoniji — vrućina uživo",
+    "title": "Toplinski val u Sjevernoj Makedoniji — ljestvica vrućine uživo",
     "label": "Sjeverna Makedonija",
     "metaTitle": "Vrućina u Sjevernoj Makedoniji — najtopliji gradovi",
     "metaDesc": "Gdje vrućina u Sjevernoj Makedoniji vrhuni — u vardarskom koridoru kod grčke granice ili u Strumičkoj kotlini — kao popis temperatura uživo, osvježen svakog sata.",
@@ -1600,7 +1600,7 @@
     "leadEmpty": "Koja strana zemlje trenutačno prima kišu — istočna obala natopljena tengkujuhom ili daleka obala Južnokineskog mora? Čim stignu očitanja, ova će ljestvica složiti Kuantan, Kota Bharu, Kuching, Sandakan i druge prema količini oborina."
   },
   "heavy-rain-mexico": {
-    "title": "Obilna Kiša u Meksiku — Ljestvica Uživo",
+    "title": "Obilna kiša u Meksiku — ljestvica uživo",
     "label": "Meksiko",
     "metaTitle": "Obilna kiša u Meksiku — najkišovitiji gradovi uživo",
     "metaDesc": "Ljestvica kiše uživo za Meksiko: gdje sljedeća dva sata donose najviše vode, od obale Meksičkog zaljeva do pacifičkih obronaka pod ljetnim monsunom, osvježava se svakog sata.",
@@ -2096,7 +2096,7 @@
     "leadEmpty": "Gdje u SAD-u trenutačno pada najviše snijega — u Stjenjaku ili u snježnom pojasu Velikih jezera? Čim stignu očitanja, ova ljestvica uživo poreda Denver, Buffalo, Syracuse, Salt Lake City i druge prema svježem snijegu."
   },
   "storm-argentina": {
-    "title": "Olujni vjetar u Argentini — ljestvica uživo",
+    "title": "Olujni vjetar u Argentini — ljestvica vjetra uživo",
     "label": "Argentina",
     "metaTitle": "Olujni vjetar u Argentini — najvjetrovitiji gradovi uživo",
     "metaDesc": "Ljestvica vjetra uživo za Argentinu: koji gradovi primaju najjači vjetar, od patagonske stepe do olujnog pojasa Pampe, osvježava se svakog sata.",
@@ -2120,7 +2120,7 @@
     "leadEmpty": "Ova ljestvica čeka prva mjerenja vjetra. Čim ona stignu, Oostende, Brugge, Gent i Bruxelles zauzet će mjesta prema brzini vjetra, a izložena obala Sjevernoga mora obično je ispred zaklonjene unutrašnjosti."
   },
   "storm-brazil": {
-    "title": "Olujni Vjetar u Brazilu — Ljestvica Uživo",
+    "title": "Olujni vjetar u Brazilu — ljestvica vjetra uživo",
     "label": "Brazil",
     "metaTitle": "Olujni vjetar u Brazilu — najvjetrovitiji gradovi uživo",
     "metaDesc": "Ljestvica vjetra uživo za Brazil: koji gradovi primaju najjači vjetar dok se uz obalu rađaju južne ciklone, od Rio Grande do Sula do obale São Paula, osvježava se svakog sata.",
@@ -2152,7 +2152,7 @@
     "leadEmpty": "Brzine vjetra još nisu stigle. Kada stignu, Prag, Plzen, Ústí nad Labem, Liberec i Hradec Králové bit će poredani od najjačega vjetra prema dolje, a gradovi uz planinske grebene obično su visoko na popisu."
   },
   "storm-denmark": {
-    "title": "Oluja u Danskoj — ljestvica vjetra uživo",
+    "title": "Oluje u Danskoj — ljestvica vjetra uživo",
     "label": "Danska",
     "metaTitle": "Oluja u Danskoj — najvjetrovitija mjesta uživo",
     "metaDesc": "Ljestvica vjetra uživo za Dansku: gdje puše najjače dok ciklone prelaze preko Sjevernog mora, od jutlandskih dina do Sunda, osvježava se svaki sat.",
@@ -2232,7 +2232,7 @@
     "leadEmpty": "Koliko je olujno u Japanu upravo sada — na Okinawi i Kyushuu ili na pacifičkoj obali? Čim stignu očitanja, ova ljestvica uživo poreda Nahu, Kagoshimu, Tokio, Osaku i druge prema brzini vjetra."
   },
   "storm-mexico": {
-    "title": "Uragani i Oluje u Meksiku — Ljestvica Vjetra Uživo",
+    "title": "Uragani i oluje u Meksiku — ljestvica vjetra uživo",
     "label": "Meksiko",
     "metaTitle": "Uragani i oluje u Meksiku — najvjetrovitiji gradovi uživo",
     "metaDesc": "Ljestvica vjetra uživo za Meksiko: koji gradovi primaju najjači vjetar, od pacifičke uraganske obale do Yucatána i zaljeva, osvježava se svakog sata.",
@@ -2288,7 +2288,7 @@
     "leadEmpty": "Koliko je olujno u Španjolskoj upravo sada — u Galiciji ili na Gibraltarskom tjesnacu? Čim stignu očitanja, ova ljestvica uživo poreda A Coruñu, Bilbao, Tarifu, Barcelonu i druge prema brzini vjetra."
   },
   "storm-sweden": {
-    "title": "Oluja u Švedskoj — ljestvica vjetra uživo",
+    "title": "Oluje u Švedskoj — ljestvica vjetra uživo",
     "label": "Švedska",
     "metaTitle": "Oluja u Švedskoj — najvjetrovitija mjesta uživo",
     "metaDesc": "Ljestvica vjetra uživo za Švedsku: gdje puše najjače kad nadiru atlantske ciklone, od obale Skånea do Botničkog zaljeva, osvježava se svaki sat.",
@@ -2397,7 +2397,7 @@
     "metaTitle": "Tropske noći u Japanu — gdje noći ostaju najtoplije uživo",
     "metaDesc": "Ljestvica tropskih noći za Japan uživo: gdje se noćni minimum trenutačno drži najviše, od Tokijskog zaljeva do južnih otoka, osvježava se svakog sata.",
     "leadCity": "Najtoplija noć u Japanu trenutačno je u gradu {city}, gdje minimum pada tek na {value} °C. Japanska meteorološka služba ima vlastitu riječ za noć koja nikad ne padne ispod 25 °C — nettaiya — i svako ih ljeto broji kao zdravstveni pokazatelj. Ovo je {count} mjesta koja zadržavaju najviše topline, osvježeno svakog sata.",
-    "leadEmpty": "Gdje su noći u Japanu trenutačno najtoplije — u nizini Kantō ili na južnim otocima? Čim stignu mjerenja, ova ljestvica uživo poredat će Tokio, Osaku, Nagoyu, Fukuoku i druge po noćnom minimumu."
+    "leadEmpty": "Gdje su noći u Japanu trenutačno najtoplije — u nizini Kanto ili na južnim otocima? Čim stignu mjerenja, ova ljestvica uživo poredat će Tokio, Osaku, Nagoyu, Fukuoku i druge po noćnom minimumu."
   },
   "tropical-nights-portugal": {
     "title": "Tropske noći u Portugalu — ljestvica uživo",
@@ -2412,8 +2412,8 @@
     "label": "Saudijska Arabija",
     "metaTitle": "Tropske noći u Saudijskoj Arabiji — gdje noći ostaju najtoplije uživo",
     "metaDesc": "Ljestvica tropskih noći za Saudijsku Arabiju uživo: gdje se noćni minimum trenutačno drži najviše, od obale Crvenog mora do visoravni Nedžd, osvježava se svakog sata.",
-    "leadCity": "Najtoplija noć u Saudijskoj Arabiji trenutačno je u gradu {city}, gdje minimum pada tek na {value} °C. Rijad doseže višu poslijepodnevnu temperaturu, ali topliju noć zadržava Džeda: suh pustinjski zrak nakon mraka predaje toplinu vedrom nebu, a vlažan zrak s Crvenog mora to ne može. Ovo je {count} najtoplijih mjesta, osvježeno svakog sata.",
-    "leadEmpty": "Gdje su noći u Saudijskoj Arabiji trenutačno najtoplije — na obali Crvenog mora ili na visoravni Nedžd? Čim stignu mjerenja, ova ljestvica uživo poredat će Rijad, Džedu, Meku, Damam i druge po noćnom minimumu."
+    "leadCity": "Najtoplija noć u Saudijskoj Arabiji trenutačno je u gradu {city}, gdje minimum pada tek na {value} °C. Rijad doseže višu poslijepodnevnu temperaturu, ali topliju noć zadržava Džida: suh pustinjski zrak nakon mraka predaje toplinu vedrom nebu, a vlažan zrak s Crvenog mora to ne može. Ovo je {count} najtoplijih mjesta, osvježeno svakog sata.",
+    "leadEmpty": "Gdje su noći u Saudijskoj Arabiji trenutačno najtoplije — na obali Crvenog mora ili na visoravni Nedžd? Čim stignu mjerenja, ova ljestvica uživo poredat će Rijad, Džidu, Meku, Damam i druge po noćnom minimumu."
   },
   "tropical-nights-south-korea": {
     "title": "Tropske noći u Južnoj Koreji — ljestvica uživo",
@@ -2572,7 +2572,7 @@
     "label": "Ukrajina",
     "metaTitle": "Osjet hladnoće u Ukrajini — gdje je uživo najhladnije",
     "metaDesc": "Ljestvica osjeta hladnoće za Ukrajinu uživo: gdje zrak trenutačno najjače grize otkrivenu kožu, od istočne stepe do obale Crnog mora, osvježava se svakog sata.",
-    "leadCity": "Najoštriji zrak u Ukrajini trenutačno je u gradu {city} — osjeća se kao {value} °C. Oštra hladnoća ovamo dolazi sa sjeveroistoka, a istočna stepa nema čime da je slomi — dok obala Crnog mora, na termometru blaža tek za koji stupanj, može stajati visoko na ovom popisu jer vjetar ondje radi manje. {count} gradova, osvježeno svakog sata.",
+    "leadCity": "Najoštriji zrak u Ukrajini trenutačno je u gradu {city} — osjeća se kao {value} °C. Oštra hladnoća ovamo dolazi sa sjeveroistoka, a istočna stepa nema čime da je slomi — dok obala Crnog mora, na termometru blaža tek za koji stupanj, može stajati niže na ovom popisu jer vjetar ondje radi manje. {count} gradova, osvježeno svakog sata.",
     "leadEmpty": "Ista zimska noć u Harkivu je druga noć nego u Odesi: hladnoća dolazi sa sjeveroistoka preko otvorene stepe, a koliko je od nje dopre do kože, odlučuje vjetar, a ne očitanje. Čim stignu mjerenja, ljestvica će poredati Kijev, Harkiv, Odesu, Lavov i druge po osjetu."
   }
 }

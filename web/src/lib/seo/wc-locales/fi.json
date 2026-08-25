@@ -1,8 +1,8 @@
 {
   "air-quality-bangladesh": {
-    "title": "Ilmanlaatu Bangladeshissa – reaaliaikainen AQI-lista",
+    "title": "Ilmanlaatu Bangladeshissa — reaaliaikainen AQI-lista",
     "label": "Bangladesh",
-    "metaTitle": "Ilmanlaatu Bangladeshissa – yhdysvaltain AQI nyt",
+    "metaTitle": "Ilmanlaatu Bangladeshissa — yhdysvaltain AQI nyt",
     "metaDesc": "Bangladeshin reaaliaikainen, yhdysvaltain AQI:hin perustuva lista kaikille, jotka miettivät maskin käyttöä tai ikkunoiden pitämistä kiinni kuivan kauden savusumussa, päivittyen tasatunnein.",
     "leadCity": "Bangladeshin huonointa ilmaa hengitetään juuri nyt kaupungissa {city}, jonka yhdysvaltain AQI on {value}. Dhakan ympärillä savuavat tiiliuunit ja kuivan kauden tyynet, viileät yöt, jotka pitävät savun maanpinnan tuntumassa, tuottavat talven huiput; {count} kaupungin lista kootaan uudelleen kerran tunnissa.",
     "leadEmpty": "Kuivan kauden inversiot voivat pitää savun Burigangan yllä päiväkausia, ennen kuin tuuli puhdistaa sen. Kun lukemat saapuvat, tämä listaus järjestää Dhakan, Narayanganjin, Gazipurin, Rangpurin ja muut yhdysvaltain AQI:n mukaan."
@@ -16,12 +16,12 @@
     "leadEmpty": "Sarajevon inversio on maan tunnetuin ilman ansa, mutta Zenicassa, Kakanjissa, Lukavacissa ja Tuzlassa mitataan usein huonompia arvoja. Heti kun anturit raportoivat, tämä sivu järjestää ne yhdysvaltain AQI:n mukaan, likaisin ilma kärjessä."
   },
   "air-quality-china": {
-    "title": "Ilmanlaatu Kiinassa – reaaliaikainen AQI-lista",
+    "title": "Ilmanlaatu Kiinassa — reaaliaikainen AQI-lista",
     "label": "Kiina",
-    "metaTitle": "Ilmanlaatu Kiinassa – saastuneimmat kaupungit reaaliajassa",
+    "metaTitle": "Ilmanlaatu Kiinassa — saastuneimmat kaupungit reaaliajassa",
     "metaDesc": "Kiinan reaaliaikainen ilmanlaatulista: kaupungit, joissa on nyt huonoin ilma yhdysvaltain AQI:n mukaan, Pohjois-Kiinan tasangolta ulospäin, tunneittain päivittyvänä.",
-    "leadCity": "Juuri nyt Kiinan saastunein kaupunki on {city}, jonka yhdysvaltain AQI on {value}. Pohjois-Kiinan tasangolta teolliseen sydänmaahan – tämä reaaliaikainen lista kokoaa maan {count} saastuneinta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Kiinassa on nyt huonoin ilma – Pohjois-Kiinan tasangolla vai teollisessa idässä? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Pekingin, Shanghain, Chengdun, Shijiazhuangin ja muut yhdysvaltain AQI:n mukaan."
+    "leadCity": "Juuri nyt Kiinan saastunein kaupunki on {city}, jonka yhdysvaltain AQI on {value}. Pohjois-Kiinan tasangolta teolliseen sydänmaahan — tämä reaaliaikainen lista kokoaa maan {count} saastuneinta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Kiinassa on nyt huonoin ilma — Pohjois-Kiinan tasangolla vai teollisessa idässä? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Pekingin, Shanghain, Chengdun, Shijiazhuangin ja muut yhdysvaltain AQI:n mukaan."
   },
   "air-quality-czechia": {
     "title": "Ilmanlaatu Tšekissä — reaaliaikainen AQI-lista",
@@ -32,7 +32,7 @@
     "leadEmpty": "Ennen ensimmäisiä indeksiarvoja tällä sivulla ei ole mitään järjestettävää. Kun mittausasemat raportoivat, Ostrava, Karviná, Havířov, Frýdek-Místek ja Třinec asettuvat järjestykseen, huonoin ilma ensin."
   },
   "air-quality-egypt": {
-    "title": "Ilmanlaatu Egyptissä — reaaliaikainen AQI-listaus",
+    "title": "Ilmanlaatu Egyptissä — reaaliaikainen AQI-lista",
     "label": "Egypti",
     "metaTitle": "Ilmanlaatu Egyptissä — saastuneimmat kaupungit juuri nyt",
     "metaDesc": "Egyptin reaaliaikainen ilmanlaatulistaus: kaupungit, joissa ilma on huonointa juuri nyt yhdysvaltain AQI:n mukaan, Suur-Kairon savusumusta Niilin suistoon, päivittyy tunneittain.",
@@ -40,39 +40,39 @@
     "leadEmpty": "Missä Egyptin ilma on huonointa juuri nyt — Suur-Kairossa vai suistossa? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Kairon, Gizan, Aleksandrian, Shubra El Kheiman ja muut yhdysvaltain AQI:n mukaan."
   },
   "air-quality-india": {
-    "title": "Ilmanlaatu Intiassa – reaaliaikainen AQI-lista",
+    "title": "Ilmanlaatu Intiassa — reaaliaikainen AQI-lista",
     "label": "Intia",
-    "metaTitle": "Ilmanlaatu Intiassa – saastuneimmat kaupungit reaaliajassa",
+    "metaTitle": "Ilmanlaatu Intiassa — saastuneimmat kaupungit reaaliajassa",
     "metaDesc": "Intian reaaliaikainen ilmanlaatulista: kaupungit, joissa on nyt huonoin ilma yhdysvaltain AQI:n mukaan, Indus–Gangesin tasangolta ulospäin, tunneittain päivittyvänä.",
-    "leadCity": "Juuri nyt Intian saastunein kaupunki on {city}, jonka yhdysvaltain AQI on {value}. Indus–Gangesin tasangolla ja suurissa metropoleissa – tämä reaaliaikainen lista kokoaa maan {count} saastuneinta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Intiassa on nyt huonoin ilma – Delhissä ja pohjoisilla tasangoilla vai muualla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Delhin, Mumbain, Kolkatan, Kanpurin ja muut yhdysvaltain AQI:n mukaan."
+    "leadCity": "Juuri nyt Intian saastunein kaupunki on {city}, jonka yhdysvaltain AQI on {value}. Indus–Gangesin tasangolla ja suurissa metropoleissa — tämä reaaliaikainen lista kokoaa maan {count} saastuneinta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Intiassa on nyt huonoin ilma — Delhissä ja pohjoisilla tasangoilla vai muualla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Delhin, Mumbain, Kolkatan, Kanpurin ja muut yhdysvaltain AQI:n mukaan."
   },
   "air-quality-indonesia": {
-    "title": "Ilmanlaatu Indonesiassa – reaaliaikainen AQI-lista",
+    "title": "Ilmanlaatu Indonesiassa — reaaliaikainen AQI-lista",
     "label": "Indonesia",
-    "metaTitle": "Ilmanlaatu Indonesiassa – saastuneimmat kaupungit reaaliajassa",
+    "metaTitle": "Ilmanlaatu Indonesiassa — saastuneimmat kaupungit reaaliajassa",
     "metaDesc": "Indonesian reaaliaikainen ilmanlaatulista: kaupungit, joissa on nyt huonoin ilma yhdysvaltain AQI:n mukaan, Jakartasta palokauden savusumuun, tunneittain päivittyvänä.",
-    "leadCity": "Juuri nyt Indonesian saastunein kaupunki on {city}, jonka yhdysvaltain AQI on {value}. Jakartan liikennesumusta Sumatran ja Kalimantanin turvepalojen savuun – tämä reaaliaikainen lista kokoaa maan {count} saastuneinta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Indonesiassa on nyt huonoin ilma – Jakartassa vai palokauden savussa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Jakartan, Bandungin, Palembangin, Pekanbarun ja muut yhdysvaltain AQI:n mukaan."
+    "leadCity": "Juuri nyt Indonesian saastunein kaupunki on {city}, jonka yhdysvaltain AQI on {value}. Jakartan liikennesumusta Sumatran ja Kalimantanin turvepalojen savuun — tämä reaaliaikainen lista kokoaa maan {count} saastuneinta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Indonesiassa on nyt huonoin ilma — Jakartassa vai palokauden savussa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Jakartan, Bandungin, Palembangin, Pekanbarun ja muut yhdysvaltain AQI:n mukaan."
   },
   "air-quality-iran": {
-    "title": "Ilmanlaatu Iranissa – reaaliaikainen AQI-lista",
+    "title": "Ilmanlaatu Iranissa — reaaliaikainen AQI-lista",
     "label": "Iran",
-    "metaTitle": "Ilmanlaatu Iranissa – saastuneimmat kaupungit reaaliajassa",
+    "metaTitle": "Ilmanlaatu Iranissa — saastuneimmat kaupungit reaaliajassa",
     "metaDesc": "Iranin reaaliaikainen ilmanlaatulista: kaupungit, joissa on nyt huonoin ilma yhdysvaltain AQI:n mukaan, Teheranin altaasta ulospäin, tunneittain päivittyvänä.",
-    "leadCity": "Juuri nyt Iranin saastunein kaupunki on {city}, jonka yhdysvaltain AQI on {value}. Teheranin altaasta teollisuuskaupunkeihin – tämä reaaliaikainen lista kokoaa maan {count} saastuneinta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Iranissa on nyt huonoin ilma – Teheranin altaassa vai muualla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Teheranin, Ahvazin, Isfahanin, Karajin ja muut yhdysvaltain AQI:n mukaan."
+    "leadCity": "Juuri nyt Iranin saastunein kaupunki on {city}, jonka yhdysvaltain AQI on {value}. Teheranin altaasta teollisuuskaupunkeihin — tämä reaaliaikainen lista kokoaa maan {count} saastuneinta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Iranissa on nyt huonoin ilma — Teheranin altaassa vai muualla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Teheranin, Ahvazin, Isfahanin, Karajin ja muut yhdysvaltain AQI:n mukaan."
   },
   "air-quality-malaysia": {
-    "title": "Ilmanlaatu Malesiassa – reaaliaikainen AQI-lista",
+    "title": "Ilmanlaatu Malesiassa — reaaliaikainen AQI-lista",
     "label": "Malesia",
-    "metaTitle": "Ilmanlaatu Malesiassa – huonoin ilma tunneittain",
+    "metaTitle": "Ilmanlaatu Malesiassa — huonoin ilma tunneittain",
     "metaDesc": "Reaaliaikainen, yhdysvaltain AQI:hin perustuva lista Malesian kaupungeista astmaatikoille, vanhemmille ja kaikille, jotka punnitsevat ulkoilua savusumukauden alettua, päivittyen tunneittain.",
     "leadCity": "Malesian ilmanlaatulistaa johtaa {city}, jonka yhdysvaltain AQI on {value}. Turve- ja metsäpaloista nouseva savu, jonka lounaismonsuuni kuljettaa mukanaan, voi viipyä Klangin laakson yllä päiväkausia, ja tämä reaaliaikainen taulukko luettelee {count} huonoimman ilman kaupunkia järjestyksen päivittyessä tasatunnein.",
-    "leadEmpty": "Missä Malesian ilma on tänään huonointa – teollisella länsirannikolla vai Pohjois-Borneon kaupungeissa? Kun ensimmäiset mittaukset saapuvat, tämä reaaliaikainen taulukko järjestää Kuala Lumpurin, Petaling Jayan, Melakan, Mirin ja muut yhdysvaltain AQI:n mukaan."
+    "leadEmpty": "Missä Malesian ilma on tänään huonointa — teollisella länsirannikolla vai Pohjois-Borneon kaupungeissa? Kun ensimmäiset mittaukset saapuvat, tämä reaaliaikainen taulukko järjestää Kuala Lumpurin, Petaling Jayan, Melakan, Mirin ja muut yhdysvaltain AQI:n mukaan."
   },
   "air-quality-mexico": {
-    "title": "Ilmanlaatu Meksikossa — reaaliaikainen AQI-listaus",
+    "title": "Ilmanlaatu Meksikossa — reaaliaikainen AQI-lista",
     "label": "Meksiko",
     "metaTitle": "Ilmanlaatu Meksikossa — saastuneimmat kaupungit juuri nyt",
     "metaDesc": "Meksikon reaaliaikainen ilmanlaatulistaus: kaupungit, joissa ilma on huonointa juuri nyt yhdysvaltain AQI:n mukaan, Meksikonlaaksosta teolliseen Bajíoon, päivittyy tunneittain.",
@@ -80,17 +80,17 @@
     "leadEmpty": "Missä Meksikon ilma on huonointa juuri nyt — Meksikonlaaksossa vai Bajíossa? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Mexico Cityn, Tolucan, Guadalajaran, Monterreyn ja muut yhdysvaltain AQI:n mukaan."
   },
   "air-quality-mongolia": {
-    "title": "Ilmansaasteet Mongoliassa – reaaliaikainen AQI-lista",
+    "title": "Ilmansaasteet Mongoliassa — reaaliaikainen AQI-lista",
     "label": "Mongolia",
-    "metaTitle": "Ilmansaasteet Mongoliassa – huonoin ilma juuri nyt",
+    "metaTitle": "Ilmansaasteet Mongoliassa — huonoin ilma juuri nyt",
     "metaDesc": "Mongolian reaaliaikainen ilmanlaatulista yhdysvaltain AQI:n mukaan: Ulan Batorin jurttakaupunginosien kivihiilisavu nostaa pienhiukkasten talvihuiput, uusi järjestys joka tunti.",
     "leadCity": "Savu on työntänyt kaupungin {city} Mongolian ilmanlaatulistan kärkeen, ja sen yhdysvaltain AQI on {value}. Pitkän talven ajan lämmitykseen poltettu kivihiili täyttää jurttakaupunginosista Tuul-joen laakson, eikä tyyni ilma Bogd Han Uulin juurella päästä sitä minnekään; {count} saastuneinta kaupunkia järjestetään uudelleen tunneittain.",
     "leadEmpty": "Miten Ulan Batorin yllä leijuva savu vertautuu Gobin kaupunkien ilmaan? Kun ensimmäiset lukemat saapuvat, tämä reaaliaikainen listaus järjestää Ulan Batorin, Zuunmodin, Bajanhongorin, Hovdin ja Sainšandin yhdysvaltain AQI:n mukaan."
   },
   "air-quality-nepal": {
-    "title": "Ilmanlaatu Nepalissa – reaaliaikainen AQI-lista",
+    "title": "Ilmanlaatu Nepalissa — reaaliaikainen AQI-lista",
     "label": "Nepal",
-    "metaTitle": "Ilmanlaatu Nepalissa – missä ilma on huonointa",
+    "metaTitle": "Ilmanlaatu Nepalissa — missä ilma on huonointa",
     "metaDesc": "Nepalin ilma on huonoimmillaan myöhäissyksystä kevääseen, kun sade ei puhdista Katmandun laaksoa; pahiten kärsivät kaupungit tarkistetaan tunneittain.",
     "leadCity": "Laakson pohjalla savuavat tiiliuunit, Katmandua ympäröivien vuorten sisään patoutuva liikenne ja kuivan kauden palot keskivuoristossa ruokkivat kaikki samaa sumua. Ne ovat nostaneet kaupungin {city} Nepalin saastelistan kärkeen, ja sen yhdysvaltain AQI {value} on maan korkein; tämä reaaliaikainen listaus kokoaa {count} pahiten kärsivää kaupunkia ja päivittyy tunneittain.",
     "leadEmpty": "Onko Nepalin likaisin ilma Katmandun kattilassa vai alhaalla rajatasangoilla? Katmandu, Lalitpur, Bharatpur, Birgunj ja Biratnagar asettuvat taulukkoon yhdysvaltain AQI:n mukaan heti, kun niiden anturit raportoivat."
@@ -104,12 +104,12 @@
     "leadEmpty": "Marraskuun ja helmikuun välillä Tetovo, Skopje, Bitola, Kičevo ja Kumanovo vaihtavat paikkoja maan savusumulistan kärjessä. Kun ensimmäiset lukemat saapuvat, tämä sivu järjestää ne yhdysvaltain AQI:n mukaan."
   },
   "air-quality-pakistan": {
-    "title": "Ilmanlaatu Pakistanissa – reaaliaikainen AQI-lista",
+    "title": "Ilmanlaatu Pakistanissa — reaaliaikainen AQI-lista",
     "label": "Pakistan",
-    "metaTitle": "Ilmanlaatu Pakistanissa – saastuneimmat kaupungit reaaliajassa",
+    "metaTitle": "Ilmanlaatu Pakistanissa — saastuneimmat kaupungit reaaliajassa",
     "metaDesc": "Pakistanin reaaliaikainen ilmanlaatulista: kaupungit, joissa on nyt huonoin ilma yhdysvaltain AQI:n mukaan, Punjabin savusumuvyöhykkeeltä ulospäin, tunneittain päivittyvänä.",
-    "leadCity": "Juuri nyt Pakistanin saastunein kaupunki on {city}, jonka yhdysvaltain AQI on {value}. Punjabin savusumuvyöhykkeellä ja suurkaupungeissa – tämä reaaliaikainen lista kokoaa maan {count} saastuneinta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Pakistanissa on nyt huonoin ilma – Lahoressa ja Punjabissa vai muualla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Lahoren, Karachin, Faisalabadin, Peshawarin ja muut yhdysvaltain AQI:n mukaan."
+    "leadCity": "Juuri nyt Pakistanin saastunein kaupunki on {city}, jonka yhdysvaltain AQI on {value}. Punjabin savusumuvyöhykkeellä ja suurkaupungeissa — tämä reaaliaikainen lista kokoaa maan {count} saastuneinta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Pakistanissa on nyt huonoin ilma — Lahoressa ja Punjabissa vai muualla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Lahoren, Karachin, Faisalabadin, Peshawarin ja muut yhdysvaltain AQI:n mukaan."
   },
   "air-quality-poland": {
     "title": "Ilmanlaatu Puolassa — reaaliaikainen AQI-lista",
@@ -128,23 +128,23 @@
     "leadEmpty": "Belgrad, Valjevo, Užice, Bor ja Pančevo vuorottelevat Serbian saastelistan kärjessä, ennen kaikkea lämmityskauden tyyninä öinä. Kun ensimmäiset mittaukset saapuvat, tämä sivu järjestää ne yhdysvaltain AQI:n mukaan."
   },
   "air-quality-south-korea": {
-    "title": "Ilmanlaatu Etelä-Koreassa – reaaliaikainen AQI-lista",
+    "title": "Ilmanlaatu Etelä-Koreassa — reaaliaikainen AQI-lista",
     "label": "Etelä-Korea",
-    "metaTitle": "Ilmanlaatu Etelä-Koreassa – huonoin ilma juuri nyt",
+    "metaTitle": "Ilmanlaatu Etelä-Koreassa — huonoin ilma juuri nyt",
     "metaDesc": "Kaikille, jotka tarkistavat ilman ennen ulos lähtemistä Etelä-Koreassa: yhdysvaltain AQI:n mukainen lista, jota hallitsevat keltainen aavikkopöly ja rajat ylittävät pienhiukkaset, tuoreena joka tunti.",
     "leadCity": "Yhdysvaltain AQI:n arvolla {value} mikään Etelä-Korean kaupunki ei hengitä huonompaa ilmaa kuin {city}. Gobilta keväisin kulkeutuva keltainen aavikkopöly ja Keltaisenmeren rannikolle ajautuvat pienhiukkaset laskeutuvat tänne ensimmäisenä, ja {count} huonoimman ilman kaupunkia päivittyvät tunneittain.",
     "leadEmpty": "Onko ilma tänään huonompaa pääkaupunkiseudulla vai Keltaisenmeren rannikolla? Heti kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Soulin, Incheonin, Suwonin, Pyeongtaekin ja muut yhdysvaltain AQI:n mukaan."
   },
   "air-quality-thailand": {
-    "title": "Ilmanlaatu Thaimaassa – reaaliaikainen AQI-lista",
+    "title": "Ilmanlaatu Thaimaassa — reaaliaikainen AQI-lista",
     "label": "Thaimaa",
-    "metaTitle": "Ilmanlaatu Thaimaassa – saastuneimmat kaupungit reaaliajassa",
+    "metaTitle": "Ilmanlaatu Thaimaassa — saastuneimmat kaupungit reaaliajassa",
     "metaDesc": "Thaimaan reaaliaikainen ilmanlaatulista: kaupungit, joissa on nyt huonoin ilma yhdysvaltain AQI:n mukaan, Bangkokista pohjoisen kulotuskauteen, tunneittain päivittyvänä.",
-    "leadCity": "Juuri nyt Thaimaan saastunein kaupunki on {city}, jonka yhdysvaltain AQI on {value}. Bangkokin liikenneutusta pohjoisen sadonkorjuun kulotuskauteen – tämä reaaliaikainen lista kokoaa maan {count} saastuneinta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Thaimaassa on nyt huonoin ilma – Bangkokissa vai savuisessa pohjoisessa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Bangkokin, Chiang Main, Nonthaburin, Chiang Rain ja muut yhdysvaltain AQI:n mukaan."
+    "leadCity": "Juuri nyt Thaimaan saastunein kaupunki on {city}, jonka yhdysvaltain AQI on {value}. Bangkokin liikenneutusta pohjoisen sadonkorjuun kulotuskauteen — tämä reaaliaikainen lista kokoaa maan {count} saastuneinta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Thaimaassa on nyt huonoin ilma — Bangkokissa vai savuisessa pohjoisessa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Bangkokin, Chiang Main, Nonthaburin, Chiang Rain ja muut yhdysvaltain AQI:n mukaan."
   },
   "air-quality-turkey": {
-    "title": "Ilmanlaatu Turkissa — reaaliaikainen AQI-listaus",
+    "title": "Ilmanlaatu Turkissa — reaaliaikainen AQI-lista",
     "label": "Turkki",
     "metaTitle": "Ilmanlaatu Turkissa — saastuneimmat kaupungit juuri nyt",
     "metaDesc": "Turkin reaaliaikainen ilmanlaatulistaus: kaupungit, joissa ilma on huonointa juuri nyt yhdysvaltain AQI:n mukaan, Istanbulista hiililämmitettyyn sisämaahan, päivittyy tunneittain.",
@@ -152,15 +152,15 @@
     "leadEmpty": "Missä Turkin ilma on huonointa juuri nyt — Istanbulissa vai sisämaassa? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Istanbulin, Ankaran, Bursan, Konyan ja muut yhdysvaltain AQI:n mukaan."
   },
   "air-quality-usa": {
-    "title": "Ilmanlaatu Yhdysvalloissa – reaaliaikainen AQI-lista",
+    "title": "Ilmanlaatu Yhdysvalloissa — reaaliaikainen AQI-lista",
     "label": "Yhdysvallat",
-    "metaTitle": "Ilmanlaatu Yhdysvalloissa – saastuneimmat kaupungit reaaliajassa",
-    "metaDesc": "Yhdysvaltain reaaliaikainen ilmanlaatulista: kaupungit, joissa on nyt huonoin ilma yhdysvaltain AQI:n mukaan – niin kesäsavusumu kuin maastopalojen savu – tunneittain päivittyvänä.",
+    "metaTitle": "Ilmanlaatu Yhdysvalloissa — saastuneimmat kaupungit reaaliajassa",
+    "metaDesc": "Yhdysvaltain reaaliaikainen ilmanlaatulista: kaupungit, joissa on nyt huonoin ilma yhdysvaltain AQI:n mukaan — niin kesäsavusumu kuin maastopalojen savu — tunneittain päivittyvänä.",
     "leadCity": "Juuri nyt Yhdysvaltain saastunein kaupunki on {city}, jonka yhdysvaltain AQI on {value}. Oli kyse kesän savusumusta tai ajelehtivasta maastopalojen savusta, tämä reaaliaikainen lista kokoaa maan {count} saastuneinta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Yhdysvalloissa on nyt huonoin ilma – Kalifornian savusumu vai sisämaan maastopalojen savu? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Los Angelesin, Fresnon, Phoenixin, New Yorkin ja muut yhdysvaltain AQI:n mukaan."
+    "leadEmpty": "Missä Yhdysvalloissa on nyt huonoin ilma — Kalifornian savusumu vai sisämaan maastopalojen savu? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Los Angelesin, Fresnon, Phoenixin, New Yorkin ja muut yhdysvaltain AQI:n mukaan."
   },
   "cold-snap-argentina": {
-    "title": "Kylmä jakso Argentiinassa — Live-lista",
+    "title": "Kylmä jakso Argentiinassa — reaaliaikainen listaus",
     "label": "Argentiina",
     "metaTitle": "Kylmä jakso Argentiinassa — kylmimmät paikat livenä",
     "metaDesc": "Argentiinan live-kylmälista: kylmimmät paikat juuri nyt, Tulimaalta ja Patagonian aroilta Andien altiplanolle, päivittyy tunneittain.",
@@ -184,15 +184,15 @@
     "leadEmpty": "Bolivian kylmyys sijaitsee korkealla ja saapuu nopeasti pimeän tultua. Heti kun havainnot saapuvat, tämä sivu asettaa Oruron, Cochabamban, Santa Cruz de la Sierran, Trinidadin, Yacuiban ja muut lämpötilajärjestykseen, kylmin ensin."
   },
   "cold-snap-canada": {
-    "title": "Pakkasaalto Kanadassa – reaaliaikaiset lämpötilat",
+    "title": "Pakkasaalto Kanadassa — reaaliaikaiset lämpötilat",
     "label": "Kanada",
-    "metaTitle": "Pakkasaalto Kanadassa – kylmimmät kaupungit reaaliajassa",
+    "metaTitle": "Pakkasaalto Kanadassa — kylmimmät kaupungit reaaliajassa",
     "metaDesc": "Kanadan reaaliaikainen pakkaslista: kylmimmät kaupungit preerioilta pohjoisiin territorioihin, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
-    "leadCity": "Kanadan kylmin paikka juuri nyt on {city}, jossa mitataan {value} °C. Tuulisilta preerioilta pohjoisiin territorioihin – tämä reaaliaikainen lista kokoaa maan {count} kylmintä kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Kanadassa on nyt kylmintä – preerioilla vai kaukana pohjoisessa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Winnipegin, Edmontonin, Reginan, Yellowknifen ja muut lämpötilan mukaan."
+    "leadCity": "Kanadan kylmin paikka juuri nyt on {city}, jossa mitataan {value} °C. Tuulisilta preerioilta pohjoisiin territorioihin — tämä reaaliaikainen lista kokoaa maan {count} kylmintä kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Kanadassa on nyt kylmintä — preerioilla vai kaukana pohjoisessa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Winnipegin, Edmontonin, Reginan, Yellowknifen ja muut lämpötilan mukaan."
   },
   "cold-snap-china": {
-    "title": "Kylmä aalto Kiinassa — liveranking",
+    "title": "Kylmä aalto Kiinassa — reaaliaikainen listaus",
     "label": "Kiina",
     "metaTitle": "Kylmä aalto Kiinassa — kylmimmät kaupungit livenä",
     "metaDesc": "Kylmyyden liveranking Kiinalle: missä ilma on kylmintä, kun siperialainen ilma työntyy etelään, Heilongjiangista Jangtselle, päivittyy tunneittain.",
@@ -200,7 +200,7 @@
     "leadEmpty": "Kiinan lämmitysraja seuraa Qinling-vuoria ja Huai-jokea: sen pohjoispuolella rakennuksissa on kaukolämpö, eteläpuolella ei, ja siksi sama kylmä aalto eletään puolin ja toisin niin eri tavalla. Ranking sijoittaa Harbinin, Shenyangin, Pekingin, Shanghain ja muita heti kun mittaukset saapuvat."
   },
   "cold-snap-denmark": {
-    "title": "Kylmä jakso Tanskassa — liveranking",
+    "title": "Kylmä jakso Tanskassa — reaaliaikainen listaus",
     "label": "Tanska",
     "metaTitle": "Kylmä jakso Tanskassa — kylmimmät paikkakunnat livenä",
     "metaDesc": "Kylmyyden liveranking Tanskalle: missä ilma on kylmintä, kun itäinen virtaus kulkee Itämeren yli, Jyllannin sisämaasta saarille, päivittyy tunneittain.",
@@ -216,15 +216,15 @@
     "leadEmpty": "Viron matalimmat lukemat voivat löytyä syvältä mantereelta tai, harvemmin, saarilta. Heti kun mittaukset saapuvat, tämä lista järjestää Tarton, Narvan, Võrun, Kuressaaren ja Tallinnan kylmimmästä alkaen."
   },
   "cold-snap-finland": {
-    "title": "Pakkasaalto Suomessa – reaaliaikaiset lämpötilat",
+    "title": "Pakkasaalto Suomessa — reaaliaikaiset lämpötilat",
     "label": "Suomi",
-    "metaTitle": "Pakkasaalto Suomessa – kylmimmät paikkakunnat reaaliajassa",
+    "metaTitle": "Pakkasaalto Suomessa — kylmimmät paikkakunnat reaaliajassa",
     "metaDesc": "Suomen reaaliaikainen pakkaslista: kylmimmät paikkakunnat Lapista etelään, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
-    "leadCity": "Suomen kylmin paikka juuri nyt on {city}, jossa mitataan {value} °C. Lapin tuntureilta etelärannikolle – tämä reaaliaikainen lista kokoaa maan {count} kylmintä paikkakuntaa ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Suomessa on nyt kylmintä – Lapissa vai sisämaassa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Sodankylän, Kuusamon, Rovaniemen, Helsingin ja muut lämpötilan mukaan."
+    "leadCity": "Suomen kylmin paikka juuri nyt on {city}, jossa mitataan {value} °C. Lapin tuntureilta etelärannikolle — tämä reaaliaikainen lista kokoaa maan {count} kylmintä paikkakuntaa ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Suomessa on nyt kylmintä — Lapissa vai sisämaassa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Sodankylän, Kuusamon, Rovaniemen, Helsingin ja muut lämpötilan mukaan."
   },
   "cold-snap-iceland": {
-    "title": "Kylmä jakso Islannissa — liveranking",
+    "title": "Kylmä jakso Islannissa — reaaliaikainen listaus",
     "label": "Islanti",
     "metaTitle": "Kylmä jakso Islannissa — kylmimmät paikat livenä",
     "metaDesc": "Kylmyyden liveranking Islannille: missä ilma on juuri nyt kylmintä, asumattomasta sisämaasta rannikolle, jonka merivirta pitää leutona, päivittyy tunneittain.",
@@ -232,7 +232,7 @@
     "leadEmpty": "Reykjavíkin tammikuun keskiarvo on leudompi kuin Varsovan, kaupungin kaksitoista leveysastetta etelämpänä — se on valtameren työtä. Kaukana rannikosta laskelma näyttää aivan toiselta, ja ranking kertoo kuinka paljon heti kun mittaukset saapuvat."
   },
   "cold-snap-iran": {
-    "title": "Kylmä jakso Iranissa — Live-lista",
+    "title": "Kylmä jakso Iranissa — reaaliaikainen listaus",
     "label": "Iran",
     "metaTitle": "Kylmä jakso Iranissa — kylmimmät paikat livenä",
     "metaDesc": "Iranin live-kylmälista: kylmimmät paikat juuri nyt, Ardabilin ylängöiltä ja Zagrokselta koillisen tasangolle, päivittyy tunneittain.",
@@ -240,12 +240,12 @@
     "leadEmpty": "Iran on korkea maa ennen kuin se on kuuma: ylänkö on keskimäärin reilusti yli 1 000 metrissä, ja Zagros samoin kuin Elburz pitävät lumen kevääseen asti. Heti kun mittauksia on, tämä lista järjestää Iranin paikat lämpötilan mukaan."
   },
   "cold-snap-kazakhstan": {
-    "title": "Pakkasaalto Kazakstanissa – reaaliaikaiset lämpötilat",
+    "title": "Pakkasaalto Kazakstanissa — reaaliaikaiset lämpötilat",
     "label": "Kazakstan",
-    "metaTitle": "Pakkasaalto Kazakstanissa – kylmimmät kaupungit reaaliajassa",
+    "metaTitle": "Pakkasaalto Kazakstanissa — kylmimmät kaupungit reaaliajassa",
     "metaDesc": "Kazakstanin reaaliaikainen pakkaslista: kylmimmät kaupungit eri puolilla pohjoista aroa, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
-    "leadCity": "Kazakstanin kylmin paikka juuri nyt on {city}, jossa mitataan {value} °C. Tuulisella pohjoisella arolla – tämä reaaliaikainen lista kokoaa maan {count} kylmintä kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Kazakstanissa on nyt kylmintä – pohjoisella arolla vai idässä? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Astanan, Kostanain, Pavlodarin, Petropavlin ja muut lämpötilan mukaan."
+    "leadCity": "Kazakstanin kylmin paikka juuri nyt on {city}, jossa mitataan {value} °C. Tuulisella pohjoisella arolla — tämä reaaliaikainen lista kokoaa maan {count} kylmintä kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Kazakstanissa on nyt kylmintä — pohjoisella arolla vai idässä? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Astanan, Kostanain, Pavlodarin, Petropavlin ja muut lämpötilan mukaan."
   },
   "cold-snap-latvia": {
     "title": "Pakkasaalto Latviassa — reaaliaikainen pakkaslista",
@@ -256,7 +256,7 @@
     "leadEmpty": "Latviassa kylmintä on yleensä kaukana merestä — mutta missä tarkalleen tällä tunnilla? Kun havainnot saapuvat, tämä lista asettaa Daugavpilsin, Rēzeknen, Valmieran, Riian ja Liepājan riviin kylmimmästä alkaen."
   },
   "cold-snap-lithuania": {
-    "title": "Pakkasaalto Liettuassa — reaaliaikaiset lämpötilat",
+    "title": "Pakkasaalto Liettuassa — lämpötilat reaaliajassa",
     "label": "Liettua",
     "metaTitle": "Pakkasaalto Liettuassa — kylmimmät kaupungit reaaliajassa",
     "metaDesc": "Liettuan reaaliaikainen pakkaslista: mutkattomasti se kaupunki, jossa mitataan matalin lukema, ja se, kuinka paljon kylmempää sisämaassa on kuin rannikolla.",
@@ -264,31 +264,31 @@
     "leadEmpty": "Liettuan sisämaa vai Itämeren rannikko — missä pakkanen on tällä tunnilla purevin? Heti kun ensimmäiset lukemat saapuvat, tämä reaaliaikainen lista järjestää Vilnan, Kaunasin, Utenan, Alytusin ja Klaipėdan matalimmasta lämpötilasta alkaen."
   },
   "cold-snap-mongolia": {
-    "title": "Kova pakkanen Mongoliassa – reaaliaikainen lämpötilalista",
+    "title": "Kova pakkanen Mongoliassa — reaaliaikainen lämpötilalista",
     "label": "Mongolia",
-    "metaTitle": "Pakkasaalto Mongoliassa – kylmimmät kaupungit",
+    "metaTitle": "Pakkasaalto Mongoliassa — kylmimmät kaupungit",
     "metaDesc": "Mongolian reaaliaikainen lämpötilalista: kun Siperian korkeapaine asettuu maan ylle, Hangain altaat ja Uvsin alanko ovat kaikkein kylmimpiä, tunneittain päivittyen.",
     "leadCity": "Mongolian pakkanen on kireimmillään kaupungissa {city}, jossa on {value} °C. Kun Siperian korkeapaine asettuu maan ylle, kylmä ilma kerääntyy Hangain altaisiin ja Herlenin varrelle, ja näin ankara talvi voi kääntyä paimenille aroilla dzudiksi; tämä reaaliaikainen listaus luettelee {count} kylmintä kaupunkia ja päivittyy tasatunnein.",
     "leadEmpty": "Kuinka alas lämpötila on pudonnut pohjoisissa altaissa, ja onko Ulaangomissa kylmempää kuin itäisellä arolla? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Ulaangomin, Mörönin, Tšoibalsanin, Darhanin ja Erdenetin kylmimmästä ylöspäin."
   },
   "cold-snap-nepal": {
-    "title": "Pakkasaalto Nepalissa – reaaliaikaiset lämpötilat",
+    "title": "Pakkasaalto Nepalissa — reaaliaikaiset lämpötilat",
     "label": "Nepal",
-    "metaTitle": "Pakkasaalto Nepalissa – kylmimmät kaupungit",
+    "metaTitle": "Pakkasaalto Nepalissa — kylmimmät kaupungit",
     "metaDesc": "Joulu- ja tammikuu tuovat Nepalin kireimmät pakkaset, ja tasangoilla voi olla yhtä kylmää kuin vuoristokaupungeissa; järjestys päivittyy tunneittain.",
     "leadCity": "Kaksi asiaa tuottaa Nepalin kylmimmät tunnit: sumu, joka laskeutuu Terain ylle Janakpurin ja Nepalganjin seudulla eikä suostu hälvenemään, sekä Karnalin ylängöiltä yön aikana valuva kylmä ilma. Yhdessä ne ovat vieneet kaupungin {city} lukemaan {value} °C, ensimmäisenä täällä listatuista {count} kaupungista, jotka järjestetään uudelleen joka tunti.",
     "leadEmpty": "Tuleeko alin lukema sumun peittämältä Terailta vai läntisiltä vuorilta? Heti kun dataa saapuu, tämä reaaliaikainen listaus asettaa Nepalganjin, Janakpurin, Butwalin, Dhangadhin ja Pokharan järjestykseen kylmin kaupunki ensin."
   },
   "cold-snap-norway": {
-    "title": "Pakkasaalto Norjassa – reaaliaikaiset lämpötilat",
+    "title": "Pakkasaalto Norjassa — reaaliaikaiset lämpötilat",
     "label": "Norja",
-    "metaTitle": "Pakkasaalto Norjassa – kylmimmät paikkakunnat reaaliajassa",
+    "metaTitle": "Pakkasaalto Norjassa — kylmimmät paikkakunnat reaaliajassa",
     "metaDesc": "Norjan reaaliaikainen pakkaslista: kylmimmät paikkakunnat Finnmarkin tunturiylängöltä ja sisämaan laaksoista rannikolle, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
-    "leadCity": "Norjan kylmin paikka juuri nyt on {city}, jossa mitataan {value} °C. Finnmarkin ylängöltä ja sisämaan laaksoista leudommalle rannikolle – tämä reaaliaikainen lista kokoaa maan {count} kylmintä paikkakuntaa ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Norjassa on nyt kylmintä – Finnmarkin ylängöllä vai sisämaan laaksoissa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Karasjokin, Rørosin, Lillehammerin, Oslon ja muut lämpötilan mukaan."
+    "leadCity": "Norjan kylmin paikka juuri nyt on {city}, jossa mitataan {value} °C. Finnmarkin ylängöltä ja sisämaan laaksoista leudommalle rannikolle — tämä reaaliaikainen lista kokoaa maan {count} kylmintä paikkakuntaa ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Norjassa on nyt kylmintä — Finnmarkin ylängöllä vai sisämaan laaksoissa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Karasjokin, Rørosin, Lillehammerin, Oslon ja muut lämpötilan mukaan."
   },
   "cold-snap-pakistan": {
-    "title": "Kylmä jakso Pakistanissa — Live-lista",
+    "title": "Kylmä jakso Pakistanissa — reaaliaikainen listaus",
     "label": "Pakistan",
     "metaTitle": "Kylmä jakso Pakistanissa — kylmimmät paikat livenä",
     "metaDesc": "Pakistanin live-kylmälista: kylmimmät paikat juuri nyt, Karakorumin laaksoista ja Quettan ylängöltä Punjabin talvisumuun, päivittyy tunneittain.",
@@ -296,31 +296,31 @@
     "leadEmpty": "Talvi on Pakistanissa korkeuden, ei leveysasteen kysymys. Karakorumin laaksot ja Quettan ylänkö menevät reilusti pakkasen puolelle; Indusin tasangolla jäädään sumuun ja viileyteen, joka harvoin yltää hallaan. Luvut tulevat heti, kun mittauksia saadaan."
   },
   "cold-snap-russia": {
-    "title": "Pakkasaalto Venäjällä – reaaliaikaiset lämpötilat",
+    "title": "Pakkasaalto Venäjällä — reaaliaikaiset lämpötilat",
     "label": "Venäjä",
-    "metaTitle": "Pakkasaalto Venäjällä – kylmimmät kaupungit reaaliajassa",
+    "metaTitle": "Pakkasaalto Venäjällä — kylmimmät kaupungit reaaliajassa",
     "metaDesc": "Venäjän reaaliaikainen pakkaslista: kylmimmät kaupungit Siperiasta Uralille, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
-    "leadCity": "Venäjän kylmin paikka juuri nyt on {city}, jossa mitataan {value} °C. Siperian sisämaasta Uralille ja Euroopan-puoleiselle tasangolle – tämä reaaliaikainen lista kokoaa maan {count} kylmintä kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Venäjällä on nyt kylmintä – Siperiassa vai Uralilla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Jakutskin, Norilskin, Novosibirskin, Omskin ja muut lämpötilan mukaan."
+    "leadCity": "Venäjän kylmin paikka juuri nyt on {city}, jossa mitataan {value} °C. Siperian sisämaasta Uralille ja Euroopan-puoleiselle tasangolle — tämä reaaliaikainen lista kokoaa maan {count} kylmintä kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Venäjällä on nyt kylmintä — Siperiassa vai Uralilla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Jakutskin, Norilskin, Novosibirskin, Omskin ja muut lämpötilan mukaan."
   },
   "cold-snap-south-korea": {
-    "title": "Pakkasaalto Etelä-Koreassa – reaaliaikainen lämpötilalista",
+    "title": "Pakkasaalto Etelä-Koreassa — reaaliaikainen lämpötilalista",
     "label": "Etelä-Korea",
-    "metaTitle": "Pakkasaalto Etelä-Koreassa – kylmimmät kaupungit",
+    "metaTitle": "Pakkasaalto Etelä-Koreassa — kylmimmät kaupungit",
     "metaDesc": "Seuraa Siperian korkeapainetta sen valuessa pohjoiseen sisämaahan ja Taebaek-vuoristoon: Etelä-Korean kylmimmät kaupungit lämpötilan mukaan, tunneittain koottuna.",
     "leadCity": "Juuri nyt missään Etelä-Koreassa ei ole kylmempää kuin {city}: {value} °C. Talvi etenee täällä samhan sa-on -rytmissä, jossa noin kolmea pakkaspäivää seuraa neljä leudompaa, ja kireimpinä öinä kylmä ilma valuu Gangwonin Taebaek-laaksoihin; tässä luetellut {count} kaupunkia vaihtavat paikkaa aina uusien tuntilukemien myötä.",
     "leadEmpty": "Kuinka pitkälle etelään siperialainen ilma on tänään työntynyt? Kun mittaukset alkavat saapua, tämä reaaliaikainen lista järjestää Chuncheonin, Wonjun, Uijeongbun, Pajun ja muut lämpötilan mukaan kylmin ensin."
   },
   "cold-snap-sweden": {
-    "title": "Pakkasaalto Ruotsissa – reaaliaikaiset lämpötilat",
+    "title": "Pakkasaalto Ruotsissa — reaaliaikaiset lämpötilat",
     "label": "Ruotsi",
-    "metaTitle": "Pakkasaalto Ruotsissa – kylmimmät paikkakunnat reaaliajassa",
+    "metaTitle": "Pakkasaalto Ruotsissa — kylmimmät paikkakunnat reaaliajassa",
     "metaDesc": "Ruotsin reaaliaikainen pakkaslista: kylmimmät paikkakunnat Norrlannin sisämaasta etelään, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
-    "leadCity": "Ruotsin kylmin paikka juuri nyt on {city}, jossa mitataan {value} °C. Norrlannin sisämaasta aina etelään – tämä reaaliaikainen lista kokoaa maan {count} kylmintä paikkakuntaa ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Ruotsissa on nyt kylmintä – Norrlannin sisämaassa vai pohjoisessa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Kirunan, Östersundin, Uumajan, Tukholman ja muut lämpötilan mukaan."
+    "leadCity": "Ruotsin kylmin paikka juuri nyt on {city}, jossa mitataan {value} °C. Norrlannin sisämaasta aina etelään — tämä reaaliaikainen lista kokoaa maan {count} kylmintä paikkakuntaa ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Ruotsissa on nyt kylmintä — Norrlannin sisämaassa vai pohjoisessa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Kirunan, Östersundin, Uumajan, Tukholman ja muut lämpötilan mukaan."
   },
   "cold-snap-ukraine": {
-    "title": "Pakkasaalto Ukrainassa — reaaliaikaiset lämpötilat",
+    "title": "Pakkasaalto Ukrainassa — lämpötilat reaaliajassa",
     "label": "Ukraina",
     "metaTitle": "Pakkasaalto Ukrainassa — kylmimmät kaupungit seurannassa",
     "metaDesc": "Kuinka kovaa pakkanen puree eri puolilla Ukrainaa, kaupunki kerrallaan: lukemat kylmimmästä alkaen, ja kärjessä ovat yleensä koillisosa ja Karpaattien laaksot.",
@@ -328,12 +328,12 @@
     "leadEmpty": "Pakkanen puree ensin koillisessa ja Karpaattien suojaisissa laaksoissa, viimeisenä Mustanmeren rannikolla. Kun luvut saapuvat, alla oleva lista järjestää Sumyn, Tšernihivin, Lvivin ja Ivano-Frankivskin kylmimmästä alkaen."
   },
   "cold-snap-usa": {
-    "title": "Pakkasaalto Yhdysvalloissa – reaaliaikaiset lämpötilat",
+    "title": "Pakkasaalto Yhdysvalloissa — reaaliaikaiset lämpötilat",
     "label": "Yhdysvallat",
-    "metaTitle": "Pakkasaalto Yhdysvalloissa – kylmimmät kaupungit reaaliajassa",
+    "metaTitle": "Pakkasaalto Yhdysvalloissa — kylmimmät kaupungit reaaliajassa",
     "metaDesc": "Yhdysvaltain reaaliaikainen pakkaslista: kylmimmät kaupungit ylä-Keskilännestä ja pohjoisilta tasangoilta Kalliovuorille, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
-    "leadCity": "Yhdysvaltain kylmin paikka juuri nyt on {city}, jossa mitataan {value} °C. Ylä-Keskilännestä ja pohjoisilta tasangoilta korkeille Kalliovuorille – tämä reaaliaikainen lista kokoaa maan {count} kylmintä kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Yhdysvalloissa on nyt kylmintä – ylä-Keskilännessä vai Kalliovuorilla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Minneapolisin, Fargon, Bismarckin, International Fallsin ja muut lämpötilan mukaan."
+    "leadCity": "Yhdysvaltain kylmin paikka juuri nyt on {city}, jossa mitataan {value} °C. Ylä-Keskilännestä ja pohjoisilta tasangoilta korkeille Kalliovuorille — tämä reaaliaikainen lista kokoaa maan {count} kylmintä kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Yhdysvalloissa on nyt kylmintä — ylä-Keskilännessä vai Kalliovuorilla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Minneapolisin, Fargon, Bismarckin, International Fallsin ja muut lämpötilan mukaan."
   },
   "dry-spell-australia": {
     "title": "Kuivuusjakso Australiassa — reaaliaikainen listaus",
@@ -344,7 +344,7 @@
     "leadEmpty": "Missä Australiassa on ollut pisimpään ilman sadetta — sisämaassa vai etelässä? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Alice Springsin, Adelaiden, Perthin, Milduran ja muut sateettomien vuorokausien mukaan."
   },
   "dry-spell-brazil": {
-    "title": "Poutajakso Brasiliassa — Live-lista",
+    "title": "Poutajakso Brasiliassa — reaaliaikainen listaus",
     "label": "Brasilia",
     "metaTitle": "Poutajakso Brasiliassa — pisin sateeton putki livenä",
     "metaDesc": "Brasilian live-poutalista: missä on ollut pisimpään sateetta, koillisen puolikuivasta sertãosta etelän tasangoille, päivittyy tunneittain.",
@@ -352,7 +352,7 @@
     "leadEmpty": "Koillis-Brasilian kuivuus vuosina 2012–2018 kesti kuusi vuotta ja tyhjensi tekoaltaat yhdeksässä osavaltiossa. Heti kun mittaukset saapuvat, tämä lista näyttää nykyisen putken kaupunki kerrallaan ja laskee päivät viime millimetristä."
   },
   "dry-spell-chile": {
-    "title": "Kuivuus Chilessä — live-listaus",
+    "title": "Kuivuus Chilessä — reaaliaikainen listaus",
     "label": "Chile",
     "metaTitle": "Kuivuus Chilessä — pisin jakso ilman sadetta",
     "metaDesc": "Chilen kuivuuslistaus reaaliajassa: missä sateesta on pisin aika, Atacamasta keskuslaakson kautta sateiseen etelään, päivittyy tunneittain.",
@@ -360,7 +360,7 @@
     "leadEmpty": "Keski-Chile on ollut sadevajeessa vuodesta 2010, mikä on sen mittaushistorian pisin kuivuus, eivätkä Santiagon yläpuoliset tekojärvet ole sen jälkeen täyttyneet. Heti kun mittaukset saapuvat, listaus seuraa käynnissä olevaa jaksoa kaupunki kerrallaan ja laskee päivät viimeisestä millimetristä."
   },
   "dry-spell-india": {
-    "title": "Kuivuus Intiassa — live-listaus",
+    "title": "Kuivuus Intiassa — reaaliaikainen listaus",
     "label": "Intia",
     "metaTitle": "Kuivuus Intiassa — pisin jakso ilman sadetta",
     "metaDesc": "Intian kuivuuslistaus reaaliajassa: missä sateesta on pisin aika, Tharista ja Dekkanin sadevarjosta Gangesin tasangolle, päivittyy tunneittain.",
@@ -368,7 +368,7 @@
     "leadEmpty": "Kesällä 2016 Marathwadan Laturiin tuotiin juomavesi junalla, kun kaksi peräkkäistä heikkoa monsuunia oli tyhjentänyt Dekkanin tekojärvet. Heti kun mittaukset saapuvat, listaus seuraa käynnissä olevaa jaksoa kaupunki kerrallaan ja laskee päivät viimeisestä millimetristä."
   },
   "dry-spell-iran": {
-    "title": "Poutajakso Iranissa — Live-lista",
+    "title": "Poutajakso Iranissa — reaaliaikainen listaus",
     "label": "Iran",
     "metaTitle": "Poutajakso Iranissa — pisin sateeton putki livenä",
     "metaDesc": "Iranin live-poutalista: missä on ollut pisimpään sateetta, keskiosan aavikoilta Urmian altaaseen, päivittyy tunneittain.",
@@ -376,7 +376,7 @@
     "leadEmpty": "Urmiajärvi oli aikoinaan Lähi-idän suurin järvi ja menetti kahdessa vuosikymmenessä suurimman osan pinta-alastaan. Heti kun mittauksia saapuu, tämä lista näyttää käynnissä olevan putken kaupunki kerrallaan ja laskee päivät viime millimetristä."
   },
   "dry-spell-mexico": {
-    "title": "Poutajakso Meksikossa — Live-lista",
+    "title": "Poutajakso Meksikossa — reaaliaikainen listaus",
     "label": "Meksiko",
     "metaTitle": "Poutajakso Meksikossa — pisin sateeton putki livenä",
     "metaDesc": "Meksikon live-poutalista: missä on ollut pisimpään sateetta, Chihuahuan aavikolta keskiylängölle, päivittyy tunneittain.",
@@ -384,7 +384,7 @@
     "leadEmpty": "Kaksi kolmasosaa Meksikosta on kuivaa tai puolikuivaa, ja Monterreytä ja Bajíota syöttävät altaat täyttää vain muutaman kuukauden mittainen sadekausi. Heti kun mittaukset saapuvat, tämä lista laskee päivät viime millimetristä kaupungeittain."
   },
   "dry-spell-morocco": {
-    "title": "Kuivuus Marokossa — live-listaus",
+    "title": "Kuivuus Marokossa — reaaliaikainen listaus",
     "label": "Marokko",
     "metaTitle": "Kuivuus Marokossa — pisin jakso ilman sadetta",
     "metaDesc": "Marokon kuivuuslistaus reaaliajassa: missä sateesta on pisin aika, Atlantin tasangoilta Atlasvuorten yli Saharan pohjoispuoliseen etelään, päivittyy tunneittain.",
@@ -392,7 +392,7 @@
     "leadEmpty": "Sarja kuivia talvia veti Al Massiran, maan toiseksi suurimman tekoaltaan, muutamaan prosenttiin tilavuudestaan, ja viljasato putosi sen mukana. Heti kun mittaukset saapuvat, listaus seuraa käynnissä olevaa jaksoa kaupunki kerrallaan ja laskee päivät viimeisestä millimetristä."
   },
   "dry-spell-pakistan": {
-    "title": "Poutajakso Pakistanissa — Live-lista",
+    "title": "Poutajakso Pakistanissa — reaaliaikainen listaus",
     "label": "Pakistan",
     "metaTitle": "Poutajakso Pakistanissa — pisin sateeton putki livenä",
     "metaDesc": "Pakistanin live-poutalista: missä on ollut pisimpään sateetta, Tharin aavikolta Belutšistanin ylängölle, päivittyy tunneittain.",
@@ -400,7 +400,7 @@
     "leadEmpty": "Pakistan viljelee sulamisvedellä, ei sateella: Indus ja sen sivujoet tuovat Karakorumin lumipeitteen alas pelloille, jotka olisivat muuten aavikkoa. Tämä lista laskee päivät viime millimetristä kaupungeittain."
   },
   "dry-spell-south-africa": {
-    "title": "Kuivuus Etelä-Afrikassa — live-listaus",
+    "title": "Kuivuus Etelä-Afrikassa — reaaliaikainen listaus",
     "label": "Etelä-Afrikka",
     "metaTitle": "Kuivuus Etelä-Afrikassa — pisin jakso ilman sadetta",
     "metaDesc": "Etelä-Afrikan kuivuuslistaus reaaliajassa: missä sateesta on pisin aika, talvisateiden Kapmaasta kesäsateiden Highveldiin, päivittyy tunneittain.",
@@ -424,7 +424,7 @@
     "leadEmpty": "Missä Yhdysvalloissa on ollut pisimpään ilman sadetta — lounaassa vai Kaliforniassa? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Phoenixin, Las Vegasin, Los Angelesin, El Pason ja muut sateettomien vuorokausien mukaan."
   },
   "dust-storm-china": {
-    "title": "Hiekkamyrskyt Kiinassa — liveranking",
+    "title": "Hiekkamyrskyt Kiinassa — reaaliaikainen listaus",
     "label": "Kiina",
     "metaTitle": "Hiekkamyrskyt Kiinassa — missä pöly on sakeinta, livenä",
     "metaDesc": "Aavikkopölyn liveranking Kiinalle: missä ilma kantaa eniten hiekkaa, kun kevättuulet nostavat Gobin, Sisä-Mongoliasta Pekingiin, päivittyy tunneittain.",
@@ -432,7 +432,7 @@
     "leadEmpty": "Tässä järjestetään hiekka itse, ei saastuminen yleisesti — CAMSin aavikkopölykenttä, jotta Gobilta tuleva kevätmyrsky näyttäytyy sinä mitä se on eikä sula AQI:hin. Luvut tulevat mallin ajon mukana."
   },
   "dust-storm-iran": {
-    "title": "Pölymyrskyt Iranissa — Live-lista",
+    "title": "Pölymyrskyt Iranissa — reaaliaikainen listaus",
     "label": "Iran",
     "metaTitle": "Pölymyrskyt Iranissa — missä ilma on sakeinta livenä",
     "metaDesc": "Iranin live-aavikkopölylista: missä ilman pöly on juuri nyt sakeinta, Khuzestanista Sistanin altaaseen, päivittyy tunneittain.",
@@ -496,15 +496,15 @@
     "leadEmpty": "Missä Turkissa tuntuu kuumimmalta juuri nyt — kaakossa vai Egeanmeren rannikolla? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Istanbulin, Adanan, Izmirin, Şanlıurfan ja muut tuntuvan lämpötilan mukaan."
   },
   "feels-like-uae": {
-    "title": "Tuntuva helle Arabiemiraateissa — reaaliaikainen listaus",
-    "label": "Arabiemiraatit",
-    "metaTitle": "Tuntuva helle Arabiemiraateissa — missä tuntuu kuumimmalta juuri nyt",
-    "metaDesc": "Arabiemiraattien reaaliaikainen listaus tuntuvasta lämpötilasta: missä tuntuva lämpötila on korkein juuri nyt, kun Persianlahden kosteus voimistaa helteen, päivittyy tunneittain.",
-    "leadCity": "Juuri nyt Arabiemiraateissa tuntuu kuumimmalta paikkakunnalla {city}, tuntuva lämpötila {value} °C. Kun Persianlahden kostea ilma voimistaa aavikon helteen, tämä reaaliaikainen listaus kokoaa {count} paikkaa, joissa tuntuu kuumimmalta, ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Arabiemiraateissa tuntuu kuumimmalta juuri nyt — rannikolla vai sisämaassa? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Dubain, Abu Dhabin, Sharjahin, Al Ainin ja muut tuntuvan lämpötilan mukaan."
+    "title": "Tuntuva helle Arabiemiirikunnissa — reaaliaikainen listaus",
+    "label": "Arabiemiirikunnat",
+    "metaTitle": "Tuntuva helle Arabiemiirikunnissa — missä tuntuu kuumimmalta juuri nyt",
+    "metaDesc": "Arabiemiirikuntien reaaliaikainen listaus tuntuvasta lämpötilasta: missä tuntuva lämpötila on korkein juuri nyt, kun Persianlahden kosteus voimistaa helteen, päivittyy tunneittain.",
+    "leadCity": "Juuri nyt Arabiemiirikunnissa tuntuu kuumimmalta paikkakunnalla {city}, tuntuva lämpötila {value} °C. Kun Persianlahden kostea ilma voimistaa aavikon helteen, tämä reaaliaikainen listaus kokoaa {count} paikkaa, joissa tuntuu kuumimmalta, ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Arabiemiirikunnissa tuntuu kuumimmalta juuri nyt — rannikolla vai sisämaassa? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Dubain, Abu Dhabin, Sharjahin, Al Ainin ja muut tuntuvan lämpötilan mukaan."
   },
   "fire-brazil": {
-    "title": "Maastopalovaara Brasiliassa — Live-lista",
+    "title": "Maastopalovaara Brasiliassa — reaaliaikainen listaus",
     "label": "Brasilia",
     "metaTitle": "Maastopalovaara Brasiliassa — missä riski on suurin livenä",
     "metaDesc": "Brasilian live-palovaaralista: missä kuumuus, kuivuus ja tuuli yhdistyvät juuri nyt suurimmaksi riskiksi, Cerradosta eteläiselle Amazonille, päivittyy tunneittain.",
@@ -560,12 +560,12 @@
     "leadEmpty": "Missä Yhdysvaltain palovaara on suurin juuri nyt — Kaliforniassa vai sisämaan lännessä? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Los Angelesin, Sacramenton, Phoenixin, Denverin ja muut palosääindeksin mukaan."
   },
   "fog-germany": {
-    "title": "Sumu Saksassa – reaaliaikainen näkyvyyslista",
+    "title": "Sumu Saksassa — reaaliaikainen näkyvyyslista",
     "label": "Saksa",
-    "metaTitle": "Sumu Saksassa – huonoin näkyvyys juuri nyt",
+    "metaTitle": "Sumu Saksassa — huonoin näkyvyys juuri nyt",
     "metaDesc": "Missä Saksassa on nyt sumua: reaaliaikainen näkyvyyslista Ylä-Reinin alangolta Tonavan altaaseen, ja sumuisin paikka pysyy aina listan kärjessä.",
     "leadCity": "{city} on tällä tunnilla Saksan huonoimman näkyvyyden paikka, sillä se on painunut {valueKm} kilometriin. Kylmä ilma laskeutuu Ylä-Reinin alangolle ja Tonavan altaaseen Ulmin ja Regensburgin seudulla, ja kun marraskuun sankka Hochnebel-sumupilvi sulkeutuu Alppien esimaaston ylle, se voi pysyä koko päivän; {count} paikkaa on järjestetty tähän ja kootaan uudelleen tunneittain.",
-    "leadEmpty": "Missä Saksa menettää näkyvyytensä ensimmäisenä – Reinin alangolla vai Tonavan altaassa Ulmin alapuolella? Kun näkyvyyslukemat saapuvat, tämä listaus järjestää Münchenin, Kölnin, Freiburgin, Regensburgin ja Bremenin sumuisimmasta alkaen."
+    "leadEmpty": "Missä Saksa menettää näkyvyytensä ensimmäisenä — Reinin alangolla vai Tonavan altaassa Ulmin alapuolella? Kun näkyvyyslukemat saapuvat, tämä listaus järjestää Münchenin, Kölnin, Freiburgin, Regensburgin ja Bremenin sumuisimmasta alkaen."
   },
   "fog-india": {
     "title": "Sumu Intiassa — reaaliaikainen näkyvyyslista",
@@ -576,12 +576,12 @@
     "leadEmpty": "Onko sumu tänään sakeinta Punjabin tasangolla vai onko se jo yltänyt Biharin ja Assamin ylle? Kun näkyvyyslukemat saapuvat, tämä listaus järjestää Delhin, Lucknow'n, Kanpurin, Patnan ja Amritsarin sumuisimmasta alkaen."
   },
   "fog-italy": {
-    "title": "Sumu Italiassa – reaaliaikainen näkyvyyslista",
+    "title": "Sumu Italiassa — reaaliaikainen näkyvyyslista",
     "label": "Italia",
-    "metaTitle": "Sumu Italiassa – missä Pon tasanko on sankin",
-    "metaDesc": "Italian reaaliaikainen näkyvyyslista: Pon tasangon talvisumu on niin sankkaa, että se sulkee moottoriteitä – kaupungit sumuisin ensin, tunneittain päivittyen.",
+    "metaTitle": "Sumu Italiassa — missä Pon tasanko on sankin",
+    "metaDesc": "Italian reaaliaikainen näkyvyyslista: Pon tasangon talvisumu on niin sankkaa, että se sulkee moottoriteitä — kaupungit sumuisin ensin, tunneittain päivittyen.",
     "leadCity": "Yhdessäkään Italian kaupungissa ei nähdä tällä hetkellä yhtä huonosti kuin kaupungissa {city}, jossa näkyvyys on painunut {valueKm} kilometriin. Pon tasanko vangitsee kostean ilman Alppien ja Apenniinien väliin päiväkausiksi, Torinosta Milanon ja Bolognan kautta Veneton laguuneille, ja alla on {count} kaupunkia järjestettynä uudelleen joka tunti.",
-    "leadEmpty": "Kuinka pitkälle Pon tasangolle sumu ulottuu tänään – Torinoon asti vai vain Venetoon? Kun näkyvyyslukemat saapuvat, tämä listaus asettaa Milanon, Bolognan, Torinon, Venetsian ja Parman järjestykseen sumuisin ensin."
+    "leadEmpty": "Kuinka pitkälle Pon tasangolle sumu ulottuu tänään — Torinoon asti vai vain Venetoon? Kun näkyvyyslukemat saapuvat, tämä listaus asettaa Milanon, Bolognan, Torinon, Venetsian ja Parman järjestykseen sumuisin ensin."
   },
   "fog-namibia": {
     "title": "Sumu Namibiassa — reaaliaikainen näkyvyyslista",
@@ -602,21 +602,21 @@
   "fog-uae": {
     "title": "Sumu Arabiemiirikunnissa — reaaliaikainen näkyvyyslista",
     "label": "Arabiemiirikunnat",
-    "metaTitle": "Sumu Emiraateissa — huonoin näkyvyys juuri nyt",
-    "metaDesc": "Missä Emiraateissa on nyt sumua: reaaliaikainen näkyvyyslista Persianlahden rannikolta Al Ainiin ja sisämaahan, ja lista kootaan uudelleen tunneittain.",
-    "leadCity": "Näkyvyys on pudonnut {valueKm} kilometriin kohteessa {city}, koko Emiraattien huonoin tällä tunnilla. Päivän mittaan Persianlahdelta kosteutta imenyt ilma jäähtyy autiomaan yllä nopeasti keskiyön jälkeen, ja lokakuusta maaliskuuhun syntyvä sumu voi sulkea Sheikh Zayed Roadin ja pysäyttää Abu Dhabin ja Dubain kiitotiet, kunnes aurinko polttaa sen pois. Alla on {count} sumuisinta paikkaa, ja lista kootaan uudelleen tunneittain.",
+    "metaTitle": "Sumu Arabiemiirikunnissa — huonoin näkyvyys juuri nyt",
+    "metaDesc": "Missä Arabiemiirikunnissa on nyt sumua: reaaliaikainen näkyvyyslista Persianlahden rannikolta Al Ainiin ja sisämaahan, ja lista kootaan uudelleen tunneittain.",
+    "leadCity": "Näkyvyys on pudonnut {valueKm} kilometriin kohteessa {city}, koko Arabiemiirikuntien huonoin tällä tunnilla. Päivän mittaan Persianlahdelta kosteutta imenyt ilma jäähtyy autiomaan yllä nopeasti keskiyön jälkeen, ja lokakuusta maaliskuuhun syntyvä sumu voi sulkea Sheikh Zayed Roadin ja pysäyttää Abu Dhabin ja Dubain kiitotiet, kunnes aurinko polttaa sen pois. Alla on {count} sumuisinta paikkaa, ja lista kootaan uudelleen tunneittain.",
     "leadEmpty": "Yltääkö sumu tänä aamuna rannikkokaupunkeihin vai pysyykö se sisämaassa Al Ainin seudulla? Kun näkyvyyslukemat saapuvat, tämä listaus järjestää Abu Dhabin, Dubain, Sharjahin, Al Ainin ja Ras al-Khaimahin sumuisimmasta alkaen."
   },
   "fog-uk": {
-    "title": "Sumu Yhdistyneessä kuningaskunnassa – reaaliaikainen näkyvyyslista",
+    "title": "Sumu Yhdistyneessä kuningaskunnassa — reaaliaikainen näkyvyyslista",
     "label": "Yhdistynyt kuningaskunta",
-    "metaTitle": "Sumu Britanniassa – missä näkyvyys on nyt huonoin",
+    "metaTitle": "Sumu Yhdistyneessä kuningaskunnassa — missä näkyvyys on nyt huonoin",
     "metaDesc": "Yhdistyneen kuningaskunnan reaaliaikainen näkyvyyslista: missä on nyt sumua, laaksojen säteilysumusta Pohjanmeren haar-merisumuun, tunneittain päivittyen.",
     "leadCity": "Näkyvyys on pudonnut {valueKm} kilometriin kaupungissa {city}, mikä on koko Yhdistyneen kuningaskunnan huonoin lukema juuri nyt. Tyynet yöt täyttävät ensimmäisenä Thamesin, Severnin ja Trentin laaksot, kun taas haar-merisumu vyöryy Pohjanmereltä itärannikolle vuodenajasta riippumatta; {count} sumuisinta paikkaa on lueteltu alla ja päivitetään tunneittain.",
     "leadEmpty": "Onko sumu tänään sankinta jokilaaksoissa vai istuuko haar itärannikolla? Heti kun näkyvyyslukemat saapuvat, tämä listaus järjestää Lontoon, Manchesterin, Bristolin, Yorkin ja Aberdeenin sumuisimmasta alkaen."
   },
   "frost-brazil": {
-    "title": "Halla Brasiliassa — live-sijoitus",
+    "title": "Halla Brasiliassa — reaaliaikainen listaus",
     "label": "Brasilia",
     "metaTitle": "Halla Brasiliassa — kylmimmät yöt livenä",
     "metaDesc": "Hallan live-sijoitus Brasilialle: missä yön alin lämpötila putoaa syvimmälle, eteläisissä osavaltioissa ja kahvivyöhykkeellä, päivittyy tunneittain.",
@@ -624,7 +624,7 @@
     "leadEmpty": "Brasilia on trooppinen maa, jolla on hallaongelma: etelän ylänkö on riittävän korkealla ja riittävän kaukana päiväntasaajasta, jotta etelästä tuleva kylmä rintama painaa kahvivyöhykkeen pakkasen puolelle. Heti kun mittaukset saapuvat, sijoitus järjestää Curitiban, Porto Alegren, São Paulon, Belo Horizonten ja muut yön alimman lämpötilan mukaan."
   },
   "frost-france": {
-    "title": "Halla Ranskassa — live-sijoitus",
+    "title": "Halla Ranskassa — reaaliaikainen listaus",
     "label": "Ranska",
     "metaTitle": "Halla Ranskassa — kylmimmät yöt livenä",
     "metaDesc": "Hallan live-sijoitus Ranskalle: missä yön alin lämpötila putoaa syvimmälle, itäisistä laaksoista viinitarhoihin, päivittyy tunneittain.",
@@ -648,7 +648,7 @@
     "leadEmpty": "Missä Irlannin halla on kovin tänä yönä — keskitasangoilla vai lännessä? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Athlonen, Mullingarin, Birrin, Kilkennyn ja muut yön alimman lämpötilan mukaan."
   },
   "frost-norway": {
-    "title": "Halla Norjassa — liveranking",
+    "title": "Halla Norjassa — reaaliaikainen listaus",
     "label": "Norja",
     "metaTitle": "Halla Norjassa — kylmimmät yöt livenä",
     "metaDesc": "Hallan liveranking Norjalle: missä yön minimi painuu syvimmälle, sisämaan laaksoista, joihin kylmä ilma kerääntyy, pohjoisen tuntureille, päivittyy tunneittain.",
@@ -656,7 +656,7 @@
     "leadEmpty": "Norjan pakkasennätys, −51,4 °C, syntyi Kaarasjoella uudenvuodenpäivänä 1886 juuri näin — selkeä yö, tyyntä ja laaksonpohja, johon kylmä pääsi kerääntymään. Yön minimit järjestetään heti kun ennusteet saapuvat."
   },
   "frost-spain": {
-    "title": "Halla Espanjassa — live-sijoitus",
+    "title": "Halla Espanjassa — reaaliaikainen listaus",
     "label": "Espanja",
     "metaTitle": "Halla Espanjassa — kylmimmät yöt livenä",
     "metaDesc": "Hallan live-sijoitus Espanjalle: missä yön alin lämpötila putoaa syvimmälle, Mesetalta rannikolle, päivittyy tunneittain.",
@@ -664,7 +664,7 @@
     "leadEmpty": "Mannermainen Espanja on korkea ylänkö, jonka ympärillä kiertää kaistale rannikkoa, ja näillä kahdella on eri talvi: Teruel ja Molina de Aragón kirjaavat niemimaan alimmat lukemat, kun Málaga on samana yönä kymmenen astetta ylempänä. Heti kun mittaukset saapuvat, sijoitus järjestää Madridin, Burgosin, Zaragozan, Valladolidin ja muut yön alimman lämpötilan mukaan."
   },
   "frost-turkey": {
-    "title": "Halla Turkissa — live-sijoitus",
+    "title": "Halla Turkissa — reaaliaikainen listaus",
     "label": "Turkki",
     "metaTitle": "Halla Turkissa — kylmimmät yöt livenä",
     "metaDesc": "Hallan live-sijoitus Turkille: missä yön alin lämpötila putoaa syvimmälle, Itä-Anatoliasta Egeanmeren rannikolle, päivittyy tunneittain.",
@@ -704,11 +704,11 @@
     "leadEmpty": "Pölylukemia ei ole vielä saapunut. Kun ne saapuvat, tämä sivu järjestää Dakarin, Thièsin, Saint-Louis'n, Diourbelin ja Touban sen mukaan, paljonko Saharan hiekkaa harmattan pitää niiden yllä ilmassa."
   },
   "heatwave-afghanistan": {
-    "title": "Helle Afganistanissa – reaaliaikainen lämpötilalista",
+    "title": "Helle Afganistanissa — reaaliaikainen lämpötilalista",
     "label": "Afganistan",
-    "metaTitle": "Helle Afganistanissa – kuumimmat kaupungit tunneittain",
+    "metaTitle": "Helle Afganistanissa — kuumimmat kaupungit tunneittain",
     "metaDesc": "Afganistanin kaupunkikohtaiset lämpötilat reaaliajassa: kuinka paljon eteläiset alangot kirivät vuoristokaupunkien edelle iltapäivän aikana, tunneittain päivittyen.",
-    "leadCity": "Afganistanin tämän tunnin kuumin lukema tulee kaupungista {city}, jossa on {value} °C. Helle kerääntyy eteläisiin autiomaihin – Helmandin altaaseen, Registaniin ja Sistanin tasangoille, joilla puhaltaa kesän 120 päivän tuuli – kun taas Hindukušissa pysyy paljon viileämpää. {count} kaupungin taulukko kootaan uudelleen joka tunti.",
+    "leadCity": "Afganistanin tämän tunnin kuumin lukema tulee kaupungista {city}, jossa on {value} °C. Helle kerääntyy eteläisiin autiomaihin — Helmandin altaaseen, Registaniin ja Sistanin tasangoille, joilla puhaltaa kesän 120 päivän tuuli — kun taas Hindukušissa pysyy paljon viileämpää. {count} kaupungin taulukko kootaan uudelleen joka tunti.",
     "leadEmpty": "Mitään ei ole järjestettävänä ennen ensimmäisiä lukemia. Kun ne saapuvat, tämä sivu asettaa Kandaharin, Lashkar Gahin, Heratin, Jalalabadin ja Kabulin riviin ilman lämpötilan mukaan kuumin ylimpänä."
   },
   "heatwave-albania": {
@@ -736,20 +736,20 @@
     "leadEmpty": "Onko Angolassa kuuminta alemman Cuanzan varrella vai idässä Moxicon suunnalla? Luanda, Huambo, Malanje, Saurimo ja Menongue asettuvat tähän järjestykseen heti kun ensimmäiset arvot saapuvat."
   },
   "heatwave-argentina": {
-    "title": "Helleaalto Argentiinassa – reaaliaikaiset lämpötilat",
+    "title": "Helleaalto Argentiinassa — reaaliaikaiset lämpötilat",
     "label": "Argentiina",
-    "metaTitle": "Helleaalto Argentiinassa – kuumimmat kaupungit reaaliajassa",
+    "metaTitle": "Helleaalto Argentiinassa — kuumimmat kaupungit reaaliajassa",
     "metaDesc": "Argentiinan reaaliaikainen kuumuuslista: kuumimmat kaupungit pohjoisen Chacosta Pampalle, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
-    "leadCity": "Argentiinan kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Pohjoisen Chacon tasangoilta Pampalle ja Cuyoon – tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Argentiinassa on nyt kuuminta – pohjoisessa Chacossa vai Pampalla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Buenos Airesin, Córdoban, Rosarion, Santiago del Esteron ja muut lämpötilan mukaan."
+    "leadCity": "Argentiinan kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Pohjoisen Chacon tasangoilta Pampalle ja Cuyoon — tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Argentiinassa on nyt kuuminta — pohjoisessa Chacossa vai Pampalla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Buenos Airesin, Córdoban, Rosarion, Santiago del Esteron ja muut lämpötilan mukaan."
   },
   "heatwave-australia": {
-    "title": "Helleaalto Australiassa – reaaliaikaiset lämpötilat",
+    "title": "Helleaalto Australiassa — reaaliaikaiset lämpötilat",
     "label": "Australia",
-    "metaTitle": "Helleaalto Australiassa – kuumimmat kaupungit reaaliajassa",
+    "metaTitle": "Helleaalto Australiassa — kuumimmat kaupungit reaaliajassa",
     "metaDesc": "Australian reaaliaikainen kuumuuslista: kuumimmat kaupungit ja pikkukaupungit sisämaan Outbackista rannikon pääkaupunkeihin, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
-    "leadCity": "Australian kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Kuivan sisämaan Outbackista rannikon suurkaupunkeihin – tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Australiassa on nyt kuuminta – Outbackissa vai rannikolla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Sydneyn, Melbournen, Perthin, Adelaiden ja muut lämpötilan mukaan."
+    "leadCity": "Australian kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Kuivan sisämaan Outbackista rannikon suurkaupunkeihin — tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Australiassa on nyt kuuminta — Outbackissa vai rannikolla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Sydneyn, Melbournen, Perthin, Adelaiden ja muut lämpötilan mukaan."
   },
   "heatwave-bahrain": {
     "title": "Helleaalto Bahrainissa — lämpötilat reaaliajassa",
@@ -760,9 +760,9 @@
     "leadEmpty": "Kuinka rajua Bahrainin helle on juuri nyt? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Manaman, Riffan, Muharraqin ja muut lämpötilan mukaan."
   },
   "heatwave-bangladesh": {
-    "title": "Helleaalto Bangladeshissa – reaaliaikaiset lämpötilat",
+    "title": "Helleaalto Bangladeshissa — reaaliaikaiset lämpötilat",
     "label": "Bangladesh",
-    "metaTitle": "Helleaalto Bangladeshissa – missä helle on kovin",
+    "metaTitle": "Helleaalto Bangladeshissa — missä helle on kovin",
     "metaDesc": "Bangladeshin reaaliaikainen lämpötilalista: mitkä piirikunnat kärsivät pahiten monsuunia edeltävästä helteestä ennen sateiden alkua, päivittyen tunneittain.",
     "leadCity": "Yksi lukema kohoaa Bangladeshissa tällä tunnilla yli muiden: {value} °C kaupungissa {city}. Monsuunia edeltävä helle saa ensimmäisenä otteen Barindin ylätasangosta, jossa kova punainen maa Padman länsipuolella kuivuu viikkoja suistoa aiemmin ja heijastaa iltapäivän auringon suoraan takaisin; nämä {count} kaupunkia vaihtavat paikkaa jokaisen tuntipäivityksen myötä.",
     "leadEmpty": "Bangladeshin ankarimmat monsuunia edeltävät päivät syntyvät lännessä, eivät suistossa. Tämä listaus pysyy tyhjänä, kunnes ensimmäiset lämpötilat saapuvat; silloin kärkeen nousee se Rajshahista, Chuadangasta, Jashoresta ja Khulnasta, joka on kuumin."
@@ -784,20 +784,20 @@
     "leadEmpty": "Mostar ja Čapljina alhaalla Neretvan laaksossa ovat tavallisia kärkiehdokkaita, ja Trebinje, Bijeljina ja Banja Luka seuraavat tiiviisti perässä. Kun lukemat saapuvat, tämä reaaliaikainen lista järjestää maan paikkakunnat lämpötilan mukaan."
   },
   "heatwave-botswana": {
-    "title": "Helleaalto Botswanassa – reaaliaikaiset lämpötilat",
+    "title": "Helleaalto Botswanassa — reaaliaikaiset lämpötilat",
     "label": "Botswana",
-    "metaTitle": "Helleaalto Botswanassa – kuumimmat pikkukaupungit reaaliajassa",
+    "metaTitle": "Helleaalto Botswanassa — kuumimmat pikkukaupungit reaaliajassa",
     "metaDesc": "Botswanan reaaliaikainen kuumuuslista: kuumimmat pikkukaupungit Kalaharista Okavangon reunamille, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
-    "leadCity": "Botswanan kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Kalaharin hiekoilla ja Okavangon reunamilla – tämä reaaliaikainen lista kokoaa maan {count} kuuminta pikkukaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Botswanassa on nyt kuuminta – Kalaharissa vai pohjoisessa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Gaboronen, Francistownin, Maunin ja muut lämpötilan mukaan."
+    "leadCity": "Botswanan kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Kalaharin hiekoilla ja Okavangon reunamilla — tämä reaaliaikainen lista kokoaa maan {count} kuuminta pikkukaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Botswanassa on nyt kuuminta — Kalaharissa vai pohjoisessa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Gaboronen, Francistownin, Maunin ja muut lämpötilan mukaan."
   },
   "heatwave-brazil": {
-    "title": "Helleaalto Brasiliassa – reaaliaikaiset lämpötilat",
+    "title": "Helleaalto Brasiliassa — reaaliaikaiset lämpötilat",
     "label": "Brasilia",
-    "metaTitle": "Helleaalto Brasiliassa – kuumimmat kaupungit reaaliajassa",
+    "metaTitle": "Helleaalto Brasiliassa — kuumimmat kaupungit reaaliajassa",
     "metaDesc": "Brasilian reaaliaikainen kuumuuslista: kuumimmat kaupungit koillisen sertãosta keskilänteen, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
-    "leadCity": "Brasilian kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Koillisen puolikuivasta sertãosta keskilännen ylätasangolle – tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Brasiliassa on nyt kuuminta – koillisen sertãossa vai keskilännessä? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää São Paulon, Rio de Janeiron, Cuiabán, Teresinan ja muut lämpötilan mukaan."
+    "leadCity": "Brasilian kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Koillisen puolikuivasta sertãosta keskilännen ylätasangolle — tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Brasiliassa on nyt kuuminta — koillisen sertãossa vai keskilännessä? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää São Paulon, Rio de Janeiron, Cuiabán, Teresinan ja muut lämpötilan mukaan."
   },
   "heatwave-bulgaria": {
     "title": "Helleaalto Bulgariassa — reaaliaikainen hellelista",
@@ -808,28 +808,28 @@
     "leadEmpty": "Harvoin Bulgarian helle jakautuu tasaisesti: tasangot paahtuvat, kun taas vuoristokaupungit pysyttelevät viileämpinä. Kun ensimmäiset mittaukset saapuvat, tämä lista järjestää Plovdivin, Stara Zagoran, Rusen, Haskovon ja Sofian lämpötilan mukaan."
   },
   "heatwave-cambodia": {
-    "title": "Äärimmäinen helle Kambodžassa – reaaliaikainen listaus",
+    "title": "Äärimmäinen helle Kambodžassa — reaaliaikainen listaus",
     "label": "Kambodža",
-    "metaTitle": "Äärimmäinen helle Kambodžassa – kaupunkien lämpötilat",
+    "metaTitle": "Äärimmäinen helle Kambodžassa — kaupunkien lämpötilat",
     "metaDesc": "Reaaliaikainen hellelista Kambodžan maakuntakaupungeille ja pääkaupungille: mikä niistä paahtuu juuri nyt kovimmin, järjestys piirretään uudelleen joka tunti.",
     "leadCity": "Huhtikuu, viimeinen tukala jakso ennen lounaismonsuunin puhkeamista, on Kambodžan kuumin aika, ja tällä tunnilla korkein lukema on kaupungissa {city}: {value} °C. Tonlesapin tasainen tulvatasanko ja Mekongin alangot Kratién suuntaan pitävät lämpönsä pisimpään. Maan {count} lämpimintä kaupunkia järjestetään uudelleen joka tunti.",
     "leadEmpty": "Painaako helle raskaimmin suuren järven ympärillä vai pohjoisella tasangolla? Kun ensimmäiset lukemat saapuvat, tämä listaus asettaa Phnom Penhin, Battambangin, Siem Reapin, Kampong Chamin ja Kratién järjestykseen sen mukaan, kuinka kuumia ne kulloinkin ovat."
   },
   "heatwave-canada": {
-    "title": "Helleaalto Kanadassa – reaaliaikaiset lämpötilat",
+    "title": "Helleaalto Kanadassa — reaaliaikaiset lämpötilat",
     "label": "Kanada",
-    "metaTitle": "Helleaalto Kanadassa – kuumimmat kaupungit reaaliajassa",
+    "metaTitle": "Helleaalto Kanadassa — kuumimmat kaupungit reaaliajassa",
     "metaDesc": "Kanadan reaaliaikainen kuumuuslista: kuumimmat kaupungit eteläisiltä preerioilta Ontarioon ja Brittiläisen Kolumbian sisämaahan, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
-    "leadCity": "Kanadan kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Eteläisiltä preerioilta Ontarion kautta Brittiläisen Kolumbian Okanagan-laaksoon – tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Kanadassa on nyt kuuminta – preerioilla vai Brittiläisen Kolumbian sisämaassa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Toronton, Montrealin, Winnipegin, Kelownan ja muut lämpötilan mukaan."
+    "leadCity": "Kanadan kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Eteläisiltä preerioilta Ontarion kautta Brittiläisen Kolumbian Okanagan-laaksoon — tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Kanadassa on nyt kuuminta — preerioilla vai Brittiläisen Kolumbian sisämaassa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Toronton, Montrealin, Winnipegin, Kelownan ja muut lämpötilan mukaan."
   },
   "heatwave-china": {
-    "title": "Helleaalto Kiinassa – reaaliaikaiset lämpötilat",
+    "title": "Helleaalto Kiinassa — reaaliaikaiset lämpötilat",
     "label": "Kiina",
-    "metaTitle": "Helleaalto Kiinassa – kuumimmat kaupungit reaaliajassa",
+    "metaTitle": "Helleaalto Kiinassa — kuumimmat kaupungit reaaliajassa",
     "metaDesc": "Kiinan reaaliaikainen kuumuuslista: kuumimmat kaupungit Jangtsen altaan ”uunikaupungeista” Turfanin painanteeseen, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
-    "leadCity": "Kiinan kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Jangtsen altaan ”uunikaupungeista” Xinjiangin Turfanin painanteeseen – tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Kiinassa on nyt kuuminta – Jangtsen altaassa vai Xinjiangin autiomaassa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Chongqingin, Wuhanin, Xi'anin, Turfanin ja muut lämpötilan mukaan."
+    "leadCity": "Kiinan kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Jangtsen altaan ”uunikaupungeista” Xinjiangin Turfanin painanteeseen — tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Kiinassa on nyt kuuminta — Jangtsen altaassa vai Xinjiangin autiomaassa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Chongqingin, Wuhanin, Xi'anin, Turfanin ja muut lämpötilan mukaan."
   },
   "heatwave-colombia": {
     "title": "Helleaalto Kolumbiassa — lämpötilat reaaliajassa",
@@ -872,12 +872,12 @@
     "leadEmpty": "Tšekin kesähelle tulee kaakosta, missä maa avautuu kohti Pannonian allasta ja viinitarhat alkavat. Lista täyttyy sitä mukaa kun ensimmäiset lämpötilat kirjataan: Brno, Znojmo, Břeclav, Hodonín ja Uherské Hradiště, kuumin ensin."
   },
   "heatwave-denmark": {
-    "title": "Helleaalto Tanskassa – reaaliaikaiset lämpötilat",
+    "title": "Helleaalto Tanskassa — reaaliaikaiset lämpötilat",
     "label": "Tanska",
-    "metaTitle": "Helleaalto Tanskassa – lämpimimmät kaupungit reaaliajassa",
+    "metaTitle": "Helleaalto Tanskassa — lämpimimmät kaupungit reaaliajassa",
     "metaDesc": "Tanskan reaaliaikainen lämpötilalista: lämpimimmät kaupungit Jyllannin niemimaalta Sjællandille, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
-    "leadCity": "Tanskan lämpimin paikka juuri nyt on {city}, jossa mitataan {value} °C. Jyllannin niemimaalta Fynin kautta Sjællandille – tämä reaaliaikainen lista kokoaa maan {count} lämpimintä kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Tanskassa on nyt lämpimintä – Jyllannissa vai Sjællandilla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Kööpenhaminan, Aarhusin, Odensen, Aalborgin ja muut lämpötilan mukaan."
+    "leadCity": "Tanskan lämpimin paikka juuri nyt on {city}, jossa mitataan {value} °C. Jyllannin niemimaalta Fynin kautta Sjællandille — tämä reaaliaikainen lista kokoaa maan {count} lämpimintä kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Tanskassa on nyt lämpimintä — Jyllannissa vai Sjællandilla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Kööpenhaminan, Aarhusin, Odensen, Aalborgin ja muut lämpötilan mukaan."
   },
   "heatwave-dominican-republic": {
     "title": "Helleaalto Dominikaanisessa tasavallassa — reaaliaikainen listaus",
@@ -928,12 +928,12 @@
     "leadEmpty": "Missä Kreikassa on nyt kuuminta — sisämaan tasangoilla vai Egeanmeren saarilla? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Ateenan, Thessalonikin, Larissan ja muut lämpötilan mukaan."
   },
   "heatwave-hong-kong": {
-    "title": "Helleaalto Hongkongissa – reaaliaikainen hellelista",
+    "title": "Helleaalto Hongkongissa — reaaliaikainen hellelista",
     "label": "Hongkong",
-    "metaTitle": "Helleaalto Hongkongissa – kuumimmat piirit nyt",
+    "metaTitle": "Helleaalto Hongkongissa — kuumimmat piirit nyt",
     "metaDesc": "Hongkongin reaaliaikainen lämpötilalista: kumpi kuumenee eniten, Kowloon, Uudet alueet vai ulommat piirit, uudessa järjestyksessä joka tunti.",
     "leadCity": "Muutama kilometri sisämaahan voi täällä merkitä paria astetta: kun Victorian sataman merituuli pitää rantaviivan viileämpänä, Tai Mo Shanin takaiset laaksot jatkavat nousuaan. Se ero nostaa kärkeen alueen {city}, jossa on {value} °C, ja nämä {count} piiriä järjestetään uudelleen joka tunti.",
-    "leadEmpty": "Missä osassa aluetta noustaan kuumana päivänä korkeimmalle – sisämaan Uusilla alueilla vai Kowloonin tiiviillä kaduilla? Kun lukemat saapuvat, tämä listaus järjestää Sha Tinin, Yuen Longin, Tai Pon, Tsuen Wanin ja muut lämpötilan mukaan."
+    "leadEmpty": "Missä osassa aluetta noustaan kuumana päivänä korkeimmalle — sisämaan Uusilla alueilla vai Kowloonin tiiviillä kaduilla? Kun lukemat saapuvat, tämä listaus järjestää Sha Tinin, Yuen Longin, Tai Pon, Tsuen Wanin ja muut lämpötilan mukaan."
   },
   "heatwave-hungary": {
     "title": "Helleaalto Unkarissa — reaaliaikainen hellelista",
@@ -944,12 +944,12 @@
     "leadEmpty": "Szeged, Kecskemét, Szolnok, Debrecen — Alföldin suuret kaupungit tavoittelevat kaikki Unkarin kuuminta iltapäivää. Tämä lista ratkaisee asian lämpötilan perusteella heti kun ensimmäiset arvot saapuvat."
   },
   "heatwave-india": {
-    "title": "Helleaalto Intiassa – reaaliaikaiset lämpötilat",
+    "title": "Helleaalto Intiassa — reaaliaikaiset lämpötilat",
     "label": "Intia",
-    "metaTitle": "Helleaalto Intiassa – kuumimmat kaupungit reaaliajassa",
+    "metaTitle": "Helleaalto Intiassa — kuumimmat kaupungit reaaliajassa",
     "metaDesc": "Intian reaaliaikainen kuumuuslista: kuumimmat kaupungit Rajasthanin kuivasta luoteisosasta Indus–Gangesin tasangoille, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
-    "leadCity": "Intian kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Rajasthanin kuivasta luoteisosasta Indus–Gangesin tasangoille – tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Intiassa on nyt kuuminta – Rajasthanin autiomaassa vai keskisillä tasangoilla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Delhin, Jaipurin, Nagpurin, Hyderabadin ja muut lämpötilan mukaan."
+    "leadCity": "Intian kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Rajasthanin kuivasta luoteisosasta Indus–Gangesin tasangoille — tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Intiassa on nyt kuuminta — Rajasthanin autiomaassa vai keskisillä tasangoilla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Delhin, Jaipurin, Nagpurin, Hyderabadin ja muut lämpötilan mukaan."
   },
   "heatwave-indonesia": {
     "title": "Helleaalto Indonesiassa — lämpötilat reaaliajassa",
@@ -976,12 +976,12 @@
     "leadEmpty": "Missä Irakissa on nyt kuuminta — Bagdadissa vai Basran eteläisillä tasangoilla? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Bagdadin, Basran, Mosulin ja muut lämpötilan mukaan."
   },
   "heatwave-ireland": {
-    "title": "Helleaalto Irlannissa – reaaliaikaiset lämpötilat",
+    "title": "Helleaalto Irlannissa — reaaliaikaiset lämpötilat",
     "label": "Irlanti",
-    "metaTitle": "Helleaalto Irlannissa – lämpimimmät kaupungit reaaliajassa",
+    "metaTitle": "Helleaalto Irlannissa — lämpimimmät kaupungit reaaliajassa",
     "metaDesc": "Irlannin reaaliaikainen lämpötilalista: lämpimimmät kaupungit ja pikkukaupungit suojaisilta keskiseuduilta kaakkoon, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
-    "leadCity": "Irlannin lämpimin paikka juuri nyt on {city}, jossa mitataan {value} °C. Suojaisilta keskiseuduilta aurinkoisempaan kaakkoon – tämä reaaliaikainen lista kokoaa maan {count} lämpimintä kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Irlannissa on nyt lämpimintä – keskiseuduilla vai kaakossa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Dublinin, Corkin, Limerickin, Kilkennyn ja muut lämpötilan mukaan."
+    "leadCity": "Irlannin lämpimin paikka juuri nyt on {city}, jossa mitataan {value} °C. Suojaisilta keskiseuduilta aurinkoisempaan kaakkoon — tämä reaaliaikainen lista kokoaa maan {count} lämpimintä kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Irlannissa on nyt lämpimintä — keskiseuduilla vai kaakossa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Dublinin, Corkin, Limerickin, Kilkennyn ja muut lämpötilan mukaan."
   },
   "heatwave-israel": {
     "title": "Helleaalto Israelissa — lämpötilat reaaliajassa",
@@ -1008,12 +1008,12 @@
     "leadEmpty": "Norsunluurannikon pohjoisosa on rannikkoa kuumempi, ja tämä listaus näyttää eron. Kun lukemat saapuvat, se järjestää Korhogon, Ferkessédougoun, Bouakén, Odiennén ja Bondoukoun lämpötilan mukaan."
   },
   "heatwave-japan": {
-    "title": "Helleaalto Japanissa – reaaliaikaiset lämpötilat",
+    "title": "Helleaalto Japanissa — reaaliaikaiset lämpötilat",
     "label": "Japani",
-    "metaTitle": "Helleaalto Japanissa – kuumimmat kaupungit reaaliajassa",
-    "metaDesc": "Japanin reaaliaikainen kuumuuslista: kuumimmat kaupungit Honshun sisämaan altaista Kanton tasangolle, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
-    "leadCity": "Japanin kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Honshun helteisistä sisämaan altaista Kanton tasangolle – tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Japanissa on nyt kuuminta – sisämaan altaissa vai Kanton tasangolla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Tokion, Osakan, Nagoyan, Kumagayan ja muut lämpötilan mukaan."
+    "metaTitle": "Helleaalto Japanissa — kuumimmat kaupungit reaaliajassa",
+    "metaDesc": "Japanin reaaliaikainen kuumuuslista: kuumimmat kaupungit Honshun sisämaan altaista Kantōn tasangolle, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
+    "leadCity": "Japanin kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Honshun helteisistä sisämaan altaista Kantōn tasangolle — tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Japanissa on nyt kuuminta — sisämaan altaissa vai Kantōn tasangolla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Tokion, Osakan, Nagoyan, Kumagayan ja muut lämpötilan mukaan."
   },
   "heatwave-jordan": {
     "title": "Helleaalto Jordaniassa — reaaliaikainen helleluokitus",
@@ -1072,28 +1072,28 @@
     "leadEmpty": "Missä Luxemburgissa on nyt kuuminta — Moselin laaksossa vai pääkaupungissa? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Luxemburgin kaupungin, Esch-sur-Alzetten, Differdangen ja muut lämpötilan mukaan."
   },
   "heatwave-malaysia": {
-    "title": "Helleaalto Malesiassa – reaaliaikaiset lämpötilat",
+    "title": "Helleaalto Malesiassa — reaaliaikaiset lämpötilat",
     "label": "Malesia",
-    "metaTitle": "Helle Malesiassa – kuumimmat kaupungit reaaliajassa",
-    "metaDesc": "Malesian helle huipentuu alkuiltapäivällä ja katkeaa yleensä ukkoskuuroon – tämä tunneittain päivittyvä lista näyttää, mikä kaupunki on korkeimmillaan ennen sadetta.",
+    "metaTitle": "Helle Malesiassa — kuumimmat kaupungit reaaliajassa",
+    "metaDesc": "Malesian helle huipentuu alkuiltapäivällä ja katkeaa yleensä ukkoskuuroon — tämä tunneittain päivittyvä lista näyttää, mikä kaupunki on korkeimmillaan ennen sadetta.",
     "leadCity": "Monsuunien välisessä tyvenessä {city} on noussut lukemaan {value} °C, joka on tämän tunnin korkein koko Malesiassa. Kun tuulet ovat heikkoja monsuunien vaihtuessa, lämpö patoutuu Kedahin tasangolle ja Perakin laaksoihin selvästi rannikkoa aiemmin; nämä {count} kaupunkia saavat uuden järjestyksen joka tunti.",
-    "leadEmpty": "Mihin Malesian helle asettuu monsuunien välissä – pohjoisille tasangoille vai sisämaan jokikaupunkeihin? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Alor Setarin, Ipohin, Johor Bahrun, Sibun ja muut lämpötilan mukaan."
+    "leadEmpty": "Mihin Malesian helle asettuu monsuunien välissä — pohjoisille tasangoille vai sisämaan jokikaupunkeihin? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Alor Setarin, Ipohin, Johor Bahrun, Sibun ja muut lämpötilan mukaan."
   },
   "heatwave-malta": {
-    "title": "Helleaalto Maltalla – reaaliaikaiset lämpötilat",
+    "title": "Helleaalto Maltalla — reaaliaikaiset lämpötilat",
     "label": "Malta",
-    "metaTitle": "Helleaalto Maltalla – kuumimmat kaupungit reaaliajassa",
+    "metaTitle": "Helleaalto Maltalla — kuumimmat kaupungit reaaliajassa",
     "metaDesc": "Maltan reaaliaikainen kuumuuslista: kuumimmat kaupungit eri puolilla saaria, kun sirocco puhaltaa, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
-    "leadCity": "Maltan kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Auringon paahtamilla saarilla – etenkin kun sirocco puhaltaa Afrikasta – tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadCity": "Maltan kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Auringon paahtamilla saarilla — etenkin kun sirocco puhaltaa Afrikasta — tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
     "leadEmpty": "Kuinka kuuma Malta on juuri nyt, kun sirocco puhaltaa mereltä? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Vallettan, Birkirkaran, Mostan, Slieman ja muut lämpötilan mukaan."
   },
   "heatwave-mexico": {
-    "title": "Helleaalto Meksikossa – reaaliaikaiset lämpötilat",
+    "title": "Helleaalto Meksikossa — reaaliaikaiset lämpötilat",
     "label": "Meksiko",
-    "metaTitle": "Helleaalto Meksikossa – kuumimmat kaupungit reaaliajassa",
+    "metaTitle": "Helleaalto Meksikossa — kuumimmat kaupungit reaaliajassa",
     "metaDesc": "Meksikon reaaliaikainen kuumuuslista: kuumimmat kaupungit pohjoisen Sonoran autiomaasta Balsasin painanteeseen, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
-    "leadCity": "Meksikon kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Pohjoisen Sonoran autiomaasta Balsasin painanteeseen – tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Meksikossa on nyt kuuminta – pohjoisen autiomaissa vai Tyynenmeren alangoilla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Mexico Cityn, Guadalajaran, Monterreyn, Mexicalin ja muut lämpötilan mukaan."
+    "leadCity": "Meksikon kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Pohjoisen Sonoran autiomaasta Balsasin painanteeseen — tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Meksikossa on nyt kuuminta — pohjoisen autiomaissa vai Tyynenmeren alangoilla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Mexico Cityn, Guadalajaran, Monterreyn, Mexicalin ja muut lämpötilan mukaan."
   },
   "heatwave-moldova": {
     "title": "Helleaalto Moldovassa — reaaliaikainen hellelista",
@@ -1120,20 +1120,20 @@
     "leadEmpty": "Onko Mosambikin kuumuus terävämpää syvällä sisämaassa vai Intian valtameren rannalla? Kun ensimmäiset havainnot saapuvat, tämä listaus asettaa Teten, Nampulan, Maputon, Matolan ja Xai-Xain lämpötilan mukaiseen järjestykseen."
   },
   "heatwave-myanmar": {
-    "title": "Helleaalto Myanmarissa – reaaliaikaiset lämpötilat",
+    "title": "Helleaalto Myanmarissa — reaaliaikaiset lämpötilat",
     "label": "Myanmar",
-    "metaTitle": "Helleaalto Myanmarissa – kuumimmat kaupungit nyt",
+    "metaTitle": "Helleaalto Myanmarissa — kuumimmat kaupungit nyt",
     "metaDesc": "Myanmarin reaaliaikainen lämpötilalista: mikä kaupunki on juuri nyt kuumin, miten sisämaa vertautuu suistoon, ja kaikki järjestetään uudelleen tunneittain.",
     "leadCity": "Keskinen kuiva vyöhyke, joka kulkee Irrawaddyn vartta ja jonka Rakhine Yoman vuoristo suojaa mereltä, ottaa vastaan Myanmarin maalis–toukokuun helteen ankarimpana, ja {value} °C kaupungissa {city} on sen tämän tunnin huippu. Kaikki {count} kaupunkia on lueteltu tässä, ja ne päivittyvät tunti tunnilta.",
     "leadEmpty": "Mandalay, Monywa, Magway, Naypyidaw, Yangon: järjestys muuttuu jatkuvasti, eikä ennen ensimmäisiä lukemia ole mitään järjestettävää. Kun ne saapuvat, Myanmarin kuumin kaupunki nousee listan kärkeen."
   },
   "heatwave-namibia": {
-    "title": "Helleaalto Namibiassa – reaaliaikaiset lämpötilat",
+    "title": "Helleaalto Namibiassa — reaaliaikaiset lämpötilat",
     "label": "Namibia",
-    "metaTitle": "Helleaalto Namibiassa – kuumimmat pikkukaupungit reaaliajassa",
+    "metaTitle": "Helleaalto Namibiassa — kuumimmat pikkukaupungit reaaliajassa",
     "metaDesc": "Namibian reaaliaikainen kuumuuslista: kuumimmat pikkukaupungit Namib-aavikon rannikolta Kalaharin sisämaahan, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
-    "leadCity": "Namibian kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Atlantin rannikon Namib-aavikon ja Kalaharin sisämaan välissä – tämä reaaliaikainen lista kokoaa maan {count} kuuminta pikkukaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Namibiassa on nyt kuuminta – aavikkorannikolla vai Kalaharin sisämaassa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Windhoekin, Walvis Bayn, Oshakatin ja muut lämpötilan mukaan."
+    "leadCity": "Namibian kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Atlantin rannikon Namib-aavikon ja Kalaharin sisämaan välissä — tämä reaaliaikainen lista kokoaa maan {count} kuuminta pikkukaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Namibiassa on nyt kuuminta — aavikkorannikolla vai Kalaharin sisämaassa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Windhoekin, Walvis Bayn, Oshakatin ja muut lämpötilan mukaan."
   },
   "heatwave-nigeria": {
     "title": "Helleaalto Nigeriassa — lämpötilat reaaliajassa",
@@ -1176,12 +1176,12 @@
     "leadEmpty": "Kumpi puoli maata on tänään kuumempi, kuiva Chaco vai kostea itä? Heti kun lämpötilat saapuvat, tämä sivu luettelee Asunciónin, Filadelfian, Mariscal Estigarribian, Concepciónin ja Encarnaciónin, kuumin ylimpänä."
   },
   "heatwave-peru": {
-    "title": "Helleaalto Perussa – reaaliaikaiset lämpötilat",
+    "title": "Helleaalto Perussa — reaaliaikaiset lämpötilat",
     "label": "Peru",
-    "metaTitle": "Helleaalto Perussa – kuumimmat kaupungit reaaliajassa",
+    "metaTitle": "Helleaalto Perussa — kuumimmat kaupungit reaaliajassa",
     "metaDesc": "Perun reaaliaikainen kuumuuslista: kuumimmat kaupungit pohjoisen aavikkorannikolta Amazonin sademetsään, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
-    "leadCity": "Perun kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Pohjoisen aavikkorannikolta Amazonin sademetsään – tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Perussa on nyt kuuminta – pohjoisrannikolla vai Amazonilla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Liman, Piuran, Trujillon, Iquitosin ja muut lämpötilan mukaan."
+    "leadCity": "Perun kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Pohjoisen aavikkorannikolta Amazonin sademetsään — tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Perussa on nyt kuuminta — pohjoisrannikolla vai Amazonilla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Liman, Piuran, Trujillon, Iquitosin ja muut lämpötilan mukaan."
   },
   "heatwave-philippines": {
     "title": "Helleaalto Filippiineillä — lämpötilat reaaliajassa",
@@ -1224,12 +1224,12 @@
     "leadEmpty": "Romanian kiivaimmat iltapäivät kuuluvat lounaaseen, missä Banatin alanko leviää tasaisena Mureșin ja Timișin välissä eikä mikään anna sille varjoa. Tämä sivu järjestää Craiovan, Drobeta-Turnu Severinin, Timișoaran, Alexandrian ja Giurgiun heti kun kukin niistä raportoi."
   },
   "heatwave-russia": {
-    "title": "Helleaalto Venäjällä – reaaliaikaiset lämpötilat",
+    "title": "Helleaalto Venäjällä — reaaliaikaiset lämpötilat",
     "label": "Venäjä",
-    "metaTitle": "Helleaalto Venäjällä – kuumimmat kaupungit reaaliajassa",
+    "metaTitle": "Helleaalto Venäjällä — kuumimmat kaupungit reaaliajassa",
     "metaDesc": "Venäjän reaaliaikainen kuumuuslista: kuumimmat kaupungit Volgan ja Donin eteläisiltä aroilta sisämaahan, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
-    "leadCity": "Venäjän kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Volgan ja Donin eteläisiltä aroilta mantereiseen sisämaahan – tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Venäjällä on nyt kuuminta – eteläisillä aroilla vai sisämaassa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Moskovan, Volgogradin, Rostov-na-Donun, Astrahanin ja muut lämpötilan mukaan."
+    "leadCity": "Venäjän kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Volgan ja Donin eteläisiltä aroilta mantereiseen sisämaahan — tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Venäjällä on nyt kuuminta — eteläisillä aroilla vai sisämaassa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Moskovan, Volgogradin, Rostov-na-Donun, Astrahanin ja muut lämpötilan mukaan."
   },
   "heatwave-saudi-arabia": {
     "title": "Helleaalto Saudi-Arabiassa — lämpötilat reaaliajassa",
@@ -1272,20 +1272,20 @@
     "leadEmpty": "Kesällä Slovenian pannoninen itäosa vie yleensä useita asteita voiton alppisesta luoteesta. Kun ensimmäiset lukemat ovat saapuneet, lista järjestää Murska Sobotan, Ptujin, Novo meston, Mariborin ja Ljubljanan lämpötilan mukaan."
   },
   "heatwave-south-africa": {
-    "title": "Helleaalto Etelä-Afrikassa – reaaliaikaiset lämpötilat",
+    "title": "Helleaalto Etelä-Afrikassa — reaaliaikaiset lämpötilat",
     "label": "Etelä-Afrikka",
-    "metaTitle": "Helleaalto Etelä-Afrikassa – kuumimmat kaupungit reaaliajassa",
+    "metaTitle": "Helleaalto Etelä-Afrikassa — kuumimmat kaupungit reaaliajassa",
     "metaDesc": "Etelä-Afrikan reaaliaikainen kuumuuslista: kuumimmat kaupungit Pohjois-Kapmaalta ja Limpopon alangoilta ylätasangolle, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
-    "leadCity": "Etelä-Afrikan kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Pohjois-Kapmaalta ja Limpopon alangoilta Highveldin ylätasangolle – tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Etelä-Afrikassa on nyt kuuminta – Pohjois-Kapmaalla vai Limpopon alangoilla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Johannesburgin, Pretorian, Durbanin, Polokwanen ja muut lämpötilan mukaan."
+    "leadCity": "Etelä-Afrikan kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Pohjois-Kapmaalta ja Limpopon alangoilta Highveldin ylätasangolle — tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Etelä-Afrikassa on nyt kuuminta — Pohjois-Kapmaalla vai Limpopon alangoilla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Johannesburgin, Pretorian, Durbanin, Polokwanen ja muut lämpötilan mukaan."
   },
   "heatwave-south-korea": {
-    "title": "Helleaalto Etelä-Koreassa – reaaliaikaiset lämpötilat",
+    "title": "Helleaalto Etelä-Koreassa — reaaliaikaiset lämpötilat",
     "label": "Etelä-Korea",
-    "metaTitle": "Helleaalto Etelä-Koreassa – kuumimmat kaupungit",
+    "metaTitle": "Helleaalto Etelä-Koreassa — kuumimmat kaupungit",
     "metaDesc": "Etelä-Korean reaaliaikainen lämpötilalista: ankarin helle hautuu sisämaassa Daegun altaassa eikä rannikolla, ja järjestys päivittyy tunti tunnilta.",
     "leadCity": "Etelä-Korean hellelistan kärjessä on {city}, jonka lämpötila on {value} °C. Lämpö patoutuu suljettuun Daegun altaaseen ja Yeongnamin Nakdong-joen laaksoihin kauan ennen kuin se yltää avoimelle rannikolle, ja tämä reaaliaikainen listaus kokoaa maan {count} kuuminta kaupunkia järjestäen ne uudelleen joka tunti.",
-    "leadEmpty": "Missä Etelä-Korean helle puree pahiten – Daegun altaassa vai teollisessa kaakossa? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Daegun, Gumin, Changwonin, Ulsanin ja muut ilman lämpötilan mukaan."
+    "leadEmpty": "Missä Etelä-Korean helle puree pahiten — Daegun altaassa vai teollisessa kaakossa? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Daegun, Gumin, Changwonin, Ulsanin ja muut ilman lämpötilan mukaan."
   },
   "heatwave-spain": {
     "title": "Helleaalto Espanjassa — lämpötilat reaaliajassa",
@@ -1296,9 +1296,9 @@
     "leadEmpty": "Missä Espanjassa on nyt kuuminta — Andalusian Guadalquivirin laaksossa vai keskiylängöllä? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Sevillan, Córdoban, Madridin ja muut lämpötilan mukaan."
   },
   "heatwave-sri-lanka": {
-    "title": "Helleaalto Sri Lankassa – reaaliaikainen lämpötilalista",
+    "title": "Helleaalto Sri Lankassa — reaaliaikainen lämpötilalista",
     "label": "Sri Lanka",
-    "metaTitle": "Helleaalto Sri Lankassa – kuumimmat kaupungit",
+    "metaTitle": "Helleaalto Sri Lankassa — kuumimmat kaupungit",
     "metaDesc": "Monsuunien välissä helle kasvaa läpi iltapäivän; tämä sivu näyttää, mikä Sri Lankan kaupunki on kulloinkin kärjessä, tuorein lukemin joka tunti.",
     "leadCity": "Kachchan, kuuma ja kuiva tuuli, joka valuu keskiylängöltä itäisille alangoille, voi nostaa siellä sijaitsevan kaupungin muun saaren yläpuolelle. Tällä tunnilla kärjessä on {city} lukemalla {value} °C, pohjoisen kuivan vyöhykkeen ja Hambantotan takaisten maiden edellä; {count} kaupunkia, järjestettynä uudelleen jokaisen tunnin alussa.",
     "leadEmpty": "Kumpi on tänään kuumempi, Jaffnan niemimaa vai Anuradhapuraa ympäröivät tasangot? Kun ensimmäiset lämpötilat saapuvat, tämä reaaliaikainen listaus asettaa Jaffnan, Anuradhapuran, Vavuniyan, Trincomaleen ja Hambantotan järjestykseen kuumin ensin."
@@ -1312,7 +1312,7 @@
     "leadEmpty": "Onko aavikkoinen pohjoinen tänään itäisiä tasankoja kuumempi? Taulukko täyttyy heti kun havainnot saapuvat ja asettaa Dongolan, Atbaran, Kassalan, Wad Madanin ja El Obeidin lämpötilan mukaiseen järjestykseen."
   },
   "heatwave-sweden": {
-    "title": "Helleaalto Ruotsissa — lämpötilat livenä",
+    "title": "Helleaalto Ruotsissa — lämpötilat reaaliajassa",
     "label": "Ruotsi",
     "metaTitle": "Helleaalto Ruotsissa — lämpimimmät paikkakunnat livenä",
     "metaDesc": "Helteen liveranking Ruotsille: lämpimimmät paikkakunnat Skånen tasangoilta Mälarenin laaksoon — ja kuinka pitkälle pohjoiseen helle yltää, päivittyy tunneittain.",
@@ -1336,9 +1336,9 @@
     "leadEmpty": "Syyrian kuumuus jakautuu Ansariyan vuoriston kohdalla: toisella puolella meri-ilma, toisella aro. Mitään ei voi järjestää ennen kuin ensimmäiset havainnot saapuvat; sen jälkeen Damaskos, Aleppo, Homs, Deir ez-Zor ja Latakia asettuvat lämpötilajärjestykseen."
   },
   "heatwave-taiwan": {
-    "title": "Äärimmäinen helle Taiwanissa – reaaliaikainen kaupunkilista",
+    "title": "Äärimmäinen helle Taiwanissa — reaaliaikainen kaupunkilista",
     "label": "Taiwan",
-    "metaTitle": "Helleaalto Taiwanissa – saaren kuumimmat kaupungit",
+    "metaTitle": "Helleaalto Taiwanissa — saaren kuumimmat kaupungit",
     "metaDesc": "Taiwanin reaaliaikainen lämpötilalista: Taipein altaaseen loukkuun jäävästä helteestä föhntuuliin, jotka valuvat Keskusvuoriston suojanpuoleisia rinteitä alas.",
     "leadCity": "Lukemalla {value} °C kaupunki {city} on tämän tunnin kuumin koko Taiwanissa. Helle asettuu Taipein altaaseen, josta se ei pääse purkautumaan, kun taas Keskusvuoristolta valuvat föhntuulet voivat nostaa itärannikkoa Taitungin seudulla vieläkin korkeammalle; {count} lämpimintä kaupunkia järjestetään uudelleen tunti tunnilta.",
     "leadEmpty": "Huipentuuko Taiwanin helle Taipein altaassa vai suojaisalla itärannikolla? Heti kun havainnot saapuvat, tämä reaaliaikainen listaus järjestää Taipein, Uuden Taipein, Taoyuanin, Taitungin ja muut ilman lämpötilan mukaan."
@@ -1368,12 +1368,12 @@
     "leadEmpty": "Missä Tunisiassa on nyt kuuminta — rannikolla vai Saharan etelässä? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Tunisin, Sfaxin, Soussen ja muut kaupungit lämpötilan mukaan."
   },
   "heatwave-turkey": {
-    "title": "Helleaalto Turkissa – reaaliaikaiset lämpötilat",
+    "title": "Helleaalto Turkissa — reaaliaikaiset lämpötilat",
     "label": "Turkki",
-    "metaTitle": "Helleaalto Turkissa – kuumimmat kaupungit reaaliajassa",
+    "metaTitle": "Helleaalto Turkissa — kuumimmat kaupungit reaaliajassa",
     "metaDesc": "Turkin reaaliaikainen kuumuuslista: kuumimmat kaupungit Kaakkois-Anatolian altaasta Egeanmerelle, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
-    "leadCity": "Turkin kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Kaakkois-Anatolian altaasta Egean- ja Välimeren rannikoille – tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Turkissa on nyt kuuminta – kaakossa vai Egeanmerellä? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Istanbulin, Ankaran, Izmirin, Şanlıurfan ja muut lämpötilan mukaan."
+    "leadCity": "Turkin kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Kaakkois-Anatolian altaasta Egean- ja Välimeren rannikoille — tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Turkissa on nyt kuuminta — kaakossa vai Egeanmerellä? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Istanbulin, Ankaran, Izmirin, Şanlıurfan ja muut lämpötilan mukaan."
   },
   "heatwave-uae": {
     "title": "Helleaalto Arabiemiirikunnissa — lämpötilat reaaliajassa",
@@ -1384,12 +1384,12 @@
     "leadEmpty": "Missä Arabiemiirikunnissa on nyt kuuminta — kostealla rannikolla vai aavikon sisämaassa? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Dubain, Abu Dhabin, Sharjahin, Al Ainin ja muut lämpötilan mukaan."
   },
   "heatwave-uk": {
-    "title": "Helleaalto Britanniassa – reaaliaikaiset lämpötilat",
-    "label": "Iso-Britannia",
-    "metaTitle": "Helleaalto Britanniassa – kuumimmat kaupungit reaaliajassa",
-    "metaDesc": "Ison-Britannian reaaliaikainen kuumuuslista: kuumimmat kaupungit Kaakkois-Englannista pohjoiseen, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
-    "leadCity": "Britannian kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Kaakkois-Englannista, missä brittihelle on kiihkeimmillään, pohjoiseen läpi maan – tämä reaaliaikainen lista kokoaa {count} kuuminta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Britanniassa on nyt kuuminta – kaakossa vai Midlandsissa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Lontoon, Birminghamin, Manchesterin, Cardiffin ja muut lämpötilan mukaan."
+    "title": "Helleaalto Yhdistyneessä kuningaskunnassa — reaaliaikaiset lämpötilat",
+    "label": "Yhdistynyt kuningaskunta",
+    "metaTitle": "Helleaalto Yhdistyneessä kuningaskunnassa — kuumimmat kaupungit reaaliajassa",
+    "metaDesc": "Yhdistyneen kuningaskunnan reaaliaikainen kuumuuslista: kuumimmat kaupungit Kaakkois-Englannista pohjoiseen, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
+    "leadCity": "Yhdistyneen kuningaskunnan kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Kaakkois-Englannista, missä brittihelle on kiihkeimmillään, pohjoiseen läpi maan — tämä reaaliaikainen lista kokoaa {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Yhdistyneessä kuningaskunnassa on nyt kuuminta — kaakossa vai Midlandsissa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Lontoon, Birminghamin, Manchesterin, Cardiffin ja muut lämpötilan mukaan."
   },
   "heatwave-ukraine": {
     "title": "Helle Ukrainassa — reaaliaikainen lämpötilalista",
@@ -1408,17 +1408,17 @@
     "leadEmpty": "Uruguayn kesä kestää joulukuusta helmikuuhun, ja kuumuus kerääntyy sisämaahan eikä rannikolle. Heti kun ensimmäiset lämpötilat saapuvat, Artigas, Rivera, Tacuarembó, Durazno ja Montevideo luetellaan kuumin ensin."
   },
   "heatwave-usa": {
-    "title": "Helleaalto Yhdysvalloissa – reaaliaikaiset lämpötilat",
+    "title": "Helleaalto Yhdysvalloissa — reaaliaikaiset lämpötilat",
     "label": "Yhdysvallat",
-    "metaTitle": "Helleaalto Yhdysvalloissa – kuumimmat kaupungit reaaliajassa",
+    "metaTitle": "Helleaalto Yhdysvalloissa — kuumimmat kaupungit reaaliajassa",
     "metaDesc": "Yhdysvaltain reaaliaikainen kuumuuslista: kuumimmat kaupungit lounaan autiomaista eteläisille tasangoille, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
-    "leadCity": "Yhdysvaltain kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Lounaan autiomaista ja Death Valleystä eteläisille tasangoille – tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Yhdysvalloissa on nyt kuuminta – lounaan autiomaissa vai eteläisillä tasangoilla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Phoenixin, Las Vegasin, Dallasin, Sacramenton ja muut lämpötilan mukaan."
+    "leadCity": "Yhdysvaltain kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Lounaan autiomaista ja Death Valleystä eteläisille tasangoille — tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Yhdysvalloissa on nyt kuuminta — lounaan autiomaissa vai eteläisillä tasangoilla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Phoenixin, Las Vegasin, Dallasin, Sacramenton ja muut lämpötilan mukaan."
   },
   "heatwave-uzbekistan": {
-    "title": "Helleaalto Uzbekistanissa – reaaliaikainen helleseuranta",
+    "title": "Helleaalto Uzbekistanissa — reaaliaikainen helleseuranta",
     "label": "Uzbekistan",
-    "metaTitle": "Helleaalto Uzbekistanissa – missä on kuuminta",
+    "metaTitle": "Helleaalto Uzbekistanissa — missä on kuuminta",
     "metaDesc": "Uzbekistanin reaaliaikainen lämpötilalista Kyzylkumin hiekoilta Ferganan laaksoon: mikä kaupunki kärsii helteestä pahiten, päivittyen tasatunnein.",
     "leadCity": "Tämän listauksen {count} kaupungista kuumin on juuri nyt {city}, jossa ilma on {value} °C. Kyzylkumin hiekkojen, Amudarjan alajuoksun ja vuorten ympäröimän Ferganan laakson välillä kuiva mannerilmaston kesä ajaa lukemat kauas toisistaan eri puolilla maata. Jokaisen tunnin lukemat sekoittavat koko listan uudelleen.",
     "leadEmpty": "Kyzylkumin hiekka, Amudarjan alajuoksu Nukusin kohdalla, vuorten ympäröimä Ferganan laakso: mikä niistä on tällä hetkellä kuumin? Ensimmäisistä lukemista alkaen tämä taulukko järjestää Taškentin, Samarkandin, Buharan, Namanganin ja Nukusin kuumimmasta alkaen."
@@ -1432,11 +1432,11 @@
     "leadEmpty": "Venezuelan kuiva kausi kestää joulukuusta huhtikuuhun pasaatituulten alla, ja silloin alangot paahtuvat kovimmin. Heti kun lukemat saapuvat, Maracaibo, Barquisimeto, Barinas, Maturín ja Ciudad Guayana luetellaan kuumin ensin."
   },
   "heatwave-vietnam": {
-    "title": "Helleaalto Vietnamissa – reaaliaikaiset lämpötilat",
+    "title": "Helleaalto Vietnamissa — reaaliaikaiset lämpötilat",
     "label": "Vietnam",
-    "metaTitle": "Helleaalto Vietnamissa – kuumimmat kaupungit nyt",
+    "metaTitle": "Helleaalto Vietnamissa — kuumimmat kaupungit nyt",
     "metaDesc": "Vietnamin reaaliaikainen hellelista: mitkä kaupungit ovat kuumimpia, kun gió Lào yltää Keski-Vietnamin pohjoisiin maakuntiin ja Punaisenjoen suistoon, tunneittain.",
-    "leadCity": "Gió Lào saavuttaa ensimmäisenä Keski-Vietnamin pohjoiset maakunnat – laosilainen tuuli, joka ylittää vuoret ja jättää sateensa niiden taakse – ja sieltä helle työntyy pohjoiseen Punaisenjoen suistoon. Pahiten siitä kärsii {city}, jossa on {value} °C, ensimmäisenä maan {count} kuumimman kaupungin joukossa; järjestys muuttuu jokaisen tuntilukeman myötä.",
+    "leadCity": "Gió Lào saavuttaa ensimmäisenä Keski-Vietnamin pohjoiset maakunnat — laosilainen tuuli, joka ylittää vuoret ja jättää sateensa niiden taakse — ja sieltä helle työntyy pohjoiseen Punaisenjoen suistoon. Pahiten siitä kärsii {city}, jossa on {value} °C, ensimmäisenä maan {count} kuumimman kaupungin joukossa; järjestys muuttuu jokaisen tuntilukeman myötä.",
     "leadEmpty": "Punaisenjoen suisto ja Keski-Vietnamin pohjoinen rannikko yltävät harvoin huippuunsa yhtä aikaa. Heti kun ensimmäiset lämpötilalukemat saapuvat, tämä reaaliaikainen listaus järjestää Hanoin, Hải Phòngin, Thanh Hóan ja Vinhin sekä muut kuumin kaupunki ensin."
   },
   "heatwave-zambia": {
@@ -1448,15 +1448,15 @@
     "leadEmpty": "Lokakuu on Sambian kuuma kuukausi, pitkä odotus ennen sateiden puhkeamista. Lusaka, Livingstone, Mongu, Chipata ja Kasama järjestetään kuumimmasta alaspäin heti kun lukemia on käytettävissä."
   },
   "heatwave-zimbabwe": {
-    "title": "Helleaalto Zimbabwessa – reaaliaikaiset lämpötilat",
+    "title": "Helleaalto Zimbabwessa — reaaliaikaiset lämpötilat",
     "label": "Zimbabwe",
-    "metaTitle": "Helleaalto Zimbabwessa – kuumimmat kaupungit reaaliajassa",
+    "metaTitle": "Helleaalto Zimbabwessa — kuumimmat kaupungit reaaliajassa",
     "metaDesc": "Zimbabwen reaaliaikainen kuumuuslista: kuumimmat kaupungit Zambesin laakson alangoilta ylätasangolle, lämpötilan mukaan järjestettynä ja tunneittain päivittyvänä.",
-    "leadCity": "Zimbabwen kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Zambesin laaksosta ja eteläisiltä alangoilta ylös Highveldin tasangolle – tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Zimbabwessa on nyt kuuminta – Zambesin alangoilla vai ylätasangolla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Hararen, Bulawayon, Mutaren ja muut lämpötilan mukaan."
+    "leadCity": "Zimbabwen kuumin paikka juuri nyt on {city}, jossa mitataan {value} °C. Zambesin laaksosta ja eteläisiltä alangoilta ylös Highveldin tasangolle — tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Zimbabwessa on nyt kuuminta — Zambesin alangoilla vai ylätasangolla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Hararen, Bulawayon, Mutaren ja muut lämpötilan mukaan."
   },
   "heavy-rain-argentina": {
-    "title": "Rankkasateet Argentiinassa — Live-lista",
+    "title": "Rankkasateet Argentiinassa — reaaliaikainen listaus",
     "label": "Argentiina",
     "metaTitle": "Rankkasateet Argentiinassa — sateisimmat kaupungit livenä",
     "metaDesc": "Argentiinan live-sadelista: missä seuraavat kaksi tuntia tuovat eniten vettä, Litoralista ja Pampalta kuivaan Cuyoon, päivittyy tunneittain.",
@@ -1464,20 +1464,20 @@
     "leadEmpty": "Pampa tuottaa sadetta määrällä eikä tiheydellä: kesäinen ukkoslinja voi kaataa sata millimetriä yhteen kaupunkiin ja ohittaa seuraavan kuivin jaloin. Kun nowcast saapuu, lista järjestää Buenos Airesin, Rosarion, Córdoban, Posadasin ja muut millimetrien mukaan."
   },
   "heavy-rain-bangladesh": {
-    "title": "Rankkasateet Bangladeshissa – reaaliaikainen sadelista",
+    "title": "Rankkasateet Bangladeshissa — reaaliaikainen sadelista",
     "label": "Bangladesh",
-    "metaTitle": "Rankkasateet Bangladeshissa – sateisimmat kaupungit",
+    "metaTitle": "Rankkasateet Bangladeshissa — sateisimmat kaupungit",
     "metaDesc": "Bangladeshin reaaliaikainen sade-ennuste kaikille, jotka ajoittavat matkansa kuurojen väliin, koillisen haor-kosteikoilta Bengalinlahden rannikolle, tunneittain.",
     "leadCity": "Eniten vettä saa juuri nyt {city}, jonne odotetaan {value} mm nowcast-jakson aikana. Meghalayan kukkuloihin patoutuva monsuuni-ilma pitää Sylhetin haor-kosteikot ja Chattogramin rannikon kaikkein sateisimpina, ja tässä luetellut {count} kaupunkia järjestetään uudelleen joka tunti.",
     "leadEmpty": "Kalbaishakhi-puuskamyrskyt keväällä ja monsuunikuurot kesällä voivat osua lähes mihin tahansa suistossa. Kun nowcast täyttyy, tämä listaus järjestää Sylhetin, Chattogramin, Cox's Bazarin, Barishalin ja muut odotettavissa olevan sademäärän mukaan."
   },
   "heavy-rain-brazil": {
-    "title": "Rankkasateet Brasiliassa – reaaliaikainen seuranta",
+    "title": "Rankkasateet Brasiliassa — reaaliaikainen seuranta",
     "label": "Brasilia",
-    "metaTitle": "Rankkasateet Brasiliassa – missä sataa kovimmin reaaliajassa",
+    "metaTitle": "Rankkasateet Brasiliassa — missä sataa kovimmin reaaliajassa",
     "metaDesc": "Brasilian reaaliaikainen sadelista: missä trooppiset kaatosateet ovat rankimmillaan juuri nyt, Amazonilta eteläiselle rannikolle, tunneittain päivittyvänä.",
-    "leadCity": "Brasilian sateisin paikka juuri nyt on {city}, jonne on kertynyt {value} mm nowcast-jakson aikana. Amazonin altaasta sateen kastelemalle eteläiselle rannikolle – tämä reaaliaikainen lista kokoaa maan {count} sateisinta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Brasiliassa sataa nyt kovimmin – Amazonilla vai eteläisellä rannikolla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Belémin, Manausin, Rio de Janeiron, Blumenaun ja muut sademäärän mukaan."
+    "leadCity": "Brasilian sateisin paikka juuri nyt on {city}, jonne on kertynyt {value} mm nowcast-jakson aikana. Amazonin altaasta sateen kastelemalle eteläiselle rannikolle — tämä reaaliaikainen lista kokoaa maan {count} sateisinta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Brasiliassa sataa nyt kovimmin — Amazonilla vai eteläisellä rannikolla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Belémin, Manausin, Rio de Janeiron, Blumenaun ja muut sademäärän mukaan."
   },
   "heavy-rain-cameroon": {
     "title": "Kaatosateet Kamerunissa — reaaliaikainen sadelistaus",
@@ -1488,7 +1488,7 @@
     "leadEmpty": "Missä Kamerunissa sataa tällä tunnilla kovimmin? Heti kun nowcastilla on lukuja, tämä sivu järjestää Doualan, Kribin, Bamendan, Yaoundén ja Ngaoundérén seuraavaksi odotettujen millimetrien mukaan."
   },
   "heavy-rain-china": {
-    "title": "Rankkasade Kiinassa — liveranking",
+    "title": "Rankkasateet Kiinassa — reaaliaikainen listaus",
     "label": "Kiina",
     "metaTitle": "Rankkasade Kiinassa — märimmät kaupungit livenä",
     "metaDesc": "Sateen liveranking Kiinalle: missä lähimmät kaksi tuntia tuovat eniten vettä, Jangtsen altaasta meiyu-rintaman alta etelärannikolle, päivittyy tunneittain.",
@@ -1512,12 +1512,12 @@
     "leadEmpty": "Costa Ricaan mahtuu muutaman sadan vuoristokilometrin sisään kaksi eri sadejärjestelmää, ja siksi San José, Alajuela, Heredia, Puntarenas ja Pérez Zeledón voivat päätyä tässä lähes mihin järjestykseen tahansa. Taulukko alkaa heti kun datakin alkaa."
   },
   "heavy-rain-denmark": {
-    "title": "Rankkasade Tanskassa — liveranking",
+    "title": "Rankkasateet Tanskassa — reaaliaikainen listaus",
     "label": "Tanska",
     "metaTitle": "Rankkasade Tanskassa — märimmät paikkakunnat livenä",
     "metaDesc": "Sateen liveranking Tanskalle: missä lähimmät kaksi tuntia tuovat eniten vettä, jyllantilaisesta kaatosateesta Kööpenhaminan viemäreihin, päivittyy tunneittain.",
     "leadCity": "{city} saa juuri nyt Tanskan rankimman sateen: {value} mm on odotettavissa kahden tunnin sisällä. Skybrud ehtii tehdä tuhoa minuuteissa täällä, koska maasto on tasaista — se mikä sataa, on mentävä viemäriin sen sijaan että valuisi jonnekin muualle. {count} paikkakuntaa sademäärän mukaan, tunti tunnilta.",
-    "leadEmpty": "Tanskan sadeongelma on kuivatus, ei kaltevuus: 2. heinäkuuta 2011 kaatosade jätti Kööpenhaminaan noin 150 mm parissa tunnissa. Heti kun lyhyen aikavälin ennuste saapuu, ranking järjestää Århusin, Odensen, Aalborgin, Kööpenhaminan ja muut millimetrien mukaan."
+    "leadEmpty": "Tanskan sadeongelma on kuivatus, ei kaltevuus: 2. heinäkuuta 2011 kaatosade jätti Kööpenhaminaan noin 150 mm parissa tunnissa. Heti kun lyhyen aikavälin ennuste saapuu, ranking järjestää Aarhusin, Odensen, Aalborgin, Kööpenhaminan ja muut millimetrien mukaan."
   },
   "heavy-rain-ecuador": {
     "title": "Rankkasateet Ecuadorissa — reaaliaikainen nowcast",
@@ -1552,7 +1552,7 @@
     "leadEmpty": "Roatán ja Bahían saaret saavat saman Karibian kosteuden kuin mannerrannikko, kun taas Tegucigalpa sijaitsee korkealla vuoristoaltaassa. Ensimmäiset luvut järjestävät San Pedro Sulan, La Ceiban, El Progreson, Cholutecan ja pääkaupungin sademäärän mukaan."
   },
   "heavy-rain-iceland": {
-    "title": "Rankkasade Islannissa — liveranking",
+    "title": "Rankkasateet Islannissa — reaaliaikainen listaus",
     "label": "Islanti",
     "metaTitle": "Rankkasade Islannissa — märimmät paikat livenä",
     "metaDesc": "Sateen liveranking Islannille: missä lähimmät kaksi tuntia tuovat eniten vettä, jäätiköiden alaiselta etelärannikolta kuivemmalle pohjoiselle, päivittyy tunneittain.",
@@ -1560,28 +1560,28 @@
     "leadEmpty": "Vík í Mýrdal saa reilusti yli 2 000 mm vuodessa, kun taas Akureyri parisataa kilometriä pohjoisempana jäätiköiden takana saa murto-osan. Heti kun lyhyen aikavälin ennuste saapuu, ranking näyttää tämän päivän jaon."
   },
   "heavy-rain-india": {
-    "title": "Rankkasateet Intiassa – reaaliaikainen seuranta",
+    "title": "Rankkasateet Intiassa — reaaliaikainen seuranta",
     "label": "Intia",
-    "metaTitle": "Rankkasateet Intiassa – missä sataa kovimmin reaaliajassa",
+    "metaTitle": "Rankkasateet Intiassa — missä sataa kovimmin reaaliajassa",
     "metaDesc": "Intian reaaliaikainen sadelista: missä monsuuni kaataa vettä kovimmin juuri nyt, Länsi-Ghateilta koilliseen, tunneittain päivittyvänä.",
-    "leadCity": "Intian sateisin paikka juuri nyt on {city}, jonne on kertynyt {value} mm nowcast-jakson aikana. Länsi-Ghateilta monsuunin kastelemaan koilliseen – tämä reaaliaikainen lista kokoaa maan {count} sateisinta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Intiassa sataa nyt kovimmin – Länsi-Ghateilla vai koillisessa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Mumbain, Kochin, Guwahatin, Kolkatan ja muut sademäärän mukaan."
+    "leadCity": "Intian sateisin paikka juuri nyt on {city}, jonne on kertynyt {value} mm nowcast-jakson aikana. Länsi-Ghateilta monsuunin kastelemaan koilliseen — tämä reaaliaikainen lista kokoaa maan {count} sateisinta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Intiassa sataa nyt kovimmin — Länsi-Ghateilla vai koillisessa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Mumbain, Kochin, Guwahatin, Kolkatan ja muut sademäärän mukaan."
   },
   "heavy-rain-indonesia": {
-    "title": "Rankkasateet Indonesiassa – reaaliaikainen seuranta",
+    "title": "Rankkasateet Indonesiassa — reaaliaikainen seuranta",
     "label": "Indonesia",
-    "metaTitle": "Rankkasateet Indonesiassa – missä sataa kovimmin reaaliajassa",
+    "metaTitle": "Rankkasateet Indonesiassa — missä sataa kovimmin reaaliajassa",
     "metaDesc": "Indonesian reaaliaikainen sadelista: missä trooppiset kaatosateet ovat rankimmillaan juuri nyt Jaavalla, Sumatralla ja muualla, tunneittain päivittyvänä.",
-    "leadCity": "Indonesian sateisin paikka juuri nyt on {city}, jonne on kertynyt {value} mm nowcast-jakson aikana. Jaavan, Sumatran ja saariston trooppisella vyöhykkeellä – tämä reaaliaikainen lista kokoaa maan {count} sateisinta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Indonesiassa sataa nyt kovimmin – Jaavalla vai Sumatralla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Jakartan, Bandungin, Medanin, Surabajan ja muut sademäärän mukaan."
+    "leadCity": "Indonesian sateisin paikka juuri nyt on {city}, jonne on kertynyt {value} mm nowcast-jakson aikana. Jaavan, Sumatran ja saariston trooppisella vyöhykkeellä — tämä reaaliaikainen lista kokoaa maan {count} sateisinta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Indonesiassa sataa nyt kovimmin — Jaavalla vai Sumatralla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Jakartan, Bandungin, Medanin, Surabajan ja muut sademäärän mukaan."
   },
   "heavy-rain-japan": {
-    "title": "Rankkasateet Japanissa – reaaliaikainen seuranta",
+    "title": "Rankkasateet Japanissa — reaaliaikainen seuranta",
     "label": "Japani",
-    "metaTitle": "Rankkasateet Japanissa – missä sataa kovimmin reaaliajassa",
+    "metaTitle": "Rankkasateet Japanissa — missä sataa kovimmin reaaliajassa",
     "metaDesc": "Japanin reaaliaikainen sadelista: missä baiu-rintaman ja taifuunien sateet ovat rankimmillaan juuri nyt, Kyūshūlta pohjoiseen, tunneittain päivittyvänä.",
-    "leadCity": "Japanin sateisin paikka juuri nyt on {city}, jonne on kertynyt {value} mm nowcast-jakson aikana. Baiu-saderintaman ja ohittavien taifuunien kastellessa saaristoa – tämä reaaliaikainen lista kokoaa maan {count} sateisinta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Japanissa sataa nyt kovimmin – Kyūshūlla vai Tyynenmeren rannikolla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Tokion, Osakan, Fukuokan, Kagoshiman ja muut sademäärän mukaan."
+    "leadCity": "Japanin sateisin paikka juuri nyt on {city}, jonne on kertynyt {value} mm nowcast-jakson aikana. Baiu-saderintaman ja ohittavien taifuunien kastellessa saaristoa — tämä reaaliaikainen lista kokoaa maan {count} sateisinta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Japanissa sataa nyt kovimmin — Kyūshūlla vai Tyynenmeren rannikolla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Tokion, Osakan, Fukuokan, Kagoshiman ja muut sademäärän mukaan."
   },
   "heavy-rain-kenya": {
     "title": "Rankkasateet Keniassa — sademäärät reaaliajassa",
@@ -1592,15 +1592,15 @@
     "leadEmpty": "Mikä Kenian kaupungeista on rankimman kaatosateen alla — lännen järvenranta vai Aberdaren vuoriston alarinteet? Kun nowcast saapuu, tämä listaus järjestää Nairobin, Kisumun, Eldoretin, Nakurun ja Mombasan sademäärän mukaan."
   },
   "heavy-rain-malaysia": {
-    "title": "Rankkasateet Malesiassa – reaaliaikainen sadelista",
+    "title": "Rankkasateet Malesiassa — reaaliaikainen sadelista",
     "label": "Malesia",
-    "metaTitle": "Rankkasateet Malesiassa – sateisimmat kaupungit",
+    "metaTitle": "Rankkasateet Malesiassa — sateisimmat kaupungit",
     "metaDesc": "Malesian reaaliaikainen sadelista kaikille, jotka seuraavat itärannikon tengkujuh-kaatosateita tai Sarawakin iltapäivämyrskyjä, uudelleen järjestettynä joka tunti.",
-    "leadCity": "Yksikään Malesian kaupunki ei ole juuri nyt märempi kuin {city}, jonne odotetaan {value} mm nowcast-jakson aikana. Koillismonsuunin kourissa olevalta Kelantanin rannikolta Sarawakin jokikaupunkeihin – tämä reaaliaikainen listaus järjestää maan {count} sateisinta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Kummalla puolella maata sataa tällä hetkellä – tengkujuhin liottamalla itärannikolla vai Etelä-Kiinan meren toisella rannalla? Heti kun lukemat saapuvat, tämä listaus järjestää Kuantanin, Kota Bharun, Kuchingin, Sandakanin ja muut sademäärän mukaan."
+    "leadCity": "Yksikään Malesian kaupunki ei ole juuri nyt märempi kuin {city}, jonne odotetaan {value} mm nowcast-jakson aikana. Koillismonsuunin kourissa olevalta Kelantanin rannikolta Sarawakin jokikaupunkeihin — tämä reaaliaikainen listaus järjestää maan {count} sateisinta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Kummalla puolella maata sataa tällä hetkellä — tengkujuhin liottamalla itärannikolla vai Etelä-Kiinan meren toisella rannalla? Heti kun lukemat saapuvat, tämä listaus järjestää Kuantanin, Kota Bharun, Kuchingin, Sandakanin ja muut sademäärän mukaan."
   },
   "heavy-rain-mexico": {
-    "title": "Rankkasateet Meksikossa — Live-lista",
+    "title": "Rankkasateet Meksikossa — reaaliaikainen listaus",
     "label": "Meksiko",
     "metaTitle": "Rankkasateet Meksikossa — sateisimmat kaupungit livenä",
     "metaDesc": "Meksikon live-sadelista: missä seuraavat kaksi tuntia tuovat eniten vettä, Meksikonlahden rannikolta Tyynenmeren rinteille kesämonsuunin alla, päivittyy tunneittain.",
@@ -1624,7 +1624,7 @@
     "leadEmpty": "Nigerian rankin sade voi seuraavan parin tunnin aikana osua minne tahansa rannikon vesiväyliltä Mambillan ylängöille. Kun nowcast päivittyy, tämä listaus luettelee Port Harcourtin, Warrin, Calabarin ja Uyon odotetun sademäärän mukaan."
   },
   "heavy-rain-norway": {
-    "title": "Rankkasade Norjassa — liveranking",
+    "title": "Rankkasateet Norjassa — reaaliaikainen listaus",
     "label": "Norja",
     "metaTitle": "Rankkasade Norjassa — märimmät paikkakunnat livenä",
     "metaDesc": "Sateen liveranking Norjalle: missä lähimmät kaksi tuntia tuovat eniten vettä, kun atlanttinen kosteus nousee länsirinteitä ylös, päivittyy tunneittain.",
@@ -1632,7 +1632,7 @@
     "leadEmpty": "Bergeniin tulee noin 2 250 mm vuodessa, ja kerran siellä oli 85 päivää putkeen ilman yhtäkään poutaista — länsirinteet vääntävät kuiviin jokaisen atlanttisen rintaman, joka niille asti pääsee. Heti kun lyhyen aikavälin ennuste saapuu, ranking järjestää Bergenin, Ålesundin, Florøn, Stavangerin ja muut millimetrien mukaan."
   },
   "heavy-rain-pakistan": {
-    "title": "Rankkasateet Pakistanissa — Live-lista",
+    "title": "Rankkasateet Pakistanissa — reaaliaikainen listaus",
     "label": "Pakistan",
     "metaTitle": "Rankkasateet Pakistanissa — sateisimmat kaupungit livenä",
     "metaDesc": "Pakistanin live-sadelista: missä seuraavat kaksi tuntia tuovat eniten vettä, Punjabin tasangolta Sindhin suistoon kesämonsuunin alla, päivittyy tunneittain.",
@@ -1648,31 +1648,31 @@
     "leadEmpty": "Panaman Karibian puoli tuskin tuntee kuivaa kautta, kun taas Tyynenmeren tasangoilla sellainen alkaa tammikuussa. Colón, Changuinola, David, Santiago ja La Chorrera ottavat paikkansa alla olevassa listauksessa heti kun ensimmäiset millimetrit ovat koossa."
   },
   "heavy-rain-philippines": {
-    "title": "Rankkasateet Filippiineillä – reaaliaikainen seuranta",
+    "title": "Rankkasateet Filippiineillä — reaaliaikainen seuranta",
     "label": "Filippiinit",
-    "metaTitle": "Rankkasateet Filippiineillä – missä sataa kovimmin reaaliajassa",
+    "metaTitle": "Rankkasateet Filippiineillä — missä sataa kovimmin reaaliajassa",
     "metaDesc": "Filippiinien reaaliaikainen sadelista: missä monsuuni- ja taifuunisateet ovat rankimmillaan juuri nyt eri puolilla saaria, tunneittain päivittyvänä.",
-    "leadCity": "Filippiinien sateisin paikka juuri nyt on {city}, jonne on kertynyt {value} mm nowcast-jakson aikana. Habagat-monsuunin ja ohittavien taifuunien kastellessa saaria – tämä reaaliaikainen lista kokoaa maan {count} sateisinta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Filippiineillä sataa nyt kovimmin – Luzonilla vai Visayasilla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Manilan, Baguion, Cebun, Davaon ja muut sademäärän mukaan."
+    "leadCity": "Filippiinien sateisin paikka juuri nyt on {city}, jonne on kertynyt {value} mm nowcast-jakson aikana. Habagat-monsuunin ja ohittavien taifuunien kastellessa saaria — tämä reaaliaikainen lista kokoaa maan {count} sateisinta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Filippiineillä sataa nyt kovimmin — Luzonilla vai Visayasilla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Manilan, Baguion, Cebun, Davaon ja muut sademäärän mukaan."
   },
   "heavy-rain-singapore": {
-    "title": "Rankkasateet Singaporessa – reaaliaikainen sadelista",
+    "title": "Rankkasateet Singaporessa — reaaliaikainen sadelista",
     "label": "Singapore",
-    "metaTitle": "Rankkasateet Singaporessa – sateisimmat alueet",
+    "metaTitle": "Rankkasateet Singaporessa — sateisimmat alueet",
     "metaDesc": "Singaporen kaupunginosien reaaliaikainen sade-ennuste: nopea tarkistus siitä, mitkä alueet saavat kuuron muun saaren pysyessä kuivana, tunneittain päivittyen.",
     "leadCity": "Singaporen sade keskittyy juuri nyt alueelle {city}, jonne kertyy {value} mm nowcast-jakson aikana. Aamuyön Sumatran puuskarintama Malakansalmelta voi kastella yhden asuinalueen ja jättää naapurin koskematta, joten kaikki {count} kaupunginosaa on lueteltu järjestyksessä ja päivitetään tunneittain.",
     "leadEmpty": "Sade tulee täällä laikuittain: saaren keskiosassa voi kaataa, kun itäiset asuinalueet pysyvät kuivina. Kun nowcast tuottaa ensimmäiset lukemansa, tämä listaus järjestää Bukit Timahin, Ang Mo Kion, Clementin ja Changin sekä muut sademäärän mukaan."
   },
   "heavy-rain-sri-lanka": {
-    "title": "Rankkasateet Sri Lankassa – reaaliaikainen sadeseuranta",
+    "title": "Rankkasateet Sri Lankassa — reaaliaikainen sadeseuranta",
     "label": "Sri Lanka",
-    "metaTitle": "Rankkasateet Sri Lankassa – sateisimmat kaupungit",
+    "metaTitle": "Rankkasateet Sri Lankassa — sateisimmat kaupungit",
     "metaDesc": "Sri Lankan reaaliaikainen sade-ennuste kaikille, jotka seuraavat, kumpi saa kovemman ryöpyn, märkä vyöhyke vai itäiset alangot, uudelleen järjestettynä joka tunti.",
-    "leadCity": "Sri Lankan rankimmat sateet osuvat juuri nyt kaupunkiin {city} – sinne on tulossa {value} mm seuraavan parin tunnin aikana. Pilvet voivat olla patoutuneina märän vyöhykkeen kukkuloihin Ratnapuran takana tai ratsastaa koillismonsuunilla Batticaloan rannikolle; kummin tahansa, saaren {count} sateisinta kaupunkia vaihtavat järjestystä jokaisen tunnin nowcastin myötä.",
+    "leadCity": "Sri Lankan rankimmat sateet osuvat juuri nyt kaupunkiin {city} — sinne on tulossa {value} mm seuraavan parin tunnin aikana. Pilvet voivat olla patoutuneina märän vyöhykkeen kukkuloihin Ratnapuran takana tai ratsastaa koillismonsuunilla Batticaloan rannikolle; kummin tahansa, saaren {count} sateisinta kaupunkia vaihtavat järjestystä jokaisen tunnin nowcastin myötä.",
     "leadEmpty": "Sataako saarella kovimmin lounaisella märällä vyöhykkeellä vai itäisillä tasangoilla? Listaus täyttyy ensimmäisen nowcastin myötä: Colombo, Ratnapura, Galle, Kalutara ja Matara, sateisin kaupunki ensin."
   },
   "heavy-rain-sweden": {
-    "title": "Rankkasade Ruotsissa — liveranking",
+    "title": "Rankkasateet Ruotsissa — reaaliaikainen listaus",
     "label": "Ruotsi",
     "metaTitle": "Rankkasade Ruotsissa — märimmät paikkakunnat livenä",
     "metaDesc": "Sateen liveranking Ruotsille: missä lähimmät kaksi tuntia tuovat eniten vettä, sisämaan paikallaan seisovasta kesäukkosesta länsirannikon atlanttisiin rintamiin, päivittyy tunneittain.",
@@ -1680,9 +1680,9 @@
     "leadEmpty": "Paikallaan seisova ukkonen voi kaataa kuukauden sateet yhdelle ruotsalaiselle paikkakunnalle naapurin pysyessä kuivana — siksi tässä järjestetään paikkakunta kerrallaan eikä lääneittäin. Luvut tulevat ennusteen mukana."
   },
   "heavy-rain-taiwan": {
-    "title": "Kaatosateet Taiwanissa – reaaliaikainen sadeseuranta",
+    "title": "Kaatosateet Taiwanissa — reaaliaikainen sadeseuranta",
     "label": "Taiwan",
-    "metaTitle": "Kaatosateet Taiwanissa – saaren sadelista reaaliajassa",
+    "metaTitle": "Kaatosateet Taiwanissa — saaren sadelista reaaliajassa",
     "metaDesc": "Taiwanin suurimpien kaupunkien sade-ennuste, joka seuraa luumusateita, kesän taifuuneja ja koillismonsuunia, koottuna joka tunti tuoreista lukemista.",
     "leadCity": "Taiwanin rankin sade on kaupungin {city} yllä, jonne odotetaan {value} mm nowcast-jakson aikana. Tuli se sitten alkukesän luumusateista, ohittavasta taifuunista tai koillismonsuunista, joka patoaa pilvet Lanyangin tasangon takaisiin kukkuloihin, {count} sateisinta kaupunkia päivittyvät tasatunnein.",
     "leadEmpty": "Keelung ja Lanyangin tasanko saavat saaren sateisimmat kelit useammin kuin mikään muu seutu. Kun nowcast-lukemat saapuvat, tämä taulu järjestää Keelungin, Yilanin, Hualienin, Pingtungin ja muut odotettavissa olevan sateen mukaan."
@@ -1704,25 +1704,25 @@
     "leadEmpty": "Ugandan sateet tulevat kahtena kautena, suunnilleen maalis–toukokuussa ja uudelleen syyskuusta marraskuuhun, kun taas pohjoinen Karamojan seutu kuivuu joulukuusta alkaen. Ensimmäiset nowcast-arvot asettavat Kampalan, Entebben, Jinjan, Mbalen ja Gulun sademäärän mukaiseen järjestykseen."
   },
   "heavy-rain-uk": {
-    "title": "Rankkasateet Britanniassa – reaaliaikainen seuranta",
-    "label": "Iso-Britannia",
-    "metaTitle": "Rankkasateet Britanniassa – missä sataa kovimmin reaaliajassa",
-    "metaDesc": "Ison-Britannian reaaliaikainen sadelista: missä Atlantin rintamat kaatavat eniten vettä juuri nyt, läntisiltä kukkuloilta itään, tunneittain päivittyvänä.",
-    "leadCity": "Britannian sateisin paikka juuri nyt on {city}, jonne on kertynyt {value} mm nowcast-jakson aikana. Atlantin rintamien kasautuessa läntisille kukkuloille – tämä reaaliaikainen lista kokoaa maan {count} sateisinta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Britanniassa sataa nyt kovimmin – läntisillä kukkuloilla vai etelässä? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Cardiffin, Manchesterin, Glasgow'n, Belfastin ja muut sademäärän mukaan."
+    "title": "Rankkasateet Yhdistyneessä kuningaskunnassa — reaaliaikainen seuranta",
+    "label": "Yhdistynyt kuningaskunta",
+    "metaTitle": "Rankkasateet Yhdistyneessä kuningaskunnassa — missä sataa kovimmin reaaliajassa",
+    "metaDesc": "Yhdistyneen kuningaskunnan reaaliaikainen sadelista: missä Atlantin rintamat kaatavat eniten vettä juuri nyt, läntisiltä kukkuloilta itään, tunneittain päivittyvänä.",
+    "leadCity": "Yhdistyneen kuningaskunnan sateisin paikka juuri nyt on {city}, jonne on kertynyt {value} mm nowcast-jakson aikana. Atlantin rintamien kasautuessa läntisille kukkuloille — tämä reaaliaikainen lista kokoaa maan {count} sateisinta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Yhdistyneessä kuningaskunnassa sataa nyt kovimmin — läntisillä kukkuloilla vai etelässä? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Cardiffin, Manchesterin, Glasgow'n, Belfastin ja muut sademäärän mukaan."
   },
   "heavy-rain-vietnam": {
-    "title": "Rankkasateet Vietnamissa – reaaliaikainen sadelista",
+    "title": "Rankkasateet Vietnamissa — reaaliaikainen sadelista",
     "label": "Vietnam",
-    "metaTitle": "Rankkasateet Vietnamissa – sademäärät kaupungeittain",
+    "metaTitle": "Rankkasateet Vietnamissa — sademäärät kaupungeittain",
     "metaDesc": "Vietnamin nowcast-sadelista kaikille, jotka seuraavat keskistä rannikkoa, jossa Trường Sơnin rinteisiin patoutuvat pilvet purkavat maan rankimmat sateet.",
     "leadCity": "Kovimmin sataa kaupungissa {city}, jonne nowcast ennustaa {value} mm seuraavan parin tunnin aikana. Keskisellä rannikolla Trường Sơnin rinteisiin patoutuva ja Hải Vânin solan läpi kanavoituva pilvimassa voi tulvittaa kadut tunnissa, joten nämä {count} kaupunkia päivittyvät tunneittain.",
     "leadEmpty": "Onko rankin sade Hải Vânin solan yllä vai kauempana etelässä rannikolla? Kun nowcast-lukemat saapuvat, tämä reaaliaikainen taulu listaa kaupungit Huế, Đà Nẵng, Quy Nhơn ja Nha Trang sekä muut seuraavan parin tunnin sateen mukaan."
   },
   "mugginess-hong-kong": {
-    "title": "Tunkkaisuus Hongkongissa – reaaliaikainen kastepistelista",
+    "title": "Tunkkaisuus Hongkongissa — reaaliaikainen kastepistelista",
     "label": "Hongkong",
-    "metaTitle": "Tunkkaisuus Hongkongissa – missä ilma on raskainta",
+    "metaTitle": "Tunkkaisuus Hongkongissa — missä ilma on raskainta",
     "metaDesc": "Suhteellinen kosteus peittää sen, kastepiste ei: tämä listaus näyttää, missä Hongkongin piireissä ilma on juuri nyt raskainta, koottuna tasatunnein.",
     "leadCity": "Alueella {city} kastepiste on kivunnut lukemaan {value} °C, korkeammalle kuin missään muualla Hongkongissa juuri nyt. Kevään etelätuulet ajavat lämmintä Etelä-Kiinan meren ilmaa vielä talvesta viileän maan ylle, ja sumu muodostuu Lantaun ja Helmijoen suiston ylle viikkoja ennen kesämonsuunin alkua; {count} piiriä, kirjoitettuna uusiksi joka tunti.",
     "leadEmpty": "Kevään kosteat etelätuulet ja kesämonsuuni jättävät alueen tahmeaksi päiväkausiksi kerrallaan. Kun ensimmäiset lukemat saapuvat, tämä listaus järjestää Tsim Sha Tsuin, Kwun Tongin, Tuen Munin, Cheung Chaun ja muut kastepisteen mukaan."
@@ -1760,28 +1760,28 @@
     "leadEmpty": "PAGASA varoittaa lämpöindeksistä eikä lämpötilasta, sillä juuri 34 °C ja noin 25 °C:n kastepiste ajavat ihmiset sisätiloihin. Heti kun mittaukset saapuvat, tämä listaus asettaa Manilan, Cebun, Davaon, Zamboangan ja muut sen mukaan, kuinka tukalalta ilma tuntuu."
   },
   "mugginess-singapore": {
-    "title": "Tunkkaisuus Singaporessa – reaaliaikainen kastepiste",
+    "title": "Tunkkaisuus Singaporessa — reaaliaikainen kastepiste",
     "label": "Singapore",
-    "metaTitle": "Tunkkaisuus Singaporessa – tukalimmat alueet nyt",
-    "metaDesc": "Singaporen kastepiste laskee tuskin lainkaan pimeän tultua, joten keskiyö voi tuntua yhtä tukalalta kuin iltapäivä – kaupunginosat järjestetään uudelleen tunneittain.",
-    "leadCity": "Salmet tekevät täällä työn: lämmin vesi pohjoisessa Johorinsalmessa ja etelässä Singaporensalmessa pitää ilman raskaana vuodenajasta riippumatta, ja tällä tunnilla tukalimmalta tuntuu {city}, jonka kastepiste on {value} °C – kaikki {count} kaupunginosaa ja suunnittelualuetta järjestetään uudelleen joka tunti.",
+    "metaTitle": "Tunkkaisuus Singaporessa — tukalimmat alueet nyt",
+    "metaDesc": "Singaporen kastepiste laskee tuskin lainkaan pimeän tultua, joten keskiyö voi tuntua yhtä tukalalta kuin iltapäivä — kaupunginosat järjestetään uudelleen tunneittain.",
+    "leadCity": "Salmet tekevät täällä työn: lämmin vesi pohjoisessa Johorinsalmessa ja etelässä Singaporensalmessa pitää ilman raskaana vuodenajasta riippumatta, ja tällä tunnilla tukalimmalta tuntuu {city}, jonka kastepiste on {value} °C — kaikki {count} kaupunginosaa ja suunnittelualuetta järjestetään uudelleen joka tunti.",
     "leadEmpty": "Näinkin pienellä saarella yksi alue on aina muita raskaampi. Heti kun kastepistelukemat alkavat saapua, Woodlands, Yishun, Tampines, Jurong West ja muut asettuvat tähän järjestykseen tunkkaisin ensin."
   },
   "mugginess-south-korea": {
-    "title": "Tunkkaisuus Etelä-Koreassa – reaaliaikainen kastepistelista",
+    "title": "Tunkkaisuus Etelä-Koreassa — reaaliaikainen kastepistelista",
     "label": "Etelä-Korea",
-    "metaTitle": "Tunkkaisuus Etelä-Koreassa – missä ilma on raskainta",
-    "metaDesc": "Kastepistelista jangma-viikoille, jolloin etelärannikko ja Jeju eivät enää viilene öisin ja merellinen ilma käy raskaaksi – järjestys uusitaan tunneittain.",
-    "leadCity": "Tunkkaisuus on huipussaan kaupungissa {city}, jonka kastepiste on {value} °C – korkein koko Etelä-Koreassa. Kun jangma-rintama pysähtyy etelärannikon ylle, lämmin merellinen ilma pitää yöt raskaina Jejulta Korean eteläiselle merelle asti, ja tämä reaaliaikainen listaus järjestää {count} tukalinta kaupunkia tunneittain päivittyen.",
+    "metaTitle": "Tunkkaisuus Etelä-Koreassa — missä ilma on raskainta",
+    "metaDesc": "Kastepistelista jangma-viikoille, jolloin etelärannikko ja Jeju eivät enää viilene öisin ja merellinen ilma käy raskaaksi — järjestys uusitaan tunneittain.",
+    "leadCity": "Tunkkaisuus on huipussaan kaupungissa {city}, jonka kastepiste on {value} °C — korkein koko Etelä-Koreassa. Kun jangma-rintama pysähtyy etelärannikon ylle, lämmin merellinen ilma pitää yöt raskaina Jejulta Korean eteläiselle merelle asti, ja tämä reaaliaikainen listaus järjestää {count} tukalinta kaupunkia tunneittain päivittyen.",
     "leadEmpty": "Jangman aikaan yöt eivät juuri viilene etelärannikolla. Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Busanin, Yeosun, Mokpon, Jejun ja muut kastepisteen mukaan raskain ilma kärjessä."
   },
   "mugginess-taiwan": {
-    "title": "Tahmea ilma Taiwanissa – reaaliaikainen kastepisteseuranta",
+    "title": "Tahmea ilma Taiwanissa — reaaliaikainen kastepisteseuranta",
     "label": "Taiwan",
-    "metaTitle": "Tahmea ilma Taiwanissa – korkeimmat kastepisteet",
+    "metaTitle": "Tahmea ilma Taiwanissa — korkeimmat kastepisteet",
     "metaDesc": "Taiwanin kastepistelista näyttää, mitkä kaupungit muuttuvat tukaliksi ensimmäisinä: yleensä Chiananin tasanko ja lämmin lounaisrannikko Kaohsiungin seudulla.",
     "leadCity": "Sakeinta ilma on kaupungissa {city}, jonka kastepiste on {value} °C. Kravun kääntöpiirin eteläpuolella Taiwaninsalmen lämmin vesi pitää Chiananin tasangon kosteudesta raskaana, ja yli 24 °C:n lukemaa useimmat kutsuvat tukalaksi; {count} kaupunkia, laskettuna uudelleen joka tunti.",
-    "leadEmpty": "Mikä kolkka Taiwania tuntuu tänä yönä tukalimmalta – Chiananin tasanko vai Taichungin allas? Kun kastepistelukemat saapuvat, tämä reaaliaikainen listaus järjestää Kaohsiungin, Tainanin, Chiayin, Taichungin ja muut ilman raskauden mukaan."
+    "leadEmpty": "Mikä kolkka Taiwania tuntuu tänä yönä tukalimmalta — Chiananin tasanko vai Taichungin allas? Kun kastepistelukemat saapuvat, tämä reaaliaikainen listaus järjestää Kaohsiungin, Tainanin, Chiayin, Taichungin ja muut ilman raskauden mukaan."
   },
   "mugginess-thailand": {
     "title": "Helteinen kosteus Thaimaassa — kastepisteen live-listaus",
@@ -1800,9 +1800,9 @@
     "leadEmpty": "Missä Yhdysvallat on tunkkaisimmillaan juuri nyt — Meksikonlahden rannikolla vai Keskilännessä? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Houstonin, New Orleansin, Miamin, Chicagon ja muut kastepisteen mukaan."
   },
   "mugginess-vietnam": {
-    "title": "Tunkkaisuus Vietnamissa – reaaliaikainen kastepistelista",
+    "title": "Tunkkaisuus Vietnamissa — reaaliaikainen kastepistelista",
     "label": "Vietnam",
-    "metaTitle": "Tunkkaisuus Vietnamissa – kastepisteet etelässä",
+    "metaTitle": "Tunkkaisuus Vietnamissa — kastepisteet etelässä",
     "metaDesc": "Vietnamin kastepistelista: raskain ilma lepää yleensä Mekongin suistolla ja Thaimaanlahdelle avautuvalla rannikolla, ja tämä sivu näyttää, missä se juuri nyt on.",
     "leadCity": "Missään Vietnamissa ei tunnu juuri nyt raskaammalta kuin {city}, jonka kastepiste on {value} °C. Kun lounaismonsuuni kuljettaa Thaimaanlahden ilmaa Mekongin suiston ylle, kaikki yli 24 °C:n lukemat tuntuvat tukalilta eivätkä vain lämpimiltä, joten tämä {count} kaupungin listaus päivittyy tunneittain.",
     "leadEmpty": "Kuinka sakeaa ilma on Mekongin suistolla tänä iltapäivänä? Kun ensimmäiset kastepistelukemat saapuvat, tämä reaaliaikainen listaus asettaa Ho Chi Minhin kaupungin, Biên Hòan, Cần Thơn ja Cà Maun sekä muut järjestykseen sen mukaan, kuinka tukalalta ilma tuntuu."
@@ -1853,7 +1853,7 @@
     "metaTitle": "Siitepöly Japanissa — missä pitoisuus on korkein juuri nyt",
     "metaDesc": "Japanin reaaliaikainen siitepölylistaus: missä heinänuhakuorma on suurin juuri nyt, kun setrin ja sypressin siitepöly saavuttaa huippunsa, päivittyy tunneittain.",
     "leadCity": "Juuri nyt suurin siitepölykuorma Japanissa on paikkakunnalla {city}, {value} siitepölyhiukkasta/m³. Kun sugin (setri) ja hinokin (sypressi) siitepöly pyyhkii yli maan, tämä reaaliaikainen listaus kokoaa {count} kaupunkia, joissa siitepöly on pahin, ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Japanin siitepöly on pahimmillaan juuri nyt — Kantossa vai lännessä? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Tokion, Osakan, Nagoyan, Fukuokan ja muut siitepölypitoisuuden mukaan."
+    "leadEmpty": "Missä Japanin siitepöly on pahimmillaan juuri nyt — Kantōssa vai lännessä? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Tokion, Osakan, Nagoyan, Fukuokan ja muut siitepölypitoisuuden mukaan."
   },
   "pollen-norway": {
     "title": "Siitepöly Norjassa — reaaliaikainen pitoisuuslista",
@@ -1920,7 +1920,7 @@
     "leadEmpty": "Kuinka lämmin Välimeri on Kyproksen ympärillä tänään — eteläisissä lomakohteissa vai läntisillä lahdilla? Kun ensimmäiset lukemat saapuvat, tämä lista asettaa Limassolin, Larnakan, Agia Napan, Protaraksen ja Pafoksen meriveden lämpötilan mukaiseen järjestykseen."
   },
   "sea-temperature-egypt": {
-    "title": "Meriveden lämpötila Egyptissä — live-sijoitus",
+    "title": "Meriveden lämpötila Egyptissä — reaaliaikainen listaus",
     "label": "Egypti",
     "metaTitle": "Meriveden lämpötila Egyptissä — lämpimin uimavesi livenä",
     "metaDesc": "Meriveden lämpötilan live-sijoitus Egyptille: missä vesi on lämpimintä juuri nyt, Välimeren ja Punaisenmeren rannikoilla, päivittyy tunneittain.",
@@ -1960,7 +1960,7 @@
     "leadEmpty": "Missä Espanjan meri on lämpimimmillään juuri nyt — Välimerellä vai Kanariansaarilla? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Málagan, Valencian, Palman, Las Palmasin ja muut meriveden lämpötilan mukaan."
   },
   "sea-temperature-thailand": {
-    "title": "Meriveden lämpötila Thaimaassa — live-sijoitus",
+    "title": "Meriveden lämpötila Thaimaassa — reaaliaikainen listaus",
     "label": "Thaimaa",
     "metaTitle": "Meriveden lämpötila Thaimaassa — lämpimin uimavesi livenä",
     "metaDesc": "Meriveden lämpötilan live-sijoitus Thaimaalle: missä vesi on lämpimintä juuri nyt, Thaimaanlahden ja Andamaninmeren rannikoilla, päivittyy tunneittain.",
@@ -1976,23 +1976,23 @@
     "leadEmpty": "Missä Turkin meri on lämpimimmillään juuri nyt — Egeanmerellä vai Välimeren rannikolla? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Antalyan, Izmirin, Bodrumin, Mersinin ja muut meriveden lämpötilan mukaan."
   },
   "snow-austria": {
-    "title": "Tuoretta lunta Itävallassa – reaaliaikainen lista",
+    "title": "Tuoretta lunta Itävallassa — reaaliaikainen listaus",
     "label": "Itävalta",
-    "metaTitle": "Tuoretta lunta Itävallassa – lumisimmat paikat reaaliajassa",
+    "metaTitle": "Tuoretta lunta Itävallassa — lumisimmat paikat reaaliajassa",
     "metaDesc": "Itävallan reaaliaikainen lumilista: missä sataa nyt eniten tuoretta lunta Tirolissa ja Alpeilla, tunneittain päivittyvänä.",
-    "leadCity": "Eniten tuoretta lunta Itävallassa on juuri nyt paikassa {city}, jonne odotetaan {value} cm tulevan viikon aikana. Arlbergiltä ja Tirolista Tauerneille – tämä reaaliaikainen lista kokoaa maan {count} lumisinta paikkaa ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Itävallassa sataa nyt eniten lunta – Arlbergillä vai Tauerneilla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Innsbruckin, St. Antonin, Söldenin, Lienzin ja muut tuoreen lumen mukaan."
+    "leadCity": "Eniten tuoretta lunta Itävallassa on juuri nyt paikassa {city}, jonne odotetaan {value} cm tulevan viikon aikana. Arlbergiltä ja Tirolista Tauerneille — tämä reaaliaikainen lista kokoaa maan {count} lumisinta paikkaa ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Itävallassa sataa nyt eniten lunta — Arlbergillä vai Tauerneilla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Innsbruckin, St. Antonin, Söldenin, Lienzin ja muut tuoreen lumen mukaan."
   },
   "snow-canada": {
-    "title": "Tuoretta lunta Kanadassa – reaaliaikainen lista",
+    "title": "Tuoretta lunta Kanadassa — reaaliaikainen listaus",
     "label": "Kanada",
-    "metaTitle": "Tuoretta lunta Kanadassa – lumisimmat kaupungit reaaliajassa",
+    "metaTitle": "Tuoretta lunta Kanadassa — lumisimmat kaupungit reaaliajassa",
     "metaDesc": "Kanadan reaaliaikainen lumilista: missä sataa nyt eniten tuoretta lunta, Kalliovuorilta Québecin lumivyöhykkeelle, tunneittain päivittyvänä.",
-    "leadCity": "Eniten tuoretta lunta Kanadassa on juuri nyt paikassa {city}, jonne odotetaan {value} cm tulevan viikon aikana. Brittiläisen Kolumbian Kalliovuorilta Québecin lumivyöhykkeelle – tämä reaaliaikainen lista kokoaa maan {count} lumisinta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Kanadassa sataa nyt eniten lunta – Kalliovuorilla vai Québecin lumivyöhykkeellä? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Québecin, St. John'sin, Sudburyn, Whistlerin ja muut tuoreen lumen mukaan."
+    "leadCity": "Eniten tuoretta lunta Kanadassa on juuri nyt paikassa {city}, jonne odotetaan {value} cm tulevan viikon aikana. Brittiläisen Kolumbian Kalliovuorilta Québecin lumivyöhykkeelle — tämä reaaliaikainen lista kokoaa maan {count} lumisinta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Kanadassa sataa nyt eniten lunta — Kalliovuorilla vai Québecin lumivyöhykkeellä? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Québecin, St. John'sin, Sudburyn, Whistlerin ja muut tuoreen lumen mukaan."
   },
   "snow-denmark": {
-    "title": "Lumi Tanskassa — liveranking",
+    "title": "Lumi Tanskassa — reaaliaikainen listaus",
     "label": "Tanska",
     "metaTitle": "Lumi Tanskassa — lumisimmat paikkakunnat livenä",
     "metaDesc": "Lumen liveranking Tanskalle: missä sataa eniten uutta lunta, Bornholmilta keskellä Itämerta Jyllannin avoimille pelloille, päivittyy tunneittain.",
@@ -2000,15 +2000,15 @@
     "leadEmpty": "Bornholm on riittävän kaukana Itämerellä ottaakseen vastaan idästä tulevan lumisateen koko voiman — alkuvuodesta 2010 kinokset eristivät saaren päiviksi — kun taas Jyllanti saa yleensä leudomman atlanttisen version. Kertymät järjestävät paikkakunnat heti kun ne ovat saatavilla."
   },
   "snow-finland": {
-    "title": "Tuoretta lunta Suomessa – reaaliaikainen lista",
+    "title": "Tuoretta lunta Suomessa — reaaliaikainen listaus",
     "label": "Suomi",
-    "metaTitle": "Tuoretta lunta Suomessa – lumisimmat paikkakunnat reaaliajassa",
+    "metaTitle": "Tuoretta lunta Suomessa — lumisimmat paikkakunnat reaaliajassa",
     "metaDesc": "Suomen reaaliaikainen lumilista: missä sataa nyt eniten tuoretta lunta, Lapista etelään, tunneittain päivittyvänä.",
-    "leadCity": "Eniten tuoretta lunta Suomessa on juuri nyt paikassa {city}, jonne odotetaan {value} cm tulevan viikon aikana. Lapin tuntureilta etelään – tämä reaaliaikainen lista kokoaa maan {count} lumisinta paikkakuntaa ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Suomessa sataa nyt eniten lunta – Lapissa vai etelässä? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Levin, Kuusamon, Rovaniemen, Kajaanin ja muut tuoreen lumen mukaan."
+    "leadCity": "Eniten tuoretta lunta Suomessa on juuri nyt paikassa {city}, jonne odotetaan {value} cm tulevan viikon aikana. Lapin tuntureilta etelään — tämä reaaliaikainen lista kokoaa maan {count} lumisinta paikkakuntaa ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Suomessa sataa nyt eniten lunta — Lapissa vai etelässä? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Levin, Kuusamon, Rovaniemen, Kajaanin ja muut tuoreen lumen mukaan."
   },
   "snow-iceland": {
-    "title": "Lumi Islannissa — liveranking",
+    "title": "Lumi Islannissa — reaaliaikainen listaus",
     "label": "Islanti",
     "metaTitle": "Lumi Islannissa — lumisimmat paikat livenä",
     "metaDesc": "Lumen liveranking Islannille: missä sataa eniten uutta lunta, pohjoisen Tröllaskagin niemimaalta vuoristosolille, päivittyy tunneittain.",
@@ -2016,23 +2016,23 @@
     "leadEmpty": "Islannissa kysymys on harvoin lumen syvyys vaan se, minkä tien se sulkee: Öxnadalsheiði ja pohjoisen solat menevät kiinni lumisateesta, jota pääkaupunki tuskin huomaisi. Kertymät järjestävät paikat heti kun ne ovat saatavilla."
   },
   "snow-japan": {
-    "title": "Tuoretta lunta Japanissa – reaaliaikainen lista",
+    "title": "Tuoretta lunta Japanissa — reaaliaikainen listaus",
     "label": "Japani",
-    "metaTitle": "Tuoretta lunta Japanissa – lumisimmat kaupungit reaaliajassa",
+    "metaTitle": "Tuoretta lunta Japanissa — lumisimmat kaupungit reaaliajassa",
     "metaDesc": "Japanin reaaliaikainen lumilista: missä sataa nyt eniten tuoretta lunta, Hokkaidolta Japaninmeren rannikolle, tunneittain päivittyvänä.",
-    "leadCity": "Eniten tuoretta lunta Japanissa on juuri nyt paikassa {city}, jonne odotetaan {value} cm tulevan viikon aikana. Hokkaidon puuterista Japaninmeren lumivyöhykkeelle – tämä reaaliaikainen lista kokoaa maan {count} lumisinta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Japanissa sataa nyt eniten lunta – Hokkaidolla vai Japaninmeren rannikolla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Sapporon, Aomorin, Niigatan, Naganon ja muut tuoreen lumen mukaan."
+    "leadCity": "Eniten tuoretta lunta Japanissa on juuri nyt paikassa {city}, jonne odotetaan {value} cm tulevan viikon aikana. Hokkaidon puuterista Japaninmeren lumivyöhykkeelle — tämä reaaliaikainen lista kokoaa maan {count} lumisinta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Japanissa sataa nyt eniten lunta — Hokkaidolla vai Japaninmeren rannikolla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Sapporon, Aomorin, Niigatan, Naganon ja muut tuoreen lumen mukaan."
   },
   "snow-norway": {
-    "title": "Tuoretta lunta Norjassa – reaaliaikainen lista",
+    "title": "Tuoretta lunta Norjassa — reaaliaikainen listaus",
     "label": "Norja",
-    "metaTitle": "Tuoretta lunta Norjassa – lumisimmat paikkakunnat reaaliajassa",
+    "metaTitle": "Tuoretta lunta Norjassa — lumisimmat paikkakunnat reaaliajassa",
     "metaDesc": "Norjan reaaliaikainen lumilista: missä sataa nyt eniten tuoretta lunta, läntisiltä vuorilta kauas pohjoiseen, tunneittain päivittyvänä.",
-    "leadCity": "Eniten tuoretta lunta Norjassa on juuri nyt paikassa {city}, jonne odotetaan {value} cm tulevan viikon aikana. Läntisiltä vuorilta kauas pohjoiseen – tämä reaaliaikainen lista kokoaa maan {count} lumisinta paikkakuntaa ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Norjassa sataa nyt eniten lunta – vuorilla vai pohjoisessa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Tromssan, Lillehammerin, Bodøn, Rørosin ja muut tuoreen lumen mukaan."
+    "leadCity": "Eniten tuoretta lunta Norjassa on juuri nyt paikassa {city}, jonne odotetaan {value} cm tulevan viikon aikana. Läntisiltä vuorilta kauas pohjoiseen — tämä reaaliaikainen lista kokoaa maan {count} lumisinta paikkakuntaa ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Norjassa sataa nyt eniten lunta — vuorilla vai pohjoisessa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Tromssan, Lillehammerin, Bodøn, Rørosin ja muut tuoreen lumen mukaan."
   },
   "snow-poland": {
-    "title": "Tuoretta lunta Puolassa — reaaliaikainen lista",
+    "title": "Tuoretta lunta Puolassa — reaaliaikainen listaus",
     "label": "Puola",
     "metaTitle": "Lumiennuste Puolaan — missä lunta sataa eniten",
     "metaDesc": "Puolan seitsemän vuorokauden lumiennuste: kaupungit järjestyksessä odotetun uuden lumen määrän mukaan, eniten lunta ensin, ja luvut tarkistetaan joka tunti.",
@@ -2048,7 +2048,7 @@
     "leadEmpty": "Tämä sivu täyttyy heti kun seitsemän vuorokauden ennusteet latautuvat, ja järjestää Brașovin, Miercurea Ciucin, Sibiun, Suceavan ja Baia Maren tulevalle viikolle odotetun tuoreen lumen määrän mukaan."
   },
   "snow-russia": {
-    "title": "Tuore lumi Venäjällä — reaaliaikainen listaus",
+    "title": "Tuoretta lunta Venäjällä — reaaliaikainen listaus",
     "label": "Venäjä",
     "metaTitle": "Tuore lumi Venäjällä — lumisimmat kaupungit juuri nyt",
     "metaDesc": "Venäjän reaaliaikainen lumilistaus: missä tuoretta lunta sataa eniten juuri nyt, Euroopan-puoleiselta tasangolta Siperiaan, päivittyy tunneittain.",
@@ -2056,7 +2056,7 @@
     "leadEmpty": "Missä Venäjällä sataa eniten lunta juuri nyt — Euroopan-puoleisella tasangolla vai Siperiassa? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Moskovan, Jekaterinburgin, Novosibirskin, Murmanskin ja muut tuoreen lumen mukaan."
   },
   "snow-slovakia": {
-    "title": "Tuoretta lunta Slovakiassa — reaaliaikainen lista",
+    "title": "Tuoretta lunta Slovakiassa — reaaliaikainen listaus",
     "label": "Slovakia",
     "metaTitle": "Lunta Slovakiassa — mihin sitä on tulossa eniten",
     "metaDesc": "Slovakian seitsemän vuorokauden lumiennuste Korkealta Tatralta ja Oravasta Spišin ja Liptovin kaupunkeihin, ja kertymät lasketaan uudelleen joka tunti.",
@@ -2072,23 +2072,23 @@
     "leadEmpty": "Lumen määrän ratkaisee täällä korkeus: laaksokaupungit voivat jäädä lumettomiksi, kun niiden yläpuoliset harjanteet peittyvät. Lista täyttyy ennusteiden saapuessa ja asettaa Jesenicen, Kranjin, Škofja Lokan, Velenjen ja Celjen odotetun lumisateen mukaiseen järjestykseen."
   },
   "snow-sweden": {
-    "title": "Tuoretta lunta Ruotsissa – reaaliaikainen lista",
+    "title": "Tuoretta lunta Ruotsissa — reaaliaikainen listaus",
     "label": "Ruotsi",
-    "metaTitle": "Tuoretta lunta Ruotsissa – lumisimmat paikkakunnat reaaliajassa",
+    "metaTitle": "Tuoretta lunta Ruotsissa — lumisimmat paikkakunnat reaaliajassa",
     "metaDesc": "Ruotsin reaaliaikainen lumilista: missä sataa nyt eniten tuoretta lunta, Norrlannin tuntureilta etelään, tunneittain päivittyvänä.",
-    "leadCity": "Eniten tuoretta lunta Ruotsissa on juuri nyt paikassa {city}, jonne odotetaan {value} cm tulevan viikon aikana. Norrlannin tuntureilta etelään – tämä reaaliaikainen lista kokoaa maan {count} lumisinta paikkakuntaa ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Ruotsissa sataa nyt eniten lunta – Norrlannin tuntureilla vai etelässä? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Kirunan, Östersundin, Åren, Uumajan ja muut tuoreen lumen mukaan."
+    "leadCity": "Eniten tuoretta lunta Ruotsissa on juuri nyt paikassa {city}, jonne odotetaan {value} cm tulevan viikon aikana. Norrlannin tuntureilta etelään — tämä reaaliaikainen lista kokoaa maan {count} lumisinta paikkakuntaa ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Ruotsissa sataa nyt eniten lunta — Norrlannin tuntureilla vai etelässä? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Kirunan, Östersundin, Åren, Uumajan ja muut tuoreen lumen mukaan."
   },
   "snow-switzerland": {
-    "title": "Tuoretta lunta Sveitsissä – reaaliaikainen lista",
+    "title": "Tuoretta lunta Sveitsissä — reaaliaikainen listaus",
     "label": "Sveitsi",
-    "metaTitle": "Tuoretta lunta Sveitsissä – lumisimmat paikat reaaliajassa",
+    "metaTitle": "Tuoretta lunta Sveitsissä — lumisimmat paikat reaaliajassa",
     "metaDesc": "Sveitsin reaaliaikainen lumilista: missä sataa nyt eniten tuoretta lunta eri puolilla Alppeja, tunneittain päivittyvänä.",
-    "leadCity": "Eniten tuoretta lunta Sveitsissä on juuri nyt paikassa {city}, jonne odotetaan {value} cm tulevan viikon aikana. Sveitsin Alpeilla Valais'sta Graubündeniin – tämä reaaliaikainen lista kokoaa maan {count} lumisinta paikkaa ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Sveitsissä sataa nyt eniten lunta – Valais'ssa vai Graubündenissä? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Davosin, Zermattin, St. Moritzin, Andermattin ja muut tuoreen lumen mukaan."
+    "leadCity": "Eniten tuoretta lunta Sveitsissä on juuri nyt paikassa {city}, jonne odotetaan {value} cm tulevan viikon aikana. Sveitsin Alpeilla Valais'sta Graubündeniin — tämä reaaliaikainen lista kokoaa maan {count} lumisinta paikkaa ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Sveitsissä sataa nyt eniten lunta — Valais'ssa vai Graubündenissä? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Davosin, Zermattin, St. Moritzin, Andermattin ja muut tuoreen lumen mukaan."
   },
   "snow-usa": {
-    "title": "Tuore lumi Yhdysvalloissa — reaaliaikainen listaus",
+    "title": "Tuoretta lunta Yhdysvalloissa — reaaliaikainen listaus",
     "label": "Yhdysvallat",
     "metaTitle": "Tuore lumi Yhdysvalloissa — lumisimmat kaupungit juuri nyt",
     "metaDesc": "Yhdysvaltain reaaliaikainen lumilistaus: missä tuoretta lunta sataa eniten juuri nyt, Kalliovuorilta Suurten järvien lumivyöhykkeelle, päivittyy tunneittain.",
@@ -2096,7 +2096,7 @@
     "leadEmpty": "Missä Yhdysvalloissa sataa eniten lunta juuri nyt — Kalliovuorilla vai Suurten järvien lumivyöhykkeellä? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Denverin, Buffalon, Syracusen, Salt Lake Cityn ja muut tuoreen lumen mukaan."
   },
   "storm-argentina": {
-    "title": "Myrskytuulet Argentiinassa — Live-tuulilista",
+    "title": "Myrskyt Argentiinassa — Live-tuulilista",
     "label": "Argentiina",
     "metaTitle": "Myrskytuulet Argentiinassa — tuulisimmat kaupungit livenä",
     "metaDesc": "Argentiinan live-tuulilista: mitkä kaupungit ottavat kovimman tuulen, Patagonian aroilta Pampan ukkosvyöhykkeelle, päivittyy tunneittain.",
@@ -2120,7 +2120,7 @@
     "leadEmpty": "Tämä lista odottaa ensimmäisiä tuulimittauksia. Kun ne saapuvat, Oostende, Brugge, Gent ja Bryssel asettuvat paikoilleen tuulennopeuden mukaan, ja altis Pohjanmeren rannikko on yleensä suojaisan sisämaan edellä."
   },
   "storm-brazil": {
-    "title": "Myrskytuulet Brasiliassa — Live-tuulilista",
+    "title": "Myrskyt Brasiliassa — Live-tuulilista",
     "label": "Brasilia",
     "metaTitle": "Myrskytuulet Brasiliassa — tuulisimmat kaupungit livenä",
     "metaDesc": "Brasilian live-tuulilista: mitkä kaupungit ottavat kovimman tuulen, kun eteläiset syklonit syntyvät rannikon edustalla, Rio Grande do Sulista São Paulon rannikolle, päivittyy tunneittain.",
@@ -2152,7 +2152,7 @@
     "leadEmpty": "Tuulennopeuksia ei ole vielä saapunut. Kun ne saapuvat, Praha, Plzeň, Ústí nad Labem, Liberec ja Hradec Králové asettuvat järjestykseen kovimmasta tuulesta alkaen, ja harjanteiden kaupungit ovat yleensä korkealla listalla."
   },
   "storm-denmark": {
-    "title": "Myrsky Tanskassa — tuulen liveranking",
+    "title": "Myrskyt Tanskassa — tuulen liveranking",
     "label": "Tanska",
     "metaTitle": "Myrsky Tanskassa — tuulisimmat paikkakunnat livenä",
     "metaDesc": "Tuulen liveranking Tanskalle: missä tuulee kovimmin, kun matalapaineet kulkevat Pohjanmeren yli, Jyllannin dyyneiltä Juutinraumalle, päivittyy tunneittain.",
@@ -2168,12 +2168,12 @@
     "leadEmpty": "Dominikaanisessa tasavallassa tuuli tulee enimmäkseen idästä, Atlantilta Samanán niemimaan molemmin puolin. Kun mittaukset saapuvat, tämä sivu asettaa Santo Domingon, Puerto Platan, La Romanan ja Higüeyn tuulennopeuden mukaiseen järjestykseen."
   },
   "storm-france": {
-    "title": "Myrskyt Ranskassa – tuuli ja sade reaaliajassa",
+    "title": "Myrskyt Ranskassa — tuuli ja sade reaaliajassa",
     "label": "Ranska",
-    "metaTitle": "Myrskyt Ranskassa – tuulisimmat kaupungit reaaliajassa",
+    "metaTitle": "Myrskyt Ranskassa — tuulisimmat kaupungit reaaliajassa",
     "metaDesc": "Ranskan reaaliaikainen tuulilista: tuulisimmat kaupungit Atlantin rannikolta Rhônen mistraalikäytävään, tunneittain päivittyvänä.",
-    "leadCity": "Ranskan tuulisin paikka juuri nyt on {city}, jossa tuulee {value} km/h. Atlantin rannikolta Rhônen laakson mistraalikäytävään – tämä reaaliaikainen lista kokoaa maan {count} tuulisinta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Kuinka myrskyistä Ranskassa on nyt – Atlantin rannikolla vai etelän mistraalissa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Brestin, Marseillen, Nantesin, Lillen ja muut tuulennopeuden mukaan."
+    "leadCity": "Ranskan tuulisin paikka juuri nyt on {city}, jossa tuulee {value} km/h. Atlantin rannikolta Rhônen laakson mistraalikäytävään — tämä reaaliaikainen lista kokoaa maan {count} tuulisinta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Kuinka myrskyistä Ranskassa on nyt — Atlantin rannikolla vai etelän mistraalissa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Brestin, Marseillen, Nantesin, Lillen ja muut tuulennopeuden mukaan."
   },
   "storm-greece": {
     "title": "Myrskyt Kreikassa — tuuli ja sade reaaliajassa",
@@ -2192,20 +2192,20 @@
     "leadEmpty": "Toistaiseksi tyhjä: tuulimittarit eivät ole vielä raportoineet. Kun ne raportoivat, Győr, Sopron, Siófok, Budapest ja muut asettuvat riviin tuulennopeuden mukaan, ja maan tasainen luoteisosa vie yleensä kärkisijat."
   },
   "storm-iceland": {
-    "title": "Myrskyt Islannissa – tuuli ja sade reaaliajassa",
+    "title": "Myrskyt Islannissa — tuuli ja sade reaaliajassa",
     "label": "Islanti",
-    "metaTitle": "Myrskyt Islannissa – tuulisimmat paikkakunnat reaaliajassa",
+    "metaTitle": "Myrskyt Islannissa — tuulisimmat paikkakunnat reaaliajassa",
     "metaDesc": "Islannin reaaliaikainen tuulilista: tuulisimmat paikkakunnat syvien Pohjois-Atlantin matalapaineiden ruoskiessa rannikoita ja ylänköjä, tunneittain päivittyvänä.",
-    "leadCity": "Islannin tuulisin paikka juuri nyt on {city}, jossa tuulee {value} km/h. Syvien Pohjois-Atlantin matalapaineiden ruoskiessa rannikoita ja ylänköjä – tämä reaaliaikainen lista kokoaa maan {count} tuulisinta paikkakuntaa ja päivittyy tunneittain.",
-    "leadEmpty": "Kuinka myrskyistä Islannissa on nyt – alttiilla etelärannikolla vai ylängöillä? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Reykjavíkin, Akureyrin, Víkin, Höfnin ja muut tuulennopeuden mukaan."
+    "leadCity": "Islannin tuulisin paikka juuri nyt on {city}, jossa tuulee {value} km/h. Syvien Pohjois-Atlantin matalapaineiden ruoskiessa rannikoita ja ylänköjä — tämä reaaliaikainen lista kokoaa maan {count} tuulisinta paikkakuntaa ja päivittyy tunneittain.",
+    "leadEmpty": "Kuinka myrskyistä Islannissa on nyt — alttiilla etelärannikolla vai ylängöillä? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Reykjavíkin, Akureyrin, Víkin, Höfnin ja muut tuulennopeuden mukaan."
   },
   "storm-ireland": {
-    "title": "Myrskyt Irlannissa – tuuli ja sade reaaliajassa",
+    "title": "Myrskyt Irlannissa — tuuli ja sade reaaliajassa",
     "label": "Irlanti",
-    "metaTitle": "Myrskyt Irlannissa – tuulisimmat kaupungit reaaliajassa",
+    "metaTitle": "Myrskyt Irlannissa — tuulisimmat kaupungit reaaliajassa",
     "metaDesc": "Irlannin reaaliaikainen tuulilista: tuulisimmat kaupungit ja pikkukaupungit Atlantin rintamien vyöryessä läntiseltä merenrannikolta, tunneittain päivittyvänä.",
-    "leadCity": "Irlannin tuulisin paikka juuri nyt on {city}, jossa tuulee {value} km/h. Atlantin rintamien vyöryessä sisämaahan läntiseltä rannikolta – tämä reaaliaikainen lista kokoaa maan {count} tuulisinta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Kuinka myrskyistä Irlannissa on nyt – Atlantin lännessä vai idässä? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Galwayn, Corkin, Limerickin, Dublinin ja muut tuulennopeuden mukaan."
+    "leadCity": "Irlannin tuulisin paikka juuri nyt on {city}, jossa tuulee {value} km/h. Atlantin rintamien vyöryessä sisämaahan läntiseltä rannikolta — tämä reaaliaikainen lista kokoaa maan {count} tuulisinta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Kuinka myrskyistä Irlannissa on nyt — Atlantin lännessä vai idässä? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Galwayn, Corkin, Limerickin, Dublinin ja muut tuulennopeuden mukaan."
   },
   "storm-italy": {
     "title": "Myrskyt Italiassa — tuuli ja sade reaaliajassa",
@@ -2240,20 +2240,20 @@
     "leadEmpty": "Etelä-Ala-Kalifornia, Guerreron rannikko ja Yucatánin niemimaa ovat kolmella eri lähestymisreitillä, ja harvoin kausi säästää kaikki kolme. Mittaukset järjestävät Meksikon kaupungit tuulennopeuden mukaan heti saavuttuaan."
   },
   "storm-netherlands": {
-    "title": "Myrskyt Alankomaissa – tuuli ja sade reaaliajassa",
+    "title": "Myrskyt Alankomaissa — tuuli ja sade reaaliajassa",
     "label": "Alankomaat",
-    "metaTitle": "Myrskyt Alankomaissa – tuulisimmat kaupungit reaaliajassa",
+    "metaTitle": "Myrskyt Alankomaissa — tuulisimmat kaupungit reaaliajassa",
     "metaDesc": "Alankomaiden reaaliaikainen tuulilista: tuulisimmat kaupungit Pohjanmeren myrskyjen työntyessä yli tasaisen, avoimen alankomaan, tunneittain päivittyvänä.",
-    "leadCity": "Alankomaiden tuulisin paikka juuri nyt on {city}, jossa tuulee {value} km/h. Pohjanmeren myrskyjen työntyessä yli tasaisen ja avoimen alankomaan – tämä reaaliaikainen lista kokoaa maan {count} tuulisinta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Kuinka myrskyistä Alankomaissa on nyt – rannikolla vai sisämaassa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Rotterdamin, Haagin, Amsterdamin, Groningenin ja muut tuulennopeuden mukaan."
+    "leadCity": "Alankomaiden tuulisin paikka juuri nyt on {city}, jossa tuulee {value} km/h. Pohjanmeren myrskyjen työntyessä yli tasaisen ja avoimen alankomaan — tämä reaaliaikainen lista kokoaa maan {count} tuulisinta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Kuinka myrskyistä Alankomaissa on nyt — rannikolla vai sisämaassa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Rotterdamin, Haagin, Amsterdamin, Groningenin ja muut tuulennopeuden mukaan."
   },
   "storm-norway": {
-    "title": "Myrskyt Norjassa – tuuli ja sade reaaliajassa",
+    "title": "Myrskyt Norjassa — tuuli ja sade reaaliajassa",
     "label": "Norja",
-    "metaTitle": "Myrskyt Norjassa – tuulisimmat paikkakunnat reaaliajassa",
+    "metaTitle": "Myrskyt Norjassa — tuulisimmat paikkakunnat reaaliajassa",
     "metaDesc": "Norjan reaaliaikainen tuulilista: tuulisimmat paikkakunnat Atlantin myrskyjen iskiessä läntiselle rannikolle ja vuorille, tunneittain päivittyvänä.",
-    "leadCity": "Norjan tuulisin paikka juuri nyt on {city}, jossa tuulee {value} km/h. Atlantin myrskyjen iskiessä läntiselle rannikolle ja vuorille – tämä reaaliaikainen lista kokoaa maan {count} tuulisinta paikkakuntaa ja päivittyy tunneittain.",
-    "leadEmpty": "Kuinka myrskyistä Norjassa on nyt – läntisellä rannikolla vai vuorilla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Bergenin, Ålesundin, Bodøn, Stavangerin ja muut tuulennopeuden mukaan."
+    "leadCity": "Norjan tuulisin paikka juuri nyt on {city}, jossa tuulee {value} km/h. Atlantin myrskyjen iskiessä läntiselle rannikolle ja vuorille — tämä reaaliaikainen lista kokoaa maan {count} tuulisinta paikkakuntaa ja päivittyy tunneittain.",
+    "leadEmpty": "Kuinka myrskyistä Norjassa on nyt — läntisellä rannikolla vai vuorilla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Bergenin, Ålesundin, Bodøn, Stavangerin ja muut tuulennopeuden mukaan."
   },
   "storm-poland": {
     "title": "Myrskyt Puolassa — tuulennopeudet reaaliajassa",
@@ -2288,7 +2288,7 @@
     "leadEmpty": "Kuinka myrskyisää Espanjassa on juuri nyt — Galiciassa vai Gibraltarinsalmella? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää A Coruñan, Bilbaon, Tarifan, Barcelonan ja muut tuulennopeuden mukaan."
   },
   "storm-sweden": {
-    "title": "Myrsky Ruotsissa — tuulen liveranking",
+    "title": "Myrskyt Ruotsissa — tuulen liveranking",
     "label": "Ruotsi",
     "metaTitle": "Myrsky Ruotsissa — tuulisimmat paikkakunnat livenä",
     "metaDesc": "Tuulen liveranking Ruotsille: missä tuulee kovimmin, kun atlanttiset matalapaineet saapuvat, Skånen rannikolta Perämerelle, päivittyy tunneittain.",
@@ -2296,12 +2296,12 @@
     "leadEmpty": "Avoin länsirannikko Göteborgin ympärillä antaa yleensä korkeimmat luvut, mutta lounaistuulesta maksavat Smålandin metsät. Heti kun mittaukset saapuvat, ranking järjestää ruotsalaiset paikkakunnat tuulen nopeuden mukaan."
   },
   "storm-uk": {
-    "title": "Myrskyt Britanniassa – tuuli ja sade reaaliajassa",
-    "label": "Iso-Britannia",
-    "metaTitle": "Myrskyt Britanniassa – tuulisimmat kaupungit reaaliajassa",
-    "metaDesc": "Ison-Britannian reaaliaikainen tuulilista: tuulisimmat kaupungit Atlantin matalapaineiden pyyhkiessä yli, alttiilta länsirannikolta sisämaahan, tunneittain päivittyvänä.",
-    "leadCity": "Britannian tuulisin paikka juuri nyt on {city}, jossa tuulee {value} km/h. Atlantin matalapaineiden vyöryessä lännestä – tämä reaaliaikainen lista kokoaa maan {count} tuulisinta kaupunkia ja päivittyy tunneittain.",
-    "leadEmpty": "Kuinka myrskyistä Britanniassa on nyt – alttiilla länsirannikolla vai sisämaassa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Glasgow'n, Belfastin, Plymouthin, Aberdeenin ja muut tuulennopeuden mukaan."
+    "title": "Myrskyt Yhdistyneessä kuningaskunnassa — tuuli ja sade reaaliajassa",
+    "label": "Yhdistynyt kuningaskunta",
+    "metaTitle": "Myrskyt Yhdistyneessä kuningaskunnassa — tuulisimmat kaupungit reaaliajassa",
+    "metaDesc": "Yhdistyneen kuningaskunnan reaaliaikainen tuulilista: tuulisimmat kaupungit Atlantin matalapaineiden pyyhkiessä yli, alttiilta länsirannikolta sisämaahan, tunneittain päivittyvänä.",
+    "leadCity": "Yhdistyneen kuningaskunnan tuulisin paikka juuri nyt on {city}, jossa tuulee {value} km/h. Atlantin matalapaineiden vyöryessä lännestä — tämä reaaliaikainen lista kokoaa maan {count} tuulisinta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Kuinka myrskyistä Yhdistyneessä kuningaskunnassa on nyt — alttiilla länsirannikolla vai sisämaassa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Glasgow'n, Belfastin, Plymouthin, Aberdeenin ja muut tuulennopeuden mukaan."
   },
   "storm-ukraine": {
     "title": "Myrskyt Ukrainassa — tuuli ja sade reaaliajassa",
@@ -2336,7 +2336,7 @@
     "leadEmpty": "Missä Espanjassa paistaa aurinkoisimmin tänään — Andalusiassa vai kaakkoisrannikolla? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Sevillan, Alicanten, Murcian, Almerían ja muut auringonpaistetuntien mukaan."
   },
   "tropical-nights-cyprus": {
-    "title": "Trooppiset yöt Kyproksella — live-sijoitus",
+    "title": "Trooppiset yöt Kyproksella — reaaliaikainen listaus",
     "label": "Kypros",
     "metaTitle": "Trooppiset yöt Kyproksella — missä yöt pysyvät kuumimpina livenä",
     "metaDesc": "Trooppisten öiden live-sijoitus Kyprokselle: missä yön alin lämpötila pysyy juuri nyt korkeimpana, Mesaorian tasangolta Troodosvuorille, päivittyy tunneittain.",
@@ -2344,7 +2344,7 @@
     "leadEmpty": "Missä yöt ovat Kyproksella juuri nyt lämpimimmät — Mesaorian tasangolla vai rannikolla? Heti kun mittaukset saapuvat, tämä live-sijoitus järjestää Nikosian, Limassolin, Larnakan, Pafoksen ja muut yön alimman lämpötilan mukaan."
   },
   "tropical-nights-egypt": {
-    "title": "Trooppiset yöt Egyptissä — live-sijoitus",
+    "title": "Trooppiset yöt Egyptissä — reaaliaikainen listaus",
     "label": "Egypti",
     "metaTitle": "Trooppiset yöt Egyptissä — missä yöt pysyvät kuumimpina livenä",
     "metaDesc": "Trooppisten öiden live-sijoitus Egyptille: missä yön alin lämpötila pysyy juuri nyt korkeimpana, Suur-Kairosta Punaisenmeren rannikolle, päivittyy tunneittain.",
@@ -2352,7 +2352,7 @@
     "leadEmpty": "Missä yöt ovat Egyptissä juuri nyt lämpimimmät — Suur-Kairossa vai Punaisenmeren rannikolla? Heti kun mittaukset saapuvat, tämä live-sijoitus järjestää Kairon, Aleksandrian, Gizan, Luxorin ja muut yön alimman lämpötilan mukaan."
   },
   "tropical-nights-france": {
-    "title": "Trooppiset yöt Ranskassa — live-sijoitus",
+    "title": "Trooppiset yöt Ranskassa — reaaliaikainen listaus",
     "label": "Ranska",
     "metaTitle": "Trooppiset yöt Ranskassa — missä yöt pysyvät kuumimpina livenä",
     "metaDesc": "Trooppisten öiden live-sijoitus Ranskalle: missä yön alin lämpötila pysyy juuri nyt korkeimpana, Välimeren rannikolta Pariisin keskustaan, päivittyy tunneittain.",
@@ -2360,7 +2360,7 @@
     "leadEmpty": "Missä yöt ovat Ranskassa juuri nyt lämpimimmät — Välimeren rannikolla vai Pariisin keskustassa? Heti kun mittaukset saapuvat, tämä live-sijoitus järjestää Pariisin, Marseillen, Lyonin, Nizzan ja muut yön alimman lämpötilan mukaan."
   },
   "tropical-nights-greece": {
-    "title": "Trooppiset yöt Kreikassa — live-sijoitus",
+    "title": "Trooppiset yöt Kreikassa — reaaliaikainen listaus",
     "label": "Kreikka",
     "metaTitle": "Trooppiset yöt Kreikassa — missä yöt pysyvät kuumimpina livenä",
     "metaDesc": "Trooppisten öiden live-sijoitus Kreikalle: missä yön alin lämpötila pysyy juuri nyt korkeimpana, Ateenan altaasta Egeanmeren saarille, päivittyy tunneittain.",
@@ -2368,7 +2368,7 @@
     "leadEmpty": "Missä yöt ovat Kreikassa juuri nyt lämpimimmät — Ateenan altaassa vai Egeanmeren saarilla? Heti kun mittaukset saapuvat, tämä live-sijoitus järjestää Ateenan, Thessalonikin, Iraklionin, Patraksen ja muut yön alimman lämpötilan mukaan."
   },
   "tropical-nights-iraq": {
-    "title": "Trooppiset yöt Irakissa — live-sijoitus",
+    "title": "Trooppiset yöt Irakissa — reaaliaikainen listaus",
     "label": "Irak",
     "metaTitle": "Trooppiset yöt Irakissa — missä yöt pysyvät kuumimpina livenä",
     "metaDesc": "Trooppisten öiden live-sijoitus Irakille: missä yön alin lämpötila pysyy juuri nyt korkeimpana, Shatt al-Arabilta pohjoisen kukkuloille, päivittyy tunneittain.",
@@ -2376,7 +2376,7 @@
     "leadEmpty": "Missä yöt ovat Irakissa juuri nyt lämpimimmät — Shatt al-Arabilla etelässä vai Bagdadin ympärysten tasangoilla? Heti kun mittaukset saapuvat, tämä live-sijoitus järjestää Bagdadin, Basran, Mosulin, Najafin ja muut yön alimman lämpötilan mukaan."
   },
   "tropical-nights-israel": {
-    "title": "Trooppiset yöt Israelissa — live-sijoitus",
+    "title": "Trooppiset yöt Israelissa — reaaliaikainen listaus",
     "label": "Israel",
     "metaTitle": "Trooppiset yöt Israelissa — missä yöt pysyvät kuumimpina livenä",
     "metaDesc": "Trooppisten öiden live-sijoitus Israelille: missä yön alin lämpötila pysyy juuri nyt korkeimpana, Välimeren rannikolta Jordanin hautavajoamaan, päivittyy tunneittain.",
@@ -2392,7 +2392,7 @@
     "leadEmpty": "Missä Italian yöt ovat lämpimimmät juuri nyt — rannikoilla vai Po-laaksossa? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Rooman, Napolin, Palermon, Milanon ja muut yön alimman lämpötilan mukaan."
   },
   "tropical-nights-japan": {
-    "title": "Trooppiset yöt Japanissa — live-sijoitus",
+    "title": "Trooppiset yöt Japanissa — reaaliaikainen listaus",
     "label": "Japani",
     "metaTitle": "Trooppiset yöt Japanissa — missä yöt pysyvät kuumimpina livenä",
     "metaDesc": "Trooppisten öiden live-sijoitus Japanille: missä yön alin lämpötila pysyy juuri nyt korkeimpana, Tokionlahdelta eteläisille saarille, päivittyy tunneittain.",
@@ -2400,7 +2400,7 @@
     "leadEmpty": "Missä yöt ovat Japanissa juuri nyt lämpimimmät — Kantōn tasangolla vai eteläisillä saarilla? Heti kun mittaukset saapuvat, tämä live-sijoitus järjestää Tokion, Osakan, Nagoyan, Fukuokan ja muut yön alimman lämpötilan mukaan."
   },
   "tropical-nights-portugal": {
-    "title": "Trooppiset yöt Portugalissa — live-sijoitus",
+    "title": "Trooppiset yöt Portugalissa — reaaliaikainen listaus",
     "label": "Portugali",
     "metaTitle": "Trooppiset yöt Portugalissa — missä yöt pysyvät kuumimpina livenä",
     "metaDesc": "Trooppisten öiden live-sijoitus Portugalille: missä yön alin lämpötila pysyy juuri nyt korkeimpana, Alentejon sisämaasta Atlantin rannikolle, päivittyy tunneittain.",
@@ -2408,7 +2408,7 @@
     "leadEmpty": "Missä yöt ovat Portugalissa juuri nyt lämpimimmät — Alentejon sisämaassa vai Atlantin rannikolla? Heti kun mittaukset saapuvat, tämä live-sijoitus järjestää Lissabonin, Porton, Bragan, Faron ja muut yön alimman lämpötilan mukaan."
   },
   "tropical-nights-saudi-arabia": {
-    "title": "Trooppiset yöt Saudi-Arabiassa — live-sijoitus",
+    "title": "Trooppiset yöt Saudi-Arabiassa — reaaliaikainen listaus",
     "label": "Saudi-Arabia",
     "metaTitle": "Trooppiset yöt Saudi-Arabiassa — missä yöt pysyvät kuumimpina livenä",
     "metaDesc": "Trooppisten öiden live-sijoitus Saudi-Arabialle: missä yön alin lämpötila pysyy juuri nyt korkeimpana, Punaisenmeren rannikolta Najdin ylängölle, päivittyy tunneittain.",
@@ -2416,7 +2416,7 @@
     "leadEmpty": "Missä yöt ovat Saudi-Arabiassa juuri nyt lämpimimmät — Punaisenmeren rannikolla vai Najdin ylängöllä? Heti kun mittaukset saapuvat, tämä live-sijoitus järjestää Riadin, Jiddan, Mekan, Dammamin ja muut yön alimman lämpötilan mukaan."
   },
   "tropical-nights-south-korea": {
-    "title": "Trooppiset yöt Etelä-Koreassa — live-sijoitus",
+    "title": "Trooppiset yöt Etelä-Koreassa — reaaliaikainen listaus",
     "label": "Etelä-Korea",
     "metaTitle": "Trooppiset yöt Etelä-Koreassa — missä yöt pysyvät kuumimpina livenä",
     "metaDesc": "Trooppisten öiden live-sijoitus Etelä-Korealle: missä yön alin lämpötila pysyy juuri nyt korkeimpana, Soulin tiiviistä ytimestä etelärannikolle, päivittyy tunneittain.",
@@ -2432,7 +2432,7 @@
     "leadEmpty": "Missä Espanjan yöt ovat lämpimimmät juuri nyt — Välimeren rannikolla vai Andalusiassa? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Barcelonan, Valencian, Málagan, Palman ja muut yön alimman lämpötilan mukaan."
   },
   "tropical-nights-turkey": {
-    "title": "Trooppiset yöt Turkissa — live-sijoitus",
+    "title": "Trooppiset yöt Turkissa — reaaliaikainen listaus",
     "label": "Turkki",
     "metaTitle": "Trooppiset yöt Turkissa — missä yöt pysyvät kuumimpina livenä",
     "metaDesc": "Trooppisten öiden live-sijoitus Turkille: missä yön alin lämpötila pysyy juuri nyt korkeimpana, Egeanmeren ja Välimeren rannikoilta Anatolian ylängölle, päivittyy tunneittain.",
@@ -2440,12 +2440,12 @@
     "leadEmpty": "Missä yöt ovat Turkissa juuri nyt lämpimimmät — Välimeren rannikolla vai Anatolian ylängöllä? Heti kun mittaukset saapuvat, tämä live-sijoitus järjestää Istanbulin, Izmirin, Antalyan, Adanan ja muut yön alimman lämpötilan mukaan."
   },
   "tropical-nights-uae": {
-    "title": "Trooppiset yöt Arabiemiirikunnissa — live-sijoitus",
+    "title": "Trooppiset yöt Arabiemiirikunnissa — reaaliaikainen listaus",
     "label": "Arabiemiirikunnat",
-    "metaTitle": "Trooppiset yöt Emiirikunnissa — missä yöt pysyvät kuumimpina livenä",
+    "metaTitle": "Trooppiset yöt Arabiemiirikunnissa — missä yöt pysyvät kuumimpina livenä",
     "metaDesc": "Trooppisten öiden live-sijoitus Arabiemiirikunnille: missä yön alin lämpötila pysyy juuri nyt korkeimpana, Persianlahden rannikolta autiomaan sisäosiin, päivittyy tunneittain.",
-    "leadCity": "Lämpimin yö Emiirikunnissa on juuri nyt kaupungissa {city}, jossa alin lämpötila laskee vain {value} °C:seen. Loppukesästä itse lahti on lähes 34 °C, eikä näin lämpimän veden yllä olevalla ilmalla ole mitään mitä vasten jäähtyä — siksi rannikko pitää yönsä korkealla, kun taas kuiva sisämaa säteilee lämpönsä pois kirkkaan taivaan alla. Nämä ovat ne {count} lämpimintä paikkaa, päivitetty tunneittain.",
-    "leadEmpty": "Missä yöt ovat Emiirikunnissa juuri nyt lämpimimmät — kostealla Persianlahden rannikolla vai autiomaan sisäosissa? Heti kun mittaukset saapuvat, tämä live-sijoitus järjestää Dubain, Abu Dhabin, Sharjahin, Al Ainin ja muut yön alimman lämpötilan mukaan."
+    "leadCity": "Lämpimin yö Arabiemiirikunnissa on juuri nyt kaupungissa {city}, jossa alin lämpötila laskee vain {value} °C:seen. Loppukesästä itse lahti on lähes 34 °C, eikä näin lämpimän veden yllä olevalla ilmalla ole mitään mitä vasten jäähtyä — siksi rannikko pitää yönsä korkealla, kun taas kuiva sisämaa säteilee lämpönsä pois kirkkaan taivaan alla. Nämä ovat ne {count} lämpimintä paikkaa, päivitetty tunneittain.",
+    "leadEmpty": "Missä yöt ovat Arabiemiirikunnissa juuri nyt lämpimimmät — kostealla Persianlahden rannikolla vai autiomaan sisäosissa? Heti kun mittaukset saapuvat, tämä live-sijoitus järjestää Dubain, Abu Dhabin, Sharjahin, Al Ainin ja muut yön alimman lämpötilan mukaan."
   },
   "uv-index-australia": {
     "title": "Australian aurinko — reaaliaikainen UV-indeksilista",
@@ -2520,7 +2520,7 @@
     "leadEmpty": "Missä Suomessa tuntuu kylmimmältä juuri nyt — Lapissa vai sisämaassa? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Sodankylän, Kuusamon, Rovaniemen, Kajaanin ja muut pakkasen purevuuden mukaan."
   },
   "wind-chill-iceland": {
-    "title": "Pakkasen purevuus Islannissa — liveranking",
+    "title": "Pakkasen purevuus Islannissa — reaaliaikainen listaus",
     "label": "Islanti",
     "metaTitle": "Pakkasen purevuus Islannissa — kylmimmät tuntemukset livenä",
     "metaDesc": "Tuulen viileysvaikutuksen liveranking Islannille: missä tuntuu kylmimmältä, kun tuuli lasketaan mukaan — luku, joka merkitsee täällä enemmän kuin lämpömittari, päivittyy tunneittain.",
@@ -2528,7 +2528,7 @@
     "leadEmpty": "Islantilaiset ennusteet alkavat tuulesta syystä: lämpömittari laskee harvoin kovin alas, ja vahingon tekee lähes aina tuuli. Tämä ranking laskee molemmat yhteen heti kun kumpikin mittaus saapuu."
   },
   "wind-chill-kazakhstan": {
-    "title": "Pakkasen purevuus Kazakstanissa — live-sijoitus",
+    "title": "Pakkasen purevuus Kazakstanissa — reaaliaikainen listaus",
     "label": "Kazakstan",
     "metaTitle": "Pakkasen purevuus Kazakstanissa — missä tuntuu kylmimmältä livenä",
     "metaDesc": "Pakkasen purevuuden live-sijoitus Kazakstanille: missä ilma puree kovimmin paljaaseen ihoon juuri nyt, pohjoisen aroilta etelään, päivittyy tunneittain.",
@@ -2536,7 +2536,7 @@
     "leadEmpty": "Kazakstanin kylmyys on enemmän tuuli- kuin lämpötilakysymys: aro ei tarjoa suojaa, ja tavallinen −20 °C:n yö Astanassa vie iholta lämpöä kuin −35 °C tyynellä. Heti kun mittaukset saapuvat, sijoitus järjestää Almatyn, Astanan, Šymkentin, Karagandan ja muut tuntuman mukaan."
   },
   "wind-chill-mongolia": {
-    "title": "Pakkasen purevuus Mongoliassa — live-sijoitus",
+    "title": "Pakkasen purevuus Mongoliassa — reaaliaikainen listaus",
     "label": "Mongolia",
     "metaTitle": "Pakkasen purevuus Mongoliassa — missä tuntuu kylmimmältä livenä",
     "metaDesc": "Pakkasen purevuuden live-sijoitus Mongolialle: missä ilma puree kovimmin paljaaseen ihoon juuri nyt, Ulaanbaatarista arolle, päivittyy tunneittain.",
@@ -2544,7 +2544,7 @@
     "leadEmpty": "Ulaanbaatar on maailman kylmin pääkaupunki, mutta talvet siellä ovat yleensä tyyniä: korkeapaine seisoo Mongolian yllä viikkoja ja ilma lakkaa liikkumasta. Juuri se tekee tuulisista päivistä vaarallisia eikä pelkästään kylmiä. Heti kun mittaukset saapuvat, sijoitus järjestää Ulaanbaatarin, Erdenetin, Darhanin, Tšoibalsanin ja muut tuntuman mukaan."
   },
   "wind-chill-norway": {
-    "title": "Pakkasen purevuus Norjassa — liveranking",
+    "title": "Pakkasen purevuus Norjassa — reaaliaikainen listaus",
     "label": "Norja",
     "metaTitle": "Pakkasen purevuus Norjassa — kylmimmät tuntemukset livenä",
     "metaDesc": "Tuulen viileysvaikutuksen liveranking Norjalle: missä tuntuu kylmimmältä, kun tuuli lasketaan mukaan, Finnmarkin rannikolta tuntureille, päivittyy tunneittain.",
@@ -2560,7 +2560,7 @@
     "leadEmpty": "Missä Venäjällä tuntuu kylmimmältä juuri nyt — Siperiassa vai Uralilla? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Jakutskin, Novosibirskin, Omskin, Tšeljabinskin ja muut pakkasen purevuuden mukaan."
   },
   "wind-chill-sweden": {
-    "title": "Pakkasen purevuus Ruotsissa — liveranking",
+    "title": "Pakkasen purevuus Ruotsissa — reaaliaikainen listaus",
     "label": "Ruotsi",
     "metaTitle": "Pakkasen purevuus Ruotsissa — kylmimmät tuntemukset livenä",
     "metaDesc": "Tuulen viileysvaikutuksen liveranking Ruotsille: missä tuntuu kylmimmältä, kun tuuli lasketaan mukaan, Norrlannin sisämaasta avoimelle Perämeren rannikolle, päivittyy tunneittain.",
@@ -2568,11 +2568,11 @@
     "leadEmpty": "Ruotsalaisella talvella on kaksi aivan eri kasvoa: sisämaan kuiva, tyyni ja hyvin syvä pakkanen sekä Pohjanlahdelta tuleva tuuli, joka saa leudomman lukeman tuntumaan paljon pahemmalta. Tämä ranking mittaa jälkimmäistä, heti kun tuuli ja lämpötila saapuvat yhdessä."
   },
   "wind-chill-ukraine": {
-    "title": "Pakkasen purevuus Ukrainassa — live-sijoitus",
+    "title": "Pakkasen purevuus Ukrainassa — reaaliaikainen listaus",
     "label": "Ukraina",
     "metaTitle": "Pakkasen purevuus Ukrainassa — missä tuntuu kylmimmältä livenä",
     "metaDesc": "Pakkasen purevuuden live-sijoitus Ukrainalle: missä ilma puree kovimmin paljaaseen ihoon juuri nyt, itäiseltä arolta Mustanmeren rannikolle, päivittyy tunneittain.",
-    "leadCity": "Purevin ilma Ukrainassa on juuri nyt kaupungissa {city} — tuntuu kuin {value} °C. Kova pakkanen saapuu tänne koillisesta, eikä itäisellä arolla ole mitään sitä murtamassa — kun taas Mustanmeren rannikko, lämpömittarilla vain muutaman asteen leudompi, voi olla listalla korkealla, koska tuuli tekee siellä vähemmän. {count} kaupunkia, päivitetty tunneittain.",
+    "leadCity": "Purevin ilma Ukrainassa on juuri nyt kaupungissa {city} — tuntuu kuin {value} °C. Kova pakkanen saapuu tänne koillisesta, eikä itäisellä arolla ole mitään sitä murtamassa — kun taas Mustanmeren rannikko, lämpömittarilla vain muutaman asteen leudompi, voi olla tällä listalla huomattavasti alempana, koska tuuli tekee siellä vähemmän. {count} kaupunkia, päivitetty tunneittain.",
     "leadEmpty": "Sama talviyö on Harkovassa eri yö kuin Odessassa: kylmyys saapuu koillisesta avoimen aron yli, ja kuinka paljon siitä yltää iholle, ratkaisee tuuli eikä lukema. Heti kun mittaukset saapuvat, sijoitus järjestää Kiovan, Harkovan, Odessan, Lvivin ja muut tuntuman mukaan."
   }
 }

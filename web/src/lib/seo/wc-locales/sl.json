@@ -336,15 +336,15 @@
     "leadEmpty": "Kje je v ZDA trenutno najhladneje — na zgornjem Srednjem zahodu ali v Skalnem gorovju? Ko prispejo meritve, ta živa lestvica razvrsti Minneapolis, Fargo, Bismarck, International Falls in druga mesta po temperaturi."
   },
   "dry-spell-australia": {
-    "title": "Sušno obdobje v Avstraliji — lestvica v živo",
+    "title": "Suša v Avstraliji — lestvica v živo",
     "label": "Avstralija",
-    "metaTitle": "Sušno obdobje v Avstraliji — najdlje brez dežja v živo",
+    "metaTitle": "Suša v Avstraliji — najdlje brez dežja v živo",
     "metaDesc": "Lestvica sušnega obdobja za Avstralijo v živo: kje je najdlje brez dežja, po notranjosti in na jugu, posodobljeno vsako uro.",
     "leadCity": "Najdaljše sušno obdobje je v Avstraliji ta hip v kraju {city}, {value} dni od zadnjega dežja. Po izsušeni notranjosti in na jugu ta lestvica v živo našteje {count} krajev, ki so najdlje brez dežja, in se posodablja vsako uro.",
     "leadEmpty": "Kje je Avstralija najdlje brez dežja — v notranjosti ali na jugu? Ko prispejo meritve, ta lestvica v živo razvrsti Alice Springs, Adelaide, Perth, Mildura in druge kraje po številu dni brez dežja."
   },
   "dry-spell-brazil": {
-    "title": "Suša v Braziliji — Lestvica v Živo",
+    "title": "Suša v Braziliji — lestvica v živo",
     "label": "Brazilija",
     "metaTitle": "Suša v Braziliji — najdaljši niz brez dežja v živo",
     "metaDesc": "Lestvica suše v živo za Brazilijo: kje najdlje ni deževalo, od polsuhega sertãa na severovzhodu do južnih ravnin, osvežuje se vsako uro.",
@@ -376,7 +376,7 @@
     "leadEmpty": "Urmijsko jezero je bilo nekoč največje na Bližnjem vzhodu in je v dveh desetletjih izgubilo večino svoje površine. Takoj ko prispejo meritve, ta lestvica pokaže tekoči niz mesto za mestom in šteje dneve od zadnjega milimetra."
   },
   "dry-spell-mexico": {
-    "title": "Suša v Mehiki — Lestvica v Živo",
+    "title": "Suša v Mehiki — lestvica v živo",
     "label": "Mehika",
     "metaTitle": "Suša v Mehiki — najdaljši niz brez dežja v živo",
     "metaDesc": "Lestvica suše v živo za Mehiko: kje najdlje ni deževalo, od Chihuahuanske puščave do osrednjega višavja, osvežuje se vsako uro.",
@@ -408,17 +408,17 @@
     "leadEmpty": "Cape Town je poletje 2018 preživel v odštevanju do dneva nič, datuma, ko naj bi zaprli mestne pipe in prebivalce napotili na razdelilna mesta; manjkali so mu približno trije meseci. Takoj ko pridejo meritve, lestvica spremlja tekoče obdobje mesto za mestom in šteje dneve od zadnjega milimetra."
   },
   "dry-spell-spain": {
-    "title": "Sušno obdobje v Španiji — lestvica v živo",
+    "title": "Suša v Španiji — lestvica v živo",
     "label": "Španija",
-    "metaTitle": "Sušno obdobje v Španiji — najdlje brez dežja v živo",
+    "metaTitle": "Suša v Španiji — najdlje brez dežja v živo",
     "metaDesc": "Lestvica sušnega obdobja za Španijo v živo: kje je najdlje brez dežja, od jugovzhoda do notranjosti, posodobljeno vsako uro.",
     "leadCity": "Najdaljše sušno obdobje je v Španiji ta hip v kraju {city}, {value} dni od zadnjega dežja. Od sušnega jugovzhoda do notranjosti ta lestvica v živo našteje {count} mest, ki so najdlje brez dežja, in se posodablja vsako uro.",
     "leadEmpty": "Kje je Španija najdlje brez dežja — na jugovzhodu ali v notranjosti? Ko prispejo meritve, ta lestvica v živo razvrsti Almerío, Murcio, Alicante, Madrid in druga mesta po številu dni brez dežja."
   },
   "dry-spell-usa": {
-    "title": "Sušno obdobje v ZDA — lestvica v živo",
-    "label": "Združene države Amerike",
-    "metaTitle": "Sušno obdobje v ZDA — najdlje brez dežja v živo",
+    "title": "Suša v ZDA — lestvica v živo",
+    "label": "ZDA",
+    "metaTitle": "Suša v ZDA — najdlje brez dežja v živo",
     "metaDesc": "Lestvica sušnega obdobja za ZDA v živo: kje je najdlje brez dežja, od Jugozahoda navzven, posodobljeno vsako uro.",
     "leadCity": "Najdaljše sušno obdobje je v ZDA ta hip v kraju {city}, {value} dni od zadnjega dežja. Od sušnega Jugozahoda do južnih planjav ta lestvica v živo našteje {count} mest, ki so najdlje brez dežja, in se posodablja vsako uro.",
     "leadEmpty": "Kje so ZDA najdlje brez dežja — na Jugozahodu ali v Kaliforniji? Ko prispejo meritve, ta lestvica v živo razvrsti Phoenix, Las Vegas, Los Angeles, El Paso in druga mesta po številu dni brez dežja."
@@ -504,7 +504,7 @@
     "leadEmpty": "Kje se ZAE zdaj zdijo najbolj vroči — ob obali ali v notranjosti? Ko prispejo meritve, ta lestvica v živo razvrsti Dubaj, Abu Dabi, Šardžo, Al Ain in druga mesta po navidezni temperaturi."
   },
   "fire-brazil": {
-    "title": "Nevarnost Požarov v Braziliji — Lestvica v Živo",
+    "title": "Nevarnost požarov v Braziliji — lestvica v živo",
     "label": "Brazilija",
     "metaTitle": "Nevarnost požarov v Braziliji — kje je tveganje največje v živo",
     "metaDesc": "Lestvica nevarnosti požarov v živo za Brazilijo: kje se vročina, suša in veter prav zdaj sestavljajo v največje tveganje, od Cerrada do južne Amazonije, osvežuje se vsako uro.",
@@ -553,7 +553,7 @@
   },
   "fire-weather-usa": {
     "title": "Požarna ogroženost v ZDA — lestvica v živo",
-    "label": "Združene države Amerike",
+    "label": "ZDA",
     "metaTitle": "Požarna ogroženost v ZDA — največja nevarnost požarov v živo",
     "metaDesc": "Lestvica požarne ogroženosti za ZDA v živo: kje je vreme za gozdne požare trenutno najnevarnejše, od Kalifornije do notranjega Zahoda, posodobljeno vsako uro.",
     "leadCity": "Največja požarna ogroženost je v ZDA ta hip v kraju {city}, z oceno požarnega vremena {value}. Ko se po Kaliforniji in notranjem Zahodu združijo vročina, veter in suša, ta lestvica v živo našteje {count} najnevarnejših krajev in se posodablja vsako uro.",
@@ -1187,8 +1187,8 @@
     "title": "Vročinski val na Filipinih — temperature v živo",
     "label": "Filipini",
     "metaTitle": "Vročinski val na Filipinih — najbolj vroča mesta v živo",
-    "metaDesc": "Lestvica vročine za Filipine v živo: najbolj vroča mesta po Luzonu, Vizajih in Mindanau, razvrščena po temperaturi in posodobljena vsako uro.",
-    "leadCity": "Najbolj vroč kraj na Filipinih je ta hip {city} s {value} °C. Po osrednjih luzonskih nižinah, Vizajih in Mindanau ta lestvica v živo našteje {count} najbolj vročih mest v državi in se posodablja vsako uro.",
+    "metaDesc": "Lestvica vročine za Filipine v živo: najbolj vroča mesta po Luzonu, Visajih in Mindanau, razvrščena po temperaturi in posodobljena vsako uro.",
+    "leadCity": "Najbolj vroč kraj na Filipinih je ta hip {city} s {value} °C. Po osrednjih luzonskih nižinah, Visajih in Mindanau ta lestvica v živo našteje {count} najbolj vročih mest v državi in se posodablja vsako uro.",
     "leadEmpty": "Kje je zdaj na Filipinih najbolj vroče — v luzonskih nižinah ali na Mindanau? Ko prispejo meritve, ta lestvica v živo razvrsti Manilo, Tuguegarao, Cebu, Davao in druga mesta po temperaturi."
   },
   "heatwave-poland": {
@@ -1381,7 +1381,7 @@
     "metaTitle": "Vročinski val v Združenih arabskih emiratih — najbolj vroča mesta v živo",
     "metaDesc": "Lestvica vročine za Združene arabske emirate v živo: najbolj vroča mesta od obale Perzijskega zaliva do puščavske notranjosti, razvrščena po temperaturi in posodobljena vsako uro.",
     "leadCity": "Najvišjo vrednost v Združenih arabskih emiratih zdaj kaže {city} s {value} °C. Od vlažne obale Perzijskega zaliva do puščavske notranjosti ta lestvica v živo našteje {count} najbolj vročih mest v državi in se posodablja vsako uro.",
-    "leadEmpty": "Kje je zdaj v Združenih arabskih emiratih najbolj vroče — na vlažni obali ali v puščavski notranjosti? Ko prispejo meritve, ta lestvica v živo razvrsti Dubaj, Abu Dabi, Sardžo, Al Ain in druga mesta po temperaturi."
+    "leadEmpty": "Kje je zdaj v Združenih arabskih emiratih najbolj vroče — na vlažni obali ali v puščavski notranjosti? Ko prispejo meritve, ta lestvica v živo razvrsti Dubaj, Abu Dabi, Šardžo, Al Ain in druga mesta po temperaturi."
   },
   "heatwave-uk": {
     "title": "Vročinski val v Združenem kraljestvu — temperature v živo",
@@ -1461,7 +1461,7 @@
     "metaTitle": "Močan dež v Argentini — najbolj deževna mesta v živo",
     "metaDesc": "Lestvica dežja v živo za Argentino: kje naslednji dve uri prineseta največ vode, od Litorala in Pampe do suhega Cuya, osvežuje se vsako uro.",
     "leadCity": "Najmočnejši dež v Argentini pada zdaj nad mestom {city}, z {value} mm v naslednjih dveh urah. Padavine upadajo od severovzhoda proti jugozahodu čez vso državo: Misiones dobi skoraj dva metra na leto, Mendoza komaj petino metra. {count} mest, prerazvrščeno vsako uro.",
-    "leadEmpty": "Pampa daje dež v količini prej kot v pogostosti: poletna nevihtna črta zna izliti sto milimetrov na en kraj in suha mimo naslednjega. Ko prispe nowcast, lestvica razvrsti Buenos Aires, Rosario, Córdobo, Posadas in druge po milimetrih."
+    "leadEmpty": "Pampa daje dež v količini prej kot v pogostosti: poletna nevihtna črta zna izliti sto milimetrov na en kraj in suha mimo naslednjega. Ko prispe napoved, lestvica razvrsti Buenos Aires, Rosario, Córdobo, Posadas in druge po milimetrih."
   },
   "heavy-rain-bangladesh": {
     "title": "Močan dež v Bangladešu — lestvica padavin v živo",
@@ -1600,12 +1600,12 @@
     "leadEmpty": "Kateri del države ta trenutek dobiva dež — vzhodna obala, prepojena s tengkujuhom, ali daljni breg Južnokitajskega morja? Takoj ko prispejo meritve, bo ta lestvica po padavinah razvrstila mesta Kuantan, Kota Bharu, Kuching, Sandakan in druga."
   },
   "heavy-rain-mexico": {
-    "title": "Močan Dež v Mehiki — Lestvica v Živo",
+    "title": "Močan dež v Mehiki — lestvica v živo",
     "label": "Mehika",
     "metaTitle": "Močan dež v Mehiki — najbolj deževna mesta v živo",
     "metaDesc": "Lestvica dežja v živo za Mehiko: kje naslednji dve uri prineseta največ vode, od obale Mehiškega zaliva do pacifiških pobočij pod poletnim monsunom, osvežuje se vsako uro.",
     "leadCity": "Najmočnejši dež v Mehiki pada zdaj nad mestom {city}, z {value} mm v naslednjih dveh urah. Skoraj ves dež v državi pade med junijem in oktobrom, zunaj tega pa skoraj nič — deževna doba tako stisnjena, da ena sama nevihta v popoldnevu izlije mesečno količino. {count} mest, prerazvrščeno vsako uro.",
-    "leadEmpty": "Sierra Madre razdeli dež države na dvoje: stran proti zalivu lovi vlago z vzhoda, pacifiško pobočje čaka monsun in tropske sisteme za njim. Ko prispe nowcast, lestvica razvrsti Ciudad de México, Veracruz, Villahermoso, Acapulco in druge po milimetrih."
+    "leadEmpty": "Sierra Madre razdeli dež države na dvoje: stran proti zalivu lovi vlago z vzhoda, pacifiško pobočje čaka monsun in tropske sisteme za njim. Ko prispe napoved, lestvica razvrsti Ciudad de México, Veracruz, Villahermoso, Acapulco in druge po milimetrih."
   },
   "heavy-rain-mozambique": {
     "title": "Dež v Mozambiku — napoved v živo",
@@ -1637,7 +1637,7 @@
     "metaTitle": "Močan dež v Pakistanu — najbolj deževna mesta v živo",
     "metaDesc": "Lestvica dežja v živo za Pakistan: kje naslednji dve uri prineseta največ vode, od pandžabske nižine do delte Sindha pod poletnim monsunom, osvežuje se vsako uro.",
     "leadCity": "Najmočnejši dež v Pakistanu pada zdaj nad mestom {city}, z {value} mm v naslednjih dveh urah. Monsun pride sem julija in odide septembra, in kar pade v teh tednih, odloči leto: leta 2022 je pod vodo postavil tretjino države. {count} mest, prerazvrščeno vsako uro.",
-    "leadEmpty": "Dež je v Pakistanu stvar tednov, ne mesecev: monsun pride z jugovzhoda, se zlomi ob vznožju Himalaje in Beludžistan pusti skoraj nedotaknjen. Ko prispe nowcast, lestvica razvrsti Karači, Lahore, Islamabad, Pešavar in druge po milimetrih."
+    "leadEmpty": "Dež je v Pakistanu stvar tednov, ne mesecev: monsun pride z jugovzhoda, se zlomi ob vznožju Himalaje in Beludžistan pusti skoraj nedotaknjen. Ko prispe napoved, lestvica razvrsti Karači, Lahore, Islamabad, Pešavar in druge po milimetrih."
   },
   "heavy-rain-panama": {
     "title": "Močan dež v Panami — sledilnik v živo",
@@ -1793,7 +1793,7 @@
   },
   "mugginess-usa": {
     "title": "Soparnost v ZDA — lestvica vlažnosti v živo",
-    "label": "Združene države Amerike",
+    "label": "ZDA",
     "metaTitle": "Soparnost v ZDA — kje je zrak najbolj soparen, v živo",
     "metaDesc": "Lestvica soparnosti za ZDA v živo: kje je zrak trenutno najbolj zatohel glede na rosišče, od obale Mehiškega zaliva navzven, posodobljeno vsako uro.",
     "leadCity": "Najbolj soparno je v ZDA ta hip v mestu {city}, kjer rosišče doseže {value} °C. Od obale Mehiškega zaliva do vlažnega Srednjega zahoda ta lestvica v živo našteje {count} mest z najbolj zatohlim zrakom in se posodablja vsako uro.",
@@ -1889,7 +1889,7 @@
   },
   "pollen-usa": {
     "title": "Cvetni prah v ZDA — lestvica alergij v živo",
-    "label": "Združene države Amerike",
+    "label": "ZDA",
     "metaTitle": "Cvetni prah v ZDA — kje je koncentracija najvišja, v živo",
     "metaDesc": "Lestvica cvetnega prahu za ZDA v živo: kje je alergijska obremenitev trenutno največja, od juga do Srednjega zahoda, posodobljeno vsako uro.",
     "leadCity": "Največ cvetnega prahu je v ZDA trenutno v mestu {city}, pri {value} zrn/m³. Ko od juga do Srednjega zahoda vrhunec dosega cvetni prah dreves, trav in ambrozije, ta lestvica v živo našteje {count} mest z najhujšim cvetnim prahom in se posodablja vsako uro.",
@@ -2089,14 +2089,14 @@
   },
   "snow-usa": {
     "title": "Sveži sneg v ZDA — lestvica v živo",
-    "label": "Združene države Amerike",
+    "label": "ZDA",
     "metaTitle": "Sveži sneg v ZDA — najbolj zasnežena mesta v živo",
     "metaDesc": "Lestvica snega za ZDA v živo: kje trenutno pada največ svežega snega, od Skalnega gorovja do snežnega pasu Velikih jezer, posodobljeno vsako uro.",
     "leadCity": "Največ svežega snega je v ZDA ta hip v kraju {city}, s pričakovanimi {value} cm v prihodnjem tednu. Od koloradskega Skalnega gorovja do snežnega pasu Velikih jezer ta lestvica v živo našteje {count} najbolj zasneženih mest v državi in se posodablja vsako uro.",
     "leadEmpty": "Kje v ZDA zdaj pada največ snega — v Skalnem gorovju ali v snežnem pasu Velikih jezer? Ko prispejo meritve, ta lestvica v živo razvrsti Denver, Buffalo, Syracuse, Salt Lake City in druga mesta po svežem snegu."
   },
   "storm-argentina": {
-    "title": "Viharni veter v Argentini — lestvica v živo",
+    "title": "Viharni veter v Argentini — lestvica vetra v živo",
     "label": "Argentina",
     "metaTitle": "Viharni veter v Argentini — najbolj vetrovna mesta v živo",
     "metaDesc": "Lestvica vetra v živo za Argentino: katera mesta dobivajo najmočnejši veter, od patagonske stepe do neviht v pasu Pampe, osvežuje se vsako uro.",
@@ -2120,7 +2120,7 @@
     "leadEmpty": "Ta lestvica čaka na prve meritve vetra. Ko prispejo, bodo Oostende, Brugge, Gent in Bruselj zasedli svoja mesta po hitrosti vetra, izpostavljena obala Severnega morja pa je običajno pred zavetrno notranjostjo."
   },
   "storm-brazil": {
-    "title": "Viharni Veter v Braziliji — Lestvica v Živo",
+    "title": "Viharni veter v Braziliji — lestvica vetra v živo",
     "label": "Brazilija",
     "metaTitle": "Viharni veter v Braziliji — najbolj vetrovna mesta v živo",
     "metaDesc": "Lestvica vetra v živo za Brazilijo: katera mesta dobivajo najmočnejši veter, ko se ob obali rojevajo južni cikloni, od Rio Grande do Sula do obale São Paula, osvežuje se vsako uro.",
@@ -2152,7 +2152,7 @@
     "leadEmpty": "Hitrosti vetra še niso prispele. Ko bodo, bodo Praga, Plzen, Ústí nad Labem, Liberec in Hradec Králové razvrščeni od najmočnejšega vetra navzdol, kraji na grebenih pa so običajno visoko na seznamu."
   },
   "storm-denmark": {
-    "title": "Neurje na Danskem — lestvica vetra v živo",
+    "title": "Nevihte na Danskem — lestvica vetra v živo",
     "label": "Danska",
     "metaTitle": "Neurje na Danskem — najbolj vetrovni kraji v živo",
     "metaDesc": "Lestvica vetra v živo za Dansko: kje piha najmočneje, ko ciklonska območja prehajajo čez Severno morje, od jutlandskih sipin do Sunda, osveženo vsako uro.",
@@ -2229,10 +2229,10 @@
     "metaTitle": "Nevihte na Japonskem — najbolj vetrovna mesta v živo",
     "metaDesc": "Lestvica vetra za Japonsko v živo: najbolj vetrovna mesta, ko tajfuni in sezonske fronte potujejo po otočju navzgor, posodobljeno vsako uro.",
     "leadCity": "Najbolj vetroven kraj na Japonskem je ta hip {city} s {value} km/h. Ko tajfuni in sezonske fronte potujejo po otočju navzgor, ta lestvica v živo našteje {count} najbolj vetrovnih mest v državi in se posodablja vsako uro.",
-    "leadEmpty": "Kako viharno je zdaj na Japonskem — na Okinavi in Kjušuju ali ob pacifiški obali? Ko prispejo meritve, ta lestvica v živo razvrsti Naho, Kagoshimo, Tokio, Osako in druga mesta po hitrosti vetra."
+    "leadEmpty": "Kako viharno je zdaj na Japonskem — na Okinavi in Kjušuju ali ob pacifiški obali? Ko prispejo meritve, ta lestvica v živo razvrsti Naho, Kagošimo, Tokio, Osako in druga mesta po hitrosti vetra."
   },
   "storm-mexico": {
-    "title": "Orkani in Nevihte v Mehiki — Lestvica Vetra v Živo",
+    "title": "Orkani in nevihte v Mehiki — lestvica vetra v živo",
     "label": "Mehika",
     "metaTitle": "Orkani in nevihte v Mehiki — najbolj vetrovna mesta v živo",
     "metaDesc": "Lestvica vetra v živo za Mehiko: katera mesta dobivajo najmočnejši veter, od pacifiške orkanske obale do Yucatána in zaliva, osvežuje se vsako uro.",
@@ -2288,7 +2288,7 @@
     "leadEmpty": "Kako viharno je zdaj v Španiji — v Galiciji ali v Gibraltarski ožini? Ko prispejo meritve, ta lestvica v živo razvrsti A Coruño, Bilbao, Tarifo, Barcelono in druga mesta po hitrosti vetra."
   },
   "storm-sweden": {
-    "title": "Neurje na Švedskem — lestvica vetra v živo",
+    "title": "Nevihte na Švedskem — lestvica vetra v živo",
     "label": "Švedska",
     "metaTitle": "Neurje na Švedskem — najbolj vetrovni kraji v živo",
     "metaDesc": "Lestvica vetra v živo za Švedsko: kje piha najmočneje, ko prihajajo atlantski cikloni, od obale Skånea do Botnijskega zaliva, osveženo vsako uro.",
@@ -2397,7 +2397,7 @@
     "metaTitle": "Tropske noči na Japonskem — kje noči ostajajo najbolj vroče v živo",
     "metaDesc": "Lestvica tropskih noči za Japonsko v živo: kje se nočni minimum zdaj drži najvišje, od Tokijskega zaliva do južnih otokov, osveženo vsako uro.",
     "leadCity": "Najtoplejša noč na Japonskem je zdaj v mestu {city}, kjer minimum pade le na {value} °C. Japonska meteorološka služba ima svojo besedo za noč, ki nikoli ne pade pod 25 °C — nettaiya — in jih vsako poletje šteje kot zdravstveni kazalnik. To je {count} krajev, ki zadržijo največ toplote, osveženo vsako uro.",
-    "leadEmpty": "Kje so noči na Japonskem zdaj najtoplejše — na nižini Kantō ali na južnih otokih? Takoj ko pridejo meritve, ta lestvica v živo razvrsti Tokio, Osako, Nagojo, Fukuoko in druge po nočnem minimumu."
+    "leadEmpty": "Kje so noči na Japonskem zdaj najtoplejše — na nižini Kanto ali na južnih otokih? Takoj ko pridejo meritve, ta lestvica v živo razvrsti Tokio, Osako, Nagojo, Fukuoko in druge po nočnem minimumu."
   },
   "tropical-nights-portugal": {
     "title": "Tropske noči na Portugalskem — lestvica v živo",
@@ -2460,7 +2460,7 @@
     "label": "Bolivija",
     "metaTitle": "Indeks UV v Boliviji — visokogorsko sonce v živo",
     "metaDesc": "Katera bolivijska mesta stojijo ta hip pod najostrejšim soncem in koliko višje vrednosti kaže altiplano od vzhodnih nižin — s preverjanjem vsako uro.",
-    "leadCity": "Redek in suh zrak altiplana zadrži veliko manj ultravijoličnega sevanja kot zrak ob morski gladini, zato Bolivijo vodi {city} z indeksom UV {value}. El Alto in Potosí stojita blizu 4.000 m, vsak kilometer višine odvzame nekaj zraka, ki bi sevanje sicer vpil, salarji pa ga odbijejo nazaj navzgor. Lestvica obsega {count} mest in se prepiše vsako uro.",
+    "leadCity": "Redek in suh zrak altiplana zadrži veliko manj ultravijoličnega sevanja kot zrak ob morski gladini, zato Bolivijo vodi {city} z indeksom UV {value}. El Alto in Potosí stojita blizu 4000 m, vsak kilometer višine odvzame nekaj zraka, ki bi sevanje sicer vpil, salarji pa ga odbijejo nazaj navzgor. Lestvica obsega {count} mest in se prepiše vsako uro.",
     "leadEmpty": "Le malo naseljenih krajev leži tako visoko kot bolivijski altiplano, nad Zahodno Kordiljero pa je zraka, ki bi otopil sonce, še manj. El Alto, La Paz, Potosí, Sucre in Tarija napolnijo to stran takoj, ko se začnejo meritve, najostrejše sonce najprej."
   },
   "uv-index-chile": {
@@ -2476,7 +2476,7 @@
     "label": "Ekvador",
     "metaTitle": "Indeks UV v Ekvadorju — najmočnejše sonce po mestih",
     "metaDesc": "Živa lestvica UV za Ekvador, kjer opoldansko sonce vse leto stoji skoraj v zenitu, sierra pa leži visoko nad motnostjo; vrstni red se izriše na novo vsako uro.",
-    "leadCity": "Ekvadorski UV je zdaj najvišji v mestu {city}, pri UV {value}. Na ekvatorju se sonce opoldne v vsakem mesecu dvigne skoraj navpično, v medandskem koridorju nad 2.500 m pa ga filtrira le malo ozračja. Tu je naštetih {count} najvišjih vrednosti, osveženih vsako uro.",
+    "leadCity": "Ekvadorski UV je zdaj najvišji v mestu {city}, pri UV {value}. Na ekvatorju se sonce opoldne v vsakem mesecu dvigne skoraj navpično, v medandskem koridorju nad 2500 m pa ga filtrira le malo ozračja. Tu je naštetih {count} najvišjih vrednosti, osveženih vsako uro.",
     "leadEmpty": "Kako močno danes dela sonce nad sierro? Takoj ko prispejo meritve, ta stran v živo razvrsti Quito, Ambato, Riobambo, Cuenco, Lojo in druga mesta po indeksu UV, najmočnejše na vrhu."
   },
   "uv-index-new-zealand": {
@@ -2572,7 +2572,7 @@
     "label": "Ukrajina",
     "metaTitle": "Občutek mraza v Ukrajini — kje je v živo najhladneje",
     "metaDesc": "Lestvica občutka mraza za Ukrajino v živo: kje zrak zdaj najbolj grize v nezaščiteno kožo, od vzhodne stepe do obale Črnega morja, osveženo vsako uro.",
-    "leadCity": "Najostrejši zrak v Ukrajini je zdaj v mestu {city} — občuti se kot {value} °C. Hud mraz prihaja sem s severovzhoda, in vzhodna stepa ga nima s čim prelomiti — medtem ko obala Črnega morja, na termometru milejša le za nekaj stopinj, lahko stoji visoko na tem seznamu, ker veter tam naredi manj. {count} mest, osveženo vsako uro.",
+    "leadCity": "Najostrejši zrak v Ukrajini je zdaj v mestu {city} — občuti se kot {value} °C. Hud mraz prihaja sem s severovzhoda, in vzhodna stepa ga nima s čim prelomiti — medtem ko obala Črnega morja, na termometru milejša le za nekaj stopinj, lahko stoji nižje na tem seznamu, ker veter tam naredi manj. {count} mest, osveženo vsako uro.",
     "leadEmpty": "Ista zimska noč je v Harkovu druga noč kot v Odesi: mraz prihaja s severovzhoda čez odprto stepo, koliko ga doseže kožo, pa odloča veter in ne odčitek. Takoj ko pridejo meritve, lestvica razvrsti Kijev, Harkov, Odeso, Lvov in druge po občuteni temperaturi."
   }
 }

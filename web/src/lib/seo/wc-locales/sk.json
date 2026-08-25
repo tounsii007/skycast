@@ -43,8 +43,8 @@
     "title": "Kvalita ovzdušia v Indii — rebríček AQI naživo",
     "label": "India",
     "metaTitle": "Kvalita ovzdušia v Indii — najznečistenejšie mestá naživo",
-    "metaDesc": "Živý rebríček kvality ovzdušia v Indii: mestá s momentálne najhorším vzduchom podľa amerického AQI, od Indogangskej nížiny ďalej, aktualizované každú hodinu.",
-    "leadCity": "Najhorší vzduch má práve teraz v Indii mesto {city} s americkým AQI {value}. Naprieč Indogangskou nížinou a veľkými metropolami zoraďuje tento živý rebríček {count} najznečistenejších miest krajiny s hodinovou aktualizáciou.",
+    "metaDesc": "Živý rebríček kvality ovzdušia v Indii: mestá s momentálne najhorším vzduchom podľa amerického AQI, od Indoganžskej nížiny ďalej, aktualizované každú hodinu.",
+    "leadCity": "Najhorší vzduch má práve teraz v Indii mesto {city} s americkým AQI {value}. Naprieč Indoganžskou nížinou a veľkými metropolami zoraďuje tento živý rebríček {count} najznečistenejších miest krajiny s hodinovou aktualizáciou.",
     "leadEmpty": "Kde je teraz v Indii najhorší vzduch — v Dillí a severných nížinách, alebo inde? Len čo dorazia merania, tento živý rebríček zoradí Dillí, Bombaj, Kalkatu, Kánpur a ďalšie podľa amerického AQI."
   },
   "air-quality-indonesia": {
@@ -160,7 +160,7 @@
     "leadEmpty": "Kde je teraz v USA najhorší vzduch — kalifornský smog, alebo dym z požiarov vo vnútrozemí? Len čo dorazia merania, tento živý rebríček zoradí Los Angeles, Fresno, Phoenix, New York a ďalšie podľa amerického AQI."
   },
   "cold-snap-argentina": {
-    "title": "Vlna chladu v Argentíne — živý rebríček",
+    "title": "Vlna mrazu v Argentíne — živý rebríček",
     "label": "Argentína",
     "metaTitle": "Vlna chladu v Argentíne — najchladnejšie miesta naživo",
     "metaDesc": "Živý rebríček chladu pre Argentínu: najchladnejšie miesta práve teraz, z Ohňovej zeme a patagónskej stepi až po andské altiplano, aktualizované každú hodinu.",
@@ -232,7 +232,7 @@
     "leadEmpty": "Januárový priemer Reykjavíku je miernejší než varšavský, pričom Varšava leží o dvanásť stupňov šírky južnejšie — je to práca oceánu. Ďaleko od pobrežia vyzerá výpočet úplne inak a rebríček ukáže o koľko, len čo prídu namerané hodnoty."
   },
   "cold-snap-iran": {
-    "title": "Vlna chladu v Iráne — živý rebríček",
+    "title": "Vlna mrazu v Iráne — živý rebríček",
     "label": "Irán",
     "metaTitle": "Vlna chladu v Iráne — najchladnejšie miesta naživo",
     "metaDesc": "Živý rebríček chladu pre Irán: najchladnejšie miesta práve teraz, z vysočiny pri Ardabíle a Zagrose až po severovýchodnú plošinu, aktualizované každú hodinu.",
@@ -288,11 +288,11 @@
     "leadEmpty": "Kde je teraz v Nórsku najchladnejšie — na plošine Finnmark, alebo vo vnútrozemských dolinách? Len čo dorazia merania, tento živý rebríček zoradí Karasjok, Røros, Lillehammer, Oslo a ďalšie podľa teploty."
   },
   "cold-snap-pakistan": {
-    "title": "Vlna chladu v Pakistane — živý rebríček",
+    "title": "Vlna mrazu v Pakistane — živý rebríček",
     "label": "Pakistan",
     "metaTitle": "Vlna chladu v Pakistane — najchladnejšie miesta naživo",
     "metaDesc": "Živý rebríček chladu pre Pakistan: najchladnejšie miesta práve teraz, z údolí Karakoramu a plošiny Kvéta až po zimnú hmlu v Pandžábe, aktualizované každú hodinu.",
-    "leadCity": "Najchladnejšie je v Pakistane teraz v {city} — {value} °C. Krajina známa skôr horúčavou drží zároveň niektoré z najvyššie obývaných údolí sveta: Skardu a Gilgit stoja celú zimu hlboko pod nulou, kým Karáčí o tisíc kilometrov južnejšie mráz nikdy nezažilo. {count} miest podľa teploty.",
+    "leadCity": "Najchladnejšie je v Pakistane teraz v {city} — {value} °C. Krajina známa skôr horúčavou drží zároveň niektoré z najvyššie obývaných údolí sveta: Skardu a Gilgit stoja celú zimu hlboko pod nulou, kým Karáči o tisíc kilometrov južnejšie mráz nikdy nezažilo. {count} miest podľa teploty.",
     "leadEmpty": "Zima je v Pakistane otázkou nadmorskej výšky, nie zemepisnej šírky. Údolia Karakoramu a plošina Kvéta idú poriadne pod nulu; na indskej rovine zostane hmla a chlad, ktorý k mrazu takmer nedôjde. Čísla prídu, len čo budú merania."
   },
   "cold-snap-russia": {
@@ -336,15 +336,15 @@
     "leadEmpty": "Kde je teraz v USA najchladnejšie — na hornom Stredozápade, alebo v Skalnatých vrchoch? Len čo dorazia merania, tento živý rebríček zoradí Minneapolis, Fargo, Bismarck, International Falls a ďalšie podľa teploty."
   },
   "dry-spell-australia": {
-    "title": "Obdobie sucha v Austrálii — živý rebríček",
+    "title": "Sucho v Austrálii — živý rebríček",
     "label": "Austrália",
-    "metaTitle": "Obdobie sucha v Austrálii — najdlhšie bez dažďa naživo",
+    "metaTitle": "Sucho v Austrálii — najdlhšie bez dažďa naživo",
     "metaDesc": "Živý rebríček obdobia sucha pre Austráliu: kde najdlhšie nepršalo, naprieč vnútrozemím a juhom, aktualizované každú hodinu.",
     "leadCity": "Najdlhšie obdobie sucha má v Austrálii práve teraz {city} — od posledného dažďa už {value} dní. Naprieč vyprahnutým vnútrozemím a juhom uvádza tento živý rebríček {count} miest, kde najdlhšie nepršalo, s hodinovou aktualizáciou.",
     "leadEmpty": "Kde v Austrálii najdlhšie nepršalo — vo vnútrozemí, alebo na juhu? Len čo pribudnú merania, tento živý rebríček zoradí Alice Springs, Adelaide, Perth, Mildura a ďalšie podľa počtu dní bez dažďa."
   },
   "dry-spell-brazil": {
-    "title": "Sucho v Brazílii — Živý Rebríček",
+    "title": "Sucho v Brazílii — živý rebríček",
     "label": "Brazília",
     "metaTitle": "Sucho v Brazílii — najdlhšia séria bez dažďa naživo",
     "metaDesc": "Živý rebríček sucha pre Brazíliu: kde neprší najdlhšie, od polosuchého sertãa na severovýchode po južné roviny, aktualizované každú hodinu.",
@@ -363,7 +363,7 @@
     "title": "Sucho v Indii — živý rebríček",
     "label": "India",
     "metaTitle": "Sucho v Indii — najdlhšie obdobie bez dažďa",
-    "metaDesc": "Živý rebríček sucha pre Indiu: kde najdlhšie nepršalo, od púšte Thar a dažďového tieňa Dekanu až po Gangskú nížinu, aktualizované každú hodinu.",
+    "metaDesc": "Živý rebríček sucha pre Indiu: kde najdlhšie nepršalo, od púšte Thár a dažďového tieňa Dekanu až po Indoganžskú nížinu, aktualizované každú hodinu.",
     "leadCity": "Najdlhšie sucho v Indii trvá v meste {city}: {value} dní od posledného poriadneho dažďa. V mesiacoch monzúnu tento ukazovateľ v skutočnosti sleduje prestávku: monzúnová brázda sa posúva na sever k podhoriu Himalájí, nad nížinou stíchne na týždeň aj dlhšie a prestávka v nesprávnom bode sejbového kalendára mení bežnú sezónu na stratenú. {count} miest podľa dní bez dažďa.",
     "leadEmpty": "V lete 2016 dostávalo mesto Latur v Maráthváde pitnú vodu vlakom, keď dva slabé monzúny za sebou vyprázdnili nádrže Dekanu. Len čo prídu merania, rebríček sleduje prebiehajúce sucho mesto po meste a počíta dni od posledného milimetra."
   },
@@ -376,7 +376,7 @@
     "leadEmpty": "Urmijské jazero bývalo najväčším jazerom Blízkeho východu a za dve desaťročia stratilo väčšinu svojej plochy. Len čo dorazia merania, tento rebríček ukáže prebiehajúcu sériu mesto po meste a spočíta dni od posledného milimetra."
   },
   "dry-spell-mexico": {
-    "title": "Sucho v Mexiku — Živý Rebríček",
+    "title": "Sucho v Mexiku — živý rebríček",
     "label": "Mexiko",
     "metaTitle": "Sucho v Mexiku — najdlhšia séria bez dažďa naživo",
     "metaDesc": "Živý rebríček sucha pre Mexiko: kde neprší najdlhšie, od Chihuahuánskej púšte po centrálnu náhornú plošinu, aktualizované každú hodinu.",
@@ -400,25 +400,25 @@
     "leadEmpty": "Pakistan hospodári s vodou z topenia, nie so zrážkami: Indus a jeho prítoky znášajú snehovú pokrývku Karakoramu dole na polia, ktoré by inak boli púšť. Tento rebríček počíta dni od posledného milimetra, mesto po meste."
   },
   "dry-spell-south-africa": {
-    "title": "Sucho v Juhoafrickej republike — živý rebríček",
-    "label": "Juhoafrická republika",
-    "metaTitle": "Sucho v Juhoafrickej republike — najdlhšie obdobie bez dažďa",
-    "metaDesc": "Živý rebríček sucha pre Juhoafrickú republiku: kde najdlhšie nepršalo, od Kapska so zimnými zrážkami po letný Highveld, aktualizované každú hodinu.",
-    "leadCity": "Najdlhšie sucho v Juhoafrickej republike trvá v meste {city}: {value} dní od posledného poriadneho dažďa. Krajina má dva dažďové kalendáre naraz — Západné Kapsko plní nádrže v zime z atlantických frontov, kým Highveld a východ čakajú na letné búrky — takže dva suché týždne znamenajú na oboch koncoch niečo opačné. {count} miest podľa dní bez dažďa.",
+    "title": "Sucho v Južnej Afrike — živý rebríček",
+    "label": "Južná Afrika",
+    "metaTitle": "Sucho v Južnej Afrike — najdlhšie obdobie bez dažďa",
+    "metaDesc": "Živý rebríček sucha pre Južnú Afriku: kde najdlhšie nepršalo, od Kapska so zimnými zrážkami po letný Highveld, aktualizované každú hodinu.",
+    "leadCity": "Najdlhšie sucho v Južnej Afrike trvá v meste {city}: {value} dní od posledného poriadneho dažďa. Krajina má dva dažďové kalendáre naraz — Západné Kapsko plní nádrže v zime z atlantických frontov, kým Highveld a východ čakajú na letné búrky — takže dva suché týždne znamenajú na oboch koncoch niečo opačné. {count} miest podľa dní bez dažďa.",
     "leadEmpty": "Kapské Mesto celé leto 2018 odpočítavalo k Dňu nula, dátumu, keď mali zavrieť mestské kohútiky a obyvateľov poslať k odberným miestam; chýbali k nemu asi tri mesiace. Len čo prídu merania, rebríček sleduje prebiehajúce sucho mesto po meste a počíta dni od posledného milimetra."
   },
   "dry-spell-spain": {
-    "title": "Obdobie sucha v Španielsku — živý rebríček",
+    "title": "Sucho v Španielsku — živý rebríček",
     "label": "Španielsko",
-    "metaTitle": "Obdobie sucha v Španielsku — najdlhšie bez dažďa naživo",
+    "metaTitle": "Sucho v Španielsku — najdlhšie bez dažďa naživo",
     "metaDesc": "Živý rebríček obdobia sucha pre Španielsko: kde najdlhšie nepršalo, od juhovýchodu po vnútrozemie, aktualizované každú hodinu.",
     "leadCity": "Najdlhšie obdobie sucha má v Španielsku práve teraz {city} — od posledného dažďa už {value} dní. Od vyprahnutého juhovýchodu po vnútrozemie uvádza tento živý rebríček {count} miest, kde najdlhšie nepršalo, s hodinovou aktualizáciou.",
     "leadEmpty": "Kde v Španielsku najdlhšie nepršalo — na juhovýchode, alebo vo vnútrozemí? Len čo pribudnú merania, tento živý rebríček zoradí Almeríu, Murciu, Alicante, Madrid a ďalšie podľa počtu dní bez dažďa."
   },
   "dry-spell-usa": {
-    "title": "Obdobie sucha v Spojených štátoch — živý rebríček",
+    "title": "Sucho v Spojených štátoch — živý rebríček",
     "label": "Spojené štáty",
-    "metaTitle": "Obdobie sucha v Spojených štátoch — najdlhšie bez dažďa naživo",
+    "metaTitle": "Sucho v Spojených štátoch — najdlhšie bez dažďa naživo",
     "metaDesc": "Živý rebríček obdobia sucha pre Spojené štáty: kde najdlhšie nepršalo, od Juhozápadu ďalej, aktualizované každú hodinu.",
     "leadCity": "Najdlhšie obdobie sucha majú v Spojených štátoch práve teraz v meste {city} — od posledného dažďa už {value} dní. Od vyprahnutého Juhozápadu po južné prérie uvádza tento živý rebríček {count} miest, kde najdlhšie nepršalo, s hodinovou aktualizáciou.",
     "leadEmpty": "Kde v Spojených štátoch najdlhšie nepršalo — na Juhozápade, alebo v Kalifornii? Len čo pribudnú merania, tento živý rebríček zoradí Phoenix, Las Vegas, Los Angeles, El Paso a ďalšie podľa počtu dní bez dažďa."
@@ -504,7 +504,7 @@
     "leadEmpty": "Kde je v Spojených arabských emirátoch pocitovo najhorúcejšie — na pobreží, alebo vo vnútrozemí? Len čo pribudnú merania, tento živý rebríček zoradí Dubaj, Abú Zabí, Šardžu, Al-Ajn a ďalšie podľa pocitovej teploty."
   },
   "fire-brazil": {
-    "title": "Riziko Požiarov v Brazílii — Živý Rebríček",
+    "title": "Riziko požiarov v Brazílii — živý rebríček",
     "label": "Brazília",
     "metaTitle": "Riziko požiarov v Brazílii — kde je riziko najvyššie naživo",
     "metaDesc": "Živý rebríček rizika požiarov pre Brazíliu: kde sa horúčava, sucho a vietor práve teraz skladajú do najvyššieho rizika, od Cerrada po južnú Amazóniu, aktualizované každú hodinu.",
@@ -616,7 +616,7 @@
     "leadEmpty": "Zaľahla hmla dnes najhustejšie do riečnych dolín, alebo haar leží na východnom pobreží? Len čo prídu merania dohľadnosti, tento rebríček zoradí Londýn, Manchester, Bristol, York a Aberdeen od najzahmlenejšieho nahor."
   },
   "frost-brazil": {
-    "title": "Mráz v Brazílii — rebríček naživo",
+    "title": "Mráz v Brazílii — živý rebríček",
     "label": "Brazília",
     "metaTitle": "Mráz v Brazílii — najchladnejšie noci naživo",
     "metaDesc": "Živý rebríček mrazu pre Brazíliu: kde dnes v noci klesne minimum najhlbšie, v južných štátoch a kávovom páse, aktualizované každú hodinu.",
@@ -624,7 +624,7 @@
     "leadEmpty": "Brazília je tropická krajina s mrazovým problémom: južná náhorná plošina leží dosť vysoko a dosť ďaleko od rovníka, aby studený front z juhu stlačil kávový pás pod nulu. Len čo prídu merania, rebríček zoradí Curitibu, Porto Alegre, São Paulo, Belo Horizonte a ďalšie podľa nočného minima."
   },
   "frost-france": {
-    "title": "Mráz vo Francúzsku — rebríček naživo",
+    "title": "Mráz vo Francúzsku — živý rebríček",
     "label": "Francúzsko",
     "metaTitle": "Mráz vo Francúzsku — najchladnejšie noci naživo",
     "metaDesc": "Živý rebríček mrazu pre Francúzsko: kde dnes v noci klesne minimum najhlbšie, od východných dolín po vinice, aktualizované každú hodinu.",
@@ -656,7 +656,7 @@
     "leadEmpty": "Nórsky rekord chladu, −51,4 °C, padol v Karasjoku na Nový rok 1886 presne takto — jasná noc, bezvetrie a dno doliny, kde sa chlad mohol nazhromaždiť. Nočné minimá sa zoradia, len čo dorazia predpovede."
   },
   "frost-spain": {
-    "title": "Mráz v Španielsku — rebríček naživo",
+    "title": "Mráz v Španielsku — živý rebríček",
     "label": "Španielsko",
     "metaTitle": "Mráz v Španielsku — najchladnejšie noci naživo",
     "metaDesc": "Živý rebríček mrazu pre Španielsko: kde dnes v noci klesne minimum najhlbšie, od Mesety po pobrežie, aktualizované každú hodinu.",
@@ -664,7 +664,7 @@
     "leadEmpty": "Pevninské Španielsko je vysoká plošina s lemom pobrežia okolo a obe majú inú zimu: Teruel a Molina de Aragón zapisujú najnižšie hodnoty polostrova, kým Málaga je tú istú noc o desať stupňov vyššie. Len čo prídu merania, rebríček zoradí Madrid, Burgos, Zaragozu, Valladolid a ďalšie podľa nočného minima."
   },
   "frost-turkey": {
-    "title": "Mráz v Turecku — rebríček naživo",
+    "title": "Mráz v Turecku — živý rebríček",
     "label": "Turecko",
     "metaTitle": "Mráz v Turecku — najchladnejšie noci naživo",
     "metaDesc": "Živý rebríček mrazu pre Turecko: kde dnes v noci klesne minimum najhlbšie, od východnej Anatólie po egejské pobrežie, aktualizované každú hodinu.",
@@ -712,7 +712,7 @@
     "leadEmpty": "Do príchodu prvých meraní tu niet čo radiť. Keď dorazia, táto stránka postaví Kandahár, Laškargáh, Herát, Džalálábád a Kábul do poradia podľa aktuálnej teploty vzduchu, najteplejšie navrchu."
   },
   "heatwave-albania": {
-    "title": "Horúčavy v Albánsku — teplotný rebríček naživo",
+    "title": "Horúčavy v Albánsku — živý rebríček teplôt",
     "label": "Albánsko",
     "metaTitle": "Horúčavy v Albánsku — teploty miest od najvyššej",
     "metaDesc": "O koľko v horúcom albánskom dni predbehnú jadranské nížiny Korčiansku plošinu: každé mesto zoradené podľa poslednej hodnoty, s preradením po každej hodine.",
@@ -864,7 +864,7 @@
     "leadEmpty": "Tabuľka zostáva prázdna, kým sa nezverejnia prvé teploty. Potom sa Nikózia, Strovolos, Lakatamia a Aradippou zoradia od najteplejšieho, pričom vnútrozemské obce zvyčajne predbehnú čokoľvek na pobreží."
   },
   "heatwave-czechia": {
-    "title": "Horúčavy v Česku — teplotný rebríček naživo",
+    "title": "Horúčavy v Česku — živý rebríček teplôt",
     "label": "Česko",
     "metaTitle": "Horúčavy v Česku — kde sa pečie južná Morava",
     "metaDesc": "Živý rebríček horúčav pre Česko: ktoré mesto drží v túto hodinu najvyššiu teplotu v krajine a či je Praha vôbec blízko čela — s prepočtom každú hodinu.",
@@ -947,8 +947,8 @@
     "title": "Horúčavy v Indii — teploty naživo",
     "label": "India",
     "metaTitle": "Horúčavy v Indii — najteplejšie mestá naživo",
-    "metaDesc": "Živý rebríček horúčav v Indii: najteplejšie mestá od vyprahnutého severozápadu Rádžastánu naprieč Indogangskou nížinou, zoradené podľa teploty a aktualizované každú hodinu.",
-    "leadCity": "Najhorúcejšie je momentálne v Indii v meste {city} — {value} °C. Od vyprahnutého severozápadu Rádžastánu naprieč Indogangskou nížinou prináša tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "metaDesc": "Živý rebríček horúčav v Indii: najteplejšie mestá od vyprahnutého severozápadu Rádžastánu naprieč Indoganžskou nížinou, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najhorúcejšie je momentálne v Indii v meste {city} — {value} °C. Od vyprahnutého severozápadu Rádžastánu naprieč Indoganžskou nížinou prináša tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
     "leadEmpty": "Kde je teraz v Indii najteplejšie — v púšti Rádžastánu, alebo v centrálnych nížinách? Len čo dorazia merania, tento živý rebríček zoradí Dillí, Džajpur, Nágpur, Hajdarábad a ďalšie podľa teploty."
   },
   "heatwave-indonesia": {
@@ -1013,7 +1013,7 @@
     "metaTitle": "Horúčavy v Japonsku — najteplejšie mestá naživo",
     "metaDesc": "Živý rebríček horúčav v Japonsku: najteplejšie mestá od vnútrozemských kotlín Honšú až po Kantósku nížinu, zoradené podľa teploty a aktualizované každú hodinu.",
     "leadCity": "Najhorúcejšie je momentálne v Japonsku v meste {city} — {value} °C. Od rozpálených vnútrozemských kotlín Honšú až po Kantósku nížinu prináša tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
-    "leadEmpty": "Kde je teraz v Japonsku najteplejšie — vo vnútrozemských kotlinách, alebo na Kantóskej nížine? Len čo dorazia merania, tento živý rebríček zoradí Tokio, Osaku, Nagoju, Kumagaju a ďalšie podľa teploty."
+    "leadEmpty": "Kde je teraz v Japonsku najteplejšie — vo vnútrozemských kotlinách, alebo na Kantóskej nížine? Len čo dorazia merania, tento živý rebríček zoradí Tokio, Ósaku, Nagoju, Kumagaju a ďalšie podľa teploty."
   },
   "heatwave-jordan": {
     "title": "Horúčavy v Jordánsku — živý rebríček tepla",
@@ -1456,7 +1456,7 @@
     "leadEmpty": "Kde je teraz v Zimbabwe najteplejšie — v nížine Zambezi, alebo na Highvelde? Len čo dorazia merania, tento živý rebríček zoradí Harare, Bulawayo, Mutare a ďalšie podľa teploty."
   },
   "heavy-rain-argentina": {
-    "title": "Prívalové dažde v Argentíne — živý rebríček",
+    "title": "Výdatný dážď v Argentíne — živý rebríček",
     "label": "Argentína",
     "metaTitle": "Prívalové dažde v Argentíne — najdaždivejšie mestá naživo",
     "metaDesc": "Živý rebríček dažďa pre Argentínu: kde najbližšie dve hodiny prinesú najviac vody, z Litoralu a Pampy až po suché Cuyo, aktualizované každú hodinu.",
@@ -1488,7 +1488,7 @@
     "leadEmpty": "V ktorej časti Kamerunu prší v túto hodinu najsilnejšie? Len čo bude mať nowcast čísla, táto stránka zoradí Doualu, Kribi, Bamendu, Yaoundé a Ngaoundéré podľa milimetrov, ktoré majú spadnúť."
   },
   "heavy-rain-china": {
-    "title": "Prívalový dážď v Číne — živý rebríček",
+    "title": "Výdatný dážď v Číne — živý rebríček",
     "label": "Čína",
     "metaTitle": "Prívalový dážď v Číne — najmokrejšie mestá naživo",
     "metaDesc": "Živý rebríček zrážok pre Čínu: kde najbližšie dve hodiny prinesú najviac dažďa, z povodia Jang-c'-ťiang pod frontou mej-jü až k južnému pobrežiu, aktualizované každú hodinu.",
@@ -1512,7 +1512,7 @@
     "leadEmpty": "Kostarika stláča do niekoľkých stoviek kilometrov hôr dva zrážkové režimy, a preto môžu San José, Alajuela, Heredia, Puntarenas a Pérez Zeledón skončiť takmer v ľubovoľnom poradí. Tabuľka sa rozbehne hneď, ako začnú chodiť dáta."
   },
   "heavy-rain-denmark": {
-    "title": "Prívalový dážď v Dánsku — živý rebríček",
+    "title": "Výdatný dážď v Dánsku — živý rebríček",
     "label": "Dánsko",
     "metaTitle": "Prívalový dážď v Dánsku — najmokrejšie miesta naživo",
     "metaDesc": "Živý rebríček zrážok pre Dánsko: kde najbližšie dve hodiny prinesú najviac dažďa, od jutskej prietrže po kanalizáciu Kodane, aktualizované každú hodinu.",
@@ -1552,7 +1552,7 @@
     "leadEmpty": "Roatán a Zálivové ostrovy chytajú tú istú karibskú vlhkosť ako pobrežie pevniny, kým Tegucigalpa leží vysoko v horskej kotline. Prvé čísla zoradia San Pedro Sulu, La Ceibu, El Progreso, Choluteku a hlavné mesto podľa úhrnu zrážok."
   },
   "heavy-rain-iceland": {
-    "title": "Prívalový dážď na Islande — živý rebríček",
+    "title": "Výdatný dážď na Islande — živý rebríček",
     "label": "Island",
     "metaTitle": "Prívalový dážď na Islande — najmokrejšie body naživo",
     "metaDesc": "Živý rebríček zrážok pre Island: kde najbližšie dve hodiny prinesú najviac dažďa, od južného pobrežia pod ľadovcovými čiapkami po suchší sever, aktualizované každú hodinu.",
@@ -1581,7 +1581,7 @@
     "metaTitle": "Výdatný dážď v Japonsku — kde prší najviac naživo",
     "metaDesc": "Živý rebríček dažďa v Japonsku: kde sú zrážky frontu baiu a tajfúnov práve teraz najsilnejšie, od Kjúšú smerom na sever, aktualizované každú hodinu.",
     "leadCity": "Najvýdatnejší dážď hlási práve teraz v Japonsku mesto {city} s {value} mm v okne nowcastu. Keď dažďový front baiu a prechádzajúce tajfúny máčajú súostrovie, zoraďuje tento živý rebríček {count} najdaždivejších miest krajiny s hodinovou aktualizáciou.",
-    "leadEmpty": "Kde v Japonsku teraz prší najviac — na Kjúšú, alebo na tichomorskom pobreží? Len čo dorazia merania, tento živý rebríček zoradí Tokio, Osaku, Fukuoku, Kagošimu a ďalšie podľa úhrnu zrážok."
+    "leadEmpty": "Kde v Japonsku teraz prší najviac — na Kjúšú, alebo na tichomorskom pobreží? Len čo dorazia merania, tento živý rebríček zoradí Tokio, Ósaku, Fukuoku, Kagošimu a ďalšie podľa úhrnu zrážok."
   },
   "heavy-rain-kenya": {
     "title": "Výdatný dážď v Keni — živý rebríček zrážok",
@@ -1600,12 +1600,12 @@
     "leadEmpty": "Ktorá strana krajiny práve teraz zbiera dážď — východné pobrežie premočené tengkujuhom, alebo druhý breh Juhočínskeho mora? Len čo dorazia merania, tento rebríček zoradí Kuantan, Kota Bharu, Kuching, Sandakan a ďalšie podľa úhrnu zrážok."
   },
   "heavy-rain-mexico": {
-    "title": "Prívalové Dažde v Mexiku — Živý Rebríček",
+    "title": "Výdatný dážď v Mexiku — živý rebríček",
     "label": "Mexiko",
     "metaTitle": "Prívalové dažde v Mexiku — najdaždivejšie mestá naživo",
     "metaDesc": "Živý rebríček dažďa pre Mexiko: kde najbližšie dve hodiny prinesú najviac vody, od pobrežia Mexického zálivu po tichomorské svahy pod letným monzúnom, aktualizované každú hodinu.",
     "leadCity": "Najsilnejší dážď v Mexiku padá teraz nad {city} — {value} mm do dvoch hodín. Takmer všetok dážď v krajine spadne medzi júnom a októbrom a mimo toho takmer nič — obdobie také stlačené, že jediná búrka vyleje za popoludnie mesačný úhrn. {count} miest, preradené každú hodinu.",
-    "leadEmpty": "Sierra Madre delí dážď krajiny na dve polovice: strana zálivu chytá vlhkosť od východu, tichomorský svah čaká na monzún a tropické systémy za ním. Keď dorazí nowcast, rebríček zoradí Ciudad de México, Veracruz, Villahermosu, Acapulco a ďalšie podľa milimetrov."
+    "leadEmpty": "Sierra Madre delí dážď krajiny na dve polovice: strana zálivu chytá vlhkosť od východu, tichomorský svah čaká na monzún a tropické systémy za ním. Keď dorazí nowcast, rebríček zoradí Mexico City, Veracruz, Villahermosu, Acapulco a ďalšie podľa milimetrov."
   },
   "heavy-rain-mozambique": {
     "title": "Dážď v Mozambiku — živý nowcast",
@@ -1624,7 +1624,7 @@
     "leadEmpty": "Najvýdatnejší nigérijský dážď najbližších dvoch hodín môže spadnúť kdekoľvek od pobrežných ramien až po vysočinu Mambilla. Po obnovení nowcastu tento rebríček vypíše Port Harcourt, Warri, Calabar a Uyo podľa očakávaného úhrnu zrážok."
   },
   "heavy-rain-norway": {
-    "title": "Prívalový dážď v Nórsku — živý rebríček",
+    "title": "Výdatný dážď v Nórsku — živý rebríček",
     "label": "Nórsko",
     "metaTitle": "Prívalový dážď v Nórsku — najmokrejšie miesta naživo",
     "metaDesc": "Živý rebríček zrážok pre Nórsko: kde najbližšie dve hodiny prinesú najviac dažďa, keď atlantická vlhkosť stúpa po západných svahoch, aktualizované každú hodinu.",
@@ -1632,12 +1632,12 @@
     "leadEmpty": "Bergen dostane okolo 2250 mm ročne a raz vydržal 85 dní po sebe bez jediného suchého — západné svahy vyžmýkajú každý atlantický front, ktorý k nim dorazí. Len čo príde krátkodobá predpoveď, rebríček zoradí Bergen, Ålesund, Florø, Stavanger a ostatné podľa milimetrov."
   },
   "heavy-rain-pakistan": {
-    "title": "Prívalové dažde v Pakistane — živý rebríček",
+    "title": "Výdatný dážď v Pakistane — živý rebríček",
     "label": "Pakistan",
     "metaTitle": "Prívalové dažde v Pakistane — najdaždivejšie mestá naživo",
     "metaDesc": "Živý rebríček dažďa pre Pakistan: kde najbližšie dve hodiny prinesú najviac vody, z pandžábskej roviny až po deltu Sindhu pod letným monzúnom, aktualizované každú hodinu.",
     "leadCity": "Najsilnejší dážď v Pakistane padá teraz nad {city} — {value} mm do dvoch hodín. Monzún sem príde v júli a v septembri odíde, a čo spadne počas tých týždňov, rozhodne rok: v roku 2022 dal pod vodu tretinu krajiny. {count} miest, preradené každú hodinu.",
-    "leadEmpty": "Dážď je v Pakistane vecou týždňov, nie mesiacov: monzún prichádza od juhovýchodu, láme sa o podhorie Himalájí a Balúčistan necháva takmer nedotknutý. Keď dorazí nowcast, rebríček zoradí Karáčí, Láhaur, Islamabad, Péšávar a ďalšie podľa milimetrov."
+    "leadEmpty": "Dážď je v Pakistane vecou týždňov, nie mesiacov: monzún prichádza od juhovýchodu, láme sa o podhorie Himalájí a Balúčistan necháva takmer nedotknutý. Keď dorazí nowcast, rebríček zoradí Karáči, Láhaur, Islamabad, Péšávar a ďalšie podľa milimetrov."
   },
   "heavy-rain-panama": {
     "title": "Výdatný dážď v Paname — živé sledovanie",
@@ -1672,7 +1672,7 @@
     "leadEmpty": "Padá dážď na ostrove najsilnejšie na juhozápadnú vlhkú zónu, alebo na východné roviny? Rebríček sa naplní s prvým nowcastom: Kolombo, Ratnapura, Galle, Kalutara a Matara, na čele s najdaždivejším mestom."
   },
   "heavy-rain-sweden": {
-    "title": "Prívalový dážď vo Švédsku — živý rebríček",
+    "title": "Výdatný dážď vo Švédsku — živý rebríček",
     "label": "Švédsko",
     "metaTitle": "Prívalový dážď vo Švédsku — najmokrejšie miesta naživo",
     "metaDesc": "Živý rebríček zrážok pre Švédsko: kde najbližšie dve hodiny prinesú najviac dažďa, od stojacej letnej búrky vo vnútrozemí po atlantické fronty na západnom pobreží, aktualizované každú hodinu.",
@@ -1731,9 +1731,9 @@
     "title": "Dusno v Indii — živý rebríček vlhkosti",
     "label": "India",
     "metaTitle": "Dusno v Indii — kde je vzduch najťaživejší naživo",
-    "metaDesc": "Živý rebríček dusna pre Indiu: kde je vzduch práve najťaživejší podľa rosného bodu, pozdĺž pobreží a Gangskej nížiny, aktualizované každú hodinu.",
-    "leadCity": "Najdusnejším miestom Indie je práve {city} s rosným bodom {value} °C. V monzúnovej vlhkosti pozdĺž pobreží a Gangskej nížiny uvádza tento živý rebríček {count} miest, kde je vzduch najťaživejší, s hodinovou aktualizáciou.",
-    "leadEmpty": "Kde je v Indii teraz najdusnejšie — na pobreží, alebo v Gangskej nížine? Len čo dorazia merania, tento živý rebríček zoradí Mumbai, Kalkatu, Chennai, Kochi a ďalšie podľa rosného bodu."
+    "metaDesc": "Živý rebríček dusna pre Indiu: kde je vzduch práve najťaživejší podľa rosného bodu, pozdĺž pobreží a Indoganžskej nížiny, aktualizované každú hodinu.",
+    "leadCity": "Najdusnejším miestom Indie je práve {city} s rosným bodom {value} °C. V monzúnovej vlhkosti pozdĺž pobreží a Indoganžskej nížiny uvádza tento živý rebríček {count} miest, kde je vzduch najťaživejší, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Indii teraz najdusnejšie — na pobreží, alebo v Indoganžskej nížine? Len čo dorazia merania, tento živý rebríček zoradí Mumbai, Kalkatu, Chennai, Kochi a ďalšie podľa rosného bodu."
   },
   "mugginess-japan": {
     "title": "Dusno v Japonsku — živý rebríček rosného bodu",
@@ -1741,7 +1741,7 @@
     "metaTitle": "Dusno v Japonsku — kde vzduch tlačí najviac",
     "metaDesc": "Živý rebríček rosného bodu pre Japonsko: kde je vzduch práve teraz najdusnejší, od dažďov cuju po neskoroletné noci, ktoré more drží teplé, aktualizované každú hodinu.",
     "leadCity": "Nikde v Japonsku vzduch práve netlačí tak ako v meste {city}: rosný bod {value} °C. Krajina je dusná, lebo je obkolesená — tichomorská tlaková výš ženie nasýtený vzduch na sever nad prúdom Kuroshio a aj pobrežie Japonského mora, kde fén vzduch cestou cez hory vysuší, má noci znovu zavreté teplým Cušimským prúdom. {count} miest, prerovnaných každú hodinu.",
-    "leadEmpty": "To, že „mušiacui“ je samostatné slovo popri „acui“, má dôvod: japonský august pripraví o spánok rosný bod, nie teplomer, a more ho drží vysoko dlho po konci dažďov cuju. Len čo prídu merania, tento živý rebríček zoradí Tokio, Osaku, Nagoju, Fukuoku a ďalšie podľa toho, aký dusný je vzduch."
+    "leadEmpty": "To, že „mušiacui“ je samostatné slovo popri „acui“, má dôvod: japonský august pripraví o spánok rosný bod, nie teplomer, a more ho drží vysoko dlho po konci dažďov cuju. Len čo prídu merania, tento živý rebríček zoradí Tokio, Ósaku, Nagoju, Fukuoku a ďalšie podľa toho, aký dusný je vzduch."
   },
   "mugginess-panama": {
     "title": "Dusno v Paname — živý rebríček rosného bodu",
@@ -1920,7 +1920,7 @@
     "leadEmpty": "Aké teplé je dnes Stredozemné more okolo Cypru — v južných letoviskách, alebo v západných zátokách? Len čo dorazia prvé namerané hodnoty, tento rebríček zoradí Limassol, Larnaku, Agiu Napu, Protaras a Pafos podľa teploty mora."
   },
   "sea-temperature-egypt": {
-    "title": "Teplota mora v Egypte — rebríček naživo",
+    "title": "Teplota mora v Egypte — živý rebríček",
     "label": "Egypt",
     "metaTitle": "Teplota mora v Egypte — najteplejšia voda na kúpanie naživo",
     "metaDesc": "Živý rebríček teploty mora pre Egypt: kde je voda práve teraz najteplejšia, na stredomorskom pobreží aj pri Červenom mori, aktualizované každú hodinu.",
@@ -1960,7 +1960,7 @@
     "leadEmpty": "Kde je španielske more práve najteplejšie — v Stredozemnom mori, alebo pri Kanárskych ostrovoch? Len čo pribudnú merania, tento živý rebríček zoradí Málagu, Valenciu, Palmu, Las Palmas a ďalšie podľa teploty mora."
   },
   "sea-temperature-thailand": {
-    "title": "Teplota mora v Thajsku — rebríček naživo",
+    "title": "Teplota mora v Thajsku — živý rebríček",
     "label": "Thajsko",
     "metaTitle": "Teplota mora v Thajsku — najteplejšia voda na kúpanie naživo",
     "metaDesc": "Živý rebríček teploty mora pre Thajsko: kde je voda práve teraz najteplejšia, pri pobreží Thajského zálivu aj Andamanského mora, aktualizované každú hodinu.",
@@ -1976,7 +1976,7 @@
     "leadEmpty": "Kde je turecké more práve najteplejšie — pri Egejskom mori, alebo na stredomorskom pobreží? Len čo pribudnú merania, tento živý rebríček zoradí Antalyu, Izmir, Bodrum, Mersin a ďalšie podľa teploty mora."
   },
   "snow-austria": {
-    "title": "Čerstvý sneh v Rakúsku — rebríček naživo",
+    "title": "Čerstvý sneh v Rakúsku — živý rebríček",
     "label": "Rakúsko",
     "metaTitle": "Čerstvý sneh v Rakúsku — najzasneženejšie miesta naživo",
     "metaDesc": "Živý rebríček snehu v Rakúsku: kde práve teraz padá najviac čerstvého snehu naprieč Tirolskom a Alpami, aktualizované každú hodinu.",
@@ -1984,7 +1984,7 @@
     "leadEmpty": "Kde v Rakúsku teraz padá najviac snehu — na Arlbergu, alebo vo Vysokých Taurách? Len čo dorazia merania, tento živý rebríček zoradí Innsbruck, St. Anton, Sölden, Lienz a ďalšie podľa čerstvého snehu."
   },
   "snow-canada": {
-    "title": "Čerstvý sneh v Kanade — rebríček naživo",
+    "title": "Čerstvý sneh v Kanade — živý rebríček",
     "label": "Kanada",
     "metaTitle": "Čerstvý sneh v Kanade — najzasneženejšie mestá naživo",
     "metaDesc": "Živý rebríček snehu v Kanade: kde práve teraz padá najviac čerstvého snehu, od Skalnatých vrchov až po quebecký snehový pás, aktualizované každú hodinu.",
@@ -2000,7 +2000,7 @@
     "leadEmpty": "Bornholm leží dosť ďaleko v Balte, aby dostal plnú silu sneženia od východu — začiatkom roka 2010 ho záveje odrezali na niekoľko dní — zatiaľ čo Jutsko dostáva zvyčajne miernejší atlantický variant. Úhrny zoradia miesta, len čo budú k dispozícii."
   },
   "snow-finland": {
-    "title": "Čerstvý sneh vo Fínsku — rebríček naživo",
+    "title": "Čerstvý sneh vo Fínsku — živý rebríček",
     "label": "Fínsko",
     "metaTitle": "Čerstvý sneh vo Fínsku — najzasneženejšie obce naživo",
     "metaDesc": "Živý rebríček snehu vo Fínsku: kde práve teraz padá najviac čerstvého snehu, od Laponska smerom na juh, aktualizované každú hodinu.",
@@ -2016,7 +2016,7 @@
     "leadEmpty": "Na Islande otázka málokedy znie, aký hlboký je sneh, ale ktorú cestu zavrie — Öxnadalsheiði a severné priesmyky zatvárajú pri snežení, ktoré by hlavné mesto sotva zbadalo. Úhrny zoradia body, len čo budú k dispozícii."
   },
   "snow-japan": {
-    "title": "Čerstvý sneh v Japonsku — rebríček naživo",
+    "title": "Čerstvý sneh v Japonsku — živý rebríček",
     "label": "Japonsko",
     "metaTitle": "Čerstvý sneh v Japonsku — najzasneženejšie mestá naživo",
     "metaDesc": "Živý rebríček snehu v Japonsku: kde práve teraz padá najviac čerstvého snehu, od Hokkaida až po pobrežie Japonského mora, aktualizované každú hodinu.",
@@ -2024,7 +2024,7 @@
     "leadEmpty": "Kde v Japonsku teraz padá najviac snehu — na Hokkaide, alebo pri Japonskom mori? Len čo dorazia merania, tento živý rebríček zoradí Sapporo, Aomori, Niigatu, Nagano a ďalšie podľa čerstvého snehu."
   },
   "snow-norway": {
-    "title": "Čerstvý sneh v Nórsku — rebríček naživo",
+    "title": "Čerstvý sneh v Nórsku — živý rebríček",
     "label": "Nórsko",
     "metaTitle": "Čerstvý sneh v Nórsku — najzasneženejšie obce naživo",
     "metaDesc": "Živý rebríček snehu v Nórsku: kde práve teraz padá najviac čerstvého snehu, od západných hôr až po ďaleký sever, aktualizované každú hodinu.",
@@ -2056,7 +2056,7 @@
     "leadEmpty": "Kde v Rusku padá práve najviac snehu — na Východoeurópskej nížine, alebo na Sibíri? Len čo pribudnú merania, tento živý rebríček zoradí Moskvu, Jekaterinburg, Novosibirsk, Murmansk a ďalšie podľa čerstvého snehu."
   },
   "snow-slovakia": {
-    "title": "Čerstvý sneh na Slovensku — rebríček naživo",
+    "title": "Čerstvý sneh na Slovensku — živý rebríček",
     "label": "Slovensko",
     "metaTitle": "Sneh na Slovensku — kde ho napadne najviac",
     "metaDesc": "Sedemdňový výhľad čerstvého snehu pre Slovensko, od Vysokých Tatier a Oravy až po mestá Spiša a Liptova, s úhrnmi prepočítavanými každú hodinu.",
@@ -2072,7 +2072,7 @@
     "leadEmpty": "O tom, koľko tu napadne snehu, rozhoduje nadmorská výška: mestá v dolinách môžu zostať bez snehu, kým hrebene nad nimi zapadnú. Rebríček sa naplní s príchodom predpovedí a zoradí Jesenice, Kranj, Škofju Loku, Velenje a Celje podľa očakávaného sneženia."
   },
   "snow-sweden": {
-    "title": "Čerstvý sneh vo Švédsku — rebríček naživo",
+    "title": "Čerstvý sneh vo Švédsku — živý rebríček",
     "label": "Švédsko",
     "metaTitle": "Čerstvý sneh vo Švédsku — najzasneženejšie obce naživo",
     "metaDesc": "Živý rebríček snehu vo Švédsku: kde práve teraz padá najviac čerstvého snehu, od norrlandských holí až po juh, aktualizované každú hodinu.",
@@ -2080,7 +2080,7 @@
     "leadEmpty": "Kde vo Švédsku teraz padá najviac snehu — na norrlandských holiach, alebo na juhu? Len čo dorazia merania, tento živý rebríček zoradí Kirunu, Östersund, Åre, Umeå a ďalšie podľa čerstvého snehu."
   },
   "snow-switzerland": {
-    "title": "Čerstvý sneh vo Švajčiarsku — rebríček naživo",
+    "title": "Čerstvý sneh vo Švajčiarsku — živý rebríček",
     "label": "Švajčiarsko",
     "metaTitle": "Čerstvý sneh vo Švajčiarsku — najzasneženejšie miesta naživo",
     "metaDesc": "Živý rebríček snehu vo Švajčiarsku: kde práve teraz padá najviac čerstvého snehu naprieč Alpami, aktualizované každú hodinu.",
@@ -2096,7 +2096,7 @@
     "leadEmpty": "Kde v Spojených štátoch padá práve najviac snehu — v Skalnatých horách, alebo v snehovom páse Veľkých jazier? Len čo pribudnú merania, tento živý rebríček zoradí Denver, Buffalo, Syracuse, Salt Lake City a ďalšie podľa čerstvého snehu."
   },
   "storm-argentina": {
-    "title": "Víchrice v Argentíne — živý rebríček vetra",
+    "title": "Búrky v Argentíne — živý rebríček vetra",
     "label": "Argentína",
     "metaTitle": "Víchrice v Argentíne — najveternejšie mestá naživo",
     "metaDesc": "Živý rebríček vetra pre Argentínu: ktoré mestá dostávajú najsilnejší vietor, z patagónskej stepi až po búrkový pás Pampy, aktualizované každú hodinu.",
@@ -2120,7 +2120,7 @@
     "leadEmpty": "Tento rebríček čaká na prvé merania vetra. Len čo dorazia, zaujmú Ostende, Bruggy, Gent a Brusel svoje miesta podľa rýchlosti vetra, pričom exponované pobrežie Severného mora býva pred závetrným vnútrozemím."
   },
   "storm-brazil": {
-    "title": "Víchrice v Brazílii — Živý Rebríček Vetra",
+    "title": "Búrky v Brazílii — živý rebríček vetra",
     "label": "Brazília",
     "metaTitle": "Víchrice v Brazílii — najveternejšie mestá naživo",
     "metaDesc": "Živý rebríček vetra pre Brazíliu: ktoré mestá dostávajú najsilnejší vietor, keď sa pri pobreží rodia južné cyklóny, od Rio Grande do Sul po pobrežie São Paula, aktualizované každú hodinu.",
@@ -2152,7 +2152,7 @@
     "leadEmpty": "Rýchlosti vetra zatiaľ nedorazili. Keď prídu, zoradia sa Praha, Plzeň, Ústí nad Labem, Liberec a Hradec Králové od najsilnejšieho vetra nadol, pričom mestá pri hrebeňoch bývajú vysoko."
   },
   "storm-denmark": {
-    "title": "Víchrica v Dánsku — živý rebríček vetra",
+    "title": "Búrky v Dánsku — živý rebríček vetra",
     "label": "Dánsko",
     "metaTitle": "Víchrica v Dánsku — najveternejšie miesta naživo",
     "metaDesc": "Živý rebríček vetra pre Dánsko: kde fúka najsilnejšie, keď tlakové níže prechádzajú cez Severné more, od jutských dún až k Sundu, aktualizované každú hodinu.",
@@ -2184,7 +2184,7 @@
     "leadEmpty": "Aké búrlivé je práve teraz Grécko — egejské ostrovy, alebo pevnina? Len čo dorazia merania, tento živý rebríček zoradí Atény, Mykonos, Heraklion, Rodos a ďalšie podľa rýchlosti vetra."
   },
   "storm-hungary": {
-    "title": "Búrky v Maďarsku — rebríček vetra naživo",
+    "title": "Búrky v Maďarsku — živý rebríček vetra",
     "label": "Maďarsko",
     "metaTitle": "Búrky v Maďarsku — najveternejšie mestá hodinu po hodine",
     "metaDesc": "Kde v Maďarsku fúka najostrejšie: všetky veľké mestá zoradené podľa aktuálnej rýchlosti vetra, od hrebeňov Matry po Dunaj, s novým poradím každú hodinu.",
@@ -2229,10 +2229,10 @@
     "metaTitle": "Búrky v Japonsku — najveternejšie mestá naživo",
     "metaDesc": "Živý rebríček vetra pre Japonsko: najveternejšie mestá, keď tajfúny a sezónne fronty postupujú po súostroví, aktualizované každú hodinu.",
     "leadCity": "Najveternejším miestom Japonska je práve teraz {city} s {value} km/h. Keď tajfúny a sezónne fronty postupujú po súostroví, uvádza tento živý rebríček {count} najveternejších miest krajiny, s hodinovou aktualizáciou.",
-    "leadEmpty": "Aké búrlivé je práve teraz Japonsko — Okinawa a Kjúšu, alebo tichomorské pobrežie? Len čo dorazia merania, tento živý rebríček zoradí Nahu, Kagošimu, Tokio, Ósaku a ďalšie podľa rýchlosti vetra."
+    "leadEmpty": "Aké búrlivé je práve teraz Japonsko — Okinawa a Kjúšú, alebo tichomorské pobrežie? Len čo dorazia merania, tento živý rebríček zoradí Nahu, Kagošimu, Tokio, Ósaku a ďalšie podľa rýchlosti vetra."
   },
   "storm-mexico": {
-    "title": "Hurikány a Búrky v Mexiku — Živý Rebríček Vetra",
+    "title": "Hurikány a búrky v Mexiku — živý rebríček vetra",
     "label": "Mexiko",
     "metaTitle": "Hurikány a búrky v Mexiku — najveternejšie mestá naživo",
     "metaDesc": "Živý rebríček vetra pre Mexiko: ktoré mestá dostávajú najsilnejší vietor, od tichomorského hurikánového pobrežia po Yucatán a záliv, aktualizované každú hodinu.",
@@ -2288,7 +2288,7 @@
     "leadEmpty": "Aké búrlivé je práve teraz Španielsko — Galícia, alebo Gibraltársky prieliv? Len čo dorazia merania, tento živý rebríček zoradí A Coruñu, Bilbao, Tarifu, Barcelonu a ďalšie podľa rýchlosti vetra."
   },
   "storm-sweden": {
-    "title": "Víchrica vo Švédsku — živý rebríček vetra",
+    "title": "Búrky vo Švédsku — živý rebríček vetra",
     "label": "Švédsko",
     "metaTitle": "Víchrica vo Švédsku — najveternejšie miesta naživo",
     "metaDesc": "Živý rebríček vetra pre Švédsko: kde fúka najsilnejšie, keď prichádzajú atlantické tlakové níže, od pobrežia Skåne po Botnický záliv, aktualizované každú hodinu.",
@@ -2336,7 +2336,7 @@
     "leadEmpty": "Kde je dnes v Španielsku najslnečnejšie — v Andalúzii, alebo na juhovýchodnom pobreží? Len čo pribudnú merania, tento živý rebríček zoradí Sevillu, Alicante, Murciu, Almeríu a ďalšie podľa hodín slnečného svitu."
   },
   "tropical-nights-cyprus": {
-    "title": "Tropické noci na Cypre — rebríček naživo",
+    "title": "Tropické noci na Cypre — živý rebríček",
     "label": "Cyprus",
     "metaTitle": "Tropické noci na Cypre — kde noci zostávajú najteplejšie naživo",
     "metaDesc": "Živý rebríček tropických nocí pre Cyprus: kde sa nočné minimum práve teraz drží najvyššie, od Mesaorskej nížiny po pohorie Troodos, aktualizované každú hodinu.",
@@ -2344,7 +2344,7 @@
     "leadEmpty": "Kde sú noci na Cypre práve teraz najteplejšie — na Mesaorskej nížine, alebo na pobreží? Len čo prídu merania, tento živý rebríček zoradí Nikóziu, Limassol, Larnaku, Pafos a ďalšie podľa nočného minima."
   },
   "tropical-nights-egypt": {
-    "title": "Tropické noci v Egypte — rebríček naživo",
+    "title": "Tropické noci v Egypte — živý rebríček",
     "label": "Egypt",
     "metaTitle": "Tropické noci v Egypte — kde noci zostávajú najteplejšie naživo",
     "metaDesc": "Živý rebríček tropických nocí pre Egypt: kde sa nočné minimum práve teraz drží najvyššie, od Veľkej Káhiry po pobrežie Červeného mora, aktualizované každú hodinu.",
@@ -2352,7 +2352,7 @@
     "leadEmpty": "Kde sú noci v Egypte práve teraz najteplejšie — vo Veľkej Káhire, alebo na pobreží Červeného mora? Len čo prídu merania, tento živý rebríček zoradí Káhiru, Alexandriu, Gízu, Luxor a ďalšie podľa nočného minima."
   },
   "tropical-nights-france": {
-    "title": "Tropické noci vo Francúzsku — rebríček naživo",
+    "title": "Tropické noci vo Francúzsku — živý rebríček",
     "label": "Francúzsko",
     "metaTitle": "Tropické noci vo Francúzsku — kde noci zostávajú najteplejšie naživo",
     "metaDesc": "Živý rebríček tropických nocí pre Francúzsko: kde sa nočné minimum práve teraz drží najvyššie, od stredomorského pobrežia po centrum Paríža, aktualizované každú hodinu.",
@@ -2360,7 +2360,7 @@
     "leadEmpty": "Kde sú noci vo Francúzsku práve teraz najteplejšie — na stredomorskom pobreží, alebo v centre Paríža? Len čo prídu merania, tento živý rebríček zoradí Paríž, Marseille, Lyon, Nice a ďalšie podľa nočného minima."
   },
   "tropical-nights-greece": {
-    "title": "Tropické noci v Grécku — rebríček naživo",
+    "title": "Tropické noci v Grécku — živý rebríček",
     "label": "Grécko",
     "metaTitle": "Tropické noci v Grécku — kde noci zostávajú najteplejšie naživo",
     "metaDesc": "Živý rebríček tropických nocí pre Grécko: kde sa nočné minimum práve teraz drží najvyššie, od aténskej kotliny po ostrovy v Egejskom mori, aktualizované každú hodinu.",
@@ -2368,15 +2368,15 @@
     "leadEmpty": "Kde sú noci v Grécku práve teraz najteplejšie — v aténskej kotline, alebo na ostrovoch v Egejskom mori? Len čo prídu merania, tento živý rebríček zoradí Atény, Solún, Heraklion, Patras a ďalšie podľa nočného minima."
   },
   "tropical-nights-iraq": {
-    "title": "Tropické noci v Iraku — rebríček naživo",
+    "title": "Tropické noci v Iraku — živý rebríček",
     "label": "Irak",
     "metaTitle": "Tropické noci v Iraku — kde noci zostávajú najteplejšie naživo",
     "metaDesc": "Živý rebríček tropických nocí pre Irak: kde sa nočné minimum práve teraz drží najvyššie, od Šatt al-Arabu po severné pahorkatiny, aktualizované každú hodinu.",
     "leadCity": "Najteplejšia noc v Iraku je práve teraz v meste {city}, kde minimum klesne len na {value} °C. Juh je ťažký prípad tejto krajiny: Basra leží na Šatt al-Arabe so Zálivom hneď po prúde a tá voda bráni noci klesnúť tak, ako klesá nad suchými rovinami proti prúdu. Toto je {count} najteplejších miest, aktualizované každú hodinu.",
-    "leadEmpty": "Kde sú noci v Iraku práve teraz najteplejšie — na Šatt al-Arabe na juhu, alebo na rovinách okolo Bagdadu? Len čo prídu merania, tento živý rebríček zoradí Bagdad, Basru, Mosul, Nadžaf a ďalšie podľa nočného minima."
+    "leadEmpty": "Kde sú noci v Iraku práve teraz najteplejšie — na Šatt al-Arabe na juhu, alebo na rovinách okolo Bagdadu? Len čo prídu merania, tento živý rebríček zoradí Bagdad, Basru, Mósul, Nadžaf a ďalšie podľa nočného minima."
   },
   "tropical-nights-israel": {
-    "title": "Tropické noci v Izraeli — rebríček naživo",
+    "title": "Tropické noci v Izraeli — živý rebríček",
     "label": "Izrael",
     "metaTitle": "Tropické noci v Izraeli — kde noci zostávajú najteplejšie naživo",
     "metaDesc": "Živý rebríček tropických nocí pre Izrael: kde sa nočné minimum práve teraz drží najvyššie, od stredomorského pobrežia po Jordánsku priekopu, aktualizované každú hodinu.",
@@ -2392,7 +2392,7 @@
     "leadEmpty": "Kde sú v Taliansku noci práve najteplejšie — na pobreží, alebo v Pádskej nížine? Len čo dorazia merania, tento živý rebríček zoradí Rím, Neapol, Palermo, Miláno a ďalšie podľa nočného minima."
   },
   "tropical-nights-japan": {
-    "title": "Tropické noci v Japonsku — rebríček naživo",
+    "title": "Tropické noci v Japonsku — živý rebríček",
     "label": "Japonsko",
     "metaTitle": "Tropické noci v Japonsku — kde noci zostávajú najteplejšie naživo",
     "metaDesc": "Živý rebríček tropických nocí pre Japonsko: kde sa nočné minimum práve teraz drží najvyššie, od Tokijského zálivu po južné ostrovy, aktualizované každú hodinu.",
@@ -2400,7 +2400,7 @@
     "leadEmpty": "Kde sú noci v Japonsku práve teraz najteplejšie — na Kantóskej nížine, alebo na južných ostrovoch? Len čo prídu merania, tento živý rebríček zoradí Tokio, Ósaku, Nagoju, Fukuoku a ďalšie podľa nočného minima."
   },
   "tropical-nights-portugal": {
-    "title": "Tropické noci v Portugalsku — rebríček naživo",
+    "title": "Tropické noci v Portugalsku — živý rebríček",
     "label": "Portugalsko",
     "metaTitle": "Tropické noci v Portugalsku — kde noci zostávajú najteplejšie naživo",
     "metaDesc": "Živý rebríček tropických nocí pre Portugalsko: kde sa nočné minimum práve teraz drží najvyššie, od vnútrozemia Alenteja po atlantické pobrežie, aktualizované každú hodinu.",
@@ -2408,7 +2408,7 @@
     "leadEmpty": "Kde sú noci v Portugalsku práve teraz najteplejšie — vo vnútrozemí Alenteja, alebo na atlantickom pobreží? Len čo prídu merania, tento živý rebríček zoradí Lisabon, Porto, Bragu, Faro a ďalšie podľa nočného minima."
   },
   "tropical-nights-saudi-arabia": {
-    "title": "Tropické noci v Saudskej Arábii — rebríček naživo",
+    "title": "Tropické noci v Saudskej Arábii — živý rebríček",
     "label": "Saudská Arábia",
     "metaTitle": "Tropické noci v Saudskej Arábii — kde noci zostávajú najteplejšie naživo",
     "metaDesc": "Živý rebríček tropických nocí pre Saudskú Arábiu: kde sa nočné minimum práve teraz drží najvyššie, od pobrežia Červeného mora po náhornú plošinu Nadžd, aktualizované každú hodinu.",
@@ -2416,7 +2416,7 @@
     "leadEmpty": "Kde sú noci v Saudskej Arábii práve teraz najteplejšie — na pobreží Červeného mora, alebo na náhornej plošine Nadžd? Len čo prídu merania, tento živý rebríček zoradí Rijád, Džiddu, Mekku, Dammám a ďalšie podľa nočného minima."
   },
   "tropical-nights-south-korea": {
-    "title": "Tropické noci v Južnej Kórei — rebríček naživo",
+    "title": "Tropické noci v Južnej Kórei — živý rebríček",
     "label": "Južná Kórea",
     "metaTitle": "Tropické noci v Južnej Kórei — kde noci zostávajú najteplejšie naživo",
     "metaDesc": "Živý rebríček tropických nocí pre Južnú Kóreu: kde sa nočné minimum práve teraz drží najvyššie, od husto zastavaného centra Soulu po južné pobrežie, aktualizované každú hodinu.",
@@ -2432,7 +2432,7 @@
     "leadEmpty": "Kde sú v Španielsku noci práve najteplejšie — na stredomorskom pobreží, alebo v Andalúzii? Len čo pribudnú merania, tento živý rebríček zoradí Barcelonu, Valenciu, Málagu, Palmu a ďalšie podľa nočného minima."
   },
   "tropical-nights-turkey": {
-    "title": "Tropické noci v Turecku — rebríček naživo",
+    "title": "Tropické noci v Turecku — živý rebríček",
     "label": "Turecko",
     "metaTitle": "Tropické noci v Turecku — kde noci zostávajú najteplejšie naživo",
     "metaDesc": "Živý rebríček tropických nocí pre Turecko: kde sa nočné minimum práve teraz drží najvyššie, od egejského a stredomorského pobrežia po Anatólsku náhornú plošinu, aktualizované každú hodinu.",
@@ -2440,7 +2440,7 @@
     "leadEmpty": "Kde sú noci v Turecku práve teraz najteplejšie — na stredomorskom pobreží, alebo na Anatólskej náhornej plošine? Len čo prídu merania, tento živý rebríček zoradí Istanbul, Izmir, Antalyu, Adanu a ďalšie podľa nočného minima."
   },
   "tropical-nights-uae": {
-    "title": "Tropické noci v Spojených arabských emirátoch — rebríček naživo",
+    "title": "Tropické noci v Spojených arabských emirátoch — živý rebríček",
     "label": "Spojené arabské emiráty",
     "metaTitle": "Tropické noci v Emirátoch — kde noci zostávajú najteplejšie naživo",
     "metaDesc": "Živý rebríček tropických nocí pre Spojené arabské emiráty: kde sa nočné minimum práve teraz drží najvyššie, od pobrežia Zálivu po púštne vnútrozemie, aktualizované každú hodinu.",
@@ -2528,7 +2528,7 @@
     "leadEmpty": "Islandské predpovede sa začínajú vetrom z dobrého dôvodu: teplomer klesá zriedka veľmi nízko a škodu takmer vždy narobí vietor. Tento rebríček dáva oboje dokopy, len čo dorazia obe hodnoty."
   },
   "wind-chill-kazakhstan": {
-    "title": "Pocitová teplota v Kazachstane — rebríček naživo",
+    "title": "Pocitová teplota v Kazachstane — živý rebríček",
     "label": "Kazachstan",
     "metaTitle": "Pocitová teplota v Kazachstane — kde je naživo najchladnejšie",
     "metaDesc": "Živý rebríček pocitovej teploty pre Kazachstan: kde vzduch práve teraz najviac štípe do nekrytej kože, od severnej stepi po juh, aktualizované každú hodinu.",
@@ -2536,12 +2536,12 @@
     "leadEmpty": "Mráz v Kazachstane je skôr vec vetra než teploty: step neposkytuje závetrie a obyčajná noc s −20 °C v Astane berie koži teplo ako −35 °C v bezvetrí. Len čo prídu merania, rebríček zoradí Almaty, Astanu, Šymkent, Karagandu a ďalšie podľa pocitovej teploty."
   },
   "wind-chill-mongolia": {
-    "title": "Pocitová teplota v Mongolsku — rebríček naživo",
+    "title": "Pocitová teplota v Mongolsku — živý rebríček",
     "label": "Mongolsko",
     "metaTitle": "Pocitová teplota v Mongolsku — kde je naživo najchladnejšie",
-    "metaDesc": "Živý rebríček pocitovej teploty pre Mongolsko: kde vzduch práve teraz najviac štípe do nekrytej kože, od Ulánbátaru po step, aktualizované každú hodinu.",
+    "metaDesc": "Živý rebríček pocitovej teploty pre Mongolsko: kde vzduch práve teraz najviac štípe do nekrytej kože, od Ulanbátaru po step, aktualizované každú hodinu.",
     "leadCity": "Najostrejší vzduch v Mongolsku je práve teraz v meste {city} — pocitovo {value} °C. Mongolsko je krajina, kde sa tento rebríček najčastejšie zhoduje s čisto mrazovým: sibírska tlaková výš, ktorá prináša chlad, prináša aj úplne nehybný vzduch, takže teplomer tu hovorí takmer celú pravdu — kým sa nevráti vietor a rozdiel sa počas hodín neotvorí. {count} miest, aktualizované každú hodinu.",
-    "leadEmpty": "Ulánbátar je najchladnejšie hlavné mesto sveta, ale zimy tam bývajú bezveterné: tlaková výš stojí nad Mongolskom týždne a vzduch sa prestane hýbať. Práve to robí veterné dni nebezpečnými, a nie iba chladnými. Len čo prídu merania, rebríček zoradí Ulánbátar, Erdenet, Darchan, Čojbalsan a ďalšie podľa pocitovej teploty."
+    "leadEmpty": "Ulanbátar je najchladnejšie hlavné mesto sveta, ale zimy tam bývajú bezveterné: tlaková výš stojí nad Mongolskom týždne a vzduch sa prestane hýbať. Práve to robí veterné dni nebezpečnými, a nie iba chladnými. Len čo prídu merania, rebríček zoradí Ulanbátar, Erdenet, Darchan, Čojbalsan a ďalšie podľa pocitovej teploty."
   },
   "wind-chill-norway": {
     "title": "Pocitová teplota v Nórsku — živý rebríček",
@@ -2568,11 +2568,11 @@
     "leadEmpty": "Švédska zima má dve celkom odlišné tváre: suchý, bezveterný a veľmi hlboký mráz vnútrozemia a vietor z Botnického zálivu, pre ktorý miernejšia hodnota pôsobí oveľa horšie. Tento rebríček meria to druhé, len čo vietor a teplota dorazia spolu."
   },
   "wind-chill-ukraine": {
-    "title": "Pocitová teplota na Ukrajine — rebríček naživo",
+    "title": "Pocitová teplota na Ukrajine — živý rebríček",
     "label": "Ukrajina",
     "metaTitle": "Pocitová teplota na Ukrajine — kde je naživo najchladnejšie",
     "metaDesc": "Živý rebríček pocitovej teploty pre Ukrajinu: kde vzduch práve teraz najviac štípe do nekrytej kože, od východnej stepi po pobrežie Čierneho mora, aktualizované každú hodinu.",
-    "leadCity": "Najostrejší vzduch na Ukrajine je práve teraz v meste {city} — pocitovo {value} °C. Tvrdý mráz sem prichádza od severovýchodu a východná step nemá čím ho zlomiť — zatiaľ čo pobrežie Čierneho mora, na teplomere miernejšie len o pár stupňov, môže stáť v tomto zozname vysoko, pretože vietor tam robí menej. {count} miest, aktualizované každú hodinu.",
+    "leadCity": "Najostrejší vzduch na Ukrajine je práve teraz v meste {city} — pocitovo {value} °C. Tvrdý mráz sem prichádza od severovýchodu a východná step nemá čím ho zlomiť — zatiaľ čo pobrežie Čierneho mora, na teplomere miernejšie len o pár stupňov, môže v tomto rebríčku skončiť o poriadny kus nižšie, pretože vietor tam uberá menej stupňov. {count} miest, aktualizované každú hodinu.",
     "leadEmpty": "Tá istá zimná noc je v Charkove iná než v Odese: mráz prichádza od severovýchodu cez otvorenú step a koľko z neho dolieha na kožu, rozhoduje vietor, nie odčítanie. Len čo prídu merania, rebríček zoradí Kyjev, Charkov, Odesu, Ľvov a ďalšie podľa pocitovej teploty."
   }
 }

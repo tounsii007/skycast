@@ -160,7 +160,7 @@
     "leadEmpty": "Gdzie w Stanach Zjednoczonych powietrze jest teraz najgorsze — kalifornijski smog czy dym z pożarów w głębi lądu? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Los Angeles, Fresno, Phoenix, Nowy Jork i inne miasta według amerykańskiego AQI."
   },
   "cold-snap-argentina": {
-    "title": "Fala chłodu w Argentynie — ranking na żywo",
+    "title": "Atak mrozu w Argentynie — ranking na żywo",
     "label": "Argentyna",
     "metaTitle": "Fala chłodu w Argentynie — najzimniejsze miejsca na żywo",
     "metaDesc": "Ranking chłodu na żywo dla Argentyny: najzimniejsze miejsca w tej chwili, od Ziemi Ognistej i stepu patagońskiego po andyjskie altiplano, aktualizowany co godzinę.",
@@ -200,7 +200,7 @@
     "leadEmpty": "Chińska linia ogrzewania biegnie wzdłuż gór Qinling i rzeki Huai: na północ od niej budynki mają centralne ogrzewanie, na południe nie — i dlatego tę samą falę mrozu przeżywa się po obu stronach tak różnie. Ranking ustawi Harbin, Shenyang, Pekin, Szanghaj i inne, gdy tylko spłyną pomiary."
   },
   "cold-snap-denmark": {
-    "title": "Fala chłodu w Danii — ranking na żywo",
+    "title": "Atak mrozu w Danii — ranking na żywo",
     "label": "Dania",
     "metaTitle": "Fala chłodu w Danii — najzimniejsze miejscowości na żywo",
     "metaDesc": "Ranking chłodu na żywo dla Danii: gdzie powietrze jest najzimniejsze, gdy wschodni napływ idzie nad Bałtykiem, od wnętrza Jutlandii po wyspy, aktualizowany co godzinę.",
@@ -224,7 +224,7 @@
     "leadEmpty": "Gdzie jest teraz najzimniej w Finlandii — w Laponii czy w głębi kraju? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Sodankylä, Kuusamo, Rovaniemi, Helsinki i inne miejscowości według temperatury."
   },
   "cold-snap-iceland": {
-    "title": "Fala chłodu na Islandii — ranking na żywo",
+    "title": "Atak mrozu na Islandii — ranking na żywo",
     "label": "Islandia",
     "metaTitle": "Fala chłodu na Islandii — najzimniejsze punkty na żywo",
     "metaDesc": "Ranking chłodu na żywo dla Islandii: gdzie powietrze jest w tej chwili najzimniejsze, od niezamieszkanego wnętrza po wybrzeże, które łagodzi prąd morski, aktualizowany co godzinę.",
@@ -232,7 +232,7 @@
     "leadEmpty": "Styczniowa średnia Reykjavíku jest łagodniejsza niż warszawska, a Warszawa leży dwanaście stopni szerokości dalej na południe — to dzieło oceanu. Z dala od wybrzeża rachunek wygląda zupełnie inaczej, a ranking pokaże o ile, gdy tylko spłyną pomiary."
   },
   "cold-snap-iran": {
-    "title": "Fala chłodu w Iranie — ranking na żywo",
+    "title": "Atak mrozu w Iranie — ranking na żywo",
     "label": "Iran",
     "metaTitle": "Fala chłodu w Iranie — najzimniejsze miejsca na żywo",
     "metaDesc": "Ranking chłodu na żywo dla Iranu: najzimniejsze miejsca w tej chwili, od wyżyn wokół Ardabilu i Zagrosu po płaskowyż północno-wschodni, aktualizowany co godzinę.",
@@ -288,7 +288,7 @@
     "leadEmpty": "Gdzie jest teraz najzimniej w Norwegii — na płaskowyżu Finnmark czy w dolinach śródlądowych? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Karasjok, Røros, Lillehammer, Oslo i inne miejscowości według temperatury."
   },
   "cold-snap-pakistan": {
-    "title": "Fala chłodu w Pakistanie — ranking na żywo",
+    "title": "Atak mrozu w Pakistanie — ranking na żywo",
     "label": "Pakistan",
     "metaTitle": "Fala chłodu w Pakistanie — najzimniejsze miejsca na żywo",
     "metaDesc": "Ranking chłodu na żywo dla Pakistanu: najzimniejsze miejsca w tej chwili, od dolin Karakorum i wyżyny Kwety po zimową mgłę w Pendżabie, aktualizowany co godzinę.",
@@ -344,7 +344,7 @@
     "leadEmpty": "Gdzie w Australii najdłużej nie padało — w głębi lądu czy na południu? Gdy napłyną odczyty, ten ranking na żywo uszereguje Alice Springs, Adelaide, Perth, Mildura i inne według liczby dni bez deszczu."
   },
   "dry-spell-brazil": {
-    "title": "Susza w Brazylii — Ranking na Żywo",
+    "title": "Susza w Brazylii — ranking na żywo",
     "label": "Brazylia",
     "metaTitle": "Susza w Brazylii — najdłuższa passa bez deszczu na żywo",
     "metaDesc": "Ranking suszy na żywo dla Brazylii: gdzie najdłużej nie padało, od półpustynnego sertão na północnym wschodzie po równiny południa, aktualizowany co godzinę.",
@@ -376,7 +376,7 @@
     "leadEmpty": "Jezioro Urmia było niegdyś największym jeziorem Bliskiego Wschodu i w dwie dekady straciło większość powierzchni. Gdy tylko napłyną pomiary, ranking pokaże trwającą passę miasto po mieście, licząc dni od ostatniego milimetra."
   },
   "dry-spell-mexico": {
-    "title": "Susza w Meksyku — Ranking na Żywo",
+    "title": "Susza w Meksyku — ranking na żywo",
     "label": "Meksyk",
     "metaTitle": "Susza w Meksyku — najdłuższa passa bez deszczu na żywo",
     "metaDesc": "Ranking suszy na żywo dla Meksyku: gdzie najdłużej nie padało, od pustyni Chihuahua po wyżyny centralne, aktualizowany co godzinę.",
@@ -504,7 +504,7 @@
     "leadEmpty": "Gdzie w Emiratach jest teraz odczuwalnie najgoręcej — na wybrzeżu czy w głębi kraju? Gdy napłyną odczyty, ten ranking na żywo uszereguje Dubaj, Abu Zabi, Szardżę, Al Ain i inne według temperatury odczuwalnej."
   },
   "fire-brazil": {
-    "title": "Zagrożenie Pożarowe w Brazylii — Ranking na Żywo",
+    "title": "Zagrożenie pożarowe w Brazylii — ranking na żywo",
     "label": "Brazylia",
     "metaTitle": "Zagrożenie pożarowe w Brazylii — gdzie ryzyko jest najwyższe na żywo",
     "metaDesc": "Ranking zagrożenia pożarowego na żywo dla Brazylii: gdzie upał, susza i wiatr składają się teraz na najwyższe ryzyko, od Cerrado po południową Amazonię, aktualizowany co godzinę.",
@@ -688,7 +688,7 @@
     "leadEmpty": "Czy zamglenie harmattanu dotarło dziś aż na wybrzeże? Gdy tylko model pyłu poda wyniki, ten ranking na żywo uszereguje Tamale, Kumasi, Akrę i Cape Coast według stężenia pustynnego pyłu."
   },
   "harmattan-dust-nigeria": {
-    "title": "Harmattan w Nigerii — monitoring pyłu na żywo",
+    "title": "Harmattan w Nigerii — monitoring na żywo",
     "label": "Nigeria",
     "metaTitle": "Pył harmattanu w Nigerii — gdzie zamglenie jest największe",
     "metaDesc": "Ranking pustynnego pyłu dla północnej Nigerii w sezonie harmattanu: gdzie saharyjskie zamglenie jest najgęstsze od grudnia do lutego, z aktualizacją co godzinę.",
@@ -1273,7 +1273,7 @@
   },
   "heatwave-south-africa": {
     "title": "Fala upałów w Republice Południowej Afryki — temperatury na żywo",
-    "label": "Republika Południowej Afryki",
+    "label": "RPA",
     "metaTitle": "Fala upałów w Republice Południowej Afryki — najgorętsze miasta na żywo",
     "metaDesc": "Ranking upałów w Republice Południowej Afryki na żywo: najgorętsze miasta od Prowincji Przylądkowej Północnej i nizin Limpopo po płaskowyż Highveld, uszeregowane według temperatury i aktualizowane co godzinę.",
     "leadCity": "Najgorętszym miejscem w Republice Południowej Afryki jest w tej chwili {city} z temperaturą {value} °C. Od Prowincji Przylądkowej Północnej i nizinnego lowveldu Limpopo po płaskowyż Highveld ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
@@ -1600,7 +1600,7 @@
     "leadEmpty": "Po której stronie kraju pada w tej chwili — na przemoczonym przez tengkujuh wschodnim wybrzeżu czy na drugim brzegu Morza Południowochińskiego? Gdy tylko napłyną pomiary, ten ranking uszereguje Kuantan, Kota Bharu, Kuching, Sandakan i inne miasta według sumy opadów."
   },
   "heavy-rain-mexico": {
-    "title": "Ulewy w Meksyku — Ranking na Żywo",
+    "title": "Ulewy w Meksyku — ranking na żywo",
     "label": "Meksyk",
     "metaTitle": "Ulewy w Meksyku — najbardziej deszczowe miasta na żywo",
     "metaDesc": "Ranking deszczu na żywo dla Meksyku: gdzie najbliższe dwie godziny przyniosą najwięcej wody, od wybrzeża Zatoki po pacyficzne stoki pod letnim monsunem, aktualizowany co godzinę.",
@@ -1744,7 +1744,7 @@
     "leadEmpty": "To, że „mushiatsui” jest osobnym słowem obok „atsui”, ma powód: japoński sierpień odbiera sen przez punkt rosy, nie przez termometr, a morze trzyma go wysoko długo po końcu deszczów tsuyu. Gdy tylko napłyną pomiary, ten ranking ustawi Tokio, Osakę, Nagoyę, Fukuokę i inne według tego, jak duszne jest powietrze."
   },
   "mugginess-panama": {
-    "title": "Parne powietrze w Panamie — punkt rosy na żywo",
+    "title": "Parne powietrze w Panamie — ranking punktu rosy na żywo",
     "label": "Panama",
     "metaTitle": "Punkt rosy w Panamie — gdzie powietrze jest najcięższe",
     "metaDesc": "Ranking punktu rosy dla Panamy na żywo: gdzie powietrze jest teraz najbardziej przytłaczające, od brzegu Zatoki Panamskiej po niziny Azuero, co godzinę.",
@@ -1773,7 +1773,7 @@
     "metaTitle": "Parność w Korei Południowej — gdzie powietrze jest najcięższe",
     "metaDesc": "Ranking punktu rosy na czas jangmy, gdy południowe wybrzeże i Jeju przestają stygnąć nocą, a powietrze znad morza robi się ciężkie — przestawiany co godzinę.",
     "leadCity": "Parność w Korei Południowej osiąga szczyt w mieście {city}, gdzie punkt rosy wynosi {value} °C. Kiedy front jangmy zatrzymuje się nad południowym wybrzeżem, ciepłe morskie powietrze nie pozwala nocom ostygnąć od Jeju po Morze Południowe, a ten ranking na żywo zestawia {count} najbardziej dusznych miast, aktualizowany co godzinę.",
-    "leadEmpty": "W czasie jangmy noce na południowym wybrzeżu ledwie stygną. Gdy napłyną odczyty, ten ranking na żywo uszereguje Busan, Yeosu, Mokpo, Jeju i inne miasta według punktu rosy, stawiając najcięższe powietrze na szczycie."
+    "leadEmpty": "W czasie jangmy noce na południowym wybrzeżu ledwie stygną. Gdy napłyną odczyty, ten ranking na żywo uszereguje Pusan, Yeosu, Mokpo, Jeju i inne miasta według punktu rosy, stawiając najcięższe powietrze na szczycie."
   },
   "mugginess-taiwan": {
     "title": "Lepkie powietrze na Tajwanie — punkt rosy na żywo",
@@ -1920,7 +1920,7 @@
     "leadEmpty": "Jak ciepłe jest dziś Morze Śródziemne wokół Cypru — w kurortach na południu czy w zatokach na zachodzie? Gdy napłyną pierwsze odczyty, ten ranking ustawi Limassol, Larnakę, Ajia Napę, Protaras i Pafos według temperatury morza."
   },
   "sea-temperature-egypt": {
-    "title": "Temperatura wody w Egipcie — ranking na żywo",
+    "title": "Temperatura morza w Egipcie — ranking na żywo",
     "label": "Egipt",
     "metaTitle": "Temperatura wody w Egipcie — najcieplejsza woda do kąpieli na żywo",
     "metaDesc": "Ranking temperatury wody na żywo dla Egiptu: gdzie woda jest najcieplejsza w tej chwili, na wybrzeżu Morza Śródziemnego i Morza Czerwonego, aktualizowany co godzinę.",
@@ -1960,7 +1960,7 @@
     "leadEmpty": "Gdzie morze w Hiszpanii jest teraz najcieplejsze — nad Morzem Śródziemnym czy na Wyspach Kanaryjskich? Gdy napłyną odczyty, ten ranking na żywo uszereguje Malagę, Walencję, Palmę, Las Palmas i inne według temperatury morza."
   },
   "sea-temperature-thailand": {
-    "title": "Temperatura wody w Tajlandii — ranking na żywo",
+    "title": "Temperatura morza w Tajlandii — ranking na żywo",
     "label": "Tajlandia",
     "metaTitle": "Temperatura wody w Tajlandii — najcieplejsza woda do kąpieli na żywo",
     "metaDesc": "Ranking temperatury wody na żywo dla Tajlandii: gdzie woda jest najcieplejsza w tej chwili, na wybrzeżu Zatoki Tajlandzkiej i Morza Andamańskiego, aktualizowany co godzinę.",
@@ -2096,7 +2096,7 @@
     "leadEmpty": "Gdzie w USA pada teraz najwięcej śniegu — w Górach Skalistych czy w pasie śnieżnym Wielkich Jezior? Gdy napłyną odczyty, ten ranking na żywo uszereguje Denver, Buffalo, Syracuse, Salt Lake City i inne według świeżego śniegu."
   },
   "storm-argentina": {
-    "title": "Wichury w Argentynie — ranking wiatru na żywo",
+    "title": "Sztormy w Argentynie — ranking wiatru na żywo",
     "label": "Argentyna",
     "metaTitle": "Wichury w Argentynie — najbardziej wietrzne miasta na żywo",
     "metaDesc": "Ranking wiatru na żywo dla Argentyny: które miasta dostają najsilniejszy wiatr, od stepu patagońskiego po burzowy pas Pampy, aktualizowany co godzinę.",
@@ -2120,7 +2120,7 @@
     "leadEmpty": "Ten ranking czeka na pierwsze pomiary wiatru. Gdy nadejdą, Ostenda, Brugia, Gandawa i Bruksela zajmą miejsca według prędkości wiatru, a odsłonięte wybrzeże Morza Północnego zwykle wyprzedza zaciszne wnętrze kraju."
   },
   "storm-brazil": {
-    "title": "Wichury w Brazylii — Ranking Wiatru na Żywo",
+    "title": "Sztormy w Brazylii — ranking wiatru na żywo",
     "label": "Brazylia",
     "metaTitle": "Wichury w Brazylii — najbardziej wietrzne miasta na żywo",
     "metaDesc": "Ranking wiatru na żywo dla Brazylii: które miasta dostają najsilniejszy wiatr, gdy przy wybrzeżu formują się cyklony południowe, od Rio Grande do Sul po wybrzeże São Paulo, aktualizowany co godzinę.",
@@ -2152,7 +2152,7 @@
     "leadEmpty": "Prędkości wiatru jeszcze nie napłynęły. Gdy się pojawią, Praga, Pilzno, Uście nad Łabą, Liberec i Hradec Králové zostaną uszeregowane od najsilniejszego wiatru w dół, a miasta na grzbietach zwykle znajdą się wysoko."
   },
   "storm-denmark": {
-    "title": "Wichura w Danii — ranking wiatru na żywo",
+    "title": "Sztormy w Danii — ranking wiatru na żywo",
     "label": "Dania",
     "metaTitle": "Wichura w Danii — najbardziej wietrzne miejscowości na żywo",
     "metaDesc": "Ranking wiatru na żywo dla Danii: gdzie wieje najmocniej, gdy niże przechodzą nad Morzem Północnym, od wydm Jutlandii po Sund, aktualizowany co godzinę.",
@@ -2197,7 +2197,7 @@
     "metaTitle": "Sztormy na Islandii — najbardziej wietrzne miejscowości na żywo",
     "metaDesc": "Ranking wiatru na Islandii na żywo: najbardziej wietrzne miejscowości, gdy głębokie niże północnoatlantyckie smagają wybrzeża i wyżyny, aktualizowany co godzinę.",
     "leadCity": "Najbardziej wietrznym miejscem na Islandii jest w tej chwili {city} z wiatrem {value} km/h. Gdy głębokie niże północnoatlantyckie smagają wybrzeża i wyżyny, ten ranking na żywo zestawia {count} najbardziej wietrznych miejscowości kraju, aktualizowany co godzinę.",
-    "leadEmpty": "Jak sztormowo jest teraz na Islandii — na odsłoniętym południowym wybrzeżu czy na wyżynach? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Reykjavik, Akureyri, Vík, Höfn i inne miejscowości według prędkości wiatru."
+    "leadEmpty": "Jak sztormowo jest teraz na Islandii — na odsłoniętym południowym wybrzeżu czy na wyżynach? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Reykjavík, Akureyri, Vík, Höfn i inne miejscowości według prędkości wiatru."
   },
   "storm-ireland": {
     "title": "Sztormy w Irlandii — wiatr i deszcz na żywo",
@@ -2232,7 +2232,7 @@
     "leadEmpty": "Jak sztormowo jest teraz w Japonii — na Okinawie i Kiusiu czy na wybrzeżu Pacyfiku? Gdy napłyną odczyty, ten ranking na żywo uszereguje Nahę, Kagoshimę, Tokio, Osakę i inne według prędkości wiatru."
   },
   "storm-mexico": {
-    "title": "Huragany i Wichury w Meksyku — Ranking Wiatru na Żywo",
+    "title": "Huragany i wichury w Meksyku — ranking wiatru na żywo",
     "label": "Meksyk",
     "metaTitle": "Huragany i wichury w Meksyku — najbardziej wietrzne miasta na żywo",
     "metaDesc": "Ranking wiatru na żywo dla Meksyku: które miasta dostają najsilniejszy wiatr, od pacyficznego wybrzeża huraganów po Jukatan i Zatokę, aktualizowany co godzinę.",
@@ -2288,7 +2288,7 @@
     "leadEmpty": "Jak sztormowo jest teraz w Hiszpanii — w Galicji czy nad Cieśniną Gibraltarską? Gdy napłyną odczyty, ten ranking na żywo uszereguje A Coruñę, Bilbao, Tarifę, Barcelonę i inne według prędkości wiatru."
   },
   "storm-sweden": {
-    "title": "Wichura w Szwecji — ranking wiatru na żywo",
+    "title": "Sztormy w Szwecji — ranking wiatru na żywo",
     "label": "Szwecja",
     "metaTitle": "Wichura w Szwecji — najbardziej wietrzne miejscowości na żywo",
     "metaDesc": "Ranking wiatru na żywo dla Szwecji: gdzie wieje najmocniej, gdy wchodzą atlantyckie niże, od wybrzeża Skanii po Zatokę Botnicką, aktualizowany co godzinę.",
@@ -2397,7 +2397,7 @@
     "metaTitle": "Noce tropikalne w Japonii — gdzie noce pozostają najgorętsze na żywo",
     "metaDesc": "Ranking nocy tropikalnych na żywo dla Japonii: gdzie minimum nocne utrzymuje się teraz najwyżej, od Zatoki Tokijskiej po wyspy południowe, aktualizowany co godzinę.",
     "leadCity": "Najcieplejsza noc w Japonii jest w tej chwili w mieście {city}, gdzie minimum spada tylko do {value} °C. Japońska służba meteorologiczna ma własne słowo na noc, która nigdy nie schodzi poniżej 25 °C — nettaiya — i co lato liczy je jako wskaźnik zdrowotny. Oto {count} miejsc, które zatrzymują najwięcej ciepła, aktualizowane co godzinę.",
-    "leadEmpty": "Gdzie noce w Japonii są teraz najcieplejsze — na Nizinie Kantō czy na wyspach południowych? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Tokio, Osakę, Nagoję, Fukuokę i inne według minimum nocnego."
+    "leadEmpty": "Gdzie noce w Japonii są teraz najcieplejsze — na Nizinie Kanto czy na wyspach południowych? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Tokio, Osakę, Nagoję, Fukuokę i inne według minimum nocnego."
   },
   "tropical-nights-portugal": {
     "title": "Noce tropikalne w Portugalii — ranking na żywo",
@@ -2497,7 +2497,7 @@
   },
   "uv-index-south-africa": {
     "title": "Indeks UV w Republice Południowej Afryki — ranking na żywo",
-    "label": "Republika Południowej Afryki",
+    "label": "RPA",
     "metaTitle": "Indeks UV w RPA — gdzie słońce jest teraz najsilniejsze",
     "metaDesc": "Ranking indeksu UV dla Republiki Południowej Afryki na żywo: gdzie słońce jest teraz najsilniejsze, od Highveldu po Prowincję Przylądkową Północną, aktualizacja co godzinę.",
     "leadCity": "Najsilniejsze promieniowanie UV w RPA jest teraz w miejscowości {city} — UV {value}. Pod wysoko położonym słońcem Highveldu i Prowincji Przylądkowej Północnej ten ranking na żywo wymienia {count} miejsc o najwyższym UV, aktualizowany co godzinę.",
@@ -2572,7 +2572,7 @@
     "label": "Ukraina",
     "metaTitle": "Temperatura odczuwalna na Ukrainie — gdzie najbardziej marznie na żywo",
     "metaDesc": "Ranking temperatury odczuwalnej na żywo dla Ukrainy: gdzie powietrze najmocniej tnie odsłoniętą skórę, od stepu na wschodzie po wybrzeże Morza Czarnego, aktualizowany co godzinę.",
-    "leadCity": "Najbardziej tnące powietrze na Ukrainie jest w tej chwili w mieście {city} — odczuwalne {value} °C. Ostry mróz przychodzi tu z północnego wschodu, a wschodni step nie ma czym go złamać — podczas gdy wybrzeże Morza Czarnego, na termometrze łagodniejsze zaledwie o kilka stopni, może stać wysoko na tej liście, bo wiatr robi tam mniej. {count} miast, aktualizowane co godzinę.",
+    "leadCity": "Najbardziej tnące powietrze na Ukrainie jest w tej chwili w mieście {city} — odczuwalne {value} °C. Ostry mróz przychodzi tu z północnego wschodu, a wschodni step nie ma czym go złamać — podczas gdy wybrzeże Morza Czarnego, na termometrze łagodniejsze zaledwie o kilka stopni, może stać niżej na tej liście, bo wiatr robi tam mniej. {count} miast, aktualizowane co godzinę.",
     "leadEmpty": "Ta sama zimowa noc jest inną nocą w Charkowie niż w Odessie: mróz nadchodzi z północnego wschodu nad otwartym stepem, a ile z niego dosięgnie skóry, rozstrzyga wiatr, nie odczyt. Gdy tylko napłyną pomiary, ranking uszereguje Kijów, Charków, Odessę, Lwów i inne według temperatury odczuwalnej."
   }
 }

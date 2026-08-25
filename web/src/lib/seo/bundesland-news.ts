@@ -3797,7 +3797,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Sea temperature in Spain — the warmest bathing water live",
         metaDesc: "Live sea-temperature ranking for Spain: where the bathing water is warmest right now, from the Mediterranean to the Canaries, updated hourly.",
         lead: (d) => d.city
-          ? `The warmest bathing water in Spain right now is at ${d.city}, at ${round(d.value!)}°C. From the Mediterranean coast to the Canary Islands, this live ranking lists the ${d.count} coastal spots with the warmest sea, updated hourly.`
+          ? `The warmest bathing water in Spain right now is at ${d.city}, at ${round(d.value!)} °C. From the Mediterranean coast to the Canary Islands, this live ranking lists the ${d.count} coastal spots with the warmest sea, updated hourly.`
           : "Where is Spain's sea warmest right now — the Mediterranean or the Canaries? Once readings arrive, this live ranking sorts Málaga, Valencia, Palma, Las Palmas and more by sea temperature.",
       },
       es: {
@@ -3821,7 +3821,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Sea temperature in Greece — the warmest bathing water live",
         metaDesc: "Live sea-temperature ranking for Greece: where the bathing water is warmest right now, across the Aegean and Ionian, updated hourly.",
         lead: (d) => d.city
-          ? `The warmest bathing water in Greece right now is at ${d.city}, at ${round(d.value!)}°C. Across the Aegean and the Ionian islands, this live ranking lists the ${d.count} coastal spots with the warmest sea, updated hourly.`
+          ? `The warmest bathing water in Greece right now is at ${d.city}, at ${round(d.value!)} °C. Across the Aegean and the Ionian islands, this live ranking lists the ${d.count} coastal spots with the warmest sea, updated hourly.`
           : "Where is Greece's sea warmest right now — the Aegean or the Ionian? Once readings arrive, this live ranking sorts Athens, Thessaloniki, Heraklion, Rhodes and more by sea temperature.",
       },
       el: {
@@ -3845,7 +3845,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Sea temperature in Italy — the warmest bathing water live",
         metaDesc: "Live sea-temperature ranking for Italy: where the bathing water is warmest right now, from the Adriatic to Sicily and Sardinia, updated hourly.",
         lead: (d) => d.city
-          ? `The warmest bathing water in Italy right now is at ${d.city}, at ${round(d.value!)}°C. From the Adriatic to the coasts of Sicily and Sardinia, this live ranking lists the ${d.count} coastal spots with the warmest sea, updated hourly.`
+          ? `The warmest bathing water in Italy right now is at ${d.city}, at ${round(d.value!)} °C. From the Adriatic to the coasts of Sicily and Sardinia, this live ranking lists the ${d.count} coastal spots with the warmest sea, updated hourly.`
           : "Where is Italy's sea warmest right now — the Adriatic or around the islands? Once readings arrive, this live ranking sorts Naples, Palermo, Bari, Cagliari and more by sea temperature.",
       },
       it: {
@@ -4550,7 +4550,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Sea temperature in Croatia — the warmest bathing water live",
         metaDesc: "Live sea-temperature ranking for Croatia: where the Adriatic bathing water is warmest right now, from Istria to Dalmatia, updated hourly.",
         lead: (d) => d.city
-          ? `The warmest bathing water in Croatia right now is at ${d.city}, at ${round(d.value!)}°C. Along the Adriatic from Istria to Dalmatia, this live ranking lists the ${d.count} coastal spots with the warmest sea, updated hourly.`
+          ? `The warmest bathing water in Croatia right now is at ${d.city}, at ${round(d.value!)} °C. Along the Adriatic from Istria to Dalmatia, this live ranking lists the ${d.count} coastal spots with the warmest sea, updated hourly.`
           : "Where is Croatia's sea warmest right now — Istria or Dalmatia? Once readings arrive, this live ranking sorts Split, Dubrovnik, Zadar, Rijeka and more by sea temperature.",
       },
       hr: {
@@ -4574,7 +4574,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Sea temperature in Türkiye — the warmest bathing water live",
         metaDesc: "Live sea-temperature ranking for Türkiye: where the bathing water is warmest right now, from the Aegean to the Mediterranean coast, updated hourly.",
         lead: (d) => d.city
-          ? `The warmest bathing water in Türkiye right now is at ${d.city}, at ${round(d.value!)}°C. Along the Aegean and the Turquoise Mediterranean coast, this live ranking lists the ${d.count} coastal spots with the warmest sea, updated hourly.`
+          ? `The warmest bathing water in Türkiye right now is at ${d.city}, at ${round(d.value!)} °C. Along the Aegean and the Turquoise Mediterranean coast, this live ranking lists the ${d.count} coastal spots with the warmest sea, updated hourly.`
           : "Where is Türkiye's sea warmest right now — the Aegean or the Mediterranean coast? Once readings arrive, this live ranking sorts Antalya, Izmir, Bodrum, Mersin and more by sea temperature.",
       },
       tr: {
@@ -8290,9 +8290,9 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where are Türkiye's nights warmest right now — the Mediterranean coast or the Anatolian plateau? Once readings arrive, this live ranking sorts İstanbul, İzmir, Antalya, Adana and more by overnight low.",
       },
       tr: {
-        title: "Türkiye'de tropikal geceler — canlı sıralama",
+        title: "Türkiye'de Tropikal Geceler – Canlı Sıralama",
         label: "Türkiye",
-        metaTitle: "Türkiye'de tropikal geceler — gecelerin en sıcak kaldığı yerler canlı",
+        metaTitle: "Türkiye'de tropikal geceler – gecelerin en sıcak kaldığı yerler canlı",
         metaDesc: "Türkiye için canlı tropikal gece sıralaması: gece en düşük sıcaklığın şu anda en yüksek kaldığı yerler, Ege ve Akdeniz kıyılarından Anadolu yaylasına, saatlik güncellenir.",
         lead: (d) => d.city
           ? `Türkiye'de şu anda en sıcak gece ${d.city} şehrinde; en düşük sıcaklık yalnızca ${round(d.value!)} °C'ye iniyor. Bu sıralamayı enlemden çok yükselti belirler: Ege ve Akdeniz kıyıları sıcaklığını korurken Anadolu yaylası, karanlıkla birlikte gün boyu aldığı ısıyı geri verecek kadar yüksektedir. En sıcak ${d.count} yer, saatlik güncellenir.`
@@ -8523,7 +8523,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Wind chill in Ukraine — where it feels coldest live",
         metaDesc: "Live wind-chill ranking for Ukraine: where the air bites hardest on exposed skin right now, from the eastern steppe to the Black Sea coast, updated hourly.",
         lead: (d) => d.city
-          ? `The bitterest air in Ukraine right now is at ${d.city}, feeling like ${round(d.value!)} °C. Ukraine's hard cold arrives on a northeasterly, and the eastern steppe has nothing to break it — while the Black Sea coast, only a few degrees milder on the thermometer, can sit far higher on this list because the wind there is doing less. ${d.count} cities, updated hourly.`
+          ? `The bitterest air in Ukraine right now is at ${d.city}, feeling like ${round(d.value!)} °C. Ukraine's hard cold arrives on a northeasterly, and the eastern steppe has nothing to break it — while the Black Sea coast, only a few degrees milder on the thermometer, can sit far further down this list because the wind there is doing less. ${d.count} cities, updated hourly.`
           : "The same winter night is a different night in Kharkiv and in Odesa: the cold arrives from the northeast across open steppe, and how much of it reaches skin depends on the wind rather than the reading. The ranking sorts Kyiv, Kharkiv, Odesa, Lviv and more by apparent temperature once readings arrive.",
       },
     },
@@ -8653,9 +8653,9 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Türkiye holds a Mediterranean coast and a subarctic plateau inside one border, and in winter the two are barely the same country. The ranking sorts İstanbul, Ankara, Erzurum, Konya and more by overnight low once readings arrive.",
       },
       tr: {
-        title: "Türkiye'de don — canlı sıralama",
+        title: "Türkiye'de Don – Canlı Sıralama",
         label: "Türkiye",
-        metaTitle: "Türkiye'de don — en soğuk geceler canlı",
+        metaTitle: "Türkiye'de don – en soğuk geceler canlı",
         metaDesc: "Türkiye için canlı don sıralaması: bu gecenin en düşük sıcaklığının en aşağı indiği yerler, Doğu Anadolu'dan Ege kıyısına, saatlik güncellenir.",
         lead: (d) => d.city
           ? `Türkiye'de şu anda en soğuk gece ${d.city} şehrinde; en düşük sıcaklık ${round(d.value!)} °C. Türkiye'yi bir Akdeniz ülkesi olarak düşünenler için sürpriz Doğu Anadolu'dur: Erzurum ve Kars iki bin metreye yakın yükseltide oturur ve kışı gerçek anlamda subarktik bir soğukta geçirir, oysa Ege kıyısı donu neredeyse hiç görmez. ${d.count} şehir, saatlik güncellenir.`
