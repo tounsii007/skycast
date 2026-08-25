@@ -758,8 +758,8 @@ export const WEATHER_RECORDS_LOCALES: Partial<Record<PageLang, Record<string, st
     "records.faq.allTimeA": `Trang này xếp hạng các giá trị cực đoan trực tiếp trên khắp các thành phố của {country} ngay lúc này. Đối với các kỷ lục mọi thời đại — những ngày nóng nhất, lạnh nhất và mưa nhiều nhất từng được ghi nhận — hãy mở trang khí hậu của bất kỳ thành phố nào bên dưới: mỗi trang liệt kê các giá trị cực đoan trong lịch sử được rút ra từ hàng chục năm dữ liệu tái phân tích ERA5.`,
   },
   ar: {
-    "records.metaTitle": `التقلبات المناخية القصوى في {country} — أحرّ وأبرد المدن`,
-    "records.metaDesc": `التقلبات المناخية القصوى المباشرة في {country}: أين يكون الطقس أحرّ وأبرد وأكثر رياحًا وأكثر أمطارًا الآن، مرتّبة عبر أهمّ مدنها.`,
+    "records.metaTitle": `التقلبات الجوية القصوى في {country} — أحرّ وأبرد المدن`,
+    "records.metaDesc": `التقلبات الجوية القصوى المباشرة في {country}: أين يكون الطقس أحرّ وأبرد وأكثر رياحًا وأكثر أمطارًا الآن، مرتّبة عبر أهمّ مدنها.`,
     "records.home": `الرئيسية`,
     "records.crumb": `التقلبات القصوى للطقس`,
     "records.h1": `التقلبات القصوى للطقس في {country} الآن`,

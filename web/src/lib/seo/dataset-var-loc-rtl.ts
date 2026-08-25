@@ -19,7 +19,7 @@ export const DS_VAR_RTL: Record<string, DsVarTable> = {
     "Birch pollen (grains/m³)": "حبوب لقاح البتولا (حبة/m³)",
     "Boundary-layer height (m)": "ارتفاع الطبقة الحدية (m)",
     "CAPE (J/kg)": "CAPE (J/kg)",
-    "Capacity factor (%)": "معامل السعة (%)",
+    "Capacity factor (%)": "معامل القدرة (%)",
     "Clear-sky UV": "الأشعة فوق البنفسجية في السماء الصافية",
     "Cloud base (m)": "قاعدة السحب (m)",
     "Cloud cover": "الغطاء السحابي",

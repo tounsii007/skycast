@@ -46,6 +46,11 @@ export function normalizeTypography(lang, s) {
   out = out.replace(/[  \t]*°C/g, " °C");
   // In-word apostrophe only — a ’ used as a closing quote is left alone.
   out = out.replace(/(\p{L})’(\p{L})/gu, "$1'$2");
+  // Arabic writes tanwīn al-fatḥ on the letter BEFORE the alif — "حاليًا", not "حالياً". Both
+  // spellings render, so translators mix them freely; the shipped corpus was split almost in half
+  // until it was normalised onto the house form, and this keeps the next batch from drifting back.
+  // Persian is deliberately excluded: it sets the same mark on the alif ("لطفاً").
+  if (lang === "ar") out = out.split("اً").join("ًا");
   if (lang === "fr") {
     // A no-break space before : ; ? ! » and after «. The `[^\s\d]` guard keeps a digit separator
     // (11:00) and the lookahead keeps a mid-token colon out of it — only sentence punctuation.
