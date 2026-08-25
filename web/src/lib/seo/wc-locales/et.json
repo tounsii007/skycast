@@ -375,6 +375,14 @@
     "leadCity": "Pakistani pikim vihmata seeria kestab linnas {city} — {value} päeva viimasest korralikust vihmast. Suurem osa riigist on kuiv: ainuüksi Belutšistan on ligi pool Pakistani pindalast ja saab aastas vähem vihma, kui üksainus mussooni pärastlõuna Lahore kohale kallab. {count} linna vihmata päevade järgi.",
     "leadEmpty": "Pakistan majandab sulaveega, mitte sademetega: Indus ja tema lisajõed toovad Karakorumi lumikatte alla põldudele, mis muidu oleksid kõrb. See edetabel loeb päevi viimasest millimeetrist, linnade kaupa."
   },
+  "dry-spell-south-africa": {
+    "title": "Põud Lõuna-Aafrikas — otseedetabel",
+    "label": "Lõuna-Aafrika",
+    "metaTitle": "Põud Lõuna-Aafrikas — pikim vihmata periood",
+    "metaDesc": "Lõuna-Aafrika põua edetabel otse: kus pole kõige kauem sadanud, talviste vihmade Kapimaast suviste vihmade Highveldini, uueneb iga tund.",
+    "leadCity": "Lõuna-Aafrika pikim põuaperiood kestab linnas {city}: {value} päeva viimasest korralikust vihmast. Riigis kehtib korraga kaks vihmakalendrit — Lääne-Kapimaa täidab oma veehoidlaid talvel Atlandi frontidega, Highveld ja idaosa aga ootavad suviseid äikesi — nii et kaks kuiva nädalat tähendavad maa kahes otsas vastupidist. {count} linna kuivade päevade järgi.",
+    "leadEmpty": "Kaplinn luges 2018. aasta suvel päevi nullpäevani, kuupäevani, mil linna kraanid pidi kinni keeratama ja elanikud veejaotuspunktidesse saadetama; sinnani jäi umbes kolm kuud. Niipea kui mõõtmised saabuvad, jälgib edetabel käimasolevat perioodi linna kaupa ja loeb päevi viimasest millimeetrist."
+  },
   "dry-spell-spain": {
     "title": "Põuaperiood Hispaanias — edetabel otse",
     "label": "Hispaania",
@@ -486,6 +494,14 @@
     "metaDesc": "Austraalia reaalajas tuleohu edetabel: kus on maastikupõlengu ilm praegu kõige ohtlikum, sisemaalt kaguni, uuendatud iga tund.",
     "leadCity": "Praegu on Austraalia suurim tuleoht kohas {city}, kus tuleohu skoor on {value}. Kui kuumus, tuul ja põud kokku langevad, loetleb see reaalajas edetabel {count} paika, kus tuleoht on kõige ohtlikum, uuendatuna iga tunni tagant.",
     "leadEmpty": "Kus on Austraalias praegu tuleoht suurim — kagus või sisemaal? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Sydney, Adelaide'i, Canberra, Perthi ja teised tuleohu skoori järgi."
+  },
+  "fire-weather-chile": {
+    "title": "Tuleoht Tšiilis — edetabel otse",
+    "label": "Tšiili",
+    "metaTitle": "Tuleoht Tšiilis — suurim maastikupõlengu oht otse",
+    "metaDesc": "Reaalajas tuleohu edetabel Tšiili kohta: kus ilm praegu kõige enam põlenguid soosib, Kesk-orust lõuna istandusteni, uuendatud iga tunni tagant.",
+    "leadCity": "Praegu on Tšiili suurim tuleoht kohas {city}, kus tuleohu skoor on {value}. Kui kuiv puelche laskub Andidest Kesk-orgu ja jõuab Biobío ning La Araucanía männi- ja eukalüptiistandusteni, loetleb see reaalajas edetabel {count} kõige ohtlikuma ilmaga paika, uuendatuna iga tunni tagant.",
+    "leadEmpty": "Kus on Tšiilis tuleoht praegu suurim — Kesk-orus või lõuna istandusvööndis? Kui mõõtmised saabuvad, järjestab see edetabel Santiago, Valparaíso, Concepcióni, Temuco ja teised tuleohu skoori järgi."
   },
   "fire-weather-greece": {
     "title": "Tuleoht Kreekas — edetabel otse",

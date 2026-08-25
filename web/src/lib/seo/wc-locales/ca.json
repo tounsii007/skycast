@@ -375,6 +375,14 @@
     "leadCity": "La ratxa més llarga sense pluja del Pakistan és a {city}, amb {value} dies des de l'última pluja de debò. Bona part del país és àrida: només el Balutxistan ocupa gairebé la meitat del territori i rep en un any menys pluja de la que descarrega sobre Lahore una sola tarda de monsó. {count} ciutats ordenades per dies sense pluja.",
     "leadEmpty": "El Pakistan conrea amb aigua de desglaç, no amb pluja: l'Indus i els seus afluents baixen la neu del Karakoram fins a camps que altrament serien desert. Aquest rànquing compta els dies des de l'últim mil·límetre, ciutat per ciutat."
   },
+  "dry-spell-south-africa": {
+    "title": "Sequera a Sud-àfrica — rànquing en directe",
+    "label": "Sud-àfrica",
+    "metaTitle": "Sequera a Sud-àfrica — la ratxa més llarga sense pluja",
+    "metaDesc": "Rànquing de la sequera en directe per a Sud-àfrica: on fa més temps que no plou, del Cap de pluges d'hivern al Highveld de pluges d'estiu, actualitzat cada hora.",
+    "leadCity": "La ratxa seca més llarga de Sud-àfrica es viu a {city}, amb {value} dies des de l'última pluja de debò. El país porta dos calendaris de pluja alhora: el Cap Occidental omple els embassaments a l'hivern amb els fronts atlàntics, mentre que el Highveld i l'est esperen les tempestes d'estiu, de manera que quinze dies secs volen dir coses oposades a cada extrem. {count} ciutats ordenades per dies sense pluja.",
+    "leadEmpty": "Ciutat del Cap va passar l'estiu del 2018 comptant enrere cap al Dia Zero, la data en què s'havien de tancar les aixetes municipals i enviar la ciutat als punts de repartiment; s'hi va quedar a uns tres mesos. Tan bon punt arribin les mesures, aquest rànquing seguirà la ratxa actual ciutat per ciutat, comptant els dies des de l'últim mil·límetre."
+  },
   "dry-spell-spain": {
     "title": "Ratxa seca a Espanya — Rànquing en directe",
     "label": "Espanya",
@@ -486,6 +494,14 @@
     "metaDesc": "Rànquing de perill d'incendi en directe d'Austràlia: on el temps d'incendi forestal és més perillós ara mateix, de l'interior al sud-est, actualitzat cada hora.",
     "leadCity": "El perill d'incendi més alt d'Austràlia ara mateix és a {city}, amb una puntuació de risc d'incendi de {value}. A mesura que la calor, el vent i la sequedat es combinen, aquest rànquing en directe recull els {count} llocs amb el temps d'incendi més perillós, actualitzat cada hora.",
     "leadEmpty": "On és més alt el perill d'incendi d'Austràlia ara mateix, al sud-est o a l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Sydney, Adelaida, Canberra, Perth i més per puntuació de risc d'incendi."
+  },
+  "fire-weather-chile": {
+    "title": "Risc d'incendi a Xile — Rànquing en directe",
+    "label": "Xile",
+    "metaTitle": "Risc d'incendi a Xile — el perill més alt en directe",
+    "metaDesc": "Rànquing en directe del risc d'incendi a Xile: on el temps afavoreix més els focs ara mateix, de la vall central al sud de les plantacions, actualitzat cada hora.",
+    "leadCity": "El perill d'incendi més alt de Xile ara mateix és a {city}, amb una puntuació de risc d'incendi de {value}. Quan el puelche sec baixa dels Andes cap a la vall central i arriba a les plantacions de pi i eucaliptus del Biobío i l'Araucania, aquest rànquing en directe recull els {count} llocs amb el temps més perillós, actualitzat cada hora.",
+    "leadEmpty": "On és més alt el perill d'incendi a Xile ara — a la vall central o al cinturó de plantacions del sud? Quan arribin les lectures, aquest rànquing en directe ordena Santiago, Valparaíso, Concepción, Temuco i més per puntuació de risc d'incendi."
   },
   "fire-weather-greece": {
     "title": "Risc d'incendi a Grècia — Rànquing en directe",

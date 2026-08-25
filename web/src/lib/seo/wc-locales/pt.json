@@ -375,6 +375,14 @@
     "leadCity": "A maior estiagem do Paquistão está em {city}, com {value} dias desde a última chuva de verdade. Grande parte do país é árida: só o Baluchistão ocupa quase metade do território e recebe num ano menos chuva do que uma única tarde de monção despeja sobre Lahore. {count} cidades ordenadas pelos dias sem chuva.",
     "leadEmpty": "O Paquistão cultiva com água de degelo, não com chuva: o Indo e os seus afluentes descem o manto de neve do Caracórum até campos que de outro modo seriam deserto. Este ranking conta os dias desde o último milímetro, cidade a cidade."
   },
+  "dry-spell-south-africa": {
+    "title": "Seca na África do Sul — ranking ao vivo",
+    "label": "África do Sul",
+    "metaTitle": "Seca na África do Sul — o período mais longo sem chuva",
+    "metaDesc": "Ranking da seca ao vivo para a África do Sul: onde há mais tempo não chove, do Cabo de chuvas de inverno ao Highveld de chuvas de verão, atualizado a cada hora.",
+    "leadCity": "O período seco mais longo da África do Sul corre em {city}, com {value} dias desde a última chuva a sério. O país tem dois calendários de chuva ao mesmo tempo: o Cabo Ocidental enche as suas barragens no inverno com as frentes atlânticas, enquanto o Highveld e o leste esperam pelas trovoadas de verão, e por isso duas semanas secas significam coisas opostas em cada extremo. {count} cidades ordenadas por dias sem chuva.",
+    "leadEmpty": "A Cidade do Cabo passou o verão de 2018 a contar para o Dia Zero, a data em que as torneiras municipais seriam fechadas e a cidade mandada aos pontos de recolha; faltaram cerca de três meses. Assim que chegarem as leituras, este ranking acompanha o período atual cidade a cidade, contando os dias desde o último milímetro."
+  },
   "dry-spell-spain": {
     "title": "Período seco em Espanha — Ranking em direto",
     "label": "Espanha",
@@ -486,6 +494,14 @@
     "metaDesc": "Ranking do perigo de incêndio em direto na Austrália: onde as condições para fogos rurais são mais perigosas neste momento, do interior ao sudeste, atualizado de hora a hora.",
     "leadCity": "O maior perigo de incêndio na Austrália neste momento está em {city}, com um índice de perigo de incêndio de {value}. À medida que calor, vento e secura se combinam, este ranking em direto reúne os {count} lugares com as condições de incêndio mais perigosas, atualizado de hora a hora.",
     "leadEmpty": "Onde é maior o perigo de incêndio na Austrália agora — no sudeste ou no interior? Assim que chegarem os dados, este ranking em direto ordena Sídnei, Adelaide, Camberra, Perth e outras por índice de perigo de incêndio."
+  },
+  "fire-weather-chile": {
+    "title": "Risco de incêndio no Chile — Ranking em direto",
+    "label": "Chile",
+    "metaTitle": "Risco de incêndio no Chile — maior perigo de fogos em direto",
+    "metaDesc": "Ranking em direto do risco de incêndio no Chile: onde o tempo favorece mais os fogos neste momento, do vale central ao sul das plantações, atualizado de hora a hora.",
+    "leadCity": "O maior perigo de incêndio do Chile está neste momento em {city}, com um índice de perigo de incêndio de {value}. Quando o puelche seco desce dos Andes para o vale central e alcança as plantações de pinheiro e eucalipto do Biobío e da Araucanía, este ranking em direto reúne os {count} lugares com o tempo mais perigoso, atualizado de hora a hora.",
+    "leadEmpty": "Onde é maior o perigo de incêndio no Chile agora — no vale central ou no cinturão de plantações do sul? Assim que chegam as leituras, este ranking em direto ordena Santiago, Valparaíso, Concepción, Temuco e outros por índice de perigo de incêndio."
   },
   "fire-weather-greece": {
     "title": "Risco de incêndio na Grécia — Ranking em direto",

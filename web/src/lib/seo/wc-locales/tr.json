@@ -375,6 +375,14 @@
     "leadCity": "Pakistan'ın en uzun kurak serisi {city} kentinde: son gerçek yağmurdan bu yana {value} gün. Ülkenin büyük bölümü kurak: tek başına Belucistan Pakistan yüzölçümünün neredeyse yarısı ve bir yılda, tek bir muson öğleden sonrasının Lahor'a boşalttığından daha az yağmur alıyor. {count} şehir, yağmursuz güne göre sıralı.",
     "leadEmpty": "Pakistan yağışla değil, erime suyuyla tarım yapar: İndus ve kolları Karakurum'un kar örtüsünü aşağıya, yoksa çöl olacak tarlalara taşır. Bu sıralama son milimetreden bu yana geçen günleri şehir şehir sayar."
   },
+  "dry-spell-south-africa": {
+    "title": "Güney Afrika'da kuraklık — canlı sıralama",
+    "label": "Güney Afrika",
+    "metaTitle": "Güney Afrika'da kuraklık — yağmursuz en uzun dönem",
+    "metaDesc": "Güney Afrika için canlı kuraklık sıralaması: en uzun süredir nerede yağmur yağmadı, kış yağışlı Kap'tan yaz yağışlı Highveld'e, saatlik güncellenir.",
+    "leadCity": "Güney Afrika'nın en uzun kurak dönemi {city} kentinde sürüyor: son doğru dürüst yağmurun üzerinden {value} gün geçti. Ülke aynı anda iki yağış takvimi işletir — Batı Kap barajlarını kışın Atlantik cepheleriyle doldurur, Highveld ile doğu ise yaz gök gürültülü sağanaklarını bekler — bu yüzden iki kurak hafta ülkenin iki ucunda birbirinin tersi anlama gelir. {count} kent yağmursuz gün sayısına göre sıralandı.",
+    "leadEmpty": "Cape Town 2018 yazını Sıfır Gün'e geri sayarak geçirdi; belediye musluklarının kapatılıp kentin dağıtım noktalarına yönlendirileceği o tarihe yaklaşık üç ay kalmıştı. Ölçümler gelir gelmez bu sıralama, süren dönemi kent kent izleyip son milimetreden bu yana geçen günleri sayar."
+  },
   "dry-spell-spain": {
     "title": "İspanya'da Kurak Dönem — Canlı Sıralama",
     "label": "İspanya",
@@ -486,6 +494,14 @@
     "metaDesc": "Avustralya için canlı yangın tehlikesi sıralaması: çalı yangını koşullarının şu an en tehlikeli olduğu yerler, iç kesimlerden güneydoğuya, saat başı güncellenir.",
     "leadCity": "Avustralya'da şu an en yüksek yangın tehlikesi {city}, yangın-hava puanı {value}. Sıcak, rüzgâr ve kuraklık birleşirken bu canlı sıralama, yangın havasının en tehlikeli olduğu {count} yeri saat başı güncelleyerek listeler.",
     "leadEmpty": "Avustralya'da yangın tehlikesi şu an en yüksek nerede — güneydoğuda mı, iç kesimlerde mi? Ölçümler geldiğinde bu canlı sıralama Sydney, Adelaide, Canberra, Perth ve daha fazlasını yangın-hava puanına göre dizer."
+  },
+  "fire-weather-chile": {
+    "title": "Şili'de Yangın Havası — Canlı Sıralama",
+    "label": "Şili",
+    "metaTitle": "Şili'de yangın havası — en yüksek yangın tehlikesi canlı",
+    "metaDesc": "Şili'de yangın tehlikesinin canlı sıralaması: havanın şu anda yangını en çok körüklediği yerler, orta vadiden güneydeki plantasyonlara, saat başı güncellenir.",
+    "leadCity": "Şili'de şu an en yüksek yangın tehlikesi {city}, yangın-hava puanı {value}. Kuru puelche And Dağları'ndan orta vadiye indiğinde ve Biobío ile La Araucanía'nın çam ve okaliptüs plantasyonlarına ulaştığında, bu canlı sıralama yangın havasının en tehlikeli olduğu {count} yeri saat başı güncelleyerek listeler.",
+    "leadEmpty": "Şili'de yangın tehlikesi şu an nerede en yüksek — orta vadide mi, güneydeki plantasyon kuşağında mı? Ölçümler ulaştığında bu canlı sıralama Santiago, Valparaíso, Concepción, Temuco ve diğerlerini yangın-hava puanına göre dizer."
   },
   "fire-weather-greece": {
     "title": "Yunanistan'da Yangın Havası — Canlı Sıralama",

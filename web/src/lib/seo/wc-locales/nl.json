@@ -375,6 +375,14 @@
     "leadCity": "Het langst zonder regen zit in Pakistan {city}, al {value} dagen. Het grootste deel van het land is aride: Beloetsjistan alleen al beslaat bijna de helft van het grondgebied en krijgt in een jaar minder regen dan één moessonmiddag boven Lahore uitstort. {count} steden op dagen zonder regen.",
     "leadEmpty": "Pakistan boert op smeltwater, niet op neerslag — de Indus en zijn zijrivieren voeren de sneeuw van de Karakorum omlaag naar akkers die anders woestijn zouden zijn. Deze ranglijst telt de dagen sinds de laatste millimeter, stad voor stad."
   },
+  "dry-spell-south-africa": {
+    "title": "Droogte in Zuid-Afrika — live ranglijst",
+    "label": "Zuid-Afrika",
+    "metaTitle": "Droogte in Zuid-Afrika — de langste periode zonder regen",
+    "metaDesc": "Live droogteranglijst voor Zuid-Afrika: waar het het langst niet heeft geregend, van de Kaap met winterregen tot het Highveld met zomerregen, elk uur bijgewerkt.",
+    "leadCity": "De langste droge periode van Zuid-Afrika loopt in {city}: {value} dagen sinds de laatste echte regen. Het land hanteert twee regenkalenders tegelijk — de Westkaap vult zijn stuwmeren in de winter met Atlantische fronten, terwijl het Highveld en het oosten op de zomeronweders wachten — zodat twee droge weken aan beide uiteinden iets tegenovergestelds betekenen. {count} steden gerangschikt op dagen zonder regen.",
+    "leadEmpty": "Kaapstad telde in de zomer van 2018 af naar Day Zero, de dag waarop de gemeentelijke kranen dicht zouden gaan en de stad naar tappunten zou moeten; het scheelde ongeveer drie maanden. Zodra er metingen binnenkomen, volgt deze ranglijst de lopende periode stad voor stad en telt de dagen sinds de laatste millimeter."
+  },
   "dry-spell-spain": {
     "title": "Droge periode in Spanje — live ranglijst",
     "label": "Spanje",
@@ -486,6 +494,14 @@
     "metaDesc": "Live ranglijst van het brandgevaar voor Australië: waar de weersomstandigheden voor natuurbranden op dit moment het gevaarlijkst zijn, van het binnenland tot het zuidoosten, elk uur bijgewerkt.",
     "leadCity": "Het hoogste brandgevaar in Australië is nu bij {city}, met een brandgevaarscore van {value}. Nu hitte, wind en droogte samenkomen, toont deze live ranglijst de {count} plaatsen met de gevaarlijkste weersomstandigheden voor natuurbranden, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het brandgevaar in Australië nu het hoogst — het zuidoosten of het binnenland? Zodra er metingen binnenkomen, sorteert deze live ranglijst Sydney, Adelaide, Canberra, Perth en meer op brandgevaarscore."
+  },
+  "fire-weather-chile": {
+    "title": "Natuurbrandgevaar in Chili — live ranglijst",
+    "label": "Chili",
+    "metaTitle": "Natuurbrandgevaar in Chili — hoogste brandgevaar live",
+    "metaDesc": "Live ranglijst van het natuurbrandgevaar in Chili: waar het weer branden nu het sterkst in de hand werkt, van de centrale vallei tot het plantagezuiden, elk uur bijgewerkt.",
+    "leadCity": "Het hoogste brandgevaar in Chili is nu bij {city}, met een brandgevaarscore van {value}. Wanneer de droge puelche vanaf de Andes de centrale vallei in valt en de dennen- en eucalyptusplantages van Biobío en La Araucanía bereikt, toont deze live ranglijst de {count} plaatsen met het gevaarlijkste brandweer, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het brandgevaar in Chili nu het grootst — in de centrale vallei of in de plantagegordel van het zuiden? Zodra de metingen binnenkomen, sorteert deze live ranglijst Santiago, Valparaíso, Concepción, Temuco en meer op brandgevaarscore."
   },
   "fire-weather-greece": {
     "title": "Natuurbrandgevaar in Griekenland — live ranglijst",

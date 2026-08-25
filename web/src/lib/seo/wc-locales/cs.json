@@ -375,6 +375,14 @@
     "leadCity": "Nejdelší sucho v Pákistánu je v {city} — {value} dní od posledního pořádného deště. Většina země je vyprahlá: samotný Balúčistán zabírá téměř polovinu rozlohy Pákistánu a za rok dostane míň deště, než jediné monzunové odpoledne vylije na Láhaur. {count} měst podle dnů bez deště.",
     "leadEmpty": "Pákistán hospodaří s vodou z tání, ne se srážkami: Indus a jeho přítoky snášejí sněhovou pokrývku Karákóramu dolů na pole, která by jinak byla poušť. Tenhle žebříček počítá dny od posledního milimetru, město po městě."
   },
+  "dry-spell-south-africa": {
+    "title": "Sucho v Jihoafrické republice — žebříček živě",
+    "label": "Jihoafrická republika",
+    "metaTitle": "Sucho v Jihoafrické republice — nejdelší období bez deště",
+    "metaDesc": "Živý žebříček sucha pro Jihoafrickou republiku: kde nepršelo nejdéle, od Kapska se zimními srážkami po letní Highveld, aktualizováno každou hodinu.",
+    "leadCity": "Nejdelší sucho v Jihoafrické republice trvá ve městě {city}: {value} dní od posledního pořádného deště. Země vede dva dešťové kalendáře najednou — Západní Kapsko plní své přehrady v zimě z atlantských front, zatímco Highveld a východ čekají na letní bouřky — a tak dva suché týdny znamenají na obou koncích pravý opak. {count} měst podle dnů bez deště.",
+    "leadEmpty": "Kapské Město celé léto 2018 odpočítávalo ke Dni nula, datu, kdy se měly zavřít městské kohoutky a obyvatelé odkázat na výdejní místa; scházely k němu asi tři měsíce. Jakmile dorazí měření, žebříček sleduje probíhající období město po městě a počítá dny od posledního milimetru."
+  },
   "dry-spell-spain": {
     "title": "Období sucha ve Španělsku — živý žebříček",
     "label": "Španělsko",
@@ -486,6 +494,14 @@
     "metaDesc": "Živý žebříček požárního nebezpečí pro Austrálii: kde je počasí pro požáry buše právě teď nejnebezpečnější, od vnitrozemí po jihovýchod, aktualizováno každou hodinu.",
     "leadCity": "Nejvyšší požární nebezpečí je právě teď v Austrálii ve městě {city}, se skóre požárního počasí {value}. Jak se spojuje horko, vítr a sucho, tento živý žebříček uvádí {count} míst s nejnebezpečnějším požárním počasím, aktualizováno každou hodinu.",
     "leadEmpty": "Kde je v Austrálii požární nebezpečí právě teď nejvyšší — na jihovýchodě, nebo ve vnitrozemí? Jakmile dorazí měření, tento živý žebříček seřadí města jako Sydney, Adelaide, Canberra či Perth podle skóre požárního počasí."
+  },
+  "fire-weather-chile": {
+    "title": "Požární počasí v Chile — živý žebříček",
+    "label": "Chile",
+    "metaTitle": "Požární počasí v Chile — nejvyšší riziko požárů",
+    "metaDesc": "Živý žebříček požárního rizika v Chile: kde počasí právě teď nejvíc nahrává požárům, od středního údolí až po plantáže na jihu, aktualizováno každou hodinu.",
+    "leadCity": "Nejvyšší požární nebezpečí je právě teď v Chile ve městě {city}, se skóre požárního počasí {value}. Když suchý puelche sestoupí z And do středního údolí a dosáhne borových a eukalyptových plantáží v Biobíu a Araukánii, tento živý žebříček uvádí {count} míst s nejnebezpečnějším počasím, aktualizováno každou hodinu.",
+    "leadEmpty": "Kde je požární riziko v Chile právě teď nejvyšší — ve středním údolí, nebo v plantážním pásu na jihu? Jakmile dorazí měření, tento žebříček seřadí Santiago, Valparaíso, Concepción, Temuco a další podle skóre požárního počasí."
   },
   "fire-weather-greece": {
     "title": "Požární počasí v Řecku — živý žebříček",

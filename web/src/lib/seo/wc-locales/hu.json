@@ -375,6 +375,14 @@
     "leadCity": "Pakisztán leghosszabb száraz sorozata {city} városban tart, {value} napja az utolsó igazi eső óta. Az ország nagy része száraz: egyedül Beludzsisztán az ország területének csaknem fele, és egy év alatt kevesebb esőt kap, mint amennyit egyetlen monszunos délután lezúdít Lahórra. {count} város az eső nélküli napok szerint.",
     "leadEmpty": "Pakisztán olvadékvízzel gazdálkodik, nem csapadékkal: az Indus és mellékfolyói a Karakorum hótakaróját hordják le olyan földekre, amelyek különben sivatagok lennének. Ez a rangsor városonként számolja a napokat az utolsó milliméter óta."
   },
+  "dry-spell-south-africa": {
+    "title": "Szárazság Dél-Afrikában — élő rangsor",
+    "label": "Dél-Afrika",
+    "metaTitle": "Szárazság Dél-Afrikában — a leghosszabb eső nélküli időszak",
+    "metaDesc": "Élő szárazságrangsor Dél-Afrikáról: hol nem esett a legrégebben, a téli esőjű Fokföldtől a nyári esőjű Highveldig, óránként frissítve.",
+    "leadCity": "Dél-Afrika leghosszabb száraz időszaka {city} városában tart: {value} napja esett utoljára rendes eső. Az ország egyszerre két esőnaptárt vezet — Nyugat-Fokföld télen tölti fel a tározóit az atlanti frontokból, a Highveld és a keleti országrész viszont a nyári zivatarokra vár —, így két száraz hét a két végén épp az ellenkezőjét jelenti. {count} város az eső nélküli napok szerint.",
+    "leadEmpty": "Fokváros 2018 nyarát a nulladik napig tartó visszaszámlálással töltötte: ekkor zárták volna el a városi csapokat, és küldték volna a lakosokat vízosztó pontokra; mintegy három hónap hiányzott hozzá. Amint megérkeznek a mérések, a rangsor városról városra követi a folyó időszakot, és számolja a napokat az utolsó milliméter óta."
+  },
   "dry-spell-spain": {
     "title": "Szárazság Spanyolországban — élő ranglista",
     "label": "Spanyolország",
@@ -486,6 +494,14 @@
     "metaDesc": "Élő tűzveszélyességi ranglista Ausztráliáról: hol a legveszélyesebb most a bozóttűz-időjárás, a belső vidéktől a délkeletig, óránként frissítve.",
     "leadCity": "Ausztráliában jelenleg {city} a legveszélyesebb, ahol a tűzveszélyességi pontszám {value}. Ahogy a hőség, a szél és a szárazság összeadódik, ez az élő ranglista a legveszélyesebb tűzidőjárású {count} helyet sorolja fel, óránként frissítve.",
     "leadEmpty": "Hol a legnagyobb most a tűzveszély Ausztráliában — a délkeleten vagy a belső vidéken? Amint megérkeznek a mérések, ez az élő ranglista tűzveszélyességi pontszám szerint rangsorolja Sydney-t, Adelaide-et, Canberrát, Perthet és a többit."
+  },
+  "fire-weather-chile": {
+    "title": "Tűzveszély Chilében — élő ranglista",
+    "label": "Chile",
+    "metaTitle": "Tűzveszély Chilében — a legnagyobb tűzveszély élőben",
+    "metaDesc": "Élő tűzveszély-ranglista Chiléről: hol kedvez most leginkább az időjárás a tüzeknek, a központi völgytől a déli ültetvényekig, óránkénti frissítéssel.",
+    "leadCity": "Chilében jelenleg {city} a legveszélyesebb, ahol a tűzveszélyességi pontszám {value}. Amikor a száraz puelche lezúdul az Andokból a központi völgybe, és eléri Biobío és La Araucanía fenyő- és eukaliptuszültetvényeit, ez az élő ranglista a legveszélyesebb tűzidőjárású {count} helyet sorolja fel, óránként frissítve.",
+    "leadEmpty": "Hol a legnagyobb most Chilében a tűzveszély — a központi völgyben vagy a déli ültetvényövben? Amint megérkeznek a mérések, ez az élő ranglista Santiagót, Valparaísót, Concepciónt, Temucót és a többit a tűzveszélyességi pontszám szerint sorolja."
   },
   "fire-weather-greece": {
     "title": "Tűzveszély Görögországban — élő ranglista",

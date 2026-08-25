@@ -375,6 +375,14 @@
     "leadCity": "La plus longue série sans pluie du Pakistan est à {city}, {value} jours depuis la dernière vraie pluie. L'essentiel du pays est aride : le Baloutchistan à lui seul représente près de la moitié du territoire et reçoit en un an moins de pluie qu'un seul après-midi de mousson n'en déverse sur Lahore. {count} villes classées par jours sans pluie.",
     "leadEmpty": "Le Pakistan cultive avec l'eau de fonte, pas avec la pluie — l'Indus et ses affluents descendent le manteau neigeux du Karakoram vers des champs qui seraient sinon du désert. Ce classement compte les jours depuis le dernier millimètre, ville par ville."
   },
+  "dry-spell-south-africa": {
+    "title": "Sécheresse en Afrique du Sud — classement en direct",
+    "label": "Afrique du Sud",
+    "metaTitle": "Sécheresse en Afrique du Sud — la plus longue période sans pluie",
+    "metaDesc": "Classement de la sécheresse en direct pour l'Afrique du Sud : où il n'a pas plu depuis le plus longtemps, du Cap aux pluies d'hiver au Highveld aux pluies d'été, mis à jour chaque heure.",
+    "leadCity": "La plus longue période sèche d'Afrique du Sud se joue à {city}, avec {value} jours depuis la dernière vraie pluie. Le pays suit deux calendriers pluviométriques à la fois : le Cap-Occidental remplit ses barrages en hiver grâce aux fronts atlantiques, tandis que le Highveld et l'est attendent les orages d'été, si bien que quinze jours sans pluie n'ont pas du tout le même sens d'un bout à l'autre. {count} villes classées par jours sans pluie.",
+    "leadEmpty": "Le Cap a passé l'été 2018 à compter les jours jusqu'au Jour Zéro, la date où les robinets municipaux devaient être fermés et la ville renvoyée aux points de distribution ; il s'en est fallu d'environ trois mois. Dès que les relevés arrivent, ce classement suit la période en cours ville par ville, en comptant les jours depuis le dernier millimètre."
+  },
   "dry-spell-spain": {
     "title": "Sécheresse en Espagne — classement en direct",
     "label": "Espagne",
@@ -486,6 +494,14 @@
     "metaDesc": "Classement du risque d'incendie en direct pour l'Australie : où les conditions de feux de brousse sont les plus dangereuses en ce moment, de l'intérieur au sud-est, actualisé chaque heure.",
     "leadCity": "Le risque d'incendie le plus élevé d'Australie se situe en ce moment à {city}, avec un indice de risque d'incendie de {value}. Alors que chaleur, vent et sécheresse se conjuguent, ce classement en direct recense les {count} lieux aux conditions de feu les plus dangereuses, actualisé chaque heure.",
     "leadEmpty": "Où le risque d'incendie est-il le plus élevé en Australie en ce moment — dans le sud-est ou dans l'intérieur ? Dès l'arrivée des relevés, ce classement en direct trie Sydney, Adélaïde, Canberra, Perth et d'autres par indice de risque d'incendie."
+  },
+  "fire-weather-chile": {
+    "title": "Risque d'incendie au Chili — classement en direct",
+    "label": "Chili",
+    "metaTitle": "Risque d'incendie au Chili — le danger le plus élevé en direct",
+    "metaDesc": "Classement en direct du risque d'incendie au Chili : où le temps favorise le plus les feux en ce moment, de la vallée centrale au sud des plantations, actualisé chaque heure.",
+    "leadCity": "Le risque d'incendie le plus élevé du Chili se situe en ce moment à {city}, avec un indice de risque d'incendie de {value}. Quand le puelche sec dévale les Andes vers la vallée centrale et gagne les plantations de pins et d'eucalyptus du Biobío et de l'Araucanía, ce classement en direct recense les {count} lieux au temps le plus dangereux, actualisé chaque heure.",
+    "leadEmpty": "Où le risque d'incendie est-il le plus élevé au Chili en ce moment — dans la vallée centrale ou dans la ceinture de plantations du Sud ? Dès l'arrivée des relevés, ce classement en direct trie Santiago, Valparaíso, Concepción, Temuco et d'autres par indice de risque d'incendie."
   },
   "fire-weather-greece": {
     "title": "Risque d'incendie en Grèce — classement en direct",

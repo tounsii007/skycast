@@ -375,6 +375,14 @@
     "leadCity": "Längst utan regn i Pakistan är {city}, nu {value} dygn sedan senaste riktiga regn. Merparten av landet är torrt: enbart Baluchistan utgör nästan halva Pakistans yta och får på ett år mindre regn än en enda monsuneftermiddag lägger över Lahore. {count} städer efter dygn utan regn.",
     "leadEmpty": "Pakistan brukar smältvatten, inte nederbörd — Indus och dess bifloder för Karakorams snötäcke ner till fält som annars vore öken. Den här listan räknar dygnen sedan senaste millimetern, stad för stad."
   },
+  "dry-spell-south-africa": {
+    "title": "Torka i Sydafrika — live-ranking",
+    "label": "Sydafrika",
+    "metaTitle": "Torka i Sydafrika — längsta perioden utan regn",
+    "metaDesc": "Live-ranking av torkan i Sydafrika: var det har gått längst utan regn, från Kapprovinsens vinterregn till Highvelds sommarregn, uppdaterad varje timme.",
+    "leadCity": "Sydafrikas längsta torrperiod pågår i {city}: {value} dagar sedan det senaste riktiga regnet. Landet har två regnkalendrar samtidigt — Västra Kapprovinsen fyller sina dammar på vintern med atlantiska fronter, medan Highveld och öster väntar på sommarens åskväder — så två torra veckor betyder motsatta saker i de båda ändarna. {count} städer sorterade efter dagar utan regn.",
+    "leadEmpty": "Kapstaden räknade hela sommaren 2018 ner mot Day Zero, dagen då stadens kranar skulle stängas och invånarna hänvisas till utlämningsställen; det fattades ungefär tre månader. Så snart mätvärdena kommer in följer rankingen den pågående perioden stad för stad och räknar dagarna sedan den senaste millimetern."
+  },
   "dry-spell-spain": {
     "title": "Torrperiod i Spanien — liveranking",
     "label": "Spanien",
@@ -486,6 +494,14 @@
     "metaDesc": "Live-ranking över brandrisken i Australien: var väderläget för buskbränder är farligast just nu, från inlandet till sydöst, uppdaterad varje timme.",
     "leadCity": "Störst brandrisk i Australien just nu råder vid {city}, med ett brandväderindex på {value}. När hetta, vind och torka samverkar listar denna liveranking de {count} platser med det farligaste brandvädret, uppdaterad varje timme.",
     "leadEmpty": "Var är brandrisken störst i Australien just nu — i sydöst eller i inlandet? Så snart mätvärden kommer in sorterar denna liveranking Sydney, Adelaide, Canberra, Perth med flera efter brandväderindex."
+  },
+  "fire-weather-chile": {
+    "title": "Brandrisk i Chile — liveranking",
+    "label": "Chile",
+    "metaTitle": "Brandrisk i Chile — högst risk för skogsbränder live",
+    "metaDesc": "Liveranking av brandrisken i Chile: var vädret just nu gynnar bränder mest, från centraldalen till planteringarna i söder, uppdaterad varje timme.",
+    "leadCity": "Störst brandrisk i Chile råder just nu vid {city}, med ett brandväderindex på {value}. När den torra puelchen faller ned från Anderna över centraldalen och når tall- och eukalyptusplanteringarna i Biobío och La Araucanía listar denna liveranking de {count} platser som har farligast brandväder, uppdaterad varje timme.",
+    "leadEmpty": "Var är brandrisken störst i Chile just nu — i centraldalen eller i planteringsbältet i söder? När mätvärdena kommer in sorterar denna liveranking Santiago, Valparaíso, Concepción, Temuco och fler efter brandväderindex."
   },
   "fire-weather-greece": {
     "title": "Brandrisk i Grekland — liveranking",

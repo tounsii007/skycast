@@ -367,6 +367,14 @@
     "leadCity": "La racha más larga sin lluvia de Pakistán se da en {city}, con {value} días desde la última lluvia de verdad. Buena parte del país es árida: solo Baluchistán ocupa casi la mitad del territorio y recibe en un año menos lluvia de la que una sola tarde de monzón descarga sobre Lahore. {count} ciudades ordenadas por días sin lluvia.",
     "leadEmpty": "Pakistán cultiva con agua de deshielo, no con lluvia: el Indo y sus afluentes bajan la nieve del Karakórum hasta campos que de otro modo serían desierto. Este ranking cuenta los días desde el último milímetro, ciudad por ciudad."
   },
+  "dry-spell-south-africa": {
+    "title": "Sequía en Sudáfrica — ranking en vivo",
+    "label": "Sudáfrica",
+    "metaTitle": "Sequía en Sudáfrica — la racha más larga sin lluvia",
+    "metaDesc": "Ranking de sequía en vivo para Sudáfrica: dónde lleva más tiempo sin llover, del Cabo de lluvias invernales al Highveld de lluvias de verano, actualizado cada hora.",
+    "leadCity": "La racha seca más larga de Sudáfrica la vive ahora {city}, con {value} días desde la última lluvia de verdad. El país maneja dos calendarios de lluvia a la vez: el Cabo Occidental llena sus embalses en invierno con los frentes atlánticos, mientras el Highveld y el este esperan las tormentas de verano, de modo que quince días secos significan cosas opuestas en cada extremo. {count} ciudades ordenadas por días sin lluvia.",
+    "leadEmpty": "Ciudad del Cabo pasó el verano de 2018 contando hacia el Día Cero, la fecha en que se cerrarían los grifos municipales y la ciudad tendría que recoger el agua en puntos de reparto; se quedó a unos tres meses. En cuanto lleguen las mediciones, este ranking seguirá la racha actual ciudad por ciudad, contando los días desde el último milímetro."
+  },
   "dry-spell-spain": {
     "title": "Racha seca en España — Ranking en directo",
     "label": "España",
@@ -478,6 +486,14 @@
     "metaDesc": "Ranking de peligro de incendios en directo para Australia: dónde las condiciones de incendio son más peligrosas ahora mismo, desde el interior hasta el sureste, actualizado cada hora.",
     "leadCity": "El mayor peligro de incendios de Australia en este momento está en {city}, con un índice de riesgo de incendios de {value}. A medida que el calor, el viento y la sequedad se combinan, este ranking en directo enumera los {count} lugares con las condiciones de incendio más peligrosas, actualizado cada hora.",
     "leadEmpty": "¿Dónde es mayor el peligro de incendios en Australia ahora mismo, en el sureste o en el interior? En cuanto lleguen las mediciones, este ranking en directo ordenará Sídney, Adelaida, Canberra, Perth y más por índice de riesgo de incendios."
+  },
+  "fire-weather-chile": {
+    "title": "Riesgo de incendio en Chile — clasificación en directo",
+    "label": "Chile",
+    "metaTitle": "Riesgo de incendio en Chile — dónde el peligro es mayor en directo",
+    "metaDesc": "Clasificación del riesgo de incendio en directo para Chile: dónde el tiempo favorece los incendios ahora, del valle central al sur forestal, actualizada cada hora.",
+    "leadCity": "El mayor riesgo de incendio de Chile está ahora mismo en {city}, con un índice de {value}. Cuando el puelche baja seco desde la cordillera al valle central y a las plantaciones de pino y eucalipto del Biobío y La Araucanía, esta clasificación en directo muestra los {count} lugares más peligrosos, actualizada cada hora.",
+    "leadEmpty": "¿Dónde es mayor el riesgo de incendio en Chile ahora — en el valle central o en el sur forestal? En cuanto llegan los datos, esta clasificación en directo ordena Santiago, Valparaíso, Concepción, Temuco y más por índice de riesgo de incendio."
   },
   "fire-weather-greece": {
     "title": "Riesgo de incendios en Grecia — Ranking en directo",

@@ -375,6 +375,14 @@
     "leadCity": "Najdulja suša u Pakistanu je u gradu {city} — {value} dana od posljednje prave kiše. Veći dio zemlje je sušan: sam Beludžistan zauzima gotovo polovicu površine Pakistana i u godinu dana dobije manje kiše nego što je jedno jedino monsunsko poslijepodne izlije na Lahore. {count} gradova poredanih po danima bez kiše.",
     "leadEmpty": "Pakistan gospodari otopljenom vodom, ne oborinom: Ind i njegove pritoke nose snježni pokrivač Karakoruma dolje na polja koja bi inače bila pustinja. Ova ljestvica broji dane od posljednjeg milimetra, grad po grad."
   },
+  "dry-spell-south-africa": {
+    "title": "Suša u Južnoj Africi — ljestvica uživo",
+    "label": "Južna Afrika",
+    "metaTitle": "Suša u Južnoj Africi — najduže razdoblje bez kiše",
+    "metaDesc": "Ljestvica suše uživo za Južnu Afriku: gdje najduže nije pala kiša, od Kapa sa zimskim kišama do Highvelda s ljetnima, osvježava se svaki sat.",
+    "leadCity": "Najduža suša u Južnoj Africi traje u gradu {city}: {value} dana od posljednje prave kiše. Zemlja istodobno vodi dva kišna kalendara — Zapadni Kap puni svoje akumulacije zimi s atlantskih fronta, dok Highveld i istok čekaju ljetne oluje — pa dva suha tjedna na dva kraja zemlje znače suprotno. {count} gradova po danima bez kiše.",
+    "leadEmpty": "Cape Town je cijelo ljeto 2018. odbrojavao do Dana nula, datuma kad su gradske slavine trebale biti zatvorene, a stanovnici upućeni na mjesta podjele vode; nedostajala su mu oko tri mjeseca. Čim stignu mjerenja, ljestvica prati trenutačno razdoblje grad po grad i broji dane od posljednjeg milimetra."
+  },
   "dry-spell-spain": {
     "title": "Sušno razdoblje u Španjolskoj — ljestvica uživo",
     "label": "Španjolska",
@@ -486,6 +494,14 @@
     "metaDesc": "Ljestvica opasnosti od požara uživo za Australiju: gdje je vrijeme za šumske požare trenutačno najopasnije, od unutrašnjosti do jugoistoka, osvježeno svakog sata.",
     "leadCity": "Najveća opasnost od požara u Australiji trenutačno je kod {city}, s indeksom opasnosti od požara {value}. Dok se vrućina, vjetar i suša udružuju, ova ljestvica uživo donosi {count} mjesta s najopasnijim vremenom za požare i osvježava se svakog sata.",
     "leadEmpty": "Gdje je opasnost od požara u Australiji trenutačno najveća — na jugoistoku ili u unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo poreda Sydney, Adelaide, Canberru, Perth i druge prema indeksu opasnosti od požara."
+  },
+  "fire-weather-chile": {
+    "title": "Opasnost od požara u Čileu — ljestvica uživo",
+    "label": "Čile",
+    "metaTitle": "Opasnost od požara u Čileu — najviša opasnost uživo",
+    "metaDesc": "Ljestvica opasnosti od požara u Čileu uživo: gdje vrijeme trenutačno najviše pogoduje požarima, od središnje doline do plantažnog juga, uz osvježavanje svakog sata.",
+    "leadCity": "Najveća opasnost od požara u Čileu trenutačno je kod {city}, s indeksom opasnosti od požara {value}. Kad suhi puelche siđe s Anda u središnju dolinu i dopre do plantaža bora i eukaliptusa u Biobíju i Araukaniji, ova ljestvica uživo donosi {count} mjesta s najopasnijim vremenom i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je opasnost od požara u Čileu sada najveća — u središnjoj dolini ili u plantažnom pojasu juga? Čim stignu očitanja, ova ljestvica slaže Santiago, Valparaíso, Concepción, Temuco i druge po indeksu opasnosti od požara."
   },
   "fire-weather-greece": {
     "title": "Opasnost od požara u Grčkoj — ljestvica uživo",

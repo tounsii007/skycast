@@ -375,6 +375,14 @@
     "leadCity": "Chuỗi khô dài nhất Pakistan đang ở {city}, {value} ngày kể từ trận mưa thực sự cuối cùng. Phần lớn đất nước là khô hạn: riêng Balochistan đã chiếm gần nửa diện tích Pakistan và cả năm nhận ít mưa hơn lượng một buổi chiều gió mùa trút xuống Lahore. {count} thành phố xếp theo số ngày không mưa.",
     "leadEmpty": "Pakistan canh tác bằng nước tan chảy, không phải bằng mưa: sông Ấn và các phụ lưu đưa lớp tuyết Karakoram xuống những cánh đồng lẽ ra đã là sa mạc. Bảng này đếm số ngày kể từ milimét cuối cùng, theo từng thành phố."
   },
+  "dry-spell-south-africa": {
+    "title": "Hạn hán ở Nam Phi — bảng xếp hạng trực tiếp",
+    "label": "Nam Phi",
+    "metaTitle": "Hạn hán ở Nam Phi — nơi lâu chưa mưa nhất",
+    "metaDesc": "Bảng xếp hạng hạn hán trực tiếp cho Nam Phi: nơi nào lâu chưa mưa nhất, từ vùng Cape mưa mùa đông đến cao nguyên Highveld mưa mùa hè, cập nhật hằng giờ.",
+    "leadCity": "Đợt khô hạn dài nhất Nam Phi đang diễn ra tại {city}, {value} ngày kể từ trận mưa ra trò gần nhất. Đất nước này chạy hai cuốn lịch mưa cùng lúc: Western Cape tích đầy hồ chứa vào mùa đông nhờ các front từ Đại Tây Dương, còn Highveld và miền đông thì chờ dông mùa hè, nên hai tuần không mưa mang ý nghĩa trái ngược ở hai đầu đất nước. {count} thành phố xếp theo số ngày không mưa.",
+    "leadEmpty": "Mùa hè năm 2018, Cape Town đếm ngược tới Ngày Không, ngày vòi nước thành phố sẽ bị khóa và người dân phải ra điểm cấp nước, và đã đến gần mốc đó chỉ còn khoảng ba tháng. Ngay khi có số liệu, bảng xếp hạng sẽ theo dõi đợt khô hiện tại theo từng thành phố, đếm số ngày kể từ milimét mưa cuối cùng."
+  },
   "dry-spell-spain": {
     "title": "Đợt khô hạn ở Tây Ban Nha — Bảng xếp hạng trực tiếp",
     "label": "Tây Ban Nha",
@@ -486,6 +494,14 @@
     "metaDesc": "Bảng xếp hạng nguy cơ cháy trực tiếp của Úc: nơi thời tiết cháy rừng nguy hiểm nhất ngay lúc này, từ vùng nội địa tới miền đông nam, cập nhật mỗi giờ.",
     "leadCity": "Nguy cơ cháy cao nhất nước Úc lúc này là ở {city}, với điểm nguy cơ cháy {value}. Khi nắng nóng, gió và khô hạn cộng hưởng, bảng xếp hạng trực tiếp này liệt kê {count} nơi có thời tiết cháy nguy hiểm nhất, cập nhật mỗi giờ.",
     "leadEmpty": "Nguy cơ cháy ở Úc đang cao nhất nơi đâu — miền đông nam hay vùng nội địa? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Sydney, Adelaide, Canberra, Perth và nhiều nơi khác theo điểm nguy cơ cháy."
+  },
+  "fire-weather-chile": {
+    "title": "Thời tiết cháy rừng ở Chile — Bảng xếp hạng trực tiếp",
+    "label": "Chile",
+    "metaTitle": "Thời tiết cháy rừng ở Chile — nguy cơ cháy cao nhất trực tiếp",
+    "metaDesc": "Bảng xếp hạng trực tiếp nguy cơ cháy ở Chile: nơi thời tiết đang tiếp sức cho lửa mạnh nhất, từ thung lũng trung tâm tới vùng rừng trồng phía nam, cập nhật mỗi giờ.",
+    "leadCity": "Nguy cơ cháy cao nhất Chile lúc này là ở {city}, với điểm nguy cơ cháy {value}. Khi gió puelche khô đổ từ dãy Andes xuống thung lũng trung tâm và tràn tới các rừng thông, bạch đàn ở Biobío và La Araucanía, bảng xếp hạng trực tiếp này liệt kê {count} nơi có thời tiết cháy nguy hiểm nhất, cập nhật mỗi giờ.",
+    "leadEmpty": "Nguy cơ cháy ở Chile lúc này cao nhất tại đâu — thung lũng trung tâm hay vành đai rừng trồng phía nam? Khi có số liệu, bảng xếp hạng sẽ sắp Santiago, Valparaíso, Concepción, Temuco và nhiều nơi khác theo điểm nguy cơ cháy."
   },
   "fire-weather-greece": {
     "title": "Thời tiết cháy rừng ở Hy Lạp — Bảng xếp hạng trực tiếp",

@@ -375,6 +375,14 @@
     "leadCity": "Ilgiausia sausros serija Pakistane tęsiasi mieste {city} — {value} dienų nuo paskutinio tikro lietaus. Didesnė šalies dalis yra sausa: vien Beludžistanas užima beveik pusę Pakistano ploto ir per metus gauna mažiau lietaus, nei vienas musono popietis išlieja ant Lahoro. {count} miestai pagal dienas be lietaus.",
     "leadEmpty": "Pakistanas ūkininkauja tirpsmo vandeniu, o ne krituliais: Indas ir jo intakai neša Karakorumo sniegą žemyn į laukus, kurie kitaip būtų dykuma. Ši lentelė skaičiuoja dienas nuo paskutinio milimetro, mieste po miesto."
   },
+  "dry-spell-south-africa": {
+    "title": "Sausra Pietų Afrikoje — tiesioginė rikiuotė",
+    "label": "Pietų Afrika",
+    "metaTitle": "Sausra Pietų Afrikoje — ilgiausias laikotarpis be lietaus",
+    "metaDesc": "Tiesioginė Pietų Afrikos sausros rikiuotė: kur ilgiausiai nelijo, nuo žiemos lietų Kapo iki vasaros lietų Haivelde, atnaujinama kas valandą.",
+    "leadCity": "Ilgiausia sausra Pietų Afrikoje tęsiasi mieste {city}: {value} dienos nuo paskutinio tikro lietaus. Šalyje vienu metu galioja du lietaus kalendoriai — Vakarų Kapas savo tvenkinius pripildo žiemą iš Atlanto frontų, o Haiveldas ir rytai laukia vasaros perkūnijų — todėl dvi sausos savaitės abiejuose kraštuose reiškia priešingus dalykus. {count} miestai pagal dienas be lietaus.",
+    "leadEmpty": "Keiptaunas visą 2018-ųjų vasarą skaičiavo dienas iki nulinės dienos — datos, kai turėjo būti užsukti miesto čiaupai, o gyventojai nusiųsti prie vandens dalijimo punktų; iki jos liko apie tris mėnesius. Vos gavusi matavimus, rikiuotė stebi vykstantį laikotarpį miestas po miesto ir skaičiuoja dienas nuo paskutinio milimetro."
+  },
   "dry-spell-spain": {
     "title": "Sausros ruožas Ispanijoje — tiesioginis reitingas",
     "label": "Ispanija",
@@ -486,6 +494,14 @@
     "metaDesc": "Tiesioginis gaisrų pavojaus reitingas Australijai: kur krūmynų gaisrų sąlygos šiuo metu pavojingiausios, nuo krašto vidaus iki pietryčių, atnaujinama kas valandą.",
     "leadCity": "Didžiausias gaisrų pavojus Australijoje dabar — {city}, kur gaisrų pavojaus balas siekia {value}. Karščiui, vėjui ir sausrai susidėjus, šis tiesioginis reitingas išvardija {count} vietas su pavojingiausiomis gaisrų sąlygomis ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur šiuo metu Australijoje gaisrų pavojus didžiausias — pietryčiuose ar krašto viduje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal gaisrų pavojaus balą surikiuos Sidnėjų, Adelaidę, Kanberą, Pertą ir kitus."
+  },
+  "fire-weather-chile": {
+    "title": "Gaisrų pavojus Čilėje — tiesioginis reitingas",
+    "label": "Čilė",
+    "metaTitle": "Gaisrų pavojus Čilėje — didžiausias gaisrų pavojus tiesiogiai",
+    "metaDesc": "Tiesioginis gaisrų pavojaus reitingas Čilėje: kur orai dabar labiausiai kursto gaisrus, nuo centrinio slėnio iki pietų plantacijų, atnaujinama kas valandą.",
+    "leadCity": "Didžiausias gaisrų pavojus Čilėje dabar — {city}, kur gaisrų pavojaus balas siekia {value}. Kai sausas pueličė nusileidžia iš Andų į centrinį slėnį ir pasiekia Biobío bei Araukanijos pušų ir eukaliptų plantacijas, šis tiesioginis reitingas išvardija {count} vietas, kuriose gaisrų orai pavojingiausi, ir atnaujinamas kas valandą.",
+    "leadEmpty": "Kur gaisrų pavojus Čilėje dabar didžiausias — centriniame slėnyje ar pietų plantacijų juostoje? Kai pasirodys matavimai, šis reitingas išrikiuos Santjagą, Valparaisą, Konsepsjoną, Temuko ir kitus pagal gaisrų pavojaus balą."
   },
   "fire-weather-greece": {
     "title": "Gaisrų pavojus Graikijoje — tiesioginis reitingas",

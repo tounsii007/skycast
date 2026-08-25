@@ -375,6 +375,14 @@
     "leadCity": "Cea mai lungă perioadă fără ploaie din Pakistan este la {city}, {value} zile de la ultima ploaie adevărată. Cea mai mare parte a țării e aridă: numai Baluchistanul acoperă aproape jumătate din suprafață și primește într-un an mai puțină ploaie decât descarcă peste Lahore o singură după-amiază de muson. {count} orașe ordonate după zilele fără ploaie.",
     "leadEmpty": "Pakistanul lucrează pământul cu apă de topire, nu cu ploaie: Indul și afluenții lui coboară zăpada Karakorumului spre câmpuri care altfel ar fi deșert. Acest clasament numără zilele de la ultimul milimetru, oraș cu oraș."
   },
+  "dry-spell-south-africa": {
+    "title": "Secetă în Africa de Sud — clasament live",
+    "label": "Africa de Sud",
+    "metaTitle": "Secetă în Africa de Sud — cea mai lungă perioadă fără ploaie",
+    "metaDesc": "Clasament live al secetei pentru Africa de Sud: unde nu a mai plouat de cel mai mult timp, de la Capul cu ploi de iarnă la Highveld cu ploi de vară, actualizat din oră în oră.",
+    "leadCity": "Cea mai lungă perioadă secetoasă din Africa de Sud se desfășoară la {city}: {value} zile de la ultima ploaie adevărată. Țara ține două calendare de ploi în același timp — Capul de Vest își umple barajele iarna, din fronturile atlantice, în timp ce Highveld și estul așteaptă furtunile de vară — așa că două săptămâni uscate înseamnă lucruri opuse la cele două capete. {count} orașe ordonate după zilele fără ploaie.",
+    "leadEmpty": "Cape Town a petrecut vara lui 2018 numărând zilele până la Ziua Zero, data la care robinetele orașului urmau să fie închise, iar locuitorii trimiși la punctele de distribuție; au mai rămas vreo trei luni până acolo. De îndată ce sosesc măsurătorile, clasamentul urmărește perioada în curs oraș cu oraș, numărând zilele de la ultimul milimetru."
+  },
   "dry-spell-spain": {
     "title": "Perioadă secetoasă în Spania — clasament în timp real",
     "label": "Spania",
@@ -486,6 +494,14 @@
     "metaDesc": "Clasament în timp real al pericolului de incendiu pentru Australia: unde condițiile de incendii de vegetație sunt cele mai periculoase chiar acum, din interior până în sud-est, actualizat din oră în oră.",
     "leadCity": "Cel mai mare pericol de incendiu din Australia chiar acum este la {city}, cu un scor de pericol de incendiu de {value}. Pe măsură ce căldura, vântul și uscăciunea se combină, acest clasament în timp real listează cele {count} locuri cu cele mai periculoase condiții de incendiu, actualizat din oră în oră.",
     "leadEmpty": "Unde este pericolul de incendiu cel mai mare în Australia acum — sud-estul sau interiorul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Sydney, Adelaide, Canberra, Perth și altele după scorul de pericol de incendiu."
+  },
+  "fire-weather-chile": {
+    "title": "Pericol de incendiu în Chile — clasament în timp real",
+    "label": "Chile",
+    "metaTitle": "Pericol de incendiu în Chile — cel mai mare risc de incendii acum",
+    "metaDesc": "Clasament în timp real al pericolului de incendiu în Chile: unde vremea favorizează cel mai mult focurile acum, din valea centrală până în sudul plantațiilor, orar.",
+    "leadCity": "Cel mai mare pericol de incendiu din Chile este chiar acum la {city}, cu un scor de pericol de incendiu de {value}. Când puelche, vântul uscat, coboară din Anzi în valea centrală și ajunge la plantațiile de pin și eucalipt din Biobío și La Araucanía, acest clasament în timp real listează cele {count} locuri cu vremea cea mai periculoasă, actualizat din oră în oră.",
+    "leadEmpty": "Unde este cel mai mare pericol de incendiu în Chile acum — în valea centrală sau în centura de plantații din sud? Odată sosite măsurătorile, acest clasament ordonează Santiago, Valparaíso, Concepción, Temuco și altele după scorul de pericol de incendiu."
   },
   "fire-weather-greece": {
     "title": "Pericol de incendiu în Grecia — clasament în timp real",

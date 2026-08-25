@@ -375,6 +375,14 @@
     "leadCity": "La serie più lunga senza pioggia del Pakistan è a {city}, {value} giorni dall'ultima pioggia vera. Gran parte del paese è arida: il solo Belucistan copre quasi metà della superficie pakistana e riceve in un anno meno pioggia di quanta ne scarichi su Lahore un singolo pomeriggio di monsone. {count} città ordinate per giorni senza pioggia.",
     "leadEmpty": "Il Pakistan coltiva con l'acqua di fusione, non con la pioggia: l'Indo e i suoi affluenti portano il manto nevoso del Karakorum giù verso campi che altrimenti sarebbero deserto. Questa classifica conta i giorni dall'ultimo millimetro, città per città."
   },
+  "dry-spell-south-africa": {
+    "title": "Siccità in Sudafrica — classifica in tempo reale",
+    "label": "Sudafrica",
+    "metaTitle": "Siccità in Sudafrica — il periodo più lungo senza pioggia",
+    "metaDesc": "Classifica della siccità in tempo reale per il Sudafrica: dove non piove da più tempo, dal Capo delle piogge invernali all'Highveld delle piogge estive, aggiornata ogni ora.",
+    "leadCity": "Il periodo secco più lungo del Sudafrica è in corso a {city}, con {value} giorni dall'ultima pioggia vera. Il paese segue due calendari delle piogge insieme: il Capo Occidentale riempie i suoi invasi d'inverno con i fronti atlantici, mentre l'Highveld e l'est aspettano i temporali estivi, così due settimane asciutte significano cose opposte alle due estremità. {count} città ordinate per giorni senza pioggia.",
+    "leadEmpty": "Città del Capo passò l'estate del 2018 a contare i giorni verso il Day Zero, la data in cui i rubinetti comunali sarebbero stati chiusi e la città mandata ai punti di raccolta: ci mancarono circa tre mesi. Appena arrivano i dati, questa classifica segue il periodo in corso città per città, contando i giorni dall'ultimo millimetro."
+  },
   "dry-spell-spain": {
     "title": "Siccità in Spagna — Classifica in diretta",
     "label": "Spagna",
@@ -486,6 +494,14 @@
     "metaDesc": "Classifica del rischio incendi in tempo reale per l'Australia: dove le condizioni per i bushfire sono più pericolose in questo momento, dall'entroterra al sud-est, aggiornata ogni ora.",
     "leadCity": "In questo momento il rischio incendi più alto in Australia è a {city}, con un indice di rischio incendi di {value}. Con il combinarsi di caldo, vento e siccità, questa classifica in diretta elenca le {count} località con le condizioni più pericolose per gli incendi, aggiornata ogni ora.",
     "leadEmpty": "Dove il rischio incendi è più alto in Australia in questo momento, nel sud-est o nell'entroterra? Appena arrivano i dati, questa classifica in diretta ordina Sydney, Adelaide, Canberra, Perth e altre località per indice di rischio incendi."
+  },
+  "fire-weather-chile": {
+    "title": "Rischio incendi in Cile — Classifica in diretta",
+    "label": "Cile",
+    "metaTitle": "Rischio incendi in Cile — il pericolo più alto in diretta",
+    "metaDesc": "Classifica in diretta del rischio incendi in Cile: dove il tempo favorisce di più i roghi in questo momento, dalla valle centrale al sud delle piantagioni, ogni ora.",
+    "leadCity": "In questo momento il rischio incendi più alto in Cile è a {city}, con un indice di rischio incendi di {value}. Quando il puelche secco scende dalle Ande nella valle centrale e raggiunge le piantagioni di pino ed eucalipto del Biobío e dell'Araucanía, questa classifica in diretta elenca le {count} località con il tempo più pericoloso, aggiornata ogni ora.",
+    "leadEmpty": "Dove è più alto il rischio incendi in Cile adesso — nella valle centrale o nella fascia delle piantagioni del Sud? Appena arrivano i dati, questa classifica in diretta ordina Santiago, Valparaíso, Concepción, Temuco e altre località per indice di rischio incendi."
   },
   "fire-weather-greece": {
     "title": "Rischio incendi in Grecia — Classifica in diretta",

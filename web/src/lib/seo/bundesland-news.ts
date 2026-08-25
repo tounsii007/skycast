@@ -4387,6 +4387,30 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Chile — whole-country FIRE-WEATHER ranking (country "CL", kind fire, en+es) ══
+  {
+    slug: "fire-weather-chile", kind: "fire", country: "CL", wholeCountry: true, regionSlug: "chile", regionEn: "Chile", inSitemap: true,
+    copy: {
+      en: {
+        title: "Fire Weather in Chile — Live Ranking",
+        label: "Chile",
+        metaTitle: "Fire weather in Chile — highest wildfire danger live",
+        metaDesc: "Live fire-danger ranking for Chile: where wildfire weather is most dangerous right now, from the central valley to the plantation south, updated hourly.",
+        lead: (d) => d.city
+          ? `The highest fire danger in Chile right now is at ${d.city}, with a fire-weather score of ${round(d.value!)}. When the dry puelche pours down off the Andes into the central valley and the pine and eucalyptus plantations of Biobío and La Araucanía, this live ranking lists the ${d.count} places with the most dangerous fire weather, updated hourly.`
+          : "Where is Chile's fire danger highest right now — the central valley or the plantation belt of the south? Once readings arrive, this live ranking sorts Santiago, Valparaíso, Concepción, Temuco and more by fire-weather score.",
+      },
+      es: {
+        title: "Riesgo de incendio en Chile — clasificación en directo",
+        label: "Chile",
+        metaTitle: "Riesgo de incendio en Chile — dónde el peligro es mayor en directo",
+        metaDesc: "Clasificación del riesgo de incendio en directo para Chile: dónde el tiempo favorece los incendios ahora, del valle central al sur forestal, actualizada cada hora.",
+        lead: (d) => d.city
+          ? `El mayor riesgo de incendio de Chile está ahora mismo en ${d.city}, con un índice de ${round(d.value!)}. Cuando el puelche baja seco desde la cordillera al valle central y a las plantaciones de pino y eucalipto del Biobío y La Araucanía, esta clasificación en directo muestra los ${d.count} lugares más peligrosos, actualizada cada hora.`
+          : "¿Dónde es mayor el riesgo de incendio en Chile ahora — en el valle central o en el sur forestal? En cuanto llegan los datos, esta clasificación en directo ordena Santiago, Valparaíso, Concepción, Temuco y más por índice de riesgo de incendio.",
+      },
+    },
+  },
   // ══ Chile — whole-country UV ranking (country "CL", kind uv, en+es) ══════════════
   {
     slug: "uv-index-chile", kind: "uv", country: "CL", wholeCountry: true, regionSlug: "chile", regionEn: "Chile", inSitemap: true,
@@ -8423,6 +8447,21 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         lead: (d) => d.city
           ? `Finland's heaviest pollen right now is over ${d.city}, at ${round(d.value!)} grains/m³. The northern season starts late and then compresses: once the thaw is through, alder and birch can go from nothing to a peak within days, with none of the long, gentle build-up that further south gives people time to prepare for. Long-range transport counts for more here than almost anywhere — a southerly airstream can carry birch pollen up from the Baltic states or from Russia days before Finnish trees open at all. The ${d.count} highest counts are refreshed every hour.`
           : "A short northern spring gives Finland a short, sharp pollen season — and some years it arrives on the wind before the local trees are ready. Once counts come in, Helsinki, Espoo, Tampere, Turku, Jyväskylä, Kuopio and Oulu are ranked here from the heaviest load down.",
+      },
+    },
+  },
+  // ══ South Africa — whole-country DROUGHT ranking (country "ZA") ═══════════════════════════════════════════════════════
+  {
+    slug: "dry-spell-south-africa", kind: "drought", country: "ZA", wholeCountry: true, regionSlug: "south-africa", regionEn: "South Africa", inSitemap: true,
+    copy: {
+      en: {
+        title: "Dry Spell in South Africa — Live Ranking",
+        label: "South Africa",
+        metaTitle: "Dry spell in South Africa — the longest run without rain",
+        metaDesc: "Live dry-spell ranking for South Africa: where it has gone longest without rain, from the winter-rainfall Cape to the summer-rainfall Highveld, updated hourly.",
+        lead: (d) => d.city
+          ? `South Africa's longest dry spell is running at ${d.city}, ${round(d.value!)} days since the last real rain. The country keeps two rainfall calendars at once: the Western Cape fills its dams in winter off Atlantic fronts, while the Highveld and the east wait for summer thunderstorms, so the same dry fortnight means opposite things at either end. ${d.count} cities ranked by days since rain.`
+          : "Cape Town spent the summer of 2018 counting down to Day Zero, the date the municipal taps were to be closed and the city sent to collection points; it came within about three months of it. This ranking follows the current run city by city, counting days since the last millimetre, as soon as readings land.",
       },
     },
   },

@@ -375,6 +375,14 @@
     "leadCity": "The longest dry spell in Pakistan is at {city}, {value} days since the last real rain. Most of the country is arid: Balochistan alone is nearly half of Pakistan's land and receives less rain in a year than a single monsoon afternoon drops on Lahore. {count} cities ranked by days since rain.",
     "leadEmpty": "Pakistan farms on meltwater, not rainfall — the Indus and its tributaries carry the Karakoram snowpack down to fields that would otherwise be desert. This ranks the current run city by city, counting days since the last millimetre."
   },
+  "dry-spell-south-africa": {
+    "title": "Dry Spell in South Africa — Live Ranking",
+    "label": "South Africa",
+    "metaTitle": "Dry spell in South Africa — the longest run without rain",
+    "metaDesc": "Live dry-spell ranking for South Africa: where it has gone longest without rain, from the winter-rainfall Cape to the summer-rainfall Highveld, updated hourly.",
+    "leadCity": "South Africa's longest dry spell is running at {city}, {value} days since the last real rain. The country keeps two rainfall calendars at once: the Western Cape fills its dams in winter off Atlantic fronts, while the Highveld and the east wait for summer thunderstorms, so the same dry fortnight means opposite things at either end. {count} cities ranked by days since rain.",
+    "leadEmpty": "Cape Town spent the summer of 2018 counting down to Day Zero, the date the municipal taps were to be closed and the city sent to collection points; it came within about three months of it. This ranking follows the current run city by city, counting days since the last millimetre, as soon as readings land."
+  },
   "dry-spell-spain": {
     "title": "Dry Spell in Spain — Live Ranking",
     "label": "Spain",
@@ -486,6 +494,14 @@
     "metaDesc": "Live fire-danger ranking for Australia: where bushfire weather is most dangerous right now, from the interior to the south-east, updated hourly.",
     "leadCity": "The highest fire danger in Australia right now is at {city}, with a fire-weather score of {value}. As heat, wind and dryness combine, this live ranking lists the {count} places with the most dangerous fire weather, updated hourly.",
     "leadEmpty": "Where is Australia's fire danger highest right now — the south-east or the interior? Once readings arrive, this live ranking sorts Sydney, Adelaide, Canberra, Perth and more by fire-weather score."
+  },
+  "fire-weather-chile": {
+    "title": "Fire Weather in Chile — Live Ranking",
+    "label": "Chile",
+    "metaTitle": "Fire weather in Chile — highest wildfire danger live",
+    "metaDesc": "Live fire-danger ranking for Chile: where wildfire weather is most dangerous right now, from the central valley to the plantation south, updated hourly.",
+    "leadCity": "The highest fire danger in Chile right now is at {city}, with a fire-weather score of {value}. When the dry puelche pours down off the Andes into the central valley and the pine and eucalyptus plantations of Biobío and La Araucanía, this live ranking lists the {count} places with the most dangerous fire weather, updated hourly.",
+    "leadEmpty": "Where is Chile's fire danger highest right now — the central valley or the plantation belt of the south? Once readings arrive, this live ranking sorts Santiago, Valparaíso, Concepción, Temuco and more by fire-weather score."
   },
   "fire-weather-greece": {
     "title": "Fire Weather in Greece — Live Ranking",

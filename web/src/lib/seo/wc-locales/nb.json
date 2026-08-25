@@ -375,6 +375,14 @@
     "leadCity": "Lengst uten regn i Pakistan er {city}, nå {value} døgn siden siste skikkelige regn. Mesteparten av landet er tørt: Baluchistan alene utgjør nesten halve Pakistans areal og får på et år mindre regn enn én eneste monsunettermiddag legger over Lahore. {count} byer etter døgn uten regn.",
     "leadEmpty": "Pakistan driver jordbruk på smeltevann, ikke nedbør — Indus og sidegreinene fører snødekket fra Karakoram ned til jorder som ellers ville vært ørken. Denne lista teller døgnene siden siste millimeter, by for by."
   },
+  "dry-spell-south-africa": {
+    "title": "Tørke i Sør-Afrika — direkte rangering",
+    "label": "Sør-Afrika",
+    "metaTitle": "Tørke i Sør-Afrika — den lengste perioden uten regn",
+    "metaDesc": "Direkte tørkerangering for Sør-Afrika: hvor det har gått lengst uten regn, fra Kapp med vinterregn til Highveld med sommerregn, oppdatert hver time.",
+    "leadCity": "Sør-Afrikas lengste tørkeperiode pågår i {city}: {value} døgn siden siste skikkelige regn. Landet har to regnkalendere samtidig — Vest-Kapp fyller magasinene sine om vinteren med atlantiske fronter, mens Highveld og øst venter på sommertordenværet — så to tørre uker betyr det motsatte i hver ende. {count} byer sortert etter døgn uten regn.",
+    "leadEmpty": "Cape Town brukte hele sommeren 2018 på å telle ned til Day Zero, datoen da de kommunale kranene skulle stenges og byen henvises til utleveringspunkter; det manglet omtrent tre måneder. Så snart målingene kommer inn, følger rangeringen den pågående perioden by for by og teller døgnene siden siste millimeter."
+  },
   "dry-spell-spain": {
     "title": "Tørkeperiode i Spania — sanntidsrangering",
     "label": "Spania",
@@ -486,6 +494,14 @@
     "metaDesc": "Sanntids rangering av brannfare i Australia: hvor brannværet er farligst akkurat nå, fra innlandet til sørøst, oppdatert hver time.",
     "leadCity": "Den høyeste brannfaren i Australia akkurat nå er ved {city}, med en brannværscore på {value}. Når hete, vind og tørke virker sammen, lister denne sanntidsrangeringen de {count} stedene med farligst brannvær, oppdatert hver time.",
     "leadEmpty": "Hvor er brannfaren størst i Australia nå — sørøst eller innlandet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Sydney, Adelaide, Canberra, Perth og flere etter brannværscore."
+  },
+  "fire-weather-chile": {
+    "title": "Brannfare i Chile — sanntidsrangering",
+    "label": "Chile",
+    "metaTitle": "Brannfare i Chile — høyest fare for skogbrann i sanntid",
+    "metaDesc": "Sanntidsrangering av brannfaren i Chile: hvor været akkurat nå gir størst fare for brann, fra sentraldalen til plantasjene i sør, oppdatert hver time.",
+    "leadCity": "Den høyeste brannfaren i Chile akkurat nå er ved {city}, med en brannværscore på {value}. Når den tørre puelchen faller ned fra Andesfjellene inn i sentraldalen og videre til furu- og eukalyptusplantasjene i Biobío og La Araucanía, lister denne sanntidsrangeringen de {count} stedene med farligst brannvær, oppdatert hver time.",
+    "leadEmpty": "Hvor er brannfaren størst i Chile akkurat nå — i sentraldalen eller i plantasjebeltet i sør? Når målingene foreligger, sorterer denne rangeringen Santiago, Valparaíso, Concepción, Temuco og flere etter brannværscore."
   },
   "fire-weather-greece": {
     "title": "Brannfare i Hellas — sanntidsrangering",

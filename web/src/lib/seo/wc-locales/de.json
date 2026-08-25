@@ -375,6 +375,14 @@
     "leadCity": "Am längsten ohne Regen ist in Pakistan {city}, seit {value} Tagen. Der größte Teil des Landes ist arid: Belutschistan allein macht fast die Hälfte der Landesfläche aus und bekommt in einem Jahr weniger Regen ab, als ein einziger Monsunnachmittag über Lahore ablädt. {count} Städte nach Tagen ohne Regen.",
     "leadEmpty": "Pakistan bewirtschaftet Schmelzwasser, nicht Niederschlag — der Indus und seine Zuflüsse tragen die Schneedecke des Karakorum hinunter auf Felder, die sonst Wüste wären. Diese Rangliste zählt die Tage seit dem letzten Millimeter, Stadt für Stadt."
   },
+  "dry-spell-south-africa": {
+    "title": "Trockenheit in Südafrika — Live-Ranking",
+    "label": "Südafrika",
+    "metaTitle": "Trockenheit in Südafrika — die längste Zeit ohne Regen",
+    "metaDesc": "Live-Ranking der Trockenheit in Südafrika: Wo es am längsten nicht geregnet hat, vom Winterregengebiet am Kap bis zum Sommerregen des Highveld, stündlich aktualisiert.",
+    "leadCity": "Südafrikas längste Trockenphase läuft derzeit in {city}: {value} Tage seit dem letzten nennenswerten Regen. Das Land führt zwei Regenkalender gleichzeitig — das Westkap füllt seine Talsperren im Winter aus atlantischen Fronten, das Highveld und der Osten warten auf die Sommergewitter —, dieselben zwei trockenen Wochen bedeuten an beiden Enden also Gegensätzliches. {count} Städte nach Tagen ohne Regen.",
+    "leadEmpty": "Kapstadt zählte im Sommer 2018 auf den Day Zero zu, den Tag, an dem die Wasserhähne abgedreht und die Stadt an Zapfstellen geschickt werden sollte; rund drei Monate fehlten noch. Sobald Messwerte vorliegen, verfolgt dieses Ranking die laufende Trockenphase Stadt für Stadt und zählt die Tage seit dem letzten Millimeter."
+  },
   "dry-spell-spain": {
     "title": "Trockenperiode in Spanien — Live-Ranking",
     "label": "Spanien",
@@ -486,6 +494,14 @@
     "metaDesc": "Live-Waldbrandgefahr-Ranking für Australien: wo das Buschbrandwetter gerade am gefährlichsten ist, vom Landesinneren bis in den Südosten, stündlich aktualisiert.",
     "leadCity": "Die höchste Waldbrandgefahr in Australien herrscht derzeit in {city}, mit einem Waldbrandwetter-Wert von {value}. Wenn Hitze, Wind und Trockenheit zusammenkommen, führt dieses Live-Ranking die {count} Orte mit dem gefährlichsten Waldbrandwetter auf, stündlich aktualisiert.",
     "leadEmpty": "Wo ist die Waldbrandgefahr in Australien gerade am höchsten — im Südosten oder im Landesinneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Sydney, Adelaide, Canberra, Perth und weitere nach Waldbrandwetter-Wert."
+  },
+  "fire-weather-chile": {
+    "title": "Waldbrandwetter in Chile — Live-Ranking",
+    "label": "Chile",
+    "metaTitle": "Waldbrandwetter in Chile — höchste Waldbrandgefahr live",
+    "metaDesc": "Live-Ranking der Waldbrandgefahr in Chile: wo das Wetter Brände gerade am stärksten begünstigt, vom Zentraltal bis in den Plantagensüden, stündlich aktualisiert.",
+    "leadCity": "Die höchste Waldbrandgefahr in Chile herrscht derzeit in {city}, mit einem Waldbrandwetter-Wert von {value}. Wenn der trockene Puelche von den Anden ins Zentraltal fällt und die Kiefern- und Eukalyptusplantagen von Biobío und La Araucanía erreicht, führt dieses Live-Ranking die {count} Orte mit dem gefährlichsten Brandwetter auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist die Waldbrandgefahr in Chile gerade am größten — im Zentraltal oder im Plantagengürtel des Südens? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Santiago, Valparaíso, Concepción, Temuco und mehr nach dem Waldbrandwetter-Wert."
   },
   "fire-weather-greece": {
     "title": "Waldbrandwetter in Griechenland — Live-Ranking",

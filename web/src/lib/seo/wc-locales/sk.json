@@ -375,6 +375,14 @@
     "leadCity": "Najdlhšie sucho v Pakistane je v {city} — {value} dní od posledného poriadneho dažďa. Väčšina krajiny je vyprahnutá: samotný Balúčistan zaberá takmer polovicu rozlohy Pakistanu a za rok dostane menej dažďa, než jediné monzúnové popoludnie vyleje na Láhaur. {count} miest podľa dní bez dažďa.",
     "leadEmpty": "Pakistan hospodári s vodou z topenia, nie so zrážkami: Indus a jeho prítoky znášajú snehovú pokrývku Karakoramu dole na polia, ktoré by inak boli púšť. Tento rebríček počíta dni od posledného milimetra, mesto po meste."
   },
+  "dry-spell-south-africa": {
+    "title": "Sucho v Juhoafrickej republike — živý rebríček",
+    "label": "Juhoafrická republika",
+    "metaTitle": "Sucho v Juhoafrickej republike — najdlhšie obdobie bez dažďa",
+    "metaDesc": "Živý rebríček sucha pre Juhoafrickú republiku: kde najdlhšie nepršalo, od Kapska so zimnými zrážkami po letný Highveld, aktualizované každú hodinu.",
+    "leadCity": "Najdlhšie sucho v Juhoafrickej republike trvá v meste {city}: {value} dní od posledného poriadneho dažďa. Krajina má dva dažďové kalendáre naraz — Západné Kapsko plní nádrže v zime z atlantických frontov, kým Highveld a východ čakajú na letné búrky — takže dva suché týždne znamenajú na oboch koncoch niečo opačné. {count} miest podľa dní bez dažďa.",
+    "leadEmpty": "Kapské Mesto celé leto 2018 odpočítavalo k Dňu nula, dátumu, keď mali zavrieť mestské kohútiky a obyvateľov poslať k odberným miestam; chýbali k nemu asi tri mesiace. Len čo prídu merania, rebríček sleduje prebiehajúce sucho mesto po meste a počíta dni od posledného milimetra."
+  },
   "dry-spell-spain": {
     "title": "Obdobie sucha v Španielsku — živý rebríček",
     "label": "Španielsko",
@@ -486,6 +494,14 @@
     "metaDesc": "Živý rebríček požiarneho rizika pre Austráliu: kde je počasie pre buš práve najnebezpečnejšie, od vnútrozemia po juhovýchod, aktualizované každú hodinu.",
     "leadCity": "Najvyššie riziko požiaru je v Austrálii práve teraz v meste {city} so skóre požiarneho počasia {value}. Keď sa spájajú horúčava, vietor a sucho, uvádza tento živý rebríček {count} miest s najnebezpečnejším požiarnym počasím, s hodinovou aktualizáciou.",
     "leadEmpty": "Kde je v Austrálii riziko požiaru práve najvyššie — na juhovýchode, alebo vo vnútrozemí? Len čo pribudnú merania, tento živý rebríček zoradí Sydney, Adelaide, Canberru, Perth a ďalšie podľa skóre požiarneho počasia."
+  },
+  "fire-weather-chile": {
+    "title": "Požiarne počasie v Čile — živý rebríček",
+    "label": "Čile",
+    "metaTitle": "Požiarne počasie v Čile — najvyššie riziko požiarov naživo",
+    "metaDesc": "Živý rebríček požiarneho rizika v Čile: kde počasie práve teraz najviac praje požiarom, od stredného údolia až po plantážový juh, s hodinovou aktualizáciou.",
+    "leadCity": "Najvyššie riziko požiaru je v Čile práve teraz v meste {city} so skóre požiarneho počasia {value}. Keď suchý puelche zostupuje z Ánd do stredného údolia a dostane sa k borovicovým a eukalyptovým plantážam Biobía a Araukánie, tento živý rebríček uvádza {count} miest s najnebezpečnejším počasím, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Čile riziko požiaru práve teraz najvyššie — v strednom údolí, alebo v plantážovom páse na juhu? Len čo prídu merania, tento rebríček zoradí Santiago, Valparaíso, Concepción, Temuco a ďalšie podľa skóre požiarneho počasia."
   },
   "fire-weather-greece": {
     "title": "Požiarne počasie v Grécku — živý rebríček",
