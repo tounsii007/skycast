@@ -4662,13 +4662,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     slug: "mugginess-thailand", kind: "mugginess", country: "TH", wholeCountry: true, regionSlug: "thailand", regionEn: "Thailand", inSitemap: true,
     copy: {
       en: {
-        title: "Mugginess in Thailand — Live Humidity Ranking",
+        title: "Mugginess in Thailand — Live Dew Point Ranking",
         label: "Thailand",
-        metaTitle: "Mugginess in Thailand — where the air is most oppressive live",
-        metaDesc: "Live mugginess ranking for Thailand: where the air feels most oppressive right now, by dew point, from Bangkok to the south, updated hourly.",
+        metaTitle: "Mugginess in Thailand — where the air feels heaviest",
+        metaDesc: "Live dew point ranking for Thailand: where the air is most oppressive right now, from the peninsula that never dries out to the northern cool season, updated hourly.",
         lead: (d) => d.city
-          ? `The muggiest place in Thailand right now is ${d.city}, with a dew point of ${round(d.value!)} °C. In the sticky tropical air from Bangkok to the south, this live ranking lists the ${d.count} cities where the air is most oppressive, updated hourly.`
-          : "Where is Thailand muggiest right now — Bangkok or the south? Once readings arrive, this live ranking sorts Bangkok, Nonthaburi, Hat Yai, Pattaya and more by dew point.",
+          ? `Nowhere in Thailand feels heavier than ${d.city} right now, with a dew point of ${round(d.value!)} °C. The country stacks two humidity climates on one map: from November the northeast monsoon draws dry continental air over the north, and Chiang Mai and Udon Thani cool off properly after dark, while the peninsula sits between two warm seas and never gets that break. ${d.count} cities, re-sorted every hour.`
+          : "Bangkok's hardest hours are not its hottest ones. The heat peaks in the early afternoon, but the dew point holds through the evening, and the inner districts give back after dark what their concrete took in all day. Once readings come in, this live ranking places Bangkok, Nonthaburi, Hat Yai, Pattaya and more in order of how oppressive the air feels.",
       },
     },
   },

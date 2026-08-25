@@ -1784,12 +1784,12 @@
     "leadEmpty": "Milline Taiwani nurk tundub täna öösel kõige rõhuvam — Chianani tasandik või Taichungi nõgu? Kui kastepunkti näidud saabuvad, järjestab see reaalajas edetabel Kaohsiungi, Tainani, Chiayi, Taichungi ja teised linnad õhu raskuse järgi."
   },
   "mugginess-thailand": {
-    "title": "Lämbus Tais — niiskuse edetabel otse",
+    "title": "Lämbus Taimaal — kastepunkti otseedetabel",
     "label": "Tai",
-    "metaTitle": "Lämbus Tais — kus on õhk kõige rõhuvam",
-    "metaDesc": "Tai reaalajas lämbuse edetabel: kus tundub õhk praegu kõige rõhuvam, kastepunkti järgi, Bangkokist lõunasse, uuendatud iga tund.",
-    "leadCity": "Praegu on Tai lämbeim paik {city}, kus kastepunkt on {value} °C. Kleepuvas troopilises õhus Bangkokist lõunasse loetleb see reaalajas edetabel {count} linna, kus õhk on kõige rõhuvam, uuendatuna iga tunni tagant.",
-    "leadEmpty": "Kus on Tais praegu kõige lämbem — Bangkokis või lõunas? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Bangkoki, Nonthaburi, Hat Yai, Pattaya ja teised kastepunkti järgi."
+    "metaTitle": "Lämbus Taimaal — kus õhk on kõige raskem",
+    "metaDesc": "Tai kastepunkti edetabel otse: kus õhk on praegu kõige rõhuvam, poolsaarelt, mis kunagi ei kuiva, põhja jaheda aastaajani, uueneb iga tund.",
+    "leadCity": "Kusagil Tais pole õhk praegu nii raske kui linnas {city}: kastepunkt {value} °C. Riik laob ühele kaardile kaks niiskuskliimat: novembrist veab kirdemusson põhja kohale kuiva mandriõhku ning Chiang Mai ja Udon Thani jahtuvad pimeda saabudes tõesti maha, poolsaar aga lebab kahe sooja mere vahel ega saa seda hingetõmbeaega kunagi. {count} linna, järjestus uueneb iga tund.",
+    "leadEmpty": "Bangkoki rängemad tunnid ei ole ta kõige kuumemad. Kuumus tipneb varasel pärastlõunal, kuid kastepunkt peab vastu terve õhtu ja kesklinna kvartalid annavad pärast pimedat tagasi selle, mida nende betoon päeva jooksul sisse võttis. Niipea kui mõõtmised saabuvad, seab see edetabel Bangkoki, Nonthaburi, Hat Yai, Pattaya ja teised ritta selle järgi, kui rõhuv õhk tundub."
   },
   "mugginess-usa": {
     "title": "Lämbus USA-s — niiskuse edetabel otse",

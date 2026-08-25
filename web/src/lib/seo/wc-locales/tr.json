@@ -1784,12 +1784,12 @@
     "leadEmpty": "Bu gece Tayvan'ın hangi köşesi en boğucu — Chianan Ovası mı, Taichung havzası mı? Çiy noktası değerleri geldiğinde bu canlı sıralama Kaohsiung, Tainan, Chiayi, Taichung ve daha fazlasını havanın ağırlığına göre dizer."
   },
   "mugginess-thailand": {
-    "title": "Tayland'da Bunaltıcı Nem — Canlı Nem Sıralaması",
+    "title": "Tayland'da bunaltıcı nem — canlı çiy noktası sıralaması",
     "label": "Tayland",
-    "metaTitle": "Tayland'da bunaltıcı nem — havanın en boğucu olduğu yer canlı",
-    "metaDesc": "Tayland için canlı bunaltıcı nem sıralaması: havanın çiy noktasına göre şu an en boğucu hissedildiği yerler, Bangkok'tan güneye, saat başı güncellenir.",
-    "leadCity": "Tayland'da şu an en bunaltıcı yer {city}, çiy noktası {value} °C. Bangkok'tan güneye yapışkan tropik havada bu canlı sıralama, havanın en boğucu olduğu {count} şehri saat başı güncelleyerek listeler.",
-    "leadEmpty": "Tayland şu an en çok nerede bunaltıyor — Bangkok'ta mı, güneyde mi? Ölçümler geldiğinde bu canlı sıralama Bangkok, Nonthaburi, Hat Yai, Pattaya ve daha fazlasını çiy noktasına göre dizer."
+    "metaTitle": "Tayland'da bunaltıcı nem — havanın en ağır olduğu yer",
+    "metaDesc": "Tayland için canlı çiy noktası sıralaması: hava şu anda nerede en bunaltıcı, hiç kurumayan yarımadadan kuzeyin serin mevsimine, saatlik güncellenir.",
+    "leadCity": "Tayland'da hava şu anda hiçbir yerde {city} kentindeki kadar ağır değil: çiy noktası {value} °C. Ülke aynı haritaya iki nem iklimi yerleştirir: kasımdan itibaren kuzeydoğu musonu kuzeyin üzerine kuru kara havası çeker, Chiang Mai ve Udon Thani karanlık bastıktan sonra gerçekten serinler; yarımada ise iki ılık denizin arasında sıkışmıştır ve o molayı hiç alamaz. {count} kent, her saat yeniden sıralanır.",
+    "leadEmpty": "Bangkok'un en zorlu saatleri en sıcak olanları değildir. Sıcak öğleden sonranın başında doruğa çıkar, ama çiy noktası akşam boyunca yerinde kalır ve merkez semtler karanlıkta, betonlarının gün boyu içine çektiğini geri verir. Ölçümler gelir gelmez bu canlı sıralama Bangkok, Nonthaburi, Hat Yai, Pattaya ve diğerlerini havanın ne kadar bunaltıcı olduğuna göre dizer."
   },
   "mugginess-usa": {
     "title": "ABD'de Bunaltıcı Nem — Canlı Nem Sıralaması",

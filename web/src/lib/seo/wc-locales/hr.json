@@ -1784,12 +1784,12 @@
     "leadEmpty": "Koji je kut Tajvana večeras najzagušljiviji — nizina Chianan ili kotlina Taichunga? Čim stignu očitanja rosišta, ova ljestvica uživo slaže Kaohsiung, Tainan, Chiayi, Taichung i druge prema tome koliko je zrak težak."
   },
   "mugginess-thailand": {
-    "title": "Sparina u Tajlandu — ljestvica vlažnosti uživo",
+    "title": "Sparina na Tajlandu — ljestvica rosišta uživo",
     "label": "Tajland",
-    "metaTitle": "Sparina u Tajlandu — gdje je zrak najzagušljiviji uživo",
-    "metaDesc": "Ljestvica sparine uživo za Tajland: gdje se zrak trenutačno čini najzagušljivijim, prema rosištu, od Bangkoka prema jugu, osvježeno svakog sata.",
-    "leadCity": "Najsparnije mjesto u Tajlandu trenutačno je {city}, s rosištem od {value} °C. U ljepljivom tropskom zraku od Bangkoka prema jugu, ova ljestvica uživo donosi {count} gradova u kojima je zrak najzagušljiviji i osvježava se svakog sata.",
-    "leadEmpty": "Gdje je u Tajlandu najsparnije — u Bangkoku ili na jugu? Čim stignu očitanja, ova ljestvica uživo poreda Bangkok, Nonthaburi, Hat Yai, Pattayu i druge gradove prema rosištu."
+    "metaTitle": "Sparina na Tajlandu — gdje je zrak najteži",
+    "metaDesc": "Ljestvica rosišta uživo za Tajland: gdje je zrak upravo sada najzagušljiviji, od poluotoka koji nikad ne presuši do hladnijeg razdoblja na sjeveru, osvježava se svaki sat.",
+    "leadCity": "Nigdje na Tajlandu zrak nije tako težak kao u gradu {city} upravo sada: rosište {value} °C. Zemlja na istu kartu slaže dvije klime vlage: od studenoga sjeveroistočni monsun navlači nad sjever suh kopneni zrak, pa se Chiang Mai i Udon Thani noću doista ohlade, dok poluotok leži između dvaju toplih mora i takav predah ne dobiva nikada. {count} gradova, presloženih svaki sat.",
+    "leadEmpty": "Najteži sati Bangkoka nisu i najvrući. Vrhunac vrućine dolazi rano poslijepodne, ali rosište se drži cijelu večer, a središnje četvrti nakon mraka vraćaju ono što je njihov beton upijao cijeli dan. Čim stignu mjerenja, ova ljestvica slaže Bangkok, Nonthaburi, Hat Yai, Pattayu i druge prema tome koliko je zrak zagušljiv."
   },
   "mugginess-usa": {
     "title": "Sparina u SAD-u — ljestvica vlažnosti uživo",

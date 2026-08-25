@@ -1784,12 +1784,12 @@
     "leadEmpty": "Kurš Taivānas stūris šovakar šķiet vissmacīgākais — Dzjanaņas līdzenums vai Taidžunas ieplaka? Kad rasas punkta mērījumi pienāks, šis tiešraides reitings sakārtos Gaosjunu, Tainanu, Dzjai, Taidžunu un citas pilsētas pēc gaisa smaguma."
   },
   "mugginess-thailand": {
-    "title": "Sutīgums Taizemē — mitruma reitings tiešraidē",
+    "title": "Smacīgums Taizemē — rasas punkta rangs tiešraidē",
     "label": "Taizeme",
-    "metaTitle": "Sutīgums Taizemē — kur gaiss ir vissmacīgākais tiešraidē",
-    "metaDesc": "Sutīguma reitings Taizemei tiešraidē: kur gaiss pēc rasas punkta šobrīd šķiet vissmacīgākais, no Bangkokas līdz dienvidiem, atjaunots ik stundu.",
-    "leadCity": "Vissutīgākā vieta Taizemē pašlaik ir {city} ar rasas punktu {value} °C. Lipīgajā tropu gaisā no Bangkokas līdz dienvidiem šis tiešraides reitings uzskaita {count} pilsētas, kur gaiss ir vissmacīgākais, atjaunots ik stundu.",
-    "leadEmpty": "Kur Taizemē pašlaik sutīgāks — Bangkokā vai dienvidos? Kad dati pienāks, šis tiešraides reitings sakārtos Bangkoku, Nontaburi, Hatjaju, Pataju un citas pilsētas pēc rasas punkta."
+    "metaTitle": "Smacīgums Taizemē — kur gaiss ir vissmagākais",
+    "metaDesc": "Taizemes rasas punkta rangs tiešraidē: kur gaiss šobrīd ir vissmacīgākais, no pussalas, kas nekad neizžūst, līdz vēsajai sezonai ziemeļos, atjaunots ik stundu.",
+    "leadCity": "Nekur Taizemē gaiss šobrīd nav tik smags kā pilsētā {city}: rasas punkts {value} °C. Valsts uz vienas kartes saliek divus mitruma klimatus: no novembra ziemeļaustrumu musons pār ziemeļiem uzvirza sausu kontinentālo gaisu, un Čiangmaja un Udontani naktī tiešām atdziest, kamēr pussala guļ starp divām siltām jūrām un tādu atelpu nesaņem nekad. {count} pilsētas, pārkārtotas ik stundu.",
+    "leadEmpty": "Bangkokas smagākās stundas nav tās karstākās. Karstums kāpj agrā pēcpusdienā, bet rasas punkts noturas visu vakaru, un centra kvartāli pēc tumsas iestāšanās atdod to, ko to betons dienas laikā uzņēmis. Tiklīdz pienāk mērījumi, šis rangs sakārto Bangkoku, Nontaburi, Hatjaju, Patajju un citas pēc tā, cik smacīgs jūtas gaiss."
   },
   "mugginess-usa": {
     "title": "Sutīgums ASV — mitruma reitings tiešraidē",

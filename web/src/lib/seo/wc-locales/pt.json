@@ -1784,12 +1784,12 @@
     "leadEmpty": "Que canto de Taiwan está mais opressivo esta noite — a planície de Chianan ou a bacia de Taichung? Quando chegarem os pontos de orvalho, este ranking em direto ordena Kaohsiung, Tainan, Chiayi, Taichung e outras pelo peso do ar."
   },
   "mugginess-thailand": {
-    "title": "Ar abafado na Tailândia — Ranking de humidade em direto",
+    "title": "Ar abafado na Tailândia — ranking do ponto de orvalho ao vivo",
     "label": "Tailândia",
-    "metaTitle": "Ar abafado na Tailândia — onde o ar é mais opressivo em direto",
-    "metaDesc": "Ranking do ar abafado em direto na Tailândia: onde o ar se sente mais opressivo neste momento, pelo ponto de orvalho, de Banguecoque ao sul, atualizado de hora a hora.",
-    "leadCity": "O lugar mais abafado da Tailândia neste momento é {city}, com um ponto de orvalho de {value} °C. No ar tropical pegajoso, de Banguecoque ao sul, este ranking em direto reúne as {count} cidades onde o ar é mais opressivo, atualizado de hora a hora.",
-    "leadEmpty": "Onde está a Tailândia mais abafada agora — em Banguecoque ou no sul? Assim que chegarem os dados, este ranking em direto ordena Banguecoque, Nonthaburi, Hat Yai, Pattaya e outras por ponto de orvalho."
+    "metaTitle": "Ar abafado na Tailândia — onde o ar pesa mais",
+    "metaDesc": "Ranking do ponto de orvalho ao vivo para a Tailândia: onde o ar está mais opressivo agora, da península que nunca seca à estação fresca do norte, atualizado a cada hora.",
+    "leadCity": "Em nenhum sítio da Tailândia o ar pesa tanto como em {city} neste momento, com um ponto de orvalho de {value} °C. O país sobrepõe dois climas de humidade no mesmo mapa: a partir de novembro a monção de nordeste puxa ar continental seco sobre o norte, e Chiang Mai e Udon Thani arrefecem mesmo depois de escurecer, enquanto a península, entalada entre dois mares quentes, nunca tem essa folga. {count} cidades, reordenadas a cada hora.",
+    "leadEmpty": "As horas mais duras de Banguecoque não são as mais quentes. O calor culmina no início da tarde, mas o ponto de orvalho aguenta pela noite dentro, e os bairros centrais devolvem à noite o que o betão absorveu durante o dia. Assim que chegarem as leituras, este ranking ao vivo coloca Banguecoque, Nonthaburi, Hat Yai, Pattaya e outras por ordem de quão opressivo está o ar."
   },
   "mugginess-usa": {
     "title": "Ar abafado nos EUA — Ranking de humidade em direto",

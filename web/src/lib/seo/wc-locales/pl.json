@@ -1784,12 +1784,12 @@
     "leadEmpty": "Który zakątek Tajwanu jest dziś w nocy najbardziej duszny — równina Chianan czy kotlina Taichung? Gdy napłyną odczyty punktu rosy, ten ranking na żywo uszereguje Kaohsiung, Tainan, Chiayi, Taichung i inne miasta według ciężkości powietrza."
   },
   "mugginess-thailand": {
-    "title": "Parność w Tajlandii — ranking wilgotności na żywo",
+    "title": "Parno w Tajlandii — ranking punktu rosy na żywo",
     "label": "Tajlandia",
-    "metaTitle": "Parność w Tajlandii — gdzie powietrze jest teraz najbardziej duszne",
-    "metaDesc": "Ranking parności dla Tajlandii na żywo: gdzie powietrze jest teraz najbardziej duszne według punktu rosy, od Bangkoku po południe, aktualizacja co godzinę.",
-    "leadCity": "Najbardziej parno w Tajlandii jest teraz w miejscowości {city}, gdzie punkt rosy wynosi {value} °C. W lepkim tropikalnym powietrzu od Bangkoku po południe ten ranking na żywo wymienia {count} miast, w których powietrze jest najbardziej duszne, aktualizowany co godzinę.",
-    "leadEmpty": "Gdzie w Tajlandii jest teraz najbardziej parno — w Bangkoku czy na południu? Gdy napłyną odczyty, ten ranking na żywo uszereguje Bangkok, Nonthaburi, Hat Yai, Pattayę i inne według punktu rosy."
+    "metaTitle": "Parno w Tajlandii — gdzie powietrze jest najcięższe",
+    "metaDesc": "Ranking punktu rosy na żywo dla Tajlandii: gdzie powietrze jest teraz najbardziej duszne, od półwyspu, który nigdy nie wysycha, po chłodną porę roku na północy, aktualizowany co godzinę.",
+    "leadCity": "Nigdzie w Tajlandii powietrze nie jest teraz tak ciężkie jak w mieście {city}: punkt rosy {value} °C. Kraj nakłada na jedną mapę dwa klimaty wilgotności — od listopada monsun północno-wschodni nasuwa nad północ suche powietrze kontynentalne i Chiang Mai oraz Udon Thani nocą naprawdę stygną, podczas gdy półwysep leży między dwoma ciepłymi morzami i takiej przerwy nie dostaje nigdy. {count} miast, przestawianych co godzinę.",
+    "leadEmpty": "Najcięższe godziny Bangkoku nie są tymi najgorętszymi. Upał kulminuje wczesnym popołudniem, ale punkt rosy trzyma przez cały wieczór, a śródmiejskie dzielnice po zmroku oddają to, co ich beton chłonął przez dzień. Gdy tylko napłyną pomiary, ten ranking ustawi Bangkok, Nonthaburi, Hat Yai, Pattayę i inne według tego, jak duszne jest powietrze."
   },
   "mugginess-usa": {
     "title": "Parność w Stanach Zjednoczonych — ranking wilgotności na żywo",

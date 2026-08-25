@@ -1784,12 +1784,12 @@
     "leadEmpty": "Ce colț al Taiwanului se simte cel mai înăbușitor în această seară — câmpia Chianan sau bazinul Taichung? Odată ce sosesc valorile punctului de rouă, acest clasament live ordonează Kaohsiung, Tainan, Chiayi, Taichung și altele după cât de greu este aerul."
   },
   "mugginess-thailand": {
-    "title": "Zăpușeală în Thailanda — clasament umiditate în timp real",
+    "title": "Zăpușeală în Thailanda — clasament live al punctului de rouă",
     "label": "Thailanda",
-    "metaTitle": "Zăpușeală în Thailanda — unde aerul este cel mai apăsător acum",
-    "metaDesc": "Clasament în timp real al zăpușelii pentru Thailanda: unde aerul se simte cel mai apăsător chiar acum, după punctul de rouă, de la Bangkok până în sud, actualizat din oră în oră.",
-    "leadCity": "Cel mai zăpușitor loc din Thailanda chiar acum este {city}, cu un punct de rouă de {value} °C. În aerul tropical lipicios de la Bangkok până în sud, acest clasament în timp real listează cele {count} orașe unde aerul este cel mai apăsător, actualizat din oră în oră.",
-    "leadEmpty": "Unde este cea mai mare zăpușeală în Thailanda acum — Bangkok sau sudul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Bangkok, Nonthaburi, Hat Yai, Pattaya și altele după punctul de rouă."
+    "metaTitle": "Zăpușeală în Thailanda — unde apasă cel mai tare aerul",
+    "metaDesc": "Clasament live al punctului de rouă pentru Thailanda: unde aerul este cel mai apăsător acum, de la peninsula care nu se usucă niciodată până la sezonul răcoros din nord, actualizat din oră în oră.",
+    "leadCity": "Nicăieri în Thailanda aerul nu apasă mai tare decât la {city} chiar acum, cu un punct de rouă de {value} °C. Țara suprapune două climate ale umezelii pe aceeași hartă: din noiembrie, musonul de nord-est aduce aer continental uscat peste nord, iar Chiang Mai și Udon Thani se răcoresc cu adevărat după lăsarea serii, în vreme ce peninsula, prinsă între două mări calde, nu primește niciodată acest răgaz. {count} orașe, reordonate din oră în oră.",
+    "leadEmpty": "Cele mai grele ore din Bangkok nu sunt cele mai fierbinți. Căldura culminează la începutul după-amiezii, dar punctul de rouă rezistă toată seara, iar cartierele centrale înapoiază noaptea ceea ce betonul lor a absorbit peste zi. De îndată ce sosesc măsurătorile, clasamentul live așază Bangkok, Nonthaburi, Hat Yai, Pattaya și altele după cât de apăsător este aerul."
   },
   "mugginess-usa": {
     "title": "Zăpușeală în Statele Unite — clasament umiditate în timp real",

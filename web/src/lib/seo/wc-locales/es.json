@@ -1768,12 +1768,12 @@
     "leadEmpty": "¿Qué rincón de Taiwán resulta más sofocante esta noche, la llanura de Chianan o la cuenca de Taichung? Cuando lleguen las mediciones de punto de rocío, este ranking en directo ordenará Kaohsiung, Tainan, Chiayi, Taichung y más según lo pesado que esté el aire."
   },
   "mugginess-thailand": {
-    "title": "Bochorno en Tailandia — Ranking de humedad en directo",
+    "title": "Bochorno en Tailandia — ranking de punto de rocío en vivo",
     "label": "Tailandia",
-    "metaTitle": "Bochorno en Tailandia: dónde es más sofocante el aire en directo",
-    "metaDesc": "Ranking de bochorno en directo para Tailandia: dónde resulta más sofocante el aire ahora mismo, según el punto de rocío, desde Bangkok hasta el sur, actualizado cada hora.",
-    "leadCity": "El lugar más bochornoso de Tailandia en este momento es {city}, con un punto de rocío de {value} °C. En el pegajoso aire tropical desde Bangkok hasta el sur, este ranking en directo enumera las {count} ciudades donde el aire resulta más sofocante, actualizado cada hora.",
-    "leadEmpty": "¿Dónde hay más bochorno en Tailandia ahora mismo, en Bangkok o en el sur? En cuanto lleguen las mediciones, este ranking en directo ordenará Bangkok, Nonthaburi, Hat Yai, Pattaya y más por punto de rocío."
+    "metaTitle": "Bochorno en Tailandia — dónde pesa más el aire",
+    "metaDesc": "Ranking del punto de rocío en vivo para Tailandia: dónde el aire resulta más agobiante ahora mismo, de la península que nunca se seca a la estación fresca del norte, actualizado cada hora.",
+    "leadCity": "En ningún lugar de Tailandia pesa tanto el aire como en {city} ahora mismo, con un punto de rocío de {value} °C. El país superpone dos climas de humedad en un mismo mapa: desde noviembre el monzón del noreste arrastra aire continental seco sobre el norte, y Chiang Mai y Udon Thani se refrescan de verdad al caer la noche, mientras que la península, encajada entre dos mares cálidos, nunca recibe esa tregua. {count} ciudades, reordenadas cada hora.",
+    "leadEmpty": "Las horas más duras de Bangkok no son las más calurosas. El calor culmina a primera hora de la tarde, pero el punto de rocío aguanta toda la velada, y los distritos céntricos devuelven de noche lo que su hormigón absorbió durante el día. En cuanto lleguen las mediciones, este ranking en vivo colocará Bangkok, Nonthaburi, Hat Yai, Pattaya y más según lo agobiante que resulte el aire."
   },
   "mugginess-usa": {
     "title": "Bochorno en Estados Unidos — Ranking de humedad en directo",

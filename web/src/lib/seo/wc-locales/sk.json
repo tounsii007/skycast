@@ -1784,12 +1784,12 @@
     "leadEmpty": "Ktorý kút Taiwanu je dnes večer najdusnejší — Ťia-nanská nížina, alebo Tchajčungská kotlina? Len čo prídu hodnoty rosného bodu, tento živý rebríček zoradí Kao-siung, Tchaj-nan, Ťia-i, Tchaj-čung a ďalšie podľa toho, aký ťaživý je vzduch."
   },
   "mugginess-thailand": {
-    "title": "Dusno v Thajsku — živý rebríček vlhkosti",
+    "title": "Dusno v Thajsku — živý rebríček rosného bodu",
     "label": "Thajsko",
-    "metaTitle": "Dusno v Thajsku — kde je vzduch najťaživejší naživo",
-    "metaDesc": "Živý rebríček dusna pre Thajsko: kde je vzduch práve najťaživejší podľa rosného bodu, od Bangkoku po juh, aktualizované každú hodinu.",
-    "leadCity": "Najdusnejším miestom Thajska je práve {city} s rosným bodom {value} °C. V lepkavom tropickom vzduchu od Bangkoku po juh uvádza tento živý rebríček {count} miest, kde je vzduch najťaživejší, s hodinovou aktualizáciou.",
-    "leadEmpty": "Kde je v Thajsku teraz najdusnejšie — v Bangkoku, alebo na juhu? Len čo dorazia merania, tento živý rebríček zoradí Bangkok, Nonthaburi, Hat Yai, Pattayu a ďalšie podľa rosného bodu."
+    "metaTitle": "Dusno v Thajsku — kde vzduch tlačí najviac",
+    "metaDesc": "Živý rebríček rosného bodu pre Thajsko: kde je vzduch práve teraz najdusnejší, od polostrova, ktorý nikdy nevyschne, po chladné obdobie na severe, aktualizované každú hodinu.",
+    "leadCity": "Nikde v Thajsku vzduch práve netlačí tak ako v meste {city}: rosný bod {value} °C. Krajina skladá na jednu mapu dve klímy vlhkosti — od novembra severovýchodný monzún nasúva nad sever suchý pevninský vzduch a Chiang Mai či Udon Thani v noci naozaj vychladnú, kým polostrov leží medzi dvoma teplými morami a takú prestávku nedostane nikdy. {count} miest, prerovnaných každú hodinu.",
+    "leadEmpty": "Najťažšie hodiny Bangkoku nie sú tie najhorúcejšie. Horúčava vrcholí skoro popoludní, no rosný bod vydrží celý večer a centrálne štvrte po zotmení vracajú to, čo ich betón cez deň nasal. Len čo prídu merania, tento živý rebríček zoradí Bangkok, Nonthaburi, Hat Yai, Pattayu a ďalšie podľa toho, aký dusný je vzduch."
   },
   "mugginess-usa": {
     "title": "Dusno v Spojených štátoch — živý rebríček vlhkosti",

@@ -1784,12 +1784,12 @@
     "leadEmpty": "Welche Ecke Taiwans fühlt sich heute Nacht am drückendsten an — die Chianan-Ebene oder das Taichung-Becken? Sobald Taupunktwerte eintreffen, sortiert dieses Live-Ranking Kaohsiung, Tainan, Chiayi, Taichung und weitere danach, wie schwer die Luft ist."
   },
   "mugginess-thailand": {
-    "title": "Schwüle in Thailand — Live-Feuchte-Ranking",
+    "title": "Schwüle in Thailand — Live-Taupunkt-Ranking",
     "label": "Thailand",
-    "metaTitle": "Schwüle in Thailand — wo die Luft live am drückendsten ist",
-    "metaDesc": "Live-Schwüleranking für Thailand: wo sich die Luft gerade am drückendsten anfühlt, nach Taupunkt, von Bangkok bis in den Süden, stündlich aktualisiert.",
-    "leadCity": "Am schwülsten ist es in Thailand derzeit in {city}, mit einem Taupunkt von {value} °C. In der klebrigen Tropenluft von Bangkok bis in den Süden führt dieses Live-Ranking die {count} Städte auf, in denen die Luft am drückendsten ist, stündlich aktualisiert.",
-    "leadEmpty": "Wo ist es in Thailand gerade am schwülsten — in Bangkok oder im Süden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Bangkok, Nonthaburi, Hat Yai, Pattaya und weitere nach Taupunkt."
+    "metaTitle": "Schwüle in Thailand — wo die Luft am schwersten liegt",
+    "metaDesc": "Live-Taupunkt-Ranking für Thailand: Wo die Luft gerade am drückendsten ist, von der Halbinsel, die nie abtrocknet, bis zur kühlen Jahreszeit im Norden, stündlich aktualisiert.",
+    "leadCity": "Nirgends in Thailand liegt die Luft gerade so schwer wie in {city}: Taupunkt {value} °C. Das Land stapelt zwei Feuchteklimata auf einer Karte — ab November zieht der Nordostmonsun trockene Festlandsluft über den Norden, und Chiang Mai und Udon Thani kühlen nachts wirklich ab, während die Halbinsel zwischen zwei warmen Meeren liegt und diese Pause nie bekommt. {count} Städte, stündlich neu sortiert.",
+    "leadEmpty": "Bangkoks härteste Stunden sind nicht seine heißesten. Die Hitze gipfelt am frühen Nachmittag, doch der Taupunkt hält sich durch den Abend, und die Innenbezirke geben nach Einbruch der Dunkelheit zurück, was ihr Beton den Tag über aufgenommen hat. Sobald Messwerte eintreffen, ordnet dieses Live-Ranking Bangkok, Nonthaburi, Hat Yai, Pattaya und weitere danach, wie drückend die Luft ist."
   },
   "mugginess-usa": {
     "title": "Schwüle in den USA — Live-Feuchte-Ranking",

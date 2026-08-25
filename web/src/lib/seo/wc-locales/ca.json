@@ -1784,12 +1784,12 @@
     "leadEmpty": "Quin racó de Taiwan es fa més opressiu aquesta nit, la plana de Chianan o la conca de Taichung? Quan arribin les lectures de punt de rosada, aquest rànquing en directe ordenarà Kaohsiung, Tainan, Chiayi, Taichung i més segons com pesa l'aire."
   },
   "mugginess-thailand": {
-    "title": "Xafogor a Tailàndia — Rànquing d'humitat en directe",
+    "title": "Xafogor a Tailàndia — rànquing del punt de rosada en directe",
     "label": "Tailàndia",
-    "metaTitle": "Xafogor a Tailàndia — on l'aire és més opressiu en directe",
-    "metaDesc": "Rànquing de xafogor en directe de Tailàndia: on l'aire se sent més opressiu ara mateix, segons el punt de rosada, de Bangkok al sud, actualitzat cada hora.",
-    "leadCity": "El lloc més xafogós de Tailàndia ara mateix és {city}, amb un punt de rosada de {value} °C. En l'aire tropical enganxós de Bangkok al sud, aquest rànquing en directe recull les {count} ciutats on l'aire és més opressiu, actualitzat cada hora.",
-    "leadEmpty": "On fa més xafogor a Tailàndia ara mateix, a Bangkok o al sud? Quan arribin les lectures, aquest rànquing en directe ordenarà Bangkok, Nonthaburi, Hat Yai, Pattaya i més per punt de rosada."
+    "metaTitle": "Xafogor a Tailàndia — on pesa més l'aire",
+    "metaDesc": "Rànquing del punt de rosada en directe per a Tailàndia: on l'aire és més xafogós ara mateix, de la península que no s'asseca mai a l'estació fresca del nord, actualitzat cada hora.",
+    "leadCity": "Enlloc de Tailàndia l'aire no pesa tant com a {city} ara mateix, amb un punt de rosada de {value} °C. El país superposa dos climes d'humitat en un mateix mapa: des del novembre, el monsó del nord-est arrossega aire continental sec sobre el nord, i Chiang Mai i Udon Thani es refresquen de debò en fer-se fosc, mentre que la península, encaixada entre dos mars càlids, no rep mai aquesta treva. {count} ciutats, reordenades cada hora.",
+    "leadEmpty": "Les hores més dures de Bangkok no són les més caloroses. La calor culmina a primera hora de la tarda, però el punt de rosada aguanta tot el vespre, i els barris cèntrics tornen de nit el que el seu formigó ha absorbit durant el dia. Tan bon punt arribin les mesures, aquest rànquing en directe col·locarà Bangkok, Nonthaburi, Hat Yai, Pattaya i més segons com de xafogós és l'aire."
   },
   "mugginess-usa": {
     "title": "Xafogor als EUA — Rànquing d'humitat en directe",

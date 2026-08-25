@@ -1784,12 +1784,12 @@
     "leadEmpty": "Kateri kot Tajvana je nocoj najbolj zatohel — ravnina Chianan ali kotlina Taichung? Ko prispejo meritve rosišča, ta živa lestvica razvrsti Kaohsiung, Tainan, Chiayi, Taichung in druga mesta po teži zraka."
   },
   "mugginess-thailand": {
-    "title": "Soparnost na Tajskem — lestvica vlažnosti v živo",
+    "title": "Soparno na Tajskem — lestvica rosišča v živo",
     "label": "Tajska",
-    "metaTitle": "Soparnost na Tajskem — kje je zrak najbolj soparen, v živo",
-    "metaDesc": "Lestvica soparnosti za Tajsko v živo: kje je zrak trenutno najbolj zatohel glede na rosišče, od Bangkoka proti jugu, posodobljeno vsako uro.",
-    "leadCity": "Najbolj soparno je na Tajskem ta hip v mestu {city}, kjer rosišče znaša {value} °C. V lepljivem tropskem zraku od Bangkoka proti jugu ta lestvica v živo našteje {count} mest z najbolj zatohlim zrakom in se posodablja vsako uro.",
-    "leadEmpty": "Kje je zdaj na Tajskem najbolj soparno — v Bangkoku ali na jugu? Ko prispejo meritve, ta lestvica v živo razvrsti Bangkok, Nonthaburi, Hat Yai, Pattayo in druga mesta po rosišču."
+    "metaTitle": "Soparno na Tajskem — kje je zrak najtežji",
+    "metaDesc": "Lestvica rosišča v živo za Tajsko: kje je zrak prav zdaj najbolj zatohel, od polotoka, ki se nikoli ne posuši, do hladnejšega letnega časa na severu, osveženo vsako uro.",
+    "leadCity": "Nikjer na Tajskem zrak ni tako težak kot v mestu {city} prav zdaj: rosišče {value} °C. Država na en zemljevid zlaga dve vlažnostni podnebji: od novembra severovzhodni monsun nad sever nariva suh celinski zrak in Chiang Mai ter Udon Thani se ponoči res ohladita, medtem ko polotok leži med dvema toplima morjema in tega predaha ne dobi nikoli. {count} mest, ki se prerazvrstijo vsako uro.",
+    "leadEmpty": "Najtežje ure Bangkoka niso njegove najbolj vroče. Vročina vrhunec doseže zgodaj popoldne, rosišče pa vzdrži ves večer, središčne četrti pa po mraku vračajo tisto, kar je njihov beton čez dan posrkal. Takoj ko pridejo meritve, ta lestvica razvrsti Bangkok, Nonthaburi, Hat Yai, Pattajo in druge po tem, kako zatohel je zrak."
   },
   "mugginess-usa": {
     "title": "Soparnost v ZDA — lestvica vlažnosti v živo",

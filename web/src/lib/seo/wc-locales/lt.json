@@ -1784,12 +1784,12 @@
     "leadEmpty": "Kuris Taivano kampas šįvakar slegia labiausiai — Dzianano lyguma ar Taičungo duburys? Kai pasirodys rasos taško matavimai, šis tiesioginis reitingas pagal oro sunkumą surikiuos Kaosiungą, Tainaną, Čiajį, Taičungą ir kitus."
   },
   "mugginess-thailand": {
-    "title": "Tvankumas Tailande — tiesioginis drėgmės reitingas",
+    "title": "Tvanku Tailande — tiesioginė rasos taško rikiuotė",
     "label": "Tailandas",
-    "metaTitle": "Tvankumas Tailande — kur oras slegia labiausiai tiesiogiai",
-    "metaDesc": "Tiesioginis tvankumo reitingas Tailandui: kur oras šiuo metu slegia labiausiai, pagal rasos tašką, nuo Bankoko iki pietų, atnaujinama kas valandą.",
-    "leadCity": "Tvankiausia vieta Tailande dabar — {city}, kur rasos taškas siekia {value} °C. Lipniame tropikų ore nuo Bankoko iki pietų šis tiesioginis reitingas išvardija {count} miestus, kuriuose oras slegia labiausiai, ir atnaujinamas kas valandą.",
-    "leadEmpty": "Kur dabar Tailande tvankiausia — Bankoke ar pietuose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal rasos tašką surikiuos Bankoką, Nontaburį, Hat Jają, Pataiją ir kitus."
+    "metaTitle": "Tvanku Tailande — kur oras sunkiausias",
+    "metaDesc": "Tiesioginė Tailando rasos taško rikiuotė: kur oras dabar tvankiausias, nuo pusiasalio, kuris niekada neišdžiūsta, iki vėsiojo sezono šiaurėje, atnaujinama kas valandą.",
+    "leadCity": "Niekur Tailande oras dabar nėra toks sunkus kaip mieste {city}: rasos taškas {value} °C. Šalis ant vieno žemėlapio sukrauna du drėgmės klimatus: nuo lapkričio šiaurės rytų musonas užstumia ant šiaurės sausą žemyninį orą, ir Čiangmajus bei Udontanis naktį iš tikrųjų atvėsta, o pusiasalis guli tarp dviejų šiltų jūrų ir tokio atokvėpio nesulaukia niekada. {count} miestai, perrikiuojami kas valandą.",
+    "leadEmpty": "Sunkiausios Bankoko valandos nėra pačios karščiausios. Karštis pikuoja ankstyvą popietę, bet rasos taškas laikosi visą vakarą, o centrinės apylinkės sutemus atiduoda tai, ką jų betonas sugėrė per dieną. Vos gavusi matavimus, ši rikiuotė išdėsto Bankoką, Nontaburį, Hatjajų, Pataiją ir kitus pagal tai, koks tvankus jaučiasi oras."
   },
   "mugginess-usa": {
     "title": "Tvankumas JAV — tiesioginis drėgmės reitingas",

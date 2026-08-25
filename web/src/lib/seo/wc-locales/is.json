@@ -1768,12 +1768,12 @@
     "leadEmpty": "Hvaða horn Taívans er mollulegast í kvöld — Chianan-sléttan eða Taichung-dældin? Þegar daggarmarksmælingar berast raðar þessi beina röðun Kaohsiung, Tainan, Chiayi, Taichung og fleirum eftir því hversu þungt loftið er."
   },
   "mugginess-thailand": {
-    "title": "Rakamolla í Taílandi — bein rakaröðun",
+    "title": "Mollulegt í Taílandi — beinn daggarmarkslisti",
     "label": "Taíland",
-    "metaTitle": "Rakamolla í Taílandi — hvar loftið er mollulegast í beinni",
-    "metaDesc": "Bein rakaröðun fyrir Taíland: hvar loftið er mest kæfandi núna, eftir daggarmarki, frá Bangkok suður eftir, uppfært á klukkustundar fresti.",
-    "leadCity": "Mollulegasti staðurinn í Taílandi núna er {city}, með daggarmark upp á {value} °C. Í kæfandi hitabeltisloftinu frá Bangkok suður eftir telur þessi beina röðun {count} borgir þar sem loftið er þyngst, uppfærð á klukkustundar fresti.",
-    "leadEmpty": "Hvar er mollan mest í Taílandi núna — í Bangkok eða suðurhlutanum? Þegar mælingar berast raðar þessi beina röðun Bangkok, Nonthaburi, Hat Yai, Pattaya og fleirum eftir daggarmarki."
+    "metaTitle": "Mollulegt í Taílandi — hvar loftið er þyngst",
+    "metaDesc": "Beinn daggarmarkslisti fyrir Taíland: hvar loftið er þyngst núna, frá skaganum sem þornar aldrei til svalari árstíðar í norðri, uppfært á klukkustundar fresti.",
+    "leadCity": "Hvergi í Taílandi er loftið jafn þungt og í borginni {city} núna: daggarmark {value} °C. Landið leggur tvö rakaloftslög á sama kortið: frá nóvember dregur norðaustanmonsúninn þurrt meginlandsloft yfir norðurhlutann og Chiang Mai og Udon Thani kólna í raun eftir myrkur, en skaginn liggur milli tveggja hlýrra hafa og fær aldrei þá hvíld. {count} borgir, endurraðað á klukkustundar fresti.",
+    "leadEmpty": "Erfiðustu stundir Bangkok eru ekki þær heitustu. Hitinn nær hámarki snemma síðdegis en daggarmarkið helst allt kvöldið, og miðhverfin skila eftir myrkur því sem steypan drakk í sig allan daginn. Um leið og mælingar berast raðar þessi beini listi Bangkok, Nonthaburi, Hat Yai, Pattaya og fleirum eftir því hversu þungt loftið er."
   },
   "mugginess-usa": {
     "title": "Rakamolla í Bandaríkjunum — bein rakaröðun",
