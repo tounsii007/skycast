@@ -1783,13 +1783,37 @@
     "leadCity": "Tải lượng phấn hoa nặng nhất nước Bỉ hiện nằm ở {city}, với {value} hạt/m³. Bạch dương và cỏ là thủ phạm quen thuộc, bay lên từ đồng ruộng Condroz và các bãi cỏ thung lũng sông Sambre trước khi rừng Ardennes góp thêm phần của mình. Mật độ tại cả {count} thành phố được tính lại mỗi giờ.",
     "leadEmpty": "Phấn hoa nặng hơn ở trong thành phố hay ngoài đồng ruộng? Ngay khi những con số đầu tiên về, Namur, Charleroi, Mons, Leuven và các nơi khác sẽ được xếp từ tải lượng nặng nhất trở xuống."
   },
+  "pollen-denmark": {
+    "title": "Phấn hoa ở Đan Mạch — bảng xếp hạng dị ứng trực tiếp",
+    "label": "Đan Mạch",
+    "metaTitle": "Phấn hoa ở Đan Mạch — những mức nặng nhất, trực tiếp",
+    "metaDesc": "Bảng xếp hạng phấn hoa trực tiếp cho Đan Mạch: cỏ hòa thảo, bạch dương và những gì gió mang qua các eo biển, theo từng thành phố, đếm lại mỗi giờ.",
+    "leadCity": "{city} dẫn đầu bảng phấn hoa Đan Mạch với {value} hạt/m³. Ở đây không điểm nào xa mặt nước mở và cũng chẳng có gò cao nào để nấp, nên gió quyết định rất nhiều: một phần đáng kể lượng phấn bạch dương đếm được trong mùa xuân Đan Mạch vốn chẳng mọc ở Đan Mạch, mà vượt các eo biển từ Thụy Điển sang hoặc từ Đức lên. Mùa hè thuộc về cỏ hòa thảo, còn từ tháng Tám ngải cứu khép lại một năm. Cả {count} thành phố đều được đếm lại mỗi giờ.",
+    "leadEmpty": "Bằng phẳng, lộng gió và bốn bề là nước, Đan Mạch nhập khẩu kha khá lượng phấn hoa mà mình hít thở. Ngay khi có số liệu, Copenhagen, Aarhus, Odense, Aalborg, Esbjerg, Randers và Roskilde sẽ được xếp từ tải lượng nặng nhất trở xuống."
+  },
+  "pollen-finland": {
+    "title": "Phấn hoa ở Phần Lan — bảng xếp hạng số đo trực tiếp",
+    "label": "Phần Lan",
+    "metaTitle": "Phấn hoa ở Phần Lan — nơi bạch dương đạt đỉnh, trực tiếp",
+    "metaDesc": "Bảng xếp hạng phấn hoa trực tiếp cho Phần Lan: mùa phương bắc ngắn và gắt cùng những khối phấn thổi tới từ đông nam, cập nhật mỗi giờ.",
+    "leadCity": "Phấn hoa dày nhất Phần Lan lúc này ở trên {city}, với {value} hạt/m³. Mùa phương bắc bắt đầu muộn rồi bị nén lại: vừa tan băng xong, tống quán sủi và bạch dương có thể đi từ số không lên đỉnh trong vài ngày, không có cái đà dâng dài và êm mà xa hơn về phía nam vẫn cho người ta thời gian chuẩn bị. Vận chuyển đường dài ở đây có sức nặng hơn hầu như bất kỳ đâu — một luồng nam có thể mang phấn bạch dương từ các nước Baltic hoặc từ Nga tới trước cả nhiều ngày so với lúc cây Phần Lan chịu nở. {count} mức cao nhất được làm mới mỗi giờ.",
+    "leadEmpty": "Mùa xuân phương bắc ngắn ngủi cho Phần Lan một mùa phấn hoa ngắn và gắt — và có những năm nó theo gió tới trước khi cây bản địa kịp sẵn sàng. Ngay khi có số liệu, Helsinki, Espoo, Tampere, Turku, Jyväskylä, Kuopio và Oulu sẽ được xếp từ tải lượng nặng nhất trở xuống."
+  },
   "pollen-france": {
-    "title": "Phấn hoa ở Pháp — Xếp hạng dị ứng trực tiếp",
+    "title": "Phấn hoa ở Pháp — bảng xếp hạng dị ứng trực tiếp",
     "label": "Pháp",
-    "metaTitle": "Phấn hoa ở Pháp — nơi mật độ cao nhất trực tiếp",
-    "metaDesc": "Bảng xếp hạng phấn hoa trực tiếp của Pháp: nơi tải lượng dị ứng cao nhất ngay lúc này, từ thung lũng sông Rhône lan ra, cập nhật mỗi giờ.",
-    "leadCity": "Tải lượng phấn hoa cao nhất nước Pháp lúc này là ở {city}, với {value} hạt/m³. Từ thung lũng sông Rhône tới vùng tây nam, bảng xếp hạng trực tiếp này liệt kê {count} thành phố có phấn hoa tệ nhất, cập nhật mỗi giờ.",
-    "leadEmpty": "Phấn hoa ở Pháp đang tệ nhất ở đâu — thung lũng sông Rhône hay vùng tây nam? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Lyon, Bordeaux, Toulouse, Paris và nhiều nơi khác theo lượng phấn hoa."
+    "metaTitle": "Phấn hoa ở Pháp — trắc bá, bạch dương và cỏ phấn hương Rhône",
+    "metaDesc": "Bảng xếp hạng phấn hoa trực tiếp cho Pháp: ba mùa dị ứng chồng lên nhau — trắc bá Provence, bạch dương miền bắc và cỏ phấn hương hành lang Rhône — đếm lại mỗi giờ.",
+    "leadCity": "Lúc này {city} gánh tải lượng phấn hoa nặng nhất nước Pháp, với {value} hạt/m³. Pháp thực chất là ba mùa dị ứng trong một quốc gia: trắc bá đã phủ kín không khí Provence ngay từ tháng Hai, bạch dương chiếm miền bắc và miền đông suốt tháng Tư, còn từ tháng Tám thì cỏ phấn hương đã chiếm lĩnh hành lang Rhône quanh Lyon và Valence cho ra một trong những mức đếm cuối hè tệ nhất Tây Âu. Cả {count} thành phố đều được đếm lại mỗi giờ.",
+    "leadEmpty": "Trắc bá ở Provence, bạch dương ở miền bắc, cỏ phấn hương xuôi dòng Rhône — lịch phấn hoa của Pháp hiếm khi chừa ra một tháng yên ả. Ngay khi có số liệu, Lyon, Valence, Paris, Bordeaux, Toulouse, Marseille và các nơi khác sẽ được xếp ở đây từ tải lượng nặng nhất trở xuống."
+  },
+  "pollen-hungary": {
+    "title": "Phấn hoa ở Hungary — xếp hạng cỏ phấn hương trực tiếp",
+    "label": "Hungary",
+    "metaTitle": "Phấn hoa ở Hungary — nơi cỏ phấn hương cao nhất",
+    "metaDesc": "Bảng xếp hạng phấn hoa trực tiếp cho Hungary: những đô thị nào của Đại Bình nguyên và lòng chảo Kárpát đang gánh nặng nhất, đếm lại mỗi giờ.",
+    "leadCity": "Với {value} hạt/m³, {city} lúc này gánh tải lượng phấn hoa nặng nhất Hungary. Không nước nào ở châu Âu sống chung với cỏ phấn hương như nước này: bờ ruộng của Đại Bình nguyên Hungary chứa những quần thể cỏ phấn hương dày đặc nhất lục địa, và từ giữa tháng Tám lòng chảo Kárpát — một cái bát bị núi khép kín mọi phía — giữ tải lượng ấy lơ lửng trên các đô thị thay vì để gió cuốn đi. Tống quán sủi và bạch dương vào tháng Ba cùng cỏ hòa thảo vào tháng Sáu lấp nốt phần còn lại của lịch. {count} thành phố chịu ảnh hưởng nặng nhất được đếm lại mỗi giờ.",
+    "leadEmpty": "Mẫn cảm với cỏ phấn hương ở Hungary phổ biến hơn hầu như bất kỳ đâu tại châu Âu, và vùng bình nguyên nuôi nó bắt đầu phát tán từ tháng Tám. Ngay khi có số liệu, Budapest, Szeged, Kecskemét, Debrecen, Pécs, Győr và Miskolc sẽ được xếp ở đây từ tải lượng nặng nhất trở xuống."
   },
   "pollen-japan": {
     "title": "Phấn hoa ở Nhật Bản — Bảng xếp hạng dị ứng trực tiếp",
@@ -1798,6 +1822,30 @@
     "metaDesc": "Bảng xếp hạng phấn hoa trực tiếp của Nhật Bản: nơi tải lượng gây sốt cỏ khô cao nhất ngay lúc này, khi phấn hoa tuyết tùng và bách đạt đỉnh, cập nhật mỗi giờ.",
     "leadCity": "Tải lượng phấn hoa cao nhất Nhật Bản ngay lúc này là ở {city}, với {value} hạt/m³. Khi phấn hoa sugi (tuyết tùng) và hinoki (bách) tràn khắp cả nước, bảng xếp hạng trực tiếp này liệt kê {count} thành phố có phấn hoa nặng nhất, cập nhật mỗi giờ.",
     "leadEmpty": "Phấn hoa ở Nhật Bản đang nặng nhất nơi đâu — vùng Kanto hay miền tây? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Tokyo, Osaka, Nagoya, Fukuoka và nhiều nơi khác theo mật độ phấn hoa."
+  },
+  "pollen-norway": {
+    "title": "Phấn hoa ở Na Uy — bảng xếp hạng số đo trực tiếp",
+    "label": "Na Uy",
+    "metaTitle": "Phấn hoa ở Na Uy — nơi số đo cao nhất lúc này",
+    "metaDesc": "Bảng xếp hạng phấn hoa trực tiếp cho Na Uy: mùa bạch dương leo lên sườn thung lũng ra sao, và nơi nào đang gánh tải lượng nặng nhất.",
+    "leadCity": "Ngay lúc này {city} gánh lượng phấn hoa dày nhất Na Uy, với {value} hạt/m³. Ở đây độ cao làm cái việc mà nơi khác vĩ độ làm: bạch dương trổ trước ở đáy vịnh Oslo, rồi tuần này qua tuần khác leo lên sườn thung lũng, nên một thị trấn ven nước có thể đã qua đỉnh trong khi một ngôi làng cao hơn vài trăm mét trong cùng thung lũng còn chưa khởi động. Ở vành đai bạch dương núi phía bắc, mùa kéo dài sang tận tháng Bảy. {count} nơi bị ảnh hưởng nặng nhất được tính lại mỗi giờ.",
+    "leadEmpty": "Ở Na Uy, mùa phấn hoa được đo bằng mét độ cao chẳng kém gì bằng tuần lịch. Ngay khi có số đo, Oslo, Drammen, Kristiansand, Stavanger, Bergen, Trondheim và Tromsø sẽ được xếp ở đây từ tải lượng nặng nhất trở xuống."
+  },
+  "pollen-poland": {
+    "title": "Phấn hoa ở Ba Lan — bảng xếp hạng dị ứng trực tiếp",
+    "label": "Ba Lan",
+    "metaTitle": "Phấn hoa ở Ba Lan — mức cao nhất theo từng thành phố",
+    "metaDesc": "Bảng xếp hạng phấn hoa trực tiếp cho Ba Lan: bạch dương, cỏ hòa thảo và luồng gió lục địa cộng thêm vào cả hai, theo từng thành phố, cập nhật mỗi giờ.",
+    "leadCity": "Phấn hoa dày nhất Ba Lan lúc này ở trên {city}, với {value} hạt/m³. Đây là mùa của vùng đất thấp và nó đi rất nhanh: cây phỉ và tống quán sủi mở vào tháng Hai, bạch dương chiếm cả nước chỉ trong hai tuần tháng Tư, còn cỏ hòa thảo giữ đồng bằng Mazowsze và Wielkopolska suốt tháng Sáu. Vì phía đông không có gì cản đường, một luồng lục địa có thể phủ phấn bạch dương mang từ bên kia biên giới lên trên thứ mà cây bản địa vốn đã phát tán. {count} mức cao nhất được làm mới mỗi giờ.",
+    "leadEmpty": "Mùa xuân Ba Lan đến một lượt, và bạch dương đến cùng nó. Ngay khi có số liệu, Warszawa, Kraków, Łódź, Wrocław, Poznań, Gdańsk và Lublin sẽ được xếp ở đây từ tải lượng phấn hoa nặng nhất trở xuống."
+  },
+  "pollen-sweden": {
+    "title": "Phấn hoa ở Thụy Điển — xếp hạng mùa bạch dương",
+    "label": "Thụy Điển",
+    "metaTitle": "Phấn hoa ở Thụy Điển — nơi bạch dương cao nhất",
+    "metaDesc": "Bảng xếp hạng phấn hoa trực tiếp cho Thụy Điển: làn sóng bạch dương đi lên phía bắc từ Skåne tới Norrland, theo từng thành phố, đếm lại mỗi giờ.",
+    "leadCity": "{city} lúc này có tải lượng phấn hoa nặng nhất Thụy Điển, với {value} hạt/m³. Bạch dương quyết định mùa phấn hoa Thụy Điển hơn bất kỳ loài cây nào khác, và đất nước dài đến mức cùng một đợt trổ hoa cần khoảng sáu tuần để đi từ Skåne tới các rừng bạch dương Norrland — miền nam có thể đã xong khi miền bắc còn chưa bắt đầu. Cỏ hòa thảo tiếp nối tới giữa hè, và một luồng nam trên biển Baltic có thể mang tới lượng phấn chưa từng mọc ở đây. {count} mức cao nhất được sắp lại mỗi giờ.",
+    "leadEmpty": "Mùa phấn hoa Thụy Điển đi lên phía bắc, nên chỗ nào khổ nhất phụ thuộc vào tuần lễ chẳng kém gì vào địa điểm. Ngay khi có số liệu, Malmö, Göteborg, Stockholm, Uppsala, Örebro, Sundsvall và Umeå sẽ được xếp từ tải lượng nặng nhất trở xuống."
   },
   "pollen-uk": {
     "title": "Phấn hoa ở Vương quốc Anh — Bảng xếp hạng dị ứng trực tiếp",
@@ -2368,12 +2416,12 @@
     "leadEmpty": "Đêm ở UAE đang nóng nhất tại đâu — bờ Vịnh ẩm hay sa mạc nội địa? Ngay khi số liệu về, bảng xếp hạng trực tiếp này sẽ sắp Dubai, Abu Dhabi, Sharjah, Al Ain và nhiều nơi khác theo nhiệt độ thấp nhất trong đêm."
   },
   "uv-index-australia": {
-    "title": "Chỉ số UV ở Úc — Xếp hạng trực tiếp",
+    "title": "Nắng Úc — bảng xếp hạng chỉ số UV trực tiếp",
     "label": "Úc",
-    "metaTitle": "Chỉ số UV ở Úc — nơi nắng gắt nhất trực tiếp",
-    "metaDesc": "Bảng xếp hạng UV trực tiếp của Úc: nơi nắng gắt nhất ngay lúc này, từ vùng nhiệt đới phía bắc tới nội địa, cập nhật mỗi giờ.",
-    "leadCity": "UV mạnh nhất nước Úc lúc này là ở {city}, ở mức UV {value}. Dưới ánh nắng gay gắt của nước Úc, từ vùng nhiệt đới phía bắc tới nội địa, bảng xếp hạng trực tiếp này liệt kê {count} thành phố có UV cao nhất, cập nhật mỗi giờ.",
-    "leadEmpty": "UV ở Úc đang mạnh nhất ở đâu — vùng nhiệt đới phía bắc hay nội địa? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Darwin, Brisbane, Perth, Alice Springs và nhiều nơi khác theo chỉ số UV."
+    "metaTitle": "Chỉ số UV ở Úc — nơi nắng đốt gắt nhất, trực tiếp",
+    "metaDesc": "Bảng xếp hạng UV trực tiếp cho Úc: vì sao nắng hè nam bán cầu đọc cao hơn châu Âu, và thành phố nào đang đứng dưới tia mạnh nhất.",
+    "leadCity": "Tia cực tím dữ dội nhất nước Úc lúc này ở trên {city}, chỉ số UV {value}. Ba thứ chồng lên nhau ở đây: mùa hè nam bán cầu rơi vào những tuần Trái Đất gần Mặt Trời nhất, cột ozone trên bán cầu này mỏng hơn cột trên châu Âu, và khối khí thổi từ nội địa ra hầu như không mang theo mù công nghiệp để tán xạ tia nắng. {count} số đo mạnh nhất được sắp lại mỗi giờ.",
+    "leadEmpty": "Úc đo nắng của mình bằng số phút cho tới khi bỏng, chứ không bằng số giờ nắng. Ngay khi có số đo, Darwin, Cairns, Brisbane, Perth, Alice Springs và những nơi còn lại sẽ được xếp ở đây theo chỉ số UV, từ gay gắt nhất trở xuống."
   },
   "uv-index-bolivia": {
     "title": "UV trên cao ở Bolivia — Bảng xếp hạng trực tiếp",
@@ -2384,12 +2432,12 @@
     "leadEmpty": "Ít nơi có người ở nào nằm cao như cao nguyên altiplano của Bolivia, và phía trên dãy Tây Andes lại càng ít khí để làm dịu nắng. El Alto, La Paz, Potosí, Sucre và Tarija sẽ lấp đầy trang này ngay khi có số liệu, nắng gắt nhất lên trước."
   },
   "uv-index-chile": {
-    "title": "Chỉ số UV ở Chile — Bảng xếp hạng trực tiếp",
+    "title": "Chỉ số UV ở Chile — từ Atacama tới Magallanes",
     "label": "Chile",
-    "metaTitle": "Chỉ số UV ở Chile — nơi nắng gắt nhất trực tiếp",
-    "metaDesc": "Bảng xếp hạng UV trực tiếp của Chile: nơi nắng gắt nhất ngay lúc này — thuộc hàng UV cao nhất Trái Đất — từ Atacama xuôi xuống phía nam, cập nhật mỗi giờ.",
-    "leadCity": "UV mạnh nhất Chile ngay lúc này là ở {city}, ở mức UV {value}. Dưới ánh nắng gay gắt của dãy Andes và sa mạc Atacama — thuộc hàng UV cao nhất Trái Đất — bảng xếp hạng trực tiếp này liệt kê {count} nơi có UV cao nhất, cập nhật mỗi giờ.",
-    "leadEmpty": "UV ở Chile đang mạnh nhất nơi đâu — sa mạc Atacama hay thung lũng trung tâm? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Antofagasta, Santiago, La Serena, Arica và nhiều nơi khác theo chỉ số UV."
+    "metaTitle": "Chỉ số UV ở Chile — nắng mạnh nhất từ Atacama xuôi nam",
+    "metaDesc": "Bảng xếp hạng UV trực tiếp cho Chile: miền bắc giữ mức tia cực tím mặt đất cao nhất từng đo được, miền cực nam thì lỗ thủng ozone vươn tới — kiểm lại mỗi giờ.",
+    "leadCity": "Chile trải dài hơn 4.000 km theo vĩ độ, và ngay lúc này {city} đứng dưới thứ nắng mạnh nhất của cả dải ấy, với chỉ số UV {value}. Atacama giữ mức tia cực tím mặt đất cao nhất từng được đo ở bất cứ đâu: độ cao, bầu trời gần như không mây, và không khí khô đến mức chẳng còn mấy thứ hấp thụ tia nắng. Mãi dưới phía nam thì cơ chế ngược lại lên tiếng — vào mùa xuân, lỗ thủng ozone Nam Cực có thể trôi qua Magallanes và đẩy số đo lên ở nơi chẳng ai ngờ. {count} mức cao nhất được sắp lại mỗi giờ.",
+    "leadEmpty": "Từ altiplano xuống eo biển Magellan, Chile bao trùm gần như mọi chế độ tia cực tím đang tồn tại. Ngay khi bắt đầu có số đo, Arica, Iquique, Antofagasta, La Serena, Santiago và Punta Arenas sẽ được xếp ở đây theo chỉ số UV, từ gay gắt nhất trở xuống."
   },
   "uv-index-ecuador": {
     "title": "Nắng xích đạo ở Ecuador — Chỉ số UV trực tiếp",
@@ -2400,12 +2448,20 @@
     "leadEmpty": "Mặt trời hôm nay đang làm việc nặng đến đâu trên vùng sierra? Ngay khi có số liệu, trang trực tiếp này sẽ sắp Quito, Ambato, Riobamba, Cuenca, Loja và các thành phố khác theo chỉ số UV, mạnh nhất lên trên cùng."
   },
   "uv-index-new-zealand": {
-    "title": "Chỉ số UV ở New Zealand — Xếp hạng trực tiếp",
+    "title": "Nắng không khí sạch của New Zealand — chỉ số UV",
     "label": "New Zealand",
-    "metaTitle": "Chỉ số UV ở New Zealand — nơi nắng gắt nhất trực tiếp",
-    "metaDesc": "Bảng xếp hạng UV trực tiếp của New Zealand: nơi nắng gắt nhất ngay lúc này — thuộc hàng UV cao nhất thế giới — cập nhật mỗi giờ.",
-    "leadCity": "UV mạnh nhất New Zealand lúc này là ở {city}, ở mức UV {value}. Dưới một trong những bầu trời trong và nắng gắt nhất hành tinh, bảng xếp hạng trực tiếp này liệt kê {count} nơi có UV cao nhất, cập nhật mỗi giờ.",
-    "leadEmpty": "UV ở New Zealand đang mạnh nhất ở đâu — miền bắc hay vùng núi cao phía nam? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Auckland, Christchurch, Napier, Nelson và nhiều nơi khác theo chỉ số UV."
+    "metaTitle": "Chỉ số UV ở New Zealand — nắng mạnh nhất theo thành phố",
+    "metaDesc": "Bảng xếp hạng UV trực tiếp cho New Zealand: không khí sạch từ Nam Đại Dương, cột ozone mỏng hơn và độ cao dãy Alps, theo từng thành phố, mỗi giờ.",
+    "leadCity": "{city} đang hứng tia cực tím mạnh nhất New Zealand lúc này, với chỉ số UV {value}. Đỉnh mùa hè ở đây vượt khá xa mức mà cùng vĩ độ ấy đọc được tại châu Âu, và lý do nằm ở thứ còn thiếu: Nam Đại Dương đưa tới khối khí gần như không có sol khí, tầng ozone trên đầu mỏng hơn, còn ở dãy Alps Nam thì độ cao và tuyết trả ngược một liều thứ hai từ dưới lên. {count} số đo cao nhất được liệt kê ở đây và sắp lại mỗi giờ.",
+    "leadEmpty": "Chính không khí sạch khiến nắng ở đây cắn rát đến vậy — giữa biển Tasman và Thái Bình Dương có rất ít bụi hay mù để làm nó dịu đi. Ngay khi có số đo, Auckland, Napier, Nelson, Christchurch, Queenstown và các nơi khác sẽ được xếp theo chỉ số UV, từ mạnh nhất trở xuống."
+  },
+  "uv-index-peru": {
+    "title": "UV trên dãy Andes Peru — chỉ số trực tiếp",
+    "label": "Peru",
+    "metaTitle": "Chỉ số UV ở Peru — nắng vùng sierra xếp hạng trực tiếp",
+    "metaDesc": "Bảng xếp hạng UV trực tiếp cho Peru: nắng làm việc gắt hơn bao nhiêu ở trên 3.000 m so với vùng duyên hải chìm trong sương, theo từng thành phố, mỗi giờ.",
+    "leadCity": "{city} lúc này đứng dưới tia cực tím mạnh nhất Peru, với chỉ số UV {value}. Đất nước nằm đủ gần xích đạo để nắng trưa gần như thẳng đứng vào mọi tháng trong năm, rồi vùng sierra còn lấy đi thêm một phần ba khí quyển nữa: Cusco, Juliaca và Puno nằm trên 3.300 m trong không khí loãng và khô, với những cánh tuyết hắt tia nắng ngược lên. Ở duyên hải, thứ duy nhất thực sự làm cùn lưỡi nắng là garúa — lớp mây thấp làm Lima xám xịt hàng tháng trời. {count} số đo cao nhất được sắp lại mỗi giờ.",
+    "leadEmpty": "Peru có ba mặt trời khác nhau: một dải duyên hải dưới mây, một vùng sierra nơi không khí cạn dần, và Amazon ở phía đông. Ngay khi có số đo, Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima và Iquitos sẽ được xếp ở đây theo chỉ số UV, từ mạnh nhất trở xuống."
   },
   "uv-index-south-africa": {
     "title": "Chỉ số UV ở Nam Phi — Bảng xếp hạng trực tiếp",

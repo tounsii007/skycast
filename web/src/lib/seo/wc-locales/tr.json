@@ -1783,13 +1783,37 @@
     "leadCity": "Polen {value}/m³ ile Belçika'nın en ağır yükünü şu anda {city} taşıyor. Sorumlular çoğunlukla huş ve çayır polenidir; Condroz tarlalarından ve Sambre vadisi çayırlarından savrulur, Ardenler ormanları da kendi payını ekler. {count} şehrin tamamının sayımları her saat yeniden hesaplanıyor.",
     "leadEmpty": "Polen şehirlerde mi daha kötü, yoksa açık tarlalarda mı? İlk sayımlar geldiği anda Namur, Charleroi, Mons, Leuven ve diğerleri en ağır yükten başlayarak sıralanacak."
   },
+  "pollen-denmark": {
+    "title": "Danimarka'da polen — canlı alerji sıralaması",
+    "label": "Danimarka",
+    "metaTitle": "Danimarka'da polen — en ağır ölçümler canlı",
+    "metaDesc": "Danimarka için canlı polen sıralaması: buğdaygiller, huş ve rüzgârın boğazların üzerinden getirdikleri, şehir şehir ve her saat yeniden sayılıyor.",
+    "leadCity": "{city}, polen {value}/m³ ile Danimarka polen sıralamasının başında. Burada hiçbir nokta açık sudan uzak değil ve arkasına sığınılacak bir yükselti yok, dolayısıyla çoğu şeye rüzgâr karar veriyor: bir Danimarka baharında sayılan huş poleninin epey bir kısmı Danimarka'da hiç yetişmedi, boğazları aşıp İsveç'ten geldi ya da Almanya'dan yukarı çıktı. Yazı buğdaygiller yönetiyor, ağustostan sonra yılı pelin kapatıyor. {count} şehrin hepsi her saat yeniden sayılıyor.",
+    "leadEmpty": "Düz, rüzgârlı ve dört bir yanı suyla çevrili Danimarka, soluduğu polenin epey bir bölümünü dışarıdan alıyor. Ölçümler gelir gelmez Kopenhag, Aarhus, Odense, Aalborg, Esbjerg, Randers ve Roskilde en ağır yükten aşağıya doğru sıralanacak."
+  },
+  "pollen-finland": {
+    "title": "Finlandiya'da polen — canlı ölçüm sıralaması",
+    "label": "Finlandiya",
+    "metaTitle": "Finlandiya'da polen — huş nerede zirve yapıyor, canlı",
+    "metaDesc": "Finlandiya için canlı polen sıralaması: kısa ve sert kuzey mevsimi ve güneydoğudan esip gelen yükler, her saat güncelleniyor.",
+    "leadCity": "Finlandiya'nın en yoğun poleni şu anda {city} üzerinde, polen {value}/m³. Kuzey mevsimi geç başlıyor, sonra da sıkışıyor: erime bir geçtiğinde kızılağaç ile huş birkaç gün içinde hiçten zirveye çıkabiliyor; güneyde insanlara hazırlanma vakti tanıyan o uzun, yumuşak yükseliş burada yok. Uzak mesafe taşınımı burada neredeyse her yerden daha fazla önem taşıyor — güneyli bir akım, Fin ağaçları daha açmadan günler önce Baltık ülkelerinden ya da Rusya'dan huş poleni getirebiliyor. En yüksek {count} ölçüm her saat tazeleniyor.",
+    "leadEmpty": "Kısa bir kuzey baharı Finlandiya'ya kısa ve sert bir polen mevsimi veriyor — bazı yıllar da yerli ağaçlar hazır olmadan rüzgârla geliyor. Ölçümler çıkar çıkmaz Helsinki, Espoo, Tampere, Turku, Jyväskylä, Kuopio ve Oulu en ağır yükten aşağıya doğru sıralanacak."
+  },
   "pollen-france": {
-    "title": "Fransa'da Polen — Canlı Alerji Sıralaması",
+    "title": "Fransa'da polen — canlı alerji sıralaması",
     "label": "Fransa",
-    "metaTitle": "Fransa'da polen — sayımın en yüksek olduğu yerler canlı",
-    "metaDesc": "Fransa için canlı polen sıralaması: alerji yükünün şu anda en yüksek olduğu yerler, Rhône vadisinden dışa doğru, saatlik güncellenir.",
-    "leadCity": "Fransa'da şu anda en yüksek polen yükü, polen {value}/m³ ile {city}. Rhône vadisinden güneybatıya kadar bu canlı sıralama, poleni en kötü {count} şehri saatlik güncellemeyle listeliyor.",
-    "leadEmpty": "Fransa'da polen şu anda nerede en kötü — Rhône vadisi mi yoksa güneybatı mı? Ölçümler geldiğinde bu canlı sıralama Lyon, Bordeaux, Toulouse, Paris ve daha fazlasını polen sayımına göre sıralar."
+    "metaTitle": "Fransa'da polen — servi, huş ve Rhône'un ambrozyası",
+    "metaDesc": "Fransa için canlı polen sıralaması: üst üste binen üç alerji mevsimi — Provence servisi, kuzeyin huşu ve Rhône koridorunun ambrozyası — her saat yeniden sayılıyor.",
+    "leadCity": "Fransa'nın en ağır polen yükünü şu anda polen {value}/m³ ile {city} taşıyor. Fransa aslında tek ülkede üç alerji mevsimi demek: servi daha şubatta Provence'ın havasını dolduruyor, huş nisan boyunca kuzeyi ve doğuyu alıyor, ağustostan itibaren de Lyon ile Valence çevresinde Rhône koridorunu ele geçiren ambrozya Batı Avrupa'nın en kötü yaz sonu ölçümlerinden birini veriyor. {count} şehrin hepsi her saat yeniden sayılıyor.",
+    "leadEmpty": "Provence'ta servi, kuzeyde huş, Rhône boyunca ambrozya — Fransız polen takvimi sakin bir ay bırakmıyor neredeyse. Ölçümler gelir gelmez Lyon, Valence, Paris, Bordeaux, Toulouse, Marsilya ve diğerleri burada en ağır yükten aşağıya doğru sıralanacak."
+  },
+  "pollen-hungary": {
+    "title": "Macaristan'da polen — canlı ambrozya sıralaması",
+    "label": "Macaristan",
+    "metaTitle": "Macaristan'da polen — ambrozya ölçümü nerede en yüksek",
+    "metaDesc": "Macaristan için canlı polen sıralaması: Büyük Ova'nın ve Karpat Havzası'nın hangi kentleri şu anda en ağır yükü taşıyor, her saat yeniden sayılıyor.",
+    "leadCity": "Polen {value}/m³ ile Macaristan'ın en ağır polen yükünü şu anda {city} taşıyor. Avrupa'da hiçbir ülke ambrozyayla bu ülkenin yaşadığı gibi yaşamıyor: Büyük Macar Ovası'nın tarla kenarları kıtanın en sık ambrozya topluluklarını barındırıyor ve ağustos ortasından itibaren her yandan dağlarla kapanmış bir çanak olan Karpat Havzası bu yükü rüzgâra bırakmak yerine kentlerin üzerinde tutuyor. Martta kızılağaç ile huş, haziranda buğdaygiller takvimin geri kalanını dolduruyor. En çok etkilenen {count} şehir her saat yeniden sayılıyor.",
+    "leadEmpty": "Ambrozya duyarlılığı Macaristan'da Avrupa'nın hemen her yerinden daha yaygın ve onu yetiştiren ova ağustosta salmaya başlıyor. Ölçümler gelir gelmez Budapeşte, Szeged, Kecskemét, Debrecen, Pécs, Győr ve Miskolc burada en ağır yükten aşağıya doğru sıralanacak."
   },
   "pollen-japan": {
     "title": "Japonya'da Polen — Canlı Alerji Sıralaması",
@@ -1798,6 +1822,30 @@
     "metaDesc": "Japonya için canlı polen sıralaması: sedir ve servi poleni zirveye çıkarken saman nezlesi yükünün şu an en ağır olduğu yerler, saat başı güncellenir.",
     "leadCity": "Japonya'da şu an en yüksek polen yükünü {city} taşıyor: polen {value}/m³. Sugi (sedir) ve hinoki (servi) poleni ülkeyi kaplarken bu canlı sıralama, poleni en kötü {count} şehri saat başı güncelleyerek listeler.",
     "leadEmpty": "Japonya'da polen şu an en kötü nerede — Kanto'da mı, batıda mı? Ölçümler geldiğinde bu canlı sıralama Tokyo, Osaka, Nagoya, Fukuoka ve daha fazlasını polen sayımına göre dizer."
+  },
+  "pollen-norway": {
+    "title": "Norveç'te polen — canlı ölçüm sıralaması",
+    "label": "Norveç",
+    "metaTitle": "Norveç'te polen — ölçüm şu anda nerede en yüksek",
+    "metaDesc": "Norveç için canlı polen sıralaması: huş mevsiminin vadi yamaçlarını nasıl tırmandığı ve hangi yerlerin şu anda en ağır yükü taşıdığı.",
+    "leadCity": "Şu anda Norveç'in en yoğun polenini polen {value}/m³ ile {city} taşıyor. Burada yükseklik, başka yerde enlemin yaptığını yapıyor: huş önce Oslofjord'un dibinde çiçek açıyor, sonra hafta hafta vadi yamaçlarını tırmanıyor; öyle ki su kenarındaki bir kasaba zirvesini geçmişken aynı vadide birkaç yüz metre yukarıdaki bir köy daha başlamamış oluyor. Kuzeydeki dağ huşu kuşağında mevsim temmuza kadar uzuyor. En ağır etkilenen {count} yer her saat yeniden hesaplanıyor.",
+    "leadEmpty": "Norveç'te polen mevsimi takvim haftası kadar rakım metresiyle de ölçülüyor. Ölçümler gelir gelmez Oslo, Drammen, Kristiansand, Stavanger, Bergen, Trondheim ve Tromsø burada en ağır yükten aşağıya doğru sıralanacak."
+  },
+  "pollen-poland": {
+    "title": "Polonya'da polen — canlı alerji sıralaması",
+    "label": "Polonya",
+    "metaTitle": "Polonya'da polen — şehir şehir en yüksek ölçümler",
+    "metaDesc": "Polonya için canlı polen sıralaması: huş, buğdaygiller ve her ikisine ekleyen karasal rüzgâr, şehir şehir ve her saat güncelleniyor.",
+    "leadCity": "Polonya'nın en yoğun poleni şu anda {city} üzerinde, polen {value}/m³. Bu bir ova mevsimi ve hızlı ilerliyor: fındık ile kızılağaç şubatta açıyor, huş nisanın iki haftasında bütün ülkeyi alıyor, buğdaygiller de haziran boyunca Mazovya ve Büyük Polonya ovalarını tutuyor. Doğuda önünü kesecek bir şey olmadığı için karasal bir akım, sınırın ötesinden taşınan huş polenini yerli ağaçların zaten saldığının üstüne serebiliyor. En yüksek {count} ölçüm her saat tazeleniyor.",
+    "leadEmpty": "Polonya baharı bir anda geliyor, huş da onunla birlikte. Ölçümler çıkar çıkmaz Varşova, Krakov, Lodz, Wrocław, Poznań, Gdańsk ve Lublin burada en ağır polen yükünden aşağıya doğru sıralanacak."
+  },
+  "pollen-sweden": {
+    "title": "İsveç'te polen — canlı huş mevsimi sıralaması",
+    "label": "İsveç",
+    "metaTitle": "İsveç'te polen — huş ölçümü nerede en yüksek",
+    "metaDesc": "İsveç için canlı polen sıralaması: Skåne'den Norrland'a kuzeye ilerleyen huş dalgası, şehir şehir, her saat yeniden sayılıyor.",
+    "leadCity": "İsveç'in en ağır polen yükü şu anda polen {value}/m³ ile {city} şehrinde. İsveç mevsimine başka hiçbir ağacın olmadığı kadar huş karar veriyor ve ülke o kadar uzun ki aynı çiçeklenme dalgasının Skåne'den Norrland'ın huş ormanlarına ulaşması yaklaşık altı hafta sürüyor — güney bitirmişken kuzey daha başlamamış olabiliyor. Yaz ortasına kadar buğdaygiller devralıyor, Baltık üzerinden gelen güneyli bir akım da burada hiç yetişmemiş bir yükü getirebiliyor. En yüksek {count} ölçüm her saat yeniden sıralanıyor.",
+    "leadEmpty": "İsveç'in polen mevsimi kuzeye doğru yol alıyor, dolayısıyla nerede en çok can yaktığı yer kadar haftaya da bağlı. Ölçümler gelir gelmez Malmö, Göteborg, Stockholm, Uppsala, Örebro, Sundsvall ve Umeå en ağır yükten aşağıya doğru sıralanacak."
   },
   "pollen-uk": {
     "title": "Birleşik Krallık'ta Polen — Canlı Alerji Sıralaması",
@@ -2368,12 +2416,12 @@
     "leadEmpty": "Emirlikler'de geceler şu anda nerede en sıcak — nemli Körfez kıyısında mı, iç kesimdeki çölde mi? Ölçümler geldiğinde bu canlı sıralama Dubai, Abu Dabi, Şarika, Al Ain ve diğerlerini gece en düşük sıcaklığa göre sıralar."
   },
   "uv-index-australia": {
-    "title": "Avustralya'da UV İndeksi — Canlı Sıralama",
+    "title": "Avustralya güneşi — canlı UV indeksi sıralaması",
     "label": "Avustralya",
-    "metaTitle": "Avustralya'da UV indeksi — güneşin en güçlü olduğu yerler canlı",
-    "metaDesc": "Avustralya için canlı UV sıralaması: güneşin şu anda en güçlü olduğu yerler, tropik kuzeyden iç kesimlere kadar, saatlik güncellenir.",
-    "leadCity": "Avustralya'da şu anda en güçlü UV, UV {value} ile {city}. Tropik kuzeyden iç kesimlere kadar kavurucu Avustralya güneşi altında bu canlı sıralama, UV'si en yüksek {count} şehri saatlik güncellemeyle listeliyor.",
-    "leadEmpty": "Avustralya'da UV şu anda nerede en güçlü — tropik kuzey mi yoksa iç kesimler mi? Ölçümler geldiğinde bu canlı sıralama Darwin, Brisbane, Perth, Alice Springs ve daha fazlasını UV indeksine göre sıralar."
+    "metaTitle": "Avustralya'da UV indeksi — güneş nerede en sert yakıyor",
+    "metaDesc": "Avustralya için canlı UV sıralaması: güney yazının güneşi neden Avrupa'nınkinden yüksek okuyor ve şu anda hangi şehirler en güçlü ışının altında.",
+    "leadCity": "Avustralya'nın en sert moröte ışını şu anda {city} üzerinde, UV {value}. Burada üç şey üst üste biniyor: güney yazı Dünya'nın Güneş'e en yakın olduğu haftalara denk geliyor, bu yarıkürenin ozon sütunu Avrupa'nınkinden ince ve iç kesimlerden gelen hava ışını dağıtacak sanayi pusunu neredeyse hiç taşımıyor. En güçlü {count} ölçüm her saat yeniden sıralanıyor.",
+    "leadEmpty": "Avustralya güneşini güneşlenme saatiyle değil, yanığa kaç dakika kaldığıyla ölçüyor. Ölçümler gelir gelmez Darwin, Cairns, Brisbane, Perth, Alice Springs ve diğerleri burada UV indeksine göre en sertten aşağıya doğru sıralanacak."
   },
   "uv-index-bolivia": {
     "title": "Bolivya'da Yükseklerde UV — Canlı Sıralama",
@@ -2384,12 +2432,12 @@
     "leadEmpty": "Bolivya altiplanosu kadar yükseğe kurulmuş çok az yerleşim vardır ve Batı Kordilyerası'nın üstünde güneşi köreltecek hava daha da azalır. Ölçümler başlar başlamaz El Alto, La Paz, Potosí, Sucre ve Tarija bu sayfayı dolduracak, en sert güneş en üstte."
   },
   "uv-index-chile": {
-    "title": "Şili'de UV İndeksi — Canlı Sıralama",
+    "title": "Şili'de UV indeksi — Atacama'dan Magallanes'e",
     "label": "Şili",
-    "metaTitle": "Şili'de UV indeksi — güneşin en güçlü olduğu yer canlı",
-    "metaDesc": "Şili için canlı UV sıralaması: güneşin şu an en güçlü olduğu yerler — dünyanın en yüksek UV değerleri arasında, Atacama'dan güneye — saat başı güncellenir.",
-    "leadCity": "Şili'de şu an en güçlü UV {city}, UV {value}. And ve Atacama'nın yoğun güneşi altında — dünyanın en yüksek UV değerleri arasında — bu canlı sıralama, UV'nin en yüksek olduğu {count} yeri saat başı güncelleyerek listeler.",
-    "leadEmpty": "Şili'de UV şu an en güçlü nerede — Atacama'da mı, orta vadide mi? Ölçümler geldiğinde bu canlı sıralama Antofagasta, Santiago, La Serena, Arica ve daha fazlasını UV indeksine göre dizer."
+    "metaTitle": "Şili'de UV indeksi — Atacama'dan güneye en güçlü güneş",
+    "metaDesc": "Şili için canlı UV sıralaması: kuzeyde şimdiye dek ölçülmüş en yüksek yer seviyesi moröte ışını, uzak güneyde ozon deliği — her saat yeniden bakılıyor.",
+    "leadCity": "Şili 4.000 km'den fazla enlem boyunca uzanıyor ve şu anda bu uzunluğun tamamındaki en güçlü güneşin altında UV {value} ile {city} duruyor. Atacama, dünyanın herhangi bir yerinde ölçülmüş en yüksek yer seviyesi moröte ışınını elinde tutuyor: rakım, neredeyse hiç bulutsuz bir gökyüzü ve ışını soğuracak pek bir şey bırakmayacak kadar kuru bir hava. Çok güneyde ise tersi mekanizma işliyor — ilkbaharda Antarktika ozon deliği Magallanes üzerine kayıp değerleri kimsenin beklemediği yerde yükseltebiliyor. En yüksek {count} değer her saat yeniden sıralanıyor.",
+    "leadEmpty": "Altiplano'dan Macellan Boğazı'na kadar Şili, var olan neredeyse her moröte rejimini kapsıyor. Ölçümler başlar başlamaz Arica, Iquique, Antofagasta, La Serena, Santiago ve Punta Arenas burada UV indeksine göre en sertten aşağıya doğru sıralanacak."
   },
   "uv-index-ecuador": {
     "title": "Ekvador'da Ekvator Güneşi — Canlı UV İndeksi",
@@ -2400,12 +2448,20 @@
     "leadEmpty": "Bugün sierra üzerinde güneş ne kadar sert çalışıyor? Ölçümler geldiği anda bu canlı sayfa Quito, Ambato, Riobamba, Cuenca, Loja ve diğer şehirleri UV indeksine göre, en güçlüsü en üstte olacak şekilde sıralar."
   },
   "uv-index-new-zealand": {
-    "title": "Yeni Zelanda'da UV İndeksi — Canlı Sıralama",
+    "title": "Yeni Zelanda'nın temiz hava güneşi — canlı UV indeksi",
     "label": "Yeni Zelanda",
-    "metaTitle": "Yeni Zelanda'da UV indeksi — güneşin en güçlü olduğu yerler canlı",
-    "metaDesc": "Yeni Zelanda için canlı UV sıralaması: güneşin şu anda en güçlü olduğu yerler — dünyanın en yüksek UV değerleri arasında — saatlik güncellenir.",
-    "leadCity": "Yeni Zelanda'da şu anda en güçlü UV, UV {value} ile {city}. Dünyanın en berrak ve en yoğun güneşlerinden biri altında bu canlı sıralama, UV'si en yüksek {count} yeri saatlik güncellemeyle listeliyor.",
-    "leadEmpty": "Yeni Zelanda'da UV şu anda nerede en güçlü — kuzey mi yoksa alpin güney mi? Ölçümler geldiğinde bu canlı sıralama Auckland, Christchurch, Napier, Nelson ve daha fazlasını UV indeksine göre sıralar."
+    "metaTitle": "Yeni Zelanda'da UV indeksi — şehir şehir en güçlü güneş",
+    "metaDesc": "Yeni Zelanda için canlı UV sıralaması: Güney Okyanusu'nun temiz havası, daha ince ozon sütunu ve alp rakımı, şehir şehir ve her saat yeniden bakılıyor.",
+    "leadCity": "Yeni Zelanda'nın en güçlü moröte ışını şu anda UV {value} ile {city} şehrinde. Buradaki yaz zirveleri, Avrupa'da aynı enlemin okuduğunun epey üstüne çıkıyor ve nedeni eksik olanda: Güney Okyanusu neredeyse hiç aerosol taşımayan bir hava getiriyor, tepedeki ozon tabakası daha ince ve Güney Alpleri'nde rakım ile kar aşağıdan yukarı ikinci bir doz gönderiyor. En yüksek {count} ölçüm burada listeleniyor ve her saat yeniden sıralanıyor.",
+    "leadEmpty": "Güneşin burada bu kadar ısırmasının nedeni temiz hava — Tasman Denizi ile Pasifik arasında onu körleştirecek pek toz ya da pus yok. Ölçümler gelir gelmez Auckland, Napier, Nelson, Christchurch, Queenstown ve diğerleri UV indeksine göre en güçlüden aşağıya doğru sıralanacak."
+  },
+  "uv-index-peru": {
+    "title": "Peru And Dağları'nda UV — canlı indeks",
+    "label": "Peru",
+    "metaTitle": "Peru'da UV indeksi — sierra güneşi canlı sıralamada",
+    "metaDesc": "Peru için canlı UV sıralaması: güneş 3.000 m üzerinde, sise gömülü kıyıya kıyasla ne kadar sert çalışıyor, şehir şehir, her saat yeniden bakılıyor.",
+    "leadCity": "Peru'nun en güçlü moröte ışınının altında şu anda UV {value} ile {city} duruyor. Ülke ekvatora öğle güneşinin her ay neredeyse dik düşmesine yetecek kadar yakın; sierra da bunun üstüne atmosferin üçte birini alıp götürüyor: Cusco, Juliaca ve Puno 3.300 m'nin üzerinde, ince ve kuru havada, ışını yukarı geri savuran kar alanlarıyla birlikte duruyor. Kıyıda keskinliği gerçekten alan tek şey, Lima'yı aylarca griye boyayan alçak bulut garúa. En yüksek {count} ölçüm her saat yeniden sıralanıyor.",
+    "leadEmpty": "Peru'nun üç ayrı güneşi var: bulut altındaki bir kıyı, havanın tükendiği bir sierra ve doğuda Amazon. Ölçümler gelir gelmez Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima ve Iquitos burada UV indeksine göre en güçlüden aşağıya doğru sıralanacak."
   },
   "uv-index-south-africa": {
     "title": "Güney Afrika'da UV İndeksi — Canlı Sıralama",
