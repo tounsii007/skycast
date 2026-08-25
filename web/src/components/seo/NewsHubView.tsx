@@ -44,6 +44,23 @@ interface TopicGroup {
   topics: TopicLink[];
 }
 
+/**
+ * The chip text for one topic: the head of its title, without the descriptive tail.
+ *
+ * NOT `copy.label` — that is the place name alone ("Argentina", "California"), which is what the
+ * OG eyebrow wants and exactly the wrong thing here: under a country heading, a heat topic and a
+ * cold topic would both read "Argentina", so two chips side by side would carry identical anchor
+ * text and tell a reader nothing. `copy.title` distinguishes them ("Heatwave in Argentina — Live
+ * Temperatures"), and the part before the dash is the distinguishing half.
+ */
+function chipLabel(title: string): string {
+  for (const sep of [" — ", " – ", " · ", ": "]) {
+    const i = title.indexOf(sep);
+    if (i > 0) return title.slice(0, i);
+  }
+  return title;
+}
+
 /** The global/continental topics (curated pools, not tied to one country) followed by every
  *  country that has at least one regional topic, each sorted by its localized name. */
 export function newsTopicGroups(lang: PageLang): TopicGroup[] {
@@ -58,7 +75,7 @@ export function newsTopicGroups(lang: PageLang): TopicGroup[] {
   for (const t of BUNDESLAND_TOPICS) {
     const cc = bundeslandCountry(t);
     const list = byCountry.get(cc) ?? [];
-    list.push({ slug: t.slug, label: bundeslandCopy(t, lang).label });
+    list.push({ slug: t.slug, label: chipLabel(bundeslandCopy(t, lang).title) });
     byCountry.set(cc, list);
   }
 
