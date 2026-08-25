@@ -10,6 +10,7 @@ import { psStrings as zhPs } from "./locales/zh";
 import { psStrings as koPs } from "./locales/ko";
 import { psStrings as viPs } from "./locales/vi";
 import { SECONDARY_FAQ_LOCALES } from "./secondary-faq-locales";
+import { maybeClampTitle } from "./title-clamp";
 import { SOLAR_PS_LOCALES } from "./solar-locales";
 import { SURFSPOT_LOCALES } from "./surfspot-locales";
 import { SURFSPOT_WIND_LOCALES } from "./surfspot-wind-locales";
@@ -3960,13 +3961,19 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   },
 };
 
-/** Localized string for a secondary SEO page, with {placeholder} interpolation. */
+/** Localized string for a secondary SEO page, with {placeholder} interpolation.
+ *
+ *  A `*.metaTitle` value is additionally CLAMPED to the SERP width after interpolation — after,
+ *  because it is the interpolated place name that pushes these over: the template is written for
+ *  "Jining" and then gets "Jining (Shandong)". Doing it here rather than at the ~57 metadata
+ *  call sites is what makes it impossible to forget on the next vertical. See title-clamp.ts for
+ *  what it drops (the descriptive tail) and what it never touches (the entity). */
 export function ps(lang: PageLang, key: string, vars?: Record<string, string | number>): string {
   let s = LOCALES[lang]?.[key] ?? EN[key] ?? key;
   if (vars) {
     for (const k in vars) s = s.split(`{${k}}`).join(String(vars[k]));
   }
-  return s;
+  return maybeClampTitle(key, s);
 }
 
 // ── Flood-risk / river-weather detail-page translation gate ──────────────────

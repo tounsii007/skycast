@@ -6,6 +6,7 @@
 // generated hub-locales module. Languages without a table fall back to EN.
 import { EXTRA_LOCALES } from "./hub-locales";
 import { HUB_FAQ_LOCALES } from "./hub-faq-locales";
+import { maybeClampTitle } from "./title-clamp";
 
 const BASE: Record<string, Record<string, string>> = {
   en: {
@@ -374,5 +375,5 @@ export function hasHubLocale(lang: string): boolean {
 export function hubStrings(lang: string) {
   const M = T[hasHubLocale(lang) ? lang : "en"];
   const EN = T.en;
-  return (key: string): string => M[key] ?? EN[key] ?? key;
+  return (key: string): string => maybeClampTitle(key, M[key] ?? EN[key] ?? key);
 }

@@ -34,6 +34,34 @@ ENV NEXT_PUBLIC_WEATHERVIO_API=$NEXT_PUBLIC_WEATHERVIO_API
 # Public contact email (imprint / contact mailto). NEXT_PUBLIC_* is inlined at build time.
 ARG NEXT_PUBLIC_CONTACT_EMAIL=
 ENV NEXT_PUBLIC_CONTACT_EMAIL=$NEXT_PUBLIC_CONTACT_EMAIL
+# ── Site identity + search-engine ownership ──────────────────────────────────────────────
+# These four were read by the app (web/src/lib/site.ts, lib/seo/site-verification.ts) but had
+# no ARG here and no build arg in compose, so whatever the operator put in .env could never
+# reach the bundle: NEXT_PUBLIC_* is substituted at BUILD time, and an undefined one compiles
+# to empty. The consequence was silent — Organization.sameAs shipped empty on all ~1.15M pages
+# (it is the strongest single lever for a Knowledge Panel), the §5 TMG imprint shipped without
+# a postal address, and the Bing verification tag was never emitted. Empty stays the default:
+# nothing is invented, the operator sets real values or gets nothing.
+ARG NEXT_PUBLIC_SITE_URL=
+ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
+ARG NEXT_PUBLIC_SITE_OPERATOR=
+ENV NEXT_PUBLIC_SITE_OPERATOR=$NEXT_PUBLIC_SITE_OPERATOR
+ARG NEXT_PUBLIC_SITE_ADDRESS=
+ENV NEXT_PUBLIC_SITE_ADDRESS=$NEXT_PUBLIC_SITE_ADDRESS
+# Comma-separated list of REAL public brand profiles → Organization.sameAs.
+ARG NEXT_PUBLIC_SITE_SAMEAS=
+ENV NEXT_PUBLIC_SITE_SAMEAS=$NEXT_PUBLIC_SITE_SAMEAS
+ARG NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=
+ENV NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=$NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+ARG NEXT_PUBLIC_BING_SITE_VERIFICATION=
+ENV NEXT_PUBLIC_BING_SITE_VERIFICATION=$NEXT_PUBLIC_BING_SITE_VERIFICATION
+# Web-Push public VAPID key (the severe-weather push opt-in is OFF without it) and the
+# AirWatch API origin. Same reason as the block above: read via NEXT_PUBLIC_* in the app,
+# so without an ARG here they are empty in every image regardless of .env. Empty = feature off.
+ARG NEXT_PUBLIC_VAPID_PUBLIC_KEY=
+ENV NEXT_PUBLIC_VAPID_PUBLIC_KEY=$NEXT_PUBLIC_VAPID_PUBLIC_KEY
+ARG NEXT_PUBLIC_AIRWATCH_API=
+ENV NEXT_PUBLIC_AIRWATCH_API=$NEXT_PUBLIC_AIRWATCH_API
 # SSG build parallelism (next.config reads NEXT_BUILD_CPUS). Default 3 fits a 16 GB
 # builder; drop to 1 on a RAM-constrained one so page-data collection runs in the main
 # process (which honors the 6 GB NODE_OPTIONS cap) instead of ~2 GB-capped worker_threads:

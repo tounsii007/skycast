@@ -6,6 +6,7 @@ import { translate } from "../i18n-server";
 import { hubStrings } from "./hub-i18n";
 import { legalT } from "../legal-i18n";
 import { SEO_LANGS } from "./i18n-seo";
+import { seoFooterData } from "@/components/seo/SeoFooter";
 
 // The SSR link furniture — the explore grid under every app-view and the site-wide SEO footer —
 // rendered in English on every /<lang>/ URL. Both are localized now; these tests keep them that
@@ -126,12 +127,49 @@ describe("the components use the language they are given", () => {
     expect(read("src/proxy.ts")).toMatch(/"weather-cities",/);
   });
 
-  it("SeoFooter takes its language from the URL, not the app locale", () => {
-    // It sits in the ROOT layout, so this one line decides the language of the crawlable link
-    // furniture on ~1.15M localized URLs.
+  it("SeoFooter takes its language from the route, not the app locale", () => {
+    // It sits in the ROOT layout, so this decides the language of the crawlable link
+    // furniture on ~1.15M localized URLs. The language used to be read from usePathname();
+    // it is now handed down from the layout that already knows it, which is what let the
+    // component move to the server (see the next test).
     const src = read("src/components/seo/SeoFooter.tsx");
-    expect(src).toMatch(/const seg = \(pathname \?\? ""\)\.split\("\/"\)\[1\]/);
-    expect(src).toMatch(/SEO_LANGS as readonly string\[\]\)\.includes\(seg\)/);
+    expect(src).toMatch(/SEO_LANGS as readonly string\[\]\)\.includes\(code\)/);
+    expect(read("src/components/shell/RootDocument.tsx")).toMatch(/<SeoFooter lang=\{seedLocale \?\? "en"\} \/>/);
+  });
+
+  it("the footer's per-language tables never reach the client bundle", () => {
+    // The footer renders on EVERY page, so anything it imports statically from a "use client"
+    // module is in every page's JS. Measured live on 22.08.2026, while it WAS a client
+    // component: /weather/germany/berlin shipped 1.19 MB of compressed JS, of which the three
+    // largest chunks were the beach-hub locale table (174 KB gz), the exonym table (163 KB gz)
+    // and the country-name table (110 KB gz) — on a city weather page, which uses none of them.
+    // The split (server resolves labels → client only rotates) is what removed them, so both
+    // halves of it are asserted here rather than left to be re-broken by the next edit.
+    const server = read("src/components/seo/SeoFooter.tsx");
+    const client = read("src/components/seo/SeoFooterView.tsx");
+    expect(server).not.toMatch(/^"use client"/m);
+    expect(client).toMatch(/^"use client"/m);
+    // The four fat helpers belong on the server side and nowhere else.
+    for (const heavy of ["place-i18n", "hub-i18n", "best-time-i18n", "legal-i18n", "i18n-server"]) {
+      expect(server, `server half should own ${heavy}`).toContain(heavy);
+      expect(client, `client half must not import ${heavy}`).not.toContain(heavy);
+    }
+  });
+
+  it("the footer never prefixes English and always prefixes an SEO language", () => {
+    // English is the un-prefixed x-default surface; a /en/… href is a crawlable duplicate of
+    // the canonical URL (it answers 200 and cross-canonicalises), so the footer must never
+    // emit one. Measured on the live site: 47 such links per page before this was fixed.
+    const en = seoFooterData("en");
+    const de = seoFooterData("de");
+    const all = (d: ReturnType<typeof seoFooterData>) => [...d.cities, ...d.countries, ...d.explore, ...d.bottom];
+    for (const x of all(en)) {
+      expect(x.h, `EN href must not be language-prefixed: ${x.h}`).not.toMatch(/^\/(en|en-US)\//);
+      expect(x.h).toMatch(/^\//);
+    }
+    for (const x of all(de)) expect(x.h, `DE href must be prefixed: ${x.h}`).toMatch(/^\/de\//);
+    // And no label may be a raw i18n key — that is what a missing translation looks like.
+    for (const x of all(de)) expect(x.l, `raw key in footer: ${x.l}`).not.toMatch(/^[a-z]+\.[a-zA-Z.]+$/);
   });
 
   it("translate() lives outside the client module so servers can call it", () => {

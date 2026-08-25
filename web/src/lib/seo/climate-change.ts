@@ -17,6 +17,8 @@ import { BASELINE_PERIOD, FUTURE_PERIOD } from "@/lib/climate-change-projection"
 import { getClimateDict, hasClimateLocale, fmt } from "@/lib/seo/climate-change-i18n";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { clampTitle } from "./title-clamp";
+import { clampMeta } from "./meta-description";
 
 export type SubSeg = "future" | "temperature-change" | "heat-risk" | "rainfall-change";
 
@@ -69,8 +71,11 @@ function pageTitle(seg: SubSeg, city: City, lang: string): string {
  */
 export function projectionMetadata(seg: SubSeg, city: City, hasData: boolean, lang: string, lead?: string): Metadata {
   const slug = citySlug(city);
-  const title = pageTitle(seg, city, lang);
-  const desc = (hasData && lead) || `${title} — ${countryName(city.countryCode)}.`;
+  const title = clampTitle(pageTitle(seg, city, lang));
+  // The lead is a full body paragraph, so it routinely overran the snippet — measured live at
+  // 241 characters on /climate/<city>/heat-risk and 234 on …/future. clampMeta cuts at a word
+  // boundary; Google cuts mid-word.
+  const desc = clampMeta((hasData && lead) || `${title} — ${countryName(city.countryCode)}.`);
   const canonical = `${SITE_URL}${subPath(seg, slug, lang)}`;
   const enPath = subPathEn(seg, slug);
   const robots = cityDataRobotsLang(city, hasData, lang);

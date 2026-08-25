@@ -49,12 +49,30 @@ export function localeUrlForLang(pathname: string, lang: string): string {
   return bare === "/" ? `/${lang}` : `/${lang}${bare}`; // app view / root: always prefixed
 }
 
+/** English codes. They get NO prefix from localePath: the un-prefixed tree IS English (the
+ *  x-default surface every page canonicalises and every sitemap lists). */
+const EN_CODES = new Set(["en", "en-US"]);
+
 /** Prefix an internal in-app-view href with the active language so client
  *  navigation lands on the prefixed route directly (no proxy redirect hop).
  *  Leaves external/anchor hrefs, already-prefixed paths and SEO-family routes
- *  (which keep their own EN-un-prefixed scheme) untouched. */
+ *  (which keep their own EN-un-prefixed scheme) untouched.
+ *
+ *  ENGLISH IS NEVER PREFIXED. It used to be, because the guard below only asked whether the
+ *  HREF already carried a prefix and never whether the CODE was English — so every English
+ *  page emitted /en/… links. The proxy rewrites those to the un-prefixed route, so they answer
+ *  200 and cross-canonicalise, which makes them crawlable duplicates of the canonical URL
+ *  rather than dead ends. Measured on the live site 25.08.2026: a median of 47 such links on
+ *  every page, 114 at the worst, on 99 of 99 sampled URLs — roughly a quarter of each page's
+ *  internal linking pointed at addresses that can never accumulate authority, and Google had to
+ *  crawl the English half of the tree twice to learn that.
+ *
+ *  This does NOT change localeUrlForLang: the language PICKER may still navigate to /en/climate
+ *  so the choice is visible in the URL bar. That is one user-initiated hop, not a link in the
+ *  crawlable graph, and the page it lands on now links onward un-prefixed. */
 export function localePath(href: string, code: string): string {
   if (!href.startsWith("/")) return href; // external, hash, mailto, …
+  if (EN_CODES.has(code)) return href;
   const seg = href.split("/")[1] ?? "";
   if (ALL_LOCALE_CODES.has(seg)) return href; // already prefixed
   if (SEO_FAMILIES.some((r) => href.startsWith(r))) return href; // SEO has its own scheme

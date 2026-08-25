@@ -1,4 +1,18 @@
 /**
+ * A configured value, or `undefined` when the variable is absent OR present-but-blank.
+ *
+ * `??` alone is not enough here and the difference is load-bearing. `NEXT_PUBLIC_*` is
+ * substituted at BUILD time, and a Docker `ARG X=` / compose `${X:-}` sets the variable to the
+ * EMPTY STRING rather than leaving it unset — so `process.env.NEXT_PUBLIC_SITE_URL ?? fallback`
+ * would compile to `""` on every default build and take the whole site's absolute URLs
+ * (canonical, hreflang, sitemap, JSON-LD @id) down with it. Blank means "not configured".
+ */
+function configured(raw: string | undefined): string | undefined {
+  const v = (raw ?? "").trim();
+  return v.length ? v : undefined;
+}
+
+/**
  * Canonical public origin for the deployed app — the single source of truth for
  * absolute URLs in metadata (metadataBase), the sitemap and robots. Overridable
  * per-deployment via NEXT_PUBLIC_SITE_URL; the fallback matches the origin the
@@ -8,7 +22,7 @@
  * No trailing slash — callers append paths (`${SITE_URL}/weather-map`).
  */
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://weathervio.com"
+  configured(process.env.NEXT_PUBLIC_SITE_URL) ?? "https://weathervio.com"
 ).replace(/\/$/, "");
 
 /** The brand display name — single source so OG/JSON-LD casing can never drift. */
@@ -19,9 +33,9 @@ export const SITE_NAME = "Weathervio";
 // the real, legally-required details can be set without code changes. The address
 // is intentionally empty by default — set NEXT_PUBLIC_SITE_ADDRESS to a real postal
 // address before going live (a German §5 TMG imprint legally requires one).
-export const SITE_OPERATOR = process.env.NEXT_PUBLIC_SITE_OPERATOR ?? "Weathervio";
-export const SITE_CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "contact@weathervio.com";
-export const SITE_ADDRESS = process.env.NEXT_PUBLIC_SITE_ADDRESS ?? "";
+export const SITE_OPERATOR = configured(process.env.NEXT_PUBLIC_SITE_OPERATOR) ?? "Weathervio";
+export const SITE_CONTACT_EMAIL = configured(process.env.NEXT_PUBLIC_CONTACT_EMAIL) ?? "contact@weathervio.com";
+export const SITE_ADDRESS = configured(process.env.NEXT_PUBLIC_SITE_ADDRESS) ?? "";
 
 /** Public brand profiles (X/Twitter, Facebook, LinkedIn, Wikidata, …) for the
  *  Organization `sameAs` — the strongest lever for a Google Knowledge Panel /

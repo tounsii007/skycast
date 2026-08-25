@@ -11,6 +11,8 @@ import { getClimateRiskCached } from "@/lib/seo/climate-risk-cached";
 import { hasRiskData } from "@/lib/climate-projection";
 import { crt, isCrTranslated, fillCr } from "@/lib/seo/climate-risk-i18n";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
+import { clampTitle } from "./title-clamp";
+import { clampMeta } from "./meta-description";
 
 /**
  * Localized <head> for a per-city /climate-risk page (English route + every /<lang> twin).
@@ -28,8 +30,9 @@ export async function climateRiskCityMetadata(city: City, lang: string): Promise
   const country = localizedCountry(city.countryCode, effLang, enCountry);
   const slug = citySlug(city);
   const canonical = `${SITE_URL}${prefix}/climate-risk/${slug}`;
-  const title = fillCr(t.metaTitle, { city: city.name, country });
-  const description = fillCr(t.metaDesc, { city: city.name, country });
+  const title = clampTitle(fillCr(t.metaTitle, { city: city.name, country }));
+  // 246 characters live before this — Google shows ~160 and cuts the rest mid-word.
+  const description = clampMeta(fillCr(t.metaDesc, { city: city.name, country }));
 
   const brief = await getClimateRiskCached(city.lat, city.lon);
   // Key the localized floor off the EFFECTIVE (rendered) language: a translated twin is a

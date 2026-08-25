@@ -114,11 +114,17 @@ export function RootDocument({
             consent state the first thing after the theme script leaves the loader almost
             no window in which to win the race. */}
         <script dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULT_SCRIPT }} />
-        {/* Per-locale i18n seed: the English dictionary is the universal fallback and is
-            serialized on every page so the client LocaleProvider reads it synchronously
-            (no all-languages bundle). A localized route seeds its own language on top. */}
-        <I18nSeed locale="en" />
-        {seedLocale && seedLocale !== "en" ? <I18nSeed locale={seedLocale} /> : null}
+        {/* Per-locale i18n seed — the English dictionary as the universal fallback, so a
+            language the visitor switches to before its /api/i18n fetch lands still resolves.
+            It is emitted ONLY on a localized route: on the English tree the route dictionary
+            below IS the English one, and LocaleProvider now seeds itself from that, so an
+            island here would be a byte-for-byte duplicate of data already in the page.
+            The ROUTE language never gets an island at all any more, for the same reason —
+            it used to, and the dictionary consequently shipped three times per page (raw
+            island + the island's copy inside the RSC flight payload + the prop below), five
+            times on a localized page. Measured on /de/weather/germany/berlin, 25.08.2026:
+            777 KB of HTML, ~260 KB of it the same two dictionaries over and over. */}
+        {seedLocale && seedLocale !== "en" ? <I18nSeed locale="en" /> : null}
         {/* Country names, same idea, same mechanism — but only for a localized route. The client
             resolves them through Intl.DisplayNames, whose data is the RUNTIME's, not ours: four
             codes are spelled differently by every browser (pinned in lib/region-names.ts) and a
@@ -130,19 +136,23 @@ export function RootDocument({
         {/* Site-wide Organization + WebSite(SearchAction) identity graph — one entity
             home for the whole 1.15M-page footprint; enables the sitelinks searchbox. */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(siteIdentityLd()) }} />
-        <Providers>
-          {/* On an EN SEO route, sends SEO-language visitors to the localized /<lang>/
-              route (title + body in their language); no-ops elsewhere + for Googlebot. */}
-          <LocaleRedirect />
-          {/* The page copy the client islands read. On the English tree this is a SLICE
-              (~90 keys, ~6.5 KB) of the English table, not the whole thing: seeding all of
-              it was measured at +48 KB raw / +15.6 KB gzip on EVERY page, and gzip cannot
-              collapse the duplicate because it falls outside its 32 KB window. On a /<lang>/
-              route it is that language's COMPLETE merged dict, which is what stops the
-              components that SSR in the route language from emitting raw keys. */}
-          <RouteDictProvider dict={dict}>
-            <AppShell footer={<SeoFooter />}>{children}</AppShell>
-          </RouteDictProvider>
+        {/* The route language's COMPLETE dictionary, as hydration data. It wraps Providers
+            rather than sitting inside it: LocaleProvider seeds its own per-locale map from
+            this context, which is only possible from ABOVE. That one move is what let the
+            route-language <script data-wv-i18n> island go — the two carried identical bytes,
+            and this one is needed for SSR anyway (the island can only be read from the DOM,
+            which does not exist during the server render). */}
+        <RouteDictProvider locale={seedLocale ?? "en"} dict={dict}>
+          <Providers>
+            {/* On an EN SEO route, sends SEO-language visitors to the localized /<lang>/
+                route (title + body in their language); no-ops elsewhere + for Googlebot. */}
+            <LocaleRedirect />
+            {/* SeoFooter is a SERVER component and takes the ROUTE language explicitly: it
+                resolves its ~100 labels from the fat per-language tables here, so none of
+                them reach the client bundle (see SeoFooterView for the measurement). It is
+                passed as an element prop, which is what keeps it server-rendered even though
+                AppShell itself is a client component. */}
+            <AppShell footer={<SeoFooter lang={seedLocale ?? "en"} />}>{children}</AppShell>
           {/* NO consent banner of our own — ONE CMP is the source of truth. Consent is
               collected by Google's certified CMP, configured in the AdSense account and delivered
               by the loader in <head>.
@@ -159,13 +169,14 @@ export function RootDocument({
               account. Coverage lives there now, in one place, instead of being split between a
               certified CMP and a homegrown banner that could contradict it.
               The denied-by-default above covers the window before the CMP has loaded. */}
-          {/* Polite, non-blocking "please allow ads" notice — shows ONLY when an ad
-              blocker is detected AND after the cookie choice (never stacks). Never
-              gates content; dismissible; SEO-safe (see components/ads/AdblockNotice). */}
-          <AdblockNotice />
-          {/* PWA "add to home screen" prompt — retention lever (installed users return more). */}
-          <InstallPrompt />
-        </Providers>
+            {/* Polite, non-blocking "please allow ads" notice — shows ONLY when an ad
+                blocker is detected AND after the cookie choice (never stacks). Never
+                gates content; dismissible; SEO-safe (see components/ads/AdblockNotice). */}
+            <AdblockNotice />
+            {/* PWA "add to home screen" prompt — retention lever (installed users return more). */}
+            <InstallPrompt />
+          </Providers>
+        </RouteDictProvider>
         <ServiceWorker />
         {/* Field Core Web Vitals → GA (gtag already loaded); measurement only. */}
         <WebVitals />

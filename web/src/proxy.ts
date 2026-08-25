@@ -76,6 +76,14 @@ export const SEO_NATIVE = new Set([
   // Info/legal single pages (no sub-routes) — their title + intro already ship in all 33
   // languages, so the twins are natively indexable. /search stays noindex, so it is NOT here.
   "about", "contact", "imprint", "privacy",
+  // Weather news: graduated from SEO_NATIVE_SUBPAGE_ONLY once the HUB twin was built
+  // (app/(intl)/[lang]/weather-news/page.tsx) to sit above the ~384 per-topic pages that already
+  // had one. Until then there was no hub AT ALL — /weather-news was a 404 and the site's only
+  // footer entry into the vertical pointed at /weather-news/weather, the one topic the index gate
+  // excludes by name, i.e. a permanently noindex page. Graduating it also takes the un-prefixed
+  // URL out of the language-redirect set, which is correct for an x-default SEO surface and makes
+  // it edge-cacheable (see the matching removal from nginx's $wv_lang_sensitive map).
+  "weather-news",
 ]);
 
 // SEO_NATIVE views whose LOCALIZED twin covers ONLY the bare hub (app/(intl)/[lang]/<view>/page.tsx),
@@ -94,7 +102,7 @@ export const SEO_NATIVE_HUB_ONLY = new Set<string>([]);
 // outdoor-weather and faq graduated here (each ships a full 33-language dictionary + per-city twin,
 // so /<lang>/<view>/<city> now serves the NATIVE localized page instead of the EN fallback that the
 // held-out routing produced). No per-city sub-page twins remain held out.
-export const SEO_NATIVE_SUBPAGE_ONLY = new Set(["weather-news", "airport-weather", "outdoor-weather", "faq"]);
+export const SEO_NATIVE_SUBPAGE_ONLY = new Set(["airport-weather", "outdoor-weather", "faq"]);
 
 // The in-app views (top-level routes with NO language prefix today). These get the
 // prefix enforced. Anything not listed here (metadata routes, etc.) is left alone.
@@ -104,7 +112,7 @@ export const SEO_NATIVE_SUBPAGE_ONLY = new Set(["weather-news", "airport-weather
 export const APP_VIEWS = new Set([
   "about", "airport-weather", "aviation-weather", "weather-cities", "climate", "climate-risk",
   "weather-compare", "contact", "weather-copilot", "weather-countries", "event-weather", "faq", "weather-history",
-  "hourly-weather", "imprint", "long-range-forecast", "weather-map", "weather-news", "outdoor-weather", "weather-map-forecast",
+  "hourly-weather", "imprint", "long-range-forecast", "weather-map", "outdoor-weather", "weather-map-forecast",
   "privacy", "professional-weather", "search", "severe-weather", "travel-weather", "weather-records",
 ]);
 

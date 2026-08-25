@@ -35,6 +35,7 @@ import { hasLongRangeLocale } from "@/lib/seo/longrange-locales";
 import { hasAirportLocale } from "@/lib/seo/airport-locales";
 import { hasFaqCityLocale } from "@/lib/seo/faq-city-locales";
 import { hasCompareLocale } from "@/components/seo/CompareDetailView";
+import { indexableNewsSlugs } from "./news-ranking";
 import { hasNewsLocale } from "@/lib/seo/news-topics-i18n";
 import { BUNDESLAND_SITEMAP_SLUGS, bundeslandLocalePredicate, isBundeslandNewsSlug } from "@/lib/seo/bundesland-news";
 import { hasOutdoorLocale } from "@/lib/seo/outdoor-i18n";
@@ -116,6 +117,10 @@ export const STATIC: Array<{ path: string; priority: number }> = [
   { path: "/flood-risk", priority: 0.6 },
   { path: "/river-weather", priority: 0.6 },
   { path: "/weather-compare", priority: 0.7 },
+  // The news hub. It did not exist until 25.08.2026 — /weather-news answered 404 while ~384 topic
+  // pages sat underneath it with no index above them and no inbound link from outside their own
+  // cluster. Priority matches the other primary hubs; the topic pages stay at 0.6.
+  { path: "/weather-news", priority: 0.7 },
   { path: "/privacy", priority: 0.3 },
   { path: "/imprint", priority: 0.3 },
   { path: "/contact", priority: 0.3 },
@@ -141,8 +146,22 @@ const MAP_LAYERS = ["rain", "wind", "clouds", "temperature", "lightning"];
 // city-state topics are intentionally omitted — see bundesland-news.ts).
 const NEWS_TOPICS = ["heatwave-europe", "cold-snap-europe", "storm-germany", "air-quality-europe", "sahara-dust-europe", "pollen-germany", "heavy-rain-europe", "snow-alps", "uv-index-europe", "tropical-nights-europe", "feels-like-europe", "mugginess-europe", ...BUNDESLAND_SITEMAP_SLUGS];
 
-// Built once (the source arrays are large) and memoized for the whole build/revalidation.
+// Built once (the source arrays are large) and memoized — but for a BOUNDED time, not for the
+// life of the process. The unbounded version was fine while every category was a pure function of
+// the place store; it stopped being fine when the news category started asking whether each topic
+// has produced a usable ranking, because that answer changes as the warmer walks the pages. A
+// process that computed the categories on a cold cache would otherwise serve an empty news
+// category until it restarted. Fifteen minutes: long enough that a crawl of all ~90 chunks shares
+// one computation, short enough that a warmed topic is advertised within the same hour.
+const CATEGORY_MEMO_MS = 15 * 60 * 1000;
 let cachedCategories: Promise<SitemapCategory[]> | null = null;
+let cachedCategoriesAt = 0;
+
+/** TEST ONLY: drop the category memo so a case can observe a changed input. */
+export function __resetCategoryMemo(): void {
+  cachedCategories = null;
+  cachedCategoriesAt = 0;
+}
 // The subset of EN paths that have /<lang>/ variants — these entries carry hreflang
 // <xhtml:link> alternates instead of being emitted as N separate localized URLs.
 let cachedLocalizable: Set<string> | null = null;
@@ -158,7 +177,9 @@ let cachedLocalizedTwinSlugs: Set<string> | null = null;
 // Memoize the PROMISE (the source arrays now stream from the Java-primary lib/db/seo), so the
 // whole build/revalidation shares one computation.
 function buildCategories(): Promise<SitemapCategory[]> {
-  if (cachedCategories) return cachedCategories;
+  const now = Date.now();
+  if (cachedCategories && now - cachedCategoriesAt < CATEGORY_MEMO_MS) return cachedCategories;
+  cachedCategoriesAt = now;
   cachedCategories = computeCategories();
   return cachedCategories;
 }
@@ -334,7 +355,11 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     maps.push(p);
     localizable.add(p); // localized twins exist → hreflang alternates on ONE entry, not N URLs
   }
-  const news = NEWS_TOPICS.map((t) => `/weather-news/${t}`);
+  // Advertise a topic only once its ranking has actually produced data — the SAME condition
+  // weatherNewsMetadata uses to allow indexing. These two used to be independent: the list was
+  // every topic that exists, and on 25.08.2026 that meant 384 URLs in the sitemap of which 376
+  // served `noindex` ("Submitted URL marked noindex", 376x). See lib/seo/news-ranking.ts.
+  const news = (await indexableNewsSlugs(NEWS_TOPICS)).map((t) => `/weather-news/${t}`);
   // Events: the hub AND every detail page now have a /<lang>/ twin for all 33 languages, with a
   // reciprocal hreflang cluster on the page. Declaring them localizable makes the sitemap say the
   // same thing — one <url> entry per event carrying its 34 alternates.
@@ -714,6 +739,8 @@ async function hreflangCluster(path: string, siteUrl: string): Promise<Record<st
   // Live weather-news topic pages (/weather-news/<topic>): gate on the translated-locale set so a
   // language is advertised only once its native news.* chrome/metadata lands (matches
   // weatherNewsMetadata).
+  // The hub (/weather-news) — a native localized twin per news-locale, same gate as its topics.
+  if (path === "/weather-news") return localizedHreflang(path, siteUrl, hasNewsLocale);
   if (/^\/weather-news\/[^/]+$/.test(path)) {
     // Region topics advertise only the locales they author (German states: en+de; Dutch provinces:
     // en+nl+de); nationals the full news-locale cluster. Gate per-topic so the sitemap matches each

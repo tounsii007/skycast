@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { cache } from "react";
+import { lastGoodJson, type Stamped } from "@/lib/seo/last-good";
+import { NEWS_MIN_ROWS, NEWS_RANK_TTL_S, newsRankingKey } from "@/lib/seo/news-ranking";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -89,7 +92,7 @@ interface NewsDef {
 
 // The data-backed national topics (everything except the generic "weather" hub). A topic's whole
 // behaviour — what it fetches, how it sorts, how the value column reads — is this one row + METRIC_CFG.
-const NEWS_DEFS: Record<Exclude<NewsTopic, "weather">, NewsDef> = {
+export const NEWS_DEFS: Record<Exclude<NewsTopic, "weather">, NewsDef> = {
   "heatwave-europe": { key: "news.heat", metric: "heat", geo: "europe" },
   "cold-snap-europe": { key: "news.cold", metric: "cold", geo: "europe" },
   "storm-germany": { key: "news.storm", metric: "wind", geo: "germany" },
@@ -103,7 +106,7 @@ const NEWS_DEFS: Record<Exclude<NewsTopic, "weather">, NewsDef> = {
   "feels-like-europe": { key: "news.feels", metric: "feels", geo: "europe" },
   "mugginess-europe": { key: "news.mug", metric: "mugginess", geo: "europe" },
 };
-const TOPIC_KEY: Record<NewsTopic, string> = {
+export const TOPIC_KEY: Record<NewsTopic, string> = {
   weather: "news.weather",
   ...(Object.fromEntries(Object.entries(NEWS_DEFS).map(([s, d]) => [s, d.key])) as Record<Exclude<NewsTopic, "weather">, string>),
 };
@@ -325,18 +328,45 @@ async function buildRows(slug: Exclude<NewsTopic, "weather">): Promise<NewsRow[]
   return metricRows(await poolFor(def.geo), def.metric);
 }
 
-/** Can the topic's live ranking be built (≥5 cities with data)? Drives the thin-content gate so a
- *  data topic whose upstream is down (only the "Explore" fallback renders) is not indexed. Reuses
- *  the SAME fetch the render awaits (Next fetch memoization → shared, no extra round trip). */
-async function newsDataAvailable(slug: string): Promise<boolean> {
+
+/**
+ * The topic's ranking, with the timestamp of the run that produced it.
+ *
+ * `cache()` de-duplicates within one request, so generateMetadata and the render share a single
+ * build; `lastGoodJson` de-duplicates across requests AND rides out an upstream failure by serving
+ * the last usable ranking instead of an empty one.
+ *
+ * The second part is what mattered. These pages fetch their metric point-by-point, and under
+ * concurrency the upstream sheds them: the same URL returned a full 30-city ranking when fetched
+ * alone and an empty page when fetched alongside five others (measured 25.08.2026). Googlebot
+ * crawls concurrently, so it saw the empty version, the index gate turned it `noindex`, and ISR
+ * kept that answer for an hour. 376 of 384 news URLs were in that state, all of them listed in the
+ * sitemap. Serving an hour-old ranking with an honest "as of" stamp is strictly better.
+ */
+export const newsRanking = cache(async (slug: string): Promise<Stamped<NewsRow[]>> => {
+  const bl = getBundeslandTopic(slug);
+  const produce = async (): Promise<NewsRow[]> => {
+    if (bl) return bundeslandRows(bl);
+    if (slug === "weather" || !isNewsTopic(slug)) return [];
+    try {
+      return await buildRows(slug as Exclude<NewsTopic, "weather">);
+    } catch {
+      return [];
+    }
+  };
   try {
-    const bl = getBundeslandTopic(slug);
-    if (bl) return (await bundeslandRows(bl)).length >= 5;
-    if (slug === "weather" || !isNewsTopic(slug)) return false;
-    return (await buildRows(slug as Exclude<NewsTopic, "weather">)).length >= 5;
+    return await lastGoodJson(newsRankingKey(slug), NEWS_RANK_TTL_S, produce, (rows) => rows.length >= NEWS_MIN_ROWS);
   } catch {
-    return false;
+    // Producer threw AND no last-good value exists — degrade to the empty state, which is what
+    // the page rendered before any of this existed.
+    return { at: new Date().toISOString(), value: [] };
   }
+});
+
+/** Can the topic's live ranking be built (≥ NEWS_MIN_ROWS cities with data)? Drives the
+ *  thin-content gate so a data topic whose upstream is down is not indexed. */
+async function newsDataAvailable(slug: string): Promise<boolean> {
+  return (await newsRanking(slug)).value.length >= NEWS_MIN_ROWS;
 }
 
 /** Metadata for /weather-news/<topic> in `lang`. Indexable (data-backed topic with a live ranking)
@@ -389,18 +419,17 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
   const title = bl ? bundeslandCopy(bl, lang).metaTitle : p(`${TOPIC_KEY[slug as NewsTopic]}.metaTitle`);
   const ogLabel = bl ? bundeslandCopy(bl, lang).label : p("news.weather.label");
 
-  let ranked: NewsRow[] = [];
+  // One source of truth for the ranking: the same call generateMetadata made, so the page and its
+  // robots directive can never disagree about whether there is data.
+  const rankedAt = bl || def ? await newsRanking(slug) : { at: new Date().toISOString(), value: [] as NewsRow[] };
+  const ranked = rankedAt.value;
   let lead = bl ? bundeslandCopy(bl, lang).lead({}) : p(`${TOPIC_KEY[slug as NewsTopic]}.metaDesc`);
-  if (bl) {
-    ranked = await bundeslandRows(bl);
-    if (ranked[0]) lead = bundeslandCopy(bl, lang).lead({ city: ranked[0].name, value: round(ranked[0].value), count: ranked.length });
-  } else if (def) {
-    try {
-      ranked = await buildRows(slug as Exclude<NewsTopic, "weather">);
-    } catch {
-      ranked = [];
-    }
-    if (ranked[0]) lead = p(`${def.key}.lead`, { city: ranked[0].name, value: round(ranked[0].value), count: ranked.length });
+  if (ranked[0]) {
+    lead = bl
+      ? bundeslandCopy(bl, lang).lead({ city: ranked[0].name, value: round(ranked[0].value), count: ranked.length })
+      : def
+        ? p(`${def.key}.lead`, { city: ranked[0].name, value: round(ranked[0].value), count: ranked.length })
+        : lead;
   }
 
   // FAQ, per METRIC rather than per page. The generic set below interpolates the topic into the
@@ -414,7 +443,10 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
     a: p(`news.faqA${i}`, { topic: topicLabel }),
   }));
 
-  const nowIso = new Date().toISOString();
+  // The ranking's OWN production time, not the render time. With the last-known-good fallback a
+  // page can legitimately serve an hour-old ranking, and both the visible "as of" line and
+  // NewsArticle.dateModified have to say so rather than claim the numbers are from this second.
+  const nowIso = rankedAt.at;
   const publishedIso = `${CONTENT_EPOCH}T00:00:00.000Z`;
   const topicImage = ogCityImage(title, "", heroLang ?? "en", title, { eyebrow: ogLabel, kind: "news" })[0].url;
   const ld = jsonLdScript([
