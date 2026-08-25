@@ -1768,12 +1768,12 @@
     "leadEmpty": "Vilket hörn av Taiwan känns mest tryckande i natt — Chiananslätten eller Taichungbäckenet? När daggpunktsvärdena kommer in sorterar denna liveranking Kaohsiung, Tainan, Chiayi, Taichung med flera efter hur tung luften är."
   },
   "mugginess-thailand": {
-    "title": "Tryckande luft i Thailand — fuktighetsranking live",
+    "title": "Kvavt i Thailand — live-ranking av daggpunkten",
     "label": "Thailand",
-    "metaTitle": "Tryckande luft i Thailand — var luften är mest kvav live",
-    "metaDesc": "Live-ranking över tryckande luft i Thailand: var luften känns mest kvav just nu, mätt i daggpunkt, från Bangkok till söder, uppdaterad varje timme.",
-    "leadCity": "Kvavast i Thailand just nu är {city}, med en daggpunkt på {value} °C. I den klibbiga tropikluften från Bangkok till söder listar denna liveranking de {count} städer där luften är mest tryckande, uppdaterad varje timme.",
-    "leadEmpty": "Var är luften mest kvav i Thailand just nu — i Bangkok eller i söder? Så snart mätvärden kommer in sorterar denna liveranking Bangkok, Nonthaburi, Hat Yai, Pattaya med flera efter daggpunkt."
+    "metaTitle": "Kvavt i Thailand — var luften känns tyngst",
+    "metaDesc": "Live-ranking av daggpunkten i Thailand: var luften är mest tryckande just nu, från halvön som aldrig torkar upp till den svala årstiden i norr, uppdaterad varje timme.",
+    "leadCity": "Ingenstans i Thailand känns luften så tung som i {city} just nu, med en daggpunkt på {value} °C. Landet lägger två fuktklimat på samma karta: från november drar nordostmonsunen in torr kontinentalluft över norr, och Chiang Mai och Udon Thani svalnar på riktigt efter mörkrets inbrott, medan halvön ligger mellan två varma hav och aldrig får den pausen. {count} städer, omsorterade varje timme.",
+    "leadEmpty": "Bangkoks tyngsta timmar är inte dess hetaste. Värmen toppar tidigt på eftermiddagen, men daggpunkten håller i sig hela kvällen, och innerstadens kvarter ger tillbaka efter mörkrets inbrott det betongen tog upp under dagen. Så snart mätvärdena kommer in placerar den här rankingen Bangkok, Nonthaburi, Hat Yai, Pattaya och fler efter hur tryckande luften känns."
   },
   "mugginess-usa": {
     "title": "Tryckande luft i USA — fuktighetsranking live",

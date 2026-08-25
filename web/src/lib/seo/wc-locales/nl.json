@@ -1784,12 +1784,12 @@
     "leadEmpty": "Welke hoek van Taiwan voelt vannacht het drukkendst — de Chiananvlakte of het bekken van Taichung? Zodra de dauwpuntmetingen binnenkomen, sorteert deze live ranglijst Kaohsiung, Tainan, Chiayi, Taichung en meer op hoe zwaar de lucht is."
   },
   "mugginess-thailand": {
-    "title": "Benauwdheid in Thailand — live vochtigheidsranglijst",
+    "title": "Benauwdheid in Thailand — live dauwpuntranglijst",
     "label": "Thailand",
-    "metaTitle": "Benauwdheid in Thailand — waar de lucht het drukkendst aanvoelt",
-    "metaDesc": "Live benauwdheidsranglijst voor Thailand: waar de lucht op dit moment het drukkendst aanvoelt, op basis van het dauwpunt, van Bangkok tot het zuiden, elk uur bijgewerkt.",
-    "leadCity": "De benauwdste plek in Thailand is nu {city}, met een dauwpunt van {value} °C. In de plakkerige tropische lucht van Bangkok tot het zuiden toont deze live ranglijst de {count} steden waar de lucht het drukkendst aanvoelt, elk uur bijgewerkt.",
-    "leadEmpty": "Waar is het in Thailand nu het benauwdst — Bangkok of het zuiden? Zodra er metingen binnenkomen, sorteert deze live ranglijst Bangkok, Nonthaburi, Hat Yai, Pattaya en meer op dauwpunt."
+    "metaTitle": "Benauwdheid in Thailand — waar de lucht het zwaarst hangt",
+    "metaDesc": "Live dauwpuntranglijst voor Thailand: waar de lucht nu het drukkendst is, van het schiereiland dat nooit opdroogt tot het koele seizoen in het noorden, elk uur bijgewerkt.",
+    "leadCity": "Nergens in Thailand hangt de lucht nu zo zwaar als in {city}: een dauwpunt van {value} °C. Het land stapelt twee vochtklimaten op één kaart — vanaf november trekt de noordoostmoesson droge continentale lucht over het noorden, en koelen Chiang Mai en Udon Thani 's nachts echt af, terwijl het schiereiland tussen twee warme zeeën ligt en die adempauze nooit krijgt. {count} steden, elk uur opnieuw gesorteerd.",
+    "leadEmpty": "De zwaarste uren van Bangkok zijn niet de heetste. De hitte piekt in het begin van de middag, maar het dauwpunt houdt de hele avond stand, en de binnenwijken geven na zonsondergang terug wat hun beton overdag heeft opgenomen. Zodra er metingen binnenkomen, zet deze live ranglijst Bangkok, Nonthaburi, Hat Yai, Pattaya en meer op volgorde van hoe drukkend de lucht aanvoelt."
   },
   "mugginess-usa": {
     "title": "Benauwdheid in de VS — live vochtigheidsranglijst",

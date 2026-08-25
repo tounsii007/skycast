@@ -1784,12 +1784,12 @@
     "leadEmpty": "Tajvan melyik sarka a legnyomasztóbb ma este — a Csianan-síkság vagy a tajcsungi medence? Amint megérkeznek a harmatpontadatok, ez az élő ranglista a levegő nehézsége szerint sorolja Kaohsziungot, Tainant, Csiajit, Tajcsungot és a többit."
   },
   "mugginess-thailand": {
-    "title": "Fülledtség Thaiföldön — élő páratartalom-ranglista",
+    "title": "Fülledtség Thaiföldön — élő harmatpont-rangsor",
     "label": "Thaiföld",
-    "metaTitle": "Fülledtség Thaiföldön — hol a legnyomasztóbb a levegő élőben",
-    "metaDesc": "Élő fülledtségranglista Thaiföldről: hol a legnyomasztóbb most a levegő a harmatpont szerint, Bangkoktól délig, óránként frissítve.",
-    "leadCity": "Thaiföld legfülledtebb helye jelenleg {city}, ahol a harmatpont {value} °C. A Bangkoktól délig ragadós trópusi levegőben ez az élő ranglista azt a {count} várost sorolja fel, ahol a levegő a legnyomasztóbb, óránként frissítve.",
-    "leadEmpty": "Hol a legfülledtebb most Thaiföld — Bangkokban vagy délen? Amint megérkeznek a mérések, ez az élő ranglista harmatpont szerint rangsorolja Bangkokot, Nonthaburit, Hat Yait, Pattayát és a többit."
+    "metaTitle": "Fülledtség Thaiföldön — hol nehezebb a levegő",
+    "metaDesc": "Élő harmatpont-rangsor Thaiföldről: hol a legnyomasztóbb most a levegő, a soha ki nem száradó félszigettől az északi hűvös évszakig, óránként frissítve.",
+    "leadCity": "Sehol Thaiföldön nem nehezebb most a levegő, mint {city} városában: a harmatpont {value} °C. Az ország két nedvességklímát rak egyetlen térképre: novembertől az északkeleti monszun száraz szárazföldi levegőt húz az északi országrész fölé, és Csiangmaj meg Udonthani sötétedés után valóban lehűl, míg a félsziget két meleg tenger közé szorulva ezt a szünetet soha nem kapja meg. {count} város, óránként újrarendezve.",
+    "leadEmpty": "Bangkok legnehezebb órái nem a legforróbbak. A hőség kora délután tetőzik, a harmatpont viszont kitart egész este, és a belső kerületek sötétedés után visszaadják, amit a betonjuk napközben magába szívott. Amint megérkeznek a mérések, ez az élő rangsor Bangkokot, Nonthaburit, Hat Yait, Pattayát és a többieket aszerint sorolja be, mennyire nyomasztó a levegő."
   },
   "mugginess-usa": {
     "title": "Fülledtség az Egyesült Államokban — élő páratartalom-ranglista",

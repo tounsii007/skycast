@@ -1784,12 +1784,12 @@
     "leadEmpty": "Mikä kolkka Taiwania tuntuu tänä yönä tukalimmalta – Chiananin tasanko vai Taichungin allas? Kun kastepistelukemat saapuvat, tämä reaaliaikainen listaus järjestää Kaohsiungin, Tainanin, Chiayin, Taichungin ja muut ilman raskauden mukaan."
   },
   "mugginess-thailand": {
-    "title": "Tunkkaisuus Thaimaassa — reaaliaikainen kosteuslistaus",
+    "title": "Helteinen kosteus Thaimaassa — kastepisteen live-listaus",
     "label": "Thaimaa",
-    "metaTitle": "Tunkkaisuus Thaimaassa — missä ilma on tukalinta juuri nyt",
-    "metaDesc": "Thaimaan reaaliaikainen tunkkaisuuslistaus: missä ilma tuntuu tukalimmalta juuri nyt kastepisteen mukaan, Bangkokista etelään, päivittyy tunneittain.",
-    "leadCity": "Juuri nyt Thaimaan tunkkaisin paikka on {city}, jonka kastepiste on {value} °C. Tahmeassa trooppisessa ilmassa Bangkokista etelään tämä reaaliaikainen listaus kokoaa {count} kaupunkia, joissa ilma on tukalinta, ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Thaimaa on tunkkaisimmillaan juuri nyt — Bangkokissa vai etelässä? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Bangkokin, Nonthaburin, Hat Yain, Pattayan ja muut kastepisteen mukaan."
+    "metaTitle": "Helteinen kosteus Thaimaassa — missä ilma tuntuu raskaimmalta",
+    "metaDesc": "Thaimaan kastepistelistaus reaaliajassa: missä ilma on juuri nyt tukalinta, niemimaalta joka ei koskaan kuivu, pohjoisen viileään kauteen, päivittyy tunneittain.",
+    "leadCity": "Missään Thaimaassa ilma ei tunnu yhtä raskaalta kuin kaupungissa {city} juuri nyt: kastepiste {value} °C. Maa latoo samalle kartalle kaksi kosteusilmastoa: marraskuusta alkaen koillismonsuuni vetää kuivaa mannerilmaa pohjoisen ylle, ja Chiang Mai ja Udon Thani viilenevät pimeän tultua oikeasti, kun taas niemimaa makaa kahden lämpimän meren välissä eikä saa sitä taukoa koskaan. {count} kaupunkia, järjestys uusitaan joka tunti.",
+    "leadEmpty": "Bangkokin raskaimmat tunnit eivät ole sen kuumimmat. Helle huipentuu iltapäivän alussa, mutta kastepiste pitää pintansa läpi illan, ja keskustan korttelit antavat pimeän tultua takaisin sen, minkä betoni imi päivän mittaan. Heti kun mittaukset saapuvat, tämä listaus asettaa Bangkokin, Nonthaburin, Hat Yain, Pattayan ja muut sen mukaan, kuinka tukalalta ilma tuntuu."
   },
   "mugginess-usa": {
     "title": "Tunkkaisuus Yhdysvalloissa — reaaliaikainen kosteuslistaus",

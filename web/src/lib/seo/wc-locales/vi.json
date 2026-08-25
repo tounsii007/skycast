@@ -1784,12 +1784,12 @@
     "leadEmpty": "Đêm nay nơi nào của Đài Loan bức bối nhất — đồng bằng Gia Nam hay bồn địa Đài Trung? Khi có số liệu điểm sương, bảng xếp hạng trực tiếp này sẽ sắp Cao Hùng, Đài Nam, Gia Nghĩa, Đài Trung và nhiều nơi khác theo độ nặng của không khí."
   },
   "mugginess-thailand": {
-    "title": "Oi bức ở Thái Lan — Bảng xếp hạng độ ẩm trực tiếp",
+    "title": "Oi bức ở Thái Lan — bảng xếp hạng điểm sương trực tiếp",
     "label": "Thái Lan",
-    "metaTitle": "Oi bức ở Thái Lan — nơi không khí ngột ngạt nhất trực tiếp",
-    "metaDesc": "Bảng xếp hạng oi bức trực tiếp của Thái Lan: nơi không khí ngột ngạt nhất ngay lúc này, tính theo điểm sương, từ Bangkok xuống miền nam, cập nhật mỗi giờ.",
-    "leadCity": "Nơi oi bức nhất Thái Lan hiện giờ là {city}, với điểm sương {value} °C. Trong không khí nhiệt đới ẩm dính từ Bangkok xuống miền nam, bảng xếp hạng trực tiếp này liệt kê {count} thành phố có không khí ngột ngạt nhất, cập nhật mỗi giờ.",
-    "leadEmpty": "Thái Lan đang oi bức nhất nơi đâu — Bangkok hay miền nam? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Bangkok, Nonthaburi, Hat Yai, Pattaya và nhiều nơi khác theo điểm sương."
+    "metaTitle": "Oi bức ở Thái Lan — nơi không khí nặng nhất",
+    "metaDesc": "Bảng xếp hạng điểm sương trực tiếp cho Thái Lan: nơi nào không khí ngột ngạt nhất lúc này, từ bán đảo chẳng bao giờ khô ráo đến mùa mát ở miền bắc, cập nhật hằng giờ.",
+    "leadCity": "Không nơi nào ở Thái Lan không khí nặng như {city} lúc này, với điểm sương {value} °C. Đất nước này xếp hai kiểu khí hậu ẩm lên cùng một tấm bản đồ: từ tháng Mười một, gió mùa đông bắc đưa khối khí lục địa khô lên miền bắc, Chiang Mai và Udon Thani về đêm mát thật sự, còn dải bán đảo nằm giữa hai vùng biển ấm thì chẳng bao giờ có được quãng nghỉ ấy. {count} thành phố, sắp lại mỗi giờ.",
+    "leadEmpty": "Những giờ khó chịu nhất ở Bangkok không phải là những giờ nóng nhất. Nhiệt độ đạt đỉnh vào đầu giờ chiều, nhưng điểm sương giữ nguyên suốt buổi tối, và các quận trung tâm sau khi trời tối lại trả về cái mà lớp bê tông đã hút vào cả ngày. Ngay khi có số liệu, bảng xếp hạng sẽ đặt Bangkok, Nonthaburi, Hat Yai, Pattaya và nhiều nơi khác theo mức nặng của không khí."
   },
   "mugginess-usa": {
     "title": "Oi bức ở Hoa Kỳ — Bảng xếp hạng độ ẩm trực tiếp",

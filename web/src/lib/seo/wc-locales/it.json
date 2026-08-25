@@ -1784,12 +1784,12 @@
     "leadEmpty": "Quale angolo di Taiwan è più opprimente stanotte — la piana di Chianan o il bacino di Taichung? Quando arrivano i valori del punto di rugiada, questa classifica in diretta ordina Kaohsiung, Tainan, Chiayi, Taichung e altre città per pesantezza dell'aria."
   },
   "mugginess-thailand": {
-    "title": "Afa in Thailandia — Classifica umidità in diretta",
+    "title": "Afa in Thailandia — classifica del punto di rugiada in tempo reale",
     "label": "Thailandia",
-    "metaTitle": "Afa in Thailandia — dove l'aria è più opprimente in diretta",
-    "metaDesc": "Classifica dell'afa in tempo reale per la Thailandia: dove l'aria è più opprimente in questo momento, in base al punto di rugiada, da Bangkok al sud, aggiornata ogni ora.",
-    "leadCity": "La località più afosa della Thailandia in questo momento è {city}, con un punto di rugiada di {value} °C. Nell'aria tropicale appiccicosa da Bangkok al sud, questa classifica in diretta elenca le {count} città in cui l'aria è più opprimente, aggiornata ogni ora.",
-    "leadEmpty": "Dove c'è più afa in Thailandia in questo momento, a Bangkok o nel sud? Appena arrivano i dati, questa classifica in diretta ordina Bangkok, Nonthaburi, Hat Yai, Pattaya e altre città per punto di rugiada."
+    "metaTitle": "Afa in Thailandia — dove l'aria pesa di più",
+    "metaDesc": "Classifica del punto di rugiada in tempo reale per la Thailandia: dove l'aria è più opprimente adesso, dalla penisola che non asciuga mai alla stagione fresca del nord, aggiornata ogni ora.",
+    "leadCity": "In nessun posto della Thailandia l'aria pesa quanto a {city} in questo momento, con un punto di rugiada di {value} °C. Il paese sovrappone due climi di umidità sulla stessa mappa: da novembre il monsone di nord-est porta aria continentale secca sul nord, e Chiang Mai e Udon Thani si rinfrescano davvero dopo il tramonto, mentre la penisola, stretta fra due mari caldi, quella tregua non la riceve mai. {count} città, riordinate ogni ora.",
+    "leadEmpty": "Le ore più dure di Bangkok non sono le più calde. Il caldo culmina nel primo pomeriggio, ma il punto di rugiada regge per tutta la sera, e i quartieri centrali restituiscono di notte ciò che il loro cemento ha assorbito di giorno. Appena arrivano i dati, questa classifica in tempo reale mette Bangkok, Nonthaburi, Hat Yai, Pattaya e altre in ordine di quanto opprimente sia l'aria."
   },
   "mugginess-usa": {
     "title": "Afa negli Stati Uniti — Classifica umidità in diretta",

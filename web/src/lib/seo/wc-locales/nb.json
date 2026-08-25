@@ -1768,12 +1768,12 @@
     "leadEmpty": "Hvor på Taiwan kjennes lufta mest trykkende i kveld — på Chianan-sletta eller i Taichung-bassenget? Så snart duggpunktsmålingene foreligger, sorterer denne sanntidsrangeringen Kaohsiung, Tainan, Chiayi, Taichung og flere etter hvor tung lufta er."
   },
   "mugginess-thailand": {
-    "title": "Lummer luft i Thailand — sanntids fuktighetsrangering",
+    "title": "Trykkende luft i Thailand — direkte duggpunktrangering",
     "label": "Thailand",
-    "metaTitle": "Lummer luft i Thailand — hvor luften er mest trykkende i sanntid",
-    "metaDesc": "Sanntids rangering av lummer luft i Thailand: hvor luften føles mest trykkende akkurat nå, målt ved duggpunkt, fra Bangkok til sør, oppdatert hver time.",
-    "leadCity": "Det lummerste stedet i Thailand akkurat nå er {city}, med et duggpunkt på {value} °C. I den klamme tropeluften fra Bangkok til sør lister denne sanntidsrangeringen de {count} byene der luften er mest trykkende, oppdatert hver time.",
-    "leadEmpty": "Hvor er det lummerst i Thailand nå — Bangkok eller sør? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Bangkok, Nonthaburi, Hat Yai, Pattaya og flere etter duggpunkt."
+    "metaTitle": "Trykkende luft i Thailand — hvor lufta kjennes tyngst",
+    "metaDesc": "Direkte duggpunktrangering for Thailand: hvor lufta er mest trykkende nå, fra halvøya som aldri tørker opp til den kjølige årstiden i nord, oppdatert hver time.",
+    "leadCity": "Ingen steder i Thailand kjennes lufta så tung som i {city} akkurat nå, med et duggpunkt på {value} °C. Landet legger to fuktklimaer på samme kart: fra november trekker nordøstmonsunen tørr fastlandsluft inn over nord, og Chiang Mai og Udon Thani kjøler seg virkelig ned etter mørkets frembrudd, mens halvøya ligger mellom to varme hav og aldri får den pausen. {count} byer, omsortert hver time.",
+    "leadEmpty": "Bangkoks tyngste timer er ikke de varmeste. Varmen topper seg tidlig på ettermiddagen, men duggpunktet holder gjennom hele kvelden, og bydelene i sentrum gir tilbake etter mørkets frembrudd det betongen tok opp gjennom dagen. Så snart målingene kommer inn, setter denne rangeringen Bangkok, Nonthaburi, Hat Yai, Pattaya og flere i rekkefølge etter hvor trykkende lufta kjennes."
   },
   "mugginess-usa": {
     "title": "Lummer luft i USA — sanntids fuktighetsrangering",

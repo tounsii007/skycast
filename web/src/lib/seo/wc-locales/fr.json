@@ -1784,12 +1784,12 @@
     "leadEmpty": "Quel coin de Taïwan est le plus oppressant ce soir — la plaine de Chianan ou le bassin de Taichung ? Dès l'arrivée des relevés de point de rosée, ce classement en direct trie Kaohsiung, Tainan, Chiayi, Taichung et d'autres selon la lourdeur de l'air."
   },
   "mugginess-thailand": {
-    "title": "Air lourd en Thaïlande — classement humidité en direct",
+    "title": "Air lourd en Thaïlande — classement du point de rosée en direct",
     "label": "Thaïlande",
-    "metaTitle": "Air lourd en Thaïlande — où l'atmosphère est la plus étouffante en direct",
-    "metaDesc": "Classement de l'air lourd en direct pour la Thaïlande : où l'atmosphère est la plus étouffante en ce moment, selon le point de rosée, de Bangkok au Sud, actualisé chaque heure.",
-    "leadCity": "L'endroit le plus moite de Thaïlande est actuellement {city}, avec un point de rosée de {value} °C. Dans l'air tropical poisseux, de Bangkok au Sud, ce classement en direct recense les {count} villes où l'air est le plus étouffant, actualisé chaque heure.",
-    "leadEmpty": "Où l'air est-il le plus lourd en Thaïlande en ce moment — à Bangkok ou dans le Sud ? Dès l'arrivée des relevés, ce classement en direct trie Bangkok, Nonthaburi, Hat Yai, Pattaya et d'autres par point de rosée."
+    "metaTitle": "Air lourd en Thaïlande — où l'air pèse le plus",
+    "metaDesc": "Classement du point de rosée en direct pour la Thaïlande : où l'air est le plus étouffant en ce moment, de la péninsule qui ne sèche jamais à la saison fraîche du nord, mis à jour chaque heure.",
+    "leadCity": "Nulle part en Thaïlande l'air n'est aussi lourd qu'à {city} en ce moment, avec un point de rosée de {value} °C. Le pays superpose deux climats d'humidité sur une même carte : à partir de novembre, la mousson du nord-est fait glisser de l'air continental sec sur le nord, et Chiang Mai comme Udon Thani se rafraîchissent vraiment la nuit, tandis que la péninsule, coincée entre deux mers chaudes, n'obtient jamais ce répit. {count} villes, reclassées chaque heure.",
+    "leadEmpty": "Les heures les plus dures de Bangkok ne sont pas les plus chaudes. La chaleur culmine en début d'après-midi, mais le point de rosée tient toute la soirée, et les quartiers centraux restituent la nuit ce que leur béton a emmagasiné le jour. Dès que les relevés arrivent, ce classement en direct place Bangkok, Nonthaburi, Hat Yai, Pattaya et d'autres selon la lourdeur de l'air."
   },
   "mugginess-usa": {
     "title": "Air lourd aux États-Unis — classement humidité en direct",
