@@ -50,6 +50,13 @@ const claimsFor = (slug) => {
   return CLAIM_TOKENS.filter((t) => en.includes(t));
 };
 
+// Agglutinative languages attach case suffixes to proper nouns and may alter the final vowel doing
+// it: Hungarian writes "az Open-Meteón keresztül", lengthening the o to ó. That is correct Hungarian
+// and the claim is plainly still there, so the comparison strips combining marks from both sides
+// before looking for the token. It does not weaken the check — CAMS, PM10 and US AQI carry no
+// diacritics, and the degree sign is not a combining mark, so a genuinely dropped claim still fails.
+const deaccent = (s) => s.normalize("NFD").replace(/\p{M}+/gu, "");
+
 const MOJIBAKE = /[Â-ô][-¿]{1,3}/g;
 const isMojibake = (run) => {
   try {
@@ -134,9 +141,9 @@ for (const file of files.sort()) {
       else seen.set(e[a], `${slug}.${a}`);
     }
 
-    const all = FIELDS.map((f) => e[f]).join(" ");
+    const all = deaccent(FIELDS.map((f) => e[f]).join(" "));
     for (const token of claimsFor(slug)) {
-      if (!all.includes(token)) bad(slug, `dropped the claim "${token}" the English states`);
+      if (!all.includes(deaccent(token))) bad(slug, `dropped the claim "${token}" the English states`);
     }
 
     for (const f of FIELDS) {

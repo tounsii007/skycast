@@ -1,0 +1,154 @@
+{
+ "heat": {
+  "q1": "Mit mér a(z) {topic} rangsor?",
+  "a1": "A levegő hőmérsékletét úgy, ahogyan éppen most van, minden város saját koordinátáin, °C-ban — nem a nap előrejelzett maximumát és nem a szomszéd településről kölcsönvett állomásmérést. A rendezés a legmelegebbel kezdődik, így az élen az a hely áll, amelyik ebben a pillanatban a legforróbb, nem az, amelyiknél a csúcsot később várják.",
+  "q2": "Milyen gyakran változik a(z) {topic}?",
+  "a2": "Az élő előrejelzés ütemében, tehát nagyjából óránként, és a sorrend valóban mozog: egy belföldi város, amely délután gyorsan emelkedik, megelőz egy tengerpartit, amely egész délelőtt vezetett. Naponta kétszer elolvasva két különböző listát ad.",
+  "q3": "Honnan származik a(z) {topic} mögötti hőmérséklet?",
+  "a3": "A globális numerikus időjárási modellekből az Open-Meteón keresztül, a MET Norway modelljével beugróként, amikor az Open-Meteo korlátozva van. Mindkettő minden város pontos szélességi és hosszúsági fokán számol, így egy nagy agglomeráció és a mellette lévő kis település saját számokat kap."
+ },
+ "cold": {
+  "q1": "Mit mér a(z) {topic} rangsor?",
+  "a1": "A levegő jelenlegi hőmérsékletét °C-ban, a leghidegebbtől — a hőségrangsor fordítottját, ugyanabból a mezőből. Ez a kinti hőmérséklet abban a pillanatban, amikor olvasod, nem az éjszakai minimum: egy téli nap leghidegebb órája többnyire hajnalra esik, ezért egy déli és egy virradat előtti rangsor elég másképp néz ki.",
+  "q2": "Milyen gyakran változik a(z) {topic}?",
+  "a2": "Óránként, az élő előrejelzéssel. A hidegrangsorok inkább napi, mint heti ritmust követnek, mert a legmélyebb hideg éjjel gyűlik össze védett völgyekben, és napkelte után egy-két órával szétoszlik.",
+  "q3": "Honnan származik a(z) {topic} mögötti hőmérséklet?",
+  "a3": "Ugyanazokból a globális modellekből, amelyek a Weathervio minden előrejelzését hajtják, az Open-Meteón át, MET Norway tartalékkal. A magas völgyek és medencék rendszerint nyernek, és mivel minden várost a saját koordinátáin számolunk, nem regionális átlagon, ezek a hidegzugok nem simulnak el."
+ },
+ "wind": {
+  "q1": "Mit mér a(z) {topic} rangsor?",
+  "a1": "A tartós szél sebességét km/h-ban minden városnál éppen most — az egyenletes szelet, nem a csúcslökést, amely tipikusan egyharmaddal-felével magasabb. A rendezés a legerősebbel kezdődik, így egy kitett part ugyanazon vihar alatt rendszerint a belföldi város fölött áll.",
+  "q2": "Milyen gyakran változik a(z) {topic}?",
+  "a2": "Óránként. A szél a legmozgékonyabb ezek közül: egy országon átvonuló front néhány óra alatt átrendezi az egész listát, ahogy elhalad, és aki reggelinél vezet, estére gyakran messze van a csúcstól.",
+  "q3": "Honnan származik a(z) {topic} mögötti szélsebesség?",
+  "a3": "A globális modellekből az Open-Meteón át, a MET Norway nagy felbontású modelljével ott, ahol lefedi a területet — ami a szélnél többet nyom, mint a legtöbb mezőnél, mert a domborzat tereli, és egy durva rács éppen azokat a völgyeket és fokokat simítja el, amelyek felgyorsítják."
+ },
+ "uv": {
+  "q1": "Mit mér a(z) {topic} rangsor?",
+  "a1": "Az UV-indexet a napi maximumán — a csúcsot, amelyet a nap a valódi dél körül ér el, nem az értéket abban a pillanatban, amikor megnyitod az oldalt. Ez szándékos: a szám, amely alapján tervezni érdemes, az, aminek a nap közepén ki leszel téve, és mire mérhetővé válik, a terhelés már megtörtént.",
+  "q2": "Milyen gyakran változik a(z) {topic}?",
+  "a2": "A csúcs napi szám, amelyet az órás előrejelzési ciklus frissít, ahogy a modell felhőzete változik. Napról napra az évszakkal és a napmagassággal mozdul, így a rangsor sokkal nyugodtabb, mint a szél- vagy esőlisták.",
+  "q3": "Honnan származik a(z) {topic} mögötti UV-index?",
+  "a3": "Az előrejelzési modellekből az Open-Meteón át, amelyek a napmagasságból, az ózonoszlopból és a modellezett felhőzetből vezetik le. A tengerszint feletti magasság érezhetően emeli — nagyjából egytizeddel ezer méterenként —, és ezért állnak a hegyi települések a tengerpartiak fölött azonos szélességen."
+ },
+ "aqi": {
+  "q1": "Mit mér a(z) {topic} rangsor?",
+  "a1": "A levegőminőséget a US AQI skálán, egy 0–500 indexen, amely az adott pillanatban legrosszabb szennyezőt — általában a finom szálló port vagy az ózont — veszi, és éppen azt jelenti. Egy város így vezetheti ezt a rangsort egy nyári ózonos délutánon, és vezetheti újra télen a fafüst miatt, teljesen más okból.",
+  "q2": "Milyen gyakran változik a(z) {topic}?",
+  "a2": "Óránként. A levegőminőségnek határozott napi menete van: a forgalom reggel és este tetőzik, az ózon egy napos délután során épül fel, és egy téli inverzió napokig helyben tarthat mindent anélkül, hogy a rangsor érdemben mozdulna.",
+  "q3": "Honnan származnak a(z) {topic} mögötti levegőadatok?",
+  "a3": "A Copernicus CAMS-tól, az európai légkörfigyelő szolgálattól, az Open-Meteo levegőminőségi API-ján keresztül. Ezek rácsra modellezett koncentrációk, nem pedig egy adott útszéli mérő leolvasásai: a város fölötti levegőt írják le, nem az egyik kereszteződésének levegőjét."
+ },
+ "pollen": {
+  "q1": "Mit mér a(z) {topic} rangsor?",
+  "a1": "A levegő pollenkoncentrációját a CAMS pollenmodelljéből, a legmagasabbtól. Lefedi a szezon fő allergén taxonjait — nyírt és más fákat tavasszal, füveket kora nyáron, parlagfüvet és ürmöt későn —, így az élen álló város nemcsak mennyiségben változik, hanem abban is, melyik pollen teszi oda.",
+  "q2": "Milyen gyakran változik a(z) {topic}?",
+  "a2": "Óránként az előrejelzési ciklusban, bár alatta szezonális ritmus fut. Egy napon belül a száraz meleg délutánok enyhe szellővel hordják a legtöbbet; az eső egy óra alatt kimossa a levegőt, és több hellyel lejjebb vihet egy várost.",
+  "q3": "Honnan származnak a(z) {topic} mögötti pollenadatok?",
+  "a3": "A CAMS európai pollenmodelljéből az Open-Meteón át, ebben a rétegben az egyetlen forrásból, amely pollent hoz: a MET Norway nem modellezi. A CAMS pollentartománya Európa, így a rangsor európai városokra értelmes, máshol vékony vagy üres."
+ },
+ "dust": {
+  "q1": "Mit mér a(z) {topic} rangsor?",
+  "a1": "A sivatagi por koncentrációját µg/m³-ben — magát a modellezett ásványi port, nem az össz-PM10-et. Épp ebben áll az oldal értelme: a PM10 egy kupacba dobja a port a közlekedés és az égés részecskéivel, így egy városnak lehet rossz PM10-e és szinte semmi pora, vagy fekhet valódi porcsóva alatt, amelyet egy általános szennyezettségi index alig jegyez fel szokatlanként.",
+  "q2": "Milyen gyakran változik a(z) {topic}?",
+  "a2": "Óránként. A porkitörés utazó esemény, nem helyi állapot: egy sivatagról felemelt csóva egy éjszaka alatt átkelhet egy tengeren, egy-két napra több várost a rangsor élére állíthat, és a hét végére eltűnhet.",
+  "q3": "Honnan származnak a(z) {topic} mögötti poradatok?",
+  "a3": "A Copernicus CAMS pormezőjéből az Open-Meteo levegőminőségi API-ján át — ugyanabból a modellből, amely a szaharai port követi a Földközi-tenger fölött. Mivel modell és nem mérőhálózat, magukat a forrásterületeket is lefedi, ahol a talajszintű műszerek ritkák."
+ },
+ "rain": {
+  "q1": "Mit mér a(z) {topic} rangsor?",
+  "a1": "A legerősebb egyetlen negyedórányi esőt, amely nagyjából a következő három órában várható, milliméterben — a csúcszáport, nem az időszak összegét. A modell 15 perces csapadéksorából olvassuk le, így egy város, amelyre egyetlen heves tízperces felhőszakadás vár, afölött áll, ahol egész délután egyenletes gyenge esőt jeleznek.",
+  "q2": "Milyen gyakran változik a(z) {topic}?",
+  "a2": "Óránként, és ez az oldal legszeszélyesebb rangsora. Egy zivatarcella nem él ki egy órát sem; a most vezető város fölött a következő frissítésnél talán semmi sem esik, miközben egy addig száraz település az első helyre lépett.",
+  "q3": "Honnan származik a(z) {topic} mögötti esőelőrejelzés?",
+  "a3": "Az előrejelzési modellek 15 perces csapadékmezőiből az Open-Meteón át. Ez a felbontás nem minden modellnél és nem minden régióban áll rendelkezésre, így a rangsor ott a legélesebb, ahol nagy felbontású helyi modell fedi a területet, és durvább ott, ahol csak globális ér el."
+ },
+ "snow": {
+  "q1": "Mit mér a(z) {topic} rangsor?",
+  "a1": "A friss havat centiméterben, hét napos ablakban összegezve — mennyi új hó esett, nem azt, milyen mély a talajon fekvő réteg. Egy kétméteres alapú, csendes hetet töltő síterep az alatt a település alatt áll, amely épp 20 cm-t kapott egy éjszaka alatt, és ennek az oldalnak a kérdésére ez a helyes válasz.",
+  "q2": "Milyen gyakran változik a(z) {topic}?",
+  "a2": "Óránként az előrejelzési ciklusban, de a hét napos ablak lassúvá teszi: egyetlen vihar több napra az élen tarthat egy várost, és a lista igazán csak a következő rendszer érkezésekor fordul meg.",
+  "q3": "Honnan származik a(z) {topic} mögötti havazás?",
+  "a3": "Az előrejelzési modellekből az Open-Meteón át, MET Norway-jal ott, ahol lefedi a területet — ami a hegyekben számít, mert a havazás meredeken függ a magasságtól, és egy durva rács egy egész völgyet olyan szintre tesz, amellyel nem rendelkezik."
+ },
+ "warmNight": {
+  "q1": "Mit mér a(z) {topic} rangsor?",
+  "a1": "Az éjszaka minimumát °C-ban, a legmelegebbtől — azt a küszöböt, amely alá a város nem süllyed, a maximum helyett, amelyet elér. A trópusi éjszaka, megállapodás szerint az, amely 20 °C felett marad, az a szám, amely eldönti, alszanak-e az emberek, és az egyetlen hőségmérték, amelyet egy nappali maximum sosem mutat.",
+  "q2": "Milyen gyakran változik a(z) {topic}?",
+  "a2": "Óránként frissül az előrejelzéssel, de a mögöttes szám egy éjszakára vonatkozik. A rangsora lassabban mozog, mint a nappali hőségé: a sűrűn beépített központok és a partok éjszakáról éjszakára tartják a meleget, míg a belföldi települések megbízhatóan lehűlnek.",
+  "q3": "Honnan származik a(z) {topic} mögötti minimumhőmérséklet?",
+  "a3": "A globális modellekből az Open-Meteón át, MET Norway tartalékkal, minden város saját koordinátáin. Figyelem: ez a pontra modellezett érték, nem városi tetőről vett leolvasás, ezért a belvárosok legélesebb hőszigethatásai alábecsültek."
+ },
+ "feels": {
+  "q1": "Mit mér a(z) {topic} rangsor?",
+  "a1": "A hőérzeti hőmérsékletet °C-ban — milyennek hat a levegő, ha a nedvességet, a szelet és a sugárzást beszámítjuk, nem azt, amit egy árnyékban lévő hőmérő mutat. Párás hőségben a hőérzeti érték jóval a tényleges hőmérséklet fölött van, mert az izzadság rosszul párolog, ha a levegő amúgy is közel van a telítettséghez.",
+  "q2": "Milyen gyakran változik a(z) {topic}?",
+  "a2": "Óránként. Egyetlen délután alatt elválhat a tiszta hőmérséklet rangsorától: ha felélénkül a tengeri szél, a hőérzeti érték esik, miközben a mért hőmérséklet tartja magát — egy parti város tehát lecsúszik ezen a listán anélkül, hogy egyetlen fokot is hűlt volna.",
+  "q3": "Honnan származik a(z) {topic} mögötti hőérzeti hőmérséklet?",
+  "a3": "Az előrejelzési modellek számítják hőmérsékletből, relatív páratartalomból, szélsebességből és sugárzásból, és az Open-Meteo szállítja. Mivel négy mezőt hajt egyetlen számba, két, a rangsorban egymás mellett álló városnál egészen más okból lehet magas."
+ },
+ "mugginess": {
+  "q1": "Mit mér a(z) {topic} rangsor?",
+  "a1": "A harmatpontot °C-ban, nem a relatív páratartalmat — és ezen a különbségen áll az oldal. A relatív páratartalom olyan arány, amely éjjel már csak azért nő, mert a levegő hűl; 90 % hajnalban tökéletesen kellemes lehet. A harmatpont azt méri, mennyi vizet tart valóban a levegő: nagyjából 20 °C fölött fülledtté válik, bármit mond is a hőmérő.",
+  "q2": "Milyen gyakran változik a(z) {topic}?",
+  "a2": "Óránként. A harmatpont egy napon belül sokkal állandóbb, mint a relatív páratartalom, így ez a rangsor sodródik, nem ugrik: akkor változik, amikor a légtömeg cserélődik, jellemzően fronttal vagy tengeri szellővel, és nem egyszerűen azért, mert lement a nap.",
+  "q3": "Honnan származik a(z) {topic} mögötti harmatpont?",
+  "a3": "Itt vezetjük le a modell hőmérsékletéből és relatív páratartalmából minden városra, a szokásos Magnus-képlettel, Open-Meteo adatokon, MET Norway tartalékkal. Tehát minden város saját koordinátáin számoljuk, és nem regionális térképről olvassuk le."
+ },
+ "sea": {
+  "q1": "Mit mér a(z) {topic} rangsor?",
+  "a1": "A tengerfelszín hőmérsékletét °C-ban minden parti város előtti vízben — fürdővíz-hőmérsékletet, a legmelegebbtől. A belföldi városok semmilyen tengeri értéket nem hordoznak, és teljesen kiesnek a listáról, így ez a rangsor egy partvonal, nem egy ország.",
+  "q2": "Milyen gyakran változik a(z) {topic}?",
+  "a2": "Óránként frissül, de lassan mozog, mert a víz hőkapacitása jóval nagyobb a levegőénél. A tenger hőmérséklete nagyjából egy hónappal késik az évszakhoz képest — ezért veri a nyárutó a nyár közepét fürdésben, és ezért alig látszik itt egyetlen forró hét.",
+  "q3": "Honnan származik a(z) {topic} mögötti tengerhőmérséklet?",
+  "a3": "A tengeri előrejelzési rácsból az Open-Meteón át, minden parti város saját pontján mintavételezve. A város melletti nyílt felszíni víz hőmérséklete ez, nem egy adott zárt öblé, amely nyugodt napos időben több fokkal melegebb lehet."
+ },
+ "sun": {
+  "q1": "Mit mér a(z) {topic} rangsor?",
+  "a1": "A ma várható napsütéses órákat, a leghosszabbtól. A közvetlen napsütésben töltött időt számoljuk, nem a felhők hiányát, így egy vékony magas felhőzetű nap még jól szerepelhet, míg egy rövidebb, alacsony zárt takaró alatti nulla közelébe kerül.",
+  "q2": "Milyen gyakran változik a(z) {topic}?",
+  "a2": "Óránként frissül, de a szám napi összeg, és a nap előrehaladtával megszilárdul ahelyett, hogy ingadozna. Éves léptékben a rangsort a nappalok hossza éppúgy meghatározza, mint a felhőzet — nyár közepén egy északi város megelőzhet egy mediterránt.",
+  "q3": "Honnan származik a(z) {topic} mögötti napsütéstartam?",
+  "a3": "Az előrejelzési modellek napi napsütéstartam-mezőjéből az Open-Meteón át, minden város koordinátáin számolva. Sugárzásból és felhőzetből levezetett modellmennyiség, nem napfénytartam-mérő leolvasása."
+ },
+ "fire": {
+  "q1": "Mit mér a(z) {topic} rangsor?",
+  "a1": "Egy 0–100 összetett tűzveszély-mutatót, amely négy összetevőből épül: a nap maximumhőmérsékletéből, a relatív páratartalom minimumából, a szélsebesség maximumából és az utolsó számottevő eső óta eltelt napok számából. Egyik sem nyit önmagában tűzszezont, és éppen ezért kombináljuk őket ahelyett, hogy külön rangsorolnánk.",
+  "q2": "Milyen gyakran változik a(z) {topic}?",
+  "a2": "Óránként az előrejelzési ciklusban, de emlékezettel: mivel az eső óta eltelt napok belemennek a mutatóba, egy hetek óta száradó táj csendes napon is fent marad, és egyetlen nedves nap élesen lehúzza a mutatót.",
+  "q3": "Honnan származnak a(z) {topic} mögötti bemenetek?",
+  "a3": "Mind a négy az előrejelzési modellekből jön az Open-Meteón át, és a mutatóvá itt állnak össze, nem feljebb a láncban. A sávok rögzítettek — 20 mérsékelt, 40 magas, 60 nagyon magas, 80 szélsőséges —, így egy érték két ország között összehasonlítható, amit egy nemzeti tűzindex nem tesz lehetővé."
+ },
+ "drought": {
+  "q1": "Mit mér a(z) {topic} rangsor?",
+  "a1": "Az utolsó számottevő eső óta eltelt napok számát — legalább egy milliméter —, mostantól visszaszámolva és a leghosszabbtól rendezve. Egy szitálás, amely megnedvesíti a járdát, nem nullázza a számlálót, mert a gyökérzónát az sem éri el.",
+  "q2": "Milyen gyakran változik a(z) {topic}?",
+  "a2": "Óránként, jóllehet egy szárazságrangsor természeténél fogva lassú: egy város naponta egyet lép fölfelé rajta, és egyetlen délután alatt hagyja el. A sorrend ezért gyakran hetekig tart, aztán hirtelen átrendeződik, amikor végre átvonul egy front.",
+  "q3": "Honnan származik a(z) {topic} mögötti csapadéktörténet?",
+  "a3": "Az előrejelzési modellek közelmúltbeli csapadékmenetéből az Open-Meteón át, minden város saját koordinátáin. A számlálás körülhatárolt közelmúltbeli ablakon fut, nem az egész éven, így a folyamatban lévő száraz időszakot írja le, nem szezonális csapadékhiányt."
+ },
+ "windChill": {
+  "q1": "Mit mér a(z) {topic} rangsor?",
+  "a1": "A hőérzeti hőmérsékletet °C-ban, a leghidegebbtől — mennyire hidegnek hat a levegő fedetlen bőrön, ha a szelet beszámítjuk. A mozgó levegő letépi azt a vékony meleg réteget, amelyet a test tart, így −5 °C erős szélben nagyjából olyan gyorsan von el hőt a bőrtől, mint −15 °C szélcsendben.",
+  "q2": "Milyen gyakran változik a(z) {topic}?",
+  "a2": "Óránként, és a széllel mozog, nem a hőmérséklettel. Ha egy hideg éjszaka elcsendesedik, ennek a rangsornak az értékei tíz fokot emelkedhetnek anélkül, hogy a hőmérő egyáltalán megmozdulna — épp ezért külön oldal a tiszta hideg rangsora.",
+  "q3": "Honnan származik a(z) {topic} mögötti szélhűtési érték?",
+  "a3": "Ez az a hőérzeti hőmérséklet, amelyet az előrejelzési modellek hőmérsékletből, szélből és nedvességből számítanak, az Open-Meteón át szállítva, MET Norway tartalékkal. Az érzékeny bemenet a szélsebesség, amely erősen függ a domborzattól: itt tehát számít a nagy felbontású modell."
+ },
+ "frost": {
+  "q1": "Mit mér a(z) {topic} rangsor?",
+  "a1": "Az éjszaka minimumát °C-ban, a leghidegebbtől — ugyanazt a mezőt, amelyet a trópusi éjszakák rangsora fordítva rendez. A fagynál nem a napi átlag számít, hanem hogy a minimum átlépi-e a nullát, mert éppen ez a küszöb rongálja a virágzást és repeszti a csöveket.",
+  "q2": "Milyen gyakran változik a(z) {topic}?",
+  "a2": "Óránként frissül, de a szám a közelgő éjszakát írja le, így az olvasás ésszerű ideje az előző este. A derült, szélcsendes éjszakák adják a legélesebb fagyokat; egy felhőréteg vagy egy fuvallat több fokkal a szomszédai fölött tarthat egy várost.",
+  "q3": "Honnan származik a(z) {topic} mögötti minimumhőmérséklet?",
+  "a3": "A globális modellekből az Open-Meteón át, MET Norway tartalékkal, minden város koordinátáin. Talajmenti fagy előfordulhat, miközben a levegő hőmérséklete egy-két fokkal nulla fölött marad: ez a rangsor tehát a levegő minimumaihoz ad támpontot, és nem dérelőrejelzés a füvön."
+ },
+ "fog": {
+  "q1": "Mit mér a(z) {topic} rangsor?",
+  "a1": "A vízszintes látótávolságot méterben, a legalacsonyabbtól — az oldal egyetlen rangsorát, ahol egy kis szám nyer. 1000 m alatt megállapodás szerint köd, 200 m alatt sűrű köd és az a küszöb, ahonnan az úton és a repülőtéren a fennakadások komolyan kezdődnek.",
+  "q2": "Milyen gyakran változik a(z) {topic}?",
+  "a2": "Óránként, és a köd ebben szokatlanul hirtelen: egy folyóvölgy napnyugta után egy órán belül derültből 100 méterre válthat, és a délelőtt közepén ugyanolyan gyorsan fel is szállhat. Egy 08:00-kor és egy 11:00-kor olvasott rangsornak alig lehet közös városa.",
+  "q3": "Honnan származik a(z) {topic} mögötti látótávolság?",
+  "a3": "Az előrejelzési modellek látótávolság-mezőjéből az Open-Meteón át, minden város saját koordinátáin. A köd erősen helyi — egy völgytalp lehet 50 méteren, miközben a fölötte lévő lejtő derült —, így egy modellezett rácsérték a környékre ad támpontot, és nem repülőtéri leolvasás."
+ }
+}
