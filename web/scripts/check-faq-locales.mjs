@@ -55,9 +55,21 @@ const isMojibake = (run) => {
     return false;
   }
 };
-const CYRILLIC = /[Ѐ-ӿ]/;
-const CJK_HANGUL = /[぀-ヿ㐀-鿿가-힯]/;
-const FOREIGN_SCRIPT = { ru: CJK_HANGUL, uk: CJK_HANGUL, bg: CJK_HANGUL, ja: CYRILLIC, zh: CYRILLIC, ko: CYRILLIC };
+// A single character from a script the language does not use — a Cyrillic "а" typed into a Catalan
+// word, a stray 活 in a Russian sentence. Nothing else catches it: the entry is the right length,
+// is not English, keeps every token and reads correctly to a spell-checker that ignores the letter.
+// So every language declares what it may NOT contain, rather than only the non-Latin ones.
+const CYRILLIC = "Ѐ-ӿ";
+const CJK_HANGUL = "぀-ヿ㐀-鿿가-힯";
+const GREEK = "Ͱ-Ͽ";
+const ARABIC = "؀-ۿ";
+const OWN_SCRIPT = { ru: CYRILLIC, uk: CYRILLIC, bg: CYRILLIC, ja: CJK_HANGUL, zh: CJK_HANGUL, ko: CJK_HANGUL, el: GREEK, ar: ARABIC, fa: ARABIC };
+const foreignScript = (lang) => {
+  // Latin-script languages own none of these blocks; the others own exactly one.
+  const own = OWN_SCRIPT[lang];
+  const blocks = [CYRILLIC, CJK_HANGUL, GREEK, ARABIC].filter((b) => b !== own);
+  return new RegExp(`[${blocks.join("")}]`);
+};
 const DENSE = new Set(["ja", "zh", "ko"]);
 
 const files = readdirSync(dir)
@@ -128,8 +140,11 @@ for (const file of files.sort()) {
       for (const m of e[f].matchAll(MOJIBAKE)) {
         if (isMojibake(m[0])) bad(slug, `${f} has mojibake "${m[0]}"`);
       }
-      const stray = FOREIGN_SCRIPT[lang] && e[f].match(FOREIGN_SCRIPT[lang]);
-      if (stray) bad(slug, `${f} has a stray "${stray[0]}" from another script`);
+      const stray = e[f].match(foreignScript(lang));
+      if (stray) {
+        const i = e[f].indexOf(stray[0]);
+        bad(slug, `${f} has a stray "${stray[0]}" from another script: "…${e[f].slice(Math.max(0, i - 14), i + 15)}…"`);
+      }
     }
 
     const floor = DENSE.has(lang) ? 0.2 : 0.6;

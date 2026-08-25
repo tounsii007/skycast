@@ -1,0 +1,154 @@
+{
+ "heat": {
+  "q1": "O que mede o ranking de {topic}?",
+  "a1": "A temperatura do ar tal como está agora, nas coordenadas próprias de cada cidade, em °C — não a máxima prevista do dia nem uma leitura de estação emprestada da localidade vizinha. Ordena-se da mais quente para a menos quente, pelo que no topo está o lugar mais quente neste momento, e não aquele onde se espera o pico mais alto mais tarde.",
+  "q2": "Com que frequência muda {topic}?",
+  "a2": "Ao ritmo da previsão em direto, ou seja, aproximadamente de hora a hora, e a ordem move-se mesmo: uma cidade do interior que sobe depressa à tarde ultrapassa uma cidade costeira que liderou toda a manhã. Lido duas vezes num dia, dá duas listas diferentes.",
+  "q3": "De onde vem a temperatura por trás de {topic}?",
+  "a3": "Dos modelos numéricos globais fornecidos através do Open-Meteo, com o modelo da MET Norway a substituir quando o Open-Meteo está limitado. Ambos são calculados na latitude e longitude exatas de cada cidade, de modo que uma grande área metropolitana e a pequena vila ao lado têm números próprios."
+ },
+ "cold": {
+  "q1": "O que mede o ranking de {topic}?",
+  "a1": "A temperatura do ar atual em °C, da mais fria para a menos fria — o inverso do ranking de calor, a partir do mesmo campo. É a temperatura lá fora no momento em que lê, não a mínima da noite: a hora mais fria de um dia de inverno costuma cair ao amanhecer, pelo que um ranking ao meio-dia e outro antes do nascer do sol são bastante diferentes.",
+  "q2": "Com que frequência muda {topic}?",
+  "a2": "De hora a hora, com a previsão em direto. Os rankings de frio seguem um ritmo diário mais do que semanal, porque o frio mais intenso acumula-se de noite em vales abrigados e desfaz-se uma ou duas horas depois do nascer do sol.",
+  "q3": "De onde vem a temperatura por trás de {topic}?",
+  "a3": "Dos mesmos modelos globais que alimentam cada previsão no Weathervio, via Open-Meteo, com a MET Norway de reserva. Os vales altos e as depressões costumam ganhar e, como cada cidade é calculada nas suas próprias coordenadas em vez de numa média regional, essas bolsas de frio não são suavizadas."
+ },
+ "wind": {
+  "q1": "O que mede o ranking de {topic}?",
+  "a1": "A velocidade do vento sustentado em km/h em cada cidade neste momento — o vento constante, não a rajada de pico, que costuma ficar entre um terço e metade acima. Ordena-se do mais forte para o menos forte, pelo que uma costa exposta sob a mesma tempestade fica em regra acima de uma cidade do interior.",
+  "q2": "Com que frequência muda {topic}?",
+  "a2": "De hora a hora. O vento é o mais móvel destes rankings: uma frente que atravessa um país reordena a lista inteira em poucas horas enquanto passa, e quem lidera ao pequeno-almoço está muitas vezes longe do topo ao anoitecer.",
+  "q3": "De onde vem a velocidade do vento por trás de {topic}?",
+  "a3": "Dos modelos globais através do Open-Meteo, com o modelo de alta resolução da MET Norway onde cobre a área — o que pesa mais no vento do que na maioria dos campos, porque o relevo o orienta e uma malha grossa alisa precisamente os vales e cabos que o aceleram."
+ },
+ "uv": {
+  "q1": "O que mede o ranking de {topic}?",
+  "a1": "O índice UV no seu máximo diário — o pico que o sol atinge por volta do meio-dia solar, não o valor no momento em que abre a página. É deliberado: o número que vale a pena para planear é aquele a que se expõe a meio do dia, e quando se torna mensurável a exposição já aconteceu.",
+  "q2": "Com que frequência muda {topic}?",
+  "a2": "O pico é um valor diário, atualizado no ciclo horário de previsão à medida que a nebulosidade no modelo muda. De dia para dia move-se com a estação e a altura do sol, pelo que o ranking é bem mais estável do que os do vento ou da chuva.",
+  "q3": "De onde vem o índice UV por trás de {topic}?",
+  "a3": "Dos modelos de previsão via Open-Meteo, que o derivam da elevação solar, da coluna de ozono e da nebulosidade modelada. A altitude eleva-o de forma apreciável — cerca de um décimo a mais por cada mil metros — e é por isso que as localidades de montanha ficam acima das costeiras na mesma latitude."
+ },
+ "aqi": {
+  "q1": "O que mede o ranking de {topic}?",
+  "a1": "A qualidade do ar na escala US AQI, um índice de 0 a 500 que toma o poluente pior no momento — normalmente partículas finas ou ozono — e reporta esse. Uma cidade pode assim liderar este ranking numa tarde de verão de ozono e liderá-lo de novo no inverno por causa do fumo de lenha, por razões completamente diferentes.",
+  "q2": "Com que frequência muda {topic}?",
+  "a2": "De hora a hora. A qualidade do ar tem um ciclo diário marcado: o trânsito atinge picos de manhã e ao fim da tarde, o ozono acumula-se ao longo de uma tarde solarenga, e uma inversão de inverno pode segurar tudo durante dias sem que o ranking se mexa muito.",
+  "q3": "De onde vêm os dados de ar por trás de {topic}?",
+  "a3": "Do Copernicus CAMS, o serviço europeu de vigilância da atmosfera, fornecido através da API de qualidade do ar do Open-Meteo. São concentrações modeladas numa grelha e não leituras de um medidor específico junto à estrada: descrevem o ar sobre uma cidade e não o ar num dos seus cruzamentos."
+ },
+ "pollen": {
+  "q1": "O que mede o ranking de {topic}?",
+  "a1": "A concentração de pólen no ar a partir do modelo de pólen do CAMS, do mais alto para o mais baixo. Cobre os principais taxa alergénicos da estação — bétula e outras árvores na primavera, gramíneas no início do verão, ambrósia e artemísia no fim — pelo que a cidade na frente muda não só em quantidade como no pólen que a coloca lá.",
+  "q2": "Com que frequência muda {topic}?",
+  "a2": "De hora a hora no ciclo de previsão, embora por baixo corra um ritmo sazonal. Dentro de um dia, as tardes secas e quentes com brisa ligeira são as que mais transportam; a chuva lava o ar numa hora e pode fazer uma cidade cair várias posições.",
+  "q3": "De onde vêm os dados de pólen por trás de {topic}?",
+  "a3": "Do modelo europeu de pólen do CAMS através do Open-Meteo, a única fonte desta pilha que traz pólen: a MET Norway não o modela. O domínio de pólen do CAMS é a Europa, pelo que o ranking faz sentido para cidades europeias e fica ralo ou vazio fora daí."
+ },
+ "dust": {
+  "q1": "O que mede o ranking de {topic}?",
+  "a1": "A concentração de poeira do deserto em µg/m³ — a poeira mineral modelada em si, não o PM10 total. É precisamente aí que está o sentido da página: o PM10 junta a poeira às partículas de trânsito e combustão, pelo que uma cidade pode ter mau PM10 e quase nenhuma poeira, ou estar sob uma pluma de poeira verdadeira que um índice geral de poluição mal regista como fora do comum.",
+  "q2": "Com que frequência muda {topic}?",
+  "a2": "De hora a hora. Um episódio de poeira é um acontecimento que viaja, não um estado local: uma pluma levantada de um deserto pode atravessar um mar numa noite, pôr várias cidades no topo do ranking por um dia ou dois e ter desaparecido no fim da semana.",
+  "q3": "De onde vêm os dados de poeira por trás de {topic}?",
+  "a3": "Do campo de poeira do Copernicus CAMS via a API de qualidade do ar do Open-Meteo — o mesmo modelo que segue a poeira do Sara pelo Mediterrâneo. Por ser um modelo e não uma rede de medição, cobre também as próprias regiões de origem, onde os instrumentos no solo são escassos."
+ },
+ "rain": {
+  "q1": "O que mede o ranking de {topic}?",
+  "a1": "O quarto de hora de chuva mais intenso previsto nas próximas três horas aproximadamente, em milímetros — o aguaceiro de pico, não o total do período. É lido da série de precipitação a 15 minutos do modelo, pelo que uma cidade com um único aguaceiro violento de dez minutos fica acima de outra com chuva fraca e constante toda a tarde.",
+  "q2": "Com que frequência muda {topic}?",
+  "a2": "De hora a hora, e é o ranking mais volátil do site. Uma célula convectiva não vive uma hora; sobre a cidade que agora lidera pode não cair nada na atualização seguinte, enquanto uma vila até então seca subiu ao primeiro lugar.",
+  "q3": "De onde vem a previsão de chuva por trás de {topic}?",
+  "a3": "Dos campos de precipitação a 15 minutos dos modelos de previsão através do Open-Meteo. Essa resolução não existe para todos os modelos nem para todas as regiões, pelo que o ranking é mais nítido onde um modelo local de alta resolução cobre a área e mais grosseiro onde só chega um global."
+ },
+ "snow": {
+  "q1": "O que mede o ranking de {topic}?",
+  "a1": "A neve fresca em centímetros acumulada numa janela de sete dias — quanta neve nova caiu, não a profundidade do manto no solo. Uma estância com dois metros de base e uma semana calma fica abaixo de uma vila que acabou de receber 20 cm numa noite, e essa é a resposta certa à pergunta desta página.",
+  "q2": "Com que frequência muda {topic}?",
+  "a2": "De hora a hora no ciclo de previsão, mas a janela de sete dias torna-o lento: uma única tempestade pode manter uma cidade no topo vários dias, e a lista só se renova a sério quando chega o sistema seguinte.",
+  "q3": "De onde vem a queda de neve por trás de {topic}?",
+  "a3": "Dos modelos de previsão via Open-Meteo, com a MET Norway onde cobre a área — o que conta na montanha, porque a queda de neve depende abruptamente da altitude e uma malha grossa coloca um vale inteiro a uma cota que não tem."
+ },
+ "warmNight": {
+  "q1": "O que mede o ranking de {topic}?",
+  "a1": "A mínima da noite em °C, da mais quente para a menos quente — o piso abaixo do qual a cidade não desce, em vez do máximo que atinge. Uma noite tropical, por convenção a que se mantém acima dos 20 °C, é o número que decide se as pessoas dormem, e o único dado de calor que uma máxima diurna nunca mostra.",
+  "q2": "Com que frequência muda {topic}?",
+  "a2": "Atualiza-se de hora a hora com a previsão, mas o número de base diz respeito a uma noite. O seu ranking move-se mais devagar do que o do calor diurno: os centros densos e as costas guardam o calor noite após noite, enquanto as localidades do interior arrefecem com fiabilidade.",
+  "q3": "De onde vem a temperatura mínima por trás de {topic}?",
+  "a3": "Dos modelos globais através do Open-Meteo, MET Norway de reserva, nas coordenadas próprias de cada cidade. Atenção: é um valor modelado para o ponto e não uma leitura num telhado urbano, pelo que os efeitos de ilha de calor mais marcados dos centros ficam subestimados."
+ },
+ "feels": {
+  "q1": "O que mede o ranking de {topic}?",
+  "a1": "A temperatura aparente em °C — o que o ar transmite depois de contadas a humidade, o vento e a radiação, e não o que marca um termómetro à sombra. No calor húmido o valor aparente fica bastante acima da temperatura real, porque o suor evapora mal quando o ar já está perto da saturação.",
+  "q2": "Com que frequência muda {topic}?",
+  "a2": "De hora a hora. Pode divergir do ranking de temperatura pura numa só tarde: se a brisa marítima refresca, o valor aparente cai enquanto a temperatura medida se aguenta — uma cidade costeira escorrega nesta lista sem arrefecer um único grau.",
+  "q3": "De onde vem a temperatura aparente por trás de {topic}?",
+  "a3": "É calculada pelos modelos de previsão a partir da temperatura, da humidade relativa, da velocidade do vento e da radiação, e fornecida através do Open-Meteo. Como dobra quatro campos num só número, pode ser alta por razões bem diferentes em duas cidades lado a lado no ranking."
+ },
+ "mugginess": {
+  "q1": "O que mede o ranking de {topic}?",
+  "a1": "O ponto de orvalho em °C, e não a humidade relativa — é nessa diferença que assenta a página. A humidade relativa é um rácio que sobe de noite só porque o ar arrefece; 90 % ao amanhecer podem ser perfeitamente confortáveis. O ponto de orvalho mede quanta água o ar contém de facto: acima de cerca de 20 °C torna-se abafado diga o que disser o termómetro.",
+  "q2": "Com que frequência muda {topic}?",
+  "a2": "De hora a hora. O ponto de orvalho é bem mais estável ao longo de um dia do que a humidade relativa, pelo que este ranking deriva em vez de saltar: muda quando muda a massa de ar, tipicamente com a chegada de uma frente ou de uma brisa marítima, e não simplesmente porque o sol se pôs.",
+  "q3": "De onde vem o ponto de orvalho por trás de {topic}?",
+  "a3": "É derivado aqui da temperatura e da humidade relativa do modelo para cada cidade, com a habitual fórmula de Magnus, sobre dados do Open-Meteo com a MET Norway de reserva. É portanto calculado nas coordenadas próprias de cada cidade e não lido de uma carta regional."
+ },
+ "sea": {
+  "q1": "O que mede o ranking de {topic}?",
+  "a1": "A temperatura da superfície do mar em °C na água ao largo de cada cidade costeira — temperatura de banho, da mais quente para a menos quente. As cidades do interior não têm valor marinho algum e desaparecem por completo da lista, pelo que este ranking é um litoral e não um país.",
+  "q2": "Com que frequência muda {topic}?",
+  "a2": "Atualiza-se de hora a hora mas move-se devagar, porque a água tem uma capacidade térmica muito maior do que o ar. A temperatura do mar vai cerca de um mês atrasada em relação à estação — por isso o fim do verão bate o pico do verão para nadar, e por isso uma única semana quente quase não se nota aqui.",
+  "q3": "De onde vem a temperatura do mar por trás de {topic}?",
+  "a3": "Da grelha marinha de previsão através do Open-Meteo, amostrada no ponto próprio de cada cidade costeira. É a temperatura da água superficial aberta junto à cidade e não a de uma enseada fechada específica, que num dia calmo e solarengo pode estar vários graus mais quente."
+ },
+ "sun": {
+  "q1": "O que mede o ranking de {topic}?",
+  "a1": "As horas de sol forte esperadas hoje, da mais longa para a mais curta. Conta-se o tempo com sol direto e não a ausência de nuvens, pelo que um dia de nuvens altas e finas ainda pode pontuar bem enquanto um dia mais curto sob uma camada baixa e fechada fica perto de zero.",
+  "q2": "Com que frequência muda {topic}?",
+  "a2": "Atualiza-se de hora a hora, mas o número é um total do dia e vai-se firmando ao longo da jornada em vez de oscilar. Ao longo do ano o ranking é determinado tanto pela duração do dia como pela nebulosidade — em pleno verão uma cidade do norte pode superar uma mediterrânica.",
+  "q3": "De onde vem a duração da insolação por trás de {topic}?",
+  "a3": "Do campo diário de duração da insolação dos modelos de previsão através do Open-Meteo, calculado nas coordenadas de cada cidade. É uma grandeza modelada derivada da radiação e da nebulosidade, e não uma leitura de heliógrafo."
+ },
+ "fire": {
+  "q1": "O que mede o ranking de {topic}?",
+  "a1": "Um índice composto de perigo de incêndio de 0–100 construído com quatro ingredientes: a temperatura máxima do dia, a humidade relativa mínima, a velocidade máxima do vento e o número de dias desde a última chuva significativa. Nenhum deles abre sozinho uma época de fogos, e é exatamente por isso que são combinados em vez de ordenados em separado.",
+  "q2": "Com que frequência muda {topic}?",
+  "a2": "De hora a hora no ciclo de previsão, mas com memória: como os dias sem chuva entram no índice, uma paisagem que seca há semanas mantém-se alta mesmo num dia calmo, e um único dia de chuva puxa o índice para baixo com força.",
+  "q3": "De onde vêm as entradas por trás de {topic}?",
+  "a3": "As quatro vêm dos modelos de previsão através do Open-Meteo e são combinadas aqui no índice, não a montante. As faixas são fixas — 20 moderado, 40 alto, 60 muito alto, 80 extremo — pelo que um valor pode comparar-se entre dois países, o que um índice nacional de incêndios não permite."
+ },
+ "drought": {
+  "q1": "O que mede o ranking de {topic}?",
+  "a1": "O número de dias desde a última chuva significativa — pelo menos um milímetro — contados para trás a partir de agora e ordenados do mais longo para o mais curto. Um chuvisco que molha o passeio não repõe a contagem a zero, porque também não chega à zona das raízes.",
+  "q2": "Com que frequência muda {topic}?",
+  "a2": "De hora a hora, embora um ranking de seca seja lento por natureza: uma cidade sobe nele um dia de cada vez e sai dele numa única tarde. A ordem aguenta-se por isso semanas e depois reorganiza-se de repente quando uma frente finalmente passa.",
+  "q3": "De onde vem o historial de chuva por trás de {topic}?",
+  "a3": "Do registo recente de precipitação nos modelos de previsão via Open-Meteo, nas coordenadas próprias de cada cidade. A contagem corre sobre uma janela recente delimitada e não sobre o ano inteiro, pelo que descreve o período seco em curso e não um défice sazonal de chuva."
+ },
+ "windChill": {
+  "q1": "O que mede o ranking de {topic}?",
+  "a1": "A temperatura aparente em °C, da mais fria para a menos fria — o frio que o ar transmite à pele descoberta depois de contado o vento. O ar em movimento arranca a fina camada quente que o corpo mantém, pelo que −5 °C com vento forte tiram calor à pele quase tão depressa como −15 °C com ar parado.",
+  "q2": "Com que frequência muda {topic}?",
+  "a2": "De hora a hora, e move-se com o vento, não com a temperatura. Se uma noite fria acalma, os valores deste ranking podem subir dez graus sem que o termómetro se mexa sequer — e é justamente por isso que o ranking de frio puro é uma página à parte.",
+  "q3": "De onde vem o arrefecimento pelo vento por trás de {topic}?",
+  "a3": "É a temperatura aparente calculada pelos modelos de previsão a partir da temperatura, do vento e da humidade, fornecida via Open-Meteo com a MET Norway de reserva. A entrada sensível é a velocidade do vento, muito dependente do relevo: aqui um modelo de alta resolução conta."
+ },
+ "frost": {
+  "q1": "O que mede o ranking de {topic}?",
+  "a1": "A mínima da noite em °C, da mais fria para a menos fria — o mesmo campo que o ranking das noites tropicais ordena ao contrário. Para a geada não conta a média do dia mas se a mínima cruza o zero, porque é esse limiar que danifica a floração e rebenta as canalizações.",
+  "q2": "Com que frequência muda {topic}?",
+  "a2": "Atualiza-se de hora a hora, mas o número descreve a noite que vem, pelo que o momento útil para o ler é a véspera à noite. As noites limpas e calmas dão as geadas mais fortes; uma camada de nuvens ou alguma brisa pode manter uma cidade vários graus acima das vizinhas.",
+  "q3": "De onde vem a temperatura mínima por trás de {topic}?",
+  "a3": "Dos modelos globais via Open-Meteo, com a MET Norway de reserva, nas coordenadas de cada cidade. Pode haver geada no solo enquanto a temperatura do ar fica um ou dois graus acima de zero: este ranking orienta portanto sobre mínimas do ar e não prevê geada na relva."
+ },
+ "fog": {
+  "q1": "O que mede o ranking de {topic}?",
+  "a1": "A visibilidade horizontal em metros, da mais baixa para a mais alta — o único ranking do site em que ganha um número pequeno. Abaixo de 1.000 m considera-se nevoeiro por convenção, abaixo de 200 m nevoeiro denso e o limiar a partir do qual as perturbações na estrada e no aeroporto começam a sério.",
+  "q2": "Com que frequência muda {topic}?",
+  "a2": "De hora a hora, e o nevoeiro é invulgarmente abrupto nisso: um vale fluvial pode passar de limpo a 100 m numa hora depois do pôr do sol, e levantar tão depressa a meio da manhã. Um ranking lido às 08:00 e outro às 11:00 podem não ter quase nenhuma cidade em comum.",
+  "q3": "De onde vem a visibilidade por trás de {topic}?",
+  "a3": "Do campo de visibilidade dos modelos de previsão através do Open-Meteo, nas coordenadas próprias de cada cidade. O nevoeiro é fortemente local — um fundo de vale pode estar a 50 m enquanto a encosta acima está limpa — pelo que um valor modelado de grelha orienta sobre a zona e não é uma leitura no aeroporto."
+ }
+}

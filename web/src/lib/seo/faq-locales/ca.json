@@ -1,0 +1,154 @@
+{
+ "heat": {
+  "q1": "Què mesura el rànquing de {topic}?",
+  "a1": "La temperatura de l'aire tal com és ara mateix, a les coordenades pròpies de cada ciutat, en °C — ni la màxima prevista del dia ni cap lectura d'estació manllevada del poble veí. S'ordena de més càlida a menys, de manera que al capdamunt hi ha el lloc més calorós en aquest moment, i no aquell on s'espera el pic més alt més tard.",
+  "q2": "Amb quina freqüència canvia {topic}?",
+  "a2": "Al ritme de la previsió en directe, és a dir, aproximadament cada hora, i l'ordre es mou de debò: una ciutat de l'interior que puja de pressa a la tarda avança una ciutat costanera que ha encapçalat tot el matí. Llegit dues vegades en un dia, dona dues llistes diferents.",
+  "q3": "D'on surt la temperatura de {topic}?",
+  "a3": "Dels models numèrics globals servits a través d'Open-Meteo, amb el model de MET Norway substituint-los quan Open-Meteo va limitat. Tots dos es calculen a la latitud i longitud exactes de cada ciutat, de manera que una gran àrea metropolitana i el poble petit del costat tenen xifres pròpies."
+ },
+ "cold": {
+  "q1": "Què mesura el rànquing de {topic}?",
+  "a1": "La temperatura de l'aire actual en °C, ordenada de més freda a menys — la inversa del rànquing de calor, del mateix camp. És la temperatura que fa fora en el moment en què llegeixes, no la mínima nocturna: l'hora més freda d'un dia d'hivern sol caure a l'alba, de manera que un rànquing al migdia i un altre abans de sortir el sol s'assemblen poc.",
+  "q2": "Amb quina freqüència canvia {topic}?",
+  "a2": "Cada hora, amb la previsió en directe. Els rànquings de fred segueixen un ritme diari més que no pas setmanal, perquè el fred més intens s'embassa de nit a les valls arrecerades i es desfà una hora o dues després de sortir el sol.",
+  "q3": "D'on surt la temperatura de {topic}?",
+  "a3": "Dels mateixos models globals que alimenten cada previsió a Weathervio, via Open-Meteo, amb MET Norway de reserva. Les valls altes i les fondalades solen guanyar i, com que cada ciutat es calcula a les seves pròpies coordenades i no sobre una mitjana regional, aquestes bosses de fred no queden suavitzades."
+ },
+ "wind": {
+  "q1": "Què mesura el rànquing de {topic}?",
+  "a1": "La velocitat del vent sostingut en km/h a cada ciutat en aquest moment — el vent constant, no la ratxa màxima, que sol quedar entre un terç i la meitat per damunt. S'ordena de més fort a menys, de manera que una costa exposada sota el mateix temporal se sol situar per sobre d'una ciutat d'interior.",
+  "q2": "Amb quina freqüència canvia {topic}?",
+  "a2": "Cada hora. El vent és el més mòbil d'aquests rànquings: un front que travessa un país reordena la llista sencera en poques hores mentre passa, i qui encapçala a l'hora d'esmorzar sovint és lluny del cim al vespre.",
+  "q3": "D'on surt la velocitat del vent de {topic}?",
+  "a3": "Dels models globals a través d'Open-Meteo, amb el model d'alta resolució de MET Norway allà on cobreix la zona — cosa que pesa més en el vent que en la majoria de camps, perquè el relleu el dirigeix i una malla grossa esborra justament les valls i els caps que l'acceleren."
+ },
+ "uv": {
+  "q1": "Què mesura el rànquing de {topic}?",
+  "a1": "L'índex UV al seu màxim diari — el pic que el sol assoleix al voltant del migdia solar, no el valor del moment en què obres la pàgina. És deliberat: la xifra que val la pena per planificar és aquella a la qual t'exposaràs al migdia, i quan es torna mesurable l'exposició ja ha passat.",
+  "q2": "Amb quina freqüència canvia {topic}?",
+  "a2": "El pic és una xifra diària que s'actualitza en el cicle horari de previsió a mesura que canvia la nuvolositat del model. D'un dia a l'altre es mou amb l'estació i l'altura del sol, de manera que el rànquing és molt més estable que els de vent o pluja.",
+  "q3": "D'on surt l'índex UV de {topic}?",
+  "a3": "Dels models de previsió via Open-Meteo, que el deriven de l'elevació solar, la columna d'ozó i la nuvolositat modelada. L'altitud l'apuja de manera apreciable — al voltant d'una dècima més per cada mil metres — i per això els pobles de muntanya queden per damunt dels costaners de la mateixa latitud."
+ },
+ "aqi": {
+  "q1": "Què mesura el rànquing de {topic}?",
+  "a1": "La qualitat de l'aire a l'escala US AQI, un índex de 0 a 500 que pren el contaminant pitjor en aquell moment — normalment partícules fines o ozó — i reporta aquell. Una ciutat pot així encapçalar aquest rànquing en una tarda estival d'ozó i tornar-ho a fer a l'hivern per fum de llenya, per motius completament diferents.",
+  "q2": "Amb quina freqüència canvia {topic}?",
+  "a2": "Cada hora. La qualitat de l'aire té un cicle diari marcat: el trànsit repunta al matí i al vespre, l'ozó s'acumula al llarg d'una tarda assolellada, i una inversió hivernal pot retenir-ho tot durant dies sense que el rànquing es mogui gaire.",
+  "q3": "D'on surten les dades d'aire de {topic}?",
+  "a3": "De Copernicus CAMS, el servei europeu de vigilància atmosfèrica, servit a través de l'API de qualitat de l'aire d'Open-Meteo. Són concentracions modelades sobre una malla i no lectures d'un mesurador concret vora la calçada: descriuen l'aire sobre una ciutat i no el d'un dels seus encreuaments."
+ },
+ "pollen": {
+  "q1": "Què mesura el rànquing de {topic}?",
+  "a1": "La concentració de pol·len a l'aire segons el model de pol·len de CAMS, de més alta a més baixa. Cobreix els principals tàxons al·lergènics de la temporada — bedoll i altres arbres a la primavera, gramínies a principis d'estiu, ambrosia i artemísia al final — de manera que la ciutat al capdavant canvia no només en quantitat sinó en quin pol·len l'hi posa.",
+  "q2": "Amb quina freqüència canvia {topic}?",
+  "a2": "Cada hora en el cicle de previsió, tot i que a sota hi batega un ritme estacional. Dins d'un dia, les tardes seques i càlides amb brisa lleugera són les que més en transporten; la pluja renta l'aire en una hora i pot fer caure diverses posicions a una ciutat.",
+  "q3": "D'on surten les dades de pol·len de {topic}?",
+  "a3": "Del model europeu de pol·len de CAMS a través d'Open-Meteo, l'única font d'aquesta pila que porta pol·len: MET Norway no el modela. El domini de pol·len de CAMS és Europa, per la qual cosa el rànquing té sentit per a ciutats europees i queda prim o buit fora d'aquí."
+ },
+ "dust": {
+  "q1": "Què mesura el rànquing de {topic}?",
+  "a1": "La concentració de pols del desert en µg/m³ — la pols mineral modelada en si, no el PM10 total. Justament aquí rau el sentit de la pàgina: el PM10 barreja la pols amb les partícules del trànsit i la combustió, de manera que una ciutat pot tenir mal PM10 i gairebé gens de pols, o trobar-se sota una ploma de pols real que un índex general de contaminació amb prou feines registra com a inusual.",
+  "q2": "Amb quina freqüència canvia {topic}?",
+  "a2": "Cada hora. Un episodi de pols és un fenomen que viatja, no un estat local: una ploma aixecada d'un desert pot travessar un mar en una nit, posar diverses ciutats al capdamunt del rànquing durant un dia o dos i haver desaparegut al final de la setmana.",
+  "q3": "D'on surten les dades de pols de {topic}?",
+  "a3": "Del camp de pols de Copernicus CAMS via l'API de qualitat de l'aire d'Open-Meteo — el mateix model que segueix la pols sahariana pel Mediterrani. Com que és un model i no una xarxa de mesuradors, cobreix també les mateixes regions d'origen, on els instruments a terra escassegen."
+ },
+ "rain": {
+  "q1": "Què mesura el rànquing de {topic}?",
+  "a1": "El quart d'hora de pluja més intens previst en les properes tres hores aproximadament, en mil·límetres — el ruixat punta, no el total del període. Es llegeix de la sèrie de precipitació a 15 minuts del model, de manera que una ciutat amb un sol aiguat violent de deu minuts queda per sobre d'una altra que espera pluja lleugera i constant tota la tarda.",
+  "q2": "Amb quina freqüència canvia {topic}?",
+  "a2": "Cada hora, i és el rànquing més volàtil del lloc. Una cèl·lula convectiva no viu ni una hora; sobre la ciutat que ara encapçala potser no cau res a la propera actualització, mentre que un poble fins llavors sec ha pujat al primer lloc.",
+  "q3": "D'on surt la previsió de pluja de {topic}?",
+  "a3": "Dels camps de precipitació a 15 minuts dels models de previsió a través d'Open-Meteo. Aquesta resolució no està disponible per a tots els models ni per a totes les regions, de manera que el rànquing és més nítid allà on un model local d'alta resolució cobreix la zona i més bast allà on només hi arriba un de global."
+ },
+ "snow": {
+  "q1": "Què mesura el rànquing de {topic}?",
+  "a1": "La neu recent en centímetres acumulada en una finestra de set dies — quanta neu nova ha caigut, no quin gruix té el mantell a terra. Una estació amb dos metres de base i una setmana tranquil·la queda per sota d'un poble que acaba de rebre 20 cm en una nit, i aquesta és la resposta correcta a la pregunta d'aquesta pàgina.",
+  "q2": "Amb quina freqüència canvia {topic}?",
+  "a2": "Cada hora en el cicle de previsió, però la finestra de set dies el torna lent: un sol temporal pot mantenir una ciutat al capdamunt diversos dies, i la llista només es renova de debò quan arriba el sistema següent.",
+  "q3": "D'on surt la nevada de {topic}?",
+  "a3": "Dels models de previsió via Open-Meteo, amb MET Norway allà on cobreix la zona — cosa que compta a muntanya, perquè la nevada depèn de manera abrupta de l'altitud i una malla grossa col·loca una vall sencera a una cota que no té."
+ },
+ "warmNight": {
+  "q1": "Què mesura el rànquing de {topic}?",
+  "a1": "La temperatura mínima nocturna en °C, de més càlida a menys — el terra per sota del qual la ciutat no baixa, en comptes del màxim que assoleix. Una nit tropical, per convenció la que es manté per damunt de 20 °C, és la xifra que decideix si la gent dorm, i l'única dada de calor que una màxima diürna no mostra mai.",
+  "q2": "Amb quina freqüència canvia {topic}?",
+  "a2": "S'actualitza cada hora amb la previsió, però la xifra de fons correspon a una nit. El seu rànquing es mou més a poc a poc que el de la calor diürna: els centres densos i les costes conserven la calor nit rere nit, mentre que els pobles d'interior es refreden amb fiabilitat.",
+  "q3": "D'on surt la temperatura mínima de {topic}?",
+  "a3": "Dels models globals a través d'Open-Meteo, MET Norway de reserva, a les coordenades pròpies de cada ciutat. Compte: és un valor modelat per al punt i no una lectura des d'un terrat urbà, de manera que els efectes d'illa de calor més marcats dels centres queden subestimats."
+ },
+ "feels": {
+  "q1": "Què mesura el rànquing de {topic}?",
+  "a1": "La sensació tèrmica en °C — com se sent l'aire un cop tinguts en compte la humitat, el vent i la radiació, no el que marca un termòmetre a l'ombra. Amb calor humida el valor de sensació queda força per damunt de la temperatura real, perquè la suor s'evapora malament quan l'aire ja és a prop de la saturació.",
+  "q2": "Amb quina freqüència canvia {topic}?",
+  "a2": "Cada hora. Es pot separar del rànquing de temperatura pura en una sola tarda: si refresca la brisa marina, la sensació baixa mentre la temperatura mesurada es manté — una ciutat costanera rellisca en aquesta llista sense refredar-se ni un grau.",
+  "q3": "D'on surt la sensació tèrmica de {topic}?",
+  "a3": "La calculen els models de previsió a partir de temperatura, humitat relativa, velocitat del vent i radiació, i se serveix per Open-Meteo. Com que plega quatre camps en una sola xifra, pot ser alta per motius ben diferents a dues ciutats que apareixen l'una al costat de l'altra al rànquing."
+ },
+ "mugginess": {
+  "q1": "Què mesura el rànquing de {topic}?",
+  "a1": "El punt de rosada en °C, no la humitat relativa — i en aquesta diferència es juga la pàgina. La humitat relativa és una raó que puja de nit simplement perquè l'aire es refreda; un 90 % a l'alba pot resultar perfectament còmode. El punt de rosada mesura quanta aigua conté l'aire de debò: per damunt d'uns 20 °C resulta xafogós digui el que digui el termòmetre.",
+  "q2": "Amb quina freqüència canvia {topic}?",
+  "a2": "Cada hora. El punt de rosada és molt més estable al llarg del dia que la humitat relativa, de manera que aquest rànquing deriva en comptes de fer salts: canvia quan canvia la massa d'aire, normalment amb l'arribada d'un front o d'una brisa marina, i no pas simplement perquè s'hagi post el sol.",
+  "q3": "D'on surt el punt de rosada de {topic}?",
+  "a3": "Es deriva aquí de la temperatura i la humitat relativa del model per a cada ciutat, amb la fórmula habitual de Magnus, sobre dades d'Open-Meteo amb MET Norway de reserva. Es calcula, doncs, a les coordenades pròpies de cada ciutat i no es llegeix d'un mapa regional."
+ },
+ "sea": {
+  "q1": "Què mesura el rànquing de {topic}?",
+  "a1": "La temperatura superficial del mar en °C a l'aigua davant de cada ciutat costanera — temperatura de bany, de més càlida a menys. Les ciutats d'interior no tenen cap valor marí i desapareixen del tot de la llista, de manera que aquest rànquing és un litoral i no un país.",
+  "q2": "Amb quina freqüència canvia {topic}?",
+  "a2": "S'actualitza cada hora però es mou a poc a poc, perquè l'aigua té una capacitat calorífica molt més gran que l'aire. La temperatura del mar va endarrerida respecte a l'estació al voltant d'un mes — per això el final de l'estiu guanya al ple estiu per banyar-se, i per això una sola setmana de calor amb prou feines es nota aquí.",
+  "q3": "D'on surt la temperatura del mar de {topic}?",
+  "a3": "De la malla marina de previsió via Open-Meteo, mostrejada al punt propi de cada ciutat costanera. És la temperatura de l'aigua superficial oberta a prop de la ciutat i no la d'una cala tancada concreta, que en un dia calmat i assolellat pot ser diversos graus més càlida."
+ },
+ "sun": {
+  "q1": "Què mesura el rànquing de {topic}?",
+  "a1": "Les hores de sol brillant previstes per avui, de més a menys. Compta el temps amb sol directe i no l'absència de núvols, de manera que un dia de núvols alts i prims pot puntuar bé mentre que un de més curt sota una capa baixa i tancada es queda a prop de zero.",
+  "q2": "Amb quina freqüència canvia {topic}?",
+  "a2": "S'actualitza cada hora, però la xifra és un total del dia, de manera que s'aferma a mesura que avança la jornada en comptes d'oscil·lar. Al llarg de l'any el rànquing el determinen tant la durada del dia com la nuvolositat: en ple estiu una ciutat del nord pot superar-ne una de mediterrània.",
+  "q3": "D'on surten les hores de sol de {topic}?",
+  "a3": "Del camp diari de durada de la insolació dels models de previsió a través d'Open-Meteo, calculat a les coordenades de cada ciutat. És una magnitud modelada derivada de la radiació i la nuvolositat, no una lectura d'un heliògraf."
+ },
+ "fire": {
+  "q1": "Què mesura el rànquing de {topic}?",
+  "a1": "Un índex compost de risc d'incendi de 0–100 construït amb quatre ingredients: la temperatura màxima del dia, la humitat relativa mínima, la velocitat màxima del vent i el nombre de dies des de l'última pluja apreciable. Cap d'ells no obre tot sol una temporada d'incendis, i justament per això es combinen en comptes d'ordenar-se per separat.",
+  "q2": "Amb quina freqüència canvia {topic}?",
+  "a2": "Cada hora en el cicle de previsió, però amb memòria: com que els dies sense pluja entren a l'índex, un paisatge que fa setmanes que s'asseca es manté alt fins i tot en un dia calmat, i un sol dia de pluja el fa caure amb força.",
+  "q3": "D'on surten les dades d'entrada de {topic}?",
+  "a3": "Les quatre vénen dels models de previsió a través d'Open-Meteo i es combinen aquí en l'índex, no aigües amunt. Les bandes són fixes — 20 moderat, 40 alt, 60 molt alt, 80 extrem — de manera que un valor es pot comparar entre dos països, cosa que un índex nacional d'incendis no permet."
+ },
+ "drought": {
+  "q1": "Què mesura el rànquing de {topic}?",
+  "a1": "El nombre de dies des de l'última pluja apreciable — almenys un mil·límetre — comptats enrere des d'ara i ordenats de més a menys. Un plugim que mulli la vorera no reinicia el compte, perquè tampoc no arriba a la zona de les arrels.",
+  "q2": "Amb quina freqüència canvia {topic}?",
+  "a2": "Cada hora, tot i que un rànquing de sequera és lent per naturalesa: una ciutat hi puja dia rere dia i l'abandona en una sola tarda. L'ordre, doncs, sol aguantar setmanes i després es reorganitza de cop quan finalment travessa un front.",
+  "q3": "D'on surt l'historial de pluja de {topic}?",
+  "a3": "Del registre recent de precipitació dels models de previsió via Open-Meteo, a les coordenades pròpies de cada ciutat. El compte corre sobre una finestra recent acotada i no sobre tot l'any, de manera que descriu el període sec en curs i no un dèficit estacional de pluja."
+ },
+ "windChill": {
+  "q1": "Què mesura el rànquing de {topic}?",
+  "a1": "La sensació tèrmica en °C, de més freda a menys — el fred que fa l'aire sobre la pell descoberta un cop comptat el vent. L'aire en moviment arrenca la fina capa càlida que manté el cos, de manera que −5 °C amb vent fort treuen escalfor a la pell gairebé tan de pressa com −15 °C amb aire en calma.",
+  "q2": "Amb quina freqüència canvia {topic}?",
+  "a2": "Cada hora, i es mou amb el vent, no amb la temperatura. Si una nit freda es queda en calma, els valors d'aquest rànquing poden pujar deu graus sense que el termòmetre es mogui gens — i justament per això el rànquing de fred pur és una pàgina a part.",
+  "q3": "D'on surt el valor de sensació de fred de {topic}?",
+  "a3": "És la sensació tèrmica que calculen els models de previsió a partir de temperatura, vent i humitat, servida via Open-Meteo amb MET Norway de reserva. L'entrada sensible és la velocitat del vent, molt dependent del relleu: aquí un model d'alta resolució compta."
+ },
+ "frost": {
+  "q1": "Què mesura el rànquing de {topic}?",
+  "a1": "La temperatura mínima nocturna en °C, de més freda a menys — el mateix camp que el rànquing de nits tropicals ordena a l'inrevés. Per a la gelada no compta la mitjana diària sinó si la mínima travessa el zero, perquè aquest llindar és el que malmet la floració i rebenta les canonades.",
+  "q2": "Amb quina freqüència canvia {topic}?",
+  "a2": "S'actualitza cada hora, però la xifra descriu la nit que ve, de manera que el moment útil per llegir-la és el vespre anterior. Les nits serenes i en calma donen les gelades més fortes; una capa de núvols o una mica de brisa poden mantenir una ciutat diversos graus per damunt de les veïnes.",
+  "q3": "D'on surt la temperatura mínima de {topic}?",
+  "a3": "Dels models globals via Open-Meteo, amb MET Norway de reserva, a les coordenades de cada ciutat. Pot haver-hi gelada a terra mentre la temperatura de l'aire es queda un o dos graus per damunt de zero: aquest rànquing orienta, doncs, sobre mínimes de l'aire i no pronostica gebre a l'herba."
+ },
+ "fog": {
+  "q1": "Què mesura el rànquing de {topic}?",
+  "a1": "La visibilitat horitzontal en metres, de menor a major — l'únic rànquing del lloc en què guanya un nombre petit. Per sota de 1.000 m es considera boira per convenció, per sota de 200 m boira densa i el llindar en què la carretera i l'aeroport comencen a patir de debò.",
+  "q2": "Amb quina freqüència canvia {topic}?",
+  "a2": "Cada hora, i la boira hi és inusualment brusca: una vall fluvial pot passar de clara a 100 m en una hora després de la posta de sol, i dissipar-se igual de ràpid a mig matí. Un rànquing llegit a les 08:00 i un altre a les 11:00 poden no compartir gairebé cap ciutat.",
+  "q3": "D'on surt la visibilitat de {topic}?",
+  "a3": "Del camp de visibilitat dels models de previsió a través d'Open-Meteo, a les coordenades pròpies de cada ciutat. La boira és molt local — un fons de vall pot estar a 50 m mentre el vessant de sobre és clar — de manera que un valor modelat de malla orienta sobre la zona i no és una lectura de l'aeroport."
+ }
+}

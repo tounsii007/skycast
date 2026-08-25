@@ -1,0 +1,154 @@
+{
+ "heat": {
+  "q1": "Che cosa misura la classifica di {topic}?",
+  "a1": "La temperatura dell'aria così com'è adesso, alle coordinate proprie di ogni città, in °C — non la massima prevista della giornata e nessuna misura di stazione presa in prestito dal comune vicino. Si ordina dalla più calda alla meno calda, quindi in testa c'è il luogo più caldo in questo momento, non quello per cui si attende più tardi il picco più alto.",
+  "q2": "Quanto spesso cambia {topic}?",
+  "a2": "Al ritmo della previsione in diretta, quindi all'incirca ogni ora, e l'ordine si muove davvero: una città dell'interno che sale in fretta nel pomeriggio supera una città costiera che ha guidato tutta la mattina. Letta due volte in un giorno dà due liste diverse.",
+  "q3": "Da dove viene la temperatura dietro {topic}?",
+  "a3": "Dai modelli numerici globali forniti tramite Open-Meteo, con il modello di MET Norway che subentra quando Open-Meteo è limitato. Entrambi sono calcolati alla latitudine e longitudine esatte di ogni città, così una grande area metropolitana e il piccolo comune accanto hanno numeri propri."
+ },
+ "cold": {
+  "q1": "Che cosa misura la classifica di {topic}?",
+  "a1": "La temperatura dell'aria attuale in °C, dalla più fredda alla meno fredda — l'inverso della classifica del caldo, dallo stesso campo. È la temperatura fuori nel momento in cui leggi, non il minimo della notte: l'ora più fredda di un giorno d'inverno cade di solito all'alba, quindi una classifica di mezzogiorno e una di prima luce si somigliano poco.",
+  "q2": "Quanto spesso cambia {topic}?",
+  "a2": "Ogni ora, con la previsione in diretta. Le classifiche del freddo seguono un ritmo giornaliero più che settimanale, perché il freddo più intenso ristagna di notte nelle valli riparate e si dissolve un'ora o due dopo il sorgere del sole.",
+  "q3": "Da dove viene la temperatura dietro {topic}?",
+  "a3": "Dagli stessi modelli globali che alimentano ogni previsione su Weathervio, tramite Open-Meteo, con MET Norway di riserva. Le valli alte e le conche di solito vincono, e poiché ogni città è calcolata alle proprie coordinate invece che su una media regionale, quelle sacche di freddo non vengono levigate via."
+ },
+ "wind": {
+  "q1": "Che cosa misura la classifica di {topic}?",
+  "a1": "La velocità del vento medio in km/h presso ogni città in questo momento — il vento costante, non la raffica di picco, che tipicamente sta da un terzo a metà più in alto. Si ordina dal più forte al meno forte, per cui una costa esposta sotto la stessa burrasca si colloca di norma sopra una città dell'interno.",
+  "q2": "Quanto spesso cambia {topic}?",
+  "a2": "Ogni ora. Il vento è la più mobile di queste classifiche: un fronte che attraversa un paese riordina l'intera lista in poche ore mentre passa, e chi guida a colazione la sera è spesso lontano dal vertice.",
+  "q3": "Da dove viene la velocità del vento dietro {topic}?",
+  "a3": "Dai modelli globali tramite Open-Meteo, con il modello ad alta risoluzione di MET Norway dove copre la zona — cosa che per il vento pesa più che per la maggior parte dei campi, perché il rilievo lo indirizza e una maglia grossa appiana proprio le valli e i promontori che lo accelerano."
+ },
+ "uv": {
+  "q1": "Che cosa misura la classifica di {topic}?",
+  "a1": "L'indice UV al suo massimo giornaliero — il picco che il sole raggiunge attorno al mezzogiorno solare, non il valore nel momento in cui apri la pagina. È voluto: la cifra su cui vale la pena pianificare è quella a cui ti esporrai a metà giornata, e quando diventa misurabile l'esposizione è già avvenuta.",
+  "q2": "Quanto spesso cambia {topic}?",
+  "a2": "Il picco è una cifra giornaliera, aggiornata nel ciclo orario di previsione man mano che cambia la nuvolosità nel modello. Di giorno in giorno si muove con la stagione e l'altezza del sole, così la classifica è molto più stabile di quelle del vento o della pioggia.",
+  "q3": "Da dove viene l'indice UV dietro {topic}?",
+  "a3": "Dai modelli di previsione tramite Open-Meteo, che lo derivano dall'elevazione solare, dalla colonna di ozono e dalla nuvolosità modellata. La quota lo alza in modo apprezzabile — grosso modo un decimo in più ogni mille metri — ed è per questo che i paesi di montagna stanno sopra quelli costieri alla stessa latitudine."
+ },
+ "aqi": {
+  "q1": "Che cosa misura la classifica di {topic}?",
+  "a1": "La qualità dell'aria sulla scala US AQI, un indice da 0 a 500 che prende l'inquinante peggiore al momento — di solito particolato fine oppure ozono — e riporta quello. Una città può quindi guidare questa classifica in un pomeriggio estivo di ozono e guidarla di nuovo d'inverno per il fumo di legna, per motivi del tutto diversi.",
+  "q2": "Quanto spesso cambia {topic}?",
+  "a2": "Ogni ora. La qualità dell'aria ha un marcato andamento giornaliero: il traffico ha i suoi picchi mattina e sera, l'ozono si accumula lungo un pomeriggio soleggiato, e un'inversione invernale può tenere fermo tutto per giorni senza che la classifica si muova granché.",
+  "q3": "Da dove vengono i dati sull'aria dietro {topic}?",
+  "a3": "Da Copernicus CAMS, il servizio europeo di monitoraggio dell'atmosfera, fornito tramite l'API qualità dell'aria di Open-Meteo. Sono concentrazioni modellate su una griglia e non letture di una specifica centralina a bordo strada: descrivono l'aria sopra una città e non quella di un suo incrocio."
+ },
+ "pollen": {
+  "q1": "Che cosa misura la classifica di {topic}?",
+  "a1": "La concentrazione di polline nell'aria dal modello pollini di CAMS, dalla più alta alla più bassa. Copre i principali taxa allergenici della stagione — betulla e altri alberi in primavera, graminacee a inizio estate, ambrosia e artemisia a fine stagione — così la città in testa cambia non solo per quantità ma anche per quale polline la porta lì.",
+  "q2": "Quanto spesso cambia {topic}?",
+  "a2": "Ogni ora nel ciclo di previsione, anche se sotto scorre un ritmo stagionale. Nell'arco di un giorno i pomeriggi secchi e caldi con brezza leggera trasportano di più; la pioggia lava l'aria in un'ora e può far perdere a una città diverse posizioni.",
+  "q3": "Da dove vengono i dati sui pollini dietro {topic}?",
+  "a3": "Dal modello europeo dei pollini di CAMS tramite Open-Meteo, l'unica fonte di questo stack che porti i pollini: MET Norway non li modella. Il dominio pollini di CAMS è l'Europa, quindi la classifica ha senso per le città europee ed è sottile o vuota altrove."
+ },
+ "dust": {
+  "q1": "Che cosa misura la classifica di {topic}?",
+  "a1": "La concentrazione di polvere desertica in µg/m³ — la polvere minerale modellata in sé, non il PM10 totale. È proprio qui il senso della pagina: il PM10 mette insieme la polvere con il particolato di traffico e combustione, così una città può avere un PM10 cattivo e quasi nessuna polvere, oppure trovarsi sotto un vero pennacchio che un indice generico di inquinamento registra a stento come insolito.",
+  "q2": "Quanto spesso cambia {topic}?",
+  "a2": "Ogni ora. Un episodio di polvere è un evento che viaggia, non uno stato locale: un pennacchio sollevato da un deserto può attraversare un mare in una notte, mettere più città in cima alla classifica per un giorno o due ed essere sparito entro fine settimana.",
+  "q3": "Da dove vengono i dati sulla polvere dietro {topic}?",
+  "a3": "Dal campo polvere di Copernicus CAMS tramite l'API qualità dell'aria di Open-Meteo — lo stesso modello che segue la polvere sahariana sul Mediterraneo. Essendo un modello e non una rete di misura, copre anche le regioni sorgente stesse, dove gli strumenti a terra sono radi."
+ },
+ "rain": {
+  "q1": "Che cosa misura la classifica di {topic}?",
+  "a1": "Il quarto d'ora di pioggia più intenso atteso nelle prossime tre ore circa, in millimetri — il rovescio di picco, non il totale del periodo. Si legge dalla serie di precipitazione a 15 minuti del modello, così una città destinata a un solo violento acquazzone di dieci minuti sta sopra una che avrà pioggia leggera e costante per tutto il pomeriggio.",
+  "q2": "Quanto spesso cambia {topic}?",
+  "a2": "Ogni ora, ed è la classifica più volatile del sito. Una cella convettiva non vive un'ora; sulla città che ora è in testa al prossimo aggiornamento potrebbe non cadere nulla, mentre un paese fino ad allora asciutto è salito al primo posto.",
+  "q3": "Da dove viene la previsione di pioggia dietro {topic}?",
+  "a3": "Dai campi di precipitazione a 15 minuti dei modelli di previsione tramite Open-Meteo. Quella risoluzione non è disponibile per ogni modello né per ogni regione, quindi la classifica è più nitida dove un modello locale ad alta risoluzione copre la zona e più grossolana dove arriva solo un modello globale."
+ },
+ "snow": {
+  "q1": "Che cosa misura la classifica di {topic}?",
+  "a1": "La neve fresca in centimetri accumulata su una finestra di sette giorni — quanta neve nuova è caduta, non quanto è profondo il manto al suolo. Una località con due metri di fondo e una settimana tranquilla sta sotto un paese che ha appena preso 20 cm in una notte, e per la domanda che pone questa pagina è la risposta giusta.",
+  "q2": "Quanto spesso cambia {topic}?",
+  "a2": "Ogni ora nel ciclo di previsione, ma la finestra di sette giorni la rende lenta: una sola perturbazione può tenere una città in cima per diversi giorni, e la lista si rinnova davvero solo quando arriva il sistema successivo.",
+  "q3": "Da dove viene la nevicata dietro {topic}?",
+  "a3": "Dai modelli di previsione tramite Open-Meteo, con MET Norway dove copre la zona — cosa che conta in montagna, perché la nevicata dipende ripidamente dalla quota e una maglia grossa mette un'intera valle a un'altitudine che non ha."
+ },
+ "warmNight": {
+  "q1": "Che cosa misura la classifica di {topic}?",
+  "a1": "Il minimo della notte in °C, dal più caldo al meno caldo — il fondo sotto cui la città non scende, invece del massimo che raggiunge. Una notte tropicale, per convenzione quella che resta sopra i 20 °C, è la cifra che decide se si dorme, e l'unico dato di caldo che una massima diurna non mostra mai.",
+  "q2": "Quanto spesso cambia {topic}?",
+  "a2": "Si aggiorna ogni ora con la previsione, ma la cifra di fondo vale per una notte. La sua classifica si muove più lentamente di quella del caldo diurno: i centri densi e le coste trattengono il calore notte dopo notte, mentre i paesi dell'interno si raffreddano con regolarità.",
+  "q3": "Da dove viene la temperatura minima dietro {topic}?",
+  "a3": "Dai modelli globali tramite Open-Meteo, MET Norway di riserva, alle coordinate proprie di ogni città. Nota: è un valore modellato per il punto e non una lettura da un tetto urbano, perciò gli effetti isola di calore più marcati dei centri risultano sottostimati."
+ },
+ "feels": {
+  "q1": "Che cosa misura la classifica di {topic}?",
+  "a1": "La temperatura percepita in °C — come si sente l'aria una volta considerate umidità, vento e radiazione, non ciò che segna un termometro all'ombra. Nel caldo umido il valore percepito sta ben sopra la temperatura effettiva, perché il sudore evapora male quando l'aria è già vicina alla saturazione.",
+  "q2": "Quanto spesso cambia {topic}?",
+  "a2": "Ogni ora. Può divergere dalla classifica della temperatura pura nell'arco di un solo pomeriggio: se rinfresca la brezza di mare, il valore percepito cala mentre la temperatura misurata tiene — una città costiera scivola quindi in questa lista senza raffreddarsi di un solo grado.",
+  "q3": "Da dove viene la temperatura percepita dietro {topic}?",
+  "a3": "La calcolano i modelli di previsione a partire da temperatura, umidità relativa, velocità del vento e radiazione, e viene fornita tramite Open-Meteo. Poiché ripiega quattro campi in un solo numero, può essere alta per motivi molto diversi in due città vicine in classifica."
+ },
+ "mugginess": {
+  "q1": "Che cosa misura la classifica di {topic}?",
+  "a1": "Il punto di rugiada in °C, non l'umidità relativa — ed è su questa differenza che si gioca la pagina. L'umidità relativa è un rapporto che di notte sale solo perché l'aria si raffredda; il 90 % all'alba può essere perfettamente confortevole. Il punto di rugiada misura quanta acqua l'aria contiene davvero: sopra i 20 °C circa diventa opprimente qualunque cosa dica il termometro.",
+  "q2": "Quanto spesso cambia {topic}?",
+  "a2": "Ogni ora. Il punto di rugiada è molto più stabile lungo la giornata dell'umidità relativa, così questa classifica deriva invece di saltare: cambia quando cambia la massa d'aria, tipicamente all'arrivo di un fronte o di una brezza di mare, e non semplicemente perché è tramontato il sole.",
+  "q3": "Da dove viene il punto di rugiada dietro {topic}?",
+  "a3": "È derivato qui dalla temperatura e dall'umidità relativa del modello per ogni città, con la consueta formula di Magnus, su dati di Open-Meteo con MET Norway di riserva. È quindi calcolato alle coordinate proprie di ogni città e non letto da una carta regionale."
+ },
+ "sea": {
+  "q1": "Che cosa misura la classifica di {topic}?",
+  "a1": "La temperatura superficiale del mare in °C nell'acqua davanti a ogni città costiera — temperatura di balneazione, dalla più calda alla meno calda. Le città dell'interno non portano alcun valore marino e spariscono del tutto dalla lista, quindi questa classifica è un litorale e non un paese.",
+  "q2": "Quanto spesso cambia {topic}?",
+  "a2": "Si aggiorna ogni ora ma si muove lentamente, perché l'acqua ha una capacità termica molto maggiore dell'aria. La temperatura del mare è in ritardo di circa un mese sulla stagione — per questo la fine dell'estate batte il pieno estate per il bagno, e per questo una sola settimana calda qui si nota appena.",
+  "q3": "Da dove viene la temperatura del mare dietro {topic}?",
+  "a3": "Dalla griglia marina di previsione tramite Open-Meteo, campionata nel punto proprio di ogni città costiera. È la temperatura dell'acqua superficiale aperta vicino alla città e non quella di una specifica cala chiusa, che in una giornata calma e soleggiata può essere più calda di diversi gradi."
+ },
+ "sun": {
+  "q1": "Che cosa misura la classifica di {topic}?",
+  "a1": "Le ore di sole pieno attese oggi, dalla più lunga alla più corta. Si conta il tempo con sole diretto e non l'assenza di nubi, così una giornata di velature alte e sottili può ancora fare un buon punteggio mentre una più corta sotto una coltre bassa e compatta resta vicina a zero.",
+  "q2": "Quanto spesso cambia {topic}?",
+  "a2": "Si aggiorna ogni ora, ma la cifra è un totale giornaliero e si consolida con il passare della giornata invece di oscillare. Nell'arco dell'anno la classifica è determinata tanto dalla durata del giorno quanto dalla nuvolosità — in piena estate una città del nord può superare una mediterranea.",
+  "q3": "Da dove viene la durata del soleggiamento dietro {topic}?",
+  "a3": "Dal campo giornaliero di durata del soleggiamento dei modelli di previsione tramite Open-Meteo, calcolato alle coordinate di ogni città. È una grandezza modellata derivata da radiazione e nuvolosità, non una lettura di eliofanografo."
+ },
+ "fire": {
+  "q1": "Che cosa misura la classifica di {topic}?",
+  "a1": "Un indice composito di pericolo incendi da 0–100 costruito su quattro ingredienti: la temperatura massima del giorno, l'umidità relativa minima, la velocità massima del vento e il numero di giorni dall'ultima pioggia significativa. Nessuno di essi da solo apre una stagione degli incendi, ed è esattamente per questo che vengono combinati invece che classificati separatamente.",
+  "q2": "Quanto spesso cambia {topic}?",
+  "a2": "Ogni ora nel ciclo di previsione, ma con memoria: poiché i giorni senza pioggia entrano nell'indice, un paesaggio che si asciuga da settimane resta alto anche in una giornata calma, e un solo giorno di pioggia lo abbassa nettamente.",
+  "q3": "Da dove vengono gli ingressi dietro {topic}?",
+  "a3": "Tutti e quattro vengono dai modelli di previsione tramite Open-Meteo e sono combinati qui nell'indice, non a monte. Le fasce sono fisse — 20 moderato, 40 alto, 60 molto alto, 80 estremo — così un valore si può confrontare tra due paesi, cosa che un indice nazionale degli incendi non permette."
+ },
+ "drought": {
+  "q1": "Che cosa misura la classifica di {topic}?",
+  "a1": "Il numero di giorni dall'ultima pioggia significativa — almeno un millimetro — contati all'indietro da adesso e ordinati dal più lungo al più corto. Una pioggerella che bagna il marciapiede non azzera il conteggio, perché nemmeno lei raggiunge la zona delle radici.",
+  "q2": "Quanto spesso cambia {topic}?",
+  "a2": "Ogni ora, anche se una classifica di siccità è lenta per natura: una città la risale un giorno alla volta e la lascia in un solo pomeriggio. L'ordine quindi tiene spesso per settimane e poi si riorganizza di colpo quando finalmente passa un fronte.",
+  "q3": "Da dove viene lo storico delle piogge dietro {topic}?",
+  "a3": "Dal recente andamento delle precipitazioni nei modelli di previsione tramite Open-Meteo, alle coordinate proprie di ogni città. Il conteggio corre su una finestra recente delimitata e non su tutto l'anno, quindi descrive il periodo secco in corso e non un deficit pluviometrico stagionale."
+ },
+ "windChill": {
+  "q1": "Che cosa misura la classifica di {topic}?",
+  "a1": "La temperatura percepita in °C, dalla più fredda alla meno fredda — quanto risulta fredda l'aria sulla pelle scoperta una volta considerato il vento. L'aria in movimento strappa il sottile strato caldo che il corpo mantiene, così −5 °C con vento sostenuto tolgono calore alla pelle all'incirca alla stessa velocità di −15 °C in aria ferma.",
+  "q2": "Quanto spesso cambia {topic}?",
+  "a2": "Ogni ora, e si muove con il vento, non con la temperatura. Se una notte fredda si calma, i valori di questa classifica possono salire di dieci gradi senza che il termometro si muova affatto — ed è proprio per questo che la classifica del freddo puro è una pagina a sé.",
+  "q3": "Da dove viene il valore di raffreddamento da vento dietro {topic}?",
+  "a3": "È la temperatura percepita calcolata dai modelli di previsione a partire da temperatura, vento e umidità, fornita tramite Open-Meteo con MET Norway di riserva. L'ingresso sensibile è la velocità del vento, molto dipendente dal rilievo: qui un modello ad alta risoluzione conta."
+ },
+ "frost": {
+  "q1": "Che cosa misura la classifica di {topic}?",
+  "a1": "Il minimo della notte in °C, dal più freddo al meno freddo — lo stesso campo che la classifica delle notti tropicali ordina al contrario. Per la gelata non conta la media giornaliera ma se il minimo scende sotto lo zero, perché è quella soglia a danneggiare la fioritura e a far scoppiare le tubature.",
+  "q2": "Quanto spesso cambia {topic}?",
+  "a2": "Si aggiorna ogni ora, ma la cifra descrive la notte che viene, quindi il momento utile per leggerla è la sera prima. Le notti serene e calme danno le gelate più intense; uno strato di nubi o un po' di brezza può tenere una città diversi gradi sopra le vicine.",
+  "q3": "Da dove viene la temperatura minima dietro {topic}?",
+  "a3": "Dai modelli globali tramite Open-Meteo, con MET Norway di riserva, alle coordinate di ogni città. La gelata al suolo può verificarsi mentre la temperatura dell'aria resta un grado o due sopra lo zero: questa classifica orienta quindi sui minimi dell'aria e non prevede la brina sull'erba."
+ },
+ "fog": {
+  "q1": "Che cosa misura la classifica di {topic}?",
+  "a1": "La visibilità orizzontale in metri, dalla più bassa alla più alta — l'unica classifica del sito in cui vince un numero piccolo. Sotto i 1.000 m si parla di nebbia per convenzione, sotto i 200 m di nebbia fitta e della soglia oltre la quale i disagi su strada e in aeroporto cominciano sul serio.",
+  "q2": "Quanto spesso cambia {topic}?",
+  "a2": "Ogni ora, e la nebbia in questo è insolitamente brusca: una valle fluviale può passare da limpida a 100 m entro un'ora dal tramonto, e dissolversi altrettanto in fretta a metà mattina. Una classifica letta alle 08:00 e una alle 11:00 possono non avere quasi nessuna città in comune.",
+  "q3": "Da dove viene la visibilità dietro {topic}?",
+  "a3": "Dal campo di visibilità dei modelli di previsione tramite Open-Meteo, alle coordinate proprie di ogni città. La nebbia è fortemente locale — un fondovalle può stare a 50 m mentre il versante sopra è limpido — quindi un valore modellato di griglia orienta sulla zona e non è una lettura in aeroporto."
+ }
+}

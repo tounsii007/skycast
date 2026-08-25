@@ -1,0 +1,154 @@
+{
+ "heat": {
+  "q1": "¿Qué mide la clasificación de {topic}?",
+  "a1": "La temperatura del aire tal como está ahora mismo, en las coordenadas propias de cada ciudad, en °C — no la máxima prevista del día ni una medición de estación tomada prestada del pueblo vecino. Se ordena de más cálida a menos, así que arriba está el lugar más caluroso en este momento, no aquel donde se espera el pico más alto más tarde.",
+  "q2": "¿Con qué frecuencia cambia {topic}?",
+  "a2": "Al ritmo de la previsión en directo, aproximadamente cada hora, y el orden se mueve de verdad: una ciudad del interior que sube rápido por la tarde adelanta a una costera que iba en cabeza toda la mañana. Leída dos veces en un día da dos listas distintas.",
+  "q3": "¿De dónde sale la temperatura de {topic}?",
+  "a3": "De los modelos numéricos globales servidos a través de Open-Meteo, con el modelo de MET Norway supliendo cuando Open-Meteo está limitado. Ambos se calculan en la latitud y longitud exactas de cada ciudad, de modo que una gran área metropolitana y el pueblo pequeño de al lado tienen cifras propias."
+ },
+ "cold": {
+  "q1": "¿Qué mide la clasificación de {topic}?",
+  "a1": "La temperatura del aire actual en °C, ordenada de más fría a menos — la inversa de la clasificación de calor, sacada del mismo campo. Es la temperatura que hace fuera en el momento en que lees, no la mínima nocturna: la hora más fría de un día de invierno suele caer al amanecer, así que una clasificación a mediodía y otra antes del alba se parecen poco.",
+  "q2": "¿Con qué frecuencia cambia {topic}?",
+  "a2": "Cada hora, con la previsión en directo. Las clasificaciones de frío siguen un ritmo diario más que semanal, porque el frío más intenso se remansa de noche en valles resguardados y se deshace una o dos horas después de salir el sol.",
+  "q3": "¿De dónde sale la temperatura de {topic}?",
+  "a3": "De los mismos modelos globales que alimentan cada previsión en Weathervio, vía Open-Meteo, con MET Norway de reserva. Los valles altos y las hondonadas suelen ganar, y como cada ciudad se calcula en sus propias coordenadas y no sobre una media regional, esas bolsas de frío no quedan suavizadas."
+ },
+ "wind": {
+  "q1": "¿Qué mide la clasificación de {topic}?",
+  "a1": "La velocidad sostenida del viento en km/h en cada ciudad ahora mismo — el viento constante, no la racha máxima, que suele quedar entre un tercio y la mitad por encima. Se ordena de más fuerte a menos, por lo que una costa expuesta suele situarse por encima de una ciudad de interior bajo el mismo temporal.",
+  "q2": "¿Con qué frecuencia cambia {topic}?",
+  "a2": "Cada hora. El viento es la más móvil de estas clasificaciones: un frente que cruza un país reordena la lista entera en pocas horas mientras pasa, y quien encabeza al desayuno suele estar lejos de la cima al anochecer.",
+  "q3": "¿De dónde sale la velocidad del viento de {topic}?",
+  "a3": "De los modelos globales a través de Open-Meteo, con el modelo de alta resolución de MET Norway donde cubre la zona — algo que pesa más en el viento que en la mayoría de campos, porque el relieve lo dirige y una malla gruesa alisa justo los valles y cabos que lo aceleran."
+ },
+ "uv": {
+  "q1": "¿Qué mide la clasificación de {topic}?",
+  "a1": "El índice UV en su máximo diario — el pico que el sol alcanza en torno al mediodía solar, no el valor del momento en que abres la página. Es deliberado: la cifra que conviene para planificar es aquella a la que te expondrás al mediodía, y cuando se vuelve medible la exposición ya ha ocurrido.",
+  "q2": "¿Con qué frecuencia cambia {topic}?",
+  "a2": "El pico es una cifra diaria que se actualiza en el ciclo horario de previsión a medida que cambia la nubosidad del modelo. De un día para otro se mueve con la estación y la altura del sol, así que la clasificación es mucho más estable que las de viento o lluvia.",
+  "q3": "¿De dónde sale el índice UV de {topic}?",
+  "a3": "De los modelos de previsión vía Open-Meteo, que lo derivan de la elevación solar, la columna de ozono y la nubosidad modelada. La altitud lo eleva de forma apreciable — en torno a una décima más por cada mil metros — y por eso los pueblos de montaña quedan por encima de los costeros de la misma latitud."
+ },
+ "aqi": {
+  "q1": "¿Qué mide la clasificación de {topic}?",
+  "a1": "La calidad del aire en la escala US AQI, un índice de 0 a 500 que toma el contaminante peor en ese momento — normalmente partículas finas u ozono — y reporta ese. Una ciudad puede así encabezar esta clasificación en una tarde estival de ozono y volver a hacerlo en invierno por humo de leña, por motivos completamente distintos.",
+  "q2": "¿Con qué frecuencia cambia {topic}?",
+  "a2": "Cada hora. La calidad del aire tiene un marcado ciclo diario: el tráfico repunta por la mañana y por la tarde, el ozono se acumula a lo largo de una tarde soleada, y una inversión invernal puede retenerlo todo durante días sin que la clasificación se mueva apenas.",
+  "q3": "¿De dónde salen los datos de aire de {topic}?",
+  "a3": "De Copernicus CAMS, el servicio europeo de vigilancia atmosférica, servido a través de la API de calidad del aire de Open-Meteo. Son concentraciones modeladas sobre una malla y no lecturas de un medidor concreto junto a una calle: describen el aire sobre una ciudad y no el de uno de sus cruces."
+ },
+ "pollen": {
+  "q1": "¿Qué mide la clasificación de {topic}?",
+  "a1": "La concentración de polen en el aire según el modelo de polen de CAMS, de mayor a menor. Cubre los principales taxones alergénicos de la temporada — abedul y otros árboles en primavera, gramíneas a principios de verano, ambrosía y artemisa al final — de modo que la ciudad en cabeza cambia no solo en cantidad sino en qué polen la pone ahí.",
+  "q2": "¿Con qué frecuencia cambia {topic}?",
+  "a2": "Cada hora en el ciclo de previsión, aunque por debajo late un ritmo estacional. Dentro de un día, las tardes secas y cálidas con brisa ligera son las que más transportan; la lluvia lava el aire en una hora y puede hacer caer varias posiciones a una ciudad.",
+  "q3": "¿De dónde salen los datos de polen de {topic}?",
+  "a3": "Del modelo europeo de polen de CAMS a través de Open-Meteo, la única fuente de esta pila que lleva polen: MET Norway no lo modela. El dominio de polen de CAMS es Europa, por lo que la clasificación es significativa para ciudades europeas y escasa o vacía fuera de ahí."
+ },
+ "dust": {
+  "q1": "¿Qué mide la clasificación de {topic}?",
+  "a1": "La concentración de polvo desértico en µg/m³ — el polvo mineral modelado en sí, no el PM10 total. Ahí está justamente el sentido de la página: el PM10 mezcla el polvo con partículas de tráfico y combustión, así que una ciudad puede tener mal PM10 y casi nada de polvo, o estar bajo una pluma de polvo real que un índice general de contaminación apenas registra como fuera de lo común.",
+  "q2": "¿Con qué frecuencia cambia {topic}?",
+  "a2": "Cada hora. Un episodio de polvo es un fenómeno que viaja, no un estado local: una pluma levantada de un desierto puede cruzar un mar en una noche, poner varias ciudades en lo alto de la clasificación durante un día o dos y haber desaparecido para el fin de semana.",
+  "q3": "¿De dónde salen los datos de polvo de {topic}?",
+  "a3": "Del campo de polvo de Copernicus CAMS vía la API de calidad del aire de Open-Meteo — el mismo modelo que sigue el polvo sahariano por el Mediterráneo. Al ser un modelo y no una red de medidores, cubre también las propias regiones de origen, donde los instrumentos en tierra escasean."
+ },
+ "rain": {
+  "q1": "¿Qué mide la clasificación de {topic}?",
+  "a1": "El cuarto de hora de lluvia más intenso previsto en las próximas tres horas aproximadamente, en milímetros — el chubasco punta, no el total del periodo. Se lee de la serie de precipitación a 15 minutos del modelo, de modo que una ciudad con un solo aguacero violento de diez minutos queda por encima de otra a la que le espera lluvia ligera y constante toda la tarde.",
+  "q2": "¿Con qué frecuencia cambia {topic}?",
+  "a2": "Cada hora, y es la clasificación más volátil del sitio. Una célula convectiva no vive ni una hora; sobre la ciudad que ahora encabeza puede que no caiga nada en la siguiente actualización, mientras un pueblo hasta entonces seco ha subido al primer puesto.",
+  "q3": "¿De dónde sale la previsión de lluvia de {topic}?",
+  "a3": "De los campos de precipitación a 15 minutos de los modelos de previsión a través de Open-Meteo. Esa resolución no está disponible para todos los modelos ni todas las regiones, así que la clasificación es más nítida donde un modelo local de alta resolución cubre la zona y más basta donde solo llega uno global."
+ },
+ "snow": {
+  "q1": "¿Qué mide la clasificación de {topic}?",
+  "a1": "La nieve reciente en centímetros acumulada en una ventana de siete días — cuánta nieve nueva ha caído, no qué espesor tiene el manto en el suelo. Una estación con dos metros de base y una semana tranquila queda por debajo de un pueblo que acaba de recibir 20 cm en una noche, y esa es la respuesta correcta a la pregunta de esta página.",
+  "q2": "¿Con qué frecuencia cambia {topic}?",
+  "a2": "Cada hora en el ciclo de previsión, pero la ventana de siete días la vuelve lenta: un solo temporal puede mantener a una ciudad arriba varios días, y la lista solo se renueva de verdad cuando llega el siguiente sistema.",
+  "q3": "¿De dónde sale la nevada de {topic}?",
+  "a3": "De los modelos de previsión vía Open-Meteo, con MET Norway donde cubre la zona — algo que cuenta en montaña, porque la nevada depende de forma abrupta de la altitud y una malla gruesa coloca un valle entero a una cota que no tiene."
+ },
+ "warmNight": {
+  "q1": "¿Qué mide la clasificación de {topic}?",
+  "a1": "La temperatura mínima nocturna en °C, de más cálida a menos — el suelo por debajo del cual la ciudad no baja, en lugar del máximo que alcanza. Una noche tropical, por convención la que se mantiene por encima de 20 °C, es la cifra que decide si la gente duerme, y el único dato de calor que una máxima diurna nunca muestra.",
+  "q2": "¿Con qué frecuencia cambia {topic}?",
+  "a2": "Se actualiza cada hora con la previsión, pero la cifra de fondo corresponde a una noche. Su clasificación se mueve más despacio que la de calor diurno: los centros densos y las costas conservan el calor noche tras noche, mientras que los pueblos de interior se enfrían con fiabilidad.",
+  "q3": "¿De dónde sale la temperatura mínima de {topic}?",
+  "a3": "De los modelos globales a través de Open-Meteo, MET Norway de reserva, en las coordenadas propias de cada ciudad. Ojo: es un valor modelado para el punto y no una lectura desde una azotea urbana, así que los efectos más marcados de isla de calor quedan subestimados."
+ },
+ "feels": {
+  "q1": "¿Qué mide la clasificación de {topic}?",
+  "a1": "La sensación térmica en °C — cómo se siente el aire una vez tenidas en cuenta la humedad, el viento y la radiación, no lo que marca un termómetro a la sombra. Con calor húmedo el valor de sensación queda bastante por encima de la temperatura real, porque el sudor se evapora mal cuando el aire ya está cerca de la saturación.",
+  "q2": "¿Con qué frecuencia cambia {topic}?",
+  "a2": "Cada hora. Puede separarse de la clasificación de temperatura pura en una sola tarde: si refresca la brisa marina, la sensación baja mientras la temperatura medida se mantiene — una ciudad costera resbala en esta lista sin enfriarse ni un grado.",
+  "q3": "¿De dónde sale la sensación térmica de {topic}?",
+  "a3": "La calculan los modelos de previsión a partir de temperatura, humedad relativa, velocidad del viento y radiación, y se sirve por Open-Meteo. Como pliega cuatro campos en una sola cifra, puede ser alta por motivos bien distintos en dos ciudades que aparecen una junto a otra en la clasificación."
+ },
+ "mugginess": {
+  "q1": "¿Qué mide la clasificación de {topic}?",
+  "a1": "El punto de rocío en °C, no la humedad relativa — y en esa diferencia se juega la página. La humedad relativa es una razón que sube de noche simplemente porque el aire se enfría; un 90 % al amanecer puede resultar perfectamente cómodo. El punto de rocío mide cuánta agua contiene el aire de verdad: por encima de unos 20 °C resulta agobiante diga lo que diga el termómetro.",
+  "q2": "¿Con qué frecuencia cambia {topic}?",
+  "a2": "Cada hora. El punto de rocío es mucho más estable a lo largo del día que la humedad relativa, así que esta clasificación deriva en vez de dar saltos: cambia cuando cambia la masa de aire, normalmente al llegar un frente o una brisa marina, y no simplemente porque se haya puesto el sol.",
+  "q3": "¿De dónde sale el punto de rocío de {topic}?",
+  "a3": "Se deriva aquí de la temperatura y la humedad relativa del modelo para cada ciudad, con la fórmula habitual de Magnus, sobre datos de Open-Meteo con MET Norway de reserva. Se calcula por tanto en las coordenadas propias de cada ciudad y no se lee de un mapa regional."
+ },
+ "sea": {
+  "q1": "¿Qué mide la clasificación de {topic}?",
+  "a1": "La temperatura superficial del mar en °C en el agua frente a cada ciudad costera — temperatura de baño, de más cálida a menos. Las ciudades de interior no tienen valor marino alguno y desaparecen por completo de la lista, así que esta clasificación es un litoral y no un país.",
+  "q2": "¿Con qué frecuencia cambia {topic}?",
+  "a2": "Se actualiza cada hora pero se mueve despacio, porque el agua tiene mucha más capacidad calorífica que el aire. La temperatura del mar va retrasada respecto a la estación en torno a un mes — por eso el final del verano gana al pleno verano para bañarse, y por eso una sola semana de calor apenas se nota aquí.",
+  "q3": "¿De dónde sale la temperatura del mar de {topic}?",
+  "a3": "De la malla marina de previsión vía Open-Meteo, muestreada en el punto propio de cada ciudad costera. Es la temperatura del agua superficial abierta cerca de la ciudad y no la de una cala cerrada concreta, que en un día tranquilo y soleado puede estar varios grados más caliente."
+ },
+ "sun": {
+  "q1": "¿Qué mide la clasificación de {topic}?",
+  "a1": "Las horas de sol brillante previstas para hoy, de más a menos. Cuenta el tiempo con sol directo y no la ausencia de nubes, así que un día de nubes altas y finas puede puntuar bien mientras uno más corto bajo una capa baja y cerrada se queda cerca de cero.",
+  "q2": "¿Con qué frecuencia cambia {topic}?",
+  "a2": "Se actualiza cada hora, pero la cifra es un total del día, así que se afianza según avanza la jornada en lugar de oscilar. A lo largo del año la clasificación la dominan tanto la duración del día como la nubosidad: en pleno verano una ciudad del norte puede superar a una mediterránea.",
+  "q3": "¿De dónde salen las horas de sol de {topic}?",
+  "a3": "Del campo diario de duración de la insolación de los modelos de previsión a través de Open-Meteo, calculado en las coordenadas de cada ciudad. Es una magnitud modelada derivada de la radiación y la nubosidad, no una lectura de un heliógrafo."
+ },
+ "fire": {
+  "q1": "¿Qué mide la clasificación de {topic}?",
+  "a1": "Un índice compuesto de riesgo de incendio de 0–100 construido con cuatro ingredientes: la temperatura máxima del día, la humedad relativa mínima, la velocidad máxima del viento y el número de días desde la última lluvia apreciable. Ninguno de ellos abre por sí solo una temporada de incendios, y justo por eso se combinan en lugar de ordenarse por separado.",
+  "q2": "¿Con qué frecuencia cambia {topic}?",
+  "a2": "Cada hora en el ciclo de previsión, pero con memoria: como los días sin lluvia entran en el índice, un paisaje que lleva semanas secándose se mantiene alto incluso en un día en calma, y un solo día de lluvia lo hace caer con fuerza.",
+  "q3": "¿De dónde salen los datos de entrada de {topic}?",
+  "a3": "Los cuatro vienen de los modelos de previsión a través de Open-Meteo y se combinan aquí en el índice, no aguas arriba. Las bandas son fijas — 20 moderado, 40 alto, 60 muy alto, 80 extremo — de modo que un valor se puede comparar entre dos países, algo que un índice nacional de incendios no permite."
+ },
+ "drought": {
+  "q1": "¿Qué mide la clasificación de {topic}?",
+  "a1": "El número de días desde la última lluvia apreciable — al menos un milímetro — contados hacia atrás desde ahora y ordenados de más a menos. Una llovizna que moje la acera no reinicia la cuenta, porque tampoco llega a la zona de raíces.",
+  "q2": "¿Con qué frecuencia cambia {topic}?",
+  "a2": "Cada hora, aunque una clasificación de sequía es lenta por naturaleza: una ciudad la sube de día en día y la abandona en una sola tarde. El orden, por tanto, suele aguantar semanas y luego se reordena de golpe cuando por fin cruza un frente.",
+  "q3": "¿De dónde sale el historial de lluvia de {topic}?",
+  "a3": "Del registro reciente de precipitación de los modelos de previsión vía Open-Meteo, en las coordenadas propias de cada ciudad. La cuenta corre sobre una ventana reciente acotada y no sobre todo el año, así que describe el periodo seco en curso y no un déficit estacional de lluvia."
+ },
+ "windChill": {
+  "q1": "¿Qué mide la clasificación de {topic}?",
+  "a1": "La sensación térmica en °C, de más fría a menos — lo frío que resulta el aire sobre la piel descubierta una vez contado el viento. El aire en movimiento arranca la fina capa cálida que mantiene el cuerpo, de modo que −5 °C con viento fuerte roban calor a la piel casi tan deprisa como −15 °C con aire en calma.",
+  "q2": "¿Con qué frecuencia cambia {topic}?",
+  "a2": "Cada hora, y se mueve con el viento, no con la temperatura. Si una noche fría se queda en calma, los valores de esta clasificación pueden subir diez grados sin que el termómetro se mueva lo más mínimo, y justo por eso la clasificación de frío puro es una página aparte.",
+  "q3": "¿De dónde sale el valor de sensación de frío de {topic}?",
+  "a3": "Es la sensación térmica que calculan los modelos de previsión a partir de temperatura, viento y humedad, servida vía Open-Meteo con MET Norway de reserva. La entrada sensible es la velocidad del viento, y depende mucho del relieve, así que aquí un modelo de alta resolución importa."
+ },
+ "frost": {
+  "q1": "¿Qué mide la clasificación de {topic}?",
+  "a1": "La temperatura mínima nocturna en °C, de más fría a menos — el mismo campo que la clasificación de noches tropicales ordena al revés. Para la helada no cuenta la media diaria sino si la mínima cruza el cero, porque ese umbral es el que daña la floración y revienta las tuberías.",
+  "q2": "¿Con qué frecuencia cambia {topic}?",
+  "a2": "Se actualiza cada hora, pero la cifra describe la noche que viene, así que el momento útil para leerla es la tarde anterior. Las noches despejadas y en calma dan las heladas más severas; una capa de nubes o algo de brisa pueden mantener a una ciudad varios grados por encima de sus vecinas.",
+  "q3": "¿De dónde sale la temperatura mínima de {topic}?",
+  "a3": "De los modelos globales vía Open-Meteo, con MET Norway de reserva, en las coordenadas de cada ciudad. Puede haber helada en el suelo mientras la temperatura del aire se queda uno o dos grados por encima de cero, así que esta clasificación orienta sobre mínimas del aire y no pronostica escarcha en la hierba."
+ },
+ "fog": {
+  "q1": "¿Qué mide la clasificación de {topic}?",
+  "a1": "La visibilidad horizontal en metros, de menor a mayor — la única clasificación del sitio en la que gana un número pequeño. Por debajo de 1.000 m se considera niebla por convención, por debajo de 200 m niebla densa y el umbral en el que la carretera y el aeropuerto empiezan a sufrir de verdad.",
+  "q2": "¿Con qué frecuencia cambia {topic}?",
+  "a2": "Cada hora, y la niebla es inusualmente brusca en esto: un valle fluvial puede pasar de despejado a 100 m en una hora tras la puesta de sol, y disiparse igual de rápido a media mañana. Una clasificación leída a las 08:00 y otra a las 11:00 pueden no compartir casi ninguna ciudad.",
+  "q3": "¿De dónde sale la visibilidad de {topic}?",
+  "a3": "Del campo de visibilidad de los modelos de previsión a través de Open-Meteo, en las coordenadas propias de cada ciudad. La niebla es muy local — un fondo de valle puede estar a 50 m mientras la ladera de encima está despejada — así que un valor modelado de malla orienta sobre la zona y no es una lectura del aeropuerto."
+ }
+}

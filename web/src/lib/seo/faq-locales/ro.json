@@ -1,0 +1,154 @@
+{
+ "heat": {
+  "q1": "Ce măsoară clasamentul {topic}?",
+  "a1": "Temperatura aerului așa cum este chiar acum, la coordonatele proprii ale fiecărui oraș, în °C — nu maxima prognozată a zilei și nicio măsurătoare de stație împrumutată din localitatea vecină. Se sortează de la cel mai cald la cel mai puțin cald, deci în frunte stă locul cel mai fierbinte în acest moment, nu cel unde se așteaptă mai târziu vârful cel mai înalt.",
+  "q2": "Cât de des se schimbă {topic}?",
+  "a2": "În ritmul prognozei live, adică aproximativ din oră în oră, iar ordinea chiar se mișcă: un oraș din interior care urcă repede după-amiaza depășește un oraș de coastă care a condus toată dimineața. Citit de două ori într-o zi dă două liste diferite.",
+  "q3": "De unde vine temperatura din spatele {topic}?",
+  "a3": "Din modelele numerice globale livrate prin Open-Meteo, modelul MET Norway intrând în locul lor când Open-Meteo e limitat. Ambele se calculează la latitudinea și longitudinea exacte ale fiecărui oraș, astfel încât o zonă metropolitană mare și localitatea mică de alături au cifre proprii."
+ },
+ "cold": {
+  "q1": "Ce măsoară clasamentul {topic}?",
+  "a1": "Temperatura actuală a aerului în °C, de la cea mai rece la cea mai puțin rece — inversul clasamentului de căldură, din același câmp. Este temperatura de afară în clipa în care citești, nu minima nopții: cea mai rece oră a unei zile de iarnă cade de obicei în zori, așa că un clasament de la prânz și unul dinaintea răsăritului seamănă puțin.",
+  "q2": "Cât de des se schimbă {topic}?",
+  "a2": "Din oră în oră, cu prognoza live. Clasamentele de frig urmează mai degrabă un ritm zilnic decât unul săptămânal, fiindcă frigul cel mai adânc se adună noaptea în văi adăpostite și se destramă la o oră–două după răsărit.",
+  "q3": "De unde vine temperatura din spatele {topic}?",
+  "a3": "Din aceleași modele globale care alimentează fiecare prognoză de pe Weathervio, prin Open-Meteo, cu MET Norway ca rezervă. Văile înalte și depresiunile câștigă de regulă, iar fiindcă fiecare oraș se calculează la propriile coordonate în loc de o medie regională, acele pungi de frig nu sunt netezite."
+ },
+ "wind": {
+  "q1": "Ce măsoară clasamentul {topic}?",
+  "a1": "Viteza vântului susținut în km/h la fiecare oraș chiar acum — vântul constant, nu rafala de vârf, care de obicei stă cu o treime până la jumătate mai sus. Se sortează de la cel mai puternic, așa că o coastă expusă stă de regulă deasupra unui oraș din interior sub aceeași furtună.",
+  "q2": "Cât de des se schimbă {topic}?",
+  "a2": "Din oră în oră. Vântul e cel mai mobil dintre aceste clasamente: un front care traversează o țară reordonează întreaga listă în câteva ore cât trece, iar cine conduce la micul dejun e seara adesea departe de vârf.",
+  "q3": "De unde vine viteza vântului din spatele {topic}?",
+  "a3": "Din modelele globale prin Open-Meteo, cu modelul de înaltă rezoluție al MET Norway acolo unde acoperă zona — ceea ce cântărește mai mult la vânt decât la majoritatea câmpurilor, fiindcă relieful îl dirijează, iar o rețea grosieră netezește tocmai văile și capurile care îl accelerează."
+ },
+ "uv": {
+  "q1": "Ce măsoară clasamentul {topic}?",
+  "a1": "Indicele UV la maximul său zilnic — vârful pe care soarele îl atinge în jurul amiezii solare, nu valoarea din clipa în care deschizi pagina. E intenționat: cifra după care merită să-ți faci planuri este cea la care te expui la mijlocul zilei, iar când devine măsurabilă expunerea s-a produs deja.",
+  "q2": "Cât de des se schimbă {topic}?",
+  "a2": "Vârful e o cifră zilnică, împrospătată în ciclul orar de prognoză pe măsură ce se schimbă nebulozitatea din model. De la o zi la alta se mișcă odată cu anotimpul și înălțimea soarelui, așa că acest clasament e mult mai așezat decât cele de vânt sau de ploaie.",
+  "q3": "De unde vine indicele UV din spatele {topic}?",
+  "a3": "Din modelele de prognoză prin Open-Meteo, care îl derivă din înălțimea soarelui, coloana de ozon și nebulozitatea modelată. Altitudinea îl ridică simțitor — cam cu o zecime în plus la fiecare mie de metri — și de aceea localitățile de munte stau deasupra celor de coastă de la aceeași latitudine."
+ },
+ "aqi": {
+  "q1": "Ce măsoară clasamentul {topic}?",
+  "a1": "Calitatea aerului pe scara US AQI, un indice de la 0 la 500 care ia poluantul cel mai rău în acel moment — de obicei particule fine sau ozon — și raportează exact pe acela. Un oraș poate deci conduce acest clasament într-o după-amiază de vară cu ozon și îl poate conduce iarăși iarna din cauza fumului de lemn, din motive cu totul diferite.",
+  "q2": "Cât de des se schimbă {topic}?",
+  "a2": "Din oră în oră. Calitatea aerului are un mers zilnic pronunțat: traficul are vârfuri dimineața și seara, ozonul se acumulează de-a lungul unei după-amiezi însorite, iar o inversiune de iarnă poate ține totul pe loc zile la rând fără ca acest clasament să se miște prea mult.",
+  "q3": "De unde vin datele despre aer din spatele {topic}?",
+  "a3": "De la Copernicus CAMS, serviciul european de monitorizare a atmosferei, livrat prin API-ul de calitate a aerului al Open-Meteo. Sunt concentrații modelate pe o rețea, nu citiri ale unui aparat anume de la marginea străzii: descriu aerul deasupra unui oraș, nu aerul dintr-o intersecție a lui."
+ },
+ "pollen": {
+  "q1": "Ce măsoară clasamentul {topic}?",
+  "a1": "Concentrația de polen din aer din modelul de polen al CAMS, de la cea mai mare la cea mai mică. Acoperă principalii taxoni alergeni ai sezonului — mesteacăn și alți arbori primăvara, graminee la început de vară, ambrozie și pelin târziu — așa că orașul din frunte se schimbă nu doar ca valoare, ci și după polenul care îl duce acolo.",
+  "q2": "Cât de des se schimbă {topic}?",
+  "a2": "Din oră în oră în ciclul de prognoză, deși dedesubt curge un ritm sezonier. În interiorul unei zile, după-amiezile uscate și calde cu briză ușoară transportă cel mai mult; ploaia spală aerul într-o oră și poate coborî un oraș cu mai multe locuri.",
+  "q3": "De unde vin datele despre polen din spatele {topic}?",
+  "a3": "Din modelul european de polen al CAMS prin Open-Meteo, singura sursă din această stivă care poartă polen: MET Norway nu îl modelează. Domeniul de polen al CAMS este Europa, așa că acest clasament are sens pentru orașele europene și e subțire sau gol în altă parte."
+ },
+ "dust": {
+  "q1": "Ce măsoară clasamentul {topic}?",
+  "a1": "Concentrația de praf deșertic în µg/m³ — praful mineral modelat ca atare, nu PM10 total. Tocmai aici stă rostul paginii: PM10 amestecă praful cu particulele din trafic și ardere, așa că un oraș poate avea PM10 prost și aproape deloc praf, ori poate sta sub o pană de praf reală pe care un indice general de poluare abia o înregistrează ca ieșită din comun.",
+  "q2": "Cât de des se schimbă {topic}?",
+  "a2": "Din oră în oră. Un episod de praf e un eveniment care călătorește, nu o stare locală: o pană ridicată de pe un deșert poate traversa o mare peste noapte, poate pune mai multe orașe în capul clasamentului pentru o zi–două și poate dispărea până la sfârșitul săptămânii.",
+  "q3": "De unde vin datele despre praf din spatele {topic}?",
+  "a3": "Din câmpul de praf al Copernicus CAMS prin API-ul de calitate a aerului al Open-Meteo — același model care urmărește praful saharian peste Mediterana. Fiind un model, nu o rețea de măsurare, acoperă și regiunile-sursă în sine, unde instrumentele de la sol sunt rare."
+ },
+ "rain": {
+  "q1": "Ce măsoară clasamentul {topic}?",
+  "a1": "Cel mai puternic sfert de oră de ploaie așteptat în următoarele aproximativ trei ore, în milimetri — averse de vârf, nu totalul perioadei. Se citește din seria de precipitații la 15 minute a modelului, așa că un oraș cu o singură rupere violentă de zece minute stă deasupra unuia care are ploaie ușoară și constantă toată după-amiaza.",
+  "q2": "Cât de des se schimbă {topic}?",
+  "a2": "Din oră în oră, și este cel mai volatil clasament al sitului. O celulă convectivă nu trăiește o oră; deasupra orașului care conduce acum s-ar putea să nu cadă nimic la următoarea actualizare, în timp ce o localitate uscată până atunci a urcat pe primul loc.",
+  "q3": "De unde vine prognoza de ploaie din spatele {topic}?",
+  "a3": "Din câmpurile de precipitații la 15 minute ale modelelor de prognoză prin Open-Meteo. Acea rezoluție nu există pentru orice model și orice regiune, așa că acest clasament e cel mai clar acolo unde un model local de înaltă rezoluție acoperă zona și mai grosier acolo unde ajunge doar unul global."
+ },
+ "snow": {
+  "q1": "Ce măsoară clasamentul {topic}?",
+  "a1": "Zăpada proaspătă în centimetri, adunată pe o fereastră de șapte zile — cât de multă zăpadă nouă a căzut, nu cât de gros e stratul de pe sol. O stațiune cu doi metri de bază și o săptămână liniștită stă sub o localitate care tocmai a primit 20 cm peste noapte, iar pentru întrebarea acestei pagini acesta e răspunsul corect.",
+  "q2": "Cât de des se schimbă {topic}?",
+  "a2": "Din oră în oră în ciclul de prognoză, dar fereastra de șapte zile îl face lent: o singură furtună poate ține un oraș în frunte mai multe zile, iar lista se schimbă cu adevărat abia când sosește următorul sistem.",
+  "q3": "De unde vine ninsoarea din spatele {topic}?",
+  "a3": "Din modelele de prognoză prin Open-Meteo, cu MET Norway acolo unde acoperă zona — ceea ce contează la munte, fiindcă ninsoarea depinde abrupt de altitudine, iar o rețea grosieră pune o vale întreagă la o cotă pe care nu o are."
+ },
+ "warmNight": {
+  "q1": "Ce măsoară clasamentul {topic}?",
+  "a1": "Minima nopții în °C, de la cea mai caldă la cea mai puțin caldă — pragul sub care orașul nu coboară, în locul maximei pe care o atinge. O noapte tropicală, prin convenție una care rămâne peste 20 °C, este cifra care hotărăște dacă oamenii dorm și singura măsură a căldurii pe care o maximă de zi nu o arată niciodată.",
+  "q2": "Cât de des se schimbă {topic}?",
+  "a2": "Se împrospătează din oră în oră cu prognoza, dar cifra de la bază privește o noapte. Clasamentul se mișcă mai încet decât cel al căldurii de zi: centrele dense și coastele își țin căldura noapte după noapte, în vreme ce localitățile din interior se răcesc cu regularitate.",
+  "q3": "De unde vine temperatura minimă din spatele {topic}?",
+  "a3": "Din modelele globale prin Open-Meteo, MET Norway ca rezervă, la coordonatele proprii ale fiecărui oraș. De reținut: e o valoare modelată pentru punct, nu o citire de pe un acoperiș urban, așa că cele mai puternice efecte de insulă de căldură din centre sunt subestimate."
+ },
+ "feels": {
+  "q1": "Ce măsoară clasamentul {topic}?",
+  "a1": "Temperatura resimțită în °C — cum se simte aerul odată luate în calcul umezeala, vântul și radiația, nu ce arată un termometru la umbră. În căldura umedă valoarea resimțită stă mult peste temperatura reală, fiindcă transpirația se evaporă greu când aerul e oricum aproape de saturație.",
+  "q2": "Cât de des se schimbă {topic}?",
+  "a2": "Din oră în oră. Poate să se desprindă de clasamentul temperaturii simple într-o singură după-amiază: dacă briza de mare se întețește, valoarea resimțită scade în timp ce temperatura măsurată se ține — un oraș de coastă alunecă deci în această listă fără să se răcească niciun grad.",
+  "q3": "De unde vine temperatura resimțită din spatele {topic}?",
+  "a3": "O calculează modelele de prognoză din temperatură, umiditate relativă, viteza vântului și radiație, și e livrată prin Open-Meteo. Fiindcă strânge patru câmpuri într-un singur număr, poate fi mare din motive foarte diferite la două orașe alăturate în clasament."
+ },
+ "mugginess": {
+  "q1": "Ce măsoară clasamentul {topic}?",
+  "a1": "Punctul de rouă în °C, nu umiditatea relativă — și pe această deosebire stă pagina. Umiditatea relativă e un raport care urcă noaptea doar fiindcă aerul se răcește; 90 % în zori pot fi perfect plăcute. Punctul de rouă măsoară câtă apă ține aerul cu adevărat: peste circa 20 °C devine apăsător, orice ar spune termometrul.",
+  "q2": "Cât de des se schimbă {topic}?",
+  "a2": "Din oră în oră. Punctul de rouă e mult mai așezat de-a lungul unei zile decât umiditatea relativă, așa că acest clasament derivă în loc să salte: se schimbă când se schimbă masa de aer, de obicei odată cu un front sau o briză de mare, și nu pur și simplu fiindcă a apus soarele.",
+  "q3": "De unde vine punctul de rouă din spatele {topic}?",
+  "a3": "Se derivă aici din temperatura și umiditatea relativă ale modelului pentru fiecare oraș, cu obișnuita formulă Magnus, pe date de la Open-Meteo cu MET Norway ca rezervă. Se calculează așadar la coordonatele proprii ale fiecărui oraș și nu se citește de pe o hartă regională."
+ },
+ "sea": {
+  "q1": "Ce măsoară clasamentul {topic}?",
+  "a1": "Temperatura suprafeței mării în °C în apa din dreptul fiecărui oraș de coastă — temperatura pentru scăldat, de la cea mai caldă la cea mai puțin caldă. Orașele din interior nu poartă nicio valoare marină și dispar cu totul din listă, așa că acest clasament e o linie de coastă, nu o țară.",
+  "q2": "Cât de des se schimbă {topic}?",
+  "a2": "Se împrospătează din oră în oră, dar se mișcă încet, fiindcă apa are o capacitate calorică mult mai mare decât aerul. Temperatura mării rămâne în urma anotimpului cu aproximativ o lună — de aceea sfârșitul verii bate miezul verii la scăldat și de aceea o singură săptămână caldă abia se simte aici.",
+  "q3": "De unde vine temperatura mării din spatele {topic}?",
+  "a3": "Din rețeaua marină de prognoză prin Open-Meteo, eșantionată în punctul propriu al fiecărui oraș de coastă. E temperatura apei de suprafață deschise din apropierea orașului, nu a unui golfuleț închis anume, care într-o zi calmă și însorită poate fi cu câteva grade mai caldă."
+ },
+ "sun": {
+  "q1": "Ce măsoară clasamentul {topic}?",
+  "a1": "Orele de soare puternic așteptate azi, de la cele mai multe la cele mai puține. Se numără timpul cu soare direct, nu absența norilor, așa că o zi cu nori înalți și subțiri poate încă sta bine, în vreme ce una mai scurtă sub un plafon jos și închis ajunge aproape de zero.",
+  "q2": "Cât de des se schimbă {topic}?",
+  "a2": "Se împrospătează din oră în oră, dar cifra e un total al zilei și se așază pe măsură ce ziua trece, în loc să oscileze. De-a lungul anului acest clasament e hotărât la fel de mult de durata zilei ca de nebulozitate — în toiul verii un oraș nordic poate depăși unul mediteraneean.",
+  "q3": "De unde vine durata de strălucire a soarelui din spatele {topic}?",
+  "a3": "Din câmpul zilnic de durată a strălucirii soarelui al modelelor de prognoză prin Open-Meteo, calculat la coordonatele fiecărui oraș. E o mărime modelată, derivată din radiație și nebulozitate, nu o citire de heliograf."
+ },
+ "fire": {
+  "q1": "Ce măsoară clasamentul {topic}?",
+  "a1": "Un indice compus de pericol de incendiu de la 0–100, clădit pe patru ingrediente: temperatura maximă a zilei, umiditatea relativă minimă, viteza maximă a vântului și numărul de zile de la ultima ploaie însemnată. Niciunul dintre ele nu deschide singur un sezon al incendiilor, și tocmai de aceea sunt combinate în loc să fie ordonate separat.",
+  "q2": "Cât de des se schimbă {topic}?",
+  "a2": "Din oră în oră în ciclul de prognoză, dar cu memorie: fiindcă zilele fără ploaie intră în indice, un peisaj care se usucă de săptămâni rămâne sus chiar și într-o zi liniștită, iar o singură zi ploioasă trage indicele în jos brusc.",
+  "q3": "De unde vin datele de intrare din spatele {topic}?",
+  "a3": "Toate patru vin din modelele de prognoză prin Open-Meteo și sunt combinate aici în indice, nu în amonte. Pragurile sunt fixe — 20 moderat, 40 ridicat, 60 foarte ridicat, 80 extrem — așa că o valoare se poate compara între două țări, ceea ce un indice național de incendii nu permite."
+ },
+ "drought": {
+  "q1": "Ce măsoară clasamentul {topic}?",
+  "a1": "Numărul de zile de la ultima ploaie însemnată — cel puțin un milimetru — numărate înapoi de acum și sortate de la cea mai lungă la cea mai scurtă. O burniță care udă trotuarul nu resetează numărătoarea, fiindcă nici ea nu ajunge la zona rădăcinilor.",
+  "q2": "Cât de des se schimbă {topic}?",
+  "a2": "Din oră în oră, deși un clasament al secetei e prin firea lui lent: un oraș urcă în el câte o zi pe rând și îl părăsește într-o singură după-amiază. Ordinea se ține deci adesea săptămâni și apoi se rearanjează brusc când trece în sfârșit un front.",
+  "q3": "De unde vine istoricul ploilor din spatele {topic}?",
+  "a3": "Din evoluția recentă a precipitațiilor din modelele de prognoză prin Open-Meteo, la coordonatele proprii ale fiecărui oraș. Numărătoarea curge pe o fereastră recentă delimitată, nu pe tot anul, așa că descrie perioada uscată în desfășurare, nu un deficit sezonier de precipitații."
+ },
+ "windChill": {
+  "q1": "Ce măsoară clasamentul {topic}?",
+  "a1": "Temperatura resimțită în °C, de la cea mai rece la cea mai puțin rece — cât de rece e aerul pe pielea descoperită odată socotit vântul. Aerul în mișcare smulge stratul subțire cald pe care corpul îl păstrează, așa că −5 °C pe vânt tare iau căldură din piele cam la fel de repede ca −15 °C pe aer liniștit.",
+  "q2": "Cât de des se schimbă {topic}?",
+  "a2": "Din oră în oră, și se mișcă odată cu vântul, nu cu temperatura. Dacă o noapte rece se liniștește, valorile acestui clasament pot urca cu zece grade fără ca termometrul să se clintească deloc — tocmai de aceea clasamentul frigului simplu este o pagină separată.",
+  "q3": "De unde vine răcirea eoliană din spatele {topic}?",
+  "a3": "Este temperatura resimțită pe care o calculează modelele de prognoză din temperatură, vânt și umezeală, livrată prin Open-Meteo cu MET Norway ca rezervă. Intrarea sensibilă este viteza vântului, foarte dependentă de relief: aici un model de înaltă rezoluție contează."
+ },
+ "frost": {
+  "q1": "Ce măsoară clasamentul {topic}?",
+  "a1": "Minima nopții în °C, de la cea mai rece la cea mai puțin rece — același câmp pe care clasamentul nopților tropicale îl sortează invers. Pentru îngheț nu contează media zilei, ci dacă minima trece de zero, fiindcă acel prag strică înflorirea și sparge conductele.",
+  "q2": "Cât de des se schimbă {topic}?",
+  "a2": "Se împrospătează din oră în oră, dar cifra descrie noaptea care vine, așa că momentul util pentru citit e seara dinainte. Nopțile senine și fără vânt dau cele mai aspre înghețuri; un strat de nori sau o adiere pot ține un oraș cu câteva grade peste vecinii lui.",
+  "q3": "De unde vine temperatura minimă din spatele {topic}?",
+  "a3": "Din modelele globale prin Open-Meteo, cu MET Norway ca rezervă, la coordonatele fiecărui oraș. Bruma la sol poate apărea în timp ce temperatura aerului rămâne cu un grad–două peste zero: acest clasament e deci un reper pentru minimele aerului, nu o prognoză de brumă pe iarbă."
+ },
+ "fog": {
+  "q1": "Ce măsoară clasamentul {topic}?",
+  "a1": "Vizibilitatea orizontală în metri, de la cea mai mică la cea mai mare — singurul clasament al sitului în care câștigă un număr mic. Sub 1.000 m se consideră prin convenție ceață, sub 200 m ceață densă și pragul de la care perturbările pe șosea și pe aeroport încep cu adevărat.",
+  "q2": "Cât de des se schimbă {topic}?",
+  "a2": "Din oră în oră, iar ceața e neobișnuit de bruscă în privința asta: o vale de râu poate trece de la senin la 100 m într-o oră după apus și se poate ridica la fel de repede pe la mijlocul dimineții. Un clasament citit la 08:00 și unul la 11:00 pot să nu aibă aproape niciun oraș comun.",
+  "q3": "De unde vine vizibilitatea din spatele {topic}?",
+  "a3": "Din câmpul de vizibilitate al modelelor de prognoză prin Open-Meteo, la coordonatele proprii ale fiecărui oraș. Ceața e puternic locală — un fund de vale poate sta la 50 m în timp ce versantul de deasupra e senin — așa că o valoare modelată de rețea e un reper pentru zonă, nu o citire de la aeroport."
+ }
+}
