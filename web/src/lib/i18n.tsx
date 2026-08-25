@@ -225,12 +225,6 @@ function readSeededDicts(): Record<string, Dict> {
   return out;
 }
 
-/** The route dictionary as a one-entry `{ locale: dict }` map, or `{}` when there is none
- *  (the error/not-found shells can render outside RouteDictProvider). */
-function routeSeed(rd: { locale: string; dict: Dict } | null): Record<string, Dict> {
-  return rd && rd.locale ? { [rd.locale]: rd.dict } : {};
-}
-
 export function LocaleProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   // The ROUTE language must seed `code`, not a hard-coded "en". usePathname() resolves
@@ -247,24 +241,16 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   // requires RouteDictProvider to sit ABOVE this provider — see RootDocument, where it does.
   const routeDict = useContext(RouteDictCtx);
 
-  // Serialized per-locale dictionaries (client). Seeded synchronously from the page so a
-  // /<lang>/ page hydrates from the EXACT strings the server rendered; extended on demand
-  // when the visitor switches to a language that was not seeded (fetched once from
-  // /api/i18n/<code> and remembered).
+  // Serialized per-locale dictionaries (client). Seeded synchronously from the DOM so a page
+  // hydrates from the EXACT strings the server rendered; extended on demand when the visitor
+  // switches to a language that was not seeded (fetched once from /api/i18n/<code>).
   //
-  // The route language comes from context, every other seeded language from a
-  // <script data-wv-i18n> island. Both used to be islands, and the route one was therefore
-  // serialized twice over (raw JSON + the same bytes inside the RSC flight payload) on top of
-  // the prop that carries it here — three copies of ~45 KB per language, per page.
-  const [dicts, setDicts] = useState<Record<string, Dict>>(() => ({ ...readSeededDicts(), ...routeSeed(routeDict) }));
-
-  // Navigating between two localized trees (/de/… → /fr/…) swaps the route dictionary, and the
-  // useState initializer above only ran once. Merge rather than replace: the languages already
-  // seeded or fetched stay available as fallbacks.
-  useEffect(() => {
-    if (!routeDict?.locale) return;
-    setDicts((prev) => (prev[routeDict.locale] === routeDict.dict ? prev : { ...prev, [routeDict.locale]: routeDict.dict }));
-  }, [routeDict]);
+  // The ROUTE language is deliberately NOT copied in here. It arrives as context, which already
+  // updates on navigation and is already correct during SSR — mirroring it into state would need
+  // an effect to keep the two in sync, and reading it in the lookup below costs nothing. It used
+  // to be a <script data-wv-i18n> island as well, which meant the same ~45 KB shipped three times
+  // per language, per page (raw island + the island inside the RSC flight payload + the prop).
+  const [dicts, setDicts] = useState<Record<string, Dict>>(() => readSeededDicts());
 
   // Lazy-load a locale's dict when it becomes active and was not seeded — a client-side
   // language switch, or an un-prefixed page whose visitor resolves to a non-English app
@@ -364,10 +350,17 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     //     nested provider's dictionary would win; keeping both costs nothing and means neither
     //     path can regress alone.
     // Without them, the server shipped raw keys ("nav.overview", "about.h1") as visible text.
+    // The route dictionary is consulted at each step of the chain rather than merged into `dicts`,
+    // so it participates in the same precedence order without needing to be state.
+    const fromRoute = (loc: string, key: string) =>
+      routeDict && routeDict.locale === loc ? routeDict.dict[key] : undefined;
     const t = (key: string) =>
-      dicts[code]?.[key] ?? dicts[base]?.[key] ?? dicts.en?.[key] ?? shellString(code, key) ?? key;
+      dicts[code]?.[key] ?? fromRoute(code, key) ??
+      dicts[base]?.[key] ?? fromRoute(base, key) ??
+      dicts.en?.[key] ?? fromRoute("en", key) ??
+      shellString(code, key) ?? key;
     return { code, locale, setCode, t, tag: localeTag(code) };
-  }, [code, dicts]);
+  }, [code, dicts, routeDict]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

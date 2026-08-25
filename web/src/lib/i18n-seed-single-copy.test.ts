@@ -52,11 +52,13 @@ describe("i18n seed: one copy per language", () => {
     expect(root).toMatch(/<RouteDictProvider locale=\{seedLocale \?\? "en"\} dict=\{dict\}>/);
   });
 
-  it("LocaleProvider really does seed from the context", () => {
+  it("LocaleProvider really does read the route dictionary from context", () => {
     const i18n = read("src/lib/i18n.tsx");
     expect(i18n).toMatch(/useContext\(RouteDictCtx\)/);
-    expect(i18n).toMatch(/routeSeed\(routeDict\)/);
-    // And it merges a LATER route dictionary in, so /de/… → /fr/… does not keep the old one.
-    expect(i18n).toMatch(/setDicts\(\(prev\) =>[\s\S]*routeDict\.locale/);
+    // Consulted inside the lookup rather than copied into state: context already updates on
+    // navigation and is already correct during SSR, so mirroring it would only add an effect
+    // to keep two copies in sync.
+    expect(i18n).toMatch(/fromRoute\(code, key\)/);
+    expect(i18n).toMatch(/fromRoute\("en", key\)/);
   });
 });

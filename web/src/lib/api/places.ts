@@ -19,6 +19,9 @@ const BASE = (process.env.WEATHERVIO_BACKEND_ORIGIN ?? "").trim().replace(/\/+$/
 const PLACES = BASE && INTERNAL_API_CONFIGURED ? `${BASE}/api/v1/places` : "";
 // Interactive reads (resolve, top-N, nearby, in-view) must stay snappy so a page never hangs.
 const TIMEOUT_MS = 6000;
+// How long the UNCACHED-first-response retry may be reused. Short on purpose: it exists because
+// the first answer was an error, so nothing about it should stick.
+const RETRY_REVALIDATE_S = 60;
 // Whole-table SSG/sitemap aggregates (indexable count, chunk boundaries, path streams, country
 // rollups) scan up to ~7.4M rows and legitimately take several seconds; they run under ISR
 // (revalidate 86_400), not on the interactive path, so they get a generous ceiling. Without this
@@ -135,10 +138,23 @@ async function get<T>(
     // the frontends were restarted. A 404 is a real answer and stays cached; anything else gets
     // one uncached retry, and THAT response is the one that counts.
     try {
-      res = await fetch(`${PLACES}${path}${qs(params)}`, {
+      // A DIFFERENT cache key, not an uncached fetch. `cache: "no-store"` did the job for the
+      // 429 — but it also opts the whole ROUTE into dynamic rendering, and that side effect was
+      // live: /climate/<city> and /climate-risk/<city> answered
+      // `Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate` with no
+      // `x-nextjs-cache` header at all (measured 25.08.2026). ISR was off for those families, so
+      // every crawl and every visit re-rendered them from scratch — and, because Next emits no
+      // ETag for a dynamic render, they also could not be answered with a 304 even though
+      // deploy/nginx.conf deliberately lets the evergreen families carry a validator.
+      //
+      // `_retry` is ignored by Spring (unknown @RequestParam) and changes nothing about what the
+      // store returns; it only makes this a distinct entry in Next's fetch cache, so the failed
+      // first response cannot be reused. The short revalidate keeps a failed retry from being
+      // pinned for the caller's full window — which is the property the 429 fix was after.
+      res = await fetch(`${PLACES}${path}${qs(params)}${qs(params) ? "&" : "?"}_retry=1`, {
         signal: AbortSignal.timeout(timeoutMs),
         headers: INTERNAL_ACCEPT_HEADERS,
-        cache: "no-store",
+        next: { revalidate: RETRY_REVALIDATE_S },
       });
     } catch (e) {
       if (strict) throw new PlaceStoreUnavailableError(path, { cause: e });
