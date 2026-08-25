@@ -543,6 +543,22 @@
     "leadCity": "Vizibilitatea a scăzut la {valueKm} km în {city}, cea mai mică din Regatul Unit în acest moment. Nopțile liniștite umplu mai întâi văile Tamisei, Severnului și Trentului, în timp ce haarul intră dinspre Marea Nordului pe coasta de est în orice anotimp; cele {count} locuri cu ceața cea mai deasă sunt listate mai jos, actualizate în fiecare oră.",
     "leadEmpty": "Ceața este mai densă astăzi în văile râurilor sau haarul stă pe coasta de est? De îndată ce sosesc măsurătorile de vizibilitate, acest clasament ordonează Londra, Manchester, Bristol, York și Aberdeen, începând cu cel mai învăluit în ceață."
   },
+  "frost-brazil": {
+    "title": "Îngheț în Brazilia — clasament live",
+    "label": "Brazilia",
+    "metaTitle": "Îngheț în Brazilia — cele mai reci nopți, live",
+    "metaDesc": "Clasament live al înghețului pentru Brazilia: unde minima acestei nopți coboară cel mai jos, în statele sudice și în centura cafelei, actualizat din oră în oră.",
+    "leadCity": "Cea mai rece noapte din Brazilia în acest moment este la {city}, cu o minimă de {value} °C. Aici înghețul este un eveniment economic la fel de mult ca unul meteorologic: aerul rece împins dinspre Patagonia în spatele unui front ajunge la centura cafelei din Paraná, São Paulo și Minas Gerais, iar o geada puternică a mișcat de mai multe ori prețul mondial al cafelei. {count} orașe, actualizate din oră în oră.",
+    "leadEmpty": "Brazilia este o țară tropicală cu o problemă de îngheț: podișul din sud stă destul de sus și destul de departe de ecuator încât un front rece dinspre sud să coboare centura cafelei sub zero. Imediat ce sosesc măsurătorile, clasamentul ordonează Curitiba, Porto Alegre, São Paulo, Belo Horizonte și altele după minima nopții."
+  },
+  "frost-france": {
+    "title": "Îngheț în Franța — clasament live",
+    "label": "Franța",
+    "metaTitle": "Îngheț în Franța — cele mai reci nopți, live",
+    "metaDesc": "Clasament live al înghețului pentru Franța: unde minima acestei nopți coboară cel mai jos, din văile estice până în podgorii, actualizat din oră în oră.",
+    "leadCity": "Cea mai rece noapte din Franța în acest moment este la {city}, cu o minimă de {value} °C. Ceea ce contează cel mai mult aici este înghețul târziu: o noapte de aprilie sub zero, după ce vița a pornit în mugur, costă mai mult decât o iarnă întreagă de geruri — de aceea viticultorii aprind lumânări între rânduri când se anunță o noapte senină și fără vânt. {count} orașe, actualizate din oră în oră.",
+    "leadEmpty": "Un îngheț franțuzesc se judecă după dată, nu după adâncime. Ianuarie sub zero e ceva obișnuit; aceeași citire în aprilie, după dezmugurit, face diferența dintre o recoltă și o pierdere totală. Imediat ce sosesc măsurătorile, clasamentul ordonează Paris, Lyon, Strasbourg, Clermont-Ferrand și altele după minima nopții."
+  },
   "frost-germany": {
     "title": "Îngheț în Germania — clasament în timp real",
     "label": "Germania",
@@ -566,6 +582,22 @@
     "metaDesc": "Clasament al înghețului în timp real pentru Norvegia: unde minima nopții coboară cel mai jos, din văile interioare unde se adună aerul rece până pe platourile din nord, actualizat din oră în oră.",
     "leadCity": "Cel mai puternic îngheț din Norvegia în noaptea asta este la {city}, unde minima ajunge la {value} °C. Aerul rece e greu, iar Norvegia e făcută din văi: într-o noapte senină și fără vânt el coboară pe versanți și se așază pe fundul văii — de aceea recordurile stau în interior și niciodată pe coastă. {count} localități ordonate după minima nopții.",
     "leadEmpty": "Recordul de frig al Norvegiei, −51,4 °C, a fost stabilit la Karasjok în ziua de Anul Nou 1886 exact așa: noapte senină, fără vânt și un fund de vale în care frigul s-a putut aduna. Minimele nopții vor fi ordonate imediat ce sosesc prognozele."
+  },
+  "frost-spain": {
+    "title": "Îngheț în Spania — clasament live",
+    "label": "Spania",
+    "metaTitle": "Îngheț în Spania — cele mai reci nopți, live",
+    "metaDesc": "Clasament live al înghețului pentru Spania: unde minima acestei nopți coboară cel mai jos, de pe Meseta până pe litoral, actualizat din oră în oră.",
+    "leadCity": "Cea mai rece noapte din Spania în acest moment este la {city}, cu o minimă de {value} °C. Frigul spaniol ține de altitudine, nu de latitudine: Meseta care umple mijlocul țării stă la șase-șapte sute de metri și, într-o noapte de iarnă senină și liniștită, își radiază căldura direct în spațiu, în timp ce litoralul, pe același paralel, abia coboară. {count} orașe, actualizate din oră în oră.",
+    "leadEmpty": "Spania peninsulară este un podiș înalt cu o margine de coastă în jur, iar cele două au ierni diferite: Teruel și Molina de Aragón înregistrează cele mai coborâte valori ale peninsulei, în timp ce Málaga stă cu zece grade mai sus în aceeași noapte. Imediat ce sosesc măsurătorile, clasamentul ordonează Madrid, Burgos, Zaragoza, Valladolid și altele după minima nopții."
+  },
+  "frost-turkey": {
+    "title": "Îngheț în Turcia — clasament live",
+    "label": "Turcia",
+    "metaTitle": "Îngheț în Turcia — cele mai reci nopți, live",
+    "metaDesc": "Clasament live al înghețului pentru Turcia: unde minima acestei nopți coboară cel mai jos, din Anatolia răsăriteană până pe coasta egeeană, actualizat din oră în oră.",
+    "leadCity": "Cea mai rece noapte din Turcia în acest moment este la {city}, cu o minimă de {value} °C. Anatolia răsăriteană este surpriza pentru oricine își imaginează Turcia drept o țară mediteraneeană: Erzurum și Kars stau aproape de două mii de metri și petrec iarna într-un frig cu adevărat subarctic, în vreme ce coasta egeeană abia dacă vede vreodată îngheț. {count} orașe, actualizate din oră în oră.",
+    "leadEmpty": "Turcia ține o coastă mediteraneeană și un podiș subarctic în interiorul aceleiași granițe, iar iarna cele două cu greu sunt aceeași țară. Imediat ce sosesc măsurătorile, clasamentul ordonează Istanbul, Ankara, Erzurum, Konya și altele după minima nopții."
   },
   "frost-uk": {
     "title": "Îngheț în Regatul Unit — clasament în timp real",
@@ -1759,6 +1791,14 @@
     "leadCity": "Marea Mediterană este cea mai caldă în dreptul orașului {city}, la {value} °C. Apa de scăldat de pe coasta sudică, adăpostită, își ține de obicei căldura cel mai mult, în timp ce meltemiul de nord poate răscoli golfurile expuse dinspre Chrysochou; {count} localități de coastă sunt clasate aici, resortate în fiecare oră.",
     "leadEmpty": "Cât de caldă este Marea Mediterană în jurul Ciprului astăzi — la stațiunile din sud sau în golfurile vestice? Odată ce sosesc primele măsurători, acest clasament așază Limassol, Larnaca, Ayia Napa, Protaras și Paphos în ordinea temperaturii mării."
   },
+  "sea-temperature-egypt": {
+    "title": "Temperatura mării în Egipt — clasament live",
+    "label": "Egipt",
+    "metaTitle": "Temperatura mării în Egipt — cea mai caldă apă de scăldat, live",
+    "metaDesc": "Clasament live al temperaturii mării pentru Egipt: unde apa este cea mai caldă acum, pe coastele Mediteranei și ale Mării Roșii, actualizat din oră în oră.",
+    "leadCity": "Cea mai caldă apă din Egipt este acum în dreptul orașului {city}, la {value} °C. Egiptul este un caz rar: o țară la două mări care se poartă diferit. Marea Roșie stă cu câteva grade peste Mediterană și abia se răcește iarna, motiv pentru care sezonul de scufundări nu se închide acolo cu adevărat. {count} orașe de coastă, actualizate din oră în oră.",
+    "leadEmpty": "Alexandria și Hurghada sunt în aceeași țară și în ape diferite: Mediterana se răcește peste iarnă, Marea Roșie aproape deloc. Imediat ce sosesc măsurătorile, acest clasament ordonează orașele de coastă ale Egiptului după temperatura apei; cele din interior nu au valoare marină și ies din listă."
+  },
   "sea-temperature-greece": {
     "title": "Temperatura mării în Grecia — clasament în timp real",
     "label": "Grecia",
@@ -1790,6 +1830,14 @@
     "metaDesc": "Clasament în timp real al temperaturii mării pentru Spania: unde apa de scăldat este cea mai caldă chiar acum, de la Marea Mediterană până la Insulele Canare, actualizat din oră în oră.",
     "leadCity": "Cea mai caldă apă de scăldat din Spania chiar acum este la {city}, la {value}°C. De la coasta mediteraneană până la Insulele Canare, acest clasament în timp real listează cele {count} locuri de coastă cu cea mai caldă mare, actualizat din oră în oră.",
     "leadEmpty": "Unde este marea cea mai caldă în Spania acum — Marea Mediterană sau Insulele Canare? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Málaga, Valencia, Palma, Las Palmas și altele după temperatura mării."
+  },
+  "sea-temperature-thailand": {
+    "title": "Temperatura mării în Thailanda — clasament live",
+    "label": "Thailanda",
+    "metaTitle": "Temperatura mării în Thailanda — cea mai caldă apă de scăldat, live",
+    "metaDesc": "Clasament live al temperaturii mării pentru Thailanda: unde apa este cea mai caldă acum, pe coastele Golfului și ale Mării Andaman, actualizat din oră în oră.",
+    "leadCity": "Cea mai caldă apă din Thailanda este acum în dreptul orașului {city}, la {value} °C. Cele două coaste thailandeze privesc în direcții opuse, iar musonii lor sunt decalați cu aproximativ o jumătate de an: când o parte este răscolită, cealaltă e de obicei calmă. Dar apa însăși se menține aproape de 29 °C pe amândouă, ceea ce face acest clasament neobișnuit de strâns. {count} orașe de coastă, actualizate din oră în oră.",
+    "leadEmpty": "Temperatura mării thailandeze abia se mișcă peste an: musonul, și nu apa, hotărăște pe ce coastă să fii. Imediat ce sosesc măsurătorile, acest clasament ordonează orașele de coastă ale Thailandei după temperatura apei; cele din interior nu au valoare marină și ies din listă."
   },
   "sea-temperature-turkey": {
     "title": "Temperatura mării în Turcia — clasament în timp real",
@@ -2343,6 +2391,22 @@
     "leadCity": "{city} are acum cea mai aspră răcire eoliană din Islanda: {value} °C. Temperatura singură spune foarte puțin pe insula asta: 2 °C blânzi cu o vijelie în spate scot căldura mai repede decât −10 °C fără vânt și la adăpost. {count} puncte, ordonate după cum se simte de fapt.",
     "leadEmpty": "Prognozele islandeze încep cu vântul dintr-un motiv: termometrul coboară rar foarte jos, iar vântul face aproape întotdeauna paguba. Clasamentul le pune pe amândouă laolaltă, imediat ce sosesc ambele măsurători."
   },
+  "wind-chill-kazakhstan": {
+    "title": "Temperatura resimțită la vânt în Kazahstan — clasament live",
+    "label": "Kazahstan",
+    "metaTitle": "Temperatura resimțită la vânt în Kazahstan — unde e cel mai frig, live",
+    "metaDesc": "Clasament live al temperaturii resimțite la vânt pentru Kazahstan: unde aerul mușcă cel mai tare pielea descoperită acum, din stepa nordică până în sud, actualizat din oră în oră.",
+    "leadCity": "Cel mai tăios aer din Kazahstan este acum la {city}: se resimt {value} °C. Între Arctica și stepa nordică nu se ridică nimic destul de înalt cât să încetinească vântul, și tocmai de aceea Astana se numără printre cele mai reci capitale ale lumii după o măsură pe care termometrul singur nu o arată niciodată. {count} orașe, actualizate din oră în oră.",
+    "leadEmpty": "Frigul kazah este mai degrabă o problemă de vânt decât de temperatură: stepa nu oferă adăpost, iar o noapte obișnuită de −20 °C la Astana ia căldura din piele la fel ca −35 °C pe vreme fără vânt. Imediat ce sosesc măsurătorile, clasamentul ordonează Almatî, Astana, Șîmkent, Karaganda și altele după temperatura resimțită."
+  },
+  "wind-chill-mongolia": {
+    "title": "Temperatura resimțită la vânt în Mongolia — clasament live",
+    "label": "Mongolia",
+    "metaTitle": "Temperatura resimțită la vânt în Mongolia — unde e cel mai frig, live",
+    "metaDesc": "Clasament live al temperaturii resimțite la vânt pentru Mongolia: unde aerul mușcă cel mai tare pielea descoperită acum, de la Ulan Bator până în stepă, actualizat din oră în oră.",
+    "leadCity": "Cel mai tăios aer din Mongolia este acum la {city}: se resimt {value} °C. Mongolia este țara în care acest clasament se potrivește cel mai des cu cel al frigului simplu: anticiclonul siberian care aduce frigul aduce și aer complet nemișcat, așa că aici termometrul spune aproape tot adevărul — până se întoarce vântul, iar diferența se deschide în câteva ore. {count} orașe, actualizate din oră în oră.",
+    "leadEmpty": "Ulan Bator este cea mai rece capitală a lumii, dar iernile ei sunt de obicei fără vânt: un anticiclon staționează săptămâni deasupra Mongoliei și aerul încetează să se miște. Tocmai asta face zilele cu vânt periculoase, nu doar reci. Imediat ce sosesc măsurătorile, clasamentul ordonează Ulan Bator, Erdenet, Darhan, Cioibalsan și altele după temperatura resimțită."
+  },
   "wind-chill-norway": {
     "title": "Temperatura resimțită în Norvegia — clasament în timp real",
     "label": "Norvegia",
@@ -2366,5 +2430,13 @@
     "metaDesc": "Clasament al răcirii eoliene în timp real pentru Suedia: unde e cel mai frig după ce se pune vântul la socoteală, din interiorul Norrlandului până pe coasta deschisă a Golfului Botnic, actualizat din oră în oră.",
     "leadCity": "Locul în care se stă cel mai greu acum în Suedia este {city}: {value} °C cu vântul pus la socoteală. Cifrele mici vin din interiorul Norrlandului, dar coasta deschisă a Golfului Botnic e cea care preface o zi doar rece într-una în care nu poți sta locului. {count} localități după temperatura resimțită.",
     "leadEmpty": "Iarna suedeză are două fețe foarte diferite: frigul uscat, liniștit și foarte adânc al interiorului, și vântul dinspre Golful Botnic, care face o valoare mai blândă să pară cu mult mai rea. Clasamentul măsoară a doua, imediat ce vântul și temperatura ajung împreună."
+  },
+  "wind-chill-ukraine": {
+    "title": "Temperatura resimțită la vânt în Ucraina — clasament live",
+    "label": "Ucraina",
+    "metaTitle": "Temperatura resimțită la vânt în Ucraina — unde e cel mai frig, live",
+    "metaDesc": "Clasament live al temperaturii resimțite la vânt pentru Ucraina: unde aerul mușcă cel mai tare pielea descoperită acum, din stepa estică până pe coasta Mării Negre, actualizat din oră în oră.",
+    "leadCity": "Cel mai tăios aer din Ucraina este acum la {city}: se resimt {value} °C. Frigul aspru vine aici dinspre nord-est, iar stepa estică nu are cu ce să-l frângă — în timp ce coasta Mării Negre, cu doar câteva grade mai blândă la termometru, poate sta foarte sus în această listă fiindcă acolo vântul face mai puțin. {count} orașe, actualizate din oră în oră.",
+    "leadEmpty": "Aceeași noapte de iarnă este altă noapte la Harkov decât la Odesa: frigul vine dinspre nord-est peste stepa deschisă, iar cât din el ajunge la piele hotărăște vântul, nu citirea. Imediat ce sosesc măsurătorile, clasamentul ordonează Kiev, Harkov, Odesa, Liov și altele după temperatura resimțită."
   }
 }

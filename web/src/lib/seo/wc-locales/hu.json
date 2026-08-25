@@ -543,6 +543,22 @@
     "leadCity": "A látástávolság {valueKm} km-re csökkent {city} térségében, ez jelenleg a legalacsonyabb érték az Egyesült Királyságban. A szélcsendes éjszakákon először a Temze, a Severn és a Trent völgye telik meg köddel, a haar pedig évszaktól függetlenül gördül be az Északi-tenger felől a keleti partra; alább a {count} legködösebb hely szerepel, óránként frissítve.",
     "leadEmpty": "A folyóvölgyekben legsűrűbb ma a köd, vagy a haar ül a keleti parton? Amint befutnak a látástávolsági mérések, ez a ranglista Londont, Manchestert, Bristolt, Yorkot és Aberdeent sorolja a legködösebbtől felfelé."
   },
+  "frost-brazil": {
+    "title": "Fagy Brazíliában — élő rangsor",
+    "label": "Brazília",
+    "metaTitle": "Fagy Brazíliában — a leghidegebb éjszakák élőben",
+    "metaDesc": "Élő fagyrangsor Brazíliához: hol süllyed ma éjjel legmélyebbre a minimum, a déli államokban és a kávéövezetben, óránként frissítve.",
+    "leadCity": "Brazília leghidegebb éjszakája jelenleg {city} városában van, {value} °C minimummal. A fagy itt éppúgy gazdasági, mint meteorológiai esemény: a Patagóniából egy front mögött felnyomott hideg levegő eléri Paraná, São Paulo és Minas Gerais kávéövezetét, és egy kemény geada nemegyszer megmozgatta a kávé világpiaci árát. {count} város, óránként frissítve.",
+    "leadEmpty": "Brazília trópusi ország fagyproblémával: a déli fennsík elég magasan és elég távol fekszik az Egyenlítőtől ahhoz, hogy egy dél felől érkező hidegfront nulla alá vigye a kávéövezetet. Amint megérkeznek a mérések, a rangsor Curitibát, Porto Alegrét, São Paulót, Belo Horizontét és a többit az éjszakai minimum szerint sorolja."
+  },
+  "frost-france": {
+    "title": "Fagy Franciaországban — élő rangsor",
+    "label": "Franciaország",
+    "metaTitle": "Fagy Franciaországban — a leghidegebb éjszakák élőben",
+    "metaDesc": "Élő fagyrangsor Franciaországhoz: hol süllyed ma éjjel legmélyebbre a minimum, a keleti völgyektől a szőlőkig, óránként frissítve.",
+    "leadCity": "Franciaország leghidegebb éjszakája jelenleg {city} városában van, {value} °C minimummal. Itt a késői fagy nyom a legtöbbet a latban: egy nulla alatti áprilisi éjszaka, miután a tőke kihajtott, többe kerül, mint egy egész tél kemény fagyokkal — ezért gyújtanak a szőlősgazdák gyertyát a sorok között, ha derült, szélcsendes éjszakát jeleznek. {count} város, óránként frissítve.",
+    "leadEmpty": "A francia fagyot a dátuma, nem a mélysége minősíti. A nulla alatti január hétköznapi; ugyanaz a mérés áprilisban, fakadás után, az évjárat és a teljes veszteség közti különbség. Amint megérkeznek a mérések, a rangsor Párizst, Lyont, Strasbourg-t, Clermont-Ferrand-t és a többit az éjszakai minimum szerint sorolja."
+  },
   "frost-germany": {
     "title": "Fagy Németországban — élő ranglista",
     "label": "Németország",
@@ -566,6 +582,22 @@
     "metaDesc": "Élő fagyrangsor Norvégiához: hol süllyed legmélyebbre az éjszakai minimum, a hideg levegőt összegyűjtő belső völgyektől az északi fennsíkokig, óránként frissítve.",
     "leadCity": "Norvégia legkeményebb fagya ma éjjel {city} településen lesz, ahol a minimum {value} °C-ot ér el. A hideg levegő nehéz, Norvégia pedig völgyekből épül: derült, szélcsendes éjszakán lefolyik a lejtőkön és megül a völgy alján — ezért állnak a rekordok a szárazföld belsejében, és soha a parton. {count} település az éjszakai minimum szerint.",
     "leadEmpty": "Norvégia hidegrekordja, −51,4 °C, Karasjokban született 1886 újév napján pontosan így — derült éjszaka, szélcsend és egy völgytalp, amelyben a hideg összegyűlhetett. Az éjszakai minimumok besorolása az előrejelzések megérkezésekor indul."
+  },
+  "frost-spain": {
+    "title": "Fagy Spanyolországban — élő rangsor",
+    "label": "Spanyolország",
+    "metaTitle": "Fagy Spanyolországban — a leghidegebb éjszakák élőben",
+    "metaDesc": "Élő fagyrangsor Spanyolországhoz: hol süllyed ma éjjel legmélyebbre a minimum, a Mesetától a partvidékig, óránként frissítve.",
+    "leadCity": "Spanyolország leghidegebb éjszakája jelenleg {city} városában van, {value} °C minimummal. A spanyol hideg a tengerszint feletti magasság kérdése, nem a földrajzi szélességé: az ország közepét kitöltő Meseta hat-hétszáz méteren fekszik, és derült, szélcsendes téli éjszakán egyenesen a világűrbe sugározza a hőjét, míg a partvidék ugyanazon a szélességi körön alig süllyed. {count} város, óránként frissítve.",
+    "leadEmpty": "A szárazföldi Spanyolország magas fennsík, körben egy keskeny partszegéllyel, és a kettőnek más a tele: Teruel és Molina de Aragón jegyzi a félsziget legalacsonyabb értékeit, miközben Málaga ugyanazon az éjszakán tíz fokkal feljebb áll. Amint megérkeznek a mérések, a rangsor Madridot, Burgost, Zaragozát, Valladolidot és a többit az éjszakai minimum szerint sorolja."
+  },
+  "frost-turkey": {
+    "title": "Fagy Törökországban — élő rangsor",
+    "label": "Törökország",
+    "metaTitle": "Fagy Törökországban — a leghidegebb éjszakák élőben",
+    "metaDesc": "Élő fagyrangsor Törökországhoz: hol süllyed ma éjjel legmélyebbre a minimum, Kelet-Anatóliától az égei partig, óránként frissítve.",
+    "leadCity": "Törökország leghidegebb éjszakája jelenleg {city} városában van, {value} °C minimummal. Kelet-Anatólia a meglepetés mindenkinek, aki Törökországot mediterrán országként képzeli el: Erzurum és Kars csaknem kétezer méteren fekszik, és a telet valóban szubarktikus hidegben tölti, míg az égei part fagyot alig lát valaha. {count} város, óránként frissítve.",
+    "leadEmpty": "Törökország egyetlen határon belül tart mediterrán partot és szubarktikus fennsíkot, télen pedig a kettő aligha ugyanaz az ország. Amint megérkeznek a mérések, a rangsor Isztambult, Ankarát, Erzurumot, Konyát és a többit az éjszakai minimum szerint sorolja."
   },
   "frost-uk": {
     "title": "Fagy az Egyesült Királyságban — élő ranglista",
@@ -1759,6 +1791,14 @@
     "leadCity": "A Földközi-tenger {city} partjainál a legmelegebb, {value} °C. A védett déli part fürdővize tartja rendszerint a legtovább a melegét, míg az északi meltemi felkavarhatja a Chrysochou felé néző, kitett öblöket; {count} tengerparti település szerepel a ranglistán, óránként újrarendezve.",
     "leadEmpty": "Mennyire meleg ma a Földközi-tenger Ciprus körül — a déli üdülőhelyeken vagy a nyugati öblökben? Amint megérkeznek az első mérések, ez a ranglista tengervíz-hőmérséklet szerint sorolja Limassolt, Larnacát, Ayia Napát, Protarast és Páfoszt."
   },
+  "sea-temperature-egypt": {
+    "title": "Tengervíz-hőmérséklet Egyiptomban — élő rangsor",
+    "label": "Egyiptom",
+    "metaTitle": "Tengervíz-hőmérséklet Egyiptomban — a legmelegebb fürdővíz élőben",
+    "metaDesc": "Élő tengervíz-hőmérséklet-rangsor Egyiptomhoz: hol a legmelegebb most a víz, a földközi-tengeri és a vörös-tengeri parton, óránként frissítve.",
+    "leadCity": "A legmelegebb víz Egyiptomban jelenleg {city} előtt van, {value} °C. Egyiptom ritka eset: egyetlen ország két tengeren, amelyek eltérően viselkednek. A Vörös-tenger több fokkal a Földközi-tenger fölött áll, és télen alig hűl — ezért nem zár be ott igazán soha a búvárszezon. {count} parti város, óránként frissítve.",
+    "leadEmpty": "Alexandria és Hurghada ugyanabban az országban és eltérő vízben fekszik: a Földközi-tenger a tél során lehűl, a Vörös-tenger alig. Amint megérkeznek a mérések, ez a rangsor Egyiptom parti városait vízhőmérséklet szerint sorolja; a belső területek városainak nincs tengeri értékük, és kiesnek."
+  },
   "sea-temperature-greece": {
     "title": "Tengervíz-hőmérséklet Görögországban — élő ranglista",
     "label": "Görögország",
@@ -1790,6 +1830,14 @@
     "metaDesc": "Élő tengervíz-hőmérséklet ranglista Spanyolországról: hol a legmelegebb most a fürdővíz, a Földközi-tengertől a Kanári-szigetekig, óránként frissítve.",
     "leadCity": "Spanyolország legmelegebb fürdővize jelenleg {city} partjainál mérhető, {value} °C. A mediterrán parttól a Kanári-szigetekig ez az élő ranglista a legmelegebb tengerű {count} tengerparti helyet sorolja fel, óránként frissítve.",
     "leadEmpty": "Hol a legmelegebb most a tenger Spanyolországban — a Földközi-tengeren vagy a Kanári-szigeteknél? Amint megérkeznek a mérések, ez az élő ranglista tengervíz-hőmérséklet szerint rangsorolja Málagát, Valenciát, Palmát, Las Palmast és a többit."
+  },
+  "sea-temperature-thailand": {
+    "title": "Tengervíz-hőmérséklet Thaiföldön — élő rangsor",
+    "label": "Thaiföld",
+    "metaTitle": "Tengervíz-hőmérséklet Thaiföldön — a legmelegebb fürdővíz élőben",
+    "metaDesc": "Élő tengervíz-hőmérséklet-rangsor Thaiföldhöz: hol a legmelegebb most a víz, az öböl és az Andamán-tenger partján, óránként frissítve.",
+    "leadCity": "A legmelegebb víz Thaiföldön jelenleg {city} előtt van, {value} °C. Thaiföld két partja ellentétes irányba néz, monszunjaik pedig nagyjából fél évvel el vannak csúsztatva: amikor az egyik oldalt felkorbácsolja, a másik rendszerint nyugodt. Maga a víz azonban mindkettőn 29 °C közelében marad, ami ezt a rangsort szokatlanul szorossá teszi. {count} parti város, óránként frissítve.",
+    "leadEmpty": "A thai tengervíz hőmérséklete az év során alig mozdul — hogy melyik parton érdemes lenni, azt a monszun dönti el, nem a víz. Amint megérkeznek a mérések, ez a rangsor Thaiföld parti városait vízhőmérséklet szerint sorolja; a belső területek városainak nincs tengeri értékük, és kiesnek."
   },
   "sea-temperature-turkey": {
     "title": "Tengervíz-hőmérséklet Törökországban — élő ranglista",
@@ -2343,6 +2391,22 @@
     "leadCity": "{city} éli meg most Izland legkeményebb szélhűtését: {value} °C. A hőmérséklet önmagában nagyon keveset mond ezen a szigeten: egy enyhe 2 °C teljes viharral a háta mögött gyorsabban vonja el a meleget, mint a szélcsendes −10 °C védett helyen. {count} pont, aszerint rendezve, milyen valójában.",
     "leadEmpty": "Az izlandi előrejelzések nem véletlenül a széllel kezdenek: a hőmérő ritkán megy nagyon mélyre, a kárt pedig szinte mindig a szél okozza. Ez a rangsor összeadja a kettőt, amint mindkét mérés megérkezik."
   },
+  "wind-chill-kazakhstan": {
+    "title": "Szélhidegérzet Kazahsztánban — élő rangsor",
+    "label": "Kazahsztán",
+    "metaTitle": "Szélhidegérzet Kazahsztánban — hol a leghidegebb élőben",
+    "metaDesc": "Élő szélhidegérzet-rangsor Kazahsztánhoz: hol harap most a levegő a legjobban a fedetlen bőrbe, az északi sztyeppétől délig, óránként frissítve.",
+    "leadCity": "A legmetszőbb levegő Kazahsztánban jelenleg {city} városában van — {value} °C-nak érződik. Az Északi-sarkvidék és az északi sztyeppe között semmi sem áll elég magasan ahhoz, hogy fékezze a szelet, és épp ezért tartozik Asztana a világ leghidegebb fővárosai közé egy olyan mérték szerint, amelyet a hőmérő önmagában soha nem mutat. {count} város, óránként frissítve.",
+    "leadEmpty": "A kazah hideg inkább szél-, mint hőmérsékleti kérdés: a sztyeppe nem ad menedéket, és egy hétköznapi −20 °C-os asztanai éjszaka úgy vonja el a hőt a bőrtől, ahogyan szélcsendben −35 °C tenné. Amint megérkeznek a mérések, a rangsor Almatit, Asztanát, Simkentet, Karagandát és a többit érzethőmérséklet szerint sorolja."
+  },
+  "wind-chill-mongolia": {
+    "title": "Szélhidegérzet Mongóliában — élő rangsor",
+    "label": "Mongólia",
+    "metaTitle": "Szélhidegérzet Mongóliában — hol a leghidegebb élőben",
+    "metaDesc": "Élő szélhidegérzet-rangsor Mongóliához: hol harap most a levegő a legjobban a fedetlen bőrbe, Ulánbátortól a sztyeppéig, óránként frissítve.",
+    "leadCity": "A legmetszőbb levegő Mongóliában jelenleg {city} városában van — {value} °C-nak érződik. Mongólia az az ország, ahol ez a rangsor a leggyakrabban egyezik a puszta hidegével: a szibériai magasnyomás, amely a hideget hozza, teljesen mozdulatlan levegőt is hoz, így itt a hőmérő majdnem a teljes igazat mondja — amíg vissza nem tér a szél, és a különbség órák alatt fel nem nyílik. {count} város, óránként frissítve.",
+    "leadEmpty": "Ulánbátor a világ leghidegebb fővárosa, ám a telek ott többnyire szélcsendesek: egy magasnyomás hetekig ül Mongólia fölött, és a levegő megáll. Pontosan ez teszi a szeles napokat veszélyessé, nem pusztán hideggé. Amint megérkeznek a mérések, a rangsor Ulánbátort, Erdenetet, Darhant, Csojbalszant és a többit érzethőmérséklet szerint sorolja."
+  },
   "wind-chill-norway": {
     "title": "Hőérzet Norvégiában — élő rangsor",
     "label": "Norvégia",
@@ -2366,5 +2430,13 @@
     "metaDesc": "Élő szélhűtés-rangsor Svédországhoz: hol a leghidegebb, ha a szél is beleszámít, Norrland belsejétől a Botteni-öböl nyílt partjáig, óránként frissítve.",
     "leadCity": "Most Svédországban {city} településen a legrosszabb: {value} °C a széllel együtt. Az alacsony számokat Norrland belseje adja, de a Botteni-öböl nyílt partja az, amely egy csak éppen hideg napot olyanná tesz, amelyen nem lehet egy helyben megállni. {count} település hőérzet szerint.",
     "leadEmpty": "A svéd télnek két egészen különböző arca van: a belső területek száraz, szélcsendes és nagyon mély hidege, és a Botteni-öböl felőli szél, amitől egy enyhébb érték sokkal rosszabbnak hat. Ez a rangsor a másodikat méri, amint a szél és a hőmérséklet együtt megérkezik."
+  },
+  "wind-chill-ukraine": {
+    "title": "Szélhidegérzet Ukrajnában — élő rangsor",
+    "label": "Ukrajna",
+    "metaTitle": "Szélhidegérzet Ukrajnában — hol a leghidegebb élőben",
+    "metaDesc": "Élő szélhidegérzet-rangsor Ukrajnához: hol harap most a levegő a legjobban a fedetlen bőrbe, a keleti sztyeppétől a Fekete-tenger partjáig, óránként frissítve.",
+    "leadCity": "A legmetszőbb levegő Ukrajnában jelenleg {city} városában van — {value} °C-nak érződik. A kemény hideg északkelet felől érkezik ide, és a keleti sztyeppének nincs mivel megtörnie — miközben a Fekete-tenger partja, a hőmérőn csupán néhány fokkal enyhébb, magasan állhat ezen a listán, mert ott a szél kevesebbet dolgozik. {count} város, óránként frissítve.",
+    "leadEmpty": "Ugyanaz a téli éjszaka más éjszaka Harkivban, mint Ogyesszában: a hideg északkeletről érkezik a nyílt sztyeppe fölött, és hogy mennyi ér el belőle a bőrig, azt a szél dönti el, nem a leolvasás. Amint megérkeznek a mérések, a rangsor Kijevet, Harkivot, Ogyesszát, Lvivet és a többit érzethőmérséklet szerint sorolja."
   }
 }

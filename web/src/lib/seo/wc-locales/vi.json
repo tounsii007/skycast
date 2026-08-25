@@ -543,6 +543,22 @@
     "leadCity": "Tầm nhìn xa đã giảm còn {valueKm} km ở {city}, thấp nhất Vương quốc Anh vào lúc này. Những đêm lặng gió lấp đầy các thung lũng sông Thames, Severn và Trent trước tiên, trong khi haar cuốn từ biển Bắc vào bờ đông bất kể mùa nào; {count} nơi mù mịt nhất được liệt kê bên dưới, làm mới mỗi giờ.",
     "leadEmpty": "Hôm nay sương mù dày đặc nhất trong các thung lũng sông, hay haar đang nằm trên bờ đông? Ngay khi có số liệu tầm nhìn xa, bảng xếp hạng này sẽ sắp London, Manchester, Bristol, York và Aberdeen từ mù mịt nhất trở lên."
   },
+  "frost-brazil": {
+    "title": "Sương giá ở Brazil — bảng xếp hạng trực tiếp",
+    "label": "Brazil",
+    "metaTitle": "Sương giá ở Brazil — những đêm lạnh nhất, trực tiếp",
+    "metaDesc": "Bảng xếp hạng sương giá trực tiếp cho Brazil: nơi nhiệt độ thấp nhất đêm nay xuống sâu nhất, ở các bang miền nam và vành đai cà phê, cập nhật mỗi giờ.",
+    "leadCity": "Đêm lạnh nhất ở Brazil lúc này là tại {city}, với mức thấp nhất {value} °C. Sương giá ở đây vừa là sự kiện thời tiết vừa là sự kiện kinh tế: khối khí lạnh bị đẩy lên từ Patagonia phía sau một front chạm tới vành đai cà phê của Paraná, São Paulo và Minas Gerais, và một trận geada nặng đã hơn một lần làm rung giá cà phê thế giới. {count} thành phố, cập nhật mỗi giờ.",
+    "leadEmpty": "Brazil là một nước nhiệt đới có vấn đề sương giá: cao nguyên miền nam nằm đủ cao và đủ xa xích đạo để một front lạnh từ phía nam kéo vành đai cà phê xuống dưới không độ. Ngay khi số liệu về, bảng xếp hạng sẽ sắp Curitiba, Porto Alegre, São Paulo, Belo Horizonte và nhiều nơi khác theo nhiệt độ thấp nhất trong đêm."
+  },
+  "frost-france": {
+    "title": "Sương giá ở Pháp — bảng xếp hạng trực tiếp",
+    "label": "Pháp",
+    "metaTitle": "Sương giá ở Pháp — những đêm lạnh nhất, trực tiếp",
+    "metaDesc": "Bảng xếp hạng sương giá trực tiếp cho Pháp: nơi nhiệt độ thấp nhất đêm nay xuống sâu nhất, từ các thung lũng phía đông tới những vườn nho, cập nhật mỗi giờ.",
+    "leadCity": "Đêm lạnh nhất ở Pháp lúc này là tại {city}, với mức thấp nhất {value} °C. Điều nặng ký nhất ở đây là sương giá muộn: một đêm tháng Tư dưới không độ, sau khi cây nho đã nảy mầm, tốn kém hơn cả một mùa đông đầy giá rét — vì thế người trồng nho thắp nến giữa các hàng khi dự báo có đêm quang và lặng gió. {count} thành phố, cập nhật mỗi giờ.",
+    "leadEmpty": "Sương giá ở Pháp được đánh giá theo thời điểm, không theo độ sâu. Tháng Giêng dưới không độ là chuyện thường; cũng con số ấy vào tháng Tư, sau khi nảy mầm, là ranh giới giữa một niên vụ và mất trắng. Ngay khi số liệu về, bảng xếp hạng sẽ sắp Paris, Lyon, Strasbourg, Clermont-Ferrand và nhiều nơi khác theo nhiệt độ thấp nhất trong đêm."
+  },
   "frost-germany": {
     "title": "Sương giá ở Đức — Bảng xếp hạng trực tiếp",
     "label": "Đức",
@@ -566,6 +582,22 @@
     "metaDesc": "Bảng xếp hạng sương giá trực tiếp cho Na Uy: nhiệt độ thấp nhất ban đêm xuống sâu nhất ở đâu, từ các thung lũng nội địa nơi khí lạnh đọng lại tới cao nguyên phía bắc, cập nhật mỗi giờ.",
     "leadCity": "Sương giá nặng nhất Na Uy đêm nay ở {city}, nơi nhiệt độ thấp nhất chạm {value} °C. Không khí lạnh thì nặng, mà Na Uy lại được dựng nên từ các thung lũng: trong một đêm quang mây lặng gió, nó chảy xuống theo sườn dốc rồi đọng lại dưới đáy — vì thế các kỷ lục đều đứng trong nội địa chứ không bao giờ ở bờ biển. {count} địa phương theo nhiệt độ thấp nhất ban đêm.",
     "leadEmpty": "Kỷ lục lạnh của Na Uy, −51,4 °C, được lập ở Karasjok đúng ngày đầu năm 1886 theo cách hệt như vậy: đêm quang, lặng gió, và một đáy thung lũng để cái lạnh dồn lại. Nhiệt độ thấp nhất đêm nay sẽ được xếp hạng ngay khi có dự báo."
+  },
+  "frost-spain": {
+    "title": "Sương giá ở Tây Ban Nha — bảng xếp hạng trực tiếp",
+    "label": "Tây Ban Nha",
+    "metaTitle": "Sương giá ở Tây Ban Nha — những đêm lạnh nhất, trực tiếp",
+    "metaDesc": "Bảng xếp hạng sương giá trực tiếp cho Tây Ban Nha: nơi nhiệt độ thấp nhất đêm nay xuống sâu nhất, từ cao nguyên Meseta tới vùng ven biển, cập nhật mỗi giờ.",
+    "leadCity": "Đêm lạnh nhất ở Tây Ban Nha lúc này là tại {city}, với mức thấp nhất {value} °C. Cái lạnh Tây Ban Nha là chuyện độ cao chứ không phải vĩ độ: cao nguyên Meseta lấp đầy phần giữa đất nước nằm ở sáu đến bảy trăm mét, và trong một đêm đông quang mây lặng gió nó bức xạ nhiệt thẳng ra vũ trụ, trong khi vùng ven biển trên cùng vĩ tuyến hầu như không hạ. {count} thành phố, cập nhật mỗi giờ.",
+    "leadEmpty": "Tây Ban Nha lục địa là một cao nguyên với vành ven biển bao quanh, và hai bên có mùa đông khác nhau: Teruel và Molina de Aragón ghi những con số thấp nhất bán đảo trong khi Málaga cùng đêm ấy cao hơn mười độ. Ngay khi số liệu về, bảng xếp hạng sẽ sắp Madrid, Burgos, Zaragoza, Valladolid và nhiều nơi khác theo nhiệt độ thấp nhất trong đêm."
+  },
+  "frost-turkey": {
+    "title": "Sương giá ở Thổ Nhĩ Kỳ — bảng xếp hạng trực tiếp",
+    "label": "Thổ Nhĩ Kỳ",
+    "metaTitle": "Sương giá ở Thổ Nhĩ Kỳ — những đêm lạnh nhất, trực tiếp",
+    "metaDesc": "Bảng xếp hạng sương giá trực tiếp cho Thổ Nhĩ Kỳ: nơi nhiệt độ thấp nhất đêm nay xuống sâu nhất, từ đông Anatolia tới bờ Aegean, cập nhật mỗi giờ.",
+    "leadCity": "Đêm lạnh nhất ở Thổ Nhĩ Kỳ lúc này là tại {city}, với mức thấp nhất {value} °C. Đông Anatolia là điều bất ngờ với bất kỳ ai hình dung Thổ Nhĩ Kỳ như một nước Địa Trung Hải: Erzurum và Kars nằm gần hai nghìn mét và trải qua mùa đông trong cái lạnh cận Bắc Cực thực thụ, trong khi bờ Aegean gần như chẳng bao giờ thấy sương giá. {count} thành phố, cập nhật mỗi giờ.",
+    "leadEmpty": "Thổ Nhĩ Kỳ giữ trong cùng một đường biên cả một bờ biển Địa Trung Hải lẫn một cao nguyên cận Bắc Cực, và vào mùa đông hai nơi ấy khó mà là cùng một đất nước. Ngay khi số liệu về, bảng xếp hạng sẽ sắp Istanbul, Ankara, Erzurum, Konya và nhiều nơi khác theo nhiệt độ thấp nhất trong đêm."
   },
   "frost-uk": {
     "title": "Sương giá ở Vương quốc Anh — Bảng xếp hạng trực tiếp",
@@ -1759,6 +1791,14 @@
     "leadCity": "Địa Trung Hải ấm nhất ngoài khơi {city} với {value} °C. Nước tắm dọc bờ nam khuất gió thường giữ hơi ấm lâu nhất, trong khi gió meltemi từ phía bắc có thể khuấy động những vịnh lộ thiên về phía Chrysochou; {count} thị trấn ven biển được xếp hạng ở đây, sắp lại mỗi giờ.",
     "leadEmpty": "Hôm nay Địa Trung Hải quanh đảo Síp ấm đến đâu — các khu nghỉ phía nam hay những vịnh phía tây? Khi có số đo đầu tiên, bảng xếp hạng này sẽ đặt Limassol, Larnaca, Ayia Napa, Protaras và Paphos theo thứ tự nhiệt độ nước biển."
   },
+  "sea-temperature-egypt": {
+    "title": "Nhiệt độ nước biển ở Ai Cập — bảng xếp hạng trực tiếp",
+    "label": "Ai Cập",
+    "metaTitle": "Nhiệt độ nước biển ở Ai Cập — vùng nước tắm ấm nhất, trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt độ nước biển trực tiếp cho Ai Cập: nơi nước ấm nhất lúc này, dọc bờ Địa Trung Hải và Biển Đỏ, cập nhật mỗi giờ.",
+    "leadCity": "Vùng nước ấm nhất ở Ai Cập lúc này nằm ngoài khơi {city}, ở {value} °C. Ai Cập là một trường hợp hiếm: một đất nước bên hai vùng biển cư xử khác hẳn nhau. Biển Đỏ cao hơn Địa Trung Hải vài độ và mùa đông gần như không nguội — đó là lý do mùa lặn ở đó thật ra chưa bao giờ đóng lại. {count} thành phố ven biển, cập nhật mỗi giờ.",
+    "leadEmpty": "Alexandria và Hurghada cùng một nước mà khác vùng nước: Địa Trung Hải nguội dần suốt mùa đông, còn Biển Đỏ thì hầu như không. Ngay khi số liệu về, bảng xếp hạng này sẽ sắp các thành phố ven biển Ai Cập theo nhiệt độ nước; thành phố nội địa không có giá trị biển và rơi khỏi danh sách."
+  },
   "sea-temperature-greece": {
     "title": "Nhiệt độ nước biển ở Hy Lạp — Bảng xếp hạng trực tiếp",
     "label": "Hy Lạp",
@@ -1790,6 +1830,14 @@
     "metaDesc": "Bảng xếp hạng nhiệt độ nước biển trực tiếp của Tây Ban Nha: nơi nước tắm biển ấm nhất ngay lúc này, từ Địa Trung Hải tới quần đảo Canary, cập nhật mỗi giờ.",
     "leadCity": "Nước tắm biển ấm nhất Tây Ban Nha lúc này là ở {city}, {value} °C. Từ bờ Địa Trung Hải tới quần đảo Canary, bảng xếp hạng trực tiếp này liệt kê {count} điểm ven biển có nước ấm nhất, cập nhật mỗi giờ.",
     "leadEmpty": "Biển Tây Ban Nha đang ấm nhất nơi đâu — Địa Trung Hải hay quần đảo Canary? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Málaga, Valencia, Palma, Las Palmas và nhiều nơi khác theo nhiệt độ nước biển."
+  },
+  "sea-temperature-thailand": {
+    "title": "Nhiệt độ nước biển ở Thái Lan — bảng xếp hạng trực tiếp",
+    "label": "Thái Lan",
+    "metaTitle": "Nhiệt độ nước biển ở Thái Lan — vùng nước tắm ấm nhất, trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt độ nước biển trực tiếp cho Thái Lan: nơi nước ấm nhất lúc này, dọc bờ vịnh Thái Lan và biển Andaman, cập nhật mỗi giờ.",
+    "leadCity": "Vùng nước ấm nhất ở Thái Lan lúc này nằm ngoài khơi {city}, ở {value} °C. Hai bờ biển Thái Lan quay về hai hướng ngược nhau và gió mùa của chúng lệch nhau khoảng nửa năm: khi một bên bị khuấy động thì bên kia thường lặng. Nhưng bản thân nước vẫn giữ quanh 29 °C ở cả hai, khiến bảng xếp hạng này sít sao khác thường. {count} thành phố ven biển, cập nhật mỗi giờ.",
+    "leadEmpty": "Nhiệt độ nước biển Thái Lan gần như không nhúc nhích suốt năm — chọn bờ nào là do gió mùa quyết định, không phải nước. Ngay khi số liệu về, bảng xếp hạng này sẽ sắp các thành phố ven biển Thái Lan theo nhiệt độ nước; thành phố nội địa không có giá trị biển và rơi khỏi danh sách."
   },
   "sea-temperature-turkey": {
     "title": "Nhiệt độ nước biển ở Thổ Nhĩ Kỳ — Bảng xếp hạng trực tiếp",
@@ -2343,6 +2391,22 @@
     "leadCity": "{city} đang chịu mức gió lạnh khắc nghiệt nhất Iceland: {value} °C. Trên hòn đảo này, riêng nhiệt độ nói lên rất ít: mức 2 °C ôn hòa với một trận cuồng phong phía sau rút nhiệt nhanh hơn mức −10 °C lặng gió ở nơi khuất. {count} điểm, xếp theo thực tế cảm nhận.",
     "leadEmpty": "Dự báo Iceland mở đầu bằng gió là có lý do: nhiệt kế hiếm khi xuống rất thấp, còn thứ gây thiệt hại gần như luôn là gió. Bảng xếp hạng này gộp cả hai lại, ngay khi có đủ hai số đo."
   },
+  "wind-chill-kazakhstan": {
+    "title": "Cảm giác lạnh do gió ở Kazakhstan — bảng xếp hạng trực tiếp",
+    "label": "Kazakhstan",
+    "metaTitle": "Cảm giác lạnh do gió ở Kazakhstan — nơi lạnh nhất, trực tiếp",
+    "metaDesc": "Bảng xếp hạng cảm giác lạnh do gió trực tiếp cho Kazakhstan: nơi không khí cắn vào da trần mạnh nhất lúc này, từ thảo nguyên phía bắc xuống phía nam, cập nhật mỗi giờ.",
+    "leadCity": "Không khí cắt da nhất ở Kazakhstan lúc này là tại {city}, cảm giác như {value} °C. Giữa Bắc Cực và thảo nguyên phía bắc không có gì đủ cao để hãm gió lại, và đó chính là lý do Astana nằm trong nhóm thủ đô lạnh nhất thế giới — theo một thước đo mà riêng nhiệt kế không bao giờ cho thấy. {count} thành phố, cập nhật mỗi giờ.",
+    "leadEmpty": "Cái lạnh Kazakhstan là chuyện của gió hơn là của nhiệt độ: thảo nguyên chẳng che chắn gì, và một đêm −20 °C bình thường ở Astana rút nhiệt khỏi da nhanh như −35 °C khi lặng gió. Ngay khi số liệu về, bảng xếp hạng sẽ sắp Almaty, Astana, Shymkent, Karaganda và nhiều nơi khác theo nhiệt độ cảm nhận."
+  },
+  "wind-chill-mongolia": {
+    "title": "Cảm giác lạnh do gió ở Mông Cổ — bảng xếp hạng trực tiếp",
+    "label": "Mông Cổ",
+    "metaTitle": "Cảm giác lạnh do gió ở Mông Cổ — nơi lạnh nhất, trực tiếp",
+    "metaDesc": "Bảng xếp hạng cảm giác lạnh do gió trực tiếp cho Mông Cổ: nơi không khí cắn vào da trần mạnh nhất lúc này, từ Ulaanbaatar ra thảo nguyên, cập nhật mỗi giờ.",
+    "leadCity": "Không khí cắt da nhất ở Mông Cổ lúc này là tại {city}, cảm giác như {value} °C. Mông Cổ là nước mà bảng này trùng khớp với bảng lạnh thuần túy nhiều nhất: khối áp cao Siberia mang cái lạnh tới cũng mang theo bầu không khí hoàn toàn bất động, nên ở đây nhiệt kế nói gần như toàn bộ sự thật — cho tới khi gió trở lại và khoảng cách mở ra chỉ trong vài giờ. {count} thành phố, cập nhật mỗi giờ.",
+    "leadEmpty": "Ulaanbaatar là thủ đô lạnh nhất thế giới, nhưng mùa đông ở đó thường lặng gió: một khối áp cao đậu trên Mông Cổ hàng tuần và không khí ngừng chuyển động. Chính điều đó khiến những ngày có gió trở nên nguy hiểm chứ không đơn thuần là lạnh. Ngay khi số liệu về, bảng xếp hạng sẽ sắp Ulaanbaatar, Erdenet, Darkhan, Choibalsan và nhiều nơi khác theo nhiệt độ cảm nhận."
+  },
   "wind-chill-norway": {
     "title": "Nhiệt độ cảm nhận ở Na Uy — bảng xếp hạng trực tiếp",
     "label": "Na Uy",
@@ -2366,5 +2430,13 @@
     "metaDesc": "Bảng xếp hạng gió lạnh trực tiếp cho Thụy Điển: nơi nào lạnh nhất khi tính cả gió, từ nội địa Norrland tới bờ biển trống trải của vịnh Bothnia, cập nhật mỗi giờ.",
     "leadCity": "Nơi khó chịu nhất Thụy Điển lúc này là {city}: {value} °C khi tính cả gió. Những con số thấp đến từ nội địa Norrland, nhưng thứ biến một ngày chỉ đơn thuần là lạnh thành ngày không thể đứng yên lại là bờ biển trống trải của vịnh Bothnia. {count} địa phương theo nhiệt độ cảm nhận.",
     "leadEmpty": "Mùa đông Thụy Điển có hai gương mặt rất khác nhau: cái lạnh khô, lặng gió và rất sâu của nội địa, và ngọn gió từ vịnh Bothnia khiến một số đo dịu hơn lại thấy tệ hơn nhiều. Bảng xếp hạng này đo cái thứ hai, ngay khi gió và nhiệt độ cùng về."
+  },
+  "wind-chill-ukraine": {
+    "title": "Cảm giác lạnh do gió ở Ukraina — bảng xếp hạng trực tiếp",
+    "label": "Ukraina",
+    "metaTitle": "Cảm giác lạnh do gió ở Ukraina — nơi lạnh nhất, trực tiếp",
+    "metaDesc": "Bảng xếp hạng cảm giác lạnh do gió trực tiếp cho Ukraina: nơi không khí cắn vào da trần mạnh nhất lúc này, từ thảo nguyên phía đông tới bờ Biển Đen, cập nhật mỗi giờ.",
+    "leadCity": "Không khí cắt da nhất ở Ukraina lúc này là tại {city}, cảm giác như {value} °C. Cái rét gắt vào đây từ hướng đông bắc, và thảo nguyên phía đông chẳng có gì để chặn nó lại — trong khi bờ Biển Đen, trên nhiệt kế chỉ dịu hơn vài độ, lại có thể đứng cao trong danh sách này vì gió ở đó làm ít việc hơn. {count} thành phố, cập nhật mỗi giờ.",
+    "leadEmpty": "Cùng một đêm đông, Kharkiv và Odesa là hai đêm khác nhau: cái lạnh đến từ đông bắc băng qua thảo nguyên trống, và bao nhiêu trong đó chạm tới da là do gió quyết định, không phải con số. Ngay khi số liệu về, bảng xếp hạng sẽ sắp Kyiv, Kharkiv, Odesa, Lviv và nhiều nơi khác theo nhiệt độ cảm nhận."
   }
 }

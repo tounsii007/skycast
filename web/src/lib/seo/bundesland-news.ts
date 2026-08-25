@@ -8339,6 +8339,195 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Kazakhstan — whole-country WIND-CHILL ranking (country "KZ", kind windChill, en+ru) ═
+  {
+    slug: "wind-chill-kazakhstan", kind: "windChill", country: "KZ", wholeCountry: true, regionSlug: "kazakhstan", regionEn: "Kazakhstan", inSitemap: true,
+    copy: {
+      en: {
+        title: "Wind Chill in Kazakhstan — Live Ranking",
+        label: "Kazakhstan",
+        metaTitle: "Wind chill in Kazakhstan — where it feels coldest live",
+        metaDesc: "Live wind-chill ranking for Kazakhstan: where the air bites hardest on exposed skin right now, from the northern steppe to the south, updated hourly.",
+        lead: (d) => d.city
+          ? `The bitterest air in Kazakhstan right now is at ${d.city}, feeling like ${round(d.value!)} °C. Nothing between the Arctic and the northern steppe stands high enough to slow the wind down, which is why Astana ranks among the coldest capitals on earth on a measure the thermometer alone never shows. ${d.count} cities, updated hourly.`
+          : "Kazakhstan's cold is a wind problem more than a temperature one: the steppe offers no shelter, so an ordinary −20 °C night in Astana can strip heat from skin like −35 °C would in still air. The ranking sorts Almaty, Astana, Shymkent, Karaganda and more by apparent temperature once readings arrive.",
+      },
+      ru: {
+        title: "Ветро-холодовой индекс в Казахстане — рейтинг в реальном времени",
+        label: "Казахстан",
+        metaTitle: "Ветро-холодовой индекс в Казахстане — где мороз ощущается сильнее всего",
+        metaDesc: "Рейтинг ветро-холодового индекса для Казахстана в реальном времени: где воздух сейчас сильнее всего кусает открытую кожу, от северной степи до юга, обновляется ежечасно.",
+        lead: (d) => d.city
+          ? `Злее всего воздух в Казахстане сейчас в городе ${d.city} — ощущается как ${round(d.value!)} °C. Между Арктикой и северной степью нет ничего достаточно высокого, чтобы притормозить ветер, и именно поэтому Астана входит в число самых холодных столиц мира по показателю, которого один термометр не покажет. ${d.count} городов, обновление ежечасно.`
+          : "Холод в Казахстане — это скорее ветер, чем температура: степь не даёт укрытия, и обычная ночь при −20 °C в Астане отнимает тепло у кожи так же, как −35 °C в безветрие. Как только придут измерения, рейтинг выстроит Алматы, Астану, Шымкент, Караганду и другие города по ощущаемой температуре.",
+      },
+    },
+  },
+  // ══ Mongolia — whole-country WIND-CHILL ranking (country "MN", kind windChill, en) ═
+  {
+    slug: "wind-chill-mongolia", kind: "windChill", country: "MN", wholeCountry: true, regionSlug: "mongolia", regionEn: "Mongolia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Wind Chill in Mongolia — Live Ranking",
+        label: "Mongolia",
+        metaTitle: "Wind chill in Mongolia — where it feels coldest live",
+        metaDesc: "Live wind-chill ranking for Mongolia: where the air bites hardest on exposed skin right now, from Ulaanbaatar to the steppe, updated hourly.",
+        lead: (d) => d.city
+          ? `The bitterest air in Mongolia right now is at ${d.city}, feeling like ${round(d.value!)} °C. Mongolia is the country where this ranking most often agrees with the plain cold one: the Siberian High that delivers the cold also delivers dead-calm air, so the thermometer is telling most of the truth here — until the wind returns, and the gap opens in hours. ${d.count} cities, updated hourly.`
+          : "Ulaanbaatar is the coldest capital in the world, but its winters are usually still: high pressure parks over Mongolia for weeks and the air stops moving. That is what makes the windy days dangerous rather than merely cold. The ranking sorts Ulaanbaatar, Erdenet, Darkhan, Choibalsan and more by apparent temperature once readings arrive.",
+      },
+    },
+  },
+  // ══ Ukraine — whole-country WIND-CHILL ranking (country "UA", kind windChill, en) ═
+  {
+    slug: "wind-chill-ukraine", kind: "windChill", country: "UA", wholeCountry: true, regionSlug: "ukraine", regionEn: "Ukraine", inSitemap: true,
+    copy: {
+      en: {
+        title: "Wind Chill in Ukraine — Live Ranking",
+        label: "Ukraine",
+        metaTitle: "Wind chill in Ukraine — where it feels coldest live",
+        metaDesc: "Live wind-chill ranking for Ukraine: where the air bites hardest on exposed skin right now, from the eastern steppe to the Black Sea coast, updated hourly.",
+        lead: (d) => d.city
+          ? `The bitterest air in Ukraine right now is at ${d.city}, feeling like ${round(d.value!)} °C. Ukraine's hard cold arrives on a northeasterly, and the eastern steppe has nothing to break it — while the Black Sea coast, only a few degrees milder on the thermometer, can sit far higher on this list because the wind there is doing less. ${d.count} cities, updated hourly.`
+          : "The same winter night is a different night in Kharkiv and in Odesa: the cold arrives from the northeast across open steppe, and how much of it reaches skin depends on the wind rather than the reading. The ranking sorts Kyiv, Kharkiv, Odesa, Lviv and more by apparent temperature once readings arrive.",
+      },
+    },
+  },
+  // ══ Egypt — whole-country SEA-TEMPERATURE ranking (country "EG", kind sea, en+ar) ═
+  {
+    slug: "sea-temperature-egypt", kind: "sea", country: "EG", wholeCountry: true, regionSlug: "egypt", regionEn: "Egypt", inSitemap: true,
+    copy: {
+      en: {
+        title: "Sea Temperature in Egypt — Live Ranking",
+        label: "Egypt",
+        metaTitle: "Sea temperature in Egypt — the warmest bathing water live",
+        metaDesc: "Live sea-temperature ranking for Egypt: where the water is warmest right now, across the Mediterranean and Red Sea coasts, updated hourly.",
+        lead: (d) => d.city
+          ? `The warmest water in Egypt right now is off ${d.city}, at ${round(d.value!)} °C. Egypt is a rare case of one country on two seas that behave differently: the Red Sea runs several degrees above the Mediterranean and barely cools in winter, which is why the diving season there never really closes. ${d.count} coastal cities, updated hourly.`
+          : "Alexandria and Hurghada sit in the same country and in different waters — the Mediterranean cools through the winter, the Red Sea hardly does. Once readings arrive, this ranking sorts Egypt's coastal cities by water temperature; inland cities carry no marine value and drop out.",
+      },
+      ar: {
+        title: "درجة حرارة البحر في مصر — ترتيب مباشر",
+        label: "مصر",
+        metaTitle: "درجة حرارة البحر في مصر — أدفأ مياه للسباحة مباشرة",
+        metaDesc: "ترتيب مباشر لدرجة حرارة البحر في مصر: أين تكون المياه أدفأ الآن، على ساحلَي البحر المتوسط والبحر الأحمر، يُحدَّث كل ساعة.",
+        lead: (d) => d.city
+          ? `أدفأ مياه في مصر الآن قبالة ${d.city}، عند ${round(d.value!)} °C. مصر حالة نادرة: بلد واحد على بحرين يسلكان سلوكين مختلفين، إذ يزيد البحر الأحمر على المتوسط بعدة درجات ولا يكاد يبرد شتاءً، ولهذا لا ينغلق موسم الغوص هناك فعليًّا. ${d.count} مدينة ساحلية، يُحدَّث كل ساعة.`
+          : "الإسكندرية والغردقة في بلد واحد وفي ماءين مختلفين — المتوسط يبرد خلال الشتاء، والبحر الأحمر بالكاد يفعل. ما إن تصل القياسات، يرتّب هذا الترتيب مدن مصر الساحلية حسب حرارة الماء؛ أما المدن الداخلية فلا تحمل قيمة بحرية وتخرج من القائمة.",
+      },
+    },
+  },
+  // ══ Thailand — whole-country SEA-TEMPERATURE ranking (country "TH", kind sea, en) ═
+  {
+    slug: "sea-temperature-thailand", kind: "sea", country: "TH", wholeCountry: true, regionSlug: "thailand", regionEn: "Thailand", inSitemap: true,
+    copy: {
+      en: {
+        title: "Sea Temperature in Thailand — Live Ranking",
+        label: "Thailand",
+        metaTitle: "Sea temperature in Thailand — the warmest bathing water live",
+        metaDesc: "Live sea-temperature ranking for Thailand: where the water is warmest right now, across the Gulf and Andaman coasts, updated hourly.",
+        lead: (d) => d.city
+          ? `The warmest water in Thailand right now is off ${d.city}, at ${round(d.value!)} °C. Thailand's two coasts face opposite ways and their monsoons are roughly half a year apart, so when one side is being churned the other is usually calm — but the water itself stays near 29 °C on both, which makes this ranking unusually tight. ${d.count} coastal cities, updated hourly.`
+          : "Thai sea temperature barely moves through the year — it is the monsoon, not the water, that decides which coast to be on. Once readings arrive, this ranking sorts Thailand's coastal cities by water temperature; inland cities carry no marine value and drop out.",
+      },
+    },
+  },
+  // ══ Brazil — whole-country FROST ranking (country "BR", kind frost, en+pt) ═
+  {
+    slug: "frost-brazil", kind: "frost", country: "BR", wholeCountry: true, regionSlug: "brazil", regionEn: "Brazil", inSitemap: true,
+    copy: {
+      en: {
+        title: "Frost in Brazil — Live Ranking",
+        label: "Brazil",
+        metaTitle: "Frost in Brazil — the coldest nights live",
+        metaDesc: "Live frost ranking for Brazil: where tonight's low falls furthest, across the southern states and the coffee belt, updated hourly.",
+        lead: (d) => d.city
+          ? `The coldest night in Brazil right now is at ${d.city}, with a low of ${round(d.value!)} °C. Frost in Brazil is an economic event as much as a weather one: cold air pushed up from Patagonia behind a front reaches the coffee belt of Paraná, São Paulo and Minas Gerais, and a hard geada there has moved the world coffee price more than once. ${d.count} cities, updated hourly.`
+          : "Brazil is a tropical country with a frost problem: the plateau of the south sits high enough, and far enough from the equator, that a cold front from the south can put the coffee belt below zero. The ranking sorts Curitiba, Porto Alegre, São Paulo, Belo Horizonte and more by overnight low once readings arrive.",
+      },
+      pt: {
+        title: "Geada no Brasil — classificação ao vivo",
+        label: "Brasil",
+        metaTitle: "Geada no Brasil — as noites mais frias ao vivo",
+        metaDesc: "Classificação de geada ao vivo para o Brasil: onde a mínima desta noite cai mais, pelos estados do Sul e pelo cinturão cafeeiro, atualizada de hora em hora.",
+        lead: (d) => d.city
+          ? `A noite mais fria do Brasil neste momento é em ${d.city}, com mínima de ${round(d.value!)} °C. Geada aqui é tanto um evento econômico quanto meteorológico: o ar frio empurrado da Patagônia atrás de uma frente alcança o cinturão cafeeiro do Paraná, de São Paulo e de Minas Gerais, e uma geada forte já mexeu mais de uma vez com o preço mundial do café. ${d.count} cidades, atualizado de hora em hora.`
+          : "O Brasil é um país tropical com problema de geada: o planalto do Sul fica alto o bastante, e longe o bastante do equador, para que uma frente fria do sul leve o cinturão cafeeiro abaixo de zero. Assim que chegarem os dados, a classificação ordena Curitiba, Porto Alegre, São Paulo, Belo Horizonte e outras pela mínima da noite.",
+      },
+    },
+  },
+  // ══ France — whole-country FROST ranking (country "FR", kind frost, en+fr) ═
+  {
+    slug: "frost-france", kind: "frost", country: "FR", wholeCountry: true, regionSlug: "france", regionEn: "France", inSitemap: true,
+    copy: {
+      en: {
+        title: "Frost in France — Live Ranking",
+        label: "France",
+        metaTitle: "Frost in France — the coldest nights live",
+        metaDesc: "Live frost ranking for France: where tonight's low falls furthest, from the eastern valleys to the vineyards, updated hourly.",
+        lead: (d) => d.city
+          ? `The coldest night in France right now is at ${d.city}, with a low of ${round(d.value!)} °C. The frost that matters most here is the late one: an April night below zero after the vines have budded costs more than a whole winter of hard frosts, which is why growers light candles between the rows when a clear calm night is forecast. ${d.count} cities, updated hourly.`
+          : "A French frost is judged by its timing, not its depth. January below zero is ordinary; the same reading in April, after budburst, is the difference between a vintage and a write-off. The ranking sorts Paris, Lyon, Strasbourg, Clermont-Ferrand and more by overnight low once readings arrive.",
+      },
+      fr: {
+        title: "Gel en France — classement en direct",
+        label: "France",
+        metaTitle: "Gel en France — les nuits les plus froides en direct",
+        metaDesc: "Classement du gel en direct pour la France : où le minimum de cette nuit descend le plus bas, des vallées de l'est aux vignobles, actualisé toutes les heures.",
+        lead: (d) => d.city
+          ? `La nuit la plus froide en France en ce moment est à ${d.city}, avec un minimum de ${round(d.value!)} °C. Le gel qui compte vraiment ici est le gel tardif : une nuit d'avril sous zéro, après le débourrement, coûte plus cher qu'un hiver entier de fortes gelées, et c'est pourquoi les vignerons allument des bougies entre les rangs quand une nuit claire et calme est annoncée. ${d.count} villes, actualisé toutes les heures.`
+          : "Une gelée française se juge à sa date, pas à son intensité. Un janvier sous zéro n'a rien d'exceptionnel ; le même relevé en avril, après le débourrement, fait la différence entre un millésime et une perte sèche. Dès que les relevés arrivent, le classement trie Paris, Lyon, Strasbourg, Clermont-Ferrand et d'autres selon le minimum nocturne.",
+      },
+    },
+  },
+  // ══ Spain — whole-country FROST ranking (country "ES", kind frost, en+es) ═
+  {
+    slug: "frost-spain", kind: "frost", country: "ES", wholeCountry: true, regionSlug: "spain", regionEn: "Spain", inSitemap: true,
+    copy: {
+      en: {
+        title: "Frost in Spain — Live Ranking",
+        label: "Spain",
+        metaTitle: "Frost in Spain — the coldest nights live",
+        metaDesc: "Live frost ranking for Spain: where tonight's low falls furthest, from the Meseta to the coast, updated hourly.",
+        lead: (d) => d.city
+          ? `The coldest night in Spain right now is at ${d.city}, with a low of ${round(d.value!)} °C. Spain's cold is a matter of altitude, not latitude: the Meseta that fills the middle of the country sits at six to seven hundred metres, and on a clear calm winter night it radiates its heat straight to space while the coast, on the same parallel, barely drops. ${d.count} cities, updated hourly.`
+          : "The Spanish mainland is a high plateau with a rim of coast around it, and the two have different winters: Teruel and Molina de Aragón record the peninsula's lowest readings while Málaga sits ten degrees higher on the same night. The ranking sorts Madrid, Burgos, Zaragoza, Valladolid and more by overnight low once readings arrive.",
+      },
+      es: {
+        title: "Heladas en España — clasificación en directo",
+        label: "España",
+        metaTitle: "Heladas en España — las noches más frías en directo",
+        metaDesc: "Clasificación de heladas en directo para España: dónde cae más la mínima de esta noche, de la Meseta al litoral, actualizada cada hora.",
+        lead: (d) => d.city
+          ? `La noche más fría de España en este momento es en ${d.city}, con una mínima de ${round(d.value!)} °C. El frío español es cuestión de altitud, no de latitud: la Meseta que ocupa el centro del país está a seiscientos o setecientos metros, y en una noche de invierno despejada y en calma irradia su calor directamente al espacio mientras el litoral, en el mismo paralelo, apenas baja. ${d.count} ciudades, actualizado cada hora.`
+          : "La España peninsular es una meseta alta con un reborde de costa alrededor, y las dos tienen inviernos distintos: Teruel y Molina de Aragón registran las mínimas más bajas de la península mientras Málaga se queda diez grados por encima esa misma noche. En cuanto llegan los datos, la clasificación ordena Madrid, Burgos, Zaragoza, Valladolid y más por la mínima nocturna.",
+      },
+    },
+  },
+  // ══ Türkiye — whole-country FROST ranking (country "TR", kind frost, en+tr) ═
+  {
+    slug: "frost-turkey", kind: "frost", country: "TR", wholeCountry: true, regionSlug: "turkey", regionEn: "Türkiye", inSitemap: true,
+    copy: {
+      en: {
+        title: "Frost in Türkiye — Live Ranking",
+        label: "Türkiye",
+        metaTitle: "Frost in Türkiye — the coldest nights live",
+        metaDesc: "Live frost ranking for Türkiye: where tonight's low falls furthest, from eastern Anatolia to the Aegean coast, updated hourly.",
+        lead: (d) => d.city
+          ? `The coldest night in Türkiye right now is at ${d.city}, with a low of ${round(d.value!)} °C. Eastern Anatolia is the surprise for anyone who pictures Türkiye as a Mediterranean country: Erzurum and Kars sit near two thousand metres and spend the winter in genuinely subarctic cold, while the Aegean coast rarely sees a frost at all. ${d.count} cities, updated hourly.`
+          : "Türkiye holds a Mediterranean coast and a subarctic plateau inside one border, and in winter the two are barely the same country. The ranking sorts İstanbul, Ankara, Erzurum, Konya and more by overnight low once readings arrive.",
+      },
+      tr: {
+        title: "Türkiye'de don — canlı sıralama",
+        label: "Türkiye",
+        metaTitle: "Türkiye'de don — en soğuk geceler canlı",
+        metaDesc: "Türkiye için canlı don sıralaması: bu gecenin en düşük sıcaklığının en aşağı indiği yerler, Doğu Anadolu'dan Ege kıyısına, saatlik güncellenir.",
+        lead: (d) => d.city
+          ? `Türkiye'de şu anda en soğuk gece ${d.city} şehrinde; en düşük sıcaklık ${round(d.value!)} °C. Türkiye'yi bir Akdeniz ülkesi olarak düşünenler için sürpriz Doğu Anadolu'dur: Erzurum ve Kars iki bin metreye yakın yükseltide oturur ve kışı gerçek anlamda subarktik bir soğukta geçirir, oysa Ege kıyısı donu neredeyse hiç görmez. ${d.count} şehir, saatlik güncellenir.`
+          : "Türkiye tek sınır içinde hem bir Akdeniz kıyısı hem de subarktik bir yayla barındırır ve kışın bu ikisi neredeyse aynı ülke değildir. Ölçümler geldiğinde sıralama İstanbul, Ankara, Erzurum, Konya ve diğerlerini gece en düşük sıcaklığa göre dizer.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────

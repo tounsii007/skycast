@@ -543,6 +543,22 @@
     "leadCity": "Redzamība pilsētā {city} nokritusies līdz {valueKm} km — zemākā šobrīd visā Apvienotajā Karalistē. Mierīgās naktīs vispirms piepildās Temzas, Severnas un Trentas ielejas, savukārt haar, jūras migla no Ziemeļjūras, austrumu piekrastē uznāk jebkurā sezonā; zemāk uzskaitītas {count} miglainākās vietas, atjaunotas ik stundu.",
     "leadEmpty": "Vai migla šodien ir biezāka upju ielejās, vai arī haar guļ uz austrumu piekrastes? Tiklīdz pienāks redzamības mērījumi, šis reitings sakārtos Londonu, Mančestru, Bristoli, Jorku un Aberdīnu, miglainākās vispirms."
   },
+  "frost-brazil": {
+    "title": "Salna Brazīlijā — tiešraides rangs",
+    "label": "Brazīlija",
+    "metaTitle": "Salna Brazīlijā — aukstākās naktis tiešraidē",
+    "metaDesc": "Salnas tiešraides rangs Brazīlijai: kur šonakt minimums nokrītas viszemāk, dienvidu štatos un kafijas joslā, atjaunināts ik stundu.",
+    "leadCity": "Aukstākā nakts Brazīlijā šobrīd ir pilsētā {city}, ar minimumu {value} °C. Salna te ir tikpat ekonomisks kā laikapstākļu notikums: aukstais gaiss, aiz frontes izstumts no Patagonijas, sasniedz Paranas, Sanpaulu un Minasžeraisas kafijas joslu, un spēcīga geada vairākkārt ir kustinājusi pasaules kafijas cenu. {count} pilsētas, atjaunināts ik stundu.",
+    "leadEmpty": "Brazīlija ir tropu valsts ar salnas problēmu: dienvidu plato atrodas pietiekami augstu un pietiekami tālu no ekvatora, lai aukstuma fronte no dienvidiem nogrūstu kafijas joslu zem nulles. Tiklīdz pienāk mērījumi, rangs sakārto Kuritibu, Portualegri, Sanpaulu, Belu Orizonti un citas pēc nakts minimuma."
+  },
+  "frost-france": {
+    "title": "Salna Francijā — tiešraides rangs",
+    "label": "Francija",
+    "metaTitle": "Salna Francijā — aukstākās naktis tiešraidē",
+    "metaDesc": "Salnas tiešraides rangs Francijai: kur šonakt minimums nokrītas viszemāk, no austrumu ielejām līdz vīnadārziem, atjaunināts ik stundu.",
+    "leadCity": "Aukstākā nakts Francijā šobrīd ir pilsētā {city}, ar minimumu {value} °C. Vissvarīgākā šeit ir vēlā salna: aprīļa nakts zem nulles, kad vīnogulājs jau ir plaucis, maksā vairāk nekā vesela ziema ar bargām salnām — tāpēc vīnkopji aizdedz sveces starp rindām, kad tiek solīta skaidra un bezvēja nakts. {count} pilsētas, atjaunināts ik stundu.",
+    "leadEmpty": "Franču salnu vērtē pēc datuma, nevis pēc dziļuma. Janvāris zem nulles ir ikdienišķs; tas pats rādījums aprīlī, pēc plaukšanas, ir starpība starp ražas gadu un pilnīgu zaudējumu. Tiklīdz pienāk mērījumi, rangs sakārto Parīzi, Lionu, Strasbūru, Klermonferānu un citas pēc nakts minimuma."
+  },
   "frost-germany": {
     "title": "Sals Vācijā — reitings tiešraidē",
     "label": "Vācija",
@@ -566,6 +582,22 @@
     "metaDesc": "Tiešsaistes salnas reitings Norvēģijai: kur nakts minimums nokrīt viszemāk, no iekšzemes ielejām, kur sakrājas aukstais gaiss, līdz ziemeļu augstienēm, atjaunināts katru stundu.",
     "leadCity": "Bargākā salna Norvēģijā šonakt ir {city}, kur minimums sasniedz {value} °C. Aukstais gaiss ir smags, un Norvēģija ir būvēta no ielejām: skaidrā, bezvēja naktī tas notek lejup pa nogāzēm un noguļas ielejas dibenā — tāpēc rekordi stāv iekšzemē un nekad piekrastē. {count} vietas pēc nakts minimuma.",
     "leadEmpty": "Norvēģijas aukstuma rekords, −51,4 °C, tika sasniegts Karašjukā 1886. gada Jaungada dienā tieši šādi — skaidra nakts, bezvējš un ielejas dibens, kurā aukstums varēja sakrāties. Nakts minimumi tiks sakārtoti, tiklīdz pienāks prognozes."
+  },
+  "frost-spain": {
+    "title": "Salna Spānijā — tiešraides rangs",
+    "label": "Spānija",
+    "metaTitle": "Salna Spānijā — aukstākās naktis tiešraidē",
+    "metaDesc": "Salnas tiešraides rangs Spānijai: kur šonakt minimums nokrītas viszemāk, no Mesetas līdz piekrastei, atjaunināts ik stundu.",
+    "leadCity": "Aukstākā nakts Spānijā šobrīd ir pilsētā {city}, ar minimumu {value} °C. Spāņu aukstums ir augstuma, nevis platuma jautājums: Meseta, kas aizpilda valsts vidu, atrodas sešsimt līdz septiņsimt metru augstumā un skaidrā bezvēja ziemas naktī izstaro savu siltumu tieši kosmosā, kamēr piekraste tajā pašā paralēlē tikpat kā nenokrītas. {count} pilsētas, atjaunināts ik stundu.",
+    "leadEmpty": "Kontinentālā Spānija ir augsts plato ar piekrastes apmali visapkārt, un abām ir atšķirīga ziema: Teruela un Molina de Aragona reģistrē pussalas zemākos rādījumus, kamēr Malaga tajā pašā naktī ir desmit grādus augstāk. Tiklīdz pienāk mērījumi, rangs sakārto Madridi, Burgosu, Saragosu, Valjadolidu un citas pēc nakts minimuma."
+  },
+  "frost-turkey": {
+    "title": "Salna Turcijā — tiešraides rangs",
+    "label": "Turcija",
+    "metaTitle": "Salna Turcijā — aukstākās naktis tiešraidē",
+    "metaDesc": "Salnas tiešraides rangs Turcijai: kur šonakt minimums nokrītas viszemāk, no Austrumanatolijas līdz Egejas piekrastei, atjaunināts ik stundu.",
+    "leadCity": "Aukstākā nakts Turcijā šobrīd ir pilsētā {city}, ar minimumu {value} °C. Austrumanatolija ir pārsteigums ikvienam, kas Turciju iztēlojas kā Vidusjūras valsti: Erzurum un Kars atrodas gandrīz divu tūkstošu metru augstumā un pavada ziemu patiesi subarktiskā aukstumā, kamēr Egejas piekraste salnu gandrīz nekad neredz. {count} pilsētas, atjaunināts ik stundu.",
+    "leadEmpty": "Turcija vienās robežās tur gan Vidusjūras piekrasti, gan subarktisku plato, un ziemā tās divas diez vai ir viena un tā pati valsts. Tiklīdz pienāk mērījumi, rangs sakārto Stambulu, Ankaru, Erzurumu, Konju un citas pēc nakts minimuma."
   },
   "frost-uk": {
     "title": "Sals Apvienotajā Karalistē — reitings tiešraidē",
@@ -1759,6 +1791,14 @@
     "leadCity": "Vidusjūra vissiltākā ir pie pilsētas {city} — {value} °C. Peldūdens gar aizvējaino dienvidu krastu siltumu parasti notur visilgāk, savukārt ziemeļu meltemi var sajaukt atklātos līčus Hrisohu pusē; šeit sakārtotas {count} piekrastes pilsētas, atjaunots ik stundu.",
     "leadEmpty": "Cik silta šodien ir Vidusjūra ap Kipru — dienvidu kūrortos vai rietumu līčos? Kad pienāks pirmie rādījumi, šis reitings sakārtos Limasolu, Larnaku, Aja Napu, Protarasu un Pafosu pēc jūras temperatūras."
   },
+  "sea-temperature-egypt": {
+    "title": "Jūras temperatūra Ēģiptē — tiešraides rangs",
+    "label": "Ēģipte",
+    "metaTitle": "Jūras temperatūra Ēģiptē — siltākais peldūdens tiešraidē",
+    "metaDesc": "Jūras temperatūras tiešraides rangs Ēģiptei: kur ūdens šobrīd ir siltākais, Vidusjūras un Sarkanās jūras piekrastē, atjaunināts ik stundu.",
+    "leadCity": "Siltākais ūdens Ēģiptē šobrīd ir pie pilsētas {city}, {value} °C. Ēģipte ir rets gadījums: viena valsts pie divām jūrām, kas uzvedas atšķirīgi. Sarkanā jūra ir vairākus grādus virs Vidusjūras un ziemā gandrīz neatdziest — tāpēc niršanas sezona tur nekad īsti nenoslēdzas. {count} piekrastes pilsētas, atjaunināts ik stundu.",
+    "leadEmpty": "Aleksandrija un Hurgada ir vienā valstī un dažādos ūdeņos: Vidusjūra ziemas laikā atdziest, Sarkanā jūra teju nemaz. Tiklīdz pienāk mērījumi, šis rangs sakārto Ēģiptes piekrastes pilsētas pēc ūdens temperatūras; iekšzemes pilsētām nav jūras vērtības un tās izkrīt."
+  },
   "sea-temperature-greece": {
     "title": "Jūras temperatūra Grieķijā — reitings tiešraidē",
     "label": "Grieķija",
@@ -1790,6 +1830,14 @@
     "metaDesc": "Jūras temperatūras reitings Spānijai tiešraidē: kur peldūdens šobrīd ir siltākais, no Vidusjūras līdz Kanāriju salām, atjaunots ik stundu.",
     "leadCity": "Siltākais peldūdens Spānijā pašlaik ir {city} ar {value}°C. No Vidusjūras piekrastes līdz Kanāriju salām šis tiešraides reitings uzskaita {count} piekrastes vietas ar siltāko jūru, atjaunots ik stundu.",
     "leadEmpty": "Kur Spānijā jūra pašlaik siltākā — Vidusjūrā vai pie Kanārijām? Kad dati pienāks, šis tiešraides reitings sakārtos Malagu, Valensiju, Palmu, Laspalmasu un citas pilsētas pēc jūras temperatūras."
+  },
+  "sea-temperature-thailand": {
+    "title": "Jūras temperatūra Taizemē — tiešraides rangs",
+    "label": "Taizeme",
+    "metaTitle": "Jūras temperatūra Taizemē — siltākais peldūdens tiešraidē",
+    "metaDesc": "Jūras temperatūras tiešraides rangs Taizemei: kur ūdens šobrīd ir siltākais, līča un Andamānu jūras piekrastē, atjaunināts ik stundu.",
+    "leadCity": "Siltākais ūdens Taizemē šobrīd ir pie pilsētas {city}, {value} °C. Abas Taizemes piekrastes raugās pretējos virzienos, un to musoni ir nobīdīti aptuveni par pusgadu: kad vienu pusi kuļ, otra parasti ir mierīga. Pats ūdens tomēr abās turas ap 29 °C, kas padara šo rangu neparasti blīvu. {count} piekrastes pilsētas, atjaunināts ik stundu.",
+    "leadEmpty": "Taizemes jūras temperatūra gada laikā gandrīz nekustas — kurā piekrastē būt, izlemj musons, nevis ūdens. Tiklīdz pienāk mērījumi, šis rangs sakārto Taizemes piekrastes pilsētas pēc ūdens temperatūras; iekšzemes pilsētām nav jūras vērtības un tās izkrīt."
   },
   "sea-temperature-turkey": {
     "title": "Jūras temperatūra Turcijā — reitings tiešraidē",
@@ -2343,6 +2391,22 @@
     "leadCity": "{city} šobrīd piedzīvo Islandes bargāko vēja atdzesējumu: {value} °C. Temperatūra viena pati uz šīs salas pasaka ļoti maz: maigi 2 °C ar pilnu vētru aiz muguras izvelk siltumu ātrāk nekā bezvēja −10 °C aizvējā. {count} punkti, sakārtoti pēc tā, kā patiesībā ir.",
     "leadEmpty": "Islandes prognozes sākas ar vēju ar iemeslu: termometrs reti nokrīt ļoti zemu, bet postu gandrīz vienmēr nodara vējš. Šis reitings saliek abus kopā, tiklīdz pienāk abi mērījumi."
   },
+  "wind-chill-kazakhstan": {
+    "title": "Vēja atdzesējums Kazahstānā — tiešraides rangs",
+    "label": "Kazahstāna",
+    "metaTitle": "Vēja atdzesējums Kazahstānā — kur jūtas visaukstāk tiešraidē",
+    "metaDesc": "Vēja atdzesējuma tiešraides rangs Kazahstānai: kur gaiss šobrīd viskožāk kniebj neaizsegtā ādā, no ziemeļu stepes līdz dienvidiem, atjaunināts ik stundu.",
+    "leadCity": "Viskodīgākais gaiss Kazahstānā šobrīd ir pilsētā {city} — jūtas kā {value} °C. Starp Arktiku un ziemeļu stepi nav nekā pietiekami augsta, kas bremzētu vēju, un tieši tāpēc Astana ir starp pasaules aukstākajām galvaspilsētām pēc mēra, ko termometrs viens pats nekad neparāda. {count} pilsētas, atjaunināts ik stundu.",
+    "leadEmpty": "Kazahstānas aukstums ir drīzāk vēja nekā temperatūras jautājums: stepe nedod patvērumu, un parasta −20 °C nakts Astanā atņem ādai siltumu tāpat kā −35 °C bezvējā. Tiklīdz pienāk mērījumi, rangs sakārto Almatu, Astanu, Šimkentu, Karagandu un citas pēc sajustās temperatūras."
+  },
+  "wind-chill-mongolia": {
+    "title": "Vēja atdzesējums Mongolijā — tiešraides rangs",
+    "label": "Mongolija",
+    "metaTitle": "Vēja atdzesējums Mongolijā — kur jūtas visaukstāk tiešraidē",
+    "metaDesc": "Vēja atdzesējuma tiešraides rangs Mongolijai: kur gaiss šobrīd viskožāk kniebj neaizsegtā ādā, no Ulanbatoras līdz stepei, atjaunināts ik stundu.",
+    "leadCity": "Viskodīgākais gaiss Mongolijā šobrīd ir pilsētā {city} — jūtas kā {value} °C. Mongolija ir valsts, kur šis rangs visbiežāk sakrīt ar tīrā aukstuma rangu: Sibīrijas augstspiediena apgabals, kas atnes aukstumu, atnes arī pilnīgi nekustīgu gaisu, tāpēc termometrs šeit pasaka gandrīz visu patiesību — līdz atgriežas vējš un plaisa dažās stundās atveras. {count} pilsētas, atjaunināts ik stundu.",
+    "leadEmpty": "Ulanbatora ir pasaules aukstākā galvaspilsēta, taču ziemas tur parasti ir bezvēja: augstspiediena apgabals nedēļām stāv virs Mongolijas un gaiss pārstāj kustēties. Tieši tas padara vējainās dienas bīstamas, nevis tikai aukstas. Tiklīdz pienāk mērījumi, rangs sakārto Ulanbatoru, Erdenetu, Darhanu, Čoibalsanu un citas pēc sajustās temperatūras."
+  },
   "wind-chill-norway": {
     "title": "Vēja atdzesējums Norvēģijā — tiešsaistes reitings",
     "label": "Norvēģija",
@@ -2366,5 +2430,13 @@
     "metaDesc": "Tiešsaistes vēja atdzesējuma reitings Zviedrijai: kur ir visaukstāk, kad ierēķina vēju, no Norlandes iekšzemes līdz atklātajai Botnijas līča piekrastei, atjaunināts katru stundu.",
     "leadCity": "Vissmagāk Zviedrijā šobrīd ir {city}: {value} °C ar ierēķinātu vēju. Zemos skaitļus dod Norlandes iekšzeme, taču tieši atklātā Botnijas līča piekraste pārvērš vienkārši aukstu dienu tādā, kurā nevar nostāvēt uz vietas. {count} vietas pēc sajūtas.",
     "leadEmpty": "Zviedru ziemai ir divas pavisam atšķirīgas sejas: iekšzemes sausais, bezvēja un ļoti dziļais aukstums un vējš no Botnijas līča, kura dēļ maigāks rādījums jūtas daudz sliktāk. Šis reitings mēra otro, tiklīdz vējš un temperatūra pienāk kopā."
+  },
+  "wind-chill-ukraine": {
+    "title": "Vēja atdzesējums Ukrainā — tiešraides rangs",
+    "label": "Ukraina",
+    "metaTitle": "Vēja atdzesējums Ukrainā — kur jūtas visaukstāk tiešraidē",
+    "metaDesc": "Vēja atdzesējuma tiešraides rangs Ukrainai: kur gaiss šobrīd viskožāk kniebj neaizsegtā ādā, no austrumu stepes līdz Melnās jūras piekrastei, atjaunināts ik stundu.",
+    "leadCity": "Viskodīgākais gaiss Ukrainā šobrīd ir pilsētā {city} — jūtas kā {value} °C. Stiprais aukstums nāk šurp no ziemeļaustrumiem, un austrumu stepei nav ar ko to lauzt — kamēr Melnās jūras piekraste, termometrā maigāka tikai par pāris grādiem, var stāvēt šajā sarakstā augstu, jo vējš tur strādā mazāk. {count} pilsētas, atjaunināts ik stundu.",
+    "leadEmpty": "Tā pati ziemas nakts Harkivā ir cita nakts nekā Odesā: aukstums nāk no ziemeļaustrumiem pār atklātu stepi, un cik daudz no tā sasniedz ādu, izlemj vējš, nevis rādījums. Tiklīdz pienāk mērījumi, rangs sakārto Kijivu, Harkivu, Odesu, Ļvivu un citas pēc sajustās temperatūras."
   }
 }

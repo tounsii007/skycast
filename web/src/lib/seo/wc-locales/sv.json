@@ -543,6 +543,22 @@
     "leadCity": "Sikten har fallit till {valueKm} km i {city}, den lägsta någonstans i Storbritannien just nu. Stilla nätter fyller först Themsens, Severns och Trents dalgångar, medan havsdimman haar rullar in från Nordsjön över östkusten oavsett årstid; de {count} mest indimmade platserna listas nedan, uppdaterade varje timme.",
     "leadEmpty": "Är dimman tätast i floddalarna i dag, eller ligger haar kvar över östkusten? Så snart siktvärdena kommer in ordnar denna ranking London, Manchester, Bristol, York och Aberdeen från sämst sikt och uppåt."
   },
+  "frost-brazil": {
+    "title": "Frost i Brasilien — liverankning",
+    "label": "Brasilien",
+    "metaTitle": "Frost i Brasilien — de kallaste nätterna live",
+    "metaDesc": "Liverankning över frost för Brasilien: var nattens lägsta temperatur faller djupast, i de södra delstaterna och kaffebältet, uppdaterad varje timme.",
+    "leadCity": "Den kallaste natten i Brasilien just nu är i {city}, med ett minimum på {value} °C. Frost är här lika mycket en ekonomisk som en meteorologisk händelse: kall luft som skjuts upp från Patagonien bakom en front når kaffebältet i Paraná, São Paulo och Minas Gerais, och en hård geada har mer än en gång rört världsmarknadspriset på kaffe. {count} städer, uppdaterat varje timme.",
+    "leadEmpty": "Brasilien är ett tropiskt land med ett frostproblem: sydens högplatå ligger högt nog, och tillräckligt långt från ekvatorn, för att en kallfront söderifrån ska kunna trycka kaffebältet under noll. Så snart mätvärden kommer in sorterar rankningen Curitiba, Porto Alegre, São Paulo, Belo Horizonte och fler efter nattens lägsta temperatur."
+  },
+  "frost-france": {
+    "title": "Frost i Frankrike — liverankning",
+    "label": "Frankrike",
+    "metaTitle": "Frost i Frankrike — de kallaste nätterna live",
+    "metaDesc": "Liverankning över frost för Frankrike: var nattens lägsta temperatur faller djupast, från dalgångarna i öster till vinodlingarna, uppdaterad varje timme.",
+    "leadCity": "Den kallaste natten i Frankrike just nu är i {city}, med ett minimum på {value} °C. Det är den sena frosten som väger tyngst här: en aprilnatt under noll, efter att vinrankorna knoppats, kostar mer än en hel vinter med hård frost — därför tänder vinodlarna ljus mellan raderna när en klar och vindstilla natt är aviserad. {count} städer, uppdaterat varje timme.",
+    "leadEmpty": "En fransk frost bedöms efter tidpunkten, inte efter djupet. Januari under noll är alldagligt; samma avläsning i april, efter knoppsprickningen, är skillnaden mellan en årgång och en total förlust. Så snart mätvärden kommer in sorterar rankningen Paris, Lyon, Strasbourg, Clermont-Ferrand och fler efter nattens lägsta temperatur."
+  },
   "frost-germany": {
     "title": "Frost i Tyskland — liveranking",
     "label": "Tyskland",
@@ -566,6 +582,22 @@
     "metaDesc": "Liveranking efter frost för Norge: var nattens lägsta blir kallast, från inlandsdalarna där kalluften samlas till vidderna i norr, uppdaterad varje hel timme.",
     "leadCity": "Hårdast frost i Norge i natt blir det i {city}, där minimum når {value} °C. Kall luft är tung och Norge är byggt av dalar: en klar, vindstilla natt rinner den nedför sluttningarna och lägger sig i botten — därför står rekorden i inlandet och aldrig vid kusten. {count} platser efter nattens lägsta.",
     "leadEmpty": "Norges köldrekord, −51,4 °C, sattes i Karasjok på nyårsdagen 1886 på precis det sättet — klar natt, vindstilla och en dalbotten för kylan att samlas i. Nattens lägsta rangordnas så snart prognoserna är inne."
+  },
+  "frost-spain": {
+    "title": "Frost i Spanien — liverankning",
+    "label": "Spanien",
+    "metaTitle": "Frost i Spanien — de kallaste nätterna live",
+    "metaDesc": "Liverankning över frost för Spanien: var nattens lägsta temperatur faller djupast, från Mesetan till kusten, uppdaterad varje timme.",
+    "leadCity": "Den kallaste natten i Spanien just nu är i {city}, med ett minimum på {value} °C. Den spanska kylan är en fråga om höjd, inte om breddgrad: Mesetan som fyller landets mitt ligger på sex- till sjuhundra meter och strålar bort sin värme rakt ut i rymden en klar och vindstilla vinternatt, medan kusten på samma breddgrad knappt sjunker alls. {count} städer, uppdaterat varje timme.",
+    "leadEmpty": "Fastlandsspanien är en högplatå med en kustbård runt om, och de två har olika vintrar: Teruel och Molina de Aragón noterar halvöns lägsta värden medan Málaga ligger tio grader högre samma natt. Så snart mätvärden kommer in sorterar rankningen Madrid, Burgos, Zaragoza, Valladolid och fler efter nattens lägsta temperatur."
+  },
+  "frost-turkey": {
+    "title": "Frost i Turkiet — liverankning",
+    "label": "Turkiet",
+    "metaTitle": "Frost i Turkiet — de kallaste nätterna live",
+    "metaDesc": "Liverankning över frost för Turkiet: var nattens lägsta temperatur faller djupast, från östra Anatolien till egeiska kusten, uppdaterad varje timme.",
+    "leadCity": "Den kallaste natten i Turkiet just nu är i {city}, med ett minimum på {value} °C. Östra Anatolien är överraskningen för var och en som föreställer sig Turkiet som ett medelhavsland: Erzurum och Kars ligger nära tvåtusen meter och tillbringar vintern i en verkligt subarktisk kyla, medan egeiska kusten knappt någonsin ser frost. {count} städer, uppdaterat varje timme.",
+    "leadEmpty": "Turkiet rymmer både en medelhavskust och en subarktisk högplatå innanför en och samma gräns, och på vintern är de två knappast samma land. Så snart mätvärden kommer in sorterar rankningen Istanbul, Ankara, Erzurum, Konya och fler efter nattens lägsta temperatur."
   },
   "frost-uk": {
     "title": "Frost i Storbritannien — liveranking",
@@ -1743,6 +1775,14 @@
     "leadCity": "Medelhavet är varmast utanför {city} med {value} °C. Badvattnet längs den skyddade sydkusten håller oftast värmen längst, medan den nordliga meltemin kan röra om i de utsatta vikarna bort mot Chrysochou; {count} kustorter rangordnas här, omsorterade varje timme.",
     "leadEmpty": "Hur varmt är Medelhavet runt Cypern i dag — vid badorterna i söder eller i vikarna i väster? När de första mätvärdena kommer in placerar denna ranking Limassol, Larnaca, Ayia Napa, Protaras och Paphos i ordning efter havstemperatur."
   },
+  "sea-temperature-egypt": {
+    "title": "Havstemperatur i Egypten — liverankning",
+    "label": "Egypten",
+    "metaTitle": "Havstemperatur i Egypten — det varmaste badvattnet live",
+    "metaDesc": "Liverankning över havstemperaturen för Egypten: var vattnet är varmast just nu, längs Medelhavs- och Rödahavskusten, uppdaterad varje timme.",
+    "leadCity": "Det varmaste vattnet i Egypten ligger just nu utanför {city}, vid {value} °C. Egypten är ett sällsynt fall: ett land vid två hav som beter sig olika. Röda havet ligger flera grader över Medelhavet och svalnar knappt om vintern — därför stänger dyksäsongen där aldrig riktigt. {count} kuststäder, uppdaterat varje timme.",
+    "leadEmpty": "Alexandria och Hurghada ligger i samma land och i olika vatten — Medelhavet svalnar genom vintern, Röda havet knappast alls. Så snart mätvärden kommer in sorterar den här rankningen Egyptens kuststäder efter vattentemperatur; städer i inlandet har inget marint värde och faller bort."
+  },
   "sea-temperature-greece": {
     "title": "Havstemperatur i Grekland — liveranking",
     "label": "Grekland",
@@ -1774,6 +1814,14 @@
     "metaDesc": "Live-ranking över havstemperaturen i Spanien: var badvattnet är varmast just nu, från Medelhavet till Kanarieöarna, uppdaterad varje timme.",
     "leadCity": "Varmast badvatten i Spanien just nu finns vid {city}, {value} °C. Från medelhavskusten till Kanarieöarna listar denna liveranking de {count} kustorter med det varmaste havet, uppdaterad varje timme.",
     "leadEmpty": "Var är havet varmast i Spanien just nu — i Medelhavet eller vid Kanarieöarna? Så snart mätvärden kommer in sorterar denna liveranking Málaga, Valencia, Palma, Las Palmas med flera efter havstemperatur."
+  },
+  "sea-temperature-thailand": {
+    "title": "Havstemperatur i Thailand — liverankning",
+    "label": "Thailand",
+    "metaTitle": "Havstemperatur i Thailand — det varmaste badvattnet live",
+    "metaDesc": "Liverankning över havstemperaturen för Thailand: var vattnet är varmast just nu, längs Siamvikens och Andamansjöns kuster, uppdaterad varje timme.",
+    "leadCity": "Det varmaste vattnet i Thailand ligger just nu utanför {city}, vid {value} °C. Thailands två kuster vetter åt var sitt håll och deras monsuner ligger ungefär ett halvår isär — när den ena sidan piskas upp är den andra oftast lugn. Vattnet självt håller sig nära 29 °C på båda, vilket gör den här rankningen ovanligt tät. {count} kuststäder, uppdaterat varje timme.",
+    "leadEmpty": "Thailands havstemperatur rör sig knappt över året — det är monsunen och inte vattnet som avgör vilken kust man ska vara vid. Så snart mätvärden kommer in sorterar den här rankningen Thailands kuststäder efter vattentemperatur; städer i inlandet har inget marint värde och faller bort."
   },
   "sea-temperature-turkey": {
     "title": "Havstemperatur i Turkiet — liveranking",
@@ -2319,6 +2367,22 @@
     "leadCity": "{city} har just nu Islands hårdaste vindavkylning: {value} °C. Temperaturen ensam säger mycket lite på den här ön — milda 2 °C med full storm bakom sig drar ur värmen fortare än vindstilla −10 °C i lä. {count} platser, rangordnade efter hur det faktiskt känns.",
     "leadEmpty": "Isländska prognoser börjar med vinden av ett skäl: termometern går sällan särskilt lågt, och vinden gör nästan alltid skadan. Den här rankingen lägger ihop de två, så snart båda mätvärdena är inne."
   },
+  "wind-chill-kazakhstan": {
+    "title": "Vindavkylning i Kazakstan — liverankning",
+    "label": "Kazakstan",
+    "metaTitle": "Vindavkylning i Kazakstan — var det känns kallast live",
+    "metaDesc": "Liverankning över vindavkylningen för Kazakstan: var luften just nu biter hårdast på bar hud, från den norra stäppen till söder, uppdaterad varje timme.",
+    "leadCity": "Bittrast är luften i Kazakstan just nu i {city} — det känns som {value} °C. Mellan Arktis och den norra stäppen står ingenting högt nog att bromsa vinden, och just därför hör Astana till världens kallaste huvudstäder på ett mått som termometern ensam aldrig visar. {count} städer, uppdaterat varje timme.",
+    "leadEmpty": "Kylan i Kazakstan är mer ett vindproblem än ett temperaturproblem: stäppen ger inget skydd, och en vanlig natt på −20 °C i Astana drar värme ur huden som −35 °C i vindstilla. Så snart mätvärden kommer in sorterar rankningen Almaty, Astana, Sjymkent, Karaganda och fler efter upplevd temperatur."
+  },
+  "wind-chill-mongolia": {
+    "title": "Vindavkylning i Mongoliet — liverankning",
+    "label": "Mongoliet",
+    "metaTitle": "Vindavkylning i Mongoliet — var det känns kallast live",
+    "metaDesc": "Liverankning över vindavkylningen för Mongoliet: var luften just nu biter hårdast på bar hud, från Ulaanbaatar till stäppen, uppdaterad varje timme.",
+    "leadCity": "Bittrast är luften i Mongoliet just nu i {city} — det känns som {value} °C. Mongoliet är landet där den här rankningen oftast håller med den rena kylrankningen: det sibiriska högtrycket som levererar kylan levererar också alldeles stilla luft, så termometern säger nästan hela sanningen här — tills vinden återvänder och glappet öppnar sig på några timmar. {count} städer, uppdaterat varje timme.",
+    "leadEmpty": "Ulaanbaatar är världens kallaste huvudstad, men vintrarna där är oftast vindstilla: ett högtryck parkerar över Mongoliet i veckor och luften slutar röra sig. Det är precis det som gör de blåsiga dagarna farliga och inte bara kalla. Så snart mätvärden kommer in sorterar rankningen Ulaanbaatar, Erdenet, Darchan, Tjojbalsan och fler efter upplevd temperatur."
+  },
   "wind-chill-norway": {
     "title": "Vindavkylning i Norge — liveranking",
     "label": "Norge",
@@ -2334,5 +2398,13 @@
     "metaDesc": "Live-ranking över vindavkylningen i Ryssland: var det känns kallast just nu när vinden räknas in, från Sibirien till Uralbergen, uppdaterad varje timme.",
     "leadCity": "Kallast känns det i Ryssland just nu vid {city}, en vindavkylning på {value} °C. Från det sibiriska inlandet till Uralbergen listar denna liveranking de {count} platser där det känns kallast, uppdaterad varje timme.",
     "leadEmpty": "Var känns det kallast i Ryssland just nu — i Sibirien eller vid Ural? Så snart mätvärden kommer in sorterar denna liveranking Jakutsk, Novosibirsk, Omsk, Tjeljabinsk med flera efter vindavkylning."
+  },
+  "wind-chill-ukraine": {
+    "title": "Vindavkylning i Ukraina — liverankning",
+    "label": "Ukraina",
+    "metaTitle": "Vindavkylning i Ukraina — var det känns kallast live",
+    "metaDesc": "Liverankning över vindavkylningen för Ukraina: var luften just nu biter hårdast på bar hud, från stäppen i öster till Svartahavskusten, uppdaterad varje timme.",
+    "leadCity": "Bittrast är luften i Ukraina just nu i {city} — det känns som {value} °C. Den hårda kylan kommer här med nordostvind, och stäppen i öster har inget att bryta den med — medan Svartahavskusten, bara några grader mildare på termometern, kan ligga högt på den här listan eftersom vinden där gör mindre. {count} städer, uppdaterat varje timme.",
+    "leadEmpty": "Samma vinternatt är en annan natt i Charkiv än i Odesa: kylan kommer från nordost över öppen stäpp, och hur mycket av den som når huden avgörs av vinden och inte av avläsningen. Så snart mätvärden kommer in sorterar rankningen Kiev, Charkiv, Odesa, Lviv och fler efter upplevd temperatur."
   }
 }

@@ -543,6 +543,22 @@
     "leadCity": "Die Sichtweite ist in {city} auf {valueKm} km gefallen, der niedrigste Wert im gesamten Vereinigten Königreich. Ruhige Nächte füllen zuerst die Täler von Themse, Severn und Trent, während der Haar zu jeder Jahreszeit als Seenebel von der Nordsee auf die Ostküste zieht; die {count} trübsten Orte stehen unten, stündlich aktualisiert.",
     "leadEmpty": "Steht der Nebel heute am dichtesten in den Flusstälern, oder liegt der Haar an der Ostküste? Sobald Sichtweiten gemeldet werden, ordnet dieses Ranking London, Manchester, Bristol, York und Aberdeen von der trübsten Stadt aufwärts."
   },
+  "frost-brazil": {
+    "title": "Frost in Brasilien — Live-Ranking",
+    "label": "Brasilien",
+    "metaTitle": "Frost in Brasilien — die kältesten Nächte live",
+    "metaDesc": "Live-Frost-Ranking für Brasilien: wo das Minimum heute Nacht am tiefsten fällt, über die Südstaaten und den Kaffeegürtel, stündlich aktualisiert.",
+    "leadCity": "Die kälteste Nacht in Brasilien gibt es derzeit in {city}, mit einem Minimum von {value} °C. Frost ist hier ebenso ein wirtschaftliches wie ein meteorologisches Ereignis: Kaltluft, die hinter einer Front aus Patagonien heraufgeschoben wird, erreicht den Kaffeegürtel von Paraná, São Paulo und Minas Gerais, und eine harte geada hat den Weltkaffeepreis schon mehr als einmal bewegt. {count} Städte, stündlich aktualisiert.",
+    "leadEmpty": "Brasilien ist ein tropisches Land mit einem Frostproblem: Das Hochland des Südens liegt hoch genug und weit genug vom Äquator entfernt, dass eine Kaltfront aus dem Süden den Kaffeegürtel unter null drücken kann. Sobald Messwerte vorliegen, sortiert das Ranking Curitiba, Porto Alegre, São Paulo, Belo Horizonte und weitere nach nächtlichem Minimum."
+  },
+  "frost-france": {
+    "title": "Frost in Frankreich — Live-Ranking",
+    "label": "Frankreich",
+    "metaTitle": "Frost in Frankreich — die kältesten Nächte live",
+    "metaDesc": "Live-Frost-Ranking für Frankreich: wo das Minimum heute Nacht am tiefsten fällt, von den Tälern im Osten bis in die Weinbaugebiete, stündlich aktualisiert.",
+    "leadCity": "Die kälteste Nacht in Frankreich gibt es derzeit in {city}, mit einem Minimum von {value} °C. Entscheidend ist hier der späte Frost: eine Aprilnacht unter null, nachdem die Reben ausgetrieben haben, kostet mehr als ein ganzer Winter mit strengem Frost — deshalb zünden Winzer Kerzen zwischen den Rebzeilen an, wenn eine klare, windstille Nacht angekündigt ist. {count} Städte, stündlich aktualisiert.",
+    "leadEmpty": "Ein französischer Frost wird nach seinem Zeitpunkt beurteilt, nicht nach seiner Tiefe. Januar unter null ist gewöhnlich; derselbe Wert im April, nach dem Austrieb, entscheidet zwischen einem Jahrgang und einem Totalausfall. Sobald Messwerte vorliegen, sortiert das Ranking Paris, Lyon, Straßburg, Clermont-Ferrand und weitere nach nächtlichem Minimum."
+  },
   "frost-germany": {
     "title": "Frost in Deutschland — Live-Ranking",
     "label": "Deutschland",
@@ -566,6 +582,22 @@
     "metaDesc": "Live-Frost-Ranking für Norwegen: wo das nächtliche Minimum am tiefsten sinkt, von den Binnentälern mit ihren Kaltluftseen bis zu den Hochebenen des Nordens, stündlich aktualisiert.",
     "leadCity": "Am stärksten friert es in Norwegen heute Nacht in {city}, wo das Minimum auf {value} °C fällt. Kalte Luft ist schwer und Norwegen besteht aus Tälern: In einer klaren, windstillen Nacht fließt sie die Hänge hinab und sammelt sich am Talboden — deshalb stehen die Rekorde im Binnenland und nie an der Küste. {count} Orte nach nächtlichem Minimum.",
     "leadEmpty": "Norwegens Kälterekord, −51,4 °C, entstand am Neujahrstag 1886 in Karasjok genau so: klare Nacht, kein Wind, und ein Talboden, in dem sich die Kälte sammeln konnte. Sobald die Prognosen vorliegen, werden die nächtlichen Minima gereiht."
+  },
+  "frost-spain": {
+    "title": "Frost in Spanien — Live-Ranking",
+    "label": "Spanien",
+    "metaTitle": "Frost in Spanien — die kältesten Nächte live",
+    "metaDesc": "Live-Frost-Ranking für Spanien: wo das Minimum heute Nacht am tiefsten fällt, von der Meseta bis an die Küste, stündlich aktualisiert.",
+    "leadCity": "Die kälteste Nacht in Spanien gibt es derzeit in {city}, mit einem Minimum von {value} °C. Die spanische Kälte ist eine Frage der Höhe, nicht der Breite: Die Meseta, die die Landesmitte füllt, liegt auf sechs- bis siebenhundert Metern und strahlt in einer klaren, windstillen Winternacht ihre Wärme direkt in den Weltraum ab, während die Küste auf demselben Breitengrad kaum absinkt. {count} Städte, stündlich aktualisiert.",
+    "leadEmpty": "Das spanische Festland ist eine Hochebene mit einem Küstensaum darum herum, und beide haben verschiedene Winter: Teruel und Molina de Aragón messen die tiefsten Werte der Halbinsel, während Málaga in derselben Nacht zehn Grad darüber liegt. Sobald Messwerte vorliegen, sortiert das Ranking Madrid, Burgos, Saragossa, Valladolid und weitere nach nächtlichem Minimum."
+  },
+  "frost-turkey": {
+    "title": "Frost in der Türkei — Live-Ranking",
+    "label": "Türkei",
+    "metaTitle": "Frost in der Türkei — die kältesten Nächte live",
+    "metaDesc": "Live-Frost-Ranking für die Türkei: wo das Minimum heute Nacht am tiefsten fällt, von Ostanatolien bis zur Ägäisküste, stündlich aktualisiert.",
+    "leadCity": "Die kälteste Nacht in der Türkei gibt es derzeit in {city}, mit einem Minimum von {value} °C. Ostanatolien ist die Überraschung für alle, die sich die Türkei als Mittelmeerland vorstellen: Erzurum und Kars liegen auf fast zweitausend Metern und verbringen den Winter in einer wirklich subarktischen Kälte, während die Ägäisküste kaum je Frost sieht. {count} Städte, stündlich aktualisiert.",
+    "leadEmpty": "Die Türkei hält eine Mittelmeerküste und ein subarktisches Hochland innerhalb einer Grenze, und im Winter sind die beiden kaum dasselbe Land. Sobald Messwerte vorliegen, sortiert das Ranking Istanbul, Ankara, Erzurum, Konya und weitere nach nächtlichem Minimum."
   },
   "frost-uk": {
     "title": "Frost im Vereinigten Königreich — Live-Ranking",
@@ -1759,6 +1791,14 @@
     "leadCity": "Das Mittelmeer ist vor {city} am wärmsten, bei {value} °C. Das Badewasser an der geschützten Südküste hält seine Wärme meist am längsten, während der nördliche Meltemi die offenen Buchten Richtung Chrysochou aufwühlen kann; {count} Küstenorte stehen hier im Ranking, stündlich neu sortiert.",
     "leadEmpty": "Wie warm ist das Mittelmeer rund um Zypern heute — an den Badeorten im Süden oder in den Buchten im Westen? Sobald die ersten Messwerte eintreffen, ordnet dieses Ranking Limassol, Larnaka, Agia Napa, Protaras und Paphos nach Wassertemperatur."
   },
+  "sea-temperature-egypt": {
+    "title": "Wassertemperatur in Ägypten — Live-Ranking",
+    "label": "Ägypten",
+    "metaTitle": "Wassertemperatur in Ägypten — das wärmste Badewasser live",
+    "metaDesc": "Live-Wassertemperatur-Ranking für Ägypten: wo das Wasser gerade am wärmsten ist, an der Mittelmeer- und der Rotmeerküste, stündlich aktualisiert.",
+    "leadCity": "Das wärmste Wasser Ägyptens liegt derzeit vor {city}, bei {value} °C. Ägypten ist ein seltener Fall: ein Land an zwei Meeren, die sich unterschiedlich verhalten. Das Rote Meer liegt mehrere Grad über dem Mittelmeer und kühlt im Winter kaum ab — deshalb schließt die Tauchsaison dort nie wirklich. {count} Küstenstädte, stündlich aktualisiert.",
+    "leadEmpty": "Alexandria und Hurghada liegen im selben Land und in verschiedenen Gewässern — das Mittelmeer kühlt über den Winter ab, das Rote Meer kaum. Sobald Messwerte vorliegen, sortiert dieses Ranking Ägyptens Küstenstädte nach Wassertemperatur; Städte im Binnenland haben keinen Meereswert und fallen heraus."
+  },
   "sea-temperature-greece": {
     "title": "Wassertemperatur in Griechenland — Live-Ranking",
     "label": "Griechenland",
@@ -1790,6 +1830,14 @@
     "metaDesc": "Live-Wassertemperatur-Ranking für Spanien: wo das Badewasser gerade am wärmsten ist, vom Mittelmeer bis zu den Kanaren, stündlich aktualisiert.",
     "leadCity": "Das wärmste Badewasser in Spanien gibt es derzeit in {city}, bei {value}°C. Von der Mittelmeerküste bis zu den Kanarischen Inseln führt dieses Live-Ranking die {count} Küstenorte mit dem wärmsten Meer auf, stündlich aktualisiert.",
     "leadEmpty": "Wo ist das Meer in Spanien gerade am wärmsten — am Mittelmeer oder auf den Kanaren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Málaga, Valencia, Palma, Las Palmas und weitere nach Wassertemperatur."
+  },
+  "sea-temperature-thailand": {
+    "title": "Wassertemperatur in Thailand — Live-Ranking",
+    "label": "Thailand",
+    "metaTitle": "Wassertemperatur in Thailand — das wärmste Badewasser live",
+    "metaDesc": "Live-Wassertemperatur-Ranking für Thailand: wo das Wasser gerade am wärmsten ist, an der Golf- und der Andamanenküste, stündlich aktualisiert.",
+    "leadCity": "Das wärmste Wasser Thailands liegt derzeit vor {city}, bei {value} °C. Thailands beide Küsten zeigen in entgegengesetzte Richtungen, und ihre Monsune liegen rund ein halbes Jahr auseinander — wenn die eine Seite aufgewühlt wird, ist die andere meist ruhig. Das Wasser selbst bleibt an beiden nahe 29 °C, was dieses Ranking ungewöhnlich eng macht. {count} Küstenstädte, stündlich aktualisiert.",
+    "leadEmpty": "Thailands Wassertemperatur bewegt sich übers Jahr kaum — welche Küste die richtige ist, entscheidet der Monsun, nicht das Wasser. Sobald Messwerte vorliegen, sortiert dieses Ranking Thailands Küstenstädte nach Wassertemperatur; Städte im Binnenland haben keinen Meereswert und fallen heraus."
   },
   "sea-temperature-turkey": {
     "title": "Wassertemperatur in der Türkei — Live-Ranking",
@@ -2343,6 +2391,22 @@
     "leadCity": "{city} hat derzeit den härtesten Windchill Islands: {value} °C. Die Temperatur allein sagt auf dieser Insel sehr wenig — milde 2 °C mit vollem Sturm dahinter ziehen die Wärme schneller ab als windstille −10 °C im Schutz. {count} Orte, danach gereiht, wie es sich tatsächlich anfühlt.",
     "leadEmpty": "Isländische Vorhersagen beginnen aus gutem Grund mit dem Wind: Das Thermometer geht selten sehr tief, der Wind richtet fast immer den Schaden an. Dieses Ranking bringt beides zusammen, sobald beide Messwerte vorliegen."
   },
+  "wind-chill-kazakhstan": {
+    "title": "Windchill in Kasachstan — Live-Ranking",
+    "label": "Kasachstan",
+    "metaTitle": "Windchill in Kasachstan — wo es sich live am kältesten anfühlt",
+    "metaDesc": "Live-Windchill-Ranking für Kasachstan: wo die Luft gerade am stärksten auf ungeschützter Haut beißt, von der nördlichen Steppe bis in den Süden, stündlich aktualisiert.",
+    "leadCity": "Am bissigsten ist die Luft in Kasachstan derzeit in {city} — gefühlt {value} °C. Zwischen der Arktis und der nördlichen Steppe steht nichts, was hoch genug wäre, um den Wind zu bremsen; genau deshalb zählt Astana zu den kältesten Hauptstädten der Welt, nach einem Maß, das das Thermometer allein nie zeigt. {count} Städte, stündlich aktualisiert.",
+    "leadEmpty": "Die Kälte in Kasachstan ist eher ein Windproblem als ein Temperaturproblem: Die Steppe bietet keinen Schutz, und eine gewöhnliche Nacht mit −20 °C in Astana entzieht der Haut Wärme wie −35 °C bei Windstille. Sobald Messwerte vorliegen, sortiert das Ranking Almaty, Astana, Schymkent, Karaganda und weitere nach gefühlter Temperatur."
+  },
+  "wind-chill-mongolia": {
+    "title": "Windchill in der Mongolei — Live-Ranking",
+    "label": "Mongolei",
+    "metaTitle": "Windchill in der Mongolei — wo es sich live am kältesten anfühlt",
+    "metaDesc": "Live-Windchill-Ranking für die Mongolei: wo die Luft gerade am stärksten auf ungeschützter Haut beißt, von Ulaanbaatar bis in die Steppe, stündlich aktualisiert.",
+    "leadCity": "Am bissigsten ist die Luft in der Mongolei derzeit in {city} — gefühlt {value} °C. Die Mongolei ist das Land, in dem dieses Ranking am häufigsten mit dem reinen Kälteranking übereinstimmt: Das sibirische Hoch, das die Kälte bringt, bringt auch völlig stille Luft, und so sagt das Thermometer hier fast die ganze Wahrheit — bis der Wind zurückkehrt und sich die Lücke binnen Stunden öffnet. {count} Städte, stündlich aktualisiert.",
+    "leadEmpty": "Ulaanbaatar ist die kälteste Hauptstadt der Welt, doch die Winter dort sind meist windstill: Ein Hoch parkt wochenlang über der Mongolei, und die Luft steht. Genau das macht die windigen Tage gefährlich und nicht bloß kalt. Sobald Messwerte vorliegen, sortiert das Ranking Ulaanbaatar, Erdenet, Darchan, Tschoibalsan und weitere nach gefühlter Temperatur."
+  },
   "wind-chill-norway": {
     "title": "Windchill in Norwegen — Live-Rangliste",
     "label": "Norwegen",
@@ -2366,5 +2430,13 @@
     "metaDesc": "Live-Windchill-Ranking für Schweden: wo es sich am kältesten anfühlt, sobald der Wind mitzählt, vom Inneren Norrlands bis an die offene Bottenwiek-Küste, stündlich aktualisiert.",
     "leadCity": "In {city} beißt der Wind derzeit am stärksten: {value} °C mit gerechnetem Wind. Die tiefen Zahlen liefert das Innere Norrlands, doch es ist die offene Küste am Bottnischen Meerbusen, die aus einem bloß kalten Tag einen macht, an dem man nicht stehen bleiben kann. {count} Orte nach gefühlter Temperatur.",
     "leadEmpty": "Der schwedische Winter hat zwei ganz verschiedene Gesichter: die trockene, windstille, sehr tiefe Kälte des Binnenlands und den Wind vom Bottnischen Meerbusen, der einen milderen Messwert weit schlimmer wirken lässt. Dieses Ranking misst das zweite, sobald Wind und Temperatur zusammen vorliegen."
+  },
+  "wind-chill-ukraine": {
+    "title": "Windchill in der Ukraine — Live-Ranking",
+    "label": "Ukraine",
+    "metaTitle": "Windchill in der Ukraine — wo es sich live am kältesten anfühlt",
+    "metaDesc": "Live-Windchill-Ranking für die Ukraine: wo die Luft gerade am stärksten auf ungeschützter Haut beißt, von der Steppe im Osten bis zur Schwarzmeerküste, stündlich aktualisiert.",
+    "leadCity": "Am bissigsten ist die Luft in der Ukraine derzeit in {city} — gefühlt {value} °C. Die harte Kälte kommt hier mit Nordostwind, und die Steppe im Osten hat nichts, was ihn bricht — während die Schwarzmeerküste, auf dem Thermometer nur wenige Grad milder, in dieser Liste weit oben stehen kann, weil der Wind dort weniger tut. {count} Städte, stündlich aktualisiert.",
+    "leadEmpty": "Dieselbe Winternacht ist in Charkiw eine andere als in Odessa: Die Kälte kommt aus Nordosten über offene Steppe, und wie viel davon die Haut erreicht, entscheidet der Wind, nicht der Messwert. Sobald Messwerte vorliegen, sortiert das Ranking Kyjiw, Charkiw, Odessa, Lwiw und weitere nach gefühlter Temperatur."
   }
 }

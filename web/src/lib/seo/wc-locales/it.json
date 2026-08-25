@@ -543,6 +543,22 @@
     "leadCity": "La visibilità è scesa a {valueKm} km a {city}, il valore più basso di tutto il Regno Unito in questo momento. Le notti serene riempiono per prime le valli del Tamigi, del Severn e del Trent, mentre la nebbia marina haar entra dal Mare del Nord sulla costa orientale in qualunque stagione; qui sotto le {count} località con la nebbia più fitta, aggiornate ogni ora.",
     "leadEmpty": "Oggi la nebbia è più fitta nelle valli fluviali o è la haar a stazionare sulla costa orientale? Appena arrivano i dati di visibilità, questa classifica ordina Londra, Manchester, Bristol, York e Aberdeen dalla più nebbiosa."
   },
+  "frost-brazil": {
+    "title": "Gelate in Brasile — classifica in diretta",
+    "label": "Brasile",
+    "metaTitle": "Gelate in Brasile — le notti più fredde in diretta",
+    "metaDesc": "Classifica delle gelate in diretta per il Brasile: dove la minima di stanotte scende di più, negli stati del sud e nella fascia del caffè, aggiornata ogni ora.",
+    "leadCity": "La notte più fredda in Brasile in questo momento è a {city}, con una minima di {value} °C. Qui la gelata è un evento economico quanto meteorologico: l'aria fredda spinta su dalla Patagonia dietro un fronte raggiunge la fascia del caffè di Paraná, San Paolo e Minas Gerais, e una geada forte ha mosso più di una volta il prezzo mondiale del caffè. {count} città, aggiornato ogni ora.",
+    "leadEmpty": "Il Brasile è un paese tropicale con un problema di gelate: l'altopiano del sud sta abbastanza in alto, e abbastanza lontano dall'equatore, perché un fronte freddo da sud porti la fascia del caffè sotto zero. Appena arrivano i dati, la classifica ordina Curitiba, Porto Alegre, San Paolo, Belo Horizonte e altre per minima notturna."
+  },
+  "frost-france": {
+    "title": "Gelate in Francia — classifica in diretta",
+    "label": "Francia",
+    "metaTitle": "Gelate in Francia — le notti più fredde in diretta",
+    "metaDesc": "Classifica delle gelate in diretta per la Francia: dove la minima di stanotte scende di più, dalle valli orientali ai vigneti, aggiornata ogni ora.",
+    "leadCity": "La notte più fredda in Francia in questo momento è a {city}, con una minima di {value} °C. Quella che conta davvero qui è la gelata tardiva: una notte d'aprile sotto zero, dopo il germogliamento della vite, costa più di un intero inverno di gelate forti — per questo i viticoltori accendono candele tra i filari quando è annunciata una notte serena e senza vento. {count} città, aggiornato ogni ora.",
+    "leadEmpty": "Una gelata francese si giudica dalla data, non dall'intensità. Gennaio sotto zero è ordinario; la stessa lettura ad aprile, dopo il germogliamento, è la differenza tra un'annata e una perdita secca. Appena arrivano i dati, la classifica ordina Parigi, Lione, Strasburgo, Clermont-Ferrand e altre per minima notturna."
+  },
   "frost-germany": {
     "title": "Gelo in Germania — Classifica in diretta",
     "label": "Germania",
@@ -566,6 +582,22 @@
     "metaDesc": "Classifica del gelo in tempo reale per la Norvegia: dove la minima notturna scende più in basso, dalle valli interne dove l'aria fredda ristagna agli altopiani del nord, aggiornata ogni ora.",
     "leadCity": "Il gelo più duro della Norvegia stanotte è a {city}, dove la minima tocca {value} °C. L'aria fredda è pesante e la Norvegia è fatta di valli: in una notte serena e senza vento scende lungo i pendii e si posa sul fondo, ed è per questo che i record stanno nell'entroterra e mai sulla costa. {count} località ordinate per minima notturna.",
     "leadEmpty": "Il record di freddo norvegese, −51,4 °C, fu fissato a Karasjok il primo gennaio del 1886 esattamente così: notte serena, niente vento e un fondovalle in cui il freddo poté raccogliersi. Le minime di stanotte saranno ordinate appena arrivano le previsioni."
+  },
+  "frost-spain": {
+    "title": "Gelate in Spagna — classifica in diretta",
+    "label": "Spagna",
+    "metaTitle": "Gelate in Spagna — le notti più fredde in diretta",
+    "metaDesc": "Classifica delle gelate in diretta per la Spagna: dove la minima di stanotte scende di più, dalla Meseta alla costa, aggiornata ogni ora.",
+    "leadCity": "La notte più fredda in Spagna in questo momento è a {city}, con una minima di {value} °C. Il freddo spagnolo è questione di quota, non di latitudine: la Meseta che riempie il centro del paese sta a sei o settecento metri e in una notte d'inverno serena e senza vento irraggia il proprio calore dritto nello spazio, mentre la costa, sullo stesso parallelo, scende appena. {count} città, aggiornato ogni ora.",
+    "leadEmpty": "La Spagna peninsulare è un altopiano con un bordo di costa attorno, e i due hanno inverni diversi: Teruel e Molina de Aragón registrano le minime più basse della penisola mentre Málaga sta dieci gradi più in alto la stessa notte. Appena arrivano i dati, la classifica ordina Madrid, Burgos, Saragozza, Valladolid e altre per minima notturna."
+  },
+  "frost-turkey": {
+    "title": "Gelate in Turchia — classifica in diretta",
+    "label": "Turchia",
+    "metaTitle": "Gelate in Turchia — le notti più fredde in diretta",
+    "metaDesc": "Classifica delle gelate in diretta per la Turchia: dove la minima di stanotte scende di più, dall'Anatolia orientale alla costa egea, aggiornata ogni ora.",
+    "leadCity": "La notte più fredda in Turchia in questo momento è a {city}, con una minima di {value} °C. L'Anatolia orientale è la sorpresa per chi immagina la Turchia come un paese mediterraneo: Erzurum e Kars stanno vicino ai duemila metri e passano l'inverno in un freddo davvero subartico, mentre la costa egea non vede quasi mai una gelata. {count} città, aggiornato ogni ora.",
+    "leadEmpty": "La Turchia tiene una costa mediterranea e un altopiano subartico dentro lo stesso confine, e d'inverno i due sono a stento lo stesso paese. Appena arrivano i dati, la classifica ordina Istanbul, Ankara, Erzurum, Konya e altre per minima notturna."
   },
   "frost-uk": {
     "title": "Gelo nel Regno Unito — Classifica in diretta",
@@ -1759,6 +1791,14 @@
     "leadCity": "Il Mediterraneo è più caldo al largo di {city}, con {value} °C. L'acqua di balneazione lungo la riparata costa meridionale tende a conservare il calore più a lungo, mentre il meltemi da nord può rimescolare le baie esposte verso Chrysochou; qui sono in classifica {count} località costiere, con un nuovo ordine ogni ora.",
     "leadEmpty": "Quanto è calda oggi l'acqua del Mediterraneo intorno a Cipro, nelle località del sud o nelle baie occidentali? Appena arrivano i primi dati, questa classifica dispone Limassol, Larnaca, Ayia Napa, Protaras e Pafo in ordine di temperatura del mare."
   },
+  "sea-temperature-egypt": {
+    "title": "Temperatura del mare in Egitto — classifica in diretta",
+    "label": "Egitto",
+    "metaTitle": "Temperatura del mare in Egitto — l'acqua più calda per il bagno in diretta",
+    "metaDesc": "Classifica in diretta della temperatura del mare per l'Egitto: dove l'acqua è più calda adesso, sulle coste del Mediterraneo e del Mar Rosso, aggiornata ogni ora.",
+    "leadCity": "L'acqua più calda in Egitto è adesso al largo di {city}, a {value} °C. L'Egitto è un caso raro: un paese su due mari che si comportano in modo diverso. Il Mar Rosso sta diversi gradi sopra il Mediterraneo e d'inverno si raffredda appena, ed è per questo che là la stagione delle immersioni non chiude mai davvero. {count} città costiere, aggiornato ogni ora.",
+    "leadEmpty": "Alessandria e Hurghada stanno nello stesso paese e in acque diverse: il Mediterraneo si raffredda durante l'inverno, il Mar Rosso quasi per nulla. Appena arrivano i dati, questa classifica ordina le città costiere egiziane per temperatura dell'acqua; quelle dell'interno non hanno alcun valore marino ed escono dall'elenco."
+  },
   "sea-temperature-greece": {
     "title": "Temperatura del mare in Grecia — Classifica in diretta",
     "label": "Grecia",
@@ -1790,6 +1830,14 @@
     "metaDesc": "Classifica della temperatura del mare in tempo reale per la Spagna: dove l'acqua per il bagno è più calda in questo momento, dal Mediterraneo alle Canarie, aggiornata ogni ora.",
     "leadCity": "In questo momento l'acqua di balneazione più calda in Spagna è a {city}, con {value}°C. Dalla costa mediterranea alle isole Canarie, questa classifica in diretta elenca le {count} località costiere con il mare più caldo, aggiornata ogni ora.",
     "leadEmpty": "Dove il mare è più caldo in Spagna adesso, nel Mediterraneo o alle Canarie? Appena arrivano i dati, questa classifica in diretta ordina Malaga, Valencia, Palma, Las Palmas e altre località per temperatura del mare."
+  },
+  "sea-temperature-thailand": {
+    "title": "Temperatura del mare in Thailandia — classifica in diretta",
+    "label": "Thailandia",
+    "metaTitle": "Temperatura del mare in Thailandia — l'acqua più calda per il bagno in diretta",
+    "metaDesc": "Classifica in diretta della temperatura del mare per la Thailandia: dove l'acqua è più calda adesso, sulle coste del Golfo e del Mare delle Andamane, aggiornata ogni ora.",
+    "leadCity": "L'acqua più calda in Thailandia è adesso al largo di {city}, a {value} °C. Le due coste thailandesi guardano in direzioni opposte e i loro monsoni sono sfasati di circa mezzo anno: quando un lato è agitato, l'altro di solito è calmo. Ma l'acqua stessa resta vicina ai 29 °C su entrambi, il che rende questa classifica insolitamente serrata. {count} città costiere, aggiornato ogni ora.",
+    "leadEmpty": "La temperatura del mare thailandese si muove pochissimo nell'arco dell'anno: è il monsone, non l'acqua, a decidere su quale costa stare. Appena arrivano i dati, questa classifica ordina le città costiere thailandesi per temperatura dell'acqua; quelle dell'interno non hanno alcun valore marino ed escono dall'elenco."
   },
   "sea-temperature-turkey": {
     "title": "Temperatura del mare in Turchia — Classifica in diretta",
@@ -2343,6 +2391,22 @@
     "leadCity": "{city} ha in questo momento il raffreddamento da vento più duro d'Islanda: {value} °C. La sola temperatura dice pochissimo su quest'isola: 2 °C miti con una burrasca alle spalle svuotano il calore più in fretta di −10 °C senza vento e al riparo. {count} punti, ordinati per come si sente davvero.",
     "leadEmpty": "Le previsioni islandesi aprono con il vento per un motivo: il termometro scende di rado molto in basso, mentre il vento fa quasi sempre il danno. Questa classifica mette insieme i due, appena arrivano entrambi i rilevamenti."
   },
+  "wind-chill-kazakhstan": {
+    "title": "Temperatura percepita dal vento in Kazakistan — classifica in diretta",
+    "label": "Kazakistan",
+    "metaTitle": "Temperatura percepita dal vento in Kazakistan — dove fa più freddo in diretta",
+    "metaDesc": "Classifica in diretta della temperatura percepita dal vento per il Kazakistan: dove l'aria morde di più la pelle scoperta adesso, dalla steppa settentrionale al sud, aggiornata ogni ora.",
+    "leadCity": "L'aria più pungente in Kazakistan è adesso a {city}: si percepiscono {value} °C. Tra l'Artide e la steppa settentrionale non c'è nulla di abbastanza alto da frenare il vento, ed è proprio per questo che Astana figura tra le capitali più fredde del mondo secondo una misura che il termometro da solo non mostra mai. {count} città, aggiornato ogni ora.",
+    "leadEmpty": "Il freddo kazako è più un problema di vento che di temperatura: la steppa non offre riparo, e una notte qualunque a −20 °C ad Astana sottrae calore alla pelle come farebbero −35 °C in assenza di vento. Appena arrivano i dati, la classifica ordina Almaty, Astana, Shymkent, Karaganda e altre per temperatura percepita."
+  },
+  "wind-chill-mongolia": {
+    "title": "Temperatura percepita dal vento in Mongolia — classifica in diretta",
+    "label": "Mongolia",
+    "metaTitle": "Temperatura percepita dal vento in Mongolia — dove fa più freddo in diretta",
+    "metaDesc": "Classifica in diretta della temperatura percepita dal vento per la Mongolia: dove l'aria morde di più la pelle scoperta adesso, da Ulan Bator alla steppa, aggiornata ogni ora.",
+    "leadCity": "L'aria più pungente in Mongolia è adesso a {city}: si percepiscono {value} °C. La Mongolia è il paese in cui questa classifica coincide più spesso con quella del freddo puro: l'anticiclone siberiano che porta il freddo porta anche aria del tutto immobile, così il termometro qui dice quasi tutta la verità — finché il vento non torna e lo scarto si apre nel giro di ore. {count} città, aggiornato ogni ora.",
+    "leadEmpty": "Ulan Bator è la capitale più fredda del mondo, ma i suoi inverni sono di solito senza vento: un anticiclone staziona per settimane sulla Mongolia e l'aria smette di muoversi. È esattamente ciò che rende pericolose le giornate ventose, e non soltanto fredde. Appena arrivano i dati, la classifica ordina Ulan Bator, Erdenet, Darkhan, Choibalsan e altre per temperatura percepita."
+  },
   "wind-chill-norway": {
     "title": "Temperatura percepita in Norvegia — classifica in tempo reale",
     "label": "Norvegia",
@@ -2366,5 +2430,13 @@
     "metaDesc": "Classifica del raffreddamento da vento in tempo reale per la Svezia: dove fa più freddo una volta contato il vento, dall'interno del Norrland alla costa aperta del golfo di Botnia, aggiornata ogni ora.",
     "leadCity": "Il punto in cui in Svezia si soffre di più adesso è {city}: {value} °C con il vento contato. I numeri bassi li mette l'interno del Norrland, ma è la costa aperta del golfo di Botnia a trasformare una giornata semplicemente fredda in una in cui non si può stare fermi. {count} località per percepita.",
     "leadEmpty": "L'inverno svedese ha due volti molto diversi: il freddo secco, immobile e profondissimo dell'interno, e il vento dal golfo di Botnia che rende un valore più mite molto peggiore. Questa classifica misura il secondo, appena vento e temperatura arrivano insieme."
+  },
+  "wind-chill-ukraine": {
+    "title": "Temperatura percepita dal vento in Ucraina — classifica in diretta",
+    "label": "Ucraina",
+    "metaTitle": "Temperatura percepita dal vento in Ucraina — dove fa più freddo in diretta",
+    "metaDesc": "Classifica in diretta della temperatura percepita dal vento per l'Ucraina: dove l'aria morde di più la pelle scoperta adesso, dalla steppa orientale alla costa del Mar Nero, aggiornata ogni ora.",
+    "leadCity": "L'aria più pungente in Ucraina è adesso a {city}: si percepiscono {value} °C. Il freddo duro qui arriva da nordest, e la steppa orientale non ha nulla per spezzarlo — mentre la costa del Mar Nero, appena qualche grado più mite al termometro, può stare molto in alto in questo elenco perché lì il vento lavora meno. {count} città, aggiornato ogni ora.",
+    "leadEmpty": "La stessa notte d'inverno è una notte diversa a Charkiv e a Odesa: il freddo arriva da nordest sulla steppa aperta, e quanto ne raggiunga la pelle lo decide il vento, non la lettura. Appena arrivano i dati, la classifica ordina Kiev, Charkiv, Odesa, Leopoli e altre per temperatura percepita."
   }
 }

@@ -543,6 +543,22 @@
     "leadCity": "Näkyvyys on pudonnut {valueKm} kilometriin kaupungissa {city}, mikä on koko Yhdistyneen kuningaskunnan huonoin lukema juuri nyt. Tyynet yöt täyttävät ensimmäisenä Thamesin, Severnin ja Trentin laaksot, kun taas haar-merisumu vyöryy Pohjanmereltä itärannikolle vuodenajasta riippumatta; {count} sumuisinta paikkaa on lueteltu alla ja päivitetään tunneittain.",
     "leadEmpty": "Onko sumu tänään sankinta jokilaaksoissa vai istuuko haar itärannikolla? Heti kun näkyvyyslukemat saapuvat, tämä listaus järjestää Lontoon, Manchesterin, Bristolin, Yorkin ja Aberdeenin sumuisimmasta alkaen."
   },
+  "frost-brazil": {
+    "title": "Halla Brasiliassa — live-sijoitus",
+    "label": "Brasilia",
+    "metaTitle": "Halla Brasiliassa — kylmimmät yöt livenä",
+    "metaDesc": "Hallan live-sijoitus Brasilialle: missä yön alin lämpötila putoaa syvimmälle, eteläisissä osavaltioissa ja kahvivyöhykkeellä, päivittyy tunneittain.",
+    "leadCity": "Kylmin yö Brasiliassa on juuri nyt kaupungissa {city}, alimmillaan {value} °C. Halla on täällä yhtä lailla taloudellinen kuin sääilmiö: Patagoniasta rintaman takaa työntynyt kylmä ilma yltää Paranán, São Paulon ja Minas Geraisin kahvivyöhykkeelle, ja kova geada on useammin kuin kerran liikuttanut kahvin maailmanmarkkinahintaa. {count} kaupunkia, päivitetty tunneittain.",
+    "leadEmpty": "Brasilia on trooppinen maa, jolla on hallaongelma: etelän ylänkö on riittävän korkealla ja riittävän kaukana päiväntasaajasta, jotta etelästä tuleva kylmä rintama painaa kahvivyöhykkeen pakkasen puolelle. Heti kun mittaukset saapuvat, sijoitus järjestää Curitiban, Porto Alegren, São Paulon, Belo Horizonten ja muut yön alimman lämpötilan mukaan."
+  },
+  "frost-france": {
+    "title": "Halla Ranskassa — live-sijoitus",
+    "label": "Ranska",
+    "metaTitle": "Halla Ranskassa — kylmimmät yöt livenä",
+    "metaDesc": "Hallan live-sijoitus Ranskalle: missä yön alin lämpötila putoaa syvimmälle, itäisistä laaksoista viinitarhoihin, päivittyy tunneittain.",
+    "leadCity": "Kylmin yö Ranskassa on juuri nyt kaupungissa {city}, alimmillaan {value} °C. Eniten painaa täällä myöhäishalla: huhtikuinen pakkasyö sen jälkeen kun viiniköynnös on puhjennut, maksaa enemmän kuin kokonainen kovien pakkasten talvi — siksi viininviljelijät sytyttävät kynttilöitä rivien väliin, kun luvassa on selkeä ja tyyni yö. {count} kaupunkia, päivitetty tunneittain.",
+    "leadEmpty": "Ranskalainen halla arvioidaan ajankohdan eikä syvyyden mukaan. Tammikuu pakkasella on arkipäivää; sama lukema huhtikuussa, silmujen puhjettua, on ero vuosikerran ja täystappion välillä. Heti kun mittaukset saapuvat, sijoitus järjestää Pariisin, Lyonin, Strasbourgin, Clermont-Ferrandin ja muut yön alimman lämpötilan mukaan."
+  },
   "frost-germany": {
     "title": "Halla Saksassa — reaaliaikainen listaus",
     "label": "Saksa",
@@ -566,6 +582,22 @@
     "metaDesc": "Hallan liveranking Norjalle: missä yön minimi painuu syvimmälle, sisämaan laaksoista, joihin kylmä ilma kerääntyy, pohjoisen tuntureille, päivittyy tunneittain.",
     "leadCity": "Norjan kovin halla on tänä yönä paikkakunnalla {city}, jossa minimi yltää {value} °C:seen. Kylmä ilma on raskasta ja Norja on rakennettu laaksoista: selkeänä, tyynenä yönä se valuu rinteitä alas ja asettuu pohjalle — siksi ennätykset ovat sisämaassa eivätkä koskaan rannikolla. {count} paikkakuntaa yön minimin mukaan.",
     "leadEmpty": "Norjan pakkasennätys, −51,4 °C, syntyi Kaarasjoella uudenvuodenpäivänä 1886 juuri näin — selkeä yö, tyyntä ja laaksonpohja, johon kylmä pääsi kerääntymään. Yön minimit järjestetään heti kun ennusteet saapuvat."
+  },
+  "frost-spain": {
+    "title": "Halla Espanjassa — live-sijoitus",
+    "label": "Espanja",
+    "metaTitle": "Halla Espanjassa — kylmimmät yöt livenä",
+    "metaDesc": "Hallan live-sijoitus Espanjalle: missä yön alin lämpötila putoaa syvimmälle, Mesetalta rannikolle, päivittyy tunneittain.",
+    "leadCity": "Kylmin yö Espanjassa on juuri nyt kaupungissa {city}, alimmillaan {value} °C. Espanjan kylmyys on korkeuden eikä leveysasteen asia: maan keskustan täyttävä Meseta on kuuden–seitsemänsadan metrin korkeudessa ja säteilee selkeänä, tyynenä talviyönä lämpönsä suoraan avaruuteen, kun taas rannikko samalla leveysasteella tuskin laskee. {count} kaupunkia, päivitetty tunneittain.",
+    "leadEmpty": "Mannermainen Espanja on korkea ylänkö, jonka ympärillä kiertää kaistale rannikkoa, ja näillä kahdella on eri talvi: Teruel ja Molina de Aragón kirjaavat niemimaan alimmat lukemat, kun Málaga on samana yönä kymmenen astetta ylempänä. Heti kun mittaukset saapuvat, sijoitus järjestää Madridin, Burgosin, Zaragozan, Valladolidin ja muut yön alimman lämpötilan mukaan."
+  },
+  "frost-turkey": {
+    "title": "Halla Turkissa — live-sijoitus",
+    "label": "Turkki",
+    "metaTitle": "Halla Turkissa — kylmimmät yöt livenä",
+    "metaDesc": "Hallan live-sijoitus Turkille: missä yön alin lämpötila putoaa syvimmälle, Itä-Anatoliasta Egeanmeren rannikolle, päivittyy tunneittain.",
+    "leadCity": "Kylmin yö Turkissa on juuri nyt kaupungissa {city}, alimmillaan {value} °C. Itä-Anatolia on yllätys jokaiselle, joka kuvittelee Turkin välimerelliseksi maaksi: Erzurum ja Kars ovat lähes kahden tuhannen metrin korkeudessa ja viettävät talven aidosti subarktisessa kylmyydessä, kun taas Egeanmeren rannikko tuskin koskaan näkee hallaa. {count} kaupunkia, päivitetty tunneittain.",
+    "leadEmpty": "Turkki pitää yhden rajan sisällä sekä välimerellisen rannikon että subarktisen ylängön, ja talvella nämä kaksi tuskin ovat samaa maata. Heti kun mittaukset saapuvat, sijoitus järjestää Istanbulin, Ankaran, Erzurumin, Konyan ja muut yön alimman lämpötilan mukaan."
   },
   "frost-uk": {
     "title": "Halla Yhdistyneessä kuningaskunnassa — reaaliaikainen listaus",
@@ -1759,6 +1791,14 @@
     "leadCity": "Välimeri on lämpimimmillään kohteen {city} edustalla, {value} °C. Suojaisan etelärannikon uimavesi säilyttää lämpönsä yleensä pisimpään, kun taas pohjoinen meltemi voi sekoittaa alttiit lahdet Chrysochoun suunnalla; {count} rannikkokohdetta on listattu tähän, ja järjestys uusitaan tunneittain.",
     "leadEmpty": "Kuinka lämmin Välimeri on Kyproksen ympärillä tänään — eteläisissä lomakohteissa vai läntisillä lahdilla? Kun ensimmäiset lukemat saapuvat, tämä lista asettaa Limassolin, Larnakan, Agia Napan, Protaraksen ja Pafoksen meriveden lämpötilan mukaiseen järjestykseen."
   },
+  "sea-temperature-egypt": {
+    "title": "Meriveden lämpötila Egyptissä — live-sijoitus",
+    "label": "Egypti",
+    "metaTitle": "Meriveden lämpötila Egyptissä — lämpimin uimavesi livenä",
+    "metaDesc": "Meriveden lämpötilan live-sijoitus Egyptille: missä vesi on lämpimintä juuri nyt, Välimeren ja Punaisenmeren rannikoilla, päivittyy tunneittain.",
+    "leadCity": "Lämpimin vesi Egyptissä on juuri nyt kaupungin {city} edustalla, {value} °C. Egypti on harvinainen tapaus: yksi maa kahdella merellä, jotka käyttäytyvät eri tavoin. Punainenmeri on useita asteita Välimerta lämpimämpi eikä juuri jäähdy talvella — siksi sukelluskausi ei siellä oikeastaan koskaan sulkeudu. {count} rannikkokaupunkia, päivitetty tunneittain.",
+    "leadEmpty": "Aleksandria ja Hurghada ovat samassa maassa ja eri vesissä: Välimeri jäähtyy talven mittaan, Punainenmeri tuskin lainkaan. Heti kun mittaukset saapuvat, tämä sijoitus järjestää Egyptin rannikkokaupungit veden lämpötilan mukaan; sisämaan kaupungeilla ei ole meriarvoa ja ne putoavat pois."
+  },
   "sea-temperature-greece": {
     "title": "Meriveden lämpötila Kreikassa — reaaliaikainen listaus",
     "label": "Kreikka",
@@ -1790,6 +1830,14 @@
     "metaDesc": "Espanjan reaaliaikainen listaus meriveden lämpötilasta: missä uimavesi on lämpimintä juuri nyt, Välimereltä Kanariansaarille, päivittyy tunneittain.",
     "leadCity": "Juuri nyt Espanjan lämpimin uimavesi on kohteessa {city}, {value} °C. Välimeren rannikolta Kanariansaarille tämä reaaliaikainen listaus kokoaa {count} rannikkokohdetta, joissa meri on lämpimin, ja päivittyy tunneittain.",
     "leadEmpty": "Missä Espanjan meri on lämpimimmillään juuri nyt — Välimerellä vai Kanariansaarilla? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Málagan, Valencian, Palman, Las Palmasin ja muut meriveden lämpötilan mukaan."
+  },
+  "sea-temperature-thailand": {
+    "title": "Meriveden lämpötila Thaimaassa — live-sijoitus",
+    "label": "Thaimaa",
+    "metaTitle": "Meriveden lämpötila Thaimaassa — lämpimin uimavesi livenä",
+    "metaDesc": "Meriveden lämpötilan live-sijoitus Thaimaalle: missä vesi on lämpimintä juuri nyt, Thaimaanlahden ja Andamaninmeren rannikoilla, päivittyy tunneittain.",
+    "leadCity": "Lämpimin vesi Thaimaassa on juuri nyt kaupungin {city} edustalla, {value} °C. Thaimaan kaksi rannikkoa katsovat vastakkaisiin suuntiin ja niiden monsuunit ovat noin puoli vuotta erillään: kun toista puolta pieksee, toinen on yleensä tyyni. Vesi itse pysyy kuitenkin lähellä 29 °C:ta molemmilla, mikä tekee tästä sijoituksesta poikkeuksellisen tiukan. {count} rannikkokaupunkia, päivitetty tunneittain.",
+    "leadEmpty": "Thaimaan meriveden lämpötila liikkuu vuoden mittaan tuskin lainkaan — monsuuni eikä vesi ratkaisee, kummalle rannikolle kannattaa mennä. Heti kun mittaukset saapuvat, tämä sijoitus järjestää Thaimaan rannikkokaupungit veden lämpötilan mukaan; sisämaan kaupungeilla ei ole meriarvoa ja ne putoavat pois."
   },
   "sea-temperature-turkey": {
     "title": "Meriveden lämpötila Turkissa — reaaliaikainen listaus",
@@ -2343,6 +2391,22 @@
     "leadCity": "{city} kokee juuri nyt Islannin ankarimman tuulen viileysvaikutuksen: {value} °C. Pelkkä lämpötila kertoo tällä saarella hyvin vähän: leudot 2 °C täyden myrskyn kanssa vievät lämmön nopeammin kuin tyyni −10 °C suojassa. {count} paikkaa, järjestettynä sen mukaan miltä oikeasti tuntuu.",
     "leadEmpty": "Islantilaiset ennusteet alkavat tuulesta syystä: lämpömittari laskee harvoin kovin alas, ja vahingon tekee lähes aina tuuli. Tämä ranking laskee molemmat yhteen heti kun kumpikin mittaus saapuu."
   },
+  "wind-chill-kazakhstan": {
+    "title": "Pakkasen purevuus Kazakstanissa — live-sijoitus",
+    "label": "Kazakstan",
+    "metaTitle": "Pakkasen purevuus Kazakstanissa — missä tuntuu kylmimmältä livenä",
+    "metaDesc": "Pakkasen purevuuden live-sijoitus Kazakstanille: missä ilma puree kovimmin paljaaseen ihoon juuri nyt, pohjoisen aroilta etelään, päivittyy tunneittain.",
+    "leadCity": "Purevin ilma Kazakstanissa on juuri nyt kaupungissa {city} — tuntuu kuin {value} °C. Arktisen alueen ja pohjoisen aron välissä ei ole mitään riittävän korkeaa hidastamaan tuulta, ja juuri siksi Astana kuuluu maailman kylmimpiin pääkaupunkeihin mittarilla, jota lämpömittari yksin ei koskaan näytä. {count} kaupunkia, päivitetty tunneittain.",
+    "leadEmpty": "Kazakstanin kylmyys on enemmän tuuli- kuin lämpötilakysymys: aro ei tarjoa suojaa, ja tavallinen −20 °C:n yö Astanassa vie iholta lämpöä kuin −35 °C tyynellä. Heti kun mittaukset saapuvat, sijoitus järjestää Almatyn, Astanan, Šymkentin, Karagandan ja muut tuntuman mukaan."
+  },
+  "wind-chill-mongolia": {
+    "title": "Pakkasen purevuus Mongoliassa — live-sijoitus",
+    "label": "Mongolia",
+    "metaTitle": "Pakkasen purevuus Mongoliassa — missä tuntuu kylmimmältä livenä",
+    "metaDesc": "Pakkasen purevuuden live-sijoitus Mongolialle: missä ilma puree kovimmin paljaaseen ihoon juuri nyt, Ulaanbaatarista arolle, päivittyy tunneittain.",
+    "leadCity": "Purevin ilma Mongoliassa on juuri nyt kaupungissa {city} — tuntuu kuin {value} °C. Mongolia on maa, jossa tämä sijoitus useimmin yhtyy pelkkään kylmyyssijoitukseen: siperialainen korkeapaine, joka tuo kylmyyden, tuo myös täysin liikkumattoman ilman, joten lämpömittari kertoo täällä lähes koko totuuden — kunnes tuuli palaa ja ero repeää auki tunneissa. {count} kaupunkia, päivitetty tunneittain.",
+    "leadEmpty": "Ulaanbaatar on maailman kylmin pääkaupunki, mutta talvet siellä ovat yleensä tyyniä: korkeapaine seisoo Mongolian yllä viikkoja ja ilma lakkaa liikkumasta. Juuri se tekee tuulisista päivistä vaarallisia eikä pelkästään kylmiä. Heti kun mittaukset saapuvat, sijoitus järjestää Ulaanbaatarin, Erdenetin, Darhanin, Tšoibalsanin ja muut tuntuman mukaan."
+  },
   "wind-chill-norway": {
     "title": "Pakkasen purevuus Norjassa — liveranking",
     "label": "Norja",
@@ -2366,5 +2430,13 @@
     "metaDesc": "Tuulen viileysvaikutuksen liveranking Ruotsille: missä tuntuu kylmimmältä, kun tuuli lasketaan mukaan, Norrlannin sisämaasta avoimelle Perämeren rannikolle, päivittyy tunneittain.",
     "leadCity": "Kylmimmältä tuntuu Ruotsissa juuri nyt paikkakunnalla {city} — {value} °C tuuli mukaan laskettuna. Matalat luvut tulevat Norrlannin sisämaasta, mutta avoin Perämeren rannikko on se, joka tekee pelkästä kylmästä päivästä sellaisen, jossa ei voi seistä paikallaan. {count} paikkakuntaa tuntuman mukaan.",
     "leadEmpty": "Ruotsalaisella talvella on kaksi aivan eri kasvoa: sisämaan kuiva, tyyni ja hyvin syvä pakkanen sekä Pohjanlahdelta tuleva tuuli, joka saa leudomman lukeman tuntumaan paljon pahemmalta. Tämä ranking mittaa jälkimmäistä, heti kun tuuli ja lämpötila saapuvat yhdessä."
+  },
+  "wind-chill-ukraine": {
+    "title": "Pakkasen purevuus Ukrainassa — live-sijoitus",
+    "label": "Ukraina",
+    "metaTitle": "Pakkasen purevuus Ukrainassa — missä tuntuu kylmimmältä livenä",
+    "metaDesc": "Pakkasen purevuuden live-sijoitus Ukrainalle: missä ilma puree kovimmin paljaaseen ihoon juuri nyt, itäiseltä arolta Mustanmeren rannikolle, päivittyy tunneittain.",
+    "leadCity": "Purevin ilma Ukrainassa on juuri nyt kaupungissa {city} — tuntuu kuin {value} °C. Kova pakkanen saapuu tänne koillisesta, eikä itäisellä arolla ole mitään sitä murtamassa — kun taas Mustanmeren rannikko, lämpömittarilla vain muutaman asteen leudompi, voi olla listalla korkealla, koska tuuli tekee siellä vähemmän. {count} kaupunkia, päivitetty tunneittain.",
+    "leadEmpty": "Sama talviyö on Harkovassa eri yö kuin Odessassa: kylmyys saapuu koillisesta avoimen aron yli, ja kuinka paljon siitä yltää iholle, ratkaisee tuuli eikä lukema. Heti kun mittaukset saapuvat, sijoitus järjestää Kiovan, Harkovan, Odessan, Lvivin ja muut tuntuman mukaan."
   }
 }

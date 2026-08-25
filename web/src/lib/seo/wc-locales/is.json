@@ -535,6 +535,22 @@
     "leadCity": "Skyggnið er komið niður í {valueKm} km í {city}, það minnsta sem mælist í Bretlandi núna. Kyrrar nætur fylla fyrst dali Thames, Severn og Trent, meðan hafþokan sem Bretar kalla haar leggur inn af Norðursjó yfir austurströndina hvernig sem viðrar; þeir {count} staðir þar sem dimmast er eru taldir hér að neðan, uppfært á klukkustundar fresti.",
     "leadEmpty": "Er þokan þéttust í árdölunum í dag, eða liggur hafþokan yfir austurströndinni? Um leið og skyggnismælingar berast raðar þessi röðun Lundúnum, Manchester, Bristol, York og Aberdeen, dimmast efst."
   },
+  "frost-brazil": {
+    "title": "Frost í Brasilíu — bein röðun",
+    "label": "Brasilía",
+    "metaTitle": "Frost í Brasilíu — köldustu næturnar í beinni",
+    "metaDesc": "Bein röðun frosts fyrir Brasilíu: hvar lágmark næturinnar fellur dýpst, um suðurfylkin og kaffibeltið, uppfært á klukkustundar fresti.",
+    "leadCity": "Kaldasta nóttin í Brasilíu núna er í {city}, með lágmark upp á {value} °C. Frost er hér ekki síður efnahagslegur atburður en veðurfarslegur: kalt loft sem ýtist norður frá Patagóníu á eftir skilum nær kaffibelti Paraná, São Paulo og Minas Gerais, og hörð geada hefur oftar en einu sinni hreyft heimsmarkaðsverð á kaffi. {count} borgir, uppfært á klukkustundar fresti.",
+    "leadEmpty": "Brasilía er hitabeltisland með frostvanda: hásléttan í suðri liggur nógu hátt, og nógu langt frá miðbaug, til að kuldaskil að sunnan geti þrýst kaffibeltinu niður fyrir frostmark. Um leið og mælingar berast raðar röðunin Curitiba, Porto Alegre, São Paulo, Belo Horizonte og fleirum eftir lágmarki næturinnar."
+  },
+  "frost-france": {
+    "title": "Frost í Frakklandi — bein röðun",
+    "label": "Frakkland",
+    "metaTitle": "Frost í Frakklandi — köldustu næturnar í beinni",
+    "metaDesc": "Bein röðun frosts fyrir Frakkland: hvar lágmark næturinnar fellur dýpst, frá dölunum í austri að vínekrunum, uppfært á klukkustundar fresti.",
+    "leadCity": "Kaldasta nóttin í Frakklandi núna er í {city}, með lágmark upp á {value} °C. Það er síðbúna frostið sem mestu skiptir hér: aprílnótt undir frostmarki, eftir að vínviðurinn hefur brumað, kostar meira en heill vetur af hörðu frosti — þess vegna kveikja vínbændur á kertum milli raðanna þegar heiðrík og logn nótt er í kortunum. {count} borgir, uppfært á klukkustundar fresti.",
+    "leadEmpty": "Franskt frost er dæmt af tímasetningunni, ekki dýptinni. Janúar undir frostmarki er hversdagslegur; sama mæling í apríl, eftir brumun, er munurinn á árgangi og algeru tapi. Um leið og mælingar berast raðar röðunin París, Lyon, Strassborg, Clermont-Ferrand og fleirum eftir lágmarki næturinnar."
+  },
   "frost-germany": {
     "title": "Frost í Þýskalandi — bein röðun",
     "label": "Þýskaland",
@@ -558,6 +574,22 @@
     "metaDesc": "Rauntímaröðun eftir frosti fyrir Noreg: hvar næturlágmarkið verður dýpst, frá innlandsdölunum þar sem kalt loft safnast fyrir að heiðunum í norðri, uppfært á klukkustundar fresti.",
     "leadCity": "Harðasta frostið í Noregi í nótt er í {city}, þar sem lágmarkið fer í {value} °C. Kalt loft er þungt og Noregur er byggður úr dölum: heiða, logna nótt rennur það niður hlíðarnar og sest í dalbotninn — þess vegna standa metin inn til landsins en aldrei við ströndina. {count} staðir raðað eftir næturlágmarki.",
     "leadEmpty": "Kuldamet Noregs, −51,4 °C, var sett í Karasjok á nýársdag 1886 nákvæmlega svona — heiður himinn, logn, og dalbotn fyrir kuldann að safnast í. Næturlágmörkin raðast um leið og spárnar berast."
+  },
+  "frost-spain": {
+    "title": "Frost á Spáni — bein röðun",
+    "label": "Spánn",
+    "metaTitle": "Frost á Spáni — köldustu næturnar í beinni",
+    "metaDesc": "Bein röðun frosts fyrir Spán: hvar lágmark næturinnar fellur dýpst, frá Mesetunni að ströndinni, uppfært á klukkustundar fresti.",
+    "leadCity": "Kaldasta nóttin á Spáni núna er í {city}, með lágmark upp á {value} °C. Spænski kuldinn snýst um hæð yfir sjó, ekki breiddargráðu: Mesetan sem fyllir miðju landsins liggur í sex til sjö hundruð metra hæð og geislar hita sínum beint út í geiminn á heiðskírri og lognværri vetrarnótt, meðan ströndin á sömu breiddargráðu fellur varla. {count} borgir, uppfært á klukkustundar fresti.",
+    "leadEmpty": "Meginlandsspánn er háslétta með strandrönd allt um kring, og þau tvö eiga sinn hvorn veturinn: Teruel og Molina de Aragón skrá lægstu tölur skagans meðan Málaga situr tíu gráðum ofar sömu nótt. Um leið og mælingar berast raðar röðunin Madríd, Burgos, Zaragoza, Valladolid og fleirum eftir lágmarki næturinnar."
+  },
+  "frost-turkey": {
+    "title": "Frost í Tyrklandi — bein röðun",
+    "label": "Tyrkland",
+    "metaTitle": "Frost í Tyrklandi — köldustu næturnar í beinni",
+    "metaDesc": "Bein röðun frosts fyrir Tyrkland: hvar lágmark næturinnar fellur dýpst, frá Austur-Anatólíu að Eyjahafsströndinni, uppfært á klukkustundar fresti.",
+    "leadCity": "Kaldasta nóttin í Tyrklandi núna er í {city}, með lágmark upp á {value} °C. Austur-Anatólía kemur öllum á óvart sem sjá Tyrkland fyrir sér sem Miðjarðarhafsland: Erzurum og Kars liggja í nærri tvö þúsund metra hæð og eyða vetrinum í raunverulegum heimskautakulda, meðan Eyjahafsströndin sér varla frost. {count} borgir, uppfært á klukkustundar fresti.",
+    "leadEmpty": "Tyrkland geymir bæði Miðjarðarhafsströnd og heimskautalega hásléttu innan sömu landamæra, og að vetri eru þau tvö varla sama landið. Um leið og mælingar berast raðar röðunin Istanbúl, Ankara, Erzurum, Konya og fleirum eftir lágmarki næturinnar."
   },
   "frost-uk": {
     "title": "Frost í Bretlandi — bein röðun",
@@ -1743,6 +1775,14 @@
     "leadCity": "Miðjarðarhafið er hlýjast undan {city}, {value} °C. Baðvatnið meðfram skjólsælli suðurströndinni heldur hitanum jafnan lengst, á meðan meltemi úr norðri getur hrært upp berskjölduðum víkum í átt að Chrysochou; {count} strandbæjum er raðað hér, endurraðað á klukkustundar fresti.",
     "leadEmpty": "Hversu hlýtt er Miðjarðarhafið kringum Kýpur í dag — við suðurbaðstaðina eða í vesturvíkunum? Þegar fyrstu mælingar berast raðar þessi röðun Limassol, Larnaka, Ayia Napa, Protaras og Pafos eftir sjávarhita."
   },
+  "sea-temperature-egypt": {
+    "title": "Sjávarhiti í Egyptalandi — bein röðun",
+    "label": "Egyptaland",
+    "metaTitle": "Sjávarhiti í Egyptalandi — heitasta baðvatnið í beinni",
+    "metaDesc": "Bein röðun sjávarhita fyrir Egyptaland: hvar sjórinn er heitastur núna, við Miðjarðarhafs- og Rauðahafsströndina, uppfært á klukkustundar fresti.",
+    "leadCity": "Heitasti sjórinn í Egyptalandi er núna undan {city}, við {value} °C. Egyptaland er sjaldgæft tilfelli: eitt land við tvö höf sem haga sér ólíkt. Rauðahafið liggur nokkrum gráðum ofar Miðjarðarhafinu og kólnar varla að vetri — þess vegna lokar köfunartímabilið þar aldrei í raun. {count} strandborgir, uppfært á klukkustundar fresti.",
+    "leadEmpty": "Alexandría og Hurghada eru í sama landi en í ólíkum sjó — Miðjarðarhafið kólnar yfir veturinn, Rauðahafið varla. Um leið og mælingar berast raðar þessi röðun strandborgum Egyptalands eftir sjávarhita; borgir inn til landsins hafa ekkert sjávargildi og detta út."
+  },
   "sea-temperature-greece": {
     "title": "Sjávarhiti í Grikklandi — bein röðun",
     "label": "Grikkland",
@@ -1774,6 +1814,14 @@
     "metaDesc": "Bein sjávarhitaröðun fyrir Spán: hvar baðvatnið er hlýjast núna, frá Miðjarðarhafinu til Kanaríeyja, uppfært á klukkustundar fresti.",
     "leadCity": "Hlýjasta baðvatnið á Spáni núna er við {city}, {value}°C. Frá Miðjarðarhafsströndinni til Kanaríeyja telur þessi beina röðun {count} strandstaði með hlýjasta sjóinn, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er sjórinn hlýjastur á Spáni núna — við Miðjarðarhafið eða Kanaríeyjar? Þegar mælingar berast raðar þessi beina röðun Málaga, Valensía, Palma, Las Palmas og fleirum eftir sjávarhita."
+  },
+  "sea-temperature-thailand": {
+    "title": "Sjávarhiti í Taílandi — bein röðun",
+    "label": "Taíland",
+    "metaTitle": "Sjávarhiti í Taílandi — heitasta baðvatnið í beinni",
+    "metaDesc": "Bein röðun sjávarhita fyrir Taíland: hvar sjórinn er heitastur núna, við Taílandsflóa og Andamanhaf, uppfært á klukkustundar fresti.",
+    "leadCity": "Heitasti sjórinn í Taílandi er núna undan {city}, við {value} °C. Strendur Taílands tvær snúa í sitthvora áttina og monsúnar þeirra eru um hálfu ári á skjön — þegar önnur hliðin er ólgandi er hin yfirleitt kyrr. Sjórinn sjálfur helst nálægt 29 °C á báðum, sem gerir þessa röðun óvenju þétta. {count} strandborgir, uppfært á klukkustundar fresti.",
+    "leadEmpty": "Sjávarhiti í Taílandi hreyfist varla yfir árið — það er monsúninn en ekki sjórinn sem ræður því við hvora ströndina á að vera. Um leið og mælingar berast raðar þessi röðun strandborgum Taílands eftir sjávarhita; borgir inn til landsins hafa ekkert sjávargildi og detta út."
   },
   "sea-temperature-turkey": {
     "title": "Sjávarhiti í Tyrklandi — bein röðun",
@@ -2311,6 +2359,22 @@
     "leadCity": "Kaldast finnst í Finnlandi núna við {city}, vindkæling upp á {value} °C. Þegar vindurinn er tekinn með frá Lapplandi suður eftir telur þessi beina röðun {count} staði þar sem kaldast finnst, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar finnst kaldast í Finnlandi núna — í Lapplandi eða innlandinu? Þegar mælingar berast raðar þessi beina röðun Sodankylä, Kuusamo, Rovaniemi, Kajaani og fleirum eftir vindkælingu."
   },
+  "wind-chill-kazakhstan": {
+    "title": "Vindkæling í Kasakstan — bein röðun",
+    "label": "Kasakstan",
+    "metaTitle": "Vindkæling í Kasakstan — hvar það finnst kaldast í beinni",
+    "metaDesc": "Bein röðun vindkælingar fyrir Kasakstan: hvar loftið bítur harðast á berri húð núna, frá gresjunni í norðri suður eftir, uppfært á klukkustundar fresti.",
+    "leadCity": "Sárast bítur loftið í Kasakstan núna í {city} — það finnst eins og {value} °C. Milli heimskautasvæðisins og gresjunnar í norðri stendur ekkert nógu hátt til að hægja á vindinum, og einmitt þess vegna er Astana meðal köldustu höfuðborga heims á mælikvarða sem hitamælirinn einn sýnir aldrei. {count} borgir, uppfært á klukkustundar fresti.",
+    "leadEmpty": "Kuldinn í Kasakstan er fremur vindavandi en hitavandi: gresjan veitir ekkert skjól, og venjuleg nótt við −20 °C í Astana dregur hita úr húðinni eins og −35 °C í logni. Um leið og mælingar berast raðar röðunin Almaty, Astana, Sjymkent, Karaganda og fleirum eftir skynjuðum hita."
+  },
+  "wind-chill-mongolia": {
+    "title": "Vindkæling í Mongólíu — bein röðun",
+    "label": "Mongólía",
+    "metaTitle": "Vindkæling í Mongólíu — hvar það finnst kaldast í beinni",
+    "metaDesc": "Bein röðun vindkælingar fyrir Mongólíu: hvar loftið bítur harðast á berri húð núna, frá Úlan Bator út á gresjuna, uppfært á klukkustundar fresti.",
+    "leadCity": "Sárast bítur loftið í Mongólíu núna í {city} — það finnst eins og {value} °C. Mongólía er landið þar sem þessi röðun er oftast sammála hreinu kulda-röðuninni: síberíska háþrýstisvæðið sem færir kuldann færir líka alveg kyrrt loft, svo hitamælirinn segir næstum allan sannleikann hér — þangað til vindurinn kemur aftur og bilið opnast á fáeinum klukkustundum. {count} borgir, uppfært á klukkustundar fresti.",
+    "leadEmpty": "Úlan Bator er kaldasta höfuðborg heims, en veturnir þar eru oftast logn: háþrýstisvæði leggst yfir Mongólíu vikum saman og loftið hættir að hreyfast. Það er einmitt það sem gerir vindasömu dagana hættulega en ekki bara kalda. Um leið og mælingar berast raðar röðunin Úlan Bator, Erdenet, Darkhan, Tsjojbalsan og fleirum eftir skynjuðum hita."
+  },
   "wind-chill-norway": {
     "title": "Vindkæling í Noregi — rauntímaröðun",
     "label": "Noregur",
@@ -2334,5 +2398,13 @@
     "metaDesc": "Rauntímaröðun eftir vindkælingu fyrir Svíþjóð: hvar kaldast er þegar vindurinn er talinn með, frá innhéruðum Norrlands að opinni strönd Helsingjabotns, uppfært á klukkustundar fresti.",
     "leadCity": "Kaldast finnst í Svíþjóð við {city} núna — {value} °C þegar vindurinn er talinn með. Lágu tölurnar koma úr innhéruðum Norrlands, en það er opna ströndin við Helsingjabotn sem breytir bara köldum degi í dag sem enginn stendur kyrr í. {count} staðir eftir upplifuðum hita.",
     "leadEmpty": "Sænskur vetur hefur tvö gjörólík andlit: þurran, kyrran og mjög djúpan kulda innhéraðanna, og vindinn af Helsingjabotni sem lætur mildari mælingu virðast miklu verri. Þessi listi mælir hið síðara, um leið og vindur og hiti berast saman."
+  },
+  "wind-chill-ukraine": {
+    "title": "Vindkæling í Úkraínu — bein röðun",
+    "label": "Úkraína",
+    "metaTitle": "Vindkæling í Úkraínu — hvar það finnst kaldast í beinni",
+    "metaDesc": "Bein röðun vindkælingar fyrir Úkraínu: hvar loftið bítur harðast á berri húð núna, frá gresjunni í austri að Svartahafsströndinni, uppfært á klukkustundar fresti.",
+    "leadCity": "Sárast bítur loftið í Úkraínu núna í {city} — það finnst eins og {value} °C. Harði kuldinn kemur hér með norðaustanátt, og gresjan í austri hefur ekkert til að brjóta hana — á meðan Svartahafsströndin, aðeins fáeinum gráðum mildari á mælinum, getur setið hátt á þessum lista af því að vindurinn gerir þar minna. {count} borgir, uppfært á klukkustundar fresti.",
+    "leadEmpty": "Sama vetrarnóttin er önnur nótt í Karkív en í Ódessu: kuldinn kemur úr norðaustri yfir opna gresju, og hversu mikið af honum nær húðinni ræðst af vindinum en ekki af mælingunni. Um leið og mælingar berast raðar röðunin Kænugarði, Karkív, Ódessu, Lvív og fleirum eftir skynjuðum hita."
   }
 }

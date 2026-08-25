@@ -543,6 +543,22 @@
     "leadCity": "Vidljivost je v kraju {city} padla na {valueKm} km, kar je najmanj v vsem Združenem kraljestvu. Mirne noči najprej zapolnijo doline Temze, Severna in Trenta, morska megla haar pa se s Severnega morja privali na vzhodno obalo v vseh letnih časih; {count} najbolj motnih krajev je naštetih spodaj in osveženih vsako uro.",
     "leadEmpty": "Je megla danes najgostejša v rečnih dolinah ali haar leži na vzhodni obali? Takoj ko pridejo meritve vidljivosti, ta lestvica uredi London, Manchester, Bristol, York in Aberdeen od najbolj motnega navzgor."
   },
+  "frost-brazil": {
+    "title": "Zmrzal v Braziliji — lestvica v živo",
+    "label": "Brazilija",
+    "metaTitle": "Zmrzal v Braziliji — najhladnejše noči v živo",
+    "metaDesc": "Lestvica zmrzali za Brazilijo v živo: kje nocoj minimum pade najgloblje, v južnih zveznih državah in kavnem pasu, osveženo vsako uro.",
+    "leadCity": "Najhladnejša noč v Braziliji je zdaj v mestu {city}, z minimumom {value} °C. Zmrzal je tu prav toliko gospodarski kot vremenski dogodek: hladen zrak, potisnjen iz Patagonije za fronto, doseže kavni pas Paraná, São Paula in Minas Geraisa, močna geada pa je že večkrat premaknila svetovno ceno kave. {count} mest, osveženo vsako uro.",
+    "leadEmpty": "Brazilija je tropska država z zmrzalnim problemom: južna planota leži dovolj visoko in dovolj daleč od ekvatorja, da hladna fronta z juga potisne kavni pas pod ničlo. Takoj ko pridejo meritve, lestvica razvrsti Curitibo, Porto Alegre, São Paulo, Belo Horizonte in druge po nočnem minimumu."
+  },
+  "frost-france": {
+    "title": "Zmrzal v Franciji — lestvica v živo",
+    "label": "Francija",
+    "metaTitle": "Zmrzal v Franciji — najhladnejše noči v živo",
+    "metaDesc": "Lestvica zmrzali za Francijo v živo: kje nocoj minimum pade najgloblje, od vzhodnih dolin do vinogradov, osveženo vsako uro.",
+    "leadCity": "Najhladnejša noč v Franciji je zdaj v mestu {city}, z minimumom {value} °C. Tu najbolj šteje pozna zmrzal: aprilska noč pod ničlo, potem ko je trta odgnala, stane več kot cela zima ostrih zmrzali — zato vinogradniki med vrstami prižigajo sveče, kadar je napovedana jasna in brezvetrna noč. {count} mest, osveženo vsako uro.",
+    "leadEmpty": "Francosko zmrzal sodimo po datumu, ne po globini. Januar pod ničlo je vsakdanji; isti odčitek aprila, po odganjanju, je razlika med letnikom in popolno izgubo. Takoj ko pridejo meritve, lestvica razvrsti Pariz, Lyon, Strasbourg, Clermont-Ferrand in druge po nočnem minimumu."
+  },
   "frost-germany": {
     "title": "Zmrzal v Nemčiji — lestvica v živo",
     "label": "Nemčija",
@@ -566,6 +582,22 @@
     "metaDesc": "Lestvica zmrzali v živo za Norveško: kje nočni minimum pade najgloblje, od notranjih dolin, kjer se nabira hladen zrak, do planot na severu, osveženo vsako uro.",
     "leadCity": "Najhujša zmrzal na Norveškem bo nocoj v {city}, kjer minimum seže na {value} °C. Hladen zrak je težak, Norveška pa je zgrajena iz dolin: v jasni brezvetrni noči steče po pobočjih in se usede na dno — zato rekordi stojijo v notranjosti in nikoli na obali. {count} krajev po nočnem minimumu.",
     "leadEmpty": "Norveški mrazni rekord, −51,4 °C, je bil postavljen v Karasjoku na novoletni dan 1886 prav tako — jasna noč, brezvetrje in dno doline, kjer se je mraz lahko nabral. Nočni minimumi se bodo razvrstili takoj, ko pridejo napovedi."
+  },
+  "frost-spain": {
+    "title": "Zmrzal v Španiji — lestvica v živo",
+    "label": "Španija",
+    "metaTitle": "Zmrzal v Španiji — najhladnejše noči v živo",
+    "metaDesc": "Lestvica zmrzali za Španijo v živo: kje nocoj minimum pade najgloblje, od Mesete do obale, osveženo vsako uro.",
+    "leadCity": "Najhladnejša noč v Španiji je zdaj v mestu {city}, z minimumom {value} °C. Španski mraz je vprašanje nadmorske višine, ne zemljepisne širine: Meseta, ki polni sredino države, leži na šeststo do sedemsto metrih in v jasni, brezvetrni zimski noči izseva svojo toploto naravnost v vesolje, medtem ko obala na istem vzporedniku komaj pade. {count} mest, osveženo vsako uro.",
+    "leadEmpty": "Celinska Španija je visoka planota z robom obale naokoli, in obe imata drugačno zimo: Teruel in Molina de Aragón beležita najnižje vrednosti polotoka, medtem ko je Málaga isto noč deset stopinj višje. Takoj ko pridejo meritve, lestvica razvrsti Madrid, Burgos, Zaragozo, Valladolid in druge po nočnem minimumu."
+  },
+  "frost-turkey": {
+    "title": "Zmrzal v Turčiji — lestvica v živo",
+    "label": "Turčija",
+    "metaTitle": "Zmrzal v Turčiji — najhladnejše noči v živo",
+    "metaDesc": "Lestvica zmrzali za Turčijo v živo: kje nocoj minimum pade najgloblje, od vzhodne Anatolije do egejske obale, osveženo vsako uro.",
+    "leadCity": "Najhladnejša noč v Turčiji je zdaj v mestu {city}, z minimumom {value} °C. Vzhodna Anatolija je presenečenje za vsakogar, ki si Turčijo predstavlja kot sredozemsko državo: Erzurum in Kars ležita blizu dva tisoč metrov in zimo preživita v resnično subarktičnem mrazu, medtem ko egejska obala zmrzali skoraj nikoli ne vidi. {count} mest, osveženo vsako uro.",
+    "leadEmpty": "Turčija znotraj ene meje drži tako sredozemsko obalo kot subarktično planoto, pozimi pa ti dve komaj sta ista država. Takoj ko pridejo meritve, lestvica razvrsti Istanbul, Ankaro, Erzurum, Konyo in druge po nočnem minimumu."
   },
   "frost-uk": {
     "title": "Zmrzal v Združenem kraljestvu — lestvica v živo",
@@ -1759,6 +1791,14 @@
     "leadCity": "Pred krajem {city} je Sredozemsko morje najtoplejše na otoku, in sicer {value} °C. Kopalna voda ob zavetrni južni obali toploto običajno zadrži najdlje, severni meltemi pa lahko premeša izpostavljene zalive proti Chrysochouju; tukaj je razvrščenih {count} obalnih krajev, s preurejanjem vsako uro.",
     "leadEmpty": "Kako toplo je danes morje okoli Cipra — v južnih letoviščih ali v zahodnih zalivih? Ko prispejo prve meritve, ta lestvica postavi Limassol, Larnako, Agio Napo, Protaras in Pafos v vrstni red po temperaturi morja."
   },
+  "sea-temperature-egypt": {
+    "title": "Temperatura morja v Egiptu — lestvica v živo",
+    "label": "Egipt",
+    "metaTitle": "Temperatura morja v Egiptu — najtoplejša voda za kopanje v živo",
+    "metaDesc": "Lestvica temperature morja za Egipt v živo: kje je voda zdaj najtoplejša, na sredozemski in rdečemorski obali, osveženo vsako uro.",
+    "leadCity": "Najtoplejša voda v Egiptu je zdaj pred mestom {city}, pri {value} °C. Egipt je redek primer: ena država ob dveh morjih, ki se vedeta različno. Rdeče morje je nekaj stopinj nad Sredozemskim in pozimi komaj ohladi — zato se potapljaška sezona tam nikoli zares ne zapre. {count} obalnih mest, osveženo vsako uro.",
+    "leadEmpty": "Aleksandrija in Hurgada sta v isti državi in v različni vodi: Sredozemsko morje se čez zimo ohladi, Rdeče skoraj nič. Takoj ko pridejo meritve, ta lestvica razvrsti egiptovska obalna mesta po temperaturi vode; mesta v notranjosti nimajo morske vrednosti in izpadejo."
+  },
   "sea-temperature-greece": {
     "title": "Temperatura morja v Grčiji — lestvica v živo",
     "label": "Grčija",
@@ -1790,6 +1830,14 @@
     "metaDesc": "Lestvica temperature morja za Španijo v živo: kje je kopalna voda trenutno najtoplejša, od Sredozemlja do Kanarskih otokov, posodobljeno vsako uro.",
     "leadCity": "Najtoplejša kopalna voda je v Španiji trenutno v kraju {city}, in sicer {value}°C. Od sredozemske obale do Kanarskih otokov ta lestvica v živo našteje {count} obalnih krajev z najtoplejšim morjem in se posodablja vsako uro.",
     "leadEmpty": "Kje je špansko morje zdaj najtoplejše — v Sredozemlju ali na Kanarskih otokih? Ko prispejo meritve, ta lestvica v živo razvrsti Malago, Valencio, Palmo, Las Palmas in druge kraje po temperaturi morja."
+  },
+  "sea-temperature-thailand": {
+    "title": "Temperatura morja na Tajskem — lestvica v živo",
+    "label": "Tajska",
+    "metaTitle": "Temperatura morja na Tajskem — najtoplejša voda za kopanje v živo",
+    "metaDesc": "Lestvica temperature morja za Tajsko v živo: kje je voda zdaj najtoplejša, na obalah zaliva in Andamanskega morja, osveženo vsako uro.",
+    "leadCity": "Najtoplejša voda na Tajskem je zdaj pred mestom {city}, pri {value} °C. Tajski obali gledata v nasprotni smeri, njuna monsuna pa sta narazen približno pol leta: kadar eno stran razbija, je druga navadno mirna. Voda sama pa se na obeh drži blizu 29 °C, kar to lestvico dela nenavadno tesno. {count} obalnih mest, osveženo vsako uro.",
+    "leadEmpty": "Temperatura tajskega morja se čez leto komaj premakne — katera obala je prava, odloča monsun in ne voda. Takoj ko pridejo meritve, ta lestvica razvrsti tajska obalna mesta po temperaturi vode; mesta v notranjosti nimajo morske vrednosti in izpadejo."
   },
   "sea-temperature-turkey": {
     "title": "Temperatura morja v Turčiji — lestvica v živo",
@@ -2343,6 +2391,22 @@
     "leadCity": "{city} ima trenutno najostrejše ohlajanje z vetrom na Islandiji: {value} °C. Sama temperatura na tem otoku pove zelo malo: blagi 2 °C s polnim viharjem za hrbtom potegnejo toploto hitreje kot brezvetrnih −10 °C v zavetju. {count} točk, razvrščenih po tem, kako v resnici je.",
     "leadEmpty": "Islandske napovedi se začnejo z vetrom z razlogom: termometer redko pade zelo nizko, škodo pa skoraj vedno naredi veter. Ta lestvica združi oboje, takoj ko prispeta obe izmerjeni vrednosti."
   },
+  "wind-chill-kazakhstan": {
+    "title": "Občutek mraza v Kazahstanu — lestvica v živo",
+    "label": "Kazahstan",
+    "metaTitle": "Občutek mraza v Kazahstanu — kje je v živo najhladneje",
+    "metaDesc": "Lestvica občutka mraza za Kazahstan v živo: kje zrak zdaj najbolj grize v nezaščiteno kožo, od severne stepe do juga, osveženo vsako uro.",
+    "leadCity": "Najostrejši zrak v Kazahstanu je zdaj v mestu {city} — občuti se kot {value} °C. Med Arktiko in severno stepo ne stoji nič dovolj visokega, da bi zaviralo veter, in prav zato Astana sodi med najhladnejše prestolnice sveta po meri, ki je sam termometer nikoli ne pokaže. {count} mest, osveženo vsako uro.",
+    "leadEmpty": "Mraz v Kazahstanu je bolj vprašanje vetra kot temperature: stepa ne nudi zavetja, in navadna noč pri −20 °C v Astani jemlje koži toploto kot −35 °C v brezvetrju. Takoj ko pridejo meritve, lestvica razvrsti Almaty, Astano, Šimkent, Karagando in druge po občuteni temperaturi."
+  },
+  "wind-chill-mongolia": {
+    "title": "Občutek mraza v Mongoliji — lestvica v živo",
+    "label": "Mongolija",
+    "metaTitle": "Občutek mraza v Mongoliji — kje je v živo najhladneje",
+    "metaDesc": "Lestvica občutka mraza za Mongolijo v živo: kje zrak zdaj najbolj grize v nezaščiteno kožo, od Ulan Batorja do stepe, osveženo vsako uro.",
+    "leadCity": "Najostrejši zrak v Mongoliji je zdaj v mestu {city} — občuti se kot {value} °C. Mongolija je država, kjer se ta lestvica najpogosteje ujema z lestvico golega mraza: sibirski anticiklon, ki prinaša mraz, prinaša tudi povsem negiben zrak, zato termometer tu pove skoraj vso resnico — dokler se veter ne vrne in se razlika v nekaj urah ne odpre. {count} mest, osveženo vsako uro.",
+    "leadEmpty": "Ulan Bator je najhladnejša prestolnica sveta, a zime so tam običajno brez vetra: anticiklon tedne stoji nad Mongolijo in zrak se neha premikati. Prav to naredi vetrovne dni nevarne, in ne le hladne. Takoj ko pridejo meritve, lestvica razvrsti Ulan Bator, Erdenet, Darhan, Čojbalsan in druge po občuteni temperaturi."
+  },
   "wind-chill-norway": {
     "title": "Občutek mraza na Norveškem — lestvica v živo",
     "label": "Norveška",
@@ -2366,5 +2430,13 @@
     "metaDesc": "Lestvica ohlajanja z vetrom v živo za Švedsko: kje je najhladneje, ko se upošteva veter, iz notranjosti Norrlanda do odprte obale Botnijskega zaliva, osveženo vsako uro.",
     "leadCity": "Najhuje je trenutno na Švedskem v {city} — {value} °C z upoštevanim vetrom. Nizke številke da notranjost Norrlanda, a odprta obala Botnijskega zaliva je tista, ki zgolj hladen dan spremeni v dan, v katerem ni mogoče stati pri miru. {count} krajev po občutku.",
     "leadEmpty": "Švedska zima ima dva povsem različna obraza: suh, miren in zelo globok mraz notranjosti ter veter z Botnijskega zaliva, zaradi katerega se blažja vrednost zdi precej hujša. Ta lestvica meri drugega, takoj ko veter in temperatura prispeta skupaj."
+  },
+  "wind-chill-ukraine": {
+    "title": "Občutek mraza v Ukrajini — lestvica v živo",
+    "label": "Ukrajina",
+    "metaTitle": "Občutek mraza v Ukrajini — kje je v živo najhladneje",
+    "metaDesc": "Lestvica občutka mraza za Ukrajino v živo: kje zrak zdaj najbolj grize v nezaščiteno kožo, od vzhodne stepe do obale Črnega morja, osveženo vsako uro.",
+    "leadCity": "Najostrejši zrak v Ukrajini je zdaj v mestu {city} — občuti se kot {value} °C. Hud mraz prihaja sem s severovzhoda, in vzhodna stepa ga nima s čim prelomiti — medtem ko obala Črnega morja, na termometru milejša le za nekaj stopinj, lahko stoji visoko na tem seznamu, ker veter tam naredi manj. {count} mest, osveženo vsako uro.",
+    "leadEmpty": "Ista zimska noč je v Harkovu druga noč kot v Odesi: mraz prihaja s severovzhoda čez odprto stepo, koliko ga doseže kožo, pa odloča veter in ne odčitek. Takoj ko pridejo meritve, lestvica razvrsti Kijev, Harkov, Odeso, Lvov in druge po občuteni temperaturi."
   }
 }
