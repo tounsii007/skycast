@@ -15,6 +15,7 @@
 // it calls. When a metric's source or field changes, this copy has to change with it — the
 // news-faq.test.ts fixtures pin the claims that are cheapest to get wrong (unit, cadence, source).
 import type { NewsMetric } from "@/lib/seo/news-metrics";
+import { NEWS_FAQ_GENERATED } from "@/lib/seo/news-faq-locales";
 
 export interface NewsFaqEntry {
   q1: string; a1: string;
@@ -181,8 +182,9 @@ export const NEWS_FAQ_EN: Record<NewsMetric, NewsFaqEntry> = {
 /** Metrics whose FAQ exists. Exported so tests and the resolver agree on the key set. */
 export const NEWS_FAQ_METRICS = Object.keys(NEWS_FAQ_EN) as NewsMetric[];
 
-/** Locale overlay, filled per language by the translation iterations. English lives inline above. */
-export const NEWS_FAQ_LOCALES: Partial<Record<string, Partial<Record<NewsMetric, NewsFaqEntry>>>> = {};
+/** Locale overlay: generated from src/lib/seo/faq-locales/<lang>.json. English lives inline above.
+ *  A language may be partial — a metric it does not carry falls back to the localized generic FAQ. */
+export const NEWS_FAQ_LOCALES: Partial<Record<string, Partial<Record<NewsMetric, NewsFaqEntry>>>> = NEWS_FAQ_GENERATED;
 
 const interp = (s: string, vars: Record<string, string>) => s.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m);
 

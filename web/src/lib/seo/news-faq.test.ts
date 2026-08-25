@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { NEWS_FAQ_EN, NEWS_FAQ_METRICS, newsFaq, type NewsFaqEntry } from "./news-faq";
+import { NEWS_FAQ_EN, NEWS_FAQ_LOCALES, NEWS_FAQ_METRICS, newsFaq, type NewsFaqEntry } from "./news-faq";
+import { TRANSLATION_LANGS } from "./i18n-seo";
 import { METRIC_CFG, type NewsMetric } from "./news-metrics";
 import { BUNDESLAND_TOPICS, BUNDESLAND_METRIC } from "./bundesland-news";
 
@@ -114,8 +115,22 @@ describe("newsFaq resolver", () => {
   });
 
   it("falls back to the localized generic set for an untranslated language", () => {
-    // A German page must not show two German questions and one English one.
-    expect(newsFaq("dust", "de", { topic: "Iran" }, generic).map((f) => f.a)).toEqual(["generic a1", "generic a2", "generic a3"]);
+    // A page must never show two localized questions and one English one. The language is picked
+    // from the data rather than hard-coded, so this keeps testing the fallback as translations land
+    // — and skips once every language is covered, which is the point at which it has nothing to say.
+    const untranslated = TRANSLATION_LANGS.find((l) => !NEWS_FAQ_LOCALES[l]?.dust);
+    if (!untranslated) return;
+    expect(newsFaq("dust", untranslated, { topic: "Iran" }, generic).map((f) => f.a)).toEqual(["generic a1", "generic a2", "generic a3"]);
+  });
+
+  it("serves the translated set once a language has one", () => {
+    const translated = TRANSLATION_LANGS.find((l) => NEWS_FAQ_LOCALES[l]?.dust);
+    if (!translated) return;
+    const out = newsFaq("dust", translated, { topic: "Iran" }, generic);
+    expect(out[0].q).toContain("Iran");
+    expect(out.map((f) => f.a)).not.toContain("generic a1");
+    // and it must be the language's own text, not English falling through
+    expect(out[0].a).not.toEqual(NEWS_FAQ_EN.dust.a1);
   });
 
   it("leaves an unknown placeholder untouched rather than emitting an empty gap", () => {

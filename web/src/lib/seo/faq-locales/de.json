@@ -1,0 +1,154 @@
+{
+ "heat": {
+  "q1": "Was misst die Rangliste zu {topic}?",
+  "a1": "Die Lufttemperatur, wie sie gerade jetzt ist, an den eigenen Koordinaten jeder Stadt, in °C — nicht das Tageshoch der Vorhersage und keine Stationsmessung aus dem Nachbarort. Sortiert wird wärmste zuerst; an der Spitze steht also der Ort, der in diesem Moment am heißesten ist, nicht der, für den später der höchste Wert erwartet wird.",
+  "q2": "Wie oft ändert sich {topic}?",
+  "a2": "Im Takt der Live-Vorhersage, also etwa stündlich, und die Reihenfolge bewegt sich wirklich: Eine Stadt im Binnenland, die über den Nachmittag schnell zulegt, zieht an einer Küstenstadt vorbei, die den ganzen Vormittag vorn lag. Zweimal am Tag gelesen ergibt zwei verschiedene Listen.",
+  "q3": "Woher stammt die Temperatur hinter {topic}?",
+  "a3": "Aus den globalen numerischen Wettermodellen über Open-Meteo, wobei das Modell von MET Norway einspringt, wenn Open-Meteo gedrosselt ist. Beide werden auf den genauen Längen- und Breitengrad jeder Stadt gerechnet, sodass ein großer Ballungsraum und der kleine Ort daneben eigene Werte bekommen."
+ },
+ "cold": {
+  "q1": "Was misst die Rangliste zu {topic}?",
+  "a1": "Die aktuelle Lufttemperatur in °C, kälteste zuerst — die Umkehrung der Hitzerangliste, aus demselben Feld. Es ist die Temperatur draußen in dem Moment, in dem du liest, nicht das Nachtminimum: Die kälteste Stunde eines Wintertags liegt meist um die Morgendämmerung, deshalb sehen eine Mittagsrangliste und eine vor Sonnenaufgang recht verschieden aus.",
+  "q2": "Wie oft ändert sich {topic}?",
+  "a2": "Stündlich, mit der Live-Vorhersage. Kälteranglisten folgen eher einem Tages- als einem Wochenrhythmus, denn die tiefste Kälte sammelt sich über Nacht in geschützten Tälern und löst sich ein, zwei Stunden nach Sonnenaufgang wieder auf.",
+  "q3": "Woher stammt die Temperatur hinter {topic}?",
+  "a3": "Aus denselben globalen Modellen, die jede Vorhersage auf Weathervio antreiben, über Open-Meteo, mit MET Norway als Rückfallebene. Hochtäler und Becken gewinnen üblicherweise, und weil jede Stadt an ihren eigenen Koordinaten gerechnet wird statt an einem Regionsmittel, werden diese Kältelöcher nicht weggeglättet."
+ },
+ "wind": {
+  "q1": "Was misst die Rangliste zu {topic}?",
+  "a1": "Die andauernde Windgeschwindigkeit in km/h an jeder Stadt gerade jetzt — den stetigen Wind, nicht die Spitzenböe, die typischerweise noch einmal ein Drittel bis die Hälfte darüber liegt. Sortiert wird stärkste zuerst, weshalb eine exponierte Küste unter demselben Sturm meist über einer Binnenstadt steht.",
+  "q2": "Wie oft ändert sich {topic}?",
+  "a2": "Stündlich. Wind ist die beweglichste dieser Ranglisten: Eine Front, die über ein Land zieht, ordnet die ganze Liste im Vorbeigehen binnen weniger Stunden neu, und wer beim Frühstück führt, ist am Abend oft nicht mehr in der Nähe der Spitze.",
+  "q3": "Woher stammt die Windgeschwindigkeit hinter {topic}?",
+  "a3": "Aus den globalen Modellen über Open-Meteo, mit dem hochaufgelösten Modell von MET Norway, wo es die Region abdeckt — was beim Wind mehr zählt als bei den meisten Feldern, denn das Gelände lenkt ihn, und ein grobes Gitter bügelt genau die Täler und Landspitzen glatt, die ihn beschleunigen."
+ },
+ "uv": {
+  "q1": "Was misst die Rangliste zu {topic}?",
+  "a1": "Den UV-Index in seinem Tagesmaximum — die Spitze, die die Sonne um den Sonnenhöchststand erreicht, nicht den Wert in dem Moment, in dem du die Seite öffnest. Das ist Absicht: Planbar ist die Zahl, der du mittags ausgesetzt bist, und wenn sie messbar wird, ist die Belastung längst eingetreten.",
+  "q2": "Wie oft ändert sich {topic}?",
+  "a2": "Die Spitze ist ein Tageswert und wird im stündlichen Vorhersagezyklus nachgeführt, wenn sich die Bewölkung im Modell ändert. Von Tag zu Tag bewegt sie sich mit Jahreszeit und Sonnenstand, weshalb die Rangliste weit ruhiger liegt als die Wind- oder Regenlisten.",
+  "q3": "Woher stammt der UV-Index hinter {topic}?",
+  "a3": "Aus den Vorhersagemodellen über Open-Meteo, die ihn aus Sonnenhöhe, Ozonsäule und modellierter Bewölkung ableiten. Die Höhe hebt ihn spürbar — grob ein Zehntel mehr je tausend Meter — weshalb Bergorte auf gleicher Breite über Küstenorten stehen."
+ },
+ "aqi": {
+  "q1": "Was misst die Rangliste zu {topic}?",
+  "a1": "Die Luftqualität auf der Skala US AQI, einem Index von 0 bis 500, der den gerade schlechtesten Schadstoff nimmt — meist Feinstaub oder Ozon — und diesen einen ausweist. Eine Stadt kann diese Rangliste also an einem sommerlichen Ozonnachmittag anführen und im Winter erneut wegen Holzrauch, aus völlig anderen Gründen.",
+  "q2": "Wie oft ändert sich {topic}?",
+  "a2": "Stündlich. Luftqualität hat einen ausgeprägten Tagesgang: Verkehr spitzt morgens und abends, Ozon baut sich über einen sonnigen Nachmittag auf, und eine winterliche Inversion kann alles tagelang festhalten, ohne dass sich die Rangliste groß rührt.",
+  "q3": "Woher stammen die Luftdaten hinter {topic}?",
+  "a3": "Von Copernicus CAMS, dem europäischen Dienst zur Atmosphärenüberwachung, geliefert über die Luftqualitäts-API von Open-Meteo. Das sind modellierte Konzentrationen auf einem Gitter und keine Messwerte eines bestimmten straßennahen Messgeräts — sie beschreiben also die Luft über einer Stadt und nicht die an einer ihrer Kreuzungen."
+ },
+ "pollen": {
+  "q1": "Was misst die Rangliste zu {topic}?",
+  "a1": "Die Pollenkonzentration in der Luft aus dem CAMS-Pollenmodell, höchste zuerst. Erfasst sind die wichtigsten allergenen Taxa der Saison — Birke und andere Bäume im Frühjahr, Gräser im Frühsommer, Ambrosia und Beifuß spät — sodass sich die führende Stadt nicht nur in der Menge ändert, sondern auch darin, welcher Pollen es gerade ist.",
+  "q2": "Wie oft ändert sich {topic}?",
+  "a2": "Stündlich im Vorhersagezyklus, wobei darunter ein jahreszeitlicher Rhythmus liegt. Innerhalb eines Tages tragen trockene warme Nachmittage mit leichtem Wind am meisten; Regen wäscht die Luft binnen einer Stunde aus und kann eine Stadt mehrere Plätze fallen lassen.",
+  "q3": "Woher stammen die Pollendaten hinter {topic}?",
+  "a3": "Aus dem europäischen CAMS-Pollenmodell über Open-Meteo, der einzigen Quelle in diesem Stapel, die Pollen führt — MET Norway modelliert sie nicht. Das Pollengebiet von CAMS ist Europa, weshalb die Rangliste für europäische Städte aussagekräftig und anderswo dünn oder leer ist."
+ },
+ "dust": {
+  "q1": "Was misst die Rangliste zu {topic}?",
+  "a1": "Die Wüstenstaubkonzentration in µg/m³ — den modellierten Mineralstaub selbst, nicht das Gesamt-PM10. Genau daran hängt der Sinn der Seite: PM10 wirft Staub mit Verkehrs- und Verbrennungspartikeln in einen Topf, sodass eine Stadt schlechtes PM10 und fast keinen Staub haben kann — oder unter einer echten Staubfahne liegt, die ein allgemeiner Verschmutzungsindex kaum als auffällig ausweist.",
+  "q2": "Wie oft ändert sich {topic}?",
+  "a2": "Stündlich. Ein Staubausbruch ist ein wanderndes Ereignis und kein örtlicher Zustand: Eine von einer Wüste aufgewirbelte Fahne kann über Nacht ein Meer überqueren, mehrere Städte für ein oder zwei Tage an die Spitze der Rangliste setzen und bis zum Wochenende wieder verschwunden sein.",
+  "q3": "Woher stammen die Staubdaten hinter {topic}?",
+  "a3": "Aus dem Staubfeld von Copernicus CAMS über die Luftqualitäts-API von Open-Meteo — dasselbe Modell, das Saharastaub über das Mittelmeer verfolgt. Weil es ein Modell ist und kein Messnetz, deckt es auch die Herkunftsgebiete selbst ab, wo Bodenmessgeräte dünn gesät sind."
+ },
+ "rain": {
+  "q1": "Was misst die Rangliste zu {topic}?",
+  "a1": "Die stärkste einzelne Viertelstunde Regen, die in den nächsten rund drei Stunden erwartet wird, in Millimetern — den Spitzenschauer, nicht die Summe des Zeitraums. Abgelesen wird sie an der 15-Minuten-Niederschlagsreihe des Modells, weshalb eine Stadt mit einem heftigen Zehn-Minuten-Guss über einer steht, der gleichmäßiger leichter Regen den ganzen Nachmittag bevorsteht.",
+  "q2": "Wie oft ändert sich {topic}?",
+  "a2": "Stündlich, und es ist die unbeständigste Rangliste der Seite. Ein konvektiver Schauer lebt keine Stunde; über der Stadt, die jetzt oben steht, fällt beim nächsten Durchlauf vielleicht nichts mehr, während ein bis dahin trockener Ort auf Platz eins gerückt ist.",
+  "q3": "Woher stammt die Regenvorhersage hinter {topic}?",
+  "a3": "Aus den 15-Minuten-Niederschlagsfeldern der Vorhersagemodelle über Open-Meteo. Diese Auflösung gibt es nicht für jedes Modell und jede Region, weshalb die Rangliste dort am schärfsten ist, wo ein hochaufgelöstes lokales Modell die Gegend abdeckt, und gröber, wo nur ein globales es tut."
+ },
+ "snow": {
+  "q1": "Was misst die Rangliste zu {topic}?",
+  "a1": "Den Neuschnee in Zentimetern, aufsummiert über ein Fenster von sieben Tagen — wie viel frischer Schnee gefallen ist, nicht wie hoch die Decke am Boden liegt. Ein Ort mit zwei Metern Unterlage und einer ruhigen Woche steht unter einem, der gerade über Nacht 20 cm bekommen hat, und das ist für die Frage dieser Seite die richtige Antwort.",
+  "q2": "Wie oft ändert sich {topic}?",
+  "a2": "Stündlich im Vorhersagezyklus, doch das Sieben-Tage-Fenster macht sie träge: Ein einziger Sturm kann eine Stadt mehrere Tage an der Spitze halten, und wirklich um sortiert sich die Liste erst, wenn das nächste System kommt.",
+  "q3": "Woher stammt der Schneefall hinter {topic}?",
+  "a3": "Aus den Vorhersagemodellen über Open-Meteo, mit MET Norway, wo es die Region abdeckt — was in den Bergen zählt, denn Schneefall hängt steil von der Höhe ab, und ein grobes Gitter legt ein ganzes Tal auf eine Höhe, die es nicht hat."
+ },
+ "warmNight": {
+  "q1": "Was misst die Rangliste zu {topic}?",
+  "a1": "Das Nachtminimum in °C, wärmste zuerst — den Tiefstwert, den die Stadt nicht unterschreitet, statt des Höchstwerts, den sie erreicht. Eine Tropennacht, per Konvention eine, die über 20 °C bleibt, ist die Zahl, die darüber entscheidet, ob Menschen schlafen, und die eine Hitzegröße, die ein Tageshöchstwert niemals zeigt.",
+  "q2": "Wie oft ändert sich {topic}?",
+  "a2": "Sie wird stündlich mit der Vorhersage nachgeführt, doch die zugrunde liegende Zahl gilt für eine Nacht. Ihre Rangliste bewegt sich langsamer als die Tageshitzeliste: Dicht bebaute Zentren und Küsten halten ihre Wärme Nacht für Nacht, während Orte im Binnenland zuverlässig auskühlen.",
+  "q3": "Woher stammt das Temperaturminimum hinter {topic}?",
+  "a3": "Aus den globalen Modellen über Open-Meteo, MET Norway als Rückfallebene, an den eigenen Koordinaten jeder Stadt. Zu beachten: Das ist ein modellierter Wert für den Ort und keine Messung auf einem innerstädtischen Dach, weshalb die schärfsten Wärmeinseleffekte der Innenstädte untertrieben werden."
+ },
+ "feels": {
+  "q1": "Was misst die Rangliste zu {topic}?",
+  "a1": "Die gefühlte Temperatur in °C — wie sich die Luft anfühlt, wenn Feuchte, Wind und Strahlung eingerechnet sind, nicht was ein Thermometer im Schatten anzeigt. In feuchter Hitze liegt der gefühlte Wert deutlich über der tatsächlichen Temperatur, weil Schweiß schlecht verdunstet, wenn die Luft ohnehin nahe der Sättigung ist.",
+  "q2": "Wie oft ändert sich {topic}?",
+  "a2": "Stündlich. Sie kann binnen eines Nachmittags von der reinen Temperaturrangliste abweichen: Frischt der Seewind auf, sinkt der gefühlte Wert, während die gemessene Temperatur hält — eine Küstenstadt rutscht in dieser Liste also ab, ohne sich um ein einziges Grad abzukühlen.",
+  "q3": "Woher stammt die gefühlte Temperatur hinter {topic}?",
+  "a3": "Sie wird von den Vorhersagemodellen aus Temperatur, relativer Feuchte, Windgeschwindigkeit und Strahlung berechnet und über Open-Meteo geliefert. Weil sie vier Felder in eine Zahl faltet, kann sie bei zwei in der Rangliste benachbarten Städten aus ganz verschiedenen Gründen hoch sein."
+ },
+ "mugginess": {
+  "q1": "Was misst die Rangliste zu {topic}?",
+  "a1": "Den Taupunkt in °C, nicht die relative Feuchte — und an diesem Unterschied hängt die Seite. Die relative Feuchte ist ein Verhältnis, das über Nacht schon deshalb steigt, weil die Luft abkühlt; 90 % im Morgengrauen können vollkommen angenehm sein. Der Taupunkt misst, wie viel Wasser die Luft tatsächlich hält: Über etwa 20 °C wird es drückend, was auch immer das Thermometer sagt.",
+  "q2": "Wie oft ändert sich {topic}?",
+  "a2": "Stündlich. Der Taupunkt ist über einen Tag hinweg weit stetiger als die relative Feuchte, weshalb diese Rangliste driftet statt zu springen — sie ändert sich, wenn die Luftmasse wechselt, typischerweise mit einer Front oder einem Seewind, und nicht einfach, weil die Sonne untergegangen ist.",
+  "q3": "Woher stammt der Taupunkt hinter {topic}?",
+  "a3": "Er wird hier aus Temperatur und relativer Feuchte des Modells für jede Stadt abgeleitet, über die übliche Magnus-Formel, auf Daten von Open-Meteo mit MET Norway als Rückfallebene. Er wird also an den eigenen Koordinaten jeder Stadt gerechnet und nicht von einer Regionalkarte abgelesen."
+ },
+ "sea": {
+  "q1": "Was misst die Rangliste zu {topic}?",
+  "a1": "Die Meeresoberflächentemperatur in °C im Wasser vor jeder Küstenstadt — Badewassertemperatur, wärmste zuerst. Städte im Binnenland tragen überhaupt keinen Marinewert und fallen ganz aus der Liste, weshalb diese Rangliste eine Küstenlinie abbildet und kein Land.",
+  "q2": "Wie oft ändert sich {topic}?",
+  "a2": "Sie wird stündlich nachgeführt, bewegt sich aber langsam, weil Wasser eine weit größere Wärmekapazität hat als Luft. Die Meerestemperatur hinkt der Jahreszeit rund einen Monat hinterher — deshalb schlägt der Spätsommer den Hochsommer beim Baden, und deshalb schlägt eine einzelne heiße Woche hier kaum durch.",
+  "q3": "Woher stammt die Meerestemperatur hinter {topic}?",
+  "a3": "Aus dem marinen Vorhersagegitter über Open-Meteo, abgegriffen am eigenen Punkt jeder Küstenstadt. Es ist die Temperatur des offenen Oberflächenwassers nahe der Stadt und nicht die einer bestimmten abgeschlossenen Bucht, die an einem ruhigen sonnigen Tag mehrere Grad wärmer sein kann."
+ },
+ "sun": {
+  "q1": "Was misst die Rangliste zu {topic}?",
+  "a1": "Die heute erwarteten Stunden mit heller Sonne, längste zuerst. Gezählt wird Zeit mit direkter Sonne und nicht das Fehlen von Wolken, weshalb ein Tag mit dünner hoher Bewölkung noch gut abschneiden kann, während ein kürzerer unter tiefer geschlossener Decke nahe null bleibt.",
+  "q2": "Wie oft ändert sich {topic}?",
+  "a2": "Sie wird stündlich nachgeführt, doch der Wert ist eine Tagessumme und festigt sich im Lauf des Tages, statt hin und her zu springen. Übers Jahr wird die Rangliste ebenso von der Tageslänge bestimmt wie von der Bewölkung — im Hochsommer kann eine nördliche Stadt eine mediterrane überbieten.",
+  "q3": "Woher stammt die Sonnenscheindauer hinter {topic}?",
+  "a3": "Aus dem täglichen Sonnenscheindauer-Feld der Vorhersagemodelle über Open-Meteo, gerechnet an den Koordinaten jeder Stadt. Es ist eine aus Strahlung und Bewölkung abgeleitete Modellgröße und keine Messung eines Sonnenscheinschreibers."
+ },
+ "fire": {
+  "q1": "Was misst die Rangliste zu {topic}?",
+  "a1": "Einen zusammengesetzten Waldbrandgefahren-Index von 0–100 aus vier Zutaten: dem Tageshöchstwert der Temperatur, dem Minimum der relativen Feuchte, der maximalen Windgeschwindigkeit und der Zahl der Tage seit nennenswertem Regen. Keine davon eröffnet allein eine Brandsaison, und genau deshalb werden sie kombiniert statt einzeln gewertet.",
+  "q2": "Wie oft ändert sich {topic}?",
+  "a2": "Stündlich im Vorhersagezyklus, aber mit Gedächtnis: Weil die Tage seit dem letzten Regen in den Wert eingehen, bleibt eine seit Wochen austrocknende Landschaft auch an einem ruhigen Tag hoch, und ein einziger nasser Tag zieht den Wert scharf herunter.",
+  "q3": "Woher stammen die Eingangsgrößen hinter {topic}?",
+  "a3": "Alle vier kommen aus den Vorhersagemodellen über Open-Meteo und werden hier zum Index verrechnet, nicht stromaufwärts. Die Bänder liegen fest — 20 mäßig, 40 hoch, 60 sehr hoch, 80 extrem — weshalb sich ein Wert zwischen zwei Ländern vergleichen lässt, was ein nationaler Brandindex nicht kann."
+ },
+ "drought": {
+  "q1": "Was misst die Rangliste zu {topic}?",
+  "a1": "Die Zahl der Tage seit dem letzten nennenswerten Regen — mindestens ein Millimeter — von jetzt zurückgezählt und längste zuerst sortiert. Ein Nieselschauer, der den Gehweg nässt, setzt die Zählung nicht zurück, weil er auch den Wurzelraum nicht erreicht.",
+  "q2": "Wie oft ändert sich {topic}?",
+  "a2": "Stündlich, wobei eine Trockenrangliste ihrer Natur nach langsam ist: Eine Stadt klettert sie Tag für Tag hinauf und verlässt sie an einem einzigen Nachmittag. Die Reihenfolge hält deshalb meist wochenlang und ordnet sich dann abrupt neu, wenn endlich eine Front durchzieht.",
+  "q3": "Woher stammt die Niederschlagshistorie hinter {topic}?",
+  "a3": "Aus dem jüngsten Niederschlagsverlauf der Vorhersagemodelle über Open-Meteo, an den eigenen Koordinaten jeder Stadt. Gezählt wird über ein begrenztes jüngeres Fenster und nicht über das ganze Jahr, weshalb sie die laufende Trockenphase beschreibt und kein saisonales Niederschlagsdefizit."
+ },
+ "windChill": {
+  "q1": "Was misst die Rangliste zu {topic}?",
+  "a1": "Die gefühlte Temperatur in °C, kälteste zuerst — wie kalt sich die Luft auf ungeschützter Haut anfühlt, wenn der Wind eingerechnet ist. Bewegte Luft trägt die dünne warme Schicht ab, die der Körper hält, weshalb −5 °C bei steifem Wind der Haut etwa so schnell Wärme entziehen wie −15 °C in stiller Luft.",
+  "q2": "Wie oft ändert sich {topic}?",
+  "a2": "Stündlich, und sie bewegt sich mit dem Wind, nicht mit der Temperatur. Wird eine kalte Nacht still, können die Werte dieser Rangliste um zehn Grad steigen, ohne dass sich das Thermometer überhaupt rührt — genau deshalb ist die reine Kälterangliste eine eigene Seite.",
+  "q3": "Woher stammt der Windchill-Wert hinter {topic}?",
+  "a3": "Es ist die von den Vorhersagemodellen aus Temperatur, Wind und Feuchte berechnete gefühlte Temperatur, geliefert über Open-Meteo mit MET Norway als Rückfallebene. Die empfindliche Eingangsgröße ist die Windgeschwindigkeit, und die hängt stark vom Gelände ab — ein hochaufgelöstes Modell zählt hier also."
+ },
+ "frost": {
+  "q1": "Was misst die Rangliste zu {topic}?",
+  "a1": "Das Nachtminimum in °C, kälteste zuerst — dasselbe Feld, das die Tropennacht-Rangliste andersherum sortiert. Für Frost zählt nicht das Tagesmittel, sondern ob der Tiefstwert die Null unterschreitet, denn diese Schwelle ist es, die Blüten schädigt und Leitungen sprengt.",
+  "q2": "Wie oft ändert sich {topic}?",
+  "a2": "Sie wird stündlich nachgeführt, beschreibt aber die kommende Nacht, weshalb der sinnvolle Zeitpunkt zum Lesen der Abend davor ist. Klare, windstille Nächte bringen die schärfsten Fröste; eine Wolkenschicht oder eine Brise kann eine Stadt mehrere Grad über ihren Nachbarn halten.",
+  "q3": "Woher stammt das Temperaturminimum hinter {topic}?",
+  "a3": "Aus den globalen Modellen über Open-Meteo, mit MET Norway als Rückfallebene, an den Koordinaten jeder Stadt. Bodenfrost kann auftreten, während die Lufttemperatur ein, zwei Grad über null bleibt — diese Rangliste ist also ein Anhalt für Luftminima und keine Vorhersage von Reif auf dem Gras."
+ },
+ "fog": {
+  "q1": "Was misst die Rangliste zu {topic}?",
+  "a1": "Die horizontale Sichtweite in Metern, niedrigste zuerst — die einzige Rangliste der Seite, bei der eine kleine Zahl gewinnt. Unter 1.000 m gilt per Konvention als Nebel, unter 200 m als dichter Nebel und als die Schwelle, ab der Störungen auf Straße und Flughafen ernsthaft beginnen.",
+  "q2": "Wie oft ändert sich {topic}?",
+  "a2": "Stündlich, und Nebel ist darin ungewöhnlich abrupt: Ein Flusstal kann binnen einer Stunde nach Sonnenuntergang von klar auf 100 m gehen und sich am Vormittag ebenso schnell auflösen. Eine um 08:00 und eine um 11:00 gelesene Rangliste können fast keine Stadt gemeinsam haben.",
+  "q3": "Woher stammt die Sichtweite hinter {topic}?",
+  "a3": "Aus dem Sichtweitenfeld der Vorhersagemodelle über Open-Meteo, an den eigenen Koordinaten jeder Stadt. Nebel ist stark örtlich — ein Talboden kann bei 50 m liegen, während der Hang darüber klar ist — weshalb ein modellierter Gitterwert ein Anhalt für die Gegend ist und keine Messung am Flughafen."
+ }
+}
