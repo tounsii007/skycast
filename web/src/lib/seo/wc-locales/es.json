@@ -1703,13 +1703,37 @@
     "leadCity": "{city} soporta ahora mismo la mayor carga de polen de Bélgica: {value} granos/m³. Los culpables habituales son el abedul y las gramíneas, que llegan desde las tierras de labor del Condroz y los prados del valle del Sambre antes de que los bosques de las Ardenas aporten lo suyo. Los recuentos de las {count} ciudades se recalculan cada hora.",
     "leadEmpty": "¿Hay más polen en las ciudades o en pleno campo? En cuanto lleguen los primeros recuentos, Namur, Charleroi, Mons, Lovaina y otras quedarán ordenadas de mayor a menor carga."
   },
+  "pollen-denmark": {
+    "title": "Polen en Dinamarca — ranking de recuentos en directo",
+    "label": "Dinamarca",
+    "metaTitle": "Polen en Dinamarca — las cargas más altas en directo",
+    "metaDesc": "Ranking de polen en directo para Dinamarca: gramíneas, abedul y lo que el viento trae por encima de los estrechos, ciudad por ciudad y recontado cada hora.",
+    "leadCity": "{city} encabeza el ranking danés de polen con {value} granos/m³. En ningún punto del país queda lejos el mar abierto y no hay relieve tras el que resguardarse, así que el viento decide mucho: buena parte del polen de abedul que se cuenta en una primavera danesa nunca creció en Dinamarca, sino que entró por los estrechos desde Suecia o desde Alemania por el sur. Las gramíneas mandan en verano, y desde agosto la artemisa cierra el año. Las {count} ciudades se recuentan cada hora.",
+    "leadEmpty": "Llana, ventosa y rodeada de agua, Dinamarca importa buena parte del polen que respira. En cuanto lleguen los recuentos, Copenhague, Aarhus, Odense, Aalborg, Esbjerg, Randers y Roskilde se ordenarán aquí de mayor a menor carga."
+  },
+  "pollen-finland": {
+    "title": "Polen en Finlandia — ranking de recuentos en directo",
+    "label": "Finlandia",
+    "metaTitle": "Polen en Finlandia — dónde culmina el recuento de abedul",
+    "metaDesc": "Ranking de polen en directo para Finlandia: la temporada nórdica corta y brusca y las cargas que llegan desde el sureste, actualizado cada hora.",
+    "leadCity": "El polen más pesado de Finlandia está ahora sobre {city}, con {value} granos/m³. La temporada nórdica empieza tarde y luego se comprime: pasado el deshielo, el aliso y el abedul pueden ir de la nada al pico en cuestión de días, sin la larga y suave subida que más al sur da tiempo a prepararse. El transporte a larga distancia pesa aquí más que casi en ningún otro sitio: una corriente del sur puede subir polen de abedul desde los países bálticos o desde Rusia varios días antes de que los árboles finlandeses abran siquiera. Los {count} recuentos más altos se refrescan cada hora.",
+    "leadEmpty": "Una primavera nórdica corta le da a Finlandia una temporada de polen corta y dura — y algunos años llega con el viento antes de que los árboles del país estén listos. En cuanto entren los recuentos, Helsinki, Espoo, Tampere, Turku, Jyväskylä, Kuopio y Oulu se ordenarán aquí de mayor a menor carga."
+  },
   "pollen-france": {
-    "title": "Polen en Francia — Ranking de alergias en directo",
+    "title": "Polen en Francia — ranking de recuentos en directo",
     "label": "Francia",
-    "metaTitle": "Polen en Francia — dónde el recuento es más alto en directo",
-    "metaDesc": "Ranking de polen en directo para Francia: dónde la carga alergénica es más alta ahora mismo, desde el valle del Ródano hacia fuera, actualizado cada hora.",
-    "leadCity": "La mayor carga de polen de Francia en este momento está en {city}, con {value} grains/m³. Desde el valle del Ródano hasta el suroeste, este ranking en directo recoge las {count} ciudades con el peor polen, con actualización horaria.",
-    "leadEmpty": "¿Dónde es peor el polen en Francia ahora mismo, en el valle del Ródano o en el suroeste? En cuanto lleguen los datos, este ranking en directo ordenará por recuento de polen a Lyon, Burdeos, Toulouse, París y muchas más."
+    "metaTitle": "Polen en Francia — ciprés, abedul y ambrosía del Ródano",
+    "metaDesc": "Ranking de polen en directo para Francia: tres temporadas superpuestas —ciprés provenzal, abedul del norte y ambrosía del corredor del Ródano—, recontadas cada hora.",
+    "leadCity": "{city} soporta en este momento la mayor carga de polen de Francia, {value} granos/m³. Francia son en realidad tres temporadas alérgicas en un solo país: en Provenza el ciprés llena el aire ya en febrero, en abril el abedul se lleva el norte y el este, y desde agosto la ambrosía que ha colonizado el corredor del Ródano en torno a Lyon y Valence produce uno de los recuentos de final de verano más altos de Europa occidental. Las {count} ciudades se recuentan cada hora.",
+    "leadEmpty": "Ciprés en Provenza, abedul en el norte, ambrosía Ródano abajo: el calendario polínico francés rara vez deja un mes tranquilo. En cuanto entren los recuentos, Lyon, Valence, París, Burdeos, Toulouse, Marsella y más se ordenarán aquí de mayor a menor carga."
+  },
+  "pollen-hungary": {
+    "title": "Polen en Hungría — ranking de ambrosía en directo",
+    "label": "Hungría",
+    "metaTitle": "Polen en Hungría — dónde el recuento de ambrosía es mayor",
+    "metaDesc": "Ranking de polen en directo para Hungría: qué ciudades de la Gran Llanura y de la cuenca de los Cárpatos soportan la mayor carga ahora mismo, recontado cada hora.",
+    "leadCity": "Con {value} granos/m³, {city} soporta ahora mismo la mayor carga de polen de Hungría. Ningún país de Europa convive con la ambrosía como este: los linderos de la Gran Llanura albergan las masas de ambrosía más densas del continente, y desde mediados de agosto la cuenca de los Cárpatos —un cuenco cerrado por montañas en todos sus lados— mantiene la carga suspendida sobre las ciudades en lugar de dejar que el viento la despeje. El aliso y el abedul en marzo y las gramíneas en junio completan el resto del calendario. Las {count} ciudades más afectadas se recuentan cada hora.",
+    "leadEmpty": "La sensibilización a la ambrosía está más extendida en Hungría que en casi ningún otro lugar de Europa, y la llanura que la cría empieza a soltar polen en agosto. En cuanto lleguen los recuentos, Budapest, Szeged, Kecskemét, Debrecen, Pécs, Győr y Miskolc se ordenarán aquí de mayor a menor carga."
   },
   "pollen-japan": {
     "title": "Polen en Japón — Ranking de alergias en directo",
@@ -1718,6 +1742,30 @@
     "metaDesc": "Ranking de polen en directo para Japón: dónde es más alta la carga de fiebre del heno ahora mismo, mientras el polen de cedro y ciprés alcanza su pico, actualizado cada hora.",
     "leadCity": "La mayor carga de polen de Japón en este momento se registra en {city}, con {value} grains/m³. Mientras el polen de sugi (cedro) e hinoki (ciprés) recorre el país, este ranking en directo enumera las {count} ciudades con el peor polen, actualizado cada hora.",
     "leadEmpty": "¿Dónde es peor el polen en Japón ahora mismo, en Kanto o en el oeste? En cuanto lleguen las mediciones, este ranking en directo ordenará Tokio, Osaka, Nagoya, Fukuoka y más por recuento de polen."
+  },
+  "pollen-norway": {
+    "title": "Polen en Noruega — ranking de recuentos en directo",
+    "label": "Noruega",
+    "metaTitle": "Polen en Noruega — dónde el recuento es mayor ahora mismo",
+    "metaDesc": "Ranking de polen en directo para Noruega: cómo la temporada del abedul trepa por las laderas de los valles y qué localidades soportan la mayor carga en este momento.",
+    "leadCity": "Ahora mismo {city} soporta la mayor carga de polen de Noruega, {value} granos/m³. Aquí la altitud hace lo que en otros sitios hace la latitud: el abedul florece primero en el fondo del Oslofjord y luego trepa por las laderas semana a semana, de modo que una localidad junto al agua puede haber pasado su pico mientras un pueblo unos cientos de metros más arriba en el mismo valle aún no ha empezado. En el cinturón de abedul de montaña del norte la temporada se alarga hasta julio. Las {count} localidades más afectadas se recalculan cada hora.",
+    "leadEmpty": "En Noruega la temporada de polen se mide tanto en metros de altitud como en semanas de calendario. En cuanto lleguen los datos, Oslo, Drammen, Kristiansand, Stavanger, Bergen, Trondheim y Tromsø se ordenarán aquí de mayor a menor carga."
+  },
+  "pollen-poland": {
+    "title": "Polen en Polonia — ranking de recuentos en directo",
+    "label": "Polonia",
+    "metaTitle": "Polen en Polonia — los recuentos más altos ciudad por ciudad",
+    "metaDesc": "Ranking de polen en directo para Polonia: abedul, gramíneas y el viento continental que suma a ambos, ciudad por ciudad y actualizado cada hora.",
+    "leadCity": "El polen más pesado de Polonia está ahora sobre {city}, con {value} granos/m³. Es una temporada de llanura y va deprisa: el avellano y el aliso abren en febrero, el abedul se lleva todo el país en quince días de abril, y las gramíneas sostienen las llanuras de Mazovia y Gran Polonia hasta bien entrado junio. Como nada se interpone hacia el este, una corriente continental puede depositar polen de abedul traído desde el otro lado de la frontera encima de lo que ya sueltan los árboles locales. Los {count} recuentos más altos se refrescan cada hora.",
+    "leadEmpty": "La primavera polaca llega de golpe, y el abedul llega con ella. En cuanto entren los recuentos, Varsovia, Cracovia, Łódź, Breslavia, Poznań, Gdańsk y Lublin se ordenarán aquí de mayor a menor carga de polen."
+  },
+  "pollen-sweden": {
+    "title": "Polen en Suecia — ranking de la temporada del abedul",
+    "label": "Suecia",
+    "metaTitle": "Polen en Suecia — dónde el recuento de abedul es mayor",
+    "metaDesc": "Ranking de polen en directo para Suecia: la ola de abedul que sube de Escania a Norrland, ciudad por ciudad, recontada cada hora.",
+    "leadCity": "{city} soporta en este momento la mayor carga de polen de Suecia, {value} granos/m³. Ninguna especie decide la temporada sueca como el abedul, y el país es lo bastante largo para que la misma ola de floración tarde unas seis semanas en ir de Escania a los bosques de abedules de Norrland: el sur puede haber terminado mientras el norte no ha empezado. Las gramíneas siguen hasta el solsticio, y una corriente del sur sobre el Báltico puede entregar una carga que nunca creció aquí. Los {count} recuentos más altos se reordenan cada hora.",
+    "leadEmpty": "La temporada de polen sueca viaja hacia el norte, así que dónde golpea más fuerte depende tanto de la semana como del lugar. En cuanto lleguen los recuentos, Malmö, Gotemburgo, Estocolmo, Uppsala, Örebro, Sundsvall y Umeå se ordenarán aquí de mayor a menor carga."
   },
   "pollen-uk": {
     "title": "Polen en el Reino Unido — Ranking de alergias en directo",
@@ -2264,12 +2312,12 @@
     "leadEmpty": "¿Dónde son más cálidas las noches en los Emiratos ahora mismo, en el litoral húmedo del Golfo o en el desierto interior? En cuanto llegan los datos, esta clasificación en directo ordena Dubái, Abu Dabi, Sharjah, Al Ain y más por la mínima nocturna."
   },
   "uv-index-australia": {
-    "title": "Índice UV en Australia — Ranking en directo",
+    "title": "El sol australiano — ranking del índice UV en directo",
     "label": "Australia",
-    "metaTitle": "Índice UV en Australia — dónde el sol pega más fuerte en directo",
-    "metaDesc": "Ranking UV en directo para Australia: dónde el sol pega más fuerte ahora mismo, desde el norte tropical hasta el interior, actualizado cada hora.",
-    "leadCity": "La radiación UV más intensa de Australia en este momento está en {city}, con un índice UV {value}. Bajo el implacable sol australiano, del norte tropical al interior, este ranking en directo recoge las {count} ciudades con el UV más alto, con actualización horaria.",
-    "leadEmpty": "¿Dónde es más intenso el UV en Australia ahora mismo, en el norte tropical o en el interior? En cuanto lleguen los datos, este ranking en directo ordenará por índice UV a Darwin, Brisbane, Perth, Alice Springs y muchas más."
+    "metaTitle": "Índice UV en Australia — dónde el sol quema más fuerte",
+    "metaDesc": "Ranking UV en directo para Australia: por qué el sol del verano austral marca más alto que el europeo, y qué ciudades están bajo la radiación más intensa.",
+    "leadCity": "La radiación ultravioleta más afilada de Australia está en este momento sobre {city}, UV {value}. Aquí se suman tres cosas: el verano austral cae en las semanas en que la Tierra está más cerca del Sol, la columna de ozono sobre este hemisferio es más delgada que la que cubre Europa, y el aire que llega del interior apenas arrastra bruma industrial que pueda dispersar la radiación. Los {count} valores más altos se reordenan cada hora.",
+    "leadEmpty": "Australia mide su sol en minutos hasta la quemadura, no en horas de sol. En cuanto lleguen los datos, Darwin, Cairns, Brisbane, Perth, Alice Springs y el resto se ordenarán aquí por índice UV, el más duro primero."
   },
   "uv-index-bolivia": {
     "title": "UV en altura en Bolivia — Ranking en directo",
@@ -2280,12 +2328,12 @@
     "leadEmpty": "Pocos lugares habitados están tan altos como el altiplano boliviano, y por encima de la cordillera Occidental queda menos aire aún para amortiguar el sol. El Alto, La Paz, Potosí, Sucre y Tarija llenarán esta página en cuanto empiecen las mediciones, con el sol más fuerte primero."
   },
   "uv-index-chile": {
-    "title": "Índice UV en Chile — Ranking en directo",
+    "title": "Índice UV en Chile — del Atacama a Magallanes",
     "label": "Chile",
-    "metaTitle": "Índice UV en Chile: dónde el sol es más intenso en directo",
-    "metaDesc": "Ranking de índice UV en directo para Chile: dónde el sol es más intenso ahora mismo —entre los UV más altos de la Tierra—, desde Atacama hacia el sur, actualizado cada hora.",
-    "leadCity": "El UV más intenso de Chile en este momento está en {city}, con UV {value}. Bajo el intenso sol andino y de Atacama —entre los UV más altos de la Tierra—, este ranking en directo enumera los {count} lugares con el UV más alto, actualizado cada hora.",
-    "leadEmpty": "¿Dónde es más intenso el UV en Chile ahora mismo, en Atacama o en el valle central? En cuanto lleguen las mediciones, este ranking en directo ordenará Antofagasta, Santiago, La Serena, Arica y más por índice UV."
+    "metaTitle": "Índice UV en Chile — el sol más fuerte del Atacama hacia el sur",
+    "metaDesc": "Ranking UV en directo para Chile: en el norte la mayor radiación ultravioleta jamás medida en superficie, en el extremo sur el agujero de ozono — revisado cada hora.",
+    "leadCity": "Chile se extiende por más de 4000 km de latitud, y ahora mismo {city} está bajo el sol más fuerte de todos ellos, con UV {value}. El Atacama guarda la radiación ultravioleta más alta jamás medida en la superficie terrestre: altitud, un cielo casi sin nubes y un aire tan seco que apenas queda nada que absorba la radiación. Muy al sur actúa el mecanismo contrario: en primavera, el agujero de ozono antártico puede desplazarse sobre Magallanes y elevar los valores donde nadie los espera. Los {count} más intensos se reordenan cada hora.",
+    "leadEmpty": "Del altiplano al estrecho de Magallanes, Chile recorre casi todos los regímenes ultravioleta que existen. En el momento en que empiecen los datos, Arica, Iquique, Antofagasta, La Serena, Santiago y Punta Arenas se ordenarán aquí por índice UV, el más duro primero."
   },
   "uv-index-ecuador": {
     "title": "Sol ecuatorial en Ecuador — Índice UV en directo",
@@ -2296,12 +2344,20 @@
     "leadEmpty": "¿Con qué fuerza trabaja hoy el sol sobre la sierra? En cuanto lleguen las mediciones, esta página en directo ordenará Quito, Ambato, Riobamba, Cuenca, Loja y otras ciudades por índice UV, con la más intensa arriba."
   },
   "uv-index-new-zealand": {
-    "title": "Índice UV en Nueva Zelanda — Ranking en directo",
+    "title": "El sol de Nueva Zelanda en aire limpio — índice UV en directo",
     "label": "Nueva Zelanda",
-    "metaTitle": "Índice UV en Nueva Zelanda — dónde el sol pega más fuerte en directo",
-    "metaDesc": "Ranking UV en directo para Nueva Zelanda: dónde el sol pega más fuerte ahora mismo —entre los más altos del mundo—, actualizado cada hora.",
-    "leadCity": "La radiación UV más intensa de Nueva Zelanda en este momento está en {city}, con un índice UV {value}. Bajo uno de los soles más limpios e intensos del planeta, este ranking en directo recoge los {count} lugares con el UV más alto, con actualización horaria.",
-    "leadEmpty": "¿Dónde es más intenso el UV en Nueva Zelanda ahora mismo, en el norte o en el sur alpino? En cuanto lleguen los datos, este ranking en directo ordenará por índice UV a Auckland, Christchurch, Napier, Nelson y muchos más."
+    "metaTitle": "Índice UV en Nueva Zelanda — el sol más fuerte, ciudad por ciudad",
+    "metaDesc": "Ranking UV en directo para Nueva Zelanda: aire limpio del océano Antártico, una capa de ozono más delgada y altitud alpina, ciudad por ciudad y revisado cada hora.",
+    "leadCity": "{city} soporta ahora mismo la radiación ultravioleta más fuerte de Nueva Zelanda, con UV {value}. Los picos de verano quedan aquí muy por encima de lo que marca la misma latitud en Europa, y la razón está en lo que falta: el océano Antártico entrega aire casi sin aerosoles, la capa de ozono por encima es más delgada, y en los Alpes del Sur la altitud y la nieve devuelven una segunda dosis desde abajo. Los {count} valores más altos figuran aquí y se reordenan cada hora.",
+    "leadEmpty": "El aire limpio es la razón de que el sol muerda tan fuerte aquí: entre el mar de Tasmania y el Pacífico hay poco polvo o bruma que lo atenúe. En cuanto lleguen los datos, Auckland, Napier, Nelson, Christchurch, Queenstown y más se ordenarán por índice UV, el más fuerte primero."
+  },
+  "uv-index-peru": {
+    "title": "UV en los Andes peruanos — índice en directo",
+    "label": "Perú",
+    "metaTitle": "Índice UV en Perú — el sol de la sierra en directo",
+    "metaDesc": "Ranking UV en directo para Perú: cuánto más duro trabaja el sol por encima de los 3000 m que en la costa cubierta de bruma, ciudad por ciudad, revisado cada hora.",
+    "leadCity": "{city} está ahora mismo bajo la radiación ultravioleta más intensa de Perú, con UV {value}. El país queda lo bastante cerca del ecuador para que el sol del mediodía esté casi vertical todos los meses del año, y la sierra le quita encima un tercio de la atmósfera: Cusco, Juliaca y Puno se levantan por encima de los 3300 m en aire fino y seco, con nevados que devuelven la radiación hacia arriba. En la costa, la garúa —esa capa de estratos que mantiene gris a Lima durante meses— es lo único que le quita filo de forma fiable. Los {count} valores más altos se reordenan cada hora.",
+    "leadEmpty": "Perú alberga tres soles distintos: una costa bajo nubes, una sierra donde se acaba el aire y la Amazonía al este. En cuanto lleguen los datos, Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima e Iquitos se ordenarán aquí por índice UV, el más fuerte primero."
   },
   "uv-index-south-africa": {
     "title": "Índice UV en Sudáfrica — Ranking en directo",

@@ -1719,13 +1719,37 @@
     "leadCity": "Amb {value} grans/m³, {city} suporta la càrrega de pol·len més alta de Bèlgica ara mateix. Els culpables habituals són el bedoll i les gramínies, que arriben dels camps del Condroz i dels prats de la vall del Sambre abans que els boscos de les Ardenes hi posin la seva part. Els recomptes de les {count} ciutats es recalculen cada hora.",
     "leadEmpty": "El pol·len és pitjor a les ciutats o al camp obert? Tan bon punt arribin els primers recomptes, Namur, Charleroi, Mons, Lovaina i altres s'ordenaran de la càrrega més alta cap avall."
   },
+  "pollen-denmark": {
+    "title": "Pol·len a Dinamarca — rànquing de concentració en directe",
+    "label": "Dinamarca",
+    "metaTitle": "Pol·len a Dinamarca — les càrregues més altes en directe",
+    "metaDesc": "Rànquing de pol·len en directe per a Dinamarca: gramínies, bedoll i el que el vent porta per damunt dels estrets, ciutat per ciutat i recomptat cada hora.",
+    "leadCity": "{city} encapçala el rànquing danès de pol·len amb {value} grans/m³. Enlloc del país el mar obert no queda lluny i no hi ha relleu darrere el qual arrecerar-se, de manera que el vent hi decideix molt: bona part del pol·len de bedoll que es compta en una primavera danesa no ha crescut mai a Dinamarca, sinó que va entrar pels estrets des de Suècia o des d'Alemanya pel sud. Les gramínies manen a l'estiu, i des de l'agost l'artemísia tanca l'any. Les {count} ciutats es recompten cada hora.",
+    "leadEmpty": "Plana, ventosa i envoltada d'aigua, Dinamarca importa bona part del pol·len que respira. Tan bon punt arribin els recomptes, Copenhaguen, Aarhus, Odense, Aalborg, Esbjerg, Randers i Roskilde s'ordenaran aquí de la càrrega més alta cap avall."
+  },
+  "pollen-finland": {
+    "title": "Pol·len a Finlàndia — rànquing de concentració en directe",
+    "label": "Finlàndia",
+    "metaTitle": "Pol·len a Finlàndia — on el bedoll arriba al màxim",
+    "metaDesc": "Rànquing de pol·len en directe per a Finlàndia: la temporada nòrdica curta i brusca i les càrregues que arriben del sud-est, actualitzat cada hora.",
+    "leadCity": "El pol·len més feixuc de Finlàndia és ara damunt de {city}, amb {value} grans/m³. La temporada nòrdica comença tard i després es comprimeix: passat el desglaç, el vern i el bedoll poden passar del no-res al màxim en pocs dies, sense la pujada llarga i suau que més al sud dona temps de preparar-se. El transport a llarga distància hi pesa més que gairebé enlloc: un corrent del sud pot fer pujar pol·len de bedoll dels països bàltics o de Rússia dies abans que els arbres finlandesos s'obrin. Els {count} recomptes més alts es refresquen cada hora.",
+    "leadEmpty": "Una primavera nòrdica curta dona a Finlàndia una temporada de pol·len curta i dura — i alguns anys arriba amb el vent abans que els arbres del país estiguin a punt. Tan bon punt arribin els recomptes, Hèlsinki, Espoo, Tampere, Turku, Jyväskylä, Kuopio i Oulu s'ordenaran aquí de la càrrega més alta cap avall."
+  },
   "pollen-france": {
-    "title": "Pol·len a França — Rànquing d'al·lèrgies en directe",
+    "title": "Pol·len a França — rànquing de concentració en directe",
     "label": "França",
-    "metaTitle": "Pol·len a França — on el recompte és més alt en directe",
-    "metaDesc": "Rànquing de pol·len en directe de França: on la càrrega al·lèrgica és més alta ara mateix, de la vall del Roine cap enfora, actualitzat cada hora.",
-    "leadCity": "Ara mateix, la càrrega de pol·len més alta de França és a {city}, amb {value} grans/m³. De la vall del Roine al sud-oest, aquest rànquing en directe recull les {count} ciutats amb el pitjor pol·len, actualitzat cada hora.",
-    "leadEmpty": "On és pitjor el pol·len a França ara mateix, a la vall del Roine o al sud-oest? Quan arribin les lectures, aquest rànquing en directe ordenarà Lió, Bordeus, Tolosa de Llenguadoc, París i més per recompte de pol·len."
+    "metaTitle": "Pol·len a França — xiprer, bedoll i ambrosia del Roine",
+    "metaDesc": "Rànquing de pol·len en directe per a França: tres temporades encavalcades —xiprer provençal, bedoll del nord i ambrosia del corredor del Roine—, recomptades cada hora.",
+    "leadCity": "{city} suporta en aquest moment la càrrega de pol·len més alta de França, {value} grans/m³. França són en realitat tres temporades al·lèrgiques en un sol país: a la Provença el xiprer omple l'aire ja al febrer, a l'abril el bedoll es queda el nord i l'est, i des de l'agost l'ambrosia que ha colonitzat el corredor del Roine al voltant de Lió i de Valença produeix un dels recomptes de final d'estiu més alts de l'Europa occidental. Les {count} ciutats es recompten cada hora.",
+    "leadEmpty": "Xiprer a la Provença, bedoll al nord, ambrosia Roine avall: el calendari pol·línic francès poques vegades deixa un mes tranquil. Tan bon punt arribin els recomptes, Lió, Valença, París, Bordeus, Tolosa de Llenguadoc, Marsella i més s'ordenaran aquí de la càrrega més alta cap avall."
+  },
+  "pollen-hungary": {
+    "title": "Pol·len a Hongria — rànquing d'ambrosia en directe",
+    "label": "Hongria",
+    "metaTitle": "Pol·len a Hongria — on la concentració d'ambrosia és més alta",
+    "metaDesc": "Rànquing de pol·len en directe per a Hongria: quines ciutats de la Gran Plana i de la conca dels Carpats suporten la càrrega més alta ara mateix, recomptades cada hora.",
+    "leadCity": "Amb {value} grans/m³, {city} suporta ara mateix la càrrega de pol·len més alta d'Hongria. Cap país d'Europa no conviu amb l'ambrosia com aquest: els marges de camp de la Gran Plana acullen les poblacions d'ambrosia més denses del continent, i des de mitjan agost la conca dels Carpats —una cubeta tancada per muntanyes a tots els costats— manté la càrrega suspesa damunt de les ciutats en comptes de deixar que el vent l'endugui. El vern i el bedoll al març i les gramínies al juny omplen la resta del calendari. Les {count} ciutats més afectades es recompten cada hora.",
+    "leadEmpty": "La sensibilització a l'ambrosia està més estesa a Hongria que gairebé enlloc més d'Europa, i la plana que la cria comença a alliberar-ne a l'agost. Tan bon punt arribin els recomptes, Budapest, Szeged, Kecskemét, Debrecen, Pécs, Győr i Miskolc s'ordenaran aquí de la càrrega més alta cap avall."
   },
   "pollen-japan": {
     "title": "Pol·len al Japó — Rànquing d'al·lèrgies en directe",
@@ -1734,6 +1758,30 @@
     "metaDesc": "Rànquing de pol·len en directe del Japó: on la càrrega de febre del fenc és més alta ara mateix, amb el pol·len de cedre i xiprer al màxim, actualitzat cada hora.",
     "leadCity": "La càrrega de pol·len més alta del Japó en aquest moment és a {city}, amb {value} grans/m³. Amb el pol·len de sugi (cedre) i hinoki (xiprer) escampant-se pel país, aquest rànquing en directe recull les {count} ciutats amb el pitjor pol·len, actualitzat cada hora.",
     "leadEmpty": "On és pitjor el pol·len del Japó ara mateix, a Kanto o a l'oest? Quan arribin les lectures, aquest rànquing en directe ordenarà Tòquio, Osaka, Nagoya, Fukuoka i més per concentració de pol·len."
+  },
+  "pollen-norway": {
+    "title": "Pol·len a Noruega — rànquing de concentració en directe",
+    "label": "Noruega",
+    "metaTitle": "Pol·len a Noruega — on la concentració és més alta ara mateix",
+    "metaDesc": "Rànquing de pol·len en directe per a Noruega: com la temporada del bedoll enfila els vessants de les valls i quines localitats suporten la càrrega més alta en aquest moment.",
+    "leadCity": "Ara mateix és {city} qui suporta la càrrega de pol·len més alta de Noruega, {value} grans/m³. Aquí l'altitud fa el que en altres llocs fa la latitud: el bedoll floreix primer al fons de l'Oslofjord i després enfila els vessants setmana rere setmana, de manera que una localitat vora l'aigua pot haver passat el màxim mentre un poble unes quantes centenes de metres més amunt a la mateixa vall encara no ha començat. Al cinturó de bedoll de muntanya del nord la temporada s'allarga fins al juliol. Les {count} localitats més afectades es recalculen cada hora.",
+    "leadEmpty": "A Noruega la temporada de pol·len es mesura tant en metres d'altitud com en setmanes de calendari. Tan bon punt arribin les lectures, Oslo, Drammen, Kristiansand, Stavanger, Bergen, Trondheim i Tromsø s'ordenaran aquí de la càrrega més alta cap avall."
+  },
+  "pollen-poland": {
+    "title": "Pol·len a Polònia — rànquing de concentració en directe",
+    "label": "Polònia",
+    "metaTitle": "Pol·len a Polònia — les concentracions més altes ciutat per ciutat",
+    "metaDesc": "Rànquing de pol·len en directe per a Polònia: bedoll, gramínies i el vent continental que hi suma, ciutat per ciutat i actualitzat cada hora.",
+    "leadCity": "El pol·len més feixuc de Polònia és ara damunt de {city}, amb {value} grans/m³. És una temporada de plana i va de pressa: l'avellaner i el vern obren al febrer, el bedoll es queda tot el país en quinze dies d'abril, i les gramínies aguanten les planes de Masòvia i de la Gran Polònia fins ben entrat el juny. Com que cap a l'est no hi ha res que faci de barrera, un corrent continental pot dipositar pol·len de bedoll vingut de l'altre costat de la frontera damunt del que els arbres locals ja alliberen. Els {count} recomptes més alts es refresquen cada hora.",
+    "leadEmpty": "La primavera polonesa arriba de cop, i el bedoll hi arriba amb ella. Tan bon punt passin els recomptes, Varsòvia, Cracòvia, Łódź, Breslau, Poznań, Gdańsk i Lublin s'ordenaran aquí de la càrrega de pol·len més alta cap avall."
+  },
+  "pollen-sweden": {
+    "title": "Pol·len a Suècia — rànquing de la temporada del bedoll",
+    "label": "Suècia",
+    "metaTitle": "Pol·len a Suècia — on la concentració de bedoll és més alta",
+    "metaDesc": "Rànquing de pol·len en directe per a Suècia: l'onada de bedoll que puja d'Escània fins a Norrland, ciutat per ciutat, recomptada cada hora.",
+    "leadCity": "{city} suporta en aquest moment la càrrega de pol·len més alta de Suècia, {value} grans/m³. Cap espècie no decideix la temporada sueca com el bedoll, i el país és prou llarg perquè la mateixa onada de floració trigui unes sis setmanes a anar d'Escània als boscos de bedoll de Norrland: el sud pot haver acabat mentre el nord encara no ha començat. Les gramínies segueixen fins a mig estiu, i un corrent del sud damunt del Bàltic pot lliurar una càrrega que aquí no ha crescut mai. Els {count} recomptes més alts es reordenen cada hora.",
+    "leadEmpty": "La temporada de pol·len sueca viatja cap al nord, així que on pica més fort depèn tant de la setmana com del lloc. Tan bon punt arribin els recomptes, Malmö, Göteborg, Estocolm, Uppsala, Örebro, Sundsvall i Umeå s'ordenaran aquí de la càrrega més alta cap avall."
   },
   "pollen-uk": {
     "title": "Pol·len al Regne Unit — Rànquing d'al·lèrgies en directe",
@@ -2288,12 +2336,12 @@
     "leadEmpty": "On són més càlides les nits als Emirats ara mateix — a la costa humida del Golf o al desert interior? Tan bon punt arriben les dades, aquesta classificació en directe ordena Dubai, Abu Dhabi, Sharjah, Al Ain i més per mínima nocturna."
   },
   "uv-index-australia": {
-    "title": "Índex UV a Austràlia — Rànquing en directe",
+    "title": "El sol australià — rànquing de l'índex UV en directe",
     "label": "Austràlia",
-    "metaTitle": "Índex UV a Austràlia — on el sol és més intens en directe",
-    "metaDesc": "Rànquing d'UV en directe d'Austràlia: on el sol és més intens ara mateix, del nord tropical a l'interior, actualitzat cada hora.",
-    "leadCity": "Ara mateix, l'UV més intens d'Austràlia és a {city}, amb un UV {value}. Sota el sol implacable d'Austràlia, del nord tropical a l'interior, aquest rànquing en directe recull les {count} ciutats amb l'UV més alt, actualitzat cada hora.",
-    "leadEmpty": "On és més intens l'UV a Austràlia ara mateix, al nord tropical o a l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Darwin, Brisbane, Perth, Alice Springs i més per índex UV."
+    "metaTitle": "Índex UV a Austràlia — on el sol crema més fort",
+    "metaDesc": "Rànquing UV en directe per a Austràlia: per què el sol de l'estiu austral marca més alt que l'europeu, i quines ciutats són sota la radiació més intensa.",
+    "leadCity": "La radiació ultraviolada més esmolada d'Austràlia és en aquest moment damunt de {city}, UV {value}. Aquí s'hi sumen tres coses: l'estiu austral cau les setmanes en què la Terra és més a prop del Sol, la columna d'ozó damunt d'aquest hemisferi és més prima que la que cobreix Europa, i l'aire que ve de l'interior gairebé no arrossega boirina industrial capaç de dispersar la radiació. Els {count} valors més alts es reordenen cada hora.",
+    "leadEmpty": "Austràlia mesura el seu sol en minuts fins a la cremada, no en hores de sol. Tan bon punt arribin les lectures, Darwin, Cairns, Brisbane, Perth, Alice Springs i la resta s'ordenaran aquí per índex UV, el més dur al capdavant."
   },
   "uv-index-bolivia": {
     "title": "UV d'altitud a Bolívia — Rànquing en directe",
@@ -2304,12 +2352,12 @@
     "leadEmpty": "Pocs llocs habitats són tan alts com l'altiplà bolivià, i per damunt de la serralada Occidental encara hi queda menys aire per esmorteir el sol. El Alto, La Paz, Potosí, Sucre i Tarija ompliran aquesta pàgina tan bon punt comencin les lectures, amb el sol més ferotge al davant."
   },
   "uv-index-chile": {
-    "title": "Índex UV a Xile — Rànquing en directe",
+    "title": "Índex UV a Xile — de l'Atacama a Magallanes",
     "label": "Xile",
-    "metaTitle": "Índex UV a Xile — on el sol és més intens en directe",
-    "metaDesc": "Rànquing d'UV en directe de Xile: on el sol és més intens ara mateix —entre els UV més alts de la Terra—, de l'Atacama cap al sud, actualitzat cada hora.",
-    "leadCity": "L'UV més intens de Xile ara mateix és a {city}, amb UV {value}. Sota el sol intens dels Andes i l'Atacama —entre els UV més alts de la Terra—, aquest rànquing en directe recull els {count} llocs amb l'UV més alt, actualitzat cada hora.",
-    "leadEmpty": "On és més intens l'UV de Xile ara mateix, a l'Atacama o a la vall central? Quan arribin les lectures, aquest rànquing en directe ordenarà Antofagasta, Santiago, La Serena, Arica i més per índex UV."
+    "metaTitle": "Índex UV a Xile — el sol més fort de l'Atacama cap al sud",
+    "metaDesc": "Rànquing UV en directe per a Xile: al nord la radiació ultraviolada més alta mesurada mai en superfície, a l'extrem sud el forat d'ozó — revisat cada hora.",
+    "leadCity": "Xile s'estén per més de 4000 km de latitud, i ara mateix és {city} qui és sota el sol més fort de tots, amb un índex UV de {value}. L'Atacama guarda la radiació ultraviolada més alta mesurada mai a la superfície terrestre: altitud, un cel gairebé sense núvols i un aire tan sec que amb prou feines queda res que absorbeixi la radiació. Molt al sud hi actua el mecanisme contrari — a la primavera, el forat d'ozó antàrtic pot desplaçar-se damunt de Magallanes i apujar els valors on ningú no els espera. Els {count} més intensos es reordenen cada hora.",
+    "leadEmpty": "De l'altiplà fins a l'estret de Magallanes, Xile recorre gairebé tots els règims ultraviolats que existeixen. En el moment en què comencin les lectures, Arica, Iquique, Antofagasta, La Serena, Santiago i Punta Arenas s'ordenaran aquí per índex UV, el més dur al capdavant."
   },
   "uv-index-ecuador": {
     "title": "Sol equatorial a l'Equador — Índex UV en directe",
@@ -2320,12 +2368,20 @@
     "leadEmpty": "Amb quina força treballa avui el sol sobre la serra andina? Tan bon punt arribin les lectures, aquesta pàgina en directe ordenarà Quito, Ambato, Riobamba, Cuenca, Loja i altres ciutats per índex UV, amb el més intens al capdamunt."
   },
   "uv-index-new-zealand": {
-    "title": "Índex UV a Nova Zelanda — Rànquing en directe",
+    "title": "El sol de Nova Zelanda en aire net — índex UV en directe",
     "label": "Nova Zelanda",
-    "metaTitle": "Índex UV a Nova Zelanda — on el sol és més intens en directe",
-    "metaDesc": "Rànquing d'UV en directe de Nova Zelanda: on el sol és més intens ara mateix —entre els més alts del món—, actualitzat cada hora.",
-    "leadCity": "Ara mateix, l'UV més intens de Nova Zelanda és a {city}, amb un UV {value}. Sota un dels sols més nítids i intensos de la Terra, aquest rànquing en directe recull els {count} llocs amb l'UV més alt, actualitzat cada hora.",
-    "leadEmpty": "On és més intens l'UV a Nova Zelanda ara mateix, al nord o al sud alpí? Quan arribin les lectures, aquest rànquing en directe ordenarà Auckland, Christchurch, Napier, Nelson i més per índex UV."
+    "metaTitle": "Índex UV a Nova Zelanda — el sol més fort, ciutat per ciutat",
+    "metaDesc": "Rànquing UV en directe per a Nova Zelanda: aire net de l'oceà Antàrtic, una capa d'ozó més prima i altitud alpina, ciutat per ciutat i revisat cada hora.",
+    "leadCity": "{city} suporta ara mateix la radiació ultraviolada més forta de Nova Zelanda, amb un índex UV de {value}. Els màxims d'estiu queden aquí molt per damunt del que marca la mateixa latitud a Europa, i la raó és el que hi falta: l'oceà Antàrtic lliura aire gairebé sense aerosols, la capa d'ozó de sobre és més prima, i als Alps del Sud l'altitud i la neu retornen una segona dosi des de baix. Els {count} valors més alts són aquí i es reordenen cada hora.",
+    "leadEmpty": "L'aire net és la raó que el sol hi mossegui tan fort: entre el mar de Tasmània i el Pacífic hi ha poca pols o boirina que l'atenuï. Tan bon punt arribin les lectures, Auckland, Napier, Nelson, Christchurch, Queenstown i més s'ordenaran per índex UV, el més fort al capdavant."
+  },
+  "uv-index-peru": {
+    "title": "UV als Andes peruans — índex en directe",
+    "label": "Perú",
+    "metaTitle": "Índex UV al Perú — el sol de la serra en directe",
+    "metaDesc": "Rànquing UV en directe per al Perú: quant més fort treballa el sol per damunt dels 3000 m que a la costa coberta de boira, ciutat per ciutat, revisat cada hora.",
+    "leadCity": "{city} es troba ara mateix sota la radiació ultraviolada més intensa del Perú, amb un índex UV de {value}. El país queda prou a prop de l'equador perquè el sol del migdia estigui gairebé vertical tots els mesos de l'any, i la serra encara li treu per sobre un terç de l'atmosfera: Cusco, Juliaca i Puno s'alcen per damunt dels 3300 m en aire prim i sec, amb nevats que retornen la radiació cap amunt. A la costa, la garúa —la capa d'estrats que manté Lima grisa durant mesos— és l'única cosa que li lleva el fil de manera fiable. Els {count} valors més alts es reordenen cada hora.",
+    "leadEmpty": "El Perú acull tres sols diferents: una costa sota els núvols, una serra on s'acaba l'aire i l'Amazònia a l'est. Tan bon punt arribin les lectures, Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima i Iquitos s'ordenaran aquí per índex UV, el més fort al capdavant."
   },
   "uv-index-south-africa": {
     "title": "Índex UV a Sud-àfrica — Rànquing en directe",

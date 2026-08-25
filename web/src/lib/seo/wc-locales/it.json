@@ -1719,13 +1719,37 @@
     "leadCity": "Il carico di polline più pesante del Belgio grava adesso su {city}, con {value} granuli/m³. I responsabili di solito sono betulla e graminacee, che si sollevano dalle campagne del Condroz e dai prati della valle della Sambre prima che le foreste delle Ardenne aggiungano il proprio; le concentrazioni di tutte le {count} città vengono ricalcolate ogni ora.",
     "leadEmpty": "Il polline è peggiore in città o fuori, sui campi? Non appena arriveranno i primi conteggi, Namur, Charleroi, Mons, Lovanio e altre località saranno ordinate a partire dal carico più pesante."
   },
+  "pollen-denmark": {
+    "title": "Polline in Danimarca — classifica delle concentrazioni in diretta",
+    "label": "Danimarca",
+    "metaTitle": "Polline in Danimarca — le concentrazioni più pesanti in diretta",
+    "metaDesc": "Classifica pollinica in diretta per la Danimarca: graminacee, betulla e ciò che il vento porta oltre gli stretti, città per città e ricontata ogni ora.",
+    "leadCity": "{city} guida la classifica pollinica danese con {value} granuli/m³. Da nessuna parte qui il mare aperto è lontano e non c'è rilievo dietro cui ripararsi, così il vento decide molto: buona parte del polline di betulla contato in una primavera danese non è mai cresciuto in Danimarca, ma è arrivato oltre gli stretti dalla Svezia o da sud dalla Germania. Le graminacee comandano l'estate, e da agosto l'artemisia chiude l'anno. Tutte le {count} città vengono ricontate ogni ora.",
+    "leadEmpty": "Piatta, ventosa e circondata dall'acqua, la Danimarca importa una buona parte del polline che respira. Appena arrivano le conte, Copenaghen, Aarhus, Odense, Aalborg, Esbjerg, Randers e Roskilde vengono ordinate qui dal carico più pesante in giù."
+  },
+  "pollen-finland": {
+    "title": "Polline in Finlandia — classifica delle concentrazioni in diretta",
+    "label": "Finlandia",
+    "metaTitle": "Polline in Finlandia — dove la betulla tocca il picco",
+    "metaDesc": "Classifica pollinica in diretta per la Finlandia: la stagione nordica breve e brusca e i carichi che arrivano da sud-est, aggiornata ogni ora.",
+    "leadCity": "Il polline più pesante della Finlandia sta ora sopra {city}, con {value} granuli/m³. La stagione nordica comincia tardi e poi si comprime: passato il disgelo, ontano e betulla possono passare dal nulla al picco in pochi giorni, senza quella lunga salita graduale che più a sud lascia il tempo di prepararsi. Il trasporto a lunga distanza qui pesa più che quasi ovunque — una corrente da sud può portare su polline di betulla dai paesi baltici o dalla Russia giorni prima che gli alberi finlandesi si aprano. Le {count} concentrazioni più alte vengono aggiornate ogni ora.",
+    "leadEmpty": "Una primavera nordica breve regala alla Finlandia una stagione pollinica breve e dura — e certi anni arriva col vento prima che gli alberi del paese siano pronti. Appena arrivano le conte, Helsinki, Espoo, Tampere, Turku, Jyväskylä, Kuopio e Oulu vengono ordinate qui dal carico più pesante in giù."
+  },
   "pollen-france": {
-    "title": "Pollini in Francia — classifica allergie in tempo reale",
+    "title": "Polline in Francia — classifica delle concentrazioni in diretta",
     "label": "Francia",
-    "metaTitle": "Pollini in Francia — dove la concentrazione è più alta in diretta",
-    "metaDesc": "Classifica dei pollini in tempo reale per la Francia: dove il carico allergenico è più alto in questo momento, dalla valle del Rodano in poi, aggiornata ogni ora.",
-    "leadCity": "In questo momento il carico pollinico più alto della Francia è a {city}, con {value} grains/m³. Dalla valle del Rodano al sud-ovest, questa classifica in tempo reale elenca le {count} città con i pollini peggiori, aggiornata ogni ora.",
-    "leadEmpty": "Dove sono peggiori i pollini in Francia in questo momento — nella valle del Rodano o nel sud-ovest? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Lione, Bordeaux, Tolosa, Parigi e altre città per concentrazione di pollini."
+    "metaTitle": "Polline in Francia — cipresso, betulla e ambrosia del Rodano",
+    "metaDesc": "Classifica pollinica in diretta per la Francia: tre stagioni sovrapposte — cipresso provenzale, betulla del nord e ambrosia del corridoio rodaniano — ricontate ogni ora.",
+    "leadCity": "{city} regge in questo momento il carico pollinico più pesante di Francia, {value} granuli/m³. La Francia è in realtà tre stagioni allergiche in un solo paese: in Provenza il cipresso riempie l'aria già a febbraio, ad aprile la betulla si prende il nord e l'est, e da agosto l'ambrosia che ha colonizzato il corridoio rodaniano intorno a Lione e Valence produce una delle conte di fine estate più pesanti dell'Europa occidentale. Tutte le {count} città vengono ricontate ogni ora.",
+    "leadEmpty": "Cipresso in Provenza, betulla al nord, ambrosia lungo il Rodano: il calendario pollinico francese lascia raramente un mese tranquillo. Appena arrivano le conte, Lione, Valence, Parigi, Bordeaux, Tolosa, Marsiglia e altre vengono ordinate qui dal carico più pesante in giù."
+  },
+  "pollen-hungary": {
+    "title": "Polline in Ungheria — classifica live dell'ambrosia",
+    "label": "Ungheria",
+    "metaTitle": "Polline in Ungheria — dove la conta di ambrosia è più alta",
+    "metaDesc": "Classifica pollinica in diretta per l'Ungheria: quali città della Grande Pianura e del bacino dei Carpazi reggono il carico più pesante adesso, ricontate ogni ora.",
+    "leadCity": "Con {value} granuli/m³, {city} regge in questo momento il carico pollinico più pesante d'Ungheria. Nessun paese in Europa convive con l'ambrosia come questo: i margini dei campi della Grande Pianura ospitano i popolamenti di ambrosia più fitti del continente, e da metà agosto il bacino dei Carpazi — una conca chiusa da montagne su ogni lato — tiene il carico sospeso sopra le città invece di lasciare che il vento lo porti via. Ontano e betulla a marzo e graminacee a giugno riempiono il resto del calendario. Le {count} città più colpite vengono ricontate ogni ora.",
+    "leadEmpty": "La sensibilizzazione all'ambrosia è più diffusa in Ungheria che quasi ovunque altrove in Europa, e la pianura che la coltiva comincia a rilasciare in agosto. Appena arrivano le conte, Budapest, Szeged, Kecskemét, Debrecen, Pécs, Győr e Miskolc vengono ordinate qui dal carico più pesante in giù."
   },
   "pollen-japan": {
     "title": "Polline in Giappone — Classifica allergie in diretta",
@@ -1734,6 +1758,30 @@
     "metaDesc": "Classifica del polline in tempo reale per il Giappone: dove il carico da febbre da fieno è più alto in questo momento, mentre il polline di cedro e cipresso raggiunge il picco, aggiornata ogni ora.",
     "leadCity": "In questo momento la maggiore concentrazione di polline in Giappone si registra a {city}, con {value} granuli/m³. Mentre il polline di sugi (cedro) e hinoki (cipresso) invade il Paese, questa classifica in diretta elenca le {count} città con il polline peggiore, aggiornata ogni ora.",
     "leadEmpty": "Dove il polline è peggiore in Giappone in questo momento, nel Kanto o a ovest? Appena arrivano i dati, questa classifica in diretta ordina Tokyo, Osaka, Nagoya, Fukuoka e altre città per concentrazione di polline."
+  },
+  "pollen-norway": {
+    "title": "Polline in Norvegia — classifica delle concentrazioni in diretta",
+    "label": "Norvegia",
+    "metaTitle": "Polline in Norvegia — dove la concentrazione è più alta adesso",
+    "metaDesc": "Classifica pollinica in diretta per la Norvegia: come la stagione della betulla risale i fianchi delle valli e quali località reggono il carico più pesante in questo momento.",
+    "leadCity": "In questo momento è {city} a reggere il carico pollinico più pesante della Norvegia, {value} granuli/m³. Qui l'altitudine fa quello che altrove fa la latitudine: la betulla fiorisce prima in fondo all'Oslofjord e poi risale i fianchi delle valli settimana dopo settimana, così che una località sull'acqua può aver superato il picco mentre un paese qualche centinaio di metri più in alto nella stessa valle non ha ancora cominciato. Nella fascia di betulla montana del nord la stagione si allunga fino a luglio. Le {count} località più colpite vengono ricalcolate ogni ora.",
+    "leadEmpty": "In Norvegia la stagione pollinica si misura tanto in metri di quota quanto in settimane di calendario. Appena arrivano le misure, Oslo, Drammen, Kristiansand, Stavanger, Bergen, Trondheim e Tromsø vengono ordinate qui dal carico più pesante in giù."
+  },
+  "pollen-poland": {
+    "title": "Polline in Polonia — classifica delle concentrazioni in diretta",
+    "label": "Polonia",
+    "metaTitle": "Polline in Polonia — le concentrazioni più alte città per città",
+    "metaDesc": "Classifica pollinica in diretta per la Polonia: betulla, graminacee e il vento continentale che aggiunge a entrambe, città per città e aggiornata ogni ora.",
+    "leadCity": "Il polline più pesante della Polonia sta ora sopra {city}, con {value} granuli/m³. È una stagione di pianura e corre veloce: nocciolo e ontano aprono a febbraio, la betulla si prende l'intero paese in una quindicina di giorni ad aprile, e le graminacee tengono le pianure della Masovia e della Grande Polonia fino a giugno inoltrato. Poiché verso est non c'è nulla a fare da ostacolo, una corrente continentale può depositare polline di betulla portato da oltre confine sopra quello che gli alberi locali già rilasciano. Le {count} concentrazioni più alte vengono aggiornate ogni ora.",
+    "leadEmpty": "La primavera polacca arriva di colpo, e la betulla arriva con lei. Appena passano le conte, Varsavia, Cracovia, Łódź, Breslavia, Poznań, Danzica e Lublino vengono ordinate qui dal carico pollinico più pesante in giù."
+  },
+  "pollen-sweden": {
+    "title": "Polline in Svezia — classifica live della stagione della betulla",
+    "label": "Svezia",
+    "metaTitle": "Polline in Svezia — dove la conta di betulla è più alta",
+    "metaDesc": "Classifica pollinica in diretta per la Svezia: l'onda di betulla che risale dalla Scania al Norrland, città per città, ricontata ogni ora.",
+    "leadCity": "{city} regge in questo momento il carico pollinico più pesante di Svezia, {value} granuli/m³. Nessuna specie decide la stagione svedese come la betulla, e il paese è abbastanza lungo perché la stessa onda di fioritura impieghi circa sei settimane per andare dalla Scania alle betullete del Norrland: il sud può aver finito mentre il nord non ha ancora cominciato. Le graminacee seguono fino a mezza estate, e una corrente da sud sul Baltico può consegnare un carico che qui non è mai cresciuto. Le {count} concentrazioni più alte vengono riordinate ogni ora.",
+    "leadEmpty": "La stagione pollinica svedese viaggia verso nord, quindi dove colpisce più forte dipende tanto dalla settimana quanto dal luogo. Appena arrivano le conte, Malmö, Göteborg, Stoccolma, Uppsala, Örebro, Sundsvall e Umeå vengono ordinate qui dal carico più pesante in giù."
   },
   "pollen-uk": {
     "title": "Polline nel Regno Unito — Classifica allergie in diretta",
@@ -2288,12 +2336,12 @@
     "leadEmpty": "Dove le notti sono più calde negli Emirati adesso — sulla costa umida del Golfo o nel deserto interno? Appena arrivano i dati, questa classifica in diretta ordina Dubai, Abu Dhabi, Sharjah, Al Ain e altri per minima notturna."
   },
   "uv-index-australia": {
-    "title": "Indice UV in Australia — classifica in tempo reale",
+    "title": "Il sole australiano — classifica live dell'indice UV",
     "label": "Australia",
-    "metaTitle": "Indice UV in Australia — dove il sole è più forte in diretta",
-    "metaDesc": "Classifica UV in tempo reale per l'Australia: dove il sole è più forte in questo momento, dal nord tropicale all'entroterra, aggiornata ogni ora.",
-    "leadCity": "In questo momento l'UV più forte dell'Australia è a {city}, con UV {value}. Sotto il sole cocente dell'Australia, dal nord tropicale all'entroterra, questa classifica in tempo reale elenca le {count} città con l'UV più elevato, aggiornata ogni ora.",
-    "leadEmpty": "Dov'è più forte l'UV dell'Australia in questo momento — nel nord tropicale o nell'entroterra? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Darwin, Brisbane, Perth, Alice Springs e altre città per indice UV."
+    "metaTitle": "Indice UV in Australia — dove il sole brucia più forte",
+    "metaDesc": "Classifica UV in diretta per l'Australia: perché il sole dell'estate australe segna più in alto di quello europeo, e quali città stanno sotto la radiazione più intensa.",
+    "leadCity": "L'ultravioletto più tagliente dell'Australia sta in questo momento sopra {city}, UV {value}. Qui si sommano tre cose: l'estate australe cade nelle settimane in cui la Terra è più vicina al Sole, la colonna di ozono su questo emisfero è più sottile di quella sull'Europa, e l'aria che arriva dall'interno non porta quasi foschia industriale capace di disperdere la radiazione. I {count} valori più alti vengono riordinati ogni ora.",
+    "leadEmpty": "L'Australia misura il suo sole in minuti alla scottatura, non in ore di soleggiamento. Appena arrivano le misure, Darwin, Cairns, Brisbane, Perth, Alice Springs e le altre vengono ordinate qui per indice UV, dalla più dura in giù."
   },
   "uv-index-bolivia": {
     "title": "UV in quota in Bolivia — Classifica in diretta",
@@ -2304,12 +2352,12 @@
     "leadEmpty": "Pochi luoghi abitati stanno in alto quanto l'altiplano boliviano, e sopra la Cordigliera Occidentale resta ancora meno aria a smorzare il sole. El Alto, La Paz, Potosí, Sucre e Tarija riempiranno questa pagina appena inizieranno le misure, con il sole più feroce in testa."
   },
   "uv-index-chile": {
-    "title": "Indice UV in Cile — Classifica in diretta",
+    "title": "Indice UV in Cile — dall'Atacama a Magallanes",
     "label": "Cile",
-    "metaTitle": "Indice UV in Cile — dove il sole è più intenso in diretta",
-    "metaDesc": "Classifica dell'indice UV in tempo reale per il Cile: dove il sole è più intenso in questo momento — tra i valori UV più alti al mondo, dall'Atacama verso sud — aggiornata ogni ora.",
-    "leadCity": "In questo momento l'UV più intenso in Cile è a {city}, con indice UV {value}. Sotto l'intenso sole delle Ande e dell'Atacama — tra i valori UV più alti della Terra — questa classifica in diretta elenca le {count} località con l'indice UV più elevato, aggiornata ogni ora.",
-    "leadEmpty": "Dove l'UV è più intenso in Cile in questo momento, nell'Atacama o nella valle centrale? Appena arrivano i dati, questa classifica in diretta ordina Antofagasta, Santiago, La Serena, Arica e altre località per indice UV."
+    "metaTitle": "Indice UV in Cile — il sole più forte dall'Atacama verso sud",
+    "metaDesc": "Classifica UV in diretta per il Cile: a nord la più alta radiazione ultravioletta mai misurata al suolo, all'estremo sud il buco dell'ozono — riverificata ogni ora.",
+    "leadCity": "Il Cile si allunga per più di 4000 km di latitudine, e in questo momento è {city} a stare sotto il sole più forte di tutti, con un indice UV di {value}. L'Atacama detiene la più alta radiazione ultravioletta mai misurata alla superficie terrestre: quota, un cielo quasi senza nubi e aria così secca che resta ben poco ad assorbire la radiazione. Molto più a sud vale il meccanismo opposto — in primavera il buco dell'ozono antartico può spostarsi sopra Magallanes e alzare i valori dove nessuno se li aspetta. I {count} più intensi vengono riordinati ogni ora.",
+    "leadEmpty": "Dall'altiplano fino allo stretto di Magellano, il Cile attraversa quasi ogni regime ultravioletto esistente. Nel momento in cui iniziano le misure, Arica, Iquique, Antofagasta, La Serena, Santiago e Punta Arenas vengono ordinate qui per indice UV, dalla più dura in giù."
   },
   "uv-index-ecuador": {
     "title": "Sole equatoriale in Ecuador — Indice UV in diretta",
@@ -2320,12 +2368,20 @@
     "leadEmpty": "Quanto lavora il sole sulla sierra oggi? Appena arrivano i dati, questa pagina in diretta ordina Quito, Ambato, Riobamba, Cuenca, Loja e altre città per indice UV, con il più forte in cima."
   },
   "uv-index-new-zealand": {
-    "title": "Indice UV in Nuova Zelanda — classifica in tempo reale",
+    "title": "Il sole neozelandese nell'aria pulita — indice UV in diretta",
     "label": "Nuova Zelanda",
-    "metaTitle": "Indice UV in Nuova Zelanda — dove il sole è più forte in diretta",
-    "metaDesc": "Classifica UV in tempo reale per la Nuova Zelanda: dove il sole è più forte in questo momento — tra i valori UV più alti al mondo — aggiornata ogni ora.",
-    "leadCity": "In questo momento l'UV più forte della Nuova Zelanda è a {city}, con UV {value}. Sotto uno dei soli più limpidi e intensi della Terra, questa classifica in tempo reale elenca le {count} località con l'UV più elevato, aggiornata ogni ora.",
-    "leadEmpty": "Dov'è più forte l'UV della Nuova Zelanda in questo momento — al nord o nel sud alpino? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Auckland, Christchurch, Napier, Nelson e altre località per indice UV."
+    "metaTitle": "Indice UV in Nuova Zelanda — il sole più forte, città per città",
+    "metaDesc": "Classifica UV in diretta per la Nuova Zelanda: aria pulita dall'oceano Antartico, uno strato di ozono più sottile e quota alpina, città per città e riverificata ogni ora.",
+    "leadCity": "{city} regge in questo momento l'ultravioletto più forte della Nuova Zelanda, con un indice UV di {value}. I picchi estivi qui stanno ben sopra quello che la stessa latitudine misura in Europa, e la ragione è ciò che manca: l'oceano Antartico consegna aria quasi priva di aerosol, lo strato di ozono sopra è più sottile, e nelle Alpi Meridionali quota e neve rimandano una seconda dose dal basso. I {count} valori più alti stanno qui e vengono riordinati ogni ora.",
+    "leadEmpty": "È l'aria pulita la ragione per cui il sole morde così forte qui: fra il mar di Tasman e il Pacifico c'è poca polvere o foschia ad attenuarlo. Appena arrivano le misure, Auckland, Napier, Nelson, Christchurch, Queenstown e altre vengono ordinate per indice UV, dal sole più forte in giù."
+  },
+  "uv-index-peru": {
+    "title": "UV sulle Ande peruviane — indice in diretta",
+    "label": "Perù",
+    "metaTitle": "Indice UV in Perù — il sole della sierra in classifica live",
+    "metaDesc": "Classifica UV in diretta per il Perù: quanto lavora più duro il sole sopra i 3000 m rispetto alla costa avvolta dalla foschia, città per città, riverificata ogni ora.",
+    "leadCity": "{city} si trova in questo momento sotto l'ultravioletto più intenso del Perù, con un indice UV di {value}. Il paese è abbastanza vicino all'equatore perché il sole di mezzogiorno stia quasi a picco in ogni mese dell'anno, e la sierra toglie per giunta un terzo dell'atmosfera: Cusco, Juliaca e Puno stanno sopra i 3300 m in aria sottile e secca, con nevai che rimandano la radiazione verso l'alto. Sulla costa la garúa, quello strato di stratocumuli che tiene Lima grigia per mesi, è l'unica cosa che ne smussa davvero la punta. I {count} valori più alti vengono riordinati ogni ora.",
+    "leadEmpty": "Il Perù custodisce tre soli diversi: una costa sotto le nubi, una sierra dove l'aria finisce e l'Amazzonia a est. Appena arrivano le misure, Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima e Iquitos vengono ordinate qui per indice UV, dal sole più forte in giù."
   },
   "uv-index-south-africa": {
     "title": "Indice UV in Sudafrica — Classifica in diretta",
