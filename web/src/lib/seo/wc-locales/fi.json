@@ -351,6 +351,14 @@
     "leadCity": "Brasilian pisin poutajakso on paikassa {city} — jo {value} vuorokautta viime kunnon sateesta. Koillisen sertão elää tämän kanssa: Ranskan kokoinen puolikuiva sisämaa, jossa sateet pettävät niin usein, että koko seutu on rakennettu tuon mahdollisuuden varaan. {count} kaupunkia sateettomien päivien mukaan.",
     "leadEmpty": "Koillis-Brasilian kuivuus vuosina 2012–2018 kesti kuusi vuotta ja tyhjensi tekoaltaat yhdeksässä osavaltiossa. Heti kun mittaukset saapuvat, tämä lista näyttää nykyisen putken kaupunki kerrallaan ja laskee päivät viime millimetristä."
   },
+  "dry-spell-chile": {
+    "title": "Kuivuus Chilessä — live-listaus",
+    "label": "Chile",
+    "metaTitle": "Kuivuus Chilessä — pisin jakso ilman sadetta",
+    "metaDesc": "Chilen kuivuuslistaus reaaliajassa: missä sateesta on pisin aika, Atacamasta keskuslaakson kautta sateiseen etelään, päivittyy tunneittain.",
+    "leadCity": "Chilen pisin kuiva jakso on käynnissä kaupungissa {city}: {value} vuorokautta viimeisestä kunnon sateesta. Mikään maa ei levitä sadegradienttiaan näin: pohjoisessa Atacamassa kahden kuuron välissä voi kulua vuosia, Santiago elää kourallisesta talvirintamia ja Valdivia saa yli kaksi metriä vuodessa — samat kaksi kuivaa viikkoa ovat kartan toisessa päässä yhdentekeviä ja toisessa hälyttäviä. {count} kaupunkia sateettomien päivien mukaan.",
+    "leadEmpty": "Keski-Chile on ollut sadevajeessa vuodesta 2010, mikä on sen mittaushistorian pisin kuivuus, eivätkä Santiagon yläpuoliset tekojärvet ole sen jälkeen täyttyneet. Heti kun mittaukset saapuvat, listaus seuraa käynnissä olevaa jaksoa kaupunki kerrallaan ja laskee päivät viimeisestä millimetristä."
+  },
   "dry-spell-iran": {
     "title": "Poutajakso Iranissa — Live-lista",
     "label": "Iran",

@@ -343,6 +343,14 @@
     "leadCity": "La racha más larga sin lluvia de Brasil se da en {city}, ya con {value} días desde la última lluvia de verdad. El sertão del Nordeste convive con esto: un interior semiárido del tamaño de Francia donde las lluvias fallan con la frecuencia suficiente para que toda la región esté organizada en torno a esa posibilidad. {count} ciudades ordenadas por días sin lluvia.",
     "leadEmpty": "La sequía del Nordeste de 2012 a 2018 duró seis años y vació los embalses de nueve estados. En cuanto lleguen las mediciones, este ranking mostrará la racha actual ciudad por ciudad, contando los días desde el último milímetro."
   },
+  "dry-spell-chile": {
+    "title": "Sequía en Chile — ranking en vivo",
+    "label": "Chile",
+    "metaTitle": "Sequía en Chile — la racha más larga sin lluvia",
+    "metaDesc": "Ranking de sequía en vivo para Chile: dónde lleva más tiempo sin llover, del desierto de Atacama al sur lluvioso pasando por el valle central, actualizado cada hora.",
+    "leadCity": "La racha seca más larga de Chile la vive ahora {city}, con {value} días desde la última lluvia de verdad. Ningún país despliega un gradiente de lluvia como este: en el norte, Atacama puede pasar años entre dos chubascos; Santiago depende de un puñado de frentes de invierno, y Valdivia recibe más de dos metros al año, de modo que quince días secos son intrascendentes en un extremo del mapa y preocupantes en el otro. {count} ciudades ordenadas por días sin lluvia.",
+    "leadEmpty": "La zona central de Chile arrastra un déficit de lluvia desde 2010, la sequía más larga de su registro instrumental, y los embalses cordilleranos que abastecen Santiago no han vuelto a llenarse. En cuanto lleguen las mediciones, este ranking seguirá la racha actual ciudad por ciudad, contando los días desde el último milímetro."
+  },
   "dry-spell-iran": {
     "title": "Sequía en Irán — ranking en directo",
     "label": "Irán",

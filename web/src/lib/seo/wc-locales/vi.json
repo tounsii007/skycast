@@ -351,6 +351,14 @@
     "leadCity": "Chuỗi khô dài nhất Brazil đang ở {city}, đã {value} ngày kể từ trận mưa thực sự cuối cùng. Vùng sertão đông bắc sống chung với điều đó: một nội địa bán khô hạn rộng bằng nước Pháp, nơi mưa lỡ hẹn đủ thường xuyên để cả vùng được dựng lên quanh khả năng ấy. {count} thành phố xếp theo số ngày không mưa.",
     "leadEmpty": "Đợt hạn ở đông bắc từ 2012 đến 2018 kéo dài sáu năm và vét cạn hồ chứa của chín bang. Ngay khi có số đo, bảng này sẽ hiện chuỗi đang chạy theo từng thành phố, đếm ngày kể từ milimét cuối cùng."
   },
+  "dry-spell-chile": {
+    "title": "Hạn hán ở Chile — bảng xếp hạng trực tiếp",
+    "label": "Chile",
+    "metaTitle": "Hạn hán ở Chile — nơi lâu chưa mưa nhất",
+    "metaDesc": "Bảng xếp hạng hạn hán trực tiếp cho Chile: nơi nào lâu chưa mưa nhất, từ sa mạc Atacama qua thung lũng trung tâm đến miền nam nhiều mưa, cập nhật hằng giờ.",
+    "leadCity": "Đợt khô hạn dài nhất Chile đang diễn ra tại {city}, {value} ngày kể từ trận mưa ra trò gần nhất. Không nước nào trải dốc lượng mưa dài như vậy: ở phía bắc, Atacama có thể mấy năm mới có một trận mưa, Santiago trông vào dăm ba front mùa đông, còn Valdivia nhận hơn hai mét mỗi năm, nên hai tuần không mưa là chuyện thường ở đầu này bản đồ mà đáng lo ở đầu kia. {count} thành phố xếp theo số ngày không mưa.",
+    "leadEmpty": "Miền trung Chile thiếu hụt lượng mưa liên tục từ năm 2010, đợt hạn dài nhất trong lịch sử quan trắc, và các hồ chứa phía trên Santiago từ đó chưa đầy lại. Ngay khi có số liệu, bảng xếp hạng sẽ theo dõi đợt khô hiện tại theo từng thành phố, đếm số ngày kể từ milimét mưa cuối cùng."
+  },
   "dry-spell-iran": {
     "title": "Đợt khô hạn ở Iran — Bảng xếp hạng trực tiếp",
     "label": "Iran",

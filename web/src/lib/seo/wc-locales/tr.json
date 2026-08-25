@@ -351,6 +351,14 @@
     "leadCity": "Brezilya'nın en uzun kurak serisi {city} kentinde: son gerçek yağmurdan bu yana {value} gün. Kuzeydoğu'nun sertão'su bununla yaşar — Fransa büyüklüğünde yarı kurak bir iç bölge; yağmurlar öyle sık aksar ki bütün bölge bu ihtimalin üzerine kurulmuştur. {count} şehir, yağmursuz güne göre sıralı.",
     "leadEmpty": "Kuzeydoğu'nun 2012–2018 kuraklığı altı yıl sürdü ve dokuz eyalette barajları boşalttı. Ölçümler gelir gelmez bu sıralama, son milimetreden bu yana geçen günleri sayarak süren seriyi şehir şehir gösterecek."
   },
+  "dry-spell-chile": {
+    "title": "Şili'de kuraklık — canlı sıralama",
+    "label": "Şili",
+    "metaTitle": "Şili'de kuraklık — yağmursuz en uzun dönem",
+    "metaDesc": "Şili için canlı kuraklık sıralaması: en uzun süredir nerede yağmur yağmadı, Atacama'dan orta vadiye ve yağmurlu güneye kadar, saatlik güncellenir.",
+    "leadCity": "Şili'nin en uzun kurak dönemi {city} kentinde sürüyor: son doğru dürüst yağmurun üzerinden {value} gün geçti. Hiçbir ülke yağış eğimini böyle yaymaz: kuzeyde Atacama'da iki sağanak arasında yıllar geçebilir, Santiago bir avuç kış cephesine bakar, Valdivia ise yılda iki metreden fazlasını alır; aynı iki kurak hafta haritanın bir ucunda sıradan, öbür ucunda endişe vericidir. {count} kent yağmursuz gün sayısına göre sıralandı.",
+    "leadEmpty": "Orta Şili 2010'dan beri yağış açığıyla yaşıyor; bu, ölçüm tarihindeki en uzun kuraklık ve Santiago'nun yukarısındaki barajlar o zamandan beri dolmadı. Ölçümler gelir gelmez bu sıralama, süren dönemi kent kent izleyip son milimetreden bu yana geçen günleri sayar."
+  },
   "dry-spell-iran": {
     "title": "İran'da Kuraklık — Canlı Sıralama",
     "label": "İran",

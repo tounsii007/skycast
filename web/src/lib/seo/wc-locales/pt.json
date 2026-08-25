@@ -351,6 +351,14 @@
     "leadCity": "A maior estiagem do Brasil está em {city}, já com {value} dias desde a última chuva de verdade. O sertão nordestino convive com isso: um interior semiárido do tamanho da França onde as chuvas falham com frequência suficiente para que toda a região seja organizada em torno dessa possibilidade. {count} cidades ordenadas pelos dias sem chuva.",
     "leadEmpty": "A seca do Nordeste de 2012 a 2018 durou seis anos e esvaziou reservatórios em nove estados. Assim que as medições chegarem, este ranking mostra a sequência atual cidade por cidade, contando os dias desde o último milímetro."
   },
+  "dry-spell-chile": {
+    "title": "Seca no Chile — ranking ao vivo",
+    "label": "Chile",
+    "metaTitle": "Seca no Chile — o período mais longo sem chuva",
+    "metaDesc": "Ranking da seca ao vivo para o Chile: onde há mais tempo não chove, do Atacama ao vale central e ao sul chuvoso, atualizado a cada hora.",
+    "leadCity": "O período seco mais longo do Chile corre em {city}, com {value} dias desde a última chuva a sério. Nenhum país estende assim o seu gradiente de chuva: no norte, o Atacama pode passar anos entre dois aguaceiros, Santiago depende de meia dúzia de frentes de inverno e Valdivia recebe mais de dois metros por ano, pelo que duas semanas secas são banais numa ponta do mapa e preocupantes na outra. {count} cidades ordenadas por dias sem chuva.",
+    "leadEmpty": "O Chile central acumula um défice de chuva desde 2010, a seca mais longa do seu registo instrumental, e as albufeiras que abastecem Santiago não voltaram a encher. Assim que chegarem as leituras, este ranking acompanha o período atual cidade a cidade, contando os dias desde o último milímetro."
+  },
   "dry-spell-iran": {
     "title": "Estiagem no Irão — ranking ao vivo",
     "label": "Irão",

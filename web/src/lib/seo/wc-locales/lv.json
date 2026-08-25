@@ -351,6 +351,14 @@
     "leadCity": "Garākā sausuma sērija Brazīlijā ir pilsētā {city} — jau {value} dienas kopš pēdējā īstā lietus. Ziemeļaustrumu sertana ar to sadzīvo: Francijas lieluma pussauss iekšzemes apgabals, kur lieti izpaliek pietiekami bieži, lai visa reģiona dzīve būtu veidota ap šo iespēju. {count} pilsētas pēc dienām bez lietus.",
     "leadEmpty": "Ziemeļaustrumu sausums no 2012. līdz 2018. gadam ilga sešus gadus un iztukšoja ūdenskrātuves deviņos štatos. Tiklīdz pienāks mērījumi, šis reitings rādīs pašreizējo sēriju pilsētu pa pilsētai, skaitot dienas kopš pēdējā milimetra."
   },
+  "dry-spell-chile": {
+    "title": "Sausums Čīlē — tiešraides rangs",
+    "label": "Čīle",
+    "metaTitle": "Sausums Čīlē — garākais posms bez lietus",
+    "metaDesc": "Čīles sausuma rangs tiešraidē: kur visilgāk nav lijis, no Atakamas caur centrālo ieleju līdz lietainajiem dienvidiem, atjaunots ik stundu.",
+    "leadCity": "Garākais sausuma posms Čīlē turpinās pilsētā {city}: {value} dienas kopš pēdējā īstā lietus. Neviena cita valsts tā neizstiepj savu nokrišņu gradientu: ziemeļos Atakamā starp diviem lietiem var paiet gadi, Santjago paļaujas uz pāris ziemas frontēm, bet Valdivija saņem vairāk nekā divus metrus gadā — tās pašas divas sausās nedēļas kartes vienā galā ir nenozīmīgas, otrā satraucošas. {count} pilsētas pēc dienām bez lietus.",
+    "leadEmpty": "Centrālajā Čīlē nokrišņu deficīts turpinās kopš 2010. gada — tas ir garākais sausums novērojumu vēsturē, un ūdenskrātuves virs Santjago kopš tā laika nav piepildījušās. Tiklīdz pienāk mērījumi, rangs seko pašreizējam posmam pilsētu pa pilsētai un skaita dienas kopš pēdējā milimetra."
+  },
   "dry-spell-iran": {
     "title": "Sausums Irānā — Tiešraides Reitings",
     "label": "Irāna",

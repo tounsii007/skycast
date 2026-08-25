@@ -351,6 +351,14 @@
     "leadCity": "La plus longue série sans pluie du Brésil est à {city}, désormais {value} jours depuis la dernière vraie pluie. Le sertão du Nordeste vit avec cela : un intérieur semi-aride grand comme la France, où les pluies manquent assez souvent pour que toute la région soit organisée autour de cette éventualité. {count} villes classées par jours sans pluie.",
     "leadEmpty": "La sécheresse du Nordeste de 2012 à 2018 a duré six ans et vidé les réservoirs de neuf États. Dès l'arrivée des relevés, ce classement montrera la série en cours ville par ville, en comptant les jours depuis le dernier millimètre."
   },
+  "dry-spell-chile": {
+    "title": "Sécheresse au Chili — classement en direct",
+    "label": "Chili",
+    "metaTitle": "Sécheresse au Chili — la plus longue période sans pluie",
+    "metaDesc": "Classement de la sécheresse en direct pour le Chili : où il n'a pas plu depuis le plus longtemps, de l'Atacama à la vallée centrale jusqu'au sud pluvieux, mis à jour chaque heure.",
+    "leadCity": "La plus longue période sèche du Chili se joue à {city}, avec {value} jours depuis la dernière vraie pluie. Aucun pays n'étire ainsi son gradient de pluie : au nord, l'Atacama peut passer des années entre deux averses, Santiago dépend d'une poignée de fronts d'hiver et Valdivia reçoit plus de deux mètres par an, si bien que quinze jours secs sont anodins à un bout de la carte et inquiétants à l'autre. {count} villes classées par jours sans pluie.",
+    "leadEmpty": "Le Chili central accumule un déficit de pluie depuis 2010, la plus longue sécheresse de ses relevés, et les retenues qui alimentent Santiago ne se sont pas remplies depuis. Dès que les relevés arrivent, ce classement suit la période en cours ville par ville, en comptant les jours depuis le dernier millimètre."
+  },
   "dry-spell-iran": {
     "title": "Sécheresse en Iran — classement en direct",
     "label": "Iran",

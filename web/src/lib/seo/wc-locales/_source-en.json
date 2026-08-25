@@ -351,6 +351,14 @@
     "leadCity": "The longest dry spell in Brazil is at {city}, now {value} days since the last real rain. The sertão of the Northeast lives with this: a semi-arid interior the size of France where the rains fail often enough that the whole region is built around the possibility. {count} cities ranked by days since rain.",
     "leadEmpty": "The Northeast's drought of 2012 to 2018 ran for six years and emptied reservoirs across nine states. This ranks the current run city by city, counting days since the last millimetre, as soon as the readings arrive."
   },
+  "dry-spell-chile": {
+    "title": "Dry Spell in Chile — Live Ranking",
+    "label": "Chile",
+    "metaTitle": "Dry spell in Chile — the longest run without rain",
+    "metaDesc": "Live dry-spell ranking for Chile: where it has gone longest without rain, from the Atacama down the central valley to the rainy south, updated hourly.",
+    "leadCity": "The longest dry spell in Chile is running at {city}, {value} days since the last real rain. No country lays out a rain gradient like this one: the Atacama in the north can pass years between showers, Santiago waits on a handful of winter fronts, and Valdivia takes more than two metres a year, so a dry fortnight is unremarkable at one end of the map and alarming at the other. {count} cities ranked by days since rain.",
+    "leadEmpty": "Central Chile has been running a rain deficit since 2010, the longest drought in its instrumental record, and the reservoirs above Santiago have not refilled since. This ranking follows the current run city by city, counting days since the last millimetre, as soon as readings land."
+  },
   "dry-spell-iran": {
     "title": "Dry Spell in Iran — Live Ranking",
     "label": "Iran",

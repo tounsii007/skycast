@@ -351,6 +351,14 @@
     "leadCity": "De langste droogteperiode van Brazilië loopt in {city}, inmiddels {value} dagen sinds de laatste echte regen. De sertão van het noordoosten leeft ermee: een halfdroog binnenland zo groot als Frankrijk, waar de regens zo vaak uitblijven dat de hele streek om die mogelijkheid heen is gebouwd. {count} steden op dagen sinds regen.",
     "leadEmpty": "De droogte in het noordoosten duurde van 2012 tot 2018 zes jaar en leegde de stuwmeren in negen deelstaten. Deze ranglijst telt de lopende reeks stad voor stad, in dagen sinds de laatste millimeter, zodra de metingen binnenkomen."
   },
+  "dry-spell-chile": {
+    "title": "Droogte in Chili — live ranglijst",
+    "label": "Chili",
+    "metaTitle": "Droogte in Chili — de langste periode zonder regen",
+    "metaDesc": "Live droogteranglijst voor Chili: waar het het langst niet heeft geregend, van de Atacama via de centrale vallei tot het regenachtige zuiden, elk uur bijgewerkt.",
+    "leadCity": "De langste droge periode van Chili loopt in {city}: {value} dagen sinds de laatste echte regen. Geen land legt zijn regengradiënt zo uit als dit: in het noorden kunnen in de Atacama jaren tussen twee buien zitten, Santiago wacht op een handvol winterfronten en Valdivia krijgt meer dan twee meter per jaar — dezelfde twee droge weken zijn aan de ene kant van de kaart onopvallend en aan de andere alarmerend. {count} steden gerangschikt op dagen zonder regen.",
+    "leadEmpty": "Midden-Chili kampt sinds 2010 met een neerslagtekort, de langste droogte in zijn meetreeks, en de stuwmeren boven Santiago zijn sindsdien niet meer vol geraakt. Zodra er metingen binnenkomen, volgt deze ranglijst de lopende periode stad voor stad en telt de dagen sinds de laatste millimeter."
+  },
   "dry-spell-iran": {
     "title": "Droogte in Iran — live ranglijst",
     "label": "Iran",

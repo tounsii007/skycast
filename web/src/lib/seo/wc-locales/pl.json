@@ -351,6 +351,14 @@
     "leadCity": "Najdłuższa passa bez deszczu w Brazylii trwa w mieście {city} — już {value} dni od ostatniego prawdziwego deszczu. Sertão na północnym wschodzie z tym żyje: półsuchy interior wielkości Francji, gdzie deszcze zawodzą na tyle często, że cały region jest zbudowany wokół tej ewentualności. {count} miast uszeregowanych według dni bez deszczu.",
     "leadEmpty": "Susza na północnym wschodzie w latach 2012–2018 trwała sześć lat i opróżniła zbiorniki w dziewięciu stanach. Gdy tylko napłyną pomiary, ranking pokaże obecną passę miasto po mieście, licząc dni od ostatniego milimetra."
   },
+  "dry-spell-chile": {
+    "title": "Susza w Chile — ranking na żywo",
+    "label": "Chile",
+    "metaTitle": "Susza w Chile — najdłuższy okres bez deszczu",
+    "metaDesc": "Ranking suszy na żywo dla Chile: gdzie najdłużej nie padało, od Atakamy przez dolinę centralną po deszczowe południe, aktualizowany co godzinę.",
+    "leadCity": "Najdłuższa susza w Chile trwa obecnie w mieście {city}: {value} dni od ostatniego prawdziwego deszczu. Żaden kraj nie rozciąga gradientu opadów tak jak ten: na północy Atakama potrafi przeczekać lata między dwiema ulewami, Santiago czeka na kilka zimowych frontów, a Valdivia dostaje ponad dwa metry rocznie — te same dwa suche tygodnie na jednym końcu mapy nic nie znaczą, a na drugim niepokoją. {count} miast w kolejności dni bez deszczu.",
+    "leadEmpty": "Chile środkowe notuje deficyt opadów od 2010 roku, najdłuższą suszę w swojej serii pomiarowej, a zbiorniki nad Santiago od tego czasu się nie napełniły. Gdy tylko napłyną pomiary, ten ranking pokaże bieżącą suszę miasto po mieście, licząc dni od ostatniego milimetra."
+  },
   "dry-spell-iran": {
     "title": "Susza w Iranie — ranking na żywo",
     "label": "Iran",

@@ -351,6 +351,14 @@
     "leadCity": "Brazília leghosszabb száraz sorozata {city} városban tart, immár {value} napja az utolsó igazi eső óta. Az északkeleti sertão együtt él ezzel: Franciaország méretű félszáraz belső vidék, ahol az esők elég gyakran maradnak el ahhoz, hogy az egész régió erre a lehetőségre épüljön. {count} város az eső nélküli napok szerint.",
     "leadEmpty": "Az északkeleti aszály 2012 és 2018 között hat évig tartott, és kilenc államban ürítette ki a tározókat. Amint megérkeznek a mérések, ez a rangsor városonként mutatja a futó sorozatot, az utolsó milliméter óta eltelt napokat számolva."
   },
+  "dry-spell-chile": {
+    "title": "Szárazság Chilében — élő rangsor",
+    "label": "Chile",
+    "metaTitle": "Szárazság Chilében — a leghosszabb eső nélküli időszak",
+    "metaDesc": "Élő szárazságrangsor Chiléről: hol nem esett a legrégebben, az Atacamától a központi völgyön át az esős délig, óránként frissítve.",
+    "leadCity": "Chile leghosszabb száraz időszaka {city} városában tart: {value} napja esett utoljára rendes eső. Egyetlen ország sem teríti így szét a csapadékgradiensét: északon az Atacamában évek telhetnek el két zápor között, Santiago néhány téli frontra van utalva, Valdivia pedig évi két méternél is többet kap — ugyanaz a két száraz hét a térkép egyik végén jelentéktelen, a másikon riasztó. {count} város az eső nélküli napok szerint.",
+    "leadEmpty": "Közép-Chile 2010 óta csapadékhiánnyal küzd, ez a műszeres megfigyelés leghosszabb aszálya, és a Santiago fölötti tározók azóta sem teltek meg. Amint megérkeznek a mérések, a rangsor városról városra követi a folyó időszakot, és számolja a napokat az utolsó milliméter óta."
+  },
   "dry-spell-iran": {
     "title": "Szárazság Iránban — élő rangsor",
     "label": "Irán",

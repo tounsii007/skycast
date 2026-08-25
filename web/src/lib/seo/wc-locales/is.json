@@ -343,6 +343,14 @@
     "leadCity": "Lengsta þurrkatíðin í Brasilíu stendur í {city}, nú {value} dagar frá síðustu almennilegu rigningu. Sertão í norðaustri lifir með þessu: hálfþurrt innland á stærð við Frakkland, þar sem rigningin bregst svo oft að allt svæðið er byggt í kringum þann möguleika. {count} borgir eftir dögum frá rigningu.",
     "leadEmpty": "Þurrkurinn í norðaustri stóð frá 2012 til 2018 í sex ár og tæmdi uppistöðulón í níu fylkjum. Listinn telur yfirstandandi tímabil borg fyrir borg í dögum frá síðasta millimetra, um leið og mælingar berast."
   },
+  "dry-spell-chile": {
+    "title": "Þurrkar í Chile — beinn listi",
+    "label": "Chile",
+    "metaTitle": "Þurrkar í Chile — lengsta tímabilið án rigningar",
+    "metaDesc": "Beinn þurrkalisti fyrir Chile: hvar hefur lengst verið þurrt, frá Atacama um miðdalinn til hins regnsama suðurs, uppfært á klukkustundar fresti.",
+    "leadCity": "Lengsti þurrkakaflinn í Chile stendur yfir í borginni {city}: {value} dagar frá síðustu almennilegu rigningu. Ekkert land teygir úrkomustigul sinn svona: nyrst geta liðið ár milli tveggja skúra í Atacama, Santiago reiðir sig á fáeinar vetrarlægðir og Valdivia fær yfir tvo metra á ári — sömu tvær þurru vikurnar eru ómerkilegar á öðrum enda kortsins og ískyggilegar á hinum. {count} borgir raðað eftir dögum án rigningar.",
+    "leadEmpty": "Mið-Chile hefur búið við úrkomuskort frá 2010, lengstu þurrka í mælingasögu sinni, og miðlunarlónin ofan Santiago hafa ekki fyllst síðan. Um leið og mælingar berast fylgir listinn yfirstandandi kafla borg fyrir borg og telur dagana frá síðasta millimetra."
+  },
   "dry-spell-iran": {
     "title": "Þurrkakafli í Íran — beinn listi",
     "label": "Íran",

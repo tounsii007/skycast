@@ -351,6 +351,14 @@
     "leadCity": "La serie più lunga senza pioggia del Brasile è a {city}, ormai {value} giorni dall'ultima pioggia vera. Il sertão del Nordeste ci convive: un entroterra semiarido grande come la Francia, dove le piogge mancano abbastanza spesso da aver plasmato l'organizzazione dell'intera regione. {count} città ordinate per giorni senza pioggia.",
     "leadEmpty": "La siccità del Nordeste dal 2012 al 2018 durò sei anni e svuotò gli invasi di nove stati. Appena arrivano le misure, questa classifica mostra la serie in corso città per città, contando i giorni dall'ultimo millimetro."
   },
+  "dry-spell-chile": {
+    "title": "Siccità in Cile — classifica in tempo reale",
+    "label": "Cile",
+    "metaTitle": "Siccità in Cile — il periodo più lungo senza pioggia",
+    "metaDesc": "Classifica della siccità in tempo reale per il Cile: dove non piove da più tempo, dall'Atacama alla valle centrale fino al sud piovoso, aggiornata ogni ora.",
+    "leadCity": "Il periodo secco più lungo del Cile è in corso a {city}, con {value} giorni dall'ultima pioggia vera. Nessun paese distende così il proprio gradiente di pioggia: a nord l'Atacama può passare anni tra un rovescio e l'altro, Santiago dipende da una manciata di fronti invernali e Valdivia prende più di due metri l'anno, così due settimane asciutte sono irrilevanti a un capo della mappa e allarmanti all'altro. {count} città ordinate per giorni senza pioggia.",
+    "leadEmpty": "Il Cile centrale accumula un deficit di pioggia dal 2010, la siccità più lunga della sua serie strumentale, e gli invasi che alimentano Santiago non si sono più riempiti. Appena arrivano i dati, questa classifica segue il periodo in corso città per città, contando i giorni dall'ultimo millimetro."
+  },
   "dry-spell-iran": {
     "title": "Siccità in Iran — classifica live",
     "label": "Iran",

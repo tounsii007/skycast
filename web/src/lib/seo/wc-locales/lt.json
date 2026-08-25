@@ -351,6 +351,14 @@
     "leadCity": "Ilgiausia sausros serija Brazilijoje tęsiasi mieste {city} — jau {value} dienų nuo paskutinio tikro lietaus. Šiaurės rytų sertana su tuo gyvena: Prancūzijos dydžio pusiau sausas vidus, kur lietūs nepasirodo pakankamai dažnai, kad visas kraštas būtų sudėliotas aplink tokią galimybę. {count} miestai pagal dienas be lietaus.",
     "leadEmpty": "Šiaurės rytų sausra nuo 2012 iki 2018 metų truko šešerius metus ir ištuštino tvenkinius devyniose valstijose. Kai tik ateis matavimai, ši lentelė parodys dabartinę seriją miestas po miesto, skaičiuodama dienas nuo paskutinio milimetro."
   },
+  "dry-spell-chile": {
+    "title": "Sausra Čilėje — tiesioginė rikiuotė",
+    "label": "Čilė",
+    "metaTitle": "Sausra Čilėje — ilgiausias laikotarpis be lietaus",
+    "metaDesc": "Tiesioginė Čilės sausros rikiuotė: kur ilgiausiai nelijo, nuo Atakamos per centrinį slėnį iki lietingų pietų, atnaujinama kas valandą.",
+    "leadCity": "Ilgiausia sausra Čilėje tęsiasi mieste {city}: {value} dienos nuo paskutinio tikro lietaus. Nė viena šalis taip neišskleidžia savo kritulių gradiento: šiaurėje Atakamoje tarp dviejų liūčių gali praeiti metai, Santjagas laikosi ant saujelės žiemos frontų, o Valdivija gauna daugiau nei du metrus per metus — tos pačios dvi sausos savaitės viename žemėlapio gale nieko nereiškia, kitame kelia nerimą. {count} miestai pagal dienas be lietaus.",
+    "leadEmpty": "Vidurio Čilėje kritulių trūkumas tęsiasi nuo 2010 metų — tai ilgiausia sausra matavimų istorijoje, o tvenkiniai virš Santjago nuo tada nebeprisipildė. Vos gavusi matavimus, rikiuotė stebi vykstantį laikotarpį miestas po miesto ir skaičiuoja dienas nuo paskutinio milimetro."
+  },
   "dry-spell-iran": {
     "title": "Sausra Irane — tiesioginė lentelė",
     "label": "Iranas",

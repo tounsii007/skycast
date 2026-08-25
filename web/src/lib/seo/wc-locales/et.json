@@ -351,6 +351,14 @@
     "leadCity": "Brasiilia pikim vihmata seeria kestab linnas {city} — juba {value} päeva viimasest korralikust vihmast. Kirde sertão elab sellega: Prantsusmaa suurune poolkuiv sisemaa, kus vihmad jäävad tulemata piisavalt sageli, et kogu piirkond on üles ehitatud selle võimaluse ümber. {count} linna vihmata päevade järgi.",
     "leadEmpty": "Kirde põud aastatel 2012–2018 kestis kuus aastat ja tühjendas veehoidlad üheksas osariigis. Niipea kui mõõtmised saabuvad, näitab see edetabel käimasolevat seeriat linnade kaupa, lugedes päevi viimasest millimeetrist."
   },
+  "dry-spell-chile": {
+    "title": "Põud Tšiilis — otseedetabel",
+    "label": "Tšiili",
+    "metaTitle": "Põud Tšiilis — pikim vihmata periood",
+    "metaDesc": "Tšiili põua edetabel otse: kus pole kõige kauem sadanud, Atacamast läbi keskoru vihmase lõunani, uueneb iga tund.",
+    "leadCity": "Tšiili pikim põuaperiood kestab linnas {city}: {value} päeva viimasest korralikust vihmast. Ükski teine riik ei veni oma sademete gradienti nõnda: põhjas võib Atacamas kahe hoovihma vahele jääda aastaid, Santiago sõltub käputäiest talvefrontidest ja Valdivia saab üle kahe meetri aastas — needsamad kaks kuiva nädalat on kaardi ühes otsas tähtsusetud ja teises ärevaks tegevad. {count} linna kuivade päevade järgi.",
+    "leadEmpty": "Kesk-Tšiilis kestab sademete puudujääk 2010. aastast — see on mõõteridade pikim põud ja Santiago kohal olevad veehoidlad pole sellest ajast täitunud. Niipea kui mõõtmised saabuvad, jälgib edetabel käimasolevat perioodi linna kaupa ja loeb päevi viimasest millimeetrist."
+  },
   "dry-spell-iran": {
     "title": "Põud Iraanis — Otseedetabel",
     "label": "Iraan",

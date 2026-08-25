@@ -351,6 +351,14 @@
     "leadCity": "Najdlhšie sucho v Brazílii je v {city} — už {value} dní od posledného poriadneho dažďa. Sertão na severovýchode s tým žije: polosuché vnútrozemie veľkosti Francúzska, kde dažde zlyhávajú dosť často na to, aby bol okolo tej možnosti postavený celý región. {count} miest zoradených podľa dní bez dažďa.",
     "leadEmpty": "Sucho na severovýchode v rokoch 2012 až 2018 trvalo šesť rokov a vyprázdnilo nádrže v deviatich štátoch. Len čo dorazia merania, tento rebríček ukáže súčasnú sériu mesto po meste a spočíta dni od posledného milimetra."
   },
+  "dry-spell-chile": {
+    "title": "Sucho v Čile — živý rebríček",
+    "label": "Čile",
+    "metaTitle": "Sucho v Čile — najdlhšie obdobie bez dažďa",
+    "metaDesc": "Živý rebríček sucha pre Čile: kde najdlhšie nepršalo, od Atacamy cez centrálne údolie až po daždivý juh, aktualizované každú hodinu.",
+    "leadCity": "Najdlhšie sucho v Čile trvá v meste {city}: {value} dní od posledného poriadneho dažďa. Žiadna krajina nerozťahuje zrážkový gradient takto: na severe môžu v Atacame medzi dvoma prehánkami uplynúť roky, Santiago čaká na niekoľko zimných frontov a Valdivia dostane vyše dvoch metrov ročne — tie isté dva suché týždne sú na jednom konci mapy bezvýznamné a na druhom znepokojivé. {count} miest podľa dní bez dažďa.",
+    "leadEmpty": "Stredné Čile má zrážkový deficit od roku 2010, najdlhšie sucho vo svojom meraní, a nádrže nad Santiagom sa odvtedy nenaplnili. Len čo prídu merania, rebríček sleduje prebiehajúce sucho mesto po meste a počíta dni od posledného milimetra."
+  },
   "dry-spell-iran": {
     "title": "Sucho v Iráne — živý rebríček",
     "label": "Irán",

@@ -351,6 +351,14 @@
     "leadCity": "Den lengste tørkeperioden i Brasil løper i {city}, nå {value} døgn siden siste ordentlige regn. Sertãoen i nordøst lever med det: et halvtørt innland på størrelse med Frankrike, der regnet uteblir så ofte at hele regionen er bygd rundt den muligheten. {count} byer etter døgn siden regn.",
     "leadEmpty": "Tørken i nordøst varte fra 2012 til 2018 i seks år og tømte magasinene i ni delstater. Rangeringen teller den pågående perioden by for by i døgn siden siste millimeter, så snart målingene kommer inn."
   },
+  "dry-spell-chile": {
+    "title": "Tørke i Chile — direkte rangering",
+    "label": "Chile",
+    "metaTitle": "Tørke i Chile — den lengste perioden uten regn",
+    "metaDesc": "Direkte tørkerangering for Chile: hvor det har gått lengst uten regn, fra Atacama gjennom sentraldalen til det regnfulle sør, oppdatert hver time.",
+    "leadCity": "Chiles lengste tørkeperiode pågår i {city}: {value} døgn siden siste skikkelige regn. Ingen andre land strekker nedbørsgradienten sin slik: i nord kan det gå år mellom to byger i Atacama, Santiago henger på en håndfull vinterfronter, og Valdivia får over to meter i året — de samme to tørre ukene er uinteressante i den ene enden av kartet og alarmerende i den andre. {count} byer sortert etter døgn uten regn.",
+    "leadEmpty": "Sentral-Chile har hatt nedbørsunderskudd siden 2010, den lengste tørken i måleserien, og magasinene ovenfor Santiago har ikke fylt seg siden. Så snart målingene kommer inn, følger rangeringen den pågående perioden by for by og teller døgnene siden siste millimeter."
+  },
   "dry-spell-iran": {
     "title": "Tørkeperiode i Iran — liveliste",
     "label": "Iran",

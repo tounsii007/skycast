@@ -351,6 +351,14 @@
     "leadCity": "Nejdelší sucho v Brazílii je v {city} — už {value} dní od posledního pořádného deště. Sertão na severovýchodě s tím žije: polosuché vnitrozemí velikosti Francie, kde deště selhávají dost často na to, aby byl kolem té možnosti postavený celý region. {count} měst seřazených podle dnů bez deště.",
     "leadEmpty": "Sucho na severovýchodě v letech 2012 až 2018 trvalo šest let a vyprázdnilo nádrže v devíti státech. Jakmile dorazí měření, tenhle žebříček ukáže současnou sérii město po městě a spočítá dny od posledního milimetru."
   },
+  "dry-spell-chile": {
+    "title": "Sucho v Chile — žebříček živě",
+    "label": "Chile",
+    "metaTitle": "Sucho v Chile — nejdelší období bez deště",
+    "metaDesc": "Živý žebříček sucha pro Chile: kde nepršelo nejdéle, od Atacamy přes centrální údolí až po deštivý jih, aktualizováno každou hodinu.",
+    "leadCity": "Nejdelší sucho v Chile trvá ve městě {city}: {value} dní od posledního pořádného deště. Žádná země nerozprostírá srážkový gradient takhle: na severu mohou v Atacamě mezi dvěma přeháňkami uplynout roky, Santiago visí na hrstce zimních front a Valdivia dostane přes dva metry ročně — tytéž dva suché týdny jsou na jednom konci mapy bezvýznamné a na druhém znepokojivé. {count} měst podle dnů bez deště.",
+    "leadEmpty": "Střední Chile má srážkový deficit od roku 2010, nejdelší sucho ve svých měřeních, a nádrže nad Santiagem se od té doby nenaplnily. Jakmile dorazí měření, žebříček sleduje probíhající období město po městě a počítá dny od posledního milimetru."
+  },
   "dry-spell-iran": {
     "title": "Sucho v Íránu — živý žebříček",
     "label": "Írán",

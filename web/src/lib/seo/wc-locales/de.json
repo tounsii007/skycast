@@ -351,6 +351,14 @@
     "leadCity": "Die längste Trockenperiode Brasiliens läuft in {city}, inzwischen {value} Tage seit dem letzten nennenswerten Regen. Der Sertão des Nordostens lebt damit: ein halbtrockenes Binnenland von der Größe Frankreichs, in dem die Regen so oft ausbleiben, dass die ganze Region um diese Möglichkeit herum gebaut ist. {count} Städte nach Tagen seit dem letzten Regen.",
     "leadEmpty": "Die Dürre im Nordosten dauerte von 2012 bis 2018 sechs Jahre und leerte die Stauseen in neun Bundesstaaten. Dieses Ranking zählt den laufenden Zeitraum Stadt für Stadt, in Tagen seit dem letzten Millimeter, sobald Messwerte eintreffen."
   },
+  "dry-spell-chile": {
+    "title": "Trockenheit in Chile — Live-Ranking",
+    "label": "Chile",
+    "metaTitle": "Trockenheit in Chile — die längste Zeit ohne Regen",
+    "metaDesc": "Live-Ranking der Trockenheit in Chile: Wo es am längsten nicht geregnet hat, von der Atacama über das Zentraltal bis in den regnerischen Süden, stündlich aktualisiert.",
+    "leadCity": "Chiles längste Trockenphase läuft derzeit in {city}: {value} Tage seit dem letzten nennenswerten Regen. Kein Land legt sein Regengefälle so aus wie dieses: In der Atacama im Norden können Jahre zwischen zwei Schauern liegen, Santiago wartet auf eine Handvoll Winterfronten, und Valdivia bekommt über zwei Meter im Jahr — dieselben zwei trockenen Wochen sind am einen Ende der Karte belanglos und am anderen alarmierend. {count} Städte nach Tagen ohne Regen.",
+    "leadEmpty": "Zentralchile fährt seit 2010 ein Regendefizit, die längste Dürre seiner Messreihe, und die Stauseen oberhalb von Santiago haben sich seither nicht wieder gefüllt. Sobald Messwerte vorliegen, verfolgt dieses Ranking die laufende Trockenphase Stadt für Stadt und zählt die Tage seit dem letzten Millimeter."
+  },
   "dry-spell-iran": {
     "title": "Trockenphase im Iran — Live-Rangliste",
     "label": "Iran",

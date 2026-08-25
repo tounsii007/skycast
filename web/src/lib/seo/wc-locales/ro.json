@@ -351,6 +351,14 @@
     "leadCity": "Cea mai lungă perioadă fără ploaie din Brazilia este la {city}, deja {value} zile de la ultima ploaie adevărată. Sertãoul din Nordeste trăiește cu asta: un interior semiarid cât Franța, unde ploile lipsesc destul de des încât întreaga regiune să fie clădită în jurul acestei posibilități. {count} orașe ordonate după zilele fără ploaie.",
     "leadEmpty": "Seceta din Nordeste, între 2012 și 2018, a ținut șase ani și a golit rezervoarele din nouă state. Imediat ce sosesc măsurătorile, acest clasament arată perioada curentă oraș cu oraș, numărând zilele de la ultimul milimetru."
   },
+  "dry-spell-chile": {
+    "title": "Secetă în Chile — clasament live",
+    "label": "Chile",
+    "metaTitle": "Secetă în Chile — cea mai lungă perioadă fără ploaie",
+    "metaDesc": "Clasament live al secetei pentru Chile: unde nu a mai plouat de cel mai mult timp, din Atacama, prin valea centrală, până în sudul ploios, actualizat din oră în oră.",
+    "leadCity": "Cea mai lungă perioadă secetoasă din Chile se desfășoară la {city}: {value} zile de la ultima ploaie adevărată. Nicio altă țară nu își întinde astfel gradientul de ploaie: în nord, Atacama poate trece ani întregi între două averse, Santiago depinde de câteva fronturi de iarnă, iar Valdivia primește peste doi metri pe an — aceleași două săptămâni uscate sunt banale la un capăt al hărții și îngrijorătoare la celălalt. {count} orașe ordonate după zilele fără ploaie.",
+    "leadEmpty": "Chile central acumulează un deficit de ploaie din 2010, cea mai lungă secetă din șirul său de măsurători, iar lacurile de acumulare de deasupra capitalei Santiago nu s-au mai umplut de atunci. De îndată ce sosesc măsurătorile, clasamentul urmărește perioada în curs oraș cu oraș, numărând zilele de la ultimul milimetru."
+  },
   "dry-spell-iran": {
     "title": "Secetă în Iran — clasament live",
     "label": "Iran",

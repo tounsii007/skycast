@@ -4465,6 +4465,21 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Chile — whole-country DROUGHT ranking (country "CL") ═════════════════════════════════════════════════════════════
+  {
+    slug: "dry-spell-chile", kind: "drought", country: "CL", wholeCountry: true, regionSlug: "chile", regionEn: "Chile", inSitemap: true,
+    copy: {
+      en: {
+        title: "Dry Spell in Chile — Live Ranking",
+        label: "Chile",
+        metaTitle: "Dry spell in Chile — the longest run without rain",
+        metaDesc: "Live dry-spell ranking for Chile: where it has gone longest without rain, from the Atacama down the central valley to the rainy south, updated hourly.",
+        lead: (d) => d.city
+          ? `The longest dry spell in Chile is running at ${d.city}, ${round(d.value!)} days since the last real rain. No country lays out a rain gradient like this one: the Atacama in the north can pass years between showers, Santiago waits on a handful of winter fronts, and Valdivia takes more than two metres a year, so a dry fortnight is unremarkable at one end of the map and alarming at the other. ${d.count} cities ranked by days since rain.`
+          : "Central Chile has been running a rain deficit since 2010, the longest drought in its instrumental record, and the reservoirs above Santiago have not refilled since. This ranking follows the current run city by city, counting days since the last millimetre, as soon as readings land.",
+      },
+    },
+  },
   // ══ Chile — whole-country UV ranking (country "CL", kind uv, en+es) ══════════════
   {
     slug: "uv-index-chile", kind: "uv", country: "CL", wholeCountry: true, regionSlug: "chile", regionEn: "Chile", inSitemap: true,

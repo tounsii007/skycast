@@ -351,6 +351,14 @@
     "leadCity": "La ratxa més llarga sense pluja del Brasil és a {city}, ja {value} dies des de l'última pluja de debò. El sertão del Nordeste hi conviu: un interior semiàrid tan gran com França, on les pluges fallen prou sovint perquè tota la regió estigui pensada al voltant d'aquesta possibilitat. {count} ciutats ordenades per dies sense pluja.",
     "leadEmpty": "La sequera del Nordeste del 2012 al 2018 va durar sis anys i va buidar els embassaments de nou estats. Quan arribin les mesures, aquest rànquing mostrarà la ratxa actual ciutat per ciutat, comptant els dies des de l'últim mil·límetre."
   },
+  "dry-spell-chile": {
+    "title": "Sequera a Xile — rànquing en directe",
+    "label": "Xile",
+    "metaTitle": "Sequera a Xile — la ratxa més llarga sense pluja",
+    "metaDesc": "Rànquing de la sequera en directe per a Xile: on fa més temps que no plou, d'Atacama a la vall central i al sud plujós, actualitzat cada hora.",
+    "leadCity": "La ratxa seca més llarga de Xile es viu a {city}, amb {value} dies des de l'última pluja de debò. Cap país no desplega un gradient de pluja com aquest: al nord, Atacama pot passar anys entre dos ruixats; Santiago depèn d'un grapat de fronts d'hivern, i Valdivia rep més de dos metres l'any, de manera que quinze dies secs són intranscendents en un extrem del mapa i preocupants a l'altre. {count} ciutats ordenades per dies sense pluja.",
+    "leadEmpty": "El Xile central arrossega un dèficit de pluja des del 2010, la sequera més llarga del seu registre instrumental, i els embassaments que abasteixen Santiago no s'han tornat a omplir. Tan bon punt arribin les mesures, aquest rànquing seguirà la ratxa actual ciutat per ciutat, comptant els dies des de l'últim mil·límetre."
+  },
   "dry-spell-iran": {
     "title": "Sequera a l'Iran — rànquing en directe",
     "label": "Iran",

@@ -351,6 +351,14 @@
     "leadCity": "Najdulja suša u Brazilu je u gradu {city} — već {value} dana od posljednje prave kiše. Sertão na sjeveroistoku živi s tim: polusuho zaleđe veličine Francuske, gdje kiše izostaju dovoljno često da je cijela regija posložena oko te mogućnosti. {count} gradova poredanih po danima bez kiše.",
     "leadEmpty": "Suša na sjeveroistoku od 2012. do 2018. trajala je šest godina i ispraznila akumulacije u devet država. Čim stignu mjerenja, ova ljestvica pokazuje trenutačni niz grad po grad, brojeći dane od posljednjeg milimetra."
   },
+  "dry-spell-chile": {
+    "title": "Suša u Čileu — ljestvica uživo",
+    "label": "Čile",
+    "metaTitle": "Suša u Čileu — najduže razdoblje bez kiše",
+    "metaDesc": "Ljestvica suše uživo za Čile: gdje najduže nije pala kiša, od Atacame preko središnje doline do kišnog juga, osvježava se svaki sat.",
+    "leadCity": "Najduža suša u Čileu traje u gradu {city}: {value} dana od posljednje prave kiše. Nijedna zemlja ne rasteže svoj kišni gradijent ovako: na sjeveru u Atacami između dva pljuska mogu proći godine, Santiago visi o šačici zimskih fronta, a Valdivia dobiva više od dva metra godišnje — ista dva suha tjedna na jednom su kraju karte beznačajna, a na drugom zabrinjavajuća. {count} gradova po danima bez kiše.",
+    "leadEmpty": "Središnji Čile nosi manjak kiše od 2010., najdulju sušu u svojem nizu mjerenja, a akumulacije iznad Santiaga otad se nisu napunile. Čim stignu mjerenja, ljestvica prati trenutačno razdoblje grad po grad i broji dane od posljednjeg milimetra."
+  },
   "dry-spell-iran": {
     "title": "Suša u Iranu — ljestvica uživo",
     "label": "Iran",

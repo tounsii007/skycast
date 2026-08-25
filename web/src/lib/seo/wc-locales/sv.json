@@ -351,6 +351,14 @@
     "leadCity": "Den längsta torrperioden i Brasilien pågår i {city}, nu {value} dygn sedan senaste riktiga regn. Sertãon i nordost lever med det: ett halvtorrt inland lika stort som Frankrike, där regnen uteblir så ofta att hela regionen är byggd kring den möjligheten. {count} städer efter dygn sedan regn.",
     "leadEmpty": "Torkan i nordost varade från 2012 till 2018 i sex år och tömde magasinen i nio delstater. Rankingen räknar den pågående perioden ort för ort i dygn sedan senaste millimetern, så snart mätvärdena kommer in."
   },
+  "dry-spell-chile": {
+    "title": "Torka i Chile — live-ranking",
+    "label": "Chile",
+    "metaTitle": "Torka i Chile — längsta perioden utan regn",
+    "metaDesc": "Live-ranking av torkan i Chile: var det har gått längst utan regn, från Atacama genom centraldalen till den regniga södern, uppdaterad varje timme.",
+    "leadCity": "Chiles längsta torrperiod pågår i {city}: {value} dagar sedan det senaste riktiga regnet. Inget land breder ut sin nederbördsgradient så här: i norr kan det gå år mellan två skurar i Atacama, Santiago hänger på en handfull vinterfronter och Valdivia får över två meter om året — samma två torra veckor är obetydliga i ena änden av kartan och oroande i den andra. {count} städer sorterade efter dagar utan regn.",
+    "leadEmpty": "Centrala Chile har haft nederbördsunderskott sedan 2010, den längsta torkan i mätserien, och magasinen ovanför Santiago har inte fyllts sedan dess. Så snart mätvärdena kommer in följer rankingen den pågående perioden stad för stad och räknar dagarna sedan den senaste millimetern."
+  },
   "dry-spell-iran": {
     "title": "Torrperiod i Iran — livelista",
     "label": "Iran",
