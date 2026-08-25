@@ -128,17 +128,31 @@ export const APP_VIEWS = new Set([
 const COOKIE = "weathervio.locale";
 
 /**
- * Stamp the locale cookie ONLY when it would actually change.
+ * Stamp the locale cookie ONLY when the request already carries a DIFFERENT one.
  *
- * Setting a cookie makes the response uncacheable: a Set-Cookie header forces
- * `cache-control: private, no-cache, no-store, must-revalidate` onto the HTML, and the proxy
- * stamped it on EVERY prefixed request. So every /<lang>/ page — the whole localized SEO tree
- * plus the homepage — was served no-store, while the un-prefixed /weather/<city> pages next to
- * them carried s-maxage=1800. A returning visitor already has the right value, so re-sending it
- * bought nothing and cost the shared cache on every localized page view.
+ * A Set-Cookie header makes the response uncacheable — nginx refuses to store it
+ * (`proxy_no_cache $upstream_http_set_cookie`) — so whoever gets stamped pays for a full
+ * re-render on the frontend Node, which is the measured bottleneck.
+ *
+ * The first version of this guard skipped the stamp when the cookie already held the route
+ * language, which fixed the returning visitor and missed the case that matters most: a CRAWLER
+ * sends no cookie at all, so `undefined !== lang` was true on every request and every /<lang>/
+ * page was stamped anyway. Measured live 25.08.2026: /weather/france/lyon went MISS → HIT → HIT
+ * while /de/weather/germany/berlin answered MISS, MISS, MISS — the entire localized tree, 33 of
+ * the site's 34 language surfaces, never reached the edge cache.
+ *
+ * So "no cookie" is now also a reason NOT to stamp, and nothing is lost by it:
+ *   • a JS visitor writes the cookie themselves — LocaleRedirect reads the URL segment and calls
+ *     setCode(), which sets `weathervio.locale` client-side (see lib/i18n);
+ *   • a no-JS visitor keeps their language through `pick()`, which falls back to Accept-Language
+ *     when there is no cookie;
+ *   • a crawler never wanted a cookie and now gets a cacheable response.
+ * What remains stamped is the one case the server genuinely knows better: a visitor whose stored
+ * language disagrees with the URL they just opened.
  */
 function stampLocale(res: NextResponse, req: NextRequest, lang: string): NextResponse {
-  if (req.cookies.get(COOKIE)?.value !== lang) {
+  const current = req.cookies.get(COOKIE)?.value;
+  if (current !== undefined && current !== lang) {
     res.cookies.set(COOKIE, lang, { path: "/", maxAge: 31536000, sameSite: "lax" });
   }
   return res;

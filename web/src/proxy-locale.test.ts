@@ -256,8 +256,10 @@ describe("proxy — routing decisions for un-prefixed URLs", () => {
     expect(statusOf(req("/de/climate", al("de")))).toBe(200);
   });
 
-  it("sets the locale cookie when serving a prefixed URL", () => {
-    const res = proxy(req("/de/climate", al("de")));
+  it("corrects the locale cookie when it disagrees with the URL", () => {
+    // Only then: a visitor with no cookie is left alone so the response stays edge-cacheable.
+    // See the cookie describe block below for why that distinction is the whole point.
+    const res = proxy(req("/de/climate", al("de"), "fr"));
     expect(res.cookies.get("weathervio.locale")?.value).toBe("de");
   });
 
@@ -278,20 +280,29 @@ describe("proxy — routing decisions for un-prefixed URLs", () => {
   });
 });
 
-// A Set-Cookie header makes the HTML uncacheable (private, no-store). The proxy stamped the
-// locale cookie on EVERY prefixed request, so the whole localized tree — and the homepage —
-// was served no-store while the un-prefixed /weather/<city> pages beside it carried
-// s-maxage=1800. Re-sending a value the browser already has buys nothing, so it must not.
-describe("locale cookie is stamped only when it would change", () => {
+// A Set-Cookie header makes the HTML uncacheable — nginx refuses to store such a response
+// (proxy_no_cache $upstream_http_set_cookie), so whoever is stamped pays for a full re-render on
+// the frontend Node, the measured bottleneck.
+//
+// The first version of the guard skipped the stamp when the cookie already matched, which fixed
+// the returning visitor and missed the case that matters most: a CRAWLER sends no cookie, so the
+// "differs from the route language" test was true on every request. Measured live 25.08.2026,
+// /weather/france/lyon went MISS to HIT to HIT while /de/weather/germany/berlin answered MISS,
+// MISS, MISS — 33 of the 34 language surfaces never reached the edge cache at all.
+describe("locale cookie is stamped only when the visitor already has a different one", () => {
   const setCookie = (path: string, cookie?: string) =>
     proxy(req(path, {}, cookie)).headers.get("set-cookie");
 
-  it("stamps when the visitor has no cookie yet", () => {
-    expect(setCookie("/de/weather/germany/berlin")).toContain("weathervio.locale=de");
-    expect(setCookie("/de")).toContain("weathervio.locale=de");
+  it("does NOT stamp a visitor with no cookie — this is what un-cached the crawler", () => {
+    // Nothing is lost: a JS visitor writes it themselves (LocaleRedirect calls setCode), and a
+    // no-JS visitor keeps their language through pick(), which falls back to Accept-Language.
+    expect(setCookie("/de/weather/germany/berlin")).toBeNull();
+    expect(setCookie("/de")).toBeNull();
+    expect(setCookie("/fr/weather-map")).toBeNull();
   });
 
   it("stamps when the cookie disagrees with the URL language", () => {
+    // The one case where the server genuinely knows better than the stored value.
     expect(setCookie("/de/weather/germany/berlin", "fr")).toContain("weathervio.locale=de");
     expect(setCookie("/fr/weather-map", "de")).toContain("weathervio.locale=fr");
   });
@@ -300,5 +311,12 @@ describe("locale cookie is stamped only when it would change", () => {
     expect(setCookie("/de/weather/germany/berlin", "de")).toBeNull();
     expect(setCookie("/de", "de")).toBeNull();
     expect(setCookie("/fr/weather-map", "fr")).toBeNull();
+  });
+
+  it("leaves every crawler-shaped request on the localized tree cacheable", () => {
+    // The shape that matters: no cookie, any language prefix, any route family.
+    for (const path of ["/de/weather/germany/berlin", "/ja/climate/tokyo", "/ar/pollen/egypt/cairo", "/es/airport-weather", "/fr/weather-news"]) {
+      expect(setCookie(path), path).toBeNull();
+    }
   });
 });
