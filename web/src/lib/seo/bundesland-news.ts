@@ -8840,8 +8840,26 @@ export function bundeslandCountry(topic: BundeslandTopic): NonNullable<Bundeslan
 }
 
 /** Copy for a topic in `lang`, falling back to English for any language the topic doesn't author. */
+/** The decimal separator `lang` writes, asked of Intl rather than hard-coded per language. */
+const decimalSep = (lang: string): string => {
+  try {
+    return new Intl.NumberFormat(lang).format(1.1).charAt(1);
+  } catch {
+    return ".";
+  }
+};
+
 export function bundeslandCopy(topic: BundeslandTopic, lang: string): BundeslandCopy {
-  return (topic.copy as Record<string, BundeslandCopy>)[lang] ?? topic.copy.en;
+  const copy = (topic.copy as Record<string, BundeslandCopy>)[lang] ?? topic.copy.en;
+  // The visibility leads compute their kilometres inline (`Math.round(v / 100) / 10`), and JS
+  // number-to-string is locale-INDEPENDENT: every language printed "17.9 km", including the ones
+  // that write a comma. Rewriting all ~660 templates to thread a formatter through would touch
+  // every line of this file for one character, so the separator is applied once, here, where the
+  // language is already known. Only digit-dot-digit is touched, so ordinals ("1."), abbreviations
+  // and URLs inside a lead are left alone.
+  const sep = decimalSep(lang);
+  if (sep === ".") return copy;
+  return { ...copy, lead: (d) => copy.lead(d).replace(/(\d)\.(\d)/g, `$1${sep}$2`) };
 }
 
 /** The non-English locales a topic authors natively (order = declaration order). These get a real
