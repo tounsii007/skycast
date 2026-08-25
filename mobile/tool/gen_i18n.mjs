@@ -73,7 +73,14 @@ const EXTRA = loadOne('i18n-extra.ts', 'EXTRA', { LOCALE_UI });
 // mobile key names get localized too — without touching the existing 34 locales.
 const NEW_LOCALES = ['ja', 'zh', 'ko', 'vi'].filter((l) => EXTRA[l]);
 
-const LOCALES = [...Object.keys(STRINGS).filter((l) => !NEW_LOCALES.includes(l)), ...NEW_LOCALES];
+// Nur Basis-Subtags. AppLocalizations.isSupported/load loesen ueber
+// locale.languageCode auf, ein Block "en-US" waere also nie erreichbar und wuerde den
+// Bundle nur um eine Kopie von "en" vergroessern. Der Web-Generator gen-shell-dict.mjs
+// haelt dieselbe Regel aus demselben Grund.
+const LOCALES = [
+  ...Object.keys(STRINGS).filter((l) => !l.includes('-') && !NEW_LOCALES.includes(l)),
+  ...NEW_LOCALES,
+];
 function web(locale, key) {
   return STRINGS[locale]?.[key] ?? EXTRA[locale]?.[key];
 }

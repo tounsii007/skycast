@@ -29,6 +29,18 @@ function loadObjectLiteral(file, constName) {
   let depth = 1;
   while (i < src.length && depth > 0) {
     const c = src[i];
+    // Kommentare ueberspringen. Ohne das haelt der Zaehler einen Apostroph in einem
+    // Kommentar ("... from the climate pages'") fuer einen String-Anfang, springt zum
+    // naechsten Apostroph und verschluckt dabei die schliessende Klammer des Literals.
+    if (c === '/' && src[i + 1] === '/') {
+      while (i < src.length && src[i] !== '\n') i++;
+      continue;
+    }
+    if (c === '/' && src[i + 1] === '*') {
+      const end = src.indexOf('*/', i + 2);
+      i = end === -1 ? src.length : end + 2;
+      continue;
+    }
     if (c === '"' || c === "'" || c === '`') {
       const q = c;
       i++;
