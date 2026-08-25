@@ -487,6 +487,14 @@
     "leadCity": "El perill d'incendi més alt d'Austràlia ara mateix és a {city}, amb una puntuació de risc d'incendi de {value}. A mesura que la calor, el vent i la sequedat es combinen, aquest rànquing en directe recull els {count} llocs amb el temps d'incendi més perillós, actualitzat cada hora.",
     "leadEmpty": "On és més alt el perill d'incendi d'Austràlia ara mateix, al sud-est o a l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Sydney, Adelaida, Canberra, Perth i més per puntuació de risc d'incendi."
   },
+  "fire-weather-chile": {
+    "title": "Risc d'incendi a Xile — Rànquing en directe",
+    "label": "Xile",
+    "metaTitle": "Risc d'incendi a Xile — el perill més alt en directe",
+    "metaDesc": "Rànquing en directe del risc d'incendi a Xile: on el temps afavoreix més els focs ara mateix, de la vall central al sud de les plantacions, actualitzat cada hora.",
+    "leadCity": "El perill d'incendi més alt de Xile ara mateix és a {city}, amb una puntuació de risc d'incendi de {value}. Quan el puelche sec baixa dels Andes cap a la vall central i arriba a les plantacions de pi i eucaliptus del Biobío i l'Araucania, aquest rànquing en directe recull els {count} llocs amb el temps més perillós, actualitzat cada hora.",
+    "leadEmpty": "On és més alt el perill d'incendi a Xile ara — a la vall central o al cinturó de plantacions del sud? Quan arribin les lectures, aquest rànquing en directe ordena Santiago, Valparaíso, Concepción, Temuco i més per puntuació de risc d'incendi."
+  },
   "fire-weather-greece": {
     "title": "Risc d'incendi a Grècia — Rànquing en directe",
     "label": "Grècia",

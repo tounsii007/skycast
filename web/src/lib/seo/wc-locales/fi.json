@@ -487,6 +487,14 @@
     "leadCity": "Juuri nyt Australian suurin palovaara on kohteessa {city}, palosääindeksi {value}. Kun kuumuus, tuuli ja kuivuus yhdistyvät, tämä reaaliaikainen listaus kokoaa {count} paikkaa, joissa palosää on vaarallisinta, ja päivittyy tunneittain.",
     "leadEmpty": "Missä Australian palovaara on suurin juuri nyt — kaakossa vai sisämaassa? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Sydneyn, Adelaiden, Canberran, Perthin ja muut palosääindeksin mukaan."
   },
+  "fire-weather-chile": {
+    "title": "Palovaara Chilessä — reaaliaikainen listaus",
+    "label": "Chile",
+    "metaTitle": "Palovaara Chilessä — suurin maastopalovaara juuri nyt",
+    "metaDesc": "Reaaliaikainen listaus Chilen palovaarasta: missä sää suosii paloja juuri nyt eniten, keskuslaaksosta etelän istutusmetsiin, päivittyy tunneittain.",
+    "leadCity": "Juuri nyt Chilen suurin palovaara on kohteessa {city}, palosääindeksi {value}. Kun kuiva puelche laskeutuu Andeilta keskuslaaksoon ja yltää Biobíon ja La Araucanían mänty- ja eukalyptusistutuksiin, tämä reaaliaikainen listaus kokoaa {count} paikkaa, joissa palosää on vaarallisin, ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Chilen palovaara on juuri nyt suurin — keskuslaaksossa vai etelän istutusmetsävyöhykkeellä? Kun mittaukset saapuvat, tämä listaus järjestää Santiagon, Valparaíson, Concepciónin, Temucon ja muut palosääindeksin mukaan."
+  },
   "fire-weather-greece": {
     "title": "Palovaara Kreikassa — reaaliaikainen listaus",
     "label": "Kreikka",

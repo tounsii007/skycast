@@ -487,6 +487,14 @@
     "leadCity": "O maior perigo de incêndio na Austrália neste momento está em {city}, com um índice de perigo de incêndio de {value}. À medida que calor, vento e secura se combinam, este ranking em direto reúne os {count} lugares com as condições de incêndio mais perigosas, atualizado de hora a hora.",
     "leadEmpty": "Onde é maior o perigo de incêndio na Austrália agora — no sudeste ou no interior? Assim que chegarem os dados, este ranking em direto ordena Sídnei, Adelaide, Camberra, Perth e outras por índice de perigo de incêndio."
   },
+  "fire-weather-chile": {
+    "title": "Risco de incêndio no Chile — Ranking em direto",
+    "label": "Chile",
+    "metaTitle": "Risco de incêndio no Chile — maior perigo de fogos em direto",
+    "metaDesc": "Ranking em direto do risco de incêndio no Chile: onde o tempo favorece mais os fogos neste momento, do vale central ao sul das plantações, atualizado de hora a hora.",
+    "leadCity": "O maior perigo de incêndio do Chile está neste momento em {city}, com um índice de perigo de incêndio de {value}. Quando o puelche seco desce dos Andes para o vale central e alcança as plantações de pinheiro e eucalipto do Biobío e da Araucanía, este ranking em direto reúne os {count} lugares com o tempo mais perigoso, atualizado de hora a hora.",
+    "leadEmpty": "Onde é maior o perigo de incêndio no Chile agora — no vale central ou no cinturão de plantações do sul? Assim que chegam as leituras, este ranking em direto ordena Santiago, Valparaíso, Concepción, Temuco e outros por índice de perigo de incêndio."
+  },
   "fire-weather-greece": {
     "title": "Risco de incêndio na Grécia — Ranking em direto",
     "label": "Grécia",

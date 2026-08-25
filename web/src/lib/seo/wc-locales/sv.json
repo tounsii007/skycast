@@ -487,6 +487,14 @@
     "leadCity": "Störst brandrisk i Australien just nu råder vid {city}, med ett brandväderindex på {value}. När hetta, vind och torka samverkar listar denna liveranking de {count} platser med det farligaste brandvädret, uppdaterad varje timme.",
     "leadEmpty": "Var är brandrisken störst i Australien just nu — i sydöst eller i inlandet? Så snart mätvärden kommer in sorterar denna liveranking Sydney, Adelaide, Canberra, Perth med flera efter brandväderindex."
   },
+  "fire-weather-chile": {
+    "title": "Brandrisk i Chile — liveranking",
+    "label": "Chile",
+    "metaTitle": "Brandrisk i Chile — högst risk för skogsbränder live",
+    "metaDesc": "Liveranking av brandrisken i Chile: var vädret just nu gynnar bränder mest, från centraldalen till planteringarna i söder, uppdaterad varje timme.",
+    "leadCity": "Störst brandrisk i Chile råder just nu vid {city}, med ett brandväderindex på {value}. När den torra puelchen faller ned från Anderna över centraldalen och når tall- och eukalyptusplanteringarna i Biobío och La Araucanía listar denna liveranking de {count} platser som har farligast brandväder, uppdaterad varje timme.",
+    "leadEmpty": "Var är brandrisken störst i Chile just nu — i centraldalen eller i planteringsbältet i söder? När mätvärdena kommer in sorterar denna liveranking Santiago, Valparaíso, Concepción, Temuco och fler efter brandväderindex."
+  },
   "fire-weather-greece": {
     "title": "Brandrisk i Grekland — liveranking",
     "label": "Grekland",

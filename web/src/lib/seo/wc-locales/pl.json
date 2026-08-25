@@ -487,6 +487,14 @@
     "leadCity": "Największe zagrożenie pożarowe w Australii jest teraz w miejscowości {city}, ze wskaźnikiem pogody pożarowej {value}. Gdy upał, wiatr i susza łączą siły, ten ranking na żywo wymienia {count} miejsc o najgroźniejszej pogodzie pożarowej, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Australii zagrożenie pożarowe jest teraz największe — na południowym wschodzie czy w głębi lądu? Gdy napłyną odczyty, ten ranking na żywo uszereguje Sydney, Adelaide, Canberrę, Perth i inne według wskaźnika pogody pożarowej."
   },
+  "fire-weather-chile": {
+    "title": "Zagrożenie pożarowe w Chile — ranking na żywo",
+    "label": "Chile",
+    "metaTitle": "Zagrożenie pożarowe w Chile — największe ryzyko pożarów",
+    "metaDesc": "Ranking zagrożenia pożarowego w Chile na żywo: gdzie pogoda najbardziej sprzyja teraz pożarom, od doliny centralnej po plantacyjne południe, aktualizowany co godzinę.",
+    "leadCity": "Największe zagrożenie pożarowe w Chile jest teraz w miejscowości {city}, ze wskaźnikiem pogody pożarowej {value}. Gdy suchy puelche schodzi z Andów w dolinę centralną i dociera do plantacji sosny i eukaliptusa w Biobío oraz La Araucanía, ten ranking na żywo wymienia {count} miejsc o najgroźniejszej pogodzie pożarowej, aktualizowany co godzinę.",
+    "leadEmpty": "Gdzie zagrożenie pożarowe w Chile jest teraz największe — w dolinie centralnej czy w pasie plantacji na południu? Gdy napłyną pomiary, ten ranking na żywo uszereguje Santiago, Valparaíso, Concepción, Temuco i inne według wskaźnika pogody pożarowej."
+  },
   "fire-weather-greece": {
     "title": "Zagrożenie pożarowe w Grecji — ranking na żywo",
     "label": "Grecja",

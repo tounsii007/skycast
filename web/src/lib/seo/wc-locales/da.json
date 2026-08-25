@@ -479,6 +479,14 @@
     "leadCity": "Den højeste brandfare i Australien lige nu er ved {city} med en brandvejrsscore på {value}. Når hede, vind og tørke spiller sammen, oplister denne live-rangliste de {count} steder med det farligste brandvejr, opdateret hver time.",
     "leadEmpty": "Hvor er brandfaren størst i Australien lige nu — i det sydøstlige eller i det indre? Så snart målingerne ankommer, sorterer denne live-rangliste Sydney, Adelaide, Canberra, Perth og flere efter brandvejrsscore."
   },
+  "fire-weather-chile": {
+    "title": "Brandvejr i Chile — live-rangliste",
+    "label": "Chile",
+    "metaTitle": "Brandvejr i Chile — højeste brandfare live",
+    "metaDesc": "Live-rangliste over brandfaren i Chile: hvor vejret lige nu bedst nærer brande, fra centraldalen til plantagerne i syd, opdateret hver time.",
+    "leadCity": "Den højeste brandfare i Chile lige nu er ved {city} med en brandvejrsscore på {value}. Når den tørre puelche falder ned fra Andesbjergene i centraldalen og når fyrre- og eukalyptusplantagerne i Biobío og La Araucanía, oplister denne live-rangliste de {count} steder med det farligste brandvejr, opdateret hver time.",
+    "leadEmpty": "Hvor er brandfaren størst i Chile lige nu — i centraldalen eller i plantagebæltet i syd? Når målingerne kommer ind, sorterer denne rangliste Santiago, Valparaíso, Concepción, Temuco og flere efter brandvejrsscore."
+  },
   "fire-weather-greece": {
     "title": "Brandvejr i Grækenland — live-rangliste",
     "label": "Grækenland",

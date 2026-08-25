@@ -487,6 +487,14 @@
     "leadCity": "Augstākā ugunsbīstamība Austrālijā pašlaik ir {city} ar ugunsbīstamības rādītāju {value}. Karstumam, vējam un sausumam apvienojoties, šis tiešraides reitings uzskaita {count} vietas ar visbīstamākajiem ugunsgrēku laikapstākļiem, atjaunots ik stundu.",
     "leadEmpty": "Kur Austrālijā ugunsbīstamība pašlaik augstākā — dienvidaustrumos vai iekšzemē? Kad dati pienāks, šis tiešraides reitings sakārtos Sidneju, Adelaidi, Kanberu, Pērtu un citas pilsētas pēc ugunsbīstamības rādītāja."
   },
+  "fire-weather-chile": {
+    "title": "Ugunsbīstamība Čīlē — reitings tiešraidē",
+    "label": "Čīle",
+    "metaTitle": "Ugunsbīstamība Čīlē — augstākā meža ugunsgrēku bīstamība",
+    "metaDesc": "Ugunsbīstamības reitings Čīlē tiešraidē: kur laikapstākļi pašlaik visvairāk veicina ugunsgrēkus, no Centrālās ielejas līdz dienvidu plantācijām, atjaunots ik stundu.",
+    "leadCity": "Augstākā ugunsbīstamība Čīlē pašlaik ir {city} ar ugunsbīstamības rādītāju {value}. Kad sausais puelče nolaižas no Andiem Centrālajā ielejā un sasniedz Biobío un Araukanijas priežu un eikaliptu plantācijas, šis tiešraides reitings uzskaita {count} vietas ar visbīstamākajiem laikapstākļiem, atjaunots ik stundu.",
+    "leadEmpty": "Kur Čīlē ugunsbīstamība pašlaik ir vislielākā — Centrālajā ielejā vai dienvidu plantāciju joslā? Kad pienāks mērījumi, šis reitings sakārtos Santjago, Valparaiso, Konsepsjonu, Temuko un citas pēc ugunsbīstamības rādītāja."
+  },
   "fire-weather-greece": {
     "title": "Ugunsbīstamība Grieķijā — reitings tiešraidē",
     "label": "Grieķija",

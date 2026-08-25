@@ -487,6 +487,14 @@
     "leadCity": "Praegu on Austraalia suurim tuleoht kohas {city}, kus tuleohu skoor on {value}. Kui kuumus, tuul ja põud kokku langevad, loetleb see reaalajas edetabel {count} paika, kus tuleoht on kõige ohtlikum, uuendatuna iga tunni tagant.",
     "leadEmpty": "Kus on Austraalias praegu tuleoht suurim — kagus või sisemaal? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Sydney, Adelaide'i, Canberra, Perthi ja teised tuleohu skoori järgi."
   },
+  "fire-weather-chile": {
+    "title": "Tuleoht Tšiilis — edetabel otse",
+    "label": "Tšiili",
+    "metaTitle": "Tuleoht Tšiilis — suurim maastikupõlengu oht otse",
+    "metaDesc": "Reaalajas tuleohu edetabel Tšiili kohta: kus ilm praegu kõige enam põlenguid soosib, Kesk-orust lõuna istandusteni, uuendatud iga tunni tagant.",
+    "leadCity": "Praegu on Tšiili suurim tuleoht kohas {city}, kus tuleohu skoor on {value}. Kui kuiv puelche laskub Andidest Kesk-orgu ja jõuab Biobío ning La Araucanía männi- ja eukalüptiistandusteni, loetleb see reaalajas edetabel {count} kõige ohtlikuma ilmaga paika, uuendatuna iga tunni tagant.",
+    "leadEmpty": "Kus on Tšiilis tuleoht praegu suurim — Kesk-orus või lõuna istandusvööndis? Kui mõõtmised saabuvad, järjestab see edetabel Santiago, Valparaíso, Concepcióni, Temuco ja teised tuleohu skoori järgi."
+  },
   "fire-weather-greece": {
     "title": "Tuleoht Kreekas — edetabel otse",
     "label": "Kreeka",

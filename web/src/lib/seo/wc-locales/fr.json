@@ -487,6 +487,14 @@
     "leadCity": "Le risque d'incendie le plus élevé d'Australie se situe en ce moment à {city}, avec un indice de risque d'incendie de {value}. Alors que chaleur, vent et sécheresse se conjuguent, ce classement en direct recense les {count} lieux aux conditions de feu les plus dangereuses, actualisé chaque heure.",
     "leadEmpty": "Où le risque d'incendie est-il le plus élevé en Australie en ce moment — dans le sud-est ou dans l'intérieur ? Dès l'arrivée des relevés, ce classement en direct trie Sydney, Adélaïde, Canberra, Perth et d'autres par indice de risque d'incendie."
   },
+  "fire-weather-chile": {
+    "title": "Risque d'incendie au Chili — classement en direct",
+    "label": "Chili",
+    "metaTitle": "Risque d'incendie au Chili — le danger le plus élevé en direct",
+    "metaDesc": "Classement en direct du risque d'incendie au Chili : où le temps favorise le plus les feux en ce moment, de la vallée centrale au sud des plantations, actualisé chaque heure.",
+    "leadCity": "Le risque d'incendie le plus élevé du Chili se situe en ce moment à {city}, avec un indice de risque d'incendie de {value}. Quand le puelche sec dévale les Andes vers la vallée centrale et gagne les plantations de pins et d'eucalyptus du Biobío et de l'Araucanía, ce classement en direct recense les {count} lieux au temps le plus dangereux, actualisé chaque heure.",
+    "leadEmpty": "Où le risque d'incendie est-il le plus élevé au Chili en ce moment — dans la vallée centrale ou dans la ceinture de plantations du Sud ? Dès l'arrivée des relevés, ce classement en direct trie Santiago, Valparaíso, Concepción, Temuco et d'autres par indice de risque d'incendie."
+  },
   "fire-weather-greece": {
     "title": "Risque d'incendie en Grèce — classement en direct",
     "label": "Grèce",

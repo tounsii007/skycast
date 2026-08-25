@@ -487,6 +487,14 @@
     "leadCity": "Največja požarna ogroženost je v Avstraliji ta hip v kraju {city}, z oceno požarnega vremena {value}. Ko se združijo vročina, veter in suša, ta lestvica v živo našteje {count} krajev z najnevarnejšim požarnim vremenom in se posodablja vsako uro.",
     "leadEmpty": "Kje je zdaj v Avstraliji požarna nevarnost največja — na jugovzhodu ali v notranjosti? Ko prispejo meritve, ta lestvica v živo razvrsti Sydney, Adelaide, Canberro, Perth in druge kraje po oceni požarnega vremena."
   },
+  "fire-weather-chile": {
+    "title": "Požarna ogroženost v Čilu — lestvica v živo",
+    "label": "Čile",
+    "metaTitle": "Požarna ogroženost v Čilu — največja nevarnost požarov v živo",
+    "metaDesc": "Lestvica požarne ogroženosti v Čilu v živo: kje vreme ta hip najbolj podpira požare, od osrednje doline do nasadov na jugu, s posodobitvijo vsako uro.",
+    "leadCity": "Največja požarna ogroženost je v Čilu ta hip v kraju {city}, z oceno požarnega vremena {value}. Ko suhi puelche zdrsne z Andov v osrednjo dolino in doseže borove ter evkaliptusove nasade v Biobíu in Araukaniji, ta lestvica v živo našteje {count} krajev z najnevarnejšim vremenom in se posodablja vsako uro.",
+    "leadEmpty": "Kje je požarna ogroženost v Čilu zdaj največja — v osrednji dolini ali v nasadnem pasu na jugu? Ko prispejo meritve, ta lestvica razvrsti Santiago, Valparaíso, Concepción, Temuco in druge po oceni požarnega vremena."
+  },
   "fire-weather-greece": {
     "title": "Požarna ogroženost v Grčiji — lestvica v živo",
     "label": "Grčija",

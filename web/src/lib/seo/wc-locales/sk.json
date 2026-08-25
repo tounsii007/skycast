@@ -487,6 +487,14 @@
     "leadCity": "Najvyššie riziko požiaru je v Austrálii práve teraz v meste {city} so skóre požiarneho počasia {value}. Keď sa spájajú horúčava, vietor a sucho, uvádza tento živý rebríček {count} miest s najnebezpečnejším požiarnym počasím, s hodinovou aktualizáciou.",
     "leadEmpty": "Kde je v Austrálii riziko požiaru práve najvyššie — na juhovýchode, alebo vo vnútrozemí? Len čo pribudnú merania, tento živý rebríček zoradí Sydney, Adelaide, Canberru, Perth a ďalšie podľa skóre požiarneho počasia."
   },
+  "fire-weather-chile": {
+    "title": "Požiarne počasie v Čile — živý rebríček",
+    "label": "Čile",
+    "metaTitle": "Požiarne počasie v Čile — najvyššie riziko požiarov naživo",
+    "metaDesc": "Živý rebríček požiarneho rizika v Čile: kde počasie práve teraz najviac praje požiarom, od stredného údolia až po plantážový juh, s hodinovou aktualizáciou.",
+    "leadCity": "Najvyššie riziko požiaru je v Čile práve teraz v meste {city} so skóre požiarneho počasia {value}. Keď suchý puelche zostupuje z Ánd do stredného údolia a dostane sa k borovicovým a eukalyptovým plantážam Biobía a Araukánie, tento živý rebríček uvádza {count} miest s najnebezpečnejším počasím, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Čile riziko požiaru práve teraz najvyššie — v strednom údolí, alebo v plantážovom páse na juhu? Len čo prídu merania, tento rebríček zoradí Santiago, Valparaíso, Concepción, Temuco a ďalšie podľa skóre požiarneho počasia."
+  },
   "fire-weather-greece": {
     "title": "Požiarne počasie v Grécku — živý rebríček",
     "label": "Grécko",

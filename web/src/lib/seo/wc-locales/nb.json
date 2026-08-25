@@ -487,6 +487,14 @@
     "leadCity": "Den høyeste brannfaren i Australia akkurat nå er ved {city}, med en brannværscore på {value}. Når hete, vind og tørke virker sammen, lister denne sanntidsrangeringen de {count} stedene med farligst brannvær, oppdatert hver time.",
     "leadEmpty": "Hvor er brannfaren størst i Australia nå — sørøst eller innlandet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Sydney, Adelaide, Canberra, Perth og flere etter brannværscore."
   },
+  "fire-weather-chile": {
+    "title": "Brannfare i Chile — sanntidsrangering",
+    "label": "Chile",
+    "metaTitle": "Brannfare i Chile — høyest fare for skogbrann i sanntid",
+    "metaDesc": "Sanntidsrangering av brannfaren i Chile: hvor været akkurat nå gir størst fare for brann, fra sentraldalen til plantasjene i sør, oppdatert hver time.",
+    "leadCity": "Den høyeste brannfaren i Chile akkurat nå er ved {city}, med en brannværscore på {value}. Når den tørre puelchen faller ned fra Andesfjellene inn i sentraldalen og videre til furu- og eukalyptusplantasjene i Biobío og La Araucanía, lister denne sanntidsrangeringen de {count} stedene med farligst brannvær, oppdatert hver time.",
+    "leadEmpty": "Hvor er brannfaren størst i Chile akkurat nå — i sentraldalen eller i plantasjebeltet i sør? Når målingene foreligger, sorterer denne rangeringen Santiago, Valparaíso, Concepción, Temuco og flere etter brannværscore."
+  },
   "fire-weather-greece": {
     "title": "Brannfare i Hellas — sanntidsrangering",
     "label": "Hellas",

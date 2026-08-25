@@ -4387,6 +4387,30 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Chile — whole-country FIRE-WEATHER ranking (country "CL", kind fire, en+es) ══
+  {
+    slug: "fire-weather-chile", kind: "fire", country: "CL", wholeCountry: true, regionSlug: "chile", regionEn: "Chile", inSitemap: true,
+    copy: {
+      en: {
+        title: "Fire Weather in Chile — Live Ranking",
+        label: "Chile",
+        metaTitle: "Fire weather in Chile — highest wildfire danger live",
+        metaDesc: "Live fire-danger ranking for Chile: where wildfire weather is most dangerous right now, from the central valley to the plantation south, updated hourly.",
+        lead: (d) => d.city
+          ? `The highest fire danger in Chile right now is at ${d.city}, with a fire-weather score of ${round(d.value!)}. When the dry puelche pours down off the Andes into the central valley and the pine and eucalyptus plantations of Biobío and La Araucanía, this live ranking lists the ${d.count} places with the most dangerous fire weather, updated hourly.`
+          : "Where is Chile's fire danger highest right now — the central valley or the plantation belt of the south? Once readings arrive, this live ranking sorts Santiago, Valparaíso, Concepción, Temuco and more by fire-weather score.",
+      },
+      es: {
+        title: "Riesgo de incendio en Chile — clasificación en directo",
+        label: "Chile",
+        metaTitle: "Riesgo de incendio en Chile — dónde el peligro es mayor en directo",
+        metaDesc: "Clasificación del riesgo de incendio en directo para Chile: dónde el tiempo favorece los incendios ahora, del valle central al sur forestal, actualizada cada hora.",
+        lead: (d) => d.city
+          ? `El mayor riesgo de incendio de Chile está ahora mismo en ${d.city}, con un índice de ${round(d.value!)}. Cuando el puelche baja seco desde la cordillera al valle central y a las plantaciones de pino y eucalipto del Biobío y La Araucanía, esta clasificación en directo muestra los ${d.count} lugares más peligrosos, actualizada cada hora.`
+          : "¿Dónde es mayor el riesgo de incendio en Chile ahora — en el valle central o en el sur forestal? En cuanto llegan los datos, esta clasificación en directo ordena Santiago, Valparaíso, Concepción, Temuco y más por índice de riesgo de incendio.",
+      },
+    },
+  },
   // ══ Chile — whole-country UV ranking (country "CL", kind uv, en+es) ══════════════
   {
     slug: "uv-index-chile", kind: "uv", country: "CL", wholeCountry: true, regionSlug: "chile", regionEn: "Chile", inSitemap: true,
