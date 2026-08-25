@@ -1403,7 +1403,7 @@ export const FAQ_CITY_LOCALES: Partial<Record<PageLang, Record<string, string>>>
     "qWillRainToday": `هل ستمطر في {city} اليوم؟`,
     "aWillRainYes": `هناك احتمال {p} % لهطول المطر في {city} اليوم، لذا يُستحسن حمل مظلة.`,
     "aWillRainNo": `يُتوقع هطول قليل أو معدوم للمطر في {city} اليوم — باحتمال {p} % فقط لهطول الأمطار.`,
-    "aRainAmount": ` يُتوقع نحو {mm} ملم من المطر خلال اليوم.`,
+    "aRainAmount": ` يُتوقع نحو {mm} mm من المطر خلال اليوم.`,
     "qWillRainTomorrow": `هل ستمطر في {city} غدًا؟`,
     "aWillRainTomorrow": `غدًا في {city} توقّع {cond} مع احتمال {p} % لهطول المطر ودرجات حرارة {min}–{max} °C.`,
     "aWillRainTomorrowNA": `تتوفر توقعات مفصّلة لطقس الغد في {city} على صفحة طقس المدينة.`,

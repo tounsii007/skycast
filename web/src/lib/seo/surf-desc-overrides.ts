@@ -59,7 +59,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "uluwatu": {
     en: "{name} peels along a limestone reef beneath the cliff temple at Bali's southern tip, reached through a cave that the tide closes — the wave and the way in are governed by the same swell wrapping around the peninsula.",
-    ar: "تمتدّ موجة {name} في انكسار متدرّج على شعاب جيرية تحت معبد الجرف في الطرف الجنوبي من بالي، ولا يُبلَغ الموقع إلا عبر كهف يغلقه المدّ، فالموجة والمدخل إليها يخضعان معاً لالتفاف الموج نفسه حول شبه الجزيرة.",
+    ar: "تمتدّ موجة {name} في انكسار متدرّج على شعاب جيرية تحت معبد الجرف في الطرف الجنوبي من بالي، ولا يُبلَغ الموقع إلا عبر كهف يغلقه المدّ، فالموجة والمدخل إليها يخضعان معًا لالتفاف الموج نفسه حول شبه الجزيرة.",
     fa: "{name} در امتداد آبسنگی آهکی و زیر معبدی که بر صخره‌های نوک جنوبی بالی نشسته است پیوسته می‌شکند و تنها راه رسیدن به آن غاری است که مد آن را می‌بندد؛ موج و راه ورود، هر دو تابع همان خیزابی‌اند که دور شبه‌جزیره می‌پیچد.",
     de: "{name} läuft an einem Kalksteinriff unterhalb des Klippentempels an Balis Südspitze entlang, erreichbar nur durch eine Höhle, die die Flut verschließt — über Welle und Zugang entscheidet dieselbe Dünung, die sich um die Halbinsel legt.",
     fr: "{name} déroule ses murs le long d'un récif calcaire, sous le temple juché à la pointe sud de Bali, et ne s'atteint que par une grotte que la marée referme — la vague comme l'accès dépendent de la même houle qui contourne la péninsule.",
@@ -95,7 +95,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "jeffreys-bay": {
     en: "{name} lines up along a point of rounded stones where the coast turns sharply north, letting one Southern Ocean swell hold its shape through Supertubes for several hundred metres without breaking down.",
-    ar: "تصطفّ موجة {name} على امتداد رأس من الحصى المستدير حيث ينعطف الساحل شمالاً بحدّة، فيحتفظ موج واحد قادم من المحيط الجنوبي بشكله عبر مقطع سوبرتيوبس مئات الأمتار دون أن ينهار.",
+    ar: "تصطفّ موجة {name} على امتداد رأس من الحصى المستدير حيث ينعطف الساحل شمالًا بحدّة، فيحتفظ موج واحد قادم من المحيط الجنوبي بشكله عبر مقطع سوبرتيوبس مئات الأمتار دون أن ينهار.",
     fa: "{name} آنجا که ساحل به‌تندی رو به شمال می‌چرخد در امتداد دماغه‌ای از سنگ‌های گرد صف می‌بندد، و همین سبب می‌شود یک خیزاب اقیانوس جنوبی شکل خود را در بخش «سوپرتیوبز» صدها متر بی‌آنکه از هم بپاشد نگه دارد.",
     de: "{name} bricht entlang einer Landzunge aus rundgeschliffenen Steinen, wo die Küste scharf nach Norden abknickt — deshalb hält eine einzelne Dünung aus dem Südpolarmeer ihre Form durch Supertubes hindurch über mehrere hundert Meter, ohne abzureißen.",
     fr: "{name} s'aligne le long d'une pointe de galets arrondis là où la côte oblique brusquement vers le nord, ce qui permet à une seule houle de l'océan Austral de tenir sa forme sur plusieurs centaines de mètres, tout au long de Supertubes, sans jamais s'effondrer.",
@@ -239,7 +239,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "supertubos": {
     en: "{name} throws over a shallow sandbank on the exposed southern side of the Peniche peninsula, where the same swell can be unrideable on one side of the isthmus and clean on the other.",
-    ar: "تنقلب موجة {name} فوق ضفّة رملية ضحلة على الجانب الجنوبي المكشوف من شبه جزيرة بنيشي، حيث يمكن للموج نفسه أن يكون غير قابل للركوب على أحد جانبَي البرزخ ونظيفاً على الجانب الآخر.",
+    ar: "تنقلب موجة {name} فوق ضفّة رملية ضحلة على الجانب الجنوبي المكشوف من شبه جزيرة بنيشي، حيث يمكن للموج نفسه أن يكون غير قابل للركوب على أحد جانبَي البرزخ ونظيفًا على الجانب الآخر.",
     fa: "{name} روی پشته‌ای ماسه‌ای و کم‌عمق در سمت جنوبی و بی‌پناه شبه‌جزیرهٔ پنیشه فرو می‌ریزد، جایی که یک خیزاب واحد می‌تواند در یک سوی برزخ اصلاً قابل موج‌سواری نباشد و در سوی دیگر تمیز و مرتب برسد.",
     de: "{name} bäumt sich über einer flachen Sandbank an der ungeschützten Südseite der Halbinsel von Peniche auf, wo dieselbe Dünung auf der einen Seite der Landenge unsurfbar sein kann und auf der anderen sauber läuft.",
     fr: "{name} bascule sur un banc de sable peu profond, du côté sud exposé de la péninsule de Peniche, où une même houle peut être impraticable d'un côté de l'isthme et parfaitement rangée de l'autre.",
@@ -275,7 +275,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "hossegor": {
     en: "{name} draws its power from the Capbreton Canyon, which reaches close to shore and delivers deep-water swell onto beach sandbanks that shift with every winter storm.",
-    ar: "تستمدّ موجة {name} قوّتها من أخدود كابريتون الذي يقترب كثيراً من الساحل فيدفع موج المياه العميقة إلى ضفاف رملية شاطئية تتبدّل مواضعها مع كل عاصفة شتوية.",
+    ar: "تستمدّ موجة {name} قوّتها من أخدود كابريتون الذي يقترب كثيرًا من الساحل فيدفع موج المياه العميقة إلى ضفاف رملية شاطئية تتبدّل مواضعها مع كل عاصفة شتوية.",
     fa: "{name} نیروی خود را از درهٔ زیردریایی کپ‌برتون می‌گیرد که تا نزدیکی ساحل پیش می‌آید و خیزاب آب‌های ژرف را روی پشته‌های ماسه‌ای ساحلی می‌ریزد؛ پشته‌هایی که با هر توفان زمستانی جابه‌جا می‌شوند.",
     de: "Die Kraft von {name} stammt aus dem Capbreton-Canyon, der bis nahe an die Küste heranreicht und Tiefwasserdünung auf Sandbänke am Strand lenkt, die sich mit jedem Wintersturm verlagern.",
     fr: "{name} tire sa puissance du gouf de Capbreton, qui remonte tout près du rivage et amène une houle de grands fonds sur des bancs de sable remaniés par chaque tempête d'hiver.",
@@ -311,7 +311,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "teahupo-o": {
     en: "{name} breaks over a reef that rises from deep water almost vertically, so the wave draws water off the shelf as it stands — which is why its lip can be thicker than the face is tall.",
-    ar: "تنشأ موجة {name} فوق شعاب ترتفع من الماء العميق ارتفاعاً شبه عمودي، فتسحب الماء عن الحافة وهي تنتصب — ولهذا قد تكون شفتها أسمك من ارتفاع وجهها نفسه.",
+    ar: "تنشأ موجة {name} فوق شعاب ترتفع من الماء العميق ارتفاعًا شبه عمودي، فتسحب الماء عن الحافة وهي تنتصب — ولهذا قد تكون شفتها أسمك من ارتفاع وجهها نفسه.",
     fa: "{name} روی آبسنگی می‌شکند که تقریباً عمودی از آب ژرف بالا می‌آید، پس موج هنگام برخاستن آب را از روی سکو به عقب می‌کشد — و به همین دلیل ضخامت لبهٔ آن می‌تواند از بلندی دیوارهٔ موج بیشتر باشد.",
     de: "{name} bricht über einem Riff, das fast senkrecht aus tiefem Wasser aufsteigt, sodass die Welle beim Aufrichten Wasser von der Kante zieht — deshalb kann ihre Lippe dicker sein, als die Wand hoch ist.",
     fr: "{name} casse sur un récif qui remonte des grands fonds presque à la verticale, de sorte que la vague aspire l'eau du platier en se dressant — c'est pourquoi sa lèvre peut être plus épaisse que la face n'est haute.",
@@ -347,7 +347,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "lower-trestles": {
     en: "{name} breaks over a cobblestone bottom at the mouth of San Mateo Creek, a shape that holds a long, workable wall and is why the spot has hosted more professional contests than anywhere else in California.",
-    ar: "تنكسر موجة {name} فوق قاع من الحصى المرصوف عند مصبّ جدول سان ماتيو، وهو شكل يحفظ جداراً طويلاً متّصلاً صالحاً للركوب، ولهذا استضاف الموقع من البطولات الاحترافية أكثر من أي مكان آخر في كاليفورنيا.",
+    ar: "تنكسر موجة {name} فوق قاع من الحصى المرصوف عند مصبّ جدول سان ماتيو، وهو شكل يحفظ جدارًا طويلًا متّصلًا صالحًا للركوب، ولهذا استضاف الموقع من البطولات الاحترافية أكثر من أي مكان آخر في كاليفورنيا.",
     fa: "{name} روی بستری از سنگ‌ریزه‌های گرد در دهانهٔ نهر سن‌ماتئو می‌شکند؛ شکلی که دیواره‌ای بلند و مانورپذیر را نگه می‌دارد و همین سبب شده این نقطه میزبان مسابقات حرفه‌ای بیشتری از هر جای دیگری در کالیفرنیا باشد.",
     de: "{name} bricht an der Mündung des San Mateo Creek über einem Grund aus Flusskieseln, und diese Form hält eine lange, gut fahrbare Wand — deshalb war der Spot Austragungsort von mehr Profi-Wettkämpfen als jeder andere Ort in Kalifornien.",
     fr: "{name} déferle sur un fond de galets à l'embouchure du San Mateo Creek, une configuration qui tient un mur long et maniable, ce qui vaut au spot d'avoir accueilli plus de compétitions professionnelles que n'importe quel autre en Californie.",
@@ -491,7 +491,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "chicama": {
     en: "{name} peels along a headland where the coast turns just enough to hold a swell running parallel to it, giving a left so long that riders leave the water and walk back rather than paddle.",
-    ar: "تمتدّ موجة {name} في انكسار متدرّج على امتداد رأس ينحرف عنده الساحل بما يكفي ليحتضن موجاً يجري موازياً له، فيتشكّل انكسار يساري بالغ الطول حتى إن راكبيه يخرجون من الماء ويعودون سيراً على الأقدام بدل التجديف.",
+    ar: "تمتدّ موجة {name} في انكسار متدرّج على امتداد رأس ينحرف عنده الساحل بما يكفي ليحتضن موجًا يجري موازيًا له، فيتشكّل انكسار يساري بالغ الطول حتى إن راكبيه يخرجون من الماء ويعودون سيرًا على الأقدام بدل التجديف.",
     bg: "{name} се плъзга покрай нос, където брегът завива точно колкото да задържи вълнението, идващо успоредно на бреговата линия, и дава толкова дълга лява вълна, че сърфистите излизат на пясъка и се връщат пеша, вместо да гребат обратно.",
     ca: "{name} desgrana una esquerra al llarg d'un promontori on la costa gira just el necessari per retenir una marejada que hi corre paral·lela, i acaba sent tan llarga que els surfistes surten de l'aigua i tornen a peu en lloc de remar.",
     cs: "{name} se odvíjí podél mysu v místě, kde se pobřeží stáčí právě natolik, aby udrželo vlnění běžící rovnoběžně s ním, a levačka je tu tak dlouhá, že surfaři raději vylezou z vody a vrátí se pěšky, než aby pádlovali zpátky.",
@@ -563,7 +563,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "skeleton-bay": {
     en: "{name} runs along a sand spit that the Benguela current keeps building, so the wave follows a bar shaped by the same longshore drift year after year rather than by any reef beneath it.",
-    ar: "تتبع موجة {name} لساناً رملياً يواصل تيار بنغيلا بناءه، فيعيد الانجراف الساحلي رسم حاجزها الرملي عاماً بعد عام بدل أن تقوم على شعاب ثابتة في القاع.",
+    ar: "تتبع موجة {name} لسانًا رمليًا يواصل تيار بنغيلا بناءه، فيعيد الانجراف الساحلي رسم حاجزها الرملي عامًا بعد عام بدل أن تقوم على شعاب ثابتة في القاع.",
     bg: "{name} върви по протежение на пясъчна коса, която Бенгелското течение непрекъснато натрупва, така че вълната следва нанос, оформян година след година от крайбрежния пренос на пясък, а не от риф под него.",
     ca: "{name} recorre una fletxa de sorra que el corrent de Benguela no para de construir, de manera que l'onada segueix una barra modelada any rere any per la mateixa deriva litoral i no per cap escull del fons.",
     cs: "{name} běží podél písečné kosy, kterou Benguelský proud stále nastavuje, takže vlnu tu netvaruje žádný útes na dně, ale lavice přesouvaná rok co rok týmž podélným prouděním.",
@@ -599,7 +599,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "desert-point": {
     en: "{name} breaks over a shallow reef shelf on the leeward side of Lombok, where a swell wrapping into the strait meets almost no water depth — the reason the wave is hollow from the first section to the last.",
-    ar: "تنكسر موجة {name} فوق رفّ شعابي ضحل على الجانب المحتمي من الريح في لومبوك، حيث يلتقي موج يلتفّ داخلاً إلى المضيق بماء لا يكاد يبلغ عمقاً يُذكر، وهو سبب بقاء الموجة مجوّفة من أول مقاطعها إلى آخرها.",
+    ar: "تنكسر موجة {name} فوق رفّ شعابي ضحل على الجانب المحتمي من الريح في لومبوك، حيث يلتقي موج يلتفّ داخلًا إلى المضيق بماء لا يكاد يبلغ عمقًا يُذكر، وهو سبب بقاء الموجة مجوّفة من أول مقاطعها إلى آخرها.",
     bg: "{name} се разбива над плитък рифов праг откъм подветрената страна на Ломбок, където вълнението, завиващо навътре в протока, не намира почти никаква дълбочина под себе си — затова вълната се вие на тръба от първата до последната секция.",
     ca: "{name} trenca sobre una plataforma d'escull molt somera a la banda de sotavent de Lombok, on la marejada que s'embolcalla dins l'estret es troba amb una fondària gairebé nul·la: d'aquí ve que l'onada sigui buida des del primer tram fins a l'últim.",
     cs: "{name} se láme na mělké útesové plošině na závětrné straně Lomboku, kde vlnění ohýbající se do průlivu náhle nemá pod sebou téměř žádnou vodu, a proto je vlna dutá od první sekce až po poslední.",
@@ -707,7 +707,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "pavones": {
     en: "{name} runs along a river-mouth point deep inside the Golfo Dulce, where a swell has to bend far into the gulf to arrive — which is what makes the wave rare, and very long when it comes.",
-    ar: "تجري موجة {name} على امتداد رأس عند مصبّ نهر في عمق غولفو دولسي، ولا يبلغها الموج إلا بعد أن ينحني بعيداً داخل الخليج، وهو ما يجعلها نادرة وبالغة الطول متى جاءت.",
+    ar: "تجري موجة {name} على امتداد رأس عند مصبّ نهر في عمق غولفو دولسي، ولا يبلغها الموج إلا بعد أن ينحني بعيدًا داخل الخليج، وهو ما يجعلها نادرة وبالغة الطول متى جاءت.",
     bg: "{name} върви покрай нос при устието на река, дълбоко в залива Голфо Дулсе, а за да стигне дотук, вълнението трябва да се пречупи далеч навътре — затова вълната тук е рядка, но много дълга, когато дойде.",
     ca: "{name} recorre la punta d'una desembocadura fluvial ben endins del Golfo Dulce, on la marejada s'ha de doblegar molt cap al fons del golf per arribar-hi: per això l'onada hi és rara i, quan arriba, llarguíssima.",
     cs: "{name} běží podél mysu u ústí řeky hluboko v zálivu Golfo Dulce, kam se vlnění dostane, jen když se daleko zalomí dovnitř, a právě proto je zdejší vlna vzácná — a když přijde, mimořádně dlouhá.",
