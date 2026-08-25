@@ -367,6 +367,14 @@
     "leadCity": "A maior estiagem do México está em {city}, com {value} dias desde a última chuva de verdade. Ao norte do Trópico de Câncer o país é deserto, e ali a estação seca vai de novembro até junho — a dúvida não é se vai secar, mas até que ponto do verão a espera se estende. {count} cidades ordenadas pelos dias sem chuva.",
     "leadEmpty": "Dois terços do México são áridos ou semiáridos, e os reservatórios que abastecem Monterrey e o Bajío dependem de uma estação úmida de poucos meses. Assim que as medições chegarem, este ranking conta os dias desde o último milímetro, cidade por cidade."
   },
+  "dry-spell-morocco": {
+    "title": "Seca em Marrocos — ranking ao vivo",
+    "label": "Marrocos",
+    "metaTitle": "Seca em Marrocos — o período mais longo sem chuva",
+    "metaDesc": "Ranking da seca ao vivo para Marrocos: onde há mais tempo não chove, das planícies atlânticas ao sul pré-saariano, passando pelo Atlas, atualizado a cada hora.",
+    "leadCity": "O período seco mais longo de Marrocos corre em {city}, com {value} dias desde a última chuva a sério. O país recebe a chuva numa única janela de inverno vinda do Atlântico, e a neve que cai no Alto Atlas decide, meses depois, quanta água o Oum Er-Rbia e o Sebou levam até às planícies. {count} cidades ordenadas por dias sem chuva.",
+    "leadEmpty": "Uma série de invernos secos deixou Al Massira, a segunda maior albufeira do país, com uma pequena percentagem da sua capacidade, e a colheita de cereais caiu com ela. Assim que chegarem as leituras, este ranking acompanha o período atual cidade a cidade, contando os dias desde o último milímetro."
+  },
   "dry-spell-pakistan": {
     "title": "Estiagem no Paquistão — ranking ao vivo",
     "label": "Paquistão",
@@ -374,6 +382,14 @@
     "metaDesc": "Ranking de estiagem ao vivo do Paquistão: onde faz mais tempo que não chove, do deserto de Thar ao planalto do Baluchistão, atualizado a cada hora.",
     "leadCity": "A maior estiagem do Paquistão está em {city}, com {value} dias desde a última chuva de verdade. Grande parte do país é árida: só o Baluchistão ocupa quase metade do território e recebe num ano menos chuva do que uma única tarde de monção despeja sobre Lahore. {count} cidades ordenadas pelos dias sem chuva.",
     "leadEmpty": "O Paquistão cultiva com água de degelo, não com chuva: o Indo e os seus afluentes descem o manto de neve do Caracórum até campos que de outro modo seriam deserto. Este ranking conta os dias desde o último milímetro, cidade a cidade."
+  },
+  "dry-spell-south-africa": {
+    "title": "Seca na África do Sul — ranking ao vivo",
+    "label": "África do Sul",
+    "metaTitle": "Seca na África do Sul — o período mais longo sem chuva",
+    "metaDesc": "Ranking da seca ao vivo para a África do Sul: onde há mais tempo não chove, do Cabo de chuvas de inverno ao Highveld de chuvas de verão, atualizado a cada hora.",
+    "leadCity": "O período seco mais longo da África do Sul corre em {city}, com {value} dias desde a última chuva a sério. O país tem dois calendários de chuva ao mesmo tempo: o Cabo Ocidental enche as suas barragens no inverno com as frentes atlânticas, enquanto o Highveld e o leste esperam pelas trovoadas de verão, e por isso duas semanas secas significam coisas opostas em cada extremo. {count} cidades ordenadas por dias sem chuva.",
+    "leadEmpty": "A Cidade do Cabo passou o verão de 2018 a contar para o Dia Zero, a data em que as torneiras municipais seriam fechadas e a cidade mandada aos pontos de recolha; faltaram cerca de três meses. Assim que chegarem as leituras, este ranking acompanha o período atual cidade a cidade, contando os dias desde o último milímetro."
   },
   "dry-spell-spain": {
     "title": "Período seco em Espanha — Ranking em direto",

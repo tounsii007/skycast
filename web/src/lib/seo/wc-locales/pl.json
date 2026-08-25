@@ -367,6 +367,14 @@
     "leadCity": "Najdłuższa passa bez deszczu w Meksyku trwa w mieście {city} — {value} dni od ostatniego prawdziwego deszczu. Na północ od zwrotnika Raka kraj jest pustynią, a pora sucha ciągnie się tam od listopada aż po czerwiec — pytanie nie brzmi, czy będzie sucho, lecz jak głęboko w lato sięgnie czekanie. {count} miast uszeregowanych według dni bez deszczu.",
     "leadEmpty": "Dwie trzecie Meksyku to obszary suche lub półsuche, a zbiorniki zasilające Monterrey i Bajío napełnia pora deszczowa trwająca zaledwie kilka miesięcy. Gdy tylko napłyną pomiary, ranking policzy dni od ostatniego milimetra, miasto po mieście."
   },
+  "dry-spell-morocco": {
+    "title": "Susza w Maroku — ranking na żywo",
+    "label": "Maroko",
+    "metaTitle": "Susza w Maroku — najdłuższy okres bez deszczu",
+    "metaDesc": "Ranking suszy na żywo dla Maroka: gdzie najdłużej nie padało, od równin atlantyckich przez Atlas po przedsaharyjskie południe, aktualizowany co godzinę.",
+    "leadCity": "Najdłuższa susza w Maroku trwa obecnie w mieście {city}: {value} dni od ostatniego prawdziwego deszczu. Kraj dostaje deszcz w jednym zimowym oknie znad Atlantyku, a to, ile spadnie śniegu na Atlas Wysoki, rozstrzyga miesiące później, ile wody Oum Er-Rbia i Sebou zniosą na równiny. {count} miast w kolejności dni bez deszczu.",
+    "leadEmpty": "Seria suchych zim ściągnęła Al Massirę, drugi co do wielkości zbiornik w kraju, do kilku procent pojemności, a wraz z nią spadły zbiory zbóż. Gdy tylko napłyną pomiary, ten ranking pokaże bieżącą suszę miasto po mieście, licząc dni od ostatniego milimetra."
+  },
   "dry-spell-pakistan": {
     "title": "Susza w Pakistanie — ranking na żywo",
     "label": "Pakistan",
@@ -374,6 +382,14 @@
     "metaDesc": "Ranking suszy na żywo dla Pakistanu: gdzie najdłużej nie padało, od pustyni Thar po wyżynę Beludżystanu, aktualizowany co godzinę.",
     "leadCity": "Najdłuższa passa bez deszczu w Pakistanie trwa w mieście {city} — {value} dni od ostatniego prawdziwego deszczu. Większość kraju jest sucha: sam Beludżystan to niemal połowa powierzchni Pakistanu i dostaje w ciągu roku mniej deszczu, niż jedno monsunowe popołudnie zrzuca na Lahaur. {count} miast uszeregowanych według dni bez deszczu.",
     "leadEmpty": "Pakistan gospodaruje wodą z topnienia, nie opadem — Indus i jego dopływy znoszą pokrywę śnieżną Karakorum na pola, które inaczej byłyby pustynią. Ten ranking liczy dni od ostatniego milimetra, miasto po mieście."
+  },
+  "dry-spell-south-africa": {
+    "title": "Susza w RPA — ranking na żywo",
+    "label": "RPA",
+    "metaTitle": "Susza w RPA — najdłuższy okres bez deszczu",
+    "metaDesc": "Ranking suszy na żywo dla RPA: gdzie najdłużej nie padało, od Kraju Przylądkowego z deszczami zimowymi po letni Highveld, aktualizowany co godzinę.",
+    "leadCity": "Najdłuższa susza w RPA trwa obecnie w mieście {city}: {value} dni od ostatniego prawdziwego deszczu. Kraj prowadzi dwa kalendarze opadów naraz — Przylądek Zachodni napełnia zbiorniki zimą z frontów atlantyckich, a Highveld i wschód czekają na letnie burze — więc te same dwa suche tygodnie znaczą na obu krańcach coś przeciwnego. {count} miast w kolejności dni bez deszczu.",
+    "leadEmpty": "Kapsztad przez całe lato 2018 odliczał do Dnia Zero, daty zakręcenia miejskich kranów i przejścia miasta na punkty poboru wody; zabrakło do niej około trzech miesięcy. Gdy tylko napłyną pomiary, ten ranking pokaże bieżącą suszę miasto po mieście, licząc dni od ostatniego milimetra."
   },
   "dry-spell-spain": {
     "title": "Susza w Hiszpanii — ranking na żywo",

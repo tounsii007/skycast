@@ -367,6 +367,14 @@
     "leadCity": "Meksika'nın en uzun kurak serisi {city} kentinde: son gerçek yağmurdan bu yana {value} gün. Yengeç Dönencesi'nin kuzeyinde ülke çöldür ve kurak mevsim orada kasımdan haziranın sonuna dek sürer — soru kurak olup olmayacağı değil, bekleyişin yazın neresine kadar uzayacağıdır. {count} şehir, yağmursuz güne göre sıralı.",
     "leadEmpty": "Meksika'nın üçte ikisi kurak ya da yarı kuraktır; Monterrey'i ve Bajío'yu besleyen barajları yalnızca birkaç ay süren bir yağış mevsimi doldurur. Ölçümler gelir gelmez bu sıralama, son milimetreden bu yana geçen günleri şehir şehir sayacak."
   },
+  "dry-spell-morocco": {
+    "title": "Fas'ta kuraklık — canlı sıralama",
+    "label": "Fas",
+    "metaTitle": "Fas'ta kuraklık — yağmursuz en uzun dönem",
+    "metaDesc": "Fas için canlı kuraklık sıralaması: en uzun süredir nerede yağmur yağmadı, Atlantik ovalarından Atlas'ı aşıp Sahra öncesi güneye kadar, saatlik güncellenir.",
+    "leadCity": "Fas'ın en uzun kurak dönemi {city} kentinde sürüyor: son doğru dürüst yağmurun üzerinden {value} gün geçti. Ülke yağmurunu Atlantik'ten gelen tek bir kış penceresinde alır ve Yüksek Atlas'a ne kadar kar düştüğü, aylar sonra Oum Er-Rbia ile Sebou'nun ovalara ne kadar su indireceğini belirler. {count} kent yağmursuz gün sayısına göre sıralandı.",
+    "leadEmpty": "Bir dizi kurak kış, ülkenin ikinci büyük barajı Al Massira'yı kapasitesinin yüzde birkaçına indirdi, tahıl hasadı da onunla birlikte düştü. Ölçümler gelir gelmez bu sıralama, süren dönemi kent kent izleyip son milimetreden bu yana geçen günleri sayar."
+  },
   "dry-spell-pakistan": {
     "title": "Pakistan'da Kuraklık — Canlı Sıralama",
     "label": "Pakistan",
@@ -374,6 +382,14 @@
     "metaDesc": "Pakistan için canlı kuraklık sıralaması: en uzun süredir yağmur almayan yerler, Thar çölünden Belucistan yaylasına, saatlik güncellenir.",
     "leadCity": "Pakistan'ın en uzun kurak serisi {city} kentinde: son gerçek yağmurdan bu yana {value} gün. Ülkenin büyük bölümü kurak: tek başına Belucistan Pakistan yüzölçümünün neredeyse yarısı ve bir yılda, tek bir muson öğleden sonrasının Lahor'a boşalttığından daha az yağmur alıyor. {count} şehir, yağmursuz güne göre sıralı.",
     "leadEmpty": "Pakistan yağışla değil, erime suyuyla tarım yapar: İndus ve kolları Karakurum'un kar örtüsünü aşağıya, yoksa çöl olacak tarlalara taşır. Bu sıralama son milimetreden bu yana geçen günleri şehir şehir sayar."
+  },
+  "dry-spell-south-africa": {
+    "title": "Güney Afrika'da kuraklık — canlı sıralama",
+    "label": "Güney Afrika",
+    "metaTitle": "Güney Afrika'da kuraklık — yağmursuz en uzun dönem",
+    "metaDesc": "Güney Afrika için canlı kuraklık sıralaması: en uzun süredir nerede yağmur yağmadı, kış yağışlı Kap'tan yaz yağışlı Highveld'e, saatlik güncellenir.",
+    "leadCity": "Güney Afrika'nın en uzun kurak dönemi {city} kentinde sürüyor: son doğru dürüst yağmurun üzerinden {value} gün geçti. Ülke aynı anda iki yağış takvimi işletir — Batı Kap barajlarını kışın Atlantik cepheleriyle doldurur, Highveld ile doğu ise yaz gök gürültülü sağanaklarını bekler — bu yüzden iki kurak hafta ülkenin iki ucunda birbirinin tersi anlama gelir. {count} kent yağmursuz gün sayısına göre sıralandı.",
+    "leadEmpty": "Cape Town 2018 yazını Sıfır Gün'e geri sayarak geçirdi; belediye musluklarının kapatılıp kentin dağıtım noktalarına yönlendirileceği o tarihe yaklaşık üç ay kalmıştı. Ölçümler gelir gelmez bu sıralama, süren dönemi kent kent izleyip son milimetreden bu yana geçen günleri sayar."
   },
   "dry-spell-spain": {
     "title": "İspanya'da Kurak Dönem — Canlı Sıralama",

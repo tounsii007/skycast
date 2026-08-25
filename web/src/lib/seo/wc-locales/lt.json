@@ -367,6 +367,14 @@
     "leadCity": "Ilgiausia sausros serija Meksikoje tęsiasi mieste {city} — {value} dienų nuo paskutinio tikro lietaus. Į šiaurę nuo Vėžio atogrąžos šalis yra dykuma, ir sausasis sezonas ten tęsiasi nuo lapkričio iki pat birželio: klausimas ne ar bus sausa, o kaip giliai į vasarą nusitęs laukimas. {count} miestai pagal dienas be lietaus.",
     "leadEmpty": "Du trečdaliai Meksikos yra sausi arba pusiau sausi, o tvenkinius, maitinančius Monterėjų ir Bachijo, pripildo vos kelių mėnesių lietaus sezonas. Kai tik ateis matavimai, ši lentelė skaičiuos dienas nuo paskutinio milimetro kiekviename mieste."
   },
+  "dry-spell-morocco": {
+    "title": "Sausra Maroke — tiesioginė rikiuotė",
+    "label": "Marokas",
+    "metaTitle": "Sausra Maroke — ilgiausias laikotarpis be lietaus",
+    "metaDesc": "Tiesioginė Maroko sausros rikiuotė: kur ilgiausiai nelijo, nuo Atlanto lygumų per Atlasą iki priešsacharinių pietų, atnaujinama kas valandą.",
+    "leadCity": "Ilgiausia sausra Maroke tęsiasi mieste {city}: {value} dienos nuo paskutinio tikro lietaus. Šalis lietų gauna per vienintelį žiemos langą nuo Atlanto, o tai, kiek sniego susikaupia Aukštajame Atlase, po kelių mėnesių nulemia, kiek vandens Oum Er-Rbia ir Sebu nuneša į lygumas. {count} miestai pagal dienas be lietaus.",
+    "leadEmpty": "Sausų žiemų virtinė nuleido Al Masyrą, antrą pagal dydį šalies tvenkinį, iki kelių procentų tūrio, o kartu su juo krito ir grūdų derlius. Vos gavusi matavimus, rikiuotė stebi vykstantį laikotarpį miestas po miesto ir skaičiuoja dienas nuo paskutinio milimetro."
+  },
   "dry-spell-pakistan": {
     "title": "Sausra Pakistane — tiesioginė lentelė",
     "label": "Pakistanas",
@@ -374,6 +382,14 @@
     "metaDesc": "Pakistano sausros lentelė tiesiogiai: kur ilgiausiai nelijo, nuo Taro dykumos iki Beludžistano plynaukštės, atnaujinama kas valandą.",
     "leadCity": "Ilgiausia sausros serija Pakistane tęsiasi mieste {city} — {value} dienų nuo paskutinio tikro lietaus. Didesnė šalies dalis yra sausa: vien Beludžistanas užima beveik pusę Pakistano ploto ir per metus gauna mažiau lietaus, nei vienas musono popietis išlieja ant Lahoro. {count} miestai pagal dienas be lietaus.",
     "leadEmpty": "Pakistanas ūkininkauja tirpsmo vandeniu, o ne krituliais: Indas ir jo intakai neša Karakorumo sniegą žemyn į laukus, kurie kitaip būtų dykuma. Ši lentelė skaičiuoja dienas nuo paskutinio milimetro, mieste po miesto."
+  },
+  "dry-spell-south-africa": {
+    "title": "Sausra Pietų Afrikoje — tiesioginė rikiuotė",
+    "label": "Pietų Afrika",
+    "metaTitle": "Sausra Pietų Afrikoje — ilgiausias laikotarpis be lietaus",
+    "metaDesc": "Tiesioginė Pietų Afrikos sausros rikiuotė: kur ilgiausiai nelijo, nuo žiemos lietų Kapo iki vasaros lietų Haivelde, atnaujinama kas valandą.",
+    "leadCity": "Ilgiausia sausra Pietų Afrikoje tęsiasi mieste {city}: {value} dienos nuo paskutinio tikro lietaus. Šalyje vienu metu galioja du lietaus kalendoriai — Vakarų Kapas savo tvenkinius pripildo žiemą iš Atlanto frontų, o Haiveldas ir rytai laukia vasaros perkūnijų — todėl dvi sausos savaitės abiejuose kraštuose reiškia priešingus dalykus. {count} miestai pagal dienas be lietaus.",
+    "leadEmpty": "Keiptaunas visą 2018-ųjų vasarą skaičiavo dienas iki nulinės dienos — datos, kai turėjo būti užsukti miesto čiaupai, o gyventojai nusiųsti prie vandens dalijimo punktų; iki jos liko apie tris mėnesius. Vos gavusi matavimus, rikiuotė stebi vykstantį laikotarpį miestas po miesto ir skaičiuoja dienas nuo paskutinio milimetro."
   },
   "dry-spell-spain": {
     "title": "Sausros ruožas Ispanijoje — tiesioginis reitingas",

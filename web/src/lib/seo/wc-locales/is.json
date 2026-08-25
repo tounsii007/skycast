@@ -359,6 +359,14 @@
     "leadCity": "Lengsta þurrkatíðin í Mexíkó stendur í {city}, {value} dagar frá síðustu almennilegu rigningu. Norðan krabbabaugs er landið eyðimörk, og þurrkatíðin þar stendur frá nóvember alla leið fram í júní — spurningin er ekki hvort þorni heldur hversu langt fram á sumar biðin nær. {count} borgir eftir dögum frá rigningu.",
     "leadEmpty": "Tveir þriðju Mexíkó eru þurrir eða hálfþurrir, og lónin sem sjá Monterrey og Bajío fyrir vatni fyllast af regntíð sem varir aðeins fáa mánuði. Hér eru taldir dagar frá síðasta millimetra, borg fyrir borg, um leið og mælingar berast."
   },
+  "dry-spell-morocco": {
+    "title": "Þurrkar í Marokkó — beinn listi",
+    "label": "Marokkó",
+    "metaTitle": "Þurrkar í Marokkó — lengsta tímabilið án rigningar",
+    "metaDesc": "Beinn þurrkalisti fyrir Marokkó: hvar hefur lengst verið þurrt, frá Atlantshafssléttunum yfir Atlasfjöll til suðurhlutans við Sahara, uppfært á klukkustundar fresti.",
+    "leadCity": "Lengsti þurrkakaflinn í Marokkó stendur yfir í borginni {city}: {value} dagar frá síðustu almennilegu rigningu. Landið fær rigninguna sína í einum vetrarglugga af Atlantshafi, og hversu mikill snjór safnast á Háatlas ræður því mánuðum síðar hve mikið vatn Oum Er-Rbia og Sebou bera niður á slétturnar. {count} borgir raðað eftir dögum án rigningar.",
+    "leadEmpty": "Röð þurra vetra dró Al Massira, næststærsta uppistöðulón landsins, niður í fáein prósent af rúmtaki sínu og kornuppskeran fylgdi með. Um leið og mælingar berast fylgir listinn yfirstandandi kafla borg fyrir borg og telur dagana frá síðasta millimetra."
+  },
   "dry-spell-pakistan": {
     "title": "Þurrkakafli í Pakistan — beinn listi",
     "label": "Pakistan",
@@ -366,6 +374,14 @@
     "metaDesc": "Beinn þurrkalisti fyrir Pakistan: hvar hefur lengst ekki rignt, frá Thar-eyðimörkinni að hásléttu Balúkistans, uppfært á klukkutíma fresti.",
     "leadCity": "Lengst án rigningar í Pakistan er {city}, nú {value} dagar frá síðustu almennilegu rigningu. Meirihluti landsins er þurr: Balúkistan eitt er nærri helmingur flatarmáls Pakistans og fær á ári minni úrkomu en einn monsúneftirmiðdagur skilar yfir Lahore. {count} borgir eftir dögum án rigningar.",
     "leadEmpty": "Pakistan ræktar á leysingavatni, ekki úrkomu — Indus og þverár hennar bera snjóinn úr Karakoram niður á akra sem annars væru eyðimörk. Þessi listi telur dagana frá síðasta millimetra, borg fyrir borg."
+  },
+  "dry-spell-south-africa": {
+    "title": "Þurrkar í Suður-Afríku — beinn listi",
+    "label": "Suður-Afríka",
+    "metaTitle": "Þurrkar í Suður-Afríku — lengsta tímabilið án rigningar",
+    "metaDesc": "Beinn þurrkalisti fyrir Suður-Afríku: hvar hefur lengst verið þurrt, frá Höfðahéraði með vetrarrigningum til Highveld með sumarrigningum, uppfært á klukkustundar fresti.",
+    "leadCity": "Lengsti þurrkakaflinn í Suður-Afríku stendur yfir í borginni {city}: {value} dagar frá síðustu almennilegu rigningu. Landið fylgir tveimur regndagatölum í senn — Vestur-Höfðahérað fyllir lónin sín að vetri með lægðum af Atlantshafi, en Highveld og austurhlutinn bíða sumarþrumuveðranna — svo tvær þurrar vikur þýða andstæða hluti á sitthvorum endanum. {count} borgir raðað eftir dögum án rigningar.",
+    "leadEmpty": "Höfðaborg taldi allt sumarið 2018 niður að degi núll, deginum þegar loka átti fyrir vatnið í borginni og senda íbúa á úthlutunarstöðvar; um þrír mánuðir voru eftir. Um leið og mælingar berast fylgir listinn yfirstandandi kafla borg fyrir borg og telur dagana frá síðasta millimetra."
   },
   "dry-spell-spain": {
     "title": "Þurrkakafli á Spáni — bein röðun",
@@ -1727,13 +1743,37 @@
     "leadCity": "Þyngsta frjókornaálagið í Belgíu núna er í {city}, {value} frjókorn/m³. Birki og gras eru venjulegu sökudólgarnir og berast af akurlendinu í Condroz og engjum Sambre-dalsins áður en Ardennaskógarnir bæta sínu við. Talningar fyrir allar {count} borgirnar eru reiknaðar upp á nýtt á klukkustundar fresti.",
     "leadEmpty": "Er frjómagnið verra í borgunum eða úti á ökrunum? Um leið og fyrstu talningar berast verður Namur, Charleroi, Mons, Leuven og fleirum raðað frá mesta álaginu og niður."
   },
+  "pollen-denmark": {
+    "title": "Frjókorn í Danmörku — bein röðun eftir frjómagni",
+    "label": "Danmörk",
+    "metaTitle": "Frjókorn í Danmörku — mesta magnið í beinni",
+    "metaDesc": "Bein frjókornaröðun fyrir Danmörku: gras, birki og það sem vindurinn ber inn yfir sundin, borg fyrir borg og talið upp á klukkustundar fresti.",
+    "leadCity": "{city} trónir á toppi dönsku frjókornaröðunarinnar með {value} frjókorn/m³. Hvergi hér er langt í opið haf og engar hæðir til að skýla sér á bak við, svo vindurinn ræður miklu: drjúgur hluti þess birkifrjós sem talið er á dönsku vori óx aldrei í Danmörku heldur barst inn yfir sundin frá Svíþjóð eða sunnan úr Þýskalandi. Grösin stýra sumrinu og frá ágúst lokar malurtin árinu. Allar {count} borgirnar eru taldar upp á nýtt á klukkustundar fresti.",
+    "leadEmpty": "Flöt, vindasöm og umlukin sjó: Danmörk flytur inn drjúgan hluta þeirra frjókorna sem hún andar að sér. Um leið og talningar berast verður Kaupmannahöfn, Árósum, Óðinsvéum, Álaborg, Esbjerg, Randers og Roskilde raðað hér frá þyngsta álaginu og niður."
+  },
+  "pollen-finland": {
+    "title": "Frjókorn í Finnlandi — bein röðun eftir frjómagni",
+    "label": "Finnland",
+    "metaTitle": "Frjókorn í Finnlandi — hvar birkimagnið nær hámarki",
+    "metaDesc": "Bein frjókornaröðun fyrir Finnland: stutta og harða norðlæga vertíðin og magnið sem berst með vindi úr suðaustri, uppfært á klukkustundar fresti.",
+    "leadCity": "Þyngsta frjókornaálag Finnlands liggur núna yfir {city}, {value} frjókorn/m³. Norðlæga vertíðin byrjar seint og þjappast svo saman: þegar leysingunni lýkur geta elri og birki farið úr engu í hámark á fáeinum dögum, án þess langa og hæga aðdraganda sem sunnar gefur fólki tíma til að búa sig undir. Langflutningur skiptir hér meira máli en nánast hvar sem er — sunnanstreymi getur borið birkifrjó norður frá Eystrasaltsríkjunum eða frá Rússlandi dögum áður en finnsku trén opna sig yfirleitt. {count} hæstu talningarnar eru uppfærðar á klukkustundar fresti.",
+    "leadEmpty": "Stutt norðlægt vor gefur Finnlandi stutta og harða frjókornavertíð — og sum árin kemur hún með vindinum áður en heimatrén eru tilbúin. Um leið og talningar berast verður Helsinki, Espoo, Tampere, Turku, Jyväskylä, Kuopio og Oulu raðað hér frá þyngsta álaginu og niður."
+  },
   "pollen-france": {
-    "title": "Frjókorn í Frakklandi — bein ofnæmisröðun",
+    "title": "Frjókorn í Frakklandi — bein röðun eftir frjómagni",
     "label": "Frakkland",
-    "metaTitle": "Frjókorn í Frakklandi — hvar magnið er mest í beinni",
-    "metaDesc": "Bein frjókornaröðun fyrir Frakkland: hvar ofnæmisálagið er mest núna, frá Rónardal og út frá, uppfært á klukkustundar fresti.",
-    "leadCity": "Mesta frjókornaálagið í Frakklandi núna er í {city}, með {value} frjókorn/m³. Frá Rónardal til suðvesturs telur þessi beina röðun {count} borgir með verstu frjókornin, uppfærð á klukkustundar fresti.",
-    "leadEmpty": "Hvar eru frjókornin verst í Frakklandi núna — í Rónardal eða í suðvestri? Þegar mælingar berast raðar þessi beina röðun Lyon, Bordeaux, Toulouse, París og fleirum eftir frjókornamagni."
+    "metaTitle": "Frjókorn í Frakklandi — kýpressa, birki og ambrósía við Rhône",
+    "metaDesc": "Bein frjókornaröðun fyrir Frakkland: þrjár vertíðir sem skarast — kýpressa í Provence, birki í norðri og ambrósía Rhône-ganganna — talið upp á klukkustundar fresti.",
+    "leadCity": "{city} ber þyngsta frjókornaálag Frakklands um þessar mundir, {value} frjókorn/m³. Frakkland er í raun þrjár ofnæmisvertíðir í einu landi: í Provence fyllir kýpressan loftið strax í febrúar, í apríl tekur birkið norðrið og austrið, og frá ágúst gefur ambrósían, sem hefur numið Rhône-göngin kringum Lyon og Valence, eitt þyngsta síðsumarsmagn Vestur-Evrópu. Allar {count} borgirnar eru taldar upp á nýtt á klukkustundar fresti.",
+    "leadEmpty": "Kýpressa í Provence, birki í norðri, ambrósía niður eftir Rhône — franska frjókornadagatalið skilur sjaldan eftir rólegan mánuð. Um leið og talningar berast verður Lyon, Valence, París, Bordeaux, Toulouse, Marseille og fleirum raðað hér frá þyngsta álaginu og niður."
+  },
+  "pollen-hungary": {
+    "title": "Frjókorn í Ungverjalandi — bein röðun eftir ambrósíu",
+    "label": "Ungverjaland",
+    "metaTitle": "Frjókorn í Ungverjalandi — hvar ambrósíumagnið er mest",
+    "metaDesc": "Bein frjókornaröðun fyrir Ungverjaland: hvaða borgir á Ungversku sléttunni miklu og í Karpatalægðinni bera þyngsta álagið núna, talið upp á klukkustundar fresti.",
+    "leadCity": "Með {value} frjókorn/m³ ber {city} þyngsta frjókornaálag Ungverjalands núna. Ekkert land í Evrópu býr við ambrósíu eins og þetta: akurjaðrar Ungversku sléttunnar miklu geyma þéttustu ambrósíubreiður álfunnar, og frá miðjum ágúst heldur Karpatalægðin — skál sem fjöll loka af á alla vegu — álaginu yfir borgunum í stað þess að leyfa vindinum að hreinsa það burt. Elri og birki í mars og gras í júní fylla afganginn af dagatalinu. {count} verst leiknu borgirnar eru taldar upp á nýtt á klukkustundar fresti.",
+    "leadEmpty": "Ofnæmi fyrir ambrósíu er útbreiddara í Ungverjalandi en nánast hvar sem er annars staðar í Evrópu, og sléttan þar sem hún vex byrjar að ryka í ágúst. Um leið og talningar berast verður Búdapest, Szeged, Kecskemét, Debrecen, Pécs, Győr og Miskolc raðað hér frá þyngsta álaginu og niður."
   },
   "pollen-japan": {
     "title": "Frjókorn í Japan — bein ofnæmisröðun",
@@ -1742,6 +1782,30 @@
     "metaDesc": "Bein frjókornaröðun fyrir Japan: hvar heymæðiálagið er mest núna, þegar sedrus- og sýprusfrjó ná hámarki, uppfært á klukkustundar fresti.",
     "leadCity": "Mesta frjókornaálagið í Japan núna er í {city}, {value} frjókorn/m³. Þegar sugi (sedrusviður) og hinoki (sýpres) sópa frjói um landið telur þessi beina röðun {count} borgir með verstu frjókornin, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar eru frjókornin verst í Japan núna — í Kanto eða vestrinu? Þegar mælingar berast raðar þessi beina röðun Tókýó, Ósaka, Nagoya, Fúkúóka og fleirum eftir frjókornafjölda."
+  },
+  "pollen-norway": {
+    "title": "Frjókorn í Noregi — bein röðun eftir frjómagni",
+    "label": "Noregur",
+    "metaTitle": "Frjókorn í Noregi — hvar magnið er mest núna",
+    "metaDesc": "Bein frjókornaröðun fyrir Noreg: hvernig birkivertíðin klifrar upp dalahlíðarnar og hvaða staðir bera þyngsta álagið á þessari stundu.",
+    "leadCity": "Núna ber {city} þyngsta frjókornaálag Noregs, {value} frjókorn/m³. Hæðin gerir hér það sem breiddargráðan gerir annars staðar: birkið blómstrar fyrst innst í Óslóarfirði og klifrar svo upp dalahlíðarnar viku fyrir viku, þannig að bær niðri við sjó getur verið kominn yfir hámarkið meðan þorp nokkur hundruð metrum ofar í sama dal er ekki byrjað. Í fjallabirkibeltinu í norðri teygist vertíðin fram í júlí. {count} verst leiknu staðirnir eru endurreiknaðir á klukkustundar fresti.",
+    "leadEmpty": "Í Noregi mælist frjókornavertíðin jafn mikið í hæðarmetrum og í vikum. Um leið og mælingar berast verður Ósló, Drammen, Kristiansand, Stavangri, Björgvin, Þrándheimi og Tromsø raðað hér frá þyngsta álaginu og niður."
+  },
+  "pollen-poland": {
+    "title": "Frjókorn í Póllandi — bein röðun eftir frjómagni",
+    "label": "Pólland",
+    "metaTitle": "Frjókorn í Póllandi — mesta magnið borg fyrir borg",
+    "metaDesc": "Bein frjókornaröðun fyrir Pólland: birki, gras og meginlandsvindurinn sem bætir í hvort tveggja, borg fyrir borg og uppfært á klukkustundar fresti.",
+    "leadCity": "Þyngsta frjókornaálag Póllands liggur núna yfir {city}, {value} frjókorn/m³. Þetta er láglendisvertíð og hún fer hratt: hesli og elri opna í febrúar, birkið tekur allt landið á hálfum mánuði í apríl, og grösin halda Masóvíu- og Stórpóllandssléttunum út júní. Þar sem ekkert stendur í vegi til austurs getur meginlandsstreymi lagt birkifrjó, borið yfir landamærin, ofan á það sem heimatrén senda þegar frá sér. {count} hæstu talningarnar eru uppfærðar á klukkustundar fresti.",
+    "leadEmpty": "Pólska vorið kemur með rykk, og birkið kemur með því. Um leið og talningar berast verður Varsjá, Kraká, Łódź, Wrocław, Poznań, Gdańsk og Lublin raðað hér frá þyngsta frjókornaálaginu og niður."
+  },
+  "pollen-sweden": {
+    "title": "Frjókorn í Svíþjóð — bein röðun birkivertíðarinnar",
+    "label": "Svíþjóð",
+    "metaTitle": "Frjókorn í Svíþjóð — hvar birkimagnið er mest",
+    "metaDesc": "Bein frjókornaröðun fyrir Svíþjóð: birkibylgjan á leið norður frá Skáni til Norrlands, borg fyrir borg, talin upp á klukkustundar fresti.",
+    "leadCity": "{city} ber þyngsta frjókornaálag Svíþjóðar um þessar mundir, {value} frjókorn/m³. Engin trjátegund ræður sænsku vertíðinni eins og birkið, og landið er nógu langt til að sama blómgunarbylgjan þurfi um sex vikur frá Skáni upp í birkiskóga Norrlands — suðrið getur verið búið meðan norðrið er ekki byrjað. Grösin fylgja yfir miðsumar, og sunnanstreymi yfir Eystrasalt getur borið að álag sem aldrei óx hér. {count} hæstu talningarnar eru endurraðaðar á klukkustundar fresti.",
+    "leadEmpty": "Sænska frjókornavertíðin ferðast norður á bóginn, svo hvar hún bítur fastast ræðst jafn mikið af vikunni og staðnum. Um leið og talningar berast verður Malmö, Gautaborg, Stokkhólmi, Uppsölum, Örebro, Sundsvall og Umeå raðað hér frá þyngsta álaginu og niður."
   },
   "pollen-uk": {
     "title": "Frjókorn í Bretlandi — bein ofnæmisröðun",
@@ -2304,12 +2368,12 @@
     "leadEmpty": "Hvar eru næturnar heitastar í Furstadæmunum núna — við raka Persaflóaströnd eða inni í eyðimörkinni? Um leið og mælingar berast raðar þessi beina röðun Dúbaí, Abú Dabí, Sjarja, Al Ain og fleirum eftir lágmarkshita næturinnar."
   },
   "uv-index-australia": {
-    "title": "UV-stuðull í Ástralíu — bein röðun",
+    "title": "Sól Ástralíu — bein röðun UV-stuðuls",
     "label": "Ástralía",
-    "metaTitle": "UV-stuðull í Ástralíu — hvar sólin er sterkust í beinni",
-    "metaDesc": "Bein UV-röðun fyrir Ástralíu: hvar sólin er sterkust núna, frá hitabeltinu í norðri til innlandsins, uppfært á klukkustundar fresti.",
-    "leadCity": "Sterkasti UV-geislinn í Ástralíu núna er í {city}, með UV {value}. Undir brennheitri ástralskri sól, frá hitabeltinu í norðri til innlandsins, telur þessi beina röðun {count} borgir með hæsta UV-stuðulinn, uppfærð á klukkustundar fresti.",
-    "leadEmpty": "Hvar er UV sterkast í Ástralíu núna — í hitabeltinu í norðri eða í innlandinu? Þegar mælingar berast raðar þessi beina röðun Darwin, Brisbane, Perth, Alice Springs og fleirum eftir UV-stuðli."
+    "metaTitle": "UV-stuðull í Ástralíu — hvar sólin brennur fastast",
+    "metaDesc": "Bein UV-röðun fyrir Ástralíu: hvers vegna sumarsól suðurhvelsins mælist hærri en sú evrópska, og hvaða borgir standa undir sterkustu geisluninni.",
+    "leadCity": "Skarpasta útfjólubláa geislun Ástralíu stendur um þessar mundir yfir {city}, UV {value}. Þrennt leggst hér á eitt: sumar suðurhvelsins fellur á þær vikur þegar jörðin er næst sólu, ósonlagið yfir þessu jarðarhveli er þynnra en það yfir Evrópu, og loftið innan úr landinu ber nánast enga iðnaðarmóðu sem gæti dreift geislunum. {count} hæstu gildin eru endurröðuð á klukkustundar fresti.",
+    "leadEmpty": "Ástralía mælir sól sína í mínútum að sólbruna, ekki í sólskinsstundum. Um leið og mælingar berast verður Darwin, Cairns, Brisbane, Perth, Alice Springs og hinum raðað hér eftir UV-stuðli, þeirri hörðustu fyrst."
   },
   "uv-index-bolivia": {
     "title": "UV í hæðinni í Bólivíu — bein röðun",
@@ -2320,12 +2384,12 @@
     "leadEmpty": "Fáir byggðir staðir liggja jafn hátt og altiplano í Bólivíu, og ofan við Vesturfjallgarðinn er enn minna loft til að deyfa sólina. El Alto, La Paz, Potosí, Sucre og Tarija fylla þessa síðu um leið og mælingar hefjast, með hörðustu sólina efst."
   },
   "uv-index-chile": {
-    "title": "UV-stuðull í Chile — bein röðun",
+    "title": "UV-stuðull í Chile — frá Atacama til Magallanes",
     "label": "Chile",
-    "metaTitle": "UV-stuðull í Chile — hvar sólin er sterkust í beinni",
-    "metaDesc": "Bein UV-röðun fyrir Chile: hvar sólin er sterkust núna — meðal hæsta UV á jörðinni, frá Atacama suður eftir — uppfært á klukkustundar fresti.",
-    "leadCity": "Sterkasta UV-geislunin í Chile núna er í {city}, UV {value}. Undir áköfu sólinni yfir Andesfjöllum og Atacama — meðal hæsta UV á jörðinni — telur þessi beina röðun {count} staði með hæsta UV, uppfærð á klukkustundar fresti.",
-    "leadEmpty": "Hvar er UV sterkast í Chile núna — í Atacama eða miðdalnum? Þegar mælingar berast raðar þessi beina röðun Antofagasta, Santiago, La Serena, Arica og fleirum eftir UV-stuðli."
+    "metaTitle": "UV-stuðull í Chile — sterkasta sólin frá Atacama og suður",
+    "metaDesc": "Bein UV-röðun fyrir Chile: í norðri hæsta útfjólubláa geislun sem mælst hefur við yfirborð jarðar, í suðri ósongatið — endurmetið á klukkustundar fresti.",
+    "leadCity": "Chile teygir sig yfir meira en 4000 km af breiddargráðum, og núna stendur {city} undir sterkustu sól þeirra allra, við UV {value}. Atacama geymir hæstu útfjólubláu geislun sem nokkru sinni hefur mælst við yfirborð jarðar: hæð, nánast skýlaus himinn og loft svo þurrt að fátt er eftir til að drekka geislana í sig. Langt í suðri virkar öfugur gangur — að vori getur ósongatið yfir Suðurskautslandinu rekið yfir Magallanes og lyft gildunum þar sem enginn á von á því. {count} sterkustu gildin eru endurröðuð á klukkustundar fresti.",
+    "leadEmpty": "Frá altiplano-hásléttunni niður að Magellanssundi spannar Chile nánast hvert það útfjólubláa far sem til er. Um leið og mælingar hefjast verður Arica, Iquique, Antofagasta, La Serena, Santiago og Punta Arenas raðað hér eftir UV-stuðli, þeirri hörðustu fyrst."
   },
   "uv-index-ecuador": {
     "title": "Miðbaugssól í Ekvador — UV-stuðull í beinni",
@@ -2336,12 +2400,20 @@
     "leadEmpty": "Hversu fast leggst sólin á Andeshálendið í dag? Um leið og mælingar berast raðar þessi beina síða Quito, Ambato, Riobamba, Cuenca, Loja og fleiri borgum eftir UV-stuðli, með sterkustu geislunina efst."
   },
   "uv-index-new-zealand": {
-    "title": "UV-stuðull á Nýja-Sjálandi — bein röðun",
+    "title": "Sól Nýja-Sjálands í tæru lofti — bein UV-vísitala",
     "label": "Nýja-Sjáland",
-    "metaTitle": "UV-stuðull á Nýja-Sjálandi — hvar sólin er sterkust í beinni",
-    "metaDesc": "Bein UV-röðun fyrir Nýja-Sjáland: hvar sólin er sterkust núna — með því hæsta UV á jörðinni — uppfært á klukkustundar fresti.",
-    "leadCity": "Sterkasti UV-geislinn á Nýja-Sjálandi núna er í {city}, með UV {value}. Undir einhverri tærustu og áköfustu sól á jörðinni telur þessi beina röðun {count} staði með hæsta UV-stuðulinn, uppfærð á klukkustundar fresti.",
-    "leadEmpty": "Hvar er UV sterkast á Nýja-Sjálandi núna — í norðri eða á fjallasvæðunum í suðri? Þegar mælingar berast raðar þessi beina röðun Auckland, Christchurch, Napier, Nelson og fleirum eftir UV-stuðli."
+    "metaTitle": "UV-stuðull á Nýja-Sjálandi — sterkasta sólin borg fyrir borg",
+    "metaDesc": "Bein UV-röðun fyrir Nýja-Sjáland: tært loft af Suðurhafi, þynnra ósonlag og alpahæð, borg fyrir borg og endurmetið á klukkustundar fresti.",
+    "leadCity": "{city} ber sterkustu útfjólubláu geislun Nýja-Sjálands núna, við UV {value}. Sumartopparnir hér liggja langt yfir því sem sama breiddargráða mælir í Evrópu, og ástæðan er það sem vantar: Suðurhafið skilar lofti nánast án úða, ósonlagið yfir er þynnra, og í Suðuralpunum senda hæðin og snjórinn annan skammt til baka neðan frá. {count} hæstu gildin standa hér og eru endurröðuð á klukkustundar fresti.",
+    "leadEmpty": "Tæra loftið er ástæðan fyrir því að sólin bítur svona fast hér — milli Tasmanhafs og Kyrrahafs er lítið ryk eða móða til að draga úr henni. Um leið og mælingar berast verður Auckland, Napier, Nelson, Christchurch, Queenstown og fleirum raðað eftir UV-stuðli, sterkustu fyrst."
+  },
+  "uv-index-peru": {
+    "title": "UV í perúsku Andesfjöllunum — bein vísitala",
+    "label": "Perú",
+    "metaTitle": "UV-stuðull í Perú — sól sierrunnar í beinni röðun",
+    "metaDesc": "Bein UV-röðun fyrir Perú: hversu miklu fastar sólin vinnur ofan 3000 m en niðri við þokusæla ströndina, borg fyrir borg, endurmetið á klukkustundar fresti.",
+    "leadCity": "{city} stendur núna undir sterkustu útfjólubláu geislun Perú, við UV {value}. Landið liggur nógu nærri miðbaug til að hádegissólin standi nánast lóðrétt alla mánuði ársins, og sierran tekur að auki þriðjung lofthjúpsins burt: Cusco, Juliaca og Puno liggja ofan 3300 m í þunnu, þurru lofti, með snjóbreiður sem varpa geisluninni til baka. Við ströndina er garúa-þokuslæðan, sem heldur Lima grárri mánuðum saman, það eina sem tekur broddinn af henni með áreiðanlegum hætti. {count} hæstu gildin eru endurröðuð á klukkustundar fresti.",
+    "leadEmpty": "Perú býr yfir þremur ólíkum sólum: strönd undir skýjum, sierru þar sem loftið þrýtur, og Amasónsvæðinu í austri. Um leið og mælingar berast verður Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima og Iquitos raðað hér eftir UV-stuðli, sterkustu sólinni fyrst."
   },
   "uv-index-south-africa": {
     "title": "UV-stuðull í Suður-Afríku — bein röðun",

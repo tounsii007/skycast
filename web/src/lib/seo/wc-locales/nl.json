@@ -367,6 +367,14 @@
     "leadCity": "De langste droogteperiode van Mexico loopt in {city}, {value} dagen sinds de laatste echte regen. Ten noorden van de Kreeftskeerkring is het land woestijn, en het droge seizoen loopt daar van november glad door tot juni — de vraag is niet of het droog wordt maar hoe ver de zomer in het wachten duurt. {count} steden op dagen sinds regen.",
     "leadEmpty": "Twee derde van Mexico is aride of semi-aride, en de stuwmeren die Monterrey en de Bajío voeden worden gevuld door een nat seizoen van maar een paar maanden. Dit telt de dagen sinds de laatste millimeter, stad voor stad, zodra de metingen binnen zijn."
   },
+  "dry-spell-morocco": {
+    "title": "Droogte in Marokko — live ranglijst",
+    "label": "Marokko",
+    "metaTitle": "Droogte in Marokko — de langste periode zonder regen",
+    "metaDesc": "Live droogteranglijst voor Marokko: waar het het langst niet heeft geregend, van de Atlantische vlakten over de Atlas tot het presaharaanse zuiden, elk uur bijgewerkt.",
+    "leadCity": "De langste droge periode van Marokko loopt in {city}: {value} dagen sinds de laatste echte regen. Het land krijgt zijn regen in één winters venster vanaf de Atlantische Oceaan, en wat er als sneeuw op de Hoge Atlas valt, bepaalt maanden later hoeveel water de Oum Er-Rbia en de Sebou naar de vlakten brengen. {count} steden gerangschikt op dagen zonder regen.",
+    "leadEmpty": "Een reeks droge winters bracht Al Massira, het op een na grootste stuwmeer van het land, terug tot een paar procent van zijn inhoud, en de graanoogst zakte mee. Zodra er metingen binnenkomen, volgt deze ranglijst de lopende periode stad voor stad en telt de dagen sinds de laatste millimeter."
+  },
   "dry-spell-pakistan": {
     "title": "Droogte in Pakistan — live ranglijst",
     "label": "Pakistan",
@@ -374,6 +382,14 @@
     "metaDesc": "Live droogteranglijst voor Pakistan: waar het het langst niet heeft geregend, van de Tharwoestijn tot het plateau van Beloetsjistan, elk uur bijgewerkt.",
     "leadCity": "Het langst zonder regen zit in Pakistan {city}, al {value} dagen. Het grootste deel van het land is aride: Beloetsjistan alleen al beslaat bijna de helft van het grondgebied en krijgt in een jaar minder regen dan één moessonmiddag boven Lahore uitstort. {count} steden op dagen zonder regen.",
     "leadEmpty": "Pakistan boert op smeltwater, niet op neerslag — de Indus en zijn zijrivieren voeren de sneeuw van de Karakorum omlaag naar akkers die anders woestijn zouden zijn. Deze ranglijst telt de dagen sinds de laatste millimeter, stad voor stad."
+  },
+  "dry-spell-south-africa": {
+    "title": "Droogte in Zuid-Afrika — live ranglijst",
+    "label": "Zuid-Afrika",
+    "metaTitle": "Droogte in Zuid-Afrika — de langste periode zonder regen",
+    "metaDesc": "Live droogteranglijst voor Zuid-Afrika: waar het het langst niet heeft geregend, van de Kaap met winterregen tot het Highveld met zomerregen, elk uur bijgewerkt.",
+    "leadCity": "De langste droge periode van Zuid-Afrika loopt in {city}: {value} dagen sinds de laatste echte regen. Het land hanteert twee regenkalenders tegelijk — de Westkaap vult zijn stuwmeren in de winter met Atlantische fronten, terwijl het Highveld en het oosten op de zomeronweders wachten — zodat twee droge weken aan beide uiteinden iets tegenovergestelds betekenen. {count} steden gerangschikt op dagen zonder regen.",
+    "leadEmpty": "Kaapstad telde in de zomer van 2018 af naar Day Zero, de dag waarop de gemeentelijke kranen dicht zouden gaan en de stad naar tappunten zou moeten; het scheelde ongeveer drie maanden. Zodra er metingen binnenkomen, volgt deze ranglijst de lopende periode stad voor stad en telt de dagen sinds de laatste millimeter."
   },
   "dry-spell-spain": {
     "title": "Droge periode in Spanje — live ranglijst",
@@ -1743,13 +1759,37 @@
     "leadCity": "Met {value} korrels/m³ draagt {city} op dit moment de zwaarste pollenbelasting van België. Berk en gras zijn de gebruikelijke boosdoeners; ze waaien van de akkers van de Condroz en de weiden in het Samberdal voordat de Ardense bossen daar hun deel aan toevoegen. De concentraties voor alle {count} steden worden elk uur opnieuw berekend.",
     "leadEmpty": "Is de pollenoverlast erger in de steden of buiten op het platteland? Zodra de eerste metingen binnenkomen, worden Namen, Charleroi, Bergen, Leuven en andere gerangschikt van de zwaarste belasting af."
   },
+  "pollen-denmark": {
+    "title": "Pollen in Denemarken — live pollenranglijst",
+    "label": "Denemarken",
+    "metaTitle": "Pollen in Denemarken — de zwaarste concentraties live",
+    "metaDesc": "Live pollenranglijst voor Denemarken: gras, berk en wat de wind over de Belten aanvoert, per stad en elk uur herteld.",
+    "leadCity": "{city} voert de Deense pollenranglijst aan met {value} korrels/m³. Nergens hier is het ver naar open water en er is geen hoogte om achter te schuilen, dus de wind beslist veel: een flink deel van het berkenpollen dat in een Deense lente wordt geteld is nooit in Denemarken gegroeid, maar kwam over de Belten uit Zweden of van beneden uit Duitsland. Het gras beheerst de zomer en vanaf augustus sluit de bijvoet het jaar af. Alle {count} steden worden elk uur herteld.",
+    "leadEmpty": "Vlak, winderig en omringd door water: Denemarken importeert een aardig deel van het pollen dat het inademt. Zodra de tellingen binnen zijn, worden Kopenhagen, Aarhus, Odense, Aalborg, Esbjerg, Randers en Roskilde hier van de zwaarste belasting af gerangschikt."
+  },
+  "pollen-finland": {
+    "title": "Pollen in Finland — live pollenranglijst",
+    "label": "Finland",
+    "metaTitle": "Pollen in Finland — waar de berkentelling piekt",
+    "metaDesc": "Live pollenranglijst voor Finland: het korte, heftige noordelijke seizoen en de ladingen die vanuit het zuidoosten komen overwaaien, elk uur bijgewerkt.",
+    "leadCity": "De zwaarste pollenbelasting van Finland hangt nu boven {city}, met {value} korrels/m³. Het noordelijke seizoen begint laat en perst zich daarna samen: zodra de dooi erdoorheen is, kunnen els en berk binnen enkele dagen van niets naar een piek gaan, zonder de lange, geleidelijke opbouw die verder naar het zuiden tijd geeft om je erop voor te bereiden. Aanvoer over grote afstand telt hier zwaarder dan vrijwel overal — een zuidelijke stroming kan berkenpollen uit de Baltische staten of uit Rusland aanvoeren, dagen voordat de Finse bomen zelf opengaan. De {count} hoogste tellingen worden elk uur ververst.",
+    "leadEmpty": "Een korte noordelijke lente geeft Finland een kort en hevig pollenseizoen — en in sommige jaren komt het met de wind mee voordat de eigen bomen zover zijn. Zodra de tellingen binnen zijn, worden Helsinki, Espoo, Tampere, Turku, Jyväskylä, Kuopio en Oulu hier van de zwaarste belasting af gerangschikt."
+  },
   "pollen-france": {
-    "title": "Pollen in Frankrijk — Live allergieklassement",
+    "title": "Pollen in Frankrijk — live pollenranglijst",
     "label": "Frankrijk",
-    "metaTitle": "Pollen in Frankrijk — waar de telling nu het hoogst is, live",
-    "metaDesc": "Live pollenklassement voor Frankrijk: waar de allergiebelasting nu het hoogst is, vanaf het Rhônedal naar buiten toe, elk uur bijgewerkt.",
-    "leadCity": "De hoogste pollenconcentratie in Frankrijk is nu in {city}, met {value} korrels/m³. Van het Rhônedal tot het zuidwesten zet dit live klassement de {count} steden met de meeste pollen op een rij, elk uur bijgewerkt.",
-    "leadEmpty": "Waar is de pollen in Frankrijk nu het ergst — in het Rhônedal of in het zuidwesten? Zodra de metingen binnenkomen, rangschikt dit live klassement Lyon, Bordeaux, Toulouse, Parijs en meer op pollentelling."
+    "metaTitle": "Pollen in Frankrijk — cipres, berk en ambrosia van de Rhône",
+    "metaDesc": "Live pollenranglijst voor Frankrijk: drie overlappende seizoenen — Provençaalse cipres, noordelijke berk en de ambrosia van de Rhônecorridor — elk uur herteld.",
+    "leadCity": "{city} draagt op dit moment de zwaarste pollenbelasting van Frankrijk, {value} korrels/m³. Frankrijk is eigenlijk drie allergieseizoenen in één land: in de Provence vult de cipres de lucht al in februari, in april neemt de berk het noorden en het oosten, en vanaf augustus levert de ambrosia die de Rhônecorridor rond Lyon en Valence heeft gekoloniseerd een van de zwaarste nazomertellingen van West-Europa. Alle {count} steden worden elk uur herteld.",
+    "leadEmpty": "Cipres in de Provence, berk in het noorden, ambrosia langs de Rhône — de Franse pollenkalender laat zelden een rustige maand. Zodra de tellingen binnenkomen, worden Lyon, Valence, Parijs, Bordeaux, Toulouse, Marseille en meer hier van de zwaarste belasting af gerangschikt."
+  },
+  "pollen-hungary": {
+    "title": "Pollen in Hongarije — live ranglijst ambrosia",
+    "label": "Hongarije",
+    "metaTitle": "Pollen in Hongarije — waar de ambrosiatelling het hoogst is",
+    "metaDesc": "Live pollenranglijst voor Hongarije: welke steden op de Grote Laagvlakte en in het Karpatenbekken nu de zwaarste belasting dragen, elk uur herteld.",
+    "leadCity": "Met {value} korrels/m³ draagt {city} op dit moment de zwaarste pollenbelasting van Hongarije. Geen land in Europa leeft zo met ambrosia als dit: langs de akkerranden van de Grote Laagvlakte staat de dichtste alsemambrosia van het continent, en vanaf half augustus houdt het Karpatenbekken — een kom die aan alle kanten door bergen wordt gesloten — de belasting boven de steden hangen in plaats van die door de wind te laten wegruimen. Els en berk in maart en gras in juni vullen de rest van de kalender. De {count} zwaarst getroffen steden worden elk uur herteld.",
+    "leadEmpty": "Overgevoeligheid voor ambrosia komt in Hongarije vaker voor dan vrijwel overal elders in Europa, en de vlakte waarop de plant groeit begint in augustus te stuiven. Zodra de tellingen binnen zijn, worden Boedapest, Szeged, Kecskemét, Debrecen, Pécs, Győr en Miskolc hier van de zwaarste belasting af gerangschikt."
   },
   "pollen-japan": {
     "title": "Pollen in Japan — live allergieranglijst",
@@ -1758,6 +1798,30 @@
     "metaDesc": "Live pollenranglijst voor Japan: waar de hooikoortsbelasting op dit moment het hoogst is, nu de pollen van ceder en cipres pieken, elk uur bijgewerkt.",
     "leadCity": "De hoogste pollenconcentratie in Japan is nu in {city}, met {value} korrels/m³. Nu de pollen van sugi (ceder) en hinoki (cipres) door het land waaien, toont deze live ranglijst de {count} steden met de meeste pollen, elk uur bijgewerkt.",
     "leadEmpty": "Waar is de pollenoverlast in Japan nu het ergst — Kanto of het westen? Zodra er metingen binnenkomen, sorteert deze live ranglijst Tokio, Osaka, Nagoya, Fukuoka en meer op pollenconcentratie."
+  },
+  "pollen-norway": {
+    "title": "Pollen in Noorwegen — live pollenranglijst",
+    "label": "Noorwegen",
+    "metaTitle": "Pollen in Noorwegen — waar de telling nu het hoogst is",
+    "metaDesc": "Live pollenranglijst voor Noorwegen: hoe het berkenseizoen de dalwanden op klimt en welke plaatsen op dit moment de zwaarste belasting dragen.",
+    "leadCity": "Op dit moment draagt {city} de zwaarste pollenbelasting van Noorwegen, {value} korrels/m³. Hoogte doet hier wat elders de breedtegraad doet: de berk bloeit eerst achter in het Oslofjord en klimt daarna week na week de dalwanden op, zodat een plaats aan het water zijn piek al voorbij kan zijn terwijl een dorp een paar honderd meter hoger in hetzelfde dal nog moet beginnen. In de berkengordel van het hooggebergte in het noorden loopt het seizoen door tot in juli. De {count} zwaarst getroffen plaatsen worden elk uur opnieuw berekend.",
+    "leadEmpty": "In Noorwegen meet je het pollenseizoen evenzeer in hoogtemeters als in weken. Zodra er metingen binnenkomen, worden Oslo, Drammen, Kristiansand, Stavanger, Bergen, Trondheim en Tromsø hier van de zwaarste belasting af gerangschikt."
+  },
+  "pollen-poland": {
+    "title": "Pollen in Polen — live pollenranglijst",
+    "label": "Polen",
+    "metaTitle": "Pollen in Polen — de hoogste concentraties per stad",
+    "metaDesc": "Live pollenranglijst voor Polen: berk, gras en de continentale wind die er nog eens bovenop komt, per stad gerangschikt en elk uur bijgewerkt.",
+    "leadCity": "De zwaarste pollenbelasting van Polen hangt nu boven {city}, met {value} korrels/m³. Dit is een laaglandseizoen en het gaat snel: hazelaar en els openen in februari, de berk neemt in april binnen veertien dagen het hele land, en de grassen houden de Mazovische en de Grootpoolse vlakte tot in juni bezet. Omdat er naar het oosten niets in de weg staat, kan een continentale stroming berkenpollen van over de grens leggen bovenop wat de eigen bomen al vrijgeven. De {count} hoogste tellingen worden elk uur ververst.",
+    "leadEmpty": "De Poolse lente komt met een klap, en de berk komt mee. Zodra de tellingen doorkomen, worden Warschau, Krakau, Łódź, Wrocław, Poznań, Gdańsk en Lublin hier van de zwaarste pollenbelasting af gerangschikt."
+  },
+  "pollen-sweden": {
+    "title": "Pollen in Zweden — live ranglijst berkenseizoen",
+    "label": "Zweden",
+    "metaTitle": "Pollen in Zweden — waar de berkentelling het hoogst is",
+    "metaDesc": "Live pollenranglijst voor Zweden: de berkengolf die van Skåne naar Norrland trekt, stad voor stad, elk uur herteld.",
+    "leadCity": "{city} heeft op dit moment de zwaarste pollenbelasting van Zweden, {value} korrels/m³. Geen boom bepaalt het Zweedse seizoen zo sterk als de berk, en het land is lang genoeg dat dezelfde bloeigolf zo'n zes weken nodig heeft om van Skåne tot in de berkenbossen van Norrland te komen — het zuiden kan klaar zijn terwijl het noorden nog niet begonnen is. Het gras volgt tot midzomer, en een zuidelijke stroming over de Oostzee kan een lading aanvoeren die hier nooit gegroeid is. De {count} hoogste tellingen worden elk uur opnieuw gesorteerd.",
+    "leadEmpty": "Het Zweedse pollenseizoen reist noordwaarts, dus waar het het hardst aankomt hangt evenzeer van de week als van de plaats af. Zodra de tellingen binnen zijn, worden Malmö, Göteborg, Stockholm, Uppsala, Örebro, Sundsvall en Umeå hier van de zwaarste belasting af gerangschikt."
   },
   "pollen-uk": {
     "title": "Pollen in het VK — live allergieranglijst",
@@ -2328,12 +2392,12 @@
     "leadEmpty": "Waar zijn de nachten in de Emiraten nu het warmst — aan de vochtige Golfkust of in het woestijnbinnenland? Zodra er metingen binnenkomen, sorteert deze live ranglijst Dubai, Abu Dhabi, Sharjah, Al Ain en meer op nachtminimum."
   },
   "uv-index-australia": {
-    "title": "UV-index in Australië — Live klassement",
+    "title": "De Australische zon — live UV-index-ranglijst",
     "label": "Australië",
-    "metaTitle": "UV-index in Australië — waar de zon nu het sterkst is, live",
-    "metaDesc": "Live UV-klassement voor Australië: waar de zon nu het sterkst is, van het tropische noorden tot het binnenland, elk uur bijgewerkt.",
-    "leadCity": "De sterkste UV in Australië is nu in {city}, met UV {value}. Onder de felle Australische zon, van het tropische noorden tot het binnenland, zet dit live klassement de {count} steden met de hoogste UV op een rij, elk uur bijgewerkt.",
-    "leadEmpty": "Waar is de UV in Australië nu het sterkst — in het tropische noorden of in het binnenland? Zodra de metingen binnenkomen, rangschikt dit live klassement Darwin, Brisbane, Perth, Alice Springs en meer op UV-index."
+    "metaTitle": "UV-index in Australië — waar de zon het hardst brandt",
+    "metaDesc": "Live UV-ranglijst voor Australië: waarom de zon van de zuidelijke zomer hoger uitkomt dan de Europese, en welke steden nu onder de sterkste straling staan.",
+    "leadCity": "Het felste ultraviolet van Australië staat op dit moment boven {city}, UV {value}. Drie dingen stapelen zich hier op: de zuidelijke zomer valt in de weken waarin de aarde het dichtst bij de zon staat, de ozonlaag boven dit halfrond is dunner dan die boven Europa, en de lucht die van het binnenland komt draagt nauwelijks industriële nevel mee om de straling te verstrooien. De {count} hoogste waarden worden elk uur opnieuw gesorteerd.",
+    "leadEmpty": "Australië meet zijn zon in minuten tot verbranding, niet in uren zonneschijn. Zodra er metingen binnen zijn, worden Darwin, Cairns, Brisbane, Perth, Alice Springs en de rest hier op UV-index gerangschikt, de hardste eerst."
   },
   "uv-index-bolivia": {
     "title": "UV op hoogte in Bolivia — live ranglijst",
@@ -2344,12 +2408,12 @@
     "leadEmpty": "Weinig bewoonde plaatsen liggen zo hoog als de Boliviaanse altiplano, en boven de Cordillera Occidental is er nog minder lucht om de zon af te zwakken. El Alto, La Paz, Potosí, Sucre en Tarija vullen deze pagina zodra de metingen beginnen, de felste zon bovenaan."
   },
   "uv-index-chile": {
-    "title": "UV-index in Chili — live ranglijst",
+    "title": "UV-index in Chili — van de Atacama tot Magallanes",
     "label": "Chili",
-    "metaTitle": "UV-index in Chili — waar de zon het sterkst is live",
-    "metaDesc": "Live UV-ranglijst voor Chili: waar de zon op dit moment het sterkst is — met de hoogste UV-waarden op aarde, van de Atacama zuidwaarts — elk uur bijgewerkt.",
-    "leadCity": "De sterkste UV in Chili is nu in {city}, met UV {value}. Onder de intense zon van de Andes en de Atacama — met de hoogste UV-waarden op aarde — toont deze live ranglijst de {count} plaatsen met de hoogste UV, elk uur bijgewerkt.",
-    "leadEmpty": "Waar is de UV in Chili nu het sterkst — de Atacama of de centrale vallei? Zodra er metingen binnenkomen, sorteert deze live ranglijst Antofagasta, Santiago, La Serena, Arica en meer op UV-index."
+    "metaTitle": "UV-index in Chili — de sterkste zon vanaf de Atacama zuidwaarts",
+    "metaDesc": "Live UV-ranglijst voor Chili: in het noorden het hoogste ooit aan het aardoppervlak gemeten ultraviolet, in het uiterste zuiden het ozongat — elk uur opnieuw bekeken.",
+    "leadCity": "Chili strekt zich uit over meer dan 4000 km aan breedtegraden, en op dit moment staat {city} onder de sterkste zon daarvan, met UV {value}. De Atacama houdt het hoogste ultraviolet dat ooit aan het aardoppervlak is gemeten: hoogte, een vrijwel onbewolkte hemel en lucht zo droog dat er nauwelijks iets overblijft om de straling op te nemen. Ver in het zuiden werkt het omgekeerde mechanisme — in de lente kan het Antarctische ozongat over Magallanes trekken en de waarden opdrijven waar niemand het verwacht. De {count} sterkste worden elk uur opnieuw geordend.",
+    "leadEmpty": "Van de altiplano tot de Straat Magellaan doorloopt Chili vrijwel elk ultravioletregime dat er bestaat. Zodra de metingen beginnen, worden Arica, Iquique, Antofagasta, La Serena, Santiago en Punta Arenas hier op UV-index gerangschikt, de hardste eerst."
   },
   "uv-index-ecuador": {
     "title": "Equatoriale zon in Ecuador — live UV-index",
@@ -2360,12 +2424,20 @@
     "leadEmpty": "Hoe hard werkt de zon vandaag boven de sierra? Zodra er metingen binnenkomen, sorteert deze live pagina Quito, Ambato, Riobamba, Cuenca, Loja en andere steden op UV-index, de sterkste bovenaan."
   },
   "uv-index-new-zealand": {
-    "title": "UV-index in Nieuw-Zeeland — Live klassement",
+    "title": "Nieuw-Zeelands zon in schone lucht — live UV-index",
     "label": "Nieuw-Zeeland",
-    "metaTitle": "UV-index in Nieuw-Zeeland — waar de zon nu het sterkst is, live",
-    "metaDesc": "Live UV-klassement voor Nieuw-Zeeland: waar de zon nu het sterkst is — met een van de hoogste UV-waarden ter wereld — elk uur bijgewerkt.",
-    "leadCity": "De sterkste UV in Nieuw-Zeeland is nu in {city}, met UV {value}. Onder een van de helderste en meest intense zonneschijn op aarde zet dit live klassement de {count} plekken met de hoogste UV op een rij, elk uur bijgewerkt.",
-    "leadEmpty": "Waar is de UV in Nieuw-Zeeland nu het sterkst — in het noorden of in het alpiene zuiden? Zodra de metingen binnenkomen, rangschikt dit live klassement Auckland, Christchurch, Napier, Nelson en meer op UV-index."
+    "metaTitle": "UV-index in Nieuw-Zeeland — de sterkste zon, stad voor stad",
+    "metaDesc": "Live UV-ranglijst voor Nieuw-Zeeland: schone lucht van de Zuidelijke Oceaan, een dunnere ozonlaag en alpiene hoogte, stad voor stad en elk uur opnieuw bekeken.",
+    "leadCity": "{city} draagt op dit moment het sterkste ultraviolet van Nieuw-Zeeland, met UV {value}. De zomerpieken liggen hier ver boven wat dezelfde breedtegraad in Europa meet, en de reden is wat er ontbreekt: de Zuidelijke Oceaan levert lucht met vrijwel geen aerosolen erin, de ozonlaag erboven is dunner, en in de Zuidelijke Alpen sturen hoogte en sneeuw een tweede dosis van onderaf terug. De {count} hoogste waarden staan hier en worden elk uur opnieuw gesorteerd.",
+    "leadEmpty": "Schone lucht is de reden dat de zon hier zo bijt — tussen de Tasmanzee en de Grote Oceaan ligt weinig stof of nevel dat haar tempert. Zodra er metingen binnenkomen, worden Auckland, Napier, Nelson, Christchurch, Queenstown en meer op UV-index gerangschikt, de sterkste eerst."
+  },
+  "uv-index-peru": {
+    "title": "UV in de Peruaanse Andes — live index",
+    "label": "Peru",
+    "metaTitle": "UV-index in Peru — de zon van de sierra live gerangschikt",
+    "metaDesc": "Live UV-ranglijst voor Peru: hoeveel harder de zon werkt boven 3000 m dan aan de mistige kust, stad voor stad, elk uur opnieuw gecontroleerd.",
+    "leadCity": "{city} staat op dit moment onder het sterkste ultraviolet van Peru, met UV {value}. Het land ligt dicht genoeg bij de evenaar dat de middagzon in elke maand van het jaar bijna loodrecht staat, en de sierra haalt daar nog eens een derde van de atmosfeer vanaf: Cusco, Juliaca en Puno liggen boven 3300 m in dunne, droge lucht, met sneeuwvelden die de straling terugkaatsen. Aan de kust is de garúa, de laaghangende stratus die Lima maandenlang grijs houdt, het enige dat er betrouwbaar de scherpte af haalt. De {count} hoogste waarden worden elk uur opnieuw gesorteerd.",
+    "leadEmpty": "Peru heeft drie verschillende zonnen: een kust onder de wolken, een sierra waar de lucht opraakt, en het Amazonegebied in het oosten. Zodra er metingen binnenkomen, worden Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima en Iquitos hier op UV-index gerangschikt, de sterkste eerst."
   },
   "uv-index-south-africa": {
     "title": "UV-index in Zuid-Afrika — live ranglijst",

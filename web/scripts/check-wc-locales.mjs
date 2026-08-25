@@ -35,7 +35,11 @@ const dirFlag = args.indexOf("--dir");
 const dir = dirFlag >= 0 ? resolve(args[dirFlag + 1]) : join(here, "..", "src", "lib", "seo", "wc-locales");
 const langFlag = args.indexOf("--lang");
 const onlyLang = langFlag >= 0 ? args[langFlag + 1] : null;
-const tag = args.filter((a, i) => !a.startsWith("--") && i !== dirFlag + 1 && i !== langFlag + 1)[0];
+// The skip indices are the flags' VALUE positions — and only when that flag is actually present.
+// `dirFlag + 1` with no --dir is 0, which used to swallow the tag itself (argv[0]) and silently
+// turn a per-iteration `check uvpol` into a full-corpus run.
+const skip = new Set([dirFlag, langFlag].filter((f) => f >= 0).map((f) => f + 1));
+const tag = args.filter((a, i) => !a.startsWith("--") && !skip.has(i))[0];
 
 const FIELDS = ["title", "label", "metaTitle", "metaDesc", "leadCity", "leadEmpty"];
 const PROSE = ["metaDesc", "leadCity", "leadEmpty"];

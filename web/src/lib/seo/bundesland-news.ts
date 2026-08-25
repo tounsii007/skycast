@@ -2173,6 +2173,21 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Morocco — whole-country DROUGHT ranking (country "MA") ═══════════════════════════════════════════════════════════
+  {
+    slug: "dry-spell-morocco", kind: "drought", country: "MA", wholeCountry: true, regionSlug: "morocco", regionEn: "Morocco", inSitemap: true,
+    copy: {
+      en: {
+        title: "Dry Spell in Morocco — Live Ranking",
+        label: "Morocco",
+        metaTitle: "Dry spell in Morocco — the longest run without rain",
+        metaDesc: "Live dry-spell ranking for Morocco: where it has gone longest without rain, from the Atlantic plains across the Atlas to the pre-Saharan south, updated hourly.",
+        lead: (d) => d.city
+          ? `The longest dry spell in Morocco is running at ${d.city}, ${round(d.value!)} days since the last real rain. The country takes its rain in one winter window off the Atlantic, and what falls on the High Atlas as snow decides months later how much the Oum Er-Rbia and the Sebou carry down to the plains. ${d.count} cities ranked by days since rain.`
+          : "A run of dry winters pulled Al Massira, the second-largest reservoir in the country, down to a few per cent of its capacity, and the cereal harvest fell with it. This ranking follows the current run city by city, counting days since the last millimetre, as soon as readings land.",
+      },
+    },
+  },
   // ══ Egypt — whole-country heat ranking (country "EG", en+ar) ═════════════════════
   {
     slug: "heatwave-egypt", kind: "heat", country: "EG", wholeCountry: true, regionSlug: "egypt", regionEn: "Egypt", inSitemap: true,
@@ -8636,6 +8651,21 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         lead: (d) => d.city
           ? `Finland's heaviest pollen right now is over ${d.city}, at ${round(d.value!)} grains/m³. The northern season starts late and then compresses: once the thaw is through, alder and birch can go from nothing to a peak within days, with none of the long, gentle build-up that further south gives people time to prepare for. Long-range transport counts for more here than almost anywhere — a southerly airstream can carry birch pollen up from the Baltic states or from Russia days before Finnish trees open at all. The ${d.count} highest counts are refreshed every hour.`
           : "A short northern spring gives Finland a short, sharp pollen season — and some years it arrives on the wind before the local trees are ready. Once counts come in, Helsinki, Espoo, Tampere, Turku, Jyväskylä, Kuopio and Oulu are ranked here from the heaviest load down.",
+      },
+    },
+  },
+  // ══ South Africa — whole-country DROUGHT ranking (country "ZA") ═══════════════════════════════════════════════════════
+  {
+    slug: "dry-spell-south-africa", kind: "drought", country: "ZA", wholeCountry: true, regionSlug: "south-africa", regionEn: "South Africa", inSitemap: true,
+    copy: {
+      en: {
+        title: "Dry Spell in South Africa — Live Ranking",
+        label: "South Africa",
+        metaTitle: "Dry spell in South Africa — the longest run without rain",
+        metaDesc: "Live dry-spell ranking for South Africa: where it has gone longest without rain, from the winter-rainfall Cape to the summer-rainfall Highveld, updated hourly.",
+        lead: (d) => d.city
+          ? `South Africa's longest dry spell is running at ${d.city}, ${round(d.value!)} days since the last real rain. The country keeps two rainfall calendars at once: the Western Cape fills its dams in winter off Atlantic fronts, while the Highveld and the east wait for summer thunderstorms, so the same dry fortnight means opposite things at either end. ${d.count} cities ranked by days since rain.`
+          : "Cape Town spent the summer of 2018 counting down to Day Zero, the date the municipal taps were to be closed and the city sent to collection points; it came within about three months of it. This ranking follows the current run city by city, counting days since the last millimetre, as soon as readings land.",
       },
     },
   },

@@ -367,6 +367,14 @@
     "leadCity": "Cea mai lungă perioadă fără ploaie din Mexic este la {city}, {value} zile de la ultima ploaie adevărată. La nord de Tropicul Racului țara este deșert, iar sezonul uscat ține acolo din noiembrie până în iunie — întrebarea nu e dacă va fi secetă, ci cât de adânc în vară se întinde așteptarea. {count} orașe ordonate după zilele fără ploaie.",
     "leadEmpty": "Două treimi din Mexic sunt aride sau semiaride, iar rezervoarele care alimentează Monterrey și Bajío se umplu într-un sezon ploios lung de doar câteva luni. Imediat ce sosesc măsurătorile, acest clasament numără zilele de la ultimul milimetru, oraș cu oraș."
   },
+  "dry-spell-morocco": {
+    "title": "Secetă în Maroc — clasament live",
+    "label": "Maroc",
+    "metaTitle": "Secetă în Maroc — cea mai lungă perioadă fără ploaie",
+    "metaDesc": "Clasament live al secetei pentru Maroc: unde nu a mai plouat de cel mai mult timp, de la câmpiile atlantice, peste Atlas, până în sudul presaharian, actualizat din oră în oră.",
+    "leadCity": "Cea mai lungă perioadă secetoasă din Maroc se desfășoară la {city}: {value} zile de la ultima ploaie adevărată. Țara își primește ploaia într-o singură fereastră de iarnă venită dinspre Atlantic, iar zăpada căzută pe Atlasul Înalt hotărăște, luni mai târziu, câtă apă coboară Oum Er-Rbia și Sebou spre câmpii. {count} orașe ordonate după zilele fără ploaie.",
+    "leadEmpty": "Un șir de ierni secetoase a coborât lacul Al Massira, al doilea ca mărime din țară, la câteva procente din capacitate, iar recolta de cereale a scăzut odată cu el. De îndată ce sosesc măsurătorile, clasamentul urmărește perioada în curs oraș cu oraș, numărând zilele de la ultimul milimetru."
+  },
   "dry-spell-pakistan": {
     "title": "Secetă în Pakistan — clasament live",
     "label": "Pakistan",
@@ -374,6 +382,14 @@
     "metaDesc": "Clasament live al secetei pentru Pakistan: unde nu a mai plouat de cel mai mult timp, din deșertul Thar până pe podișul Baluchistanului, actualizat din oră în oră.",
     "leadCity": "Cea mai lungă perioadă fără ploaie din Pakistan este la {city}, {value} zile de la ultima ploaie adevărată. Cea mai mare parte a țării e aridă: numai Baluchistanul acoperă aproape jumătate din suprafață și primește într-un an mai puțină ploaie decât descarcă peste Lahore o singură după-amiază de muson. {count} orașe ordonate după zilele fără ploaie.",
     "leadEmpty": "Pakistanul lucrează pământul cu apă de topire, nu cu ploaie: Indul și afluenții lui coboară zăpada Karakorumului spre câmpuri care altfel ar fi deșert. Acest clasament numără zilele de la ultimul milimetru, oraș cu oraș."
+  },
+  "dry-spell-south-africa": {
+    "title": "Secetă în Africa de Sud — clasament live",
+    "label": "Africa de Sud",
+    "metaTitle": "Secetă în Africa de Sud — cea mai lungă perioadă fără ploaie",
+    "metaDesc": "Clasament live al secetei pentru Africa de Sud: unde nu a mai plouat de cel mai mult timp, de la Capul cu ploi de iarnă la Highveld cu ploi de vară, actualizat din oră în oră.",
+    "leadCity": "Cea mai lungă perioadă secetoasă din Africa de Sud se desfășoară la {city}: {value} zile de la ultima ploaie adevărată. Țara ține două calendare de ploi în același timp — Capul de Vest își umple barajele iarna, din fronturile atlantice, în timp ce Highveld și estul așteaptă furtunile de vară — așa că două săptămâni uscate înseamnă lucruri opuse la cele două capete. {count} orașe ordonate după zilele fără ploaie.",
+    "leadEmpty": "Cape Town a petrecut vara lui 2018 numărând zilele până la Ziua Zero, data la care robinetele orașului urmau să fie închise, iar locuitorii trimiși la punctele de distribuție; au mai rămas vreo trei luni până acolo. De îndată ce sosesc măsurătorile, clasamentul urmărește perioada în curs oraș cu oraș, numărând zilele de la ultimul milimetru."
   },
   "dry-spell-spain": {
     "title": "Perioadă secetoasă în Spania — clasament în timp real",

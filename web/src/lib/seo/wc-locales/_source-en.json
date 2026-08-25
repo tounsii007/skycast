@@ -367,6 +367,14 @@
     "leadCity": "The longest dry spell in Mexico is at {city}, {value} days since the last real rain. North of the Tropic of Cancer the country is desert, and the dry season there runs from November clean through to June — the question is not whether it will be dry but how far into the summer the wait goes. {count} cities ranked by days since rain.",
     "leadEmpty": "Two-thirds of Mexico is arid or semi-arid, and the reservoirs that supply Monterrey and the Bajío are refilled by a wet season that is only a few months long. This counts the days since the last millimetre, city by city, once readings arrive."
   },
+  "dry-spell-morocco": {
+    "title": "Dry Spell in Morocco — Live Ranking",
+    "label": "Morocco",
+    "metaTitle": "Dry spell in Morocco — the longest run without rain",
+    "metaDesc": "Live dry-spell ranking for Morocco: where it has gone longest without rain, from the Atlantic plains across the Atlas to the pre-Saharan south, updated hourly.",
+    "leadCity": "The longest dry spell in Morocco is running at {city}, {value} days since the last real rain. The country takes its rain in one winter window off the Atlantic, and what falls on the High Atlas as snow decides months later how much the Oum Er-Rbia and the Sebou carry down to the plains. {count} cities ranked by days since rain.",
+    "leadEmpty": "A run of dry winters pulled Al Massira, the second-largest reservoir in the country, down to a few per cent of its capacity, and the cereal harvest fell with it. This ranking follows the current run city by city, counting days since the last millimetre, as soon as readings land."
+  },
   "dry-spell-pakistan": {
     "title": "Dry Spell in Pakistan — Live Ranking",
     "label": "Pakistan",
@@ -374,6 +382,14 @@
     "metaDesc": "Live dry-spell ranking for Pakistan: where it has gone longest without rain, from the Thar desert to the Balochistan plateau, updated hourly.",
     "leadCity": "The longest dry spell in Pakistan is at {city}, {value} days since the last real rain. Most of the country is arid: Balochistan alone is nearly half of Pakistan's land and receives less rain in a year than a single monsoon afternoon drops on Lahore. {count} cities ranked by days since rain.",
     "leadEmpty": "Pakistan farms on meltwater, not rainfall — the Indus and its tributaries carry the Karakoram snowpack down to fields that would otherwise be desert. This ranks the current run city by city, counting days since the last millimetre."
+  },
+  "dry-spell-south-africa": {
+    "title": "Dry Spell in South Africa — Live Ranking",
+    "label": "South Africa",
+    "metaTitle": "Dry spell in South Africa — the longest run without rain",
+    "metaDesc": "Live dry-spell ranking for South Africa: where it has gone longest without rain, from the winter-rainfall Cape to the summer-rainfall Highveld, updated hourly.",
+    "leadCity": "South Africa's longest dry spell is running at {city}, {value} days since the last real rain. The country keeps two rainfall calendars at once: the Western Cape fills its dams in winter off Atlantic fronts, while the Highveld and the east wait for summer thunderstorms, so the same dry fortnight means opposite things at either end. {count} cities ranked by days since rain.",
+    "leadEmpty": "Cape Town spent the summer of 2018 counting down to Day Zero, the date the municipal taps were to be closed and the city sent to collection points; it came within about three months of it. This ranking follows the current run city by city, counting days since the last millimetre, as soon as readings land."
   },
   "dry-spell-spain": {
     "title": "Dry Spell in Spain — Live Ranking",

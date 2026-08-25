@@ -367,6 +367,14 @@
     "leadCity": "Mehhiko pikim vihmata seeria kestab linnas {city} — {value} päeva viimasest korralikust vihmast. Vähipöörijoonest põhja pool on riik kõrb ja kuiv aeg kestab seal novembrist kuni juunini — küsimus pole, kas tuleb kuiv, vaid kui kaugele suvesse ootamine ulatub. {count} linna vihmata päevade järgi.",
     "leadEmpty": "Kaks kolmandikku Mehhikost on kuiv või poolkuiv ning Monterreyt ja Bajíot toitvad veehoidlad täidab vaid mõnekuine vihmaperiood. Niipea kui mõõtmised saabuvad, loeb see edetabel päevi viimasest millimeetrist linnade kaupa."
   },
+  "dry-spell-morocco": {
+    "title": "Põud Marokos — otseedetabel",
+    "label": "Maroko",
+    "metaTitle": "Põud Marokos — pikim vihmata periood",
+    "metaDesc": "Maroko põua edetabel otse: kus pole kõige kauem sadanud, Atlandi tasandikest üle Atlase kuni Sahara-eelse lõunani, uueneb iga tund.",
+    "leadCity": "Maroko pikim põuaperiood kestab linnas {city}: {value} päeva viimasest korralikust vihmast. Riik saab oma vihma ühest ainsast talveaknast Atlandi ookeanilt ja see, kui palju lund Kõrg-Atlasele koguneb, otsustab kuid hiljem, kui palju vett Oum Er-Rbia ja Sebou tasandikele toovad. {count} linna kuivade päevade järgi.",
+    "leadEmpty": "Rida kuivi talvi tõmbas Al Massira, riigi suuruselt teise veehoidla, mõne protsendini selle mahust ja koos sellega langes teraviljasaak. Niipea kui mõõtmised saabuvad, jälgib edetabel käimasolevat perioodi linna kaupa ja loeb päevi viimasest millimeetrist."
+  },
   "dry-spell-pakistan": {
     "title": "Põud Pakistanis — Otseedetabel",
     "label": "Pakistan",
@@ -374,6 +382,14 @@
     "metaDesc": "Pakistani põua otseedetabel: kus pole kõige kauem sadanud, Thari kõrbest Belutšistani platoole, uueneb iga tund.",
     "leadCity": "Pakistani pikim vihmata seeria kestab linnas {city} — {value} päeva viimasest korralikust vihmast. Suurem osa riigist on kuiv: ainuüksi Belutšistan on ligi pool Pakistani pindalast ja saab aastas vähem vihma, kui üksainus mussooni pärastlõuna Lahore kohale kallab. {count} linna vihmata päevade järgi.",
     "leadEmpty": "Pakistan majandab sulaveega, mitte sademetega: Indus ja tema lisajõed toovad Karakorumi lumikatte alla põldudele, mis muidu oleksid kõrb. See edetabel loeb päevi viimasest millimeetrist, linnade kaupa."
+  },
+  "dry-spell-south-africa": {
+    "title": "Põud Lõuna-Aafrikas — otseedetabel",
+    "label": "Lõuna-Aafrika",
+    "metaTitle": "Põud Lõuna-Aafrikas — pikim vihmata periood",
+    "metaDesc": "Lõuna-Aafrika põua edetabel otse: kus pole kõige kauem sadanud, talviste vihmade Kapimaast suviste vihmade Highveldini, uueneb iga tund.",
+    "leadCity": "Lõuna-Aafrika pikim põuaperiood kestab linnas {city}: {value} päeva viimasest korralikust vihmast. Riigis kehtib korraga kaks vihmakalendrit — Lääne-Kapimaa täidab oma veehoidlaid talvel Atlandi frontidega, Highveld ja idaosa aga ootavad suviseid äikesi — nii et kaks kuiva nädalat tähendavad maa kahes otsas vastupidist. {count} linna kuivade päevade järgi.",
+    "leadEmpty": "Kaplinn luges 2018. aasta suvel päevi nullpäevani, kuupäevani, mil linna kraanid pidi kinni keeratama ja elanikud veejaotuspunktidesse saadetama; sinnani jäi umbes kolm kuud. Niipea kui mõõtmised saabuvad, jälgib edetabel käimasolevat perioodi linna kaupa ja loeb päevi viimasest millimeetrist."
   },
   "dry-spell-spain": {
     "title": "Põuaperiood Hispaanias — edetabel otse",

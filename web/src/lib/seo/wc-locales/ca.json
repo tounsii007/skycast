@@ -367,6 +367,14 @@
     "leadCity": "La ratxa més llarga sense pluja de Mèxic és a {city}, {value} dies des de l'última pluja de debò. Al nord del Tròpic de Càncer el país és desert, i allà l'estació seca va de novembre fins al juny — la pregunta no és si farà sec, sinó fins a quin punt de l'estiu s'allargarà l'espera. {count} ciutats ordenades per dies sense pluja.",
     "leadEmpty": "Dos terços de Mèxic són àrids o semiàrids, i els embassaments que abasteixen Monterrey i el Bajío es reomplen en una estació de pluges de només uns quants mesos. Quan arribin les mesures, aquest rànquing comptarà els dies des de l'últim mil·límetre, ciutat per ciutat."
   },
+  "dry-spell-morocco": {
+    "title": "Sequera al Marroc — rànquing en directe",
+    "label": "Marroc",
+    "metaTitle": "Sequera al Marroc — la ratxa més llarga sense pluja",
+    "metaDesc": "Rànquing de la sequera en directe per al Marroc: on fa més temps que no plou, de les planes atlàntiques al sud presaharià passant per l'Atles, actualitzat cada hora.",
+    "leadCity": "La ratxa seca més llarga del Marroc es viu a {city}, amb {value} dies des de l'última pluja de debò. El país rep la pluja en una sola finestra d'hivern que arriba de l'Atlàntic, i la neu que cau a l'Alt Atles decideix, mesos després, quanta aigua baixen l'Oum Er-Rbia i el Sebou cap a les planes. {count} ciutats ordenades per dies sense pluja.",
+    "leadEmpty": "Una sèrie d'hiverns secs va deixar Al Massira, el segon embassament del país, en un petit percentatge de la seva capacitat, i la collita de cereal hi va caure al darrere. Tan bon punt arribin les mesures, aquest rànquing seguirà la ratxa actual ciutat per ciutat, comptant els dies des de l'últim mil·límetre."
+  },
   "dry-spell-pakistan": {
     "title": "Sequera al Pakistan — rànquing en directe",
     "label": "Pakistan",
@@ -374,6 +382,14 @@
     "metaDesc": "Rànquing de sequera en directe del Pakistan: on fa més temps que no plou, del desert de Thar a l'altiplà del Balutxistan, actualitzat cada hora.",
     "leadCity": "La ratxa més llarga sense pluja del Pakistan és a {city}, amb {value} dies des de l'última pluja de debò. Bona part del país és àrida: només el Balutxistan ocupa gairebé la meitat del territori i rep en un any menys pluja de la que descarrega sobre Lahore una sola tarda de monsó. {count} ciutats ordenades per dies sense pluja.",
     "leadEmpty": "El Pakistan conrea amb aigua de desglaç, no amb pluja: l'Indus i els seus afluents baixen la neu del Karakoram fins a camps que altrament serien desert. Aquest rànquing compta els dies des de l'últim mil·límetre, ciutat per ciutat."
+  },
+  "dry-spell-south-africa": {
+    "title": "Sequera a Sud-àfrica — rànquing en directe",
+    "label": "Sud-àfrica",
+    "metaTitle": "Sequera a Sud-àfrica — la ratxa més llarga sense pluja",
+    "metaDesc": "Rànquing de la sequera en directe per a Sud-àfrica: on fa més temps que no plou, del Cap de pluges d'hivern al Highveld de pluges d'estiu, actualitzat cada hora.",
+    "leadCity": "La ratxa seca més llarga de Sud-àfrica es viu a {city}, amb {value} dies des de l'última pluja de debò. El país porta dos calendaris de pluja alhora: el Cap Occidental omple els embassaments a l'hivern amb els fronts atlàntics, mentre que el Highveld i l'est esperen les tempestes d'estiu, de manera que quinze dies secs volen dir coses oposades a cada extrem. {count} ciutats ordenades per dies sense pluja.",
+    "leadEmpty": "Ciutat del Cap va passar l'estiu del 2018 comptant enrere cap al Dia Zero, la data en què s'havien de tancar les aixetes municipals i enviar la ciutat als punts de repartiment; s'hi va quedar a uns tres mesos. Tan bon punt arribin les mesures, aquest rànquing seguirà la ratxa actual ciutat per ciutat, comptant els dies des de l'últim mil·límetre."
   },
   "dry-spell-spain": {
     "title": "Ratxa seca a Espanya — Rànquing en directe",

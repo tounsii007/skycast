@@ -367,6 +367,14 @@
     "leadCity": "Die längste Trockenperiode Mexikos läuft in {city}, {value} Tage seit dem letzten nennenswerten Regen. Nördlich des Wendekreises des Krebses ist das Land Wüste, und die Trockenzeit läuft dort von November glatt bis in den Juni — die Frage ist nicht, ob es trocken wird, sondern wie weit in den Sommer hinein das Warten geht. {count} Städte nach Tagen seit dem letzten Regen.",
     "leadEmpty": "Zwei Drittel Mexikos sind arid oder semiarid, und die Stauseen, die Monterrey und den Bajío versorgen, füllt eine Regenzeit von nur wenigen Monaten. Gezählt werden die Tage seit dem letzten Millimeter, Stadt für Stadt, sobald Messwerte eintreffen."
   },
+  "dry-spell-morocco": {
+    "title": "Trockenheit in Marokko — Live-Ranking",
+    "label": "Marokko",
+    "metaTitle": "Trockenheit in Marokko — die längste Zeit ohne Regen",
+    "metaDesc": "Live-Ranking der Trockenheit in Marokko: Wo es am längsten nicht geregnet hat, von den atlantischen Ebenen über den Atlas bis in den Süden vor der Sahara, stündlich aktualisiert.",
+    "leadCity": "Marokkos längste Trockenphase läuft derzeit in {city}: {value} Tage seit dem letzten nennenswerten Regen. Das Land bekommt seinen Regen in einem einzigen Winterfenster vom Atlantik, und wie viel davon als Schnee auf den Hohen Atlas fällt, entscheidet Monate später darüber, wie viel Wasser Oum Er-Rbia und Sebou in die Ebenen tragen. {count} Städte nach Tagen ohne Regen.",
+    "leadEmpty": "Eine Reihe trockener Winter zog Al Massira, den zweitgrößten Stausee des Landes, auf wenige Prozent seines Fassungsvermögens herunter, und die Getreideernte fiel mit. Sobald Messwerte vorliegen, verfolgt dieses Ranking die laufende Trockenphase Stadt für Stadt und zählt die Tage seit dem letzten Millimeter."
+  },
   "dry-spell-pakistan": {
     "title": "Trockenphase in Pakistan — Live-Rangliste",
     "label": "Pakistan",
@@ -374,6 +382,14 @@
     "metaDesc": "Live-Trockenranking für Pakistan: wo es am längsten nicht geregnet hat, von der Wüste Thar bis zum Hochland Belutschistans, stündlich aktualisiert.",
     "leadCity": "Am längsten ohne Regen ist in Pakistan {city}, seit {value} Tagen. Der größte Teil des Landes ist arid: Belutschistan allein macht fast die Hälfte der Landesfläche aus und bekommt in einem Jahr weniger Regen ab, als ein einziger Monsunnachmittag über Lahore ablädt. {count} Städte nach Tagen ohne Regen.",
     "leadEmpty": "Pakistan bewirtschaftet Schmelzwasser, nicht Niederschlag — der Indus und seine Zuflüsse tragen die Schneedecke des Karakorum hinunter auf Felder, die sonst Wüste wären. Diese Rangliste zählt die Tage seit dem letzten Millimeter, Stadt für Stadt."
+  },
+  "dry-spell-south-africa": {
+    "title": "Trockenheit in Südafrika — Live-Ranking",
+    "label": "Südafrika",
+    "metaTitle": "Trockenheit in Südafrika — die längste Zeit ohne Regen",
+    "metaDesc": "Live-Ranking der Trockenheit in Südafrika: Wo es am längsten nicht geregnet hat, vom Winterregengebiet am Kap bis zum Sommerregen des Highveld, stündlich aktualisiert.",
+    "leadCity": "Südafrikas längste Trockenphase läuft derzeit in {city}: {value} Tage seit dem letzten nennenswerten Regen. Das Land führt zwei Regenkalender gleichzeitig — das Westkap füllt seine Talsperren im Winter aus atlantischen Fronten, das Highveld und der Osten warten auf die Sommergewitter —, dieselben zwei trockenen Wochen bedeuten an beiden Enden also Gegensätzliches. {count} Städte nach Tagen ohne Regen.",
+    "leadEmpty": "Kapstadt zählte im Sommer 2018 auf den Day Zero zu, den Tag, an dem die Wasserhähne abgedreht und die Stadt an Zapfstellen geschickt werden sollte; rund drei Monate fehlten noch. Sobald Messwerte vorliegen, verfolgt dieses Ranking die laufende Trockenphase Stadt für Stadt und zählt die Tage seit dem letzten Millimeter."
   },
   "dry-spell-spain": {
     "title": "Trockenperiode in Spanien — Live-Ranking",
@@ -1743,13 +1759,37 @@
     "leadCity": "Die höchste Pollenbelastung Belgiens trägt derzeit {city}, bei {value} Pollen/m³. Birke und Gräser sind die üblichen Verursacher; sie ziehen von den Feldern des Condroz und den Wiesen des Sambretals heran, bevor die Wälder der Ardennen ihren Teil beisteuern. Die Werte für alle {count} Städte werden stündlich neu berechnet.",
     "leadEmpty": "Ist die Pollenbelastung in den Städten schlimmer oder draußen über den Feldern? Sobald die ersten Messwerte durchkommen, werden Namur, Charleroi, Mons, Löwen und weitere von der höchsten Belastung abwärts sortiert."
   },
+  "pollen-denmark": {
+    "title": "Pollen in Dänemark — Live-Belastungsranking",
+    "label": "Dänemark",
+    "metaTitle": "Pollen in Dänemark — die höchsten Werte live",
+    "metaDesc": "Live-Pollenranking für Dänemark: Gräser, Birke und was der Wind über die Belte hereinträgt — Stadt für Stadt, stündlich neu gezählt.",
+    "leadCity": "{city} führt Dänemarks Pollenranking mit {value} Pollen/m³ an. Nirgends hier ist es weit bis zum offenen Wasser, und es gibt keine Höhen, hinter denen man Schutz fände — also entscheidet der Wind sehr viel: Ein guter Teil des Birkenpollens, der in einem dänischen Frühling gezählt wird, ist nie in Dänemark gewachsen, sondern kam über die Belte aus Schweden oder von Süden aus Deutschland. Die Gräser bestimmen den Sommer, und ab August schließt der Beifuß das Jahr ab. Alle {count} Städte werden stündlich neu gezählt.",
+    "leadEmpty": "Flach, windig und von Wasser umgeben, importiert Dänemark einen guten Teil der Pollen, die es atmet. Sobald Messwerte eingehen, werden Kopenhagen, Aarhus, Odense, Aalborg, Esbjerg, Randers und Roskilde hier von der höchsten Belastung abwärts sortiert."
+  },
+  "pollen-finland": {
+    "title": "Pollen in Finnland — Live-Belastungsranking",
+    "label": "Finnland",
+    "metaTitle": "Pollen in Finnland — wo die Birkenwerte gerade gipfeln",
+    "metaDesc": "Live-Pollenranking für Finnland: die kurze, heftige nordische Saison und die Lasten, die von Südosten herangeweht werden, stündlich aktualisiert.",
+    "leadCity": "Finnlands höchste Pollenbelastung liegt gerade über {city}, bei {value} Pollen/m³. Die nordische Saison beginnt spät und drängt sich dann zusammen: Ist die Schneeschmelze durch, können Erle und Birke binnen weniger Tage von null auf den Höhepunkt gehen — ohne den langen, sanften Anlauf, der weiter südlich Zeit zur Vorbereitung lässt. Ferntransport zählt hier mehr als fast überall sonst: Eine südliche Strömung kann Birkenpollen aus dem Baltikum oder aus Russland heranführen, Tage bevor die finnischen Bäume überhaupt öffnen. Die {count} höchsten Werte werden stündlich aktualisiert.",
+    "leadEmpty": "Ein kurzer nordischer Frühling gibt Finnland eine kurze, heftige Pollensaison — und in manchen Jahren kommt sie mit dem Wind, bevor die heimischen Bäume so weit sind. Sobald Messwerte vorliegen, werden Helsinki, Espoo, Tampere, Turku, Jyväskylä, Kuopio und Oulu hier von der höchsten Belastung abwärts gereiht."
+  },
   "pollen-france": {
-    "title": "Pollen in Frankreich — Live-Allergieranking",
+    "title": "Pollen in Frankreich — Live-Belastungsranking",
     "label": "Frankreich",
-    "metaTitle": "Pollen in Frankreich — wo die Belastung am höchsten ist, live",
-    "metaDesc": "Live-Pollenranking für Frankreich: wo die Allergiebelastung gerade am höchsten ist, vom Rhônetal ausgehend, stündlich aktualisiert.",
-    "leadCity": "Die höchste Pollenbelastung in Frankreich herrscht derzeit in {city}, bei {value} Pollen/m³. Vom Rhônetal bis in den Südwesten listet dieses Live-Ranking die {count} Städte mit der stärksten Pollenbelastung, stündlich aktualisiert.",
-    "leadEmpty": "Wo ist die Pollenbelastung in Frankreich gerade am höchsten — im Rhônetal oder im Südwesten? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Lyon, Bordeaux, Toulouse, Paris und weitere nach Pollenzahl."
+    "metaTitle": "Pollen in Frankreich — Zypresse, Birke und Rhône-Ambrosia live",
+    "metaDesc": "Live-Pollenranking für Frankreich: drei sich überlagernde Saisons — provenzalische Zypresse, nördliche Birke und die Ambrosia des Rhônekorridors — stündlich neu gezählt.",
+    "leadCity": "{city} trägt derzeit Frankreichs höchste Pollenbelastung, {value} Pollen/m³. Frankreich ist in Wahrheit drei Allergiesaisons in einem Land: In der Provence füllt die Zypresse die Luft schon im Februar, im April nimmt die Birke den Norden und den Osten, und ab August erzeugt die Ambrosia, die den Rhônekorridor um Lyon und Valence besiedelt hat, eine der höchsten Spätsommerbelastungen Westeuropas. Alle {count} Städte werden stündlich neu gezählt.",
+    "leadEmpty": "Zypresse in der Provence, Birke im Norden, Ambrosia die Rhône hinab — der französische Pollenkalender lässt kaum einen ruhigen Monat. Sobald die Messwerte kommen, werden Lyon, Valence, Paris, Bordeaux, Toulouse, Marseille und weitere hier von der höchsten Belastung abwärts sortiert."
+  },
+  "pollen-hungary": {
+    "title": "Pollen in Ungarn — Live-Ranking der Ambrosia",
+    "label": "Ungarn",
+    "metaTitle": "Pollen in Ungarn — wo die Ambrosia-Belastung am höchsten ist",
+    "metaDesc": "Live-Pollenranking für Ungarn: welche Städte der Großen Tiefebene und des Karpatenbeckens gerade die höchste Belastung tragen, stündlich neu gezählt.",
+    "leadCity": "Mit {value} Pollen/m³ trägt {city} derzeit Ungarns höchste Pollenbelastung. Kein Land Europas lebt so mit der Ambrosia wie dieses: An den Ackerrändern der Großen Tiefebene stehen die dichtesten Beifußambrosia-Bestände des Kontinents, und ab Mitte August hält das Karpatenbecken — eine ringsum von Bergen geschlossene Schüssel — die Last über den Städten, statt sie vom Wind ausräumen zu lassen. Erle und Birke im März und Gräser im Juni füllen den Rest des Kalenders. Die {count} am stärksten betroffenen Städte werden stündlich neu gezählt.",
+    "leadEmpty": "Eine Ambrosia-Sensibilisierung ist in Ungarn verbreiteter als fast überall sonst in Europa, und die Ebene, auf der sie wächst, beginnt im August zu blühen. Sobald Messwerte vorliegen, werden Budapest, Szeged, Kecskemét, Debrecen, Pécs, Győr und Miskolc hier von der höchsten Belastung abwärts sortiert."
   },
   "pollen-japan": {
     "title": "Pollen in Japan — Live-Allergie-Ranking",
@@ -1758,6 +1798,30 @@
     "metaDesc": "Live-Pollenranking für Japan: wo die Heuschnupfen-Belastung gerade am höchsten ist, wenn Zedern- und Zypressenpollen ihren Höhepunkt erreichen, stündlich aktualisiert.",
     "leadCity": "Die höchste Pollenbelastung in Japan herrscht derzeit in {city}, bei {value} Pollen/m³. Während Sugi- (Zeder) und Hinoki-Pollen (Zypresse) das Land überziehen, führt dieses Live-Ranking die {count} Städte mit der stärksten Pollenbelastung auf, stündlich aktualisiert.",
     "leadEmpty": "Wo ist die Pollenbelastung in Japan gerade am schlimmsten — in Kanto oder im Westen? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Tokio, Osaka, Nagoya, Fukuoka und weitere nach Pollenkonzentration."
+  },
+  "pollen-norway": {
+    "title": "Pollen in Norwegen — Live-Belastungsranking",
+    "label": "Norwegen",
+    "metaTitle": "Pollen in Norwegen — wo die Belastung gerade am höchsten ist",
+    "metaDesc": "Live-Pollenranking für Norwegen: wie die Birkensaison die Talflanken hinaufsteigt und welche Orte gerade die höchste Belastung tragen.",
+    "leadCity": "Gerade trägt {city} Norwegens höchste Pollenbelastung, {value} Pollen/m³. Die Höhe leistet hier, was anderswo die geografische Breite tut: Die Birke blüht zuerst am inneren Oslofjord und steigt dann Woche für Woche die Talflanken hinauf — ein Ort am Wasser kann seinen Höhepunkt hinter sich haben, während ein Dorf ein paar hundert Meter höher im selben Tal noch nicht angefangen hat. Im Fjellbirkengürtel des Nordens läuft die Saison bis in den Juli. Die {count} am stärksten betroffenen Orte werden stündlich neu berechnet.",
+    "leadEmpty": "In Norwegen misst sich die Pollensaison ebenso in Höhenmetern wie in Kalenderwochen. Sobald Messwerte eingehen, werden Oslo, Drammen, Kristiansand, Stavanger, Bergen, Trondheim und Tromsø hier von der höchsten Belastung abwärts gereiht."
+  },
+  "pollen-poland": {
+    "title": "Pollen in Polen — Live-Belastungsranking",
+    "label": "Polen",
+    "metaTitle": "Pollen in Polen — die höchsten Werte Stadt für Stadt",
+    "metaDesc": "Live-Pollenranking für Polen: Birke, Gräser und der kontinentale Wind, der beides noch verstärkt — Stadt für Stadt, stündlich aktualisiert.",
+    "leadCity": "Polens höchste Pollenbelastung liegt gerade über {city}, bei {value} Pollen/m³. Das ist eine Tieflandsaison, und sie geht schnell: Hasel und Erle öffnen im Februar, die Birke nimmt sich im April binnen zwei Wochen das ganze Land, und die Gräser halten die masowische und die großpolnische Ebene bis in den Juni. Weil nach Osten hin nichts im Weg steht, kann eine kontinentale Strömung Birkenpollen von jenseits der Grenze auf das legen, was die heimischen Bäume ohnehin freisetzen. Die {count} höchsten Werte werden stündlich aktualisiert.",
+    "leadEmpty": "Der polnische Frühling kommt überfallartig, und die Birke kommt mit ihm. Sobald die Messwerte durchkommen, werden Warschau, Krakau, Łódź, Breslau, Posen, Danzig und Lublin hier von der höchsten Pollenbelastung abwärts gereiht."
+  },
+  "pollen-sweden": {
+    "title": "Pollen in Schweden — Live-Ranking der Birkensaison",
+    "label": "Schweden",
+    "metaTitle": "Pollen in Schweden — wo die Birkenwerte am höchsten sind",
+    "metaDesc": "Live-Pollenranking für Schweden: die Birkenwelle auf ihrem Weg von Schonen nach Norrland, Stadt für Stadt, stündlich neu gezählt.",
+    "leadCity": "{city} trägt derzeit Schwedens höchste Pollenbelastung, {value} Pollen/m³. Keine Baumart bestimmt die schwedische Saison so wie die Birke, und das Land ist lang genug, dass dieselbe Blühwelle rund sechs Wochen von Schonen bis in die Birkenwälder Norrlands braucht — im Süden kann alles vorbei sein, während der Norden noch nicht angefangen hat. Die Gräser folgen bis Mittsommer, und eine südliche Strömung über die Ostsee kann eine Last heranführen, die hier nie gewachsen ist. Die {count} höchsten Werte werden stündlich neu sortiert.",
+    "leadEmpty": "Schwedens Pollensaison wandert nach Norden, deshalb hängt es ebenso von der Woche wie vom Ort ab, wo es am schlimmsten trifft. Sobald Messwerte eingehen, werden Malmö, Göteborg, Stockholm, Uppsala, Örebro, Sundsvall und Umeå hier von der höchsten Belastung abwärts sortiert."
   },
   "pollen-uk": {
     "title": "Pollen im Vereinigten Königreich — Live-Allergie-Ranking",
@@ -2328,12 +2392,12 @@
     "leadEmpty": "Wo sind die Nächte in den Emiraten gerade am wärmsten — an der schwülen Golfküste oder im Wüsteninneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Dubai, Abu Dhabi, Sharjah, Al Ain und weitere nach nächtlichem Minimum."
   },
   "uv-index-australia": {
-    "title": "UV-Index in Australien — Live-Ranking",
+    "title": "Australiens Sonne — Live-UV-Index-Ranking",
     "label": "Australien",
-    "metaTitle": "UV-Index in Australien — wo die Sonne am stärksten ist, live",
-    "metaDesc": "Live-UV-Ranking für Australien: wo die Sonne gerade am stärksten ist, vom tropischen Norden bis ins Landesinnere, stündlich aktualisiert.",
-    "leadCity": "Die stärkste UV-Strahlung in Australien herrscht derzeit in {city}, bei UV {value}. Unter der intensiven australischen Sonne, vom tropischen Norden bis ins Landesinnere, listet dieses Live-Ranking die {count} Städte mit dem höchsten UV-Wert, stündlich aktualisiert.",
-    "leadEmpty": "Wo ist die UV-Strahlung in Australien gerade am stärksten — im tropischen Norden oder im Landesinneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Darwin, Brisbane, Perth, Alice Springs und weitere nach UV-Index."
+    "metaTitle": "UV-Index in Australien — wo die Sonne am härtesten brennt",
+    "metaDesc": "Live-UV-Ranking für Australien: warum die Sonne des Südsommers höher misst als die europäische und welche Städte gerade unter dem stärksten Strahl stehen.",
+    "leadCity": "Australiens schärfste Ultraviolettstrahlung steht gerade über {city}, UV {value}. Drei Dinge kommen hier zusammen: Der Südsommer fällt in die Wochen, in denen die Erde der Sonne am nächsten steht, die Ozonschicht über dieser Halbkugel ist dünner als die über Europa, und die Luft aus dem Landesinneren führt kaum Industriedunst mit sich, der den Strahl streuen könnte. Die {count} höchsten Werte werden stündlich neu sortiert.",
+    "leadEmpty": "Australien misst seine Sonne in Minuten bis zum Sonnenbrand, nicht in Sonnenstunden. Sobald Messwerte eingehen, werden Darwin, Cairns, Brisbane, Perth, Alice Springs und die übrigen hier nach UV-Index gereiht, die härteste zuerst."
   },
   "uv-index-bolivia": {
     "title": "UV in der Höhe in Bolivien — Live-Ranking",
@@ -2344,12 +2408,12 @@
     "leadEmpty": "Nur wenige bewohnte Orte liegen so hoch wie der bolivianische Altiplano, und über der Westkordillere bleibt noch weniger Luft, die die Sonne dämpfen könnte. El Alto, La Paz, Potosí, Sucre und Tarija füllen diese Seite, sobald Messwerte eingehen, die schärfste Sonne zuerst."
   },
   "uv-index-chile": {
-    "title": "UV-Index in Chile — Live-Ranking",
+    "title": "UV-Index in Chile — vom Atacama bis Magallanes",
     "label": "Chile",
-    "metaTitle": "UV-Index in Chile — wo die Sonne live am stärksten ist",
-    "metaDesc": "Live-UV-Ranking für Chile: wo die Sonne gerade am stärksten ist — mit zu den höchsten UV-Werten der Erde, von der Atacama südwärts — stündlich aktualisiert.",
-    "leadCity": "Die stärkste UV-Strahlung in Chile herrscht derzeit in {city}, bei UV {value}. Unter der intensiven Anden- und Atacama-Sonne — mit zu den höchsten UV-Werten der Erde — führt dieses Live-Ranking die {count} Orte mit der höchsten UV-Strahlung auf, stündlich aktualisiert.",
-    "leadEmpty": "Wo ist die UV-Strahlung in Chile gerade am stärksten — in der Atacama oder im Zentraltal? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Antofagasta, Santiago, La Serena, Arica und weitere nach UV-Index."
+    "metaTitle": "UV-Index in Chile — die stärkste Sonne vom Atacama südwärts",
+    "metaDesc": "Live-UV-Ranking für Chile: im Norden die höchste je an der Erdoberfläche gemessene Strahlung, im äußersten Süden das Ozonloch — stündlich neu geprüft.",
+    "leadCity": "Chile erstreckt sich über mehr als 4000 km Breitengrade, und gerade steht {city} unter der stärksten Sonne davon, bei UV {value}. Die Atacama hält die höchste je an der Erdoberfläche gemessene Ultraviolettstrahlung: Höhe, ein nahezu wolkenloser Himmel und Luft, die so trocken ist, dass kaum etwas übrig bleibt, das den Strahl absorbiert. Weit im Süden wirkt der umgekehrte Mechanismus — im Frühjahr kann das antarktische Ozonloch über Magallanes ziehen und die Werte dort anheben, wo sie niemand erwartet. Die {count} stärksten werden stündlich neu geordnet.",
+    "leadEmpty": "Vom Altiplano bis zur Magellanstraße durchmisst Chile fast jedes Ultraviolett-Regime, das es gibt. Sobald Messwerte beginnen, werden Arica, Iquique, Antofagasta, La Serena, Santiago und Punta Arenas hier nach UV-Index gereiht, die härteste zuerst."
   },
   "uv-index-ecuador": {
     "title": "Äquatorsonne in Ecuador — Live-UV-Index",
@@ -2360,12 +2424,20 @@
     "leadEmpty": "Wie hart arbeitet die Sonne heute über der Sierra? Sobald Messwerte eintreffen, sortiert diese Live-Seite Quito, Ambato, Riobamba, Cuenca, Loja und weitere Städte nach UV-Index, den stärksten Wert oben."
   },
   "uv-index-new-zealand": {
-    "title": "UV-Index in Neuseeland — Live-Ranking",
+    "title": "Neuseelands Sonne in klarer Luft — Live-UV-Index",
     "label": "Neuseeland",
-    "metaTitle": "UV-Index in Neuseeland — wo die Sonne am stärksten ist, live",
-    "metaDesc": "Live-UV-Ranking für Neuseeland: wo die Sonne gerade am stärksten ist — mit einer der höchsten UV-Belastungen weltweit — stündlich aktualisiert.",
-    "leadCity": "Die stärkste UV-Strahlung in Neuseeland herrscht derzeit in {city}, bei UV {value}. Unter einer der klarsten und intensivsten Sonnen der Erde listet dieses Live-Ranking die {count} Orte mit dem höchsten UV-Wert, stündlich aktualisiert.",
-    "leadEmpty": "Wo ist die UV-Strahlung in Neuseeland gerade am stärksten — im Norden oder im alpinen Süden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Auckland, Christchurch, Napier, Nelson und weitere nach UV-Index."
+    "metaTitle": "UV-Index in Neuseeland — die stärkste Sonne, Stadt für Stadt",
+    "metaDesc": "Live-UV-Ranking für Neuseeland: reine Südozeanluft, eine dünnere Ozonschicht und alpine Höhe — Stadt für Stadt, stündlich neu geprüft.",
+    "leadCity": "{city} trägt gerade Neuseelands stärkste Ultraviolettstrahlung, bei UV {value}. Die Sommerspitzen liegen hier deutlich über dem, was dieselbe geografische Breite in Europa misst, und der Grund ist das, was fehlt: Der Südliche Ozean liefert Luft fast ohne Aerosole, die Ozonschicht darüber ist dünner, und in den Südalpen schicken Höhe und Schnee eine zweite Dosis von unten zurück. Die {count} höchsten Werte stehen hier und werden stündlich neu sortiert.",
+    "leadEmpty": "Die reine Luft ist der Grund, warum die Sonne hier so beißt — zwischen Tasmansee und Pazifik liegt kaum Staub oder Dunst, der sie dämpfen könnte. Sobald Messwerte eingehen, werden Auckland, Napier, Nelson, Christchurch, Queenstown und weitere nach UV-Index gereiht, die stärkste zuerst."
+  },
+  "uv-index-peru": {
+    "title": "UV in den peruanischen Anden — Live-Index",
+    "label": "Peru",
+    "metaTitle": "UV-Index in Peru — die Sonne der Sierra live gereiht",
+    "metaDesc": "Live-UV-Ranking für Peru: wie viel härter die Sonne oberhalb von 3000 m arbeitet als an der nebelverhangenen Küste, Stadt für Stadt, stündlich neu geprüft.",
+    "leadCity": "{city} steht gerade unter Perus stärkster Ultraviolettstrahlung, bei UV {value}. Das Land liegt nahe genug am Äquator, dass die Mittagssonne in jedem Monat fast senkrecht steht — und die Sierra nimmt darüber hinaus ein Drittel der Atmosphäre weg: Cusco, Juliaca und Puno liegen über 3300 m in dünner, trockener Luft, mit Schneefeldern, die die Strahlung zurückwerfen. An der Küste ist der Garúa-Hochnebel, der Lima monatelang grau hält, das Einzige, was ihr verlässlich die Schärfe nimmt. Die {count} höchsten Werte werden stündlich neu sortiert.",
+    "leadEmpty": "Peru hat drei verschiedene Sonnen: eine Küste unter Wolken, eine Sierra, in der die Luft ausgeht, und den amazonischen Osten. Sobald Messwerte eingehen, werden Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima und Iquitos hier nach UV-Index gereiht, die stärkste zuerst."
   },
   "uv-index-south-africa": {
     "title": "UV-Index in Südafrika — Live-Ranking",

@@ -367,6 +367,14 @@
     "leadCity": "Garākā sausuma sērija Meksikā ir pilsētā {city} — {value} dienas kopš pēdējā īstā lietus. Uz ziemeļiem no Vēža tropika valsts ir tuksnesis, un sausā sezona tur velkas no novembra līdz pat jūnijam — jautājums nav, vai būs sauss, bet cik dziļi vasarā aizstiepsies gaidīšana. {count} pilsētas pēc dienām bez lietus.",
     "leadEmpty": "Divas trešdaļas Meksikas ir sausas vai pussausas, un ūdenskrātuves, kas baro Monterreju un Bahio, piepilda tikai dažus mēnešus gara lietus sezona. Tiklīdz pienāks mērījumi, šis reitings skaitīs dienas kopš pēdējā milimetra katrā pilsētā."
   },
+  "dry-spell-morocco": {
+    "title": "Sausums Marokā — tiešraides rangs",
+    "label": "Maroka",
+    "metaTitle": "Sausums Marokā — garākais posms bez lietus",
+    "metaDesc": "Marokas sausuma rangs tiešraidē: kur visilgāk nav lijis, no Atlantijas līdzenumiem pāri Atlasam līdz pirmssahāras dienvidiem, atjaunots ik stundu.",
+    "leadCity": "Garākais sausuma posms Marokā turpinās pilsētā {city}: {value} dienas kopš pēdējā īstā lietus. Valsts savu lietu saņem vienā vienīgā ziemas logā no Atlantijas, un tas, cik daudz sniega uzkrājas Augstajā Atlasā, mēnešus vēlāk izšķir, cik ūdens Oum Er-Rbia un Sebu aiznes uz līdzenumiem. {count} pilsētas pēc dienām bez lietus.",
+    "leadEmpty": "Virkne sausu ziemu nolaida Al Masiru, otro lielāko ūdenskrātuvi valstī, līdz dažiem procentiem no tilpuma, un līdz ar to nokrita graudu raža. Tiklīdz pienāk mērījumi, rangs seko pašreizējam posmam pilsētu pa pilsētai un skaita dienas kopš pēdējā milimetra."
+  },
   "dry-spell-pakistan": {
     "title": "Sausums Pakistānā — Tiešraides Reitings",
     "label": "Pakistāna",
@@ -374,6 +382,14 @@
     "metaDesc": "Pakistānas sausuma reitings tiešraidē: kur visilgāk nav lijis, no Tāras tuksneša līdz Beludžistānas plakankalnei, atjaunināts katru stundu.",
     "leadCity": "Garākā sausuma sērija Pakistānā ir pilsētā {city} — {value} dienas kopš pēdējā īstā lietus. Lielākā daļa valsts ir sausa: viena pati Beludžistāna aizņem gandrīz pusi Pakistānas platības un gadā saņem mazāk lietus, nekā viena vienīga musona pēcpusdiena izgāž pār Lahoru. {count} pilsētas pēc dienām bez lietus.",
     "leadEmpty": "Pakistāna saimnieko ar kūstošo ūdeni, nevis ar nokrišņiem: Inda un tās pietekas nes Karakoruma sniega segu lejup uz laukiem, kas citādi būtu tuksnesis. Šis reitings skaita dienas kopš pēdējā milimetra, pilsētu pa pilsētai."
+  },
+  "dry-spell-south-africa": {
+    "title": "Sausums Dienvidāfrikā — tiešraides rangs",
+    "label": "Dienvidāfrika",
+    "metaTitle": "Sausums Dienvidāfrikā — garākais posms bez lietus",
+    "metaDesc": "Dienvidāfrikas sausuma rangs tiešraidē: kur visilgāk nav lijis, no ziemas lietu Kapzemes līdz vasaras lietu Haivelda, atjaunots ik stundu.",
+    "leadCity": "Garākais sausuma posms Dienvidāfrikā turpinās pilsētā {city}: {value} dienas kopš pēdējā īstā lietus. Valstī vienlaikus darbojas divi lietus kalendāri — Rietumkapzeme piepilda savas ūdenskrātuves ziemā ar Atlantijas frontēm, savukārt Haivelda un austrumi gaida vasaras negaisus — tāpēc divas sausas nedēļas abos galos nozīmē pretējo. {count} pilsētas pēc dienām bez lietus.",
+    "leadEmpty": "Keiptauna 2018. gada vasarā skaitīja dienas līdz Nulles dienai — datumam, kad pilsētas krāni bija jāaizgriež un iedzīvotāji jānosūta uz ūdens izdales punktiem; līdz tam pietrūka apmēram trīs mēnešu. Tiklīdz pienāk mērījumi, rangs seko pašreizējam posmam pilsētu pa pilsētai un skaita dienas kopš pēdējā milimetra."
   },
   "dry-spell-spain": {
     "title": "Sausuma periods Spānijā — reitings tiešraidē",

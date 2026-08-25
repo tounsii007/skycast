@@ -367,6 +367,14 @@
     "leadCity": "La serie più lunga senza pioggia del Messico è a {city}, {value} giorni dall'ultima pioggia vera. A nord del Tropico del Cancro il paese è deserto, e lì la stagione secca va da novembre fino a giugno — la domanda non è se sarà secco, ma fino a che punto dell'estate si allungherà l'attesa. {count} città ordinate per giorni senza pioggia.",
     "leadEmpty": "Due terzi del Messico sono aridi o semiaridi, e gli invasi che riforniscono Monterrey e il Bajío si riempiono in una stagione delle piogge lunga pochi mesi. Appena arrivano le misure, questa classifica conta i giorni dall'ultimo millimetro, città per città."
   },
+  "dry-spell-morocco": {
+    "title": "Siccità in Marocco — classifica in tempo reale",
+    "label": "Marocco",
+    "metaTitle": "Siccità in Marocco — il periodo più lungo senza pioggia",
+    "metaDesc": "Classifica della siccità in tempo reale per il Marocco: dove non piove da più tempo, dalle pianure atlantiche al sud presahariano passando per l'Atlante, aggiornata ogni ora.",
+    "leadCity": "Il periodo secco più lungo del Marocco è in corso a {city}, con {value} giorni dall'ultima pioggia vera. Il paese prende la sua pioggia in un'unica finestra invernale che arriva dall'Atlantico, e la neve caduta sull'Alto Atlante decide mesi dopo quanta acqua l'Oum Er-Rbia e il Sebou portano giù nelle pianure. {count} città ordinate per giorni senza pioggia.",
+    "leadEmpty": "Una serie di inverni asciutti ha ridotto Al Massira, il secondo invaso del paese, a pochi punti percentuali della sua capacità, e con esso è caduto il raccolto di cereali. Appena arrivano i dati, questa classifica segue il periodo in corso città per città, contando i giorni dall'ultimo millimetro."
+  },
   "dry-spell-pakistan": {
     "title": "Siccità in Pakistan — classifica live",
     "label": "Pakistan",
@@ -374,6 +382,14 @@
     "metaDesc": "Classifica della siccità in tempo reale per il Pakistan: dove non piove da più tempo, dal deserto del Thar all'altopiano del Belucistan, aggiornata ogni ora.",
     "leadCity": "La serie più lunga senza pioggia del Pakistan è a {city}, {value} giorni dall'ultima pioggia vera. Gran parte del paese è arida: il solo Belucistan copre quasi metà della superficie pakistana e riceve in un anno meno pioggia di quanta ne scarichi su Lahore un singolo pomeriggio di monsone. {count} città ordinate per giorni senza pioggia.",
     "leadEmpty": "Il Pakistan coltiva con l'acqua di fusione, non con la pioggia: l'Indo e i suoi affluenti portano il manto nevoso del Karakorum giù verso campi che altrimenti sarebbero deserto. Questa classifica conta i giorni dall'ultimo millimetro, città per città."
+  },
+  "dry-spell-south-africa": {
+    "title": "Siccità in Sudafrica — classifica in tempo reale",
+    "label": "Sudafrica",
+    "metaTitle": "Siccità in Sudafrica — il periodo più lungo senza pioggia",
+    "metaDesc": "Classifica della siccità in tempo reale per il Sudafrica: dove non piove da più tempo, dal Capo delle piogge invernali all'Highveld delle piogge estive, aggiornata ogni ora.",
+    "leadCity": "Il periodo secco più lungo del Sudafrica è in corso a {city}, con {value} giorni dall'ultima pioggia vera. Il paese segue due calendari delle piogge insieme: il Capo Occidentale riempie i suoi invasi d'inverno con i fronti atlantici, mentre l'Highveld e l'est aspettano i temporali estivi, così due settimane asciutte significano cose opposte alle due estremità. {count} città ordinate per giorni senza pioggia.",
+    "leadEmpty": "Città del Capo passò l'estate del 2018 a contare i giorni verso il Day Zero, la data in cui i rubinetti comunali sarebbero stati chiusi e la città mandata ai punti di raccolta: ci mancarono circa tre mesi. Appena arrivano i dati, questa classifica segue il periodo in corso città per città, contando i giorni dall'ultimo millimetro."
   },
   "dry-spell-spain": {
     "title": "Siccità in Spagna — Classifica in diretta",

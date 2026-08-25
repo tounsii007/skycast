@@ -367,6 +367,14 @@
     "leadCity": "Meksikon pisin poutajakso on paikassa {city} — {value} vuorokautta viime kunnon sateesta. Kravun kääntöpiirin pohjoispuolella maa on aavikkoa, ja kuiva kausi kestää siellä marraskuusta aina kesäkuulle — kysymys ei ole tuleeko kuivaa, vaan kuinka pitkälle kesään odotus venyy. {count} kaupunkia sateettomien päivien mukaan.",
     "leadEmpty": "Kaksi kolmasosaa Meksikosta on kuivaa tai puolikuivaa, ja Monterreytä ja Bajíota syöttävät altaat täyttää vain muutaman kuukauden mittainen sadekausi. Heti kun mittaukset saapuvat, tämä lista laskee päivät viime millimetristä kaupungeittain."
   },
+  "dry-spell-morocco": {
+    "title": "Kuivuus Marokossa — live-listaus",
+    "label": "Marokko",
+    "metaTitle": "Kuivuus Marokossa — pisin jakso ilman sadetta",
+    "metaDesc": "Marokon kuivuuslistaus reaaliajassa: missä sateesta on pisin aika, Atlantin tasangoilta Atlasvuorten yli Saharan pohjoispuoliseen etelään, päivittyy tunneittain.",
+    "leadCity": "Marokon pisin kuiva jakso on käynnissä kaupungissa {city}: {value} vuorokautta viimeisestä kunnon sateesta. Maa saa sateensa yhdessä talvisessa ikkunassa Atlantilta, ja se, paljonko Korkealle Atlakselle kertyy lunta, ratkaisee kuukausia myöhemmin, kuinka paljon vettä Oum Er-Rbia ja Sebou tuovat tasangoille. {count} kaupunkia sateettomien päivien mukaan.",
+    "leadEmpty": "Sarja kuivia talvia veti Al Massiran, maan toiseksi suurimman tekoaltaan, muutamaan prosenttiin tilavuudestaan, ja viljasato putosi sen mukana. Heti kun mittaukset saapuvat, listaus seuraa käynnissä olevaa jaksoa kaupunki kerrallaan ja laskee päivät viimeisestä millimetristä."
+  },
   "dry-spell-pakistan": {
     "title": "Poutajakso Pakistanissa — Live-lista",
     "label": "Pakistan",
@@ -374,6 +382,14 @@
     "metaDesc": "Pakistanin live-poutalista: missä on ollut pisimpään sateetta, Tharin aavikolta Belutšistanin ylängölle, päivittyy tunneittain.",
     "leadCity": "Pakistanin pisin poutajakso on paikassa {city} — {value} vuorokautta viime kunnon sateesta. Suurin osa maasta on kuivaa: yksin Belutšistan on lähes puolet Pakistanin pinta-alasta ja saa vuodessa vähemmän sadetta kuin yksi monsuuni-iltapäivä kaataa Lahoren ylle. {count} kaupunkia sateettomien päivien mukaan.",
     "leadEmpty": "Pakistan viljelee sulamisvedellä, ei sateella: Indus ja sen sivujoet tuovat Karakorumin lumipeitteen alas pelloille, jotka olisivat muuten aavikkoa. Tämä lista laskee päivät viime millimetristä kaupungeittain."
+  },
+  "dry-spell-south-africa": {
+    "title": "Kuivuus Etelä-Afrikassa — live-listaus",
+    "label": "Etelä-Afrikka",
+    "metaTitle": "Kuivuus Etelä-Afrikassa — pisin jakso ilman sadetta",
+    "metaDesc": "Etelä-Afrikan kuivuuslistaus reaaliajassa: missä sateesta on pisin aika, talvisateiden Kapmaasta kesäsateiden Highveldiin, päivittyy tunneittain.",
+    "leadCity": "Etelä-Afrikan pisin kuiva jakso on käynnissä kaupungissa {city}: {value} vuorokautta viimeisestä kunnon sateesta. Maassa on kaksi sadekalenteria yhtä aikaa — Länsi-Kapmaa täyttää tekojärvensä talvella Atlantin rintamista, kun taas Highveld ja itä odottavat kesän ukkosia — joten kaksi kuivaa viikkoa merkitsee maan eri päissä päinvastaista. {count} kaupunkia sateettomien päivien mukaan.",
+    "leadEmpty": "Kapkaupunki laski kesän 2018 ajan päiviä kohti nollapäivää, jolloin kaupungin hanat oli määrä sulkea ja asukkaat ohjata jakelupisteille; siihen jäi noin kolme kuukautta. Heti kun mittaukset saapuvat, listaus seuraa käynnissä olevaa jaksoa kaupunki kerrallaan ja laskee päivät viimeisestä millimetristä."
   },
   "dry-spell-spain": {
     "title": "Kuivuusjakso Espanjassa — reaaliaikainen listaus",

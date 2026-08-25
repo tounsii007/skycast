@@ -367,6 +367,14 @@
     "leadCity": "Najdlhšie sucho v Mexiku je v {city} — {value} dní od posledného poriadneho dažďa. Severne od obratníka Raka je krajina púšťou a suché obdobie tam beží od novembra až do júna — otázka nie je, či bude sucho, ale ako hlboko do leta sa čakanie natiahne. {count} miest zoradených podľa dní bez dažďa.",
     "leadEmpty": "Dve tretiny Mexika sú suché alebo polosuché a nádrže zásobujúce Monterrey a Bajío plní obdobie dažďov dlhé len pár mesiacov. Len čo dorazia merania, rebríček spočíta dni od posledného milimetra mesto po meste."
   },
+  "dry-spell-morocco": {
+    "title": "Sucho v Maroku — živý rebríček",
+    "label": "Maroko",
+    "metaTitle": "Sucho v Maroku — najdlhšie obdobie bez dažďa",
+    "metaDesc": "Živý rebríček sucha pre Maroko: kde najdlhšie nepršalo, od atlantických nížin cez Atlas až po predsaharský juh, aktualizované každú hodinu.",
+    "leadCity": "Najdlhšie sucho v Maroku trvá v meste {city}: {value} dní od posledného poriadneho dažďa. Krajina dostáva dážď v jedinom zimnom okne od Atlantiku a to, koľko snehu napadne na Vysokom Atlase, rozhodne o mesiace neskôr, koľko vody Oum Er-Rbia a Sebou znesú do nížin. {count} miest podľa dní bez dažďa.",
+    "leadEmpty": "Séria suchých zím stiahla Al Massiru, druhú najväčšiu nádrž krajiny, na pár percent objemu a spolu s ňou klesla aj úroda obilia. Len čo prídu merania, rebríček sleduje prebiehajúce sucho mesto po meste a počíta dni od posledného milimetra."
+  },
   "dry-spell-pakistan": {
     "title": "Sucho v Pakistane — živý rebríček",
     "label": "Pakistan",
@@ -374,6 +382,14 @@
     "metaDesc": "Živý rebríček sucha pre Pakistan: kde neprší najdlhšie, z púšte Thár až po balúčistanskú plošinu, aktualizované každú hodinu.",
     "leadCity": "Najdlhšie sucho v Pakistane je v {city} — {value} dní od posledného poriadneho dažďa. Väčšina krajiny je vyprahnutá: samotný Balúčistan zaberá takmer polovicu rozlohy Pakistanu a za rok dostane menej dažďa, než jediné monzúnové popoludnie vyleje na Láhaur. {count} miest podľa dní bez dažďa.",
     "leadEmpty": "Pakistan hospodári s vodou z topenia, nie so zrážkami: Indus a jeho prítoky znášajú snehovú pokrývku Karakoramu dole na polia, ktoré by inak boli púšť. Tento rebríček počíta dni od posledného milimetra, mesto po meste."
+  },
+  "dry-spell-south-africa": {
+    "title": "Sucho v Juhoafrickej republike — živý rebríček",
+    "label": "Juhoafrická republika",
+    "metaTitle": "Sucho v Juhoafrickej republike — najdlhšie obdobie bez dažďa",
+    "metaDesc": "Živý rebríček sucha pre Juhoafrickú republiku: kde najdlhšie nepršalo, od Kapska so zimnými zrážkami po letný Highveld, aktualizované každú hodinu.",
+    "leadCity": "Najdlhšie sucho v Juhoafrickej republike trvá v meste {city}: {value} dní od posledného poriadneho dažďa. Krajina má dva dažďové kalendáre naraz — Západné Kapsko plní nádrže v zime z atlantických frontov, kým Highveld a východ čakajú na letné búrky — takže dva suché týždne znamenajú na oboch koncoch niečo opačné. {count} miest podľa dní bez dažďa.",
+    "leadEmpty": "Kapské Mesto celé leto 2018 odpočítavalo k Dňu nula, dátumu, keď mali zavrieť mestské kohútiky a obyvateľov poslať k odberným miestam; chýbali k nemu asi tri mesiace. Len čo prídu merania, rebríček sleduje prebiehajúce sucho mesto po meste a počíta dni od posledného milimetra."
   },
   "dry-spell-spain": {
     "title": "Obdobie sucha v Španielsku — živý rebríček",

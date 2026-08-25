@@ -367,6 +367,14 @@
     "leadCity": "Den lengste tørkeperioden i Mexico løper i {city}, {value} døgn siden siste ordentlige regn. Nord for Krepsens vendekrets er landet ørken, og tørketiden går der fra november rett inn i juni — spørsmålet er ikke om det blir tørt, men hvor langt ut i sommeren ventingen varer. {count} byer etter døgn siden regn.",
     "leadEmpty": "To tredeler av Mexico er tørt eller halvtørt, og magasinene som forsyner Monterrey og Bajío fylles av en regntid på bare noen få måneder. Her telles døgnene siden siste millimeter, by for by, så snart målingene er inne."
   },
+  "dry-spell-morocco": {
+    "title": "Tørke i Marokko — direkte rangering",
+    "label": "Marokko",
+    "metaTitle": "Tørke i Marokko — den lengste perioden uten regn",
+    "metaDesc": "Direkte tørkerangering for Marokko: hvor det har gått lengst uten regn, fra de atlantiske slettene over Atlas til det førsahariske sør, oppdatert hver time.",
+    "leadCity": "Marokkos lengste tørkeperiode pågår i {city}: {value} døgn siden siste skikkelige regn. Landet får regnet sitt i ett eneste vintervindu fra Atlanterhavet, og hvor mye snø som legger seg på Høyatlas, avgjør måneder senere hvor mye vann Oum Er-Rbia og Sebou fører ned på slettene. {count} byer sortert etter døgn uten regn.",
+    "leadEmpty": "En rekke tørre vintre trakk Al Massira, landets nest største magasin, ned til noen få prosent av kapasiteten, og kornavlingen fulgte etter. Så snart målingene kommer inn, følger rangeringen den pågående perioden by for by og teller døgnene siden siste millimeter."
+  },
   "dry-spell-pakistan": {
     "title": "Tørkeperiode i Pakistan — liveliste",
     "label": "Pakistan",
@@ -374,6 +382,14 @@
     "metaDesc": "Live tørkeliste for Pakistan: hvor det har gått lengst uten regn, fra Thar-ørkenen til Baluchistans platå, oppdatert hver time.",
     "leadCity": "Lengst uten regn i Pakistan er {city}, nå {value} døgn siden siste skikkelige regn. Mesteparten av landet er tørt: Baluchistan alene utgjør nesten halve Pakistans areal og får på et år mindre regn enn én eneste monsunettermiddag legger over Lahore. {count} byer etter døgn uten regn.",
     "leadEmpty": "Pakistan driver jordbruk på smeltevann, ikke nedbør — Indus og sidegreinene fører snødekket fra Karakoram ned til jorder som ellers ville vært ørken. Denne lista teller døgnene siden siste millimeter, by for by."
+  },
+  "dry-spell-south-africa": {
+    "title": "Tørke i Sør-Afrika — direkte rangering",
+    "label": "Sør-Afrika",
+    "metaTitle": "Tørke i Sør-Afrika — den lengste perioden uten regn",
+    "metaDesc": "Direkte tørkerangering for Sør-Afrika: hvor det har gått lengst uten regn, fra Kapp med vinterregn til Highveld med sommerregn, oppdatert hver time.",
+    "leadCity": "Sør-Afrikas lengste tørkeperiode pågår i {city}: {value} døgn siden siste skikkelige regn. Landet har to regnkalendere samtidig — Vest-Kapp fyller magasinene sine om vinteren med atlantiske fronter, mens Highveld og øst venter på sommertordenværet — så to tørre uker betyr det motsatte i hver ende. {count} byer sortert etter døgn uten regn.",
+    "leadEmpty": "Cape Town brukte hele sommeren 2018 på å telle ned til Day Zero, datoen da de kommunale kranene skulle stenges og byen henvises til utleveringspunkter; det manglet omtrent tre måneder. Så snart målingene kommer inn, følger rangeringen den pågående perioden by for by og teller døgnene siden siste millimeter."
   },
   "dry-spell-spain": {
     "title": "Tørkeperiode i Spania — sanntidsrangering",
@@ -1727,13 +1743,37 @@
     "leadCity": "Med {value} korn/m³ har {city} den tyngste pollenbelastningen i Belgia akkurat nå. Bjørk og gress er de vanlige synderne, båret av gårde fra jordbrukslandet i Condroz og engene i Sambre-dalen før skogene i Ardennene legger til sitt. Pollentallene for alle {count} byene regnes om hver time.",
     "leadEmpty": "Blir pollenplagen verst i byene eller ute på jordene? Så snart de første pollentallene er inne, blir Namur, Charleroi, Mons, Leuven og flere rangert fra den tyngste belastningen og nedover."
   },
+  "pollen-denmark": {
+    "title": "Pollen i Danmark — sanntids pollenrangering",
+    "label": "Danmark",
+    "metaTitle": "Pollen i Danmark — de tyngste pollentallene i sanntid",
+    "metaDesc": "Pollenrangering i sanntid for Danmark: gress, bjørk og det vinden fører inn over beltene, by for by og talt opp hver time.",
+    "leadCity": "{city} topper den danske pollenrangeringen med {value} korn/m³. Ingen steder her er det langt til åpent vann, og det finnes ingen høyder å søke ly bak, så vinden avgjør mye: en god del av bjørkepollenet som telles i en dansk vår, har aldri vokst i Danmark, men kom inn over beltene fra Sverige eller nedenfra Tyskland. Gresset styrer sommeren, og fra august avslutter burota året. Alle {count} byene telles opp på nytt hver time.",
+    "leadEmpty": "Flatt, vindfullt og omgitt av vann: Danmark importerer en god del av pollenet landet puster inn. Så snart tallene er inne, blir København, Aarhus, Odense, Aalborg, Esbjerg, Randers og Roskilde rangert her fra den tyngste belastningen og nedover."
+  },
+  "pollen-finland": {
+    "title": "Pollen i Finland — sanntids pollenrangering",
+    "label": "Finland",
+    "metaTitle": "Pollen i Finland — hvor bjørketallet topper seg",
+    "metaDesc": "Pollenrangering i sanntid for Finland: den korte, harde nordlige sesongen og mengdene som blåser inn fra sørøst, oppdatert hver time.",
+    "leadCity": "Det tyngste pollenet i Finland ligger nå over {city}, med {value} korn/m³. Den nordlige sesongen begynner sent og presses så sammen: når snøsmeltingen er over, kan or og bjørk gå fra ingenting til topp på få dager, uten den lange, milde oppbyggingen som lenger sør gir folk tid til å forberede seg. Langtransport betyr mer her enn nesten noe annet sted — en sørlig luftstrøm kan føre bjørkepollen opp fra Baltikum eller fra Russland dager før finske trær i det hele tatt åpner seg. De {count} høyeste tallene oppdateres hver time.",
+    "leadEmpty": "En kort nordlig vår gir Finland en kort og hard pollensesong — og noen år kommer den med vinden før landets egne trær er klare. Så snart tallene er inne, blir Helsingfors, Espoo, Tammerfors, Åbo, Jyväskylä, Kuopio og Uleåborg rangert her fra den tyngste belastningen og nedover."
+  },
   "pollen-france": {
-    "title": "Pollen i Frankrike — sanntids allergirangering",
+    "title": "Pollen i Frankrike — sanntids pollenrangering",
     "label": "Frankrike",
-    "metaTitle": "Pollen i Frankrike — hvor nivået er høyest live",
-    "metaDesc": "Sanntids pollenrangering for Frankrike: hvor allergibelastningen er høyest akkurat nå, fra Rhône-dalen og utover, oppdatert hver time.",
-    "leadCity": "Høyest pollenbelastning i Frankrike akkurat nå er i {city}, med {value} korn/m³. Fra Rhône-dalen til sørvest viser denne sanntidsrangeringen de {count} byene med verst pollen, oppdatert hver time.",
-    "leadEmpty": "Hvor er pollenet verst i Frankrike akkurat nå — i Rhône-dalen eller i sørvest? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Lyon, Bordeaux, Toulouse, Paris med flere etter pollennivå."
+    "metaTitle": "Pollen i Frankrike — sypress, bjørk og ambrosia langs Rhône",
+    "metaDesc": "Pollenrangering i sanntid for Frankrike: tre overlappende sesonger — provençalsk sypress, bjørk i nord og ambrosiaen i Rhône-korridoren — talt opp hver time.",
+    "leadCity": "{city} bærer den tyngste pollenbelastningen i Frankrike for øyeblikket, {value} korn/m³. Frankrike er i realiteten tre allergisesonger i ett land: i Provence fyller sypressen lufta allerede i februar, i april tar bjørka nord og øst, og fra august gir ambrosiaen som har kolonisert Rhône-korridoren rundt Lyon og Valence et av Vest-Europas tyngste sensommertall. Alle {count} byene telles opp på nytt hver time.",
+    "leadEmpty": "Sypress i Provence, bjørk i nord, ambrosia nedover Rhône — den franske pollenkalenderen levner sjelden en stille måned. Så snart tallene kommer inn, blir Lyon, Valence, Paris, Bordeaux, Toulouse, Marseille og flere rangert her fra den tyngste belastningen og nedover."
+  },
+  "pollen-hungary": {
+    "title": "Pollen i Ungarn — sanntidsrangering for ambrosia",
+    "label": "Ungarn",
+    "metaTitle": "Pollen i Ungarn — hvor ambrosiatallet er høyest",
+    "metaDesc": "Pollenrangering i sanntid for Ungarn: hvilke byer på Den store ungarske sletta og i Karpaterbassenget bærer den tyngste belastningen nå, talt opp hver time.",
+    "leadCity": "Med {value} korn/m³ bærer {city} den tyngste pollenbelastningen i Ungarn akkurat nå. Ingen land i Europa lever med ambrosia slik som dette: åkerkantene på Den store ungarske sletta har de tetteste bestandene av ambrosia på kontinentet, og fra midten av august holder Karpaterbassenget — en skål lukket inne av fjell på alle kanter — belastningen hengende over byene i stedet for å la vinden rydde den bort. Or og bjørk i mars og gress i juni fyller resten av kalenderen. De {count} hardest rammede byene telles opp på nytt hver time.",
+    "leadEmpty": "Overfølsomhet for ambrosia er mer utbredt i Ungarn enn nesten noe annet sted i Europa, og sletta som dyrker den begynner å støve i august. Så snart tallene er inne, blir Budapest, Szeged, Kecskemét, Debrecen, Pécs, Győr og Miskolc rangert her fra den tyngste belastningen og nedover."
   },
   "pollen-japan": {
     "title": "Pollen i Japan — sanntids allergirangering",
@@ -1742,6 +1782,30 @@
     "metaDesc": "Sanntids pollenrangering for Japan: hvor belastningen for høysnue er størst akkurat nå, mens seder- og sypresspollen når toppen, oppdatert hver time.",
     "leadCity": "Den høyeste pollenbelastningen i Japan akkurat nå er i {city}, på {value} korn/m³. Mens sugi- (seder) og hinoki-pollen (sypress) feier over landet, lister denne sanntidsrangeringen de {count} byene med verst pollen, oppdatert hver time.",
     "leadEmpty": "Hvor er pollenplagen verst i Japan nå — Kanto eller vest i landet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Tokyo, Osaka, Nagoya, Fukuoka og flere etter pollental."
+  },
+  "pollen-norway": {
+    "title": "Pollen i Norge — sanntids pollenrangering",
+    "label": "Norge",
+    "metaTitle": "Pollen i Norge — hvor pollentallet er høyest akkurat nå",
+    "metaDesc": "Pollenrangering i sanntid for Norge: hvordan bjørkesesongen klatrer opp dalsidene, og hvilke steder som bærer den tyngste belastningen i dette øyeblikket.",
+    "leadCity": "Akkurat nå bærer {city} den tyngste pollenbelastningen i Norge, {value} korn/m³. Høyden gjør her det breddegraden gjør andre steder: bjørka blomstrer først innerst i Oslofjorden og klatrer så opp dalsidene uke for uke, slik at en by nede ved sjøen kan ha passert toppen mens ei bygd noen hundre meter høyere i samme dal ennå ikke har begynt. I fjellbjørkebeltet nordpå strekker sesongen seg inn i juli. De {count} hardest rammede stedene beregnes på nytt hver time.",
+    "leadEmpty": "I Norge måles pollensesongen like mye i høydemeter som i uker. Så snart målingene er inne, blir Oslo, Drammen, Kristiansand, Stavanger, Bergen, Trondheim og Tromsø rangert her fra den tyngste belastningen og nedover."
+  },
+  "pollen-poland": {
+    "title": "Pollen i Polen — sanntids pollenrangering",
+    "label": "Polen",
+    "metaTitle": "Pollen i Polen — høyest pollental by for by",
+    "metaDesc": "Pollenrangering i sanntid for Polen: bjørk, gress og den kontinentale vinden som legger til på begge, by for by og oppdatert hver time.",
+    "leadCity": "Det tyngste pollenet i Polen ligger nå over {city}, med {value} korn/m³. Dette er en lavlandssesong, og den går fort: hassel og or åpner i februar, bjørka tar hele landet i løpet av fjorten dager i april, og gressene holder de mazoviske og storpolske slettene ut juni. Siden ingenting står i veien mot øst, kan en kontinental luftstrøm legge bjørkepollen båret inn fra andre siden av grensa oppå det de lokale trærne allerede slipper ut. De {count} høyeste tallene oppdateres hver time.",
+    "leadEmpty": "Den polske våren kommer med et rykk, og bjørka kommer med den. Så snart tallene er inne, blir Warszawa, Kraków, Łódź, Wrocław, Poznań, Gdańsk og Lublin rangert her fra den tyngste pollenbelastningen og nedover."
+  },
+  "pollen-sweden": {
+    "title": "Pollen i Sverige — sanntidsrangering for bjørkesesongen",
+    "label": "Sverige",
+    "metaTitle": "Pollen i Sverige — hvor bjørketallet er høyest",
+    "metaDesc": "Pollenrangering i sanntid for Sverige: bjørkebølgen på vei nordover fra Skåne til Norrland, by for by, talt opp hver time.",
+    "leadCity": "{city} har den tyngste pollenbelastningen i Sverige for øyeblikket, {value} korn/m³. Ingen treslag avgjør den svenske sesongen slik bjørka gjør, og landet er langt nok til at den samme blomstringsbølgen bruker rundt seks uker fra Skåne opp til bjørkeskogene i Norrland — sør kan være ferdig mens nord ennå ikke har begynt. Gresset følger etter over midtsommer, og en sørlig luftstrøm over Østersjøen kan levere en belastning som aldri har vokst her. De {count} høyeste tallene sorteres på nytt hver time.",
+    "leadEmpty": "Den svenske pollensesongen reiser nordover, så hvor den slår hardest ut avhenger like mye av uka som av stedet. Så snart tallene er inne, blir Malmö, Göteborg, Stockholm, Uppsala, Örebro, Sundsvall og Umeå rangert her fra den tyngste belastningen og nedover."
   },
   "pollen-uk": {
     "title": "Pollen i Storbritannia — sanntids allergirangering",
@@ -2312,12 +2376,12 @@
     "leadEmpty": "Hvor er nettene varmest i Emiratene akkurat nå — ved den fuktige Gulf-kysten eller i ørkeninnlandet? Så snart målingene kommer, sorterer denne direkterangeringen Dubai, Abu Dhabi, Sharjah, Al Ain og flere etter nattens minimum."
   },
   "uv-index-australia": {
-    "title": "UV-indeks i Australia — sanntidsrangering",
+    "title": "Australias sol — sanntidsrangering av UV-indeks",
     "label": "Australia",
-    "metaTitle": "UV-indeks i Australia — hvor sola er sterkest live",
-    "metaDesc": "Sanntids UV-rangering for Australia: hvor sola er sterkest akkurat nå, fra det tropiske nord til innlandet, oppdatert hver time.",
-    "leadCity": "Sterkest UV i Australia akkurat nå er i {city}, på UV {value}. Under den nådeløse australske sola, fra det tropiske nord til innlandet, viser denne sanntidsrangeringen de {count} byene med høyest UV, oppdatert hver time.",
-    "leadEmpty": "Hvor er UV-strålingen sterkest i Australia akkurat nå — i det tropiske nord eller i innlandet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Darwin, Brisbane, Perth, Alice Springs med flere etter UV-indeks."
+    "metaTitle": "UV-indeks i Australia — hvor sola brenner hardest",
+    "metaDesc": "UV-rangering i sanntid for Australia: hvorfor sommersola på sørhalvkula måler høyere enn den europeiske, og hvilke byer som står under den sterkeste strålingen.",
+    "leadCity": "Den skarpeste ultrafiolette strålingen i Australia står for øyeblikket over {city}, UV {value}. Tre ting stables oppå hverandre her: sommeren på sørhalvkula faller i de ukene da jorda er nærmest sola, ozonlaget over denne halvkula er tynnere enn det over Europa, og lufta inn fra innlandet bærer nesten ingen industridis som kunne spre strålene. De {count} høyeste målingene sorteres på nytt hver time.",
+    "leadEmpty": "Australia måler sola si i minutter til solforbrenning, ikke i soltimer. Så snart målingene lander, blir Darwin, Cairns, Brisbane, Perth, Alice Springs og resten rangert her etter UV-indeks, den hardeste først."
   },
   "uv-index-bolivia": {
     "title": "UV i høyden i Bolivia — sanntidsrangering",
@@ -2328,12 +2392,12 @@
     "leadEmpty": "Få bebodde steder ligger så høyt som den bolivianske altiplanoen, og over Cordillera Occidental er det enda mindre luft til å sløve sola. El Alto, La Paz, Potosí, Sucre og Tarija fyller denne siden så snart målingene begynner å komme, med den skarpeste sola først."
   },
   "uv-index-chile": {
-    "title": "UV-indeks i Chile — sanntidsrangering",
+    "title": "UV-indeks i Chile — fra Atacama til Magallanes",
     "label": "Chile",
-    "metaTitle": "UV-indeks i Chile — hvor solen er sterkest i sanntid",
-    "metaDesc": "Sanntids UV-rangering for Chile: hvor solen er sterkest akkurat nå — blant de høyeste UV-verdiene på jorden, fra Atacama og sørover — oppdatert hver time.",
-    "leadCity": "Den sterkeste UV-strålingen i Chile akkurat nå er i {city}, på UV {value}. Under den intense sola i Andes og Atacama — blant de høyeste UV-verdiene på jorden — lister denne sanntidsrangeringen de {count} stedene med høyest UV, oppdatert hver time.",
-    "leadEmpty": "Hvor er UV-strålingen sterkest i Chile nå — Atacama eller sentraldalen? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Antofagasta, Santiago, La Serena, Arica og flere etter UV-indeks."
+    "metaTitle": "UV-indeks i Chile — den sterkeste sola fra Atacama og sørover",
+    "metaDesc": "UV-rangering i sanntid for Chile: i nord den høyeste ultrafiolette strålingen som noen gang er målt ved bakken, i sør ozonhullet — sjekket hver time.",
+    "leadCity": "Chile strekker seg over mer enn 4000 km med breddegrader, og akkurat nå står {city} under den sterkeste sola av dem alle, med UV {value}. Atacama holder den høyeste ultrafiolette strålingen som noen gang er målt ved bakken: høyde, en nesten skyfri himmel og luft så tørr at det knapt er noe igjen til å absorbere strålene. Langt i sør virker den motsatte mekanismen — om våren kan det antarktiske ozonhullet drive inn over Magallanes og løfte målingene der ingen venter det. De {count} sterkeste ordnes på nytt hver time.",
+    "leadEmpty": "Fra altiplanoen ned til Magellanstredet spenner Chile over nesten alle de ultrafiolette regimene som finnes. I det øyeblikket målingene begynner, blir Arica, Iquique, Antofagasta, La Serena, Santiago og Punta Arenas rangert her etter UV-indeks, den hardeste først."
   },
   "uv-index-ecuador": {
     "title": "Ekvatorsol i Ecuador — UV-indeks i sanntid",
@@ -2344,12 +2408,20 @@
     "leadEmpty": "Hvor hardt jobber sola over sierraen i dag? Så snart målingene foreligger, sorterer denne sanntidssiden Quito, Ambato, Riobamba, Cuenca, Loja og andre byer etter UV-indeks, med den sterkeste øverst."
   },
   "uv-index-new-zealand": {
-    "title": "UV-indeks i New Zealand — sanntidsrangering",
+    "title": "New Zealands sol i ren luft — sanntids UV-indeks",
     "label": "New Zealand",
-    "metaTitle": "UV-indeks i New Zealand — hvor sola er sterkest live",
-    "metaDesc": "Sanntids UV-rangering for New Zealand: hvor sola er sterkest akkurat nå — blant verdens høyeste UV — oppdatert hver time.",
-    "leadCity": "Sterkest UV i New Zealand akkurat nå er i {city}, på UV {value}. Under noe av den klareste og mest intense sola på jorda viser denne sanntidsrangeringen de {count} stedene med høyest UV, oppdatert hver time.",
-    "leadEmpty": "Hvor er UV-strålingen sterkest i New Zealand akkurat nå — i nord eller i det alpine sør? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Auckland, Christchurch, Napier, Nelson med flere etter UV-indeks."
+    "metaTitle": "UV-indeks i New Zealand — den sterkeste sola by for by",
+    "metaDesc": "UV-rangering i sanntid for New Zealand: ren luft fra Sørishavet, et tynnere ozonlag og alpin høyde, by for by og sjekket på nytt hver time.",
+    "leadCity": "{city} bærer den sterkeste ultrafiolette strålingen i New Zealand akkurat nå, med UV {value}. Sommertoppene her ligger langt over det samme breddegrad måler i Europa, og grunnen er det som mangler: Sørishavet leverer luft nesten uten aerosoler, ozonlaget over er tynnere, og i Sørlige Alper sender høyden og snøen en ekstra dose tilbake nedenfra. De {count} høyeste målingene står her og sorteres på nytt hver time.",
+    "leadEmpty": "Den rene lufta er grunnen til at sola biter så hardt her — mellom Tasmanhavet og Stillehavet er det lite støv og dis til å dempe den. Så snart målingene kommer inn, blir Auckland, Napier, Nelson, Christchurch, Queenstown og flere rangert etter UV-indeks, den sterkeste først."
+  },
+  "uv-index-peru": {
+    "title": "UV i de peruanske Andesfjellene — sanntidsindeks",
+    "label": "Peru",
+    "metaTitle": "UV-indeks i Peru — sierraens sol rangert i sanntid",
+    "metaDesc": "UV-rangering i sanntid for Peru: hvor mye hardere sola arbeider over 3000 m enn nede ved den tåkelagte kysten, by for by, sjekket på nytt hver time.",
+    "leadCity": "{city} står akkurat nå under den sterkeste ultrafiolette strålingen i Peru, med UV {value}. Landet ligger nær nok ekvator til at middagssola står nesten loddrett hver eneste måned, og sierraen tar i tillegg bort en tredjedel av atmosfæren: Cusco, Juliaca og Puno ligger over 3300 m i tynn, tørr luft, med snøfelt som kaster strålingen tilbake. Ved kysten er garúaen, det lave stratusdekket som holder Lima grått i månedsvis, det eneste som pålitelig tar brodden av den. De {count} høyeste målingene sorteres på nytt hver time.",
+    "leadEmpty": "Peru har tre forskjellige soler: en kyst under skyer, en sierra der lufta tar slutt, og Amazonas i øst. Så snart målingene kommer inn, blir Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima og Iquitos rangert her etter UV-indeks, den sterkeste først."
   },
   "uv-index-south-africa": {
     "title": "UV-indeks i Sør-Afrika — sanntidsrangering",
