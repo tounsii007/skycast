@@ -36,6 +36,8 @@ import { hasAirportLocale } from "@/lib/seo/airport-locales";
 import { hasFaqCityLocale } from "@/lib/seo/faq-city-locales";
 import { hasCompareLocale } from "@/components/seo/CompareDetailView";
 import { indexableNewsSlugs } from "./news-ranking";
+import { hasAirportHubLocale } from "./airport-hub-locales";
+import { airportCountryCodes } from "@/components/seo/AirportHubView";
 import { hasNewsLocale } from "@/lib/seo/news-topics-i18n";
 import { BUNDESLAND_SITEMAP_SLUGS, bundeslandLocalePredicate, isBundeslandNewsSlug } from "@/lib/seo/bundesland-news";
 import { hasOutdoorLocale } from "@/lib/seo/outdoor-i18n";
@@ -121,6 +123,9 @@ export const STATIC: Array<{ path: string; priority: number }> = [
   // pages sat underneath it with no index above them and no inbound link from outside their own
   // cluster. Priority matches the other primary hubs; the topic pages stay at 0.6.
   { path: "/weather-news", priority: 0.7 },
+  // The airport directory. Like /weather-news it did not exist until the hub was built — ~8,600
+  // detail pages were advertised with no index above them.
+  { path: "/airport-weather", priority: 0.7 },
   { path: "/privacy", priority: 0.3 },
   { path: "/imprint", priority: 0.3 },
   { path: "/contact", priority: 0.3 },
@@ -229,6 +234,10 @@ async function computeCategories(): Promise<SitemapCategory[]> {
 
   // Airports (⭐⭐⭐⭐⭐).
   const airports = allAirportPaths();
+  // The directory tier above them: /airport-weather/country/<slug>, one page per country that
+  // actually has an airport. Without it the ~8,600 detail URLs were sitemap-only for all but the
+  // six per country the country hub lists.
+  const airportCountries = airportCountryCodes().map((slug) => `/airport-weather/country/${slug}`);
 
   // Secondary per-city page types — only substantial cities (pop>=50k), so no sub-threshold URL
   // (all gated) and the sitemap stays a sane size. Split into named categories.
@@ -450,7 +459,7 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     // Same priority as any other primary city page — it is one.
     ["shadowed-cities", 0.9, shadowedTwins],
     ["compare-picks", 0.9, comparePicks],
-    ["airports", 0.9, airports],
+    ["airports", 0.9, [...airports, ...airportCountries]],
     ["climate", 0.9, climate],
     ["climate-risk", 0.85, climateRisk],
     ["climate-change", 0.8, climateChange],
@@ -741,6 +750,12 @@ async function hreflangCluster(path: string, siteUrl: string): Promise<Record<st
   // weatherNewsMetadata).
   // The hub (/weather-news) — a native localized twin per news-locale, same gate as its topics.
   if (path === "/weather-news") return localizedHreflang(path, siteUrl, hasNewsLocale);
+  // The airport directory hub gates on its OWN authored copy (airport-hub-locales), which is a
+  // smaller set than the per-airport table — a language is advertised only once the hub itself
+  // reads natively, not merely because the detail pages do.
+  if (path === "/airport-weather" || path.startsWith("/airport-weather/country/")) {
+    return localizedHreflang(path, siteUrl, hasAirportHubLocale);
+  }
   if (/^\/weather-news\/[^/]+$/.test(path)) {
     // Region topics advertise only the locales they author (German states: en+de; Dutch provinces:
     // en+nl+de); nationals the full news-locale cluster. Gate per-topic so the sitemap matches each

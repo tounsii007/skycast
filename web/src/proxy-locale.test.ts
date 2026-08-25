@@ -156,11 +156,12 @@ describe("proxy — routing decisions for un-prefixed URLs", () => {
   });
 
   it("redirects an app view and preserves the path", () => {
-    // airport-weather stays a redirect-only APP_VIEW (English, IATA-slug based) — climate moved
-    // into SEO_NATIVE when it got a localized twin, so it now stays 200 like the rest of that set.
-    const res = proxy(req("/airport-weather", al("fr")));
+    // /search is a redirect-only APP_VIEW: English-only, noindex, and with no localized twin, so
+    // a non-English visitor is sent to its prefixed route. airport-weather used to be the example
+    // here and graduated into SEO_NATIVE when it got a hub twin, like climate before it.
+    const res = proxy(req("/search", al("fr")));
     expect(res.status).toBe(307);
-    expect(res.headers.get("location")).toBe("https://weathervio.com/fr/airport-weather");
+    expect(res.headers.get("location")).toBe("https://weathervio.com/fr/search");
   });
 
   it("full native: /<lang>/climate renders the hub twin and /<lang>/climate/<city> renders the [slug] twin", () => {
@@ -192,18 +193,25 @@ describe("proxy — routing decisions for un-prefixed URLs", () => {
   });
 
   it("sub-page-only native: the bare hub rewrites, the per-place sub-path renders its twin", () => {
-    // airport-weather has a localized per-place sub-page twin but a client-localized (English
-    // SSR) hub. The bare hub falls through to the un-prefixed rewrite; the per-place sub-path
-    // renders its native localized twin.
-    const bare = proxy(req("/de/airport-weather", al("de")));
-    expect(bare.headers.get("x-middleware-rewrite")).toBe("https://weathervio.com/airport-weather");
+    // outdoor-weather has a localized per-city twin but a client-localized (English SSR) hub — and
+    // in fact no hub page at all yet (see seo/dead-parent-paths.test.ts PENDING_HUB). The bare path
+    // falls through to the un-prefixed rewrite; the per-city sub-path renders its native twin.
+    const bare = proxy(req("/de/outdoor-weather", al("de")));
+    expect(bare.headers.get("x-middleware-rewrite")).toBe("https://weathervio.com/outdoor-weather");
 
-    const sub = proxy(req("/de/airport-weather/fra", al("de")));
+    const sub = proxy(req("/de/outdoor-weather/germany/berlin", al("de")));
     expect(sub.status).toBe(200);
     expect(sub.headers.get("x-middleware-rewrite")).toBeNull();
 
-    // faq/<city> graduated to sub-page-native (verified live at /de/faq/berlin — a real German twin):
-    // the per-city sub-path now renders its localized twin instead of rewriting to the English URL.
+    // airport-weather GRADUATED to a full native subtree once its hub twin was built: both the
+    // bare hub and each IATA page render their localized twin, and the un-prefixed URL answers
+    // 200 for everyone because it is the x-default.
+    const apHub = proxy(req("/de/airport-weather", al("de")));
+    expect(apHub.status).toBe(200);
+    expect(apHub.headers.get("x-middleware-rewrite")).toBeNull();
+    expect(proxy(req("/airport-weather", al("fr"))).status).toBe(200);
+
+    // faq/<city> is sub-page-native too: the per-city path renders its localized twin.
     const faqSub = proxy(req("/de/faq/berlin", al("de")));
     expect(faqSub.status).toBe(200);
     expect(faqSub.headers.get("x-middleware-rewrite")).toBeNull();

@@ -84,6 +84,11 @@ export const SEO_NATIVE = new Set([
   // URL out of the language-redirect set, which is correct for an x-default SEO surface and makes
   // it edge-cacheable (see the matching removal from nginx's $wv_lang_sensitive map).
   "weather-news",
+  // Airports: graduated from SEO_NATIVE_SUBPAGE_ONLY once the HUB twin was built
+  // (app/(intl)/[lang]/airport-weather/page.tsx). Its ~8,600 detail pages were sitemap-listed and
+  // indexable while /airport-weather itself answered 404, so roughly 7,200 of them had no HTML
+  // inbound link at all — the country hub lists six per country and nothing listed the rest.
+  "airport-weather",
 ]);
 
 // SEO_NATIVE views whose LOCALIZED twin covers ONLY the bare hub (app/(intl)/[lang]/<view>/page.tsx),
@@ -102,7 +107,7 @@ export const SEO_NATIVE_HUB_ONLY = new Set<string>([]);
 // outdoor-weather and faq graduated here (each ships a full 33-language dictionary + per-city twin,
 // so /<lang>/<view>/<city> now serves the NATIVE localized page instead of the EN fallback that the
 // held-out routing produced). No per-city sub-page twins remain held out.
-export const SEO_NATIVE_SUBPAGE_ONLY = new Set(["airport-weather", "outdoor-weather", "faq"]);
+export const SEO_NATIVE_SUBPAGE_ONLY = new Set(["outdoor-weather", "faq"]);
 
 // The in-app views (top-level routes with NO language prefix today). These get the
 // prefix enforced. Anything not listed here (metadata routes, etc.) is left alone.
@@ -110,7 +115,7 @@ export const SEO_NATIVE_SUBPAGE_ONLY = new Set(["airport-weather", "outdoor-weat
 // map lists exactly these paths — nginx must skip its HTML cache on precisely the URLs
 // whose response depends on the visitor's language, or the redirect gets cached away.
 export const APP_VIEWS = new Set([
-  "about", "airport-weather", "aviation-weather", "weather-cities", "climate", "climate-risk",
+  "about", "aviation-weather", "weather-cities", "climate", "climate-risk",
   "weather-compare", "contact", "weather-copilot", "weather-countries", "event-weather", "faq", "weather-history",
   "hourly-weather", "imprint", "long-range-forecast", "weather-map", "outdoor-weather", "weather-map-forecast",
   "privacy", "professional-weather", "search", "severe-weather", "travel-weather", "weather-records",

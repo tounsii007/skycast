@@ -18,6 +18,7 @@ import { countrySlugFromCode } from "@/lib/slug";
 import { tstr } from "@/lib/i18n-server";
 import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
+import { airportHubStr } from "@/lib/seo/airport-hub-locales";
 import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 import { SeoFooterView, type FooterLink, type SeoFooterData } from "./SeoFooterView";
 
@@ -121,6 +122,9 @@ export function seoFooterData(code: string, off = 0): SeoFooterData {
     // one topic `rankable` excludes by name — so the site's only footer entry into the news
     // vertical was a permanently noindex page.
     { l: t("foot.news"), h: "/weather-news" },
+    // The airport directory — the entry point for ~8,600 detail pages that the country hubs
+    // only sample six at a time.
+    { l: airportHubStr(code, "hubMetaTitle"), h: "/airport-weather" },
   ]
     .map((x) => ({ l: x.l, h: `${seoPrefix}${x.h}` }))
     .concat(btLinks, cmpLinks, [
