@@ -1751,6 +1751,14 @@
     "leadCity": "Najťaživejší vzduch má v Paname {city} s rosným bodom {value} °C. Rosný bod meria vlhkosť, ktorú vzduch naozaj nesie — ten lepkavý pocit, ktorý relatívna vlhkosť skrýva — a poľaví až vtedy, keď pasáty suchého obdobia vymetú Arco Seco. Tento rebríček pokrýva {count} najdusnejších miest s obnovou každú hodinu.",
     "leadEmpty": "Ktoré pobrežie pôsobí ťaživejšie — breh Panamského zálivu, alebo suchšie nížiny Azuera? Len čo dorazia merania, tento rebríček zoradí mesto Panama, Chitré, Las Tablas, Aguadulce a Penonomé podľa rosného bodu."
   },
+  "mugginess-philippines": {
+    "title": "Dusno na Filipínach — živý rebríček rosného bodu",
+    "label": "Filipíny",
+    "metaTitle": "Dusno na Filipínach — kde vzduch tlačí najviac",
+    "metaDesc": "Živý rebríček rosného bodu pre Filipíny: kde je vzduch práve teraz najdusnejší, od mesiacov habagatu po úľavu amihanu, aktualizované každú hodinu.",
+    "leadCity": "Nikde na Filipínach vzduch práve netlačí tak ako v meste {city}: rosný bod {value} °C. More okolo súostrovia zostáva po celý rok takmer telesne teplé, vzduch teda prichádza už nasýtený a rosný bod sa sotva pohne — mení sa vietor, ktorý ho prináša: habagat ťahá nasýtený vzduch z Juhočínskeho mora, kým amihan je jediné obdobie, ktoré Luzonu dopraje naozaj suchšie noci. {count} miest, prerovnaných každú hodinu.",
+    "leadEmpty": "PAGASA varuje pred teplotným indexom, nie pred teplotou, lebo do domov ľudí zaženie práve 34 °C pri rosnom bode okolo 25 °C. Len čo prídu merania, tento živý rebríček zoradí Manilu, Cebu, Davao, Zamboangu a ďalšie podľa toho, aký dusný je vzduch."
+  },
   "mugginess-singapore": {
     "title": "Dusno v Singapure — rosný bod naživo",
     "label": "Singapur",

@@ -1751,6 +1751,14 @@
     "leadCity": "Panama õhk on kõige raskem linnas {city}, kus kastepunkt on {value} °C. Kastepunkt mõõdab niiskust, mida õhk tegelikult sisaldab: seda kleepuvat tunnet, mille suhteline õhuniiskus ära varjab. Leevendust toovad alles kuivaperioodi passaadid, mis Arco Seco üle pühivad. See edetabel hõlmab {count} lämbeimat linna, uuendatuna iga tunni tagant.",
     "leadEmpty": "Kumb rannik tundub raskem — Panama lahe kallas või kuivem Azuero madalik? Niipea kui näidud saabuvad, reastab see edetabel kastepunkti järgi Panama City, Chitré, Las Tablase, Aguadulce ja Penonomé."
   },
+  "mugginess-philippines": {
+    "title": "Lämbus Filipiinidel — kastepunkti otseedetabel",
+    "label": "Filipiinid",
+    "metaTitle": "Lämbus Filipiinidel — kus õhk on kõige raskem",
+    "metaDesc": "Filipiinide kastepunkti edetabel otse: kus õhk on praegu kõige rõhuvam, habagati kuudest amihani kergenduseni, uueneb iga tund.",
+    "leadCity": "Kusagil Filipiinidel pole õhk praegu nii raske kui linnas {city}: kastepunkt {value} °C. Saarestikku ümbritsev meri püsib aasta läbi peaaegu kehasoe, seega saabub õhk juba küllastununa ja kastepunkt vaevu liigub — vahetub üksnes tuul, mis seda toob: habagat veab küllastunud õhku Lõuna-Hiina merelt, amihan on aga ainus aastaaeg, mis kingib Luzonile tõeliselt kuivemad ööd. {count} linna, järjestus uueneb iga tund.",
+    "leadEmpty": "PAGASA hoiatab soojusindeksi, mitte temperatuuri eest, sest just 34 °C koos umbes 25 °C kastepunktiga ajab inimesed tuppa. Niipea kui mõõtmised saabuvad, seab see edetabel Manila, Cebu, Davao, Zamboanga ja teised ritta selle järgi, kui rõhuv õhk tundub."
+  },
   "mugginess-singapore": {
     "title": "Lämbus Singapuris — kastepunkt reaalajas",
     "label": "Singapur",

@@ -1751,6 +1751,14 @@
     "leadCity": "Panama's air is at its heaviest in {city}, with a dew point of {value} °C. Dew point measures the moisture the air really holds — the clammy feel that relative humidity hides — and it eases only when dry-season trade winds sweep the Arco Seco. This ranking covers the {count} muggiest cities, refreshed each hour.",
     "leadEmpty": "Which coast feels heavier — the shore of the Gulf of Panama or the drier Azuero lowlands? As soon as readings arrive, this ranking sorts Panama City, Chitré, Las Tablas, Aguadulce and Penonomé by dew point."
   },
+  "mugginess-philippines": {
+    "title": "Mugginess in the Philippines — Live Dew Point Ranking",
+    "label": "Philippines",
+    "metaTitle": "Mugginess in the Philippines — where the air feels heaviest",
+    "metaDesc": "Live dew point ranking for the Philippines: where the air is most oppressive right now, from the habagat months to the amihan relief, updated hourly.",
+    "leadCity": "Nowhere in the Philippines feels heavier than {city} right now, with a dew point of {value} °C. The sea around the archipelago stays near body-warm the year round, so the air arrives already loaded and the dew point barely moves; what changes is the wind that carries it — the habagat pulls saturated air off the South China Sea, while the amihan is the one season that hands Luzon a genuinely drier night. {count} cities, re-sorted every hour.",
+    "leadEmpty": "PAGASA warns on the heat index rather than the temperature, because 34 °C with a dew point in the mid-twenties is what actually sends people indoors. Once readings come in, this live ranking places Manila, Cebu, Davao, Zamboanga and more in order of how oppressive the air feels."
+  },
   "mugginess-singapore": {
     "title": "Mugginess in Singapore — Live Dew Point",
     "label": "Singapore",

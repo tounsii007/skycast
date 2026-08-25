@@ -1751,6 +1751,14 @@
     "leadCity": "Panamas gaiss ir vissmagākais pilsētā {city}, kur rasas punkts ir {value} °C. Rasas punkts mēra mitrumu, ko gaiss patiešām satur — to lipīgo sajūtu, ko relatīvais mitrums noslēpj —, un tas atslābst tikai tad, kad sausās sezonas pasāti izslauka Arkoseko. Šis reitings aptver {count} vissutīgākās pilsētas, atjaunots ik stundu.",
     "leadEmpty": "Kurš krasts jūtas smagāks — Panamas līča piekraste vai sausākā Asuero zemiene? Tiklīdz mērījumi pienāks, šis reitings sakārtos Panamu, Čitri, Lastablasu, Agvadulsi un Penonomi pēc rasas punkta."
   },
+  "mugginess-philippines": {
+    "title": "Smacīgums Filipīnās — rasas punkta rangs tiešraidē",
+    "label": "Filipīnas",
+    "metaTitle": "Smacīgums Filipīnās — kur gaiss ir vissmagākais",
+    "metaDesc": "Filipīnu rasas punkta rangs tiešraidē: kur gaiss šobrīd ir vissmacīgākais, no habagata mēnešiem līdz amihana atvieglojumam, atjaunots ik stundu.",
+    "leadCity": "Nekur Filipīnās gaiss šobrīd nav tik smags kā pilsētā {city}: rasas punkts {value} °C. Jūra ap arhipelāgu visu gadu paliek gandrīz ķermeņa siltumā, tāpēc gaiss pienāk jau piesātināts un rasas punkts gandrīz nekustas — mainās vien vējš, kas to atnes: habagats velk piesātinātu gaisu no Dienvidķīnas jūras, bet amihans ir vienīgā sezona, kas Luzonai dāvā patiesi sausākas naktis. {count} pilsētas, pārkārtotas ik stundu.",
+    "leadEmpty": "PAGASA brīdina nevis par temperatūru, bet par karstuma indeksu, jo iekštelpās cilvēkus dzen tieši 34 °C ar rasas punktu ap 25 °C. Tiklīdz pienāk mērījumi, šis rangs sakārto Manilu, Sebu, Davao, Zamboangu un citas pēc tā, cik smacīgs jūtas gaiss."
+  },
   "mugginess-singapore": {
     "title": "Sutīgums Singapūrā — rasas punkts tiešraidē",
     "label": "Singapūra",

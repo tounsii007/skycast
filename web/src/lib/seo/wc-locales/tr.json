@@ -1751,6 +1751,14 @@
     "leadCity": "Panama'da hava en ağır hâlini {city} çevresinde alıyor; çiy noktası {value} °C. Çiy noktası, bağıl nemin gizlediği o yapış yapış hissi, yani havanın gerçekte taşıdığı nemi ölçüyor ve ancak kurak mevsimin alizeleri Arco Seco'yu süpürdüğünde geriliyor. Bu sıralama en bunaltıcı {count} şehri kapsıyor ve saat başı yenileniyor.",
     "leadEmpty": "Hangi kıyı daha ağır hissettiriyor — Panama Körfezi kıyısı mı, daha kurak Azuero ovaları mı? Ölçümler geldiği anda bu sıralama Panama City, Chitré, Las Tablas, Aguadulce ve Penonomé'yi çiy noktasına göre dizer."
   },
+  "mugginess-philippines": {
+    "title": "Filipinler'de bunaltıcı nem — canlı çiy noktası sıralaması",
+    "label": "Filipinler",
+    "metaTitle": "Filipinler'de bunaltıcı nem — havanın en ağır olduğu yer",
+    "metaDesc": "Filipinler için canlı çiy noktası sıralaması: hava şu anda nerede en bunaltıcı, habagat aylarından amihan'ın getirdiği rahatlamaya, saatlik güncellenir.",
+    "leadCity": "Filipinler'de hava şu anda hiçbir yerde {city} kentindeki kadar ağır değil: çiy noktası {value} °C. Takımadaları çevreleyen deniz yıl boyu neredeyse vücut sıcaklığında kalır, bu yüzden hava zaten doymuş gelir ve çiy noktası pek kıpırdamaz; değişen, onu taşıyan rüzgârdır — habagat Güney Çin Denizi'nden doymuş hava çeker, amihan ise Luzon'a gerçekten daha kuru geceler veren tek mevsimdir. {count} kent, her saat yeniden sıralanır.",
+    "leadEmpty": "PAGASA sıcaklık için değil, hissedilen sıcaklık indeksi için uyarı verir; çünkü insanları içeri sokan şey, çiy noktası 25 °C dolayındayken görülen 34 °C'dir. Ölçümler gelir gelmez bu canlı sıralama Manila, Cebu, Davao, Zamboanga ve diğerlerini havanın ne kadar bunaltıcı olduğuna göre dizer."
+  },
   "mugginess-singapore": {
     "title": "Singapur'da Bunaltıcı Nem — Canlı Çiy Noktası",
     "label": "Singapur",

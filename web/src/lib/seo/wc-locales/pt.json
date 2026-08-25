@@ -1751,6 +1751,14 @@
     "leadCity": "O ar do Panamá está mais pesado em {city}, com um ponto de orvalho de {value} °C. O ponto de orvalho mede a humidade que o ar realmente contém — aquela sensação pegajosa que a humidade relativa esconde — e só alivia quando os alísios da estação seca varrem o Arco Seco. Este ranking cobre as {count} cidades mais abafadas, atualizado de hora a hora.",
     "leadEmpty": "Que costa se sente mais pesada — a do golfo do Panamá ou as baixas mais secas de Azuero? Assim que chegarem as leituras, este ranking ordena a Cidade do Panamá, Chitré, Las Tablas, Aguadulce e Penonomé por ponto de orvalho."
   },
+  "mugginess-philippines": {
+    "title": "Ar abafado nas Filipinas — ranking do ponto de orvalho ao vivo",
+    "label": "Filipinas",
+    "metaTitle": "Ar abafado nas Filipinas — onde o ar pesa mais",
+    "metaDesc": "Ranking do ponto de orvalho ao vivo para as Filipinas: onde o ar está mais opressivo agora, dos meses do habagat ao alívio do amihan, atualizado a cada hora.",
+    "leadCity": "Em nenhum sítio das Filipinas o ar pesa tanto como em {city} neste momento, com um ponto de orvalho de {value} °C. O mar à volta do arquipélago mantém-se quase à temperatura do corpo o ano inteiro, por isso o ar chega já carregado e o ponto de orvalho quase não se mexe; o que muda é o vento que o traz: o habagat puxa ar saturado do mar da China Meridional, enquanto o amihan é a única estação que dá a Luzon noites realmente mais secas. {count} cidades, reordenadas a cada hora.",
+    "leadEmpty": "A PAGASA avisa pelo índice de calor e não pela temperatura, porque são os 34 °C com um ponto de orvalho na casa dos vinte e poucos que mandam as pessoas para dentro. Assim que chegarem as leituras, este ranking ao vivo coloca Manila, Cebu, Davao, Zamboanga e outras por ordem de quão opressivo está o ar."
+  },
   "mugginess-singapore": {
     "title": "Ar abafado em Singapura — Ponto de orvalho em direto",
     "label": "Singapura",

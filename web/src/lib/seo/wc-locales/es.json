@@ -1735,6 +1735,14 @@
     "leadCity": "El aire de Panamá pesa más en {city}, con un punto de rocío de {value} °C. El punto de rocío mide la humedad que el aire contiene de verdad —esa sensación pegajosa que la humedad relativa esconde— y solo afloja cuando los alisios de la estación seca barren el Arco Seco. Este ranking recoge las {count} ciudades más bochornosas, actualizado cada hora.",
     "leadEmpty": "¿Qué costa se siente más pesada, la orilla del golfo de Panamá o las tierras bajas y más secas de Azuero? En cuanto lleguen las mediciones, este ranking ordenará Ciudad de Panamá, Chitré, Las Tablas, Aguadulce y Penonomé por punto de rocío."
   },
+  "mugginess-philippines": {
+    "title": "Bochorno en Filipinas — ranking de punto de rocío en vivo",
+    "label": "Filipinas",
+    "metaTitle": "Bochorno en Filipinas — dónde pesa más el aire",
+    "metaDesc": "Ranking del punto de rocío en vivo para Filipinas: dónde el aire resulta más agobiante ahora mismo, de los meses del habagat al alivio del amihan, actualizado cada hora.",
+    "leadCity": "En ningún lugar de Filipinas pesa tanto el aire como en {city} ahora mismo, con un punto de rocío de {value} °C. El mar que rodea el archipiélago se mantiene casi a temperatura corporal todo el año, así que el aire llega ya cargado y el punto de rocío apenas se mueve; lo que cambia es el viento que lo trae: el habagat arrastra aire saturado del mar de China Meridional, mientras que el amihan es la única estación que le regala a Luzón noches de verdad más secas. {count} ciudades, reordenadas cada hora.",
+    "leadEmpty": "PAGASA avisa por el índice de calor y no por la temperatura, porque son los 34 °C con un punto de rocío de veintitantos los que meten a la gente en casa. En cuanto lleguen las mediciones, este ranking en vivo colocará Manila, Cebú, Davao, Zamboanga y más según lo agobiante que resulte el aire."
+  },
   "mugginess-singapore": {
     "title": "Bochorno en Singapur — Punto de rocío en directo",
     "label": "Singapur",

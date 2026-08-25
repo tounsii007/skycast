@@ -1751,6 +1751,14 @@
     "leadCity": "Không khí Panama nặng nề nhất ở {city}, với điểm sương {value} °C. Điểm sương đo lượng ẩm mà không khí thực sự chứa — cái cảm giác nhớp nháp mà độ ẩm tương đối giấu đi — và nó chỉ dịu khi gió mậu dịch mùa khô quét qua vùng Arco Seco. Bảng xếp hạng này gồm {count} thành phố oi bức nhất, cập nhật mỗi giờ.",
     "leadEmpty": "Bờ nào cảm thấy nặng nề hơn — bờ vịnh Panama hay vùng thấp Azuero khô hơn? Ngay khi có số liệu, bảng xếp hạng này sẽ sắp Thành phố Panama, Chitré, Las Tablas, Aguadulce và Penonomé theo điểm sương."
   },
+  "mugginess-philippines": {
+    "title": "Oi bức ở Philippines — bảng xếp hạng điểm sương trực tiếp",
+    "label": "Philippines",
+    "metaTitle": "Oi bức ở Philippines — nơi không khí nặng nhất",
+    "metaDesc": "Bảng xếp hạng điểm sương trực tiếp cho Philippines: nơi nào không khí ngột ngạt nhất lúc này, từ những tháng habagat đến quãng dễ thở của amihan, cập nhật hằng giờ.",
+    "leadCity": "Không nơi nào ở Philippines không khí nặng như {city} lúc này, với điểm sương {value} °C. Biển quanh quần đảo giữ mức gần thân nhiệt suốt năm, nên không khí đến nơi đã bão hòa và điểm sương gần như không nhúc nhích; thứ thay đổi là ngọn gió mang nó đi — habagat kéo khối khí bão hòa từ Biển Đông vào, còn amihan là mùa duy nhất trả lại cho Luzon những đêm thật sự khô hơn. {count} thành phố, sắp lại mỗi giờ.",
+    "leadEmpty": "PAGASA phát cảnh báo theo chỉ số nắng nóng chứ không theo nhiệt độ, bởi thứ đẩy người ta vào trong nhà là 34 °C đi kèm điểm sương quanh 25 °C. Ngay khi có số liệu, bảng xếp hạng sẽ đặt Manila, Cebu, Davao, Zamboanga và nhiều nơi khác theo mức ngột ngạt của không khí."
+  },
   "mugginess-singapore": {
     "title": "Oi bức ở Singapore — Điểm sương trực tiếp",
     "label": "Singapore",

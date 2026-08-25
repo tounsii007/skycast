@@ -1751,6 +1751,14 @@
     "leadCity": "Zrak je u Panami najteži u {city}, uz rosište od {value} °C. Rosište mjeri vlagu koju zrak doista nosi — onaj ljepljivi osjećaj koji relativna vlažnost skriva — i popušta tek kad pasati sušne sezone pometu Arco Seco. Ova ljestvica obuhvaća {count} najsparnijih gradova i osvježava se svakog sata.",
     "leadEmpty": "Koja obala djeluje teže — ona uz Panamski zaljev ili suše nizine Azuera? Čim stignu očitanja, ova ljestvica slaže grad Panamu, Chitré, Las Tablas, Aguadulce i Penonomé prema rosištu."
   },
+  "mugginess-philippines": {
+    "title": "Sparina na Filipinima — ljestvica rosišta uživo",
+    "label": "Filipini",
+    "metaTitle": "Sparina na Filipinima — gdje je zrak najteži",
+    "metaDesc": "Ljestvica rosišta uživo za Filipine: gdje je zrak upravo sada najzagušljiviji, od mjeseci habagata do olakšanja koje donosi amihan, osvježava se svaki sat.",
+    "leadCity": "Nigdje na Filipinima zrak nije tako težak kao u gradu {city} upravo sada: rosište {value} °C. More oko arhipelaga cijele godine ostaje gotovo tjelesno toplo, pa zrak stiže već zasićen, a rosište se jedva miče — mijenja se vjetar koji ga nosi: habagat vuče zasićeni zrak s Južnokineskog mora, dok je amihan jedino godišnje doba koje Luzonu donosi doista suše noći. {count} gradova, presloženih svaki sat.",
+    "leadEmpty": "PAGASA upozorava na indeks topline, a ne na temperaturu, jer ljude u kuće tjera upravo 34 °C uz rosište oko 25 °C. Čim stignu mjerenja, ova ljestvica slaže Manilu, Cebu, Davao, Zamboangu i druge prema tome koliko je zrak zagušljiv."
+  },
   "mugginess-singapore": {
     "title": "Sparina u Singapuru — rosište uživo",
     "label": "Singapur",

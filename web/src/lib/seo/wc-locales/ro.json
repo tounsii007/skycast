@@ -1751,6 +1751,14 @@
     "leadCity": "Aerul Panamei este cel mai greu la {city}, cu un punct de rouă de {value} °C. Punctul de rouă măsoară umezeala pe care aerul o ține cu adevărat — senzația cleioasă pe care umiditatea relativă o ascunde — și slăbește doar când alizeele de sezon uscat mătură Arco Seco. Acest clasament acoperă cele mai zăpușitoare {count} orașe, reîmprospătat în fiecare oră.",
     "leadEmpty": "Care coastă se simte mai apăsătoare — țărmul Golfului Panama sau zonele joase, mai uscate, din Azuero? De îndată ce sosesc măsurătorile, acest clasament ordonează Panama City, Chitré, Las Tablas, Aguadulce și Penonomé după punctul de rouă."
   },
+  "mugginess-philippines": {
+    "title": "Zăpușeală în Filipine — clasament live al punctului de rouă",
+    "label": "Filipine",
+    "metaTitle": "Zăpușeală în Filipine — unde apasă cel mai tare aerul",
+    "metaDesc": "Clasament live al punctului de rouă pentru Filipine: unde aerul este cel mai apăsător acum, de la lunile habagat până la răgazul adus de amihan, actualizat din oră în oră.",
+    "leadCity": "Nicăieri în Filipine aerul nu apasă mai tare decât la {city} chiar acum, cu un punct de rouă de {value} °C. Marea din jurul arhipelagului rămâne aproape la temperatura corpului tot anul, așa că aerul sosește deja încărcat, iar punctul de rouă abia se clintește; ce se schimbă este vântul care îl aduce — habagatul trage aer saturat dinspre Marea Chinei de Sud, în vreme ce amihanul este singurul anotimp care dăruiește insulei Luzon nopți cu adevărat mai uscate. {count} orașe, reordonate din oră în oră.",
+    "leadEmpty": "PAGASA avertizează pe indicele de căldură, nu pe temperatură, fiindcă cele 34 °C cu un punct de rouă în jur de 25 °C sunt cele care îi trimit pe oameni în casă. De îndată ce sosesc măsurătorile, clasamentul live așază Manila, Cebu, Davao, Zamboanga și altele după cât de apăsător este aerul."
+  },
   "mugginess-singapore": {
     "title": "Zăpușeală în Singapore — punctul de rouă în timp real",
     "label": "Singapore",

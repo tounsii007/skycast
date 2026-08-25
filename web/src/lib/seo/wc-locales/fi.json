@@ -1751,6 +1751,14 @@
     "leadCity": "Panaman ilma on raskaimmillaan paikkakunnalla {city}, jonka kastepiste on {value} °C. Kastepiste mittaa sen kosteuden, jota ilma todella kantaa — sen nihkeän tunnun, jonka suhteellinen kosteus peittää — ja se helpottaa vasta, kun kuivan kauden pasaatituulet pyyhkivät Arco Secon yli. Tämä listaus kattaa {count} tunkkaisinta kaupunkia ja päivittyy tunneittain.",
     "leadEmpty": "Kumpi rannikko tuntuu raskaammalta — Panamanlahden ranta vai kuivemmat Azueron alangot? Heti kun lukemat saapuvat, tämä listaus järjestää Panama Cityn, Chitrén, Las Tablasin, Aguadulcen ja Penonomén kastepisteen mukaan."
   },
+  "mugginess-philippines": {
+    "title": "Helteinen kosteus Filippiineillä — kastepisteen live-listaus",
+    "label": "Filippiinit",
+    "metaTitle": "Helteinen kosteus Filippiineillä — missä ilma tuntuu raskaimmalta",
+    "metaDesc": "Filippiinien kastepistelistaus reaaliajassa: missä ilma on juuri nyt tukalinta, habagat-kuukausista amihanin helpotukseen, päivittyy tunneittain.",
+    "leadCity": "Missään Filippiineillä ilma ei tunnu yhtä raskaalta kuin kaupungissa {city} juuri nyt: kastepiste {value} °C. Saariston ympärillä meri pysyy läpi vuoden lähes ruumiinlämpöisenä, joten ilma saapuu jo kylläisenä eikä kastepiste juuri liiku — vaihtuu vain tuuli, joka sen tuo: habagat vetää kylläistä ilmaa Etelä-Kiinan mereltä, kun taas amihan on ainoa vuodenaika, joka suo Luzonille aidosti kuivempia öitä. {count} kaupunkia, järjestys uusitaan joka tunti.",
+    "leadEmpty": "PAGASA varoittaa lämpöindeksistä eikä lämpötilasta, sillä juuri 34 °C ja noin 25 °C:n kastepiste ajavat ihmiset sisätiloihin. Heti kun mittaukset saapuvat, tämä listaus asettaa Manilan, Cebun, Davaon, Zamboangan ja muut sen mukaan, kuinka tukalalta ilma tuntuu."
+  },
   "mugginess-singapore": {
     "title": "Tunkkaisuus Singaporessa – reaaliaikainen kastepiste",
     "label": "Singapore",

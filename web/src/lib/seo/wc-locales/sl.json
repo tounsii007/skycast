@@ -1751,6 +1751,14 @@
     "leadCity": "Panamski zrak je najtežji v mestu {city}, kjer rosišče znaša {value} °C. Rosišče meri vlago, ki jo zrak dejansko nosi — lepljiv občutek, ki ga relativna vlažnost skrije — in popusti šele, ko sušni pasati prepihajo Arco Seco. Ta lestvica zajema {count} najbolj soparnih mest in se osveži vsako uro.",
     "leadEmpty": "Se zrak zdi težji ob Panamskem zalivu ali v bolj suhem nižavju Azuero? Takoj ko prispejo meritve, ta lestvica razvrsti mesta Panama, Chitré, Las Tablas, Aguadulce in Penonomé po rosišču."
   },
+  "mugginess-philippines": {
+    "title": "Soparno na Filipinih — lestvica rosišča v živo",
+    "label": "Filipini",
+    "metaTitle": "Soparno na Filipinih — kje je zrak najtežji",
+    "metaDesc": "Lestvica rosišča v živo za Filipine: kje je zrak prav zdaj najbolj zatohel, od mesecev habagata do olajšanja, ki ga prinese amihan, osveženo vsako uro.",
+    "leadCity": "Nikjer na Filipinih zrak ni tako težak kot v mestu {city} prav zdaj: rosišče {value} °C. Morje okoli otočja ostaja vse leto skoraj telesno toplo, zato zrak prispe že nasičen in rosišče se komaj premakne — spreminja se veter, ki ga prinaša: habagat vleče nasičen zrak z Južnokitajskega morja, amihan pa je edini letni čas, ki Luzonu podari resnično bolj suhe noči. {count} mest, ki se prerazvrstijo vsako uro.",
+    "leadEmpty": "PAGASA opozarja na toplotni indeks in ne na temperaturo, saj ljudi v hiše požene prav 34 °C ob rosišču okoli 25 °C. Takoj ko pridejo meritve, ta lestvica razvrsti Manilo, Cebu, Davao, Zamboango in druge po tem, kako zatohel je zrak."
+  },
   "mugginess-singapore": {
     "title": "Soparnost v Singapurju — rosišče v živo",
     "label": "Singapur",

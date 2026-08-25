@@ -1735,6 +1735,14 @@
     "leadCity": "Luften i Panama er tungest i {city} med et dugpunkt på {value} °C. Dugpunktet måler den fugt, luften i virkeligheden bærer — den klamme fornemmelse, som den relative luftfugtighed skjuler — og den letter først, når tørtidens passatvind fejer hen over Arco Seco. Denne rangliste dækker de {count} lummereste byer, opdateret hver time.",
     "leadEmpty": "Føles luften tungest ved Panamabugten eller i det tørrere Azuero-lavland? Så snart målingerne ankommer, sorterer denne rangliste Panama City, Chitré, Las Tablas, Aguadulce og Penonomé efter dugpunkt."
   },
+  "mugginess-philippines": {
+    "title": "Lummert i Filippinerne — live-rangliste over dugpunktet",
+    "label": "Filippinerne",
+    "metaTitle": "Lummert i Filippinerne — hvor luften føles tungest",
+    "metaDesc": "Live-rangliste over dugpunktet i Filippinerne: hvor luften er mest trykkende lige nu, fra habagat-månederne til den lettelse, amihan giver, opdateret hver time.",
+    "leadCity": "Ingen steder i Filippinerne føles luften så tung som i {city} lige nu, med et dugpunkt på {value} °C. Havet omkring øgruppen holder sig næsten kropsvarmt året rundt, så luften kommer allerede mættet, og dugpunktet flytter sig knap nok — det, der skifter, er vinden, der bærer den: habagat trækker mættet luft ind fra Det Sydkinesiske Hav, mens amihan er den ene årstid, der giver Luzon virkelig tørrere nætter. {count} byer, sorteret på ny hver time.",
+    "leadEmpty": "PAGASA advarer om varmeindekset og ikke om temperaturen, for det er 34 °C med et dugpunkt omkring 25 °C, der driver folk indendørs. Så snart målingerne kommer ind, placerer denne live-rangliste Manila, Cebu, Davao, Zamboanga og flere efter, hvor trykkende luften føles."
+  },
   "mugginess-singapore": {
     "title": "Lummerhed i Singapore — live-dugpunkt",
     "label": "Singapore",

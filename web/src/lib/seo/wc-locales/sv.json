@@ -1735,6 +1735,14 @@
     "leadCity": "Panamas luft är som tyngst i {city}, med en daggpunkt på {value} °C. Daggpunkten mäter den fukt luften verkligen bär — den klibbiga känsla som relativ fuktighet döljer — och den lättar först när torrtidens passadvindar sveper över Arco Seco. Denna ranking omfattar de {count} kvavaste städerna, uppdaterad varje timme.",
     "leadEmpty": "Vilken kust känns tyngst — stranden vid Panamabukten eller det torrare Azuerolåglandet? Så snart mätvärden kommer in sorterar denna ranking Panama City, Chitré, Las Tablas, Aguadulce och Penonomé efter daggpunkt."
   },
+  "mugginess-philippines": {
+    "title": "Kvavt i Filippinerna — live-ranking av daggpunkten",
+    "label": "Filippinerna",
+    "metaTitle": "Kvavt i Filippinerna — var luften känns tyngst",
+    "metaDesc": "Live-ranking av daggpunkten i Filippinerna: var luften är mest tryckande just nu, från habagat-månaderna till amihans lättnad, uppdaterad varje timme.",
+    "leadCity": "Ingenstans i Filippinerna känns luften så tung som i {city} just nu, med en daggpunkt på {value} °C. Havet runt ögruppen håller sig nära kroppstemperatur året om, så luften kommer redan mättad och daggpunkten rör sig knappt — det som växlar är vinden som bär den: habagat drar mättad luft från Sydkinesiska havet, medan amihan är den enda årstid som ger Luzon verkligt torrare nätter. {count} städer, omsorterade varje timme.",
+    "leadEmpty": "PAGASA varnar för värmeindexet och inte för temperaturen, eftersom det är 34 °C med en daggpunkt kring 25 °C som driver in folk. Så snart mätvärdena kommer in placerar den här rankingen Manila, Cebu, Davao, Zamboanga och fler efter hur tryckande luften känns."
+  },
   "mugginess-singapore": {
     "title": "Tryckande luft i Singapore — daggpunkt live",
     "label": "Singapore",

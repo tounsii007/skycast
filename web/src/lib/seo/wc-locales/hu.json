@@ -1751,6 +1751,14 @@
     "leadCity": "A legnehezebb levegő Panamában {city} városában van, {value} °C-os harmatponttal. A harmatpont azt a nedvességet méri, amit a levegő valóban tart — azt a ragadós érzetet, amit a relatív páratartalom elrejt —, és csak akkor enyhül, amikor a száraz évszak passzátszele végigsöpör az Arco Secón. Ez a ranglista a {count} legfülledtebb várost fogja át, óránként frissítve.",
     "leadEmpty": "Melyik part nehezebb — a Panamai-öböl partvidéke vagy a szárazabb Azuero-alföld? Amint megérkeznek a mérések, ez a ranglista harmatpont szerint rendezi Panamavárost, Chitrét, Las Tablast, Aguadulcét és Penonomét."
   },
+  "mugginess-philippines": {
+    "title": "Fülledtség a Fülöp-szigeteken — élő harmatpont-rangsor",
+    "label": "Fülöp-szigetek",
+    "metaTitle": "Fülledtség a Fülöp-szigeteken — hol nehezebb a levegő",
+    "metaDesc": "Élő harmatpont-rangsor a Fülöp-szigetekről: hol a legnyomasztóbb most a levegő, a habagat hónapjaitól az amihan hozta enyhülésig, óránként frissítve.",
+    "leadCity": "Sehol a Fülöp-szigeteken nem nehezebb most a levegő, mint {city} városában: a harmatpont {value} °C. A szigetvilágot körülvevő tenger egész évben szinte testmeleg marad, így a levegő már telítetten érkezik, és a harmatpont alig mozdul — a szél változik, amelyik hozza: a habagat telített levegőt húz be a Dél-kínai-tenger felől, az amihan pedig az egyetlen évszak, amely Luzonnak valóban szárazabb éjszakákat ad. {count} város, óránként újrarendezve.",
+    "leadEmpty": "A PAGASA nem a hőmérsékletre, hanem a hőindexre ad ki figyelmeztetést, mert az embereket a 34 °C és a 25 °C körüli harmatpont együtt küldi a fedél alá. Amint megérkeznek a mérések, ez az élő rangsor Manilát, Cebut, Davaót, Zamboangát és a többieket aszerint sorolja be, mennyire nyomasztó a levegő."
+  },
   "mugginess-singapore": {
     "title": "Fülledtség Szingapúrban — élő harmatpont",
     "label": "Szingapúr",

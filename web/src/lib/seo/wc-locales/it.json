@@ -1751,6 +1751,14 @@
     "leadCity": "L'aria di Panama è più pesante a {city}, con un punto di rugiada di {value} °C. Il punto di rugiada misura l'umidità che l'aria trattiene davvero — quella sensazione appiccicosa che l'umidità relativa nasconde — e si allenta solo quando gli alisei della stagione secca spazzano l'Arco Seco. Questa classifica copre le {count} città più afose, aggiornata ogni ora.",
     "leadEmpty": "Quale costa risulta più pesante, la riva del golfo di Panama o le pianure più asciutte dell'Azuero? Appena arrivano i dati, questa classifica ordina Città di Panama, Chitré, Las Tablas, Aguadulce e Penonomé per punto di rugiada."
   },
+  "mugginess-philippines": {
+    "title": "Afa nelle Filippine — classifica del punto di rugiada in tempo reale",
+    "label": "Filippine",
+    "metaTitle": "Afa nelle Filippine — dove l'aria pesa di più",
+    "metaDesc": "Classifica del punto di rugiada in tempo reale per le Filippine: dove l'aria è più opprimente adesso, dai mesi dell'habagat al sollievo dell'amihan, aggiornata ogni ora.",
+    "leadCity": "In nessun posto delle Filippine l'aria pesa quanto a {city} in questo momento, con un punto di rugiada di {value} °C. Il mare attorno all'arcipelago resta quasi a temperatura corporea tutto l'anno, così l'aria arriva già carica e il punto di rugiada si muove appena; a cambiare è il vento che la porta: l'habagat tira aria satura dal Mar Cinese Meridionale, mentre l'amihan è l'unica stagione che regala a Luzon notti davvero più asciutte. {count} città, riordinate ogni ora.",
+    "leadEmpty": "Il PAGASA avverte sull'indice di calore e non sulla temperatura, perché sono i 34 °C con un punto di rugiada sui venticinque a far rientrare la gente in casa. Appena arrivano i dati, questa classifica in tempo reale mette Manila, Cebu, Davao, Zamboanga e altre in ordine di quanto opprimente sia l'aria."
+  },
   "mugginess-singapore": {
     "title": "Afa a Singapore — Punto di rugiada in diretta",
     "label": "Singapore",

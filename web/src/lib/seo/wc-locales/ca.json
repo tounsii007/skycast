@@ -1751,6 +1751,14 @@
     "leadCity": "L'aire de Panamà és més feixuc a {city}, amb un punt de rosada de {value} °C. El punt de rosada mesura la humitat que l'aire conté realment —aquella sensació enganxosa que la humitat relativa amaga— i només afluixa quan els alisis de l'estació seca escombren l'Arco Seco. Aquest rànquing recull les {count} ciutats més xafogoses, actualitzat cada hora.",
     "leadEmpty": "Quina costa es nota més feixuga, la vora del golf de Panamà o les terres baixes més seques d'Azuero? Tan bon punt arribin les lectures, aquest rànquing ordenarà Ciutat de Panamà, Chitré, Las Tablas, Aguadulce i Penonomé per punt de rosada."
   },
+  "mugginess-philippines": {
+    "title": "Xafogor a les Filipines — rànquing del punt de rosada en directe",
+    "label": "Filipines",
+    "metaTitle": "Xafogor a les Filipines — on pesa més l'aire",
+    "metaDesc": "Rànquing del punt de rosada en directe per a les Filipines: on l'aire és més xafogós ara mateix, dels mesos del habagat a l'alleujament de l'amihan, actualitzat cada hora.",
+    "leadCity": "Enlloc de les Filipines l'aire no pesa tant com a {city} ara mateix, amb un punt de rosada de {value} °C. El mar que envolta l'arxipèlag es manté gairebé a temperatura corporal tot l'any, de manera que l'aire arriba ja carregat i el punt de rosada amb prou feines es mou; el que canvia és el vent que el porta: el habagat arrossega aire saturat del mar de la Xina Meridional, mentre que l'amihan és l'única estació que regala a Luzon nits realment més seques. {count} ciutats, reordenades cada hora.",
+    "leadEmpty": "La PAGASA avisa per l'índex de calor i no per la temperatura, perquè són els 34 °C amb un punt de rosada de vint-i-pocs els que fan entrar la gent a casa. Tan bon punt arribin les mesures, aquest rànquing en directe col·locarà Manila, Cebu, Davao, Zamboanga i més segons com de xafogós és l'aire."
+  },
   "mugginess-singapore": {
     "title": "Xafogor a Singapur — Punt de rosada en directe",
     "label": "Singapur",

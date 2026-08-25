@@ -1751,6 +1751,14 @@
     "leadCity": "De lucht in Panama is het zwaarst in {city}, met een dauwpunt van {value} °C. Het dauwpunt meet het vocht dat de lucht werkelijk vasthoudt — het klamme gevoel dat de relatieve vochtigheid verbergt — en het zakt pas wanneer de passaat van het droge seizoen over de Arco Seco strijkt. Deze ranglijst omvat de {count} benauwdste steden, elk uur ververst.",
     "leadEmpty": "Welke kust voelt zwaarder aan — de oever van de Golf van Panama of de drogere laaglanden van Azuero? Zodra er metingen binnenkomen, sorteert deze ranglijst Panama-Stad, Chitré, Las Tablas, Aguadulce en Penonomé op dauwpunt."
   },
+  "mugginess-philippines": {
+    "title": "Benauwdheid op de Filipijnen — live dauwpuntranglijst",
+    "label": "Filipijnen",
+    "metaTitle": "Benauwdheid op de Filipijnen — waar de lucht het zwaarst hangt",
+    "metaDesc": "Live dauwpuntranglijst voor de Filipijnen: waar de lucht nu het drukkendst is, van de habagat-maanden tot de verlichting van de amihan, elk uur bijgewerkt.",
+    "leadCity": "Nergens op de Filipijnen hangt de lucht nu zo zwaar als in {city}: een dauwpunt van {value} °C. De zee rond de archipel blijft het hele jaar bijna lichaamswarm, dus de lucht komt al verzadigd aan en het dauwpunt beweegt nauwelijks — wat wisselt, is de wind die haar aanvoert: de habagat trekt verzadigde lucht van de Zuid-Chinese Zee aan, terwijl de amihan het enige seizoen is dat Luzon echt drogere nachten geeft. {count} steden, elk uur opnieuw gesorteerd.",
+    "leadEmpty": "PAGASA waarschuwt voor de hitte-index en niet voor de temperatuur, want het is 34 °C met een dauwpunt van rond de 25 °C dat mensen naar binnen jaagt. Zodra er metingen binnenkomen, zet deze live ranglijst Manilla, Cebu, Davao, Zamboanga en meer op volgorde van hoe drukkend de lucht aanvoelt."
+  },
   "mugginess-singapore": {
     "title": "Benauwdheid in Singapore — Live dauwpunt",
     "label": "Singapore",

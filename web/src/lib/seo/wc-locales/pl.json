@@ -1751,6 +1751,14 @@
     "leadCity": "Najcięższe powietrze w Panamie jest w mieście {city}, gdzie punkt rosy wynosi {value} °C. Punkt rosy mierzy wilgoć, którą powietrze naprawdę niesie — ten lepki charakter dnia, który wilgotność względna ukrywa — i odpuszcza dopiero, gdy pasaty pory suchej przewietrzą Arco Seco. Ten ranking obejmuje {count} najbardziej parnych miast, odświeżanych co godzinę.",
     "leadEmpty": "Które wybrzeże jest cięższe — brzeg Zatoki Panamskiej czy suchsze niziny Azuero? Gdy tylko napłyną odczyty, ten ranking uszereguje Panamę, Chitré, Las Tablas, Aguadulce i Penonomé według punktu rosy."
   },
+  "mugginess-philippines": {
+    "title": "Parno na Filipinach — ranking punktu rosy na żywo",
+    "label": "Filipiny",
+    "metaTitle": "Parno na Filipinach — gdzie powietrze jest najcięższe",
+    "metaDesc": "Ranking punktu rosy na żywo dla Filipin: gdzie powietrze jest teraz najbardziej duszne, od miesięcy habagatu po ulgę amihanu, aktualizowany co godzinę.",
+    "leadCity": "Nigdzie na Filipinach powietrze nie jest teraz tak ciężkie jak w mieście {city}: punkt rosy {value} °C. Morze wokół archipelagu przez cały rok pozostaje niemal ciepłe jak ciało, powietrze dociera więc już nasycone, a punkt rosy prawie się nie rusza — zmienia się wiatr, który je przynosi: habagat ciągnie nasycone powietrze znad Morza Południowochińskiego, a amihan to jedyna pora, która daje Luzonowi naprawdę suchsze noce. {count} miast, przestawianych co godzinę.",
+    "leadEmpty": "PAGASA ostrzega przed indeksem ciepła, a nie przed temperaturą, bo to 34 °C przy punkcie rosy około 25 °C zaganiają ludzi do domów. Gdy tylko napłyną pomiary, ten ranking ustawi Manilę, Cebu, Davao, Zamboangę i inne według tego, jak duszne jest powietrze."
+  },
   "mugginess-singapore": {
     "title": "Parność w Singapurze — punkt rosy na żywo",
     "label": "Singapur",

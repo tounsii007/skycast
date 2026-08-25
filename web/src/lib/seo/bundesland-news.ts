@@ -4750,6 +4750,21 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Philippines — whole-country MUGGINESS ranking (country "PH") ═════════════════════════════════════════════════════
+  {
+    slug: "mugginess-philippines", kind: "mugginess", country: "PH", wholeCountry: true, regionSlug: "philippines", regionEn: "Philippines", inSitemap: true,
+    copy: {
+      en: {
+        title: "Mugginess in the Philippines — Live Dew Point Ranking",
+        label: "Philippines",
+        metaTitle: "Mugginess in the Philippines — where the air feels heaviest",
+        metaDesc: "Live dew point ranking for the Philippines: where the air is most oppressive right now, from the habagat months to the amihan relief, updated hourly.",
+        lead: (d) => d.city
+          ? `Nowhere in the Philippines feels heavier than ${d.city} right now, with a dew point of ${round(d.value!)} °C. The sea around the archipelago stays near body-warm the year round, so the air arrives already loaded and the dew point barely moves; what changes is the wind that carries it — the habagat pulls saturated air off the South China Sea, while the amihan is the one season that hands Luzon a genuinely drier night. ${d.count} cities, re-sorted every hour.`
+          : "PAGASA warns on the heat index rather than the temperature, because 34 °C with a dew point in the mid-twenties is what actually sends people indoors. Once readings come in, this live ranking places Manila, Cebu, Davao, Zamboanga and more in order of how oppressive the air feels.",
+      },
+    },
+  },
   // ══ Philippines — whole-country heat ranking (country "PH", en) ══════════════════
   {
     slug: "heatwave-philippines", kind: "heat", country: "PH", wholeCountry: true, regionSlug: "philippines", regionEn: "Philippines", inSitemap: true,

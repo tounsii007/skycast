@@ -1735,6 +1735,14 @@
     "leadCity": "Loftið í Panama er þyngst í {city}, með daggarmark upp á {value} °C. Daggarmarkið mælir þann raka sem loftið heldur í raun — klístruðu tilfinninguna sem hlutfallsraki felur — og hann léttir aðeins þegar staðvindar þurrkatímans sópa yfir Arco Seco. Þessi röðun nær yfir {count} mollulegustu borgirnar og er uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvor ströndin er þyngri — strönd Panamaflóa eða þurrara láglendið á Azuero? Um leið og mælingar berast raðar þessi röðun Panamaborg, Chitré, Las Tablas, Aguadulce og Penonomé eftir daggarmarki."
   },
+  "mugginess-philippines": {
+    "title": "Mollulegt á Filippseyjum — beinn daggarmarkslisti",
+    "label": "Filippseyjar",
+    "metaTitle": "Mollulegt á Filippseyjum — hvar loftið er þyngst",
+    "metaDesc": "Beinn daggarmarkslisti fyrir Filippseyjar: hvar loftið er þyngst núna, frá habagat-mánuðunum til léttisins sem amihan færir, uppfært á klukkustundar fresti.",
+    "leadCity": "Hvergi á Filippseyjum er loftið jafn þungt og í borginni {city} núna: daggarmark {value} °C. Sjórinn kringum eyjaklasann helst nærri líkamshita allt árið, svo loftið kemur þegar mettað og daggarmarkið hreyfist varla — það sem breytist er vindurinn sem ber það: habagat dregur mettað loft af Suður-Kínahafi, en amihan er eina árstíðin sem færir Lúson í raun þurrari nætur. {count} borgir, endurraðað á klukkustundar fresti.",
+    "leadEmpty": "PAGASA varar við hitastuðlinum en ekki hitanum sjálfum, því það eru 34 °C með daggarmark í kringum 25 °C sem reka fólk inn. Um leið og mælingar berast raðar þessi beini listi Maníla, Cebu, Davao, Zamboanga og fleirum eftir því hversu þungt loftið er."
+  },
   "mugginess-singapore": {
     "title": "Rakamolla í Singapúr — daggarmark í rauntíma",
     "label": "Singapúr",

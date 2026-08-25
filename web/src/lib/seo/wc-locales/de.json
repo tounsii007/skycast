@@ -1751,6 +1751,14 @@
     "leadCity": "Am drückendsten ist Panamas Luft in {city}, mit einem Taupunkt von {value} °C. Der Taupunkt misst die Feuchte, die die Luft tatsächlich hält — das klamme Gefühl, das die relative Luftfeuchtigkeit verdeckt —, und er lässt erst nach, wenn die Passatwinde der Trockenzeit über den Arco Seco streichen. Dieses Ranking führt die {count} schwülsten Städte auf, stündlich aktualisiert.",
     "leadEmpty": "Welche Küste wiegt schwerer — das Ufer am Golf von Panama oder das trockenere Tiefland von Azuero? Sobald Messwerte eintreffen, sortiert dieses Ranking Panama-Stadt, Chitré, Las Tablas, Aguadulce und Penonomé nach Taupunkt."
   },
+  "mugginess-philippines": {
+    "title": "Schwüle auf den Philippinen — Live-Taupunkt-Ranking",
+    "label": "Philippinen",
+    "metaTitle": "Schwüle auf den Philippinen — wo die Luft am schwersten liegt",
+    "metaDesc": "Live-Taupunkt-Ranking für die Philippinen: Wo die Luft gerade am drückendsten ist, von den Habagat-Monaten bis zur Entlastung durch den Amihan, stündlich aktualisiert.",
+    "leadCity": "Nirgends auf den Philippinen liegt die Luft gerade so schwer wie in {city}: Taupunkt {value} °C. Das Meer rund um den Archipel bleibt das ganze Jahr über beinahe körperwarm, die Luft kommt also schon gesättigt an und der Taupunkt bewegt sich kaum — was wechselt, ist der Wind, der sie bringt: Der Habagat zieht gesättigte Luft von der Südchinesischen See heran, der Amihan ist die einzige Jahreszeit, die Luzon wirklich trockenere Nächte schenkt. {count} Städte, stündlich neu sortiert.",
+    "leadEmpty": "Die PAGASA warnt nicht vor der Temperatur, sondern vor dem Hitzeindex — denn 34 °C mit einem Taupunkt um 25 °C sind es, die die Menschen ins Haus treiben. Sobald Messwerte eintreffen, ordnet dieses Live-Ranking Manila, Cebu, Davao, Zamboanga und weitere danach, wie drückend die Luft ist."
+  },
   "mugginess-singapore": {
     "title": "Schwüle in Singapur — Live-Taupunkt",
     "label": "Singapur",

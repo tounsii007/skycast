@@ -1751,6 +1751,14 @@
     "leadCity": "Sunkiausias Panamos oras — mieste {city}, kur rasos taškas siekia {value} °C. Rasos taškas parodo, kiek drėgmės ore iš tikrųjų yra, tą lipnų pojūtį, kurį santykinis drėgnis paslepia, ir atslūgsta tik tada, kai sausojo sezono pasatai iššluoja Arko Seką. Šis reitingas apima {count} tvankiausius miestus ir atnaujinamas kas valandą.",
     "leadEmpty": "Kuris krantas slegia labiau — Panamos įlankos pakrantė ar sausesnės Asuero žemumos? Vos pasirodžius matavimams, šis reitingas pagal rasos tašką surikiuos Panamos miestą, Čitrę, Las Tablas, Agvadulsę ir Penonomę."
   },
+  "mugginess-philippines": {
+    "title": "Tvanku Filipinuose — tiesioginė rasos taško rikiuotė",
+    "label": "Filipinai",
+    "metaTitle": "Tvanku Filipinuose — kur oras sunkiausias",
+    "metaDesc": "Tiesioginė Filipinų rasos taško rikiuotė: kur oras dabar tvankiausias, nuo habagato mėnesių iki amihano atokvėpio, atnaujinama kas valandą.",
+    "leadCity": "Niekur Filipinuose oras dabar nėra toks sunkus kaip mieste {city}: rasos taškas {value} °C. Salyną supanti jūra ištisus metus išlieka beveik kūno šilumos, tad oras atkeliauja jau prisotintas ir rasos taškas beveik nejuda — keičiasi tik jį nešantis vėjas: habagatas traukia prisotintą orą nuo Pietų Kinijos jūros, o amihanas yra vienintelis metų laikas, dovanojantis Luzonui iš tiesų sausesnes naktis. {count} miestai, perrikiuojami kas valandą.",
+    "leadEmpty": "PAGASA įspėja ne dėl temperatūros, o dėl karščio indekso, nes į patalpas žmones suvaro būtent 34 °C, kai rasos taškas apie 25 °C. Vos gavusi matavimus, ši rikiuotė išdėsto Manilą, Sebu, Davao, Zambangą ir kitus pagal tai, koks tvankus jaučiasi oras."
+  },
   "mugginess-singapore": {
     "title": "Tvankumas Singapūre — tiesioginis rasos taškas",
     "label": "Singapūras",
