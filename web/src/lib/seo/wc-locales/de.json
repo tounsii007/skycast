@@ -367,6 +367,14 @@
     "leadCity": "Die längste Trockenperiode Mexikos läuft in {city}, {value} Tage seit dem letzten nennenswerten Regen. Nördlich des Wendekreises des Krebses ist das Land Wüste, und die Trockenzeit läuft dort von November glatt bis in den Juni — die Frage ist nicht, ob es trocken wird, sondern wie weit in den Sommer hinein das Warten geht. {count} Städte nach Tagen seit dem letzten Regen.",
     "leadEmpty": "Zwei Drittel Mexikos sind arid oder semiarid, und die Stauseen, die Monterrey und den Bajío versorgen, füllt eine Regenzeit von nur wenigen Monaten. Gezählt werden die Tage seit dem letzten Millimeter, Stadt für Stadt, sobald Messwerte eintreffen."
   },
+  "dry-spell-morocco": {
+    "title": "Trockenheit in Marokko — Live-Ranking",
+    "label": "Marokko",
+    "metaTitle": "Trockenheit in Marokko — die längste Zeit ohne Regen",
+    "metaDesc": "Live-Ranking der Trockenheit in Marokko: Wo es am längsten nicht geregnet hat, von den atlantischen Ebenen über den Atlas bis in den Süden vor der Sahara, stündlich aktualisiert.",
+    "leadCity": "Marokkos längste Trockenphase läuft derzeit in {city}: {value} Tage seit dem letzten nennenswerten Regen. Das Land bekommt seinen Regen in einem einzigen Winterfenster vom Atlantik, und wie viel davon als Schnee auf den Hohen Atlas fällt, entscheidet Monate später darüber, wie viel Wasser Oum Er-Rbia und Sebou in die Ebenen tragen. {count} Städte nach Tagen ohne Regen.",
+    "leadEmpty": "Eine Reihe trockener Winter zog Al Massira, den zweitgrößten Stausee des Landes, auf wenige Prozent seines Fassungsvermögens herunter, und die Getreideernte fiel mit. Sobald Messwerte vorliegen, verfolgt dieses Ranking die laufende Trockenphase Stadt für Stadt und zählt die Tage seit dem letzten Millimeter."
+  },
   "dry-spell-pakistan": {
     "title": "Trockenphase in Pakistan — Live-Rangliste",
     "label": "Pakistan",

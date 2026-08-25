@@ -359,6 +359,14 @@
     "leadCity": "Lengsta þurrkatíðin í Mexíkó stendur í {city}, {value} dagar frá síðustu almennilegu rigningu. Norðan krabbabaugs er landið eyðimörk, og þurrkatíðin þar stendur frá nóvember alla leið fram í júní — spurningin er ekki hvort þorni heldur hversu langt fram á sumar biðin nær. {count} borgir eftir dögum frá rigningu.",
     "leadEmpty": "Tveir þriðju Mexíkó eru þurrir eða hálfþurrir, og lónin sem sjá Monterrey og Bajío fyrir vatni fyllast af regntíð sem varir aðeins fáa mánuði. Hér eru taldir dagar frá síðasta millimetra, borg fyrir borg, um leið og mælingar berast."
   },
+  "dry-spell-morocco": {
+    "title": "Þurrkar í Marokkó — beinn listi",
+    "label": "Marokkó",
+    "metaTitle": "Þurrkar í Marokkó — lengsta tímabilið án rigningar",
+    "metaDesc": "Beinn þurrkalisti fyrir Marokkó: hvar hefur lengst verið þurrt, frá Atlantshafssléttunum yfir Atlasfjöll til suðurhlutans við Sahara, uppfært á klukkustundar fresti.",
+    "leadCity": "Lengsti þurrkakaflinn í Marokkó stendur yfir í borginni {city}: {value} dagar frá síðustu almennilegu rigningu. Landið fær rigninguna sína í einum vetrarglugga af Atlantshafi, og hversu mikill snjór safnast á Háatlas ræður því mánuðum síðar hve mikið vatn Oum Er-Rbia og Sebou bera niður á slétturnar. {count} borgir raðað eftir dögum án rigningar.",
+    "leadEmpty": "Röð þurra vetra dró Al Massira, næststærsta uppistöðulón landsins, niður í fáein prósent af rúmtaki sínu og kornuppskeran fylgdi með. Um leið og mælingar berast fylgir listinn yfirstandandi kafla borg fyrir borg og telur dagana frá síðasta millimetra."
+  },
   "dry-spell-pakistan": {
     "title": "Þurrkakafli í Pakistan — beinn listi",
     "label": "Pakistan",

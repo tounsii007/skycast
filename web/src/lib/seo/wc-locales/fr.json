@@ -367,6 +367,14 @@
     "leadCity": "La plus longue série sans pluie du Mexique est à {city}, {value} jours depuis la dernière vraie pluie. Au nord du tropique du Cancer le pays est désertique, et la saison sèche y court de novembre jusqu'en juin — la question n'est pas s'il fera sec, mais jusqu'où dans l'été l'attente se prolongera. {count} villes classées par jours sans pluie.",
     "leadEmpty": "Deux tiers du Mexique sont arides ou semi-arides, et les réservoirs qui alimentent Monterrey et le Bajío se remplissent lors d'une saison des pluies de quelques mois seulement. Dès l'arrivée des relevés, ce classement comptera les jours depuis le dernier millimètre, ville par ville."
   },
+  "dry-spell-morocco": {
+    "title": "Sécheresse au Maroc — classement en direct",
+    "label": "Maroc",
+    "metaTitle": "Sécheresse au Maroc — la plus longue période sans pluie",
+    "metaDesc": "Classement de la sécheresse en direct pour le Maroc : où il n'a pas plu depuis le plus longtemps, des plaines atlantiques au sud présaharien en passant par l'Atlas, mis à jour chaque heure.",
+    "leadCity": "La plus longue période sèche du Maroc se joue à {city}, avec {value} jours depuis la dernière vraie pluie. Le pays reçoit sa pluie dans une seule fenêtre hivernale venue de l'Atlantique, et la neige tombée sur le Haut Atlas décide, des mois plus tard, de ce que l'Oum Er-Rbia et le Sebou descendent vers les plaines. {count} villes classées par jours sans pluie.",
+    "leadEmpty": "Une série d'hivers secs a fait tomber Al Massira, deuxième retenue du pays, à quelques pour cent de sa capacité, et la récolte céréalière a suivi. Dès que les relevés arrivent, ce classement suit la période en cours ville par ville, en comptant les jours depuis le dernier millimètre."
+  },
   "dry-spell-pakistan": {
     "title": "Sécheresse au Pakistan — classement en direct",
     "label": "Pakistan",

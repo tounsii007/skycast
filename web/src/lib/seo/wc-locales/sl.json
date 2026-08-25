@@ -367,6 +367,14 @@
     "leadCity": "Najdaljša suša v Mehiki je v mestu {city} — {value} dni od zadnjega pravega dežja. Severno od Rakovega povratnika je država puščava in sušna doba tam teče od novembra vse do junija — vprašanje ni, ali bo suho, ampak kako globoko v poletje seže čakanje. {count} mest, razvrščenih po dnevih brez dežja.",
     "leadEmpty": "Dve tretjini Mehike sta sušni ali polsušni, zadrževalnike, ki napajajo Monterrey in Bajío, pa polni deževna doba, dolga le nekaj mesecev. Takoj ko prispejo meritve, ta lestvica šteje dneve od zadnjega milimetra, mesto za mestom."
   },
+  "dry-spell-morocco": {
+    "title": "Suša v Maroku — lestvica v živo",
+    "label": "Maroko",
+    "metaTitle": "Suša v Maroku — najdaljše obdobje brez dežja",
+    "metaDesc": "Lestvica suše v živo za Maroko: kje najdlje ni deževalo, od atlantskih ravnin čez Atlas do predsaharskega juga, osveženo vsako uro.",
+    "leadCity": "Najdaljša suša v Maroku traja v mestu {city}: {value} dni od zadnjega pravega dežja. Država dobi dež v enem samem zimskem oknu z Atlantika, koliko snega pa se nabere na Visokem Atlasu, mesece pozneje odloči, koliko vode Oum Er-Rbia in Sebu zneseta v ravnine. {count} mest po dnevih brez dežja.",
+    "leadEmpty": "Niz suhih zim je Al Massiro, drugo največjo akumulacijo v državi, spustil na nekaj odstotkov prostornine, z njo pa je padel tudi pridelek žita. Takoj ko pridejo meritve, lestvica spremlja tekoče obdobje mesto za mestom in šteje dneve od zadnjega milimetra."
+  },
   "dry-spell-pakistan": {
     "title": "Suša v Pakistanu — lestvica v živo",
     "label": "Pakistan",

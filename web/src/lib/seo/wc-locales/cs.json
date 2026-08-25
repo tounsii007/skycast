@@ -367,6 +367,14 @@
     "leadCity": "Nejdelší sucho v Mexiku je v {city} — {value} dní od posledního pořádného deště. Severně od obratníku Raka je země pouští a suché období tam běží od listopadu až do června — otázka není, jestli bude sucho, ale jak hluboko do léta se čekání protáhne. {count} měst seřazených podle dnů bez deště.",
     "leadEmpty": "Dvě třetiny Mexika jsou suché nebo polosuché a nádrže zásobující Monterrey a Bajío plní období dešťů dlouhé jen pár měsíců. Jakmile dorazí měření, žebříček spočítá dny od posledního milimetru město po městě."
   },
+  "dry-spell-morocco": {
+    "title": "Sucho v Maroku — žebříček živě",
+    "label": "Maroko",
+    "metaTitle": "Sucho v Maroku — nejdelší období bez deště",
+    "metaDesc": "Živý žebříček sucha pro Maroko: kde nepršelo nejdéle, od atlantských nížin přes Atlas až po předsaharský jih, aktualizováno každou hodinu.",
+    "leadCity": "Nejdelší sucho v Maroku trvá ve městě {city}: {value} dní od posledního pořádného deště. Země dostává déšť v jediném zimním okně od Atlantiku a to, kolik sněhu napadne na Vysokém Atlasu, rozhodne o měsíce později, kolik vody Oum Er-Rbia a Sebou snesou do nížin. {count} měst podle dnů bez deště.",
+    "leadEmpty": "Řada suchých zim stáhla Al Massiru, druhou největší nádrž v zemi, na několik procent objemu a s ní klesla i sklizeň obilí. Jakmile dorazí měření, žebříček sleduje probíhající období město po městě a počítá dny od posledního milimetru."
+  },
   "dry-spell-pakistan": {
     "title": "Sucho v Pákistánu — živý žebříček",
     "label": "Pákistán",

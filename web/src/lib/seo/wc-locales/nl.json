@@ -367,6 +367,14 @@
     "leadCity": "De langste droogteperiode van Mexico loopt in {city}, {value} dagen sinds de laatste echte regen. Ten noorden van de Kreeftskeerkring is het land woestijn, en het droge seizoen loopt daar van november glad door tot juni — de vraag is niet of het droog wordt maar hoe ver de zomer in het wachten duurt. {count} steden op dagen sinds regen.",
     "leadEmpty": "Twee derde van Mexico is aride of semi-aride, en de stuwmeren die Monterrey en de Bajío voeden worden gevuld door een nat seizoen van maar een paar maanden. Dit telt de dagen sinds de laatste millimeter, stad voor stad, zodra de metingen binnen zijn."
   },
+  "dry-spell-morocco": {
+    "title": "Droogte in Marokko — live ranglijst",
+    "label": "Marokko",
+    "metaTitle": "Droogte in Marokko — de langste periode zonder regen",
+    "metaDesc": "Live droogteranglijst voor Marokko: waar het het langst niet heeft geregend, van de Atlantische vlakten over de Atlas tot het presaharaanse zuiden, elk uur bijgewerkt.",
+    "leadCity": "De langste droge periode van Marokko loopt in {city}: {value} dagen sinds de laatste echte regen. Het land krijgt zijn regen in één winters venster vanaf de Atlantische Oceaan, en wat er als sneeuw op de Hoge Atlas valt, bepaalt maanden later hoeveel water de Oum Er-Rbia en de Sebou naar de vlakten brengen. {count} steden gerangschikt op dagen zonder regen.",
+    "leadEmpty": "Een reeks droge winters bracht Al Massira, het op een na grootste stuwmeer van het land, terug tot een paar procent van zijn inhoud, en de graanoogst zakte mee. Zodra er metingen binnenkomen, volgt deze ranglijst de lopende periode stad voor stad en telt de dagen sinds de laatste millimeter."
+  },
   "dry-spell-pakistan": {
     "title": "Droogte in Pakistan — live ranglijst",
     "label": "Pakistan",

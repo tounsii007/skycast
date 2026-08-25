@@ -367,6 +367,14 @@
     "leadCity": "Mehhiko pikim vihmata seeria kestab linnas {city} — {value} päeva viimasest korralikust vihmast. Vähipöörijoonest põhja pool on riik kõrb ja kuiv aeg kestab seal novembrist kuni juunini — küsimus pole, kas tuleb kuiv, vaid kui kaugele suvesse ootamine ulatub. {count} linna vihmata päevade järgi.",
     "leadEmpty": "Kaks kolmandikku Mehhikost on kuiv või poolkuiv ning Monterreyt ja Bajíot toitvad veehoidlad täidab vaid mõnekuine vihmaperiood. Niipea kui mõõtmised saabuvad, loeb see edetabel päevi viimasest millimeetrist linnade kaupa."
   },
+  "dry-spell-morocco": {
+    "title": "Põud Marokos — otseedetabel",
+    "label": "Maroko",
+    "metaTitle": "Põud Marokos — pikim vihmata periood",
+    "metaDesc": "Maroko põua edetabel otse: kus pole kõige kauem sadanud, Atlandi tasandikest üle Atlase kuni Sahara-eelse lõunani, uueneb iga tund.",
+    "leadCity": "Maroko pikim põuaperiood kestab linnas {city}: {value} päeva viimasest korralikust vihmast. Riik saab oma vihma ühest ainsast talveaknast Atlandi ookeanilt ja see, kui palju lund Kõrg-Atlasele koguneb, otsustab kuid hiljem, kui palju vett Oum Er-Rbia ja Sebou tasandikele toovad. {count} linna kuivade päevade järgi.",
+    "leadEmpty": "Rida kuivi talvi tõmbas Al Massira, riigi suuruselt teise veehoidla, mõne protsendini selle mahust ja koos sellega langes teraviljasaak. Niipea kui mõõtmised saabuvad, jälgib edetabel käimasolevat perioodi linna kaupa ja loeb päevi viimasest millimeetrist."
+  },
   "dry-spell-pakistan": {
     "title": "Põud Pakistanis — Otseedetabel",
     "label": "Pakistan",

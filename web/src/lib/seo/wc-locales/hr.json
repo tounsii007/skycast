@@ -367,6 +367,14 @@
     "leadCity": "Najdulja suša u Meksiku je u gradu {city} — {value} dana od posljednje prave kiše. Sjeverno od Rakove obratnice zemlja je pustinja, a sušno doba ondje traje od studenoga sve do lipnja — pitanje nije hoće li biti suho, nego koliko duboko u ljeto seže čekanje. {count} gradova poredanih po danima bez kiše.",
     "leadEmpty": "Dvije trećine Meksika su suhe ili polusuhe, a akumulacije koje opskrbljuju Monterrey i Bajío puni kišno doba dugo tek nekoliko mjeseci. Čim stignu mjerenja, ova ljestvica broji dane od posljednjeg milimetra, grad po grad."
   },
+  "dry-spell-morocco": {
+    "title": "Suša u Maroku — ljestvica uživo",
+    "label": "Maroko",
+    "metaTitle": "Suša u Maroku — najduže razdoblje bez kiše",
+    "metaDesc": "Ljestvica suše uživo za Maroko: gdje najduže nije pala kiša, od atlantskih ravnica preko Atlasa do predsaharskog juga, osvježava se svaki sat.",
+    "leadCity": "Najduža suša u Maroku traje u gradu {city}: {value} dana od posljednje prave kiše. Zemlja svoju kišu dobiva u jednom jedinom zimskom prozoru s Atlantika, a koliko snijega padne na Visoki Atlas odlučuje mjesecima poslije koliko vode Oum Er-Rbia i Sebou snesu u ravnice. {count} gradova po danima bez kiše.",
+    "leadEmpty": "Niz suhih zima spustio je Al Massiru, drugu po veličini akumulaciju u zemlji, na svega nekoliko posto obujma, a s njom je pao i urod žitarica. Čim stignu mjerenja, ljestvica prati trenutačno razdoblje grad po grad i broji dane od posljednjeg milimetra."
+  },
   "dry-spell-pakistan": {
     "title": "Suša u Pakistanu — ljestvica uživo",
     "label": "Pakistan",

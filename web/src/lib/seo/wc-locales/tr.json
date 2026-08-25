@@ -367,6 +367,14 @@
     "leadCity": "Meksika'nın en uzun kurak serisi {city} kentinde: son gerçek yağmurdan bu yana {value} gün. Yengeç Dönencesi'nin kuzeyinde ülke çöldür ve kurak mevsim orada kasımdan haziranın sonuna dek sürer — soru kurak olup olmayacağı değil, bekleyişin yazın neresine kadar uzayacağıdır. {count} şehir, yağmursuz güne göre sıralı.",
     "leadEmpty": "Meksika'nın üçte ikisi kurak ya da yarı kuraktır; Monterrey'i ve Bajío'yu besleyen barajları yalnızca birkaç ay süren bir yağış mevsimi doldurur. Ölçümler gelir gelmez bu sıralama, son milimetreden bu yana geçen günleri şehir şehir sayacak."
   },
+  "dry-spell-morocco": {
+    "title": "Fas'ta kuraklık — canlı sıralama",
+    "label": "Fas",
+    "metaTitle": "Fas'ta kuraklık — yağmursuz en uzun dönem",
+    "metaDesc": "Fas için canlı kuraklık sıralaması: en uzun süredir nerede yağmur yağmadı, Atlantik ovalarından Atlas'ı aşıp Sahra öncesi güneye kadar, saatlik güncellenir.",
+    "leadCity": "Fas'ın en uzun kurak dönemi {city} kentinde sürüyor: son doğru dürüst yağmurun üzerinden {value} gün geçti. Ülke yağmurunu Atlantik'ten gelen tek bir kış penceresinde alır ve Yüksek Atlas'a ne kadar kar düştüğü, aylar sonra Oum Er-Rbia ile Sebou'nun ovalara ne kadar su indireceğini belirler. {count} kent yağmursuz gün sayısına göre sıralandı.",
+    "leadEmpty": "Bir dizi kurak kış, ülkenin ikinci büyük barajı Al Massira'yı kapasitesinin yüzde birkaçına indirdi, tahıl hasadı da onunla birlikte düştü. Ölçümler gelir gelmez bu sıralama, süren dönemi kent kent izleyip son milimetreden bu yana geçen günleri sayar."
+  },
   "dry-spell-pakistan": {
     "title": "Pakistan'da Kuraklık — Canlı Sıralama",
     "label": "Pakistan",

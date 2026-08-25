@@ -367,6 +367,14 @@
     "leadCity": "La serie più lunga senza pioggia del Messico è a {city}, {value} giorni dall'ultima pioggia vera. A nord del Tropico del Cancro il paese è deserto, e lì la stagione secca va da novembre fino a giugno — la domanda non è se sarà secco, ma fino a che punto dell'estate si allungherà l'attesa. {count} città ordinate per giorni senza pioggia.",
     "leadEmpty": "Due terzi del Messico sono aridi o semiaridi, e gli invasi che riforniscono Monterrey e il Bajío si riempiono in una stagione delle piogge lunga pochi mesi. Appena arrivano le misure, questa classifica conta i giorni dall'ultimo millimetro, città per città."
   },
+  "dry-spell-morocco": {
+    "title": "Siccità in Marocco — classifica in tempo reale",
+    "label": "Marocco",
+    "metaTitle": "Siccità in Marocco — il periodo più lungo senza pioggia",
+    "metaDesc": "Classifica della siccità in tempo reale per il Marocco: dove non piove da più tempo, dalle pianure atlantiche al sud presahariano passando per l'Atlante, aggiornata ogni ora.",
+    "leadCity": "Il periodo secco più lungo del Marocco è in corso a {city}, con {value} giorni dall'ultima pioggia vera. Il paese prende la sua pioggia in un'unica finestra invernale che arriva dall'Atlantico, e la neve caduta sull'Alto Atlante decide mesi dopo quanta acqua l'Oum Er-Rbia e il Sebou portano giù nelle pianure. {count} città ordinate per giorni senza pioggia.",
+    "leadEmpty": "Una serie di inverni asciutti ha ridotto Al Massira, il secondo invaso del paese, a pochi punti percentuali della sua capacità, e con esso è caduto il raccolto di cereali. Appena arrivano i dati, questa classifica segue il periodo in corso città per città, contando i giorni dall'ultimo millimetro."
+  },
   "dry-spell-pakistan": {
     "title": "Siccità in Pakistan — classifica live",
     "label": "Pakistan",

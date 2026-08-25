@@ -1,6 +1,6 @@
 {
   "name": "weathervio",
-  "version": "1.22.81",
+  "version": "1.22.82",
   "private": true,
   "scripts": {
     "predev": "node scripts/clean-next.mjs",

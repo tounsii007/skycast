@@ -367,6 +367,14 @@
     "leadCity": "Chuỗi khô dài nhất Mexico đang ở {city}, {value} ngày kể từ trận mưa thực sự cuối cùng. Phía bắc chí tuyến Bắc, đất nước là sa mạc, và mùa khô ở đó chạy từ tháng 11 thẳng tới tháng 6 — câu hỏi không phải có khô hay không, mà là sự chờ đợi kéo sâu tới đâu trong mùa hè. {count} thành phố xếp theo số ngày không mưa.",
     "leadEmpty": "Hai phần ba Mexico là khô hoặc bán khô, và những hồ chứa nuôi Monterrey cùng vùng Bajío chỉ được nạp lại bởi một mùa mưa dài vài tháng. Ngay khi có số đo, bảng này sẽ đếm số ngày kể từ milimét cuối cùng, theo từng thành phố."
   },
+  "dry-spell-morocco": {
+    "title": "Hạn hán ở Maroc — bảng xếp hạng trực tiếp",
+    "label": "Maroc",
+    "metaTitle": "Hạn hán ở Maroc — nơi lâu chưa mưa nhất",
+    "metaDesc": "Bảng xếp hạng hạn hán trực tiếp cho Maroc: nơi nào lâu chưa mưa nhất, từ đồng bằng ven Đại Tây Dương qua dãy Atlas đến miền nam giáp Sahara, cập nhật hằng giờ.",
+    "leadCity": "Đợt khô hạn dài nhất Maroc đang diễn ra tại {city}, {value} ngày kể từ trận mưa ra trò gần nhất. Cả nước chỉ nhận mưa trong một cửa sổ mùa đông từ Đại Tây Dương, và lượng tuyết đọng trên dãy Cao Atlas sẽ quyết định vài tháng sau sông Oum Er-Rbia và sông Sebou đưa được bao nhiêu nước xuống đồng bằng. {count} thành phố xếp theo số ngày không mưa.",
+    "leadEmpty": "Một chuỗi mùa đông khô đã kéo hồ Al Massira, hồ chứa lớn thứ hai của Maroc, xuống chỉ còn vài phần trăm dung tích, và vụ ngũ cốc cũng tụt theo. Ngay khi có số liệu, bảng xếp hạng sẽ theo dõi đợt khô hiện tại theo từng thành phố, đếm số ngày kể từ milimét mưa cuối cùng."
+  },
   "dry-spell-pakistan": {
     "title": "Đợt khô hạn ở Pakistan — Bảng xếp hạng trực tiếp",
     "label": "Pakistan",

@@ -367,6 +367,14 @@
     "leadCity": "Den längsta torrperioden i Mexiko pågår i {city}, {value} dygn sedan senaste riktiga regn. Norr om Kräftans vändkrets är landet öken, och torrtiden löper där från november rakt in i juni — frågan är inte om det blir torrt utan hur långt in på sommaren väntan går. {count} städer efter dygn sedan regn.",
     "leadEmpty": "Två tredjedelar av Mexiko är torrt eller halvtorrt, och de magasin som försörjer Monterrey och Bajío fylls av en regnperiod på bara några månader. Här räknas dygnen sedan senaste millimetern, ort för ort, så snart mätvärdena är inne."
   },
+  "dry-spell-morocco": {
+    "title": "Torka i Marocko — live-ranking",
+    "label": "Marocko",
+    "metaTitle": "Torka i Marocko — längsta perioden utan regn",
+    "metaDesc": "Live-ranking av torkan i Marocko: var det har gått längst utan regn, från de atlantiska slätterna över Atlas till den försahariska södern, uppdaterad varje timme.",
+    "leadCity": "Marockos längsta torrperiod pågår i {city}: {value} dagar sedan det senaste riktiga regnet. Landet får sitt regn i ett enda vinterfönster från Atlanten, och hur mycket snö som lägger sig på Höga Atlas avgör månader senare hur mycket vatten Oum Er-Rbia och Sebou för ner till slätterna. {count} städer sorterade efter dagar utan regn.",
+    "leadEmpty": "En rad torra vintrar drog ner Al Massira, landets näst största magasin, till några få procent av sin kapacitet, och spannmålsskörden följde med. Så snart mätvärdena kommer in följer rankingen den pågående perioden stad för stad och räknar dagarna sedan den senaste millimetern."
+  },
   "dry-spell-pakistan": {
     "title": "Torrperiod i Pakistan — livelista",
     "label": "Pakistan",

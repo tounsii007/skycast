@@ -2173,6 +2173,21 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Morocco — whole-country DROUGHT ranking (country "MA") ═══════════════════════════════════════════════════════════
+  {
+    slug: "dry-spell-morocco", kind: "drought", country: "MA", wholeCountry: true, regionSlug: "morocco", regionEn: "Morocco", inSitemap: true,
+    copy: {
+      en: {
+        title: "Dry Spell in Morocco — Live Ranking",
+        label: "Morocco",
+        metaTitle: "Dry spell in Morocco — the longest run without rain",
+        metaDesc: "Live dry-spell ranking for Morocco: where it has gone longest without rain, from the Atlantic plains across the Atlas to the pre-Saharan south, updated hourly.",
+        lead: (d) => d.city
+          ? `The longest dry spell in Morocco is running at ${d.city}, ${round(d.value!)} days since the last real rain. The country takes its rain in one winter window off the Atlantic, and what falls on the High Atlas as snow decides months later how much the Oum Er-Rbia and the Sebou carry down to the plains. ${d.count} cities ranked by days since rain.`
+          : "A run of dry winters pulled Al Massira, the second-largest reservoir in the country, down to a few per cent of its capacity, and the cereal harvest fell with it. This ranking follows the current run city by city, counting days since the last millimetre, as soon as readings land.",
+      },
+    },
+  },
   // ══ Egypt — whole-country heat ranking (country "EG", en+ar) ═════════════════════
   {
     slug: "heatwave-egypt", kind: "heat", country: "EG", wholeCountry: true, regionSlug: "egypt", regionEn: "Egypt", inSitemap: true,

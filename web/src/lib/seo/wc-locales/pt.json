@@ -367,6 +367,14 @@
     "leadCity": "A maior estiagem do México está em {city}, com {value} dias desde a última chuva de verdade. Ao norte do Trópico de Câncer o país é deserto, e ali a estação seca vai de novembro até junho — a dúvida não é se vai secar, mas até que ponto do verão a espera se estende. {count} cidades ordenadas pelos dias sem chuva.",
     "leadEmpty": "Dois terços do México são áridos ou semiáridos, e os reservatórios que abastecem Monterrey e o Bajío dependem de uma estação úmida de poucos meses. Assim que as medições chegarem, este ranking conta os dias desde o último milímetro, cidade por cidade."
   },
+  "dry-spell-morocco": {
+    "title": "Seca em Marrocos — ranking ao vivo",
+    "label": "Marrocos",
+    "metaTitle": "Seca em Marrocos — o período mais longo sem chuva",
+    "metaDesc": "Ranking da seca ao vivo para Marrocos: onde há mais tempo não chove, das planícies atlânticas ao sul pré-saariano, passando pelo Atlas, atualizado a cada hora.",
+    "leadCity": "O período seco mais longo de Marrocos corre em {city}, com {value} dias desde a última chuva a sério. O país recebe a chuva numa única janela de inverno vinda do Atlântico, e a neve que cai no Alto Atlas decide, meses depois, quanta água o Oum Er-Rbia e o Sebou levam até às planícies. {count} cidades ordenadas por dias sem chuva.",
+    "leadEmpty": "Uma série de invernos secos deixou Al Massira, a segunda maior albufeira do país, com uma pequena percentagem da sua capacidade, e a colheita de cereais caiu com ela. Assim que chegarem as leituras, este ranking acompanha o período atual cidade a cidade, contando os dias desde o último milímetro."
+  },
   "dry-spell-pakistan": {
     "title": "Estiagem no Paquistão — ranking ao vivo",
     "label": "Paquistão",

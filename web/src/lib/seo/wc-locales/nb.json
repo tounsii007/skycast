@@ -367,6 +367,14 @@
     "leadCity": "Den lengste tørkeperioden i Mexico løper i {city}, {value} døgn siden siste ordentlige regn. Nord for Krepsens vendekrets er landet ørken, og tørketiden går der fra november rett inn i juni — spørsmålet er ikke om det blir tørt, men hvor langt ut i sommeren ventingen varer. {count} byer etter døgn siden regn.",
     "leadEmpty": "To tredeler av Mexico er tørt eller halvtørt, og magasinene som forsyner Monterrey og Bajío fylles av en regntid på bare noen få måneder. Her telles døgnene siden siste millimeter, by for by, så snart målingene er inne."
   },
+  "dry-spell-morocco": {
+    "title": "Tørke i Marokko — direkte rangering",
+    "label": "Marokko",
+    "metaTitle": "Tørke i Marokko — den lengste perioden uten regn",
+    "metaDesc": "Direkte tørkerangering for Marokko: hvor det har gått lengst uten regn, fra de atlantiske slettene over Atlas til det førsahariske sør, oppdatert hver time.",
+    "leadCity": "Marokkos lengste tørkeperiode pågår i {city}: {value} døgn siden siste skikkelige regn. Landet får regnet sitt i ett eneste vintervindu fra Atlanterhavet, og hvor mye snø som legger seg på Høyatlas, avgjør måneder senere hvor mye vann Oum Er-Rbia og Sebou fører ned på slettene. {count} byer sortert etter døgn uten regn.",
+    "leadEmpty": "En rekke tørre vintre trakk Al Massira, landets nest største magasin, ned til noen få prosent av kapasiteten, og kornavlingen fulgte etter. Så snart målingene kommer inn, følger rangeringen den pågående perioden by for by og teller døgnene siden siste millimeter."
+  },
   "dry-spell-pakistan": {
     "title": "Tørkeperiode i Pakistan — liveliste",
     "label": "Pakistan",

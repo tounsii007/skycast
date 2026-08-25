@@ -367,6 +367,14 @@
     "leadCity": "La ratxa més llarga sense pluja de Mèxic és a {city}, {value} dies des de l'última pluja de debò. Al nord del Tròpic de Càncer el país és desert, i allà l'estació seca va de novembre fins al juny — la pregunta no és si farà sec, sinó fins a quin punt de l'estiu s'allargarà l'espera. {count} ciutats ordenades per dies sense pluja.",
     "leadEmpty": "Dos terços de Mèxic són àrids o semiàrids, i els embassaments que abasteixen Monterrey i el Bajío es reomplen en una estació de pluges de només uns quants mesos. Quan arribin les mesures, aquest rànquing comptarà els dies des de l'últim mil·límetre, ciutat per ciutat."
   },
+  "dry-spell-morocco": {
+    "title": "Sequera al Marroc — rànquing en directe",
+    "label": "Marroc",
+    "metaTitle": "Sequera al Marroc — la ratxa més llarga sense pluja",
+    "metaDesc": "Rànquing de la sequera en directe per al Marroc: on fa més temps que no plou, de les planes atlàntiques al sud presaharià passant per l'Atles, actualitzat cada hora.",
+    "leadCity": "La ratxa seca més llarga del Marroc es viu a {city}, amb {value} dies des de l'última pluja de debò. El país rep la pluja en una sola finestra d'hivern que arriba de l'Atlàntic, i la neu que cau a l'Alt Atles decideix, mesos després, quanta aigua baixen l'Oum Er-Rbia i el Sebou cap a les planes. {count} ciutats ordenades per dies sense pluja.",
+    "leadEmpty": "Una sèrie d'hiverns secs va deixar Al Massira, el segon embassament del país, en un petit percentatge de la seva capacitat, i la collita de cereal hi va caure al darrere. Tan bon punt arribin les mesures, aquest rànquing seguirà la ratxa actual ciutat per ciutat, comptant els dies des de l'últim mil·límetre."
+  },
   "dry-spell-pakistan": {
     "title": "Sequera al Pakistan — rànquing en directe",
     "label": "Pakistan",

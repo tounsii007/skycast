@@ -359,6 +359,14 @@
     "leadCity": "La racha más larga sin lluvia de México se da en {city}, con {value} días desde la última lluvia de verdad. Al norte del Trópico de Cáncer el país es desierto, y allí la estación seca va de noviembre hasta junio — la pregunta no es si hará seco, sino hasta qué punto del verano se alarga la espera. {count} ciudades ordenadas por días sin lluvia.",
     "leadEmpty": "Dos tercios de México son áridos o semiáridos, y las presas que abastecen a Monterrey y al Bajío dependen de una temporada de lluvias de apenas unos meses. En cuanto lleguen las mediciones, este ranking contará los días desde el último milímetro, ciudad por ciudad."
   },
+  "dry-spell-morocco": {
+    "title": "Sequía en Marruecos — ranking en vivo",
+    "label": "Marruecos",
+    "metaTitle": "Sequía en Marruecos — la racha más larga sin lluvia",
+    "metaDesc": "Ranking de sequía en vivo para Marruecos: dónde lleva más tiempo sin llover, de las llanuras atlánticas al sur presahariano pasando por el Atlas, actualizado cada hora.",
+    "leadCity": "La racha seca más larga de Marruecos la vive ahora {city}, con {value} días desde la última lluvia de verdad. El país recibe la lluvia en una sola ventana invernal que llega del Atlántico, y la nieve que cae sobre el Alto Atlas decide meses después cuánta agua bajan el Oum Er-Rbia y el Sebou hasta las llanuras. {count} ciudades ordenadas por días sin lluvia.",
+    "leadEmpty": "Una sucesión de inviernos secos dejó Al Massira, el segundo embalse del país, en un pequeño porcentaje de su capacidad, y la cosecha de cereal cayó con él. En cuanto lleguen las mediciones, este ranking seguirá la racha actual ciudad por ciudad, contando los días desde el último milímetro."
+  },
   "dry-spell-pakistan": {
     "title": "Sequía en Pakistán — ranking en directo",
     "label": "Pakistán",
