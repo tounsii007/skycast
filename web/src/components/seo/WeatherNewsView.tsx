@@ -40,6 +40,7 @@ import { NewsScene } from "@/components/seo/NewsScene";
 import { ALPS_RESORTS } from "@/lib/seo/news-city-pools";
 import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
 import { AdInArticle } from "@/components/ads";
+import { localizedCity } from "@/lib/place-i18n";
 
 const round = (n: number) => Math.round(n);
 
@@ -424,11 +425,18 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
   const rankedAt = bl || def ? await newsRanking(slug) : { at: new Date().toISOString(), value: [] as NewsRow[] };
   const ranked = rankedAt.value;
   let lead = bl ? bundeslandCopy(bl, lang).lead({}) : p(`${TOPIC_KEY[slug as NewsTopic]}.metaDesc`);
+  // The winner's name goes through the exonym table like every other place name on the site.
+  // Without this the prose around it was translated but the name inside it was not: the Italian
+  // fog page opened with "Rome" instead of "Roma", and ja/bg printed "München" in Latin script
+  // inside otherwise native sentences. The 658 lead templates interpolate whatever `city` holds,
+  // so localizing HERE fixes all of them at once — and it is the same call ActivityRanking and the
+  // city views already make.
+  const topName = ranked[0] ? localizedCity(ranked[0].name, lang) : "";
   if (ranked[0]) {
     lead = bl
-      ? bundeslandCopy(bl, lang).lead({ city: ranked[0].name, value: round(ranked[0].value), count: ranked.length })
+      ? bundeslandCopy(bl, lang).lead({ city: topName, value: round(ranked[0].value), count: ranked.length })
       : def
-        ? p(`${def.key}.lead`, { city: ranked[0].name, value: round(ranked[0].value), count: ranked.length })
+        ? p(`${def.key}.lead`, { city: topName, value: round(ranked[0].value), count: ranked.length })
         : lead;
   }
 
@@ -495,7 +503,7 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
           <NewsHeader
             topic={slug}
             lang={heroLang}
-            lead={ranked[0] ? { city: ranked[0].name, value: ranked[0].value, count: ranked.length } : {}}
+            lead={ranked[0] ? { city: topName, value: ranked[0].value, count: ranked.length } : {}}
             metric={metric}
             generatedAt={ranked.length ? Date.parse(nowIso) : undefined}
           />
