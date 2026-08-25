@@ -1,0 +1,154 @@
+{
+ "heat": {
+  "q1": "Co mierzy ranking {topic}?",
+  "a1": "Temperaturę powietrza taką, jaka jest w tej chwili, we własnych współrzędnych każdego miasta, w °C — nie prognozowaną maksymalną dnia i nie odczyt stacji pożyczony z sąsiedniej miejscowości. Sortowanie idzie od najcieplejszego, więc na czele stoi miejsce najgorętsze w tym momencie, a nie to, dla którego szczyt przewidziano później.",
+  "q2": "Jak często zmienia się {topic}?",
+  "a2": "W rytmie prognozy na żywo, czyli mniej więcej co godzinę, i kolejność naprawdę się rusza: miasto w głębi lądu, które szybko przybiera po południu, wyprzedza nadmorskie, prowadzące przez cały ranek. Przeczytany dwa razy w ciągu dnia daje dwie różne listy.",
+  "q3": "Skąd pochodzi temperatura stojąca za {topic}?",
+  "a3": "Z globalnych numerycznych modeli pogody dostarczanych przez Open-Meteo, przy czym model MET Norway wchodzi w to miejsce, gdy Open-Meteo jest ograniczone. Oba liczone są na dokładnej szerokości i długości geograficznej każdego miasta, więc wielka aglomeracja i mała miejscowość obok mają własne liczby."
+ },
+ "cold": {
+  "q1": "Co mierzy ranking {topic}?",
+  "a1": "Bieżącą temperaturę powietrza w °C, od najzimniejszej — odwrotność rankingu upału, z tego samego pola. To temperatura na zewnątrz w chwili, gdy czytasz, a nie minimum nocy: najzimniejsza godzina zimowego dnia wypada zwykle o świcie, więc ranking w południe i ten sprzed wschodu słońca wyglądają całkiem inaczej.",
+  "q2": "Jak często zmienia się {topic}?",
+  "a2": "Co godzinę, wraz z prognozą na żywo. Rankingi chłodu idą raczej rytmem dobowym niż tygodniowym, bo najgłębszy chłód zbiera się nocą w osłoniętych dolinach i rozchodzi godzinę czy dwie po wschodzie słońca.",
+  "q3": "Skąd pochodzi temperatura stojąca za {topic}?",
+  "a3": "Z tych samych globalnych modeli, które napędzają każdą prognozę na Weathervio, przez Open-Meteo, z MET Norway jako zapasem. Wysokie doliny i kotliny zwykle wygrywają, a ponieważ każde miasto liczone jest na własnych współrzędnych, a nie na regionalnej średniej, te zimne zastoiska nie zostają wygładzone."
+ },
+ "wind": {
+  "q1": "Co mierzy ranking {topic}?",
+  "a1": "Prędkość wiatru trwałego w km/h przy każdym mieście w tej chwili — wiatr stały, nie poryw szczytowy, który zwykle bywa o trzecią część do połowy wyższy. Sortowanie idzie od najsilniejszego, więc wystawione wybrzeże pod tym samym sztormem stoi zazwyczaj nad miastem w głębi lądu.",
+  "q2": "Jak często zmienia się {topic}?",
+  "a2": "Co godzinę. Wiatr jest najruchliwszy z tych rankingów: front przechodzący nad krajem przestawia całą listę w kilka godzin, w miarę jak mija, a ten, kto prowadzi przy śniadaniu, wieczorem bywa daleko od czoła.",
+  "q3": "Skąd pochodzi prędkość wiatru stojąca za {topic}?",
+  "a3": "Z modeli globalnych przez Open-Meteo, z wysokorozdzielczym modelem MET Norway tam, gdzie obejmuje obszar — co przy wietrze waży więcej niż przy większości pól, bo ukształtowanie terenu go prowadzi, a zgrubna siatka wygładza właśnie te doliny i przylądki, które go rozpędzają."
+ },
+ "uv": {
+  "q1": "Co mierzy ranking {topic}?",
+  "a1": "Indeks UV w jego dobowym maksimum — szczyt, jaki słońce osiąga w okolicach południa słonecznego, a nie wartość w chwili, gdy otwierasz stronę. To celowe: liczba, według której warto planować, to ta, na którą wystawisz się w środku dnia, a gdy staje się mierzalna, ekspozycja już nastąpiła.",
+  "q2": "Jak często zmienia się {topic}?",
+  "a2": "Szczyt to liczba dobowa, odświeżana w godzinnym cyklu prognozy w miarę zmian zachmurzenia w modelu. Z dnia na dzień przesuwa się wraz z porą roku i wysokością słońca, więc ranking leży o wiele spokojniej niż listy wiatru czy deszczu.",
+  "q3": "Skąd pochodzi indeks UV stojący za {topic}?",
+  "a3": "Z modeli prognostycznych przez Open-Meteo, które wyprowadzają go z wysokości słońca, kolumny ozonu i modelowanego zachmurzenia. Wysokość podnosi go zauważalnie — z grubsza o jedną dziesiątą na każdy tysiąc metrów — i dlatego górskie miejscowości stoją nad nadmorskimi na tej samej szerokości."
+ },
+ "aqi": {
+  "q1": "Co mierzy ranking {topic}?",
+  "a1": "Jakość powietrza w skali US AQI, indeksie od 0 do 500, który bierze zanieczyszczenie w danej chwili najgorsze — zwykle pył drobny albo ozon — i podaje właśnie je. Miasto może więc prowadzić ten ranking w letnie ozonowe popołudnie i poprowadzić go znowu zimą przez dym z drewna, z zupełnie innych powodów.",
+  "q2": "Jak często zmienia się {topic}?",
+  "a2": "Co godzinę. Jakość powietrza ma wyraźny przebieg dobowy: ruch szczytuje rano i wieczorem, ozon narasta przez słoneczne popołudnie, a zimowa inwersja potrafi wszystko przytrzymać całymi dniami, bez większego ruchu w rankingu.",
+  "q3": "Skąd pochodzą dane o powietrzu stojące za {topic}?",
+  "a3": "Z Copernicus CAMS, europejskiej służby monitoringu atmosfery, dostarczane przez API jakości powietrza Open-Meteo. To modelowane stężenia na siatce, a nie odczyty konkretnego miernika przy ulicy: opisują powietrze nad miastem, a nie powietrze na jednym z jego skrzyżowań."
+ },
+ "pollen": {
+  "q1": "Co mierzy ranking {topic}?",
+  "a1": "Stężenie pyłku w powietrzu z modelu pyłkowego CAMS, od najwyższego. Obejmuje główne taksony alergenne sezonu — brzozę i inne drzewa wiosną, trawy wczesnym latem, ambrozję i bylicę późno — więc miasto na czele zmienia się nie tylko co do ilości, ale i co do tego, który pyłek je tam stawia.",
+  "q2": "Jak często zmienia się {topic}?",
+  "a2": "Co godzinę w cyklu prognozy, choć pod spodem płynie rytm sezonowy. W ciągu doby najwięcej niosą suche ciepłe popołudnia z lekkim wiatrem; deszcz wypłukuje powietrze w godzinę i potrafi zepchnąć miasto o kilka miejsc.",
+  "q3": "Skąd pochodzą dane o pyłkach stojące za {topic}?",
+  "a3": "Z europejskiego modelu pyłkowego CAMS przez Open-Meteo, jedynego źródła w tym stosie, które niesie pyłek: MET Norway go nie modeluje. Domeną pyłkową CAMS jest Europa, więc ranking ma sens dla miast europejskich, a poza nią jest ubogi albo pusty."
+ },
+ "dust": {
+  "q1": "Co mierzy ranking {topic}?",
+  "a1": "Stężenie pyłu pustynnego w µg/m³ — sam modelowany pył mineralny, a nie całkowity PM10. Właśnie na tym polega sens tej strony: PM10 wrzuca pył do jednego worka z cząstkami z ruchu i spalania, więc miasto może mieć zły PM10 i niemal żadnego pyłu, albo leżeć pod prawdziwą smugą pyłu, której ogólny wskaźnik zanieczyszczenia ledwie odnotuje jako coś niezwykłego.",
+  "q2": "Jak często zmienia się {topic}?",
+  "a2": "Co godzinę. Epizod pyłowy jest zdarzeniem wędrującym, a nie stanem miejscowym: smuga podniesiona z pustyni potrafi przejść morze przez noc, na dzień czy dwa postawić kilka miast na czele rankingu i zniknąć do końca tygodnia.",
+  "q3": "Skąd pochodzą dane o pyle stojące za {topic}?",
+  "a3": "Z pola pyłu Copernicus CAMS przez API jakości powietrza Open-Meteo — tego samego modelu, który śledzi pył saharyjski nad Morzem Śródziemnym. Ponieważ jest to model, a nie sieć pomiarowa, obejmuje także same obszary źródłowe, gdzie przyrządów naziemnych jest niewiele."
+ },
+ "rain": {
+  "q1": "Co mierzy ranking {topic}?",
+  "a1": "Najsilniejszy pojedynczy kwadrans deszczu spodziewany w ciągu mniej więcej najbliższych trzech godzin, w milimetrach — szczytową ulewę, a nie sumę okresu. Odczytywany jest z 15-minutowej serii opadu w modelu, więc miasto z jedną gwałtowną dziesięciominutową ulewą stoi nad tym, któremu przez całe popołudnie zapowiada się równy słaby deszcz.",
+  "q2": "Jak często zmienia się {topic}?",
+  "a2": "Co godzinę, i to najbardziej zmienny ranking w serwisie. Komórka konwekcyjna nie żyje godziny; nad miastem, które teraz prowadzi, przy następnej aktualizacji może nie spaść nic, a miejscowość dotąd sucha awansowała na pierwsze miejsce.",
+  "q3": "Skąd pochodzi prognoza deszczu stojąca za {topic}?",
+  "a3": "Z 15-minutowych pól opadu w modelach prognostycznych przez Open-Meteo. Tej rozdzielczości nie ma dla każdego modelu ani każdego regionu, więc ranking jest najostrzejszy tam, gdzie obszar obejmuje wysokorozdzielczy model lokalny, a zgrubniejszy tam, gdzie sięga tylko globalny."
+ },
+ "snow": {
+  "q1": "Co mierzy ranking {topic}?",
+  "a1": "Świeży śnieg w centymetrach zsumowany w oknie siedmiu dni — ile nowego śniegu spadło, a nie jak gruba leży pokrywa. Ośrodek z dwoma metrami podkładu i spokojnym tygodniem stoi pod miejscowością, która właśnie dostała 20 cm przez jedną noc, i dla pytania tej strony to właściwa odpowiedź.",
+  "q2": "Jak często zmienia się {topic}?",
+  "a2": "Co godzinę w cyklu prognozy, ale okno siedmiu dni czyni go powolnym: jeden sztorm potrafi utrzymać miasto na czele przez kilka dni, a lista naprawdę się przewraca dopiero wraz z nadejściem następnego układu.",
+  "q3": "Skąd pochodzą opady śniegu stojące za {topic}?",
+  "a3": "Z modeli prognostycznych przez Open-Meteo, z MET Norway tam, gdzie obejmuje obszar — co liczy się w górach, bo opad śniegu zależy stromo od wysokości, a zgrubna siatka kładzie całą dolinę na jednej wysokości, której ona nie ma."
+ },
+ "warmNight": {
+  "q1": "Co mierzy ranking {topic}?",
+  "a1": "Minimum nocy w °C, od najcieplejszego — próg, poniżej którego miasto nie schodzi, zamiast maksimum, jakie osiąga. Noc tropikalna, umownie taka, która utrzymuje się powyżej 20 °C, to liczba rozstrzygająca, czy ludzie śpią, i jedyna miara upału, której dzienne maksimum nigdy nie pokazuje.",
+  "q2": "Jak często zmienia się {topic}?",
+  "a2": "Odświeża się co godzinę wraz z prognozą, ale liczba u podstawy dotyczy jednej nocy. Jej ranking rusza się wolniej niż lista upału dziennego: gęsto zabudowane centra i wybrzeża trzymają ciepło noc po nocy, a miejscowości w głębi lądu wychładzają się niezawodnie.",
+  "q3": "Skąd pochodzi temperatura minimalna stojąca za {topic}?",
+  "a3": "Z modeli globalnych przez Open-Meteo, MET Norway jako zapas, na własnych współrzędnych każdego miasta. Uwaga: to wartość modelowana dla punktu, a nie odczyt z miejskiego dachu, więc najostrzejsze efekty miejskiej wyspy ciepła są zaniżone."
+ },
+ "feels": {
+  "q1": "Co mierzy ranking {topic}?",
+  "a1": "Temperaturę odczuwalną w °C — jak powietrze się odczuwa, gdy uwzględni się wilgotność, wiatr i promieniowanie, a nie to, co pokazuje termometr w cieniu. W wilgotnym upale wartość odczuwalna leży wyraźnie ponad temperaturą rzeczywistą, bo pot źle paruje, gdy powietrze i tak jest blisko nasycenia.",
+  "q2": "Jak często zmienia się {topic}?",
+  "a2": "Co godzinę. Może rozejść się z rankingiem czystej temperatury w ciągu jednego popołudnia: gdy wzmaga się bryza morska, wartość odczuwalna spada, a temperatura mierzona trzyma — nadmorskie miasto zsuwa się więc w tej liście, nie ochładzając się ani o stopień.",
+  "q3": "Skąd pochodzi temperatura odczuwalna stojąca za {topic}?",
+  "a3": "Liczą ją modele prognostyczne z temperatury, wilgotności względnej, prędkości wiatru i promieniowania, a dostarcza Open-Meteo. Ponieważ składa cztery pola w jedną liczbę, może być wysoka z całkiem różnych powodów u dwóch miast stojących obok siebie w rankingu."
+ },
+ "mugginess": {
+  "q1": "Co mierzy ranking {topic}?",
+  "a1": "Punkt rosy w °C, a nie wilgotność względną — i na tej różnicy stoi cała strona. Wilgotność względna to stosunek, który rośnie nocą już z tego powodu, że powietrze się wychładza; 90 % o świcie może być całkiem znośne. Punkt rosy mierzy, ile wody powietrze naprawdę trzyma: powyżej mniej więcej 20 °C robi się parno, cokolwiek mówi termometr.",
+  "q2": "Jak często zmienia się {topic}?",
+  "a2": "Co godzinę. Punkt rosy jest w ciągu doby o wiele stabilniejszy niż wilgotność względna, więc ten ranking dryfuje zamiast skakać: zmienia się, gdy zmienia się masa powietrza, zwykle wraz z frontem albo bryzą morską, a nie po prostu dlatego, że zaszło słońce.",
+  "q3": "Skąd pochodzi punkt rosy stojący za {topic}?",
+  "a3": "Wyprowadzany jest tutaj z modelowej temperatury i wilgotności względnej dla każdego miasta, zwyczajowym wzorem Magnusa, na danych z Open-Meteo z MET Norway jako zapasem. Liczony jest zatem na własnych współrzędnych każdego miasta, a nie odczytywany z mapy regionalnej."
+ },
+ "sea": {
+  "q1": "Co mierzy ranking {topic}?",
+  "a1": "Temperaturę powierzchni morza w °C w wodzie przy każdym nadmorskim mieście — temperaturę wody do kąpieli, od najcieplejszej. Miasta w głębi lądu nie mają żadnej wartości morskiej i wypadają z listy całkowicie, więc ten ranking jest linią brzegową, a nie krajem.",
+  "q2": "Jak często zmienia się {topic}?",
+  "a2": "Odświeża się co godzinę, ale rusza się wolno, bo woda ma daleko większą pojemność cieplną niż powietrze. Temperatura morza spóźnia się za porą roku o mniej więcej miesiąc — dlatego późne lato bije pełnię lata do pływania i dlatego jeden gorący tydzień prawie tu nie widać.",
+  "q3": "Skąd pochodzi temperatura morza stojąca za {topic}?",
+  "a3": "Z morskiej siatki prognostycznej przez Open-Meteo, próbkowanej we własnym punkcie każdego nadmorskiego miasta. To temperatura otwartej wody powierzchniowej w pobliżu miasta, a nie konkretnej zamkniętej zatoczki, która w spokojny słoneczny dzień bywa o kilka stopni cieplejsza."
+ },
+ "sun": {
+  "q1": "Co mierzy ranking {topic}?",
+  "a1": "Godziny pełnego słońca spodziewane dziś, od najdłuższych. Liczy się czas z bezpośrednim słońcem, a nie brak chmur, więc dzień z cienkimi wysokimi chmurami może wypaść dobrze, podczas gdy krótszy pod niskim zwartym pułapem ląduje blisko zera.",
+  "q2": "Jak często zmienia się {topic}?",
+  "a2": "Odświeża się co godzinę, ale liczba jest sumą doby i krzepnie z upływem dnia, zamiast się kołysać. W skali roku ranking rozstrzyga tak samo długość dnia, jak zachmurzenie — w pełni lata północne miasto potrafi przebić śródziemnomorskie.",
+  "q3": "Skąd pochodzi usłonecznienie stojące za {topic}?",
+  "a3": "Z dobowego pola czasu usłonecznienia w modelach prognostycznych przez Open-Meteo, liczonego na współrzędnych każdego miasta. To wielkość modelowana, wyprowadzona z promieniowania i zachmurzenia, a nie odczyt z heliografu."
+ },
+ "fire": {
+  "q1": "Co mierzy ranking {topic}?",
+  "a1": "Złożony wskaźnik zagrożenia pożarowego od 0–100, zbudowany z czterech składników: maksymalnej temperatury dnia, minimalnej wilgotności względnej, maksymalnej prędkości wiatru i liczby dni od znaczącego deszczu. Żaden z nich sam nie otwiera sezonu pożarów, i właśnie dlatego są łączone, a nie zestawiane osobno.",
+  "q2": "Jak często zmienia się {topic}?",
+  "a2": "Co godzinę w cyklu prognozy, ale z pamięcią: ponieważ dni od deszczu wchodzą do wskaźnika, krajobraz schnący od tygodni zostaje wysoko nawet w spokojny dzień, a jeden mokry dzień ściąga wskaźnik ostro w dół.",
+  "q3": "Skąd pochodzą dane wejściowe stojące za {topic}?",
+  "a3": "Wszystkie cztery pochodzą z modeli prognostycznych przez Open-Meteo i są składane we wskaźnik tutaj, a nie wyżej w łańcuchu. Progi są stałe — 20 umiarkowane, 40 wysokie, 60 bardzo wysokie, 80 ekstremalne — więc wartość da się porównać między dwoma krajami, czego krajowy wskaźnik pożarowy nie potrafi."
+ },
+ "drought": {
+  "q1": "Co mierzy ranking {topic}?",
+  "a1": "Liczbę dni od ostatniego znaczącego deszczu — co najmniej jednego milimetra — liczoną wstecz od teraz i sortowaną od najdłuższej. Mżawka, która zwilży chodnik, nie zeruje licznika, bo do strefy korzeniowej też nie dociera.",
+  "q2": "Jak często zmienia się {topic}?",
+  "a2": "Co godzinę, choć ranking suszy jest z natury powolny: miasto wspina się po nim dzień po dniu, a opuszcza go w jedno popołudnie. Kolejność trzyma się więc zwykle tygodniami, a potem przestawia gwałtownie, gdy wreszcie przechodzi front.",
+  "q3": "Skąd pochodzi historia opadów stojąca za {topic}?",
+  "a3": "Z niedawnego przebiegu opadów w modelach prognostycznych przez Open-Meteo, na własnych współrzędnych każdego miasta. Licznik biegnie po ograniczonym niedawnym oknie, a nie po całym roku, więc opisuje trwający okres suszy, a nie sezonowy niedobór opadu."
+ },
+ "windChill": {
+  "q1": "Co mierzy ranking {topic}?",
+  "a1": "Temperaturę odczuwalną w °C, od najzimniejszej — jak zimne wydaje się powietrze na odsłoniętej skórze, gdy uwzględni się wiatr. Powietrze w ruchu zrywa cienką ciepłą warstwę, którą utrzymuje ciało, więc −5 °C przy tęgim wietrze zabiera skórze ciepło mniej więcej tak szybko jak −15 °C w bezruchu.",
+  "q2": "Jak często zmienia się {topic}?",
+  "a2": "Co godzinę, i rusza się z wiatrem, nie z temperaturą. Gdy zimna noc ucichnie, wartości tego rankingu potrafią podskoczyć o dziesięć stopni, a termometr w ogóle się nie ruszy — i właśnie dlatego ranking czystego chłodu jest osobną stroną.",
+  "q3": "Skąd pochodzi wartość odczucia chłodu stojąca za {topic}?",
+  "a3": "To temperatura odczuwalna liczona przez modele prognostyczne z temperatury, wiatru i wilgotności, dostarczana przez Open-Meteo z MET Norway jako zapasem. Wrażliwym wejściem jest prędkość wiatru, silnie zależna od terenu: tutaj model wysokorozdzielczy ma znaczenie."
+ },
+ "frost": {
+  "q1": "Co mierzy ranking {topic}?",
+  "a1": "Minimum nocy w °C, od najzimniejszego — to samo pole, które ranking nocy tropikalnych sortuje w drugą stronę. Dla przymrozku nie liczy się średnia dobowa, tylko czy minimum przekracza zero, bo właśnie ten próg niszczy kwitnienie i rozsadza rury.",
+  "q2": "Jak często zmienia się {topic}?",
+  "a2": "Odświeża się co godzinę, ale liczba opisuje nadchodzącą noc, więc sensowną porą na lekturę jest wieczór wcześniej. Pogodne, bezwietrzne noce dają najostrzejsze przymrozki; warstwa chmur albo powiew potrafią utrzymać miasto o kilka stopni ponad sąsiadami.",
+  "q3": "Skąd pochodzi temperatura minimalna stojąca za {topic}?",
+  "a3": "Z modeli globalnych przez Open-Meteo, z MET Norway jako zapasem, na współrzędnych każdego miasta. Przygruntowy przymrozek może wystąpić, gdy temperatura powietrza zostaje stopień czy dwa nad zerem: ten ranking jest więc wskazówką co do minimów powietrza, a nie prognozą szronu na trawie."
+ },
+ "fog": {
+  "q1": "Co mierzy ranking {topic}?",
+  "a1": "Widzialność poziomą w metrach, od najniższej — jedyny ranking w serwisie, w którym wygrywa mała liczba. Poniżej 1000 m umownie liczy się jako mgła, poniżej 200 m jako mgła gęsta i próg, od którego utrudnienia na drodze i lotnisku zaczynają się na dobre.",
+  "q2": "Jak często zmienia się {topic}?",
+  "a2": "Co godzinę, a mgła jest w tym niezwykle gwałtowna: dolina rzeczna potrafi przejść z czystego nieba do 100 m w ciągu godziny po zachodzie i równie szybko podnieść się w połowie przedpołudnia. Ranking odczytany o 08:00 i ten o 11:00 mogą nie mieć niemal ani jednego wspólnego miasta.",
+  "q3": "Skąd pochodzi widzialność stojąca za {topic}?",
+  "a3": "Z pola widzialności w modelach prognostycznych przez Open-Meteo, na własnych współrzędnych każdego miasta. Mgła jest silnie miejscowa — dno doliny może mieć 50 m, gdy stok nad nią jest czysty — więc modelowana wartość z siatki jest wskazówką dla okolicy, a nie odczytem na lotnisku."
+ }
+}

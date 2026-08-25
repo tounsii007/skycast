@@ -11,7 +11,7 @@
 //                  this whole feature exists to remove — catching it here stops it coming back in
 //                  through a lazy translation)
 //   claim        — the invariant names and symbols that must survive translation (CAMS, PM10,
-//                  US AQI, MET Norway, Open-Meteo, µg/m³, °C, 0–100 …), checked per metric and
+//                  US AQI, MET Norway, Open-Meteo, °C, 0–100 …), checked per metric and
 //                  derived from the English rather than hard-coded
 //   mojibake     — UTF-8 bytes decoded as latin-1 somewhere upstream
 //   script       — a stray character from another writing system
@@ -38,10 +38,13 @@ const source = JSON.parse(readFileSync(join(dir, "_source-en.json"), "utf8"));
 // changes cannot silently lose its gate.
 //
 // ONLY genuinely invariant tokens belong here: proper nouns (CAMS, MET Norway, Open-Meteo), standard
-// scale names (US AQI, PM10, ERA5), symbols (°C, µg/m³) and numerals. Unit ABBREVIATIONS are not
-// invariant — a native translation localizes them, so km/h is correctly written km/t in Norwegian
-// and km/klst. in Icelandic. Listing those here would force worse copy to satisfy the check.
-const CLAIM_TOKENS = ["CAMS", "PM10", "US AQI", "MET Norway", "Open-Meteo", "µg/m³", "°C", "0–100", "ERA5"];
+// scale names (US AQI, PM10, ERA5), the degree sign and numerals.
+//
+// Unit abbreviations are NOT invariant — a native translation localizes them, so km/h is correctly
+// written km/t in Norwegian and km/klst. in Icelandic, and µg/m³ is мкг/м³ in Russian. Listing those
+// here would force worse copy to satisfy the check. °C survives because the degree sign itself is
+// written the same everywhere, which is also what the whole-country gate relies on.
+const CLAIM_TOKENS = ["CAMS", "PM10", "US AQI", "MET Norway", "Open-Meteo", "°C", "0–100", "ERA5"];
 const claimsFor = (slug) => {
   const en = FIELDS.map((f) => source[slug][f]).join(" ");
   return CLAIM_TOKENS.filter((t) => en.includes(t));

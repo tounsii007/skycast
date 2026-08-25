@@ -1,0 +1,154 @@
+{
+ "heat": {
+  "q1": "Što mjeri ljestvica {topic}?",
+  "a1": "Temperaturu zraka onakvu kakva jest upravo sada, na vlastitim koordinatama svakoga grada, u °C — ne prognozirani dnevni maksimum i nikakvo očitanje postaje posuđeno iz susjednog mjesta. Slaže se od najtoplijeg, pa na vrhu stoji mjesto koje je u ovom trenutku najvrelije, a ne ono za koje se vrhunac očekuje kasnije.",
+  "q2": "Koliko se često {topic} mijenja?",
+  "a2": "U ritmu prognoze uživo, dakle otprilike svakoga sata, i redoslijed se doista miče: grad u unutrašnjosti koji poslijepodne brzo raste prestiže obalni koji je vodio cijelo jutro. Pročitana dvaput u danu daje dva različita popisa.",
+  "q3": "Odakle dolazi temperatura iza {topic}?",
+  "a3": "Iz globalnih numeričkih modela vremena koji stižu preko Open-Meteo, pri čemu model MET Norway uskače kada je Open-Meteo prigušen. Oba se računaju na točnoj zemljopisnoj širini i dužini svakoga grada, pa velika aglomeracija i malo mjesto uz nju dobivaju vlastite brojke."
+ },
+ "cold": {
+  "q1": "Što mjeri ljestvica {topic}?",
+  "a1": "Trenutnu temperaturu zraka u °C, od najhladnije — obrnutu stranu ljestvice vrućine, iz istoga polja. To je temperatura vani u trenutku dok čitate, a ne noćni minimum: najhladniji sat zimskoga dana pada obično u zoru, pa podnevna ljestvica i ona prije svanuća izgledaju prilično različito.",
+  "q2": "Koliko se često {topic} mijenja?",
+  "a2": "Svakoga sata, zajedno s prognozom uživo. Ljestvice hladnoće idu prije dnevnim nego tjednim ritmom, jer se najdublja hladnoća preko noći skuplja u zaklonjenim dolinama i razilazi sat-dva nakon izlaska sunca.",
+  "q3": "Odakle dolazi temperatura iza {topic}?",
+  "a3": "Iz istih globalnih modela koji pogone svaku prognozu na Weathervio, preko Open-Meteo, s MET Norway kao pričuvom. Visoke doline i udoline obično pobjeđuju, a budući da se svaki grad računa na vlastitim koordinatama, a ne po regionalnom prosjeku, te hladne jame ne budu zaglađene."
+ },
+ "wind": {
+  "q1": "Što mjeri ljestvica {topic}?",
+  "a1": "Brzinu ustaljenog vjetra u km/h kod svakoga grada upravo sada — postojan vjetar, a ne vršni udar, koji obično bude za trećinu do polovicu viši. Slaže se od najjačeg, pa izložena obala pod istom olujom stoji u pravilu iznad grada u unutrašnjosti.",
+  "q2": "Koliko se često {topic} mijenja?",
+  "a2": "Svakoga sata. Vjetar je od ovih ljestvica najpokretljiviji: fronta koja prelazi preko zemlje presloži cijeli popis u nekoliko sati dok prolazi, a onaj tko vodi uz doručak navečer je često daleko od vrha.",
+  "q3": "Odakle dolazi brzina vjetra iza {topic}?",
+  "a3": "Iz globalnih modela preko Open-Meteo, s visokorezolucijskim modelom MET Norway ondje gdje pokriva područje — što kod vjetra teži više nego kod većine polja, jer ga vodi reljef, a gruba mreža zagladi upravo one doline i rtove koji ga ubrzavaju."
+ },
+ "uv": {
+  "q1": "Što mjeri ljestvica {topic}?",
+  "a1": "UV indeks u njegovu dnevnom maksimumu — vrhunac koji sunce dosegne oko pravog podneva, a ne vrijednost u trenutku kad otvorite stranicu. To je namjerno: broj po kojem se isplati planirati jest onaj kojemu ćete biti izloženi sredinom dana, a dok postane mjerljiv, izloženost se već dogodila.",
+  "q2": "Koliko se često {topic} mijenja?",
+  "a2": "Vrhunac je dnevni broj, osvježavan u satnom ciklusu prognoze kako se naoblaka u modelu mijenja. Iz dana u dan pomiče se s godišnjim dobom i visinom sunca, pa ljestvica leži mnogo mirnije od popisa vjetra ili kiše.",
+  "q3": "Odakle dolazi UV indeks iza {topic}?",
+  "a3": "Iz prognostičkih modela preko Open-Meteo, koji ga izvode iz visine sunca, ozonskog stupca i modelirane naoblake. Nadmorska visina podiže ga osjetno — grubo za desetinu na svakih tisuću metara — i zato planinska mjesta stoje iznad obalnih na istoj širini."
+ },
+ "aqi": {
+  "q1": "Što mjeri ljestvica {topic}?",
+  "a1": "Kvalitetu zraka na ljestvici US AQI, indeksu od 0 do 500 koji uzima u tom času najgoru onečišćujuću tvar — obično sitne čestice ili ozon — i javlja upravo nju. Grad tako može voditi ovu ljestvicu u ljetno ozonsko poslijepodne i povesti je opet zimi zbog dima od drva, iz posve drugih razloga.",
+  "q2": "Koliko se često {topic} mijenja?",
+  "a2": "Svakoga sata. Kvaliteta zraka ima izražen dnevni hod: promet vrhuni ujutro i navečer, ozon se nakuplja kroz sunčano poslijepodne, a zimska inverzija zna sve zadržati danima a da se ljestvica jedva pomakne.",
+  "q3": "Odakle dolaze podaci o zraku iza {topic}?",
+  "a3": "Iz Copernicus CAMS, europske službe za praćenje atmosfere, isporučeni preko API-ja za kvalitetu zraka Open-Meteo. To su modelirane koncentracije na mreži, a ne očitanja određenog mjerila uz cestu: opisuju zrak nad gradom, a ne zrak na jednom njegovu raskrižju."
+ },
+ "pollen": {
+  "q1": "Što mjeri ljestvica {topic}?",
+  "a1": "Koncentraciju peludi u zraku iz peludnog modela CAMS, od najviše. Pokriva glavne alergene svojte sezone — brezu i drugo drveće u proljeće, trave u rano ljeto, ambroziju i pelin kasno — pa se grad na čelu mijenja ne samo po količini nego i po tome koja ga pelud ondje postavlja.",
+  "q2": "Koliko se često {topic} mijenja?",
+  "a2": "Svakoga sata u ciklusu prognoze, premda ispod teče sezonski ritam. Unutar dana najviše nose suha topla poslijepodneva s laganim povjetarcem; kiša ispere zrak u roku od sata i može grad spustiti za nekoliko mjesta.",
+  "q3": "Odakle dolaze podaci o peludi iza {topic}?",
+  "a3": "Iz europskoga peludnog modela CAMS preko Open-Meteo, jedinog izvora u ovom nizu koji nosi pelud: MET Norway je ne modelira. Peludna domena CAMS-a jest Europa, pa ljestvica ima smisla za europske gradove, a drugdje je tanka ili prazna."
+ },
+ "dust": {
+  "q1": "Što mjeri ljestvica {topic}?",
+  "a1": "Koncentraciju pustinjske prašine u µg/m³ — samu modeliranu mineralnu prašinu, a ne ukupni PM10. Upravo je u tome smisao ove stranice: PM10 baca prašinu na istu hrpu s česticama iz prometa i izgaranja, pa grad može imati loš PM10 i gotovo nimalo prašine, ili ležati pod pravim prašinskim perjanicom koju opći indeks onečišćenja jedva zabilježi kao neuobičajen.",
+  "q2": "Koliko se često {topic} mijenja?",
+  "a2": "Svakoga sata. Prašinska epizoda putujući je događaj, a ne mjesno stanje: perjanica podignuta s pustinje zna preko noći prijeći more, na dan-dva postaviti nekoliko gradova na čelo ljestvice i do kraja tjedna nestati.",
+  "q3": "Odakle dolaze podaci o prašini iza {topic}?",
+  "a3": "Iz polja prašine Copernicus CAMS preko API-ja za kvalitetu zraka Open-Meteo — istoga modela koji prati saharsku prašinu nad Sredozemljem. Budući da je riječ o modelu, a ne o mjernoj mreži, pokriva i sama izvorišna područja, gdje je prizemnih instrumenata malo."
+ },
+ "rain": {
+  "q1": "Što mjeri ljestvica {topic}?",
+  "a1": "Najjaču pojedinačnu četvrt sata kiše koja se očekuje u otprilike sljedeća tri sata, u milimetrima — vršni pljusak, a ne zbroj za razdoblje. Očitava se iz 15-minutnog niza oborine u modelu, pa grad kojem predstoji jedan žestok desetominutni pljusak stoji iznad onoga gdje se cijelo poslijepodne očekuje ravnomjerna slaba kiša.",
+  "q2": "Koliko se često {topic} mijenja?",
+  "a2": "Svakoga sata, i to je najpromjenjivija ljestvica na stranici. Konvektivna ćelija ne živi ni sat; nad gradom koji sada vodi pri sljedećem osvježavanju možda ne padne ništa, dok se dotad suho mjesto popelo na prvo mjesto.",
+  "q3": "Odakle dolazi prognoza kiše iza {topic}?",
+  "a3": "Iz 15-minutnih polja oborine prognostičkih modela preko Open-Meteo. Ta razlučivost nije dostupna za svaki model ni za svaku regiju, pa je ljestvica najoštrija ondje gdje područje pokriva visokorezolucijski lokalni model, a grublja ondje gdje doseže samo globalni."
+ },
+ "snow": {
+  "q1": "Što mjeri ljestvica {topic}?",
+  "a1": "Svježi snijeg u centimetrima zbrojen kroz prozor od sedam dana — koliko je novoga snijega palo, a ne koliko je dubok pokrivač na tlu. Središte s dva metra podloge i mirnim tjednom stoji ispod mjesta koje je upravo preko noći dobilo 20 cm, i za pitanje ove stranice to je točan odgovor.",
+  "q2": "Koliko se često {topic} mijenja?",
+  "a2": "Svakoga sata u ciklusu prognoze, ali prozor od sedam dana čini je sporom: jedna jedina oluja zna grad držati na vrhu nekoliko dana, a popis se uistinu prevrne tek dolaskom sljedećega sustava.",
+  "q3": "Odakle dolazi snijeg iza {topic}?",
+  "a3": "Iz prognostičkih modela preko Open-Meteo, s MET Norway ondje gdje pokriva područje — što u planinama ima težinu, jer snijeg strmo ovisi o nadmorskoj visini, a gruba mreža cijelu dolinu stavi na jednu kotu koju ona nema."
+ },
+ "warmNight": {
+  "q1": "Što mjeri ljestvica {topic}?",
+  "a1": "Noćni minimum u °C, od najtoplijeg — prag ispod kojega grad ne siđe, umjesto maksimuma koji dosegne. Tropska noć, po dogovoru ona koja se drži iznad 20 °C, broj je koji odlučuje spavaju li ljudi, i jedina mjera vrućine koju dnevni maksimum nikada ne pokaže.",
+  "q2": "Koliko se često {topic} mijenja?",
+  "a2": "Osvježava se svakoga sata s prognozom, ali broj u podlozi odnosi se na jednu noć. Njegova se ljestvica miče sporije od popisa dnevne vrućine: gusto izgrađena središta i obale drže toplinu noć za noći, dok se mjesta u unutrašnjosti pouzdano ohlade.",
+  "q3": "Odakle dolazi minimalna temperatura iza {topic}?",
+  "a3": "Iz globalnih modela preko Open-Meteo, MET Norway kao pričuva, na vlastitim koordinatama svakoga grada. Napomena: riječ je o modeliranoj vrijednosti za točku, a ne o očitanju s gradskoga krova, pa su najoštriji učinci gradskoga toplinskog otoka podcijenjeni."
+ },
+ "feels": {
+  "q1": "Što mjeri ljestvica {topic}?",
+  "a1": "Osjetnu temperaturu u °C — kakav zrak djeluje kada se uračunaju vlaga, vjetar i zračenje, a ne što pokazuje termometar u hladu. U vlažnoj vrućini osjetna vrijednost leži znatno iznad stvarne temperature, jer znoj slabo isparava kada je zrak ionako blizu zasićenja.",
+  "q2": "Koliko se često {topic} mijenja?",
+  "a2": "Svakoga sata. Od ljestvice čiste temperature može se razići tijekom jednog jedinog poslijepodneva: kada zapuše jači maestral, osjetna vrijednost padne dok izmjerena temperatura drži — obalni grad tako klizne niz ovaj popis a da se nije ohladio ni za stupanj.",
+  "q3": "Odakle dolazi osjetna temperatura iza {topic}?",
+  "a3": "Računaju je prognostički modeli iz temperature, relativne vlage, brzine vjetra i zračenja, a isporučuje je Open-Meteo. Budući da četiri polja slaže u jedan broj, može biti visoka iz posve različitih razloga kod dvaju gradova koji na ljestvici stoje jedan uz drugoga."
+ },
+ "mugginess": {
+  "q1": "Što mjeri ljestvica {topic}?",
+  "a1": "Rosište u °C, a ne relativnu vlagu — i na toj razlici stranica počiva. Relativna vlaga omjer je koji noću raste već samo zato što se zrak hladi; 90 % u zoru može biti posve ugodno. Rosište mjeri koliko vode zrak doista drži: iznad otprilike 20 °C postaje sparno, što god termometar govorio.",
+  "q2": "Koliko se često {topic} mijenja?",
+  "a2": "Svakoga sata. Rosište je kroz dan mnogo postojanije od relativne vlage, pa ova ljestvica prije klizi nego skače: mijenja se kada se promijeni zračna masa, obično s frontom ili morskim povjetarcem, a ne naprosto zato što je sunce zašlo.",
+  "q3": "Odakle dolazi rosište iza {topic}?",
+  "a3": "Izvodi se ovdje iz modelske temperature i relativne vlage za svaki grad, uobičajenom Magnusovom formulom, na podacima iz Open-Meteo s MET Norway kao pričuvom. Računa se, dakle, na vlastitim koordinatama svakoga grada, a ne čita s regionalne karte."
+ },
+ "sea": {
+  "q1": "Što mjeri ljestvica {topic}?",
+  "a1": "Temperaturu morske površine u °C u vodi pred svakim obalnim gradom — temperaturu za kupanje, od najtoplije. Gradovi u unutrašnjosti ne nose nikakvu morsku vrijednost i s popisa ispadaju posve, pa je ova ljestvica obalna crta, a ne država.",
+  "q2": "Koliko se često {topic} mijenja?",
+  "a2": "Osvježava se svakoga sata, ali se miče polako, jer voda ima daleko veći toplinski kapacitet od zraka. Temperatura mora kasni za godišnjim dobom otprilike mjesec dana — zato kasno ljeto pobjeđuje vrhunac ljeta za kupanje, i zato se jedan vrući tjedan ovdje jedva osjeti.",
+  "q3": "Odakle dolazi temperatura mora iza {topic}?",
+  "a3": "Iz morske prognostičke mreže preko Open-Meteo, uzeta u vlastitoj točki svakoga obalnog grada. Riječ je o temperaturi otvorene površinske vode blizu grada, a ne određene zatvorene uvale, koja u miran sunčan dan zna biti nekoliko stupnjeva toplija."
+ },
+ "sun": {
+  "q1": "Što mjeri ljestvica {topic}?",
+  "a1": "Sate jarkoga sunca očekivane danas, od najduljih. Broji se vrijeme s izravnim suncem, a ne odsutnost oblaka, pa dan s tankom visokom naoblakom još može proći dobro, dok kraći dan pod niskim zatvorenim pokrovom završi blizu nule.",
+  "q2": "Koliko se često {topic} mijenja?",
+  "a2": "Osvježava se svakoga sata, ali broj je dnevni zbroj i tijekom dana se slegne umjesto da se njiše. Kroz godinu ljestvicu određuje duljina dana koliko i naoblaka — usred ljeta sjeverni grad zna nadmašiti sredozemni.",
+  "q3": "Odakle dolazi trajanje sunčeva sjaja iza {topic}?",
+  "a3": "Iz dnevnoga polja trajanja sunčeva sjaja u prognostičkim modelima preko Open-Meteo, izračunatoga na koordinatama svakoga grada. Riječ je o modeliranoj veličini izvedenoj iz zračenja i naoblake, a ne o očitanju heliografa."
+ },
+ "fire": {
+  "q1": "Što mjeri ljestvica {topic}?",
+  "a1": "Složeni pokazatelj opasnosti od požara od 0–100 sastavljen od četiriju sastojaka: dnevnoga maksimuma temperature, minimuma relativne vlage, maksimuma brzine vjetra i broja dana od posljednje znatnije kiše. Nijedan od njih sam ne otvara požarnu sezonu, i baš se zato spajaju umjesto da se rangiraju odvojeno.",
+  "q2": "Koliko se često {topic} mijenja?",
+  "a2": "Svakoga sata u ciklusu prognoze, ali s pamćenjem: budući da dani bez kiše ulaze u pokazatelj, krajolik koji se suši tjednima ostaje visoko i u miran dan, a jedan jedini mokar dan pokazatelj oštro povuče prema dolje.",
+  "q3": "Odakle dolaze ulazi iza {topic}?",
+  "a3": "Sva četiri dolaze iz prognostičkih modela preko Open-Meteo i u pokazatelj se slažu ovdje, a ne uzvodno. Pojasevi su čvrsti — 20 umjerena, 40 visoka, 60 vrlo visoka, 80 ekstremna — pa se vrijednost može usporediti između dviju država, što nacionalni požarni indeks ne dopušta."
+ },
+ "drought": {
+  "q1": "Što mjeri ljestvica {topic}?",
+  "a1": "Broj dana od posljednje znatnije kiše — barem jednog milimetra — brojenih unatrag od sada i poredanih od najduljeg. Rosulja koja pokvasi pločnik ne poništava brojanje, jer ni ona ne dopire do zone korijenja.",
+  "q2": "Koliko se često {topic} mijenja?",
+  "a2": "Svakoga sata, premda je ljestvica suše po naravi spora: grad se po njoj penje dan po dan, a napusti je u jedno jedino poslijepodne. Redoslijed se zato obično drži tjednima, a onda se naglo presloži kada napokon prijeđe fronta.",
+  "q3": "Odakle dolazi povijest oborine iza {topic}?",
+  "a3": "Iz nedavnoga tijeka oborine u prognostičkim modelima preko Open-Meteo, na vlastitim koordinatama svakoga grada. Brojanje teče kroz omeđen nedavni prozor, a ne kroz cijelu godinu, pa opisuje sušno razdoblje koje traje, a ne sezonski manjak oborine."
+ },
+ "windChill": {
+  "q1": "Što mjeri ljestvica {topic}?",
+  "a1": "Osjetnu temperaturu u °C, od najhladnije — koliko hladan zrak djeluje na otkrivenu kožu kada se uračuna vjetar. Zrak u gibanju otkida tanak topli sloj koji tijelo održava, pa −5 °C uz oštar vjetar oduzimaju koži toplinu otprilike jednako brzo kao −15 °C u zatišju.",
+  "q2": "Koliko se često {topic} mijenja?",
+  "a2": "Svakoga sata, i miče se s vjetrom, a ne s temperaturom. Ako hladna noć utihne, vrijednosti ove ljestvice mogu porasti za deset stupnjeva a da se termometar uopće ne pomakne — baš je zato ljestvica čiste hladnoće zasebna stranica.",
+  "q3": "Odakle dolazi vrijednost vjetrovnog rashlađivanja iza {topic}?",
+  "a3": "Riječ je o osjetnoj temperaturi koju prognostički modeli računaju iz temperature, vjetra i vlage, isporučenoj preko Open-Meteo s MET Norway kao pričuvom. Osjetljiv je ulaz brzina vjetra, jako ovisna o reljefu: ovdje dakle visokorezolucijski model ima težinu."
+ },
+ "frost": {
+  "q1": "Što mjeri ljestvica {topic}?",
+  "a1": "Noćni minimum u °C, od najhladnijeg — isto polje koje ljestvica tropskih noći slaže obrnuto. Za mraz nije bitan dnevni prosjek nego prelazi li minimum nulu, jer upravo taj prag šteti cvatu i puca cijevi.",
+  "q2": "Koliko se često {topic} mijenja?",
+  "a2": "Osvježava se svakoga sata, ali broj opisuje noć koja dolazi, pa je razuman trenutak za čitanje večer prije. Vedre, mirne noći daju najoštriji mraz; sloj naoblake ili povjetarac znaju grad zadržati nekoliko stupnjeva iznad susjeda.",
+  "q3": "Odakle dolazi minimalna temperatura iza {topic}?",
+  "a3": "Iz globalnih modela preko Open-Meteo, s MET Norway kao pričuvom, na koordinatama svakoga grada. Prizemni mraz može nastupiti dok temperatura zraka ostaje stupanj-dva iznad nule: ova je ljestvica dakle putokaz za minimume zraka, a ne prognoza inja na travi."
+ },
+ "fog": {
+  "q1": "Što mjeri ljestvica {topic}?",
+  "a1": "Vodoravnu vidljivost u metrima, od najmanje — jedinu ljestvicu na stranici u kojoj pobjeđuje mali broj. Ispod 1000 m po dogovoru se broji kao magla, ispod 200 m kao gusta magla i kao prag od kojega smetnje na cesti i u zračnoj luci počinju ozbiljno.",
+  "q2": "Koliko se često {topic} mijenja?",
+  "a2": "Svakoga sata, a magla je u tome neobično nagla: riječna dolina zna prijeći iz vedrine u 100 m unutar sata nakon zalaska i jednako se brzo dići sredinom prijepodneva. Ljestvica pročitana u 08:00 i ona u 11:00 mogu nemati gotovo nijedan zajednički grad.",
+  "q3": "Odakle dolazi vidljivost iza {topic}?",
+  "a3": "Iz polja vidljivosti u prognostičkim modelima preko Open-Meteo, na vlastitim koordinatama svakoga grada. Magla je izrazito mjesna — dno doline može biti na 50 m dok je obronak iznad vedar — pa modelirana vrijednost s mreže služi kao putokaz za okolicu, a ne kao očitanje u zračnoj luci."
+ }
+}
