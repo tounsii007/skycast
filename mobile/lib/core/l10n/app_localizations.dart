@@ -6070,7 +6070,7 @@ const Map<String, Map<String, String>> _strings = {
     'pro.fog': 'Sis riski',
     'pro.now': 'şimdi',
     'pro.peak': 'zirve',
-    'pro.hubWind': 'Göbek rüzgarı',
+    'pro.hubWind': 'Göbek rüzgârı',
     'pro.prevailing': 'Hâkim',
     'pro.frostRisk': 'Don riski',
     'pro.spray': 'Püskürtme uygun',
