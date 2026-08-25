@@ -351,6 +351,14 @@
     "leadCity": "La plus longue série sans pluie du Brésil est à {city}, désormais {value} jours depuis la dernière vraie pluie. Le sertão du Nordeste vit avec cela : un intérieur semi-aride grand comme la France, où les pluies manquent assez souvent pour que toute la région soit organisée autour de cette éventualité. {count} villes classées par jours sans pluie.",
     "leadEmpty": "La sécheresse du Nordeste de 2012 à 2018 a duré six ans et vidé les réservoirs de neuf États. Dès l'arrivée des relevés, ce classement montrera la série en cours ville par ville, en comptant les jours depuis le dernier millimètre."
   },
+  "dry-spell-chile": {
+    "title": "Sécheresse au Chili — classement en direct",
+    "label": "Chili",
+    "metaTitle": "Sécheresse au Chili — la plus longue période sans pluie",
+    "metaDesc": "Classement de la sécheresse en direct pour le Chili : où il n'a pas plu depuis le plus longtemps, de l'Atacama à la vallée centrale jusqu'au sud pluvieux, mis à jour chaque heure.",
+    "leadCity": "La plus longue période sèche du Chili se joue à {city}, avec {value} jours depuis la dernière vraie pluie. Aucun pays n'étire ainsi son gradient de pluie : au nord, l'Atacama peut passer des années entre deux averses, Santiago dépend d'une poignée de fronts d'hiver et Valdivia reçoit plus de deux mètres par an, si bien que quinze jours secs sont anodins à un bout de la carte et inquiétants à l'autre. {count} villes classées par jours sans pluie.",
+    "leadEmpty": "Le Chili central accumule un déficit de pluie depuis 2010, la plus longue sécheresse de ses relevés, et les retenues qui alimentent Santiago ne se sont pas remplies depuis. Dès que les relevés arrivent, ce classement suit la période en cours ville par ville, en comptant les jours depuis le dernier millimètre."
+  },
   "dry-spell-iran": {
     "title": "Sécheresse en Iran — classement en direct",
     "label": "Iran",
@@ -366,6 +374,14 @@
     "metaDesc": "Classement de la sécheresse en direct pour le Mexique : où il n'a pas plu depuis le plus longtemps, du désert de Chihuahua aux hauts plateaux centraux, actualisé toutes les heures.",
     "leadCity": "La plus longue série sans pluie du Mexique est à {city}, {value} jours depuis la dernière vraie pluie. Au nord du tropique du Cancer le pays est désertique, et la saison sèche y court de novembre jusqu'en juin — la question n'est pas s'il fera sec, mais jusqu'où dans l'été l'attente se prolongera. {count} villes classées par jours sans pluie.",
     "leadEmpty": "Deux tiers du Mexique sont arides ou semi-arides, et les réservoirs qui alimentent Monterrey et le Bajío se remplissent lors d'une saison des pluies de quelques mois seulement. Dès l'arrivée des relevés, ce classement comptera les jours depuis le dernier millimètre, ville par ville."
+  },
+  "dry-spell-morocco": {
+    "title": "Sécheresse au Maroc — classement en direct",
+    "label": "Maroc",
+    "metaTitle": "Sécheresse au Maroc — la plus longue période sans pluie",
+    "metaDesc": "Classement de la sécheresse en direct pour le Maroc : où il n'a pas plu depuis le plus longtemps, des plaines atlantiques au sud présaharien en passant par l'Atlas, mis à jour chaque heure.",
+    "leadCity": "La plus longue période sèche du Maroc se joue à {city}, avec {value} jours depuis la dernière vraie pluie. Le pays reçoit sa pluie dans une seule fenêtre hivernale venue de l'Atlantique, et la neige tombée sur le Haut Atlas décide, des mois plus tard, de ce que l'Oum Er-Rbia et le Sebou descendent vers les plaines. {count} villes classées par jours sans pluie.",
+    "leadEmpty": "Une série d'hivers secs a fait tomber Al Massira, deuxième retenue du pays, à quelques pour cent de sa capacité, et la récolte céréalière a suivi. Dès que les relevés arrivent, ce classement suit la période en cours ville par ville, en comptant les jours depuis le dernier millimètre."
   },
   "dry-spell-pakistan": {
     "title": "Sécheresse au Pakistan — classement en direct",
@@ -543,6 +559,14 @@
     "leadCity": "{city} enregistre la plus mauvaise visibilité d'Allemagne cette heure-ci, tombée à {valueKm} km. L'air froid s'accumule dans la plaine du Rhin supérieur et dans le bassin du Danube autour d'Ulm et de Ratisbonne, et une fois le Hochnebel de novembre refermé sur l'avant-pays alpin, il peut tenir toute la journée ; {count} lieux sont classés ici et le tableau est reconstruit chaque heure.",
     "leadEmpty": "Où l'Allemagne perd-elle la vue en premier — dans la plaine du Rhin ou dans le bassin du Danube en aval d'Ulm ? Dès l'arrivée des relevés de visibilité, ce classement trie Munich, Cologne, Fribourg-en-Brisgau, Ratisbonne et Brême, du plus bouché au plus dégagé."
   },
+  "fog-india": {
+    "title": "Brouillard en Inde — classement des visibilités",
+    "label": "Inde",
+    "metaTitle": "Brouillard en Inde — la plus faible visibilité du moment",
+    "metaDesc": "Où l'Inde est dans le brouillard en ce moment : classement des visibilités en direct, de la plaine indo-gangétique à la vallée du Brahmapoutre, actualisé chaque heure.",
+    "leadCity": "La visibilité est tombée à {valueKm} km à {city}, la plus mauvaise de toute l'Inde en ce moment. De décembre à février, une inversion coiffe la plaine indo-gangétique et retient un air froid et humide que la fumée et la poussière rendent opaque — les pistes de Delhi et les horaires du Northern Railway lâchent les premiers ; {count} lieux sont classés ici et le tableau est reconstruit chaque heure.",
+    "leadEmpty": "Le brouillard est-il le plus épais sur la plaine du Pendjab aujourd'hui, ou atteint-il déjà le Bihar et l'Assam ? Dès l'arrivée des relevés de visibilité, ce classement trie Delhi, Lucknow, Kanpur, Patna et Amritsar, du plus bouché au plus dégagé."
+  },
   "fog-italy": {
     "title": "Brouillard en Italie — classement des visibilités",
     "label": "Italie",
@@ -551,6 +575,14 @@
     "leadCity": "En Italie, personne ne voit moins loin qu'à {city} à cette heure : la visibilité y est tombée à {valueKm} km. La plaine du Pô piège l'air humide entre les Alpes et les Apennins des jours durant, de Turin à Milan et Bologne jusqu'aux lagunes de Vénétie, et {count} villes sont classées ci-dessous, retriées chaque heure.",
     "leadEmpty": "Jusqu'où le brouillard remonte-t-il la plaine du Pô aujourd'hui — jusqu'à Turin, ou seulement la Vénétie ? Quand les relevés de visibilité arriveront, ce classement placera Milan, Bologne, Turin, Venise et Parme dans l'ordre, du plus bouché au plus dégagé."
   },
+  "fog-uae": {
+    "title": "Brouillard aux Émirats arabes unis — classement des visibilités",
+    "label": "Émirats arabes unis",
+    "metaTitle": "Brouillard aux Émirats — la plus faible visibilité du moment",
+    "metaDesc": "Où les Émirats sont dans le brouillard en ce moment : classement des visibilités en direct, de la côte du Golfe à Al Ain et à l'intérieur, actualisé chaque heure.",
+    "leadCity": "La visibilité est tombée à {valueKm} km à {city}, la plus mauvaise de tous les Émirats en ce moment. L'air qui se charge d'humidité au-dessus du Golfe pendant la journée se refroidit vite sur le désert après minuit, et d'octobre à mars le brouillard qui en naît peut fermer la Sheikh Zayed Road et bloquer les pistes d'Abou Dhabi et de Dubaï jusqu'à ce que le soleil le dissipe ; {count} lieux sont classés ici et le tableau est reconstruit chaque heure.",
+    "leadEmpty": "Le brouillard atteindra-t-il les villes côtières ce matin, ou tiendra-t-il sur l'intérieur autour d'Al Ain ? Dès l'arrivée des relevés de visibilité, ce classement trie Abou Dhabi, Dubaï, Charjah, Al Ain et Ras el Khaïmah, du plus bouché au plus dégagé."
+  },
   "fog-uk": {
     "title": "Brouillard au Royaume-Uni — classement des visibilités",
     "label": "Royaume-Uni",
@@ -558,6 +590,22 @@
     "metaDesc": "Classement des visibilités en direct pour le Royaume-Uni : quelles villes sont dans le brouillard en ce moment, du brouillard de rayonnement au haar de la mer du Nord.",
     "leadCity": "La visibilité est tombée à {valueKm} km à {city}, la plus faible du Royaume-Uni en ce moment. Les nuits calmes remplissent d'abord les vallées de la Tamise, de la Severn et de la Trent, tandis que le haar, brouillard d'advection, s'invite depuis la mer du Nord sur la côte est en toute saison ; les {count} lieux les plus bouchés sont listés ci-dessous, actualisés chaque heure.",
     "leadEmpty": "Le brouillard est-il le plus dense dans les vallées fluviales aujourd'hui, ou le haar s'est-il posé sur la côte est ? Dès l'arrivée des relevés de visibilité, ce classement ordonne Londres, Manchester, Bristol, York et Aberdeen, du plus bouché au plus dégagé."
+  },
+  "frost-brazil": {
+    "title": "Gel au Brésil — classement en direct",
+    "label": "Brésil",
+    "metaTitle": "Gel au Brésil — les nuits les plus froides en direct",
+    "metaDesc": "Classement du gel en direct pour le Brésil : où le minimum de cette nuit descend le plus bas, dans les États du sud et la ceinture caféière, actualisé toutes les heures.",
+    "leadCity": "La nuit la plus froide au Brésil en ce moment est à {city}, avec un minimum de {value} °C. Le gel est ici un événement économique autant que météorologique : l'air froid poussé depuis la Patagonie derrière un front atteint la ceinture caféière du Paraná, de São Paulo et du Minas Gerais, et une forte geada a plus d'une fois fait bouger le cours mondial du café. {count} villes, actualisé toutes les heures.",
+    "leadEmpty": "Le Brésil est un pays tropical avec un problème de gel : le plateau du sud se tient assez haut, et assez loin de l'équateur, pour qu'un front froid venu du sud fasse passer la ceinture caféière sous zéro. Dès que les relevés arrivent, le classement trie Curitiba, Porto Alegre, São Paulo, Belo Horizonte et d'autres selon le minimum nocturne."
+  },
+  "frost-france": {
+    "title": "Gel en France — classement en direct",
+    "label": "France",
+    "metaTitle": "Gel en France — les nuits les plus froides en direct",
+    "metaDesc": "Classement du gel en direct pour la France : où le minimum de cette nuit descend le plus bas, des vallées de l'est aux vignobles, actualisé toutes les heures.",
+    "leadCity": "La nuit la plus froide en France en ce moment est à {city}, avec un minimum de {value} °C. Le gel qui compte vraiment ici est le gel tardif : une nuit d'avril sous zéro, après le débourrement, coûte plus cher qu'un hiver entier de fortes gelées, et c'est pourquoi les vignerons allument des bougies entre les rangs quand une nuit claire et calme est annoncée. {count} villes, actualisé toutes les heures.",
+    "leadEmpty": "Une gelée française se juge à sa date, pas à son intensité. Un janvier sous zéro n'a rien d'exceptionnel ; le même relevé en avril, après le débourrement, fait la différence entre un millésime et une perte sèche. Dès que les relevés arrivent, le classement trie Paris, Lyon, Strasbourg, Clermont-Ferrand et d'autres selon le minimum nocturne."
   },
   "frost-germany": {
     "title": "Gelées en Allemagne — classement en direct",
@@ -582,6 +630,22 @@
     "metaDesc": "Classement du gel en direct pour la Norvège : où la minimale nocturne descend le plus bas, des vallées intérieures où l'air froid s'accumule aux plateaux du nord, actualisé chaque heure.",
     "leadCity": "Le gel le plus dur de Norvège cette nuit est à {city}, où la minimale atteint {value} °C. L'air froid est lourd et la Norvège est faite de vallées : par nuit claire et sans vent, il descend les pentes et se dépose au fond, et c'est pourquoi les records sont à l'intérieur et jamais sur la côte. {count} localités classées par minimale nocturne.",
     "leadEmpty": "Le record de froid norvégien, −51,4 °C, a été établi à Karasjok le jour de l'An 1886 exactement ainsi : nuit claire, pas de vent, et un fond de vallée où le froid a pu s'accumuler. Les minimales de la nuit seront classées dès l'arrivée des prévisions."
+  },
+  "frost-spain": {
+    "title": "Gel en Espagne — classement en direct",
+    "label": "Espagne",
+    "metaTitle": "Gel en Espagne — les nuits les plus froides en direct",
+    "metaDesc": "Classement du gel en direct pour l'Espagne : où le minimum de cette nuit descend le plus bas, de la Meseta au littoral, actualisé toutes les heures.",
+    "leadCity": "La nuit la plus froide en Espagne en ce moment est à {city}, avec un minimum de {value} °C. Le froid espagnol est affaire d'altitude et non de latitude : la Meseta qui occupe le centre du pays se tient à six ou sept cents mètres et, par une nuit d'hiver claire et calme, rayonne sa chaleur droit vers l'espace tandis que le littoral, sur le même parallèle, ne descend presque pas. {count} villes, actualisé toutes les heures.",
+    "leadEmpty": "L'Espagne continentale est un haut plateau bordé d'un liseré de côte, et les deux n'ont pas le même hiver : Teruel et Molina de Aragón enregistrent les relevés les plus bas de la péninsule quand Málaga se tient dix degrés au-dessus la même nuit. Dès que les relevés arrivent, le classement trie Madrid, Burgos, Saragosse, Valladolid et d'autres selon le minimum nocturne."
+  },
+  "frost-turkey": {
+    "title": "Gel en Turquie — classement en direct",
+    "label": "Turquie",
+    "metaTitle": "Gel en Turquie — les nuits les plus froides en direct",
+    "metaDesc": "Classement du gel en direct pour la Turquie : où le minimum de cette nuit descend le plus bas, de l'Anatolie orientale au littoral égéen, actualisé toutes les heures.",
+    "leadCity": "La nuit la plus froide en Turquie en ce moment est à {city}, avec un minimum de {value} °C. L'Anatolie orientale est la surprise pour qui se représente la Turquie en pays méditerranéen : Erzurum et Kars culminent près de deux mille mètres et passent l'hiver dans un froid véritablement subarctique, tandis que la côte égéenne ne voit presque jamais de gelée. {count} villes, actualisé toutes les heures.",
+    "leadEmpty": "La Turquie tient un littoral méditerranéen et un plateau subarctique à l'intérieur d'une même frontière, et l'hiver les deux ne sont guère le même pays. Dès que les relevés arrivent, le classement trie Istanbul, Ankara, Erzurum, Konya et d'autres selon le minimum nocturne."
   },
   "frost-uk": {
     "title": "Gelées au Royaume-Uni — classement en direct",
@@ -1823,6 +1887,14 @@
     "leadCity": "La Méditerranée est la plus chaude au large de {city}, à {value} °C. L'eau de baignade du littoral sud, abrité, garde d'ordinaire sa chaleur le plus longtemps, tandis que le meltem, qui souffle du nord, peut brasser les baies exposées vers Chrysochou ; {count} localités côtières sont classées ici, retriées chaque heure.",
     "leadEmpty": "Quelle est la température de la Méditerranée autour de Chypre aujourd'hui — du côté des stations du sud ou des baies de l'ouest ? Dès l'arrivée des premiers relevés, ce classement place Limassol, Larnaca, Ayia Napa, Protaras et Paphos par température de la mer."
   },
+  "sea-temperature-egypt": {
+    "title": "Température de la mer en Égypte — classement en direct",
+    "label": "Égypte",
+    "metaTitle": "Température de la mer en Égypte — l'eau de baignade la plus chaude en direct",
+    "metaDesc": "Classement en direct de la température de la mer pour l'Égypte : où l'eau est la plus chaude en ce moment, sur les côtes méditerranéenne et de la mer Rouge, actualisé toutes les heures.",
+    "leadCity": "L'eau la plus chaude d'Égypte se trouve en ce moment au large de {city}, à {value} °C. L'Égypte est un cas rare : un pays sur deux mers qui ne se comportent pas de la même façon. La mer Rouge dépasse la Méditerranée de plusieurs degrés et ne se refroidit presque pas en hiver, et c'est pourquoi la saison de plongée n'y ferme jamais vraiment. {count} villes côtières, actualisé toutes les heures.",
+    "leadEmpty": "Alexandrie et Hurghada sont dans le même pays et dans des eaux différentes : la Méditerranée se refroidit tout l'hiver, la mer Rouge à peine. Dès que les relevés arrivent, ce classement trie les villes côtières égyptiennes par température de l'eau ; celles de l'intérieur n'ont aucune valeur marine et disparaissent de la liste."
+  },
   "sea-temperature-greece": {
     "title": "Température de la mer en Grèce — classement en direct",
     "label": "Grèce",
@@ -1854,6 +1926,14 @@
     "metaDesc": "Classement de la température de la mer en direct pour l'Espagne : où l'eau de baignade est la plus chaude en ce moment, de la Méditerranée aux Canaries, actualisé chaque heure.",
     "leadCity": "L'eau de baignade la plus chaude d'Espagne se trouve en ce moment à {city}, à {value} °C. De la côte méditerranéenne aux îles Canaries, ce classement en direct recense les {count} sites côtiers où la mer est la plus chaude, actualisé chaque heure.",
     "leadEmpty": "Où la mer est-elle la plus chaude en Espagne en ce moment — en Méditerranée ou aux Canaries ? Dès l'arrivée des relevés, ce classement en direct trie Malaga, Valence, Palma, Las Palmas et d'autres par température de la mer."
+  },
+  "sea-temperature-thailand": {
+    "title": "Température de la mer en Thaïlande — classement en direct",
+    "label": "Thaïlande",
+    "metaTitle": "Température de la mer en Thaïlande — l'eau de baignade la plus chaude en direct",
+    "metaDesc": "Classement en direct de la température de la mer pour la Thaïlande : où l'eau est la plus chaude en ce moment, sur les côtes du golfe et de la mer d'Andaman, actualisé toutes les heures.",
+    "leadCity": "L'eau la plus chaude de Thaïlande se trouve en ce moment au large de {city}, à {value} °C. Les deux côtes thaïlandaises regardent dans des directions opposées et leurs moussons sont décalées d'environ six mois : quand un côté est agité, l'autre est en général calme. Mais l'eau elle-même reste proche de 29 °C des deux côtés, ce qui rend ce classement exceptionnellement serré. {count} villes côtières, actualisé toutes les heures.",
+    "leadEmpty": "La température de la mer thaïlandaise bouge à peine sur l'année : c'est la mousson, et non l'eau, qui décide de la côte où aller. Dès que les relevés arrivent, ce classement trie les villes côtières thaïlandaises par température de l'eau ; celles de l'intérieur n'ont aucune valeur marine et disparaissent de la liste."
   },
   "sea-temperature-turkey": {
     "title": "Température de la mer en Turquie — classement en direct",
@@ -2415,6 +2495,22 @@
     "leadCity": "{city} connaît en ce moment le refroidissement éolien le plus dur d'Islande : {value} °C. La température seule ne dit pas grand-chose sur cette île : de doux 2 °C avec une tempête derrière vident la chaleur plus vite que −10 °C sans vent et à l'abri. {count} points, classés selon le ressenti réel.",
     "leadEmpty": "Les prévisions islandaises commencent par le vent, et pour cause : le thermomètre descend rarement très bas, tandis que le vent fait presque toujours les dégâts. Ce classement réunit les deux, dès que les deux relevés arrivent."
   },
+  "wind-chill-kazakhstan": {
+    "title": "Refroidissement éolien au Kazakhstan — classement en direct",
+    "label": "Kazakhstan",
+    "metaTitle": "Refroidissement éolien au Kazakhstan — où il fait le plus froid ressenti en direct",
+    "metaDesc": "Classement en direct du refroidissement éolien pour le Kazakhstan : où l'air mord le plus la peau nue en ce moment, de la steppe du nord au sud, actualisé toutes les heures.",
+    "leadCity": "L'air le plus mordant au Kazakhstan est en ce moment à {city} : ressenti {value} °C. Entre l'Arctique et la steppe du nord, rien ne se dresse assez haut pour freiner le vent, et c'est précisément pour cela qu'Astana compte parmi les capitales les plus froides du monde selon une mesure que le thermomètre seul ne montre jamais. {count} villes, actualisé toutes les heures.",
+    "leadEmpty": "Le froid kazakh est davantage un problème de vent que de température : la steppe n'offre aucun abri, et une nuit ordinaire à −20 °C à Astana retire de la chaleur à la peau comme le ferait −35 °C sans vent. Dès que les relevés arrivent, le classement trie Almaty, Astana, Chymkent, Karaganda et d'autres selon la température ressentie."
+  },
+  "wind-chill-mongolia": {
+    "title": "Refroidissement éolien en Mongolie — classement en direct",
+    "label": "Mongolie",
+    "metaTitle": "Refroidissement éolien en Mongolie — où il fait le plus froid ressenti en direct",
+    "metaDesc": "Classement en direct du refroidissement éolien pour la Mongolie : où l'air mord le plus la peau nue en ce moment, d'Oulan-Bator à la steppe, actualisé toutes les heures.",
+    "leadCity": "L'air le plus mordant en Mongolie est en ce moment à {city} : ressenti {value} °C. La Mongolie est le pays où ce classement rejoint le plus souvent celui du froid brut : l'anticyclone sibérien qui apporte le froid apporte aussi un air parfaitement immobile, si bien que le thermomètre dit ici presque toute la vérité — jusqu'au retour du vent, et l'écart s'ouvre en quelques heures. {count} villes, actualisé toutes les heures.",
+    "leadEmpty": "Oulan-Bator est la capitale la plus froide du monde, mais ses hivers sont le plus souvent calmes : un anticyclone stationne des semaines au-dessus de la Mongolie et l'air cesse de bouger. C'est exactement ce qui rend les journées venteuses dangereuses et pas seulement froides. Dès que les relevés arrivent, le classement trie Oulan-Bator, Erdenet, Darkhan, Tchoïbalsan et d'autres selon la température ressentie."
+  },
   "wind-chill-norway": {
     "title": "Refroidissement éolien en Norvège — classement en direct",
     "label": "Norvège",
@@ -2438,5 +2534,13 @@
     "metaDesc": "Classement du refroidissement éolien en direct pour la Suède : où il fait le plus froid une fois le vent compté, de l'intérieur du Norrland à la côte ouverte du golfe de Botnie, actualisé chaque heure.",
     "leadCity": "En Suède, l'endroit le plus rude en ce moment est {city} : {value} °C une fois le vent compté. Les chiffres bas viennent de l'intérieur du Norrland, mais c'est la côte ouverte du golfe de Botnie qui transforme une journée simplement froide en une journée où l'on ne peut pas rester immobile. {count} localités par ressenti.",
     "leadEmpty": "L'hiver suédois a deux visages très différents : le froid sec, calme et très profond de l'intérieur, et le vent du golfe de Botnie qui rend un relevé plus doux nettement plus pénible. Ce classement mesure le second, dès que vent et température arrivent ensemble."
+  },
+  "wind-chill-ukraine": {
+    "title": "Refroidissement éolien en Ukraine — classement en direct",
+    "label": "Ukraine",
+    "metaTitle": "Refroidissement éolien en Ukraine — où il fait le plus froid ressenti en direct",
+    "metaDesc": "Classement en direct du refroidissement éolien pour l'Ukraine : où l'air mord le plus la peau nue en ce moment, de la steppe orientale à la côte de la mer Noire, actualisé toutes les heures.",
+    "leadCity": "L'air le plus mordant en Ukraine est en ce moment à {city} : ressenti {value} °C. Le grand froid arrive ici par le nord-est, et la steppe orientale n'a rien pour le briser — tandis que la côte de la mer Noire, à peine plus douce au thermomètre, peut se placer très haut dans cette liste parce que le vent y travaille moins. {count} villes, actualisé toutes les heures.",
+    "leadEmpty": "La même nuit d'hiver est une autre nuit à Kharkiv qu'à Odessa : le froid arrive du nord-est au-dessus de la steppe ouverte, et la part qui atteint la peau dépend du vent, pas du relevé. Dès que les relevés arrivent, le classement trie Kyiv, Kharkiv, Odessa, Lviv et d'autres selon la température ressentie."
   }
 }

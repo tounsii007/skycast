@@ -351,6 +351,14 @@
     "leadCity": "Den lengste tørkeperioden i Brasil løper i {city}, nå {value} døgn siden siste ordentlige regn. Sertãoen i nordøst lever med det: et halvtørt innland på størrelse med Frankrike, der regnet uteblir så ofte at hele regionen er bygd rundt den muligheten. {count} byer etter døgn siden regn.",
     "leadEmpty": "Tørken i nordøst varte fra 2012 til 2018 i seks år og tømte magasinene i ni delstater. Rangeringen teller den pågående perioden by for by i døgn siden siste millimeter, så snart målingene kommer inn."
   },
+  "dry-spell-chile": {
+    "title": "Tørke i Chile — direkte rangering",
+    "label": "Chile",
+    "metaTitle": "Tørke i Chile — den lengste perioden uten regn",
+    "metaDesc": "Direkte tørkerangering for Chile: hvor det har gått lengst uten regn, fra Atacama gjennom sentraldalen til det regnfulle sør, oppdatert hver time.",
+    "leadCity": "Chiles lengste tørkeperiode pågår i {city}: {value} døgn siden siste skikkelige regn. Ingen andre land strekker nedbørsgradienten sin slik: i nord kan det gå år mellom to byger i Atacama, Santiago henger på en håndfull vinterfronter, og Valdivia får over to meter i året — de samme to tørre ukene er uinteressante i den ene enden av kartet og alarmerende i den andre. {count} byer sortert etter døgn uten regn.",
+    "leadEmpty": "Sentral-Chile har hatt nedbørsunderskudd siden 2010, den lengste tørken i måleserien, og magasinene ovenfor Santiago har ikke fylt seg siden. Så snart målingene kommer inn, følger rangeringen den pågående perioden by for by og teller døgnene siden siste millimeter."
+  },
   "dry-spell-iran": {
     "title": "Tørkeperiode i Iran — liveliste",
     "label": "Iran",
@@ -366,6 +374,14 @@
     "metaDesc": "Sanntids tørkerangering for Mexico: hvor det har gått lengst uten regn, fra Chihuahua-ørkenen til det sentrale høylandet, oppdatert hver time.",
     "leadCity": "Den lengste tørkeperioden i Mexico løper i {city}, {value} døgn siden siste ordentlige regn. Nord for Krepsens vendekrets er landet ørken, og tørketiden går der fra november rett inn i juni — spørsmålet er ikke om det blir tørt, men hvor langt ut i sommeren ventingen varer. {count} byer etter døgn siden regn.",
     "leadEmpty": "To tredeler av Mexico er tørt eller halvtørt, og magasinene som forsyner Monterrey og Bajío fylles av en regntid på bare noen få måneder. Her telles døgnene siden siste millimeter, by for by, så snart målingene er inne."
+  },
+  "dry-spell-morocco": {
+    "title": "Tørke i Marokko — direkte rangering",
+    "label": "Marokko",
+    "metaTitle": "Tørke i Marokko — den lengste perioden uten regn",
+    "metaDesc": "Direkte tørkerangering for Marokko: hvor det har gått lengst uten regn, fra de atlantiske slettene over Atlas til det førsahariske sør, oppdatert hver time.",
+    "leadCity": "Marokkos lengste tørkeperiode pågår i {city}: {value} døgn siden siste skikkelige regn. Landet får regnet sitt i ett eneste vintervindu fra Atlanterhavet, og hvor mye snø som legger seg på Høyatlas, avgjør måneder senere hvor mye vann Oum Er-Rbia og Sebou fører ned på slettene. {count} byer sortert etter døgn uten regn.",
+    "leadEmpty": "En rekke tørre vintre trakk Al Massira, landets nest største magasin, ned til noen få prosent av kapasiteten, og kornavlingen fulgte etter. Så snart målingene kommer inn, følger rangeringen den pågående perioden by for by og teller døgnene siden siste millimeter."
   },
   "dry-spell-pakistan": {
     "title": "Tørkeperiode i Pakistan — liveliste",
@@ -543,6 +559,14 @@
     "leadCity": "{city} har den dårligste sikten i Tyskland denne timen, nede i {valueKm} km. Kaldluft legger seg i Den øvre Rhinsletta og i Donaubassenget rundt Ulm og Regensburg, og når novemberhøytåka først lukker seg over Alpeforlandet, kan den bli liggende hele dagen; {count} steder rangeres her og bygges opp på nytt hver time.",
     "leadEmpty": "Hvor mister Tyskland utsikten først — på Rhinsletta eller i Donaubassenget nedenfor Ulm? Når siktmålingene foreligger, sorterer denne rangeringen München, Köln, Freiburg, Regensburg og Bremen med dårligst sikt først."
   },
+  "fog-india": {
+    "title": "Tåke i India — sanntidsrangering av sikt",
+    "label": "India",
+    "metaTitle": "Tåke i India — laveste sikt i landet akkurat nå",
+    "metaDesc": "Hvor India ligger innhyllet i tåke akkurat nå: en sanntidsrangering av sikt fra Den indogangetiske sletta til Brahmaputradalen, bygget opp på nytt hver time.",
+    "leadCity": "Sikten har falt til {valueKm} km i {city}, den dårligste i hele India denne timen. Mellom desember og februar legger en inversjon lokk over Den indogangetiske sletta og holder på kald, fuktig luft som røyk og støv gjør ugjennomtrengelig — rullebanene i Delhi og rutetabellen til Northern Railway ryker først — og de {count} stedene med dårligst sikt står nedenfor, bygget opp på nytt hver time.",
+    "leadEmpty": "Ligger den tetteste tåka i dag over Punjab-sletta, eller har den nådd Bihar og Assam? Når siktmålingene foreligger, sorterer denne rangeringen Delhi, Lucknow, Kanpur, Patna og Amritsar med dårligst sikt først."
+  },
   "fog-italy": {
     "title": "Tåke i Italia — sanntidsrangering av sikt",
     "label": "Italia",
@@ -551,6 +575,14 @@
     "leadCity": "Ingen andre steder i Italia ser man kortere enn i {city} for øyeblikket, med sikten nede i {valueKm} km. Posletta fanger fuktig luft mellom Alpene og Appenninene i dagevis, fra Torino gjennom Milano og Bologna til lagunene i Veneto, og {count} byer er rangert nedenfor, omsortert hver time.",
     "leadEmpty": "Hvor langt inn over Posletta rekker tåka i dag — helt til Torino, eller bare Veneto? Når siktmålingene lander, plasserer denne rangeringen Milano, Bologna, Torino, Venezia og Parma i rekkefølge, med dårligst sikt først."
   },
+  "fog-uae": {
+    "title": "Tåke i De forente arabiske emirater — sanntidsrangering av sikt",
+    "label": "De forente arabiske emirater",
+    "metaTitle": "Tåke i Emiratene — laveste sikt akkurat nå",
+    "metaDesc": "Hvor Emiratene ligger innhyllet i tåke akkurat nå: en sanntidsrangering av sikt fra Gulfkysten til Al Ain og innlandet, bygget opp på nytt hver time.",
+    "leadCity": "Sikten har falt til {valueKm} km i {city}, den dårligste i hele Emiratene denne timen. Luft som i løpet av dagen suger til seg fuktighet over Gulfen, kjøles raskt ned over ørkenen etter midnatt, og fra oktober til mars kan tåka som dannes stenge Sheikh Zayed Road og låse rullebanene i Abu Dhabi og Dubai til sola brenner den vekk; de {count} stedene med dårligst sikt står nedenfor, bygget opp på nytt hver time.",
+    "leadEmpty": "Når tåka kystbyene i dag tidlig, eller blir den liggende over innlandet rundt Al Ain? Når siktmålingene foreligger, sorterer denne rangeringen Abu Dhabi, Dubai, Sharjah, Al Ain og Ras al-Khaimah med dårligst sikt først."
+  },
   "fog-uk": {
     "title": "Tåke i Storbritannia — sanntidsrangering av sikt",
     "label": "Storbritannia",
@@ -558,6 +590,22 @@
     "metaDesc": "Sanntidsrangering av sikt for Storbritannia: hvilke byer som ligger innhyllet i tåke nå, fra strålingståke i dalene til haar fra Nordsjøen, omsortert hver time.",
     "leadCity": "Sikten har falt til {valueKm} km i {city}, den dårligste noe sted i Storbritannia akkurat nå. Stille netter fyller dalene langs Themsen, Severn og Trent først, mens haaren ruller inn fra Nordsjøen på østkysten uansett årstid; de {count} stedene med dårligst sikt er listet nedenfor, oppdatert hver time.",
     "leadEmpty": "Er tåka tettest i elvedalene i dag, eller ligger haaren på østkysten? Så snart siktmålingene kommer inn, ordner denne rangeringen London, Manchester, Bristol, York og Aberdeen med dårligst sikt først."
+  },
+  "frost-brazil": {
+    "title": "Frost i Brasil — direkterangering",
+    "label": "Brasil",
+    "metaTitle": "Frost i Brasil — de kaldeste nettene direkte",
+    "metaDesc": "Direkterangering av frost for Brasil: hvor nattens minimum faller dypest, i sørstatene og kaffebeltet, oppdatert hver time.",
+    "leadCity": "Den kaldeste natten i Brasil akkurat nå er i {city}, med et minimum på {value} °C. Frost er her like mye en økonomisk som en meteorologisk hendelse: kald luft som skyves opp fra Patagonia bak en front, når kaffebeltet i Paraná, São Paulo og Minas Gerais, og en hard geada har mer enn én gang rørt verdensprisen på kaffe. {count} byer, oppdatert hver time.",
+    "leadEmpty": "Brasil er et tropisk land med et frostproblem: høysletta i sør ligger høyt nok, og langt nok fra ekvator, til at en kaldfront sørfra kan presse kaffebeltet under null. Så snart målingene kommer, sorterer rangeringen Curitiba, Porto Alegre, São Paulo, Belo Horizonte og flere etter nattens minimum."
+  },
+  "frost-france": {
+    "title": "Frost i Frankrike — direkterangering",
+    "label": "Frankrike",
+    "metaTitle": "Frost i Frankrike — de kaldeste nettene direkte",
+    "metaDesc": "Direkterangering av frost for Frankrike: hvor nattens minimum faller dypest, fra dalene i øst til vinmarkene, oppdatert hver time.",
+    "leadCity": "Den kaldeste natten i Frankrike akkurat nå er i {city}, med et minimum på {value} °C. Det er den sene frosten som teller mest her: en aprilnatt under null, etter at vinrankene har sprunget ut, koster mer enn en hel vinter med hard frost — derfor tenner vinbøndene lys mellom radene når en klar og vindstille natt er varslet. {count} byer, oppdatert hver time.",
+    "leadEmpty": "En fransk frost bedømmes etter tidspunktet, ikke etter dybden. Januar under null er dagligdags; den samme avlesningen i april, etter knoppsprett, er forskjellen mellom en årgang og et totaltap. Så snart målingene kommer, sorterer rangeringen Paris, Lyon, Strasbourg, Clermont-Ferrand og flere etter nattens minimum."
   },
   "frost-germany": {
     "title": "Frost i Tyskland — sanntidsrangering",
@@ -574,6 +622,22 @@
     "metaDesc": "Sanntids frostrangering for Irland: hvor nattetemperaturen er lavest akkurat nå, fra innlandet til de lune dalene, oppdatert hver time.",
     "leadCity": "Den hardeste frosten i Irland i natt er ved {city}, der laveste temperatur når {value} °C. Fra det frostutsatte innlandet til lune innlandssøkk lister denne sanntidsrangeringen de {count} kaldeste stedene om natten, oppdatert hver time.",
     "leadEmpty": "Hvor er frosten hardest i Irland i natt — innlandet eller vest? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Athlone, Mullingar, Birr, Kilkenny og flere etter laveste nattetemperatur."
+  },
+  "frost-spain": {
+    "title": "Frost i Spania — direkterangering",
+    "label": "Spania",
+    "metaTitle": "Frost i Spania — de kaldeste nettene direkte",
+    "metaDesc": "Direkterangering av frost for Spania: hvor nattens minimum faller dypest, fra Mesetaen til kysten, oppdatert hver time.",
+    "leadCity": "Den kaldeste natten i Spania akkurat nå er i {city}, med et minimum på {value} °C. Den spanske kulda er et spørsmål om høyde, ikke om breddegrad: Mesetaen som fyller landets midte, ligger på seks til sju hundre meter og stråler varmen rett ut i rommet en klar og vindstille vinternatt, mens kysten på samme breddegrad knapt synker. {count} byer, oppdatert hver time.",
+    "leadEmpty": "Fastlands-Spania er en høyslette med en kystrand rundt, og de to har hver sin vinter: Teruel og Molina de Aragón noterer halvøyas laveste avlesninger, mens Málaga ligger ti grader høyere samme natt. Så snart målingene kommer, sorterer rangeringen Madrid, Burgos, Zaragoza, Valladolid og flere etter nattens minimum."
+  },
+  "frost-turkey": {
+    "title": "Frost i Tyrkia — direkterangering",
+    "label": "Tyrkia",
+    "metaTitle": "Frost i Tyrkia — de kaldeste nettene direkte",
+    "metaDesc": "Direkterangering av frost for Tyrkia: hvor nattens minimum faller dypest, fra Øst-Anatolia til egeerkysten, oppdatert hver time.",
+    "leadCity": "Den kaldeste natten i Tyrkia akkurat nå er i {city}, med et minimum på {value} °C. Øst-Anatolia er overraskelsen for alle som ser for seg Tyrkia som et middelhavsland: Erzurum og Kars ligger nær to tusen meter og tilbringer vinteren i en virkelig subarktisk kulde, mens egeerkysten nesten aldri ser frost. {count} byer, oppdatert hver time.",
+    "leadEmpty": "Tyrkia rommer både en middelhavskyst og en subarktisk høyslette innenfor én grense, og om vinteren er de to knapt samme land. Så snart målingene kommer, sorterer rangeringen Istanbul, Ankara, Erzurum, Konya og flere etter nattens minimum."
   },
   "frost-uk": {
     "title": "Frost i Storbritannia — sanntidsrangering",
@@ -1807,6 +1871,14 @@
     "leadCity": "Middelhavet er varmest utenfor {city}, med {value} °C. Badevannet langs den lune sørkysten holder gjerne lengst på varmen, mens den nordlige meltemien kan rote opp de åpne vikene mot Chrysochou; {count} kystbyer er rangert her, sortert på nytt hver time.",
     "leadEmpty": "Hvor varmt er Middelhavet rundt Kypros i dag — ved badestedene i sør eller i vikene i vest? Så snart de første avlesningene tikker inn, plasserer denne rangeringen Limassol, Larnaka, Ayia Napa, Protaras og Pafos etter sjøtemperatur."
   },
+  "sea-temperature-egypt": {
+    "title": "Sjøtemperatur i Egypt — direkterangering",
+    "label": "Egypt",
+    "metaTitle": "Sjøtemperatur i Egypt — det varmeste badevannet direkte",
+    "metaDesc": "Direkterangering av sjøtemperaturen for Egypt: hvor vannet er varmest akkurat nå, langs Middelhavs- og Rødehavskysten, oppdatert hver time.",
+    "leadCity": "Det varmeste vannet i Egypt ligger akkurat nå utenfor {city}, på {value} °C. Egypt er et sjeldent tilfelle: ett land ved to hav som oppfører seg ulikt. Rødehavet ligger flere grader over Middelhavet og kjøles knapt ned om vinteren — derfor stenger dykkesesongen der aldri helt. {count} kystbyer, oppdatert hver time.",
+    "leadEmpty": "Alexandria og Hurghada ligger i samme land og i ulikt vann — Middelhavet kjøles ned gjennom vinteren, Rødehavet nesten ikke. Så snart målingene kommer, sorterer denne rangeringen Egypts kystbyer etter vanntemperatur; byer i innlandet har ingen sjøverdi og faller ut."
+  },
   "sea-temperature-greece": {
     "title": "Sjøtemperatur i Hellas — sanntidsrangering",
     "label": "Hellas",
@@ -1838,6 +1910,14 @@
     "metaDesc": "Sanntids sjøtemperaturrangering for Spania: hvor badevannet er varmest akkurat nå, fra Middelhavet til Kanariøyene, oppdatert hver time.",
     "leadCity": "Det varmeste badevannet i Spania akkurat nå er ved {city}, på {value}°C. Fra middelhavskysten til Kanariøyene lister denne sanntidsrangeringen de {count} kyststedene med varmest sjø, oppdatert hver time.",
     "leadEmpty": "Hvor er sjøen varmest i Spania nå — Middelhavet eller Kanariøyene? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Málaga, Valencia, Palma, Las Palmas og flere etter sjøtemperatur."
+  },
+  "sea-temperature-thailand": {
+    "title": "Sjøtemperatur i Thailand — direkterangering",
+    "label": "Thailand",
+    "metaTitle": "Sjøtemperatur i Thailand — det varmeste badevannet direkte",
+    "metaDesc": "Direkterangering av sjøtemperaturen for Thailand: hvor vannet er varmest akkurat nå, langs Siambukta og Andamanhavet, oppdatert hver time.",
+    "leadCity": "Det varmeste vannet i Thailand ligger akkurat nå utenfor {city}, på {value} °C. Thailands to kyster vender hver sin vei, og monsunene deres ligger rundt et halvt år fra hverandre — når den ene siden piskes opp, er den andre som regel rolig. Selve vannet holder seg nær 29 °C på begge, noe som gjør denne rangeringen uvanlig tett. {count} kystbyer, oppdatert hver time.",
+    "leadEmpty": "Thailands sjøtemperatur flytter seg nesten ikke gjennom året — det er monsunen og ikke vannet som avgjør hvilken kyst man bør være ved. Så snart målingene kommer, sorterer denne rangeringen Thailands kystbyer etter vanntemperatur; byer i innlandet har ingen sjøverdi og faller ut."
   },
   "sea-temperature-turkey": {
     "title": "Sjøtemperatur i Tyrkia — sanntidsrangering",
@@ -2399,6 +2479,22 @@
     "leadCity": "{city} har akkurat nå Islands hardeste vindavkjøling: {value} °C. Temperaturen alene sier svært lite på denne øya — milde 2 °C med full storm bak seg trekker varmen ut fortere enn vindstille −10 °C i le. {count} steder, rangert etter hvordan det faktisk kjennes.",
     "leadEmpty": "Islandske varsler begynner med vinden av en grunn: gradestokken går sjelden særlig lavt, og vinden gjør nesten alltid skaden. Denne rangeringen legger de to sammen, så snart begge målingene er inne."
   },
+  "wind-chill-kazakhstan": {
+    "title": "Vindkjøling i Kasakhstan — direkterangering",
+    "label": "Kasakhstan",
+    "metaTitle": "Vindkjøling i Kasakhstan — hvor det føles kaldest direkte",
+    "metaDesc": "Direkterangering av vindkjølingen for Kasakhstan: hvor lufta akkurat nå biter hardest på bar hud, fra steppa i nord til sør, oppdatert hver time.",
+    "leadCity": "Lufta biter hardest i Kasakhstan akkurat nå i {city} — det føles som {value} °C. Mellom Arktis og steppa i nord står det ingenting høyt nok til å bremse vinden, og nettopp derfor hører Astana til verdens kaldeste hovedsteder etter et mål termometeret alene aldri viser. {count} byer, oppdatert hver time.",
+    "leadEmpty": "Kulda i Kasakhstan er mer et vindproblem enn et temperaturproblem: steppa gir ingen ly, og en vanlig natt på −20 °C i Astana trekker varme ut av huden som −35 °C i vindstille. Så snart målingene kommer, sorterer rangeringen Almaty, Astana, Sjymkent, Karaganda og flere etter følt temperatur."
+  },
+  "wind-chill-mongolia": {
+    "title": "Vindkjøling i Mongolia — direkterangering",
+    "label": "Mongolia",
+    "metaTitle": "Vindkjøling i Mongolia — hvor det føles kaldest direkte",
+    "metaDesc": "Direkterangering av vindkjølingen for Mongolia: hvor lufta akkurat nå biter hardest på bar hud, fra Ulaanbaatar til steppa, oppdatert hver time.",
+    "leadCity": "Lufta biter hardest i Mongolia akkurat nå i {city} — det føles som {value} °C. Mongolia er landet der denne rangeringen oftest er enig med den rene kulderangeringen: det sibirske høytrykket som leverer kulda, leverer også helt stillestående luft, så termometeret sier nesten hele sannheten her — helt til vinden kommer tilbake og gapet åpner seg på timer. {count} byer, oppdatert hver time.",
+    "leadEmpty": "Ulaanbaatar er verdens kaldeste hovedstad, men vintrene der er som regel vindstille: et høytrykk parkerer over Mongolia i uker, og lufta slutter å bevege seg. Det er nettopp det som gjør de vindfulle dagene farlige og ikke bare kalde. Så snart målingene kommer, sorterer rangeringen Ulaanbaatar, Erdenet, Darkhan, Tsjojbalsan og flere etter følt temperatur."
+  },
   "wind-chill-russia": {
     "title": "Vindavkjøling i Russland — sanntidsrangering",
     "label": "Russland",
@@ -2414,5 +2510,13 @@
     "metaDesc": "Sanntidsrangering av vindavkjøling for Sverige: hvor det kjennes kaldest når vinden er regnet med, fra Norrlands innland til den åpne Bottenvikskysten, oppdatert hver time.",
     "leadCity": "Kaldest kjennes det i Sverige ved {city} akkurat nå — {value} °C med vinden regnet med. De lave tallene kommer fra Norrlands innland, men det er den åpne Bottenvikskysten som gjør en bare kald dag til en du ikke kan stå stille i. {count} steder etter følt temperatur.",
     "leadEmpty": "Den svenske vinteren har to helt ulike ansikter: innlandets tørre, stille og svært dype kulde, og vinden fra Bottenviken som får en mildere måling til å kjennes langt verre. Denne rangeringen måler det andre, så snart vind og temperatur lander sammen."
+  },
+  "wind-chill-ukraine": {
+    "title": "Vindkjøling i Ukraina — direkterangering",
+    "label": "Ukraina",
+    "metaTitle": "Vindkjøling i Ukraina — hvor det føles kaldest direkte",
+    "metaDesc": "Direkterangering av vindkjølingen for Ukraina: hvor lufta akkurat nå biter hardest på bar hud, fra steppa i øst til Svartehavskysten, oppdatert hver time.",
+    "leadCity": "Lufta biter hardest i Ukraina akkurat nå i {city} — det føles som {value} °C. Den harde kulda kommer her med nordøstlig vind, og steppa i øst har ingenting å bryte den med — mens Svartehavskysten, bare noen få grader mildere på termometeret, kan ligge høyt på denne lista fordi vinden der gjør mindre. {count} byer, oppdatert hver time.",
+    "leadEmpty": "Den samme vinternatta er en annen natt i Kharkiv enn i Odesa: kulda kommer fra nordøst over åpen steppe, og hvor mye av den som når huden, avgjøres av vinden og ikke av avlesningen. Så snart målingene kommer, sorterer rangeringen Kyiv, Kharkiv, Odesa, Lviv og flere etter følt temperatur."
   }
 }

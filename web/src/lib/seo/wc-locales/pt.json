@@ -351,6 +351,14 @@
     "leadCity": "A maior estiagem do Brasil está em {city}, já com {value} dias desde a última chuva de verdade. O sertão nordestino convive com isso: um interior semiárido do tamanho da França onde as chuvas falham com frequência suficiente para que toda a região seja organizada em torno dessa possibilidade. {count} cidades ordenadas pelos dias sem chuva.",
     "leadEmpty": "A seca do Nordeste de 2012 a 2018 durou seis anos e esvaziou reservatórios em nove estados. Assim que as medições chegarem, este ranking mostra a sequência atual cidade por cidade, contando os dias desde o último milímetro."
   },
+  "dry-spell-chile": {
+    "title": "Seca no Chile — ranking ao vivo",
+    "label": "Chile",
+    "metaTitle": "Seca no Chile — o período mais longo sem chuva",
+    "metaDesc": "Ranking da seca ao vivo para o Chile: onde há mais tempo não chove, do Atacama ao vale central e ao sul chuvoso, atualizado a cada hora.",
+    "leadCity": "O período seco mais longo do Chile corre em {city}, com {value} dias desde a última chuva a sério. Nenhum país estende assim o seu gradiente de chuva: no norte, o Atacama pode passar anos entre dois aguaceiros, Santiago depende de meia dúzia de frentes de inverno e Valdivia recebe mais de dois metros por ano, pelo que duas semanas secas são banais numa ponta do mapa e preocupantes na outra. {count} cidades ordenadas por dias sem chuva.",
+    "leadEmpty": "O Chile central acumula um défice de chuva desde 2010, a seca mais longa do seu registo instrumental, e as albufeiras que abastecem Santiago não voltaram a encher. Assim que chegarem as leituras, este ranking acompanha o período atual cidade a cidade, contando os dias desde o último milímetro."
+  },
   "dry-spell-iran": {
     "title": "Estiagem no Irão — ranking ao vivo",
     "label": "Irão",
@@ -366,6 +374,14 @@
     "metaDesc": "Ranking de estiagem ao vivo do México: onde faz mais tempo que não chove, do deserto de Chihuahua ao altiplano central, atualizado a cada hora.",
     "leadCity": "A maior estiagem do México está em {city}, com {value} dias desde a última chuva de verdade. Ao norte do Trópico de Câncer o país é deserto, e ali a estação seca vai de novembro até junho — a dúvida não é se vai secar, mas até que ponto do verão a espera se estende. {count} cidades ordenadas pelos dias sem chuva.",
     "leadEmpty": "Dois terços do México são áridos ou semiáridos, e os reservatórios que abastecem Monterrey e o Bajío dependem de uma estação úmida de poucos meses. Assim que as medições chegarem, este ranking conta os dias desde o último milímetro, cidade por cidade."
+  },
+  "dry-spell-morocco": {
+    "title": "Seca em Marrocos — ranking ao vivo",
+    "label": "Marrocos",
+    "metaTitle": "Seca em Marrocos — o período mais longo sem chuva",
+    "metaDesc": "Ranking da seca ao vivo para Marrocos: onde há mais tempo não chove, das planícies atlânticas ao sul pré-saariano, passando pelo Atlas, atualizado a cada hora.",
+    "leadCity": "O período seco mais longo de Marrocos corre em {city}, com {value} dias desde a última chuva a sério. O país recebe a chuva numa única janela de inverno vinda do Atlântico, e a neve que cai no Alto Atlas decide, meses depois, quanta água o Oum Er-Rbia e o Sebou levam até às planícies. {count} cidades ordenadas por dias sem chuva.",
+    "leadEmpty": "Uma série de invernos secos deixou Al Massira, a segunda maior albufeira do país, com uma pequena percentagem da sua capacidade, e a colheita de cereais caiu com ela. Assim que chegarem as leituras, este ranking acompanha o período atual cidade a cidade, contando os dias desde o último milímetro."
   },
   "dry-spell-pakistan": {
     "title": "Estiagem no Paquistão — ranking ao vivo",
@@ -543,6 +559,14 @@
     "leadCity": "{city} tem a pior visibilidade da Alemanha nesta hora, reduzida a {valueKm} km. O ar frio assenta na planície do Alto Reno e na bacia do Danúbio, em redor de Ulm e Ratisbona, e, quando o Hochnebel de novembro fecha sobre o antepaís alpino, pode aguentar-se o dia inteiro; {count} localidades são aqui ordenadas e a lista é refeita de hora a hora.",
     "leadEmpty": "Onde perde a Alemanha a vista primeiro — na planície do Reno ou na bacia do Danúbio, a jusante de Ulm? Quando chegarem as leituras de visibilidade, este ranking ordena Munique, Colónia, Freiburg, Ratisbona e Bremen a partir da mais cerrada."
   },
+  "fog-india": {
+    "title": "Nevoeiro na Índia — Ranking de visibilidade",
+    "label": "Índia",
+    "metaTitle": "Nevoeiro na Índia — a visibilidade mais baixa agora",
+    "metaDesc": "Onde é que a Índia está fechada pelo nevoeiro: ranking de visibilidade em direto, da planície indo-gangética ao vale do Brahmaputra, refeito de hora a hora.",
+    "leadCity": "A visibilidade caiu para {valueKm} km em {city}, a mais baixa de toda a Índia neste momento. Entre dezembro e fevereiro uma inversão tapa a planície indo-gangética e prende ar frio e húmido que o fumo e o pó tornam opaco — as pistas de Deli e os horários do Northern Railway cedem primeiro — e as {count} localidades mais cerradas ficam aqui, refeitas de hora a hora.",
+    "leadEmpty": "O nevoeiro mais denso está hoje sobre a planície do Punjab ou já chegou ao Bihar e ao Assam? Quando chegarem as leituras de visibilidade, este ranking ordena Deli, Lucknow, Kanpur, Patna e Amritsar a partir da mais cerrada."
+  },
   "fog-italy": {
     "title": "Nevoeiro em Itália — Ranking de visibilidade",
     "label": "Itália",
@@ -551,6 +575,14 @@
     "leadCity": "Não há em Itália sítio onde se veja menos do que em {city} neste momento, com a visibilidade a descer para {valueKm} km. A planície do Pó prende o ar húmido entre os Alpes e os Apeninos durante dias seguidos, de Turim a Milão e Bolonha até às lagunas do Véneto, e as {count} cidades abaixo são reordenadas a cada hora.",
     "leadEmpty": "Até onde chega hoje o nevoeiro na planície do Pó — até Turim ou só ao Véneto? Quando entrarem as leituras de visibilidade, este ranking coloca Milão, Bolonha, Turim, Veneza e Parma por ordem, a mais cerrada em primeiro."
   },
+  "fog-uae": {
+    "title": "Nevoeiro nos Emirados Árabes Unidos — Ranking de visibilidade",
+    "label": "Emirados Árabes Unidos",
+    "metaTitle": "Nevoeiro nos Emirados — a visibilidade mais baixa agora",
+    "metaDesc": "Onde é que os Emirados estão fechados pelo nevoeiro: ranking de visibilidade em direto, da costa do Golfo a Al Ain e ao interior, refeito de hora a hora.",
+    "leadCity": "A visibilidade caiu para {valueKm} km em {city}, a mais baixa de todos os Emirados neste momento. O ar que durante o dia se carrega de humidade sobre o Golfo arrefece depressa sobre o deserto depois da meia-noite e, de outubro a março, o nevoeiro que daí nasce chega a fechar a Sheikh Zayed Road e a prender as pistas de Abu Dhabi e do Dubai até o sol o desfazer; as {count} localidades mais cerradas ficam aqui, refeitas de hora a hora.",
+    "leadEmpty": "O nevoeiro chegará esta manhã às cidades da costa ou ficará no interior, à volta de Al Ain? Quando chegarem as leituras de visibilidade, este ranking ordena Abu Dhabi, Dubai, Sharjah, Al Ain e Ras al-Khaimah a partir da mais cerrada."
+  },
   "fog-uk": {
     "title": "Nevoeiro no Reino Unido — Ranking de visibilidade",
     "label": "Reino Unido",
@@ -558,6 +590,22 @@
     "metaDesc": "Ranking de visibilidade em direto no Reino Unido: que localidades estão fechadas pelo nevoeiro, do nevoeiro de radiação dos vales ao haar do mar do Norte, reordenado a cada hora.",
     "leadCity": "A visibilidade desceu para {valueKm} km em {city}, o valor mais baixo de todo o Reino Unido neste momento. As noites calmas enchem primeiro os vales do Tamisa, do Severn e do Trent, enquanto o haar entra do mar do Norte sobre a costa leste em qualquer estação do ano; os {count} pontos com menos visibilidade estão listados abaixo, atualizados a cada hora.",
     "leadEmpty": "O nevoeiro está hoje mais denso nos vales dos rios ou é o haar que se instalou na costa leste? Assim que chegarem as leituras de visibilidade, este ranking ordena Londres, Manchester, Bristol, York e Aberdeen a partir do ponto mais fechado."
+  },
+  "frost-brazil": {
+    "title": "Geada no Brasil — classificação ao vivo",
+    "label": "Brasil",
+    "metaTitle": "Geada no Brasil — as noites mais frias ao vivo",
+    "metaDesc": "Classificação de geada ao vivo para o Brasil: onde a mínima desta noite cai mais, pelos estados do Sul e pelo cinturão cafeeiro, atualizada de hora em hora.",
+    "leadCity": "A noite mais fria do Brasil neste momento é em {city}, com mínima de {value} °C. Geada aqui é tanto um evento econômico quanto meteorológico: o ar frio empurrado da Patagônia atrás de uma frente alcança o cinturão cafeeiro do Paraná, de São Paulo e de Minas Gerais, e uma geada forte já mexeu mais de uma vez com o preço mundial do café. {count} cidades, atualizado de hora em hora.",
+    "leadEmpty": "O Brasil é um país tropical com problema de geada: o planalto do Sul fica alto o bastante, e longe o bastante do equador, para que uma frente fria do sul leve o cinturão cafeeiro abaixo de zero. Assim que chegarem os dados, a classificação ordena Curitiba, Porto Alegre, São Paulo, Belo Horizonte e outras pela mínima da noite."
+  },
+  "frost-france": {
+    "title": "Geada em França — classificação em direto",
+    "label": "França",
+    "metaTitle": "Geada em França — as noites mais frias em direto",
+    "metaDesc": "Classificação de geada em direto para França: onde a mínima desta noite desce mais, dos vales do leste às vinhas, atualizada de hora a hora.",
+    "leadCity": "A noite mais fria em França neste momento é em {city}, com mínima de {value} °C. O que aqui mais pesa é a geada tardia: uma noite de abril abaixo de zero, depois de a vinha ter abrolhado, custa mais do que um inverno inteiro de geadas fortes — por isso os viticultores acendem velas entre as linhas quando se anuncia uma noite limpa e sem vento. {count} cidades, atualizado de hora a hora.",
+    "leadEmpty": "Uma geada francesa julga-se pela data, não pela intensidade. Janeiro abaixo de zero é banal; a mesma leitura em abril, depois do abrolhamento, é a diferença entre uma colheita e uma perda total. Assim que chegarem os dados, a classificação ordena Paris, Lyon, Estrasburgo, Clermont-Ferrand e outras pela mínima da noite."
   },
   "frost-germany": {
     "title": "Geada na Alemanha — Ranking em direto",
@@ -582,6 +630,22 @@
     "metaDesc": "Ranking da geada em direto para a Noruega: onde a mínima noturna desce mais, dos vales interiores onde o ar frio se acumula aos planaltos do norte, atualizado a cada hora.",
     "leadCity": "A geada mais dura da Noruega esta noite é em {city}, onde a mínima chega a {value} °C. O ar frio é pesado e a Noruega é feita de vales: numa noite limpa e sem vento desce pelas encostas e assenta no fundo, e é por isso que os recordes estão no interior e nunca na costa. {count} localidades ordenadas pela mínima noturna.",
     "leadEmpty": "O recorde de frio norueguês, −51,4 °C, foi marcado em Karasjok no dia de Ano Novo de 1886 exatamente assim: noite limpa, sem vento e um fundo de vale onde o frio se pôde juntar. As mínimas desta noite serão ordenadas assim que chegarem as previsões."
+  },
+  "frost-spain": {
+    "title": "Geada em Espanha — classificação em direto",
+    "label": "Espanha",
+    "metaTitle": "Geada em Espanha — as noites mais frias em direto",
+    "metaDesc": "Classificação de geada em direto para Espanha: onde a mínima desta noite desce mais, da Meseta ao litoral, atualizada de hora a hora.",
+    "leadCity": "A noite mais fria em Espanha neste momento é em {city}, com mínima de {value} °C. O frio espanhol é questão de altitude, não de latitude: a Meseta que ocupa o centro do país está a seiscentos ou setecentos metros e, numa noite de inverno limpa e sem vento, irradia o seu calor diretamente para o espaço, enquanto o litoral, no mesmo paralelo, mal desce. {count} cidades, atualizado de hora a hora.",
+    "leadEmpty": "A Espanha peninsular é um planalto alto com uma orla de costa em redor, e as duas têm invernos diferentes: Teruel e Molina de Aragón registam as mínimas mais baixas da península enquanto Málaga fica dez graus acima nessa mesma noite. Assim que chegarem os dados, a classificação ordena Madrid, Burgos, Saragoça, Valladolid e outras pela mínima da noite."
+  },
+  "frost-turkey": {
+    "title": "Geada na Turquia — classificação em direto",
+    "label": "Turquia",
+    "metaTitle": "Geada na Turquia — as noites mais frias em direto",
+    "metaDesc": "Classificação de geada em direto para a Turquia: onde a mínima desta noite desce mais, da Anatólia oriental ao litoral egeu, atualizada de hora a hora.",
+    "leadCity": "A noite mais fria na Turquia neste momento é em {city}, com mínima de {value} °C. A Anatólia oriental é a surpresa para quem imagina a Turquia como um país mediterrânico: Erzurum e Kars ficam perto dos dois mil metros e passam o inverno num frio verdadeiramente subártico, ao passo que o litoral egeu quase nunca vê geada. {count} cidades, atualizado de hora a hora.",
+    "leadEmpty": "A Turquia guarda um litoral mediterrânico e um planalto subártico dentro da mesma fronteira, e no inverno os dois mal são o mesmo país. Assim que chegarem os dados, a classificação ordena Istambul, Ancara, Erzurum, Konya e outras pela mínima da noite."
   },
   "frost-uk": {
     "title": "Geada no Reino Unido — Ranking em direto",
@@ -1823,6 +1887,14 @@
     "leadCity": "O Mediterrâneo está mais quente ao largo de {city}, com {value} °C. A água para banhos da costa sul, mais abrigada, tende a guardar o calor durante mais tempo, ao passo que o meltemi de norte pode revolver as baías expostas em direção a Chrysochou; {count} localidades costeiras estão aqui ordenadas, com nova ordenação a cada hora.",
     "leadEmpty": "Quão quente está hoje o Mediterrâneo à volta de Chipre — nas estâncias do sul ou nas baías do oeste? Assim que chegarem os primeiros dados, este ranking coloca Limassol, Lárnaca, Ayia Napa, Protaras e Pafos por ordem de temperatura do mar."
   },
+  "sea-temperature-egypt": {
+    "title": "Temperatura do mar no Egito — classificação em direto",
+    "label": "Egito",
+    "metaTitle": "Temperatura do mar no Egito — a água de banho mais quente em direto",
+    "metaDesc": "Classificação em direto da temperatura do mar para o Egito: onde a água está mais quente agora, nas costas do Mediterrâneo e do mar Vermelho, atualizada de hora a hora.",
+    "leadCity": "A água mais quente do Egito está agora ao largo de {city}, a {value} °C. O Egito é um caso raro: um país em dois mares que se comportam de maneira diferente. O mar Vermelho fica vários graus acima do Mediterrâneo e mal arrefece no inverno, e por isso a época de mergulho ali nunca fecha realmente. {count} cidades costeiras, atualizado de hora a hora.",
+    "leadEmpty": "Alexandria e Hurghada estão no mesmo país e em águas diferentes: o Mediterrâneo arrefece ao longo do inverno, o mar Vermelho quase nada. Assim que chegarem os dados, esta classificação ordena as cidades costeiras do Egito pela temperatura da água; as do interior não têm valor marinho e ficam de fora."
+  },
   "sea-temperature-greece": {
     "title": "Temperatura do mar na Grécia — Ranking em direto",
     "label": "Grécia",
@@ -1854,6 +1926,14 @@
     "metaDesc": "Ranking da temperatura do mar em direto em Espanha: onde a água para banhos está mais quente neste momento, do Mediterrâneo às Canárias, atualizado de hora a hora.",
     "leadCity": "A água mais quente para banhos em Espanha neste momento é em {city}, a {value}°C. Da costa mediterrânica às ilhas Canárias, este ranking em direto reúne os {count} pontos costeiros com o mar mais quente, atualizado de hora a hora.",
     "leadEmpty": "Onde está o mar mais quente em Espanha agora — no Mediterrâneo ou nas Canárias? Assim que chegarem os dados, este ranking em direto ordena Málaga, Valência, Palma, Las Palmas e outros por temperatura do mar."
+  },
+  "sea-temperature-thailand": {
+    "title": "Temperatura do mar na Tailândia — classificação em direto",
+    "label": "Tailândia",
+    "metaTitle": "Temperatura do mar na Tailândia — a água de banho mais quente em direto",
+    "metaDesc": "Classificação em direto da temperatura do mar para a Tailândia: onde a água está mais quente agora, nas costas do golfo e do mar de Andamão, atualizada de hora a hora.",
+    "leadCity": "A água mais quente da Tailândia está agora ao largo de {city}, a {value} °C. As duas costas tailandesas viram para lados opostos e as suas monções estão desfasadas cerca de meio ano: quando um lado está revolto, o outro costuma estar calmo. Mas a própria água mantém-se perto dos 29 °C em ambos, o que torna esta classificação invulgarmente renhida. {count} cidades costeiras, atualizado de hora a hora.",
+    "leadEmpty": "A temperatura do mar tailandês quase não se mexe ao longo do ano: é a monção, e não a água, que decide em que costa estar. Assim que chegarem os dados, esta classificação ordena as cidades costeiras da Tailândia pela temperatura da água; as do interior não têm valor marinho e ficam de fora."
   },
   "sea-temperature-turkey": {
     "title": "Temperatura do mar na Turquia — Ranking em direto",
@@ -2415,6 +2495,22 @@
     "leadCity": "{city} tem neste momento o arrefecimento pelo vento mais duro da Islândia: {value} °C. A temperatura sozinha diz muito pouco nesta ilha: uns brandos 2 °C com uma tempestade atrás tiram o calor mais depressa do que −10 °C sem vento e ao abrigo. {count} pontos, ordenados pelo que realmente se sente.",
     "leadEmpty": "As previsões islandesas começam pelo vento por um motivo: o termómetro raramente desce muito, e o vento faz quase sempre o estrago. Este ranking junta os dois, assim que chegarem ambas as leituras."
   },
+  "wind-chill-kazakhstan": {
+    "title": "Sensação de frio no Cazaquistão — classificação em direto",
+    "label": "Cazaquistão",
+    "metaTitle": "Sensação de frio no Cazaquistão — onde mais frio se sente em direto",
+    "metaDesc": "Classificação em direto da sensação de frio para o Cazaquistão: onde o ar morde mais a pele descoberta agora, da estepe do norte ao sul, atualizada de hora a hora.",
+    "leadCity": "O ar mais cortante do Cazaquistão está agora em {city}: sente-se como {value} °C. Entre o Ártico e a estepe do norte não há nada suficientemente alto para travar o vento, e é por isso que Astana figura entre as capitais mais frias do mundo segundo uma medida que o termómetro sozinho nunca mostra. {count} cidades, atualizado de hora a hora.",
+    "leadEmpty": "O frio cazaque é mais um problema de vento do que de temperatura: a estepe não dá abrigo, e uma noite vulgar de −20 °C em Astana rouba calor à pele como o faria −35 °C sem vento. Assim que chegarem os dados, a classificação ordena Almaty, Astana, Shymkent, Karaganda e outras pela temperatura aparente."
+  },
+  "wind-chill-mongolia": {
+    "title": "Sensação de frio na Mongólia — classificação em direto",
+    "label": "Mongólia",
+    "metaTitle": "Sensação de frio na Mongólia — onde mais frio se sente em direto",
+    "metaDesc": "Classificação em direto da sensação de frio para a Mongólia: onde o ar morde mais a pele descoberta agora, de Ulã Bator à estepe, atualizada de hora a hora.",
+    "leadCity": "O ar mais cortante da Mongólia está agora em {city}: sente-se como {value} °C. A Mongólia é o país onde esta classificação mais vezes concorda com a do frio puro: o anticiclone siberiano que traz o frio traz também ar completamente parado, por isso aqui o termómetro diz quase toda a verdade — até o vento voltar, e a diferença abrir-se em horas. {count} cidades, atualizado de hora a hora.",
+    "leadEmpty": "Ulã Bator é a capital mais fria do mundo, mas os seus invernos costumam ser de calmaria: um anticiclone estaciona semanas sobre a Mongólia e o ar deixa de se mexer. É precisamente isso que torna os dias de vento perigosos, e não apenas frios. Assim que chegarem os dados, a classificação ordena Ulã Bator, Erdenet, Darkhan, Choibalsan e outras pela temperatura aparente."
+  },
   "wind-chill-norway": {
     "title": "Sensação térmica na Noruega — ranking em direto",
     "label": "Noruega",
@@ -2438,5 +2534,13 @@
     "metaDesc": "Ranking do arrefecimento pelo vento em direto para a Suécia: onde está mais frio depois de contar o vento, do interior da Norrlândia à costa aberta do golfo de Bótnia, atualizado a cada hora.",
     "leadCity": "O sítio onde pior se está agora na Suécia é {city}: {value} °C com o vento contado. Os números baixos vêm do interior da Norrlândia, mas é a costa aberta do golfo de Bótnia que transforma um dia meramente frio num em que não se pode ficar parado. {count} localidades por sensação térmica.",
     "leadEmpty": "O inverno sueco tem duas caras muito diferentes: o frio seco, parado e fundíssimo do interior, e o vento do golfo de Bótnia que faz uma leitura mais branda parecer bem pior. Este ranking mede a segunda, assim que vento e temperatura chegarem juntos."
+  },
+  "wind-chill-ukraine": {
+    "title": "Sensação de frio na Ucrânia — classificação em direto",
+    "label": "Ucrânia",
+    "metaTitle": "Sensação de frio na Ucrânia — onde mais frio se sente em direto",
+    "metaDesc": "Classificação em direto da sensação de frio para a Ucrânia: onde o ar morde mais a pele descoberta agora, da estepe oriental à costa do mar Negro, atualizada de hora a hora.",
+    "leadCity": "O ar mais cortante da Ucrânia está agora em {city}: sente-se como {value} °C. O frio duro chega aqui de nordeste, e a estepe oriental não tem nada que o quebre — ao passo que a costa do mar Negro, apenas alguns graus mais amena no termómetro, pode ficar bem alto nesta lista porque ali o vento faz menos. {count} cidades, atualizado de hora a hora.",
+    "leadEmpty": "A mesma noite de inverno é outra noite em Carcóvia e em Odessa: o frio chega de nordeste sobre estepe aberta, e quanto dele alcança a pele decide-o o vento, não a leitura. Assim que chegarem os dados, a classificação ordena Kiev, Carcóvia, Odessa, Lviv e outras pela temperatura aparente."
   }
 }

@@ -351,6 +351,14 @@
     "leadCity": "La ratxa més llarga sense pluja del Brasil és a {city}, ja {value} dies des de l'última pluja de debò. El sertão del Nordeste hi conviu: un interior semiàrid tan gran com França, on les pluges fallen prou sovint perquè tota la regió estigui pensada al voltant d'aquesta possibilitat. {count} ciutats ordenades per dies sense pluja.",
     "leadEmpty": "La sequera del Nordeste del 2012 al 2018 va durar sis anys i va buidar els embassaments de nou estats. Quan arribin les mesures, aquest rànquing mostrarà la ratxa actual ciutat per ciutat, comptant els dies des de l'últim mil·límetre."
   },
+  "dry-spell-chile": {
+    "title": "Sequera a Xile — rànquing en directe",
+    "label": "Xile",
+    "metaTitle": "Sequera a Xile — la ratxa més llarga sense pluja",
+    "metaDesc": "Rànquing de la sequera en directe per a Xile: on fa més temps que no plou, d'Atacama a la vall central i al sud plujós, actualitzat cada hora.",
+    "leadCity": "La ratxa seca més llarga de Xile es viu a {city}, amb {value} dies des de l'última pluja de debò. Cap país no desplega un gradient de pluja com aquest: al nord, Atacama pot passar anys entre dos ruixats; Santiago depèn d'un grapat de fronts d'hivern, i Valdivia rep més de dos metres l'any, de manera que quinze dies secs són intranscendents en un extrem del mapa i preocupants a l'altre. {count} ciutats ordenades per dies sense pluja.",
+    "leadEmpty": "El Xile central arrossega un dèficit de pluja des del 2010, la sequera més llarga del seu registre instrumental, i els embassaments que abasteixen Santiago no s'han tornat a omplir. Tan bon punt arribin les mesures, aquest rànquing seguirà la ratxa actual ciutat per ciutat, comptant els dies des de l'últim mil·límetre."
+  },
   "dry-spell-iran": {
     "title": "Sequera a l'Iran — rànquing en directe",
     "label": "Iran",
@@ -366,6 +374,14 @@
     "metaDesc": "Rànquing de sequera en directe de Mèxic: on fa més temps que no plou, del desert de Chihuahua a l'altiplà central, actualitzat cada hora.",
     "leadCity": "La ratxa més llarga sense pluja de Mèxic és a {city}, {value} dies des de l'última pluja de debò. Al nord del Tròpic de Càncer el país és desert, i allà l'estació seca va de novembre fins al juny — la pregunta no és si farà sec, sinó fins a quin punt de l'estiu s'allargarà l'espera. {count} ciutats ordenades per dies sense pluja.",
     "leadEmpty": "Dos terços de Mèxic són àrids o semiàrids, i els embassaments que abasteixen Monterrey i el Bajío es reomplen en una estació de pluges de només uns quants mesos. Quan arribin les mesures, aquest rànquing comptarà els dies des de l'últim mil·límetre, ciutat per ciutat."
+  },
+  "dry-spell-morocco": {
+    "title": "Sequera al Marroc — rànquing en directe",
+    "label": "Marroc",
+    "metaTitle": "Sequera al Marroc — la ratxa més llarga sense pluja",
+    "metaDesc": "Rànquing de la sequera en directe per al Marroc: on fa més temps que no plou, de les planes atlàntiques al sud presaharià passant per l'Atles, actualitzat cada hora.",
+    "leadCity": "La ratxa seca més llarga del Marroc es viu a {city}, amb {value} dies des de l'última pluja de debò. El país rep la pluja en una sola finestra d'hivern que arriba de l'Atlàntic, i la neu que cau a l'Alt Atles decideix, mesos després, quanta aigua baixen l'Oum Er-Rbia i el Sebou cap a les planes. {count} ciutats ordenades per dies sense pluja.",
+    "leadEmpty": "Una sèrie d'hiverns secs va deixar Al Massira, el segon embassament del país, en un petit percentatge de la seva capacitat, i la collita de cereal hi va caure al darrere. Tan bon punt arribin les mesures, aquest rànquing seguirà la ratxa actual ciutat per ciutat, comptant els dies des de l'últim mil·límetre."
   },
   "dry-spell-pakistan": {
     "title": "Sequera al Pakistan — rànquing en directe",
@@ -543,6 +559,14 @@
     "leadCity": "{city} té la pitjor visibilitat d'Alemanya aquesta hora, reduïda a {valueKm} km. L'aire fred s'asseu a la plana del Rin Superior i a la conca del Danubi, entre Ulm i Ratisbona, i quan el Hochnebel de novembre es tanca sobre l'avantpaís alpí pot aguantar tot el dia; aquí hi ha {count} llocs ordenats, amb la llista refeta cada hora.",
     "leadEmpty": "On perd Alemanya la vista abans, a la plana del Rin o a la conca del Danubi per sota d'Ulm? Quan arribin les lectures de visibilitat, aquest rànquing ordenarà Munic, Colònia, Friburg, Ratisbona i Bremen, del més emboirat cap avall."
   },
+  "fog-india": {
+    "title": "Boira a l'Índia — Rànquing de visibilitat en directe",
+    "label": "Índia",
+    "metaTitle": "Boira a l'Índia — la visibilitat més baixa ara mateix",
+    "metaDesc": "On és l'Índia presa per la boira ara mateix: rànquing de visibilitat en directe de la plana indogangètica a la vall del Brahmaputra, refet cada hora.",
+    "leadCity": "La visibilitat ha caigut a {valueKm} km a {city}, la més baixa de tota l'Índia en aquest moment. Entre desembre i febrer una inversió tapa la plana indogangètica i reté aire fred i humit que el fum i la pols tornen opac — primer cauen les pistes de Delhi i els horaris del Northern Railway — i aquí es classifiquen els {count} llocs més tancats, refets cada hora.",
+    "leadEmpty": "La boira més espessa és avui sobre la plana del Panjab o ja ha arribat a Bihar i Assam? Quan arribin les lectures de visibilitat, aquest rànquing ordena Delhi, Lucknow, Kanpur, Patna i Amritsar començant per la més tancada."
+  },
   "fog-italy": {
     "title": "Boira a Itàlia — Rànquing de visibilitat en directe",
     "label": "Itàlia",
@@ -551,6 +575,14 @@
     "leadCity": "En aquest moment enlloc d'Itàlia no s'hi veu menys que a {city}, amb la visibilitat reduïda a {valueKm} km. La plana del Po reté l'aire humit entre els Alps i els Apenins durant dies seguits, de Torí a les llacunes del Vèneto passant per Milà i Bolonya, i a sota hi ha {count} ciutats classificades, que es reordenen cada hora.",
     "leadEmpty": "Fins a quin punt de la plana del Po arriba avui la boira, fins a Torí o només al Vèneto? Quan arribin les lectures de visibilitat, aquest rànquing col·locarà Milà, Bolonya, Torí, Venècia i Parma per ordre, de la més emboirada cap avall."
   },
+  "fog-uae": {
+    "title": "Boira als Emirats Àrabs Units — Rànquing de visibilitat en directe",
+    "label": "Emirats Àrabs Units",
+    "metaTitle": "Boira als Emirats — la visibilitat més baixa ara mateix",
+    "metaDesc": "On són els Emirats presos per la boira ara mateix: rànquing de visibilitat en directe de la costa del Golf a Al Ain i l'interior, refet cada hora.",
+    "leadCity": "La visibilitat ha caigut a {valueKm} km a {city}, la més baixa de tots els Emirats en aquest moment. L'aire que de dia es carrega d'humitat sobre el Golf es refreda de pressa damunt el desert passada la mitjanit, i d'octubre a març la boira que en neix pot tancar la Sheikh Zayed Road i aturar les pistes d'Abu Dhabi i Dubai fins que el sol la crema; aquí es classifiquen els {count} llocs més tancats, refets cada hora.",
+    "leadEmpty": "La boira arribarà aquest matí a les ciutats de la costa o s'aguantarà a l'interior, al voltant d'Al Ain? Quan arribin les lectures de visibilitat, aquest rànquing ordena Abu Dhabi, Dubai, Sharjah, Al Ain i Ras al-Khaimah començant per la més tancada."
+  },
   "fog-uk": {
     "title": "Boira al Regne Unit — Rànquing de visibilitat en directe",
     "label": "Regne Unit",
@@ -558,6 +590,22 @@
     "metaDesc": "Rànquing de visibilitat en directe del Regne Unit: on hi ha boira ara mateix, de la boira d'irradiació de les valls a la haar del mar del Nord, reordenat cada hora.",
     "leadCity": "La visibilitat ha baixat fins a {valueKm} km a {city}, la més reduïda de tot el Regne Unit ara mateix. Les nits encalmades omplen primer les valls del Tàmesi, el Severn i el Trent, mentre que la haar entra del mar del Nord cap a la costa est en qualsevol època de l'any; els {count} llocs amb la boira més densa surten a la llista de sota, actualitzada cada hora.",
     "leadEmpty": "Avui la boira és més densa a les valls fluvials o la haar s'ha assegut a la costa est? Així que arribin les lectures de visibilitat, aquest rànquing ordenarà Londres, Manchester, Bristol, York i Aberdeen, del lloc més emboirat cap avall."
+  },
+  "frost-brazil": {
+    "title": "Glaçades al Brasil — classificació en directe",
+    "label": "Brasil",
+    "metaTitle": "Glaçades al Brasil — les nits més fredes en directe",
+    "metaDesc": "Classificació de glaçades en directe per al Brasil: on baixa més la mínima d'aquesta nit, als estats del sud i al cinturó cafeter, actualitzada cada hora.",
+    "leadCity": "La nit més freda del Brasil en aquest moment és a {city}, amb una mínima de {value} °C. Aquí la glaçada és tant un fet econòmic com meteorològic: l'aire fred empès des de la Patagònia darrere d'un front arriba al cinturó cafeter de Paraná, São Paulo i Minas Gerais, i una geada forta ha mogut més d'un cop el preu mundial del cafè. {count} ciutats, actualitzat cada hora.",
+    "leadEmpty": "El Brasil és un país tropical amb un problema de glaçades: l'altiplà del sud queda prou alt, i prou lluny de l'equador, perquè un front fred del sud posi el cinturó cafeter sota zero. Tan bon punt arriben les dades, la classificació ordena Curitiba, Porto Alegre, São Paulo, Belo Horizonte i més per mínima nocturna."
+  },
+  "frost-france": {
+    "title": "Glaçades a França — classificació en directe",
+    "label": "França",
+    "metaTitle": "Glaçades a França — les nits més fredes en directe",
+    "metaDesc": "Classificació de glaçades en directe per a França: on baixa més la mínima d'aquesta nit, de les valls de l'est als vinyars, actualitzada cada hora.",
+    "leadCity": "La nit més freda a França en aquest moment és a {city}, amb una mínima de {value} °C. El que hi pesa més és la glaçada tardana: una nit d'abril sota zero, després que el cep hagi brotat, costa més que un hivern sencer de glaçades fortes — per això els viticultors encenen espelmes entre les fileres quan s'anuncia una nit clara i sense vent. {count} ciutats, actualitzat cada hora.",
+    "leadEmpty": "Una glaçada francesa es jutja per la data, no per la intensitat. El gener sota zero és corrent; la mateixa lectura a l'abril, després de la brotada, és la diferència entre una anyada i una pèrdua total. Tan bon punt arriben les dades, la classificació ordena París, Lió, Estrasburg, Clermont-Ferrand i més per mínima nocturna."
   },
   "frost-germany": {
     "title": "Gelades a Alemanya — Rànquing en directe",
@@ -582,6 +630,22 @@
     "metaDesc": "Classificació de gelades en directe per a Noruega: on baixa més la mínima nocturna, de les valls interiors on s'embassa l'aire fred als altiplans del nord, actualitzada cada hora.",
     "leadCity": "La gelada més dura de Noruega aquesta nit és a {city}, on la mínima arriba a {value} °C. L'aire fred pesa i Noruega és feta de valls: en una nit clara i sense vent baixa pels vessants i s'asseu al fons, i per això els rècords són a l'interior i mai a la costa. {count} localitats ordenades per mínima nocturna.",
     "leadEmpty": "El rècord de fred noruec, −51,4 °C, es va marcar a Karasjok el dia de Cap d'Any de 1886 exactament així: nit clara, sense vent i un fons de vall on el fred es va poder acumular. Les mínimes d'aquesta nit s'ordenaran tan bon punt arribin les previsions."
+  },
+  "frost-spain": {
+    "title": "Glaçades a Espanya — classificació en directe",
+    "label": "Espanya",
+    "metaTitle": "Glaçades a Espanya — les nits més fredes en directe",
+    "metaDesc": "Classificació de glaçades en directe per a Espanya: on baixa més la mínima d'aquesta nit, de la Meseta al litoral, actualitzada cada hora.",
+    "leadCity": "La nit més freda a Espanya en aquest moment és a {city}, amb una mínima de {value} °C. El fred espanyol és qüestió d'altitud, no de latitud: la Meseta que omple el centre del país és a sis-cents o set-cents metres i, en una nit d'hivern clara i encalmada, irradia la calor directament a l'espai mentre que el litoral, al mateix paral·lel, a penes baixa. {count} ciutats, actualitzat cada hora.",
+    "leadEmpty": "L'Espanya peninsular és un altiplà amb una vora de costa al voltant, i tots dos tenen hiverns diferents: Terol i Molina de Aragón registren les mínimes més baixes de la península mentre Màlaga es queda deu graus per damunt aquella mateixa nit. Tan bon punt arriben les dades, la classificació ordena Madrid, Burgos, Saragossa, Valladolid i més per mínima nocturna."
+  },
+  "frost-turkey": {
+    "title": "Glaçades a Turquia — classificació en directe",
+    "label": "Turquia",
+    "metaTitle": "Glaçades a Turquia — les nits més fredes en directe",
+    "metaDesc": "Classificació de glaçades en directe per a Turquia: on baixa més la mínima d'aquesta nit, d'Anatòlia oriental al litoral egeu, actualitzada cada hora.",
+    "leadCity": "La nit més freda a Turquia en aquest moment és a {city}, amb una mínima de {value} °C. Anatòlia oriental és la sorpresa per a qui s'imagina Turquia com un país mediterrani: Erzurum i Kars són a prop dels dos mil metres i passen l'hivern en un fred autènticament subàrtic, mentre que el litoral egeu a penes veu mai una glaçada. {count} ciutats, actualitzat cada hora.",
+    "leadEmpty": "Turquia guarda un litoral mediterrani i un altiplà subàrtic dins d'una mateixa frontera, i a l'hivern tots dos a penes són el mateix país. Tan bon punt arriben les dades, la classificació ordena Istanbul, Ankara, Erzurum, Konya i més per mínima nocturna."
   },
   "frost-uk": {
     "title": "Gelades al Regne Unit — Rànquing en directe",
@@ -1823,6 +1887,14 @@
     "leadCity": "La Mediterrània és més càlida davant de {city}, amb {value} °C. L'aigua de bany de la costa sud, més arrecerada, sol conservar l'escalfor durant més temps, mentre que el meltemi del nord pot remoure les badies exposades cap a Chrysochou; aquí s'ordenen {count} localitats costaneres, reordenades cada hora.",
     "leadEmpty": "Com és de càlida la Mediterrània al voltant de Xipre avui, als centres turístics del sud o a les badies de l'oest? Quan arribin les primeres lectures, aquest rànquing situarà Limassol, Làrnaca, Agia Napa, Protaras i Pafos per temperatura del mar."
   },
+  "sea-temperature-egypt": {
+    "title": "Temperatura del mar a Egipte — classificació en directe",
+    "label": "Egipte",
+    "metaTitle": "Temperatura del mar a Egipte — l'aigua de bany més càlida en directe",
+    "metaDesc": "Classificació en directe de la temperatura del mar per a Egipte: on l'aigua és més càlida ara mateix, a les costes del Mediterrani i del mar Roig, actualitzada cada hora.",
+    "leadCity": "L'aigua més càlida d'Egipte és ara davant de {city}, a {value} °C. Egipte és un cas poc comú: un país en dos mars que es comporten de manera diferent. El mar Roig va uns quants graus per damunt del Mediterrani i a penes es refreda a l'hivern, i per això allà la temporada de submarinisme no tanca mai del tot. {count} ciutats costaneres, actualitzat cada hora.",
+    "leadEmpty": "Alexandria i Hurghada són al mateix país i en aigües diferents: el Mediterrani es refreda durant l'hivern, el mar Roig gairebé gens. Tan bon punt arriben les dades, aquesta classificació ordena les ciutats costaneres d'Egipte per temperatura de l'aigua; les de l'interior no tenen valor marí i en queden fora."
+  },
   "sea-temperature-greece": {
     "title": "Temperatura del mar a Grècia — Rànquing en directe",
     "label": "Grècia",
@@ -1854,6 +1926,14 @@
     "metaDesc": "Rànquing de temperatura del mar en directe d'Espanya: on l'aigua de bany és més càlida ara mateix, del Mediterrani a les Canàries, actualitzat cada hora.",
     "leadCity": "L'aigua de bany més càlida d'Espanya ara mateix és a {city}, a {value}°C. Del litoral mediterrani a les illes Canàries, aquest rànquing en directe recull els {count} punts costaners amb el mar més càlid, actualitzat cada hora.",
     "leadEmpty": "On és més càlid el mar d'Espanya ara mateix, al Mediterrani o a les Canàries? Quan arribin les lectures, aquest rànquing en directe ordenarà Màlaga, València, Palma, Las Palmas i més per temperatura del mar."
+  },
+  "sea-temperature-thailand": {
+    "title": "Temperatura del mar a Tailàndia — classificació en directe",
+    "label": "Tailàndia",
+    "metaTitle": "Temperatura del mar a Tailàndia — l'aigua de bany més càlida en directe",
+    "metaDesc": "Classificació en directe de la temperatura del mar per a Tailàndia: on l'aigua és més càlida ara mateix, a les costes del golf i del mar d'Andaman, actualitzada cada hora.",
+    "leadCity": "L'aigua més càlida de Tailàndia és ara davant de {city}, a {value} °C. Les dues costes tailandeses miren en direccions oposades i els seus monsons van desfasats mig any aproximadament: quan un costat està remogut, l'altre sol estar en calma. Però l'aigua mateixa es manté prop dels 29 °C a totes dues, cosa que fa aquesta classificació inusualment ajustada. {count} ciutats costaneres, actualitzat cada hora.",
+    "leadEmpty": "La temperatura del mar tailandès a penes es mou al llarg de l'any: és el monsó, i no l'aigua, qui decideix a quina costa cal ser. Tan bon punt arriben les dades, aquesta classificació ordena les ciutats costaneres de Tailàndia per temperatura de l'aigua; les de l'interior no tenen valor marí i en queden fora."
   },
   "sea-temperature-turkey": {
     "title": "Temperatura del mar a Turquia — Rànquing en directe",
@@ -2415,6 +2495,22 @@
     "leadCity": "{city} té ara mateix el refredament pel vent més dur d'Islàndia: {value} °C. La temperatura tota sola diu ben poc en aquesta illa: uns suaus 2 °C amb un temporal al darrere treuen la calor més de pressa que −10 °C en calma i a recer. {count} punts, ordenats pel que realment es nota.",
     "leadEmpty": "Les previsions islandeses comencen pel vent per una raó: el termòmetre poques vegades baixa gaire, i el vent gairebé sempre fa el mal. Aquesta classificació ajunta tots dos, tan bon punt arribin les dues lectures."
   },
+  "wind-chill-kazakhstan": {
+    "title": "Sensació de fred pel vent al Kazakhstan — classificació en directe",
+    "label": "Kazakhstan",
+    "metaTitle": "Sensació de fred pel vent al Kazakhstan — on fa més fred en directe",
+    "metaDesc": "Classificació en directe de la sensació de fred pel vent per al Kazakhstan: on l'aire mossega més la pell descoberta ara mateix, de l'estepa del nord al sud, actualitzada cada hora.",
+    "leadCity": "L'aire més tallant del Kazakhstan és ara a {city}: se sent com {value} °C. Entre l'Àrtic i l'estepa del nord no hi ha res prou alt per frenar el vent, i és per això que Astanà figura entre les capitals més fredes del món segons una mesura que el termòmetre sol no mostra mai. {count} ciutats, actualitzat cada hora.",
+    "leadEmpty": "El fred kazakh és més un problema de vent que de temperatura: l'estepa no ofereix recer, i una nit corrent de −20 °C a Astanà roba escalfor a la pell com ho faria −35 °C sense vent. Tan bon punt arriben les dades, la classificació ordena Almati, Astanà, Ximkent, Karagandà i més per sensació tèrmica."
+  },
+  "wind-chill-mongolia": {
+    "title": "Sensació de fred pel vent a Mongòlia — classificació en directe",
+    "label": "Mongòlia",
+    "metaTitle": "Sensació de fred pel vent a Mongòlia — on fa més fred en directe",
+    "metaDesc": "Classificació en directe de la sensació de fred pel vent per a Mongòlia: on l'aire mossega més la pell descoberta ara mateix, d'Ulan Bator a l'estepa, actualitzada cada hora.",
+    "leadCity": "L'aire més tallant de Mongòlia és ara a {city}: se sent com {value} °C. Mongòlia és el país on aquesta classificació coincideix més sovint amb la del fred pur: l'anticicló siberià que porta el fred porta també aire completament quiet, de manera que aquí el termòmetre diu gairebé tota la veritat — fins que torna el vent i la diferència s'obre en poques hores. {count} ciutats, actualitzat cada hora.",
+    "leadEmpty": "Ulan Bator és la capital més freda del món, però els seus hiverns solen ser de calma: un anticicló s'instal·la setmanes damunt de Mongòlia i l'aire deixa de moure's. És justament això el que fa perillosos els dies de vent, i no només freds. Tan bon punt arriben les dades, la classificació ordena Ulan Bator, Erdenet, Darhan, Choibalsan i més per sensació tèrmica."
+  },
   "wind-chill-norway": {
     "title": "Sensació tèrmica a Noruega — classificació en directe",
     "label": "Noruega",
@@ -2438,5 +2534,13 @@
     "metaDesc": "Classificació del refredament pel vent en directe per a Suècia: on fa més fred un cop compta el vent, de l'interior de Norrland a la costa oberta del golf de Bòtnia, actualitzada cada hora.",
     "leadCity": "El lloc on ara mateix es passa pitjor a Suècia és {city}: {value} °C comptant el vent. Les xifres baixes les posa l'interior de Norrland, però és la costa oberta del golf de Bòtnia la que converteix un dia només fred en un dia en què no pots quedar-te quiet. {count} localitats per sensació tèrmica.",
     "leadEmpty": "L'hivern suec té dues cares ben diferents: el fred sec, quiet i profundíssim de l'interior, i el vent del golf de Bòtnia que fa que una lectura més suau es faci molt més dura. Aquesta classificació mesura la segona, tan bon punt arribin junts vent i temperatura."
+  },
+  "wind-chill-ukraine": {
+    "title": "Sensació de fred pel vent a Ucraïna — classificació en directe",
+    "label": "Ucraïna",
+    "metaTitle": "Sensació de fred pel vent a Ucraïna — on fa més fred en directe",
+    "metaDesc": "Classificació en directe de la sensació de fred pel vent per a Ucraïna: on l'aire mossega més la pell descoberta ara mateix, de l'estepa oriental a la costa del mar Negre, actualitzada cada hora.",
+    "leadCity": "L'aire més tallant d'Ucraïna és ara a {city}: se sent com {value} °C. El fred dur arriba aquí del nord-est, i l'estepa oriental no té res que el trenqui — mentre que la costa del mar Negre, tot just uns graus més suau al termòmetre, pot quedar molt amunt en aquesta llista perquè allà el vent fa menys feina. {count} ciutats, actualitzat cada hora.",
+    "leadEmpty": "La mateixa nit d'hivern és una altra nit a Khàrkiv que a Odessa: el fred arriba del nord-est damunt d'estepa oberta, i quanta part arriba a la pell ho decideix el vent, no la lectura. Tan bon punt arriben les dades, la classificació ordena Kíiv, Khàrkiv, Odessa, Lviv i més per sensació tèrmica."
   }
 }

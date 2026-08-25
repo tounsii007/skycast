@@ -351,6 +351,14 @@
     "leadCity": "Brezilya'nın en uzun kurak serisi {city} kentinde: son gerçek yağmurdan bu yana {value} gün. Kuzeydoğu'nun sertão'su bununla yaşar — Fransa büyüklüğünde yarı kurak bir iç bölge; yağmurlar öyle sık aksar ki bütün bölge bu ihtimalin üzerine kurulmuştur. {count} şehir, yağmursuz güne göre sıralı.",
     "leadEmpty": "Kuzeydoğu'nun 2012–2018 kuraklığı altı yıl sürdü ve dokuz eyalette barajları boşalttı. Ölçümler gelir gelmez bu sıralama, son milimetreden bu yana geçen günleri sayarak süren seriyi şehir şehir gösterecek."
   },
+  "dry-spell-chile": {
+    "title": "Şili'de kuraklık — canlı sıralama",
+    "label": "Şili",
+    "metaTitle": "Şili'de kuraklık — yağmursuz en uzun dönem",
+    "metaDesc": "Şili için canlı kuraklık sıralaması: en uzun süredir nerede yağmur yağmadı, Atacama'dan orta vadiye ve yağmurlu güneye kadar, saatlik güncellenir.",
+    "leadCity": "Şili'nin en uzun kurak dönemi {city} kentinde sürüyor: son doğru dürüst yağmurun üzerinden {value} gün geçti. Hiçbir ülke yağış eğimini böyle yaymaz: kuzeyde Atacama'da iki sağanak arasında yıllar geçebilir, Santiago bir avuç kış cephesine bakar, Valdivia ise yılda iki metreden fazlasını alır; aynı iki kurak hafta haritanın bir ucunda sıradan, öbür ucunda endişe vericidir. {count} kent yağmursuz gün sayısına göre sıralandı.",
+    "leadEmpty": "Orta Şili 2010'dan beri yağış açığıyla yaşıyor; bu, ölçüm tarihindeki en uzun kuraklık ve Santiago'nun yukarısındaki barajlar o zamandan beri dolmadı. Ölçümler gelir gelmez bu sıralama, süren dönemi kent kent izleyip son milimetreden bu yana geçen günleri sayar."
+  },
   "dry-spell-iran": {
     "title": "İran'da Kuraklık — Canlı Sıralama",
     "label": "İran",
@@ -366,6 +374,14 @@
     "metaDesc": "Meksika için canlı kuraklık sıralaması: en uzun süredir yağmur almayan yerler, Chihuahua çölünden orta yaylalara, saatlik güncellenir.",
     "leadCity": "Meksika'nın en uzun kurak serisi {city} kentinde: son gerçek yağmurdan bu yana {value} gün. Yengeç Dönencesi'nin kuzeyinde ülke çöldür ve kurak mevsim orada kasımdan haziranın sonuna dek sürer — soru kurak olup olmayacağı değil, bekleyişin yazın neresine kadar uzayacağıdır. {count} şehir, yağmursuz güne göre sıralı.",
     "leadEmpty": "Meksika'nın üçte ikisi kurak ya da yarı kuraktır; Monterrey'i ve Bajío'yu besleyen barajları yalnızca birkaç ay süren bir yağış mevsimi doldurur. Ölçümler gelir gelmez bu sıralama, son milimetreden bu yana geçen günleri şehir şehir sayacak."
+  },
+  "dry-spell-morocco": {
+    "title": "Fas'ta kuraklık — canlı sıralama",
+    "label": "Fas",
+    "metaTitle": "Fas'ta kuraklık — yağmursuz en uzun dönem",
+    "metaDesc": "Fas için canlı kuraklık sıralaması: en uzun süredir nerede yağmur yağmadı, Atlantik ovalarından Atlas'ı aşıp Sahra öncesi güneye kadar, saatlik güncellenir.",
+    "leadCity": "Fas'ın en uzun kurak dönemi {city} kentinde sürüyor: son doğru dürüst yağmurun üzerinden {value} gün geçti. Ülke yağmurunu Atlantik'ten gelen tek bir kış penceresinde alır ve Yüksek Atlas'a ne kadar kar düştüğü, aylar sonra Oum Er-Rbia ile Sebou'nun ovalara ne kadar su indireceğini belirler. {count} kent yağmursuz gün sayısına göre sıralandı.",
+    "leadEmpty": "Bir dizi kurak kış, ülkenin ikinci büyük barajı Al Massira'yı kapasitesinin yüzde birkaçına indirdi, tahıl hasadı da onunla birlikte düştü. Ölçümler gelir gelmez bu sıralama, süren dönemi kent kent izleyip son milimetreden bu yana geçen günleri sayar."
   },
   "dry-spell-pakistan": {
     "title": "Pakistan'da Kuraklık — Canlı Sıralama",
@@ -543,6 +559,14 @@
     "leadCity": "Bu saatte Almanya'da görüşün en kötü olduğu yer {city}: {valueKm} km'ye kadar düştü. Soğuk hava Yukarı Ren Ovası'na ve Ulm ile Regensburg çevresindeki Tuna havzasına çöker; kasım Hochnebel'i Alp önü ovalarının üzerini bir kez kapattığında gün boyu dağılmayabilir. Burada {count} yer sıralanır ve liste saatlik olarak yeniden kurulur.",
     "leadEmpty": "Almanya görüşünü önce nerede kaybeder — Ren Ovası'nda mı, Ulm'un aşağısındaki Tuna havzasında mı? Görüş mesafesi değerleri ulaştığında bu sıralama Münih, Köln, Freiburg, Regensburg ve Bremen'i görüşün en kapalı olduğu yerden yukarı doğru dizer."
   },
+  "fog-india": {
+    "title": "Hindistan'da Sis — Canlı Görüş Mesafesi Sıralaması",
+    "label": "Hindistan",
+    "metaTitle": "Hindistan'da sis — şu an en düşük görüş mesafesi",
+    "metaDesc": "Hindistan şu anda nerede sise gömüldü: Hint-Ganj Ovası'ndan Brahmaputra vadisine canlı görüş mesafesi sıralaması, liste saat başı yeniden kurulur.",
+    "leadCity": "Görüş mesafesi {city} çevresinde {valueKm} km'ye düştü; bu saatte tüm Hindistan'ın en kötüsü. Aralık ile şubat arasında bir terselme Hint-Ganj Ovası'nın üzerini kapatır ve dumanla tozun geçirimsiz kıldığı soğuk, nemli havayı tutar; önce Delhi pistleri ile Northern Railway tarifesi durur. Aşağıda {count} yer sıralanır ve liste saat başı yeniden kurulur.",
+    "leadEmpty": "En yoğun sis bugün Pencap Ovası'nın üzerinde mi, yoksa Bihar ve Assam'a ulaştı mı? Görüş mesafesi değerleri geldiğinde bu sıralama Delhi, Lakhnav, Kanpur, Patna ve Amritsar'ı görüşün en kapalı olduğu yerden yukarı doğru dizer."
+  },
   "fog-italy": {
     "title": "İtalya'da Sis — Canlı Görüş Mesafesi Sıralaması",
     "label": "İtalya",
@@ -551,6 +575,14 @@
     "leadCity": "Şu anda İtalya'da hiçbir yer {city} kadar az görüyor; görüş mesafesi {valueKm} km'ye kadar indi. Po Ovası nemli havayı Alpler ile Apeninler arasında günlerce hapseder — Torino'dan Milano ve Bologna üzerinden Veneto lagünlerine kadar — ve aşağıda {count} şehir sıralanır, saat başı yeniden dizilir.",
     "leadEmpty": "Sis bugün Po Ovası'nın ne kadar içine giriyor — Torino'ya kadar mı, yoksa yalnızca Veneto'ya mı? Görüş verileri geldiğinde bu sıralama Milano, Bologna, Torino, Venedik ve Parma'yı en yoğun sisli başta olacak şekilde yerleştirir."
   },
+  "fog-uae": {
+    "title": "Birleşik Arap Emirlikleri'nde Sis — Canlı Görüş Mesafesi Sıralaması",
+    "label": "Birleşik Arap Emirlikleri",
+    "metaTitle": "BAE'de sis — şu an en düşük görüş mesafesi",
+    "metaDesc": "Emirlikler şu anda nerede sise gömüldü: Körfez kıyısından El Ayn'a ve iç kesimlere canlı görüş mesafesi sıralaması, liste saat başı yeniden kurulur.",
+    "leadCity": "Görüş mesafesi {city} çevresinde {valueKm} km'ye düştü; bu saatte tüm Emirliklerin en kötüsü. Gün boyu Körfez üzerinde nem yüklenen hava, gece yarısından sonra çöl üzerinde hızla soğur; ekimden marta doğan sis Sheikh Zayed Road'u kapatabilir ve güneş dağıtana dek Abu Dabi ile Dubai pistlerini kilitleyebilir. Aşağıda {count} yer sıralanır ve liste saat başı yeniden kurulur.",
+    "leadEmpty": "Sis bu sabah kıyı kentlerine ulaşacak mı, yoksa El Ayn çevresindeki iç kesimlerde mi tutunacak? Görüş mesafesi değerleri geldiğinde bu sıralama Abu Dabi, Dubai, Şarika, El Ayn ve Ras el-Hayme'yi görüşün en kapalı olduğu yerden yukarı doğru dizer."
+  },
   "fog-uk": {
     "title": "Birleşik Krallık'ta Sis — Canlı Görüş Mesafesi Sıralaması",
     "label": "Birleşik Krallık",
@@ -558,6 +590,22 @@
     "metaDesc": "Birleşik Krallık için canlı görüş mesafesi sıralaması: vadilerdeki radyasyon sisinden Kuzey Denizi'nin haar sisine, şu anda hangi kasabalar sise gömüldü, saat başı yeniden dizilir.",
     "leadCity": "{city} kentinde görüş mesafesi {valueKm} km'ye düştü; şu anda Birleşik Krallık'ın hiçbir yerinde bundan azı yok. Durgun geceler önce Thames, Severn ve Trent vadilerini doldurur; haar ise mevsim ne olursa olsun Kuzey Denizi'nden doğu kıyısına yayılır. Görüşün en kapalı olduğu {count} yer aşağıda listelenir ve saat başı tazelenir.",
     "leadEmpty": "Sis bugün en yoğun nehir vadilerinde mi, yoksa haar doğu kıyısına mı çökmüş durumda? Görüş mesafesi ölçümleri geldiğinde bu sıralama Londra, Manchester, Bristol, York ve Aberdeen'i görüşün en kapalı olduğu yerden yukarı doğru dizer."
+  },
+  "frost-brazil": {
+    "title": "Brezilya'da don — canlı sıralama",
+    "label": "Brezilya",
+    "metaTitle": "Brezilya'da don — en soğuk geceler canlı",
+    "metaDesc": "Brezilya için canlı don sıralaması: bu gecenin en düşük sıcaklığının en aşağı indiği yerler, güney eyaletlerinde ve kahve kuşağında, saatlik güncellenir.",
+    "leadCity": "Brezilya'da şu anda en soğuk gece {city} şehrinde; en düşük sıcaklık {value} °C. Don burada meteorolojik olduğu kadar ekonomik bir olaydır: bir cephenin ardından Patagonya'dan yukarı itilen soğuk hava Paraná, São Paulo ve Minas Gerais'in kahve kuşağına ulaşır ve sert bir geada dünya kahve fiyatını birden çok kez oynatmıştır. {count} şehir, saatlik güncellenir.",
+    "leadEmpty": "Brezilya, don sorunu olan bir tropik ülkedir: güneydeki plato, güneyden gelen soğuk bir cephenin kahve kuşağını sıfırın altına indirebileceği kadar yüksekte ve ekvatordan yeterince uzaktadır. Ölçümler geldiğinde sıralama Curitiba, Porto Alegre, São Paulo, Belo Horizonte ve diğerlerini gece en düşük sıcaklığa göre dizer."
+  },
+  "frost-france": {
+    "title": "Fransa'da don — canlı sıralama",
+    "label": "Fransa",
+    "metaTitle": "Fransa'da don — en soğuk geceler canlı",
+    "metaDesc": "Fransa için canlı don sıralaması: bu gecenin en düşük sıcaklığının en aşağı indiği yerler, doğudaki vadilerden bağlara, saatlik güncellenir.",
+    "leadCity": "Fransa'da şu anda en soğuk gece {city} şehrinde; en düşük sıcaklık {value} °C. Burada asıl ağırlığı geç don taşır: asma tomurcuklandıktan sonra sıfırın altına inen bir nisan gecesi, sert donlarla geçen bütün bir kıştan pahalıya patlar — bu yüzden açık ve rüzgârsız bir gece beklendiğinde bağcılar sıra aralarında mum yakar. {count} şehir, saatlik güncellenir.",
+    "leadEmpty": "Fransız donu derinliğine değil tarihine göre yargılanır. Ocak ayında sıfırın altı sıradandır; aynı ölçüm nisanda, tomurcuklanmadan sonra, bir rekolte ile toptan zarar arasındaki farktır. Ölçümler geldiğinde sıralama Paris, Lyon, Strazburg, Clermont-Ferrand ve diğerlerini gece en düşük sıcaklığa göre dizer."
   },
   "frost-germany": {
     "title": "Almanya'da Ayaz — Canlı Sıralama",
@@ -582,6 +630,22 @@
     "metaDesc": "Norveç için canlı don sıralaması: gece en düşük değerin nerede en aşağı indiği, soğuk havanın biriktiği iç vadilerden kuzeyin yaylalarına, saat başı güncellenir.",
     "leadCity": "Norveç'in bu geceki en sert donu {city} çevresinde; en düşük değer {value} °C'ye iniyor. Soğuk hava ağırdır ve Norveç vadilerden kuruludur: açık, rüzgârsız bir gecede yamaçlardan aşağı akar ve vadi tabanına oturur — rekorların iç kesimde durmasının, kıyıda hiç görülmemesinin sebebi budur. {count} yer gece en düşüğüne göre.",
     "leadEmpty": "Norveç'in soğuk rekoru olan −51,4 °C, 1886 yılbaşında Karasjok'ta tam olarak böyle kırıldı: açık gece, rüzgârsızlık ve soğuğun birikebileceği bir vadi tabanı. Bu gecenin en düşükleri, tahminler gelir gelmez sıralanacak."
+  },
+  "frost-spain": {
+    "title": "İspanya'da don — canlı sıralama",
+    "label": "İspanya",
+    "metaTitle": "İspanya'da don — en soğuk geceler canlı",
+    "metaDesc": "İspanya için canlı don sıralaması: bu gecenin en düşük sıcaklığının en aşağı indiği yerler, Meseta'dan kıyıya, saatlik güncellenir.",
+    "leadCity": "İspanya'da şu anda en soğuk gece {city} şehrinde; en düşük sıcaklık {value} °C. İspanyol soğuğu enlem değil yükselti meselesidir: ülkenin ortasını dolduran Meseta altı yüz ila yedi yüz metredeki yükseltide oturur ve açık, rüzgârsız bir kış gecesinde ısısını doğrudan uzaya ışır, oysa aynı paraleldeki kıyı neredeyse hiç düşmez. {count} şehir, saatlik güncellenir.",
+    "leadEmpty": "Kara İspanya, çevresinde ince bir kıyı şeridi bulunan yüksek bir platodur ve ikisinin kışı farklıdır: Teruel ile Molina de Aragón yarımadanın en düşük değerlerini kaydederken Málaga aynı gece on derece yukarıda kalır. Ölçümler geldiğinde sıralama Madrid, Burgos, Zaragoza, Valladolid ve diğerlerini gece en düşük sıcaklığa göre dizer."
+  },
+  "frost-turkey": {
+    "title": "Türkiye'de don — canlı sıralama",
+    "label": "Türkiye",
+    "metaTitle": "Türkiye'de don — en soğuk geceler canlı",
+    "metaDesc": "Türkiye için canlı don sıralaması: bu gecenin en düşük sıcaklığının en aşağı indiği yerler, Doğu Anadolu'dan Ege kıyısına, saatlik güncellenir.",
+    "leadCity": "Türkiye'de şu anda en soğuk gece {city} şehrinde; en düşük sıcaklık {value} °C. Türkiye'yi bir Akdeniz ülkesi olarak düşünenler için sürpriz Doğu Anadolu'dur: Erzurum ve Kars iki bin metreye yakın yükseltide oturur ve kışı gerçek anlamda subarktik bir soğukta geçirir, oysa Ege kıyısı donu neredeyse hiç görmez. {count} şehir, saatlik güncellenir.",
+    "leadEmpty": "Türkiye tek sınır içinde hem bir Akdeniz kıyısı hem de subarktik bir yayla barındırır ve kışın bu ikisi neredeyse aynı ülke değildir. Ölçümler geldiğinde sıralama İstanbul, Ankara, Erzurum, Konya ve diğerlerini gece en düşük sıcaklığa göre dizer."
   },
   "frost-uk": {
     "title": "Birleşik Krallık'ta Ayaz — Canlı Sıralama",
@@ -1775,6 +1839,14 @@
     "leadCity": "Akdeniz suyu {city} açıklarında {value} °C ile en sıcak noktasına ulaşıyor. Güneydeki korunaklı kıyı boyunca yüzme suyu sıcağını en uzun süre tutar; kuzeyden esen meltem ise Hrisohu'ya bakan açık koyları çalkalayabilir. Burada {count} kıyı kasabası sıralanıyor ve sıra her saat yenileniyor.",
     "leadEmpty": "Kıbrıs çevresinde Akdeniz bugün ne kadar sıcak — güneydeki tatil yerlerinde mi, batı koylarında mı? İlk ölçümler geldiğinde bu sıralama Limasol, Larnaka, Ayia Napa, Protaras ve Baf'ı deniz sıcaklığına göre yerleştirir."
   },
+  "sea-temperature-egypt": {
+    "title": "Mısır'da deniz suyu sıcaklığı — canlı sıralama",
+    "label": "Mısır",
+    "metaTitle": "Mısır'da deniz suyu sıcaklığı — en sıcak deniz suyu canlı",
+    "metaDesc": "Mısır için canlı deniz suyu sıcaklığı sıralaması: suyun şu anda en sıcak olduğu yerler, Akdeniz ve Kızıldeniz kıyılarında, saatlik güncellenir.",
+    "leadCity": "Mısır'da en sıcak su şu anda {city} açıklarında, {value} °C. Mısır ender bir örnektir: farklı davranan iki denize kıyısı olan tek bir ülke. Kızıldeniz, Akdeniz'in birkaç derece üzerindedir ve kışın neredeyse hiç soğumaz — dalış sezonunun orada gerçekte hiç kapanmamasının nedeni budur. {count} kıyı şehri, saatlik güncellenir.",
+    "leadEmpty": "İskenderiye ile Hurgada aynı ülkede, farklı sularda: Akdeniz kış boyunca soğur, Kızıldeniz neredeyse hiç. Ölçümler geldiğinde bu sıralama Mısır'ın kıyı şehirlerini su sıcaklığına göre dizer; iç kesimdeki şehirlerin deniz değeri yoktur ve listeden düşer."
+  },
   "sea-temperature-greece": {
     "title": "Yunanistan'da Deniz Suyu Sıcaklığı — Canlı Sıralama",
     "label": "Yunanistan",
@@ -1806,6 +1878,14 @@
     "metaDesc": "İspanya için canlı deniz suyu sıcaklığı sıralaması: yüzme suyunun şu an en sıcak olduğu yerler, Akdeniz'den Kanarya Adaları'na, saat başı güncellenir.",
     "leadCity": "İspanya'da şu an en sıcak yüzme suyu {value}°C ile {city} açıklarında. Akdeniz kıyısından Kanarya Adaları'na bu canlı sıralama, denizi en sıcak olan {count} kıyı noktasını saat başı güncelleyerek listeler.",
     "leadEmpty": "İspanya'da deniz şu an en sıcak nerede — Akdeniz'de mi, Kanarya'da mı? Ölçümler geldiğinde bu canlı sıralama Malaga, Valensiya, Palma, Las Palmas ve daha fazlasını deniz sıcaklığına göre dizer."
+  },
+  "sea-temperature-thailand": {
+    "title": "Tayland'da deniz suyu sıcaklığı — canlı sıralama",
+    "label": "Tayland",
+    "metaTitle": "Tayland'da deniz suyu sıcaklığı — en sıcak deniz suyu canlı",
+    "metaDesc": "Tayland için canlı deniz suyu sıcaklığı sıralaması: suyun şu anda en sıcak olduğu yerler, Körfez ve Andaman Denizi kıyılarında, saatlik güncellenir.",
+    "leadCity": "Tayland'da en sıcak su şu anda {city} açıklarında, {value} °C. Tayland'ın iki kıyısı ters yönlere bakar ve muson mevsimleri yaklaşık yarım yıl kaymıştır: bir taraf dalgalarla çalkalanırken diğeri genellikle sakindir. Ne var ki suyun kendisi her ikisinde de 29 °C dolayında kalır, bu da sıralamayı alışılmadık ölçüde sıkı yapar. {count} kıyı şehri, saatlik güncellenir.",
+    "leadEmpty": "Tayland'da deniz suyu sıcaklığı yıl boyunca neredeyse hiç oynamaz — hangi kıyıda olunacağına suyun değil musonun karar verdiği bir yerdir. Ölçümler geldiğinde bu sıralama Tayland'ın kıyı şehirlerini su sıcaklığına göre dizer; iç kesimdeki şehirlerin deniz değeri yoktur ve listeden düşer."
   },
   "sea-temperature-turkey": {
     "title": "Türkiye'de Deniz Suyu Sıcaklığı — Canlı Sıralama",
@@ -2359,6 +2439,22 @@
     "leadCity": "{city} şu anda İzlanda'nın en sert rüzgâr soğutmasını yaşıyor: {value} °C. Bu adada sıcaklık tek başına çok az şey söyler: arkasında tam bir fırtına olan ılıman 2 °C, siperdeki rüzgârsız −10 °C'den daha hızlı ısı çeker. {count} nokta, gerçekte nasıl olduğuna göre dizilmiş.",
     "leadEmpty": "İzlanda tahminleri rüzgârla başlar, boşuna değil: termometre nadiren çok aşağı iner, zararı ise neredeyse her zaman rüzgâr verir. Bu sıralama, iki ölçüm birlikte geldiği anda ikisini bir araya getirir."
   },
+  "wind-chill-kazakhstan": {
+    "title": "Kazakistan'da hissedilen soğuk — canlı sıralama",
+    "label": "Kazakistan",
+    "metaTitle": "Kazakistan'da hissedilen soğuk — en soğuk hissedilen yerler canlı",
+    "metaDesc": "Kazakistan için canlı hissedilen soğuk sıralaması: havanın açık tene şu anda en sert vurduğu yerler, kuzey bozkırından güneye, saatlik güncellenir.",
+    "leadCity": "Kazakistan'da en keskin hava şu anda {city} şehrinde; {value} °C gibi hissediliyor. Kuzey Kutbu ile kuzey bozkırı arasında rüzgârı yavaşlatacak kadar yüksek hiçbir şey yok; Astana'nın dünyanın en soğuk başkentleri arasında sayılmasının nedeni tam da bu — üstelik termometrenin tek başına asla göstermediği bir ölçüye göre. {count} şehir, saatlik güncellenir.",
+    "leadEmpty": "Kazakistan'ın soğuğu sıcaklıktan çok bir rüzgâr meselesidir: bozkır hiç siper vermez ve Astana'da sıradan bir −20 °C gecesi, rüzgârsız havadaki −35 °C gibi tenden ısı çeker. Ölçümler geldiğinde sıralama Almatı, Astana, Şımkent, Karagandı ve diğerlerini hissedilen sıcaklığa göre dizer."
+  },
+  "wind-chill-mongolia": {
+    "title": "Moğolistan'da hissedilen soğuk — canlı sıralama",
+    "label": "Moğolistan",
+    "metaTitle": "Moğolistan'da hissedilen soğuk — en soğuk hissedilen yerler canlı",
+    "metaDesc": "Moğolistan için canlı hissedilen soğuk sıralaması: havanın açık tene şu anda en sert vurduğu yerler, Ulanbatur'dan bozkıra, saatlik güncellenir.",
+    "leadCity": "Moğolistan'da en keskin hava şu anda {city} şehrinde; {value} °C gibi hissediliyor. Moğolistan, bu sıralamanın düz soğuk sıralamasıyla en sık örtüştüğü ülkedir: soğuğu getiren Sibirya yüksek basıncı bütünüyle durgun havayı da getirir, dolayısıyla burada termometre neredeyse tüm gerçeği söyler — ta ki rüzgâr geri dönene ve fark saatler içinde açılana dek. {count} şehir, saatlik güncellenir.",
+    "leadEmpty": "Ulanbatur dünyanın en soğuk başkentidir, ama oradaki kışlar çoğu zaman rüzgârsızdır: bir yüksek basınç haftalarca Moğolistan'ın üzerine yerleşir ve hava durur. Rüzgârlı günleri yalnızca soğuk değil tehlikeli kılan da tam olarak budur. Ölçümler geldiğinde sıralama Ulanbatur, Erdenet, Darhan, Çoybalsan ve diğerlerini hissedilen sıcaklığa göre dizer."
+  },
   "wind-chill-norway": {
     "title": "Norveç'te hissedilen sıcaklık — canlı sıralama",
     "label": "Norveç",
@@ -2382,5 +2478,13 @@
     "metaDesc": "İsveç için canlı rüzgâr soğutması sıralaması: rüzgâr hesaba katıldığında nerenin en soğuk olduğu, Norrland'ın içlerinden Botni Körfezi'nin açık kıyısına, saat başı güncellenir.",
     "leadCity": "İsveç'te şu anda en zor yer {city}: rüzgâr hesaba katıldığında {value} °C. Düşük sayıları Norrland'ın içleri verir, ama sadece soğuk bir günü, yerinde duramayacağınız bir güne çeviren şey Botni Körfezi'nin açık kıyısıdır. {count} yer, hissedilen sıcaklığa göre.",
     "leadEmpty": "İsveç kışının birbirinden çok farklı iki yüzü vardır: iç kesimlerin kuru, durgun ve çok derin soğuğu ile Botni Körfezi'nden gelen ve daha ılıman bir ölçümü çok daha kötü hissettiren rüzgâr. Bu sıralama ikincisini ölçer, rüzgâr ile sıcaklık birlikte geldiği anda."
+  },
+  "wind-chill-ukraine": {
+    "title": "Ukrayna'da hissedilen soğuk — canlı sıralama",
+    "label": "Ukrayna",
+    "metaTitle": "Ukrayna'da hissedilen soğuk — en soğuk hissedilen yerler canlı",
+    "metaDesc": "Ukrayna için canlı hissedilen soğuk sıralaması: havanın açık tene şu anda en sert vurduğu yerler, doğu bozkırından Karadeniz kıyısına, saatlik güncellenir.",
+    "leadCity": "Ukrayna'da en keskin hava şu anda {city} şehrinde; {value} °C gibi hissediliyor. Sert soğuk buraya kuzeydoğudan gelir ve doğu bozkırının onu kıracak hiçbir şeyi yoktur — oysa termometrede yalnızca birkaç derece ılıman olan Karadeniz kıyısı, rüzgârın orada daha az iş görmesi sayesinde bu listede epey yukarıda durabilir. {count} şehir, saatlik güncellenir.",
+    "leadEmpty": "Aynı kış gecesi Harkiv'de başka, Odesa'da başkadır: soğuk kuzeydoğudan açık bozkırın üzerinden gelir ve bunun ne kadarının tene ulaşacağına rüzgâr karar verir, ölçüm değil. Ölçümler geldiğinde sıralama Kiev, Harkiv, Odesa, Lviv ve diğerlerini hissedilen sıcaklığa göre dizer."
   }
 }

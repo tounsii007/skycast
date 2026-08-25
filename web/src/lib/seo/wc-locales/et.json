@@ -351,6 +351,14 @@
     "leadCity": "Brasiilia pikim vihmata seeria kestab linnas {city} — juba {value} päeva viimasest korralikust vihmast. Kirde sertão elab sellega: Prantsusmaa suurune poolkuiv sisemaa, kus vihmad jäävad tulemata piisavalt sageli, et kogu piirkond on üles ehitatud selle võimaluse ümber. {count} linna vihmata päevade järgi.",
     "leadEmpty": "Kirde põud aastatel 2012–2018 kestis kuus aastat ja tühjendas veehoidlad üheksas osariigis. Niipea kui mõõtmised saabuvad, näitab see edetabel käimasolevat seeriat linnade kaupa, lugedes päevi viimasest millimeetrist."
   },
+  "dry-spell-chile": {
+    "title": "Põud Tšiilis — otseedetabel",
+    "label": "Tšiili",
+    "metaTitle": "Põud Tšiilis — pikim vihmata periood",
+    "metaDesc": "Tšiili põua edetabel otse: kus pole kõige kauem sadanud, Atacamast läbi keskoru vihmase lõunani, uueneb iga tund.",
+    "leadCity": "Tšiili pikim põuaperiood kestab linnas {city}: {value} päeva viimasest korralikust vihmast. Ükski teine riik ei veni oma sademete gradienti nõnda: põhjas võib Atacamas kahe hoovihma vahele jääda aastaid, Santiago sõltub käputäiest talvefrontidest ja Valdivia saab üle kahe meetri aastas — needsamad kaks kuiva nädalat on kaardi ühes otsas tähtsusetud ja teises ärevaks tegevad. {count} linna kuivade päevade järgi.",
+    "leadEmpty": "Kesk-Tšiilis kestab sademete puudujääk 2010. aastast — see on mõõteridade pikim põud ja Santiago kohal olevad veehoidlad pole sellest ajast täitunud. Niipea kui mõõtmised saabuvad, jälgib edetabel käimasolevat perioodi linna kaupa ja loeb päevi viimasest millimeetrist."
+  },
   "dry-spell-iran": {
     "title": "Põud Iraanis — Otseedetabel",
     "label": "Iraan",
@@ -366,6 +374,14 @@
     "metaDesc": "Mehhiko põua otseedetabel: kus pole kõige kauem sadanud, Chihuahua kõrbest kesk-kõrgustikuni, uueneb iga tund.",
     "leadCity": "Mehhiko pikim vihmata seeria kestab linnas {city} — {value} päeva viimasest korralikust vihmast. Vähipöörijoonest põhja pool on riik kõrb ja kuiv aeg kestab seal novembrist kuni juunini — küsimus pole, kas tuleb kuiv, vaid kui kaugele suvesse ootamine ulatub. {count} linna vihmata päevade järgi.",
     "leadEmpty": "Kaks kolmandikku Mehhikost on kuiv või poolkuiv ning Monterreyt ja Bajíot toitvad veehoidlad täidab vaid mõnekuine vihmaperiood. Niipea kui mõõtmised saabuvad, loeb see edetabel päevi viimasest millimeetrist linnade kaupa."
+  },
+  "dry-spell-morocco": {
+    "title": "Põud Marokos — otseedetabel",
+    "label": "Maroko",
+    "metaTitle": "Põud Marokos — pikim vihmata periood",
+    "metaDesc": "Maroko põua edetabel otse: kus pole kõige kauem sadanud, Atlandi tasandikest üle Atlase kuni Sahara-eelse lõunani, uueneb iga tund.",
+    "leadCity": "Maroko pikim põuaperiood kestab linnas {city}: {value} päeva viimasest korralikust vihmast. Riik saab oma vihma ühest ainsast talveaknast Atlandi ookeanilt ja see, kui palju lund Kõrg-Atlasele koguneb, otsustab kuid hiljem, kui palju vett Oum Er-Rbia ja Sebou tasandikele toovad. {count} linna kuivade päevade järgi.",
+    "leadEmpty": "Rida kuivi talvi tõmbas Al Massira, riigi suuruselt teise veehoidla, mõne protsendini selle mahust ja koos sellega langes teraviljasaak. Niipea kui mõõtmised saabuvad, jälgib edetabel käimasolevat perioodi linna kaupa ja loeb päevi viimasest millimeetrist."
   },
   "dry-spell-pakistan": {
     "title": "Põud Pakistanis — Otseedetabel",
@@ -543,6 +559,14 @@
     "leadCity": "Kõige halvem nähtavus on sel tunnil linnas {city}, kus see on langenud {valueKm} km-ni. Külm õhk settib Ülem-Reini madalikule ja Doonau nõkku Ulmi ning Regensburgi ümbruses, ja kui novembrikuine kõrgudu ehk Hochnebel Alpide eelmaa kohal sulgub, võib see püsida terve päeva; siin on reastatud {count} paika ja tabel koostatakse iga tund uuesti.",
     "leadEmpty": "Kus kaob Saksamaal vaade esimesena — Reini tasandikul või Doonau nõos Ulmi all? Kui nähtavuse näidud saabuvad, järjestab see edetabel Müncheni, Kölni, Freiburgi, Regensburgi ja Bremeni kõige udusemast alates."
   },
+  "fog-india": {
+    "title": "Udu Indias — nähtavuse edetabel reaalajas",
+    "label": "India",
+    "metaTitle": "Udu Indias — kus on nähtavus praegu halvim",
+    "metaDesc": "Kus India on praegu udus: reaalajas nähtavuse edetabel Indo-Gangese madalikult Brahmaputra oruni, tabel koostatakse iga tund uuesti.",
+    "leadCity": "Nähtavus on linnas {city} langenud {valueKm} km-ni, kogu India halvim sel tunnil. Detsembrist veebruarini katab inversioon Indo-Gangese madaliku ja hoiab kinni külma niiske õhu, mille suits ja tolm läbipaistmatuks muudavad — esimesena seisavad Delhi lennurajad ja Northern Railway sõiduplaan. Allpool on reastatud {count} kõige udusemat paika ja tabel koostatakse iga tund uuesti.",
+    "leadEmpty": "Kas kõige tihedam udu on täna Pandžabi tasandiku kohal või on see juba jõudnud Bihari ja Assamini? Kui nähtavuse näidud saabuvad, järjestab see edetabel Delhi, Lucknow, Kanpuri, Patna ja Amritsari kõige udusemast alates."
+  },
   "fog-italy": {
     "title": "Udu Itaalias — nähtavuse edetabel otse",
     "label": "Itaalia",
@@ -551,6 +575,14 @@
     "leadCity": "Itaalias pole nähtavus hetkel kusagil halvem kui linnas {city}, kus see on langenud {valueKm} km-ni. Po tasandik püüab niiske õhu Alpide ja Apenniinide vahele päevadeks kinni, Torinost läbi Milano ja Bologna Veneto laguunideni, ja allpool on reastatud {count} linna, mis järjestatakse iga tunni tagant ümber.",
     "leadEmpty": "Kui kaugele Po tasandikku udu täna ulatub — kas Torinoni või ainult Venetoni? Kui nähtavuse näidud kohale jõuavad, seab see edetabel Milano, Bologna, Torino, Veneetsia ja Parma ritta, kõige udusem eespool."
   },
+  "fog-uae": {
+    "title": "Udu Araabia Ühendemiraatides — nähtavuse edetabel reaalajas",
+    "label": "Araabia Ühendemiraadid",
+    "metaTitle": "Udu Emiraatides — kus on nähtavus praegu halvim",
+    "metaDesc": "Kus Emiraadid on praegu udus: reaalajas nähtavuse edetabel Pärsia lahe rannikult Al Ainini ja sisemaale, tabel koostatakse iga tund uuesti.",
+    "leadCity": "Nähtavus on linnas {city} langenud {valueKm} km-ni, kogu Emiraatide halvim sel tunnil. Õhk, mis päeval lahe kohal niiskust endasse ahmib, jahtub kõrbe kohal pärast keskööd kiiresti, ja oktoobrist märtsini suudab tekkinud udu sulgeda Sheikh Zayed Roadi ning seisata Abu Dhabi ja Dubai lennurajad, kuni päike selle ära põletab. Allpool on reastatud {count} kõige udusemat paika ja tabel koostatakse iga tund uuesti.",
+    "leadEmpty": "Kas udu jõuab täna hommikul rannikulinnadeni või püsib sisemaal Al Aini kandis? Kui nähtavuse näidud saabuvad, järjestab see edetabel Abu Dhabi, Dubai, Sharjah, Al Aini ja Ras al-Khaimah' kõige udusemast alates."
+  },
   "fog-uk": {
     "title": "Udu Ühendkuningriigis — nähtavuse edetabel otse",
     "label": "Ühendkuningriik",
@@ -558,6 +590,22 @@
     "metaDesc": "Ühendkuningriigi reaalajas nähtavuse edetabel: millised linnad on praegu udus, orgude kiirgusudust Põhjamere haarini, ümber reastatud iga tunni tagant.",
     "leadCity": "Nähtavus on linnas {city} langenud {valueKm} km-ni, mis on praegu kogu Ühendkuningriigi madalaim. Vaiksed ööd täidavad esimesena Thamesi, Severni ja Trenti orud, samal ajal kui haar veereb Põhjamerelt idarannikule aastaajast sõltumata; allpool on loetletud {count} kõige udusemat paika, värskendatuna iga tunni tagant.",
     "leadEmpty": "Kas udu on täna kõige tihedam jõeorgudes või lasub haar idarannikul? Niipea kui nähtavuse näidud laekuvad, järjestab see edetabel Londoni, Manchesteri, Bristoli, Yorki ja Aberdeeni kõige udusemast alates."
+  },
+  "frost-brazil": {
+    "title": "Külmakraadid Brasiilias — otsepingerida",
+    "label": "Brasiilia",
+    "metaTitle": "Külmakraadid Brasiilias — külmimad ööd otse",
+    "metaDesc": "Külma otsepingerida Brasiilia kohta: kus langeb täna öösel miinimum kõige sügavamale, lõunapoolsetes osariikides ja kohvivööndis, uuendatakse iga tund.",
+    "leadCity": "Kõige külmem öö Brasiilias on praegu linnas {city}, miinimumiga {value} °C. Külm on siin sama palju majanduslik kui ilmastikuline sündmus: Patagooniast frondi taga üles surutud külm õhk jõuab Paraná, São Paulo ja Minas Geraisi kohvivööndisse, ja kõva geada on rohkem kui korra liigutanud kohvi maailmaturuhinda. {count} linna, uuendatud iga tund.",
+    "leadEmpty": "Brasiilia on troopiline riik külmaprobleemiga: lõuna kiltmaa asub piisavalt kõrgel ja piisavalt kaugel ekvaatorist, et lõunast tulev külmafront viiks kohvivööndi nullist allapoole. Niipea kui mõõtmised saabuvad, järjestab pingerida Curitiba, Porto Alegre, São Paulo, Belo Horizonte ja teised öise miinimumi järgi."
+  },
+  "frost-france": {
+    "title": "Külmakraadid Prantsusmaal — otsepingerida",
+    "label": "Prantsusmaa",
+    "metaTitle": "Külmakraadid Prantsusmaal — külmimad ööd otse",
+    "metaDesc": "Külma otsepingerida Prantsusmaa kohta: kus langeb täna öösel miinimum kõige sügavamale, idapoolsetest orgudest viinamarjaistandusteni, uuendatakse iga tund.",
+    "leadCity": "Kõige külmem öö Prantsusmaal on praegu linnas {city}, miinimumiga {value} °C. Kõige rohkem kaalub siin hiline külm: aprilliöö alla nulli, pärast seda kui viinapuu on pungad puhkenud, maksab rohkem kui terve kõvade külmadega talv — seepärast süütavad veinitalunikud ridade vahel küünlaid, kui ennustatakse selget ja tuulevaikset ööd. {count} linna, uuendatud iga tund.",
+    "leadEmpty": "Prantsuse külma hinnatakse kuupäeva, mitte sügavuse järgi. Jaanuar alla nulli on tavaline; sama näit aprillis, pärast punga puhkemist, on vahe aastakäigu ja täieliku kaotuse vahel. Niipea kui mõõtmised saabuvad, järjestab pingerida Pariisi, Lyoni, Strasbourgi, Clermont-Ferrandi ja teised öise miinimumi järgi."
   },
   "frost-germany": {
     "title": "Öökülm Saksamaal — edetabel otse",
@@ -582,6 +630,22 @@
     "metaDesc": "Külmakraadide otsepingerida Norra kohta: kus öine miinimum langeb kõige sügavamale, sisemaa orgudest, kuhu külm õhk koguneb, põhja kõrgustikeni, uueneb iga tund.",
     "leadCity": "Kõige kangem külm Norras on täna öösel {city}, kus miinimum ulatub {value} °C-ni. Külm õhk on raske ja Norra on ehitatud orgudest: selgel tuulevaiksel ööl voolab see nõlvadest alla ja jääb oru põhja pidama — sellepärast seisavad rekordid sisemaal ega kunagi rannikul. {count} kohta öise miinimumi järgi.",
     "leadEmpty": "Norra külmarekord, −51,4 °C, saadi Karasjokis 1886. aasta uusaastapäeval täpselt nõnda — selge öö, tuulevaikus ja oru põhi, kuhu külm sai koguneda. Öised miinimumid järjestatakse niipea, kui prognoosid saabuvad."
+  },
+  "frost-spain": {
+    "title": "Külmakraadid Hispaanias — otsepingerida",
+    "label": "Hispaania",
+    "metaTitle": "Külmakraadid Hispaanias — külmimad ööd otse",
+    "metaDesc": "Külma otsepingerida Hispaania kohta: kus langeb täna öösel miinimum kõige sügavamale, Mesetalt rannikule, uuendatakse iga tund.",
+    "leadCity": "Kõige külmem öö Hispaanias on praegu linnas {city}, miinimumiga {value} °C. Hispaania külm on kõrguse, mitte laiuskraadi küsimus: riigi keskosa täitev Meseta asub kuue- kuni seitsmesaja meetri kõrgusel ja kiirgab selgel tuulevaiksel talveööl oma soojuse otse kosmosesse, samal ajal kui rannik samal laiuskraadil vaevu langeb. {count} linna, uuendatud iga tund.",
+    "leadEmpty": "Mandri-Hispaania on kõrge kiltmaa, mille ümber jookseb rannikuriba, ja neil kahel on erinev talv: Teruel ja Molina de Aragón registreerivad poolsaare madalaimad näidud, kui Málaga on samal ööl kümme kraadi kõrgemal. Niipea kui mõõtmised saabuvad, järjestab pingerida Madridi, Burgose, Zaragoza, Valladolidi ja teised öise miinimumi järgi."
+  },
+  "frost-turkey": {
+    "title": "Külmakraadid Türgis — otsepingerida",
+    "label": "Türgi",
+    "metaTitle": "Külmakraadid Türgis — külmimad ööd otse",
+    "metaDesc": "Külma otsepingerida Türgi kohta: kus langeb täna öösel miinimum kõige sügavamale, Ida-Anatooliast Egeuse rannikuni, uuendatakse iga tund.",
+    "leadCity": "Kõige külmem öö Türgis on praegu linnas {city}, miinimumiga {value} °C. Ida-Anatoolia on üllatus igaühele, kes kujutab Türgit Vahemere maana: Erzurum ja Kars asuvad ligi kahe tuhande meetri kõrgusel ja veedavad talve tõeliselt subarktilises külmas, samal ajal kui Egeuse rannik näeb külma vaevu kunagi. {count} linna, uuendatud iga tund.",
+    "leadEmpty": "Türgi hoiab ühe piiri sees nii Vahemere rannikut kui subarktilist kiltmaad, ja talvel on need kaks vaevu sama riik. Niipea kui mõõtmised saabuvad, järjestab pingerida Istanbuli, Ankara, Erzurumi, Konya ja teised öise miinimumi järgi."
   },
   "frost-uk": {
     "title": "Öökülm Ühendkuningriigis — edetabel otse",
@@ -1775,6 +1839,14 @@
     "leadCity": "Vahemeri on kõige soojem kuurordis {city}, {value}°C. Varjulise lõunaranniku suplusvesi hoiab soojust tavaliselt kõige kauem, põhjatuul meltemi aga segab läbi Chrysochou poole jäävad avatud lahed; siin on järjestatud {count} rannikuasulat, ümber reastatuna iga tunni tagant.",
     "leadEmpty": "Kui soe on Vahemeri täna Küprose ümber — lõunakuurortides või läänepoolsetes lahtedes? Kui esimesed näidud laekuvad, seab see edetabel Limassoli, Larnaca, Ayia Napa, Protarase ja Paphose mereveetemperatuuri järgi ritta."
   },
+  "sea-temperature-egypt": {
+    "title": "Merevee temperatuur Egiptuses — otsepingerida",
+    "label": "Egiptus",
+    "metaTitle": "Merevee temperatuur Egiptuses — kõige soojem suplusvesi otse",
+    "metaDesc": "Merevee temperatuuri otsepingerida Egiptuse kohta: kus on vesi praegu kõige soojem, Vahemere ja Punase mere rannikul, uuendatakse iga tund.",
+    "leadCity": "Kõige soojem vesi Egiptuses on praegu linna {city} all, {value} °C juures. Egiptus on haruldane juhtum: üks riik kahe mere ääres, mis käituvad erinevalt. Punane meri on Vahemerest mitu kraadi soojem ja talvel vaevu jahtub — seepärast ei sulgu sukeldumishooaeg seal kunagi päriselt. {count} rannikulinna, uuendatud iga tund.",
+    "leadEmpty": "Aleksandria ja Hurghada on samas riigis ja erinevas vees: Vahemeri jahtub talve jooksul, Punane meri vaevu. Niipea kui mõõtmised saabuvad, järjestab see pingerida Egiptuse rannikulinnad vee temperatuuri järgi; sisemaa linnadel pole merelist väärtust ja nad kukuvad välja."
+  },
   "sea-temperature-greece": {
     "title": "Mereveetemperatuur Kreekas — edetabel otse",
     "label": "Kreeka",
@@ -1806,6 +1878,14 @@
     "metaDesc": "Hispaania reaalajas mereveetemperatuuri edetabel: kus on suplusvesi praegu kõige soojem, Vahemerest Kanaari saarteni, uuendatud iga tund.",
     "leadCity": "Praegu on Hispaania soojeim suplusvesi kohas {city}, {value}°C. Vahemere rannikust Kanaari saarteni loetleb see reaalajas edetabel {count} rannikupaika, kus meri on kõige soojem, uuendatuna iga tunni tagant.",
     "leadEmpty": "Kus on Hispaania meri praegu kõige soojem — Vahemeres või Kanaari saarte ümber? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Málaga, Valencia, Palma, Las Palmase ja teised mereveetemperatuuri järgi."
+  },
+  "sea-temperature-thailand": {
+    "title": "Merevee temperatuur Taimaal — otsepingerida",
+    "label": "Tai",
+    "metaTitle": "Merevee temperatuur Taimaal — kõige soojem suplusvesi otse",
+    "metaDesc": "Merevee temperatuuri otsepingerida Tai kohta: kus on vesi praegu kõige soojem, Tai lahe ja Andamani mere rannikul, uuendatakse iga tund.",
+    "leadCity": "Kõige soojem vesi Taimaal on praegu linna {city} all, {value} °C juures. Tai kaks rannikut vaatavad vastassuundadesse ja nende mussoonid on umbes poole aasta võrra nihkes: kui üht poolt peksab, on teine tavaliselt vaikne. Vesi ise püsib mõlemal siiski 29 °C lähedal, mis teeb selle pingerea ebatavaliselt tihedaks. {count} rannikulinna, uuendatud iga tund.",
+    "leadEmpty": "Tai merevee temperatuur liigub aasta jooksul vaevu — kummale rannikule minna, otsustab mussoon, mitte vesi. Niipea kui mõõtmised saabuvad, järjestab see pingerida Tai rannikulinnad vee temperatuuri järgi; sisemaa linnadel pole merelist väärtust ja nad kukuvad välja."
   },
   "sea-temperature-turkey": {
     "title": "Mereveetemperatuur Türgis — edetabel otse",
@@ -2359,6 +2439,22 @@
     "leadCity": "{city} kogeb praegu Islandi karmimat tuulekülma: {value} °C. Temperatuur üksi ütleb sellel saarel väga vähe: pehme 2 °C täistormiga selja taga tõmbab sooja kiiremini kui tuulevaikne −10 °C varjus. {count} punkti, järjestatud selle järgi, kuidas tegelikult on.",
     "leadEmpty": "Islandi prognoosid algavad tuulest põhjusega: kraadiklaas ei lange harva väga madalale ja kahju teeb peaaegu alati tuul. See pingerida liidab mõlemad kokku niipea, kui mõlemad mõõtmised saabuvad."
   },
+  "wind-chill-kazakhstan": {
+    "title": "Tuulekülm Kasahstanis — otsepingerida",
+    "label": "Kasahstan",
+    "metaTitle": "Tuulekülm Kasahstanis — kus tundub kõige külmem otse",
+    "metaDesc": "Tuulekülma otsepingerida Kasahstani kohta: kus õhk hammustab praegu kõige valusamalt katmata nahka, põhjapoolsest stepist lõunasse, uuendatakse iga tund.",
+    "leadCity": "Kõige lõikavam õhk Kasahstanis on praegu linnas {city} — tundub nagu {value} °C. Arktika ja põhjapoolse stepi vahel ei seisa midagi piisavalt kõrget, et tuult pidurdada, ja just seetõttu kuulub Astana maailma külmimate pealinnade hulka mõõdu järgi, mida termomeeter üksi kunagi ei näita. {count} linna, uuendatud iga tund.",
+    "leadEmpty": "Kasahstani külm on pigem tuule kui temperatuuri küsimus: stepp ei paku varju ja tavaline −20 °C öö Astanas võtab nahalt soojust nagu −35 °C tuulevaikuses. Niipea kui mõõtmised saabuvad, järjestab pingerida Almatõ, Astana, Šõmkenti, Karaganda ja teised tajutava temperatuuri järgi."
+  },
+  "wind-chill-mongolia": {
+    "title": "Tuulekülm Mongoolias — otsepingerida",
+    "label": "Mongoolia",
+    "metaTitle": "Tuulekülm Mongoolias — kus tundub kõige külmem otse",
+    "metaDesc": "Tuulekülma otsepingerida Mongoolia kohta: kus õhk hammustab praegu kõige valusamalt katmata nahka, Ulaanbaatarist steppi, uuendatakse iga tund.",
+    "leadCity": "Kõige lõikavam õhk Mongoolias on praegu linnas {city} — tundub nagu {value} °C. Mongoolia on riik, kus see pingerida langeb kõige sagedamini kokku pelga külma pingereaga: Siberi kõrgrõhkkond, mis külma toob, toob ka täiesti liikumatu õhu, nii et termomeeter räägib siin peaaegu kogu tõe — kuni tuul naaseb ja vahe avaneb tundidega. {count} linna, uuendatud iga tund.",
+    "leadEmpty": "Ulaanbaatar on maailma külmim pealinn, kuid talved on seal enamasti tuulevaiksed: kõrgrõhkkond seisab nädalaid Mongoolia kohal ja õhk lakkab liikumast. Just see teeb tuulised päevad ohtlikuks, mitte üksnes külmaks. Niipea kui mõõtmised saabuvad, järjestab pingerida Ulaanbaatari, Erdeneti, Darhani, Tšoibalsani ja teised tajutava temperatuuri järgi."
+  },
   "wind-chill-norway": {
     "title": "Tuulekülm Norras — otsepingerida",
     "label": "Norra",
@@ -2382,5 +2478,13 @@
     "metaDesc": "Tuulekülma otsepingerida Rootsi kohta: kus on kõige külmem, kui tuul kaasa arvata, Norrlandi sisemaalt Botnia lahe avatud rannikuni, uueneb iga tund.",
     "leadCity": "Kõige hullem on praegu Rootsis {city}: {value} °C koos tuulega. Madalad numbrid annab Norrlandi sisemaa, kuid just Botnia lahe avatud rannik teeb lihtsalt külmast päevast sellise, kus paigal seista ei saa. {count} kohta tajutava temperatuuri järgi.",
     "leadEmpty": "Rootsi talvel on kaks täiesti erinevat nägu: sisemaa kuiv, tuulevaikne ja väga sügav külm ning Botnia lahelt tulev tuul, mille tõttu pehmem näit tundub palju hullem. See pingerida mõõdab teist, niipea kui tuul ja temperatuur koos saabuvad."
+  },
+  "wind-chill-ukraine": {
+    "title": "Tuulekülm Ukrainas — otsepingerida",
+    "label": "Ukraina",
+    "metaTitle": "Tuulekülm Ukrainas — kus tundub kõige külmem otse",
+    "metaDesc": "Tuulekülma otsepingerida Ukraina kohta: kus õhk hammustab praegu kõige valusamalt katmata nahka, idapoolsest stepist Musta mere rannikuni, uuendatakse iga tund.",
+    "leadCity": "Kõige lõikavam õhk Ukrainas on praegu linnas {city} — tundub nagu {value} °C. Kõva külm saabub siia kirdest ja idapoolsel stepil pole midagi, millega seda murda — samal ajal kui Musta mere rannik, termomeetril vaid mõne kraadi võrra pehmem, võib selles nimekirjas kõrgel seista, sest tuul teeb seal vähem tööd. {count} linna, uuendatud iga tund.",
+    "leadEmpty": "Sama talveöö on Harkivis teine öö kui Odessas: külm saabub kirdest üle avatud stepi ja kui palju sellest nahani jõuab, otsustab tuul, mitte näit. Niipea kui mõõtmised saabuvad, järjestab pingerida Kiievi, Harkivi, Odessa, Lvivi ja teised tajutava temperatuuri järgi."
   }
 }

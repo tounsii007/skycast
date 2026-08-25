@@ -351,6 +351,14 @@
     "leadCity": "De langste droogteperiode van Brazilië loopt in {city}, inmiddels {value} dagen sinds de laatste echte regen. De sertão van het noordoosten leeft ermee: een halfdroog binnenland zo groot als Frankrijk, waar de regens zo vaak uitblijven dat de hele streek om die mogelijkheid heen is gebouwd. {count} steden op dagen sinds regen.",
     "leadEmpty": "De droogte in het noordoosten duurde van 2012 tot 2018 zes jaar en leegde de stuwmeren in negen deelstaten. Deze ranglijst telt de lopende reeks stad voor stad, in dagen sinds de laatste millimeter, zodra de metingen binnenkomen."
   },
+  "dry-spell-chile": {
+    "title": "Droogte in Chili — live ranglijst",
+    "label": "Chili",
+    "metaTitle": "Droogte in Chili — de langste periode zonder regen",
+    "metaDesc": "Live droogteranglijst voor Chili: waar het het langst niet heeft geregend, van de Atacama via de centrale vallei tot het regenachtige zuiden, elk uur bijgewerkt.",
+    "leadCity": "De langste droge periode van Chili loopt in {city}: {value} dagen sinds de laatste echte regen. Geen land legt zijn regengradiënt zo uit als dit: in het noorden kunnen in de Atacama jaren tussen twee buien zitten, Santiago wacht op een handvol winterfronten en Valdivia krijgt meer dan twee meter per jaar — dezelfde twee droge weken zijn aan de ene kant van de kaart onopvallend en aan de andere alarmerend. {count} steden gerangschikt op dagen zonder regen.",
+    "leadEmpty": "Midden-Chili kampt sinds 2010 met een neerslagtekort, de langste droogte in zijn meetreeks, en de stuwmeren boven Santiago zijn sindsdien niet meer vol geraakt. Zodra er metingen binnenkomen, volgt deze ranglijst de lopende periode stad voor stad en telt de dagen sinds de laatste millimeter."
+  },
   "dry-spell-iran": {
     "title": "Droogte in Iran — live ranglijst",
     "label": "Iran",
@@ -366,6 +374,14 @@
     "metaDesc": "Live droogteranglijst voor Mexico: waar het het langst niet heeft geregend, van de Chihuahuawoestijn tot het centrale hoogland, elk uur bijgewerkt.",
     "leadCity": "De langste droogteperiode van Mexico loopt in {city}, {value} dagen sinds de laatste echte regen. Ten noorden van de Kreeftskeerkring is het land woestijn, en het droge seizoen loopt daar van november glad door tot juni — de vraag is niet of het droog wordt maar hoe ver de zomer in het wachten duurt. {count} steden op dagen sinds regen.",
     "leadEmpty": "Twee derde van Mexico is aride of semi-aride, en de stuwmeren die Monterrey en de Bajío voeden worden gevuld door een nat seizoen van maar een paar maanden. Dit telt de dagen sinds de laatste millimeter, stad voor stad, zodra de metingen binnen zijn."
+  },
+  "dry-spell-morocco": {
+    "title": "Droogte in Marokko — live ranglijst",
+    "label": "Marokko",
+    "metaTitle": "Droogte in Marokko — de langste periode zonder regen",
+    "metaDesc": "Live droogteranglijst voor Marokko: waar het het langst niet heeft geregend, van de Atlantische vlakten over de Atlas tot het presaharaanse zuiden, elk uur bijgewerkt.",
+    "leadCity": "De langste droge periode van Marokko loopt in {city}: {value} dagen sinds de laatste echte regen. Het land krijgt zijn regen in één winters venster vanaf de Atlantische Oceaan, en wat er als sneeuw op de Hoge Atlas valt, bepaalt maanden later hoeveel water de Oum Er-Rbia en de Sebou naar de vlakten brengen. {count} steden gerangschikt op dagen zonder regen.",
+    "leadEmpty": "Een reeks droge winters bracht Al Massira, het op een na grootste stuwmeer van het land, terug tot een paar procent van zijn inhoud, en de graanoogst zakte mee. Zodra er metingen binnenkomen, volgt deze ranglijst de lopende periode stad voor stad en telt de dagen sinds de laatste millimeter."
   },
   "dry-spell-pakistan": {
     "title": "Droogte in Pakistan — live ranglijst",
@@ -543,6 +559,14 @@
     "leadCity": "{city} heeft dit uur het slechtste zicht van Duitsland, tot {valueKm} km. Koude lucht zakt weg in de Bovenrijnse Laagvlakte en in het Donaubekken rond Ulm en Regensburg, en zodra zich in november een hoge mistlaag over het Alpenvoorland sluit, kan de dichte mist de hele dag blijven liggen; {count} plaatsen staan hier op volgorde, elk uur opnieuw opgebouwd.",
     "leadEmpty": "Waar verliest Duitsland het eerst zijn uitzicht — in de Rijnvlakte of in het Donaubekken beneden Ulm? Zodra de zichtmetingen binnenkomen, sorteert dit klassement München, Keulen, Freiburg, Regensburg en Bremen, de mistigste eerst."
   },
+  "fog-india": {
+    "title": "Mist in India — Live zichtklassement",
+    "label": "India",
+    "metaTitle": "Mist in India — waar het zicht nu het slechtst is",
+    "metaDesc": "Waar India nu in de mist ligt: een live zichtklassement van de Indo-Gangesvlakte tot het Brahmaputradal, elk uur opnieuw op volgorde gezet.",
+    "leadCity": "Het zicht is in {city} gezakt tot {valueKm} km, het slechtste van heel India op dit moment. Tussen december en februari legt een inversie zich over de Indo-Gangesvlakte en houdt koude, vochtige lucht vast die rook en stof ondoorzichtig maken — de banen van Delhi en de dienstregeling van de Northern Railway gaan als eerste plat — en de {count} mistigste plaatsen staan hier, elk uur opnieuw opgebouwd.",
+    "leadEmpty": "Ligt de dichtste mist vandaag boven de vlakte van Punjab, of heeft hij Bihar en Assam al bereikt? Zodra de zichtmetingen binnenkomen, sorteert dit klassement Delhi, Lucknow, Kanpur, Patna en Amritsar, de mistigste eerst."
+  },
   "fog-italy": {
     "title": "Mist in Italië — Live zichtklassement",
     "label": "Italië",
@@ -551,6 +575,14 @@
     "leadCity": "Nergens in Italië is minder te zien dan in {city} op dit moment, met een zicht van nog maar {valueKm} km. De Povlakte houdt de vochtige lucht dagenlang gevangen tussen de Alpen en de Apennijnen, van Turijn via Milaan en Bologna tot de lagunes van Veneto, en hieronder staan {count} steden op volgorde, elk uur opnieuw gesorteerd.",
     "leadEmpty": "Hoe ver reikt de dichte mist vandaag de Povlakte in — tot Turijn of alleen tot Veneto? Als de zichtmetingen binnenkomen, zet dit klassement Milaan, Bologna, Turijn, Venetië en Parma op volgorde, de mistigste eerst."
   },
+  "fog-uae": {
+    "title": "Mist in de Verenigde Arabische Emiraten — Live zichtklassement",
+    "label": "Verenigde Arabische Emiraten",
+    "metaTitle": "Mist in de Emiraten — waar het zicht nu het slechtst is",
+    "metaDesc": "Waar de Emiraten nu in de mist liggen: een live zichtklassement van de Golfkust tot Al Ain en het binnenland, elk uur opnieuw opgebouwd.",
+    "leadCity": "Het zicht is in {city} gezakt tot {valueKm} km, het slechtste van de hele Emiraten op dit moment. Lucht die overdag boven de Golf vol vocht loopt, koelt na middernacht snel af boven de woestijn, en van oktober tot maart kan de mist die zo ontstaat de Sheikh Zayed Road dichtgooien en de banen van Abu Dhabi en Dubai stilleggen tot de zon hem wegbrandt; de {count} mistigste plaatsen staan hier, elk uur opnieuw opgebouwd.",
+    "leadEmpty": "Haalt de mist vanochtend de kuststeden, of blijft hij boven het binnenland rond Al Ain hangen? Zodra de zichtmetingen binnenkomen, sorteert dit klassement Abu Dhabi, Dubai, Sharjah, Al Ain en Ras al-Khaimah, de mistigste eerst."
+  },
   "fog-uk": {
     "title": "Mist in het Verenigd Koninkrijk — Live zichtklassement",
     "label": "Verenigd Koninkrijk",
@@ -558,6 +590,22 @@
     "metaDesc": "Live zichtklassement voor het Verenigd Koninkrijk: welke plaatsen nu in de mist liggen, van stralingsmist in de dalen tot de haar van de Noordzee, elk uur opnieuw.",
     "leadCity": "Het zicht is in {city} gedaald tot {valueKm} km, het laagste van het hele Verenigd Koninkrijk op dit moment. Stille nachten vullen eerst de dalen van de Theems, de Severn en de Trent, terwijl de haar, de zeemist van de Noordzee, het hele jaar door de oostkust op rolt; de {count} mistigste plaatsen staan hieronder, elk uur ververst.",
     "leadEmpty": "Ligt de dichte mist vandaag in de rivierdalen, of hangt de haar op de oostkust? Zodra de zichtmetingen binnenkomen, ordent dit klassement Londen, Manchester, Bristol, York en Aberdeen, de mistigste eerst."
+  },
+  "frost-brazil": {
+    "title": "Vorst in Brazilië — live ranglijst",
+    "label": "Brazilië",
+    "metaTitle": "Vorst in Brazilië — de koudste nachten live",
+    "metaDesc": "Live vorstranglijst voor Brazilië: waar het minimum vannacht het diepst zakt, over de zuidelijke staten en de koffiegordel, elk uur bijgewerkt.",
+    "leadCity": "De koudste nacht in Brazilië is op dit moment in {city}, met een minimum van {value} °C. Vorst is hier evenzeer een economische als een meteorologische gebeurtenis: koude lucht die achter een front vanuit Patagonië omhoog wordt geduwd bereikt de koffiegordel van Paraná, São Paulo en Minas Gerais, en een strenge geada heeft de wereldkoffieprijs al meer dan eens bewogen. {count} steden, elk uur bijgewerkt.",
+    "leadEmpty": "Brazilië is een tropisch land met een vorstprobleem: het plateau van het zuiden ligt hoog genoeg, en ver genoeg van de evenaar, dat een koufront uit het zuiden de koffiegordel onder nul kan drukken. Zodra er metingen binnenkomen, sorteert de ranglijst Curitiba, Porto Alegre, São Paulo, Belo Horizonte en meer op nachtminimum."
+  },
+  "frost-france": {
+    "title": "Vorst in Frankrijk — live ranglijst",
+    "label": "Frankrijk",
+    "metaTitle": "Vorst in Frankrijk — de koudste nachten live",
+    "metaDesc": "Live vorstranglijst voor Frankrijk: waar het minimum vannacht het diepst zakt, van de oostelijke valleien tot de wijngaarden, elk uur bijgewerkt.",
+    "leadCity": "De koudste nacht in Frankrijk is op dit moment in {city}, met een minimum van {value} °C. Wat hier het zwaarst telt is de late vorst: een aprilnacht onder nul, nadat de wijnstokken zijn uitgelopen, kost meer dan een hele winter met strenge vorst — daarom steken wijnboeren kaarsen aan tussen de rijen wanneer een heldere, windstille nacht wordt verwacht. {count} steden, elk uur bijgewerkt.",
+    "leadEmpty": "Een Franse vorst wordt beoordeeld op het moment, niet op de diepte. Januari onder nul is gewoon; dezelfde meting in april, na het uitlopen, is het verschil tussen een oogstjaar en een totaal verlies. Zodra er metingen binnenkomen, sorteert de ranglijst Parijs, Lyon, Straatsburg, Clermont-Ferrand en meer op nachtminimum."
   },
   "frost-germany": {
     "title": "Vorst in Duitsland — live ranglijst",
@@ -582,6 +630,22 @@
     "metaDesc": "Live vorstranglijst voor Noorwegen: waar het nachtelijk minimum het diepst zakt, van de binnendalen waar koude lucht zich verzamelt tot de hoogvlakten van het noorden, elk uur bijgewerkt.",
     "leadCity": "De strengste vorst van Noorwegen valt vannacht in {city}, waar het minimum {value} °C bereikt. Koude lucht is zwaar en Noorwegen bestaat uit dalen: in een heldere, windstille nacht stroomt ze de hellingen af en blijft op de dalbodem liggen — daarom staan de records in het binnenland en nooit aan de kust. {count} plaatsen op nachtelijk minimum.",
     "leadEmpty": "Het Noorse kouderecord, −51,4 °C, ontstond op nieuwjaarsdag 1886 in Karasjok precies zo: heldere nacht, geen wind, en een dalbodem waarin de kou zich kon verzamelen. Zodra de verwachtingen binnen zijn, worden de nachtminima gerangschikt."
+  },
+  "frost-spain": {
+    "title": "Vorst in Spanje — live ranglijst",
+    "label": "Spanje",
+    "metaTitle": "Vorst in Spanje — de koudste nachten live",
+    "metaDesc": "Live vorstranglijst voor Spanje: waar het minimum vannacht het diepst zakt, van de Meseta tot de kust, elk uur bijgewerkt.",
+    "leadCity": "De koudste nacht in Spanje is op dit moment in {city}, met een minimum van {value} °C. De Spaanse kou is een kwestie van hoogte, niet van breedtegraad: de Meseta die het midden van het land vult ligt op zes- tot zevenhonderd meter en straalt op een heldere, windstille winternacht haar warmte rechtstreeks de ruimte in, terwijl de kust op dezelfde breedtegraad nauwelijks zakt. {count} steden, elk uur bijgewerkt.",
+    "leadEmpty": "Het Spaanse vasteland is een hoogvlakte met een rand kust eromheen, en de twee hebben verschillende winters: Teruel en Molina de Aragón noteren de laagste waarden van het schiereiland terwijl Málaga diezelfde nacht tien graden hoger zit. Zodra er metingen binnenkomen, sorteert de ranglijst Madrid, Burgos, Zaragoza, Valladolid en meer op nachtminimum."
+  },
+  "frost-turkey": {
+    "title": "Vorst in Turkije — live ranglijst",
+    "label": "Turkije",
+    "metaTitle": "Vorst in Turkije — de koudste nachten live",
+    "metaDesc": "Live vorstranglijst voor Turkije: waar het minimum vannacht het diepst zakt, van Oost-Anatolië tot de Egeïsche kust, elk uur bijgewerkt.",
+    "leadCity": "De koudste nacht in Turkije is op dit moment in {city}, met een minimum van {value} °C. Oost-Anatolië is de verrassing voor wie zich Turkije als een mediterraan land voorstelt: Erzurum en Kars liggen op bijna tweeduizend meter en brengen de winter door in werkelijk subarctische kou, terwijl de Egeïsche kust nauwelijks ooit vorst ziet. {count} steden, elk uur bijgewerkt.",
+    "leadEmpty": "Turkije houdt binnen één grens een mediterrane kust en een subarctisch plateau bijeen, en in de winter zijn die twee nauwelijks hetzelfde land. Zodra er metingen binnenkomen, sorteert de ranglijst Istanboel, Ankara, Erzurum, Konya en meer op nachtminimum."
   },
   "frost-uk": {
     "title": "Vorst in het VK — live ranglijst",
@@ -1823,6 +1887,14 @@
     "leadCity": "De Middellandse Zee is het warmst voor de kust van {city}, met {value} °C. Het zwemwater langs de beschutte zuidkust houdt zijn warmte doorgaans het langst vast, terwijl de noordelijke meltemi de open baaien richting Chrysochou kan omwoelen; {count} kustplaatsen staan hier gerangschikt, elk uur opnieuw gesorteerd.",
     "leadEmpty": "Hoe warm is de Middellandse Zee vandaag rond Cyprus — bij de zuidelijke badplaatsen of in de westelijke baaien? Zodra de eerste metingen binnenkomen, plaatst deze ranglijst Limassol, Larnaca, Ayia Napa, Protaras en Paphos op volgorde van zeewatertemperatuur."
   },
+  "sea-temperature-egypt": {
+    "title": "Zeewatertemperatuur in Egypte — live ranglijst",
+    "label": "Egypte",
+    "metaTitle": "Zeewatertemperatuur in Egypte — het warmste zwemwater live",
+    "metaDesc": "Live ranglijst van de zeewatertemperatuur voor Egypte: waar het water op dit moment het warmst is, aan de Middellandse Zee- en de Rode Zeekust, elk uur bijgewerkt.",
+    "leadCity": "Het warmste water van Egypte ligt op dit moment voor {city}, bij {value} °C. Egypte is een zeldzaam geval: één land aan twee zeeën die zich verschillend gedragen. De Rode Zee ligt enkele graden boven de Middellandse Zee en koelt in de winter nauwelijks af — daarom sluit het duikseizoen daar eigenlijk nooit. {count} kuststeden, elk uur bijgewerkt.",
+    "leadEmpty": "Alexandrië en Hurghada liggen in hetzelfde land en in verschillende wateren — de Middellandse Zee koelt de winter door af, de Rode Zee nauwelijks. Zodra er metingen binnenkomen, sorteert deze ranglijst de Egyptische kuststeden op watertemperatuur; steden in het binnenland hebben geen zeewaarde en vallen af."
+  },
   "sea-temperature-greece": {
     "title": "Zeewatertemperatuur in Griekenland — live ranglijst",
     "label": "Griekenland",
@@ -1854,6 +1926,14 @@
     "metaDesc": "Live zeewatertemperatuurranglijst voor Spanje: waar het zwemwater op dit moment het warmst is, van de Middellandse Zee tot de Canarische Eilanden, elk uur bijgewerkt.",
     "leadCity": "Het warmste zwemwater in Spanje is nu bij {city}, met {value}°C. Van de mediterrane kust tot de Canarische Eilanden toont deze live ranglijst de {count} kustplaatsen met de warmste zee, elk uur bijgewerkt.",
     "leadEmpty": "Waar is de zee in Spanje nu het warmst — de Middellandse Zee of de Canarische Eilanden? Zodra er metingen binnenkomen, sorteert deze live ranglijst Málaga, Valencia, Palma, Las Palmas en meer op zeewatertemperatuur."
+  },
+  "sea-temperature-thailand": {
+    "title": "Zeewatertemperatuur in Thailand — live ranglijst",
+    "label": "Thailand",
+    "metaTitle": "Zeewatertemperatuur in Thailand — het warmste zwemwater live",
+    "metaDesc": "Live ranglijst van de zeewatertemperatuur voor Thailand: waar het water op dit moment het warmst is, aan de Golf- en de Andamankust, elk uur bijgewerkt.",
+    "leadCity": "Het warmste water van Thailand ligt op dit moment voor {city}, bij {value} °C. De twee kusten van Thailand kijken tegengesteld uit en hun moessons liggen ongeveer een half jaar uit elkaar — als de ene kant wordt omgewoeld, is de andere meestal rustig. Het water zelf blijft aan beide zijden rond 29 °C, wat deze ranglijst ongewoon dicht op elkaar maakt. {count} kuststeden, elk uur bijgewerkt.",
+    "leadEmpty": "De Thaise zeewatertemperatuur beweegt door het jaar heen nauwelijks — welke kust de juiste is, bepaalt de moesson, niet het water. Zodra er metingen binnenkomen, sorteert deze ranglijst de Thaise kuststeden op watertemperatuur; steden in het binnenland hebben geen zeewaarde en vallen af."
   },
   "sea-temperature-turkey": {
     "title": "Zeewatertemperatuur in Turkije — live ranglijst",
@@ -2415,6 +2495,22 @@
     "leadCity": "De hardste windkoeling van IJsland zit op dit moment bij {city}: {value} °C. De temperatuur alleen zegt op dit eiland maar weinig — een milde 2 °C met volle storm erachter trekt de warmte sneller weg dan windstille −10 °C in de luwte. {count} plaatsen, gerangschikt naar hoe het werkelijk aanvoelt.",
     "leadEmpty": "IJslandse verwachtingen beginnen niet voor niets met de wind: de thermometer zakt zelden erg diep, de wind richt bijna altijd de schade aan. Deze ranglijst brengt beide samen, zodra beide metingen binnen zijn."
   },
+  "wind-chill-kazakhstan": {
+    "title": "Gevoelstemperatuur in Kazachstan — live ranglijst",
+    "label": "Kazachstan",
+    "metaTitle": "Gevoelstemperatuur in Kazachstan — waar het live het koudst aanvoelt",
+    "metaDesc": "Live ranglijst van de gevoelstemperatuur voor Kazachstan: waar de lucht op dit moment het hardst bijt op onbedekte huid, van de noordelijke steppe tot het zuiden, elk uur bijgewerkt.",
+    "leadCity": "Het bitterst is de lucht in Kazachstan op dit moment in {city} — het voelt als {value} °C. Tussen het poolgebied en de noordelijke steppe staat niets hoog genoeg om de wind af te remmen; juist daarom hoort Astana bij de koudste hoofdsteden ter wereld, op een maat die de thermometer alleen nooit laat zien. {count} steden, elk uur bijgewerkt.",
+    "leadEmpty": "De kou in Kazachstan is meer een windprobleem dan een temperatuurprobleem: de steppe biedt geen beschutting, en een gewone nacht van −20 °C in Astana onttrekt evenveel warmte aan de huid als −35 °C bij windstilte. Zodra er metingen binnenkomen, sorteert de ranglijst Almaty, Astana, Sjymkent, Karaganda en meer op gevoelstemperatuur."
+  },
+  "wind-chill-mongolia": {
+    "title": "Gevoelstemperatuur in Mongolië — live ranglijst",
+    "label": "Mongolië",
+    "metaTitle": "Gevoelstemperatuur in Mongolië — waar het live het koudst aanvoelt",
+    "metaDesc": "Live ranglijst van de gevoelstemperatuur voor Mongolië: waar de lucht op dit moment het hardst bijt op onbedekte huid, van Ulaanbaatar tot de steppe, elk uur bijgewerkt.",
+    "leadCity": "Het bitterst is de lucht in Mongolië op dit moment in {city} — het voelt als {value} °C. Mongolië is het land waar deze ranglijst het vaakst samenvalt met de gewone kouderanglijst: het Siberisch hogedrukgebied dat de kou brengt, brengt ook doodstille lucht, dus de thermometer vertelt hier bijna de hele waarheid — tot de wind terugkeert en het gat zich binnen enkele uren opent. {count} steden, elk uur bijgewerkt.",
+    "leadEmpty": "Ulaanbaatar is de koudste hoofdstad ter wereld, maar de winters zijn er meestal windstil: een hogedrukgebied blijft wekenlang boven Mongolië hangen en de lucht komt tot stilstand. Dat is precies wat de winderige dagen gevaarlijk maakt in plaats van alleen koud. Zodra er metingen binnenkomen, sorteert de ranglijst Ulaanbaatar, Erdenet, Darchan, Tsjojbalsan en meer op gevoelstemperatuur."
+  },
   "wind-chill-norway": {
     "title": "Gevoelstemperatuur in Noorwegen — live ranglijst",
     "label": "Noorwegen",
@@ -2438,5 +2534,13 @@
     "metaDesc": "Live ranglijst van de windkoeling voor Zweden: waar het het koudst aanvoelt zodra de wind meetelt, van het binnenland van Norrland tot de open kust aan de Botnische Golf, elk uur bijgewerkt.",
     "leadCity": "Het voelt in Zweden nu het koudst aan bij {city} — {value} °C met de wind meegerekend. De lage cijfers komen uit het binnenland van Norrland, maar het is de open kust aan de Botnische Golf die van een gewoon koude dag er een maakt waarop je niet stil kunt blijven staan. {count} plaatsen op gevoelstemperatuur.",
     "leadEmpty": "De Zweedse winter heeft twee heel verschillende gezichten: de droge, windstille, zeer diepe kou van het binnenland, en de wind van de Botnische Golf die een mildere waarde veel erger laat aanvoelen. Deze ranglijst meet het tweede, zodra wind en temperatuur samen binnen zijn."
+  },
+  "wind-chill-ukraine": {
+    "title": "Gevoelstemperatuur in Oekraïne — live ranglijst",
+    "label": "Oekraïne",
+    "metaTitle": "Gevoelstemperatuur in Oekraïne — waar het live het koudst aanvoelt",
+    "metaDesc": "Live ranglijst van de gevoelstemperatuur voor Oekraïne: waar de lucht op dit moment het hardst bijt op onbedekte huid, van de oostelijke steppe tot de Zwarte Zeekust, elk uur bijgewerkt.",
+    "leadCity": "Het bitterst is de lucht in Oekraïne op dit moment in {city} — het voelt als {value} °C. De strenge kou komt hier met een noordoostenwind, en de oostelijke steppe heeft niets om die te breken — terwijl de Zwarte Zeekust, op de thermometer maar een paar graden milder, hoog op deze lijst kan staan omdat de wind daar minder doet. {count} steden, elk uur bijgewerkt.",
+    "leadEmpty": "Dezelfde winternacht is in Charkov een andere dan in Odesa: de kou komt uit het noordoosten over open steppe, en hoeveel ervan de huid bereikt bepaalt de wind, niet de meting. Zodra er metingen binnenkomen, sorteert de ranglijst Kyiv, Charkov, Odesa, Lviv en meer op gevoelstemperatuur."
   }
 }

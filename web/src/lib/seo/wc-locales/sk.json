@@ -351,6 +351,14 @@
     "leadCity": "Najdlhšie sucho v Brazílii je v {city} — už {value} dní od posledného poriadneho dažďa. Sertão na severovýchode s tým žije: polosuché vnútrozemie veľkosti Francúzska, kde dažde zlyhávajú dosť často na to, aby bol okolo tej možnosti postavený celý región. {count} miest zoradených podľa dní bez dažďa.",
     "leadEmpty": "Sucho na severovýchode v rokoch 2012 až 2018 trvalo šesť rokov a vyprázdnilo nádrže v deviatich štátoch. Len čo dorazia merania, tento rebríček ukáže súčasnú sériu mesto po meste a spočíta dni od posledného milimetra."
   },
+  "dry-spell-chile": {
+    "title": "Sucho v Čile — živý rebríček",
+    "label": "Čile",
+    "metaTitle": "Sucho v Čile — najdlhšie obdobie bez dažďa",
+    "metaDesc": "Živý rebríček sucha pre Čile: kde najdlhšie nepršalo, od Atacamy cez centrálne údolie až po daždivý juh, aktualizované každú hodinu.",
+    "leadCity": "Najdlhšie sucho v Čile trvá v meste {city}: {value} dní od posledného poriadneho dažďa. Žiadna krajina nerozťahuje zrážkový gradient takto: na severe môžu v Atacame medzi dvoma prehánkami uplynúť roky, Santiago čaká na niekoľko zimných frontov a Valdivia dostane vyše dvoch metrov ročne — tie isté dva suché týždne sú na jednom konci mapy bezvýznamné a na druhom znepokojivé. {count} miest podľa dní bez dažďa.",
+    "leadEmpty": "Stredné Čile má zrážkový deficit od roku 2010, najdlhšie sucho vo svojom meraní, a nádrže nad Santiagom sa odvtedy nenaplnili. Len čo prídu merania, rebríček sleduje prebiehajúce sucho mesto po meste a počíta dni od posledného milimetra."
+  },
   "dry-spell-iran": {
     "title": "Sucho v Iráne — živý rebríček",
     "label": "Irán",
@@ -366,6 +374,14 @@
     "metaDesc": "Živý rebríček sucha pre Mexiko: kde neprší najdlhšie, od Chihuahuánskej púšte po centrálnu náhornú plošinu, aktualizované každú hodinu.",
     "leadCity": "Najdlhšie sucho v Mexiku je v {city} — {value} dní od posledného poriadneho dažďa. Severne od obratníka Raka je krajina púšťou a suché obdobie tam beží od novembra až do júna — otázka nie je, či bude sucho, ale ako hlboko do leta sa čakanie natiahne. {count} miest zoradených podľa dní bez dažďa.",
     "leadEmpty": "Dve tretiny Mexika sú suché alebo polosuché a nádrže zásobujúce Monterrey a Bajío plní obdobie dažďov dlhé len pár mesiacov. Len čo dorazia merania, rebríček spočíta dni od posledného milimetra mesto po meste."
+  },
+  "dry-spell-morocco": {
+    "title": "Sucho v Maroku — živý rebríček",
+    "label": "Maroko",
+    "metaTitle": "Sucho v Maroku — najdlhšie obdobie bez dažďa",
+    "metaDesc": "Živý rebríček sucha pre Maroko: kde najdlhšie nepršalo, od atlantických nížin cez Atlas až po predsaharský juh, aktualizované každú hodinu.",
+    "leadCity": "Najdlhšie sucho v Maroku trvá v meste {city}: {value} dní od posledného poriadneho dažďa. Krajina dostáva dážď v jedinom zimnom okne od Atlantiku a to, koľko snehu napadne na Vysokom Atlase, rozhodne o mesiace neskôr, koľko vody Oum Er-Rbia a Sebou znesú do nížin. {count} miest podľa dní bez dažďa.",
+    "leadEmpty": "Séria suchých zím stiahla Al Massiru, druhú najväčšiu nádrž krajiny, na pár percent objemu a spolu s ňou klesla aj úroda obilia. Len čo prídu merania, rebríček sleduje prebiehajúce sucho mesto po meste a počíta dni od posledného milimetra."
   },
   "dry-spell-pakistan": {
     "title": "Sucho v Pakistane — živý rebríček",
@@ -543,6 +559,14 @@
     "leadCity": "Najhoršiu dohľadnosť v Nemecku má v túto hodinu {city}, klesla až na {valueKm} km. Studený vzduch sa usádza v Hornorýnskej nížine a v Podunajsku okolo Ulmu a Rezna, a keď sa v novembri nad Alpským predhorím zavrie vysoká hmla, dokáže vydržať celý deň; {count} miest je zoradených tu a prestavuje sa každú hodinu.",
     "leadEmpty": "Kde stráca Nemecko výhľad ako prvé — v Rýnskej nížine, alebo v Podunajsku pod Ulmom? Len čo prídu merania dohľadnosti, tento rebríček zoradí Mníchov, Kolín nad Rýnom, Freiburg, Rezno a Brémy, na čele s najhustejšou hmlou."
   },
+  "fog-india": {
+    "title": "Hmla v Indii — živý rebríček dohľadnosti",
+    "label": "India",
+    "metaTitle": "Hmla v Indii — najnižšia dohľadnosť práve teraz",
+    "metaDesc": "Kde je v Indii práve teraz hmla: živý rebríček dohľadnosti od Indoganžskej nížiny až po údolie Brahmaputry, prestavovaný každú hodinu.",
+    "leadCity": "Dohľadnosť klesla v meste {city} na {valueKm} km, najnižšie v celej Indii v túto hodinu. Od decembra do februára prikryje Indoganžskú nížinu inverzia a udrží studený vlhký vzduch, ktorý dym a prach urobia nepriehľadným — ako prvé stoja dráhy v Dillí a cestovný poriadok Northern Railway. Nižšie je zoradených {count} najzahmlenejších miest, prestavuje sa každú hodinu.",
+    "leadEmpty": "Leží najhustejšia hmla dnes nad Pandžábskou nížinou, alebo už dosiahla Bihár a Assam? Len čo prídu merania dohľadnosti, tento rebríček zoradí Dillí, Lakhnaú, Kánpur, Patnu a Amritsar, na čele s najhustejšou hmlou."
+  },
   "fog-italy": {
     "title": "Hmla v Taliansku — živý rebríček dohľadnosti",
     "label": "Taliansko",
@@ -551,6 +575,14 @@
     "leadCity": "Nikde v Taliansku nedovidno menej ako v meste {city}, kde dohľadnosť klesla na {valueKm} km. Pádska nížina drží vlhký vzduch uväznený medzi Alpami a Apeninami aj niekoľko dní, od Turína cez Miláno a Bolognu až po lagúny Benátska, a {count} miest je zoradených nižšie s prehodením poradia každú hodinu.",
     "leadEmpty": "Ako ďaleko do Pádskej nížiny dnes hmla siaha — až po Turín, alebo len po Benátsko? Keď dorazia merania dohľadnosti, tento rebríček zoradí Miláno, Bolognu, Turín, Benátky a Parmu od najhustejšej hmly nadol."
   },
+  "fog-uae": {
+    "title": "Hmla v Spojených arabských emirátoch — živý rebríček dohľadnosti",
+    "label": "Spojené arabské emiráty",
+    "metaTitle": "Hmla v Emirátoch — najnižšia dohľadnosť práve teraz",
+    "metaDesc": "Kde je v Emirátoch práve teraz hmla: živý rebríček dohľadnosti od pobrežia Zálivu cez Al Ajn až do vnútrozemia, prestavovaný každú hodinu.",
+    "leadCity": "Dohľadnosť klesla v meste {city} na {valueKm} km, najnižšie v celých Emirátoch v túto hodinu. Vzduch, ktorý sa cez deň nasýti vlhkosťou nad Zálivom, sa po polnoci nad púšťou rýchlo ochladí a od októbra do marca vzniknutá hmla dokáže zavrieť Sheikh Zayed Road a zastaviť dráhy Abú Zabí a Dubaja, kým ju slnko nespáli. Nižšie je zoradených {count} najzahmlenejších miest, prestavuje sa každú hodinu.",
+    "leadEmpty": "Dosiahne hmla dnes ráno pobrežné mestá, alebo sa udrží vo vnútrozemí okolo Al Ajnu? Len čo prídu merania dohľadnosti, tento rebríček zoradí Abú Zabí, Dubaj, Šardžu, Al Ajn a Rás al-Chajma, na čele s najhustejšou hmlou."
+  },
   "fog-uk": {
     "title": "Hmla v Spojenom kráľovstve — živý rebríček dohľadnosti",
     "label": "Spojené kráľovstvo",
@@ -558,6 +590,22 @@
     "metaDesc": "Živý rebríček dohľadnosti pre Spojené kráľovstvo: kde práve teraz leží hmla, od radiačnej hmly v dolinách po morskú hmlu haar od Severného mora, s novým poradím každú hodinu.",
     "leadCity": "Dohľadnosť klesla v meste {city} na {valueKm} km, najnižšie v celom Spojenom kráľovstve. Tiché noci zapĺňajú najskôr doliny Temže, Severnu a Trentu, kým haar sa valí od Severného mora na východné pobrežie v ktoromkoľvek ročnom období; {count} najzahmlenejších miest nájdete nižšie, s obnovou každú hodinu.",
     "leadEmpty": "Zaľahla hmla dnes najhustejšie do riečnych dolín, alebo haar leží na východnom pobreží? Len čo prídu merania dohľadnosti, tento rebríček zoradí Londýn, Manchester, Bristol, York a Aberdeen od najzahmlenejšieho nahor."
+  },
+  "frost-brazil": {
+    "title": "Mráz v Brazílii — rebríček naživo",
+    "label": "Brazília",
+    "metaTitle": "Mráz v Brazílii — najchladnejšie noci naživo",
+    "metaDesc": "Živý rebríček mrazu pre Brazíliu: kde dnes v noci klesne minimum najhlbšie, v južných štátoch a kávovom páse, aktualizované každú hodinu.",
+    "leadCity": "Najchladnejšia noc v Brazílii je práve teraz v meste {city}, s minimom {value} °C. Mráz je tu udalosťou rovnako ekonomickou ako meteorologickou: studený vzduch vytlačený z Patagónie za frontom dosiahne kávový pás Paraná, São Paula a Minas Gerais, a tvrdá geada už neraz pohla svetovou cenou kávy. {count} miest, aktualizované každú hodinu.",
+    "leadEmpty": "Brazília je tropická krajina s mrazovým problémom: južná náhorná plošina leží dosť vysoko a dosť ďaleko od rovníka, aby studený front z juhu stlačil kávový pás pod nulu. Len čo prídu merania, rebríček zoradí Curitibu, Porto Alegre, São Paulo, Belo Horizonte a ďalšie podľa nočného minima."
+  },
+  "frost-france": {
+    "title": "Mráz vo Francúzsku — rebríček naživo",
+    "label": "Francúzsko",
+    "metaTitle": "Mráz vo Francúzsku — najchladnejšie noci naživo",
+    "metaDesc": "Živý rebríček mrazu pre Francúzsko: kde dnes v noci klesne minimum najhlbšie, od východných dolín po vinice, aktualizované každú hodinu.",
+    "leadCity": "Najchladnejšia noc vo Francúzsku je práve teraz v meste {city}, s minimom {value} °C. Najviac tu váži neskorý mráz: aprílová noc pod nulou, keď už vinič vypučal, stojí viac než celá zima tuhých mrazov — preto vinári zapaľujú sviečky medzi radmi, keď je hlásená jasná a bezveterná noc. {count} miest, aktualizované každú hodinu.",
+    "leadEmpty": "Francúzsky mráz sa posudzuje podľa dátumu, nie podľa hĺbky. Január pod nulou je bežný; ten istý údaj v apríli, po pučaní, je rozdiel medzi ročníkom a totálnou stratou. Len čo prídu merania, rebríček zoradí Paríž, Lyon, Štrasburg, Clermont-Ferrand a ďalšie podľa nočného minima."
   },
   "frost-germany": {
     "title": "Mráz v Nemecku — živý rebríček",
@@ -582,6 +630,22 @@
     "metaDesc": "Živý rebríček mrazu pre Nórsko: kde nočné minimum klesá najhlbšie, od vnútrozemských dolín, kde sa studený vzduch zhromažďuje, po severné plošiny, aktualizované každú hodinu.",
     "leadCity": "Najtuhší mráz v Nórsku bude dnes v noci v {city}, kde minimum siaha na {value} °C. Studený vzduch je ťažký a Nórsko je postavené z dolín: za jasnej bezvetrnej noci stečie po svahoch a usadí sa na dne — preto rekordy stoja vo vnútrozemí a nikdy na pobreží. {count} miest podľa nočného minima.",
     "leadEmpty": "Nórsky rekord chladu, −51,4 °C, padol v Karasjoku na Nový rok 1886 presne takto — jasná noc, bezvetrie a dno doliny, kde sa chlad mohol nazhromaždiť. Nočné minimá sa zoradia, len čo dorazia predpovede."
+  },
+  "frost-spain": {
+    "title": "Mráz v Španielsku — rebríček naživo",
+    "label": "Španielsko",
+    "metaTitle": "Mráz v Španielsku — najchladnejšie noci naživo",
+    "metaDesc": "Živý rebríček mrazu pre Španielsko: kde dnes v noci klesne minimum najhlbšie, od Mesety po pobrežie, aktualizované každú hodinu.",
+    "leadCity": "Najchladnejšia noc v Španielsku je práve teraz v meste {city}, s minimom {value} °C. Španielsky chlad je vecou nadmorskej výšky, nie zemepisnej šírky: Meseta vypĺňajúca stred krajiny leží v šesťsto až sedemsto metroch a za jasnej, bezveternej zimnej noci vyžiari svoje teplo priamo do vesmíru, kým pobrežie na tej istej rovnobežke sotva klesne. {count} miest, aktualizované každú hodinu.",
+    "leadEmpty": "Pevninské Španielsko je vysoká plošina s lemom pobrežia okolo a obe majú inú zimu: Teruel a Molina de Aragón zapisujú najnižšie hodnoty polostrova, kým Málaga je tú istú noc o desať stupňov vyššie. Len čo prídu merania, rebríček zoradí Madrid, Burgos, Zaragozu, Valladolid a ďalšie podľa nočného minima."
+  },
+  "frost-turkey": {
+    "title": "Mráz v Turecku — rebríček naživo",
+    "label": "Turecko",
+    "metaTitle": "Mráz v Turecku — najchladnejšie noci naživo",
+    "metaDesc": "Živý rebríček mrazu pre Turecko: kde dnes v noci klesne minimum najhlbšie, od východnej Anatólie po egejské pobrežie, aktualizované každú hodinu.",
+    "leadCity": "Najchladnejšia noc v Turecku je práve teraz v meste {city}, s minimom {value} °C. Východná Anatólia je prekvapením pre každého, kto si Turecko predstavuje ako stredomorskú krajinu: Erzurum a Kars ležia blízko dvoch tisíc metrov a trávia zimu v naozaj subarktickom mraze, kým egejské pobrežie mráz takmer nikdy nevidí. {count} miest, aktualizované každú hodinu.",
+    "leadEmpty": "Turecko drží vnútri jednej hranice stredomorské pobrežie aj subarktickú náhornú plošinu a v zime to sotva je tá istá krajina. Len čo prídu merania, rebríček zoradí Istanbul, Ankaru, Erzurum, Konyu a ďalšie podľa nočného minima."
   },
   "frost-uk": {
     "title": "Mráz v Spojenom kráľovstve — živý rebríček",
@@ -1775,6 +1839,14 @@
     "leadCity": "Stredozemné more je najteplejšie pri meste {city} s {value} °C. Voda na kúpanie pri závetrnom južnom pobreží si teplo drží najdlhšie, kým severný meltemi dokáže rozvíriť otvorené zátoky smerom k Chrysochou; v rebríčku je {count} pobrežných miest a preraďuje sa každú hodinu.",
     "leadEmpty": "Aké teplé je dnes Stredozemné more okolo Cypru — v južných letoviskách, alebo v západných zátokách? Len čo dorazia prvé namerané hodnoty, tento rebríček zoradí Limassol, Larnaku, Agiu Napu, Protaras a Pafos podľa teploty mora."
   },
+  "sea-temperature-egypt": {
+    "title": "Teplota mora v Egypte — rebríček naživo",
+    "label": "Egypt",
+    "metaTitle": "Teplota mora v Egypte — najteplejšia voda na kúpanie naživo",
+    "metaDesc": "Živý rebríček teploty mora pre Egypt: kde je voda práve teraz najteplejšia, na stredomorskom pobreží aj pri Červenom mori, aktualizované každú hodinu.",
+    "leadCity": "Najteplejšia voda v Egypte je práve teraz pri meste {city}, pri {value} °C. Egypt je vzácny prípad: jedna krajina pri dvoch moriach, ktoré sa správajú inak. Červené more stojí o niekoľko stupňov vyššie než Stredozemné a v zime sotva vychladne — preto sa tam potápačská sezóna nikdy poriadne nezavrie. {count} pobrežných miest, aktualizované každú hodinu.",
+    "leadEmpty": "Alexandria a Hurgháda ležia v tej istej krajine a v inej vode: Stredozemné more cez zimu vychladne, Červené takmer nie. Len čo prídu merania, tento rebríček zoradí egyptské pobrežné mestá podľa teploty vody; mestá vo vnútrozemí nemajú morskú hodnotu a vypadnú."
+  },
   "sea-temperature-greece": {
     "title": "Teplota mora v Grécku — živý rebríček",
     "label": "Grécko",
@@ -1806,6 +1878,14 @@
     "metaDesc": "Živý rebríček teploty mora pre Španielsko: kde je voda na kúpanie práve najteplejšia, od Stredozemného mora po Kanárske ostrovy, aktualizované každú hodinu.",
     "leadCity": "Najteplejšiu vodu na kúpanie má v Španielsku práve teraz {city} s {value} °C. Od stredomorského pobrežia po Kanárske ostrovy uvádza tento živý rebríček {count} pobrežných miest s najteplejším morom, s hodinovou aktualizáciou.",
     "leadEmpty": "Kde je španielske more práve najteplejšie — v Stredozemnom mori, alebo pri Kanárskych ostrovoch? Len čo pribudnú merania, tento živý rebríček zoradí Málagu, Valenciu, Palmu, Las Palmas a ďalšie podľa teploty mora."
+  },
+  "sea-temperature-thailand": {
+    "title": "Teplota mora v Thajsku — rebríček naživo",
+    "label": "Thajsko",
+    "metaTitle": "Teplota mora v Thajsku — najteplejšia voda na kúpanie naživo",
+    "metaDesc": "Živý rebríček teploty mora pre Thajsko: kde je voda práve teraz najteplejšia, pri pobreží Thajského zálivu aj Andamanského mora, aktualizované každú hodinu.",
+    "leadCity": "Najteplejšia voda v Thajsku je práve teraz pri meste {city}, pri {value} °C. Obe thajské pobrežia mieria na opačné strany a ich monzúny delí zhruba pol roka: keď jednu stranu rozbúri, druhá býva pokojná. Voda sama sa však na oboch drží okolo 29 °C, čo robí tento rebríček nezvyčajne tesným. {count} pobrežných miest, aktualizované každú hodinu.",
+    "leadEmpty": "Teplota thajského mora sa cez rok sotva pohne — o tom, na ktoré pobrežie ísť, rozhoduje monzún, nie voda. Len čo prídu merania, tento rebríček zoradí thajské pobrežné mestá podľa teploty vody; mestá vo vnútrozemí nemajú morskú hodnotu a vypadnú."
   },
   "sea-temperature-turkey": {
     "title": "Teplota mora v Turecku — živý rebríček",
@@ -2359,6 +2439,22 @@
     "leadCity": "{city} má práve teraz najtvrdšie ochladenie vetrom na Islande: {value} °C. Samotná teplota na tomto ostrove hovorí veľmi málo: mierne 2 °C s plnou víchricou v chrbte vytiahnu teplo rýchlejšie než bezvetrných −10 °C v závetrí. {count} bodov, zoradených podľa toho, aké to naozaj je.",
     "leadEmpty": "Islandské predpovede sa začínajú vetrom z dobrého dôvodu: teplomer klesá zriedka veľmi nízko a škodu takmer vždy narobí vietor. Tento rebríček dáva oboje dokopy, len čo dorazia obe hodnoty."
   },
+  "wind-chill-kazakhstan": {
+    "title": "Pocitová teplota v Kazachstane — rebríček naživo",
+    "label": "Kazachstan",
+    "metaTitle": "Pocitová teplota v Kazachstane — kde je naživo najchladnejšie",
+    "metaDesc": "Živý rebríček pocitovej teploty pre Kazachstan: kde vzduch práve teraz najviac štípe do nekrytej kože, od severnej stepi po juh, aktualizované každú hodinu.",
+    "leadCity": "Najostrejší vzduch v Kazachstane je práve teraz v meste {city} — pocitovo {value} °C. Medzi Arktídou a severnou stepou nestojí nič dosť vysoké, aby vietor spomalilo, a práve preto patrí Astana medzi najchladnejšie hlavné mestá sveta podľa miery, ktorú samotný teplomer nikdy neukáže. {count} miest, aktualizované každú hodinu.",
+    "leadEmpty": "Mráz v Kazachstane je skôr vec vetra než teploty: step neposkytuje závetrie a obyčajná noc s −20 °C v Astane berie koži teplo ako −35 °C v bezvetrí. Len čo prídu merania, rebríček zoradí Almaty, Astanu, Šymkent, Karagandu a ďalšie podľa pocitovej teploty."
+  },
+  "wind-chill-mongolia": {
+    "title": "Pocitová teplota v Mongolsku — rebríček naživo",
+    "label": "Mongolsko",
+    "metaTitle": "Pocitová teplota v Mongolsku — kde je naživo najchladnejšie",
+    "metaDesc": "Živý rebríček pocitovej teploty pre Mongolsko: kde vzduch práve teraz najviac štípe do nekrytej kože, od Ulánbátaru po step, aktualizované každú hodinu.",
+    "leadCity": "Najostrejší vzduch v Mongolsku je práve teraz v meste {city} — pocitovo {value} °C. Mongolsko je krajina, kde sa tento rebríček najčastejšie zhoduje s čisto mrazovým: sibírska tlaková výš, ktorá prináša chlad, prináša aj úplne nehybný vzduch, takže teplomer tu hovorí takmer celú pravdu — kým sa nevráti vietor a rozdiel sa počas hodín neotvorí. {count} miest, aktualizované každú hodinu.",
+    "leadEmpty": "Ulánbátar je najchladnejšie hlavné mesto sveta, ale zimy tam bývajú bezveterné: tlaková výš stojí nad Mongolskom týždne a vzduch sa prestane hýbať. Práve to robí veterné dni nebezpečnými, a nie iba chladnými. Len čo prídu merania, rebríček zoradí Ulánbátar, Erdenet, Darchan, Čojbalsan a ďalšie podľa pocitovej teploty."
+  },
   "wind-chill-norway": {
     "title": "Pocitová teplota v Nórsku — živý rebríček",
     "label": "Nórsko",
@@ -2382,5 +2478,13 @@
     "metaDesc": "Živý rebríček ochladenia vetrom pre Švédsko: kde je najchladnejšie, keď sa započíta vietor, z vnútrozemia Norrlandu po otvorené pobrežie Botnického zálivu, aktualizované každú hodinu.",
     "leadCity": "Najhoršie je práve teraz vo Švédsku v {city} — {value} °C so započítaným vetrom. Nízke čísla dodá vnútrozemie Norrlandu, no je to otvorené pobrežie Botnického zálivu, čo premení iba chladný deň na deň, v ktorom sa nedá stáť na mieste. {count} miest podľa pocitovej teploty.",
     "leadEmpty": "Švédska zima má dve celkom odlišné tváre: suchý, bezveterný a veľmi hlboký mráz vnútrozemia a vietor z Botnického zálivu, pre ktorý miernejšia hodnota pôsobí oveľa horšie. Tento rebríček meria to druhé, len čo vietor a teplota dorazia spolu."
+  },
+  "wind-chill-ukraine": {
+    "title": "Pocitová teplota na Ukrajine — rebríček naživo",
+    "label": "Ukrajina",
+    "metaTitle": "Pocitová teplota na Ukrajine — kde je naživo najchladnejšie",
+    "metaDesc": "Živý rebríček pocitovej teploty pre Ukrajinu: kde vzduch práve teraz najviac štípe do nekrytej kože, od východnej stepi po pobrežie Čierneho mora, aktualizované každú hodinu.",
+    "leadCity": "Najostrejší vzduch na Ukrajine je práve teraz v meste {city} — pocitovo {value} °C. Tvrdý mráz sem prichádza od severovýchodu a východná step nemá čím ho zlomiť — zatiaľ čo pobrežie Čierneho mora, na teplomere miernejšie len o pár stupňov, môže stáť v tomto zozname vysoko, pretože vietor tam robí menej. {count} miest, aktualizované každú hodinu.",
+    "leadEmpty": "Tá istá zimná noc je v Charkove iná než v Odese: mráz prichádza od severovýchodu cez otvorenú step a koľko z neho dolieha na kožu, rozhoduje vietor, nie odčítanie. Len čo prídu merania, rebríček zoradí Kyjev, Charkov, Odesu, Ľvov a ďalšie podľa pocitovej teploty."
   }
 }

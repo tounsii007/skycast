@@ -351,6 +351,14 @@
     "leadCity": "Najdłuższa passa bez deszczu w Brazylii trwa w mieście {city} — już {value} dni od ostatniego prawdziwego deszczu. Sertão na północnym wschodzie z tym żyje: półsuchy interior wielkości Francji, gdzie deszcze zawodzą na tyle często, że cały region jest zbudowany wokół tej ewentualności. {count} miast uszeregowanych według dni bez deszczu.",
     "leadEmpty": "Susza na północnym wschodzie w latach 2012–2018 trwała sześć lat i opróżniła zbiorniki w dziewięciu stanach. Gdy tylko napłyną pomiary, ranking pokaże obecną passę miasto po mieście, licząc dni od ostatniego milimetra."
   },
+  "dry-spell-chile": {
+    "title": "Susza w Chile — ranking na żywo",
+    "label": "Chile",
+    "metaTitle": "Susza w Chile — najdłuższy okres bez deszczu",
+    "metaDesc": "Ranking suszy na żywo dla Chile: gdzie najdłużej nie padało, od Atakamy przez dolinę centralną po deszczowe południe, aktualizowany co godzinę.",
+    "leadCity": "Najdłuższa susza w Chile trwa obecnie w mieście {city}: {value} dni od ostatniego prawdziwego deszczu. Żaden kraj nie rozciąga gradientu opadów tak jak ten: na północy Atakama potrafi przeczekać lata między dwiema ulewami, Santiago czeka na kilka zimowych frontów, a Valdivia dostaje ponad dwa metry rocznie — te same dwa suche tygodnie na jednym końcu mapy nic nie znaczą, a na drugim niepokoją. {count} miast w kolejności dni bez deszczu.",
+    "leadEmpty": "Chile środkowe notuje deficyt opadów od 2010 roku, najdłuższą suszę w swojej serii pomiarowej, a zbiorniki nad Santiago od tego czasu się nie napełniły. Gdy tylko napłyną pomiary, ten ranking pokaże bieżącą suszę miasto po mieście, licząc dni od ostatniego milimetra."
+  },
   "dry-spell-iran": {
     "title": "Susza w Iranie — ranking na żywo",
     "label": "Iran",
@@ -366,6 +374,14 @@
     "metaDesc": "Ranking suszy na żywo dla Meksyku: gdzie najdłużej nie padało, od pustyni Chihuahua po wyżyny centralne, aktualizowany co godzinę.",
     "leadCity": "Najdłuższa passa bez deszczu w Meksyku trwa w mieście {city} — {value} dni od ostatniego prawdziwego deszczu. Na północ od zwrotnika Raka kraj jest pustynią, a pora sucha ciągnie się tam od listopada aż po czerwiec — pytanie nie brzmi, czy będzie sucho, lecz jak głęboko w lato sięgnie czekanie. {count} miast uszeregowanych według dni bez deszczu.",
     "leadEmpty": "Dwie trzecie Meksyku to obszary suche lub półsuche, a zbiorniki zasilające Monterrey i Bajío napełnia pora deszczowa trwająca zaledwie kilka miesięcy. Gdy tylko napłyną pomiary, ranking policzy dni od ostatniego milimetra, miasto po mieście."
+  },
+  "dry-spell-morocco": {
+    "title": "Susza w Maroku — ranking na żywo",
+    "label": "Maroko",
+    "metaTitle": "Susza w Maroku — najdłuższy okres bez deszczu",
+    "metaDesc": "Ranking suszy na żywo dla Maroka: gdzie najdłużej nie padało, od równin atlantyckich przez Atlas po przedsaharyjskie południe, aktualizowany co godzinę.",
+    "leadCity": "Najdłuższa susza w Maroku trwa obecnie w mieście {city}: {value} dni od ostatniego prawdziwego deszczu. Kraj dostaje deszcz w jednym zimowym oknie znad Atlantyku, a to, ile spadnie śniegu na Atlas Wysoki, rozstrzyga miesiące później, ile wody Oum Er-Rbia i Sebou zniosą na równiny. {count} miast w kolejności dni bez deszczu.",
+    "leadEmpty": "Seria suchych zim ściągnęła Al Massirę, drugi co do wielkości zbiornik w kraju, do kilku procent pojemności, a wraz z nią spadły zbiory zbóż. Gdy tylko napłyną pomiary, ten ranking pokaże bieżącą suszę miasto po mieście, licząc dni od ostatniego milimetra."
   },
   "dry-spell-pakistan": {
     "title": "Susza w Pakistanie — ranking na żywo",
@@ -543,6 +559,14 @@
     "leadCity": "Najgorszą widzialność w Niemczech ma w tej godzinie {city} — zaledwie {valueKm} km. Chłodne powietrze osiada na Nizinie Górnoreńskiej i w dolinie Dunaju wokół Ulm i Ratyzbony, a gdy w listopadzie zamknie się nad Przedgórzem Alpejskim wysoka mgła, czyli Hochnebel, potrafi utrzymać się cały dzień; {count} miejscowości jest tu uszeregowanych i przeliczanych co godzinę.",
     "leadEmpty": "Gdzie Niemcy najpierw tracą widok — na równinie Renu czy w kotlinie Dunaju poniżej Ulm? Gdy napłyną pomiary widzialności, ten ranking uszereguje Monachium, Kolonię, Fryburg Bryzgowijski, Ratyzbonę i Bremę, od najbardziej zamglonego."
   },
+  "fog-india": {
+    "title": "Mgła w Indiach — ranking widzialności na żywo",
+    "label": "Indie",
+    "metaTitle": "Mgła w Indiach — najmniejsza widzialność w tej chwili",
+    "metaDesc": "Gdzie w Indiach zalega teraz mgła: ranking widzialności na żywo od Niziny Hindustańskiej po dolinę Brahmaputry, przeliczany co godzinę.",
+    "leadCity": "Widzialność spadła w {city} do {valueKm} km — najmniej w całych Indiach w tej chwili. Od grudnia do lutego inwersja przykrywa Nizinę Hindustańską i zatrzymuje chłodne, wilgotne powietrze, które dym i pył czynią nieprzeniknionym; najpierw stają pasy startowe Delhi i rozkład Northern Railway. Poniżej uszeregowano {count} najbardziej zamglonych miejsc, przeliczanych co godzinę.",
+    "leadEmpty": "Czy najgęstsza mgła leży dziś nad równiną Pendżabu, czy sięgnęła już Biharu i Asamu? Gdy napłyną pomiary widzialności, ten ranking uszereguje Delhi, Lucknow, Kanpur, Patnę i Amritsar, od najbardziej zamglonego."
+  },
   "fog-italy": {
     "title": "Mgła we Włoszech — ranking widzialności na żywo",
     "label": "Włochy",
@@ -551,6 +575,14 @@
     "leadCity": "To Nizina Padańska decyduje o mgle we Włoszech, a w tej chwili najmniej widać w mieście {city} — {valueKm} km. Wilgotne powietrze zostaje tam uwięzione między Alpami a Apeninami na całe dnie, od Turynu przez Mediolan i Bolonię po laguny Wenecji Euganejskiej, a poniżej uszeregowano {count} miast, przestawianych co godzinę.",
     "leadEmpty": "Jak głęboko w Nizinę Padańską sięga dziś gęsta mgła — aż po Turyn, czy tylko po Wenecję Euganejską? Gdy napłyną pomiary widzialności, ten ranking ustawi Mediolan, Bolonię, Turyn, Wenecję i Parmę w kolejności, od najbardziej zamglonego."
   },
+  "fog-uae": {
+    "title": "Mgła w Zjednoczonych Emiratach Arabskich — ranking widzialności na żywo",
+    "label": "Zjednoczone Emiraty Arabskie",
+    "metaTitle": "Mgła w Emiratach — najmniejsza widzialność w tej chwili",
+    "metaDesc": "Gdzie w Emiratach zalega teraz mgła: ranking widzialności na żywo od wybrzeża Zatoki po Al Ajn i głąb kraju, przeliczany co godzinę.",
+    "leadCity": "Widzialność spadła w {city} do {valueKm} km — najmniej w całych Emiratach w tej chwili. Powietrze, które w dzień nasyca się wilgocią nad Zatoką, po północy szybko wychładza się nad pustynią, a od października do marca powstająca z tego mgła potrafi zamknąć Sheikh Zayed Road i unieruchomić pasy startowe Abu Zabi oraz Dubaju, dopóki nie wypali jej słońce. Poniżej uszeregowano {count} najbardziej zamglonych miejsc, przeliczanych co godzinę.",
+    "leadEmpty": "Czy mgła dosięgnie dziś rano miast wybrzeża, czy utrzyma się w głębi kraju wokół Al Ajn? Gdy napłyną pomiary widzialności, ten ranking uszereguje Abu Zabi, Dubaj, Szardżę, Al Ajn i Ras al-Chajma, od najbardziej zamglonego."
+  },
   "fog-uk": {
     "title": "Mgła w Wielkiej Brytanii — ranking widzialności na żywo",
     "label": "Wielka Brytania",
@@ -558,6 +590,22 @@
     "metaDesc": "Ranking widzialności dla Wielkiej Brytanii na żywo: które miasta toną teraz we mgle, od mgły radiacyjnej w dolinach po morski haar znad Morza Północnego.",
     "leadCity": "Widzialność spadła do {valueKm} km w mieście {city} i jest to najmniej w całej Wielkiej Brytanii. Bezwietrzne noce wypełniają najpierw doliny Tamizy, Severn i Trentu, a haar nasuwa się znad Morza Północnego na wschodnie wybrzeże o każdej porze roku; {count} najbardziej zamglonych miejsc wymieniono poniżej, z odświeżaniem co godzinę.",
     "leadEmpty": "Czy gęsta mgła jest dziś najgłębsza w dolinach rzek, czy to haar trzyma się wschodniego wybrzeża? Gdy tylko napłyną pomiary widzialności, ten ranking ustawi Londyn, Manchester, Bristol, York i Aberdeen, od najbardziej zamglonego."
+  },
+  "frost-brazil": {
+    "title": "Przymrozki w Brazylii — ranking na żywo",
+    "label": "Brazylia",
+    "metaTitle": "Przymrozki w Brazylii — najzimniejsze noce na żywo",
+    "metaDesc": "Ranking przymrozków na żywo dla Brazylii: gdzie minimum tej nocy spada najniżej, w stanach południowych i pasie kawowym, aktualizowany co godzinę.",
+    "leadCity": "Najzimniejsza noc w Brazylii jest w tej chwili w mieście {city}, z minimum {value} °C. Przymrozek jest tu wydarzeniem tyleż gospodarczym, co pogodowym: chłodne powietrze wypchnięte znad Patagonii za frontem sięga pasa kawowego Parany, São Paulo i Minas Gerais, a mocna geada nieraz poruszyła światową cenę kawy. {count} miast, aktualizowane co godzinę.",
+    "leadEmpty": "Brazylia to kraj tropikalny z problemem przymrozków: wyżyna południa leży dość wysoko i dość daleko od równika, by front chłodny z południa zepchnął pas kawowy poniżej zera. Gdy tylko napłyną pomiary, ranking uszereguje Kurytybę, Porto Alegre, São Paulo, Belo Horizonte i inne według minimum nocnego."
+  },
+  "frost-france": {
+    "title": "Przymrozki we Francji — ranking na żywo",
+    "label": "Francja",
+    "metaTitle": "Przymrozki we Francji — najzimniejsze noce na żywo",
+    "metaDesc": "Ranking przymrozków na żywo dla Francji: gdzie minimum tej nocy spada najniżej, od dolin na wschodzie po winnice, aktualizowany co godzinę.",
+    "leadCity": "Najzimniejsza noc we Francji jest w tej chwili w mieście {city}, z minimum {value} °C. Najbardziej liczy się tu przymrozek późny: kwietniowa noc poniżej zera, po tym jak winorośl wypuściła pąki, kosztuje więcej niż cała zima ostrych mrozów — dlatego winiarze zapalają świece między rzędami, gdy zapowiadana jest pogodna i bezwietrzna noc. {count} miast, aktualizowane co godzinę.",
+    "leadEmpty": "Francuski przymrozek ocenia się po dacie, nie po głębokości. Styczeń poniżej zera jest zwyczajny; ten sam odczyt w kwietniu, po pękaniu pąków, to różnica między rocznikiem a stratą całkowitą. Gdy tylko napłyną pomiary, ranking uszereguje Paryż, Lyon, Strasburg, Clermont-Ferrand i inne według minimum nocnego."
   },
   "frost-germany": {
     "title": "Przymrozki w Niemczech — ranking na żywo",
@@ -582,6 +630,22 @@
     "metaDesc": "Ranking mrozu na żywo dla Norwegii: gdzie nocne minimum spada najniżej, od śródlądowych dolin, w których zbiera się zimne powietrze, po wysoczyzny północy, aktualizowany co godzinę.",
     "leadCity": "Najtęższy mróz w Norwegii tej nocy jest w {city}, gdzie minimum sięga {value} °C. Zimne powietrze jest ciężkie, a Norwegia zbudowana jest z dolin: w pogodną, bezwietrzną noc spływa po zboczach i osiada na dnie — dlatego rekordy stoją w głębi lądu, a nigdy na wybrzeżu. {count} miejscowości według nocnego minimum.",
     "leadEmpty": "Norweski rekord zimna, −51,4 °C, padł w Karasjok w Nowy Rok 1886 dokładnie w ten sposób — pogodna noc, bezwietrznie i dno doliny, w którym chłód mógł się zebrać. Nocne minima zostaną uszeregowane, gdy tylko spłyną prognozy."
+  },
+  "frost-spain": {
+    "title": "Przymrozki w Hiszpanii — ranking na żywo",
+    "label": "Hiszpania",
+    "metaTitle": "Przymrozki w Hiszpanii — najzimniejsze noce na żywo",
+    "metaDesc": "Ranking przymrozków na żywo dla Hiszpanii: gdzie minimum tej nocy spada najniżej, od Mesety po wybrzeże, aktualizowany co godzinę.",
+    "leadCity": "Najzimniejsza noc w Hiszpanii jest w tej chwili w mieście {city}, z minimum {value} °C. Hiszpański chłód to sprawa wysokości, nie szerokości geograficznej: Meseta wypełniająca środek kraju leży na sześciuset–siedmiuset metrach i w pogodną, bezwietrzną zimową noc wypromieniowuje ciepło wprost w przestrzeń, podczas gdy wybrzeże na tym samym równoleżniku ledwie opada. {count} miast, aktualizowane co godzinę.",
+    "leadEmpty": "Hiszpania kontynentalna to wysoka wyżyna z obrzeżem wybrzeża dookoła, a obie mają inne zimy: Teruel i Molina de Aragón notują najniższe odczyty półwyspu, gdy Malaga tej samej nocy stoi dziesięć stopni wyżej. Gdy tylko napłyną pomiary, ranking uszereguje Madryt, Burgos, Saragossę, Valladolid i inne według minimum nocnego."
+  },
+  "frost-turkey": {
+    "title": "Przymrozki w Turcji — ranking na żywo",
+    "label": "Turcja",
+    "metaTitle": "Przymrozki w Turcji — najzimniejsze noce na żywo",
+    "metaDesc": "Ranking przymrozków na żywo dla Turcji: gdzie minimum tej nocy spada najniżej, od wschodniej Anatolii po wybrzeże egejskie, aktualizowany co godzinę.",
+    "leadCity": "Najzimniejsza noc w Turcji jest w tej chwili w mieście {city}, z minimum {value} °C. Wschodnia Anatolia jest niespodzianką dla każdego, kto wyobraża sobie Turcję jako kraj śródziemnomorski: Erzurum i Kars leżą blisko dwóch tysięcy metrów i spędzają zimę w naprawdę subarktycznym mrozie, podczas gdy wybrzeże egejskie prawie nigdy nie widuje przymrozku. {count} miast, aktualizowane co godzinę.",
+    "leadEmpty": "Turcja mieści w jednej granicy wybrzeże śródziemnomorskie i subarktyczną wyżynę, a zimą te dwa światy ledwie są tym samym krajem. Gdy tylko napłyną pomiary, ranking uszereguje Stambuł, Ankarę, Erzurum, Konyę i inne według minimum nocnego."
   },
   "frost-uk": {
     "title": "Przymrozki w Wielkiej Brytanii — ranking na żywo",
@@ -1775,6 +1839,14 @@
     "leadCity": "Morze Śródziemne jest najcieplejsze u brzegów miejscowości {city} i ma {value} °C. Woda do kąpieli wzdłuż zacisznego południowego wybrzeża zwykle najdłużej trzyma ciepło, a północny meltemi potrafi zmącić odsłonięte zatoki w stronę Chrysochou; {count} nadmorskich miejscowości jest tu szeregowanych co godzinę.",
     "leadEmpty": "Jak ciepłe jest dziś Morze Śródziemne wokół Cypru — w kurortach na południu czy w zatokach na zachodzie? Gdy napłyną pierwsze odczyty, ten ranking ustawi Limassol, Larnakę, Ajia Napę, Protaras i Pafos według temperatury morza."
   },
+  "sea-temperature-egypt": {
+    "title": "Temperatura wody w Egipcie — ranking na żywo",
+    "label": "Egipt",
+    "metaTitle": "Temperatura wody w Egipcie — najcieplejsza woda do kąpieli na żywo",
+    "metaDesc": "Ranking temperatury wody na żywo dla Egiptu: gdzie woda jest najcieplejsza w tej chwili, na wybrzeżu Morza Śródziemnego i Morza Czerwonego, aktualizowany co godzinę.",
+    "leadCity": "Najcieplejsza woda w Egipcie jest teraz u wybrzeży miasta {city}, przy {value} °C. Egipt to rzadki przypadek: jeden kraj nad dwoma morzami, które zachowują się inaczej. Morze Czerwone stoi o kilka stopni wyżej niż Śródziemne i zimą ledwie stygnie — dlatego sezon nurkowy nigdy się tam naprawdę nie kończy. {count} miast nadmorskich, aktualizowane co godzinę.",
+    "leadEmpty": "Aleksandria i Hurghada leżą w tym samym kraju, ale w innych wodach: Morze Śródziemne stygnie przez zimę, Morze Czerwone niemal wcale. Gdy tylko napłyną pomiary, ten ranking uszereguje nadmorskie miasta Egiptu według temperatury wody; miasta w głębi kraju nie mają wartości morskiej i wypadają z listy."
+  },
   "sea-temperature-greece": {
     "title": "Temperatura morza w Grecji — ranking na żywo",
     "label": "Grecja",
@@ -1806,6 +1878,14 @@
     "metaDesc": "Ranking temperatury morza dla Hiszpanii na żywo: gdzie woda do kąpieli jest teraz najcieplejsza, od Morza Śródziemnego po Wyspy Kanaryjskie, aktualizacja co godzinę.",
     "leadCity": "Najcieplejsza woda do kąpieli w Hiszpanii jest teraz w miejscowości {city} i ma {value}°C. Od wybrzeża Morza Śródziemnego po Wyspy Kanaryjskie ten ranking na żywo wymienia {count} nadmorskich miejsc o najcieplejszym morzu, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie morze w Hiszpanii jest teraz najcieplejsze — nad Morzem Śródziemnym czy na Wyspach Kanaryjskich? Gdy napłyną odczyty, ten ranking na żywo uszereguje Malagę, Walencję, Palmę, Las Palmas i inne według temperatury morza."
+  },
+  "sea-temperature-thailand": {
+    "title": "Temperatura wody w Tajlandii — ranking na żywo",
+    "label": "Tajlandia",
+    "metaTitle": "Temperatura wody w Tajlandii — najcieplejsza woda do kąpieli na żywo",
+    "metaDesc": "Ranking temperatury wody na żywo dla Tajlandii: gdzie woda jest najcieplejsza w tej chwili, na wybrzeżu Zatoki Tajlandzkiej i Morza Andamańskiego, aktualizowany co godzinę.",
+    "leadCity": "Najcieplejsza woda w Tajlandii jest teraz u wybrzeży miasta {city}, przy {value} °C. Oba tajskie wybrzeża patrzą w przeciwne strony, a ich monsuny dzieli mniej więcej pół roku: gdy jedną stronę wzburza, druga zwykle jest spokojna. Sama woda trzyma się jednak przy 29 °C po obu, co czyni ten ranking niezwykle ciasnym. {count} miast nadmorskich, aktualizowane co godzinę.",
+    "leadEmpty": "Temperatura tajskiego morza niemal nie zmienia się przez rok — o tym, na które wybrzeże jechać, decyduje monsun, a nie woda. Gdy tylko napłyną pomiary, ten ranking uszereguje nadmorskie miasta Tajlandii według temperatury wody; miasta w głębi kraju nie mają wartości morskiej i wypadają z listy."
   },
   "sea-temperature-turkey": {
     "title": "Temperatura morza w Turcji — ranking na żywo",
@@ -2359,6 +2439,22 @@
     "leadCity": "{city} ma w tej chwili najostrzejsze odczucie chłodu na Islandii: {value} °C. Sama temperatura mówi na tej wyspie bardzo niewiele — łagodne 2 °C z pełnym sztormem za plecami wysysają ciepło szybciej niż bezwietrzne −10 °C w osłonie. {count} punktów, uszeregowanych według tego, jak jest naprawdę.",
     "leadEmpty": "Islandzkie prognozy zaczynają od wiatru nie bez powodu: termometr rzadko schodzi bardzo nisko, a szkody prawie zawsze robi wiatr. Ten ranking łączy jedno z drugim, gdy tylko spłyną oba pomiary."
   },
+  "wind-chill-kazakhstan": {
+    "title": "Temperatura odczuwalna w Kazachstanie — ranking na żywo",
+    "label": "Kazachstan",
+    "metaTitle": "Temperatura odczuwalna w Kazachstanie — gdzie najbardziej marznie na żywo",
+    "metaDesc": "Ranking temperatury odczuwalnej na żywo dla Kazachstanu: gdzie powietrze najmocniej tnie odsłoniętą skórę, od stepu na północy po południe kraju, aktualizowany co godzinę.",
+    "leadCity": "Najbardziej tnące powietrze w Kazachstanie jest w tej chwili w mieście {city} — odczuwalne {value} °C. Między Arktyką a północnym stepem nie stoi nic dość wysokiego, by wyhamować wiatr, i właśnie dlatego Astana należy do najzimniejszych stolic świata według miary, której sam termometr nigdy nie pokaże. {count} miast, aktualizowane co godzinę.",
+    "leadEmpty": "Mróz w Kazachstanie to bardziej sprawa wiatru niż temperatury: step nie daje osłony, a zwykła noc przy −20 °C w Astanie odbiera skórze ciepło tak jak −35 °C przy bezwietrznej pogodzie. Gdy tylko napłyną pomiary, ranking uszereguje Ałmaty, Astanę, Szymkent, Karagandę i inne według temperatury odczuwalnej."
+  },
+  "wind-chill-mongolia": {
+    "title": "Temperatura odczuwalna w Mongolii — ranking na żywo",
+    "label": "Mongolia",
+    "metaTitle": "Temperatura odczuwalna w Mongolii — gdzie najbardziej marznie na żywo",
+    "metaDesc": "Ranking temperatury odczuwalnej na żywo dla Mongolii: gdzie powietrze najmocniej tnie odsłoniętą skórę, od Ułan Bator po step, aktualizowany co godzinę.",
+    "leadCity": "Najbardziej tnące powietrze w Mongolii jest w tej chwili w mieście {city} — odczuwalne {value} °C. Mongolia to kraj, w którym ten ranking najczęściej zgadza się z rankingiem samego mrozu: wyż syberyjski, który przynosi zimno, przynosi też powietrze zupełnie nieruchome, więc termometr mówi tu niemal całą prawdę — dopóki wiatr nie wróci, a różnica nie otworzy się w ciągu godzin. {count} miast, aktualizowane co godzinę.",
+    "leadEmpty": "Ułan Bator jest najzimniejszą stolicą świata, ale tamtejsze zimy bywają zwykle bezwietrzne: wyż stoi nad Mongolią tygodniami, a powietrze przestaje się ruszać. To właśnie czyni wietrzne dni niebezpiecznymi, a nie tylko zimnymi. Gdy tylko napłyną pomiary, ranking uszereguje Ułan Bator, Erdenet, Darchan, Czojbalsan i inne według temperatury odczuwalnej."
+  },
   "wind-chill-norway": {
     "title": "Odczuwalna temperatura w Norwegii — ranking na żywo",
     "label": "Norwegia",
@@ -2382,5 +2478,13 @@
     "metaDesc": "Ranking odczuwalnej temperatury na żywo dla Szwecji: gdzie jest najzimniej, gdy doliczy się wiatr, od wnętrza Norrlandu po otwarte wybrzeże Zatoki Botnickiej, aktualizowany co godzinę.",
     "leadCity": "Najzimniej odczuwalnie jest w Szwecji w tej chwili w {city} — {value} °C z doliczonym wiatrem. Niskie liczby daje wnętrze Norrlandu, ale to otwarte wybrzeże Zatoki Botnickiej zamienia dzień po prostu zimny w taki, w którym nie da się stać w miejscu. {count} miejscowości według odczuwalnej.",
     "leadEmpty": "Szwedzka zima ma dwie zupełnie różne twarze: suche, bezwietrzne i bardzo głębokie zimno wnętrza kraju oraz wiatr znad Zatoki Botnickiej, przez który łagodniejszy pomiar wydaje się o wiele gorszy. Ten ranking mierzy to drugie, gdy tylko wiatr i temperatura spłyną razem."
+  },
+  "wind-chill-ukraine": {
+    "title": "Temperatura odczuwalna na Ukrainie — ranking na żywo",
+    "label": "Ukraina",
+    "metaTitle": "Temperatura odczuwalna na Ukrainie — gdzie najbardziej marznie na żywo",
+    "metaDesc": "Ranking temperatury odczuwalnej na żywo dla Ukrainy: gdzie powietrze najmocniej tnie odsłoniętą skórę, od stepu na wschodzie po wybrzeże Morza Czarnego, aktualizowany co godzinę.",
+    "leadCity": "Najbardziej tnące powietrze na Ukrainie jest w tej chwili w mieście {city} — odczuwalne {value} °C. Ostry mróz przychodzi tu z północnego wschodu, a wschodni step nie ma czym go złamać — podczas gdy wybrzeże Morza Czarnego, na termometrze łagodniejsze zaledwie o kilka stopni, może stać wysoko na tej liście, bo wiatr robi tam mniej. {count} miast, aktualizowane co godzinę.",
+    "leadEmpty": "Ta sama zimowa noc jest inną nocą w Charkowie niż w Odessie: mróz nadchodzi z północnego wschodu nad otwartym stepem, a ile z niego dosięgnie skóry, rozstrzyga wiatr, nie odczyt. Gdy tylko napłyną pomiary, ranking uszereguje Kijów, Charków, Odessę, Lwów i inne według temperatury odczuwalnej."
   }
 }

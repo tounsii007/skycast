@@ -351,6 +351,14 @@
     "leadCity": "The longest dry spell in Brazil is at {city}, now {value} days since the last real rain. The sertão of the Northeast lives with this: a semi-arid interior the size of France where the rains fail often enough that the whole region is built around the possibility. {count} cities ranked by days since rain.",
     "leadEmpty": "The Northeast's drought of 2012 to 2018 ran for six years and emptied reservoirs across nine states. This ranks the current run city by city, counting days since the last millimetre, as soon as the readings arrive."
   },
+  "dry-spell-chile": {
+    "title": "Dry Spell in Chile — Live Ranking",
+    "label": "Chile",
+    "metaTitle": "Dry spell in Chile — the longest run without rain",
+    "metaDesc": "Live dry-spell ranking for Chile: where it has gone longest without rain, from the Atacama down the central valley to the rainy south, updated hourly.",
+    "leadCity": "The longest dry spell in Chile is running at {city}, {value} days since the last real rain. No country lays out a rain gradient like this one: the Atacama in the north can pass years between showers, Santiago waits on a handful of winter fronts, and Valdivia takes more than two metres a year, so a dry fortnight is unremarkable at one end of the map and alarming at the other. {count} cities ranked by days since rain.",
+    "leadEmpty": "Central Chile has been running a rain deficit since 2010, the longest drought in its instrumental record, and the reservoirs above Santiago have not refilled since. This ranking follows the current run city by city, counting days since the last millimetre, as soon as readings land."
+  },
   "dry-spell-iran": {
     "title": "Dry Spell in Iran — Live Ranking",
     "label": "Iran",
@@ -366,6 +374,14 @@
     "metaDesc": "Live dry-spell ranking for Mexico: where it has gone longest without rain, from the Chihuahuan desert to the central highlands, updated hourly.",
     "leadCity": "The longest dry spell in Mexico is at {city}, {value} days since the last real rain. North of the Tropic of Cancer the country is desert, and the dry season there runs from November clean through to June — the question is not whether it will be dry but how far into the summer the wait goes. {count} cities ranked by days since rain.",
     "leadEmpty": "Two-thirds of Mexico is arid or semi-arid, and the reservoirs that supply Monterrey and the Bajío are refilled by a wet season that is only a few months long. This counts the days since the last millimetre, city by city, once readings arrive."
+  },
+  "dry-spell-morocco": {
+    "title": "Dry Spell in Morocco — Live Ranking",
+    "label": "Morocco",
+    "metaTitle": "Dry spell in Morocco — the longest run without rain",
+    "metaDesc": "Live dry-spell ranking for Morocco: where it has gone longest without rain, from the Atlantic plains across the Atlas to the pre-Saharan south, updated hourly.",
+    "leadCity": "The longest dry spell in Morocco is running at {city}, {value} days since the last real rain. The country takes its rain in one winter window off the Atlantic, and what falls on the High Atlas as snow decides months later how much the Oum Er-Rbia and the Sebou carry down to the plains. {count} cities ranked by days since rain.",
+    "leadEmpty": "A run of dry winters pulled Al Massira, the second-largest reservoir in the country, down to a few per cent of its capacity, and the cereal harvest fell with it. This ranking follows the current run city by city, counting days since the last millimetre, as soon as readings land."
   },
   "dry-spell-pakistan": {
     "title": "Dry Spell in Pakistan — Live Ranking",
@@ -543,6 +559,14 @@
     "leadCity": "{city} has the poorest visibility in Germany this hour, down to {valueKm} km. Cold air settles into the Upper Rhine plain and the Danube basin around Ulm and Regensburg, and once the November Hochnebel closes over the Alpine foreland it can hold all day; {count} places are ranked here and rebuilt hourly.",
     "leadEmpty": "Where does Germany lose its view first — the Rhine plain or the Danube basin below Ulm? Once visibility readings arrive, this ranking sorts Munich, Cologne, Freiburg, Regensburg and Bremen from murkiest up."
   },
+  "fog-india": {
+    "title": "Fog in India — Live Visibility Ranking",
+    "label": "India",
+    "metaTitle": "Fog in India — where visibility is lowest now",
+    "metaDesc": "Live visibility ranking for India: which cities are fogged in right now, from the Indo-Gangetic plain to the Brahmaputra valley, re-sorted every hour.",
+    "leadCity": "Visibility has fallen to {valueKm} km at {city}, the lowest anywhere in India right now. Between December and February an inversion caps the Indo-Gangetic plain and holds cold, damp air that smoke and dust turn opaque — Delhi's runways and the Northern Railway timetable go first — and the {count} murkiest places are listed below, refreshed each hour.",
+    "leadEmpty": "Is the fog thickest over the Punjab plain today, or has it reached Bihar and Assam? As soon as visibility readings come in, this ranking orders Delhi, Lucknow, Kanpur, Patna and Amritsar from murkiest up."
+  },
   "fog-italy": {
     "title": "Fog in Italy — Live Visibility Ranking",
     "label": "Italy",
@@ -551,6 +575,14 @@
     "leadCity": "Nowhere in Italy can see less than {city} at the moment, with visibility down to {valueKm} km. The Po valley traps damp air between the Alps and the Apennines for days at a time, from Turin through Milan and Bologna to the Veneto lagoons, and {count} cities are ranked below, re-sorted every hour.",
     "leadEmpty": "How far into the Po valley does the fog reach today — as far as Turin, or only the Veneto? When visibility readings land, this ranking places Milan, Bologna, Turin, Venice and Parma in order, murkiest first."
   },
+  "fog-uae": {
+    "title": "Fog in the UAE — Live Visibility Ranking",
+    "label": "United Arab Emirates",
+    "metaTitle": "Fog in the UAE — where visibility is lowest now",
+    "metaDesc": "Live visibility ranking for the United Arab Emirates: where the dawn fog is thickest right now, from the Gulf coast to Al Ain and the interior, updated hourly.",
+    "leadCity": "Visibility has dropped to {valueKm} km at {city}, the lowest anywhere in the UAE right now. Air that spends the day taking up moisture from the Gulf cools fast over the desert after midnight, and from October to March the fog it forms can close Sheikh Zayed Road and hold the Abu Dhabi and Dubai runways until the sun burns it off; the {count} murkiest places are listed below, refreshed each hour.",
+    "leadEmpty": "Will the fog reach the coastal cities this morning, or hold over the interior around Al Ain? Once visibility readings arrive, this ranking orders Abu Dhabi, Dubai, Sharjah, Al Ain and Ras Al Khaimah from murkiest up."
+  },
   "fog-uk": {
     "title": "Fog in the UK — Live Visibility Ranking",
     "label": "United Kingdom",
@@ -558,6 +590,22 @@
     "metaDesc": "Live visibility ranking for the United Kingdom: which towns are fogged in right now, from valley radiation fog to the North Sea haar, re-sorted every hour.",
     "leadCity": "Visibility has dropped to {valueKm} km at {city}, the lowest anywhere in the UK right now. Still nights fill the Thames, Severn and Trent valleys first, while the haar rolls in off the North Sea onto the east coast whatever the season; the {count} murkiest places are listed below, refreshed each hour.",
     "leadEmpty": "Is the fog thickest in the river valleys today, or is the haar sitting on the east coast? As soon as visibility readings come in, this ranking orders London, Manchester, Bristol, York and Aberdeen from murkiest up."
+  },
+  "frost-brazil": {
+    "title": "Frost in Brazil — Live Ranking",
+    "label": "Brazil",
+    "metaTitle": "Frost in Brazil — the coldest nights live",
+    "metaDesc": "Live frost ranking for Brazil: where tonight's low falls furthest, across the southern states and the coffee belt, updated hourly.",
+    "leadCity": "The coldest night in Brazil right now is at {city}, with a low of {value} °C. Frost in Brazil is an economic event as much as a weather one: cold air pushed up from Patagonia behind a front reaches the coffee belt of Paraná, São Paulo and Minas Gerais, and a hard geada there has moved the world coffee price more than once. {count} cities, updated hourly.",
+    "leadEmpty": "Brazil is a tropical country with a frost problem: the plateau of the south sits high enough, and far enough from the equator, that a cold front from the south can put the coffee belt below zero. The ranking sorts Curitiba, Porto Alegre, São Paulo, Belo Horizonte and more by overnight low once readings arrive."
+  },
+  "frost-france": {
+    "title": "Frost in France — Live Ranking",
+    "label": "France",
+    "metaTitle": "Frost in France — the coldest nights live",
+    "metaDesc": "Live frost ranking for France: where tonight's low falls furthest, from the eastern valleys to the vineyards, updated hourly.",
+    "leadCity": "The coldest night in France right now is at {city}, with a low of {value} °C. The frost that matters most here is the late one: an April night below zero after the vines have budded costs more than a whole winter of hard frosts, which is why growers light candles between the rows when a clear calm night is forecast. {count} cities, updated hourly.",
+    "leadEmpty": "A French frost is judged by its timing, not its depth. January below zero is ordinary; the same reading in April, after budburst, is the difference between a vintage and a write-off. The ranking sorts Paris, Lyon, Strasbourg, Clermont-Ferrand and more by overnight low once readings arrive."
   },
   "frost-germany": {
     "title": "Frost in Germany — Live Ranking",
@@ -582,6 +630,22 @@
     "metaDesc": "Live frost ranking for Norway: where tonight's low is deepest, from the inland valleys where cold air pools to the northern plateaus, updated hourly.",
     "leadCity": "Tonight's hardest frost in Norway is at {city}, where the low reaches {value} °C. Cold air is heavy and Norway is built of valleys: on a clear, calm night it drains off the slopes and settles on the valley floor, which is why the records are inland and never on the coast. {count} places ranked by overnight low.",
     "leadEmpty": "Norway's cold record, −51.4 °C, was set at Karasjok on New Year's Day 1886 in exactly this way — a clear night, no wind, and a valley floor for the cold to collect in. Tonight's lows will be ranked as soon as the forecasts arrive."
+  },
+  "frost-spain": {
+    "title": "Frost in Spain — Live Ranking",
+    "label": "Spain",
+    "metaTitle": "Frost in Spain — the coldest nights live",
+    "metaDesc": "Live frost ranking for Spain: where tonight's low falls furthest, from the Meseta to the coast, updated hourly.",
+    "leadCity": "The coldest night in Spain right now is at {city}, with a low of {value} °C. Spain's cold is a matter of altitude, not latitude: the Meseta that fills the middle of the country sits at six to seven hundred metres, and on a clear calm winter night it radiates its heat straight to space while the coast, on the same parallel, barely drops. {count} cities, updated hourly.",
+    "leadEmpty": "The Spanish mainland is a high plateau with a rim of coast around it, and the two have different winters: Teruel and Molina de Aragón record the peninsula's lowest readings while Málaga sits ten degrees higher on the same night. The ranking sorts Madrid, Burgos, Zaragoza, Valladolid and more by overnight low once readings arrive."
+  },
+  "frost-turkey": {
+    "title": "Frost in Türkiye — Live Ranking",
+    "label": "Türkiye",
+    "metaTitle": "Frost in Türkiye — the coldest nights live",
+    "metaDesc": "Live frost ranking for Türkiye: where tonight's low falls furthest, from eastern Anatolia to the Aegean coast, updated hourly.",
+    "leadCity": "The coldest night in Türkiye right now is at {city}, with a low of {value} °C. Eastern Anatolia is the surprise for anyone who pictures Türkiye as a Mediterranean country: Erzurum and Kars sit near two thousand metres and spend the winter in genuinely subarctic cold, while the Aegean coast rarely sees a frost at all. {count} cities, updated hourly.",
+    "leadEmpty": "Türkiye holds a Mediterranean coast and a subarctic plateau inside one border, and in winter the two are barely the same country. The ranking sorts İstanbul, Ankara, Erzurum, Konya and more by overnight low once readings arrive."
   },
   "frost-uk": {
     "title": "Frost in the UK — Live Ranking",
@@ -1823,6 +1887,14 @@
     "leadCity": "The Mediterranean is warmest off {city} at {value} °C. Bathing water along the sheltered southern shore tends to hold its heat longest, while the northerly meltemi can churn the exposed bays towards Chrysochou; {count} coastal towns are ranked here, re-sorted every hour.",
     "leadEmpty": "How warm is the Mediterranean around Cyprus today — the southern resorts or the western bays? Once the first readings come in, this ranking places Limassol, Larnaca, Ayia Napa, Protaras and Paphos in order of sea temperature."
   },
+  "sea-temperature-egypt": {
+    "title": "Sea Temperature in Egypt — Live Ranking",
+    "label": "Egypt",
+    "metaTitle": "Sea temperature in Egypt — the warmest bathing water live",
+    "metaDesc": "Live sea-temperature ranking for Egypt: where the water is warmest right now, across the Mediterranean and Red Sea coasts, updated hourly.",
+    "leadCity": "The warmest water in Egypt right now is off {city}, at {value} °C. Egypt is a rare case of one country on two seas that behave differently: the Red Sea runs several degrees above the Mediterranean and barely cools in winter, which is why the diving season there never really closes. {count} coastal cities, updated hourly.",
+    "leadEmpty": "Alexandria and Hurghada sit in the same country and in different waters — the Mediterranean cools through the winter, the Red Sea hardly does. Once readings arrive, this ranking sorts Egypt's coastal cities by water temperature; inland cities carry no marine value and drop out."
+  },
   "sea-temperature-greece": {
     "title": "Sea Temperature in Greece — Live Ranking",
     "label": "Greece",
@@ -1854,6 +1926,14 @@
     "metaDesc": "Live sea-temperature ranking for Spain: where the bathing water is warmest right now, from the Mediterranean to the Canaries, updated hourly.",
     "leadCity": "The warmest bathing water in Spain right now is at {city}, at {value}°C. From the Mediterranean coast to the Canary Islands, this live ranking lists the {count} coastal spots with the warmest sea, updated hourly.",
     "leadEmpty": "Where is Spain's sea warmest right now — the Mediterranean or the Canaries? Once readings arrive, this live ranking sorts Málaga, Valencia, Palma, Las Palmas and more by sea temperature."
+  },
+  "sea-temperature-thailand": {
+    "title": "Sea Temperature in Thailand — Live Ranking",
+    "label": "Thailand",
+    "metaTitle": "Sea temperature in Thailand — the warmest bathing water live",
+    "metaDesc": "Live sea-temperature ranking for Thailand: where the water is warmest right now, across the Gulf and Andaman coasts, updated hourly.",
+    "leadCity": "The warmest water in Thailand right now is off {city}, at {value} °C. Thailand's two coasts face opposite ways and their monsoons are roughly half a year apart, so when one side is being churned the other is usually calm — but the water itself stays near 29 °C on both, which makes this ranking unusually tight. {count} coastal cities, updated hourly.",
+    "leadEmpty": "Thai sea temperature barely moves through the year — it is the monsoon, not the water, that decides which coast to be on. Once readings arrive, this ranking sorts Thailand's coastal cities by water temperature; inland cities carry no marine value and drop out."
   },
   "sea-temperature-turkey": {
     "title": "Sea Temperature in Türkiye — Live Ranking",
@@ -2415,6 +2495,22 @@
     "leadCity": "{city} has Iceland's harshest wind chill at the moment: {value} °C. Temperature alone tells you very little on this island — a mild 2 °C with a full gale behind it strips warmth faster than a still −10 °C in shelter. {count} places, ranked by what it actually feels like.",
     "leadEmpty": "Icelandic forecasts lead with the wind for a reason: the thermometer rarely goes very low, and the wind almost always does the damage. This ranking puts the two together, as soon as both readings arrive."
   },
+  "wind-chill-kazakhstan": {
+    "title": "Wind Chill in Kazakhstan — Live Ranking",
+    "label": "Kazakhstan",
+    "metaTitle": "Wind chill in Kazakhstan — where it feels coldest live",
+    "metaDesc": "Live wind-chill ranking for Kazakhstan: where the air bites hardest on exposed skin right now, from the northern steppe to the south, updated hourly.",
+    "leadCity": "The bitterest air in Kazakhstan right now is at {city}, feeling like {value} °C. Nothing between the Arctic and the northern steppe stands high enough to slow the wind down, which is why Astana ranks among the coldest capitals on earth on a measure the thermometer alone never shows. {count} cities, updated hourly.",
+    "leadEmpty": "Kazakhstan's cold is a wind problem more than a temperature one: the steppe offers no shelter, so an ordinary −20 °C night in Astana can strip heat from skin like −35 °C would in still air. The ranking sorts Almaty, Astana, Shymkent, Karaganda and more by apparent temperature once readings arrive."
+  },
+  "wind-chill-mongolia": {
+    "title": "Wind Chill in Mongolia — Live Ranking",
+    "label": "Mongolia",
+    "metaTitle": "Wind chill in Mongolia — where it feels coldest live",
+    "metaDesc": "Live wind-chill ranking for Mongolia: where the air bites hardest on exposed skin right now, from Ulaanbaatar to the steppe, updated hourly.",
+    "leadCity": "The bitterest air in Mongolia right now is at {city}, feeling like {value} °C. Mongolia is the country where this ranking most often agrees with the plain cold one: the Siberian High that delivers the cold also delivers dead-calm air, so the thermometer is telling most of the truth here — until the wind returns, and the gap opens in hours. {count} cities, updated hourly.",
+    "leadEmpty": "Ulaanbaatar is the coldest capital in the world, but its winters are usually still: high pressure parks over Mongolia for weeks and the air stops moving. That is what makes the windy days dangerous rather than merely cold. The ranking sorts Ulaanbaatar, Erdenet, Darkhan, Choibalsan and more by apparent temperature once readings arrive."
+  },
   "wind-chill-norway": {
     "title": "Wind Chill in Norway — Live Ranking",
     "label": "Norway",
@@ -2438,5 +2534,13 @@
     "metaDesc": "Live wind-chill ranking for Sweden: where it feels coldest once the wind is counted, from the Norrland interior to the exposed Bothnian coast, updated hourly.",
     "leadCity": "It feels coldest in Sweden at {city} right now — {value} °C once the wind is counted. Inland Norrland supplies the low numbers, but it is the open Bothnian coast that turns a merely cold day into one you cannot stand still in. {count} places ranked by felt temperature.",
     "leadEmpty": "Swedish winter has two quite different faces: the dry, still, very deep cold of the interior, and the wind off the Gulf of Bothnia that makes a milder reading feel far worse. This ranking measures the second one, as soon as wind and temperature land together."
+  },
+  "wind-chill-ukraine": {
+    "title": "Wind Chill in Ukraine — Live Ranking",
+    "label": "Ukraine",
+    "metaTitle": "Wind chill in Ukraine — where it feels coldest live",
+    "metaDesc": "Live wind-chill ranking for Ukraine: where the air bites hardest on exposed skin right now, from the eastern steppe to the Black Sea coast, updated hourly.",
+    "leadCity": "The bitterest air in Ukraine right now is at {city}, feeling like {value} °C. Ukraine's hard cold arrives on a northeasterly, and the eastern steppe has nothing to break it — while the Black Sea coast, only a few degrees milder on the thermometer, can sit far higher on this list because the wind there is doing less. {count} cities, updated hourly.",
+    "leadEmpty": "The same winter night is a different night in Kharkiv and in Odesa: the cold arrives from the northeast across open steppe, and how much of it reaches skin depends on the wind rather than the reading. The ranking sorts Kyiv, Kharkiv, Odesa, Lviv and more by apparent temperature once readings arrive."
   }
 }

@@ -351,6 +351,14 @@
     "leadCity": "Ilgiausia sausros serija Brazilijoje tęsiasi mieste {city} — jau {value} dienų nuo paskutinio tikro lietaus. Šiaurės rytų sertana su tuo gyvena: Prancūzijos dydžio pusiau sausas vidus, kur lietūs nepasirodo pakankamai dažnai, kad visas kraštas būtų sudėliotas aplink tokią galimybę. {count} miestai pagal dienas be lietaus.",
     "leadEmpty": "Šiaurės rytų sausra nuo 2012 iki 2018 metų truko šešerius metus ir ištuštino tvenkinius devyniose valstijose. Kai tik ateis matavimai, ši lentelė parodys dabartinę seriją miestas po miesto, skaičiuodama dienas nuo paskutinio milimetro."
   },
+  "dry-spell-chile": {
+    "title": "Sausra Čilėje — tiesioginė rikiuotė",
+    "label": "Čilė",
+    "metaTitle": "Sausra Čilėje — ilgiausias laikotarpis be lietaus",
+    "metaDesc": "Tiesioginė Čilės sausros rikiuotė: kur ilgiausiai nelijo, nuo Atakamos per centrinį slėnį iki lietingų pietų, atnaujinama kas valandą.",
+    "leadCity": "Ilgiausia sausra Čilėje tęsiasi mieste {city}: {value} dienos nuo paskutinio tikro lietaus. Nė viena šalis taip neišskleidžia savo kritulių gradiento: šiaurėje Atakamoje tarp dviejų liūčių gali praeiti metai, Santjagas laikosi ant saujelės žiemos frontų, o Valdivija gauna daugiau nei du metrus per metus — tos pačios dvi sausos savaitės viename žemėlapio gale nieko nereiškia, kitame kelia nerimą. {count} miestai pagal dienas be lietaus.",
+    "leadEmpty": "Vidurio Čilėje kritulių trūkumas tęsiasi nuo 2010 metų — tai ilgiausia sausra matavimų istorijoje, o tvenkiniai virš Santjago nuo tada nebeprisipildė. Vos gavusi matavimus, rikiuotė stebi vykstantį laikotarpį miestas po miesto ir skaičiuoja dienas nuo paskutinio milimetro."
+  },
   "dry-spell-iran": {
     "title": "Sausra Irane — tiesioginė lentelė",
     "label": "Iranas",
@@ -366,6 +374,14 @@
     "metaDesc": "Meksikos sausros lentelė tiesiogiai: kur ilgiausiai nelijo, nuo Čiuavos dykumos iki centrinės aukštumos, atnaujinama kas valandą.",
     "leadCity": "Ilgiausia sausros serija Meksikoje tęsiasi mieste {city} — {value} dienų nuo paskutinio tikro lietaus. Į šiaurę nuo Vėžio atogrąžos šalis yra dykuma, ir sausasis sezonas ten tęsiasi nuo lapkričio iki pat birželio: klausimas ne ar bus sausa, o kaip giliai į vasarą nusitęs laukimas. {count} miestai pagal dienas be lietaus.",
     "leadEmpty": "Du trečdaliai Meksikos yra sausi arba pusiau sausi, o tvenkinius, maitinančius Monterėjų ir Bachijo, pripildo vos kelių mėnesių lietaus sezonas. Kai tik ateis matavimai, ši lentelė skaičiuos dienas nuo paskutinio milimetro kiekviename mieste."
+  },
+  "dry-spell-morocco": {
+    "title": "Sausra Maroke — tiesioginė rikiuotė",
+    "label": "Marokas",
+    "metaTitle": "Sausra Maroke — ilgiausias laikotarpis be lietaus",
+    "metaDesc": "Tiesioginė Maroko sausros rikiuotė: kur ilgiausiai nelijo, nuo Atlanto lygumų per Atlasą iki priešsacharinių pietų, atnaujinama kas valandą.",
+    "leadCity": "Ilgiausia sausra Maroke tęsiasi mieste {city}: {value} dienos nuo paskutinio tikro lietaus. Šalis lietų gauna per vienintelį žiemos langą nuo Atlanto, o tai, kiek sniego susikaupia Aukštajame Atlase, po kelių mėnesių nulemia, kiek vandens Oum Er-Rbia ir Sebu nuneša į lygumas. {count} miestai pagal dienas be lietaus.",
+    "leadEmpty": "Sausų žiemų virtinė nuleido Al Masyrą, antrą pagal dydį šalies tvenkinį, iki kelių procentų tūrio, o kartu su juo krito ir grūdų derlius. Vos gavusi matavimus, rikiuotė stebi vykstantį laikotarpį miestas po miesto ir skaičiuoja dienas nuo paskutinio milimetro."
   },
   "dry-spell-pakistan": {
     "title": "Sausra Pakistane — tiesioginė lentelė",
@@ -543,6 +559,14 @@
     "leadCity": "Prasčiausias matomumas Vokietijoje šią valandą — mieste {city}, iki {valueKm} km. Šaltas oras susigula Aukštutinio Reino žemumoje ir Dunojaus baseine ties Ulmu bei Rėgensburgu, o lapkritį virš Alpių priekalnių užsivėręs aukštutinis rūkas (Hochnebel) gali išsilaikyti visą dieną; čia rikiuojamos {count} vietos, o lentelė perbraižoma kas valandą.",
     "leadEmpty": "Kur Vokietija pirmiausia praranda vaizdą — Reino žemumoje ar Dunojaus baseine žemiau Ulmo? Kai pasirodys matomumo matavimai, šis reitingas nuo tirščiausio rūko išrikiuos Miuncheną, Kelną, Freiburgą, Rėgensburgą ir Brėmeną."
   },
+  "fog-india": {
+    "title": "Rūkas Indijoje — tiesioginis matomumo reitingas",
+    "label": "Indija",
+    "metaTitle": "Rūkas Indijoje — prasčiausias matomumas dabar",
+    "metaDesc": "Kur Indija dabar skendi rūke: tiesioginis matomumo reitingas nuo Indo ir Gango lygumos iki Brahmaputros slėnio, perbraižomas kas valandą.",
+    "leadCity": "Matomumas mieste {city} nukrito iki {valueKm} km — prasčiausias visoje Indijoje šią valandą. Nuo gruodžio iki vasario inversija uždengia Indo ir Gango lygumą ir sulaiko šaltą drėgną orą, kurį dūmai bei dulkės paverčia nepermatomu: pirmiausia sustoja Delio kilimo takai ir Šiaurės geležinkelio tvarkaraštis. Žemiau rikiuojamos {count} tirščiausio rūko vietos, o lentelė perbraižoma kas valandą.",
+    "leadEmpty": "Ar tirščiausias rūkas šiandien tvyro virš Pandžabo lygumos, ar jau pasiekė Biharą ir Asamą? Kai pasirodys matomumo matavimai, šis reitingas nuo tirščiausio rūko išrikiuos Delį, Lakhnau, Kanpurą, Patną ir Amritsarą."
+  },
   "fog-italy": {
     "title": "Rūkas Italijoje — tiesioginis matomumo reitingas",
     "label": "Italija",
@@ -551,6 +575,14 @@
     "leadCity": "Niekur Italijoje nematyti taip prastai kaip mieste {city} — matomumas nukritęs iki {valueKm} km. Po lyguma tarp Alpių ir Apeninų drėgną orą laiko įstrigusį dienų dienas: nuo Turino per Milaną ir Boloniją iki Veneto lagūnų; žemiau surikiuoti {count} miestai, o tvarka keičiama kas valandą.",
     "leadEmpty": "Iki kur šiandien nusidriekia Po lygumos rūkas — ar pasiekia Turiną, ar laikosi vien Venete? Kai ateis matomumo matavimai, šis reitingas išrikiuos Milaną, Boloniją, Turiną, Veneciją ir Parmą — tirščiausias rūkas viršuje."
   },
+  "fog-uae": {
+    "title": "Rūkas Jungtiniuose Arabų Emyratuose — tiesioginis matomumo reitingas",
+    "label": "Jungtiniai Arabų Emyratai",
+    "metaTitle": "Rūkas Emyratuose — prasčiausias matomumas dabar",
+    "metaDesc": "Kur Emyratai dabar skendi rūke: tiesioginis matomumo reitingas nuo Įlankos pakrantės iki Al Aino ir šalies gilumos, perbraižomas kas valandą.",
+    "leadCity": "Matomumas mieste {city} nukrito iki {valueKm} km — prasčiausias visuose Emyratuose šią valandą. Oras, per dieną prisisotinęs drėgmės virš Įlankos, po vidurnakčio virš dykumos greitai atvėsta, o nuo spalio iki kovo gimęs rūkas pajėgia uždaryti Sheikh Zayed Road ir sustabdyti Abu Dabio bei Dubajaus kilimo takus, kol saulė jį išdegina. Žemiau rikiuojamos {count} tirščiausio rūko vietos, o lentelė perbraižoma kas valandą.",
+    "leadEmpty": "Ar rūkas šįryt pasieks pakrantės miestus, ar išsilaikys šalies gilumoje ties Al Ainu? Kai pasirodys matomumo matavimai, šis reitingas nuo tirščiausio rūko išrikiuos Abu Dabį, Dubajų, Šardžą, Al Ainą ir Ras al Chaimą."
+  },
   "fog-uk": {
     "title": "Rūkas Jungtinėje Karalystėje — tiesioginis matomumo reitingas",
     "label": "Jungtinė Karalystė",
@@ -558,6 +590,22 @@
     "metaDesc": "Tiesioginis matomumo reitingas Jungtinei Karalystei: kurie miestai dabar skendi rūke — nuo slėnių radiacinio rūko iki Šiaurės jūros haaro, naujas kas valandą.",
     "leadCity": "Matomumas mieste {city} nukrito iki {valueKm} km — mažiausias šiuo metu visoje Jungtinėje Karalystėje. Ramiomis naktimis pirmiausia užsipildo Temzės, Severno ir Trento slėniai, o į rytinę pakrantę bet kuriuo metų laiku nuo Šiaurės jūros atslenka haaras; žemiau surašytos {count} prasčiausio matomumo vietos, atnaujinamos kas valandą.",
     "leadEmpty": "Kur šiandien tirščiau — rūkas upių slėniuose ar haaras rytinėje pakrantėje? Vos pasirodžius matomumo matavimams, šis reitingas išrikiuos Londoną, Mančesterį, Bristolį, Jorką ir Aberdyną — nuo tirščiausio rūko."
+  },
+  "frost-brazil": {
+    "title": "Šalnos Brazilijoje — tiesioginė rikiuotė",
+    "label": "Brazilija",
+    "metaTitle": "Šalnos Brazilijoje — šalčiausios naktys tiesiogiai",
+    "metaDesc": "Tiesioginė šalnų rikiuotė Brazilijai: kur šiąnakt minimumas nukrenta žemiausiai, pietinėse valstijose ir kavos juostoje, atnaujinama kas valandą.",
+    "leadCity": "Šalčiausia naktis Brazilijoje šiuo metu yra mieste {city}, su minimumu {value} °C. Šalna čia yra tiek ekonominis, tiek meteorologinis įvykis: šaltas oras, išstumtas iš Patagonijos už fronto, pasiekia Paranos, San Paulo ir Minas Žerailso kavos juostą, o stipri geada ne kartą sujudino pasaulinę kavos kainą. {count} miestai, atnaujinama kas valandą.",
+    "leadEmpty": "Brazilija — atogrąžų šalis su šalnų problema: pietų plynaukštė guli pakankamai aukštai ir pakankamai toli nuo pusiaujo, kad šaltas frontas iš pietų nustumtų kavos juostą žemiau nulio. Vos gavus matavimus, rikiuotė surikiuos Kuritibą, Porto Alegrę, San Paulą, Belo Horizontę ir kitus pagal nakties minimumą."
+  },
+  "frost-france": {
+    "title": "Šalnos Prancūzijoje — tiesioginė rikiuotė",
+    "label": "Prancūzija",
+    "metaTitle": "Šalnos Prancūzijoje — šalčiausios naktys tiesiogiai",
+    "metaDesc": "Tiesioginė šalnų rikiuotė Prancūzijai: kur šiąnakt minimumas nukrenta žemiausiai, nuo rytinių slėnių iki vynuogynų, atnaujinama kas valandą.",
+    "leadCity": "Šalčiausia naktis Prancūzijoje šiuo metu yra mieste {city}, su minimumu {value} °C. Čia daugiausia sveria vėlyvoji šalna: balandžio naktis žemiau nulio, kai vynmedis jau išsprogo, kainuoja daugiau nei visa žiema su stipriais šalčiais — todėl vynuogininkai degina žvakes tarp eilių, kai žadama giedra ir bevėjė naktis. {count} miestai, atnaujinama kas valandą.",
+    "leadEmpty": "Prancūziška šalna vertinama pagal datą, o ne pagal gylį. Sausis žemiau nulio įprastas; tas pats rodmuo balandį, po pumpurų sprogimo, yra skirtumas tarp derliaus ir visiško nuostolio. Vos gavus matavimus, rikiuotė surikiuos Paryžių, Lioną, Strasbūrą, Klermon Feraną ir kitus pagal nakties minimumą."
   },
   "frost-germany": {
     "title": "Šalna Vokietijoje — tiesioginis reitingas",
@@ -582,6 +630,22 @@
     "metaDesc": "Tiesioginė šalnų rikiuotė Norvegijai: kur nakties minimumas nusileidžia žemiausiai, nuo vidaus slėnių, kuriuose kaupiasi šaltas oras, iki šiaurės plynaukščių, atnaujinama kas valandą.",
     "leadCity": "Stipriausia šalna Norvegijoje šiąnakt bus {city}, kur minimumas siekia {value} °C. Šaltas oras sunkus, o Norvegija sudėta iš slėnių: giedrą, bevėją naktį jis nuteka šlaitais ir nusėda dugne — todėl rekordai stovi šalies gilumoje, o niekada pakrantėje. {count} vietovių pagal nakties minimumą.",
     "leadEmpty": "Norvegijos šalčio rekordas, −51,4 °C, buvo pasiektas Karasjoke 1886-ųjų Naujųjų metų dieną būtent taip — giedra naktis, bevėjis ir slėnio dugnas, kuriame šaltis galėjo susikaupti. Nakties minimumai bus surikiuoti, kai tik ateis prognozės."
+  },
+  "frost-spain": {
+    "title": "Šalnos Ispanijoje — tiesioginė rikiuotė",
+    "label": "Ispanija",
+    "metaTitle": "Šalnos Ispanijoje — šalčiausios naktys tiesiogiai",
+    "metaDesc": "Tiesioginė šalnų rikiuotė Ispanijai: kur šiąnakt minimumas nukrenta žemiausiai, nuo Mesetos iki pakrantės, atnaujinama kas valandą.",
+    "leadCity": "Šalčiausia naktis Ispanijoje šiuo metu yra mieste {city}, su minimumu {value} °C. Ispaniškas šaltis yra aukščio, o ne platumos klausimas: Meseta, užpildanti šalies vidurį, guli šešių–septynių šimtų metrų aukštyje ir giedrą, bevėję žiemos naktį išspinduliuoja savo šilumą tiesiai į kosmosą, o pakrantė toje pačioje lygiagretėje vos nusileidžia. {count} miestai, atnaujinama kas valandą.",
+    "leadEmpty": "Žemyninė Ispanija yra aukšta plynaukštė su pakrantės juosta aplinkui, ir jųdviejų žiemos skiriasi: Teruelis ir Molina de Aragonas fiksuoja žemiausius pusiasalio rodmenis, o Malaga tą pačią naktį stovi dešimčia laipsnių aukščiau. Vos gavus matavimus, rikiuotė surikiuos Madridą, Burgosą, Saragosą, Valjadolidą ir kitus pagal nakties minimumą."
+  },
+  "frost-turkey": {
+    "title": "Šalnos Turkijoje — tiesioginė rikiuotė",
+    "label": "Turkija",
+    "metaTitle": "Šalnos Turkijoje — šalčiausios naktys tiesiogiai",
+    "metaDesc": "Tiesioginė šalnų rikiuotė Turkijai: kur šiąnakt minimumas nukrenta žemiausiai, nuo rytų Anatolijos iki Egėjo pakrantės, atnaujinama kas valandą.",
+    "leadCity": "Šalčiausia naktis Turkijoje šiuo metu yra mieste {city}, su minimumu {value} °C. Rytų Anatolija yra netikėtumas kiekvienam, kuris Turkiją įsivaizduoja kaip Viduržemio jūros šalį: Erzurumas ir Karsas guli beveik dviejų tūkstančių metrų aukštyje ir žiemą praleidžia iš tikrųjų subarktiniame šaltyje, o Egėjo pakrantė šalnos beveik niekada nemato. {count} miestai, atnaujinama kas valandą.",
+    "leadEmpty": "Turkija vienoje sienoje laiko ir Viduržemio jūros pakrantę, ir subarktinę plynaukštę, o žiemą jos vargu ar ta pati šalis. Vos gavus matavimus, rikiuotė surikiuos Stambulą, Ankarą, Erzurumą, Konją ir kitus pagal nakties minimumą."
   },
   "frost-uk": {
     "title": "Šalna Jungtinėje Karalystėje — tiesioginis reitingas",
@@ -1775,6 +1839,14 @@
     "leadCity": "Labiausiai Viduržemio jūra įšilusi ties miestu {city} — {value} °C. Užuovėjingoje pietinėje pakrantėje maudymosi vanduo šilumą paprastai išlaiko ilgiausiai, o atviras įlankas Chrisochu link gali sumaišyti šiaurinis meltemis; čia surikiuoti {count} pajūrio miestai, o eilė keičiama kas valandą.",
     "leadEmpty": "Kur šiandien Viduržemio jūra aplink Kiprą šilčiausia — pietų kurortuose ar vakarų įlankose? Vos pasirodžius pirmiesiems rodmenims, šis reitingas pagal jūros temperatūrą išdėstys Limasolį, Larnaką, Aja Napą, Protarą ir Pafą."
   },
+  "sea-temperature-egypt": {
+    "title": "Jūros temperatūra Egipte — tiesioginė rikiuotė",
+    "label": "Egiptas",
+    "metaTitle": "Jūros temperatūra Egipte — šilčiausias maudymosi vanduo tiesiogiai",
+    "metaDesc": "Tiesioginė jūros temperatūros rikiuotė Egiptui: kur vanduo šiuo metu šilčiausias, Viduržemio ir Raudonosios jūros pakrantėse, atnaujinama kas valandą.",
+    "leadCity": "Šilčiausias vanduo Egipte šiuo metu yra ties miestu {city}, {value} °C. Egiptas — retas atvejis: viena šalis prie dviejų jūrų, kurios elgiasi skirtingai. Raudonoji jūra keliais laipsniais aukštesnė už Viduržemio ir žiemą vos atvėsta — todėl nardymo sezonas ten iš tikrųjų niekada neužsidaro. {count} pajūrio miestai, atnaujinama kas valandą.",
+    "leadEmpty": "Aleksandrija ir Hurgada yra toje pačioje šalyje ir skirtinguose vandenyse: Viduržemio jūra per žiemą atvėsta, Raudonoji beveik ne. Vos gavus matavimus, ši rikiuotė surikiuos Egipto pajūrio miestus pagal vandens temperatūrą; šalies gilumos miestai neturi jūrinės vertės ir iškrenta."
+  },
   "sea-temperature-greece": {
     "title": "Jūros temperatūra Graikijoje — tiesioginis reitingas",
     "label": "Graikija",
@@ -1806,6 +1878,14 @@
     "metaDesc": "Tiesioginis jūros temperatūros reitingas Ispanijai: kur maudymosi vanduo šiuo metu šilčiausias, nuo Viduržemio jūros iki Kanarų, atnaujinama kas valandą.",
     "leadCity": "Šilčiausias maudymosi vanduo Ispanijoje dabar — {city}, {value} °C. Nuo Viduržemio jūros pakrantės iki Kanarų salų šis tiesioginis reitingas išvardija {count} pajūrio vietas su šilčiausia jūra ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur šiuo metu Ispanijos jūra šilčiausia — Viduržemio jūroje ar prie Kanarų? Kai pasirodys matavimai, šis tiesioginis reitingas pagal jūros temperatūrą surikiuos Malagą, Valensiją, Palmą, Las Palmasą ir kitus."
+  },
+  "sea-temperature-thailand": {
+    "title": "Jūros temperatūra Tailande — tiesioginė rikiuotė",
+    "label": "Tailandas",
+    "metaTitle": "Jūros temperatūra Tailande — šilčiausias maudymosi vanduo tiesiogiai",
+    "metaDesc": "Tiesioginė jūros temperatūros rikiuotė Tailandui: kur vanduo šiuo metu šilčiausias, įlankos ir Andamanų jūros pakrantėse, atnaujinama kas valandą.",
+    "leadCity": "Šilčiausias vanduo Tailande šiuo metu yra ties miestu {city}, {value} °C. Abi Tailando pakrantės žiūri į priešingas puses, o jų musonai išsiskyrę maždaug pusmečiu: kai vieną pusę plaka, kita paprastai rami. Vis dėlto pats vanduo abiejose laikosi apie 29 °C, ir dėl to ši rikiuotė neįprastai ankšta. {count} pajūrio miestai, atnaujinama kas valandą.",
+    "leadEmpty": "Tailando jūros temperatūra per metus beveik nejuda — kurioje pakrantėje būti, sprendžia musonas, o ne vanduo. Vos gavus matavimus, ši rikiuotė surikiuos Tailando pajūrio miestus pagal vandens temperatūrą; šalies gilumos miestai neturi jūrinės vertės ir iškrenta."
   },
   "sea-temperature-turkey": {
     "title": "Jūros temperatūra Turkijoje — tiesioginis reitingas",
@@ -2359,6 +2439,22 @@
     "leadCity": "{city} dabar patiria atšiauriausią vėjo vėsą Islandijoje: {value} °C. Vien temperatūra šioje saloje pasako labai mažai: švelnūs 2 °C su pilna audra už nugaros ištraukia šilumą greičiau nei bevėjis −10 °C priedangoje. {count} taškų, surikiuotų pagal tai, kaip iš tikrųjų yra.",
     "leadEmpty": "Islandijos prognozės prasideda nuo vėjo ne be reikalo: termometras retai nusileidžia labai žemai, o žalą beveik visada padaro vėjas. Ši rikiuotė sudeda abu, kai tik ateina abu matavimai."
   },
+  "wind-chill-kazakhstan": {
+    "title": "Vėjo sukeltas šaltis Kazachstane — tiesioginė rikiuotė",
+    "label": "Kazachstanas",
+    "metaTitle": "Vėjo sukeltas šaltis Kazachstane — kur jaučiasi šalčiausia tiesiogiai",
+    "metaDesc": "Tiesioginė vėjo sukelto šalčio rikiuotė Kazachstanui: kur oras dabar labiausiai gelia neapsaugotą odą, nuo šiaurinės stepės iki pietų, atnaujinama kas valandą.",
+    "leadCity": "Aštriausias oras Kazachstane šiuo metu yra mieste {city} — jaučiasi kaip {value} °C. Tarp Arkties ir šiaurinės stepės nestovi nieko pakankamai aukšto, kad pristabdytų vėją, ir būtent todėl Astana yra tarp šalčiausių pasaulio sostinių pagal matą, kurio vien termometras niekada nerodo. {count} miestai, atnaujinama kas valandą.",
+    "leadEmpty": "Kazachstano šaltis labiau vėjo nei temperatūros klausimas: stepė neduoda priedangos, o įprasta −20 °C naktis Astanoje traukia iš odos šilumą taip pat, kaip −35 °C be vėjo. Vos gavus matavimus, rikiuotė surikiuos Almatą, Astaną, Šimkentą, Karagandą ir kitus pagal juntamą temperatūrą."
+  },
+  "wind-chill-mongolia": {
+    "title": "Vėjo sukeltas šaltis Mongolijoje — tiesioginė rikiuotė",
+    "label": "Mongolija",
+    "metaTitle": "Vėjo sukeltas šaltis Mongolijoje — kur jaučiasi šalčiausia tiesiogiai",
+    "metaDesc": "Tiesioginė vėjo sukelto šalčio rikiuotė Mongolijai: kur oras dabar labiausiai gelia neapsaugotą odą, nuo Ulan Batoro iki stepės, atnaujinama kas valandą.",
+    "leadCity": "Aštriausias oras Mongolijoje šiuo metu yra mieste {city} — jaučiasi kaip {value} °C. Mongolija yra ta šalis, kurioje ši rikiuotė dažniausiai sutampa su gryno šalčio rikiuote: Sibiro anticiklonas, atnešantis šaltį, atneša ir visiškai nejudantį orą, tad termometras čia sako beveik visą tiesą — kol sugrįžta vėjas ir atotrūkis atsiveria per kelias valandas. {count} miestai, atnaujinama kas valandą.",
+    "leadEmpty": "Ulan Batoras yra šalčiausia pasaulio sostinė, bet žiemos ten dažniausiai bevėjės: anticiklonas savaitėmis stovi virš Mongolijos ir oras nustoja judėti. Būtent tai daro vėjuotas dienas pavojingas, o ne vien šaltas. Vos gavus matavimus, rikiuotė surikiuos Ulan Batorą, Erdenetą, Darchaną, Čoibalsaną ir kitus pagal juntamą temperatūrą."
+  },
   "wind-chill-norway": {
     "title": "Vėjo vėsa Norvegijoje — tiesioginė rikiuotė",
     "label": "Norvegija",
@@ -2382,5 +2478,13 @@
     "metaDesc": "Tiesioginė vėjo vėsos rikiuotė Švedijai: kur šalčiausia įskaičiavus vėją, nuo Norlando gilumos iki atviros Botnijos įlankos pakrantės, atnaujinama kas valandą.",
     "leadCity": "Sunkiausia dabar Švedijoje yra {city}: {value} °C su įskaičiuotu vėju. Mažus skaičius duoda Norlando giluma, bet būtent atvira Botnijos įlankos pakrantė paverčia paprasčiausiai šaltą dieną tokia, kurioje negali pastovėti vietoje. {count} vietovių pagal pojūtį.",
     "leadEmpty": "Švedų žiema turi du visiškai skirtingus veidus: sausą, bevėją ir labai gilų šalį gilumoje bei vėją nuo Botnijos įlankos, dėl kurio švelnesnis rodmuo jaučiasi kur kas blogiau. Ši rikiuotė matuoja antrąjį, kai tik vėjas ir temperatūra ateina kartu."
+  },
+  "wind-chill-ukraine": {
+    "title": "Vėjo sukeltas šaltis Ukrainoje — tiesioginė rikiuotė",
+    "label": "Ukraina",
+    "metaTitle": "Vėjo sukeltas šaltis Ukrainoje — kur jaučiasi šalčiausia tiesiogiai",
+    "metaDesc": "Tiesioginė vėjo sukelto šalčio rikiuotė Ukrainai: kur oras dabar labiausiai gelia neapsaugotą odą, nuo rytinės stepės iki Juodosios jūros pakrantės, atnaujinama kas valandą.",
+    "leadCity": "Aštriausias oras Ukrainoje šiuo metu yra mieste {city} — jaučiasi kaip {value} °C. Stiprus šaltis čia ateina iš šiaurės rytų, o rytinė stepė neturi kuo jo palaužti — tuo tarpu Juodosios jūros pakrantė, termometre švelnesnė vos keliais laipsniais, gali stovėti šiame sąraše aukštai, nes vėjas ten dirba mažiau. {count} miestai, atnaujinama kas valandą.",
+    "leadEmpty": "Ta pati žiemos naktis Charkive yra kita naktis nei Odesoje: šaltis ateina iš šiaurės rytų per atvirą stepę, o kiek jo pasieks odą, sprendžia vėjas, o ne rodmuo. Vos gavus matavimus, rikiuotė surikiuos Kyjivą, Charkivą, Odesą, Lvivą ir kitus pagal juntamą temperatūrą."
   }
 }
