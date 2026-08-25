@@ -1815,13 +1815,37 @@
     "leadCity": "{value} pollenszem/m³ értékkel jelenleg {city} viseli Belgium legnagyobb pollenterhelését. Rendszerint a nyír és a fűfélék a felelősek: a Condroz szántóiról és a Sambre völgyének rétjeiről sodródnak be, mielőtt az ardenneki erdők hozzátennék a magukét. Mind a {count} város értéke óránként újraszámolódik.",
     "leadEmpty": "A városokban vagy kint a földeken rosszabb a pollenhelyzet? Amint megérkeznek az első mérések, Namur, Charleroi, Mons, Leuven és a többi a legnagyobb terheléstől lefelé sorakozik fel."
   },
+  "pollen-denmark": {
+    "title": "Pollen Dániában — élő koncentrációranglista",
+    "label": "Dánia",
+    "metaTitle": "Pollen Dániában — a legnagyobb terhelések élőben",
+    "metaDesc": "Élő pollenranglista Dániához: fűfélék, nyír és amit a szél a szorosokon át behoz, városról városra, óránként újraszámolva.",
+    "leadCity": "{city} vezeti a dán pollenranglistát {value} pollenszem/m³ értékkel. Sehol az országban nincs messze a nyílt víz, és nincsenek magaslatok, amelyek mögé el lehetne bújni, így a szél sokat eldönt: a dán tavaszon megszámolt nyírpollen jó része soha nem Dániában nőtt, hanem a szorosokon át érkezett Svédországból vagy délről, Németországból. A fűfélék uralják a nyarat, augusztustól pedig az üröm zárja az évet. Mind a {count} várost óránként újraszámoljuk.",
+    "leadEmpty": "Lapos, szeles és vízzel körülvett ország: Dánia jó részét behozza annak a pollennek, amelyet belélegez. Amint megérkeznek a mérések, Koppenhága, Aarhus, Odense, Aalborg, Esbjerg, Randers és Roskilde itt sorakozik fel a legnagyobb terheléstől lefelé."
+  },
+  "pollen-finland": {
+    "title": "Pollen Finnországban — élő koncentrációranglista",
+    "label": "Finnország",
+    "metaTitle": "Pollen Finnországban — hol tetőzik a nyír",
+    "metaDesc": "Élő pollenranglista Finnországhoz: a rövid és éles északi szezon, valamint a délkeletről érkező terhelések, óránként frissítve.",
+    "leadCity": "Finnország legnehezebb pollenje most {city} fölött áll, {value} pollenszem/m³ értékkel. Az északi szezon későn kezdődik, aztán összepréselődik: amint az olvadás elmúlt, az éger és a nyír néhány nap alatt a semmiből a csúcsra tud érni, a hosszú, szelíd felfutás nélkül, amely délebbre időt ad a felkészülésre. A távolsági szállítás itt többet nyom a latban, mint szinte bárhol — egy déli áramlás napokkal azelőtt felhozhatja a nyírpollent a balti államokból vagy Oroszországból, hogy a finn fák egyáltalán kinyílnának. A {count} legmagasabb értéket óránként frissítjük.",
+    "leadEmpty": "A rövid északi tavasz rövid és kemény pollenszezont ad Finnországnak — és némely évben a széllel érkezik, mielőtt az ország saját fái készen állnának. Amint megérkeznek a mérések, Helsinki, Espoo, Tampere, Turku, Jyväskylä, Kuopio és Oulu itt sorakozik fel a legnagyobb terheléstől lefelé."
+  },
   "pollen-france": {
-    "title": "Pollen Franciaországban — élő allergiaranglista",
+    "title": "Pollen Franciaországban — élő koncentrációranglista",
     "label": "Franciaország",
-    "metaTitle": "Pollen Franciaországban — hol a legmagasabb a koncentráció, élőben",
-    "metaDesc": "Élő pollenranglista Franciaországról: hol a legnagyobb most az allergiaterhelés, a Rhône-völgytől kifelé, óránként frissítve.",
-    "leadCity": "Jelenleg Franciaországban {city} környékén a legmagasabb a pollenterhelés, {value} pollenszem/m³ értékkel. A Rhône-völgytől a délnyugatig ez az élő ranglista a {count} legrosszabb pollenhelyzetű várost sorolja fel, óránként frissítve.",
-    "leadEmpty": "Hol a legrosszabb most a pollen Franciaországban — a Rhône-völgyben vagy délnyugaton? Amint megérkeznek az adatok, ez az élő ranglista pollenkoncentráció szerint rendezi Lyont, Bordeaux-t, Toulouse-t, Párizst és a többit."
+    "metaTitle": "Pollen Franciaországban — ciprus, nyír és a Rhône parlagfüve",
+    "metaDesc": "Élő pollenranglista Franciaországhoz: három egymásra csúszó szezon — provence-i ciprus, északi nyír és a Rhône-folyosó parlagfüve — óránként.",
+    "leadCity": "Jelenleg {city} viseli Franciaország legnagyobb pollenterhelését, {value} pollenszem/m³. Franciaország valójában három allergiaszezon egyetlen országban: Provence-ban a ciprus már februárban megtölti a levegőt, áprilisban a nyír beveszi az északot és a keletet, augusztustól pedig a parlagfű, amely elfoglalta a Rhône-folyosót Lyon és Valence körül, Nyugat-Európa egyik legsúlyosabb nyárvégi értékét adja. Mind a {count} várost óránként újraszámoljuk.",
+    "leadEmpty": "Ciprus Provence-ban, nyír északon, parlagfű a Rhône mentén lefelé — a francia pollennaptár ritkán hagy nyugodt hónapot. Amint megérkeznek a mérések, Lyon, Valence, Párizs, Bordeaux, Toulouse, Marseille és mások itt sorakoznak fel a legnagyobb terheléstől lefelé."
+  },
+  "pollen-hungary": {
+    "title": "Pollen Magyarországon — élő parlagfű-ranglista",
+    "label": "Magyarország",
+    "metaTitle": "Pollen Magyarországon — hol a legmagasabb a parlagfűkoncentráció",
+    "metaDesc": "Élő pollenranglista Magyarországhoz: az Alföld és a Kárpát-medence mely városai viselik most a legnagyobb terhelést, óránként újraszámolva.",
+    "leadCity": "{value} pollenszem/m³ értékkel jelenleg {city} viseli Magyarország legnagyobb pollenterhelését. Egyetlen európai ország sem él együtt a parlagfűvel úgy, mint ez: az Alföld táblaszegélyein áll a kontinens legsűrűbb parlagfűállománya, augusztus közepétől pedig a Kárpát-medence — minden oldalról hegyekkel zárt tál — a városok fölött tartja a terhelést, ahelyett hogy hagyná a szélnek kihordani. Az éger és a nyír márciusban, a fűfélék júniusban töltik ki a naptár többi részét. A {count} legsúlyosabban érintett várost óránként újraszámoljuk.",
+    "leadEmpty": "A parlagfű-érzékenység Magyarországon elterjedtebb, mint szinte bárhol másutt Európában, és az alföld, amely megtermi, augusztusban kezd porozni. Amint megérkeznek a mérések, Budapest, Szeged, Kecskemét, Debrecen, Pécs, Győr és Miskolc itt sorakozik fel a legnagyobb terheléstől lefelé."
   },
   "pollen-japan": {
     "title": "Pollen Japánban — élő allergiaranglista",
@@ -1830,6 +1854,30 @@
     "metaDesc": "Élő pollenranglista Japánról: hol a legnagyobb most a szénanáthaterhelés, ahogy a cédrus- és cipruspollen tetőzik, óránként frissítve.",
     "leadCity": "Japánban jelenleg {city} vezeti a pollenranglistát, {value} pollenszem/m³ értékkel. Ahogy a szugi (cédrus) és a hinoki (ciprus) pollenje elárasztja az országot, ez az élő ranglista a {count} legnagyobb pollenterheléssel küzdő várost sorolja fel, óránként frissítve.",
     "leadEmpty": "Hol a legrosszabb most a pollenhelyzet Japánban — a Kantóban vagy nyugaton? Amint megérkeznek a mérések, ez az élő ranglista pollenkoncentráció szerint rangsorolja Tokiót, Oszakát, Nagoját, Fukuokát és a többit."
+  },
+  "pollen-norway": {
+    "title": "Pollen Norvégiában — élő koncentrációranglista",
+    "label": "Norvégia",
+    "metaTitle": "Pollen Norvégiában — hol a legmagasabb most a koncentráció",
+    "metaDesc": "Élő pollenranglista Norvégiához: hogyan kúszik fel a nyírszezon a völgyoldalakon, és mely helyek viselik e pillanatban a legnagyobb terhelést.",
+    "leadCity": "Épp most {city} viseli Norvégia legnagyobb pollenterhelését, {value} pollenszem/m³. A magasság itt azt teszi, amit másutt a földrajzi szélesség: a nyír először az Oslofjord belsejében virágzik, majd hétről hétre felkúszik a völgyoldalakon, így egy vízparti település már túl lehet a csúcson, amikor egy pár száz méterrel feljebb, ugyanabban a völgyben fekvő falu még el sem kezdte. Az északi hegyi nyír övezetében a szezon júliusba nyúlik. A {count} legsúlyosabban érintett helyet óránként újraszámoljuk.",
+    "leadEmpty": "Norvégiában a pollenszezont ugyanannyira mérik szintméterben, mint naptári hetekben. Amint megérkeznek a mérések, Oslo, Drammen, Kristiansand, Stavanger, Bergen, Trondheim és Tromsø itt sorakozik fel a legnagyobb terheléstől lefelé."
+  },
+  "pollen-poland": {
+    "title": "Pollen Lengyelországban — élő koncentrációranglista",
+    "label": "Lengyelország",
+    "metaTitle": "Pollen Lengyelországban — a legmagasabb értékek városról városra",
+    "metaDesc": "Élő pollenranglista Lengyelországhoz: nyír, fűfélék és a kontinentális szél, amely mindkettőhöz hozzátesz, városról városra, óránként frissítve.",
+    "leadCity": "Lengyelország legnehezebb pollenje most {city} fölött áll, {value} pollenszem/m³ értékkel. Ez alföldi szezon, és gyorsan halad: a mogyoró és az éger februárban nyit, a nyír két áprilisi hét alatt beveszi az egész országot, a fűfélék pedig június végéig tartják a mazóviai és nagy-lengyelországi síkságot. Mivel kelet felé semmi nem áll az útban, egy kontinentális áramlás a határon túlról hozott nyírpollent rakhat arra, amit a helyi fák amúgy is kibocsátanak. A {count} legmagasabb értéket óránként frissítjük.",
+    "leadEmpty": "A lengyel tavasz egyszerre érkezik, és a nyír vele jön. Amint átjönnek a mérések, Varsó, Krakkó, Łódź, Wrocław, Poznań, Gdańsk és Lublin itt sorakozik fel a legnagyobb pollenterheléstől lefelé."
+  },
+  "pollen-sweden": {
+    "title": "Pollen Svédországban — élő nyírszezon-ranglista",
+    "label": "Svédország",
+    "metaTitle": "Pollen Svédországban — hol a legmagasabb a nyírkoncentráció",
+    "metaDesc": "Élő pollenranglista Svédországhoz: a nyírhullám útja Skånétól Norrlandig, városról városra, óránként újraszámolva.",
+    "leadCity": "Jelenleg {city} viseli Svédország legnagyobb pollenterhelését, {value} pollenszem/m³. Egyetlen fafaj sem dönti el a svéd szezont úgy, mint a nyír, az ország pedig elég hosszú ahhoz, hogy ugyanannak a virágzási hullámnak mintegy hat hétre legyen szüksége Skånétól Norrland nyírerdőiig — a dél már végezhetett, amikor az észak még el sem kezdte. A fűfélék nyárközépig folytatják, egy déli áramlás a Balti-tenger fölött pedig olyan terhelést hozhat, amely soha nem itt nőtt. A {count} legmagasabb érték óránként újrarendeződik.",
+    "leadEmpty": "A svéd pollenszezon észak felé utazik, így az, hogy hol csap le a legerősebben, ugyanannyira múlik a héten, mint a helyen. Amint megérkeznek a mérések, Malmö, Göteborg, Stockholm, Uppsala, Örebro, Sundsvall és Umeå itt sorakozik fel a legnagyobb terheléstől lefelé."
   },
   "pollen-uk": {
     "title": "Pollen az Egyesült Királyságban — élő allergiaranglista",
@@ -2400,12 +2448,12 @@
     "leadEmpty": "Hol a legmelegebbek most az éjszakák az Emírségekben — a párás Öböl-parton vagy a sivatagi belső területeken? Amint megérkeznek a mérések, ez az élő rangsor Dubajt, Abu-Dzabit, Sardzsát, Al-Aint és a többit az éjszakai minimum szerint sorolja."
   },
   "uv-index-australia": {
-    "title": "UV-index Ausztráliában — élő ranglista",
+    "title": "Az ausztrál nap — élő UV-index-ranglista",
     "label": "Ausztrália",
-    "metaTitle": "UV-index Ausztráliában — hol legerősebb a nap, élőben",
-    "metaDesc": "Élő UV-ranglista Ausztráliáról: hol a legerősebb most a nap, a trópusi északtól a belső területekig, óránként frissítve.",
-    "leadCity": "Jelenleg Ausztráliában {city} környékén a legerősebb az UV-sugárzás, UV {value} értékkel. A perzselő ausztrál nap alatt, a trópusi északtól a belső területekig ez az élő ranglista a {count} legmagasabb UV-értékű várost sorolja fel, óránként frissítve.",
-    "leadEmpty": "Hol legerősebb most az UV Ausztráliában — a trópusi északon vagy a belső területeken? Amint megérkeznek az adatok, ez az élő ranglista UV-index szerint rendezi Darwint, Brisbane-t, Perthet, Alice Springst és a többit."
+    "metaTitle": "UV-index Ausztráliában — hol éget a legkeményebben a nap",
+    "metaDesc": "Élő UV-ranglista Ausztráliához: miért mér magasabbat a déli nyár napja az európainál, és mely városok állnak a legerősebb sugárzás alatt.",
+    "leadCity": "Ausztrália legélesebb ultraibolya sugárzása jelenleg {city} fölött áll, UV {value}. Három dolog rakódik itt egymásra: a déli nyár azokra a hetekre esik, amikor a Föld a legközelebb van a Naphoz, az ózonoszlop e félteke fölött vékonyabb az Európa fölöttinél, a belső területekről érkező levegő pedig alig hoz magával ipari párát, amely szórná a sugarat. A {count} legmagasabb érték óránként újrarendeződik.",
+    "leadEmpty": "Ausztrália a napját a leégésig hátralévő percekben méri, nem napsütéses órákban. Amint megérkeznek a mérések, Darwin, Cairns, Brisbane, Perth, Alice Springs és a többiek itt sorakoznak fel UV-index szerint, a legkeményebbel az élen."
   },
   "uv-index-bolivia": {
     "title": "Magaslati UV Bolíviában — élő ranglista",
@@ -2416,12 +2464,12 @@
     "leadEmpty": "Kevés lakott hely fekszik olyan magasan, mint a bolíviai Altiplano, a Nyugati-Kordillerák felett pedig még kevesebb levegő tompítja a napot. El Alto, La Paz, Potosí, Sucre és Tarija akkor tölti meg ezt az oldalt, amint megindulnak a mérések, elöl a legerősebb nappal."
   },
   "uv-index-chile": {
-    "title": "UV-index Chilében — élő ranglista",
+    "title": "UV-index Chilében — az Atacamától Magallanesig",
     "label": "Chile",
-    "metaTitle": "UV-index Chilében — hol a legerősebb a napsugárzás élőben",
-    "metaDesc": "Élő UV-ranglista Chiléről: hol a legerősebb most a napsugárzás — a Föld egyik legmagasabb UV-értéke —, az Atacamától délig, óránként frissítve.",
-    "leadCity": "Chile legerősebb UV-sugárzása jelenleg {city} felett mérhető, UV {value}. Az intenzív andoki és atacamai nap alatt — a Föld egyik legmagasabb UV-értékével — ez az élő ranglista a legmagasabb UV-jű {count} helyet sorolja fel, óránként frissítve.",
-    "leadEmpty": "Hol a legerősebb most az UV Chilében — az Atacamában vagy a központi völgyben? Amint megérkeznek a mérések, ez az élő ranglista UV-index szerint rangsorolja Antofagastát, Santiagót, La Serenát, Aricát és a többit."
+    "metaTitle": "UV-index Chilében — a legerősebb nap az Atacamától délre",
+    "metaDesc": "Élő UV-ranglista Chiléhez: északon a valaha felszínen mért legmagasabb ultraibolya sugárzás, a legdélibb végén az ózonlyuk — óránként.",
+    "leadCity": "Chile több mint 4000 kilométernyi földrajzi szélességen húzódik, és épp most az egész sáv legerősebb napja alatt {city} áll, UV {value} értékkel. Az Atacama tartja a Föld felszínén valaha mért legmagasabb ultraibolya sugárzást: magasság, szinte felhőtlen ég és olyan száraz levegő, hogy alig marad bármi, ami elnyelné a sugarat. Messze délen a fordított mechanizmus működik — tavasszal az antarktiszi ózonlyuk átsodródhat Magallanes fölé, és ott emeli meg az értékeket, ahol senki sem számít rá. A {count} legerősebb óránként rendeződik újra.",
+    "leadEmpty": "Az altiplanótól a Magellán-szorosig Chile szinte minden létező ultraibolya rezsimen végigmegy. Abban a pillanatban, ahogy a mérések elindulnak, Arica, Iquique, Antofagasta, La Serena, Santiago és Punta Arenas itt sorakozik fel UV-index szerint, a legkeményebbel az élen."
   },
   "uv-index-ecuador": {
     "title": "Egyenlítői nap Ecuadorban — élő UV-index",
@@ -2432,12 +2480,20 @@
     "leadEmpty": "Mennyire dolgozik ma a nap a sierra felett? Amint megérkeznek a mérések, ez az élő oldal UV-index szerint rendezi Quitót, Ambatót, Riobambát, Cuencát, Loját és a többi várost, elöl a legerősebbel."
   },
   "uv-index-new-zealand": {
-    "title": "UV-index Új-Zélandon — élő ranglista",
+    "title": "Új-Zéland napja tiszta levegőben — élő UV-index",
     "label": "Új-Zéland",
-    "metaTitle": "UV-index Új-Zélandon — hol legerősebb a nap, élőben",
-    "metaDesc": "Élő UV-ranglista Új-Zélandról: hol a legerősebb most a nap — a világ egyik legmagasabb UV-sugárzása —, óránként frissítve.",
-    "leadCity": "Jelenleg Új-Zélandon {city} környékén a legerősebb az UV-sugárzás, UV {value} értékkel. A Föld egyik legtisztább, legintenzívebb napsütése alatt ez az élő ranglista a {count} legmagasabb UV-értékű helyet sorolja fel, óránként frissítve.",
-    "leadEmpty": "Hol legerősebb most az UV Új-Zélandon — északon vagy az alpesi délen? Amint megérkeznek az adatok, ez az élő ranglista UV-index szerint rendezi Aucklandet, Christchurchöt, Napiert, Nelsont és a többit."
+    "metaTitle": "UV-index Új-Zélandon — a legerősebb nap városról városra",
+    "metaDesc": "Élő UV-ranglista Új-Zélandhoz: a Déli-óceán tiszta levegője, vékonyabb ózonréteg és alpesi magasság, városról városra, óránként.",
+    "leadCity": "Jelenleg {city} viseli Új-Zéland legerősebb ultraibolya sugárzását, UV {value} értékkel. A nyári csúcsok itt jóval afölött vannak, amit ugyanaz a földrajzi szélesség Európában mér, és az ok az, ami hiányzik: a Déli-óceán szinte aeroszolmentes levegőt szállít, a fölötte lévő ózonréteg vékonyabb, a Déli-Alpokban pedig a magasság és a hó alulról küld vissza egy második adagot. A {count} legmagasabb érték itt áll, és óránként újrarendeződik.",
+    "leadEmpty": "Épp a tiszta levegő magyarázza, miért harap itt ekkorát a nap: a Tasman-tenger és a Csendes-óceán között kevés a por vagy a pára, amely tompítaná. Amint megérkeznek a mérések, Auckland, Napier, Nelson, Christchurch, Queenstown és mások UV-index szerint sorakoznak fel, a legerősebbel az élen."
+  },
+  "uv-index-peru": {
+    "title": "UV a perui Andokban — élő index",
+    "label": "Peru",
+    "metaTitle": "UV-index Peruban — a sierra napja élő ranglistán",
+    "metaDesc": "Élő UV-ranglista Peruhoz: mennyivel keményebben dolgozik a nap 3000 méter fölött, mint a ködbe burkolt parton, városról városra, óránként újraellenőrizve.",
+    "leadCity": "Peru legerősebb ultraibolya sugárzása jelenleg {city} fölött áll, UV {value} értékkel. Az ország elég közel fekszik az egyenlítőhöz ahhoz, hogy a déli nap az év minden hónapjában majdnem függőlegesen álljon, a sierra pedig ráadásul elvesz még egyharmadot a légkörből: Cusco, Juliaca és Puno 3300 méter fölött fekszik ritka, száraz levegőben, a hómezők pedig visszaverik a sugárzást felfelé. A parton az egyetlen, ami megbízhatóan tompítja az élét, a garúa — az a stratusréteg, amely hónapokig szürkén tartja Limát. A {count} legmagasabb érték óránként újrarendeződik.",
+    "leadEmpty": "Peruban három különböző nap fér el: felhő alatti part, sierra, ahol elfogy a levegő, és keleten az Amazónia. Amint megérkeznek a mérések, Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima és Iquitos itt sorakozik fel UV-index szerint, a legerősebbel az élen."
   },
   "uv-index-south-africa": {
     "title": "UV-index Dél-Afrikában — élő ranglista",

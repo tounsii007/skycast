@@ -1815,13 +1815,37 @@
     "leadCity": "Näiduga {value} õietolmutera/m³ kannab praegu Belgia suurimat õietolmukoormust {city}. Süüdi on tavaliselt kask ja kõrrelised, mille õietolm kandub Condrozi põllumaadelt ja Sambre'i oru niitudelt, enne kui Ardennide metsad oma osa lisavad. Kõigi {count} linna näidud arvutatakse ümber iga tunni tagant.",
     "leadEmpty": "Kas õietolmu on rohkem linnades või põldude kohal? Kohe kui esimesed näidud kohale jõuavad, järjestatakse Namur, Charleroi, Mons, Leuven ja teised suurimast koormusest alates."
   },
+  "pollen-denmark": {
+    "title": "Õietolm Taanis — kontsentratsiooni edetabel otse",
+    "label": "Taani",
+    "metaTitle": "Õietolm Taanis — raskeimad koormused otse",
+    "metaDesc": "Otse-õietolmuedetabel Taanile: kõrrelised, kask ja see, mida tuul üle väinade toob, linn linna haaval ja üle loetud iga tund.",
+    "leadCity": "{city} juhib Taani õietolmuedetabelit näiduga {value} õietolmutera/m³. Kuskil siin pole avameri kaugel ega ole kõrgendikke, mille taha varjuda, nii et tuul otsustab palju: hea osa kaseõietolmust, mida Taani kevadel loetakse, pole kunagi Taanis kasvanud, vaid tuli üle väinade Rootsist või lõunast Saksamaalt. Kõrrelised valitsevad suve ja augustist sulgeb aasta puju. Kõik {count} linna loetakse iga tund uuesti üle.",
+    "leadEmpty": "Lame, tuuline ja veega ümbritsetud Taani impordib hea osa õietolmust, mida ta hingab. Niipea kui mõõtmised saabuvad, järjestatakse siin Kopenhaagen, Aarhus, Odense, Aalborg, Esbjerg, Randers ja Roskilde raskeimast koormusest allapoole."
+  },
+  "pollen-finland": {
+    "title": "Õietolm Soomes — kontsentratsiooni edetabel otse",
+    "label": "Soome",
+    "metaTitle": "Õietolm Soomes — kus kask tipneb",
+    "metaDesc": "Otse-õietolmuedetabel Soomele: lühike ja järsk põhjamaine hooaeg ning koormused, mis tuul kagust toob, uuendatud iga tund.",
+    "leadCity": "Soome raskeim õietolm on praegu {city} kohal, näiduga {value} õietolmutera/m³. Põhjamaine hooaeg algab hilja ja surub end siis kokku: kui sulamine on möödas, võivad lepp ja kask mõne päevaga nullist tippu jõuda, ilma selle pika ja laugja tõusuta, mis lõuna pool annab aega valmistuda. Kaugkanne kaalub siin rohkem kui peaaegu kusagil mujal — lõunavool võib tuua kaseõietolmu Balti riikidest või Venemaalt päevi enne, kui Soome puud üldse avanevad. {count} kõrgeimat näitu uuendatakse iga tund.",
+    "leadEmpty": "Lühike põhjamaine kevad annab Soomele lühikese ja karmi õietolmuhooaja — ja mõnel aastal saabub see tuulega enne, kui riigi enda puud valmis on. Niipea kui mõõtmised saabuvad, järjestatakse siin Helsingi, Espoo, Tampere, Turu, Jyväskylä, Kuopio ja Oulu raskeimast koormusest allapoole."
+  },
   "pollen-france": {
-    "title": "Õietolm Prantsusmaal — allergiaedetabel reaalajas",
+    "title": "Õietolm Prantsusmaal — kontsentratsiooni edetabel otse",
     "label": "Prantsusmaa",
-    "metaTitle": "Õietolm Prantsusmaal — kus näit on praegu kõrgeim",
-    "metaDesc": "Reaalajas õietolmuedetabel Prantsusmaa kohta: kus allergiakoormus on praegu suurim, Rhône'i orust väljapoole, uuendatud iga tunni tagant.",
-    "leadCity": "Praegu on suurim õietolmukoormus Prantsusmaal linnas {city}, kus õietolmu on {value}/m³. Rhône'i orust edelasse loetleb see reaalajas edetabel {count} halvima õietolmuga linna, mida uuendatakse iga tunni tagant.",
-    "leadEmpty": "Kus on Prantsusmaa õietolm praegu halvim — Rhône'i orus või edelas? Kui andmed saabuvad, järjestab see reaalajas edetabel õietolmu hulga järgi Lyoni, Bordeaux', Toulouse'i, Pariisi ja teised linnad."
+    "metaTitle": "Õietolm Prantsusmaal — küpress, kask ja Rhône'i ambroosia",
+    "metaDesc": "Otse-õietolmuedetabel Prantsusmaale: kolm kattuvat hooaega — Provence'i küpress, põhja kask ja Rhône'i koridori ambroosia — iga tund.",
+    "leadCity": "Praegu kannab Prantsusmaa raskeimat õietolmukoormust {city}, {value} õietolmutera/m³. Prantsusmaa on tegelikult kolm allergiahooaega ühes riigis: Provence'is täidab küpress õhu juba veebruaris, aprillis võtab kask põhja ja ida, ning augustist annab ambroosia, mis on hõivanud Rhône'i koridori Lyoni ja Valence'i ümbruses, ühe Lääne-Euroopa raskeimatest hilissuve näitudest. Kõik {count} linna loetakse iga tund uuesti üle.",
+    "leadEmpty": "Küpress Provence'is, kask põhjas, ambroosia mööda Rhône'i alla — Prantsuse õietolmukalender jätab harva rahuliku kuu. Niipea kui mõõtmised saabuvad, järjestatakse siin Lyon, Valence, Pariis, Bordeaux, Toulouse, Marseille ja teised raskeimast koormusest allapoole."
+  },
+  "pollen-hungary": {
+    "title": "Õietolm Ungaris — ambroosia edetabel otse",
+    "label": "Ungari",
+    "metaTitle": "Õietolm Ungaris — kus on ambroosia sisaldus kõrgeim",
+    "metaDesc": "Otse-õietolmuedetabel Ungarile: millised Suure tasandiku ja Karpaatide nõo linnad kannavad praegu raskeimat koormust, üle loetud iga tund.",
+    "leadCity": "Näiduga {value} õietolmutera/m³ kannab praegu Ungari suurimat õietolmukoormust {city}. Ükski riik Euroopas ei ela ambroosiaga nii nagu see: Suure tasandiku põlluservades kasvavad mandri tihedaimad puju-ambroosia kogumikud, ja augusti keskpaigast alates hoiab Karpaatide nõgu — igast küljest mägedega suletud kauss — koormust linnade kohal, selle asemel et lasta tuulel see minema pühkida. Lepp ja kask märtsis ning kõrrelised juunis täidavad ülejäänud kalendri. {count} kõige rängemini tabatud linna loetakse iga tund uuesti üle.",
+    "leadEmpty": "Ambroosiatundlikkus on Ungaris levinum kui peaaegu kusagil mujal Euroopas, ja tasandik, mis seda kasvatab, hakkab augustis tolmama. Niipea kui mõõtmised saabuvad, järjestatakse siin Budapest, Szeged, Kecskemét, Debrecen, Pécs, Győr ja Miskolc raskeimast koormusest allapoole."
   },
   "pollen-japan": {
     "title": "Õietolm Jaapanis — allergiaedetabel otse",
@@ -1830,6 +1854,30 @@
     "metaDesc": "Jaapani reaalajas õietolmuedetabel: kus on heinapalaviku koormus praegu kõige suurem, kui seedri ja küpressi õietolm haripunkti jõuab, uuendatud iga tund.",
     "leadCity": "Praegu on Jaapani suurim õietolmukoormus linnas {city}, kus näit ulatub {value} õietolmutera/m³. Kui sugi (jaapani krüptomeeria) ja hinoki (küpressi) õietolm üle riigi levib, koondab see reaalajas edetabel {count} linna, kus õietolmu on kõige rohkem, uuendatuna iga tunni tagant.",
     "leadEmpty": "Kus on Jaapanis praegu õietolmu kõige rohkem — Kantōs või läänes? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Tokyo, Osaka, Nagoya, Fukuoka ja teised õietolmu hulga järgi."
+  },
+  "pollen-norway": {
+    "title": "Õietolm Norras — kontsentratsiooni edetabel otse",
+    "label": "Norra",
+    "metaTitle": "Õietolm Norras — kus on näit praegu kõrgeim",
+    "metaDesc": "Otse-õietolmuedetabel Norrale: kuidas kasehooaeg ronib mööda orunõlvu üles ja millised kohad kannavad praegusel hetkel raskeimat koormust.",
+    "leadCity": "Just praegu kannab Norra raskeimat õietolmukoormust {city}, {value} õietolmutera/m³. Kõrgus teeb siin seda, mida mujal teeb laiuskraad: kask õitseb esmalt Oslofjordi sisemuses ja ronib siis nädal-nädalalt mööda orunõlvu üles, nii et veeäärne asula võib olla tipust juba üle, kui paarsada meetrit kõrgemal samas orus asuv küla pole veel alustanudki. Põhja mäekase vööndis venib hooaeg juulisse. {count} kõige rängemini tabatud kohta arvutatakse iga tund uuesti.",
+    "leadEmpty": "Norras mõõdetakse õietolmuhooaega sama palju kõrgusmeetrites kui kalendrinädalates. Niipea kui mõõtmised saabuvad, järjestatakse siin Oslo, Drammen, Kristiansand, Stavanger, Bergen, Trondheim ja Tromsø raskeimast koormusest allapoole."
+  },
+  "pollen-poland": {
+    "title": "Õietolm Poolas — kontsentratsiooni edetabel otse",
+    "label": "Poola",
+    "metaTitle": "Õietolm Poolas — kõrgeimad näidud linn linna haaval",
+    "metaDesc": "Otse-õietolmuedetabel Poolale: kask, kõrrelised ja mandrituul, mis mõlemale lisab, linn linna haaval ja uuendatud iga tund.",
+    "leadCity": "Poola raskeim õietolm on praegu {city} kohal, näiduga {value} õietolmutera/m³. See on madaliku hooaeg ja läheb kiiresti: sarapuu ja lepp avanevad veebruaris, kask võtab kogu riigi kahe aprillinädalaga ja kõrrelised hoiavad Masoovia ja Suur-Poola tasandikke juuni lõpuni. Kuna ida pool ei seisa miski ees, võib mandrivool laotada üle piiri kantud kaseõietolmu sellele, mida kohalikud puud niigi vabastavad. {count} kõrgeimat näitu uuendatakse iga tund.",
+    "leadEmpty": "Poola kevad tuleb ühe hooga ja kask tuleb koos sellega. Niipea kui mõõtmised läbi jõuavad, järjestatakse siin Varssavi, Krakov, Łódź, Wrocław, Poznań, Gdańsk ja Lublin raskeimast õietolmukoormusest allapoole."
+  },
+  "pollen-sweden": {
+    "title": "Õietolm Rootsis — kasehooaja edetabel otse",
+    "label": "Rootsi",
+    "metaTitle": "Õietolm Rootsis — kus on kase sisaldus kõrgeim",
+    "metaDesc": "Otse-õietolmuedetabel Rootsile: kaselaine teel Skånest Norrlandi, linn linna haaval, üle loetud iga tund.",
+    "leadCity": "Praegu kannab Rootsi raskeimat õietolmukoormust {city}, {value} õietolmutera/m³. Ükski puuliik ei otsusta Rootsi hooaega nii nagu kask, ja riik on piisavalt pikk, et samal õitsemislainel kulub Skånest Norrlandi kasemetsadeni umbes kuus nädalat — lõuna võib olla juba läbi, kui põhi pole veel alustanud. Kõrrelised jätkavad üle jaanipäeva ja lõunavool üle Läänemere võib tuua koormuse, mis pole siin kunagi kasvanud. {count} kõrgeimat näitu järjestatakse iga tund uuesti.",
+    "leadEmpty": "Rootsi õietolmuhooaeg rändab põhja poole, nii et kus see kõige valusamalt tabab, sõltub sama palju nädalast kui kohast. Niipea kui mõõtmised saabuvad, järjestatakse siin Malmö, Göteborg, Stockholm, Uppsala, Örebro, Sundsvall ja Umeå raskeimast koormusest allapoole."
   },
   "pollen-uk": {
     "title": "Õietolm Ühendkuningriigis — allergiaedetabel otse",
@@ -2400,12 +2448,12 @@
     "leadEmpty": "Kus on ööd Emiraatides praegu kõige soojemad — niiskel Lahe rannikul või kõrbes sisemaal? Niipea kui mõõtmised saabuvad, järjestab see otsepingerida Dubai, Abu Dhabi, Sharjah, Al Aini ja teised öise miinimumi järgi."
   },
   "uv-index-australia": {
-    "title": "UV-indeks Austraalias — edetabel reaalajas",
+    "title": "Austraalia päike — UV-indeksi edetabel otse",
     "label": "Austraalia",
-    "metaTitle": "UV-indeks Austraalias — kus päike on praegu tugevaim",
-    "metaDesc": "Reaalajas UV-edetabel Austraalia kohta: kus päike on praegu tugevaim, troopilisest põhjast sisemaani, uuendatud iga tunni tagant.",
-    "leadCity": "Praegu on tugevaim UV Austraalias linnas {city}, kus UV {value}. Karmi Austraalia päikese all, troopilisest põhjast sisemaani, loetleb see reaalajas edetabel {count} kõrgeima UV-ga linna, mida uuendatakse iga tunni tagant.",
-    "leadEmpty": "Kus on Austraalia UV praegu tugevaim — troopilises põhjas või sisemaal? Kui andmed saabuvad, järjestab see reaalajas edetabel UV-indeksi järgi Darwini, Brisbane'i, Perthi, Alice Springsi ja teised linnad."
+    "metaTitle": "UV-indeks Austraalias — kus päike kõige kõvemini kõrvetab",
+    "metaDesc": "Otse-UV-edetabel Austraaliale: miks lõunapoolkera suve päike mõõdab kõrgemale kui Euroopa oma ja millised linnad seisavad tugevaima kiirguse all.",
+    "leadCity": "Austraalia teravaim ultraviolettkiirgus on praegu {city} kohal, UV {value}. Siin laotub kokku kolm asja: lõunapoolkera suvi langeb nendele nädalatele, mil Maa on Päikesele kõige lähemal, osoonisammas selle poolkera kohal on õhem kui see Euroopa kohal, ja sisemaalt tulev õhk ei kanna peaaegu üldse tööstusudu, mis kiirt hajutaks. {count} kõrgeimat näitu järjestatakse iga tund uuesti.",
+    "leadEmpty": "Austraalia mõõdab oma päikest põletuseni jäävates minutites, mitte päikesetundides. Niipea kui mõõtmised saabuvad, järjestatakse siin Darwin, Cairns, Brisbane, Perth, Alice Springs ja ülejäänud UV-indeksi järgi, karmim ees."
   },
   "uv-index-bolivia": {
     "title": "UV kõrgustes Boliivias — edetabel otse",
@@ -2416,12 +2464,12 @@
     "leadEmpty": "Vähesed asustatud paigad asuvad nii kõrgel kui Boliivia altiplano ning Lääne-Kordiljeeride kohal on päikese tuhmistamiseks õhku veelgi vähem. El Alto, La Paz, Potosí, Sucre ja Tarija täidavad selle lehe niipea, kui näidud algavad, kõige ägedam päike ees."
   },
   "uv-index-chile": {
-    "title": "UV-indeks Tšiilis — edetabel otse",
+    "title": "UV-indeks Tšiilis — Atacamast Magallanesini",
     "label": "Tšiili",
-    "metaTitle": "UV-indeks Tšiilis — kus on päike kõige tugevam otse",
-    "metaDesc": "Tšiili reaalajas UV-edetabel: kus on päike praegu kõige tugevam — maailma kõrgeimate UV-näitude seas, Atacamast lõunasse — uuendatud iga tund.",
-    "leadCity": "Praegu on Tšiili tugevaim UV linnas {city}, UV {value}. Andide ja Atacama karmi päikese all — maailma kõrgeimate UV-näitude seas — loetleb see reaalajas edetabel {count} paika, kus UV on kõige tugevam, uuendatuna iga tunni tagant.",
-    "leadEmpty": "Kus on Tšiili UV praegu kõige tugevam — Atacamas või Kesk-orus? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Antofagasta, Santiago, La Serena, Arica ja teised UV-indeksi järgi."
+    "metaTitle": "UV-indeks Tšiilis — tugevaim päike Atacamast lõunasse",
+    "metaDesc": "Otse-UV-edetabel Tšiilile: põhjas kõrgeim kunagi maapinnal mõõdetud ultraviolettkiirgus, kaugemas lõunas osooniauk — iga tund.",
+    "leadCity": "Tšiili ulatub üle 4000 kilomeetri laiuskraade ja just praegu seisab kogu selle ulatuse tugevaima päikese all {city}, näiduga UV {value}. Atacama hoiab kõrgeimat kunagi Maa pinnal mõõdetud ultraviolettkiirgust: kõrgus, peaaegu pilvitu taevas ja nii kuiv õhk, et kiirt neelamas pole peaaegu midagi. Kaugel lõunas töötab vastupidine mehhanism — kevadel võib Antarktika osooniauk triivida üle Magallanese ja tõsta näite seal, kus keegi neid ei oota. {count} tugevaimat järjestatakse iga tund uuesti.",
+    "leadEmpty": "Altiplanost Magalhãesi väinani läbib Tšiili peaaegu iga olemasoleva ultraviolettrežiimi. Hetkel, mil mõõtmised algavad, järjestatakse siin Arica, Iquique, Antofagasta, La Serena, Santiago ja Punta Arenas UV-indeksi järgi, karmim ees."
   },
   "uv-index-ecuador": {
     "title": "Ekvaatoripäike Ecuadoris — UV-indeks otse",
@@ -2432,12 +2480,20 @@
     "leadEmpty": "Kui kõvasti päike täna sierra kohal töötab? Niipea kui näidud saabuvad, reastab see reaalajas leht UV-indeksi järgi Quito, Ambato, Riobamba, Cuenca, Loja ja teised linnad, tugevaim tipus."
   },
   "uv-index-new-zealand": {
-    "title": "UV-indeks Uus-Meremaal — edetabel reaalajas",
+    "title": "Uus-Meremaa päike puhtas õhus — UV-indeks otse",
     "label": "Uus-Meremaa",
-    "metaTitle": "UV-indeks Uus-Meremaal — kus päike on praegu tugevaim",
-    "metaDesc": "Reaalajas UV-edetabel Uus-Meremaa kohta: kus päike on praegu tugevaim — maailma kõrgeimate UV-tasemete seas — uuendatud iga tunni tagant.",
-    "leadCity": "Praegu on tugevaim UV Uus-Meremaal linnas {city}, kus UV {value}. Mõne Maa selgeima ja intensiivseima päikese all loetleb see reaalajas edetabel {count} kõrgeima UV-ga paika, mida uuendatakse iga tunni tagant.",
-    "leadEmpty": "Kus on Uus-Meremaa UV praegu tugevaim — põhjas või alpises lõunas? Kui andmed saabuvad, järjestab see reaalajas edetabel UV-indeksi järgi Aucklandi, Christchurchi, Napieri, Nelsoni ja teised linnad."
+    "metaTitle": "UV-indeks Uus-Meremaal — tugevaim päike linn linna haaval",
+    "metaDesc": "Otse-UV-edetabel Uus-Meremaale: Lõunaookeani puhas õhk, õhem osoonikiht ja alpiline kõrgus, linn linna haaval, iga tund.",
+    "leadCity": "Praegu kannab Uus-Meremaa tugevaimat ultraviolettkiirgust {city}, näiduga UV {value}. Suvised tipud on siin tunduvalt kõrgemal sellest, mida sama laiuskraad Euroopas mõõdab, ja põhjus on selles, mis puudub: Lõunaookean toob õhku peaaegu ilma aerosoolideta, osoonikiht selle kohal on õhem, ja Lõuna-Alpides saadavad kõrgus ja lumi teise annuse altpoolt tagasi. {count} kõrgeimat näitu seisab siin ja need järjestatakse iga tund uuesti.",
+    "leadEmpty": "Just puhas õhk seletab, miks päike siin nii kõvasti hammustab — Tasmani mere ja Vaikse ookeani vahel on vähe tolmu või udu, mis seda tömbiks teeks. Niipea kui mõõtmised saabuvad, järjestatakse Auckland, Napier, Nelson, Christchurch, Queenstown ja teised UV-indeksi järgi, tugevaim ees."
+  },
+  "uv-index-peru": {
+    "title": "UV Peruu Andides — otseindeks",
+    "label": "Peruu",
+    "metaTitle": "UV-indeks Peruus — sierra päike otse-edetabelis",
+    "metaDesc": "Otse-UV-edetabel Peruule: kui palju kõvemini teeb päike tööd üle 3000 meetri kui uduga kaetud rannikul, linn linna haaval, üle kontrollitud iga tund.",
+    "leadCity": "Peruu tugevaim ultraviolettkiirgus on praegu {city} kohal, näiduga UV {value}. Riik asub ekvaatorile piisavalt lähedal, et keskpäevane päike seisaks aasta igal kuul peaaegu püstloodis, ja sierra võtab sellele lisaks veel kolmandiku atmosfäärist: Cusco, Juliaca ja Puno asuvad üle 3300 meetri hõredas kuivas õhus ning lumeväljad peegeldavad kiirguse tagasi üles. Rannikul on ainus, mis sellel usaldusväärselt tera murrab, garúa — stratusekiht, mis hoiab Limat kuude kaupa halli. {count} kõrgeimat näitu järjestatakse iga tund uuesti.",
+    "leadEmpty": "Peruus mahub kolm eri päikest: pilve all rannik, sierra, kus õhk otsa saab, ja idas Amazonas. Niipea kui mõõtmised saabuvad, järjestatakse siin Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima ja Iquitos UV-indeksi järgi, tugevaim ees."
   },
   "uv-index-south-africa": {
     "title": "UV-indeks Lõuna-Aafrika Vabariigis — edetabel otse",
