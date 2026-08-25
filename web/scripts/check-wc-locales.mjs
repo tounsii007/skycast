@@ -94,6 +94,20 @@ const CYRILLIC = /[Ѐ-ӿ]/;
 const CJK_HANGUL = /[぀-ヿ㐀-鿿가-힯]/;
 const FOREIGN_SCRIPT = { ru: CJK_HANGUL, uk: CJK_HANGUL, bg: CJK_HANGUL, ja: CYRILLIC, zh: CYRILLIC, ko: CYRILLIC };
 
+// The same trap in the other direction, and the one that actually caught a draft: a Cyrillic а or
+// о typed into a Latin sentence. It renders identically to the Latin letter, so proofreading never
+// sees it, and every other rule here is blind — the entry is the right length, is not English, and
+// keeps every token. The word simply stops matching itself for search, and the page ships a term
+// no reader can find. Latin-script languages carry no Cyrillic or Greek at all, so the rule is
+// absolute; the checks above stay scoped to the non-Latin set, which is why this needs its own.
+const HOMOGLYPH = /[Ѐ-ӿͰ-Ͽ]/;
+
+// NON_LATIN_LANGS above is the set the mixed-script rules apply to, not the set of non-Latin
+// alphabets: Greek, Arabic and Persian are absent from it because those rules do not fit them.
+// The homoglyph rule needs the actual alphabet, so it names the Latin-writing languages itself —
+// el must be allowed its Greek, or every Greek entry on the site reports as a stray character.
+const LATIN_SCRIPT_LANGS = (lang) => !NON_LATIN_LANGS.has(lang) && !["el", "ar", "fa"].includes(lang);
+
 const source = JSON.parse(readFileSync(join(dir, "_source-en.json"), "utf8"));
 /** Topics whose English copy puts a unit immediately after the value (heat °C, storm km/h, snow cm…). */
 const valueTok = (s) => (s.includes("{valueKm}") ? "{valueKm}" : "{value}");
@@ -175,6 +189,16 @@ for (const file of files.sort()) {
     for (const f of FIELDS) {
       for (const m of e[f].matchAll(MOJIBAKE)) {
         if (isMojibake(m[0])) bad(slug, `${f} has mojibake "${m[0]}" — the file was written as latin-1`);
+      }
+    }
+
+    if (LATIN_SCRIPT_LANGS(lang)) {
+      for (const f of FIELDS) {
+        const stray = e[f].match(HOMOGLYPH);
+        if (stray) {
+          const i = e[f].indexOf(stray[0]);
+          bad(slug, `${f} has a Cyrillic/Greek "${stray[0]}" in Latin text: "…${e[f].slice(Math.max(0, i - 12), i + 13)}…"`);
+        }
       }
     }
 
