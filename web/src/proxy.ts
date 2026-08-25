@@ -89,6 +89,10 @@ export const SEO_NATIVE = new Set([
   // indexable while /airport-weather itself answered 404, so roughly 7,200 of them had no HTML
   // inbound link at all — the country hub lists six per country and nothing listed the rest.
   "airport-weather",
+  // Outdoor: graduated from SEO_NATIVE_SUBPAGE_ONLY once the hub twin was built. Its per-city
+  // pages were never orphaned (the city page links them) — what was missing was a page naming the
+  // family and gathering the five worldwide activity rankings, which had no index above them.
+  "outdoor-weather",
 ]);
 
 // SEO_NATIVE views whose LOCALIZED twin covers ONLY the bare hub (app/(intl)/[lang]/<view>/page.tsx),
@@ -107,7 +111,7 @@ export const SEO_NATIVE_HUB_ONLY = new Set<string>([]);
 // outdoor-weather and faq graduated here (each ships a full 33-language dictionary + per-city twin,
 // so /<lang>/<view>/<city> now serves the NATIVE localized page instead of the EN fallback that the
 // held-out routing produced). No per-city sub-page twins remain held out.
-export const SEO_NATIVE_SUBPAGE_ONLY = new Set(["outdoor-weather", "faq"]);
+export const SEO_NATIVE_SUBPAGE_ONLY = new Set(["faq"]);
 
 // The in-app views (top-level routes with NO language prefix today). These get the
 // prefix enforced. Anything not listed here (metadata routes, etc.) is left alone.
@@ -117,7 +121,7 @@ export const SEO_NATIVE_SUBPAGE_ONLY = new Set(["outdoor-weather", "faq"]);
 export const APP_VIEWS = new Set([
   "about", "aviation-weather", "weather-cities", "climate", "climate-risk",
   "weather-compare", "contact", "weather-copilot", "weather-countries", "event-weather", "faq", "weather-history",
-  "hourly-weather", "imprint", "long-range-forecast", "weather-map", "outdoor-weather", "weather-map-forecast",
+  "hourly-weather", "imprint", "long-range-forecast", "weather-map", "weather-map-forecast",
   "privacy", "professional-weather", "search", "severe-weather", "travel-weather", "weather-records",
 ]);
 
@@ -264,11 +268,22 @@ const slugRedirect = redirectedPath;
  * historical one. Each target is the hub that already owns those children.
  *
  * A vertical whose parent is missing AND which has no hub to point at gets a real hub instead —
- * see /weather-news, and the guard in seo/vertical-hub.test.ts that keeps the list honest.
+ * see /weather-news and /airport-weather, and the guard in seo/dead-parent-paths.test.ts,
+ * which fails on any dynamic route whose parent segment offers neither.
  */
 export const PARENT_ALIAS: Record<string, string> = {
   country: "weather-countries",
   "weather-maps": "weather-map",
+  // Air-quality history IS air quality, over time. intent-ownership puts them in one family, and
+  // /air-quality is a full hub (intro, FAQ, own-city entry) in all 34 languages, so the parent
+  // exists — it just was not wired up. Building a second hub for the same subject would compete
+  // with the first.
+  "air-quality-history": "air-quality",
+  // The per-city weather FAQ is a satellite of the city page, not a family of its own: there is no
+  // "all FAQs" concept to put on a page. Its parent is where you go to pick a city. A real hub
+  // could replace this later — an index of the questions themselves would be a page worth having,
+  // but it needs authored prose in 34 languages, and a redirect beats a thin page in the meantime.
+  faq: "weather-cities",
 };
 
 function route(req: NextRequest): NextResponse {

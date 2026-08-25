@@ -193,28 +193,22 @@ describe("proxy — routing decisions for un-prefixed URLs", () => {
   });
 
   it("sub-page-only native: the bare hub rewrites, the per-place sub-path renders its twin", () => {
-    // outdoor-weather has a localized per-city twin but a client-localized (English SSR) hub — and
-    // in fact no hub page at all yet (see seo/dead-parent-paths.test.ts PENDING_HUB). The bare path
-    // falls through to the un-prefixed rewrite; the per-city sub-path renders its native twin.
-    const bare = proxy(req("/de/outdoor-weather", al("de")));
-    expect(bare.headers.get("x-middleware-rewrite")).toBe("https://weathervio.com/outdoor-weather");
-
-    const sub = proxy(req("/de/outdoor-weather/germany/berlin", al("de")));
+    // faq is the last member of the set: its per-city pages ship a localized twin, its bare path
+    // has no hub of its own and 301s to /weather-cities (PARENT_ALIAS), and /<lang>/faq therefore
+    // falls through to the un-prefixed rewrite. airport-weather and outdoor-weather both left this
+    // set when they got hub twins.
+    const sub = proxy(req("/de/faq/berlin", al("de")));
     expect(sub.status).toBe(200);
     expect(sub.headers.get("x-middleware-rewrite")).toBeNull();
 
-    // airport-weather GRADUATED to a full native subtree once its hub twin was built: both the
-    // bare hub and each IATA page render their localized twin, and the un-prefixed URL answers
-    // 200 for everyone because it is the x-default.
-    const apHub = proxy(req("/de/airport-weather", al("de")));
-    expect(apHub.status).toBe(200);
-    expect(apHub.headers.get("x-middleware-rewrite")).toBeNull();
-    expect(proxy(req("/airport-weather", al("fr"))).status).toBe(200);
-
-    // faq/<city> is sub-page-native too: the per-city path renders its localized twin.
-    const faqSub = proxy(req("/de/faq/berlin", al("de")));
-    expect(faqSub.status).toBe(200);
-    expect(faqSub.headers.get("x-middleware-rewrite")).toBeNull();
+    // The graduated pair: bare hub AND sub-path both render their localized twin, and the
+    // un-prefixed URL answers 200 for everyone because it is the x-default.
+    for (const view of ["airport-weather", "outdoor-weather"]) {
+      const hub = proxy(req(`/de/${view}`, al("de")));
+      expect(hub.status, view).toBe(200);
+      expect(hub.headers.get("x-middleware-rewrite"), view).toBeNull();
+      expect(proxy(req(`/${view}`, al("fr"))).status, view).toBe(200);
+    }
   });
 
   it("weather-records is full native now (hub + [country] twin), graduated from sub-page-only", () => {

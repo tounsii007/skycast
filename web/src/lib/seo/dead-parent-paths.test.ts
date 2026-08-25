@@ -38,11 +38,7 @@ const NOT_A_VERTICAL = new Set(["weather"]);
 /** Verticals still waiting for a hub, each with what it is waiting for. An entry here is a
  *  decision on the record, not a place to park a dead end: every one of these answers 404 today
  *  while its children are indexed, and the list is meant to reach zero. */
-const PENDING_HUB: Record<string, string> = {
-  faq: "per-city FAQ pages exist in 34 languages; hub pending",
-  "outdoor-weather": "per-city activity scores; hub pending",
-  "air-quality-history": "per-city AQ history; hub pending",
-};
+const PENDING_HUB: Record<string, string> = {};
 
 /** A hub can also be the segment's own optional catch-all (`[[...slug]]`), which answers the bare
  *  path as well as its children — /weather-map-forecast is built that way and returns 200. */
