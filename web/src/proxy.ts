@@ -76,6 +76,14 @@ export const SEO_NATIVE = new Set([
   // Info/legal single pages (no sub-routes) — their title + intro already ship in all 33
   // languages, so the twins are natively indexable. /search stays noindex, so it is NOT here.
   "about", "contact", "imprint", "privacy",
+  // Weather news: graduated from SEO_NATIVE_SUBPAGE_ONLY once the HUB twin was built
+  // (app/(intl)/[lang]/weather-news/page.tsx) to sit above the ~384 per-topic pages that already
+  // had one. Until then there was no hub AT ALL — /weather-news was a 404 and the site's only
+  // footer entry into the vertical pointed at /weather-news/weather, the one topic the index gate
+  // excludes by name, i.e. a permanently noindex page. Graduating it also takes the un-prefixed
+  // URL out of the language-redirect set, which is correct for an x-default SEO surface and makes
+  // it edge-cacheable (see the matching removal from nginx's $wv_lang_sensitive map).
+  "weather-news",
 ]);
 
 // SEO_NATIVE views whose LOCALIZED twin covers ONLY the bare hub (app/(intl)/[lang]/<view>/page.tsx),
@@ -94,7 +102,7 @@ export const SEO_NATIVE_HUB_ONLY = new Set<string>([]);
 // outdoor-weather and faq graduated here (each ships a full 33-language dictionary + per-city twin,
 // so /<lang>/<view>/<city> now serves the NATIVE localized page instead of the EN fallback that the
 // held-out routing produced). No per-city sub-page twins remain held out.
-export const SEO_NATIVE_SUBPAGE_ONLY = new Set(["weather-news", "airport-weather", "outdoor-weather", "faq"]);
+export const SEO_NATIVE_SUBPAGE_ONLY = new Set(["airport-weather", "outdoor-weather", "faq"]);
 
 // The in-app views (top-level routes with NO language prefix today). These get the
 // prefix enforced. Anything not listed here (metadata routes, etc.) is left alone.
@@ -104,7 +112,7 @@ export const SEO_NATIVE_SUBPAGE_ONLY = new Set(["weather-news", "airport-weather
 export const APP_VIEWS = new Set([
   "about", "airport-weather", "aviation-weather", "weather-cities", "climate", "climate-risk",
   "weather-compare", "contact", "weather-copilot", "weather-countries", "event-weather", "faq", "weather-history",
-  "hourly-weather", "imprint", "long-range-forecast", "weather-map", "weather-news", "outdoor-weather", "weather-map-forecast",
+  "hourly-weather", "imprint", "long-range-forecast", "weather-map", "outdoor-weather", "weather-map-forecast",
   "privacy", "professional-weather", "search", "severe-weather", "travel-weather", "weather-records",
 ]);
 
@@ -236,6 +244,28 @@ export function proxy(req: NextRequest): NextResponse {
 // drift out of step without anything failing.
 const slugRedirect = redirectedPath;
 
+/**
+ * PARENT paths whose children are indexable but which answer nothing themselves.
+ *
+ * `/country/germany` is in the sitemap and `/weather-maps/rain` names `/weather-map` as its own
+ * breadcrumb parent — yet `/country` and `/weather-maps` both answered 404 (measured live,
+ * 25.08.2026). A crawler that walks up from a child, and a visitor who edits the URL bar, both hit
+ * a dead end on a path the site's own structure says exists.
+ *
+ * This is NOT the old RENAMED map. That one 301'd nineteen pre-launch aliases and was removed on
+ * purpose (main 5589cd2) because none of them had ever been public, so there was nothing to
+ * preserve — that reasoning still holds and those paths still 404. These two are different: their
+ * CHILDREN are live, indexed and linked, so the parent is a structural hole rather than a
+ * historical one. Each target is the hub that already owns those children.
+ *
+ * A vertical whose parent is missing AND which has no hub to point at gets a real hub instead —
+ * see /weather-news, and the guard in seo/vertical-hub.test.ts that keeps the list honest.
+ */
+export const PARENT_ALIAS: Record<string, string> = {
+  country: "weather-countries",
+  "weather-maps": "weather-map",
+};
+
 function route(req: NextRequest): NextResponse {
   const url = req.nextUrl;
   const parts = url.pathname.split("/"); // ["", seg1, seg2, …]
@@ -250,6 +280,16 @@ function route(req: NextRequest): NextResponse {
     dest.pathname = moved;
     // 301, not the default 307: this is a permanent move of a canonical URL. A temporary
     // redirect would leave the old URL in the index competing with the new one.
+    return NextResponse.redirect(dest, 301);
+  }
+
+  // A bare parent path with no page of its own → the hub that owns its children. Before the
+  // language handling, so /de/country lands on /de/weather-countries in one hop rather than two.
+  const aliasSeg = LOCALES.has(seg1) ? seg2 : seg1;
+  const aliasAt = LOCALES.has(seg1) ? 2 : 1;
+  if (PARENT_ALIAS[aliasSeg] && parts.length === aliasAt + 1) {
+    const dest = url.clone();
+    dest.pathname = LOCALES.has(seg1) ? `/${seg1}/${PARENT_ALIAS[aliasSeg]}` : `/${PARENT_ALIAS[aliasSeg]}`;
     return NextResponse.redirect(dest, 301);
   }
 

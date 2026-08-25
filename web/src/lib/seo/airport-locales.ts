@@ -1,5 +1,6 @@
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import { AIRPORT_LOCALES } from "@/lib/seo/airport-locales-data";
+import { maybeClampTitle } from "./title-clamp";
 
 // SELF-CONTAINED i18n for the per-airport aviation page (/airport-weather/<iata>). Own module (not
 // the shared i18n-seo-pages dictionary) so it can't collide with concurrent edits — the view
@@ -119,5 +120,5 @@ export function apStr(lang: string, key: string, vars?: Record<string, string | 
   const dict = AIRPORT_LOCALES[lang as PageLang] ?? AIRPORT_EN;
   let s = dict[key] ?? AIRPORT_EN[key] ?? "";
   if (vars) for (const [k, v] of Object.entries(vars)) s = s.replace(new RegExp(`\\{${k}\\}`, "g"), String(v));
-  return s;
+  return maybeClampTitle(key, s);
 }

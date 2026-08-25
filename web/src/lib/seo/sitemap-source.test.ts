@@ -1,4 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
+import { cacheSet, __clearKvMem } from "@/lib/server/kv-cache";
+import { NEWS_MIN_ROWS, newsRankingKey } from "./news-ranking";
 import { surfCoveragePaths } from "./surf-coverage";
 
 // sitemap-source now streams its category source arrays from the Java-primary lib/db/seo.
@@ -66,7 +68,7 @@ vi.mock("@/lib/db/seo", () => ({
 }));
 
 import {
-  sitemapHreflang, categoryChunkCount, nonCityCategories, nonCityPaths, nonCityChunkCount,
+  sitemapHreflang, categoryChunkCount, nonCityCategories, nonCityPaths, nonCityChunkCount, __resetCategoryMemo,
   CHUNK, STATIC,
 } from "./sitemap-source";
 import { hasBeachLocale } from "./beach-i18n";
@@ -337,28 +339,29 @@ describe("sitemapHreflang — localizable set branch (dataset)", () => {
     expect(await nonCityPaths()).not.toContain("/weather-news/weather");
   });
 
-  it("lists the indexable per-Bundesland news topics but omits the thin city-states", async () => {
-    const paths = await nonCityPaths();
-    // Territorial states (many cities → clear the ≥5 gate) are advertised, storm + heat.
-    for (const s of ["storm-hessen", "heatwave-hessen", "storm-bayern", "heatwave-bayern", "storm-nrw", "heatwave-nrw",
-      "storm-baden-wuerttemberg", "heatwave-niedersachsen", "storm-sachsen", "heatwave-thueringen", "storm-schleswig-holstein"]) {
-      expect(paths).toContain(`/weather-news/${s}`);
-    }
-    // The Dutch provinces are advertised too (storm + heat).
-    for (const s of ["storm-noord-holland", "heatwave-zuid-holland", "storm-utrecht", "heatwave-noord-brabant", "storm-gelderland", "heatwave-limburg"]) {
-      expect(paths).toContain(`/weather-news/${s}`);
-    }
-    // Largest US states + Canadian provinces are advertised too.
-    for (const s of ["storm-california", "heatwave-texas", "storm-florida", "heatwave-new-york", "storm-ontario", "heatwave-quebec", "storm-british-columbia", "heatwave-alberta"]) {
-      expect(paths).toContain(`/weather-news/${s}`);
-    }
-    // The Tunisia whole-country heat topic is advertised (heat only, no storm counterpart).
-    expect(paths).toContain("/weather-news/heatwave-tunisia");
-    expect(paths).not.toContain("/weather-news/storm-tunisia");
-    // City-states stay out of the sitemap (expected below the index gate); pages still exist + self-heal.
-    for (const s of ["storm-berlin", "heatwave-berlin", "storm-bremen", "heatwave-bremen", "storm-hamburg", "heatwave-hamburg"]) {
-      expect(paths).not.toContain(`/weather-news/${s}`);
-    }
+  it("advertises a news topic only once it has actually produced a ranking", async () => {
+    // THE OLD CONTRACT WAS "every topic that exists, minus the ones expected to be thin". Measured
+    // live on 25.08.2026 that shipped 384 URLs of which 376 served `noindex` — the static
+    // inSitemap flag guessed at what the runtime index gate would decide, and guessed wrong for
+    // 98% of them. The list is now derived from the same last-known-good ranking cache the page
+    // consults, so the two cannot disagree.
+    //
+    // Nothing is cached in a fresh test process, which is the cold-cache case: the category is
+    // EMPTY rather than full of promises the pages will not keep.
+    __clearKvMem();
+    __resetCategoryMemo();
+    const cold = (await nonCityPaths()).filter((p) => p.startsWith("/weather-news/"));
+    expect(cold, "cold cache → advertise nothing").toEqual([]);
+
+    // Once a topic has a usable ranking on record, it is advertised.
+    const rows = Array.from({ length: NEWS_MIN_ROWS }, (_, i) => ({ name: `City ${i}`, value: 20 + i }));
+    await cacheSet(`lg:${newsRankingKey("storm-hessen")}`, { at: "2026-08-25T00:00:00.000Z", value: rows }, 3600);
+    __resetCategoryMemo();
+    const warm = (await nonCityPaths()).filter((p) => p.startsWith("/weather-news/"));
+    expect(warm).toContain("/weather-news/storm-hessen");
+    expect(warm, "a topic with no cached ranking stays out").not.toContain("/weather-news/heatwave-hessen");
+    __clearKvMem();
+    __resetCategoryMemo();
   });
 
   it("gates a Bundesland news topic to en + de + x-default (not the full news cluster)", async () => {

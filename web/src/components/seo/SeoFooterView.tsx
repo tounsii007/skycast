@@ -1,0 +1,115 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
+
+/**
+ * The footer's CLIENT half — and deliberately nothing else.
+ *
+ * Everything this renders arrives as already-resolved `[label, href]` pairs from the SERVER
+ * half (SeoFooter). The only thing that genuinely needs the client is the ROTATION: which
+ * slice of each pool is shown, re-picked on mount and on every route change so repeated
+ * crawls surface more of the ~1.15M-page tree than a fixed slice ever could.
+ *
+ * WHY THE SPLIT EXISTS. This component used to be the whole footer, and it called
+ * `hubStrings()`, `bestTimeStrings()`, `legalT()` and `localizedCity/Country()` to build its
+ * labels. Those four helpers are thin functions over VERY fat per-language tables, and a
+ * static import from a "use client" module drags the table into the client bundle of every
+ * page that renders the footer — which is every page. Measured live on /weather/germany/berlin
+ * (22.08.2026): 1.19 MB of compressed JS across 30 requests, of which the three largest chunks
+ * were the beach-hub locale table (174 KB gz), the exonym table (163 KB gz) and the country-name
+ * table (110 KB gz) — none of which a city weather page has any use for. The same three chunks
+ * were served on /climate, /severe-weather and /airport-weather, because the footer is the same
+ * everywhere.
+ *
+ * The labels are resolved for the ROUTE language, which is exactly what the SSR pass produced
+ * before: `useLocale()` returns "en" until LocaleProvider resolves the visitor's language in a
+ * layout effect, so the served markup was always route-language anyway. What changes is only
+ * that a client-side language flip no longer re-labels the footer — and it no longer can happen
+ * in practice, because LocaleRedirect and the proxy both move a visitor with an SEO language
+ * onto that language's own route before this ever renders.
+ */
+
+export interface FooterLink {
+  /** Visible, already-localized label. */
+  l: string;
+  /** Final href, already carrying the route's language prefix where one applies. */
+  h: string;
+}
+
+export interface SeoFooterData {
+  /** Column headings + the aria-label, resolved server-side. */
+  titles: { cities: string; countries: string; explore: string };
+  cities: FooterLink[];
+  countries: FooterLink[];
+  explore: FooterLink[];
+  /** The thin legal/hub row under the columns — never rotated. */
+  bottom: FooterLink[];
+}
+
+function Column({ title, children, wide = false }: { title: string; children: React.ReactNode; wide?: boolean }) {
+  return (
+    // `wide` (the Explore column): below the 3-col breakpoint it spans BOTH columns
+    // and lays its links out in 2 sub-columns, so the footer reads as one balanced
+    // block instead of a lopsided second tier with an empty cell beside it.
+    <div className={wide ? "col-span-2 sm:col-span-1" : undefined}>
+      <h2 className="text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{title}</h2>
+      <ul className={wide ? "mt-3 grid grid-cols-2 gap-x-5 gap-y-1.5 sm:block sm:space-y-1.5" : "mt-3 space-y-1.5"}>{children}</ul>
+    </div>
+  );
+}
+
+const FootLink = ({ href, label }: { href: string; label: string }) => (
+  <li>
+    {/* Subtle slide-on-hover for a modern footer feel (transform-only, no layout shift). */}
+    <Link href={href} className="inline-block text-ink-soft transition duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{label}</Link>
+  </li>
+);
+
+/** Rotate a pool by `off`, take `n` — wraps around so every refresh shows a fresh slice. */
+function rotate<T>(pool: T[], n: number, off: number): T[] {
+  if (!pool.length) return [];
+  const o = ((off % pool.length) + pool.length) % pool.length;
+  return pool.slice(o).concat(pool.slice(0, o)).slice(0, n);
+}
+
+export function SeoFooterView({ data }: { data: SeoFooterData }) {
+  const pathname = usePathname();
+
+  // SSR + first client render use offset 0 (stable crawl bridge / no hydration
+  // mismatch); after mount, and on every route change, pick a fresh slice.
+  const [off, setOff] = useState(0);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setOff(Math.floor(Math.random() * Math.max(1, data.cities.length))));
+    return () => cancelAnimationFrame(frame);
+  }, [pathname, data.cities.length]);
+
+  // All three columns show the same number of entries, so the footer reads as one balanced
+  // block. The city/country pools are larger than this, which is what leaves the rotation
+  // something fresh to surface on the next crawl.
+  const colCount = data.explore.length;
+
+  return (
+    <footer className="mt-8 border-t border-white/5 px-4 pb-28 pt-8 text-[13px] sm:px-6 sm:text-sm lg:pb-10" aria-label={data.titles.explore}>
+      {/* Two compact columns on phones (was one long stack that pushed the page far past the
+          bottom bar), three on ≥sm. */}
+      <div className="mx-auto grid max-w-5xl grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3 sm:gap-8">
+        <Column title={data.titles.cities}>
+          {rotate(data.cities, colCount, off).map((x) => <FootLink key={x.h} href={x.h} label={x.l} />)}
+        </Column>
+        <Column title={data.titles.countries}>
+          {rotate(data.countries, colCount, off).map((x) => <FootLink key={x.h} href={x.h} label={x.l} />)}
+        </Column>
+        <Column title={data.titles.explore} wide>
+          {data.explore.map((x) => <FootLink key={x.h} href={x.h} label={x.l} />)}
+        </Column>
+      </div>
+      <div className="mx-auto mt-8 flex max-w-5xl flex-wrap gap-x-4 gap-y-1 border-t border-white/5 pt-4 text-xs text-ink-dim">
+        {data.bottom.map((x) => (
+          <Link key={x.h} href={x.h} className="inline-block transition duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{x.l}</Link>
+        ))}
+      </div>
+    </footer>
+  );
+}

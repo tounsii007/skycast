@@ -178,16 +178,27 @@ describe("proxy — routing decisions for un-prefixed URLs", () => {
     // A whole-subtree native view (weather) keeps its sub-paths native too.
     const weatherSub = proxy(req("/de/weather/germany/berlin", al("de")));
     expect(weatherSub.headers.get("x-middleware-rewrite")).toBeNull();
+
+    // weather-news GRADUATED to a full native subtree once its hub twin was built: both the bare
+    // hub and each topic render their localized page, and the un-prefixed URL stops being
+    // language-redirected (it is the x-default and must answer 200 for Googlebot).
+    const newsHub = proxy(req("/de/weather-news", al("de")));
+    expect(newsHub.status).toBe(200);
+    expect(newsHub.headers.get("x-middleware-rewrite")).toBeNull();
+    const newsTopic = proxy(req("/de/weather-news/heatwave-europe", al("de")));
+    expect(newsTopic.headers.get("x-middleware-rewrite")).toBeNull();
+    const newsEn = proxy(req("/weather-news", al("de")));
+    expect(newsEn.status, "the un-prefixed news hub must not redirect").toBe(200);
   });
 
-  it("sub-page-only native: /<lang>/weather-news/<topic> renders the twin, the bare hub rewrites", () => {
-    // weather-news/airport-weather have a localized per-place sub-page twin but a client-localized
-    // (English SSR) hub. The bare hub falls through to the un-prefixed rewrite; the per-place
-    // sub-path renders its native localized twin.
-    const bare = proxy(req("/de/weather-news", al("de")));
-    expect(bare.headers.get("x-middleware-rewrite")).toBe("https://weathervio.com/weather-news");
+  it("sub-page-only native: the bare hub rewrites, the per-place sub-path renders its twin", () => {
+    // airport-weather has a localized per-place sub-page twin but a client-localized (English
+    // SSR) hub. The bare hub falls through to the un-prefixed rewrite; the per-place sub-path
+    // renders its native localized twin.
+    const bare = proxy(req("/de/airport-weather", al("de")));
+    expect(bare.headers.get("x-middleware-rewrite")).toBe("https://weathervio.com/airport-weather");
 
-    const sub = proxy(req("/de/weather-news/heatwave", al("de")));
+    const sub = proxy(req("/de/airport-weather/fra", al("de")));
     expect(sub.status).toBe(200);
     expect(sub.headers.get("x-middleware-rewrite")).toBeNull();
 

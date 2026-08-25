@@ -74,13 +74,22 @@ describe("resolveCity — 'no answer' is not 'no such place'", () => {
 // for the whole revalidate window without asking again. A transient burst (the API's per-IP limit
 // tripping while a fresh container warms up) therefore does NOT heal on its own. On 2026-08-24 that
 // held every sitemap on HTTP 500 for ten hours after a deploy: 25 ms replies, not one request
-// reaching the store, until both frontends were restarted. The client now retries a failure once
-// with `cache: "no-store"`, so a cached failure can never outlive the outage that caused it.
+// reaching the store, until both frontends were restarted. The client retries a failure once under
+// a DIFFERENT cache key, so a cached failure can never outlive the outage that caused it.
+//
+// The retry used `cache: "no-store"` until 25.08.2026. It worked, and it silently opted every route
+// that hit it into DYNAMIC rendering — measured live, /climate/<city> and /climate-risk/<city>
+// answered `Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate` with no
+// x-nextjs-cache header, so ISR was off for those families and, having no ETag, they could not be
+// answered 304 either. A `_retry=1` query parameter (ignored by Spring) gets the same fresh answer
+// without taking the route dynamic, which is what these cases now pin.
 describe("a cached failure must not outlive the outage", () => {
-  it("retries UNCACHED after a 429 and returns the fresh answer", async () => {
+  it("retries under a different cache key after a 429 and returns the fresh answer", async () => {
     const place = { name: "Daru", countryCode: "PG", lat: -9.07, lon: 143.2, pop: 15000 };
+    const urls: string[] = [];
     const calls: Array<RequestInit | undefined> = [];
-    const fetchMock = vi.fn(async (_u: string, init?: RequestInit) => {
+    const fetchMock = vi.fn(async (u: string, init?: RequestInit) => {
+      urls.push(u);
       calls.push(init);
       return calls.length === 1 ? new Response("", { status: 429 }) : Response.json(place);
     });
@@ -89,8 +98,12 @@ describe("a cached failure must not outlive the outage", () => {
 
     await expect(resolveCity(["papua-new-guinea", "daru"])).resolves.toEqual(place);
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    // first attempt may use the Data Cache, the retry must bypass it
-    expect((calls[1] as { cache?: string })?.cache).toBe("no-store");
+    // The retry must not be able to read the failure back out of the Data Cache…
+    expect(urls[1], "the retry needs its own cache key").not.toBe(urls[0]);
+    expect(urls[1]).toMatch(/[?&]_retry=1$/);
+    // …and it must NOT take the route dynamic, which `cache: "no-store"` would.
+    expect((calls[1] as { cache?: string })?.cache, "no-store opts the whole route out of ISR").toBeUndefined();
+    expect((calls[1] as { next?: { revalidate?: number } })?.next?.revalidate).toBeGreaterThan(0);
   });
 
   it.each([429, 500, 503])("retries once after a %d", async (status) => {

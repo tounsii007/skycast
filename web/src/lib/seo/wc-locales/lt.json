@@ -487,6 +487,14 @@
     "leadCity": "Didžiausias gaisrų pavojus Australijoje dabar — {city}, kur gaisrų pavojaus balas siekia {value}. Karščiui, vėjui ir sausrai susidėjus, šis tiesioginis reitingas išvardija {count} vietas su pavojingiausiomis gaisrų sąlygomis ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur šiuo metu Australijoje gaisrų pavojus didžiausias — pietryčiuose ar krašto viduje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal gaisrų pavojaus balą surikiuos Sidnėjų, Adelaidę, Kanberą, Pertą ir kitus."
   },
+  "fire-weather-chile": {
+    "title": "Gaisrų pavojus Čilėje — tiesioginis reitingas",
+    "label": "Čilė",
+    "metaTitle": "Gaisrų pavojus Čilėje — didžiausias gaisrų pavojus tiesiogiai",
+    "metaDesc": "Tiesioginis gaisrų pavojaus reitingas Čilėje: kur orai dabar labiausiai kursto gaisrus, nuo centrinio slėnio iki pietų plantacijų, atnaujinama kas valandą.",
+    "leadCity": "Didžiausias gaisrų pavojus Čilėje dabar — {city}, kur gaisrų pavojaus balas siekia {value}. Kai sausas pueličė nusileidžia iš Andų į centrinį slėnį ir pasiekia Biobío bei Araukanijos pušų ir eukaliptų plantacijas, šis tiesioginis reitingas išvardija {count} vietas, kuriose gaisrų orai pavojingiausi, ir atnaujinamas kas valandą.",
+    "leadEmpty": "Kur gaisrų pavojus Čilėje dabar didžiausias — centriniame slėnyje ar pietų plantacijų juostoje? Kai pasirodys matavimai, šis reitingas išrikiuos Santjagą, Valparaisą, Konsepsjoną, Temuko ir kitus pagal gaisrų pavojaus balą."
+  },
   "fire-weather-greece": {
     "title": "Gaisrų pavojus Graikijoje — tiesioginis reitingas",
     "label": "Graikija",

@@ -487,6 +487,14 @@
     "leadCity": "The highest fire danger in Australia right now is at {city}, with a fire-weather score of {value}. As heat, wind and dryness combine, this live ranking lists the {count} places with the most dangerous fire weather, updated hourly.",
     "leadEmpty": "Where is Australia's fire danger highest right now — the south-east or the interior? Once readings arrive, this live ranking sorts Sydney, Adelaide, Canberra, Perth and more by fire-weather score."
   },
+  "fire-weather-chile": {
+    "title": "Fire Weather in Chile — Live Ranking",
+    "label": "Chile",
+    "metaTitle": "Fire weather in Chile — highest wildfire danger live",
+    "metaDesc": "Live fire-danger ranking for Chile: where wildfire weather is most dangerous right now, from the central valley to the plantation south, updated hourly.",
+    "leadCity": "The highest fire danger in Chile right now is at {city}, with a fire-weather score of {value}. When the dry puelche pours down off the Andes into the central valley and the pine and eucalyptus plantations of Biobío and La Araucanía, this live ranking lists the {count} places with the most dangerous fire weather, updated hourly.",
+    "leadEmpty": "Where is Chile's fire danger highest right now — the central valley or the plantation belt of the south? Once readings arrive, this live ranking sorts Santiago, Valparaíso, Concepción, Temuco and more by fire-weather score."
+  },
   "fire-weather-greece": {
     "title": "Fire Weather in Greece — Live Ranking",
     "label": "Greece",
@@ -1735,13 +1743,37 @@
     "leadCity": "At {value} grains/m³, {city} carries Belgium's heaviest pollen load right now. Birch and grass are the usual culprits, drifting off the Condroz farmland and the Sambre valley meadows before the Ardennes forests add their own. Counts for all {count} cities are recalculated each hour.",
     "leadEmpty": "Is the pollen worse in the cities or out over the fields? As soon as the first counts come through, Namur, Charleroi, Mons, Leuven and others will be ranked from the heaviest load down."
   },
+  "pollen-denmark": {
+    "title": "Pollen in Denmark — Live Allergy Ranking",
+    "label": "Denmark",
+    "metaTitle": "Pollen in Denmark — the heaviest counts live",
+    "metaDesc": "Live pollen ranking for Denmark: grass, birch and whatever the wind brings in across the belts, city by city and recounted every hour.",
+    "leadCity": "{city} tops Denmark's pollen ranking at {value} grains/m³. Nowhere here is far from open water and there is no high ground to shelter behind, so the wind decides a great deal: a good part of the birch pollen counted in a Danish spring never grew in Denmark at all but came across the belts from Sweden or up from Germany. Grass runs the summer, and mugwort closes the year out from August. All {count} cities are recounted hourly.",
+    "leadEmpty": "Flat, windy and ringed by water, Denmark imports a fair share of the pollen it breathes. As soon as counts arrive, Copenhagen, Aarhus, Odense, Aalborg, Esbjerg, Randers and Roskilde are sorted here from the heaviest load down."
+  },
+  "pollen-finland": {
+    "title": "Pollen in Finland — Live Count Ranking",
+    "label": "Finland",
+    "metaTitle": "Pollen in Finland — where the birch count peaks live",
+    "metaDesc": "Live pollen ranking for Finland: the short, sharp northern season and the loads that blow in from the south-east, updated hourly.",
+    "leadCity": "Finland's heaviest pollen right now is over {city}, at {value} grains/m³. The northern season starts late and then compresses: once the thaw is through, alder and birch can go from nothing to a peak within days, with none of the long, gentle build-up that further south gives people time to prepare for. Long-range transport counts for more here than almost anywhere — a southerly airstream can carry birch pollen up from the Baltic states or from Russia days before Finnish trees open at all. The {count} highest counts are refreshed every hour.",
+    "leadEmpty": "A short northern spring gives Finland a short, sharp pollen season — and some years it arrives on the wind before the local trees are ready. Once counts come in, Helsinki, Espoo, Tampere, Turku, Jyväskylä, Kuopio and Oulu are ranked here from the heaviest load down."
+  },
   "pollen-france": {
     "title": "Pollen in France — Live Allergy Ranking",
     "label": "France",
-    "metaTitle": "Pollen in France — where the count is highest live",
-    "metaDesc": "Live pollen ranking for France: where the allergy load is highest right now, from the Rhône valley outward, updated hourly.",
-    "leadCity": "The highest pollen load in France right now is in {city}, at {value} grains/m³. From the Rhône valley to the south-west, this live ranking lists the {count} cities with the worst pollen, updated hourly.",
-    "leadEmpty": "Where is France's pollen worst right now — the Rhône valley or the south-west? Once readings arrive, this live ranking sorts Lyon, Bordeaux, Toulouse, Paris and more by pollen count."
+    "metaTitle": "Pollen in France — cypress, birch and Rhône ragweed live",
+    "metaDesc": "Live pollen ranking for France: three overlapping allergy seasons — Provençal cypress, northern birch and the ragweed of the Rhône corridor — recounted hourly.",
+    "leadCity": "{city} carries the heaviest pollen load in France at the moment, {value} grains/m³. France is really three allergy seasons in one country: cypress fills the air in Provence as early as February, birch takes the north and the east through April, and from August the ragweed that colonised the Rhône corridor around Lyon and Valence produces one of the worst late-summer counts in western Europe. All {count} cities are recounted every hour.",
+    "leadEmpty": "Cypress in Provence, birch in the north, ragweed down the Rhône — the French pollen calendar rarely leaves a quiet month. As soon as counts come in, Lyon, Valence, Paris, Bordeaux, Toulouse, Marseille and more are sorted here from the heaviest load down."
+  },
+  "pollen-hungary": {
+    "title": "Pollen in Hungary — Live Ragweed Ranking",
+    "label": "Hungary",
+    "metaTitle": "Pollen in Hungary — where the ragweed count is highest",
+    "metaDesc": "Live pollen ranking for Hungary: which towns on the Great Plain and across the Carpathian Basin carry the heaviest load right now, recounted hourly.",
+    "leadCity": "At {value} grains/m³, {city} carries Hungary's heaviest pollen load right now. No country in Europe lives with ragweed the way this one does: the field margins of the Great Plain hold the densest common-ragweed stands on the continent, and from mid-August the Carpathian Basin — a bowl closed in by mountains on every side — keeps the load hanging over the towns instead of letting the wind clear it out. Alder and birch in March and grass in June fill in the rest of the calendar. The {count} worst-affected cities are recounted every hour.",
+    "leadEmpty": "Ragweed sensitivity is more widespread in Hungary than almost anywhere else in Europe, and the plain that grows it starts releasing in August. As soon as counts arrive, Budapest, Szeged, Kecskemét, Debrecen, Pécs, Győr and Miskolc are ordered here from the heaviest load down."
   },
   "pollen-japan": {
     "title": "Pollen in Japan — Live Allergy Ranking",
@@ -1750,6 +1782,30 @@
     "metaDesc": "Live pollen ranking for Japan: where the hay-fever load is highest right now, as cedar and cypress pollen peak, updated hourly.",
     "leadCity": "The highest pollen load in Japan right now is in {city}, at {value} grains/m³. As sugi (cedar) and hinoki (cypress) pollen sweep the country, this live ranking lists the {count} cities with the worst pollen, updated hourly.",
     "leadEmpty": "Where is Japan's pollen worst right now — Kanto or the west? Once readings arrive, this live ranking sorts Tokyo, Osaka, Nagoya, Fukuoka and more by pollen count."
+  },
+  "pollen-norway": {
+    "title": "Pollen in Norway — Live Count Ranking",
+    "label": "Norway",
+    "metaTitle": "Pollen in Norway — where the count is highest right now",
+    "metaDesc": "Live pollen ranking for Norway: how the birch season climbs the valley sides, and which places carry the heaviest load at this moment.",
+    "leadCity": "Right now {city} carries the heaviest pollen in Norway, {value} grains/m³. Altitude does here what latitude does elsewhere: birch flowers first at the head of the Oslofjord, then climbs the valley sides week by week, so a town on the water can be past its peak while a village a few hundred metres higher in the same valley has yet to start. In the mountain-birch belt of the north the season runs on into July. The {count} worst-hit places are recalculated each hour.",
+    "leadEmpty": "In Norway the pollen season is measured in metres of altitude as much as in weeks of the calendar. Once readings arrive, Oslo, Drammen, Kristiansand, Stavanger, Bergen, Trondheim and Tromsø are ranked here from the heaviest load down."
+  },
+  "pollen-poland": {
+    "title": "Pollen in Poland — Live Allergy Ranking",
+    "label": "Poland",
+    "metaTitle": "Pollen in Poland — the highest counts city by city",
+    "metaDesc": "Live pollen ranking for Poland: birch, grass and the continental wind that adds to both, ranked city by city and updated every hour.",
+    "leadCity": "Poland's heaviest pollen right now is over {city}, at {value} grains/m³. This is a lowland season and it moves quickly: hazel and alder open in February, birch takes the whole country inside a fortnight in April, and grasses hold the Mazovian and Wielkopolska plains through June. Because nothing stands in the way to the east, a continental airstream can lay birch pollen carried in from beyond the border on top of whatever the local trees are releasing. The {count} highest counts are refreshed each hour.",
+    "leadEmpty": "Polish springs arrive in a rush, and the birch arrives with them. Once counts come through, Warsaw, Kraków, Łódź, Wrocław, Poznań, Gdańsk and Lublin are ranked here from the heaviest pollen load down."
+  },
+  "pollen-sweden": {
+    "title": "Pollen in Sweden — Live Birch Season Ranking",
+    "label": "Sweden",
+    "metaTitle": "Pollen in Sweden — where the birch count is highest",
+    "metaDesc": "Live pollen ranking for Sweden: the birch wave travelling north from Skåne to Norrland, city by city, recounted every hour.",
+    "leadCity": "{city} has Sweden's heaviest pollen load at the moment, {value} grains/m³. Birch decides the Swedish season more than any other tree, and the country is long enough that the same flowering wave needs about six weeks to travel from Skåne to the birch forests of Norrland — the south can be finished while the north has not begun. Grass follows through midsummer, and a southerly over the Baltic can deliver a load that never grew here at all. The {count} highest counts are re-sorted hourly.",
+    "leadEmpty": "Sweden's pollen season travels northwards, so where it hurts most depends on the week as much as on the place. As soon as counts arrive, Malmö, Gothenburg, Stockholm, Uppsala, Örebro, Sundsvall and Umeå are ordered here from the heaviest load down."
   },
   "pollen-uk": {
     "title": "Pollen in the UK — Live Allergy Ranking",
@@ -2320,12 +2376,12 @@
     "leadEmpty": "Where are the Emirates' nights warmest right now — the humid Gulf coast or the desert interior? Once readings arrive, this live ranking sorts Dubai, Abu Dhabi, Sharjah, Al Ain and more by overnight low."
   },
   "uv-index-australia": {
-    "title": "UV Index in Australia — Live Ranking",
+    "title": "Australian Sun — Live UV Index Ranking",
     "label": "Australia",
-    "metaTitle": "UV index in Australia — where the sun is strongest live",
-    "metaDesc": "Live UV ranking for Australia: where the sun is strongest right now, from the tropical north to the interior, updated hourly.",
-    "leadCity": "The strongest UV in Australia right now is in {city}, at UV {value}. Under the fierce Australian sun, from the tropical north to the interior, this live ranking lists the {count} cities with the highest UV, updated hourly.",
-    "leadEmpty": "Where is Australia's UV strongest right now — the tropical north or the interior? Once readings arrive, this live ranking sorts Darwin, Brisbane, Perth, Alice Springs and more by UV index."
+    "metaTitle": "UV index in Australia — where the sun burns hardest live",
+    "metaDesc": "Live UV ranking for Australia: why the southern summer sun reads higher than Europe's, and which cities stand under the strongest beam at this moment.",
+    "leadCity": "Australia's fiercest ultraviolet is over {city} at the moment, UV {value}. Three things stack up here: the southern summer falls in the weeks when Earth is closest to the sun, the ozone column over this hemisphere is thinner than the one over Europe, and air coming off the interior carries almost no industrial haze to scatter the beam. The {count} strongest readings are re-sorted every hour.",
+    "leadEmpty": "Australia measures its sun in minutes to burn rather than in hours of sunshine. As soon as readings land, Darwin, Cairns, Brisbane, Perth, Alice Springs and the rest are ordered here by UV index, the harshest first."
   },
   "uv-index-bolivia": {
     "title": "UV at Altitude in Bolivia — Live Ranking",
@@ -2336,12 +2392,12 @@
     "leadEmpty": "Few inhabited places sit as high as the Bolivian altiplano, and above the Cordillera Occidental there is less air still to blunt the sun. El Alto, La Paz, Potosí, Sucre and Tarija fill this page as soon as readings begin, fiercest sun first."
   },
   "uv-index-chile": {
-    "title": "UV Index in Chile — Live Ranking",
+    "title": "UV Index in Chile — Atacama to Magallanes",
     "label": "Chile",
-    "metaTitle": "UV index in Chile — where the sun is strongest live",
-    "metaDesc": "Live UV ranking for Chile: where the sun is strongest right now — among the highest UV on Earth, from the Atacama south — updated hourly.",
-    "leadCity": "The strongest UV in Chile right now is in {city}, at UV {value}. Under the intense Andean and Atacama sun — among the highest UV on Earth — this live ranking lists the {count} places with the highest UV, updated hourly.",
-    "leadEmpty": "Where is Chile's UV strongest right now — the Atacama or the central valley? Once readings arrive, this live ranking sorts Antofagasta, Santiago, La Serena, Arica and more by UV index."
+    "metaTitle": "UV index in Chile — the strongest sun from the Atacama south",
+    "metaDesc": "Live UV ranking for Chile: the highest surface ultraviolet ever measured lies in the north, the ozone hole reaches the far south — re-checked hourly.",
+    "leadCity": "Chile runs through more than 4'000 km of latitude, and right now {city} stands under the strongest sun of any of it, at UV {value}. The Atacama holds the highest surface ultraviolet ever measured anywhere: altitude, an all-but-cloudless sky and air so dry that little is left to absorb the beam. Far to the south the opposite mechanism applies — in spring the Antarctic ozone hole can drift over Magallanes and lift readings where nobody expects them. The {count} strongest are re-ordered hourly.",
+    "leadEmpty": "From the altiplano down to the Strait of Magellan, Chile spans almost every ultraviolet regime there is. The moment readings begin, Arica, Iquique, Antofagasta, La Serena, Santiago and Punta Arenas are ranked here by UV index, harshest first."
   },
   "uv-index-ecuador": {
     "title": "Equatorial Sun in Ecuador — Live UV Index",
@@ -2352,12 +2408,20 @@
     "leadEmpty": "How hard is the sun working over the sierra today? As soon as readings arrive, this live page sorts Quito, Ambato, Riobamba, Cuenca, Loja and other cities by UV index, strongest at the top."
   },
   "uv-index-new-zealand": {
-    "title": "UV Index in New Zealand — Live Ranking",
+    "title": "New Zealand's Clean-Air Sun — Live UV Index",
     "label": "New Zealand",
-    "metaTitle": "UV index in New Zealand — where the sun is strongest live",
-    "metaDesc": "Live UV ranking for New Zealand: where the sun is strongest right now — among the world's highest UV — updated hourly.",
-    "leadCity": "The strongest UV in New Zealand right now is in {city}, at UV {value}. Under some of the clearest, most intense sun on Earth, this live ranking lists the {count} places with the highest UV, updated hourly.",
-    "leadEmpty": "Where is New Zealand's UV strongest right now — the north or the alpine south? Once readings arrive, this live ranking sorts Auckland, Christchurch, Napier, Nelson and more by UV index."
+    "metaTitle": "UV index in New Zealand — the strongest sun, city by city",
+    "metaDesc": "Live UV ranking for New Zealand: clean Southern Ocean air, a thinner ozone column and alpine altitude, ranked city by city and re-checked hourly.",
+    "leadCity": "{city} carries New Zealand's strongest ultraviolet right now, at UV {value}. Summer peaks here run well above what the same latitude reads in Europe, and the reason is what is missing: the Southern Ocean delivers air with almost no aerosol in it, the ozone layer overhead is thinner, and in the Southern Alps altitude and snow send a second dose back up from below. The {count} highest readings are listed here and re-sorted hourly.",
+    "leadEmpty": "Clean air is why the sun bites so hard here — there is little dust or haze between the Tasman and the Pacific to blunt it. Once readings arrive, Auckland, Napier, Nelson, Christchurch, Queenstown and more are ranked by UV index, strongest first."
+  },
+  "uv-index-peru": {
+    "title": "UV in the Peruvian Andes — Live Index",
+    "label": "Peru",
+    "metaTitle": "UV index in Peru — the sierra sun ranked live",
+    "metaDesc": "Live UV ranking for Peru: how much harder the sun works above 3'000 m than on the fog-bound coast, city by city, re-checked every hour.",
+    "leadCity": "{city} stands under Peru's strongest ultraviolet right now, at UV {value}. The country lies close enough to the equator that the midday sun is near-vertical in every month, and the sierra then takes a third of the atmosphere away on top of that: Cusco, Juliaca and Puno sit above 3'300 m in thin, dry air, with snowfields that throw the beam back up. On the coast the garúa stratus that greys Lima for months is the one thing that reliably takes the edge off. The {count} highest readings are re-sorted hourly.",
+    "leadEmpty": "Peru holds three different suns: a coast under cloud, a sierra where the air runs out, and the Amazon east. Once readings arrive, Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima and Iquitos are ranked here by UV index, strongest first."
   },
   "uv-index-south-africa": {
     "title": "UV Index in South Africa — Live Ranking",

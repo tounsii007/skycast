@@ -1,0 +1,134 @@
+/**
+ * Keep a <title> inside the width Google actually renders.
+ *
+ * The SERP row is measured in pixels, not characters, but ~62 characters of mixed-case Latin is
+ * the usual working budget and it is the one `title-length.test.ts` already applies to the hub
+ * views. Nothing applied it to the ~1.15M PER-PLACE titles, which are built from the same
+ * template plus a place name — and a long place name is exactly what pushes them over. Measured
+ * live on a 99-URL sample (25.08.2026): 74% of titles exceeded 60 characters and 38% exceeded 70.
+ * The worst was 95:
+ *
+ *   "Jining (Shandong) Farming Weather — Soil Temperature, Moisture & Water Balance — Weathervio"
+ *
+ * of which a searcher sees roughly "Jining (Shandong) Farming Weather — Soil Tempera…". The brand
+ * is gone, and so is every word after the first that distinguished this page from the next one.
+ *
+ * WHAT THIS DOES NOT DO is truncate. Cutting mid-word is worse than the ellipsis Google adds
+ * itself, and cutting a place name is worse still — the entity is the one part of the title that
+ * has to survive. It drops the DESCRIPTIVE TAIL instead: templates are written as
+ * "{entity} {intent} — {enumeration}", so the head carries the ranking substance and the tail is
+ * the part that can go. Where the tail is itself a list, the longest prefix that still fits is
+ * kept, so "Soil Temperature, Moisture & Water Balance" degrades to "Soil Temperature" rather
+ * than vanishing.
+ */
+
+import { clampMeta } from "./meta-description";
+
+/** " — Weathervio" — the suffix Next's title template appends to every page title. */
+export const TITLE_SUFFIX_WIDTH = 13;
+
+/** The full-title budget, suffix included. Matches the hub-view guard in title-length.test.ts. */
+export const TITLE_BUDGET = 62;
+
+/** What a per-page title (the template's "%s") may occupy. */
+export const TITLE_BODY_BUDGET = TITLE_BUDGET - TITLE_SUFFIX_WIDTH;
+
+/**
+ * Rendered width in "Latin character" units. CJK ideographs, kana, Hangul and full-width
+ * punctuation are about twice as wide as a Latin letter, so counting `.length` would let a
+ * Japanese title run to double the pixels of an English one before this clamp noticed.
+ */
+export function titleWidth(s: string): number {
+  let w = 0;
+  for (const ch of s) {
+    const c = ch.codePointAt(0)!;
+    const wide =
+      (c >= 0x1100 && c <= 0x115f) || // Hangul Jamo
+      (c >= 0x2e80 && c <= 0xa4cf) || // CJK radicals … Yi
+      (c >= 0xac00 && c <= 0xd7a3) || // Hangul syllables
+      (c >= 0xf900 && c <= 0xfaff) || // CJK compatibility ideographs
+      (c >= 0xfe30 && c <= 0xfe6f) || // CJK compatibility forms
+      (c >= 0xff00 && c <= 0xff60) || // full-width forms
+      (c >= 0xffe0 && c <= 0xffe6) ||
+      (c >= 0x20000 && c <= 0x3fffd); // CJK extension planes
+    w += wide ? 2 : 1;
+  }
+  return w;
+}
+
+/** The separators the title templates use between head and descriptive tail. */
+const SEPARATORS = [" — ", " – ", " · ", " - "];
+/** Where a descriptive tail may be cut short — list boundaries, never mid-phrase. */
+const TAIL_BREAKS = [", ", " & ", " und ", " y ", "、", " · "];
+
+/**
+ * Clamp one title body (the part BEFORE Next appends " — Weathervio").
+ *
+ * Returns the input unchanged when it fits, or when it has no separator to cut at — a title
+ * that is one long phrase is left to Google's own ellipsis rather than butchered here.
+ */
+export function clampTitle(title: string, max = TITLE_BODY_BUDGET): string {
+  const s = title.trim();
+  if (titleWidth(s) <= max) return s;
+
+  // The FIRST separator: everything before it is entity + intent, which must survive.
+  let cut = -1;
+  let sepLen = 0;
+  for (const sep of SEPARATORS) {
+    const i = s.indexOf(sep);
+    if (i > 0 && (cut === -1 || i < cut)) {
+      cut = i;
+      sepLen = sep.length;
+    }
+  }
+  if (cut === -1) return s; // nothing structural to drop — leave it alone
+
+  const head = s.slice(0, cut);
+  const sep = s.slice(cut, cut + sepLen);
+  const tail = s.slice(cut + sepLen);
+  // Head alone is already at or over budget: the tail can only make it worse.
+  if (titleWidth(head) + titleWidth(sep) >= max) return head;
+
+  // Keep the longest list-prefix of the tail that still fits.
+  const room = max - titleWidth(head) - titleWidth(sep);
+  if (titleWidth(tail) <= room) return s; // (unreachable in practice; kept for total correctness)
+  let best = "";
+  for (const brk of TAIL_BREAKS) {
+    let idx = tail.indexOf(brk);
+    while (idx > 0) {
+      const candidate = tail.slice(0, idx);
+      if (titleWidth(candidate) <= room && candidate.length > best.length) best = candidate;
+      idx = tail.indexOf(brk, idx + 1);
+    }
+  }
+  return best ? `${head}${sep}${best}` : head;
+}
+
+/** True when `key` names a page title, i.e. the value should go through clampTitle. */
+export function isTitleKey(key: string): boolean {
+  return /metaTitle$/i.test(key);
+}
+
+/** True when `key` names a meta description. */
+export function isDescriptionKey(key: string): boolean {
+  return /metaDesc(ription)?$/i.test(key);
+}
+
+/**
+ * Clamp a localized string when its KEY says it is a title or a meta description. Every per-view
+ * locale accessor ends with this, so the rule lives in one place and a new vertical inherits it by
+ * using the same key convention (`*.metaTitle` / `*.metaDesc`) rather than by anyone remembering
+ * to opt in.
+ *
+ * The description side matters for the same reason and was missed the same way: `clampMeta` and
+ * its 160-character budget exist and are well tested, but only the routes that build their
+ * description through `composeMetaDesc` ever reached them. The rest went out raw — measured live
+ * 25.08.2026: 19% of a 99-URL sample over 160 characters, /climate-risk/<city> at 246,
+ * /climate/<city>/heat-risk at 241, /air-quality-history/<city> at 225. Everything past ~160 is
+ * cut by Google mid-word anyway; cutting it here at a word boundary is strictly better.
+ */
+export function maybeClampTitle(key: string, value: string): string {
+  if (isTitleKey(key)) return clampTitle(value);
+  if (isDescriptionKey(key)) return clampMeta(value);
+  return value;
+}

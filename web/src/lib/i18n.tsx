@@ -234,10 +234,22 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   const routeSeg = (pathname ?? "").split("/")[1] ?? "";
   const [code, setCodeState] = useState(() => (SUPPORTED.has(routeSeg) ? routeSeg : "en"));
 
-  // Serialized per-locale dictionaries (client). Seeded synchronously from the page so a
-  // /<lang>/ page hydrates from the EXACT strings the server rendered; extended on demand
-  // when the visitor switches to a language that was not seeded (fetched once from
-  // /api/i18n/<code> and remembered). The server render sees {} and uses the static tables.
+  // The ROUTE language's dictionary, handed down as hydration data by the root layout. It is
+  // available during SSR *and* in the first client render, which is what makes it a better seed
+  // than the DOM island it replaced: the island could only be read after mount, so the server
+  // render resolved nothing and every lookup fell through to the shell table. Reading it here
+  // requires RouteDictProvider to sit ABOVE this provider — see RootDocument, where it does.
+  const routeDict = useContext(RouteDictCtx);
+
+  // Serialized per-locale dictionaries (client). Seeded synchronously from the DOM so a page
+  // hydrates from the EXACT strings the server rendered; extended on demand when the visitor
+  // switches to a language that was not seeded (fetched once from /api/i18n/<code>).
+  //
+  // The ROUTE language is deliberately NOT copied in here. It arrives as context, which already
+  // updates on navigation and is already correct during SSR — mirroring it into state would need
+  // an effect to keep the two in sync, and reading it in the lookup below costs nothing. It used
+  // to be a <script data-wv-i18n> island as well, which meant the same ~45 KB shipped three times
+  // per language, per page (raw island + the island inside the RSC flight payload + the prop).
   const [dicts, setDicts] = useState<Record<string, Dict>>(() => readSeededDicts());
 
   // Lazy-load a locale's dict when it becomes active and was not seeded — a client-side
@@ -329,19 +341,26 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     // the always-seeded `en` (universal fallback), then the raw key. mergedDict() carries EVERY
     // key STRINGS+EXTRA define for a locale and the i18n-coverage tests keep every locale complete,
     // so `en` guarantees no key ever renders blank even before a lazily-fetched language arrives.
-    // `dicts` is read from the DOM and is therefore EMPTY during SSR — every lookup then
-    // falls through to `?? key`. Two fallbacks repair that, and they sit in different places
-    // for a structural reason:
-    //   • SHELL_DICT (here) covers the app shell — nav, footer, search, a11y labels — which
-    //     renders ABOVE the /<lang>/ layout and so has no route dictionary in scope at all.
-    //   • the ROUTE dictionary covers page content and is applied in useLocale(), because
-    //     RouteDictProvider is a DESCENDANT of this provider: useContext would always read
-    //     null at this position, so a fallback here could never see it.
-    // Without both, the server shipped raw keys ("nav.overview", "about.h1") as visible text.
+    // During SSR `dicts` now holds the ROUTE language (from RouteDictCtx, which sits above this
+    // provider); the ISLAND-read entries are still empty there, because they come out of a DOM
+    // that does not exist yet. Two further fallbacks stay in place:
+    //   • SHELL_DICT (here) covers the app shell — nav, footer, search, a11y labels — for the
+    //     case where no route dictionary is in scope at all (the error / not-found shells).
+    //   • the ROUTE dictionary is ALSO applied in useLocale(), which is the position where a
+    //     nested provider's dictionary would win; keeping both costs nothing and means neither
+    //     path can regress alone.
+    // Without them, the server shipped raw keys ("nav.overview", "about.h1") as visible text.
+    // The route dictionary is consulted at each step of the chain rather than merged into `dicts`,
+    // so it participates in the same precedence order without needing to be state.
+    const fromRoute = (loc: string, key: string) =>
+      routeDict && routeDict.locale === loc ? routeDict.dict[key] : undefined;
     const t = (key: string) =>
-      dicts[code]?.[key] ?? dicts[base]?.[key] ?? dicts.en?.[key] ?? shellString(code, key) ?? key;
+      dicts[code]?.[key] ?? fromRoute(code, key) ??
+      dicts[base]?.[key] ?? fromRoute(base, key) ??
+      dicts.en?.[key] ?? fromRoute("en", key) ??
+      shellString(code, key) ?? key;
     return { code, locale, setCode, t, tag: localeTag(code) };
-  }, [code, dicts]);
+  }, [code, dicts, routeDict]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
@@ -397,7 +416,7 @@ function useLocaleInner(): LocaleState | null {
       ...ctx,
       t: (key: string) => {
         const v = inner(key);
-        return v === key ? (routeDict[key] ?? key) : v;
+        return v === key ? (routeDict.dict[key] ?? key) : v;
       },
     };
   }, [ctx, routeDict]);

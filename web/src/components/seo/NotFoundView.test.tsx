@@ -37,18 +37,21 @@ describe("NotFoundView — overview is the default landing for invalid paths / 4
     expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("404");
   });
 
-  it("redirects to the language overview route (/<lang>) after the beat", () => {
+  it("redirects to the language overview route after the beat", () => {
     renderNF();
     expect(replace).not.toHaveBeenCalled(); // not immediate — the 404 is shown first
     act(() => vi.advanceTimersByTime(2500));
     expect(replace).toHaveBeenCalledTimes(1);
-    expect(replace).toHaveBeenCalledWith("/en"); // default locale → prefixed overview
+    // English is the UN-PREFIXED tree, so its overview is "/" and not "/en". A /en/… URL
+    // answers 200 and cross-canonicalises, i.e. it is a crawlable duplicate of the canonical
+    // one — localePath stopped emitting them site-wide, and this is the 404 shell's share of it.
+    expect(replace).toHaveBeenCalledWith("/");
   });
 
-  it("offers the overview as the first onward link, prefixed with the locale", () => {
+  it("offers the overview as the first onward link, at the canonical URL for the locale", () => {
     renderNF();
     const overview = screen.getByRole("link", { name: /overview|dashboard/i });
-    expect(overview.getAttribute("href")).toBe("/en");
+    expect(overview.getAttribute("href")).toBe("/");
   });
 
   it("does not redirect if it unmounts before the timer fires (no stray navigation)", () => {

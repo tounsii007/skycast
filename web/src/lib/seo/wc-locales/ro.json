@@ -487,6 +487,14 @@
     "leadCity": "Cel mai mare pericol de incendiu din Australia chiar acum este la {city}, cu un scor de pericol de incendiu de {value}. Pe măsură ce căldura, vântul și uscăciunea se combină, acest clasament în timp real listează cele {count} locuri cu cele mai periculoase condiții de incendiu, actualizat din oră în oră.",
     "leadEmpty": "Unde este pericolul de incendiu cel mai mare în Australia acum — sud-estul sau interiorul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Sydney, Adelaide, Canberra, Perth și altele după scorul de pericol de incendiu."
   },
+  "fire-weather-chile": {
+    "title": "Pericol de incendiu în Chile — clasament în timp real",
+    "label": "Chile",
+    "metaTitle": "Pericol de incendiu în Chile — cel mai mare risc de incendii acum",
+    "metaDesc": "Clasament în timp real al pericolului de incendiu în Chile: unde vremea favorizează cel mai mult focurile acum, din valea centrală până în sudul plantațiilor, orar.",
+    "leadCity": "Cel mai mare pericol de incendiu din Chile este chiar acum la {city}, cu un scor de pericol de incendiu de {value}. Când puelche, vântul uscat, coboară din Anzi în valea centrală și ajunge la plantațiile de pin și eucalipt din Biobío și La Araucanía, acest clasament în timp real listează cele {count} locuri cu vremea cea mai periculoasă, actualizat din oră în oră.",
+    "leadEmpty": "Unde este cel mai mare pericol de incendiu în Chile acum — în valea centrală sau în centura de plantații din sud? Odată sosite măsurătorile, acest clasament ordonează Santiago, Valparaíso, Concepción, Temuco și altele după scorul de pericol de incendiu."
+  },
   "fire-weather-greece": {
     "title": "Pericol de incendiu în Grecia — clasament în timp real",
     "label": "Grecia",

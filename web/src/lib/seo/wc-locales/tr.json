@@ -487,6 +487,14 @@
     "leadCity": "Avustralya'da şu an en yüksek yangın tehlikesi {city}, yangın-hava puanı {value}. Sıcak, rüzgâr ve kuraklık birleşirken bu canlı sıralama, yangın havasının en tehlikeli olduğu {count} yeri saat başı güncelleyerek listeler.",
     "leadEmpty": "Avustralya'da yangın tehlikesi şu an en yüksek nerede — güneydoğuda mı, iç kesimlerde mi? Ölçümler geldiğinde bu canlı sıralama Sydney, Adelaide, Canberra, Perth ve daha fazlasını yangın-hava puanına göre dizer."
   },
+  "fire-weather-chile": {
+    "title": "Şili'de Yangın Havası — Canlı Sıralama",
+    "label": "Şili",
+    "metaTitle": "Şili'de yangın havası — en yüksek yangın tehlikesi canlı",
+    "metaDesc": "Şili'de yangın tehlikesinin canlı sıralaması: havanın şu anda yangını en çok körüklediği yerler, orta vadiden güneydeki plantasyonlara, saat başı güncellenir.",
+    "leadCity": "Şili'de şu an en yüksek yangın tehlikesi {city}, yangın-hava puanı {value}. Kuru puelche And Dağları'ndan orta vadiye indiğinde ve Biobío ile La Araucanía'nın çam ve okaliptüs plantasyonlarına ulaştığında, bu canlı sıralama yangın havasının en tehlikeli olduğu {count} yeri saat başı güncelleyerek listeler.",
+    "leadEmpty": "Şili'de yangın tehlikesi şu an nerede en yüksek — orta vadide mi, güneydeki plantasyon kuşağında mı? Ölçümler ulaştığında bu canlı sıralama Santiago, Valparaíso, Concepción, Temuco ve diğerlerini yangın-hava puanına göre dizer."
+  },
   "fire-weather-greece": {
     "title": "Yunanistan'da Yangın Havası — Canlı Sıralama",
     "label": "Yunanistan",

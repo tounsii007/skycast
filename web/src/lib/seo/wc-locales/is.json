@@ -479,6 +479,14 @@
     "leadCity": "Mesta eldhættan í Ástralíu núna er við {city}, með eldveðurstigið {value}. Þegar hiti, vindur og þurrkur leggjast á eitt telur þessi beina röðun {count} staði með hættulegasta eldveðrið, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er eldhættan mest í Ástralíu núna — í suðaustri eða innlandinu? Þegar mælingar berast raðar þessi beina röðun Sydney, Adelaide, Canberra, Perth og fleirum eftir eldveðurstigi."
   },
+  "fire-weather-chile": {
+    "title": "Gróðureldahætta í Chile — bein röðun",
+    "label": "Chile",
+    "metaTitle": "Gróðureldahætta í Chile — mesta eldhættan í beinni",
+    "metaDesc": "Bein röðun á gróðureldahættu í Chile: hvar veðrið ýtir mest undir elda núna, frá miðdalnum suður í plantekrurnar, uppfærð á klukkustundar fresti.",
+    "leadCity": "Mesta eldhættan í Chile núna er við {city}, með eldveðurstigið {value}. Þegar þurr puelche-vindurinn fellur niður úr Andesfjöllum í miðdalinn og nær furu- og tröllatrjáaplantekrunum í Biobío og Araucanía telur þessi beina röðun {count} staði með hættulegasta eldveðrið, uppfærð á klukkustundar fresti.",
+    "leadEmpty": "Hvar er eldhættan mest í Chile núna — í miðdalnum eða í plantekrubeltinu í suðri? Þegar mælingar berast raðar þessi röðun Santiago, Valparaíso, Concepción, Temuco og fleiri stöðum eftir eldveðurstigi."
+  },
   "fire-weather-greece": {
     "title": "Gróðureldahætta í Grikklandi — bein röðun",
     "label": "Grikkland",

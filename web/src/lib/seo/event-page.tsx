@@ -41,6 +41,7 @@ import { OktoberfestView } from "@/components/seo/OktoberfestView";
 import { currentEdition, THERESIENWIESE, OKTOBERFEST_FACTS, BAVARIA_PLACES, type FestPlaceLink } from "@/lib/seo/oktoberfest";
 import { getFestWeather } from "@/lib/oktoberfest-server";
 import { dsVars } from "@/lib/seo/dataset-variables";
+import { clampTitle } from "./title-clamp";
 
 const round = (n: number) => Math.round(n);
 const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
@@ -151,7 +152,9 @@ export async function eventMetadata(slug: string, lang: PageLang): Promise<Metad
   const city = localizedCity(e.primary.city, lang);
   const country = localizedCountry(e.countryCode, lang, e.country);
   const dates = editionLabel(ed, lang);
-  const title = interp(m.titleTpl, { name, city, country, dates });
+  // Event names are long ("Formula 1 Japanese Grand Prix 2027"), so the descriptive tail is
+  // what has to give — measured at 87 characters live before the clamp. See title-clamp.ts.
+  const title = clampTitle(interp(m.titleTpl, { name, city, country, dates }));
   const description = interp(m.descTpl, { name, city, country, dates });
 
   const images = [{ url: eventOgImageUrl(e, ed, lang, name, city, country, dates), width: 1200, height: 630, alt: title }];

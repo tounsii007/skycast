@@ -7,15 +7,26 @@
  * them during hydration. That caused a text hydration mismatch (React #418) on every page
  * load AND showed crawlers placeholder keys instead of real copy and anchor text.
  *
- * THE TREE SHAPE IS THE WHOLE POINT — an earlier attempt put the fallback in LocaleProvider
- * and shipped green tests that nested <RouteDictProvider><LocaleProvider>, which is the
- * REVERSE of the real app. Production proved it inert: RouteDictProvider is mounted by the
- * /<lang>/ layout and is therefore a DESCENDANT of LocaleProvider, so the provider can never
- * read it. These tests mirror the real nesting:
+ * THE TREE SHAPE IS THE WHOLE POINT, and it has changed once already — so it is spelled out
+ * here and asserted below rather than assumed. An early attempt put the fallback in
+ * LocaleProvider and shipped green tests that nested <RouteDictProvider><LocaleProvider>,
+ * which was then the REVERSE of the real app: RouteDictProvider was mounted by the /<lang>/
+ * layout, i.e. BELOW LocaleProvider, so the provider could never read it and the fix was inert
+ * in production.
  *
- *   root layout → <Providers>            (LocaleProvider)
- *                   <AppShell>           (nav/footer — OUTSIDE the localized subtree)
- *                     {children} → [lang]/layout → <RouteDictProvider>  (page content)
+ * Since v1.20.63 there is no nested [lang] layout — both trees have their own ROOT layout and
+ * both mount RouteDictProvider in RootDocument, so the constraint that forced the old order is
+ * gone. It is now deliberately the OUTER provider, which is what lets LocaleProvider seed its
+ * per-locale map from the same data instead of from a second <script data-wv-i18n> island of
+ * identical bytes (the dictionary used to ship three times per page):
+ *
+ *   root layout → <RouteDictProvider>        (the route language's dictionary)
+ *                   <Providers>              (LocaleProvider — seeds itself from it)
+ *                     <AppShell>             (nav/footer)
+ *                       {children}           (page content)
+ *
+ * The shell position still matters, but for a different case: the error / not-found shells can
+ * render OUTSIDE RouteDictProvider entirely, and SHELL_DICT is what covers them.
  *
  * They assert against renderToStaticMarkup — the ACTUAL server render — because a
  * Testing-Library render runs mount effects that resolve the locale and hide this state.
@@ -41,19 +52,19 @@ function Probe() {
 
 const DE = { "nav.overview": "Wetterübersicht", "about.h1": "Über uns" };
 
-/** Server render with the REAL nesting: LocaleProvider outermost, RouteDictProvider inside. */
-function ssrPageContent(path: string, dict: Record<string, string>): string {
+/** Server render with the REAL nesting: RouteDictProvider outermost, LocaleProvider inside. */
+function ssrPageContent(path: string, dict: Record<string, string>, locale = path.split("/")[1] ?? "en"): string {
   mockPathname.mockReturnValue(path);
   return renderToStaticMarkup(
-    <LocaleProvider>
-      <RouteDictProvider dict={dict}>
+    <RouteDictProvider locale={locale} dict={dict}>
+      <LocaleProvider>
         <Probe />
-      </RouteDictProvider>
-    </LocaleProvider>,
+      </LocaleProvider>
+    </RouteDictProvider>,
   );
 }
 
-/** Server render of SHELL-position content: inside LocaleProvider, OUTSIDE the route dict. */
+/** Server render with NO route dictionary at all — the error / not-found shells. */
 function ssrShell(path: string): string {
   mockPathname.mockReturnValue(path);
   return renderToStaticMarkup(
@@ -87,10 +98,10 @@ describe("SSR of a localized route — page content (inside the /<lang>/ subtree
   });
 });
 
-describe("SSR outside the localized subtree (shell position)", () => {
-  // AppShell's nav/footer render ABOVE [lang]/layout, so no route dictionary is in scope.
-  // SHELL_DICT covers exactly this position — without it the entire navigation shipped as
-  // raw keys, which is what crawlers read as the site's anchor text.
+describe("SSR with no route dictionary in scope (error / not-found shells)", () => {
+  // Next renders these outside the root layout's provider tree, so no route dictionary is in
+  // scope. SHELL_DICT covers exactly this position — without it the entire navigation shipped
+  // as raw keys, which is what crawlers read as the site's anchor text.
   it("translates shell keys from SHELL_DICT even with no route dictionary", () => {
     const html = ssrShell("/de/about");
     expect(html).toContain("Wetterübersicht");

@@ -487,6 +487,14 @@
     "leadCity": "Die höchste Waldbrandgefahr in Australien herrscht derzeit in {city}, mit einem Waldbrandwetter-Wert von {value}. Wenn Hitze, Wind und Trockenheit zusammenkommen, führt dieses Live-Ranking die {count} Orte mit dem gefährlichsten Waldbrandwetter auf, stündlich aktualisiert.",
     "leadEmpty": "Wo ist die Waldbrandgefahr in Australien gerade am höchsten — im Südosten oder im Landesinneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Sydney, Adelaide, Canberra, Perth und weitere nach Waldbrandwetter-Wert."
   },
+  "fire-weather-chile": {
+    "title": "Waldbrandwetter in Chile — Live-Ranking",
+    "label": "Chile",
+    "metaTitle": "Waldbrandwetter in Chile — höchste Waldbrandgefahr live",
+    "metaDesc": "Live-Ranking der Waldbrandgefahr in Chile: wo das Wetter Brände gerade am stärksten begünstigt, vom Zentraltal bis in den Plantagensüden, stündlich aktualisiert.",
+    "leadCity": "Die höchste Waldbrandgefahr in Chile herrscht derzeit in {city}, mit einem Waldbrandwetter-Wert von {value}. Wenn der trockene Puelche von den Anden ins Zentraltal fällt und die Kiefern- und Eukalyptusplantagen von Biobío und La Araucanía erreicht, führt dieses Live-Ranking die {count} Orte mit dem gefährlichsten Brandwetter auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist die Waldbrandgefahr in Chile gerade am größten — im Zentraltal oder im Plantagengürtel des Südens? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Santiago, Valparaíso, Concepción, Temuco und mehr nach dem Waldbrandwetter-Wert."
+  },
   "fire-weather-greece": {
     "title": "Waldbrandwetter in Griechenland — Live-Ranking",
     "label": "Griechenland",

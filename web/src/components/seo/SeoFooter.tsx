@@ -1,26 +1,25 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
-import Link from "next/link";
-import { useLocale } from "@/lib/i18n";
-import { localePath } from "@/lib/seo-url";
+// Site-wide SEO footer + crawl bridge into the ~1.15M-page weather tree — the SERVER half.
+//
+// It resolves every label and href for the ROUTE language and hands the result to
+// SeoFooterView (the client half), which does nothing but rotate which slice of each pool is
+// shown. That split is the whole point of this file: the four helpers used below —
+// hubStrings, bestTimeStrings, legalT and localizedCity/Country — are thin functions over very
+// fat per-language tables (~1.5 MB of source between them), and importing them from a
+// "use client" module put all of it in the client bundle of EVERY page, because the footer is
+// on every page. Measured on the live site before the split: 1.19 MB of compressed JS per city
+// page, the three largest chunks being the beach-hub locale table, the exonym table and the
+// country-name table. On the server these tables cost nothing per request — they are already
+// resident, and only the ~100 resolved strings travel.
+//
+// Light by design — NO import from locations.ts (the 50MB dataset).
 import { legalT } from "@/lib/legal-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { countrySlugFromCode } from "@/lib/slug";
+import { tstr } from "@/lib/i18n-server";
 import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { SEO_LANGS } from "@/lib/seo/i18n-seo";
-
-/**
- * Site-wide SEO footer + crawl bridge into the ~1.15M-page weather tree. Now a CLIENT
- * component so it can (a) localize every label to the app language and (b) ROTATE which
- * cities/countries it surfaces on each refresh / view change, so the footer feels alive
- * and — over repeated crawls — exposes MORE of the tree. The initial (SSR) render is a
- * stable slice (deterministic crawl bridge); the rotation kicks in client-side. Links to
- * localized routes (weather / country) are prefixed with the SEO locale when the app
- * language has one. Light by design — NO import from locations.ts (the 50MB dataset).
- */
+import { SeoFooterView, type FooterLink, type SeoFooterData } from "./SeoFooterView";
 
 // City pool — {English name (for localizedCity), canonical EN path}. Rotated 10-at-a-time,
 // so a bigger pool means more of the tree surfaces across refreshes/crawls.
@@ -77,130 +76,96 @@ const COMPARE_POOL: Array<[string, string, string]> = [
   ["Berlin", "Munich", "berlin-vs-munich"], ["Los Angeles", "Miami", "los-angeles-vs-miami"],
 ];
 
-function Column({ title, children, wide = false }: { title: string; children: React.ReactNode; wide?: boolean }) {
-  return (
-    // `wide` (the Explore column): below the 3-col breakpoint it spans BOTH columns
-    // and lays its links out in 2 sub-columns, so the footer reads as one balanced
-    // block instead of a lopsided second tier with an empty cell beside it.
-    <div className={wide ? "col-span-2 sm:col-span-1" : undefined}>
-      <h2 className="text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{title}</h2>
-      <ul className={wide ? "mt-3 grid grid-cols-2 gap-x-5 gap-y-1.5 sm:block sm:space-y-1.5" : "mt-3 space-y-1.5"}>{children}</ul>
-    </div>
-  );
-}
-
-const FootLink = ({ href, label }: { href: string; label: string }) => (
-  <li>
-    {/* Subtle slide-on-hover for a modern footer feel (transform-only, no layout shift). */}
-    {/* The label is SERVER-authoritative. The country column runs it through localizedCountry,
-        i.e. through Intl.DisplayNames, and a browser that ships no region data for the route
-        language answers in English where the server answered natively — measured on /is/, where
-        Electron has no Icelandic ICU at all and repainted "Bandaríkin" to "United States". The
-        served text is the localized one crawlers index, so keep it and skip the check. */}
-    <Link suppressHydrationWarning href={href} className="inline-block text-ink-soft transition duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{label}</Link>
-  </li>
-);
-
-// Rotate a pool by `off`, take `n` — wraps around so every refresh shows a fresh slice.
-function rotate<T>(pool: T[], n: number, off: number): T[] {
-  const o = ((off % pool.length) + pool.length) % pool.length;
-  return pool.slice(o).concat(pool.slice(0, o)).slice(0, n);
-}
-
 const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
 
-export function SeoFooter() {
-  const loc = useLocale();
-  const pathname = usePathname();
+/** How many entries each column shows — the Explore column's length, which the others match. */
+const EXPLORE_STATIC = 8;
 
-  // `code` (route language from the URL) drives the localized link HREFs below. Labels use the
-  // provider's app-locale t() — which SSRs in English and re-localizes on the client from the
-  // per-locale seed. This footer previously forced route-language SSR via a static per-locale
-  // table (tFor), but that table IS the ~1.6 MB all-languages bundle; it now lives server-side and
-  // is seeded per page, so the footer trades route-language SSR of its boilerplate link TEXT — the
-  // HREFs stay localized, so crawl/discovery is unchanged — for dropping that table from every
-  // page's JS. The client re-localizes the text before paint, so a visitor never sees English.
-  const seg = (pathname ?? "").split("/")[1] ?? "";
-  const code = (SEO_LANGS as readonly string[]).includes(seg) ? seg : loc.code;
-  const t = loc.t;
-
-  // Localized routes exist only for the SEO languages; otherwise link the EN route.
+/**
+ * Build the footer's link data for one language. Exported so a test can assert the invariants
+ * that used to be implicit in the JSX: English never gets a language prefix (it IS the
+ * x-default surface), an SEO language prefixes every link, and no label is a raw i18n key.
+ */
+export function seoFooterData(code: string, off = 0): SeoFooterData {
+  const t = (k: string) => tstr(code, k);
+  // Localized routes exist only for the SEO languages; otherwise link the EN route. English is
+  // the un-prefixed x-default, so it deliberately gets no prefix here — see lib/seo-url.
   const seoPrefix = (SEO_LANGS as readonly string[]).includes(code) ? `/${code}` : "";
-
-  // SSR + first client render use offset 0 (stable crawl bridge / no hydration
-  // mismatch); after mount, and on every route change, pick a fresh slice.
-  const [off, setOff] = useState(0);
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => setOff(Math.floor(Math.random() * CITY_POOL.length)));
-    return () => cancelAnimationFrame(frame);
-  }, [pathname]);
-
-  const cityWeather = t("foot.cityWeather");
-  // Rotated best-time examples + city comparisons, so the Explore column also varies per
-  // refresh (fresh countries/islands + matchups each time), not just the two static links.
+  const hub = hubStrings(code);
   const bt = bestTimeStrings(code);
-  // Hrefs here are stored UN-prefixed; the render applies `seoPrefix` uniformly to the whole
-  // Explore column, so a visitor in an SEO language stays in that language when navigating on
-  // (all of these routes have a /<lang> twin) instead of dropping back to the English URL.
-  const btLinks: Array<[string, string]> = rotate(BESTTIME_POOL, 4, off).map(([cc, name, slug]) => [
-    bt("crumb", { name: cc ? localizedCountry(cc, code, name) : localizedCity(name, code) }),
-    `/best-time-to-visit/${(cc && countrySlugFromCode(cc)) || slug}`,
-  ]);
-  const cmpLinks: Array<[string, string]> = rotate(COMPARE_POOL, 2, off).map(([a, b, slug]) => [
-    `${localizedCity(a, code)} vs. ${localizedCity(b, code)}`,
-    `/weather-compare/${slug}`,
-  ]);
-  const explore: Array<[string, string]> = [
-    [t("foot.bestHiking"), "/best-weather-for-hiking"],
-    [t("foot.bestCycling"), "/best-weather-for-cycling"],
-    [t("foot.rainMap"), "/weather-maps/rain"],
-    [t("foot.tempMap"), "/weather-maps/temperature"],
-    [t("foot.windMap"), "/weather-maps/wind"],
-    [t("foot.cloudMap"), "/weather-maps/clouds"],
-    [t("foot.stormMap"), "/weather-maps/lightning"],
-    [t("foot.news"), "/weather-news/weather"],
-    ...btLinks,
-    ...cmpLinks,
-    [t("evh.heading"), "/event-weather"],
-    // The vertical index hubs (list ALL curated destinations) — better link targets
-    // than a single example slug, and localized per language.
-    [hubStrings(code)("beach.crumb"), "/beach-weather"],
-    [hubStrings(code)("ski.crumb"), "/ski-weather"],
-    [hubStrings(code)("bt.crumb"), "/best-time-to-visit"],
-  ];
-  // Show as many popular cities / countries as the Explore column has entries, so all three
-  // footer columns are the same length (balanced) instead of two short columns beside a long one.
-  // Both pools are larger than this, so the rotation still surfaces a fresh slice each refresh.
-  const colCount = explore.length;
+  const cityWeather = t("foot.cityWeather");
 
-  return (
-    <footer className="mt-8 border-t border-white/5 px-4 pb-28 pt-8 text-[13px] sm:px-6 sm:text-sm lg:pb-10" aria-label={t("foot.explore")}>
-      {/* Two compact columns on phones (was one long stack that pushed the page far past the
-          bottom bar), three on ≥sm. */}
-      <div className="mx-auto grid max-w-5xl grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3 sm:gap-8">
-        <Column title={t("foot.popularCities")}>
-          {rotate(CITY_POOL, colCount, off).map(([name, path]) => (
-            <FootLink key={path} href={`${seoPrefix}${path}`} label={interp(cityWeather, { city: localizedCity(name, code) })} />
-          ))}
-        </Column>
-        <Column title={t("foot.topCountries")}>
-          {rotate(COUNTRY_POOL, colCount, off).map(([cc, name, slug]) => (
-            <FootLink key={slug} href={`${seoPrefix}/country/${countrySlugFromCode(cc) || slug}`} label={localizedCountry(cc, code, name)} />
-          ))}
-        </Column>
-        <Column title={t("foot.explore")} wide>
-          {explore.map(([label, href]) => <FootLink key={href} href={`${seoPrefix}${href}`} label={label} />)}
-        </Column>
-      </div>
-      <div className="mx-auto mt-8 flex max-w-5xl flex-wrap gap-x-4 gap-y-1 border-t border-white/5 pt-4 text-xs text-ink-dim">
-        <Link href={localePath("/weather-countries", code)} className="inline-block transition duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{t("foot.allCountries")}</Link>
-        <Link href={localePath("/weather-cities", code)} className="inline-block transition duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{hubStrings(code)("dir.crumb")}</Link>
-        <Link href={localePath("/weather-compare", code)} className="inline-block transition duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{hubStrings(code)("cmp.crumb")}</Link>
-        <Link href={localePath("/about", code)} className="inline-block transition duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{t("foot.about")}</Link>
-        <Link href={localePath("/imprint", code)} className="inline-block transition duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{legalT(code, "foot.imprint")}</Link>
-        <Link href={localePath("/privacy", code)} className="inline-block transition duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{legalT(code, "foot.privacy")}</Link>
-        <Link href={localePath("/contact", code)} className="inline-block transition duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{legalT(code, "foot.contact")}</Link>
-      </div>
-    </footer>
-  );
+  const rot = <T,>(pool: T[], n: number): T[] => {
+    const o = ((off % pool.length) + pool.length) % pool.length;
+    return pool.slice(o).concat(pool.slice(0, o)).slice(0, n);
+  };
+
+  const btLinks: FooterLink[] = rot(BESTTIME_POOL, 4).map(([cc, name, slug]) => ({
+    l: bt("crumb", { name: cc ? localizedCountry(cc, code, name) : localizedCity(name, code) }),
+    h: `${seoPrefix}/best-time-to-visit/${(cc && countrySlugFromCode(cc)) || slug}`,
+  }));
+  const cmpLinks: FooterLink[] = rot(COMPARE_POOL, 2).map(([a, b, slug]) => ({
+    l: `${localizedCity(a, code)} vs. ${localizedCity(b, code)}`,
+    h: `${seoPrefix}/weather-compare/${slug}`,
+  }));
+
+  const explore: FooterLink[] = [
+    { l: t("foot.bestHiking"), h: "/best-weather-for-hiking" },
+    { l: t("foot.bestCycling"), h: "/best-weather-for-cycling" },
+    { l: t("foot.rainMap"), h: "/weather-maps/rain" },
+    { l: t("foot.tempMap"), h: "/weather-maps/temperature" },
+    { l: t("foot.windMap"), h: "/weather-maps/wind" },
+    { l: t("foot.cloudMap"), h: "/weather-maps/clouds" },
+    { l: t("foot.stormMap"), h: "/weather-maps/lightning" },
+    // The news HUB, not a single topic. It used to point at /weather-news/weather, which is the
+    // one topic `rankable` excludes by name — so the site's only footer entry into the news
+    // vertical was a permanently noindex page.
+    { l: t("foot.news"), h: "/weather-news" },
+  ]
+    .map((x) => ({ l: x.l, h: `${seoPrefix}${x.h}` }))
+    .concat(btLinks, cmpLinks, [
+      { l: t("evh.heading"), h: `${seoPrefix}/event-weather` },
+      // The vertical index hubs (list ALL curated destinations) — better link targets
+      // than a single example slug, and localized per language.
+      { l: hub("beach.crumb"), h: `${seoPrefix}/beach-weather` },
+      { l: hub("ski.crumb"), h: `${seoPrefix}/ski-weather` },
+      { l: hub("bt.crumb"), h: `${seoPrefix}/best-time-to-visit` },
+    ]);
+
+  // Both pools are larger than the column length, so the rotation still surfaces a fresh
+  // slice on the next crawl — the client half re-picks the offset after mount.
+  const colCount = explore.length;
+  const cities: FooterLink[] = CITY_POOL.map(([name, path]) => ({
+    l: interp(cityWeather, { city: localizedCity(name, code) }),
+    h: `${seoPrefix}${path}`,
+  }));
+  const countries: FooterLink[] = COUNTRY_POOL.map(([cc, name, slug]) => ({
+    l: localizedCountry(cc, code, name),
+    h: `${seoPrefix}/country/${countrySlugFromCode(cc) || slug}`,
+  }));
+
+  const bottom: FooterLink[] = [
+    { l: t("foot.allCountries"), h: `${seoPrefix}/weather-countries` },
+    { l: hub("dir.crumb"), h: `${seoPrefix}/weather-cities` },
+    { l: hub("cmp.crumb"), h: `${seoPrefix}/weather-compare` },
+    { l: t("foot.about"), h: `${seoPrefix}/about` },
+    { l: legalT(code, "foot.imprint"), h: `${seoPrefix}/imprint` },
+    { l: legalT(code, "foot.privacy"), h: `${seoPrefix}/privacy` },
+    { l: legalT(code, "foot.contact"), h: `${seoPrefix}/contact` },
+  ];
+
+  return {
+    titles: { cities: t("foot.popularCities"), countries: t("foot.topCountries"), explore: t("foot.explore") },
+    // Hand the client the FULL pools so rotation has something to rotate; `colCount` decides
+    // how many it renders at a time.
+    cities,
+    countries,
+    explore: explore.slice(0, Math.max(EXPLORE_STATIC, colCount)),
+    bottom,
+  };
+}
+
+/** `lang` is the ROUTE language ("en" on the un-prefixed x-default tree). */
+export function SeoFooter({ lang = "en" }: { lang?: string }) {
+  return <SeoFooterView data={seoFooterData(lang)} />;
 }

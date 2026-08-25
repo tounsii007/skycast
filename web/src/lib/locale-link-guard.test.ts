@@ -18,10 +18,21 @@ const SHELL_COMPONENTS = [
   "src/components/dashboard/TravelCard.tsx",
   "src/components/dashboard/AiCard.tsx",
   "src/components/seo/SeoFooter.tsx",
+  "src/components/seo/SeoFooterView.tsx",
   "src/components/shell/Sidebar.tsx",
   "src/components/shell/AppShell.tsx",
   "src/components/shell/TopBar.tsx",
 ];
+
+// Components that build their hrefs WITHOUT localePath, with the reason. The footer resolves
+// every href on the server (SeoFooter applies one `seoPrefix` to the whole set, so it is the
+// same decision localePath makes, taken once instead of per link) and hands finished hrefs to
+// its client half. The behaviour is asserted directly — on the OUTPUT rather than on the
+// source text — in seo/explore-localization.test.ts, which is the stronger check of the two.
+const BUILDS_HREFS_SERVER_SIDE = new Set([
+  "src/components/seo/SeoFooter.tsx",
+  "src/components/seo/SeoFooterView.tsx",
+]);
 
 const read = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8");
 
@@ -41,6 +52,19 @@ describe("localePath", () => {
   it("never double-prefixes an already localized href", () => {
     expect(localePath("/de/climate", "de")).toBe("/de/climate");
     expect(localePath("/ja/travel-weather", "de")).toBe("/ja/travel-weather");
+  });
+
+  it("never prefixes English — the un-prefixed tree IS the English surface", () => {
+    // A /en/… href answers 200 and cross-canonicalises to the un-prefixed URL, so it is a
+    // crawlable duplicate, not a dead end. Median 47 of them per page before this fix.
+    for (const code of ["en", "en-US"]) {
+      expect(localePath("/travel-weather", code)).toBe("/travel-weather");
+      expect(localePath("/", code)).toBe("/");
+      expect(localePath("/weather-copilot", code)).toBe("/weather-copilot");
+      expect(localePath("/weather/germany/berlin", code)).toBe("/weather/germany/berlin");
+    }
+    // An href that already carries a foreign prefix still survives untouched.
+    expect(localePath("/de/climate", "en")).toBe("/de/climate");
   });
 
   it("leaves external and non-path hrefs untouched", () => {
@@ -70,6 +94,7 @@ describe("app-shell components build locale-aware links", () => {
   });
 
   it.each(SHELL_COMPONENTS)("%s imports localePath when it links anywhere internal", (rel) => {
+    if (BUILDS_HREFS_SERVER_SIDE.has(rel)) return;
     const src = read(rel);
     if (!src.includes("<Link")) return; // nothing to guard
     expect(src, `${rel} links internally but never uses localePath`).toContain("localePath");

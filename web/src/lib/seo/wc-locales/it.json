@@ -487,6 +487,14 @@
     "leadCity": "In questo momento il rischio incendi più alto in Australia è a {city}, con un indice di rischio incendi di {value}. Con il combinarsi di caldo, vento e siccità, questa classifica in diretta elenca le {count} località con le condizioni più pericolose per gli incendi, aggiornata ogni ora.",
     "leadEmpty": "Dove il rischio incendi è più alto in Australia in questo momento, nel sud-est o nell'entroterra? Appena arrivano i dati, questa classifica in diretta ordina Sydney, Adelaide, Canberra, Perth e altre località per indice di rischio incendi."
   },
+  "fire-weather-chile": {
+    "title": "Rischio incendi in Cile — Classifica in diretta",
+    "label": "Cile",
+    "metaTitle": "Rischio incendi in Cile — il pericolo più alto in diretta",
+    "metaDesc": "Classifica in diretta del rischio incendi in Cile: dove il tempo favorisce di più i roghi in questo momento, dalla valle centrale al sud delle piantagioni, ogni ora.",
+    "leadCity": "In questo momento il rischio incendi più alto in Cile è a {city}, con un indice di rischio incendi di {value}. Quando il puelche secco scende dalle Ande nella valle centrale e raggiunge le piantagioni di pino ed eucalipto del Biobío e dell'Araucanía, questa classifica in diretta elenca le {count} località con il tempo più pericoloso, aggiornata ogni ora.",
+    "leadEmpty": "Dove è più alto il rischio incendi in Cile adesso — nella valle centrale o nella fascia delle piantagioni del Sud? Appena arrivano i dati, questa classifica in diretta ordina Santiago, Valparaíso, Concepción, Temuco e altre località per indice di rischio incendi."
+  },
   "fire-weather-greece": {
     "title": "Rischio incendi in Grecia — Classifica in diretta",
     "label": "Grecia",

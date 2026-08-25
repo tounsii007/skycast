@@ -3,6 +3,7 @@
 // {placeholder} interpolation. EN + DE are the hand-authored source; the rest merge in from
 // beach-locales.ts (generated). Any language present is treated as fully localized.
 import { EXTRA_LOCALES } from "./beach-locales";
+import { maybeClampTitle } from "./title-clamp";
 
 export type BeachLang = string;
 
@@ -142,6 +143,6 @@ export function beachStrings(lang: string) {
   const EN = T.en;
   return (key: string, vars?: Record<string, string | number>): string => {
     const tpl = M[key] ?? EN[key] ?? key;
-    return vars ? sub(tpl, vars) : tpl;
+    return maybeClampTitle(key, vars ? sub(tpl, vars) : tpl);
   };
 }

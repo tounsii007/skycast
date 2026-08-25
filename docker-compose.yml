@@ -176,6 +176,20 @@ services:
         NEXT_PUBLIC_WEATHERVIO_API: ${NEXT_PUBLIC_WEATHERVIO_API:-}
         # Public contact email baked into the imprint/contact mailto (inlined at build time).
         NEXT_PUBLIC_CONTACT_EMAIL: ${NEXT_PUBLIC_CONTACT_EMAIL:-}
+        # Site identity + search-engine ownership. NEXT_PUBLIC_* is substituted at BUILD time, so
+        # these have to be build args or they can never reach the bundle — which is exactly what
+        # was happening: sameAs shipped empty, the imprint had no address, and Bing got no
+        # verification tag, no matter what .env said. Empty (default) = the feature stays off and
+        # nothing is invented; see Dockerfile for the full note.
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-}
+        NEXT_PUBLIC_SITE_OPERATOR: ${NEXT_PUBLIC_SITE_OPERATOR:-}
+        NEXT_PUBLIC_SITE_ADDRESS: ${NEXT_PUBLIC_SITE_ADDRESS:-}
+        NEXT_PUBLIC_SITE_SAMEAS: ${NEXT_PUBLIC_SITE_SAMEAS:-}
+        NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION:-}
+        NEXT_PUBLIC_BING_SITE_VERIFICATION: ${NEXT_PUBLIC_BING_SITE_VERIFICATION:-}
+        # Web-Push opt-in + AirWatch origin — same build-time substitution rule.
+        NEXT_PUBLIC_VAPID_PUBLIC_KEY: ${NEXT_PUBLIC_VAPID_PUBLIC_KEY:-}
+        NEXT_PUBLIC_AIRWATCH_API: ${NEXT_PUBLIC_AIRWATCH_API:-}
         # Presence at BUILD time bakes in the shared Redis ISR cacheHandler (value need not be
         # reachable during build). Same value set at runtime below, where `redis` IS reachable.
         # Build only checks for presence; the runtime URL below carries authentication.
