@@ -1736,12 +1736,12 @@
     "leadEmpty": "Onde está a Índia mais abafada agora — nas costas ou na planície do Ganges? Assim que chegarem os dados, este ranking em direto ordena Bombaim, Calcutá, Chennai, Cochim e outras por ponto de orvalho."
   },
   "mugginess-japan": {
-    "title": "Ar abafado no Japão — Ranking de humidade em direto",
+    "title": "Ar abafado no Japão — ranking do ponto de orvalho ao vivo",
     "label": "Japão",
-    "metaTitle": "Ar abafado no Japão — onde o ar é mais opressivo em direto",
-    "metaDesc": "Ranking do ar abafado em direto no Japão: onde o ar se sente mais opressivo neste momento, pelo ponto de orvalho, atualizado de hora a hora.",
-    "leadCity": "O lugar mais abafado do Japão neste momento é {city}, com um ponto de orvalho de {value} °C. Ao longo do verão pegajoso japonês, este ranking em direto reúne as {count} cidades onde o ar é mais opressivo, atualizado de hora a hora.",
-    "leadEmpty": "Onde está o Japão mais abafado agora — na planície de Kanto ou no oeste? Assim que chegarem os dados, este ranking em direto ordena Tóquio, Osaka, Nagoya, Fukuoka e outras por ponto de orvalho."
+    "metaTitle": "Ar abafado no Japão — onde o ar pesa mais",
+    "metaDesc": "Ranking do ponto de orvalho ao vivo para o Japão: onde o ar está mais opressivo agora, das chuvas do tsuyu às noites de fim de verão que o mar mantém quentes, atualizado a cada hora.",
+    "leadCity": "Em nenhum sítio do Japão o ar pesa tanto como em {city} neste momento, com um ponto de orvalho de {value} °C. O país é abafado porque está cercado: o anticiclone do Pacífico empurra ar saturado para norte sobre a corrente de Kuroshio, e até a costa do mar do Japão, onde o föhn seca o ar ao atravessar as montanhas, vê a corrente quente de Tsushima voltar a fechar as noites. {count} cidades, reordenadas a cada hora.",
+    "leadEmpty": "Que «mushiatsui» seja uma palavra distinta de «atsui» tem razão de ser: o que tira o sono num agosto japonês é o ponto de orvalho e não o termómetro, e o mar mantém-no alto muito depois de acabarem as chuvas do tsuyu. Assim que chegarem as leituras, este ranking ao vivo coloca Tóquio, Osaca, Nagoia, Fukuoka e outras por ordem de quão opressivo está o ar."
   },
   "mugginess-panama": {
     "title": "Ar abafado no Panamá — Ranking do ponto de orvalho em direto",

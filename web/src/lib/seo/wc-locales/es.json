@@ -1720,12 +1720,12 @@
     "leadEmpty": "¿Dónde hay más bochorno en la India ahora mismo, en las costas o en la llanura del Ganges? En cuanto lleguen las mediciones, este ranking en directo ordenará Bombay, Calcuta, Chennai, Kochi y más por punto de rocío."
   },
   "mugginess-japan": {
-    "title": "Bochorno en Japón — Ranking de humedad en directo",
+    "title": "Bochorno en Japón — ranking de punto de rocío en vivo",
     "label": "Japón",
-    "metaTitle": "Bochorno en Japón: dónde es más sofocante el aire en directo",
-    "metaDesc": "Ranking de bochorno en directo para Japón: dónde resulta más sofocante el aire ahora mismo, según el punto de rocío, actualizado cada hora.",
-    "leadCity": "El lugar más bochornoso de Japón en este momento es {city}, con un punto de rocío de {value} °C. Durante el pegajoso verano japonés, este ranking en directo enumera las {count} ciudades donde el aire resulta más sofocante, actualizado cada hora.",
-    "leadEmpty": "¿Dónde hay más bochorno en Japón ahora mismo, en la llanura de Kanto o en el oeste? En cuanto lleguen las mediciones, este ranking en directo ordenará Tokio, Osaka, Nagoya, Fukuoka y más por punto de rocío."
+    "metaTitle": "Bochorno en Japón — dónde pesa más el aire",
+    "metaDesc": "Ranking del punto de rocío en vivo para Japón: dónde el aire resulta más agobiante ahora mismo, de las lluvias del tsuyu a las noches de finales de verano que el mar mantiene cálidas, actualizado cada hora.",
+    "leadCity": "En ningún lugar de Japón pesa tanto el aire como en {city} ahora mismo, con un punto de rocío de {value} °C. El país es bochornoso porque está rodeado: el anticiclón del Pacífico empuja aire saturado hacia el norte sobre la corriente de Kuroshio, y hasta la costa del mar del Japón, donde el foehn seca el aire al cruzar las montañas, ve cómo la cálida corriente de Tsushima vuelve a cerrar las noches. {count} ciudades, reordenadas cada hora.",
+    "leadEmpty": "Que «mushiatsui» sea una palabra distinta de «atsui» tiene su motivo: lo que impide dormir en un agosto japonés es el punto de rocío, no el termómetro, y el mar lo mantiene alto mucho después de que acaben las lluvias del tsuyu. En cuanto lleguen las mediciones, este ranking en vivo colocará Tokio, Osaka, Nagoya, Fukuoka y más según lo agobiante que resulte el aire."
   },
   "mugginess-panama": {
     "title": "Bochorno en Panamá — Ranking de punto de rocío en directo",

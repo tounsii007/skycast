@@ -1736,12 +1736,12 @@
     "leadEmpty": "Kde je v Indii právě teď nejdusněji — na pobřeží, nebo v Gangské nížině? Jakmile dorazí měření, tento živý žebříček seřadí města jako Bombaj, Kalkata, Čennaí či Kóčin podle rosného bodu."
   },
   "mugginess-japan": {
-    "title": "Dusno v Japonsku — živý žebříček vlhkosti",
+    "title": "Dusno v Japonsku — žebříček rosného bodu živě",
     "label": "Japonsko",
-    "metaTitle": "Dusno v Japonsku — kde je vzduch nejtíživější",
-    "metaDesc": "Živý žebříček dusna pro Japonsko: kde je vzduch právě teď nejtíživější podle rosného bodu, aktualizováno každou hodinu.",
-    "leadCity": "Nejdusnějším místem v Japonsku je právě teď {city}, kde rosný bod dosahuje {value} °C. Během vlhkého japonského léta tento živý žebříček uvádí {count} měst s nejtíživějším vzduchem, aktualizováno každou hodinu.",
-    "leadEmpty": "Kde je v Japonsku právě teď nejdusněji — na planině Kantó, nebo na západě? Jakmile dorazí měření, tento živý žebříček seřadí města jako Tokio, Ósaka, Nagoja či Fukuoka podle rosného bodu."
+    "metaTitle": "Dusno v Japonsku — kde vzduch tíží nejvíc",
+    "metaDesc": "Živý žebříček rosného bodu pro Japonsko: kde je vzduch právě teď nejdusnější, od dešťů cuju po pozdně letní noci, které moře drží teplé, aktualizováno každou hodinu.",
+    "leadCity": "Nikde v Japonsku vzduch právě netíží tak jako ve městě {city}: rosný bod {value} °C. Země je dusná proto, že je obklopená — tichomořská tlaková výše žene nasycený vzduch na sever nad proudem Kuroshio a i pobřeží Japonského moře, kde fén vzduch cestou přes hory vysuší, má noci zase zavřené teplým Cušimským proudem. {count} měst, přeskupovaných každou hodinu.",
+    "leadEmpty": "To, že „mušiacui“ je samostatné slovo vedle „acui“, má důvod: japonský srpen bere spánek kvůli rosnému bodu, ne kvůli teploměru, a moře ho drží vysoko dlouho po konci dešťů cuju. Jakmile dorazí měření, tento živý žebříček seřadí Tokio, Ósaku, Nagoju, Fukuoku a další podle toho, jak dusný je vzduch."
   },
   "mugginess-panama": {
     "title": "Dusno v Panamě — živý žebříček rosného bodu",

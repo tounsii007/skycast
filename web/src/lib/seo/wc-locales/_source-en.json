@@ -1736,12 +1736,12 @@
     "leadEmpty": "Where is India muggiest right now — the coasts or the Gangetic plain? Once readings arrive, this live ranking sorts Mumbai, Kolkata, Chennai, Kochi and more by dew point."
   },
   "mugginess-japan": {
-    "title": "Mugginess in Japan — Live Humidity Ranking",
+    "title": "Mugginess in Japan — Live Dew Point Ranking",
     "label": "Japan",
-    "metaTitle": "Mugginess in Japan — where the air is most oppressive live",
-    "metaDesc": "Live mugginess ranking for Japan: where the air feels most oppressive right now, by dew point, updated hourly.",
-    "leadCity": "The muggiest place in Japan right now is {city}, with a dew point of {value} °C. Through the sticky Japanese summer, this live ranking lists the {count} cities where the air is most oppressive, updated hourly.",
-    "leadEmpty": "Where is Japan muggiest right now — the Kanto plain or the west? Once readings arrive, this live ranking sorts Tokyo, Osaka, Nagoya, Fukuoka and more by dew point."
+    "metaTitle": "Mugginess in Japan — where the air feels heaviest",
+    "metaDesc": "Live dew point ranking for Japan: where the air is most oppressive right now, from the tsuyu rains to the late-summer nights the sea keeps warm, updated hourly.",
+    "leadCity": "Nowhere in Japan feels heavier than {city} right now, with a dew point of {value} °C. The country is muggy because it is surrounded: the Pacific high drives saturated air north over the Kuroshio, and even the Sea of Japan coast, where the föhn dries the air on its way across the mountains, has the warm Tsushima Current closing the nights back in. {count} cities, re-sorted every hour.",
+    "leadEmpty": "Mushiatsui is a separate word from atsui for a reason: what makes a Japanese August hard to sleep through is the dew point rather than the thermometer, and the sea holds it high long after the tsuyu rains have ended. Once readings come in, this live ranking places Tokyo, Osaka, Nagoya, Fukuoka and more in order of how oppressive the air feels."
   },
   "mugginess-panama": {
     "title": "Muggy Air in Panama — Live Dew Point Ranking",

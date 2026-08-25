@@ -1736,12 +1736,12 @@
     "leadEmpty": "Missä Intia on tunkkaisimmillaan juuri nyt — rannikoilla vai Gangesin tasangolla? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Mumbain, Kolkatan, Chennain, Kochin ja muut kastepisteen mukaan."
   },
   "mugginess-japan": {
-    "title": "Tunkkaisuus Japanissa — reaaliaikainen kosteuslistaus",
+    "title": "Helteinen kosteus Japanissa — kastepisteen live-listaus",
     "label": "Japani",
-    "metaTitle": "Tunkkaisuus Japanissa — missä ilma on tukalinta juuri nyt",
-    "metaDesc": "Japanin reaaliaikainen tunkkaisuuslistaus: missä ilma tuntuu tukalimmalta juuri nyt kastepisteen mukaan, päivittyy tunneittain.",
-    "leadCity": "Juuri nyt Japanin tunkkaisin paikka on {city}, jonka kastepiste on {value} °C. Läpi tahmean japanilaisen kesän tämä reaaliaikainen listaus kokoaa {count} kaupunkia, joissa ilma on tukalinta, ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Japani on tunkkaisimmillaan juuri nyt — Kanton tasangolla vai lännessä? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Tokion, Osakan, Nagoyan, Fukuokan ja muut kastepisteen mukaan."
+    "metaTitle": "Helteinen kosteus Japanissa — missä ilma tuntuu raskaimmalta",
+    "metaDesc": "Japanin kastepistelistaus reaaliajassa: missä ilma on juuri nyt tukalinta, tsuyu-sateista loppukesän öihin, jotka meri pitää lämpiminä, päivittyy tunneittain.",
+    "leadCity": "Missään Japanissa ilma ei tunnu yhtä raskaalta kuin kaupungissa {city} juuri nyt: kastepiste {value} °C. Maa on tukala, koska se on saarrettu — Tyynenmeren korkeapaine työntää kylläistä ilmaa pohjoiseen Kuroshion yli, ja Japaninmeren rannikollakin, missä föhn kuivaa ilman vuorten yli tullessaan, lämmin Tsushiman virta sulkee yöt takaisin kiinni. {count} kaupunkia, järjestys uusitaan joka tunti.",
+    "leadEmpty": "Sille, että ”mushiatsui” on oma sanansa ”atsuin” rinnalla, on syy: japanilaisen elokuun unettomaksi tekee kastepiste eikä lämpömittari, ja meri pitää sen korkealla pitkään tsuyu-sateiden jälkeenkin. Heti kun mittaukset saapuvat, tämä listaus asettaa Tokion, Osakan, Nagoyan, Fukuokan ja muut sen mukaan, kuinka tukalalta ilma tuntuu."
   },
   "mugginess-panama": {
     "title": "Tunkkainen ilma Panamassa — reaaliaikainen kastepistelistaus",

@@ -1720,12 +1720,12 @@
     "leadEmpty": "Hvor er der mest lummert i Indien lige nu — ved kysterne eller på Den Gangetiske Slette? Så snart målingerne ankommer, sorterer denne live-rangliste Mumbai, Kolkata, Chennai, Kochi og flere efter dugpunkt."
   },
   "mugginess-japan": {
-    "title": "Lummerhed i Japan — live-fugtighedsrangliste",
+    "title": "Lummert i Japan — live-rangliste over dugpunktet",
     "label": "Japan",
-    "metaTitle": "Lummerhed i Japan — hvor luften er mest trykkende live",
-    "metaDesc": "Live-lummerhedsrangliste for Japan: hvor luften føles mest trykkende lige nu, målt på dugpunkt, opdateret hver time.",
-    "leadCity": "Det lummereste sted i Japan lige nu er {city} med et dugpunkt på {value} °C. Gennem den klæge japanske sommer oplister denne live-rangliste de {count} byer, hvor luften er mest trykkende, opdateret hver time.",
-    "leadEmpty": "Hvor er der mest lummert i Japan lige nu — på Kanto-sletten eller mod vest? Så snart målingerne ankommer, sorterer denne live-rangliste Tokyo, Osaka, Nagoya, Fukuoka og flere efter dugpunkt."
+    "metaTitle": "Lummert i Japan — hvor luften føles tungest",
+    "metaDesc": "Live-rangliste over dugpunktet i Japan: hvor luften er mest trykkende lige nu, fra tsuyu-regnen til sensommernætterne, som havet holder lune, opdateret hver time.",
+    "leadCity": "Ingen steder i Japan føles luften så tung som i {city} lige nu, med et dugpunkt på {value} °C. Landet er lummert, fordi det er omsluttet: Stillehavshøjtrykket driver mættet luft nordpå hen over Kuroshio, og selv kysten mod Japanske Hav, hvor fønvinden tørrer luften på vej over bjergene, får nætterne lukket til igen af den varme Tsushimastrøm. {count} byer, sorteret på ny hver time.",
+    "leadEmpty": "At »mushiatsui« er et selvstændigt ord ved siden af »atsui«, har en grund: det, der gør en japansk august søvnløs, er dugpunktet og ikke termometeret, og havet holder det højt længe efter at tsuyu-regnen er forbi. Så snart målingerne kommer ind, placerer denne live-rangliste Tokyo, Osaka, Nagoya, Fukuoka og flere efter, hvor trykkende luften føles."
   },
   "mugginess-panama": {
     "title": "Lummer luft i Panama — live-dugpunktsrangliste",

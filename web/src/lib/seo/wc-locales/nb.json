@@ -1720,12 +1720,12 @@
     "leadEmpty": "Hvor er det lummerst i India nå — kystene eller Ganges-sletta? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Mumbai, Kolkata, Chennai, Kochi og flere etter duggpunkt."
   },
   "mugginess-japan": {
-    "title": "Lummer luft i Japan — sanntids fuktighetsrangering",
+    "title": "Trykkende luft i Japan — direkte duggpunktrangering",
     "label": "Japan",
-    "metaTitle": "Lummer luft i Japan — hvor luften er mest trykkende i sanntid",
-    "metaDesc": "Sanntids rangering av lummer luft i Japan: hvor luften føles mest trykkende akkurat nå, målt ved duggpunkt, oppdatert hver time.",
-    "leadCity": "Det lummerste stedet i Japan akkurat nå er {city}, med et duggpunkt på {value} °C. Gjennom den klamme japanske sommeren lister denne sanntidsrangeringen de {count} byene der luften er mest trykkende, oppdatert hver time.",
-    "leadEmpty": "Hvor er det lummerst i Japan nå — Kanto-sletta eller vest i landet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Tokyo, Osaka, Nagoya, Fukuoka og flere etter duggpunkt."
+    "metaTitle": "Trykkende luft i Japan — hvor lufta kjennes tyngst",
+    "metaDesc": "Direkte duggpunktrangering for Japan: hvor lufta er mest trykkende nå, fra tsuyu-regnet til sensommernettene havet holder varme, oppdatert hver time.",
+    "leadCity": "Ingen steder i Japan kjennes lufta så tung som i {city} akkurat nå, med et duggpunkt på {value} °C. Landet er trykkende fordi det er omsluttet: Stillehavshøytrykket driver mettet luft nordover over Kuroshio, og selv kysten mot Japanhavet, der fønen tørker lufta på vei over fjellene, får nettene lukket igjen av den varme Tsushimastrømmen. {count} byer, omsortert hver time.",
+    "leadEmpty": "At «mushiatsui» er et eget ord ved siden av «atsui», har en grunn: det som gjør en japansk august søvnløs, er duggpunktet og ikke termometeret, og havet holder det høyt lenge etter at tsuyu-regnet er over. Så snart målingene kommer inn, setter denne rangeringen Tokyo, Osaka, Nagoya, Fukuoka og flere i rekkefølge etter hvor trykkende lufta kjennes."
   },
   "mugginess-panama": {
     "title": "Lummer luft i Panama — sanntidsrangering av duggpunkt",

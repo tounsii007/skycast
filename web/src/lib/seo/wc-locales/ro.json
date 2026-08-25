@@ -1736,12 +1736,12 @@
     "leadEmpty": "Unde este cea mai mare zăpușeală în India acum — coastele sau câmpia Gangelui? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Mumbai, Kolkata, Chennai, Kochi și altele după punctul de rouă."
   },
   "mugginess-japan": {
-    "title": "Zăpușeală în Japonia — clasament umiditate în timp real",
+    "title": "Zăpușeală în Japonia — clasament live al punctului de rouă",
     "label": "Japonia",
-    "metaTitle": "Zăpușeală în Japonia — unde aerul este cel mai apăsător acum",
-    "metaDesc": "Clasament în timp real al zăpușelii pentru Japonia: unde aerul se simte cel mai apăsător chiar acum, după punctul de rouă, actualizat din oră în oră.",
-    "leadCity": "Cel mai zăpușitor loc din Japonia chiar acum este {city}, cu un punct de rouă de {value} °C. Pe parcursul verii japoneze lipicioase, acest clasament în timp real listează cele {count} orașe unde aerul este cel mai apăsător, actualizat din oră în oră.",
-    "leadEmpty": "Unde este cea mai mare zăpușeală în Japonia acum — câmpia Kanto sau vestul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Tokyo, Osaka, Nagoya, Fukuoka și altele după punctul de rouă."
+    "metaTitle": "Zăpușeală în Japonia — unde apasă cel mai tare aerul",
+    "metaDesc": "Clasament live al punctului de rouă pentru Japonia: unde aerul este cel mai apăsător acum, de la ploile tsuyu la nopțile de sfârșit de vară pe care marea le ține calde, actualizat din oră în oră.",
+    "leadCity": "Nicăieri în Japonia aerul nu apasă mai tare decât la {city} chiar acum, cu un punct de rouă de {value} °C. Țara este înăbușitoare fiindcă este înconjurată: anticiclonul Pacificului împinge aer saturat spre nord peste curentul Kuroshio, iar chiar și coasta Mării Japoniei, unde föhnul usucă aerul trecând peste munți, își vede nopțile închise la loc de curentul cald Tsushima. {count} orașe, reordonate din oră în oră.",
+    "leadEmpty": "Faptul că «mushiatsui» este un cuvânt separat de «atsui» are un motiv: ce te ține treaz într-un august japonez este punctul de rouă, nu termometrul, iar marea îl ține sus mult după ce se termină ploile tsuyu. De îndată ce sosesc măsurătorile, clasamentul live așază Tokyo, Osaka, Nagoya, Fukuoka și altele după cât de apăsător este aerul."
   },
   "mugginess-panama": {
     "title": "Aer zăpușitor în Panama — clasament live al punctului de rouă",

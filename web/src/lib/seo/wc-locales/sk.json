@@ -1736,12 +1736,12 @@
     "leadEmpty": "Kde je v Indii teraz najdusnejšie — na pobreží, alebo v Gangskej nížine? Len čo dorazia merania, tento živý rebríček zoradí Mumbai, Kalkatu, Chennai, Kochi a ďalšie podľa rosného bodu."
   },
   "mugginess-japan": {
-    "title": "Dusno v Japonsku — živý rebríček vlhkosti",
+    "title": "Dusno v Japonsku — živý rebríček rosného bodu",
     "label": "Japonsko",
-    "metaTitle": "Dusno v Japonsku — kde je vzduch najťaživejší naživo",
-    "metaDesc": "Živý rebríček dusna pre Japonsko: kde je vzduch práve teraz najťaživejší podľa rosného bodu, aktualizované každú hodinu.",
-    "leadCity": "Najdusnejším miestom Japonska je práve {city} s rosným bodom {value} °C. Počas lepkavého japonského leta uvádza tento živý rebríček {count} miest, kde je vzduch najťaživejší, s hodinovou aktualizáciou.",
-    "leadEmpty": "Kde je v Japonsku teraz najdusnejšie — na rovine Kantó, alebo na západe? Len čo dorazia merania, tento živý rebríček zoradí Tokio, Ósaku, Nagoju, Fukuoku a ďalšie podľa rosného bodu."
+    "metaTitle": "Dusno v Japonsku — kde vzduch tlačí najviac",
+    "metaDesc": "Živý rebríček rosného bodu pre Japonsko: kde je vzduch práve teraz najdusnejší, od dažďov cuju po neskoroletné noci, ktoré more drží teplé, aktualizované každú hodinu.",
+    "leadCity": "Nikde v Japonsku vzduch práve netlačí tak ako v meste {city}: rosný bod {value} °C. Krajina je dusná, lebo je obkolesená — tichomorská tlaková výš ženie nasýtený vzduch na sever nad prúdom Kuroshio a aj pobrežie Japonského mora, kde fén vzduch cestou cez hory vysuší, má noci znovu zavreté teplým Cušimským prúdom. {count} miest, prerovnaných každú hodinu.",
+    "leadEmpty": "To, že „mušiacui“ je samostatné slovo popri „acui“, má dôvod: japonský august pripraví o spánok rosný bod, nie teplomer, a more ho drží vysoko dlho po konci dažďov cuju. Len čo prídu merania, tento živý rebríček zoradí Tokio, Osaku, Nagoju, Fukuoku a ďalšie podľa toho, aký dusný je vzduch."
   },
   "mugginess-panama": {
     "title": "Dusno v Paname — živý rebríček rosného bodu",

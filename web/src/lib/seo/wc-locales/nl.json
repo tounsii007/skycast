@@ -1736,12 +1736,12 @@
     "leadEmpty": "Waar is het in India nu het benauwdst — de kusten of de Ganges-vlakte? Zodra er metingen binnenkomen, sorteert deze live ranglijst Mumbai, Kolkata, Chennai, Kochi en meer op dauwpunt."
   },
   "mugginess-japan": {
-    "title": "Benauwdheid in Japan — live vochtigheidsranglijst",
+    "title": "Benauwdheid in Japan — live dauwpuntranglijst",
     "label": "Japan",
-    "metaTitle": "Benauwdheid in Japan — waar de lucht het drukkendst aanvoelt",
-    "metaDesc": "Live benauwdheidsranglijst voor Japan: waar de lucht op dit moment het drukkendst aanvoelt, op basis van het dauwpunt, elk uur bijgewerkt.",
-    "leadCity": "De benauwdste plek in Japan is nu {city}, met een dauwpunt van {value} °C. Tijdens de plakkerige Japanse zomer toont deze live ranglijst de {count} steden waar de lucht het drukkendst aanvoelt, elk uur bijgewerkt.",
-    "leadEmpty": "Waar is het in Japan nu het benauwdst — de Kanto-vlakte of het westen? Zodra er metingen binnenkomen, sorteert deze live ranglijst Tokio, Osaka, Nagoya, Fukuoka en meer op dauwpunt."
+    "metaTitle": "Benauwdheid in Japan — waar de lucht het zwaarst hangt",
+    "metaDesc": "Live dauwpuntranglijst voor Japan: waar de lucht nu het drukkendst is, van de tsuyu-regens tot de nazomernachten die de zee warm houdt, elk uur bijgewerkt.",
+    "leadCity": "Nergens in Japan hangt de lucht nu zo zwaar als in {city}: een dauwpunt van {value} °C. Het land is benauwd omdat het ingesloten ligt — het Pacifisch hogedrukgebied duwt verzadigde lucht noordwaarts over de Kuroshio, en zelfs aan de Japanse Zeekust, waar de föhn de lucht droogt op weg over de bergen, sluit de warme Tsushimastroom de nachten weer af. {count} steden, elk uur opnieuw gesorteerd.",
+    "leadEmpty": "Dat ‘mushiatsui’ een apart woord is naast ‘atsui’ heeft een reden: wat een Japanse augustus slapeloos maakt is het dauwpunt en niet de thermometer, en de zee houdt het hoog tot lang na het einde van de tsuyu-regens. Zodra er metingen binnenkomen, zet deze live ranglijst Tokio, Osaka, Nagoya, Fukuoka en meer op volgorde van hoe drukkend de lucht aanvoelt."
   },
   "mugginess-panama": {
     "title": "Benauwde lucht in Panama — live dauwpuntranglijst",
