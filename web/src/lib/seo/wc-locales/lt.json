@@ -2159,6 +2159,22 @@
     "leadCity": "Saulėčiausia vieta Ispanijoje šiandien — {city}, kur švietė {value} val. saulės. Nuo Andalūzijos iki centrinės plynaukštės šis tiesioginis reitingas išvardija {count} saulėčiausius šiandienos miestus ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur šiandien Ispanijoje saulėčiausia — Andalūzijoje ar pietrytinėje pakrantėje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal saulės valandas surikiuos Seviliją, Alikantę, Mursiją, Almeriją ir kitus."
   },
+  "tropical-nights-cyprus": {
+    "title": "Tropinės naktys Kipre — tiesioginė rikiuotė",
+    "label": "Kipras",
+    "metaTitle": "Tropinės naktys Kipre — kur naktys išlieka karščiausios tiesiogiai",
+    "metaDesc": "Tiesioginė tropinių naktų rikiuotė Kiprui: kur nakties minimumas šiuo metu laikosi aukščiausiai, nuo Mesaorijos lygumos iki Trodo kalnų, atnaujinama kas valandą.",
+    "leadCity": "Šilčiausia naktis Kipre šiuo metu yra mieste {city}, kur minimumas nukrenta tik iki {value} °C. Tokioje mažoje saloje jūra turėtų viską išlyginti, tačiau Mesaorijos lyguma aplink Nikosiją glūdi pakankamai giliai sausumoje, kad išvengtų jūros brizo, ir tik Trodas — pakankamai aukštas, kad žiemą išlaikytų sniegą — naktimis atvėsta patikimai. Tai {count} šilčiausios vietos, atnaujinama kas valandą.",
+    "leadEmpty": "Kur naktys Kipre šiuo metu šilčiausios — Mesaorijos lygumoje ar pakrantėje? Vos gavus matavimus, ši tiesioginė rikiuotė surikiuos Nikosiją, Limasolį, Larnaką, Pafą ir kitus pagal nakties minimumą."
+  },
+  "tropical-nights-egypt": {
+    "title": "Tropinės naktys Egipte — tiesioginė rikiuotė",
+    "label": "Egiptas",
+    "metaTitle": "Tropinės naktys Egipte — kur naktys išlieka karščiausios tiesiogiai",
+    "metaDesc": "Tiesioginė tropinių naktų rikiuotė Egiptui: kur nakties minimumas šiuo metu laikosi aukščiausiai, nuo Didžiojo Kairo iki Raudonosios jūros pakrantės, atnaujinama kas valandą.",
+    "leadCity": "Šilčiausia naktis Egipte šiuo metu yra mieste {city}, kur minimumas nukrenta tik iki {value} °C. Didysis Kairas yra ryškiausia regiono miesto šilumos sala — dvidešimt milijonų žmonių, betonas ir asfaltas, visą naktį grąžinantys dienos šilumą, — o valandos kelio atstumu plytinti atvira dykuma atvėsta staigiai. Tai {count} šilčiausios vietos, atnaujinama kas valandą.",
+    "leadEmpty": "Kur naktys Egipte šiuo metu šilčiausios — Didžiajame Kaire ar Raudonosios jūros pakrantėje? Vos gavus matavimus, ši tiesioginė rikiuotė surikiuos Kairą, Aleksandriją, Gizą, Luksorą ir kitus pagal nakties minimumą."
+  },
   "tropical-nights-france": {
     "title": "Tropinės naktys Prancūzijoje — tiesioginė rikiuotė",
     "label": "Prancūzija",
@@ -2174,6 +2190,22 @@
     "metaDesc": "Tiesioginė tropinių naktų rikiuotė Graikijai: kur nakties minimumas šiuo metu laikosi aukščiausiai, nuo Atėnų slėnio iki Egėjo jūros salų, atnaujinama kas valandą.",
     "leadCity": "Šilčiausia naktis Graikijoje šiuo metu yra mieste {city}, kur minimumas nukrenta tik iki {value} °C. Atėnų slėnį uždaro kalnai, kurie dienos karštį išlaiko dar ilgai po sutemų, ir vienintelis dalykas, patikimai jį išvėdinantis, yra meltemi. Tai {count} vietos su karščiausiomis naktimis, atnaujinama kas valandą.",
     "leadEmpty": "Kur naktys Graikijoje šiuo metu šilčiausios — Atėnų slėnyje ar Egėjo jūros salose? Vos gavus matavimus, ši tiesioginė rikiuotė surikiuos Atėnus, Salonikus, Heraklioną, Patrus ir kitus pagal nakties minimumą."
+  },
+  "tropical-nights-iraq": {
+    "title": "Tropinės naktys Irake — tiesioginė rikiuotė",
+    "label": "Irakas",
+    "metaTitle": "Tropinės naktys Irake — kur naktys išlieka karščiausios tiesiogiai",
+    "metaDesc": "Tiesioginė tropinių naktų rikiuotė Irakui: kur nakties minimumas šiuo metu laikosi aukščiausiai, nuo Šat al Arabo iki šiaurinių kalvų, atnaujinama kas valandą.",
+    "leadCity": "Šilčiausia naktis Irake šiuo metu yra mieste {city}, kur minimumas nukrenta tik iki {value} °C. Pietūs yra sunkusis šios šalies atvejis: Basra stovi ant Šat al Arabo, Įlanka visai žemupyje, ir tas vanduo neleidžia nakčiai nusileisti taip, kaip ji leidžiasi virš sausų lygumų aukštupyje. Tai {count} šilčiausios vietos, atnaujinama kas valandą.",
+    "leadEmpty": "Kur naktys Irake šiuo metu šilčiausios — prie Šat al Arabo pietuose ar lygumose aplink Bagdadą? Vos gavus matavimus, ši tiesioginė rikiuotė surikiuos Bagdadą, Basrą, Mosulą, Nadžafą ir kitus pagal nakties minimumą."
+  },
+  "tropical-nights-israel": {
+    "title": "Tropinės naktys Izraelyje — tiesioginė rikiuotė",
+    "label": "Izraelis",
+    "metaTitle": "Tropinės naktys Izraelyje — kur naktys išlieka karščiausios tiesiogiai",
+    "metaDesc": "Tiesioginė tropinių naktų rikiuotė Izraeliui: kur nakties minimumas šiuo metu laikosi aukščiausiai, nuo Viduržemio jūros pakrantės iki Jordano lūžio, atnaujinama kas valandą.",
+    "leadCity": "Šilčiausia naktis Izraelyje šiuo metu yra mieste {city}, kur minimumas nukrenta tik iki {value} °C. Šalis sutalpina tris klimatus į aštuoniasdešimt kilometrų: drėgna pakrantė, Jeruzalė aštuonių šimtų metrų aukštyje, kur naktis iš tikrųjų atvėsta, ir Jordano lūžis žemiau jūros lygio, kur ji neatvėsta. Tai {count} šilčiausios vietos, atnaujinama kas valandą.",
+    "leadEmpty": "Kur naktys Izraelyje šiuo metu šilčiausios — Viduržemio jūros pakrantėje ar Jordano lūžyje? Vos gavus matavimus, ši tiesioginė rikiuotė surikiuos Tel Avivą, Jeruzalę, Haifą, Eilatą ir kitus pagal nakties minimumą."
   },
   "tropical-nights-italy": {
     "title": "Tropinės naktys Italijoje — tiesioginis reitingas",
@@ -2199,6 +2231,14 @@
     "leadCity": "Šilčiausia naktis Portugalijoje šiuo metu yra mieste {city}, kur minimumas nukrenta tik iki {value} °C. Portugalija apverčia įprastą Viduržemio jūros vaizdą: čia šilumą išlaiko šalies vidus, nes Atlantas ir palei krantą pučianti nortada per naktį atvėsina pakrantės ruožą. Tai {count} šilčiausios vietos, atnaujinama kas valandą.",
     "leadEmpty": "Kur naktys Portugalijoje šiuo metu šilčiausios — Alentežo viduje ar Atlanto pakrantėje? Vos gavus matavimus, ši tiesioginė rikiuotė surikiuos Lisaboną, Portą, Bragą, Farą ir kitus pagal nakties minimumą."
   },
+  "tropical-nights-saudi-arabia": {
+    "title": "Tropinės naktys Saudo Arabijoje — tiesioginė rikiuotė",
+    "label": "Saudo Arabija",
+    "metaTitle": "Tropinės naktys Saudo Arabijoje — kur naktys išlieka karščiausios tiesiogiai",
+    "metaDesc": "Tiesioginė tropinių naktų rikiuotė Saudo Arabijai: kur nakties minimumas šiuo metu laikosi aukščiausiai, nuo Raudonosios jūros pakrantės iki Nedždo plynaukštės, atnaujinama kas valandą.",
+    "leadCity": "Šilčiausia naktis Saudo Arabijoje šiuo metu yra mieste {city}, kur minimumas nukrenta tik iki {value} °C. Rijadas pasiekia aukštesnę popietės temperatūrą, bet šiltesnę naktį pasilieka Džida: sausas dykumos oras sutemus atiduoda savo šilumą giedram dangui, o drėgnas Raudonosios jūros oras to negali. Tai {count} šilčiausios vietos, atnaujinama kas valandą.",
+    "leadEmpty": "Kur naktys Saudo Arabijoje šiuo metu šilčiausios — Raudonosios jūros pakrantėje ar Nedždo plynaukštėje? Vos gavus matavimus, ši tiesioginė rikiuotė surikiuos Rijadą, Džidą, Meką, Damamą ir kitus pagal nakties minimumą."
+  },
   "tropical-nights-south-korea": {
     "title": "Tropinės naktys Pietų Korėjoje — tiesioginė rikiuotė",
     "label": "Pietų Korėja",
@@ -2222,6 +2262,14 @@
     "metaDesc": "Tiesioginė tropinių naktų rikiuotė Turkijai: kur nakties minimumas šiuo metu laikosi aukščiausiai, nuo Egėjo ir Viduržemio jūros pakrančių iki Anatolijos plynaukštės, atnaujinama kas valandą.",
     "leadCity": "Šilčiausia naktis Turkijoje šiuo metu yra mieste {city}, kur minimumas nukrenta tik iki {value} °C. Šią rikiuotę lemia aukštis, o ne platuma: Egėjo ir Viduržemio jūros pakrantės išlaiko savo šilumą, o Anatolijos plynaukštė guli pakankamai aukštai, kad po sutemų ją visą atiduotų. Tai {count} šilčiausios vietos, atnaujinama kas valandą.",
     "leadEmpty": "Kur naktys Turkijoje šiuo metu šilčiausios — Viduržemio jūros pakrantėje ar Anatolijos plynaukštėje? Vos gavus matavimus, ši tiesioginė rikiuotė surikiuos Stambulą, Izmirą, Antaliją, Adaną ir kitus pagal nakties minimumą."
+  },
+  "tropical-nights-uae": {
+    "title": "Tropinės naktys Jungtiniuose Arabų Emyratuose — tiesioginė rikiuotė",
+    "label": "Jungtiniai Arabų Emyratai",
+    "metaTitle": "Tropinės naktys Emyratuose — kur naktys išlieka karščiausios tiesiogiai",
+    "metaDesc": "Tiesioginė tropinių naktų rikiuotė Jungtiniams Arabų Emyratams: kur nakties minimumas šiuo metu laikosi aukščiausiai, nuo Įlankos pakrantės iki dykumos šalies viduje, atnaujinama kas valandą.",
+    "leadCity": "Šilčiausia naktis Emyratuose šiuo metu yra mieste {city}, kur minimumas nukrenta tik iki {value} °C. Vasaros pabaigoje pati Įlanka įšyla beveik iki 34 °C, o orui virš tokio šilto vandens nėra į ką atvėsti — todėl pakrantė laiko savo naktis aukštai, o sausas šalies vidus po giedru dangumi savo šilumą išspinduliuoja. Tai {count} šilčiausios vietos, atnaujinama kas valandą.",
+    "leadEmpty": "Kur naktys Emyratuose šiuo metu šilčiausios — drėgnoje Įlankos pakrantėje ar dykumoje šalies viduje? Vos gavus matavimus, ši tiesioginė rikiuotė surikiuos Dubajų, Abu Dabį, Šardžą, Al Ainą ir kitus pagal nakties minimumą."
   },
   "uv-index-australia": {
     "title": "UV indeksas Australijoje — tiesioginis reitingas",

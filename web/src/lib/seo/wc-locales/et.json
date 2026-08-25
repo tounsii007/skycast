@@ -2159,6 +2159,22 @@
     "leadCity": "Hispaania päikselisim paik on täna {city}, kus päike on paistnud {value} h. Andaluusiast kesktasandikuni loetleb see reaalajas edetabel {count} täna päikselisimat linna, uuendatuna iga tunni tagant.",
     "leadEmpty": "Kus on Hispaanias täna kõige päikselisem — Andaluusias või kagurannikul? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Sevilla, Alicante, Murcia, Almería ja teised päikesepaistetundide järgi."
   },
+  "tropical-nights-cyprus": {
+    "title": "Troopilised ööd Küprosel — otsepingerida",
+    "label": "Küpros",
+    "metaTitle": "Troopilised ööd Küprosel — kus ööd püsivad kõige kuumemad otse",
+    "metaDesc": "Troopiliste ööde otsepingerida Küprose kohta: kus püsib öine miinimum praegu kõige kõrgemal, Mesaoria tasandikult Troodose mäestikku, uuendatakse iga tund.",
+    "leadCity": "Kõige soojem öö Küprosel on praegu linnas {city}, kus miinimum langeb ainult {value} °C-ni. Nii väikesel saarel peaks meri kõik ühtlustama, kuid Nikosia ümbruse Mesaoria tasandik asub piisavalt sisemaal, et merebriisist pääseda, ja ainult Troodos — piisavalt kõrge, et talvel lund hoida — jahtub öösel usaldusväärselt. Need on {count} kõige soojemat kohta, uuendatud iga tund.",
+    "leadEmpty": "Kus on ööd Küprosel praegu kõige soojemad — Mesaoria tasandikul või rannikul? Niipea kui mõõtmised saabuvad, järjestab see otsepingerida Nikosia, Limassoli, Larnaka, Paphose ja teised öise miinimumi järgi."
+  },
+  "tropical-nights-egypt": {
+    "title": "Troopilised ööd Egiptuses — otsepingerida",
+    "label": "Egiptus",
+    "metaTitle": "Troopilised ööd Egiptuses — kus ööd püsivad kõige kuumemad otse",
+    "metaDesc": "Troopiliste ööde otsepingerida Egiptuse kohta: kus püsib öine miinimum praegu kõige kõrgemal, Suur-Kairost Punase mere rannikuni, uuendatakse iga tund.",
+    "leadCity": "Kõige soojem öö Egiptuses on praegu linnas {city}, kus miinimum langeb ainult {value} °C-ni. Suur-Kairo on piirkonna selgeim linnasoojussaar — kakskümmend miljonit inimest, betoon ja asfalt, mis annavad päeva soojuse tagasi terve öö —, samal ajal kui tunni kaugusel avanev kõrb jahtub järsult. Need on {count} kõige soojemat kohta, uuendatud iga tund.",
+    "leadEmpty": "Kus on ööd Egiptuses praegu kõige soojemad — Suur-Kairos või Punase mere rannikul? Niipea kui mõõtmised saabuvad, järjestab see otsepingerida Kairo, Aleksandria, Giza, Luxori ja teised öise miinimumi järgi."
+  },
   "tropical-nights-france": {
     "title": "Troopilised ööd Prantsusmaal — otsepingerida",
     "label": "Prantsusmaa",
@@ -2174,6 +2190,22 @@
     "metaDesc": "Troopiliste ööde otsepingerida Kreeka kohta: kus püsib öine miinimum praegu kõige kõrgemal, Ateena nõost Egeuse mere saarteni, uuendatakse iga tund.",
     "leadCity": "Kõige soojem öö Kreekas on praegu linnas {city}, kus miinimum langeb ainult {value} °C-ni. Ateena nõgu piiravad mäed, mis hoiavad päeva kuumust sees veel kaua pärast pimedat, ja ainus, mis selle kindlalt välja tuulutab, on meltemi. Need on {count} kohta kõige kuumemate öödega, uuendatud iga tund.",
     "leadEmpty": "Kus on ööd Kreekas praegu kõige soojemad — Ateena nõos või Egeuse mere saartel? Niipea kui mõõtmised saabuvad, järjestab see otsepingerida Ateena, Thessaloníki, Irákleio, Pátra ja teised öise miinimumi järgi."
+  },
+  "tropical-nights-iraq": {
+    "title": "Troopilised ööd Iraagis — otsepingerida",
+    "label": "Iraak",
+    "metaTitle": "Troopilised ööd Iraagis — kus ööd püsivad kõige kuumemad otse",
+    "metaDesc": "Troopiliste ööde otsepingerida Iraagi kohta: kus püsib öine miinimum praegu kõige kõrgemal, Shatt al-Arabist põhjapoolsete küngasteni, uuendatakse iga tund.",
+    "leadCity": "Kõige soojem öö Iraagis on praegu linnas {city}, kus miinimum langeb ainult {value} °C-ni. Lõuna on riigi raske juhtum: Basra asub Shatt al-Arabi ääres, Laht kohe allavoolu, ja see vesi ei lase ööl langeda nii, nagu ta langeb ülesvoolu jäävate kuivade tasandike kohal. Need on {count} kõige soojemat kohta, uuendatud iga tund.",
+    "leadEmpty": "Kus on ööd Iraagis praegu kõige soojemad — lõunas Shatt al-Arabi ääres või Bagdadi ümbruse tasandikel? Niipea kui mõõtmised saabuvad, järjestab see otsepingerida Bagdadi, Basra, Mosuli, Najafi ja teised öise miinimumi järgi."
+  },
+  "tropical-nights-israel": {
+    "title": "Troopilised ööd Iisraelis — otsepingerida",
+    "label": "Iisrael",
+    "metaTitle": "Troopilised ööd Iisraelis — kus ööd püsivad kõige kuumemad otse",
+    "metaDesc": "Troopiliste ööde otsepingerida Iisraeli kohta: kus püsib öine miinimum praegu kõige kõrgemal, Vahemere rannikult Jordani lõhestusorguni, uuendatakse iga tund.",
+    "leadCity": "Kõige soojem öö Iisraelis on praegu linnas {city}, kus miinimum langeb ainult {value} °C-ni. Riik surub kolm kliimat kaheksakümnesse kilomeetrisse: niiske rannik, Jeruusalemm kaheksasaja meetri kõrgusel, kus öö tõesti jahtub, ja Jordani lõhestusorg allpool merepinda, kus ta ei jahtu. Need on {count} kõige soojemat kohta, uuendatud iga tund.",
+    "leadEmpty": "Kus on ööd Iisraelis praegu kõige soojemad — Vahemere rannikul või Jordani lõhestusorus? Niipea kui mõõtmised saabuvad, järjestab see otsepingerida Tel Avivi, Jeruusalemma, Haifa, Eilati ja teised öise miinimumi järgi."
   },
   "tropical-nights-italy": {
     "title": "Troopilised ööd Itaalias — edetabel otse",
@@ -2199,6 +2231,14 @@
     "leadCity": "Kõige soojem öö Portugalis on praegu linnas {city}, kus miinimum langeb ainult {value} °C-ni. Portugal pöörab tavapärase Vahemere mustri ümber: siin hoiab soojust sisemaa, sest Atlandi ookean ja mööda rannikut puhuv nortada jahutavad rannikuriba öö jooksul maha. Need on {count} kõige soojemat kohta, uuendatud iga tund.",
     "leadEmpty": "Kus on ööd Portugalis praegu kõige soojemad — Alentejo sisemaal või Atlandi rannikul? Niipea kui mõõtmised saabuvad, järjestab see otsepingerida Lissaboni, Porto, Braga, Faro ja teised öise miinimumi järgi."
   },
+  "tropical-nights-saudi-arabia": {
+    "title": "Troopilised ööd Saudi Araabias — otsepingerida",
+    "label": "Saudi Araabia",
+    "metaTitle": "Troopilised ööd Saudi Araabias — kus ööd püsivad kõige kuumemad otse",
+    "metaDesc": "Troopiliste ööde otsepingerida Saudi Araabia kohta: kus püsib öine miinimum praegu kõige kõrgemal, Punase mere rannikult Najdi kiltmaale, uuendatakse iga tund.",
+    "leadCity": "Kõige soojem öö Saudi Araabias on praegu linnas {city}, kus miinimum langeb ainult {value} °C-ni. Rijadis on pärastlõunane temperatuur kõrgem, kuid soojema öö jätab endale Jidda: kuiv kõrbeõhk annab pärast pimedat oma soojuse selgele taevale, niiske Punase mere õhk seda ei suuda. Need on {count} kõige soojemat kohta, uuendatud iga tund.",
+    "leadEmpty": "Kus on ööd Saudi Araabias praegu kõige soojemad — Punase mere rannikul või Najdi kiltmaal? Niipea kui mõõtmised saabuvad, järjestab see otsepingerida Rijadi, Jidda, Meka, Dammami ja teised öise miinimumi järgi."
+  },
   "tropical-nights-south-korea": {
     "title": "Troopilised ööd Lõuna-Koreas — otsepingerida",
     "label": "Lõuna-Korea",
@@ -2222,6 +2262,14 @@
     "metaDesc": "Troopiliste ööde otsepingerida Türgi kohta: kus püsib öine miinimum praegu kõige kõrgemal, Egeuse ja Vahemere rannikult Anatoolia kiltmaani, uuendatakse iga tund.",
     "leadCity": "Kõige soojem öö Türgis on praegu linnas {city}, kus miinimum langeb ainult {value} °C-ni. Selle pingerea otsustab kõrgus rohkem kui laiuskraad: Egeuse ja Vahemere rannik hoiab oma soojust, samas kui Anatoolia kiltmaa asub piisavalt kõrgel, et see pärast pimedat täies mahus tagasi anda. Need on {count} kõige soojemat kohta, uuendatud iga tund.",
     "leadEmpty": "Kus on ööd Türgis praegu kõige soojemad — Vahemere rannikul või Anatoolia kiltmaal? Niipea kui mõõtmised saabuvad, järjestab see otsepingerida Istanbuli, Izmiri, Antalya, Adana ja teised öise miinimumi järgi."
+  },
+  "tropical-nights-uae": {
+    "title": "Troopilised ööd Araabia Ühendemiraatides — otsepingerida",
+    "label": "Araabia Ühendemiraadid",
+    "metaTitle": "Troopilised ööd Emiraatides — kus ööd püsivad kõige kuumemad otse",
+    "metaDesc": "Troopiliste ööde otsepingerida Araabia Ühendemiraatide kohta: kus püsib öine miinimum praegu kõige kõrgemal, Lahe rannikult kõrbesse sisemaal, uuendatakse iga tund.",
+    "leadCity": "Kõige soojem öö Emiraatides on praegu linnas {city}, kus miinimum langeb ainult {value} °C-ni. Suve lõpuks on Laht ise ligi 34 °C ja nii sooja vee kohal oleval õhul pole midagi, mille vastu jahtuda — seepärast hoiab rannik oma öid üleval, samal ajal kui kuiv sisemaa kiirgab selge taeva all oma soojuse ära. Need on {count} kõige soojemat kohta, uuendatud iga tund.",
+    "leadEmpty": "Kus on ööd Emiraatides praegu kõige soojemad — niiskel Lahe rannikul või kõrbes sisemaal? Niipea kui mõõtmised saabuvad, järjestab see otsepingerida Dubai, Abu Dhabi, Sharjah, Al Aini ja teised öise miinimumi järgi."
   },
   "uv-index-australia": {
     "title": "UV-indeks Austraalias — edetabel reaalajas",

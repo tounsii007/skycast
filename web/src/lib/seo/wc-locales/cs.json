@@ -2159,6 +2159,22 @@
     "leadCity": "Nejslunečnějším místem ve Španělsku je dnes {city} s {value} h slunečního svitu. Od Andalusie po centrální náhorní plošinu tento živý žebříček uvádí {count} dnes nejslunečnějších měst, aktualizováno každou hodinu.",
     "leadEmpty": "Kde je ve Španělsku dnes nejslunečněji — v Andalusii, nebo na jihovýchodním pobřeží? Jakmile dorazí měření, tento živý žebříček seřadí města jako Sevilla, Alicante, Murcie či Almería podle hodin slunečního svitu."
   },
+  "tropical-nights-cyprus": {
+    "title": "Tropické noci na Kypru — žebříček živě",
+    "label": "Kypr",
+    "metaTitle": "Tropické noci na Kypru — kde noci zůstávají nejteplejší živě",
+    "metaDesc": "Živý žebříček tropických nocí pro Kypr: kde se noční minimum právě teď drží nejvýš, od Mesaorské nížiny po pohoří Troodos, aktualizováno každou hodinu.",
+    "leadCity": "Nejteplejší noc na Kypru je právě teď ve městě {city}, kde minimum klesne jen na {value} °C. Na tak malém ostrově by moře mělo všechno srovnat, jenže Mesaorská nížina kolem Nikósie leží dost hluboko ve vnitrozemí, aby unikla mořskému vánku, a jen Troodos — dost vysoký, aby v zimě udržel sníh — v noci spolehlivě chladne. Toto je {count} nejteplejších míst, aktualizováno každou hodinu.",
+    "leadEmpty": "Kde jsou noci na Kypru právě teď nejteplejší — na Mesaorské nížině, nebo na pobřeží? Jakmile dorazí měření, tento živý žebříček seřadí Nikósii, Limassol, Larnaku, Pafos a další podle nočního minima."
+  },
+  "tropical-nights-egypt": {
+    "title": "Tropické noci v Egyptě — žebříček živě",
+    "label": "Egypt",
+    "metaTitle": "Tropické noci v Egyptě — kde noci zůstávají nejteplejší živě",
+    "metaDesc": "Živý žebříček tropických nocí pro Egypt: kde se noční minimum právě teď drží nejvýš, od Velké Káhiry po pobřeží Rudého moře, aktualizováno každou hodinu.",
+    "leadCity": "Nejteplejší noc v Egyptě je právě teď ve městě {city}, kde minimum klesne jen na {value} °C. Velká Káhira je nejzřetelnější městský tepelný ostrov regionu — dvacet milionů lidí, beton a asfalt vracející denní teplo celou noc — zatímco otevřená poušť hodinu cesty odtud prudce vychladne. Toto je {count} nejteplejších míst, aktualizováno každou hodinu.",
+    "leadEmpty": "Kde jsou noci v Egyptě právě teď nejteplejší — ve Velké Káhiře, nebo na pobřeží Rudého moře? Jakmile dorazí měření, tento živý žebříček seřadí Káhiru, Alexandrii, Gízu, Luxor a další podle nočního minima."
+  },
   "tropical-nights-france": {
     "title": "Tropické noci ve Francii — žebříček živě",
     "label": "Francie",
@@ -2174,6 +2190,22 @@
     "metaDesc": "Živý žebříček tropických nocí pro Řecko: kde se noční minimum právě teď drží nejvýš, od athénské kotliny po ostrovy v Egejském moři, aktualizováno každou hodinu.",
     "leadCity": "Nejteplejší noc v Řecku je právě teď ve městě {city}, kde minimum klesne jen na {value} °C. Athénskou kotlinu uzavírají hory, které drží denní teplo dlouho po setmění, a jediné, co je spolehlivě vyvětrá, je meltemi. Toto je {count} míst s nejteplejšími nocemi, aktualizováno každou hodinu.",
     "leadEmpty": "Kde jsou noci v Řecku právě teď nejteplejší — v athénské kotlině, nebo na ostrovech v Egejském moři? Jakmile dorazí měření, tento živý žebříček seřadí Athény, Soluň, Heraklion, Patras a další podle nočního minima."
+  },
+  "tropical-nights-iraq": {
+    "title": "Tropické noci v Iráku — žebříček živě",
+    "label": "Irák",
+    "metaTitle": "Tropické noci v Iráku — kde noci zůstávají nejteplejší živě",
+    "metaDesc": "Živý žebříček tropických nocí pro Irák: kde se noční minimum právě teď drží nejvýš, od Šatt al-Arabu po severní pahorkatiny, aktualizováno každou hodinu.",
+    "leadCity": "Nejteplejší noc v Iráku je právě teď ve městě {city}, kde minimum klesne jen na {value} °C. Jih je těžký případ té země: Basra leží na Šatt al-Arabu se Zálivem hned po proudu a ta voda brání noci klesnout tak, jak klesá nad suchými pláněmi proti proudu. Toto je {count} nejteplejších míst, aktualizováno každou hodinu.",
+    "leadEmpty": "Kde jsou noci v Iráku právě teď nejteplejší — na Šatt al-Arabu na jihu, nebo na pláních kolem Bagdádu? Jakmile dorazí měření, tento živý žebříček seřadí Bagdád, Basru, Mosul, Nadžaf a další podle nočního minima."
+  },
+  "tropical-nights-israel": {
+    "title": "Tropické noci v Izraeli — žebříček živě",
+    "label": "Izrael",
+    "metaTitle": "Tropické noci v Izraeli — kde noci zůstávají nejteplejší živě",
+    "metaDesc": "Živý žebříček tropických nocí pro Izrael: kde se noční minimum právě teď drží nejvýš, od středomořského pobřeží po Jordánský příkop, aktualizováno každou hodinu.",
+    "leadCity": "Nejteplejší noc v Izraeli je právě teď ve městě {city}, kde minimum klesne jen na {value} °C. Země vměstná tři podnebí do osmdesáti kilometrů: vlhké pobřeží, Jeruzalém v osmi stech metrech, kde noc opravdu chladne, a Jordánský příkop pod hladinou moře, kde nechladne. Toto je {count} nejteplejších míst, aktualizováno každou hodinu.",
+    "leadEmpty": "Kde jsou noci v Izraeli právě teď nejteplejší — na středomořském pobřeží, nebo v Jordánském příkopu? Jakmile dorazí měření, tento živý žebříček seřadí Tel Aviv, Jeruzalém, Haifu, Ejlat a další podle nočního minima."
   },
   "tropical-nights-italy": {
     "title": "Tropické noci v Itálii — živý žebříček",
@@ -2199,6 +2231,14 @@
     "leadCity": "Nejteplejší noc v Portugalsku je právě teď ve městě {city}, kde minimum klesne jen na {value} °C. Portugalsko obrací obvyklý středomořský vzorec: teplo tu drží vnitrozemí, protože Atlantik a nortada vanoucí podél břehu pobřežní pás přes noc ochladí. Toto je {count} nejteplejších míst, aktualizováno každou hodinu.",
     "leadEmpty": "Kde jsou noci v Portugalsku právě teď nejteplejší — ve vnitrozemí Alenteja, nebo na atlantickém pobřeží? Jakmile dorazí měření, tento živý žebříček seřadí Lisabon, Porto, Bragu, Faro a další podle nočního minima."
   },
+  "tropical-nights-saudi-arabia": {
+    "title": "Tropické noci v Saúdské Arábii — žebříček živě",
+    "label": "Saúdská Arábie",
+    "metaTitle": "Tropické noci v Saúdské Arábii — kde noci zůstávají nejteplejší živě",
+    "metaDesc": "Živý žebříček tropických nocí pro Saúdskou Arábii: kde se noční minimum právě teď drží nejvýš, od pobřeží Rudého moře po náhorní plošinu Nadžd, aktualizováno každou hodinu.",
+    "leadCity": "Nejteplejší noc v Saúdské Arábii je právě teď ve městě {city}, kde minimum klesne jen na {value} °C. Rijád dosáhne vyšší odpolední teploty, ale teplejší noc si nechá Džidda: suchý pouštní vzduch po setmění odevzdá teplo jasné obloze, vlhký vzduch od Rudého moře to nedokáže. Toto je {count} nejteplejších míst, aktualizováno každou hodinu.",
+    "leadEmpty": "Kde jsou noci v Saúdské Arábii právě teď nejteplejší — na pobřeží Rudého moře, nebo na náhorní plošině Nadžd? Jakmile dorazí měření, tento živý žebříček seřadí Rijád, Džiddu, Mekku, Dammám a další podle nočního minima."
+  },
   "tropical-nights-south-korea": {
     "title": "Tropické noci v Jižní Koreji — žebříček živě",
     "label": "Jižní Korea",
@@ -2222,6 +2262,14 @@
     "metaDesc": "Živý žebříček tropických nocí pro Turecko: kde se noční minimum právě teď drží nejvýš, od egejského a středomořského pobřeží po Anatolskou náhorní plošinu, aktualizováno každou hodinu.",
     "leadCity": "Nejteplejší noc v Turecku je právě teď ve městě {city}, kde minimum klesne jen na {value} °C. O tomto žebříčku rozhoduje nadmořská výška víc než zeměpisná šířka: egejské a středomořské pobřeží si teplo udrží, zatímco Anatolská náhorní plošina leží dost vysoko na to, aby je po setmění celé vrátila. Toto je {count} nejteplejších míst, aktualizováno každou hodinu.",
     "leadEmpty": "Kde jsou noci v Turecku právě teď nejteplejší — na středomořském pobřeží, nebo na Anatolské náhorní plošině? Jakmile dorazí měření, tento živý žebříček seřadí Istanbul, Izmir, Antalyi, Adanu a další podle nočního minima."
+  },
+  "tropical-nights-uae": {
+    "title": "Tropické noci ve Spojených arabských emirátech — žebříček živě",
+    "label": "Spojené arabské emiráty",
+    "metaTitle": "Tropické noci v Emirátech — kde noci zůstávají nejteplejší živě",
+    "metaDesc": "Živý žebříček tropických nocí pro Spojené arabské emiráty: kde se noční minimum právě teď drží nejvýš, od pobřeží Zálivu po pouštní vnitrozemí, aktualizováno každou hodinu.",
+    "leadCity": "Nejteplejší noc v Emirátech je právě teď ve městě {city}, kde minimum klesne jen na {value} °C. Koncem léta má sám Záliv téměř 34 °C a vzduch nad tak teplou vodou nemá vůči čemu chladnout — proto pobřeží drží své noci vysoko, zatímco suché vnitrozemí vyzáří teplo pod jasnou oblohou. Toto je {count} nejteplejších míst, aktualizováno každou hodinu.",
+    "leadEmpty": "Kde jsou noci v Emirátech právě teď nejteplejší — na vlhkém pobřeží Zálivu, nebo v pouštním vnitrozemí? Jakmile dorazí měření, tento živý žebříček seřadí Dubaj, Abú Zabí, Šardžá, Al Ajn a další podle nočního minima."
   },
   "uv-index-australia": {
     "title": "UV index v Austrálii — živý žebříček",

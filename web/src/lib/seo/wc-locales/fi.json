@@ -2159,6 +2159,22 @@
     "leadCity": "Tänään Espanjan aurinkoisin paikka on {city}, {value} h auringonpaistetta. Andalusiasta keskiylängölle tämä reaaliaikainen listaus kokoaa {count} tämän päivän aurinkoisinta kaupunkia ja päivittyy tunneittain.",
     "leadEmpty": "Missä Espanjassa paistaa aurinkoisimmin tänään — Andalusiassa vai kaakkoisrannikolla? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Sevillan, Alicanten, Murcian, Almerían ja muut auringonpaistetuntien mukaan."
   },
+  "tropical-nights-cyprus": {
+    "title": "Trooppiset yöt Kyproksella — live-sijoitus",
+    "label": "Kypros",
+    "metaTitle": "Trooppiset yöt Kyproksella — missä yöt pysyvät kuumimpina livenä",
+    "metaDesc": "Trooppisten öiden live-sijoitus Kyprokselle: missä yön alin lämpötila pysyy juuri nyt korkeimpana, Mesaorian tasangolta Troodosvuorille, päivittyy tunneittain.",
+    "leadCity": "Lämpimin yö Kyproksella on juuri nyt kaupungissa {city}, jossa alin lämpötila laskee vain {value} °C:seen. Näin pienellä saarella meren pitäisi tasoittaa kaikki, mutta Mesaorian tasanko Nikosian ympärillä on riittävän kaukana sisämaassa väistääkseen merituulen, ja vain Troodos — riittävän korkea pitämään lunta talvella — viilenee öisin luotettavasti. Nämä ovat ne {count} lämpimintä paikkaa, päivitetty tunneittain.",
+    "leadEmpty": "Missä yöt ovat Kyproksella juuri nyt lämpimimmät — Mesaorian tasangolla vai rannikolla? Heti kun mittaukset saapuvat, tämä live-sijoitus järjestää Nikosian, Limassolin, Larnakan, Pafoksen ja muut yön alimman lämpötilan mukaan."
+  },
+  "tropical-nights-egypt": {
+    "title": "Trooppiset yöt Egyptissä — live-sijoitus",
+    "label": "Egypti",
+    "metaTitle": "Trooppiset yöt Egyptissä — missä yöt pysyvät kuumimpina livenä",
+    "metaDesc": "Trooppisten öiden live-sijoitus Egyptille: missä yön alin lämpötila pysyy juuri nyt korkeimpana, Suur-Kairosta Punaisenmeren rannikolle, päivittyy tunneittain.",
+    "leadCity": "Lämpimin yö Egyptissä on juuri nyt kaupungissa {city}, jossa alin lämpötila laskee vain {value} °C:seen. Suur-Kairo on alueen selkein kaupunkilämpösaareke — kaksikymmentä miljoonaa ihmistä, betonia ja asfalttia, jotka luovuttavat päivän lämmön koko yön — kun taas tunnin päässä avautuva autiomaa jäähtyy jyrkästi. Nämä ovat ne {count} lämpimintä paikkaa, päivitetty tunneittain.",
+    "leadEmpty": "Missä yöt ovat Egyptissä juuri nyt lämpimimmät — Suur-Kairossa vai Punaisenmeren rannikolla? Heti kun mittaukset saapuvat, tämä live-sijoitus järjestää Kairon, Aleksandrian, Gizan, Luxorin ja muut yön alimman lämpötilan mukaan."
+  },
   "tropical-nights-france": {
     "title": "Trooppiset yöt Ranskassa — live-sijoitus",
     "label": "Ranska",
@@ -2174,6 +2190,22 @@
     "metaDesc": "Trooppisten öiden live-sijoitus Kreikalle: missä yön alin lämpötila pysyy juuri nyt korkeimpana, Ateenan altaasta Egeanmeren saarille, päivittyy tunneittain.",
     "leadCity": "Lämpimin yö Kreikassa on juuri nyt kaupungissa {city}, jossa alin lämpötila laskee vain {value} °C:seen. Ateenan allasta kiertävät vuoret, jotka pitävät päivän helteen sisällään pitkälle pimeän jälkeen, ja ainoa asia, joka sen luotettavasti tuulettaa, on meltemi. Nämä ovat ne {count} paikkaa, joissa yöt ovat kuumimmat, päivitetty tunneittain.",
     "leadEmpty": "Missä yöt ovat Kreikassa juuri nyt lämpimimmät — Ateenan altaassa vai Egeanmeren saarilla? Heti kun mittaukset saapuvat, tämä live-sijoitus järjestää Ateenan, Thessalonikin, Iraklionin, Patraksen ja muut yön alimman lämpötilan mukaan."
+  },
+  "tropical-nights-iraq": {
+    "title": "Trooppiset yöt Irakissa — live-sijoitus",
+    "label": "Irak",
+    "metaTitle": "Trooppiset yöt Irakissa — missä yöt pysyvät kuumimpina livenä",
+    "metaDesc": "Trooppisten öiden live-sijoitus Irakille: missä yön alin lämpötila pysyy juuri nyt korkeimpana, Shatt al-Arabilta pohjoisen kukkuloille, päivittyy tunneittain.",
+    "leadCity": "Lämpimin yö Irakissa on juuri nyt kaupungissa {city}, jossa alin lämpötila laskee vain {value} °C:seen. Etelä on maan vaikea tapaus: Basra sijaitsee Shatt al-Arabin varrella, lahti heti alavirrassa, ja se vesi estää yötä laskemasta niin kuin se laskee ylävirran kuivilla tasangoilla. Nämä ovat ne {count} lämpimintä paikkaa, päivitetty tunneittain.",
+    "leadEmpty": "Missä yöt ovat Irakissa juuri nyt lämpimimmät — Shatt al-Arabilla etelässä vai Bagdadin ympärysten tasangoilla? Heti kun mittaukset saapuvat, tämä live-sijoitus järjestää Bagdadin, Basran, Mosulin, Najafin ja muut yön alimman lämpötilan mukaan."
+  },
+  "tropical-nights-israel": {
+    "title": "Trooppiset yöt Israelissa — live-sijoitus",
+    "label": "Israel",
+    "metaTitle": "Trooppiset yöt Israelissa — missä yöt pysyvät kuumimpina livenä",
+    "metaDesc": "Trooppisten öiden live-sijoitus Israelille: missä yön alin lämpötila pysyy juuri nyt korkeimpana, Välimeren rannikolta Jordanin hautavajoamaan, päivittyy tunneittain.",
+    "leadCity": "Lämpimin yö Israelissa on juuri nyt kaupungissa {city}, jossa alin lämpötila laskee vain {value} °C:seen. Maa puristaa kolme ilmastoa kahdeksaankymmeneen kilometriin: kostea rannikko, Jerusalem kahdeksansadan metrin korkeudessa, jossa yö todella viilenee, ja Jordanin hautavajoama merenpinnan alapuolella, jossa se ei viilene. Nämä ovat ne {count} lämpimintä paikkaa, päivitetty tunneittain.",
+    "leadEmpty": "Missä yöt ovat Israelissa juuri nyt lämpimimmät — Välimeren rannikolla vai Jordanin hautavajoamassa? Heti kun mittaukset saapuvat, tämä live-sijoitus järjestää Tel Avivin, Jerusalemin, Haifan, Eilatin ja muut yön alimman lämpötilan mukaan."
   },
   "tropical-nights-italy": {
     "title": "Trooppiset yöt Italiassa — reaaliaikainen listaus",
@@ -2199,6 +2231,14 @@
     "leadCity": "Lämpimin yö Portugalissa on juuri nyt kaupungissa {city}, jossa alin lämpötila laskee vain {value} °C:seen. Portugali kääntää tavanomaisen Välimeren kuvion päinvastaiseksi: täällä lämmön pitää sisämaa, sillä Atlantti ja rannikkoa pitkin puhaltava nortada jäähdyttävät rannikkokaistaleen yön aikana. Nämä ovat ne {count} lämpimintä paikkaa, päivitetty tunneittain.",
     "leadEmpty": "Missä yöt ovat Portugalissa juuri nyt lämpimimmät — Alentejon sisämaassa vai Atlantin rannikolla? Heti kun mittaukset saapuvat, tämä live-sijoitus järjestää Lissabonin, Porton, Bragan, Faron ja muut yön alimman lämpötilan mukaan."
   },
+  "tropical-nights-saudi-arabia": {
+    "title": "Trooppiset yöt Saudi-Arabiassa — live-sijoitus",
+    "label": "Saudi-Arabia",
+    "metaTitle": "Trooppiset yöt Saudi-Arabiassa — missä yöt pysyvät kuumimpina livenä",
+    "metaDesc": "Trooppisten öiden live-sijoitus Saudi-Arabialle: missä yön alin lämpötila pysyy juuri nyt korkeimpana, Punaisenmeren rannikolta Najdin ylängölle, päivittyy tunneittain.",
+    "leadCity": "Lämpimin yö Saudi-Arabiassa on juuri nyt kaupungissa {city}, jossa alin lämpötila laskee vain {value} °C:seen. Riad yltää korkeampaan iltapäivälämpötilaan, mutta lämpimämmän yön pitää Jidda: kuiva autiomaailma luovuttaa lämpönsä kirkkaalle taivaalle pimeän tultua, kostea Punaisenmeren ilma ei pysty siihen. Nämä ovat ne {count} lämpimintä paikkaa, päivitetty tunneittain.",
+    "leadEmpty": "Missä yöt ovat Saudi-Arabiassa juuri nyt lämpimimmät — Punaisenmeren rannikolla vai Najdin ylängöllä? Heti kun mittaukset saapuvat, tämä live-sijoitus järjestää Riadin, Jiddan, Mekan, Dammamin ja muut yön alimman lämpötilan mukaan."
+  },
   "tropical-nights-south-korea": {
     "title": "Trooppiset yöt Etelä-Koreassa — live-sijoitus",
     "label": "Etelä-Korea",
@@ -2222,6 +2262,14 @@
     "metaDesc": "Trooppisten öiden live-sijoitus Turkille: missä yön alin lämpötila pysyy juuri nyt korkeimpana, Egeanmeren ja Välimeren rannikoilta Anatolian ylängölle, päivittyy tunneittain.",
     "leadCity": "Lämpimin yö Turkissa on juuri nyt kaupungissa {city}, jossa alin lämpötila laskee vain {value} °C:seen. Tämän sijoituksen ratkaisee korkeus enemmän kuin leveysaste: Egeanmeren ja Välimeren rannikot pitävät lämpönsä, kun taas Anatolian ylänkö on riittävän korkealla antaakseen sen kokonaan takaisin pimeän tultua. Nämä ovat ne {count} lämpimintä paikkaa, päivitetty tunneittain.",
     "leadEmpty": "Missä yöt ovat Turkissa juuri nyt lämpimimmät — Välimeren rannikolla vai Anatolian ylängöllä? Heti kun mittaukset saapuvat, tämä live-sijoitus järjestää Istanbulin, Izmirin, Antalyan, Adanan ja muut yön alimman lämpötilan mukaan."
+  },
+  "tropical-nights-uae": {
+    "title": "Trooppiset yöt Arabiemiirikunnissa — live-sijoitus",
+    "label": "Arabiemiirikunnat",
+    "metaTitle": "Trooppiset yöt Emiirikunnissa — missä yöt pysyvät kuumimpina livenä",
+    "metaDesc": "Trooppisten öiden live-sijoitus Arabiemiirikunnille: missä yön alin lämpötila pysyy juuri nyt korkeimpana, Persianlahden rannikolta autiomaan sisäosiin, päivittyy tunneittain.",
+    "leadCity": "Lämpimin yö Emiirikunnissa on juuri nyt kaupungissa {city}, jossa alin lämpötila laskee vain {value} °C:seen. Loppukesästä itse lahti on lähes 34 °C, eikä näin lämpimän veden yllä olevalla ilmalla ole mitään mitä vasten jäähtyä — siksi rannikko pitää yönsä korkealla, kun taas kuiva sisämaa säteilee lämpönsä pois kirkkaan taivaan alla. Nämä ovat ne {count} lämpimintä paikkaa, päivitetty tunneittain.",
+    "leadEmpty": "Missä yöt ovat Emiirikunnissa juuri nyt lämpimimmät — kostealla Persianlahden rannikolla vai autiomaan sisäosissa? Heti kun mittaukset saapuvat, tämä live-sijoitus järjestää Dubain, Abu Dhabin, Sharjahin, Al Ainin ja muut yön alimman lämpötilan mukaan."
   },
   "uv-index-australia": {
     "title": "UV-indeksi Australiassa – reaaliaikainen lista",

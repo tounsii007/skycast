@@ -2135,6 +2135,22 @@
     "leadCity": "Sólríkasti staðurinn á Spáni í dag er {city}, með {value} klst af sólskini. Frá Andalúsíu að miðhásléttunni telur þessi beina röðun {count} sólríkustu borgirnar í dag, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er sólríkast á Spáni í dag — í Andalúsíu eða á suðausturströndinni? Þegar mælingar berast raðar þessi beina röðun Sevilla, Alicante, Murcia, Almería og fleirum eftir sólskinsstundum."
   },
+  "tropical-nights-cyprus": {
+    "title": "Hitabeltisnætur á Kýpur — bein röðun",
+    "label": "Kýpur",
+    "metaTitle": "Hitabeltisnætur á Kýpur — hvar næturnar haldast heitastar í beinni",
+    "metaDesc": "Bein röðun hitabeltisnátta fyrir Kýpur: hvar lágmarkshiti næturinnar helst hæstur núna, frá Mesaoria-sléttunni upp í Tróodos-fjöll, uppfært á klukkustundar fresti.",
+    "leadCity": "Heitasta nóttin á Kýpur núna er í {city}, þar sem lágmarkið fer aðeins niður í {value} °C. Á svo lítilli eyju ætti hafið að jafna allt út, en Mesaoria-sléttan kringum Níkósíu liggur nógu langt inni í landi til að sleppa við hafgoluna, og aðeins Tróodos — nógu hátt til að halda snjó að vetri — kólnar áreiðanlega á nóttunni. Þetta eru þeir {count} heitustu staðir, uppfært á klukkustundar fresti.",
+    "leadEmpty": "Hvar eru næturnar heitastar á Kýpur núna — á Mesaoria-sléttunni eða við ströndina? Um leið og mælingar berast raðar þessi beina röðun Níkósíu, Limassol, Larnaka, Pafos og fleirum eftir lágmarkshita næturinnar."
+  },
+  "tropical-nights-egypt": {
+    "title": "Hitabeltisnætur í Egyptalandi — bein röðun",
+    "label": "Egyptaland",
+    "metaTitle": "Hitabeltisnætur í Egyptalandi — hvar næturnar haldast heitastar í beinni",
+    "metaDesc": "Bein röðun hitabeltisnátta fyrir Egyptaland: hvar lágmarkshiti næturinnar helst hæstur núna, frá Kaíró-svæðinu að Rauðahafsströndinni, uppfært á klukkustundar fresti.",
+    "leadCity": "Heitasta nóttin í Egyptalandi núna er í {city}, þar sem lágmarkið fer aðeins niður í {value} °C. Stór-Kaíró er skýrasta borgarhitaeyja svæðisins — tuttugu milljónir manna, steypa og malbik sem skila hita dagsins alla nóttina — meðan opna eyðimörkin í klukkustundar fjarlægð kólnar snögglega. Þetta eru þeir {count} heitustu staðir, uppfært á klukkustundar fresti.",
+    "leadEmpty": "Hvar eru næturnar heitastar í Egyptalandi núna — á Kaíró-svæðinu eða við Rauðahafsströndina? Um leið og mælingar berast raðar þessi beina röðun Kaíró, Alexandríu, Gísa, Lúxor og fleirum eftir lágmarkshita næturinnar."
+  },
   "tropical-nights-france": {
     "title": "Hitabeltisnætur í Frakklandi — bein röðun",
     "label": "Frakkland",
@@ -2150,6 +2166,22 @@
     "metaDesc": "Bein röðun hitabeltisnátta fyrir Grikkland: hvar lágmarkshiti næturinnar helst hæstur núna, frá Aþenudalnum til eyjanna í Eyjahafi, uppfært á klukkustundar fresti.",
     "leadCity": "Heitasta nóttin í Grikklandi núna er í {city}, þar sem lágmarkið fer aðeins niður í {value} °C. Aþenudalurinn er umlukinn fjöllum sem halda hita dagsins inni langt fram á nótt, og það eina sem hreinsar hann áreiðanlega burt er meltemi-vindurinn. Þetta eru þeir {count} staðir með heitustu næturnar, uppfært á klukkustundar fresti.",
     "leadEmpty": "Hvar eru næturnar heitastar í Grikklandi núna — í Aþenudalnum eða á eyjunum í Eyjahafi? Um leið og mælingar berast raðar þessi beina röðun Aþenu, Þessaloníku, Heraklion, Patras og fleirum eftir lágmarkshita næturinnar."
+  },
+  "tropical-nights-iraq": {
+    "title": "Hitabeltisnætur í Írak — bein röðun",
+    "label": "Írak",
+    "metaTitle": "Hitabeltisnætur í Írak — hvar næturnar haldast heitastar í beinni",
+    "metaDesc": "Bein röðun hitabeltisnátta fyrir Írak: hvar lágmarkshiti næturinnar helst hæstur núna, frá Shatt al-Arab til hæðanna í norðri, uppfært á klukkustundar fresti.",
+    "leadCity": "Heitasta nóttin í Írak núna er í {city}, þar sem lágmarkið fer aðeins niður í {value} °C. Suðrið er erfiða tilfellið: Basra stendur við Shatt al-Arab með flóann rétt neðar, og það vatn kemur í veg fyrir að nóttin falli eins og hún gerir yfir þurru sléttunum ofar. Þetta eru þeir {count} heitustu staðir, uppfært á klukkustundar fresti.",
+    "leadEmpty": "Hvar eru næturnar heitastar í Írak núna — við Shatt al-Arab í suðri eða á sléttunum kringum Bagdad? Um leið og mælingar berast raðar þessi beina röðun Bagdad, Basra, Mósúl, Najaf og fleirum eftir lágmarkshita næturinnar."
+  },
+  "tropical-nights-israel": {
+    "title": "Hitabeltisnætur í Ísrael — bein röðun",
+    "label": "Ísrael",
+    "metaTitle": "Hitabeltisnætur í Ísrael — hvar næturnar haldast heitastar í beinni",
+    "metaDesc": "Bein röðun hitabeltisnátta fyrir Ísrael: hvar lágmarkshiti næturinnar helst hæstur núna, frá Miðjarðarhafsströndinni að Jórdansigdalnum, uppfært á klukkustundar fresti.",
+    "leadCity": "Heitasta nóttin í Ísrael núna er í {city}, þar sem lágmarkið fer aðeins niður í {value} °C. Landið þjappar þremur loftslögum á áttatíu kílómetra: raka strönd, Jerúsalem í átta hundruð metra hæð þar sem nóttin kólnar í raun, og Jórdansigdalinn undir sjávarmáli, þar sem hún gerir það ekki. Þetta eru þeir {count} heitustu staðir, uppfært á klukkustundar fresti.",
+    "leadEmpty": "Hvar eru næturnar heitastar í Ísrael núna — við Miðjarðarhafsströndina eða í Jórdansigdalnum? Um leið og mælingar berast raðar þessi beina röðun Tel Avív, Jerúsalem, Haífa, Eilat og fleirum eftir lágmarkshita næturinnar."
   },
   "tropical-nights-italy": {
     "title": "Hitabeltisnætur á Ítalíu — bein röðun",
@@ -2175,6 +2207,14 @@
     "leadCity": "Heitasta nóttin í Portúgal núna er í {city}, þar sem lágmarkið fer aðeins niður í {value} °C. Portúgal snýr við venjulegu Miðjarðarhafsmynstri: hér er það landið inn til landsins sem heldur hitanum, því Atlantshafið og nortada-vindurinn sem blæs meðfram ströndinni kæla strandlengjuna yfir nóttina. Þetta eru þeir {count} heitustu staðir, uppfært á klukkustundar fresti.",
     "leadEmpty": "Hvar eru næturnar heitastar í Portúgal núna — inn til landsins í Alentejo eða við Atlantshafsströndina? Um leið og mælingar berast raðar þessi beina röðun Lissabon, Portó, Braga, Faro og fleirum eftir lágmarkshita næturinnar."
   },
+  "tropical-nights-saudi-arabia": {
+    "title": "Hitabeltisnætur í Sádi-Arabíu — bein röðun",
+    "label": "Sádi-Arabía",
+    "metaTitle": "Hitabeltisnætur í Sádi-Arabíu — hvar næturnar haldast heitastar í beinni",
+    "metaDesc": "Bein röðun hitabeltisnátta fyrir Sádi-Arabíu: hvar lágmarkshiti næturinnar helst hæstur núna, frá Rauðahafsströndinni upp á Najd-hásléttuna, uppfært á klukkustundar fresti.",
+    "leadCity": "Heitasta nóttin í Sádi-Arabíu núna er í {city}, þar sem lágmarkið fer aðeins niður í {value} °C. Ríad nær hærri síðdegishita, en Jedda heldur heitari nóttinni: þurrt eyðimerkurloft skilar hita sínum til heiðs himins eftir sólsetur, rakt loft af Rauðahafi getur það ekki. Þetta eru þeir {count} heitustu staðir, uppfært á klukkustundar fresti.",
+    "leadEmpty": "Hvar eru næturnar heitastar í Sádi-Arabíu núna — við Rauðahafsströndina eða á Najd-hásléttunni? Um leið og mælingar berast raðar þessi beina röðun Ríad, Jedda, Mekka, Dammam og fleirum eftir lágmarkshita næturinnar."
+  },
   "tropical-nights-south-korea": {
     "title": "Hitabeltisnætur í Suður-Kóreu — bein röðun",
     "label": "Suður-Kórea",
@@ -2198,6 +2238,14 @@
     "metaDesc": "Bein röðun hitabeltisnátta fyrir Tyrkland: hvar lágmarkshiti næturinnar helst hæstur núna, frá Eyjahafs- og Miðjarðarhafsströndinni til Anatólíuhásléttunnar, uppfært á klukkustundar fresti.",
     "leadCity": "Heitasta nóttin í Tyrklandi núna er í {city}, þar sem lágmarkið fer aðeins niður í {value} °C. Hæð yfir sjó ræður þessari röðun fremur en breiddargráða: Eyjahafs- og Miðjarðarhafsströndin heldur hita sínum, en Anatólíuhásléttan liggur nógu hátt til að skila honum aftur eftir sólsetur. Þetta eru þeir {count} heitustu staðir, uppfært á klukkustundar fresti.",
     "leadEmpty": "Hvar eru næturnar heitastar í Tyrklandi núna — við Miðjarðarhafsströndina eða á Anatólíuhásléttunni? Um leið og mælingar berast raðar þessi beina röðun Istanbúl, Izmir, Antalya, Adana og fleirum eftir lágmarkshita næturinnar."
+  },
+  "tropical-nights-uae": {
+    "title": "Hitabeltisnætur í Sameinuðu arabísku furstadæmunum — bein röðun",
+    "label": "Sameinuðu arabísku furstadæmin",
+    "metaTitle": "Hitabeltisnætur í Furstadæmunum — hvar næturnar haldast heitastar í beinni",
+    "metaDesc": "Bein röðun hitabeltisnátta fyrir Sameinuðu arabísku furstadæmin: hvar lágmarkshiti næturinnar helst hæstur núna, frá Persaflóaströndinni inn í eyðimörkina, uppfært á klukkustundar fresti.",
+    "leadCity": "Heitasta nóttin í Furstadæmunum núna er í {city}, þar sem lágmarkið fer aðeins niður í {value} °C. Undir lok sumars er sjórinn í flóanum sjálfum nálægt 34 °C, og loft yfir svo heitum sjó hefur ekkert til að kólna á móti — þess vegna heldur ströndin nóttum sínum uppi meðan þurra landið inn til landsins geislar hitanum frá sér undir heiðum himni. Þetta eru þeir {count} heitustu staðir, uppfært á klukkustundar fresti.",
+    "leadEmpty": "Hvar eru næturnar heitastar í Furstadæmunum núna — við raka Persaflóaströnd eða inni í eyðimörkinni? Um leið og mælingar berast raðar þessi beina röðun Dúbaí, Abú Dabí, Sjarja, Al Ain og fleirum eftir lágmarkshita næturinnar."
   },
   "uv-index-australia": {
     "title": "UV-stuðull í Ástralíu — bein röðun",

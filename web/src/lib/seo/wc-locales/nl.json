@@ -2159,6 +2159,22 @@
     "leadCity": "De zonnigste plek in Spanje is vandaag {city}, met {value} uur zon. Van Andalusië tot het centrale plateau toont deze live ranglijst de {count} zonnigste steden van vandaag, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het in Spanje vandaag het zonnigst — Andalusië of de zuidoostkust? Zodra er metingen binnenkomen, sorteert deze live ranglijst Sevilla, Alicante, Murcia, Almería en meer op zonuren."
   },
+  "tropical-nights-cyprus": {
+    "title": "Tropennachten op Cyprus — live ranglijst",
+    "label": "Cyprus",
+    "metaTitle": "Tropennachten op Cyprus — waar de nachten live het heetst blijven",
+    "metaDesc": "Live ranglijst van tropennachten voor Cyprus: waar het nachtminimum op dit moment het hoogst blijft, van de Mesaoria-vlakte tot het Troodosgebergte, elk uur bijgewerkt.",
+    "leadCity": "De warmste nacht op Cyprus is op dit moment in {city}, waar het minimum niet verder zakt dan {value} °C. Op zo'n klein eiland zou de zee alles moeten uitvlakken, maar de Mesaoria-vlakte rond Nicosia ligt ver genoeg landinwaarts om de zeewind te ontlopen, en alleen het Troodosgebergte — hoog genoeg voor sneeuw in de winter — koelt 's nachts betrouwbaar af. Dit zijn de {count} warmste plaatsen, elk uur bijgewerkt.",
+    "leadEmpty": "Waar zijn de nachten op Cyprus nu het warmst — op de Mesaoria-vlakte of aan de kust? Zodra er metingen binnenkomen, sorteert deze live ranglijst Nicosia, Limassol, Larnaca, Paphos en meer op nachtminimum."
+  },
+  "tropical-nights-egypt": {
+    "title": "Tropennachten in Egypte — live ranglijst",
+    "label": "Egypte",
+    "metaTitle": "Tropennachten in Egypte — waar de nachten live het heetst blijven",
+    "metaDesc": "Live ranglijst van tropennachten voor Egypte: waar het nachtminimum op dit moment het hoogst blijft, van Groot-Caïro tot de Rode Zeekust, elk uur bijgewerkt.",
+    "leadCity": "De warmste nacht in Egypte is op dit moment in {city}, waar het minimum niet verder zakt dan {value} °C. Groot-Caïro is het duidelijkste stedelijke hitte-eiland van de regio — twintig miljoen mensen, beton en asfalt die de warmte van de dag de hele nacht afgeven — terwijl de open woestijn een uur verderop scherp afkoelt. Dit zijn de {count} warmste plaatsen, elk uur bijgewerkt.",
+    "leadEmpty": "Waar zijn de nachten in Egypte nu het warmst — in Groot-Caïro of aan de Rode Zeekust? Zodra er metingen binnenkomen, sorteert deze live ranglijst Caïro, Alexandrië, Gizeh, Luxor en meer op nachtminimum."
+  },
   "tropical-nights-france": {
     "title": "Tropennachten in Frankrijk — live ranglijst",
     "label": "Frankrijk",
@@ -2174,6 +2190,22 @@
     "metaDesc": "Live ranglijst van tropennachten voor Griekenland: waar het nachtminimum op dit moment het hoogst blijft, van het bekken van Athene tot de Egeïsche eilanden, elk uur bijgewerkt.",
     "leadCity": "De warmste nacht in Griekenland is op dit moment in {city}, waar het minimum niet verder zakt dan {value} °C. Het bekken van Athene wordt omringd door bergen die de warmte van de dag tot lang na zonsondergang vasthouden; alleen de meltemi ruimt die betrouwbaar op. Dit zijn de {count} plaatsen met de heetste nachten, elk uur bijgewerkt.",
     "leadEmpty": "Waar zijn de nachten in Griekenland nu het warmst — in het bekken van Athene of op de Egeïsche eilanden? Zodra er metingen binnenkomen, sorteert deze live ranglijst Athene, Thessaloniki, Heraklion, Patras en meer op nachtminimum."
+  },
+  "tropical-nights-iraq": {
+    "title": "Tropennachten in Irak — live ranglijst",
+    "label": "Irak",
+    "metaTitle": "Tropennachten in Irak — waar de nachten live het heetst blijven",
+    "metaDesc": "Live ranglijst van tropennachten voor Irak: waar het nachtminimum op dit moment het hoogst blijft, van de Sjatt al-Arab tot de noordelijke heuvels, elk uur bijgewerkt.",
+    "leadCity": "De warmste nacht in Irak is op dit moment in {city}, waar het minimum niet verder zakt dan {value} °C. Het zuiden is het lastige geval van het land: Basra ligt aan de Sjatt al-Arab met de Golf vlak stroomafwaarts, en dat water verhindert dat de nacht wegzakt zoals boven de droge vlakten stroomopwaarts. Dit zijn de {count} warmste plaatsen, elk uur bijgewerkt.",
+    "leadEmpty": "Waar zijn de nachten in Irak nu het warmst — aan de Sjatt al-Arab in het zuiden of op de vlakten rond Bagdad? Zodra er metingen binnenkomen, sorteert deze live ranglijst Bagdad, Basra, Mosoel, Najaf en meer op nachtminimum."
+  },
+  "tropical-nights-israel": {
+    "title": "Tropennachten in Israël — live ranglijst",
+    "label": "Israël",
+    "metaTitle": "Tropennachten in Israël — waar de nachten live het heetst blijven",
+    "metaDesc": "Live ranglijst van tropennachten voor Israël: waar het nachtminimum op dit moment het hoogst blijft, van de mediterrane kust tot de Jordaanslenk, elk uur bijgewerkt.",
+    "leadCity": "De warmste nacht in Israël is op dit moment in {city}, waar het minimum niet verder zakt dan {value} °C. Het land propt drie klimaten in tachtig kilometer: een vochtige kust, Jeruzalem op achthonderd meter waar de nacht werkelijk afkoelt, en de Jordaanslenk onder zeeniveau, waar dat niet gebeurt. Dit zijn de {count} warmste plaatsen, elk uur bijgewerkt.",
+    "leadEmpty": "Waar zijn de nachten in Israël nu het warmst — aan de mediterrane kust of in de Jordaanslenk? Zodra er metingen binnenkomen, sorteert deze live ranglijst Tel Aviv, Jeruzalem, Haifa, Eilat en meer op nachtminimum."
   },
   "tropical-nights-italy": {
     "title": "Tropische nachten in Italië — live ranglijst",
@@ -2199,6 +2231,14 @@
     "leadCity": "De warmste nacht in Portugal is op dit moment in {city}, waar het minimum niet verder zakt dan {value} °C. Portugal keert het gebruikelijke mediterrane patroon om: hier houdt het binnenland de warmte vast, want de Atlantische Oceaan en de nortada die langs de kust waait koelen de kuststrook 's nachts af. Dit zijn de {count} warmste plaatsen, elk uur bijgewerkt.",
     "leadEmpty": "Waar zijn de nachten in Portugal nu het warmst — in het binnenland van de Alentejo of aan de Atlantische kust? Zodra er metingen binnenkomen, sorteert deze live ranglijst Lissabon, Porto, Braga, Faro en meer op nachtminimum."
   },
+  "tropical-nights-saudi-arabia": {
+    "title": "Tropennachten in Saoedi-Arabië — live ranglijst",
+    "label": "Saoedi-Arabië",
+    "metaTitle": "Tropennachten in Saoedi-Arabië — waar de nachten live het heetst blijven",
+    "metaDesc": "Live ranglijst van tropennachten voor Saoedi-Arabië: waar het nachtminimum op dit moment het hoogst blijft, van de Rode Zeekust tot het Nadjd-plateau, elk uur bijgewerkt.",
+    "leadCity": "De warmste nacht in Saoedi-Arabië is op dit moment in {city}, waar het minimum niet verder zakt dan {value} °C. Riyad haalt de hogere middagtemperatuur, maar Djedda houdt de warmere nacht: droge woestijnlucht staat haar warmte na zonsondergang af aan een heldere hemel, vochtige Rode Zeelucht kan dat niet. Dit zijn de {count} warmste plaatsen, elk uur bijgewerkt.",
+    "leadEmpty": "Waar zijn de nachten in Saoedi-Arabië nu het warmst — aan de Rode Zeekust of op het Nadjd-plateau? Zodra er metingen binnenkomen, sorteert deze live ranglijst Riyad, Djedda, Mekka, Dammam en meer op nachtminimum."
+  },
   "tropical-nights-south-korea": {
     "title": "Tropennachten in Zuid-Korea — live ranglijst",
     "label": "Zuid-Korea",
@@ -2222,6 +2262,14 @@
     "metaDesc": "Live ranglijst van tropennachten voor Turkije: waar het nachtminimum op dit moment het hoogst blijft, van de Egeïsche en mediterrane kust tot het Anatolische plateau, elk uur bijgewerkt.",
     "leadCity": "De warmste nacht in Turkije is op dit moment in {city}, waar het minimum niet verder zakt dan {value} °C. Hoogte bepaalt deze ranglijst sterker dan breedtegraad: de Egeïsche en mediterrane kust houdt haar warmte vast, terwijl het Anatolische plateau hoog genoeg ligt om die na zonsondergang weer af te staan. Dit zijn de {count} warmste plaatsen, elk uur bijgewerkt.",
     "leadEmpty": "Waar zijn de nachten in Turkije nu het warmst — aan de mediterrane kust of op het Anatolische plateau? Zodra er metingen binnenkomen, sorteert deze live ranglijst Istanboel, Izmir, Antalya, Adana en meer op nachtminimum."
+  },
+  "tropical-nights-uae": {
+    "title": "Tropennachten in de VAE — live ranglijst",
+    "label": "Verenigde Arabische Emiraten",
+    "metaTitle": "Tropennachten in de VAE — waar de nachten live het heetst blijven",
+    "metaDesc": "Live ranglijst van tropennachten voor de Verenigde Arabische Emiraten: waar het nachtminimum op dit moment het hoogst blijft, van de Golfkust tot de woestijn in het binnenland, elk uur bijgewerkt.",
+    "leadCity": "De warmste nacht in de VAE is op dit moment in {city}, waar het minimum niet verder zakt dan {value} °C. Tegen het einde van de zomer ligt de Golf zelf tegen de 34 °C, en lucht boven water van die temperatuur heeft niets om tegen af te koelen — daarom houdt de kust haar nachten hoog terwijl het droge binnenland zijn warmte onder een heldere hemel wegstraalt. Dit zijn de {count} warmste plaatsen, elk uur bijgewerkt.",
+    "leadEmpty": "Waar zijn de nachten in de Emiraten nu het warmst — aan de vochtige Golfkust of in het woestijnbinnenland? Zodra er metingen binnenkomen, sorteert deze live ranglijst Dubai, Abu Dhabi, Sharjah, Al Ain en meer op nachtminimum."
   },
   "uv-index-australia": {
     "title": "UV-index in Australië — Live klassement",

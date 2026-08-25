@@ -2159,6 +2159,22 @@
     "leadCity": "Am sonnigsten ist es in Spanien heute in {city}, mit {value} Std. Sonnenschein. Von Andalusien bis zur zentralen Meseta führt dieses Live-Ranking die {count} sonnigsten Städte des heutigen Tages auf, stündlich aktualisiert.",
     "leadEmpty": "Wo ist es in Spanien heute am sonnigsten — in Andalusien oder an der Südostküste? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Sevilla, Alicante, Murcia, Almería und weitere nach Sonnenstunden."
   },
+  "tropical-nights-cyprus": {
+    "title": "Tropennächte auf Zypern — Live-Ranking",
+    "label": "Zypern",
+    "metaTitle": "Tropennächte auf Zypern — wo die Nächte live am heißesten bleiben",
+    "metaDesc": "Live-Tropennacht-Ranking für Zypern: wo das nächtliche Minimum gerade am höchsten bleibt, von der Mesaoria-Ebene bis ins Troodos-Gebirge, stündlich aktualisiert.",
+    "leadCity": "Die wärmste Nacht auf Zypern gibt es derzeit in {city}, wo das Minimum nur auf {value} °C fällt. Auf einer so kleinen Insel sollte das Meer eigentlich alles ausgleichen, doch die Mesaoria-Ebene um Nikosia liegt weit genug im Inneren, um dem Seewind zu entgehen, und nur das Troodos — hoch genug für Schnee im Winter — kühlt nachts verlässlich ab. Dies sind die {count} wärmsten Orte, stündlich aktualisiert.",
+    "leadEmpty": "Wo sind die Nächte auf Zypern gerade am wärmsten — in der Mesaoria-Ebene oder an der Küste? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Nikosia, Limassol, Larnaka, Paphos und weitere nach nächtlichem Minimum."
+  },
+  "tropical-nights-egypt": {
+    "title": "Tropennächte in Ägypten — Live-Ranking",
+    "label": "Ägypten",
+    "metaTitle": "Tropennächte in Ägypten — wo die Nächte live am heißesten bleiben",
+    "metaDesc": "Live-Tropennacht-Ranking für Ägypten: wo das nächtliche Minimum gerade am höchsten bleibt, von Groß-Kairo bis zur Rotmeerküste, stündlich aktualisiert.",
+    "leadCity": "Die wärmste Nacht in Ägypten gibt es derzeit in {city}, wo das Minimum nur auf {value} °C fällt. Groß-Kairo ist die deutlichste städtische Wärmeinsel der Region — zwanzig Millionen Menschen, Beton und Asphalt, die die Tageshitze die ganze Nacht abgeben —, während die offene Wüste eine Stunde entfernt scharf auskühlt. Dies sind die {count} wärmsten Orte, stündlich aktualisiert.",
+    "leadEmpty": "Wo sind die Nächte in Ägypten gerade am wärmsten — in Groß-Kairo oder an der Rotmeerküste? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Kairo, Alexandria, Gizeh, Luxor und weitere nach nächtlichem Minimum."
+  },
   "tropical-nights-france": {
     "title": "Tropennächte in Frankreich — Live-Ranking",
     "label": "Frankreich",
@@ -2174,6 +2190,22 @@
     "metaDesc": "Live-Tropennacht-Ranking für Griechenland: wo das nächtliche Minimum gerade am höchsten bleibt, vom Becken von Athen bis zu den Ägäis-Inseln, stündlich aktualisiert.",
     "leadCity": "Die wärmste Nacht in Griechenland gibt es derzeit in {city}, wo das Minimum nur auf {value} °C fällt. Das Becken von Athen ist von Bergen umschlossen, die die Tageshitze bis lange nach Sonnenuntergang festhalten; zuverlässig ausräumen kann sie nur der Meltemi. Dies sind die {count} Orte mit den heißesten Nächten, stündlich aktualisiert.",
     "leadEmpty": "Wo sind die Nächte in Griechenland gerade am wärmsten — im Becken von Athen oder auf den Ägäis-Inseln? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Athen, Thessaloniki, Heraklion, Patras und weitere nach nächtlichem Minimum."
+  },
+  "tropical-nights-iraq": {
+    "title": "Tropennächte im Irak — Live-Ranking",
+    "label": "Irak",
+    "metaTitle": "Tropennächte im Irak — wo die Nächte live am heißesten bleiben",
+    "metaDesc": "Live-Tropennacht-Ranking für den Irak: wo das nächtliche Minimum gerade am höchsten bleibt, vom Schatt al-Arab bis in die nördlichen Hügel, stündlich aktualisiert.",
+    "leadCity": "Die wärmste Nacht im Irak gibt es derzeit in {city}, wo das Minimum nur auf {value} °C fällt. Der Süden ist der schwere Fall des Landes: Basra liegt am Schatt al-Arab, den Golf gleich flussabwärts, und dieses Wasser verhindert, dass die Nacht so absinkt wie über den trockenen Ebenen weiter oben. Dies sind die {count} wärmsten Orte, stündlich aktualisiert.",
+    "leadEmpty": "Wo sind die Nächte im Irak gerade am wärmsten — am Schatt al-Arab im Süden oder in den Ebenen um Bagdad? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Bagdad, Basra, Mossul, Nadschaf und weitere nach nächtlichem Minimum."
+  },
+  "tropical-nights-israel": {
+    "title": "Tropennächte in Israel — Live-Ranking",
+    "label": "Israel",
+    "metaTitle": "Tropennächte in Israel — wo die Nächte live am heißesten bleiben",
+    "metaDesc": "Live-Tropennacht-Ranking für Israel: wo das nächtliche Minimum gerade am höchsten bleibt, von der Mittelmeerküste bis zum Jordangraben, stündlich aktualisiert.",
+    "leadCity": "Die wärmste Nacht in Israel gibt es derzeit in {city}, wo das Minimum nur auf {value} °C fällt. Das Land drängt drei Klimate auf achtzig Kilometer: schwüle Küste, Jerusalem auf achthundert Metern, wo die Nacht tatsächlich abkühlt, und der Jordangraben unter dem Meeresspiegel, wo sie es nicht tut. Dies sind die {count} wärmsten Orte, stündlich aktualisiert.",
+    "leadEmpty": "Wo sind die Nächte in Israel gerade am wärmsten — an der Mittelmeerküste oder im Jordangraben? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Tel Aviv, Jerusalem, Haifa, Eilat und weitere nach nächtlichem Minimum."
   },
   "tropical-nights-italy": {
     "title": "Tropennächte in Italien — Live-Ranking",
@@ -2199,6 +2231,14 @@
     "leadCity": "Die wärmste Nacht in Portugal gibt es derzeit in {city}, wo das Minimum nur auf {value} °C fällt. Portugal kehrt das übliche Mittelmeermuster um: Hier hält das Binnenland die Wärme, denn der Atlantik und die Nortada, die entlang der Küste weht, kühlen den Küstensaum über Nacht ab. Dies sind die {count} wärmsten Orte, stündlich aktualisiert.",
     "leadEmpty": "Wo sind die Nächte in Portugal gerade am wärmsten — im Alentejo-Binnenland oder an der Atlantikküste? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Lissabon, Porto, Braga, Faro und weitere nach nächtlichem Minimum."
   },
+  "tropical-nights-saudi-arabia": {
+    "title": "Tropennächte in Saudi-Arabien — Live-Ranking",
+    "label": "Saudi-Arabien",
+    "metaTitle": "Tropennächte in Saudi-Arabien — wo die Nächte live am heißesten bleiben",
+    "metaDesc": "Live-Tropennacht-Ranking für Saudi-Arabien: wo das nächtliche Minimum gerade am höchsten bleibt, von der Rotmeerküste bis zum Nadschd-Plateau, stündlich aktualisiert.",
+    "leadCity": "Die wärmste Nacht in Saudi-Arabien gibt es derzeit in {city}, wo das Minimum nur auf {value} °C fällt. Riad erreicht die höhere Nachmittagstemperatur, doch Dschidda behält die heißere Nacht: trockene Wüstenluft gibt ihre Wärme nach Sonnenuntergang an den klaren Himmel ab, feuchte Rotmeerluft kann das nicht. Dies sind die {count} wärmsten Orte, stündlich aktualisiert.",
+    "leadEmpty": "Wo sind die Nächte in Saudi-Arabien gerade am wärmsten — an der Rotmeerküste oder auf dem Nadschd-Plateau? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Riad, Dschidda, Mekka, Dammam und weitere nach nächtlichem Minimum."
+  },
   "tropical-nights-south-korea": {
     "title": "Tropennächte in Südkorea — Live-Ranking",
     "label": "Südkorea",
@@ -2222,6 +2262,14 @@
     "metaDesc": "Live-Tropennacht-Ranking für die Türkei: wo das nächtliche Minimum gerade am höchsten bleibt, von der Ägäis- und Mittelmeerküste bis zum anatolischen Hochland, stündlich aktualisiert.",
     "leadCity": "Die wärmste Nacht in der Türkei gibt es derzeit in {city}, wo das Minimum nur auf {value} °C fällt. Über dieses Ranking entscheidet die Höhe stärker als die geografische Breite: Die Ägäis- und Mittelmeerküste hält ihre Wärme, während das anatolische Hochland hoch genug liegt, um sie nach Sonnenuntergang wieder abzugeben. Dies sind die {count} wärmsten Orte, stündlich aktualisiert.",
     "leadEmpty": "Wo sind die Nächte in der Türkei gerade am wärmsten — an der Mittelmeerküste oder im anatolischen Hochland? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Istanbul, Izmir, Antalya, Adana und weitere nach nächtlichem Minimum."
+  },
+  "tropical-nights-uae": {
+    "title": "Tropennächte in den VAE — Live-Ranking",
+    "label": "Vereinigte Arabische Emirate",
+    "metaTitle": "Tropennächte in den VAE — wo die Nächte live am heißesten bleiben",
+    "metaDesc": "Live-Tropennacht-Ranking für die Vereinigten Arabischen Emirate: wo das nächtliche Minimum gerade am höchsten bleibt, von der Golfküste bis in die Wüste im Landesinneren, stündlich aktualisiert.",
+    "leadCity": "Die wärmste Nacht in den VAE gibt es derzeit in {city}, wo das Minimum nur auf {value} °C fällt. Im Spätsommer liegt der Golf selbst bei fast 34 °C, und Luft über so warmem Wasser hat nichts, wogegen sie abkühlen könnte — deshalb hält die Küste ihre Nächte oben, während das trockene Landesinnere seine Wärme unter klarem Himmel abstrahlt. Dies sind die {count} wärmsten Orte, stündlich aktualisiert.",
+    "leadEmpty": "Wo sind die Nächte in den Emiraten gerade am wärmsten — an der schwülen Golfküste oder im Wüsteninneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Dubai, Abu Dhabi, Sharjah, Al Ain und weitere nach nächtlichem Minimum."
   },
   "uv-index-australia": {
     "title": "UV-Index in Australien — Live-Ranking",

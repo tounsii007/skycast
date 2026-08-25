@@ -8213,6 +8213,132 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ United Arab Emirates — whole-country TROPICAL-NIGHTS ranking (country "AE", warmNight, en+ar) ═
+  {
+    slug: "tropical-nights-uae", kind: "warmNight", country: "AE", wholeCountry: true, regionSlug: "united-arab-emirates", regionEn: "United Arab Emirates", inSitemap: true,
+    copy: {
+      en: {
+        title: "Tropical Nights in the UAE — Live Ranking",
+        label: "United Arab Emirates",
+        metaTitle: "Tropical nights in the UAE — where nights stay hottest live",
+        metaDesc: "Live tropical-night ranking for the United Arab Emirates: where the overnight low stays highest right now, from the Gulf coast to the inland desert, updated hourly.",
+        lead: (d) => d.city
+          ? `The warmest night in the UAE right now is in ${d.city}, where the low only reaches ${round(d.value!)} °C. By late summer the Gulf itself is near 34 °C, and air sitting over water that warm has nothing to cool against — which is why the coast holds its nights up while the dry interior radiates its heat away under clear skies. These are the ${d.count} warmest, updated hourly.`
+          : "Where are the Emirates' nights warmest right now — the humid Gulf coast or the desert interior? Once readings arrive, this live ranking sorts Dubai, Abu Dhabi, Sharjah, Al Ain and more by overnight low.",
+      },
+      ar: {
+        title: "الليالي المدارية في الإمارات — ترتيب مباشر",
+        label: "الإمارات العربية المتحدة",
+        metaTitle: "الليالي المدارية في الإمارات — أين تبقى الليالي الأشد حرًّا مباشرة",
+        metaDesc: "ترتيب مباشر لليالي المدارية في الإمارات العربية المتحدة: أين تبقى صغرى الليل الأعلى الآن، من ساحل الخليج إلى الداخل الصحراوي، يُحدَّث كل ساعة.",
+        lead: (d) => d.city
+          ? `أشد ليلة حرارةً في الإمارات الآن في ${d.city}، حيث لا تنزل الصغرى إلا إلى ${round(d.value!)} °C. في أواخر الصيف يقترب ماء الخليج نفسه من 34 °C، والهواء فوق ماء بهذه السخونة لا يجد ما يبرد عليه — ولهذا يبقي الساحل ليله مرتفعًا بينما يشعّ الداخل الجاف حرارته تحت سماء صافية. هذه ${d.count} أشد الأماكن دفئًا، يُحدَّث كل ساعة.`
+          : "أين تكون الليالي أشد دفئًا في الإمارات الآن — على ساحل الخليج الرطب أم في الداخل الصحراوي؟ ما إن تصل القياسات، يرتّب هذا الترتيب المباشر دبي وأبوظبي والشارقة والعين وغيرها حسب صغرى الليل.",
+      },
+    },
+  },
+  // ══ Saudi Arabia — whole-country TROPICAL-NIGHTS ranking (country "SA", warmNight, en+ar) ═
+  {
+    slug: "tropical-nights-saudi-arabia", kind: "warmNight", country: "SA", wholeCountry: true, regionSlug: "saudi-arabia", regionEn: "Saudi Arabia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Tropical Nights in Saudi Arabia — Live Ranking",
+        label: "Saudi Arabia",
+        metaTitle: "Tropical nights in Saudi Arabia — where nights stay hottest live",
+        metaDesc: "Live tropical-night ranking for Saudi Arabia: where the overnight low stays highest right now, from the Red Sea coast to the Najd plateau, updated hourly.",
+        lead: (d) => d.city
+          ? `The warmest night in Saudi Arabia right now is in ${d.city}, where the low only reaches ${round(d.value!)} °C. Riyadh reaches the higher afternoon temperature, but Jeddah keeps the higher night: dry desert air sheds its heat to a clear sky after dark, while humid Red Sea air cannot. These are the ${d.count} warmest, updated hourly.`
+          : "Where are Saudi Arabia's nights warmest right now — the Red Sea coast or the Najd plateau? Once readings arrive, this live ranking sorts Riyadh, Jeddah, Mecca, Dammam and more by overnight low.",
+      },
+      ar: {
+        title: "الليالي المدارية في السعودية — ترتيب مباشر",
+        label: "السعودية",
+        metaTitle: "الليالي المدارية في السعودية — أين تبقى الليالي الأشد حرًّا مباشرة",
+        metaDesc: "ترتيب مباشر لليالي المدارية في السعودية: أين تبقى صغرى الليل الأعلى الآن، من ساحل البحر الأحمر إلى هضبة نجد، يُحدَّث كل ساعة.",
+        lead: (d) => d.city
+          ? `أشد ليلة حرارةً في السعودية الآن في ${d.city}، حيث لا تنزل الصغرى إلا إلى ${round(d.value!)} °C. تبلغ الرياض العظمى الأعلى بعد الظهر، لكن جدة تحتفظ بالليلة الأشد حرًّا: هواء الصحراء الجاف يفقد حرارته إلى سماء صافية بعد الغروب، وهواء البحر الأحمر الرطب لا يستطيع. هذه ${d.count} أشد الأماكن دفئًا، يُحدَّث كل ساعة.`
+          : "أين تكون الليالي أشد دفئًا في السعودية الآن — على ساحل البحر الأحمر أم في هضبة نجد؟ ما إن تصل القياسات، يرتّب هذا الترتيب المباشر الرياض وجدة ومكة والدمام وغيرها حسب صغرى الليل.",
+      },
+    },
+  },
+  // ══ Iraq — whole-country TROPICAL-NIGHTS ranking (country "IQ", warmNight, en+ar) ═
+  {
+    slug: "tropical-nights-iraq", kind: "warmNight", country: "IQ", wholeCountry: true, regionSlug: "iraq", regionEn: "Iraq", inSitemap: true,
+    copy: {
+      en: {
+        title: "Tropical Nights in Iraq — Live Ranking",
+        label: "Iraq",
+        metaTitle: "Tropical nights in Iraq — where nights stay hottest live",
+        metaDesc: "Live tropical-night ranking for Iraq: where the overnight low stays highest right now, from the Shatt al-Arab to the northern hills, updated hourly.",
+        lead: (d) => d.city
+          ? `The warmest night in Iraq right now is in ${d.city}, where the low only reaches ${round(d.value!)} °C. The south is the country's hard case: Basra sits on the Shatt al-Arab with the Gulf just downstream, and that water keeps the night from falling the way it does over the dry plains upriver. These are the ${d.count} warmest, updated hourly.`
+          : "Where are Iraq's nights warmest right now — the Shatt al-Arab in the south or the plains around Baghdad? Once readings arrive, this live ranking sorts Baghdad, Basra, Mosul, Najaf and more by overnight low.",
+      },
+      ar: {
+        title: "الليالي المدارية في العراق — ترتيب مباشر",
+        label: "العراق",
+        metaTitle: "الليالي المدارية في العراق — أين تبقى الليالي الأشد حرًّا مباشرة",
+        metaDesc: "ترتيب مباشر لليالي المدارية في العراق: أين تبقى صغرى الليل الأعلى الآن، من شط العرب إلى التلال الشمالية، يُحدَّث كل ساعة.",
+        lead: (d) => d.city
+          ? `أشد ليلة حرارةً في العراق الآن في ${d.city}، حيث لا تنزل الصغرى إلا إلى ${round(d.value!)} °C. الجنوب هو الحالة الصعبة: تقع البصرة على شط العرب والخليج قريب في المصب، وذلك الماء يمنع الليل من الهبوط كما يهبط فوق السهول الجافة في الأعلى. هذه ${d.count} أشد الأماكن دفئًا، يُحدَّث كل ساعة.`
+          : "أين تكون الليالي أشد دفئًا في العراق الآن — عند شط العرب في الجنوب أم في سهول بغداد؟ ما إن تصل القياسات، يرتّب هذا الترتيب المباشر بغداد والبصرة والموصل والنجف وغيرها حسب صغرى الليل.",
+      },
+    },
+  },
+  // ══ Egypt — whole-country TROPICAL-NIGHTS ranking (country "EG", warmNight, en+ar) ═
+  {
+    slug: "tropical-nights-egypt", kind: "warmNight", country: "EG", wholeCountry: true, regionSlug: "egypt", regionEn: "Egypt", inSitemap: true,
+    copy: {
+      en: {
+        title: "Tropical Nights in Egypt — Live Ranking",
+        label: "Egypt",
+        metaTitle: "Tropical nights in Egypt — where nights stay hottest live",
+        metaDesc: "Live tropical-night ranking for Egypt: where the overnight low stays highest right now, from Greater Cairo to the Red Sea coast, updated hourly.",
+        lead: (d) => d.city
+          ? `The warmest night in Egypt right now is in ${d.city}, where the low only reaches ${round(d.value!)} °C. Greater Cairo is the clearest urban heat island in the region — twenty million people, concrete and asphalt releasing the day's heat all night — while the open desert an hour away cools off sharply. These are the ${d.count} warmest, updated hourly.`
+          : "Where are Egypt's nights warmest right now — Greater Cairo or the Red Sea coast? Once readings arrive, this live ranking sorts Cairo, Alexandria, Giza, Luxor and more by overnight low.",
+      },
+      ar: {
+        title: "الليالي المدارية في مصر — ترتيب مباشر",
+        label: "مصر",
+        metaTitle: "الليالي المدارية في مصر — أين تبقى الليالي الأشد حرًّا مباشرة",
+        metaDesc: "ترتيب مباشر لليالي المدارية في مصر: أين تبقى صغرى الليل الأعلى الآن، من القاهرة الكبرى إلى ساحل البحر الأحمر، يُحدَّث كل ساعة.",
+        lead: (d) => d.city
+          ? `أشد ليلة حرارةً في مصر الآن في ${d.city}، حيث لا تنزل الصغرى إلا إلى ${round(d.value!)} °C. القاهرة الكبرى أوضح جزيرة حرارية حضرية في المنطقة — عشرون مليون نسمة، وخرسانة وأسفلت تطلق حرّ النهار طوال الليل — بينما تبرد الصحراء المفتوحة على بعد ساعة برودة حادة. هذه ${d.count} أشد الأماكن دفئًا، يُحدَّث كل ساعة.`
+          : "أين تكون الليالي أشد دفئًا في مصر الآن — في القاهرة الكبرى أم على ساحل البحر الأحمر؟ ما إن تصل القياسات، يرتّب هذا الترتيب المباشر القاهرة والإسكندرية والجيزة والأقصر وغيرها حسب صغرى الليل.",
+      },
+    },
+  },
+  // ══ Israel — whole-country TROPICAL-NIGHTS ranking (country "IL", warmNight, en) ═
+  {
+    slug: "tropical-nights-israel", kind: "warmNight", country: "IL", wholeCountry: true, regionSlug: "israel", regionEn: "Israel", inSitemap: true,
+    copy: {
+      en: {
+        title: "Tropical Nights in Israel — Live Ranking",
+        label: "Israel",
+        metaTitle: "Tropical nights in Israel — where nights stay hottest live",
+        metaDesc: "Live tropical-night ranking for Israel: where the overnight low stays highest right now, from the Mediterranean coast to the Jordan Rift, updated hourly.",
+        lead: (d) => d.city
+          ? `The warmest night in Israel right now is in ${d.city}, where the low only reaches ${round(d.value!)} °C. The country packs three climates into eighty kilometres: humid coast, Jerusalem eight hundred metres up where the night actually cools, and the Jordan Rift below sea level, where it does not. These are the ${d.count} warmest, updated hourly.`
+          : "Where are Israel's nights warmest right now — the Mediterranean coast or the Jordan Rift? Once readings arrive, this live ranking sorts Tel Aviv, Jerusalem, Haifa, Eilat and more by overnight low.",
+      },
+    },
+  },
+  // ══ Cyprus — whole-country TROPICAL-NIGHTS ranking (country "CY", warmNight, en) ═
+  {
+    slug: "tropical-nights-cyprus", kind: "warmNight", country: "CY", wholeCountry: true, regionSlug: "cyprus", regionEn: "Cyprus", inSitemap: true,
+    copy: {
+      en: {
+        title: "Tropical Nights in Cyprus — Live Ranking",
+        label: "Cyprus",
+        metaTitle: "Tropical nights in Cyprus — where nights stay hottest live",
+        metaDesc: "Live tropical-night ranking for Cyprus: where the overnight low stays highest right now, from the Mesaoria plain to the Troodos mountains, updated hourly.",
+        lead: (d) => d.city
+          ? `The warmest night in Cyprus right now is in ${d.city}, where the low only reaches ${round(d.value!)} °C. On an island this small the sea should settle everything, but the Mesaoria plain around Nicosia sits far enough inland to escape the sea breeze, and only Troodos — high enough to hold snow in winter — reliably cools at night. These are the ${d.count} warmest, updated hourly.`
+          : "Where are Cyprus's nights warmest right now — the Mesaoria plain or the coast? Once readings arrive, this live ranking sorts Nicosia, Limassol, Larnaca, Paphos and more by overnight low.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────

@@ -2159,6 +2159,22 @@
     "leadCity": "Najbardziej słonecznym miejscem w Hiszpanii jest dziś {city} z {value} godz. słońca. Od Andaluzji po Mesetę Centralną ten ranking na żywo wymienia {count} najbardziej słonecznych miast dzisiaj, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Hiszpanii jest dziś najwięcej słońca — w Andaluzji czy na wybrzeżu południowo-wschodnim? Gdy napłyną odczyty, ten ranking na żywo uszereguje Sewillę, Alicante, Murcję, Almerię i inne według liczby godzin słońca."
   },
+  "tropical-nights-cyprus": {
+    "title": "Noce tropikalne na Cyprze — ranking na żywo",
+    "label": "Cypr",
+    "metaTitle": "Noce tropikalne na Cyprze — gdzie noce pozostają najgorętsze na żywo",
+    "metaDesc": "Ranking nocy tropikalnych na żywo dla Cypru: gdzie minimum nocne utrzymuje się teraz najwyżej, od równiny Mesaoria po góry Trodos, aktualizowany co godzinę.",
+    "leadCity": "Najcieplejsza noc na Cyprze jest w tej chwili w mieście {city}, gdzie minimum spada tylko do {value} °C. Na tak małej wyspie morze powinno wszystko wyrównywać, ale równina Mesaoria wokół Nikozji leży dość głęboko w lądzie, by umknąć bryzie morskiej, i tylko Trodos — dość wysokie, by zimą utrzymać śnieg — stygnie nocą niezawodnie. Oto {count} najcieplejszych miejsc, aktualizowane co godzinę.",
+    "leadEmpty": "Gdzie noce na Cyprze są teraz najcieplejsze — na równinie Mesaoria czy na wybrzeżu? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Nikozję, Limassol, Larnakę, Pafos i inne według minimum nocnego."
+  },
+  "tropical-nights-egypt": {
+    "title": "Noce tropikalne w Egipcie — ranking na żywo",
+    "label": "Egipt",
+    "metaTitle": "Noce tropikalne w Egipcie — gdzie noce pozostają najgorętsze na żywo",
+    "metaDesc": "Ranking nocy tropikalnych na żywo dla Egiptu: gdzie minimum nocne utrzymuje się teraz najwyżej, od Wielkiego Kairu po wybrzeże Morza Czerwonego, aktualizowany co godzinę.",
+    "leadCity": "Najcieplejsza noc w Egipcie jest w tej chwili w mieście {city}, gdzie minimum spada tylko do {value} °C. Wielki Kair to najwyraźniejsza miejska wyspa ciepła w regionie — dwadzieścia milionów ludzi, beton i asfalt oddające ciepło dnia przez całą noc — podczas gdy otwarta pustynia godzinę dalej stygnie gwałtownie. Oto {count} najcieplejszych miejsc, aktualizowane co godzinę.",
+    "leadEmpty": "Gdzie noce w Egipcie są teraz najcieplejsze — w Wielkim Kairze czy na wybrzeżu Morza Czerwonego? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Kair, Aleksandrię, Gizę, Luksor i inne według minimum nocnego."
+  },
   "tropical-nights-france": {
     "title": "Noce tropikalne we Francji — ranking na żywo",
     "label": "Francja",
@@ -2174,6 +2190,22 @@
     "metaDesc": "Ranking nocy tropikalnych na żywo dla Grecji: gdzie minimum nocne utrzymuje się teraz najwyżej, od kotliny ateńskiej po wyspy Morza Egejskiego, aktualizowany co godzinę.",
     "leadCity": "Najcieplejsza noc w Grecji jest w tej chwili w mieście {city}, gdzie minimum spada tylko do {value} °C. Kotlinę ateńską zamykają góry, które zatrzymują ciepło dnia długo po zmroku, a jedynym, co je niezawodnie wywiewa, jest meltemi. Oto {count} miejsc z najgorętszymi nocami, aktualizowane co godzinę.",
     "leadEmpty": "Gdzie noce w Grecji są teraz najcieplejsze — w kotlinie ateńskiej czy na wyspach Morza Egejskiego? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Ateny, Saloniki, Heraklion, Patras i inne według minimum nocnego."
+  },
+  "tropical-nights-iraq": {
+    "title": "Noce tropikalne w Iraku — ranking na żywo",
+    "label": "Irak",
+    "metaTitle": "Noce tropikalne w Iraku — gdzie noce pozostają najgorętsze na żywo",
+    "metaDesc": "Ranking nocy tropikalnych na żywo dla Iraku: gdzie minimum nocne utrzymuje się teraz najwyżej, od Szatt al-Arab po wzgórza na północy, aktualizowany co godzinę.",
+    "leadCity": "Najcieplejsza noc w Iraku jest w tej chwili w mieście {city}, gdzie minimum spada tylko do {value} °C. Południe to trudny przypadek tego kraju: Basra leży nad Szatt al-Arab, z Zatoką tuż w dole rzeki, a ta woda nie pozwala nocy opaść tak, jak opada nad suchymi równinami w górę rzeki. Oto {count} najcieplejszych miejsc, aktualizowane co godzinę.",
+    "leadEmpty": "Gdzie noce w Iraku są teraz najcieplejsze — nad Szatt al-Arab na południu czy na równinach wokół Bagdadu? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Bagdad, Basrę, Mosul, Nadżaf i inne według minimum nocnego."
+  },
+  "tropical-nights-israel": {
+    "title": "Noce tropikalne w Izraelu — ranking na żywo",
+    "label": "Izrael",
+    "metaTitle": "Noce tropikalne w Izraelu — gdzie noce pozostają najgorętsze na żywo",
+    "metaDesc": "Ranking nocy tropikalnych na żywo dla Izraela: gdzie minimum nocne utrzymuje się teraz najwyżej, od wybrzeża Morza Śródziemnego po Rów Jordanu, aktualizowany co godzinę.",
+    "leadCity": "Najcieplejsza noc w Izraelu jest w tej chwili w mieście {city}, gdzie minimum spada tylko do {value} °C. Kraj mieści trzy klimaty na osiemdziesięciu kilometrach: wilgotne wybrzeże, Jerozolimę na ośmiuset metrach, gdzie noc naprawdę stygnie, i Rów Jordanu poniżej poziomu morza, gdzie nie stygnie. Oto {count} najcieplejszych miejsc, aktualizowane co godzinę.",
+    "leadEmpty": "Gdzie noce w Izraelu są teraz najcieplejsze — na wybrzeżu Morza Śródziemnego czy w Rowie Jordanu? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Tel Awiw, Jerozolimę, Hajfę, Ejlat i inne według minimum nocnego."
   },
   "tropical-nights-italy": {
     "title": "Noce tropikalne we Włoszech — ranking na żywo",
@@ -2199,6 +2231,14 @@
     "leadCity": "Najcieplejsza noc w Portugalii jest w tej chwili w mieście {city}, gdzie minimum spada tylko do {value} °C. Portugalia odwraca zwykły schemat śródziemnomorski: to wnętrze kraju zatrzymuje ciepło, bo Atlantyk i wiejąca wzdłuż brzegu nortada chłodzą pas nadmorski przez noc. Oto {count} najcieplejszych miejsc, aktualizowane co godzinę.",
     "leadEmpty": "Gdzie noce w Portugalii są teraz najcieplejsze — we wnętrzu Alentejo czy na wybrzeżu Atlantyku? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Lizbonę, Porto, Bragę, Faro i inne według minimum nocnego."
   },
+  "tropical-nights-saudi-arabia": {
+    "title": "Noce tropikalne w Arabii Saudyjskiej — ranking na żywo",
+    "label": "Arabia Saudyjska",
+    "metaTitle": "Noce tropikalne w Arabii Saudyjskiej — gdzie noce pozostają najgorętsze na żywo",
+    "metaDesc": "Ranking nocy tropikalnych na żywo dla Arabii Saudyjskiej: gdzie minimum nocne utrzymuje się teraz najwyżej, od wybrzeża Morza Czerwonego po wyżynę Nedżd, aktualizowany co godzinę.",
+    "leadCity": "Najcieplejsza noc w Arabii Saudyjskiej jest w tej chwili w mieście {city}, gdzie minimum spada tylko do {value} °C. Rijad osiąga wyższą temperaturę po południu, ale to Dżudda zatrzymuje cieplejszą noc: suche powietrze pustyni oddaje ciepło bezchmurnemu niebu po zmroku, a wilgotne powietrze znad Morza Czerwonego nie potrafi. Oto {count} najcieplejszych miejsc, aktualizowane co godzinę.",
+    "leadEmpty": "Gdzie noce w Arabii Saudyjskiej są teraz najcieplejsze — na wybrzeżu Morza Czerwonego czy na wyżynie Nedżd? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Rijad, Dżuddę, Mekkę, Dammam i inne według minimum nocnego."
+  },
   "tropical-nights-south-korea": {
     "title": "Noce tropikalne w Korei Południowej — ranking na żywo",
     "label": "Korea Południowa",
@@ -2222,6 +2262,14 @@
     "metaDesc": "Ranking nocy tropikalnych na żywo dla Turcji: gdzie minimum nocne utrzymuje się teraz najwyżej, od wybrzeży Morza Egejskiego i Śródziemnego po Wyżynę Anatolijską, aktualizowany co godzinę.",
     "leadCity": "Najcieplejsza noc w Turcji jest w tej chwili w mieście {city}, gdzie minimum spada tylko do {value} °C. O tym rankingu decyduje wysokość, a nie szerokość geograficzna: wybrzeża egejskie i śródziemnomorskie utrzymują ciepło, podczas gdy Wyżyna Anatolijska leży dość wysoko, by po zmroku oddać je w całości. Oto {count} najcieplejszych miejsc, aktualizowane co godzinę.",
     "leadEmpty": "Gdzie noce w Turcji są teraz najcieplejsze — na wybrzeżu śródziemnomorskim czy na Wyżynie Anatolijskiej? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Stambuł, Izmir, Antalyę, Adanę i inne według minimum nocnego."
+  },
+  "tropical-nights-uae": {
+    "title": "Noce tropikalne w Emiratach — ranking na żywo",
+    "label": "Zjednoczone Emiraty Arabskie",
+    "metaTitle": "Noce tropikalne w Emiratach — gdzie noce pozostają najgorętsze na żywo",
+    "metaDesc": "Ranking nocy tropikalnych na żywo dla Zjednoczonych Emiratów Arabskich: gdzie minimum nocne utrzymuje się teraz najwyżej, od wybrzeża Zatoki po pustynne wnętrze kraju, aktualizowany co godzinę.",
+    "leadCity": "Najcieplejsza noc w Emiratach jest w tej chwili w mieście {city}, gdzie minimum spada tylko do {value} °C. Późnym latem sama Zatoka ma blisko 34 °C, a powietrze nad tak ciepłą wodą nie ma się od czego ochłodzić — dlatego wybrzeże trzyma swoje noce wysoko, podczas gdy suche wnętrze kraju wypromieniowuje ciepło pod bezchmurnym niebem. Oto {count} najcieplejszych miejsc, aktualizowane co godzinę.",
+    "leadEmpty": "Gdzie noce w Emiratach są teraz najcieplejsze — na wilgotnym wybrzeżu Zatoki czy w pustynnym wnętrzu kraju? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Dubaj, Abu Zabi, Szardżę, Al-Ajn i inne według minimum nocnego."
   },
   "uv-index-australia": {
     "title": "Indeks UV w Australii — ranking na żywo",

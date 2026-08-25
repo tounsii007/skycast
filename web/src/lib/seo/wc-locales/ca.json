@@ -2159,6 +2159,22 @@
     "leadCity": "El lloc més assolellat d'Espanya avui és {city}, amb {value} h de sol. D'Andalusia a la meseta central, aquest rànquing en directe recull les {count} ciutats més assolellades d'avui, actualitzat cada hora.",
     "leadEmpty": "On fa més sol a Espanya avui, a Andalusia o a la costa del sud-est? Quan arribin les lectures, aquest rànquing en directe ordenarà Sevilla, Alacant, Múrcia, Almeria i més per hores de sol."
   },
+  "tropical-nights-cyprus": {
+    "title": "Nits tropicals a Xipre — classificació en directe",
+    "label": "Xipre",
+    "metaTitle": "Nits tropicals a Xipre — on les nits es mantenen més càlides en directe",
+    "metaDesc": "Classificació de nits tropicals en directe per a Xipre: on la mínima nocturna es manté més alta ara, de la plana de Mesaoria als monts Troodos, actualitzada cada hora.",
+    "leadCity": "La nit més càlida a Xipre en aquest moment és a {city}, on la mínima només baixa fins als {value} °C. En una illa tan petita el mar hauria d'anivellar-ho tot, però la plana de Mesaoria al voltant de Nicòsia queda prou endins per escapar de la marinada, i només el Troodos — prou alt per retenir neu a l'hivern — refresca de nit amb fiabilitat. Aquests són els {count} llocs més càlids, actualitzat cada hora.",
+    "leadEmpty": "On són més càlides les nits a Xipre ara mateix — a la plana de Mesaoria o a la costa? Tan bon punt arriben les dades, aquesta classificació en directe ordena Nicòsia, Limassol, Làrnaca, Pafos i més per mínima nocturna."
+  },
+  "tropical-nights-egypt": {
+    "title": "Nits tropicals a Egipte — classificació en directe",
+    "label": "Egipte",
+    "metaTitle": "Nits tropicals a Egipte — on les nits es mantenen més càlides en directe",
+    "metaDesc": "Classificació de nits tropicals en directe per a Egipte: on la mínima nocturna es manté més alta ara, del Gran Caire a la costa del mar Roig, actualitzada cada hora.",
+    "leadCity": "La nit més càlida a Egipte en aquest moment és a {city}, on la mínima només baixa fins als {value} °C. El Gran Caire és l'illa de calor urbana més nítida de la regió — vint milions de persones, formigó i asfalt que tornen la calor del dia tota la nit — mentre que el desert obert, a una hora d'allà, es refreda de cop. Aquests són els {count} llocs més càlids, actualitzat cada hora.",
+    "leadEmpty": "On són més càlides les nits a Egipte ara mateix — al Gran Caire o a la costa del mar Roig? Tan bon punt arriben les dades, aquesta classificació en directe ordena el Caire, Alexandria, Gizeh, Luxor i més per mínima nocturna."
+  },
   "tropical-nights-france": {
     "title": "Nits tropicals a França — classificació en directe",
     "label": "França",
@@ -2174,6 +2190,22 @@
     "metaDesc": "Classificació de nits tropicals en directe per a Grècia: on la mínima nocturna es manté més alta ara, de la conca d'Atenes a les illes de l'Egeu, actualitzada cada hora.",
     "leadCity": "La nit més càlida a Grècia en aquest moment és a {city}, on la mínima només baixa fins als {value} °C. La conca d'Atenes està tancada per muntanyes que retenen la calor del dia molt després de la posta, i l'única cosa que l'escombra de manera fiable és el meltemi. Aquests són els {count} llocs amb les nits més càlides, actualitzat cada hora.",
     "leadEmpty": "On són més càlides les nits a Grècia ara mateix — a la conca d'Atenes o a les illes de l'Egeu? Tan bon punt arriben les dades, aquesta classificació en directe ordena Atenes, Tessalònica, Iràklio, Patres i més per mínima nocturna."
+  },
+  "tropical-nights-iraq": {
+    "title": "Nits tropicals a l'Iraq — classificació en directe",
+    "label": "Iraq",
+    "metaTitle": "Nits tropicals a l'Iraq — on les nits es mantenen més càlides en directe",
+    "metaDesc": "Classificació de nits tropicals en directe per a l'Iraq: on la mínima nocturna es manté més alta ara, del Xatt al-Arab als turons del nord, actualitzada cada hora.",
+    "leadCity": "La nit més càlida a l'Iraq en aquest moment és a {city}, on la mínima només baixa fins als {value} °C. El sud és el cas difícil del país: Bàssora seu damunt del Xatt al-Arab amb el Golf just riu avall, i aquella aigua impedeix que la nit caigui com cau sobre les planes seques riu amunt. Aquests són els {count} llocs més càlids, actualitzat cada hora.",
+    "leadEmpty": "On són més càlides les nits a l'Iraq ara mateix — al Xatt al-Arab del sud o a les planes al voltant de Bagdad? Tan bon punt arriben les dades, aquesta classificació en directe ordena Bagdad, Bàssora, Mossul, Najaf i més per mínima nocturna."
+  },
+  "tropical-nights-israel": {
+    "title": "Nits tropicals a Israel — classificació en directe",
+    "label": "Israel",
+    "metaTitle": "Nits tropicals a Israel — on les nits es mantenen més càlides en directe",
+    "metaDesc": "Classificació de nits tropicals en directe per a Israel: on la mínima nocturna es manté més alta ara, de la costa mediterrània a la vall del Jordà, actualitzada cada hora.",
+    "leadCity": "La nit més càlida a Israel en aquest moment és a {city}, on la mínima només baixa fins als {value} °C. El país encabeix tres climes en vuitanta quilòmetres: costa humida, Jerusalem a vuit-cents metres on la nit sí que refresca, i la vall del Jordà sota el nivell del mar, on no ho fa. Aquests són els {count} llocs més càlids, actualitzat cada hora.",
+    "leadEmpty": "On són més càlides les nits a Israel ara mateix — a la costa mediterrània o a la vall del Jordà? Tan bon punt arriben les dades, aquesta classificació en directe ordena Tel Aviv, Jerusalem, Haifa, Eilat i més per mínima nocturna."
   },
   "tropical-nights-italy": {
     "title": "Nits tropicals a Itàlia — Rànquing en directe",
@@ -2199,6 +2231,14 @@
     "leadCity": "La nit més càlida a Portugal en aquest moment és a {city}, on la mínima només baixa fins als {value} °C. Portugal capgira el patró mediterrani habitual: aquí és l'interior qui reté la calor, perquè l'Atlàntic i la nortada que bufa al llarg de la costa refreden la franja litoral durant la nit. Aquests són els {count} llocs més càlids, actualitzat cada hora.",
     "leadEmpty": "On són més càlides les nits a Portugal ara mateix — a l'interior de l'Alentejo o a la costa atlàntica? Tan bon punt arriben les dades, aquesta classificació en directe ordena Lisboa, Porto, Braga, Faro i més per mínima nocturna."
   },
+  "tropical-nights-saudi-arabia": {
+    "title": "Nits tropicals a l'Aràbia Saudita — classificació en directe",
+    "label": "Aràbia Saudita",
+    "metaTitle": "Nits tropicals a l'Aràbia Saudita — on les nits es mantenen més càlides en directe",
+    "metaDesc": "Classificació de nits tropicals en directe per a l'Aràbia Saudita: on la mínima nocturna es manté més alta ara, de la costa del mar Roig a l'altiplà del Najd, actualitzada cada hora.",
+    "leadCity": "La nit més càlida a l'Aràbia Saudita en aquest moment és a {city}, on la mínima només baixa fins als {value} °C. Riad assoleix la temperatura més alta de la tarda, però Jidda es queda la nit més càlida: l'aire sec del desert cedeix la calor a un cel serè un cop fosc, i l'aire humit del mar Roig no pot fer-ho. Aquests són els {count} llocs més càlids, actualitzat cada hora.",
+    "leadEmpty": "On són més càlides les nits a l'Aràbia Saudita ara mateix — a la costa del mar Roig o a l'altiplà del Najd? Tan bon punt arriben les dades, aquesta classificació en directe ordena Riad, Jidda, la Meca, Dammam i més per mínima nocturna."
+  },
   "tropical-nights-south-korea": {
     "title": "Nits tropicals a Corea del Sud — classificació en directe",
     "label": "Corea del Sud",
@@ -2222,6 +2262,14 @@
     "metaDesc": "Classificació de nits tropicals en directe per a Turquia: on la mínima nocturna es manté més alta ara, de les costes egea i mediterrània a l'altiplà d'Anatòlia, actualitzada cada hora.",
     "leadCity": "La nit més càlida a Turquia en aquest moment és a {city}, on la mínima només baixa fins als {value} °C. En aquesta classificació mana l'altitud més que la latitud: les costes egea i mediterrània conserven la seva escalfor, mentre que l'altiplà d'Anatòlia és prou alt per tornar-la tota un cop fosc. Aquests són els {count} llocs més càlids, actualitzat cada hora.",
     "leadEmpty": "On són més càlides les nits a Turquia ara mateix — a la costa mediterrània o a l'altiplà d'Anatòlia? Tan bon punt arriben les dades, aquesta classificació en directe ordena Istanbul, Esmirna, Antalya, Adana i més per mínima nocturna."
+  },
+  "tropical-nights-uae": {
+    "title": "Nits tropicals als EAU — classificació en directe",
+    "label": "Emirats Àrabs Units",
+    "metaTitle": "Nits tropicals als EAU — on les nits es mantenen més càlides en directe",
+    "metaDesc": "Classificació de nits tropicals en directe per als Emirats Àrabs Units: on la mínima nocturna es manté més alta ara, de la costa del Golf al desert interior, actualitzada cada hora.",
+    "leadCity": "La nit més càlida als EAU en aquest moment és a {city}, on la mínima només baixa fins als {value} °C. A finals d'estiu el Golf mateix voreja els 34 °C, i l'aire damunt d'una aigua així no té contra què refredar-se: per això la costa manté altes les seves nits mentre l'interior sec irradia la calor sota un cel serè. Aquests són els {count} llocs més càlids, actualitzat cada hora.",
+    "leadEmpty": "On són més càlides les nits als Emirats ara mateix — a la costa humida del Golf o al desert interior? Tan bon punt arriben les dades, aquesta classificació en directe ordena Dubai, Abu Dhabi, Sharjah, Al Ain i més per mínima nocturna."
   },
   "uv-index-australia": {
     "title": "Índex UV a Austràlia — Rànquing en directe",

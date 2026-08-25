@@ -2159,6 +2159,22 @@
     "leadCity": "Nơi nhiều nắng nhất Tây Ban Nha hôm nay là {city}, với {value} giờ nắng. Từ Andalusia tới cao nguyên trung tâm, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nhiều nắng nhất hôm nay, cập nhật mỗi giờ.",
     "leadEmpty": "Tây Ban Nha đang nhiều nắng nhất nơi đâu — Andalusia hay bờ đông nam? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Sevilla, Alicante, Murcia, Almería và nhiều nơi khác theo số giờ nắng."
   },
+  "tropical-nights-cyprus": {
+    "title": "Đêm nhiệt đới ở Síp — bảng xếp hạng trực tiếp",
+    "label": "Síp",
+    "metaTitle": "Đêm nhiệt đới ở Síp — nơi đêm giữ nóng nhất, trực tiếp",
+    "metaDesc": "Bảng xếp hạng đêm nhiệt đới trực tiếp cho Síp: nơi nhiệt độ thấp nhất trong đêm đang giữ ở mức cao nhất, từ đồng bằng Mesaoria tới dãy Troodos, cập nhật mỗi giờ.",
+    "leadCity": "Đêm nóng nhất ở Síp lúc này là tại {city}, nơi mức thấp nhất chỉ xuống tới {value} °C. Trên một hòn đảo nhỏ như vậy, biển lẽ ra phải san bằng tất cả, nhưng đồng bằng Mesaoria quanh Nicosia nằm đủ sâu trong đất liền để thoát khỏi gió biển, và chỉ có Troodos — đủ cao để giữ tuyết vào mùa đông — mới dịu đi một cách đáng tin vào ban đêm. Đây là {count} nơi nóng nhất, cập nhật mỗi giờ.",
+    "leadEmpty": "Đêm ở Síp đang nóng nhất tại đâu — đồng bằng Mesaoria hay vùng ven biển? Ngay khi số liệu về, bảng xếp hạng trực tiếp này sẽ sắp Nicosia, Limassol, Larnaca, Paphos và nhiều nơi khác theo nhiệt độ thấp nhất trong đêm."
+  },
+  "tropical-nights-egypt": {
+    "title": "Đêm nhiệt đới ở Ai Cập — bảng xếp hạng trực tiếp",
+    "label": "Ai Cập",
+    "metaTitle": "Đêm nhiệt đới ở Ai Cập — nơi đêm giữ nóng nhất, trực tiếp",
+    "metaDesc": "Bảng xếp hạng đêm nhiệt đới trực tiếp cho Ai Cập: nơi nhiệt độ thấp nhất trong đêm đang giữ ở mức cao nhất, từ Đại Cairo tới bờ Biển Đỏ, cập nhật mỗi giờ.",
+    "leadCity": "Đêm nóng nhất ở Ai Cập lúc này là tại {city}, nơi mức thấp nhất chỉ xuống tới {value} °C. Đại Cairo là đảo nhiệt đô thị rõ nét nhất trong vùng — hai mươi triệu người, bê tông và nhựa đường trả lại cái nóng ban ngày suốt đêm — trong khi sa mạc trống trải cách đó một giờ lại nguội đi rất nhanh. Đây là {count} nơi nóng nhất, cập nhật mỗi giờ.",
+    "leadEmpty": "Đêm ở Ai Cập đang nóng nhất tại đâu — Đại Cairo hay bờ Biển Đỏ? Ngay khi số liệu về, bảng xếp hạng trực tiếp này sẽ sắp Cairo, Alexandria, Giza, Luxor và nhiều nơi khác theo nhiệt độ thấp nhất trong đêm."
+  },
   "tropical-nights-france": {
     "title": "Đêm nhiệt đới ở Pháp — bảng xếp hạng trực tiếp",
     "label": "Pháp",
@@ -2174,6 +2190,22 @@
     "metaDesc": "Bảng xếp hạng đêm nhiệt đới trực tiếp cho Hy Lạp: nơi nhiệt độ thấp nhất trong đêm đang giữ ở mức cao nhất, từ lòng chảo Athens tới các đảo Aegean, cập nhật mỗi giờ.",
     "leadCity": "Đêm nóng nhất ở Hy Lạp lúc này là tại {city}, nơi mức thấp nhất chỉ xuống tới {value} °C. Lòng chảo Athens bị núi vây quanh, giữ cái nóng ban ngày lại rất lâu sau khi trời tối, và thứ duy nhất quét sạch nó một cách đáng tin là gió meltemi. Đây là {count} nơi có những đêm nóng nhất, cập nhật mỗi giờ.",
     "leadEmpty": "Đêm ở Hy Lạp đang nóng nhất tại đâu — lòng chảo Athens hay các đảo Aegean? Ngay khi số liệu về, bảng xếp hạng trực tiếp này sẽ sắp Athens, Thessaloniki, Heraklion, Patras và nhiều nơi khác theo nhiệt độ thấp nhất trong đêm."
+  },
+  "tropical-nights-iraq": {
+    "title": "Đêm nhiệt đới ở Iraq — bảng xếp hạng trực tiếp",
+    "label": "Iraq",
+    "metaTitle": "Đêm nhiệt đới ở Iraq — nơi đêm giữ nóng nhất, trực tiếp",
+    "metaDesc": "Bảng xếp hạng đêm nhiệt đới trực tiếp cho Iraq: nơi nhiệt độ thấp nhất trong đêm đang giữ ở mức cao nhất, từ Shatt al-Arab tới các ngọn đồi phía bắc, cập nhật mỗi giờ.",
+    "leadCity": "Đêm nóng nhất ở Iraq lúc này là tại {city}, nơi mức thấp nhất chỉ xuống tới {value} °C. Miền nam mới là ca khó của đất nước này: Basra nằm bên Shatt al-Arab với Vịnh ngay phía hạ lưu, và khối nước ấy khiến đêm không hạ xuống như trên những đồng bằng khô phía thượng nguồn. Đây là {count} nơi nóng nhất, cập nhật mỗi giờ.",
+    "leadEmpty": "Đêm ở Iraq đang nóng nhất tại đâu — bên Shatt al-Arab ở phía nam hay trên các đồng bằng quanh Baghdad? Ngay khi số liệu về, bảng xếp hạng trực tiếp này sẽ sắp Baghdad, Basra, Mosul, Najaf và nhiều nơi khác theo nhiệt độ thấp nhất trong đêm."
+  },
+  "tropical-nights-israel": {
+    "title": "Đêm nhiệt đới ở Israel — bảng xếp hạng trực tiếp",
+    "label": "Israel",
+    "metaTitle": "Đêm nhiệt đới ở Israel — nơi đêm giữ nóng nhất, trực tiếp",
+    "metaDesc": "Bảng xếp hạng đêm nhiệt đới trực tiếp cho Israel: nơi nhiệt độ thấp nhất trong đêm đang giữ ở mức cao nhất, từ bờ Địa Trung Hải tới Thung lũng tách giãn Jordan, cập nhật mỗi giờ.",
+    "leadCity": "Đêm nóng nhất ở Israel lúc này là tại {city}, nơi mức thấp nhất chỉ xuống tới {value} °C. Đất nước này nén ba kiểu khí hậu vào tám mươi cây số: bờ biển ẩm, Jerusalem ở độ cao tám trăm mét nơi đêm thật sự dịu đi, và Thung lũng tách giãn Jordan dưới mực nước biển, nơi đêm không dịu. Đây là {count} nơi nóng nhất, cập nhật mỗi giờ.",
+    "leadEmpty": "Đêm ở Israel đang nóng nhất tại đâu — bờ Địa Trung Hải hay Thung lũng tách giãn Jordan? Ngay khi số liệu về, bảng xếp hạng trực tiếp này sẽ sắp Tel Aviv, Jerusalem, Haifa, Eilat và nhiều nơi khác theo nhiệt độ thấp nhất trong đêm."
   },
   "tropical-nights-italy": {
     "title": "Đêm nhiệt đới ở Ý — Bảng xếp hạng trực tiếp",
@@ -2199,6 +2231,14 @@
     "leadCity": "Đêm nóng nhất ở Bồ Đào Nha lúc này là tại {city}, nơi mức thấp nhất chỉ xuống tới {value} °C. Bồ Đào Nha lật ngược khuôn mẫu Địa Trung Hải quen thuộc: ở đây chính vùng nội địa mới giữ nhiệt, bởi Đại Tây Dương và gió nortada thổi dọc bờ biển làm nguội dải ven biển suốt đêm. Đây là {count} nơi nóng nhất, cập nhật mỗi giờ.",
     "leadEmpty": "Đêm ở Bồ Đào Nha đang nóng nhất tại đâu — vùng nội địa Alentejo hay bờ Đại Tây Dương? Ngay khi số liệu về, bảng xếp hạng trực tiếp này sẽ sắp Lisbon, Porto, Braga, Faro và nhiều nơi khác theo nhiệt độ thấp nhất trong đêm."
   },
+  "tropical-nights-saudi-arabia": {
+    "title": "Đêm nhiệt đới ở Ả Rập Xê Út — bảng xếp hạng trực tiếp",
+    "label": "Ả Rập Xê Út",
+    "metaTitle": "Đêm nhiệt đới ở Ả Rập Xê Út — nơi đêm giữ nóng nhất, trực tiếp",
+    "metaDesc": "Bảng xếp hạng đêm nhiệt đới trực tiếp cho Ả Rập Xê Út: nơi nhiệt độ thấp nhất trong đêm đang giữ ở mức cao nhất, từ bờ Biển Đỏ tới cao nguyên Najd, cập nhật mỗi giờ.",
+    "leadCity": "Đêm nóng nhất ở Ả Rập Xê Út lúc này là tại {city}, nơi mức thấp nhất chỉ xuống tới {value} °C. Riyadh đạt nhiệt độ buổi chiều cao hơn, nhưng đêm nóng hơn lại thuộc về Jeddah: không khí sa mạc khô trao nhiệt cho bầu trời quang sau khi trời tối, còn không khí ẩm từ Biển Đỏ thì không thể. Đây là {count} nơi nóng nhất, cập nhật mỗi giờ.",
+    "leadEmpty": "Đêm ở Ả Rập Xê Út đang nóng nhất tại đâu — bờ Biển Đỏ hay cao nguyên Najd? Ngay khi số liệu về, bảng xếp hạng trực tiếp này sẽ sắp Riyadh, Jeddah, Mecca, Dammam và nhiều nơi khác theo nhiệt độ thấp nhất trong đêm."
+  },
   "tropical-nights-south-korea": {
     "title": "Đêm nhiệt đới ở Hàn Quốc — bảng xếp hạng trực tiếp",
     "label": "Hàn Quốc",
@@ -2222,6 +2262,14 @@
     "metaDesc": "Bảng xếp hạng đêm nhiệt đới trực tiếp cho Thổ Nhĩ Kỳ: nơi nhiệt độ thấp nhất trong đêm đang giữ ở mức cao nhất, từ bờ Aegean và Địa Trung Hải tới cao nguyên Anatolia, cập nhật mỗi giờ.",
     "leadCity": "Đêm nóng nhất ở Thổ Nhĩ Kỳ lúc này là tại {city}, nơi mức thấp nhất chỉ xuống tới {value} °C. Quyết định bảng xếp hạng này là độ cao chứ không phải vĩ độ: bờ Aegean và Địa Trung Hải giữ được hơi ấm, còn cao nguyên Anatolia nằm đủ cao để trả lại toàn bộ sau khi trời tối. Đây là {count} nơi nóng nhất, cập nhật mỗi giờ.",
     "leadEmpty": "Đêm ở Thổ Nhĩ Kỳ đang nóng nhất tại đâu — bờ Địa Trung Hải hay cao nguyên Anatolia? Ngay khi số liệu về, bảng xếp hạng trực tiếp này sẽ sắp Istanbul, Izmir, Antalya, Adana và nhiều nơi khác theo nhiệt độ thấp nhất trong đêm."
+  },
+  "tropical-nights-uae": {
+    "title": "Đêm nhiệt đới ở UAE — bảng xếp hạng trực tiếp",
+    "label": "Các Tiểu vương quốc Ả Rập Thống nhất",
+    "metaTitle": "Đêm nhiệt đới ở UAE — nơi đêm giữ nóng nhất, trực tiếp",
+    "metaDesc": "Bảng xếp hạng đêm nhiệt đới trực tiếp cho Các Tiểu vương quốc Ả Rập Thống nhất: nơi nhiệt độ thấp nhất trong đêm đang giữ ở mức cao nhất, từ bờ Vịnh tới sa mạc nội địa, cập nhật mỗi giờ.",
+    "leadCity": "Đêm nóng nhất ở UAE lúc này là tại {city}, nơi mức thấp nhất chỉ xuống tới {value} °C. Cuối hè, chính nước Vịnh đã gần 34 °C, và không khí nằm trên vùng nước ấm như thế chẳng có gì để nguội đi — nên bờ biển giữ đêm ở mức cao, trong khi nội địa khô hạn bức xạ nhiệt đi dưới bầu trời quang. Đây là {count} nơi nóng nhất, cập nhật mỗi giờ.",
+    "leadEmpty": "Đêm ở UAE đang nóng nhất tại đâu — bờ Vịnh ẩm hay sa mạc nội địa? Ngay khi số liệu về, bảng xếp hạng trực tiếp này sẽ sắp Dubai, Abu Dhabi, Sharjah, Al Ain và nhiều nơi khác theo nhiệt độ thấp nhất trong đêm."
   },
   "uv-index-australia": {
     "title": "Chỉ số UV ở Úc — Xếp hạng trực tiếp",

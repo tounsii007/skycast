@@ -2159,6 +2159,22 @@
     "leadCity": "Ma Spanyolország legnaposabb helye {city}, {value} óra napsütéssel. Andalúziától a központi fennsíkig ez az élő ranglista a mai {count} legnaposabb várost sorolja fel, óránként frissítve.",
     "leadEmpty": "Hol a legnaposabb ma Spanyolország — Andalúziában vagy a délkeleti parton? Amint megérkeznek a mérések, ez az élő ranglista napsütéses órák szerint rangsorolja Sevillát, Alicantét, Murciát, Almeríát és a többit."
   },
+  "tropical-nights-cyprus": {
+    "title": "Trópusi éjszakák Cipruson — élő rangsor",
+    "label": "Ciprus",
+    "metaTitle": "Trópusi éjszakák Cipruson — hol maradnak legmelegebbek az éjszakák, élőben",
+    "metaDesc": "Élő trópusiéjszaka-rangsor Ciprushoz: hol marad most a legmagasabban az éjszakai minimum, a Meszaoria-síkságtól a Troodosz-hegységig, óránként frissítve.",
+    "leadCity": "Ciprus legmelegebb éjszakája jelenleg {city} városában van, ahol a minimum csak {value} °C-ig süllyed. Egy ilyen kicsi szigeten a tengernek mindent el kellene simítania, ám a Nicosia körüli Meszaoria-síkság elég beljebb fekszik ahhoz, hogy elkerülje a tengeri szelet, és csak a Troodosz — elég magas ahhoz, hogy télen megtartsa a havat — hűl le éjszaka megbízhatóan. Ez a {count} legmelegebb hely, óránként frissítve.",
+    "leadEmpty": "Hol a legmelegebbek most az éjszakák Cipruson — a Meszaoria-síkságon vagy a parton? Amint megérkeznek a mérések, ez az élő rangsor Nicosiát, Limassolt, Larnakát, Paphoszt és a többit az éjszakai minimum szerint sorolja."
+  },
+  "tropical-nights-egypt": {
+    "title": "Trópusi éjszakák Egyiptomban — élő rangsor",
+    "label": "Egyiptom",
+    "metaTitle": "Trópusi éjszakák Egyiptomban — hol maradnak legmelegebbek az éjszakák, élőben",
+    "metaDesc": "Élő trópusiéjszaka-rangsor Egyiptomhoz: hol marad most a legmagasabban az éjszakai minimum, Nagy-Kairótól a Vörös-tenger partjáig, óránként frissítve.",
+    "leadCity": "Egyiptom legmelegebb éjszakája jelenleg {city} városában van, ahol a minimum csak {value} °C-ig süllyed. Nagy-Kairó a régió legtisztább városi hőszigete — húszmillió ember, beton és aszfalt, amely egész éjjel visszaadja a nappal hőjét —, miközben az egy órányira nyíló szabad sivatag élesen lehűl. Ez a {count} legmelegebb hely, óránként frissítve.",
+    "leadEmpty": "Hol a legmelegebbek most az éjszakák Egyiptomban — Nagy-Kairóban vagy a Vörös-tenger partján? Amint megérkeznek a mérések, ez az élő rangsor Kairót, Alexandriát, Gízát, Luxort és a többit az éjszakai minimum szerint sorolja."
+  },
   "tropical-nights-france": {
     "title": "Trópusi éjszakák Franciaországban — élő rangsor",
     "label": "Franciaország",
@@ -2174,6 +2190,22 @@
     "metaDesc": "Élő trópusiéjszaka-rangsor Görögországhoz: hol marad most a legmagasabban az éjszakai minimum, az athéni medencétől az Égei-tenger szigeteiig, óránként frissítve.",
     "leadCity": "Görögország legmelegebb éjszakája jelenleg {city} városában van, ahol a minimum csak {value} °C-ig süllyed. Az athéni medencét hegyek zárják körül, amelyek a nappali hőséget sötétedés után is sokáig bent tartják, és az egyetlen, ami megbízhatóan kiszellőzteti, a meltemi. Ez az a {count} hely, ahol a legforróbbak az éjszakák, óránként frissítve.",
     "leadEmpty": "Hol a legmelegebbek most az éjszakák Görögországban — az athéni medencében vagy az Égei-tenger szigetein? Amint megérkeznek a mérések, ez az élő rangsor Athént, Szalonikit, Iraklont, Patraszt és a többit az éjszakai minimum szerint sorolja."
+  },
+  "tropical-nights-iraq": {
+    "title": "Trópusi éjszakák Irakban — élő rangsor",
+    "label": "Irak",
+    "metaTitle": "Trópusi éjszakák Irakban — hol maradnak legmelegebbek az éjszakák, élőben",
+    "metaDesc": "Élő trópusiéjszaka-rangsor Irakhoz: hol marad most a legmagasabban az éjszakai minimum, a Satt el-Arabtól az északi dombokig, óránként frissítve.",
+    "leadCity": "Irak legmelegebb éjszakája jelenleg {city} városában van, ahol a minimum csak {value} °C-ig süllyed. A dél az ország nehéz esete: Bászra a Satt el-Arabon ül, az Öböl épp lejjebb, és az a víz nem engedi az éjszakát úgy leesni, ahogyan a folyón feljebb, a száraz síkságok fölött leesik. Ez a {count} legmelegebb hely, óránként frissítve.",
+    "leadEmpty": "Hol a legmelegebbek most az éjszakák Irakban — délen a Satt el-Arabnál vagy a Bagdad körüli síkságokon? Amint megérkeznek a mérések, ez az élő rangsor Bagdadot, Bászrát, Moszult, Nedzsefet és a többit az éjszakai minimum szerint sorolja."
+  },
+  "tropical-nights-israel": {
+    "title": "Trópusi éjszakák Izraelben — élő rangsor",
+    "label": "Izrael",
+    "metaTitle": "Trópusi éjszakák Izraelben — hol maradnak legmelegebbek az éjszakák, élőben",
+    "metaDesc": "Élő trópusiéjszaka-rangsor Izraelhez: hol marad most a legmagasabban az éjszakai minimum, a földközi-tengeri parttól a Jordán-árokig, óránként frissítve.",
+    "leadCity": "Izrael legmelegebb éjszakája jelenleg {city} városában van, ahol a minimum csak {value} °C-ig süllyed. Az ország három éghajlatot présel nyolcvan kilométerbe: párás part, Jeruzsálem nyolcszáz méteren, ahol az éjszaka valóban lehűl, és a Jordán-árok a tengerszint alatt, ahol nem. Ez a {count} legmelegebb hely, óránként frissítve.",
+    "leadEmpty": "Hol a legmelegebbek most az éjszakák Izraelben — a földközi-tengeri parton vagy a Jordán-árokban? Amint megérkeznek a mérések, ez az élő rangsor Tel-Avivot, Jeruzsálemet, Haifát, Eilatot és a többit az éjszakai minimum szerint sorolja."
   },
   "tropical-nights-italy": {
     "title": "Trópusi éjszakák Olaszországban — élő ranglista",
@@ -2199,6 +2231,14 @@
     "leadCity": "Portugália legmelegebb éjszakája jelenleg {city} városában van, ahol a minimum csak {value} °C-ig süllyed. Portugália megfordítja a szokásos mediterrán mintát: itt a belső területek tartják a meleget, mert az Atlanti-óceán és a part mentén fúvó nortada éjszakára lehűti a partsávot. Ez a {count} legmelegebb hely, óránként frissítve.",
     "leadEmpty": "Hol a legmelegebbek most az éjszakák Portugáliában — az Alentejo belsejében vagy az atlanti parton? Amint megérkeznek a mérések, ez az élő rangsor Lisszabont, Portót, Bragát, Farót és a többit az éjszakai minimum szerint sorolja."
   },
+  "tropical-nights-saudi-arabia": {
+    "title": "Trópusi éjszakák Szaúd-Arábiában — élő rangsor",
+    "label": "Szaúd-Arábia",
+    "metaTitle": "Trópusi éjszakák Szaúd-Arábiában — hol maradnak legmelegebbek az éjszakák, élőben",
+    "metaDesc": "Élő trópusiéjszaka-rangsor Szaúd-Arábiához: hol marad most a legmagasabban az éjszakai minimum, a Vörös-tenger partjától a Nedzsd-fennsíkig, óránként frissítve.",
+    "leadCity": "Szaúd-Arábia legmelegebb éjszakája jelenleg {city} városában van, ahol a minimum csak {value} °C-ig süllyed. Rijád éri el a magasabb délutáni hőmérsékletet, de a melegebb éjszakát Dzsidda tartja meg: a száraz sivatagi levegő sötétedés után átadja a hőjét a tiszta égnek, a párás Vörös-tengeri levegő erre képtelen. Ez a {count} legmelegebb hely, óránként frissítve.",
+    "leadEmpty": "Hol a legmelegebbek most az éjszakák Szaúd-Arábiában — a Vörös-tenger partján vagy a Nedzsd-fennsíkon? Amint megérkeznek a mérések, ez az élő rangsor Rijádot, Dzsiddát, Mekkát, Dammámot és a többit az éjszakai minimum szerint sorolja."
+  },
   "tropical-nights-south-korea": {
     "title": "Trópusi éjszakák Dél-Koreában — élő rangsor",
     "label": "Dél-Korea",
@@ -2222,6 +2262,14 @@
     "metaDesc": "Élő trópusiéjszaka-rangsor Törökországhoz: hol marad most a legmagasabban az éjszakai minimum, az égei és a földközi-tengeri partvidéktől az Anatóliai-fennsíkig, óránként frissítve.",
     "leadCity": "Törökország legmelegebb éjszakája jelenleg {city} városában van, ahol a minimum csak {value} °C-ig süllyed. Ezt a rangsort a tengerszint feletti magasság dönti el, nem a földrajzi szélesség: az égei és a földközi-tengeri part megtartja a melegét, míg az Anatóliai-fennsík elég magasan fekszik ahhoz, hogy sötétedés után teljesen visszaadja. Ez a {count} legmelegebb hely, óránként frissítve.",
     "leadEmpty": "Hol a legmelegebbek most az éjszakák Törökországban — a földközi-tengeri parton vagy az Anatóliai-fennsíkon? Amint megérkeznek a mérések, ez az élő rangsor Isztambult, Izmirt, Antalyát, Adanát és a többit az éjszakai minimum szerint sorolja."
+  },
+  "tropical-nights-uae": {
+    "title": "Trópusi éjszakák az Egyesült Arab Emírségekben — élő rangsor",
+    "label": "Egyesült Arab Emírségek",
+    "metaTitle": "Trópusi éjszakák az Emírségekben — hol maradnak legmelegebbek az éjszakák, élőben",
+    "metaDesc": "Élő trópusiéjszaka-rangsor az Egyesült Arab Emírségekhez: hol marad most a legmagasabban az éjszakai minimum, az Öböl partjától a sivatagi belső területekig, óránként frissítve.",
+    "leadCity": "Az Emírségek legmelegebb éjszakája jelenleg {city} városában van, ahol a minimum csak {value} °C-ig süllyed. A nyár végére maga az Öböl is közel 34 °C, és az ilyen meleg víz fölötti levegőnek nincs mihez képest hűlnie — ezért tartja a part magasan az éjszakáit, míg a száraz belső terület tiszta ég alatt kisugározza a hőjét. Ez a {count} legmelegebb hely, óránként frissítve.",
+    "leadEmpty": "Hol a legmelegebbek most az éjszakák az Emírségekben — a párás Öböl-parton vagy a sivatagi belső területeken? Amint megérkeznek a mérések, ez az élő rangsor Dubajt, Abu-Dzabit, Sardzsát, Al-Aint és a többit az éjszakai minimum szerint sorolja."
   },
   "uv-index-australia": {
     "title": "UV-index Ausztráliában — élő ranglista",

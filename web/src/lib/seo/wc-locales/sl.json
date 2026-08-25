@@ -2159,6 +2159,22 @@
     "leadCity": "Najbolj sončno mesto je danes v Španiji {city} s {value} h sonca. Od Andaluzije do osrednje planote ta lestvica v živo našteje {count} danes najbolj sončnih mest in se posodablja vsako uro.",
     "leadEmpty": "Kje je danes v Španiji najbolj sončno — v Andaluziji ali na jugovzhodni obali? Ko prispejo meritve, ta lestvica v živo razvrsti Sevillo, Alicante, Murcio, Almerío in druga mesta po urah sonca."
   },
+  "tropical-nights-cyprus": {
+    "title": "Tropske noči na Cipru — lestvica v živo",
+    "label": "Ciper",
+    "metaTitle": "Tropske noči na Cipru — kje noči ostajajo najbolj vroče v živo",
+    "metaDesc": "Lestvica tropskih noči za Ciper v živo: kje se nočni minimum zdaj drži najvišje, od Mesaorijske ravnine do pogorja Troodos, osveženo vsako uro.",
+    "leadCity": "Najtoplejša noč na Cipru je zdaj v mestu {city}, kjer minimum pade le na {value} °C. Na tako majhnem otoku bi moralo morje vse izravnati, a Mesaorijska ravnina okoli Nikozije leži dovolj globoko v notranjosti, da uide morskemu vetriču, in le Troodos — dovolj visok, da pozimi zadrži sneg — se ponoči zanesljivo ohladi. To je {count} najtoplejših krajev, osveženo vsako uro.",
+    "leadEmpty": "Kje so noči na Cipru zdaj najtoplejše — na Mesaorijski ravnini ali na obali? Takoj ko pridejo meritve, ta lestvica v živo razvrsti Nikozijo, Limasol, Larnako, Pafos in druge po nočnem minimumu."
+  },
+  "tropical-nights-egypt": {
+    "title": "Tropske noči v Egiptu — lestvica v živo",
+    "label": "Egipt",
+    "metaTitle": "Tropske noči v Egiptu — kje noči ostajajo najbolj vroče v živo",
+    "metaDesc": "Lestvica tropskih noči za Egipt v živo: kje se nočni minimum zdaj drži najvišje, od Velikega Kaira do obale Rdečega morja, osveženo vsako uro.",
+    "leadCity": "Najtoplejša noč v Egiptu je zdaj v mestu {city}, kjer minimum pade le na {value} °C. Veliki Kairo je najjasnejši mestni toplotni otok v regiji — dvajset milijonov ljudi, beton in asfalt, ki vso noč vračata dnevno toploto — medtem ko se odprta puščava uro stran ostro ohladi. To je {count} najtoplejših krajev, osveženo vsako uro.",
+    "leadEmpty": "Kje so noči v Egiptu zdaj najtoplejše — v Velikem Kairu ali na obali Rdečega morja? Takoj ko pridejo meritve, ta lestvica v živo razvrsti Kairo, Aleksandrijo, Gizo, Luksor in druge po nočnem minimumu."
+  },
   "tropical-nights-france": {
     "title": "Tropske noči v Franciji — lestvica v živo",
     "label": "Francija",
@@ -2174,6 +2190,22 @@
     "metaDesc": "Lestvica tropskih noči za Grčijo v živo: kje se nočni minimum zdaj drži najvišje, od atenske kotline do otokov v Egejskem morju, osveženo vsako uro.",
     "leadCity": "Najtoplejša noč v Grčiji je zdaj v mestu {city}, kjer minimum pade le na {value} °C. Atensko kotlino zapirajo gore, ki zadržujejo dnevno vročino še dolgo po mraku, in edino, kar jo zanesljivo odnese, je meltemi. To je {count} krajev z najbolj vročimi nočmi, osveženo vsako uro.",
     "leadEmpty": "Kje so noči v Grčiji zdaj najtoplejše — v atenski kotlini ali na otokih v Egejskem morju? Takoj ko pridejo meritve, ta lestvica v živo razvrsti Atene, Solun, Heraklion, Patras in druge po nočnem minimumu."
+  },
+  "tropical-nights-iraq": {
+    "title": "Tropske noči v Iraku — lestvica v živo",
+    "label": "Irak",
+    "metaTitle": "Tropske noči v Iraku — kje noči ostajajo najbolj vroče v živo",
+    "metaDesc": "Lestvica tropskih noči za Irak v živo: kje se nočni minimum zdaj drži najvišje, od Šat el Araba do severnih gričev, osveženo vsako uro.",
+    "leadCity": "Najtoplejša noč v Iraku je zdaj v mestu {city}, kjer minimum pade le na {value} °C. Jug je težki primer te države: Basra leži ob Šat el Arabu z Zalivom tik dolvodno, in ta voda ne pusti noči, da bi padla tako kot pade nad suhimi ravninami gorvodno. To je {count} najtoplejših krajev, osveženo vsako uro.",
+    "leadEmpty": "Kje so noči v Iraku zdaj najtoplejše — ob Šat el Arabu na jugu ali na ravninah okoli Bagdada? Takoj ko pridejo meritve, ta lestvica v živo razvrsti Bagdad, Basro, Mosul, Nadžaf in druge po nočnem minimumu."
+  },
+  "tropical-nights-israel": {
+    "title": "Tropske noči v Izraelu — lestvica v živo",
+    "label": "Izrael",
+    "metaTitle": "Tropske noči v Izraelu — kje noči ostajajo najbolj vroče v živo",
+    "metaDesc": "Lestvica tropskih noči za Izrael v živo: kje se nočni minimum zdaj drži najvišje, od sredozemske obale do Jordanskega tektonskega jarka, osveženo vsako uro.",
+    "leadCity": "Najtoplejša noč v Izraelu je zdaj v mestu {city}, kjer minimum pade le na {value} °C. Država stlači tri podnebja v osemdeset kilometrov: vlažno obalo, Jeruzalem na osemsto metrih, kjer se noč res ohladi, in Jordanski tektonski jarek pod morsko gladino, kjer se ne. To je {count} najtoplejših krajev, osveženo vsako uro.",
+    "leadEmpty": "Kje so noči v Izraelu zdaj najtoplejše — na sredozemski obali ali v Jordanskem tektonskem jarku? Takoj ko pridejo meritve, ta lestvica v živo razvrsti Tel Aviv, Jeruzalem, Haifo, Eilat in druge po nočnem minimumu."
   },
   "tropical-nights-italy": {
     "title": "Tropske noči v Italiji — lestvica v živo",
@@ -2199,6 +2231,14 @@
     "leadCity": "Najtoplejša noč na Portugalskem je zdaj v mestu {city}, kjer minimum pade le na {value} °C. Portugalska obrne običajni sredozemski vzorec: tu toploto zadrži notranjost, saj Atlantik in nortada, ki piha ob obali, obalni pas čez noč ohladita. To je {count} najtoplejših krajev, osveženo vsako uro.",
     "leadEmpty": "Kje so noči na Portugalskem zdaj najtoplejše — v notranjosti Alenteja ali na atlantski obali? Takoj ko pridejo meritve, ta lestvica v živo razvrsti Lizbono, Porto, Brago, Faro in druge po nočnem minimumu."
   },
+  "tropical-nights-saudi-arabia": {
+    "title": "Tropske noči v Saudovi Arabiji — lestvica v živo",
+    "label": "Saudova Arabija",
+    "metaTitle": "Tropske noči v Saudovi Arabiji — kje noči ostajajo najbolj vroče v živo",
+    "metaDesc": "Lestvica tropskih noči za Saudovo Arabijo v živo: kje se nočni minimum zdaj drži najvišje, od obale Rdečega morja do planote Nadžd, osveženo vsako uro.",
+    "leadCity": "Najtoplejša noč v Saudovi Arabiji je zdaj v mestu {city}, kjer minimum pade le na {value} °C. Rijad doseže višjo popoldansko temperaturo, a toplejšo noč obdrži Džeda: suh puščavski zrak po mraku odda toploto jasnemu nebu, vlažen zrak z Rdečega morja tega ne zmore. To je {count} najtoplejših krajev, osveženo vsako uro.",
+    "leadEmpty": "Kje so noči v Saudovi Arabiji zdaj najtoplejše — na obali Rdečega morja ali na planoti Nadžd? Takoj ko pridejo meritve, ta lestvica v živo razvrsti Rijad, Džedo, Meko, Daman in druge po nočnem minimumu."
+  },
   "tropical-nights-south-korea": {
     "title": "Tropske noči v Južni Koreji — lestvica v živo",
     "label": "Južna Koreja",
@@ -2222,6 +2262,14 @@
     "metaDesc": "Lestvica tropskih noči za Turčijo v živo: kje se nočni minimum zdaj drži najvišje, od egejske in sredozemske obale do Anatolske planote, osveženo vsako uro.",
     "leadCity": "Najtoplejša noč v Turčiji je zdaj v mestu {city}, kjer minimum pade le na {value} °C. O tej lestvici odloča nadmorska višina bolj kot zemljepisna širina: egejska in sredozemska obala zadržita svojo toploto, medtem ko Anatolska planota leži dovolj visoko, da jo po mraku v celoti vrne. To je {count} najtoplejših krajev, osveženo vsako uro.",
     "leadEmpty": "Kje so noči v Turčiji zdaj najtoplejše — na sredozemski obali ali na Anatolski planoti? Takoj ko pridejo meritve, ta lestvica v živo razvrsti Istanbul, Izmir, Antalyo, Adano in druge po nočnem minimumu."
+  },
+  "tropical-nights-uae": {
+    "title": "Tropske noči v Združenih arabskih emiratih — lestvica v živo",
+    "label": "Združeni arabski emirati",
+    "metaTitle": "Tropske noči v Emiratih — kje noči ostajajo najbolj vroče v živo",
+    "metaDesc": "Lestvica tropskih noči za Združene arabske emirate v živo: kje se nočni minimum zdaj drži najvišje, od obale Zaliva do puščavske notranjosti, osveženo vsako uro.",
+    "leadCity": "Najtoplejša noč v Emiratih je zdaj v mestu {city}, kjer minimum pade le na {value} °C. Proti koncu poletja sam Zaliv doseže skoraj 34 °C, in zrak nad tako toplo vodo se nima ob kaj ohladiti — zato obala drži svoje noči visoko, medtem ko suha notranjost pod jasnim nebom toploto izseva. To je {count} najtoplejših krajev, osveženo vsako uro.",
+    "leadEmpty": "Kje so noči v Emiratih zdaj najtoplejše — na vlažni obali Zaliva ali v puščavski notranjosti? Takoj ko pridejo meritve, ta lestvica v živo razvrsti Dubaj, Abu Dabi, Šardžo, Al Ain in druge po nočnem minimumu."
   },
   "uv-index-australia": {
     "title": "UV-indeks v Avstraliji — lestvica v živo",

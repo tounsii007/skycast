@@ -2159,6 +2159,22 @@
     "leadCity": "Cel mai însorit loc din Spania azi este {city}, cu {value} h de soare. Din Andaluzia până pe podișul central, acest clasament în timp real listează cele {count} cele mai însorite orașe de azi, actualizat din oră în oră.",
     "leadEmpty": "Unde este cel mai însorit în Spania azi — Andaluzia sau coasta de sud-est? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Sevilla, Alicante, Murcia, Almería și altele după orele de soare."
   },
+  "tropical-nights-cyprus": {
+    "title": "Nopți tropicale în Cipru — clasament live",
+    "label": "Cipru",
+    "metaTitle": "Nopți tropicale în Cipru — unde nopțile rămân cele mai calde, live",
+    "metaDesc": "Clasament live al nopților tropicale pentru Cipru: unde minima nopții se menține cea mai ridicată acum, din câmpia Mesaoria până în munții Troodos, actualizat din oră în oră.",
+    "leadCity": "Cea mai caldă noapte din Cipru în acest moment este la {city}, unde minima coboară doar până la {value} °C. Pe o insulă atât de mică marea ar trebui să netezească totul, dar câmpia Mesaoria din jurul Nicosiei stă destul de departe în interior încât să scape de briza mării, iar numai Troodosul — destul de înalt cât să țină zăpadă iarna — se răcorește noaptea în mod fiabil. Acestea sunt cele {count} locuri cele mai calde, actualizate din oră în oră.",
+    "leadEmpty": "Unde sunt nopțile cele mai calde în Cipru chiar acum — în câmpia Mesaoria sau pe coastă? Imediat ce sosesc măsurătorile, acest clasament live ordonează Nicosia, Limassol, Larnaca, Paphos și altele după minima nopții."
+  },
+  "tropical-nights-egypt": {
+    "title": "Nopți tropicale în Egipt — clasament live",
+    "label": "Egipt",
+    "metaTitle": "Nopți tropicale în Egipt — unde nopțile rămân cele mai calde, live",
+    "metaDesc": "Clasament live al nopților tropicale pentru Egipt: unde minima nopții se menține cea mai ridicată acum, din Marele Cairo până pe coasta Mării Roșii, actualizat din oră în oră.",
+    "leadCity": "Cea mai caldă noapte din Egipt în acest moment este la {city}, unde minima coboară doar până la {value} °C. Marele Cairo este cea mai limpede insulă de căldură urbană din regiune — douăzeci de milioane de oameni, beton și asfalt care redau căldura zilei toată noaptea — în timp ce deșertul deschis, la o oră distanță, se răcește brusc. Acestea sunt cele {count} locuri cele mai calde, actualizate din oră în oră.",
+    "leadEmpty": "Unde sunt nopțile cele mai calde în Egipt chiar acum — în Marele Cairo sau pe coasta Mării Roșii? Imediat ce sosesc măsurătorile, acest clasament live ordonează Cairo, Alexandria, Giza, Luxor și altele după minima nopții."
+  },
   "tropical-nights-france": {
     "title": "Nopți tropicale în Franța — clasament live",
     "label": "Franța",
@@ -2174,6 +2190,22 @@
     "metaDesc": "Clasament live al nopților tropicale pentru Grecia: unde minima nopții se menține cea mai ridicată acum, din bazinul Atenei până în insulele din Marea Egee, actualizat din oră în oră.",
     "leadCity": "Cea mai caldă noapte din Grecia în acest moment este la {city}, unde minima coboară doar până la {value} °C. Bazinul Atenei este închis de munți care păstrează căldura zilei mult după lăsarea întunericului, iar singurul lucru care o mătură cu adevărat este meltemi. Acestea sunt cele {count} locuri cu cele mai calde nopți, actualizate din oră în oră.",
     "leadEmpty": "Unde sunt nopțile cele mai calde în Grecia chiar acum — în bazinul Atenei sau în insulele din Marea Egee? Imediat ce sosesc măsurătorile, acest clasament live ordonează Atena, Salonic, Heraklion, Patras și altele după minima nopții."
+  },
+  "tropical-nights-iraq": {
+    "title": "Nopți tropicale în Irak — clasament live",
+    "label": "Irak",
+    "metaTitle": "Nopți tropicale în Irak — unde nopțile rămân cele mai calde, live",
+    "metaDesc": "Clasament live al nopților tropicale pentru Irak: unde minima nopții se menține cea mai ridicată acum, de la Shatt al-Arab până la dealurile din nord, actualizat din oră în oră.",
+    "leadCity": "Cea mai caldă noapte din Irak în acest moment este la {city}, unde minima coboară doar până la {value} °C. Sudul este cazul greu al țării: Basra stă pe Shatt al-Arab, cu Golful chiar în aval, iar acea apă împiedică noaptea să coboare așa cum coboară peste câmpiile uscate din amonte. Acestea sunt cele {count} locuri cele mai calde, actualizate din oră în oră.",
+    "leadEmpty": "Unde sunt nopțile cele mai calde în Irak chiar acum — la Shatt al-Arab în sud sau pe câmpiile din jurul Bagdadului? Imediat ce sosesc măsurătorile, acest clasament live ordonează Bagdad, Basra, Mosul, Najaf și altele după minima nopții."
+  },
+  "tropical-nights-israel": {
+    "title": "Nopți tropicale în Israel — clasament live",
+    "label": "Israel",
+    "metaTitle": "Nopți tropicale în Israel — unde nopțile rămân cele mai calde, live",
+    "metaDesc": "Clasament live al nopților tropicale pentru Israel: unde minima nopții se menține cea mai ridicată acum, de pe coasta mediteraneeană până în valea Iordanului, actualizat din oră în oră.",
+    "leadCity": "Cea mai caldă noapte din Israel în acest moment este la {city}, unde minima coboară doar până la {value} °C. Țara înghesuie trei climate în optzeci de kilometri: coastă umedă, Ierusalimul la opt sute de metri, unde noaptea chiar se răcorește, și valea Iordanului sub nivelul mării, unde nu se răcorește. Acestea sunt cele {count} locuri cele mai calde, actualizate din oră în oră.",
+    "leadEmpty": "Unde sunt nopțile cele mai calde în Israel chiar acum — pe coasta mediteraneeană sau în valea Iordanului? Imediat ce sosesc măsurătorile, acest clasament live ordonează Tel Aviv, Ierusalim, Haifa, Eilat și altele după minima nopții."
   },
   "tropical-nights-italy": {
     "title": "Nopți tropicale în Italia — clasament în timp real",
@@ -2199,6 +2231,14 @@
     "leadCity": "Cea mai caldă noapte din Portugalia în acest moment este la {city}, unde minima coboară doar până la {value} °C. Portugalia răstoarnă tiparul mediteraneean obișnuit: aici interiorul este cel care ține căldura, fiindcă Atlanticul și nortada care suflă de-a lungul țărmului răcesc fâșia de coastă peste noapte. Acestea sunt cele {count} locuri cele mai calde, actualizate din oră în oră.",
     "leadEmpty": "Unde sunt nopțile cele mai calde în Portugalia chiar acum — în interiorul Alentejo sau pe coasta atlantică? Imediat ce sosesc măsurătorile, acest clasament live ordonează Lisabona, Porto, Braga, Faro și altele după minima nopții."
   },
+  "tropical-nights-saudi-arabia": {
+    "title": "Nopți tropicale în Arabia Saudită — clasament live",
+    "label": "Arabia Saudită",
+    "metaTitle": "Nopți tropicale în Arabia Saudită — unde nopțile rămân cele mai calde, live",
+    "metaDesc": "Clasament live al nopților tropicale pentru Arabia Saudită: unde minima nopții se menține cea mai ridicată acum, de pe coasta Mării Roșii până pe podișul Najd, actualizat din oră în oră.",
+    "leadCity": "Cea mai caldă noapte din Arabia Saudită în acest moment este la {city}, unde minima coboară doar până la {value} °C. Riadul atinge temperatura mai mare de după-amiază, dar Jeddah păstrează noaptea mai caldă: aerul uscat al deșertului își cedează căldura unui cer senin după lăsarea întunericului, iar aerul umed al Mării Roșii nu poate. Acestea sunt cele {count} locuri cele mai calde, actualizate din oră în oră.",
+    "leadEmpty": "Unde sunt nopțile cele mai calde în Arabia Saudită chiar acum — pe coasta Mării Roșii sau pe podișul Najd? Imediat ce sosesc măsurătorile, acest clasament live ordonează Riad, Jeddah, Mecca, Dammam și altele după minima nopții."
+  },
   "tropical-nights-south-korea": {
     "title": "Nopți tropicale în Coreea de Sud — clasament live",
     "label": "Coreea de Sud",
@@ -2222,6 +2262,14 @@
     "metaDesc": "Clasament live al nopților tropicale pentru Turcia: unde minima nopții se menține cea mai ridicată acum, de pe coastele egeeană și mediteraneeană până pe podișul Anatoliei, actualizat din oră în oră.",
     "leadCity": "Cea mai caldă noapte din Turcia în acest moment este la {city}, unde minima coboară doar până la {value} °C. Acest clasament este hotărât de altitudine mai mult decât de latitudine: coastele egeeană și mediteraneeană își păstrează căldura, în timp ce podișul Anatoliei stă suficient de sus încât să o dea înapoi în întregime după lăsarea întunericului. Acestea sunt cele {count} locuri cele mai calde, actualizate din oră în oră.",
     "leadEmpty": "Unde sunt nopțile cele mai calde în Turcia chiar acum — pe coasta mediteraneeană sau pe podișul Anatoliei? Imediat ce sosesc măsurătorile, acest clasament live ordonează Istanbul, Izmir, Antalya, Adana și altele după minima nopții."
+  },
+  "tropical-nights-uae": {
+    "title": "Nopți tropicale în Emiratele Arabe Unite — clasament live",
+    "label": "Emiratele Arabe Unite",
+    "metaTitle": "Nopți tropicale în Emirate — unde nopțile rămân cele mai calde, live",
+    "metaDesc": "Clasament live al nopților tropicale pentru Emiratele Arabe Unite: unde minima nopții se menține cea mai ridicată acum, de pe coasta Golfului până în deșertul din interior, actualizat din oră în oră.",
+    "leadCity": "Cea mai caldă noapte din Emirate în acest moment este la {city}, unde minima coboară doar până la {value} °C. Spre sfârșitul verii, Golful însuși ajunge aproape de 34 °C, iar aerul aflat deasupra unei ape atât de calde nu are față de ce să se răcească: de aceea coasta își ține nopțile sus, în timp ce interiorul uscat își radiază căldura sub cer senin. Acestea sunt cele {count} locuri cele mai calde, actualizate din oră în oră.",
+    "leadEmpty": "Unde sunt nopțile cele mai calde în Emirate chiar acum — pe coasta umedă a Golfului sau în deșertul din interior? Imediat ce sosesc măsurătorile, acest clasament live ordonează Dubai, Abu Dhabi, Sharjah, Al Ain și altele după minima nopții."
   },
   "uv-index-australia": {
     "title": "Indicele UV în Australia — clasament live",

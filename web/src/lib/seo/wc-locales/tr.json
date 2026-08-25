@@ -2159,6 +2159,22 @@
     "leadCity": "İspanya'da bugün en güneşli yer {city}, {value} sa güneşle. Endülüs'ten orta yaylaya bu canlı sıralama, bugünün en güneşli {count} şehrini saat başı güncelleyerek listeler.",
     "leadEmpty": "İspanya bugün en güneşli nerede — Endülüs'te mi, güneydoğu kıyısında mı? Ölçümler geldiğinde bu canlı sıralama Sevilla, Alicante, Murcia, Almería ve daha fazlasını güneşlenme süresine göre dizer."
   },
+  "tropical-nights-cyprus": {
+    "title": "Kıbrıs'ta tropikal geceler — canlı sıralama",
+    "label": "Kıbrıs",
+    "metaTitle": "Kıbrıs'ta tropikal geceler — gecelerin en sıcak kaldığı yerler canlı",
+    "metaDesc": "Kıbrıs için canlı tropikal gece sıralaması: gece en düşük sıcaklığın şu anda en yüksek kaldığı yerler, Mesarya Ovası'ndan Trodos Dağları'na, saatlik güncellenir.",
+    "leadCity": "Kıbrıs'ta şu anda en sıcak gece {city} şehrinde; en düşük sıcaklık yalnızca {value} °C'ye iniyor. Bu kadar küçük bir adada denizin her şeyi dengelemesi beklenir, ama Lefkoşa çevresindeki Mesarya Ovası deniz meltemine yakalanmayacak kadar içeridedir ve yalnızca Trodos — kışın kar tutacak kadar yüksek — geceleri güvenilir biçimde serinler. En sıcak {count} yer, saatlik güncellenir.",
+    "leadEmpty": "Kıbrıs'ta geceler şu anda nerede en sıcak — Mesarya Ovası'nda mı, kıyıda mı? Ölçümler geldiğinde bu canlı sıralama Lefkoşa, Limasol, Larnaka, Baf ve diğerlerini gece en düşük sıcaklığa göre sıralar."
+  },
+  "tropical-nights-egypt": {
+    "title": "Mısır'da tropikal geceler — canlı sıralama",
+    "label": "Mısır",
+    "metaTitle": "Mısır'da tropikal geceler — gecelerin en sıcak kaldığı yerler canlı",
+    "metaDesc": "Mısır için canlı tropikal gece sıralaması: gece en düşük sıcaklığın şu anda en yüksek kaldığı yerler, Büyük Kahire'den Kızıldeniz kıyısına, saatlik güncellenir.",
+    "leadCity": "Mısır'da şu anda en sıcak gece {city} şehrinde; en düşük sıcaklık yalnızca {value} °C'ye iniyor. Büyük Kahire bölgenin en belirgin kentsel ısı adasıdır — yirmi milyon insan, gün boyu depoladığı ısıyı bütün gece geri veren beton ve asfalt — oysa bir saat ötedeki açık çöl keskin biçimde soğur. En sıcak {count} yer, saatlik güncellenir.",
+    "leadEmpty": "Mısır'da geceler şu anda nerede en sıcak — Büyük Kahire'de mi, Kızıldeniz kıyısında mı? Ölçümler geldiğinde bu canlı sıralama Kahire, İskenderiye, Giza, Luksor ve diğerlerini gece en düşük sıcaklığa göre sıralar."
+  },
   "tropical-nights-france": {
     "title": "Fransa'da tropikal geceler — canlı sıralama",
     "label": "Fransa",
@@ -2174,6 +2190,22 @@
     "metaDesc": "Yunanistan için canlı tropikal gece sıralaması: gece en düşük sıcaklığın şu anda en yüksek kaldığı yerler, Atina havzasından Ege adalarına, saatlik güncellenir.",
     "leadCity": "Yunanistan'da şu anda en sıcak gece {city} şehrinde; en düşük sıcaklık yalnızca {value} °C'ye iniyor. Atina havzasını, gündüzün sıcağını hava karardıktan çok sonrasına dek içeride tutan dağlar çevreliyor; bunu güvenilir biçimde süpüren tek şey meltem. En sıcak gecelere sahip {count} yer, saatlik güncellenir.",
     "leadEmpty": "Yunanistan'da geceler şu anda nerede en sıcak — Atina havzasında mı, Ege adalarında mı? Ölçümler geldiğinde bu canlı sıralama Atina, Selanik, Kandiye, Patras ve diğerlerini gece en düşük sıcaklığa göre sıralar."
+  },
+  "tropical-nights-iraq": {
+    "title": "Irak'ta tropikal geceler — canlı sıralama",
+    "label": "Irak",
+    "metaTitle": "Irak'ta tropikal geceler — gecelerin en sıcak kaldığı yerler canlı",
+    "metaDesc": "Irak için canlı tropikal gece sıralaması: gece en düşük sıcaklığın şu anda en yüksek kaldığı yerler, Şattülarap'tan kuzeydeki tepelere, saatlik güncellenir.",
+    "leadCity": "Irak'ta şu anda en sıcak gece {city} şehrinde; en düşük sıcaklık yalnızca {value} °C'ye iniyor. Güney, ülkenin zor durumudur: Basra Şattülarap üzerinde oturur, Körfez hemen aşağıdadır, ve o su gecenin, yukarı taraftaki kuru ovalarda düştüğü gibi düşmesini engeller. En sıcak {count} yer, saatlik güncellenir.",
+    "leadEmpty": "Irak'ta geceler şu anda nerede en sıcak — güneyde Şattülarap'ta mı, Bağdat çevresindeki ovalarda mı? Ölçümler geldiğinde bu canlı sıralama Bağdat, Basra, Musul, Necef ve diğerlerini gece en düşük sıcaklığa göre sıralar."
+  },
+  "tropical-nights-israel": {
+    "title": "İsrail'de tropikal geceler — canlı sıralama",
+    "label": "İsrail",
+    "metaTitle": "İsrail'de tropikal geceler — gecelerin en sıcak kaldığı yerler canlı",
+    "metaDesc": "İsrail için canlı tropikal gece sıralaması: gece en düşük sıcaklığın şu anda en yüksek kaldığı yerler, Akdeniz kıyısından Ürdün Yarığı'na, saatlik güncellenir.",
+    "leadCity": "İsrail'de şu anda en sıcak gece {city} şehrinde; en düşük sıcaklık yalnızca {value} °C'ye iniyor. Ülke seksen kilometreye üç iklim sığdırır: nemli kıyı, gecenin gerçekten serinlediği sekiz yüz metredeki Kudüs, ve deniz seviyesinin altındaki Ürdün Yarığı, ki orada serinlemez. En sıcak {count} yer, saatlik güncellenir.",
+    "leadEmpty": "İsrail'de geceler şu anda nerede en sıcak — Akdeniz kıyısında mı, Ürdün Yarığı'nda mı? Ölçümler geldiğinde bu canlı sıralama Tel Aviv, Kudüs, Hayfa, Eilat ve diğerlerini gece en düşük sıcaklığa göre sıralar."
   },
   "tropical-nights-italy": {
     "title": "İtalya'da Tropik Geceler — Canlı Sıralama",
@@ -2199,6 +2231,14 @@
     "leadCity": "Portekiz'de şu anda en sıcak gece {city} şehrinde; en düşük sıcaklık yalnızca {value} °C'ye iniyor. Portekiz alışılmış Akdeniz düzenini tersine çevirir: ısıyı burada iç kesimler tutar, çünkü Atlantik ve kıyı boyunca esen nortada, sahil şeridini gece boyunca serinletir. En sıcak {count} yer, saatlik güncellenir.",
     "leadEmpty": "Portekiz'de geceler şu anda nerede en sıcak — Alentejo'nun iç kesimlerinde mi, Atlantik kıyısında mı? Ölçümler geldiğinde bu canlı sıralama Lizbon, Porto, Braga, Faro ve diğerlerini gece en düşük sıcaklığa göre sıralar."
   },
+  "tropical-nights-saudi-arabia": {
+    "title": "Suudi Arabistan'da tropikal geceler — canlı sıralama",
+    "label": "Suudi Arabistan",
+    "metaTitle": "Suudi Arabistan'da tropikal geceler — gecelerin en sıcak kaldığı yerler canlı",
+    "metaDesc": "Suudi Arabistan için canlı tropikal gece sıralaması: gece en düşük sıcaklığın şu anda en yüksek kaldığı yerler, Kızıldeniz kıyısından Necid platosuna, saatlik güncellenir.",
+    "leadCity": "Suudi Arabistan'da şu anda en sıcak gece {city} şehrinde; en düşük sıcaklık yalnızca {value} °C'ye iniyor. Riyad öğleden sonranın daha yüksek sıcaklığına ulaşır ama daha sıcak geceyi Cidde tutar: kuru çöl havası karanlık bastıktan sonra ısısını açık gökyüzüne bırakır, nemli Kızıldeniz havası bunu yapamaz. En sıcak {count} yer, saatlik güncellenir.",
+    "leadEmpty": "Suudi Arabistan'da geceler şu anda nerede en sıcak — Kızıldeniz kıyısında mı, Necid platosunda mı? Ölçümler geldiğinde bu canlı sıralama Riyad, Cidde, Mekke, Dammam ve diğerlerini gece en düşük sıcaklığa göre sıralar."
+  },
   "tropical-nights-south-korea": {
     "title": "Güney Kore'de tropikal geceler — canlı sıralama",
     "label": "Güney Kore",
@@ -2222,6 +2262,14 @@
     "metaDesc": "Türkiye için canlı tropikal gece sıralaması: gece en düşük sıcaklığın şu anda en yüksek kaldığı yerler, Ege ve Akdeniz kıyılarından Anadolu yaylasına, saatlik güncellenir.",
     "leadCity": "Türkiye'de şu anda en sıcak gece {city} şehrinde; en düşük sıcaklık yalnızca {value} °C'ye iniyor. Bu sıralamayı enlemden çok yükselti belirler: Ege ve Akdeniz kıyıları sıcaklığını korurken Anadolu yaylası, karanlıkla birlikte gün boyu aldığı ısıyı geri verecek kadar yüksektedir. En sıcak {count} yer, saatlik güncellenir.",
     "leadEmpty": "Türkiye'de geceler şu anda nerede en sıcak — Akdeniz kıyısında mı, Anadolu yaylasında mı? Ölçümler geldiğinde bu canlı sıralama İstanbul, İzmir, Antalya, Adana ve diğerlerini gece en düşük sıcaklığa göre sıralar."
+  },
+  "tropical-nights-uae": {
+    "title": "Birleşik Arap Emirlikleri'nde tropikal geceler — canlı sıralama",
+    "label": "Birleşik Arap Emirlikleri",
+    "metaTitle": "Emirlikler'de tropikal geceler — gecelerin en sıcak kaldığı yerler canlı",
+    "metaDesc": "Birleşik Arap Emirlikleri için canlı tropikal gece sıralaması: gece en düşük sıcaklığın şu anda en yüksek kaldığı yerler, Körfez kıyısından iç kesimdeki çöle, saatlik güncellenir.",
+    "leadCity": "Emirlikler'de şu anda en sıcak gece {city} şehrinde; en düşük sıcaklık yalnızca {value} °C'ye iniyor. Yaz sonuna doğru Körfez'in kendisi 34 °C'ye yaklaşır ve bu kadar sıcak suyun üzerindeki havanın karşısında soğuyacağı bir şey kalmaz — bu yüzden kıyı gecelerini yukarıda tutarken kuru iç kesim, açık gökyüzü altında ısısını ışıyarak salıverir. En sıcak {count} yer, saatlik güncellenir.",
+    "leadEmpty": "Emirlikler'de geceler şu anda nerede en sıcak — nemli Körfez kıyısında mı, iç kesimdeki çölde mi? Ölçümler geldiğinde bu canlı sıralama Dubai, Abu Dabi, Şarika, Al Ain ve diğerlerini gece en düşük sıcaklığa göre sıralar."
   },
   "uv-index-australia": {
     "title": "Avustralya'da UV İndeksi — Canlı Sıralama",

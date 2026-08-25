@@ -2159,6 +2159,22 @@
     "leadCity": "The sunniest place in Spain today is {city}, with {value} h of sunshine. From Andalusia to the central plateau, this live ranking lists the {count} sunniest cities today, updated hourly.",
     "leadEmpty": "Where is Spain sunniest today — Andalusia or the south-east coast? Once readings arrive, this live ranking sorts Seville, Alicante, Murcia, Almería and more by sunshine hours."
   },
+  "tropical-nights-cyprus": {
+    "title": "Tropical Nights in Cyprus — Live Ranking",
+    "label": "Cyprus",
+    "metaTitle": "Tropical nights in Cyprus — where nights stay hottest live",
+    "metaDesc": "Live tropical-night ranking for Cyprus: where the overnight low stays highest right now, from the Mesaoria plain to the Troodos mountains, updated hourly.",
+    "leadCity": "The warmest night in Cyprus right now is in {city}, where the low only reaches {value} °C. On an island this small the sea should settle everything, but the Mesaoria plain around Nicosia sits far enough inland to escape the sea breeze, and only Troodos — high enough to hold snow in winter — reliably cools at night. These are the {count} warmest, updated hourly.",
+    "leadEmpty": "Where are Cyprus's nights warmest right now — the Mesaoria plain or the coast? Once readings arrive, this live ranking sorts Nicosia, Limassol, Larnaca, Paphos and more by overnight low."
+  },
+  "tropical-nights-egypt": {
+    "title": "Tropical Nights in Egypt — Live Ranking",
+    "label": "Egypt",
+    "metaTitle": "Tropical nights in Egypt — where nights stay hottest live",
+    "metaDesc": "Live tropical-night ranking for Egypt: where the overnight low stays highest right now, from Greater Cairo to the Red Sea coast, updated hourly.",
+    "leadCity": "The warmest night in Egypt right now is in {city}, where the low only reaches {value} °C. Greater Cairo is the clearest urban heat island in the region — twenty million people, concrete and asphalt releasing the day's heat all night — while the open desert an hour away cools off sharply. These are the {count} warmest, updated hourly.",
+    "leadEmpty": "Where are Egypt's nights warmest right now — Greater Cairo or the Red Sea coast? Once readings arrive, this live ranking sorts Cairo, Alexandria, Giza, Luxor and more by overnight low."
+  },
   "tropical-nights-france": {
     "title": "Tropical Nights in France — Live Ranking",
     "label": "France",
@@ -2174,6 +2190,22 @@
     "metaDesc": "Live tropical-night ranking for Greece: where the overnight low stays highest right now, from the Athens basin to the Aegean islands, updated hourly.",
     "leadCity": "The warmest night in Greece right now is in {city}, where the low only reaches {value} °C. The Athens basin is ringed by mountains that keep the day's heat in long after dark, and the one thing that reliably clears it is the meltemi. These are the {count} places with the hottest nights, updated hourly.",
     "leadEmpty": "Where are Greece's nights warmest right now — the Athens basin or the Aegean islands? Once readings arrive, this live ranking sorts Athens, Thessaloniki, Heraklion, Patras and more by overnight low."
+  },
+  "tropical-nights-iraq": {
+    "title": "Tropical Nights in Iraq — Live Ranking",
+    "label": "Iraq",
+    "metaTitle": "Tropical nights in Iraq — where nights stay hottest live",
+    "metaDesc": "Live tropical-night ranking for Iraq: where the overnight low stays highest right now, from the Shatt al-Arab to the northern hills, updated hourly.",
+    "leadCity": "The warmest night in Iraq right now is in {city}, where the low only reaches {value} °C. The south is the country's hard case: Basra sits on the Shatt al-Arab with the Gulf just downstream, and that water keeps the night from falling the way it does over the dry plains upriver. These are the {count} warmest, updated hourly.",
+    "leadEmpty": "Where are Iraq's nights warmest right now — the Shatt al-Arab in the south or the plains around Baghdad? Once readings arrive, this live ranking sorts Baghdad, Basra, Mosul, Najaf and more by overnight low."
+  },
+  "tropical-nights-israel": {
+    "title": "Tropical Nights in Israel — Live Ranking",
+    "label": "Israel",
+    "metaTitle": "Tropical nights in Israel — where nights stay hottest live",
+    "metaDesc": "Live tropical-night ranking for Israel: where the overnight low stays highest right now, from the Mediterranean coast to the Jordan Rift, updated hourly.",
+    "leadCity": "The warmest night in Israel right now is in {city}, where the low only reaches {value} °C. The country packs three climates into eighty kilometres: humid coast, Jerusalem eight hundred metres up where the night actually cools, and the Jordan Rift below sea level, where it does not. These are the {count} warmest, updated hourly.",
+    "leadEmpty": "Where are Israel's nights warmest right now — the Mediterranean coast or the Jordan Rift? Once readings arrive, this live ranking sorts Tel Aviv, Jerusalem, Haifa, Eilat and more by overnight low."
   },
   "tropical-nights-italy": {
     "title": "Tropical Nights in Italy — Live Ranking",
@@ -2199,6 +2231,14 @@
     "leadCity": "The warmest night in Portugal right now is in {city}, where the low only reaches {value} °C. Portugal inverts the usual Mediterranean pattern: it is the interior that holds the heat, because the Atlantic and the nortada that blows down the coast cool the seaboard overnight. These are the {count} warmest, updated hourly.",
     "leadEmpty": "Where are Portugal's nights warmest right now — the Alentejo interior or the Atlantic coast? Once readings arrive, this live ranking sorts Lisbon, Porto, Braga, Faro and more by overnight low."
   },
+  "tropical-nights-saudi-arabia": {
+    "title": "Tropical Nights in Saudi Arabia — Live Ranking",
+    "label": "Saudi Arabia",
+    "metaTitle": "Tropical nights in Saudi Arabia — where nights stay hottest live",
+    "metaDesc": "Live tropical-night ranking for Saudi Arabia: where the overnight low stays highest right now, from the Red Sea coast to the Najd plateau, updated hourly.",
+    "leadCity": "The warmest night in Saudi Arabia right now is in {city}, where the low only reaches {value} °C. Riyadh reaches the higher afternoon temperature, but Jeddah keeps the higher night: dry desert air sheds its heat to a clear sky after dark, while humid Red Sea air cannot. These are the {count} warmest, updated hourly.",
+    "leadEmpty": "Where are Saudi Arabia's nights warmest right now — the Red Sea coast or the Najd plateau? Once readings arrive, this live ranking sorts Riyadh, Jeddah, Mecca, Dammam and more by overnight low."
+  },
   "tropical-nights-south-korea": {
     "title": "Tropical Nights in South Korea — Live Ranking",
     "label": "South Korea",
@@ -2222,6 +2262,14 @@
     "metaDesc": "Live tropical-night ranking for Türkiye: where the overnight low stays highest right now, from the Aegean and Mediterranean coasts to the Anatolian plateau, updated hourly.",
     "leadCity": "The warmest night in Türkiye right now is in {city}, where the low only reaches {value} °C. Altitude decides this ranking more than latitude does: the Aegean and Mediterranean coasts hold their warmth, while the Anatolian plateau sits high enough to give it all back after dark. These are the {count} warmest, updated hourly.",
     "leadEmpty": "Where are Türkiye's nights warmest right now — the Mediterranean coast or the Anatolian plateau? Once readings arrive, this live ranking sorts İstanbul, İzmir, Antalya, Adana and more by overnight low."
+  },
+  "tropical-nights-uae": {
+    "title": "Tropical Nights in the UAE — Live Ranking",
+    "label": "United Arab Emirates",
+    "metaTitle": "Tropical nights in the UAE — where nights stay hottest live",
+    "metaDesc": "Live tropical-night ranking for the United Arab Emirates: where the overnight low stays highest right now, from the Gulf coast to the inland desert, updated hourly.",
+    "leadCity": "The warmest night in the UAE right now is in {city}, where the low only reaches {value} °C. By late summer the Gulf itself is near 34 °C, and air sitting over water that warm has nothing to cool against — which is why the coast holds its nights up while the dry interior radiates its heat away under clear skies. These are the {count} warmest, updated hourly.",
+    "leadEmpty": "Where are the Emirates' nights warmest right now — the humid Gulf coast or the desert interior? Once readings arrive, this live ranking sorts Dubai, Abu Dhabi, Sharjah, Al Ain and more by overnight low."
   },
   "uv-index-australia": {
     "title": "UV Index in Australia — Live Ranking",

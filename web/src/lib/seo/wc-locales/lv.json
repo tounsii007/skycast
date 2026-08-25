@@ -2159,6 +2159,22 @@
     "leadCity": "Saulainākā vieta Spānijā šodien ir {city} ar {value} h saules. No Andalūzijas līdz centrālajam plato šis tiešraides reitings uzskaita {count} saulainākās pilsētas šodien, atjaunots ik stundu.",
     "leadEmpty": "Kur Spānijā šodien saulaināk — Andalūzijā vai dienvidaustrumu piekrastē? Kad dati pienāks, šis tiešraides reitings sakārtos Seviļu, Alikanti, Mursiju, Almeriju un citas pilsētas pēc saules stundām."
   },
+  "tropical-nights-cyprus": {
+    "title": "Tropiskās naktis Kiprā — tiešraides rangs",
+    "label": "Kipra",
+    "metaTitle": "Tropiskās naktis Kiprā — kur naktis paliek vissiltākās tiešraidē",
+    "metaDesc": "Tropisko nakšu tiešraides rangs Kiprai: kur nakts minimums šobrīd turas visaugstāk, no Mesaorijas līdzenuma līdz Troodas kalniem, atjaunināts ik stundu.",
+    "leadCity": "Vissiltākā nakts Kiprā šobrīd ir pilsētā {city}, kur minimums nokrītas tikai līdz {value} °C. Tik mazā salā jūrai vajadzētu visu izlīdzināt, taču Mesaorijas līdzenums ap Nikosiju atrodas pietiekami dziļi iekšzemē, lai izbēgtu no jūras brīzes, un tikai Trooda — pietiekami augsta, lai ziemā noturētu sniegu — naktīs atdziest droši. Šīs ir {count} vissiltākās vietas, atjaunināts ik stundu.",
+    "leadEmpty": "Kur naktis Kiprā šobrīd ir vissiltākās — Mesaorijas līdzenumā vai piekrastē? Tiklīdz pienāk mērījumi, šis tiešraides rangs sakārto Nikosiju, Limasolu, Larnaku, Pafu un citas pēc nakts minimuma."
+  },
+  "tropical-nights-egypt": {
+    "title": "Tropiskās naktis Ēģiptē — tiešraides rangs",
+    "label": "Ēģipte",
+    "metaTitle": "Tropiskās naktis Ēģiptē — kur naktis paliek vissiltākās tiešraidē",
+    "metaDesc": "Tropisko nakšu tiešraides rangs Ēģiptei: kur nakts minimums šobrīd turas visaugstāk, no Lielās Kairas līdz Sarkanās jūras piekrastei, atjaunināts ik stundu.",
+    "leadCity": "Vissiltākā nakts Ēģiptē šobrīd ir pilsētā {city}, kur minimums nokrītas tikai līdz {value} °C. Lielā Kaira ir reģiona skaidrākā pilsētas siltuma sala — divdesmit miljoni cilvēku, betons un asfalts, kas visu nakti atdod dienas siltumu, — kamēr atklātais tuksnesis stundas attālumā strauji atdziest. Šīs ir {count} vissiltākās vietas, atjaunināts ik stundu.",
+    "leadEmpty": "Kur naktis Ēģiptē šobrīd ir vissiltākās — Lielajā Kairā vai Sarkanās jūras piekrastē? Tiklīdz pienāk mērījumi, šis tiešraides rangs sakārto Kairu, Aleksandriju, Gīzu, Luksoru un citas pēc nakts minimuma."
+  },
   "tropical-nights-france": {
     "title": "Tropiskās naktis Francijā — tiešraides rangs",
     "label": "Francija",
@@ -2174,6 +2190,22 @@
     "metaDesc": "Tropisko nakšu tiešraides rangs Grieķijai: kur nakts minimums šobrīd turas visaugstāk, no Atēnu ieplakas līdz Egejas jūras salām, atjaunināts ik stundu.",
     "leadCity": "Vissiltākā nakts Grieķijā šobrīd ir pilsētā {city}, kur minimums nokrītas tikai līdz {value} °C. Atēnu ieplaku ieskauj kalni, kas notur dienas karstumu vēl ilgi pēc tumsas iestāšanās, un vienīgais, kas to droši izvēdina, ir meltemi. Šīs ir {count} vietas ar viskarstākajām naktīm, atjaunināts ik stundu.",
     "leadEmpty": "Kur naktis Grieķijā šobrīd ir vissiltākās — Atēnu ieplakā vai Egejas jūras salās? Tiklīdz pienāk mērījumi, šis tiešraides rangs sakārto Atēnas, Salonikus, Iraklionu, Patras un citas pēc nakts minimuma."
+  },
+  "tropical-nights-iraq": {
+    "title": "Tropiskās naktis Irākā — tiešraides rangs",
+    "label": "Irāka",
+    "metaTitle": "Tropiskās naktis Irākā — kur naktis paliek vissiltākās tiešraidē",
+    "metaDesc": "Tropisko nakšu tiešraides rangs Irākai: kur nakts minimums šobrīd turas visaugstāk, no Šatelarabas līdz ziemeļu pauguriem, atjaunināts ik stundu.",
+    "leadCity": "Vissiltākā nakts Irākā šobrīd ir pilsētā {city}, kur minimums nokrītas tikai līdz {value} °C. Dienvidi ir šīs valsts grūtais gadījums: Basra atrodas pie Šatelarabas ar Līci tepat lejtecē, un tas ūdens neļauj naktij nokrist tā, kā tā krīt pār sausajiem līdzenumiem augštecē. Šīs ir {count} vissiltākās vietas, atjaunināts ik stundu.",
+    "leadEmpty": "Kur naktis Irākā šobrīd ir vissiltākās — pie Šatelarabas dienvidos vai līdzenumos ap Bagdādi? Tiklīdz pienāk mērījumi, šis tiešraides rangs sakārto Bagdādi, Basru, Mosulu, Nadžafu un citas pēc nakts minimuma."
+  },
+  "tropical-nights-israel": {
+    "title": "Tropiskās naktis Izraēlā — tiešraides rangs",
+    "label": "Izraēla",
+    "metaTitle": "Tropiskās naktis Izraēlā — kur naktis paliek vissiltākās tiešraidē",
+    "metaDesc": "Tropisko nakšu tiešraides rangs Izraēlai: kur nakts minimums šobrīd turas visaugstāk, no Vidusjūras piekrastes līdz Jordānas ieplakai, atjaunināts ik stundu.",
+    "leadCity": "Vissiltākā nakts Izraēlā šobrīd ir pilsētā {city}, kur minimums nokrītas tikai līdz {value} °C. Valsts saspiež trīs klimatus astoņdesmit kilometros: mitru piekrasti, Jeruzalemi astoņsimt metru augstumā, kur nakts patiešām atdziest, un Jordānas ieplaku zem jūras līmeņa, kur tā neatdziest. Šīs ir {count} vissiltākās vietas, atjaunināts ik stundu.",
+    "leadEmpty": "Kur naktis Izraēlā šobrīd ir vissiltākās — Vidusjūras piekrastē vai Jordānas ieplakā? Tiklīdz pienāk mērījumi, šis tiešraides rangs sakārto Telavivu, Jeruzalemi, Haifu, Eilatu un citas pēc nakts minimuma."
   },
   "tropical-nights-italy": {
     "title": "Tropiskās naktis Itālijā — reitings tiešraidē",
@@ -2199,6 +2231,14 @@
     "leadCity": "Vissiltākā nakts Portugālē šobrīd ir pilsētā {city}, kur minimums nokrītas tikai līdz {value} °C. Portugāle apgriež ierasto Vidusjūras ainu otrādi: šeit siltumu notur iekšzeme, jo Atlantijas okeāns un gar krastu pūšošā nortada pa nakti atdzesē piekrastes joslu. Šīs ir {count} vissiltākās vietas, atjaunināts ik stundu.",
     "leadEmpty": "Kur naktis Portugālē šobrīd ir vissiltākās — Alentežu iekšzemē vai Atlantijas piekrastē? Tiklīdz pienāk mērījumi, šis tiešraides rangs sakārto Lisabonu, Portu, Bragu, Faru un citas pēc nakts minimuma."
   },
+  "tropical-nights-saudi-arabia": {
+    "title": "Tropiskās naktis Saūda Arābijā — tiešraides rangs",
+    "label": "Saūda Arābija",
+    "metaTitle": "Tropiskās naktis Saūda Arābijā — kur naktis paliek vissiltākās tiešraidē",
+    "metaDesc": "Tropisko nakšu tiešraides rangs Saūda Arābijai: kur nakts minimums šobrīd turas visaugstāk, no Sarkanās jūras piekrastes līdz Nadždas plato, atjaunināts ik stundu.",
+    "leadCity": "Vissiltākā nakts Saūda Arābijā šobrīd ir pilsētā {city}, kur minimums nokrītas tikai līdz {value} °C. Rijāda sasniedz augstāko pēcpusdienas temperatūru, bet siltāko nakti patur Džida: sausais tuksneša gaiss pēc tumsas iestāšanās atdod savu siltumu skaidrām debesīm, mitrais Sarkanās jūras gaiss to nespēj. Šīs ir {count} vissiltākās vietas, atjaunināts ik stundu.",
+    "leadEmpty": "Kur naktis Saūda Arābijā šobrīd ir vissiltākās — Sarkanās jūras piekrastē vai Nadždas plato? Tiklīdz pienāk mērījumi, šis tiešraides rangs sakārto Rijādu, Džidu, Meku, Dammāmu un citas pēc nakts minimuma."
+  },
   "tropical-nights-south-korea": {
     "title": "Tropiskās naktis Dienvidkorejā — tiešraides rangs",
     "label": "Dienvidkoreja",
@@ -2222,6 +2262,14 @@
     "metaDesc": "Tropisko nakšu tiešraides rangs Turcijai: kur nakts minimums šobrīd turas visaugstāk, no Egejas un Vidusjūras piekrastes līdz Anatolijas augstienei, atjaunināts ik stundu.",
     "leadCity": "Vissiltākā nakts Turcijā šobrīd ir pilsētā {city}, kur minimums nokrītas tikai līdz {value} °C. Šo rangu izšķir augstums, nevis platuma grādi: Egejas un Vidusjūras piekraste notur savu siltumu, kamēr Anatolijas augstiene atrodas pietiekami augstu, lai pēc tumsas iestāšanās to visu atdotu atpakaļ. Šīs ir {count} vissiltākās vietas, atjaunināts ik stundu.",
     "leadEmpty": "Kur naktis Turcijā šobrīd ir vissiltākās — Vidusjūras piekrastē vai Anatolijas augstienē? Tiklīdz pienāk mērījumi, šis tiešraides rangs sakārto Stambulu, Izmiru, Antalju, Adanu un citas pēc nakts minimuma."
+  },
+  "tropical-nights-uae": {
+    "title": "Tropiskās naktis Apvienotajos Arābu Emirātos — tiešraides rangs",
+    "label": "Apvienotie Arābu Emirāti",
+    "metaTitle": "Tropiskās naktis Emirātos — kur naktis paliek vissiltākās tiešraidē",
+    "metaDesc": "Tropisko nakšu tiešraides rangs Apvienotajiem Arābu Emirātiem: kur nakts minimums šobrīd turas visaugstāk, no Līča piekrastes līdz tuksnesim iekšzemē, atjaunināts ik stundu.",
+    "leadCity": "Vissiltākā nakts Emirātos šobrīd ir pilsētā {city}, kur minimums nokrītas tikai līdz {value} °C. Vasaras beigās pats Līcis sasniedz gandrīz 34 °C, un gaisam virs tik silta ūdens nav pret ko atdzist — tāpēc piekraste tur savas naktis augstu, kamēr sausā iekšzeme zem skaidrām debesīm izstaro savu siltumu. Šīs ir {count} vissiltākās vietas, atjaunināts ik stundu.",
+    "leadEmpty": "Kur naktis Emirātos šobrīd ir vissiltākās — mitrajā Līča piekrastē vai tuksnesī iekšzemē? Tiklīdz pienāk mērījumi, šis tiešraides rangs sakārto Dubaiju, Abū Dabī, Šārdžu, Al Ainu un citas pēc nakts minimuma."
   },
   "uv-index-australia": {
     "title": "UV indekss Austrālijā — reitings tiešraidē",

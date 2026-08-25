@@ -2143,6 +2143,22 @@
     "leadCity": "Det solrikeste stedet i Spania i dag er {city}, med {value} t sol. Fra Andalusia til den sentrale mesetaen lister denne sanntidsrangeringen de {count} solrikeste byene i dag, oppdatert hver time.",
     "leadEmpty": "Hvor er det mest sol i Spania i dag — Andalusia eller sørøstkysten? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Sevilla, Alicante, Murcia, Almería og flere etter soltimer."
   },
+  "tropical-nights-cyprus": {
+    "title": "Tropenetter på Kypros — direkterangering",
+    "label": "Kypros",
+    "metaTitle": "Tropenetter på Kypros — hvor nettene holder seg varmest direkte",
+    "metaDesc": "Direkterangering av tropenetter for Kypros: hvor nattens minimum akkurat nå holder seg høyest, fra Mesaoria-sletten til Troodosfjellene, oppdatert hver time.",
+    "leadCity": "Den varmeste natten på Kypros akkurat nå er i {city}, der minimum bare kommer ned i {value} °C. På en så liten øy burde havet jevne ut alt, men Mesaoria-sletten rundt Nikosia ligger langt nok inn i landet til å slippe unna sjøbrisen, og bare Troodos — høyt nok til å holde på snø om vinteren — kjøler seg pålitelig ned om natten. Dette er de {count} varmeste stedene, oppdatert hver time.",
+    "leadEmpty": "Hvor er nettene varmest på Kypros akkurat nå — på Mesaoria-sletten eller ved kysten? Så snart målingene kommer, sorterer denne direkterangeringen Nikosia, Limassol, Larnaka, Pafos og flere etter nattens minimum."
+  },
+  "tropical-nights-egypt": {
+    "title": "Tropenetter i Egypt — direkterangering",
+    "label": "Egypt",
+    "metaTitle": "Tropenetter i Egypt — hvor nettene holder seg varmest direkte",
+    "metaDesc": "Direkterangering av tropenetter for Egypt: hvor nattens minimum akkurat nå holder seg høyest, fra Stor-Kairo til Rødehavskysten, oppdatert hver time.",
+    "leadCity": "Den varmeste natten i Egypt akkurat nå er i {city}, der minimum bare kommer ned i {value} °C. Stor-Kairo er regionens tydeligste byvarmeøy — tjue millioner mennesker, betong og asfalt som gir fra seg dagens varme hele natten — mens den åpne ørkenen en time unna kjøles kraftig ned. Dette er de {count} varmeste stedene, oppdatert hver time.",
+    "leadEmpty": "Hvor er nettene varmest i Egypt akkurat nå — i Stor-Kairo eller ved Rødehavskysten? Så snart målingene kommer, sorterer denne direkterangeringen Kairo, Alexandria, Giza, Luxor og flere etter nattens minimum."
+  },
   "tropical-nights-france": {
     "title": "Tropenetter i Frankrike — direkterangering",
     "label": "Frankrike",
@@ -2158,6 +2174,22 @@
     "metaDesc": "Direkterangering av tropenetter for Hellas: hvor nattens minimum akkurat nå holder seg høyest, fra Aten-bassenget til øyene i Egeerhavet, oppdatert hver time.",
     "leadCity": "Den varmeste natten i Hellas akkurat nå er i {city}, der minimum bare kommer ned i {value} °C. Aten-bassenget er omkranset av fjell som holder dagens varme inne lenge etter mørkets frembrudd, og det eneste som pålitelig lufter den ut, er meltemien. Dette er de {count} stedene med de varmeste nettene, oppdatert hver time.",
     "leadEmpty": "Hvor er nettene varmest i Hellas akkurat nå — i Aten-bassenget eller på øyene i Egeerhavet? Så snart målingene kommer, sorterer denne direkterangeringen Aten, Thessaloniki, Iraklio, Patras og flere etter nattens minimum."
+  },
+  "tropical-nights-iraq": {
+    "title": "Tropenetter i Irak — direkterangering",
+    "label": "Irak",
+    "metaTitle": "Tropenetter i Irak — hvor nettene holder seg varmest direkte",
+    "metaDesc": "Direkterangering av tropenetter for Irak: hvor nattens minimum akkurat nå holder seg høyest, fra Shatt al-Arab til åsene i nord, oppdatert hver time.",
+    "leadCity": "Den varmeste natten i Irak akkurat nå er i {city}, der minimum bare kommer ned i {value} °C. Sør er landets vanskelige tilfelle: Basra ligger ved Shatt al-Arab med Gulfen rett nedstrøms, og det vannet hindrer natten i å falle slik den gjør over de tørre slettene lenger opp. Dette er de {count} varmeste stedene, oppdatert hver time.",
+    "leadEmpty": "Hvor er nettene varmest i Irak akkurat nå — ved Shatt al-Arab i sør eller på slettene rundt Bagdad? Så snart målingene kommer, sorterer denne direkterangeringen Bagdad, Basra, Mosul, Najaf og flere etter nattens minimum."
+  },
+  "tropical-nights-israel": {
+    "title": "Tropenetter i Israel — direkterangering",
+    "label": "Israel",
+    "metaTitle": "Tropenetter i Israel — hvor nettene holder seg varmest direkte",
+    "metaDesc": "Direkterangering av tropenetter for Israel: hvor nattens minimum akkurat nå holder seg høyest, fra middelhavskysten til Jordangraven, oppdatert hver time.",
+    "leadCity": "Den varmeste natten i Israel akkurat nå er i {city}, der minimum bare kommer ned i {value} °C. Landet presser tre klimaer inn på åtti kilometer: fuktig kyst, Jerusalem åtte hundre meter opp der natten faktisk kjøler seg ned, og Jordangraven under havoverflaten, der den ikke gjør det. Dette er de {count} varmeste stedene, oppdatert hver time.",
+    "leadEmpty": "Hvor er nettene varmest i Israel akkurat nå — ved middelhavskysten eller i Jordangraven? Så snart målingene kommer, sorterer denne direkterangeringen Tel Aviv, Jerusalem, Haifa, Eilat og flere etter nattens minimum."
   },
   "tropical-nights-italy": {
     "title": "Tropenetter i Italia — sanntidsrangering",
@@ -2183,6 +2215,14 @@
     "leadCity": "Den varmeste natten i Portugal akkurat nå er i {city}, der minimum bare kommer ned i {value} °C. Portugal snur det vanlige middelhavsmønsteret: her er det innlandet som holder på varmen, for Atlanterhavet og nortadaen som blåser langs kysten, kjøler kystbeltet gjennom natten. Dette er de {count} varmeste stedene, oppdatert hver time.",
     "leadEmpty": "Hvor er nettene varmest i Portugal akkurat nå — i innlandet i Alentejo eller ved atlanterhavskysten? Så snart målingene kommer, sorterer denne direkterangeringen Lisboa, Porto, Braga, Faro og flere etter nattens minimum."
   },
+  "tropical-nights-saudi-arabia": {
+    "title": "Tropenetter i Saudi-Arabia — direkterangering",
+    "label": "Saudi-Arabia",
+    "metaTitle": "Tropenetter i Saudi-Arabia — hvor nettene holder seg varmest direkte",
+    "metaDesc": "Direkterangering av tropenetter for Saudi-Arabia: hvor nattens minimum akkurat nå holder seg høyest, fra Rødehavskysten til Najd-platået, oppdatert hver time.",
+    "leadCity": "Den varmeste natten i Saudi-Arabia akkurat nå er i {city}, der minimum bare kommer ned i {value} °C. Riyadh når den høyeste ettermiddagstemperaturen, men Jidda beholder den varmeste natten: tørr ørkenluft gir fra seg varmen til en klar himmel etter mørkets frembrudd, fuktig luft fra Rødehavet kan ikke det. Dette er de {count} varmeste stedene, oppdatert hver time.",
+    "leadEmpty": "Hvor er nettene varmest i Saudi-Arabia akkurat nå — ved Rødehavskysten eller på Najd-platået? Så snart målingene kommer, sorterer denne direkterangeringen Riyadh, Jidda, Mekka, Dammam og flere etter nattens minimum."
+  },
   "tropical-nights-south-korea": {
     "title": "Tropenetter i Sør-Korea — direkterangering",
     "label": "Sør-Korea",
@@ -2206,6 +2246,14 @@
     "metaDesc": "Direkterangering av tropenetter for Tyrkia: hvor nattens minimum akkurat nå holder seg høyest, fra egeerkysten og middelhavskysten til den anatolske høysletta, oppdatert hver time.",
     "leadCity": "Den varmeste natten i Tyrkia akkurat nå er i {city}, der minimum bare kommer ned i {value} °C. Høyden avgjør denne rangeringen mer enn breddegraden gjør: egeerkysten og middelhavskysten holder på varmen, mens den anatolske høysletta ligger høyt nok til å gi den fra seg igjen etter mørkets frembrudd. Dette er de {count} varmeste stedene, oppdatert hver time.",
     "leadEmpty": "Hvor er nettene varmest i Tyrkia akkurat nå — ved middelhavskysten eller på den anatolske høysletta? Så snart målingene kommer, sorterer denne direkterangeringen Istanbul, Izmir, Antalya, Adana og flere etter nattens minimum."
+  },
+  "tropical-nights-uae": {
+    "title": "Tropenetter i De forente arabiske emirater — direkterangering",
+    "label": "De forente arabiske emirater",
+    "metaTitle": "Tropenetter i Emiratene — hvor nettene holder seg varmest direkte",
+    "metaDesc": "Direkterangering av tropenetter for De forente arabiske emirater: hvor nattens minimum akkurat nå holder seg høyest, fra Gulf-kysten til ørkenen i innlandet, oppdatert hver time.",
+    "leadCity": "Den varmeste natten i Emiratene akkurat nå er i {city}, der minimum bare kommer ned i {value} °C. Utover sensommeren ligger selve Gulfen nær 34 °C, og luft over så varmt vann har ingenting å kjøle seg mot — derfor holder kysten nettene sine oppe mens det tørre innlandet stråler varmen bort under klar himmel. Dette er de {count} varmeste stedene, oppdatert hver time.",
+    "leadEmpty": "Hvor er nettene varmest i Emiratene akkurat nå — ved den fuktige Gulf-kysten eller i ørkeninnlandet? Så snart målingene kommer, sorterer denne direkterangeringen Dubai, Abu Dhabi, Sharjah, Al Ain og flere etter nattens minimum."
   },
   "uv-index-australia": {
     "title": "UV-indeks i Australia — sanntidsrangering",

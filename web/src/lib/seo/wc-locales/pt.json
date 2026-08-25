@@ -2159,6 +2159,22 @@
     "leadCity": "O lugar mais soalheiro de Espanha hoje é {city}, com {value} h de sol. Da Andaluzia ao planalto central, este ranking em direto reúne as {count} cidades mais soalheiras de hoje, atualizado de hora a hora.",
     "leadEmpty": "Onde há mais sol em Espanha hoje — na Andaluzia ou na costa sudeste? Assim que chegarem os dados, este ranking em direto ordena Sevilha, Alicante, Múrcia, Almeria e outras por horas de sol."
   },
+  "tropical-nights-cyprus": {
+    "title": "Noites tropicais em Chipre — classificação em direto",
+    "label": "Chipre",
+    "metaTitle": "Noites tropicais em Chipre — onde as noites ficam mais quentes em direto",
+    "metaDesc": "Classificação de noites tropicais em direto para Chipre: onde a mínima noturna se mantém mais alta agora, da planície de Mesaoria aos montes Troodos, atualizada de hora a hora.",
+    "leadCity": "A noite mais quente em Chipre neste momento é em {city}, onde a mínima só desce aos {value} °C. Numa ilha tão pequena o mar devia nivelar tudo, mas a planície de Mesaoria em redor de Nicósia fica suficientemente para o interior para escapar à brisa marítima, e só o Troodos — alto que baste para segurar neve no inverno — arrefece de noite com fiabilidade. Estes são os {count} lugares mais quentes, atualizados de hora a hora.",
+    "leadEmpty": "Onde são mais quentes as noites em Chipre neste momento — na planície de Mesaoria ou na costa? Assim que chegarem os dados, esta classificação em direto ordena Nicósia, Limassol, Lárnaca, Pafos e outros pela mínima noturna."
+  },
+  "tropical-nights-egypt": {
+    "title": "Noites tropicais no Egito — classificação em direto",
+    "label": "Egito",
+    "metaTitle": "Noites tropicais no Egito — onde as noites ficam mais quentes em direto",
+    "metaDesc": "Classificação de noites tropicais em direto para o Egito: onde a mínima noturna se mantém mais alta agora, do Grande Cairo à costa do mar Vermelho, atualizada de hora a hora.",
+    "leadCity": "A noite mais quente no Egito neste momento é em {city}, onde a mínima só desce aos {value} °C. O Grande Cairo é a ilha de calor urbana mais nítida da região — vinte milhões de pessoas, betão e asfalto a devolver o calor do dia toda a noite — enquanto o deserto aberto a uma hora dali arrefece bruscamente. Estes são os {count} lugares mais quentes, atualizados de hora a hora.",
+    "leadEmpty": "Onde são mais quentes as noites no Egito neste momento — no Grande Cairo ou na costa do mar Vermelho? Assim que chegarem os dados, esta classificação em direto ordena Cairo, Alexandria, Guiza, Luxor e outros pela mínima noturna."
+  },
   "tropical-nights-france": {
     "title": "Noites tropicais em França — classificação em direto",
     "label": "França",
@@ -2174,6 +2190,22 @@
     "metaDesc": "Classificação de noites tropicais em direto para a Grécia: onde a mínima noturna se mantém mais alta agora, da bacia de Atenas às ilhas do Egeu, atualizada de hora a hora.",
     "leadCity": "A noite mais quente na Grécia neste momento é em {city}, onde a mínima só desce aos {value} °C. A bacia de Atenas é cercada por montanhas que guardam o calor do dia muito depois do anoitecer, e a única coisa que o dispersa com fiabilidade é o meltemi. Estes são os {count} lugares com as noites mais quentes, atualizados de hora a hora.",
     "leadEmpty": "Onde são mais quentes as noites na Grécia neste momento — na bacia de Atenas ou nas ilhas do Egeu? Assim que chegarem os dados, esta classificação em direto ordena Atenas, Salonica, Heraclião, Patras e outros pela mínima noturna."
+  },
+  "tropical-nights-iraq": {
+    "title": "Noites tropicais no Iraque — classificação em direto",
+    "label": "Iraque",
+    "metaTitle": "Noites tropicais no Iraque — onde as noites ficam mais quentes em direto",
+    "metaDesc": "Classificação de noites tropicais em direto para o Iraque: onde a mínima noturna se mantém mais alta agora, do Chate Alárabe às colinas do norte, atualizada de hora a hora.",
+    "leadCity": "A noite mais quente no Iraque neste momento é em {city}, onde a mínima só desce aos {value} °C. O sul é o caso difícil do país: Baçorá assenta no Chate Alárabe, com o Golfo logo a jusante, e essa água impede a noite de cair como cai sobre as planícies secas rio acima. Estes são os {count} lugares mais quentes, atualizados de hora a hora.",
+    "leadEmpty": "Onde são mais quentes as noites no Iraque neste momento — no Chate Alárabe a sul ou nas planícies em torno de Bagdade? Assim que chegarem os dados, esta classificação em direto ordena Bagdade, Baçorá, Mossul, Najafe e outros pela mínima noturna."
+  },
+  "tropical-nights-israel": {
+    "title": "Noites tropicais em Israel — classificação em direto",
+    "label": "Israel",
+    "metaTitle": "Noites tropicais em Israel — onde as noites ficam mais quentes em direto",
+    "metaDesc": "Classificação de noites tropicais em direto para Israel: onde a mínima noturna se mantém mais alta agora, da costa mediterrânica ao vale do Jordão, atualizada de hora a hora.",
+    "leadCity": "A noite mais quente em Israel neste momento é em {city}, onde a mínima só desce aos {value} °C. O país comprime três climas em oitenta quilómetros: costa húmida, Jerusalém a oitocentos metros onde a noite arrefece mesmo, e o vale do Jordão abaixo do nível do mar, onde não arrefece. Estes são os {count} lugares mais quentes, atualizados de hora a hora.",
+    "leadEmpty": "Onde são mais quentes as noites em Israel neste momento — na costa mediterrânica ou no vale do Jordão? Assim que chegarem os dados, esta classificação em direto ordena Telavive, Jerusalém, Haifa, Eilat e outros pela mínima noturna."
   },
   "tropical-nights-italy": {
     "title": "Noites tropicais em Itália — Ranking em direto",
@@ -2199,6 +2231,14 @@
     "leadCity": "A noite mais quente em Portugal neste momento é em {city}, onde a mínima só desce aos {value} °C. Portugal inverte o padrão mediterrânico habitual: é o interior que retém o calor, porque o Atlântico e a nortada que sopra ao longo da costa arrefecem o litoral durante a noite. Estes são os {count} lugares mais quentes, atualizados de hora a hora.",
     "leadEmpty": "Onde são mais quentes as noites em Portugal neste momento — no interior alentejano ou na costa atlântica? Assim que chegarem os dados, esta classificação em direto ordena Lisboa, Porto, Braga, Faro e outros pela mínima noturna."
   },
+  "tropical-nights-saudi-arabia": {
+    "title": "Noites tropicais na Arábia Saudita — classificação em direto",
+    "label": "Arábia Saudita",
+    "metaTitle": "Noites tropicais na Arábia Saudita — onde as noites ficam mais quentes em direto",
+    "metaDesc": "Classificação de noites tropicais em direto para a Arábia Saudita: onde a mínima noturna se mantém mais alta agora, da costa do mar Vermelho ao planalto do Négede, atualizada de hora a hora.",
+    "leadCity": "A noite mais quente na Arábia Saudita neste momento é em {city}, onde a mínima só desce aos {value} °C. Riade atinge a temperatura mais alta da tarde, mas Jidá fica com a noite mais quente: o ar seco do deserto entrega o seu calor a um céu limpo depois do anoitecer, e o ar húmido do mar Vermelho não consegue. Estes são os {count} lugares mais quentes, atualizados de hora a hora.",
+    "leadEmpty": "Onde são mais quentes as noites na Arábia Saudita neste momento — na costa do mar Vermelho ou no planalto do Négede? Assim que chegarem os dados, esta classificação em direto ordena Riade, Jidá, Meca, Damã e outros pela mínima noturna."
+  },
   "tropical-nights-south-korea": {
     "title": "Noites tropicais na Coreia do Sul — classificação em direto",
     "label": "Coreia do Sul",
@@ -2222,6 +2262,14 @@
     "metaDesc": "Classificação de noites tropicais em direto para a Turquia: onde a mínima noturna se mantém mais alta agora, do litoral egeu e mediterrânico ao planalto da Anatólia, atualizada de hora a hora.",
     "leadCity": "A noite mais quente na Turquia neste momento é em {city}, onde a mínima só desce aos {value} °C. Nesta classificação manda a altitude mais do que a latitude: o litoral egeu e mediterrânico conserva o seu calor, enquanto o planalto da Anatólia está suficientemente alto para o devolver todo depois do anoitecer. Estes são os {count} lugares mais quentes, atualizados de hora a hora.",
     "leadEmpty": "Onde são mais quentes as noites na Turquia neste momento — no litoral mediterrânico ou no planalto da Anatólia? Assim que chegarem os dados, esta classificação em direto ordena Istambul, Esmirna, Antália, Adana e outros pela mínima noturna."
+  },
+  "tropical-nights-uae": {
+    "title": "Noites tropicais nos EAU — classificação em direto",
+    "label": "Emirados Árabes Unidos",
+    "metaTitle": "Noites tropicais nos EAU — onde as noites ficam mais quentes em direto",
+    "metaDesc": "Classificação de noites tropicais em direto para os Emirados Árabes Unidos: onde a mínima noturna se mantém mais alta agora, da costa do Golfo ao deserto interior, atualizada de hora a hora.",
+    "leadCity": "A noite mais quente nos EAU neste momento é em {city}, onde a mínima só desce aos {value} °C. No fim do verão o próprio Golfo anda perto dos 34 °C, e o ar sobre uma água assim não tem contra o que arrefecer: por isso a costa mantém as noites altas enquanto o interior seco irradia o seu calor sob um céu limpo. Estes são os {count} lugares mais quentes, atualizados de hora a hora.",
+    "leadEmpty": "Onde são mais quentes as noites nos Emirados neste momento — na costa húmida do Golfo ou no deserto interior? Assim que chegarem os dados, esta classificação em direto ordena Dubai, Abu Dhabi, Sharjah, Al Ain e outros pela mínima noturna."
   },
   "uv-index-australia": {
     "title": "Índice UV na Austrália — Ranking em direto",

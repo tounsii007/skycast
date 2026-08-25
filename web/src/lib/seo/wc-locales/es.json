@@ -2135,6 +2135,22 @@
     "leadCity": "El lugar más soleado de España hoy es {city}, con {value} h de sol. Desde Andalucía hasta la meseta central, este ranking en directo enumera las {count} ciudades más soleadas de hoy, actualizado cada hora.",
     "leadEmpty": "¿Dónde luce más el sol en España hoy, en Andalucía o en la costa sureste? En cuanto lleguen las mediciones, este ranking en directo ordenará Sevilla, Alicante, Murcia, Almería y más por horas de sol."
   },
+  "tropical-nights-cyprus": {
+    "title": "Noches tropicales en Chipre — clasificación en directo",
+    "label": "Chipre",
+    "metaTitle": "Noches tropicales en Chipre — dónde las noches son más cálidas en directo",
+    "metaDesc": "Clasificación de noches tropicales en directo para Chipre: dónde la mínima nocturna se mantiene más alta ahora, de la llanura de Mesaoria a los montes Troodos, actualizada cada hora.",
+    "leadCity": "La noche más cálida de Chipre en este momento es en {city}, donde la mínima no baja de {value} °C. En una isla tan pequeña el mar debería igualarlo todo, pero la llanura de Mesaoria en torno a Nicosia queda lo bastante adentro como para escapar de la brisa marina, y solo el Troodos — bastante alto como para retener nieve en invierno — refresca de noche con fiabilidad. Estos son los {count} lugares más cálidos, actualizado cada hora.",
+    "leadEmpty": "¿Dónde son más cálidas las noches en Chipre ahora mismo, en la llanura de Mesaoria o en la costa? En cuanto llegan los datos, esta clasificación en directo ordena Nicosia, Limasol, Lárnaca, Pafos y más por la mínima nocturna."
+  },
+  "tropical-nights-egypt": {
+    "title": "Noches tropicales en Egipto — clasificación en directo",
+    "label": "Egipto",
+    "metaTitle": "Noches tropicales en Egipto — dónde las noches son más cálidas en directo",
+    "metaDesc": "Clasificación de noches tropicales en directo para Egipto: dónde la mínima nocturna se mantiene más alta ahora, del Gran El Cairo al litoral del mar Rojo, actualizada cada hora.",
+    "leadCity": "La noche más cálida de Egipto en este momento es en {city}, donde la mínima no baja de {value} °C. El Gran El Cairo es la isla de calor urbana más nítida de la región — veinte millones de personas, hormigón y asfalto devolviendo el calor del día toda la noche — mientras que el desierto abierto a una hora se enfría de golpe. Estos son los {count} lugares más cálidos, actualizado cada hora.",
+    "leadEmpty": "¿Dónde son más cálidas las noches en Egipto ahora mismo, en el Gran El Cairo o en el litoral del mar Rojo? En cuanto llegan los datos, esta clasificación en directo ordena El Cairo, Alejandría, Guiza, Luxor y más por la mínima nocturna."
+  },
   "tropical-nights-france": {
     "title": "Noches tropicales en Francia — clasificación en directo",
     "label": "Francia",
@@ -2150,6 +2166,22 @@
     "metaDesc": "Clasificación de noches tropicales en directo para Grecia: dónde la mínima nocturna se mantiene más alta ahora, de la cuenca de Atenas a las islas del Egeo, actualizada cada hora.",
     "leadCity": "La noche más cálida de Grecia en este momento es en {city}, donde la mínima no baja de {value} °C. La cuenca de Atenas está cerrada por montañas que retienen el calor del día mucho después del anochecer, y lo único que lo despeja con fiabilidad es el meltemi. Estos son los {count} lugares con las noches más cálidas, actualizado cada hora.",
     "leadEmpty": "¿Dónde son más cálidas las noches en Grecia ahora mismo, en la cuenca de Atenas o en las islas del Egeo? En cuanto llegan los datos, esta clasificación en directo ordena Atenas, Tesalónica, Heraclión, Patras y más por la mínima nocturna."
+  },
+  "tropical-nights-iraq": {
+    "title": "Noches tropicales en Irak — clasificación en directo",
+    "label": "Irak",
+    "metaTitle": "Noches tropicales en Irak — dónde las noches son más cálidas en directo",
+    "metaDesc": "Clasificación de noches tropicales en directo para Irak: dónde la mínima nocturna se mantiene más alta ahora, del Chat al-Arab a las colinas del norte, actualizada cada hora.",
+    "leadCity": "La noche más cálida de Irak en este momento es en {city}, donde la mínima no baja de {value} °C. El sur es el caso difícil del país: Basora está sobre el Chat al-Arab con el Golfo justo aguas abajo, y esa agua impide que la noche caiga como cae sobre las llanuras secas río arriba. Estos son los {count} lugares más cálidos, actualizado cada hora.",
+    "leadEmpty": "¿Dónde son más cálidas las noches en Irak ahora mismo, en el Chat al-Arab del sur o en las llanuras de Bagdad? En cuanto llegan los datos, esta clasificación en directo ordena Bagdad, Basora, Mosul, Nayaf y más por la mínima nocturna."
+  },
+  "tropical-nights-israel": {
+    "title": "Noches tropicales en Israel — clasificación en directo",
+    "label": "Israel",
+    "metaTitle": "Noches tropicales en Israel — dónde las noches son más cálidas en directo",
+    "metaDesc": "Clasificación de noches tropicales en directo para Israel: dónde la mínima nocturna se mantiene más alta ahora, del litoral mediterráneo al valle del Jordán, actualizada cada hora.",
+    "leadCity": "La noche más cálida de Israel en este momento es en {city}, donde la mínima no baja de {value} °C. El país comprime tres climas en ochenta kilómetros: costa húmeda, Jerusalén a ochocientos metros donde la noche sí refresca, y el valle del Jordán bajo el nivel del mar, donde no lo hace. Estos son los {count} lugares más cálidos, actualizado cada hora.",
+    "leadEmpty": "¿Dónde son más cálidas las noches en Israel ahora mismo, en el litoral mediterráneo o en el valle del Jordán? En cuanto llegan los datos, esta clasificación en directo ordena Tel Aviv, Jerusalén, Haifa, Eilat y más por la mínima nocturna."
   },
   "tropical-nights-italy": {
     "title": "Noches tropicales en Italia — Ranking en directo",
@@ -2175,6 +2207,14 @@
     "leadCity": "La noche más cálida de Portugal en este momento es en {city}, donde la mínima no baja de {value} °C. Portugal invierte el patrón mediterráneo habitual: aquí es el interior el que retiene el calor, porque el Atlántico y la nortada que sopla a lo largo de la costa enfrían el litoral durante la noche. Estos son los {count} lugares más cálidos, actualizado cada hora.",
     "leadEmpty": "¿Dónde son más cálidas las noches en Portugal ahora mismo, en el interior alentejano o en la costa atlántica? En cuanto llegan los datos, esta clasificación en directo ordena Lisboa, Oporto, Braga, Faro y más por la mínima nocturna."
   },
+  "tropical-nights-saudi-arabia": {
+    "title": "Noches tropicales en Arabia Saudí — clasificación en directo",
+    "label": "Arabia Saudí",
+    "metaTitle": "Noches tropicales en Arabia Saudí — dónde las noches son más cálidas en directo",
+    "metaDesc": "Clasificación de noches tropicales en directo para Arabia Saudí: dónde la mínima nocturna se mantiene más alta ahora, del litoral del mar Rojo a la meseta del Nechd, actualizada cada hora.",
+    "leadCity": "La noche más cálida de Arabia Saudí en este momento es en {city}, donde la mínima no baja de {value} °C. Riad alcanza la temperatura más alta de la tarde, pero Yeda se queda con la noche más cálida: el aire seco del desierto cede su calor a un cielo despejado tras el anochecer, y el aire húmedo del mar Rojo no puede. Estos son los {count} lugares más cálidos, actualizado cada hora.",
+    "leadEmpty": "¿Dónde son más cálidas las noches en Arabia Saudí ahora mismo, en el litoral del mar Rojo o en la meseta del Nechd? En cuanto llegan los datos, esta clasificación en directo ordena Riad, Yeda, La Meca, Dammam y más por la mínima nocturna."
+  },
   "tropical-nights-south-korea": {
     "title": "Noches tropicales en Corea del Sur — clasificación en directo",
     "label": "Corea del Sur",
@@ -2198,6 +2238,14 @@
     "metaDesc": "Clasificación de noches tropicales en directo para Turquía: dónde la mínima nocturna se mantiene más alta ahora, del litoral egeo y mediterráneo a la meseta de Anatolia, actualizada cada hora.",
     "leadCity": "La noche más cálida de Turquía en este momento es en {city}, donde la mínima no baja de {value} °C. En esta clasificación manda la altitud más que la latitud: el litoral egeo y mediterráneo conserva su calor, mientras que la meseta de Anatolia está lo bastante alta para devolverlo entero al anochecer. Estos son los {count} lugares más cálidos, actualizado cada hora.",
     "leadEmpty": "¿Dónde son más cálidas las noches en Turquía ahora mismo, en el litoral mediterráneo o en la meseta de Anatolia? En cuanto llegan los datos, esta clasificación en directo ordena Estambul, Esmirna, Antalya, Adana y más por la mínima nocturna."
+  },
+  "tropical-nights-uae": {
+    "title": "Noches tropicales en los EAU — clasificación en directo",
+    "label": "Emiratos Árabes Unidos",
+    "metaTitle": "Noches tropicales en los EAU — dónde las noches son más cálidas en directo",
+    "metaDesc": "Clasificación de noches tropicales en directo para los Emiratos Árabes Unidos: dónde la mínima nocturna se mantiene más alta ahora, del litoral del Golfo al desierto interior, actualizada cada hora.",
+    "leadCity": "La noche más cálida de los EAU en este momento es en {city}, donde la mínima no baja de {value} °C. A finales de verano el propio Golfo ronda los 34 °C, y el aire sobre un agua así no tiene contra qué enfriarse: por eso la costa mantiene sus noches altas mientras el interior seco irradia su calor bajo un cielo despejado. Estos son los {count} lugares más cálidos, actualizado cada hora.",
+    "leadEmpty": "¿Dónde son más cálidas las noches en los Emiratos ahora mismo, en el litoral húmedo del Golfo o en el desierto interior? En cuanto llegan los datos, esta clasificación en directo ordena Dubái, Abu Dabi, Sharjah, Al Ain y más por la mínima nocturna."
   },
   "uv-index-australia": {
     "title": "Índice UV en Australia — Ranking en directo",

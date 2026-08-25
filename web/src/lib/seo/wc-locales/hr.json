@@ -2159,6 +2159,22 @@
     "leadCity": "Najsunčanije mjesto u Španjolskoj danas je {city}, s {value} h sunca. Od Andaluzije do središnje mesete, ova ljestvica uživo donosi {count} najsunčanijih gradova danas i osvježava se svakog sata.",
     "leadEmpty": "Gdje je u Španjolskoj danas najsunčanije — u Andaluziji ili na jugoistočnoj obali? Čim stignu očitanja, ova ljestvica uživo poreda Sevillu, Alicante, Murciju, Almeríju i druge prema sunčanim satima."
   },
+  "tropical-nights-cyprus": {
+    "title": "Tropske noći na Cipru — ljestvica uživo",
+    "label": "Cipar",
+    "metaTitle": "Tropske noći na Cipru — gdje noći ostaju najtoplije uživo",
+    "metaDesc": "Ljestvica tropskih noći za Cipar uživo: gdje se noćni minimum trenutačno drži najviše, od Mesaorijske ravnice do gorja Troodos, osvježava se svakog sata.",
+    "leadCity": "Najtoplija noć na Cipru trenutačno je u gradu {city}, gdje minimum pada tek na {value} °C. Na tako malom otoku more bi trebalo sve izravnati, ali Mesaorijska ravnica oko Nikozije leži dovoljno duboko u unutrašnjosti da izmakne morskom povjetarcu, a jedino Troodos — dovoljno visok da zimi zadrži snijeg — noću pouzdano zahladi. Ovo je {count} najtoplijih mjesta, osvježeno svakog sata.",
+    "leadEmpty": "Gdje su noći na Cipru trenutačno najtoplije — na Mesaorijskoj ravnici ili na obali? Čim stignu mjerenja, ova ljestvica uživo poredat će Nikoziju, Limasol, Larnaku, Pafos i druge po noćnom minimumu."
+  },
+  "tropical-nights-egypt": {
+    "title": "Tropske noći u Egiptu — ljestvica uživo",
+    "label": "Egipat",
+    "metaTitle": "Tropske noći u Egiptu — gdje noći ostaju najtoplije uživo",
+    "metaDesc": "Ljestvica tropskih noći za Egipat uživo: gdje se noćni minimum trenutačno drži najviše, od Velikog Kaira do obale Crvenog mora, osvježava se svakog sata.",
+    "leadCity": "Najtoplija noć u Egiptu trenutačno je u gradu {city}, gdje minimum pada tek na {value} °C. Veliki Kairo najjasniji je gradski toplinski otok u regiji — dvadeset milijuna ljudi, beton i asfalt koji cijelu noć vraćaju dnevnu toplinu — dok se otvorena pustinja sat vremena dalje naglo hladi. Ovo je {count} najtoplijih mjesta, osvježeno svakog sata.",
+    "leadEmpty": "Gdje su noći u Egiptu trenutačno najtoplije — u Velikom Kairu ili na obali Crvenog mora? Čim stignu mjerenja, ova ljestvica uživo poredat će Kairo, Aleksandriju, Gizu, Luksor i druge po noćnom minimumu."
+  },
   "tropical-nights-france": {
     "title": "Tropske noći u Francuskoj — ljestvica uživo",
     "label": "Francuska",
@@ -2174,6 +2190,22 @@
     "metaDesc": "Ljestvica tropskih noći za Grčku uživo: gdje se noćni minimum trenutačno drži najviše, od atenske kotline do otoka u Egejskom moru, osvježava se svakog sata.",
     "leadCity": "Najtoplija noć u Grčkoj trenutačno je u gradu {city}, gdje minimum pada tek na {value} °C. Atensku kotlinu zatvaraju planine koje zadržavaju dnevnu toplinu dugo nakon zalaska, a jedino što je pouzdano iznese jest meltemi. Ovo je {count} mjesta s najtoplijim noćima, osvježeno svakog sata.",
     "leadEmpty": "Gdje su noći u Grčkoj trenutačno najtoplije — u atenskoj kotlini ili na otocima u Egejskom moru? Čim stignu mjerenja, ova ljestvica uživo poredat će Atenu, Solun, Heraklion, Patras i druge po noćnom minimumu."
+  },
+  "tropical-nights-iraq": {
+    "title": "Tropske noći u Iraku — ljestvica uživo",
+    "label": "Irak",
+    "metaTitle": "Tropske noći u Iraku — gdje noći ostaju najtoplije uživo",
+    "metaDesc": "Ljestvica tropskih noći za Irak uživo: gdje se noćni minimum trenutačno drži najviše, od Šat el-Araba do sjevernih brežuljaka, osvježava se svakog sata.",
+    "leadCity": "Najtoplija noć u Iraku trenutačno je u gradu {city}, gdje minimum pada tek na {value} °C. Jug je težak slučaj te zemlje: Basra leži na Šat el-Arabu sa Zaljevom odmah nizvodno, a ta voda ne dopušta noći da padne kako pada nad suhim ravnicama uzvodno. Ovo je {count} najtoplijih mjesta, osvježeno svakog sata.",
+    "leadEmpty": "Gdje su noći u Iraku trenutačno najtoplije — na Šat el-Arabu na jugu ili na ravnicama oko Bagdada? Čim stignu mjerenja, ova ljestvica uživo poredat će Bagdad, Basru, Mosul, Nedžef i druge po noćnom minimumu."
+  },
+  "tropical-nights-israel": {
+    "title": "Tropske noći u Izraelu — ljestvica uživo",
+    "label": "Izrael",
+    "metaTitle": "Tropske noći u Izraelu — gdje noći ostaju najtoplije uživo",
+    "metaDesc": "Ljestvica tropskih noći za Izrael uživo: gdje se noćni minimum trenutačno drži najviše, od sredozemne obale do Jordanske pukotine, osvježava se svakog sata.",
+    "leadCity": "Najtoplija noć u Izraelu trenutačno je u gradu {city}, gdje minimum pada tek na {value} °C. Zemlja sabija tri klime u osamdeset kilometara: vlažnu obalu, Jeruzalem na osamsto metara gdje noć doista zahladi, i Jordansku pukotinu ispod razine mora, gdje ne zahladi. Ovo je {count} najtoplijih mjesta, osvježeno svakog sata.",
+    "leadEmpty": "Gdje su noći u Izraelu trenutačno najtoplije — na sredozemnoj obali ili u Jordanskoj pukotini? Čim stignu mjerenja, ova ljestvica uživo poredat će Tel Aviv, Jeruzalem, Haifu, Eilat i druge po noćnom minimumu."
   },
   "tropical-nights-italy": {
     "title": "Tropske noći u Italiji — ljestvica uživo",
@@ -2199,6 +2231,14 @@
     "leadCity": "Najtoplija noć u Portugalu trenutačno je u gradu {city}, gdje minimum pada tek na {value} °C. Portugal preokreće uobičajeni sredozemni obrazac: ovdje toplinu zadržava unutrašnjost, jer Atlantik i nortada koja puše uzduž obale preko noći rashlade obalni pojas. Ovo je {count} najtoplijih mjesta, osvježeno svakog sata.",
     "leadEmpty": "Gdje su noći u Portugalu trenutačno najtoplije — u unutrašnjosti Alenteja ili na atlantskoj obali? Čim stignu mjerenja, ova ljestvica uživo poredat će Lisabon, Porto, Bragu, Faro i druge po noćnom minimumu."
   },
+  "tropical-nights-saudi-arabia": {
+    "title": "Tropske noći u Saudijskoj Arabiji — ljestvica uživo",
+    "label": "Saudijska Arabija",
+    "metaTitle": "Tropske noći u Saudijskoj Arabiji — gdje noći ostaju najtoplije uživo",
+    "metaDesc": "Ljestvica tropskih noći za Saudijsku Arabiju uživo: gdje se noćni minimum trenutačno drži najviše, od obale Crvenog mora do visoravni Nedžd, osvježava se svakog sata.",
+    "leadCity": "Najtoplija noć u Saudijskoj Arabiji trenutačno je u gradu {city}, gdje minimum pada tek na {value} °C. Rijad doseže višu poslijepodnevnu temperaturu, ali topliju noć zadržava Džeda: suh pustinjski zrak nakon mraka predaje toplinu vedrom nebu, a vlažan zrak s Crvenog mora to ne može. Ovo je {count} najtoplijih mjesta, osvježeno svakog sata.",
+    "leadEmpty": "Gdje su noći u Saudijskoj Arabiji trenutačno najtoplije — na obali Crvenog mora ili na visoravni Nedžd? Čim stignu mjerenja, ova ljestvica uživo poredat će Rijad, Džedu, Meku, Damam i druge po noćnom minimumu."
+  },
   "tropical-nights-south-korea": {
     "title": "Tropske noći u Južnoj Koreji — ljestvica uživo",
     "label": "Južna Koreja",
@@ -2222,6 +2262,14 @@
     "metaDesc": "Ljestvica tropskih noći za Tursku uživo: gdje se noćni minimum trenutačno drži najviše, od egejske i sredozemne obale do Anadolske visoravni, osvježava se svakog sata.",
     "leadCity": "Najtoplija noć u Turskoj trenutačno je u gradu {city}, gdje minimum pada tek na {value} °C. O ovoj ljestvici odlučuje nadmorska visina više nego zemljopisna širina: egejska i sredozemna obala zadržavaju svoju toplinu, dok Anadolska visoravan leži dovoljno visoko da je nakon mraka vrati u cijelosti. Ovo je {count} najtoplijih mjesta, osvježeno svakog sata.",
     "leadEmpty": "Gdje su noći u Turskoj trenutačno najtoplije — na sredozemnoj obali ili na Anadolskoj visoravni? Čim stignu mjerenja, ova ljestvica uživo poredat će Istanbul, Izmir, Antalyu, Adanu i druge po noćnom minimumu."
+  },
+  "tropical-nights-uae": {
+    "title": "Tropske noći u Ujedinjenim Arapskim Emiratima — ljestvica uživo",
+    "label": "Ujedinjeni Arapski Emirati",
+    "metaTitle": "Tropske noći u Emiratima — gdje noći ostaju najtoplije uživo",
+    "metaDesc": "Ljestvica tropskih noći za Ujedinjene Arapske Emirate uživo: gdje se noćni minimum trenutačno drži najviše, od obale Zaljeva do pustinjske unutrašnjosti, osvježava se svakog sata.",
+    "leadCity": "Najtoplija noć u Emiratima trenutačno je u gradu {city}, gdje minimum pada tek na {value} °C. Potkraj ljeta i sam Zaljev doseže gotovo 34 °C, a zrak nad tako toplom vodom nema se prema čemu ohladiti — zato obala drži svoje noći visoko, dok suha unutrašnjost isijava toplinu pod vedrim nebom. Ovo je {count} najtoplijih mjesta, osvježeno svakog sata.",
+    "leadEmpty": "Gdje su noći u Emiratima trenutačno najtoplije — na vlažnoj obali Zaljeva ili u pustinjskoj unutrašnjosti? Čim stignu mjerenja, ova ljestvica uživo poredat će Dubai, Abu Dhabi, Sharjah, Al Ain i druge po noćnom minimumu."
   },
   "uv-index-australia": {
     "title": "UV indeks u Australiji — ljestvica uživo",

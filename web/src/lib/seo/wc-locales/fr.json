@@ -2159,6 +2159,22 @@
     "leadCity": "L'endroit le plus ensoleillé d'Espagne aujourd'hui est {city}, avec {value} h d'ensoleillement. De l'Andalousie au plateau central, ce classement en direct recense les {count} villes les plus ensoleillées du jour, actualisé chaque heure.",
     "leadEmpty": "Où fait-il le plus beau en Espagne aujourd'hui — en Andalousie ou sur la côte sud-est ? Dès l'arrivée des relevés, ce classement en direct trie Séville, Alicante, Murcie, Almería et d'autres par heures d'ensoleillement."
   },
+  "tropical-nights-cyprus": {
+    "title": "Nuits tropicales à Chypre — classement en direct",
+    "label": "Chypre",
+    "metaTitle": "Nuits tropicales à Chypre — où les nuits restent les plus chaudes en direct",
+    "metaDesc": "Classement des nuits tropicales en direct pour Chypre : où la température minimale nocturne reste la plus élevée en ce moment, de la plaine de Mésorée aux monts Troodos, actualisé toutes les heures.",
+    "leadCity": "La nuit la plus chaude à Chypre en ce moment est à {city}, où le minimum ne descend qu'à {value} °C. Sur une île aussi petite, la mer devrait tout niveler, mais la plaine de Mésorée autour de Nicosie se tient assez loin dans les terres pour échapper à la brise marine, et seul le Troodos — assez haut pour garder la neige en hiver — se rafraîchit de façon fiable la nuit. Voici les {count} endroits les plus chauds, actualisés toutes les heures.",
+    "leadEmpty": "Où les nuits sont-elles les plus chaudes à Chypre en ce moment — dans la plaine de Mésorée ou sur la côte ? Dès que les relevés arrivent, ce classement en direct trie Nicosie, Limassol, Larnaca, Paphos et d'autres selon le minimum nocturne."
+  },
+  "tropical-nights-egypt": {
+    "title": "Nuits tropicales en Égypte — classement en direct",
+    "label": "Égypte",
+    "metaTitle": "Nuits tropicales en Égypte — où les nuits restent les plus chaudes en direct",
+    "metaDesc": "Classement des nuits tropicales en direct pour l'Égypte : où la température minimale nocturne reste la plus élevée en ce moment, du Grand Caire à la côte de la mer Rouge, actualisé toutes les heures.",
+    "leadCity": "La nuit la plus chaude en Égypte en ce moment est à {city}, où le minimum ne descend qu'à {value} °C. Le Grand Caire est l'îlot de chaleur urbain le plus net de la région — vingt millions d'habitants, du béton et de l'asphalte qui restituent la chaleur du jour toute la nuit — tandis que le désert ouvert, à une heure de là, se refroidit brutalement. Voici les {count} endroits les plus chauds, actualisés toutes les heures.",
+    "leadEmpty": "Où les nuits sont-elles les plus chaudes en Égypte en ce moment — au Grand Caire ou sur la côte de la mer Rouge ? Dès que les relevés arrivent, ce classement en direct trie Le Caire, Alexandrie, Gizeh, Louxor et d'autres selon le minimum nocturne."
+  },
   "tropical-nights-france": {
     "title": "Nuits tropicales en France — classement en direct",
     "label": "France",
@@ -2174,6 +2190,22 @@
     "metaDesc": "Classement des nuits tropicales en direct pour la Grèce : où la température minimale nocturne reste la plus élevée en ce moment, du bassin d'Athènes aux îles de la mer Égée, actualisé toutes les heures.",
     "leadCity": "La nuit la plus chaude en Grèce en ce moment est à {city}, où le minimum ne descend qu'à {value} °C. Le bassin d'Athènes est cerné de montagnes qui gardent la chaleur du jour bien après la tombée de la nuit, et la seule chose qui la dissipe vraiment, c'est le meltem. Voici les {count} endroits aux nuits les plus chaudes, actualisés toutes les heures.",
     "leadEmpty": "Où les nuits sont-elles les plus chaudes en Grèce en ce moment — dans le bassin d'Athènes ou sur les îles de la mer Égée ? Dès que les relevés arrivent, ce classement en direct trie Athènes, Thessalonique, Héraklion, Patras et d'autres selon le minimum nocturne."
+  },
+  "tropical-nights-iraq": {
+    "title": "Nuits tropicales en Irak — classement en direct",
+    "label": "Irak",
+    "metaTitle": "Nuits tropicales en Irak — où les nuits restent les plus chaudes en direct",
+    "metaDesc": "Classement des nuits tropicales en direct pour l'Irak : où la température minimale nocturne reste la plus élevée en ce moment, du Chatt-el-Arab aux collines du nord, actualisé toutes les heures.",
+    "leadCity": "La nuit la plus chaude en Irak en ce moment est à {city}, où le minimum ne descend qu'à {value} °C. Le sud est le cas difficile du pays : Bassora se tient sur le Chatt-el-Arab, le Golfe juste en aval, et cette eau empêche la nuit de descendre comme elle le fait sur les plaines sèches en amont. Voici les {count} endroits les plus chauds, actualisés toutes les heures.",
+    "leadEmpty": "Où les nuits sont-elles les plus chaudes en Irak en ce moment — sur le Chatt-el-Arab au sud ou dans les plaines autour de Bagdad ? Dès que les relevés arrivent, ce classement en direct trie Bagdad, Bassora, Mossoul, Nadjaf et d'autres selon le minimum nocturne."
+  },
+  "tropical-nights-israel": {
+    "title": "Nuits tropicales en Israël — classement en direct",
+    "label": "Israël",
+    "metaTitle": "Nuits tropicales en Israël — où les nuits restent les plus chaudes en direct",
+    "metaDesc": "Classement des nuits tropicales en direct pour Israël : où la température minimale nocturne reste la plus élevée en ce moment, du littoral méditerranéen à la vallée du Jourdain, actualisé toutes les heures.",
+    "leadCity": "La nuit la plus chaude en Israël en ce moment est à {city}, où le minimum ne descend qu'à {value} °C. Le pays comprime trois climats en quatre-vingts kilomètres : un littoral humide, Jérusalem à huit cents mètres où la nuit se rafraîchit vraiment, et la vallée du Jourdain sous le niveau de la mer, où elle ne le fait pas. Voici les {count} endroits les plus chauds, actualisés toutes les heures.",
+    "leadEmpty": "Où les nuits sont-elles les plus chaudes en Israël en ce moment — sur le littoral méditerranéen ou dans la vallée du Jourdain ? Dès que les relevés arrivent, ce classement en direct trie Tel-Aviv, Jérusalem, Haïfa, Eilat et d'autres selon le minimum nocturne."
   },
   "tropical-nights-italy": {
     "title": "Nuits tropicales en Italie — classement en direct",
@@ -2199,6 +2231,14 @@
     "leadCity": "La nuit la plus chaude au Portugal en ce moment est à {city}, où le minimum ne descend qu'à {value} °C. Le Portugal inverse le schéma méditerranéen habituel : ici c'est l'intérieur qui garde la chaleur, car l'Atlantique et la nortada qui souffle le long du littoral rafraîchissent la côte pendant la nuit. Voici les {count} endroits les plus chauds, actualisés toutes les heures.",
     "leadEmpty": "Où les nuits sont-elles les plus chaudes au Portugal en ce moment — dans l'intérieur de l'Alentejo ou sur la côte atlantique ? Dès que les relevés arrivent, ce classement en direct trie Lisbonne, Porto, Braga, Faro et d'autres selon le minimum nocturne."
   },
+  "tropical-nights-saudi-arabia": {
+    "title": "Nuits tropicales en Arabie saoudite — classement en direct",
+    "label": "Arabie saoudite",
+    "metaTitle": "Nuits tropicales en Arabie saoudite — où les nuits restent les plus chaudes en direct",
+    "metaDesc": "Classement des nuits tropicales en direct pour l'Arabie saoudite : où la température minimale nocturne reste la plus élevée en ce moment, de la côte de la mer Rouge au plateau du Nedjd, actualisé toutes les heures.",
+    "leadCity": "La nuit la plus chaude en Arabie saoudite en ce moment est à {city}, où le minimum ne descend qu'à {value} °C. Riyad atteint la température la plus élevée de l'après-midi, mais Djeddah garde la nuit la plus chaude : l'air sec du désert cède sa chaleur à un ciel dégagé après la tombée du jour, l'air humide de la mer Rouge ne le peut pas. Voici les {count} endroits les plus chauds, actualisés toutes les heures.",
+    "leadEmpty": "Où les nuits sont-elles les plus chaudes en Arabie saoudite en ce moment — sur la côte de la mer Rouge ou sur le plateau du Nedjd ? Dès que les relevés arrivent, ce classement en direct trie Riyad, Djeddah, La Mecque, Dammam et d'autres selon le minimum nocturne."
+  },
   "tropical-nights-south-korea": {
     "title": "Nuits tropicales en Corée du Sud — classement en direct",
     "label": "Corée du Sud",
@@ -2222,6 +2262,14 @@
     "metaDesc": "Classement des nuits tropicales en direct pour la Turquie : où la température minimale nocturne reste la plus élevée en ce moment, des côtes égéenne et méditerranéenne au plateau anatolien, actualisé toutes les heures.",
     "leadCity": "La nuit la plus chaude en Turquie en ce moment est à {city}, où le minimum ne descend qu'à {value} °C. C'est l'altitude, plus que la latitude, qui commande ce classement : les côtes égéenne et méditerranéenne gardent leur chaleur, tandis que le plateau anatolien est assez haut pour la restituer entièrement une fois la nuit tombée. Voici les {count} endroits les plus chauds, actualisés toutes les heures.",
     "leadEmpty": "Où les nuits sont-elles les plus chaudes en Turquie en ce moment — sur la côte méditerranéenne ou sur le plateau anatolien ? Dès que les relevés arrivent, ce classement en direct trie Istanbul, Izmir, Antalya, Adana et d'autres selon le minimum nocturne."
+  },
+  "tropical-nights-uae": {
+    "title": "Nuits tropicales aux Émirats arabes unis — classement en direct",
+    "label": "Émirats arabes unis",
+    "metaTitle": "Nuits tropicales aux Émirats — où les nuits restent les plus chaudes en direct",
+    "metaDesc": "Classement des nuits tropicales en direct pour les Émirats arabes unis : où la température minimale nocturne reste la plus élevée en ce moment, de la côte du Golfe au désert intérieur, actualisé toutes les heures.",
+    "leadCity": "La nuit la plus chaude aux Émirats en ce moment est à {city}, où le minimum ne descend qu'à {value} °C. À la fin de l'été, le Golfe lui-même approche les 34 °C, et l'air posé sur une eau aussi chaude n'a rien contre quoi se refroidir : c'est pourquoi la côte maintient ses nuits en hauteur tandis que l'intérieur sec rayonne sa chaleur sous un ciel dégagé. Voici les {count} endroits les plus chauds, actualisés toutes les heures.",
+    "leadEmpty": "Où les nuits sont-elles les plus chaudes aux Émirats en ce moment — sur la côte humide du Golfe ou dans le désert intérieur ? Dès que les relevés arrivent, ce classement en direct trie Dubaï, Abou Dabi, Charjah, Al Aïn et d'autres selon le minimum nocturne."
   },
   "uv-index-australia": {
     "title": "Indice UV en Australie — classement en direct",

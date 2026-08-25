@@ -2159,6 +2159,22 @@
     "leadCity": "La località più soleggiata della Spagna oggi è {city}, con {value} h di sole. Dall'Andalusia all'altopiano centrale, questa classifica in diretta elenca le {count} città più soleggiate della giornata, aggiornata ogni ora.",
     "leadEmpty": "Dove c'è più sole in Spagna oggi, in Andalusia o sulla costa sud-orientale? Appena arrivano i dati, questa classifica in diretta ordina Siviglia, Alicante, Murcia, Almeria e altre città per ore di sole."
   },
+  "tropical-nights-cyprus": {
+    "title": "Notti tropicali a Cipro — classifica in diretta",
+    "label": "Cipro",
+    "metaTitle": "Notti tropicali a Cipro — dove le notti restano più calde in diretta",
+    "metaDesc": "Classifica delle notti tropicali in diretta per Cipro: dove la minima notturna resta più alta adesso, dalla pianura della Mesaoria ai monti Troodos, aggiornata ogni ora.",
+    "leadCity": "La notte più calda a Cipro in questo momento è a {city}, dove la minima non scende sotto i {value} °C. Su un'isola così piccola il mare dovrebbe livellare tutto, ma la pianura della Mesaoria attorno a Nicosia sta abbastanza nell'interno da sfuggire alla brezza di mare, e solo il Troodos — alto abbastanza da trattenere la neve d'inverno — si rinfresca di notte in modo affidabile. Questi sono i {count} luoghi più caldi, aggiornato ogni ora.",
+    "leadEmpty": "Dove le notti sono più calde a Cipro adesso — nella pianura della Mesaoria o sulla costa? Appena arrivano i dati, questa classifica in diretta ordina Nicosia, Limassol, Larnaca, Pafo e altri per minima notturna."
+  },
+  "tropical-nights-egypt": {
+    "title": "Notti tropicali in Egitto — classifica in diretta",
+    "label": "Egitto",
+    "metaTitle": "Notti tropicali in Egitto — dove le notti restano più calde in diretta",
+    "metaDesc": "Classifica delle notti tropicali in diretta per l'Egitto: dove la minima notturna resta più alta adesso, dal Grande Cairo alla costa del Mar Rosso, aggiornata ogni ora.",
+    "leadCity": "La notte più calda in Egitto in questo momento è a {city}, dove la minima non scende sotto i {value} °C. Il Grande Cairo è l'isola di calore urbana più netta della regione — venti milioni di persone, cemento e asfalto che restituiscono il calore del giorno per tutta la notte — mentre il deserto aperto a un'ora di distanza si raffredda di colpo. Questi sono i {count} luoghi più caldi, aggiornato ogni ora.",
+    "leadEmpty": "Dove le notti sono più calde in Egitto adesso — nel Grande Cairo o sulla costa del Mar Rosso? Appena arrivano i dati, questa classifica in diretta ordina Il Cairo, Alessandria, Giza, Luxor e altri per minima notturna."
+  },
   "tropical-nights-france": {
     "title": "Notti tropicali in Francia — classifica in diretta",
     "label": "Francia",
@@ -2174,6 +2190,22 @@
     "metaDesc": "Classifica delle notti tropicali in diretta per la Grecia: dove la minima notturna resta più alta adesso, dal bacino di Atene alle isole dell'Egeo, aggiornata ogni ora.",
     "leadCity": "La notte più calda in Grecia in questo momento è a {city}, dove la minima non scende sotto i {value} °C. Il bacino di Atene è chiuso da montagne che trattengono il calore del giorno per ore dopo il tramonto, e l'unica cosa che lo spazza via davvero è il meltemi. Questi sono i {count} luoghi con le notti più calde, aggiornato ogni ora.",
     "leadEmpty": "Dove le notti sono più calde in Grecia adesso — nel bacino di Atene o sulle isole dell'Egeo? Appena arrivano i dati, questa classifica in diretta ordina Atene, Salonicco, Candia, Patrasso e altri per minima notturna."
+  },
+  "tropical-nights-iraq": {
+    "title": "Notti tropicali in Iraq — classifica in diretta",
+    "label": "Iraq",
+    "metaTitle": "Notti tropicali in Iraq — dove le notti restano più calde in diretta",
+    "metaDesc": "Classifica delle notti tropicali in diretta per l'Iraq: dove la minima notturna resta più alta adesso, dallo Shatt al-Arab alle colline del nord, aggiornata ogni ora.",
+    "leadCity": "La notte più calda in Iraq in questo momento è a {city}, dove la minima non scende sotto i {value} °C. Il sud è il caso difficile del paese: Bassora sta sullo Shatt al-Arab con il Golfo subito a valle, e quell'acqua impedisce alla notte di scendere come fa sulle pianure asciutte più a monte. Questi sono i {count} luoghi più caldi, aggiornato ogni ora.",
+    "leadEmpty": "Dove le notti sono più calde in Iraq adesso — sullo Shatt al-Arab a sud o nelle pianure attorno a Baghdad? Appena arrivano i dati, questa classifica in diretta ordina Baghdad, Bassora, Mosul, Najaf e altri per minima notturna."
+  },
+  "tropical-nights-israel": {
+    "title": "Notti tropicali in Israele — classifica in diretta",
+    "label": "Israele",
+    "metaTitle": "Notti tropicali in Israele — dove le notti restano più calde in diretta",
+    "metaDesc": "Classifica delle notti tropicali in diretta per Israele: dove la minima notturna resta più alta adesso, dalla costa mediterranea alla valle del Giordano, aggiornata ogni ora.",
+    "leadCity": "La notte più calda in Israele in questo momento è a {city}, dove la minima non scende sotto i {value} °C. Il paese comprime tre climi in ottanta chilometri: costa umida, Gerusalemme a ottocento metri dove la notte si rinfresca davvero, e la valle del Giordano sotto il livello del mare, dove non lo fa. Questi sono i {count} luoghi più caldi, aggiornato ogni ora.",
+    "leadEmpty": "Dove le notti sono più calde in Israele adesso — sulla costa mediterranea o nella valle del Giordano? Appena arrivano i dati, questa classifica in diretta ordina Tel Aviv, Gerusalemme, Haifa, Eilat e altri per minima notturna."
   },
   "tropical-nights-italy": {
     "title": "Notti tropicali in Italia — Classifica in diretta",
@@ -2199,6 +2231,14 @@
     "leadCity": "La notte più calda in Portogallo in questo momento è a {city}, dove la minima non scende sotto i {value} °C. Il Portogallo rovescia il consueto schema mediterraneo: qui è l'entroterra a trattenere il calore, perché l'Atlantico e la nortada che soffia lungo la costa raffreddano la fascia costiera durante la notte. Questi sono i {count} luoghi più caldi, aggiornato ogni ora.",
     "leadEmpty": "Dove le notti sono più calde in Portogallo adesso — nell'entroterra dell'Alentejo o sulla costa atlantica? Appena arrivano i dati, questa classifica in diretta ordina Lisbona, Porto, Braga, Faro e altri per minima notturna."
   },
+  "tropical-nights-saudi-arabia": {
+    "title": "Notti tropicali in Arabia Saudita — classifica in diretta",
+    "label": "Arabia Saudita",
+    "metaTitle": "Notti tropicali in Arabia Saudita — dove le notti restano più calde in diretta",
+    "metaDesc": "Classifica delle notti tropicali in diretta per l'Arabia Saudita: dove la minima notturna resta più alta adesso, dalla costa del Mar Rosso all'altopiano del Najd, aggiornata ogni ora.",
+    "leadCity": "La notte più calda in Arabia Saudita in questo momento è a {city}, dove la minima non scende sotto i {value} °C. Riad raggiunge la temperatura pomeridiana più alta, ma Gedda si tiene la notte più calda: l'aria secca del deserto cede il proprio calore a un cielo sereno dopo il tramonto, l'aria umida del Mar Rosso non può. Questi sono i {count} luoghi più caldi, aggiornato ogni ora.",
+    "leadEmpty": "Dove le notti sono più calde in Arabia Saudita adesso — sulla costa del Mar Rosso o sull'altopiano del Najd? Appena arrivano i dati, questa classifica in diretta ordina Riad, Gedda, La Mecca, Dammam e altri per minima notturna."
+  },
   "tropical-nights-south-korea": {
     "title": "Notti tropicali in Corea del Sud — classifica in diretta",
     "label": "Corea del Sud",
@@ -2222,6 +2262,14 @@
     "metaDesc": "Classifica delle notti tropicali in diretta per la Turchia: dove la minima notturna resta più alta adesso, dalle coste egee e mediterranee all'altopiano anatolico, aggiornata ogni ora.",
     "leadCity": "La notte più calda in Turchia in questo momento è a {city}, dove la minima non scende sotto i {value} °C. A decidere questa classifica è l'altitudine più della latitudine: le coste egee e mediterranee conservano il loro tepore, mentre l'altopiano anatolico sta abbastanza in alto da restituirlo tutto dopo il tramonto. Questi sono i {count} luoghi più caldi, aggiornato ogni ora.",
     "leadEmpty": "Dove le notti sono più calde in Turchia adesso — sulla costa mediterranea o sull'altopiano anatolico? Appena arrivano i dati, questa classifica in diretta ordina Istanbul, Smirne, Adalia, Adana e altri per minima notturna."
+  },
+  "tropical-nights-uae": {
+    "title": "Notti tropicali negli Emirati Arabi Uniti — classifica in diretta",
+    "label": "Emirati Arabi Uniti",
+    "metaTitle": "Notti tropicali negli Emirati — dove le notti restano più calde in diretta",
+    "metaDesc": "Classifica delle notti tropicali in diretta per gli Emirati Arabi Uniti: dove la minima notturna resta più alta adesso, dalla costa del Golfo al deserto interno, aggiornata ogni ora.",
+    "leadCity": "La notte più calda negli Emirati in questo momento è a {city}, dove la minima non scende sotto i {value} °C. A fine estate il Golfo stesso sfiora i 34 °C, e l'aria che sta su un'acqua così calda non ha nulla contro cui raffreddarsi: per questo la costa tiene alte le sue notti mentre l'interno secco irraggia il proprio calore sotto un cielo sereno. Questi sono i {count} luoghi più caldi, aggiornato ogni ora.",
+    "leadEmpty": "Dove le notti sono più calde negli Emirati adesso — sulla costa umida del Golfo o nel deserto interno? Appena arrivano i dati, questa classifica in diretta ordina Dubai, Abu Dhabi, Sharjah, Al Ain e altri per minima notturna."
   },
   "uv-index-australia": {
     "title": "Indice UV in Australia — classifica in tempo reale",
