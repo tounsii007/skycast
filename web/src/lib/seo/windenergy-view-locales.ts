@@ -829,34 +829,34 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
   },
   "tr": {
     "intro": {
-      "lead": "Rüzgar enerjisinin tamamı yer seviyesindeki değil, göbek yüksekliğindeki rüzgarla ilgilidir: modern bir türbinin rotoru, hissettiğiniz esintiden daha güçlü ve daha kararlı rüzgarın olduğu 100–180 m yükseklikte durur. Bu görünüm, 10, 80, 120 ve 180 m'de rüzgar hızını ve yönünü okur, ardından göbek yüksekliğindeki rüzgarı tipik bir kara türbininin güç eğrisinden geçirerek bir kapasite faktörü tahmin eder. Her değer, dünya genelinde Open-Meteo'dan canlı olarak gelir. Kontrol edilecek üç şey:",
+      "lead": "Rüzgâr enerjisinin tamamı yer seviyesindeki değil, göbek yüksekliğindeki rüzgârla ilgilidir: modern bir türbinin rotoru, hissettiğiniz esintiden daha güçlü ve daha kararlı rüzgârın olduğu 100–180 m yükseklikte durur. Bu görünüm, 10, 80, 120 ve 180 m'de rüzgâr hızını ve yönünü okur, ardından göbek yüksekliğindeki rüzgârı tipik bir kara türbininin güç eğrisinden geçirerek bir kapasite faktörü tahmin eder. Her değer, dünya genelinde Open-Meteo'dan canlı olarak gelir. Kontrol edilecek üç şey:",
       "groups": [
         {
-          "label": "Yüksekliğe göre rüzgar profili",
-          "text": "10 m'den 180 m'ye kadar her seviyedeki rüzgar hızı – türbinlerin neden yüksek olduğunu ve rüzgarın rotorda yüzeydekine göre ne kadar güçlü olduğunu gösteren dikey rüzgar kesmesi."
+          "label": "Yüksekliğe göre rüzgâr profili",
+          "text": "10 m'den 180 m'ye kadar her seviyedeki rüzgâr hızı – türbinlerin neden yüksek olduğunu ve rüzgârın rotorda yüzeydekine göre ne kadar güçlü olduğunu gösteren dikey rüzgâr kesmesi."
         },
         {
           "label": "Güç eğrisi ve kapasite faktörü",
-          "text": "Mevcut göbek yüksekliğindeki rüzgarın bir türbinin güç eğrisindeki yeri: devreye girme hızının altında hiçbir şey, anma çıkışına dik bir kübik tırmanış, platoda tam çıkış ve durdurma hızının üzerinde durdurma."
+          "text": "Mevcut göbek yüksekliğindeki rüzgârın bir türbinin güç eğrisindeki yeri: devreye girme hızının altında hiçbir şey, anma çıkışına dik bir kübik tırmanış, platoda tam çıkış ve durdurma hızının üzerinde durdurma."
         },
         {
           "label": "Üretim görünümü",
-          "text": "Günlük ortalama kapasite faktörü ve göbek rüzgarının 7 günlük görünümü; böylece rüzgarlı, yüksek verimli dönemler ve durgunluklar bir bakışta görülür."
+          "text": "Günlük ortalama kapasite faktörü ve göbek rüzgârının 7 günlük görünümü; böylece rüzgârlı, yüksek verimli dönemler ve durgunluklar bir bakışta görülür."
         }
       ]
     },
     "faq": [
       {
         "q": "Kapasite faktörü nedir?",
-        "a": "Bu, bir türbinin belirli bir rüzgarda gerçekte ürettiği miktarın anma gücüne oranıdır. %40'ta türbin maksimumunun %40'ını üretir. Göbek yüksekliğindeki rüzgarın tipik bir güç eğrisinden geçirilmesiyle elde edilir: ~3 m/s'nin altında hiçbir şey yoktur, çıkış ~12 m/s'de nominal değere dik biçimde tırmanır ve ~25 m/s'nin üzerinde türbin kendini korumak için durur."
+        "a": "Bu, bir türbinin belirli bir rüzgârda gerçekte ürettiği miktarın anma gücüne oranıdır. %40'ta türbin maksimumunun %40'ını üretir. Göbek yüksekliğindeki rüzgârın tipik bir güç eğrisinden geçirilmesiyle elde edilir: ~3 m/s'nin altında hiçbir şey yoktur, çıkış ~12 m/s'de nominal değere dik biçimde tırmanır ve ~25 m/s'nin üzerinde türbin kendini korumak için durur."
       },
       {
-        "q": "Neden yüzey yerine 120 m'deki rüzgar kullanılıyor?",
-        "a": "Bir türbinin rotoru kabaca 100–180 m yükseğe kadar süpürür; burada rüzgar, bir hava durumu uygulamasının genellikle gösterdiği 10 m seviyesindekinden belirgin biçimde güçlüdür – çünkü yerle sürtünme yüzey rüzgarını yavaşlatır. Rüzgar gücü hızın küpüyle ölçeklenir, dolayısıyla bu fark belirleyicidir; bu yüzden bu görünüm rüzgarı göbek yüksekliğinde okur."
+        "q": "Neden yüzey yerine 120 m'deki rüzgâr kullanılıyor?",
+        "a": "Bir türbinin rotoru kabaca 100–180 m yükseğe kadar süpürür; burada rüzgâr, bir hava durumu uygulamasının genellikle gösterdiği 10 m seviyesindekinden belirgin biçimde güçlüdür – çünkü yerle sürtünme yüzey rüzgârını yavaşlatır. Rüzgâr gücü hızın küpüyle ölçeklenir, dolayısıyla bu fark belirleyicidir; bu yüzden bu görünüm rüzgârı göbek yüksekliğinde okur."
       },
       {
-        "q": "Bu, belirli bir rüzgar santraline mi bağlı?",
-        "a": "Hayır – bu, bu konumdaki model rüzgarına uygulanan tipik bir modern kara türbini güç eğrisidir, dolayısıyla belirli bir makinenin çıkışı değil, gösterge niteliğinde bir kapasite faktörüdür. Gerçek bir santralin türbinleri, göbek yüksekliği ve konumlandırması sayıları değiştirir, ancak profil ve görünüm rüzgarın ne zaman iyi olduğunu yine de gösterir."
+        "q": "Bu, belirli bir rüzgâr santraline mi bağlı?",
+        "a": "Hayır – bu, bu konumdaki model rüzgârına uygulanan tipik bir modern kara türbini güç eğrisidir, dolayısıyla belirli bir makinenin çıkışı değil, gösterge niteliğinde bir kapasite faktörüdür. Gerçek bir santralin türbinleri, göbek yüksekliği ve konumlandırması sayıları değiştirir, ancak profil ve görünüm rüzgârın ne zaman iyi olduğunu yine de gösterir."
       }
     ]
   },

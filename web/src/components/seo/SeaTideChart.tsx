@@ -141,7 +141,7 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS }: 
   }
 
   const ticks = hours.map((h, i) => ({ i, h })).filter(({ h }) => h.hour % 6 === 0);
-  const tempFmt = (v: number) => `${v.toFixed(1)}°C`;
+  const tempFmt = (v: number) => `${v.toFixed(1)} °C`;
   // `|| 0` collapses a rounded -0.0 back to 0 so the tooltip never shows "-0.0 m".
   const signedMeters = (v: number) => { const n = parseFloat(v.toFixed(1)) || 0; return `${n > 0 ? "+" : ""}${n.toFixed(1)} m`; };
   const tideFmt = signedMeters;
@@ -159,7 +159,7 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS }: 
       {/* Sea temperature */}
       <div className="mb-1 flex items-center justify-between text-[11px] text-ink-dim tnum">
         <span className="font-medium text-ink-soft">{labels.seaTemp}</span>
-        <span>{Math.round(tMin)}°–{Math.round(tMax)}°C</span>
+        <span>{Math.round(tMin)}°–{Math.round(tMax)} °C</span>
       </div>
       <div className="relative">
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-16 w-full" role="img" aria-label={labels.seaTemp}>

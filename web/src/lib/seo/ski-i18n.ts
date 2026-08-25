@@ -19,7 +19,7 @@ const BASE: Record<string, Record<string, string>> = {
     heroBase: "{cm} cm base",
     heroNoBase: "no base",
     heroFresh: "{cm} cm fresh",
-    summary: "Ski weather for {name}, {country}: {base} cm of snow on the ground, {fresh} cm of fresh snow forecast over the next 7 days, with {cond} and a high of {tempmax}°C.",
+    summary: "Ski weather for {name}, {country}: {base} cm of snow on the ground, {fresh} cm of fresh snow forecast over the next 7 days, with {cond} and a high of {tempmax} °C.",
     offSeason: "It's currently off-season at {name} — no snow on the slopes and warm temperatures. Snow depth and fresh-snow forecasts return in the winter season; the live temperature and wind below stay accurate year-round.",
     snowDepth: "Snow depth",
     freshSnow7d: "Fresh snow (7 days)",

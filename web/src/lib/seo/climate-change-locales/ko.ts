@@ -65,7 +65,7 @@ export const ko: ClimateChangeDict = {
     ],
     headlineWarming: "2031–2050년까지 전망된 온난화",
     vsBaseline: "1991–2020 대비",
-    modelRangeLine: "모델 범위 {low}°C ~ {high}°C · {models}개 모델 중 {pct}% 일치 · {category} 온난화",
+    modelRangeLine: "모델 범위 {low} °C ~ {high} °C · {models}개 모델 중 {pct}% 일치 · {category} 온난화",
     whatChanges: "{city}에서 달라지는 것",
     trajectoryTitle: "연간 기온, 1991 → 2050",
     trajectoryNote: "점선은 {city}의 1991–2020년 기준 평균({baseline} °C)과 2031–2050년 전망 평균({future} °C)을 나타내며, 그 사이의 {delta} °C가 이 페이지의 주제입니다. 2021–2030년 10년은 생략하여 기준선과 미래를 명확히 대비했습니다.",

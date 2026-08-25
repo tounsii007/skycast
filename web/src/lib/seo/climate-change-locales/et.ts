@@ -65,7 +65,7 @@ export const et: ClimateChangeDict = {
     ],
     headlineWarming: "Prognoositav soojenemine 2031–2050",
     vsBaseline: "võrreldes 1991–2020",
-    modelRangeLine: "Mudelivahemik {low}°C kuni {high}°C · {pct}% {models} mudelist nõustub · {category} soojenemine",
+    modelRangeLine: "Mudelivahemik {low} °C kuni {high} °C · {pct}% {models} mudelist nõustub · {category} soojenemine",
     whatChanges: "Mis muutub linnas {city}",
     trajectoryTitle: "Aastane temperatuur, 1991 → 2050",
     trajectoryNote: "Katkendjooned tähistavad linna {city} baasperioodi 1991–2020 keskmist ({baseline} °C) ja prognoositud 2031–2050 keskmist ({future} °C) — nende vaheline {delta} °C ongi selle lehe teema. Aastakümme 2021–2030 on välja jäetud, et võrdlus oleks selge baasperioodi ja tuleviku vastandus.",

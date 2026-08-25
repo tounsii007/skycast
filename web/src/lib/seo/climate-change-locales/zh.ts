@@ -65,7 +65,7 @@ export const zh: ClimateChangeDict = {
     ],
     headlineWarming: "2031–2050 年预估升温",
     vsBaseline: "相对 1991–2020",
-    modelRangeLine: "模式范围 {low}°C 至 {high}°C · {models} 个模式中 {pct}% 一致 · {category}升温",
+    modelRangeLine: "模式范围 {low} °C 至 {high} °C · {models} 个模式中 {pct}% 一致 · {category}升温",
     whatChanges: "{city}会发生哪些变化",
     trajectoryTitle: "年气温，1991 → 2050",
     trajectoryNote: "虚线标示{city} 1991–2020 年基准平均值（{baseline} °C）和 2031–2050 年预估平均值（{future} °C），两者相差的 {delta} °C 正是本页的主题。省略 2021–2030 十年，使对比成为基准与未来之间的清晰对照。",

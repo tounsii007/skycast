@@ -2924,7 +2924,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "ski.regionMetaTitle": "{region} Bölgesinde Kayak Havası – Kar Kalınlığı, Kar Yağışı ve Pist Tahmini",
     "ski.regionMetaDesc": "{region} bölgesindeki en iyi kayak merkezleri: anlık kar kalınlığı, taze kar yağışı, rüzgâr, sıcaklık ve kar sınırı. {count} merkez.",
     "ski.regionH1": "{region} Bölgesindeki Kayak Merkezleri",
-    "ski.regionLead": "{region} bölgesinin en iyi kayak merkezleri – her biri anlık kar kalınlığı, taze kar yağışı, rüzgar, sıcaklık ve kar sınırı bilgisiyle. {count} merkez.",
+    "ski.regionLead": "{region} bölgesinin en iyi kayak merkezleri – her biri anlık kar kalınlığı, taze kar yağışı, rüzgâr, sıcaklık ve kar sınırı bilgisiyle. {count} merkez.",
     "ski.regionExplore": "Kayak merkezlerini bölgeye göre keşfedin",
     "ski.neighborHubs": "Komşu ülkelerdeki kayak merkezleri",
     "ski.europeHubs": "Avrupa ülkelerindeki kayak merkezleri",

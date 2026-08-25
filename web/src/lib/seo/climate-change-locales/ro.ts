@@ -65,7 +65,7 @@ export const ro: ClimateChangeDict = {
     ],
     headlineWarming: "Încălzire proiectată până în 2031–2050",
     vsBaseline: "față de 1991–2020",
-    modelRangeLine: "Interval de modele de la {low}°C la {high}°C · {pct}% dintre cele {models} modele sunt de acord · încălzire {category}",
+    modelRangeLine: "Interval de modele de la {low} °C la {high} °C · {pct}% dintre cele {models} modele sunt de acord · încălzire {category}",
     whatChanges: "Ce se schimbă în {city}",
     trajectoryTitle: "Temperatura anuală, 1991 → 2050",
     trajectoryNote: "Liniile întrerupte marchează media de referință 1991–2020 ({baseline} °C) și media proiectată 2031–2050 ({future} °C) pentru {city} — cele {delta} °C dintre ele sunt subiectul acestei pagini. Deceniul 2021–2030 este omis, astfel încât comparația să fie un contrast clar între referință și viitor.",

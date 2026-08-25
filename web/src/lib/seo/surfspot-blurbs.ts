@@ -5842,7 +5842,7 @@ export const SURFSPOT_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "Shifting North Shore peak": "Kayan North Shore zirvesi",
     "Maui right point": "Maui sağ point'i",
     "Jaws — Maui tow-in": "Jaws – Maui tow-in",
-    "Maui wind-and-wave": "Maui rüzgar ve dalga",
+    "Maui wind-and-wave": "Maui rüzgâr ve dalga",
     "Gentle rolling longboard": "Yumuşak yuvarlanan longboard",
     "Florida's best beachbreak": "Florida'nın en iyi beachbreak'i",
     "Outer Banks beachbreak": "Outer Banks beachbreak'i",

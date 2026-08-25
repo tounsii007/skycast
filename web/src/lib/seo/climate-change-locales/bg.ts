@@ -65,7 +65,7 @@ export const bg: ClimateChangeDict = {
     ],
     headlineWarming: "Прогнозно затопляне до 2031–2050",
     vsBaseline: "спрямо 1991–2020",
-    modelRangeLine: "Обхват на моделите от {low}°C до {high}°C · {pct}% от {models} модела са съгласни · {category} затопляне",
+    modelRangeLine: "Обхват на моделите от {low} °C до {high} °C · {pct}% от {models} модела са съгласни · {category} затопляне",
     whatChanges: "Какво се променя в {city}",
     trajectoryTitle: "Годишна температура, 1991 → 2050",
     trajectoryNote: "Пунктираните линии отбелязват базовата средна 1991–2020 ({baseline} °C) и прогнозната средна 2031–2050 ({future} °C) за {city} — {delta} °C между тях са темата на тази страница. Десетилетието 2021–2030 е пропуснато, за да е сравнението чист контраст базов период спрямо бъдеще.",

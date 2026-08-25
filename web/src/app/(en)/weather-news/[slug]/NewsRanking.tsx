@@ -77,7 +77,7 @@ const H: Record<string, HEntry> = {
   is: { rank: "#", city: "Borg", cond: "Veður", hilo: "Hæst / Lægst", wind: "Vindur", temp: "Núna", hottest: "Heitustu borgir núna", windiest: "Hvassviðrasömustu borgir núna" },
   tr: { rank: "#", city: "Şehir", cond: "Durum", hilo: "En Yüksek / En Düşük", wind: "Rüzgâr", temp: "Şimdi", hottest: "Şu an en sıcak şehirler", windiest: "Şu an en rüzgârlı şehirler" },
   ar: { rank: "#", city: "المدينة", cond: "الحالة", hilo: "العظمى / الصغرى", wind: "الرياح", temp: "الآن", hottest: "أحرّ المدن الآن", windiest: "أكثر المدن رياحًا الآن" },
-  cs: { rank: "#", city: "Město", cond: "Počasí", hilo: "Max / Min", wind: "Vítr", temp: "Nyní", hottest: "Nejteplejší města právě teď", windiest: "Největrnější města právě teď" },
+  cs: { rank: "#", city: "Město", cond: "Počasí", hilo: "Max. / Min.", wind: "Vítr", temp: "Nyní", hottest: "Nejteplejší města právě teď", windiest: "Největrnější města právě teď" },
   hu: { rank: "#", city: "Város", cond: "Időjárás", hilo: "Max / Min", wind: "Szél", temp: "Most", hottest: "A legmelegebb városok most", windiest: "A legszelesebb városok most" },
   da: { rank: "#", city: "By", cond: "Forhold", hilo: "Høj / Lav", wind: "Vind", temp: "Nu", hottest: "Varmeste byer lige nu", windiest: "Mest blæsende byer lige nu" },
   sl: { rank: "#", city: "Mesto", cond: "Vreme", hilo: "Najv. / Najn.", wind: "Veter", temp: "Zdaj", hottest: "Trenutno najtoplejša mesta", windiest: "Trenutno najbolj vetrovna mesta" },

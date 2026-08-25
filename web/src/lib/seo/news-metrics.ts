@@ -45,8 +45,8 @@ export interface MetricCfg {
 }
 
 export const METRIC_CFG: Record<NewsMetric, MetricCfg> = {
-  heat: { dir: "desc", fmt: (v) => `${round(v)}°C`, color: tempColor, alarm: (v) => v >= 33 },
-  cold: { dir: "asc", fmt: (v) => `${round(v)}°C`, color: tempColor, alarm: (v) => v <= -5 },
+  heat: { dir: "desc", fmt: (v) => `${round(v)} °C`, color: tempColor, alarm: (v) => v >= 33 },
+  cold: { dir: "asc", fmt: (v) => `${round(v)} °C`, color: tempColor, alarm: (v) => v <= -5 },
   wind: { dir: "desc", fmt: (v) => `${round(v)} km/h`, color: windColor, alarm: (v) => v >= 50 },
   uv: { dir: "desc", fmt: (v) => `UV ${round(v)}`, color: (v) => uvBand(v).color, alarm: (v) => v >= 8, banded: "uv" },
   aqi: { dir: "desc", fmt: (v) => `${round(v)}`, color: (v) => aqiBand(v).color, alarm: (v) => v >= 150, banded: "aqi" },
@@ -55,16 +55,16 @@ export const METRIC_CFG: Record<NewsMetric, MetricCfg> = {
   rain: { dir: "desc", fmt: (v) => `${Math.round(v * 10) / 10} mm`, color: rainColor, alarm: (v) => v >= 20 },
   snow: { dir: "desc", fmt: (v) => `${round(v)} cm`, color: snowColor, alarm: () => false },
   // Heat sub-dimensions — all °C on the temperature ramp; each is its own searched topic.
-  warmNight: { dir: "desc", fmt: (v) => `${round(v)}°C`, color: tempColor, alarm: (v) => v >= 20 }, // tropical night ≥ 20 °C
-  feels: { dir: "desc", fmt: (v) => `${round(v)}°C`, color: tempColor, alarm: (v) => v >= 33 },
-  mugginess: { dir: "desc", fmt: (v) => `${round(v)}°C`, color: tempColor, alarm: (v) => v >= 20 }, // dew point ≥ 20 °C = oppressive
+  warmNight: { dir: "desc", fmt: (v) => `${round(v)} °C`, color: tempColor, alarm: (v) => v >= 20 }, // tropical night ≥ 20 °C
+  feels: { dir: "desc", fmt: (v) => `${round(v)} °C`, color: tempColor, alarm: (v) => v >= 33 },
+  mugginess: { dir: "desc", fmt: (v) => `${round(v)} °C`, color: tempColor, alarm: (v) => v >= 20 }, // dew point ≥ 20 °C = oppressive
   // New verticals (Beach / Solar / Fire / winter): each ranks its own live metric.
-  sea: { dir: "desc", fmt: (v) => `${round(v)}°C`, color: seaColor, alarm: () => false }, // warmest bathing water
+  sea: { dir: "desc", fmt: (v) => `${round(v)} °C`, color: seaColor, alarm: () => false }, // warmest bathing water
   sun: { dir: "desc", fmt: (v) => `${round(v)} h`, color: sunColor, alarm: () => false }, // sunniest (sunshine hours today)
   fire: { dir: "desc", fmt: (v) => `${round(v)}`, color: fireColor, alarm: (v) => v >= 30 }, // highest fire-danger score
   drought: { dir: "desc", fmt: (v) => `${round(v)} d`, color: droughtColor, alarm: (v) => v >= 10 }, // days since ≥1 mm rain
-  windChill: { dir: "asc", fmt: (v) => `${round(v)}°C`, color: tempColor, alarm: (v) => v <= -15 }, // coldest wind-chill
-  frost: { dir: "asc", fmt: (v) => `${round(v)}°C`, color: tempColor, alarm: (v) => v <= -10 }, // hardest overnight frost (tempMin)
+  windChill: { dir: "asc", fmt: (v) => `${round(v)} °C`, color: tempColor, alarm: (v) => v <= -15 }, // coldest wind-chill
+  frost: { dir: "asc", fmt: (v) => `${round(v)} °C`, color: tempColor, alarm: (v) => v <= -10 }, // hardest overnight frost (tempMin)
   fog: { dir: "asc", fmt: (v) => `${Math.round(v / 100) / 10} km`, color: fogColor, alarm: (v) => v < 200 }, // lowest visibility (m) = foggiest
 };
 

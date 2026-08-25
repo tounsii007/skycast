@@ -65,7 +65,7 @@ export const nl: ClimateChangeDict = {
     ],
     headlineWarming: "Geprojecteerde opwarming tegen 2031–2050",
     vsBaseline: "t.o.v. 1991–2020",
-    modelRangeLine: "Modelbereik {low}°C tot {high}°C · {pct}% van de {models} modellen eens · {category} opwarming",
+    modelRangeLine: "Modelbereik {low} °C tot {high} °C · {pct}% van de {models} modellen eens · {category} opwarming",
     whatChanges: "Wat verandert er in {city}",
     trajectoryTitle: "Jaartemperatuur, 1991 → 2050",
     trajectoryNote: "De streeplijnen markeren het referentiegemiddelde 1991–2020 ({baseline} °C) en het geprojecteerde gemiddelde 2031–2050 ({future} °C) voor {city} — de {delta} °C daartussen is waar deze pagina over gaat. Het decennium 2021–2030 is weggelaten zodat de vergelijking een zuiver contrast tussen referentie en toekomst is.",

@@ -125,7 +125,7 @@ export async function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { c
       path: `${prefix}/climate-risk/${citySlug(city)}`,
       temporalCoverage: `${brief.baselinePeriod.start}/${brief.futurePeriod.end}`,
       spatialPlace: `${cityLoc}, ${country}`,
-      variables: dsVars(lang, ["Hot days (≥30°C)", "Extreme-heat days (≥35°C)", "Tropical nights (≥20°C)", "Heat-stress days (≥30°C, ≥60% RH)", "Frost days", "Precipitation (mm)", "Consecutive dry days", "Water balance (P−ET0)", "Fire-weather days", "Heavy-rain days (≥20mm)", "Cooling degree-days", "Heating degree-days", "Growing-season length", "Annual snowfall", "Topsoil moisture"]),
+      variables: dsVars(lang, ["Hot days (≥30 °C)", "Extreme-heat days (≥35 °C)", "Tropical nights (≥20 °C)", "Heat-stress days (≥30 °C, ≥60% RH)", "Frost days", "Precipitation (mm)", "Consecutive dry days", "Water balance (P−ET0)", "Fire-weather days", "Heavy-rain days (≥20mm)", "Cooling degree-days", "Heating degree-days", "Growing-season length", "Annual snowfall", "Topsoil moisture"]),
       dateModified: new Date().toISOString(),
       inLanguage: inLang(lang),
     }),
@@ -318,7 +318,7 @@ function WarmingHero({ brief, t, lang, nAdverse, nBenign, cityName }: { brief: C
         <div>
           <div className="text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{fillCr(t.heroEyebrow, { year: brief.futurePeriod.end + 1 })}</div>
           <div className="tnum mt-1 text-4xl font-bold tracking-tight" style={{ color: meanTemp ? riskColor(meanTemp) : "#e2593d" }}>
-            {signed(brief.warming, 1)}°C
+            {signed(brief.warming, 1)} °C
           </div>
           <div className="mt-1 text-xs text-ink-soft">
             {fillCr(t.heroSub, { b1: brief.baselinePeriod.start, b2: brief.baselinePeriod.end, f1: brief.futurePeriod.start, f2: brief.futurePeriod.end })}

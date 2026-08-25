@@ -129,7 +129,7 @@ export function CityWeatherFallback({
       : null;
 
   const facts: Array<{ icon: typeof Wind; label: string; value: string }> = [
-    { icon: Droplets, label: labels.feelsLike, value: `${fmtNum(round(c.apparentTemperature), bcp)}°C` },
+    { icon: Droplets, label: labels.feelsLike, value: `${fmtNum(round(c.apparentTemperature), bcp)} °C` },
     { icon: Droplets, label: labels.humidity, value: `${fmtNum(round(c.humidity), bcp)}%` },
     { icon: Wind, label: labels.wind, value: `${fmtNum(round(c.windSpeed), bcp)} ${kmh} ${compass(c.windDirection)}` },
     { icon: Gauge, label: labels.pressure, value: `${fmtNum(round(c.pressure), bcp)} hPa` },
@@ -150,7 +150,7 @@ export function CityWeatherFallback({
           <span className="tnum text-6xl font-light leading-none text-ink">{round(c.temperature)}°</span>
           <div className="pb-1">
             <div className="text-lg font-medium text-ink">{cond}</div>
-            {feels != null && <div className="text-sm text-ink-soft tnum">{labels.feelsLike} {round(feels)}°C</div>}
+            {feels != null && <div className="text-sm text-ink-soft tnum">{labels.feelsLike} {round(feels)} °C</div>}
           </div>
         </div>
         <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">

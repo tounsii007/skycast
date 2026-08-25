@@ -65,7 +65,7 @@ export const vi: ClimateChangeDict = {
     ],
     headlineWarming: "Mức ấm lên dự tính đến 2031–2050",
     vsBaseline: "so với 1991–2020",
-    modelRangeLine: "Khoảng mô hình {low}°C đến {high}°C · {pct}% trong số {models} mô hình đồng thuận · mức ấm lên {category}",
+    modelRangeLine: "Khoảng mô hình {low} °C đến {high} °C · {pct}% trong số {models} mô hình đồng thuận · mức ấm lên {category}",
     whatChanges: "Điều gì thay đổi tại {city}",
     trajectoryTitle: "Nhiệt độ năm, 1991 → 2050",
     trajectoryNote: "Các đường nét đứt đánh dấu mức trung bình nền 1991–2020 ({baseline} °C) và mức trung bình dự tính 2031–2050 ({future} °C) của {city} — {delta} °C giữa hai mốc chính là chủ đề của trang này. Thập niên 2021–2030 được lược bỏ để phép so sánh là sự tương phản gọn gàng giữa nền tham chiếu và tương lai.",

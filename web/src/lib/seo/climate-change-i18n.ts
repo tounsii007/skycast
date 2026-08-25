@@ -190,7 +190,7 @@ export const EN_DICT: ClimateChangeDict = {
     ],
     headlineWarming: "Projected warming by 2031–2050",
     vsBaseline: "vs 1991–2020",
-    modelRangeLine: "Model range {low}°C to {high}°C · {pct}% of {models} models agree · {category} warming",
+    modelRangeLine: "Model range {low} °C to {high} °C · {pct}% of {models} models agree · {category} warming",
     whatChanges: "What changes in {city}",
     trajectoryTitle: "Annual temperature, 1991 → 2050",
     trajectoryNote: "Dashed lines mark {city}'s 1991–2020 baseline mean ({baseline} °C) and its 2031–2050 projected mean ({future} °C) — the {delta} °C between them is what this page is about. The 2021–2030 decade is left out so the contrast stays baseline-vs-future.",

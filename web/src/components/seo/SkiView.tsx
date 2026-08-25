@@ -204,7 +204,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
               <div data-speakable className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-white/95 drop-shadow tnum">
                 <span className="inline-flex items-center gap-1"><Snowflake className="size-4" aria-hidden="true" />{snow.snowDepthCm != null ? t("heroBase", { cm: snow.snowDepthCm }) : t("heroNoBase")}</span>
                 <span className="inline-flex items-center gap-1"><Snowflake className="size-4" aria-hidden="true" />{t("heroFresh", { cm: snow.freshSnow7dCm })}</span>
-                <span className="inline-flex items-center gap-1"><Thermometer className="size-4" aria-hidden="true" />{round(snow.tempMax)}°C</span>
+                <span className="inline-flex items-center gap-1"><Thermometer className="size-4" aria-hidden="true" />{round(snow.tempMax)} °C</span>
                 <span className="text-white/80">· {cond}</span>
               </div>
             </div>

@@ -65,7 +65,7 @@ export const it: ClimateChangeDict = {
     ],
     headlineWarming: "Riscaldamento proiettato entro il 2031–2050",
     vsBaseline: "rispetto al 1991–2020",
-    modelRangeLine: "Intervallo dei modelli da {low}°C a {high}°C · {pct}% dei {models} modelli concordano · riscaldamento {category}",
+    modelRangeLine: "Intervallo dei modelli da {low} °C a {high} °C · {pct}% dei {models} modelli concordano · riscaldamento {category}",
     whatChanges: "Cosa cambia a {city}",
     trajectoryTitle: "Temperatura annuale, 1991 → 2050",
     trajectoryNote: "Le linee tratteggiate indicano la media di riferimento 1991–2020 ({baseline} °C) e la media proiettata 2031–2050 ({future} °C) per {city}: i {delta} °C tra le due sono il tema di questa pagina. Il decennio 2021–2030 è omesso affinché il confronto sia un netto contrasto riferimento-futuro.",

@@ -65,7 +65,7 @@ export const is: ClimateChangeDict = {
     ],
     headlineWarming: "Spáð hlýnun fyrir 2031–2050",
     vsBaseline: "miðað við 1991–2020",
-    modelRangeLine: "Líkanabil {low}°C til {high}°C · {pct}% af {models} líkönum sammála · {category} hlýnun",
+    modelRangeLine: "Líkanabil {low} °C til {high} °C · {pct}% af {models} líkönum sammála · {category} hlýnun",
     whatChanges: "Hvað breytist í {city}",
     trajectoryTitle: "Árshiti, 1991 → 2050",
     trajectoryNote: "Brotalínurnar sýna grunnmeðaltalið 1991–2020 ({baseline} °C) og spáða meðaltalið 2031–2050 ({future} °C) fyrir {city} — {delta} °C þar á milli er efni þessarar síðu. Áratugurinn 2021–2030 er sleppt svo samanburðurinn sé hreinn andstæðumunur grunnviðmiðs og framtíðar.",

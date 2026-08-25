@@ -138,8 +138,8 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   const col = scoreColor(score);
 
   const stats: Array<{ label: string; value: string; icon: React.ReactNode; accent?: string; tip?: string }> = [
-    { label: t("seaTemperature"), value: water != null ? `${round(water)}°C` : "—", icon: <Waves className="size-3.5" aria-hidden="true" />, accent: "#56b4e9", tip: t("tipSea") },
-    { label: t("feelsLike"), value: `${round(c.apparentTemperature)}°C`, icon: <Thermometer className="size-3.5" aria-hidden="true" />, accent: ACCENTS.hot, tip: t("tipFeels") },
+    { label: t("seaTemperature"), value: water != null ? `${round(water)} °C` : "—", icon: <Waves className="size-3.5" aria-hidden="true" />, accent: "#56b4e9", tip: t("tipSea") },
+    { label: t("feelsLike"), value: `${round(c.apparentTemperature)} °C`, icon: <Thermometer className="size-3.5" aria-hidden="true" />, accent: ACCENTS.hot, tip: t("tipFeels") },
     { label: t("uvIndex"), value: `${round(uvMax)} · ${uv.label}`, icon: <Sun className="size-3.5" aria-hidden="true" />, accent: uv.color, tip: t("tipUv") },
     { label: t("waves"), value: marine?.waveHeight != null ? `${marine.waveHeight.toFixed(1)} m${marine.wavePeriod != null ? ` · ${round(marine.wavePeriod)}s` : ""}` : "—", icon: <Waves className="size-3.5" aria-hidden="true" />, accent: "#7cc5ff", tip: t("tipWaves") },
     { label: t("wind"), value: `${round(c.windSpeed)} km/h ${compass(c.windDirection)}`, icon: <Wind className="size-3.5" aria-hidden="true" />, accent: ACCENTS.teal, tip: t("tipWind") },
@@ -242,7 +242,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
             <div>
               <h1 data-speakable className="text-2xl font-bold tracking-tight text-white drop-shadow-md sm:text-3xl">{t("h1", { name })}</h1>
               <div data-speakable className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-white/95 drop-shadow tnum">
-                <span className="inline-flex items-center gap-1"><Thermometer className="size-4" aria-hidden="true" />{round(c.temperature)}°C</span>
+                <span className="inline-flex items-center gap-1"><Thermometer className="size-4" aria-hidden="true" />{round(c.temperature)} °C</span>
                 {water != null && <span className="inline-flex items-center gap-1"><Waves className="size-4" aria-hidden="true" />{t("heroSea", { water: round(water) })}</span>}
                 <span className="inline-flex items-center gap-1"><Sun className="size-4" aria-hidden="true" />UV {round(uvMax)}</span>
                 <span className="text-white/80">· {cond}</span>

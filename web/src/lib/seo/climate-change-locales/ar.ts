@@ -65,7 +65,7 @@ export const ar: ClimateChangeDict = {
     ],
     headlineWarming: "الاحترار المُسقَط بحلول 2031–2050",
     vsBaseline: "مقارنةً بـ 1991–2020",
-    modelRangeLine: "مدى النماذج {low}°C إلى {high}°C · {pct}% من {models} نموذجًا متوافقة · احترار {category}",
+    modelRangeLine: "مدى النماذج {low} °C إلى {high} °C · {pct}% من {models} نموذجًا متوافقة · احترار {category}",
     whatChanges: "ما الذي يتغيّر في {city}",
     trajectoryTitle: "درجة الحرارة السنوية، 1991 → 2050",
     trajectoryNote: "تشير الخطوط المتقطّعة إلى متوسط خط الأساس 1991–2020 ({baseline} °C) والمتوسط المتوقّع 2031–2050 ({future} °C) لـ{city}، والفارق البالغ {delta} °C بينهما هو موضوع هذه الصفحة. يُحذف عقد 2021–2030 لتكون المقارنة تباينًا صافيًا بين خط الأساس والمستقبل.",

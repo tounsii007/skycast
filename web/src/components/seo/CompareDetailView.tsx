@@ -221,7 +221,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
   // Must mirror CompareView's rendered FAQ one-to-one (same four questions, same branch
   // choices) — the FAQPage node may only list what the page actually shows.
   const fq = compareFaq(lang);
-  const degC = (v: number) => `${round(v)}°C`;
+  const degC = (v: number) => `${round(v)} °C`;
   const faqs = [
     {
       q: interp(fq.qBetter, { a: aLoc, b: bLoc }),

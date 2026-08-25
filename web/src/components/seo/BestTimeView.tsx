@@ -479,7 +479,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{t("climateDetail")}</h2>
         <p className="mt-3 flex items-center gap-1.5 text-sm text-ink-dim">
-          <ArrowUp className="size-3.5" aria-hidden="true" />{t("warmestCoolest", { warm: warmestMonth ? `${MONTHS_LONG[warmestMonth.m]} (${round(warmestMonth.temp as number)}°C)` : "—", cool: coolestMonth ? `${MONTHS_LONG[coolestMonth.m]} (${round(coolestMonth.temp as number)}°C)` : "—" })}
+          <ArrowUp className="size-3.5" aria-hidden="true" />{t("warmestCoolest", { warm: warmestMonth ? `${MONTHS_LONG[warmestMonth.m]} (${round(warmestMonth.temp as number)} °C)` : "—", cool: coolestMonth ? `${MONTHS_LONG[coolestMonth.m]} (${round(coolestMonth.temp as number)} °C)` : "—" })}
         </p>
         {secondaryIndexable && (
           <p className="mt-2 text-xs text-ink-dim">

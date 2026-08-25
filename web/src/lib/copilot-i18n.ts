@@ -418,7 +418,7 @@ const KEYWORDS: Record<string, Record<string, string[]>> = {
     rain: ["şemsiye", "yağmur", "yağıyor", "ıslak", "sağanak"], wear: ["giy", "giymek", "kıyafet", "ceket", "mont", "palto"],
     outdoor: ["yürüyüş", "koşu", "koşmak", "bisiklet", "dışarı", "gezinti"],
     uv: ["uv", "güneş", "yanık"], air: ["hava", "kirlilik", "nefes", "hava kalitesi"],
-    allergy: ["alerji", "polen", "saman nezlesi", "hapşır"], wind: ["rüzgâr", "rüzgar", "fırtına", "esinti"],
+    allergy: ["alerji", "polen", "saman nezlesi", "hapşır"], wind: ["rüzgâr", "rüzgâr", "fırtına", "esinti"],
     tomorrow: ["yarın"], week: ["hafta", "önümüzdeki günler", "tahmin"], temp: ["sıcak", "soğuk", "ılık", "sıcaklık", "derece"],
     greeting: ["merhaba", "selam", "teşekkür", "sağol", "yardım", "ne yapabilirsin"], where: ["nerede", "hangi şehir", "konum"],
   },

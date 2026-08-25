@@ -65,7 +65,7 @@ export const pl: ClimateChangeDict = {
     ],
     headlineWarming: "Prognozowane ocieplenie do lat 2031–2050",
     vsBaseline: "względem 1991–2020",
-    modelRangeLine: "Zakres modeli od {low}°C do {high}°C · {pct}% z {models} modeli jest zgodnych · {category} ocieplenie",
+    modelRangeLine: "Zakres modeli od {low} °C do {high} °C · {pct}% z {models} modeli jest zgodnych · {category} ocieplenie",
     whatChanges: "Co się zmienia w mieście {city}",
     trajectoryTitle: "Temperatura roczna, 1991 → 2050",
     trajectoryNote: "Linie przerywane oznaczają średnią bazową 1991–2020 ({baseline} °C) i średnią prognozowaną 2031–2050 ({future} °C) dla miasta {city} — {delta} °C między nimi to temat tej strony. Dekada 2021–2030 została pominięta, aby porównanie było czystym zestawieniem okresu bazowego z przyszłością.",

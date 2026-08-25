@@ -14,7 +14,7 @@ import type { FestDay } from "@/lib/seo/oktoberfest";
 
 // Warm→cool colour ramp for a temperature (°C): deep blue when cold, amber when warm.
 function tempColor(c: number): string {
-  const t = Math.max(0, Math.min(1, (c - 2) / 26)); // 2°C→cold … 28°C→warm
+  const t = Math.max(0, Math.min(1, (c - 2) / 26)); // 2 °C→cold … 28 °C→warm
   const hue = 210 - t * 190; // 210 (blue) → 20 (amber)
   return `hsl(${Math.round(hue)} 85% 58%)`;
 }

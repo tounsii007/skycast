@@ -277,8 +277,8 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // Each fact carries its metric + raw value so the card can colour-code the value
   // by interval (low / normal / high / very high) via fact-levels.
   const facts: Array<{ label: string; value: string; metric?: FactMetric; raw?: number }> = [
-    { label: t.facts.temperature, value: `${fmtNum(round(c.temperature), bcp)}°C`, metric: "temp", raw: c.temperature },
-    { label: t.facts.feelsLike, value: `${fmtNum(round(c.apparentTemperature), bcp)}°C`, metric: "temp", raw: c.apparentTemperature },
+    { label: t.facts.temperature, value: `${fmtNum(round(c.temperature), bcp)} °C`, metric: "temp", raw: c.temperature },
+    { label: t.facts.feelsLike, value: `${fmtNum(round(c.apparentTemperature), bcp)} °C`, metric: "temp", raw: c.apparentTemperature },
     { label: t.facts.humidity, value: `${fmtNum(round(c.humidity), bcp)}%`, metric: "humidity", raw: c.humidity },
     { label: t.facts.pressure, value: `${fmtNum(round(c.pressure), bcp)} hPa`, metric: "pressure", raw: c.pressure },
     { label: t.facts.wind, value: `${fmtNum(round(c.windSpeed), bcp)} ${kmh} ${compass(c.windDirection)}`, metric: "wind", raw: c.windSpeed },
@@ -378,7 +378,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     // English lowercases the inline condition ("…clear sky…"); RTL scripts have no
     // case, so pass the localized label through unchanged for ar/fa.
     const cnd = (s: string) => (lang === "en" ? s.toLowerCase() : s);
-    const range = (lo: number, hi: number) => `${round(lo)}–${round(hi)}°C`;
+    const range = (lo: number, hi: number) => `${round(lo)}–${round(hi)} °C`;
     if (variant === "tomorrow") {
       const d = fc.daily[1];
       vH1 = vt.h1.tomorrow(cityLabel);
@@ -407,8 +407,8 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       vFaqA = vt.faqA["14-days"](cityLoc, `${round(lo)}`, `${round(hi)}`);
     } else if (variant === "hourly") {
       vH1 = vt.h1.hourly(cityLabel);
-      vLead = vt.hourlyLead(cityLoc, countryLoc, `${round(c.temperature)}°C`, cnd(cond));
-      vFaqA = vt.faqA.hourly(cityLoc, `${round(c.temperature)}°C`, cnd(cond));
+      vLead = vt.hourlyLead(cityLoc, countryLoc, `${round(c.temperature)} °C`, cnd(cond));
+      vFaqA = vt.faqA.hourly(cityLoc, `${round(c.temperature)} °C`, cnd(cond));
     }
     // Data-sparse variant (tomorrow/weekend with no matching day in the returned window, e.g.
     // a partial MET Norway fallback): use the 14-day range lead — genuine, URL-unique forecast
@@ -788,7 +788,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 <div className="pb-1">
                   <div className="text-lg font-medium text-ink">{tomorrow.condLabel}</div>
                   <div className="text-sm text-ink-soft tnum">{round(tomorrow.tempMin)}° / {round(tomorrow.tempMax)}° · {tomorrow.dayLabel}</div>
-                  {tmFeels != null && <div className="text-xs text-ink-dim tnum">{t.feelsLike} {round(tmFeels)}°C</div>}
+                  {tmFeels != null && <div className="text-xs text-ink-dim tnum">{t.feelsLike} {round(tmFeels)} °C</div>}
                 </div>
               </div>
               <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
@@ -1104,7 +1104,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           <span className={hotCls("tnum text-6xl font-light leading-none text-ink", c.temperature)} style={hotStyle(c.temperature)}>{round(c.temperature)}°</span>
           <div className="pb-1">
             <div className="text-lg font-medium text-ink">{cond}</div>
-            <div className="text-sm text-ink-soft">{t.feelsLike} {round(c.apparentTemperature)}°C</div>
+            <div className="text-sm text-ink-soft">{t.feelsLike} {round(c.apparentTemperature)} °C</div>
           </div>
         </div>
         <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">

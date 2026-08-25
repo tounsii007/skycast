@@ -45,7 +45,7 @@ export interface VariantStrings {
    *  answer reuses the already-localized lead, so only the question is templated. */
   faqQ: Record<ForecastVariant, (c: string) => string>;
   /** The ANSWER to faqQ. Used to be the page lead reused verbatim — which on a variant page
-   *  is a data line ("Tomorrow in Berlin, Germany: cloudy, 12–21°C, 30% chance"), so the FAQ
+   *  is a data line ("Tomorrow in Berlin, Germany: cloudy, 12–21 °C, 30% chance"), so the FAQ
    *  opened by repeating the paragraph above it in fourteen words. */
   faqA: {
     tomorrow: (c: string, cond: string, range: string, p: string) => string;

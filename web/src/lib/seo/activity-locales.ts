@@ -35,7 +35,7 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "name.grilling": "Grilling"
  },
  "ar": {
-  "breadcrumbAria": "مسار التنقل",
+  "breadcrumbAria": "شريط التنقل",
   "crumbHome": "الرئيسية",
   "crumbBest": "أفضل طقس لـ{act}",
   "title": "أفضل طقس لـ{name} الآن — تصنيف حي للمدن",
@@ -67,7 +67,7 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "name.grilling": "الشواء"
  },
  "fa": {
-  "breadcrumbAria": "مسیر",
+  "breadcrumbAria": "مسیر صفحه",
   "crumbHome": "خانه",
   "crumbBest": "بهترین آب‌وهوا برای {act}",
   "title": "بهترین آب‌وهوا برای {name} هم‌اکنون — رتبه‌بندی زندهٔ شهرها",
@@ -99,7 +99,7 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "name.grilling": "کباب‌پزی"
  },
  "de": {
-  "breadcrumbAria": "Brotkrümelnavigation",
+  "breadcrumbAria": "Navigationspfad",
   "crumbHome": "Startseite",
   "crumbBest": "Bestes Wetter für {act}",
   "title": "Bestes Wetter für {name} gerade jetzt – Live-Städteranking",
@@ -120,7 +120,7 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "faqA2": "Jede Stadt wird anhand ihrer Live-Bedingungen mit 0–100 bewertet – Temperatur, Regenwahrscheinlichkeit, Wind und Bewölkung – gewichtet für {act}. Das Ranking wird stündlich aktualisiert.",
   "faqQ3": "Welche Städte sind im Ranking für {act} enthalten?",
   "faqA3": "Ein weltweites Live-Ranking der größten Städte nach idealen Bedingungen für {act}, stündlich aktualisiert.",
-  "band.excellent": "Hervorragend",
+  "band.excellent": "Ausgezeichnet",
   "band.good": "Gut",
   "band.fair": "Mäßig",
   "band.poor": "Schlecht",
@@ -323,7 +323,7 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "name.grilling": "la barbacoa"
  },
  "ro": {
-  "breadcrumbAria": "Fir de navigare",
+  "breadcrumbAria": "Cale de navigare",
   "crumbHome": "Acasă",
   "crumbBest": "Cea mai bună vreme pentru {act}",
   "title": "Cea mai bună vreme pentru {name} chiar acum – Clasament live al orașelor",
@@ -451,7 +451,7 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "name.grilling": "grilovanie"
  },
  "sl": {
-  "breadcrumbAria": "Drobtinična navigacija",
+  "breadcrumbAria": "Drobtinična pot",
   "crumbHome": "Domov",
   "crumbBest": "Najboljše vreme za {act}",
   "title": "Najboljše vreme za {name} prav zdaj – živa lestvica mest",
@@ -483,7 +483,7 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "name.grilling": "žar"
  },
  "hr": {
-  "breadcrumbAria": "Navigacijski trag",
+  "breadcrumbAria": "Putanja",
   "crumbHome": "Početna",
   "crumbBest": "Najbolje vrijeme za {act}",
   "title": "Najbolje vrijeme za {name} upravo sada – živa ljestvica gradova",
@@ -611,7 +611,7 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "name.grilling": "kepsnių kepimui"
  },
  "ru": {
-  "breadcrumbAria": "Хлебные крошки",
+  "breadcrumbAria": "Навигационная цепочка",
   "crumbHome": "Главная",
   "crumbBest": "Лучшая погода для {act}",
   "title": "Лучшая погода для {name} прямо сейчас — живой рейтинг городов",
@@ -643,7 +643,7 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "name.grilling": "барбекю"
  },
  "uk": {
-  "breadcrumbAria": "Навігаційна стежка",
+  "breadcrumbAria": "Навігаційний ланцюжок",
   "crumbHome": "Головна",
   "crumbBest": "Найкраща погода для {act}",
   "title": "Найкраща погода для {name} прямо зараз — живий рейтинг міст",
@@ -739,7 +739,7 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "name.grilling": "grillning"
  },
  "da": {
-  "breadcrumbAria": "Brødkrumme",
+  "breadcrumbAria": "Brødkrummesti",
   "crumbHome": "Hjem",
   "crumbBest": "Bedste vejr til {act}",
   "title": "Bedste vejr til {name} lige nu – Live-rangering af byer",
@@ -803,7 +803,7 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "name.grilling": "grillaus"
  },
  "nb": {
-  "breadcrumbAria": "Brødsmuler",
+  "breadcrumbAria": "Brødsmulesti",
   "crumbHome": "Hjem",
   "crumbBest": "Best vær for {act}",
   "title": "Best vær for {name} akkurat nå – Live-rangering av byer",
@@ -899,7 +899,7 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "name.grilling": "grilēšanai"
  },
  "et": {
-  "breadcrumbAria": "Asukohatee",
+  "breadcrumbAria": "Navigeerimisrada",
   "crumbHome": "Avaleht",
   "crumbBest": "Parim ilm: {act}",
   "title": "Parim ilm tegevuseks {name} praegu – linnade reaalajas edetabel",
@@ -931,7 +931,7 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "name.grilling": "grillimine"
  },
  "tr": {
-  "breadcrumbAria": "İçerik yolu",
+  "breadcrumbAria": "Gezinme yolu",
   "crumbHome": "Ana Sayfa",
   "crumbBest": "{act} için en iyi hava",
   "title": "Şu Anda {name} İçin En İyi Hava – Canlı Şehir Sıralaması",

@@ -48,7 +48,7 @@ export function comfortScore(b: CurrentBrief): number {
 export function comfortScoreWith(b: CurrentBrief): ScoreResult {
   let s = 100;
   const t = b.apparentTemperature;
-  s -= tempPenalty(t); // ideal ~22°C
+  s -= tempPenalty(t); // ideal ~22 °C
   s -= b.precipProbMax * 0.4;
   const kind = weatherKind(b.weatherCode);
   if (kind === "thunder") s -= 30;

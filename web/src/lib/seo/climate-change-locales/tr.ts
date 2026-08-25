@@ -65,7 +65,7 @@ export const tr: ClimateChangeDict = {
     ],
     headlineWarming: "2031–2050'ye kadar öngörülen ısınma",
     vsBaseline: "1991–2020'ye göre",
-    modelRangeLine: "Model aralığı {low}°C ila {high}°C · {models} modelin %{pct} kadarı hemfikir · {category} ısınma",
+    modelRangeLine: "Model aralığı {low} °C ila {high} °C · {models} modelin %{pct} kadarı hemfikir · {category} ısınma",
     whatChanges: "{city} şehrinde neler değişiyor",
     trajectoryTitle: "Yıllık sıcaklık, 1991 → 2050",
     trajectoryNote: "Kesik çizgiler {city} için 1991–2020 referans ortalamasını ({baseline} °C) ve 2031–2050 öngörülen ortalamasını ({future} °C) gösterir; aradaki {delta} °C bu sayfanın konusudur. Karşılaştırmanın net bir referans-gelecek kıyaslaması olması için 2021–2030 on yılı çıkarılmıştır.",

@@ -65,7 +65,7 @@ export const lv: ClimateChangeDict = {
     ],
     headlineWarming: "Prognozētā sasilšana līdz 2031.–2050. gadam",
     vsBaseline: "pret 1991–2020",
-    modelRangeLine: "Modeļu diapazons no {low}°C līdz {high}°C · {pct}% no {models} modeļiem saskan · {category} sasilšana",
+    modelRangeLine: "Modeļu diapazons no {low} °C līdz {high} °C · {pct}% no {models} modeļiem saskan · {category} sasilšana",
     whatChanges: "Kas mainās pilsētā {city}",
     trajectoryTitle: "Gada temperatūra, 1991 → 2050",
     trajectoryNote: "Punktētās līnijas atzīmē pilsētas {city} 1991.–2020. gada bāzes vidējo ({baseline} °C) un prognozēto 2031.–2050. gada vidējo ({future} °C) — {delta} °C starp tām ir šīs lapas tēma. 2021.–2030. gada dekāde ir izlaista, lai salīdzinājums būtu tīrs bāzlīnijas–nākotnes kontrasts.",

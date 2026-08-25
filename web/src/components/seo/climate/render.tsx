@@ -67,7 +67,7 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{d.future.headlineWarming}</p>
               <p className="mt-1 flex items-baseline gap-2">
-                <span className="tnum text-5xl font-bold" style={{ color: "var(--color-hot)" }}>{signed(proj.meanTemp.delta)}°C</span>
+                <span className="tnum text-5xl font-bold" style={{ color: "var(--color-hot)" }}>{signed(proj.meanTemp.delta)} °C</span>
                 <span className="text-sm text-ink-soft">{d.future.vsBaseline}</span>
               </p>
               <p className="mt-1 text-xs text-ink-dim">{fmt(d.future.modelRangeLine, { low: signed(proj.meanTemp.deltaLow), high: signed(proj.meanTemp.deltaHigh), pct: Math.round(proj.meanTemp.agreement * 100), models, category: d.warming[cat.key] })}</p>
@@ -111,7 +111,7 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{d.temperature.headline}</p>
               <p className="mt-1 flex items-baseline gap-2">
-                <span className="tnum text-5xl font-bold" style={{ color: "var(--color-hot)" }}>{signed(proj.meanTemp.delta)}°C</span>
+                <span className="tnum text-5xl font-bold" style={{ color: "var(--color-hot)" }}>{signed(proj.meanTemp.delta)} °C</span>
                 <span className="text-sm text-ink-soft">{oneDp(proj.meanTemp.baseline)}° → {oneDp(proj.meanTemp.future)}°</span>
               </p>
               <p className="mt-1 text-xs text-ink-dim">{fmt(d.temperature.agreeLine, { pct: Math.round(proj.meanTemp.agreement * 100), models, category: d.warming[cat.key] })}</p>

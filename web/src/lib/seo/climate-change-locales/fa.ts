@@ -65,7 +65,7 @@ export const fa: ClimateChangeDict = {
     ],
     headlineWarming: "گرمایش پیش‌بینی‌شده تا 2031–2050",
     vsBaseline: "در مقایسه با 1991–2020",
-    modelRangeLine: "دامنهٔ مدل‌ها {low}°C تا {high}°C · {pct}٪ از {models} مدل هم‌رأی · گرمایش {category}",
+    modelRangeLine: "دامنهٔ مدل‌ها {low} °C تا {high} °C · {pct}٪ از {models} مدل هم‌رأی · گرمایش {category}",
     whatChanges: "چه چیزهایی در {city} تغییر می‌کند",
     trajectoryTitle: "دمای سالانه، 1991 → 2050",
     trajectoryNote: "خط‌چین‌ها میانگین مبنای 1991–2020 ({baseline} °C) و میانگین پیش‌نگری‌شدهٔ 2031–2050 ({future} °C) را برای {city} نشان می‌دهند و {delta} °C فاصلهٔ میان آن‌ها موضوع همین صفحه است. دههٔ 2021–2030 حذف شده تا مقایسه یک تقابل تمیز میان دورهٔ مبنا و آینده باشد.",

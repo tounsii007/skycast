@@ -65,7 +65,7 @@ export const da: ClimateChangeDict = {
     ],
     headlineWarming: "Fremskrevet opvarmning frem mod 2031–2050",
     vsBaseline: "i forhold til 1991–2020",
-    modelRangeLine: "Modelinterval {low}°C til {high}°C · {pct}% af {models} modeller er enige · {category} opvarmning",
+    modelRangeLine: "Modelinterval {low} °C til {high} °C · {pct}% af {models} modeller er enige · {category} opvarmning",
     whatChanges: "Hvad ændrer sig i {city}",
     trajectoryTitle: "Årlig temperatur, 1991 → 2050",
     trajectoryNote: "De stiplede linjer markerer referencegennemsnittet 1991–2020 ({baseline} °C) og det fremskrevne gennemsnit 2031–2050 ({future} °C) for {city} — de {delta} °C derimellem er det, denne side handler om. Årtiet 2021–2030 er udeladt, så sammenligningen bliver en ren kontrast mellem referenceperiode og fremtid.",

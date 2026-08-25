@@ -147,7 +147,7 @@ export function AmbientFx({ layer, grid, field, path, w, h }: Props) {
     }
     const meanU = n ? u / n : 0;
     // Temperature haze: warm amber when the country runs hot, cool blue when cold,
-    // alpha scaling with distance from a ~18°C comfort point. `field` here is °C
+    // alpha scaling with distance from a ~18 °C comfort point. `field` here is °C
     // for the temp layer (the active-layer value), so meanVal is the mean temp.
     const warmth = meanVal - 18;
     const tempHaze =

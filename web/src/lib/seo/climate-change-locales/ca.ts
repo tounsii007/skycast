@@ -65,7 +65,7 @@ export const ca: ClimateChangeDict = {
     ],
     headlineWarming: "Escalfament projectat cap al 2031–2050",
     vsBaseline: "respecte a 1991–2020",
-    modelRangeLine: "Rang de models de {low}°C a {high}°C · el {pct}% de {models} models coincideixen · escalfament {category}",
+    modelRangeLine: "Rang de models de {low} °C a {high} °C · el {pct}% de {models} models coincideixen · escalfament {category}",
     whatChanges: "Què canvia a {city}",
     trajectoryTitle: "Temperatura anual, 1991 → 2050",
     trajectoryNote: "Les línies discontínues marquen la mitjana de referència 1991–2020 ({baseline} °C) i la mitjana projectada 2031–2050 ({future} °C) de {city}: els {delta} °C que les separen són el tema d'aquesta pàgina. S'omet la dècada de 2021–2030 perquè la comparació sigui un contrast net entre referència i futur.",

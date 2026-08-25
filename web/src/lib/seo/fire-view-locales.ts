@@ -829,15 +829,15 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
   },
   "tr": {
     "intro": {
-      "lead": "Orman yangınları dört şey bir araya geldiğinde çıkar ve yayılır: sıcaklık, kuru hava, rüzgar ve bir süredir yağmur görmemiş bitki örtüsü. Bunun için tek bir hazır endeks yoktur; bu nedenle bu görünüm, söz konusu bileşenleri herhangi bir konum için yorumlanabilir bir 0–100 yangın tehlike puanında birleştirir, arkasındaki her bileşeni gösterir ve tehlikeyi önümüzdeki hafta boyunca öngörür. Bu, koşulları anlamaya yönelik model rehberliğidir – resmi bir yangın uyarısı değildir. Kontrol edilecek üç şey:",
+      "lead": "Orman yangınları dört şey bir araya geldiğinde çıkar ve yayılır: sıcaklık, kuru hava, rüzgâr ve bir süredir yağmur görmemiş bitki örtüsü. Bunun için tek bir hazır endeks yoktur; bu nedenle bu görünüm, söz konusu bileşenleri herhangi bir konum için yorumlanabilir bir 0–100 yangın tehlike puanında birleştirir, arkasındaki her bileşeni gösterir ve tehlikeyi önümüzdeki hafta boyunca öngörür. Bu, koşulları anlamaya yönelik model rehberliğidir – resmi bir yangın uyarısı değildir. Kontrol edilecek üç şey:",
       "groups": [
         {
           "label": "Yangın tehlike puanı",
-          "text": "Düşükten aşırıya kadar adlandırılmış bantlara sahip 0–100 puan; yangın davranışını yönlendiren sıcaklık, düşük nem, rüzgar ve kuruluktan oluşturulur – böylece tek bir sayı bugün koşulların ne kadar hazır olduğunu söyler."
+          "text": "Düşükten aşırıya kadar adlandırılmış bantlara sahip 0–100 puan; yangın davranışını yönlendiren sıcaklık, düşük nem, rüzgâr ve kuruluktan oluşturulur – böylece tek bir sayı bugün koşulların ne kadar hazır olduğunu söyler."
         },
         {
           "label": "Bileşenler",
-          "text": "Puanın ardındaki değerler: sıcaklık, günün en düşük nemi, en yüksek rüzgar, buhar basıncı açığı (havanın ne kadar susamış olduğu) ve kayda değer yağmurdan bu yana kaç gün geçtiği."
+          "text": "Puanın ardındaki değerler: sıcaklık, günün en düşük nemi, en yüksek rüzgâr, buhar basıncı açığı (havanın ne kadar susamış olduğu) ve kayda değer yağmurdan bu yana kaç gün geçtiği."
         },
         {
           "label": "7 günlük görünüm",
@@ -848,7 +848,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
     "faq": [
       {
         "q": "Yangın tehlike puanı nasıl hesaplanır?",
-        "a": "Orman yangını davranışını yönlendiren bileşenleri 0–100 puanda birleştirir: düşük bağıl nem, güçlü rüzgar, yüksek sıcaklık ve önceki kuruluk (kayda değer yağmurdan bu yana geçen günler); yağışlı bir gün puanı belirgin şekilde düşürür. Bu, resmi bir kurum endeksinden çok şeffaf, yorumlanabilir bir ölçüdür – nem ve rüzgara daha fazla ağırlık verir."
+        "a": "Orman yangını davranışını yönlendiren bileşenleri 0–100 puanda birleştirir: düşük bağıl nem, güçlü rüzgâr, yüksek sıcaklık ve önceki kuruluk (kayda değer yağmurdan bu yana geçen günler); yağışlı bir gün puanı belirgin şekilde düşürür. Bu, resmi bir kurum endeksinden çok şeffaf, yorumlanabilir bir ölçüdür – nem ve rüzgâra daha fazla ağırlık verir."
       },
       {
         "q": "Bu resmi bir yangın uyarısı mı?",

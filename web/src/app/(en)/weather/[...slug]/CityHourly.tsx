@@ -38,8 +38,8 @@ export function CityHourly({ times, temps, timezone, ariaLabel, peakRain }: Prop
         height={96}
         strokeWidth={2.5}
         ariaLabel={ariaLabel}
-        formatValue={(n) => `${Math.round(n)}°C`}
-        tip={(i) => ({ label: local[i], value: `${Math.round(temps[i])}°C` })}
+        formatValue={(n) => `${Math.round(n)} °C`}
+        tip={(i) => ({ label: local[i], value: `${Math.round(temps[i])} °C` })}
         className="w-full"
       />
       <div className="mt-1.5 flex justify-between text-[10px] tabular-nums text-ink-dim">

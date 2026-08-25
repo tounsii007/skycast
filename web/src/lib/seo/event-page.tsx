@@ -283,7 +283,7 @@ export async function EventPageBody({ slug, lang }: { slug: string; lang: PageLa
   const dates = editionLabel(edition, lang);
   const cTemps = climate.map((c) => c.temp).filter((x): x is number => x != null);
   const cPrecs = climate.map((c) => c.precip).filter((x): x is number => x != null);
-  const tempStr = cTemps.length ? `${round(cTemps.reduce((a, b) => a + b, 0) / cTemps.length)}°C` : "—";
+  const tempStr = cTemps.length ? `${round(cTemps.reduce((a, b) => a + b, 0) / cTemps.length)} °C` : "—";
   const rainStr = cPrecs.length ? `${round(cPrecs.reduce((a, b) => a + b, 0) / cPrecs.length)} mm` : "—";
   // Day-grid rain aggregates for the rain FAQ (mirror EventView's client maths).
   const dRainProbs = days.map((d) => d.rainProb).filter((x): x is number => x != null);
@@ -436,7 +436,7 @@ async function OktoberfestPage({ lang }: { lang: PageLang }) {
   const P = {
     year: String(ed.year), city: lCity, country: lCountry,
     start: fmtDay(ed.start), end: fmtDay(ed.end), venue: venueName,
-    max: avgMax != null ? `${avgMax}°C` : "—", min: avgMin != null ? `${avgMin}°C` : "—",
+    max: avgMax != null ? `${avgMax} °C` : "—", min: avgMin != null ? `${avgMin} °C` : "—",
     wet: String(wetDays), total: String(days.length),
   };
   const faqs = [

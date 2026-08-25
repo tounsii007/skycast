@@ -213,16 +213,16 @@ const DICTS: Record<PageLang, SeoDict> = {
       `Live weather for ${c}, ${co}: current temperature, feels-like, humidity, wind, the hourly and 16-day forecast, air quality, pollen and UV.`,
     facts: { temperature: "Temperature", feelsLike: "Feels like", humidity: "Humidity", pressure: "Pressure", wind: "Wind", cloud: "Cloud cover", uv: "UV index", visibility: "Visibility" },
     summary: (p) =>
-      `Current weather in ${p.city}, ${p.country}: ${r(p.temp)}°C and ${p.cond.toLowerCase()}` +
-      (p.feels != null ? `, feels like ${r(p.feels)}°C` : "") +
+      `Current weather in ${p.city}, ${p.country}: ${r(p.temp)} °C and ${p.cond.toLowerCase()}` +
+      (p.feels != null ? `, feels like ${r(p.feels)} °C` : "") +
       `. Humidity ${r(p.humidity)}%, wind ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Today's range is ${r(p.tMin)}–${r(p.tMax)}°C` + (p.precipProb && p.precipProb > 0 ? ` with a ${r(p.precipProb)}% chance of precipitation.` : `, with little precipitation expected.`)
+        ? ` Today's range is ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` with a ${r(p.precipProb)}% chance of precipitation.` : `, with little precipitation expected.`)
         : ""),
     faqWeatherToday: (c) => `What is the weather in ${c} today?`,
     faqTempNow: (c) => `What is the temperature in ${c} right now?`,
     faqRain: (c) => `Will it rain in ${c} today?`,
-    faqTempA: (c, t, cond, f) => `It is currently ${t}°C in ${c} — ${cond}${f != null ? `, and it feels like ${f}°C` : ""}.`,
+    faqTempA: (c, t, cond, f) => `It is currently ${t} °C in ${c} — ${cond}${f != null ? `, and it feels like ${f} °C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `There is a ${p}% chance of rain in ${c} today, so it is worth keeping an umbrella handy.` : `Rain is unlikely in ${c} today — the chance of precipitation is only ${p}%, so it should stay dry.`),
     faqTodayA: (c, cond, tmin, tmax, p) => `Today in ${c}: ${cond}, with temperatures between ${tmin} and ${tmax} °C and a ${p} % chance of precipitation. The hour-by-hour strip above shows where in the day the warmth and any showers fall, which usually matters more than the daily range on its own.`,
     faqTomorrowQ: (c) => `What will the weather be like in ${c} tomorrow?`,

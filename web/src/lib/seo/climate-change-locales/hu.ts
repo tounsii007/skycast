@@ -65,7 +65,7 @@ export const hu: ClimateChangeDict = {
     ],
     headlineWarming: "Becsült felmelegedés 2031–2050-re",
     vsBaseline: "az 1991–2020 időszakhoz képest",
-    modelRangeLine: "Modelltartomány {low}°C-tól {high}°C-ig · a {models} modell {pct}%-a egyetért · {category} felmelegedés",
+    modelRangeLine: "Modelltartomány {low} °C-tól {high} °C-ig · a {models} modell {pct}%-a egyetért · {category} felmelegedés",
     whatChanges: "Mi változik {city} városában",
     trajectoryTitle: "Éves hőmérséklet, 1991 → 2050",
     trajectoryNote: "A szaggatott vonalak {city} 1991–2020 közötti referenciaátlagát ({baseline} °C) és 2031–2050 közötti előrevetített átlagát ({future} °C) jelölik — a köztük lévő {delta} °C ennek az oldalnak a tárgya. A 2021–2030 közötti évtizedet kihagytuk, hogy az összehasonlítás tiszta referencia–jövő kontraszt legyen.",

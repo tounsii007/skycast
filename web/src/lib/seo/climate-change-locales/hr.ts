@@ -65,7 +65,7 @@ export const hr: ClimateChangeDict = {
     ],
     headlineWarming: "Projicirano zatopljenje do 2031–2050.",
     vsBaseline: "u odnosu na 1991–2020.",
-    modelRangeLine: "Raspon modela {low}°C do {high}°C · {pct}% od {models} modela slaže se · {category} zatopljenje",
+    modelRangeLine: "Raspon modela {low} °C do {high} °C · {pct}% od {models} modela slaže se · {category} zatopljenje",
     whatChanges: "Što se mijenja u gradu {city}",
     trajectoryTitle: "Godišnja temperatura, 1991. → 2050.",
     trajectoryNote: "Isprekidane crte označavaju referentni prosjek 1991–2020. ({baseline} °C) i projicirani prosjek 2031–2050. ({future} °C) za grad {city} — {delta} °C između njih tema je ove stranice. Desetljeće 2021–2030. izostavljeno je kako bi usporedba bila jasan kontrast referentnog razdoblja i budućnosti.",
