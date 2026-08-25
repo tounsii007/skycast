@@ -224,7 +224,7 @@ export const NEWS_EXTRA_4_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.rain.metaTitle": "유럽 폭우: 실시간 추적",
     "news.rain.metaDesc": "유럽 전역의 폭우를 추적합니다. 지금 비가 가장 세차게 쏟아지는 곳을 실시간으로, 매시간 업데이트합니다.",
     "news.rain.label": "유럽 폭우",
-    "news.rain.lead": "지금 유럽에서 비가 가장 세찬 곳은 {city}로, 나우캐스트 구간에 {value}mm입니다. 유럽 {count}개 도시의 실시간 강우 순위를 매시간 업데이트해 안내합니다.",
+    "news.rain.lead": "지금 유럽에서 비가 가장 세찬 곳은 {city}, 나우캐스트 구간에 {value}mm입니다. 유럽 {count}개 도시의 실시간 강우 순위를 매시간 업데이트해 안내합니다.",
     "news.rain.explainTitle": "폭우는 어떻게 측정하나",
     "news.rain.explainBody": "강우량은 밀리미터로 측정하며, 이는 평평한 땅에 물이 고이는 깊이를 뜻합니다. 10mm 이상의 짧고 세찬 소나기는 배수로를 순식간에 넘치게 하고 도로를 물길로 바꿀 수 있습니다. 이 순위는 단기 나우캐스트를 읽어 하루 총량이 아니라 지금 내리는 비를 포착합니다. 비가 거셀 때는 이동 시간을 넉넉히 잡고, 물에 잠긴 여울과 지하도를 피하며, 빠르게 불어나는 하천에서 멀찍이 떨어지세요.",
   },

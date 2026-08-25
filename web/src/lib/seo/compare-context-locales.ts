@@ -483,7 +483,7 @@ export const COMPARE_CONTEXT_DATA: Partial<Record<PageLang, CompareContextDict>>
       "{a}, {b} 두 지점을 가르는 위도는 {latDiff}도뿐이고, 그 사이 거리는 약 {km} km입니다. 두 곳의 낮 길이는 한 해 내내 같습니다. 아래에서 달라지는 것은 모두 천문이 아니라 날씨에서 비롯됩니다.",
     ],
     latitudeGap: [
-      "{far}보다 위도로 {latDiff}도만큼 적도에 가까운 쪽이 {near}이고, 두 곳은 약 {km} km 떨어져 있습니다. 그 차이는 한 해의 진폭이 더 작다는 형태로 나타납니다. 가장 긴 날과 가장 짧은 날 사이에서 낮 길이가 움직이는 폭이 {near}에서는 {nearSwing}시간, {far}에서는 {farSwing}시간입니다.",
+      "{near} 쪽이 {far}보다 위도로 {latDiff}도만큼 적도에 가깝고, 두 곳은 약 {km} km 떨어져 있습니다. 그 차이는 한 해의 진폭이 더 작다는 형태로 나타납니다. 가장 긴 날과 가장 짧은 날 사이에서 낮 길이가 움직이는 폭이 {near}에서는 {nearSwing}시간, {far}에서는 {farSwing}시간입니다.",
       "두 곳은 약 {km} km, 위도로는 {latDiff}도 떨어져 있습니다. 그 정도 차이면 한여름 정오의 태양이 {near} 상공에서는 {nearMaxElev}도까지 오르지만 {far} 상공에서는 {farMaxElev}도에 그치고, 한 해 낮 길이의 진폭도 전자가 {nearSwing}시간, 후자가 {farSwing}시간으로 갈립니다.",
     ],
   },

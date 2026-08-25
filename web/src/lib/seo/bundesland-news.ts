@@ -8083,9 +8083,9 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where are Japan's nights warmest right now — the Kantō plain or the southern islands? Once readings arrive, this live ranking sorts Tokyo, Osaka, Nagoya, Fukuoka and more by overnight low.",
       },
       ja: {
-        title: "日本の熱帯夜 — ライブランキング",
+        title: "日本の熱帯夜——ライブランキング",
         label: "日本",
-        metaTitle: "日本の熱帯夜 — 夜が最も暑いのはどこか、ライブで",
+        metaTitle: "日本の熱帯夜——夜が最も暑いのはどこか、ライブで",
         metaDesc: "日本の熱帯夜ライブランキング：いま夜間の最低気温が最も高いのはどこか。東京湾岸から南西諸島まで、1時間ごとに更新。",
         lead: (d) => d.city
           ? `いま日本でいちばん暑い夜は${d.city}で、最低気温は${round(d.value!)} °Cまでしか下がりません。最低気温が25 °C以上の夜を気象庁は熱帯夜と呼び、毎夏その日数を健康の指標として数えています。熱を最も抱え込んでいる${d.count}地点を、1時間ごとに更新して並べています。`
@@ -8112,7 +8112,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "대한민국의 열대야 — 밤이 가장 더운 곳은 어디인지 실시간으로",
         metaDesc: "대한민국 열대야 실시간 순위: 지금 밤사이 최저기온이 가장 높은 곳은 어디인지, 서울 도심에서 남해안까지 매시간 갱신합니다.",
         lead: (d) => d.city
-          ? `지금 대한민국에서 가장 더운 밤은 ${d.city}이며, 최저기온이 ${round(d.value!)} °C까지밖에 내려가지 않습니다. 밤사이 25 °C 아래로 떨어지지 않는 밤을 기상청은 열대야로 봅니다. 서울에서는 이제 하루씩이 아니라 여러 날 이어져 나타납니다. 잠들기 가장 어려운 ${d.count}곳을 매시간 갱신해 보여 줍니다.`
+          ? `지금 대한민국에서 가장 더운 밤은 ${d.city}, 최저기온이 ${round(d.value!)} °C까지밖에 내려가지 않습니다. 밤사이 25 °C 아래로 떨어지지 않는 밤을 기상청은 열대야로 봅니다. 서울에서는 이제 하루씩이 아니라 여러 날 이어져 나타납니다. 잠들기 가장 어려운 ${d.count}곳을 매시간 갱신해 보여 줍니다.`
           : "지금 대한민국에서 밤이 가장 더운 곳은 서울 도심일까요, 남해안일까요? 관측값이 들어오는 대로 이 실시간 순위가 서울, 부산, 대구, 인천 등을 밤사이 최저기온 순으로 정렬합니다.",
       },
     },

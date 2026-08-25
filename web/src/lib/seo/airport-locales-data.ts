@@ -2698,7 +2698,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "faqLocQ": `{airport} 공항은 어디에 있나요?`,
     "faqLocA": `{airport} 공항({iata})은 {country}{nearClause}에 있습니다. 이 페이지의 날씨는 가장 가까운 도시가 아니라 공항 자체 좌표로 계산합니다. 활주로 상황이 몇 킬로미터 떨어진 시가지와 달라지는 해안·산악 공항에서는 이 차이가 중요합니다.`,
     "faqLocNear": `, {city} 인근`,
-    "faqWeatherA": `{airport} 공항은 현재 {temp} °C에 날씨는 {cond}이고, 바람은 {dir}에서 {wind} km/h로 불고 있습니다. 이 값들에 시정과 운저 고도를 더하면 비행장은 {cat} 등급에 해당합니다. 조종사가 어떤 비행 규칙을 적용할지 판단하는 구분입니다. 위의 조건 표에 그 근거가 되는 값이 모두 나와 있습니다.`,
+    "faqWeatherA": `{airport} 공항은 현재 {temp} °C에 날씨는 {cond}, 바람은 {dir}에서 {wind} km/h로 불고 있습니다. 이 값들에 시정과 운저 고도를 더하면 비행장은 {cat} 등급에 해당합니다. 조종사가 어떤 비행 규칙을 적용할지 판단하는 구분입니다. 위의 조건 표에 그 근거가 되는 값이 모두 나와 있습니다.`,
     "faqCatsQ": `VFR, MVFR, IFR, LIFR은 무슨 뜻인가요?`,
     "faqCatsA": `시정과 운저 고도로 정해지는 네 가지 비행 등급입니다. VFR은 시정 5마일 초과에 운저 3,000피트 초과로 시계비행에 해당합니다. MVFR은 시정 3~5마일 또는 운저 1,000~3,000피트입니다. IFR은 1~3마일 또는 500~1,000피트이고, LIFR은 그 아래 전부입니다. 등급이 낮을수록 접근은 계기에 더 의존하게 됩니다.`,
     "faqMetarQ": `METAR와 TAF의 차이는 무엇인가요?`,

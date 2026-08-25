@@ -2140,8 +2140,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.cmpAbove": "높습니다",
     "solar.cmpBelow": "낮습니다",
     "solar.cmpNear": "거의 비슷합니다",
-    "solar.faqQ1": "오늘 {city}는 태양광으로 얼마나 발전하나요?",
-    "solar.faqA1": "오늘 {city}는 설치 용량 kWp당 약 {yield} kWh를 발전할 것으로 예상됩니다. {kwp} kWp 주택 어레이 기준 약 {home} kWh입니다. 구름이 청천 시 잠재량에서 약 {loss}%를 깎아내고 있습니다.",
+    "solar.faqQ1": "오늘 {city}에서는 태양광으로 얼마나 발전하나요?",
+    "solar.faqA1": "오늘 {city}에서는 설치 용량 kWp당 약 {yield} kWh를 발전할 것으로 예상됩니다. {kwp} kWp 주택 어레이 기준 약 {home} kWh입니다. 구름이 청천 시 잠재량에서 약 {loss}%를 깎아내고 있습니다.",
     "solar.faqQ2": "오늘 {city}에서 태양광을 사용하기 가장 좋은 시간은 언제인가요?",
     "solar.faqQ3": "이 태양광 예보는 어디에서 오나요?",
     "solar.faqA3": "일사량과 PV 추정값은 Open-Meteo를 통한 수치 기상 모델로 계산합니다. 위성이 해당 지역을 커버하는 경우 EUMETSAT/JMA의 관측 일사량 나우캐스트를 겹쳐 표시하며, 그렇지 않으면 예보 모델을 사용합니다."

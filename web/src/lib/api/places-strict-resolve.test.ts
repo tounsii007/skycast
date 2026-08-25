@@ -69,3 +69,44 @@ describe("resolveCity — 'no answer' is not 'no such place'", () => {
     await expect(allCountriesDetailed()).resolves.toBeNull();
   });
 });
+
+// Next's Data Cache stores whatever the store answered — a 429 or 5xx included — and replays it
+// for the whole revalidate window without asking again. A transient burst (the API's per-IP limit
+// tripping while a fresh container warms up) therefore does NOT heal on its own. On 2026-08-24 that
+// held every sitemap on HTTP 500 for ten hours after a deploy: 25 ms replies, not one request
+// reaching the store, until both frontends were restarted. The client now retries a failure once
+// with `cache: "no-store"`, so a cached failure can never outlive the outage that caused it.
+describe("a cached failure must not outlive the outage", () => {
+  it("retries UNCACHED after a 429 and returns the fresh answer", async () => {
+    const place = { name: "Daru", countryCode: "PG", lat: -9.07, lon: 143.2, pop: 15000 };
+    const calls: Array<RequestInit | undefined> = [];
+    const fetchMock = vi.fn(async (_u: string, init?: RequestInit) => {
+      calls.push(init);
+      return calls.length === 1 ? new Response("", { status: 429 }) : Response.json(place);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const { resolveCity } = await loadPlaces();
+
+    await expect(resolveCity(["papua-new-guinea", "daru"])).resolves.toEqual(place);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    // first attempt may use the Data Cache, the retry must bypass it
+    expect((calls[1] as { cache?: string })?.cache).toBe("no-store");
+  });
+
+  it.each([429, 500, 503])("retries once after a %d", async (status) => {
+    const fetchMock = vi.fn(async () => new Response("", { status }));
+    vi.stubGlobal("fetch", fetchMock);
+    const { resolveCity, PlaceStoreUnavailableError } = await loadPlaces();
+    // still throws when the store stays unwell — but only AFTER a fresh look
+    await expect(resolveCity(["romania", "vatra-dornei"])).rejects.toBeInstanceOf(PlaceStoreUnavailableError);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("does NOT retry a 404 — that is a real answer, not an outage", async () => {
+    const fetchMock = vi.fn(async () => new Response("", { status: 404 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const { resolveCity } = await loadPlaces();
+    await expect(resolveCity(["germany", "nowhere-at-all"])).resolves.toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+});

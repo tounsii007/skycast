@@ -126,6 +126,25 @@ async function get<T>(
     if (strict) throw new PlaceStoreUnavailableError(path, { cause: e });
     return null;
   }
+  if (!res.ok && res.status !== 404) {
+    // NEXT CACHES FAILURES TOO. `next: { revalidate }` above stores whatever the store answered —
+    // a 429 or 5xx included — and serves it for the full revalidate window WITHOUT asking again.
+    // A transient burst (the rate limiter tripping while a fresh container warms up) therefore
+    // does not heal on its own: it sticks. On 2026-08-24 that kept EVERY sitemap on HTTP 500 for
+    // ten hours after a deploy, answering in 25 ms without one request reaching the store, until
+    // the frontends were restarted. A 404 is a real answer and stays cached; anything else gets
+    // one uncached retry, and THAT response is the one that counts.
+    try {
+      res = await fetch(`${PLACES}${path}${qs(params)}`, {
+        signal: AbortSignal.timeout(timeoutMs),
+        headers: INTERNAL_ACCEPT_HEADERS,
+        cache: "no-store",
+      });
+    } catch (e) {
+      if (strict) throw new PlaceStoreUnavailableError(path, { cause: e });
+      return null;
+    }
+  }
   if (!res.ok) {
     // 404 is the resolve endpoints' "not found" and stays a null even in strict mode; a 5xx or a
     // proxy error means the store is unwell and must not be read as an empty result.

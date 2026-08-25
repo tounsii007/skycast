@@ -224,7 +224,7 @@ export const NEWS_EXTRA_3_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.pollen.metaTitle": "독일 꽃가루: 실시간 알레르기 순위",
     "news.pollen.metaDesc": "독일 전역의 꽃가루 농도를 추적합니다. 지금 알레르기 부담이 가장 큰 곳을 실시간으로, 매시간 업데이트합니다.",
     "news.pollen.label": "독일 꽃가루",
-    "news.pollen.lead": "지금 독일에서 꽃가루 부담이 가장 큰 곳은 {city}로, 농도가 {value}개/m³입니다. 독일 {count}개 도시의 실시간 꽃가루 순위를 매시간 업데이트해 안내합니다.",
+    "news.pollen.lead": "지금 독일에서 꽃가루 부담이 가장 큰 곳은 {city}, 농도가 {value}개/m³입니다. 독일 {count}개 도시의 실시간 꽃가루 순위를 매시간 업데이트해 안내합니다.",
     "news.pollen.explainTitle": "꽃가루 농도 읽는 법",
     "news.pollen.explainBody": "꽃가루 농도는 공기 1세제곱미터에 든 꽃가루 알갱이의 수로, 그 계절의 주요 유발원인 풀, 자작나무, 오리나무, 쑥 등을 아우릅니다. 농도가 보통 수준이어도 꽃가루 알레르기가 있는 사람에게는 재채기와 눈 가려움, 콧물을 일으킬 수 있으며, 대개 따뜻하고 건조하며 바람 부는 아침에 가장 높습니다. 비는 잠시 공기를 깨끗이 씻어 주므로, 야외 일정을 잡기 전에 순위를 확인하고 농도가 높을 때는 창문을 닫아 두세요.",
   },

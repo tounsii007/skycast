@@ -143,6 +143,27 @@ describe("Korean bracket allomorph is gone repo-wide", () => {
     expect(bad).toEqual([]);
   });
 
+  // Korean punctuation (국립국어원 문장부호) has a 줄표, and it is a SINGLE em dash. The doubled
+  // "——" is the Japanese 2連ダーシ — correct in ja/zh, never in Korean. Drafts translated
+  // beside the ja/zh columns pick it up: the 2026-07-29 bulk pass wrote it, the native pass of
+  // 2026-08-10 already wrote " — ". Flag it only where Hangul sits on BOTH sides, so a genuine
+  // ja/zh string on a neighbouring line is never touched.
+  //
+  // This walks .ts/.tsx only, which is also why wc-locales/*.json is out of scope and must stay
+  // so: those are translator-raw inputs that keep the dash the translator typed, and
+  // scripts/lib/wc-typography.mjs normalises it for ko on the way into the generated table.
+  it("writes the Korean 줄표 as a single em dash, not the ja/zh doubled one", () => {
+    const bad: string[] = [];
+    for (const f of libSources()) {
+      readFileSync(f, "utf8").split("\n").forEach((l, i) => {
+        if (/[가-힣]——|——[가-힣]/.test(l)) {
+          bad.push(`${f.replace(/\\/g, "/")}:${i + 1}`);
+        }
+      });
+    }
+    expect(bad).toEqual([]);
+  });
+
   // The mobile app reuses these reviewed translations via tool/gen_i18n.mjs. That generator must
   // not be run in full (it drags in unrelated drift plus an en-US locale), so the Korean block is
   // patched surgically — which means nothing stops it drifting back. Hence this guard.

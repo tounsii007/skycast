@@ -6,8 +6,11 @@
 //
 //   • The em-dash languages (English, the Romance ones, Greek, Russian, Ukrainian, Arabic, Persian)
 //     keep " — ". German, Dutch, the Nordic languages, Hungarian, Turkish, Bulgarian, the Baltic and
-//     the West/South Slavic ones set a parenthetical with the EN dash " – " instead. CJK uses its own
-//     punctuation and carries neither.
+//     the West/South Slavic ones set a parenthetical with the EN dash " – " instead. Japanese and
+//     Chinese carry neither — they set the break with their own doubled dash "——".
+//   • KOREAN IS NOT CJK HERE. Korean punctuation (국립국어원 문장부호) has a 줄표, and it is a SINGLE
+//     em dash; the doubled "——" is the Japanese 2連ダーシ. Drafts translated alongside the ja/zh
+//     columns pick it up, so it is normalised back to " — " on the way out.
 //   • Every language, English included, writes a space before the degree sign: "24 °C", never "24°C".
 //   • French sets a NO-BREAK space before its high punctuation (: ; ? !) and inside its guillemets,
 //     so a line break can never strand a colon or a question mark at the start of a line.
@@ -32,6 +35,13 @@ export const EN_DASH_LANGS = new Set([
 export function normalizeTypography(lang, s) {
   let out = s;
   if (EN_DASH_LANGS.has(lang)) out = out.split(" — ").join(" – ");
+  // Korean takes the single 줄표; the doubled dash is the ja/zh convention bleeding across.
+  if (lang === "ko") out = out.split("——").join(" — ");
+  // …and the mirror image: Japanese and Chinese set the break with the doubled dash and no spaces,
+  // so a drafted " — " carried over from the English is normalised the other way. Verified against
+  // the shipped corpus: every spaced em dash in the ja/zh tables came from a batch drafted this way,
+  // and none of them is a legitimate Latin-context dash.
+  if (lang === "ja" || lang === "zh") out = out.split(" — ").join("——");
   // Collapse whatever sits between the value and the degree sign to exactly one plain space.
   out = out.replace(/[  \t]*°C/g, " °C");
   // In-word apostrophe only — a ’ used as a closing quote is left alone.
