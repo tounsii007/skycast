@@ -72,7 +72,13 @@ const isMojibake = (run) => {
 };
 
 const NON_LATIN_LANGS = new Set(["ru", "uk", "bg", "ja", "zh", "ko"]);
-const LATIN_OK = /(km\/h|km\/t|km|mm|cm|AQI|UV|PM|CAMS|°C|°|https?|Weathervio|skybrud|Skybrud|\{city\}|\{value\}|\{valueKm\}|\{count\})/;
+// The exemption is matched against the LATIN RUN THAT WAS FOUND, not against the text around it.
+// Testing the surrounding context is what this check used to do, and it made the rule far weaker
+// than it looks: any exempt token within a dozen characters silenced a genuine finding, so a
+// Cyrillic sentence reading "нижче 25 °C, — нettайя" passed because of the °C two words earlier.
+// A run counts as legitimate only when it is itself part of a name or unit that stays Latin.
+const LATIN_TOKENS = ["km/h", "km/t", "km/klst", "km", "mm", "cm", "AQI", "UV", "PM", "CAMS", "Open-Meteo", "Weathervio", "skybrud", "https", "city", "value", "valueKm", "count"];
+const latinRunOk = (run) => LATIN_TOKENS.some((t) => t.toLowerCase().includes(run.toLowerCase()));
 const SCRIPT_MIX = /[Ѐ-ӿ぀-ヿ一-鿿가-힯][A-Za-z]{2,}|[A-Za-z]{2,}[Ѐ-ӿ぀-ヿ一-鿿가-힯]/g;
 
 // A single character from the wrong *non-Latin* script — a stray 活 dropped into a Russian
@@ -176,8 +182,10 @@ for (const file of files.sort()) {
           bad(slug, `${f} has a stray "${stray[0]}" from another script: "…${e[f].slice(Math.max(0, i - 12), i + 13)}…"`);
         }
         for (const m of e[f].matchAll(SCRIPT_MIX)) {
+          const run = m[0].match(/[A-Za-z]+/)[0];
+          if (latinRunOk(run)) continue;
           const ctx = e[f].slice(Math.max(0, m.index - 12), m.index + m[0].length + 12);
-          if (!LATIN_OK.test(ctx)) bad(slug, `${f} mixes scripts: "…${ctx}…"`);
+          bad(slug, `${f} mixes scripts on "${run}": "…${ctx}…"`);
         }
       }
     }

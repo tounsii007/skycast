@@ -8069,6 +8069,150 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Japan — whole-country TROPICAL-NIGHTS ranking (country "JP", kind warmNight, en+ja) ═
+  {
+    slug: "tropical-nights-japan", kind: "warmNight", country: "JP", wholeCountry: true, regionSlug: "japan", regionEn: "Japan", inSitemap: true,
+    copy: {
+      en: {
+        title: "Tropical Nights in Japan — Live Ranking",
+        label: "Japan",
+        metaTitle: "Tropical nights in Japan — where nights stay hottest live",
+        metaDesc: "Live tropical-night ranking for Japan: where the overnight low stays highest right now, from Tokyo Bay to the southern islands, updated hourly.",
+        lead: (d) => d.city
+          ? `The warmest night in Japan right now is in ${d.city}, where the low only reaches ${round(d.value!)} °C. Japan's weather agency has a word for a night that never falls below 25 °C — nettaiya — and counts them every summer as a public-health figure. These are the ${d.count} places holding on to the most heat, updated hourly.`
+          : "Where are Japan's nights warmest right now — the Kantō plain or the southern islands? Once readings arrive, this live ranking sorts Tokyo, Osaka, Nagoya, Fukuoka and more by overnight low.",
+      },
+      ja: {
+        title: "日本の熱帯夜 — ライブランキング",
+        label: "日本",
+        metaTitle: "日本の熱帯夜 — 夜が最も暑いのはどこか、ライブで",
+        metaDesc: "日本の熱帯夜ライブランキング：いま夜間の最低気温が最も高いのはどこか。東京湾岸から南西諸島まで、1時間ごとに更新。",
+        lead: (d) => d.city
+          ? `いま日本でいちばん暑い夜は${d.city}で、最低気温は${round(d.value!)} °Cまでしか下がりません。最低気温が25 °C以上の夜を気象庁は熱帯夜と呼び、毎夏その日数を健康の指標として数えています。熱を最も抱え込んでいる${d.count}地点を、1時間ごとに更新して並べています。`
+          : "いま日本で夜が最も暑いのは関東平野か、それとも南西諸島か。観測値が届き次第、このライブランキングが東京、大阪、名古屋、福岡などを夜間の最低気温の順に並べます。",
+      },
+    },
+  },
+  // ══ South Korea — whole-country TROPICAL-NIGHTS ranking (country "KR", kind warmNight, en+ko) ═
+  {
+    slug: "tropical-nights-south-korea", kind: "warmNight", country: "KR", wholeCountry: true, regionSlug: "south-korea", regionEn: "South Korea", inSitemap: true,
+    copy: {
+      en: {
+        title: "Tropical Nights in South Korea — Live Ranking",
+        label: "South Korea",
+        metaTitle: "Tropical nights in South Korea — where nights stay hottest live",
+        metaDesc: "Live tropical-night ranking for South Korea: where the overnight low stays highest right now, from Seoul's built-up core to the southern coast, updated hourly.",
+        lead: (d) => d.city
+          ? `The warmest night in South Korea right now is in ${d.city}, where the low only reaches ${round(d.value!)} °C. Korean forecasters call a night that holds above 25 °C a yeoldaeya, and Seoul now records them in runs rather than one at a time. These are the ${d.count} places where sleep is hardest, updated hourly.`
+          : "Where are South Korea's nights warmest right now — Seoul's built-up core or the southern coast? Once readings arrive, this live ranking sorts Seoul, Busan, Daegu, Incheon and more by overnight low.",
+      },
+      ko: {
+        title: "대한민국의 열대야 — 실시간 순위",
+        label: "대한민국",
+        metaTitle: "대한민국의 열대야 — 밤이 가장 더운 곳은 어디인지 실시간으로",
+        metaDesc: "대한민국 열대야 실시간 순위: 지금 밤사이 최저기온이 가장 높은 곳은 어디인지, 서울 도심에서 남해안까지 매시간 갱신합니다.",
+        lead: (d) => d.city
+          ? `지금 대한민국에서 가장 더운 밤은 ${d.city}이며, 최저기온이 ${round(d.value!)} °C까지밖에 내려가지 않습니다. 밤사이 25 °C 아래로 떨어지지 않는 밤을 기상청은 열대야로 봅니다. 서울에서는 이제 하루씩이 아니라 여러 날 이어져 나타납니다. 잠들기 가장 어려운 ${d.count}곳을 매시간 갱신해 보여 줍니다.`
+          : "지금 대한민국에서 밤이 가장 더운 곳은 서울 도심일까요, 남해안일까요? 관측값이 들어오는 대로 이 실시간 순위가 서울, 부산, 대구, 인천 등을 밤사이 최저기온 순으로 정렬합니다.",
+      },
+    },
+  },
+  // ══ Greece — whole-country TROPICAL-NIGHTS ranking (country "GR", kind warmNight, en+el) ═
+  {
+    slug: "tropical-nights-greece", kind: "warmNight", country: "GR", wholeCountry: true, regionSlug: "greece", regionEn: "Greece", inSitemap: true,
+    copy: {
+      en: {
+        title: "Tropical Nights in Greece — Live Ranking",
+        label: "Greece",
+        metaTitle: "Tropical nights in Greece — where nights stay hottest live",
+        metaDesc: "Live tropical-night ranking for Greece: where the overnight low stays highest right now, from the Athens basin to the Aegean islands, updated hourly.",
+        lead: (d) => d.city
+          ? `The warmest night in Greece right now is in ${d.city}, where the low only reaches ${round(d.value!)} °C. The Athens basin is ringed by mountains that keep the day's heat in long after dark, and the one thing that reliably clears it is the meltemi. These are the ${d.count} places with the hottest nights, updated hourly.`
+          : "Where are Greece's nights warmest right now — the Athens basin or the Aegean islands? Once readings arrive, this live ranking sorts Athens, Thessaloniki, Heraklion, Patras and more by overnight low.",
+      },
+      el: {
+        title: "Τροπικές νύχτες στην Ελλάδα — ζωντανή κατάταξη",
+        label: "Ελλάδα",
+        metaTitle: "Τροπικές νύχτες στην Ελλάδα — πού οι νύχτες μένουν πιο ζεστές ζωντανά",
+        metaDesc: "Ζωντανή κατάταξη τροπικών νυχτών για την Ελλάδα: πού η ελάχιστη νυχτερινή θερμοκρασία μένει πιο ψηλά αυτή τη στιγμή, από το λεκανοπέδιο Αττικής ως τα νησιά του Αιγαίου, με ωριαία ενημέρωση.",
+        lead: (d) => d.city
+          ? `Η πιο ζεστή νύχτα στην Ελλάδα αυτή τη στιγμή είναι στην πόλη ${d.city}, όπου η ελάχιστη πέφτει μόλις στους ${round(d.value!)} °C. Το λεκανοπέδιο Αττικής περιβάλλεται από βουνά που κρατούν τη ζέστη της ημέρας πολύ μετά τη δύση, και το μόνο που την καθαρίζει αξιόπιστα είναι τα μελτέμια. Αυτά είναι τα ${d.count} σημεία με τις πιο ζεστές νύχτες, με ωριαία ενημέρωση.`
+          : "Πού είναι πιο ζεστές οι νύχτες στην Ελλάδα αυτή τη στιγμή — στο λεκανοπέδιο Αττικής ή στα νησιά του Αιγαίου; Μόλις φτάσουν οι μετρήσεις, αυτή η ζωντανή κατάταξη ταξινομεί Αθήνα, Θεσσαλονίκη, Ηράκλειο, Πάτρα και άλλες κατά ελάχιστη νυχτερινή θερμοκρασία.",
+      },
+    },
+  },
+  // ══ Türkiye — whole-country TROPICAL-NIGHTS ranking (country "TR", kind warmNight, en+tr) ═
+  {
+    slug: "tropical-nights-turkey", kind: "warmNight", country: "TR", wholeCountry: true, regionSlug: "turkey", regionEn: "Türkiye", inSitemap: true,
+    copy: {
+      en: {
+        title: "Tropical Nights in Türkiye — Live Ranking",
+        label: "Türkiye",
+        metaTitle: "Tropical nights in Türkiye — where nights stay hottest live",
+        metaDesc: "Live tropical-night ranking for Türkiye: where the overnight low stays highest right now, from the Aegean and Mediterranean coasts to the Anatolian plateau, updated hourly.",
+        lead: (d) => d.city
+          ? `The warmest night in Türkiye right now is in ${d.city}, where the low only reaches ${round(d.value!)} °C. Altitude decides this ranking more than latitude does: the Aegean and Mediterranean coasts hold their warmth, while the Anatolian plateau sits high enough to give it all back after dark. These are the ${d.count} warmest, updated hourly.`
+          : "Where are Türkiye's nights warmest right now — the Mediterranean coast or the Anatolian plateau? Once readings arrive, this live ranking sorts İstanbul, İzmir, Antalya, Adana and more by overnight low.",
+      },
+      tr: {
+        title: "Türkiye'de tropikal geceler — canlı sıralama",
+        label: "Türkiye",
+        metaTitle: "Türkiye'de tropikal geceler — gecelerin en sıcak kaldığı yerler canlı",
+        metaDesc: "Türkiye için canlı tropikal gece sıralaması: gece en düşük sıcaklığın şu anda en yüksek kaldığı yerler, Ege ve Akdeniz kıyılarından Anadolu yaylasına, saatlik güncellenir.",
+        lead: (d) => d.city
+          ? `Türkiye'de şu anda en sıcak gece ${d.city} şehrinde; en düşük sıcaklık yalnızca ${round(d.value!)} °C'ye iniyor. Bu sıralamayı enlemden çok yükselti belirler: Ege ve Akdeniz kıyıları sıcaklığını korurken Anadolu yaylası, karanlıkla birlikte gün boyu aldığı ısıyı geri verecek kadar yüksektedir. En sıcak ${d.count} yer, saatlik güncellenir.`
+          : "Türkiye'de geceler şu anda nerede en sıcak — Akdeniz kıyısında mı, Anadolu yaylasında mı? Ölçümler geldiğinde bu canlı sıralama İstanbul, İzmir, Antalya, Adana ve diğerlerini gece en düşük sıcaklığa göre sıralar.",
+      },
+    },
+  },
+  // ══ Portugal — whole-country TROPICAL-NIGHTS ranking (country "PT", kind warmNight, en+pt) ═
+  {
+    slug: "tropical-nights-portugal", kind: "warmNight", country: "PT", wholeCountry: true, regionSlug: "portugal", regionEn: "Portugal", inSitemap: true,
+    copy: {
+      en: {
+        title: "Tropical Nights in Portugal — Live Ranking",
+        label: "Portugal",
+        metaTitle: "Tropical nights in Portugal — where nights stay hottest live",
+        metaDesc: "Live tropical-night ranking for Portugal: where the overnight low stays highest right now, from the Alentejo interior to the Atlantic coast, updated hourly.",
+        lead: (d) => d.city
+          ? `The warmest night in Portugal right now is in ${d.city}, where the low only reaches ${round(d.value!)} °C. Portugal inverts the usual Mediterranean pattern: it is the interior that holds the heat, because the Atlantic and the nortada that blows down the coast cool the seaboard overnight. These are the ${d.count} warmest, updated hourly.`
+          : "Where are Portugal's nights warmest right now — the Alentejo interior or the Atlantic coast? Once readings arrive, this live ranking sorts Lisbon, Porto, Braga, Faro and more by overnight low.",
+      },
+      pt: {
+        title: "Noites tropicais em Portugal — classificação em direto",
+        label: "Portugal",
+        metaTitle: "Noites tropicais em Portugal — onde as noites ficam mais quentes em direto",
+        metaDesc: "Classificação de noites tropicais em direto para Portugal: onde a mínima noturna se mantém mais alta agora, do interior alentejano à costa atlântica, atualizada de hora a hora.",
+        lead: (d) => d.city
+          ? `A noite mais quente em Portugal neste momento é em ${d.city}, onde a mínima só desce aos ${round(d.value!)} °C. Portugal inverte o padrão mediterrânico habitual: é o interior que retém o calor, porque o Atlântico e a nortada que sopra ao longo da costa arrefecem o litoral durante a noite. Estes são os ${d.count} lugares mais quentes, atualizados de hora a hora.`
+          : "Onde são mais quentes as noites em Portugal neste momento — no interior alentejano ou na costa atlântica? Assim que chegarem os dados, esta classificação em direto ordena Lisboa, Porto, Braga, Faro e outros pela mínima noturna.",
+      },
+    },
+  },
+  // ══ France — whole-country TROPICAL-NIGHTS ranking (country "FR", kind warmNight, en+fr) ═
+  {
+    slug: "tropical-nights-france", kind: "warmNight", country: "FR", wholeCountry: true, regionSlug: "france", regionEn: "France", inSitemap: true,
+    copy: {
+      en: {
+        title: "Tropical Nights in France — Live Ranking",
+        label: "France",
+        metaTitle: "Tropical nights in France — where nights stay hottest live",
+        metaDesc: "Live tropical-night ranking for France: where the overnight low stays highest right now, from the Mediterranean coast to central Paris, updated hourly.",
+        lead: (d) => d.city
+          ? `The warmest night in France right now is in ${d.city}, where the low only reaches ${round(d.value!)} °C. French forecasters call a night that never drops below 20 °C a nuit tropicale, and it is as much a Paris problem as a Mediterranean one: dense stone and zinc give the day's heat back all night. These are the ${d.count} warmest, updated hourly.`
+          : "Where are France's nights warmest right now — the Mediterranean coast or central Paris? Once readings arrive, this live ranking sorts Paris, Marseille, Lyon, Nice and more by overnight low.",
+      },
+      fr: {
+        title: "Nuits tropicales en France — classement en direct",
+        label: "France",
+        metaTitle: "Nuits tropicales en France — où les nuits restent les plus chaudes en direct",
+        metaDesc: "Classement des nuits tropicales en direct pour la France : où la température minimale nocturne reste la plus élevée en ce moment, du littoral méditerranéen au centre de Paris, actualisé toutes les heures.",
+        lead: (d) => d.city
+          ? `La nuit la plus chaude en France en ce moment est à ${d.city}, où le minimum ne descend qu'à ${round(d.value!)} °C. On parle de nuit tropicale lorsque la température ne passe jamais sous 20 °C, et c'est autant un problème parisien que méditerranéen : la pierre et le zinc restituent toute la nuit la chaleur emmagasinée dans la journée. Voici les ${d.count} endroits les plus chauds, actualisés toutes les heures.`
+          : "Où les nuits sont-elles les plus chaudes en France en ce moment — sur le littoral méditerranéen ou dans le centre de Paris ? Dès que les relevés arrivent, ce classement en direct trie Paris, Marseille, Lyon, Nice et d'autres selon le minimum nocturne.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────
