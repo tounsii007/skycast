@@ -359,6 +359,14 @@
     "leadCity": "The longest dry spell in Chile is running at {city}, {value} days since the last real rain. No country lays out a rain gradient like this one: the Atacama in the north can pass years between showers, Santiago waits on a handful of winter fronts, and Valdivia takes more than two metres a year, so a dry fortnight is unremarkable at one end of the map and alarming at the other. {count} cities ranked by days since rain.",
     "leadEmpty": "Central Chile has been running a rain deficit since 2010, the longest drought in its instrumental record, and the reservoirs above Santiago have not refilled since. This ranking follows the current run city by city, counting days since the last millimetre, as soon as readings land."
   },
+  "dry-spell-india": {
+    "title": "Dry Spell in India — Live Ranking",
+    "label": "India",
+    "metaTitle": "Dry spell in India — the longest run without rain",
+    "metaDesc": "Live dry-spell ranking for India: where it has gone longest without rain, from the Thar and the Deccan rain shadow to the Gangetic plain, updated hourly.",
+    "leadCity": "The longest dry spell in India is running at {city}, {value} days since the last real rain. In the monsoon months this metric is really tracking the break: the monsoon trough drifts north towards the Himalayan foothills, the plains go quiet for a week or more, and a break at the wrong point in the sowing calendar is what turns a normal season into a failed one. {count} cities ranked by days since rain.",
+    "leadEmpty": "In the summer of 2016 the town of Latur in Marathwada had its drinking water delivered by rail, after two weak monsoons in a row emptied the reservoirs of the Deccan. This ranking follows the current run city by city, counting days since the last millimetre, as soon as readings land."
+  },
   "dry-spell-iran": {
     "title": "Dry Spell in Iran — Live Ranking",
     "label": "Iran",

@@ -359,6 +359,14 @@
     "leadCity": "La ratxa seca més llarga de Xile es viu a {city}, amb {value} dies des de l'última pluja de debò. Cap país no desplega un gradient de pluja com aquest: al nord, Atacama pot passar anys entre dos ruixats; Santiago depèn d'un grapat de fronts d'hivern, i Valdivia rep més de dos metres l'any, de manera que quinze dies secs són intranscendents en un extrem del mapa i preocupants a l'altre. {count} ciutats ordenades per dies sense pluja.",
     "leadEmpty": "El Xile central arrossega un dèficit de pluja des del 2010, la sequera més llarga del seu registre instrumental, i els embassaments que abasteixen Santiago no s'han tornat a omplir. Tan bon punt arribin les mesures, aquest rànquing seguirà la ratxa actual ciutat per ciutat, comptant els dies des de l'últim mil·límetre."
   },
+  "dry-spell-india": {
+    "title": "Sequera a l'Índia — rànquing en directe",
+    "label": "Índia",
+    "metaTitle": "Sequera a l'Índia — la ratxa més llarga sense pluja",
+    "metaDesc": "Rànquing de la sequera en directe per a l'Índia: on fa més temps que no plou, del Thar i l'ombra de pluja del Dècan a la plana del Ganges, actualitzat cada hora.",
+    "leadCity": "La ratxa seca més llarga de l'Índia es viu a {city}, amb {value} dies des de l'última pluja de debò. En els mesos del monsó, aquest indicador mesura en realitat la pausa: el solc monsònic puja cap al nord, al peu de l'Himàlaia, la plana calla una setmana o més, i una pausa en el moment equivocat del calendari de sembra és el que converteix una campanya normal en una de perduda. {count} ciutats ordenades per dies sense pluja.",
+    "leadEmpty": "L'estiu del 2016 la ciutat de Latur, al Marathwada, va rebre l'aigua potable en tren, després que dos monsons febles seguits buidessin els embassaments del Dècan. Tan bon punt arribin les mesures, aquest rànquing seguirà la ratxa actual ciutat per ciutat, comptant els dies des de l'últim mil·límetre."
+  },
   "dry-spell-iran": {
     "title": "Sequera a l'Iran — rànquing en directe",
     "label": "Iran",

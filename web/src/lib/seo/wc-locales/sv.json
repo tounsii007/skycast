@@ -359,6 +359,14 @@
     "leadCity": "Chiles längsta torrperiod pågår i {city}: {value} dagar sedan det senaste riktiga regnet. Inget land breder ut sin nederbördsgradient så här: i norr kan det gå år mellan två skurar i Atacama, Santiago hänger på en handfull vinterfronter och Valdivia får över två meter om året — samma två torra veckor är obetydliga i ena änden av kartan och oroande i den andra. {count} städer sorterade efter dagar utan regn.",
     "leadEmpty": "Centrala Chile har haft nederbördsunderskott sedan 2010, den längsta torkan i mätserien, och magasinen ovanför Santiago har inte fyllts sedan dess. Så snart mätvärdena kommer in följer rankingen den pågående perioden stad för stad och räknar dagarna sedan den senaste millimetern."
   },
+  "dry-spell-india": {
+    "title": "Torka i Indien — live-ranking",
+    "label": "Indien",
+    "metaTitle": "Torka i Indien — längsta perioden utan regn",
+    "metaDesc": "Live-ranking av torkan i Indien: var det har gått längst utan regn, från Thar och Deckans regnskugga till Gangesslätten, uppdaterad varje timme.",
+    "leadCity": "Indiens längsta torrperiod pågår i {city}: {value} dagar sedan det senaste riktiga regnet. Under monsunmånaderna mäter det här måttet i själva verket uppehållet: monsuntråget vandrar norrut mot Himalayas förberg, slätten tystnar i en vecka eller mer, och ett uppehåll vid fel tidpunkt i såkalendern är det som gör en normal säsong till en förlorad. {count} städer sorterade efter dagar utan regn.",
+    "leadEmpty": "Sommaren 2016 fick staden Latur i Marathwada sitt dricksvatten levererat med tåg, sedan två svaga monsuner i rad tömt Deckans magasin. Så snart mätvärdena kommer in följer rankingen den pågående perioden stad för stad och räknar dagarna sedan den senaste millimetern."
+  },
   "dry-spell-iran": {
     "title": "Torrperiod i Iran — livelista",
     "label": "Iran",

@@ -359,6 +359,14 @@
     "leadCity": "Đợt khô hạn dài nhất Chile đang diễn ra tại {city}, {value} ngày kể từ trận mưa ra trò gần nhất. Không nước nào trải dốc lượng mưa dài như vậy: ở phía bắc, Atacama có thể mấy năm mới có một trận mưa, Santiago trông vào dăm ba front mùa đông, còn Valdivia nhận hơn hai mét mỗi năm, nên hai tuần không mưa là chuyện thường ở đầu này bản đồ mà đáng lo ở đầu kia. {count} thành phố xếp theo số ngày không mưa.",
     "leadEmpty": "Miền trung Chile thiếu hụt lượng mưa liên tục từ năm 2010, đợt hạn dài nhất trong lịch sử quan trắc, và các hồ chứa phía trên Santiago từ đó chưa đầy lại. Ngay khi có số liệu, bảng xếp hạng sẽ theo dõi đợt khô hiện tại theo từng thành phố, đếm số ngày kể từ milimét mưa cuối cùng."
   },
+  "dry-spell-india": {
+    "title": "Hạn hán ở Ấn Độ — bảng xếp hạng trực tiếp",
+    "label": "Ấn Độ",
+    "metaTitle": "Hạn hán ở Ấn Độ — nơi lâu chưa mưa nhất",
+    "metaDesc": "Bảng xếp hạng hạn hán trực tiếp cho Ấn Độ: nơi nào lâu chưa mưa nhất, từ sa mạc Thar và vùng khuất mưa của cao nguyên Deccan đến đồng bằng sông Hằng, cập nhật hằng giờ.",
+    "leadCity": "Đợt khô hạn dài nhất Ấn Độ đang diễn ra tại {city}, {value} ngày kể từ trận mưa ra trò gần nhất. Trong các tháng gió mùa, chỉ số này thật ra đang theo dõi quãng ngắt: rãnh gió mùa dịch lên phía bắc về chân dãy Himalaya, đồng bằng lặng mưa cả tuần hoặc hơn, và một quãng ngắt rơi đúng thời điểm gieo hạt là thứ biến một vụ bình thường thành một vụ mất mùa. {count} thành phố xếp theo số ngày không mưa.",
+    "leadEmpty": "Mùa hè năm 2016, thị xã Latur ở vùng Marathwada phải chở nước uống bằng tàu hỏa, sau khi hai mùa gió mùa yếu liên tiếp làm cạn các hồ chứa của cao nguyên Deccan. Ngay khi có số liệu, bảng xếp hạng sẽ theo dõi đợt khô hiện tại theo từng thành phố, đếm số ngày kể từ milimét mưa cuối cùng."
+  },
   "dry-spell-iran": {
     "title": "Đợt khô hạn ở Iran — Bảng xếp hạng trực tiếp",
     "label": "Iran",

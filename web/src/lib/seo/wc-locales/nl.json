@@ -359,6 +359,14 @@
     "leadCity": "De langste droge periode van Chili loopt in {city}: {value} dagen sinds de laatste echte regen. Geen land legt zijn regengradiënt zo uit als dit: in het noorden kunnen in de Atacama jaren tussen twee buien zitten, Santiago wacht op een handvol winterfronten en Valdivia krijgt meer dan twee meter per jaar — dezelfde twee droge weken zijn aan de ene kant van de kaart onopvallend en aan de andere alarmerend. {count} steden gerangschikt op dagen zonder regen.",
     "leadEmpty": "Midden-Chili kampt sinds 2010 met een neerslagtekort, de langste droogte in zijn meetreeks, en de stuwmeren boven Santiago zijn sindsdien niet meer vol geraakt. Zodra er metingen binnenkomen, volgt deze ranglijst de lopende periode stad voor stad en telt de dagen sinds de laatste millimeter."
   },
+  "dry-spell-india": {
+    "title": "Droogte in India — live ranglijst",
+    "label": "India",
+    "metaTitle": "Droogte in India — de langste periode zonder regen",
+    "metaDesc": "Live droogteranglijst voor India: waar het het langst niet heeft geregend, van de Thar en de regenschaduw van de Dekan tot de Gangesvlakte, elk uur bijgewerkt.",
+    "leadCity": "De langste droge periode van India loopt in {city}: {value} dagen sinds de laatste echte regen. In de moessonmaanden meet dit cijfer in feite de moessonpauze: de moessontrog schuift noordwaarts naar de Himalayavoet, boven de vlakte blijft het een week of langer stil, en een pauze op het verkeerde moment in de zaaikalender maakt van een normaal seizoen een verloren seizoen. {count} steden gerangschikt op dagen zonder regen.",
+    "leadEmpty": "In de zomer van 2016 kreeg de stad Latur in Marathwada haar drinkwater per trein aangevoerd, nadat twee zwakke moessons achter elkaar de stuwmeren van de Dekan hadden geleegd. Zodra er metingen binnenkomen, volgt deze ranglijst de lopende periode stad voor stad en telt de dagen sinds de laatste millimeter."
+  },
   "dry-spell-iran": {
     "title": "Droogte in Iran — live ranglijst",
     "label": "Iran",

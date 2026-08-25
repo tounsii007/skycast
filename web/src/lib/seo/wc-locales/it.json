@@ -359,6 +359,14 @@
     "leadCity": "Il periodo secco più lungo del Cile è in corso a {city}, con {value} giorni dall'ultima pioggia vera. Nessun paese distende così il proprio gradiente di pioggia: a nord l'Atacama può passare anni tra un rovescio e l'altro, Santiago dipende da una manciata di fronti invernali e Valdivia prende più di due metri l'anno, così due settimane asciutte sono irrilevanti a un capo della mappa e allarmanti all'altro. {count} città ordinate per giorni senza pioggia.",
     "leadEmpty": "Il Cile centrale accumula un deficit di pioggia dal 2010, la siccità più lunga della sua serie strumentale, e gli invasi che alimentano Santiago non si sono più riempiti. Appena arrivano i dati, questa classifica segue il periodo in corso città per città, contando i giorni dall'ultimo millimetro."
   },
+  "dry-spell-india": {
+    "title": "Siccità in India — classifica in tempo reale",
+    "label": "India",
+    "metaTitle": "Siccità in India — il periodo più lungo senza pioggia",
+    "metaDesc": "Classifica della siccità in tempo reale per l'India: dove non piove da più tempo, dal Thar e dall'ombra pluviometrica del Deccan alla pianura del Gange, aggiornata ogni ora.",
+    "leadCity": "Il periodo secco più lungo dell'India è in corso a {city}, con {value} giorni dall'ultima pioggia vera. Nei mesi del monsone questo indicatore misura in realtà la pausa: il solco monsonico risale verso le pendici himalayane, la pianura tace per una settimana o più, e una pausa nel momento sbagliato del calendario delle semine è ciò che trasforma una stagione normale in una perduta. {count} città ordinate per giorni senza pioggia.",
+    "leadEmpty": "Nell'estate del 2016 la città di Latur, nel Marathwada, si fece portare l'acqua potabile in treno, dopo che due monsoni deboli di fila avevano svuotato gli invasi del Deccan. Appena arrivano i dati, questa classifica segue il periodo in corso città per città, contando i giorni dall'ultimo millimetro."
+  },
   "dry-spell-iran": {
     "title": "Siccità in Iran — classifica live",
     "label": "Iran",

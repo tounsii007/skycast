@@ -359,6 +359,14 @@
     "leadCity": "Chilen pisin kuiva jakso on käynnissä kaupungissa {city}: {value} vuorokautta viimeisestä kunnon sateesta. Mikään maa ei levitä sadegradienttiaan näin: pohjoisessa Atacamassa kahden kuuron välissä voi kulua vuosia, Santiago elää kourallisesta talvirintamia ja Valdivia saa yli kaksi metriä vuodessa — samat kaksi kuivaa viikkoa ovat kartan toisessa päässä yhdentekeviä ja toisessa hälyttäviä. {count} kaupunkia sateettomien päivien mukaan.",
     "leadEmpty": "Keski-Chile on ollut sadevajeessa vuodesta 2010, mikä on sen mittaushistorian pisin kuivuus, eivätkä Santiagon yläpuoliset tekojärvet ole sen jälkeen täyttyneet. Heti kun mittaukset saapuvat, listaus seuraa käynnissä olevaa jaksoa kaupunki kerrallaan ja laskee päivät viimeisestä millimetristä."
   },
+  "dry-spell-india": {
+    "title": "Kuivuus Intiassa — live-listaus",
+    "label": "Intia",
+    "metaTitle": "Kuivuus Intiassa — pisin jakso ilman sadetta",
+    "metaDesc": "Intian kuivuuslistaus reaaliajassa: missä sateesta on pisin aika, Tharista ja Dekkanin sadevarjosta Gangesin tasangolle, päivittyy tunneittain.",
+    "leadCity": "Intian pisin kuiva jakso on käynnissä kaupungissa {city}: {value} vuorokautta viimeisestä kunnon sateesta. Monsuunikuukausina tämä mittari seuraa oikeastaan taukoa: monsuunilaakso siirtyy pohjoiseen kohti Himalajan juurta, tasangolla hiljenee viikoksi tai pidemmäksi, ja tauko väärässä kohdassa kylvökalenteria muuttaa tavallisen kauden menetetyksi. {count} kaupunkia sateettomien päivien mukaan.",
+    "leadEmpty": "Kesällä 2016 Marathwadan Laturiin tuotiin juomavesi junalla, kun kaksi peräkkäistä heikkoa monsuunia oli tyhjentänyt Dekkanin tekojärvet. Heti kun mittaukset saapuvat, listaus seuraa käynnissä olevaa jaksoa kaupunki kerrallaan ja laskee päivät viimeisestä millimetristä."
+  },
   "dry-spell-iran": {
     "title": "Poutajakso Iranissa — Live-lista",
     "label": "Iran",

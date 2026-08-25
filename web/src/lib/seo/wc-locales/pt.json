@@ -359,6 +359,14 @@
     "leadCity": "O período seco mais longo do Chile corre em {city}, com {value} dias desde a última chuva a sério. Nenhum país estende assim o seu gradiente de chuva: no norte, o Atacama pode passar anos entre dois aguaceiros, Santiago depende de meia dúzia de frentes de inverno e Valdivia recebe mais de dois metros por ano, pelo que duas semanas secas são banais numa ponta do mapa e preocupantes na outra. {count} cidades ordenadas por dias sem chuva.",
     "leadEmpty": "O Chile central acumula um défice de chuva desde 2010, a seca mais longa do seu registo instrumental, e as albufeiras que abastecem Santiago não voltaram a encher. Assim que chegarem as leituras, este ranking acompanha o período atual cidade a cidade, contando os dias desde o último milímetro."
   },
+  "dry-spell-india": {
+    "title": "Seca na Índia — ranking ao vivo",
+    "label": "Índia",
+    "metaTitle": "Seca na Índia — o período mais longo sem chuva",
+    "metaDesc": "Ranking da seca ao vivo para a Índia: onde há mais tempo não chove, do Thar e da sombra de chuva do Decão à planície do Ganges, atualizado a cada hora.",
+    "leadCity": "O período seco mais longo da Índia corre em {city}, com {value} dias desde a última chuva a sério. Nos meses de monção este indicador mede na verdade a pausa: o vale monçónico sobe para o sopé dos Himalaias, a planície cala-se durante uma semana ou mais, e uma pausa no momento errado do calendário das sementeiras é o que transforma uma época normal numa época perdida. {count} cidades ordenadas por dias sem chuva.",
+    "leadEmpty": "No verão de 2016 a cidade de Latur, no Marathwada, recebeu a água potável de comboio, depois de duas monções fracas seguidas terem esvaziado as albufeiras do Decão. Assim que chegarem as leituras, este ranking acompanha o período atual cidade a cidade, contando os dias desde o último milímetro."
+  },
   "dry-spell-iran": {
     "title": "Estiagem no Irão — ranking ao vivo",
     "label": "Irão",

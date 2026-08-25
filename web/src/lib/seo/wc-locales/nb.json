@@ -359,6 +359,14 @@
     "leadCity": "Chiles lengste tørkeperiode pågår i {city}: {value} døgn siden siste skikkelige regn. Ingen andre land strekker nedbørsgradienten sin slik: i nord kan det gå år mellom to byger i Atacama, Santiago henger på en håndfull vinterfronter, og Valdivia får over to meter i året — de samme to tørre ukene er uinteressante i den ene enden av kartet og alarmerende i den andre. {count} byer sortert etter døgn uten regn.",
     "leadEmpty": "Sentral-Chile har hatt nedbørsunderskudd siden 2010, den lengste tørken i måleserien, og magasinene ovenfor Santiago har ikke fylt seg siden. Så snart målingene kommer inn, følger rangeringen den pågående perioden by for by og teller døgnene siden siste millimeter."
   },
+  "dry-spell-india": {
+    "title": "Tørke i India — direkte rangering",
+    "label": "India",
+    "metaTitle": "Tørke i India — den lengste perioden uten regn",
+    "metaDesc": "Direkte tørkerangering for India: hvor det har gått lengst uten regn, fra Thar og regnskyggen bak Dekan til Gangessletta, oppdatert hver time.",
+    "leadCity": "Indias lengste tørkeperiode pågår i {city}: {value} døgn siden siste skikkelige regn. I monsunmånedene måler dette tallet egentlig oppholdet: monsuntrauet flytter seg nordover mot Himalayas fotåser, sletta blir stille i en uke eller mer, og et opphold på feil tidspunkt i såkalenderen er det som gjør en vanlig sesong til en tapt sesong. {count} byer sortert etter døgn uten regn.",
+    "leadEmpty": "Sommeren 2016 fikk byen Latur i Marathwada drikkevannet sitt levert med tog, etter at to svake monsuner på rad hadde tømt magasinene på Dekan. Så snart målingene kommer inn, følger rangeringen den pågående perioden by for by og teller døgnene siden siste millimeter."
+  },
   "dry-spell-iran": {
     "title": "Tørkeperiode i Iran — liveliste",
     "label": "Iran",

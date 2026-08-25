@@ -359,6 +359,14 @@
     "leadCity": "Najdłuższa susza w Chile trwa obecnie w mieście {city}: {value} dni od ostatniego prawdziwego deszczu. Żaden kraj nie rozciąga gradientu opadów tak jak ten: na północy Atakama potrafi przeczekać lata między dwiema ulewami, Santiago czeka na kilka zimowych frontów, a Valdivia dostaje ponad dwa metry rocznie — te same dwa suche tygodnie na jednym końcu mapy nic nie znaczą, a na drugim niepokoją. {count} miast w kolejności dni bez deszczu.",
     "leadEmpty": "Chile środkowe notuje deficyt opadów od 2010 roku, najdłuższą suszę w swojej serii pomiarowej, a zbiorniki nad Santiago od tego czasu się nie napełniły. Gdy tylko napłyną pomiary, ten ranking pokaże bieżącą suszę miasto po mieście, licząc dni od ostatniego milimetra."
   },
+  "dry-spell-india": {
+    "title": "Susza w Indiach — ranking na żywo",
+    "label": "Indie",
+    "metaTitle": "Susza w Indiach — najdłuższy okres bez deszczu",
+    "metaDesc": "Ranking suszy na żywo dla Indii: gdzie najdłużej nie padało, od Tharu i cienia opadowego Dekanu po Nizinę Gangesu, aktualizowany co godzinę.",
+    "leadCity": "Najdłuższa susza w Indiach trwa obecnie w mieście {city}: {value} dni od ostatniego prawdziwego deszczu. W miesiącach monsunowych ten wskaźnik mierzy tak naprawdę przerwę monsunową: bruzda monsunowa przesuwa się na północ, pod Himalaje, nad niziną milknie na tydzień lub dłużej, a przerwa w złym momencie kalendarza siewnego zamienia zwykły sezon w stracony. {count} miast w kolejności dni bez deszczu.",
+    "leadEmpty": "Latem 2016 roku miasto Latur w Marathwadzie dostawało wodę pitną pociągiem, po tym jak dwa słabe monsuny z rzędu opróżniły zbiorniki Dekanu. Gdy tylko napłyną pomiary, ten ranking pokaże bieżącą suszę miasto po mieście, licząc dni od ostatniego milimetra."
+  },
   "dry-spell-iran": {
     "title": "Susza w Iranie — ranking na żywo",
     "label": "Iran",

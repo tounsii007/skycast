@@ -359,6 +359,14 @@
     "leadCity": "Chile leghosszabb száraz időszaka {city} városában tart: {value} napja esett utoljára rendes eső. Egyetlen ország sem teríti így szét a csapadékgradiensét: északon az Atacamában évek telhetnek el két zápor között, Santiago néhány téli frontra van utalva, Valdivia pedig évi két méternél is többet kap — ugyanaz a két száraz hét a térkép egyik végén jelentéktelen, a másikon riasztó. {count} város az eső nélküli napok szerint.",
     "leadEmpty": "Közép-Chile 2010 óta csapadékhiánnyal küzd, ez a műszeres megfigyelés leghosszabb aszálya, és a Santiago fölötti tározók azóta sem teltek meg. Amint megérkeznek a mérések, a rangsor városról városra követi a folyó időszakot, és számolja a napokat az utolsó milliméter óta."
   },
+  "dry-spell-india": {
+    "title": "Szárazság Indiában — élő rangsor",
+    "label": "India",
+    "metaTitle": "Szárazság Indiában — a leghosszabb eső nélküli időszak",
+    "metaDesc": "Élő szárazságrangsor Indiáról: hol nem esett a legrégebben, a Thar-sivatagtól és a Dekkán esőárnyékától a Gangesz-síkságig, óránként frissítve.",
+    "leadCity": "India leghosszabb száraz időszaka {city} városában tart: {value} napja esett utoljára rendes eső. A monszunhónapokban ez a mutató valójában a szünetet méri: a monszunteknő észak felé, a Himalája lábához vándorol, a síkság fölött egy hétre vagy tovább elcsendesedik, és egy rosszkor jött szünet a vetési naptárban az, ami egy szokásos évadot elveszetté tesz. {count} város az eső nélküli napok szerint.",
+    "leadEmpty": "2016 nyarán Latur városa a Marathwada vidékén vonaton kapta az ivóvizét, miután két gyenge monszun egymás után kiürítette a Dekkán tározóit. Amint megérkeznek a mérések, a rangsor városról városra követi a folyó időszakot, és számolja a napokat az utolsó milliméter óta."
+  },
   "dry-spell-iran": {
     "title": "Szárazság Iránban — élő rangsor",
     "label": "Irán",

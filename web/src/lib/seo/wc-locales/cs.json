@@ -359,6 +359,14 @@
     "leadCity": "Nejdelší sucho v Chile trvá ve městě {city}: {value} dní od posledního pořádného deště. Žádná země nerozprostírá srážkový gradient takhle: na severu mohou v Atacamě mezi dvěma přeháňkami uplynout roky, Santiago visí na hrstce zimních front a Valdivia dostane přes dva metry ročně — tytéž dva suché týdny jsou na jednom konci mapy bezvýznamné a na druhém znepokojivé. {count} měst podle dnů bez deště.",
     "leadEmpty": "Střední Chile má srážkový deficit od roku 2010, nejdelší sucho ve svých měřeních, a nádrže nad Santiagem se od té doby nenaplnily. Jakmile dorazí měření, žebříček sleduje probíhající období město po městě a počítá dny od posledního milimetru."
   },
+  "dry-spell-india": {
+    "title": "Sucho v Indii — žebříček živě",
+    "label": "Indie",
+    "metaTitle": "Sucho v Indii — nejdelší období bez deště",
+    "metaDesc": "Živý žebříček sucha pro Indii: kde nepršelo nejdéle, od pouště Thár a dešťového stínu Dekánu až po Gangskou nížinu, aktualizováno každou hodinu.",
+    "leadCity": "Nejdelší sucho v Indii trvá ve městě {city}: {value} dní od posledního pořádného deště. V měsících monzunu tento ukazatel ve skutečnosti sleduje přestávku: monzunová brázda se posouvá na sever k podhůří Himálaje, nad nížinou na týden i déle ztichne, a přestávka ve špatném bodě setbového kalendáře mění běžnou sezonu ve ztracenou. {count} měst podle dnů bez deště.",
+    "leadEmpty": "V létě 2016 dostávalo město Latur v Maráthvádě pitnou vodu vlakem poté, co dva slabé monzuny za sebou vyprázdnily nádrže Dekánu. Jakmile dorazí měření, žebříček sleduje probíhající období město po městě a počítá dny od posledního milimetru."
+  },
   "dry-spell-iran": {
     "title": "Sucho v Íránu — živý žebříček",
     "label": "Írán",

@@ -351,6 +351,14 @@
     "leadCity": "La racha seca más larga de Chile la vive ahora {city}, con {value} días desde la última lluvia de verdad. Ningún país despliega un gradiente de lluvia como este: en el norte, Atacama puede pasar años entre dos chubascos; Santiago depende de un puñado de frentes de invierno, y Valdivia recibe más de dos metros al año, de modo que quince días secos son intrascendentes en un extremo del mapa y preocupantes en el otro. {count} ciudades ordenadas por días sin lluvia.",
     "leadEmpty": "La zona central de Chile arrastra un déficit de lluvia desde 2010, la sequía más larga de su registro instrumental, y los embalses cordilleranos que abastecen Santiago no han vuelto a llenarse. En cuanto lleguen las mediciones, este ranking seguirá la racha actual ciudad por ciudad, contando los días desde el último milímetro."
   },
+  "dry-spell-india": {
+    "title": "Sequía en la India — ranking en vivo",
+    "label": "India",
+    "metaTitle": "Sequía en la India — la racha más larga sin lluvia",
+    "metaDesc": "Ranking de sequía en vivo para la India: dónde lleva más tiempo sin llover, del Thar y la sombra de lluvia del Decán a la llanura del Ganges, actualizado cada hora.",
+    "leadCity": "La racha seca más larga de la India la vive ahora {city}, con {value} días desde la última lluvia de verdad. En los meses del monzón, este indicador mide en realidad la pausa monzónica: la vaguada del monzón se desplaza hacia el norte, hacia el pie del Himalaya, la llanura se queda callada una semana o más, y una pausa en el momento equivocado del calendario de siembra es lo que convierte una campaña normal en una perdida. {count} ciudades ordenadas por días sin lluvia.",
+    "leadEmpty": "En el verano de 2016 la ciudad de Latur, en Marathwada, recibió su agua potable en tren, después de que dos monzones flojos seguidos vaciaran los embalses del Decán. En cuanto lleguen las mediciones, este ranking seguirá la racha actual ciudad por ciudad, contando los días desde el último milímetro."
+  },
   "dry-spell-iran": {
     "title": "Sequía en Irán — ranking en directo",
     "label": "Irán",

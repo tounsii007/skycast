@@ -359,6 +359,14 @@
     "leadCity": "Cea mai lungă perioadă secetoasă din Chile se desfășoară la {city}: {value} zile de la ultima ploaie adevărată. Nicio altă țară nu își întinde astfel gradientul de ploaie: în nord, Atacama poate trece ani întregi între două averse, Santiago depinde de câteva fronturi de iarnă, iar Valdivia primește peste doi metri pe an — aceleași două săptămâni uscate sunt banale la un capăt al hărții și îngrijorătoare la celălalt. {count} orașe ordonate după zilele fără ploaie.",
     "leadEmpty": "Chile central acumulează un deficit de ploaie din 2010, cea mai lungă secetă din șirul său de măsurători, iar lacurile de acumulare de deasupra capitalei Santiago nu s-au mai umplut de atunci. De îndată ce sosesc măsurătorile, clasamentul urmărește perioada în curs oraș cu oraș, numărând zilele de la ultimul milimetru."
   },
+  "dry-spell-india": {
+    "title": "Secetă în India — clasament live",
+    "label": "India",
+    "metaTitle": "Secetă în India — cea mai lungă perioadă fără ploaie",
+    "metaDesc": "Clasament live al secetei pentru India: unde nu a mai plouat de cel mai mult timp, din Thar și din umbra de ploaie a Deccanului până în câmpia Gangelui, actualizat din oră în oră.",
+    "leadCity": "Cea mai lungă perioadă secetoasă din India se desfășoară la {city}: {value} zile de la ultima ploaie adevărată. În lunile musonului, acest indicator măsoară de fapt pauza: talvegul musonic urcă spre poalele Himalayei, câmpia amuțește o săptămână sau mai mult, iar o pauză în momentul nepotrivit din calendarul semănatului transformă un sezon obișnuit într-unul pierdut. {count} orașe ordonate după zilele fără ploaie.",
+    "leadEmpty": "În vara lui 2016, orașul Latur din Marathwada și-a primit apa potabilă cu trenul, după ce două musonuri slabe la rând goliseră lacurile de acumulare din Deccan. De îndată ce sosesc măsurătorile, clasamentul urmărește perioada în curs oraș cu oraș, numărând zilele de la ultimul milimetru."
+  },
   "dry-spell-iran": {
     "title": "Secetă în Iran — clasament live",
     "label": "Iran",

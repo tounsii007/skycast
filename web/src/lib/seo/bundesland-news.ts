@@ -4597,6 +4597,21 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ India — whole-country DROUGHT ranking (country "IN") ═════════════════════════════════════════════════════════════
+  {
+    slug: "dry-spell-india", kind: "drought", country: "IN", wholeCountry: true, regionSlug: "india", regionEn: "India", inSitemap: true,
+    copy: {
+      en: {
+        title: "Dry Spell in India — Live Ranking",
+        label: "India",
+        metaTitle: "Dry spell in India — the longest run without rain",
+        metaDesc: "Live dry-spell ranking for India: where it has gone longest without rain, from the Thar and the Deccan rain shadow to the Gangetic plain, updated hourly.",
+        lead: (d) => d.city
+          ? `The longest dry spell in India is running at ${d.city}, ${round(d.value!)} days since the last real rain. In the monsoon months this metric is really tracking the break: the monsoon trough drifts north towards the Himalayan foothills, the plains go quiet for a week or more, and a break at the wrong point in the sowing calendar is what turns a normal season into a failed one. ${d.count} cities ranked by days since rain.`
+          : "In the summer of 2016 the town of Latur in Marathwada had its drinking water delivered by rail, after two weak monsoons in a row emptied the reservoirs of the Deccan. This ranking follows the current run city by city, counting days since the last millimetre, as soon as readings land.",
+      },
+    },
+  },
   // ══ India — whole-country MUGGINESS ranking (country "IN", kind mugginess, en) ═══
   {
     slug: "mugginess-india", kind: "mugginess", country: "IN", wholeCountry: true, regionSlug: "india", regionEn: "India", inSitemap: true,

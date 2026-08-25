@@ -359,6 +359,14 @@
     "leadCity": "La plus longue période sèche du Chili se joue à {city}, avec {value} jours depuis la dernière vraie pluie. Aucun pays n'étire ainsi son gradient de pluie : au nord, l'Atacama peut passer des années entre deux averses, Santiago dépend d'une poignée de fronts d'hiver et Valdivia reçoit plus de deux mètres par an, si bien que quinze jours secs sont anodins à un bout de la carte et inquiétants à l'autre. {count} villes classées par jours sans pluie.",
     "leadEmpty": "Le Chili central accumule un déficit de pluie depuis 2010, la plus longue sécheresse de ses relevés, et les retenues qui alimentent Santiago ne se sont pas remplies depuis. Dès que les relevés arrivent, ce classement suit la période en cours ville par ville, en comptant les jours depuis le dernier millimètre."
   },
+  "dry-spell-india": {
+    "title": "Sécheresse en Inde — classement en direct",
+    "label": "Inde",
+    "metaTitle": "Sécheresse en Inde — la plus longue période sans pluie",
+    "metaDesc": "Classement de la sécheresse en direct pour l'Inde : où il n'a pas plu depuis le plus longtemps, du Thar et de l'ombre pluviométrique du Deccan à la plaine du Gange, mis à jour chaque heure.",
+    "leadCity": "La plus longue période sèche de l'Inde se joue à {city}, avec {value} jours depuis la dernière vraie pluie. Pendant les mois de mousson, cet indicateur mesure en réalité la pause : le talweg de mousson remonte vers le piémont himalayen, la plaine reste muette une semaine ou plus, et une pause au mauvais moment du calendrier des semis suffit à transformer une saison normale en saison perdue. {count} villes classées par jours sans pluie.",
+    "leadEmpty": "À l'été 2016, la ville de Latur, au Marathwada, s'est fait livrer son eau potable par train, après deux moussons faibles d'affilée qui avaient vidé les retenues du Deccan. Dès que les relevés arrivent, ce classement suit la période en cours ville par ville, en comptant les jours depuis le dernier millimètre."
+  },
   "dry-spell-iran": {
     "title": "Sécheresse en Iran — classement en direct",
     "label": "Iran",

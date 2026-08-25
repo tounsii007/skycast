@@ -359,6 +359,14 @@
     "leadCity": "Ilgiausia sausra Čilėje tęsiasi mieste {city}: {value} dienos nuo paskutinio tikro lietaus. Nė viena šalis taip neišskleidžia savo kritulių gradiento: šiaurėje Atakamoje tarp dviejų liūčių gali praeiti metai, Santjagas laikosi ant saujelės žiemos frontų, o Valdivija gauna daugiau nei du metrus per metus — tos pačios dvi sausos savaitės viename žemėlapio gale nieko nereiškia, kitame kelia nerimą. {count} miestai pagal dienas be lietaus.",
     "leadEmpty": "Vidurio Čilėje kritulių trūkumas tęsiasi nuo 2010 metų — tai ilgiausia sausra matavimų istorijoje, o tvenkiniai virš Santjago nuo tada nebeprisipildė. Vos gavusi matavimus, rikiuotė stebi vykstantį laikotarpį miestas po miesto ir skaičiuoja dienas nuo paskutinio milimetro."
   },
+  "dry-spell-india": {
+    "title": "Sausra Indijoje — tiesioginė rikiuotė",
+    "label": "Indija",
+    "metaTitle": "Sausra Indijoje — ilgiausias laikotarpis be lietaus",
+    "metaDesc": "Tiesioginė Indijos sausros rikiuotė: kur ilgiausiai nelijo, nuo Taro dykumos ir Dekano lietaus šešėlio iki Gangos lygumos, atnaujinama kas valandą.",
+    "leadCity": "Ilgiausia sausra Indijoje tęsiasi mieste {city}: {value} dienos nuo paskutinio tikro lietaus. Musonų mėnesiais šis rodiklis iš tikrųjų seka pertrauką: musono slėnis pasislenka į šiaurę, Himalajų papėdės link, virš lygumos nutyla savaitei ar ilgiau, o pertrauka netinkamu sėjos kalendoriaus metu paprastą sezoną paverčia prarastu. {count} miestai pagal dienas be lietaus.",
+    "leadEmpty": "2016-ųjų vasarą Marathvados miestui Laturui geriamąjį vandenį vežė traukiniu, kai du silpni musonai iš eilės ištuštino Dekano tvenkinius. Vos gavusi matavimus, rikiuotė stebi vykstantį laikotarpį miestas po miesto ir skaičiuoja dienas nuo paskutinio milimetro."
+  },
   "dry-spell-iran": {
     "title": "Sausra Irane — tiesioginė lentelė",
     "label": "Iranas",

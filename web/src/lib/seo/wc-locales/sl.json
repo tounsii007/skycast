@@ -359,6 +359,14 @@
     "leadCity": "Najdaljša suša v Čilu traja v mestu {city}: {value} dni od zadnjega pravega dežja. Nobena država ne razpotegne padavinskega gradienta tako: na severu lahko v Atacami med dvema ploha mineta leti, Santiago visi na peščici zimskih front, Valdivia pa dobi več kot dva metra na leto — ista dva suha tedna sta na enem koncu zemljevida nepomembna, na drugem pa zaskrbljujoča. {count} mest po dnevih brez dežja.",
     "leadEmpty": "Osrednji Čile ima padavinski primanjkljaj od leta 2010, kar je najdaljša suša v njegovih meritvah, akumulacije nad Santiagom pa se odtlej niso napolnile. Takoj ko pridejo meritve, lestvica spremlja tekoče obdobje mesto za mestom in šteje dneve od zadnjega milimetra."
   },
+  "dry-spell-india": {
+    "title": "Suša v Indiji — lestvica v živo",
+    "label": "Indija",
+    "metaTitle": "Suša v Indiji — najdaljše obdobje brez dežja",
+    "metaDesc": "Lestvica suše v živo za Indijo: kje najdlje ni deževalo, od Tara in dežne sence Dekana do Gangeške nižine, osveženo vsako uro.",
+    "leadCity": "Najdaljša suša v Indiji traja v mestu {city}: {value} dni od zadnjega pravega dežja. V monsunskih mesecih ta kazalnik pravzaprav spremlja premor: monsunska brazda se pomakne proti severu, k vznožju Himalaje, nad nižino utihne za teden ali dlje, premor ob napačnem trenutku setvenega koledarja pa navadno sezono spremeni v izgubljeno. {count} mest po dnevih brez dežja.",
+    "leadEmpty": "Poleti 2016 je mesto Latur v Marathwadi pitno vodo dobivalo z vlakom, potem ko sta dva šibka monsuna zapored izpraznila akumulacije Dekana. Takoj ko pridejo meritve, lestvica spremlja tekoče obdobje mesto za mestom in šteje dneve od zadnjega milimetra."
+  },
   "dry-spell-iran": {
     "title": "Suša v Iranu — lestvica v živo",
     "label": "Iran",

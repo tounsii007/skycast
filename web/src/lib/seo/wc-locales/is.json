@@ -351,6 +351,14 @@
     "leadCity": "Lengsti þurrkakaflinn í Chile stendur yfir í borginni {city}: {value} dagar frá síðustu almennilegu rigningu. Ekkert land teygir úrkomustigul sinn svona: nyrst geta liðið ár milli tveggja skúra í Atacama, Santiago reiðir sig á fáeinar vetrarlægðir og Valdivia fær yfir tvo metra á ári — sömu tvær þurru vikurnar eru ómerkilegar á öðrum enda kortsins og ískyggilegar á hinum. {count} borgir raðað eftir dögum án rigningar.",
     "leadEmpty": "Mið-Chile hefur búið við úrkomuskort frá 2010, lengstu þurrka í mælingasögu sinni, og miðlunarlónin ofan Santiago hafa ekki fyllst síðan. Um leið og mælingar berast fylgir listinn yfirstandandi kafla borg fyrir borg og telur dagana frá síðasta millimetra."
   },
+  "dry-spell-india": {
+    "title": "Þurrkar á Indlandi — beinn listi",
+    "label": "Indland",
+    "metaTitle": "Þurrkar á Indlandi — lengsta tímabilið án rigningar",
+    "metaDesc": "Beinn þurrkalisti fyrir Indland: hvar hefur lengst verið þurrt, frá Thar og regnskugga Dekkan til Gangessléttunnar, uppfært á klukkustundar fresti.",
+    "leadCity": "Lengsti þurrkakaflinn á Indlandi stendur yfir í borginni {city}: {value} dagar frá síðustu almennilegu rigningu. Í monsúnmánuðunum mælir þessi tala í raun hléið: monsúnlægðardragið færist norður að rótum Himalajafjalla, sléttan þagnar í viku eða lengur, og hlé á röngum tíma í sáningardagatalinu er það sem breytir venjulegri vertíð í ónýta. {count} borgir raðað eftir dögum án rigningar.",
+    "leadEmpty": "Sumarið 2016 fékk borgin Latur í Marathwada drykkjarvatnið sitt flutt með lest eftir að tveir veikir monsúnar í röð höfðu tæmt miðlunarlón Dekkan. Um leið og mælingar berast fylgir listinn yfirstandandi kafla borg fyrir borg og telur dagana frá síðasta millimetra."
+  },
   "dry-spell-iran": {
     "title": "Þurrkakafli í Íran — beinn listi",
     "label": "Íran",

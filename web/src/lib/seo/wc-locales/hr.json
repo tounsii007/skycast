@@ -359,6 +359,14 @@
     "leadCity": "Najduža suša u Čileu traje u gradu {city}: {value} dana od posljednje prave kiše. Nijedna zemlja ne rasteže svoj kišni gradijent ovako: na sjeveru u Atacami između dva pljuska mogu proći godine, Santiago visi o šačici zimskih fronta, a Valdivia dobiva više od dva metra godišnje — ista dva suha tjedna na jednom su kraju karte beznačajna, a na drugom zabrinjavajuća. {count} gradova po danima bez kiše.",
     "leadEmpty": "Središnji Čile nosi manjak kiše od 2010., najdulju sušu u svojem nizu mjerenja, a akumulacije iznad Santiaga otad se nisu napunile. Čim stignu mjerenja, ljestvica prati trenutačno razdoblje grad po grad i broji dane od posljednjeg milimetra."
   },
+  "dry-spell-india": {
+    "title": "Suša u Indiji — ljestvica uživo",
+    "label": "Indija",
+    "metaTitle": "Suša u Indiji — najduže razdoblje bez kiše",
+    "metaDesc": "Ljestvica suše uživo za Indiju: gdje najduže nije pala kiša, od Thara i kišne sjene Dekana do Gangeške nizine, osvježava se svaki sat.",
+    "leadCity": "Najduža suša u Indiji traje u gradu {city}: {value} dana od posljednje prave kiše. U monsunskim mjesecima ovaj pokazatelj zapravo prati stanku: monsunska brazda seli se na sjever prema podnožju Himalaje, nad nizinom utihne na tjedan i više, a stanka u krivom trenutku sjetvenog kalendara pretvara običnu sezonu u izgubljenu. {count} gradova po danima bez kiše.",
+    "leadEmpty": "U ljeto 2016. grad Latur u Marathwadi dobivao je pitku vodu vlakom, nakon što su dva slaba monsuna zaredom ispraznila akumulacije Dekana. Čim stignu mjerenja, ljestvica prati trenutačno razdoblje grad po grad i broji dane od posljednjeg milimetra."
+  },
   "dry-spell-iran": {
     "title": "Suša u Iranu — ljestvica uživo",
     "label": "Iran",

@@ -359,6 +359,14 @@
     "leadCity": "Tšiili pikim põuaperiood kestab linnas {city}: {value} päeva viimasest korralikust vihmast. Ükski teine riik ei veni oma sademete gradienti nõnda: põhjas võib Atacamas kahe hoovihma vahele jääda aastaid, Santiago sõltub käputäiest talvefrontidest ja Valdivia saab üle kahe meetri aastas — needsamad kaks kuiva nädalat on kaardi ühes otsas tähtsusetud ja teises ärevaks tegevad. {count} linna kuivade päevade järgi.",
     "leadEmpty": "Kesk-Tšiilis kestab sademete puudujääk 2010. aastast — see on mõõteridade pikim põud ja Santiago kohal olevad veehoidlad pole sellest ajast täitunud. Niipea kui mõõtmised saabuvad, jälgib edetabel käimasolevat perioodi linna kaupa ja loeb päevi viimasest millimeetrist."
   },
+  "dry-spell-india": {
+    "title": "Põud Indias — otseedetabel",
+    "label": "India",
+    "metaTitle": "Põud Indias — pikim vihmata periood",
+    "metaDesc": "India põua edetabel otse: kus pole kõige kauem sadanud, Tharist ja Dekkani vihmavarjust Gangese tasandikuni, uueneb iga tund.",
+    "leadCity": "India pikim põuaperiood kestab linnas {city}: {value} päeva viimasest korralikust vihmast. Mussoonikuudel mõõdab see näitaja tegelikult pausi: mussoonilohk nihkub põhja poole Himaalaja jalamile, tasandiku kohal jääb nädalaks või kauemaks vaikseks, ja paus vales kohas külvikalendris muudab tavalise hooaja kaotatuks. {count} linna kuivade päevade järgi.",
+    "leadEmpty": "2016. aasta suvel toodi Marathwada linna Laturisse joogivesi rongiga, kui kaks nõrka mussooni järjest olid Dekkani veehoidlad tühjaks kurnanud. Niipea kui mõõtmised saabuvad, jälgib edetabel käimasolevat perioodi linna kaupa ja loeb päevi viimasest millimeetrist."
+  },
   "dry-spell-iran": {
     "title": "Põud Iraanis — Otseedetabel",
     "label": "Iraan",

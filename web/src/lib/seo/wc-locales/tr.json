@@ -359,6 +359,14 @@
     "leadCity": "Şili'nin en uzun kurak dönemi {city} kentinde sürüyor: son doğru dürüst yağmurun üzerinden {value} gün geçti. Hiçbir ülke yağış eğimini böyle yaymaz: kuzeyde Atacama'da iki sağanak arasında yıllar geçebilir, Santiago bir avuç kış cephesine bakar, Valdivia ise yılda iki metreden fazlasını alır; aynı iki kurak hafta haritanın bir ucunda sıradan, öbür ucunda endişe vericidir. {count} kent yağmursuz gün sayısına göre sıralandı.",
     "leadEmpty": "Orta Şili 2010'dan beri yağış açığıyla yaşıyor; bu, ölçüm tarihindeki en uzun kuraklık ve Santiago'nun yukarısındaki barajlar o zamandan beri dolmadı. Ölçümler gelir gelmez bu sıralama, süren dönemi kent kent izleyip son milimetreden bu yana geçen günleri sayar."
   },
+  "dry-spell-india": {
+    "title": "Hindistan'da kuraklık — canlı sıralama",
+    "label": "Hindistan",
+    "metaTitle": "Hindistan'da kuraklık — yağmursuz en uzun dönem",
+    "metaDesc": "Hindistan için canlı kuraklık sıralaması: en uzun süredir nerede yağmur yağmadı, Thar Çölü ve Dekkan'ın yağmur gölgesinden Ganj Ovası'na, saatlik güncellenir.",
+    "leadCity": "Hindistan'ın en uzun kurak dönemi {city} kentinde sürüyor: son doğru dürüst yağmurun üzerinden {value} gün geçti. Muson aylarında bu ölçüt aslında arayı ölçer: muson oluğu kuzeye, Himalaya eteklerine kayar, ova bir hafta ya da daha uzun süre susar ve ekim takviminin yanlış anına denk gelen bir ara, sıradan bir sezonu kayıp bir sezona çevirir. {count} kent yağmursuz gün sayısına göre sıralandı.",
+    "leadEmpty": "2016 yazında Marathwada'daki Latur kenti içme suyunu trenle aldı; üst üste iki zayıf muson Dekkan'ın barajlarını boşaltmıştı. Ölçümler gelir gelmez bu sıralama, süren dönemi kent kent izleyip son milimetreden bu yana geçen günleri sayar."
+  },
   "dry-spell-iran": {
     "title": "İran'da Kuraklık — Canlı Sıralama",
     "label": "İran",

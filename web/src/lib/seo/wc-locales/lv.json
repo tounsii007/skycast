@@ -359,6 +359,14 @@
     "leadCity": "Garākais sausuma posms Čīlē turpinās pilsētā {city}: {value} dienas kopš pēdējā īstā lietus. Neviena cita valsts tā neizstiepj savu nokrišņu gradientu: ziemeļos Atakamā starp diviem lietiem var paiet gadi, Santjago paļaujas uz pāris ziemas frontēm, bet Valdivija saņem vairāk nekā divus metrus gadā — tās pašas divas sausās nedēļas kartes vienā galā ir nenozīmīgas, otrā satraucošas. {count} pilsētas pēc dienām bez lietus.",
     "leadEmpty": "Centrālajā Čīlē nokrišņu deficīts turpinās kopš 2010. gada — tas ir garākais sausums novērojumu vēsturē, un ūdenskrātuves virs Santjago kopš tā laika nav piepildījušās. Tiklīdz pienāk mērījumi, rangs seko pašreizējam posmam pilsētu pa pilsētai un skaita dienas kopš pēdējā milimetra."
   },
+  "dry-spell-india": {
+    "title": "Sausums Indijā — tiešraides rangs",
+    "label": "Indija",
+    "metaTitle": "Sausums Indijā — garākais posms bez lietus",
+    "metaDesc": "Indijas sausuma rangs tiešraidē: kur visilgāk nav lijis, no Tāras un Dekana lietus ēnas līdz Gangas līdzenumam, atjaunots ik stundu.",
+    "leadCity": "Garākais sausuma posms Indijā turpinās pilsētā {city}: {value} dienas kopš pēdējā īstā lietus. Musonu mēnešos šis rādītājs patiesībā seko pārtraukumam: musona ieplaka virzās uz ziemeļiem pret Himalaju pakājēm, pār līdzenumu iestājas klusums uz nedēļu vai ilgāk, un pārtraukums nepareizā sējas kalendāra brīdī parastu sezonu pārvērš zaudētā. {count} pilsētas pēc dienām bez lietus.",
+    "leadEmpty": "2016. gada vasarā Maratvādas pilsētai Laturai dzeramo ūdeni piegādāja ar vilcienu, kad divi vāji musoni pēc kārtas bija iztukšojuši Dekana ūdenskrātuves. Tiklīdz pienāk mērījumi, rangs seko pašreizējam posmam pilsētu pa pilsētai un skaita dienas kopš pēdējā milimetra."
+  },
   "dry-spell-iran": {
     "title": "Sausums Irānā — Tiešraides Reitings",
     "label": "Irāna",
