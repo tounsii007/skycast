@@ -23,7 +23,7 @@ Weathervio aggregates multiple numerical weather models (Open-Meteo high-resolut
 - ${SITE_URL}/weather-history/... — recent weather history
 - ${SITE_URL}/weather-compare/{a}-vs-{b} — city weather comparison
 - ${SITE_URL}/best-time-to-visit/{city} and /best-weather-for-{activity} — travel & activity weather
-- ${SITE_URL}/copilot — AI weather assistant
+- ${SITE_URL}/weather-copilot — AI weather assistant
 
 ## Main resources
 - [Weather map](${SITE_URL}/weather-map)
