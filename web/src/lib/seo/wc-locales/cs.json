@@ -1783,13 +1783,37 @@
     "leadCity": "S {value} zrn/m³ nese právě teď nejvyšší pylovou zátěž v Belgii {city}. Na vině bývají bříza a trávy, jejichž pyl se nese z polí Condrozu a z luk v údolí Sambry, než přidají svůj díl i ardenské lesy. Koncentrace pro všech {count} měst se přepočítávají každou hodinu.",
     "leadEmpty": "Je pyl horší ve městech, nebo venku na polích? Jakmile dorazí první měření, seřadí se Namur, Charleroi, Mons, Lovaň a další od nejvyšší zátěže dolů."
   },
+  "pollen-denmark": {
+    "title": "Pyl v Dánsku — živý žebříček koncentrací",
+    "label": "Dánsko",
+    "metaTitle": "Pyl v Dánsku — nejvyšší zátěže živě",
+    "metaDesc": "Živý pylový žebříček pro Dánsko: trávy, bříza a to, co vítr přinese přes úžiny, město po městě a přepočítáváno každou hodinu.",
+    "leadCity": "{city} vede dánský pylový žebříček s {value} zrn/m³. Nikde tu není daleko k otevřené vodě a není za čím se schovat, takže vítr rozhoduje hodně: pořádná část březového pylu, který se v dánském jaru napočítá, v Dánsku nikdy nevyrostla, ale přišla přes úžiny ze Švédska nebo z jihu z Německa. Trávy vládnou létu a od srpna rok uzavírá pelyněk. Všech {count} měst se přepočítává každou hodinu.",
+    "leadEmpty": "Ploché, větrné a obklopené vodou — Dánsko dováží pořádnou část pylu, který dýchá. Jakmile dorazí měření, budou tu Kodaň, Aarhus, Odense, Aalborg, Esbjerg, Randers a Roskilde seřazeny od nejvyšší zátěže dolů."
+  },
+  "pollen-finland": {
+    "title": "Pyl ve Finsku — živý žebříček koncentrací",
+    "label": "Finsko",
+    "metaTitle": "Pyl ve Finsku — kde bříza kulminuje",
+    "metaDesc": "Živý pylový žebříček pro Finsko: krátká a prudká severská sezona a zátěže, které přivane z jihovýchodu, aktualizováno každou hodinu.",
+    "leadCity": "Nejtěžší pyl Finska visí teď nad městem {city}, při {value} zrn/m³. Severská sezona začíná pozdě a pak se stlačí: jakmile odezní tání, dokážou olše a bříza vyjet z nuly na vrchol během několika dnů, bez toho dlouhého mírného náběhu, který jižněji nechává čas se připravit. Dálkový přenos tu váží víc než skoro kdekoli jinde — jižní proudění dokáže vynést březový pyl z Pobaltí nebo z Ruska dny předtím, než se finské stromy vůbec otevřou. {count} nejvyšších hodnot se obnovuje každou hodinu.",
+    "leadEmpty": "Krátké severské jaro dává Finsku krátkou a tvrdou pylovou sezonu — a v některých letech přichází s větrem dřív, než jsou vlastní stromy země připravené. Jakmile dorazí měření, budou tu Helsinky, Espoo, Tampere, Turku, Jyväskylä, Kuopio a Oulu seřazeny od nejvyšší zátěže dolů."
+  },
   "pollen-france": {
-    "title": "Pyl ve Francii — živý žebříček alergií",
+    "title": "Pyl ve Francii — živý žebříček koncentrací",
     "label": "Francie",
-    "metaTitle": "Pyl ve Francii — kde je právě teď koncentrace nejvyšší",
-    "metaDesc": "Živý žebříček pylu pro Francii: kde je právě teď alergická zátěž nejvyšší, od údolí Rhôny dál, aktualizovaný každou hodinu.",
-    "leadCity": "Nejvyšší pylovou zátěž hlásí ve Francii právě teď {city}, {value} zrn/m³. Od údolí Rhôny po jihozápad přináší tento živý žebříček {count} měst s nejhorším pylem, aktualizovaný každou hodinu.",
-    "leadEmpty": "Kde je ve Francii právě teď nejhorší pyl — v údolí Rhôny, nebo na jihozápadě? Jakmile dorazí měření, tento živý žebříček seřadí Lyon, Bordeaux, Toulouse, Paříž a další podle koncentrace pylu."
+    "metaTitle": "Pyl ve Francii — cypřiš, bříza a ambrozie z Rhôny",
+    "metaDesc": "Živý pylový žebříček pro Francii: tři překrývající se sezony — provensálský cypřiš, severní bříza a ambrozie rhônského koridoru — přepočítáváno každou hodinu.",
+    "leadCity": "{city} nese v tuto chvíli nejvyšší pylovou zátěž Francie, {value} zrn/m³. Francie jsou ve skutečnosti tři alergické sezony v jedné zemi: v Provence plní cypřiš vzduch už v únoru, v dubnu si bříza vezme sever a východ a od srpna dává ambrozie, která osídlila rhônský koridor kolem Lyonu a Valence, jednu z nejtěžších pozdně letních koncentrací západní Evropy. Všech {count} měst se přepočítává každou hodinu.",
+    "leadEmpty": "Cypřiš v Provence, bříza na severu, ambrozie dolů po Rhôně — francouzský pylový kalendář málokdy nechá klidný měsíc. Jakmile dorazí měření, budou tu Lyon, Valence, Paříž, Bordeaux, Toulouse, Marseille a další seřazeny od nejvyšší zátěže dolů."
+  },
+  "pollen-hungary": {
+    "title": "Pyl v Maďarsku — živý žebříček ambrozie",
+    "label": "Maďarsko",
+    "metaTitle": "Pyl v Maďarsku — kde je koncentrace ambrozie nejvyšší",
+    "metaDesc": "Živý pylový žebříček pro Maďarsko: která města Velké uherské nížiny a Karpatské kotliny nesou právě teď nejvyšší zátěž, přepočítáváno každou hodinu.",
+    "leadCity": "S {value} zrn/m³ nese právě teď nejvyšší pylovou zátěž v Maďarsku {city}. Žádná země v Evropě nežije s ambrozií jako tahle: meze Velké uherské nížiny hostí nejhustší porosty ambrozie peřenolisté na kontinentu a od poloviny srpna drží Karpatská kotlina — mísa uzavřená horami ze všech stran — tuto zátěž nad městy, místo aby ji nechala větru odvát. Olše a bříza v březnu a trávy v červnu vyplní zbytek kalendáře. {count} nejpostiženějších měst se přepočítává každou hodinu.",
+    "leadEmpty": "Přecitlivělost na ambrozii je v Maďarsku rozšířenější než téměř kdekoli jinde v Evropě a nížina, která ji pěstuje, začíná prášit v srpnu. Jakmile dorazí měření, budou tu Budapešť, Segedín, Kecskemét, Debrecín, Pécs, Győr a Miskolc seřazeny od nejvyšší zátěže dolů."
   },
   "pollen-japan": {
     "title": "Pyl v Japonsku — živý žebříček alergií",
@@ -1798,6 +1822,30 @@
     "metaDesc": "Živý žebříček pylu pro Japonsko: kde je právě teď zátěž sennou rýmou nejvyšší, jak vrcholí pyl cedru a cypřiše, aktualizováno každou hodinu.",
     "leadCity": "Nejvyšší pylová zátěž je nyní v Japonsku ve městě {city}, a to {value} zrn/m³. Jak zemí prochází pyl sugi (cedru) a hinoki (cypřiše), tento živý žebříček uvádí {count} měst s nejhorším pylem, aktualizováno každou hodinu.",
     "leadEmpty": "Kde je pyl v Japonsku právě teď nejhorší — v Kantó, nebo na západě? Jakmile dorazí měření, tento živý žebříček seřadí města jako Tokio, Ósaka, Nagoja či Fukuoka podle koncentrace pylu."
+  },
+  "pollen-norway": {
+    "title": "Pyl v Norsku — živý žebříček koncentrací",
+    "label": "Norsko",
+    "metaTitle": "Pyl v Norsku — kde je koncentrace právě teď nejvyšší",
+    "metaDesc": "Živý pylový žebříček pro Norsko: jak březová sezona šplhá po svazích údolí a která místa nesou v tuto chvíli nejvyšší zátěž.",
+    "leadCity": "Právě teď nese nejvyšší pylovou zátěž Norska {city}, {value} zrn/m³. Nadmořská výška tu dělá to, co jinde dělá zeměpisná šířka: bříza kvete nejdřív v hlavě Oslofjordu a pak šplhá po svazích údolí týden po týdnu, takže město u vody může mít vrchol za sebou, zatímco vesnice o pár set metrů výš ve stejném údolí ještě nezačala. V pásu horské břízy na severu se sezona protahuje do července. {count} nejpostiženějších míst se přepočítává každou hodinu.",
+    "leadEmpty": "V Norsku se pylová sezona měří stejně tak v metrech nadmořské výšky jako v týdnech kalendáře. Jakmile dorazí měření, budou tu Oslo, Drammen, Kristiansand, Stavanger, Bergen, Trondheim a Tromsø seřazeny od nejvyšší zátěže dolů."
+  },
+  "pollen-poland": {
+    "title": "Pyl v Polsku — živý žebříček koncentrací",
+    "label": "Polsko",
+    "metaTitle": "Pyl v Polsku — nejvyšší koncentrace město po městě",
+    "metaDesc": "Živý pylový žebříček pro Polsko: bříza, trávy a kontinentální vítr, který přidává k obojímu, město po městě a aktualizováno každou hodinu.",
+    "leadCity": "Nejtěžší pyl Polska visí teď nad městem {city}, při {value} zrn/m³. Je to nížinná sezona a jde rychle: líska a olše otevírají v únoru, bříza si vezme celou zemi během dvou dubnových týdnů a trávy drží Mazovskou a Velkopolskou nížinu až do konce června. Protože na východě nestojí nic v cestě, dokáže kontinentální proudění položit březový pyl přinesený zpoza hranic na to, co místní stromy stejně uvolňují. {count} nejvyšších hodnot se obnovuje každou hodinu.",
+    "leadEmpty": "Polské jaro přichází naráz a bříza přichází s ním. Jakmile dorazí měření, budou tu Varšava, Krakov, Lodž, Vratislav, Poznaň, Gdaňsk a Lublin seřazeny od nejvyšší pylové zátěže dolů."
+  },
+  "pollen-sweden": {
+    "title": "Pyl ve Švédsku — živý žebříček březové sezony",
+    "label": "Švédsko",
+    "metaTitle": "Pyl ve Švédsku — kde je koncentrace břízy nejvyšší",
+    "metaDesc": "Živý pylový žebříček pro Švédsko: březová vlna putující ze Skåne do Norrlandu, město po městě, přepočítáváno každou hodinu.",
+    "leadCity": "{city} nese v tuto chvíli nejvyšší pylovou zátěž Švédska, {value} zrn/m³. Žádná dřevina nerozhoduje švédskou sezonu jako bříza a země je dost dlouhá na to, aby stejná vlna kvetení potřebovala asi šest týdnů na cestu ze Skåne do březových lesů Norrlandu — jih může mít odbyto, když sever ještě nezačal. Trávy pokračují přes půli léta a jižní proudění nad Baltem dokáže dodat zátěž, která tu nikdy nevyrostla. {count} nejvyšších hodnot se každou hodinu řadí znovu.",
+    "leadEmpty": "Švédská pylová sezona putuje na sever, takže kde udeří nejsilněji, závisí stejně tak na týdnu jako na místě. Jakmile dorazí měření, budou tu Malmö, Göteborg, Stockholm, Uppsala, Örebro, Sundsvall a Umeå seřazeny od nejvyšší zátěže dolů."
   },
   "pollen-uk": {
     "title": "Pyl ve Spojeném království — živý žebříček alergií",
@@ -2368,12 +2416,12 @@
     "leadEmpty": "Kde jsou noci v Emirátech právě teď nejteplejší — na vlhkém pobřeží Zálivu, nebo v pouštním vnitrozemí? Jakmile dorazí měření, tento živý žebříček seřadí Dubaj, Abú Zabí, Šardžá, Al Ajn a další podle nočního minima."
   },
   "uv-index-australia": {
-    "title": "UV index v Austrálii — živý žebříček",
+    "title": "Australské slunce — živý žebříček UV indexu",
     "label": "Austrálie",
-    "metaTitle": "UV index v Austrálii — kde je právě teď slunce nejsilnější",
-    "metaDesc": "Živý žebříček UV pro Austrálii: kde je právě teď slunce nejsilnější, od tropického severu po vnitrozemí, aktualizovaný každou hodinu.",
-    "leadCity": "Nejsilnější UV hlásí v Austrálii právě teď {city}, UV {value}. Pod nemilosrdným australským sluncem, od tropického severu po vnitrozemí, přináší tento živý žebříček {count} měst s nejvyšším UV, aktualizovaný každou hodinu.",
-    "leadEmpty": "Kde je v Austrálii právě teď UV nejsilnější — na tropickém severu, nebo ve vnitrozemí? Jakmile dorazí měření, tento živý žebříček seřadí Darwin, Brisbane, Perth, Alice Springs a další podle UV indexu."
+    "metaTitle": "UV index v Austrálii — kde slunce pálí nejtvrději",
+    "metaDesc": "Živý UV žebříček pro Austrálii: proč slunce jižního léta měří výš než evropské a která města stojí pod nejsilnějším zářením.",
+    "leadCity": "Nejostřejší ultrafialové záření Austrálie stojí v tuto chvíli nad městem {city}, UV {value}. Skládají se tu tři věci: jižní léto padá do týdnů, kdy je Země Slunci nejblíž, ozonový sloupec nad touto polokoulí je tenčí než ten nad Evropou a vzduch přicházející z vnitrozemí nenese téměř žádný průmyslový opar, který by paprsek rozptýlil. {count} nejvyšších hodnot se každou hodinu řadí znovu.",
+    "leadEmpty": "Austrálie měří své slunce v minutách do spálení, ne v hodinách slunečního svitu. Jakmile měření dorazí, budou tu Darwin, Cairns, Brisbane, Perth, Alice Springs a ostatní seřazeny podle UV indexu, od nejtvrdšího."
   },
   "uv-index-bolivia": {
     "title": "UV ve výškách Bolívie — živý žebříček",
@@ -2384,12 +2432,12 @@
     "leadEmpty": "Jen málo obydlených míst leží tak vysoko jako bolivijské altiplano a nad Západní Kordillerou zbývá ještě méně vzduchu, který by slunce ztlumil. El Alto, La Paz, Potosí, Sucre a Tarija tuto stránku zaplní, jakmile začnou chodit měření, s nejtvrdším sluncem nahoře."
   },
   "uv-index-chile": {
-    "title": "UV index v Chile — živý žebříček",
+    "title": "UV index v Chile — od Atacamy po Magallanes",
     "label": "Chile",
-    "metaTitle": "UV index v Chile — kde je slunce nejsilnější",
-    "metaDesc": "Živý žebříček UV pro Chile: kde je právě teď slunce nejsilnější — patří k nejvyššímu UV na Zemi, od Atacamy na jih — aktualizováno každou hodinu.",
-    "leadCity": "Nejsilnější UV má právě teď v Chile {city}, UV {value}. Pod intenzivním andským a atacamským sluncem — patří k nejvyššímu UV na Zemi — tento živý žebříček uvádí {count} míst s nejvyšším UV, aktualizováno každou hodinu.",
-    "leadEmpty": "Kde je v Chile UV právě teď nejsilnější — v Atacamě, nebo v centrálním údolí? Jakmile dorazí měření, tento živý žebříček seřadí města jako Antofagasta, Santiago, La Serena či Arica podle UV indexu."
+    "metaTitle": "UV index v Chile — nejsilnější slunce od Atacamy na jih",
+    "metaDesc": "Živý UV žebříček pro Chile: na severu nejvyšší kdy naměřené ultrafialové záření u povrchu, na krajním jihu ozonová díra — každou hodinu.",
+    "leadCity": "Chile se táhne přes více než 4000 km zeměpisné šířky a právě teď stojí pod nejsilnějším sluncem z celého toho rozpětí {city}, při UV indexu {value}. Atacama drží nejvyšší ultrafialové záření, jaké kdy bylo naměřeno u zemského povrchu: nadmořská výška, téměř bezoblačné nebe a vzduch tak suchý, že už skoro nezbývá nic, co by paprsek pohltilo. Daleko na jihu funguje opačný mechanismus — na jaře se antarktická ozonová díra dokáže přesunout nad Magallanes a zvednout hodnoty tam, kde je nikdo nečeká. {count} nejsilnějších se každou hodinu řadí znovu.",
+    "leadEmpty": "Od altiplana až po Magalhãesův průliv prochází Chile téměř každým ultrafialovým režimem, jaký existuje. V okamžiku, kdy měření začnou, budou tu Arica, Iquique, Antofagasta, La Serena, Santiago a Punta Arenas seřazeny podle UV indexu, od nejtvrdšího."
   },
   "uv-index-ecuador": {
     "title": "Rovníkové slunce v Ekvádoru — UV index živě",
@@ -2400,12 +2448,20 @@
     "leadEmpty": "Jak tvrdě dnes nad sierrou pracuje slunce? Jakmile dorazí měření, seřadí tato živá stránka Quito, Ambato, Riobambu, Cuencu, Loju a další města podle UV indexu, s nejsilnějším nahoře."
   },
   "uv-index-new-zealand": {
-    "title": "UV index na Novém Zélandu — živý žebříček",
+    "title": "Novozélandské slunce v čistém vzduchu — živý UV index",
     "label": "Nový Zéland",
-    "metaTitle": "UV index na Novém Zélandu — kde je právě teď slunce nejsilnější",
-    "metaDesc": "Živý žebříček UV pro Nový Zéland: kde je právě teď slunce nejsilnější — patří k nejvyššímu UV na světě — aktualizovaný každou hodinu.",
-    "leadCity": "Nejsilnější UV hlásí na Novém Zélandu právě teď {city}, UV {value}. Pod jedním z nejčistších a nejintenzivnějších sluncí na Zemi přináší tento živý žebříček {count} míst s nejvyšším UV, aktualizovaný každou hodinu.",
-    "leadEmpty": "Kde je na Novém Zélandu právě teď UV nejsilnější — na severu, nebo v alpském jihu? Jakmile dorazí měření, tento živý žebříček seřadí Auckland, Christchurch, Napier, Nelson a další podle UV indexu."
+    "metaTitle": "UV index na Novém Zélandu — nejsilnější slunce město po městě",
+    "metaDesc": "Živý UV žebříček pro Nový Zéland: čistý vzduch Jižního oceánu, tenčí ozonová vrstva a alpská nadmořská výška, město po městě, každou hodinu.",
+    "leadCity": "{city} nese právě teď nejsilnější ultrafialové záření Nového Zélandu, při UV indexu {value}. Letní vrcholy tu leží výrazně nad tím, co měří stejná zeměpisná šířka v Evropě, a důvodem je to, co chybí: Jižní oceán dodává vzduch téměř bez aerosolů, ozonová vrstva nad ním je tenčí a v Jižních Alpách posílají nadmořská výška a sníh druhou dávku zpátky zdola. {count} nejvyšších hodnot stojí zde a každou hodinu se řadí znovu.",
+    "leadEmpty": "Právě čistý vzduch je důvod, proč tu slunce tak kouše — mezi Tasmanovým mořem a Pacifikem je málo prachu či oparu, který by je otupil. Jakmile dorazí měření, budou Auckland, Napier, Nelson, Christchurch, Queenstown a další seřazeny podle UV indexu, od nejsilnějšího."
+  },
+  "uv-index-peru": {
+    "title": "UV v peruánských Andách — živý index",
+    "label": "Peru",
+    "metaTitle": "UV index v Peru — slunce sierry v živém žebříčku",
+    "metaDesc": "Živý UV žebříček pro Peru: oč tvrději pracuje slunce nad 3000 m než na pobřeží zataženém mlhou, město po městě, přepočítáváno každou hodinu.",
+    "leadCity": "{city} stojí právě teď pod nejsilnějším ultrafialovým zářením v Peru, při UV indexu {value}. Země leží dost blízko rovníku na to, aby polední slunce stálo v každém měsíci roku téměř kolmo, a sierra k tomu ubere ještě třetinu atmosféry: Cusco, Juliaca a Puno leží nad 3300 m v řídkém suchém vzduchu a sněhová pole záření odrážejí zpátky vzhůru. Na pobřeží je jediné, co mu spolehlivě ubere ostří, garúa — vrstva stratů, která drží Limu měsíce v šedi. {count} nejvyšších hodnot se každou hodinu řadí znovu.",
+    "leadEmpty": "Peru v sobě má tři různá slunce: pobřeží pod mraky, sierru, kde dochází vzduch, a Amazonii na východě. Jakmile dorazí měření, budou tu Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima a Iquitos seřazeny podle UV indexu, od nejsilnějšího."
   },
   "uv-index-south-africa": {
     "title": "UV index v Jihoafrické republice — živý žebříček",

@@ -1783,13 +1783,37 @@
     "leadCity": "Najteže peludno opterećenje u Belgiji trenutačno je u gradu {city}, uz {value} zrnaca/m³. Krivci su obično breza i trave, a njihov pelud stiže s poljoprivrednih površina Condroza i s livada u dolini Sambre, prije nego što ardenske šume dodaju svoje. Koncentracije za svih {count} gradova preračunavaju se svakog sata.",
     "leadEmpty": "Je li peluda više u gradovima ili vani nad poljima? Čim stignu prve izmjerene koncentracije, Namur, Charleroi, Mons, Leuven i drugi bit će poredani od najtežeg opterećenja prema dolje."
   },
+  "pollen-denmark": {
+    "title": "Pelud u Danskoj — ljestvica koncentracija uživo",
+    "label": "Danska",
+    "metaTitle": "Pelud u Danskoj — najteže koncentracije uživo",
+    "metaDesc": "Ljestvica peluda uživo za Dansku: trave, breza i ono što vjetar donese preko tjesnaca, grad po grad i prebrojava se svaki sat.",
+    "leadCity": "{city} vodi dansku peludnu ljestvicu s {value} zrnaca/m³. Nigdje ovdje nije daleko do otvorene vode i nema uzvisina iza kojih bi se zaklonio, pa vjetar odlučuje mnogo: dobar dio brezova peluda koji se izbroji u danskom proljeću nikad nije izrastao u Danskoj, nego je došao preko tjesnaca iz Švedske ili s juga iz Njemačke. Trave vladaju ljetom, a od kolovoza godinu zatvara pelin. Svih {count} gradova preračunava se svaki sat.",
+    "leadEmpty": "Ravna, vjetrovita i okružena vodom, Danska uvozi dobar dio peluda koji udiše. Čim stignu mjerenja, Kopenhagen, Aarhus, Odense, Aalborg, Esbjerg, Randers i Roskilde bit će ovdje poredani od najtežeg opterećenja naniže."
+  },
+  "pollen-finland": {
+    "title": "Pelud u Finskoj — ljestvica koncentracija uživo",
+    "label": "Finska",
+    "metaTitle": "Pelud u Finskoj — gdje breza doseže vrhunac",
+    "metaDesc": "Ljestvica peluda uživo za Finsku: kratka i oštra nordijska sezona i opterećenja koja vjetar donese s jugoistoka, osvježava se svaki sat.",
+    "leadCity": "Najteži pelud Finske visi sada nad gradom {city}, uz {value} zrnaca/m³. Nordijska sezona počinje kasno i onda se stisne: čim prođe topljenje snijega, joha i breza mogu iz ničega doseći vrhunac u nekoliko dana, bez onog dugog i blagog uspona koji južnije ostavlja vremena za pripremu. Prijenos na velike udaljenosti ovdje znači više nego gotovo igdje — južno strujanje može podići brezov pelud iz baltičkih zemalja ili iz Rusije danima prije nego što se finsko drveće uopće otvori. {count} najviših vrijednosti osvježava se svaki sat.",
+    "leadEmpty": "Kratko nordijsko proljeće daje Finskoj kratku i oštru peludnu sezonu — a nekih godina ona stigne s vjetrom prije nego što su vlastita stabla zemlje spremna. Čim stignu mjerenja, Helsinki, Espoo, Tampere, Turku, Jyväskylä, Kuopio i Oulu bit će ovdje poredani od najtežeg opterećenja naniže."
+  },
   "pollen-france": {
-    "title": "Pelud u Francuskoj — ljestvica alergija uživo",
+    "title": "Pelud u Francuskoj — ljestvica koncentracija uživo",
     "label": "Francuska",
-    "metaTitle": "Pelud u Francuskoj — gdje je koncentracija najviša uživo",
-    "metaDesc": "Ljestvica peludi uživo za Francusku: gdje je alergijsko opterećenje trenutačno najveće, od doline Rhône dalje, osvježeno svakog sata.",
-    "leadCity": "Najveće opterećenje peludi u Francuskoj trenutačno ima {city}, uz {value} zrnaca/m³. Od doline Rhône do jugozapada, ova ljestvica uživo donosi {count} gradova s najviše peludi, uz osvježavanje svakog sata.",
-    "leadEmpty": "Gdje je u Francuskoj pelud trenutačno najgori — u dolini Rhône ili na jugozapadu? Čim stignu očitanja, ova ljestvica uživo slaže Lyon, Bordeaux, Toulouse, Pariz i druge gradove prema koncentraciji peludi."
+    "metaTitle": "Pelud u Francuskoj — čempres, breza i ambrozija Rhône",
+    "metaDesc": "Ljestvica peluda uživo za Francusku: tri sezone koje se preklapaju — provansalski čempres, sjeverna breza i ambrozija rhônskog koridora — svaki sat.",
+    "leadCity": "{city} nosi u ovom trenutku najteže peludno opterećenje Francuske, {value} zrnaca/m³. Francuska su zapravo tri alergijske sezone u jednoj zemlji: u Provansi čempres puni zrak već u veljači, u travnju breza uzima sjever i istok, a od kolovoza ambrozija koja je kolonizirala rhônski koridor oko Lyona i Valencea daje jednu od najtežih kasnoljetnih koncentracija zapadne Europe. Svih {count} gradova prebrojava se svaki sat.",
+    "leadEmpty": "Čempres u Provansi, breza na sjeveru, ambrozija niz Rhônu — francuski peludni kalendar rijetko ostavi miran mjesec. Čim stignu mjerenja, Lyon, Valence, Pariz, Bordeaux, Toulouse, Marseille i drugi bit će ovdje poredani od najtežeg opterećenja naniže."
+  },
+  "pollen-hungary": {
+    "title": "Pelud u Mađarskoj — ljestvica ambrozije uživo",
+    "label": "Mađarska",
+    "metaTitle": "Pelud u Mađarskoj — gdje je koncentracija ambrozije najviša",
+    "metaDesc": "Ljestvica peluda uživo za Mađarsku: koji gradovi Velike nizine i Karpatske kotline nose najteže opterećenje upravo sada, prebrojava se svaki sat.",
+    "leadCity": "Uz {value} zrnaca/m³, {city} nosi upravo sada najteže peludno opterećenje Mađarske. Nijedna zemlja u Europi ne živi s ambrozijom kao ova: rubovi njiva Velike nizine kriju najgušće sastojine ambrozije na kontinentu, a od sredine kolovoza Karpatska kotlina — zdjela zatvorena planinama sa svih strana — drži to opterećenje nad gradovima umjesto da ga prepusti vjetru. Joha i breza u ožujku te trave u lipnju popunjavaju ostatak kalendara. {count} najpogođenijih gradova prebrojava se svaki sat.",
+    "leadEmpty": "Preosjetljivost na ambroziju u Mađarskoj je raširenija nego gotovo igdje drugdje u Europi, a nizina koja je uzgaja počinje prašiti u kolovozu. Čim stignu mjerenja, Budimpešta, Szeged, Kecskemét, Debrecin, Pečuh, Győr i Miskolc bit će ovdje poredani od najtežeg opterećenja naniže."
   },
   "pollen-japan": {
     "title": "Pelud u Japanu — ljestvica alergija uživo",
@@ -1798,6 +1822,30 @@
     "metaDesc": "Peludna ljestvica uživo za Japan: gdje je opterećenje peludnom groznicom trenutačno najveće, dok pelud cedra i čempresa doseže vrhunac, osvježeno svakog sata.",
     "leadCity": "Najviše peludno opterećenje u Japanu trenutačno je u {city}, uz {value} zrnaca/m³. Dok pelud sugija (cedra) i hinokija (čempresa) preplavljuje zemlju, ova ljestvica uživo donosi {count} gradova s najgorim peludom i osvježava se svakog sata.",
     "leadEmpty": "Gdje je pelud u Japanu trenutačno najgori — u Kantu ili na zapadu? Čim stignu očitanja, ova ljestvica uživo poreda Tokio, Osaku, Nagoyu, Fukuoku i druge prema koncentraciji peluda."
+  },
+  "pollen-norway": {
+    "title": "Pelud u Norveškoj — ljestvica koncentracija uživo",
+    "label": "Norveška",
+    "metaTitle": "Pelud u Norveškoj — gdje je koncentracija sada najviša",
+    "metaDesc": "Ljestvica peluda uživo za Norvešku: kako se brezova sezona penje po obroncima dolina i koja mjesta nose najteže opterećenje u ovom trenutku.",
+    "leadCity": "Upravo sada najteže peludno opterećenje Norveške nosi {city}, {value} zrnaca/m³. Nadmorska visina ovdje radi ono što drugdje radi zemljopisna širina: breza cvate najprije u dnu Oslofjorda, a onda se tjedan za tjednom penje po obroncima dolina, pa mjesto uz vodu može biti prešlo vrhunac dok selo nekoliko stotina metara više u istoj dolini još nije počelo. U pojasu planinske breze na sjeveru sezona se proteže u srpanj. {count} najpogođenijih mjesta preračunava se svaki sat.",
+    "leadEmpty": "U Norveškoj se peludna sezona mjeri jednako u metrima nadmorske visine koliko i u tjednima kalendara. Čim stignu mjerenja, Oslo, Drammen, Kristiansand, Stavanger, Bergen, Trondheim i Tromsø bit će ovdje poredani od najtežeg opterećenja naniže."
+  },
+  "pollen-poland": {
+    "title": "Pelud u Poljskoj — ljestvica koncentracija uživo",
+    "label": "Poljska",
+    "metaTitle": "Pelud u Poljskoj — najviše koncentracije grad po grad",
+    "metaDesc": "Ljestvica peluda uživo za Poljsku: breza, trave i kontinentalni vjetar koji dodaje objema, grad po grad i osvježava se svaki sat.",
+    "leadCity": "Najteži pelud Poljske visi sada nad gradom {city}, uz {value} zrnaca/m³. Ovo je nizinska sezona i ide brzo: lijeska i joha otvaraju u veljači, breza uzima cijelu zemlju unutar dva travanjska tjedna, a trave drže Mazovsku i Velikopoljsku nizinu do kraja lipnja. Budući da prema istoku ništa ne stoji na putu, kontinentalno strujanje može položiti brezov pelud donesen preko granice povrh onoga što domaće drveće ionako ispušta. {count} najviših vrijednosti osvježava se svaki sat.",
+    "leadEmpty": "Poljsko proljeće dolazi naglo, a breza dolazi s njim. Čim stignu mjerenja, Varšava, Krakov, Łódź, Vroclav, Poznanj, Gdanjsk i Lublin bit će ovdje poredani od najtežeg peludnog opterećenja naniže."
+  },
+  "pollen-sweden": {
+    "title": "Pelud u Švedskoj — ljestvica brezove sezone uživo",
+    "label": "Švedska",
+    "metaTitle": "Pelud u Švedskoj — gdje je koncentracija breze najviša",
+    "metaDesc": "Ljestvica peluda uživo za Švedsku: brezov val koji putuje sa Skånea prema Norrlandu, grad po grad, prebrojava se svaki sat.",
+    "leadCity": "{city} nosi u ovom trenutku najteže peludno opterećenje Švedske, {value} zrnaca/m³. Nijedna vrsta ne odlučuje švedsku sezonu kao breza, a zemlja je dovoljno duga da istom valu cvatnje treba oko šest tjedana od Skånea do brezovih šuma Norrlanda: jug može biti gotov dok sjever još nije počeo. Trave slijede preko sredine ljeta, a južno strujanje nad Baltikom može isporučiti opterećenje koje ovdje nikad nije izraslo. {count} najviših vrijednosti presložuje se svaki sat.",
+    "leadEmpty": "Švedska peludna sezona putuje prema sjeveru, pa gdje udara najjače ovisi jednako o tjednu koliko i o mjestu. Čim stignu mjerenja, Malmö, Göteborg, Stockholm, Uppsala, Örebro, Sundsvall i Umeå bit će ovdje poredani od najtežeg opterećenja naniže."
   },
   "pollen-uk": {
     "title": "Pelud u Ujedinjenom Kraljevstvu — ljestvica alergija uživo",
@@ -2368,12 +2416,12 @@
     "leadEmpty": "Gdje su noći u Emiratima trenutačno najtoplije — na vlažnoj obali Zaljeva ili u pustinjskoj unutrašnjosti? Čim stignu mjerenja, ova ljestvica uživo poredat će Dubai, Abu Dhabi, Sharjah, Al Ain i druge po noćnom minimumu."
   },
   "uv-index-australia": {
-    "title": "UV indeks u Australiji — ljestvica uživo",
+    "title": "Australsko sunce — ljestvica UV indeksa uživo",
     "label": "Australija",
-    "metaTitle": "UV indeks u Australiji — gdje je sunce najjače uživo",
-    "metaDesc": "Ljestvica UV-a uživo za Australiju: gdje je sunce trenutačno najjače, od tropskog sjevera do unutrašnjosti, osvježeno svakog sata.",
-    "leadCity": "Najjači UV u Australiji trenutačno ima {city}, uz UV {value}. Pod žestokim australskim suncem, od tropskog sjevera do unutrašnjosti, ova ljestvica uživo donosi {count} gradova s najjačim UV-om, uz osvježavanje svakog sata.",
-    "leadEmpty": "Gdje je u Australiji UV trenutačno najjači — na tropskom sjeveru ili u unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo slaže Darwin, Brisbane, Perth, Alice Springs i druge prema UV indeksu."
+    "metaTitle": "UV indeks u Australiji — gdje sunce prži najjače",
+    "metaDesc": "Ljestvica UV-a uživo za Australiju: zašto sunce južnog ljeta mjeri više od europskog i koji gradovi stoje pod najjačim zračenjem.",
+    "leadCity": "Najoštrije ultraljubičasto zračenje Australije stoji u ovom trenutku nad gradom {city}, UV {value}. Ovdje se slažu tri stvari: južno ljeto pada u tjedne kad je Zemlja najbliže Suncu, ozonski stupac nad ovom polutkom tanji je od onoga nad Europom, a zrak koji dolazi iz unutrašnjosti gotovo da ne nosi industrijsku izmaglicu koja bi zraku raspršila. {count} najviših vrijednosti presložuje se svaki sat.",
+    "leadEmpty": "Australija svoje sunce mjeri u minutama do opeklina, a ne u satima sunčanja. Čim mjerenja stignu, Darwin, Cairns, Brisbane, Perth, Alice Springs i ostali bit će ovdje poredani po UV indeksu, od najžešćeg."
   },
   "uv-index-bolivia": {
     "title": "UV na visini u Boliviji — ljestvica uživo",
@@ -2384,12 +2432,12 @@
     "leadEmpty": "Malo je naseljenih mjesta tako visoko kao bolivijski altiplano, a iznad Zapadnih Kordiljera ostaje još manje zraka koji bi sunce otupio. El Alto, La Paz, Potosí, Sucre i Tarija popunit će ovu stranicu čim krenu očitanja, s najžešćim suncem na vrhu."
   },
   "uv-index-chile": {
-    "title": "UV indeks u Čileu — ljestvica uživo",
+    "title": "UV indeks u Čileu — od Atacame do Magallanesa",
     "label": "Čile",
-    "metaTitle": "UV indeks u Čileu — gdje je sunce najjače uživo",
-    "metaDesc": "Ljestvica UV-a uživo za Čile: gdje je sunce trenutačno najjače — među najvišim UV vrijednostima na Zemlji, od Atacame prema jugu — osvježeno svakog sata.",
-    "leadCity": "Najjači UV u Čileu trenutačno je u {city}, uz UV {value}. Pod snažnim andskim i atacamskim suncem — među najvišim UV vrijednostima na Zemlji — ova ljestvica uživo donosi {count} mjesta s najvišim UV-om i osvježava se svakog sata.",
-    "leadEmpty": "Gdje je UV u Čileu trenutačno najjači — u Atacami ili u središnjoj dolini? Čim stignu očitanja, ova ljestvica uživo poreda Antofagastu, Santiago, La Serenu, Aricu i druge prema UV indeksu."
+    "metaTitle": "UV indeks u Čileu — najjače sunce od Atacame prema jugu",
+    "metaDesc": "Ljestvica UV-a uživo za Čile: na sjeveru najviše ikad izmjereno ultraljubičasto zračenje pri tlu, na krajnjem jugu ozonska rupa — svaki sat.",
+    "leadCity": "Čile se proteže preko više od 4000 km zemljopisne širine, a upravo sada pod najjačim suncem cijelog tog raspona stoji {city}, uz UV indeks {value}. Atacama drži najviše ultraljubičasto zračenje ikad izmjereno pri Zemljinoj površini: visina, gotovo bezoblačno nebo i zrak toliko suh da gotovo ništa ne preostaje da zraku upije. Daleko na jugu djeluje obrnuti mehanizam — u proljeće se antarktička ozonska rupa može pomaknuti nad Magallanes i podići vrijednosti ondje gdje ih nitko ne očekuje. {count} najjačih presložuje se svaki sat.",
+    "leadEmpty": "Od altiplana do Magellanova prolaza Čile prolazi kroz gotovo svaki ultraljubičasti režim koji postoji. U trenutku kad mjerenja krenu, Arica, Iquique, Antofagasta, La Serena, Santiago i Punta Arenas bit će ovdje poredani po UV indeksu, od najžešćeg."
   },
   "uv-index-ecuador": {
     "title": "Ekvatorsko sunce u Ekvadoru — UV indeks uživo",
@@ -2400,12 +2448,20 @@
     "leadEmpty": "Koliko sunce danas radi nad sierrom? Čim stignu očitanja, ova stranica uživo slaže Quito, Ambato, Riobambu, Cuencu, Loju i druge gradove prema UV indeksu, s najjačim na vrhu."
   },
   "uv-index-new-zealand": {
-    "title": "UV indeks na Novom Zelandu — ljestvica uživo",
+    "title": "Novozelandsko sunce u čistom zraku — UV indeks uživo",
     "label": "Novi Zeland",
-    "metaTitle": "UV indeks na Novom Zelandu — gdje je sunce najjače uživo",
-    "metaDesc": "Ljestvica UV-a uživo za Novi Zeland: gdje je sunce trenutačno najjače — među najvišima na svijetu — osvježeno svakog sata.",
-    "leadCity": "Najjači UV na Novom Zelandu trenutačno ima {city}, uz UV {value}. Pod nekim od najčišćeg i najintenzivnijeg sunca na Zemlji, ova ljestvica uživo donosi {count} mjesta s najjačim UV-om, uz osvježavanje svakog sata.",
-    "leadEmpty": "Gdje je na Novom Zelandu UV trenutačno najjači — na sjeveru ili na alpskom jugu? Čim stignu očitanja, ova ljestvica uživo slaže Auckland, Christchurch, Napier, Nelson i druge prema UV indeksu."
+    "metaTitle": "UV indeks na Novom Zelandu — najjače sunce grad po grad",
+    "metaDesc": "Ljestvica UV-a uživo za Novi Zeland: čist zrak Južnog oceana, tanji ozonski sloj i alpska visina, grad po grad, svaki sat.",
+    "leadCity": "{city} nosi upravo sada najjače ultraljubičasto zračenje Novog Zelanda, uz UV indeks {value}. Ljetni vrhunci ovdje leže znatno iznad onoga što ista zemljopisna širina mjeri u Europi, a razlog je u onome čega nema: Južni ocean isporučuje zrak gotovo bez aerosola, ozonski sloj nad njim je tanji, a u Južnim Alpama visina i snijeg vraćaju drugu dozu odozdo. {count} najviših vrijednosti stoji ovdje i presložuje se svaki sat.",
+    "leadEmpty": "Upravo čist zrak razlog je zašto sunce ovdje tako grize — između Tasmanova mora i Pacifika malo je prašine ili izmaglice da ga otupi. Čim stignu mjerenja, Auckland, Napier, Nelson, Christchurch, Queenstown i drugi bit će poredani po UV indeksu, od najjačeg."
+  },
+  "uv-index-peru": {
+    "title": "UV u peruanskim Andama — indeks uživo",
+    "label": "Peru",
+    "metaTitle": "UV indeks u Peruu — sunce sierre na ljestvici uživo",
+    "metaDesc": "Ljestvica UV-a uživo za Peru: koliko teže radi sunce iznad 3000 m nego na obali zastrtoj maglom, grad po grad, provjerava se svaki sat.",
+    "leadCity": "{city} stoji upravo sada pod najjačim ultraljubičastim zračenjem u Peruu, uz UV indeks {value}. Zemlja leži dovoljno blizu ekvatora da podnevno sunce svakog mjeseca u godini stoji gotovo okomito, a sierra povrh toga oduzima trećinu atmosfere: Cusco, Juliaca i Puno leže iznad 3300 m u rijetkom i suhom zraku, a snježna polja zračenje vraćaju natrag prema gore. Na obali je jedino što mu pouzdano otupljuje oštricu garúa — sloj stratusa koji Limu mjesecima drži sivom. {count} najviših vrijednosti presložuje se svaki sat.",
+    "leadEmpty": "Peru u sebi drži tri različita sunca: obalu pod oblacima, sierru gdje ponestaje zraka i Amazoniju na istoku. Čim stignu mjerenja, Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima i Iquitos bit će ovdje poredani po UV indeksu, od najjačeg."
   },
   "uv-index-south-africa": {
     "title": "UV indeks u Južnoj Africi — ljestvica uživo",

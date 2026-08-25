@@ -1783,13 +1783,37 @@
     "leadCity": "Največjo obremenitev s cvetnim prahom v Belgiji ima ta hip {city}, in sicer {value} zrn/m³. Krivca sta običajno breza in trave, ki ju veter ponese s kmetijskega Condroza in z travnikov v dolini Sambre, preden svoje dodajo še ardenski gozdovi. Vrednosti za vseh {count} mest se preračunajo vsako uro.",
     "leadEmpty": "Kje je cvetnega prahu več — v mestih ali zunaj na poljih? Takoj ko prispejo prve meritve, bodo Namur, Charleroi, Mons, Leuven in drugi razvrščeni od največje obremenitve navzdol."
   },
+  "pollen-denmark": {
+    "title": "Cvetni prah na Danskem — lestvica koncentracij v živo",
+    "label": "Danska",
+    "metaTitle": "Cvetni prah na Danskem — najhujše koncentracije v živo",
+    "metaDesc": "Lestvica cvetnega prahu v živo za Dansko: trave, breza in tisto, kar veter prinese čez ožine, mesto za mestom in preračunano vsako uro.",
+    "leadCity": "{city} vodi dansko lestvico cvetnega prahu z {value} zrn/m³. Nikjer tu ni daleč do odprte vode in ni višin, za katere bi se skril, zato veter odloča veliko: dober del brezovega cvetnega prahu, ki se v danski pomladi našteje, na Danskem nikoli ni zrasel, ampak je prišel čez ožine iz Švedske ali z juga iz Nemčije. Trave vladajo poletju, od avgusta pa leto zapre pelin. Vseh {count} mest se preračuna vsako uro.",
+    "leadEmpty": "Ravna, vetrovna in obdana z vodo — Danska uvozi dober del cvetnega prahu, ki ga diha. Takoj ko pridejo meritve, bodo Kopenhagen, Aarhus, Odense, Aalborg, Esbjerg, Randers in Roskilde tu razvrščeni od najhujše obremenitve navzdol."
+  },
+  "pollen-finland": {
+    "title": "Cvetni prah na Finskem — lestvica koncentracij v živo",
+    "label": "Finska",
+    "metaTitle": "Cvetni prah na Finskem — kje breza doseže vrh",
+    "metaDesc": "Lestvica cvetnega prahu v živo za Finsko: kratka in ostra nordijska sezona ter obremenitve, ki jih veter prinese z jugovzhoda, posodobljeno vsako uro.",
+    "leadCity": "Najtežji cvetni prah Finske visi zdaj nad mestom {city}, pri {value} zrn/m³. Nordijska sezona se začne pozno in se nato stisne: ko odjenja taljenje snega, lahko jelša in breza iz nič dosežeta vrh v nekaj dneh, brez tistega dolgega in blagega vzpona, ki južneje pusti čas za pripravo. Prenos na velike razdalje tu šteje več kot skoraj kjer koli — južni tok lahko dvigne brezov cvetni prah iz baltskih držav ali iz Rusije dneve prej, preden se finska drevesa sploh odprejo. {count} najvišjih vrednosti se osveži vsako uro.",
+    "leadEmpty": "Kratka nordijska pomlad da Finski kratko in ostro sezono cvetnega prahu — nekatera leta pa ta pride z vetrom, preden so lastna drevesa države pripravljena. Takoj ko pridejo meritve, bodo Helsinki, Espoo, Tampere, Turku, Jyväskylä, Kuopio in Oulu tu razvrščeni od najhujše obremenitve navzdol."
+  },
   "pollen-france": {
-    "title": "Cvetni prah v Franciji — lestvica alergij v živo",
+    "title": "Cvetni prah v Franciji — lestvica koncentracij v živo",
     "label": "Francija",
-    "metaTitle": "Cvetni prah v Franciji — kje je vrednost najvišja v živo",
-    "metaDesc": "Živa lestvica cvetnega prahu za Francijo: kje je alergijska obremenitev trenutno najvišja, od doline Rhône navzven, posodobljena vsako uro.",
-    "leadCity": "Najvišja obremenitev s cvetnim prahom v Franciji je trenutno v mestu {city}, kjer znaša {value} zrn/m³. Od doline Rhône do jugozahoda ta živa lestvica prikazuje {count} mest z najhujšim cvetnim prahom in se posodablja vsako uro.",
-    "leadEmpty": "Kje je v Franciji cvetni prah trenutno najhujši — v dolini Rhône ali na jugozahodu? Ko prispejo meritve, ta živa lestvica razvrsti Lyon, Bordeaux, Toulouse, Pariz in druga mesta po količini cvetnega prahu."
+    "metaTitle": "Cvetni prah v Franciji — cipresa, breza in ambrozija ob Roni",
+    "metaDesc": "Lestvica cvetnega prahu v živo za Francijo: tri prekrivajoče se sezone — provansalska cipresa, severna breza in ambrozija rodanskega koridorja — vsako uro.",
+    "leadCity": "{city} nosi ta hip najhujšo obremenitev s cvetnim prahom v Franciji, {value} zrn/m³. Francija so pravzaprav tri alergijske sezone v eni državi: v Provansi cipresa napolni zrak že februarja, aprila breza vzame sever in vzhod, od avgusta pa ambrozija, ki je kolonizirala rodanski koridor okoli Lyona in Valencea, da eno najhujših poznopoletnih koncentracij zahodne Evrope. Vseh {count} mest se preračuna vsako uro.",
+    "leadEmpty": "Cipresa v Provansi, breza na severu, ambrozija po Roni navzdol — francoski koledar cvetnega prahu redko pusti miren mesec. Takoj ko pridejo meritve, bodo Lyon, Valence, Pariz, Bordeaux, Toulouse, Marseille in drugi tu razvrščeni od najhujše obremenitve navzdol."
+  },
+  "pollen-hungary": {
+    "title": "Cvetni prah na Madžarskem — lestvica ambrozije v živo",
+    "label": "Madžarska",
+    "metaTitle": "Cvetni prah na Madžarskem — kje je koncentracija ambrozije najvišja",
+    "metaDesc": "Lestvica cvetnega prahu v živo za Madžarsko: katera mesta Velike nižine in Karpatske kotline nosijo najhujšo obremenitev prav zdaj, preračunano vsako uro.",
+    "leadCity": "Največjo obremenitev s cvetnim prahom na Madžarskem ima ta hip {city}, in sicer {value} zrn/m³. Nobena država v Evropi ne živi z ambrozijo kot ta: robovi njiv Velike nižine skrivajo najgostejše sestoje pelinolistne ambrozije na celini, od sredine avgusta pa Karpatska kotlina — skleda, zaprta z gorami na vse strani — to obremenitev drži nad mesti, namesto da bi jo prepustila vetru. Jelša in breza marca ter trave junija zapolnijo preostanek koledarja. {count} najbolj prizadetih mest se preračuna vsako uro.",
+    "leadEmpty": "Preobčutljivost za ambrozijo je na Madžarskem bolj razširjena kot skoraj kjer koli drugje v Evropi, nižina, ki jo goji, pa začne prašiti avgusta. Takoj ko pridejo meritve, bodo Budimpešta, Szeged, Kecskemét, Debrecen, Pécs, Győr in Miskolc tu razvrščeni od najhujše obremenitve navzdol."
   },
   "pollen-japan": {
     "title": "Cvetni prah na Japonskem — lestvica alergij v živo",
@@ -1798,6 +1822,30 @@
     "metaDesc": "Lestvica cvetnega prahu za Japonsko v živo: kje je obremenitev s senenim nahodom trenutno največja, ko vrhunec dosega cvetni prah cedre in ciprese, posodobljeno vsako uro.",
     "leadCity": "Največ cvetnega prahu je na Japonskem trenutno v mestu {city}, pri {value} zrn/m³. Ko državo preplavlja cvetni prah cedre (sugi) in ciprese (hinoki), ta lestvica v živo našteje {count} mest z najhujšim cvetnim prahom in se posodablja vsako uro.",
     "leadEmpty": "Kje je japonski cvetni prah zdaj najhujši — v Kantu ali na zahodu? Ko prispejo meritve, ta lestvica v živo razvrsti Tokio, Osako, Nagojo, Fukuoko in druga mesta po koncentraciji cvetnega prahu."
+  },
+  "pollen-norway": {
+    "title": "Cvetni prah na Norveškem — lestvica koncentracij v živo",
+    "label": "Norveška",
+    "metaTitle": "Cvetni prah na Norveškem — kje je koncentracija zdaj najvišja",
+    "metaDesc": "Lestvica cvetnega prahu v živo za Norveško: kako se brezova sezona vzpenja po pobočjih dolin in kateri kraji nosijo najhujšo obremenitev ta hip.",
+    "leadCity": "Prav zdaj nosi najhujšo obremenitev s cvetnim prahom na Norveškem {city}, {value} zrn/m³. Nadmorska višina tu počne to, kar drugod počne zemljepisna širina: breza zacveti najprej v dnu Oslofjorda, nato pa se teden za tednom vzpenja po pobočjih dolin, tako da je kraj ob vodi lahko že prek vrha, medtem ko vas nekaj sto metrov višje v isti dolini še ni začela. V pasu gorske breze na severu se sezona razteza v julij. {count} najbolj prizadetih krajev se preračuna vsako uro.",
+    "leadEmpty": "Na Norveškem se sezona cvetnega prahu meri enako v višinskih metrih kot v koledarskih tednih. Takoj ko pridejo meritve, bodo Oslo, Drammen, Kristiansand, Stavanger, Bergen, Trondheim in Tromsø tu razvrščeni od najhujše obremenitve navzdol."
+  },
+  "pollen-poland": {
+    "title": "Cvetni prah na Poljskem — lestvica koncentracij v živo",
+    "label": "Poljska",
+    "metaTitle": "Cvetni prah na Poljskem — najvišje koncentracije mesto za mestom",
+    "metaDesc": "Lestvica cvetnega prahu v živo za Poljsko: breza, trave in celinski veter, ki doda obojemu, mesto za mestom in posodobljeno vsako uro.",
+    "leadCity": "Najtežji cvetni prah Poljske visi zdaj nad mestom {city}, pri {value} zrn/m³. To je nižinska sezona in gre hitro: leska in jelša odpreta februarja, breza vzame vso državo v dveh aprilskih tednih, trave pa držijo Mazovsko in Velikopoljsko nižino do konca junija. Ker proti vzhodu nič ne stoji na poti, lahko celinski tok položi brezov cvetni prah, prinesen izza meje, na to, kar domača drevesa itak spuščajo. {count} najvišjih vrednosti se osveži vsako uro.",
+    "leadEmpty": "Poljska pomlad pride naenkrat, breza pa pride z njo. Takoj ko pridejo meritve, bodo Varšava, Krakov, Łódź, Vroclav, Poznanj, Gdansk in Lublin tu razvrščeni od najhujše obremenitve s cvetnim prahom navzdol."
+  },
+  "pollen-sweden": {
+    "title": "Cvetni prah na Švedskem — lestvica brezove sezone v živo",
+    "label": "Švedska",
+    "metaTitle": "Cvetni prah na Švedskem — kje je koncentracija breze najvišja",
+    "metaDesc": "Lestvica cvetnega prahu v živo za Švedsko: brezov val, ki potuje od Skåneja proti Norrlandu, mesto za mestom, preračunano vsako uro.",
+    "leadCity": "{city} nosi ta hip najhujšo obremenitev s cvetnim prahom na Švedskem, {value} zrn/m³. Nobena drevesna vrsta ne odloča švedske sezone kot breza, država pa je dovolj dolga, da isti val cvetenja potrebuje kakih šest tednov od Skåneja do brezovih gozdov Norrlanda: jug je lahko že opravil, ko sever še ni začel. Trave sledijo čez sredino poletja, južni tok nad Baltikom pa lahko dostavi obremenitev, ki tu nikoli ni zrasla. {count} najvišjih vrednosti se vsako uro razvrsti na novo.",
+    "leadEmpty": "Švedska sezona cvetnega prahu potuje proti severu, zato je odvisno enako od tedna kot od kraja, kje udari najmočneje. Takoj ko pridejo meritve, bodo Malmö, Göteborg, Stockholm, Uppsala, Örebro, Sundsvall in Umeå tu razvrščeni od najhujše obremenitve navzdol."
   },
   "pollen-uk": {
     "title": "Cvetni prah v Združenem kraljestvu — lestvica alergij v živo",
@@ -2368,12 +2416,12 @@
     "leadEmpty": "Kje so noči v Emiratih zdaj najtoplejše — na vlažni obali Zaliva ali v puščavski notranjosti? Takoj ko pridejo meritve, ta lestvica v živo razvrsti Dubaj, Abu Dabi, Šardžo, Al Ain in druge po nočnem minimumu."
   },
   "uv-index-australia": {
-    "title": "UV-indeks v Avstraliji — lestvica v živo",
+    "title": "Avstralsko sonce — lestvica UV-indeksa v živo",
     "label": "Avstralija",
-    "metaTitle": "UV-indeks v Avstraliji — kje je sonce najmočnejše v živo",
-    "metaDesc": "Živa lestvica UV za Avstralijo: kje je sonce trenutno najmočnejše, od tropskega severa do notranjosti, posodobljena vsako uro.",
-    "leadCity": "Najmočnejše UV-sevanje v Avstraliji je trenutno v mestu {city}, kjer znaša UV {value}. Pod žgočim avstralskim soncem, od tropskega severa do notranjosti, ta živa lestvica prikazuje {count} mest z najvišjim UV in se posodablja vsako uro.",
-    "leadEmpty": "Kje je v Avstraliji UV trenutno najmočnejši — na tropskem severu ali v notranjosti? Ko prispejo meritve, ta živa lestvica razvrsti Darwin, Brisbane, Perth, Alice Springs in druga mesta po UV-indeksu."
+    "metaTitle": "UV-indeks v Avstraliji — kje sonce žge najhuje",
+    "metaDesc": "Lestvica UV v živo za Avstralijo: zakaj sonce južnega poletja meri višje od evropskega in katera mesta stojijo pod najmočnejšim sevanjem.",
+    "leadCity": "Najostrejše ultravijolično sevanje Avstralije stoji ta hip nad mestom {city}, UV {value}. Tu se seštejejo tri stvari: južno poletje pade v tedne, ko je Zemlja najbliže Soncu, ozonski stolpec nad to poloblo je tanjši od tistega nad Evropo, zrak, ki prihaja iz notranjosti, pa skoraj ne nosi industrijske meglice, ki bi žarek razpršila. {count} najvišjih vrednosti se vsako uro razvrsti na novo.",
+    "leadEmpty": "Avstralija svoje sonce meri v minutah do opekline, ne v urah sončnega obsevanja. Takoj ko meritve pridejo, bodo Darwin, Cairns, Brisbane, Perth, Alice Springs in ostali tu razvrščeni po UV-indeksu, od najhujšega."
   },
   "uv-index-bolivia": {
     "title": "UV v višinah Bolivije — lestvica v živo",
@@ -2384,12 +2432,12 @@
     "leadEmpty": "Le malo naseljenih krajev leži tako visoko kot bolivijski altiplano, nad Zahodno Kordiljero pa je zraka, ki bi otopil sonce, še manj. El Alto, La Paz, Potosí, Sucre in Tarija napolnijo to stran takoj, ko se začnejo meritve, najostrejše sonce najprej."
   },
   "uv-index-chile": {
-    "title": "Indeks UV v Čilu — lestvica v živo",
+    "title": "UV-indeks v Čilu — od Atacame do Magallanesa",
     "label": "Čile",
-    "metaTitle": "Indeks UV v Čilu — kje je sonce najmočnejše v živo",
-    "metaDesc": "Lestvica indeksa UV za Čile v živo: kje je sonce trenutno najmočnejše — med najvišjimi vrednostmi UV na svetu, od Atacame proti jugu — posodobljeno vsako uro.",
-    "leadCity": "Najmočnejši UV je v Čilu ta hip v mestu {city}, pri UV {value}. Pod močnim andskim in atacamskim soncem — med najvišjimi vrednostmi UV na svetu — ta lestvica v živo našteje {count} krajev z najvišjim UV in se posodablja vsako uro.",
-    "leadEmpty": "Kje je čilski UV zdaj najmočnejši — v Atacami ali v osrednji dolini? Ko prispejo meritve, ta lestvica v živo razvrsti Antofagasto, Santiago, La Sereno, Arico in druga mesta po indeksu UV."
+    "metaTitle": "UV-indeks v Čilu — najmočnejše sonce od Atacame proti jugu",
+    "metaDesc": "Lestvica UV v živo za Čile: na severu najvišje kdaj izmerjeno ultravijolično sevanje pri tleh, na skrajnem jugu ozonska luknja — vsako uro.",
+    "leadCity": "Čile se razteza čez več kot 4000 km zemljepisne širine in prav zdaj stoji pod najmočnejšim soncem celotnega tega razpona {city}, pri UV-indeksu {value}. Atacama drži najvišje ultravijolično sevanje, kdaj izmerjeno pri Zemljinem površju: višina, skoraj brezoblačno nebo in zrak tako suh, da skoraj nič ne ostane, kar bi žarek vpilo. Daleč na jugu deluje obrnjeni mehanizem — spomladi se antarktična ozonska luknja lahko premakne nad Magallanes in dvigne vrednosti tam, kjer jih nihče ne pričakuje. {count} najmočnejših se vsako uro razvrsti na novo.",
+    "leadEmpty": "Od altiplana do Magellanovega preliva gre Čile skozi skoraj vsak ultravijolični režim, ki obstaja. V trenutku, ko se meritve začnejo, bodo Arica, Iquique, Antofagasta, La Serena, Santiago in Punta Arenas tu razvrščeni po UV-indeksu, od najhujšega."
   },
   "uv-index-ecuador": {
     "title": "Ekvatorsko sonce v Ekvadorju — indeks UV v živo",
@@ -2400,12 +2448,20 @@
     "leadEmpty": "Kako močno danes dela sonce nad sierro? Takoj ko prispejo meritve, ta stran v živo razvrsti Quito, Ambato, Riobambo, Cuenco, Lojo in druga mesta po indeksu UV, najmočnejše na vrhu."
   },
   "uv-index-new-zealand": {
-    "title": "UV-indeks na Novi Zelandiji — lestvica v živo",
+    "title": "Novozelandsko sonce v čistem zraku — UV-indeks v živo",
     "label": "Nova Zelandija",
-    "metaTitle": "UV-indeks na Novi Zelandiji — kje je sonce najmočnejše v živo",
-    "metaDesc": "Živa lestvica UV za Novo Zelandijo: kje je sonce trenutno najmočnejše — med najvišjimi vrednostmi UV na svetu — posodobljena vsako uro.",
-    "leadCity": "Najmočnejše UV-sevanje na Novi Zelandiji je trenutno v mestu {city}, kjer znaša UV {value}. Pod nekaterimi najčistejšimi in najintenzivnejšimi sončnimi žarki na Zemlji ta živa lestvica prikazuje {count} krajev z najvišjim UV in se posodablja vsako uro.",
-    "leadEmpty": "Kje je na Novi Zelandiji UV trenutno najmočnejši — na severu ali v alpskem jugu? Ko prispejo meritve, ta živa lestvica razvrsti Auckland, Christchurch, Napier, Nelson in druga mesta po UV-indeksu."
+    "metaTitle": "UV-indeks na Novi Zelandiji — najmočnejše sonce mesto za mestom",
+    "metaDesc": "Lestvica UV v živo za Novo Zelandijo: čist zrak Južnega oceana, tanjša ozonska plast in alpska višina, mesto za mestom, vsako uro.",
+    "leadCity": "{city} nosi prav zdaj najmočnejše ultravijolično sevanje Nove Zelandije, pri UV-indeksu {value}. Poletni vrhovi tu ležijo občutno nad tistim, kar meri ista zemljepisna širina v Evropi, razlog pa je v tem, česar ni: Južni ocean dostavlja zrak skoraj brez aerosolov, ozonska plast nad njim je tanjša, v Južnih Alpah pa višina in sneg vračata drugo dozo od spodaj. {count} najvišjih vrednosti stoji tukaj in se vsako uro razvrsti na novo.",
+    "leadEmpty": "Prav čist zrak je razlog, da sonce tu tako grize — med Tasmanovim morjem in Pacifikom je malo prahu ali meglice, ki bi ga otopila. Takoj ko pridejo meritve, bodo Auckland, Napier, Nelson, Christchurch, Queenstown in drugi razvrščeni po UV-indeksu, od najmočnejšega."
+  },
+  "uv-index-peru": {
+    "title": "UV v perujskih Andih — indeks v živo",
+    "label": "Peru",
+    "metaTitle": "UV-indeks v Peruju — sonce sierre na lestvici v živo",
+    "metaDesc": "Lestvica UV v živo za Peru: koliko trše dela sonce nad 3000 m kot na z meglo zastrti obali, mesto za mestom, preverjeno vsako uro.",
+    "leadCity": "{city} stoji prav zdaj pod najmočnejšim ultravijoličnim sevanjem v Peruju, pri UV-indeksu {value}. Država leži dovolj blizu ekvatorja, da opoldansko sonce v vsakem mesecu leta stoji skoraj navpično, sierra pa vrh tega odvzame še tretjino ozračja: Cusco, Juliaca in Puno ležijo nad 3300 m v redkem in suhem zraku, snežišča pa sevanje odbijajo nazaj navzgor. Na obali je edino, kar mu zanesljivo otopi ost, garúa — plast stratusov, ki Limo mesece drži v sivini. {count} najvišjih vrednosti se vsako uro razvrsti na novo.",
+    "leadEmpty": "Peru v sebi nosi tri različna sonca: obalo pod oblaki, sierro, kjer zmanjka zraka, in Amazonijo na vzhodu. Takoj ko pridejo meritve, bodo Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima in Iquitos tu razvrščeni po UV-indeksu, od najmočnejšega."
   },
   "uv-index-south-africa": {
     "title": "Indeks UV v Južni Afriki — lestvica v živo",
