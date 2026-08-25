@@ -942,7 +942,7 @@ const d: BlurbDict = {
   "Elaphiti car-free isle": "Île sans voiture des Élaphites",
   "Elbe cathedral capital": "Capitale à la cathédrale sur l'Elbe",
   "Elbrus off-piste": "Hors-piste de l'Elbrouz",
-  "Electronics megahub": "Mégapôle de l'électronique",
+  "Electronics megahub": "Mégapole de l'électronique",
   "Electronics zone": "Zone de l'électronique",
   "Elegant central-coast bay": "Baie élégante de la côte centrale",
   "Elegant coast": "Côte élégante",

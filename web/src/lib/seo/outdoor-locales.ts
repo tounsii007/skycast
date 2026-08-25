@@ -819,7 +819,7 @@ export const OUTDOOR_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "outdoor.metaDesc": `{city}, {country} dışarıda olmak için hava güzel mi? Yürüyüş, koşu, bisiklet, kamp ve mangal için canlı açık hava aktivite puanları ve haftanın en iyi günü.`,
     "outdoor.home": `Ana sayfa`,
     "outdoor.crumb": `Açık hava`,
-    "outdoor.h1": `Açık hava hava durumu puanı – {city}, {country}`,
+    "outdoor.h1": `Açık hava aktivite puanı – {city}, {country}`,
     "outdoor.h1Fallback": `Açık hava için hava durumu – {city}, {country}`,
     "outdoor.unavailable": `Canlı veriler geçici olarak kullanılamıyor. Lütfen birazdan yenileyin.`,
     "outdoor.summary": `{city}, {country} şu anki açık hava koşulları. Bugün en iyi puanı {top} alıyor – {topScore}/100 ({band}). Yürüyüş, koşu, bisiklet, kamp ve mangal için canlı puanlar; her biri için haftanın en iyi günüyle birlikte.`,

@@ -615,7 +615,7 @@ export const BLURB_NB: Record<string, string> = {
   "Carthage capital": "Kartago-hovedstad",
   "Casablanca-Rabat surf sands": "Casablanca-Rabat surfesand",
   "Casamance palm coast": "Casamance palmekyst",
-  "Casapueblo headland cove": "Casapueblo neset-bukt",
+  "Casapueblo headland cove": "Bukt ved Casapueblo-neset",
   "Cascading lakes": "Kaskadeinnsjøer",
   "Casino peninsula": "Kasinohalvøy",
   "Caspian lagoon-port beach": "Kaspisk lagunehavnstrand",

@@ -862,7 +862,7 @@ const d: BlurbDict = {
   "Dolphin-coast tidal pool": "Delfiinirannikon vuorovesiallas",
   "Dolphin-dive far south": "Delfiinisukelluksen kaukainen etelä",
   "Donegal surf beach": "Donegalin surffiranta",
-  "Double-reef snorkel": "Kaksoisriuttan snorklaus",
+  "Double-reef snorkel": "Kaksoisriutan snorklaus",
   "Dragon Valley": "Lohikäärmelaakso",
   "Dramatic cliff cove": "Näyttävä jyrkännepoukama",
   "Drive-on Jutland sand": "Autoiltava Jyllannin hiekka",

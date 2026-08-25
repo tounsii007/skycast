@@ -3794,7 +3794,7 @@ const d: BlurbDict = {
   "Quietest honeymoon Gili": "Самый тихий Гили для медового месяца",
   "Mushroom-bay day-trip isle": "Грибная бухта для однодневной поездки",
   "Blue-lagoon cliff-jump islet": "Голубая лагуна и прыжки со скал",
-  "Cliff-backed Bukit surf sand": "Серф-пляж Букит под скалами",
+  "Cliff-backed Bukit surf sand": "Сёрф-пляж Букит под скалами",
   "White-cliff Ungasan cove": "Бухта Унгасан у белых скал",
   "Lombok west-coast resort strand": "Курортный пляж западного Ломбока",
   "South-Sulawesi white-sand tip": "Белопесчаный мыс южного Сулавеси",

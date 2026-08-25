@@ -3122,7 +3122,7 @@ export const BLURB_FI: Record<string, string> = {
   "Upscale pine-and-dune beach": "Ylellinen mänty- ja dyyniranta",
   "Ural heavy industry": "Uralin raskas teollisuus",
   "Ural metallurgy": "Uralin metallurgia",
-  "Urban reef-sheltered city beach": "Riuttan suojaama kaupunkiranta",
+  "Urban reef-sheltered city beach": "Riutan suojaama kaupunkiranta",
   "Vaal steel triangle": "Vaalin teräskolmio",
   "Vancouver-Island surf": "Vancouverinsaaren surffi",
   "Vast dune surf strand": "Laaja dyynisurffiranta",

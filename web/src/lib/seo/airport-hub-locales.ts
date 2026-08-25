@@ -34,7 +34,7 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
       "Aktuelles Wetter an Flughäfen weltweit: Flugkategorie (VFR/MVFR/IFR/LIFR), Wolkenuntergrenze, Sicht, Wind und das jüngste METAR — nach Land sortiert.",
     countryMetaTitle: "Flughafenwetter in {country} — Flugkategorie",
     countryMetaDesc:
-      "Aktuelles Wetter an allen Flüghäfen in {country}: Flugkategorie (VFR/MVFR/IFR/LIFR), Wolkenuntergrenze, Sicht, Wind und das jüngste METAR.",
+      "Aktuelles Wetter an allen Flughäfen in {country}: Flugkategorie (VFR/MVFR/IFR/LIFR), Wolkenuntergrenze, Sicht, Wind und das jüngste METAR.",
   },
   es: {
     hubMetaTitle: "Tiempo en aeropuertos: categoría y METAR",

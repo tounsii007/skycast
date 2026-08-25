@@ -3454,7 +3454,7 @@ export const BLURB_LV: Record<string, string> = {
   "Slopes above Delphi": "Nogāzes virs Delphi",
   "Bursa mountain resort": "Bursa kalnu kūrorts",
   "Erzurum steep pistes": "Erzurum stāvās trases",
-  "Portes du Soleil border": "Portes du Soleil robeza",
+  "Portes du Soleil border": "Portes du Soleil robeža",
   "Family Portes du Soleil": "Ģimenes Portes du Soleil",
   "Via Lattea gateway": "Via Lattea vārti",
   "Franco-Italian sunshine": "Franču un itāļu saule",

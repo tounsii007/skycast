@@ -2051,7 +2051,7 @@ export const BLURB_DA: Record<string, string> = {
   "Oulu resort shore": "Oulu feriekyst",
   "Outback record heat": "Rekordhede i outbacken",
   "Outer-Banks lighthouse coast": "Fyrtårnskyst ved Outer Banks",
-  "POSCO steel": "POSCO-staal",
+  "POSCO steel": "POSCO-stål",
   "Pacific bay classic": "Stillehavsbugt-klassiker",
   "Pacific fishing bay": "Stillehavsfiskerbugt",
   "Pacific pier town": "Stillehavs-moleby",

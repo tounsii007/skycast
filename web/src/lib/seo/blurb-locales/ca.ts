@@ -344,7 +344,7 @@ const d: BlurbDict = {
   "Bahamian island capital": "Capital insular de les Bahames",
   "Bahia car-free isle": "Illa sense cotxes de Bahia",
   "Bahia surf & jungle": "Surf i selva a Bahia",
-  "Baja surf pueblo": "Poble de surf de la Baixa California",
+  "Baja surf pueblo": "Poble de surf de la Baixa Califòrnia",
   "Bald Mountain": "Muntanya Pelada",
   "Balearic blue": "Blau balear",
   "Balearic calas": "Cales balears",

@@ -640,7 +640,7 @@ export const UV_PS_LOCALES: Record<string, Record<string, string>> = {
     "uv.hubMetaDesc": "UV-indeksprognose for et hvilket som helst sted i verden: UV-indekset nu, dagens top og tidspunkt, solbeskyttelsesvinduet og en 7-dages prognose med daglige maksimumværdier og WHO's farvebånd.",
     "uv.hubH1": "UV-indeks verden over",
     "uv.hubTagline": "UV-indeks, top, beskyttelsesvindue og 7-dages udsigt for ethvert sted på Jorden.",
-    "uv.unavailable": "UV-indeksdata er midlertidigt utilgængelige. Opdatér om et øjeblik.",
+    "uv.unavailable": "UV-indeksdata er midlertidigt utilgængelige. Opdater om et øjeblik.",
     "uv.summary": "UV-indekset er {uv} – {band} – lige nu, med en top på {peak} omkring {time} i dag. Beskyttelsesvinduet og 7-dages udsigten finder du nedenfor.",
     "uv.nowHeading": "UV-indeks nu",
     "uv.band.low": "Lavt",
