@@ -359,6 +359,14 @@
     "leadCity": "La plus longue période sèche du Chili se joue à {city}, avec {value} jours depuis la dernière vraie pluie. Aucun pays n'étire ainsi son gradient de pluie : au nord, l'Atacama peut passer des années entre deux averses, Santiago dépend d'une poignée de fronts d'hiver et Valdivia reçoit plus de deux mètres par an, si bien que quinze jours secs sont anodins à un bout de la carte et inquiétants à l'autre. {count} villes classées par jours sans pluie.",
     "leadEmpty": "Le Chili central accumule un déficit de pluie depuis 2010, la plus longue sécheresse de ses relevés, et les retenues qui alimentent Santiago ne se sont pas remplies depuis. Dès que les relevés arrivent, ce classement suit la période en cours ville par ville, en comptant les jours depuis le dernier millimètre."
   },
+  "dry-spell-india": {
+    "title": "Sécheresse en Inde — classement en direct",
+    "label": "Inde",
+    "metaTitle": "Sécheresse en Inde — la plus longue période sans pluie",
+    "metaDesc": "Classement de la sécheresse en direct pour l'Inde : où il n'a pas plu depuis le plus longtemps, du Thar et de l'ombre pluviométrique du Deccan à la plaine du Gange, mis à jour chaque heure.",
+    "leadCity": "La plus longue période sèche de l'Inde se joue à {city}, avec {value} jours depuis la dernière vraie pluie. Pendant les mois de mousson, cet indicateur mesure en réalité la pause : le talweg de mousson remonte vers le piémont himalayen, la plaine reste muette une semaine ou plus, et une pause au mauvais moment du calendrier des semis suffit à transformer une saison normale en saison perdue. {count} villes classées par jours sans pluie.",
+    "leadEmpty": "À l'été 2016, la ville de Latur, au Marathwada, s'est fait livrer son eau potable par train, après deux moussons faibles d'affilée qui avaient vidé les retenues du Deccan. Dès que les relevés arrivent, ce classement suit la période en cours ville par ville, en comptant les jours depuis le dernier millimètre."
+  },
   "dry-spell-iran": {
     "title": "Sécheresse en Iran — classement en direct",
     "label": "Iran",
@@ -574,6 +582,22 @@
     "metaDesc": "Classement des visibilités en direct pour l'Italie, où le brouillard hivernal de la plaine du Pô est assez dense pour fermer les autoroutes : le plus bouché en tête.",
     "leadCity": "En Italie, personne ne voit moins loin qu'à {city} à cette heure : la visibilité y est tombée à {valueKm} km. La plaine du Pô piège l'air humide entre les Alpes et les Apennins des jours durant, de Turin à Milan et Bologne jusqu'aux lagunes de Vénétie, et {count} villes sont classées ci-dessous, retriées chaque heure.",
     "leadEmpty": "Jusqu'où le brouillard remonte-t-il la plaine du Pô aujourd'hui — jusqu'à Turin, ou seulement la Vénétie ? Quand les relevés de visibilité arriveront, ce classement placera Milan, Bologne, Turin, Venise et Parme dans l'ordre, du plus bouché au plus dégagé."
+  },
+  "fog-namibia": {
+    "title": "Brouillard en Namibie — classement des visibilités",
+    "label": "Namibie",
+    "metaTitle": "Brouillard en Namibie — la plus faible visibilité du moment",
+    "metaDesc": "Où la Namibie est dans le brouillard en ce moment : classement des visibilités en direct, de Walvis Bay à la Côte des Squelettes, actualisé chaque heure.",
+    "leadCity": "La visibilité est tombée à {valueKm} km à {city}, la plus mauvaise de toute la Namibie en ce moment. Le froid courant de Benguela refroidit l'air au-dessus du Namib jusqu'à la condensation, et le banc qui se forme remonte de plusieurs dizaines de kilomètres dans les terres pendant la nuit — la seule eau sur laquelle les dunes puissent compter, et la raison pour laquelle les coléoptères d'ici boivent sur leur propre dos — avant que le soleil ne le dissipe ; {count} lieux sont classés ici et le tableau est reconstruit chaque heure.",
+    "leadEmpty": "Le brouillard tient-il aujourd'hui sur la côte, à Walvis Bay et Swakopmund, ou a-t-il gagné l'intérieur au-dessus des dunes ? Dès l'arrivée des relevés de visibilité, ce classement trie Walvis Bay, Swakopmund, Lüderitz, Henties Bay et Windhoek, du plus bouché au plus dégagé."
+  },
+  "fog-peru": {
+    "title": "Brouillard au Pérou — classement des visibilités",
+    "label": "Pérou",
+    "metaTitle": "Brouillard au Pérou — la plus faible visibilité du moment",
+    "metaDesc": "Où le Pérou est dans le brouillard en ce moment : classement des visibilités en direct, de Lima au désert du nord, actualisé chaque heure.",
+    "leadCity": "La visibilité est tombée à {valueKm} km à {city}, la plus mauvaise de tout le Pérou en ce moment. De mai à novembre, le froid courant de Humboldt maintient un couvercle de stratus sur la côte : c'est la garúa, qui grise Lima des mois durant et arrose les collines des lomas sans jamais vraiment pleuvoir. {count} lieux sont classés ici et le tableau est reconstruit chaque heure.",
+    "leadEmpty": "La garúa est-elle sur Lima aujourd'hui, ou a-t-elle remonté vers Trujillo et Chiclayo ? Dès l'arrivée des relevés de visibilité, ce classement trie Lima, Callao, Trujillo, Chimbote et Ica, du plus bouché au plus dégagé."
   },
   "fog-uae": {
     "title": "Brouillard aux Émirats arabes unis — classement des visibilités",
@@ -1712,12 +1736,12 @@
     "leadEmpty": "Où l'air est-il le plus lourd en Inde en ce moment — sur les côtes ou dans la plaine indo-gangétique ? Dès l'arrivée des relevés, ce classement en direct trie Bombay, Calcutta, Chennai, Kochi et d'autres par point de rosée."
   },
   "mugginess-japan": {
-    "title": "Air lourd au Japon — classement humidité en direct",
+    "title": "Air lourd au Japon — classement du point de rosée en direct",
     "label": "Japon",
-    "metaTitle": "Air lourd au Japon — où l'atmosphère est la plus étouffante en direct",
-    "metaDesc": "Classement de l'air lourd en direct pour le Japon : où l'atmosphère est la plus étouffante en ce moment, selon le point de rosée, actualisé chaque heure.",
-    "leadCity": "L'endroit le plus moite du Japon est actuellement {city}, avec un point de rosée de {value} °C. Durant l'été japonais poisseux, ce classement en direct recense les {count} villes où l'air est le plus étouffant, actualisé chaque heure.",
-    "leadEmpty": "Où l'air est-il le plus lourd au Japon en ce moment — dans la plaine du Kanto ou dans l'ouest ? Dès l'arrivée des relevés, ce classement en direct trie Tokyo, Osaka, Nagoya, Fukuoka et d'autres par point de rosée."
+    "metaTitle": "Air lourd au Japon — où l'air pèse le plus",
+    "metaDesc": "Classement du point de rosée en direct pour le Japon : où l'air est le plus étouffant en ce moment, des pluies du tsuyu aux nuits de fin d'été que la mer garde tièdes, mis à jour chaque heure.",
+    "leadCity": "Nulle part au Japon l'air n'est aussi lourd qu'à {city} en ce moment, avec un point de rosée de {value} °C. Le pays est moite parce qu'il est cerné : l'anticyclone du Pacifique pousse vers le nord un air saturé au-dessus du Kuroshio, et même la côte de la mer du Japon, où le foehn assèche l'air en franchissant les montagnes, voit le courant chaud de Tsushima refermer les nuits. {count} villes, reclassées chaque heure.",
+    "leadEmpty": "Si « mushiatsui » est un mot distinct de « atsui », ce n'est pas un hasard : ce qui empêche de dormir en août au Japon, c'est le point de rosée et non le thermomètre, et la mer le maintient haut longtemps après la fin des pluies du tsuyu. Dès que les relevés arrivent, ce classement en direct place Tokyo, Osaka, Nagoya, Fukuoka et d'autres selon la lourdeur de l'air."
   },
   "mugginess-panama": {
     "title": "Air lourd au Panama — classement du point de rosée en direct",
@@ -1726,6 +1750,14 @@
     "metaDesc": "Classement du point de rosée en direct pour le Panama : où l'atmosphère est la plus étouffante en ce moment, du rivage du golfe de Panama aux basses terres d'Azuero, actualisé chaque heure.",
     "leadCity": "L'air du Panama est le plus lourd à {city}, avec un point de rosée de {value} °C. Le point de rosée mesure l'humidité que l'air retient réellement — cette sensation poisseuse que l'humidité relative dissimule — et il ne faiblit que lorsque les alizés de la saison sèche balaient l'Arco Seco. Ce classement couvre les {count} villes où l'air est le plus étouffant, actualisé chaque heure.",
     "leadEmpty": "Quel littoral est le plus lourd — le rivage du golfe de Panama ou les basses terres plus sèches d'Azuero ? Dès l'arrivée des relevés, ce classement trie Panama, Chitré, Las Tablas, Aguadulce et Penonomé par point de rosée."
+  },
+  "mugginess-philippines": {
+    "title": "Air lourd aux Philippines — classement du point de rosée en direct",
+    "label": "Philippines",
+    "metaTitle": "Air lourd aux Philippines — où l'air pèse le plus",
+    "metaDesc": "Classement du point de rosée en direct pour les Philippines : où l'air est le plus étouffant en ce moment, des mois de habagat au répit de l'amihan, mis à jour chaque heure.",
+    "leadCity": "Nulle part aux Philippines l'air n'est aussi lourd qu'à {city} en ce moment, avec un point de rosée de {value} °C. La mer qui entoure l'archipel reste presque à température du corps toute l'année : l'air arrive donc déjà chargé et le point de rosée bouge à peine ; ce qui change, c'est le vent qui le porte — le habagat tire de l'air saturé de la mer de Chine méridionale, tandis que l'amihan est la seule saison à offrir à Luçon des nuits vraiment plus sèches. {count} villes, reclassées chaque heure.",
+    "leadEmpty": "La PAGASA alerte sur l'indice de chaleur plutôt que sur la température, car ce sont 34 °C avec un point de rosée autour de 25 °C qui font rentrer les gens chez eux. Dès que les relevés arrivent, ce classement en direct place Manille, Cebu, Davao, Zamboanga et d'autres selon la lourdeur de l'air."
   },
   "mugginess-singapore": {
     "title": "Air lourd à Singapour — point de rosée en direct",
@@ -1752,12 +1784,12 @@
     "leadEmpty": "Quel coin de Taïwan est le plus oppressant ce soir — la plaine de Chianan ou le bassin de Taichung ? Dès l'arrivée des relevés de point de rosée, ce classement en direct trie Kaohsiung, Tainan, Chiayi, Taichung et d'autres selon la lourdeur de l'air."
   },
   "mugginess-thailand": {
-    "title": "Air lourd en Thaïlande — classement humidité en direct",
+    "title": "Air lourd en Thaïlande — classement du point de rosée en direct",
     "label": "Thaïlande",
-    "metaTitle": "Air lourd en Thaïlande — où l'atmosphère est la plus étouffante en direct",
-    "metaDesc": "Classement de l'air lourd en direct pour la Thaïlande : où l'atmosphère est la plus étouffante en ce moment, selon le point de rosée, de Bangkok au Sud, actualisé chaque heure.",
-    "leadCity": "L'endroit le plus moite de Thaïlande est actuellement {city}, avec un point de rosée de {value} °C. Dans l'air tropical poisseux, de Bangkok au Sud, ce classement en direct recense les {count} villes où l'air est le plus étouffant, actualisé chaque heure.",
-    "leadEmpty": "Où l'air est-il le plus lourd en Thaïlande en ce moment — à Bangkok ou dans le Sud ? Dès l'arrivée des relevés, ce classement en direct trie Bangkok, Nonthaburi, Hat Yai, Pattaya et d'autres par point de rosée."
+    "metaTitle": "Air lourd en Thaïlande — où l'air pèse le plus",
+    "metaDesc": "Classement du point de rosée en direct pour la Thaïlande : où l'air est le plus étouffant en ce moment, de la péninsule qui ne sèche jamais à la saison fraîche du nord, mis à jour chaque heure.",
+    "leadCity": "Nulle part en Thaïlande l'air n'est aussi lourd qu'à {city} en ce moment, avec un point de rosée de {value} °C. Le pays superpose deux climats d'humidité sur une même carte : à partir de novembre, la mousson du nord-est fait glisser de l'air continental sec sur le nord, et Chiang Mai comme Udon Thani se rafraîchissent vraiment la nuit, tandis que la péninsule, coincée entre deux mers chaudes, n'obtient jamais ce répit. {count} villes, reclassées chaque heure.",
+    "leadEmpty": "Les heures les plus dures de Bangkok ne sont pas les plus chaudes. La chaleur culmine en début d'après-midi, mais le point de rosée tient toute la soirée, et les quartiers centraux restituent la nuit ce que leur béton a emmagasiné le jour. Dès que les relevés arrivent, ce classement en direct place Bangkok, Nonthaburi, Hat Yai, Pattaya et d'autres selon la lourdeur de l'air."
   },
   "mugginess-usa": {
     "title": "Air lourd aux États-Unis — classement humidité en direct",
@@ -1783,13 +1815,37 @@
     "leadCity": "La charge pollinique la plus lourde de Belgique pèse en ce moment sur {city}, avec {value} grains/m³. Le bouleau et les graminées sont les coupables habituels : ils dérivent depuis les terres agricoles du Condroz et les prairies de la vallée de la Sambre, avant que les forêts d'Ardenne n'ajoutent les leurs. Les taux des {count} villes sont recalculés chaque heure.",
     "leadEmpty": "Le pollen est-il plus pénible en ville ou au-dessus des champs ? Dès l'arrivée des premiers comptages, Namur, Charleroi, Mons, Louvain et d'autres seront classées de la charge la plus lourde à la plus légère."
   },
+  "pollen-denmark": {
+    "title": "Pollens au Danemark — classement des taux en direct",
+    "label": "Danemark",
+    "metaTitle": "Pollens au Danemark — les charges les plus lourdes en direct",
+    "metaDesc": "Classement pollinique en direct pour le Danemark : graminées, bouleau et ce que le vent apporte par-dessus les détroits, ville par ville et recompté chaque heure.",
+    "leadCity": "{city} est en tête du classement pollinique danois avec {value} grains/m³. Nulle part ici on n'est loin de l'eau libre, et il n'y a aucun relief derrière lequel s'abriter : le vent décide donc beaucoup. Une bonne part du pollen de bouleau compté au printemps danois n'a jamais poussé au Danemark, il est arrivé par-dessus les détroits depuis la Suède ou par le sud depuis l'Allemagne. Les graminées commandent l'été, et à partir d'août l'armoise referme l'année. Les {count} villes sont recomptées chaque heure.",
+    "leadEmpty": "Plat, venteux et cerné d'eau, le Danemark importe une bonne part du pollen qu'il respire. Dès que les relevés arrivent, Copenhague, Aarhus, Odense, Aalborg, Esbjerg, Randers et Roskilde sont classés ici de la charge la plus lourde vers le bas."
+  },
+  "pollen-finland": {
+    "title": "Pollens en Finlande — classement des taux en direct",
+    "label": "Finlande",
+    "metaTitle": "Pollens en Finlande — où le taux de bouleau culmine",
+    "metaDesc": "Classement pollinique en direct pour la Finlande : la saison nordique courte et brutale et les charges qui arrivent du sud-est, mis à jour chaque heure.",
+    "leadCity": "Le pollen le plus lourd de Finlande pèse en ce moment sur {city}, avec {value} grains/m³. La saison nordique commence tard puis se comprime : une fois le dégel passé, l'aulne et le bouleau peuvent passer de rien à un pic en quelques jours, sans la longue montée en douceur qui, plus au sud, laisse le temps de s'y préparer. Le transport à longue distance compte ici plus que presque partout ailleurs — un flux de sud peut faire remonter du pollen de bouleau des pays baltes ou de Russie plusieurs jours avant que les arbres finlandais n'ouvrent. Les {count} taux les plus élevés sont rafraîchis chaque heure.",
+    "leadEmpty": "Un printemps nordique court donne à la Finlande une saison pollinique courte et brutale — et certaines années, elle arrive par le vent avant que les arbres du pays ne soient prêts. Dès que les relevés arrivent, Helsinki, Espoo, Tampere, Turku, Jyväskylä, Kuopio et Oulu sont classés ici de la charge la plus lourde vers le bas."
+  },
   "pollen-france": {
-    "title": "Pollen en France — classement des allergies en direct",
+    "title": "Pollens en France — classement des taux en direct",
     "label": "France",
-    "metaTitle": "Pollen en France — où le taux est le plus élevé en direct",
-    "metaDesc": "Classement du pollen en direct pour la France : là où la charge allergénique est la plus élevée en ce moment, de la vallée du Rhône vers l'extérieur, actualisé toutes les heures.",
-    "leadCity": "La charge pollinique la plus élevée de France en ce moment est à {city}, à {value} grains/m³. De la vallée du Rhône au sud-ouest, ce classement en direct répertorie les {count} villes au pollen le plus élevé, actualisé toutes les heures.",
-    "leadEmpty": "Où le pollen est-il le plus élevé en France en ce moment — dans la vallée du Rhône ou au sud-ouest ? Dès l'arrivée des relevés, ce classement en direct trie Lyon, Bordeaux, Toulouse, Paris et bien d'autres par taux de pollen."
+    "metaTitle": "Pollens en France — cyprès, bouleau et ambroisie du Rhône",
+    "metaDesc": "Classement pollinique en direct pour la France : trois saisons qui se chevauchent — cyprès de Provence, bouleau du Nord et ambroisie du couloir rhodanien — recomptées chaque heure.",
+    "leadCity": "{city} porte en ce moment la charge pollinique la plus lourde de France, {value} grains/m³. La France, c'est en réalité trois saisons allergiques dans un seul pays : en Provence, le cyprès remplit l'air dès février ; en avril, le bouleau prend le Nord et l'Est ; et à partir d'août, l'ambroisie qui a colonisé le couloir rhodanien autour de Lyon et de Valence produit l'un des taux de fin d'été les plus lourds d'Europe occidentale. Les {count} villes sont recomptées chaque heure.",
+    "leadEmpty": "Cyprès en Provence, bouleau au nord, ambroisie le long du Rhône : le calendrier pollinique français laisse rarement un mois tranquille. Dès l'arrivée des relevés, Lyon, Valence, Paris, Bordeaux, Toulouse, Marseille et d'autres sont classés ici de la charge la plus lourde vers le bas."
+  },
+  "pollen-hungary": {
+    "title": "Pollens en Hongrie — classement de l'ambroisie en direct",
+    "label": "Hongrie",
+    "metaTitle": "Pollens en Hongrie — où les taux d'ambroisie sont les plus élevés",
+    "metaDesc": "Classement pollinique en direct pour la Hongrie : quelles villes de la Grande Plaine et du bassin des Carpates portent la charge la plus lourde en ce moment, recomptée chaque heure.",
+    "leadCity": "Avec {value} grains/m³, {city} porte en ce moment la charge pollinique la plus lourde de Hongrie. Aucun pays d'Europe ne vit avec l'ambroisie comme celui-ci : les bordures de champs de la Grande Plaine abritent les peuplements d'ambroisie à feuilles d'armoise les plus denses du continent, et à partir de la mi-août le bassin des Carpates — une cuvette fermée de montagnes de tous côtés — maintient la charge au-dessus des villes au lieu de laisser le vent l'évacuer. L'aulne et le bouleau en mars, les graminées en juin remplissent le reste du calendrier. Les {count} villes les plus touchées sont recomptées chaque heure.",
+    "leadEmpty": "La sensibilisation à l'ambroisie est plus répandue en Hongrie que presque partout ailleurs en Europe, et la plaine qui la fait pousser commence à libérer ses grains en août. Dès que les relevés arrivent, Budapest, Szeged, Kecskemét, Debrecen, Pécs, Győr et Miskolc sont classés ici de la charge la plus lourde vers le bas."
   },
   "pollen-japan": {
     "title": "Pollen au Japon — classement allergies en direct",
@@ -1798,6 +1854,30 @@
     "metaDesc": "Classement pollinique en direct pour le Japon : où la charge de rhume des foins est la plus forte en ce moment, alors que les pollens de cèdre et de cyprès culminent, actualisé chaque heure.",
     "leadCity": "La charge pollinique la plus élevée du Japon se trouve en ce moment à {city}, avec {value} grains/m³. Alors que les pollens de sugi (cèdre) et de hinoki (cyprès) balaient le pays, ce classement en direct recense les {count} villes les plus touchées, actualisé chaque heure.",
     "leadEmpty": "Où le pollen est-il le plus virulent au Japon en ce moment — dans le Kanto ou dans l'ouest ? Dès l'arrivée des relevés, ce classement en direct trie Tokyo, Osaka, Nagoya, Fukuoka et d'autres par taux de pollen."
+  },
+  "pollen-norway": {
+    "title": "Pollens en Norvège — classement des taux en direct",
+    "label": "Norvège",
+    "metaTitle": "Pollens en Norvège — où le taux est le plus élevé en ce moment",
+    "metaDesc": "Classement pollinique en direct pour la Norvège : comment la saison du bouleau grimpe les versants, et quels lieux portent la charge la plus lourde à cet instant.",
+    "leadCity": "En ce moment, c'est {city} qui porte la charge pollinique la plus lourde de Norvège, {value} grains/m³. L'altitude y fait ce que la latitude fait ailleurs : le bouleau fleurit d'abord au fond de l'Oslofjord, puis grimpe les versants semaine après semaine, si bien qu'une ville au bord de l'eau peut avoir passé son pic quand un village situé quelques centaines de mètres plus haut dans la même vallée n'a pas encore démarré. Dans la ceinture de bouleaux de montagne du Nord, la saison se prolonge jusqu'en juillet. Les {count} lieux les plus touchés sont recalculés chaque heure.",
+    "leadEmpty": "En Norvège, la saison pollinique se mesure autant en mètres d'altitude qu'en semaines de calendrier. Dès l'arrivée des relevés, Oslo, Drammen, Kristiansand, Stavanger, Bergen, Trondheim et Tromsø sont classés ici de la charge la plus lourde vers le bas."
+  },
+  "pollen-poland": {
+    "title": "Pollens en Pologne — classement des taux en direct",
+    "label": "Pologne",
+    "metaTitle": "Pollens en Pologne — les taux les plus élevés ville par ville",
+    "metaDesc": "Classement pollinique en direct pour la Pologne : le bouleau, les graminées et le vent continental qui en rajoute, ville par ville et mis à jour chaque heure.",
+    "leadCity": "Le pollen le plus lourd de Pologne pèse en ce moment sur {city}, avec {value} grains/m³. C'est une saison de plaine et elle va vite : le noisetier et l'aulne ouvrent en février, le bouleau prend tout le pays en une quinzaine de jours en avril, et les graminées tiennent les plaines de Mazovie et de Grande-Pologne jusqu'en juin. Comme rien ne fait obstacle vers l'est, un flux continental peut déposer du pollen de bouleau venu d'au-delà de la frontière par-dessus ce que les arbres locaux libèrent déjà. Les {count} taux les plus élevés sont rafraîchis chaque heure.",
+    "leadEmpty": "Le printemps polonais arrive d'un coup, et le bouleau arrive avec lui. Dès que les relevés passent, Varsovie, Cracovie, Łódź, Wrocław, Poznań, Gdańsk et Lublin sont classés ici de la charge pollinique la plus lourde vers le bas."
+  },
+  "pollen-sweden": {
+    "title": "Pollens en Suède — classement de la saison du bouleau",
+    "label": "Suède",
+    "metaTitle": "Pollens en Suède — où les taux de bouleau sont les plus élevés",
+    "metaDesc": "Classement pollinique en direct pour la Suède : la vague de bouleau qui remonte de Scanie jusqu'au Norrland, ville par ville, recomptée chaque heure.",
+    "leadCity": "{city} porte en ce moment la charge pollinique la plus lourde de Suède, {value} grains/m³. Aucune essence ne décide de la saison suédoise comme le bouleau, et le pays est assez long pour que la même vague de floraison mette environ six semaines à passer de la Scanie aux forêts de bouleaux du Norrland — le sud peut avoir terminé quand le nord n'a pas commencé. Les graminées suivent jusqu'à la Saint-Jean, et un flux de sud sur la Baltique peut livrer une charge qui n'a jamais poussé ici. Les {count} taux les plus élevés sont reclassés chaque heure.",
+    "leadEmpty": "La saison pollinique suédoise voyage vers le nord : l'endroit où elle frappe le plus fort dépend autant de la semaine que du lieu. Dès que les relevés arrivent, Malmö, Göteborg, Stockholm, Uppsala, Örebro, Sundsvall et Umeå sont classés ici de la charge la plus lourde vers le bas."
   },
   "pollen-uk": {
     "title": "Pollen au Royaume-Uni — classement allergies en direct",
@@ -2368,12 +2448,12 @@
     "leadEmpty": "Où les nuits sont-elles les plus chaudes aux Émirats en ce moment — sur la côte humide du Golfe ou dans le désert intérieur ? Dès que les relevés arrivent, ce classement en direct trie Dubaï, Abou Dabi, Charjah, Al Aïn et d'autres selon le minimum nocturne."
   },
   "uv-index-australia": {
-    "title": "Indice UV en Australie — classement en direct",
+    "title": "Le soleil australien — classement UV en direct",
     "label": "Australie",
-    "metaTitle": "Indice UV en Australie — où le soleil est le plus fort en direct",
-    "metaDesc": "Classement UV en direct pour l'Australie : là où le soleil est le plus fort en ce moment, du nord tropical à l'intérieur, actualisé toutes les heures.",
-    "leadCity": "L'UV le plus fort d'Australie en ce moment est à {city}, à UV {value}. Sous le soleil ardent de l'Australie, du nord tropical à l'intérieur, ce classement en direct répertorie les {count} villes à l'indice UV le plus élevé, actualisé toutes les heures.",
-    "leadEmpty": "Où l'UV est-il le plus fort en Australie en ce moment — dans le nord tropical ou à l'intérieur ? Dès l'arrivée des relevés, ce classement en direct trie Darwin, Brisbane, Perth, Alice Springs et bien d'autres par indice UV."
+    "metaTitle": "Indice UV en Australie — où le soleil brûle le plus fort",
+    "metaDesc": "Classement UV en direct pour l'Australie : pourquoi le soleil de l'été austral mesure plus haut que l'européen, et quelles villes se tiennent sous le rayonnement le plus intense.",
+    "leadCity": "L'ultraviolet le plus mordant d'Australie se trouve en ce moment au-dessus de {city}, UV {value}. Trois choses s'additionnent ici : l'été austral tombe pendant les semaines où la Terre est au plus près du Soleil, la colonne d'ozone au-dessus de cet hémisphère est plus mince que celle qui couvre l'Europe, et l'air venu de l'intérieur ne transporte quasiment aucune brume industrielle capable de diffuser le rayonnement. Les {count} valeurs les plus élevées sont reclassées chaque heure.",
+    "leadEmpty": "L'Australie mesure son soleil en minutes avant le coup de soleil, pas en heures d'ensoleillement. Dès que les relevés arrivent, Darwin, Cairns, Brisbane, Perth, Alice Springs et les autres sont classés ici selon l'indice UV, le plus dur en tête."
   },
   "uv-index-bolivia": {
     "title": "UV d'altitude en Bolivie — classement en direct",
@@ -2384,12 +2464,12 @@
     "leadEmpty": "Peu de lieux habités se situent aussi haut que l'Altiplano bolivien, et au-dessus de la cordillère Occidentale il reste encore moins d'air pour émousser le soleil. El Alto, La Paz, Potosí, Sucre et Tarija remplissent cette page dès les premiers relevés, le soleil le plus dur en tête."
   },
   "uv-index-chile": {
-    "title": "Indice UV au Chili — classement en direct",
+    "title": "Indice UV au Chili — de l'Atacama à Magallanes",
     "label": "Chili",
-    "metaTitle": "Indice UV au Chili — où le soleil est le plus intense en direct",
-    "metaDesc": "Classement UV en direct pour le Chili : où le soleil est le plus intense en ce moment — parmi les UV les plus forts de la planète, de l'Atacama vers le sud —, actualisé chaque heure.",
-    "leadCity": "L'UV le plus fort du Chili se situe en ce moment à {city}, à UV {value}. Sous le soleil intense des Andes et de l'Atacama — parmi les plus forts UV du globe —, ce classement en direct recense les {count} lieux aux UV les plus élevés, actualisé chaque heure.",
-    "leadEmpty": "Où les UV sont-ils les plus forts au Chili en ce moment — dans l'Atacama ou dans la vallée centrale ? Dès l'arrivée des relevés, ce classement en direct trie Antofagasta, Santiago, La Serena, Arica et d'autres par indice UV."
+    "metaTitle": "Indice UV au Chili — le soleil le plus fort de l'Atacama vers le sud",
+    "metaDesc": "Classement UV en direct pour le Chili : au nord le plus fort ultraviolet jamais mesuré au sol, à l'extrême sud le trou d'ozone — revérifié chaque heure.",
+    "leadCity": "Le Chili s'étend sur plus de 4000 km de latitude, et en ce moment c'est {city} qui se tient sous le soleil le plus fort de tous, avec un indice UV de {value}. L'Atacama détient l'ultraviolet le plus élevé jamais mesuré à la surface du globe : l'altitude, un ciel presque sans nuages et un air si sec qu'il ne reste presque rien pour absorber le rayonnement. Loin au sud, c'est le mécanisme inverse qui joue — au printemps, le trou d'ozone antarctique peut dériver au-dessus de Magallanes et faire monter les valeurs là où personne ne les attend. Les {count} plus fortes sont réordonnées chaque heure.",
+    "leadEmpty": "De l'altiplano jusqu'au détroit de Magellan, le Chili traverse presque tous les régimes d'ultraviolet qui existent. Dès que les relevés commencent, Arica, Iquique, Antofagasta, La Serena, Santiago et Punta Arenas sont classés ici selon l'indice UV, le plus dur en tête."
   },
   "uv-index-ecuador": {
     "title": "Soleil équatorial en Équateur — indice UV en direct",
@@ -2400,12 +2480,20 @@
     "leadEmpty": "Quelle est l'intensité du soleil au-dessus de la sierra aujourd'hui ? Dès l'arrivée des relevés, cette page en direct trie Quito, Ambato, Riobamba, Cuenca, Loja et d'autres villes par indice UV, le plus fort en tête."
   },
   "uv-index-new-zealand": {
-    "title": "Indice UV en Nouvelle-Zélande — classement en direct",
+    "title": "Le soleil néo-zélandais dans un air pur — indice UV en direct",
     "label": "Nouvelle-Zélande",
-    "metaTitle": "Indice UV en Nouvelle-Zélande — où le soleil est le plus fort en direct",
-    "metaDesc": "Classement UV en direct pour la Nouvelle-Zélande : là où le soleil est le plus fort en ce moment — parmi les UV les plus élevés au monde — actualisé toutes les heures.",
-    "leadCity": "L'UV le plus fort de Nouvelle-Zélande en ce moment est à {city}, à UV {value}. Sous l'un des soleils les plus limpides et les plus intenses de la planète, ce classement en direct répertorie les {count} endroits à l'indice UV le plus élevé, actualisé toutes les heures.",
-    "leadEmpty": "Où l'UV est-il le plus fort en Nouvelle-Zélande en ce moment — au nord ou dans le sud alpin ? Dès l'arrivée des relevés, ce classement en direct trie Auckland, Christchurch, Napier, Nelson et bien d'autres par indice UV."
+    "metaTitle": "Indice UV en Nouvelle-Zélande — le soleil le plus fort, ville par ville",
+    "metaDesc": "Classement UV en direct pour la Nouvelle-Zélande : l'air pur de l'océan Austral, une couche d'ozone plus mince et l'altitude alpine, ville par ville et revérifié chaque heure.",
+    "leadCity": "{city} porte en ce moment l'ultraviolet le plus fort de Nouvelle-Zélande, avec un indice UV de {value}. Les pics estivaux dépassent ici largement ce que mesure la même latitude en Europe, et la raison tient à ce qui manque : l'océan Austral livre un air presque dépourvu d'aérosols, la couche d'ozone au-dessus est plus mince, et dans les Alpes du Sud l'altitude et la neige renvoient une seconde dose par en dessous. Les {count} valeurs les plus élevées figurent ici et sont reclassées chaque heure.",
+    "leadEmpty": "C'est la pureté de l'air qui explique la morsure du soleil ici : entre la mer de Tasman et le Pacifique, il y a peu de poussière ou de brume pour l'atténuer. Dès l'arrivée des relevés, Auckland, Napier, Nelson, Christchurch, Queenstown et d'autres sont classés selon l'indice UV, le plus fort en tête."
+  },
+  "uv-index-peru": {
+    "title": "UV dans les Andes péruviennes — indice en direct",
+    "label": "Pérou",
+    "metaTitle": "Indice UV au Pérou — le soleil de la sierra classé en direct",
+    "metaDesc": "Classement UV en direct pour le Pérou : combien le soleil travaille plus dur au-dessus de 3000 m que sur la côte noyée de brume, ville par ville, revérifié chaque heure.",
+    "leadCity": "{city} se trouve en ce moment sous l'ultraviolet le plus intense du Pérou, avec un indice UV de {value}. Le pays est assez proche de l'équateur pour que le soleil de midi soit presque à la verticale tous les mois de l'année, et la sierra retire par-dessus le marché un tiers de l'atmosphère : Cusco, Juliaca et Puno dépassent 3300 m, dans un air mince et sec, avec des névés qui renvoient le rayonnement vers le haut. Sur la côte, la garúa — cette couche de stratus qui garde Lima grise pendant des mois — est la seule chose qui en émousse vraiment la pointe. Les {count} valeurs les plus élevées sont reclassées chaque heure.",
+    "leadEmpty": "Le Pérou abrite trois soleils différents : une côte sous les nuages, une sierra où l'air vient à manquer, et l'Amazonie à l'est. Dès l'arrivée des relevés, Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima et Iquitos seront classés ici selon l'indice UV, le plus fort en tête."
   },
   "uv-index-south-africa": {
     "title": "Indice UV en Afrique du Sud — classement en direct",

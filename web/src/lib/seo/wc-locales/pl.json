@@ -359,6 +359,14 @@
     "leadCity": "Najdłuższa susza w Chile trwa obecnie w mieście {city}: {value} dni od ostatniego prawdziwego deszczu. Żaden kraj nie rozciąga gradientu opadów tak jak ten: na północy Atakama potrafi przeczekać lata między dwiema ulewami, Santiago czeka na kilka zimowych frontów, a Valdivia dostaje ponad dwa metry rocznie — te same dwa suche tygodnie na jednym końcu mapy nic nie znaczą, a na drugim niepokoją. {count} miast w kolejności dni bez deszczu.",
     "leadEmpty": "Chile środkowe notuje deficyt opadów od 2010 roku, najdłuższą suszę w swojej serii pomiarowej, a zbiorniki nad Santiago od tego czasu się nie napełniły. Gdy tylko napłyną pomiary, ten ranking pokaże bieżącą suszę miasto po mieście, licząc dni od ostatniego milimetra."
   },
+  "dry-spell-india": {
+    "title": "Susza w Indiach — ranking na żywo",
+    "label": "Indie",
+    "metaTitle": "Susza w Indiach — najdłuższy okres bez deszczu",
+    "metaDesc": "Ranking suszy na żywo dla Indii: gdzie najdłużej nie padało, od Tharu i cienia opadowego Dekanu po Nizinę Gangesu, aktualizowany co godzinę.",
+    "leadCity": "Najdłuższa susza w Indiach trwa obecnie w mieście {city}: {value} dni od ostatniego prawdziwego deszczu. W miesiącach monsunowych ten wskaźnik mierzy tak naprawdę przerwę monsunową: bruzda monsunowa przesuwa się na północ, pod Himalaje, nad niziną milknie na tydzień lub dłużej, a przerwa w złym momencie kalendarza siewnego zamienia zwykły sezon w stracony. {count} miast w kolejności dni bez deszczu.",
+    "leadEmpty": "Latem 2016 roku miasto Latur w Marathwadzie dostawało wodę pitną pociągiem, po tym jak dwa słabe monsuny z rzędu opróżniły zbiorniki Dekanu. Gdy tylko napłyną pomiary, ten ranking pokaże bieżącą suszę miasto po mieście, licząc dni od ostatniego milimetra."
+  },
   "dry-spell-iran": {
     "title": "Susza w Iranie — ranking na żywo",
     "label": "Iran",
@@ -574,6 +582,22 @@
     "metaDesc": "Ranking widzialności dla Włoch na żywo: zimowa mgła na Nizinie Padańskiej bywa tak gęsta, że zamyka autostrady — miasta od najbardziej zamglonego, co godzinę.",
     "leadCity": "To Nizina Padańska decyduje o mgle we Włoszech, a w tej chwili najmniej widać w mieście {city} — {valueKm} km. Wilgotne powietrze zostaje tam uwięzione między Alpami a Apeninami na całe dnie, od Turynu przez Mediolan i Bolonię po laguny Wenecji Euganejskiej, a poniżej uszeregowano {count} miast, przestawianych co godzinę.",
     "leadEmpty": "Jak głęboko w Nizinę Padańską sięga dziś gęsta mgła — aż po Turyn, czy tylko po Wenecję Euganejską? Gdy napłyną pomiary widzialności, ten ranking ustawi Mediolan, Bolonię, Turyn, Wenecję i Parmę w kolejności, od najbardziej zamglonego."
+  },
+  "fog-namibia": {
+    "title": "Mgła w Namibii — ranking widzialności na żywo",
+    "label": "Namibia",
+    "metaTitle": "Mgła w Namibii — najmniejsza widzialność w tej chwili",
+    "metaDesc": "Gdzie w Namibii zalega teraz mgła: ranking widzialności na żywo od Zatoki Wielorybiej po Wybrzeże Szkieletowe, przeliczany co godzinę.",
+    "leadCity": "Widzialność spadła w {city} do {valueKm} km — najmniej w całej Namibii w tej chwili. Zimny Prąd Benguelski chłodzi powietrze nad Namibem, aż para się skrapla, a powstała ława mgły wchodzi nocą dziesiątki kilometrów w głąb lądu; to jedyna woda, na jaką wydmy mogą liczyć, i powód, dla którego tutejsze chrząszcze piją z własnych grzbietów. Poniżej uszeregowano {count} najbardziej zamglonych miejsc, przeliczanych co godzinę.",
+    "leadEmpty": "Czy mgła trzyma się dziś wybrzeża pod Walvis Bay i Swakopmund, czy weszła w głąb lądu nad wydmy? Gdy napłyną pomiary widzialności, ten ranking uszereguje Walvis Bay, Swakopmund, Lüderitz, Henties Bay i Windhuk, od najbardziej zamglonego."
+  },
+  "fog-peru": {
+    "title": "Mgła w Peru — ranking widzialności na żywo",
+    "label": "Peru",
+    "metaTitle": "Mgła w Peru — najmniejsza widzialność w tej chwili",
+    "metaDesc": "Gdzie w Peru zalega teraz mgła: ranking widzialności na żywo od Limy po pustynię na północy, przeliczany co godzinę.",
+    "leadCity": "Widzialność spadła w {city} do {valueKm} km — najmniej w całym Peru w tej chwili. Od maja do listopada zimny Prąd Humboldta trzyma nad wybrzeżem pokrywę stratusów: to garúa, która na wiele miesięcy szarzy Limę i podlewa wzgórza lomas, choć deszcz właściwie nie pada. Poniżej uszeregowano {count} najbardziej zamglonych miejsc, przeliczanych co godzinę.",
+    "leadEmpty": "Czy garúa leży dziś nad Limą, czy przesunęła się na północ ku Trujillo i Chiclayo? Gdy napłyną pomiary widzialności, ten ranking uszereguje Limę, Callao, Trujillo, Chimbote i Ikę, od najbardziej zamglonego."
   },
   "fog-uae": {
     "title": "Mgła w Zjednoczonych Emiratach Arabskich — ranking widzialności na żywo",
@@ -1712,12 +1736,12 @@
     "leadEmpty": "Gdzie w Indiach jest teraz najbardziej parno — na wybrzeżach czy na Nizinie Gangesu? Gdy napłyną odczyty, ten ranking na żywo uszereguje Mumbaj, Kalkutę, Chennai, Koczin i inne według punktu rosy."
   },
   "mugginess-japan": {
-    "title": "Parność w Japonii — ranking wilgotności na żywo",
+    "title": "Parno w Japonii — ranking punktu rosy na żywo",
     "label": "Japonia",
-    "metaTitle": "Parność w Japonii — gdzie powietrze jest teraz najbardziej duszne",
-    "metaDesc": "Ranking parności dla Japonii na żywo: gdzie powietrze jest teraz najbardziej duszne według punktu rosy, aktualizacja co godzinę.",
-    "leadCity": "Najbardziej parno w Japonii jest teraz w miejscowości {city}, gdzie punkt rosy wynosi {value} °C. Przez całe lepkie japońskie lato ten ranking na żywo wymienia {count} miast, w których powietrze jest najbardziej duszne, aktualizowany co godzinę.",
-    "leadEmpty": "Gdzie w Japonii jest teraz najbardziej parno — na równinie Kanto czy na zachodzie? Gdy napłyną odczyty, ten ranking na żywo uszereguje Tokio, Osakę, Nagoję, Fukuokę i inne według punktu rosy."
+    "metaTitle": "Parno w Japonii — gdzie powietrze jest najcięższe",
+    "metaDesc": "Ranking punktu rosy na żywo dla Japonii: gdzie powietrze jest teraz najbardziej duszne, od deszczów tsuyu po późnoletnie noce, które morze trzyma ciepłe, aktualizowany co godzinę.",
+    "leadCity": "Nigdzie w Japonii powietrze nie jest teraz tak ciężkie jak w mieście {city}: punkt rosy {value} °C. Kraj jest parny, bo jest osaczony — wyż pacyficzny pcha nasycone powietrze na północ nad Kuroshio, a nawet wybrzeże Morza Japońskiego, gdzie fen osusza powietrze w drodze przez góry, ma noce zamykane z powrotem przez ciepły Prąd Cuszimski. {count} miast, przestawianych co godzinę.",
+    "leadEmpty": "To, że „mushiatsui” jest osobnym słowem obok „atsui”, ma powód: japoński sierpień odbiera sen przez punkt rosy, nie przez termometr, a morze trzyma go wysoko długo po końcu deszczów tsuyu. Gdy tylko napłyną pomiary, ten ranking ustawi Tokio, Osakę, Nagoyę, Fukuokę i inne według tego, jak duszne jest powietrze."
   },
   "mugginess-panama": {
     "title": "Parne powietrze w Panamie — punkt rosy na żywo",
@@ -1726,6 +1750,14 @@
     "metaDesc": "Ranking punktu rosy dla Panamy na żywo: gdzie powietrze jest teraz najbardziej przytłaczające, od brzegu Zatoki Panamskiej po niziny Azuero, co godzinę.",
     "leadCity": "Najcięższe powietrze w Panamie jest w mieście {city}, gdzie punkt rosy wynosi {value} °C. Punkt rosy mierzy wilgoć, którą powietrze naprawdę niesie — ten lepki charakter dnia, który wilgotność względna ukrywa — i odpuszcza dopiero, gdy pasaty pory suchej przewietrzą Arco Seco. Ten ranking obejmuje {count} najbardziej parnych miast, odświeżanych co godzinę.",
     "leadEmpty": "Które wybrzeże jest cięższe — brzeg Zatoki Panamskiej czy suchsze niziny Azuero? Gdy tylko napłyną odczyty, ten ranking uszereguje Panamę, Chitré, Las Tablas, Aguadulce i Penonomé według punktu rosy."
+  },
+  "mugginess-philippines": {
+    "title": "Parno na Filipinach — ranking punktu rosy na żywo",
+    "label": "Filipiny",
+    "metaTitle": "Parno na Filipinach — gdzie powietrze jest najcięższe",
+    "metaDesc": "Ranking punktu rosy na żywo dla Filipin: gdzie powietrze jest teraz najbardziej duszne, od miesięcy habagatu po ulgę amihanu, aktualizowany co godzinę.",
+    "leadCity": "Nigdzie na Filipinach powietrze nie jest teraz tak ciężkie jak w mieście {city}: punkt rosy {value} °C. Morze wokół archipelagu przez cały rok pozostaje niemal ciepłe jak ciało, powietrze dociera więc już nasycone, a punkt rosy prawie się nie rusza — zmienia się wiatr, który je przynosi: habagat ciągnie nasycone powietrze znad Morza Południowochińskiego, a amihan to jedyna pora, która daje Luzonowi naprawdę suchsze noce. {count} miast, przestawianych co godzinę.",
+    "leadEmpty": "PAGASA ostrzega przed indeksem ciepła, a nie przed temperaturą, bo to 34 °C przy punkcie rosy około 25 °C zaganiają ludzi do domów. Gdy tylko napłyną pomiary, ten ranking ustawi Manilę, Cebu, Davao, Zamboangę i inne według tego, jak duszne jest powietrze."
   },
   "mugginess-singapore": {
     "title": "Parność w Singapurze — punkt rosy na żywo",
@@ -1752,12 +1784,12 @@
     "leadEmpty": "Który zakątek Tajwanu jest dziś w nocy najbardziej duszny — równina Chianan czy kotlina Taichung? Gdy napłyną odczyty punktu rosy, ten ranking na żywo uszereguje Kaohsiung, Tainan, Chiayi, Taichung i inne miasta według ciężkości powietrza."
   },
   "mugginess-thailand": {
-    "title": "Parność w Tajlandii — ranking wilgotności na żywo",
+    "title": "Parno w Tajlandii — ranking punktu rosy na żywo",
     "label": "Tajlandia",
-    "metaTitle": "Parność w Tajlandii — gdzie powietrze jest teraz najbardziej duszne",
-    "metaDesc": "Ranking parności dla Tajlandii na żywo: gdzie powietrze jest teraz najbardziej duszne według punktu rosy, od Bangkoku po południe, aktualizacja co godzinę.",
-    "leadCity": "Najbardziej parno w Tajlandii jest teraz w miejscowości {city}, gdzie punkt rosy wynosi {value} °C. W lepkim tropikalnym powietrzu od Bangkoku po południe ten ranking na żywo wymienia {count} miast, w których powietrze jest najbardziej duszne, aktualizowany co godzinę.",
-    "leadEmpty": "Gdzie w Tajlandii jest teraz najbardziej parno — w Bangkoku czy na południu? Gdy napłyną odczyty, ten ranking na żywo uszereguje Bangkok, Nonthaburi, Hat Yai, Pattayę i inne według punktu rosy."
+    "metaTitle": "Parno w Tajlandii — gdzie powietrze jest najcięższe",
+    "metaDesc": "Ranking punktu rosy na żywo dla Tajlandii: gdzie powietrze jest teraz najbardziej duszne, od półwyspu, który nigdy nie wysycha, po chłodną porę roku na północy, aktualizowany co godzinę.",
+    "leadCity": "Nigdzie w Tajlandii powietrze nie jest teraz tak ciężkie jak w mieście {city}: punkt rosy {value} °C. Kraj nakłada na jedną mapę dwa klimaty wilgotności — od listopada monsun północno-wschodni nasuwa nad północ suche powietrze kontynentalne i Chiang Mai oraz Udon Thani nocą naprawdę stygną, podczas gdy półwysep leży między dwoma ciepłymi morzami i takiej przerwy nie dostaje nigdy. {count} miast, przestawianych co godzinę.",
+    "leadEmpty": "Najcięższe godziny Bangkoku nie są tymi najgorętszymi. Upał kulminuje wczesnym popołudniem, ale punkt rosy trzyma przez cały wieczór, a śródmiejskie dzielnice po zmroku oddają to, co ich beton chłonął przez dzień. Gdy tylko napłyną pomiary, ten ranking ustawi Bangkok, Nonthaburi, Hat Yai, Pattayę i inne według tego, jak duszne jest powietrze."
   },
   "mugginess-usa": {
     "title": "Parność w Stanach Zjednoczonych — ranking wilgotności na żywo",
@@ -1783,13 +1815,37 @@
     "leadCity": "Ze stężeniem {value} ziaren/m³ to {city} dźwiga w tej chwili największe obciążenie pyłkowe w Belgii. Zwykle winne są brzoza i trawy, które nadciągają znad pól Condroz i łąk w dolinie Sambry, zanim swoje dołożą lasy Ardenów. Stężenia dla wszystkich {count} miast przeliczane są co godzinę.",
     "leadEmpty": "Czy pyłków jest więcej w miastach, czy w otwartym terenie? Gdy tylko napłyną pierwsze odczyty, Namur, Charleroi, Mons, Leuven i inne miejscowości zostaną uszeregowane od największego obciążenia w dół."
   },
+  "pollen-denmark": {
+    "title": "Pyłki w Danii — ranking stężeń na żywo",
+    "label": "Dania",
+    "metaTitle": "Pyłki w Danii — najwyższe obciążenia na żywo",
+    "metaDesc": "Ranking pyłków na żywo dla Danii: trawy, brzoza i to, co wiatr przynosi znad cieśnin, miasto po mieście, przeliczany co godzinę.",
+    "leadCity": "{city} prowadzi duński ranking pyłków z wynikiem {value} ziaren/m³. Nigdzie tu nie jest daleko do otwartej wody i nie ma wzniesień, za którymi można by się schować, więc wiatr rozstrzyga bardzo wiele: spora część pyłku brzozy liczonego duńską wiosną nigdy w Danii nie wyrosła, tylko przyszła nad cieśninami ze Szwecji albo z południa, z Niemiec. Trawy rządzą latem, a od sierpnia rok zamyka bylica. Dane dla wszystkich {count} miast są przeliczane co godzinę.",
+    "leadEmpty": "Płaska, wietrzna i otoczona wodą Dania importuje sporą część pyłku, którym oddycha. Gdy tylko napłyną pomiary, Kopenhaga, Aarhus, Odense, Aalborg, Esbjerg, Randers i Roskilde zostaną tu uszeregowane od największego obciążenia w dół."
+  },
+  "pollen-finland": {
+    "title": "Pyłki w Finlandii — ranking stężeń na żywo",
+    "label": "Finlandia",
+    "metaTitle": "Pyłki w Finlandii — gdzie brzoza osiąga szczyt",
+    "metaDesc": "Ranking pyłków na żywo dla Finlandii: krótki i ostry sezon północny oraz ładunki nadciągające z południowego wschodu, aktualizowany co godzinę.",
+    "leadCity": "Najcięższy pyłek w Finlandii wisi teraz nad {city}, przy {value} ziaren/m³. Północny sezon zaczyna się późno, a potem się ściska: gdy roztopy przejdą, olsza i brzoza potrafią pójść od zera do szczytu w ciągu kilku dni, bez tego długiego, łagodnego narastania, które dalej na południe daje czas na przygotowanie. Transport na duże odległości waży tu więcej niż niemal gdziekolwiek — napływ z południa potrafi przynieść pyłek brzozy znad krajów bałtyckich albo z Rosji na wiele dni przed tym, nim fińskie drzewa w ogóle się otworzą. {count} najwyższych wyników jest odświeżanych co godzinę.",
+    "leadEmpty": "Krótka północna wiosna daje Finlandii krótki i ostry sezon pyłkowy — a w niektórych latach przychodzi on z wiatrem, zanim własne drzewa kraju będą gotowe. Gdy tylko napłyną pomiary, Helsinki, Espoo, Tampere, Turku, Jyväskylä, Kuopio i Oulu zostaną tu uszeregowane od największego obciążenia w dół."
+  },
   "pollen-france": {
-    "title": "Pyłki we Francji — ranking alergiczny na żywo",
+    "title": "Pyłki we Francji — ranking stężeń na żywo",
     "label": "Francja",
-    "metaTitle": "Pyłki we Francji — gdzie stężenie jest najwyższe na żywo",
-    "metaDesc": "Ranking pyłków we Francji na żywo: gdzie obciążenie alergiczne jest teraz najwyższe, od doliny Rodanu po resztę kraju, aktualizowany co godzinę.",
-    "leadCity": "Najwyższe stężenie pyłków we Francji jest teraz w mieście {city} — {value} ziaren/m³. Od doliny Rodanu po południowy zachód ten ranking na żywo zestawia {count} miast o najgorszym pyleniu, aktualizowany co godzinę.",
-    "leadEmpty": "Gdzie we Francji pylenie jest teraz najsilniejsze — w dolinie Rodanu czy na południowym zachodzie? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Lyon, Bordeaux, Tuluzę, Paryż i inne miasta według stężenia pyłków."
+    "metaTitle": "Pyłki we Francji — cyprys, brzoza i ambrozja znad Rodanu",
+    "metaDesc": "Ranking pyłków na żywo dla Francji: trzy nakładające się sezony — prowansalski cyprys, brzoza na północy i ambrozja korytarza Rodanu — przeliczane co godzinę.",
+    "leadCity": "{city} dźwiga w tej chwili największe obciążenie pyłkowe we Francji, {value} ziaren/m³. Francja to w gruncie rzeczy trzy sezony alergiczne w jednym kraju: w Prowansji cyprys wypełnia powietrze już w lutym, w kwietniu brzoza bierze północ i wschód, a od sierpnia ambrozja, która skolonizowała korytarz Rodanu wokół Lyonu i Valence, daje jedno z najwyższych późnoletnich stężeń w Europie Zachodniej. Dane dla wszystkich {count} miast są przeliczane co godzinę.",
+    "leadEmpty": "Cyprys w Prowansji, brzoza na północy, ambrozja w dół Rodanu — francuski kalendarz pyłkowy rzadko zostawia spokojny miesiąc. Gdy tylko napłyną pomiary, Lyon, Valence, Paryż, Bordeaux, Tuluza, Marsylia i inne zostaną tu uszeregowane od największego obciążenia w dół."
+  },
+  "pollen-hungary": {
+    "title": "Pyłki na Węgrzech — ranking ambrozji na żywo",
+    "label": "Węgry",
+    "metaTitle": "Pyłki na Węgrzech — gdzie stężenie ambrozji jest najwyższe",
+    "metaDesc": "Ranking pyłków na żywo dla Węgier: które miasta Wielkiej Niziny i Kotliny Karpackiej dźwigają teraz największe obciążenie, przeliczany co godzinę.",
+    "leadCity": "Ze stężeniem {value} ziaren/m³ to {city} dźwiga w tej chwili największe obciążenie pyłkowe na Węgrzech. Żaden kraj w Europie nie żyje z ambrozją tak jak ten: miedze Wielkiej Niziny kryją najgęstsze łany ambrozji bylicolistnej na kontynencie, a od połowy sierpnia Kotlina Karpacka — misa zamknięta górami ze wszystkich stron — trzyma to obciążenie nad miastami, zamiast pozwolić wiatrowi je wywiać. Olsza i brzoza w marcu oraz trawy w czerwcu wypełniają resztę kalendarza. {count} najbardziej dotkniętych miast jest przeliczanych co godzinę.",
+    "leadEmpty": "Uczulenie na ambrozję jest na Węgrzech powszechniejsze niż niemal gdziekolwiek indziej w Europie, a nizina, która ją hoduje, zaczyna pylić w sierpniu. Gdy tylko napłyną pomiary, Budapeszt, Segedyn, Kecskemét, Debreczyn, Pecz, Győr i Miszkolc zostaną tu uszeregowane od największego obciążenia w dół."
   },
   "pollen-japan": {
     "title": "Pyłki w Japonii — ranking alergiczny na żywo",
@@ -1798,6 +1854,30 @@
     "metaDesc": "Ranking pyłków dla Japonii na żywo: gdzie obciążenie katarem siennym jest teraz największe, gdy pylą cedr i cyprysik, aktualizacja co godzinę.",
     "leadCity": "Najwyższe stężenie pyłków w Japonii jest teraz w miejscowości {city} i wynosi {value} ziaren/m³. Gdy pyłki sugi (cedru) i hinoki (cyprysika) przetaczają się przez kraj, ten ranking na żywo wymienia {count} miast z najgorszym pyleniem, aktualizowany co godzinę.",
     "leadEmpty": "Gdzie w Japonii pyłki dokuczają teraz najbardziej — w regionie Kanto czy na zachodzie? Gdy napłyną odczyty, ten ranking na żywo uszereguje Tokio, Osakę, Nagoję, Fukuokę i inne według stężenia pyłków."
+  },
+  "pollen-norway": {
+    "title": "Pyłki w Norwegii — ranking stężeń na żywo",
+    "label": "Norwegia",
+    "metaTitle": "Pyłki w Norwegii — gdzie stężenie jest teraz najwyższe",
+    "metaDesc": "Ranking pyłków na żywo dla Norwegii: jak sezon brzozowy wspina się po zboczach dolin i które miejscowości dźwigają w tej chwili największe obciążenie.",
+    "leadCity": "W tej chwili to {city} dźwiga największe obciążenie pyłkowe w Norwegii, {value} ziaren/m³. Wysokość robi tu to, co gdzie indziej robi szerokość geograficzna: brzoza kwitnie najpierw w głębi Oslofjordu, a potem wspina się po zboczach tydzień po tygodniu, więc miejscowość nad wodą może mieć szczyt już za sobą, kiedy wieś kilkaset metrów wyżej w tej samej dolinie jeszcze nie ruszyła. W pasie brzozy górskiej na północy sezon ciągnie się w lipiec. {count} najbardziej dotkniętych miejscowości jest przeliczanych co godzinę.",
+    "leadEmpty": "W Norwegii sezon pyłkowy mierzy się tak samo w metrach wysokości, jak w tygodniach kalendarza. Gdy tylko napłyną odczyty, Oslo, Drammen, Kristiansand, Stavanger, Bergen, Trondheim i Tromsø zostaną tu uszeregowane od największego obciążenia w dół."
+  },
+  "pollen-poland": {
+    "title": "Pyłki w Polsce — ranking stężeń na żywo",
+    "label": "Polska",
+    "metaTitle": "Pyłki w Polsce — najwyższe stężenia miasto po mieście",
+    "metaDesc": "Ranking pyłków na żywo dla Polski: brzoza, trawy i kontynentalny wiatr, który dokłada do jednego i drugiego, miasto po mieście, aktualizowany co godzinę.",
+    "leadCity": "Najcięższy pyłek w Polsce wisi teraz nad {city}, przy {value} ziaren/m³. To sezon nizinny i idzie szybko: leszczyna i olsza otwierają się w lutym, brzoza bierze cały kraj w ciągu dwóch tygodni kwietnia, a trawy trzymają Mazowsze i Wielkopolskę do końca czerwca. Ponieważ na wschodzie nic nie stoi na drodze, napływ kontynentalny potrafi położyć pyłek brzozy przyniesiony zza granicy na to, co i tak uwalniają miejscowe drzewa. {count} najwyższych wyników jest odświeżanych co godzinę.",
+    "leadEmpty": "Polska wiosna przychodzi zrywem, a brzoza przychodzi razem z nią. Gdy tylko napłyną pomiary, Warszawa, Kraków, Łódź, Wrocław, Poznań, Gdańsk i Lublin zostaną tu uszeregowane od największego obciążenia pyłkowego w dół."
+  },
+  "pollen-sweden": {
+    "title": "Pyłki w Szwecji — ranking sezonu brzozowego na żywo",
+    "label": "Szwecja",
+    "metaTitle": "Pyłki w Szwecji — gdzie stężenie brzozy jest najwyższe",
+    "metaDesc": "Ranking pyłków na żywo dla Szwecji: fala brzozy wędrująca ze Skanii do Norrlandu, miasto po mieście, przeliczany co godzinę.",
+    "leadCity": "{city} dźwiga w tej chwili największe obciążenie pyłkowe w Szwecji, {value} ziaren/m³. Żaden gatunek nie rozstrzyga szwedzkiego sezonu tak jak brzoza, a kraj jest na tyle długi, że ta sama fala kwitnienia potrzebuje około sześciu tygodni, by przejść ze Skanii do brzezin Norrlandu — południe może mieć już po wszystkim, kiedy północ jeszcze nie zaczęła. Trawy idą dalej przez połowę lata, a napływ z południa nad Bałtykiem potrafi dostarczyć ładunek, który nigdy tu nie wyrósł. {count} najwyższych wyników jest sortowanych na nowo co godzinę.",
+    "leadEmpty": "Szwedzki sezon pyłkowy wędruje na północ, więc to, gdzie uderza najmocniej, zależy tak samo od tygodnia jak od miejsca. Gdy tylko napłyną pomiary, Malmö, Göteborg, Sztokholm, Uppsala, Örebro, Sundsvall i Umeå zostaną tu uszeregowane od największego obciążenia w dół."
   },
   "pollen-uk": {
     "title": "Pyłki w Wielkiej Brytanii — ranking alergiczny na żywo",
@@ -2368,12 +2448,12 @@
     "leadEmpty": "Gdzie noce w Emiratach są teraz najcieplejsze — na wilgotnym wybrzeżu Zatoki czy w pustynnym wnętrzu kraju? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Dubaj, Abu Zabi, Szardżę, Al-Ajn i inne według minimum nocnego."
   },
   "uv-index-australia": {
-    "title": "Indeks UV w Australii — ranking na żywo",
+    "title": "Australijskie słońce — ranking indeksu UV na żywo",
     "label": "Australia",
-    "metaTitle": "Indeks UV w Australii — gdzie słońce jest najsilniejsze na żywo",
-    "metaDesc": "Ranking UV w Australii na żywo: gdzie słońce jest teraz najsilniejsze, od tropikalnej północy po interior, aktualizowany co godzinę.",
-    "leadCity": "Najsilniejsze promieniowanie UV w Australii jest teraz w mieście {city}, przy wskaźniku UV {value}. Pod bezlitosnym australijskim słońcem, od tropikalnej północy po interior, ten ranking na żywo zestawia {count} miast o najwyższym UV, aktualizowany co godzinę.",
-    "leadEmpty": "Gdzie w Australii promieniowanie UV jest teraz najsilniejsze — na tropikalnej północy czy w interiorze? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Darwin, Brisbane, Perth, Alice Springs i inne miasta według indeksu UV."
+    "metaTitle": "Indeks UV w Australii — gdzie słońce pali najmocniej",
+    "metaDesc": "Ranking UV na żywo dla Australii: dlaczego słońce australnego lata mierzy wyżej niż europejskie i które miasta stoją pod najsilniejszym promieniowaniem.",
+    "leadCity": "Najostrzejszy ultrafiolet Australii stoi w tej chwili nad {city}, UV {value}. Nakładają się tu trzy rzeczy: australne lato przypada na tygodnie, w których Ziemia jest najbliżej Słońca, kolumna ozonu nad tą półkulą jest cieńsza niż ta nad Europą, a powietrze napływające z interioru niemal nie niesie przemysłowej mgiełki, która mogłaby rozproszyć wiązkę. {count} najwyższych odczytów jest sortowanych na nowo co godzinę.",
+    "leadEmpty": "Australia mierzy swoje słońce w minutach do poparzenia, a nie w godzinach usłonecznienia. Gdy tylko napłyną odczyty, Darwin, Cairns, Brisbane, Perth, Alice Springs i reszta zostaną tu uszeregowane według indeksu UV, od najostrzejszego."
   },
   "uv-index-bolivia": {
     "title": "UV na wysokości w Boliwii — ranking na żywo",
@@ -2384,12 +2464,12 @@
     "leadEmpty": "Niewiele zamieszkanych miejsc leży tak wysoko jak boliwijskie Altiplano, a ponad Kordylierą Zachodnią zostaje jeszcze mniej powietrza, które mogłoby stępić słońce. El Alto, La Paz, Potosí, Sucre i Tarija wypełnią tę stronę, gdy tylko ruszą odczyty, od najostrzejszego słońca."
   },
   "uv-index-chile": {
-    "title": "Indeks UV w Chile — ranking na żywo",
+    "title": "Indeks UV w Chile — od Atakamy po Magallanes",
     "label": "Chile",
-    "metaTitle": "Indeks UV w Chile — gdzie słońce jest teraz najsilniejsze",
-    "metaDesc": "Ranking indeksu UV dla Chile na żywo: gdzie słońce jest teraz najsilniejsze — jedne z najwyższych wartości UV na Ziemi, od Atakamy na południe — aktualizacja co godzinę.",
-    "leadCity": "Najsilniejsze promieniowanie UV w Chile jest teraz w miejscowości {city} — UV {value}. Pod intensywnym słońcem Andów i Atakamy — jednym z najwyższych UV na Ziemi — ten ranking na żywo wymienia {count} miejsc o najwyższym UV, aktualizowany co godzinę.",
-    "leadEmpty": "Gdzie w Chile promieniowanie UV jest teraz najsilniejsze — na Atakamie czy w Dolinie Centralnej? Gdy napłyną odczyty, ten ranking na żywo uszereguje Antofagastę, Santiago, La Serenę, Aricę i inne według indeksu UV."
+    "metaTitle": "Indeks UV w Chile — najsilniejsze słońce od Atakamy na południe",
+    "metaDesc": "Ranking UV na żywo dla Chile: na północy najwyższe zmierzone kiedykolwiek przy gruncie promieniowanie, na skrajnym południu dziura ozonowa — co godzinę.",
+    "leadCity": "Chile ciągnie się przez ponad 4000 km szerokości geograficznej, a w tej chwili to {city} stoi pod najsilniejszym słońcem z całej tej rozpiętości, przy UV {value}. Atakama trzyma najwyższe promieniowanie ultrafioletowe, jakie kiedykolwiek zmierzono przy powierzchni Ziemi: wysokość, niemal bezchmurne niebo i powietrze tak suche, że niewiele zostaje, by wiązkę pochłonąć. Daleko na południu działa mechanizm odwrotny — wiosną antarktyczna dziura ozonowa potrafi przesunąć się nad Magallanes i podnieść wartości tam, gdzie nikt się tego nie spodziewa. {count} najsilniejszych jest porządkowanych na nowo co godzinę.",
+    "leadEmpty": "Od altiplano aż po Cieśninę Magellana Chile przechodzi przez niemal każdy reżim ultrafioletu, jaki istnieje. W chwili gdy zaczną napływać odczyty, Arica, Iquique, Antofagasta, La Serena, Santiago i Punta Arenas zostaną tu uszeregowane według indeksu UV, od najostrzejszego."
   },
   "uv-index-ecuador": {
     "title": "Równikowe słońce w Ekwadorze — indeks UV na żywo",
@@ -2400,12 +2480,20 @@
     "leadEmpty": "Jak mocno pracuje dziś słońce nad sierrą? Gdy tylko napłyną odczyty, ta strona na żywo uszereguje Quito, Ambato, Riobambę, Cuencę, Loję i inne miasta według indeksu UV, od najwyższego."
   },
   "uv-index-new-zealand": {
-    "title": "Indeks UV w Nowej Zelandii — ranking na żywo",
+    "title": "Nowozelandzkie słońce w czystym powietrzu — indeks UV na żywo",
     "label": "Nowa Zelandia",
-    "metaTitle": "Indeks UV w Nowej Zelandii — gdzie słońce jest najsilniejsze na żywo",
-    "metaDesc": "Ranking UV w Nowej Zelandii na żywo: gdzie słońce jest teraz najsilniejsze — jedne z najwyższych wartości UV na świecie — aktualizowany co godzinę.",
-    "leadCity": "Najsilniejsze promieniowanie UV w Nowej Zelandii jest teraz w mieście {city}, przy wskaźniku UV {value}. Pod jednym z najczystszych i najintensywniejszych słońc na Ziemi ten ranking na żywo zestawia {count} miejsc o najwyższym UV, aktualizowany co godzinę.",
-    "leadEmpty": "Gdzie w Nowej Zelandii promieniowanie UV jest teraz najsilniejsze — na północy czy w alpejskim południu? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Auckland, Christchurch, Napier, Nelson i inne miejsca według indeksu UV."
+    "metaTitle": "Indeks UV w Nowej Zelandii — najsilniejsze słońce, miasto po mieście",
+    "metaDesc": "Ranking UV na żywo dla Nowej Zelandii: czyste powietrze Oceanu Południowego, cieńsza warstwa ozonu i alpejska wysokość, miasto po mieście, co godzinę.",
+    "leadCity": "{city} niesie w tej chwili najsilniejszy ultrafiolet Nowej Zelandii, przy UV {value}. Letnie szczyty leżą tu znacznie wyżej niż to, co mierzy ta sama szerokość geograficzna w Europie, a powodem jest to, czego brakuje: Ocean Południowy dostarcza powietrze niemal pozbawione aerozoli, warstwa ozonu nad nim jest cieńsza, a w Alpach Południowych wysokość i śnieg odsyłają drugą dawkę od dołu. {count} najwyższych odczytów stoi tutaj i jest sortowanych na nowo co godzinę.",
+    "leadEmpty": "To czyste powietrze sprawia, że słońce tak tu gryzie — między Morzem Tasmana a Pacyfikiem niewiele jest pyłu czy mgiełki, które mogłyby je stępić. Gdy tylko napłyną odczyty, Auckland, Napier, Nelson, Christchurch, Queenstown i inne zostaną uszeregowane według indeksu UV, od najsilniejszego."
+  },
+  "uv-index-peru": {
+    "title": "UV w peruwiańskich Andach — indeks na żywo",
+    "label": "Peru",
+    "metaTitle": "Indeks UV w Peru — słońce sierry w rankingu na żywo",
+    "metaDesc": "Ranking UV na żywo dla Peru: o ile ciężej pracuje słońce powyżej 3000 m niż na spowitym mgłą wybrzeżu, miasto po mieście, sprawdzany co godzinę.",
+    "leadCity": "{city} stoi w tej chwili pod najsilniejszym ultrafioletem w Peru, przy UV {value}. Kraj leży dostatecznie blisko równika, by południowe słońce stało niemal pionowo w każdym miesiącu roku, a sierra zabiera do tego jeszcze jedną trzecią atmosfery: Cusco, Juliaca i Puno leżą powyżej 3300 m w rzadkim, suchym powietrzu, a pola śnieżne odbijają promieniowanie z powrotem w górę. Na wybrzeżu jedyną rzeczą, która niezawodnie tępi ostrze, jest garúa — warstwa stratusów trzymająca Limę w szarości przez całe miesiące. {count} najwyższych odczytów jest sortowanych na nowo co godzinę.",
+    "leadEmpty": "Peru mieści w sobie trzy różne słońca: wybrzeże pod chmurami, sierrę, w której kończy się powietrze, i Amazonię na wschodzie. Gdy tylko napłyną odczyty, Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima i Iquitos zostaną tu uszeregowane według indeksu UV, od najsilniejszego."
   },
   "uv-index-south-africa": {
     "title": "Indeks UV w Republice Południowej Afryki — ranking na żywo",

@@ -359,6 +359,14 @@
     "leadCity": "Chilen pisin kuiva jakso on käynnissä kaupungissa {city}: {value} vuorokautta viimeisestä kunnon sateesta. Mikään maa ei levitä sadegradienttiaan näin: pohjoisessa Atacamassa kahden kuuron välissä voi kulua vuosia, Santiago elää kourallisesta talvirintamia ja Valdivia saa yli kaksi metriä vuodessa — samat kaksi kuivaa viikkoa ovat kartan toisessa päässä yhdentekeviä ja toisessa hälyttäviä. {count} kaupunkia sateettomien päivien mukaan.",
     "leadEmpty": "Keski-Chile on ollut sadevajeessa vuodesta 2010, mikä on sen mittaushistorian pisin kuivuus, eivätkä Santiagon yläpuoliset tekojärvet ole sen jälkeen täyttyneet. Heti kun mittaukset saapuvat, listaus seuraa käynnissä olevaa jaksoa kaupunki kerrallaan ja laskee päivät viimeisestä millimetristä."
   },
+  "dry-spell-india": {
+    "title": "Kuivuus Intiassa — live-listaus",
+    "label": "Intia",
+    "metaTitle": "Kuivuus Intiassa — pisin jakso ilman sadetta",
+    "metaDesc": "Intian kuivuuslistaus reaaliajassa: missä sateesta on pisin aika, Tharista ja Dekkanin sadevarjosta Gangesin tasangolle, päivittyy tunneittain.",
+    "leadCity": "Intian pisin kuiva jakso on käynnissä kaupungissa {city}: {value} vuorokautta viimeisestä kunnon sateesta. Monsuunikuukausina tämä mittari seuraa oikeastaan taukoa: monsuunilaakso siirtyy pohjoiseen kohti Himalajan juurta, tasangolla hiljenee viikoksi tai pidemmäksi, ja tauko väärässä kohdassa kylvökalenteria muuttaa tavallisen kauden menetetyksi. {count} kaupunkia sateettomien päivien mukaan.",
+    "leadEmpty": "Kesällä 2016 Marathwadan Laturiin tuotiin juomavesi junalla, kun kaksi peräkkäistä heikkoa monsuunia oli tyhjentänyt Dekkanin tekojärvet. Heti kun mittaukset saapuvat, listaus seuraa käynnissä olevaa jaksoa kaupunki kerrallaan ja laskee päivät viimeisestä millimetristä."
+  },
   "dry-spell-iran": {
     "title": "Poutajakso Iranissa — Live-lista",
     "label": "Iran",
@@ -574,6 +582,22 @@
     "metaDesc": "Italian reaaliaikainen näkyvyyslista: Pon tasangon talvisumu on niin sankkaa, että se sulkee moottoriteitä – kaupungit sumuisin ensin, tunneittain päivittyen.",
     "leadCity": "Yhdessäkään Italian kaupungissa ei nähdä tällä hetkellä yhtä huonosti kuin kaupungissa {city}, jossa näkyvyys on painunut {valueKm} kilometriin. Pon tasanko vangitsee kostean ilman Alppien ja Apenniinien väliin päiväkausiksi, Torinosta Milanon ja Bolognan kautta Veneton laguuneille, ja alla on {count} kaupunkia järjestettynä uudelleen joka tunti.",
     "leadEmpty": "Kuinka pitkälle Pon tasangolle sumu ulottuu tänään – Torinoon asti vai vain Venetoon? Kun näkyvyyslukemat saapuvat, tämä listaus asettaa Milanon, Bolognan, Torinon, Venetsian ja Parman järjestykseen sumuisin ensin."
+  },
+  "fog-namibia": {
+    "title": "Sumu Namibiassa — reaaliaikainen näkyvyyslista",
+    "label": "Namibia",
+    "metaTitle": "Sumu Namibiassa — huonoin näkyvyys juuri nyt",
+    "metaDesc": "Missä Namibiassa on nyt sumua: reaaliaikainen näkyvyyslista Walvis Baystä Luurankorannikolle, ja lista kootaan uudelleen tunneittain.",
+    "leadCity": "Näkyvyys on pudonnut {valueKm} kilometriin kohteessa {city}, koko Namibian huonoin tällä tunnilla. Kylmä Benguelanvirta jäähdyttää Namibin yllä olevaa ilmaa, kunnes se tiivistyy, ja syntynyt sumuvyö kulkee yön aikana kymmeniä kilometrejä sisämaahan — ainoa vesi, johon dyynit voivat luottaa, ja syy siihen että täkäläiset kuoriaiset juovat omalta selältään — kunnes aurinko hälventää sen. Alla on {count} sumuisinta paikkaa, ja lista kootaan uudelleen tunneittain.",
+    "leadEmpty": "Pysyykö sumu tänään rannikolla Walvis Bayssa ja Swakopmundissa vai onko se työntynyt sisämaahan dyynien ylle? Kun näkyvyyslukemat saapuvat, tämä listaus järjestää Walvis Bayn, Swakopmundin, Lüderitzin, Henties Bayn ja Windhoekin sumuisimmasta alkaen."
+  },
+  "fog-peru": {
+    "title": "Sumu Perussa — reaaliaikainen näkyvyyslista",
+    "label": "Peru",
+    "metaTitle": "Sumu Perussa — huonoin näkyvyys juuri nyt",
+    "metaDesc": "Missä Perussa on nyt sumua: reaaliaikainen näkyvyyslista Limasta pohjoisen autiomaahan, ja lista kootaan uudelleen tunneittain.",
+    "leadCity": "Näkyvyys on pudonnut {valueKm} kilometriin kohteessa {city}, koko Perun huonoin tällä tunnilla. Toukokuusta marraskuuhun kylmä Humboldtin virta pitää rannikon yllä kerrospilvikantta: se on garúa, joka harmaannuttaa Liman kuukausiksi ja kastelee lomas-kukkulat ilman että oikeasti sataa. Alla on {count} sumuisinta paikkaa, ja lista kootaan uudelleen tunneittain.",
+    "leadEmpty": "Makaako garúa tänään Liman yllä vai onko se siirtynyt pohjoiseen kohti Trujilloa ja Chiclayoa? Kun näkyvyyslukemat saapuvat, tämä listaus järjestää Liman, Callaon, Trujillon, Chimboten ja Ican sumuisimmasta alkaen."
   },
   "fog-uae": {
     "title": "Sumu Arabiemiirikunnissa — reaaliaikainen näkyvyyslista",
@@ -1712,12 +1736,12 @@
     "leadEmpty": "Missä Intia on tunkkaisimmillaan juuri nyt — rannikoilla vai Gangesin tasangolla? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Mumbain, Kolkatan, Chennain, Kochin ja muut kastepisteen mukaan."
   },
   "mugginess-japan": {
-    "title": "Tunkkaisuus Japanissa — reaaliaikainen kosteuslistaus",
+    "title": "Helteinen kosteus Japanissa — kastepisteen live-listaus",
     "label": "Japani",
-    "metaTitle": "Tunkkaisuus Japanissa — missä ilma on tukalinta juuri nyt",
-    "metaDesc": "Japanin reaaliaikainen tunkkaisuuslistaus: missä ilma tuntuu tukalimmalta juuri nyt kastepisteen mukaan, päivittyy tunneittain.",
-    "leadCity": "Juuri nyt Japanin tunkkaisin paikka on {city}, jonka kastepiste on {value} °C. Läpi tahmean japanilaisen kesän tämä reaaliaikainen listaus kokoaa {count} kaupunkia, joissa ilma on tukalinta, ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Japani on tunkkaisimmillaan juuri nyt — Kanton tasangolla vai lännessä? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Tokion, Osakan, Nagoyan, Fukuokan ja muut kastepisteen mukaan."
+    "metaTitle": "Helteinen kosteus Japanissa — missä ilma tuntuu raskaimmalta",
+    "metaDesc": "Japanin kastepistelistaus reaaliajassa: missä ilma on juuri nyt tukalinta, tsuyu-sateista loppukesän öihin, jotka meri pitää lämpiminä, päivittyy tunneittain.",
+    "leadCity": "Missään Japanissa ilma ei tunnu yhtä raskaalta kuin kaupungissa {city} juuri nyt: kastepiste {value} °C. Maa on tukala, koska se on saarrettu — Tyynenmeren korkeapaine työntää kylläistä ilmaa pohjoiseen Kuroshion yli, ja Japaninmeren rannikollakin, missä föhn kuivaa ilman vuorten yli tullessaan, lämmin Tsushiman virta sulkee yöt takaisin kiinni. {count} kaupunkia, järjestys uusitaan joka tunti.",
+    "leadEmpty": "Sille, että ”mushiatsui” on oma sanansa ”atsuin” rinnalla, on syy: japanilaisen elokuun unettomaksi tekee kastepiste eikä lämpömittari, ja meri pitää sen korkealla pitkään tsuyu-sateiden jälkeenkin. Heti kun mittaukset saapuvat, tämä listaus asettaa Tokion, Osakan, Nagoyan, Fukuokan ja muut sen mukaan, kuinka tukalalta ilma tuntuu."
   },
   "mugginess-panama": {
     "title": "Tunkkainen ilma Panamassa — reaaliaikainen kastepistelistaus",
@@ -1726,6 +1750,14 @@
     "metaDesc": "Panaman reaaliaikainen kastepistelistaus: missä ilma tuntuu juuri nyt tukalimmalta, Panamanlahden rannalta Azueron alangoille, päivittyy tunneittain.",
     "leadCity": "Panaman ilma on raskaimmillaan paikkakunnalla {city}, jonka kastepiste on {value} °C. Kastepiste mittaa sen kosteuden, jota ilma todella kantaa — sen nihkeän tunnun, jonka suhteellinen kosteus peittää — ja se helpottaa vasta, kun kuivan kauden pasaatituulet pyyhkivät Arco Secon yli. Tämä listaus kattaa {count} tunkkaisinta kaupunkia ja päivittyy tunneittain.",
     "leadEmpty": "Kumpi rannikko tuntuu raskaammalta — Panamanlahden ranta vai kuivemmat Azueron alangot? Heti kun lukemat saapuvat, tämä listaus järjestää Panama Cityn, Chitrén, Las Tablasin, Aguadulcen ja Penonomén kastepisteen mukaan."
+  },
+  "mugginess-philippines": {
+    "title": "Helteinen kosteus Filippiineillä — kastepisteen live-listaus",
+    "label": "Filippiinit",
+    "metaTitle": "Helteinen kosteus Filippiineillä — missä ilma tuntuu raskaimmalta",
+    "metaDesc": "Filippiinien kastepistelistaus reaaliajassa: missä ilma on juuri nyt tukalinta, habagat-kuukausista amihanin helpotukseen, päivittyy tunneittain.",
+    "leadCity": "Missään Filippiineillä ilma ei tunnu yhtä raskaalta kuin kaupungissa {city} juuri nyt: kastepiste {value} °C. Saariston ympärillä meri pysyy läpi vuoden lähes ruumiinlämpöisenä, joten ilma saapuu jo kylläisenä eikä kastepiste juuri liiku — vaihtuu vain tuuli, joka sen tuo: habagat vetää kylläistä ilmaa Etelä-Kiinan mereltä, kun taas amihan on ainoa vuodenaika, joka suo Luzonille aidosti kuivempia öitä. {count} kaupunkia, järjestys uusitaan joka tunti.",
+    "leadEmpty": "PAGASA varoittaa lämpöindeksistä eikä lämpötilasta, sillä juuri 34 °C ja noin 25 °C:n kastepiste ajavat ihmiset sisätiloihin. Heti kun mittaukset saapuvat, tämä listaus asettaa Manilan, Cebun, Davaon, Zamboangan ja muut sen mukaan, kuinka tukalalta ilma tuntuu."
   },
   "mugginess-singapore": {
     "title": "Tunkkaisuus Singaporessa – reaaliaikainen kastepiste",
@@ -1752,12 +1784,12 @@
     "leadEmpty": "Mikä kolkka Taiwania tuntuu tänä yönä tukalimmalta – Chiananin tasanko vai Taichungin allas? Kun kastepistelukemat saapuvat, tämä reaaliaikainen listaus järjestää Kaohsiungin, Tainanin, Chiayin, Taichungin ja muut ilman raskauden mukaan."
   },
   "mugginess-thailand": {
-    "title": "Tunkkaisuus Thaimaassa — reaaliaikainen kosteuslistaus",
+    "title": "Helteinen kosteus Thaimaassa — kastepisteen live-listaus",
     "label": "Thaimaa",
-    "metaTitle": "Tunkkaisuus Thaimaassa — missä ilma on tukalinta juuri nyt",
-    "metaDesc": "Thaimaan reaaliaikainen tunkkaisuuslistaus: missä ilma tuntuu tukalimmalta juuri nyt kastepisteen mukaan, Bangkokista etelään, päivittyy tunneittain.",
-    "leadCity": "Juuri nyt Thaimaan tunkkaisin paikka on {city}, jonka kastepiste on {value} °C. Tahmeassa trooppisessa ilmassa Bangkokista etelään tämä reaaliaikainen listaus kokoaa {count} kaupunkia, joissa ilma on tukalinta, ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Thaimaa on tunkkaisimmillaan juuri nyt — Bangkokissa vai etelässä? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Bangkokin, Nonthaburin, Hat Yain, Pattayan ja muut kastepisteen mukaan."
+    "metaTitle": "Helteinen kosteus Thaimaassa — missä ilma tuntuu raskaimmalta",
+    "metaDesc": "Thaimaan kastepistelistaus reaaliajassa: missä ilma on juuri nyt tukalinta, niemimaalta joka ei koskaan kuivu, pohjoisen viileään kauteen, päivittyy tunneittain.",
+    "leadCity": "Missään Thaimaassa ilma ei tunnu yhtä raskaalta kuin kaupungissa {city} juuri nyt: kastepiste {value} °C. Maa latoo samalle kartalle kaksi kosteusilmastoa: marraskuusta alkaen koillismonsuuni vetää kuivaa mannerilmaa pohjoisen ylle, ja Chiang Mai ja Udon Thani viilenevät pimeän tultua oikeasti, kun taas niemimaa makaa kahden lämpimän meren välissä eikä saa sitä taukoa koskaan. {count} kaupunkia, järjestys uusitaan joka tunti.",
+    "leadEmpty": "Bangkokin raskaimmat tunnit eivät ole sen kuumimmat. Helle huipentuu iltapäivän alussa, mutta kastepiste pitää pintansa läpi illan, ja keskustan korttelit antavat pimeän tultua takaisin sen, minkä betoni imi päivän mittaan. Heti kun mittaukset saapuvat, tämä listaus asettaa Bangkokin, Nonthaburin, Hat Yain, Pattayan ja muut sen mukaan, kuinka tukalalta ilma tuntuu."
   },
   "mugginess-usa": {
     "title": "Tunkkaisuus Yhdysvalloissa — reaaliaikainen kosteuslistaus",
@@ -1783,13 +1815,37 @@
     "leadCity": "Pitoisuudella {value} siitepölyhiukkasta/m³ paikkakunnalla {city} on juuri nyt Belgian suurin siitepölykuorma. Tavallisimmat syylliset ovat koivu ja heinä, jotka kulkeutuvat Condrozin viljelysmailta ja Sambren laakson niityiltä, ennen kuin Ardennien metsät lisäävät omansa. Kaikkien {count} kaupungin pitoisuudet lasketaan uudelleen joka tunti.",
     "leadEmpty": "Onko siitepölyä enemmän kaupungeissa vai peltojen yllä? Heti kun ensimmäiset pitoisuudet saapuvat, Namur, Charleroi, Mons, Leuven ja muut asettuvat järjestykseen suurimmasta kuormasta alkaen."
   },
+  "pollen-denmark": {
+    "title": "Siitepöly Tanskassa — reaaliaikainen pitoisuuslista",
+    "label": "Tanska",
+    "metaTitle": "Siitepöly Tanskassa — raskaimmat kuormat reaaliajassa",
+    "metaDesc": "Reaaliaikainen siitepölylistaus Tanskalle: heinät, koivu ja se mitä tuuli tuo salmien yli, kaupunki kerrallaan ja lasketaan tunneittain.",
+    "leadCity": "Tanskan siitepölylistausta johtaa {city} lukemalla {value} siitepölyhiukkasta/m³. Missään täällä ei ole pitkä matka avovedelle eikä ole korkeuksia joiden taakse suojautua, joten tuuli ratkaisee paljon: hyvä osa tanskalaisen kevään koivusiitepölystä ei ole koskaan kasvanut Tanskassa, vaan tuli salmien yli Ruotsista tai etelästä Saksasta. Heinät hallitsevat kesää, ja elokuusta alkaen pujo sulkee vuoden. Kaikki {count} kaupunkia lasketaan uudelleen joka tunti.",
+    "leadEmpty": "Litteä, tuulinen ja veden ympäröimä Tanska tuo maahan hyvän osan siitä siitepölystä, jota se hengittää. Heti kun mittaukset saapuvat, Kööpenhamina, Aarhus, Odense, Aalborg, Esbjerg, Randers ja Roskilde järjestetään tähän raskaimmasta kuormasta alaspäin."
+  },
+  "pollen-finland": {
+    "title": "Siitepöly Suomessa — reaaliaikainen pitoisuuslista",
+    "label": "Suomi",
+    "metaTitle": "Siitepöly Suomessa — missä koivu huipentuu",
+    "metaDesc": "Reaaliaikainen siitepölylistaus Suomelle: lyhyt ja jyrkkä pohjoinen kausi ja kuormat jotka tulevat kaakosta, päivitetään tunneittain.",
+    "leadCity": "Suomen raskain siitepöly on juuri nyt paikkakunnan {city} yllä, lukemalla {value} siitepölyhiukkasta/m³. Pohjoinen kausi alkaa myöhään ja puristuu sitten kokoon: kun sulaminen on ohi, leppä ja koivu voivat nousta nollasta huippuun muutamassa päivässä, ilman sitä pitkää ja loivaa nousua, joka etelämpänä antaa aikaa varautua. Kaukokulkeuma merkitsee täällä enemmän kuin melkein missään — etelävirtaus voi nostaa koivun siitepölyä Baltiasta tai Venäjältä päiviä ennen kuin suomalaiset puut edes avautuvat. {count} korkeinta lukemaa päivitetään joka tunti.",
+    "leadEmpty": "Lyhyt pohjoinen kevät antaa Suomelle lyhyen ja kovan siitepölykauden — ja joinakin vuosina se saapuu tuulen mukana ennen kuin maan omat puut ovat valmiita. Heti kun mittaukset saapuvat, Helsinki, Espoo, Tampere, Turku, Jyväskylä, Kuopio ja Oulu järjestetään tähän raskaimmasta kuormasta alaspäin."
+  },
   "pollen-france": {
-    "title": "Siitepöly Ranskassa – reaaliaikainen allergialista",
+    "title": "Siitepöly Ranskassa — reaaliaikainen pitoisuuslista",
     "label": "Ranska",
-    "metaTitle": "Siitepöly Ranskassa – missä pitoisuus on korkein reaaliajassa",
-    "metaDesc": "Ranskan reaaliaikainen siitepölylista: missä allergiakuormitus on korkein juuri nyt, Rhônen laaksosta ulospäin, tunneittain päivittyvänä.",
-    "leadCity": "Korkein siitepölykuormitus Ranskassa on juuri nyt kaupungissa {city}, jossa siitepölyä {value}/m³. Rhônen laaksosta lounaaseen – tämä reaaliaikainen lista kokoaa {count} kaupunkia, joissa siitepölyä on eniten, ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Ranskassa siitepöly on nyt pahimmillaan – Rhônen laaksossa vai lounaassa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Lyonin, Bordeaux'n, Toulousen, Pariisin ja muut siitepölymäärän mukaan."
+    "metaTitle": "Siitepöly Ranskassa — sypressi, koivu ja Rhônen ambrosia",
+    "metaDesc": "Reaaliaikainen siitepölylistaus Ranskalle: kolme päällekkäistä kautta — provencelainen sypressi, pohjoisen koivu ja Rhônen käytävän ambrosia — tunneittain.",
+    "leadCity": "Paikkakunnalla {city} on tällä hetkellä Ranskan raskain siitepölykuorma, {value} siitepölyhiukkasta/m³. Ranska on itse asiassa kolme allergiakautta yhdessä maassa: Provencessa sypressi täyttää ilman jo helmikuussa, huhtikuussa koivu ottaa pohjoisen ja idän, ja elokuusta alkaen ambrosia, joka on vallannut Rhônen käytävän Lyonin ja Valencen ympäriltä, tuottaa yhden Länsi-Euroopan raskaimmista loppukesän lukemista. Kaikki {count} kaupunkia lasketaan uudelleen joka tunti.",
+    "leadEmpty": "Sypressi Provencessa, koivu pohjoisessa, ambrosia Rhônea alas — ranskalainen siitepölykalenteri jättää harvoin rauhallisen kuukauden. Heti kun mittaukset saapuvat, Lyon, Valence, Pariisi, Bordeaux, Toulouse, Marseille ja muut järjestetään tähän raskaimmasta kuormasta alaspäin."
+  },
+  "pollen-hungary": {
+    "title": "Siitepöly Unkarissa — reaaliaikainen ambrosialistaus",
+    "label": "Unkari",
+    "metaTitle": "Siitepöly Unkarissa — missä ambrosiapitoisuus on korkein",
+    "metaDesc": "Reaaliaikainen siitepölylistaus Unkarille: mitkä Suuren alangon ja Karpaattien altaan kaupungit kantavat juuri nyt raskainta kuormaa, lasketaan tunneittain.",
+    "leadCity": "Pitoisuudella {value} siitepölyhiukkasta/m³ paikkakunnalla {city} on juuri nyt Unkarin suurin siitepölykuorma. Mikään maa Euroopassa ei elä ambrosian kanssa niin kuin tämä: Suuren alangon peltojen pientareilla kasvavat mantereen tiheimmät marunatuoksukin kasvustot, ja elokuun puolivälistä alkaen Karpaattien allas — joka puolelta vuorten sulkema kulho — pitää kuorman kaupunkien yllä sen sijaan, että antaisi tuulen viedä sen pois. Leppä ja koivu maaliskuussa sekä heinät kesäkuussa täyttävät loput kalenterista. {count} pahiten kärsivää kaupunkia lasketaan uudelleen joka tunti.",
+    "leadEmpty": "Ambrosia-herkkyys on Unkarissa yleisempää kuin melkein missään muualla Euroopassa, ja alanko joka sitä kasvattaa alkaa pölyttää elokuussa. Heti kun mittaukset saapuvat, Budapest, Szeged, Kecskemét, Debrecen, Pécs, Győr ja Miskolc järjestetään tähän raskaimmasta kuormasta alaspäin."
   },
   "pollen-japan": {
     "title": "Siitepöly Japanissa — reaaliaikainen allergialistaus",
@@ -1798,6 +1854,30 @@
     "metaDesc": "Japanin reaaliaikainen siitepölylistaus: missä heinänuhakuorma on suurin juuri nyt, kun setrin ja sypressin siitepöly saavuttaa huippunsa, päivittyy tunneittain.",
     "leadCity": "Juuri nyt suurin siitepölykuorma Japanissa on paikkakunnalla {city}, {value} siitepölyhiukkasta/m³. Kun sugin (setri) ja hinokin (sypressi) siitepöly pyyhkii yli maan, tämä reaaliaikainen listaus kokoaa {count} kaupunkia, joissa siitepöly on pahin, ja päivittyy tunneittain.",
     "leadEmpty": "Missä Japanin siitepöly on pahimmillaan juuri nyt — Kantossa vai lännessä? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Tokion, Osakan, Nagoyan, Fukuokan ja muut siitepölypitoisuuden mukaan."
+  },
+  "pollen-norway": {
+    "title": "Siitepöly Norjassa — reaaliaikainen pitoisuuslista",
+    "label": "Norja",
+    "metaTitle": "Siitepöly Norjassa — missä pitoisuus on juuri nyt korkein",
+    "metaDesc": "Reaaliaikainen siitepölylistaus Norjalle: miten koivukausi kiipeää laaksojen rinteitä ja mitkä paikat kantavat raskainta kuormaa tällä hetkellä.",
+    "leadCity": "Juuri nyt Norjan raskainta siitepölykuormaa kantaa {city}, {value} siitepölyhiukkasta/m³. Korkeus tekee täällä sen, minkä leveysaste tekee muualla: koivu kukkii ensin Oslovuonon pohjukassa ja kiipeää sitten laaksojen rinteitä viikko viikolta, joten vedenrajan paikkakunta voi olla jo huippunsa ohi, kun pari sataa metriä ylempänä samassa laaksossa oleva kylä ei ole vielä aloittanut. Pohjoisen tunturikoivuvyöhykkeellä kausi venyy heinäkuuhun. {count} pahiten kärsivää paikkaa lasketaan uudelleen joka tunti.",
+    "leadEmpty": "Norjassa siitepölykautta mitataan yhtä lailla korkeusmetreinä kuin kalenteriviikkoina. Heti kun mittaukset saapuvat, Oslo, Drammen, Kristiansand, Stavanger, Bergen, Trondheim ja Tromssa järjestetään tähän raskaimmasta kuormasta alaspäin."
+  },
+  "pollen-poland": {
+    "title": "Siitepöly Puolassa — reaaliaikainen pitoisuuslista",
+    "label": "Puola",
+    "metaTitle": "Siitepöly Puolassa — korkeimmat pitoisuudet kaupungeittain",
+    "metaDesc": "Reaaliaikainen siitepölylistaus Puolalle: koivu, heinät ja mannertuuli joka lisää molempiin, kaupunki kerrallaan ja päivitetään tunneittain.",
+    "leadCity": "Puolan raskain siitepöly on juuri nyt paikkakunnan {city} yllä, lukemalla {value} siitepölyhiukkasta/m³. Tämä on alankojen kausi ja se etenee nopeasti: pähkinäpensas ja leppä avautuvat helmikuussa, koivu ottaa koko maan kahdessa huhtikuun viikossa, ja heinät pitävät Mazovian ja Suur-Puolan tasangot kesäkuun loppuun. Koska idässä ei ole mitään tiellä, mannervirtaus voi laskea rajan takaa kannetun koivun siitepölyn sen päälle, mitä paikalliset puut muutenkin vapauttavat. {count} korkeinta lukemaa päivitetään joka tunti.",
+    "leadEmpty": "Puolan kevät tulee kertarysäyksellä, ja koivu tulee sen mukana. Heti kun mittaukset saapuvat, Varsova, Krakova, Łódź, Wrocław, Poznań, Gdańsk ja Lublin järjestetään tähän raskaimmasta siitepölykuormasta alaspäin."
+  },
+  "pollen-sweden": {
+    "title": "Siitepöly Ruotsissa — reaaliaikainen koivukauden lista",
+    "label": "Ruotsi",
+    "metaTitle": "Siitepöly Ruotsissa — missä koivupitoisuus on korkein",
+    "metaDesc": "Reaaliaikainen siitepölylistaus Ruotsille: koivuaalto matkalla Skånesta Norrlantiin, kaupunki kerrallaan, lasketaan tunneittain.",
+    "leadCity": "Paikkakunnalla {city} on tällä hetkellä Ruotsin raskain siitepölykuorma, {value} siitepölyhiukkasta/m³. Mikään puulaji ei ratkaise Ruotsin kautta niin kuin koivu, ja maa on riittävän pitkä, että sama kukinta-aalto tarvitsee noin kuusi viikkoa matkatakseen Skånesta Norrlannin koivumetsiin — etelä voi olla jo ohi, kun pohjoinen ei ole vielä alkanut. Heinät jatkavat juhannuksen yli, ja Itämeren yli tuleva etelävirtaus voi tuoda kuorman, joka ei ole koskaan kasvanut täällä. {count} korkeinta lukemaa järjestetään uudelleen joka tunti.",
+    "leadEmpty": "Ruotsin siitepölykausi matkaa pohjoiseen, joten se, missä se iskee kovimmin, riippuu yhtä paljon viikosta kuin paikasta. Heti kun mittaukset saapuvat, Malmö, Göteborg, Tukholma, Uppsala, Örebro, Sundsvall ja Uumaja järjestetään tähän raskaimmasta kuormasta alaspäin."
   },
   "pollen-uk": {
     "title": "Siitepöly Yhdistyneessä kuningaskunnassa — reaaliaikainen allergialistaus",
@@ -2368,12 +2448,12 @@
     "leadEmpty": "Missä yöt ovat Emiirikunnissa juuri nyt lämpimimmät — kostealla Persianlahden rannikolla vai autiomaan sisäosissa? Heti kun mittaukset saapuvat, tämä live-sijoitus järjestää Dubain, Abu Dhabin, Sharjahin, Al Ainin ja muut yön alimman lämpötilan mukaan."
   },
   "uv-index-australia": {
-    "title": "UV-indeksi Australiassa – reaaliaikainen lista",
+    "title": "Australian aurinko — reaaliaikainen UV-indeksilista",
     "label": "Australia",
-    "metaTitle": "UV-indeksi Australiassa – missä aurinko paahtaa voimakkaimmin reaaliajassa",
-    "metaDesc": "Australian reaaliaikainen UV-lista: missä aurinko on voimakkaimmillaan juuri nyt, trooppisesta pohjoisesta sisämaahan, tunneittain päivittyvänä.",
-    "leadCity": "Voimakkain UV Australiassa on juuri nyt kaupungissa {city}, arvona UV {value}. Australian ankaran auringon alla, trooppisesta pohjoisesta sisämaahan – tämä reaaliaikainen lista kokoaa {count} kaupunkia, joissa UV on korkein, ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Australiassa UV on nyt voimakkain – trooppisessa pohjoisessa vai sisämaassa? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Darwinin, Brisbanen, Perthin, Alice Springsin ja muut UV-indeksin mukaan."
+    "metaTitle": "UV-indeksi Australiassa — missä aurinko polttaa kovimmin",
+    "metaDesc": "Reaaliaikainen UV-listaus Australialle: miksi eteläisen kesän aurinko mittaa korkeammalle kuin eurooppalainen ja mitkä kaupungit ovat voimakkaimman säteilyn alla.",
+    "leadCity": "Australian terävin ultraviolettisäteily on tällä hetkellä paikkakunnan {city} yllä, UV {value}. Täällä kasautuu kolme asiaa: eteläinen kesä osuu niihin viikkoihin, jolloin Maa on lähimpänä Aurinkoa, otsonipatsas tämän pallonpuoliskon yllä on ohuempi kuin Euroopan yllä, ja sisämaasta tuleva ilma ei kanna juuri lainkaan teollisuusutua, joka hajottaisi säteen. {count} korkeinta lukemaa järjestetään uudelleen joka tunti.",
+    "leadEmpty": "Australia mittaa aurinkonsa minuutteina palamiseen, ei aurinkotunteina. Heti kun mittaukset saapuvat, Darwin, Cairns, Brisbane, Perth, Alice Springs ja muut järjestetään tähän UV-indeksin mukaan, kovin ensin."
   },
   "uv-index-bolivia": {
     "title": "Korkeuden UV Boliviassa — reaaliaikainen listaus",
@@ -2384,12 +2464,12 @@
     "leadEmpty": "Harva asuttu paikka sijaitsee yhtä korkealla kuin Bolivian altiplano, ja Länsi-Kordilleerin yläpuolella ilmaa on vieläkin vähemmän tylsyttämässä aurinkoa. El Alto, La Paz, Potosí, Sucre ja Tarija täyttävät tämän sivun heti kun lukemia alkaa tulla, ankarin aurinko ensin."
   },
   "uv-index-chile": {
-    "title": "UV-indeksi Chilessä — reaaliaikainen listaus",
+    "title": "UV-indeksi Chilessä — Atacamasta Magallanesiin",
     "label": "Chile",
-    "metaTitle": "UV-indeksi Chilessä — missä aurinko on voimakkain juuri nyt",
-    "metaDesc": "Chilen reaaliaikainen UV-listaus: missä aurinko on voimakkain juuri nyt — maailman korkeimpia UV-arvoja, Atacamasta etelään — päivittyy tunneittain.",
-    "leadCity": "Juuri nyt Chilen voimakkain UV-säteily on paikkakunnalla {city}, UV {value}. Voimakkaan Andien ja Atacaman auringon alla — maailman korkeimpia UV-arvoja — tämä reaaliaikainen listaus kokoaa {count} paikkaa, joissa UV on korkein, ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Chilen UV on voimakkain juuri nyt — Atacamassa vai keskilaaksossa? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Antofagastan, Santiagon, La Serenan, Arican ja muut UV-indeksin mukaan."
+    "metaTitle": "UV-indeksi Chilessä — voimakkain aurinko Atacamasta etelään",
+    "metaDesc": "Reaaliaikainen UV-listaus Chilelle: pohjoisessa korkein koskaan maanpinnalla mitattu säteily, äärimmäisessä etelässä otsoniaukko — tunneittain.",
+    "leadCity": "Chile ulottuu yli 4000 kilometrin leveysasteille, ja juuri nyt koko tuon välin voimakkaimman auringon alla on {city}, lukemalla UV {value}. Atacama pitää hallussaan korkeinta koskaan Maan pinnalla mitattua ultraviolettisäteilyä: korkeus, lähes pilvetön taivas ja ilma niin kuiva, ettei juuri mitään jää imemään sädettä. Kaukana etelässä toimii päinvastainen mekanismi — keväällä Etelämantereen otsoniaukko voi ajautua Magallanesin ylle ja nostaa lukemia siellä, missä kukaan ei odota. {count} voimakkainta järjestetään uudelleen joka tunti.",
+    "leadEmpty": "Altiplanolta Magalhãesin salmeen Chile käy läpi lähes jokaisen olemassa olevan ultraviolettiolosuhteen. Sillä hetkellä kun mittaukset alkavat, Arica, Iquique, Antofagasta, La Serena, Santiago ja Punta Arenas järjestetään tähän UV-indeksin mukaan, kovin ensin."
   },
   "uv-index-ecuador": {
     "title": "Päiväntasaajan aurinko Ecuadorissa — UV-indeksi reaaliajassa",
@@ -2400,12 +2480,20 @@
     "leadEmpty": "Kuinka rajusti aurinko paahtaa tänään sierran yllä? Heti kun lukemat saapuvat, tämä reaaliaikainen sivu järjestää Quiton, Ambaton, Riobamban, Cuencan, Lojan ja muut kaupungit UV-indeksin mukaan, voimakkain ylimpänä."
   },
   "uv-index-new-zealand": {
-    "title": "UV-indeksi Uudessa-Seelannissa – reaaliaikainen lista",
+    "title": "Uuden-Seelannin aurinko puhtaassa ilmassa — reaaliaikainen UV-indeksi",
     "label": "Uusi-Seelanti",
-    "metaTitle": "UV-indeksi Uudessa-Seelannissa – missä aurinko paahtaa voimakkaimmin reaaliajassa",
-    "metaDesc": "Uuden-Seelannin reaaliaikainen UV-lista: missä aurinko on voimakkaimmillaan juuri nyt – maailman korkeimpien UV-arvojen joukossa – tunneittain päivittyvänä.",
-    "leadCity": "Voimakkain UV Uudessa-Seelannissa on juuri nyt kaupungissa {city}, arvona UV {value}. Maapallon kirkkaimman ja voimakkaimman auringon alla – tämä reaaliaikainen lista kokoaa {count} paikkaa, joissa UV on korkein, ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Uudessa-Seelannissa UV on nyt voimakkain – pohjoisessa vai eteläisillä alppialueilla? Kun mittaukset saapuvat, tämä reaaliaikainen lista järjestää Aucklandin, Christchurchin, Napierin, Nelsonin ja muut UV-indeksin mukaan."
+    "metaTitle": "UV-indeksi Uudessa-Seelannissa — voimakkain aurinko kaupungeittain",
+    "metaDesc": "Reaaliaikainen UV-listaus Uudelle-Seelannille: Eteläisen jäämeren puhdas ilma, ohuempi otsonikerros ja alppikorkeus, kaupunki kerrallaan, tunneittain.",
+    "leadCity": "Paikkakunnalla {city} on juuri nyt Uuden-Seelannin voimakkain ultraviolettisäteily, lukemalla UV {value}. Kesähuiput ovat täällä selvästi korkeammalla kuin sama leveysaste Euroopassa mittaa, ja syy on siinä mitä puuttuu: Eteläinen jäämeri toimittaa ilmaa lähes ilman aerosoleja, otsonikerros sen yllä on ohuempi, ja Eteläisillä Alpeilla korkeus ja lumi lähettävät toisen annoksen takaisin alhaalta. {count} korkeinta lukemaa on täällä ja ne järjestetään uudelleen joka tunti.",
+    "leadEmpty": "Juuri puhdas ilma selittää, miksi aurinko puree täällä niin kovaa — Tasmaninmeren ja Tyynenmeren välissä on vähän pölyä tai utua sitä tylsyttämässä. Heti kun mittaukset saapuvat, Auckland, Napier, Nelson, Christchurch, Queenstown ja muut järjestetään UV-indeksin mukaan, voimakkain ensin."
+  },
+  "uv-index-peru": {
+    "title": "UV Perun Andeilla — reaaliaikainen indeksi",
+    "label": "Peru",
+    "metaTitle": "UV-indeksi Perussa — sierran aurinko reaaliaikaisessa listauksessa",
+    "metaDesc": "Reaaliaikainen UV-listaus Perulle: kuinka paljon kovemmin aurinko tekee työtä yli 3000 metrissä kuin sumun peittämällä rannikolla, kaupunki kerrallaan, tarkistetaan tunneittain.",
+    "leadCity": "Perun voimakkain ultraviolettisäteily osuu juuri nyt paikkakunnalle {city}, lukemalla UV {value}. Maa on riittävän lähellä päiväntasaajaa, että keskipäivän aurinko on lähes suorassa kulmassa jokaisena vuoden kuukautena, ja sierra vie päälle vielä kolmanneksen ilmakehästä: Cusco, Juliaca ja Puno ovat yli 3300 metrissä ohuessa ja kuivassa ilmassa, ja lumikentät heijastavat säteilyn takaisin ylös. Rannikolla ainoa, joka luotettavasti tylsyttää sen kärjen, on garúa — stratuskerros, joka pitää Liman harmaana kuukausikaupalla. {count} korkeinta lukemaa järjestetään uudelleen joka tunti.",
+    "leadEmpty": "Perussa on kolme eri aurinkoa: pilvien alla oleva rannikko, sierra jossa ilma loppuu, ja Amazonia idässä. Heti kun mittaukset saapuvat, Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima ja Iquitos järjestetään tähän UV-indeksin mukaan, voimakkain ensin."
   },
   "uv-index-south-africa": {
     "title": "UV-indeksi Etelä-Afrikassa — reaaliaikainen listaus",

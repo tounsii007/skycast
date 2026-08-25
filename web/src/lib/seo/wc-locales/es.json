@@ -351,6 +351,14 @@
     "leadCity": "La racha seca más larga de Chile la vive ahora {city}, con {value} días desde la última lluvia de verdad. Ningún país despliega un gradiente de lluvia como este: en el norte, Atacama puede pasar años entre dos chubascos; Santiago depende de un puñado de frentes de invierno, y Valdivia recibe más de dos metros al año, de modo que quince días secos son intrascendentes en un extremo del mapa y preocupantes en el otro. {count} ciudades ordenadas por días sin lluvia.",
     "leadEmpty": "La zona central de Chile arrastra un déficit de lluvia desde 2010, la sequía más larga de su registro instrumental, y los embalses cordilleranos que abastecen Santiago no han vuelto a llenarse. En cuanto lleguen las mediciones, este ranking seguirá la racha actual ciudad por ciudad, contando los días desde el último milímetro."
   },
+  "dry-spell-india": {
+    "title": "Sequía en la India — ranking en vivo",
+    "label": "India",
+    "metaTitle": "Sequía en la India — la racha más larga sin lluvia",
+    "metaDesc": "Ranking de sequía en vivo para la India: dónde lleva más tiempo sin llover, del Thar y la sombra de lluvia del Decán a la llanura del Ganges, actualizado cada hora.",
+    "leadCity": "La racha seca más larga de la India la vive ahora {city}, con {value} días desde la última lluvia de verdad. En los meses del monzón, este indicador mide en realidad la pausa monzónica: la vaguada del monzón se desplaza hacia el norte, hacia el pie del Himalaya, la llanura se queda callada una semana o más, y una pausa en el momento equivocado del calendario de siembra es lo que convierte una campaña normal en una perdida. {count} ciudades ordenadas por días sin lluvia.",
+    "leadEmpty": "En el verano de 2016 la ciudad de Latur, en Marathwada, recibió su agua potable en tren, después de que dos monzones flojos seguidos vaciaran los embalses del Decán. En cuanto lleguen las mediciones, este ranking seguirá la racha actual ciudad por ciudad, contando los días desde el último milímetro."
+  },
   "dry-spell-iran": {
     "title": "Sequía en Irán — ranking en directo",
     "label": "Irán",
@@ -566,6 +574,22 @@
     "metaDesc": "Ranking de visibilidad en directo para Italia, donde la niebla invernal de la llanura del Po llega a cerrar autopistas: ciudades ordenadas de peor a mejor, cada hora.",
     "leadCity": "Ningún lugar de Italia ve menos que {city} en este momento, con la visibilidad reducida a {valueKm} km. La llanura del Po retiene el aire húmedo entre los Alpes y los Apeninos durante días, de Turín a Milán y Bolonia y hasta las lagunas del Véneto, y abajo se clasifican {count} ciudades, reordenadas cada hora.",
     "leadEmpty": "¿Hasta dónde llega hoy la niebla en la llanura del Po, hasta Turín o solo al Véneto? Cuando lleguen los datos de visibilidad, esta clasificación colocará Milán, Bolonia, Turín, Venecia y Parma en orden, la más cerrada primero."
+  },
+  "fog-namibia": {
+    "title": "Niebla en Namibia — Ranking de visibilidad en directo",
+    "label": "Namibia",
+    "metaTitle": "Niebla en Namibia — la visibilidad más baja ahora",
+    "metaDesc": "Dónde está Namibia tomada por la niebla ahora mismo: ranking de visibilidad en directo de Walvis Bay a la Costa de los Esqueletos, rehecho cada hora.",
+    "leadCity": "La visibilidad ha caído a {valueKm} km en {city}, la más baja de toda Namibia en este momento. La fría corriente de Benguela enfría el aire sobre el Namib hasta que condensa, y el banco que se forma avanza decenas de kilómetros tierra adentro durante la noche — el único agua con la que cuentan las dunas, y la razón por la que aquí los escarabajos beben de su propio lomo — hasta que el sol lo despeja; aquí se clasifican los {count} lugares más cerrados, rehechos cada hora.",
+    "leadEmpty": "¿Se mantiene hoy la niebla en la costa, en Walvis Bay y Swakopmund, o ha entrado tierra adentro sobre las dunas? En cuanto lleguen las medidas de visibilidad, esta clasificación ordenará Walvis Bay, Swakopmund, Lüderitz, Henties Bay y Windhoek empezando por la más cerrada."
+  },
+  "fog-peru": {
+    "title": "Niebla en Perú — Ranking de visibilidad en directo",
+    "label": "Perú",
+    "metaTitle": "Niebla en Perú — la visibilidad más baja ahora",
+    "metaDesc": "Dónde está Perú tomado por la niebla ahora mismo: ranking de visibilidad en directo de Lima al desierto del norte, rehecho cada hora.",
+    "leadCity": "La visibilidad ha caído a {valueKm} km en {city}, la más baja de todo el Perú en este momento. De mayo a noviembre la fría corriente de Humboldt mantiene una tapa de estratos sobre la costa: es la garúa que vuelve gris a Lima durante meses y riega las lomas sin llegar a llover. Aquí se clasifican los {count} lugares más cerrados, rehechos cada hora.",
+    "leadEmpty": "¿La garúa está hoy sobre Lima o ha subido hacia Trujillo y Chiclayo? En cuanto se reciban las medidas de visibilidad, esta clasificación ordenará Lima, Callao, Trujillo, Chimbote e Ica empezando por la más cerrada."
   },
   "fog-uae": {
     "title": "Niebla en los Emiratos Árabes Unidos — Ranking de visibilidad en directo",
@@ -1696,12 +1720,12 @@
     "leadEmpty": "¿Dónde hay más bochorno en la India ahora mismo, en las costas o en la llanura del Ganges? En cuanto lleguen las mediciones, este ranking en directo ordenará Bombay, Calcuta, Chennai, Kochi y más por punto de rocío."
   },
   "mugginess-japan": {
-    "title": "Bochorno en Japón — Ranking de humedad en directo",
+    "title": "Bochorno en Japón — ranking de punto de rocío en vivo",
     "label": "Japón",
-    "metaTitle": "Bochorno en Japón: dónde es más sofocante el aire en directo",
-    "metaDesc": "Ranking de bochorno en directo para Japón: dónde resulta más sofocante el aire ahora mismo, según el punto de rocío, actualizado cada hora.",
-    "leadCity": "El lugar más bochornoso de Japón en este momento es {city}, con un punto de rocío de {value} °C. Durante el pegajoso verano japonés, este ranking en directo enumera las {count} ciudades donde el aire resulta más sofocante, actualizado cada hora.",
-    "leadEmpty": "¿Dónde hay más bochorno en Japón ahora mismo, en la llanura de Kanto o en el oeste? En cuanto lleguen las mediciones, este ranking en directo ordenará Tokio, Osaka, Nagoya, Fukuoka y más por punto de rocío."
+    "metaTitle": "Bochorno en Japón — dónde pesa más el aire",
+    "metaDesc": "Ranking del punto de rocío en vivo para Japón: dónde el aire resulta más agobiante ahora mismo, de las lluvias del tsuyu a las noches de finales de verano que el mar mantiene cálidas, actualizado cada hora.",
+    "leadCity": "En ningún lugar de Japón pesa tanto el aire como en {city} ahora mismo, con un punto de rocío de {value} °C. El país es bochornoso porque está rodeado: el anticiclón del Pacífico empuja aire saturado hacia el norte sobre la corriente de Kuroshio, y hasta la costa del mar del Japón, donde el foehn seca el aire al cruzar las montañas, ve cómo la cálida corriente de Tsushima vuelve a cerrar las noches. {count} ciudades, reordenadas cada hora.",
+    "leadEmpty": "Que «mushiatsui» sea una palabra distinta de «atsui» tiene su motivo: lo que impide dormir en un agosto japonés es el punto de rocío, no el termómetro, y el mar lo mantiene alto mucho después de que acaben las lluvias del tsuyu. En cuanto lleguen las mediciones, este ranking en vivo colocará Tokio, Osaka, Nagoya, Fukuoka y más según lo agobiante que resulte el aire."
   },
   "mugginess-panama": {
     "title": "Bochorno en Panamá — Ranking de punto de rocío en directo",
@@ -1710,6 +1734,14 @@
     "metaDesc": "Ranking de punto de rocío en directo para Panamá: dónde resulta más agobiante el aire ahora mismo, de la orilla del golfo de Panamá a las tierras bajas de Azuero, cada hora.",
     "leadCity": "El aire de Panamá pesa más en {city}, con un punto de rocío de {value} °C. El punto de rocío mide la humedad que el aire contiene de verdad —esa sensación pegajosa que la humedad relativa esconde— y solo afloja cuando los alisios de la estación seca barren el Arco Seco. Este ranking recoge las {count} ciudades más bochornosas, actualizado cada hora.",
     "leadEmpty": "¿Qué costa se siente más pesada, la orilla del golfo de Panamá o las tierras bajas y más secas de Azuero? En cuanto lleguen las mediciones, este ranking ordenará Ciudad de Panamá, Chitré, Las Tablas, Aguadulce y Penonomé por punto de rocío."
+  },
+  "mugginess-philippines": {
+    "title": "Bochorno en Filipinas — ranking de punto de rocío en vivo",
+    "label": "Filipinas",
+    "metaTitle": "Bochorno en Filipinas — dónde pesa más el aire",
+    "metaDesc": "Ranking del punto de rocío en vivo para Filipinas: dónde el aire resulta más agobiante ahora mismo, de los meses del habagat al alivio del amihan, actualizado cada hora.",
+    "leadCity": "En ningún lugar de Filipinas pesa tanto el aire como en {city} ahora mismo, con un punto de rocío de {value} °C. El mar que rodea el archipiélago se mantiene casi a temperatura corporal todo el año, así que el aire llega ya cargado y el punto de rocío apenas se mueve; lo que cambia es el viento que lo trae: el habagat arrastra aire saturado del mar de China Meridional, mientras que el amihan es la única estación que le regala a Luzón noches de verdad más secas. {count} ciudades, reordenadas cada hora.",
+    "leadEmpty": "PAGASA avisa por el índice de calor y no por la temperatura, porque son los 34 °C con un punto de rocío de veintitantos los que meten a la gente en casa. En cuanto lleguen las mediciones, este ranking en vivo colocará Manila, Cebú, Davao, Zamboanga y más según lo agobiante que resulte el aire."
   },
   "mugginess-singapore": {
     "title": "Bochorno en Singapur — Punto de rocío en directo",
@@ -1736,12 +1768,12 @@
     "leadEmpty": "¿Qué rincón de Taiwán resulta más sofocante esta noche, la llanura de Chianan o la cuenca de Taichung? Cuando lleguen las mediciones de punto de rocío, este ranking en directo ordenará Kaohsiung, Tainan, Chiayi, Taichung y más según lo pesado que esté el aire."
   },
   "mugginess-thailand": {
-    "title": "Bochorno en Tailandia — Ranking de humedad en directo",
+    "title": "Bochorno en Tailandia — ranking de punto de rocío en vivo",
     "label": "Tailandia",
-    "metaTitle": "Bochorno en Tailandia: dónde es más sofocante el aire en directo",
-    "metaDesc": "Ranking de bochorno en directo para Tailandia: dónde resulta más sofocante el aire ahora mismo, según el punto de rocío, desde Bangkok hasta el sur, actualizado cada hora.",
-    "leadCity": "El lugar más bochornoso de Tailandia en este momento es {city}, con un punto de rocío de {value} °C. En el pegajoso aire tropical desde Bangkok hasta el sur, este ranking en directo enumera las {count} ciudades donde el aire resulta más sofocante, actualizado cada hora.",
-    "leadEmpty": "¿Dónde hay más bochorno en Tailandia ahora mismo, en Bangkok o en el sur? En cuanto lleguen las mediciones, este ranking en directo ordenará Bangkok, Nonthaburi, Hat Yai, Pattaya y más por punto de rocío."
+    "metaTitle": "Bochorno en Tailandia — dónde pesa más el aire",
+    "metaDesc": "Ranking del punto de rocío en vivo para Tailandia: dónde el aire resulta más agobiante ahora mismo, de la península que nunca se seca a la estación fresca del norte, actualizado cada hora.",
+    "leadCity": "En ningún lugar de Tailandia pesa tanto el aire como en {city} ahora mismo, con un punto de rocío de {value} °C. El país superpone dos climas de humedad en un mismo mapa: desde noviembre el monzón del noreste arrastra aire continental seco sobre el norte, y Chiang Mai y Udon Thani se refrescan de verdad al caer la noche, mientras que la península, encajada entre dos mares cálidos, nunca recibe esa tregua. {count} ciudades, reordenadas cada hora.",
+    "leadEmpty": "Las horas más duras de Bangkok no son las más calurosas. El calor culmina a primera hora de la tarde, pero el punto de rocío aguanta toda la velada, y los distritos céntricos devuelven de noche lo que su hormigón absorbió durante el día. En cuanto lleguen las mediciones, este ranking en vivo colocará Bangkok, Nonthaburi, Hat Yai, Pattaya y más según lo agobiante que resulte el aire."
   },
   "mugginess-usa": {
     "title": "Bochorno en Estados Unidos — Ranking de humedad en directo",
@@ -1767,13 +1799,37 @@
     "leadCity": "{city} soporta ahora mismo la mayor carga de polen de Bélgica: {value} granos/m³. Los culpables habituales son el abedul y las gramíneas, que llegan desde las tierras de labor del Condroz y los prados del valle del Sambre antes de que los bosques de las Ardenas aporten lo suyo. Los recuentos de las {count} ciudades se recalculan cada hora.",
     "leadEmpty": "¿Hay más polen en las ciudades o en pleno campo? En cuanto lleguen los primeros recuentos, Namur, Charleroi, Mons, Lovaina y otras quedarán ordenadas de mayor a menor carga."
   },
+  "pollen-denmark": {
+    "title": "Polen en Dinamarca — ranking de recuentos en directo",
+    "label": "Dinamarca",
+    "metaTitle": "Polen en Dinamarca — las cargas más altas en directo",
+    "metaDesc": "Ranking de polen en directo para Dinamarca: gramíneas, abedul y lo que el viento trae por encima de los estrechos, ciudad por ciudad y recontado cada hora.",
+    "leadCity": "{city} encabeza el ranking danés de polen con {value} granos/m³. En ningún punto del país queda lejos el mar abierto y no hay relieve tras el que resguardarse, así que el viento decide mucho: buena parte del polen de abedul que se cuenta en una primavera danesa nunca creció en Dinamarca, sino que entró por los estrechos desde Suecia o desde Alemania por el sur. Las gramíneas mandan en verano, y desde agosto la artemisa cierra el año. Las {count} ciudades se recuentan cada hora.",
+    "leadEmpty": "Llana, ventosa y rodeada de agua, Dinamarca importa buena parte del polen que respira. En cuanto lleguen los recuentos, Copenhague, Aarhus, Odense, Aalborg, Esbjerg, Randers y Roskilde se ordenarán aquí de mayor a menor carga."
+  },
+  "pollen-finland": {
+    "title": "Polen en Finlandia — ranking de recuentos en directo",
+    "label": "Finlandia",
+    "metaTitle": "Polen en Finlandia — dónde culmina el recuento de abedul",
+    "metaDesc": "Ranking de polen en directo para Finlandia: la temporada nórdica corta y brusca y las cargas que llegan desde el sureste, actualizado cada hora.",
+    "leadCity": "El polen más pesado de Finlandia está ahora sobre {city}, con {value} granos/m³. La temporada nórdica empieza tarde y luego se comprime: pasado el deshielo, el aliso y el abedul pueden ir de la nada al pico en cuestión de días, sin la larga y suave subida que más al sur da tiempo a prepararse. El transporte a larga distancia pesa aquí más que casi en ningún otro sitio: una corriente del sur puede subir polen de abedul desde los países bálticos o desde Rusia varios días antes de que los árboles finlandeses abran siquiera. Los {count} recuentos más altos se refrescan cada hora.",
+    "leadEmpty": "Una primavera nórdica corta le da a Finlandia una temporada de polen corta y dura — y algunos años llega con el viento antes de que los árboles del país estén listos. En cuanto entren los recuentos, Helsinki, Espoo, Tampere, Turku, Jyväskylä, Kuopio y Oulu se ordenarán aquí de mayor a menor carga."
+  },
   "pollen-france": {
-    "title": "Polen en Francia — Ranking de alergias en directo",
+    "title": "Polen en Francia — ranking de recuentos en directo",
     "label": "Francia",
-    "metaTitle": "Polen en Francia — dónde el recuento es más alto en directo",
-    "metaDesc": "Ranking de polen en directo para Francia: dónde la carga alergénica es más alta ahora mismo, desde el valle del Ródano hacia fuera, actualizado cada hora.",
-    "leadCity": "La mayor carga de polen de Francia en este momento está en {city}, con {value} grains/m³. Desde el valle del Ródano hasta el suroeste, este ranking en directo recoge las {count} ciudades con el peor polen, con actualización horaria.",
-    "leadEmpty": "¿Dónde es peor el polen en Francia ahora mismo, en el valle del Ródano o en el suroeste? En cuanto lleguen los datos, este ranking en directo ordenará por recuento de polen a Lyon, Burdeos, Toulouse, París y muchas más."
+    "metaTitle": "Polen en Francia — ciprés, abedul y ambrosía del Ródano",
+    "metaDesc": "Ranking de polen en directo para Francia: tres temporadas superpuestas —ciprés provenzal, abedul del norte y ambrosía del corredor del Ródano—, recontadas cada hora.",
+    "leadCity": "{city} soporta en este momento la mayor carga de polen de Francia, {value} granos/m³. Francia son en realidad tres temporadas alérgicas en un solo país: en Provenza el ciprés llena el aire ya en febrero, en abril el abedul se lleva el norte y el este, y desde agosto la ambrosía que ha colonizado el corredor del Ródano en torno a Lyon y Valence produce uno de los recuentos de final de verano más altos de Europa occidental. Las {count} ciudades se recuentan cada hora.",
+    "leadEmpty": "Ciprés en Provenza, abedul en el norte, ambrosía Ródano abajo: el calendario polínico francés rara vez deja un mes tranquilo. En cuanto entren los recuentos, Lyon, Valence, París, Burdeos, Toulouse, Marsella y más se ordenarán aquí de mayor a menor carga."
+  },
+  "pollen-hungary": {
+    "title": "Polen en Hungría — ranking de ambrosía en directo",
+    "label": "Hungría",
+    "metaTitle": "Polen en Hungría — dónde el recuento de ambrosía es mayor",
+    "metaDesc": "Ranking de polen en directo para Hungría: qué ciudades de la Gran Llanura y de la cuenca de los Cárpatos soportan la mayor carga ahora mismo, recontado cada hora.",
+    "leadCity": "Con {value} granos/m³, {city} soporta ahora mismo la mayor carga de polen de Hungría. Ningún país de Europa convive con la ambrosía como este: los linderos de la Gran Llanura albergan las masas de ambrosía más densas del continente, y desde mediados de agosto la cuenca de los Cárpatos —un cuenco cerrado por montañas en todos sus lados— mantiene la carga suspendida sobre las ciudades en lugar de dejar que el viento la despeje. El aliso y el abedul en marzo y las gramíneas en junio completan el resto del calendario. Las {count} ciudades más afectadas se recuentan cada hora.",
+    "leadEmpty": "La sensibilización a la ambrosía está más extendida en Hungría que en casi ningún otro lugar de Europa, y la llanura que la cría empieza a soltar polen en agosto. En cuanto lleguen los recuentos, Budapest, Szeged, Kecskemét, Debrecen, Pécs, Győr y Miskolc se ordenarán aquí de mayor a menor carga."
   },
   "pollen-japan": {
     "title": "Polen en Japón — Ranking de alergias en directo",
@@ -1782,6 +1838,30 @@
     "metaDesc": "Ranking de polen en directo para Japón: dónde es más alta la carga de fiebre del heno ahora mismo, mientras el polen de cedro y ciprés alcanza su pico, actualizado cada hora.",
     "leadCity": "La mayor carga de polen de Japón en este momento se registra en {city}, con {value} grains/m³. Mientras el polen de sugi (cedro) e hinoki (ciprés) recorre el país, este ranking en directo enumera las {count} ciudades con el peor polen, actualizado cada hora.",
     "leadEmpty": "¿Dónde es peor el polen en Japón ahora mismo, en Kanto o en el oeste? En cuanto lleguen las mediciones, este ranking en directo ordenará Tokio, Osaka, Nagoya, Fukuoka y más por recuento de polen."
+  },
+  "pollen-norway": {
+    "title": "Polen en Noruega — ranking de recuentos en directo",
+    "label": "Noruega",
+    "metaTitle": "Polen en Noruega — dónde el recuento es mayor ahora mismo",
+    "metaDesc": "Ranking de polen en directo para Noruega: cómo la temporada del abedul trepa por las laderas de los valles y qué localidades soportan la mayor carga en este momento.",
+    "leadCity": "Ahora mismo {city} soporta la mayor carga de polen de Noruega, {value} granos/m³. Aquí la altitud hace lo que en otros sitios hace la latitud: el abedul florece primero en el fondo del Oslofjord y luego trepa por las laderas semana a semana, de modo que una localidad junto al agua puede haber pasado su pico mientras un pueblo unos cientos de metros más arriba en el mismo valle aún no ha empezado. En el cinturón de abedul de montaña del norte la temporada se alarga hasta julio. Las {count} localidades más afectadas se recalculan cada hora.",
+    "leadEmpty": "En Noruega la temporada de polen se mide tanto en metros de altitud como en semanas de calendario. En cuanto lleguen los datos, Oslo, Drammen, Kristiansand, Stavanger, Bergen, Trondheim y Tromsø se ordenarán aquí de mayor a menor carga."
+  },
+  "pollen-poland": {
+    "title": "Polen en Polonia — ranking de recuentos en directo",
+    "label": "Polonia",
+    "metaTitle": "Polen en Polonia — los recuentos más altos ciudad por ciudad",
+    "metaDesc": "Ranking de polen en directo para Polonia: abedul, gramíneas y el viento continental que suma a ambos, ciudad por ciudad y actualizado cada hora.",
+    "leadCity": "El polen más pesado de Polonia está ahora sobre {city}, con {value} granos/m³. Es una temporada de llanura y va deprisa: el avellano y el aliso abren en febrero, el abedul se lleva todo el país en quince días de abril, y las gramíneas sostienen las llanuras de Mazovia y Gran Polonia hasta bien entrado junio. Como nada se interpone hacia el este, una corriente continental puede depositar polen de abedul traído desde el otro lado de la frontera encima de lo que ya sueltan los árboles locales. Los {count} recuentos más altos se refrescan cada hora.",
+    "leadEmpty": "La primavera polaca llega de golpe, y el abedul llega con ella. En cuanto entren los recuentos, Varsovia, Cracovia, Łódź, Breslavia, Poznań, Gdańsk y Lublin se ordenarán aquí de mayor a menor carga de polen."
+  },
+  "pollen-sweden": {
+    "title": "Polen en Suecia — ranking de la temporada del abedul",
+    "label": "Suecia",
+    "metaTitle": "Polen en Suecia — dónde el recuento de abedul es mayor",
+    "metaDesc": "Ranking de polen en directo para Suecia: la ola de abedul que sube de Escania a Norrland, ciudad por ciudad, recontada cada hora.",
+    "leadCity": "{city} soporta en este momento la mayor carga de polen de Suecia, {value} granos/m³. Ninguna especie decide la temporada sueca como el abedul, y el país es lo bastante largo para que la misma ola de floración tarde unas seis semanas en ir de Escania a los bosques de abedules de Norrland: el sur puede haber terminado mientras el norte no ha empezado. Las gramíneas siguen hasta el solsticio, y una corriente del sur sobre el Báltico puede entregar una carga que nunca creció aquí. Los {count} recuentos más altos se reordenan cada hora.",
+    "leadEmpty": "La temporada de polen sueca viaja hacia el norte, así que dónde golpea más fuerte depende tanto de la semana como del lugar. En cuanto lleguen los recuentos, Malmö, Gotemburgo, Estocolmo, Uppsala, Örebro, Sundsvall y Umeå se ordenarán aquí de mayor a menor carga."
   },
   "pollen-uk": {
     "title": "Polen en el Reino Unido — Ranking de alergias en directo",
@@ -2344,12 +2424,12 @@
     "leadEmpty": "¿Dónde son más cálidas las noches en los Emiratos ahora mismo, en el litoral húmedo del Golfo o en el desierto interior? En cuanto llegan los datos, esta clasificación en directo ordena Dubái, Abu Dabi, Sharjah, Al Ain y más por la mínima nocturna."
   },
   "uv-index-australia": {
-    "title": "Índice UV en Australia — Ranking en directo",
+    "title": "El sol australiano — ranking del índice UV en directo",
     "label": "Australia",
-    "metaTitle": "Índice UV en Australia — dónde el sol pega más fuerte en directo",
-    "metaDesc": "Ranking UV en directo para Australia: dónde el sol pega más fuerte ahora mismo, desde el norte tropical hasta el interior, actualizado cada hora.",
-    "leadCity": "La radiación UV más intensa de Australia en este momento está en {city}, con un índice UV {value}. Bajo el implacable sol australiano, del norte tropical al interior, este ranking en directo recoge las {count} ciudades con el UV más alto, con actualización horaria.",
-    "leadEmpty": "¿Dónde es más intenso el UV en Australia ahora mismo, en el norte tropical o en el interior? En cuanto lleguen los datos, este ranking en directo ordenará por índice UV a Darwin, Brisbane, Perth, Alice Springs y muchas más."
+    "metaTitle": "Índice UV en Australia — dónde el sol quema más fuerte",
+    "metaDesc": "Ranking UV en directo para Australia: por qué el sol del verano austral marca más alto que el europeo, y qué ciudades están bajo la radiación más intensa.",
+    "leadCity": "La radiación ultravioleta más afilada de Australia está en este momento sobre {city}, UV {value}. Aquí se suman tres cosas: el verano austral cae en las semanas en que la Tierra está más cerca del Sol, la columna de ozono sobre este hemisferio es más delgada que la que cubre Europa, y el aire que llega del interior apenas arrastra bruma industrial que pueda dispersar la radiación. Los {count} valores más altos se reordenan cada hora.",
+    "leadEmpty": "Australia mide su sol en minutos hasta la quemadura, no en horas de sol. En cuanto lleguen los datos, Darwin, Cairns, Brisbane, Perth, Alice Springs y el resto se ordenarán aquí por índice UV, el más duro primero."
   },
   "uv-index-bolivia": {
     "title": "UV en altura en Bolivia — Ranking en directo",
@@ -2360,12 +2440,12 @@
     "leadEmpty": "Pocos lugares habitados están tan altos como el altiplano boliviano, y por encima de la cordillera Occidental queda menos aire aún para amortiguar el sol. El Alto, La Paz, Potosí, Sucre y Tarija llenarán esta página en cuanto empiecen las mediciones, con el sol más fuerte primero."
   },
   "uv-index-chile": {
-    "title": "Índice UV en Chile — Ranking en directo",
+    "title": "Índice UV en Chile — del Atacama a Magallanes",
     "label": "Chile",
-    "metaTitle": "Índice UV en Chile: dónde el sol es más intenso en directo",
-    "metaDesc": "Ranking de índice UV en directo para Chile: dónde el sol es más intenso ahora mismo —entre los UV más altos de la Tierra—, desde Atacama hacia el sur, actualizado cada hora.",
-    "leadCity": "El UV más intenso de Chile en este momento está en {city}, con UV {value}. Bajo el intenso sol andino y de Atacama —entre los UV más altos de la Tierra—, este ranking en directo enumera los {count} lugares con el UV más alto, actualizado cada hora.",
-    "leadEmpty": "¿Dónde es más intenso el UV en Chile ahora mismo, en Atacama o en el valle central? En cuanto lleguen las mediciones, este ranking en directo ordenará Antofagasta, Santiago, La Serena, Arica y más por índice UV."
+    "metaTitle": "Índice UV en Chile — el sol más fuerte del Atacama hacia el sur",
+    "metaDesc": "Ranking UV en directo para Chile: en el norte la mayor radiación ultravioleta jamás medida en superficie, en el extremo sur el agujero de ozono — revisado cada hora.",
+    "leadCity": "Chile se extiende por más de 4000 km de latitud, y ahora mismo {city} está bajo el sol más fuerte de todos ellos, con UV {value}. El Atacama guarda la radiación ultravioleta más alta jamás medida en la superficie terrestre: altitud, un cielo casi sin nubes y un aire tan seco que apenas queda nada que absorba la radiación. Muy al sur actúa el mecanismo contrario: en primavera, el agujero de ozono antártico puede desplazarse sobre Magallanes y elevar los valores donde nadie los espera. Los {count} más intensos se reordenan cada hora.",
+    "leadEmpty": "Del altiplano al estrecho de Magallanes, Chile recorre casi todos los regímenes ultravioleta que existen. En el momento en que empiecen los datos, Arica, Iquique, Antofagasta, La Serena, Santiago y Punta Arenas se ordenarán aquí por índice UV, el más duro primero."
   },
   "uv-index-ecuador": {
     "title": "Sol ecuatorial en Ecuador — Índice UV en directo",
@@ -2376,12 +2456,20 @@
     "leadEmpty": "¿Con qué fuerza trabaja hoy el sol sobre la sierra? En cuanto lleguen las mediciones, esta página en directo ordenará Quito, Ambato, Riobamba, Cuenca, Loja y otras ciudades por índice UV, con la más intensa arriba."
   },
   "uv-index-new-zealand": {
-    "title": "Índice UV en Nueva Zelanda — Ranking en directo",
+    "title": "El sol de Nueva Zelanda en aire limpio — índice UV en directo",
     "label": "Nueva Zelanda",
-    "metaTitle": "Índice UV en Nueva Zelanda — dónde el sol pega más fuerte en directo",
-    "metaDesc": "Ranking UV en directo para Nueva Zelanda: dónde el sol pega más fuerte ahora mismo —entre los más altos del mundo—, actualizado cada hora.",
-    "leadCity": "La radiación UV más intensa de Nueva Zelanda en este momento está en {city}, con un índice UV {value}. Bajo uno de los soles más limpios e intensos del planeta, este ranking en directo recoge los {count} lugares con el UV más alto, con actualización horaria.",
-    "leadEmpty": "¿Dónde es más intenso el UV en Nueva Zelanda ahora mismo, en el norte o en el sur alpino? En cuanto lleguen los datos, este ranking en directo ordenará por índice UV a Auckland, Christchurch, Napier, Nelson y muchos más."
+    "metaTitle": "Índice UV en Nueva Zelanda — el sol más fuerte, ciudad por ciudad",
+    "metaDesc": "Ranking UV en directo para Nueva Zelanda: aire limpio del océano Antártico, una capa de ozono más delgada y altitud alpina, ciudad por ciudad y revisado cada hora.",
+    "leadCity": "{city} soporta ahora mismo la radiación ultravioleta más fuerte de Nueva Zelanda, con UV {value}. Los picos de verano quedan aquí muy por encima de lo que marca la misma latitud en Europa, y la razón está en lo que falta: el océano Antártico entrega aire casi sin aerosoles, la capa de ozono por encima es más delgada, y en los Alpes del Sur la altitud y la nieve devuelven una segunda dosis desde abajo. Los {count} valores más altos figuran aquí y se reordenan cada hora.",
+    "leadEmpty": "El aire limpio es la razón de que el sol muerda tan fuerte aquí: entre el mar de Tasmania y el Pacífico hay poco polvo o bruma que lo atenúe. En cuanto lleguen los datos, Auckland, Napier, Nelson, Christchurch, Queenstown y más se ordenarán por índice UV, el más fuerte primero."
+  },
+  "uv-index-peru": {
+    "title": "UV en los Andes peruanos — índice en directo",
+    "label": "Perú",
+    "metaTitle": "Índice UV en Perú — el sol de la sierra en directo",
+    "metaDesc": "Ranking UV en directo para Perú: cuánto más duro trabaja el sol por encima de los 3000 m que en la costa cubierta de bruma, ciudad por ciudad, revisado cada hora.",
+    "leadCity": "{city} está ahora mismo bajo la radiación ultravioleta más intensa de Perú, con UV {value}. El país queda lo bastante cerca del ecuador para que el sol del mediodía esté casi vertical todos los meses del año, y la sierra le quita encima un tercio de la atmósfera: Cusco, Juliaca y Puno se levantan por encima de los 3300 m en aire fino y seco, con nevados que devuelven la radiación hacia arriba. En la costa, la garúa —esa capa de estratos que mantiene gris a Lima durante meses— es lo único que le quita filo de forma fiable. Los {count} valores más altos se reordenan cada hora.",
+    "leadEmpty": "Perú alberga tres soles distintos: una costa bajo nubes, una sierra donde se acaba el aire y la Amazonía al este. En cuanto lleguen los datos, Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima e Iquitos se ordenarán aquí por índice UV, el más fuerte primero."
   },
   "uv-index-south-africa": {
     "title": "Índice UV en Sudáfrica — Ranking en directo",

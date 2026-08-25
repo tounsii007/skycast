@@ -359,6 +359,14 @@
     "leadCity": "Şili'nin en uzun kurak dönemi {city} kentinde sürüyor: son doğru dürüst yağmurun üzerinden {value} gün geçti. Hiçbir ülke yağış eğimini böyle yaymaz: kuzeyde Atacama'da iki sağanak arasında yıllar geçebilir, Santiago bir avuç kış cephesine bakar, Valdivia ise yılda iki metreden fazlasını alır; aynı iki kurak hafta haritanın bir ucunda sıradan, öbür ucunda endişe vericidir. {count} kent yağmursuz gün sayısına göre sıralandı.",
     "leadEmpty": "Orta Şili 2010'dan beri yağış açığıyla yaşıyor; bu, ölçüm tarihindeki en uzun kuraklık ve Santiago'nun yukarısındaki barajlar o zamandan beri dolmadı. Ölçümler gelir gelmez bu sıralama, süren dönemi kent kent izleyip son milimetreden bu yana geçen günleri sayar."
   },
+  "dry-spell-india": {
+    "title": "Hindistan'da kuraklık — canlı sıralama",
+    "label": "Hindistan",
+    "metaTitle": "Hindistan'da kuraklık — yağmursuz en uzun dönem",
+    "metaDesc": "Hindistan için canlı kuraklık sıralaması: en uzun süredir nerede yağmur yağmadı, Thar Çölü ve Dekkan'ın yağmur gölgesinden Ganj Ovası'na, saatlik güncellenir.",
+    "leadCity": "Hindistan'ın en uzun kurak dönemi {city} kentinde sürüyor: son doğru dürüst yağmurun üzerinden {value} gün geçti. Muson aylarında bu ölçüt aslında arayı ölçer: muson oluğu kuzeye, Himalaya eteklerine kayar, ova bir hafta ya da daha uzun süre susar ve ekim takviminin yanlış anına denk gelen bir ara, sıradan bir sezonu kayıp bir sezona çevirir. {count} kent yağmursuz gün sayısına göre sıralandı.",
+    "leadEmpty": "2016 yazında Marathwada'daki Latur kenti içme suyunu trenle aldı; üst üste iki zayıf muson Dekkan'ın barajlarını boşaltmıştı. Ölçümler gelir gelmez bu sıralama, süren dönemi kent kent izleyip son milimetreden bu yana geçen günleri sayar."
+  },
   "dry-spell-iran": {
     "title": "İran'da Kuraklık — Canlı Sıralama",
     "label": "İran",
@@ -574,6 +582,22 @@
     "metaDesc": "İtalya için canlı görüş mesafesi sıralaması: Po Ovası'nın kış sisi otoyolları kapatacak kadar yoğundur; şehirler en yoğun sisten başlayarak dizilir, saat başı tazelenir.",
     "leadCity": "Şu anda İtalya'da hiçbir yer {city} kadar az görüyor; görüş mesafesi {valueKm} km'ye kadar indi. Po Ovası nemli havayı Alpler ile Apeninler arasında günlerce hapseder — Torino'dan Milano ve Bologna üzerinden Veneto lagünlerine kadar — ve aşağıda {count} şehir sıralanır, saat başı yeniden dizilir.",
     "leadEmpty": "Sis bugün Po Ovası'nın ne kadar içine giriyor — Torino'ya kadar mı, yoksa yalnızca Veneto'ya mı? Görüş verileri geldiğinde bu sıralama Milano, Bologna, Torino, Venedik ve Parma'yı en yoğun sisli başta olacak şekilde yerleştirir."
+  },
+  "fog-namibia": {
+    "title": "Namibya'da Sis — Canlı Görüş Mesafesi Sıralaması",
+    "label": "Namibya",
+    "metaTitle": "Namibya'da sis — şu an en düşük görüş mesafesi",
+    "metaDesc": "Namibya şu anda nerede sise gömüldü: Walvis Bay'den İskelet Sahili boyunca canlı görüş mesafesi sıralaması, liste saat başı yeniden kurulur.",
+    "leadCity": "Görüş mesafesi {city} çevresinde {valueKm} km'ye düştü; bu saatte tüm Namibya'nın en kötüsü. Soğuk Benguela akıntısı Namib üzerindeki havayı yoğuşma noktasına dek soğutur; doğan sis bandı gece boyunca onlarca kilometre iç kesimlere ilerler — kumulların güvenebileceği tek su ve buradaki böceklerin kendi sırtlarından su içmesinin nedeni — ta ki güneş onu dağıtana kadar. Aşağıda {count} yer sıralanır ve liste saat başı yeniden kurulur.",
+    "leadEmpty": "Sis bugün Walvis Bay ve Swakopmund'da kıyıda mı tutunuyor, yoksa kumulların üzerinden iç kesimlere mi ilerledi? Görüş mesafesi değerleri geldiğinde bu sıralama Walvis Bay, Swakopmund, Lüderitz, Henties Bay ve Windhoek'i görüşün en kapalı olduğu yerden yukarı doğru dizer."
+  },
+  "fog-peru": {
+    "title": "Peru'da Sis — Canlı Görüş Mesafesi Sıralaması",
+    "label": "Peru",
+    "metaTitle": "Peru'da sis — şu an en düşük görüş mesafesi",
+    "metaDesc": "Peru şu anda nerede sise gömüldü: Lima'dan kuzeydeki çöle canlı görüş mesafesi sıralaması, liste saat başı yeniden kurulur.",
+    "leadCity": "Görüş mesafesi {city} çevresinde {valueKm} km'ye düştü; bu saatte tüm Peru'nun en kötüsü. Mayıstan kasıma soğuk Humboldt akıntısı kıyının üzerinde bir katman bulut kapağı tutar: bu, Lima'yı aylarca griye boyayan ve gerçekte yağmur yağdırmadan lomas tepelerini sulayan garúadır. Aşağıda {count} yer sıralanır ve liste saat başı yeniden kurulur.",
+    "leadEmpty": "Garúa bugün Lima'nın üzerinde mi, yoksa kuzeye, Trujillo ve Chiclayo'ya mı kaydı? Görüş mesafesi değerleri geldiğinde bu sıralama Lima, Callao, Trujillo, Chimbote ve Ica'yı görüşün en kapalı olduğu yerden yukarı doğru dizer."
   },
   "fog-uae": {
     "title": "Birleşik Arap Emirlikleri'nde Sis — Canlı Görüş Mesafesi Sıralaması",
@@ -1712,12 +1736,12 @@
     "leadEmpty": "Hindistan şu an en çok nerede bunaltıyor — kıyılarda mı, Ganj ovasında mı? Ölçümler geldiğinde bu canlı sıralama Mumbai, Kalküta, Chennai, Kochi ve daha fazlasını çiy noktasına göre dizer."
   },
   "mugginess-japan": {
-    "title": "Japonya'da Bunaltıcı Nem — Canlı Nem Sıralaması",
+    "title": "Japonya'da bunaltıcı nem — canlı çiy noktası sıralaması",
     "label": "Japonya",
-    "metaTitle": "Japonya'da bunaltıcı nem — havanın en boğucu olduğu yer canlı",
-    "metaDesc": "Japonya için canlı bunaltıcı nem sıralaması: havanın çiy noktasına göre şu an en boğucu hissedildiği yerler, saat başı güncellenir.",
-    "leadCity": "Japonya'da şu an en bunaltıcı yer {city}, çiy noktası {value} °C. Yapışkan Japon yazı boyunca bu canlı sıralama, havanın en boğucu olduğu {count} şehri saat başı güncelleyerek listeler.",
-    "leadEmpty": "Japonya şu an en çok nerede bunaltıyor — Kanto ovasında mı, batıda mı? Ölçümler geldiğinde bu canlı sıralama Tokyo, Osaka, Nagoya, Fukuoka ve daha fazlasını çiy noktasına göre dizer."
+    "metaTitle": "Japonya'da bunaltıcı nem — havanın en ağır olduğu yer",
+    "metaDesc": "Japonya için canlı çiy noktası sıralaması: hava şu anda nerede en bunaltıcı, tsuyu yağmurlarından denizin ılık tuttuğu yaz sonu gecelerine, saatlik güncellenir.",
+    "leadCity": "Japonya'da hava şu anda hiçbir yerde {city} kentindeki kadar ağır değil: çiy noktası {value} °C. Ülke, çevrelenmiş olduğu için bunaltıcıdır — Pasifik yüksek basıncı doymuş havayı Kuroshio akıntısı üzerinden kuzeye sürer; fönün havayı dağları aşarken kuruttuğu Japon Denizi kıyısında bile geceleri ılık Tsushima akıntısı yeniden kapatır. {count} kent, her saat yeniden sıralanır.",
+    "leadEmpty": "Japoncada mushiatsui'nin atsui'den ayrı bir sözcük olmasının bir nedeni var: Japon ağustosunda uykuyu kaçıran, termometre değil çiy noktasıdır ve deniz onu tsuyu yağmurları bittikten çok sonra bile yüksek tutar. Ölçümler gelir gelmez bu canlı sıralama Tokyo, Osaka, Nagoya, Fukuoka ve diğerlerini havanın ne kadar bunaltıcı olduğuna göre dizer."
   },
   "mugginess-panama": {
     "title": "Panama'da Bunaltıcı Nem — Canlı Çiy Noktası Sıralaması",
@@ -1726,6 +1750,14 @@
     "metaDesc": "Panama için canlı çiy noktası sıralaması: havanın şu an en boğucu olduğu yerler, Panama Körfezi kıyısından Azuero ovalarına, saat başı yenilenir.",
     "leadCity": "Panama'da hava en ağır hâlini {city} çevresinde alıyor; çiy noktası {value} °C. Çiy noktası, bağıl nemin gizlediği o yapış yapış hissi, yani havanın gerçekte taşıdığı nemi ölçüyor ve ancak kurak mevsimin alizeleri Arco Seco'yu süpürdüğünde geriliyor. Bu sıralama en bunaltıcı {count} şehri kapsıyor ve saat başı yenileniyor.",
     "leadEmpty": "Hangi kıyı daha ağır hissettiriyor — Panama Körfezi kıyısı mı, daha kurak Azuero ovaları mı? Ölçümler geldiği anda bu sıralama Panama City, Chitré, Las Tablas, Aguadulce ve Penonomé'yi çiy noktasına göre dizer."
+  },
+  "mugginess-philippines": {
+    "title": "Filipinler'de bunaltıcı nem — canlı çiy noktası sıralaması",
+    "label": "Filipinler",
+    "metaTitle": "Filipinler'de bunaltıcı nem — havanın en ağır olduğu yer",
+    "metaDesc": "Filipinler için canlı çiy noktası sıralaması: hava şu anda nerede en bunaltıcı, habagat aylarından amihan'ın getirdiği rahatlamaya, saatlik güncellenir.",
+    "leadCity": "Filipinler'de hava şu anda hiçbir yerde {city} kentindeki kadar ağır değil: çiy noktası {value} °C. Takımadaları çevreleyen deniz yıl boyu neredeyse vücut sıcaklığında kalır, bu yüzden hava zaten doymuş gelir ve çiy noktası pek kıpırdamaz; değişen, onu taşıyan rüzgârdır — habagat Güney Çin Denizi'nden doymuş hava çeker, amihan ise Luzon'a gerçekten daha kuru geceler veren tek mevsimdir. {count} kent, her saat yeniden sıralanır.",
+    "leadEmpty": "PAGASA sıcaklık için değil, hissedilen sıcaklık indeksi için uyarı verir; çünkü insanları içeri sokan şey, çiy noktası 25 °C dolayındayken görülen 34 °C'dir. Ölçümler gelir gelmez bu canlı sıralama Manila, Cebu, Davao, Zamboanga ve diğerlerini havanın ne kadar bunaltıcı olduğuna göre dizer."
   },
   "mugginess-singapore": {
     "title": "Singapur'da Bunaltıcı Nem — Canlı Çiy Noktası",
@@ -1752,12 +1784,12 @@
     "leadEmpty": "Bu gece Tayvan'ın hangi köşesi en boğucu — Chianan Ovası mı, Taichung havzası mı? Çiy noktası değerleri geldiğinde bu canlı sıralama Kaohsiung, Tainan, Chiayi, Taichung ve daha fazlasını havanın ağırlığına göre dizer."
   },
   "mugginess-thailand": {
-    "title": "Tayland'da Bunaltıcı Nem — Canlı Nem Sıralaması",
+    "title": "Tayland'da bunaltıcı nem — canlı çiy noktası sıralaması",
     "label": "Tayland",
-    "metaTitle": "Tayland'da bunaltıcı nem — havanın en boğucu olduğu yer canlı",
-    "metaDesc": "Tayland için canlı bunaltıcı nem sıralaması: havanın çiy noktasına göre şu an en boğucu hissedildiği yerler, Bangkok'tan güneye, saat başı güncellenir.",
-    "leadCity": "Tayland'da şu an en bunaltıcı yer {city}, çiy noktası {value} °C. Bangkok'tan güneye yapışkan tropik havada bu canlı sıralama, havanın en boğucu olduğu {count} şehri saat başı güncelleyerek listeler.",
-    "leadEmpty": "Tayland şu an en çok nerede bunaltıyor — Bangkok'ta mı, güneyde mi? Ölçümler geldiğinde bu canlı sıralama Bangkok, Nonthaburi, Hat Yai, Pattaya ve daha fazlasını çiy noktasına göre dizer."
+    "metaTitle": "Tayland'da bunaltıcı nem — havanın en ağır olduğu yer",
+    "metaDesc": "Tayland için canlı çiy noktası sıralaması: hava şu anda nerede en bunaltıcı, hiç kurumayan yarımadadan kuzeyin serin mevsimine, saatlik güncellenir.",
+    "leadCity": "Tayland'da hava şu anda hiçbir yerde {city} kentindeki kadar ağır değil: çiy noktası {value} °C. Ülke aynı haritaya iki nem iklimi yerleştirir: kasımdan itibaren kuzeydoğu musonu kuzeyin üzerine kuru kara havası çeker, Chiang Mai ve Udon Thani karanlık bastıktan sonra gerçekten serinler; yarımada ise iki ılık denizin arasında sıkışmıştır ve o molayı hiç alamaz. {count} kent, her saat yeniden sıralanır.",
+    "leadEmpty": "Bangkok'un en zorlu saatleri en sıcak olanları değildir. Sıcak öğleden sonranın başında doruğa çıkar, ama çiy noktası akşam boyunca yerinde kalır ve merkez semtler karanlıkta, betonlarının gün boyu içine çektiğini geri verir. Ölçümler gelir gelmez bu canlı sıralama Bangkok, Nonthaburi, Hat Yai, Pattaya ve diğerlerini havanın ne kadar bunaltıcı olduğuna göre dizer."
   },
   "mugginess-usa": {
     "title": "ABD'de Bunaltıcı Nem — Canlı Nem Sıralaması",

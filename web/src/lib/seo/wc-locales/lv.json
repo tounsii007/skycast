@@ -359,6 +359,14 @@
     "leadCity": "Garākais sausuma posms Čīlē turpinās pilsētā {city}: {value} dienas kopš pēdējā īstā lietus. Neviena cita valsts tā neizstiepj savu nokrišņu gradientu: ziemeļos Atakamā starp diviem lietiem var paiet gadi, Santjago paļaujas uz pāris ziemas frontēm, bet Valdivija saņem vairāk nekā divus metrus gadā — tās pašas divas sausās nedēļas kartes vienā galā ir nenozīmīgas, otrā satraucošas. {count} pilsētas pēc dienām bez lietus.",
     "leadEmpty": "Centrālajā Čīlē nokrišņu deficīts turpinās kopš 2010. gada — tas ir garākais sausums novērojumu vēsturē, un ūdenskrātuves virs Santjago kopš tā laika nav piepildījušās. Tiklīdz pienāk mērījumi, rangs seko pašreizējam posmam pilsētu pa pilsētai un skaita dienas kopš pēdējā milimetra."
   },
+  "dry-spell-india": {
+    "title": "Sausums Indijā — tiešraides rangs",
+    "label": "Indija",
+    "metaTitle": "Sausums Indijā — garākais posms bez lietus",
+    "metaDesc": "Indijas sausuma rangs tiešraidē: kur visilgāk nav lijis, no Tāras un Dekana lietus ēnas līdz Gangas līdzenumam, atjaunots ik stundu.",
+    "leadCity": "Garākais sausuma posms Indijā turpinās pilsētā {city}: {value} dienas kopš pēdējā īstā lietus. Musonu mēnešos šis rādītājs patiesībā seko pārtraukumam: musona ieplaka virzās uz ziemeļiem pret Himalaju pakājēm, pār līdzenumu iestājas klusums uz nedēļu vai ilgāk, un pārtraukums nepareizā sējas kalendāra brīdī parastu sezonu pārvērš zaudētā. {count} pilsētas pēc dienām bez lietus.",
+    "leadEmpty": "2016. gada vasarā Maratvādas pilsētai Laturai dzeramo ūdeni piegādāja ar vilcienu, kad divi vāji musoni pēc kārtas bija iztukšojuši Dekana ūdenskrātuves. Tiklīdz pienāk mērījumi, rangs seko pašreizējam posmam pilsētu pa pilsētai un skaita dienas kopš pēdējā milimetra."
+  },
   "dry-spell-iran": {
     "title": "Sausums Irānā — Tiešraides Reitings",
     "label": "Irāna",
@@ -574,6 +582,22 @@
     "metaDesc": "Redzamības reitings Itālijai tiešraidē, kur Po līdzenuma ziemas migla ir tik bieza, ka slēdz autostrādes: pilsētas sakārtotas miglainākās vispirms, ik stundu.",
     "leadCity": "Vismazāk pašlaik Itālijā var saredzēt pilsētā {city}, kur redzamība nokritusies līdz {valueKm} km. Po līdzenums mitro gaisu starp Alpiem un Apenīniem notur dienām ilgi, no Turīnas caur Milānu un Boloņu līdz Veneto lagūnām, un zemāk sakārtotas {count} pilsētas, pārkārtotas ik stundu.",
     "leadEmpty": "Līdz kurienei Po līdzenumā šodien sniedzas migla — līdz pat Turīnai vai tikai līdz Veneto? Kad pienāks redzamības mērījumi, šis reitings sarindos Milānu, Boloņu, Turīnu, Venēciju un Parmu, miglainākās vispirms."
+  },
+  "fog-namibia": {
+    "title": "Migla Namībijā — redzamības reitings tiešraidē",
+    "label": "Namībija",
+    "metaTitle": "Migla Namībijā — kur redzamība ir vissliktākā",
+    "metaDesc": "Kur Namībijā pašlaik valda migla: redzamības reitings tiešraidē no Valvisbejas augšup pa Skeletu krastu, pārbūvēts ik stundu.",
+    "leadCity": "Redzamība pilsētā {city} nokritusi līdz {valueKm} km — vissliktākā visā Namībijā šajā stundā. Aukstā Bengelas straume dzesē gaisu virs Namiba, līdz tas kondensējas, un radusies miglas josla naktī pavirzās desmitiem kilometru dziļāk sauszemē: tas ir vienīgais ūdens, uz ko kāpas var paļauties, un iemesls, kāpēc šejienes vaboles dzer no pašu muguras. Šeit sakārtotas {count} miglainākās vietas, pārbūvētas ik stundu.",
+    "leadEmpty": "Vai migla šodien turas piekrastē pie Valvisbejas un Svakopmundes, vai iespiedusies dziļāk sauszemē pāri kāpām? Kad pienāks redzamības mērījumi, šis reitings sakārtos Valvisbeju, Svakopmundi, Līdericu, Hentisbeju un Vindhuku, miglainākās vispirms."
+  },
+  "fog-peru": {
+    "title": "Migla Peru — redzamības reitings tiešraidē",
+    "label": "Peru",
+    "metaTitle": "Migla Peru — kur redzamība ir vissliktākā",
+    "metaDesc": "Kur Peru pašlaik valda migla: redzamības reitings tiešraidē no Limas līdz ziemeļu tuksnesim, pārbūvēts ik stundu.",
+    "leadCity": "Redzamība pilsētā {city} nokritusi līdz {valueKm} km — vissliktākā visā Peru šajā stundā. No maija līdz novembrim aukstā Humbolta straume tur virs piekrastes slāņainu mākoņu vāku: tā ir garúa, kas mēnešiem ilgi padara Limu pelēku un dzirdina lomas pauguru, īsti nelīstot. Šeit sakārtotas {count} miglainākās vietas, pārbūvētas ik stundu.",
+    "leadEmpty": "Vai garúa šodien guļ virs Limas, vai tā aizvirzījusies uz ziemeļiem pret Truhiljo un Čiklajo? Kad pienāks redzamības mērījumi, šis reitings sakārtos Limu, Kaljao, Truhiljo, Čimboti un Iku, miglainākās vispirms."
   },
   "fog-uae": {
     "title": "Migla Apvienotajos Arābu Emirātos — redzamības reitings tiešraidē",
@@ -1712,12 +1736,12 @@
     "leadEmpty": "Kur Indijā pašlaik sutīgāks — piekrastēs vai Gangas līdzenumā? Kad dati pienāks, šis tiešraides reitings sakārtos Mumbaju, Kolkatu, Čennaju, Kočinu un citas pilsētas pēc rasas punkta."
   },
   "mugginess-japan": {
-    "title": "Sutīgums Japānā — mitruma reitings tiešraidē",
+    "title": "Smacīgums Japānā — rasas punkta rangs tiešraidē",
     "label": "Japāna",
-    "metaTitle": "Sutīgums Japānā — kur gaiss ir vissmacīgākais tiešraidē",
-    "metaDesc": "Sutīguma reitings Japānai tiešraidē: kur gaiss pēc rasas punkta šobrīd šķiet vissmacīgākais, atjaunots ik stundu.",
-    "leadCity": "Vissutīgākā vieta Japānā pašlaik ir {city} ar rasas punktu {value} °C. Lipīgajā Japānas vasarā šis tiešraides reitings uzskaita {count} pilsētas, kur gaiss ir vissmacīgākais, atjaunots ik stundu.",
-    "leadEmpty": "Kur Japānā pašlaik sutīgāks — Kanto līdzenumā vai rietumos? Kad dati pienāks, šis tiešraides reitings sakārtos Tokiju, Osaku, Nagoju, Fukuoku un citas pilsētas pēc rasas punkta."
+    "metaTitle": "Smacīgums Japānā — kur gaiss ir vissmagākais",
+    "metaDesc": "Japānas rasas punkta rangs tiešraidē: kur gaiss šobrīd ir vissmacīgākais, no cuju lietiem līdz vasaras beigu naktīm, ko jūra tur siltas, atjaunots ik stundu.",
+    "leadCity": "Nekur Japānā gaiss šobrīd nav tik smags kā pilsētā {city}: rasas punkts {value} °C. Zeme ir smacīga tāpēc, ka to ieskauj jūra — Klusā okeāna augstspiediena apgabals dzen piesātinātu gaisu uz ziemeļiem pār Kurosio straumi, un pat Japānas jūras piekrastē, kur fēns gaisu ceļā pār kalniem izžāvē, siltā Cušimas straume naktis aizver atpakaļ. {count} pilsētas, pārkārtotas ik stundu.",
+    "leadEmpty": "Tam, ka «mušiacui» ir atsevišķs vārds blakus «acui», ir iemesls: japāņu augustā miegu atņem rasas punkts, nevis termometrs, un jūra to notur augstu ilgi pēc cuju lietu beigām. Tiklīdz pienāk mērījumi, šis rangs sakārto Tokiju, Osaku, Nagoju, Fukuoku un citas pēc tā, cik smacīgs jūtas gaiss."
   },
   "mugginess-panama": {
     "title": "Smacīgs gaiss Panamā — rasas punkta reitings tiešraidē",
@@ -1726,6 +1750,14 @@
     "metaDesc": "Rasas punkta reitings Panamai tiešraidē: kur gaiss šobrīd šķiet vissmacīgākais — no Panamas līča krasta līdz Asuero zemienei —, atjaunots ik stundu.",
     "leadCity": "Panamas gaiss ir vissmagākais pilsētā {city}, kur rasas punkts ir {value} °C. Rasas punkts mēra mitrumu, ko gaiss patiešām satur — to lipīgo sajūtu, ko relatīvais mitrums noslēpj —, un tas atslābst tikai tad, kad sausās sezonas pasāti izslauka Arkoseko. Šis reitings aptver {count} vissutīgākās pilsētas, atjaunots ik stundu.",
     "leadEmpty": "Kurš krasts jūtas smagāks — Panamas līča piekraste vai sausākā Asuero zemiene? Tiklīdz mērījumi pienāks, šis reitings sakārtos Panamu, Čitri, Lastablasu, Agvadulsi un Penonomi pēc rasas punkta."
+  },
+  "mugginess-philippines": {
+    "title": "Smacīgums Filipīnās — rasas punkta rangs tiešraidē",
+    "label": "Filipīnas",
+    "metaTitle": "Smacīgums Filipīnās — kur gaiss ir vissmagākais",
+    "metaDesc": "Filipīnu rasas punkta rangs tiešraidē: kur gaiss šobrīd ir vissmacīgākais, no habagata mēnešiem līdz amihana atvieglojumam, atjaunots ik stundu.",
+    "leadCity": "Nekur Filipīnās gaiss šobrīd nav tik smags kā pilsētā {city}: rasas punkts {value} °C. Jūra ap arhipelāgu visu gadu paliek gandrīz ķermeņa siltumā, tāpēc gaiss pienāk jau piesātināts un rasas punkts gandrīz nekustas — mainās vien vējš, kas to atnes: habagats velk piesātinātu gaisu no Dienvidķīnas jūras, bet amihans ir vienīgā sezona, kas Luzonai dāvā patiesi sausākas naktis. {count} pilsētas, pārkārtotas ik stundu.",
+    "leadEmpty": "PAGASA brīdina nevis par temperatūru, bet par karstuma indeksu, jo iekštelpās cilvēkus dzen tieši 34 °C ar rasas punktu ap 25 °C. Tiklīdz pienāk mērījumi, šis rangs sakārto Manilu, Sebu, Davao, Zamboangu un citas pēc tā, cik smacīgs jūtas gaiss."
   },
   "mugginess-singapore": {
     "title": "Sutīgums Singapūrā — rasas punkts tiešraidē",
@@ -1752,12 +1784,12 @@
     "leadEmpty": "Kurš Taivānas stūris šovakar šķiet vissmacīgākais — Dzjanaņas līdzenums vai Taidžunas ieplaka? Kad rasas punkta mērījumi pienāks, šis tiešraides reitings sakārtos Gaosjunu, Tainanu, Dzjai, Taidžunu un citas pilsētas pēc gaisa smaguma."
   },
   "mugginess-thailand": {
-    "title": "Sutīgums Taizemē — mitruma reitings tiešraidē",
+    "title": "Smacīgums Taizemē — rasas punkta rangs tiešraidē",
     "label": "Taizeme",
-    "metaTitle": "Sutīgums Taizemē — kur gaiss ir vissmacīgākais tiešraidē",
-    "metaDesc": "Sutīguma reitings Taizemei tiešraidē: kur gaiss pēc rasas punkta šobrīd šķiet vissmacīgākais, no Bangkokas līdz dienvidiem, atjaunots ik stundu.",
-    "leadCity": "Vissutīgākā vieta Taizemē pašlaik ir {city} ar rasas punktu {value} °C. Lipīgajā tropu gaisā no Bangkokas līdz dienvidiem šis tiešraides reitings uzskaita {count} pilsētas, kur gaiss ir vissmacīgākais, atjaunots ik stundu.",
-    "leadEmpty": "Kur Taizemē pašlaik sutīgāks — Bangkokā vai dienvidos? Kad dati pienāks, šis tiešraides reitings sakārtos Bangkoku, Nontaburi, Hatjaju, Pataju un citas pilsētas pēc rasas punkta."
+    "metaTitle": "Smacīgums Taizemē — kur gaiss ir vissmagākais",
+    "metaDesc": "Taizemes rasas punkta rangs tiešraidē: kur gaiss šobrīd ir vissmacīgākais, no pussalas, kas nekad neizžūst, līdz vēsajai sezonai ziemeļos, atjaunots ik stundu.",
+    "leadCity": "Nekur Taizemē gaiss šobrīd nav tik smags kā pilsētā {city}: rasas punkts {value} °C. Valsts uz vienas kartes saliek divus mitruma klimatus: no novembra ziemeļaustrumu musons pār ziemeļiem uzvirza sausu kontinentālo gaisu, un Čiangmaja un Udontani naktī tiešām atdziest, kamēr pussala guļ starp divām siltām jūrām un tādu atelpu nesaņem nekad. {count} pilsētas, pārkārtotas ik stundu.",
+    "leadEmpty": "Bangkokas smagākās stundas nav tās karstākās. Karstums kāpj agrā pēcpusdienā, bet rasas punkts noturas visu vakaru, un centra kvartāli pēc tumsas iestāšanās atdod to, ko to betons dienas laikā uzņēmis. Tiklīdz pienāk mērījumi, šis rangs sakārto Bangkoku, Nontaburi, Hatjaju, Patajju un citas pēc tā, cik smacīgs jūtas gaiss."
   },
   "mugginess-usa": {
     "title": "Sutīgums ASV — mitruma reitings tiešraidē",
@@ -1783,13 +1815,37 @@
     "leadCity": "Vislielāko putekšņu slodzi Beļģijā pašlaik nes {city} — {value} graudi/m³. Parastie vaininieki ir bērzs un zāles, kuru putekšņi klīst no Kondroza lauksaimniecības zemēm un Sambras ielejas pļavām, pirms savu pienesumu dod Ardēnu meži. Visu {count} pilsētu rādītāji tiek pārrēķināti ik stundu.",
     "leadEmpty": "Vai putekšņu vairāk ir pilsētās vai ārpus tām laukos? Tiklīdz pienāks pirmie mērījumi, Namīra, Šarlruā, Monsa, Lēvene un citas pilsētas tiks sakārtotas, sākot ar vislielāko slodzi."
   },
+  "pollen-denmark": {
+    "title": "Putekšņi Dānijā — koncentrācijas reitings tiešraidē",
+    "label": "Dānija",
+    "metaTitle": "Putekšņi Dānijā — smagākās koncentrācijas tiešraidē",
+    "metaDesc": "Putekšņu reitings tiešraidē Dānijai: graudzāles, bērzs un tas, ko vējš atnes pāri šaurumiem, pilsētu pa pilsētai un pārrēķināts ik stundu.",
+    "leadCity": "{city} vada Dānijas putekšņu reitingu ar {value} graudi/m³. Nekur šeit nav tālu līdz atklātam ūdenim, un nav pauguru, aiz kuriem paslēpties, tāpēc vējš izšķir daudz: laba daļa bērza putekšņu, ko saskaita Dānijas pavasarī, nekad nav augusi Dānijā, bet atnāca pāri šaurumiem no Zviedrijas vai no dienvidiem, no Vācijas. Graudzāles valda vasaru, un no augusta gadu noslēdz vērmele. Visas {count} pilsētas tiek pārrēķinātas ik stundu.",
+    "leadEmpty": "Līdzena, vējaina un ūdens ieskauta Dānija ieved labu daļu no tiem putekšņiem, ko elpo. Tiklīdz pienāks mērījumi, Kopenhāgena, Orhūsa, Odense, Olborga, Esbjerga, Randerse un Roskilde tiks sakārtotas šeit no smagākās slodzes uz leju."
+  },
+  "pollen-finland": {
+    "title": "Putekšņi Somijā — koncentrācijas reitings tiešraidē",
+    "label": "Somija",
+    "metaTitle": "Putekšņi Somijā — kur bērzs sasniedz maksimumu",
+    "metaDesc": "Putekšņu reitings tiešraidē Somijai: īsā un asā ziemeļu sezona un slodzes, ko vējš atnes no dienvidaustrumiem, atjaunots ik stundu.",
+    "leadCity": "Somijas smagākie putekšņi šobrīd ir virs {city} — {value} graudi/m³. Ziemeļu sezona sākas vēlu un pēc tam saspiežas: kad kušana ir garām, alksnis un bērzs var dažās dienās aiziet no nekā līdz maksimumam, bez tā garā, lēzenā kāpuma, kas tālāk uz dienvidiem dod laiku sagatavoties. Tālpārnese šeit sver vairāk nekā gandrīz jebkur citur — dienvidu plūsma var pacelt bērza putekšņus no Baltijas valstīm vai no Krievijas dienas pirms tam, kad somu koki vispār atveras. {count} augstākie rādījumi tiek atjaunoti ik stundu.",
+    "leadEmpty": "Īsais ziemeļu pavasaris dod Somijai īsu un skarbu putekšņu sezonu — un dažos gados tā pienāk ar vēju, pirms valsts pašas koki ir gatavi. Tiklīdz pienāks mērījumi, Helsinki, Espo, Tampere, Turku, Jiveskile, Kuopio un Oulu tiks sakārtotas šeit no smagākās slodzes uz leju."
+  },
   "pollen-france": {
-    "title": "Putekšņi Francijā — alerģiju reitings tiešraidē",
+    "title": "Putekšņi Francijā — koncentrācijas reitings tiešraidē",
     "label": "Francija",
-    "metaTitle": "Putekšņi Francijā — kur koncentrācija augstākā tiešraidē",
-    "metaDesc": "Putekšņu reitings Francijai tiešraidē: kur alerģiju slodze pašlaik augstākā, no Ronas ielejas uz āru, atjaunots ik stundu.",
-    "leadCity": "Vislielākā putekšņu slodze Francijā pašlaik ir pilsētā {city} — {value} graudi/m³. No Ronas ielejas līdz dienvidrietumiem šis tiešraides reitings uzskaita {count} pilsētas ar sliktākajiem putekšņiem, atjaunots ik stundu.",
-    "leadEmpty": "Kur Francijā pašlaik putekšņi sliktākie — Ronas ielejā vai dienvidrietumos? Kad dati pienāks, šis tiešraides reitings sakārtos Lionu, Bordo, Tulūzu, Parīzi un citas pilsētas pēc putekšņu koncentrācijas."
+    "metaTitle": "Putekšņi Francijā — ciprese, bērzs un Ronas ambrozija",
+    "metaDesc": "Putekšņu reitings tiešraidē Francijai: trīs pārklājošās sezonas — Provansas ciprese, ziemeļu bērzs un Ronas koridora ambrozija — ik stundu.",
+    "leadCity": "Šobrīd Francijas smagāko putekšņu slodzi nes {city} — {value} graudi/m³. Francija patiesībā ir trīs alerģijas sezonas vienā valstī: Provansā ciprese piepilda gaisu jau februārī, aprīlī bērzs paņem ziemeļus un austrumus, un no augusta ambrozija, kas kolonizējusi Ronas koridoru ap Lionu un Valansu, dod vienu no Rietumeiropas smagākajām vasaras beigu koncentrācijām. Visas {count} pilsētas tiek pārrēķinātas ik stundu.",
+    "leadEmpty": "Ciprese Provansā, bērzs ziemeļos, ambrozija lejup pa Ronu — franču putekšņu kalendārs reti atstāj mierīgu mēnesi. Tiklīdz pienāks mērījumi, Liona, Valansa, Parīze, Bordo, Tulūza, Marseļa un citas tiks sakārtotas šeit no smagākās slodzes uz leju."
+  },
+  "pollen-hungary": {
+    "title": "Putekšņi Ungārijā — ambrozijas reitings tiešraidē",
+    "label": "Ungārija",
+    "metaTitle": "Putekšņi Ungārijā — kur ambrozijas koncentrācija ir augstākā",
+    "metaDesc": "Putekšņu reitings tiešraidē Ungārijai: kuras Lielā līdzenuma un Karpatu ieplakas pilsētas nes šobrīd smagāko slodzi, pārrēķināts ik stundu.",
+    "leadCity": "Vislielāko putekšņu slodzi Ungārijā pašlaik nes {city} — {value} graudi/m³. Neviena valsts Eiropā nedzīvo ar ambroziju tā kā šī: Lielā līdzenuma lauku malās aug kontinenta blīvākās vērmeļlapu ambrozijas audzes, un no augusta vidus Karpatu ieplaka — no visām pusēm ar kalniem noslēgta bļoda — tur šo slodzi virs pilsētām, tā vietā lai ļautu vējam to aizpūst. Alksnis un bērzs martā un graudzāles jūnijā aizpilda pārējo kalendāru. {count} vissmagāk skartās pilsētas tiek pārrēķinātas ik stundu.",
+    "leadEmpty": "Jutība pret ambroziju Ungārijā ir izplatītāka nekā gandrīz jebkur citur Eiropā, un līdzenums, kas to audzē, sāk putēt augustā. Tiklīdz pienāks mērījumi, Budapešta, Szeged, Kecskemét, Debrecen, Pécs, Győr un Miskolc tiks sakārtotas šeit no smagākās slodzes uz leju."
   },
   "pollen-japan": {
     "title": "Putekšņi Japānā — alerģiju reitings tiešraidē",
@@ -1798,6 +1854,30 @@
     "metaDesc": "Putekšņu reitings Japānai tiešraidē: kur siena drudža slodze šobrīd ir vislielākā, ciedru un ciprešu putekšņiem sasniedzot maksimumu, atjaunots ik stundu.",
     "leadCity": "Šobrīd augstākā putekšņu koncentrācija Japānā ir {city} ar {value} graudi/m³. Sugi (ciedru) un hinoki (ciprešu) putekšņiem klājot valsti, šis tiešraides reitings uzskaita {count} pilsētas ar vislielāko putekšņu daudzumu, atjaunots ik stundu.",
     "leadEmpty": "Kur Japānā putekšņu pašlaik visvairāk — Kanto vai rietumos? Kad dati pienāks, šis tiešraides reitings sakārtos Tokiju, Osaku, Nagoju, Fukuoku un citas pilsētas pēc putekšņu koncentrācijas."
+  },
+  "pollen-norway": {
+    "title": "Putekšņi Norvēģijā — koncentrācijas reitings tiešraidē",
+    "label": "Norvēģija",
+    "metaTitle": "Putekšņi Norvēģijā — kur koncentrācija šobrīd ir augstākā",
+    "metaDesc": "Putekšņu reitings tiešraidē Norvēģijai: kā bērzu sezona kāpj augšup pa ieleju nogāzēm un kuras vietas nes šajā brīdī smagāko slodzi.",
+    "leadCity": "Tieši tagad Norvēģijas smagāko putekšņu slodzi nes {city} — {value} graudi/m³. Augstums šeit dara to, ko citur dara platuma grāds: bērzs zied vispirms Oslofjorda dibenā un pēc tam nedēļu pēc nedēļas kāpj augšup pa ieleju nogāzēm, tā ka vieta pie ūdens var būt jau pārgājusi savu maksimumu, kamēr ciems pāris simtu metru augstāk tajā pašā ielejā vēl nav sācis. Ziemeļu kalnu bērza joslā sezona stiepjas jūlijā. {count} vissmagāk skartās vietas tiek pārrēķinātas ik stundu.",
+    "leadEmpty": "Norvēģijā putekšņu sezonu mēra tikpat lielā mērā augstuma metros kā kalendāra nedēļās. Tiklīdz pienāks mērījumi, Oslo, Drammena, Kristiansanna, Stavangera, Bergena, Trondheima un Tromse tiks sakārtotas šeit no smagākās slodzes uz leju."
+  },
+  "pollen-poland": {
+    "title": "Putekšņi Polijā — koncentrācijas reitings tiešraidē",
+    "label": "Polija",
+    "metaTitle": "Putekšņi Polijā — augstākās koncentrācijas pilsētu pa pilsētai",
+    "metaDesc": "Putekšņu reitings tiešraidē Polijai: bērzs, graudzāles un kontinentālais vējš, kas pieliek abiem, pilsētu pa pilsētai un atjaunots ik stundu.",
+    "leadCity": "Polijas smagākie putekšņi šobrīd ir virs {city} — {value} graudi/m³. Šī ir zemienes sezona, un tā iet ātri: lazda un alksnis atveras februārī, bērzs paņem visu valsti divās aprīļa nedēļās, un graudzāles tur Mazovijas un Lielpolijas līdzenumus līdz pat jūnija beigām. Tā kā austrumos nekas nestāv ceļā, kontinentāla plūsma var uzlikt pāri robežai atnesto bērza putekšņu kārtu tam, ko vietējie koki jau tā izlaiž. {count} augstākie rādījumi tiek atjaunoti ik stundu.",
+    "leadEmpty": "Polijas pavasaris pienāk uzreiz, un bērzs nāk tam līdzi. Tiklīdz pienāks mērījumi, Varšava, Krakova, Lodza, Vroclava, Poznaņa, Gdaņska un Ļubļina tiks sakārtotas šeit no smagākās putekšņu slodzes uz leju."
+  },
+  "pollen-sweden": {
+    "title": "Putekšņi Zviedrijā — bērzu sezonas reitings tiešraidē",
+    "label": "Zviedrija",
+    "metaTitle": "Putekšņi Zviedrijā — kur bērza koncentrācija ir augstākā",
+    "metaDesc": "Putekšņu reitings tiešraidē Zviedrijai: bērzu vilnis ceļā no Skones uz Norlandi, pilsētu pa pilsētai, pārrēķināts ik stundu.",
+    "leadCity": "Šobrīd Zviedrijas smagāko putekšņu slodzi nes {city} — {value} graudi/m³. Neviena koku suga nenosaka zviedru sezonu tā kā bērzs, un valsts ir pietiekami gara, lai vienam un tam pašam ziedēšanas vilnim vajadzētu apmēram sešas nedēļas ceļā no Skones līdz Norlandes bērzu mežiem: dienvidi var būt jau beiguši, kad ziemeļi vēl nav sākuši. Graudzāles turpina pāri vasaras vidum, un dienvidu plūsma pāri Baltijas jūrai var piegādāt slodzi, kas šeit nekad nav augusi. {count} augstākie rādījumi tiek pārkārtoti ik stundu.",
+    "leadEmpty": "Zviedrijas putekšņu sezona ceļo uz ziemeļiem, tāpēc tas, kur tā sit vissmagāk, ir tikpat atkarīgs no nedēļas kā no vietas. Tiklīdz pienāks mērījumi, Malme, Gēteborga, Stokholma, Upsala, Ērebru, Sundsvalle un Ūmeo tiks sakārtotas šeit no smagākās slodzes uz leju."
   },
   "pollen-uk": {
     "title": "Putekšņi Apvienotajā Karalistē — alerģiju reitings tiešraidē",
@@ -2368,12 +2448,12 @@
     "leadEmpty": "Kur naktis Emirātos šobrīd ir vissiltākās — mitrajā Līča piekrastē vai tuksnesī iekšzemē? Tiklīdz pienāk mērījumi, šis tiešraides rangs sakārto Dubaiju, Abū Dabī, Šārdžu, Al Ainu un citas pēc nakts minimuma."
   },
   "uv-index-australia": {
-    "title": "UV indekss Austrālijā — reitings tiešraidē",
+    "title": "Austrālijas saule — UV indeksa reitings tiešraidē",
     "label": "Austrālija",
-    "metaTitle": "UV indekss Austrālijā — kur saule visspēcīgākā tiešraidē",
-    "metaDesc": "UV reitings Austrālijai tiešraidē: kur saule pašlaik visspēcīgākā, no tropiskajiem ziemeļiem līdz iekšzemei, atjaunots ik stundu.",
-    "leadCity": "Šobrīd visspēcīgākais UV Austrālijā ir pilsētā {city} — UV {value}. Zem nežēlīgās Austrālijas saules, no tropiskajiem ziemeļiem līdz iekšzemei, šis tiešraides reitings uzskaita {count} pilsētas ar augstāko UV, atjaunots ik stundu.",
-    "leadEmpty": "Kur Austrālijā pašlaik UV visspēcīgākais — tropiskajos ziemeļos vai iekšzemē? Kad dati pienāks, šis tiešraides reitings sakārtos Dārvinu, Brizbenu, Pērtu, Alisspringsu un citas pilsētas pēc UV indeksa."
+    "metaTitle": "UV indekss Austrālijā — kur saule dedzina vissmagāk",
+    "metaDesc": "UV reitings tiešraidē Austrālijai: kāpēc dienvidu vasaras saule rāda augstāk nekā Eiropas un kuras pilsētas stāv zem spēcīgākā starojuma.",
+    "leadCity": "Austrālijas asākais ultravioletais starojums šobrīd ir virs {city} — UV {value}. Šeit sakrājas trīs lietas: dienvidu vasara iekrīt tajās nedēļās, kad Zeme ir vistuvāk Saulei, ozona slānis virs šīs puslodes ir plānāks nekā virs Eiropas, un gaiss, kas nāk no iekšzemes, gandrīz nenes rūpniecisko dūmaku, kas staru izkliedētu. {count} augstākie rādījumi tiek pārkārtoti ik stundu.",
+    "leadEmpty": "Austrālija mēra savu sauli minūtēs līdz apdegumam, nevis saules stundās. Tiklīdz pienāks mērījumi, Darwin, Cairns, Brisbane, Perth, Alice Springs un pārējās tiks sakārtotas šeit pēc UV indeksa, sākot ar skarbāko."
   },
   "uv-index-bolivia": {
     "title": "UV augstkalnēs Bolīvijā — reitings tiešraidē",
@@ -2384,12 +2464,12 @@
     "leadEmpty": "Maz apdzīvotu vietu atrodas tik augstu kā Bolīvijas altiplano, un virs Rietumkordiljeras ir vēl mazāk gaisa, kas saules asumu notrulinātu. Elalto, Lapasa, Potosi, Sukre un Tarija aizpildīs šo lapu, tiklīdz sāksies mērījumi, ar niknāko sauli pirmo."
   },
   "uv-index-chile": {
-    "title": "UV indekss Čīlē — reitings tiešraidē",
+    "title": "UV indekss Čīlē — no Atakamas līdz Magaljanesai",
     "label": "Čīle",
-    "metaTitle": "UV indekss Čīlē — kur saule ir visspēcīgākā tiešraidē",
-    "metaDesc": "UV reitings Čīlei tiešraidē: kur saule šobrīd ir visspēcīgākā — viens no augstākajiem UV līmeņiem uz Zemes, no Atakamas uz dienvidiem —, atjaunots ik stundu.",
-    "leadCity": "Visspēcīgākais UV Čīlē pašlaik ir {city} ar UV {value}. Zem intensīvās Andu un Atakamas saules — viena no augstākajiem UV līmeņiem uz Zemes — šis tiešraides reitings uzskaita {count} vietas ar visaugstāko UV, atjaunots ik stundu.",
-    "leadEmpty": "Kur Čīlē UV pašlaik visspēcīgākais — Atakamā vai centrālajā ielejā? Kad dati pienāks, šis tiešraides reitings sakārtos Antofagastu, Santjago, Laserenu, Ariku un citas pilsētas pēc UV indeksa."
+    "metaTitle": "UV indekss Čīlē — spēcīgākā saule no Atakamas uz dienvidiem",
+    "metaDesc": "UV reitings tiešraidē Čīlei: ziemeļos augstākais jebkad pie zemes izmērītais ultravioletais starojums, tālajos dienvidos ozona caurums — ik stundu.",
+    "leadCity": "Čīle stiepjas vairāk nekā 4000 km platuma grādu, un tieši tagad zem visa šī diapazona spēcīgākās saules stāv {city} — UV {value}. Atakama tur augstāko ultravioleto starojumu, kāds jebkad izmērīts pie Zemes virsmas: augstums, gandrīz bezmākoņu debesis un gaiss tik sauss, ka staru uzsūkt gandrīz nekam nav palicis. Tālu dienvidos darbojas pretējs mehānisms — pavasarī Antarktikas ozona caurums var pārvietoties virs Magaljanesas un pacelt vērtības tur, kur tās neviens negaida. {count} spēcīgākie tiek pārkārtoti ik stundu.",
+    "leadEmpty": "No altiplano līdz Magelāna šaurumam Čīle iziet cauri gandrīz katram ultravioletajam režīmam, kāds vien pastāv. Brīdī, kad mērījumi sāksies, Arica, Iquique, Antofagasta, La Serena, Santiago un Punta Arenas tiks sakārtotas šeit pēc UV indeksa, sākot ar skarbāko."
   },
   "uv-index-ecuador": {
     "title": "Ekvatoriālā saule Ekvadorā — UV indekss tiešraidē",
@@ -2400,12 +2480,20 @@
     "leadEmpty": "Cik smagi saule strādā virs sjerras šodien? Tiklīdz mērījumi pienāks, šī tiešraides lapa sakārtos Kito, Ambato, Riobambu, Kuenku, Lohu un citas pilsētas pēc UV indeksa, ar spēcīgāko augšgalā."
   },
   "uv-index-new-zealand": {
-    "title": "UV indekss Jaunzēlandē — reitings tiešraidē",
+    "title": "Jaunzēlandes saule tīrā gaisā — UV indekss tiešraidē",
     "label": "Jaunzēlande",
-    "metaTitle": "UV indekss Jaunzēlandē — kur saule visspēcīgākā tiešraidē",
-    "metaDesc": "UV reitings Jaunzēlandei tiešraidē: kur saule pašlaik visspēcīgākā — starp augstākajiem UV līmeņiem pasaulē — atjaunots ik stundu.",
-    "leadCity": "Šobrīd visspēcīgākais UV Jaunzēlandē ir pilsētā {city} — UV {value}. Zem vienas no skaidrākajām un intensīvākajām saulēm uz Zemes šis tiešraides reitings uzskaita {count} vietas ar augstāko UV, atjaunots ik stundu.",
-    "leadEmpty": "Kur Jaunzēlandē pašlaik UV visspēcīgākais — ziemeļos vai alpīnajos dienvidos? Kad dati pienāks, šis tiešraides reitings sakārtos Oklendu, Kraistčērču, Neipieru, Nelsonu un citas pilsētas pēc UV indeksa."
+    "metaTitle": "UV indekss Jaunzēlandē — spēcīgākā saule pilsētu pa pilsētai",
+    "metaDesc": "UV reitings tiešraidē Jaunzēlandei: Dienvidu okeāna tīrais gaiss, plānāks ozona slānis un alpu augstums, pilsētu pa pilsētai, ik stundu.",
+    "leadCity": "Šobrīd Jaunzēlandes spēcīgāko ultravioleto starojumu nes {city} — UV {value}. Vasaras maksimumi šeit ir krietni augstāk par to, ko tas pats platuma grāds mēra Eiropā, un iemesls ir tas, kā trūkst: Dienvidu okeāns piegādā gaisu gandrīz bez aerosoliem, ozona slānis virs tā ir plānāks, un Dienvidalpos augstums un sniegs sūta otru devu atpakaļ no apakšas. {count} augstākie rādījumi ir šeit un tiek pārkārtoti ik stundu.",
+    "leadEmpty": "Tieši tīrais gaiss izskaidro, kāpēc saule šeit kož tik cieši — starp Tasmana jūru un Kluso okeānu ir maz putekļu vai dūmakas, kas to notrulinātu. Tiklīdz pienāks mērījumi, Auckland, Napier, Nelson, Christchurch, Queenstown un citas tiks sakārtotas pēc UV indeksa, sākot ar spēcīgāko."
+  },
+  "uv-index-peru": {
+    "title": "UV Peru Andos — indekss tiešraidē",
+    "label": "Peru",
+    "metaTitle": "UV indekss Peru — sjeras saule reitingā tiešraidē",
+    "metaDesc": "UV reitings tiešraidē Peru: cik daudz smagāk saule strādā virs 3000 m nekā miglā tītajā piekrastē, pilsētu pa pilsētai, pārbaudīts ik stundu.",
+    "leadCity": "Peru spēcīgākais ultravioletais starojums šobrīd ir virs {city} — UV {value}. Valsts atrodas pietiekami tuvu ekvatoram, lai pusdienlaika saule ikvienā gada mēnesī stāvētu gandrīz vertikāli, un sjera atņem tam vēl trešdaļu atmosfēras: Cusco, Juliaca un Puno atrodas virs 3300 m plānā, sausā gaisā, un sniega lauki met starojumu atpakaļ augšup. Piekrastē vienīgais, kas tam ticami notrulina asmeni, ir garúa — stratu slānis, kas mēnešiem ilgi tur Limu pelēku. {count} augstākie rādījumi tiek pārkārtoti ik stundu.",
+    "leadEmpty": "Peru ietilpst trīs dažādas saules: piekraste zem mākoņiem, sjera, kur beidzas gaiss, un Amazone austrumos. Tiklīdz pienāks mērījumi, Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima un Iquitos tiks sakārtotas šeit pēc UV indeksa, sākot ar spēcīgāko."
   },
   "uv-index-south-africa": {
     "title": "UV indekss Dienvidāfrikā — reitings tiešraidē",

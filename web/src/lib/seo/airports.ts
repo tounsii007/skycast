@@ -37,6 +37,13 @@ export function airportPath(a: Airport): string {
   return `/airport-weather/${a.iata.toLowerCase()}`;
 }
 
+/** Every airport in the dataset. The hub groups these by country; nothing else needs the whole
+ *  set, which is why the module otherwise only exposes slices. */
+export function allAirports(): Airport[] {
+  build();
+  return [...byIata!.values()];
+}
+
 export function allAirportPaths(): string[] {
   build();
   return [...byIata!.values()].map(airportPath);

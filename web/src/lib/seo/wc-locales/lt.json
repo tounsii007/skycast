@@ -359,6 +359,14 @@
     "leadCity": "Ilgiausia sausra Čilėje tęsiasi mieste {city}: {value} dienos nuo paskutinio tikro lietaus. Nė viena šalis taip neišskleidžia savo kritulių gradiento: šiaurėje Atakamoje tarp dviejų liūčių gali praeiti metai, Santjagas laikosi ant saujelės žiemos frontų, o Valdivija gauna daugiau nei du metrus per metus — tos pačios dvi sausos savaitės viename žemėlapio gale nieko nereiškia, kitame kelia nerimą. {count} miestai pagal dienas be lietaus.",
     "leadEmpty": "Vidurio Čilėje kritulių trūkumas tęsiasi nuo 2010 metų — tai ilgiausia sausra matavimų istorijoje, o tvenkiniai virš Santjago nuo tada nebeprisipildė. Vos gavusi matavimus, rikiuotė stebi vykstantį laikotarpį miestas po miesto ir skaičiuoja dienas nuo paskutinio milimetro."
   },
+  "dry-spell-india": {
+    "title": "Sausra Indijoje — tiesioginė rikiuotė",
+    "label": "Indija",
+    "metaTitle": "Sausra Indijoje — ilgiausias laikotarpis be lietaus",
+    "metaDesc": "Tiesioginė Indijos sausros rikiuotė: kur ilgiausiai nelijo, nuo Taro dykumos ir Dekano lietaus šešėlio iki Gangos lygumos, atnaujinama kas valandą.",
+    "leadCity": "Ilgiausia sausra Indijoje tęsiasi mieste {city}: {value} dienos nuo paskutinio tikro lietaus. Musonų mėnesiais šis rodiklis iš tikrųjų seka pertrauką: musono slėnis pasislenka į šiaurę, Himalajų papėdės link, virš lygumos nutyla savaitei ar ilgiau, o pertrauka netinkamu sėjos kalendoriaus metu paprastą sezoną paverčia prarastu. {count} miestai pagal dienas be lietaus.",
+    "leadEmpty": "2016-ųjų vasarą Marathvados miestui Laturui geriamąjį vandenį vežė traukiniu, kai du silpni musonai iš eilės ištuštino Dekano tvenkinius. Vos gavusi matavimus, rikiuotė stebi vykstantį laikotarpį miestas po miesto ir skaičiuoja dienas nuo paskutinio milimetro."
+  },
   "dry-spell-iran": {
     "title": "Sausra Irane — tiesioginė lentelė",
     "label": "Iranas",
@@ -574,6 +582,22 @@
     "metaDesc": "Tiesioginis matomumo reitingas Italijai, kur žiemos rūkas Po lygumoje būna toks tirštas, kad uždaromos automagistralės: miestai rikiuojami kas valandą.",
     "leadCity": "Niekur Italijoje nematyti taip prastai kaip mieste {city} — matomumas nukritęs iki {valueKm} km. Po lyguma tarp Alpių ir Apeninų drėgną orą laiko įstrigusį dienų dienas: nuo Turino per Milaną ir Boloniją iki Veneto lagūnų; žemiau surikiuoti {count} miestai, o tvarka keičiama kas valandą.",
     "leadEmpty": "Iki kur šiandien nusidriekia Po lygumos rūkas — ar pasiekia Turiną, ar laikosi vien Venete? Kai ateis matomumo matavimai, šis reitingas išrikiuos Milaną, Boloniją, Turiną, Veneciją ir Parmą — tirščiausias rūkas viršuje."
+  },
+  "fog-namibia": {
+    "title": "Rūkas Namibijoje — tiesioginis matomumo reitingas",
+    "label": "Namibija",
+    "metaTitle": "Rūkas Namibijoje — prasčiausias matomumas dabar",
+    "metaDesc": "Kur Namibija dabar skendi rūke: tiesioginis matomumo reitingas nuo Volvis Bėjaus palei Skeletų krantą, perbraižomas kas valandą.",
+    "leadCity": "Matomumas mieste {city} nukrito iki {valueKm} km — prasčiausias visoje Namibijoje šią valandą. Šalta Bengelos srovė vėsina orą virš Namibo, kol šis kondensuojasi, o susidariusi rūko juosta per naktį pasistumia dešimtis kilometrų gilyn į sausumą: tai vienintelis vanduo, kuriuo kopos gali pasikliauti, ir priežastis, kodėl vietiniai vabalai geria nuo savo pačių nugarų. Žemiau rikiuojamos {count} tirščiausio rūko vietos, o lentelė perbraižoma kas valandą.",
+    "leadEmpty": "Ar rūkas šiandien laikosi pakrantėje ties Volvis Bėjumi ir Svakopmundu, ar jau įsibrovė gilyn virš kopų? Kai pasirodys matomumo matavimai, šis reitingas nuo tirščiausio rūko išrikiuos Volvis Bėjų, Svakopmundą, Liudericą, Hentis Bėjų ir Vindhuką."
+  },
+  "fog-peru": {
+    "title": "Rūkas Peru — tiesioginis matomumo reitingas",
+    "label": "Peru",
+    "metaTitle": "Rūkas Peru — prasčiausias matomumas dabar",
+    "metaDesc": "Kur Peru dabar skendi rūke: tiesioginis matomumo reitingas nuo Limos iki šiaurės dykumos, perbraižomas kas valandą.",
+    "leadCity": "Matomumas mieste {city} nukrito iki {valueKm} km — prasčiausias visame Peru šią valandą. Nuo gegužės iki lapkričio šalta Humboldto srovė laiko virš pakrantės sluoksniuotų debesų dangtį: tai garúa, kuri mėnesių mėnesius pilkina Limą ir laisto lomas kalvas, nors iš tikrųjų lietaus nėra. Žemiau rikiuojamos {count} tirščiausio rūko vietos, o lentelė perbraižoma kas valandą.",
+    "leadEmpty": "Ar garúa šiandien guli virš Limos, ar pasitraukė į šiaurę link Truchiljo ir Čiklajo? Kai pasirodys matomumo matavimai, šis reitingas nuo tirščiausio rūko išrikiuos Limą, Kaljao, Truchiljį, Čimbotę ir Iką."
   },
   "fog-uae": {
     "title": "Rūkas Jungtiniuose Arabų Emyratuose — tiesioginis matomumo reitingas",
@@ -1712,12 +1736,12 @@
     "leadEmpty": "Kur dabar Indijoje tvankiausia — pakrantėse ar Gango lygumoje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal rasos tašką surikiuos Mumbajų, Kolkatą, Čenajų, Kočį ir kitus."
   },
   "mugginess-japan": {
-    "title": "Tvankumas Japonijoje — tiesioginis drėgmės reitingas",
+    "title": "Tvanku Japonijoje — tiesioginė rasos taško rikiuotė",
     "label": "Japonija",
-    "metaTitle": "Tvankumas Japonijoje — kur oras slegia labiausiai tiesiogiai",
-    "metaDesc": "Tiesioginis tvankumo reitingas Japonijai: kur oras šiuo metu slegia labiausiai, pagal rasos tašką, atnaujinama kas valandą.",
-    "leadCity": "Tvankiausia vieta Japonijoje dabar — {city}, kur rasos taškas siekia {value} °C. Tvankią Japonijos vasarą šis tiesioginis reitingas išvardija {count} miestus, kuriuose oras slegia labiausiai, ir atnaujinamas kas valandą.",
-    "leadEmpty": "Kur dabar Japonijoje tvankiausia — Kanto lygumoje ar vakaruose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal rasos tašką surikiuos Tokiją, Osaką, Nagoją, Fukuoką ir kitus."
+    "metaTitle": "Tvanku Japonijoje — kur oras sunkiausias",
+    "metaDesc": "Tiesioginė Japonijos rasos taško rikiuotė: kur oras dabar tvankiausias, nuo cuju lietų iki vasaros pabaigos naktų, kurias jūra laiko šiltas, atnaujinama kas valandą.",
+    "leadCity": "Niekur Japonijoje oras dabar nėra toks sunkus kaip mieste {city}: rasos taškas {value} °C. Šalis tvanki todėl, kad yra apsupta: Ramiojo vandenyno anticiklonas varo prisotintą orą į šiaurę virš Kurosijo srovės, o net Japonijos jūros pakrantėje, kur fenas orą per kalnus išdžiovina, šilta Cušimos srovė naktis vėl uždaro. {count} miestai, perrikiuojami kas valandą.",
+    "leadEmpty": "Tai, kad „mushiatsui“ yra atskiras žodis šalia „atsui“, turi priežastį: japonišką rugpjūtį miego neduoda rasos taškas, o ne termometras, ir jūra jį laiko aukštai dar ilgai po cuju lietų pabaigos. Vos gavusi matavimus, ši rikiuotė išdėsto Tokiją, Osaką, Nagoją, Fukuoką ir kitus pagal tai, koks tvankus jaučiasi oras."
   },
   "mugginess-panama": {
     "title": "Tvankus oras Panamoje — tiesioginis rasos taško reitingas",
@@ -1726,6 +1750,14 @@
     "metaDesc": "Tiesioginis rasos taško reitingas Panamai: kur oras šiuo metu slegia labiausiai — nuo Panamos įlankos kranto iki Asuero žemumų; atnaujinama kas valandą.",
     "leadCity": "Sunkiausias Panamos oras — mieste {city}, kur rasos taškas siekia {value} °C. Rasos taškas parodo, kiek drėgmės ore iš tikrųjų yra, tą lipnų pojūtį, kurį santykinis drėgnis paslepia, ir atslūgsta tik tada, kai sausojo sezono pasatai iššluoja Arko Seką. Šis reitingas apima {count} tvankiausius miestus ir atnaujinamas kas valandą.",
     "leadEmpty": "Kuris krantas slegia labiau — Panamos įlankos pakrantė ar sausesnės Asuero žemumos? Vos pasirodžius matavimams, šis reitingas pagal rasos tašką surikiuos Panamos miestą, Čitrę, Las Tablas, Agvadulsę ir Penonomę."
+  },
+  "mugginess-philippines": {
+    "title": "Tvanku Filipinuose — tiesioginė rasos taško rikiuotė",
+    "label": "Filipinai",
+    "metaTitle": "Tvanku Filipinuose — kur oras sunkiausias",
+    "metaDesc": "Tiesioginė Filipinų rasos taško rikiuotė: kur oras dabar tvankiausias, nuo habagato mėnesių iki amihano atokvėpio, atnaujinama kas valandą.",
+    "leadCity": "Niekur Filipinuose oras dabar nėra toks sunkus kaip mieste {city}: rasos taškas {value} °C. Salyną supanti jūra ištisus metus išlieka beveik kūno šilumos, tad oras atkeliauja jau prisotintas ir rasos taškas beveik nejuda — keičiasi tik jį nešantis vėjas: habagatas traukia prisotintą orą nuo Pietų Kinijos jūros, o amihanas yra vienintelis metų laikas, dovanojantis Luzonui iš tiesų sausesnes naktis. {count} miestai, perrikiuojami kas valandą.",
+    "leadEmpty": "PAGASA įspėja ne dėl temperatūros, o dėl karščio indekso, nes į patalpas žmones suvaro būtent 34 °C, kai rasos taškas apie 25 °C. Vos gavusi matavimus, ši rikiuotė išdėsto Manilą, Sebu, Davao, Zambangą ir kitus pagal tai, koks tvankus jaučiasi oras."
   },
   "mugginess-singapore": {
     "title": "Tvankumas Singapūre — tiesioginis rasos taškas",
@@ -1752,12 +1784,12 @@
     "leadEmpty": "Kuris Taivano kampas šįvakar slegia labiausiai — Dzianano lyguma ar Taičungo duburys? Kai pasirodys rasos taško matavimai, šis tiesioginis reitingas pagal oro sunkumą surikiuos Kaosiungą, Tainaną, Čiajį, Taičungą ir kitus."
   },
   "mugginess-thailand": {
-    "title": "Tvankumas Tailande — tiesioginis drėgmės reitingas",
+    "title": "Tvanku Tailande — tiesioginė rasos taško rikiuotė",
     "label": "Tailandas",
-    "metaTitle": "Tvankumas Tailande — kur oras slegia labiausiai tiesiogiai",
-    "metaDesc": "Tiesioginis tvankumo reitingas Tailandui: kur oras šiuo metu slegia labiausiai, pagal rasos tašką, nuo Bankoko iki pietų, atnaujinama kas valandą.",
-    "leadCity": "Tvankiausia vieta Tailande dabar — {city}, kur rasos taškas siekia {value} °C. Lipniame tropikų ore nuo Bankoko iki pietų šis tiesioginis reitingas išvardija {count} miestus, kuriuose oras slegia labiausiai, ir atnaujinamas kas valandą.",
-    "leadEmpty": "Kur dabar Tailande tvankiausia — Bankoke ar pietuose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal rasos tašką surikiuos Bankoką, Nontaburį, Hat Jają, Pataiją ir kitus."
+    "metaTitle": "Tvanku Tailande — kur oras sunkiausias",
+    "metaDesc": "Tiesioginė Tailando rasos taško rikiuotė: kur oras dabar tvankiausias, nuo pusiasalio, kuris niekada neišdžiūsta, iki vėsiojo sezono šiaurėje, atnaujinama kas valandą.",
+    "leadCity": "Niekur Tailande oras dabar nėra toks sunkus kaip mieste {city}: rasos taškas {value} °C. Šalis ant vieno žemėlapio sukrauna du drėgmės klimatus: nuo lapkričio šiaurės rytų musonas užstumia ant šiaurės sausą žemyninį orą, ir Čiangmajus bei Udontanis naktį iš tikrųjų atvėsta, o pusiasalis guli tarp dviejų šiltų jūrų ir tokio atokvėpio nesulaukia niekada. {count} miestai, perrikiuojami kas valandą.",
+    "leadEmpty": "Sunkiausios Bankoko valandos nėra pačios karščiausios. Karštis pikuoja ankstyvą popietę, bet rasos taškas laikosi visą vakarą, o centrinės apylinkės sutemus atiduoda tai, ką jų betonas sugėrė per dieną. Vos gavusi matavimus, ši rikiuotė išdėsto Bankoką, Nontaburį, Hatjajų, Pataiją ir kitus pagal tai, koks tvankus jaučiasi oras."
   },
   "mugginess-usa": {
     "title": "Tvankumas JAV — tiesioginis drėgmės reitingas",
@@ -1783,13 +1815,37 @@
     "leadCity": "Didžiausią žiedadulkių naštą Belgijoje šiuo metu neša {city} — {value} žiedadulkių/m³. Įprastai kalti beržai ir žolės, kurių žiedadulkės atplaukia nuo Kondrozo laukų ir Sambros slėnio pievų, o savo prideda Ardėnų miškai. Visų {count} miestų rodikliai perskaičiuojami kas valandą.",
     "leadEmpty": "Žiedadulkių daugiau miestuose ar virš laukų? Vos pasirodžius pirmiesiems matavimams, Namiūras, Šarlerua, Monsas, Levenas ir kiti bus surikiuoti nuo didžiausios naštos."
   },
+  "pollen-denmark": {
+    "title": "Žiedadulkės Danijoje — tiesioginis koncentracijos reitingas",
+    "label": "Danija",
+    "metaTitle": "Žiedadulkės Danijoje — didžiausios koncentracijos tiesiogiai",
+    "metaDesc": "Tiesioginis žiedadulkių reitingas Danijai: žolės, beržas ir tai, ką vėjas atneša per sąsiaurius, miestas po miesto ir perskaičiuojama kas valandą.",
+    "leadCity": "{city} pirmauja Danijos žiedadulkių reitinge su {value} žiedadulkių/m³. Niekur čia nėra toli iki atviro vandens ir nėra aukštumų, už kurių būtų galima pasislėpti, tad vėjas lemia daug: gera dalis beržo žiedadulkių, suskaičiuojamų danų pavasarį, niekada Danijoje neaugo, o atėjo per sąsiaurius iš Švedijos arba iš pietų, iš Vokietijos. Žolės valdo vasarą, o nuo rugpjūčio metus užbaigia kietis. Visi {count} miestai perskaičiuojami kas valandą.",
+    "leadEmpty": "Lygi, vėjuota ir vandens apsupta Danija įsiveža gerą dalį tų žiedadulkių, kuriomis kvėpuoja. Vos tik ateis matavimai, Kopenhaga, Orhusas, Odensė, Olborgas, Esbjergas, Randersas ir Roskildė bus čia išrikiuoti nuo didžiausios naštos žemyn."
+  },
+  "pollen-finland": {
+    "title": "Žiedadulkės Suomijoje — tiesioginis koncentracijos reitingas",
+    "label": "Suomija",
+    "metaTitle": "Žiedadulkės Suomijoje — kur beržas pasiekia viršūnę",
+    "metaDesc": "Tiesioginis žiedadulkių reitingas Suomijai: trumpas ir staigus šiaurės sezonas ir naštos, kurias vėjas atneša iš pietryčių, atnaujinama kas valandą.",
+    "leadCity": "Sunkiausios Suomijos žiedadulkės dabar kabo virš {city} — {value} žiedadulkių/m³. Šiaurės sezonas prasideda vėlai ir paskui susispaudžia: kai tirpsmas praeina, alksnis ir beržas per kelias dienas gali nuo nieko pakilti iki viršūnės, be to ilgo, švelnaus kilimo, kuris toliau į pietus palieka laiko pasiruošti. Tolimoji pernaša čia sveria daugiau nei bemaž bet kur — pietų srautas gali pakelti beržo žiedadulkes iš Baltijos šalių ar iš Rusijos dienomis anksčiau, nei suomių medžiai apskritai atsiveria. {count} aukščiausios reikšmės atnaujinamos kas valandą.",
+    "leadEmpty": "Trumpas šiaurės pavasaris duoda Suomijai trumpą ir atšiaurų žiedadulkių sezoną — o kai kuriais metais jis atkeliauja su vėju anksčiau, nei pasiruošę pačios šalies medžiai. Vos tik ateis matavimai, Helsinkis, Espas, Tamperė, Turku, Jiveskiulė, Kuopijas ir Ulu bus čia išrikiuoti nuo didžiausios naštos žemyn."
+  },
   "pollen-france": {
-    "title": "Žiedadulkės Prancūzijoje — tiesioginis alergijų reitingas",
+    "title": "Žiedadulkės Prancūzijoje — tiesioginis koncentracijos reitingas",
     "label": "Prancūzija",
-    "metaTitle": "Žiedadulkės Prancūzijoje — kur koncentracija didžiausia tiesiogiai",
-    "metaDesc": "Tiesioginis žiedadulkių reitingas Prancūzijai: kur šiuo metu alergijų krūvis didžiausias, nuo Ronos slėnio į išorę, atnaujinamas kas valandą.",
-    "leadCity": "Didžiausias žiedadulkių krūvis Prancūzijoje šiuo metu — mieste {city}, {value} žiedadulkių/m³. Nuo Ronos slėnio iki pietvakarių šis tiesioginis reitingas išvardija {count} miestus su prasčiausiomis žiedadulkėmis ir atnaujinamas kas valandą.",
-    "leadEmpty": "Kur dabar Prancūzijoje žiedadulkių daugiausia — Ronos slėnyje ar pietvakariuose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal žiedadulkių kiekį surikiuos Lioną, Bordo, Tulūzą, Paryžių ir kitus."
+    "metaTitle": "Žiedadulkės Prancūzijoje — kiparisas, beržas ir Ronos ambrozija",
+    "metaDesc": "Tiesioginis žiedadulkių reitingas Prancūzijai: trys persidengiantys sezonai — Provanso kiparisas, šiaurės beržas ir Ronos koridoriaus ambrozija — kas valandą.",
+    "leadCity": "Šiuo metu didžiausią Prancūzijos žiedadulkių naštą neša {city} — {value} žiedadulkių/m³. Prancūzija iš tikrųjų yra trys alergijos sezonai vienoje šalyje: Provanse kiparisas pripildo orą jau vasarį, balandį beržas paima šiaurę ir rytus, o nuo rugpjūčio ambrozija, kolonizavusi Ronos koridorių apie Lioną ir Valansą, duoda vieną sunkiausių Vakarų Europos vėlyvos vasaros koncentracijų. Visi {count} miestai perskaičiuojami kas valandą.",
+    "leadEmpty": "Kiparisas Provanse, beržas šiaurėje, ambrozija žemyn Rona — prancūzų žiedadulkių kalendorius retai palieka ramų mėnesį. Vos tik ateis matavimai, Lionas, Valansas, Paryžius, Bordo, Tulūza, Marselis ir kiti bus čia išrikiuoti nuo didžiausios naštos žemyn."
+  },
+  "pollen-hungary": {
+    "title": "Žiedadulkės Vengrijoje — tiesioginis ambrozijos reitingas",
+    "label": "Vengrija",
+    "metaTitle": "Žiedadulkės Vengrijoje — kur ambrozijos koncentracija didžiausia",
+    "metaDesc": "Tiesioginis žiedadulkių reitingas Vengrijai: kurie Didžiosios lygumos ir Karpatų baseino miestai neša didžiausią naštą dabar, perskaičiuojama kas valandą.",
+    "leadCity": "Didžiausią žiedadulkių naštą Vengrijoje šiuo metu neša {city} — {value} žiedadulkių/m³. Nė viena Europos šalis negyvena su ambrozija taip kaip ši: Didžiosios lygumos laukų pakraščiuose auga tankiausi žemyno kietųjų ambrozijų sąžalynai, o nuo rugpjūčio vidurio Karpatų baseinas — iš visų pusių kalnų uždarytas dubuo — laiko tą naštą virš miestų, užuot leidęs vėjui ją išnešti. Alksnis ir beržas kovą bei žolės birželį užpildo likusį kalendorių. {count} labiausiai nukentėję miestai perskaičiuojami kas valandą.",
+    "leadEmpty": "Jautrumas ambrozijai Vengrijoje paplitęs labiau nei bemaž bet kur kitur Europoje, o lyguma, kuri ją augina, pradeda dulkėti rugpjūtį. Vos tik ateis matavimai, Budapeštas, Segedas, Kečkemetas, Debrecenas, Pėčas, Dėras ir Miškolcas bus čia išrikiuoti nuo didžiausios naštos žemyn."
   },
   "pollen-japan": {
     "title": "Žiedadulkės Japonijoje — tiesioginis alergijų reitingas",
@@ -1798,6 +1854,30 @@
     "metaDesc": "Tiesioginis žiedadulkių reitingas Japonijai: kur šienligės našta šiuo metu didžiausia, kedrų ir kiparisų žiedadulkėms pasiekus piką, atnaujinama kas valandą.",
     "leadCity": "Šiuo metu didžiausia žiedadulkių koncentracija Japonijoje yra {city} — {value} žiedadulkių/m³. Sugi (kedrų) ir hinoki (kiparisų) žiedadulkėms plūstant per šalį, šis tiesioginis reitingas išvardija {count} miestus su prasčiausiomis žiedadulkėmis ir atnaujinamas kas valandą.",
     "leadEmpty": "Kur šiuo metu Japonijoje daugiausia žiedadulkių — Kanto ar vakaruose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal žiedadulkių kiekį surikiuos Tokiją, Osaką, Nagoją, Fukuoką ir kitus."
+  },
+  "pollen-norway": {
+    "title": "Žiedadulkės Norvegijoje — tiesioginis koncentracijos reitingas",
+    "label": "Norvegija",
+    "metaTitle": "Žiedadulkės Norvegijoje — kur koncentracija dabar didžiausia",
+    "metaDesc": "Tiesioginis žiedadulkių reitingas Norvegijai: kaip beržų sezonas kopia slėnių šlaitais ir kurios vietovės neša didžiausią naštą šią akimirką.",
+    "leadCity": "Kaip tik dabar didžiausią Norvegijos žiedadulkių naštą neša {city} — {value} žiedadulkių/m³. Aukštis čia daro tai, ką kitur daro platuma: beržas pirmiausia žydi Oslo fiordo gale, o paskui savaitė po savaitės kopia slėnių šlaitais, tad vietovė prie vandens gali būti jau peržengusi viršūnę, kai kaimas keliais šimtais metrų aukščiau tame pačiame slėnyje dar nepradėjo. Šiaurės kalninio beržo juostoje sezonas tęsiasi iki liepos. {count} labiausiai nukentėjusios vietovės perskaičiuojamos kas valandą.",
+    "leadEmpty": "Norvegijoje žiedadulkių sezonas matuojamas tiek aukščio metrais, kiek ir kalendorinėmis savaitėmis. Vos tik ateis matavimai, Oslas, Dramenas, Kristiansandas, Stavangeris, Bergenas, Trondheimas ir Tromsė bus čia išrikiuoti nuo didžiausios naštos žemyn."
+  },
+  "pollen-poland": {
+    "title": "Žiedadulkės Lenkijoje — tiesioginis koncentracijos reitingas",
+    "label": "Lenkija",
+    "metaTitle": "Žiedadulkės Lenkijoje — didžiausios koncentracijos miestas po miesto",
+    "metaDesc": "Tiesioginis žiedadulkių reitingas Lenkijai: beržas, žolės ir žemyninis vėjas, kuris prideda abiem, miestas po miesto ir atnaujinama kas valandą.",
+    "leadCity": "Sunkiausios Lenkijos žiedadulkės dabar kabo virš {city} — {value} žiedadulkių/m³. Tai žemumų sezonas ir eina jis greitai: lazdynas ir alksnis atsiveria vasarį, beržas per dvi balandžio savaites paima visą šalį, o žolės laiko Mazovijos ir Didžiosios Lenkijos lygumas iki birželio pabaigos. Kadangi rytuose niekas nestovi kelyje, žemyninis srautas gali užkloti iš anapus sienos atneštas beržo žiedadulkes ant to, ką vietiniai medžiai ir taip išleidžia. {count} aukščiausios reikšmės atnaujinamos kas valandą.",
+    "leadEmpty": "Lenkijos pavasaris ateina staiga, o beržas ateina kartu su juo. Vos tik ateis matavimai, Varšuva, Krokuva, Lodzė, Vroclavas, Poznanė, Gdanskas ir Liublinas bus čia išrikiuoti nuo didžiausios žiedadulkių naštos žemyn."
+  },
+  "pollen-sweden": {
+    "title": "Žiedadulkės Švedijoje — tiesioginis beržų sezono reitingas",
+    "label": "Švedija",
+    "metaTitle": "Žiedadulkės Švedijoje — kur beržo koncentracija didžiausia",
+    "metaDesc": "Tiesioginis žiedadulkių reitingas Švedijai: beržų banga, keliaujanti iš Skonės į Norlandą, miestas po miesto, perskaičiuojama kas valandą.",
+    "leadCity": "Šiuo metu didžiausią Švedijos žiedadulkių naštą neša {city} — {value} žiedadulkių/m³. Nė viena medžių rūšis nelemia švedų sezono taip kaip beržas, o šalis pakankamai ilga, kad tai pačiai žydėjimo bangai prireiktų maždaug šešių savaičių kelio iš Skonės iki Norlando beržynų: pietūs gali būti jau baigę, kai šiaurė dar nepradėjo. Žolės tęsia per vasaros vidurį, o pietų srautas virš Baltijos gali atgabenti naštą, kuri čia niekada neaugo. {count} aukščiausios reikšmės kas valandą pertvarkomos iš naujo.",
+    "leadEmpty": "Švedijos žiedadulkių sezonas keliauja į šiaurę, tad kur jis smogia stipriausiai, priklauso tiek nuo savaitės, kiek ir nuo vietos. Vos tik ateis matavimai, Malmė, Geteborgas, Stokholmas, Upsala, Erebru, Sundsvalis ir Umeo bus čia išrikiuoti nuo didžiausios naštos žemyn."
   },
   "pollen-uk": {
     "title": "Žiedadulkės Jungtinėje Karalystėje — tiesioginis alergijų reitingas",
@@ -2368,12 +2448,12 @@
     "leadEmpty": "Kur naktys Emyratuose šiuo metu šilčiausios — drėgnoje Įlankos pakrantėje ar dykumoje šalies viduje? Vos gavus matavimus, ši tiesioginė rikiuotė surikiuos Dubajų, Abu Dabį, Šardžą, Al Ainą ir kitus pagal nakties minimumą."
   },
   "uv-index-australia": {
-    "title": "UV indeksas Australijoje — tiesioginis reitingas",
+    "title": "Australijos saulė — tiesioginis UV indekso reitingas",
     "label": "Australija",
-    "metaTitle": "UV indeksas Australijoje — kur saulė stipriausia tiesiogiai",
-    "metaDesc": "Tiesioginis UV reitingas Australijai: kur šiuo metu saulė stipriausia, nuo tropinės šiaurės iki gilumos, atnaujinamas kas valandą.",
-    "leadCity": "Stipriausias UV Australijoje šiuo metu — mieste {city}, UV {value}. Po nuožmia Australijos saule, nuo tropinės šiaurės iki gilumos, šis tiesioginis reitingas išvardija {count} miestus su aukščiausiu UV ir atnaujinamas kas valandą.",
-    "leadEmpty": "Kur dabar Australijoje UV stipriausias — tropinėje šiaurėje ar gilumoje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal UV indeksą surikiuos Darviną, Brisbeną, Pertą, Alis Springsą ir kitus."
+    "metaTitle": "UV indeksas Australijoje — kur saulė degina stipriausiai",
+    "metaDesc": "Tiesioginis UV reitingas Australijai: kodėl pietų vasaros saulė rodo aukščiau nei europinė ir kurie miestai stovi po stipriausia spinduliuote.",
+    "leadCity": "Aštriausia Australijos ultravioletinė spinduliuotė šiuo metu yra virš {city} — UV {value}. Čia susikloja trys dalykai: pietų vasara patenka į tas savaites, kai Žemė yra arčiausiai Saulės, ozono sluoksnis virš šio pusrutulio yra plonesnis nei virš Europos, o oras, ateinantis iš vidaus žemių, beveik neneša pramoninės miglos, kuri išsklaidytų spindulį. {count} aukščiausios reikšmės kas valandą pertvarkomos iš naujo.",
+    "leadEmpty": "Australija savo saulę matuoja minutėmis iki nudegimo, o ne saulės valandomis. Vos tik ateis matavimai, Darvinas, Kernsas, Brisbenas, Pertas, Alis Springsas ir kiti bus čia išrikiuoti pagal UV indeksą, pradedant atšiauriausia."
   },
   "uv-index-bolivia": {
     "title": "UV aukštikalnėse Bolivijoje — tiesioginis reitingas",
@@ -2384,12 +2464,12 @@
     "leadEmpty": "Nedaug apgyvendintų vietų yra taip aukštai kaip Bolivijos Altiplanas, o virš Vakarų Kordiljeros oro saulei blukinti lieka dar mažiau. El Altas, La Pasas, Potosis, Sukrė ir Taricha užpildys šį puslapį, vos prasidėjus matavimams — nuožmiausia saulė pirma."
   },
   "uv-index-chile": {
-    "title": "UV indeksas Čilėje — tiesioginis reitingas",
+    "title": "UV indeksas Čilėje — nuo Atakamos iki Magaljaneso",
     "label": "Čilė",
-    "metaTitle": "UV indeksas Čilėje — kur saulė stipriausia tiesiogiai",
-    "metaDesc": "Tiesioginis UV reitingas Čilei: kur saulė šiuo metu stipriausia — vienas didžiausių UV pasaulyje, nuo Atakamos į pietus — atnaujinama kas valandą.",
-    "leadCity": "Stipriausias UV Čilėje dabar — {city}, UV {value}. Po intensyvia Andų ir Atakamos saule — vienu stipriausių UV pasaulyje — šis tiesioginis reitingas išvardija {count} vietas su didžiausiu UV ir atnaujinamas kas valandą.",
-    "leadEmpty": "Kur šiuo metu Čilėje UV stipriausias — Atakamoje ar centriniame slėnyje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal UV indeksą surikiuos Antofagastą, Santjagą, La Sereną, Ariką ir kitus."
+    "metaTitle": "UV indeksas Čilėje — stipriausia saulė nuo Atakamos į pietus",
+    "metaDesc": "Tiesioginis UV reitingas Čilei: šiaurėje aukščiausia kada nors prie žemės išmatuota ultravioletinė spinduliuotė, tolimuose pietuose ozono skylė — kas valandą.",
+    "leadCity": "Čilė driekiasi daugiau nei 4000 km platumos, ir kaip tik dabar po stipriausia viso to ruožo saule stovi {city} — UV {value}. Atakama laiko aukščiausią kada nors prie Žemės paviršiaus išmatuotą ultravioletinę spinduliuotę: aukštis, beveik be debesų dangus ir oras toks sausas, kad spinduliui sugerti beveik nieko nebelieka. Toli pietuose veikia priešingas mechanizmas — pavasarį Antarktidos ozono skylė gali pasislinkti virš Magaljaneso ir pakelti reikšmes ten, kur jų niekas nesitiki. {count} stipriausios kas valandą pertvarkomos iš naujo.",
+    "leadEmpty": "Nuo altiplano iki Magelano sąsiaurio Čilė pereina beveik kiekvieną egzistuojantį ultravioletinį režimą. Tą akimirką, kai matavimai prasidės, Arika, Ikikė, Antofagasta, La Serena, Santjagas ir Punta Arenasas bus čia išrikiuoti pagal UV indeksą, pradedant atšiauriausia."
   },
   "uv-index-ecuador": {
     "title": "Pusiaujo saulė Ekvadore — tiesioginis UV indeksas",
@@ -2400,12 +2480,20 @@
     "leadEmpty": "Kaip stipriai šiandien virš Sieros dirba saulė? Vos pasirodžius matavimams, šis tiesioginis puslapis pagal UV indeksą surikiuos Kitą, Ambatą, Riobambą, Kuenką, Lochą ir kitus miestus — stipriausią viršuje."
   },
   "uv-index-new-zealand": {
-    "title": "UV indeksas Naujojoje Zelandijoje — tiesioginis reitingas",
+    "title": "Naujosios Zelandijos saulė švariame ore — tiesioginis UV indeksas",
     "label": "Naujoji Zelandija",
-    "metaTitle": "UV indeksas Naujojoje Zelandijoje — kur saulė stipriausia tiesiogiai",
-    "metaDesc": "Tiesioginis UV reitingas Naujajai Zelandijai: kur šiuo metu saulė stipriausia — tarp aukščiausių UV pasaulyje — atnaujinamas kas valandą.",
-    "leadCity": "Stipriausias UV Naujojoje Zelandijoje šiuo metu — mieste {city}, UV {value}. Po vienu skaidriausių ir intensyviausių saulės spindulių Žemėje šis tiesioginis reitingas išvardija {count} vietas su aukščiausiu UV ir atnaujinamas kas valandą.",
-    "leadEmpty": "Kur dabar Naujojoje Zelandijoje UV stipriausias — šiaurėje ar kalnuotuose pietuose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal UV indeksą surikiuos Oklandą, Kraistčerčą, Neipjerą, Nelsoną ir kitus."
+    "metaTitle": "UV indeksas Naujojoje Zelandijoje — stipriausia saulė miestas po miesto",
+    "metaDesc": "Tiesioginis UV reitingas Naujajai Zelandijai: švarus Pietų vandenyno oras, plonesnis ozono sluoksnis ir alpinis aukštis, miestas po miesto, kas valandą.",
+    "leadCity": "Šiuo metu stipriausią Naujosios Zelandijos ultravioletinę spinduliuotę neša {city} — UV {value}. Vasaros viršūnės čia gerokai aukštesnės už tai, ką ta pati platuma matuoja Europoje, o priežastis yra tai, ko trūksta: Pietų vandenynas tiekia orą beveik be aerozolių, ozono sluoksnis virš jo plonesnis, o Pietų Alpėse aukštis ir sniegas siunčia antrą dozę atgal iš apačios. {count} aukščiausios reikšmės stovi čia ir kas valandą pertvarkomos iš naujo.",
+    "leadEmpty": "Būtent švarus oras paaiškina, kodėl saulė čia taip kandžioja — tarp Tasmano jūros ir Ramiojo vandenyno mažai dulkių ar miglos, kurios ją atbukintų. Vos tik ateis matavimai, Oklandas, Neipyras, Nelsonas, Kraistčerčas, Kvinstaunas ir kiti bus išrikiuoti pagal UV indeksą, pradedant stipriausia."
+  },
+  "uv-index-peru": {
+    "title": "UV Peru Anduose — tiesioginis indeksas",
+    "label": "Peru",
+    "metaTitle": "UV indeksas Peru — sjeros saulė tiesioginiame reitinge",
+    "metaDesc": "Tiesioginis UV reitingas Peru: kiek sunkiau dirba saulė virš 3000 m nei rūku apklotoje pakrantėje, miestas po miesto, tikrinama kas valandą.",
+    "leadCity": "Stipriausia Peru ultravioletinė spinduliuotė šiuo metu yra virš {city} — UV {value}. Šalis yra pakankamai arti pusiaujo, kad vidudienio saulė kiekvieną metų mėnesį stovėtų beveik statmenai, o sjera dar atima trečdalį atmosferos: Cusco, Juliaca ir Puno yra virš 3300 m retame, sausame ore, o sniegynai spinduliuotę meta atgal aukštyn. Pakrantėje vienintelis dalykas, patikimai atbukinantis jos ašmenis, yra garúa — stratų sluoksnis, mėnesius laikantis Limą pilką. {count} aukščiausios reikšmės kas valandą pertvarkomos iš naujo.",
+    "leadEmpty": "Peru telpa trys skirtingos saulės: pakrantė po debesimis, sjera, kur baigiasi oras, ir Amazonija rytuose. Vos tik ateis matavimai, Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima ir Iquitos bus čia išrikiuoti pagal UV indeksą, pradedant stipriausia."
   },
   "uv-index-south-africa": {
     "title": "UV indeksas Pietų Afrikoje — tiesioginis reitingas",

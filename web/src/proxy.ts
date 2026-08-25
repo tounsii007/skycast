@@ -84,6 +84,15 @@ export const SEO_NATIVE = new Set([
   // URL out of the language-redirect set, which is correct for an x-default SEO surface and makes
   // it edge-cacheable (see the matching removal from nginx's $wv_lang_sensitive map).
   "weather-news",
+  // Airports: graduated from SEO_NATIVE_SUBPAGE_ONLY once the HUB twin was built
+  // (app/(intl)/[lang]/airport-weather/page.tsx). Its ~8,600 detail pages were sitemap-listed and
+  // indexable while /airport-weather itself answered 404, so roughly 7,200 of them had no HTML
+  // inbound link at all — the country hub lists six per country and nothing listed the rest.
+  "airport-weather",
+  // Outdoor: graduated from SEO_NATIVE_SUBPAGE_ONLY once the hub twin was built. Its per-city
+  // pages were never orphaned (the city page links them) — what was missing was a page naming the
+  // family and gathering the five worldwide activity rankings, which had no index above them.
+  "outdoor-weather",
 ]);
 
 // SEO_NATIVE views whose LOCALIZED twin covers ONLY the bare hub (app/(intl)/[lang]/<view>/page.tsx),
@@ -102,7 +111,7 @@ export const SEO_NATIVE_HUB_ONLY = new Set<string>([]);
 // outdoor-weather and faq graduated here (each ships a full 33-language dictionary + per-city twin,
 // so /<lang>/<view>/<city> now serves the NATIVE localized page instead of the EN fallback that the
 // held-out routing produced). No per-city sub-page twins remain held out.
-export const SEO_NATIVE_SUBPAGE_ONLY = new Set(["airport-weather", "outdoor-weather", "faq"]);
+export const SEO_NATIVE_SUBPAGE_ONLY = new Set(["faq"]);
 
 // The in-app views (top-level routes with NO language prefix today). These get the
 // prefix enforced. Anything not listed here (metadata routes, etc.) is left alone.
@@ -110,26 +119,40 @@ export const SEO_NATIVE_SUBPAGE_ONLY = new Set(["airport-weather", "outdoor-weat
 // map lists exactly these paths — nginx must skip its HTML cache on precisely the URLs
 // whose response depends on the visitor's language, or the redirect gets cached away.
 export const APP_VIEWS = new Set([
-  "about", "airport-weather", "aviation-weather", "weather-cities", "climate", "climate-risk",
+  "about", "aviation-weather", "weather-cities", "climate", "climate-risk",
   "weather-compare", "contact", "weather-copilot", "weather-countries", "event-weather", "faq", "weather-history",
-  "hourly-weather", "imprint", "long-range-forecast", "weather-map", "outdoor-weather", "weather-map-forecast",
+  "hourly-weather", "imprint", "long-range-forecast", "weather-map", "weather-map-forecast",
   "privacy", "professional-weather", "search", "severe-weather", "travel-weather", "weather-records",
 ]);
 
 const COOKIE = "weathervio.locale";
 
 /**
- * Stamp the locale cookie ONLY when it would actually change.
+ * Stamp the locale cookie ONLY when the request already carries a DIFFERENT one.
  *
- * Setting a cookie makes the response uncacheable: a Set-Cookie header forces
- * `cache-control: private, no-cache, no-store, must-revalidate` onto the HTML, and the proxy
- * stamped it on EVERY prefixed request. So every /<lang>/ page — the whole localized SEO tree
- * plus the homepage — was served no-store, while the un-prefixed /weather/<city> pages next to
- * them carried s-maxage=1800. A returning visitor already has the right value, so re-sending it
- * bought nothing and cost the shared cache on every localized page view.
+ * A Set-Cookie header makes the response uncacheable — nginx refuses to store it
+ * (`proxy_no_cache $upstream_http_set_cookie`) — so whoever gets stamped pays for a full
+ * re-render on the frontend Node, which is the measured bottleneck.
+ *
+ * The first version of this guard skipped the stamp when the cookie already held the route
+ * language, which fixed the returning visitor and missed the case that matters most: a CRAWLER
+ * sends no cookie at all, so `undefined !== lang` was true on every request and every /<lang>/
+ * page was stamped anyway. Measured live 25.08.2026: /weather/france/lyon went MISS → HIT → HIT
+ * while /de/weather/germany/berlin answered MISS, MISS, MISS — the entire localized tree, 33 of
+ * the site's 34 language surfaces, never reached the edge cache.
+ *
+ * So "no cookie" is now also a reason NOT to stamp, and nothing is lost by it:
+ *   • a JS visitor writes the cookie themselves — LocaleRedirect reads the URL segment and calls
+ *     setCode(), which sets `weathervio.locale` client-side (see lib/i18n);
+ *   • a no-JS visitor keeps their language through `pick()`, which falls back to Accept-Language
+ *     when there is no cookie;
+ *   • a crawler never wanted a cookie and now gets a cacheable response.
+ * What remains stamped is the one case the server genuinely knows better: a visitor whose stored
+ * language disagrees with the URL they just opened.
  */
 function stampLocale(res: NextResponse, req: NextRequest, lang: string): NextResponse {
-  if (req.cookies.get(COOKIE)?.value !== lang) {
+  const current = req.cookies.get(COOKIE)?.value;
+  if (current !== undefined && current !== lang) {
     res.cookies.set(COOKIE, lang, { path: "/", maxAge: 31536000, sameSite: "lax" });
   }
   return res;
@@ -259,11 +282,22 @@ const slugRedirect = redirectedPath;
  * historical one. Each target is the hub that already owns those children.
  *
  * A vertical whose parent is missing AND which has no hub to point at gets a real hub instead —
- * see /weather-news, and the guard in seo/vertical-hub.test.ts that keeps the list honest.
+ * see /weather-news and /airport-weather, and the guard in seo/dead-parent-paths.test.ts,
+ * which fails on any dynamic route whose parent segment offers neither.
  */
 export const PARENT_ALIAS: Record<string, string> = {
   country: "weather-countries",
   "weather-maps": "weather-map",
+  // Air-quality history IS air quality, over time. intent-ownership puts them in one family, and
+  // /air-quality is a full hub (intro, FAQ, own-city entry) in all 34 languages, so the parent
+  // exists — it just was not wired up. Building a second hub for the same subject would compete
+  // with the first.
+  "air-quality-history": "air-quality",
+  // The per-city weather FAQ is a satellite of the city page, not a family of its own: there is no
+  // "all FAQs" concept to put on a page. Its parent is where you go to pick a city. A real hub
+  // could replace this later — an index of the questions themselves would be a page worth having,
+  // but it needs authored prose in 34 languages, and a redirect beats a thin page in the meantime.
+  faq: "weather-cities",
 };
 
 function route(req: NextRequest): NextResponse {

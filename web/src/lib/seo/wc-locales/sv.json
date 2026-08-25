@@ -359,6 +359,14 @@
     "leadCity": "Chiles längsta torrperiod pågår i {city}: {value} dagar sedan det senaste riktiga regnet. Inget land breder ut sin nederbördsgradient så här: i norr kan det gå år mellan två skurar i Atacama, Santiago hänger på en handfull vinterfronter och Valdivia får över två meter om året — samma två torra veckor är obetydliga i ena änden av kartan och oroande i den andra. {count} städer sorterade efter dagar utan regn.",
     "leadEmpty": "Centrala Chile har haft nederbördsunderskott sedan 2010, den längsta torkan i mätserien, och magasinen ovanför Santiago har inte fyllts sedan dess. Så snart mätvärdena kommer in följer rankingen den pågående perioden stad för stad och räknar dagarna sedan den senaste millimetern."
   },
+  "dry-spell-india": {
+    "title": "Torka i Indien — live-ranking",
+    "label": "Indien",
+    "metaTitle": "Torka i Indien — längsta perioden utan regn",
+    "metaDesc": "Live-ranking av torkan i Indien: var det har gått längst utan regn, från Thar och Deckans regnskugga till Gangesslätten, uppdaterad varje timme.",
+    "leadCity": "Indiens längsta torrperiod pågår i {city}: {value} dagar sedan det senaste riktiga regnet. Under monsunmånaderna mäter det här måttet i själva verket uppehållet: monsuntråget vandrar norrut mot Himalayas förberg, slätten tystnar i en vecka eller mer, och ett uppehåll vid fel tidpunkt i såkalendern är det som gör en normal säsong till en förlorad. {count} städer sorterade efter dagar utan regn.",
+    "leadEmpty": "Sommaren 2016 fick staden Latur i Marathwada sitt dricksvatten levererat med tåg, sedan två svaga monsuner i rad tömt Deckans magasin. Så snart mätvärdena kommer in följer rankingen den pågående perioden stad för stad och räknar dagarna sedan den senaste millimetern."
+  },
   "dry-spell-iran": {
     "title": "Torrperiod i Iran — livelista",
     "label": "Iran",
@@ -574,6 +582,22 @@
     "metaDesc": "En live-siktranking för Italien, där vinterdimman på Poslätten är tät nog att stänga motorvägar: städerna ordnade med tätast dimma först, uppdaterad varje timme.",
     "leadCity": "Ingenstans i Italien ser man kortare än i {city} för tillfället, med sikten nere på {valueKm} km. Poslätten stänger in fuktig luft mellan Alperna och Apenninerna i dagar i sträck, från Turin genom Milano och Bologna till lagunerna i Veneto, och {count} städer rankas nedan, omsorterade varje timme.",
     "leadEmpty": "Hur långt in på Poslätten når dimman i dag — ända till Turin, eller bara till Veneto? När siktvärdena landar placerar denna ranking Milano, Bologna, Turin, Venedig och Parma i ordning, tätast dimma först."
+  },
+  "fog-namibia": {
+    "title": "Dimma i Namibia — siktranking live",
+    "label": "Namibia",
+    "metaTitle": "Dimma i Namibia — sämsta sikten just nu",
+    "metaDesc": "Var Namibia ligger indimmat just nu: en live-siktranking från Walvis Bay längs Skelettkusten, och listan byggs om varje timme.",
+    "leadCity": "Sikten har fallit till {valueKm} km i {city}, sämst i hela Namibia denna timme. Den kalla Benguelaströmmen kyler luften över Namib tills den kondenserar, och dimbanken som bildas driver under natten tiotals kilometer in i landet — det enda vatten dynerna kan räkna med, och skälet till att skalbaggarna här dricker från sin egen rygg — tills solen skingrar den; de {count} platser som har tätast dimma listas här, ombyggda varje timme.",
+    "leadEmpty": "Ligger dimman kvar vid kusten i Walvis Bay och Swakopmund i dag, eller har den trängt in över dynerna? När siktvärdena kommer in sorterar denna ranking Walvis Bay, Swakopmund, Lüderitz, Henties Bay och Windhoek med den tätaste dimman först."
+  },
+  "fog-peru": {
+    "title": "Dimma i Peru — siktranking live",
+    "label": "Peru",
+    "metaTitle": "Dimma i Peru — sämsta sikten just nu",
+    "metaDesc": "Var Peru ligger indimmat just nu: en live-siktranking från Lima till öknen i norr, och listan byggs om varje timme.",
+    "leadCity": "Sikten har fallit till {valueKm} km i {city}, sämst i hela Peru denna timme. Från maj till november håller den kalla Humboldtströmmen ett lock av stratus över kusten: det är garúan, som gör Lima grått i månader och vattnar lomaskullarna utan att det egentligen regnar. De {count} platser som har tätast dimma listas här, ombyggda varje timme.",
+    "leadEmpty": "Ligger garúan över Lima i dag, eller har den dragit norrut mot Trujillo och Chiclayo? När siktvärdena kommer in sorterar denna ranking Lima, Callao, Trujillo, Chimbote och Ica med den tätaste dimman först."
   },
   "fog-uae": {
     "title": "Dimma i Förenade Arabemiraten — siktranking live",
@@ -1696,12 +1720,12 @@
     "leadEmpty": "Var är luften mest kvav i Indien just nu — vid kusterna eller på den gangetiska slätten? Så snart mätvärden kommer in sorterar denna liveranking Mumbai, Kolkata, Chennai, Kochi med flera efter daggpunkt."
   },
   "mugginess-japan": {
-    "title": "Tryckande luft i Japan — fuktighetsranking live",
+    "title": "Kvavt i Japan — live-ranking av daggpunkten",
     "label": "Japan",
-    "metaTitle": "Tryckande luft i Japan — var luften är mest kvav live",
-    "metaDesc": "Live-ranking över tryckande luft i Japan: var luften känns mest kvav just nu, mätt i daggpunkt, uppdaterad varje timme.",
-    "leadCity": "Kvavast i Japan just nu är {city}, med en daggpunkt på {value} °C. Genom den klibbiga japanska sommaren listar denna liveranking de {count} städer där luften är mest tryckande, uppdaterad varje timme.",
-    "leadEmpty": "Var är luften mest kvav i Japan just nu — på Kantoslätten eller i väster? Så snart mätvärden kommer in sorterar denna liveranking Tokyo, Osaka, Nagoya, Fukuoka med flera efter daggpunkt."
+    "metaTitle": "Kvavt i Japan — var luften känns tyngst",
+    "metaDesc": "Live-ranking av daggpunkten i Japan: var luften är mest tryckande just nu, från tsuyu-regnen till sensommarnätterna som havet håller varma, uppdaterad varje timme.",
+    "leadCity": "Ingenstans i Japan känns luften så tung som i {city} just nu, med en daggpunkt på {value} °C. Landet är kvavt för att det är omslutet: Stillahavshögtrycket driver mättad luft norrut över Kuroshio, och även Japanska havets kust, där fönvinden torkar luften på vägen över bergen, får nätterna åter tillslutna av den varma Tsushimaströmmen. {count} städer, omsorterade varje timme.",
+    "leadEmpty": "Att ”mushiatsui” är ett eget ord vid sidan av ”atsui” har sin förklaring: det som gör en japansk augusti sömnlös är daggpunkten och inte termometern, och havet håller den uppe långt efter att tsuyu-regnen tagit slut. Så snart mätvärdena kommer in placerar den här rankingen Tokyo, Osaka, Nagoya, Fukuoka och fler efter hur tryckande luften känns."
   },
   "mugginess-panama": {
     "title": "Kvav luft i Panama — liveranking över daggpunkten",
@@ -1710,6 +1734,14 @@
     "metaDesc": "Liveranking över daggpunkten i Panama: var luften känns mest tryckande just nu, från Panamabuktens strand till Azuerolåglandet, uppdaterad varje timme.",
     "leadCity": "Panamas luft är som tyngst i {city}, med en daggpunkt på {value} °C. Daggpunkten mäter den fukt luften verkligen bär — den klibbiga känsla som relativ fuktighet döljer — och den lättar först när torrtidens passadvindar sveper över Arco Seco. Denna ranking omfattar de {count} kvavaste städerna, uppdaterad varje timme.",
     "leadEmpty": "Vilken kust känns tyngst — stranden vid Panamabukten eller det torrare Azuerolåglandet? Så snart mätvärden kommer in sorterar denna ranking Panama City, Chitré, Las Tablas, Aguadulce och Penonomé efter daggpunkt."
+  },
+  "mugginess-philippines": {
+    "title": "Kvavt i Filippinerna — live-ranking av daggpunkten",
+    "label": "Filippinerna",
+    "metaTitle": "Kvavt i Filippinerna — var luften känns tyngst",
+    "metaDesc": "Live-ranking av daggpunkten i Filippinerna: var luften är mest tryckande just nu, från habagat-månaderna till amihans lättnad, uppdaterad varje timme.",
+    "leadCity": "Ingenstans i Filippinerna känns luften så tung som i {city} just nu, med en daggpunkt på {value} °C. Havet runt ögruppen håller sig nära kroppstemperatur året om, så luften kommer redan mättad och daggpunkten rör sig knappt — det som växlar är vinden som bär den: habagat drar mättad luft från Sydkinesiska havet, medan amihan är den enda årstid som ger Luzon verkligt torrare nätter. {count} städer, omsorterade varje timme.",
+    "leadEmpty": "PAGASA varnar för värmeindexet och inte för temperaturen, eftersom det är 34 °C med en daggpunkt kring 25 °C som driver in folk. Så snart mätvärdena kommer in placerar den här rankingen Manila, Cebu, Davao, Zamboanga och fler efter hur tryckande luften känns."
   },
   "mugginess-singapore": {
     "title": "Tryckande luft i Singapore — daggpunkt live",
@@ -1736,12 +1768,12 @@
     "leadEmpty": "Vilket hörn av Taiwan känns mest tryckande i natt — Chiananslätten eller Taichungbäckenet? När daggpunktsvärdena kommer in sorterar denna liveranking Kaohsiung, Tainan, Chiayi, Taichung med flera efter hur tung luften är."
   },
   "mugginess-thailand": {
-    "title": "Tryckande luft i Thailand — fuktighetsranking live",
+    "title": "Kvavt i Thailand — live-ranking av daggpunkten",
     "label": "Thailand",
-    "metaTitle": "Tryckande luft i Thailand — var luften är mest kvav live",
-    "metaDesc": "Live-ranking över tryckande luft i Thailand: var luften känns mest kvav just nu, mätt i daggpunkt, från Bangkok till söder, uppdaterad varje timme.",
-    "leadCity": "Kvavast i Thailand just nu är {city}, med en daggpunkt på {value} °C. I den klibbiga tropikluften från Bangkok till söder listar denna liveranking de {count} städer där luften är mest tryckande, uppdaterad varje timme.",
-    "leadEmpty": "Var är luften mest kvav i Thailand just nu — i Bangkok eller i söder? Så snart mätvärden kommer in sorterar denna liveranking Bangkok, Nonthaburi, Hat Yai, Pattaya med flera efter daggpunkt."
+    "metaTitle": "Kvavt i Thailand — var luften känns tyngst",
+    "metaDesc": "Live-ranking av daggpunkten i Thailand: var luften är mest tryckande just nu, från halvön som aldrig torkar upp till den svala årstiden i norr, uppdaterad varje timme.",
+    "leadCity": "Ingenstans i Thailand känns luften så tung som i {city} just nu, med en daggpunkt på {value} °C. Landet lägger två fuktklimat på samma karta: från november drar nordostmonsunen in torr kontinentalluft över norr, och Chiang Mai och Udon Thani svalnar på riktigt efter mörkrets inbrott, medan halvön ligger mellan två varma hav och aldrig får den pausen. {count} städer, omsorterade varje timme.",
+    "leadEmpty": "Bangkoks tyngsta timmar är inte dess hetaste. Värmen toppar tidigt på eftermiddagen, men daggpunkten håller i sig hela kvällen, och innerstadens kvarter ger tillbaka efter mörkrets inbrott det betongen tog upp under dagen. Så snart mätvärdena kommer in placerar den här rankingen Bangkok, Nonthaburi, Hat Yai, Pattaya och fler efter hur tryckande luften känns."
   },
   "mugginess-usa": {
     "title": "Tryckande luft i USA — fuktighetsranking live",

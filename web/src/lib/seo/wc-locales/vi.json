@@ -359,6 +359,14 @@
     "leadCity": "Đợt khô hạn dài nhất Chile đang diễn ra tại {city}, {value} ngày kể từ trận mưa ra trò gần nhất. Không nước nào trải dốc lượng mưa dài như vậy: ở phía bắc, Atacama có thể mấy năm mới có một trận mưa, Santiago trông vào dăm ba front mùa đông, còn Valdivia nhận hơn hai mét mỗi năm, nên hai tuần không mưa là chuyện thường ở đầu này bản đồ mà đáng lo ở đầu kia. {count} thành phố xếp theo số ngày không mưa.",
     "leadEmpty": "Miền trung Chile thiếu hụt lượng mưa liên tục từ năm 2010, đợt hạn dài nhất trong lịch sử quan trắc, và các hồ chứa phía trên Santiago từ đó chưa đầy lại. Ngay khi có số liệu, bảng xếp hạng sẽ theo dõi đợt khô hiện tại theo từng thành phố, đếm số ngày kể từ milimét mưa cuối cùng."
   },
+  "dry-spell-india": {
+    "title": "Hạn hán ở Ấn Độ — bảng xếp hạng trực tiếp",
+    "label": "Ấn Độ",
+    "metaTitle": "Hạn hán ở Ấn Độ — nơi lâu chưa mưa nhất",
+    "metaDesc": "Bảng xếp hạng hạn hán trực tiếp cho Ấn Độ: nơi nào lâu chưa mưa nhất, từ sa mạc Thar và vùng khuất mưa của cao nguyên Deccan đến đồng bằng sông Hằng, cập nhật hằng giờ.",
+    "leadCity": "Đợt khô hạn dài nhất Ấn Độ đang diễn ra tại {city}, {value} ngày kể từ trận mưa ra trò gần nhất. Trong các tháng gió mùa, chỉ số này thật ra đang theo dõi quãng ngắt: rãnh gió mùa dịch lên phía bắc về chân dãy Himalaya, đồng bằng lặng mưa cả tuần hoặc hơn, và một quãng ngắt rơi đúng thời điểm gieo hạt là thứ biến một vụ bình thường thành một vụ mất mùa. {count} thành phố xếp theo số ngày không mưa.",
+    "leadEmpty": "Mùa hè năm 2016, thị xã Latur ở vùng Marathwada phải chở nước uống bằng tàu hỏa, sau khi hai mùa gió mùa yếu liên tiếp làm cạn các hồ chứa của cao nguyên Deccan. Ngay khi có số liệu, bảng xếp hạng sẽ theo dõi đợt khô hiện tại theo từng thành phố, đếm số ngày kể từ milimét mưa cuối cùng."
+  },
   "dry-spell-iran": {
     "title": "Đợt khô hạn ở Iran — Bảng xếp hạng trực tiếp",
     "label": "Iran",
@@ -574,6 +582,22 @@
     "metaDesc": "Bảng xếp hạng tầm nhìn xa trực tiếp cho nước Ý, nơi sương mù mùa đông ở đồng bằng sông Po dày đặc tới mức phải đóng đường cao tốc: các thành phố sắp theo mù mịt nhất trước, làm mới mỗi giờ.",
     "leadCity": "Đồng bằng sông Po nhốt không khí ẩm giữa dãy Alps và dãy Apennines nhiều ngày liền, từ Torino qua Milano và Bologna tới các đầm phá vùng Veneto. Lúc này tầm nhìn xa thấp nhất nước Ý thuộc về {city}, chỉ còn {valueKm} km, và {count} thành phố được xếp hạng bên dưới, sắp lại mỗi giờ.",
     "leadEmpty": "Sương mù len vào đồng bằng sông Po sâu tới đâu hôm nay — xa tới Torino, hay chỉ tới vùng Veneto? Khi có số liệu tầm nhìn xa, bảng xếp hạng này sẽ đặt Milano, Bologna, Torino, Venezia và Parma vào thứ tự, mù mịt nhất lên trước."
+  },
+  "fog-namibia": {
+    "title": "Sương mù ở Namibia — Bảng xếp hạng tầm nhìn xa trực tiếp",
+    "label": "Namibia",
+    "metaTitle": "Sương mù ở Namibia — tầm nhìn xa thấp nhất ngay lúc này",
+    "metaDesc": "Namibia đang chìm trong sương mù ở đâu: bảng xếp hạng tầm nhìn xa trực tiếp từ vịnh Walvis dọc Bờ biển Xương trắng, sắp lại mỗi giờ.",
+    "leadCity": "Tầm nhìn xa tại {city} đã giảm còn {valueKm} km, thấp nhất toàn Namibia trong giờ này. Dòng biển lạnh Benguela làm nguội khối khí trên sa mạc Namib đến mức ngưng tụ, và dải sương hình thành tiến vào đất liền hàng chục ki-lô-mét chỉ trong một đêm — nguồn nước duy nhất mà các cồn cát trông cậy được, cũng là lý do bọ cánh cứng ở đây uống nước từ chính lưng mình — cho tới khi nắng xua tan; {count} địa điểm mù mịt nhất được liệt kê bên dưới, dựng lại mỗi giờ.",
+    "leadEmpty": "Hôm nay sương mù bám lại ven biển ở vịnh Walvis và Swakopmund hay đã tràn vào nội địa qua các cồn cát? Khi có số liệu tầm nhìn xa, bảng xếp hạng này sẽ sắp Walvis Bay, Swakopmund, Lüderitz, Henties Bay và Windhoek từ mù mịt nhất trở lên."
+  },
+  "fog-peru": {
+    "title": "Sương mù ở Peru — Bảng xếp hạng tầm nhìn xa trực tiếp",
+    "label": "Peru",
+    "metaTitle": "Sương mù ở Peru — tầm nhìn xa thấp nhất ngay lúc này",
+    "metaDesc": "Peru đang chìm trong sương mù ở đâu: bảng xếp hạng tầm nhìn xa trực tiếp từ Lima tới sa mạc phía bắc, sắp lại mỗi giờ.",
+    "leadCity": "Tầm nhìn xa tại {city} đã giảm còn {valueKm} km, thấp nhất toàn Peru trong giờ này. Từ tháng Năm đến tháng Mười Một, dòng biển lạnh Humboldt giữ một nắp mây tầng trên vùng duyên hải: đó là garúa, thứ làm Lima xám xịt hàng tháng trời và tưới đẫm các đồi lomas mà gần như không hề mưa. {count} địa điểm mù mịt nhất được liệt kê bên dưới, dựng lại mỗi giờ.",
+    "leadEmpty": "Hôm nay garúa nằm trên Lima hay đã dạt lên phía bắc về Trujillo và Chiclayo? Khi có số liệu tầm nhìn xa, bảng xếp hạng này sẽ sắp Lima, Callao, Trujillo, Chimbote và Ica từ mù mịt nhất trở lên."
   },
   "fog-uae": {
     "title": "Sương mù ở UAE — Bảng xếp hạng tầm nhìn xa trực tiếp",
@@ -1712,12 +1736,12 @@
     "leadEmpty": "Ấn Độ đang oi bức nhất nơi đâu — các bờ biển hay đồng bằng sông Hằng? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Mumbai, Kolkata, Chennai, Kochi và nhiều nơi khác theo điểm sương."
   },
   "mugginess-japan": {
-    "title": "Oi bức ở Nhật Bản — Bảng xếp hạng độ ẩm trực tiếp",
+    "title": "Oi bức ở Nhật Bản — bảng xếp hạng điểm sương trực tiếp",
     "label": "Nhật Bản",
-    "metaTitle": "Oi bức ở Nhật Bản — nơi không khí ngột ngạt nhất trực tiếp",
-    "metaDesc": "Bảng xếp hạng oi bức trực tiếp của Nhật Bản: nơi không khí ngột ngạt nhất ngay lúc này, tính theo điểm sương, cập nhật mỗi giờ.",
-    "leadCity": "Nơi oi bức nhất Nhật Bản hiện giờ là {city}, với điểm sương {value} °C. Suốt mùa hè ẩm dính của Nhật, bảng xếp hạng trực tiếp này liệt kê {count} thành phố có không khí ngột ngạt nhất, cập nhật mỗi giờ.",
-    "leadEmpty": "Nhật Bản đang oi bức nhất ở đâu — đồng bằng Kanto hay miền tây? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Tokyo, Osaka, Nagoya, Fukuoka và nhiều nơi khác theo điểm sương."
+    "metaTitle": "Oi bức ở Nhật Bản — nơi không khí nặng nhất",
+    "metaDesc": "Bảng xếp hạng điểm sương trực tiếp cho Nhật Bản: nơi nào không khí ngột ngạt nhất lúc này, từ mùa mưa tsuyu đến những đêm cuối hè được biển giữ ấm, cập nhật hằng giờ.",
+    "leadCity": "Không nơi nào ở Nhật Bản không khí nặng như {city} lúc này, với điểm sương {value} °C. Xứ này oi vì bị biển vây quanh: áp cao Thái Bình Dương đẩy khối khí bão hòa đi lên phía bắc ngang dòng Kuroshio, và ngay cả bờ biển Nhật Bản, nơi gió föhn làm khô không khí khi vượt núi, cũng bị dòng Tsushima ấm khép lại những đêm oi. {count} thành phố, sắp lại mỗi giờ.",
+    "leadEmpty": "Việc tiếng Nhật có riêng từ mushiatsui bên cạnh atsui là có lý do: thứ khiến người ta mất ngủ trong tháng Tám ở Nhật là điểm sương chứ không phải nhiệt kế, và biển giữ nó ở mức cao rất lâu sau khi mùa mưa tsuyu kết thúc. Ngay khi có số liệu, bảng xếp hạng sẽ đặt Tokyo, Osaka, Nagoya, Fukuoka và nhiều nơi khác theo mức nặng của không khí."
   },
   "mugginess-panama": {
     "title": "Không khí oi bức ở Panama — Xếp hạng điểm sương trực tiếp",
@@ -1726,6 +1750,14 @@
     "metaDesc": "Bảng xếp hạng điểm sương trực tiếp của Panama: nơi không khí ngột ngạt nhất ngay lúc này, từ bờ vịnh Panama tới vùng thấp Azuero, cập nhật mỗi giờ.",
     "leadCity": "Không khí Panama nặng nề nhất ở {city}, với điểm sương {value} °C. Điểm sương đo lượng ẩm mà không khí thực sự chứa — cái cảm giác nhớp nháp mà độ ẩm tương đối giấu đi — và nó chỉ dịu khi gió mậu dịch mùa khô quét qua vùng Arco Seco. Bảng xếp hạng này gồm {count} thành phố oi bức nhất, cập nhật mỗi giờ.",
     "leadEmpty": "Bờ nào cảm thấy nặng nề hơn — bờ vịnh Panama hay vùng thấp Azuero khô hơn? Ngay khi có số liệu, bảng xếp hạng này sẽ sắp Thành phố Panama, Chitré, Las Tablas, Aguadulce và Penonomé theo điểm sương."
+  },
+  "mugginess-philippines": {
+    "title": "Oi bức ở Philippines — bảng xếp hạng điểm sương trực tiếp",
+    "label": "Philippines",
+    "metaTitle": "Oi bức ở Philippines — nơi không khí nặng nhất",
+    "metaDesc": "Bảng xếp hạng điểm sương trực tiếp cho Philippines: nơi nào không khí ngột ngạt nhất lúc này, từ những tháng habagat đến quãng dễ thở của amihan, cập nhật hằng giờ.",
+    "leadCity": "Không nơi nào ở Philippines không khí nặng như {city} lúc này, với điểm sương {value} °C. Biển quanh quần đảo giữ mức gần thân nhiệt suốt năm, nên không khí đến nơi đã bão hòa và điểm sương gần như không nhúc nhích; thứ thay đổi là ngọn gió mang nó đi — habagat kéo khối khí bão hòa từ Biển Đông vào, còn amihan là mùa duy nhất trả lại cho Luzon những đêm thật sự khô hơn. {count} thành phố, sắp lại mỗi giờ.",
+    "leadEmpty": "PAGASA phát cảnh báo theo chỉ số nắng nóng chứ không theo nhiệt độ, bởi thứ đẩy người ta vào trong nhà là 34 °C đi kèm điểm sương quanh 25 °C. Ngay khi có số liệu, bảng xếp hạng sẽ đặt Manila, Cebu, Davao, Zamboanga và nhiều nơi khác theo mức ngột ngạt của không khí."
   },
   "mugginess-singapore": {
     "title": "Oi bức ở Singapore — Điểm sương trực tiếp",
@@ -1752,12 +1784,12 @@
     "leadEmpty": "Đêm nay nơi nào của Đài Loan bức bối nhất — đồng bằng Gia Nam hay bồn địa Đài Trung? Khi có số liệu điểm sương, bảng xếp hạng trực tiếp này sẽ sắp Cao Hùng, Đài Nam, Gia Nghĩa, Đài Trung và nhiều nơi khác theo độ nặng của không khí."
   },
   "mugginess-thailand": {
-    "title": "Oi bức ở Thái Lan — Bảng xếp hạng độ ẩm trực tiếp",
+    "title": "Oi bức ở Thái Lan — bảng xếp hạng điểm sương trực tiếp",
     "label": "Thái Lan",
-    "metaTitle": "Oi bức ở Thái Lan — nơi không khí ngột ngạt nhất trực tiếp",
-    "metaDesc": "Bảng xếp hạng oi bức trực tiếp của Thái Lan: nơi không khí ngột ngạt nhất ngay lúc này, tính theo điểm sương, từ Bangkok xuống miền nam, cập nhật mỗi giờ.",
-    "leadCity": "Nơi oi bức nhất Thái Lan hiện giờ là {city}, với điểm sương {value} °C. Trong không khí nhiệt đới ẩm dính từ Bangkok xuống miền nam, bảng xếp hạng trực tiếp này liệt kê {count} thành phố có không khí ngột ngạt nhất, cập nhật mỗi giờ.",
-    "leadEmpty": "Thái Lan đang oi bức nhất nơi đâu — Bangkok hay miền nam? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Bangkok, Nonthaburi, Hat Yai, Pattaya và nhiều nơi khác theo điểm sương."
+    "metaTitle": "Oi bức ở Thái Lan — nơi không khí nặng nhất",
+    "metaDesc": "Bảng xếp hạng điểm sương trực tiếp cho Thái Lan: nơi nào không khí ngột ngạt nhất lúc này, từ bán đảo chẳng bao giờ khô ráo đến mùa mát ở miền bắc, cập nhật hằng giờ.",
+    "leadCity": "Không nơi nào ở Thái Lan không khí nặng như {city} lúc này, với điểm sương {value} °C. Đất nước này xếp hai kiểu khí hậu ẩm lên cùng một tấm bản đồ: từ tháng Mười một, gió mùa đông bắc đưa khối khí lục địa khô lên miền bắc, Chiang Mai và Udon Thani về đêm mát thật sự, còn dải bán đảo nằm giữa hai vùng biển ấm thì chẳng bao giờ có được quãng nghỉ ấy. {count} thành phố, sắp lại mỗi giờ.",
+    "leadEmpty": "Những giờ khó chịu nhất ở Bangkok không phải là những giờ nóng nhất. Nhiệt độ đạt đỉnh vào đầu giờ chiều, nhưng điểm sương giữ nguyên suốt buổi tối, và các quận trung tâm sau khi trời tối lại trả về cái mà lớp bê tông đã hút vào cả ngày. Ngay khi có số liệu, bảng xếp hạng sẽ đặt Bangkok, Nonthaburi, Hat Yai, Pattaya và nhiều nơi khác theo mức nặng của không khí."
   },
   "mugginess-usa": {
     "title": "Oi bức ở Hoa Kỳ — Bảng xếp hạng độ ẩm trực tiếp",

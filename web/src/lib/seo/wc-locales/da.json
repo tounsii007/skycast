@@ -351,6 +351,14 @@
     "leadCity": "Chiles længste tørre periode kører i {city}: {value} døgn siden sidste rigtige regn. Intet andet land spænder nedbørsgradienten sådan ud: i nord kan der gå år mellem to byger i Atacama, Santiago hænger på en håndfuld vinterfronter, og Valdivia får over to meter om året — de samme to tørre uger er ligegyldige i den ene ende af kortet og alarmerende i den anden. {count} byer sorteret efter døgn uden regn.",
     "leadEmpty": "Det centrale Chile har haft nedbørsunderskud siden 2010, den længste tørke i måleserien, og magasinerne over Santiago er ikke fyldt siden. Så snart målingerne kommer ind, følger ranglisten den igangværende periode by for by og tæller døgnene siden sidste millimeter."
   },
+  "dry-spell-india": {
+    "title": "Tørke i Indien — live-rangliste",
+    "label": "Indien",
+    "metaTitle": "Tørke i Indien — den længste periode uden regn",
+    "metaDesc": "Live-rangliste over tørken i Indien: hvor der har gået længst uden regn, fra Thar og Deccans regnskygge til Ganges-sletten, opdateret hver time.",
+    "leadCity": "Indiens længste tørre periode kører i {city}: {value} døgn siden sidste rigtige regn. I monsunmånederne måler dette tal i virkeligheden opholdet: monsuntruget flytter sig nordpå mod Himalayas fod, sletten bliver stille i en uge eller mere, og et ophold på det forkerte tidspunkt i såkalenderen er det, der gør en almindelig sæson til en tabt. {count} byer sorteret efter døgn uden regn.",
+    "leadEmpty": "I sommeren 2016 fik byen Latur i Marathwada sit drikkevand leveret med tog, efter at to svage monsuner i træk havde tømt Deccans magasiner. Så snart målingerne kommer ind, følger ranglisten den igangværende periode by for by og tæller døgnene siden sidste millimeter."
+  },
   "dry-spell-iran": {
     "title": "Tørkeperiode i Iran — live rangliste",
     "label": "Iran",
@@ -566,6 +574,22 @@
     "metaDesc": "En live-sigtbarhedsrangliste for Italien, hvor Poslettens vintertåge er tæt nok til at lukke motorveje: byerne ordnet med den tågeste først, opdateret hver time.",
     "leadCity": "Ingen steder i Italien kan man se mindre end i {city} i øjeblikket, hvor sigtbarheden er nede på {valueKm} km. Posletten fanger den fugtige luft mellem Alperne og Apenninerne i dagevis, fra Torino over Milano og Bologna til lagunerne i Veneto, og {count} byer rangordnes nedenfor, sorteret på ny hver time.",
     "leadEmpty": "Hvor langt ind i Posletten når tågen i dag — helt til Torino eller kun til Veneto? Når sigtbarhedsmålingerne lander, placerer denne rangliste Milano, Bologna, Torino, Venedig og Parma i rækkefølge med den tætteste tåge først."
+  },
+  "fog-namibia": {
+    "title": "Tåge i Namibia — live-sigtbarhedsrangliste",
+    "label": "Namibia",
+    "metaTitle": "Tåge i Namibia — den dårligste sigtbarhed lige nu",
+    "metaDesc": "Hvor Namibia ligger i tæt tåge lige nu: en live-sigtbarhedsrangliste fra Walvis Bay op langs Skeletkysten, bygget om hver time.",
+    "leadCity": "Sigtbarheden er faldet til {valueKm} km ved {city}, den dårligste i hele Namibia denne time. Den kolde Benguelastrøm køler luften over Namib, til den kondenserer, og den tågebanke, der opstår, driver i løbet af natten snesevis af kilometer ind i landet — det eneste vand, klitterne kan regne med, og grunden til at billerne her drikker af deres egen ryg — indtil solen rydder den; de {count} tågeste steder står nedenfor, bygget om hver time.",
+    "leadEmpty": "Holder tågen sig i dag ved kysten i Walvis Bay og Swakopmund, eller er den trængt ind over klitterne? Når sigtbarhedsmålingerne ankommer, sorterer denne rangliste Walvis Bay, Swakopmund, Lüderitz, Henties Bay og Windhoek fra den tætteste tåge og op."
+  },
+  "fog-peru": {
+    "title": "Tåge i Peru — live-sigtbarhedsrangliste",
+    "label": "Peru",
+    "metaTitle": "Tåge i Peru — den dårligste sigtbarhed lige nu",
+    "metaDesc": "Hvor Peru ligger i tæt tåge lige nu: en live-sigtbarhedsrangliste fra Lima til ørkenen i nord, bygget om hver time.",
+    "leadCity": "Sigtbarheden er faldet til {valueKm} km ved {city}, den dårligste i hele Peru denne time. Fra maj til november holder den kolde Humboldtstrøm et låg af stratus over kysten: det er garúaen, der gør Lima grå i månedsvis og vander lomas-bakkerne, uden at det egentlig regner. De {count} tågeste steder står nedenfor, bygget om hver time.",
+    "leadEmpty": "Ligger garúaen over Lima i dag, eller er den trukket nordpå mod Trujillo og Chiclayo? Når sigtbarhedsmålingerne ankommer, sorterer denne rangliste Lima, Callao, Trujillo, Chimbote og Ica fra den tætteste tåge og op."
   },
   "fog-uae": {
     "title": "Tåge i De Forenede Arabiske Emirater — live-sigtbarhedsrangliste",
@@ -1696,12 +1720,12 @@
     "leadEmpty": "Hvor er der mest lummert i Indien lige nu — ved kysterne eller på Den Gangetiske Slette? Så snart målingerne ankommer, sorterer denne live-rangliste Mumbai, Kolkata, Chennai, Kochi og flere efter dugpunkt."
   },
   "mugginess-japan": {
-    "title": "Lummerhed i Japan — live-fugtighedsrangliste",
+    "title": "Lummert i Japan — live-rangliste over dugpunktet",
     "label": "Japan",
-    "metaTitle": "Lummerhed i Japan — hvor luften er mest trykkende live",
-    "metaDesc": "Live-lummerhedsrangliste for Japan: hvor luften føles mest trykkende lige nu, målt på dugpunkt, opdateret hver time.",
-    "leadCity": "Det lummereste sted i Japan lige nu er {city} med et dugpunkt på {value} °C. Gennem den klæge japanske sommer oplister denne live-rangliste de {count} byer, hvor luften er mest trykkende, opdateret hver time.",
-    "leadEmpty": "Hvor er der mest lummert i Japan lige nu — på Kanto-sletten eller mod vest? Så snart målingerne ankommer, sorterer denne live-rangliste Tokyo, Osaka, Nagoya, Fukuoka og flere efter dugpunkt."
+    "metaTitle": "Lummert i Japan — hvor luften føles tungest",
+    "metaDesc": "Live-rangliste over dugpunktet i Japan: hvor luften er mest trykkende lige nu, fra tsuyu-regnen til sensommernætterne, som havet holder lune, opdateret hver time.",
+    "leadCity": "Ingen steder i Japan føles luften så tung som i {city} lige nu, med et dugpunkt på {value} °C. Landet er lummert, fordi det er omsluttet: Stillehavshøjtrykket driver mættet luft nordpå hen over Kuroshio, og selv kysten mod Japanske Hav, hvor fønvinden tørrer luften på vej over bjergene, får nætterne lukket til igen af den varme Tsushimastrøm. {count} byer, sorteret på ny hver time.",
+    "leadEmpty": "At »mushiatsui« er et selvstændigt ord ved siden af »atsui«, har en grund: det, der gør en japansk august søvnløs, er dugpunktet og ikke termometeret, og havet holder det højt længe efter at tsuyu-regnen er forbi. Så snart målingerne kommer ind, placerer denne live-rangliste Tokyo, Osaka, Nagoya, Fukuoka og flere efter, hvor trykkende luften føles."
   },
   "mugginess-panama": {
     "title": "Lummer luft i Panama — live-dugpunktsrangliste",
@@ -1710,6 +1734,14 @@
     "metaDesc": "Live-dugpunktsrangliste for Panama: hvor luften føles mest trykkende lige nu, fra kysten ved Panamabugten til Azuero-lavlandet, opdateret hver time.",
     "leadCity": "Luften i Panama er tungest i {city} med et dugpunkt på {value} °C. Dugpunktet måler den fugt, luften i virkeligheden bærer — den klamme fornemmelse, som den relative luftfugtighed skjuler — og den letter først, når tørtidens passatvind fejer hen over Arco Seco. Denne rangliste dækker de {count} lummereste byer, opdateret hver time.",
     "leadEmpty": "Føles luften tungest ved Panamabugten eller i det tørrere Azuero-lavland? Så snart målingerne ankommer, sorterer denne rangliste Panama City, Chitré, Las Tablas, Aguadulce og Penonomé efter dugpunkt."
+  },
+  "mugginess-philippines": {
+    "title": "Lummert i Filippinerne — live-rangliste over dugpunktet",
+    "label": "Filippinerne",
+    "metaTitle": "Lummert i Filippinerne — hvor luften føles tungest",
+    "metaDesc": "Live-rangliste over dugpunktet i Filippinerne: hvor luften er mest trykkende lige nu, fra habagat-månederne til den lettelse, amihan giver, opdateret hver time.",
+    "leadCity": "Ingen steder i Filippinerne føles luften så tung som i {city} lige nu, med et dugpunkt på {value} °C. Havet omkring øgruppen holder sig næsten kropsvarmt året rundt, så luften kommer allerede mættet, og dugpunktet flytter sig knap nok — det, der skifter, er vinden, der bærer den: habagat trækker mættet luft ind fra Det Sydkinesiske Hav, mens amihan er den ene årstid, der giver Luzon virkelig tørrere nætter. {count} byer, sorteret på ny hver time.",
+    "leadEmpty": "PAGASA advarer om varmeindekset og ikke om temperaturen, for det er 34 °C med et dugpunkt omkring 25 °C, der driver folk indendørs. Så snart målingerne kommer ind, placerer denne live-rangliste Manila, Cebu, Davao, Zamboanga og flere efter, hvor trykkende luften føles."
   },
   "mugginess-singapore": {
     "title": "Lummerhed i Singapore — live-dugpunkt",
@@ -1736,12 +1768,12 @@
     "leadEmpty": "Hvilket hjørne af Taiwan føles mest trykkende i nat — Chianan-sletten eller Taichung-bassinet? Når dugpunktsmålingerne ankommer, sorterer denne live-rangliste Kaohsiung, Tainan, Chiayi, Taichung og flere efter, hvor tung luften er."
   },
   "mugginess-thailand": {
-    "title": "Lummerhed i Thailand — live-fugtighedsrangliste",
+    "title": "Lummert i Thailand — live-rangliste over dugpunktet",
     "label": "Thailand",
-    "metaTitle": "Lummerhed i Thailand — hvor luften er mest trykkende live",
-    "metaDesc": "Live-lummerhedsrangliste for Thailand: hvor luften føles mest trykkende lige nu, målt på dugpunkt, fra Bangkok til syd, opdateret hver time.",
-    "leadCity": "Det lummereste sted i Thailand lige nu er {city} med et dugpunkt på {value} °C. I den klæge tropeluft fra Bangkok til syd oplister denne live-rangliste de {count} byer, hvor luften er mest trykkende, opdateret hver time.",
-    "leadEmpty": "Hvor er der mest lummert i Thailand lige nu — i Bangkok eller i syd? Så snart målingerne ankommer, sorterer denne live-rangliste Bangkok, Nonthaburi, Hat Yai, Pattaya og flere efter dugpunkt."
+    "metaTitle": "Lummert i Thailand — hvor luften føles tungest",
+    "metaDesc": "Live-rangliste over dugpunktet i Thailand: hvor luften er mest trykkende lige nu, fra halvøen, der aldrig tørrer ud, til den kølige årstid i nord, opdateret hver time.",
+    "leadCity": "Ingen steder i Thailand føles luften så tung som i {city} lige nu, med et dugpunkt på {value} °C. Landet lægger to fugtklimaer på samme kort: fra november trækker nordøstmonsunen tør fastlandsluft ind over nord, og Chiang Mai og Udon Thani køler virkelig af efter mørkets frembrud, mens halvøen ligger mellem to varme have og aldrig får den pause. {count} byer, sorteret på ny hver time.",
+    "leadEmpty": "Bangkoks tungeste timer er ikke de varmeste. Varmen topper tidligt på eftermiddagen, men dugpunktet holder aftenen igennem, og de centrale kvarterer giver efter mørkets frembrud tilbage, hvad deres beton tog ind i løbet af dagen. Så snart målingerne kommer ind, placerer denne live-rangliste Bangkok, Nonthaburi, Hat Yai, Pattaya og flere efter, hvor trykkende luften føles."
   },
   "mugginess-usa": {
     "title": "Lummerhed i USA — live-fugtighedsrangliste",

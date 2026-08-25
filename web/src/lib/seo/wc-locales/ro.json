@@ -359,6 +359,14 @@
     "leadCity": "Cea mai lungă perioadă secetoasă din Chile se desfășoară la {city}: {value} zile de la ultima ploaie adevărată. Nicio altă țară nu își întinde astfel gradientul de ploaie: în nord, Atacama poate trece ani întregi între două averse, Santiago depinde de câteva fronturi de iarnă, iar Valdivia primește peste doi metri pe an — aceleași două săptămâni uscate sunt banale la un capăt al hărții și îngrijorătoare la celălalt. {count} orașe ordonate după zilele fără ploaie.",
     "leadEmpty": "Chile central acumulează un deficit de ploaie din 2010, cea mai lungă secetă din șirul său de măsurători, iar lacurile de acumulare de deasupra capitalei Santiago nu s-au mai umplut de atunci. De îndată ce sosesc măsurătorile, clasamentul urmărește perioada în curs oraș cu oraș, numărând zilele de la ultimul milimetru."
   },
+  "dry-spell-india": {
+    "title": "Secetă în India — clasament live",
+    "label": "India",
+    "metaTitle": "Secetă în India — cea mai lungă perioadă fără ploaie",
+    "metaDesc": "Clasament live al secetei pentru India: unde nu a mai plouat de cel mai mult timp, din Thar și din umbra de ploaie a Deccanului până în câmpia Gangelui, actualizat din oră în oră.",
+    "leadCity": "Cea mai lungă perioadă secetoasă din India se desfășoară la {city}: {value} zile de la ultima ploaie adevărată. În lunile musonului, acest indicator măsoară de fapt pauza: talvegul musonic urcă spre poalele Himalayei, câmpia amuțește o săptămână sau mai mult, iar o pauză în momentul nepotrivit din calendarul semănatului transformă un sezon obișnuit într-unul pierdut. {count} orașe ordonate după zilele fără ploaie.",
+    "leadEmpty": "În vara lui 2016, orașul Latur din Marathwada și-a primit apa potabilă cu trenul, după ce două musonuri slabe la rând goliseră lacurile de acumulare din Deccan. De îndată ce sosesc măsurătorile, clasamentul urmărește perioada în curs oraș cu oraș, numărând zilele de la ultimul milimetru."
+  },
   "dry-spell-iran": {
     "title": "Secetă în Iran — clasament live",
     "label": "Iran",
@@ -574,6 +582,22 @@
     "metaDesc": "Un clasament live al vizibilității pentru Italia, unde ceața de iarnă din Câmpia Padului este destul de deasă cât să închidă autostrăzi: orașele, cu cel mai cețos în frunte, actualizate orar.",
     "leadCity": "Nicăieri în Italia nu se vede mai puțin decât în {city} în acest moment, cu vizibilitatea coborâtă la {valueKm} km. Câmpia Padului ține aerul umed prins între Alpi și Apenini zile în șir, de la Torino prin Milano și Bologna până la lagunele venete, iar {count} orașe sunt clasate mai jos, reordonate din oră în oră.",
     "leadEmpty": "Cât de adânc intră ceața în Câmpia Padului astăzi — până la Torino sau doar în Veneto? Când sosesc măsurătorile de vizibilitate, acest clasament așază Milano, Bologna, Torino, Veneția și Parma în ordine, cu cea mai densă ceață în frunte."
+  },
+  "fog-namibia": {
+    "title": "Ceață în Namibia — clasament live al vizibilității",
+    "label": "Namibia",
+    "metaTitle": "Ceață în Namibia — cea mai scăzută vizibilitate acum",
+    "metaDesc": "Unde este Namibia învăluită în ceață chiar acum: un clasament live al vizibilității, de la Walvis Bay până pe Coasta Scheletelor, refăcut orar.",
+    "leadCity": "Vizibilitatea a coborât la {valueKm} km la {city}, cea mai slabă din toată Namibia în acest moment. Curentul rece Benguela răcește aerul deasupra Namibului până la condensare, iar banda de ceață astfel născută intră peste noapte zeci de kilometri în interior — singura apă pe care se pot bizui dunele și motivul pentru care gândacii de aici beau de pe propriul spate — până o risipește soarele; aici sunt clasate cele {count} localități cele mai cețoase, refăcute din oră în oră.",
+    "leadEmpty": "Astăzi ceața se ține pe coastă, la Walvis Bay și Swakopmund, sau a pătruns în interior peste dune? Odată sosite măsurătorile de vizibilitate, acest clasament ordonează Walvis Bay, Swakopmund, Lüderitz, Henties Bay și Windhoek, începând cu cea mai cețoasă."
+  },
+  "fog-peru": {
+    "title": "Ceață în Peru — clasament live al vizibilității",
+    "label": "Peru",
+    "metaTitle": "Ceață în Peru — cea mai scăzută vizibilitate acum",
+    "metaDesc": "Unde este Peru învăluit în ceață chiar acum: un clasament live al vizibilității, de la Lima până în deșertul din nord, refăcut din oră în oră.",
+    "leadCity": "Vizibilitatea a coborât la {valueKm} km la {city}, cea mai slabă din tot Peru în acest moment. Din mai până în noiembrie, curentul rece Humboldt ține deasupra coastei un capac de stratus: este garúa, care înnegurează Lima luni la rând și udă colinele lomas fără să plouă cu adevărat. Aici sunt clasate cele {count} localități cele mai cețoase, refăcute din oră în oră.",
+    "leadEmpty": "Astăzi garúa stă peste Lima sau a urcat spre Trujillo și Chiclayo? Odată sosite măsurătorile de vizibilitate, acest clasament ordonează Lima, Callao, Trujillo, Chimbote și Ica, începând cu cea mai cețoasă."
   },
   "fog-uae": {
     "title": "Ceață în Emiratele Arabe Unite — clasament live al vizibilității",
@@ -1712,12 +1736,12 @@
     "leadEmpty": "Unde este cea mai mare zăpușeală în India acum — coastele sau câmpia Gangelui? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Mumbai, Kolkata, Chennai, Kochi și altele după punctul de rouă."
   },
   "mugginess-japan": {
-    "title": "Zăpușeală în Japonia — clasament umiditate în timp real",
+    "title": "Zăpușeală în Japonia — clasament live al punctului de rouă",
     "label": "Japonia",
-    "metaTitle": "Zăpușeală în Japonia — unde aerul este cel mai apăsător acum",
-    "metaDesc": "Clasament în timp real al zăpușelii pentru Japonia: unde aerul se simte cel mai apăsător chiar acum, după punctul de rouă, actualizat din oră în oră.",
-    "leadCity": "Cel mai zăpușitor loc din Japonia chiar acum este {city}, cu un punct de rouă de {value} °C. Pe parcursul verii japoneze lipicioase, acest clasament în timp real listează cele {count} orașe unde aerul este cel mai apăsător, actualizat din oră în oră.",
-    "leadEmpty": "Unde este cea mai mare zăpușeală în Japonia acum — câmpia Kanto sau vestul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Tokyo, Osaka, Nagoya, Fukuoka și altele după punctul de rouă."
+    "metaTitle": "Zăpușeală în Japonia — unde apasă cel mai tare aerul",
+    "metaDesc": "Clasament live al punctului de rouă pentru Japonia: unde aerul este cel mai apăsător acum, de la ploile tsuyu la nopțile de sfârșit de vară pe care marea le ține calde, actualizat din oră în oră.",
+    "leadCity": "Nicăieri în Japonia aerul nu apasă mai tare decât la {city} chiar acum, cu un punct de rouă de {value} °C. Țara este înăbușitoare fiindcă este înconjurată: anticiclonul Pacificului împinge aer saturat spre nord peste curentul Kuroshio, iar chiar și coasta Mării Japoniei, unde föhnul usucă aerul trecând peste munți, își vede nopțile închise la loc de curentul cald Tsushima. {count} orașe, reordonate din oră în oră.",
+    "leadEmpty": "Faptul că «mushiatsui» este un cuvânt separat de «atsui» are un motiv: ce te ține treaz într-un august japonez este punctul de rouă, nu termometrul, iar marea îl ține sus mult după ce se termină ploile tsuyu. De îndată ce sosesc măsurătorile, clasamentul live așază Tokyo, Osaka, Nagoya, Fukuoka și altele după cât de apăsător este aerul."
   },
   "mugginess-panama": {
     "title": "Aer zăpușitor în Panama — clasament live al punctului de rouă",
@@ -1726,6 +1750,14 @@
     "metaDesc": "Clasament live al punctului de rouă pentru Panama: unde aerul se simte cel mai apăsător chiar acum, de la țărmul Golfului Panama până în zonele joase din Azuero, reîmprospătat în fiecare oră.",
     "leadCity": "Aerul Panamei este cel mai greu la {city}, cu un punct de rouă de {value} °C. Punctul de rouă măsoară umezeala pe care aerul o ține cu adevărat — senzația cleioasă pe care umiditatea relativă o ascunde — și slăbește doar când alizeele de sezon uscat mătură Arco Seco. Acest clasament acoperă cele mai zăpușitoare {count} orașe, reîmprospătat în fiecare oră.",
     "leadEmpty": "Care coastă se simte mai apăsătoare — țărmul Golfului Panama sau zonele joase, mai uscate, din Azuero? De îndată ce sosesc măsurătorile, acest clasament ordonează Panama City, Chitré, Las Tablas, Aguadulce și Penonomé după punctul de rouă."
+  },
+  "mugginess-philippines": {
+    "title": "Zăpușeală în Filipine — clasament live al punctului de rouă",
+    "label": "Filipine",
+    "metaTitle": "Zăpușeală în Filipine — unde apasă cel mai tare aerul",
+    "metaDesc": "Clasament live al punctului de rouă pentru Filipine: unde aerul este cel mai apăsător acum, de la lunile habagat până la răgazul adus de amihan, actualizat din oră în oră.",
+    "leadCity": "Nicăieri în Filipine aerul nu apasă mai tare decât la {city} chiar acum, cu un punct de rouă de {value} °C. Marea din jurul arhipelagului rămâne aproape la temperatura corpului tot anul, așa că aerul sosește deja încărcat, iar punctul de rouă abia se clintește; ce se schimbă este vântul care îl aduce — habagatul trage aer saturat dinspre Marea Chinei de Sud, în vreme ce amihanul este singurul anotimp care dăruiește insulei Luzon nopți cu adevărat mai uscate. {count} orașe, reordonate din oră în oră.",
+    "leadEmpty": "PAGASA avertizează pe indicele de căldură, nu pe temperatură, fiindcă cele 34 °C cu un punct de rouă în jur de 25 °C sunt cele care îi trimit pe oameni în casă. De îndată ce sosesc măsurătorile, clasamentul live așază Manila, Cebu, Davao, Zamboanga și altele după cât de apăsător este aerul."
   },
   "mugginess-singapore": {
     "title": "Zăpușeală în Singapore — punctul de rouă în timp real",
@@ -1752,12 +1784,12 @@
     "leadEmpty": "Ce colț al Taiwanului se simte cel mai înăbușitor în această seară — câmpia Chianan sau bazinul Taichung? Odată ce sosesc valorile punctului de rouă, acest clasament live ordonează Kaohsiung, Tainan, Chiayi, Taichung și altele după cât de greu este aerul."
   },
   "mugginess-thailand": {
-    "title": "Zăpușeală în Thailanda — clasament umiditate în timp real",
+    "title": "Zăpușeală în Thailanda — clasament live al punctului de rouă",
     "label": "Thailanda",
-    "metaTitle": "Zăpușeală în Thailanda — unde aerul este cel mai apăsător acum",
-    "metaDesc": "Clasament în timp real al zăpușelii pentru Thailanda: unde aerul se simte cel mai apăsător chiar acum, după punctul de rouă, de la Bangkok până în sud, actualizat din oră în oră.",
-    "leadCity": "Cel mai zăpușitor loc din Thailanda chiar acum este {city}, cu un punct de rouă de {value} °C. În aerul tropical lipicios de la Bangkok până în sud, acest clasament în timp real listează cele {count} orașe unde aerul este cel mai apăsător, actualizat din oră în oră.",
-    "leadEmpty": "Unde este cea mai mare zăpușeală în Thailanda acum — Bangkok sau sudul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Bangkok, Nonthaburi, Hat Yai, Pattaya și altele după punctul de rouă."
+    "metaTitle": "Zăpușeală în Thailanda — unde apasă cel mai tare aerul",
+    "metaDesc": "Clasament live al punctului de rouă pentru Thailanda: unde aerul este cel mai apăsător acum, de la peninsula care nu se usucă niciodată până la sezonul răcoros din nord, actualizat din oră în oră.",
+    "leadCity": "Nicăieri în Thailanda aerul nu apasă mai tare decât la {city} chiar acum, cu un punct de rouă de {value} °C. Țara suprapune două climate ale umezelii pe aceeași hartă: din noiembrie, musonul de nord-est aduce aer continental uscat peste nord, iar Chiang Mai și Udon Thani se răcoresc cu adevărat după lăsarea serii, în vreme ce peninsula, prinsă între două mări calde, nu primește niciodată acest răgaz. {count} orașe, reordonate din oră în oră.",
+    "leadEmpty": "Cele mai grele ore din Bangkok nu sunt cele mai fierbinți. Căldura culminează la începutul după-amiezii, dar punctul de rouă rezistă toată seara, iar cartierele centrale înapoiază noaptea ceea ce betonul lor a absorbit peste zi. De îndată ce sosesc măsurătorile, clasamentul live așază Bangkok, Nonthaburi, Hat Yai, Pattaya și altele după cât de apăsător este aerul."
   },
   "mugginess-usa": {
     "title": "Zăpușeală în Statele Unite — clasament umiditate în timp real",
@@ -1783,13 +1815,37 @@
     "leadCity": "Cu {value} grăunțe/m³, {city} poartă acum cea mai apăsătoare încărcătură de polen din Belgia. Vinovate sunt de obicei mesteacănul și gramineele, purtate dinspre ogoarele din Condroz și fânețele din valea Sambrei, înainte ca pădurile Ardenilor să adauge ce au ele. Valorile pentru toate cele {count} orașe se recalculează în fiecare oră.",
     "leadEmpty": "Polenul este mai apăsător în orașe sau afară, peste câmpuri? De îndată ce sosesc primele măsurători, Namur, Charleroi, Mons, Leuven și altele vor fi clasate începând cu încărcătura cea mai mare."
   },
+  "pollen-denmark": {
+    "title": "Polen în Danemarca — clasament live al concentrațiilor",
+    "label": "Danemarca",
+    "metaTitle": "Polen în Danemarca — cele mai apăsătoare concentrații live",
+    "metaDesc": "Clasament live al polenului pentru Danemarca: graminee, mesteacăn și ce aduce vântul peste strâmtori, oraș cu oraș și renumărat în fiecare oră.",
+    "leadCity": "{city} conduce clasamentul danez al polenului cu {value} grăunțe/m³. Nicăieri aici nu e departe până la marea liberă și nu există relief după care să te adăpostești, așa că vântul hotărăște mult: o bună parte din polenul de mesteacăn numărat într-o primăvară daneză n-a crescut niciodată în Danemarca, ci a intrat peste strâmtori din Suedia sau dinspre sud, din Germania. Gramineele stăpânesc vara, iar din august pelinul închide anul. Toate cele {count} orașe sunt renumărate în fiecare oră.",
+    "leadEmpty": "Plată, bătută de vânt și înconjurată de apă, Danemarca importă o bună parte din polenul pe care îl respiră. De îndată ce sosesc numărătorile, Copenhaga, Aarhus, Odense, Aalborg, Esbjerg, Randers și Roskilde vor fi ordonate aici de la cea mai apăsătoare încărcătură în jos."
+  },
+  "pollen-finland": {
+    "title": "Polen în Finlanda — clasament live al concentrațiilor",
+    "label": "Finlanda",
+    "metaTitle": "Polen în Finlanda — unde atinge vârful concentrația de mesteacăn",
+    "metaDesc": "Clasament live al polenului pentru Finlanda: sezonul nordic scurt și brusc și încărcăturile care vin cu vântul dinspre sud-est, actualizat în fiecare oră.",
+    "leadCity": "Cel mai apăsător polen al Finlandei stă acum deasupra orașului {city}, la {value} grăunțe/m³. Sezonul nordic începe târziu și apoi se comprimă: odată trecut dezghețul, arinul și mesteacănul pot urca de la nimic la vârf în câteva zile, fără urcușul lung și blând care, mai la sud, lasă timp de pregătire. Transportul la mare distanță cântărește aici mai mult decât aproape oriunde — un curent dinspre sud poate aduce polen de mesteacăn din țările baltice sau din Rusia cu zile înainte ca arborii finlandezi să se deschidă. Cele mai mari {count} valori sunt împrospătate în fiecare oră.",
+    "leadEmpty": "O primăvară nordică scurtă îi dă Finlandei un sezon de polen scurt și dur — iar în unii ani el sosește pe vânt înainte ca arborii țării să fie gata. De îndată ce sosesc numărătorile, Helsinki, Espoo, Tampere, Turku, Jyväskylä, Kuopio și Oulu vor fi ordonate aici de la cea mai apăsătoare încărcătură în jos."
+  },
   "pollen-france": {
-    "title": "Polen în Franța — clasament live al alergiilor",
+    "title": "Polen în Franța — clasament live al concentrațiilor",
     "label": "Franța",
-    "metaTitle": "Polen în Franța — unde concentrația este cea mai mare live",
-    "metaDesc": "Clasament live al polenului pentru Franța: unde încărcătura alergenică este cea mai mare în acest moment, dinspre valea Ronului spre exterior, actualizat din oră în oră.",
-    "leadCity": "Cea mai mare încărcătură de polen din Franța în acest moment este în {city}, cu {value} grăunțe/m³. De la valea Ronului până în sud-vest, acest clasament live enumeră cele {count} orașe cu cel mai mult polen, actualizate din oră în oră.",
-    "leadEmpty": "Unde este polenul cel mai ridicat în Franța acum — în valea Ronului sau în sud-vest? De îndată ce sosesc datele, acest clasament live ordonează după concentrația de polen orașe precum Lyon, Bordeaux, Toulouse, Paris și altele."
+    "metaTitle": "Polen în Franța — chiparos, mesteacăn și ambrozia Ronului",
+    "metaDesc": "Clasament live al polenului pentru Franța: trei sezoane suprapuse — chiparosul provensal, mesteacănul din nord și ambrozia coridorului Ronului — renumărate în fiecare oră.",
+    "leadCity": "{city} poartă în acest moment cea mai apăsătoare încărcătură de polen din Franța, {value} grăunțe/m³. Franța înseamnă de fapt trei sezoane alergice într-o singură țară: în Provence chiparosul umple aerul încă din februarie, în aprilie mesteacănul ia nordul și estul, iar din august ambrozia care a colonizat coridorul Ronului în jurul orașelor Lyon și Valence dă una dintre cele mai apăsătoare concentrații de sfârșit de vară din Europa occidentală. Toate cele {count} orașe sunt renumărate în fiecare oră.",
+    "leadEmpty": "Chiparos în Provence, mesteacăn în nord, ambrozie în josul Ronului: calendarul polenului francez rareori lasă o lună liniștită. De îndată ce sosesc numărătorile, Lyon, Valence, Paris, Bordeaux, Toulouse, Marsilia și altele vor fi ordonate aici de la cea mai apăsătoare încărcătură în jos."
+  },
+  "pollen-hungary": {
+    "title": "Polen în Ungaria — clasament live al ambroziei",
+    "label": "Ungaria",
+    "metaTitle": "Polen în Ungaria — unde concentrația de ambrozie e cea mai mare",
+    "metaDesc": "Clasament live al polenului pentru Ungaria: ce orașe din Câmpia Panonică și din bazinul carpatic poartă cea mai apăsătoare încărcătură acum, renumărate în fiecare oră.",
+    "leadCity": "Cu {value} grăunțe/m³, {city} poartă acum cea mai apăsătoare încărcătură de polen din Ungaria. Nicio altă țară din Europa nu trăiește cu ambrozia așa cum trăiește aceasta: marginile de ogor ale Câmpiei Panonice adăpostesc cele mai dese pâlcuri de ambrozie de pe continent, iar de la mijlocul lui august bazinul carpatic — o covată închisă de munți din toate părțile — ține încărcătura suspendată deasupra orașelor în loc să lase vântul s-o măture. Arinul și mesteacănul în martie și gramineele în iunie umplu restul calendarului. Cele {count} orașe cele mai afectate sunt renumărate în fiecare oră.",
+    "leadEmpty": "Sensibilizarea la ambrozie e mai răspândită în Ungaria decât aproape oriunde altundeva în Europa, iar câmpia care o crește începe să elibereze polen în august. De îndată ce sosesc numărătorile, Budapesta, Szeged, Kecskemét, Debrecen, Pécs, Győr și Miskolc vor fi ordonate aici de la cea mai apăsătoare încărcătură în jos."
   },
   "pollen-japan": {
     "title": "Polen în Japonia — clasament alergii în timp real",
@@ -1798,6 +1854,30 @@
     "metaDesc": "Clasament în timp real al polenului pentru Japonia: unde este cea mai mare încărcătură de febră de fân chiar acum, pe măsură ce polenul de cedru și chiparos atinge vârful, actualizat din oră în oră.",
     "leadCity": "Cea mai mare concentrație de polen din Japonia chiar acum este în {city}, la {value} grăunțe/m³. Pe măsură ce polenul de sugi (cedru) și hinoki (chiparos) mătură țara, acest clasament în timp real listează cele {count} orașe cu cel mai mult polen, actualizat din oră în oră.",
     "leadEmpty": "Unde este polenul cel mai puternic acum în Japonia — Kanto sau vestul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Tokyo, Osaka, Nagoya, Fukuoka și altele după concentrația de polen."
+  },
+  "pollen-norway": {
+    "title": "Polen în Norvegia — clasament live al concentrațiilor",
+    "label": "Norvegia",
+    "metaTitle": "Polen în Norvegia — unde concentrația e cea mai mare acum",
+    "metaDesc": "Clasament live al polenului pentru Norvegia: cum urcă sezonul mesteacănului pe versanții văilor și ce localități poartă cea mai apăsătoare încărcătură în acest moment.",
+    "leadCity": "Chiar acum {city} poartă cea mai apăsătoare încărcătură de polen din Norvegia, {value} grăunțe/m³. Altitudinea face aici ceea ce latitudinea face în altă parte: mesteacănul înflorește întâi în fundul Oslofjordului, apoi urcă versanții săptămână după săptămână, astfel încât o localitate de la apă poate să-și fi trecut vârful în timp ce un sat aflat cu câteva sute de metri mai sus în aceeași vale încă nu a pornit. În brâul de mesteacăn de munte din nord sezonul se întinde până în iulie. Cele {count} localități cele mai lovite sunt recalculate în fiecare oră.",
+    "leadEmpty": "În Norvegia sezonul polenului se măsoară la fel de mult în metri de altitudine cât în săptămâni de calendar. De îndată ce sosesc măsurătorile, Oslo, Drammen, Kristiansand, Stavanger, Bergen, Trondheim și Tromsø vor fi ordonate aici de la cea mai apăsătoare încărcătură în jos."
+  },
+  "pollen-poland": {
+    "title": "Polen în Polonia — clasament live al concentrațiilor",
+    "label": "Polonia",
+    "metaTitle": "Polen în Polonia — cele mai mari concentrații oraș cu oraș",
+    "metaDesc": "Clasament live al polenului pentru Polonia: mesteacăn, graminee și vântul continental care adaugă la amândouă, oraș cu oraș și actualizat în fiecare oră.",
+    "leadCity": "Cel mai apăsător polen al Poloniei stă acum deasupra orașului {city}, la {value} grăunțe/m³. E un sezon de câmpie și merge repede: alunul și arinul deschid în februarie, mesteacănul ia toată țara în două săptămâni de aprilie, iar gramineele țin câmpiile Mazoviei și ale Poloniei Mari până spre sfârșitul lui iunie. Fiindcă spre est nu stă nimic în cale, un curent continental poate așeza polen de mesteacăn adus de dincolo de graniță peste ceea ce eliberează deja copacii locali. Cele mai mari {count} valori sunt împrospătate în fiecare oră.",
+    "leadEmpty": "Primăvara poloneză vine dintr-o dată, iar mesteacănul vine odată cu ea. De îndată ce trec numărătorile, Varșovia, Cracovia, Łódź, Wrocław, Poznań, Gdańsk și Lublin vor fi ordonate aici de la cea mai apăsătoare încărcătură de polen în jos."
+  },
+  "pollen-sweden": {
+    "title": "Polen în Suedia — clasament live al sezonului de mesteacăn",
+    "label": "Suedia",
+    "metaTitle": "Polen în Suedia — unde concentrația de mesteacăn e cea mai mare",
+    "metaDesc": "Clasament live al polenului pentru Suedia: valul de mesteacăn care urcă din Scania spre Norrland, oraș cu oraș, renumărat în fiecare oră.",
+    "leadCity": "{city} poartă în acest moment cea mai apăsătoare încărcătură de polen din Suedia, {value} grăunțe/m³. Nicio specie nu hotărăște sezonul suedez ca mesteacănul, iar țara e destul de lungă încât același val de înflorire să aibă nevoie de vreo șase săptămâni ca să ajungă din Scania în pădurile de mesteacăn din Norrland — sudul poate fi încheiat în timp ce nordul nici n-a început. Gramineele urmează până la miezul verii, iar un curent dinspre sud peste Marea Baltică poate livra o încărcătură care n-a crescut niciodată aici. Cele mai mari {count} valori sunt reordonate în fiecare oră.",
+    "leadEmpty": "Sezonul polenului suedez călătorește spre nord, așa că unde lovește cel mai tare ține la fel de mult de săptămână ca de loc. De îndată ce sosesc numărătorile, Malmö, Göteborg, Stockholm, Uppsala, Örebro, Sundsvall și Umeå vor fi ordonate aici de la cea mai apăsătoare încărcătură în jos."
   },
   "pollen-uk": {
     "title": "Polen în Regatul Unit — clasament alergii în timp real",
@@ -2368,12 +2448,12 @@
     "leadEmpty": "Unde sunt nopțile cele mai calde în Emirate chiar acum — pe coasta umedă a Golfului sau în deșertul din interior? Imediat ce sosesc măsurătorile, acest clasament live ordonează Dubai, Abu Dhabi, Sharjah, Al Ain și altele după minima nopții."
   },
   "uv-index-australia": {
-    "title": "Indicele UV în Australia — clasament live",
+    "title": "Soarele Australiei — clasament live al indicelui UV",
     "label": "Australia",
-    "metaTitle": "Indicele UV în Australia — unde soarele este cel mai puternic live",
-    "metaDesc": "Clasament live al UV pentru Australia: unde soarele este cel mai puternic în acest moment, din nordul tropical până în interior, actualizat din oră în oră.",
-    "leadCity": "Cel mai puternic UV din Australia în acest moment este în {city}, la UV {value}. Sub soarele necruțător al Australiei, din nordul tropical până în interior, acest clasament live enumeră cele {count} orașe cu cel mai ridicat UV, actualizate din oră în oră.",
-    "leadEmpty": "Unde este UV-ul cel mai puternic în Australia acum — în nordul tropical sau în interior? De îndată ce sosesc datele, acest clasament live ordonează după indicele UV orașe precum Darwin, Brisbane, Perth, Alice Springs și altele."
+    "metaTitle": "Indicele UV în Australia — unde arde soarele cel mai tare",
+    "metaDesc": "Clasament UV live pentru Australia: de ce soarele verii australe măsoară mai sus decât cel european și ce orașe stau sub radiația cea mai intensă.",
+    "leadCity": "Cea mai tăioasă radiație ultravioletă a Australiei stă în acest moment deasupra orașului {city}, UV {value}. Aici se adună trei lucruri: vara australă cade în săptămânile în care Pământul e cel mai aproape de Soare, coloana de ozon de deasupra acestei emisfere e mai subțire decât cea de deasupra Europei, iar aerul venit din interiorul continentului nu poartă aproape deloc ceață industrială care să împrăștie radiația. Cele mai mari {count} valori sunt reordonate în fiecare oră.",
+    "leadEmpty": "Australia își măsoară soarele în minute până la arsură, nu în ore de strălucire. De îndată ce sosesc măsurătorile, Darwin, Cairns, Brisbane, Perth, Alice Springs și celelalte vor fi ordonate aici după indicele UV, cel mai dur în frunte."
   },
   "uv-index-bolivia": {
     "title": "UV la altitudine în Bolivia — clasament live",
@@ -2384,12 +2464,12 @@
     "leadEmpty": "Puține locuri locuite stau la fel de sus ca altiplanoul bolivian, iar deasupra Cordilierei Occidentale a mai rămas și mai puțin aer care să tocească soarele. El Alto, La Paz, Potosí, Sucre și Tarija umplu această pagină de îndată ce încep măsurătorile, cu soarele cel mai aprig în frunte."
   },
   "uv-index-chile": {
-    "title": "Indice UV în Chile — clasament în timp real",
+    "title": "Indicele UV în Chile — de la Atacama la Magallanes",
     "label": "Chile",
-    "metaTitle": "Indice UV în Chile — unde soarele este cel mai puternic acum",
-    "metaDesc": "Clasament în timp real al indicelui UV pentru Chile: unde soarele este cel mai puternic chiar acum — printre cele mai mari valori UV de pe Pământ, dinspre Atacama spre sud — actualizat din oră în oră.",
-    "leadCity": "Cel mai puternic UV din Chile chiar acum este în {city}, la UV {value}. Sub soarele intens al Anzilor și al deșertului Atacama — printre cele mai mari valori UV de pe Pământ — acest clasament în timp real listează cele {count} locuri cu cel mai ridicat UV, actualizat din oră în oră.",
-    "leadEmpty": "Unde este UV-ul cel mai puternic în Chile acum — Atacama sau valea centrală? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Antofagasta, Santiago, La Serena, Arica și altele după indicele UV."
+    "metaTitle": "Indicele UV în Chile — cel mai puternic soare din Atacama spre sud",
+    "metaDesc": "Clasament UV live pentru Chile: în nord cea mai mare radiație ultravioletă măsurată vreodată la sol, în extremul sud gaura de ozon — verificat în fiecare oră.",
+    "leadCity": "Chile se întinde pe mai bine de 4000 km de latitudine, iar chiar acum {city} stă sub cel mai puternic soare dintre toate, la un indice UV de {value}. Atacama deține cea mai mare radiație ultravioletă măsurată vreodată la suprafața Pământului: altitudine, un cer aproape fără nori și un aer atât de uscat încât aproape nimic nu mai rămâne ca să absoarbă radiația. Departe în sud lucrează mecanismul invers — primăvara, gaura de ozon antarctică poate să treacă peste Magallanes și să ridice valorile acolo unde nimeni nu se așteaptă. Cele mai puternice {count} valori sunt reordonate în fiecare oră.",
+    "leadEmpty": "De la altiplano până la strâmtoarea Magellan, Chile străbate aproape orice regim ultraviolet care există. În clipa în care încep măsurătorile, Arica, Iquique, Antofagasta, La Serena, Santiago și Punta Arenas vor fi ordonate aici după indicele UV, cel mai dur în frunte."
   },
   "uv-index-ecuador": {
     "title": "Soarele ecuatorial în Ecuador — indice UV live",
@@ -2400,12 +2480,20 @@
     "leadEmpty": "Cât de tare lucrează soarele deasupra sierrei astăzi? De îndată ce sosesc măsurătorile, această pagină live ordonează Quito, Ambato, Riobamba, Cuenca, Loja și alte orașe după indicele UV, cu cel mai puternic în frunte."
   },
   "uv-index-new-zealand": {
-    "title": "Indicele UV în Noua Zeelandă — clasament live",
+    "title": "Soarele Noii Zeelande în aer curat — indice UV live",
     "label": "Noua Zeelandă",
-    "metaTitle": "Indicele UV în Noua Zeelandă — unde soarele este cel mai puternic live",
-    "metaDesc": "Clasament live al UV pentru Noua Zeelandă: unde soarele este cel mai puternic în acest moment — printre cele mai ridicate valori UV din lume — actualizat din oră în oră.",
-    "leadCity": "Cel mai puternic UV din Noua Zeelandă în acest moment este în {city}, la UV {value}. Sub un soare printre cele mai limpezi și mai intense de pe Pământ, acest clasament live enumeră cele {count} locuri cu cel mai ridicat UV, actualizate din oră în oră.",
-    "leadEmpty": "Unde este UV-ul cel mai puternic în Noua Zeelandă acum — în nord sau în sudul alpin? De îndată ce sosesc datele, acest clasament live ordonează după indicele UV localități precum Auckland, Christchurch, Napier, Nelson și altele."
+    "metaTitle": "Indicele UV în Noua Zeelandă — cel mai puternic soare, oraș cu oraș",
+    "metaDesc": "Clasament UV live pentru Noua Zeelandă: aer curat dinspre Oceanul Antarctic, un strat de ozon mai subțire și altitudine alpină, oraș cu oraș, verificat în fiecare oră.",
+    "leadCity": "{city} poartă chiar acum cea mai puternică radiație ultravioletă din Noua Zeelandă, la un indice UV de {value}. Vârfurile de vară stau aici cu mult peste ceea ce măsoară aceeași latitudine în Europa, iar motivul e ceea ce lipsește: Oceanul Antarctic livrează aer aproape lipsit de aerosoli, stratul de ozon de deasupra e mai subțire, iar în Alpii Sudici altitudinea și zăpada trimit înapoi o a doua doză de jos. Cele mai mari {count} valori stau aici și sunt reordonate în fiecare oră.",
+    "leadEmpty": "Aerul curat e motivul pentru care soarele mușcă atât de tare aici — între Marea Tasmaniei și Pacific e puțin praf sau ceață care să-l domolească. De îndată ce sosesc măsurătorile, Auckland, Napier, Nelson, Christchurch, Queenstown și altele vor fi ordonate după indicele UV, cel mai puternic în frunte."
+  },
+  "uv-index-peru": {
+    "title": "UV în Anzii peruani — indice live",
+    "label": "Peru",
+    "metaTitle": "Indicele UV în Peru — soarele sierrei în clasament live",
+    "metaDesc": "Clasament UV live pentru Peru: cu cât lucrează mai apăsat soarele peste 3000 m decât pe coasta învăluită în ceață, oraș cu oraș, reverificat în fiecare oră.",
+    "leadCity": "{city} se află acum sub cea mai puternică radiație ultravioletă din Peru, la un indice UV de {value}. Țara e destul de aproape de ecuator încât soarele de amiază să stea aproape la verticală în fiecare lună a anului, iar sierra mai ia pe deasupra o treime din atmosferă: Cusco, Juliaca și Puno stau peste 3300 m, în aer rarefiat și uscat, cu câmpuri de zăpadă care trimit radiația înapoi în sus. Pe coastă, garúa — pătura de stratus care ține Lima cenușie luni la rând — e singurul lucru care îi tocește vârful cu adevărat. Cele mai mari {count} valori sunt reordonate în fiecare oră.",
+    "leadEmpty": "Peru adăpostește trei sori diferiți: o coastă sub nori, o sierra unde se termină aerul și Amazonia în est. De îndată ce sosesc măsurătorile, Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima și Iquitos vor fi ordonate aici după indicele UV, cel mai puternic în frunte."
   },
   "uv-index-south-africa": {
     "title": "Indice UV în Africa de Sud — clasament în timp real",

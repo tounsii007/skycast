@@ -359,6 +359,14 @@
     "leadCity": "Chiles längste Trockenphase läuft derzeit in {city}: {value} Tage seit dem letzten nennenswerten Regen. Kein Land legt sein Regengefälle so aus wie dieses: In der Atacama im Norden können Jahre zwischen zwei Schauern liegen, Santiago wartet auf eine Handvoll Winterfronten, und Valdivia bekommt über zwei Meter im Jahr — dieselben zwei trockenen Wochen sind am einen Ende der Karte belanglos und am anderen alarmierend. {count} Städte nach Tagen ohne Regen.",
     "leadEmpty": "Zentralchile fährt seit 2010 ein Regendefizit, die längste Dürre seiner Messreihe, und die Stauseen oberhalb von Santiago haben sich seither nicht wieder gefüllt. Sobald Messwerte vorliegen, verfolgt dieses Ranking die laufende Trockenphase Stadt für Stadt und zählt die Tage seit dem letzten Millimeter."
   },
+  "dry-spell-india": {
+    "title": "Trockenheit in Indien — Live-Ranking",
+    "label": "Indien",
+    "metaTitle": "Trockenheit in Indien — die längste Zeit ohne Regen",
+    "metaDesc": "Live-Ranking der Trockenheit in Indien: Wo es am längsten nicht geregnet hat, von der Thar und dem Regenschatten des Dekkan bis in die Gangesebene, stündlich aktualisiert.",
+    "leadCity": "Indiens längste Trockenphase läuft derzeit in {city}: {value} Tage seit dem letzten nennenswerten Regen. In den Monsunmonaten misst diese Kennzahl in Wahrheit die Monsunpause: Die Monsunrinne wandert nach Norden zum Himalaya-Vorland, über der Ebene bleibt es eine Woche und länger still — und eine Pause zum falschen Zeitpunkt im Aussaatkalender macht aus einer normalen Saison eine verlorene. {count} Städte nach Tagen ohne Regen.",
+    "leadEmpty": "Im Sommer 2016 bekam die Stadt Latur in Marathwada ihr Trinkwasser per Zug geliefert, nachdem zwei schwache Monsune hintereinander die Stauseen des Dekkan geleert hatten. Sobald Messwerte vorliegen, verfolgt dieses Ranking die laufende Trockenphase Stadt für Stadt und zählt die Tage seit dem letzten Millimeter."
+  },
   "dry-spell-iran": {
     "title": "Trockenphase im Iran — Live-Rangliste",
     "label": "Iran",
@@ -574,6 +582,22 @@
     "metaDesc": "Ein Live-Sichtweiten-Ranking für Italien, wo der Winternebel der Po-Ebene dicht genug für Autobahnsperrungen ist: Städte trübste zuerst, stündlich aktualisiert.",
     "leadCity": "Nirgendwo in Italien reicht der Blick derzeit so wenig weit wie in {city}, wo die Sichtweite auf {valueKm} km gesunken ist. Die Po-Ebene hält feuchte Luft tagelang zwischen Alpen und Apennin fest, von Turin über Mailand und Bologna bis zu den Lagunen Venetiens, und {count} Städte stehen unten im Ranking, stündlich neu sortiert.",
     "leadEmpty": "Wie weit reicht der Nebel heute in die Po-Ebene hinein — bis Turin oder nur bis Venetien? Wenn Sichtweiten eintreffen, reiht dieses Ranking Mailand, Bologna, Turin, Venedig und Parma, der dichteste Nebel zuerst."
+  },
+  "fog-namibia": {
+    "title": "Nebel in Namibia — Live-Sichtweiten-Ranking",
+    "label": "Namibia",
+    "metaTitle": "Nebel in Namibia — die geringsten Sichtweiten jetzt",
+    "metaDesc": "Wo Namibia gerade im Nebel liegt: ein Live-Sichtweiten-Ranking von der Walvis Bay die Skelettküste hinauf, stündlich neu sortiert.",
+    "leadCity": "Die Sichtweite ist in {city} auf {valueKm} km gefallen, der niedrigste Wert in ganz Namibia. Der kalte Benguelastrom kühlt die Luft über der Namib, bis sie kondensiert, und die Nebelbank zieht über Nacht Dutzende Kilometer landeinwärts — das einzige Wasser, auf das die Dünen zählen können, und der Grund, warum die Käfer hier von ihrem eigenen Rücken trinken —, bis die Sonne sie auflöst. Die {count} trübsten Orte stehen unten, stündlich neu aufgebaut.",
+    "leadEmpty": "Hält sich der Nebel heute an der Küste bei Walvis Bay und Swakopmund, oder ist er landeinwärts über die Dünen geschoben? Sobald Sichtweiten vorliegen, ordnet dieses Ranking Walvis Bay, Swakopmund, Lüderitz, Henties Bay und Windhoek, der trübste Ort zuerst."
+  },
+  "fog-peru": {
+    "title": "Nebel in Peru — Live-Sichtweiten-Ranking",
+    "label": "Peru",
+    "metaTitle": "Nebel in Peru — die geringsten Sichtweiten jetzt",
+    "metaDesc": "Wo Peru gerade im Nebel liegt: ein Live-Sichtweiten-Ranking von Lima bis in die Wüste des Nordens, stündlich neu sortiert.",
+    "leadCity": "Die Sichtweite ist in {city} auf {valueKm} km gefallen, der niedrigste Wert in ganz Peru. Von Mai bis November hält der kalte Humboldtstrom einen Stratusdeckel über der Küste — die Garúa, die Lima monatelang grau färbt und die Lomas-Hügel bewässert, ohne je richtig zu regnen. Die {count} trübsten Orte stehen unten, stündlich neu aufgebaut.",
+    "leadEmpty": "Liegt die Garúa heute über Lima, oder ist sie nach Norden Richtung Trujillo und Chiclayo gezogen? Sobald Sichtweiten vorliegen, ordnet dieses Ranking Lima, Callao, Trujillo, Chimbote und Ica, der trübste Ort zuerst."
   },
   "fog-uae": {
     "title": "Nebel in den Vereinigten Arabischen Emiraten — Live-Sichtweiten-Ranking",
@@ -1712,12 +1736,12 @@
     "leadEmpty": "Wo ist es in Indien gerade am schwülsten — an den Küsten oder in der Gangesebene? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Mumbai, Kolkata, Chennai, Kochi und weitere nach Taupunkt."
   },
   "mugginess-japan": {
-    "title": "Schwüle in Japan — Live-Feuchte-Ranking",
+    "title": "Schwüle in Japan — Live-Taupunkt-Ranking",
     "label": "Japan",
-    "metaTitle": "Schwüle in Japan — wo die Luft live am drückendsten ist",
-    "metaDesc": "Live-Schwüleranking für Japan: wo sich die Luft gerade am drückendsten anfühlt, nach Taupunkt, stündlich aktualisiert.",
-    "leadCity": "Am schwülsten ist es in Japan derzeit in {city}, mit einem Taupunkt von {value} °C. Durch den klebrigen japanischen Sommer hindurch führt dieses Live-Ranking die {count} Städte auf, in denen die Luft am drückendsten ist, stündlich aktualisiert.",
-    "leadEmpty": "Wo ist es in Japan gerade am schwülsten — in der Kanto-Ebene oder im Westen? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Tokio, Osaka, Nagoya, Fukuoka und weitere nach Taupunkt."
+    "metaTitle": "Schwüle in Japan — wo die Luft am schwersten liegt",
+    "metaDesc": "Live-Taupunkt-Ranking für Japan: Wo die Luft gerade am drückendsten ist, vom Tsuyu-Regen bis zu den Spätsommernächten, die das Meer warm hält, stündlich aktualisiert.",
+    "leadCity": "Nirgends in Japan liegt die Luft gerade so schwer wie in {city}: Taupunkt {value} °C. Schwül ist das Land, weil es umschlossen ist — das Pazifikhoch treibt gesättigte Luft über den Kuroshio nach Norden, und selbst an der Japanmeerküste, wo der Föhn die Luft auf dem Weg über die Berge trocknet, schließt die warme Tsushima-Strömung die Nächte wieder zu. {count} Städte, stündlich neu sortiert.",
+    "leadEmpty": "Dass „mushiatsui“ ein eigenes Wort neben „atsui“ ist, hat einen Grund: Was einen japanischen August schlaflos macht, ist der Taupunkt und nicht das Thermometer — und das Meer hält ihn hoch, lange nachdem der Tsuyu-Regen vorbei ist. Sobald Messwerte eintreffen, ordnet dieses Live-Ranking Tokio, Osaka, Nagoya, Fukuoka und weitere danach, wie drückend die Luft ist."
   },
   "mugginess-panama": {
     "title": "Schwüle Luft in Panama — Live-Taupunkt-Ranking",
@@ -1726,6 +1750,14 @@
     "metaDesc": "Live-Taupunkt-Ranking für Panama: wo die Luft gerade am drückendsten ist, von der Küste am Golf von Panama bis ins Tiefland von Azuero, stündlich aktualisiert.",
     "leadCity": "Am drückendsten ist Panamas Luft in {city}, mit einem Taupunkt von {value} °C. Der Taupunkt misst die Feuchte, die die Luft tatsächlich hält — das klamme Gefühl, das die relative Luftfeuchtigkeit verdeckt —, und er lässt erst nach, wenn die Passatwinde der Trockenzeit über den Arco Seco streichen. Dieses Ranking führt die {count} schwülsten Städte auf, stündlich aktualisiert.",
     "leadEmpty": "Welche Küste wiegt schwerer — das Ufer am Golf von Panama oder das trockenere Tiefland von Azuero? Sobald Messwerte eintreffen, sortiert dieses Ranking Panama-Stadt, Chitré, Las Tablas, Aguadulce und Penonomé nach Taupunkt."
+  },
+  "mugginess-philippines": {
+    "title": "Schwüle auf den Philippinen — Live-Taupunkt-Ranking",
+    "label": "Philippinen",
+    "metaTitle": "Schwüle auf den Philippinen — wo die Luft am schwersten liegt",
+    "metaDesc": "Live-Taupunkt-Ranking für die Philippinen: Wo die Luft gerade am drückendsten ist, von den Habagat-Monaten bis zur Entlastung durch den Amihan, stündlich aktualisiert.",
+    "leadCity": "Nirgends auf den Philippinen liegt die Luft gerade so schwer wie in {city}: Taupunkt {value} °C. Das Meer rund um den Archipel bleibt das ganze Jahr über beinahe körperwarm, die Luft kommt also schon gesättigt an und der Taupunkt bewegt sich kaum — was wechselt, ist der Wind, der sie bringt: Der Habagat zieht gesättigte Luft von der Südchinesischen See heran, der Amihan ist die einzige Jahreszeit, die Luzon wirklich trockenere Nächte schenkt. {count} Städte, stündlich neu sortiert.",
+    "leadEmpty": "Die PAGASA warnt nicht vor der Temperatur, sondern vor dem Hitzeindex — denn 34 °C mit einem Taupunkt um 25 °C sind es, die die Menschen ins Haus treiben. Sobald Messwerte eintreffen, ordnet dieses Live-Ranking Manila, Cebu, Davao, Zamboanga und weitere danach, wie drückend die Luft ist."
   },
   "mugginess-singapore": {
     "title": "Schwüle in Singapur — Live-Taupunkt",
@@ -1752,12 +1784,12 @@
     "leadEmpty": "Welche Ecke Taiwans fühlt sich heute Nacht am drückendsten an — die Chianan-Ebene oder das Taichung-Becken? Sobald Taupunktwerte eintreffen, sortiert dieses Live-Ranking Kaohsiung, Tainan, Chiayi, Taichung und weitere danach, wie schwer die Luft ist."
   },
   "mugginess-thailand": {
-    "title": "Schwüle in Thailand — Live-Feuchte-Ranking",
+    "title": "Schwüle in Thailand — Live-Taupunkt-Ranking",
     "label": "Thailand",
-    "metaTitle": "Schwüle in Thailand — wo die Luft live am drückendsten ist",
-    "metaDesc": "Live-Schwüleranking für Thailand: wo sich die Luft gerade am drückendsten anfühlt, nach Taupunkt, von Bangkok bis in den Süden, stündlich aktualisiert.",
-    "leadCity": "Am schwülsten ist es in Thailand derzeit in {city}, mit einem Taupunkt von {value} °C. In der klebrigen Tropenluft von Bangkok bis in den Süden führt dieses Live-Ranking die {count} Städte auf, in denen die Luft am drückendsten ist, stündlich aktualisiert.",
-    "leadEmpty": "Wo ist es in Thailand gerade am schwülsten — in Bangkok oder im Süden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Bangkok, Nonthaburi, Hat Yai, Pattaya und weitere nach Taupunkt."
+    "metaTitle": "Schwüle in Thailand — wo die Luft am schwersten liegt",
+    "metaDesc": "Live-Taupunkt-Ranking für Thailand: Wo die Luft gerade am drückendsten ist, von der Halbinsel, die nie abtrocknet, bis zur kühlen Jahreszeit im Norden, stündlich aktualisiert.",
+    "leadCity": "Nirgends in Thailand liegt die Luft gerade so schwer wie in {city}: Taupunkt {value} °C. Das Land stapelt zwei Feuchteklimata auf einer Karte — ab November zieht der Nordostmonsun trockene Festlandsluft über den Norden, und Chiang Mai und Udon Thani kühlen nachts wirklich ab, während die Halbinsel zwischen zwei warmen Meeren liegt und diese Pause nie bekommt. {count} Städte, stündlich neu sortiert.",
+    "leadEmpty": "Bangkoks härteste Stunden sind nicht seine heißesten. Die Hitze gipfelt am frühen Nachmittag, doch der Taupunkt hält sich durch den Abend, und die Innenbezirke geben nach Einbruch der Dunkelheit zurück, was ihr Beton den Tag über aufgenommen hat. Sobald Messwerte eintreffen, ordnet dieses Live-Ranking Bangkok, Nonthaburi, Hat Yai, Pattaya und weitere danach, wie drückend die Luft ist."
   },
   "mugginess-usa": {
     "title": "Schwüle in den USA — Live-Feuchte-Ranking",

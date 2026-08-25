@@ -156,11 +156,12 @@ describe("proxy — routing decisions for un-prefixed URLs", () => {
   });
 
   it("redirects an app view and preserves the path", () => {
-    // airport-weather stays a redirect-only APP_VIEW (English, IATA-slug based) — climate moved
-    // into SEO_NATIVE when it got a localized twin, so it now stays 200 like the rest of that set.
-    const res = proxy(req("/airport-weather", al("fr")));
+    // /search is a redirect-only APP_VIEW: English-only, noindex, and with no localized twin, so
+    // a non-English visitor is sent to its prefixed route. airport-weather used to be the example
+    // here and graduated into SEO_NATIVE when it got a hub twin, like climate before it.
+    const res = proxy(req("/search", al("fr")));
     expect(res.status).toBe(307);
-    expect(res.headers.get("location")).toBe("https://weathervio.com/fr/airport-weather");
+    expect(res.headers.get("location")).toBe("https://weathervio.com/fr/search");
   });
 
   it("full native: /<lang>/climate renders the hub twin and /<lang>/climate/<city> renders the [slug] twin", () => {
@@ -192,21 +193,22 @@ describe("proxy — routing decisions for un-prefixed URLs", () => {
   });
 
   it("sub-page-only native: the bare hub rewrites, the per-place sub-path renders its twin", () => {
-    // airport-weather has a localized per-place sub-page twin but a client-localized (English
-    // SSR) hub. The bare hub falls through to the un-prefixed rewrite; the per-place sub-path
-    // renders its native localized twin.
-    const bare = proxy(req("/de/airport-weather", al("de")));
-    expect(bare.headers.get("x-middleware-rewrite")).toBe("https://weathervio.com/airport-weather");
-
-    const sub = proxy(req("/de/airport-weather/fra", al("de")));
+    // faq is the last member of the set: its per-city pages ship a localized twin, its bare path
+    // has no hub of its own and 301s to /weather-cities (PARENT_ALIAS), and /<lang>/faq therefore
+    // falls through to the un-prefixed rewrite. airport-weather and outdoor-weather both left this
+    // set when they got hub twins.
+    const sub = proxy(req("/de/faq/berlin", al("de")));
     expect(sub.status).toBe(200);
     expect(sub.headers.get("x-middleware-rewrite")).toBeNull();
 
-    // faq/<city> graduated to sub-page-native (verified live at /de/faq/berlin — a real German twin):
-    // the per-city sub-path now renders its localized twin instead of rewriting to the English URL.
-    const faqSub = proxy(req("/de/faq/berlin", al("de")));
-    expect(faqSub.status).toBe(200);
-    expect(faqSub.headers.get("x-middleware-rewrite")).toBeNull();
+    // The graduated pair: bare hub AND sub-path both render their localized twin, and the
+    // un-prefixed URL answers 200 for everyone because it is the x-default.
+    for (const view of ["airport-weather", "outdoor-weather"]) {
+      const hub = proxy(req(`/de/${view}`, al("de")));
+      expect(hub.status, view).toBe(200);
+      expect(hub.headers.get("x-middleware-rewrite"), view).toBeNull();
+      expect(proxy(req(`/${view}`, al("fr"))).status, view).toBe(200);
+    }
   });
 
   it("weather-records is full native now (hub + [country] twin), graduated from sub-page-only", () => {
@@ -254,8 +256,10 @@ describe("proxy — routing decisions for un-prefixed URLs", () => {
     expect(statusOf(req("/de/climate", al("de")))).toBe(200);
   });
 
-  it("sets the locale cookie when serving a prefixed URL", () => {
-    const res = proxy(req("/de/climate", al("de")));
+  it("corrects the locale cookie when it disagrees with the URL", () => {
+    // Only then: a visitor with no cookie is left alone so the response stays edge-cacheable.
+    // See the cookie describe block below for why that distinction is the whole point.
+    const res = proxy(req("/de/climate", al("de"), "fr"));
     expect(res.cookies.get("weathervio.locale")?.value).toBe("de");
   });
 
@@ -276,20 +280,29 @@ describe("proxy — routing decisions for un-prefixed URLs", () => {
   });
 });
 
-// A Set-Cookie header makes the HTML uncacheable (private, no-store). The proxy stamped the
-// locale cookie on EVERY prefixed request, so the whole localized tree — and the homepage —
-// was served no-store while the un-prefixed /weather/<city> pages beside it carried
-// s-maxage=1800. Re-sending a value the browser already has buys nothing, so it must not.
-describe("locale cookie is stamped only when it would change", () => {
+// A Set-Cookie header makes the HTML uncacheable — nginx refuses to store such a response
+// (proxy_no_cache $upstream_http_set_cookie), so whoever is stamped pays for a full re-render on
+// the frontend Node, the measured bottleneck.
+//
+// The first version of the guard skipped the stamp when the cookie already matched, which fixed
+// the returning visitor and missed the case that matters most: a CRAWLER sends no cookie, so the
+// "differs from the route language" test was true on every request. Measured live 25.08.2026,
+// /weather/france/lyon went MISS to HIT to HIT while /de/weather/germany/berlin answered MISS,
+// MISS, MISS — 33 of the 34 language surfaces never reached the edge cache at all.
+describe("locale cookie is stamped only when the visitor already has a different one", () => {
   const setCookie = (path: string, cookie?: string) =>
     proxy(req(path, {}, cookie)).headers.get("set-cookie");
 
-  it("stamps when the visitor has no cookie yet", () => {
-    expect(setCookie("/de/weather/germany/berlin")).toContain("weathervio.locale=de");
-    expect(setCookie("/de")).toContain("weathervio.locale=de");
+  it("does NOT stamp a visitor with no cookie — this is what un-cached the crawler", () => {
+    // Nothing is lost: a JS visitor writes it themselves (LocaleRedirect calls setCode), and a
+    // no-JS visitor keeps their language through pick(), which falls back to Accept-Language.
+    expect(setCookie("/de/weather/germany/berlin")).toBeNull();
+    expect(setCookie("/de")).toBeNull();
+    expect(setCookie("/fr/weather-map")).toBeNull();
   });
 
   it("stamps when the cookie disagrees with the URL language", () => {
+    // The one case where the server genuinely knows better than the stored value.
     expect(setCookie("/de/weather/germany/berlin", "fr")).toContain("weathervio.locale=de");
     expect(setCookie("/fr/weather-map", "de")).toContain("weathervio.locale=fr");
   });
@@ -298,5 +311,12 @@ describe("locale cookie is stamped only when it would change", () => {
     expect(setCookie("/de/weather/germany/berlin", "de")).toBeNull();
     expect(setCookie("/de", "de")).toBeNull();
     expect(setCookie("/fr/weather-map", "fr")).toBeNull();
+  });
+
+  it("leaves every crawler-shaped request on the localized tree cacheable", () => {
+    // The shape that matters: no cookie, any language prefix, any route family.
+    for (const path of ["/de/weather/germany/berlin", "/ja/climate/tokyo", "/ar/pollen/egypt/cairo", "/es/airport-weather", "/fr/weather-news"]) {
+      expect(setCookie(path), path).toBeNull();
+    }
   });
 });
