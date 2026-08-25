@@ -583,6 +583,22 @@
     "leadCity": "Đồng bằng sông Po nhốt không khí ẩm giữa dãy Alps và dãy Apennines nhiều ngày liền, từ Torino qua Milano và Bologna tới các đầm phá vùng Veneto. Lúc này tầm nhìn xa thấp nhất nước Ý thuộc về {city}, chỉ còn {valueKm} km, và {count} thành phố được xếp hạng bên dưới, sắp lại mỗi giờ.",
     "leadEmpty": "Sương mù len vào đồng bằng sông Po sâu tới đâu hôm nay — xa tới Torino, hay chỉ tới vùng Veneto? Khi có số liệu tầm nhìn xa, bảng xếp hạng này sẽ đặt Milano, Bologna, Torino, Venezia và Parma vào thứ tự, mù mịt nhất lên trước."
   },
+  "fog-namibia": {
+    "title": "Sương mù ở Namibia — Bảng xếp hạng tầm nhìn xa trực tiếp",
+    "label": "Namibia",
+    "metaTitle": "Sương mù ở Namibia — tầm nhìn xa thấp nhất ngay lúc này",
+    "metaDesc": "Namibia đang chìm trong sương mù ở đâu: bảng xếp hạng tầm nhìn xa trực tiếp từ vịnh Walvis dọc Bờ biển Xương trắng, sắp lại mỗi giờ.",
+    "leadCity": "Tầm nhìn xa tại {city} đã giảm còn {valueKm} km, thấp nhất toàn Namibia trong giờ này. Dòng biển lạnh Benguela làm nguội khối khí trên sa mạc Namib đến mức ngưng tụ, và dải sương hình thành tiến vào đất liền hàng chục ki-lô-mét chỉ trong một đêm — nguồn nước duy nhất mà các cồn cát trông cậy được, cũng là lý do bọ cánh cứng ở đây uống nước từ chính lưng mình — cho tới khi nắng xua tan; {count} địa điểm mù mịt nhất được liệt kê bên dưới, dựng lại mỗi giờ.",
+    "leadEmpty": "Hôm nay sương mù bám lại ven biển ở vịnh Walvis và Swakopmund hay đã tràn vào nội địa qua các cồn cát? Khi có số liệu tầm nhìn xa, bảng xếp hạng này sẽ sắp Walvis Bay, Swakopmund, Lüderitz, Henties Bay và Windhoek từ mù mịt nhất trở lên."
+  },
+  "fog-peru": {
+    "title": "Sương mù ở Peru — Bảng xếp hạng tầm nhìn xa trực tiếp",
+    "label": "Peru",
+    "metaTitle": "Sương mù ở Peru — tầm nhìn xa thấp nhất ngay lúc này",
+    "metaDesc": "Peru đang chìm trong sương mù ở đâu: bảng xếp hạng tầm nhìn xa trực tiếp từ Lima tới sa mạc phía bắc, sắp lại mỗi giờ.",
+    "leadCity": "Tầm nhìn xa tại {city} đã giảm còn {valueKm} km, thấp nhất toàn Peru trong giờ này. Từ tháng Năm đến tháng Mười Một, dòng biển lạnh Humboldt giữ một nắp mây tầng trên vùng duyên hải: đó là garúa, thứ làm Lima xám xịt hàng tháng trời và tưới đẫm các đồi lomas mà gần như không hề mưa. {count} địa điểm mù mịt nhất được liệt kê bên dưới, dựng lại mỗi giờ.",
+    "leadEmpty": "Hôm nay garúa nằm trên Lima hay đã dạt lên phía bắc về Trujillo và Chiclayo? Khi có số liệu tầm nhìn xa, bảng xếp hạng này sẽ sắp Lima, Callao, Trujillo, Chimbote và Ica từ mù mịt nhất trở lên."
+  },
   "fog-uae": {
     "title": "Sương mù ở UAE — Bảng xếp hạng tầm nhìn xa trực tiếp",
     "label": "Các Tiểu vương quốc Ả Rập Thống nhất",

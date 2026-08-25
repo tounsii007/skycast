@@ -583,6 +583,22 @@
     "leadCity": "Nowhere in Italy can see less than {city} at the moment, with visibility down to {valueKm} km. The Po valley traps damp air between the Alps and the Apennines for days at a time, from Turin through Milan and Bologna to the Veneto lagoons, and {count} cities are ranked below, re-sorted every hour.",
     "leadEmpty": "How far into the Po valley does the fog reach today — as far as Turin, or only the Veneto? When visibility readings land, this ranking places Milan, Bologna, Turin, Venice and Parma in order, murkiest first."
   },
+  "fog-namibia": {
+    "title": "Fog in Namibia — Live Visibility Ranking",
+    "label": "Namibia",
+    "metaTitle": "Fog in Namibia — where visibility is lowest now",
+    "metaDesc": "Live visibility ranking for Namibia: where the Benguela fog is thickest right now, from Walvis Bay up the Skeleton Coast, re-sorted every hour.",
+    "leadCity": "Visibility has fallen to {valueKm} km at {city}, the lowest anywhere in Namibia right now. The cold Benguela current chills the air over the Namib until it condenses, and the bank that forms drifts tens of kilometres inland overnight — the only water the dunes can count on, and the reason beetles here drink from their own backs — before the sun clears it; the {count} murkiest places are listed below, refreshed each hour.",
+    "leadEmpty": "Is the fog holding on the coast at Walvis Bay and Swakopmund today, or has it pushed inland over the dunes? Once visibility readings arrive, this ranking orders Walvis Bay, Swakopmund, Lüderitz, Henties Bay and Windhoek from murkiest up."
+  },
+  "fog-peru": {
+    "title": "Fog in Peru — Live Visibility Ranking",
+    "label": "Peru",
+    "metaTitle": "Fog in Peru — where visibility is lowest now",
+    "metaDesc": "Live visibility ranking for Peru: where the coastal garúa is thickest right now, from Lima to the northern desert, re-sorted every hour.",
+    "leadCity": "Visibility has fallen to {valueKm} km at {city}, the lowest anywhere in Peru right now. From May to November the cold Humboldt current holds a lid of stratus over the coast — the garúa that greys Lima for months and waters the lomas hills without ever really raining — and the {count} murkiest places are listed below, refreshed each hour.",
+    "leadEmpty": "Is the garúa sitting over Lima today, or has it drifted north towards Trujillo and Chiclayo? As soon as visibility readings come in, this ranking orders Lima, Callao, Trujillo, Chimbote and Ica from murkiest up."
+  },
   "fog-uae": {
     "title": "Fog in the UAE — Live Visibility Ranking",
     "label": "United Arab Emirates",

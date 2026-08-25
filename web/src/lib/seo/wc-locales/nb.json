@@ -583,6 +583,22 @@
     "leadCity": "Ingen andre steder i Italia ser man kortere enn i {city} for øyeblikket, med sikten nede i {valueKm} km. Posletta fanger fuktig luft mellom Alpene og Appenninene i dagevis, fra Torino gjennom Milano og Bologna til lagunene i Veneto, og {count} byer er rangert nedenfor, omsortert hver time.",
     "leadEmpty": "Hvor langt inn over Posletta rekker tåka i dag — helt til Torino, eller bare Veneto? Når siktmålingene lander, plasserer denne rangeringen Milano, Bologna, Torino, Venezia og Parma i rekkefølge, med dårligst sikt først."
   },
+  "fog-namibia": {
+    "title": "Tåke i Namibia — sanntidsrangering av sikt",
+    "label": "Namibia",
+    "metaTitle": "Tåke i Namibia — laveste sikt i landet akkurat nå",
+    "metaDesc": "Hvor Namibia ligger innhyllet i tåke akkurat nå: en sanntidsrangering av sikt fra Walvis Bay langs Skjelettkysten, bygget opp på nytt hver time.",
+    "leadCity": "Sikten har falt til {valueKm} km i {city}, den dårligste i hele Namibia denne timen. Den kalde Benguelastrømmen kjøler lufta over Namib til den kondenserer, og tåkebanken som dannes trekker titalls kilometer innover land i løpet av natta — det eneste vannet dynene kan regne med, og grunnen til at billene her drikker av sin egen rygg — før sola tar den; de {count} stedene med dårligst sikt står nedenfor, bygget opp på nytt hver time.",
+    "leadEmpty": "Ligger tåka i dag ved kysten i Walvis Bay og Swakopmund, eller har den presset innover dynene? Når siktmålingene foreligger, sorterer denne rangeringen Walvis Bay, Swakopmund, Lüderitz, Henties Bay og Windhoek med dårligst sikt først."
+  },
+  "fog-peru": {
+    "title": "Tåke i Peru — sanntidsrangering av sikt",
+    "label": "Peru",
+    "metaTitle": "Tåke i Peru — laveste sikt i landet akkurat nå",
+    "metaDesc": "Hvor Peru ligger innhyllet i tåke akkurat nå: en sanntidsrangering av sikt fra Lima til ørkenen i nord, bygget opp på nytt hver time.",
+    "leadCity": "Sikten har falt til {valueKm} km i {city}, den dårligste i hele Peru denne timen. Fra mai til november holder den kalde Humboldtstrømmen et lokk av stratus over kysten: det er garúaen, som gjør Lima grå i månedsvis og vanner lomas-åsene uten at det egentlig regner. De {count} stedene med dårligst sikt står nedenfor, bygget opp på nytt hver time.",
+    "leadEmpty": "Ligger garúaen over Lima i dag, eller har den trukket nordover mot Trujillo og Chiclayo? Når siktmålingene foreligger, sorterer denne rangeringen Lima, Callao, Trujillo, Chimbote og Ica med dårligst sikt først."
+  },
   "fog-uae": {
     "title": "Tåke i De forente arabiske emirater — sanntidsrangering av sikt",
     "label": "De forente arabiske emirater",

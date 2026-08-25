@@ -583,6 +583,22 @@
     "leadCity": "To Nizina Padańska decyduje o mgle we Włoszech, a w tej chwili najmniej widać w mieście {city} — {valueKm} km. Wilgotne powietrze zostaje tam uwięzione między Alpami a Apeninami na całe dnie, od Turynu przez Mediolan i Bolonię po laguny Wenecji Euganejskiej, a poniżej uszeregowano {count} miast, przestawianych co godzinę.",
     "leadEmpty": "Jak głęboko w Nizinę Padańską sięga dziś gęsta mgła — aż po Turyn, czy tylko po Wenecję Euganejską? Gdy napłyną pomiary widzialności, ten ranking ustawi Mediolan, Bolonię, Turyn, Wenecję i Parmę w kolejności, od najbardziej zamglonego."
   },
+  "fog-namibia": {
+    "title": "Mgła w Namibii — ranking widzialności na żywo",
+    "label": "Namibia",
+    "metaTitle": "Mgła w Namibii — najmniejsza widzialność w tej chwili",
+    "metaDesc": "Gdzie w Namibii zalega teraz mgła: ranking widzialności na żywo od Zatoki Wielorybiej po Wybrzeże Szkieletowe, przeliczany co godzinę.",
+    "leadCity": "Widzialność spadła w {city} do {valueKm} km — najmniej w całej Namibii w tej chwili. Zimny Prąd Benguelski chłodzi powietrze nad Namibem, aż para się skrapla, a powstała ława mgły wchodzi nocą dziesiątki kilometrów w głąb lądu; to jedyna woda, na jaką wydmy mogą liczyć, i powód, dla którego tutejsze chrząszcze piją z własnych grzbietów. Poniżej uszeregowano {count} najbardziej zamglonych miejsc, przeliczanych co godzinę.",
+    "leadEmpty": "Czy mgła trzyma się dziś wybrzeża pod Walvis Bay i Swakopmund, czy weszła w głąb lądu nad wydmy? Gdy napłyną pomiary widzialności, ten ranking uszereguje Walvis Bay, Swakopmund, Lüderitz, Henties Bay i Windhuk, od najbardziej zamglonego."
+  },
+  "fog-peru": {
+    "title": "Mgła w Peru — ranking widzialności na żywo",
+    "label": "Peru",
+    "metaTitle": "Mgła w Peru — najmniejsza widzialność w tej chwili",
+    "metaDesc": "Gdzie w Peru zalega teraz mgła: ranking widzialności na żywo od Limy po pustynię na północy, przeliczany co godzinę.",
+    "leadCity": "Widzialność spadła w {city} do {valueKm} km — najmniej w całym Peru w tej chwili. Od maja do listopada zimny Prąd Humboldta trzyma nad wybrzeżem pokrywę stratusów: to garúa, która na wiele miesięcy szarzy Limę i podlewa wzgórza lomas, choć deszcz właściwie nie pada. Poniżej uszeregowano {count} najbardziej zamglonych miejsc, przeliczanych co godzinę.",
+    "leadEmpty": "Czy garúa leży dziś nad Limą, czy przesunęła się na północ ku Trujillo i Chiclayo? Gdy napłyną pomiary widzialności, ten ranking uszereguje Limę, Callao, Trujillo, Chimbote i Ikę, od najbardziej zamglonego."
+  },
   "fog-uae": {
     "title": "Mgła w Zjednoczonych Emiratach Arabskich — ranking widzialności na żywo",
     "label": "Zjednoczone Emiraty Arabskie",

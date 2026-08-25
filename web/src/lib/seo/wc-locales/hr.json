@@ -583,6 +583,22 @@
     "leadCity": "Nigdje se u Italiji ne vidi manje nego iz grada {city}, uz vidljivost spuštenu na {valueKm} km. Padska nizina danima drži vlažan zrak zarobljen između Alpa i Apenina, od Torina preko Milana i Bologne do venetskih laguna, a {count} gradova rangirano je ispod, uz preslagivanje svakog sata.",
     "leadEmpty": "Koliko duboko u Padsku nizinu magla danas seže — sve do Torina ili samo do Veneta? Kad stignu očitanja vidljivosti, ova ljestvica postavlja Milano, Bolognu, Torino, Veneciju i Parmu redom, od najmutnijeg."
   },
+  "fog-namibia": {
+    "title": "Magla u Namibiji — ljestvica vidljivosti uživo",
+    "label": "Namibija",
+    "metaTitle": "Magla u Namibiji — najmanja vidljivost upravo sada",
+    "metaDesc": "Gdje je Namibija trenutačno u magli: ljestvica vidljivosti uživo od Walvis Baya uz Kostursku obalu, obnavljana svakog sata.",
+    "leadCity": "Vidljivost je pala na {valueKm} km u gradu {city}, najmanja u cijeloj Namibiji ovog sata. Hladna Bengelska struja hladi zrak nad Namibom sve do kondenzacije, a nastali pojas magle preko noći uđe desetke kilometara u unutrašnjost — jedina voda na koju dine mogu računati i razlog zašto ovdašnje kornjaše piju s vlastitih leđa — dok ga sunce ne razgradi; ovdje se rangira {count} najmutnijih mjesta, uz obnovu svakog sata.",
+    "leadEmpty": "Drži li se magla danas na obali kod Walvis Baya i Swakopmunda ili je prodrla u unutrašnjost nad dine? Čim stignu očitanja vidljivosti, ova ljestvica slaže Walvis Bay, Swakopmund, Lüderitz, Henties Bay i Windhoek, od najmutnijeg naviše."
+  },
+  "fog-peru": {
+    "title": "Magla u Peruu — ljestvica vidljivosti uživo",
+    "label": "Peru",
+    "metaTitle": "Magla u Peruu — najmanja vidljivost upravo sada",
+    "metaDesc": "Gdje je Peru trenutačno u magli: ljestvica vidljivosti uživo od Lime do pustinje na sjeveru, obnavljana svakog sata.",
+    "leadCity": "Vidljivost je pala na {valueKm} km u gradu {city}, najmanja u cijelom Peruu ovog sata. Od svibnja do studenoga hladna Humboldtova struja drži nad obalom poklopac slojaste naoblake: to je garúa, koja Limu mjesecima čini sivom i natapa brežuljke lomas, a da zapravo ne pada kiša. Ovdje se rangira {count} najmutnijih mjesta, uz obnovu svakog sata.",
+    "leadEmpty": "Leži li garúa danas nad Limom ili se povukla na sjever prema Trujillu i Chiclayu? Čim stignu očitanja vidljivosti, ova ljestvica slaže Limu, Callao, Trujillo, Chimbote i Icu, od najmutnijeg naviše."
+  },
   "fog-uae": {
     "title": "Magla u Ujedinjenim Arapskim Emiratima — ljestvica vidljivosti uživo",
     "label": "Ujedinjeni Arapski Emirati",

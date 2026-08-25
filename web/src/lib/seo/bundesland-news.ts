@@ -4219,6 +4219,45 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Peru — whole-country FOG ranking (country "PE", kind fog, en+es) ════════════
+  {
+    slug: "fog-peru", kind: "fog", country: "PE", wholeCountry: true, regionSlug: "peru", regionEn: "Peru", inSitemap: true,
+    copy: {
+      en: {
+        title: "Fog in Peru — Live Visibility Ranking",
+        label: "Peru",
+        metaTitle: "Fog in Peru — where visibility is lowest now",
+        metaDesc: "Live visibility ranking for Peru: where the coastal garúa is thickest right now, from Lima to the northern desert, re-sorted every hour.",
+        lead: (d) => d.city
+          ? `Visibility has fallen to ${Math.round(d.value! / 100) / 10} km at ${d.city}, the lowest anywhere in Peru right now. From May to November the cold Humboldt current holds a lid of stratus over the coast — the garúa that greys Lima for months and waters the lomas hills without ever really raining — and the ${d.count} murkiest places are listed below, refreshed each hour.`
+          : "Is the garúa sitting over Lima today, or has it drifted north towards Trujillo and Chiclayo? As soon as visibility readings come in, this ranking orders Lima, Callao, Trujillo, Chimbote and Ica from murkiest up.",
+      },
+      es: {
+        title: "Niebla en Perú — Ranking de visibilidad en directo",
+        label: "Perú",
+        metaTitle: "Niebla en Perú — la visibilidad más baja ahora",
+        metaDesc: "Dónde está Perú tomado por la niebla ahora mismo: ranking de visibilidad en directo de Lima al desierto del norte, rehecho cada hora.",
+        lead: (d) => d.city
+          ? `La visibilidad ha caído a ${Math.round(d.value! / 100) / 10} km en ${d.city}, la más baja de todo el Perú en este momento. De mayo a noviembre la fría corriente de Humboldt mantiene una tapa de estratos sobre la costa: es la garúa que vuelve gris a Lima durante meses y riega las lomas sin llegar a llover. Aquí se clasifican los ${d.count} lugares más cerrados, rehechos cada hora.`
+          : "¿La garúa está hoy sobre Lima o ha subido hacia Trujillo y Chiclayo? En cuanto se reciban las medidas de visibilidad, esta clasificación ordenará Lima, Callao, Trujillo, Chimbote e Ica empezando por la más cerrada.",
+      },
+    },
+  },
+  // ══ Namibia — whole-country FOG ranking (country "NA", kind fog, en) ════════════
+  {
+    slug: "fog-namibia", kind: "fog", country: "NA", wholeCountry: true, regionSlug: "namibia", regionEn: "Namibia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Fog in Namibia — Live Visibility Ranking",
+        label: "Namibia",
+        metaTitle: "Fog in Namibia — where visibility is lowest now",
+        metaDesc: "Live visibility ranking for Namibia: where the Benguela fog is thickest right now, from Walvis Bay up the Skeleton Coast, re-sorted every hour.",
+        lead: (d) => d.city
+          ? `Visibility has fallen to ${Math.round(d.value! / 100) / 10} km at ${d.city}, the lowest anywhere in Namibia right now. The cold Benguela current chills the air over the Namib until it condenses, and the bank that forms drifts tens of kilometres inland overnight — the only water the dunes can count on, and the reason beetles here drink from their own backs — before the sun clears it; the ${d.count} murkiest places are listed below, refreshed each hour.`
+          : "Is the fog holding on the coast at Walvis Bay and Swakopmund today, or has it pushed inland over the dunes? Once visibility readings arrive, this ranking orders Walvis Bay, Swakopmund, Lüderitz, Henties Bay and Windhoek from murkiest up.",
+      },
+    },
+  },
   // ══ India — whole-country FOG ranking (country "IN", kind fog, en) ══════════════
   {
     slug: "fog-india", kind: "fog", country: "IN", wholeCountry: true, regionSlug: "india", regionEn: "India", inSitemap: true,

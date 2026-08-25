@@ -583,6 +583,22 @@
     "leadCity": "Olaszországban jelenleg sehol sem látni kevesebbet, mint {city} környékén, ahol a látástávolság {valueKm} km-re esett vissza. A Pó-síkság napokra beszorítja a nedves levegőt az Alpok és az Appenninek közé, Torinótól Milánón és Bolognán át a venetói lagúnákig; alább {count} város szerepel a rangsorban, óránként újrarendezve.",
     "leadEmpty": "Meddig ér ma a köd a Pó-síkságon — egészen Torinóig, vagy csak Venetóig? Amikor megérkeznek a látástávolsági mérések, ez a ranglista Milánót, Bolognát, Torinót, Velencét és Parmát állítja sorba, a legködösebbel az élen."
   },
+  "fog-namibia": {
+    "title": "Köd Namíbiában — élő látástávolság-ranglista",
+    "label": "Namíbia",
+    "metaTitle": "Köd Namíbiában — hol a legkisebb most a látástávolság",
+    "metaDesc": "Hol ült meg most a köd Namíbiában: élő látástávolság-ranglista Walvis Baytől a Csontvázpartig, óránként újraépítve.",
+    "leadCity": "A látástávolság {city} környékén {valueKm} km-re esett, ez most a legkisebb egész Namíbiában. A hideg Benguela-áramlás a kicsapódásig hűti a levegőt a Namib fölött, és a keletkező ködsáv éjszaka több tíz kilométerre nyomul a szárazföld belsejébe — ez az egyetlen víz, amire a dűnék számíthatnak, és emiatt isznak az itteni bogarak a saját hátukról —, míg a nap fel nem oszlatja. Alább {count} település szerepel a rangsorban, óránként újraépítve.",
+    "leadEmpty": "Ma a parton marad a köd Walvis Baynél és Swakopmundnál, vagy benyomult a szárazföld belsejébe a dűnék fölé? Amint megérkeznek a látástávolsági mérések, ez a ranglista Walvis Bayt, Swakopmundot, Lüderitzet, Henties Bayt és Windhoekot sorolja a legködösebbtől felfelé."
+  },
+  "fog-peru": {
+    "title": "Köd Peruban — élő látástávolság-ranglista",
+    "label": "Peru",
+    "metaTitle": "Köd Peruban — hol a legkisebb most a látástávolság",
+    "metaDesc": "Hol ült meg most a köd Peruban: élő látástávolság-ranglista Limától az északi sivatagig, óránként újraépítve.",
+    "leadCity": "A látástávolság {city} környékén {valueKm} km-re esett, ez most a legkisebb egész Peruban. Májustól novemberig a hideg Humboldt-áramlás rétegfelhő-fedőt tart a partvidék fölött: ez a garúa, amely hónapokra szürkére festi Limát, és úgy öntözi a lomas-dombokat, hogy közben valójában nem esik. Alább {count} település szerepel a rangsorban, óránként újraépítve.",
+    "leadEmpty": "Ma Lima fölött ül a garúa, vagy északra húzódott Trujillo és Chiclayo felé? Amint megérkeznek a látástávolsági mérések, ez a ranglista Limát, Callaót, Trujillót, Chimbotét és Icát sorolja a legködösebbtől felfelé."
+  },
   "fog-uae": {
     "title": "Köd az Egyesült Arab Emírségekben — élő látástávolság-ranglista",
     "label": "Egyesült Arab Emírségek",

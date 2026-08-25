@@ -583,6 +583,22 @@
     "leadCity": "Yhdessäkään Italian kaupungissa ei nähdä tällä hetkellä yhtä huonosti kuin kaupungissa {city}, jossa näkyvyys on painunut {valueKm} kilometriin. Pon tasanko vangitsee kostean ilman Alppien ja Apenniinien väliin päiväkausiksi, Torinosta Milanon ja Bolognan kautta Veneton laguuneille, ja alla on {count} kaupunkia järjestettynä uudelleen joka tunti.",
     "leadEmpty": "Kuinka pitkälle Pon tasangolle sumu ulottuu tänään – Torinoon asti vai vain Venetoon? Kun näkyvyyslukemat saapuvat, tämä listaus asettaa Milanon, Bolognan, Torinon, Venetsian ja Parman järjestykseen sumuisin ensin."
   },
+  "fog-namibia": {
+    "title": "Sumu Namibiassa — reaaliaikainen näkyvyyslista",
+    "label": "Namibia",
+    "metaTitle": "Sumu Namibiassa — huonoin näkyvyys juuri nyt",
+    "metaDesc": "Missä Namibiassa on nyt sumua: reaaliaikainen näkyvyyslista Walvis Baystä Luurankorannikolle, ja lista kootaan uudelleen tunneittain.",
+    "leadCity": "Näkyvyys on pudonnut {valueKm} kilometriin kohteessa {city}, koko Namibian huonoin tällä tunnilla. Kylmä Benguelanvirta jäähdyttää Namibin yllä olevaa ilmaa, kunnes se tiivistyy, ja syntynyt sumuvyö kulkee yön aikana kymmeniä kilometrejä sisämaahan — ainoa vesi, johon dyynit voivat luottaa, ja syy siihen että täkäläiset kuoriaiset juovat omalta selältään — kunnes aurinko hälventää sen. Alla on {count} sumuisinta paikkaa, ja lista kootaan uudelleen tunneittain.",
+    "leadEmpty": "Pysyykö sumu tänään rannikolla Walvis Bayssa ja Swakopmundissa vai onko se työntynyt sisämaahan dyynien ylle? Kun näkyvyyslukemat saapuvat, tämä listaus järjestää Walvis Bayn, Swakopmundin, Lüderitzin, Henties Bayn ja Windhoekin sumuisimmasta alkaen."
+  },
+  "fog-peru": {
+    "title": "Sumu Perussa — reaaliaikainen näkyvyyslista",
+    "label": "Peru",
+    "metaTitle": "Sumu Perussa — huonoin näkyvyys juuri nyt",
+    "metaDesc": "Missä Perussa on nyt sumua: reaaliaikainen näkyvyyslista Limasta pohjoisen autiomaahan, ja lista kootaan uudelleen tunneittain.",
+    "leadCity": "Näkyvyys on pudonnut {valueKm} kilometriin kohteessa {city}, koko Perun huonoin tällä tunnilla. Toukokuusta marraskuuhun kylmä Humboldtin virta pitää rannikon yllä kerrospilvikantta: se on garúa, joka harmaannuttaa Liman kuukausiksi ja kastelee lomas-kukkulat ilman että oikeasti sataa. Alla on {count} sumuisinta paikkaa, ja lista kootaan uudelleen tunneittain.",
+    "leadEmpty": "Makaako garúa tänään Liman yllä vai onko se siirtynyt pohjoiseen kohti Trujilloa ja Chiclayoa? Kun näkyvyyslukemat saapuvat, tämä listaus järjestää Liman, Callaon, Trujillon, Chimboten ja Ican sumuisimmasta alkaen."
+  },
   "fog-uae": {
     "title": "Sumu Arabiemiirikunnissa — reaaliaikainen näkyvyyslista",
     "label": "Arabiemiirikunnat",

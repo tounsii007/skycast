@@ -583,6 +583,22 @@
     "leadCity": "Ingenstans i Italien ser man kortare än i {city} för tillfället, med sikten nere på {valueKm} km. Poslätten stänger in fuktig luft mellan Alperna och Apenninerna i dagar i sträck, från Turin genom Milano och Bologna till lagunerna i Veneto, och {count} städer rankas nedan, omsorterade varje timme.",
     "leadEmpty": "Hur långt in på Poslätten når dimman i dag — ända till Turin, eller bara till Veneto? När siktvärdena landar placerar denna ranking Milano, Bologna, Turin, Venedig och Parma i ordning, tätast dimma först."
   },
+  "fog-namibia": {
+    "title": "Dimma i Namibia — siktranking live",
+    "label": "Namibia",
+    "metaTitle": "Dimma i Namibia — sämsta sikten just nu",
+    "metaDesc": "Var Namibia ligger indimmat just nu: en live-siktranking från Walvis Bay längs Skelettkusten, och listan byggs om varje timme.",
+    "leadCity": "Sikten har fallit till {valueKm} km i {city}, sämst i hela Namibia denna timme. Den kalla Benguelaströmmen kyler luften över Namib tills den kondenserar, och dimbanken som bildas driver under natten tiotals kilometer in i landet — det enda vatten dynerna kan räkna med, och skälet till att skalbaggarna här dricker från sin egen rygg — tills solen skingrar den; de {count} platser som har tätast dimma listas här, ombyggda varje timme.",
+    "leadEmpty": "Ligger dimman kvar vid kusten i Walvis Bay och Swakopmund i dag, eller har den trängt in över dynerna? När siktvärdena kommer in sorterar denna ranking Walvis Bay, Swakopmund, Lüderitz, Henties Bay och Windhoek med den tätaste dimman först."
+  },
+  "fog-peru": {
+    "title": "Dimma i Peru — siktranking live",
+    "label": "Peru",
+    "metaTitle": "Dimma i Peru — sämsta sikten just nu",
+    "metaDesc": "Var Peru ligger indimmat just nu: en live-siktranking från Lima till öknen i norr, och listan byggs om varje timme.",
+    "leadCity": "Sikten har fallit till {valueKm} km i {city}, sämst i hela Peru denna timme. Från maj till november håller den kalla Humboldtströmmen ett lock av stratus över kusten: det är garúan, som gör Lima grått i månader och vattnar lomaskullarna utan att det egentligen regnar. De {count} platser som har tätast dimma listas här, ombyggda varje timme.",
+    "leadEmpty": "Ligger garúan över Lima i dag, eller har den dragit norrut mot Trujillo och Chiclayo? När siktvärdena kommer in sorterar denna ranking Lima, Callao, Trujillo, Chimbote och Ica med den tätaste dimman först."
+  },
   "fog-uae": {
     "title": "Dimma i Förenade Arabemiraten — siktranking live",
     "label": "Förenade Arabemiraten",

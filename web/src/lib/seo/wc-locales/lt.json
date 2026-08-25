@@ -583,6 +583,22 @@
     "leadCity": "Niekur Italijoje nematyti taip prastai kaip mieste {city} — matomumas nukritęs iki {valueKm} km. Po lyguma tarp Alpių ir Apeninų drėgną orą laiko įstrigusį dienų dienas: nuo Turino per Milaną ir Boloniją iki Veneto lagūnų; žemiau surikiuoti {count} miestai, o tvarka keičiama kas valandą.",
     "leadEmpty": "Iki kur šiandien nusidriekia Po lygumos rūkas — ar pasiekia Turiną, ar laikosi vien Venete? Kai ateis matomumo matavimai, šis reitingas išrikiuos Milaną, Boloniją, Turiną, Veneciją ir Parmą — tirščiausias rūkas viršuje."
   },
+  "fog-namibia": {
+    "title": "Rūkas Namibijoje — tiesioginis matomumo reitingas",
+    "label": "Namibija",
+    "metaTitle": "Rūkas Namibijoje — prasčiausias matomumas dabar",
+    "metaDesc": "Kur Namibija dabar skendi rūke: tiesioginis matomumo reitingas nuo Volvis Bėjaus palei Skeletų krantą, perbraižomas kas valandą.",
+    "leadCity": "Matomumas mieste {city} nukrito iki {valueKm} km — prasčiausias visoje Namibijoje šią valandą. Šalta Bengelos srovė vėsina orą virš Namibo, kol šis kondensuojasi, o susidariusi rūko juosta per naktį pasistumia dešimtis kilometrų gilyn į sausumą: tai vienintelis vanduo, kuriuo kopos gali pasikliauti, ir priežastis, kodėl vietiniai vabalai geria nuo savo pačių nugarų. Žemiau rikiuojamos {count} tirščiausio rūko vietos, o lentelė perbraižoma kas valandą.",
+    "leadEmpty": "Ar rūkas šiandien laikosi pakrantėje ties Volvis Bėjumi ir Svakopmundu, ar jau įsibrovė gilyn virš kopų? Kai pasirodys matomumo matavimai, šis reitingas nuo tirščiausio rūko išrikiuos Volvis Bėjų, Svakopmundą, Liudericą, Hentis Bėjų ir Vindhuką."
+  },
+  "fog-peru": {
+    "title": "Rūkas Peru — tiesioginis matomumo reitingas",
+    "label": "Peru",
+    "metaTitle": "Rūkas Peru — prasčiausias matomumas dabar",
+    "metaDesc": "Kur Peru dabar skendi rūke: tiesioginis matomumo reitingas nuo Limos iki šiaurės dykumos, perbraižomas kas valandą.",
+    "leadCity": "Matomumas mieste {city} nukrito iki {valueKm} km — prasčiausias visame Peru šią valandą. Nuo gegužės iki lapkričio šalta Humboldto srovė laiko virš pakrantės sluoksniuotų debesų dangtį: tai garúa, kuri mėnesių mėnesius pilkina Limą ir laisto lomas kalvas, nors iš tikrųjų lietaus nėra. Žemiau rikiuojamos {count} tirščiausio rūko vietos, o lentelė perbraižoma kas valandą.",
+    "leadEmpty": "Ar garúa šiandien guli virš Limos, ar pasitraukė į šiaurę link Truchiljo ir Čiklajo? Kai pasirodys matomumo matavimai, šis reitingas nuo tirščiausio rūko išrikiuos Limą, Kaljao, Truchiljį, Čimbotę ir Iką."
+  },
   "fog-uae": {
     "title": "Rūkas Jungtiniuose Arabų Emyratuose — tiesioginis matomumo reitingas",
     "label": "Jungtiniai Arabų Emyratai",

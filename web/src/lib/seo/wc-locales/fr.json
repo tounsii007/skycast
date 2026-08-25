@@ -583,6 +583,22 @@
     "leadCity": "En Italie, personne ne voit moins loin qu'à {city} à cette heure : la visibilité y est tombée à {valueKm} km. La plaine du Pô piège l'air humide entre les Alpes et les Apennins des jours durant, de Turin à Milan et Bologne jusqu'aux lagunes de Vénétie, et {count} villes sont classées ci-dessous, retriées chaque heure.",
     "leadEmpty": "Jusqu'où le brouillard remonte-t-il la plaine du Pô aujourd'hui — jusqu'à Turin, ou seulement la Vénétie ? Quand les relevés de visibilité arriveront, ce classement placera Milan, Bologne, Turin, Venise et Parme dans l'ordre, du plus bouché au plus dégagé."
   },
+  "fog-namibia": {
+    "title": "Brouillard en Namibie — classement des visibilités",
+    "label": "Namibie",
+    "metaTitle": "Brouillard en Namibie — la plus faible visibilité du moment",
+    "metaDesc": "Où la Namibie est dans le brouillard en ce moment : classement des visibilités en direct, de Walvis Bay à la Côte des Squelettes, actualisé chaque heure.",
+    "leadCity": "La visibilité est tombée à {valueKm} km à {city}, la plus mauvaise de toute la Namibie en ce moment. Le froid courant de Benguela refroidit l'air au-dessus du Namib jusqu'à la condensation, et le banc qui se forme remonte de plusieurs dizaines de kilomètres dans les terres pendant la nuit — la seule eau sur laquelle les dunes puissent compter, et la raison pour laquelle les coléoptères d'ici boivent sur leur propre dos — avant que le soleil ne le dissipe ; {count} lieux sont classés ici et le tableau est reconstruit chaque heure.",
+    "leadEmpty": "Le brouillard tient-il aujourd'hui sur la côte, à Walvis Bay et Swakopmund, ou a-t-il gagné l'intérieur au-dessus des dunes ? Dès l'arrivée des relevés de visibilité, ce classement trie Walvis Bay, Swakopmund, Lüderitz, Henties Bay et Windhoek, du plus bouché au plus dégagé."
+  },
+  "fog-peru": {
+    "title": "Brouillard au Pérou — classement des visibilités",
+    "label": "Pérou",
+    "metaTitle": "Brouillard au Pérou — la plus faible visibilité du moment",
+    "metaDesc": "Où le Pérou est dans le brouillard en ce moment : classement des visibilités en direct, de Lima au désert du nord, actualisé chaque heure.",
+    "leadCity": "La visibilité est tombée à {valueKm} km à {city}, la plus mauvaise de tout le Pérou en ce moment. De mai à novembre, le froid courant de Humboldt maintient un couvercle de stratus sur la côte : c'est la garúa, qui grise Lima des mois durant et arrose les collines des lomas sans jamais vraiment pleuvoir. {count} lieux sont classés ici et le tableau est reconstruit chaque heure.",
+    "leadEmpty": "La garúa est-elle sur Lima aujourd'hui, ou a-t-elle remonté vers Trujillo et Chiclayo ? Dès l'arrivée des relevés de visibilité, ce classement trie Lima, Callao, Trujillo, Chimbote et Ica, du plus bouché au plus dégagé."
+  },
   "fog-uae": {
     "title": "Brouillard aux Émirats arabes unis — classement des visibilités",
     "label": "Émirats arabes unis",

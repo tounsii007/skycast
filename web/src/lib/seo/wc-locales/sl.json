@@ -583,6 +583,22 @@
     "leadCity": "Slabše kot v mestu {city} ta trenutek v Italiji ne vidi nihče: vidljivost je padla na {valueKm} km. Padska nižina zadržuje vlažen zrak med Alpami in Apenini po več dni skupaj, od Torina prek Milana in Bologne do beneških lagun; {count} mest je uvrščenih spodaj in prerazvrščenih vsako uro.",
     "leadEmpty": "Do kam v Padski nižini sega megla danes — vse do Torina ali le do Veneta? Ko pridejo meritve vidljivosti, ta lestvica postavi Milano, Bologno, Torino, Benetke in Parmo v vrstni red, najgostejša megla najprej."
   },
+  "fog-namibia": {
+    "title": "Megla v Namibiji — lestvica vidljivosti v živo",
+    "label": "Namibija",
+    "metaTitle": "Megla v Namibiji — kje je vidljivost najslabša",
+    "metaDesc": "Kje je Namibija prav zdaj v megli: živa lestvica vidljivosti od Walvis Baya vzdolž Kostene obale, sestavljena na novo vsako uro.",
+    "leadCity": "Vidljivost je v kraju {city} padla na {valueKm} km, najnižje v vsej Namibiji v tej uri. Hladni Bengvelski tok ohlaja zrak nad Namibom do kondenzacije, nastali pas megle pa se čez noč pomakne več deset kilometrov v notranjost — edina voda, na katero se sipine lahko zanesejo, in razlog, da tukajšnji hrošči pijejo s svojega hrbta — dokler ga sonce ne razžene; spodaj je uvrščenih {count} najbolj motnih krajev, sestavljenih na novo vsako uro.",
+    "leadEmpty": "Se megla danes drži obale pri Walvis Bayu in Swakopmundu ali je prodrla v notranjost nad sipine? Ko prispejo meritve vidljivosti, ta lestvica razvrsti Walvis Bay, Swakopmund, Lüderitz, Henties Bay in Windhoek, najgostejša megla gre na vrh."
+  },
+  "fog-peru": {
+    "title": "Megla v Peruju — lestvica vidljivosti v živo",
+    "label": "Peru",
+    "metaTitle": "Megla v Peruju — kje je vidljivost najslabša",
+    "metaDesc": "Kje je Peru prav zdaj v megli: živa lestvica vidljivosti od Lime do puščave na severu, sestavljena na novo vsako uro.",
+    "leadCity": "Vidljivost je v kraju {city} padla na {valueKm} km, najnižje v vsem Peruju v tej uri. Od maja do novembra hladni Humboldtov tok drži nad obalo pokrov plastastih oblakov: to je garúa, ki Limo za mesece pobarva v sivo in namaka griče lomas, ne da bi zares deževalo. Spodaj je uvrščenih {count} najbolj motnih krajev, sestavljenih na novo vsako uro.",
+    "leadEmpty": "Ali garúa danes leži nad Limo ali se je pomaknila proti severu k Trujillu in Chiclayu? Ko prispejo meritve vidljivosti, ta lestvica razvrsti Limo, Callao, Trujillo, Chimbote in Ico, najgostejša megla gre na vrh."
+  },
   "fog-uae": {
     "title": "Megla v Združenih arabskih emiratih — lestvica vidljivosti v živo",
     "label": "Združeni arabski emirati",

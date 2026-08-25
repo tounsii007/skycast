@@ -583,6 +583,22 @@
     "leadCity": "Nikde v Taliansku nedovidno menej ako v meste {city}, kde dohľadnosť klesla na {valueKm} km. Pádska nížina drží vlhký vzduch uväznený medzi Alpami a Apeninami aj niekoľko dní, od Turína cez Miláno a Bolognu až po lagúny Benátska, a {count} miest je zoradených nižšie s prehodením poradia každú hodinu.",
     "leadEmpty": "Ako ďaleko do Pádskej nížiny dnes hmla siaha — až po Turín, alebo len po Benátsko? Keď dorazia merania dohľadnosti, tento rebríček zoradí Miláno, Bolognu, Turín, Benátky a Parmu od najhustejšej hmly nadol."
   },
+  "fog-namibia": {
+    "title": "Hmla v Namíbii — živý rebríček dohľadnosti",
+    "label": "Namíbia",
+    "metaTitle": "Hmla v Namíbii — najnižšia dohľadnosť práve teraz",
+    "metaDesc": "Kde je v Namíbii práve teraz hmla: živý rebríček dohľadnosti od Walvis Bay pozdĺž Pobrežia kostier, prestavovaný každú hodinu.",
+    "leadCity": "Dohľadnosť klesla v meste {city} na {valueKm} km, najnižšie v celej Namíbii v túto hodinu. Studený Benguelský prúd ochladzuje vzduch nad Namibom až po kondenzáciu a vzniknutý pás hmly sa cez noc posunie desiatky kilometrov do vnútrozemia — jediná voda, s ktorou duny môžu rátať, a dôvod, prečo tunajšie chrobáky pijú z vlastného chrbta — kým ju slnko nerozpustí. Nižšie je zoradených {count} najzahmlenejších miest, prestavuje sa každú hodinu.",
+    "leadEmpty": "Drží sa hmla dnes na pobreží pri Walvis Bay a Swakopmunde, alebo vnikla do vnútrozemia nad duny? Len čo prídu merania dohľadnosti, tento rebríček zoradí Walvis Bay, Swakopmund, Lüderitz, Henties Bay a Windhoek, na čele s najhustejšou hmlou."
+  },
+  "fog-peru": {
+    "title": "Hmla v Peru — živý rebríček dohľadnosti",
+    "label": "Peru",
+    "metaTitle": "Hmla v Peru — najnižšia dohľadnosť práve teraz",
+    "metaDesc": "Kde je v Peru práve teraz hmla: živý rebríček dohľadnosti od Limy až po púšť na severe, prestavovaný každú hodinu.",
+    "leadCity": "Dohľadnosť klesla v meste {city} na {valueKm} km, najnižšie v celom Peru v túto hodinu. Od mája do novembra drží studený Humboldtov prúd nad pobrežím poklop zo slojovej oblačnosti: je to garúa, ktorá mesiace zošedivuje Limu a zavlažuje pahorky lomas, hoci vlastne neprší. Nižšie je zoradených {count} najzahmlenejších miest, prestavuje sa každú hodinu.",
+    "leadEmpty": "Leží dnes garúa nad Limou, alebo sa posunula na sever k Trujillu a Chiclayu? Len čo prídu merania dohľadnosti, tento rebríček zoradí Limu, Callao, Trujillo, Chimbote a Icu, na čele s najhustejšou hmlou."
+  },
   "fog-uae": {
     "title": "Hmla v Spojených arabských emirátoch — živý rebríček dohľadnosti",
     "label": "Spojené arabské emiráty",

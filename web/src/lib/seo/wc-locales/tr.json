@@ -583,6 +583,22 @@
     "leadCity": "Şu anda İtalya'da hiçbir yer {city} kadar az görüyor; görüş mesafesi {valueKm} km'ye kadar indi. Po Ovası nemli havayı Alpler ile Apeninler arasında günlerce hapseder — Torino'dan Milano ve Bologna üzerinden Veneto lagünlerine kadar — ve aşağıda {count} şehir sıralanır, saat başı yeniden dizilir.",
     "leadEmpty": "Sis bugün Po Ovası'nın ne kadar içine giriyor — Torino'ya kadar mı, yoksa yalnızca Veneto'ya mı? Görüş verileri geldiğinde bu sıralama Milano, Bologna, Torino, Venedik ve Parma'yı en yoğun sisli başta olacak şekilde yerleştirir."
   },
+  "fog-namibia": {
+    "title": "Namibya'da Sis — Canlı Görüş Mesafesi Sıralaması",
+    "label": "Namibya",
+    "metaTitle": "Namibya'da sis — şu an en düşük görüş mesafesi",
+    "metaDesc": "Namibya şu anda nerede sise gömüldü: Walvis Bay'den İskelet Sahili boyunca canlı görüş mesafesi sıralaması, liste saat başı yeniden kurulur.",
+    "leadCity": "Görüş mesafesi {city} çevresinde {valueKm} km'ye düştü; bu saatte tüm Namibya'nın en kötüsü. Soğuk Benguela akıntısı Namib üzerindeki havayı yoğuşma noktasına dek soğutur; doğan sis bandı gece boyunca onlarca kilometre iç kesimlere ilerler — kumulların güvenebileceği tek su ve buradaki böceklerin kendi sırtlarından su içmesinin nedeni — ta ki güneş onu dağıtana kadar. Aşağıda {count} yer sıralanır ve liste saat başı yeniden kurulur.",
+    "leadEmpty": "Sis bugün Walvis Bay ve Swakopmund'da kıyıda mı tutunuyor, yoksa kumulların üzerinden iç kesimlere mi ilerledi? Görüş mesafesi değerleri geldiğinde bu sıralama Walvis Bay, Swakopmund, Lüderitz, Henties Bay ve Windhoek'i görüşün en kapalı olduğu yerden yukarı doğru dizer."
+  },
+  "fog-peru": {
+    "title": "Peru'da Sis — Canlı Görüş Mesafesi Sıralaması",
+    "label": "Peru",
+    "metaTitle": "Peru'da sis — şu an en düşük görüş mesafesi",
+    "metaDesc": "Peru şu anda nerede sise gömüldü: Lima'dan kuzeydeki çöle canlı görüş mesafesi sıralaması, liste saat başı yeniden kurulur.",
+    "leadCity": "Görüş mesafesi {city} çevresinde {valueKm} km'ye düştü; bu saatte tüm Peru'nun en kötüsü. Mayıstan kasıma soğuk Humboldt akıntısı kıyının üzerinde bir katman bulut kapağı tutar: bu, Lima'yı aylarca griye boyayan ve gerçekte yağmur yağdırmadan lomas tepelerini sulayan garúadır. Aşağıda {count} yer sıralanır ve liste saat başı yeniden kurulur.",
+    "leadEmpty": "Garúa bugün Lima'nın üzerinde mi, yoksa kuzeye, Trujillo ve Chiclayo'ya mı kaydı? Görüş mesafesi değerleri geldiğinde bu sıralama Lima, Callao, Trujillo, Chimbote ve Ica'yı görüşün en kapalı olduğu yerden yukarı doğru dizer."
+  },
   "fog-uae": {
     "title": "Birleşik Arap Emirlikleri'nde Sis — Canlı Görüş Mesafesi Sıralaması",
     "label": "Birleşik Arap Emirlikleri",

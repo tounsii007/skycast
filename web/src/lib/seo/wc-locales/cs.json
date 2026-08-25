@@ -583,6 +583,22 @@
     "leadCity": "Nikde v Itálii není teď vidět míň než ve městě {city}, kde dohlednost klesla na {valueKm} km. Pádská nížina drží vlhký vzduch sevřený mezi Alpami a Apeninami i několik dní v kuse, od Turína přes Milán a Boloňu až k benátským lagunám, a {count} měst je seřazeno níže, s novým pořadím každou hodinu.",
     "leadEmpty": "Kam až do Pádské nížiny mlha dnes dosáhne — k Turínu, nebo jen do Benátska? Jakmile dorazí měření dohlednosti, tento žebříček seřadí Milán, Boloňu, Turín, Benátky a Parmu, od nejzakalenějšího."
   },
+  "fog-namibia": {
+    "title": "Mlha v Namibii — živý žebříček dohlednosti",
+    "label": "Namibie",
+    "metaTitle": "Mlha v Namibii — kde je právě teď nejnižší dohlednost",
+    "metaDesc": "Kde je právě teď Namibie v mlze: živý žebříček dohlednosti od Walvis Bay podél Pobřeží koster, přestavovaný každou hodinu.",
+    "leadCity": "Dohlednost klesla ve městě {city} na {valueKm} km, nejníže v celé Namibii v této hodině. Studený Benguelský proud ochlazuje vzduch nad Namibem až ke kondenzaci a vzniklý mlžný pás se přes noc posune desítky kilometrů do vnitrozemí — jediná voda, se kterou duny mohou počítat, a důvod, proč zdejší brouci pijí z vlastních zad — dokud ji slunce nerozpustí. Níže je seřazeno {count} nejzakalenějších míst a přestavuje se každou hodinu.",
+    "leadEmpty": "Drží se dnes mlha na pobřeží u Walvis Bay a Swakopmundu, nebo pronikla do vnitrozemí nad duny? Jakmile dorazí měření dohlednosti, tento žebříček seřadí Walvis Bay, Swakopmund, Lüderitz, Henties Bay a Windhoek od nejzakalenějšího."
+  },
+  "fog-peru": {
+    "title": "Mlha v Peru — živý žebříček dohlednosti",
+    "label": "Peru",
+    "metaTitle": "Mlha v Peru — kde je právě teď nejnižší dohlednost",
+    "metaDesc": "Kde je právě teď Peru v mlze: živý žebříček dohlednosti od Limy až po poušť na severu, přestavovaný každou hodinu.",
+    "leadCity": "Dohlednost klesla ve městě {city} na {valueKm} km, nejníže v celém Peru v této hodině. Od května do listopadu drží studený Humboldtův proud nad pobřežím poklici z vrstevnaté oblačnosti: je to garúa, která na měsíce zešediví Limu a zavlažuje pahorky lomas, ačkoli vlastně neprší. Níže je seřazeno {count} nejzakalenějších míst a přestavuje se každou hodinu.",
+    "leadEmpty": "Leží dnes garúa nad Limou, nebo se posunula na sever k Trujillu a Chiclayu? Jakmile dorazí měření dohlednosti, tento žebříček seřadí Limu, Callao, Trujillo, Chimbote a Icu od nejzakalenějšího."
+  },
   "fog-uae": {
     "title": "Mlha ve Spojených arabských emirátech — živý žebříček dohlednosti",
     "label": "Spojené arabské emiráty",

@@ -583,6 +583,22 @@
     "leadCity": "Nergens in Italië is minder te zien dan in {city} op dit moment, met een zicht van nog maar {valueKm} km. De Povlakte houdt de vochtige lucht dagenlang gevangen tussen de Alpen en de Apennijnen, van Turijn via Milaan en Bologna tot de lagunes van Veneto, en hieronder staan {count} steden op volgorde, elk uur opnieuw gesorteerd.",
     "leadEmpty": "Hoe ver reikt de dichte mist vandaag de Povlakte in — tot Turijn of alleen tot Veneto? Als de zichtmetingen binnenkomen, zet dit klassement Milaan, Bologna, Turijn, Venetië en Parma op volgorde, de mistigste eerst."
   },
+  "fog-namibia": {
+    "title": "Mist in Namibië — Live zichtklassement",
+    "label": "Namibië",
+    "metaTitle": "Mist in Namibië — waar het zicht nu het slechtst is",
+    "metaDesc": "Waar Namibië nu in de mist ligt: een live zichtklassement van Walvisbaai tot de Skeletkust, elk uur opnieuw op volgorde gezet.",
+    "leadCity": "Het zicht is in {city} gezakt tot {valueKm} km, het slechtste van heel Namibië op dit moment. De koude Benguelastroom koelt de lucht boven de Namib af tot ze condenseert, en de mistbank die ontstaat schuift 's nachts tientallen kilometers landinwaarts — het enige water waarop de duinen kunnen rekenen, en de reden dat kevers hier van hun eigen rug drinken — tot de zon hem opruimt; de {count} mistigste plaatsen staan hier, elk uur opnieuw opgebouwd.",
+    "leadEmpty": "Blijft de mist vandaag aan de kust bij Walvisbaai en Swakopmund hangen, of is hij landinwaarts over de duinen geschoven? Zodra de zichtmetingen binnenkomen, sorteert dit klassement Walvisbaai, Swakopmund, Lüderitz, Henties Bay en Windhoek, de mistigste eerst."
+  },
+  "fog-peru": {
+    "title": "Mist in Peru — Live zichtklassement",
+    "label": "Peru",
+    "metaTitle": "Mist in Peru — waar het zicht nu het slechtst is",
+    "metaDesc": "Waar Peru nu in de mist ligt: een live zichtklassement van Lima tot de woestijn in het noorden, elk uur opnieuw op volgorde gezet.",
+    "leadCity": "Het zicht is in {city} gezakt tot {valueKm} km, het slechtste van heel Peru op dit moment. Van mei tot november houdt de koude Humboldtstroom een deksel van stratus boven de kust: de garúa, die Lima maandenlang grijs maakt en de lomas-heuvels bevloeit zonder ooit echt te regenen. De {count} mistigste plaatsen staan hier, elk uur opnieuw opgebouwd.",
+    "leadEmpty": "Ligt de garúa vandaag boven Lima, of is hij noordwaarts richting Trujillo en Chiclayo getrokken? Zodra de zichtmetingen binnenkomen, sorteert dit klassement Lima, Callao, Trujillo, Chimbote en Ica, de mistigste eerst."
+  },
   "fog-uae": {
     "title": "Mist in de Verenigde Arabische Emiraten — Live zichtklassement",
     "label": "Verenigde Arabische Emiraten",

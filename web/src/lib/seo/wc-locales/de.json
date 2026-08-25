@@ -583,6 +583,22 @@
     "leadCity": "Nirgendwo in Italien reicht der Blick derzeit so wenig weit wie in {city}, wo die Sichtweite auf {valueKm} km gesunken ist. Die Po-Ebene hält feuchte Luft tagelang zwischen Alpen und Apennin fest, von Turin über Mailand und Bologna bis zu den Lagunen Venetiens, und {count} Städte stehen unten im Ranking, stündlich neu sortiert.",
     "leadEmpty": "Wie weit reicht der Nebel heute in die Po-Ebene hinein — bis Turin oder nur bis Venetien? Wenn Sichtweiten eintreffen, reiht dieses Ranking Mailand, Bologna, Turin, Venedig und Parma, der dichteste Nebel zuerst."
   },
+  "fog-namibia": {
+    "title": "Nebel in Namibia — Live-Sichtweiten-Ranking",
+    "label": "Namibia",
+    "metaTitle": "Nebel in Namibia — die geringsten Sichtweiten jetzt",
+    "metaDesc": "Wo Namibia gerade im Nebel liegt: ein Live-Sichtweiten-Ranking von der Walvis Bay die Skelettküste hinauf, stündlich neu sortiert.",
+    "leadCity": "Die Sichtweite ist in {city} auf {valueKm} km gefallen, der niedrigste Wert in ganz Namibia. Der kalte Benguelastrom kühlt die Luft über der Namib, bis sie kondensiert, und die Nebelbank zieht über Nacht Dutzende Kilometer landeinwärts — das einzige Wasser, auf das die Dünen zählen können, und der Grund, warum die Käfer hier von ihrem eigenen Rücken trinken —, bis die Sonne sie auflöst. Die {count} trübsten Orte stehen unten, stündlich neu aufgebaut.",
+    "leadEmpty": "Hält sich der Nebel heute an der Küste bei Walvis Bay und Swakopmund, oder ist er landeinwärts über die Dünen geschoben? Sobald Sichtweiten vorliegen, ordnet dieses Ranking Walvis Bay, Swakopmund, Lüderitz, Henties Bay und Windhoek, der trübste Ort zuerst."
+  },
+  "fog-peru": {
+    "title": "Nebel in Peru — Live-Sichtweiten-Ranking",
+    "label": "Peru",
+    "metaTitle": "Nebel in Peru — die geringsten Sichtweiten jetzt",
+    "metaDesc": "Wo Peru gerade im Nebel liegt: ein Live-Sichtweiten-Ranking von Lima bis in die Wüste des Nordens, stündlich neu sortiert.",
+    "leadCity": "Die Sichtweite ist in {city} auf {valueKm} km gefallen, der niedrigste Wert in ganz Peru. Von Mai bis November hält der kalte Humboldtstrom einen Stratusdeckel über der Küste — die Garúa, die Lima monatelang grau färbt und die Lomas-Hügel bewässert, ohne je richtig zu regnen. Die {count} trübsten Orte stehen unten, stündlich neu aufgebaut.",
+    "leadEmpty": "Liegt die Garúa heute über Lima, oder ist sie nach Norden Richtung Trujillo und Chiclayo gezogen? Sobald Sichtweiten vorliegen, ordnet dieses Ranking Lima, Callao, Trujillo, Chimbote und Ica, der trübste Ort zuerst."
+  },
   "fog-uae": {
     "title": "Nebel in den Vereinigten Arabischen Emiraten — Live-Sichtweiten-Ranking",
     "label": "Vereinigte Arabische Emirate",

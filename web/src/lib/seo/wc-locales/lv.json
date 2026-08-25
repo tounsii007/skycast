@@ -583,6 +583,22 @@
     "leadCity": "Vismazāk pašlaik Itālijā var saredzēt pilsētā {city}, kur redzamība nokritusies līdz {valueKm} km. Po līdzenums mitro gaisu starp Alpiem un Apenīniem notur dienām ilgi, no Turīnas caur Milānu un Boloņu līdz Veneto lagūnām, un zemāk sakārtotas {count} pilsētas, pārkārtotas ik stundu.",
     "leadEmpty": "Līdz kurienei Po līdzenumā šodien sniedzas migla — līdz pat Turīnai vai tikai līdz Veneto? Kad pienāks redzamības mērījumi, šis reitings sarindos Milānu, Boloņu, Turīnu, Venēciju un Parmu, miglainākās vispirms."
   },
+  "fog-namibia": {
+    "title": "Migla Namībijā — redzamības reitings tiešraidē",
+    "label": "Namībija",
+    "metaTitle": "Migla Namībijā — kur redzamība ir vissliktākā",
+    "metaDesc": "Kur Namībijā pašlaik valda migla: redzamības reitings tiešraidē no Valvisbejas augšup pa Skeletu krastu, pārbūvēts ik stundu.",
+    "leadCity": "Redzamība pilsētā {city} nokritusi līdz {valueKm} km — vissliktākā visā Namībijā šajā stundā. Aukstā Bengelas straume dzesē gaisu virs Namiba, līdz tas kondensējas, un radusies miglas josla naktī pavirzās desmitiem kilometru dziļāk sauszemē: tas ir vienīgais ūdens, uz ko kāpas var paļauties, un iemesls, kāpēc šejienes vaboles dzer no pašu muguras. Šeit sakārtotas {count} miglainākās vietas, pārbūvētas ik stundu.",
+    "leadEmpty": "Vai migla šodien turas piekrastē pie Valvisbejas un Svakopmundes, vai iespiedusies dziļāk sauszemē pāri kāpām? Kad pienāks redzamības mērījumi, šis reitings sakārtos Valvisbeju, Svakopmundi, Līdericu, Hentisbeju un Vindhuku, miglainākās vispirms."
+  },
+  "fog-peru": {
+    "title": "Migla Peru — redzamības reitings tiešraidē",
+    "label": "Peru",
+    "metaTitle": "Migla Peru — kur redzamība ir vissliktākā",
+    "metaDesc": "Kur Peru pašlaik valda migla: redzamības reitings tiešraidē no Limas līdz ziemeļu tuksnesim, pārbūvēts ik stundu.",
+    "leadCity": "Redzamība pilsētā {city} nokritusi līdz {valueKm} km — vissliktākā visā Peru šajā stundā. No maija līdz novembrim aukstā Humbolta straume tur virs piekrastes slāņainu mākoņu vāku: tā ir garúa, kas mēnešiem ilgi padara Limu pelēku un dzirdina lomas pauguru, īsti nelīstot. Šeit sakārtotas {count} miglainākās vietas, pārbūvētas ik stundu.",
+    "leadEmpty": "Vai garúa šodien guļ virs Limas, vai tā aizvirzījusies uz ziemeļiem pret Truhiljo un Čiklajo? Kad pienāks redzamības mērījumi, šis reitings sakārtos Limu, Kaljao, Truhiljo, Čimboti un Iku, miglainākās vispirms."
+  },
   "fog-uae": {
     "title": "Migla Apvienotajos Arābu Emirātos — redzamības reitings tiešraidē",
     "label": "Apvienotie Arābu Emirāti",

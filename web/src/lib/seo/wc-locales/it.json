@@ -583,6 +583,22 @@
     "leadCity": "In questo momento in Italia non si vede meno che a {city}, con la visibilità scesa a {valueKm} km. La Pianura Padana trattiene l'aria umida fra Alpi e Appennini per giorni interi, da Torino a Milano e Bologna fino alle lagune venete; qui sotto {count} città in classifica, riordinate ogni ora.",
     "leadEmpty": "Fin dove arriva oggi la nebbia in Pianura Padana — fino a Torino o solo in Veneto? Quando arrivano i dati di visibilità, questa classifica dispone Milano, Bologna, Torino, Venezia e Parma in ordine, dalla più fitta."
   },
+  "fog-namibia": {
+    "title": "Nebbia in Namibia — Classifica della visibilità in diretta",
+    "label": "Namibia",
+    "metaTitle": "Nebbia in Namibia — la visibilità più bassa adesso",
+    "metaDesc": "Dove la Namibia è avvolta dalla nebbia in questo momento: classifica della visibilità in tempo reale da Walvis Bay alla Costa degli Scheletri, ogni ora.",
+    "leadCity": "La visibilità è scesa a {valueKm} km a {city}, la peggiore di tutta la Namibia in questo momento. La fredda corrente del Benguela raffredda l'aria sopra il Namib fino a farla condensare, e il banco che si forma avanza nella notte per decine di chilometri verso l'interno — l'unica acqua su cui le dune possano contare, e il motivo per cui qui i coleotteri bevono dal proprio dorso — finché il sole non lo dissolve; qui sono classificate le {count} località più chiuse, ricostruite ogni ora.",
+    "leadEmpty": "Oggi la nebbia resta sulla costa, a Walvis Bay e Swakopmund, o è entrata nell'interno sopra le dune? Quando arrivano i dati di visibilità, questa classifica ordina Walvis Bay, Swakopmund, Lüderitz, Henties Bay e Windhoek, dalla più nebbiosa."
+  },
+  "fog-peru": {
+    "title": "Nebbia in Perù — Classifica della visibilità in diretta",
+    "label": "Perù",
+    "metaTitle": "Nebbia in Perù — la visibilità più bassa adesso",
+    "metaDesc": "Dove il Perù è avvolto dalla nebbia in questo momento: classifica della visibilità in tempo reale da Lima al deserto del nord, ogni ora.",
+    "leadCity": "La visibilità è scesa a {valueKm} km a {city}, la peggiore di tutto il Perù in questo momento. Da maggio a novembre la fredda corrente di Humboldt tiene un coperchio di strati sulla costa: è la garúa, che ingrigisce Lima per mesi e bagna le colline delle lomas senza mai piovere davvero. Qui sono classificate le {count} località più chiuse, ricostruite ogni ora.",
+    "leadEmpty": "Oggi la garúa sta su Lima o è risalita verso Trujillo e Chiclayo? Quando arrivano i dati di visibilità, questa classifica ordina Lima, Callao, Trujillo, Chimbote e Ica, dalla più nebbiosa."
+  },
   "fog-uae": {
     "title": "Nebbia negli Emirati Arabi Uniti — Classifica della visibilità in diretta",
     "label": "Emirati Arabi Uniti",

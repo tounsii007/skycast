@@ -575,6 +575,22 @@
     "leadCity": "Hvergi á Ítalíu er skyggnið verra en í {city} þessa stundina, komið niður í {valueKm} km. Pó-sléttan fangar rakt loft milli Alpanna og Appennínafjalla dögum saman, allt frá Tórínó um Mílanó og Bologna út í lónin í Veneto, og {count} borgir eru raðaðar hér að neðan, endurraðað á klukkustundar fresti.",
     "leadEmpty": "Hversu langt inn á Pó-sléttuna nær þokan í dag — alla leið til Tórínó eða aðeins yfir Veneto? Þegar skyggnismælingar berast raðar þessi röðun Mílanó, Bologna, Tórínó, Feneyjum og Parma, dimmast efst."
   },
+  "fog-namibia": {
+    "title": "Þoka í Namibíu — bein skyggnisröðun",
+    "label": "Namibía",
+    "metaTitle": "Þoka í Namibíu — minnsta skyggnið núna",
+    "metaDesc": "Hvar Namibía er þokufull núna: bein skyggnisröðun sem nær frá Walvis Bay norður eftir Beinagrindaströndinni, endurgerð á klukkustundar fresti.",
+    "leadCity": "Skyggnið er komið niður í {valueKm} km við {city}, það lakasta í allri Namibíu þessa stundina. Kaldi Benguelastraumurinn kælir loftið yfir Namib uns það þéttist, og þokubakkinn sem myndast færist tugi kílómetra inn í land yfir nóttina — eina vatnið sem sandöldurnar geta reitt sig á og ástæðan fyrir því að bjöllurnar hér drekka af eigin baki — þar til sólin eyðir honum; hér eru {count} dimmustu staðirnir, endurgerðir á klukkustundar fresti.",
+    "leadEmpty": "Heldur þokan sig við ströndina hjá Walvis Bay og Swakopmund í dag eða hefur hún þrengt sér inn yfir sandöldurnar? Þegar skyggnismælingar berast raðar þessi röðun Walvis Bay, Swakopmund, Lüderitz, Henties Bay og Windhoek, dimmast efst."
+  },
+  "fog-peru": {
+    "title": "Þoka í Perú — bein skyggnisröðun",
+    "label": "Perú",
+    "metaTitle": "Þoka í Perú — minnsta skyggnið núna",
+    "metaDesc": "Hvar Perú er þokufullt núna: bein skyggnisröðun sem nær frá Líma norður í eyðimörkina, endurgerð á klukkustundar fresti.",
+    "leadCity": "Skyggnið er komið niður í {valueKm} km við {city}, það lakasta í öllu Perú þessa stundina. Frá maí fram í nóvember heldur kaldi Humboldtstraumurinn loki af flákaskýjum yfir ströndinni: það er garúa, sem gerir Líma grámyglulega mánuðum saman og vökvar lomas-hæðirnar án þess að rigni í raun. Hér eru {count} dimmustu staðirnir, endurgerðir á klukkustundar fresti.",
+    "leadEmpty": "Liggur garúa yfir Líma í dag eða hefur hún færst norður í átt að Trujillo og Chiclayo? Þegar skyggnismælingar berast raðar þessi röðun Líma, Callao, Trujillo, Chimbote og Ica, dimmast efst."
+  },
   "fog-uae": {
     "title": "Þoka í Sameinuðu arabísku furstadæmunum — bein skyggnisröðun",
     "label": "Sameinuðu arabísku furstadæmin",

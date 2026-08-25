@@ -583,6 +583,22 @@
     "leadCity": "Itaalias pole nähtavus hetkel kusagil halvem kui linnas {city}, kus see on langenud {valueKm} km-ni. Po tasandik püüab niiske õhu Alpide ja Apenniinide vahele päevadeks kinni, Torinost läbi Milano ja Bologna Veneto laguunideni, ja allpool on reastatud {count} linna, mis järjestatakse iga tunni tagant ümber.",
     "leadEmpty": "Kui kaugele Po tasandikku udu täna ulatub — kas Torinoni või ainult Venetoni? Kui nähtavuse näidud kohale jõuavad, seab see edetabel Milano, Bologna, Torino, Veneetsia ja Parma ritta, kõige udusem eespool."
   },
+  "fog-namibia": {
+    "title": "Udu Namiibias — nähtavuse edetabel reaalajas",
+    "label": "Namiibia",
+    "metaTitle": "Udu Namiibias — kus on nähtavus praegu halvim",
+    "metaDesc": "Kus Namiibia on praegu udus: reaalajas nähtavuse edetabel Walvis Bayst mööda Skeletirannikut, tabel koostatakse iga tund uuesti.",
+    "leadCity": "Nähtavus on linnas {city} langenud {valueKm} km-ni, kogu Namiibia halvim sel tunnil. Külm Benguela hoovus jahutab Namibi kohal õhku kondenseerumiseni, ja tekkinud udupank nihkub öö jooksul kümneid kilomeetreid sisemaale — ainus vesi, millele luited võivad loota, ja põhjus, miks siinsed mardikad joovad omaenda seljalt — kuni päike selle hajutab. Allpool on reastatud {count} kõige udusemat paika ja tabel koostatakse iga tund uuesti.",
+    "leadEmpty": "Kas udu püsib täna rannikul Walvis Bays ja Swakopmundis või on see tunginud sisemaale luidete kohale? Kui nähtavuse näidud saabuvad, järjestab see edetabel Walvis Bay, Swakopmundi, Lüderitzi, Henties Bay ja Windhoeki kõige udusemast alates."
+  },
+  "fog-peru": {
+    "title": "Udu Peruus — nähtavuse edetabel reaalajas",
+    "label": "Peruu",
+    "metaTitle": "Udu Peruus — kus on nähtavus praegu halvim",
+    "metaDesc": "Kus Peruu on praegu udus: reaalajas nähtavuse edetabel Limast põhja kõrbeni, tabel koostatakse iga tund uuesti.",
+    "leadCity": "Nähtavus on linnas {city} langenud {valueKm} km-ni, kogu Peruu halvim sel tunnil. Maist novembrini hoiab külm Humboldti hoovus ranniku kohal kihtpilvede kaant: see on garúa, mis muudab Lima kuudeks halliks ja kastab lomas-küngastikku, ehkki päriselt vihma ei saja. Allpool on reastatud {count} kõige udusemat paika ja tabel koostatakse iga tund uuesti.",
+    "leadEmpty": "Kas garúa lasub täna Lima kohal või on see nihkunud põhja poole Trujillo ja Chiclayo suunas? Kui nähtavuse näidud saabuvad, järjestab see edetabel Lima, Callao, Trujillo, Chimbote ja Ica kõige udusemast alates."
+  },
   "fog-uae": {
     "title": "Udu Araabia Ühendemiraatides — nähtavuse edetabel reaalajas",
     "label": "Araabia Ühendemiraadid",

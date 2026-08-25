@@ -583,6 +583,22 @@
     "leadCity": "Nicăieri în Italia nu se vede mai puțin decât în {city} în acest moment, cu vizibilitatea coborâtă la {valueKm} km. Câmpia Padului ține aerul umed prins între Alpi și Apenini zile în șir, de la Torino prin Milano și Bologna până la lagunele venete, iar {count} orașe sunt clasate mai jos, reordonate din oră în oră.",
     "leadEmpty": "Cât de adânc intră ceața în Câmpia Padului astăzi — până la Torino sau doar în Veneto? Când sosesc măsurătorile de vizibilitate, acest clasament așază Milano, Bologna, Torino, Veneția și Parma în ordine, cu cea mai densă ceață în frunte."
   },
+  "fog-namibia": {
+    "title": "Ceață în Namibia — clasament live al vizibilității",
+    "label": "Namibia",
+    "metaTitle": "Ceață în Namibia — cea mai scăzută vizibilitate acum",
+    "metaDesc": "Unde este Namibia învăluită în ceață chiar acum: un clasament live al vizibilității, de la Walvis Bay până pe Coasta Scheletelor, refăcut orar.",
+    "leadCity": "Vizibilitatea a coborât la {valueKm} km la {city}, cea mai slabă din toată Namibia în acest moment. Curentul rece Benguela răcește aerul deasupra Namibului până la condensare, iar banda de ceață astfel născută intră peste noapte zeci de kilometri în interior — singura apă pe care se pot bizui dunele și motivul pentru care gândacii de aici beau de pe propriul spate — până o risipește soarele; aici sunt clasate cele {count} localități cele mai cețoase, refăcute din oră în oră.",
+    "leadEmpty": "Astăzi ceața se ține pe coastă, la Walvis Bay și Swakopmund, sau a pătruns în interior peste dune? Odată sosite măsurătorile de vizibilitate, acest clasament ordonează Walvis Bay, Swakopmund, Lüderitz, Henties Bay și Windhoek, începând cu cea mai cețoasă."
+  },
+  "fog-peru": {
+    "title": "Ceață în Peru — clasament live al vizibilității",
+    "label": "Peru",
+    "metaTitle": "Ceață în Peru — cea mai scăzută vizibilitate acum",
+    "metaDesc": "Unde este Peru învăluit în ceață chiar acum: un clasament live al vizibilității, de la Lima până în deșertul din nord, refăcut din oră în oră.",
+    "leadCity": "Vizibilitatea a coborât la {valueKm} km la {city}, cea mai slabă din tot Peru în acest moment. Din mai până în noiembrie, curentul rece Humboldt ține deasupra coastei un capac de stratus: este garúa, care înnegurează Lima luni la rând și udă colinele lomas fără să plouă cu adevărat. Aici sunt clasate cele {count} localități cele mai cețoase, refăcute din oră în oră.",
+    "leadEmpty": "Astăzi garúa stă peste Lima sau a urcat spre Trujillo și Chiclayo? Odată sosite măsurătorile de vizibilitate, acest clasament ordonează Lima, Callao, Trujillo, Chimbote și Ica, începând cu cea mai cețoasă."
+  },
   "fog-uae": {
     "title": "Ceață în Emiratele Arabe Unite — clasament live al vizibilității",
     "label": "Emiratele Arabe Unite",

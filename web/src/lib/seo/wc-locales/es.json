@@ -575,6 +575,22 @@
     "leadCity": "Ningún lugar de Italia ve menos que {city} en este momento, con la visibilidad reducida a {valueKm} km. La llanura del Po retiene el aire húmedo entre los Alpes y los Apeninos durante días, de Turín a Milán y Bolonia y hasta las lagunas del Véneto, y abajo se clasifican {count} ciudades, reordenadas cada hora.",
     "leadEmpty": "¿Hasta dónde llega hoy la niebla en la llanura del Po, hasta Turín o solo al Véneto? Cuando lleguen los datos de visibilidad, esta clasificación colocará Milán, Bolonia, Turín, Venecia y Parma en orden, la más cerrada primero."
   },
+  "fog-namibia": {
+    "title": "Niebla en Namibia — Ranking de visibilidad en directo",
+    "label": "Namibia",
+    "metaTitle": "Niebla en Namibia — la visibilidad más baja ahora",
+    "metaDesc": "Dónde está Namibia tomada por la niebla ahora mismo: ranking de visibilidad en directo de Walvis Bay a la Costa de los Esqueletos, rehecho cada hora.",
+    "leadCity": "La visibilidad ha caído a {valueKm} km en {city}, la más baja de toda Namibia en este momento. La fría corriente de Benguela enfría el aire sobre el Namib hasta que condensa, y el banco que se forma avanza decenas de kilómetros tierra adentro durante la noche — el único agua con la que cuentan las dunas, y la razón por la que aquí los escarabajos beben de su propio lomo — hasta que el sol lo despeja; aquí se clasifican los {count} lugares más cerrados, rehechos cada hora.",
+    "leadEmpty": "¿Se mantiene hoy la niebla en la costa, en Walvis Bay y Swakopmund, o ha entrado tierra adentro sobre las dunas? En cuanto lleguen las medidas de visibilidad, esta clasificación ordenará Walvis Bay, Swakopmund, Lüderitz, Henties Bay y Windhoek empezando por la más cerrada."
+  },
+  "fog-peru": {
+    "title": "Niebla en Perú — Ranking de visibilidad en directo",
+    "label": "Perú",
+    "metaTitle": "Niebla en Perú — la visibilidad más baja ahora",
+    "metaDesc": "Dónde está Perú tomado por la niebla ahora mismo: ranking de visibilidad en directo de Lima al desierto del norte, rehecho cada hora.",
+    "leadCity": "La visibilidad ha caído a {valueKm} km en {city}, la más baja de todo el Perú en este momento. De mayo a noviembre la fría corriente de Humboldt mantiene una tapa de estratos sobre la costa: es la garúa que vuelve gris a Lima durante meses y riega las lomas sin llegar a llover. Aquí se clasifican los {count} lugares más cerrados, rehechos cada hora.",
+    "leadEmpty": "¿La garúa está hoy sobre Lima o ha subido hacia Trujillo y Chiclayo? En cuanto se reciban las medidas de visibilidad, esta clasificación ordenará Lima, Callao, Trujillo, Chimbote e Ica empezando por la más cerrada."
+  },
   "fog-uae": {
     "title": "Niebla en los Emiratos Árabes Unidos — Ranking de visibilidad en directo",
     "label": "Emiratos Árabes Unidos",

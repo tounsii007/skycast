@@ -583,6 +583,22 @@
     "leadCity": "En aquest moment enlloc d'Itàlia no s'hi veu menys que a {city}, amb la visibilitat reduïda a {valueKm} km. La plana del Po reté l'aire humit entre els Alps i els Apenins durant dies seguits, de Torí a les llacunes del Vèneto passant per Milà i Bolonya, i a sota hi ha {count} ciutats classificades, que es reordenen cada hora.",
     "leadEmpty": "Fins a quin punt de la plana del Po arriba avui la boira, fins a Torí o només al Vèneto? Quan arribin les lectures de visibilitat, aquest rànquing col·locarà Milà, Bolonya, Torí, Venècia i Parma per ordre, de la més emboirada cap avall."
   },
+  "fog-namibia": {
+    "title": "Boira a Namíbia — Rànquing de visibilitat en directe",
+    "label": "Namíbia",
+    "metaTitle": "Boira a Namíbia — la visibilitat més baixa ara mateix",
+    "metaDesc": "On és Namíbia presa per la boira ara mateix: rànquing de visibilitat en directe de Walvis Bay a la Costa dels Esquelets, refet cada hora.",
+    "leadCity": "La visibilitat ha caigut a {valueKm} km a {city}, la més baixa de tota Namíbia en aquest moment. El fred corrent de Benguela refreda l'aire sobre el Namib fins que condensa, i el banc que es forma avança desenes de quilòmetres terra endins durant la nit — l'única aigua amb què poden comptar les dunes, i la raó per la qual aquí els escarabats beuen del seu propi dors — fins que el sol l'esbandeix; aquí es classifiquen els {count} llocs més tancats, refets cada hora.",
+    "leadEmpty": "Avui la boira s'aguanta a la costa, a Walvis Bay i Swakopmund, o ha entrat terra endins sobre les dunes? Quan arribin les lectures de visibilitat, aquest rànquing ordena Walvis Bay, Swakopmund, Lüderitz, Henties Bay i Windhoek començant per la més tancada."
+  },
+  "fog-peru": {
+    "title": "Boira al Perú — Rànquing de visibilitat en directe",
+    "label": "Perú",
+    "metaTitle": "Boira al Perú — la visibilitat més baixa ara mateix",
+    "metaDesc": "On és el Perú pres per la boira ara mateix: rànquing de visibilitat en directe de Lima al desert del nord, refet cada hora.",
+    "leadCity": "La visibilitat ha caigut a {valueKm} km a {city}, la més baixa de tot el Perú en aquest moment. De maig a novembre el fred corrent de Humboldt manté una tapa d'estrats sobre la costa: és la garúa, que engrisa Lima durant mesos i rega els turons de les lomas sense arribar a ploure. Aquí es classifiquen els {count} llocs més tancats, refets cada hora.",
+    "leadEmpty": "La garúa és avui sobre Lima o ha pujat cap a Trujillo i Chiclayo? Quan arribin les lectures de visibilitat, aquest rànquing ordena Lima, Callao, Trujillo, Chimbote i Ica començant per la més tancada."
+  },
   "fog-uae": {
     "title": "Boira als Emirats Àrabs Units — Rànquing de visibilitat en directe",
     "label": "Emirats Àrabs Units",

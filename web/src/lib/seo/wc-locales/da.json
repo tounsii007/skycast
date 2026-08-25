@@ -575,6 +575,22 @@
     "leadCity": "Ingen steder i Italien kan man se mindre end i {city} i øjeblikket, hvor sigtbarheden er nede på {valueKm} km. Posletten fanger den fugtige luft mellem Alperne og Apenninerne i dagevis, fra Torino over Milano og Bologna til lagunerne i Veneto, og {count} byer rangordnes nedenfor, sorteret på ny hver time.",
     "leadEmpty": "Hvor langt ind i Posletten når tågen i dag — helt til Torino eller kun til Veneto? Når sigtbarhedsmålingerne lander, placerer denne rangliste Milano, Bologna, Torino, Venedig og Parma i rækkefølge med den tætteste tåge først."
   },
+  "fog-namibia": {
+    "title": "Tåge i Namibia — live-sigtbarhedsrangliste",
+    "label": "Namibia",
+    "metaTitle": "Tåge i Namibia — den dårligste sigtbarhed lige nu",
+    "metaDesc": "Hvor Namibia ligger i tæt tåge lige nu: en live-sigtbarhedsrangliste fra Walvis Bay op langs Skeletkysten, bygget om hver time.",
+    "leadCity": "Sigtbarheden er faldet til {valueKm} km ved {city}, den dårligste i hele Namibia denne time. Den kolde Benguelastrøm køler luften over Namib, til den kondenserer, og den tågebanke, der opstår, driver i løbet af natten snesevis af kilometer ind i landet — det eneste vand, klitterne kan regne med, og grunden til at billerne her drikker af deres egen ryg — indtil solen rydder den; de {count} tågeste steder står nedenfor, bygget om hver time.",
+    "leadEmpty": "Holder tågen sig i dag ved kysten i Walvis Bay og Swakopmund, eller er den trængt ind over klitterne? Når sigtbarhedsmålingerne ankommer, sorterer denne rangliste Walvis Bay, Swakopmund, Lüderitz, Henties Bay og Windhoek fra den tætteste tåge og op."
+  },
+  "fog-peru": {
+    "title": "Tåge i Peru — live-sigtbarhedsrangliste",
+    "label": "Peru",
+    "metaTitle": "Tåge i Peru — den dårligste sigtbarhed lige nu",
+    "metaDesc": "Hvor Peru ligger i tæt tåge lige nu: en live-sigtbarhedsrangliste fra Lima til ørkenen i nord, bygget om hver time.",
+    "leadCity": "Sigtbarheden er faldet til {valueKm} km ved {city}, den dårligste i hele Peru denne time. Fra maj til november holder den kolde Humboldtstrøm et låg af stratus over kysten: det er garúaen, der gør Lima grå i månedsvis og vander lomas-bakkerne, uden at det egentlig regner. De {count} tågeste steder står nedenfor, bygget om hver time.",
+    "leadEmpty": "Ligger garúaen over Lima i dag, eller er den trukket nordpå mod Trujillo og Chiclayo? Når sigtbarhedsmålingerne ankommer, sorterer denne rangliste Lima, Callao, Trujillo, Chimbote og Ica fra den tætteste tåge og op."
+  },
   "fog-uae": {
     "title": "Tåge i De Forenede Arabiske Emirater — live-sigtbarhedsrangliste",
     "label": "De Forenede Arabiske Emirater",

@@ -583,6 +583,22 @@
     "leadCity": "Não há em Itália sítio onde se veja menos do que em {city} neste momento, com a visibilidade a descer para {valueKm} km. A planície do Pó prende o ar húmido entre os Alpes e os Apeninos durante dias seguidos, de Turim a Milão e Bolonha até às lagunas do Véneto, e as {count} cidades abaixo são reordenadas a cada hora.",
     "leadEmpty": "Até onde chega hoje o nevoeiro na planície do Pó — até Turim ou só ao Véneto? Quando entrarem as leituras de visibilidade, este ranking coloca Milão, Bolonha, Turim, Veneza e Parma por ordem, a mais cerrada em primeiro."
   },
+  "fog-namibia": {
+    "title": "Nevoeiro na Namíbia — Ranking de visibilidade",
+    "label": "Namíbia",
+    "metaTitle": "Nevoeiro na Namíbia — a visibilidade mais baixa agora",
+    "metaDesc": "Onde é que a Namíbia está fechada pelo nevoeiro: ranking de visibilidade em direto, de Walvis Bay à Costa dos Esqueletos, refeito de hora a hora.",
+    "leadCity": "A visibilidade caiu para {valueKm} km em {city}, a mais baixa de toda a Namíbia neste momento. A fria corrente de Benguela arrefece o ar sobre o Namibe até condensar, e o banco que se forma avança dezenas de quilómetros para o interior durante a noite — a única água com que as dunas podem contar, e a razão por que aqui os escaravelhos bebem do próprio dorso — até o sol o desfazer; as {count} localidades mais cerradas ficam aqui, refeitas de hora a hora.",
+    "leadEmpty": "Hoje o nevoeiro aguenta-se na costa, em Walvis Bay e Swakopmund, ou entrou pelo interior sobre as dunas? Quando chegarem as leituras de visibilidade, este ranking ordena Walvis Bay, Swakopmund, Lüderitz, Henties Bay e Windhoek a partir da mais cerrada."
+  },
+  "fog-peru": {
+    "title": "Nevoeiro no Peru — Ranking de visibilidade",
+    "label": "Peru",
+    "metaTitle": "Nevoeiro no Peru — a visibilidade mais baixa agora",
+    "metaDesc": "Onde é que o Peru está fechado pelo nevoeiro: ranking de visibilidade em direto, de Lima ao deserto do norte, refeito de hora a hora.",
+    "leadCity": "A visibilidade caiu para {valueKm} km em {city}, a mais baixa de todo o Peru neste momento. De maio a novembro a fria corrente de Humboldt segura uma tampa de estratos sobre a costa: é a garúa, que deixa Lima cinzenta durante meses e rega as colinas das lomas sem chegar a chover. As {count} localidades mais cerradas ficam aqui, refeitas de hora a hora.",
+    "leadEmpty": "Hoje a garúa está sobre Lima ou subiu para Trujillo e Chiclayo? Quando chegarem as leituras de visibilidade, este ranking ordena Lima, Callao, Trujillo, Chimbote e Ica a partir da mais cerrada."
+  },
   "fog-uae": {
     "title": "Nevoeiro nos Emirados Árabes Unidos — Ranking de visibilidade",
     "label": "Emirados Árabes Unidos",
