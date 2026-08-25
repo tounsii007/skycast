@@ -367,6 +367,14 @@
     "leadCity": "Lengst án rigningar í Pakistan er {city}, nú {value} dagar frá síðustu almennilegu rigningu. Meirihluti landsins er þurr: Balúkistan eitt er nærri helmingur flatarmáls Pakistans og fær á ári minni úrkomu en einn monsúneftirmiðdagur skilar yfir Lahore. {count} borgir eftir dögum án rigningar.",
     "leadEmpty": "Pakistan ræktar á leysingavatni, ekki úrkomu — Indus og þverár hennar bera snjóinn úr Karakoram niður á akra sem annars væru eyðimörk. Þessi listi telur dagana frá síðasta millimetra, borg fyrir borg."
   },
+  "dry-spell-south-africa": {
+    "title": "Þurrkar í Suður-Afríku — beinn listi",
+    "label": "Suður-Afríka",
+    "metaTitle": "Þurrkar í Suður-Afríku — lengsta tímabilið án rigningar",
+    "metaDesc": "Beinn þurrkalisti fyrir Suður-Afríku: hvar hefur lengst verið þurrt, frá Höfðahéraði með vetrarrigningum til Highveld með sumarrigningum, uppfært á klukkustundar fresti.",
+    "leadCity": "Lengsti þurrkakaflinn í Suður-Afríku stendur yfir í borginni {city}: {value} dagar frá síðustu almennilegu rigningu. Landið fylgir tveimur regndagatölum í senn — Vestur-Höfðahérað fyllir lónin sín að vetri með lægðum af Atlantshafi, en Highveld og austurhlutinn bíða sumarþrumuveðranna — svo tvær þurrar vikur þýða andstæða hluti á sitthvorum endanum. {count} borgir raðað eftir dögum án rigningar.",
+    "leadEmpty": "Höfðaborg taldi allt sumarið 2018 niður að degi núll, deginum þegar loka átti fyrir vatnið í borginni og senda íbúa á úthlutunarstöðvar; um þrír mánuðir voru eftir. Um leið og mælingar berast fylgir listinn yfirstandandi kafla borg fyrir borg og telur dagana frá síðasta millimetra."
+  },
   "dry-spell-spain": {
     "title": "Þurrkakafli á Spáni — bein röðun",
     "label": "Spánn",

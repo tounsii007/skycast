@@ -375,6 +375,14 @@
     "leadCity": "Längst utan regn i Pakistan är {city}, nu {value} dygn sedan senaste riktiga regn. Merparten av landet är torrt: enbart Baluchistan utgör nästan halva Pakistans yta och får på ett år mindre regn än en enda monsuneftermiddag lägger över Lahore. {count} städer efter dygn utan regn.",
     "leadEmpty": "Pakistan brukar smältvatten, inte nederbörd — Indus och dess bifloder för Karakorams snötäcke ner till fält som annars vore öken. Den här listan räknar dygnen sedan senaste millimetern, stad för stad."
   },
+  "dry-spell-south-africa": {
+    "title": "Torka i Sydafrika — live-ranking",
+    "label": "Sydafrika",
+    "metaTitle": "Torka i Sydafrika — längsta perioden utan regn",
+    "metaDesc": "Live-ranking av torkan i Sydafrika: var det har gått längst utan regn, från Kapprovinsens vinterregn till Highvelds sommarregn, uppdaterad varje timme.",
+    "leadCity": "Sydafrikas längsta torrperiod pågår i {city}: {value} dagar sedan det senaste riktiga regnet. Landet har två regnkalendrar samtidigt — Västra Kapprovinsen fyller sina dammar på vintern med atlantiska fronter, medan Highveld och öster väntar på sommarens åskväder — så två torra veckor betyder motsatta saker i de båda ändarna. {count} städer sorterade efter dagar utan regn.",
+    "leadEmpty": "Kapstaden räknade hela sommaren 2018 ner mot Day Zero, dagen då stadens kranar skulle stängas och invånarna hänvisas till utlämningsställen; det fattades ungefär tre månader. Så snart mätvärdena kommer in följer rankingen den pågående perioden stad för stad och räknar dagarna sedan den senaste millimetern."
+  },
   "dry-spell-spain": {
     "title": "Torrperiod i Spanien — liveranking",
     "label": "Spanien",

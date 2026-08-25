@@ -375,6 +375,14 @@
     "leadCity": "Nejdelší sucho v Pákistánu je v {city} — {value} dní od posledního pořádného deště. Většina země je vyprahlá: samotný Balúčistán zabírá téměř polovinu rozlohy Pákistánu a za rok dostane míň deště, než jediné monzunové odpoledne vylije na Láhaur. {count} měst podle dnů bez deště.",
     "leadEmpty": "Pákistán hospodaří s vodou z tání, ne se srážkami: Indus a jeho přítoky snášejí sněhovou pokrývku Karákóramu dolů na pole, která by jinak byla poušť. Tenhle žebříček počítá dny od posledního milimetru, město po městě."
   },
+  "dry-spell-south-africa": {
+    "title": "Sucho v Jihoafrické republice — žebříček živě",
+    "label": "Jihoafrická republika",
+    "metaTitle": "Sucho v Jihoafrické republice — nejdelší období bez deště",
+    "metaDesc": "Živý žebříček sucha pro Jihoafrickou republiku: kde nepršelo nejdéle, od Kapska se zimními srážkami po letní Highveld, aktualizováno každou hodinu.",
+    "leadCity": "Nejdelší sucho v Jihoafrické republice trvá ve městě {city}: {value} dní od posledního pořádného deště. Země vede dva dešťové kalendáře najednou — Západní Kapsko plní své přehrady v zimě z atlantských front, zatímco Highveld a východ čekají na letní bouřky — a tak dva suché týdny znamenají na obou koncích pravý opak. {count} měst podle dnů bez deště.",
+    "leadEmpty": "Kapské Město celé léto 2018 odpočítávalo ke Dni nula, datu, kdy se měly zavřít městské kohoutky a obyvatelé odkázat na výdejní místa; scházely k němu asi tři měsíce. Jakmile dorazí měření, žebříček sleduje probíhající období město po městě a počítá dny od posledního milimetru."
+  },
   "dry-spell-spain": {
     "title": "Období sucha ve Španělsku — živý žebříček",
     "label": "Španělsko",

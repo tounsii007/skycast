@@ -8450,6 +8450,21 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ South Africa — whole-country DROUGHT ranking (country "ZA") ═══════════════════════════════════════════════════════
+  {
+    slug: "dry-spell-south-africa", kind: "drought", country: "ZA", wholeCountry: true, regionSlug: "south-africa", regionEn: "South Africa", inSitemap: true,
+    copy: {
+      en: {
+        title: "Dry Spell in South Africa — Live Ranking",
+        label: "South Africa",
+        metaTitle: "Dry spell in South Africa — the longest run without rain",
+        metaDesc: "Live dry-spell ranking for South Africa: where it has gone longest without rain, from the winter-rainfall Cape to the summer-rainfall Highveld, updated hourly.",
+        lead: (d) => d.city
+          ? `South Africa's longest dry spell is running at ${d.city}, ${round(d.value!)} days since the last real rain. The country keeps two rainfall calendars at once: the Western Cape fills its dams in winter off Atlantic fronts, while the Highveld and the east wait for summer thunderstorms, so the same dry fortnight means opposite things at either end. ${d.count} cities ranked by days since rain.`
+          : "Cape Town spent the summer of 2018 counting down to Day Zero, the date the municipal taps were to be closed and the city sent to collection points; it came within about three months of it. This ranking follows the current run city by city, counting days since the last millimetre, as soon as readings land.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────

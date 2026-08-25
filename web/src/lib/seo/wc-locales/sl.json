@@ -375,6 +375,14 @@
     "leadCity": "Najdaljša suša v Pakistanu je v mestu {city} — {value} dni od zadnjega pravega dežja. Večji del države je suh: sam Beludžistan zavzema skoraj polovico površine Pakistana in v letu dni dobi manj dežja, kot ga eno samo monsunsko popoldne izlije na Lahore. {count} mest, razvrščenih po dnevih brez dežja.",
     "leadEmpty": "Pakistan gospodari s talno vodo, ne s padavinami: Ind in njegovi pritoki nosijo snežno odejo Karakoruma navzdol na polja, ki bi bila sicer puščava. Ta lestvica šteje dneve od zadnjega milimetra, mesto za mestom."
   },
+  "dry-spell-south-africa": {
+    "title": "Suša v Južni Afriki — lestvica v živo",
+    "label": "Južna Afrika",
+    "metaTitle": "Suša v Južni Afriki — najdaljše obdobje brez dežja",
+    "metaDesc": "Lestvica suše v živo za Južno Afriko: kje najdlje ni deževalo, od Kapske s zimskim dežjem do Highvelda s poletnim, osveženo vsako uro.",
+    "leadCity": "Najdaljša suša v Južni Afriki traja v mestu {city}: {value} dni od zadnjega pravega dežja. Država hkrati vodi dva dežna koledarja — Zahodna Kapska svoje zadrževalnike polni pozimi z atlantskimi frontami, Highveld in vzhod pa čakata na poletne nevihte — zato dva suha tedna na obeh koncih pomenita nasprotno. {count} mest po dnevih brez dežja.",
+    "leadEmpty": "Cape Town je poletje 2018 preživel v odštevanju do dneva nič, datuma, ko naj bi zaprli mestne pipe in prebivalce napotili na razdelilna mesta; manjkali so mu približno trije meseci. Takoj ko pridejo meritve, lestvica spremlja tekoče obdobje mesto za mestom in šteje dneve od zadnjega milimetra."
+  },
   "dry-spell-spain": {
     "title": "Sušno obdobje v Španiji — lestvica v živo",
     "label": "Španija",

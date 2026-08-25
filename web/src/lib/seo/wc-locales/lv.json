@@ -375,6 +375,14 @@
     "leadCity": "Garākā sausuma sērija Pakistānā ir pilsētā {city} — {value} dienas kopš pēdējā īstā lietus. Lielākā daļa valsts ir sausa: viena pati Beludžistāna aizņem gandrīz pusi Pakistānas platības un gadā saņem mazāk lietus, nekā viena vienīga musona pēcpusdiena izgāž pār Lahoru. {count} pilsētas pēc dienām bez lietus.",
     "leadEmpty": "Pakistāna saimnieko ar kūstošo ūdeni, nevis ar nokrišņiem: Inda un tās pietekas nes Karakoruma sniega segu lejup uz laukiem, kas citādi būtu tuksnesis. Šis reitings skaita dienas kopš pēdējā milimetra, pilsētu pa pilsētai."
   },
+  "dry-spell-south-africa": {
+    "title": "Sausums Dienvidāfrikā — tiešraides rangs",
+    "label": "Dienvidāfrika",
+    "metaTitle": "Sausums Dienvidāfrikā — garākais posms bez lietus",
+    "metaDesc": "Dienvidāfrikas sausuma rangs tiešraidē: kur visilgāk nav lijis, no ziemas lietu Kapzemes līdz vasaras lietu Haivelda, atjaunots ik stundu.",
+    "leadCity": "Garākais sausuma posms Dienvidāfrikā turpinās pilsētā {city}: {value} dienas kopš pēdējā īstā lietus. Valstī vienlaikus darbojas divi lietus kalendāri — Rietumkapzeme piepilda savas ūdenskrātuves ziemā ar Atlantijas frontēm, savukārt Haivelda un austrumi gaida vasaras negaisus — tāpēc divas sausas nedēļas abos galos nozīmē pretējo. {count} pilsētas pēc dienām bez lietus.",
+    "leadEmpty": "Keiptauna 2018. gada vasarā skaitīja dienas līdz Nulles dienai — datumam, kad pilsētas krāni bija jāaizgriež un iedzīvotāji jānosūta uz ūdens izdales punktiem; līdz tam pietrūka apmēram trīs mēnešu. Tiklīdz pienāk mērījumi, rangs seko pašreizējam posmam pilsētu pa pilsētai un skaita dienas kopš pēdējā milimetra."
+  },
   "dry-spell-spain": {
     "title": "Sausuma periods Spānijā — reitings tiešraidē",
     "label": "Spānija",

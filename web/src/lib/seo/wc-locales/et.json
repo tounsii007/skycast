@@ -375,6 +375,14 @@
     "leadCity": "Pakistani pikim vihmata seeria kestab linnas {city} — {value} päeva viimasest korralikust vihmast. Suurem osa riigist on kuiv: ainuüksi Belutšistan on ligi pool Pakistani pindalast ja saab aastas vähem vihma, kui üksainus mussooni pärastlõuna Lahore kohale kallab. {count} linna vihmata päevade järgi.",
     "leadEmpty": "Pakistan majandab sulaveega, mitte sademetega: Indus ja tema lisajõed toovad Karakorumi lumikatte alla põldudele, mis muidu oleksid kõrb. See edetabel loeb päevi viimasest millimeetrist, linnade kaupa."
   },
+  "dry-spell-south-africa": {
+    "title": "Põud Lõuna-Aafrikas — otseedetabel",
+    "label": "Lõuna-Aafrika",
+    "metaTitle": "Põud Lõuna-Aafrikas — pikim vihmata periood",
+    "metaDesc": "Lõuna-Aafrika põua edetabel otse: kus pole kõige kauem sadanud, talviste vihmade Kapimaast suviste vihmade Highveldini, uueneb iga tund.",
+    "leadCity": "Lõuna-Aafrika pikim põuaperiood kestab linnas {city}: {value} päeva viimasest korralikust vihmast. Riigis kehtib korraga kaks vihmakalendrit — Lääne-Kapimaa täidab oma veehoidlaid talvel Atlandi frontidega, Highveld ja idaosa aga ootavad suviseid äikesi — nii et kaks kuiva nädalat tähendavad maa kahes otsas vastupidist. {count} linna kuivade päevade järgi.",
+    "leadEmpty": "Kaplinn luges 2018. aasta suvel päevi nullpäevani, kuupäevani, mil linna kraanid pidi kinni keeratama ja elanikud veejaotuspunktidesse saadetama; sinnani jäi umbes kolm kuud. Niipea kui mõõtmised saabuvad, jälgib edetabel käimasolevat perioodi linna kaupa ja loeb päevi viimasest millimeetrist."
+  },
   "dry-spell-spain": {
     "title": "Põuaperiood Hispaanias — edetabel otse",
     "label": "Hispaania",

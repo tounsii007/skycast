@@ -375,6 +375,14 @@
     "leadCity": "Pakistan'ın en uzun kurak serisi {city} kentinde: son gerçek yağmurdan bu yana {value} gün. Ülkenin büyük bölümü kurak: tek başına Belucistan Pakistan yüzölçümünün neredeyse yarısı ve bir yılda, tek bir muson öğleden sonrasının Lahor'a boşalttığından daha az yağmur alıyor. {count} şehir, yağmursuz güne göre sıralı.",
     "leadEmpty": "Pakistan yağışla değil, erime suyuyla tarım yapar: İndus ve kolları Karakurum'un kar örtüsünü aşağıya, yoksa çöl olacak tarlalara taşır. Bu sıralama son milimetreden bu yana geçen günleri şehir şehir sayar."
   },
+  "dry-spell-south-africa": {
+    "title": "Güney Afrika'da kuraklık — canlı sıralama",
+    "label": "Güney Afrika",
+    "metaTitle": "Güney Afrika'da kuraklık — yağmursuz en uzun dönem",
+    "metaDesc": "Güney Afrika için canlı kuraklık sıralaması: en uzun süredir nerede yağmur yağmadı, kış yağışlı Kap'tan yaz yağışlı Highveld'e, saatlik güncellenir.",
+    "leadCity": "Güney Afrika'nın en uzun kurak dönemi {city} kentinde sürüyor: son doğru dürüst yağmurun üzerinden {value} gün geçti. Ülke aynı anda iki yağış takvimi işletir — Batı Kap barajlarını kışın Atlantik cepheleriyle doldurur, Highveld ile doğu ise yaz gök gürültülü sağanaklarını bekler — bu yüzden iki kurak hafta ülkenin iki ucunda birbirinin tersi anlama gelir. {count} kent yağmursuz gün sayısına göre sıralandı.",
+    "leadEmpty": "Cape Town 2018 yazını Sıfır Gün'e geri sayarak geçirdi; belediye musluklarının kapatılıp kentin dağıtım noktalarına yönlendirileceği o tarihe yaklaşık üç ay kalmıştı. Ölçümler gelir gelmez bu sıralama, süren dönemi kent kent izleyip son milimetreden bu yana geçen günleri sayar."
+  },
   "dry-spell-spain": {
     "title": "İspanya'da Kurak Dönem — Canlı Sıralama",
     "label": "İspanya",

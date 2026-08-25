@@ -375,6 +375,14 @@
     "leadCity": "Chuỗi khô dài nhất Pakistan đang ở {city}, {value} ngày kể từ trận mưa thực sự cuối cùng. Phần lớn đất nước là khô hạn: riêng Balochistan đã chiếm gần nửa diện tích Pakistan và cả năm nhận ít mưa hơn lượng một buổi chiều gió mùa trút xuống Lahore. {count} thành phố xếp theo số ngày không mưa.",
     "leadEmpty": "Pakistan canh tác bằng nước tan chảy, không phải bằng mưa: sông Ấn và các phụ lưu đưa lớp tuyết Karakoram xuống những cánh đồng lẽ ra đã là sa mạc. Bảng này đếm số ngày kể từ milimét cuối cùng, theo từng thành phố."
   },
+  "dry-spell-south-africa": {
+    "title": "Hạn hán ở Nam Phi — bảng xếp hạng trực tiếp",
+    "label": "Nam Phi",
+    "metaTitle": "Hạn hán ở Nam Phi — nơi lâu chưa mưa nhất",
+    "metaDesc": "Bảng xếp hạng hạn hán trực tiếp cho Nam Phi: nơi nào lâu chưa mưa nhất, từ vùng Cape mưa mùa đông đến cao nguyên Highveld mưa mùa hè, cập nhật hằng giờ.",
+    "leadCity": "Đợt khô hạn dài nhất Nam Phi đang diễn ra tại {city}, {value} ngày kể từ trận mưa ra trò gần nhất. Đất nước này chạy hai cuốn lịch mưa cùng lúc: Western Cape tích đầy hồ chứa vào mùa đông nhờ các front từ Đại Tây Dương, còn Highveld và miền đông thì chờ dông mùa hè, nên hai tuần không mưa mang ý nghĩa trái ngược ở hai đầu đất nước. {count} thành phố xếp theo số ngày không mưa.",
+    "leadEmpty": "Mùa hè năm 2018, Cape Town đếm ngược tới Ngày Không, ngày vòi nước thành phố sẽ bị khóa và người dân phải ra điểm cấp nước, và đã đến gần mốc đó chỉ còn khoảng ba tháng. Ngay khi có số liệu, bảng xếp hạng sẽ theo dõi đợt khô hiện tại theo từng thành phố, đếm số ngày kể từ milimét mưa cuối cùng."
+  },
   "dry-spell-spain": {
     "title": "Đợt khô hạn ở Tây Ban Nha — Bảng xếp hạng trực tiếp",
     "label": "Tây Ban Nha",

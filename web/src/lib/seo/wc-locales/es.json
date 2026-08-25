@@ -367,6 +367,14 @@
     "leadCity": "La racha más larga sin lluvia de Pakistán se da en {city}, con {value} días desde la última lluvia de verdad. Buena parte del país es árida: solo Baluchistán ocupa casi la mitad del territorio y recibe en un año menos lluvia de la que una sola tarde de monzón descarga sobre Lahore. {count} ciudades ordenadas por días sin lluvia.",
     "leadEmpty": "Pakistán cultiva con agua de deshielo, no con lluvia: el Indo y sus afluentes bajan la nieve del Karakórum hasta campos que de otro modo serían desierto. Este ranking cuenta los días desde el último milímetro, ciudad por ciudad."
   },
+  "dry-spell-south-africa": {
+    "title": "Sequía en Sudáfrica — ranking en vivo",
+    "label": "Sudáfrica",
+    "metaTitle": "Sequía en Sudáfrica — la racha más larga sin lluvia",
+    "metaDesc": "Ranking de sequía en vivo para Sudáfrica: dónde lleva más tiempo sin llover, del Cabo de lluvias invernales al Highveld de lluvias de verano, actualizado cada hora.",
+    "leadCity": "La racha seca más larga de Sudáfrica la vive ahora {city}, con {value} días desde la última lluvia de verdad. El país maneja dos calendarios de lluvia a la vez: el Cabo Occidental llena sus embalses en invierno con los frentes atlánticos, mientras el Highveld y el este esperan las tormentas de verano, de modo que quince días secos significan cosas opuestas en cada extremo. {count} ciudades ordenadas por días sin lluvia.",
+    "leadEmpty": "Ciudad del Cabo pasó el verano de 2018 contando hacia el Día Cero, la fecha en que se cerrarían los grifos municipales y la ciudad tendría que recoger el agua en puntos de reparto; se quedó a unos tres meses. En cuanto lleguen las mediciones, este ranking seguirá la racha actual ciudad por ciudad, contando los días desde el último milímetro."
+  },
   "dry-spell-spain": {
     "title": "Racha seca en España — Ranking en directo",
     "label": "España",

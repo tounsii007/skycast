@@ -375,6 +375,14 @@
     "leadCity": "Najdulja suša u Pakistanu je u gradu {city} — {value} dana od posljednje prave kiše. Veći dio zemlje je sušan: sam Beludžistan zauzima gotovo polovicu površine Pakistana i u godinu dana dobije manje kiše nego što je jedno jedino monsunsko poslijepodne izlije na Lahore. {count} gradova poredanih po danima bez kiše.",
     "leadEmpty": "Pakistan gospodari otopljenom vodom, ne oborinom: Ind i njegove pritoke nose snježni pokrivač Karakoruma dolje na polja koja bi inače bila pustinja. Ova ljestvica broji dane od posljednjeg milimetra, grad po grad."
   },
+  "dry-spell-south-africa": {
+    "title": "Suša u Južnoj Africi — ljestvica uživo",
+    "label": "Južna Afrika",
+    "metaTitle": "Suša u Južnoj Africi — najduže razdoblje bez kiše",
+    "metaDesc": "Ljestvica suše uživo za Južnu Afriku: gdje najduže nije pala kiša, od Kapa sa zimskim kišama do Highvelda s ljetnima, osvježava se svaki sat.",
+    "leadCity": "Najduža suša u Južnoj Africi traje u gradu {city}: {value} dana od posljednje prave kiše. Zemlja istodobno vodi dva kišna kalendara — Zapadni Kap puni svoje akumulacije zimi s atlantskih fronta, dok Highveld i istok čekaju ljetne oluje — pa dva suha tjedna na dva kraja zemlje znače suprotno. {count} gradova po danima bez kiše.",
+    "leadEmpty": "Cape Town je cijelo ljeto 2018. odbrojavao do Dana nula, datuma kad su gradske slavine trebale biti zatvorene, a stanovnici upućeni na mjesta podjele vode; nedostajala su mu oko tri mjeseca. Čim stignu mjerenja, ljestvica prati trenutačno razdoblje grad po grad i broji dane od posljednjeg milimetra."
+  },
   "dry-spell-spain": {
     "title": "Sušno razdoblje u Španjolskoj — ljestvica uživo",
     "label": "Španjolska",

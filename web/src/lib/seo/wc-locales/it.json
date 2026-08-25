@@ -375,6 +375,14 @@
     "leadCity": "La serie più lunga senza pioggia del Pakistan è a {city}, {value} giorni dall'ultima pioggia vera. Gran parte del paese è arida: il solo Belucistan copre quasi metà della superficie pakistana e riceve in un anno meno pioggia di quanta ne scarichi su Lahore un singolo pomeriggio di monsone. {count} città ordinate per giorni senza pioggia.",
     "leadEmpty": "Il Pakistan coltiva con l'acqua di fusione, non con la pioggia: l'Indo e i suoi affluenti portano il manto nevoso del Karakorum giù verso campi che altrimenti sarebbero deserto. Questa classifica conta i giorni dall'ultimo millimetro, città per città."
   },
+  "dry-spell-south-africa": {
+    "title": "Siccità in Sudafrica — classifica in tempo reale",
+    "label": "Sudafrica",
+    "metaTitle": "Siccità in Sudafrica — il periodo più lungo senza pioggia",
+    "metaDesc": "Classifica della siccità in tempo reale per il Sudafrica: dove non piove da più tempo, dal Capo delle piogge invernali all'Highveld delle piogge estive, aggiornata ogni ora.",
+    "leadCity": "Il periodo secco più lungo del Sudafrica è in corso a {city}, con {value} giorni dall'ultima pioggia vera. Il paese segue due calendari delle piogge insieme: il Capo Occidentale riempie i suoi invasi d'inverno con i fronti atlantici, mentre l'Highveld e l'est aspettano i temporali estivi, così due settimane asciutte significano cose opposte alle due estremità. {count} città ordinate per giorni senza pioggia.",
+    "leadEmpty": "Città del Capo passò l'estate del 2018 a contare i giorni verso il Day Zero, la data in cui i rubinetti comunali sarebbero stati chiusi e la città mandata ai punti di raccolta: ci mancarono circa tre mesi. Appena arrivano i dati, questa classifica segue il periodo in corso città per città, contando i giorni dall'ultimo millimetro."
+  },
   "dry-spell-spain": {
     "title": "Siccità in Spagna — Classifica in diretta",
     "label": "Spagna",
