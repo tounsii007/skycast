@@ -85,28 +85,28 @@ const LATIN_TOKENS = ["km/h", "km/t", "km/klst", "km", "mm", "cm", "AQI", "UV", 
 const latinRunOk = (run) => LATIN_TOKENS.some((t) => t.toLowerCase().includes(run.toLowerCase()));
 const SCRIPT_MIX = /[Ѐ-ӿ぀-ヿ一-鿿가-힯][A-Za-z]{2,}|[A-Za-z]{2,}[Ѐ-ӿ぀-ヿ一-鿿가-힯]/g;
 
-// A single character from the wrong *non-Latin* script — a stray 活 dropped into a Russian
-// sentence, or a Cyrillic а typed into a Japanese one. SCRIPT_MIX above only sees Latin next to
-// non-Latin, so it walks straight past this; nothing else can either, because the entry is the
-// right length, is not English, and keeps every token. Korean and Japanese legitimately carry
-// Han characters, so the rule is only that Cyrillic and CJK/Hangul never appear in each other.
-const CYRILLIC = /[Ѐ-ӿ]/;
-const CJK_HANGUL = /[぀-ヿ㐀-鿿가-힯]/;
-const FOREIGN_SCRIPT = { ru: CJK_HANGUL, uk: CJK_HANGUL, bg: CJK_HANGUL, ja: CYRILLIC, zh: CYRILLIC, ko: CYRILLIC };
-
-// The same trap in the other direction, and the one that actually caught a draft: a Cyrillic а or
-// о typed into a Latin sentence. It renders identically to the Latin letter, so proofreading never
-// sees it, and every other rule here is blind — the entry is the right length, is not English, and
-// keeps every token. The word simply stops matching itself for search, and the page ships a term
-// no reader can find. Latin-script languages carry no Cyrillic or Greek at all, so the rule is
-// absolute; the checks above stay scoped to the non-Latin set, which is why this needs its own.
-const HOMOGLYPH = /[Ѐ-ӿͰ-Ͽ]/;
-
-// NON_LATIN_LANGS above is the set the mixed-script rules apply to, not the set of non-Latin
-// alphabets: Greek, Arabic and Persian are absent from it because those rules do not fit them.
-// The homoglyph rule needs the actual alphabet, so it names the Latin-writing languages itself —
-// el must be allowed its Greek, or every Greek entry on the site reports as a stray character.
-const LATIN_SCRIPT_LANGS = (lang) => !NON_LATIN_LANGS.has(lang) && !["el", "ar", "fa"].includes(lang);
+// A single character from a script the language does not use — a Cyrillic а typed into a Croatian
+// word, a stray 活 in a Russian sentence, an Arabic-Indic digit left in a Turkish one. SCRIPT_MIX
+// above only sees Latin welded to non-Latin, so it walks straight past all of these; nothing else
+// can either, because the entry is the right length, is not English, and keeps every token. The
+// homoglyph case is the nastiest: а and o render identically to their Latin twins, so proofreading
+// never sees them, and the word simply stops matching itself for search.
+//
+// So every language declares what it may NOT contain rather than only the non-Latin ones — the
+// same model scripts/check-faq-locales.mjs already uses, which is the stricter of the two and the
+// one worth keeping. Naming only the pairs that had bitten us (Cyrillic vs CJK, Cyrillic/Greek in
+// Latin) left the rest of the matrix open. Korean and Japanese legitimately carry Han characters,
+// which is why CJK and Hangul sit in one block rather than two.
+const CYRILLIC = "Ѐ-ӿ";
+const CJK_HANGUL = "぀-ヿ㐀-鿿가-힯";
+const GREEK = "Ͱ-Ͽ";
+const ARABIC = "؀-ۿ";
+const OWN_SCRIPT = { ru: CYRILLIC, uk: CYRILLIC, bg: CYRILLIC, ja: CJK_HANGUL, zh: CJK_HANGUL, ko: CJK_HANGUL, el: GREEK, ar: ARABIC, fa: ARABIC };
+const foreignScript = (lang) => {
+  // Latin-script languages own none of these blocks; the others own exactly one.
+  const own = OWN_SCRIPT[lang];
+  return new RegExp(`[${[CYRILLIC, CJK_HANGUL, GREEK, ARABIC].filter((b) => b !== own).join("")}]`);
+};
 
 const source = JSON.parse(readFileSync(join(dir, "_source-en.json"), "utf8"));
 /** Topics whose English copy puts a unit immediately after the value (heat °C, storm km/h, snow cm…). */
@@ -192,23 +192,17 @@ for (const file of files.sort()) {
       }
     }
 
-    if (LATIN_SCRIPT_LANGS(lang)) {
-      for (const f of FIELDS) {
-        const stray = e[f].match(HOMOGLYPH);
-        if (stray) {
-          const i = e[f].indexOf(stray[0]);
-          bad(slug, `${f} has a Cyrillic/Greek "${stray[0]}" in Latin text: "…${e[f].slice(Math.max(0, i - 12), i + 13)}…"`);
-        }
+    const foreign = foreignScript(lang);
+    for (const f of FIELDS) {
+      const stray = e[f].match(foreign);
+      if (stray) {
+        const i = e[f].indexOf(stray[0]);
+        bad(slug, `${f} has a stray "${stray[0]}" from a script ${lang} does not use: "…${e[f].slice(Math.max(0, i - 12), i + 13)}…"`);
       }
     }
 
     if (NON_LATIN_LANGS.has(lang)) {
       for (const f of FIELDS) {
-        const stray = e[f].match(FOREIGN_SCRIPT[lang]);
-        if (stray) {
-          const i = e[f].indexOf(stray[0]);
-          bad(slug, `${f} has a stray "${stray[0]}" from another script: "…${e[f].slice(Math.max(0, i - 12), i + 13)}…"`);
-        }
         for (const m of e[f].matchAll(SCRIPT_MIX)) {
           const run = m[0].match(/[A-Za-z]+/)[0];
           if (latinRunOk(run)) continue;
