@@ -164,10 +164,10 @@ export const FLOOD_PAGE_LOCALES: Record<string, Record<string, string>> = {
   "nl": {
     "page.floodRiskTitle": "Overstromingsrisico",
     "page.floodRiskDesc": "Overstromingsrisico van rivieren voor elke plaats ter wereld: huidige afvoer, afwijking van normaal, trend, de spreiding van het GloFAS-ensemble en het seizoensgebonden overstromingsrisico – modelindicatie, geen officiële waarschuwing.",
-    "page.floodRiskLocalCta": "Bekijk het overstromingsrisico waar u bent",
+    "page.floodRiskLocalCta": "Bekijk het overstromingsrisico waar je bent",
     "page.riverWeatherTitle": "Rivierweer",
     "page.riverWeatherDesc": "Riviercondities voor elke plaats ter wereld: huidige afvoer, stroming ten opzichte van de seizoensnormaal, trend, de GloFAS-ensembleverwachting en het maandelijkse stromingspatroon.",
-    "page.riverWeatherLocalCta": "Bekijk de rivier bij u in de buurt"
+    "page.riverWeatherLocalCta": "Bekijk de rivier bij jou in de buurt"
   },
   "pl": {
     "page.floodRiskTitle": "Ryzyko powodziowe",

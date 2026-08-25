@@ -829,7 +829,7 @@
     "metaTitle": "Fala upałów w Chinach — najgorętsze miasta na żywo",
     "metaDesc": "Ranking upałów w Chinach na żywo: najgorętsze miasta od „miast-pieców” w dorzeczu Jangcy po Kotlinę Turfańską, uszeregowane według temperatury i aktualizowane co godzinę.",
     "leadCity": "Najgorętszym miejscem w Chinach jest w tej chwili {city} z temperaturą {value} °C. Od „miast-pieców” w dorzeczu Jangcy po Kotlinę Turfańską w Sinciangu ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
-    "leadEmpty": "Gdzie jest teraz najgoręcej w Chinach — w dorzeczu Jangcy czy na pustyni Sinciangu? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Chongqing, Wuhan, Xi’an, Turfan i inne miasta według temperatury."
+    "leadEmpty": "Gdzie jest teraz najgoręcej w Chinach — w dorzeczu Jangcy czy na pustyni Sinciangu? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Chongqing, Wuhan, Xi'an, Turfan i inne miasta według temperatury."
   },
   "heatwave-colombia": {
     "title": "Fala upałów w Kolumbii — temperatury na żywo",
@@ -1989,7 +1989,7 @@
     "metaTitle": "Świeży śnieg w Kanadzie — najbardziej ośnieżone miasta na żywo",
     "metaDesc": "Ranking śniegu w Kanadzie na żywo: gdzie spada teraz najwięcej świeżego śniegu, od Gór Skalistych po pas śnieżny Quebecu, aktualizowany co godzinę.",
     "leadCity": "Najwięcej świeżego śniegu w Kanadzie spada obecnie w mieście {city} — {value} cm spodziewane w nadchodzącym tygodniu. Od Gór Skalistych Kolumbii Brytyjskiej po pas śnieżny Quebecu ten ranking na żywo zestawia {count} najbardziej ośnieżonych miast kraju, aktualizowany co godzinę.",
-    "leadEmpty": "Gdzie w Kanadzie spada teraz najwięcej śniegu — w Górach Skalistych czy w pasie śnieżnym Quebecu? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje miasto Quebec, St. John’s, Sudbury, Whistler i inne miasta według świeżego śniegu."
+    "leadEmpty": "Gdzie w Kanadzie spada teraz najwięcej śniegu — w Górach Skalistych czy w pasie śnieżnym Quebecu? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje miasto Quebec, St. John's, Sudbury, Whistler i inne miasta według świeżego śniegu."
   },
   "snow-denmark": {
     "title": "Śnieg w Danii — ranking na żywo",

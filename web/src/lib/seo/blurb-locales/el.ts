@@ -541,7 +541,7 @@ const d: BlurbDict = {
   "Canyon-mouth hidden bay": "Κρυφός κόλπος στο στόμιο φαραγγιού",
   "Cap Bon fortress beach": "Παραλία-φρούριο του Cap Bon",
   "Cap Bon sands": "Άμμος του Cap Bon",
-  "Cap d'Antibes": "Καπ ντ’Αντίμπ",
+  "Cap d'Antibes": "Καπ ντ'Αντίμπ",
   "Cap-Chevalier kite spot": "Σημείο kite του Cap Chevalier",
   "Cap-Juluca crescent": "Μηνίσκος του Cap Juluca",
   "Cape-Greco sheltered bay": "Προστατευμένος κόλπος του Κάβο Γκρέκο",

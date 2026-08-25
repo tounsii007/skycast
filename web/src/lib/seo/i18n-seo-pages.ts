@@ -667,7 +667,7 @@ const EN: Record<string, string> = {
   "records.ex.wettest": "Wettest",
   "records.byTemp": "Cities by temperature",
   "records.allTime": "All-time records by city",
-  "records.allTimeIntro": "The ranking above is live. For the hottest, coldest and wettest days ever recorded, open a city’s climate page — each lists its historical extremes drawn from decades of ERA5 reanalysis.",
+  "records.allTimeIntro": "The ranking above is live. For the hottest, coldest and wettest days ever recorded, open a city's climate page — each lists its historical extremes drawn from decades of ERA5 reanalysis.",
   "records.faq.extremeQ": "Which city in {country} has the most extreme weather right now?",
   "records.faq.extremeA": "{summary} {windy} is the windiest at {windT} km/h and {wet} has the highest rain chance at {wetT} %.",
   "records.faq.measuredQ": "How are the weather extremes in {country} measured?",

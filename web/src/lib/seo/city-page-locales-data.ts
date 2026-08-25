@@ -295,8 +295,8 @@ export const CLIMATE_INTRO_DATA: Partial<Record<PageLang, ClimateIntroDict>> = {
   },
   uk: {
     climate: { tropical: "тропічний клімат", subtropical: "теплий субтропічний клімат", temperate: "помірний клімат", cold: "холодний континентальний клімат", polar: "полярний клімат" },
-    summer: { tropical: "спекотне, вологе й часто дощове", subtropical: "спекотне й нерідко посушливе", temperate: "тепле", cold: "коротке й м’яке", polar: "коротке й прохолодне" },
-    winter: { tropical: "тепла й трохи сухіша", subtropical: "м’яка", temperate: "прохолодна або холодна", cold: "довга й морозна", polar: "довга, темна й морозна" },
+    summer: { tropical: "спекотне, вологе й часто дощове", subtropical: "спекотне й нерідко посушливе", temperate: "тепле", cold: "коротке й м'яке", polar: "коротке й прохолодне" },
+    winter: { tropical: "тепла й трохи сухіша", subtropical: "м'яка", temperate: "прохолодна або холодна", cold: "довга й морозна", polar: "довга, темна й морозна" },
     monthsSummerN: "з червня по серпень", monthsWinterN: "з грудня по лютий",
     openings: ["У місті {name} переважає {climate}", "{Climate} визначає погоду в {name}, {country}", "{Climate} формує зміну сезонів у {name}", "У {name}, {country}, панує {climate}"],
     seasons: "літо ({summerMonths}) {summer}, тоді як зима ({winterMonths}) {winter}",

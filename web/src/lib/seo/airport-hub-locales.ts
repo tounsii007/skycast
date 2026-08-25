@@ -234,7 +234,7 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
       "Temps en directe als aeroports del món: categoria de vol (VFR/MVFR/IFR/LIFR), sostre, visibilitat, vent i l'últim METAR, per país.",
     countryMetaTitle: "Aeroports a {country} — categoria de vol",
     countryMetaDesc:
-      "Temps en directe a tots els aeroports de {country}: categoria de vol (VFR/MVFR/IFR/LIFR), sostre, visibilitat, vent i l’últim METAR.",
+      "Temps en directe a tots els aeroports de {country}: categoria de vol (VFR/MVFR/IFR/LIFR), sostre, visibilitat, vent i l'últim METAR.",
   },
   tr: {
     hubMetaTitle: "Havalimanı havası — uçuş kategorisi ve METAR",

@@ -151,7 +151,7 @@ export const EN_DICT: ClimateChangeDict = {
   },
   method: {
     title: "How these projections are made",
-    body: "Figures compare a 2031–2050 future period with the 1991–2020 WMO baseline, using an ensemble of {models} high-resolution CMIP6 climate models statistically downscaled to about 10 km and bias-corrected to ERA5-Land. Each indicator is computed separately for every model and then the model-by-model change is averaged — taking the difference first cancels each model’s systematic bias, so the projected change is far more robust than any single model’s absolute value. The “model range” shown on each card is the spread across the individual models, an honest measure of uncertainty; “agreement” is how many of them concur on the direction of change. Projections describe a plausible mid-century climate, not a forecast for any particular year.",
+    body: "Figures compare a 2031–2050 future period with the 1991–2020 WMO baseline, using an ensemble of {models} high-resolution CMIP6 climate models statistically downscaled to about 10 km and bias-corrected to ERA5-Land. Each indicator is computed separately for every model and then the model-by-model change is averaged — taking the difference first cancels each model's systematic bias, so the projected change is far more robust than any single model's absolute value. The “model range” shown on each card is the spread across the individual models, an honest measure of uncertainty; “agreement” is how many of them concur on the direction of change. Projections describe a plausible mid-century climate, not a forecast for any particular year.",
     summary: "Figures compare 2031–2050 with the 1991–2020 WMO baseline across an ensemble of {models} downscaled CMIP6 climate models. They describe a plausible mid-century climate, not a forecast for any particular year.",
     readMore: "Full methodology",
   },
@@ -271,7 +271,7 @@ export const EN_DICT: ClimateChangeDict = {
     faq: [
       { q: "Will {city} get wetter or drier by 2050?", a: "{city} is projected to become {direction} — annual rainfall changes by about {annPct} by 2031–2050, from roughly {base} mm to {fut} mm a year (model range {low} to {high} mm)." },
       { q: "Will heavy rain increase in {city}?", a: "Heavy-rain days (20 mm or more) are projected to change by about {heavyDelta} per year, and the wettest single day of the year by {rxDelta} mm — a warmer atmosphere holds more moisture, so downpours tend to intensify even where annual totals are flat." },
-      { q: "How does rainfall shift by season in {city}?", a: "{seasonList} — the projected change in each season’s total precipitation by 2031–2050." },
+      { q: "How does rainfall shift by season in {city}?", a: "{seasonList} — the projected change in each season's total precipitation by 2031–2050." },
       { q: "Does less rain mean drought risk?", a: "Lower totals combined with more heat raise evaporation and dry-spell risk; higher heavy-rain days raise flash-flood risk. Both can rise together as rainfall concentrates into fewer, heavier events — which is why seasonal and intensity metrics matter as much as the annual total." },
     ],
   },

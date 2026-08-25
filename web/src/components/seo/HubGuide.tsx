@@ -34,7 +34,7 @@ const CONTENT: Record<HubView, GuideContent> = {
     heading: "How to read the air quality index",
     lead: [
       "Air quality is reported on the European Air Quality Index (EAQI), a 1–6 band scale computed from the worst-performing pollutant at each location. A city can sit in the “Good” band for particulates yet be pushed to “Moderate” by ground-level ozone on a hot afternoon, so the headline band always reflects the single most limiting pollutant right now.",
-      "The per-city pages add a rolling 24-hour trend and the day’s peak for each pollutant, so you can see whether the air is clearing or deteriorating rather than just the current snapshot.",
+      "The per-city pages add a rolling 24-hour trend and the day's peak for each pollutant, so you can see whether the air is clearing or deteriorating rather than just the current snapshot.",
     ],
     scaleTitle: "European Air Quality Index bands",
     bands: [
@@ -74,7 +74,7 @@ const CONTENT: Record<HubView, GuideContent> = {
     termsTitle: "Reading the risk levels",
     terms: [
       { term: "Grains per m³", def: "Pollen is measured as grains per cubic metre of air; the app maps this to Low / Moderate / High / Very High risk bands per allergen." },
-      { term: "Peak vs. average", def: "The daily figure is the day’s peak concentration — the worst hour — not a 24-hour mean, so it flags the riskiest part of the day." },
+      { term: "Peak vs. average", def: "The daily figure is the day's peak concentration — the worst hour — not a 24-hour mean, so it flags the riskiest part of the day." },
       { term: "Weather effects", def: "Dry, warm, breezy days lift counts; steady rain washes pollen out of the air and gives temporary relief." },
     ],
     sourceTitle: "Coverage & source",
@@ -83,7 +83,7 @@ const CONTENT: Record<HubView, GuideContent> = {
   climate: {
     heading: "How to read the climate normals",
     lead: [
-      "Climate is the long-run pattern behind day-to-day weather. These pages summarise a decade of ERA5 reanalysis into month-by-month normals, all-time extremes and counts of notable days, so you can see what a place is typically like in any given month — the question a forecast can’t answer weeks or months ahead.",
+      "Climate is the long-run pattern behind day-to-day weather. These pages summarise a decade of ERA5 reanalysis into month-by-month normals, all-time extremes and counts of notable days, so you can see what a place is typically like in any given month — the question a forecast can't answer weeks or months ahead.",
       "Because the same baseline is computed for every city, the monthly figures are directly comparable between destinations, which is what makes them useful for planning a trip or a move.",
     ],
     scaleTitle: "What each climate figure means",
@@ -96,7 +96,7 @@ const CONTENT: Record<HubView, GuideContent> = {
     ],
     termsTitle: "Key terms",
     terms: [
-      { term: "Normal vs. average", def: "A “normal” is an average computed over a fixed multi-year baseline, so a single warm or cold year doesn’t distort it." },
+      { term: "Normal vs. average", def: "A “normal” is an average computed over a fixed multi-year baseline, so a single warm or cold year doesn't distort it." },
       { term: "Reanalysis", def: "ERA5 blends historical observations with a physical model to reconstruct a consistent hourly record everywhere on Earth — including places without a weather station." },
       { term: "Warming trend", def: "The change in annual temperature across the baseline decade, shown so you can see the direction of travel, not just the average." },
     ],
@@ -106,8 +106,8 @@ const CONTENT: Record<HubView, GuideContent> = {
   "flood-risk": {
     heading: "How to read the flood-risk view",
     lead: [
-      "River flood risk here is derived from simulated river discharge — the volume of water passing a point each second, in cubic metres per second (m³/s). Each per-place page snaps to the nearest modelled river channel and reads its current flow, then compares it with the river’s own multi-decade history to judge whether it is low, normal or running high.",
-      "The risk band is the honest part: it compares a plausible near-term flow (the ensemble upper bound over the next month) against the river’s estimated 2-, 5- and 20-year flood levels. A river sitting low in summer reads “Low” even though its seven-month envelope always includes a high-flow winter tail. This is model guidance for early awareness — official warnings, shown separately, always take precedence.",
+      "River flood risk here is derived from simulated river discharge — the volume of water passing a point each second, in cubic metres per second (m³/s). Each per-place page snaps to the nearest modelled river channel and reads its current flow, then compares it with the river's own multi-decade history to judge whether it is low, normal or running high.",
+      "The risk band is the honest part: it compares a plausible near-term flow (the ensemble upper bound over the next month) against the river's estimated 2-, 5- and 20-year flood levels. A river sitting low in summer reads “Low” even though its seven-month envelope always includes a high-flow winter tail. This is model guidance for early awareness — official warnings, shown separately, always take precedence.",
     ],
     scaleTitle: "How the flood-risk band is set",
     bands: [
@@ -121,7 +121,7 @@ const CONTENT: Record<HubView, GuideContent> = {
       { term: "River discharge", def: "The volume of water passing a point each second (m³/s). It rises with rain and snowmelt and falls in dry spells." },
       { term: "Return level", def: "A “2-year flood” is a flow exceeded on average once every two years, estimated from the annual peak flows in the model record. These are statistical estimates, not official design values." },
       { term: "Ensemble spread", def: "The 50-member GloFAS forecast, shown as a min–max and 25th–75th-percentile band around the median — it widens as forecast uncertainty grows." },
-      { term: "Percentile", def: "Where today’s flow sits within the river’s full historical distribution; 100% would be the highest flow on record." },
+      { term: "Percentile", def: "Where today's flow sits within the river's full historical distribution; 100% would be the highest flow on record." },
     ],
     sourceTitle: "Data & method",
     source: "River discharge is simulated by the Copernicus Emergency Management Service Global Flood Awareness System (GloFAS) via Open-Meteo — a reanalysis from the 1980s–1990s onward with an ensemble forecast to about seven months, updated daily. It is not an official flood forecast and does not replace warnings from your national flood authority.",
@@ -130,7 +130,7 @@ const CONTENT: Record<HubView, GuideContent> = {
     heading: "How to read the river-weather view",
     lead: [
       "River weather describes how full the river running through a place is flowing, and how that compares with its normal rhythm through the year. It reads the same GloFAS model as the flood view, but framed around everyday flow rather than flood risk — useful for paddlers, anglers, hydrologists and anyone who watches a local river.",
-      "Each per-place page shows the current discharge against the seasonal normal, a 7/30/90-day trend, the ensemble forecast, and a month-by-month flow pattern that reveals when the river’s high-water and low-water seasons fall.",
+      "Each per-place page shows the current discharge against the seasonal normal, a 7/30/90-day trend, the ensemble forecast, and a month-by-month flow pattern that reveals when the river's high-water and low-water seasons fall.",
     ],
     scaleTitle: "What the flow figures tell you",
     bands: [

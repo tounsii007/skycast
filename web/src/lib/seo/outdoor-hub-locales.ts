@@ -149,7 +149,7 @@ export const OUTDOOR_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
       "Kas ilm sobib õues olemiseks? Reaalajas hinnangud matkamisele, jooksmisele, rattasõidule, telkimisele ja grillimisele: maailma edetabelid ja iga linn.",
   },
   ca: {
-    hubMetaTitle: "Temps a l’aire lliure — senderisme i ciclisme",
+    hubMetaTitle: "Temps a l'aire lliure — senderisme i ciclisme",
     hubMetaDesc:
       "Fa bon temps per ser a fora? Puntuacions en directe per a senderisme, córrer, ciclisme, acampada i barbacoa: rànquings mundials i la teva ciutat.",
   },
