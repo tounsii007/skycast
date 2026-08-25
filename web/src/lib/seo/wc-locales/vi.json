@@ -551,6 +551,14 @@
     "leadCity": "{city} có tầm nhìn xa kém nhất nước Đức trong giờ này, giảm còn {valueKm} km. Khí lạnh lắng vào đồng bằng Thượng Rhine và lưu vực sông Danube quanh Ulm và Regensburg, và một khi lớp mây mù Hochnebel tháng Mười Một khép lại trên vùng tiền Alpes thì nó có thể trụ cả ngày; {count} địa điểm được xếp hạng ở đây và dựng lại mỗi giờ.",
     "leadEmpty": "Nước Đức mất tầm nhìn trước tiên ở đâu — đồng bằng sông Rhine hay lưu vực Danube dưới Ulm? Khi có số liệu tầm nhìn xa, bảng xếp hạng này sẽ sắp München, Köln, Freiburg, Regensburg và Bremen từ mù mịt nhất trở lên."
   },
+  "fog-india": {
+    "title": "Sương mù ở Ấn Độ — Bảng xếp hạng tầm nhìn xa trực tiếp",
+    "label": "Ấn Độ",
+    "metaTitle": "Sương mù ở Ấn Độ — tầm nhìn xa thấp nhất ngay lúc này",
+    "metaDesc": "Ấn Độ đang chìm trong sương mù ở đâu: bảng xếp hạng tầm nhìn xa trực tiếp từ đồng bằng Ấn-Hằng tới thung lũng Brahmaputra, sắp lại mỗi giờ.",
+    "leadCity": "Tầm nhìn xa tại {city} đã giảm còn {valueKm} km, thấp nhất toàn Ấn Độ trong giờ này. Từ tháng Mười Hai đến tháng Hai, một lớp nghịch nhiệt đậy lên đồng bằng Ấn-Hằng và giữ lại khối khí lạnh ẩm bị khói bụi làm đục — đường băng Delhi và biểu đồ chạy tàu của Northern Railway ngừng trước tiên — còn {count} địa điểm mù mịt nhất được liệt kê bên dưới, dựng lại mỗi giờ.",
+    "leadEmpty": "Hôm nay sương mù dày nhất ở đồng bằng Punjab hay đã lan tới Bihar và Assam? Khi có số liệu tầm nhìn xa, bảng xếp hạng này sẽ sắp Delhi, Lucknow, Kanpur, Patna và Amritsar từ mù mịt nhất trở lên."
+  },
   "fog-italy": {
     "title": "Sương mù ở Ý — Bảng xếp hạng tầm nhìn xa trực tiếp",
     "label": "Ý",
@@ -558,6 +566,14 @@
     "metaDesc": "Bảng xếp hạng tầm nhìn xa trực tiếp cho nước Ý, nơi sương mù mùa đông ở đồng bằng sông Po dày đặc tới mức phải đóng đường cao tốc: các thành phố sắp theo mù mịt nhất trước, làm mới mỗi giờ.",
     "leadCity": "Đồng bằng sông Po nhốt không khí ẩm giữa dãy Alps và dãy Apennines nhiều ngày liền, từ Torino qua Milano và Bologna tới các đầm phá vùng Veneto. Lúc này tầm nhìn xa thấp nhất nước Ý thuộc về {city}, chỉ còn {valueKm} km, và {count} thành phố được xếp hạng bên dưới, sắp lại mỗi giờ.",
     "leadEmpty": "Sương mù len vào đồng bằng sông Po sâu tới đâu hôm nay — xa tới Torino, hay chỉ tới vùng Veneto? Khi có số liệu tầm nhìn xa, bảng xếp hạng này sẽ đặt Milano, Bologna, Torino, Venezia và Parma vào thứ tự, mù mịt nhất lên trước."
+  },
+  "fog-uae": {
+    "title": "Sương mù ở UAE — Bảng xếp hạng tầm nhìn xa trực tiếp",
+    "label": "Các Tiểu vương quốc Ả Rập Thống nhất",
+    "metaTitle": "Sương mù ở UAE — tầm nhìn xa thấp nhất ngay lúc này",
+    "metaDesc": "UAE đang chìm trong sương mù ở đâu: bảng xếp hạng tầm nhìn xa trực tiếp từ bờ Vịnh tới Al Ain và vùng nội địa, cập nhật mỗi giờ.",
+    "leadCity": "Tầm nhìn xa tại {city} đã giảm còn {valueKm} km, thấp nhất toàn UAE trong giờ này. Khối khí cả ngày hút ẩm trên vùng Vịnh nguội đi rất nhanh trên sa mạc sau nửa đêm, và từ tháng Mười đến tháng Ba, lớp sương sinh ra có thể bịt kín đường Sheikh Zayed và giữ đường băng Abu Dhabi cùng Dubai cho tới khi nắng đốt tan; {count} địa điểm mù mịt nhất được liệt kê bên dưới, dựng lại mỗi giờ.",
+    "leadEmpty": "Sáng nay sương mù sẽ lan tới các thành phố ven biển hay bám lại vùng nội địa quanh Al Ain? Khi có số liệu tầm nhìn xa, bảng xếp hạng này sẽ sắp Abu Dhabi, Dubai, Sharjah, Al Ain và Ras Al Khaimah từ mù mịt nhất trở lên."
   },
   "fog-uk": {
     "title": "Sương mù ở Anh — Bảng xếp hạng tầm nhìn xa trực tiếp",

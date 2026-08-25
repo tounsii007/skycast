@@ -543,6 +543,14 @@
     "leadCity": "{city} tiene la peor visibilidad de Alemania en esta hora, reducida a {valueKm} km. El aire frío se asienta en la llanura del Alto Rin y en la cuenca del Danubio, en torno a Ulm y Ratisbona, y cuando la niebla alta de noviembre, el Hochnebel, se cierra sobre el piedemonte alpino puede aguantar todo el día; aquí se clasifican {count} lugares, rehechos cada hora.",
     "leadEmpty": "¿Dónde pierde Alemania la vista antes, en la llanura del Rin o en la cuenca del Danubio aguas abajo de Ulm? Cuando se reciban las primeras medidas de visibilidad, esta clasificación ordenará Múnich, Colonia, Friburgo, Ratisbona y Bremen empezando por la más cerrada."
   },
+  "fog-india": {
+    "title": "Niebla en India — Ranking de visibilidad en directo",
+    "label": "India",
+    "metaTitle": "Niebla en India — la visibilidad más baja ahora",
+    "metaDesc": "Dónde está India tomada por la niebla ahora mismo: ranking de visibilidad en directo de la llanura indogangética al valle del Brahmaputra, rehecho cada hora.",
+    "leadCity": "La visibilidad ha caído a {valueKm} km en {city}, la más baja de toda India en este momento. Entre diciembre y febrero una inversión tapa la llanura indogangética y retiene aire frío y húmedo que el humo y el polvo vuelven opaco — primero se paran las pistas de Delhi y los horarios del Northern Railway —, y aquí se clasifican los {count} lugares más cerrados, rehechos cada hora.",
+    "leadEmpty": "¿La niebla más espesa está hoy sobre la llanura del Punyab o ha llegado ya a Bihar y Assam? En cuanto se reciban las medidas de visibilidad, esta clasificación ordenará Delhi, Lucknow, Kanpur, Patna y Amritsar empezando por la más cerrada."
+  },
   "fog-italy": {
     "title": "Niebla en Italia — Ranking de visibilidad",
     "label": "Italia",
@@ -550,6 +558,14 @@
     "metaDesc": "Ranking de visibilidad en directo para Italia, donde la niebla invernal de la llanura del Po llega a cerrar autopistas: ciudades ordenadas de peor a mejor, cada hora.",
     "leadCity": "Ningún lugar de Italia ve menos que {city} en este momento, con la visibilidad reducida a {valueKm} km. La llanura del Po retiene el aire húmedo entre los Alpes y los Apeninos durante días, de Turín a Milán y Bolonia y hasta las lagunas del Véneto, y abajo se clasifican {count} ciudades, reordenadas cada hora.",
     "leadEmpty": "¿Hasta dónde llega hoy la niebla en la llanura del Po, hasta Turín o solo al Véneto? Cuando lleguen los datos de visibilidad, esta clasificación colocará Milán, Bolonia, Turín, Venecia y Parma en orden, la más cerrada primero."
+  },
+  "fog-uae": {
+    "title": "Niebla en los Emiratos Árabes Unidos — Ranking de visibilidad en directo",
+    "label": "Emiratos Árabes Unidos",
+    "metaTitle": "Niebla en los EAU — la visibilidad más baja ahora",
+    "metaDesc": "Dónde están los Emiratos tomados por la niebla ahora mismo: ranking de visibilidad en directo de la costa del Golfo a Al Ain y el interior, actualizado cada hora.",
+    "leadCity": "La visibilidad ha caído a {valueKm} km en {city}, la más baja de todos los Emiratos en este momento. El aire que se carga de humedad sobre el Golfo durante el día se enfría deprisa sobre el desierto pasada la medianoche, y de octubre a marzo la niebla que se forma puede cerrar la Sheikh Zayed Road y bloquear las pistas de Abu Dabi y Dubái hasta que el sol la deshace; aquí se clasifican los {count} lugares más cerrados, rehechos cada hora.",
+    "leadEmpty": "¿Llegará la niebla esta mañana a las ciudades de la costa o se quedará en el interior, en torno a Al Ain? En cuanto lleguen las medidas de visibilidad, esta clasificación ordenará Abu Dabi, Dubái, Sharjah, Al Ain y Ras al-Jaima empezando por la más cerrada."
   },
   "fog-uk": {
     "title": "Niebla en el Reino Unido — Ranking de visibilidad",

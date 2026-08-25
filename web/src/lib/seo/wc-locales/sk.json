@@ -551,6 +551,14 @@
     "leadCity": "Najhoršiu dohľadnosť v Nemecku má v túto hodinu {city}, klesla až na {valueKm} km. Studený vzduch sa usádza v Hornorýnskej nížine a v Podunajsku okolo Ulmu a Rezna, a keď sa v novembri nad Alpským predhorím zavrie vysoká hmla, dokáže vydržať celý deň; {count} miest je zoradených tu a prestavuje sa každú hodinu.",
     "leadEmpty": "Kde stráca Nemecko výhľad ako prvé — v Rýnskej nížine, alebo v Podunajsku pod Ulmom? Len čo prídu merania dohľadnosti, tento rebríček zoradí Mníchov, Kolín nad Rýnom, Freiburg, Rezno a Brémy, na čele s najhustejšou hmlou."
   },
+  "fog-india": {
+    "title": "Hmla v Indii — živý rebríček dohľadnosti",
+    "label": "India",
+    "metaTitle": "Hmla v Indii — najnižšia dohľadnosť práve teraz",
+    "metaDesc": "Kde je v Indii práve teraz hmla: živý rebríček dohľadnosti od Indoganžskej nížiny až po údolie Brahmaputry, prestavovaný každú hodinu.",
+    "leadCity": "Dohľadnosť klesla v meste {city} na {valueKm} km, najnižšie v celej Indii v túto hodinu. Od decembra do februára prikryje Indoganžskú nížinu inverzia a udrží studený vlhký vzduch, ktorý dym a prach urobia nepriehľadným — ako prvé stoja dráhy v Dillí a cestovný poriadok Northern Railway. Nižšie je zoradených {count} najzahmlenejších miest, prestavuje sa každú hodinu.",
+    "leadEmpty": "Leží najhustejšia hmla dnes nad Pandžábskou nížinou, alebo už dosiahla Bihár a Assam? Len čo prídu merania dohľadnosti, tento rebríček zoradí Dillí, Lakhnaú, Kánpur, Patnu a Amritsar, na čele s najhustejšou hmlou."
+  },
   "fog-italy": {
     "title": "Hmla v Taliansku — živý rebríček dohľadnosti",
     "label": "Taliansko",
@@ -558,6 +566,14 @@
     "metaDesc": "Živý rebríček dohľadnosti pre Taliansko, kde je zimná hmla v Pádskej nížine taká hustá, že zatvára diaľnice: mestá zoradené od najhustejšej hmly, s hodinovou obnovou.",
     "leadCity": "Nikde v Taliansku nedovidno menej ako v meste {city}, kde dohľadnosť klesla na {valueKm} km. Pádska nížina drží vlhký vzduch uväznený medzi Alpami a Apeninami aj niekoľko dní, od Turína cez Miláno a Bolognu až po lagúny Benátska, a {count} miest je zoradených nižšie s prehodením poradia každú hodinu.",
     "leadEmpty": "Ako ďaleko do Pádskej nížiny dnes hmla siaha — až po Turín, alebo len po Benátsko? Keď dorazia merania dohľadnosti, tento rebríček zoradí Miláno, Bolognu, Turín, Benátky a Parmu od najhustejšej hmly nadol."
+  },
+  "fog-uae": {
+    "title": "Hmla v Spojených arabských emirátoch — živý rebríček dohľadnosti",
+    "label": "Spojené arabské emiráty",
+    "metaTitle": "Hmla v Emirátoch — najnižšia dohľadnosť práve teraz",
+    "metaDesc": "Kde je v Emirátoch práve teraz hmla: živý rebríček dohľadnosti od pobrežia Zálivu cez Al Ajn až do vnútrozemia, prestavovaný každú hodinu.",
+    "leadCity": "Dohľadnosť klesla v meste {city} na {valueKm} km, najnižšie v celých Emirátoch v túto hodinu. Vzduch, ktorý sa cez deň nasýti vlhkosťou nad Zálivom, sa po polnoci nad púšťou rýchlo ochladí a od októbra do marca vzniknutá hmla dokáže zavrieť Sheikh Zayed Road a zastaviť dráhy Abú Zabí a Dubaja, kým ju slnko nespáli. Nižšie je zoradených {count} najzahmlenejších miest, prestavuje sa každú hodinu.",
+    "leadEmpty": "Dosiahne hmla dnes ráno pobrežné mestá, alebo sa udrží vo vnútrozemí okolo Al Ajnu? Len čo prídu merania dohľadnosti, tento rebríček zoradí Abú Zabí, Dubaj, Šardžu, Al Ajn a Rás al-Chajma, na čele s najhustejšou hmlou."
   },
   "fog-uk": {
     "title": "Hmla v Spojenom kráľovstve — živý rebríček dohľadnosti",

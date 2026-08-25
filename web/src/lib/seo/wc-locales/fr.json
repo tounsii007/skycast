@@ -551,6 +551,14 @@
     "leadCity": "{city} enregistre la plus mauvaise visibilité d'Allemagne cette heure-ci, tombée à {valueKm} km. L'air froid s'accumule dans la plaine du Rhin supérieur et dans le bassin du Danube autour d'Ulm et de Ratisbonne, et une fois le Hochnebel de novembre refermé sur l'avant-pays alpin, il peut tenir toute la journée ; {count} lieux sont classés ici et le tableau est reconstruit chaque heure.",
     "leadEmpty": "Où l'Allemagne perd-elle la vue en premier — dans la plaine du Rhin ou dans le bassin du Danube en aval d'Ulm ? Dès l'arrivée des relevés de visibilité, ce classement trie Munich, Cologne, Fribourg-en-Brisgau, Ratisbonne et Brême, du plus bouché au plus dégagé."
   },
+  "fog-india": {
+    "title": "Brouillard en Inde — classement des visibilités",
+    "label": "Inde",
+    "metaTitle": "Brouillard en Inde — la plus faible visibilité du moment",
+    "metaDesc": "Où l'Inde est dans le brouillard en ce moment : classement des visibilités en direct, de la plaine indo-gangétique à la vallée du Brahmapoutre, actualisé chaque heure.",
+    "leadCity": "La visibilité est tombée à {valueKm} km à {city}, la plus mauvaise de toute l'Inde en ce moment. De décembre à février, une inversion coiffe la plaine indo-gangétique et retient un air froid et humide que la fumée et la poussière rendent opaque — les pistes de Delhi et les horaires du Northern Railway lâchent les premiers ; {count} lieux sont classés ici et le tableau est reconstruit chaque heure.",
+    "leadEmpty": "Le brouillard est-il le plus épais sur la plaine du Pendjab aujourd'hui, ou atteint-il déjà le Bihar et l'Assam ? Dès l'arrivée des relevés de visibilité, ce classement trie Delhi, Lucknow, Kanpur, Patna et Amritsar, du plus bouché au plus dégagé."
+  },
   "fog-italy": {
     "title": "Brouillard en Italie — classement des visibilités",
     "label": "Italie",
@@ -558,6 +566,14 @@
     "metaDesc": "Classement des visibilités en direct pour l'Italie, où le brouillard hivernal de la plaine du Pô est assez dense pour fermer les autoroutes : le plus bouché en tête.",
     "leadCity": "En Italie, personne ne voit moins loin qu'à {city} à cette heure : la visibilité y est tombée à {valueKm} km. La plaine du Pô piège l'air humide entre les Alpes et les Apennins des jours durant, de Turin à Milan et Bologne jusqu'aux lagunes de Vénétie, et {count} villes sont classées ci-dessous, retriées chaque heure.",
     "leadEmpty": "Jusqu'où le brouillard remonte-t-il la plaine du Pô aujourd'hui — jusqu'à Turin, ou seulement la Vénétie ? Quand les relevés de visibilité arriveront, ce classement placera Milan, Bologne, Turin, Venise et Parme dans l'ordre, du plus bouché au plus dégagé."
+  },
+  "fog-uae": {
+    "title": "Brouillard aux Émirats arabes unis — classement des visibilités",
+    "label": "Émirats arabes unis",
+    "metaTitle": "Brouillard aux Émirats — la plus faible visibilité du moment",
+    "metaDesc": "Où les Émirats sont dans le brouillard en ce moment : classement des visibilités en direct, de la côte du Golfe à Al Ain et à l'intérieur, actualisé chaque heure.",
+    "leadCity": "La visibilité est tombée à {valueKm} km à {city}, la plus mauvaise de tous les Émirats en ce moment. L'air qui se charge d'humidité au-dessus du Golfe pendant la journée se refroidit vite sur le désert après minuit, et d'octobre à mars le brouillard qui en naît peut fermer la Sheikh Zayed Road et bloquer les pistes d'Abou Dhabi et de Dubaï jusqu'à ce que le soleil le dissipe ; {count} lieux sont classés ici et le tableau est reconstruit chaque heure.",
+    "leadEmpty": "Le brouillard atteindra-t-il les villes côtières ce matin, ou tiendra-t-il sur l'intérieur autour d'Al Ain ? Dès l'arrivée des relevés de visibilité, ce classement trie Abou Dhabi, Dubaï, Charjah, Al Ain et Ras el Khaïmah, du plus bouché au plus dégagé."
   },
   "fog-uk": {
     "title": "Brouillard au Royaume-Uni — classement des visibilités",

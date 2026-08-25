@@ -551,6 +551,14 @@
     "leadCity": "{city} hat in dieser Stunde die geringste Sichtweite in Deutschland, hinunter auf {valueKm} km. Kalte Luft sackt in die Oberrheinische Tiefebene und ins Donautal um Ulm und Regensburg, und wenn sich im November der Hochnebel über das Alpenvorland legt, hält er oft den ganzen Tag; {count} Orte stehen hier im Ranking, stündlich neu aufgebaut.",
     "leadEmpty": "Wo verliert Deutschland zuerst die Sicht — in der Rheinebene oder im Donautal unterhalb von Ulm? Sobald Sichtweiten vorliegen, sortiert dieses Ranking München, Köln, Freiburg, Regensburg und Bremen, der trübste Ort zuerst."
   },
+  "fog-india": {
+    "title": "Nebel in Indien — Live-Sichtweiten-Ranking",
+    "label": "Indien",
+    "metaTitle": "Nebel in Indien — die geringsten Sichtweiten jetzt",
+    "metaDesc": "Wo Indien gerade im Nebel liegt: ein Live-Sichtweiten-Ranking von der Indogangetischen Tiefebene bis ins Brahmaputra-Tal, stündlich neu sortiert.",
+    "leadCity": "Die Sichtweite ist in {city} auf {valueKm} km gefallen, der niedrigste Wert in ganz Indien. Zwischen Dezember und Februar deckelt eine Inversion die Indogangetische Tiefebene und hält kalte, feuchte Luft fest, die Rauch und Staub undurchsichtig machen — zuerst stehen die Rollbahnen von Delhi und der Fahrplan der Northern Railway still. Die {count} trübsten Orte stehen unten, stündlich neu aufgebaut.",
+    "leadEmpty": "Liegt der dichteste Nebel heute über der Punjab-Ebene, oder reicht er schon bis Bihar und Assam? Sobald Sichtweiten vorliegen, ordnet dieses Ranking Delhi, Lucknow, Kanpur, Patna und Amritsar, der trübste Ort zuerst."
+  },
   "fog-italy": {
     "title": "Nebel in Italien — Live-Sichtweiten-Ranking",
     "label": "Italien",
@@ -558,6 +566,14 @@
     "metaDesc": "Ein Live-Sichtweiten-Ranking für Italien, wo der Winternebel der Po-Ebene dicht genug für Autobahnsperrungen ist: Städte trübste zuerst, stündlich aktualisiert.",
     "leadCity": "Nirgendwo in Italien reicht der Blick derzeit so wenig weit wie in {city}, wo die Sichtweite auf {valueKm} km gesunken ist. Die Po-Ebene hält feuchte Luft tagelang zwischen Alpen und Apennin fest, von Turin über Mailand und Bologna bis zu den Lagunen Venetiens, und {count} Städte stehen unten im Ranking, stündlich neu sortiert.",
     "leadEmpty": "Wie weit reicht der Nebel heute in die Po-Ebene hinein — bis Turin oder nur bis Venetien? Wenn Sichtweiten eintreffen, reiht dieses Ranking Mailand, Bologna, Turin, Venedig und Parma, der dichteste Nebel zuerst."
+  },
+  "fog-uae": {
+    "title": "Nebel in den Vereinigten Arabischen Emiraten — Live-Sichtweiten-Ranking",
+    "label": "Vereinigte Arabische Emirate",
+    "metaTitle": "Nebel in den VAE — die geringsten Sichtweiten jetzt",
+    "metaDesc": "Wo die Emirate gerade im Nebel liegen: ein Live-Sichtweiten-Ranking von der Golfküste bis nach Al Ain und ins Landesinnere, stündlich aktualisiert.",
+    "leadCity": "Die Sichtweite ist in {city} auf {valueKm} km gefallen, der niedrigste Wert in den gesamten Emiraten. Luft, die sich tagsüber über dem Golf mit Feuchte vollsaugt, kühlt nach Mitternacht über der Wüste rasch aus, und von Oktober bis März kann der so entstehende Nebel die Sheikh Zayed Road dichtmachen und die Rollbahnen von Abu Dhabi und Dubai lahmlegen, bis die Sonne ihn auflöst. Die {count} trübsten Orte stehen unten, stündlich neu aufgebaut.",
+    "leadEmpty": "Erreicht der Nebel heute Morgen die Küstenstädte, oder bleibt er über dem Landesinneren um Al Ain? Sobald Sichtweiten vorliegen, ordnet dieses Ranking Abu Dhabi, Dubai, Sharjah, Al Ain und Ras al-Chaima, der trübste Ort zuerst."
   },
   "fog-uk": {
     "title": "Nebel im Vereinigten Königreich — Live-Sichtweiten-Ranking",

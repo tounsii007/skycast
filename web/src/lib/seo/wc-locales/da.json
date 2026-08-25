@@ -543,6 +543,14 @@
     "leadCity": "{city} har den dårligste sigtbarhed i Tyskland denne time, helt nede på {valueKm} km. Kold luft lægger sig på den øvre Rhinslette og i Donaubækkenet omkring Ulm og Regensburg, og når novembers Hochnebel først lukker sig over Alpeforlandet, kan den holde hele dagen; {count} steder rangordnes her og bygges om hver time.",
     "leadEmpty": "Hvor mister Tyskland først udsigten — på Rhinsletten eller i Donaubækkenet neden for Ulm? Når sigtbarhedsmålingerne ankommer, sorterer denne rangliste München, Köln, Freiburg, Regensburg og Bremen fra den tætteste tåge og op."
   },
+  "fog-india": {
+    "title": "Tåge i Indien — live-sigtbarhedsrangliste",
+    "label": "Indien",
+    "metaTitle": "Tåge i Indien — den dårligste sigtbarhed lige nu",
+    "metaDesc": "Hvor Indien ligger i tæt tåge lige nu: en live-sigtbarhedsrangliste fra Den indogangetiske slette til Brahmaputradalen, bygget om hver time.",
+    "leadCity": "Sigtbarheden er faldet til {valueKm} km ved {city}, den dårligste i hele Indien denne time. Mellem december og februar lægger en inversion låg på Den indogangetiske slette og holder på kold, fugtig luft, som røg og støv gør ugennemtrængelig — først går banerne i Delhi og Northern Railways køreplan i stå — og de {count} tågeste steder står nedenfor, bygget om hver time.",
+    "leadEmpty": "Ligger den tætteste tåge i dag over Punjab-sletten, eller har den nået Bihar og Assam? Når sigtbarhedsmålingerne ankommer, sorterer denne rangliste Delhi, Lucknow, Kanpur, Patna og Amritsar fra den tætteste tåge og op."
+  },
   "fog-italy": {
     "title": "Tåge i Italien — live-sigtbarhedsrangliste",
     "label": "Italien",
@@ -550,6 +558,14 @@
     "metaDesc": "En live-sigtbarhedsrangliste for Italien, hvor Poslettens vintertåge er tæt nok til at lukke motorveje: byerne ordnet med den tågeste først, opdateret hver time.",
     "leadCity": "Ingen steder i Italien kan man se mindre end i {city} i øjeblikket, hvor sigtbarheden er nede på {valueKm} km. Posletten fanger den fugtige luft mellem Alperne og Apenninerne i dagevis, fra Torino over Milano og Bologna til lagunerne i Veneto, og {count} byer rangordnes nedenfor, sorteret på ny hver time.",
     "leadEmpty": "Hvor langt ind i Posletten når tågen i dag — helt til Torino eller kun til Veneto? Når sigtbarhedsmålingerne lander, placerer denne rangliste Milano, Bologna, Torino, Venedig og Parma i rækkefølge med den tætteste tåge først."
+  },
+  "fog-uae": {
+    "title": "Tåge i De Forenede Arabiske Emirater — live-sigtbarhedsrangliste",
+    "label": "De Forenede Arabiske Emirater",
+    "metaTitle": "Tåge i Emiraterne — den dårligste sigtbarhed lige nu",
+    "metaDesc": "Hvor Emiraterne ligger i tæt tåge lige nu: en live-sigtbarhedsrangliste fra Golfkysten til Al Ain og indlandet, bygget om hver time.",
+    "leadCity": "Sigtbarheden er faldet til {valueKm} km ved {city}, den dårligste i hele Emiraterne denne time. Luft, der i løbet af dagen suger fugt til sig over Golfen, køles hurtigt af over ørkenen efter midnat, og fra oktober til marts kan den tåge, der opstår, lukke Sheikh Zayed Road og låse banerne i Abu Dhabi og Dubai, til solen brænder den væk; de {count} tågeste steder står nedenfor, bygget om hver time.",
+    "leadEmpty": "Når tågen kystbyerne i morges, eller bliver den liggende over indlandet omkring Al Ain? Når sigtbarhedsmålingerne ankommer, sorterer denne rangliste Abu Dhabi, Dubai, Sharjah, Al Ain og Ras al-Khaimah fra den tætteste tåge og op."
   },
   "fog-uk": {
     "title": "Tåge i Storbritannien — live-sigtbarhedsrangliste",

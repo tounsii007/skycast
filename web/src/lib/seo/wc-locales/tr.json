@@ -551,6 +551,14 @@
     "leadCity": "Bu saatte Almanya'da görüşün en kötü olduğu yer {city}: {valueKm} km'ye kadar düştü. Soğuk hava Yukarı Ren Ovası'na ve Ulm ile Regensburg çevresindeki Tuna havzasına çöker; kasım Hochnebel'i Alp önü ovalarının üzerini bir kez kapattığında gün boyu dağılmayabilir. Burada {count} yer sıralanır ve liste saatlik olarak yeniden kurulur.",
     "leadEmpty": "Almanya görüşünü önce nerede kaybeder — Ren Ovası'nda mı, Ulm'un aşağısındaki Tuna havzasında mı? Görüş mesafesi değerleri ulaştığında bu sıralama Münih, Köln, Freiburg, Regensburg ve Bremen'i görüşün en kapalı olduğu yerden yukarı doğru dizer."
   },
+  "fog-india": {
+    "title": "Hindistan'da Sis — Canlı Görüş Mesafesi Sıralaması",
+    "label": "Hindistan",
+    "metaTitle": "Hindistan'da sis — şu an en düşük görüş mesafesi",
+    "metaDesc": "Hindistan şu anda nerede sise gömüldü: Hint-Ganj Ovası'ndan Brahmaputra vadisine canlı görüş mesafesi sıralaması, liste saat başı yeniden kurulur.",
+    "leadCity": "Görüş mesafesi {city} çevresinde {valueKm} km'ye düştü; bu saatte tüm Hindistan'ın en kötüsü. Aralık ile şubat arasında bir terselme Hint-Ganj Ovası'nın üzerini kapatır ve dumanla tozun geçirimsiz kıldığı soğuk, nemli havayı tutar; önce Delhi pistleri ile Northern Railway tarifesi durur. Aşağıda {count} yer sıralanır ve liste saat başı yeniden kurulur.",
+    "leadEmpty": "En yoğun sis bugün Pencap Ovası'nın üzerinde mi, yoksa Bihar ve Assam'a ulaştı mı? Görüş mesafesi değerleri geldiğinde bu sıralama Delhi, Lakhnav, Kanpur, Patna ve Amritsar'ı görüşün en kapalı olduğu yerden yukarı doğru dizer."
+  },
   "fog-italy": {
     "title": "İtalya'da Sis — Canlı Görüş Mesafesi Sıralaması",
     "label": "İtalya",
@@ -558,6 +566,14 @@
     "metaDesc": "İtalya için canlı görüş mesafesi sıralaması: Po Ovası'nın kış sisi otoyolları kapatacak kadar yoğundur; şehirler en yoğun sisten başlayarak dizilir, saat başı tazelenir.",
     "leadCity": "Şu anda İtalya'da hiçbir yer {city} kadar az görüyor; görüş mesafesi {valueKm} km'ye kadar indi. Po Ovası nemli havayı Alpler ile Apeninler arasında günlerce hapseder — Torino'dan Milano ve Bologna üzerinden Veneto lagünlerine kadar — ve aşağıda {count} şehir sıralanır, saat başı yeniden dizilir.",
     "leadEmpty": "Sis bugün Po Ovası'nın ne kadar içine giriyor — Torino'ya kadar mı, yoksa yalnızca Veneto'ya mı? Görüş verileri geldiğinde bu sıralama Milano, Bologna, Torino, Venedik ve Parma'yı en yoğun sisli başta olacak şekilde yerleştirir."
+  },
+  "fog-uae": {
+    "title": "Birleşik Arap Emirlikleri'nde Sis — Canlı Görüş Mesafesi Sıralaması",
+    "label": "Birleşik Arap Emirlikleri",
+    "metaTitle": "BAE'de sis — şu an en düşük görüş mesafesi",
+    "metaDesc": "Emirlikler şu anda nerede sise gömüldü: Körfez kıyısından El Ayn'a ve iç kesimlere canlı görüş mesafesi sıralaması, liste saat başı yeniden kurulur.",
+    "leadCity": "Görüş mesafesi {city} çevresinde {valueKm} km'ye düştü; bu saatte tüm Emirliklerin en kötüsü. Gün boyu Körfez üzerinde nem yüklenen hava, gece yarısından sonra çöl üzerinde hızla soğur; ekimden marta doğan sis Sheikh Zayed Road'u kapatabilir ve güneş dağıtana dek Abu Dabi ile Dubai pistlerini kilitleyebilir. Aşağıda {count} yer sıralanır ve liste saat başı yeniden kurulur.",
+    "leadEmpty": "Sis bu sabah kıyı kentlerine ulaşacak mı, yoksa El Ayn çevresindeki iç kesimlerde mi tutunacak? Görüş mesafesi değerleri geldiğinde bu sıralama Abu Dabi, Dubai, Şarika, El Ayn ve Ras el-Hayme'yi görüşün en kapalı olduğu yerden yukarı doğru dizer."
   },
   "fog-uk": {
     "title": "Birleşik Krallık'ta Sis — Canlı Görüş Mesafesi Sıralaması",

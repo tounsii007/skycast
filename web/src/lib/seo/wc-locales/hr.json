@@ -551,6 +551,14 @@
     "leadCity": "Najlošiju vidljivost u Njemačkoj ovog sata ima {city}, spuštenu na {valueKm} km. Hladan zrak slegne se u Gornjorajnsku nizinu i Podunavlje oko Ulma i Regensburga, a kad se u studenome nad Alpskim predgorjem sklopi visoka magla, Hochnebel, zna se zadržati cijeli dan; {count} mjesta ovdje se rangira i obnavlja svakog sata.",
     "leadEmpty": "Gdje Njemačka prva izgubi pogled — u Rajnskoj nizini ili u Podunavlju ispod Ulma? Čim stignu očitanja vidljivosti, ova ljestvica slaže München, Köln, Freiburg, Regensburg i Bremen, od najmutnijeg naviše."
   },
+  "fog-india": {
+    "title": "Magla u Indiji — ljestvica vidljivosti uživo",
+    "label": "Indija",
+    "metaTitle": "Magla u Indiji — najmanja vidljivost upravo sada",
+    "metaDesc": "Gdje je Indija trenutačno u magli: ljestvica vidljivosti uživo od Indo-gangeške nizine do doline Brahmaputre, obnavljana svakog sata.",
+    "leadCity": "Vidljivost je pala na {valueKm} km u gradu {city}, najmanja u cijeloj Indiji ovog sata. Od prosinca do veljače inverzija poklopi Indo-gangešku nizinu i zadrži hladan, vlažan zrak koji dim i prašina učine neprozirnim — prve staju piste u Delhiju i vozni red Northern Railwaya — a ovdje se rangira {count} najmutnijih mjesta, uz obnovu svakog sata.",
+    "leadEmpty": "Je li najgušća magla danas nad Punjabskom nizinom ili je već stigla do Bihara i Assama? Čim stignu očitanja vidljivosti, ova ljestvica slaže Delhi, Lucknow, Kanpur, Patnu i Amritsar, od najmutnijeg naviše."
+  },
   "fog-italy": {
     "title": "Magla u Italiji — ljestvica vidljivosti uživo",
     "label": "Italija",
@@ -558,6 +566,14 @@
     "metaDesc": "Ljestvica vidljivosti uživo za Italiju, gdje je zimska magla Padske nizine dovoljno gusta da zatvara autoceste: gradovi poredani od najmutnijeg.",
     "leadCity": "Nigdje se u Italiji ne vidi manje nego iz grada {city}, uz vidljivost spuštenu na {valueKm} km. Padska nizina danima drži vlažan zrak zarobljen između Alpa i Apenina, od Torina preko Milana i Bologne do venetskih laguna, a {count} gradova rangirano je ispod, uz preslagivanje svakog sata.",
     "leadEmpty": "Koliko duboko u Padsku nizinu magla danas seže — sve do Torina ili samo do Veneta? Kad stignu očitanja vidljivosti, ova ljestvica postavlja Milano, Bolognu, Torino, Veneciju i Parmu redom, od najmutnijeg."
+  },
+  "fog-uae": {
+    "title": "Magla u Ujedinjenim Arapskim Emiratima — ljestvica vidljivosti uživo",
+    "label": "Ujedinjeni Arapski Emirati",
+    "metaTitle": "Magla u Emiratima — najmanja vidljivost upravo sada",
+    "metaDesc": "Gdje su Emirati trenutačno u magli: ljestvica vidljivosti uživo od obale Zaljeva do Al Aina i unutrašnjosti, obnavljana svakog sata.",
+    "leadCity": "Vidljivost je pala na {valueKm} km u gradu {city}, najmanja u cijelim Emiratima ovog sata. Zrak koji se preko dana natopi vlagom nad Zaljevom brzo se ohladi nad pustinjom nakon ponoći, a od listopada do ožujka nastala magla zna zatvoriti Sheikh Zayed Road i zaustaviti piste Abu Dhabija i Dubaija dok je sunce ne spali; ovdje se rangira {count} najmutnijih mjesta, uz obnovu svakog sata.",
+    "leadEmpty": "Hoće li magla jutros stići do obalnih gradova ili će se zadržati u unutrašnjosti oko Al Aina? Čim stignu očitanja vidljivosti, ova ljestvica slaže Abu Dhabi, Dubai, Sharjah, Al Ain i Ras al-Khaimah, od najmutnijeg naviše."
   },
   "fog-uk": {
     "title": "Magla u Ujedinjenom Kraljevstvu — vidljivost uživo",

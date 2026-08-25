@@ -551,6 +551,14 @@
     "leadCity": "Najgorszą widzialność w Niemczech ma w tej godzinie {city} — zaledwie {valueKm} km. Chłodne powietrze osiada na Nizinie Górnoreńskiej i w dolinie Dunaju wokół Ulm i Ratyzbony, a gdy w listopadzie zamknie się nad Przedgórzem Alpejskim wysoka mgła, czyli Hochnebel, potrafi utrzymać się cały dzień; {count} miejscowości jest tu uszeregowanych i przeliczanych co godzinę.",
     "leadEmpty": "Gdzie Niemcy najpierw tracą widok — na równinie Renu czy w kotlinie Dunaju poniżej Ulm? Gdy napłyną pomiary widzialności, ten ranking uszereguje Monachium, Kolonię, Fryburg Bryzgowijski, Ratyzbonę i Bremę, od najbardziej zamglonego."
   },
+  "fog-india": {
+    "title": "Mgła w Indiach — ranking widzialności na żywo",
+    "label": "Indie",
+    "metaTitle": "Mgła w Indiach — najmniejsza widzialność w tej chwili",
+    "metaDesc": "Gdzie w Indiach zalega teraz mgła: ranking widzialności na żywo od Niziny Hindustańskiej po dolinę Brahmaputry, przeliczany co godzinę.",
+    "leadCity": "Widzialność spadła w {city} do {valueKm} km — najmniej w całych Indiach w tej chwili. Od grudnia do lutego inwersja przykrywa Nizinę Hindustańską i zatrzymuje chłodne, wilgotne powietrze, które dym i pył czynią nieprzeniknionym; najpierw stają pasy startowe Delhi i rozkład Northern Railway. Poniżej uszeregowano {count} najbardziej zamglonych miejsc, przeliczanych co godzinę.",
+    "leadEmpty": "Czy najgęstsza mgła leży dziś nad równiną Pendżabu, czy sięgnęła już Biharu i Asamu? Gdy napłyną pomiary widzialności, ten ranking uszereguje Delhi, Lucknow, Kanpur, Patnę i Amritsar, od najbardziej zamglonego."
+  },
   "fog-italy": {
     "title": "Mgła we Włoszech — ranking widzialności na żywo",
     "label": "Włochy",
@@ -558,6 +566,14 @@
     "metaDesc": "Ranking widzialności dla Włoch na żywo: zimowa mgła na Nizinie Padańskiej bywa tak gęsta, że zamyka autostrady — miasta od najbardziej zamglonego, co godzinę.",
     "leadCity": "To Nizina Padańska decyduje o mgle we Włoszech, a w tej chwili najmniej widać w mieście {city} — {valueKm} km. Wilgotne powietrze zostaje tam uwięzione między Alpami a Apeninami na całe dnie, od Turynu przez Mediolan i Bolonię po laguny Wenecji Euganejskiej, a poniżej uszeregowano {count} miast, przestawianych co godzinę.",
     "leadEmpty": "Jak głęboko w Nizinę Padańską sięga dziś gęsta mgła — aż po Turyn, czy tylko po Wenecję Euganejską? Gdy napłyną pomiary widzialności, ten ranking ustawi Mediolan, Bolonię, Turyn, Wenecję i Parmę w kolejności, od najbardziej zamglonego."
+  },
+  "fog-uae": {
+    "title": "Mgła w Zjednoczonych Emiratach Arabskich — ranking widzialności na żywo",
+    "label": "Zjednoczone Emiraty Arabskie",
+    "metaTitle": "Mgła w Emiratach — najmniejsza widzialność w tej chwili",
+    "metaDesc": "Gdzie w Emiratach zalega teraz mgła: ranking widzialności na żywo od wybrzeża Zatoki po Al Ajn i głąb kraju, przeliczany co godzinę.",
+    "leadCity": "Widzialność spadła w {city} do {valueKm} km — najmniej w całych Emiratach w tej chwili. Powietrze, które w dzień nasyca się wilgocią nad Zatoką, po północy szybko wychładza się nad pustynią, a od października do marca powstająca z tego mgła potrafi zamknąć Sheikh Zayed Road i unieruchomić pasy startowe Abu Zabi oraz Dubaju, dopóki nie wypali jej słońce. Poniżej uszeregowano {count} najbardziej zamglonych miejsc, przeliczanych co godzinę.",
+    "leadEmpty": "Czy mgła dosięgnie dziś rano miast wybrzeża, czy utrzyma się w głębi kraju wokół Al Ajn? Gdy napłyną pomiary widzialności, ten ranking uszereguje Abu Zabi, Dubaj, Szardżę, Al Ajn i Ras al-Chajma, od najbardziej zamglonego."
   },
   "fog-uk": {
     "title": "Mgła w Wielkiej Brytanii — ranking widzialności na żywo",

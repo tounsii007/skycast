@@ -551,6 +551,14 @@
     "leadCity": "{city} té la pitjor visibilitat d'Alemanya aquesta hora, reduïda a {valueKm} km. L'aire fred s'asseu a la plana del Rin Superior i a la conca del Danubi, entre Ulm i Ratisbona, i quan el Hochnebel de novembre es tanca sobre l'avantpaís alpí pot aguantar tot el dia; aquí hi ha {count} llocs ordenats, amb la llista refeta cada hora.",
     "leadEmpty": "On perd Alemanya la vista abans, a la plana del Rin o a la conca del Danubi per sota d'Ulm? Quan arribin les lectures de visibilitat, aquest rànquing ordenarà Munic, Colònia, Friburg, Ratisbona i Bremen, del més emboirat cap avall."
   },
+  "fog-india": {
+    "title": "Boira a l'Índia — Rànquing de visibilitat en directe",
+    "label": "Índia",
+    "metaTitle": "Boira a l'Índia — la visibilitat més baixa ara mateix",
+    "metaDesc": "On és l'Índia presa per la boira ara mateix: rànquing de visibilitat en directe de la plana indogangètica a la vall del Brahmaputra, refet cada hora.",
+    "leadCity": "La visibilitat ha caigut a {valueKm} km a {city}, la més baixa de tota l'Índia en aquest moment. Entre desembre i febrer una inversió tapa la plana indogangètica i reté aire fred i humit que el fum i la pols tornen opac — primer cauen les pistes de Delhi i els horaris del Northern Railway — i aquí es classifiquen els {count} llocs més tancats, refets cada hora.",
+    "leadEmpty": "La boira més espessa és avui sobre la plana del Panjab o ja ha arribat a Bihar i Assam? Quan arribin les lectures de visibilitat, aquest rànquing ordena Delhi, Lucknow, Kanpur, Patna i Amritsar començant per la més tancada."
+  },
   "fog-italy": {
     "title": "Boira a Itàlia — Rànquing de visibilitat en directe",
     "label": "Itàlia",
@@ -558,6 +566,14 @@
     "metaDesc": "Rànquing de visibilitat en directe d'Itàlia, on la boira d'hivern de la plana del Po arriba a tancar autopistes: ciutats ordenades de més emboirada a menys, cada hora.",
     "leadCity": "En aquest moment enlloc d'Itàlia no s'hi veu menys que a {city}, amb la visibilitat reduïda a {valueKm} km. La plana del Po reté l'aire humit entre els Alps i els Apenins durant dies seguits, de Torí a les llacunes del Vèneto passant per Milà i Bolonya, i a sota hi ha {count} ciutats classificades, que es reordenen cada hora.",
     "leadEmpty": "Fins a quin punt de la plana del Po arriba avui la boira, fins a Torí o només al Vèneto? Quan arribin les lectures de visibilitat, aquest rànquing col·locarà Milà, Bolonya, Torí, Venècia i Parma per ordre, de la més emboirada cap avall."
+  },
+  "fog-uae": {
+    "title": "Boira als Emirats Àrabs Units — Rànquing de visibilitat en directe",
+    "label": "Emirats Àrabs Units",
+    "metaTitle": "Boira als Emirats — la visibilitat més baixa ara mateix",
+    "metaDesc": "On són els Emirats presos per la boira ara mateix: rànquing de visibilitat en directe de la costa del Golf a Al Ain i l'interior, refet cada hora.",
+    "leadCity": "La visibilitat ha caigut a {valueKm} km a {city}, la més baixa de tots els Emirats en aquest moment. L'aire que de dia es carrega d'humitat sobre el Golf es refreda de pressa damunt el desert passada la mitjanit, i d'octubre a març la boira que en neix pot tancar la Sheikh Zayed Road i aturar les pistes d'Abu Dhabi i Dubai fins que el sol la crema; aquí es classifiquen els {count} llocs més tancats, refets cada hora.",
+    "leadEmpty": "La boira arribarà aquest matí a les ciutats de la costa o s'aguantarà a l'interior, al voltant d'Al Ain? Quan arribin les lectures de visibilitat, aquest rànquing ordena Abu Dhabi, Dubai, Sharjah, Al Ain i Ras al-Khaimah començant per la més tancada."
   },
   "fog-uk": {
     "title": "Boira al Regne Unit — Rànquing de visibilitat en directe",

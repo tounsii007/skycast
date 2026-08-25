@@ -551,6 +551,14 @@
     "leadCity": "{city} har sämst sikt i Tyskland denna timme, nere på {valueKm} km. Kalluften lägger sig på Övre Rhenslätten och i Donaubäckenet kring Ulm och Regensburg, och när novembers högdimma väl sluter sig över alpförlandet kan den ligga kvar hela dagen; {count} platser rankas här och listan byggs om varje timme.",
     "leadEmpty": "Var tappar Tyskland sikten först — på Rhenslätten eller i Donaubäckenet nedanför Ulm? När siktvärdena kommer in sorterar denna ranking München, Köln, Freiburg, Regensburg och Bremen med den tätaste dimman först."
   },
+  "fog-india": {
+    "title": "Dimma i Indien — siktranking live",
+    "label": "Indien",
+    "metaTitle": "Dimma i Indien — sämsta sikten just nu",
+    "metaDesc": "Var Indien ligger indimmat just nu: en live-siktranking från Indogangetiska slätten till Brahmaputradalen, och listan byggs om varje timme.",
+    "leadCity": "Sikten har fallit till {valueKm} km i {city}, sämst i hela Indien denna timme. Mellan december och februari lägger sig en inversion över Indogangetiska slätten och håller kvar kall, fuktig luft som rök och damm gör ogenomtränglig — först stannar banorna i Delhi och Northern Railways tidtabell — och de {count} platser som har tätast dimma listas här, ombyggda varje timme.",
+    "leadEmpty": "Ligger den tätaste dimman i dag över Punjabslätten, eller har den nått Bihar och Assam? När siktvärdena kommer in sorterar denna ranking Delhi, Lucknow, Kanpur, Patna och Amritsar med den tätaste dimman först."
+  },
   "fog-italy": {
     "title": "Dimma i Italien — siktranking live",
     "label": "Italien",
@@ -558,6 +566,14 @@
     "metaDesc": "En live-siktranking för Italien, där vinterdimman på Poslätten är tät nog att stänga motorvägar: städerna ordnade med tätast dimma först, uppdaterad varje timme.",
     "leadCity": "Ingenstans i Italien ser man kortare än i {city} för tillfället, med sikten nere på {valueKm} km. Poslätten stänger in fuktig luft mellan Alperna och Apenninerna i dagar i sträck, från Turin genom Milano och Bologna till lagunerna i Veneto, och {count} städer rankas nedan, omsorterade varje timme.",
     "leadEmpty": "Hur långt in på Poslätten når dimman i dag — ända till Turin, eller bara till Veneto? När siktvärdena landar placerar denna ranking Milano, Bologna, Turin, Venedig och Parma i ordning, tätast dimma först."
+  },
+  "fog-uae": {
+    "title": "Dimma i Förenade Arabemiraten — siktranking live",
+    "label": "Förenade Arabemiraten",
+    "metaTitle": "Dimma i Emiraten — sämsta sikten just nu",
+    "metaDesc": "Var Emiraten ligger indimmade just nu: en live-siktranking från Gulfkusten till Al Ain och inlandet, och listan byggs om varje timme.",
+    "leadCity": "Sikten har fallit till {valueKm} km i {city}, sämst i hela Emiraten denna timme. Luft som under dagen suger åt sig fukt över Gulfen kyls snabbt av över öknen efter midnatt, och från oktober till mars kan dimman som bildas stänga Sheikh Zayed Road och låsa banorna i Abu Dhabi och Dubai tills solen bränner bort den; de {count} platser som har tätast dimma listas här, ombyggda varje timme.",
+    "leadEmpty": "Når dimman kuststäderna i morse, eller ligger den kvar över inlandet kring Al Ain? När siktvärdena kommer in sorterar denna ranking Abu Dhabi, Dubai, Sharjah, Al Ain och Ras al-Khaimah med den tätaste dimman först."
   },
   "fog-uk": {
     "title": "Dimma i Storbritannien — siktranking live",

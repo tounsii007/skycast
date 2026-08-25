@@ -551,6 +551,14 @@
     "leadCity": "{city} are cea mai slabă vizibilitate din Germania în ora curentă, coborâtă până la {valueKm} km. Aerul rece se așază în câmpia Rinului Superior și în bazinul Dunării, în jurul orașelor Ulm și Regensburg, iar odată ce ceața înaltă de noiembrie, Hochnebel, se închide peste podișul prealpin, poate ține toată ziua; {count} localități sunt clasate aici și refăcute din oră în oră.",
     "leadEmpty": "Unde își pierde Germania vederea mai întâi — în câmpia Rinului sau în bazinul Dunării, sub Ulm? Odată sosite măsurătorile de vizibilitate, acest clasament ordonează München, Köln, Freiburg, Regensburg și Bremen, începând cu cea mai cețoasă."
   },
+  "fog-india": {
+    "title": "Ceață în India — clasament live al vizibilității",
+    "label": "India",
+    "metaTitle": "Ceață în India — cea mai scăzută vizibilitate acum",
+    "metaDesc": "Unde este India învăluită în ceață chiar acum: un clasament live al vizibilității, din câmpia indo-gangetică până în valea Brahmaputrei, refăcut din oră în oră.",
+    "leadCity": "Vizibilitatea a coborât la {valueKm} km la {city}, cea mai slabă din toată India în acest moment. Între decembrie și februarie o inversiune acoperă câmpia indo-gangetică și ține aerul rece și umed pe care fumul și praful îl fac opac — cedează întâi pistele din Delhi și mersul trenurilor Northern Railway — iar aici sunt clasate cele {count} localități cele mai cețoase, refăcute din oră în oră.",
+    "leadEmpty": "Ceața cea mai densă stă azi peste câmpia Punjabului sau a ajuns deja în Bihar și Assam? Odată sosite măsurătorile de vizibilitate, acest clasament ordonează Delhi, Lucknow, Kanpur, Patna și Amritsar, începând cu cea mai cețoasă."
+  },
   "fog-italy": {
     "title": "Ceață în Italia — clasament live al vizibilității",
     "label": "Italia",
@@ -558,6 +566,14 @@
     "metaDesc": "Un clasament live al vizibilității pentru Italia, unde ceața de iarnă din Câmpia Padului este destul de deasă cât să închidă autostrăzi: orașele, cu cel mai cețos în frunte, actualizate orar.",
     "leadCity": "Nicăieri în Italia nu se vede mai puțin decât în {city} în acest moment, cu vizibilitatea coborâtă la {valueKm} km. Câmpia Padului ține aerul umed prins între Alpi și Apenini zile în șir, de la Torino prin Milano și Bologna până la lagunele venete, iar {count} orașe sunt clasate mai jos, reordonate din oră în oră.",
     "leadEmpty": "Cât de adânc intră ceața în Câmpia Padului astăzi — până la Torino sau doar în Veneto? Când sosesc măsurătorile de vizibilitate, acest clasament așază Milano, Bologna, Torino, Veneția și Parma în ordine, cu cea mai densă ceață în frunte."
+  },
+  "fog-uae": {
+    "title": "Ceață în Emiratele Arabe Unite — clasament live al vizibilității",
+    "label": "Emiratele Arabe Unite",
+    "metaTitle": "Ceață în Emirate — cea mai scăzută vizibilitate acum",
+    "metaDesc": "Unde sunt Emiratele învăluite în ceață chiar acum: un clasament live al vizibilității, de la coasta Golfului până la Al Ain și în interior, refăcut orar.",
+    "leadCity": "Vizibilitatea a coborât la {valueKm} km la {city}, cea mai slabă din toate Emiratele în acest moment. Aerul care se încarcă ziua cu umezeală deasupra Golfului se răcește repede peste deșert după miezul nopții, iar din octombrie până în martie ceața astfel născută poate închide Sheikh Zayed Road și bloca pistele din Abu Dhabi și Dubai până o arde soarele; aici sunt clasate cele {count} localități cele mai cețoase, refăcute din oră în oră.",
+    "leadEmpty": "Va ajunge ceața azi-dimineață la orașele de pe coastă sau se va ține în interior, în jurul orașului Al Ain? Odată sosite măsurătorile de vizibilitate, acest clasament ordonează Abu Dhabi, Dubai, Sharjah, Al Ain și Ras al-Khaimah, începând cu cea mai cețoasă."
   },
   "fog-uk": {
     "title": "Ceață în Regatul Unit — clasament live al vizibilității",
