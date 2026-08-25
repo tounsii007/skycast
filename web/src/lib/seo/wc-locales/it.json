@@ -359,6 +359,14 @@
     "leadCity": "Il periodo secco più lungo del Cile è in corso a {city}, con {value} giorni dall'ultima pioggia vera. Nessun paese distende così il proprio gradiente di pioggia: a nord l'Atacama può passare anni tra un rovescio e l'altro, Santiago dipende da una manciata di fronti invernali e Valdivia prende più di due metri l'anno, così due settimane asciutte sono irrilevanti a un capo della mappa e allarmanti all'altro. {count} città ordinate per giorni senza pioggia.",
     "leadEmpty": "Il Cile centrale accumula un deficit di pioggia dal 2010, la siccità più lunga della sua serie strumentale, e gli invasi che alimentano Santiago non si sono più riempiti. Appena arrivano i dati, questa classifica segue il periodo in corso città per città, contando i giorni dall'ultimo millimetro."
   },
+  "dry-spell-india": {
+    "title": "Siccità in India — classifica in tempo reale",
+    "label": "India",
+    "metaTitle": "Siccità in India — il periodo più lungo senza pioggia",
+    "metaDesc": "Classifica della siccità in tempo reale per l'India: dove non piove da più tempo, dal Thar e dall'ombra pluviometrica del Deccan alla pianura del Gange, aggiornata ogni ora.",
+    "leadCity": "Il periodo secco più lungo dell'India è in corso a {city}, con {value} giorni dall'ultima pioggia vera. Nei mesi del monsone questo indicatore misura in realtà la pausa: il solco monsonico risale verso le pendici himalayane, la pianura tace per una settimana o più, e una pausa nel momento sbagliato del calendario delle semine è ciò che trasforma una stagione normale in una perduta. {count} città ordinate per giorni senza pioggia.",
+    "leadEmpty": "Nell'estate del 2016 la città di Latur, nel Marathwada, si fece portare l'acqua potabile in treno, dopo che due monsoni deboli di fila avevano svuotato gli invasi del Deccan. Appena arrivano i dati, questa classifica segue il periodo in corso città per città, contando i giorni dall'ultimo millimetro."
+  },
   "dry-spell-iran": {
     "title": "Siccità in Iran — classifica live",
     "label": "Iran",
@@ -574,6 +582,22 @@
     "metaDesc": "Classifica della visibilità in tempo reale per l'Italia, dove la nebbia padana d'inverno è fitta al punto da chiudere le autostrade: città in ordine, aggiornate ogni ora.",
     "leadCity": "In questo momento in Italia non si vede meno che a {city}, con la visibilità scesa a {valueKm} km. La Pianura Padana trattiene l'aria umida fra Alpi e Appennini per giorni interi, da Torino a Milano e Bologna fino alle lagune venete; qui sotto {count} città in classifica, riordinate ogni ora.",
     "leadEmpty": "Fin dove arriva oggi la nebbia in Pianura Padana — fino a Torino o solo in Veneto? Quando arrivano i dati di visibilità, questa classifica dispone Milano, Bologna, Torino, Venezia e Parma in ordine, dalla più fitta."
+  },
+  "fog-namibia": {
+    "title": "Nebbia in Namibia — Classifica della visibilità in diretta",
+    "label": "Namibia",
+    "metaTitle": "Nebbia in Namibia — la visibilità più bassa adesso",
+    "metaDesc": "Dove la Namibia è avvolta dalla nebbia in questo momento: classifica della visibilità in tempo reale da Walvis Bay alla Costa degli Scheletri, ogni ora.",
+    "leadCity": "La visibilità è scesa a {valueKm} km a {city}, la peggiore di tutta la Namibia in questo momento. La fredda corrente del Benguela raffredda l'aria sopra il Namib fino a farla condensare, e il banco che si forma avanza nella notte per decine di chilometri verso l'interno — l'unica acqua su cui le dune possano contare, e il motivo per cui qui i coleotteri bevono dal proprio dorso — finché il sole non lo dissolve; qui sono classificate le {count} località più chiuse, ricostruite ogni ora.",
+    "leadEmpty": "Oggi la nebbia resta sulla costa, a Walvis Bay e Swakopmund, o è entrata nell'interno sopra le dune? Quando arrivano i dati di visibilità, questa classifica ordina Walvis Bay, Swakopmund, Lüderitz, Henties Bay e Windhoek, dalla più nebbiosa."
+  },
+  "fog-peru": {
+    "title": "Nebbia in Perù — Classifica della visibilità in diretta",
+    "label": "Perù",
+    "metaTitle": "Nebbia in Perù — la visibilità più bassa adesso",
+    "metaDesc": "Dove il Perù è avvolto dalla nebbia in questo momento: classifica della visibilità in tempo reale da Lima al deserto del nord, ogni ora.",
+    "leadCity": "La visibilità è scesa a {valueKm} km a {city}, la peggiore di tutto il Perù in questo momento. Da maggio a novembre la fredda corrente di Humboldt tiene un coperchio di strati sulla costa: è la garúa, che ingrigisce Lima per mesi e bagna le colline delle lomas senza mai piovere davvero. Qui sono classificate le {count} località più chiuse, ricostruite ogni ora.",
+    "leadEmpty": "Oggi la garúa sta su Lima o è risalita verso Trujillo e Chiclayo? Quando arrivano i dati di visibilità, questa classifica ordina Lima, Callao, Trujillo, Chimbote e Ica, dalla più nebbiosa."
   },
   "fog-uae": {
     "title": "Nebbia negli Emirati Arabi Uniti — Classifica della visibilità in diretta",
@@ -1712,12 +1736,12 @@
     "leadEmpty": "Dove c'è più afa in India in questo momento, sulle coste o nella pianura del Gange? Appena arrivano i dati, questa classifica in diretta ordina Mumbai, Calcutta, Chennai, Kochi e altre città per punto di rugiada."
   },
   "mugginess-japan": {
-    "title": "Afa in Giappone — Classifica umidità in diretta",
+    "title": "Afa in Giappone — classifica del punto di rugiada in tempo reale",
     "label": "Giappone",
-    "metaTitle": "Afa in Giappone — dove l'aria è più opprimente in diretta",
-    "metaDesc": "Classifica dell'afa in tempo reale per il Giappone: dove l'aria è più opprimente in questo momento, in base al punto di rugiada, aggiornata ogni ora.",
-    "leadCity": "La località più afosa del Giappone in questo momento è {city}, con un punto di rugiada di {value} °C. Nell'appiccicosa estate giapponese, questa classifica in diretta elenca le {count} città in cui l'aria è più opprimente, aggiornata ogni ora.",
-    "leadEmpty": "Dove c'è più afa in Giappone adesso, nella piana del Kanto o a ovest? Appena arrivano i dati, questa classifica in diretta ordina Tokyo, Osaka, Nagoya, Fukuoka e altre città per punto di rugiada."
+    "metaTitle": "Afa in Giappone — dove l'aria pesa di più",
+    "metaDesc": "Classifica del punto di rugiada in tempo reale per il Giappone: dove l'aria è più opprimente adesso, dalle piogge del tsuyu alle notti di fine estate che il mare tiene calde, aggiornata ogni ora.",
+    "leadCity": "In nessun posto del Giappone l'aria pesa quanto a {city} in questo momento, con un punto di rugiada di {value} °C. Il paese è afoso perché è circondato: l'anticiclone del Pacifico spinge aria satura verso nord sopra la Kuroshio, e perfino la costa del Mar del Giappone, dove il föhn asciuga l'aria scavalcando le montagne, si ritrova le notti richiuse dalla calda corrente di Tsushima. {count} città, riordinate ogni ora.",
+    "leadEmpty": "Che «mushiatsui» sia una parola diversa da «atsui» ha un motivo: a rendere insonne un agosto giapponese è il punto di rugiada, non il termometro, e il mare lo tiene alto ben oltre la fine delle piogge del tsuyu. Appena arrivano i dati, questa classifica in tempo reale mette Tokyo, Osaka, Nagoya, Fukuoka e altre in ordine di quanto opprimente sia l'aria."
   },
   "mugginess-panama": {
     "title": "Afa a Panama — Classifica del punto di rugiada",
@@ -1726,6 +1750,14 @@
     "metaDesc": "Classifica in diretta del punto di rugiada per Panama: dove l'aria è più opprimente in questo momento, dalla costa del golfo di Panama alle pianure dell'Azuero, ogni ora.",
     "leadCity": "L'aria di Panama è più pesante a {city}, con un punto di rugiada di {value} °C. Il punto di rugiada misura l'umidità che l'aria trattiene davvero — quella sensazione appiccicosa che l'umidità relativa nasconde — e si allenta solo quando gli alisei della stagione secca spazzano l'Arco Seco. Questa classifica copre le {count} città più afose, aggiornata ogni ora.",
     "leadEmpty": "Quale costa risulta più pesante, la riva del golfo di Panama o le pianure più asciutte dell'Azuero? Appena arrivano i dati, questa classifica ordina Città di Panama, Chitré, Las Tablas, Aguadulce e Penonomé per punto di rugiada."
+  },
+  "mugginess-philippines": {
+    "title": "Afa nelle Filippine — classifica del punto di rugiada in tempo reale",
+    "label": "Filippine",
+    "metaTitle": "Afa nelle Filippine — dove l'aria pesa di più",
+    "metaDesc": "Classifica del punto di rugiada in tempo reale per le Filippine: dove l'aria è più opprimente adesso, dai mesi dell'habagat al sollievo dell'amihan, aggiornata ogni ora.",
+    "leadCity": "In nessun posto delle Filippine l'aria pesa quanto a {city} in questo momento, con un punto di rugiada di {value} °C. Il mare attorno all'arcipelago resta quasi a temperatura corporea tutto l'anno, così l'aria arriva già carica e il punto di rugiada si muove appena; a cambiare è il vento che la porta: l'habagat tira aria satura dal Mar Cinese Meridionale, mentre l'amihan è l'unica stagione che regala a Luzon notti davvero più asciutte. {count} città, riordinate ogni ora.",
+    "leadEmpty": "Il PAGASA avverte sull'indice di calore e non sulla temperatura, perché sono i 34 °C con un punto di rugiada sui venticinque a far rientrare la gente in casa. Appena arrivano i dati, questa classifica in tempo reale mette Manila, Cebu, Davao, Zamboanga e altre in ordine di quanto opprimente sia l'aria."
   },
   "mugginess-singapore": {
     "title": "Afa a Singapore — Punto di rugiada in diretta",

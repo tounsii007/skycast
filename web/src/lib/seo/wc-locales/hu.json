@@ -359,6 +359,14 @@
     "leadCity": "Chile leghosszabb száraz időszaka {city} városában tart: {value} napja esett utoljára rendes eső. Egyetlen ország sem teríti így szét a csapadékgradiensét: északon az Atacamában évek telhetnek el két zápor között, Santiago néhány téli frontra van utalva, Valdivia pedig évi két méternél is többet kap — ugyanaz a két száraz hét a térkép egyik végén jelentéktelen, a másikon riasztó. {count} város az eső nélküli napok szerint.",
     "leadEmpty": "Közép-Chile 2010 óta csapadékhiánnyal küzd, ez a műszeres megfigyelés leghosszabb aszálya, és a Santiago fölötti tározók azóta sem teltek meg. Amint megérkeznek a mérések, a rangsor városról városra követi a folyó időszakot, és számolja a napokat az utolsó milliméter óta."
   },
+  "dry-spell-india": {
+    "title": "Szárazság Indiában — élő rangsor",
+    "label": "India",
+    "metaTitle": "Szárazság Indiában — a leghosszabb eső nélküli időszak",
+    "metaDesc": "Élő szárazságrangsor Indiáról: hol nem esett a legrégebben, a Thar-sivatagtól és a Dekkán esőárnyékától a Gangesz-síkságig, óránként frissítve.",
+    "leadCity": "India leghosszabb száraz időszaka {city} városában tart: {value} napja esett utoljára rendes eső. A monszunhónapokban ez a mutató valójában a szünetet méri: a monszunteknő észak felé, a Himalája lábához vándorol, a síkság fölött egy hétre vagy tovább elcsendesedik, és egy rosszkor jött szünet a vetési naptárban az, ami egy szokásos évadot elveszetté tesz. {count} város az eső nélküli napok szerint.",
+    "leadEmpty": "2016 nyarán Latur városa a Marathwada vidékén vonaton kapta az ivóvizét, miután két gyenge monszun egymás után kiürítette a Dekkán tározóit. Amint megérkeznek a mérések, a rangsor városról városra követi a folyó időszakot, és számolja a napokat az utolsó milliméter óta."
+  },
   "dry-spell-iran": {
     "title": "Szárazság Iránban — élő rangsor",
     "label": "Irán",
@@ -574,6 +582,22 @@
     "metaDesc": "Élő látástávolság-ranglista Olaszországról, ahol a Pó-síkság téli ködje elég sűrű az autópályák lezárásához: a városok a legködösebbel kezdve, óránként frissítve.",
     "leadCity": "Olaszországban jelenleg sehol sem látni kevesebbet, mint {city} környékén, ahol a látástávolság {valueKm} km-re esett vissza. A Pó-síkság napokra beszorítja a nedves levegőt az Alpok és az Appenninek közé, Torinótól Milánón és Bolognán át a venetói lagúnákig; alább {count} város szerepel a rangsorban, óránként újrarendezve.",
     "leadEmpty": "Meddig ér ma a köd a Pó-síkságon — egészen Torinóig, vagy csak Venetóig? Amikor megérkeznek a látástávolsági mérések, ez a ranglista Milánót, Bolognát, Torinót, Velencét és Parmát állítja sorba, a legködösebbel az élen."
+  },
+  "fog-namibia": {
+    "title": "Köd Namíbiában — élő látástávolság-ranglista",
+    "label": "Namíbia",
+    "metaTitle": "Köd Namíbiában — hol a legkisebb most a látástávolság",
+    "metaDesc": "Hol ült meg most a köd Namíbiában: élő látástávolság-ranglista Walvis Baytől a Csontvázpartig, óránként újraépítve.",
+    "leadCity": "A látástávolság {city} környékén {valueKm} km-re esett, ez most a legkisebb egész Namíbiában. A hideg Benguela-áramlás a kicsapódásig hűti a levegőt a Namib fölött, és a keletkező ködsáv éjszaka több tíz kilométerre nyomul a szárazföld belsejébe — ez az egyetlen víz, amire a dűnék számíthatnak, és emiatt isznak az itteni bogarak a saját hátukról —, míg a nap fel nem oszlatja. Alább {count} település szerepel a rangsorban, óránként újraépítve.",
+    "leadEmpty": "Ma a parton marad a köd Walvis Baynél és Swakopmundnál, vagy benyomult a szárazföld belsejébe a dűnék fölé? Amint megérkeznek a látástávolsági mérések, ez a ranglista Walvis Bayt, Swakopmundot, Lüderitzet, Henties Bayt és Windhoekot sorolja a legködösebbtől felfelé."
+  },
+  "fog-peru": {
+    "title": "Köd Peruban — élő látástávolság-ranglista",
+    "label": "Peru",
+    "metaTitle": "Köd Peruban — hol a legkisebb most a látástávolság",
+    "metaDesc": "Hol ült meg most a köd Peruban: élő látástávolság-ranglista Limától az északi sivatagig, óránként újraépítve.",
+    "leadCity": "A látástávolság {city} környékén {valueKm} km-re esett, ez most a legkisebb egész Peruban. Májustól novemberig a hideg Humboldt-áramlás rétegfelhő-fedőt tart a partvidék fölött: ez a garúa, amely hónapokra szürkére festi Limát, és úgy öntözi a lomas-dombokat, hogy közben valójában nem esik. Alább {count} település szerepel a rangsorban, óránként újraépítve.",
+    "leadEmpty": "Ma Lima fölött ül a garúa, vagy északra húzódott Trujillo és Chiclayo felé? Amint megérkeznek a látástávolsági mérések, ez a ranglista Limát, Callaót, Trujillót, Chimbotét és Icát sorolja a legködösebbtől felfelé."
   },
   "fog-uae": {
     "title": "Köd az Egyesült Arab Emírségekben — élő látástávolság-ranglista",
@@ -1712,12 +1736,12 @@
     "leadEmpty": "Hol a legfülledtebb most India — a partokon vagy a Gangesz-síkságon? Amint megérkeznek a mérések, ez az élő ranglista harmatpont szerint rangsorolja Mumbait, Kolkatát, Chennait, Kochit és a többit."
   },
   "mugginess-japan": {
-    "title": "Fülledtség Japánban — élő páratartalom-ranglista",
+    "title": "Fülledtség Japánban — élő harmatpont-rangsor",
     "label": "Japán",
-    "metaTitle": "Fülledtség Japánban — hol a legnyomasztóbb a levegő élőben",
-    "metaDesc": "Élő fülledtségranglista Japánról: hol a legnyomasztóbb most a levegő a harmatpont szerint, óránként frissítve.",
-    "leadCity": "Japán legfülledtebb helye jelenleg {city}, ahol a harmatpont {value} °C. A ragadós japán nyáron át ez az élő ranglista azt a {count} várost sorolja fel, ahol a levegő a legnyomasztóbb, óránként frissítve.",
-    "leadEmpty": "Hol a legfülledtebb most Japán — a Kantó-síkságon vagy nyugaton? Amint megérkeznek a mérések, ez az élő ranglista harmatpont szerint rangsorolja Tokiót, Oszakát, Nagoját, Fukuokát és a többit."
+    "metaTitle": "Fülledtség Japánban — hol nehezebb a levegő",
+    "metaDesc": "Élő harmatpont-rangsor Japánról: hol a legnyomasztóbb most a levegő, a tsuyu esőitől a nyárvégi éjszakákig, amelyeket a tenger tart melegen, óránként frissítve.",
+    "leadCity": "Sehol Japánban nem nehezebb most a levegő, mint {city} városában: a harmatpont {value} °C. Az ország azért fülledt, mert körül van zárva: a csendes-óceáni magasnyomás telített levegőt hajt észak felé a Kuroshio fölött, és még a Japán-tenger partján is, ahol a főn a hegyeken átkelve kiszárítja a levegőt, a meleg Tsushima-áramlat zárja vissza az éjszakákat. {count} város, óránként újrarendezve.",
+    "leadEmpty": "Nem véletlen, hogy a „mushiatsui” külön szó az „atsui” mellett: egy japán augusztusban a harmatpont veszi el az álmot, nem a hőmérő, és a tenger jóval a tsuyu esőinek vége után is magasan tartja. Amint megérkeznek a mérések, ez az élő rangsor Tokiót, Oszakát, Nagoját, Fukuokát és a többieket aszerint sorolja be, mennyire nyomasztó a levegő."
   },
   "mugginess-panama": {
     "title": "Fülledt levegő Panamában — élő harmatpont-ranglista",
@@ -1726,6 +1750,14 @@
     "metaDesc": "Élő harmatpont-ranglista Panamáról: hol a legnyomasztóbb ebben a percben a levegő, a Panamai-öböl partjától az Azuero alföldjéig, óránként frissítve.",
     "leadCity": "A legnehezebb levegő Panamában {city} városában van, {value} °C-os harmatponttal. A harmatpont azt a nedvességet méri, amit a levegő valóban tart — azt a ragadós érzetet, amit a relatív páratartalom elrejt —, és csak akkor enyhül, amikor a száraz évszak passzátszele végigsöpör az Arco Secón. Ez a ranglista a {count} legfülledtebb várost fogja át, óránként frissítve.",
     "leadEmpty": "Melyik part nehezebb — a Panamai-öböl partvidéke vagy a szárazabb Azuero-alföld? Amint megérkeznek a mérések, ez a ranglista harmatpont szerint rendezi Panamavárost, Chitrét, Las Tablast, Aguadulcét és Penonomét."
+  },
+  "mugginess-philippines": {
+    "title": "Fülledtség a Fülöp-szigeteken — élő harmatpont-rangsor",
+    "label": "Fülöp-szigetek",
+    "metaTitle": "Fülledtség a Fülöp-szigeteken — hol nehezebb a levegő",
+    "metaDesc": "Élő harmatpont-rangsor a Fülöp-szigetekről: hol a legnyomasztóbb most a levegő, a habagat hónapjaitól az amihan hozta enyhülésig, óránként frissítve.",
+    "leadCity": "Sehol a Fülöp-szigeteken nem nehezebb most a levegő, mint {city} városában: a harmatpont {value} °C. A szigetvilágot körülvevő tenger egész évben szinte testmeleg marad, így a levegő már telítetten érkezik, és a harmatpont alig mozdul — a szél változik, amelyik hozza: a habagat telített levegőt húz be a Dél-kínai-tenger felől, az amihan pedig az egyetlen évszak, amely Luzonnak valóban szárazabb éjszakákat ad. {count} város, óránként újrarendezve.",
+    "leadEmpty": "A PAGASA nem a hőmérsékletre, hanem a hőindexre ad ki figyelmeztetést, mert az embereket a 34 °C és a 25 °C körüli harmatpont együtt küldi a fedél alá. Amint megérkeznek a mérések, ez az élő rangsor Manilát, Cebut, Davaót, Zamboangát és a többieket aszerint sorolja be, mennyire nyomasztó a levegő."
   },
   "mugginess-singapore": {
     "title": "Fülledtség Szingapúrban — élő harmatpont",

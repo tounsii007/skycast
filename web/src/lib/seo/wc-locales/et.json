@@ -359,6 +359,14 @@
     "leadCity": "Tšiili pikim põuaperiood kestab linnas {city}: {value} päeva viimasest korralikust vihmast. Ükski teine riik ei veni oma sademete gradienti nõnda: põhjas võib Atacamas kahe hoovihma vahele jääda aastaid, Santiago sõltub käputäiest talvefrontidest ja Valdivia saab üle kahe meetri aastas — needsamad kaks kuiva nädalat on kaardi ühes otsas tähtsusetud ja teises ärevaks tegevad. {count} linna kuivade päevade järgi.",
     "leadEmpty": "Kesk-Tšiilis kestab sademete puudujääk 2010. aastast — see on mõõteridade pikim põud ja Santiago kohal olevad veehoidlad pole sellest ajast täitunud. Niipea kui mõõtmised saabuvad, jälgib edetabel käimasolevat perioodi linna kaupa ja loeb päevi viimasest millimeetrist."
   },
+  "dry-spell-india": {
+    "title": "Põud Indias — otseedetabel",
+    "label": "India",
+    "metaTitle": "Põud Indias — pikim vihmata periood",
+    "metaDesc": "India põua edetabel otse: kus pole kõige kauem sadanud, Tharist ja Dekkani vihmavarjust Gangese tasandikuni, uueneb iga tund.",
+    "leadCity": "India pikim põuaperiood kestab linnas {city}: {value} päeva viimasest korralikust vihmast. Mussoonikuudel mõõdab see näitaja tegelikult pausi: mussoonilohk nihkub põhja poole Himaalaja jalamile, tasandiku kohal jääb nädalaks või kauemaks vaikseks, ja paus vales kohas külvikalendris muudab tavalise hooaja kaotatuks. {count} linna kuivade päevade järgi.",
+    "leadEmpty": "2016. aasta suvel toodi Marathwada linna Laturisse joogivesi rongiga, kui kaks nõrka mussooni järjest olid Dekkani veehoidlad tühjaks kurnanud. Niipea kui mõõtmised saabuvad, jälgib edetabel käimasolevat perioodi linna kaupa ja loeb päevi viimasest millimeetrist."
+  },
   "dry-spell-iran": {
     "title": "Põud Iraanis — Otseedetabel",
     "label": "Iraan",
@@ -574,6 +582,22 @@
     "metaDesc": "Itaalia reaalajas nähtavuse edetabel, kus Po tasandiku talvine udu on nii tihe, et sulgeb kiirteid: linnad kõige udusemast alates, värskendatud iga tunni tagant.",
     "leadCity": "Itaalias pole nähtavus hetkel kusagil halvem kui linnas {city}, kus see on langenud {valueKm} km-ni. Po tasandik püüab niiske õhu Alpide ja Apenniinide vahele päevadeks kinni, Torinost läbi Milano ja Bologna Veneto laguunideni, ja allpool on reastatud {count} linna, mis järjestatakse iga tunni tagant ümber.",
     "leadEmpty": "Kui kaugele Po tasandikku udu täna ulatub — kas Torinoni või ainult Venetoni? Kui nähtavuse näidud kohale jõuavad, seab see edetabel Milano, Bologna, Torino, Veneetsia ja Parma ritta, kõige udusem eespool."
+  },
+  "fog-namibia": {
+    "title": "Udu Namiibias — nähtavuse edetabel reaalajas",
+    "label": "Namiibia",
+    "metaTitle": "Udu Namiibias — kus on nähtavus praegu halvim",
+    "metaDesc": "Kus Namiibia on praegu udus: reaalajas nähtavuse edetabel Walvis Bayst mööda Skeletirannikut, tabel koostatakse iga tund uuesti.",
+    "leadCity": "Nähtavus on linnas {city} langenud {valueKm} km-ni, kogu Namiibia halvim sel tunnil. Külm Benguela hoovus jahutab Namibi kohal õhku kondenseerumiseni, ja tekkinud udupank nihkub öö jooksul kümneid kilomeetreid sisemaale — ainus vesi, millele luited võivad loota, ja põhjus, miks siinsed mardikad joovad omaenda seljalt — kuni päike selle hajutab. Allpool on reastatud {count} kõige udusemat paika ja tabel koostatakse iga tund uuesti.",
+    "leadEmpty": "Kas udu püsib täna rannikul Walvis Bays ja Swakopmundis või on see tunginud sisemaale luidete kohale? Kui nähtavuse näidud saabuvad, järjestab see edetabel Walvis Bay, Swakopmundi, Lüderitzi, Henties Bay ja Windhoeki kõige udusemast alates."
+  },
+  "fog-peru": {
+    "title": "Udu Peruus — nähtavuse edetabel reaalajas",
+    "label": "Peruu",
+    "metaTitle": "Udu Peruus — kus on nähtavus praegu halvim",
+    "metaDesc": "Kus Peruu on praegu udus: reaalajas nähtavuse edetabel Limast põhja kõrbeni, tabel koostatakse iga tund uuesti.",
+    "leadCity": "Nähtavus on linnas {city} langenud {valueKm} km-ni, kogu Peruu halvim sel tunnil. Maist novembrini hoiab külm Humboldti hoovus ranniku kohal kihtpilvede kaant: see on garúa, mis muudab Lima kuudeks halliks ja kastab lomas-küngastikku, ehkki päriselt vihma ei saja. Allpool on reastatud {count} kõige udusemat paika ja tabel koostatakse iga tund uuesti.",
+    "leadEmpty": "Kas garúa lasub täna Lima kohal või on see nihkunud põhja poole Trujillo ja Chiclayo suunas? Kui nähtavuse näidud saabuvad, järjestab see edetabel Lima, Callao, Trujillo, Chimbote ja Ica kõige udusemast alates."
   },
   "fog-uae": {
     "title": "Udu Araabia Ühendemiraatides — nähtavuse edetabel reaalajas",
@@ -1712,12 +1736,12 @@
     "leadEmpty": "Kus on Indias praegu kõige lämbem — rannikutel või Gangese tasandikul? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Mumbai, Kolkata, Chennai, Kochi ja teised kastepunkti järgi."
   },
   "mugginess-japan": {
-    "title": "Lämbus Jaapanis — niiskuse edetabel otse",
+    "title": "Lämbus Jaapanis — kastepunkti otseedetabel",
     "label": "Jaapan",
-    "metaTitle": "Lämbus Jaapanis — kus on õhk kõige rõhuvam",
-    "metaDesc": "Jaapani reaalajas lämbuse edetabel: kus tundub õhk praegu kõige rõhuvam, kastepunkti järgi, uuendatud iga tund.",
-    "leadCity": "Praegu on Jaapani lämbeim paik {city}, kus kastepunkt on {value} °C. Kleepuva Jaapani suve keskel loetleb see reaalajas edetabel {count} linna, kus õhk on kõige rõhuvam, uuendatuna iga tunni tagant.",
-    "leadEmpty": "Kus on Jaapanis praegu kõige lämbem — Kantō tasandikul või läänes? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Tokyo, Osaka, Nagoya, Fukuoka ja teised kastepunkti järgi."
+    "metaTitle": "Lämbus Jaapanis — kus õhk on kõige raskem",
+    "metaDesc": "Jaapani kastepunkti edetabel otse: kus õhk on praegu kõige rõhuvam, tsuyu vihmadest hilissuve öödeni, mida meri soojana hoiab, uueneb iga tund.",
+    "leadCity": "Kusagil Jaapanis pole õhk praegu nii raske kui linnas {city}: kastepunkt {value} °C. Maa on lämbe sellepärast, et ta on ümbritsetud — Vaikse ookeani kõrgrõhkkond ajab küllastunud õhku põhja poole üle Kuroshio hoovuse ja isegi Jaapani mere rannikul, kus föön õhu mägede kohal kuivaks kraabib, sulgeb soe Tsushima hoovus ööd taas kinni. {count} linna, järjestus uueneb iga tund.",
+    "leadEmpty": "Sel, et „mushiatsui” on „atsui” kõrval omaette sõna, on põhjus: Jaapani augustis röövib une kastepunkt, mitte kraadiklaas, ja meri hoiab seda kõrgel ammu pärast tsuyu vihmade lõppu. Niipea kui mõõtmised saabuvad, seab see edetabel Tokyo, Osaka, Nagoya, Fukuoka ja teised ritta selle järgi, kui rõhuv õhk tundub."
   },
   "mugginess-panama": {
     "title": "Lämbe õhk Panamas — kastepunkti edetabel otse",
@@ -1726,6 +1750,14 @@
     "metaDesc": "Panama reaalajas kastepunkti edetabel: kus tundub õhk praegu kõige rõhuvam, Panama lahe rannikust Azuero madalikuni, uuendatuna iga tunni tagant.",
     "leadCity": "Panama õhk on kõige raskem linnas {city}, kus kastepunkt on {value} °C. Kastepunkt mõõdab niiskust, mida õhk tegelikult sisaldab: seda kleepuvat tunnet, mille suhteline õhuniiskus ära varjab. Leevendust toovad alles kuivaperioodi passaadid, mis Arco Seco üle pühivad. See edetabel hõlmab {count} lämbeimat linna, uuendatuna iga tunni tagant.",
     "leadEmpty": "Kumb rannik tundub raskem — Panama lahe kallas või kuivem Azuero madalik? Niipea kui näidud saabuvad, reastab see edetabel kastepunkti järgi Panama City, Chitré, Las Tablase, Aguadulce ja Penonomé."
+  },
+  "mugginess-philippines": {
+    "title": "Lämbus Filipiinidel — kastepunkti otseedetabel",
+    "label": "Filipiinid",
+    "metaTitle": "Lämbus Filipiinidel — kus õhk on kõige raskem",
+    "metaDesc": "Filipiinide kastepunkti edetabel otse: kus õhk on praegu kõige rõhuvam, habagati kuudest amihani kergenduseni, uueneb iga tund.",
+    "leadCity": "Kusagil Filipiinidel pole õhk praegu nii raske kui linnas {city}: kastepunkt {value} °C. Saarestikku ümbritsev meri püsib aasta läbi peaaegu kehasoe, seega saabub õhk juba küllastununa ja kastepunkt vaevu liigub — vahetub üksnes tuul, mis seda toob: habagat veab küllastunud õhku Lõuna-Hiina merelt, amihan on aga ainus aastaaeg, mis kingib Luzonile tõeliselt kuivemad ööd. {count} linna, järjestus uueneb iga tund.",
+    "leadEmpty": "PAGASA hoiatab soojusindeksi, mitte temperatuuri eest, sest just 34 °C koos umbes 25 °C kastepunktiga ajab inimesed tuppa. Niipea kui mõõtmised saabuvad, seab see edetabel Manila, Cebu, Davao, Zamboanga ja teised ritta selle järgi, kui rõhuv õhk tundub."
   },
   "mugginess-singapore": {
     "title": "Lämbus Singapuris — kastepunkt reaalajas",

@@ -351,6 +351,14 @@
     "leadCity": "La racha seca más larga de Chile la vive ahora {city}, con {value} días desde la última lluvia de verdad. Ningún país despliega un gradiente de lluvia como este: en el norte, Atacama puede pasar años entre dos chubascos; Santiago depende de un puñado de frentes de invierno, y Valdivia recibe más de dos metros al año, de modo que quince días secos son intrascendentes en un extremo del mapa y preocupantes en el otro. {count} ciudades ordenadas por días sin lluvia.",
     "leadEmpty": "La zona central de Chile arrastra un déficit de lluvia desde 2010, la sequía más larga de su registro instrumental, y los embalses cordilleranos que abastecen Santiago no han vuelto a llenarse. En cuanto lleguen las mediciones, este ranking seguirá la racha actual ciudad por ciudad, contando los días desde el último milímetro."
   },
+  "dry-spell-india": {
+    "title": "Sequía en la India — ranking en vivo",
+    "label": "India",
+    "metaTitle": "Sequía en la India — la racha más larga sin lluvia",
+    "metaDesc": "Ranking de sequía en vivo para la India: dónde lleva más tiempo sin llover, del Thar y la sombra de lluvia del Decán a la llanura del Ganges, actualizado cada hora.",
+    "leadCity": "La racha seca más larga de la India la vive ahora {city}, con {value} días desde la última lluvia de verdad. En los meses del monzón, este indicador mide en realidad la pausa monzónica: la vaguada del monzón se desplaza hacia el norte, hacia el pie del Himalaya, la llanura se queda callada una semana o más, y una pausa en el momento equivocado del calendario de siembra es lo que convierte una campaña normal en una perdida. {count} ciudades ordenadas por días sin lluvia.",
+    "leadEmpty": "En el verano de 2016 la ciudad de Latur, en Marathwada, recibió su agua potable en tren, después de que dos monzones flojos seguidos vaciaran los embalses del Decán. En cuanto lleguen las mediciones, este ranking seguirá la racha actual ciudad por ciudad, contando los días desde el último milímetro."
+  },
   "dry-spell-iran": {
     "title": "Sequía en Irán — ranking en directo",
     "label": "Irán",
@@ -566,6 +574,22 @@
     "metaDesc": "Ranking de visibilidad en directo para Italia, donde la niebla invernal de la llanura del Po llega a cerrar autopistas: ciudades ordenadas de peor a mejor, cada hora.",
     "leadCity": "Ningún lugar de Italia ve menos que {city} en este momento, con la visibilidad reducida a {valueKm} km. La llanura del Po retiene el aire húmedo entre los Alpes y los Apeninos durante días, de Turín a Milán y Bolonia y hasta las lagunas del Véneto, y abajo se clasifican {count} ciudades, reordenadas cada hora.",
     "leadEmpty": "¿Hasta dónde llega hoy la niebla en la llanura del Po, hasta Turín o solo al Véneto? Cuando lleguen los datos de visibilidad, esta clasificación colocará Milán, Bolonia, Turín, Venecia y Parma en orden, la más cerrada primero."
+  },
+  "fog-namibia": {
+    "title": "Niebla en Namibia — Ranking de visibilidad en directo",
+    "label": "Namibia",
+    "metaTitle": "Niebla en Namibia — la visibilidad más baja ahora",
+    "metaDesc": "Dónde está Namibia tomada por la niebla ahora mismo: ranking de visibilidad en directo de Walvis Bay a la Costa de los Esqueletos, rehecho cada hora.",
+    "leadCity": "La visibilidad ha caído a {valueKm} km en {city}, la más baja de toda Namibia en este momento. La fría corriente de Benguela enfría el aire sobre el Namib hasta que condensa, y el banco que se forma avanza decenas de kilómetros tierra adentro durante la noche — el único agua con la que cuentan las dunas, y la razón por la que aquí los escarabajos beben de su propio lomo — hasta que el sol lo despeja; aquí se clasifican los {count} lugares más cerrados, rehechos cada hora.",
+    "leadEmpty": "¿Se mantiene hoy la niebla en la costa, en Walvis Bay y Swakopmund, o ha entrado tierra adentro sobre las dunas? En cuanto lleguen las medidas de visibilidad, esta clasificación ordenará Walvis Bay, Swakopmund, Lüderitz, Henties Bay y Windhoek empezando por la más cerrada."
+  },
+  "fog-peru": {
+    "title": "Niebla en Perú — Ranking de visibilidad en directo",
+    "label": "Perú",
+    "metaTitle": "Niebla en Perú — la visibilidad más baja ahora",
+    "metaDesc": "Dónde está Perú tomado por la niebla ahora mismo: ranking de visibilidad en directo de Lima al desierto del norte, rehecho cada hora.",
+    "leadCity": "La visibilidad ha caído a {valueKm} km en {city}, la más baja de todo el Perú en este momento. De mayo a noviembre la fría corriente de Humboldt mantiene una tapa de estratos sobre la costa: es la garúa que vuelve gris a Lima durante meses y riega las lomas sin llegar a llover. Aquí se clasifican los {count} lugares más cerrados, rehechos cada hora.",
+    "leadEmpty": "¿La garúa está hoy sobre Lima o ha subido hacia Trujillo y Chiclayo? En cuanto se reciban las medidas de visibilidad, esta clasificación ordenará Lima, Callao, Trujillo, Chimbote e Ica empezando por la más cerrada."
   },
   "fog-uae": {
     "title": "Niebla en los Emiratos Árabes Unidos — Ranking de visibilidad en directo",
@@ -1696,12 +1720,12 @@
     "leadEmpty": "¿Dónde hay más bochorno en la India ahora mismo, en las costas o en la llanura del Ganges? En cuanto lleguen las mediciones, este ranking en directo ordenará Bombay, Calcuta, Chennai, Kochi y más por punto de rocío."
   },
   "mugginess-japan": {
-    "title": "Bochorno en Japón — Ranking de humedad en directo",
+    "title": "Bochorno en Japón — ranking de punto de rocío en vivo",
     "label": "Japón",
-    "metaTitle": "Bochorno en Japón: dónde es más sofocante el aire en directo",
-    "metaDesc": "Ranking de bochorno en directo para Japón: dónde resulta más sofocante el aire ahora mismo, según el punto de rocío, actualizado cada hora.",
-    "leadCity": "El lugar más bochornoso de Japón en este momento es {city}, con un punto de rocío de {value} °C. Durante el pegajoso verano japonés, este ranking en directo enumera las {count} ciudades donde el aire resulta más sofocante, actualizado cada hora.",
-    "leadEmpty": "¿Dónde hay más bochorno en Japón ahora mismo, en la llanura de Kanto o en el oeste? En cuanto lleguen las mediciones, este ranking en directo ordenará Tokio, Osaka, Nagoya, Fukuoka y más por punto de rocío."
+    "metaTitle": "Bochorno en Japón — dónde pesa más el aire",
+    "metaDesc": "Ranking del punto de rocío en vivo para Japón: dónde el aire resulta más agobiante ahora mismo, de las lluvias del tsuyu a las noches de finales de verano que el mar mantiene cálidas, actualizado cada hora.",
+    "leadCity": "En ningún lugar de Japón pesa tanto el aire como en {city} ahora mismo, con un punto de rocío de {value} °C. El país es bochornoso porque está rodeado: el anticiclón del Pacífico empuja aire saturado hacia el norte sobre la corriente de Kuroshio, y hasta la costa del mar del Japón, donde el foehn seca el aire al cruzar las montañas, ve cómo la cálida corriente de Tsushima vuelve a cerrar las noches. {count} ciudades, reordenadas cada hora.",
+    "leadEmpty": "Que «mushiatsui» sea una palabra distinta de «atsui» tiene su motivo: lo que impide dormir en un agosto japonés es el punto de rocío, no el termómetro, y el mar lo mantiene alto mucho después de que acaben las lluvias del tsuyu. En cuanto lleguen las mediciones, este ranking en vivo colocará Tokio, Osaka, Nagoya, Fukuoka y más según lo agobiante que resulte el aire."
   },
   "mugginess-panama": {
     "title": "Bochorno en Panamá — Ranking de punto de rocío en directo",
@@ -1710,6 +1734,14 @@
     "metaDesc": "Ranking de punto de rocío en directo para Panamá: dónde resulta más agobiante el aire ahora mismo, de la orilla del golfo de Panamá a las tierras bajas de Azuero, cada hora.",
     "leadCity": "El aire de Panamá pesa más en {city}, con un punto de rocío de {value} °C. El punto de rocío mide la humedad que el aire contiene de verdad —esa sensación pegajosa que la humedad relativa esconde— y solo afloja cuando los alisios de la estación seca barren el Arco Seco. Este ranking recoge las {count} ciudades más bochornosas, actualizado cada hora.",
     "leadEmpty": "¿Qué costa se siente más pesada, la orilla del golfo de Panamá o las tierras bajas y más secas de Azuero? En cuanto lleguen las mediciones, este ranking ordenará Ciudad de Panamá, Chitré, Las Tablas, Aguadulce y Penonomé por punto de rocío."
+  },
+  "mugginess-philippines": {
+    "title": "Bochorno en Filipinas — ranking de punto de rocío en vivo",
+    "label": "Filipinas",
+    "metaTitle": "Bochorno en Filipinas — dónde pesa más el aire",
+    "metaDesc": "Ranking del punto de rocío en vivo para Filipinas: dónde el aire resulta más agobiante ahora mismo, de los meses del habagat al alivio del amihan, actualizado cada hora.",
+    "leadCity": "En ningún lugar de Filipinas pesa tanto el aire como en {city} ahora mismo, con un punto de rocío de {value} °C. El mar que rodea el archipiélago se mantiene casi a temperatura corporal todo el año, así que el aire llega ya cargado y el punto de rocío apenas se mueve; lo que cambia es el viento que lo trae: el habagat arrastra aire saturado del mar de China Meridional, mientras que el amihan es la única estación que le regala a Luzón noches de verdad más secas. {count} ciudades, reordenadas cada hora.",
+    "leadEmpty": "PAGASA avisa por el índice de calor y no por la temperatura, porque son los 34 °C con un punto de rocío de veintitantos los que meten a la gente en casa. En cuanto lleguen las mediciones, este ranking en vivo colocará Manila, Cebú, Davao, Zamboanga y más según lo agobiante que resulte el aire."
   },
   "mugginess-singapore": {
     "title": "Bochorno en Singapur — Punto de rocío en directo",

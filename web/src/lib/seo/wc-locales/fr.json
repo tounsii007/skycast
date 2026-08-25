@@ -359,6 +359,14 @@
     "leadCity": "La plus longue période sèche du Chili se joue à {city}, avec {value} jours depuis la dernière vraie pluie. Aucun pays n'étire ainsi son gradient de pluie : au nord, l'Atacama peut passer des années entre deux averses, Santiago dépend d'une poignée de fronts d'hiver et Valdivia reçoit plus de deux mètres par an, si bien que quinze jours secs sont anodins à un bout de la carte et inquiétants à l'autre. {count} villes classées par jours sans pluie.",
     "leadEmpty": "Le Chili central accumule un déficit de pluie depuis 2010, la plus longue sécheresse de ses relevés, et les retenues qui alimentent Santiago ne se sont pas remplies depuis. Dès que les relevés arrivent, ce classement suit la période en cours ville par ville, en comptant les jours depuis le dernier millimètre."
   },
+  "dry-spell-india": {
+    "title": "Sécheresse en Inde — classement en direct",
+    "label": "Inde",
+    "metaTitle": "Sécheresse en Inde — la plus longue période sans pluie",
+    "metaDesc": "Classement de la sécheresse en direct pour l'Inde : où il n'a pas plu depuis le plus longtemps, du Thar et de l'ombre pluviométrique du Deccan à la plaine du Gange, mis à jour chaque heure.",
+    "leadCity": "La plus longue période sèche de l'Inde se joue à {city}, avec {value} jours depuis la dernière vraie pluie. Pendant les mois de mousson, cet indicateur mesure en réalité la pause : le talweg de mousson remonte vers le piémont himalayen, la plaine reste muette une semaine ou plus, et une pause au mauvais moment du calendrier des semis suffit à transformer une saison normale en saison perdue. {count} villes classées par jours sans pluie.",
+    "leadEmpty": "À l'été 2016, la ville de Latur, au Marathwada, s'est fait livrer son eau potable par train, après deux moussons faibles d'affilée qui avaient vidé les retenues du Deccan. Dès que les relevés arrivent, ce classement suit la période en cours ville par ville, en comptant les jours depuis le dernier millimètre."
+  },
   "dry-spell-iran": {
     "title": "Sécheresse en Iran — classement en direct",
     "label": "Iran",
@@ -574,6 +582,22 @@
     "metaDesc": "Classement des visibilités en direct pour l'Italie, où le brouillard hivernal de la plaine du Pô est assez dense pour fermer les autoroutes : le plus bouché en tête.",
     "leadCity": "En Italie, personne ne voit moins loin qu'à {city} à cette heure : la visibilité y est tombée à {valueKm} km. La plaine du Pô piège l'air humide entre les Alpes et les Apennins des jours durant, de Turin à Milan et Bologne jusqu'aux lagunes de Vénétie, et {count} villes sont classées ci-dessous, retriées chaque heure.",
     "leadEmpty": "Jusqu'où le brouillard remonte-t-il la plaine du Pô aujourd'hui — jusqu'à Turin, ou seulement la Vénétie ? Quand les relevés de visibilité arriveront, ce classement placera Milan, Bologne, Turin, Venise et Parme dans l'ordre, du plus bouché au plus dégagé."
+  },
+  "fog-namibia": {
+    "title": "Brouillard en Namibie — classement des visibilités",
+    "label": "Namibie",
+    "metaTitle": "Brouillard en Namibie — la plus faible visibilité du moment",
+    "metaDesc": "Où la Namibie est dans le brouillard en ce moment : classement des visibilités en direct, de Walvis Bay à la Côte des Squelettes, actualisé chaque heure.",
+    "leadCity": "La visibilité est tombée à {valueKm} km à {city}, la plus mauvaise de toute la Namibie en ce moment. Le froid courant de Benguela refroidit l'air au-dessus du Namib jusqu'à la condensation, et le banc qui se forme remonte de plusieurs dizaines de kilomètres dans les terres pendant la nuit — la seule eau sur laquelle les dunes puissent compter, et la raison pour laquelle les coléoptères d'ici boivent sur leur propre dos — avant que le soleil ne le dissipe ; {count} lieux sont classés ici et le tableau est reconstruit chaque heure.",
+    "leadEmpty": "Le brouillard tient-il aujourd'hui sur la côte, à Walvis Bay et Swakopmund, ou a-t-il gagné l'intérieur au-dessus des dunes ? Dès l'arrivée des relevés de visibilité, ce classement trie Walvis Bay, Swakopmund, Lüderitz, Henties Bay et Windhoek, du plus bouché au plus dégagé."
+  },
+  "fog-peru": {
+    "title": "Brouillard au Pérou — classement des visibilités",
+    "label": "Pérou",
+    "metaTitle": "Brouillard au Pérou — la plus faible visibilité du moment",
+    "metaDesc": "Où le Pérou est dans le brouillard en ce moment : classement des visibilités en direct, de Lima au désert du nord, actualisé chaque heure.",
+    "leadCity": "La visibilité est tombée à {valueKm} km à {city}, la plus mauvaise de tout le Pérou en ce moment. De mai à novembre, le froid courant de Humboldt maintient un couvercle de stratus sur la côte : c'est la garúa, qui grise Lima des mois durant et arrose les collines des lomas sans jamais vraiment pleuvoir. {count} lieux sont classés ici et le tableau est reconstruit chaque heure.",
+    "leadEmpty": "La garúa est-elle sur Lima aujourd'hui, ou a-t-elle remonté vers Trujillo et Chiclayo ? Dès l'arrivée des relevés de visibilité, ce classement trie Lima, Callao, Trujillo, Chimbote et Ica, du plus bouché au plus dégagé."
   },
   "fog-uae": {
     "title": "Brouillard aux Émirats arabes unis — classement des visibilités",
@@ -1712,12 +1736,12 @@
     "leadEmpty": "Où l'air est-il le plus lourd en Inde en ce moment — sur les côtes ou dans la plaine indo-gangétique ? Dès l'arrivée des relevés, ce classement en direct trie Bombay, Calcutta, Chennai, Kochi et d'autres par point de rosée."
   },
   "mugginess-japan": {
-    "title": "Air lourd au Japon — classement humidité en direct",
+    "title": "Air lourd au Japon — classement du point de rosée en direct",
     "label": "Japon",
-    "metaTitle": "Air lourd au Japon — où l'atmosphère est la plus étouffante en direct",
-    "metaDesc": "Classement de l'air lourd en direct pour le Japon : où l'atmosphère est la plus étouffante en ce moment, selon le point de rosée, actualisé chaque heure.",
-    "leadCity": "L'endroit le plus moite du Japon est actuellement {city}, avec un point de rosée de {value} °C. Durant l'été japonais poisseux, ce classement en direct recense les {count} villes où l'air est le plus étouffant, actualisé chaque heure.",
-    "leadEmpty": "Où l'air est-il le plus lourd au Japon en ce moment — dans la plaine du Kanto ou dans l'ouest ? Dès l'arrivée des relevés, ce classement en direct trie Tokyo, Osaka, Nagoya, Fukuoka et d'autres par point de rosée."
+    "metaTitle": "Air lourd au Japon — où l'air pèse le plus",
+    "metaDesc": "Classement du point de rosée en direct pour le Japon : où l'air est le plus étouffant en ce moment, des pluies du tsuyu aux nuits de fin d'été que la mer garde tièdes, mis à jour chaque heure.",
+    "leadCity": "Nulle part au Japon l'air n'est aussi lourd qu'à {city} en ce moment, avec un point de rosée de {value} °C. Le pays est moite parce qu'il est cerné : l'anticyclone du Pacifique pousse vers le nord un air saturé au-dessus du Kuroshio, et même la côte de la mer du Japon, où le foehn assèche l'air en franchissant les montagnes, voit le courant chaud de Tsushima refermer les nuits. {count} villes, reclassées chaque heure.",
+    "leadEmpty": "Si « mushiatsui » est un mot distinct de « atsui », ce n'est pas un hasard : ce qui empêche de dormir en août au Japon, c'est le point de rosée et non le thermomètre, et la mer le maintient haut longtemps après la fin des pluies du tsuyu. Dès que les relevés arrivent, ce classement en direct place Tokyo, Osaka, Nagoya, Fukuoka et d'autres selon la lourdeur de l'air."
   },
   "mugginess-panama": {
     "title": "Air lourd au Panama — classement du point de rosée en direct",
@@ -1726,6 +1750,14 @@
     "metaDesc": "Classement du point de rosée en direct pour le Panama : où l'atmosphère est la plus étouffante en ce moment, du rivage du golfe de Panama aux basses terres d'Azuero, actualisé chaque heure.",
     "leadCity": "L'air du Panama est le plus lourd à {city}, avec un point de rosée de {value} °C. Le point de rosée mesure l'humidité que l'air retient réellement — cette sensation poisseuse que l'humidité relative dissimule — et il ne faiblit que lorsque les alizés de la saison sèche balaient l'Arco Seco. Ce classement couvre les {count} villes où l'air est le plus étouffant, actualisé chaque heure.",
     "leadEmpty": "Quel littoral est le plus lourd — le rivage du golfe de Panama ou les basses terres plus sèches d'Azuero ? Dès l'arrivée des relevés, ce classement trie Panama, Chitré, Las Tablas, Aguadulce et Penonomé par point de rosée."
+  },
+  "mugginess-philippines": {
+    "title": "Air lourd aux Philippines — classement du point de rosée en direct",
+    "label": "Philippines",
+    "metaTitle": "Air lourd aux Philippines — où l'air pèse le plus",
+    "metaDesc": "Classement du point de rosée en direct pour les Philippines : où l'air est le plus étouffant en ce moment, des mois de habagat au répit de l'amihan, mis à jour chaque heure.",
+    "leadCity": "Nulle part aux Philippines l'air n'est aussi lourd qu'à {city} en ce moment, avec un point de rosée de {value} °C. La mer qui entoure l'archipel reste presque à température du corps toute l'année : l'air arrive donc déjà chargé et le point de rosée bouge à peine ; ce qui change, c'est le vent qui le porte — le habagat tire de l'air saturé de la mer de Chine méridionale, tandis que l'amihan est la seule saison à offrir à Luçon des nuits vraiment plus sèches. {count} villes, reclassées chaque heure.",
+    "leadEmpty": "La PAGASA alerte sur l'indice de chaleur plutôt que sur la température, car ce sont 34 °C avec un point de rosée autour de 25 °C qui font rentrer les gens chez eux. Dès que les relevés arrivent, ce classement en direct place Manille, Cebu, Davao, Zamboanga et d'autres selon la lourdeur de l'air."
   },
   "mugginess-singapore": {
     "title": "Air lourd à Singapour — point de rosée en direct",

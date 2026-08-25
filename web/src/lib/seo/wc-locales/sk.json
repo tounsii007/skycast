@@ -359,6 +359,14 @@
     "leadCity": "Najdlhšie sucho v Čile trvá v meste {city}: {value} dní od posledného poriadneho dažďa. Žiadna krajina nerozťahuje zrážkový gradient takto: na severe môžu v Atacame medzi dvoma prehánkami uplynúť roky, Santiago čaká na niekoľko zimných frontov a Valdivia dostane vyše dvoch metrov ročne — tie isté dva suché týždne sú na jednom konci mapy bezvýznamné a na druhom znepokojivé. {count} miest podľa dní bez dažďa.",
     "leadEmpty": "Stredné Čile má zrážkový deficit od roku 2010, najdlhšie sucho vo svojom meraní, a nádrže nad Santiagom sa odvtedy nenaplnili. Len čo prídu merania, rebríček sleduje prebiehajúce sucho mesto po meste a počíta dni od posledného milimetra."
   },
+  "dry-spell-india": {
+    "title": "Sucho v Indii — živý rebríček",
+    "label": "India",
+    "metaTitle": "Sucho v Indii — najdlhšie obdobie bez dažďa",
+    "metaDesc": "Živý rebríček sucha pre Indiu: kde najdlhšie nepršalo, od púšte Thar a dažďového tieňa Dekanu až po Gangskú nížinu, aktualizované každú hodinu.",
+    "leadCity": "Najdlhšie sucho v Indii trvá v meste {city}: {value} dní od posledného poriadneho dažďa. V mesiacoch monzúnu tento ukazovateľ v skutočnosti sleduje prestávku: monzúnová brázda sa posúva na sever k podhoriu Himalájí, nad nížinou stíchne na týždeň aj dlhšie a prestávka v nesprávnom bode sejbového kalendára mení bežnú sezónu na stratenú. {count} miest podľa dní bez dažďa.",
+    "leadEmpty": "V lete 2016 dostávalo mesto Latur v Maráthváde pitnú vodu vlakom, keď dva slabé monzúny za sebou vyprázdnili nádrže Dekanu. Len čo prídu merania, rebríček sleduje prebiehajúce sucho mesto po meste a počíta dni od posledného milimetra."
+  },
   "dry-spell-iran": {
     "title": "Sucho v Iráne — živý rebríček",
     "label": "Irán",
@@ -574,6 +582,22 @@
     "metaDesc": "Živý rebríček dohľadnosti pre Taliansko, kde je zimná hmla v Pádskej nížine taká hustá, že zatvára diaľnice: mestá zoradené od najhustejšej hmly, s hodinovou obnovou.",
     "leadCity": "Nikde v Taliansku nedovidno menej ako v meste {city}, kde dohľadnosť klesla na {valueKm} km. Pádska nížina drží vlhký vzduch uväznený medzi Alpami a Apeninami aj niekoľko dní, od Turína cez Miláno a Bolognu až po lagúny Benátska, a {count} miest je zoradených nižšie s prehodením poradia každú hodinu.",
     "leadEmpty": "Ako ďaleko do Pádskej nížiny dnes hmla siaha — až po Turín, alebo len po Benátsko? Keď dorazia merania dohľadnosti, tento rebríček zoradí Miláno, Bolognu, Turín, Benátky a Parmu od najhustejšej hmly nadol."
+  },
+  "fog-namibia": {
+    "title": "Hmla v Namíbii — živý rebríček dohľadnosti",
+    "label": "Namíbia",
+    "metaTitle": "Hmla v Namíbii — najnižšia dohľadnosť práve teraz",
+    "metaDesc": "Kde je v Namíbii práve teraz hmla: živý rebríček dohľadnosti od Walvis Bay pozdĺž Pobrežia kostier, prestavovaný každú hodinu.",
+    "leadCity": "Dohľadnosť klesla v meste {city} na {valueKm} km, najnižšie v celej Namíbii v túto hodinu. Studený Benguelský prúd ochladzuje vzduch nad Namibom až po kondenzáciu a vzniknutý pás hmly sa cez noc posunie desiatky kilometrov do vnútrozemia — jediná voda, s ktorou duny môžu rátať, a dôvod, prečo tunajšie chrobáky pijú z vlastného chrbta — kým ju slnko nerozpustí. Nižšie je zoradených {count} najzahmlenejších miest, prestavuje sa každú hodinu.",
+    "leadEmpty": "Drží sa hmla dnes na pobreží pri Walvis Bay a Swakopmunde, alebo vnikla do vnútrozemia nad duny? Len čo prídu merania dohľadnosti, tento rebríček zoradí Walvis Bay, Swakopmund, Lüderitz, Henties Bay a Windhoek, na čele s najhustejšou hmlou."
+  },
+  "fog-peru": {
+    "title": "Hmla v Peru — živý rebríček dohľadnosti",
+    "label": "Peru",
+    "metaTitle": "Hmla v Peru — najnižšia dohľadnosť práve teraz",
+    "metaDesc": "Kde je v Peru práve teraz hmla: živý rebríček dohľadnosti od Limy až po púšť na severe, prestavovaný každú hodinu.",
+    "leadCity": "Dohľadnosť klesla v meste {city} na {valueKm} km, najnižšie v celom Peru v túto hodinu. Od mája do novembra drží studený Humboldtov prúd nad pobrežím poklop zo slojovej oblačnosti: je to garúa, ktorá mesiace zošedivuje Limu a zavlažuje pahorky lomas, hoci vlastne neprší. Nižšie je zoradených {count} najzahmlenejších miest, prestavuje sa každú hodinu.",
+    "leadEmpty": "Leží dnes garúa nad Limou, alebo sa posunula na sever k Trujillu a Chiclayu? Len čo prídu merania dohľadnosti, tento rebríček zoradí Limu, Callao, Trujillo, Chimbote a Icu, na čele s najhustejšou hmlou."
   },
   "fog-uae": {
     "title": "Hmla v Spojených arabských emirátoch — živý rebríček dohľadnosti",
@@ -1712,12 +1736,12 @@
     "leadEmpty": "Kde je v Indii teraz najdusnejšie — na pobreží, alebo v Gangskej nížine? Len čo dorazia merania, tento živý rebríček zoradí Mumbai, Kalkatu, Chennai, Kochi a ďalšie podľa rosného bodu."
   },
   "mugginess-japan": {
-    "title": "Dusno v Japonsku — živý rebríček vlhkosti",
+    "title": "Dusno v Japonsku — živý rebríček rosného bodu",
     "label": "Japonsko",
-    "metaTitle": "Dusno v Japonsku — kde je vzduch najťaživejší naživo",
-    "metaDesc": "Živý rebríček dusna pre Japonsko: kde je vzduch práve teraz najťaživejší podľa rosného bodu, aktualizované každú hodinu.",
-    "leadCity": "Najdusnejším miestom Japonska je práve {city} s rosným bodom {value} °C. Počas lepkavého japonského leta uvádza tento živý rebríček {count} miest, kde je vzduch najťaživejší, s hodinovou aktualizáciou.",
-    "leadEmpty": "Kde je v Japonsku teraz najdusnejšie — na rovine Kantó, alebo na západe? Len čo dorazia merania, tento živý rebríček zoradí Tokio, Ósaku, Nagoju, Fukuoku a ďalšie podľa rosného bodu."
+    "metaTitle": "Dusno v Japonsku — kde vzduch tlačí najviac",
+    "metaDesc": "Živý rebríček rosného bodu pre Japonsko: kde je vzduch práve teraz najdusnejší, od dažďov cuju po neskoroletné noci, ktoré more drží teplé, aktualizované každú hodinu.",
+    "leadCity": "Nikde v Japonsku vzduch práve netlačí tak ako v meste {city}: rosný bod {value} °C. Krajina je dusná, lebo je obkolesená — tichomorská tlaková výš ženie nasýtený vzduch na sever nad prúdom Kuroshio a aj pobrežie Japonského mora, kde fén vzduch cestou cez hory vysuší, má noci znovu zavreté teplým Cušimským prúdom. {count} miest, prerovnaných každú hodinu.",
+    "leadEmpty": "To, že „mušiacui“ je samostatné slovo popri „acui“, má dôvod: japonský august pripraví o spánok rosný bod, nie teplomer, a more ho drží vysoko dlho po konci dažďov cuju. Len čo prídu merania, tento živý rebríček zoradí Tokio, Osaku, Nagoju, Fukuoku a ďalšie podľa toho, aký dusný je vzduch."
   },
   "mugginess-panama": {
     "title": "Dusno v Paname — živý rebríček rosného bodu",
@@ -1726,6 +1750,14 @@
     "metaDesc": "Živý rebríček rosného bodu pre Panamu: kde je vzduch práve najdusnejší, od pobrežia Panamského zálivu po nížiny polostrova Azuero, obnovované každú hodinu.",
     "leadCity": "Najťaživejší vzduch má v Paname {city} s rosným bodom {value} °C. Rosný bod meria vlhkosť, ktorú vzduch naozaj nesie — ten lepkavý pocit, ktorý relatívna vlhkosť skrýva — a poľaví až vtedy, keď pasáty suchého obdobia vymetú Arco Seco. Tento rebríček pokrýva {count} najdusnejších miest s obnovou každú hodinu.",
     "leadEmpty": "Ktoré pobrežie pôsobí ťaživejšie — breh Panamského zálivu, alebo suchšie nížiny Azuera? Len čo dorazia merania, tento rebríček zoradí mesto Panama, Chitré, Las Tablas, Aguadulce a Penonomé podľa rosného bodu."
+  },
+  "mugginess-philippines": {
+    "title": "Dusno na Filipínach — živý rebríček rosného bodu",
+    "label": "Filipíny",
+    "metaTitle": "Dusno na Filipínach — kde vzduch tlačí najviac",
+    "metaDesc": "Živý rebríček rosného bodu pre Filipíny: kde je vzduch práve teraz najdusnejší, od mesiacov habagatu po úľavu amihanu, aktualizované každú hodinu.",
+    "leadCity": "Nikde na Filipínach vzduch práve netlačí tak ako v meste {city}: rosný bod {value} °C. More okolo súostrovia zostáva po celý rok takmer telesne teplé, vzduch teda prichádza už nasýtený a rosný bod sa sotva pohne — mení sa vietor, ktorý ho prináša: habagat ťahá nasýtený vzduch z Juhočínskeho mora, kým amihan je jediné obdobie, ktoré Luzonu dopraje naozaj suchšie noci. {count} miest, prerovnaných každú hodinu.",
+    "leadEmpty": "PAGASA varuje pred teplotným indexom, nie pred teplotou, lebo do domov ľudí zaženie práve 34 °C pri rosnom bode okolo 25 °C. Len čo prídu merania, tento živý rebríček zoradí Manilu, Cebu, Davao, Zamboangu a ďalšie podľa toho, aký dusný je vzduch."
   },
   "mugginess-singapore": {
     "title": "Dusno v Singapure — rosný bod naživo",

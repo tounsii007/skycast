@@ -359,6 +359,14 @@
     "leadCity": "De langste droge periode van Chili loopt in {city}: {value} dagen sinds de laatste echte regen. Geen land legt zijn regengradiënt zo uit als dit: in het noorden kunnen in de Atacama jaren tussen twee buien zitten, Santiago wacht op een handvol winterfronten en Valdivia krijgt meer dan twee meter per jaar — dezelfde twee droge weken zijn aan de ene kant van de kaart onopvallend en aan de andere alarmerend. {count} steden gerangschikt op dagen zonder regen.",
     "leadEmpty": "Midden-Chili kampt sinds 2010 met een neerslagtekort, de langste droogte in zijn meetreeks, en de stuwmeren boven Santiago zijn sindsdien niet meer vol geraakt. Zodra er metingen binnenkomen, volgt deze ranglijst de lopende periode stad voor stad en telt de dagen sinds de laatste millimeter."
   },
+  "dry-spell-india": {
+    "title": "Droogte in India — live ranglijst",
+    "label": "India",
+    "metaTitle": "Droogte in India — de langste periode zonder regen",
+    "metaDesc": "Live droogteranglijst voor India: waar het het langst niet heeft geregend, van de Thar en de regenschaduw van de Dekan tot de Gangesvlakte, elk uur bijgewerkt.",
+    "leadCity": "De langste droge periode van India loopt in {city}: {value} dagen sinds de laatste echte regen. In de moessonmaanden meet dit cijfer in feite de moessonpauze: de moessontrog schuift noordwaarts naar de Himalayavoet, boven de vlakte blijft het een week of langer stil, en een pauze op het verkeerde moment in de zaaikalender maakt van een normaal seizoen een verloren seizoen. {count} steden gerangschikt op dagen zonder regen.",
+    "leadEmpty": "In de zomer van 2016 kreeg de stad Latur in Marathwada haar drinkwater per trein aangevoerd, nadat twee zwakke moessons achter elkaar de stuwmeren van de Dekan hadden geleegd. Zodra er metingen binnenkomen, volgt deze ranglijst de lopende periode stad voor stad en telt de dagen sinds de laatste millimeter."
+  },
   "dry-spell-iran": {
     "title": "Droogte in Iran — live ranglijst",
     "label": "Iran",
@@ -574,6 +582,22 @@
     "metaDesc": "Een live zichtklassement voor Italië, waar de wintermist in de Povlakte dicht genoeg is om snelwegen te sluiten: steden op volgorde, de mistigste eerst, elk uur.",
     "leadCity": "Nergens in Italië is minder te zien dan in {city} op dit moment, met een zicht van nog maar {valueKm} km. De Povlakte houdt de vochtige lucht dagenlang gevangen tussen de Alpen en de Apennijnen, van Turijn via Milaan en Bologna tot de lagunes van Veneto, en hieronder staan {count} steden op volgorde, elk uur opnieuw gesorteerd.",
     "leadEmpty": "Hoe ver reikt de dichte mist vandaag de Povlakte in — tot Turijn of alleen tot Veneto? Als de zichtmetingen binnenkomen, zet dit klassement Milaan, Bologna, Turijn, Venetië en Parma op volgorde, de mistigste eerst."
+  },
+  "fog-namibia": {
+    "title": "Mist in Namibië — Live zichtklassement",
+    "label": "Namibië",
+    "metaTitle": "Mist in Namibië — waar het zicht nu het slechtst is",
+    "metaDesc": "Waar Namibië nu in de mist ligt: een live zichtklassement van Walvisbaai tot de Skeletkust, elk uur opnieuw op volgorde gezet.",
+    "leadCity": "Het zicht is in {city} gezakt tot {valueKm} km, het slechtste van heel Namibië op dit moment. De koude Benguelastroom koelt de lucht boven de Namib af tot ze condenseert, en de mistbank die ontstaat schuift 's nachts tientallen kilometers landinwaarts — het enige water waarop de duinen kunnen rekenen, en de reden dat kevers hier van hun eigen rug drinken — tot de zon hem opruimt; de {count} mistigste plaatsen staan hier, elk uur opnieuw opgebouwd.",
+    "leadEmpty": "Blijft de mist vandaag aan de kust bij Walvisbaai en Swakopmund hangen, of is hij landinwaarts over de duinen geschoven? Zodra de zichtmetingen binnenkomen, sorteert dit klassement Walvisbaai, Swakopmund, Lüderitz, Henties Bay en Windhoek, de mistigste eerst."
+  },
+  "fog-peru": {
+    "title": "Mist in Peru — Live zichtklassement",
+    "label": "Peru",
+    "metaTitle": "Mist in Peru — waar het zicht nu het slechtst is",
+    "metaDesc": "Waar Peru nu in de mist ligt: een live zichtklassement van Lima tot de woestijn in het noorden, elk uur opnieuw op volgorde gezet.",
+    "leadCity": "Het zicht is in {city} gezakt tot {valueKm} km, het slechtste van heel Peru op dit moment. Van mei tot november houdt de koude Humboldtstroom een deksel van stratus boven de kust: de garúa, die Lima maandenlang grijs maakt en de lomas-heuvels bevloeit zonder ooit echt te regenen. De {count} mistigste plaatsen staan hier, elk uur opnieuw opgebouwd.",
+    "leadEmpty": "Ligt de garúa vandaag boven Lima, of is hij noordwaarts richting Trujillo en Chiclayo getrokken? Zodra de zichtmetingen binnenkomen, sorteert dit klassement Lima, Callao, Trujillo, Chimbote en Ica, de mistigste eerst."
   },
   "fog-uae": {
     "title": "Mist in de Verenigde Arabische Emiraten — Live zichtklassement",
@@ -1712,12 +1736,12 @@
     "leadEmpty": "Waar is het in India nu het benauwdst — de kusten of de Ganges-vlakte? Zodra er metingen binnenkomen, sorteert deze live ranglijst Mumbai, Kolkata, Chennai, Kochi en meer op dauwpunt."
   },
   "mugginess-japan": {
-    "title": "Benauwdheid in Japan — live vochtigheidsranglijst",
+    "title": "Benauwdheid in Japan — live dauwpuntranglijst",
     "label": "Japan",
-    "metaTitle": "Benauwdheid in Japan — waar de lucht het drukkendst aanvoelt",
-    "metaDesc": "Live benauwdheidsranglijst voor Japan: waar de lucht op dit moment het drukkendst aanvoelt, op basis van het dauwpunt, elk uur bijgewerkt.",
-    "leadCity": "De benauwdste plek in Japan is nu {city}, met een dauwpunt van {value} °C. Tijdens de plakkerige Japanse zomer toont deze live ranglijst de {count} steden waar de lucht het drukkendst aanvoelt, elk uur bijgewerkt.",
-    "leadEmpty": "Waar is het in Japan nu het benauwdst — de Kanto-vlakte of het westen? Zodra er metingen binnenkomen, sorteert deze live ranglijst Tokio, Osaka, Nagoya, Fukuoka en meer op dauwpunt."
+    "metaTitle": "Benauwdheid in Japan — waar de lucht het zwaarst hangt",
+    "metaDesc": "Live dauwpuntranglijst voor Japan: waar de lucht nu het drukkendst is, van de tsuyu-regens tot de nazomernachten die de zee warm houdt, elk uur bijgewerkt.",
+    "leadCity": "Nergens in Japan hangt de lucht nu zo zwaar als in {city}: een dauwpunt van {value} °C. Het land is benauwd omdat het ingesloten ligt — het Pacifisch hogedrukgebied duwt verzadigde lucht noordwaarts over de Kuroshio, en zelfs aan de Japanse Zeekust, waar de föhn de lucht droogt op weg over de bergen, sluit de warme Tsushimastroom de nachten weer af. {count} steden, elk uur opnieuw gesorteerd.",
+    "leadEmpty": "Dat ‘mushiatsui’ een apart woord is naast ‘atsui’ heeft een reden: wat een Japanse augustus slapeloos maakt is het dauwpunt en niet de thermometer, en de zee houdt het hoog tot lang na het einde van de tsuyu-regens. Zodra er metingen binnenkomen, zet deze live ranglijst Tokio, Osaka, Nagoya, Fukuoka en meer op volgorde van hoe drukkend de lucht aanvoelt."
   },
   "mugginess-panama": {
     "title": "Benauwde lucht in Panama — live dauwpuntranglijst",
@@ -1726,6 +1750,14 @@
     "metaDesc": "Live dauwpuntranglijst voor Panama: waar de lucht op dit moment het drukkendst aanvoelt, van de kust aan de Golf van Panama tot de laaglanden van Azuero, elk uur ververst.",
     "leadCity": "De lucht in Panama is het zwaarst in {city}, met een dauwpunt van {value} °C. Het dauwpunt meet het vocht dat de lucht werkelijk vasthoudt — het klamme gevoel dat de relatieve vochtigheid verbergt — en het zakt pas wanneer de passaat van het droge seizoen over de Arco Seco strijkt. Deze ranglijst omvat de {count} benauwdste steden, elk uur ververst.",
     "leadEmpty": "Welke kust voelt zwaarder aan — de oever van de Golf van Panama of de drogere laaglanden van Azuero? Zodra er metingen binnenkomen, sorteert deze ranglijst Panama-Stad, Chitré, Las Tablas, Aguadulce en Penonomé op dauwpunt."
+  },
+  "mugginess-philippines": {
+    "title": "Benauwdheid op de Filipijnen — live dauwpuntranglijst",
+    "label": "Filipijnen",
+    "metaTitle": "Benauwdheid op de Filipijnen — waar de lucht het zwaarst hangt",
+    "metaDesc": "Live dauwpuntranglijst voor de Filipijnen: waar de lucht nu het drukkendst is, van de habagat-maanden tot de verlichting van de amihan, elk uur bijgewerkt.",
+    "leadCity": "Nergens op de Filipijnen hangt de lucht nu zo zwaar als in {city}: een dauwpunt van {value} °C. De zee rond de archipel blijft het hele jaar bijna lichaamswarm, dus de lucht komt al verzadigd aan en het dauwpunt beweegt nauwelijks — wat wisselt, is de wind die haar aanvoert: de habagat trekt verzadigde lucht van de Zuid-Chinese Zee aan, terwijl de amihan het enige seizoen is dat Luzon echt drogere nachten geeft. {count} steden, elk uur opnieuw gesorteerd.",
+    "leadEmpty": "PAGASA waarschuwt voor de hitte-index en niet voor de temperatuur, want het is 34 °C met een dauwpunt van rond de 25 °C dat mensen naar binnen jaagt. Zodra er metingen binnenkomen, zet deze live ranglijst Manilla, Cebu, Davao, Zamboanga en meer op volgorde van hoe drukkend de lucht aanvoelt."
   },
   "mugginess-singapore": {
     "title": "Benauwdheid in Singapore — Live dauwpunt",

@@ -359,6 +359,14 @@
     "leadCity": "Najduža suša u Čileu traje u gradu {city}: {value} dana od posljednje prave kiše. Nijedna zemlja ne rasteže svoj kišni gradijent ovako: na sjeveru u Atacami između dva pljuska mogu proći godine, Santiago visi o šačici zimskih fronta, a Valdivia dobiva više od dva metra godišnje — ista dva suha tjedna na jednom su kraju karte beznačajna, a na drugom zabrinjavajuća. {count} gradova po danima bez kiše.",
     "leadEmpty": "Središnji Čile nosi manjak kiše od 2010., najdulju sušu u svojem nizu mjerenja, a akumulacije iznad Santiaga otad se nisu napunile. Čim stignu mjerenja, ljestvica prati trenutačno razdoblje grad po grad i broji dane od posljednjeg milimetra."
   },
+  "dry-spell-india": {
+    "title": "Suša u Indiji — ljestvica uživo",
+    "label": "Indija",
+    "metaTitle": "Suša u Indiji — najduže razdoblje bez kiše",
+    "metaDesc": "Ljestvica suše uživo za Indiju: gdje najduže nije pala kiša, od Thara i kišne sjene Dekana do Gangeške nizine, osvježava se svaki sat.",
+    "leadCity": "Najduža suša u Indiji traje u gradu {city}: {value} dana od posljednje prave kiše. U monsunskim mjesecima ovaj pokazatelj zapravo prati stanku: monsunska brazda seli se na sjever prema podnožju Himalaje, nad nizinom utihne na tjedan i više, a stanka u krivom trenutku sjetvenog kalendara pretvara običnu sezonu u izgubljenu. {count} gradova po danima bez kiše.",
+    "leadEmpty": "U ljeto 2016. grad Latur u Marathwadi dobivao je pitku vodu vlakom, nakon što su dva slaba monsuna zaredom ispraznila akumulacije Dekana. Čim stignu mjerenja, ljestvica prati trenutačno razdoblje grad po grad i broji dane od posljednjeg milimetra."
+  },
   "dry-spell-iran": {
     "title": "Suša u Iranu — ljestvica uživo",
     "label": "Iran",
@@ -574,6 +582,22 @@
     "metaDesc": "Ljestvica vidljivosti uživo za Italiju, gdje je zimska magla Padske nizine dovoljno gusta da zatvara autoceste: gradovi poredani od najmutnijeg.",
     "leadCity": "Nigdje se u Italiji ne vidi manje nego iz grada {city}, uz vidljivost spuštenu na {valueKm} km. Padska nizina danima drži vlažan zrak zarobljen između Alpa i Apenina, od Torina preko Milana i Bologne do venetskih laguna, a {count} gradova rangirano je ispod, uz preslagivanje svakog sata.",
     "leadEmpty": "Koliko duboko u Padsku nizinu magla danas seže — sve do Torina ili samo do Veneta? Kad stignu očitanja vidljivosti, ova ljestvica postavlja Milano, Bolognu, Torino, Veneciju i Parmu redom, od najmutnijeg."
+  },
+  "fog-namibia": {
+    "title": "Magla u Namibiji — ljestvica vidljivosti uživo",
+    "label": "Namibija",
+    "metaTitle": "Magla u Namibiji — najmanja vidljivost upravo sada",
+    "metaDesc": "Gdje je Namibija trenutačno u magli: ljestvica vidljivosti uživo od Walvis Baya uz Kostursku obalu, obnavljana svakog sata.",
+    "leadCity": "Vidljivost je pala na {valueKm} km u gradu {city}, najmanja u cijeloj Namibiji ovog sata. Hladna Bengelska struja hladi zrak nad Namibom sve do kondenzacije, a nastali pojas magle preko noći uđe desetke kilometara u unutrašnjost — jedina voda na koju dine mogu računati i razlog zašto ovdašnje kornjaše piju s vlastitih leđa — dok ga sunce ne razgradi; ovdje se rangira {count} najmutnijih mjesta, uz obnovu svakog sata.",
+    "leadEmpty": "Drži li se magla danas na obali kod Walvis Baya i Swakopmunda ili je prodrla u unutrašnjost nad dine? Čim stignu očitanja vidljivosti, ova ljestvica slaže Walvis Bay, Swakopmund, Lüderitz, Henties Bay i Windhoek, od najmutnijeg naviše."
+  },
+  "fog-peru": {
+    "title": "Magla u Peruu — ljestvica vidljivosti uživo",
+    "label": "Peru",
+    "metaTitle": "Magla u Peruu — najmanja vidljivost upravo sada",
+    "metaDesc": "Gdje je Peru trenutačno u magli: ljestvica vidljivosti uživo od Lime do pustinje na sjeveru, obnavljana svakog sata.",
+    "leadCity": "Vidljivost je pala na {valueKm} km u gradu {city}, najmanja u cijelom Peruu ovog sata. Od svibnja do studenoga hladna Humboldtova struja drži nad obalom poklopac slojaste naoblake: to je garúa, koja Limu mjesecima čini sivom i natapa brežuljke lomas, a da zapravo ne pada kiša. Ovdje se rangira {count} najmutnijih mjesta, uz obnovu svakog sata.",
+    "leadEmpty": "Leži li garúa danas nad Limom ili se povukla na sjever prema Trujillu i Chiclayu? Čim stignu očitanja vidljivosti, ova ljestvica slaže Limu, Callao, Trujillo, Chimbote i Icu, od najmutnijeg naviše."
   },
   "fog-uae": {
     "title": "Magla u Ujedinjenim Arapskim Emiratima — ljestvica vidljivosti uživo",
@@ -1712,12 +1736,12 @@
     "leadEmpty": "Gdje je u Indiji najsparnije — uz obale ili na Gangeškoj nizini? Čim stignu očitanja, ova ljestvica uživo poreda Mumbai, Kolkatu, Chennai, Kochi i druge gradove prema rosištu."
   },
   "mugginess-japan": {
-    "title": "Sparina u Japanu — ljestvica vlažnosti uživo",
+    "title": "Sparina u Japanu — ljestvica rosišta uživo",
     "label": "Japan",
-    "metaTitle": "Sparina u Japanu — gdje je zrak najzagušljiviji uživo",
-    "metaDesc": "Ljestvica sparine uživo za Japan: gdje se zrak trenutačno čini najzagušljivijim, prema rosištu, osvježeno svakog sata.",
-    "leadCity": "Najsparnije mjesto u Japanu trenutačno je {city}, s rosištem od {value} °C. Kroz ljepljivo japansko ljeto, ova ljestvica uživo donosi {count} gradova u kojima je zrak najzagušljiviji i osvježava se svakog sata.",
-    "leadEmpty": "Gdje je u Japanu najsparnije — na nizini Kanto ili na zapadu? Čim stignu očitanja, ova ljestvica uživo poreda Tokio, Osaku, Nagoyu, Fukuoku i druge gradove prema rosištu."
+    "metaTitle": "Sparina u Japanu — gdje je zrak najteži",
+    "metaDesc": "Ljestvica rosišta uživo za Japan: gdje je zrak upravo sada najzagušljiviji, od kiša tsuyua do kasnoljetnih noći koje more drži toplima, osvježava se svaki sat.",
+    "leadCity": "Nigdje u Japanu zrak nije tako težak kao u gradu {city} upravo sada: rosište {value} °C. Zemlja je sparna jer je opkoljena — pacifička anticiklona tjera zasićeni zrak na sjever iznad struje Kuroshio, a i obala Japanskog mora, gdje fen isuši zrak preko planina, gleda kako topla Tsushimska struja noći ponovno zatvara. {count} gradova, presloženih svaki sat.",
+    "leadEmpty": "To što je „mushiatsui” zasebna riječ uz „atsui” ima razlog: japanski kolovoz ne da spavati zbog rosišta, a ne zbog termometra, i more ga drži visoko dugo nakon što kiše tsuyua prestanu. Čim stignu mjerenja, ova ljestvica slaže Tokio, Osaku, Nagoyu, Fukuoku i druge prema tome koliko je zrak zagušljiv."
   },
   "mugginess-panama": {
     "title": "Sparina u Panami — ljestvica rosišta uživo",
@@ -1726,6 +1750,14 @@
     "metaDesc": "Ljestvica rosišta uživo za Panamu: gdje se zrak trenutačno čini najzagušljivijim, od obale Panamskog zaljeva do nizina Azuera, osvježeno svakog sata.",
     "leadCity": "Zrak je u Panami najteži u {city}, uz rosište od {value} °C. Rosište mjeri vlagu koju zrak doista nosi — onaj ljepljivi osjećaj koji relativna vlažnost skriva — i popušta tek kad pasati sušne sezone pometu Arco Seco. Ova ljestvica obuhvaća {count} najsparnijih gradova i osvježava se svakog sata.",
     "leadEmpty": "Koja obala djeluje teže — ona uz Panamski zaljev ili suše nizine Azuera? Čim stignu očitanja, ova ljestvica slaže grad Panamu, Chitré, Las Tablas, Aguadulce i Penonomé prema rosištu."
+  },
+  "mugginess-philippines": {
+    "title": "Sparina na Filipinima — ljestvica rosišta uživo",
+    "label": "Filipini",
+    "metaTitle": "Sparina na Filipinima — gdje je zrak najteži",
+    "metaDesc": "Ljestvica rosišta uživo za Filipine: gdje je zrak upravo sada najzagušljiviji, od mjeseci habagata do olakšanja koje donosi amihan, osvježava se svaki sat.",
+    "leadCity": "Nigdje na Filipinima zrak nije tako težak kao u gradu {city} upravo sada: rosište {value} °C. More oko arhipelaga cijele godine ostaje gotovo tjelesno toplo, pa zrak stiže već zasićen, a rosište se jedva miče — mijenja se vjetar koji ga nosi: habagat vuče zasićeni zrak s Južnokineskog mora, dok je amihan jedino godišnje doba koje Luzonu donosi doista suše noći. {count} gradova, presloženih svaki sat.",
+    "leadEmpty": "PAGASA upozorava na indeks topline, a ne na temperaturu, jer ljude u kuće tjera upravo 34 °C uz rosište oko 25 °C. Čim stignu mjerenja, ova ljestvica slaže Manilu, Cebu, Davao, Zamboangu i druge prema tome koliko je zrak zagušljiv."
   },
   "mugginess-singapore": {
     "title": "Sparina u Singapuru — rosište uživo",

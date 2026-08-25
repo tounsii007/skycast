@@ -37,6 +37,7 @@ import { hasFaqCityLocale } from "@/lib/seo/faq-city-locales";
 import { hasCompareLocale } from "@/components/seo/CompareDetailView";
 import { indexableNewsSlugs } from "./news-ranking";
 import { hasAirportHubLocale } from "./airport-hub-locales";
+import { hasOutdoorHubLocale } from "./outdoor-hub-locales";
 import { airportCountryCodes } from "@/components/seo/AirportHubView";
 import { hasNewsLocale } from "@/lib/seo/news-topics-i18n";
 import { BUNDESLAND_SITEMAP_SLUGS, bundeslandLocalePredicate, isBundeslandNewsSlug } from "@/lib/seo/bundesland-news";
@@ -126,6 +127,9 @@ export const STATIC: Array<{ path: string; priority: number }> = [
   // The airport directory. Like /weather-news it did not exist until the hub was built — ~8,600
   // detail pages were advertised with no index above them.
   { path: "/airport-weather", priority: 0.7 },
+  // The outdoor family index — five worldwide activity rankings under one roof. Its per-city
+  // pages were already linked; the hub above them was the 404.
+  { path: "/outdoor-weather", priority: 0.6 },
   { path: "/privacy", priority: 0.3 },
   { path: "/imprint", priority: 0.3 },
   { path: "/contact", priority: 0.3 },
@@ -756,6 +760,9 @@ async function hreflangCluster(path: string, siteUrl: string): Promise<Record<st
   if (path === "/airport-weather" || path.startsWith("/airport-weather/country/")) {
     return localizedHreflang(path, siteUrl, hasAirportHubLocale);
   }
+  // The outdoor hub gates on its OWN authored copy, which is a different set from the per-city
+  // outdoor.* dictionary the sub-pages use.
+  if (path === "/outdoor-weather") return localizedHreflang(path, siteUrl, hasOutdoorHubLocale);
   if (/^\/weather-news\/[^/]+$/.test(path)) {
     // Region topics advertise only the locales they author (German states: en+de; Dutch provinces:
     // en+nl+de); nationals the full news-locale cluster. Gate per-topic so the sitemap matches each

@@ -3714,22 +3714,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     slug: "mugginess-japan", kind: "mugginess", country: "JP", wholeCountry: true, regionSlug: "japan", regionEn: "Japan", inSitemap: true,
     copy: {
       en: {
-        title: "Mugginess in Japan — Live Humidity Ranking",
+        title: "Mugginess in Japan — Live Dew Point Ranking",
         label: "Japan",
-        metaTitle: "Mugginess in Japan — where the air is most oppressive live",
-        metaDesc: "Live mugginess ranking for Japan: where the air feels most oppressive right now, by dew point, updated hourly.",
+        metaTitle: "Mugginess in Japan — where the air feels heaviest",
+        metaDesc: "Live dew point ranking for Japan: where the air is most oppressive right now, from the tsuyu rains to the late-summer nights the sea keeps warm, updated hourly.",
         lead: (d) => d.city
-          ? `The muggiest place in Japan right now is ${d.city}, with a dew point of ${round(d.value!)} °C. Through the sticky Japanese summer, this live ranking lists the ${d.count} cities where the air is most oppressive, updated hourly.`
-          : "Where is Japan muggiest right now — the Kanto plain or the west? Once readings arrive, this live ranking sorts Tokyo, Osaka, Nagoya, Fukuoka and more by dew point.",
-      },
-      ja: {
-        title: "日本の蒸し暑さ——リアルタイム湿度ランキング",
-        label: "日本",
-        metaTitle: "日本の蒸し暑さ——最も蒸す都市をライブで",
-        metaDesc: "日本のリアルタイム蒸し暑さランキング。露点で見て今どこが最も蒸すか、毎時更新。",
-        lead: (d) => d.city
-          ? `現在日本で最も蒸し暑いのは${d.city}で、露点は ${round(d.value!)} °C です。じめじめした日本の夏のなか、この実時間ランキングは空気が最も蒸す全国 ${d.count} 都市を毎時更新でお届けします。`
-          : "いま日本で最も蒸し暑いのは関東平野か、それとも西日本か——データが届き次第、東京・大阪・名古屋・福岡などを露点順に並べます。",
+          ? `Nowhere in Japan feels heavier than ${d.city} right now, with a dew point of ${round(d.value!)} °C. The country is muggy because it is surrounded: the Pacific high drives saturated air north over the Kuroshio, and even the Sea of Japan coast, where the föhn dries the air on its way across the mountains, has the warm Tsushima Current closing the nights back in. ${d.count} cities, re-sorted every hour.`
+          : "Mushiatsui is a separate word from atsui for a reason: what makes a Japanese August hard to sleep through is the dew point rather than the thermometer, and the sea holds it high long after the tsuyu rains have ended. Once readings come in, this live ranking places Tokyo, Osaka, Nagoya, Fukuoka and more in order of how oppressive the air feels.",
       },
     },
   },
@@ -4219,6 +4210,45 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Peru — whole-country FOG ranking (country "PE", kind fog, en+es) ════════════
+  {
+    slug: "fog-peru", kind: "fog", country: "PE", wholeCountry: true, regionSlug: "peru", regionEn: "Peru", inSitemap: true,
+    copy: {
+      en: {
+        title: "Fog in Peru — Live Visibility Ranking",
+        label: "Peru",
+        metaTitle: "Fog in Peru — where visibility is lowest now",
+        metaDesc: "Live visibility ranking for Peru: where the coastal garúa is thickest right now, from Lima to the northern desert, re-sorted every hour.",
+        lead: (d) => d.city
+          ? `Visibility has fallen to ${Math.round(d.value! / 100) / 10} km at ${d.city}, the lowest anywhere in Peru right now. From May to November the cold Humboldt current holds a lid of stratus over the coast — the garúa that greys Lima for months and waters the lomas hills without ever really raining — and the ${d.count} murkiest places are listed below, refreshed each hour.`
+          : "Is the garúa sitting over Lima today, or has it drifted north towards Trujillo and Chiclayo? As soon as visibility readings come in, this ranking orders Lima, Callao, Trujillo, Chimbote and Ica from murkiest up.",
+      },
+      es: {
+        title: "Niebla en Perú — Ranking de visibilidad en directo",
+        label: "Perú",
+        metaTitle: "Niebla en Perú — la visibilidad más baja ahora",
+        metaDesc: "Dónde está Perú tomado por la niebla ahora mismo: ranking de visibilidad en directo de Lima al desierto del norte, rehecho cada hora.",
+        lead: (d) => d.city
+          ? `La visibilidad ha caído a ${Math.round(d.value! / 100) / 10} km en ${d.city}, la más baja de todo el Perú en este momento. De mayo a noviembre la fría corriente de Humboldt mantiene una tapa de estratos sobre la costa: es la garúa que vuelve gris a Lima durante meses y riega las lomas sin llegar a llover. Aquí se clasifican los ${d.count} lugares más cerrados, rehechos cada hora.`
+          : "¿La garúa está hoy sobre Lima o ha subido hacia Trujillo y Chiclayo? En cuanto se reciban las medidas de visibilidad, esta clasificación ordenará Lima, Callao, Trujillo, Chimbote e Ica empezando por la más cerrada.",
+      },
+    },
+  },
+  // ══ Namibia — whole-country FOG ranking (country "NA", kind fog, en) ════════════
+  {
+    slug: "fog-namibia", kind: "fog", country: "NA", wholeCountry: true, regionSlug: "namibia", regionEn: "Namibia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Fog in Namibia — Live Visibility Ranking",
+        label: "Namibia",
+        metaTitle: "Fog in Namibia — where visibility is lowest now",
+        metaDesc: "Live visibility ranking for Namibia: where the Benguela fog is thickest right now, from Walvis Bay up the Skeleton Coast, re-sorted every hour.",
+        lead: (d) => d.city
+          ? `Visibility has fallen to ${Math.round(d.value! / 100) / 10} km at ${d.city}, the lowest anywhere in Namibia right now. The cold Benguela current chills the air over the Namib until it condenses, and the bank that forms drifts tens of kilometres inland overnight — the only water the dunes can count on, and the reason beetles here drink from their own backs — before the sun clears it; the ${d.count} murkiest places are listed below, refreshed each hour.`
+          : "Is the fog holding on the coast at Walvis Bay and Swakopmund today, or has it pushed inland over the dunes? Once visibility readings arrive, this ranking orders Walvis Bay, Swakopmund, Lüderitz, Henties Bay and Windhoek from murkiest up.",
+      },
+    },
+  },
   // ══ India — whole-country FOG ranking (country "IN", kind fog, en) ══════════════
   {
     slug: "fog-india", kind: "fog", country: "IN", wholeCountry: true, regionSlug: "india", regionEn: "India", inSitemap: true,
@@ -4597,6 +4627,21 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ India — whole-country DROUGHT ranking (country "IN") ═════════════════════════════════════════════════════════════
+  {
+    slug: "dry-spell-india", kind: "drought", country: "IN", wholeCountry: true, regionSlug: "india", regionEn: "India", inSitemap: true,
+    copy: {
+      en: {
+        title: "Dry Spell in India — Live Ranking",
+        label: "India",
+        metaTitle: "Dry spell in India — the longest run without rain",
+        metaDesc: "Live dry-spell ranking for India: where it has gone longest without rain, from the Thar and the Deccan rain shadow to the Gangetic plain, updated hourly.",
+        lead: (d) => d.city
+          ? `The longest dry spell in India is running at ${d.city}, ${round(d.value!)} days since the last real rain. In the monsoon months this metric is really tracking the break: the monsoon trough drifts north towards the Himalayan foothills, the plains go quiet for a week or more, and a break at the wrong point in the sowing calendar is what turns a normal season into a failed one. ${d.count} cities ranked by days since rain.`
+          : "In the summer of 2016 the town of Latur in Marathwada had its drinking water delivered by rail, after two weak monsoons in a row emptied the reservoirs of the Deccan. This ranking follows the current run city by city, counting days since the last millimetre, as soon as readings land.",
+      },
+    },
+  },
   // ══ India — whole-country MUGGINESS ranking (country "IN", kind mugginess, en) ═══
   {
     slug: "mugginess-india", kind: "mugginess", country: "IN", wholeCountry: true, regionSlug: "india", regionEn: "India", inSitemap: true,
@@ -4693,6 +4738,21 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         lead: (d) => d.city
           ? `گرم‌ترین نقطه ایران در این لحظه ${d.city} با ${round(d.value!)} °C است. از دشت خوزستان — از گرم‌ترین نقاط زمین — تا کویرهای جنوبی، این جدول زنده ${d.count} شهر گرم کشور را برمی‌شمارد و هر ساعت به‌روز می‌شود.`
           : "هم‌اکنون گرم‌ترین جای ایران کجاست — خوزستان یا کویرهای جنوبی؟ به‌محض دریافت داده‌ها، این جدول زنده اهواز، بندرعباس، زاهدان، تهران و شهرهای دیگر را بر اساس دما مرتب می‌کند.",
+      },
+    },
+  },
+  // ══ Philippines — whole-country MUGGINESS ranking (country "PH") ═════════════════════════════════════════════════════
+  {
+    slug: "mugginess-philippines", kind: "mugginess", country: "PH", wholeCountry: true, regionSlug: "philippines", regionEn: "Philippines", inSitemap: true,
+    copy: {
+      en: {
+        title: "Mugginess in the Philippines — Live Dew Point Ranking",
+        label: "Philippines",
+        metaTitle: "Mugginess in the Philippines — where the air feels heaviest",
+        metaDesc: "Live dew point ranking for the Philippines: where the air is most oppressive right now, from the habagat months to the amihan relief, updated hourly.",
+        lead: (d) => d.city
+          ? `Nowhere in the Philippines feels heavier than ${d.city} right now, with a dew point of ${round(d.value!)} °C. The sea around the archipelago stays near body-warm the year round, so the air arrives already loaded and the dew point barely moves; what changes is the wind that carries it — the habagat pulls saturated air off the South China Sea, while the amihan is the one season that hands Luzon a genuinely drier night. ${d.count} cities, re-sorted every hour.`
+          : "PAGASA warns on the heat index rather than the temperature, because 34 °C with a dew point in the mid-twenties is what actually sends people indoors. Once readings come in, this live ranking places Manila, Cebu, Davao, Zamboanga and more in order of how oppressive the air feels.",
       },
     },
   },

@@ -359,6 +359,14 @@
     "leadCity": "La ratxa seca més llarga de Xile es viu a {city}, amb {value} dies des de l'última pluja de debò. Cap país no desplega un gradient de pluja com aquest: al nord, Atacama pot passar anys entre dos ruixats; Santiago depèn d'un grapat de fronts d'hivern, i Valdivia rep més de dos metres l'any, de manera que quinze dies secs són intranscendents en un extrem del mapa i preocupants a l'altre. {count} ciutats ordenades per dies sense pluja.",
     "leadEmpty": "El Xile central arrossega un dèficit de pluja des del 2010, la sequera més llarga del seu registre instrumental, i els embassaments que abasteixen Santiago no s'han tornat a omplir. Tan bon punt arribin les mesures, aquest rànquing seguirà la ratxa actual ciutat per ciutat, comptant els dies des de l'últim mil·límetre."
   },
+  "dry-spell-india": {
+    "title": "Sequera a l'Índia — rànquing en directe",
+    "label": "Índia",
+    "metaTitle": "Sequera a l'Índia — la ratxa més llarga sense pluja",
+    "metaDesc": "Rànquing de la sequera en directe per a l'Índia: on fa més temps que no plou, del Thar i l'ombra de pluja del Dècan a la plana del Ganges, actualitzat cada hora.",
+    "leadCity": "La ratxa seca més llarga de l'Índia es viu a {city}, amb {value} dies des de l'última pluja de debò. En els mesos del monsó, aquest indicador mesura en realitat la pausa: el solc monsònic puja cap al nord, al peu de l'Himàlaia, la plana calla una setmana o més, i una pausa en el moment equivocat del calendari de sembra és el que converteix una campanya normal en una de perduda. {count} ciutats ordenades per dies sense pluja.",
+    "leadEmpty": "L'estiu del 2016 la ciutat de Latur, al Marathwada, va rebre l'aigua potable en tren, després que dos monsons febles seguits buidessin els embassaments del Dècan. Tan bon punt arribin les mesures, aquest rànquing seguirà la ratxa actual ciutat per ciutat, comptant els dies des de l'últim mil·límetre."
+  },
   "dry-spell-iran": {
     "title": "Sequera a l'Iran — rànquing en directe",
     "label": "Iran",
@@ -574,6 +582,22 @@
     "metaDesc": "Rànquing de visibilitat en directe d'Itàlia, on la boira d'hivern de la plana del Po arriba a tancar autopistes: ciutats ordenades de més emboirada a menys, cada hora.",
     "leadCity": "En aquest moment enlloc d'Itàlia no s'hi veu menys que a {city}, amb la visibilitat reduïda a {valueKm} km. La plana del Po reté l'aire humit entre els Alps i els Apenins durant dies seguits, de Torí a les llacunes del Vèneto passant per Milà i Bolonya, i a sota hi ha {count} ciutats classificades, que es reordenen cada hora.",
     "leadEmpty": "Fins a quin punt de la plana del Po arriba avui la boira, fins a Torí o només al Vèneto? Quan arribin les lectures de visibilitat, aquest rànquing col·locarà Milà, Bolonya, Torí, Venècia i Parma per ordre, de la més emboirada cap avall."
+  },
+  "fog-namibia": {
+    "title": "Boira a Namíbia — Rànquing de visibilitat en directe",
+    "label": "Namíbia",
+    "metaTitle": "Boira a Namíbia — la visibilitat més baixa ara mateix",
+    "metaDesc": "On és Namíbia presa per la boira ara mateix: rànquing de visibilitat en directe de Walvis Bay a la Costa dels Esquelets, refet cada hora.",
+    "leadCity": "La visibilitat ha caigut a {valueKm} km a {city}, la més baixa de tota Namíbia en aquest moment. El fred corrent de Benguela refreda l'aire sobre el Namib fins que condensa, i el banc que es forma avança desenes de quilòmetres terra endins durant la nit — l'única aigua amb què poden comptar les dunes, i la raó per la qual aquí els escarabats beuen del seu propi dors — fins que el sol l'esbandeix; aquí es classifiquen els {count} llocs més tancats, refets cada hora.",
+    "leadEmpty": "Avui la boira s'aguanta a la costa, a Walvis Bay i Swakopmund, o ha entrat terra endins sobre les dunes? Quan arribin les lectures de visibilitat, aquest rànquing ordena Walvis Bay, Swakopmund, Lüderitz, Henties Bay i Windhoek començant per la més tancada."
+  },
+  "fog-peru": {
+    "title": "Boira al Perú — Rànquing de visibilitat en directe",
+    "label": "Perú",
+    "metaTitle": "Boira al Perú — la visibilitat més baixa ara mateix",
+    "metaDesc": "On és el Perú pres per la boira ara mateix: rànquing de visibilitat en directe de Lima al desert del nord, refet cada hora.",
+    "leadCity": "La visibilitat ha caigut a {valueKm} km a {city}, la més baixa de tot el Perú en aquest moment. De maig a novembre el fred corrent de Humboldt manté una tapa d'estrats sobre la costa: és la garúa, que engrisa Lima durant mesos i rega els turons de les lomas sense arribar a ploure. Aquí es classifiquen els {count} llocs més tancats, refets cada hora.",
+    "leadEmpty": "La garúa és avui sobre Lima o ha pujat cap a Trujillo i Chiclayo? Quan arribin les lectures de visibilitat, aquest rànquing ordena Lima, Callao, Trujillo, Chimbote i Ica començant per la més tancada."
   },
   "fog-uae": {
     "title": "Boira als Emirats Àrabs Units — Rànquing de visibilitat en directe",
@@ -1712,12 +1736,12 @@
     "leadEmpty": "On fa més xafogor a l'Índia ara mateix, a les costes o a la plana del Ganges? Quan arribin les lectures, aquest rànquing en directe ordenarà Bombai, Calcuta, Chennai, Kochi i més per punt de rosada."
   },
   "mugginess-japan": {
-    "title": "Xafogor al Japó — Rànquing d'humitat en directe",
+    "title": "Xafogor al Japó — rànquing del punt de rosada en directe",
     "label": "Japó",
-    "metaTitle": "Xafogor al Japó — on l'aire és més opressiu en directe",
-    "metaDesc": "Rànquing de xafogor en directe del Japó: on l'aire se sent més opressiu ara mateix, segons el punt de rosada, actualitzat cada hora.",
-    "leadCity": "El lloc més xafogós del Japó ara mateix és {city}, amb un punt de rosada de {value} °C. Durant l'enganxós estiu japonès, aquest rànquing en directe recull les {count} ciutats on l'aire és més opressiu, actualitzat cada hora.",
-    "leadEmpty": "On fa més xafogor al Japó ara mateix, a la plana de Kanto o a l'oest? Quan arribin les lectures, aquest rànquing en directe ordenarà Tòquio, Osaka, Nagoya, Fukuoka i més per punt de rosada."
+    "metaTitle": "Xafogor al Japó — on pesa més l'aire",
+    "metaDesc": "Rànquing del punt de rosada en directe per al Japó: on l'aire és més xafogós ara mateix, de les pluges del tsuyu a les nits de finals d'estiu que el mar manté càlides, actualitzat cada hora.",
+    "leadCity": "Enlloc del Japó l'aire no pesa tant com a {city} ara mateix, amb un punt de rosada de {value} °C. El país és xafogós perquè està envoltat: l'anticicló del Pacífic empeny aire saturat cap al nord per damunt del corrent de Kuroshio, i fins i tot la costa del mar del Japó, on el föhn asseca l'aire en travessar les muntanyes, veu com el càlid corrent de Tsushima torna a tancar les nits. {count} ciutats, reordenades cada hora.",
+    "leadEmpty": "Que «mushiatsui» sigui una paraula diferent d'«atsui» té la seva raó: el que treu la son en un agost japonès és el punt de rosada, no el termòmetre, i el mar el manté alt molt després que acabin les pluges del tsuyu. Tan bon punt arribin les mesures, aquest rànquing en directe col·locarà Tòquio, Osaka, Nagoya, Fukuoka i més segons com de xafogós és l'aire."
   },
   "mugginess-panama": {
     "title": "Xafogor a Panamà — Rànquing de punt de rosada",
@@ -1726,6 +1750,14 @@
     "metaDesc": "Rànquing de punt de rosada en directe de Panamà: on l'aire es nota més opressiu ara mateix, de la costa del golf de Panamà a les terres baixes d'Azuero, cada hora.",
     "leadCity": "L'aire de Panamà és més feixuc a {city}, amb un punt de rosada de {value} °C. El punt de rosada mesura la humitat que l'aire conté realment —aquella sensació enganxosa que la humitat relativa amaga— i només afluixa quan els alisis de l'estació seca escombren l'Arco Seco. Aquest rànquing recull les {count} ciutats més xafogoses, actualitzat cada hora.",
     "leadEmpty": "Quina costa es nota més feixuga, la vora del golf de Panamà o les terres baixes més seques d'Azuero? Tan bon punt arribin les lectures, aquest rànquing ordenarà Ciutat de Panamà, Chitré, Las Tablas, Aguadulce i Penonomé per punt de rosada."
+  },
+  "mugginess-philippines": {
+    "title": "Xafogor a les Filipines — rànquing del punt de rosada en directe",
+    "label": "Filipines",
+    "metaTitle": "Xafogor a les Filipines — on pesa més l'aire",
+    "metaDesc": "Rànquing del punt de rosada en directe per a les Filipines: on l'aire és més xafogós ara mateix, dels mesos del habagat a l'alleujament de l'amihan, actualitzat cada hora.",
+    "leadCity": "Enlloc de les Filipines l'aire no pesa tant com a {city} ara mateix, amb un punt de rosada de {value} °C. El mar que envolta l'arxipèlag es manté gairebé a temperatura corporal tot l'any, de manera que l'aire arriba ja carregat i el punt de rosada amb prou feines es mou; el que canvia és el vent que el porta: el habagat arrossega aire saturat del mar de la Xina Meridional, mentre que l'amihan és l'única estació que regala a Luzon nits realment més seques. {count} ciutats, reordenades cada hora.",
+    "leadEmpty": "La PAGASA avisa per l'índex de calor i no per la temperatura, perquè són els 34 °C amb un punt de rosada de vint-i-pocs els que fan entrar la gent a casa. Tan bon punt arribin les mesures, aquest rànquing en directe col·locarà Manila, Cebu, Davao, Zamboanga i més segons com de xafogós és l'aire."
   },
   "mugginess-singapore": {
     "title": "Xafogor a Singapur — Punt de rosada en directe",

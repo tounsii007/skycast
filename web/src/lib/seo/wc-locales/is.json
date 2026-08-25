@@ -351,6 +351,14 @@
     "leadCity": "Lengsti þurrkakaflinn í Chile stendur yfir í borginni {city}: {value} dagar frá síðustu almennilegu rigningu. Ekkert land teygir úrkomustigul sinn svona: nyrst geta liðið ár milli tveggja skúra í Atacama, Santiago reiðir sig á fáeinar vetrarlægðir og Valdivia fær yfir tvo metra á ári — sömu tvær þurru vikurnar eru ómerkilegar á öðrum enda kortsins og ískyggilegar á hinum. {count} borgir raðað eftir dögum án rigningar.",
     "leadEmpty": "Mið-Chile hefur búið við úrkomuskort frá 2010, lengstu þurrka í mælingasögu sinni, og miðlunarlónin ofan Santiago hafa ekki fyllst síðan. Um leið og mælingar berast fylgir listinn yfirstandandi kafla borg fyrir borg og telur dagana frá síðasta millimetra."
   },
+  "dry-spell-india": {
+    "title": "Þurrkar á Indlandi — beinn listi",
+    "label": "Indland",
+    "metaTitle": "Þurrkar á Indlandi — lengsta tímabilið án rigningar",
+    "metaDesc": "Beinn þurrkalisti fyrir Indland: hvar hefur lengst verið þurrt, frá Thar og regnskugga Dekkan til Gangessléttunnar, uppfært á klukkustundar fresti.",
+    "leadCity": "Lengsti þurrkakaflinn á Indlandi stendur yfir í borginni {city}: {value} dagar frá síðustu almennilegu rigningu. Í monsúnmánuðunum mælir þessi tala í raun hléið: monsúnlægðardragið færist norður að rótum Himalajafjalla, sléttan þagnar í viku eða lengur, og hlé á röngum tíma í sáningardagatalinu er það sem breytir venjulegri vertíð í ónýta. {count} borgir raðað eftir dögum án rigningar.",
+    "leadEmpty": "Sumarið 2016 fékk borgin Latur í Marathwada drykkjarvatnið sitt flutt með lest eftir að tveir veikir monsúnar í röð höfðu tæmt miðlunarlón Dekkan. Um leið og mælingar berast fylgir listinn yfirstandandi kafla borg fyrir borg og telur dagana frá síðasta millimetra."
+  },
   "dry-spell-iran": {
     "title": "Þurrkakafli í Íran — beinn listi",
     "label": "Íran",
@@ -566,6 +574,22 @@
     "metaDesc": "Bein skyggnisröðun fyrir Ítalíu, þar sem vetrarþokan á Pó-sléttunni verður svo þétt að hraðbrautum er lokað: borgirnar raðast dimmastar efst, uppfært á klukkustundar fresti.",
     "leadCity": "Hvergi á Ítalíu er skyggnið verra en í {city} þessa stundina, komið niður í {valueKm} km. Pó-sléttan fangar rakt loft milli Alpanna og Appennínafjalla dögum saman, allt frá Tórínó um Mílanó og Bologna út í lónin í Veneto, og {count} borgir eru raðaðar hér að neðan, endurraðað á klukkustundar fresti.",
     "leadEmpty": "Hversu langt inn á Pó-sléttuna nær þokan í dag — alla leið til Tórínó eða aðeins yfir Veneto? Þegar skyggnismælingar berast raðar þessi röðun Mílanó, Bologna, Tórínó, Feneyjum og Parma, dimmast efst."
+  },
+  "fog-namibia": {
+    "title": "Þoka í Namibíu — bein skyggnisröðun",
+    "label": "Namibía",
+    "metaTitle": "Þoka í Namibíu — minnsta skyggnið núna",
+    "metaDesc": "Hvar Namibía er þokufull núna: bein skyggnisröðun sem nær frá Walvis Bay norður eftir Beinagrindaströndinni, endurgerð á klukkustundar fresti.",
+    "leadCity": "Skyggnið er komið niður í {valueKm} km við {city}, það lakasta í allri Namibíu þessa stundina. Kaldi Benguelastraumurinn kælir loftið yfir Namib uns það þéttist, og þokubakkinn sem myndast færist tugi kílómetra inn í land yfir nóttina — eina vatnið sem sandöldurnar geta reitt sig á og ástæðan fyrir því að bjöllurnar hér drekka af eigin baki — þar til sólin eyðir honum; hér eru {count} dimmustu staðirnir, endurgerðir á klukkustundar fresti.",
+    "leadEmpty": "Heldur þokan sig við ströndina hjá Walvis Bay og Swakopmund í dag eða hefur hún þrengt sér inn yfir sandöldurnar? Þegar skyggnismælingar berast raðar þessi röðun Walvis Bay, Swakopmund, Lüderitz, Henties Bay og Windhoek, dimmast efst."
+  },
+  "fog-peru": {
+    "title": "Þoka í Perú — bein skyggnisröðun",
+    "label": "Perú",
+    "metaTitle": "Þoka í Perú — minnsta skyggnið núna",
+    "metaDesc": "Hvar Perú er þokufullt núna: bein skyggnisröðun sem nær frá Líma norður í eyðimörkina, endurgerð á klukkustundar fresti.",
+    "leadCity": "Skyggnið er komið niður í {valueKm} km við {city}, það lakasta í öllu Perú þessa stundina. Frá maí fram í nóvember heldur kaldi Humboldtstraumurinn loki af flákaskýjum yfir ströndinni: það er garúa, sem gerir Líma grámyglulega mánuðum saman og vökvar lomas-hæðirnar án þess að rigni í raun. Hér eru {count} dimmustu staðirnir, endurgerðir á klukkustundar fresti.",
+    "leadEmpty": "Liggur garúa yfir Líma í dag eða hefur hún færst norður í átt að Trujillo og Chiclayo? Þegar skyggnismælingar berast raðar þessi röðun Líma, Callao, Trujillo, Chimbote og Ica, dimmast efst."
   },
   "fog-uae": {
     "title": "Þoka í Sameinuðu arabísku furstadæmunum — bein skyggnisröðun",
@@ -1696,12 +1720,12 @@
     "leadEmpty": "Hvar er mollan mest á Indlandi núna — við ströndina eða á Gangessléttunni? Þegar mælingar berast raðar þessi beina röðun Mumbaí, Kolkata, Chennai, Kochi og fleirum eftir daggarmarki."
   },
   "mugginess-japan": {
-    "title": "Rakamolla í Japan — bein rakaröðun",
+    "title": "Mollulegt í Japan — beinn daggarmarkslisti",
     "label": "Japan",
-    "metaTitle": "Rakamolla í Japan — hvar loftið er mollulegast í beinni",
-    "metaDesc": "Bein rakaröðun fyrir Japan: hvar loftið er mest kæfandi núna, eftir daggarmarki, uppfært á klukkustundar fresti.",
-    "leadCity": "Mollulegasti staðurinn í Japan núna er {city}, með daggarmark upp á {value} °C. Í gegnum kæfandi japanskt sumar telur þessi beina röðun {count} borgir þar sem loftið er þyngst, uppfærð á klukkustundar fresti.",
-    "leadEmpty": "Hvar er mollan mest í Japan núna — á Kanto-sléttunni eða í vestrinu? Þegar mælingar berast raðar þessi beina röðun Tókýó, Ósaka, Nagoya, Fúkúóka og fleirum eftir daggarmarki."
+    "metaTitle": "Mollulegt í Japan — hvar loftið er þyngst",
+    "metaDesc": "Beinn daggarmarkslisti fyrir Japan: hvar loftið er þyngst núna, frá tsuyu-rigningunum til síðsumarnóttanna sem hafið heldur hlýjum, uppfært á klukkustundar fresti.",
+    "leadCity": "Hvergi í Japan er loftið jafn þungt og í borginni {city} núna: daggarmark {value} °C. Landið er mollulegt af því að það er umkringt — hæðin yfir Kyrrahafi ýtir mettuðu lofti norður yfir Kuroshio-strauminn, og jafnvel ströndin við Japanshaf, þar sem hnjúkaþeyrinn þurrkar loftið á leið yfir fjöllin, fær nóttina lokaða aftur af hlýjum Tsushima-straumnum. {count} borgir, endurraðað á klukkustundar fresti.",
+    "leadEmpty": "Það er ástæða fyrir því að „mushiatsui“ er sérstakt orð við hliðina á „atsui“: það sem heldur vöku fyrir fólki í japönskum ágúst er daggarmarkið en ekki hitamælirinn, og hafið heldur því háu löngu eftir að tsuyu-rigningunum lýkur. Um leið og mælingar berast raðar þessi beini listi Tókýó, Ósaka, Nagoja, Fúkúoka og fleirum eftir því hversu þungt loftið er."
   },
   "mugginess-panama": {
     "title": "Rakamolla í Panama — bein daggarmarksröðun",
@@ -1710,6 +1734,14 @@
     "metaDesc": "Bein daggarmarksröðun fyrir Panama: hvar loftið er mest kæfandi núna, frá strönd Panamaflóa til láglendisins á Azuero, uppfært á klukkustundar fresti.",
     "leadCity": "Loftið í Panama er þyngst í {city}, með daggarmark upp á {value} °C. Daggarmarkið mælir þann raka sem loftið heldur í raun — klístruðu tilfinninguna sem hlutfallsraki felur — og hann léttir aðeins þegar staðvindar þurrkatímans sópa yfir Arco Seco. Þessi röðun nær yfir {count} mollulegustu borgirnar og er uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvor ströndin er þyngri — strönd Panamaflóa eða þurrara láglendið á Azuero? Um leið og mælingar berast raðar þessi röðun Panamaborg, Chitré, Las Tablas, Aguadulce og Penonomé eftir daggarmarki."
+  },
+  "mugginess-philippines": {
+    "title": "Mollulegt á Filippseyjum — beinn daggarmarkslisti",
+    "label": "Filippseyjar",
+    "metaTitle": "Mollulegt á Filippseyjum — hvar loftið er þyngst",
+    "metaDesc": "Beinn daggarmarkslisti fyrir Filippseyjar: hvar loftið er þyngst núna, frá habagat-mánuðunum til léttisins sem amihan færir, uppfært á klukkustundar fresti.",
+    "leadCity": "Hvergi á Filippseyjum er loftið jafn þungt og í borginni {city} núna: daggarmark {value} °C. Sjórinn kringum eyjaklasann helst nærri líkamshita allt árið, svo loftið kemur þegar mettað og daggarmarkið hreyfist varla — það sem breytist er vindurinn sem ber það: habagat dregur mettað loft af Suður-Kínahafi, en amihan er eina árstíðin sem færir Lúson í raun þurrari nætur. {count} borgir, endurraðað á klukkustundar fresti.",
+    "leadEmpty": "PAGASA varar við hitastuðlinum en ekki hitanum sjálfum, því það eru 34 °C með daggarmark í kringum 25 °C sem reka fólk inn. Um leið og mælingar berast raðar þessi beini listi Maníla, Cebu, Davao, Zamboanga og fleirum eftir því hversu þungt loftið er."
   },
   "mugginess-singapore": {
     "title": "Rakamolla í Singapúr — daggarmark í rauntíma",

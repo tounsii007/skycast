@@ -359,6 +359,14 @@
     "leadCity": "Chilen pisin kuiva jakso on käynnissä kaupungissa {city}: {value} vuorokautta viimeisestä kunnon sateesta. Mikään maa ei levitä sadegradienttiaan näin: pohjoisessa Atacamassa kahden kuuron välissä voi kulua vuosia, Santiago elää kourallisesta talvirintamia ja Valdivia saa yli kaksi metriä vuodessa — samat kaksi kuivaa viikkoa ovat kartan toisessa päässä yhdentekeviä ja toisessa hälyttäviä. {count} kaupunkia sateettomien päivien mukaan.",
     "leadEmpty": "Keski-Chile on ollut sadevajeessa vuodesta 2010, mikä on sen mittaushistorian pisin kuivuus, eivätkä Santiagon yläpuoliset tekojärvet ole sen jälkeen täyttyneet. Heti kun mittaukset saapuvat, listaus seuraa käynnissä olevaa jaksoa kaupunki kerrallaan ja laskee päivät viimeisestä millimetristä."
   },
+  "dry-spell-india": {
+    "title": "Kuivuus Intiassa — live-listaus",
+    "label": "Intia",
+    "metaTitle": "Kuivuus Intiassa — pisin jakso ilman sadetta",
+    "metaDesc": "Intian kuivuuslistaus reaaliajassa: missä sateesta on pisin aika, Tharista ja Dekkanin sadevarjosta Gangesin tasangolle, päivittyy tunneittain.",
+    "leadCity": "Intian pisin kuiva jakso on käynnissä kaupungissa {city}: {value} vuorokautta viimeisestä kunnon sateesta. Monsuunikuukausina tämä mittari seuraa oikeastaan taukoa: monsuunilaakso siirtyy pohjoiseen kohti Himalajan juurta, tasangolla hiljenee viikoksi tai pidemmäksi, ja tauko väärässä kohdassa kylvökalenteria muuttaa tavallisen kauden menetetyksi. {count} kaupunkia sateettomien päivien mukaan.",
+    "leadEmpty": "Kesällä 2016 Marathwadan Laturiin tuotiin juomavesi junalla, kun kaksi peräkkäistä heikkoa monsuunia oli tyhjentänyt Dekkanin tekojärvet. Heti kun mittaukset saapuvat, listaus seuraa käynnissä olevaa jaksoa kaupunki kerrallaan ja laskee päivät viimeisestä millimetristä."
+  },
   "dry-spell-iran": {
     "title": "Poutajakso Iranissa — Live-lista",
     "label": "Iran",
@@ -574,6 +582,22 @@
     "metaDesc": "Italian reaaliaikainen näkyvyyslista: Pon tasangon talvisumu on niin sankkaa, että se sulkee moottoriteitä – kaupungit sumuisin ensin, tunneittain päivittyen.",
     "leadCity": "Yhdessäkään Italian kaupungissa ei nähdä tällä hetkellä yhtä huonosti kuin kaupungissa {city}, jossa näkyvyys on painunut {valueKm} kilometriin. Pon tasanko vangitsee kostean ilman Alppien ja Apenniinien väliin päiväkausiksi, Torinosta Milanon ja Bolognan kautta Veneton laguuneille, ja alla on {count} kaupunkia järjestettynä uudelleen joka tunti.",
     "leadEmpty": "Kuinka pitkälle Pon tasangolle sumu ulottuu tänään – Torinoon asti vai vain Venetoon? Kun näkyvyyslukemat saapuvat, tämä listaus asettaa Milanon, Bolognan, Torinon, Venetsian ja Parman järjestykseen sumuisin ensin."
+  },
+  "fog-namibia": {
+    "title": "Sumu Namibiassa — reaaliaikainen näkyvyyslista",
+    "label": "Namibia",
+    "metaTitle": "Sumu Namibiassa — huonoin näkyvyys juuri nyt",
+    "metaDesc": "Missä Namibiassa on nyt sumua: reaaliaikainen näkyvyyslista Walvis Baystä Luurankorannikolle, ja lista kootaan uudelleen tunneittain.",
+    "leadCity": "Näkyvyys on pudonnut {valueKm} kilometriin kohteessa {city}, koko Namibian huonoin tällä tunnilla. Kylmä Benguelanvirta jäähdyttää Namibin yllä olevaa ilmaa, kunnes se tiivistyy, ja syntynyt sumuvyö kulkee yön aikana kymmeniä kilometrejä sisämaahan — ainoa vesi, johon dyynit voivat luottaa, ja syy siihen että täkäläiset kuoriaiset juovat omalta selältään — kunnes aurinko hälventää sen. Alla on {count} sumuisinta paikkaa, ja lista kootaan uudelleen tunneittain.",
+    "leadEmpty": "Pysyykö sumu tänään rannikolla Walvis Bayssa ja Swakopmundissa vai onko se työntynyt sisämaahan dyynien ylle? Kun näkyvyyslukemat saapuvat, tämä listaus järjestää Walvis Bayn, Swakopmundin, Lüderitzin, Henties Bayn ja Windhoekin sumuisimmasta alkaen."
+  },
+  "fog-peru": {
+    "title": "Sumu Perussa — reaaliaikainen näkyvyyslista",
+    "label": "Peru",
+    "metaTitle": "Sumu Perussa — huonoin näkyvyys juuri nyt",
+    "metaDesc": "Missä Perussa on nyt sumua: reaaliaikainen näkyvyyslista Limasta pohjoisen autiomaahan, ja lista kootaan uudelleen tunneittain.",
+    "leadCity": "Näkyvyys on pudonnut {valueKm} kilometriin kohteessa {city}, koko Perun huonoin tällä tunnilla. Toukokuusta marraskuuhun kylmä Humboldtin virta pitää rannikon yllä kerrospilvikantta: se on garúa, joka harmaannuttaa Liman kuukausiksi ja kastelee lomas-kukkulat ilman että oikeasti sataa. Alla on {count} sumuisinta paikkaa, ja lista kootaan uudelleen tunneittain.",
+    "leadEmpty": "Makaako garúa tänään Liman yllä vai onko se siirtynyt pohjoiseen kohti Trujilloa ja Chiclayoa? Kun näkyvyyslukemat saapuvat, tämä listaus järjestää Liman, Callaon, Trujillon, Chimboten ja Ican sumuisimmasta alkaen."
   },
   "fog-uae": {
     "title": "Sumu Arabiemiirikunnissa — reaaliaikainen näkyvyyslista",
@@ -1712,12 +1736,12 @@
     "leadEmpty": "Missä Intia on tunkkaisimmillaan juuri nyt — rannikoilla vai Gangesin tasangolla? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Mumbain, Kolkatan, Chennain, Kochin ja muut kastepisteen mukaan."
   },
   "mugginess-japan": {
-    "title": "Tunkkaisuus Japanissa — reaaliaikainen kosteuslistaus",
+    "title": "Helteinen kosteus Japanissa — kastepisteen live-listaus",
     "label": "Japani",
-    "metaTitle": "Tunkkaisuus Japanissa — missä ilma on tukalinta juuri nyt",
-    "metaDesc": "Japanin reaaliaikainen tunkkaisuuslistaus: missä ilma tuntuu tukalimmalta juuri nyt kastepisteen mukaan, päivittyy tunneittain.",
-    "leadCity": "Juuri nyt Japanin tunkkaisin paikka on {city}, jonka kastepiste on {value} °C. Läpi tahmean japanilaisen kesän tämä reaaliaikainen listaus kokoaa {count} kaupunkia, joissa ilma on tukalinta, ja päivittyy tunneittain.",
-    "leadEmpty": "Missä Japani on tunkkaisimmillaan juuri nyt — Kanton tasangolla vai lännessä? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Tokion, Osakan, Nagoyan, Fukuokan ja muut kastepisteen mukaan."
+    "metaTitle": "Helteinen kosteus Japanissa — missä ilma tuntuu raskaimmalta",
+    "metaDesc": "Japanin kastepistelistaus reaaliajassa: missä ilma on juuri nyt tukalinta, tsuyu-sateista loppukesän öihin, jotka meri pitää lämpiminä, päivittyy tunneittain.",
+    "leadCity": "Missään Japanissa ilma ei tunnu yhtä raskaalta kuin kaupungissa {city} juuri nyt: kastepiste {value} °C. Maa on tukala, koska se on saarrettu — Tyynenmeren korkeapaine työntää kylläistä ilmaa pohjoiseen Kuroshion yli, ja Japaninmeren rannikollakin, missä föhn kuivaa ilman vuorten yli tullessaan, lämmin Tsushiman virta sulkee yöt takaisin kiinni. {count} kaupunkia, järjestys uusitaan joka tunti.",
+    "leadEmpty": "Sille, että ”mushiatsui” on oma sanansa ”atsuin” rinnalla, on syy: japanilaisen elokuun unettomaksi tekee kastepiste eikä lämpömittari, ja meri pitää sen korkealla pitkään tsuyu-sateiden jälkeenkin. Heti kun mittaukset saapuvat, tämä listaus asettaa Tokion, Osakan, Nagoyan, Fukuokan ja muut sen mukaan, kuinka tukalalta ilma tuntuu."
   },
   "mugginess-panama": {
     "title": "Tunkkainen ilma Panamassa — reaaliaikainen kastepistelistaus",
@@ -1726,6 +1750,14 @@
     "metaDesc": "Panaman reaaliaikainen kastepistelistaus: missä ilma tuntuu juuri nyt tukalimmalta, Panamanlahden rannalta Azueron alangoille, päivittyy tunneittain.",
     "leadCity": "Panaman ilma on raskaimmillaan paikkakunnalla {city}, jonka kastepiste on {value} °C. Kastepiste mittaa sen kosteuden, jota ilma todella kantaa — sen nihkeän tunnun, jonka suhteellinen kosteus peittää — ja se helpottaa vasta, kun kuivan kauden pasaatituulet pyyhkivät Arco Secon yli. Tämä listaus kattaa {count} tunkkaisinta kaupunkia ja päivittyy tunneittain.",
     "leadEmpty": "Kumpi rannikko tuntuu raskaammalta — Panamanlahden ranta vai kuivemmat Azueron alangot? Heti kun lukemat saapuvat, tämä listaus järjestää Panama Cityn, Chitrén, Las Tablasin, Aguadulcen ja Penonomén kastepisteen mukaan."
+  },
+  "mugginess-philippines": {
+    "title": "Helteinen kosteus Filippiineillä — kastepisteen live-listaus",
+    "label": "Filippiinit",
+    "metaTitle": "Helteinen kosteus Filippiineillä — missä ilma tuntuu raskaimmalta",
+    "metaDesc": "Filippiinien kastepistelistaus reaaliajassa: missä ilma on juuri nyt tukalinta, habagat-kuukausista amihanin helpotukseen, päivittyy tunneittain.",
+    "leadCity": "Missään Filippiineillä ilma ei tunnu yhtä raskaalta kuin kaupungissa {city} juuri nyt: kastepiste {value} °C. Saariston ympärillä meri pysyy läpi vuoden lähes ruumiinlämpöisenä, joten ilma saapuu jo kylläisenä eikä kastepiste juuri liiku — vaihtuu vain tuuli, joka sen tuo: habagat vetää kylläistä ilmaa Etelä-Kiinan mereltä, kun taas amihan on ainoa vuodenaika, joka suo Luzonille aidosti kuivempia öitä. {count} kaupunkia, järjestys uusitaan joka tunti.",
+    "leadEmpty": "PAGASA varoittaa lämpöindeksistä eikä lämpötilasta, sillä juuri 34 °C ja noin 25 °C:n kastepiste ajavat ihmiset sisätiloihin. Heti kun mittaukset saapuvat, tämä listaus asettaa Manilan, Cebun, Davaon, Zamboangan ja muut sen mukaan, kuinka tukalalta ilma tuntuu."
   },
   "mugginess-singapore": {
     "title": "Tunkkaisuus Singaporessa – reaaliaikainen kastepiste",

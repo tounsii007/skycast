@@ -359,6 +359,14 @@
     "leadCity": "Garākais sausuma posms Čīlē turpinās pilsētā {city}: {value} dienas kopš pēdējā īstā lietus. Neviena cita valsts tā neizstiepj savu nokrišņu gradientu: ziemeļos Atakamā starp diviem lietiem var paiet gadi, Santjago paļaujas uz pāris ziemas frontēm, bet Valdivija saņem vairāk nekā divus metrus gadā — tās pašas divas sausās nedēļas kartes vienā galā ir nenozīmīgas, otrā satraucošas. {count} pilsētas pēc dienām bez lietus.",
     "leadEmpty": "Centrālajā Čīlē nokrišņu deficīts turpinās kopš 2010. gada — tas ir garākais sausums novērojumu vēsturē, un ūdenskrātuves virs Santjago kopš tā laika nav piepildījušās. Tiklīdz pienāk mērījumi, rangs seko pašreizējam posmam pilsētu pa pilsētai un skaita dienas kopš pēdējā milimetra."
   },
+  "dry-spell-india": {
+    "title": "Sausums Indijā — tiešraides rangs",
+    "label": "Indija",
+    "metaTitle": "Sausums Indijā — garākais posms bez lietus",
+    "metaDesc": "Indijas sausuma rangs tiešraidē: kur visilgāk nav lijis, no Tāras un Dekana lietus ēnas līdz Gangas līdzenumam, atjaunots ik stundu.",
+    "leadCity": "Garākais sausuma posms Indijā turpinās pilsētā {city}: {value} dienas kopš pēdējā īstā lietus. Musonu mēnešos šis rādītājs patiesībā seko pārtraukumam: musona ieplaka virzās uz ziemeļiem pret Himalaju pakājēm, pār līdzenumu iestājas klusums uz nedēļu vai ilgāk, un pārtraukums nepareizā sējas kalendāra brīdī parastu sezonu pārvērš zaudētā. {count} pilsētas pēc dienām bez lietus.",
+    "leadEmpty": "2016. gada vasarā Maratvādas pilsētai Laturai dzeramo ūdeni piegādāja ar vilcienu, kad divi vāji musoni pēc kārtas bija iztukšojuši Dekana ūdenskrātuves. Tiklīdz pienāk mērījumi, rangs seko pašreizējam posmam pilsētu pa pilsētai un skaita dienas kopš pēdējā milimetra."
+  },
   "dry-spell-iran": {
     "title": "Sausums Irānā — Tiešraides Reitings",
     "label": "Irāna",
@@ -574,6 +582,22 @@
     "metaDesc": "Redzamības reitings Itālijai tiešraidē, kur Po līdzenuma ziemas migla ir tik bieza, ka slēdz autostrādes: pilsētas sakārtotas miglainākās vispirms, ik stundu.",
     "leadCity": "Vismazāk pašlaik Itālijā var saredzēt pilsētā {city}, kur redzamība nokritusies līdz {valueKm} km. Po līdzenums mitro gaisu starp Alpiem un Apenīniem notur dienām ilgi, no Turīnas caur Milānu un Boloņu līdz Veneto lagūnām, un zemāk sakārtotas {count} pilsētas, pārkārtotas ik stundu.",
     "leadEmpty": "Līdz kurienei Po līdzenumā šodien sniedzas migla — līdz pat Turīnai vai tikai līdz Veneto? Kad pienāks redzamības mērījumi, šis reitings sarindos Milānu, Boloņu, Turīnu, Venēciju un Parmu, miglainākās vispirms."
+  },
+  "fog-namibia": {
+    "title": "Migla Namībijā — redzamības reitings tiešraidē",
+    "label": "Namībija",
+    "metaTitle": "Migla Namībijā — kur redzamība ir vissliktākā",
+    "metaDesc": "Kur Namībijā pašlaik valda migla: redzamības reitings tiešraidē no Valvisbejas augšup pa Skeletu krastu, pārbūvēts ik stundu.",
+    "leadCity": "Redzamība pilsētā {city} nokritusi līdz {valueKm} km — vissliktākā visā Namībijā šajā stundā. Aukstā Bengelas straume dzesē gaisu virs Namiba, līdz tas kondensējas, un radusies miglas josla naktī pavirzās desmitiem kilometru dziļāk sauszemē: tas ir vienīgais ūdens, uz ko kāpas var paļauties, un iemesls, kāpēc šejienes vaboles dzer no pašu muguras. Šeit sakārtotas {count} miglainākās vietas, pārbūvētas ik stundu.",
+    "leadEmpty": "Vai migla šodien turas piekrastē pie Valvisbejas un Svakopmundes, vai iespiedusies dziļāk sauszemē pāri kāpām? Kad pienāks redzamības mērījumi, šis reitings sakārtos Valvisbeju, Svakopmundi, Līdericu, Hentisbeju un Vindhuku, miglainākās vispirms."
+  },
+  "fog-peru": {
+    "title": "Migla Peru — redzamības reitings tiešraidē",
+    "label": "Peru",
+    "metaTitle": "Migla Peru — kur redzamība ir vissliktākā",
+    "metaDesc": "Kur Peru pašlaik valda migla: redzamības reitings tiešraidē no Limas līdz ziemeļu tuksnesim, pārbūvēts ik stundu.",
+    "leadCity": "Redzamība pilsētā {city} nokritusi līdz {valueKm} km — vissliktākā visā Peru šajā stundā. No maija līdz novembrim aukstā Humbolta straume tur virs piekrastes slāņainu mākoņu vāku: tā ir garúa, kas mēnešiem ilgi padara Limu pelēku un dzirdina lomas pauguru, īsti nelīstot. Šeit sakārtotas {count} miglainākās vietas, pārbūvētas ik stundu.",
+    "leadEmpty": "Vai garúa šodien guļ virs Limas, vai tā aizvirzījusies uz ziemeļiem pret Truhiljo un Čiklajo? Kad pienāks redzamības mērījumi, šis reitings sakārtos Limu, Kaljao, Truhiljo, Čimboti un Iku, miglainākās vispirms."
   },
   "fog-uae": {
     "title": "Migla Apvienotajos Arābu Emirātos — redzamības reitings tiešraidē",
@@ -1712,12 +1736,12 @@
     "leadEmpty": "Kur Indijā pašlaik sutīgāks — piekrastēs vai Gangas līdzenumā? Kad dati pienāks, šis tiešraides reitings sakārtos Mumbaju, Kolkatu, Čennaju, Kočinu un citas pilsētas pēc rasas punkta."
   },
   "mugginess-japan": {
-    "title": "Sutīgums Japānā — mitruma reitings tiešraidē",
+    "title": "Smacīgums Japānā — rasas punkta rangs tiešraidē",
     "label": "Japāna",
-    "metaTitle": "Sutīgums Japānā — kur gaiss ir vissmacīgākais tiešraidē",
-    "metaDesc": "Sutīguma reitings Japānai tiešraidē: kur gaiss pēc rasas punkta šobrīd šķiet vissmacīgākais, atjaunots ik stundu.",
-    "leadCity": "Vissutīgākā vieta Japānā pašlaik ir {city} ar rasas punktu {value} °C. Lipīgajā Japānas vasarā šis tiešraides reitings uzskaita {count} pilsētas, kur gaiss ir vissmacīgākais, atjaunots ik stundu.",
-    "leadEmpty": "Kur Japānā pašlaik sutīgāks — Kanto līdzenumā vai rietumos? Kad dati pienāks, šis tiešraides reitings sakārtos Tokiju, Osaku, Nagoju, Fukuoku un citas pilsētas pēc rasas punkta."
+    "metaTitle": "Smacīgums Japānā — kur gaiss ir vissmagākais",
+    "metaDesc": "Japānas rasas punkta rangs tiešraidē: kur gaiss šobrīd ir vissmacīgākais, no cuju lietiem līdz vasaras beigu naktīm, ko jūra tur siltas, atjaunots ik stundu.",
+    "leadCity": "Nekur Japānā gaiss šobrīd nav tik smags kā pilsētā {city}: rasas punkts {value} °C. Zeme ir smacīga tāpēc, ka to ieskauj jūra — Klusā okeāna augstspiediena apgabals dzen piesātinātu gaisu uz ziemeļiem pār Kurosio straumi, un pat Japānas jūras piekrastē, kur fēns gaisu ceļā pār kalniem izžāvē, siltā Cušimas straume naktis aizver atpakaļ. {count} pilsētas, pārkārtotas ik stundu.",
+    "leadEmpty": "Tam, ka «mušiacui» ir atsevišķs vārds blakus «acui», ir iemesls: japāņu augustā miegu atņem rasas punkts, nevis termometrs, un jūra to notur augstu ilgi pēc cuju lietu beigām. Tiklīdz pienāk mērījumi, šis rangs sakārto Tokiju, Osaku, Nagoju, Fukuoku un citas pēc tā, cik smacīgs jūtas gaiss."
   },
   "mugginess-panama": {
     "title": "Smacīgs gaiss Panamā — rasas punkta reitings tiešraidē",
@@ -1726,6 +1750,14 @@
     "metaDesc": "Rasas punkta reitings Panamai tiešraidē: kur gaiss šobrīd šķiet vissmacīgākais — no Panamas līča krasta līdz Asuero zemienei —, atjaunots ik stundu.",
     "leadCity": "Panamas gaiss ir vissmagākais pilsētā {city}, kur rasas punkts ir {value} °C. Rasas punkts mēra mitrumu, ko gaiss patiešām satur — to lipīgo sajūtu, ko relatīvais mitrums noslēpj —, un tas atslābst tikai tad, kad sausās sezonas pasāti izslauka Arkoseko. Šis reitings aptver {count} vissutīgākās pilsētas, atjaunots ik stundu.",
     "leadEmpty": "Kurš krasts jūtas smagāks — Panamas līča piekraste vai sausākā Asuero zemiene? Tiklīdz mērījumi pienāks, šis reitings sakārtos Panamu, Čitri, Lastablasu, Agvadulsi un Penonomi pēc rasas punkta."
+  },
+  "mugginess-philippines": {
+    "title": "Smacīgums Filipīnās — rasas punkta rangs tiešraidē",
+    "label": "Filipīnas",
+    "metaTitle": "Smacīgums Filipīnās — kur gaiss ir vissmagākais",
+    "metaDesc": "Filipīnu rasas punkta rangs tiešraidē: kur gaiss šobrīd ir vissmacīgākais, no habagata mēnešiem līdz amihana atvieglojumam, atjaunots ik stundu.",
+    "leadCity": "Nekur Filipīnās gaiss šobrīd nav tik smags kā pilsētā {city}: rasas punkts {value} °C. Jūra ap arhipelāgu visu gadu paliek gandrīz ķermeņa siltumā, tāpēc gaiss pienāk jau piesātināts un rasas punkts gandrīz nekustas — mainās vien vējš, kas to atnes: habagats velk piesātinātu gaisu no Dienvidķīnas jūras, bet amihans ir vienīgā sezona, kas Luzonai dāvā patiesi sausākas naktis. {count} pilsētas, pārkārtotas ik stundu.",
+    "leadEmpty": "PAGASA brīdina nevis par temperatūru, bet par karstuma indeksu, jo iekštelpās cilvēkus dzen tieši 34 °C ar rasas punktu ap 25 °C. Tiklīdz pienāk mērījumi, šis rangs sakārto Manilu, Sebu, Davao, Zamboangu un citas pēc tā, cik smacīgs jūtas gaiss."
   },
   "mugginess-singapore": {
     "title": "Sutīgums Singapūrā — rasas punkts tiešraidē",

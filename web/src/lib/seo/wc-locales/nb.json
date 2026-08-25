@@ -359,6 +359,14 @@
     "leadCity": "Chiles lengste tørkeperiode pågår i {city}: {value} døgn siden siste skikkelige regn. Ingen andre land strekker nedbørsgradienten sin slik: i nord kan det gå år mellom to byger i Atacama, Santiago henger på en håndfull vinterfronter, og Valdivia får over to meter i året — de samme to tørre ukene er uinteressante i den ene enden av kartet og alarmerende i den andre. {count} byer sortert etter døgn uten regn.",
     "leadEmpty": "Sentral-Chile har hatt nedbørsunderskudd siden 2010, den lengste tørken i måleserien, og magasinene ovenfor Santiago har ikke fylt seg siden. Så snart målingene kommer inn, følger rangeringen den pågående perioden by for by og teller døgnene siden siste millimeter."
   },
+  "dry-spell-india": {
+    "title": "Tørke i India — direkte rangering",
+    "label": "India",
+    "metaTitle": "Tørke i India — den lengste perioden uten regn",
+    "metaDesc": "Direkte tørkerangering for India: hvor det har gått lengst uten regn, fra Thar og regnskyggen bak Dekan til Gangessletta, oppdatert hver time.",
+    "leadCity": "Indias lengste tørkeperiode pågår i {city}: {value} døgn siden siste skikkelige regn. I monsunmånedene måler dette tallet egentlig oppholdet: monsuntrauet flytter seg nordover mot Himalayas fotåser, sletta blir stille i en uke eller mer, og et opphold på feil tidspunkt i såkalenderen er det som gjør en vanlig sesong til en tapt sesong. {count} byer sortert etter døgn uten regn.",
+    "leadEmpty": "Sommeren 2016 fikk byen Latur i Marathwada drikkevannet sitt levert med tog, etter at to svake monsuner på rad hadde tømt magasinene på Dekan. Så snart målingene kommer inn, følger rangeringen den pågående perioden by for by og teller døgnene siden siste millimeter."
+  },
   "dry-spell-iran": {
     "title": "Tørkeperiode i Iran — liveliste",
     "label": "Iran",
@@ -574,6 +582,22 @@
     "metaDesc": "En sanntidsrangering av sikt for Italia, der vintertåka på Posletta er tett nok til å stenge motorveier: byene ordnet med dårligst sikt først, oppdatert hver time.",
     "leadCity": "Ingen andre steder i Italia ser man kortere enn i {city} for øyeblikket, med sikten nede i {valueKm} km. Posletta fanger fuktig luft mellom Alpene og Appenninene i dagevis, fra Torino gjennom Milano og Bologna til lagunene i Veneto, og {count} byer er rangert nedenfor, omsortert hver time.",
     "leadEmpty": "Hvor langt inn over Posletta rekker tåka i dag — helt til Torino, eller bare Veneto? Når siktmålingene lander, plasserer denne rangeringen Milano, Bologna, Torino, Venezia og Parma i rekkefølge, med dårligst sikt først."
+  },
+  "fog-namibia": {
+    "title": "Tåke i Namibia — sanntidsrangering av sikt",
+    "label": "Namibia",
+    "metaTitle": "Tåke i Namibia — laveste sikt i landet akkurat nå",
+    "metaDesc": "Hvor Namibia ligger innhyllet i tåke akkurat nå: en sanntidsrangering av sikt fra Walvis Bay langs Skjelettkysten, bygget opp på nytt hver time.",
+    "leadCity": "Sikten har falt til {valueKm} km i {city}, den dårligste i hele Namibia denne timen. Den kalde Benguelastrømmen kjøler lufta over Namib til den kondenserer, og tåkebanken som dannes trekker titalls kilometer innover land i løpet av natta — det eneste vannet dynene kan regne med, og grunnen til at billene her drikker av sin egen rygg — før sola tar den; de {count} stedene med dårligst sikt står nedenfor, bygget opp på nytt hver time.",
+    "leadEmpty": "Ligger tåka i dag ved kysten i Walvis Bay og Swakopmund, eller har den presset innover dynene? Når siktmålingene foreligger, sorterer denne rangeringen Walvis Bay, Swakopmund, Lüderitz, Henties Bay og Windhoek med dårligst sikt først."
+  },
+  "fog-peru": {
+    "title": "Tåke i Peru — sanntidsrangering av sikt",
+    "label": "Peru",
+    "metaTitle": "Tåke i Peru — laveste sikt i landet akkurat nå",
+    "metaDesc": "Hvor Peru ligger innhyllet i tåke akkurat nå: en sanntidsrangering av sikt fra Lima til ørkenen i nord, bygget opp på nytt hver time.",
+    "leadCity": "Sikten har falt til {valueKm} km i {city}, den dårligste i hele Peru denne timen. Fra mai til november holder den kalde Humboldtstrømmen et lokk av stratus over kysten: det er garúaen, som gjør Lima grå i månedsvis og vanner lomas-åsene uten at det egentlig regner. De {count} stedene med dårligst sikt står nedenfor, bygget opp på nytt hver time.",
+    "leadEmpty": "Ligger garúaen over Lima i dag, eller har den trukket nordover mot Trujillo og Chiclayo? Når siktmålingene foreligger, sorterer denne rangeringen Lima, Callao, Trujillo, Chimbote og Ica med dårligst sikt først."
   },
   "fog-uae": {
     "title": "Tåke i De forente arabiske emirater — sanntidsrangering av sikt",
@@ -1696,12 +1720,12 @@
     "leadEmpty": "Hvor er det lummerst i India nå — kystene eller Ganges-sletta? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Mumbai, Kolkata, Chennai, Kochi og flere etter duggpunkt."
   },
   "mugginess-japan": {
-    "title": "Lummer luft i Japan — sanntids fuktighetsrangering",
+    "title": "Trykkende luft i Japan — direkte duggpunktrangering",
     "label": "Japan",
-    "metaTitle": "Lummer luft i Japan — hvor luften er mest trykkende i sanntid",
-    "metaDesc": "Sanntids rangering av lummer luft i Japan: hvor luften føles mest trykkende akkurat nå, målt ved duggpunkt, oppdatert hver time.",
-    "leadCity": "Det lummerste stedet i Japan akkurat nå er {city}, med et duggpunkt på {value} °C. Gjennom den klamme japanske sommeren lister denne sanntidsrangeringen de {count} byene der luften er mest trykkende, oppdatert hver time.",
-    "leadEmpty": "Hvor er det lummerst i Japan nå — Kanto-sletta eller vest i landet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Tokyo, Osaka, Nagoya, Fukuoka og flere etter duggpunkt."
+    "metaTitle": "Trykkende luft i Japan — hvor lufta kjennes tyngst",
+    "metaDesc": "Direkte duggpunktrangering for Japan: hvor lufta er mest trykkende nå, fra tsuyu-regnet til sensommernettene havet holder varme, oppdatert hver time.",
+    "leadCity": "Ingen steder i Japan kjennes lufta så tung som i {city} akkurat nå, med et duggpunkt på {value} °C. Landet er trykkende fordi det er omsluttet: Stillehavshøytrykket driver mettet luft nordover over Kuroshio, og selv kysten mot Japanhavet, der fønen tørker lufta på vei over fjellene, får nettene lukket igjen av den varme Tsushimastrømmen. {count} byer, omsortert hver time.",
+    "leadEmpty": "At «mushiatsui» er et eget ord ved siden av «atsui», har en grunn: det som gjør en japansk august søvnløs, er duggpunktet og ikke termometeret, og havet holder det høyt lenge etter at tsuyu-regnet er over. Så snart målingene kommer inn, setter denne rangeringen Tokyo, Osaka, Nagoya, Fukuoka og flere i rekkefølge etter hvor trykkende lufta kjennes."
   },
   "mugginess-panama": {
     "title": "Lummer luft i Panama — sanntidsrangering av duggpunkt",
@@ -1710,6 +1734,14 @@
     "metaDesc": "Sanntidsrangering av duggpunktet i Panama: hvor lufta føles mest trykkende akkurat nå, fra kysten ved Panamabukta til lavlandet på Azuero, oppdatert hver time.",
     "leadCity": "Lufta i Panama er tyngst i {city}, med et duggpunkt på {value} °C. Duggpunktet måler fukten lufta faktisk holder — den klamme følelsen som relativ luftfuktighet skjuler — og det letter først når passatvindene i tørketida feier over Arco Seco. Denne rangeringen dekker de {count} lummerste byene, oppdatert hver time.",
     "leadEmpty": "Hvilken kyst føles tyngst — stranda ved Panamabukta eller det tørrere lavlandet på Azuero? Så snart målingene foreligger, sorterer denne rangeringen Panama by, Chitré, Las Tablas, Aguadulce og Penonomé etter duggpunkt."
+  },
+  "mugginess-philippines": {
+    "title": "Trykkende luft på Filippinene — direkte duggpunktrangering",
+    "label": "Filippinene",
+    "metaTitle": "Trykkende luft på Filippinene — hvor lufta kjennes tyngst",
+    "metaDesc": "Direkte duggpunktrangering for Filippinene: hvor lufta er mest trykkende nå, fra habagat-månedene til lettelsen amihan gir, oppdatert hver time.",
+    "leadCity": "Ingen steder på Filippinene kjennes lufta så tung som i {city} akkurat nå, med et duggpunkt på {value} °C. Havet rundt øygruppen holder seg nesten kroppsvarmt hele året, så lufta kommer allerede mettet og duggpunktet flytter seg knapt — det som skifter, er vinden som bærer den: habagat drar mettet luft inn fra Sørkinahavet, mens amihan er den ene årstiden som gir Luzon virkelig tørrere netter. {count} byer, omsortert hver time.",
+    "leadEmpty": "PAGASA varsler på varmeindeksen og ikke på temperaturen, for det er 34 °C med et duggpunkt rundt 25 °C som driver folk inn. Så snart målingene kommer inn, setter denne rangeringen Manila, Cebu, Davao, Zamboanga og flere i rekkefølge etter hvor trykkende lufta kjennes."
   },
   "mugginess-singapore": {
     "title": "Lummer luft i Singapore — duggpunkt i sanntid",

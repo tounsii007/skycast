@@ -359,6 +359,14 @@
     "leadCity": "The longest dry spell in Chile is running at {city}, {value} days since the last real rain. No country lays out a rain gradient like this one: the Atacama in the north can pass years between showers, Santiago waits on a handful of winter fronts, and Valdivia takes more than two metres a year, so a dry fortnight is unremarkable at one end of the map and alarming at the other. {count} cities ranked by days since rain.",
     "leadEmpty": "Central Chile has been running a rain deficit since 2010, the longest drought in its instrumental record, and the reservoirs above Santiago have not refilled since. This ranking follows the current run city by city, counting days since the last millimetre, as soon as readings land."
   },
+  "dry-spell-india": {
+    "title": "Dry Spell in India — Live Ranking",
+    "label": "India",
+    "metaTitle": "Dry spell in India — the longest run without rain",
+    "metaDesc": "Live dry-spell ranking for India: where it has gone longest without rain, from the Thar and the Deccan rain shadow to the Gangetic plain, updated hourly.",
+    "leadCity": "The longest dry spell in India is running at {city}, {value} days since the last real rain. In the monsoon months this metric is really tracking the break: the monsoon trough drifts north towards the Himalayan foothills, the plains go quiet for a week or more, and a break at the wrong point in the sowing calendar is what turns a normal season into a failed one. {count} cities ranked by days since rain.",
+    "leadEmpty": "In the summer of 2016 the town of Latur in Marathwada had its drinking water delivered by rail, after two weak monsoons in a row emptied the reservoirs of the Deccan. This ranking follows the current run city by city, counting days since the last millimetre, as soon as readings land."
+  },
   "dry-spell-iran": {
     "title": "Dry Spell in Iran — Live Ranking",
     "label": "Iran",
@@ -574,6 +582,22 @@
     "metaDesc": "A live visibility ranking for Italy, where the Po valley's winter fog is dense enough to close motorways: cities ordered murkiest first, refreshed each hour.",
     "leadCity": "Nowhere in Italy can see less than {city} at the moment, with visibility down to {valueKm} km. The Po valley traps damp air between the Alps and the Apennines for days at a time, from Turin through Milan and Bologna to the Veneto lagoons, and {count} cities are ranked below, re-sorted every hour.",
     "leadEmpty": "How far into the Po valley does the fog reach today — as far as Turin, or only the Veneto? When visibility readings land, this ranking places Milan, Bologna, Turin, Venice and Parma in order, murkiest first."
+  },
+  "fog-namibia": {
+    "title": "Fog in Namibia — Live Visibility Ranking",
+    "label": "Namibia",
+    "metaTitle": "Fog in Namibia — where visibility is lowest now",
+    "metaDesc": "Live visibility ranking for Namibia: where the Benguela fog is thickest right now, from Walvis Bay up the Skeleton Coast, re-sorted every hour.",
+    "leadCity": "Visibility has fallen to {valueKm} km at {city}, the lowest anywhere in Namibia right now. The cold Benguela current chills the air over the Namib until it condenses, and the bank that forms drifts tens of kilometres inland overnight — the only water the dunes can count on, and the reason beetles here drink from their own backs — before the sun clears it; the {count} murkiest places are listed below, refreshed each hour.",
+    "leadEmpty": "Is the fog holding on the coast at Walvis Bay and Swakopmund today, or has it pushed inland over the dunes? Once visibility readings arrive, this ranking orders Walvis Bay, Swakopmund, Lüderitz, Henties Bay and Windhoek from murkiest up."
+  },
+  "fog-peru": {
+    "title": "Fog in Peru — Live Visibility Ranking",
+    "label": "Peru",
+    "metaTitle": "Fog in Peru — where visibility is lowest now",
+    "metaDesc": "Live visibility ranking for Peru: where the coastal garúa is thickest right now, from Lima to the northern desert, re-sorted every hour.",
+    "leadCity": "Visibility has fallen to {valueKm} km at {city}, the lowest anywhere in Peru right now. From May to November the cold Humboldt current holds a lid of stratus over the coast — the garúa that greys Lima for months and waters the lomas hills without ever really raining — and the {count} murkiest places are listed below, refreshed each hour.",
+    "leadEmpty": "Is the garúa sitting over Lima today, or has it drifted north towards Trujillo and Chiclayo? As soon as visibility readings come in, this ranking orders Lima, Callao, Trujillo, Chimbote and Ica from murkiest up."
   },
   "fog-uae": {
     "title": "Fog in the UAE — Live Visibility Ranking",
@@ -1712,12 +1736,12 @@
     "leadEmpty": "Where is India muggiest right now — the coasts or the Gangetic plain? Once readings arrive, this live ranking sorts Mumbai, Kolkata, Chennai, Kochi and more by dew point."
   },
   "mugginess-japan": {
-    "title": "Mugginess in Japan — Live Humidity Ranking",
+    "title": "Mugginess in Japan — Live Dew Point Ranking",
     "label": "Japan",
-    "metaTitle": "Mugginess in Japan — where the air is most oppressive live",
-    "metaDesc": "Live mugginess ranking for Japan: where the air feels most oppressive right now, by dew point, updated hourly.",
-    "leadCity": "The muggiest place in Japan right now is {city}, with a dew point of {value} °C. Through the sticky Japanese summer, this live ranking lists the {count} cities where the air is most oppressive, updated hourly.",
-    "leadEmpty": "Where is Japan muggiest right now — the Kanto plain or the west? Once readings arrive, this live ranking sorts Tokyo, Osaka, Nagoya, Fukuoka and more by dew point."
+    "metaTitle": "Mugginess in Japan — where the air feels heaviest",
+    "metaDesc": "Live dew point ranking for Japan: where the air is most oppressive right now, from the tsuyu rains to the late-summer nights the sea keeps warm, updated hourly.",
+    "leadCity": "Nowhere in Japan feels heavier than {city} right now, with a dew point of {value} °C. The country is muggy because it is surrounded: the Pacific high drives saturated air north over the Kuroshio, and even the Sea of Japan coast, where the föhn dries the air on its way across the mountains, has the warm Tsushima Current closing the nights back in. {count} cities, re-sorted every hour.",
+    "leadEmpty": "Mushiatsui is a separate word from atsui for a reason: what makes a Japanese August hard to sleep through is the dew point rather than the thermometer, and the sea holds it high long after the tsuyu rains have ended. Once readings come in, this live ranking places Tokyo, Osaka, Nagoya, Fukuoka and more in order of how oppressive the air feels."
   },
   "mugginess-panama": {
     "title": "Muggy Air in Panama — Live Dew Point Ranking",
@@ -1726,6 +1750,14 @@
     "metaDesc": "Live dew point ranking for Panama: where the air feels most oppressive right now, from the Gulf of Panama shore to the Azuero lowlands, refreshed each hour.",
     "leadCity": "Panama's air is at its heaviest in {city}, with a dew point of {value} °C. Dew point measures the moisture the air really holds — the clammy feel that relative humidity hides — and it eases only when dry-season trade winds sweep the Arco Seco. This ranking covers the {count} muggiest cities, refreshed each hour.",
     "leadEmpty": "Which coast feels heavier — the shore of the Gulf of Panama or the drier Azuero lowlands? As soon as readings arrive, this ranking sorts Panama City, Chitré, Las Tablas, Aguadulce and Penonomé by dew point."
+  },
+  "mugginess-philippines": {
+    "title": "Mugginess in the Philippines — Live Dew Point Ranking",
+    "label": "Philippines",
+    "metaTitle": "Mugginess in the Philippines — where the air feels heaviest",
+    "metaDesc": "Live dew point ranking for the Philippines: where the air is most oppressive right now, from the habagat months to the amihan relief, updated hourly.",
+    "leadCity": "Nowhere in the Philippines feels heavier than {city} right now, with a dew point of {value} °C. The sea around the archipelago stays near body-warm the year round, so the air arrives already loaded and the dew point barely moves; what changes is the wind that carries it — the habagat pulls saturated air off the South China Sea, while the amihan is the one season that hands Luzon a genuinely drier night. {count} cities, re-sorted every hour.",
+    "leadEmpty": "PAGASA warns on the heat index rather than the temperature, because 34 °C with a dew point in the mid-twenties is what actually sends people indoors. Once readings come in, this live ranking places Manila, Cebu, Davao, Zamboanga and more in order of how oppressive the air feels."
   },
   "mugginess-singapore": {
     "title": "Mugginess in Singapore — Live Dew Point",
