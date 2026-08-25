@@ -29,6 +29,7 @@ import { CONTENT_EPOCH } from "@/lib/seo/lastmod";
 import { trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { METRIC_CFG, type NewsMetric } from "@/lib/seo/news-metrics";
+import { newsFaq } from "@/lib/seo/news-faq";
 import { NewsRanking } from "@/app/(en)/weather-news/[slug]/NewsRanking";
 import { NewsHeader } from "@/app/(en)/weather-news/[slug]/NewsHeader";
 import { NewsDistribution } from "@/components/seo/NewsDistribution";
@@ -402,11 +403,13 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
     if (ranked[0]) lead = p(`${def.key}.lead`, { city: ranked[0].name, value: round(ranked[0].value), count: ranked.length });
   }
 
-  // The topic template carried no FAQ. Three questions, each naming the topic — the same three
-  // generic questions across ~20 news URLs would be near-duplicate content, and the topic label is
-  // already localized, so interpolating it costs nothing.
+  // FAQ, per METRIC rather than per page. The generic set below interpolates the topic into the
+  // question but leaves all three answers byte-identical on every news URL — three quarters of the
+  // page's prose, repeated site-wide. What genuinely differs between two of these pages is what is
+  // being measured, so newsFaq() serves the answers for this page's metric and falls back to the
+  // generic set for the hub (which ranks nothing) and for languages not yet translated.
   const topicLabel = bl ? bundeslandCopy(bl, lang).label : def ? p(`${def.key}.label`) : p("news.weather.label");
-  const faqs = ([1, 2, 3] as const).map((i) => ({
+  const faqs = newsFaq(metric ?? null, lang, { topic: topicLabel }, (i) => ({
     q: p(`news.faqQ${i}`, { topic: topicLabel }),
     a: p(`news.faqA${i}`, { topic: topicLabel }),
   }));
