@@ -42,6 +42,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "Le vent à {height} de hauteur de moyeu près de {city} est actuellement d'environ {hub}, ce qui place une éolienne terrestre générique à environ {cf} de sa puissance nominale. Le vent augmente avec l'altitude, donc le vent à hauteur de moyeu est plus fort que le vent en surface — voir le profil ci-dessus.",
     "windenergy.faqQ2": "Pourquoi utiliser le vent à 120 m plutôt qu'au sol\u00a0?",
     "windenergy.faqA2": "Le rotor d'une éolienne balaie environ 100 à 180 m de hauteur, là où le frottement au sol ne ralentit plus le vent, qui est donc nettement plus fort que le vent à 10 m qu'affiche habituellement une application météo. La puissance éolienne varie comme le cube de la vitesse, cette différence est donc décisive — c'est pourquoi cette vue lit le vent à hauteur de moyeu.",
+    "windenergy.faqA2Site": "À {city}, l'écart est en ce moment de {surface} à 10 m contre {hub} à {height} — un facteur de {ratio}.",
     "windenergy.faqQ3": "Le facteur de charge pour {city} est-il lié à un parc éolien réel\u00a0?",
     "windenergy.faqA3": "Non — il applique la courbe de puissance d'une éolienne terrestre moderne générique au vent modélisé à {city}, il s'agit donc d'un facteur de charge indicatif plutôt que de la production d'une machine précise. Le type d'éolienne, la hauteur de moyeu et l'implantation d'un parc réel modifieraient les chiffres, mais le profil et la prévision montrent tout de même quand le vent est favorable."
   },
@@ -86,6 +87,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "El viento a {height} de altura de buje cerca de {city} es actualmente de unos {hub}, lo que sitúa a un aerogenerador terrestre genérico en torno al {cf} de su potencia nominal. El viento aumenta con la altura, por lo que el viento a altura de buje es más fuerte que el de superficie — consulta el perfil de arriba.",
     "windenergy.faqQ2": "¿Por qué se usa el viento a 120 m en lugar del viento a ras de suelo?",
     "windenergy.faqA2": "El rotor de un aerogenerador barre aproximadamente de 100 a 180 m de altura, donde la fricción con el suelo ya no frena el viento, por lo que es notablemente más fuerte que el viento a 10 m que suele mostrar una aplicación del tiempo. La potencia eólica varía con el cubo de la velocidad, así que esa diferencia es decisiva — por eso esta vista lee el viento a altura de buje.",
+    "windenergy.faqA2Site": "En {city} esa diferencia es ahora de {surface} a 10 m frente a {hub} a {height} — un factor de {ratio}.",
     "windenergy.faqQ3": "¿El factor de capacidad de {city} está vinculado a un parque eólico real?",
     "windenergy.faqA3": "No — aplica la curva de potencia de un aerogenerador terrestre moderno genérico al viento modelizado en {city}, por lo que es un factor de capacidad orientativo y no la generación de una máquina concreta. El tipo de aerogenerador, la altura de buje y el emplazamiento de un parque real modificarían las cifras, pero el perfil y la previsión siguen mostrando cuándo el viento es favorable."
   },
@@ -130,6 +132,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "Il vento a {height} di altezza del mozzo vicino a {city} è attualmente di circa {hub}, il che colloca un aerogeneratore onshore generico intorno al {cf} della sua potenza nominale. Il vento cresce con l'altezza, quindi il vento all'altezza del mozzo è più forte di quello in superficie — vedi il profilo qui sopra.",
     "windenergy.faqQ2": "Perché si usa il vento a 120 m anziché quello al suolo?",
     "windenergy.faqA2": "Il rotore di un aerogeneratore spazza all'incirca da 100 a 180 m di altezza, dove l'attrito col suolo non rallenta più il vento, che è quindi nettamente più forte del vento a 10 m che di solito mostra un'app meteo. La potenza eolica varia con il cubo della velocità, perciò quella differenza è decisiva — ed è per questo che questa vista legge il vento all'altezza del mozzo.",
+    "windenergy.faqA2Site": "A {city} la differenza è ora di {surface} a 10 m contro {hub} a {height} — un fattore di {ratio}.",
     "windenergy.faqQ3": "Il fattore di capacità di {city} è legato a un parco eolico reale?",
     "windenergy.faqA3": "No — applica la curva di potenza di un moderno aerogeneratore onshore generico al vento modellato a {city}, quindi è un fattore di capacità indicativo e non la produzione di una macchina specifica. Il tipo di aerogeneratore, l'altezza del mozzo e l'ubicazione di un parco reale sposterebbero i numeri, ma il profilo e la previsione mostrano comunque quando il vento è favorevole."
   },
@@ -174,6 +177,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "O vento a {height} de altura do cubo perto de {city} é atualmente de cerca de {hub}, o que coloca uma turbina eólica terrestre genérica em aproximadamente {cf} da sua potência nominal. O vento aumenta com a altura, por isso o vento à altura do cubo é mais forte do que o vento à superfície — consulte o perfil acima.",
     "windenergy.faqQ2": "Porque se usa o vento a 120 m em vez do vento junto ao solo?",
     "windenergy.faqA2": "O rotor de uma turbina varre sensivelmente de 100 a 180 m de altura, onde o atrito com o solo já não trava o vento, pelo que este é bastante mais forte do que o vento a 10 m que uma aplicação meteorológica costuma mostrar. A potência eólica varia com o cubo da velocidade, por isso essa diferença é decisiva — e é por isso que esta vista lê o vento à altura do cubo.",
+    "windenergy.faqA2Site": "Em {city} essa diferença é agora de {surface} a 10 m contra {hub} a {height} — um fator de {ratio}.",
     "windenergy.faqQ3": "O fator de capacidade de {city} está associado a um parque eólico real?",
     "windenergy.faqA3": "Não — aplica a curva de potência de uma turbina eólica terrestre moderna genérica ao vento modelado em {city}, pelo que é um fator de capacidade indicativo e não a produção de uma máquina específica. O tipo de turbina, a altura do cubo e a localização de um parque real alterariam os valores, mas o perfil e a previsão continuam a mostrar quando o vento é favorável."
   },
@@ -218,6 +222,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "De wind op {height} ashoogte bij {city} is momenteel ongeveer {hub}, waarmee een generieke onshore windturbine op ruwweg {cf} van zijn nominale vermogen komt. De wind neemt toe met de hoogte, dus de wind op ashoogte is sterker dan de wind aan het grondniveau – zie het profiel hierboven.",
     "windenergy.faqQ2": "Waarom wordt de wind op 120 m gebruikt in plaats van aan de grond?",
     "windenergy.faqA2": "De rotor van een turbine bestrijkt ruwweg 100–180 m hoogte, waar de wrijving met de grond de wind niet meer afremt, zodat die duidelijk sterker is dan de wind op 10 m die een weerapp meestal toont. Windvermogen schaalt met de derde macht van de snelheid, dus dat verschil is doorslaggevend – daarom leest deze weergave de wind op ashoogte.",
+    "windenergy.faqA2Site": "In {city} is dat verschil nu {surface} op 10 m tegenover {hub} op {height} – een factor {ratio}.",
     "windenergy.faqQ3": "Is de capaciteitsfactor voor {city} gekoppeld aan een echt windpark?",
     "windenergy.faqA3": "Nee – hij past de vermogenscurve van een generieke moderne onshore windturbine toe op de gemodelleerde wind in {city}, dus het is een indicatieve capaciteitsfactor en niet de opwekking van een specifieke machine. Het turbinetype, de ashoogte en de locatie van een echt park zouden de cijfers verschuiven, maar het profiel en de verwachting laten nog steeds zien wanneer de wind goed is."
   },
@@ -262,6 +267,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "Wiatr na wysokości piasty {height} w pobliżu {city} wynosi obecnie około {hub}, co stawia typową turbinę lądową na poziomie mniej więcej {cf} jej mocy znamionowej. Wiatr rośnie z wysokością, więc wiatr na wysokości piasty jest silniejszy niż przy powierzchni – zobacz profil powyżej.",
     "windenergy.faqQ2": "Dlaczego używa się wiatru na 120 m zamiast przy gruncie?",
     "windenergy.faqA2": "Wirnik turbiny zakreśla obszar mniej więcej 100–180 m nad ziemią, gdzie tarcie o podłoże już nie spowalnia wiatru, więc jest on wyraźnie silniejszy niż wiatr na 10 m, który zwykle pokazuje aplikacja pogodowa. Moc wiatru rośnie z sześcianem prędkości, więc ta różnica jest decydująca – dlatego ten widok odczytuje wiatr na wysokości piasty.",
+    "windenergy.faqA2Site": "W tej chwili to {surface} na 10 m wobec {hub} na {height} – współczynnik {ratio}.",
     "windenergy.faqQ3": "Czy współczynnik wykorzystania mocy dla {city} jest powiązany z prawdziwą farmą wiatrową?",
     "windenergy.faqA3": "Nie – stosuje on typową krzywą mocy nowoczesnej turbiny lądowej do modelowego wiatru w {city}, więc jest to orientacyjny współczynnik wykorzystania mocy, a nie produkcja konkretnej maszyny. Typ turbiny, wysokość piasty i lokalizacja rzeczywistej farmy zmieniłyby te liczby, ale profil i prognoza wciąż pokazują, kiedy wiatr jest dobry."
   },
@@ -306,6 +312,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "Ветер на высоте ступицы {height} вблизи {city} сейчас составляет около {hub}, что выводит типовую наземную турбину примерно на {cf} от её номинальной мощности. Ветер усиливается с высотой, поэтому ветер на высоте ступицы сильнее приземного — см. профиль выше.",
     "windenergy.faqQ2": "Почему используется ветер на 120 м, а не у земли?",
     "windenergy.faqA2": "Ротор турбины ометает пространство примерно на 100–180 м вверх, где трение о землю уже не тормозит ветер, поэтому он заметно сильнее ветра на 10 м, который обычно показывает погодное приложение. Мощность ветра растёт пропорционально кубу скорости, поэтому эта разница решающая — вот почему это представление считывает ветер на высоте ступицы.",
+    "windenergy.faqA2Site": "Сейчас это {surface} на 10 м против {hub} на {height} — множитель {ratio}.",
     "windenergy.faqQ3": "Привязан ли коэффициент использования мощности для {city} к реальной ветроэлектростанции?",
     "windenergy.faqA3": "Нет — он применяет типовую кривую мощности современной наземной турбины к модельному ветру в {city}, поэтому это ориентировочный коэффициент использования мощности, а не выработка конкретной машины. Тип турбины, высота ступицы и размещение реальной станции сдвинули бы цифры, но профиль и прогноз всё равно показывают, когда ветер хорош."
   },
@@ -350,6 +357,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "Вітер на висоті маточини {height} поблизу {city} наразі становить близько {hub}, що виводить типову наземну турбіну приблизно на {cf} від її номінальної потужності. Вітер зростає з висотою, тому вітер на висоті маточини сильніший за приземний — див. профіль вище.",
     "windenergy.faqQ2": "Чому використовується вітер на 120 м, а не біля землі?",
     "windenergy.faqA2": "Ротор турбіни огортає простір приблизно на 100–180 м угору, де тертя об землю вже не гальмує вітер, тому він помітно сильніший за вітер на 10 м, який зазвичай показує погодний застосунок. Потужність вітру зростає пропорційно кубу швидкості, тож ця різниця вирішальна — саме тому цей вигляд зчитує вітер на висоті маточини.",
+    "windenergy.faqA2Site": "Зараз це {surface} на 10 м проти {hub} на {height} — множник {ratio}.",
     "windenergy.faqQ3": "Чи прив'язаний коефіцієнт використання потужності для {city} до реальної вітроелектростанції?",
     "windenergy.faqA3": "Ні — він застосовує типову криву потужності сучасної наземної турбіни до модельного вітру в {city}, тож це орієнтовний коефіцієнт використання потужності, а не виробіток конкретної машини. Тип турбіни, висота маточини та розміщення реальної станції зсунули б цифри, але профіль і прогноз усе одно показують, коли вітер добрий."
   },
@@ -394,6 +402,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "Vântul la {height} înălțime a butucului lângă {city} este în prezent de aproximativ {hub}, ceea ce plasează o turbină eoliană terestră generică la aproximativ {cf} din puterea sa nominală. Vântul crește cu înălțimea, așa că vântul la înălțimea butucului este mai puternic decât cel de la suprafață — vezi profilul de mai sus.",
     "windenergy.faqQ2": "De ce se folosește vântul la 120 m în loc de cel de la sol?",
     "windenergy.faqA2": "Rotorul unei turbine mătură aproximativ între 100 și 180 m înălțime, unde frecarea cu solul nu mai încetinește vântul, așa că acesta este considerabil mai puternic decât vântul la 10 m pe care îl arată de obicei o aplicație meteo. Puterea eoliană variază cu cubul vitezei, deci acea diferență este decisivă — motiv pentru care această vizualizare citește vântul la înălțimea butucului.",
+    "windenergy.faqA2Site": "La {city} diferența este acum {surface} la 10 m față de {hub} la {height} — un factor de {ratio}.",
     "windenergy.faqQ3": "Factorul de capacitate pentru {city} este legat de un parc eolian real?",
     "windenergy.faqA3": "Nu — aplică curba de putere a unei turbine eoliene terestre moderne generice la vântul modelat în {city}, deci este un factor de capacitate orientativ, nu producția unei mașini anume. Tipul de turbină, înălțimea butucului și amplasamentul unui parc real ar deplasa cifrele, dar profilul și prognoza tot arată când vântul este favorabil."
   },
@@ -438,6 +447,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "Ο άνεμος σε ύψος πλήμνης {height} κοντά στο {city} είναι αυτή τη στιγμή περίπου {hub}, γεγονός που τοποθετεί μια τυπική χερσαία ανεμογεννήτρια περίπου στο {cf} της ονομαστικής της ισχύος. Ο άνεμος αυξάνεται με το ύψος, οπότε ο άνεμος στο ύψος πλήμνης είναι ισχυρότερος από τον άνεμο στην επιφάνεια — δείτε το προφίλ παραπάνω.",
     "windenergy.faqQ2": "Γιατί χρησιμοποιείται ο άνεμος στα 120 m αντί για τον άνεμο στο έδαφος;",
     "windenergy.faqA2": "Ο ρότορας μιας ανεμογεννήτριας σαρώνει περίπου από 100 έως 180 m ύψος, όπου η τριβή με το έδαφος δεν επιβραδύνει πλέον τον άνεμο, με αποτέλεσμα να είναι αισθητά ισχυρότερος από τον άνεμο στα 10 m που συνήθως δείχνει μια εφαρμογή καιρού. Η αιολική ισχύς κλιμακώνεται με τον κύβο της ταχύτητας, οπότε αυτή η διαφορά είναι καθοριστική — γι' αυτό η προβολή αυτή διαβάζει τον άνεμο στο ύψος πλήμνης.",
+    "windenergy.faqA2Site": "Αυτή τη στιγμή η διαφορά είναι {surface} στα 10 m έναντι {hub} στα {height} — συντελεστής {ratio}.",
     "windenergy.faqQ3": "Ο συντελεστής δυναμικότητας για το {city} συνδέεται με πραγματικό αιολικό πάρκο;",
     "windenergy.faqA3": "Όχι — εφαρμόζει την καμπύλη ισχύος μιας τυπικής σύγχρονης χερσαίας ανεμογεννήτριας στον μοντελοποιημένο άνεμο στο {city}, οπότε πρόκειται για ενδεικτικό συντελεστή δυναμικότητας και όχι για την παραγωγή συγκεκριμένης μηχανής. Ο τύπος της ανεμογεννήτριας, το ύψος πλήμνης και η χωροθέτηση ενός πραγματικού πάρκου θα μετατόπιζαν τα νούμερα, αλλά το προφίλ και η πρόγνωση εξακολουθούν να δείχνουν πότε ο άνεμος είναι καλός."
   },
@@ -482,6 +492,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "Vítr ve výšce náboje {height} poblíž {city} je aktuálně přibližně {hub}, což staví běžnou pevninskou turbínu zhruba na {cf} jejího jmenovitého výkonu. Vítr roste s výškou, takže vítr ve výšce náboje je silnější než vítr u povrchu – viz profil výše.",
     "windenergy.faqQ2": "Proč se používá vítr ve 120 m místo u země?",
     "windenergy.faqA2": "Rotor turbíny opisuje plochu zhruba 100–180 m vysoko, kde tření o zem už vítr nezpomaluje, takže je výrazně silnější než vítr v 10 m, který obvykle ukazuje aplikace počasí. Výkon větru roste s třetí mocninou rychlosti, takže tento rozdíl je rozhodující – proto tento pohled čte vítr ve výšce náboje.",
+    "windenergy.faqA2Site": "Teď je to {surface} v 10 m proti {hub} v {height} – násobek {ratio}.",
     "windenergy.faqQ3": "Je kapacitní faktor pro {city} vázán na skutečnou větrnou farmu?",
     "windenergy.faqA3": "Ne – používá běžnou výkonovou křivku moderní pevninské turbíny na modelový vítr v {city}, takže jde o orientační kapacitní faktor, nikoli o výkon konkrétního stroje. Typ turbíny, výška náboje a umístění skutečné farmy by čísla posunuly, ale profil a výhled přesto ukazují, kdy je vítr dobrý."
   },
@@ -526,6 +537,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "Vietor vo výške náboja {height} v blízkosti {city} je aktuálne približne {hub}, čo stavia bežnú pevninskú turbínu zhruba na {cf} jej menovitého výkonu. Vietor rastie s výškou, takže vietor vo výške náboja je silnejší než vietor pri povrchu – pozrite profil vyššie.",
     "windenergy.faqQ2": "Prečo sa používa vietor v 120 m namiesto pri zemi?",
     "windenergy.faqA2": "Rotor turbíny opisuje plochu zhruba 100–180 m vysoko, kde trenie o zem už vietor nespomaľuje, takže je výrazne silnejší než vietor v 10 m, ktorý zvyčajne ukazuje aplikácia počasia. Výkon vetra rastie s treťou mocninou rýchlosti, takže tento rozdiel je rozhodujúci – preto tento pohľad číta vietor vo výške náboja.",
+    "windenergy.faqA2Site": "Teraz je to {surface} v 10 m proti {hub} v {height} – násobok {ratio}.",
     "windenergy.faqQ3": "Je kapacitný faktor pre {city} viazaný na skutočnú veternú farmu?",
     "windenergy.faqA3": "Nie – používa bežnú výkonovú krivku modernej pevninskej turbíny na modelový vietor v {city}, takže ide o orientačný kapacitný faktor, nie o výkon konkrétneho stroja. Typ turbíny, výška náboja a umiestnenie skutočnej farmy by čísla posunuli, ale profil a výhľad napriek tomu ukazujú, kedy je vietor dobrý."
   },
@@ -570,6 +582,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "A szél {height} agymagasságban {city} közelében jelenleg {hub} körül van, ami egy általános szárazföldi turbinát a névleges teljesítménye nagyjából {cf} részére állít. A szél a magassággal erősödik, így az agymagasságú szél erősebb a felszíni szélnél – lásd a fenti profilt.",
     "windenergy.faqQ2": "Miért a 120 m-es szelet használjuk a talajszint helyett?",
     "windenergy.faqA2": "Egy turbina rotorja nagyjából 100–180 m magasan söpör, ahol a talajsúrlódás már nem lassítja a szelet, így az érezhetően erősebb, mint a 10 m-es szél, amelyet egy időjárás-alkalmazás általában mutat. A szélteljesítmény a sebesség köbével arányos, ezért ez a különbség döntő – emiatt olvassa ez a nézet a szelet agymagasságban.",
+    "windenergy.faqA2Site": "Most {surface} 10 m-en és {hub} {height} magasságban – {ratio}-szoros különbség.",
     "windenergy.faqQ3": "A(z) {city} kapacitástényezője egy valós szélparkhoz kötődik?",
     "windenergy.faqA3": "Nem – egy általános, modern szárazföldi turbina teljesítménygörbéjét alkalmazza a(z) {city}-nél modellezett szélre, így tájékoztató jellegű kapacitástényező, nem pedig egy konkrét gép teljesítménye. Egy valódi park turbinatípusa, agymagassága és elhelyezése módosítaná a számokat, de a profil és az előrejelzés így is megmutatja, mikor jó a szél."
   },
@@ -614,6 +627,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "Vinden på {height} navhöjd nära {city} är för närvarande omkring {hub}, vilket ger en generisk landbaserad turbin ungefär {cf} av sin märkeffekt. Vinden ökar med höjden, så vinden på navhöjd är starkare än vid marken – se profilen ovan.",
     "windenergy.faqQ2": "Varför används vinden på 120 m i stället för vid marken?",
     "windenergy.faqA2": "En turbins rotor sveper ungefär 100–180 m upp, där markfriktionen inte längre bromsar vinden, så den är märkbart starkare än 10 m-vinden som en väderapp vanligtvis visar. Vindeffekten skalar med hastigheten i kubik, så den skillnaden är avgörande – därför läser den här vyn av vinden på navhöjd.",
+    "windenergy.faqA2Site": "Just nu är det {surface} på 10 m mot {hub} på {height} – en faktor {ratio}.",
     "windenergy.faqQ3": "Är kapacitetsfaktorn för {city} kopplad till en verklig vindkraftpark?",
     "windenergy.faqA3": "Nej – den tillämpar en generisk modern landbaserad turbineffektkurva på modellvinden vid {city}, så det är en vägledande kapacitetsfaktor snarare än effekten från en viss maskin. En verklig parks turbintyp, navhöjd och placering skulle förskjuta siffrorna, men profilen och prognosen visar ändå när vinden är bra."
   },
@@ -658,6 +672,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "Vinden i {height} navhøjde nær {city} er i øjeblikket omkring {hub}, hvilket bringer en generisk landbaseret turbine op på cirka {cf} af sin mærkeeffekt. Vinden vokser med højden, så vinden i navhøjde er stærkere end ved jordoverfladen – se profilen ovenfor.",
     "windenergy.faqQ2": "Hvorfor bruges vinden i 120 m frem for ved jorden?",
     "windenergy.faqA2": "En turbines rotor fejer cirka 100–180 m op, hvor overfladefriktionen ikke længere bremser vinden, så den er markant stærkere end de 10 m-vind, en vejrapp normalt viser. Vindeffekten skalerer med hastigheden i tredje potens, så den forskel er afgørende – og derfor aflæser denne visning vinden i navhøjde.",
+    "windenergy.faqA2Site": "Lige nu er det {surface} i 10 m mod {hub} i {height} – en faktor {ratio}.",
     "windenergy.faqQ3": "Er kapacitetsfaktoren for {city} knyttet til en rigtig vindmøllepark?",
     "windenergy.faqA3": "Nej – den anvender en generisk moderne landbaseret turbineeffektkurve på modelvinden ved {city}, så det er en vejledende kapacitetsfaktor snarere end effekten fra en bestemt maskine. En rigtig parks turbinetype, navhøjde og placering ville rykke tallene, men profilen og udsigten viser stadig, hvornår vinden er god."
   },
@@ -702,6 +717,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "Tuuli {height} napakorkeudella lähellä kohdetta {city} on tällä hetkellä noin {hub}, mikä nostaa yleisen maatuuliturbiinin noin arvoon {cf} nimellistehostaan. Tuuli voimistuu korkeuden myötä, joten napakorkeuden tuuli on voimakkaampaa kuin maanpinnan tuuli – katso profiili yllä.",
     "windenergy.faqQ2": "Miksi käytetään tuulta 120 m:ssä eikä maanpinnalla?",
     "windenergy.faqA2": "Turbiinin roottori pyyhkii noin 100–180 m ylhäällä, missä maanpinnan kitka ei enää hidasta tuulta, joten se on selvästi voimakkaampaa kuin 10 m:n tuuli, jonka sääsovellus yleensä näyttää. Tuuliteho kasvaa nopeuden kolmannessa potenssissa, joten tuo ero on ratkaiseva – siksi tämä näkymä lukee tuulen napakorkeudella.",
+    "windenergy.faqA2Site": "Juuri nyt se on {surface} 10 metrissä ja {hub} korkeudella {height} – kerroin {ratio}.",
     "windenergy.faqQ3": "Onko kohteen {city} kapasiteettikerroin sidottu todelliseen tuulipuistoon?",
     "windenergy.faqA3": "Ei – se soveltaa yleistä modernin maatuuliturbiinin tehokäyrää mallituuleen kohteessa {city}, joten se on suuntaa antava kapasiteettikerroin eikä tietyn koneen tuotanto. Todellisen puiston turbiinityyppi, napakorkeus ja sijoitus muuttaisivat lukuja, mutta profiili ja ennuste näyttävät silti, milloin tuuli on hyvä."
   },
@@ -746,6 +762,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "Vinden i {height} navhøyde nær {city} er for øyeblikket rundt {hub}, noe som gir en generisk landbasert turbin omtrent {cf} av merkeeffekten sin. Vinden øker med høyden, så vinden i navhøyde er sterkere enn vinden ved bakken – se profilen ovenfor.",
     "windenergy.faqQ2": "Hvorfor brukes vinden i 120 m i stedet for ved bakken?",
     "windenergy.faqA2": "En turbins rotor feier omtrent 100–180 m opp, der bakkefriksjonen ikke lenger bremser vinden, så den er merkbart sterkere enn 10 m-vinden en værapp vanligvis viser. Vindeffekten skalerer med hastigheten i tredje potens, så den forskjellen er avgjørende – og derfor leser denne visningen vinden i navhøyde.",
+    "windenergy.faqA2Site": "Akkurat nå er det {surface} i 10 m mot {hub} i {height} – en faktor {ratio}.",
     "windenergy.faqQ3": "Er kapasitetsfaktoren for {city} knyttet til en ekte vindpark?",
     "windenergy.faqA3": "Nei – den bruker en generisk moderne landbasert turbineffektkurve på modellvinden ved {city}, så det er en veiledende kapasitetsfaktor snarere enn effekten fra en bestemt maskin. En ekte parks turbintype, navhøyde og plassering ville flyttet tallene, men profilen og utsikten viser fortsatt når vinden er god."
   },
@@ -790,6 +807,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "Вятърът на височина на главината {height} близо до {city} в момента е около {hub}, което поставя стандартна сухоземна турбина на приблизително {cf} от нейната номинална мощност. Вятърът се усилва с височината, така че вятърът на височина на главината е по-силен от приземния – вижте профила по-горе.",
     "windenergy.faqQ2": "Защо се използва вятърът на 120 m вместо при земята?",
     "windenergy.faqA2": "Роторът на турбината обхваща площ приблизително на 100–180 m нагоре, където триенето в земята вече не забавя вятъра, така че той е значително по-силен от вятъра на 10 m, който обикновено показва приложение за времето. Мощността на вятъра нараства с куба на скоростта, така че тази разлика е решаваща – затова този изглед отчита вятъра на височина на главината.",
+    "windenergy.faqA2Site": "В момента това са {surface} на 10 m срещу {hub} на {height} – коефициент {ratio}.",
     "windenergy.faqQ3": "Свързан ли е коефициентът на използване на мощността за {city} с реален вятърен парк?",
     "windenergy.faqA3": "Не – той прилага стандартна крива на мощността на модерна сухоземна турбина към моделния вятър в {city}, така че е ориентировъчен коефициент на използване на мощността, а не производството на конкретна машина. Типът турбина, височината на главината и разположението на реален парк биха изместили числата, но профилът и прогнозата все пак показват кога вятърът е добър."
   },
@@ -834,6 +852,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "Vjetar na visini glavčine {height} u blizini {city} trenutačno iznosi oko {hub}, što tipičnu kopnenu turbinu stavlja na otprilike {cf} njezine nazivne snage. Vjetar raste s visinom, pa je vjetar na visini glavčine jači od prizemnog – pogledajte profil iznad.",
     "windenergy.faqQ2": "Zašto se koristi vjetar na 120 m umjesto pri tlu?",
     "windenergy.faqA2": "Rotor turbine opisuje površinu otprilike 100–180 m u vis, gdje trenje o tlo više ne usporava vjetar, pa je znatno jači od vjetra na 10 m koji vremenska aplikacija obično prikazuje. Snaga vjetra raste s trećom potencijom brzine, pa je ta razlika presudna – zato ovaj prikaz očitava vjetar na visini glavčine.",
+    "windenergy.faqA2Site": "Trenutno je to {surface} na 10 m prema {hub} na {height} – faktor {ratio}.",
     "windenergy.faqQ3": "Je li faktor kapaciteta za {city} vezan uz stvarnu vjetroelektranu?",
     "windenergy.faqA3": "Ne – primjenjuje tipičnu krivulju snage moderne kopnene turbine na modelski vjetar u {city}, pa je to okvirni faktor kapaciteta, a ne proizvodnja određenog stroja. Tip turbine, visina glavčine i smještaj stvarne elektrane pomaknuli bi brojke, ali profil i izgled i dalje pokazuju kada je vjetar dobar."
   },
@@ -878,6 +897,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "Veter na višini pesta {height} blizu {city} trenutno znaša okoli {hub}, kar tipično kopensko turbino postavi na približno {cf} njene nazivne moči. Veter z višino narašča, zato je veter na višini pesta močnejši od prizemnega – glejte profil zgoraj.",
     "windenergy.faqQ2": "Zakaj se uporablja veter na 120 m namesto pri tleh?",
     "windenergy.faqA2": "Rotor turbine opiše površino približno 100–180 m visoko, kjer trenje ob tla vetra več ne zavira, zato je znatno močnejši od vetra na 10 m, ki ga vremenska aplikacija običajno prikazuje. Moč vetra narašča s tretjo potenco hitrosti, zato je ta razlika odločilna – zato ta pogled bere veter na višini pesta.",
+    "windenergy.faqA2Site": "Trenutno je to {surface} na 10 m proti {hub} na {height} – faktor {ratio}.",
     "windenergy.faqQ3": "Je faktor izkoriščenosti za {city} vezan na resnično vetrno elektrarno?",
     "windenergy.faqA3": "Ne – na modelski veter v {city} uporablja tipično krivuljo moči sodobne kopenske turbine, zato je to okvirni faktor izkoriščenosti, ne pa proizvodnja določenega stroja. Tip turbine, višina pesta in umestitev resnične elektrarne bi premaknili številke, a profil in napoved še vedno kažeta, kdaj je veter dober."
   },
@@ -922,6 +942,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "Vėjas {height} stebulės aukštyje netoli {city} šiuo metu yra maždaug {hub}, todėl tipinė sausumos turbina veiktų apytiksliai {cf} savo vardinės galios. Vėjas stiprėja kylant aukštyn, todėl vėjas stebulės aukštyje stipresnis nei prie žemės – žr. profilį aukščiau.",
     "windenergy.faqQ2": "Kodėl imamas vėjas 120 m aukštyje, o ne prie žemės?",
     "windenergy.faqA2": "Turbinos rotorius apima maždaug 100–180 m aukštį, kur trintis su žeme nebestabdo vėjo, todėl jis pastebimai stipresnis už 10 m vėją, kurį paprastai rodo orų programėlės. Vėjo galia proporcinga greičio kubui, todėl šis skirtumas lemiamas – dėl to šioje rodinio versijoje vėjas nuskaitomas stebulės aukštyje.",
+    "windenergy.faqA2Site": "Dabar tai {surface} 10 m aukštyje ir {hub} {height} aukštyje – koeficientas {ratio}.",
     "windenergy.faqQ3": "Ar {city} apkrovos koeficientas susietas su konkrečiu vėjo parku?",
     "windenergy.faqA3": "Ne – jis pritaiko tipinės modernios sausumos turbinos galios kreivę modeliuojamam vėjui {city}, todėl tai orientacinis apkrovos koeficientas, o ne konkrečios mašinos gamyba. Realaus parko turbinų tipas, stebulės aukštis ir vieta pakeistų skaičius, tačiau profilis ir prognozė vis tiek parodo, kada vėjas geras."
   },
@@ -966,6 +987,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "Vējš {height} rumbas augstumā netālu no {city} pašlaik ir aptuveni {hub}, kas parastu sauszemes turbīnu novieto aptuveni {cf} no tās nominālās jaudas. Vējš pieaug ar augstumu, tāpēc rumbas augstuma vējš ir spēcīgāks nekā virsmas vējš – skatiet augstāk redzamo profilu.",
     "windenergy.faqQ2": "Kāpēc tiek izmantots vējš 120 m augstumā, nevis pie zemes?",
     "windenergy.faqA2": "Turbīnas rotors aptver aptuveni 100–180 m augstumā, kur zemes berze vairs nebremzē vēju, tāpēc tas ir jūtami spēcīgāks nekā 10 m vējš, ko laikapstākļu lietotne parasti rāda. Vēja jauda pieaug proporcionāli ātruma kubam, tāpēc šī atšķirība ir izšķiroša – tāpēc šis skats nolasa vēju rumbas augstumā.",
+    "windenergy.faqA2Site": "Šobrīd tie ir {surface} 10 m augstumā pret {hub} {height} augstumā – koeficients {ratio}.",
     "windenergy.faqQ3": "Vai vietas {city} jaudas koeficients ir saistīts ar reālu vēja parku?",
     "windenergy.faqA3": "Nē – tas izmanto parastu mūsdienu sauszemes turbīnas jaudas līkni modeļa vējam vietā {city}, tāpēc tas ir orientējošs jaudas koeficients, nevis konkrētas iekārtas izstrāde. Reāla parka turbīnas tips, rumbas augstums un izvietojums mainītu skaitļus, taču profils un prognoze joprojām parāda, kad vējš ir labs."
   },
@@ -1010,6 +1032,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "Tuul {height} rummukõrgusel asukoha {city} lähedal on praegu umbes {hub}, mis viib üldise maismaaturbiini ligikaudu {cf} tasemele oma nimivõimsusest. Tuul tugevneb kõrgusega, seega on rummukõrguse tuul tugevam kui maapinna tuul – vaata ülalolevat profiili.",
     "windenergy.faqQ2": "Miks kasutatakse tuult 120 m kõrgusel, mitte maapinnal?",
     "windenergy.faqA2": "Turbiini rootor pühib umbes 100–180 m kõrgusel, kus maapinna hõõrdumine tuult enam ei aeglusta, mistõttu on see märgatavalt tugevam kui 10 m tuul, mida ilmarakendus tavaliselt näitab. Tuule võimsus kasvab kiiruse kuubis, seega on see erinevus otsustav – seepärast loeb see vaade tuult rummukõrgusel.",
+    "windenergy.faqA2Site": "Praegu on see {surface} 10 m kõrgusel ja {hub} kõrgusel {height} – kordaja {ratio}.",
     "windenergy.faqQ3": "Kas asukoha {city} võimsustegur on seotud reaalse tuulepargiga?",
     "windenergy.faqA3": "Ei – see rakendab üldise kaasaegse maismaaturbiini võimsuskõverat mudeltuulele asukohas {city}, seega on tegemist soovitusliku võimsusteguriga, mitte konkreetse masina väljundiga. Reaalse pargi turbiinitüüp, rummukõrgus ja paigutus muudaksid numbreid, kuid profiil ja prognoos näitavad ikkagi, millal tuul on hea."
   },
@@ -1054,6 +1077,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "El vent a {height} d'alçada de la boixa prop de {city} és actualment d'uns {hub}, cosa que situa un aerogenerador terrestre genèric al voltant del {cf} de la seva potència nominal. El vent augmenta amb l'alçada, de manera que el vent a l'alçada de la boixa és més fort que el de superfície — consulta el perfil de dalt.",
     "windenergy.faqQ2": "Per què s'usa el vent a 120 m en lloc del vent arran de terra?",
     "windenergy.faqA2": "El rotor d'un aerogenerador escombra aproximadament de 100 a 180 m d'alçada, on el fregament amb el terra ja no frena el vent, de manera que és força més fort que el vent a 10 m que una aplicació del temps sol mostrar. La potència eòlica varia amb el cub de la velocitat, així que aquesta diferència és decisiva — i per això aquesta vista llegeix el vent a l'alçada de la boixa.",
+    "windenergy.faqA2Site": "A {city} aquesta diferència és ara de {surface} a 10 m davant {hub} a {height} — un factor de {ratio}.",
     "windenergy.faqQ3": "El factor de capacitat de {city} està lligat a un parc eòlic real?",
     "windenergy.faqA3": "No — aplica la corba de potència d'un aerogenerador terrestre modern genèric al vent modelitzat a {city}, de manera que és un factor de capacitat orientatiu i no la generació d'una màquina concreta. El tipus d'aerogenerador, l'alçada de la boixa i la ubicació d'un parc real desplaçarien les xifres, però el perfil i la previsió segueixen mostrant quan el vent és favorable."
   },
@@ -1098,6 +1122,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "Vindurinn í {height} nafhæð nálægt {city} er núna um það bil {hub}, sem setur almenna landvindmyllu í um það bil {cf} af nafnafli sínu. Vindurinn eykst með hæð, svo vindur í nafhæð er sterkari en yfirborðsvindurinn – sjá sniðið að ofan.",
     "windenergy.faqQ2": "Hvers vegna er vindurinn í 120 m notaður í stað þess við jörðu?",
     "windenergy.faqA2": "Spaðar vindmyllu sópa um það bil 100–180 m upp, þar sem núningur við jörðu hægir ekki lengur á vindinum, svo hann er umtalsvert sterkari en 10 m vindurinn sem veðurapp sýnir venjulega. Vindafl vex með þriðja veldi hraðans, svo sá munur er afgerandi – þess vegna les þessi sýn vindinn í nafhæð.",
+    "windenergy.faqA2Site": "Núna eru það {surface} í 10 m á móti {hub} í {height} – stuðull {ratio}.",
     "windenergy.faqQ3": "Er nýtingarstuðullinn fyrir {city} tengdur raunverulegum vindorkugarði?",
     "windenergy.faqA3": "Nei – hann beitir almennum aflferli nútíma landvindmyllu á líkanvindinn við {city}, svo hann er nýtingarstuðull til viðmiðunar frekar en afköst tiltekinnar vélar. Gerð vindmyllu, nafhæð og staðsetning raunverulegs garðs myndu breyta tölunum, en sniðið og spáin sýna samt hvenær vindurinn er góður."
   },
@@ -1142,6 +1167,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "{city} yakınında {height} göbek yüksekliğindeki rüzgâr şu anda yaklaşık {hub} olup, bu da tipik bir kara türbinini anma gücünün kabaca {cf} kadarına getirir. Rüzgâr yükseklikle artar, bu nedenle göbek yüksekliğindeki rüzgâr yer rüzgârından daha güçlüdür – yukarıdaki profile bakın.",
     "windenergy.faqQ2": "Neden yer yerine 120 m'deki rüzgâr kullanılıyor?",
     "windenergy.faqA2": "Bir türbinin rotoru kabaca 100–180 m yükseğe kadar süpürür; burada yer sürtünmesi rüzgârı artık yavaşlatmaz, bu yüzden rüzgâr bir hava durumu uygulamasının genellikle gösterdiği 10 m rüzgârından belirgin biçimde güçlüdür. Rüzgâr gücü hızın küpüyle ölçeklenir, dolayısıyla bu fark belirleyicidir – bu görünümün rüzgârı göbek yüksekliğinde okumasının nedeni de budur.",
+    "windenergy.faqA2Site": "Şu anda 10 m'de {surface}, {height} yükseklikte {hub} – {ratio} kat fark.",
     "windenergy.faqQ3": "{city} için kapasite faktörü gerçek bir rüzgâr santraline mi bağlı?",
     "windenergy.faqA3": "Hayır – {city} için model rüzgârına tipik bir modern kara türbini güç eğrisi uygular, dolayısıyla belirli bir makinenin çıkışı değil, gösterge niteliğinde bir kapasite faktörüdür. Gerçek bir santralin türbin tipi, göbek yüksekliği ve konumlandırması sayıları değiştirir, ancak profil ve görünüm rüzgârın ne zaman iyi olduğunu yine de gösterir."
   },
@@ -1186,6 +1212,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "تبلغ الرياح عند ارتفاع المحور {height} قرب {city} حاليًا نحو {hub}، ما يضع توربينًا بريًا نموذجيًا عند نحو {cf} من قدرته الاسمية. تزداد الرياح مع الارتفاع، لذا فالرياح عند ارتفاع المحور أقوى من رياح السطح — انظر المقطع أعلاه.",
     "windenergy.faqQ2": "لماذا تُستخدم الرياح عند 120 m بدلًا من مستوى الأرض؟",
     "windenergy.faqA2": "يمسح دوّار التوربين نحو 100–180 m ارتفاعًا، حيث لم يعد احتكاك الأرض يُبطئ الرياح، فتكون أقوى بوضوح من رياح 10 m التي يعرضها تطبيق الطقس عادةً. تتناسب قدرة الرياح مع مكعّب السرعة، لذا فهذا الفرق حاسم — ولهذا يقرأ هذا العرض الرياح عند ارتفاع المحور.",
+    "windenergy.faqA2Site": "الفارق الآن هنا {surface} على ارتفاع 10 م مقابل {hub} على {height} — بمعامل {ratio}.",
     "windenergy.faqQ3": "هل معامل القدرة لـ {city} مرتبط بمزرعة رياح حقيقية؟",
     "windenergy.faqA3": "لا — فهو يطبّق منحنى قدرة توربين بري حديث نموذجي على رياح النموذج في {city}، فهو معامل قدرة استرشادي وليس ناتج آلة بعينها. سيؤدي نوع توربين مزرعة حقيقية وارتفاع محورها وموقعها إلى تغيير الأرقام، لكن المقطع والتوقعات يبيّنان متى تكون الرياح جيدة."
   },
@@ -1230,6 +1257,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "باد در ارتفاع توپی {height} نزدیک {city} اکنون حدود {hub} است که یک توربین خشکی معمولی را تقریباً در {cf} از توان اسمی‌اش قرار می‌دهد. باد با ارتفاع قوی‌تر می‌شود، پس باد در ارتفاع توپی از باد سطح زمین قوی‌تر است — نیم‌رخ بالا را ببینید.",
     "windenergy.faqQ2": "چرا باد در 120 m به‌جای سطح زمین استفاده می‌شود؟",
     "windenergy.faqA2": "روتور یک توربین حدود 100–180 m ارتفاع را می‌پیماید، جایی که اصطکاک زمین دیگر باد را کند نمی‌کند، پس به‌طور محسوسی از باد 10 m که یک برنامهٔ هواشناسی معمولاً نشان می‌دهد قوی‌تر است. توان باد با توان سوم سرعت مقیاس می‌گیرد، پس این تفاوت تعیین‌کننده است — و به همین دلیل این نما باد را در ارتفاع توپی می‌خواند.",
+    "windenergy.faqA2Site": "اکنون این اختلاف {surface} در 10 متر در برابر {hub} در {height} است — ضریب {ratio}.",
     "windenergy.faqQ3": "آیا ضریب ظرفیت برای {city} به یک مزرعهٔ بادی واقعی گره خورده است؟",
     "windenergy.faqA3": "خیر — این نما منحنی توان یک توربین خشکی مدرن معمولی را بر باد مدل در {city} اعمال می‌کند، پس ضریب ظرفیتی شاخص است نه خروجی یک ماشین خاص. نوع توربین، ارتفاع توپی و مکان‌یابی یک مزرعهٔ واقعی اعداد را جابه‌جا می‌کند، اما نیم‌رخ و چشم‌انداز همچنان نشان می‌دهند چه زمانی باد خوب است."
   },
@@ -1274,6 +1302,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "{city}付近のハブ高さ{height}の風は現在およそ{hub}で、標準的な陸上風車を定格出力のおよそ{cf}に位置づけます。風は高さとともに強まるため、ハブ高さの風は地表の風より強くなります。上のプロファイルをご覧ください。",
     "windenergy.faqQ2": "なぜ地表ではなく120 mの風を使うのですか？",
     "windenergy.faqA2": "風車のローターはおよそ100〜180 mの高さを掃過し、そこでは地面との摩擦が風を減速させないため、天気アプリが通常表示する10 mの風より明らかに強くなります。風力は風速の三乗に比例するため、この差は決定的です。だからこそこのビューはハブ高さの風を読み取ります。",
+    "windenergy.faqA2Site": "現在、10 mで{surface}、{height}で{hub}——{ratio}倍の差です。",
     "windenergy.faqQ3": "{city}の設備利用率は実在する風力発電所に基づいていますか？",
     "windenergy.faqA3": "いいえ：{city}のモデル風に標準的な現代の陸上風車のパワーカーブを適用したもので、特定の機種の出力ではなく目安としての設備利用率です。実際の発電所の風車の種類、ハブ高さ、立地条件によって数値は変わりますが、プロファイルと見通しは風が良好になる時期を示します。"
   },
@@ -1318,6 +1347,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "{city} 附近轮毂高度 {height} 处的风速当前约为 {hub}，使一台通用陆上风机达到其额定功率的约 {cf}。风速随高度增大，因此轮毂高度的风比地表风更强——参见上方的风廓线。",
     "windenergy.faqQ2": "为什么使用 120 m 处的风速而不是地面风速？",
     "windenergy.faqA2": "风机叶轮扫掠约 100–180 m 的高度，那里地面摩擦不再减慢风速，因此明显强于天气应用通常显示的 10 m 风速。风功率与风速的三次方成正比，因此这一差异至关重要——这正是本视图读取轮毂高度风速的原因。",
+    "windenergy.faqA2Site": "目前 10 m 处为{surface}，{height} 处为{hub}——相差 {ratio} 倍。",
     "windenergy.faqQ3": "{city} 的容量系数与真实风电场挂钩吗？",
     "windenergy.faqA3": "不——它是将通用现代陆上风机的功率曲线应用于 {city} 的模式风速，因此是一个参考性的容量系数，而非某台特定机组的输出。真实风电场的风机型号、轮毂高度与选址会改变数值，但风廓线与展望仍能显示何时风况良好。"
   },
@@ -1362,6 +1392,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "{city} 부근 허브 높이 {height}의 바람은 현재 약 {hub}로, 일반적인 육상 터빈을 정격 출력의 대략 {cf} 수준에 놓습니다. 바람은 높이에 따라 강해지므로 허브 높이의 바람은 지표 바람보다 강합니다. 위의 분포를 참고하세요.",
     "windenergy.faqQ2": "왜 지면이 아니라 120 m의 바람을 사용하나요?",
     "windenergy.faqA2": "터빈 로터는 약 100–180 m 높이를 쓸며 도는데, 그곳에서는 지면 마찰이 더 이상 바람을 늦추지 않아 날씨 앱이 보통 표시하는 10 m 바람보다 뚜렷하게 강합니다. 풍력은 풍속의 세제곱에 비례하므로 이 차이는 결정적입니다. 그래서 이 화면은 허브 높이의 바람을 읽습니다.",
+    "windenergy.faqA2Site": "지금 10 m에서는 {surface}, {height}에서는 {hub}로 {ratio}배 차이입니다.",
     "windenergy.faqQ3": "{city}의 이용률은 실제 풍력 발전 단지와 연결되어 있나요?",
     "windenergy.faqA3": "아니요. {city}의 모델 바람에 일반적인 최신 육상 터빈 출력 곡선을 적용한 것이므로, 특정 기종의 출력이 아니라 참고용 이용률입니다. 실제 단지의 터빈 종류, 허브 높이, 입지에 따라 수치는 달라지지만, 분포와 전망은 언제 바람이 좋은지를 여전히 보여줍니다."
   },
@@ -1406,6 +1437,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA1": "Gió ở độ cao trục {height} gần {city} hiện khoảng {hub}, đưa một tuabin trên bờ thông thường lên khoảng {cf} công suất định mức của nó. Gió mạnh dần theo độ cao, nên gió ở độ cao trục mạnh hơn gió mặt đất — xem trắc diện ở trên.",
     "windenergy.faqQ2": "Vì sao dùng gió ở 120 m thay vì ở mặt đất?",
     "windenergy.faqA2": "Rotor của tuabin quét khoảng 100–180 m độ cao, nơi ma sát mặt đất không còn làm chậm gió, nên gió mạnh hơn rõ rệt so với gió 10 m mà một ứng dụng thời tiết thường hiển thị. Công suất gió tỷ lệ với lập phương của tốc độ, nên khác biệt đó có tính quyết định — đó là lý do chế độ xem này đọc gió ở độ cao trục.",
+    "windenergy.faqA2Site": "Hiện tại là {surface} ở 10 m so với {hub} ở {height} — chênh {ratio} lần.",
     "windenergy.faqQ3": "Hệ số công suất cho {city} có gắn với một trang trại gió thực tế không?",
     "windenergy.faqA3": "Không — nó áp dụng đường cong công suất của một tuabin trên bờ hiện đại thông thường cho gió mô hình tại {city}, nên đây là hệ số công suất tham khảo chứ không phải công suất của một máy cụ thể. Loại tuabin, độ cao trục và cách bố trí của một trang trại thực tế sẽ làm thay đổi các con số, nhưng trắc diện và dự báo vẫn cho thấy khi nào gió tốt."
   }

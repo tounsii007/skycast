@@ -129,9 +129,13 @@ export function windSiteFacts(lang: PageLang, s: WindSite): Fact[] {
   // ── profile: the shear between 10 m and the hub
   if (isNum(s.hubWindKmh) && isNum(s.surfaceWindKmh) && s.surfaceWindKmh > 2) {
     const ratio = s.hubWindKmh / s.surfaceWindKmh;
+    // The cube law is the whole point of a hub: power goes with the CUBE of speed, so a wind
+    // 1.6x faster carries 4.1x the energy. The raw two readings belong to the FAQ answer about
+    // height (windenergy.faqA2Site) — saying them twice on one page is the mistake the
+    // comparison view was fixed for.
     const vars = {
       city: s.name, hub: kmh(s.hubWindKmh), surface: kmh(s.surfaceWindKmh),
-      height: m(s.hubHeightM), ratio: n(ratio, 1),
+      height: m(s.hubHeightM), ratio: n(ratio, 1), cube: n(ratio ** 3, 1),
     };
     if (ratio >= SHEAR_STRONG) push("shearStrong", Math.min(1, (ratio - SHEAR_STRONG) / 1.2 + 0.4), vars);
     else if (ratio <= SHEAR_WEAK) push("shearWeak", Math.min(1, (SHEAR_WEAK - ratio) / 0.3 + 0.4), vars);

@@ -136,7 +136,15 @@ export async function WindEnergy({ city, lang, slug }: { city: City; lang: PageL
 
   const faqs = [
     { q: p("faqQ1", { city: cityName }), a: p("faqA1", { city: cityName, hub: kmh(cur.hubWindKmh), height: `${data.hubHeightM} m`, cf: pct(cur.capacityFactor) }) },
-    { q: p("faqQ2"), a: p("faqA2") },
+    {
+      q: p("faqQ2"),
+      // The methodology half is the same for every site and stays so; the closing sentence is
+      // this site's own two readings. Measured 26.08.2026 this answer carried 62 words and not
+      // one placeholder — the same shape the comparison view's "how is this calculated" had.
+      a: cur.hubWindKmh != null && cur.surfaceWindKmh != null
+        ? `${p("faqA2")} ${p("faqA2Site", { city: cityName, surface: kmh(cur.surfaceWindKmh), hub: kmh(cur.hubWindKmh), height: `${data.hubHeightM} m`, ratio: fmtNum(Math.round((cur.hubWindKmh / Math.max(1, cur.surfaceWindKmh)) * 10) / 10, bcp, { maximumFractionDigits: 1 }) })}`
+        : p("faqA2"),
+    },
     { q: p("faqQ3", { city: cityName }), a: p("faqA3", { city: cityName }) },
   ];
 

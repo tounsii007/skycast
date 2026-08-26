@@ -75,6 +75,10 @@ describe("FAQ copy is natively translated in every SEO language", () => {
       // take no vars at all — the answers were the WHO ladder and an abstract note, identical
       // under every city page.
       from: "09:00", to: "16:00", maxElev: "72", eqElev: "48",
+      // /wind-energy question 2 ("why the wind at 120 m and not at the ground"): it used to take
+      // no vars either — 62 words of methodology, identical under all 60,000 city pages. It now
+      // closes with this site's own two readings and the factor between them.
+      surface: "14 km/h", ratio: "1.8",
       airport: "Frankfurt", nearClause: "", region: "Bavaria", cityLoc: "Berlin",
       // Family-specific vars: hydrology, marine, alpine, solar and air-quality answers each
       // interpolate their own measurements. Listed rather than pattern-matched so a NEW
