@@ -23,6 +23,7 @@ import { getClimateDirectCached } from "@/lib/seo/climate-cached";
 import { hasClimateData } from "@/lib/seo/climate-quality";
 import { countryCcsFromSlug } from "@/lib/seo/country-slug";
 import { compareContext } from "@/lib/seo/compare-context";
+import { compareClimateParagraph } from "@/lib/seo/compare-climate-facts";
 import { stableHash } from "@/lib/seo/stable-hash";
 import { composeMetaDesc } from "@/lib/seo/meta-description";
 import { CompareView, type CompareSide } from "@/components/seo/CompareView";
@@ -294,6 +295,17 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
   // The one thing a comparison can say that neither city page can, and that no live reading can
   // change: how the two places sit relative to each other and to the sun. See compare-context.ts.
   const compareGeometry = compareContext(inLanguage as PageLang, { name: aLoc, lat: a.lat, lon: a.lon }, { name: bLoc, lat: b.lat, lon: b.lon });
+  // …and what their thirty-year normals say about each other. The month table below already has
+  // this data; here it is READ — annual gap, continentality, where the rain sits in the year —
+  // and the two most telling facts for THIS pair are the ones that get written. Which facts those
+  // are differs from pair to pair, which is the point: see compare-climate-facts.ts.
+  const climateStory = monthly
+    ? compareClimateParagraph(
+        inLanguage as PageLang,
+        { name: aLoc, lat: a.lat, temp: monthly.aTemp, precip: monthly.aPrecip },
+        { name: bLoc, lat: b.lat, temp: monthly.bTemp, precip: monthly.bPrecip },
+      )
+    : null;
 
   return (
     <AdsAllowedProvider value={compareIndexable}>
@@ -301,9 +313,14 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
       <SetPagePlace name={a.name} countryCode={a.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       {/* Evergreen comparison geometry — distance, latitude gap, hemisphere and the seasonal
-          swing that follows from them. Server-rendered, so it is in the crawlable HTML: the
-          CompareView below is a client component whose SSR output is mostly chrome. */}
-      {compareGeometry && <p className="mb-4 px-1 text-[13px] leading-relaxed text-ink-soft">{compareGeometry}</p>}
+          swing that follows from them — followed by what the two climate normals say about each
+          other. Server-rendered, so both are in the crawlable HTML: the CompareView below is a
+          client component whose SSR output is mostly chrome. */}
+      {(compareGeometry || climateStory) && (
+        <p className="mb-4 px-1 text-[13px] leading-relaxed text-ink-soft">
+          {[compareGeometry, climateStory].filter(Boolean).join(" ")}
+        </p>
+      )}
       <CompareView a={mkSide(a, ba, sa, parentOf(a, ra))} b={mkSide(b, bb, sb, parentOf(b, rb))} countryCities={countryCities} lang={viewLang} holidayPool={holidayPool} holidayInitial={holidayInitial} monthly={monthly} />
       <FreshnessNote lang={inLanguage} />
     </>
