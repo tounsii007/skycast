@@ -23,6 +23,7 @@ import { getClimateDirectCached } from "@/lib/seo/climate-cached";
 import { hasClimateData } from "@/lib/seo/climate-quality";
 import { countryCcsFromSlug } from "@/lib/seo/country-slug";
 import { compareContext } from "@/lib/seo/compare-context";
+import { stableHash } from "@/lib/seo/stable-hash";
 import { composeMetaDesc } from "@/lib/seo/meta-description";
 import { CompareView, type CompareSide } from "@/components/seo/CompareView";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
@@ -278,11 +279,17 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
   const compareIndexable = adIndexedSlug != null && slug === adIndexedSlug;
 
   // "Urlaubsvergleiche" — the hybrid holiday-comparison strip now lives INSIDE CompareView,
-  // rendered BEFORE the FAQ. The server pre-samples a seeded 20 (crawlable, rotates per ISR
-  // bucket so Google keeps discovering the whole ≤150 pool); the client re-shuffles a fresh 20
-  // on mount so the list changes on every visit. The full pool ships so the client can resample.
+  // rendered BEFORE the FAQ. The server pre-samples a seeded 20 (crawlable); the client
+  // re-shuffles a fresh 20 on mount so the list changes on every visit. The full pool ships so
+  // the client can resample.
+  //
+  // The seed mixes the PAIR with the ISR bucket. It used to be the bucket alone, which meant
+  // every comparison rendered in the same half hour served the identical 20 links: measured live
+  // on 26.08.2026, all 123 sampled pages shipped one and the same link set — 20 identical
+  // outbound links on 30,000 URLs. Mixing in the pair keeps the per-bucket rotation (Google
+  // still discovers the whole ≤150 pool over time) while making the block differ page by page.
   const holidayPool = await holidayComparePool();
-  const holidayInitial = sampleHolidayCompare(holidayPool, 20, isrRotationSeed());
+  const holidayInitial = sampleHolidayCompare(holidayPool, 20, stableHash(slug) + isrRotationSeed());
 
   // The one thing a comparison can say that neither city page can, and that no live reading can
   // change: how the two places sit relative to each other and to the sun. See compare-context.ts.

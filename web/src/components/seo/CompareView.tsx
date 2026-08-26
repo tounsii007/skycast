@@ -30,6 +30,8 @@ import { CityPicker } from "@/components/seo/CityPicker";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { Flag } from "@/components/ui/Flag";
 import { HolidayCompareStrip } from "@/components/seo/HolidayCompareStrip";
+import { continentOf, type Continent } from "@/lib/continents";
+import { CONTINENT_CITIES, continentHeading, pairSeed, ringPick } from "@/lib/seo/compare-continent-suggest";
 import type { HolidayComparePair } from "@/lib/seo/compare-pairs";
 import type { GeoPlace } from "@/lib/types";
 import { FaqList } from "@/components/seo/FaqList";
@@ -60,58 +62,45 @@ const scoreColorOf = (s: number) => (s >= 80 ? ACCENTS.good : s >= 65 ? ACCENTS.
 
 type Better = "a" | "b" | "none";
 
-// Suggested comparisons shown at the bottom — [English city name, ISO-2]. These resolve
-// via the country-scoped compare token (<countrySlug>_<citySlug>), same as the picker.
-const EURO_SUGGESTIONS: Array<[string, string]> = [
-  ["Paris", "FR"], ["London", "GB"], ["Berlin", "DE"], ["Madrid", "ES"], ["Rome", "IT"],
-  ["Amsterdam", "NL"], ["Vienna", "AT"], ["Lisbon", "PT"], ["Prague", "CZ"], ["Barcelona", "ES"],
-  ["Copenhagen", "DK"], ["Athens", "GR"],
-  // Broader European capitals (incl. small states + Eastern Europe) so the list
-  // isn't only Western metros — canonical English names → resolvable compare tokens.
-  ["Brussels", "BE"], ["Dublin", "IE"], ["Stockholm", "SE"], ["Oslo", "NO"], ["Helsinki", "FI"],
-  ["Warsaw", "PL"], ["Budapest", "HU"], ["Bucharest", "RO"], ["Bern", "CH"], ["Luxembourg", "LU"],
-  ["Valletta", "MT"], ["Nicosia", "CY"], ["Bratislava", "SK"], ["Ljubljana", "SI"], ["Zagreb", "HR"],
-  ["Reykjavik", "IS"], ["Tallinn", "EE"], ["Riga", "LV"], ["Vilnius", "LT"], ["Moscow", "RU"], ["Kyiv", "UA"],
-];
-// Two section headers, localized via a local table (no app-i18n coverage gate), the same
-// pattern as BestWeatherRanking TITLES. `country` carries a {country} placeholder. (The former
-// World Cup 2026 host-city strip was removed post-tournament; holiday comparisons — a rotating,
-// evergreen set — now live in a server-rendered "Urlaubsvergleiche" section in CompareDetailView.)
-const SUGGEST_LABELS: Record<string, { country: string; euro: string; wc?: string }> = {
-  en: { country: "More cities in {country}", euro: "More European comparisons", wc: "World Cup 2026 host cities" },
-  de: { country: "Weitere Städte in {country}", euro: "Weitere Vergleiche in Europa", wc: "WM-Gastgeberstädte 2026" },
-  fr: { country: "Plus de villes en {country}", euro: "Autres comparaisons en Europe", wc: "Villes hôtes de la Coupe du monde 2026" },
-  es: { country: "Más ciudades en {country}", euro: "Más comparaciones en Europa", wc: "Sedes del Mundial 2026" },
-  it: { country: "Altre città in {country}", euro: "Altri confronti in Europa", wc: "Città ospitanti dei Mondiali 2026" },
-  pt: { country: "Mais cidades em {country}", euro: "Mais comparações na Europa", wc: "Cidades-sede do Mundial 2026" },
-  nl: { country: "Meer steden in {country}", euro: "Meer vergelijkingen in Europa", wc: "WK 2026-speelsteden" },
-  pl: { country: "Więcej miast – {country}", euro: "Więcej porównań w Europie", wc: "Miasta-gospodarze MŚ 2026" },
-  ru: { country: "Другие города — {country}", euro: "Другие сравнения по Европе", wc: "Города ЧМ-2026" },
-  uk: { country: "Інші міста — {country}", euro: "Інші порівняння в Європі", wc: "Міста-господарі ЧС-2026" },
-  ro: { country: "Mai multe orașe în {country}", euro: "Mai multe comparații în Europa", wc: "Orașe-gazdă Cupa Mondială 2026" },
-  el: { country: "Περισσότερες πόλεις — {country}", euro: "Περισσότερες συγκρίσεις στην Ευρώπη", wc: "Πόλεις Παγκοσμίου Κυπέλλου 2026" },
-  cs: { country: "Další města – {country}", euro: "Další srovnání v Evropě", wc: "Hostitelská města MS 2026" },
-  sk: { country: "Ďalšie mestá – {country}", euro: "Ďalšie porovnania v Európe", wc: "Hostiteľské mestá MS 2026" },
-  hu: { country: "További városok – {country}", euro: "További európai összehasonlítások", wc: "2026-os vb-helyszínek" },
-  sv: { country: "Fler städer i {country}", euro: "Fler jämförelser i Europa", wc: "VM 2026-värdstäder" },
-  da: { country: "Flere byer i {country}", euro: "Flere sammenligninger i Europa", wc: "VM 2026-værtsbyer" },
-  fi: { country: "Lisää kaupunkeja – {country}", euro: "Lisää vertailuja Euroopassa", wc: "MM 2026 -isäntäkaupungit" },
-  nb: { country: "Flere byer i {country}", euro: "Flere sammenligninger i Europa", wc: "VM 2026-vertsbyer" },
-  bg: { country: "Още градове – {country}", euro: "Още сравнения в Европа", wc: "Домакини на Световното 2026" },
-  hr: { country: "Više gradova – {country}", euro: "Više usporedbi u Europi", wc: "Domaćini SP-a 2026." },
-  sl: { country: "Več mest – {country}", euro: "Več primerjav v Evropi", wc: "Gostiteljska mesta SP 2026" },
-  lt: { country: "Daugiau miestų – {country}", euro: "Daugiau palyginimų Europoje", wc: "2026 m. PČ miestai" },
-  lv: { country: "Vairāk pilsētu – {country}", euro: "Vairāk salīdzinājumu Eiropā", wc: "2026. gada PK pilsētas" },
-  et: { country: "Veel linnu – {country}", euro: "Veel võrdlusi Euroopas", wc: "2026. aasta MM-i linnad" },
-  ca: { country: "Més ciutats a {country}", euro: "Més comparacions a Europa", wc: "Seus del Mundial 2026" },
-  is: { country: "Fleiri borgir – {country}", euro: "Fleiri samanburðir í Evrópu", wc: "Gestgjafaborgir HM 2026" },
-  tr: { country: "{country} şehirleri", euro: "Avrupa'da daha fazla karşılaştırma", wc: "2026 Dünya Kupası ev sahibi şehirleri" },
-  ar: { country: "مزيد من المدن — {country}", euro: "مزيد من المقارنات في أوروبا", wc: "مدن كأس العالم 2026" },
-  fa: { country: "شهرهای بیشتر — {country}", euro: "مقایسه‌های بیشتر در اروپا", wc: "شهرهای میزبان جام جهانی 2026" },
-  ja: { country: "{country}の他の都市", euro: "ヨーロッパの他の比較", wc: "2026年ワールドカップ開催都市" },
-  zh: { country: "{country}的更多城市", euro: "更多欧洲对比", wc: "2026 世界杯主办城市" },
-  ko: { country: "{country}의 다른 도시", euro: "유럽의 다른 비교", wc: "2026 월드컵 개최 도시" },
-  vi: { country: "Thêm thành phố ở {country}", euro: "Thêm so sánh ở châu Âu", wc: "Các thành phố đăng cai World Cup 2026" },
+// Heading for the "more cities in <country>" suggestion block, localized via a local table (no
+// app-i18n coverage gate), the same pattern as BestWeatherRanking TITLES. The continent blocks
+// below it carry their own headings + pools in lib/seo/compare-continent-suggest — a fixed
+// Europe-only list used to be rendered there, on every pair on earth.
+const SUGGEST_LABELS: Record<string, { country: string }> = {
+  en: { country: "More cities in {country}" },
+  de: { country: "Weitere Städte in {country}" },
+  fr: { country: "Plus de villes en {country}" },
+  es: { country: "Más ciudades en {country}" },
+  it: { country: "Altre città in {country}" },
+  pt: { country: "Mais cidades em {country}" },
+  nl: { country: "Meer steden in {country}" },
+  pl: { country: "Więcej miast – {country}" },
+  ru: { country: "Другие города — {country}" },
+  uk: { country: "Інші міста — {country}" },
+  ro: { country: "Mai multe orașe în {country}" },
+  el: { country: "Περισσότερες πόλεις — {country}" },
+  cs: { country: "Další města – {country}" },
+  sk: { country: "Ďalšie mestá – {country}" },
+  hu: { country: "További városok – {country}" },
+  sv: { country: "Fler städer i {country}" },
+  da: { country: "Flere byer i {country}" },
+  fi: { country: "Lisää kaupunkeja – {country}" },
+  nb: { country: "Flere byer i {country}" },
+  bg: { country: "Още градове – {country}" },
+  hr: { country: "Više gradova – {country}" },
+  sl: { country: "Več mest – {country}" },
+  lt: { country: "Daugiau miestų – {country}" },
+  lv: { country: "Vairāk pilsētu – {country}" },
+  et: { country: "Veel linnu – {country}" },
+  ca: { country: "Més ciutats a {country}" },
+  is: { country: "Fleiri borgir – {country}" },
+  tr: { country: "{country} şehirleri" },
+  ar: { country: "مزيد من المدن — {country}" },
+  fa: { country: "شهرهای بیشتر — {country}" },
+  ja: { country: "{country}の他の都市" },
+  zh: { country: "{country}的更多城市" },
+  ko: { country: "{country}의 다른 도시" },
+  vi: { country: "Thêm thành phố ở {country}" },
 };
 
 // Local 30-locale labels for the share button + copied feedback (avoids a new
@@ -467,11 +456,13 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
       {/* Ad — after the side-by-side comparison block, before the suggestions. */}
       <AdBanner />
 
-      {/* Suggested comparisons: the primary city's own country (major cities, population-
-          ranked) FIRST, then other European cities + the 2026 World Cup host cities. Each
-          links to the country-scoped compare route. The current two cities are always
-          skipped, and a city shown in the country list is NOT repeated in the Europe / WC
-          lists (so e.g. Berlin appears once, under Germany). */}
+      {/* Suggested comparisons: the primary city's own country (major cities, population-ranked)
+          FIRST, then one block per CONTINENT the pair touches — A's, plus B's when the two sit on
+          different ones, so a Berlin–Bangkok page offers both Europe and Asia. Each links to the
+          country-scoped compare route. The current two cities are always skipped, and a city
+          shown in the country list is NOT repeated below (so Berlin appears once, under Germany).
+          Which slice of a continent pool is shown rotates with the pair hash — a fixed slice is
+          what left 82 of 123 sampled pages with a byte-identical 33-city list. */}
       {(() => {
         const labels = SUGGEST_LABELS[code] ?? SUGGEST_LABELS.en;
         const aTok = tok(a.name, a.countryCode);
@@ -495,6 +486,13 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
         };
         const countryPills = countryCities.map(([n, c]) => pill(n, c)).filter(Boolean);
         const countryLabel = interp(labels.country, { country: localizedCountry(a.countryCode, code, a.country) });
+        const contA = continentOf(a.countryCode);
+        const contB = continentOf(b.countryCode);
+        const continents: Continent[] = contA === contB ? [contA] : [contA, contB];
+        // One wide block for a same-continent pair, two narrower ones for a cross-continent pair,
+        // so the page keeps roughly the link count it had rather than doubling it.
+        const perBlock = continents.length === 1 ? 30 : 16;
+        const seed = pairSeed(aTok, bTok);
         return (
           <>
             {countryPills.length > 0 && (
@@ -506,13 +504,25 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
                 <div className="mt-3 flex flex-wrap gap-2">{countryPills}</div>
               </section>
             )}
-            <section className="rounded-3xl glass p-5" aria-label={labels.euro}>
-              <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
-                <Globe2 className="size-4 shrink-0 text-brand" aria-hidden="true" />
-                {labels.euro}
-              </h2>
-              <div className="mt-3 flex flex-wrap gap-2">{EURO_SUGGESTIONS.map(([n, c]) => pill(n, c, true))}</div>
-            </section>
+            {continents.map((cont, i) => {
+              const heading = continentHeading(code, cont);
+              // Over-draw, then trim: `pill` drops the two compared cities and anything the
+              // country block already showed, so a plain slice would come back short.
+              const pills = ringPick(CONTINENT_CITIES[cont], perBlock + 6, seed + i * 7919)
+                .map(([n, c]) => pill(n, c, true))
+                .filter(Boolean)
+                .slice(0, perBlock);
+              if (pills.length === 0) return null;
+              return (
+                <section key={cont} className="rounded-3xl glass p-5" aria-label={heading}>
+                  <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
+                    <Globe2 className="size-4 shrink-0 text-brand" aria-hidden="true" />
+                    {heading}
+                  </h2>
+                  <div className="mt-3 flex flex-wrap gap-2">{pills}</div>
+                </section>
+              );
+            })}
           </>
         );
       })()}

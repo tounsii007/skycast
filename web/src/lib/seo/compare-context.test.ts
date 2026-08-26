@@ -2,7 +2,7 @@
 // URLs — ~1.02 M pages with the language twins — and, measured live on 21.08.2026, carried EIGHT
 // words that were unique to a given pair once the live numbers were set aside.
 import { describe, it, expect } from "vitest";
-import { compareContext, distanceKm, daylightSwingHours, SAME_LATITUDE_DEG } from "./compare-context";
+import { compareContext, distanceKm, daylightSwingHours, SAME_LATITUDE_DEG, type ComparePlace } from "./compare-context";
 import { COMPARE_CONTEXT_DATA } from "./compare-context-locales";
 import { TRANSLATION_LANGS } from "./i18n-seo";
 
@@ -70,6 +70,44 @@ describe("compare geometry", () => {
     expect(iBerlin).toBeGreaterThanOrEqual(0);
     expect(iPalma).toBeLessThan(iBerlin);
     expect(t).toContain(daylightSwingHours(PALMA.lat).toFixed(1));
+  });
+
+  it("never claims the pole-nearer place gets the higher solstice sun", () => {
+    // "…climbs to {nearMaxElev}° over {near} but only {farMaxElev}° over {far}" is only true
+    // while the equator-nearer place IS the sunnier one at noon. Max noon elevation is
+    // 90 − |lat − 23.44| — it peaks AT the tropic, not at the equator — so between the tropics
+    // the claim inverts. Measured live on 26.08.2026: 8 of 43 sampled pages read
+    // "climbs to 72° over Abidjan but only 88° over Taipei".
+    const BUT_ONLY = /(\d+)°[^0-9]*?\b(?:but only|aber nur)\b[^0-9]*?(\d+)°/;
+    const inverted: string[] = [];
+    const check = (a: ComparePlace, b: ComparePlace) => {
+      const t = compareContext("en", a, b);
+      const m = t && BUT_ONLY.exec(t);
+      if (m && Number(m[1]) <= Number(m[2])) inverted.push(t!);
+    };
+    check({ name: "Abidjan", lat: 5.35, lon: -4.02 }, { name: "Taipei", lat: 25.03, lon: 121.57 });
+    check({ name: "Singapore", lat: 1.35, lon: 103.82 }, { name: "Laayoune", lat: 27.15, lon: -13.2 });
+    // …and a sweep, so a future variant cannot reintroduce the same class of claim.
+    for (let la = -60; la <= 60; la += 3) {
+      for (let lb = -60; lb <= 60; lb += 3) {
+        check({ name: `A${la}`, lat: la, lon: 0 }, { name: `B${lb}`, lat: lb, lon: 40 });
+      }
+    }
+    expect(inverted.slice(0, 3)).toEqual([]);
+  });
+
+  it("still renders a paragraph for the pairs that variant is withheld from", () => {
+    // Withholding a variant must never blank the block — the fallback is variant 0.
+    for (const [a, b] of [
+      [{ name: "Abidjan", lat: 5.35, lon: -4.02 }, { name: "Taipei", lat: 25.03, lon: 121.57 }],
+      [{ name: "Bamako", lat: 12.65, lon: -8 }, { name: "Xiamen", lat: 24.48, lon: 118.09 }],
+    ] as [ComparePlace, ComparePlace][]) {
+      const t = compareContext("en", a, b);
+      expect(t, `${a.name} vs ${b.name}`).toBeTruthy();
+      expect(t!.length).toBeGreaterThan(80);
+      expect(t).toContain(a.name);
+      expect(t).toContain(b.name);
+    }
   });
 
   it("is stable for a pair and differs between pairs", () => {

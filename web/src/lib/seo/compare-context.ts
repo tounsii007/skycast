@@ -25,6 +25,7 @@ import { localizedLatitude } from "./city-page-locales";
 import { BCP47, type PageLang } from "./i18n-seo";
 import { latinNumber } from "./latin-number";
 import { COMPARE_CONTEXT_DATA } from "./compare-context-locales";
+import { stableHash } from "./stable-hash";
 
 export interface CompareContextDict {
   /** Opposite hemispheres. Placeholders: {a} {b} {km}. */
@@ -38,6 +39,35 @@ export interface CompareContextDict {
 
 /** Below this latitude difference the two places are treated as sharing a sun. */
 export const SAME_LATITUDE_DEG = 2;
+
+/** The pair facts a variant's precondition may inspect. */
+export interface GeoFacts {
+  /** Highest midday sun over the equator-nearer place, in degrees. */
+  nearMaxElev: number;
+  /** Highest midday sun over the pole-nearer place, in degrees. */
+  farMaxElev: number;
+}
+
+/**
+ * Preconditions, one per variant, in the SAME ORDER as the locale arrays. A variant whose
+ * precondition fails is not eligible for that pair — its sentence would be FALSE, not merely
+ * dull, and a false sentence is worse than a repeated one.
+ *
+ * Variant 0 of every case must stay unconditional: it is the fallback when nothing else is
+ * eligible (`compare-context.test.ts` asserts this).
+ *
+ * The one real precondition so far: latitudeGap's second variant asserts that the equator-nearer
+ * place sees the HIGHER solstice sun ("climbs to {nearMaxElev}° over {near} but only
+ * {farMaxElev}° over {far}"). Between the tropics that is false — max noon elevation is
+ * 90 − |lat − 23.44|, which PEAKS at the tropic rather than at the equator, so a place at 5°
+ * sees a lower solstice sun than one at 25°. Measured live on 26.08.2026, 8 of the 43 sampled
+ * pages carrying this variant read "climbs to 72° over Abidjan but only 88° over Taipei".
+ */
+const VARIANT_GUARDS: Record<keyof CompareContextDict, ReadonlyArray<(f: GeoFacts) => boolean>> = {
+  oppositeHemisphere: [() => true, () => true],
+  sameLatitude: [() => true, () => true],
+  latitudeGap: [() => true, (f) => f.nearMaxElev > f.farMaxElev],
+};
 
 const RAD = Math.PI / 180;
 const EARTH_KM = 6371;
@@ -55,12 +85,6 @@ export function distanceKm(aLat: number, aLon: number, bLat: number, bLon: numbe
 export function daylightSwingHours(lat: number): number {
   const g = sunGeometry(lat);
   return g.maxDaylightHours - g.minDaylightHours;
-}
-
-function hash(s: string): number {
-  let h = 0;
-  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
-  return h;
 }
 
 /** Latin-digit number formatter for `lang` — cached; see latin-number.ts. */
@@ -88,6 +112,10 @@ export function compareContext(lang: PageLang, a: ComparePlace, b: ComparePlace)
   const latDiff = Math.abs(a.lat - b.lat);
   // "Near" is the one closer to the equator — the one with the smaller seasonal swing.
   const [near, far] = Math.abs(a.lat) <= Math.abs(b.lat) ? [a, b] : [b, a];
+  const facts: GeoFacts = {
+    nearMaxElev: sunGeometry(near.lat).maxNoonElevation,
+    farMaxElev: sunGeometry(far.lat).maxNoonElevation,
+  };
   const vars: Record<string, string> = {
     a: a.name,
     b: b.name,
@@ -97,8 +125,8 @@ export function compareContext(lang: PageLang, a: ComparePlace, b: ComparePlace)
     latDiff: num(lang, latDiff, 1),
     nearSwing: num(lang, daylightSwingHours(near.lat), 1),
     farSwing: num(lang, daylightSwingHours(far.lat), 1),
-    nearMaxElev: num(lang, Math.round(sunGeometry(near.lat).maxNoonElevation), 0),
-    farMaxElev: num(lang, Math.round(sunGeometry(far.lat).maxNoonElevation), 0),
+    nearMaxElev: num(lang, Math.round(facts.nearMaxElev), 0),
+    farMaxElev: num(lang, Math.round(facts.farMaxElev), 0),
     nearLat: localizedLatitude(lang, near.lat),
     farLat: localizedLatitude(lang, far.lat),
   };
@@ -106,6 +134,16 @@ export function compareContext(lang: PageLang, a: ComparePlace, b: ComparePlace)
   // The equator counts as neither hemisphere for this purpose: a place AT 0° shares its sun with
   // both sides, so "opposite hemispheres" would be a strange thing to tell a reader.
   const opposite = a.lat * b.lat < 0 && Math.min(Math.abs(a.lat), Math.abs(b.lat)) >= 1;
-  const pool = opposite ? d.oppositeHemisphere : latDiff < SAME_LATITUDE_DEG ? d.sameLatitude : d.latitudeGap;
-  return fill(pool[hash(`${a.name}|${b.name}`) % pool.length], vars);
+  const key: keyof CompareContextDict = opposite
+    ? "oppositeHemisphere"
+    : latDiff < SAME_LATITUDE_DEG
+      ? "sameLatitude"
+      : "latitudeGap";
+  const pool = d[key];
+  const guards = VARIANT_GUARDS[key];
+  // Choose only among the variants whose sentence is TRUE for this pair. The hash still runs over
+  // the eligible set, so neighbouring pairs keep opening differently wherever both variants hold.
+  const eligible = pool.filter((_, i) => (guards[i] ?? (() => true))(facts));
+  const choices = eligible.length > 0 ? eligible : [pool[0]];
+  return fill(choices[stableHash(a.name, b.name) % choices.length], vars);
 }
