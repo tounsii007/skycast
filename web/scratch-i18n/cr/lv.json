@@ -133,7 +133,7 @@
   "fromLabel": "no {v}",
   "agreeLabel": "{n} no {m} modeļiem saskan par virzienu",
   "howTitle": "Kā šie skaitļi tiek aprēķināti",
-  "howBody": "Pilsētai {city} tiek iegūti divi 30 gadu logi no Open-Meteo detalizētajiem CMIP6 klimata modeļiem ({models}) ar aptuveni 20 km izšķirtspēju: bāzes periods {b1}–{b2} un projekcija {f1}–{f2}. Katrs rādītājs tiek aprēķināts par katru gadu un vidējots pa tā logu{consensus} – sliekšņa dienu skaits atbilst standarta ETCCDI definīcijām („karstā diena” ir diennakts maksimums 30 °C vai vairāk, „tropiskā nakts” – diennakts minimums 20 °C vai vairāk), bet dzesēšanas / apkures pieprasījums izmanto grāddienas ap 18 °C bāzi. Klimata projekcija ir ticams scenārijs, nevis prognoze: uztveriet katras pārmaiņas virzienu un relatīvo stiprumu kā signālu, nevis precīzo skaitli.",
+  "howBody": "Pilsētai {city} tiek iegūti divi 30 gadu logi no Open-Meteo detalizētajiem CMIP6 klimata modeļiem ({models}) ar aptuveni 20 km izšķirtspēju: bāzes periods {b1}–{b2} un projekcija {f1}–{f2}. Katrs rādītājs tiek aprēķināts par katru gadu un vidējots pa tā logu{consensus} – sliekšņa dienu skaits atbilst standarta ETCCDI definīcijām („karstā diena“ ir diennakts maksimums 30 °C vai vairāk, „tropiskā nakts“ – diennakts minimums 20 °C vai vairāk), bet dzesēšanas / apkures pieprasījums izmanto grāddienas ap 18 °C bāzi. Klimata projekcija ir ticams scenārijs, nevis prognoze: uztveriet katras pārmaiņas virzienu un relatīvo stiprumu kā signālu, nevis precīzo skaitli.",
   "howConsensus": ", pēc tam vidējots pa modeļiem, veidojot konsensu",
   "moreTitle": "Vairāk par {city}",
   "linkForecast": "Laika prognoze",

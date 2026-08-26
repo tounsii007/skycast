@@ -1,4 +1,10 @@
 {
+ "albuquerque-balloon-fiesta": {
+  "context": "每年10月在Balloon Fiesta Park举行，为期九天，数百只热气球集体升空；借助由上下相反气流叠加形成的“Albuquerque Box”现象，飞行员得以驾驶热气球飞回起飞点附近。"
+ },
+ "athens-marathon": {
+  "context": "被称为“正宗马拉松”，每年11月沿着从马拉松镇到雅典大理石帕纳辛奈科体育场的原始马拉松路线举行。"
+ },
  "dubai-jazz-festival": {
   "context": "音乐节于2003年首次举办，主要在露天的迪拜媒体城露天剧场进行，曾有一段时间移至迪拜节日城；它早已超越爵士乐，连续数晚呈现流行、摇滚与灵魂乐的重量级歌手。"
  },
@@ -224,5 +230,45 @@
  },
  "formula-1-belgium": {
   "blurb": "在斯帕-弗朗科尔尚举办的比利时大奖赛，以赛道飞快、骤雨突至而闻名"
+ },
+ "kentucky-derby": {
+  "blurb": "被誉为“体育界最激动人心的两分钟”——在丘吉尔园马场举行的“玫瑰之赛”",
+  "context": "这项赛事于1875年首次举办，每年5月的第一个星期六在Churchill Downs进行，是供三岁纯血马参加的1¼英里比赛，昵称为“玫瑰之赛”（Run for the Roses）。"
+ },
+ "ksour-festival-tataouine": {
+  "context": "音乐节在突尼斯极南的Tataouine地区举办，在那些启发了《Star Wars》星球名“Tatooine”的山顶要塞式粮仓(ksour)之间，颂扬撒哈拉与Amazigh文化遗产。"
+ },
+ "liege-bastogne-liege": {
+  "blurb": "被称为“La Doyenne”（元老）的最古老“纪念碑”大赛——多山的阿登经典赛，常常寒冷潮湿",
+  "context": "绰号“La Doyenne”，是自行车运动历史最悠久的“纪念碑”赛事，每年4月从Liège到Bastogne往返、多丘陵的阿登经典赛。"
+ },
+ "mardi-gras-new-orleans": {
+  "context": "这是新奥尔良狂欢节季的高潮，各krewe组织的游行与舞会一路推向“肥美星期二”（圣灰星期三的前一天），因此其日期每年随复活节而变动。"
+ },
+ "mawazine": {
+  "blurb": "世界最大的音乐节之一，以“世界节奏”为主题，遍及拉巴特"
+ },
+ "obon-japan": {
+  "context": "8月16日盂兰盆节收尾之际，晚八点起在京都四周的山坡上依次点燃五处篝火：其中两处摆成“大”字，另有“妙”“法”二字、一艘船与一座鸟居，送归来访的亡灵。"
+ },
+ "paris-nice": {
+  "blurb": "“奔向太阳之赛”，一场为期一周、从巴黎大区通往蔚蓝海岸的多段赛",
+  "context": "3月从Paris大区南下前往Côte d'Azur的Nice、为期一周的分段赛，绰号“奔向太阳之赛”。"
+ },
+ "paris-roubaix": {
+  "blurb": "“北方地狱”——通往鲁贝赛车场的残酷石板路，视当天天气或尘土或泥泞",
+  "context": "每年4月骑向Roubaix赛车场的一日石板路经典赛，因残酷的pavé石块路段而得名“北方地狱”。"
+ },
+ "parookaville": {
+  "blurb": "荷兰边境韦策机场上一座庞大的电子音乐节暨“城市”"
+ },
+ "primavera-habana": {
+  "context": "这个国际电子原声音乐节由作曲家 Juan Blanco 于1981年创办，最初名为“Primavera en Varadero”，后来迁往首都，如今每两年一次在哈瓦那的音乐厅内举办。"
+ },
+ "smukfest": {
+  "context": "素有“丹麦最美音乐节”之称，每年8月在斯坎讷堡的山毛榉林中举办。"
+ },
+ "tour-of-flanders": {
+  "context": "Ronde van Vlaanderen是每年4月初在弗拉芒阿登地区陡峭的坡道（bergs）上举行、终点设在Oudenaarde的石板路自行车“纪念碑”赛事。"
  }
 }

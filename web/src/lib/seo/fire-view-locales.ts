@@ -162,7 +162,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
         "a": "Nee. Het is een modelrichtlijn afgeleid van de voorspellingsgegevens van Open-Meteo om je te helpen de omstandigheden rond natuurbrandgevaar te begrijpen. Officiële klasseringen en verboden rond natuurbrandgevaar komen van nationale instanties (bijvoorbeeld een brandweerdienst of een bosbeheersautoriteit) en hebben altijd voorrang. Neem nooit beslissingen over veiligheid of stoken op basis van deze pagina alleen."
       },
       {
-        "q": "Waarom zijn «dagen zonder regen» zo belangrijk?",
+        "q": "Waarom zijn “dagen zonder regen” zo belangrijk?",
         "a": "De vochtigheid van de brandstof bepaalt of de vegetatie ontvlamt en het vuur voortdraagt. Een lange droge periode droogt gras, struikgewas en strooisel uit, ongeacht het weer van de dag, zodat het gevaar blijft stijgen zelfs op een windstille dag – daarom draagt de index de droogte (dagen zonder regen) mee door het hele vooruitzicht."
       }
     ]
@@ -294,7 +294,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
         "a": "Nu. Este o îndrumare de model derivată din datele de prognoză Open-Meteo pentru a te ajuta să înțelegi condițiile meteo pentru incendii. Clasificările și interdicțiile oficiale privind pericolul de incendiu provin de la agențiile naționale (de exemplu, un serviciu de pompieri sau o autoritate forestieră) și au întotdeauna prioritate. Nu lua niciodată decizii de siguranță sau de ardere doar pe baza acestei pagini."
       },
       {
-        "q": "De ce contează atât de mult «zilele fără ploaie»?",
+        "q": "De ce contează atât de mult „zilele fără ploaie”?",
         "a": "Umiditatea combustibilului este cea care decide dacă vegetația se aprinde și propagă focul. O perioadă lungă de secetă usucă iarba, tufișurile și așternutul vegetal indiferent de vremea zilei, așa că pericolul continuă să crească chiar și într-o zi liniștită — de aceea indicele poartă uscăciunea (zilele fără ploaie) mai departe de-a lungul prognozei."
       }
     ]

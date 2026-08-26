@@ -2,11 +2,29 @@
  "abu-simbel-sun-festival": {
   "context": "Umbes 22. veebruaril ja 22. oktoobril valgustab päikese joondus Ramses II ja kahe jumala kujusid, jättes varju allilmaga seotud Ptahi; templid viidi 1960. aastatel ümber, et pääseda Nasseri järve eest."
  },
+ "bahrain-music-festival": {
+  "context": "Õhtused kontserdid toimuvad Manama saalides, ennekõike 2012. aastal Bahreini rahvusmuuseumi kõrvale avatud rahvusteatris, mille suurde saali mahub 1001 kuulajat – viide „Tuhandele ja ühele ööle“."
+ },
+ "balad-beast": {
+  "context": "Festival võtab enda alla Al-Baladi kitsad tänavad ja sisehoovid – Jeddah vanalinna, mille UNESCO kandis 2014. aastal nimistusse nimega „Ajalooline Jeddah, Mekasse viiv värav“ ja kus korallkivist majade küljes on nikerdatud puidust roshan-rõdud."
+ },
  "blues-n-jazz-rallye": {
   "context": "Suur bluusi- ja džässitänavafestival, mis toimub Luksemburgi linna Grundi ja Clauseni kvartalites."
  },
  "cap-roig-festival": {
   "context": "Kontserdid täidavad vabaõhulava Cap Roigi botaanikaaias – kaljuservale rajatud Vahemere-taimede valduses, mis avaneb mere poole Palafrugelli lähedal Costa Braval."
+ },
+ "cape-town-jazz-festival": {
+  "blurb": "„Aafrika uhkeim kokkutulek“ – suur džässifestival Kaplinnas"
+ },
+ "carnaval-de-cajamarca": {
+  "blurb": "„Peruu suurim karneval“ – coplad, muusika ja tants Andide linnas Cajamarcas"
+ },
+ "christmas-market-strasbourg": {
+  "blurb": "„jõulude pealinn“ – üks Euroopa vanimaid jõuluturge, mida on peetud 1570. aastast"
+ },
+ "cologne-carnival": {
+  "blurb": "Saksamaa suurim tänavakarneval – „viies aastaaeg“ jõuab Kölnis haripunkti karnevalipäevil"
  },
  "dougga-festival": {
   "context": "Thugga Rooma teatris – UNESCO maailmapärandi arheoloogiapaigas Loode-Tuneesia nisupõldude keskel – toimuv suveprogramm põimib klassikalise muusika kontserdid Tuneesia repertuaariga."
@@ -53,11 +71,23 @@
  "formula-1-hungary": {
   "context": "Ungari suur auhinnasõit on alates 1986. aastast toimunud kitsal ja käänulisel Hungaroringi rajal Mogyoródi lähedal Budapestist kirdes ning on sageli vormel 1 hooaja kuumim etapp."
  },
+ "formula-1-monza": {
+  "blurb": "Itaalia GP Monzas – „kiiruse templis“, vormel 1 kiireimal ringrajal"
+ },
+ "greenroom-festival": {
+  "context": "Alates 2005. aastast Yokohama sadama-ala punase tellise laohoonete juures peetav festival on välja kasvanud surfikultuurist ja seab maikuisel nädalavahetusel muusika kõrvale filmi ja kunsti, kandes kogu aeg loosungit „Save The Ocean“."
+ },
  "hellow-festival": {
   "blurb": "elektroonilise ja urbaanse muusika festival Monterreys"
  },
+ "hornbill-festival": {
+  "blurb": "Nagalandi „pidude pidu“ Kisamas, kus kõlab rohkelt naagade rahvalaulu, -tantsu ja trummimängu"
+ },
  "hozo-festival": {
   "context": "Lavad kerkivad 670 meetri pikkusele bulvarile, mis kulgeb 1. linnaosas raekojast Saigoni jõeni ja muudeti 2015. aastal jalakäigualaks. Detsembrikuu kavas kõlab Vietnami pop- ja hiphopmuusika kõrval välismaalt kutsutud esinejate looming."
+ },
+ "indianapolis-500": {
+  "blurb": "„autospordi suurim vaatemäng“ – Indy 500 Indianapolis Motor Speedway ringrajal"
  },
  "jz-festival": {
   "context": "JZ Clubi juht Ren Yuqing asutas festivali 2005. aastal ja see kasvas välja Shanghai väikesest džässiklubide maailmast. Nüüd hõivab see oktoobri nädalavahetused Pudongi pargialade vabaõhulavadel, samal ajal kui klubikavad jätkuvad üle linna."

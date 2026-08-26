@@ -130,7 +130,7 @@
   "fromLabel": "od {v}",
   "agreeLabel": "{n} od {m} modela slaže se oko smjera promjene",
   "howTitle": "Kako se ovi podaci izračunavaju",
-  "howBody": "Za {city} dohvaćaju se dva 30-godišnja razdoblja iz regionaliziranih klimatskih modela CMIP6 tvrtke Open-Meteo ({models}), razlučivosti oko 20 km: referentno razdoblje {b1}–{b2} i projekcija {f1}–{f2}. Svaki se pokazatelj računa za svaku godinu i usrednjuje kroz svoje razdoblje{consensus} – brojanja dana iznad praga slijede uvriježene definicije ETCCDI-ja („vrući dan” je dnevni maksimum od 30 °C ili više, „tropska noć” dnevni minimum od 20 °C ili više), a potreba za hlađenjem i grijanjem koristi stupanj-dane u odnosu na bazu od 18 °C. Klimatska projekcija je vjerojatan scenarij, a ne prognoza: promatrajte smjer i relativnu jačinu svakog pomaka kao signal, a ne točnu brojku.",
+  "howBody": "Za {city} dohvaćaju se dva 30-godišnja razdoblja iz regionaliziranih klimatskih modela CMIP6 tvrtke Open-Meteo ({models}), razlučivosti oko 20 km: referentno razdoblje {b1}–{b2} i projekcija {f1}–{f2}. Svaki se pokazatelj računa za svaku godinu i usrednjuje kroz svoje razdoblje{consensus} – brojanja dana iznad praga slijede uvriježene definicije ETCCDI-ja („vrući dan“ je dnevni maksimum od 30 °C ili više, „tropska noć“ dnevni minimum od 20 °C ili više), a potreba za hlađenjem i grijanjem koristi stupanj-dane u odnosu na bazu od 18 °C. Klimatska projekcija je vjerojatan scenarij, a ne prognoza: promatrajte smjer i relativnu jačinu svakog pomaka kao signal, a ne točnu brojku.",
   "howConsensus": ", a zatim usrednjuje kroz modele u konsenzus",
   "moreTitle": "Više za {city}",
   "linkForecast": "Vremenska prognoza",

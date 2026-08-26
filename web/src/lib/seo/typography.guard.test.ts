@@ -1,0 +1,189 @@
+import { describe, it, expect } from "vitest";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join, resolve } from "node:path";
+
+// scripts/lib/wc-typography.mjs writes the house typographic rules down, but the only place
+// they were ever ENFORCED was the wc-locales assembler. Everywhere else they drifted, and by
+// August 2026 more than half of the German parenthetical dashes were the English em dash.
+// Sweeping that once fixes 12'198 places; this gate is what keeps them fixed.
+//
+// Four rules, each measured over the whole shipped corpus before it was turned on:
+//
+//   DASH       18 languages set the parenthetical break with the EN dash " – " (de nl sv da nb
+//              is fi hu tr bg cs sk pl sl hr lv lt et); Japanese uses the doubled 2連ダーシ
+//              "——" without spaces; everyone else keeps " — ".
+//   QUOTES     Each language its own pair. The table below is the majority form measured in
+//              this repo, which matches the national norm in every case.
+//   DEGREE     "24 °C" with a space, never "24°C" — in every language, English included.
+//   HOMOGLYPH  No Latin letter inside a Cyrillic word. Invisible on screen; it breaks search,
+//              sorting and text-to-speech. Eight of these were shipped.
+//
+// WHAT IS DELIBERATELY EXEMPT — do not "fix" these, they are correct:
+//   • English lookup KEYS. In the files that belong wholly to one language
+//     (blurb-locales/de.ts, travel-blurbs-data-de.ts …) the key is the English blurb text and
+//     keeps the em dash. Only the part after '": "' is a translated value.
+//   • Comments. "// GENERATED … — do not edit by hand" is English prose.
+//   • Korean corner brackets. wc-locales/ko.json carries 108 「 」 and not one pair of
+//     quotation marks, so 「 」 is Korean's house form here and “ ” would be the deviation.
+//   • Slovenian and Danish »…«, which is the norm in both languages.
+//   • The wc-locales/*.json SOURCES, where the assembler normalises on the way out.
+
+const LIB = resolve(__dirname, "..");
+const LANGS = new Set(
+  "en de fr es it pt nl pl cs sk sl hr bg ro hu el tr ru uk sv da nb fi is et lv lt ca ar fa ja ko zh vi".split(" "),
+);
+const EN_DASH = new Set(
+  "de nl sv da nb is fi hu tr bg cs sk pl sl hr lv lt et".split(" "),
+);
+const QUOTE: Record<string, string> = {
+  de: "„“", cs: "„“", sk: "„“", et: "„“", hr: "„“", is: "„“", lt: "„“", lv: "„“",
+  bg: "„“", da: "„“", sl: "„“", pl: "„”", hu: "„”", ro: "„”",
+  tr: "“”", nl: "“”", vi: "“”", zh: "“”", en: "“”",
+  // Korean deliberately absent: it runs BOTH forms, and both are right. 낫표 「 」 wraps a
+  // title or a name used as a display device (wc-locales writes 「{city}」 108 times, the
+  // event copy brackets work titles); 큰따옴표 “ ” quotes a nickname inside a sentence
+  // ("Golden Horn", "Queen of the Beaches"). The rule below cannot tell the two apart, so
+  // Korean is measured by hand, not gated.
+  fr: "«»", ru: "«»", uk: "«»", es: "«»", it: "«»", el: "«»", pt: "«»", nb: "«»",
+  ca: "«»", fa: "«»", ar: "«»", sv: "””",
+};
+const PAIRS = ["„“", "„”", "“”", "«»", "「」"];
+
+function walk(dir: string, out: string[] = []): string[] {
+  for (const e of readdirSync(dir)) {
+    const p = join(dir, e);
+    if (statSync(p).isDirectory()) walk(p, out);
+    else if (/\.tsx?$/.test(e) && !/\.test\./.test(e)) out.push(p.replace(/\\/g, "/"));
+  }
+  return out;
+}
+
+/** End of a `{…}` block, skipping over strings and comments. */
+function blockEnd(src: string, open: number): number {
+  let depth = 0, quote: string | null = null, esc = false;
+  for (let i = open; i < src.length; i++) {
+    const c = src[i];
+    if (quote) {
+      if (esc) { esc = false; continue; }
+      if (c === "\\") { esc = true; continue; }
+      if (c === quote) quote = null;
+      continue;
+    }
+    if (c === "/" && src[i + 1] === "/") { while (i < src.length && src[i] !== "\n") i++; continue; }
+    if (c === "/" && src[i + 1] === "*") { const e = src.indexOf("*/", i + 2); i = e === -1 ? src.length : e + 1; continue; }
+    if (c === '"' || c === "'" || c === "`") { quote = c; continue; }
+    if (c === "{") depth++;
+    else if (c === "}") { depth--; if (!depth) return i + 1; }
+  }
+  return src.length;
+}
+
+function stringEnd(src: string, open: number): number {
+  const q = src[open];
+  let esc = false;
+  for (let i = open + 1; i < src.length; i++) {
+    const c = src[i];
+    if (esc) { esc = false; continue; }
+    if (c === "\\") { esc = true; continue; }
+    if (c === q) return i + 1;
+  }
+  return src.length;
+}
+
+/** In a whole-language file only the value half of `"key": "value"` is that language. */
+function valuesOnly(text: string): string {
+  return text.split("\n").map((l) => {
+    const s = l.trimStart();
+    if (s.startsWith("//") || s.startsWith("*") || s.startsWith("/*")) return "";
+    const i = l.indexOf('": "');
+    return i < 0 ? (s.startsWith('"') ? "" : l) : l.slice(i + 4);
+  }).join("\n");
+}
+
+/** Every (language, text) segment a file carries — with the English key half stripped.
+ *  A `de: { … }` block holds `"Jaws — Maui tow-in": "Jaws – Maui-Tow-in"`: English key,
+ *  German value, two different dashes, and only the second one is German. */
+function segments(path: string, src: string): [string, string][] {
+  const whole = path.match(/(?:^|\/|-)([a-z]{2})\.tsx?$/);
+  if (whole && LANGS.has(whole[1])) return [[whole[1], valuesOnly(src)]];
+  const out: [string, string][] = [];
+  const re = /[\n{,]\s*(["']?)([a-z]{2})\1\s*:\s*/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(src))) {
+    const lang = m[2];
+    if (!LANGS.has(lang)) continue;
+    const after = re.lastIndex, c = src[after];
+    if (c === "{") out.push([lang, valuesOnly(src.slice(after, blockEnd(src, after)))]);
+    else if (c === '"' || c === "'" || c === "`") out.push([lang, src.slice(after, stringEnd(src, after))]);
+  }
+  return out;
+}
+
+const FILES = walk(LIB);
+
+describe("localisation typography", () => {
+  it("sets the parenthetical dash the way each language does", () => {
+    const bad: string[] = [];
+    for (const p of FILES) {
+      for (const [lang, text] of segments(p, readFileSync(p, "utf8"))) {
+        const want = EN_DASH.has(lang) ? " – " : lang === "ja" ? "——" : " — ";
+        const wrong = EN_DASH.has(lang) || lang === "ja" ? " — " : null;
+        if (!wrong) continue;
+        const i = text.indexOf(wrong);
+        if (i < 0) continue;
+        // Only a value counts — the key half of a whole-language file is English.
+        bad.push(`[${lang}] ${p.split("/").slice(-2).join("/")} wants "${want.trim()}": …${text.slice(Math.max(0, i - 34), i + 34).replace(/\s+/g, " ")}…`);
+      }
+    }
+    expect(bad.slice(0, 12).join("\n")).toBe("");
+  });
+
+  it("uses the quotation marks of the language, not of the source it was drafted from", () => {
+    const bad: string[] = [];
+    for (const p of FILES) {
+      for (const [lang, text] of segments(p, readFileSync(p, "utf8"))) {
+        const home = QUOTE[lang];
+        if (!home) continue;
+        for (const pair of PAIRS) {
+          if (pair === home) continue;
+          // No space right after the opener or before the closer. Without that the pattern
+          // reaches across two neighbouring quotations: the Danish sentence »mushiatsui« er
+          // et selvstændigt ord ved siden af »atsui« puts a whole clause between one closing
+          // and the next opening mark, and the match would be that clause.
+          const NS = "[^ \\t\\n]";
+          const m = new RegExp(`${pair[0]}(?:${NS}[^${pair[0]}${pair[1]}]{0,58}${NS}|${NS})${pair[1]}`, "u").exec(text);
+          if (m) bad.push(`[${lang}] ${p.split("/").slice(-2).join("/")} wants ${home}: ${m[0].slice(0, 44)}`);
+        }
+      }
+    }
+    expect(bad.slice(0, 12).join("\n")).toBe("");
+  });
+
+  it("keeps the space in front of the degree sign", () => {
+    const bad: string[] = [];
+    for (const p of FILES) {
+      for (const [lang, text] of segments(p, readFileSync(p, "utf8"))) {
+        const m = /[0-9}]°C/u.exec(text);
+        if (m) bad.push(`[${lang}] ${p.split("/").slice(-2).join("/")}: …${text.slice(Math.max(0, m.index - 26), m.index + 12).replace(/\s+/g, " ")}…`);
+      }
+    }
+    expect(bad.slice(0, 12).join("\n")).toBe("");
+  });
+
+  it("has no Latin letter hiding inside a Cyrillic word", () => {
+    const bad: string[] = [];
+    for (const p of FILES) {
+      const src = readFileSync(p, "utf8");
+      for (const [lang, text] of segments(p, src)) {
+        for (const m of text.matchAll(/[\p{L}\p{M}]{2,}/gu)) {
+          const w = m[0];
+          if (!/[Ѐ-ӿ]/u.test(w) || !/[A-Za-zÀ-ÿ]/u.test(w)) continue;
+          // "\nСпасибо" — the escape's own "n" glued to the word that follows it.
+          if (/^n[Ѐ-ӿ]/.test(w) && text[m.index - 1] === "\\") continue;
+          bad.push(`[${lang}] ${p.split("/").slice(-2).join("/")}: ${w}`);
+        }
+      }
+    }
+    expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
+  });
+});

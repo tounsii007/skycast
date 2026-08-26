@@ -483,13 +483,13 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     travel: {
       lead: "De reisweergave beantwoordt een andere vraag dan een gewone verwachting: niet hoe het weer hier is, maar waar het nu goed is. Ze rangschikt steden, stranden en skigebieden op basis van live-omstandigheden en laat je kandidaten vergelijken, zodat de bestemming naar jou toe komt. Drie thema's:",
       groups: [
-        { label: "Nu het beste", text: "Live snelkeuzes voor «beste weer vandaag» onder steden, stranden en skigebieden, zodat een zonnige bestemming meteen naar boven komt." },
+        { label: "Nu het beste", text: "Live snelkeuzes voor “beste weer vandaag” onder steden, stranden en skigebieden, zodat een zonnige bestemming meteen naar boven komt." },
         { label: "Vergelijken", text: "Zet kandidaat-bestemmingen naast elkaar op de criteria die voor een reis tellen – warmte, zon en regen." },
         { label: "In de buurt en ontdekken", text: "Ontdek plaatsen dicht bij een interessepunt, gerangschikt naar hoe aangenaam het weer is om buiten te zijn." },
       ],
     },
     copilot: {
-      lead: "De weer-copiloot laat je in gewone taal naar de verwachting vragen – «heb ik vanmiddag een paraplu nodig?», «wat is deze week de beste dag om de schutting te schilderen?» – en antwoordt op basis van live-modelgegevens in plaats van je een grafiek te laten lezen. Naast antwoorden reikt hij praktische aanbevelingen voor je dag aan. Drie thema's:",
+      lead: "De weer-copiloot laat je in gewone taal naar de verwachting vragen – “heb ik vanmiddag een paraplu nodig?”, “wat is deze week de beste dag om de schutting te schilderen?” – en antwoordt op basis van live-modelgegevens in plaats van je een grafiek te laten lezen. Naast antwoorden reikt hij praktische aanbevelingen voor je dag aan. Drie thema's:",
       groups: [
         { label: "Vraag van alles", text: "Vragen in gewone taal over temperatuur, regen, wind of het beste moment voor een activiteit, direct beantwoord." },
         { label: "Onderbouwde antwoorden", text: "De antwoorden berusten op dezelfde live-weermodelgegevens als de rest van de app, niet op gissingen." },
@@ -581,13 +581,13 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     travel: {
       lead: "Widok podróży odpowiada na inne pytanie niż zwykła prognoza: nie jaka pogoda jest tutaj, ale gdzie jest teraz dobrze. Klasyfikuje miasta, plaże i ośrodki narciarskie według warunków na żywo i pozwala porównać kandydatów, tak że cel przychodzi do ciebie. Trzy tematy:",
       groups: [
-        { label: "Teraz najlepiej", text: "Szybkie propozycje «najlepsza pogoda dziś» na żywo wśród miast, plaż i ośrodków narciarskich, aby słoneczny cel pojawił się natychmiast." },
+        { label: "Teraz najlepiej", text: "Szybkie propozycje „najlepsza pogoda dziś” na żywo wśród miast, plaż i ośrodków narciarskich, aby słoneczny cel pojawił się natychmiast." },
         { label: "Porównaj", text: "Zestaw kandydujące cele obok siebie według kryteriów istotnych dla podróży – ciepła, słońca i deszczu." },
         { label: "W pobliżu i odkrywanie", text: "Odkryj miejsca w pobliżu wybranego punktu, uszeregowane według tego, jak przyjemna jest pogoda do przebywania na zewnątrz." },
       ],
     },
     copilot: {
-      lead: "Kopilot pogodowy pozwala pytać o prognozę zwykłym językiem – «czy będzie mi po południu potrzebny parasol?», «który dzień w tym tygodniu jest najlepszy na pomalowanie płotu?» – i odpowiada na podstawie danych modelu na żywo, zamiast kazać ci czytać wykres. Obok odpowiedzi podsuwa praktyczne zalecenia na twój dzień. Trzy tematy:",
+      lead: "Kopilot pogodowy pozwala pytać o prognozę zwykłym językiem – „czy będzie mi po południu potrzebny parasol?”, „który dzień w tym tygodniu jest najlepszy na pomalowanie płotu?” – i odpowiada na podstawie danych modelu na żywo, zamiast kazać ci czytać wykres. Obok odpowiedzi podsuwa praktyczne zalecenia na twój dzień. Trzy tematy:",
       groups: [
         { label: "Pytaj o wszystko", text: "Pytania zwykłym językiem o temperaturę, deszcz, wiatr lub najlepszy moment na aktywność, z bezpośrednią odpowiedzią." },
         { label: "Ugruntowane odpowiedzi", text: "Odpowiedzi opierają się na tych samych danych modeli pogodowych na żywo co reszta aplikacji, a nie na domysłach." },
@@ -875,13 +875,13 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     travel: {
       lead: "Vederea călătorii răspunde la o altă întrebare decât o prognoză obișnuită: nu cum e vremea aici, ci unde e bine chiar acum. Clasează orașe, plaje și stațiuni de schi după condițiile în timp real și îți permite să compari candidați, astfel încât destinația vine la tine. Trei teme:",
       groups: [
-        { label: "Cel mai bine acum", text: "Selecții rapide «cea mai bună vreme azi» în timp real printre orașe, plaje și stațiuni de schi, astfel încât o destinație însorită să apară instantaneu." },
+        { label: "Cel mai bine acum", text: "Selecții rapide „cea mai bună vreme azi” în timp real printre orașe, plaje și stațiuni de schi, astfel încât o destinație însorită să apară instantaneu." },
         { label: "Compară", text: "Așază destinații candidate una lângă alta după criteriile care contează pentru o călătorie — căldură, soare și ploaie." },
         { label: "În apropiere și explorare", text: "Descoperă locuri aproape de un punct de interes, clasate după cât de plăcută e vremea pentru a fi afară." },
       ],
     },
     copilot: {
-      lead: "Copilotul meteo îți permite să întrebi despre prognoză în limbaj obișnuit — «am nevoie de umbrelă în această după-amiază?», «care e cea mai bună zi din această săptămână pentru a vopsi gardul?» — și răspunde din date de model în timp real, în loc să te pună să citești un grafic. Alături de răspunsuri, oferă recomandări practice pentru ziua ta. Trei teme:",
+      lead: "Copilotul meteo îți permite să întrebi despre prognoză în limbaj obișnuit — „am nevoie de umbrelă în această după-amiază?”, „care e cea mai bună zi din această săptămână pentru a vopsi gardul?” — și răspunde din date de model în timp real, în loc să te pună să citești un grafic. Alături de răspunsuri, oferă recomandări practice pentru ziua ta. Trei teme:",
       groups: [
         { label: "Întreabă orice", text: "Întrebări în limbaj obișnuit despre temperatură, ploaie, vânt sau cel mai bun moment pentru o activitate, cu răspuns direct." },
         { label: "Răspunsuri fundamentate", text: "Răspunsurile se bazează pe aceleași date de model meteo în timp real ca restul aplicației, nu pe presupuneri." },
@@ -973,13 +973,13 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     travel: {
       lead: "Resvyn besvarar en annan fråga än en vanlig prognos: inte hur vädret är här, utan var det är bra just nu. Den rangordnar städer, stränder och skidorter efter förhållanden i realtid och låter dig jämföra kandidater, så att destinationen kommer till dig. Tre teman:",
       groups: [
-        { label: "Bäst just nu", text: "Snabbval för «bäst väder idag» i realtid bland städer, stränder och skidorter, så att en solig destination dyker upp direkt." },
+        { label: "Bäst just nu", text: "Snabbval för ”bäst väder idag” i realtid bland städer, stränder och skidorter, så att en solig destination dyker upp direkt." },
         { label: "Jämför", text: "Ställ kandidatdestinationer sida vid sida efter det som spelar roll för en resa – värme, sol och regn." },
         { label: "I närheten och utforska", text: "Upptäck platser nära en intressepunkt, rangordnade efter hur behagligt vädret är för att vara ute." },
       ],
     },
     copilot: {
-      lead: "Väderkopiloten låter dig fråga om prognosen på vanligt språk – «behöver jag ett paraply i eftermiddag?», «vilken är veckans bästa dag att måla staketet?» – och svarar utifrån modelldata i realtid i stället för att låta dig läsa ett diagram. Vid sidan av svaren ger den praktiska rekommendationer för din dag. Tre teman:",
+      lead: "Väderkopiloten låter dig fråga om prognosen på vanligt språk – ”behöver jag ett paraply i eftermiddag?”, ”vilken är veckans bästa dag att måla staketet?” – och svarar utifrån modelldata i realtid i stället för att låta dig läsa ett diagram. Vid sidan av svaren ger den praktiska rekommendationer för din dag. Tre teman:",
       groups: [
         { label: "Fråga vad som helst", text: "Frågor på vanligt språk om temperatur, regn, vind eller bästa tidpunkten för en aktivitet, besvarade direkt." },
         { label: "Grundade svar", text: "Svaren bygger på samma väderdata i realtid som resten av appen, inte på gissningar." },
@@ -1169,13 +1169,13 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     travel: {
       lead: "Cestovné zobrazenie odpovedá na inú otázku než bežná predpoveď: nie aké je počasie tu, ale kde je práve teraz dobre. Zoraďuje mestá, pláže a lyžiarske strediská podľa podmienok v reálnom čase a umožňuje porovnávať kandidátov, takže cieľ prichádza za vami. Tri témy:",
       groups: [
-        { label: "Teraz najlepšie", text: "Rýchle výbery «najlepšie počasie dnes» v reálnom čase medzi mestami, plážami a lyžiarskymi strediskami, aby sa slnečný cieľ objavil okamžite." },
+        { label: "Teraz najlepšie", text: "Rýchle výbery „najlepšie počasie dnes“ v reálnom čase medzi mestami, plážami a lyžiarskymi strediskami, aby sa slnečný cieľ objavil okamžite." },
         { label: "Porovnať", text: "Postavte kandidátske ciele vedľa seba podľa kritérií dôležitých pre cestu – teplo, slnko a dážď." },
         { label: "V okolí a objavovanie", text: "Objavte miesta blízko bodu záujmu, zoradené podľa toho, aké príjemné je počasie na pobyt vonku." },
       ],
     },
     copilot: {
-      lead: "Poveternostný kopilot vám umožňuje pýtať sa na predpoveď bežným jazykom – «budem dnes popoludní potrebovať dáždnik?», «ktorý deň je tento týždeň najlepší na natretie plota?» – a odpovedá z údajov modelu v reálnom čase namiesto toho, aby vás nútil čítať graf. Popri odpovediach ponúka praktické odporúčania na váš deň. Tri témy:",
+      lead: "Poveternostný kopilot vám umožňuje pýtať sa na predpoveď bežným jazykom – „budem dnes popoludní potrebovať dáždnik?“, „ktorý deň je tento týždeň najlepší na natretie plota?“ – a odpovedá z údajov modelu v reálnom čase namiesto toho, aby vás nútil čítať graf. Popri odpovediach ponúka praktické odporúčania na váš deň. Tri témy:",
       groups: [
         { label: "Pýtajte sa na čokoľvek", text: "Otázky bežným jazykom o teplote, daždi, vetre alebo najlepšom čase na aktivitu s priamou odpoveďou." },
         { label: "Podložené odpovede", text: "Odpovede sa opierajú o rovnaké údaje poveternostných modelov v reálnom čase ako zvyšok aplikácie, nie o dohady." },
@@ -1267,7 +1267,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     travel: {
       lead: "Cestovní zobrazení odpovídá na jinou otázku než běžná předpověď: ne jaké je počasí tady, ale kde je právě teď dobře. Řadí města, pláže a lyžařská střediska podle podmínek v reálném čase a umožňuje porovnávat kandidáty, takže cíl přichází za vámi. Tři témata:",
       groups: [
-        { label: "Teď nejlépe", text: "Rychlé výběry «nejlepší počasí dnes» v reálném čase mezi městy, plážemi a lyžařskými středisky, aby se slunečný cíl objevil okamžitě." },
+        { label: "Teď nejlépe", text: "Rychlé výběry „nejlepší počasí dnes“ v reálném čase mezi městy, plážemi a lyžařskými středisky, aby se slunečný cíl objevil okamžitě." },
         { label: "Porovnat", text: "Postavte kandidátské cíle vedle sebe podle kritérií důležitých pro cestu – teplo, slunce a déšť." },
         { label: "V okolí a objevování", text: "Objevte místa blízko bodu zájmu, seřazená podle toho, jak příjemné je počasí pro pobyt venku." },
       ],
@@ -1365,13 +1365,13 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     travel: {
       lead: "Rejsevisningen besvarer et andet spørgsmål end en almindelig prognose: ikke hvordan vejret er her, men hvor det er godt lige nu. Den rangordner byer, strande og skisportssteder efter forhold i realtid og lader dig sammenligne kandidater, så destinationen kommer til dig. Tre temaer:",
       groups: [
-        { label: "Bedst lige nu", text: "Hurtige valg af «bedste vejr i dag» i realtid blandt byer, strande og skisportssteder, så en solrig destination dukker op med det samme." },
+        { label: "Bedst lige nu", text: "Hurtige valg af „bedste vejr i dag“ i realtid blandt byer, strande og skisportssteder, så en solrig destination dukker op med det samme." },
         { label: "Sammenlign", text: "Stil kandidatdestinationer side om side efter det, der betyder noget for en rejse – varme, sol og regn." },
         { label: "I nærheden og udforsk", text: "Opdag steder tæt på et interessepunkt, rangordnet efter hvor behageligt vejret er til at være udenfor." },
       ],
     },
     copilot: {
-      lead: "Vejr-copiloten lader dig spørge om prognosen i almindeligt sprog – «har jeg brug for en paraply i eftermiddag?», «hvilken dag i denne uge er bedst til at male hegnet?» – og svarer ud fra modeldata i realtid i stedet for at lade dig læse en graf. Ved siden af svarene giver den praktiske anbefalinger til din dag. Tre temaer:",
+      lead: "Vejr-copiloten lader dig spørge om prognosen i almindeligt sprog – „har jeg brug for en paraply i eftermiddag?“, „hvilken dag i denne uge er bedst til at male hegnet?“ – og svarer ud fra modeldata i realtid i stedet for at lade dig læse en graf. Ved siden af svarene giver den praktiske anbefalinger til din dag. Tre temaer:",
       groups: [
         { label: "Spørg om alt", text: "Spørgsmål i almindeligt sprog om temperatur, regn, vind eller det bedste tidspunkt for en aktivitet, besvaret direkte." },
         { label: "Underbyggede svar", text: "Svarene bygger på de samme vejrmodeldata i realtid som resten af appen, ikke på gæt." },
@@ -1659,13 +1659,13 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     travel: {
       lead: "Az utazás nézet más kérdésre válaszol, mint egy szokásos előrejelzés: nem arra, milyen az idő itt, hanem arra, hol jó éppen most. Valós idejű viszonyok szerint rangsorolja a városokat, strandokat és síterepeket, és lehetővé teszi a jelöltek összehasonlítását, így az úti cél jön hozzád. Három téma:",
       groups: [
-        { label: "Most a legjobb", text: "Valós idejű «legjobb idő ma» gyorsválasztások városok, strandok és síterepek között, hogy egy napsütéses úti cél azonnal felbukkanjon." },
+        { label: "Most a legjobb", text: "Valós idejű „legjobb idő ma” gyorsválasztások városok, strandok és síterepek között, hogy egy napsütéses úti cél azonnal felbukkanjon." },
         { label: "Összehasonlítás", text: "Állítsd egymás mellé a jelölt úti célokat az utazás szempontjából fontos kritériumok szerint – meleg, napsütés és eső." },
         { label: "A közelben és felfedezés", text: "Fedezz fel helyeket egy érdeklődési pont közelében, aszerint rangsorolva, mennyire kellemes az idő a szabadban tartózkodáshoz." },
       ],
     },
     copilot: {
-      lead: "Az időjárási másodpilóta lehetővé teszi, hogy az előrejelzésről hétköznapi nyelven kérdezz – «kell ma délután esernyő?», «melyik a hét legjobb napja a kerítés lefestésére?» —, és valós idejű modelladatokból válaszol, ahelyett, hogy grafikont kellene olvasnod. A válaszok mellett gyakorlati ajánlásokat kínál a napodhoz. Három téma:",
+      lead: "Az időjárási másodpilóta lehetővé teszi, hogy az előrejelzésről hétköznapi nyelven kérdezz – „kell ma délután esernyő?”, „melyik a hét legjobb napja a kerítés lefestésére?” —, és valós idejű modelladatokból válaszol, ahelyett, hogy grafikont kellene olvasnod. A válaszok mellett gyakorlati ajánlásokat kínál a napodhoz. Három téma:",
       groups: [
         { label: "Kérdezz bármit", text: "Hétköznapi nyelvű kérdések hőmérsékletről, esőről, szélről vagy egy tevékenység legjobb időpontjáról, közvetlen válasszal." },
         { label: "Megalapozott válaszok", text: "A válaszok ugyanazokon a valós idejű időjárási modelladatokon alapulnak, mint az alkalmazás többi része, nem találgatáson." },
@@ -1757,13 +1757,13 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     travel: {
       lead: "Изгледът за пътуване отговаря на различен въпрос от обикновената прогноза: не какво е времето тук, а къде е добре точно сега. Класира градове, плажове и ски курорти според условия в реално време и ви позволява да сравнявате кандидати, така че дестинацията идва при вас. Три теми:",
       groups: [
-        { label: "Най-добре точно сега", text: "Бързи избори «най-добро време днес» в реално време сред градове, плажове и ски курорти, така че слънчева дестинация да изникне мигновено." },
+        { label: "Най-добре точно сега", text: "Бързи избори „най-добро време днес“ в реално време сред градове, плажове и ски курорти, така че слънчева дестинация да изникне мигновено." },
         { label: "Сравнете", text: "Поставете кандидат-дестинации една до друга по критериите, които имат значение за пътуване – топлина, слънце и дъжд." },
         { label: "Наблизо и проучване", text: "Открийте места близо до точка на интерес, класирани според това колко е приятно времето за престой навън." },
       ],
     },
     copilot: {
-      lead: "Метеорологичният копилот ви позволява да питате за прогнозата на обикновен език – «трябва ли ми чадър този следобед?», «кой е най-добрият ден тази седмица за боядисване на оградата?» – и отговаря от данни на модел в реално време, вместо да ви кара да четете графика. Наред с отговорите предлага практически препоръки за деня ви. Три теми:",
+      lead: "Метеорологичният копилот ви позволява да питате за прогнозата на обикновен език – „трябва ли ми чадър този следобед?“, „кой е най-добрият ден тази седмица за боядисване на оградата?“ – и отговаря от данни на модел в реално време, вместо да ви кара да четете графика. Наред с отговорите предлага практически препоръки за деня ви. Три теми:",
       groups: [
         { label: "Питайте за всичко", text: "Въпроси на обикновен език за температура, дъжд, вятър или най-доброто време за дадена дейност, с директен отговор." },
         { label: "Обосновани отговори", text: "Отговорите се опират на същите данни от метеорологични модели в реално време като останалата част от приложението, а не на догадки." },
@@ -1855,7 +1855,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     travel: {
       lead: "Prikaz putovanja odgovara na drukčije pitanje od uobičajene prognoze: ne kakvo je vrijeme ovdje, nego gdje je dobro upravo sada. Rangira gradove, plaže i skijališta prema uvjetima u stvarnom vremenu i omogućuje usporedbu kandidata, pa odredište dolazi k vama. Tri teme:",
       groups: [
-        { label: "Najbolje upravo sada", text: "Brzi izbori «najbolje vrijeme danas» u stvarnom vremenu među gradovima, plažama i skijalištima, da sunčano odredište iskoči u trenu." },
+        { label: "Najbolje upravo sada", text: "Brzi izbori „najbolje vrijeme danas“ u stvarnom vremenu među gradovima, plažama i skijalištima, da sunčano odredište iskoči u trenu." },
         { label: "Usporedi", text: "Postavite kandidatska odredišta jedno uz drugo prema kriterijima važnima za putovanje – toplina, sunce i kiša." },
         { label: "U blizini i istraživanje", text: "Otkrijte mjesta blizu točke interesa, rangirana prema tome koliko je vrijeme ugodno za boravak vani." },
       ],
@@ -1953,13 +1953,13 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     travel: {
       lead: "Prikaz potovanja odgovori na drugačno vprašanje kot običajna napoved: ne kakšno je vreme tukaj, ampak kje je dobro prav zdaj. Razvrsti mesta, plaže in smučišča glede na pogoje v realnem času in omogoča primerjavo kandidatov, tako da cilj pride k vam. Tri teme:",
       groups: [
-        { label: "Zdaj najboljše", text: "Hitri izbori «najboljše vreme danes» v realnem času med mesti, plažami in smučišči, da sončni cilj takoj izskoči." },
+        { label: "Zdaj najboljše", text: "Hitri izbori „najboljše vreme danes“ v realnem času med mesti, plažami in smučišči, da sončni cilj takoj izskoči." },
         { label: "Primerjaj", text: "Postavite kandidatne cilje enega ob drugega glede na merila, pomembna za potovanje – toplota, sonce in dež." },
         { label: "V bližini in raziskovanje", text: "Odkrijte kraje blizu točke zanimanja, razvrščene glede na to, kako prijetno je vreme za bivanje na prostem." },
       ],
     },
     copilot: {
-      lead: "Vremenski sopilot vam omogoča, da o napovedi vprašate v vsakdanjem jeziku – «ali danes popoldne potrebujem dežnik?», «kateri je najboljši dan ta teden za barvanje ograje?» – in odgovori iz podatkov modela v realnem času, namesto da bi morali brati graf. Ob odgovorih ponuja praktična priporočila za vaš dan. Tri teme:",
+      lead: "Vremenski sopilot vam omogoča, da o napovedi vprašate v vsakdanjem jeziku – „ali danes popoldne potrebujem dežnik?“, „kateri je najboljši dan ta teden za barvanje ograje?“ – in odgovori iz podatkov modela v realnem času, namesto da bi morali brati graf. Ob odgovorih ponuja praktična priporočila za vaš dan. Tri teme:",
       groups: [
         { label: "Vprašajte karkoli", text: "Vprašanja v vsakdanjem jeziku o temperaturi, dežju, vetru ali najboljšem času za dejavnost, z neposrednim odgovorom." },
         { label: "Utemeljeni odgovori", text: "Odgovori temeljijo na istih podatkih vremenskih modelov v realnem času kot preostanek aplikacije, ne na ugibanju." },
@@ -2051,13 +2051,13 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     travel: {
       lead: "Reisivaade vastab teistsugusele küsimusele kui tavaline prognoos: mitte milline on ilm siin, vaid kus on praegu hea. See järjestab linnad, rannad ja suusakuurordid reaalajas tingimuste järgi ja laseb kandidaate võrrelda, nii et sihtkoht tuleb teie juurde. Kolm teemat:",
       groups: [
-        { label: "Praegu parim", text: "Reaalajas kiirvalikud «parim ilm täna» linnade, randade ja suusakuurortide seas, nii et päikeseline sihtkoht kerkib kohe esile." },
+        { label: "Praegu parim", text: "Reaalajas kiirvalikud „parim ilm täna“ linnade, randade ja suusakuurortide seas, nii et päikeseline sihtkoht kerkib kohe esile." },
         { label: "Võrdle", text: "Asetage kandidaatsihtkohad kõrvuti reisi jaoks oluliste kriteeriumide järgi – soojus, päike ja vihm." },
         { label: "Lähedal ja avastamine", text: "Avastage kohti huvipunkti lähedal, järjestatuna selle järgi, kui meeldiv on ilm väljas viibimiseks." },
       ],
     },
     copilot: {
-      lead: "Ilmakaaspilot laseb teil prognoosi kohta küsida tavakeeles – «kas mul on täna pärastlõunal vihmavarju vaja?», «milline on sel nädalal parim päev aia värvimiseks?» – ja vastab reaalajas mudeliandmetest, selle asemel et sundida teid graafikut lugema. Vastuste kõrval pakub praktilisi soovitusi teie päevaks. Kolm teemat:",
+      lead: "Ilmakaaspilot laseb teil prognoosi kohta küsida tavakeeles – „kas mul on täna pärastlõunal vihmavarju vaja?“, „milline on sel nädalal parim päev aia värvimiseks?“ – ja vastab reaalajas mudeliandmetest, selle asemel et sundida teid graafikut lugema. Vastuste kõrval pakub praktilisi soovitusi teie päevaks. Kolm teemat:",
       groups: [
         { label: "Küsige ükskõik mida", text: "Tavakeelsed küsimused temperatuuri, vihma, tuule või tegevuse parima aja kohta, otsese vastusega." },
         { label: "Põhjendatud vastused", text: "Vastused tuginevad samadele reaalajas ilmamudeliandmetele nagu ülejäänud rakendus, mitte oletustele." },
@@ -2149,13 +2149,13 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     travel: {
       lead: "Ceļojumu skats atbild uz citu jautājumu nekā parastā prognoze: ne kādi ir laikapstākļi šeit, bet kur ir labi tieši tagad. Tas sarindo pilsētas, pludmales un slēpošanas kūrortus pēc apstākļiem reāllaikā un ļauj salīdzināt kandidātus, tā ka galamērķis nāk pie jums. Trīs tēmas:",
       groups: [
-        { label: "Tagad labākais", text: "Ātrās izvēles «labākais laiks šodien» reāllaikā starp pilsētām, pludmalēm un slēpošanas kūrortiem, lai saulains galamērķis parādās uzreiz." },
+        { label: "Tagad labākais", text: "Ātrās izvēles „labākais laiks šodien“ reāllaikā starp pilsētām, pludmalēm un slēpošanas kūrortiem, lai saulains galamērķis parādās uzreiz." },
         { label: "Salīdzināt", text: "Nolieciet kandidātgalamērķus blakus pēc ceļojumam svarīgiem kritērijiem – siltums, saule un lietus." },
         { label: "Tuvumā un izpēte", text: "Atklājiet vietas interešu punkta tuvumā, sarindotas pēc tā, cik patīkami ir laikapstākļi atrašanās ārā." },
       ],
     },
     copilot: {
-      lead: "Laika kopilots ļauj jums jautāt par prognozi ikdienas valodā – «vai man šopēcpusdien vajadzēs lietussargu?», «kura ir labākā diena šonedēļ žoga krāsošanai?» – un atbild no modeļa datiem reāllaikā, nevis liek jums lasīt grafiku. Līdzās atbildēm tas piedāvā praktiskus ieteikumus jūsu dienai. Trīs tēmas:",
+      lead: "Laika kopilots ļauj jums jautāt par prognozi ikdienas valodā – „vai man šopēcpusdien vajadzēs lietussargu?“, „kura ir labākā diena šonedēļ žoga krāsošanai?“ – un atbild no modeļa datiem reāllaikā, nevis liek jums lasīt grafiku. Līdzās atbildēm tas piedāvā praktiskus ieteikumus jūsu dienai. Trīs tēmas:",
       groups: [
         { label: "Jautājiet jebko", text: "Jautājumi ikdienas valodā par temperatūru, lietu, vēju vai labāko laiku aktivitātei, ar tiešu atbildi." },
         { label: "Pamatotas atbildes", text: "Atbildes balstās uz tiem pašiem laika modeļu datiem reāllaikā kā pārējā lietotne, nevis uz minējumiem." },
@@ -2247,7 +2247,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     travel: {
       lead: "Kelionių vaizdas atsako į kitokį klausimą nei įprasta prognozė: ne koks oras čia, o kur gera būtent dabar. Jis rikiuoja miestus, paplūdimius ir slidinėjimo kurortus pagal sąlygas tikruoju laiku ir leidžia palyginti kandidatus, tad kryptis ateina pas jus. Trys temos:",
       groups: [
-        { label: "Dabar geriausia", text: "Greiti pasirinkimai «geriausias oras šiandien» tikruoju laiku tarp miestų, paplūdimių ir slidinėjimo kurortų, kad saulėta kryptis iškart iškiltų." },
+        { label: "Dabar geriausia", text: "Greiti pasirinkimai „geriausias oras šiandien“ tikruoju laiku tarp miestų, paplūdimių ir slidinėjimo kurortų, kad saulėta kryptis iškart iškiltų." },
         { label: "Palyginti", text: "Pastatykite kandidatines kryptis greta pagal kelionei svarbius kriterijus – šiluma, saulė ir lietus." },
         { label: "Netoliese ir tyrinėjimas", text: "Atraskite vietas netoli dominančio taško, surikiuotas pagal tai, koks malonus oras būti lauke." },
       ],
@@ -2443,7 +2443,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     travel: {
       lead: "Ferðasýnin svarar annarri spurningu en venjuleg spá: ekki hvernig veðrið er hér, heldur hvar er gott einmitt núna. Hún raðar borgum, ströndum og skíðasvæðum eftir aðstæðum í rauntíma og leyfir þér að bera saman valkosti, svo áfangastaðurinn kemur til þín. Þrjú þemu:",
       groups: [
-        { label: "Best núna", text: "Rauntíma flýtival «besta veðrið í dag» meðal borga, stranda og skíðasvæða, svo sólríkur áfangastaður birtist samstundis." },
+        { label: "Best núna", text: "Rauntíma flýtival „besta veðrið í dag“ meðal borga, stranda og skíðasvæða, svo sólríkur áfangastaður birtist samstundis." },
         { label: "Berðu saman", text: "Settu áfangastaði hlið við hlið eftir þeim viðmiðum sem skipta máli fyrir ferð – hiti, sól og rigning." },
         { label: "Í nágrenninu og könnun", text: "Uppgötvaðu staði nálægt áhugastað, raðað eftir því hversu notalegt veðrið er til að vera úti." },
       ],
@@ -2541,13 +2541,13 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     travel: {
       lead: "Seyahat görünümü, sıradan bir tahminden farklı bir soruyu yanıtlar: hava burada nasıl değil, şu anda nerede iyi. Şehirleri, plajları ve kayak merkezlerini gerçek zamanlı koşullara göre sıralar ve adayları karşılaştırmanıza olanak tanır; böylece varış noktası size gelir. Üç tema:",
       groups: [
-        { label: "Şu anda en iyisi", text: "Şehirler, plajlar ve kayak merkezleri arasında gerçek zamanlı «bugün en iyi hava» hızlı seçimleri; böylece güneşli bir varış noktası anında beliriverir." },
+        { label: "Şu anda en iyisi", text: "Şehirler, plajlar ve kayak merkezleri arasında gerçek zamanlı “bugün en iyi hava” hızlı seçimleri; böylece güneşli bir varış noktası anında beliriverir." },
         { label: "Karşılaştır", text: "Aday varış noktalarını bir seyahat için önemli ölçütlere göre yan yana koyun – sıcaklık, güneş ve yağmur." },
         { label: "Yakında ve keşif", text: "Bir ilgi noktasının yakınındaki yerleri, havanın dışarıda olmak için ne kadar hoş olduğuna göre sıralanmış olarak keşfedin." },
       ],
     },
     copilot: {
-      lead: "Hava durumu yardımcı pilotu, tahmini gündelik dille sormanıza olanak tanır – «bu öğleden sonra şemsiyeye ihtiyacım var mı?», «bu hafta çiti boyamak için en iyi gün hangisi?» – ve sizi bir grafik okumaya zorlamak yerine gerçek zamanlı model verilerinden yanıtlar. Yanıtların yanı sıra gününüz için pratik öneriler sunar. Üç tema:",
+      lead: "Hava durumu yardımcı pilotu, tahmini gündelik dille sormanıza olanak tanır – “bu öğleden sonra şemsiyeye ihtiyacım var mı?”, “bu hafta çiti boyamak için en iyi gün hangisi?” – ve sizi bir grafik okumaya zorlamak yerine gerçek zamanlı model verilerinden yanıtlar. Yanıtların yanı sıra gününüz için pratik öneriler sunar. Üç tema:",
       groups: [
         { label: "Her şeyi sorun", text: "Sıcaklık, yağmur, rüzgâr veya bir etkinlik için en iyi zaman hakkında gündelik dilde sorular, doğrudan yanıtla." },
         { label: "Temellendirilmiş yanıtlar", text: "Yanıtlar, tahminlere değil, uygulamanın geri kalanıyla aynı gerçek zamanlı hava modeli verilerine dayanır." },
@@ -2639,13 +2639,13 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     travel: {
       lead: "Chế độ xem du lịch trả lời một câu hỏi khác với dự báo thông thường: không phải thời tiết ở đây thế nào, mà nơi nào đẹp ngay lúc này. Nó xếp hạng các thành phố, bãi biển và khu trượt tuyết theo điều kiện thời gian thực và cho phép bạn so sánh các ứng viên, nên điểm đến đến với bạn. Ba chủ đề:",
       groups: [
-        { label: "Tốt nhất ngay bây giờ", text: "Lựa chọn nhanh «thời tiết đẹp nhất hôm nay» theo thời gian thực trong số các thành phố, bãi biển và khu trượt tuyết, để một điểm đến nắng đẹp xuất hiện tức thì." },
+        { label: "Tốt nhất ngay bây giờ", text: "Lựa chọn nhanh “thời tiết đẹp nhất hôm nay” theo thời gian thực trong số các thành phố, bãi biển và khu trượt tuyết, để một điểm đến nắng đẹp xuất hiện tức thì." },
         { label: "So sánh", text: "Đặt các điểm đến ứng viên cạnh nhau theo các tiêu chí quan trọng cho một chuyến đi — ấm, nắng và mưa." },
         { label: "Gần đây và khám phá", text: "Khám phá những nơi gần một điểm quan tâm, xếp hạng theo mức độ dễ chịu của thời tiết để ở ngoài trời." },
       ],
     },
     copilot: {
-      lead: "Trợ lái thời tiết cho phép bạn hỏi về dự báo bằng ngôn ngữ thường ngày — «chiều nay tôi có cần ô không?», «ngày nào tuần này tốt nhất để sơn hàng rào?» — và trả lời từ dữ liệu mô hình thời gian thực thay vì bắt bạn đọc biểu đồ. Bên cạnh câu trả lời, nó đưa ra các khuyến nghị thiết thực cho ngày của bạn. Ba chủ đề:",
+      lead: "Trợ lái thời tiết cho phép bạn hỏi về dự báo bằng ngôn ngữ thường ngày — “chiều nay tôi có cần ô không?”, “ngày nào tuần này tốt nhất để sơn hàng rào?” — và trả lời từ dữ liệu mô hình thời gian thực thay vì bắt bạn đọc biểu đồ. Bên cạnh câu trả lời, nó đưa ra các khuyến nghị thiết thực cho ngày của bạn. Ba chủ đề:",
       groups: [
         { label: "Hỏi bất cứ điều gì", text: "Câu hỏi bằng ngôn ngữ thường ngày về nhiệt độ, mưa, gió hoặc thời điểm tốt nhất cho một hoạt động, với câu trả lời trực tiếp." },
         { label: "Câu trả lời có cơ sở", text: "Câu trả lời dựa trên cùng dữ liệu mô hình thời tiết thời gian thực như phần còn lại của ứng dụng, không phải phỏng đoán." },

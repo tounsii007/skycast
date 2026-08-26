@@ -133,7 +133,7 @@
   "fromLabel": "alates {v}",
   "agreeLabel": "{n} mudelit {m}-st on suuna suhtes üksmeelel",
   "howTitle": "Kuidas need arvud arvutatakse",
-  "howBody": "Linna {city} jaoks tõmmatakse Open-Meteo allamastaabitud CMIP6-kliimamudelitest ({models}) kaks 30-aastast akent umbes 20 km lahutusega: võrdlusperiood {b1}–{b2} ja projektsioon {f1}–{f2}. Iga näitaja arvutatakse aasta kaupa ja keskmistatakse üle oma akna{consensus} – läviväärtuspäevade loendus järgib standardseid ETCCDI määratlusi („kuumapäev” on päeva maksimum 30 °C või rohkem, „troopiline öö” päeva miinimum 20 °C või rohkem) ning jahutus- ja küttevajadus kasutavad kraadpäevi 18 °C baasi suhtes. Kliimaprojektsioon on usutav stsenaarium, mitte prognoos: käsitlege iga muutuse suunda ja suhtelist tugevust signaalina, mitte täpset arvu.",
+  "howBody": "Linna {city} jaoks tõmmatakse Open-Meteo allamastaabitud CMIP6-kliimamudelitest ({models}) kaks 30-aastast akent umbes 20 km lahutusega: võrdlusperiood {b1}–{b2} ja projektsioon {f1}–{f2}. Iga näitaja arvutatakse aasta kaupa ja keskmistatakse üle oma akna{consensus} – läviväärtuspäevade loendus järgib standardseid ETCCDI määratlusi („kuumapäev“ on päeva maksimum 30 °C või rohkem, „troopiline öö“ päeva miinimum 20 °C või rohkem) ning jahutus- ja küttevajadus kasutavad kraadpäevi 18 °C baasi suhtes. Kliimaprojektsioon on usutav stsenaarium, mitte prognoos: käsitlege iga muutuse suunda ja suhtelist tugevust signaalina, mitte täpset arvu.",
   "howConsensus": ", seejärel mudelite üleselt konsensuseks keskmistatud",
   "moreTitle": "Rohkem linna {city} kohta",
   "linkForecast": "Ilmaprognoos",

@@ -32,6 +32,18 @@
  "cap-roig-festival": {
   "context": "Koncerti ispunjavaju pozornicu na otvorenom unutar botaničkog vrta Cap Roig, imanja na litici s mediteranskim nasadima koje se nadvija nad morem blizu Palafrugella na Costa Bravi."
  },
+ "cape-town-jazz-festival": {
+  "blurb": "„Najveličanstveniji skup u Africi“, velik jazz festival u Cape Townu"
+ },
+ "carnaval-de-cajamarca": {
+  "blurb": "„Najveći karneval u Peruu“ – cople, glazba i ples u andskom gradu Cajamarci"
+ },
+ "christmas-market-strasbourg": {
+  "blurb": "„prijestolnica Božića“ – jedan od najstarijih božićnih sajmova u Europi, otvoren od 1570. godine"
+ },
+ "cologne-carnival": {
+  "blurb": "najveći ulični karneval u Njemačkoj – „peto godišnje doba“ vrhunac doseže za Karnevalstage u Kölnu"
+ },
  "countdown-japan": {
   "context": "Od 2003. vodi ga izdavač časopisa Rockin'On, a ispunjava povezane izložbene dvorane Makuhari Messea u Chibi; od 2007. traje četiri dana od 28. prosinca, a završni nastupi prelaze ponoć i ulaze u novu godinu."
  },
@@ -54,13 +66,22 @@
   "context": "Pokrenut 1994. godine nakon prvog Zaljevskog rata kao gesta prema međukulturnom dijalogu, predstavlja duhovnu glazbu mnogih vjera, s koncertima na mjestima poput Bab Al Makina i Batha Museum."
  },
  "festa-de-sao-joao-campina-grande": {
-  "blurb": "„najveći São João na svijetu” – forró, quadrilha i krijesovi u Campini Grande"
+  "blurb": "„najveći São João na svijetu“ – forró, quadrilha i krijesovi u Campini Grande"
+ },
+ "festival-del-danzon": {
+  "context": "U Matanzasu je 1. siječnja 1879. u Liceu Artístico y Literario, današnjoj koncertnoj dvorani Sala de Conciertos José White, izvedena skladba „Las Alturas de Simpson“ Miguela Faíldea, koja se drži prvim danzónom; parovi ga u gradskim dvoranama plešu i danas."
+ },
+ "festival-longina": {
+  "context": "Održava se u Santa Clari svakoga siječnja od 1996., a ime je dobio po Coroninoj pjesmi „Longina“. Otvara se hodočašćem 9. siječnja na groblje u Caibariénu, gdje su pokopani skladatelj i Longina O'Farrill."
  },
  "festival-medina-tunis": {
   "context": "Medina Tunisa, od 1979. na popisu svjetske baštine UNESCO-a, pruža povijesne palače i spomenike u kojima se tijekom ramazanskih večeri odvijaju ovi koncerti malouf."
  },
+ "fiesta-del-tambor": {
+  "context": "Osnovao ga je i vodi bubnjar Giraldo Piloto, a nosi podnaslov „Guillermo Barreto in Memoriam“ po tom udaraljkašu; u Havani se natječu izvođači na bubnjarskom kompletu, tumbadori, bongóu, pailasu i batái, uz plesne satove i koncerte."
+ },
  "formula-1-monza": {
-  "blurb": "Velika nagrada Italije u Monzi – „hram brzine”, najbrža staza u Formuli 1"
+  "blurb": "Velika nagrada Italije u Monzi – „hram brzine“, najbrža staza u Formuli 1"
  },
  "formula-1-netherlands": {
   "context": "Priobalna staza u dinama vratila se u kalendar Formule 1 2021. godine i poznata je po svojim nagnutim zavojima; to je domaća utrka nizozemskog prvaka Maxa Verstappena, koja privlači golema mnoštva navijača odjevenih u narančasto."
@@ -90,11 +111,23 @@
  "golden-leaves-festival": {
   "context": "Održan u Reinheimu u podnožju Odenwalda blizu Darmstadta, ovaj kompaktni festival svake jeseni privlači ljubitelje indie i alternativne glazbe iz regije Rajna-Majna."
  },
+ "greenroom-festival": {
+  "context": "Održava se od 2005. u skladištima Red Brick Warehouse na jokohamskoj obali, izrastao je iz surferske kulture i tijekom jednog svibanjskog vikenda uz glazbu postavlja film i umjetnost, a cijelo vrijeme vodi kampanju pod geslom „Save The Ocean“."
+ },
  "harbin-ice-festival": {
   "blurb": "najveći festival leda na svijetu – osvijetljeni ledeni dvorci na zaleđenom sjeveroistoku Kine"
  },
  "hogmanay-edinburgh": {
   "context": "Usredotočena na Princes Street i gradsku Staru jezgru, slavlja privlače golema međunarodna mnoštva, a tijekom Loony Dooka plivači uranjaju u hladni Firth of Forth u South Queensferryju."
+ },
+ "hornbill-festival": {
+  "blurb": "„festival festivala“ Nagalanda u Kisami, bogat narodnom pjesmom, plesom i bubnjanjem naroda Naga"
+ },
+ "indian-wells-open": {
+  "context": "Turnir koji se svakog ožujka održava u Indian Wells Tennis Gardenu u Coachella Valleyju u Kaliforniji zbog svoje se veličine često naziva „petim Grand Slamom“."
+ },
+ "indianapolis-500": {
+  "blurb": "„najveći spektakl u automobilizmu“ – Indy 500 na stazi Indianapolis Motor Speedway"
  },
  "jazz-lima": {
   "context": "Peruanski svirači rado stapaju jazz s domaćim ritmovima: afroperuanskim festejom i landóom, koje pokreće cajón, drveni bubanj nalik na sanduk što su ga porobljeni Afrikanci na obali početkom 19. stoljeća izrađivali od transportnih gajbi."
@@ -102,17 +135,41 @@
  "jerash-festival": {
   "context": "Utemeljila ga je 1981. kraljica Noor, a ruševine rimske Gerase, 48 km sjeverno od Amana, ispunjava jedanaestak večeri od kraja srpnja do početka kolovoza, pri čemu glavne pozornice čine Južno i Sjeverno kazalište."
  },
+ "kaleidoscope-festival": {
+  "context": "Alexandra Palace, viktorijanska „People's Palace“ iz koje je BBC 1936. emitirao prve redovite televizijske prijenose visoke rezolucije na svijetu, stoji na parkovnom brežuljku čiji prostor ugošćuje jednodnevni festival."
+ },
+ "kentucky-derby": {
+  "blurb": "„najuzbudljivije dvije minute u sportu“ – Run for the Roses na hipodromu Churchill Downs"
+ },
+ "ksour-festival-tataouine": {
+  "context": "Održavan u regiji Tataouine na dubokom jugu Tunisa, festival slavi saharsku i amazišku baštinu među utvrđenim brežuljkastim žitnicama (ksour) koje su nadahnule ime „Tatooine“ iz Ratova zvijezda."
+ },
+ "liege-bastogne-liege": {
+  "blurb": "„La Doyenne“, najstariji Monument – brdovita ardenska klasika, često hladna i kišna"
+ },
  "matamoros-son": {
   "blurb": "festival son cubano u čast Trío Matamorosa, u Santiagu de Cubi"
  },
+ "mawazine": {
+  "blurb": "jedan od najvećih svjetskih glazbenih festivala, „Ritmovi svijeta“, diljem Rabata"
+ },
  "meltdown-festival": {
   "context": "Održava se od 1993., a svako izdanje osmišljava drugi gostujući umjetnički ravnatelj – među dosadašnjim kuratorima su David Bowie, Patti Smith i Nick Cave – oblikujući eklektičan, osoban program."
+ },
+ "milan-san-remo": {
+  "blurb": "„La Primavera“, najduži jednodnevni Monument, od Milana do ligurske obale u Sanremu"
+ },
+ "naadam-mongolia": {
+  "blurb": "mongolska nacionalna svečanost „triju muških igara“ – hrvanja, konjskih utrka i streličarstva"
  },
  "new-fall-festival": {
   "context": "Intimni događaj sa sjedećim mjestima koji predstavlja indie i singer-songwriter izvođače u koncertnim dvoranama Düsseldorfa, osobito u kupolastoj Tonhalle uz Rajnu."
  },
  "new-york-marathon": {
   "context": "Studena utrka, koju organiziraju New York Road Runners, započinje na Verrazzano-Narrows Bridgeu na Staten Islandu, a završava u Central Parku."
+ },
+ "nh7-weekender": {
+  "blurb": "„najsretniji glazbeni festival“ – višežanrovski indie festival čije je matično izdanje u Puneu"
  },
  "north-sea-jazz": {
   "context": "Otkako se iz Haaga preselio u rotterdamsku dvoranu Ahoy, u jedan srpanjski vikend sabija desetak zatvorenih pozornica jazza, soula, funka i bluesa – neovisan o vremenu, ali magnet za cijeli grad."
@@ -129,11 +186,15 @@
  "palio-di-siena": {
   "blurb": "konjska utrka bez sedla oko sienskog trga Piazza del Campo – Palio di Provenzano 2. srpnja"
  },
+ "paris-nice": {
+  "blurb": "„Utrka prema suncu“, tjedan dana duga etapna utrka iz pariške regije do Azurne obale"
+ },
  "paris-roubaix": {
-  "blurb": "„Pakao sjevera” – okrutne kaldrme do velodroma u Roubaixu, s prašinom ili blatom, ovisno o danu"
+  "blurb": "„Pakao sjevera“ – okrutne kaldrme do velodroma u Roubaixu, s prašinom ili blatom, ovisno o danu"
  },
  "parookaville": {
-  "context": "Izgrađen na terenu zračne luke Weeze, privremeni „City of Dreams” ima vlastitoga gradonačelnika, ulice i lažne gradske ustanove uz više pozornica housea i EDM-a."
+  "blurb": "golem festival elektroničke glazbe i „grad“ na uzletištu u Weezeu uz nizozemsku granicu",
+  "context": "Izgrađen na terenu zračne luke Weeze, privremeni „City of Dreams“ ima vlastitoga gradonačelnika, ulice i lažne gradske ustanove uz više pozornica housea i EDM-a."
  },
  "parranda-de-san-pedro": {
   "context": "Dvadeset devetog lipnja parranderosi iz Guatirea i susjednog Guarenasa prolaze ulicama načrnjenih lica, u redengotima i sa šeširima, udarajući jednu o drugu cotize – kožnate sandale; jedan muškarac glumi Maríju Ignaciju i nosi lutku njezine kćeri Rose Ignacije."
@@ -144,11 +205,23 @@
  "pinkpop-festival": {
   "context": "Održava se od 1970., obično tijekom duhovskog vikenda u rano ljeto, ubraja se među najstarije godišnje pop festivale na svijetu i dugo se priređuje u regiji Limburg na jugu Nizozemske."
  },
+ "primavera-habana": {
+  "context": "Skladatelj Juan Blanco osnovao ga je 1981. pod imenom „Primavera en Varadero“; međunarodni se festival elektroakustične glazbe poslije preselio u glavni grad, gdje se sada svake druge godine održava u havanskim koncertnim dvoranama."
+ },
+ "sahara-festival-douz": {
+  "blurb": "utrke deva, folklor i beduinska tradicija na „vratima Sahare“ u Douzu"
+ },
  "sea-you-festival": {
   "context": "Tunisee je bivše jezero nastalo vađenjem šljunka koje se koristi za kupanje u Baden-Württembergu, a festival duž njegove pješčane plaže postavlja pozornice na otvorenom."
  },
+ "smukfest": {
+  "blurb": "omiljen festival u bukovim šumama Skanderborga („lijepi festival“)"
+ },
  "sonnemondsterne": {
   "context": "Održava se od 1997. godine u Tiringiji pokraj brane Bleiloch, čije je akumulacijsko jezero najveće u Njemačkoj po obujmu vode."
+ },
+ "strade-bianche": {
+  "context": "Razmjerno mlada utrka, prvi put održana 2007., vozi se početkom ožujka po neasfaltiranim šljunčanim dionicama „sterrato“ sienskoga zaleđa prije cilja na Piazza del Campo."
  },
  "tokyo-jazz-festival": {
   "context": "Pokrenut je 2002. na stadionu Tokyo Stadium, a vode ga televizija NHK i novine Nikkei. Otad se odvija u zatvorenim prostorima – desetljeće u Tokyo International Forumu u Yūrakuchōu, poslije oko dvorane NHK Hall u Shibuyi."
@@ -164,7 +237,8 @@
   "context": "Mečevi koji se svakoga kasnog ljeta igraju na tvrdim terenima održavaju se u Billie Jean King National Tennis Centeru, čiji Arthur Ashe Stadium ima pomični krov."
  },
  "venice-carnival": {
-  "blurb": "Carnevale di Venezia – maskirani balovi i kostimi diljem grada, sve do Pokladnog utorka"
+  "blurb": "Carnevale di Venezia – maskirani balovi i kostimi diljem grada, sve do Pokladnog utorka",
+  "context": "Svečanosti rastu tjednima prije korizme i završavaju na pokladni utorak; vrhunac je „Volo dell'Angelo“, kada kostimirana figura spuštanjem po sajli silazi s Campanile na Piazza San Marco."
  },
  "vina-del-mar": {
   "context": "Prvi put održan od 21. do 28. veljače 1960., odvija se u amfiteatru s 15.000 mjesta u parku Quinta Vergara, a njegova je publika prozvana „el monstruo“ zbog moći da izmami dodatak ili izviždi izvođača s pozornice."

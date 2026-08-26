@@ -216,11 +216,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Câtă electricitate vor produce astăzi panourile mele solare?",
-        "a": "Pagina afișează producția estimată astăzi în kWh per kWp de putere instalată — cifra standard a «producției specifice». Înmulțește-o cu dimensiunea instalației tale (de exemplu, un acoperiș de 6 kWp) pentru a-ți estima kWh. Este modelată pe baza iradianței în timp real pentru o instalație fixă orientată optim la un raport de performanță (performance ratio) tipic, așa că tratează-o ca pe o estimare bine fundamentată, nu ca pe o citire de contor."
+        "a": "Pagina afișează producția estimată astăzi în kWh per kWp de putere instalată — cifra standard a „producției specifice”. Înmulțește-o cu dimensiunea instalației tale (de exemplu, un acoperiș de 6 kWp) pentru a-ți estima kWh. Este modelată pe baza iradianței în timp real pentru o instalație fixă orientată optim la un raport de performanță (performance ratio) tipic, așa că tratează-o ca pe o estimare bine fundamentată, nu ca pe o citire de contor."
       },
       {
         "q": "Ce sunt indicele de cer senin și pierderea din cauza norilor?",
-        "a": "Indicele de cer senin compară iradianța solară reală cu cea pe care ar furniza-o un cer complet senin în același moment. «Pierderea din cauza norilor» este reversul pe parcursul zilei: procentul de producție potențială pe care norii îl elimină. O pierdere mică din cauza norilor înseamnă o zi solară bună."
+        "a": "Indicele de cer senin compară iradianța solară reală cu cea pe care ar furniza-o un cer complet senin în același moment. „Pierderea din cauza norilor” este reversul pe parcursul zilei: procentul de producție potențială pe care norii îl elimină. O pierdere mică din cauza norilor înseamnă o zi solară bună."
       },
       {
         "q": "Care este cel mai bun moment pentru a folosi energia solară astăzi?",
@@ -697,11 +697,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Koliko će električne energije moji solarni paneli proizvesti danas?",
-        "a": "Stranica prikazuje današnji očekivani prinos kao kWh po kWp instalirane snage – standardni pokazatelj „specifičnog prinosa”. Pomnožite ga s veličinom svoje instalacije (npr. krov od 6 kWp) da procijenite svoje kWh. Modeliran je iz ozračenja u stvarnom vremenu za optimalno orijentiranu fiksnu instalaciju pri tipičnom faktoru učinkovitosti, pa ga shvatite kao dobro utemeljenu procjenu, a ne očitanje brojila."
+        "a": "Stranica prikazuje današnji očekivani prinos kao kWh po kWp instalirane snage – standardni pokazatelj „specifičnog prinosa“. Pomnožite ga s veličinom svoje instalacije (npr. krov od 6 kWp) da procijenite svoje kWh. Modeliran je iz ozračenja u stvarnom vremenu za optimalno orijentiranu fiksnu instalaciju pri tipičnom faktoru učinkovitosti, pa ga shvatite kao dobro utemeljenu procjenu, a ne očitanje brojila."
       },
       {
         "q": "Što su indeks vedrog neba i gubitak zbog naoblake?",
-        "a": "Indeks vedrog neba uspoređuje stvarno ozračenje s onim što bi u istom trenutku dalo potpuno vedro nebo. „Gubitak zbog naoblake” njegova je druga strana u mjerilu dana: postotak potencijalnog prinosa koji oblaci oduzimaju. Nizak gubitak zbog naoblake znači snažan solarni dan."
+        "a": "Indeks vedrog neba uspoređuje stvarno ozračenje s onim što bi u istom trenutku dalo potpuno vedro nebo. „Gubitak zbog naoblake“ njegova je druga strana u mjerilu dana: postotak potencijalnog prinosa koji oblaci oduzimaju. Nizak gubitak zbog naoblake znači snažan solarni dan."
       },
       {
         "q": "Kada je danas najbolje vrijeme za korištenje solarne energije?",
@@ -771,11 +771,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Cik daudz elektrības manas saules baterijas saražos šodien?",
-        "a": "Lapā redzama šodien gaidāmā raža kā kWh uz katru uzstādīto kWp – standarta „specifiskās ražas” rādītājs. Reiziniet to ar savas sistēmas jaudu (piemēram, 6 kWp jumts), lai aplēstu savas kWh. Tā ir modelēta no tieša starojuma optimāli orientētai fiksētai sistēmai ar tipisku veiktspējas koeficientu, tāpēc uztveriet to kā pamatotu aplēsi, nevis skaitītāja rādījumu."
+        "a": "Lapā redzama šodien gaidāmā raža kā kWh uz katru uzstādīto kWp – standarta „specifiskās ražas“ rādītājs. Reiziniet to ar savas sistēmas jaudu (piemēram, 6 kWp jumts), lai aplēstu savas kWh. Tā ir modelēta no tieša starojuma optimāli orientētai fiksētai sistēmai ar tipisku veiktspējas koeficientu, tāpēc uztveriet to kā pamatotu aplēsi, nevis skaitītāja rādījumu."
       },
       {
         "q": "Kas ir skaidru debesu indekss un mākoņu zudumi?",
-        "a": "Skaidru debesu indekss salīdzina faktisko saules starojumu ar to, ko tajā pašā brīdī sniegtu pilnīgi skaidras debesis. „Mākoņu zudumi” ir otra puse dienas garumā: procenti no potenciālās ražas, ko mākoņi noņem. Zemi mākoņu zudumi nozīmē spēcīgu saules dienu."
+        "a": "Skaidru debesu indekss salīdzina faktisko saules starojumu ar to, ko tajā pašā brīdī sniegtu pilnīgi skaidras debesis. „Mākoņu zudumi“ ir otra puse dienas garumā: procenti no potenciālās ražas, ko mākoņi noņem. Zemi mākoņu zudumi nozīmē spēcīgu saules dienu."
       },
       {
         "q": "Kad šodien ir labākais laiks izmantot saules enerģiju?",
@@ -808,11 +808,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Kui palju elektrit toodavad mu päikesepaneelid täna?",
-        "a": "Leht näitab tänast oodatavat saagist kWh-des iga paigaldatud kWp kohta – standardne „spetsiifilise saagise” näitaja. Korruta see oma süsteemi suurusega (nt 6 kWp katus), et hinnata oma kWh. See on modelleeritud reaalajas kiirgusest optimaalselt suunatud fikseeritud süsteemi jaoks tüüpilise jõudlusteguriga, seega käsitle seda hästi põhjendatud hinnanguna, mitte arvesti näiduna."
+        "a": "Leht näitab tänast oodatavat saagist kWh-des iga paigaldatud kWp kohta – standardne „spetsiifilise saagise“ näitaja. Korruta see oma süsteemi suurusega (nt 6 kWp katus), et hinnata oma kWh. See on modelleeritud reaalajas kiirgusest optimaalselt suunatud fikseeritud süsteemi jaoks tüüpilise jõudlusteguriga, seega käsitle seda hästi põhjendatud hinnanguna, mitte arvesti näiduna."
       },
       {
         "q": "Mis on selge taeva indeks ja pilvekadu?",
-        "a": "Selge taeva indeks võrdleb tegelikku päikesekiirgust sellega, mida täiesti selge taevas samal hetkel annaks. „Pilvekadu” on selle teine pool päeva jooksul: protsent potentsiaalsest saagisest, mille pilved eemaldavad. Väike pilvekadu tähendab tugevat päikesepäeva."
+        "a": "Selge taeva indeks võrdleb tegelikku päikesekiirgust sellega, mida täiesti selge taevas samal hetkel annaks. „Pilvekadu“ on selle teine pool päeva jooksul: protsent potentsiaalsest saagisest, mille pilved eemaldavad. Väike pilvekadu tähendab tugevat päikesepäeva."
       },
       {
         "q": "Millal on täna parim aeg päikeseenergiat kasutada?",
@@ -845,11 +845,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Kiek elektros šiandien pagamins mano saulės plokštės?",
-        "a": "Puslapyje rodomas šiandien laukiamas našumas kWh vienam įrengtam kWp – standartinis „savitojo našumo” rodiklis. Padauginkite jį iš savo sistemos dydžio (pvz., 6 kWp stogas), kad įvertintumėte savo kWh. Jis modeliuojamas iš tiesioginės apšvitos optimaliai orientuotai fiksuotai sistemai su tipišku našumo koeficientu, todėl laikykite jį pagrįstu įverčiu, o ne skaitiklio rodmeniu."
+        "a": "Puslapyje rodomas šiandien laukiamas našumas kWh vienam įrengtam kWp – standartinis „savitojo našumo“ rodiklis. Padauginkite jį iš savo sistemos dydžio (pvz., 6 kWp stogas), kad įvertintumėte savo kWh. Jis modeliuojamas iš tiesioginės apšvitos optimaliai orientuotai fiksuotai sistemai su tipišku našumo koeficientu, todėl laikykite jį pagrįstu įverčiu, o ne skaitiklio rodmeniu."
       },
       {
         "q": "Kas yra giedro dangaus indeksas ir debesų nuostoliai?",
-        "a": "Giedro dangaus indeksas lygina faktinę saulės apšvitą su ta, kurią tą pačią akimirką duotų visiškai giedras dangus. „Debesų nuostoliai” yra kita pusė per dieną: procentas potencialaus našumo, kurį nuima debesys. Maži debesų nuostoliai reiškia stiprią saulės dieną."
+        "a": "Giedro dangaus indeksas lygina faktinę saulės apšvitą su ta, kurią tą pačią akimirką duotų visiškai giedras dangus. „Debesų nuostoliai“ yra kita pusė per dieną: procentas potencialaus našumo, kurį nuima debesys. Maži debesų nuostoliai reiškia stiprią saulės dieną."
       },
       {
         "q": "Kada šiandien geriausias laikas naudoti saulės energiją?",

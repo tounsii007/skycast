@@ -11,6 +11,9 @@
  "ahellil-gourara": {
   "blurb": "az ahellil, a Gourara oázisainak UNESCO-listás éneke köré épülő fesztivál Timimounban"
  },
+ "albuquerque-balloon-fiesta": {
+  "context": "Az évente októberben kilenc napon át a Balloon Fiesta Parkban rendezett esemény tömeges felszállásokban több száz hőléggömböt ereszt a magasba, amit az „albuquerque-i doboz” – az ellentétes szelek rétegződése – segít, lehetővé téve, hogy a pilóták visszakormányozzanak indulási pontjuk felé."
+ },
  "amsterdam-marathon": {
   "context": "A minden októberben megrendezett futóverseny célja a történelmi, 1928-as olimpiai stadion belső futópályáján van, és a városon átvezető sík pályán született meg néhány leggyorsabb, holland földön futott maratoni idő."
  },
@@ -18,7 +21,8 @@
   "blurb": "Sousse nyári karneválja – kocsikorzó és folklórfelvonulások a tengerparti sétányon"
  },
  "athens-marathon": {
-  "blurb": "az Autentikus – Marathóntól a Panathénaiko Stadionig, az eredeti maratoni útvonalon"
+  "blurb": "az Autentikus – Marathóntól a Panathénaiko Stadionig, az eredeti maratoni útvonalon",
+  "context": "„Az Autentikus” néven ismert, minden novemberben az eredeti maratoni útvonalon futják Marathón városától a márvány Panathinaiko Stadionig Athénban."
  },
  "bastille-day-paris": {
   "blurb": "Franciaország nemzeti ünnepe – a Champs-Élysées-n vonuló katonai parádé és esti tűzijáték az Eiffel-toronynál"
@@ -31,6 +35,9 @@
  },
  "best-kept-secret": {
   "context": "Minden júniusban a Beekse Bergen szafaripark területén, a Hilvarenbeek melletti tavak partján, Észak-Brabantban rendezik meg, és indie, alternatív és elektronikus előadókat vonultat fel egy erdős, vízparti helyszínen."
+ },
+ "christmas-market-nuremberg": {
+  "context": "Minden évben a Christkind, egy jelmezes fiatal nő nyitja meg egy prológus elszavalásával a Frauenkirche erkélyéről; fából készült standjait „fából és szövetből épült városkának” becézik."
  },
  "countdown-japan": {
   "context": "A Rockin'On magazinkiadó 2003 óta rendezi, és megtölti a chibai Makuhari Messe egymáshoz kapcsolódó kiállítócsarnokait; 2007 óta december 28-tól négy napon át tart, a záró fellépések pedig éjfélt átlépve az új évbe nyúlnak."

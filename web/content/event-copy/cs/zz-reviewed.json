@@ -69,6 +69,12 @@
  "harbin-ice-festival": {
   "blurb": "největší festival ledu na světě – nasvícené ledové hrady v zamrzlém severovýchodě Číny"
  },
+ "kaleidoscope-festival": {
+  "context": "Alexandra Palace, viktoriánský „People's Palace“, z něhož BBC v roce 1936 vysílala první pravidelné televizní přenosy ve vysokém rozlišení na světě, stojí na kopci v parku, jehož areál hostí jednodenní festival."
+ },
+ "ksour-festival-tataouine": {
+  "context": "Festival, který se koná v regionu Tataouine na hlubokém jihu Tuniska, oslavuje saharské a amazighské dědictví mezi opevněnými sýpkami na kopcích (ksour), jež inspirovaly název „Tatooine“ ze Star Wars."
+ },
  "leyendas-del-rock": {
   "context": "Koná se ve vrcholném létě a inklinuje ke klasickému a tradičnímu heavy metalu, přičemž shromažďuje kapely na venkovním prostranství mezi borovými lesy na okraji města Villena ve vnitrozemí provincie Alicante."
  },
@@ -131,11 +137,17 @@
  "storm-music-festival": {
   "context": "Založil jej promotér A2LiVE a poprvé se konal v listopadu 2013 na zeleném pásu na nábřeží řeky Chuang-pchu v obvodu Xuhui, se Zeddem a Axwellem na úvodním programu; od té doby se rozšířil na větší prostory a do dalších měst."
  },
+ "strade-bianche": {
+  "context": "Poměrně mladý závod, poprvé konaný v roce 2007, se jede začátkem března po nezpevněných štěrkových úsecích „sterrato“ sienského venkova, než skončí na Piazza del Campo."
+ },
  "taif-season": {
   "context": "Taif leží ve výšce 1 879 m v pohoří Sarát a odedávna je letním útočištěm království; mezi dějiště sezóny patří park Al-Rudaf mezi žulovými výchozy na jihu města a historické místo Souk Okáz na severu."
  },
  "tunisia-independence-day": {
   "context": "Státní svátek, který se slaví každého 20. března, připomíná získání tuniské nezávislosti na Francii vyhlášené 20. března 1956 – úspěch, jejž vedl Habib Bourguiba, který se stal prvním prezidentem republiky."
+ },
+ "venice-carnival": {
+  "context": "Slavnosti se stupňují po týdny před postní dobou a končí na masopustní úterý; vrcholem je „Volo dell'Angelo“, kdy kostýmovaná postava sjíždí po laně z Campanile na Piazza San Marco."
  },
  "zissel-kassel": {
   "context": "Koná se pozdním létem na řece Fulda a podél ní a udržuje staré tradice včetně průvodů ozdobených lodí a klání na vodě."

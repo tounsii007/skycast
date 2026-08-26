@@ -2,7 +2,40 @@
  "countdown-japan": {
   "context": "Do nhà xuất bản tạp chí Rockin'On tổ chức từ năm 2003, lễ hội lấp đầy các sảnh triển lãm nối liền nhau của Makuhari Messe ở Chiba; từ năm 2007, lễ hội kéo dài bốn ngày bắt đầu từ 28 tháng Mười hai, những màn trình diễn khép lại vượt qua nửa đêm để bước sang năm mới."
  },
+ "festival-del-danzon": {
+  "context": "Matanzas là nơi bản “Las Alturas de Simpson” của Miguel Faílde, được xem là điệu danzón đầu tiên, được trình diễn ngày 1 tháng 1 năm 1879 tại Liceo Artístico y Literario, nay là Sala de Conciertos José White; các cặp đôi vẫn nhảy điệu này trong những sảnh đường của thành phố."
+ },
+ "festival-longina": {
+  "context": "Được tổ chức tại Santa Clara vào tháng 1 hằng năm kể từ năm 1996, lễ hội lấy tên từ ca khúc “Longina” của Corona và mở đầu bằng cuộc hành hương ngày 9 tháng 1 đến nghĩa trang Caibarién, nơi an táng nhà soạn nhạc và Longina O'Farrill."
+ },
+ "fiesta-del-tambor": {
+  "context": "Do tay trống Giraldo Piloto sáng lập và chỉ đạo, lễ hội mang phụ đề “Guillermo Barreto in Memoriam” theo tên nghệ sĩ gõ nhịp này, và tổ chức tại La Habana các cuộc thi bộ trống, tumbadora, bongó, pailas và batá cùng những lớp khiêu vũ và buổi hòa nhạc."
+ },
+ "formula-1-monza": {
+  "blurb": "Grand Prix Ý tại Monza — “Đền thờ Tốc độ”, trường đua nhanh nhất của F1"
+ },
+ "greenroom-festival": {
+  "context": "Được tổ chức từ năm 2005 tại Nhà kho Gạch đỏ bên bờ nước Yokohama, liên hoan khởi nguồn từ văn hóa lướt sóng và đặt âm nhạc bên cạnh phim ảnh và nghệ thuật trong một cuối tuần tháng Năm, xuyên suốt vận động dưới khẩu hiệu “Save The Ocean”."
+ },
+ "hornbill-festival": {
+  "blurb": "“lễ hội của các lễ hội” của bang Nagaland tổ chức tại Kisama, giàu dân ca, điệu múa và tiếng trống của người Naga"
+ },
+ "indianapolis-500": {
+  "blurb": "“màn trình diễn vĩ đại nhất của làng đua xe” — giải Indy 500 tại Indianapolis Motor Speedway"
+ },
+ "milan-san-remo": {
+  "blurb": "“La Primavera”, giải Monument một ngày dài nhất, từ Milano đến bờ biển Liguria ở San Remo"
+ },
+ "naadam-mongolia": {
+  "blurb": "lễ hội quốc gia của Mông Cổ về “ba môn thi tài của đàn ông” — vật, đua ngựa và bắn cung"
+ },
+ "nh7-weekender": {
+  "blurb": "“lễ hội âm nhạc hạnh phúc nhất” — một lễ hội indie đa thể loại với phiên bản quê nhà ở Pune"
+ },
  "paris-nice": {
   "blurb": "“Cuộc đua tới Mặt trời”, một giải đua nhiều chặng kéo dài một tuần từ vùng Paris đến Côte d'Azur"
+ },
+ "smukfest": {
+  "context": "Được mệnh danh là “lễ hội đẹp nhất Đan Mạch”, được tổ chức vào mỗi tháng Tám trong khu rừng sồi ở Skanderborg."
  }
 }
