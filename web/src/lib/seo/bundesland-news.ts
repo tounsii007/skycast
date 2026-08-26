@@ -3405,10 +3405,10 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         title: "Chuva forte no Brasil — monitor ao vivo",
         label: "Brasil",
         metaTitle: "Chuva forte no Brasil — onde chove mais forte ao vivo",
-        metaDesc: "Ranking da chuva ao vivo para o Brasil: onde os temporais estão mais fortes agora, da Amazônia ao litoral sul, atualizado a cada hora.",
+        metaDesc: "Ranking da chuva ao vivo para o Brasil: onde os temporais estão mais fortes agora, da Amazónia ao litoral sul, atualizado a cada hora.",
         lead: (d) => d.city
-          ? `A chuva mais forte do Brasil neste momento é em ${d.city}, com ${round(d.value!)} mm na janela de nowcast. Da bacia amazônica ao litoral sul encharcado, este ranking ao vivo apresenta as ${d.count} cidades mais chuvosas do país, atualizado a cada hora.`
-          : "Onde chove mais forte no Brasil agora — na Amazônia ou no litoral sul? Assim que chegam os dados, este ranking ao vivo ordena Belém, Manaus, Rio de Janeiro, Blumenau e outras por precipitação.",
+          ? `A chuva mais forte do Brasil neste momento é em ${d.city}, com ${round(d.value!)} mm na janela de nowcast. Da bacia amazónica ao litoral sul encharcado, este ranking ao vivo apresenta as ${d.count} cidades mais chuvosas do país, atualizado a cada hora.`
+          : "Onde chove mais forte no Brasil agora — na Amazónia ou no litoral sul? Assim que chegam os dados, este ranking ao vivo ordena Belém, Manaus, Rio de Janeiro, Blumenau e outras por precipitação.",
       },
     },
   },
@@ -8586,7 +8586,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Geada no Brasil — as noites mais frias ao vivo",
         metaDesc: "Classificação de geada ao vivo para o Brasil: onde a mínima desta noite cai mais, pelos estados do Sul e pelo cinturão cafeeiro, atualizada de hora em hora.",
         lead: (d) => d.city
-          ? `A noite mais fria do Brasil neste momento é em ${d.city}, com mínima de ${round(d.value!)} °C. Geada aqui é tanto um evento econômico quanto meteorológico: o ar frio empurrado da Patagônia atrás de uma frente alcança o cinturão cafeeiro do Paraná, de São Paulo e de Minas Gerais, e uma geada forte já mexeu mais de uma vez com o preço mundial do café. ${d.count} cidades, atualizado de hora em hora.`
+          ? `A noite mais fria do Brasil neste momento é em ${d.city}, com mínima de ${round(d.value!)} °C. Geada aqui é tanto um evento económico quanto meteorológico: o ar frio empurrado da Patagónia atrás de uma frente alcança o cinturão cafeeiro do Paraná, de São Paulo e de Minas Gerais, e uma geada forte já mexeu mais de uma vez com o preço mundial do café. ${d.count} cidades, atualizado de hora em hora.`
           : "O Brasil é um país tropical com problema de geada: o planalto do Sul fica alto o bastante, e longe o bastante do equador, para que uma frente fria do sul leve o cinturão cafeeiro abaixo de zero. Assim que chegarem os dados, a classificação ordena Curitiba, Porto Alegre, São Paulo, Belo Horizonte e outras pela mínima da noite.",
       },
     },

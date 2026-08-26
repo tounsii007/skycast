@@ -3747,7 +3747,7 @@ export const BLURB_PT: Record<string, string> = {
   "Kids' snow playground": "Parque de neve para crianças",
   "Lake Nojiri views": "Vistas do lago Nojiri",
   "Long-season Mitsumata snow": "Neve de longa temporada em Mitsumata",
-  "Bullet-train ski gateway": "Porta de entrada ao esqui de trem-bala",
+  "Bullet-train ski gateway": "Porta de entrada ao esqui de comboio-bala",
   "Big Yuzawa area": "Grande área de Yuzawa",
   "Yuzawa sunny slopes": "Pistas ensolaradas de Yuzawa",
   "Steep off-piste terrain": "Terreno íngreme fora de pista",

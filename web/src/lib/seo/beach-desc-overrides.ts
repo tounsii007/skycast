@@ -33713,7 +33713,7 @@ const OVERRIDES: Record<string, DescMap> = {
     fr: "Dans le sud de Bahia, {name} est un village chic perché sur la falaise autour d'une place herbeuse, ses plages étalées sur le sable en contrebas.",
     es: "En el sur de Bahía, {name} es un elegante pueblo asomado al acantilado en torno a una plaza de hierba, con sus playas extendidas sobre la arena de abajo.",
     it: "Nel sud di Bahia, {name} è un elegante villaggio arroccato sulla scogliera attorno a una piazza erbosa, con le sue spiagge distese sulla sabbia più in basso.",
-    pt: "No sul da Bahia, {name} é uma vila chique no alto da falésia em torno de um gramado, com suas praias estendidas na areia lá embaixo.",
+    pt: "No sul da Bahia, {name} é uma vila chique no alto da falésia em torno de um relvado, com suas praias estendidas na areia lá embaixo.",
     nl: "In het zuiden van Bahia is {name} een chic klifdorp rond een grasplein, met de stranden uitgestrekt over het zand beneden.",
     ca: "Al sud de Bahia, {name} és un poble elegant enfilat al penya-segat al voltant d'una plaça d'herba, amb les seves platges esteses sobre la sorra de sota.",
     da: "I det sydlige Bahia er {name} en chik klippelandsby omkring en græsplæne, med strandene bredt ud over sandet nedenfor.",
