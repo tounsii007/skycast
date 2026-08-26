@@ -28,7 +28,8 @@
 // prose, stated in one canonical unit rather than in the reader's preference.
 import { BCP47, type PageLang } from "./i18n-seo";
 import { latinNumber } from "./latin-number";
-import { fmtPercent } from "@/lib/units";
+import { fmtPercent, precipUnit } from "@/lib/units";
+import { monthName } from "./month-name";
 import { stableHash } from "./stable-hash";
 import { CLIMATE_FACT_DATA } from "./compare-climate-facts-locales";
 
@@ -123,15 +124,6 @@ function peakMonth(xs: Array<number | null>): number | null {
   return idx != null && best >= median * PEAK_OVER_MEDIAN ? idx : null;
 }
 
-/** Month name in the page language. Server-rendered only, so no hydration parity to keep. */
-function monthName(tag: string, month: number): string {
-  try {
-    return new Intl.DateTimeFormat(tag, { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2024, month, 1)));
-  } catch {
-    return new Intl.DateTimeFormat("en", { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2024, month, 1)));
-  }
-}
-
 /**
  * Every fact the pair's normals support, each with its salience. Exported for the tests and for
  * any caller that wants the facts rather than the prose.
@@ -144,7 +136,10 @@ export function climateFacts(lang: PageLang, a: ClimateSeries, b: ClimateSeries)
   const degC = (v: number) => `${n(Math.round(v))} °C`;
   /** A temperature DIFFERENCE. Rendered in °C because that is how a reader reads it. */
   const deltaC = (v: number) => `${n(Math.round(v))} °C`;
-  const mm = (v: number) => `${n(Math.round(v))} mm`;
+  // The precipitation label follows the language's own prose, not the SI symbol: ru/uk/bg
+  // write мм. Hard-coding "mm" is the drift seo/typography.guard.test.ts calls UNITS.
+  const unit = precipUnit("metric", lang);
+  const mm = (v: number) => `${n(Math.round(v))} ${unit}`;
   const pct = (v: number) => fmtPercent(Math.round(v * 100), tag);
   const mon = (i: number) => monthName(tag, i);
 
@@ -302,5 +297,8 @@ export function compareClimateParagraph(
     picked.push(f);
   }
   if (picked.length === 0) return null;
-  return picked.map((f) => fill(dict[f.kind]!, f.vars)).join(" ");
+  // Japanese and Chinese end a sentence with 。 and take no space after it; a Latin space there
+  // is a visible defect in CJK typesetting. Every other language separates with one space.
+  const glue = lang === "ja" || lang === "zh" ? "" : " ";
+  return picked.map((f) => fill(dict[f.kind]!, f.vars)).join(glue);
 }

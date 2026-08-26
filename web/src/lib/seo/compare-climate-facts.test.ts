@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { climateFacts, compareClimateParagraph, type ClimateSeries } from "./compare-climate-facts";
 import { CLIMATE_FACT_DATA } from "./compare-climate-facts-locales";
+import { TRANSLATION_LANGS } from "./i18n-seo";
 
 /** A synthetic year: `mean` with a sinusoidal swing of ±`amp`, peaking in July (or January south). */
 function year(mean: number, amp: number, south = false): Array<number | null> {
@@ -110,8 +111,10 @@ describe("compare climate facts", () => {
     expect(kinds(PALMA, monsoon)).toContain("wettestMonth");
   });
 
-  it("stays silent in a language that has no copy yet", () => {
-    expect(compareClimateParagraph("vi", BERLIN, PALMA)).toBeNull();
+  it("stays silent in a language that has no copy", () => {
+    // Every SEO language ships copy now; an unknown code must still get nothing rather than
+    // English inside a localized page.
+    expect(compareClimateParagraph("xx" as "en", BERLIN, PALMA)).toBeNull();
   });
 
   it("fills every placeholder in every language it ships", () => {
@@ -138,5 +141,42 @@ describe("compare climate facts", () => {
     for (const [lang, d] of Object.entries(CLIMATE_FACT_DATA)) {
       expect(Object.keys(d).sort(), lang).toEqual(en);
     }
+  });
+
+  it("ships the paragraph in every SEO language", () => {
+    // A language without copy is silently skipped by design, so only a test can catch a gap.
+    const missing = ["en", ...TRANSLATION_LANGS].filter((l) => !CLIMATE_FACT_DATA[l]);
+    expect(missing).toEqual([]);
+  });
+
+  it("keeps the placeholders of every sentence identical to English", () => {
+    const tok = (s: string) => (s.match(/\{[a-zA-Z]+\}/g) ?? []).sort().join(",");
+    const drift: string[] = [];
+    for (const [lang, d] of Object.entries(CLIMATE_FACT_DATA)) {
+      for (const [kind, tpl] of Object.entries(d)) {
+        const en = CLIMATE_FACT_DATA.en[kind as keyof typeof d]!;
+        if (tok(tpl!) !== tok(en)) drift.push(`${lang}.${kind}: ${tok(tpl!)} vs ${tok(en)}`);
+      }
+    }
+    expect(drift).toEqual([]);
+  });
+
+  it("does not put a month name where the language would inflect it", () => {
+    // Intl hands back the NOMINATIVE ("styczeń", "tammikuu", "Ιανουάριος"). These thirteen
+    // languages inflect a month after a preposition, so their month sentences are built as a
+    // label followed by the value instead. The check: no lower-case preposition may sit directly
+    // in front of {month} / {minMonth} / {aMonth} / {bMonth} in those languages.
+    const INFLECTS = ["cs", "sk", "sl", "hr", "pl", "ru", "uk", "lt", "lv", "fi", "et", "hu", "el"];
+    const bad: string[] = [];
+    for (const lang of INFLECTS) {
+      const d = CLIMATE_FACT_DATA[lang];
+      if (!d) continue;
+      for (const [kind, tpl] of Object.entries(d)) {
+        if (/(?:w|v|u|na|в|у|през|σε|στο|στον|στη|στην|i|í)\s+\{(?:min|a|b)?[Mm]onth\}/.test(tpl!)) {
+          bad.push(`${lang}.${kind}: ${tpl}`);
+        }
+      }
+    }
+    expect(bad).toEqual([]);
   });
 });

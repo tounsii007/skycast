@@ -15,6 +15,7 @@ import { compareShareText } from "@/lib/share";
 import { compareQA, compareQaItems } from "@/lib/seo/compare-qa-i18n";
 import { compareFaq } from "@/lib/seo/compare-faq-i18n";
 import { compareMonth } from "@/lib/seo/compare-month-i18n";
+import { monthName } from "@/lib/seo/month-name";
 import { useLocale } from "@/lib/i18n";
 import { localePath } from "@/lib/seo-url";
 import { useRouteDict } from "@/components/i18n/RouteDictProvider";
@@ -258,8 +259,10 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
   const [pickedMonth, setSelMonth] = useState<number | null>(null);
   const hydrated = useHydrated();
   const selMonth = pickedMonth ?? (hydrated ? new Date().getMonth() : 0);
-  const monthName = (m: number, style: "short" | "long") =>
-    new Intl.DateTimeFormat(tag, { month: style, timeZone: "UTC" }).format(new Date(Date.UTC(2024, m, 1)));
+  // Shared with the server-rendered climate paragraph: the Gregorian calendar is pinned (bare
+  // "fa" makes ICU answer in the Persian solar calendar, so January read "دی") and Greek gets its
+  // nominative rather than the genitive ICU picks for a date context. See seo/month-name.
+  const monthLabel = (m: number, style: "short" | "long") => monthName(tag, m, style);
   const monthScore = (t: number, p: number) => t - p / 15; // warm + dry = better beach month
 
   const head = (side: CompareSide, label: string, isWinner: boolean, onPick: (p: GeoPlace) => void) => {
@@ -418,8 +421,8 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
         const warmA = ta >= tb, dryA = pa <= pb;
         const monthTie = Math.abs(monthScore(ta, pa) - monthScore(tb, pb)) < 1.5;
         const pick = monthTie
-          ? interp(monthT.pickTie, { a: aName, b: bName, month: monthName(m, "long") })
-          : interp(monthT.pick, { w: monthScore(ta, pa) >= monthScore(tb, pb) ? aName : bName, month: monthName(m, "long") });
+          ? interp(monthT.pickTie, { a: aName, b: bName, month: monthLabel(m, "long") })
+          : interp(monthT.pick, { w: monthScore(ta, pa) >= monthScore(tb, pb) ? aName : bName, month: monthLabel(m, "long") });
         const rows = [
           { label: monthT.avgTemp, av: tmp(ta), bv: tmp(tb), aw: warmA, bw: !warmA },
           { label: monthT.rainfall, av: `${fmtNum(round(pa), tag)} mm`, bv: `${fmtNum(round(pb), tag)} mm`, aw: dryA, bw: !dryA },
@@ -437,7 +440,7 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
                   aria-pressed={i === m}
                   className={`rounded-full px-2.5 py-1 text-xs capitalize transition ${i === m ? "bg-brand font-medium text-white" : "inset-surface text-ink-soft hover:text-ink"}`}
                 >
-                  {monthName(i, "short")}
+                  {monthLabel(i, "short")}
                 </button>
               ))}
             </div>
