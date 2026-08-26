@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
-import { countryName, cityPath } from "@/lib/seo/place-format";
+import { countryName, cityPath, countrySlug } from "@/lib/seo/place-format";
 import { resolveCityLooseAny } from "@/lib/seo/resolve-city-server";
 import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { getForecastCached } from "@/lib/seo/air-cached";
@@ -16,6 +16,7 @@ import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@
 import { hasOutdoorLocale } from "@/lib/seo/outdoor-i18n";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { tstr } from "@/lib/i18n-server";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
@@ -216,7 +217,16 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{p("common.moreFor", { city: cityName })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
+          {/* Always-linkable targets first. Below the 50k gate EVERY secondary vertical of this
+              city renders noindex, so the gated block underneath emits nothing and the section
+              was left holding a single chip — measured on /de/outdoor-weather/italy/agliana, a
+              17k town. These three do not depend on the city's own population: its main forecast
+              and hourly page carry the PRIMARY gate (a far lower bar), and the country hub is
+              indexable everywhere. That turns the dead end into four crawlable exits even on the
+              smallest place. */}
           <Link href={`${prefix}${basePath}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{p("common.weatherForecast")}</Link>
+          <Link href={`${prefix}${basePath}/hourly`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{tstr(lang, "page.hourlyTitle")}</Link>
+          <Link href={`${prefix}/country/${countrySlug(city.countryCode)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{country}</Link>
           {/* air-quality sibling shares the 50k gate — link only where indexable. */}
           {citySecondaryIndexableLang(city, lang) && (
             <Link href={`${prefix}${aqiHref}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{p("common.airQuality")}</Link>

@@ -209,8 +209,8 @@ export { canonicalCountrySlug, storeCountrySlug } from "@/lib/seo/country-canoni
 // ── Geo proximity (internal linking) ─────────────────────────────────────────
 /** Nearest OTHER cities to a place (great-circle), for internal linking. Same-name places
  *  excluded. Computed in Java (bbox window + haversine re-rank). Empty on outage. */
-export async function nearbyCities(c: City, n: number): Promise<City[]> {
-  return memo(`nb|${c.lat}|${c.lon}|${c.name}|${n}`, async () => (await placesApi.nearbyCities(c.lat, c.lon, c.name, n)) ?? [], nonEmpty);
+export async function nearbyCities(c: City, n: number, minPop = 0): Promise<City[]> {
+  return memo(`nb|${c.lat}|${c.lon}|${c.name}|${n}|${minPop}`, async () => (await placesApi.nearbyCities(c.lat, c.lon, c.name, n, minPop)) ?? [], nonEmpty);
 }
 
 /** The single nearest city to arbitrary coordinates (e.g. an airport). */

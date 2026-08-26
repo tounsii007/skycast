@@ -342,15 +342,36 @@ public class PlaceRepository {
 
     /** Nearest OTHER places to a coordinate (excluding the same NAME), haversine-ranked. */
     public List<PlaceDto> nearbyCities(double lat, double lon, String excludeName, int n) {
+        return nearbyCities(lat, lon, excludeName, n, 0);
+    }
+
+    /**
+     * Nearest OTHER places, optionally restricted to those of at least {@code minPop} inhabitants.
+     *
+     * <p>WHY THE FLOOR EXISTS. Plain distance ordering is useless for internal linking inside a big
+     * city: the 100 places nearest Florence are all its own quarters — Centro Storico, Oltrarno,
+     * San Frediano, Campo di Marte — every one stored with population 0. The caller then filters
+     * them out (they render noindex), keeps fewer than its three-link floor and emits NOTHING,
+     * while Prato (195k) and Pistoia (90k) sit 20 km away, fully indexable, and never appear in the
+     * first hundred rows. Pushing the floor into SQL makes the query answer the question the caller
+     * actually asks — "nearest places worth linking" — instead of "nearest rows".
+     *
+     * <p>The radius ladder widens for the same reason: with a floor, the tight box can legitimately
+     * come back empty (a small town has no 50k neighbour within ~1.6°), so a third, wider step is
+     * tried before giving up.
+     */
+    public List<PlaceDto> nearbyCities(double lat, double lon, String excludeName, int n, int minPop) {
         double cosLat = Math.max(0.05, Math.cos(lat * DEG));
-        for (double d : new double[]{1.6, 5}) {
+        double[] ladder = minPop > 0 ? new double[]{1.6, 5, 12} : new double[]{1.6, 5};
+        for (double d : ladder) {
             List<PlaceDto> rows = jdbc.query(
                     "SELECT " + COLS + " FROM places"
                             + " WHERE latitude BETWEEN ? AND ? AND longitude BETWEEN ? AND ? AND name <> ?"
+                            + " AND COALESCE(population, 0) >= ?"
                             + " ORDER BY (latitude - ?) ^ 2 + ((longitude - ?) * ?) ^ 2 ASC LIMIT 300",
                     PLACE, lat - d, lat + d, lon - d / cosLat, lon + d / cosLat,
-                    excludeName == null ? "" : excludeName, lat, lon, cosLat);
-            if (rows.size() >= n || d == 5) {
+                    excludeName == null ? "" : excludeName, minPop, lat, lon, cosLat);
+            if (rows.size() >= n || d == ladder[ladder.length - 1]) {
                 return rows.stream()
                         .sorted(Comparator.comparingDouble(b -> haversine(lat, lon, b.lat(), b.lon())))
                         .limit(n).toList();

@@ -160,7 +160,13 @@ public class SeoService {
     }
 
     public List<PlaceDto> nearbyCities(double lat, double lon, String excludeName, int n) {
-        return places.nearbyCities(lat, lon, excludeName, n);
+        return places.nearbyCities(lat, lon, excludeName, n, 0);
+    }
+
+    /** Nearest places of at least {@code minPop} inhabitants — see PlaceRepository for why the
+     *  floor belongs in SQL rather than in the caller's filter. */
+    public List<PlaceDto> nearbyCities(double lat, double lon, String excludeName, int n, int minPop) {
+        return places.nearbyCities(lat, lon, excludeName, n, minPop);
     }
 
     public Optional<PlaceDto> nearestCityToCoord(double lat, double lon) {

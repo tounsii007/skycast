@@ -6,7 +6,7 @@
 // straight into the SSR HTML at zero client cost. Copy comes from the 34-language nearby table.
 import Link from "next/link";
 import { nearbyCities } from "@/lib/db/seo";
-import { citySecondaryIndexable } from "@/lib/seo/robots";
+import { citySecondaryIndexable, SECONDARY_CITY_MIN_POP } from "@/lib/seo/robots";
 import { localizedCity } from "@/lib/place-i18n";
 import { Flag } from "@/components/ui/Flag";
 import { nearbyStrings } from "@/lib/seo/nearby-i18n";
@@ -39,7 +39,14 @@ export async function NearbyInView({
    *  the strip below its 3-link floor. Callers on a 300k micro-niche view pass cityMicroNicheIndexable. */
   indexable?: (c: City) => boolean;
 }) {
-  const near = (await nearbyCities(city, count * 4 + 6))
+  // Ask the store for the nearest LINKABLE places, not the nearest rows. Distance alone returns a
+  // big city's own quarters — the 100 places closest to Florence are Centro Storico, Oltrarno,
+  // San Frediano and friends, every one stored with population 0. `indexable` below then discarded
+  // all of them, the strip fell under its three-link floor and rendered NOTHING, on every city and
+  // in every view that uses it — while Prato (195k) and Pistoia (90k) sat 20 km away, fully
+  // indexable, and never made it into the first hundred rows. Pushing the floor into the query is
+  // what makes the strip exist at all; `indexable` stays as the exact per-view gate on top.
+  const near = (await nearbyCities(city, count * 4 + 6, SECONDARY_CITY_MIN_POP))
     .filter((c) => c.name.toLowerCase() !== city.name.toLowerCase())
     .filter(indexable)
     .slice(0, count);

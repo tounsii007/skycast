@@ -178,8 +178,13 @@ public class SeoController {
             @RequestParam @DecimalMin("-90") @DecimalMax("90") double lat,
             @RequestParam @DecimalMin("-180") @DecimalMax("180") double lon,
             @RequestParam(required = false) @Size(max = 120) String name,
-            @RequestParam @Min(1) @Max(100) int n) {
-        return seo.nearbyCities(lat, lon, name, n);
+            @RequestParam @Min(1) @Max(100) int n,
+            // Optional inhabitants floor. Without it the nearest rows around a big city are its own
+            // quarters (population 0), which every internal-link caller then discards as noindex —
+            // Florence returned 100 neighbours and not one linkable town. Default 0 keeps the old
+            // behaviour for callers that want raw proximity.
+            @RequestParam(required = false, defaultValue = "0") @Min(0) @Max(10_000_000) int minPop) {
+        return seo.nearbyCities(lat, lon, name, n, minPop);
     }
 
     @GetMapping("/nearest")

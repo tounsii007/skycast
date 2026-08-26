@@ -240,8 +240,11 @@ export async function regionDisplayName(countryCode: string, regionSlug: string)
 }
 
 // ── Geo proximity ───────────────────────────────────────────────────────────
-export function nearbyCities(lat: number, lon: number, excludeName: string, n: number): Promise<PlaceJson[] | null> {
-  return get<PlaceJson[]>("/nearby", { lat, lon, name: excludeName, n });
+/** Nearest OTHER places. `minPop` asks the store for the nearest places WORTH LINKING rather than
+ *  the nearest rows: inside a big city the closest hundred are its own quarters, all stored with
+ *  population 0, and a caller that drops them (they render noindex) is left with nothing. */
+export function nearbyCities(lat: number, lon: number, excludeName: string, n: number, minPop = 0): Promise<PlaceJson[] | null> {
+  return get<PlaceJson[]>("/nearby", { lat, lon, name: excludeName, n, ...(minPop > 0 ? { minPop } : {}) });
 }
 export function nearestCityToCoord(lat: number, lon: number): Promise<PlaceJson | null> {
   return get<PlaceJson>("/nearest", { lat, lon });

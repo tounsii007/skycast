@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
+import { countryName, cityPath, citySlug, countrySlug } from "@/lib/seo/place-format";
 import { resolveCityLoose } from "@/lib/db/seo";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
+import { tstr } from "@/lib/i18n-server";
 import { getHistoryCached } from "@/lib/seo/air-cached";
 import { getYearHistoryCached } from "@/lib/seo/history-year-server";
 import { hasHistoryData } from "@/lib/seo/data-quality";
@@ -229,7 +230,13 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
         <h2 className="text-sm font-semibold text-ink">{s("moreTitle", { city: cityLoc })}</h2>
         <p className="mt-1 text-sm text-ink-soft">{s("moreBody")}</p>
         <div className="mt-3 flex flex-wrap gap-2">
+          {/* Two targets that do NOT depend on this city's population, so the section still offers
+              a way out below the 50k gate — where the climate sibling underneath renders noindex
+              and was therefore omitted, leaving a single chip. The hourly page rides the primary
+              gate, the country hub is indexable everywhere. */}
           <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("linkForecast")}</Link>
+          <Link href={`${prefix}${cityPath(city)}/hourly`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{tstr(lang, "page.hourlyTitle")}</Link>
+          <Link href={`${prefix}/country/${countrySlug(city.countryCode)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{country}</Link>
           {/* Climate sibling shares the 50k gate — link only where indexable. */}
           {citySecondaryIndexableLang(city, lang) && (
             <Link href={`${prefix}/climate/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs font-medium text-brand transition hover:text-ink">{s("linkClimate")}</Link>
