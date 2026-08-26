@@ -469,4 +469,34 @@ describe("localisation typography", () => {
     }
     expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
   });
+  it("keeps the Japanese place descriptions in one register", () => {
+    // Japanese runs two registers, and BOTH are correct — the question is only whether one
+    // surface holds one of them. 敬体 (です/ます) addresses the reader; 常体 (だ/である) is
+    // the encyclopedic voice. The place-description tables are the encyclopedic surface,
+    // and three of the four already agreed before v1.23.27:
+    //
+    //   mountain 125 sentences 100 % 常体 · ski 15 · surf 20 · beach 1213 at 44 % 敬体
+    //
+    // The beach table was the outlier and was converted; all four now read 100 % 常体.
+    // News, FAQ and UI are NOT gated here — they address the reader and are 敬体 by design.
+    //
+    // Only SENTENCE-FINAL forms count. "自転車ですぐの距離" is 自転車で + すぐ, not です, and a
+    // rule without the punctuation anchor reports it as a violation.
+    const SURFACES = /(?:beach|mountain|ski|surf)-desc-overrides\.ts$/;
+    const POLITE_FINAL = /(?:です|ます|ました|ません|ましょう|でしょう)[。！？]/u;
+    const bad: string[] = [];
+    for (const p of FILES) {
+      if (!SURFACES.test(p)) continue;
+      const src = readFileSync(p, "utf8");
+      for (const [lang, text] of segments(p, src, false)) {
+        if (lang !== "ja") continue;
+        for (const [body] of valueLiterals(text)) {
+          const m = POLITE_FINAL.exec(body);
+          if (!m) continue;
+          bad.push(`[ja] 敬体 in an 常体 surface — ${p.split("/").slice(-2).join("/")}: …${body.slice(Math.max(0, m.index - 34), m.index + 10)}…`);
+        }
+      }
+    }
+    expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
+  });
 });
