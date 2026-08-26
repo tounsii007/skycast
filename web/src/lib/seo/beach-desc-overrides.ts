@@ -7208,7 +7208,7 @@ const OVERRIDES: Record<string, DescMap> = {
     fa: "{name} شهری ساحلی در جنوب ویتنام است که به تپه‌های ماسه‌ای سرخ و سفید، بادهای پیوسته مناسب کایت‌سرفینگ و ساحلی بلند و پوشیده از نخل شهرت دارد.",
     ja: "{name}は、ベトナム南部の海辺の町で、赤と白の砂丘、カイトサーフィンに適した安定した風、そしてヤシの木が並ぶ長いビーチで知られています。",
     ko: "{name}는 베트남 남부의 해안 도시로, 붉고 하얀 모래 언덕과 카이트서핑에 좋은 꾸준한 바람, 그리고 야자수가 늘어선 긴 해변으로 유명합니다.",
-    vi: "Mũi Né là một thị trấn ven biển ở miền nam Việt Nam, nổi tiếng với những cồn cát đỏ và trắng, gió đều đặn thuận lợi cho lướt ván diều và một bãi biển dài rợp bóng cọ.",
+    vi: "{name} là một thị trấn ven biển ở miền nam Việt Nam, nổi tiếng với những cồn cát đỏ và trắng, gió đều đặn thuận lợi cho lướt ván diều và một bãi biển dài rợp bóng cọ.",
     zh: "{name}以红白相间的沙丘、适合风筝冲浪的稳定海风以及棕榈成荫的绵长海滩闻名，是越南南部的一座海滨小镇。",
   },
   "hoi-an-an-bang": {
