@@ -70,7 +70,7 @@
       "sub": "màx. diària ≥ 35 °C"
     },
     "humidHeat": {
-      "label": "Dies d’estrès per calor",
+      "label": "Dies d'estrès per calor",
       "sub": "≥ 30 °C amb humitat ≥ 60 %"
     },
     "aridity": {
@@ -78,7 +78,7 @@
       "sub": "precipitació anual − evaporació"
     },
     "fireRisk": {
-      "label": "Dies de risc d’incendi",
+      "label": "Dies de risc d'incendi",
       "sub": "calorós, sec i ventós"
     },
     "snow": {
@@ -88,7 +88,7 @@
   },
   "assessTitle": "Què significa això per a {city}",
   "assessBody": "A mitjan segle, les pressions projectades més fortes per a {city} són {hazards}.{easing}",
-  "assessEasing": " Algunes pressions s’atenuen en el mateix període: {easing}.",
+  "assessEasing": " Algunes pressions s'atenuen en el mateix període: {easing}.",
   "trend": {
     "very-strong-increase": {
       "phrase": "puja molt fortament",
@@ -152,5 +152,5 @@
   "faqCoolQ": "Com canvia la demanda d'energia de refrigeració a {city}?",
   "faqCoolA": "Els graus-dia de refrigeració (un indicador aproximat de la demanda d'aire condicionat) passen d'uns {base} a {fut} — {word} —, mentre que la demanda de calefacció disminueix.",
   "faqSrcQ": "D'on provenen aquestes dades de risc climàtic?",
-  "faqSrcA": "Compara dues finestres de 30 anys de l'API climàtica CMIP6 reescalada d'Open-Meteo ({model}, resolució d'uns 20 km): un període de referència {b1}–{b2} i una projecció {f1}–{f2}. Els indicadors segueixen les definicions estàndard de dies llindar de l'ETCCDI i de graus-dia de la WMO."
+  "faqSrcA": "Compara dues finestres de 30 anys de l'API climàtica CMIP6 reescalada d'Open-Meteo ({model}, resolució d'uns 20 km): un període de referència {b1}–{b2} i una projecció {f1}–{f2}. Els indicadors segueixen les definicions estàndard de dies llindar de l'ETCCDI i de graus-dia de l'OMM."
 }

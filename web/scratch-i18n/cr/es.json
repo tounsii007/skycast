@@ -129,7 +129,7 @@
   },
   "senseAdverse": "Riesgo al alza",
   "senseBenign": "En descenso",
-  "senseNeutral": "En cambio",
+  "senseNeutral": "En transición",
   "fromLabel": "desde {v}",
   "agreeLabel": "{n} de {m} modelos coinciden en la dirección",
   "howTitle": "Cómo se calculan estas cifras",
