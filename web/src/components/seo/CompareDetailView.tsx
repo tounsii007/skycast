@@ -16,7 +16,8 @@ import { SITE_URL } from "@/lib/site";
 import { isSeoLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
 import { tstr } from "@/lib/i18n-server";
 import { trailLd, faqLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { compareFaq } from "@/lib/seo/compare-faq-i18n";
+import { compareFaq, compareHowAnswer } from "@/lib/seo/compare-faq-i18n";
+import { clockGap, formatHours, utcOffsetHours } from "@/lib/seo/tz-offset";
 import { compareQaItems } from "@/lib/seo/compare-qa-i18n";
 import { SHOWCASE_PAIRS, SHOWCASE_CANONICAL, isIndexableComparePair, holidayComparePool, sampleHolidayCompare, holidayLabel, isrRotationSeed } from "@/lib/seo/compare-pairs";
 import { getClimateDirectCached } from "@/lib/seo/climate-cached";
@@ -24,6 +25,7 @@ import { hasClimateData } from "@/lib/seo/climate-quality";
 import { countryCcsFromSlug } from "@/lib/seo/country-slug";
 import { compareContext } from "@/lib/seo/compare-context";
 import { compareClimateParagraph } from "@/lib/seo/compare-climate-facts";
+import { fmtPercent } from "@/lib/units";
 import { stableHash } from "@/lib/seo/stable-hash";
 import { composeMetaDesc } from "@/lib/seo/meta-description";
 import { CompareView, type CompareSide } from "@/components/seo/CompareView";
@@ -215,6 +217,9 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
     name: holidayLabel(citySlug(city), lang) ?? city.name, context, countryCode: city.countryCode, country: countryName(city.countryCode), path: cityPath(city),
     temp: brief.temperature, apparent: brief.apparentTemperature, tempMax: brief.tempMax, tempMin: brief.tempMin,
     code: brief.weatherCode, precip: brief.precipProbMax, wind: brief.windSpeed, humidity: brief.humidity, uv: brief.uvIndexMax, score,
+    // Resolved HERE rather than in the view: a zone's offset changes at a DST boundary, and two
+    // sides computing it at slightly different instants would disagree for that hour.
+    utcOffsetHours: utcOffsetHours(brief.timezone) ?? undefined,
   });
 
   // Localized FAQ for the JSON-LD — matches what the /<lang>/ page (and a crawler requesting
@@ -223,7 +228,9 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
   // Must mirror CompareView's rendered FAQ one-to-one (same four questions, same branch
   // choices) — the FAQPage node may only list what the page actually shows.
   const fq = compareFaq(lang);
-  const degC = (v: number) => `${round(v)} °C`;
+  const degC = (v: number) => `${round(v)} °C`;
+  const clockRaw = clockGap(aLoc, utcOffsetHours(ba.timezone), bLoc, utcOffsetHours(bb.timezone));
+  const howClock = clockRaw ? { ...clockRaw, hours: formatHours(clockRaw.hours, inLanguage) } : null;
   const faqs = [
     {
       q: interp(fq.qBetter, { a: aLoc, b: bLoc }),
@@ -239,7 +246,19 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
         diff: degC(Math.abs(ba.temperature - bb.temperature)),
       }),
     },
-    { q: interp(fq.qHow, { a: aLoc, b: bLoc }), a: fq.aHow },
+    {
+      q: interp(fq.qHow, { a: aLoc, b: bLoc }),
+      // Same builder as the rendered page, so the FAQPage node cannot state a different method —
+      // or a different "widest gap" — from the paragraph the reader sees.
+      a: compareHowAnswer(
+        lang,
+        { label: aLoc, temp: ba.temperature, precip: ba.precipProbMax, wind: ba.windSpeed, humidity: ba.humidity, uv: ba.uvIndexMax },
+        { label: bLoc, temp: bb.temperature, precip: bb.precipProbMax, wind: bb.windSpeed, humidity: bb.humidity, uv: bb.uvIndexMax },
+        { temp: tstr(lang, "cmp.temperature"), rain: tstr(lang, "cmp.rain"), wind: tstr(lang, "m.wind"), humidity: tstr(lang, "m.humidity"), uv: tstr(lang, "m.uvIndex") },
+        { temp: degC, pct: (v) => fmtPercent(round(v), inLanguage), wind: (v) => `${round(v)} km/h`, num: (v) => String(round(v)) },
+        howClock,
+      ),
+    },
     { q: interp(fq.qWhen, { a: aLoc, b: bLoc }), a: interp(fq.aWhen, { a: aLoc, b: bLoc }) },
     // The "key questions" block, which the page has always rendered and the FAQPage node has
     // always omitted: four questions were advertised where nine were shown. Same builder as

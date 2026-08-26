@@ -13,7 +13,8 @@ import { ArrowLeftRight, Check, CloudSun, Crown, Droplets, Globe2, Share2, SunMe
 import type { LucideIcon } from "lucide-react";
 import { compareShareText } from "@/lib/share";
 import { compareQA, compareQaItems } from "@/lib/seo/compare-qa-i18n";
-import { compareFaq } from "@/lib/seo/compare-faq-i18n";
+import { compareFaq, compareHowAnswer } from "@/lib/seo/compare-faq-i18n";
+import { clockGap, formatHours } from "@/lib/seo/tz-offset";
 import { compareMonth } from "@/lib/seo/compare-month-i18n";
 import { monthName } from "@/lib/seo/month-name";
 import { useLocale } from "@/lib/i18n";
@@ -21,7 +22,7 @@ import { localePath } from "@/lib/seo-url";
 import { useRouteDict } from "@/components/i18n/RouteDictProvider";
 import { BCP47 } from "@/lib/seo/i18n-seo";
 import { useLocation } from "@/lib/location-context";
-import { fmtNum, fmtSpeed, fmtTemp, speedUnit } from "@/lib/units";
+import { fmtNum, fmtPercent, fmtSpeed, fmtTemp, speedUnit } from "@/lib/units";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { localizedCondition } from "@/lib/weather-codes";
 import { slugify, countrySlugFromCode } from "@/lib/slug";
@@ -55,6 +56,9 @@ export interface CompareSide {
   humidity: number;
   uv: number;
   score: number;
+  /** Current UTC offset of the place's zone, in hours. Computed on the SERVER (see seo/tz-offset)
+   *  so a DST boundary cannot make the server and the client disagree. */
+  utcOffsetHours?: number;
 }
 
 const round = (n: number) => Math.round(n);
@@ -214,6 +218,10 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
   // nicer overall) so the page does not answer the same intent twice. The server emits the
   // SAME four as FAQPage JSON-LD in CompareDetailView; keep the two in step.
   const fq = compareFaq(code);
+  // Same instant, different time of day. The offsets come from the server (CompareSide), so this
+  // is pure arithmetic here and cannot drift between the server render and hydration.
+  const gapRaw = clockGap(aName, a.utcOffsetHours, bName, b.utcOffsetHours);
+  const howClock = gapRaw ? { ...gapRaw, hours: formatHours(gapRaw.hours, tag) } : null;
   const faqs = [
     {
       q: interp(fq.qBetter, { a: aName, b: bName }),
@@ -228,7 +236,20 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
         fa: tmp(a.apparent), fb: tmp(b.apparent), diff: tmp(Math.abs(a.temp - b.temp)),
       }),
     },
-    { q: interp(fq.qHow, { a: aName, b: bName }), a: fq.aHow },
+    {
+      q: interp(fq.qHow, { a: aName, b: bName }),
+      // The methodology is the same for every pair — the two closing sentences are not. See
+      // compareHowAnswer: which measure the two actually differ on, and whether "the same
+      // moment" is the same time of day in both.
+      a: compareHowAnswer(
+        code,
+        { label: aName, temp: a.temp, precip: a.precip, wind: a.wind, humidity: a.humidity, uv: a.uv },
+        { label: bName, temp: b.temp, precip: b.precip, wind: b.wind, humidity: b.humidity, uv: b.uv },
+        { temp: t("cmp.temperature"), rain: t("cmp.rain"), wind: t("m.wind"), humidity: t("m.humidity"), uv: t("m.uvIndex") },
+        { temp: tmp, pct: (v) => fmtPercent(round(v), tag), wind: (v) => `${fmtSpeed(v, units, tag)} ${spd}`, num: (v) => fmtNum(round(v), tag) },
+        howClock,
+      ),
+    },
     { q: interp(fq.qWhen, { a: aName, b: bName }), a: interp(fq.aWhen, { a: aName, b: bName }) },
   ];
 
