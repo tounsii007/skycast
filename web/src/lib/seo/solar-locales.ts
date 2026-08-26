@@ -1622,7 +1622,7 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.sunshine": "Napsütés",
     "solar.peakPower": "Csúcsteljesítmény",
     "solar.co2Avoided": "Ma elkerült CO₂",
-    "solar.co2Note": "Tájékoztató jellegű, a {kwp} kWp-os otthoni példára, a világátlagos hálózati intenzitás mellett.",
+    "solar.co2Note": "Tájékoztató jellegű, a példaként vett {kwp} kWp-os otthoni rendszerre, a világátlagos hálózati intenzitás mellett.",
     "solar.inCountry": "Napenergia: {country}",
     "solar.worldwide": "Napenergia világszerte",
     "solar.at": "{time}-kor",

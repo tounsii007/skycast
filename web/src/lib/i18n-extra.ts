@@ -9057,7 +9057,7 @@ export const EXTRA: Record<string, Dict> = {
     "ev.sessionQualifying": "Időmérő",
     "ev.sessionRace": "Futam",
     "ev.faqQ3": "Mekkora az eső valószínűsége itt: {name}?",
-    "ev.faqA3": "Átlagosan a(z) {name} a {total} napjából körülbelül {wet} napon esik az eső, a jellemző napi esély pedig {rainProb}% körül alakul. A legfrissebb adatokért lásd a fenti napi előrejelzést.",
+    "ev.faqA3": "Átlagosan a(z) {name} {total} napjából körülbelül {wet} napon esik az eső, a jellemző napi esély pedig {rainProb}% körül alakul. A legfrissebb adatokért lásd a fenti napi előrejelzést.",
     "ev.mattersSports": "A(z) {name} eseményen az időjárás alakítja a küzdelmet és a lelátói élményt egyaránt – a hőmérséklet, a szél és az eső mind számít. Íme a részletes, napról napra szóló előrejelzés.",
     "ev.mattersMusic": "A(z) {name} rendezvényre készülsz? Számolj az esővel, a kempingezés kényelmével és a hűvös éjszakákkal. Íme a napról napra szóló előrejelzés, hogy a megfelelő felszerelést pakold be.",
     "ev.mattersFestivals": "Egy szabadtéri eseménynél, mint a(z) {name}, az időjárás adja meg a hangulatot – napsütés, zápor vagy hirtelen lehűlés, mind más napot hoz. Íme, mire számíthatsz, napról napra.",

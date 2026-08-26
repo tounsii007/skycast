@@ -579,7 +579,7 @@ export const UV_PS_LOCALES: Record<string, Record<string, string>> = {
     "uv.outlookLegend": "Napi maximum UV",
     "uv.source": "Az UV-index és a derült égbolti UV numerikus időjárási modellekből származik az Open-Meteón keresztül; a sávok a WHO/WMO globális UV-index skáláját követik. A napvédelmi tanácsok általános útmutatásul szolgálnak.",
     "uv.faqQ1": "Mennyi ma az UV-index {city} területén?",
-    "uv.faqA1": "Az UV-index {city} területén jelenleg a {band} sávban van, csúcsa körülbelül {peak} {time} körül. UV 3-tól felfelé napvédelem ajánlott – a fenti védelmi idősávból és óránkénti görbéből pontosan látható, mikor legerősebb a nap.",
+    "uv.faqA1": "Az UV-index {city} területén jelenleg a(z) {band} sávban van, csúcsa körülbelül {peak} {time} körül. UV 3-tól felfelé napvédelem ajánlott – a fenti védelmi idősávból és óránkénti görbéből pontosan látható, mikor legerősebb a nap.",
     "uv.faqQ2": "Mikor van ma szükségem napvédelemre {city} területén?",
     "uv.faqA2": "Ma {city} területén az UV-index {from} és {to} között 3 vagy annál magasabb, a napi csúcsérték pedig {peak} körül alakul. Ebben az idősávban van értelme az árnyéknak, a fényvédőnek, a kalapnak és a napszemüvegnek – ezen az időszakon kívül a védtelen bőrt nem fenyegeti érdemi kockázat. UV 6-tól a világos bőr leégési ideje már percekben mérhető, nem órákban.",
     "uv.faqA2None": "{city} területén az UV-index ma egyetlen órában sem éri el a 3-at, így nincs olyan idősáv, amelyre napvédelem vonatkozna. Ez évszakos megállapítás, nem állandó: ugyanez a hely az év más szakában a világos órái nagy részére kaphat ilyen idősávot.",

@@ -432,7 +432,7 @@ export const OUTDOOR_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "outdoor.band.fair": `Megfelelő`,
     "outdoor.band.poor": `Gyenge`,
     "outdoor.faq.bestQ": `Melyik a legjobb szabadtéri tevékenység ma {city} városában?`,
-    "outdoor.faq.bestA": `Ma {city} városában a {top} a legjobb választás, {topScore} pont a 100-ból ({band}). Azért kerül előre, mert {temp}, {precip} esélyű eső és {wind} sebességű szél most jobban kedvez neki, mint a másik négy tevékenységnek. A fenti táblázat egymás mellett pontozza a túrázást, a futást, a kerékpározást, a kempingezést és a grillezést, mindegyiknél a hét legjobb napjával.`,
+    "outdoor.faq.bestA": `Ma {city} városában a(z) {top} a legjobb választás, {topScore} pont a 100-ból ({band}). Azért kerül előre, mert {temp}, {precip} esélyű eső és {wind} sebességű szél most jobban kedvez neki, mint a másik négy tevékenységnek. A fenti táblázat egymás mellett pontozza a túrázást, a futást, a kerékpározást, a kempingezést és a grillezést, mindegyiknél a hét legjobb napjával.`,
     "outdoor.faq.hikingQ": `Jó idő van ma túrázáshoz {city} városában?`,
     "outdoor.faq.hikingA": `A túrázás ma {score} pontot kap a 100-ból {city} városában, ami {band} minősítésnek felel meg. A pontszám {temp}, {precip} csapadékesély és {wind} sebességű szél alapján áll össze – ez a három dolog dönti el, hogy egy útvonal élmény lesz-e vagy gyötrelem. A közelgő hét legjobb túranapja: {bestDay}.`,
     "outdoor.faq.runningQ": `Melyik a legjobb nap futáshoz {city} városában ezen a héten?`,
@@ -440,7 +440,7 @@ export const OUTDOOR_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "outdoor.faq.scoreQ": `Hogyan számítjuk ki a szabadtéri pontszámot {city} városára?`,
     "outdoor.faq.scoreA": `Minden tevékenység saját 0–100-as értékelést kap {city} élő előrejelzéséből: mennyire tér el a hőmérséklet az adott tevékenység ideális sávjától, továbbá a csapadék valószínűsége, a szélsebesség és a felhőzet, tevékenységenként eltérő súllyal. 70 fölött jó nap a szabadban lenni, 40 alatt érdemes kivárni.`,
     "outdoor.faq.weekQ": `Melyik nap a legjobb a szabadban lenni {city} városában ezen a héten?`,
-    "outdoor.faq.weekA": `Ez a tevékenységtől függ – ezért mindegyik mind a hét napra kap pontot: {city} városában a {top} csúcsnapja {bestDay}. A körülbelül három napnál távolabbi pontszámok a napi előrejelzést követik az aktuális viszonyok helyett, így a távolabbi napok a közeledtükkel pontosodnak.`,
+    "outdoor.faq.weekA": `Ez a tevékenységtől függ – ezért mindegyik mind a hét napra kap pontot: {city} városában a(z) {top} csúcsnapja {bestDay}. A körülbelül három napnál távolabbi pontszámok a napi előrejelzést követik az aktuális viszonyok helyett, így a távolabbi napok a közeledtükkel pontosodnak.`,
   },
   sv: {
     "outdoor.metaTitle": `{city} utomhusbetyg – Vandring, Löpning & Cykling`,
