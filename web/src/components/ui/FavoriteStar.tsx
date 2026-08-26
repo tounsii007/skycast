@@ -31,7 +31,7 @@ export function FavoriteStar({
   /** Toggle handler. Receives the originating mouse event so the caller can
    *  stop propagation when the star is nested inside a clickable row. */
   onToggle: (e: React.MouseEvent<HTMLButtonElement>) => void;
-  /** Accessible label, e.g. "Add to favorites" / "Remove from favorites". */
+  /** Accessible label, e.g. "Add to favourites" / "Remove from favourites". */
   label: string;
   className?: string;
 }) {

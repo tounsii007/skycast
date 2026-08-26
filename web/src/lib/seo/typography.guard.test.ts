@@ -401,4 +401,72 @@ describe("localisation typography", () => {
     }
     expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
   });
+  it("writes English in the one variant the corpus actually uses — British", () => {
+    // The app ships ONE English. There is no en-GB and no en-US table: hreflang names only
+    // "en" plus x-default, and en-US/en-GB appear solely as BCP-47 tags handed to Intl.
+    // So the question was never which of two variants wins, but whether the one is
+    // consistent — and measured on UNIQUE strings it was already British by a wide margin:
+    //
+    //   place blurbs 84:10 · SEO views 25:0 · news 16:0 · FAQ 1:0 · UI 3:13 · total 139:33
+    //
+    // Every SEO-visible surface read 100 % British; the American minority sat in a handful
+    // of UI labels and one batch of blurb titles. v1.23.22 unified those 20 places.
+    //
+    // Counting on unique strings matters: a blurb title is the lookup KEY in all 33 language
+    // files, so a raw occurrence count reports every phrase 33 times and turns twenty places
+    // into a seven-hundred-place campaign that isn't there.
+    const BRITISH: Record<string, string> = {
+      color: "colour", colors: "colours", colored: "coloured", colorful: "colourful",
+      harbor: "harbour", harbors: "harbours",
+      neighbor: "neighbour", neighbors: "neighbours", neighboring: "neighbouring",
+      behavior: "behaviour", favor: "favour", favors: "favours", favored: "favoured",
+      favorite: "favourite", favorites: "favourites",
+      vapor: "vapour", odor: "odour", splendor: "splendour",
+      center: "centre", centers: "centres", centered: "centred",
+      theater: "theatre", fiber: "fibre", liter: "litre", liters: "litres",
+      organize: "organise", organized: "organised", organizing: "organising",
+      realize: "realise", realized: "realised", recognize: "recognise", recognized: "recognised",
+      analyze: "analyse", analyzed: "analysed", analyzing: "analysing",
+      specialized: "specialised", summarize: "summarise", optimized: "optimised",
+      traveled: "travelled", traveling: "travelling", traveler: "traveller", travelers: "travellers",
+      canceled: "cancelled", modeling: "modelling", modeled: "modelled",
+      labeled: "labelled", labeling: "labelling", fueled: "fuelled", marvelous: "marvellous",
+      defense: "defence", offense: "offence", catalog: "catalogue",
+      gray: "grey", aluminum: "aluminium", sulfur: "sulphur", cozy: "cosy", smolder: "smoulder",
+      airplane: "aeroplane", counterclockwise: "anticlockwise",
+    };
+    // Deliberately absent — in a weather app these are their OWN word, not a dialect signal:
+    //   fall (temperatures fall) · while · among · toward · line (snow line) · lift (updraft)
+    //   flat (flat sea) · story · practice · license · draft · program · mold · tire · curb
+    //   highway · sidewalk · gasoline (both variants use them)
+    const words = Object.keys(BRITISH);
+    const RE = new RegExp(`(?<![A-Za-z-])(${words.join("|")})(?![A-Za-z-])`, "g");
+
+    const bad: string[] = [];
+    const seen = new Set<string>();
+    for (const p of FILES) {
+      const src = readFileSync(p, "utf8");
+      for (const [lang, text] of segments(p, src, false)) {
+        if (lang !== "en") continue;
+        for (const [body] of valueLiterals(text)) {
+          // A dotted identifier is a lookup KEY (nav.favorites, sec.centers, center.compare)
+          // and never reaches a reader. Renaming one breaks every language at once.
+          if (/^[a-z][a-zA-Z0-9]*\.[a-zA-Z0-9.]+$/.test(body)) continue;
+          if (seen.has(body)) continue;
+          let m: RegExpExecArray | null;
+          RE.lastIndex = 0;
+          while ((m = RE.exec(body))) {
+            // Only lower case. Every capitalised hit in this corpus is a proper name
+            // ("Pearl Harbor", "Rockefeller Center") or a Title-Case heading, and both are
+            // correct as written — unifying them would corrupt place names.
+            if (m[1][0] !== m[1][0].toLowerCase()) continue;
+            seen.add(body);
+            bad.push(`[en] ${m[1]} → ${BRITISH[m[1]]} — ${p.split("/").slice(-2).join("/")}: …${body.slice(Math.max(0, m.index - 30), m.index + 24).replace(/\s+/g, " ")}…`);
+            break;
+          }
+        }
+      }
+    }
+    expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
+  });
 });

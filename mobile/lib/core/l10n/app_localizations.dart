@@ -415,7 +415,7 @@ const Map<String, Map<String, String>> _strings = {
     'safe.1': 'Stay indoors and away from windows during storms.',
     'safe.2': 'Avoid low-lying areas and flood-prone roads.',
     'safe.3': 'Stay hydrated and avoid strenuous activity in heat.',
-    'sec.centers': 'Weather centers',
+    'sec.centers': 'Weather centres',
     'sug.rain': 'Will it rain this weekend?', 'sug.wear': 'What should I wear today?', 'sug.hike': 'Is it good for hiking?',
     'sug.air': 'How\'s the air quality?', 'sug.uv': 'What\'s the UV index?', 'sug.allergy': 'How\'s the pollen today?',
     'sug.swim': 'Is it good for swimming?', 'sug.week': 'How\'s the week ahead?', 'sug.where': 'Where am I?',

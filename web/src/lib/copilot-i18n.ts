@@ -518,7 +518,7 @@ const PHRASES: Record<string, Dict> = {
     "r.cloth.rain.t": "Bring rain gear", "r.cloth.rain.d": "A waterproof layer or umbrella keeps you dry.",
     "r.act.great.t": "Great for the outdoors", "r.act.great.d": "Ideal for a run, hike or cycle.",
     "r.act.decent.t": "Decent outdoor window", "r.act.decent.d": "Fine for a walk — watch the sky.",
-    "r.act.indoor.t": "Better indoors", "r.act.indoor.d": "Conditions favor indoor plans.",
+    "r.act.indoor.t": "Better indoors", "r.act.indoor.d": "Conditions favour indoor plans.",
     "r.act2.museum.t": "Visit a museum", "r.act2.museum.d": "A dry, calm way to ride out the storm.",
     "r.act2.cafe.t": "Cozy up in a café", "r.act2.cafe.d": "Warm drink, good book, watch it pass.",
     "r.act2.movie.t": "Catch a movie", "r.act2.movie.d": "Perfect weather to stay in and watch.",
