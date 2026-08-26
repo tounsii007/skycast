@@ -245,9 +245,9 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
     // CompareView, so the two cannot describe different pages. Metric units, like degC above —
     // the structured data states one canonical unit rather than the reader's preference.
     ...compareQaItems(lang, inLanguage, "metric",
-      { label: aLoc, temp: ba.temperature, precip: ba.precipProbMax, wind: ba.windSpeed, uv: ba.uvIndexMax, score: sa },
-      { label: bLoc, temp: bb.temperature, precip: bb.precipProbMax, wind: bb.windSpeed, uv: bb.uvIndexMax, score: sb },
-    ),
+      { label: aLoc, temp: ba.temperature, precip: ba.precipProbMax, wind: ba.windSpeed, uv: ba.uvIndexMax, humidity: ba.humidity, score: sa },
+      { label: bLoc, temp: bb.temperature, precip: bb.precipProbMax, wind: bb.windSpeed, uv: bb.uvIndexMax, humidity: bb.humidity, score: sb },
+    ).items,
   ];
   const ld = jsonLdScript([
     trailLd([{ name: tstr(lang, "nav.home"), url: `${prefix}/` }, { name: `${aLoc} vs ${bLoc}`, url: `${prefix}/weather-compare/${slug}` }]),

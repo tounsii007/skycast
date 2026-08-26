@@ -167,6 +167,23 @@ export function fmtSpeed(kmh: number, system: UnitSystem, tag?: string): string 
   return tag ? fmtNum(v, tag) : `${v}`;
 }
 
+/**
+ * Languages that set the percent sign TIGHT against the number. Everyone else takes a NO-BREAK
+ * space, per ISO 31-0 (% is a unit like any other). This is the house rule that
+ * `seo/typography.guard.test.ts` enforces across the translated corpus — but that gate can only
+ * see percent signs written INSIDE a locale string. Where the sign is glued on in code, as the
+ * compare page's key-question answers did, it stayed tight in all 34 languages: measured live on
+ * 26.08.2026 the German page read "92% statt 100%" where its own prose rule says "92 %".
+ */
+const PERCENT_TIGHT = new Set(["en", "ja", "ko", "zh", "ar", "fa"]);
+
+/** A percentage written the way `tag`'s language writes it — "45%" or "45 %" with a NO-BREAK space. */
+export function fmtPercent(value: number, tag: string, maxFrac = 0): string {
+  const n = fmtNum(value, tag, maxFrac > 0 ? { maximumFractionDigits: maxFrac } : undefined);
+  const lang = (tag.split("-")[0] || "en").toLowerCase();
+  return PERCENT_TIGHT.has(lang) ? `${n}%` : `${n}\u00a0%`;
+}
+
 // One cached time formatter per locale tag.
 const CLOCK_FMT = new Map<string, Intl.DateTimeFormat>();
 

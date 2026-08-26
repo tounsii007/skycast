@@ -237,11 +237,18 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
   const qaT = compareQA(code);
   const nm = (x: CompareSide) => localizedCity(x.name, code);
   // Built by the shared builder so the FAQPage node the route emits lists exactly these answers.
-  const qaSide = (x: CompareSide, label: string) => ({ label, temp: x.temp, precip: x.precip, wind: x.wind, uv: x.uv, score: x.score });
-  const qa = compareQaItems(code, tag, units, qaSide(a, nm(a)), qaSide(b, nm(b)));
+  const qaSide = (x: CompareSide, label: string) => ({ label, temp: x.temp, precip: x.precip, wind: x.wind, uv: x.uv, humidity: x.humidity, score: x.score });
+  const { items: qa, aWins, bWins } = compareQaItems(code, tag, units, qaSide(a, nm(a)), qaSide(b, nm(b)));
+  // The recommendation says how the five measures SPLIT rather than repeating the comfort score
+  // the verdict above and the first FAQ answer both already give. See compare-qa-i18n's header.
   const qaRecommend = tie
-    ? interp(qaT.recommendTie, { sa: fmtNum(a.score, tag), sb: fmtNum(b.score, tag) })
-    : interp(qaT.recommend, { w: localizedCity(winner!.name, code), sw: fmtNum(Math.max(a.score, b.score), tag), sl: fmtNum(Math.min(a.score, b.score), tag) });
+    ? interp(qaT.recommendTie, { a: aName, b: bName, na: fmtNum(aWins, tag), nb: fmtNum(bWins, tag) })
+    : interp(qaT.recommend, {
+        w: localizedCity(winner!.name, code),
+        l: localizedCity((winner === a ? b : a).name, code),
+        nw: fmtNum(winner === a ? aWins : bWins, tag),
+        nl: fmtNum(winner === a ? bWins : aWins, tag),
+      });
 
   // "When to go?" — month-by-month climate comparison. SSR renders a stable month (January) to
   // avoid a hydration mismatch; the client selects the current month on mount.
