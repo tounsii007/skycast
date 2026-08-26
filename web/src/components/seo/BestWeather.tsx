@@ -18,7 +18,7 @@ import { FaqList } from "@/components/seo/FaqList";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { BCP47, isRtlLang } from "@/lib/seo/i18n-seo";
-import { fmtNum } from "@/lib/units";
+import { fmtNum, speedUnit } from "@/lib/units";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
@@ -152,7 +152,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
                     <ArrowUp className="size-3 text-hot" aria-hidden="true" /><span className={hotCls("", r.tempMax)} style={hotStyle(r.tempMax)}>{fmtNum(round(r.tempMax), bcp)}°</span>
                     <ArrowDown className="ms-0.5 size-3 text-cold" aria-hidden="true" />{fmtNum(round(r.tempMin), bcp)}°
                   </span>
-                  <span className="inline-flex items-center gap-0.5"><Wind className="size-3" aria-hidden="true" />{fmtNum(round(r.windSpeed), bcp)} km/h</span>
+                  <span className="inline-flex items-center gap-0.5"><Wind className="size-3" aria-hidden="true" />{fmtNum(round(r.windSpeed), bcp)} {speedUnit("metric", lang)}</span>
                   <span className="inline-flex items-center gap-0.5"><Droplet className="size-3" aria-hidden="true" />{fmtNum(round(r.precip), bcp)}%</span>
                 </div>
               </div>
@@ -188,7 +188,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
                       <ArrowUp className="size-2.5 text-hot" aria-hidden="true" /><span className={hotCls("", r.tempMax)} style={hotStyle(r.tempMax)}>{fmtNum(round(r.tempMax), bcp)}°</span>
                       <ArrowDown className="ms-0.5 size-2.5 text-cold" aria-hidden="true" />{fmtNum(round(r.tempMin), bcp)}°
                     </span>
-                    <span className="inline-flex items-center gap-0.5"><Wind className="size-2.5" aria-hidden="true" />{fmtNum(round(r.windSpeed), bcp)} km/h</span>
+                    <span className="inline-flex items-center gap-0.5"><Wind className="size-2.5" aria-hidden="true" />{fmtNum(round(r.windSpeed), bcp)} {speedUnit("metric", lang)}</span>
                     <span className="inline-flex items-center gap-0.5"><Droplet className="size-2.5" aria-hidden="true" />{fmtNum(round(r.precip), bcp)}%</span>
                   </div>
                 </div>

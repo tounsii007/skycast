@@ -71,7 +71,7 @@
     },
     "humidHeat": {
       "label": "Kuumastressi päevad",
-      "sub": "≥ 30 °C ja ≥ 60 % õhuniiskus"
+      "sub": "≥ 30 °C ja ≥ 60 % õhuniiskus"
     },
     "aridity": {
       "label": "Veebilanss",

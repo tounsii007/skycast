@@ -41,7 +41,7 @@ export const ko: ClimateChangeDict = {
     veryHot: "극한 폭염일", veryHotSub: "연중 최고기온 35 °C 초과 일수",
     summerDays: "여름일", summerDaysSub: "연중 최고기온 25 °C 초과 일수",
     tropicalNights: "열대야", tropicalNightsSub: "연중 최저기온 20 °C 초과 일수",
-    humidHeat: "열스트레스일", humidHeatSub: "연중 30 °C 초과·습도 ≥ 60 % 일수",
+    humidHeat: "열스트레스일", humidHeatSub: "연중 30 °C 초과·습도 ≥ 60% 일수",
     frostDays: "서리일", frostDaysSub: "연중 최저기온 0 °C 미만 일수",
     iceDays: "결빙일", iceDaysSub: "연중 최고기온 0 °C 미만 일수",
     annualRain: "연간 강수량", annualRainSub: "연간 합계",

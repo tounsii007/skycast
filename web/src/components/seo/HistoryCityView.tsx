@@ -10,7 +10,7 @@ import { getHistoryCached } from "@/lib/seo/air-cached";
 import { getYearHistoryCached } from "@/lib/seo/history-year-server";
 import { hasHistoryData } from "@/lib/seo/data-quality";
 import { historyTrends } from "@/lib/history";
-import { tempColor, fmtNum } from "@/lib/units";
+import { fmtNum, speedUnit, tempColor } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
 import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
@@ -123,7 +123,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
         t.warmest && { label: s("recWarmest"), value: `${num(t.warmest.tempMax)} °C`, date: dOf(t.warmest.date, bcp, { day: "numeric", month: "short" }), accent: ACCENTS.bad },
         t.coldest && { label: s("recColdest"), value: `${num(t.coldest.tempMin)} °C`, date: dOf(t.coldest.date, bcp, { day: "numeric", month: "short" }), accent: "#56b4e9" },
         t.wettest && { label: s("recWettest"), value: `${num(t.wettest.precipitationSum)} mm`, date: dOf(t.wettest.date, bcp, { day: "numeric", month: "short" }), accent: ACCENTS.mod },
-        t.windiest && { label: s("recWindiest"), value: `${num(t.windiest.windMax)} km/h`, date: dOf(t.windiest.date, bcp, { day: "numeric", month: "short" }), accent: ACCENTS.warn },
+        t.windiest && { label: s("recWindiest"), value: `${num(t.windiest.windMax)} ${speedUnit("metric", lang)}`, date: dOf(t.windiest.date, bcp, { day: "numeric", month: "short" }), accent: ACCENTS.warn },
       ].filter(Boolean) as Array<{ label: string; value: string; date: string; accent: string }>
     : [];
 

@@ -71,7 +71,7 @@
     },
     "humidHeat": {
       "label": "Hittestress-dagen",
-      "sub": "≥ 30 °C bij ≥ 60 % luchtvochtigheid"
+      "sub": "≥ 30 °C bij ≥ 60 % luchtvochtigheid"
     },
     "aridity": {
       "label": "Waterbalans",

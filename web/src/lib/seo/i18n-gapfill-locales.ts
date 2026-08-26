@@ -205,8 +205,8 @@ export const I18N_GAPFILL_LOCALES: Partial<Record<PageLang, Record<string, strin
     "hydro.noHydro": "Δεν υπάρχουν προειδοποιήσεις πλημμύρας ή βροχής σε ισχύ αυτή τη στιγμή.",
   },
   "tr": {
-    "hydro.officialInEffect": "{city} için yürürlükteki resmi uyarılar",
-    "hydro.officialParamount": "Bu resmi uyarılar, aşağıdaki model tahminlerine göre önceliklidir.",
+    "hydro.officialInEffect": "{city} için yürürlükteki resmî uyarılar",
+    "hydro.officialParamount": "Bu resmî uyarılar, aşağıdaki model tahminlerine göre önceliklidir.",
     "hydro.officialSource": "Kaynak: {source}",
     "hydro.filterHydro": "Sel ve yağmur",
     "hydro.filterAll": "Tümü",

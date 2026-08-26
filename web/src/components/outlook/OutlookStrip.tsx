@@ -6,7 +6,7 @@ import { Cloud, Droplets, Wind } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { dtf } from "@/lib/intl-cache";
 import { useLocale } from "@/lib/i18n";
-import { fmtTemp, tempColor, toSpeed } from "@/lib/units";
+import { fmtTemp, speedUnit, tempColor, toSpeed } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition } from "@/lib/weather-codes";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
@@ -229,7 +229,7 @@ export function OutlookStrip({
                 <MiniStat
                   Icon={Wind}
                   value={Math.round(toSpeed(d.windMax ?? 0, units))}
-                  suffix={units === "imperial" ? " mph" : " km/h"}
+                  suffix={` ${speedUnit(units, code)}`}
                   pct={((d.windMax ?? 0) / 60) * 100}
                   tone="#7ee0c0"
                   delay={i * 0.07 + 0.36}

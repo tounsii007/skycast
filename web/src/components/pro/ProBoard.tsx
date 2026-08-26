@@ -155,9 +155,9 @@ export function ProBoard() {
   const prevailingIdx = wind.rose.reduce((b, r, i, a) => (r.freq > a[b].freq ? i : b), 0);
   const prevailingDir = compass(prevailingIdx * 22.5);
   const prevailingSpeed = wind.rose[prevailingIdx]?.speed ?? 0;
-  const u = unitsFor(units);
-  const spd = u.speed;
-  const distLabel = u.distance; // "km" | "mi"
+  const u = unitsFor(units, tag);
+  const spd = u.speed;      // "km/h" | "км/ч" | "km/t" | … | "mph"
+  const distLabel = u.distance; // "km" | "км" | "mi"
 
   const visibility = toDistance(aviation.visibilityKm, units);
   const waveImperial = units === "imperial";

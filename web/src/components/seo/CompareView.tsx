@@ -20,7 +20,7 @@ import { localePath } from "@/lib/seo-url";
 import { useRouteDict } from "@/components/i18n/RouteDictProvider";
 import { BCP47 } from "@/lib/seo/i18n-seo";
 import { useLocation } from "@/lib/location-context";
-import { fmtNum, fmtSpeed, fmtTemp } from "@/lib/units";
+import { fmtNum, fmtSpeed, fmtTemp, speedUnit } from "@/lib/units";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { localizedCondition } from "@/lib/weather-codes";
 import { slugify, countrySlugFromCode } from "@/lib/slug";
@@ -186,7 +186,7 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
   };
   const go = (an: string, acc: string, bn: string, bcc: string) =>
     router.push(localePath(`/weather-compare/${tok(an, acc)}-vs-${tok(bn, bcc)}`, code));
-  const spd = units === "imperial" ? "mph" : "km/h";
+  const spd = speedUnit(units, lang);
   const aName = localizedCity(a.name, code);
   const bName = localizedCity(b.name, code);
   // Card label disambiguates a district with its parent city ("Höchst, Frankfurt am

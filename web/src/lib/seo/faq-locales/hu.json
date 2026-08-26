@@ -89,7 +89,7 @@
  },
  "mugginess": {
   "q1": "Mit mér a(z) {topic} rangsor?",
-  "a1": "A harmatpontot °C-ban, nem a relatív páratartalmat – és ezen a különbségen áll az oldal. A relatív páratartalom olyan arány, amely éjjel már csak azért nő, mert a levegő hűl; 90 % hajnalban tökéletesen kellemes lehet. A harmatpont azt méri, mennyi vizet tart valóban a levegő: nagyjából 20 °C fölött fülledtté válik, bármit mond is a hőmérő.",
+  "a1": "A harmatpontot °C-ban, nem a relatív páratartalmat – és ezen a különbségen áll az oldal. A relatív páratartalom olyan arány, amely éjjel már csak azért nő, mert a levegő hűl; 90 % hajnalban tökéletesen kellemes lehet. A harmatpont azt méri, mennyi vizet tart valóban a levegő: nagyjából 20 °C fölött fülledtté válik, bármit mond is a hőmérő.",
   "q2": "Milyen gyakran változik a(z) {topic}?",
   "a2": "Óránként. A harmatpont egy napon belül sokkal állandóbb, mint a relatív páratartalom, így ez a rangsor sodródik, nem ugrik: akkor változik, amikor a légtömeg cserélődik, jellemzően fronttal vagy tengeri szellővel, és nem egyszerűen azért, mert lement a nap.",
   "q3": "Honnan származik a(z) {topic} mögötti harmatpont?",

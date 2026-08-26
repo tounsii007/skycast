@@ -1,6 +1,10 @@
 import { describe, it, expect } from "vitest";
 import {
   unitsFor,
+  speedUnit,
+  distanceUnit,
+  precipUnit,
+  snowUnit,
   toTemp,
   toSpeed,
   toDistance,
@@ -26,6 +30,49 @@ describe("unitsFor", () => {
   });
   it("returns imperial notation for the imperial system", () => {
     expect(unitsFor("imperial")).toEqual({ system: "imperial", temp: "°F", speed: "mph", distance: "mi" });
+  });
+  it("renders the metric labels in the language's own notation", () => {
+    expect(unitsFor("metric", "ru")).toEqual({ system: "metric", temp: "°C", speed: "км/ч", distance: "км" });
+    expect(unitsFor("metric", "da")).toEqual({ system: "metric", temp: "°C", speed: "km/t", distance: "km" });
+  });
+  it("keeps imperial Latin in every language", () => {
+    // Imperial is an anglophone system and the corpus carries no native spelling of it
+    // to read off, so there is nothing to localise — that is a decision, not a gap.
+    expect(unitsFor("imperial", "ru").speed).toBe("mph");
+    expect(unitsFor("imperial", "uk").distance).toBe("mi");
+  });
+});
+
+describe("speedUnit / distanceUnit / precipUnit / snowUnit", () => {
+  it("gives every language the label its own prose uses", () => {
+    expect(speedUnit("metric", "ru")).toBe("км/ч");
+    expect(speedUnit("metric", "uk")).toBe("км/год");
+    expect(speedUnit("metric", "bg")).toBe("км/ч");
+    expect(speedUnit("metric", "da")).toBe("km/t");
+    expect(speedUnit("metric", "nb")).toBe("km/t");
+    expect(speedUnit("metric", "is")).toBe("km/klst");
+  });
+  it("falls back to the SI symbol for a language with no entry", () => {
+    // Absence is the positive finding: Dutch prose reads km/h 46:1 over km/u, Greek
+    // km/h 40:7 over χλμ/ώρα. Adding them would UNDO a reviewed decision.
+    for (const l of ["de", "fr", "nl", "el", "ar", "ja", "en"]) {
+      expect(speedUnit("metric", l)).toBe("km/h");
+    }
+    expect(speedUnit("metric")).toBe("km/h");
+  });
+  it("accepts a BCP-47 tag as well as a bare code", () => {
+    // Call sites pass either: the SEO routes carry `lang` ("ru"), useLocale gives `tag`.
+    expect(speedUnit("metric", "ru-RU")).toBe("км/ч");
+    expect(speedUnit("metric", "RU")).toBe("км/ч");
+  });
+  it("localises length units only where the language localises them", () => {
+    expect(precipUnit("metric", "ru")).toBe("мм");
+    expect(snowUnit("metric", "uk")).toBe("см");
+    expect(distanceUnit("metric", "bg")).toBe("км");
+    // Danish/Norwegian/Icelandic write mm and cm, so only their speed differs.
+    expect(precipUnit("metric", "da")).toBe("mm");
+    expect(snowUnit("metric", "is")).toBe("cm");
+    expect(precipUnit("imperial", "ru")).toBe("in");
   });
 });
 

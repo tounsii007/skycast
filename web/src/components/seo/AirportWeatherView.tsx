@@ -15,7 +15,7 @@ import { SunPanel } from "@/components/seo/SunPanel";
 import { AirportConditions, type AirportMetric } from "@/components/seo/AirportConditions";
 import { AirportRunways } from "@/components/seo/AirportRunways";
 import { airportRunways } from "@/lib/seo/airport-runways";
-import { dewPoint, compass, fmtNum } from "@/lib/units";
+import { compass, dewPoint, fmtNum, speedUnit } from "@/lib/units";
 import { conditionLabel, inlineCondition, weatherInfo } from "@/lib/weather-codes";
 import { AirportPlanes } from "@/components/seo/AirportPlanes";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
@@ -124,8 +124,8 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
   const conditionMetrics: AirportMetric[] = [
     { key: "visibility", label: s("factVisibility"), value: visKm != null ? `${num(visKm)} km` : "—", raw: visKm != null ? Math.min(1, visKm / 20) : undefined },
     { key: "ceiling", label: s("factCeiling"), value: Number.isFinite(ceilingFt) ? `${num(ceilingFt)} ft` : s("ceilingUnlimited") },
-    { key: "wind", label: s("factWind"), value: `${num(c.windSpeed)} km/h ${compass(c.windDirection)}`, raw: c.windDirection },
-    { key: "gusts", label: s("factGusts"), value: c.windGusts > c.windSpeed ? `${num(c.windGusts)} km/h` : "—" },
+    { key: "wind", label: s("factWind"), value: `${num(c.windSpeed)} ${speedUnit("metric", lang)} ${compass(c.windDirection)}`, raw: c.windDirection },
+    { key: "gusts", label: s("factGusts"), value: c.windGusts > c.windSpeed ? `${num(c.windGusts)} ${speedUnit("metric", lang)}` : "—" },
     { key: "cloud", label: s("factCloud"), value: `${num(c.cloudCover)} %`, raw: c.cloudCover },
     { key: "temp", label: s("factTemp"), value: `${num(c.temperature)} °C` },
     { key: "dew", label: s("factDew"), value: `${num(dew)} °C` },
@@ -198,7 +198,7 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
             deg={c.windDirection}
             speedText={num(c.windSpeed)}
             gustText={c.windGusts > c.windSpeed ? num(c.windGusts) : null}
-            unit="km/h"
+            unit={speedUnit("metric", lang)}
             dirAbbr={compass(c.windDirection)}
             calm={windCalm}
             labels={windLabels}

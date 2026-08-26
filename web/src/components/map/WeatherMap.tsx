@@ -36,7 +36,7 @@ import { legendAriaLabel } from "@/lib/legend";
 import { localizedCondition, weatherKind } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { prunePillOverlaps } from "@/lib/pill-overlap";
-import { fmtNum, fmtSpeed, fmtTemp, fmtUnixClock } from "@/lib/units";
+import { fmtNum, fmtSpeed, fmtTemp, fmtUnixClock, speedUnit } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { tempLegendStops } from "@/lib/outlook-layers";
 import type { City } from "@/lib/world-cities";
@@ -509,7 +509,7 @@ export function WeatherMap() {
         } else {
           const dot = document.createElement("div");
           dot.style.cssText =
-            "width:14px;height:14px;border-radius:50%;background:#ffd24c;box-shadow:0 0 0 3px rgba(255,210,76,0.35),0 0 10px rgba(255,210,76,0.85);border:2px solid #fff";
+            "width:14px;height:14px;border-radius:50 %;background:#ffd24c;box-shadow:0 0 0 3px rgba(255,210,76,0.35),0 0 10px rgba(255,210,76,0.85);border:2px solid #fff";
           inspectMarkerRef.current = new maplibre.Marker({ element: dot }).setLngLat([lng, lat]).addTo(map);
         }
         setInspect({ lat, lon: lng, brief: null });
@@ -976,7 +976,7 @@ export function WeatherMap() {
 
   /* ---- derived labels / legend / briefing ---- */
   const fmtClock = (unix: number) => fmtUnixClock(unix, tag);
-  const spd = units === "imperial" ? "mph" : "km/h";
+  const spd = speedUnit(units, code);
   const spdU = spd;
   const tempU = units === "imperial" ? "°F" : "°C";
 

@@ -99,7 +99,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqQ2": "¿Qué es un ensemble meteorológico?",
     "confidence.faqA2": "En lugar de ejecutar el modelo una sola vez, un ensemble lo ejecuta muchas veces ({count} miembros aquí) desde puntos de partida ligeramente distintos. Cuando los miembros coinciden, la atmósfera es predecible; cuando se abren en abanico, pequeñas diferencias crecen rápido y el pronóstico es incierto. La dispersión entre los miembros es la señal de fiabilidad.",
     "confidence.faqQ3": "¿Cómo se calcula la probabilidad de lluvia para {city}?",
-    "confidence.faqA3": "Es la proporción de miembros del ensemble que producen un día lluvioso en {city} — así, una probabilidad del 70 % significa que aproximadamente 7 de cada 10 miembros dan lluvia. Es una medida directa del acuerdo entre modelos en lugar del sí-o-no de una sola pasada, con la precipitación mediana esperada mostrada junto a ella."
+    "confidence.faqA3": "Es la proporción de miembros del ensemble que producen un día lluvioso en {city} — así, una probabilidad del 70 % significa que aproximadamente 7 de cada 10 miembros dan lluvia. Es una medida directa del acuerdo entre modelos en lugar del sí-o-no de una sola pasada, con la precipitación mediana esperada mostrada junto a ella."
   },
   "it": {
     "confidence.metaTitle": "Affidabilità delle previsioni per {city} — dispersione dell'ensemble",
@@ -149,7 +149,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqQ2": "Che cos'è un ensemble meteorologico?",
     "confidence.faqA2": "Invece di eseguire il modello una sola volta, un ensemble lo esegue molte volte ({count} membri qui) da punti di partenza leggermente diversi. Quando i membri concordano l'atmosfera è prevedibile; quando si aprono a ventaglio, piccole differenze crescono rapidamente e la previsione è incerta. La dispersione tra i membri è il segnale di affidabilità.",
     "confidence.faqQ3": "Come viene calcolata la probabilità di pioggia per {city}?",
-    "confidence.faqA3": "È la quota di membri dell'ensemble che producono una giornata piovosa a {city} — quindi una probabilità del 70% significa che circa 7 membri su 10 danno pioggia. È una misura diretta dell'accordo dei modelli anziché il sì-o-no di una singola esecuzione, con la precipitazione mediana attesa mostrata accanto."
+    "confidence.faqA3": "È la quota di membri dell'ensemble che producono una giornata piovosa a {city} — quindi una probabilità del 70 % significa che circa 7 membri su 10 danno pioggia. È una misura diretta dell'accordo dei modelli anziché il sì-o-no di una singola esecuzione, con la precipitazione mediana attesa mostrata accanto."
   },
   "pt": {
     "confidence.metaTitle": "Fiabilidade da previsão para {city} — dispersão do ensemble",
@@ -199,7 +199,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqQ2": "O que é um ensemble meteorológico?",
     "confidence.faqA2": "Em vez de executar o modelo uma única vez, um ensemble executa-o muitas vezes ({count} membros aqui) a partir de pontos de partida ligeiramente diferentes. Quando os membros concordam, a atmosfera é previsível; quando se abrem em leque, pequenas diferenças crescem depressa e a previsão é incerta. A dispersão entre os membros é o sinal de fiabilidade.",
     "confidence.faqQ3": "Como é calculada a probabilidade de chuva para {city}?",
-    "confidence.faqA3": "É a proporção de membros do ensemble que produzem um dia chuvoso em {city} — por isso uma probabilidade de 70% significa que cerca de 7 em cada 10 membros dão chuva. É uma medida direta da concordância dos modelos em vez do sim-ou-não de uma única execução, com a precipitação mediana esperada mostrada ao lado."
+    "confidence.faqA3": "É a proporção de membros do ensemble que produzem um dia chuvoso em {city} — por isso uma probabilidade de 70 % significa que cerca de 7 em cada 10 membros dão chuva. É uma medida direta da concordância dos modelos em vez do sim-ou-não de uma única execução, com a precipitação mediana esperada mostrada ao lado."
   },
   "nl": {
     "confidence.metaTitle": "Betrouwbaarheid van de verwachting voor {city} – ensemblespreiding",
@@ -249,7 +249,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqQ2": "Wat is een weerensemble?",
     "confidence.faqA2": "In plaats van het model één keer te draaien, draait een ensemble het vele keren ({count} leden hier) vanuit iets verschillende beginpunten. Als de leden het eens zijn, is de atmosfeer voorspelbaar; als ze uitwaaieren, groeien kleine verschillen snel en is de verwachting onzeker. De spreiding tussen de leden is het betrouwbaarheidssignaal.",
     "confidence.faqQ3": "Hoe wordt de regenkans voor {city} bepaald?",
-    "confidence.faqA3": "Het is het aandeel ensembleleden dat een natte dag oplevert in {city} – dus een kans van 70% betekent dat ongeveer 7 op de 10 leden regen geven. Dat is een directe maat voor de overeenstemming tussen de modellen in plaats van het ja-of-nee van één enkele run, met de mediane verwachte neerslag ernaast getoond."
+    "confidence.faqA3": "Het is het aandeel ensembleleden dat een natte dag oplevert in {city} – dus een kans van 70 % betekent dat ongeveer 7 op de 10 leden regen geven. Dat is een directe maat voor de overeenstemming tussen de modellen in plaats van het ja-of-nee van één enkele run, met de mediane verwachte neerslag ernaast getoond."
   },
   "pl": {
     "confidence.metaTitle": "{city} – wiarygodność prognozy: rozrzut zespołu i pewność",
@@ -299,7 +299,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqQ2": "Czym jest zespół prognostyczny?",
     "confidence.faqA2": "Zamiast uruchamiać model raz, zespół uruchamia go wielokrotnie (tutaj {count} członków) z nieco różnych punktów startowych. Gdy członkowie są zgodni, atmosfera jest przewidywalna; gdy się rozchodzą, drobne różnice szybko rosną i prognoza jest niepewna. Rozrzut między członkami to sygnał wiarygodności.",
     "confidence.faqQ3": "Jak wyliczane jest prawdopodobieństwo opadów dla {city}?",
-    "confidence.faqA3": "To odsetek członków zespołu, u których w {city} wypada dzień z opadem – więc prawdopodobieństwo 70% oznacza, że opady występują u mniej więcej 7 na 10 członków. To bezpośrednia miara zgodności modeli, a nie odpowiedź „tak/nie” pojedynczego przebiegu; obok pokazana jest mediana spodziewanych opadów."
+    "confidence.faqA3": "To odsetek członków zespołu, u których w {city} wypada dzień z opadem – więc prawdopodobieństwo 70 % oznacza, że opady występują u mniej więcej 7 na 10 członków. To bezpośrednia miara zgodności modeli, a nie odpowiedź „tak/nie” pojedynczego przebiegu; obok pokazana jest mediana spodziewanych opadów."
   },
   "ru": {
     "confidence.metaTitle": "{city} — достоверность прогноза: разброс ансамбля и надёжность",
@@ -349,7 +349,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqQ2": "Что такое ансамбль погоды?",
     "confidence.faqA2": "Вместо однократного запуска модель в ансамбле запускается многократно (здесь {count} членов) из слегка разных начальных точек. Когда члены согласны, атмосфера предсказуема; когда они расходятся, малые различия быстро растут и прогноз неопределён. Разброс между членами — это сигнал достоверности.",
     "confidence.faqQ3": "Как вычисляется вероятность осадков для {city}?",
-    "confidence.faqA3": "Это доля членов ансамбля, у которых в {city} выпадает день с осадками, — то есть вероятность 70% означает, что осадки идут примерно у 7 из 10 членов. Это прямая мера согласия моделей, а не ответ «да или нет» одного прогона; рядом показана медиана ожидаемых осадков."
+    "confidence.faqA3": "Это доля членов ансамбля, у которых в {city} выпадает день с осадками, — то есть вероятность 70 % означает, что осадки идут примерно у 7 из 10 членов. Это прямая мера согласия моделей, а не ответ «да или нет» одного прогона; рядом показана медиана ожидаемых осадков."
   },
   "uk": {
     "confidence.metaTitle": "{city} — достовірність прогнозу: розкид ансамблю та надійність",
@@ -399,7 +399,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqQ2": "Що таке ансамбль погоди?",
     "confidence.faqA2": "Замість одноразового запуску модель в ансамблі запускається багато разів (тут {count} членів) із трохи різних початкових точок. Коли члени узгоджені, атмосфера передбачувана; коли вони розходяться, малі відмінності швидко зростають і прогноз невизначений. Розкид між членами — це сигнал достовірності.",
     "confidence.faqQ3": "Як обчислюється ймовірність опадів для {city}?",
-    "confidence.faqA3": "Це частка членів ансамблю, у яких у {city} випадає день з опадами, — тобто ймовірність 70% означає, що опади йдуть приблизно у 7 з 10 членів. Це пряма міра узгодженості моделей, а не відповідь «так чи ні» одного прогону; поряд показано медіану очікуваних опадів."
+    "confidence.faqA3": "Це частка членів ансамблю, у яких у {city} випадає день з опадами, — тобто ймовірність 70 % означає, що опади йдуть приблизно у 7 з 10 членів. Це пряма міра узгодженості моделей, а не відповідь «так чи ні» одного прогону; поряд показано медіану очікуваних опадів."
   },
   "ro": {
     "confidence.metaTitle": "Fiabilitatea prognozei pentru {city} — dispersia ansamblului",
@@ -449,7 +449,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqQ2": "Ce este un ansamblu meteorologic?",
     "confidence.faqA2": "În loc să ruleze modelul o singură dată, un ansamblu îl rulează de multe ori ({count} membri aici) din puncte de pornire ușor diferite. Când membrii sunt de acord, atmosfera este predictibilă; când se răsfiră, diferențe mici cresc rapid și prognoza este incertă. Dispersia între membri este semnalul de fiabilitate.",
     "confidence.faqQ3": "Cum se calculează probabilitatea de ploaie pentru {city}?",
-    "confidence.faqA3": "Este proporția membrilor ansamblului care produc o zi ploioasă la {city} — așadar o probabilitate de 70% înseamnă că aproximativ 7 din 10 membri dau ploaie. Este o măsură directă a acordului modelelor, nu răspunsul da-sau-nu al unei singure rulări, cu precipitațiile mediane așteptate afișate alături."
+    "confidence.faqA3": "Este proporția membrilor ansamblului care produc o zi ploioasă la {city} — așadar o probabilitate de 70 % înseamnă că aproximativ 7 din 10 membri dau ploaie. Este o măsură directă a acordului modelelor, nu răspunsul da-sau-nu al unei singure rulări, cu precipitațiile mediane așteptate afișate alături."
   },
   "el": {
     "confidence.metaTitle": "Αξιοπιστία πρόγνωσης για {city} — διασπορά συνόλου (ensemble)",
@@ -499,7 +499,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqQ2": "Τι είναι ένα μετεωρολογικό σύνολο (ensemble);",
     "confidence.faqA2": "Αντί να εκτελεί το μοντέλο μία φορά, ένα σύνολο το εκτελεί πολλές φορές ({count} μέλη εδώ) από ελαφρώς διαφορετικά σημεία εκκίνησης. Όταν τα μέλη συμφωνούν, η ατμόσφαιρα είναι προβλέψιμη· όταν ανοίγουν σαν βεντάλια, μικρές διαφορές μεγαλώνουν γρήγορα και η πρόγνωση είναι αβέβαιη. Η διασπορά μεταξύ των μελών είναι το σήμα αξιοπιστίας.",
     "confidence.faqQ3": "Πώς υπολογίζεται η πιθανότητα βροχής για {city};",
-    "confidence.faqA3": "Είναι το ποσοστό των μελών του συνόλου που δίνουν βροχερή μέρα στην {city} — έτσι μια πιθανότητα 70% σημαίνει ότι περίπου 7 στα 10 μέλη δίνουν βροχή. Είναι ένα άμεσο μέτρο της συμφωνίας των μοντέλων αντί για το ναι-ή-όχι μιας μεμονωμένης εκτέλεσης, με το διάμεσο αναμενόμενο ύψος βροχής να εμφανίζεται δίπλα."
+    "confidence.faqA3": "Είναι το ποσοστό των μελών του συνόλου που δίνουν βροχερή μέρα στην {city} — έτσι μια πιθανότητα 70 % σημαίνει ότι περίπου 7 στα 10 μέλη δίνουν βροχή. Είναι ένα άμεσο μέτρο της συμφωνίας των μοντέλων αντί για το ναι-ή-όχι μιας μεμονωμένης εκτέλεσης, με το διάμεσο αναμενόμενο ύψος βροχής να εμφανίζεται δίπλα."
   },
   "cs": {
     "confidence.metaTitle": "{city} – spolehlivost předpovědi: rozptyl ansámblu a důvěryhodnost",
@@ -549,7 +549,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqQ2": "Co je to meteorologický ansámbl?",
     "confidence.faqA2": "Místo jednoho spuštění model v ansámblu běží mnohokrát (zde {count} členů) z mírně odlišných počátečních bodů. Když se členové shodují, atmosféra je předvídatelná; když se rozbíhají, malé rozdíly rychle rostou a předpověď je nejistá. Rozptyl mezi členy je signálem spolehlivosti.",
     "confidence.faqQ3": "Jak se počítá pravděpodobnost srážek pro {city}?",
-    "confidence.faqA3": "Je to podíl členů ansámblu, u nichž v {city} vychází den se srážkami – takže pravděpodobnost 70 % znamená, že prší zhruba u 7 z 10 členů. Jde o přímou míru shody modelů, nikoli o odpověď „ano/ne“ jediného běhu; vedle je zobrazen medián očekávaných srážek."
+    "confidence.faqA3": "Je to podíl členů ansámblu, u nichž v {city} vychází den se srážkami – takže pravděpodobnost 70 % znamená, že prší zhruba u 7 z 10 členů. Jde o přímou míru shody modelů, nikoli o odpověď „ano/ne“ jediného běhu; vedle je zobrazen medián očekávaných srážek."
   },
   "sk": {
     "confidence.metaTitle": "{city} – spoľahlivosť predpovede: rozptyl ansámblu a dôveryhodnosť",
@@ -599,7 +599,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqQ2": "Čo je to meteorologický ansámbel?",
     "confidence.faqA2": "Namiesto jedného spustenia model v ansámbli beží mnohokrát (tu {count} členov) z mierne odlišných počiatočných bodov. Keď sa členovia zhodujú, atmosféra je predvídateľná; keď sa rozbiehajú, malé rozdiely rýchlo rastú a predpoveď je neistá. Rozptyl medzi členmi je signálom spoľahlivosti.",
     "confidence.faqQ3": "Ako sa počíta pravdepodobnosť zrážok pre {city}?",
-    "confidence.faqA3": "Je to podiel členov ansámblu, u ktorých v {city} vychádza deň so zrážkami – takže pravdepodobnosť 70 % znamená, že prší zhruba u 7 z 10 členov. Ide o priamu mieru zhody modelov, nie o odpoveď „áno/nie“ jediného behu; vedľa je zobrazený medián očakávaných zrážok."
+    "confidence.faqA3": "Je to podiel členov ansámblu, u ktorých v {city} vychádza deň so zrážkami – takže pravdepodobnosť 70 % znamená, že prší zhruba u 7 z 10 členov. Ide o priamu mieru zhody modelov, nie o odpoveď „áno/nie“ jediného behu; vedľa je zobrazený medián očakávaných zrážok."
   },
   "hu": {
     "confidence.metaTitle": "{city} előrejelzési megbízhatóság – ensemble-szórás és pontosság",
@@ -649,7 +649,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqQ2": "Mi az az időjárási ensemble?",
     "confidence.faqA2": "Ahelyett, hogy a modellt egyszer futtatnánk, egy ensemble sokszor futtatja (itt {count} tag) kissé eltérő kiindulási pontokból. Amikor a tagok egyetértenek, a légkör kiszámítható; amikor szétterülnek, a kis különbségek gyorsan nőnek, és az előrejelzés bizonytalan. A tagok közötti szórás a megbízhatóság jelzése.",
     "confidence.faqQ3": "Hogyan számítják ki a csapadékvalószínűséget {city} számára?",
-    "confidence.faqA3": "Ez azon ensemble tagok aránya, amelyek csapadékos napot adnak {city} területén – tehát a 70%-os valószínűség azt jelenti, hogy nagyjából 10 tagból 7 ad esőt. Ez a modellek egyetértésének közvetlen mértéke, nem egyetlen futtatás igen-nem válasza, mellette a várható medián csapadékkal."
+    "confidence.faqA3": "Ez azon ensemble tagok aránya, amelyek csapadékos napot adnak {city} területén – tehát a 70 %-os valószínűség azt jelenti, hogy nagyjából 10 tagból 7 ad esőt. Ez a modellek egyetértésének közvetlen mértéke, nem egyetlen futtatás igen-nem válasza, mellette a várható medián csapadékkal."
   },
   "sv": {
     "confidence.metaTitle": "{city} prognossäkerhet – ensemblespridning och tillförlitlighet",
@@ -699,7 +699,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqQ2": "Vad är en väderensemble?",
     "confidence.faqA2": "I stället för att köra modellen en gång kör en ensemble den många gånger ({count} medlemmar här) från något olika utgångspunkter. När medlemmarna är överens är atmosfären förutsägbar; när de sprider ut sig växer små skillnader snabbt och prognosen är osäker. Spridningen mellan medlemmarna är säkerhetssignalen.",
     "confidence.faqQ3": "Hur beräknas regnsannolikheten för {city}?",
-    "confidence.faqA3": "Det är andelen ensemblemedlemmar som ger en regndag i {city} – så en sannolikhet på 70 % betyder att ungefär 7 av 10 medlemmar ger regn. Det är ett direkt mått på modellöverensstämmelse snarare än en enda körnings ja-eller-nej, med den förväntade mediannederbörden visad bredvid."
+    "confidence.faqA3": "Det är andelen ensemblemedlemmar som ger en regndag i {city} – så en sannolikhet på 70 % betyder att ungefär 7 av 10 medlemmar ger regn. Det är ett direkt mått på modellöverensstämmelse snarare än en enda körnings ja-eller-nej, med den förväntade mediannederbörden visad bredvid."
   },
   "da": {
     "confidence.metaTitle": "{city} prognosesikkerhed – ensemblespredning og pålidelighed",
@@ -749,7 +749,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqQ2": "Hvad er et vejrensemble?",
     "confidence.faqA2": "I stedet for at køre modellen én gang kører et ensemble den mange gange ({count} medlemmer her) fra lidt forskellige udgangspunkter. Når medlemmerne er enige, er atmosfæren forudsigelig; når de spreder sig, vokser små forskelle hurtigt, og prognosen er usikker. Spredningen mellem medlemmerne er sikkerhedssignalet.",
     "confidence.faqQ3": "Hvordan beregnes regnsandsynligheden for {city}?",
-    "confidence.faqA3": "Det er andelen af ensemblemedlemmer, der giver en regndag i {city} – så en sandsynlighed på 70 % betyder, at cirka 7 ud af 10 medlemmer giver regn. Det er et direkte mål for modelenighed frem for en enkelt kørsels ja-eller-nej, med den forventede mediannedbør vist ved siden af."
+    "confidence.faqA3": "Det er andelen af ensemblemedlemmer, der giver en regndag i {city} – så en sandsynlighed på 70 % betyder, at cirka 7 ud af 10 medlemmer giver regn. Det er et direkte mål for modelenighed frem for en enkelt kørsels ja-eller-nej, med den forventede mediannedbør vist ved siden af."
   },
   "fi": {
     "confidence.metaTitle": "{city} ennusteen varmuus – parviennusteen hajonta ja luotettavuus",
@@ -799,7 +799,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqQ2": "Mikä on sääparviennuste?",
     "confidence.faqA2": "Sen sijaan, että malli ajettaisiin kerran, parviennuste ajaa sen monta kertaa (tässä {count} jäsentä) hieman erilaisista lähtökohdista. Kun jäsenet ovat yksimielisiä, ilmakehä on ennustettavissa; kun ne hajaantuvat, pienet erot kasvavat nopeasti ja ennuste on epävarma. Jäsenten välinen hajonta on varmuuden mittari.",
     "confidence.faqQ3": "Miten sateen todennäköisyys paikkakunnalle {city} määritetään?",
-    "confidence.faqA3": "Se on niiden parvijäsenten osuus, jotka tuottavat sadepäivän paikkakunnalla {city} – joten 70 %:n todennäköisyys tarkoittaa, että noin 7 jäsentä 10:stä tuottaa sadetta. Se on suora mallien yksimielisyyden mittari yhden ajon kyllä-tai-ei-vastauksen sijaan, ja odotettu sademäärän mediaani näytetään vieressä."
+    "confidence.faqA3": "Se on niiden parvijäsenten osuus, jotka tuottavat sadepäivän paikkakunnalla {city} – joten 70 %:n todennäköisyys tarkoittaa, että noin 7 jäsentä 10:stä tuottaa sadetta. Se on suora mallien yksimielisyyden mittari yhden ajon kyllä-tai-ei-vastauksen sijaan, ja odotettu sademäärän mediaani näytetään vieressä."
   },
   "nb": {
     "confidence.metaTitle": "{city} prognosesikkerhet – ensemblespredning og pålitelighet",
@@ -849,7 +849,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqQ2": "Hva er et værensemble?",
     "confidence.faqA2": "I stedet for å kjøre modellen én gang kjører et ensemble den mange ganger ({count} medlemmer her) fra litt ulike utgangspunkter. Når medlemmene er enige, er atmosfæren forutsigbar; når de sprer seg, vokser små forskjeller raskt og prognosen er usikker. Spredningen mellom medlemmene er sikkerhetssignalet.",
     "confidence.faqQ3": "Hvordan beregnes nedbørssannsynligheten for {city}?",
-    "confidence.faqA3": "Det er andelen ensemblemedlemmer som gir en nedbørsdag i {city} – så en sannsynlighet på 70 % betyr at rundt 7 av 10 medlemmer gir nedbør. Det er et direkte mål på modellenighet i stedet for en enkelt kjørings ja-eller-nei, med den forventede mediannedbøren vist ved siden av."
+    "confidence.faqA3": "Det er andelen ensemblemedlemmer som gir en nedbørsdag i {city} – så en sannsynlighet på 70 % betyr at rundt 7 av 10 medlemmer gir nedbør. Det er et direkte mål på modellenighet i stedet for en enkelt kjørings ja-eller-nei, med den forventede mediannedbøren vist ved siden av."
   },
   "bg": {
     "confidence.metaTitle": "{city} – надеждност на прогнозата: разсейване на ансамбъла и достоверност",
@@ -899,7 +899,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqQ2": "Какво е метеорологичен ансамбъл?",
     "confidence.faqA2": "Вместо еднократно изпълнение моделът в ансамбъла се изпълнява многократно (тук {count} членове) от леко различни начални точки. Когато членовете са съгласни, атмосферата е предсказуема; когато се разминават, малките разлики бързо нарастват и прогнозата е несигурна. Разсейването между членовете е сигналът за надеждност.",
     "confidence.faqQ3": "Как се изчислява вероятността за валеж за {city}?",
-    "confidence.faqA3": "Това е делът на членовете на ансамбъла, при които в {city} се получава ден с валеж – тоест вероятност от 70% означава, че вали при приблизително 7 от 10 членове. Това е пряка мярка за съгласието на моделите, а не отговор „да или не“ на едно изпълнение; до нея е показана медианата на очаквания валеж."
+    "confidence.faqA3": "Това е делът на членовете на ансамбъла, при които в {city} се получава ден с валеж – тоест вероятност от 70 % означава, че вали при приблизително 7 от 10 членове. Това е пряка мярка за съгласието на моделите, а не отговор „да или не“ на едно изпълнение; до нея е показана медианата на очаквания валеж."
   },
   "hr": {
     "confidence.metaTitle": "{city} – pouzdanost prognoze: rasap ansambla i vjerodostojnost",
@@ -949,7 +949,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqQ2": "Što je meteorološki ansambl?",
     "confidence.faqA2": "Umjesto jednog pokretanja, model se u ansamblu pokreće mnogo puta (ovdje {count} članova) iz malo drukčijih početnih točaka. Kada se članovi slažu, atmosfera je predvidljiva; kada se razilaze, male razlike brzo rastu i prognoza je nesigurna. Rasap među članovima signal je pouzdanosti.",
     "confidence.faqQ3": "Kako se izračunava vjerojatnost oborine za {city}?",
-    "confidence.faqA3": "To je udio članova ansambla kod kojih u {city} ispada kišni dan – dakle vjerojatnost od 70% znači da kiša pada kod otprilike 7 od 10 članova. To je izravna mjera slaganja modela, a ne odgovor „da ili ne“ jednog prolaza; uz nju je prikazan medijan očekivane oborine."
+    "confidence.faqA3": "To je udio članova ansambla kod kojih u {city} ispada kišni dan – dakle vjerojatnost od 70 % znači da kiša pada kod otprilike 7 od 10 članova. To je izravna mjera slaganja modela, a ne odgovor „da ili ne“ jednog prolaza; uz nju je prikazan medijan očekivane oborine."
   },
   "sl": {
     "confidence.metaTitle": "{city} – zanesljivost napovedi: razpršenost ansambla in verodostojnost",
@@ -999,7 +999,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqQ2": "Kaj je vremenski ansambel?",
     "confidence.faqA2": "Namesto enkratnega zagona se model v ansamblu izvede večkrat (tukaj {count} članov) iz nekoliko različnih začetnih točk. Ko se člani ujemajo, je ozračje predvidljivo; ko se razhajajo, majhne razlike hitro rastejo in napoved je negotova. Razpršenost med člani je signal zanesljivosti.",
     "confidence.faqQ3": "Kako se izračuna verjetnost padavin za {city}?",
-    "confidence.faqA3": "To je delež članov ansambla, pri katerih v {city} nastopi dan s padavinami – torej verjetnost 70 % pomeni, da dežuje pri približno 7 od 10 članov. To je neposredna mera ujemanja modelov, ne odgovor „da ali ne“ enega samega zagona; ob njej je prikazana mediana pričakovanih padavin."
+    "confidence.faqA3": "To je delež članov ansambla, pri katerih v {city} nastopi dan s padavinami – torej verjetnost 70 % pomeni, da dežuje pri približno 7 od 10 članov. To je neposredna mera ujemanja modelov, ne odgovor „da ali ne“ enega samega zagona; ob njej je prikazana mediana pričakovanih padavin."
   },
   "lt": {
     "confidence.metaTitle": "{city} prognozės patikimumas – ansamblio sklaida ir tikimybė",
@@ -1049,7 +1049,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqQ2": "Kas yra orų ansamblis?",
     "confidence.faqA2": "Užuot paleidęs modelį vieną kartą, ansamblis jį paleidžia daug kartų (čia {count} narių) iš šiek tiek skirtingų pradinių taškų. Kai nariai sutaria, atmosfera nuspėjama; kai jie išsiskiria, maži skirtumai greitai auga ir prognozė neapibrėžta. Sklaida tarp narių yra patikimumo signalas.",
     "confidence.faqQ3": "Kaip apskaičiuojama lietaus tikimybė {city}?",
-    "confidence.faqA3": "Tai ansamblio narių, prognozuojančių lietingą dieną {city}, dalis – taigi 70 % tikimybė reiškia, kad maždaug 7 iš 10 narių prognozuoja lietų. Tai tiesioginis modelių sutarimo matas, o ne vieno paleidimo taip-ar-ne, greta parodant medianą tikėtinų kritulių."
+    "confidence.faqA3": "Tai ansamblio narių, prognozuojančių lietingą dieną {city}, dalis – taigi 70 % tikimybė reiškia, kad maždaug 7 iš 10 narių prognozuoja lietų. Tai tiesioginis modelių sutarimo matas, o ne vieno paleidimo taip-ar-ne, greta parodant medianą tikėtinų kritulių."
   },
   "lv": {
     "confidence.metaTitle": "{city} prognozes ticamība – ansambļa izkliede un uzticamība",
@@ -1099,7 +1099,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqQ2": "Kas ir laikapstākļu ansamblis?",
     "confidence.faqA2": "Tā vietā, lai modeli palaistu vienreiz, ansamblis to palaiž daudzas reizes (šeit {count} locekļi) no nedaudz atšķirīgiem sākumpunktiem. Kad locekļi saskan, atmosfēra ir prognozējama; kad tie izkliedējas, mazās atšķirības strauji pieaug un prognoze ir nenoteikta. Izkliede starp locekļiem ir ticamības signāls.",
     "confidence.faqQ3": "Kā tiek aprēķināta lietus varbūtība {city}?",
-    "confidence.faqA3": "Tas ir to ansambļa locekļu īpatsvars, kas dod lietainu dienu {city} – tātad 70% varbūtība nozīmē, ka aptuveni 7 no 10 locekļiem dod lietu. Tas ir tiešs modeļu saskaņas mērs, nevis viena palaidiena jā vai nē, blakus parādot sagaidāmo nokrišņu mediānu."
+    "confidence.faqA3": "Tas ir to ansambļa locekļu īpatsvars, kas dod lietainu dienu {city} – tātad 70 % varbūtība nozīmē, ka aptuveni 7 no 10 locekļiem dod lietu. Tas ir tiešs modeļu saskaņas mērs, nevis viena palaidiena jā vai nē, blakus parādot sagaidāmo nokrišņu mediānu."
   },
   "et": {
     "confidence.metaTitle": "{city} prognoosi kindlus – ansambli hajuvus ja usaldusväärsus",
@@ -1149,7 +1149,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqQ2": "Mis on ilmaansambel?",
     "confidence.faqA2": "Selle asemel et mudelit üks kord jooksutada, jooksutab ansambel seda palju kordi (siin {count} liiget) veidi erinevatest lähtepunktidest. Kui liikmed on üksmeelsed, on atmosfäär ennustatav; kui nad hajuvad, kasvavad väikesed erinevused kiiresti ja prognoos on ebakindel. Liikmetevaheline hajuvus on kindluse näitaja.",
     "confidence.faqQ3": "Kuidas arvutatakse saju tõenäosus {city} jaoks?",
-    "confidence.faqA3": "See on nende ansambli liikmete osakaal, kes annavad {city} kohal sajuse päeva – nii tähendab 70% tõenäosus, et ligikaudu 7 liiget 10-st annab vihma. See on mudelite üksmeele otsene mõõt, mitte üksikjooksu jah-või-ei, kõrval on näidatud oodatav mediaansademe hulk."
+    "confidence.faqA3": "See on nende ansambli liikmete osakaal, kes annavad {city} kohal sajuse päeva – nii tähendab 70 % tõenäosus, et ligikaudu 7 liiget 10-st annab vihma. See on mudelite üksmeele otsene mõõt, mitte üksikjooksu jah-või-ei, kõrval on näidatud oodatav mediaansademe hulk."
   },
   "ca": {
     "confidence.metaTitle": "Fiabilitat de la previsió per a {city} — dispersió de l'ensemble",
@@ -1199,7 +1199,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqQ2": "Què és un ensemble meteorològic?",
     "confidence.faqA2": "En lloc d'executar el model una sola vegada, un ensemble l'executa moltes vegades ({count} membres aquí) des de punts de partida lleugerament diferents. Quan els membres coincideixen, l'atmosfera és predictible; quan s'obren en ventall, petites diferències creixen ràpidament i la previsió és incerta. La dispersió entre els membres és el senyal de fiabilitat.",
     "confidence.faqQ3": "Com es calcula la probabilitat de pluja per a {city}?",
-    "confidence.faqA3": "És la proporció de membres de l'ensemble que produeixen un dia plujós a {city} — així, una probabilitat del 70% significa que aproximadament 7 de cada 10 membres donen pluja. És una mesura directa de l'acord dels models en lloc del sí-o-no d'una única execució, amb la precipitació mediana esperada mostrada al costat."
+    "confidence.faqA3": "És la proporció de membres de l'ensemble que produeixen un dia plujós a {city} — així, una probabilitat del 70 % significa que aproximadament 7 de cada 10 membres donen pluja. És una mesura directa de l'acord dels models en lloc del sí-o-no d'una única execució, amb la precipitació mediana esperada mostrada al costat."
   },
   "is": {
     "confidence.metaTitle": "{city} spávissa – dreifing safnspár og áreiðanleiki",
@@ -1249,7 +1249,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqQ2": "Hvað er veðursafnspá?",
     "confidence.faqA2": "Í stað þess að keyra líkanið einu sinni keyrir safnspá það mörgum sinnum (hér {count} stök) frá örlítið ólíkum upphafsstöðum. Þegar stökin eru sammála er lofthjúpurinn fyrirsjáanlegur; þegar þau dreifast vaxa litlir munir hratt og spáin er óviss. Dreifingin milli stakanna er vissumerkið.",
     "confidence.faqQ3": "Hvernig eru líkur á úrkomu fyrir {city} reiknaðar?",
-    "confidence.faqA3": "Það er hlutfall spástaka sem gefa úrkomudag í {city} – þannig að 70 % líkur þýða að um það bil 7 af hverjum 10 stökum gefa úrkomu. Það er bein mæling á samræmi líkana frekar en já-eða-nei einnar keyrslu, ásamt væntanlegu miðgildi úrkomu sem sýnt er við hliðina."
+    "confidence.faqA3": "Það er hlutfall spástaka sem gefa úrkomudag í {city} – þannig að 70 % líkur þýða að um það bil 7 af hverjum 10 stökum gefa úrkomu. Það er bein mæling á samræmi líkana frekar en já-eða-nei einnar keyrslu, ásamt væntanlegu miðgildi úrkomu sem sýnt er við hliðina."
   },
   "tr": {
     "confidence.metaTitle": "{city} Tahmin Güvenilirliği – Küme Yayılımı ve Güvenilirlik",
@@ -1599,6 +1599,6 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqQ2": "Tổ hợp thời tiết (ensemble) là gì?",
     "confidence.faqA2": "Thay vì chạy mô hình một lần, tổ hợp chạy nó nhiều lần ({count} thành viên ở đây) từ những điểm khởi đầu hơi khác nhau. Khi các thành viên đồng thuận, khí quyển dễ dự đoán; khi chúng tỏa ra, những khác biệt nhỏ tăng nhanh và dự báo trở nên bất định. Độ tản mát giữa các thành viên chính là tín hiệu về độ tin cậy.",
     "confidence.faqQ3": "Xác suất mưa cho {city} được tính ra sao?",
-    "confidence.faqA3": "Đó là tỷ lệ thành viên tổ hợp cho ra một ngày mưa tại {city} — vậy xác suất 70% nghĩa là khoảng 7 trong 10 thành viên có mưa. Đây là thước đo trực tiếp về mức đồng thuận của các mô hình chứ không phải câu trả lời có-hay-không của một lần chạy, kèm theo trung vị lượng mưa dự kiến hiển thị bên cạnh."
+    "confidence.faqA3": "Đó là tỷ lệ thành viên tổ hợp cho ra một ngày mưa tại {city} — vậy xác suất 70 % nghĩa là khoảng 7 trong 10 thành viên có mưa. Đây là thước đo trực tiếp về mức đồng thuận của các mô hình chứ không phải câu trả lời có-hay-không của một lần chạy, kèm theo trung vị lượng mưa dự kiến hiển thị bên cạnh."
   }
 };

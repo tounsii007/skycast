@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { fmtNum, fmtSpeed, fmtTemp, fmtZoned } from "@/lib/units";
+import { fmtNum, fmtSpeed, fmtTemp, fmtZoned, speedUnit } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition, effectivePop } from "@/lib/weather-codes";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
@@ -23,7 +23,7 @@ export function HourlyStrip() {
     return <Skeleton className="h-[150px] rounded-3xl glass" />;
   }
 
-  const spd = units === "imperial" ? "mph" : "km/h";
+  const spd = speedUnit(units, code);
   // Today's daily extremes (same source the hero shows), so the strip header
   // frames each hour against the day's low / high.
   const today = forecast.daily[0];

@@ -89,7 +89,7 @@
  },
  "mugginess": {
   "q1": "Hvað mælir listinn yfir {topic}?",
-  "a1": "Daggarmark í °C, ekki hlutfallslegan raka – og á þeim mun hvílir síðan. Hlutfallslegur raki er hlutfall sem hækkar um nótt einungis af því að loftið kólnar; 90 % í dögun geta verið fullkomlega þægileg. Daggarmarkið mælir hversu mikið vatn loftið heldur í raun: yfir um það bil 20 °C verður þungt í lofti, hvað sem mælirinn segir.",
+  "a1": "Daggarmark í °C, ekki hlutfallslegan raka – og á þeim mun hvílir síðan. Hlutfallslegur raki er hlutfall sem hækkar um nótt einungis af því að loftið kólnar; 90 % í dögun geta verið fullkomlega þægileg. Daggarmarkið mælir hversu mikið vatn loftið heldur í raun: yfir um það bil 20 °C verður þungt í lofti, hvað sem mælirinn segir.",
   "q2": "Hversu oft breytist {topic}?",
   "a2": "Á klukkutíma fresti. Daggarmarkið er mun jafnara yfir sólarhringinn en hlutfallslegur raki, svo þessi listi rekur frekar en að stökkva – hann breytist þegar loftmassinn skiptist, dæmigert með skilum eða hafgolu, og ekki bara af því að sólin er sest.",
   "q3": "Hvaðan kemur daggarmarkið að baki {topic}?",

@@ -12,7 +12,7 @@ import { getForecastCached } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { BestWeatherRanking } from "@/components/seo/BestWeatherRanking";
 import { conditionLabel, inlineCondition, popForCode, weatherInfo } from "@/lib/weather-codes";
-import { compass, aqiBand, fmtZoned, fmtNum, localizeDigits, tempColor } from "@/lib/units";
+import { aqiBand, compass, fmtNum, fmtZoned, localizeDigits, speedUnit, tempColor } from "@/lib/units";
 import { STRINGS } from "@/lib/i18n-strings";
 import { EXTRA } from "@/lib/i18n-extra";
 import { SeoWorldStrip } from "@/components/seo/SeoWorldStrip";
@@ -273,7 +273,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     precipProb: today ? today.precipitationProbability : null,
   }), lang);
 
-  const kmh = lang === "nl" ? "km/u" : "km/h"; // Dutch uses km/u
+  const kmh = speedUnit("metric", lang); // Dutch uses km/u
   // Each fact carries its metric + raw value so the card can colour-code the value
   // by interval (low / normal / high / very high) via fact-levels.
   const facts: Array<{ label: string; value: string; metric?: FactMetric; raw?: number }> = [

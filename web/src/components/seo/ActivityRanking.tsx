@@ -1,6 +1,7 @@
 // Global "best weather for <activity> right now" ranking — shared by the
 // /best-weather-for-hiking|running|cycling|camping|grilling routes. Scores the
 // world's major cities by the activity engine off one batched briefs call.
+import { speedUnit } from "@/lib/units";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Activity as ActivityIcon, ArrowDown, ArrowUp, Bike, Droplet, Flame, Footprints, Tent, Trophy, Wind, type LucideIcon } from "lucide-react";
@@ -214,7 +215,7 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
                         <ArrowUp className="size-3 text-hot" aria-hidden="true" /><span className={hotCls("", r.tempMax)} style={hotStyle(r.tempMax)}>{round(r.tempMax)}°</span>
                         <ArrowDown className="ms-0.5 size-3 text-cold" aria-hidden="true" />{round(r.tempMin)}°
                       </span>
-                      <span className="inline-flex items-center gap-0.5"><Wind className="size-3" aria-hidden="true" />{round(r.windSpeed)} km/h</span>
+                      <span className="inline-flex items-center gap-0.5"><Wind className="size-3" aria-hidden="true" />{round(r.windSpeed)} {speedUnit("metric", lang)}</span>
                       <span className="inline-flex items-center gap-0.5"><Droplet className="size-3" aria-hidden="true" />{round(r.precip)}%</span>
                     </div>
                   </div>
@@ -248,7 +249,7 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
                           <ArrowUp className="size-2.5 text-hot" aria-hidden="true" /><span className={hotCls("", r.tempMax)} style={hotStyle(r.tempMax)}>{round(r.tempMax)}°</span>
                           <ArrowDown className="ms-0.5 size-2.5 text-cold" aria-hidden="true" />{round(r.tempMin)}°
                         </span>
-                        <span className="inline-flex items-center gap-0.5"><Wind className="size-2.5" aria-hidden="true" />{round(r.windSpeed)} km/h</span>
+                        <span className="inline-flex items-center gap-0.5"><Wind className="size-2.5" aria-hidden="true" />{round(r.windSpeed)} {speedUnit("metric", lang)}</span>
                         <span className="inline-flex items-center gap-0.5"><Droplet className="size-2.5" aria-hidden="true" />{round(r.precip)}%</span>
                       </div>
                     </div>

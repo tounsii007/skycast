@@ -13,7 +13,7 @@ import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getHeatStressCached } from "@/lib/seo/heatstress-cached";
 import { hasHeatStressData } from "@/lib/seo/data-quality";
 import type { HeatStressLevel } from "@/lib/heatstress-server";
-import { fmtNum } from "@/lib/units";
+import { fmtNum, speedUnit } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
@@ -213,7 +213,7 @@ export async function HeatStress({ city, lang, slug }: { city: City; lang: PageL
           <div className="metric-tile px-3.5 py-3">
             <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("humidity")}</div>
             <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.humidity)} <span className="text-xs font-normal text-ink-dim">%</span></div>
-            <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windKmh != null ? `${p("wind")}: ${n(cur.windKmh)} km/h` : ""}</div>
+            <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windKmh != null ? `${p("wind")}: ${n(cur.windKmh)} ${speedUnit("metric", lang)}` : ""}</div>
           </div>
         </div>
         {/* Health advice for the current level. */}

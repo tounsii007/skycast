@@ -89,7 +89,7 @@
  },
  "mugginess": {
   "q1": "Ką matuoja {topic} lentelė?",
-  "a1": "Rasos tašką °C, o ne santykinę drėgmę – ir ant šio skirtumo puslapis laikosi. Santykinė drėgmė yra santykis, kuris naktį kyla vien todėl, kad oras vėsta; 90 % auštant gali būti visiškai malonu. Rasos taškas matuoja, kiek vandens oras iš tikrųjų laiko: virš maždaug 20 °C darosi tvanku, kad ir ką sakytų termometras.",
+  "a1": "Rasos tašką °C, o ne santykinę drėgmę – ir ant šio skirtumo puslapis laikosi. Santykinė drėgmė yra santykis, kuris naktį kyla vien todėl, kad oras vėsta; 90 % auštant gali būti visiškai malonu. Rasos taškas matuoja, kiek vandens oras iš tikrųjų laiko: virš maždaug 20 °C darosi tvanku, kad ir ką sakytų termometras.",
   "q2": "Kaip dažnai {topic} keičiasi?",
   "a2": "Kas valandą. Rasos taškas per parą kur kas pastovesnis nei santykinė drėgmė, tad ši lentelė veikiau slenka nei šokinėja: ji keičiasi, kai pasikeičia oro masė, paprastai su frontu ar jūros vėjeliu, o ne tiesiog todėl, kad nusileido saulė.",
   "q3": "Iš kur imamas rasos taškas už {topic}?",

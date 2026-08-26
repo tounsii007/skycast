@@ -71,7 +71,7 @@
     },
     "humidHeat": {
       "label": "Dies d'estrès per calor",
-      "sub": "≥ 30 °C amb humitat ≥ 60 %"
+      "sub": "≥ 30 °C amb humitat ≥ 60 %"
     },
     "aridity": {
       "label": "Balanç hídric",

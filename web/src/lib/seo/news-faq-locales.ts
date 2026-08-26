@@ -74,7 +74,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     snow: {
       q1: `ماذا يقيس ترتيب {topic}؟`,
-      a1: `الثلج الطازج بالسنتيمتر متراكمًا عبر نافذة سبعة أيام — كم سقط من ثلج جديد، لا كم يبلغ عمق الغطاء على الأرض. منتجع بقاعدة من مترين وأسبوع هادئ يقف تحت بلدة نالت لتوّها 20 سم في ليلة، وهذا هو الجواب الصحيح لسؤال هذه الصفحة.`,
+      a1: `الثلج الطازج بالسنتيمتر متراكمًا عبر نافذة سبعة أيام — كم سقط من ثلج جديد، لا كم يبلغ عمق الغطاء على الأرض. منتجع بقاعدة من مترين وأسبوع هادئ يقف تحت بلدة نالت لتوّها 20 cm في ليلة، وهذا هو الجواب الصحيح لسؤال هذه الصفحة.`,
       q2: `كم مرة يتغيّر {topic}؟`,
       a2: `كل ساعة في دورة التوقّع، لكن نافذة الأيام السبعة تجعله بطيئًا: عاصفة واحدة قد تُبقي مدينة في الصدارة أيامًا، ولا تنقلب القائمة حقًا إلا بوصول المنظومة التالية.`,
       q3: `من أين يأتي تساقط الثلج خلف {topic}؟`,
@@ -98,7 +98,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `ماذا يقيس ترتيب {topic}؟`,
-      a1: `نقطة الندى بالدرجة °C، لا الرطوبة النسبية — وعلى هذا الفرق تقوم الصفحة. الرطوبة النسبية نسبة ترتفع ليلًا لمجرد أن الهواء يبرد؛ و90 % عند الفجر قد تكون مريحة تمامًا. أما نقطة الندى فتقيس كم يحمل الهواء من ماء فعلًا: فوق نحو 20 °C يصير الجو خانقًا مهما قال المقياس.`,
+      a1: `نقطة الندى بالدرجة °C، لا الرطوبة النسبية — وعلى هذا الفرق تقوم الصفحة. الرطوبة النسبية نسبة ترتفع ليلًا لمجرد أن الهواء يبرد؛ و90% عند الفجر قد تكون مريحة تمامًا. أما نقطة الندى فتقيس كم يحمل الهواء من ماء فعلًا: فوق نحو 20 °C يصير الجو خانقًا مهما قال المقياس.`,
       q2: `كم مرة يتغيّر {topic}؟`,
       a2: `كل ساعة. نقطة الندى أثبت بكثير عبر اليوم من الرطوبة النسبية، فيَنساب هذا الترتيب بدل أن يقفز: يتغيّر حين تتبدل الكتلة الهوائية، عادةً مع جبهة أو نسيم بحري، لا لمجرد أن الشمس غربت.`,
       q3: `من أين تأتي نقطة الندى خلف {topic}؟`,
@@ -252,7 +252,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `Какво измерва класацията „{topic}“?`,
-      a1: `Точката на оросяване в °C, а не относителната влажност – и на тази разлика стои страницата. Относителната влажност е отношение, което нощем расте просто защото въздухът изстива; 90 % призори могат да са напълно приятни. Точката на оросяване мери колко вода въздухът действително държи: над около 20 °C става задушно, каквото и да казва термометърът.`,
+      a1: `Точката на оросяване в °C, а не относителната влажност – и на тази разлика стои страницата. Относителната влажност е отношение, което нощем расте просто защото въздухът изстива; 90 % призори могат да са напълно приятни. Точката на оросяване мери колко вода въздухът действително държи: над около 20 °C става задушно, каквото и да казва термометърът.`,
       q2: `Колко често се променя „{topic}“?`,
       a2: `На всеки час. Точката на оросяване е през денонощието далеч по-устойчива от относителната влажност, затова тази класация се носи, вместо да скача: променя се, когато се смени въздушната маса, обикновено с фронт или морски бриз, а не просто защото слънцето е залязло.`,
       q3: `Откъде идва точката на оросяване зад „{topic}“?`,
@@ -406,7 +406,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `Què mesura el rànquing de {topic}?`,
-      a1: `El punt de rosada en °C, no la humitat relativa — i en aquesta diferència es juga la pàgina. La humitat relativa és una raó que puja de nit simplement perquè l'aire es refreda; un 90 % a l'alba pot resultar perfectament còmode. El punt de rosada mesura quanta aigua conté l'aire de debò: per damunt d'uns 20 °C resulta xafogós digui el que digui el termòmetre.`,
+      a1: `El punt de rosada en °C, no la humitat relativa — i en aquesta diferència es juga la pàgina. La humitat relativa és una raó que puja de nit simplement perquè l'aire es refreda; un 90 % a l'alba pot resultar perfectament còmode. El punt de rosada mesura quanta aigua conté l'aire de debò: per damunt d'uns 20 °C resulta xafogós digui el que digui el termòmetre.`,
       q2: `Amb quina freqüència canvia {topic}?`,
       a2: `Cada hora. El punt de rosada és molt més estable al llarg del dia que la humitat relativa, de manera que aquest rànquing deriva en comptes de fer salts: canvia quan canvia la massa d'aire, normalment amb l'arribada d'un front o d'una brisa marina, i no pas simplement perquè s'hagi post el sol.`,
       q3: `D'on surt el punt de rosada de {topic}?`,
@@ -560,7 +560,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `Co měří žebříček {topic}?`,
-      a1: `Rosný bod ve °C, ne relativní vlhkost – a na tomhle rozdílu stránka stojí. Relativní vlhkost je poměr, který v noci roste už jen proto, že vzduch chladne; 90 % za rozbřesku může být naprosto příjemných. Rosný bod měří, kolik vody vzduch skutečně drží: nad zhruba 20 °C začne být dusno, ať teploměr říká cokoli.`,
+      a1: `Rosný bod ve °C, ne relativní vlhkost – a na tomhle rozdílu stránka stojí. Relativní vlhkost je poměr, který v noci roste už jen proto, že vzduch chladne; 90 % za rozbřesku může být naprosto příjemných. Rosný bod měří, kolik vody vzduch skutečně drží: nad zhruba 20 °C začne být dusno, ať teploměr říká cokoli.`,
       q2: `Jak často se {topic} mění?`,
       a2: `Každou hodinu. Rosný bod je během dne mnohem stálejší než relativní vlhkost, takže tenhle žebříček spíš plyne, než skáče: mění se, když se mění vzduchová hmota, typicky s frontou nebo mořským vánkem, a ne prostě proto, že zapadlo slunce.`,
       q3: `Odkud pochází rosný bod za {topic}?`,
@@ -714,7 +714,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `Hvad måler ranglisten over {topic}?`,
-      a1: `Dugpunktet i °C, ikke den relative luftfugtighed – og på den forskel hviler siden. Relativ fugtighed er et forhold, der stiger om natten alene fordi luften køler af; 90 % ved daggry kan være helt behageligt. Dugpunktet måler, hvor meget vand luften faktisk holder: over omkring 20 °C føles det trykkende, uanset hvad termometeret siger.`,
+      a1: `Dugpunktet i °C, ikke den relative luftfugtighed – og på den forskel hviler siden. Relativ fugtighed er et forhold, der stiger om natten alene fordi luften køler af; 90 % ved daggry kan være helt behageligt. Dugpunktet måler, hvor meget vand luften faktisk holder: over omkring 20 °C føles det trykkende, uanset hvad termometeret siger.`,
       q2: `Hvor ofte ændrer {topic} sig?`,
       a2: `Hver time. Dugpunktet er langt mere stabilt hen over et døgn end den relative fugtighed, så denne rangliste driver snarere end springer – den ændrer sig, når luftmassen skifter, typisk med en front eller en søbrise, og ikke bare fordi solen er gået ned.`,
       q3: `Hvor kommer dugpunktet bag {topic} fra?`,
@@ -868,7 +868,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `Was misst die Rangliste zu {topic}?`,
-      a1: `Den Taupunkt in °C, nicht die relative Feuchte – und an diesem Unterschied hängt die Seite. Die relative Feuchte ist ein Verhältnis, das über Nacht schon deshalb steigt, weil die Luft abkühlt; 90 % im Morgengrauen können vollkommen angenehm sein. Der Taupunkt misst, wie viel Wasser die Luft tatsächlich hält: Über etwa 20 °C wird es drückend, was auch immer das Thermometer sagt.`,
+      a1: `Den Taupunkt in °C, nicht die relative Feuchte – und an diesem Unterschied hängt die Seite. Die relative Feuchte ist ein Verhältnis, das über Nacht schon deshalb steigt, weil die Luft abkühlt; 90 % im Morgengrauen können vollkommen angenehm sein. Der Taupunkt misst, wie viel Wasser die Luft tatsächlich hält: Über etwa 20 °C wird es drückend, was auch immer das Thermometer sagt.`,
       q2: `Wie oft ändert sich {topic}?`,
       a2: `Stündlich. Der Taupunkt ist über einen Tag hinweg weit stetiger als die relative Feuchte, weshalb diese Rangliste driftet statt zu springen – sie ändert sich, wenn die Luftmasse wechselt, typischerweise mit einer Front oder einem Seewind, und nicht einfach, weil die Sonne untergegangen ist.`,
       q3: `Woher stammt der Taupunkt hinter {topic}?`,
@@ -1022,7 +1022,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `Τι μετρά η κατάταξη «{topic}»;`,
-      a1: `Το σημείο δρόσου σε °C, όχι τη σχετική υγρασία — και σε αυτή τη διαφορά στηρίζεται η σελίδα. Η σχετική υγρασία είναι λόγος που ανεβαίνει τη νύχτα απλώς επειδή ο αέρας κρυώνει· 90 % την αυγή μπορεί να είναι απόλυτα ευχάριστα. Το σημείο δρόσου μετρά πόσο νερό κρατά πραγματικά ο αέρας: πάνω από περίπου 20 °C γίνεται αποπνικτικό, ό,τι κι αν λέει το θερμόμετρο.`,
+      a1: `Το σημείο δρόσου σε °C, όχι τη σχετική υγρασία — και σε αυτή τη διαφορά στηρίζεται η σελίδα. Η σχετική υγρασία είναι λόγος που ανεβαίνει τη νύχτα απλώς επειδή ο αέρας κρυώνει· 90 % την αυγή μπορεί να είναι απόλυτα ευχάριστα. Το σημείο δρόσου μετρά πόσο νερό κρατά πραγματικά ο αέρας: πάνω από περίπου 20 °C γίνεται αποπνικτικό, ό,τι κι αν λέει το θερμόμετρο.`,
       q2: `Πόσο συχνά αλλάζει το «{topic}»;`,
       a2: `Κάθε ώρα. Το σημείο δρόσου είναι μέσα στη μέρα πολύ πιο σταθερό από τη σχετική υγρασία, οπότε αυτή η κατάταξη μετατοπίζεται αντί να πηδά: αλλάζει όταν αλλάζει η αέρια μάζα, τυπικά με μέτωπο ή θαλάσσιο αεράκι, και όχι απλώς επειδή έδυσε ο ήλιος.`,
       q3: `Από πού προέρχεται το σημείο δρόσου πίσω από το «{topic}»;`,
@@ -1176,7 +1176,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `¿Qué mide la clasificación de {topic}?`,
-      a1: `El punto de rocío en °C, no la humedad relativa — y en esa diferencia se juega la página. La humedad relativa es una razón que sube de noche simplemente porque el aire se enfría; un 90 % al amanecer puede resultar perfectamente cómodo. El punto de rocío mide cuánta agua contiene el aire de verdad: por encima de unos 20 °C resulta agobiante diga lo que diga el termómetro.`,
+      a1: `El punto de rocío en °C, no la humedad relativa — y en esa diferencia se juega la página. La humedad relativa es una razón que sube de noche simplemente porque el aire se enfría; un 90 % al amanecer puede resultar perfectamente cómodo. El punto de rocío mide cuánta agua contiene el aire de verdad: por encima de unos 20 °C resulta agobiante diga lo que diga el termómetro.`,
       q2: `¿Con qué frecuencia cambia {topic}?`,
       a2: `Cada hora. El punto de rocío es mucho más estable a lo largo del día que la humedad relativa, así que esta clasificación deriva en vez de dar saltos: cambia cuando cambia la masa de aire, normalmente al llegar un frente o una brisa marina, y no simplemente porque se haya puesto el sol.`,
       q3: `¿De dónde sale el punto de rocío de {topic}?`,
@@ -1330,7 +1330,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `Mida mõõdab {topic} edetabel?`,
-      a1: `Kastepunkti °C-des, mitte suhtelist õhuniiskust – ja sellel erinevusel leht püsibki. Suhteline õhuniiskus on suhtarv, mis öösel tõuseb juba sellepärast, et õhk jahtub; 90 % koidikul võib olla täiesti mõnus. Kastepunkt mõõdab, kui palju vett õhk tegelikult hoiab: umbes 20 °C-st kõrgemal muutub lämbeks, ükskõik mida termomeeter ütleb.`,
+      a1: `Kastepunkti °C-des, mitte suhtelist õhuniiskust – ja sellel erinevusel leht püsibki. Suhteline õhuniiskus on suhtarv, mis öösel tõuseb juba sellepärast, et õhk jahtub; 90 % koidikul võib olla täiesti mõnus. Kastepunkt mõõdab, kui palju vett õhk tegelikult hoiab: umbes 20 °C-st kõrgemal muutub lämbeks, ükskõik mida termomeeter ütleb.`,
       q2: `Kui tihti {topic} muutub?`,
       a2: `Iga tunni tagant. Kastepunkt on ööpäeva lõikes palju stabiilsem kui suhteline õhuniiskus, seega see edetabel triivib, mitte ei hüppa: ta muutub, kui õhumass vahetub, tavaliselt frondi või meretuulega, mitte lihtsalt sellepärast, et päike loojus.`,
       q3: `Kust tuleb {topic} taga olev kastepunkt?`,
@@ -1638,7 +1638,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `Mitä {topic} -lista mittaa?`,
-      a1: `Kastepistettä °C:na, ei suhteellista kosteutta – ja tähän eroon sivu nojaa. Suhteellinen kosteus on suhdeluku, joka nousee yöllä jo siksi että ilma viilenee; 90 % aamunkoitossa voi olla täysin miellyttävä. Kastepiste mittaa kuinka paljon vettä ilma todella pitää: yli noin 20 °C:n se käy tukalaksi, sanoi mittari mitä tahansa.`,
+      a1: `Kastepistettä °C:na, ei suhteellista kosteutta – ja tähän eroon sivu nojaa. Suhteellinen kosteus on suhdeluku, joka nousee yöllä jo siksi että ilma viilenee; 90 % aamunkoitossa voi olla täysin miellyttävä. Kastepiste mittaa kuinka paljon vettä ilma todella pitää: yli noin 20 °C:n se käy tukalaksi, sanoi mittari mitä tahansa.`,
       q2: `Kuinka usein {topic} muuttuu?`,
       a2: `Tunneittain. Kastepiste on vuorokauden mitassa paljon vakaampi kuin suhteellinen kosteus, joten tämä lista ajelehtii sen sijaan että hyppisi: se muuttuu kun ilmamassa vaihtuu, tyypillisesti rintaman tai merituulen mukana, eikä yksinkertaisesti siksi että aurinko laski.`,
       q3: `Mistä {topic} -listan kastepiste tulee?`,
@@ -1792,7 +1792,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `Que mesure le classement {topic} ?`,
-      a1: `Le point de rosée en °C, et non l'humidité relative — c'est sur cette différence que repose la page. L'humidité relative est un rapport qui monte la nuit du simple fait que l'air se refroidit ; 90 % à l'aube peuvent être parfaitement confortables. Le point de rosée mesure la quantité d'eau que l'air contient vraiment : au-delà d'environ 20 °C, l'air devient lourd quoi que dise le thermomètre.`,
+      a1: `Le point de rosée en °C, et non l'humidité relative — c'est sur cette différence que repose la page. L'humidité relative est un rapport qui monte la nuit du simple fait que l'air se refroidit ; 90 % à l'aube peuvent être parfaitement confortables. Le point de rosée mesure la quantité d'eau que l'air contient vraiment : au-delà d'environ 20 °C, l'air devient lourd quoi que dise le thermomètre.`,
       q2: `À quelle fréquence {topic} change-t-il ?`,
       a2: `Toutes les heures. Le point de rosée est bien plus stable sur une journée que l'humidité relative : ce classement dérive plutôt qu'il ne saute — il change quand la masse d'air change, typiquement à l'arrivée d'un front ou d'une brise de mer, et non simplement parce que le soleil s'est couché.`,
       q3: `D'où vient le point de rosée derrière {topic} ?`,
@@ -1946,7 +1946,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `Što mjeri ljestvica {topic}?`,
-      a1: `Rosište u °C, a ne relativnu vlagu – i na toj razlici stranica počiva. Relativna vlaga omjer je koji noću raste već samo zato što se zrak hladi; 90 % u zoru može biti posve ugodno. Rosište mjeri koliko vode zrak doista drži: iznad otprilike 20 °C postaje sparno, što god termometar govorio.`,
+      a1: `Rosište u °C, a ne relativnu vlagu – i na toj razlici stranica počiva. Relativna vlaga omjer je koji noću raste već samo zato što se zrak hladi; 90 % u zoru može biti posve ugodno. Rosište mjeri koliko vode zrak doista drži: iznad otprilike 20 °C postaje sparno, što god termometar govorio.`,
       q2: `Koliko se često {topic} mijenja?`,
       a2: `Svakoga sata. Rosište je kroz dan mnogo postojanije od relativne vlage, pa ova ljestvica prije klizi nego skače: mijenja se kada se promijeni zračna masa, obično s frontom ili morskim povjetarcem, a ne naprosto zato što je sunce zašlo.`,
       q3: `Odakle dolazi rosište iza {topic}?`,
@@ -2100,7 +2100,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `Mit mér a(z) {topic} rangsor?`,
-      a1: `A harmatpontot °C-ban, nem a relatív páratartalmat – és ezen a különbségen áll az oldal. A relatív páratartalom olyan arány, amely éjjel már csak azért nő, mert a levegő hűl; 90 % hajnalban tökéletesen kellemes lehet. A harmatpont azt méri, mennyi vizet tart valóban a levegő: nagyjából 20 °C fölött fülledtté válik, bármit mond is a hőmérő.`,
+      a1: `A harmatpontot °C-ban, nem a relatív páratartalmat – és ezen a különbségen áll az oldal. A relatív páratartalom olyan arány, amely éjjel már csak azért nő, mert a levegő hűl; 90 % hajnalban tökéletesen kellemes lehet. A harmatpont azt méri, mennyi vizet tart valóban a levegő: nagyjából 20 °C fölött fülledtté válik, bármit mond is a hőmérő.`,
       q2: `Milyen gyakran változik a(z) {topic}?`,
       a2: `Óránként. A harmatpont egy napon belül sokkal állandóbb, mint a relatív páratartalom, így ez a rangsor sodródik, nem ugrik: akkor változik, amikor a légtömeg cserélődik, jellemzően fronttal vagy tengeri szellővel, és nem egyszerűen azért, mert lement a nap.`,
       q3: `Honnan származik a(z) {topic} mögötti harmatpont?`,
@@ -2254,7 +2254,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `Hvað mælir listinn yfir {topic}?`,
-      a1: `Daggarmark í °C, ekki hlutfallslegan raka – og á þeim mun hvílir síðan. Hlutfallslegur raki er hlutfall sem hækkar um nótt einungis af því að loftið kólnar; 90 % í dögun geta verið fullkomlega þægileg. Daggarmarkið mælir hversu mikið vatn loftið heldur í raun: yfir um það bil 20 °C verður þungt í lofti, hvað sem mælirinn segir.`,
+      a1: `Daggarmark í °C, ekki hlutfallslegan raka – og á þeim mun hvílir síðan. Hlutfallslegur raki er hlutfall sem hækkar um nótt einungis af því að loftið kólnar; 90 % í dögun geta verið fullkomlega þægileg. Daggarmarkið mælir hversu mikið vatn loftið heldur í raun: yfir um það bil 20 °C verður þungt í lofti, hvað sem mælirinn segir.`,
       q2: `Hversu oft breytist {topic}?`,
       a2: `Á klukkutíma fresti. Daggarmarkið er mun jafnara yfir sólarhringinn en hlutfallslegur raki, svo þessi listi rekur frekar en að stökkva – hann breytist þegar loftmassinn skiptist, dæmigert með skilum eða hafgolu, og ekki bara af því að sólin er sest.`,
       q3: `Hvaðan kemur daggarmarkið að baki {topic}?`,
@@ -2408,7 +2408,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `Che cosa misura la classifica di {topic}?`,
-      a1: `Il punto di rugiada in °C, non l'umidità relativa — ed è su questa differenza che si gioca la pagina. L'umidità relativa è un rapporto che di notte sale solo perché l'aria si raffredda; il 90 % all'alba può essere perfettamente confortevole. Il punto di rugiada misura quanta acqua l'aria contiene davvero: sopra i 20 °C circa diventa opprimente qualunque cosa dica il termometro.`,
+      a1: `Il punto di rugiada in °C, non l'umidità relativa — ed è su questa differenza che si gioca la pagina. L'umidità relativa è un rapporto che di notte sale solo perché l'aria si raffredda; il 90 % all'alba può essere perfettamente confortevole. Il punto di rugiada misura quanta acqua l'aria contiene davvero: sopra i 20 °C circa diventa opprimente qualunque cosa dica il termometro.`,
       q2: `Quanto spesso cambia {topic}?`,
       a2: `Ogni ora. Il punto di rugiada è molto più stabile lungo la giornata dell'umidità relativa, così questa classifica deriva invece di saltare: cambia quando cambia la massa d'aria, tipicamente all'arrivo di un fronte o di una brezza di mare, e non semplicemente perché è tramontato il sole.`,
       q3: `Da dove viene il punto di rugiada dietro {topic}?`,
@@ -2562,7 +2562,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `{topic}のランキングは何を測っていますか？`,
-      a1: `相対湿度ではなく露点温度（°C）です。そしてその違いこそがこのページの存在理由です。相対湿度は比率にすぎず、夜は空気が冷えるというだけで上がるため、明け方の90 %がまったく快適なこともあります。露点は空気が実際にどれだけ水分を抱えているかを測るもので、およそ20 °Cを超えると、温度計が何を示していようと蒸し暑く感じられます。`,
+      a1: `相対湿度ではなく露点温度（°C）です。そしてその違いこそがこのページの存在理由です。相対湿度は比率にすぎず、夜は空気が冷えるというだけで上がるため、明け方の90%がまったく快適なこともあります。露点は空気が実際にどれだけ水分を抱えているかを測るもので、およそ20 °Cを超えると、温度計が何を示していようと蒸し暑く感じられます。`,
       q2: `{topic}はどのくらいの頻度で変わりますか？`,
       a2: `1時間ごと。露点は一日を通じて相対湿度よりはるかに安定しているため、このランキングは跳ねるというより緩やかに漂います。動くのは気団が入れ替わるとき——たいていは前線や海風の到来時——であり、単に日が沈んだからではありません。`,
       q3: `{topic}の背後にある露点温度はどこから来ていますか？`,
@@ -2716,7 +2716,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `{topic} 순위는 무엇을 측정하나요?`,
-      a1: `상대습도가 아니라 이슬점 온도(°C)이며, 바로 그 차이가 이 페이지를 있게 합니다. 상대습도는 비율일 뿐이어서 밤에는 공기가 식는다는 이유만으로 올라가므로, 동틀 무렵의 90 %가 아주 쾌적할 수도 있습니다. 이슬점은 공기가 실제로 얼마나 많은 물을 품고 있는지를 재며, 대략 20 °C를 넘으면 온도계가 무어라 하든 후텁지근하게 느껴집니다.`,
+      a1: `상대습도가 아니라 이슬점 온도(°C)이며, 바로 그 차이가 이 페이지를 있게 합니다. 상대습도는 비율일 뿐이어서 밤에는 공기가 식는다는 이유만으로 올라가므로, 동틀 무렵의 90%가 아주 쾌적할 수도 있습니다. 이슬점은 공기가 실제로 얼마나 많은 물을 품고 있는지를 재며, 대략 20 °C를 넘으면 온도계가 무어라 하든 후텁지근하게 느껴집니다.`,
       q2: `{topic} 순위는 얼마나 자주 바뀌나요?`,
       a2: `매시간. 이슬점은 하루 동안 상대습도보다 훨씬 안정적이므로, 이 순위는 튀어 오르기보다 천천히 흘러갑니다. 바뀌는 때는 기단이 교체될 때, 대개 전선이나 바닷바람이 닿을 때이지 단지 해가 졌기 때문이 아닙니다.`,
       q3: `{topic} 뒤의 이슬점은 어디에서 오나요?`,
@@ -2870,7 +2870,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `Ką matuoja {topic} lentelė?`,
-      a1: `Rasos tašką °C, o ne santykinę drėgmę – ir ant šio skirtumo puslapis laikosi. Santykinė drėgmė yra santykis, kuris naktį kyla vien todėl, kad oras vėsta; 90 % auštant gali būti visiškai malonu. Rasos taškas matuoja, kiek vandens oras iš tikrųjų laiko: virš maždaug 20 °C darosi tvanku, kad ir ką sakytų termometras.`,
+      a1: `Rasos tašką °C, o ne santykinę drėgmę – ir ant šio skirtumo puslapis laikosi. Santykinė drėgmė yra santykis, kuris naktį kyla vien todėl, kad oras vėsta; 90 % auštant gali būti visiškai malonu. Rasos taškas matuoja, kiek vandens oras iš tikrųjų laiko: virš maždaug 20 °C darosi tvanku, kad ir ką sakytų termometras.`,
       q2: `Kaip dažnai {topic} keičiasi?`,
       a2: `Kas valandą. Rasos taškas per parą kur kas pastovesnis nei santykinė drėgmė, tad ši lentelė veikiau slenka nei šokinėja: ji keičiasi, kai pasikeičia oro masė, paprastai su frontu ar jūros vėjeliu, o ne tiesiog todėl, kad nusileido saulė.`,
       q3: `Iš kur imamas rasos taškas už {topic}?`,
@@ -3024,7 +3024,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `Ko mēra {topic} reitings?`,
-      a1: `Rasas punktu °C, nevis relatīvo mitrumu – un uz šīs atšķirības lapa balstās. Relatīvais mitrums ir attiecība, kas naktī aug jau tāpēc vien, ka gaiss atdziest; 90 % rītausmā var būt pilnīgi patīkami. Rasas punkts mēra, cik daudz ūdens gaiss patiešām tur: virs aptuveni 20 °C kļūst smacīgi, lai ko termometrs rādītu.`,
+      a1: `Rasas punktu °C, nevis relatīvo mitrumu – un uz šīs atšķirības lapa balstās. Relatīvais mitrums ir attiecība, kas naktī aug jau tāpēc vien, ka gaiss atdziest; 90 % rītausmā var būt pilnīgi patīkami. Rasas punkts mēra, cik daudz ūdens gaiss patiešām tur: virs aptuveni 20 °C kļūst smacīgi, lai ko termometrs rādītu.`,
       q2: `Cik bieži {topic} mainās?`,
       a2: `Reizi stundā. Rasas punkts diennakts gaitā ir daudz noturīgāks nekā relatīvais mitrums, tāpēc šis reitings drīzāk dreifē nekā lēkā: tas mainās, kad nomainās gaisa masa, parasti ar fronti vai jūras vēju, nevis vienkārši tāpēc, ka saule norietējusi.`,
       q3: `No kurienes nāk rasas punkts aiz {topic}?`,
@@ -3178,7 +3178,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `Hva måler lista over {topic}?`,
-      a1: `Duggpunktet i °C, ikke den relative luftfuktigheten – og på den forskjellen hviler sida. Relativ fuktighet er et forhold som stiger om natta bare fordi lufta kjøler seg ned; 90 % ved daggry kan være fullkomment behagelig. Duggpunktet måler hvor mye vann lufta faktisk holder: over omtrent 20 °C kjennes det trykkende, uansett hva termometeret sier.`,
+      a1: `Duggpunktet i °C, ikke den relative luftfuktigheten – og på den forskjellen hviler sida. Relativ fuktighet er et forhold som stiger om natta bare fordi lufta kjøler seg ned; 90 % ved daggry kan være fullkomment behagelig. Duggpunktet måler hvor mye vann lufta faktisk holder: over omtrent 20 °C kjennes det trykkende, uansett hva termometeret sier.`,
       q2: `Hvor ofte endrer {topic} seg?`,
       a2: `Hver time. Duggpunktet er langt jevnere gjennom et døgn enn den relative fuktigheten, så denne lista driver heller enn å hoppe – den endrer seg når luftmassen skifter, typisk med en front eller en sjøbris, og ikke bare fordi sola har gått ned.`,
       q3: `Hvor kommer duggpunktet bak {topic} fra?`,
@@ -3332,7 +3332,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `Wat meet de ranglijst van {topic}?`,
-      a1: `Het dauwpunt in °C, niet de relatieve vochtigheid – en op dat verschil draait de pagina. Relatieve vochtigheid is een verhouding die 's nachts al stijgt simpelweg omdat de lucht afkoelt; 90 % bij zonsopgang kan volmaakt aangenaam zijn. Het dauwpunt meet hoeveel water de lucht werkelijk vasthoudt: boven ongeveer 20 °C voelt het benauwd, wat de thermometer ook zegt.`,
+      a1: `Het dauwpunt in °C, niet de relatieve vochtigheid – en op dat verschil draait de pagina. Relatieve vochtigheid is een verhouding die 's nachts al stijgt simpelweg omdat de lucht afkoelt; 90 % bij zonsopgang kan volmaakt aangenaam zijn. Het dauwpunt meet hoeveel water de lucht werkelijk vasthoudt: boven ongeveer 20 °C voelt het benauwd, wat de thermometer ook zegt.`,
       q2: `Hoe vaak verandert {topic}?`,
       a2: `Elk uur. Het dauwpunt is over een dag veel stabieler dan de relatieve vochtigheid, waardoor deze ranglijst schuift in plaats van springt – ze verandert wanneer de luchtmassa verandert, doorgaans bij een front of een zeewind, en niet simpelweg omdat de zon onder is.`,
       q3: `Waar komt het dauwpunt achter {topic} vandaan?`,
@@ -3486,7 +3486,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `Co mierzy ranking {topic}?`,
-      a1: `Punkt rosy w °C, a nie wilgotność względną – i na tej różnicy stoi cała strona. Wilgotność względna to stosunek, który rośnie nocą już z tego powodu, że powietrze się wychładza; 90 % o świcie może być całkiem znośne. Punkt rosy mierzy, ile wody powietrze naprawdę trzyma: powyżej mniej więcej 20 °C robi się parno, cokolwiek mówi termometr.`,
+      a1: `Punkt rosy w °C, a nie wilgotność względną – i na tej różnicy stoi cała strona. Wilgotność względna to stosunek, który rośnie nocą już z tego powodu, że powietrze się wychładza; 90 % o świcie może być całkiem znośne. Punkt rosy mierzy, ile wody powietrze naprawdę trzyma: powyżej mniej więcej 20 °C robi się parno, cokolwiek mówi termometr.`,
       q2: `Jak często zmienia się {topic}?`,
       a2: `Co godzinę. Punkt rosy jest w ciągu doby o wiele stabilniejszy niż wilgotność względna, więc ten ranking dryfuje zamiast skakać: zmienia się, gdy zmienia się masa powietrza, zwykle wraz z frontem albo bryzą morską, a nie po prostu dlatego, że zaszło słońce.`,
       q3: `Skąd pochodzi punkt rosy stojący za {topic}?`,
@@ -3640,7 +3640,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `O que mede o ranking de {topic}?`,
-      a1: `O ponto de orvalho em °C, e não a humidade relativa — é nessa diferença que assenta a página. A humidade relativa é um rácio que sobe de noite só porque o ar arrefece; 90 % ao amanhecer podem ser perfeitamente confortáveis. O ponto de orvalho mede quanta água o ar contém de facto: acima de cerca de 20 °C torna-se abafado diga o que disser o termómetro.`,
+      a1: `O ponto de orvalho em °C, e não a humidade relativa — é nessa diferença que assenta a página. A humidade relativa é um rácio que sobe de noite só porque o ar arrefece; 90 % ao amanhecer podem ser perfeitamente confortáveis. O ponto de orvalho mede quanta água o ar contém de facto: acima de cerca de 20 °C torna-se abafado diga o que disser o termómetro.`,
       q2: `Com que frequência muda {topic}?`,
       a2: `De hora a hora. O ponto de orvalho é bem mais estável ao longo de um dia do que a humidade relativa, pelo que este ranking deriva em vez de saltar: muda quando muda a massa de ar, tipicamente com a chegada de uma frente ou de uma brisa marítima, e não simplesmente porque o sol se pôs.`,
       q3: `De onde vem o ponto de orvalho por trás de {topic}?`,
@@ -3794,7 +3794,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `Ce măsoară clasamentul {topic}?`,
-      a1: `Punctul de rouă în °C, nu umiditatea relativă — și pe această deosebire stă pagina. Umiditatea relativă e un raport care urcă noaptea doar fiindcă aerul se răcește; 90 % în zori pot fi perfect plăcute. Punctul de rouă măsoară câtă apă ține aerul cu adevărat: peste circa 20 °C devine apăsător, orice ar spune termometrul.`,
+      a1: `Punctul de rouă în °C, nu umiditatea relativă — și pe această deosebire stă pagina. Umiditatea relativă e un raport care urcă noaptea doar fiindcă aerul se răcește; 90 % în zori pot fi perfect plăcute. Punctul de rouă măsoară câtă apă ține aerul cu adevărat: peste circa 20 °C devine apăsător, orice ar spune termometrul.`,
       q2: `Cât de des se schimbă {topic}?`,
       a2: `Din oră în oră. Punctul de rouă e mult mai așezat de-a lungul unei zile decât umiditatea relativă, așa că acest clasament derivă în loc să salte: se schimbă când se schimbă masa de aer, de obicei odată cu un front sau o briză de mare, și nu pur și simplu fiindcă a apus soarele.`,
       q3: `De unde vine punctul de rouă din spatele {topic}?`,
@@ -3948,7 +3948,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `Что измеряет рейтинг «{topic}»?`,
-      a1: `Точку росы в °C, а не относительную влажность — и на этом различии держится страница. Относительная влажность — это отношение, которое растёт ночью просто оттого, что воздух остывает; 90 % на рассвете могут быть совершенно приятными. Точка росы измеряет, сколько воды воздух действительно держит: выше примерно 20 °C становится душно, что бы ни говорил термометр.`,
+      a1: `Точку росы в °C, а не относительную влажность — и на этом различии держится страница. Относительная влажность — это отношение, которое растёт ночью просто оттого, что воздух остывает; 90 % на рассвете могут быть совершенно приятными. Точка росы измеряет, сколько воды воздух действительно держит: выше примерно 20 °C становится душно, что бы ни говорил термометр.`,
       q2: `Как часто меняется «{topic}»?`,
       a2: `Ежечасно. Точка росы в течение суток куда устойчивее относительной влажности, поэтому этот рейтинг дрейфует, а не скачет: он меняется, когда меняется воздушная масса, обычно с фронтом или морским бризом, а не просто оттого, что зашло солнце.`,
       q3: `Откуда берётся точка росы за «{topic}»?`,
@@ -4102,7 +4102,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `Čo meria rebríček {topic}?`,
-      a1: `Rosný bod v °C, nie relatívnu vlhkosť – a na tomto rozdiele stránka stojí. Relatívna vlhkosť je pomer, ktorý v noci rastie už len preto, že vzduch chladne; 90 % za úsvitu môže byť úplne príjemných. Rosný bod meria, koľko vody vzduch skutočne drží: nad zhruba 20 °C začne byť dusno, nech teplomer hovorí čokoľvek.`,
+      a1: `Rosný bod v °C, nie relatívnu vlhkosť – a na tomto rozdiele stránka stojí. Relatívna vlhkosť je pomer, ktorý v noci rastie už len preto, že vzduch chladne; 90 % za úsvitu môže byť úplne príjemných. Rosný bod meria, koľko vody vzduch skutočne drží: nad zhruba 20 °C začne byť dusno, nech teplomer hovorí čokoľvek.`,
       q2: `Ako často sa {topic} mení?`,
       a2: `Každú hodinu. Rosný bod je počas dňa oveľa stálejší než relatívna vlhkosť, takže tento rebríček skôr plynie, než skáče: mení sa, keď sa mení vzduchová hmota, typicky s frontom alebo morským vánkom, a nie jednoducho preto, že zapadlo slnko.`,
       q3: `Odkiaľ pochádza rosný bod za {topic}?`,
@@ -4256,7 +4256,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `Kaj meri lestvica {topic}?`,
-      a1: `Rosišče v °C, ne relativne vlage – in na tej razliki stran stoji. Relativna vlaga je razmerje, ki ponoči raste že zato, ker se zrak ohlaja; 90 % ob zori je lahko povsem prijetnih. Rosišče meri, koliko vode zrak dejansko drži: nad približno 20 °C postane soparno, karkoli pravi termometer.`,
+      a1: `Rosišče v °C, ne relativne vlage – in na tej razliki stran stoji. Relativna vlaga je razmerje, ki ponoči raste že zato, ker se zrak ohlaja; 90 % ob zori je lahko povsem prijetnih. Rosišče meri, koliko vode zrak dejansko drži: nad približno 20 °C postane soparno, karkoli pravi termometer.`,
       q2: `Kako pogosto se {topic} spreminja?`,
       a2: `Vsako uro. Rosišče je čez dan veliko stanovitnejše od relativne vlage, zato ta lestvica bolj drsi kot skače: spremeni se, ko se zamenja zračna masa, običajno s fronto ali morskim vetričem, in ne preprosto zato, ker je sonce zašlo.`,
       q3: `Od kod prihaja rosišče za {topic}?`,
@@ -4410,7 +4410,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `Vad mäter listan över {topic}?`,
-      a1: `Daggpunkten i °C, inte den relativa luftfuktigheten – och på den skillnaden vilar sidan. Relativ fuktighet är ett förhållande som stiger på natten enbart för att luften kyls av; 90 % i gryningen kan vara fullkomligt behagligt. Daggpunkten mäter hur mycket vatten luften faktiskt håller: över ungefär 20 °C känns det tryckande, vad termometern än säger.`,
+      a1: `Daggpunkten i °C, inte den relativa luftfuktigheten – och på den skillnaden vilar sidan. Relativ fuktighet är ett förhållande som stiger på natten enbart för att luften kyls av; 90 % i gryningen kan vara fullkomligt behagligt. Daggpunkten mäter hur mycket vatten luften faktiskt håller: över ungefär 20 °C känns det tryckande, vad termometern än säger.`,
       q2: `Hur ofta ändras {topic}?`,
       a2: `Varje timme. Daggpunkten är långt jämnare över ett dygn än den relativa fuktigheten, så den här listan driver snarare än hoppar – den ändras när luftmassan byts, typiskt med en front eller en sjöbris, och inte bara för att solen gått ner.`,
       q3: `Varifrån kommer daggpunkten bakom {topic}?`,
@@ -4718,7 +4718,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `Що вимірює рейтинг «{topic}»?`,
-      a1: `Точку роси в °C, а не відносну вологість — і на цій відмінності тримається сторінка. Відносна вологість — це відношення, яке росте вночі просто через те, що повітря вистигає; 90 % на світанку можуть бути цілком приємними. Точка роси вимірює, скільки води повітря справді тримає: вище приблизно 20 °C стає задушливо, хай би що казав термометр.`,
+      a1: `Точку роси в °C, а не відносну вологість — і на цій відмінності тримається сторінка. Відносна вологість — це відношення, яке росте вночі просто через те, що повітря вистигає; 90 % на світанку можуть бути цілком приємними. Точка роси вимірює, скільки води повітря справді тримає: вище приблизно 20 °C стає задушливо, хай би що казав термометр.`,
       q2: `Як часто змінюється «{topic}»?`,
       a2: `Щогодини. Точка роси протягом доби куди стійкіша за відносну вологість, тому цей рейтинг дрейфує, а не стрибає: він змінюється, коли змінюється повітряна маса, зазвичай із фронтом або морським бризом, а не просто через те, що зайшло сонце.`,
       q3: `Звідки береться точка роси за «{topic}»?`,
@@ -4872,7 +4872,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `Bảng xếp hạng {topic} đo điều gì?`,
-      a1: `Điểm sương theo °C, không phải độ ẩm tương đối — và chính khác biệt ấy quyết định trang này. Độ ẩm tương đối là một tỷ lệ, ban đêm nó tăng chỉ vì không khí nguội đi, nên 90 % lúc rạng sáng có thể hoàn toàn dễ chịu. Điểm sương đo lượng nước không khí thực sự đang giữ: trên khoảng 20 °C là thấy ngột ngạt, bất kể nhiệt kế nói gì.`,
+      a1: `Điểm sương theo °C, không phải độ ẩm tương đối — và chính khác biệt ấy quyết định trang này. Độ ẩm tương đối là một tỷ lệ, ban đêm nó tăng chỉ vì không khí nguội đi, nên 90 % lúc rạng sáng có thể hoàn toàn dễ chịu. Điểm sương đo lượng nước không khí thực sự đang giữ: trên khoảng 20 °C là thấy ngột ngạt, bất kể nhiệt kế nói gì.`,
       q2: `Bảng xếp hạng {topic} thay đổi thường xuyên đến mức nào?`,
       a2: `Mỗi giờ. Điểm sương ổn định hơn nhiều so với độ ẩm tương đối trong suốt một ngày, nên bảng xếp hạng này trôi dần chứ không nhảy vọt — nó đổi khi khối khí đổi, thường là lúc một front hay gió biển tới, chứ không phải chỉ vì mặt trời đã lặn.`,
       q3: `Điểm sương đứng sau {topic} lấy từ đâu?`,
@@ -5026,7 +5026,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
     },
     mugginess: {
       q1: `{topic}排行榜衡量的是什么？`,
-      a1: `露点温度（°C），而不是相对湿度——这一差别决定了本页的存在。相对湿度只是一个比值，夜里仅仅因为空气变冷就会升高，所以黎明时的 90 % 也可能相当舒适。露点衡量的是空气里究竟含了多少水：高于大约 20 °C 就会让人觉得憋闷，不管温度计怎么说。`,
+      a1: `露点温度（°C），而不是相对湿度——这一差别决定了本页的存在。相对湿度只是一个比值，夜里仅仅因为空气变冷就会升高，所以黎明时的 90% 也可能相当舒适。露点衡量的是空气里究竟含了多少水：高于大约 20 °C 就会让人觉得憋闷，不管温度计怎么说。`,
       q2: `{topic}多久变一次？`,
       a2: `每小时。露点在一天之内比相对湿度稳定得多，因此这份榜单是缓缓漂移而不是跳跃——它变，是因为气团换了，通常是锋面或海风到来，而不只是因为太阳落了山。`,
       q3: `{topic}背后的露点温度来自哪里？`,

@@ -74,7 +74,7 @@
     },
     "humidHeat": {
       "label": "Ngày căng thẳng nhiệt",
-      "sub": "≥ 30 °C với độ ẩm ≥ 60 %"
+      "sub": "≥ 30 °C với độ ẩm ≥ 60 %"
     },
     "aridity": {
       "label": "Cân bằng nước",

@@ -71,7 +71,7 @@
     },
     "humidHeat": {
       "label": "Días de estrés por calor",
-      "sub": "≥ 30 °C con ≥ 60 % de humedad"
+      "sub": "≥ 30 °C con ≥ 60 % de humedad"
     },
     "aridity": {
       "label": "Balance hídrico",

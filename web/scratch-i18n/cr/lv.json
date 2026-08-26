@@ -71,7 +71,7 @@
     },
     "humidHeat": {
       "label": "Karstuma stresa dienas",
-      "sub": "≥ 30 °C ar ≥ 60 % mitrumu"
+      "sub": "≥ 30 °C ar ≥ 60 % mitrumu"
     },
     "aridity": {
       "label": "Ūdens bilance",

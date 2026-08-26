@@ -89,7 +89,7 @@
  },
  "mugginess": {
   "q1": "Ko mēra {topic} reitings?",
-  "a1": "Rasas punktu °C, nevis relatīvo mitrumu – un uz šīs atšķirības lapa balstās. Relatīvais mitrums ir attiecība, kas naktī aug jau tāpēc vien, ka gaiss atdziest; 90 % rītausmā var būt pilnīgi patīkami. Rasas punkts mēra, cik daudz ūdens gaiss patiešām tur: virs aptuveni 20 °C kļūst smacīgi, lai ko termometrs rādītu.",
+  "a1": "Rasas punktu °C, nevis relatīvo mitrumu – un uz šīs atšķirības lapa balstās. Relatīvais mitrums ir attiecība, kas naktī aug jau tāpēc vien, ka gaiss atdziest; 90 % rītausmā var būt pilnīgi patīkami. Rasas punkts mēra, cik daudz ūdens gaiss patiešām tur: virs aptuveni 20 °C kļūst smacīgi, lai ko termometrs rādītu.",
   "q2": "Cik bieži {topic} mainās?",
   "a2": "Reizi stundā. Rasas punkts diennakts gaitā ir daudz noturīgāks nekā relatīvais mitrums, tāpēc šis reitings drīzāk dreifē nekā lēkā: tas mainās, kad nomainās gaisa masa, parasti ar fronti vai jūras vēju, nevis vienkārši tāpēc, ka saule norietējusi.",
   "q3": "No kurienes nāk rasas punkts aiz {topic}?",

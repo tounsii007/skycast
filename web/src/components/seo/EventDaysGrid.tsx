@@ -11,7 +11,7 @@ import { useLocale } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";
 import { tint } from "@/lib/colors";
 import { dtf } from "@/lib/intl-cache";
-import { fmtNum, fmtSpeed, fmtTemp, compass } from "@/lib/units";
+import { compass, fmtNum, fmtSpeed, fmtTemp, speedUnit } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition, weatherKind, kindAccent } from "@/lib/weather-codes";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
@@ -112,7 +112,7 @@ export function EventDaysGrid({ days, sessions }: { days: FestDay[]; sessions?: 
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                   <span className="inline-flex items-center gap-1" title={t("okt.metricGust")}>
                     <Wind className="size-3.5 text-brand" aria-hidden="true" />{t("okt.metricGust")}:{" "}
-                    <span className="tnum">{d.windGustMax != null ? `${fmtSpeed(d.windGustMax, units, tag)} ${units === "imperial" ? "mph" : "km/h"}` : "—"}</span>
+                    <span className="tnum">{d.windGustMax != null ? `${fmtSpeed(d.windGustMax, units, tag)} ${speedUnit(units, tag)}` : "—"}</span>
                   </span>
                   <span className="inline-flex items-center gap-1" title={t("okt.metricSun")}>
                     <Sun className="size-3.5 text-hot" aria-hidden="true" />{t("okt.metricSun")}:{" "}

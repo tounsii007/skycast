@@ -11,7 +11,7 @@ import { hasForecastData } from "@/lib/seo/data-quality";
 import { ACTIVITIES, activityScore, activityBand } from "@/lib/seo/activity-score";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
-import { fmtNum } from "@/lib/units";
+import { fmtNum, speedUnit } from "@/lib/units";
 import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
 import { hasOutdoorLocale } from "@/lib/seo/outdoor-i18n";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
@@ -158,7 +158,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   const cond = {
     temp: `${n(c.temperature)} °C`,
     precip: `${n(today ? today.precipitationProbability : 0)} %`,
-    wind: `${n(c.windSpeed)} km/h`,
+    wind: `${n(c.windSpeed)} ${speedUnit("metric", lang)}`,
   };
   const faqs = [
     { q: p("outdoor.faq.bestQ", { city: cityName }), a: p("outdoor.faq.bestA", { city: cityName, top: top.label, topScore: n(top.today), band: top.bandLabel, ...cond }) },

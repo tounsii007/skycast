@@ -89,7 +89,7 @@
  },
  "mugginess": {
   "q1": "Què mesura el rànquing de {topic}?",
-  "a1": "El punt de rosada en °C, no la humitat relativa — i en aquesta diferència es juga la pàgina. La humitat relativa és una raó que puja de nit simplement perquè l'aire es refreda; un 90 % a l'alba pot resultar perfectament còmode. El punt de rosada mesura quanta aigua conté l'aire de debò: per damunt d'uns 20 °C resulta xafogós digui el que digui el termòmetre.",
+  "a1": "El punt de rosada en °C, no la humitat relativa — i en aquesta diferència es juga la pàgina. La humitat relativa és una raó que puja de nit simplement perquè l'aire es refreda; un 90 % a l'alba pot resultar perfectament còmode. El punt de rosada mesura quanta aigua conté l'aire de debò: per damunt d'uns 20 °C resulta xafogós digui el que digui el termòmetre.",
   "q2": "Amb quina freqüència canvia {topic}?",
   "a2": "Cada hora. El punt de rosada és molt més estable al llarg del dia que la humitat relativa, de manera que aquest rànquing deriva en comptes de fer salts: canvia quan canvia la massa d'aire, normalment amb l'arribada d'un front o d'una brisa marina, i no pas simplement perquè s'hagi post el sol.",
   "q3": "D'on surt el punt de rosada de {topic}?",

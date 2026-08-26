@@ -85,7 +85,7 @@ export const CONTENT = {
     global: [
       'Weltweite Abdeckung – Millionen Orte, von der Hauptstadt bis zu deinem Dorf',
       '34 Sprachen, inklusive vollständiger Rechts-nach-links-Unterstützung',
-      '100 % kostenlos – kein Konto nötig, um das Wetter zu prüfen',
+      '100 % kostenlos – kein Konto nötig, um das Wetter zu prüfen',
     ],
     privacy:
       'Datenschutz zuerst: nur grober Standort, kein Tracking, keine dich verfolgende Werbung. Dein Standort verlässt die App nur, um deine Vorhersage zu laden.',
@@ -163,7 +163,7 @@ export const CONTENT = {
     global: [
       'Cobertura mundial — millones de lugares, de la capital a tu pueblo',
       '34 idiomas, con soporte completo de escritura de derecha a izquierda',
-      '100 % gratis — sin cuenta para consultar el tiempo',
+      '100 % gratis — sin cuenta para consultar el tiempo',
     ],
     privacy:
       'Privacidad primero: solo ubicación aproximada, sin rastreo, sin anuncios que te persiguen. Tu ubicación solo sale de la app para obtener tu pronóstico.',
@@ -202,7 +202,7 @@ export const CONTENT = {
     global: [
       'Copertura mondiale — milioni di luoghi, dalla capitale al tuo paese',
       '34 lingue, con pieno supporto per la scrittura da destra a sinistra',
-      '100% gratis — nessun account per controllare il meteo',
+      '100 % gratis — nessun account per controllare il meteo',
     ],
     privacy:
       'Privacy prima di tutto: solo posizione approssimativa, nessun tracciamento, nessuna pubblicità che ti insegue. La tua posizione lascia l\'app solo per scaricare le previsioni.',
@@ -241,7 +241,7 @@ export const CONTENT = {
     global: [
       'Cobertura mundial — milhões de locais, da capital à sua aldeia',
       '34 idiomas, com suporte total para escrita da direita para a esquerda',
-      '100% grátis — sem conta para consultar o tempo',
+      '100 % grátis — sem conta para consultar o tempo',
     ],
     privacy:
       'Privacidade em primeiro lugar: apenas localização aproximada, sem rastreio, sem anúncios que o perseguem. A sua localização só sai da app para obter a previsão.',
@@ -280,7 +280,7 @@ export const CONTENT = {
     global: [
       'Wereldwijde dekking – miljoenen plaatsen, van hoofdstad tot jouw dorp',
       '34 talen, met volledige ondersteuning voor rechts-naar-links',
-      '100% gratis – geen account nodig om het weer te bekijken',
+      '100 % gratis – geen account nodig om het weer te bekijken',
     ],
     privacy:
       'Privacy voorop: alleen globale locatie, geen tracking, geen advertenties die je volgen. Je locatie verlaat de app alleen om je verwachting op te halen.',
@@ -319,7 +319,7 @@ export const CONTENT = {
     global: [
       'Zasięg światowy – miliony miejsc, od stolicy po Twoją wieś',
       '34 języki, z pełną obsługą pisma od prawej do lewej',
-      '100% za darmo – bez konta, aby sprawdzić pogodę',
+      '100 % za darmo – bez konta, aby sprawdzić pogodę',
     ],
     privacy:
       'Prywatność przede wszystkim: tylko przybliżona lokalizacja, brak śledzenia, brak nachalnych reklam. Twoja lokalizacja opuszcza aplikację tylko po to, by pobrać prognozę.',
@@ -358,7 +358,7 @@ export const CONTENT = {
     global: [
       'Мировое покрытие — миллионы мест, от столицы до вашей деревни',
       '34 языка, с полной поддержкой письма справа налево',
-      '100% бесплатно — не нужен аккаунт, чтобы узнать погоду',
+      '100 % бесплатно — не нужен аккаунт, чтобы узнать погоду',
     ],
     privacy:
       'Конфиденциальность прежде всего: только приблизительное местоположение, без слежки и навязчивой рекламы. Ваше местоположение покидает приложение только для получения прогноза.',
@@ -592,7 +592,7 @@ export const CONTENT = {
     global: [
       'Phủ sóng toàn cầu — hàng triệu địa điểm, từ thủ đô đến ngôi làng của bạn',
       '34 ngôn ngữ, hỗ trợ đầy đủ viết từ phải sang trái',
-      'Miễn phí 100% — không cần tài khoản để xem thời tiết',
+      'Miễn phí 100 % — không cần tài khoản để xem thời tiết',
     ],
     privacy:
       'Quyền riêng tư trên hết: chỉ vị trí gần đúng, không theo dõi, không quảng cáo bám đuổi. Vị trí của bạn chỉ rời ứng dụng để lấy dự báo.',
@@ -631,7 +631,7 @@ export const CONTENT = {
     global: [
       'Global täckning – miljontals platser, från huvudstaden till din by',
       '34 språk, med fullt stöd för höger-till-vänster',
-      '100 % gratis – inget konto för att kolla vädret',
+      '100 % gratis – inget konto för att kolla vädret',
     ],
     privacy:
       'Integritet först: bara ungefärlig plats, ingen spårning, inga annonser som följer dig. Din plats lämnar bara appen för att hämta din prognos.',
@@ -670,7 +670,7 @@ export const CONTENT = {
     global: [
       'Global dækning – millioner af steder, fra hovedstaden til din landsby',
       '34 sprog, med fuld understøttelse af højre-mod-venstre',
-      '100 % gratis – ingen konto for at tjekke vejret',
+      '100 % gratis – ingen konto for at tjekke vejret',
     ],
     privacy:
       'Privatliv først: kun omtrentlig placering, ingen sporing, ingen reklamer der følger dig. Din placering forlader kun appen for at hente din prognose.',
@@ -709,7 +709,7 @@ export const CONTENT = {
     global: [
       'Global dekning – millioner av steder, fra hovedstaden til bygda di',
       '34 språk, med full støtte for høyre-til-venstre',
-      '100 % gratis – ingen konto for å sjekke været',
+      '100 % gratis – ingen konto for å sjekke været',
     ],
     privacy:
       'Personvern først: kun omtrentlig posisjon, ingen sporing, ingen annonser som følger deg. Posisjonen din forlater bare appen for å hente varselet ditt.',
@@ -748,7 +748,7 @@ export const CONTENT = {
     global: [
       'Maailmanlaajuinen kattavuus – miljoonia paikkoja, pääkaupungista kylääsi',
       '34 kieltä, täydellä oikealta vasemmalle -tuella',
-      '100 % ilmainen – ei tiliä sään katsomiseen',
+      '100 % ilmainen – ei tiliä sään katsomiseen',
     ],
     privacy:
       'Yksityisyys edellä: vain karkea sijainti, ei seurantaa, ei perässä seuraavia mainoksia. Sijaintisi poistuu sovelluksesta vain ennusteen hakemiseksi.',
@@ -787,7 +787,7 @@ export const CONTENT = {
     global: [
       'Heimshylning – milljónir staða, frá höfuðborg til þorpsins þíns',
       '34 tungumál, með fullum stuðningi við hægri-til-vinstri',
-      '100% ókeypis – enginn aðgangur til að sjá veðrið',
+      '100 % ókeypis – enginn aðgangur til að sjá veðrið',
     ],
     privacy:
       'Friðhelgi fyrst: aðeins gróf staðsetning, engin rakning, engar auglýsingar sem elta þig. Staðsetning þín fer aðeins úr forritinu til að sækja spána þína.',
@@ -826,7 +826,7 @@ export const CONTENT = {
     global: [
       'Celosvětové pokrytí – miliony míst, od hlavního města po vaši vesnici',
       '34 jazyků, s plnou podporou psaní zprava doleva',
-      '100% zdarma – pro zjištění počasí není potřeba účet',
+      '100 % zdarma – pro zjištění počasí není potřeba účet',
     ],
     privacy:
       'Soukromí na prvním místě: jen přibližná poloha, žádné sledování, žádné reklamy, které vás pronásledují. Vaše poloha opouští aplikaci jen kvůli načtení předpovědi.',
@@ -865,7 +865,7 @@ export const CONTENT = {
     global: [
       'Celosvetové pokrytie – milióny miest, od hlavného mesta po vašu dedinu',
       '34 jazykov, s plnou podporou písania sprava doľava',
-      '100 % zadarmo – na zistenie počasia netreba účet',
+      '100 % zadarmo – na zistenie počasia netreba účet',
     ],
     privacy:
       'Súkromie na prvom mieste: len približná poloha, žiadne sledovanie, žiadne reklamy, ktoré vás prenasledujú. Vaša poloha opúšťa aplikáciu iba na načítanie predpovede.',
@@ -904,7 +904,7 @@ export const CONTENT = {
     global: [
       'Világméretű lefedettség – több millió hely, a fővárostól a falusi otthonodig',
       '34 nyelv, teljes jobbról balra írás támogatással',
-      '100% ingyenes – nem kell fiók az időjárás megnézéséhez',
+      '100 % ingyenes – nem kell fiók az időjárás megnézéséhez',
     ],
     privacy:
       'Előbb a magánélet: csak hozzávetőleges helyzet, nyomon követés nélkül, tolakodó hirdetések nélkül. A helyzeted csak az előrejelzés lekéréséhez hagyja el az alkalmazást.',
@@ -943,7 +943,7 @@ export const CONTENT = {
     global: [
       'Acoperire mondială — milioane de locuri, de la capitală până la satul tău',
       '34 de limbi, cu suport complet pentru scrierea de la dreapta la stânga',
-      '100% gratuit — fără cont pentru a vedea vremea',
+      '100 % gratuit — fără cont pentru a vedea vremea',
     ],
     privacy:
       'Confidențialitatea pe primul loc: doar locație aproximativă, fără urmărire, fără reclame care te urmăresc. Locația ta părăsește aplicația doar pentru a-ți aduce prognoza.',
@@ -982,7 +982,7 @@ export const CONTENT = {
     global: [
       'Світове покриття — мільйони місць, від столиці до вашого села',
       '34 мови, з повною підтримкою письма справа наліво',
-      '100% безкоштовно — акаунт для перегляду погоди не потрібен',
+      '100 % безкоштовно — акаунт для перегляду погоди не потрібен',
     ],
     privacy:
       'Приватність передусім: лише приблизне розташування, без стеження, без реклами, що переслідує. Ваше розташування залишає застосунок лише для отримання прогнозу.',
@@ -1021,7 +1021,7 @@ export const CONTENT = {
     global: [
       'Παγκόσμια κάλυψη — εκατομμύρια τοποθεσίες, από την πρωτεύουσα ως το χωριό σου',
       '34 γλώσσες, με πλήρη υποστήριξη γραφής από δεξιά προς αριστερά',
-      '100% δωρεάν — χωρίς λογαριασμό για να δεις τον καιρό',
+      '100 % δωρεάν — χωρίς λογαριασμό για να δεις τον καιρό',
     ],
     privacy:
       'Πρώτα η ιδιωτικότητα: μόνο κατά προσέγγιση τοποθεσία, χωρίς παρακολούθηση, χωρίς διαφημίσεις που σε ακολουθούν. Η τοποθεσία σου φεύγει από την εφαρμογή μόνο για να φέρει την πρόγνωσή σου.',
@@ -1060,7 +1060,7 @@ export const CONTENT = {
     global: [
       'Световно покритие – милиони места, от столицата до вашето село',
       '34 езика, с пълна поддръжка на писане отдясно наляво',
-      '100% безплатно – без акаунт, за да видите времето',
+      '100 % безплатно – без акаунт, за да видите времето',
     ],
     privacy:
       'Първо поверителността: само приблизително местоположение, без проследяване, без реклами, които ви преследват. Местоположението ви напуска приложението само за да зареди прогнозата.',
@@ -1138,7 +1138,7 @@ export const CONTENT = {
     global: [
       'Svjetska pokrivenost – milijuni mjesta, od glavnog grada do vašeg sela',
       '34 jezika, s punom podrškom za pisanje zdesna nalijevo',
-      '100% besplatno – bez računa za provjeru vremena',
+      '100 % besplatno – bez računa za provjeru vremena',
     ],
     privacy:
       'Prvo privatnost: samo približna lokacija, bez praćenja, bez oglasa koji vas prate. Vaša lokacija napušta aplikaciju samo radi dohvaćanja prognoze.',
@@ -1177,7 +1177,7 @@ export const CONTENT = {
     global: [
       'Svetovna pokritost – milijoni krajev, od prestolnice do vaše vasi',
       '34 jezikov, s polno podporo pisanju od desne proti levi',
-      '100 % brezplačno – za ogled vremena ni potreben račun',
+      '100 % brezplačno – za ogled vremena ni potreben račun',
     ],
     privacy:
       'Najprej zasebnost: le približna lokacija, brez sledenja, brez oglasov, ki vam sledijo. Vaša lokacija zapusti aplikacijo le za pridobitev napovedi.',
@@ -1216,7 +1216,7 @@ export const CONTENT = {
     global: [
       'Pasaulinė aprėptis – milijonai vietų, nuo sostinės iki jūsų kaimo',
       '34 kalbos, su visiška rašymo iš dešinės į kairę palaikymu',
-      '100 % nemokama – orams peržiūrėti paskyros nereikia',
+      '100 % nemokama – orams peržiūrėti paskyros nereikia',
     ],
     privacy:
       'Pirmiausia privatumas: tik apytikslė vieta, jokio sekimo, jokių jus persekiojančių reklamų. Jūsų vieta palieka programėlę tik prognozei gauti.',
@@ -1255,7 +1255,7 @@ export const CONTENT = {
     global: [
       'Pasaules mēroga pārklājums – miljoniem vietu, no galvaspilsētas līdz jūsu ciematam',
       '34 valodas, ar pilnu labās-uz-kreiso rakstības atbalstu',
-      '100% bez maksas – laikapstākļu skatīšanai konts nav vajadzīgs',
+      '100 % bez maksas – laikapstākļu skatīšanai konts nav vajadzīgs',
     ],
     privacy:
       'Vispirms privātums: tikai aptuvena atrašanās vieta, bez izsekošanas, bez reklāmām, kas jums seko. Jūsu atrašanās vieta pamet lietotni tikai prognozes iegūšanai.',
@@ -1294,7 +1294,7 @@ export const CONTENT = {
     global: [
       'Ülemaailmne kate – miljoneid kohti, pealinnast sinu külani',
       '34 keelt, täieliku paremalt vasakule kirja toega',
-      '100% tasuta – ilma vaatamiseks pole kontot vaja',
+      '100 % tasuta – ilma vaatamiseks pole kontot vaja',
     ],
     privacy:
       'Esmalt privaatsus: ainult ligikaudne asukoht, jälgimiseta, ilma jälitavate reklaamideta. Sinu asukoht lahkub rakendusest ainult prognoosi toomiseks.',
@@ -1333,7 +1333,7 @@ export const CONTENT = {
     global: [
       'Cobertura mundial — milions de llocs, de la capital al teu poble',
       '34 idiomes, amb suport complet per a l\'escriptura de dreta a esquerra',
-      '100% gratis — sense compte per consultar el temps',
+      '100 % gratis — sense compte per consultar el temps',
     ],
     privacy:
       'Primer la privadesa: només ubicació aproximada, sense seguiment, sense anuncis que et persegueixen. La teva ubicació només surt de l\'app per obtenir la previsió.',

@@ -71,7 +71,7 @@
     },
     "humidHeat": {
       "label": "Karščio streso dienos",
-      "sub": "≥ 30 °C esant ≥ 60 % drėgmei"
+      "sub": "≥ 30 °C esant ≥ 60 % drėgmei"
     },
     "aridity": {
       "label": "Vandens balansas",

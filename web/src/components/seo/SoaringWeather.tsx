@@ -12,7 +12,7 @@ import { citySecondaryIndexable, cityMicroNicheIndexable } from "@/lib/seo/robot
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getSoaringCached } from "@/lib/seo/soaring-cached";
 import { hasSoaringData } from "@/lib/seo/data-quality";
-import { compass, fmtNum } from "@/lib/units";
+import { compass, fmtNum, speedUnit } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
@@ -127,7 +127,7 @@ export async function SoaringWeather({ city, lang, slug }: { city: City; lang: P
       value: m(h.blHeightM),
       sub: [
         h.cape != null ? `CAPE ${n(h.cape)}` : null,
-        h.wind10 != null ? `${p("wind")} ${n(h.wind10)} km/h` : null,
+        h.wind10 != null ? `${p("wind")} ${n(h.wind10)} ${speedUnit("metric", lang)}` : null,
       ]
         .filter(Boolean)
         .join(" · ") || undefined,
@@ -189,7 +189,7 @@ export async function SoaringWeather({ city, lang, slug }: { city: City; lang: P
           </HoverTip>
           <div className="metric-tile px-3.5 py-3">
             <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("wind")}</div>
-            <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.wind10)} <span className="text-xs font-normal text-ink-dim">km/h</span></div>
+            <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.wind10)} <span className="text-xs font-normal text-ink-dim">{speedUnit("metric", lang)}</span></div>
             <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windDir != null ? compass(cur.windDir) : "—"}</div>
           </div>
         </div>
@@ -233,10 +233,10 @@ export async function SoaringWeather({ city, lang, slug }: { city: City; lang: P
         <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("windNote")}</p>
         <div className="grid gap-3 sm:grid-cols-3">
           {windBands.map((b) => (
-            <HoverTip key={b.key} className="block" ariaLabel={`${b.label} ${n(b.v)} km/h`} tip={{ label: b.label, value: `${n(b.v)} km/h`, sub: b.note, accent: ACCENTS.info }}>
+            <HoverTip key={b.key} className="block" ariaLabel={`${b.label} ${n(b.v)} ${speedUnit("metric", lang)}`} tip={{ label: b.label, value: `${n(b.v)} ${speedUnit("metric", lang)}`, sub: b.note, accent: ACCENTS.info }}>
               <div className="metric-tile px-3.5 py-3">
                 <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{b.label}</div>
-                <div className="tnum mt-1 text-xl font-semibold text-ink">{n(b.v)} <span className="text-xs font-normal text-ink-dim">km/h</span></div>
+                <div className="tnum mt-1 text-xl font-semibold text-ink">{n(b.v)} <span className="text-xs font-normal text-ink-dim">{speedUnit("metric", lang)}</span></div>
                 <div className="mt-0.5 text-[11px] text-ink-dim">{b.note}</div>
               </div>
             </HoverTip>

@@ -71,7 +71,7 @@
     },
     "humidHeat": {
       "label": "Lämpökuormituspäivät",
-      "sub": "≥ 30 °C ja ≥ 60 % ilmankosteus"
+      "sub": "≥ 30 °C ja ≥ 60 % ilmankosteus"
     },
     "aridity": {
       "label": "Vesitase",

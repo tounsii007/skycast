@@ -30,7 +30,7 @@ import { surfDescOverride } from "@/lib/seo/surf-desc-overrides";
 import { composeMetaDesc } from "@/lib/seo/meta-description";
 import { slugify } from "@/lib/slug";
 import { localizedSurfSpotName } from "@/lib/seo/surf-names-l10n";
-import { compass, fmtNum } from "@/lib/units";
+import { compass, fmtNum, speedUnit } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
@@ -145,8 +145,8 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
   const windFrom = wind?.dirFrom ?? null;
   const sh = windShore(windFrom, swellFrom);
   const shMeta = sh ? SHORE_META[sh.shore] : null;
-  const kmh = (v: number | null | undefined) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} km/h`);
-  const kmh1 = (v: number | null | undefined) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 1 })} km/h`);
+  const kmh = (v: number | null | undefined) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} ${speedUnit("metric", lang)}`);
+  const kmh1 = (v: number | null | undefined) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 1 })} ${speedUnit("metric", lang)}`);
   const hm = (t: string) => new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(t));
   const degC = (v: number) => `${fmtNum(v, bcp, { maximumFractionDigits: 1 })} °C`;
 

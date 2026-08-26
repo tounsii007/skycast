@@ -15,7 +15,7 @@ import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getFireCached } from "@/lib/seo/fire-cached";
 import { hasFireData } from "@/lib/seo/data-quality";
 import type { FireDanger, FireDay } from "@/lib/fire-server";
-import { fmtNum } from "@/lib/units";
+import { fmtNum, speedUnit } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { ScrubOverlay } from "@/components/ui/ScrubOverlay";
@@ -177,7 +177,7 @@ export async function FireWeather({ city, lang, slug }: { city: City; lang: Page
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {tile(p("temp"), `${n(cur.tempC)}°`, `${p("vpd")} ${n(cur.vpdKpa, 1)} kPa`, p("tempNote"), ACCENTS.hot)}
           {tile(p("humidity"), `${n(cur.rhPct)}%`, p("humidityNote"), p("humidityTip"), ACCENTS.teal)}
-          {tile(p("wind"), `${n(cur.windKmh)}`, `km/h · ${p("gusts")} ${n(cur.gustKmh)}`, p("windTip"), ACCENTS.info)}
+          {tile(p("wind"), `${n(cur.windKmh)}`, `${speedUnit("metric", lang)} · ${p("gusts")} ${n(cur.gustKmh)}`, p("windTip"), ACCENTS.info)}
           {tile(p("daysSinceRain"), dsrLabel, p("daysSinceRainNote"), p("daysSinceRainTip"), dangerColor)}
           {tile(p("vpd"), `${n(cur.vpdKpa, 1)}`, "kPa", p("vpdTip"), ACCENTS.mod)}
         </div>
@@ -198,7 +198,7 @@ export async function FireWeather({ city, lang, slug }: { city: City; lang: Page
               content: {
                 label: wd(day.date),
                 value: `${n(day.score)} · ${day.danger ? p(`danger.${day.danger}`) : "—"}`,
-                sub: `${n(day.tMaxC, 0)}° · ${p("humidity")} ${n(day.rhMinPct)}% · ${p("wind")} ${n(day.windMaxKmh)} km/h`,
+                sub: `${n(day.tMaxC, 0)}° · ${p("humidity")} ${n(day.rhMinPct)}% · ${p("wind")} ${n(day.windMaxKmh)} ${speedUnit("metric", lang)}`,
                 accent: day.danger ? DANGER_COLOR[day.danger] : ACCENTS.info,
               },
             }))}

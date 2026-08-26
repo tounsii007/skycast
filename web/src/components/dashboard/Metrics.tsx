@@ -7,7 +7,7 @@ import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useAirQuality } from "@/lib/hooks";
-import { aqiBand, clockMinutes, compass, dewPoint, fmtNum, fmtSpeed, fmtTemp, fmtZoned, minutesOfDayInZone, toDistance, uvBand } from "@/lib/units";
+import { aqiBand, clockMinutes, compass, dewPoint, fmtNum, fmtSpeed, fmtTemp, fmtZoned, minutesOfDayInZone, speedUnit, toDistance, uvBand } from "@/lib/units";
 import { weatherKind } from "@/lib/weather-codes";
 import { Gauge } from "@/components/ui/Gauge";
 import { CountUp } from "@/components/ui/CountUp";
@@ -663,7 +663,7 @@ export function WindCard() {
     return <Skeleton className="h-[230px] rounded-3xl glass" />;
   }
   const c = forecast.current;
-  const spd = units === "imperial" ? "mph" : "km/h";
+  const spd = speedUnit(units, tag);
   const hasGust = c.windGusts > c.windSpeed;
   const color = windColor(c.windSpeed);
   // The DAY's wind range — min from today's hourly, max from the daily peak (and
@@ -690,7 +690,7 @@ export function WindCard() {
             </span>
           </Tip>
           {/* The unit is dropped from the visible range chip (the big dial below
-              carries "km/h") so a two-digit high like "↑ 14 km/h" can never spill
+              carries "km/h") so a two-digit high like "↑ 14 {speedUnit("metric", code)}" can never spill
               past this narrow half-width card and clip to "14 km/". The full unit
               stays in the tooltip + aria-label. */}
           <Tip label={`${t("chart.high")} ${t("m.wind")}: ${fmtSpeed(wMax, units, tag)} ${spd}`}>

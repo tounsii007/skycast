@@ -89,7 +89,7 @@
  },
  "mugginess": {
   "q1": "Kaj meri lestvica {topic}?",
-  "a1": "Rosišče v °C, ne relativne vlage – in na tej razliki stran stoji. Relativna vlaga je razmerje, ki ponoči raste že zato, ker se zrak ohlaja; 90 % ob zori je lahko povsem prijetnih. Rosišče meri, koliko vode zrak dejansko drži: nad približno 20 °C postane soparno, karkoli pravi termometer.",
+  "a1": "Rosišče v °C, ne relativne vlage – in na tej razliki stran stoji. Relativna vlaga je razmerje, ki ponoči raste že zato, ker se zrak ohlaja; 90 % ob zori je lahko povsem prijetnih. Rosišče meri, koliko vode zrak dejansko drži: nad približno 20 °C postane soparno, karkoli pravi termometer.",
   "q2": "Kako pogosto se {topic} spreminja?",
   "a2": "Vsako uro. Rosišče je čez dan veliko stanovitnejše od relativne vlage, zato ta lestvica bolj drsi kot skače: spremeni se, ko se zamenja zračna masa, običajno s fronto ali morskim vetričem, in ne preprosto zato, ker je sonce zašlo.",
   "q3": "Od kod prihaja rosišče za {topic}?",

@@ -71,7 +71,7 @@
     },
     "humidHeat": {
       "label": "Isı stresi günleri",
-      "sub": "≥ 60 % nemde ≥ 30 °C"
+      "sub": "≥ 60 % nemde ≥ 30 °C"
     },
     "aridity": {
       "label": "Su dengesi",

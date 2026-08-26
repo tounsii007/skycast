@@ -21,16 +21,7 @@ import { useLocale } from "@/lib/i18n";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
 import { useHistory } from "@/lib/hooks";
 import { historyTrends, windRose, type HistoryDay } from "@/lib/history";
-import {
-  compass,
-  fmtNum,
-  fmtPrecip,
-  fmtSpeed,
-  fmtTemp,
-  tempColor,
-  toSpeed,
-  toTemp,
-} from "@/lib/units";
+import { compass, fmtNum, fmtPrecip, fmtSpeed, fmtTemp, speedUnit, tempColor, toSpeed, toTemp } from "@/lib/units";
 import { ACCENTS, BRAND, tint } from "@/lib/colors";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Sparkline } from "@/components/ui/Sparkline";
@@ -138,7 +129,7 @@ export function HistoryView() {
   // Temperature delta in display units (a DIFFERENCE scales but has no offset).
   const tempDeltaDisp = units === "imperial" ? trends.tempChange * 1.8 : trends.tempChange;
   const windDeltaDisp = toSpeed(trends.windChange, units);
-  const speedUnit = units === "imperial" ? "mph" : "km/h";
+  const spdUnit = speedUnit(units, code);
 
   const prevailingIdx = rose.reduce((best, s, i) => (s.freq > rose[best].freq ? i : best), 0);
   const prevailingDeg = prevailingIdx * 22.5;
@@ -180,7 +171,7 @@ export function HistoryView() {
         <TrendTile
           label={t("m.wind")}
           delta={windDeltaDisp}
-          unit={` ${speedUnit}`}
+          unit={` ${spdUnit}`}
           up={t("hist.windier")}
           down={t("hist.calmer")}
           flat={t("hist.steady")}
@@ -228,12 +219,12 @@ export function HistoryView() {
               rose={rose}
               colorFor={windColor}
               size={150}
-              label={`${t("hist.prevailing")}: ${compass(prevailingDeg)}, ${fmtSpeed(prevailing?.speed ?? 0, units, tag)} ${speedUnit}`}
+              label={`${t("hist.prevailing")}: ${compass(prevailingDeg)}, ${fmtSpeed(prevailing?.speed ?? 0, units, tag)} ${spdUnit}`}
               tip={(i) => {
                 const total = rose.reduce((s, r) => s + r.freq, 0) || 1;
                 return {
                   label: `${compass(i * 22.5)} · ${t("hist.prevailing")}`,
-                  value: `${fmtSpeed(rose[i].speed, units, tag)} ${speedUnit}`,
+                  value: `${fmtSpeed(rose[i].speed, units, tag)} ${spdUnit}`,
                   sub: `${fmtNum(Math.round((rose[i].freq / total) * 100), tag)} %`,
                   accent: windColor(rose[i].speed),
                 };
@@ -244,14 +235,14 @@ export function HistoryView() {
                 {t("hist.prevailing")} {compass(prevailingDeg)}
               </div>
               <div className="tnum text-xs text-ink-dim">
-                ⌀ {fmtSpeed(prevailing?.speed ?? 0, units, tag)} {speedUnit}
+                ⌀ {fmtSpeed(prevailing?.speed ?? 0, units, tag)} {spdUnit}
               </div>
             </div>
           </div>
           <div className="mt-3 border-t border-white/[0.06] pt-3">
             <div className="mb-1 flex items-center justify-between text-xs text-ink-dim">
               <span>{t("hist.dayOverDay")}</span>
-              <span className="tnum">{fmtSpeed(trends.windiest?.windGustMax ?? 0, units, tag)} {speedUnit}</span>
+              <span className="tnum">{fmtSpeed(trends.windiest?.windGustMax ?? 0, units, tag)} {spdUnit}</span>
             </div>
             <Sparkline
               values={d.map((x) => x.windMax)}
@@ -261,7 +252,7 @@ export function HistoryView() {
               interactive
               ariaLabel={t("m.wind")}
               zeroBaseline
-              formatValue={(n) => `${fmtSpeed(n, units, tag)} ${speedUnit}`}
+              formatValue={(n) => `${fmtSpeed(n, units, tag)} ${spdUnit}`}
             />
           </div>
         </GlassCard>
@@ -322,7 +313,7 @@ export function HistoryView() {
             <Highlight icon={Flame} color={ACCENTS.hot} caption={t("hist.warmest")} day={trends.warmest} value={fmtTemp(trends.warmest?.tempMax ?? 0, units, true, tag)} fmtDay={fmtDay} />
             <Highlight icon={Snowflake} color={ACCENTS.cold} caption={t("hist.coldest")} day={trends.coldest} value={fmtTemp(trends.coldest?.tempMin ?? 0, units, true, tag)} fmtDay={fmtDay} />
             <Highlight icon={Droplets} color={BRAND} caption={t("hist.wettest")} day={trends.wettest} value={fmtPrecip(trends.wettest?.precipitationSum ?? 0, units, tag)} fmtDay={fmtDay} />
-            <Highlight icon={Wind} color={ACCENTS.warn} caption={t("hist.windiest")} day={trends.windiest} value={`${fmtSpeed(trends.windiest?.windGustMax ?? 0, units, tag)} ${speedUnit}`} fmtDay={fmtDay} />
+            <Highlight icon={Wind} color={ACCENTS.warn} caption={t("hist.windiest")} day={trends.windiest} value={`${fmtSpeed(trends.windiest?.windGustMax ?? 0, units, tag)} ${spdUnit}`} fmtDay={fmtDay} />
           </div>
           {trends.biggestTempJump && (
             <div className="mt-3 flex items-center justify-between rounded-2xl inset-surface px-3 py-2 text-xs">

@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { fmtNum, fmtSpeed, fmtTemp, fmtZoned, tempColor } from "@/lib/units";
+import { fmtNum, fmtSpeed, fmtTemp, fmtZoned, speedUnit, tempColor } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition } from "@/lib/weather-codes";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
@@ -29,7 +29,7 @@ export function TenDay() {
   const weekMax = Math.max(...days.map((d) => d.tempMax));
   const span = weekMax - weekMin || 1;
   const nowTemp = forecast.current.temperature;
-  const spd = units === "imperial" ? "mph" : "km/h";
+  const spd = speedUnit(units, code);
   // Localized "Tomorrow" / "Today" via the Intl relative-time vocabulary —
   // no extra translation keys, correct in every one of the 29 locales.
   const rtf = new Intl.RelativeTimeFormat(tag, { numeric: "auto" });

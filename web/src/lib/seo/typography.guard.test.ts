@@ -18,9 +18,15 @@ import { join, resolve } from "node:path";
 //              exception: there the straight pair is the consistent form (39 of them).
 //   DEGREE     "24 °C" with a space, never "24°C" — in every language, English included.
 //   NBSP       French keeps the protected space before ; : ? ! » and after «.
-//   PERCENT    "50 %" with a space — only for de, fr and tr, the three languages that
-//              actually have a house form (100 % spaced). The other 30 sit between 33 % and
-//              65 %, which is the absence of a convention, and picking one is a copy decision.
+//   PERCENT    Two groups, and every one of the 34 languages is now in one of them. 28 set a
+//              NO-BREAK space ("50 %", ISO 31-0 treats % like any unit); en, ja, ko, zh, ar
+//              and fa set none, because a Latin space before the sign is wrong in CJK and
+//              reads badly in RTL — and because their own corpus already voted that way
+//              (ja/ko/zh 89–91 % tight, ar/fa 65–68 %, English 81 %). Until v1.23.17 only
+//              de/fr/tr were gated and the other 30 sat between 9 % and 67 %.
+//   UNITS      The metric label a language writes in its PROSE is the one lib/units renders
+//              in the chip: ru км/ч, uk км/год, bg км/ч, da/nb km/t, is km/klst, everyone
+//              else the SI symbol. Prose and code drifting apart is what this catches.
 //   HOMOGLYPH  No Latin letter inside a Cyrillic word. Invisible on screen; it breaks search,
 //              sorting and text-to-speech. Thirteen of these were shipped.
 //
@@ -272,20 +278,63 @@ describe("localisation typography", () => {
     expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
   });
 
-  it("keeps the space in front of the percent sign where the language has a rule for it", () => {
-    // Only three languages are gated, because only three have a house form to gate:
-    // German (DIN 5008), French and Turkish are at 100 % spaced; everyone else sits between
-    // 33 % and 65 %, which is not a convention but the absence of one. Picking a side for
-    // the remaining 30 languages is a copy decision, not a correction, and is left open.
-    const GATED = new Set(["de", "fr", "tr"]);
+  it("writes the percent sign the way the language does", () => {
+    // Every language is gated now, in one of two groups. Until v1.23.17 only de/fr/tr were,
+    // because only they had a house form; the other 30 sat between 9 % and 67 % spaced,
+    // which is not a convention but the absence of one. That sweep picked a side for each.
+    //
+    // TIGHT is not an oversight. A Latin space before the sign is simply wrong inside CJK
+    // text, and awkward in RTL — and these six had already voted: ja/ko/zh ran 89–91 %
+    // tight, ar/fa 65–68 %, English 81 %. They were unified toward their OWN majority.
+    //
+    // The spaced group takes the NO-BREAK space specifically, so "45" and "%" can never
+    // land on two lines. A plain space is therefore also a failure here, not just a miss.
+    const TIGHT = new Set(["en", "ja", "ko", "zh", "ar", "fa"]);
+    const NBSP = String.fromCharCode(0x00a0);
     const bad: string[] = [];
     for (const p of FILES) {
-      const src = readFileSync(p, "utf8").split("\\u00a0").join("\u00a0").split("\\u202f").join("\u202f");
+      const src = readFileSync(p, "utf8").split("\\u00a0").join(NBSP).split("\\u202f").join("\u202f");
       for (const [lang, text] of segments(p, src, false)) {
-        if (!GATED.has(lang)) continue;
+        if (!LANGS.has(lang)) continue;
+        const tight = TIGHT.has(lang);
         for (const [body] of valueLiterals(text)) {
-          const m = /[\d}]%/u.exec(body);
-          if (m) bad.push(`[${lang}] ${p.split("/").slice(-2).join("/")}: …${body.slice(Math.max(0, m.index - 34), m.index + 10).replace(/\s+/g, " ")}…`);
+          // A measurement is a digit or a placeholder close, then optional spacing, then %.
+          const m = new RegExp(`[\\d}]([ ${NBSP}\u202f]*)[%\u066a]`, "u").exec(body);
+          if (!m) continue;
+          const gap = m[1];
+          const ok = tight ? gap === "" : gap === NBSP;
+          if (ok) continue;
+          const what = tight ? "should be tight" : gap === "" ? "missing the no-break space" : "wrong spacing";
+          bad.push(`[${lang}] ${what} — ${p.split("/").slice(-2).join("/")}: …${body.slice(Math.max(0, m.index - 34), m.index + 10).replace(/\s+/g, " ")}…`);
+        }
+      }
+    }
+    expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
+  });
+
+  it("renders the metric unit the way the language writes it in prose", () => {
+    // The break this catches is not inside one string, it is BETWEEN the chip and the
+    // sentence under it: a Russian summary read "15 км/ч" while the tile above said
+    // "15 km/h", because lib/units emitted the SI symbol for all 34 languages.
+    //
+    // The table is the same one lib/units carries, and it is read off the corpus rather
+    // than a dictionary — a language only appears once its own prose votes for it.
+    const NATIVE: Record<string, string[]> = {
+      ru: ["км/ч"], uk: ["км/год"], bg: ["км/ч"], da: ["km/t"], nb: ["km/t"], is: ["km/klst"],
+    };
+    // What each of those must NOT contain any more: the symbol it was unified away from.
+    const bad: string[] = [];
+    for (const p of FILES) {
+      const src = readFileSync(p, "utf8");
+      for (const [lang, text] of segments(p, src, false)) {
+        const want = NATIVE[lang];
+        if (!want) continue;
+        for (const [body] of valueLiterals(text)) {
+          // "km/h" only counts as a defect when it stands as a UNIT, i.e. right after a
+          // number or a placeholder close — never inside a URL or an English key fragment.
+          const m = /[\d}][ \u00a0]?(km\/h)(?![\p{L}\p{N}/])/u.exec(body);
+          if (!m) continue;
+          bad.push(`[${lang}] writes ${want[0]} in prose but km/h here — ${p.split("/").slice(-2).join("/")}: …${body.slice(Math.max(0, m.index - 30), m.index + 14).replace(/\s+/g, " ")}…`);
         }
       }
     }

@@ -13,7 +13,7 @@ import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getWindEnergyCached } from "@/lib/seo/wind-energy-cached";
 import { capacityFactor } from "@/lib/wind-energy-server";
 import { hasWindEnergyData } from "@/lib/seo/data-quality";
-import { compass, fmtNum } from "@/lib/units";
+import { compass, fmtNum, speedUnit } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
@@ -52,7 +52,7 @@ export async function WindEnergy({ city, lang, slug }: { city: City; lang: PageL
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, `windenergy.${k}`, vars);
   const n = (v: number | null, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
   const pct = (v: number | null) => (v == null ? "—" : `${Math.round(v * 100)}%`);
-  const kmh = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} km/h`);
+  const kmh = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} ${speedUnit("metric", lang)}`);
 
   const data = await getWindEnergyCached(city.lat, city.lon);
 
@@ -103,7 +103,7 @@ export async function WindEnergy({ city, lang, slug }: { city: City; lang: PageL
       yPct: (1 - cf) * 100,
       accent: ACCENTS.teal,
       content: {
-        label: `${n(v * 3.6, 0)} km/h`,
+        label: `${n(v * 3.6, 0)} ${speedUnit("metric", lang)}`,
         value: `${Math.round(cf * 100)}%`,
         sub: p("powerCurveTip", { ms: n(v, 0) }),
         accent: ACCENTS.teal,
@@ -173,7 +173,7 @@ export async function WindEnergy({ city, lang, slug }: { city: City; lang: PageL
           <HoverTip className="block" ariaLabel={p("hubWind")} tip={{ label: p("hubWind", { height: `${data.hubHeightM} m` }), value: kmh(cur.hubWindKmh), sub: p("hubWindNote", { height: `${data.hubHeightM} m` }), accent: ACCENTS.teal }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("hubWind", { height: `${data.hubHeightM} m` })}</div>
-              <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.hubWindKmh)} <span className="text-xs font-normal text-ink-dim">km/h</span></div>
+              <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.hubWindKmh)} <span className="text-xs font-normal text-ink-dim">{speedUnit("metric", lang)}</span></div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windDir != null ? compass(cur.windDir) : "—"} · {p("surface")} {n(cur.surfaceWindKmh)}</div>
             </div>
           </HoverTip>
@@ -187,7 +187,7 @@ export async function WindEnergy({ city, lang, slug }: { city: City; lang: PageL
           <HoverTip className="block" ariaLabel={p("gusts")} tip={{ label: p("gusts"), value: kmh(cur.gustKmh), sub: p("gustsNote"), accent: ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("gusts")}</div>
-              <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.gustKmh)} <span className="text-xs font-normal text-ink-dim">km/h</span></div>
+              <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.gustKmh)} <span className="text-xs font-normal text-ink-dim">{speedUnit("metric", lang)}</span></div>
             </div>
           </HoverTip>
           <div className="metric-tile px-3.5 py-3">
@@ -297,7 +297,7 @@ export async function WindEnergy({ city, lang, slug }: { city: City; lang: PageL
               })}
             </div>
           </ScrubOverlay>
-          <div className="mt-2 text-[10px] text-ink-dim">{p("capacityFactor")} · {p("meanWind")} (km/h)</div>
+          <div className="mt-2 text-[10px] text-ink-dim">{p("capacityFactor")} · {p("meanWind")} ({speedUnit("metric", lang)})</div>
         </section>
       )}
 

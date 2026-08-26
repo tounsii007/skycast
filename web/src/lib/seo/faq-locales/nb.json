@@ -89,7 +89,7 @@
  },
  "mugginess": {
   "q1": "Hva måler lista over {topic}?",
-  "a1": "Duggpunktet i °C, ikke den relative luftfuktigheten – og på den forskjellen hviler sida. Relativ fuktighet er et forhold som stiger om natta bare fordi lufta kjøler seg ned; 90 % ved daggry kan være fullkomment behagelig. Duggpunktet måler hvor mye vann lufta faktisk holder: over omtrent 20 °C kjennes det trykkende, uansett hva termometeret sier.",
+  "a1": "Duggpunktet i °C, ikke den relative luftfuktigheten – og på den forskjellen hviler sida. Relativ fuktighet er et forhold som stiger om natta bare fordi lufta kjøler seg ned; 90 % ved daggry kan være fullkomment behagelig. Duggpunktet måler hvor mye vann lufta faktisk holder: over omtrent 20 °C kjennes det trykkende, uansett hva termometeret sier.",
   "q2": "Hvor ofte endrer {topic} seg?",
   "a2": "Hver time. Duggpunktet er langt jevnere gjennom et døgn enn den relative fuktigheten, så denne lista driver heller enn å hoppe – den endrer seg når luftmassen skifter, typisk med en front eller en sjøbris, og ikke bare fordi sola har gått ned.",
   "q3": "Hvor kommer duggpunktet bak {topic} fra?",

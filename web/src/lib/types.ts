@@ -144,8 +144,11 @@ export type UnitSystem = "metric" | "imperial";
 export interface Units {
   system: UnitSystem;
   temp: "°C" | "°F";
-  speed: "km/h" | "mph";
-  distance: "km" | "mi";
+  // `speed`/`distance` are LABELS, not identifiers: a Cyrillic locale renders the
+  // metric speed as "км/ч", Danish as "km/t". The unit SYSTEM stays in `system` —
+  // branch on that, never on the label text. See METRIC_UNIT_LABELS in lib/units.
+  speed: string;
+  distance: string;
 }
 
 /** BigDataCloud reverse-geocode response (the subset we read), via /api/revgeo. */

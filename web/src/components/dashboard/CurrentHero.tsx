@@ -10,7 +10,7 @@ import { useLocale } from "@/lib/i18n";
 import { localizedCity, localizedCountry, regionIfNotCity, canonicalCityName, placeContext } from "@/lib/place-i18n";
 import { confidenceFromSpread, confidenceLabelKey } from "@/lib/forecast-confidence";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
-import { clockMinutes, compass, dewPoint, fmtNum, fmtSpeed, fmtTemp, fmtZoned, minutesOfDayInZone, toDistance, uvBand } from "@/lib/units";
+import { clockMinutes, compass, dewPoint, fmtNum, fmtSpeed, fmtTemp, fmtZoned, minutesOfDayInZone, speedUnit, toDistance, uvBand } from "@/lib/units";
 import { factLevel, factDescriptor, type FactLevel, type FactDescriptorKey } from "@/lib/seo/fact-levels";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { CountUp } from "@/components/ui/CountUp";
@@ -62,7 +62,7 @@ export function CurrentHero() {
     unknown: "",
   }[confidence];
   const u = units === "imperial" ? "°F" : "°C";
-  const spd = units === "imperial" ? "mph" : "km/h";
+  const spd = speedUnit(units, code);
   const dist = units === "imperial" ? "mi" : "km";
 
   const stamp = now == null ? new Date() : new Date(now);

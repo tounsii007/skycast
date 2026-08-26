@@ -150,7 +150,7 @@ export const NEWS_TOPICS_LOCALES: Partial<Record<PageLang, Record<string, string
     "news.storm.metaTitle": `Storme i Tyskland – Live vind og regn`,
     "news.storm.metaDesc": `Vi følger det stormfulde vejr i Tyskland: de mest blæsende og våde byer lige nu, live og opdateret hver time.`,
     "news.storm.label": `Storme i Tyskland`,
-    "news.storm.lead": `Den mest blæsende tyske by lige nu er {city} med {value} km/h. Her er live-ranglisten for vind og regn over {count} tyske byer, opdateret hver time.`,
+    "news.storm.lead": `Den mest blæsende tyske by lige nu er {city} med {value} km/t. Her er live-ranglisten for vind og regn over {count} tyske byer, opdateret hver time.`,
   },
   nb: {
     "news.crumbHome": `Hjem`,
@@ -170,7 +170,7 @@ export const NEWS_TOPICS_LOCALES: Partial<Record<PageLang, Record<string, string
     "news.storm.metaTitle": `Stormer i Tyskland – Live vind og regn`,
     "news.storm.metaDesc": `Vi følger det stormfulle været i Tyskland: de mest vindfulle og våteste byene akkurat nå, live og oppdatert hver time.`,
     "news.storm.label": `Stormer i Tyskland`,
-    "news.storm.lead": `Den mest vindfulle tyske byen akkurat nå er {city} med {value} km/h. Her er live-rangeringen for vind og regn over {count} tyske byer, oppdatert hver time.`,
+    "news.storm.lead": `Den mest vindfulle tyske byen akkurat nå er {city} med {value} km/t. Her er live-rangeringen for vind og regn over {count} tyske byer, oppdatert hver time.`,
   },
   is: {
     "news.crumbHome": `Heim`,
@@ -190,7 +190,7 @@ export const NEWS_TOPICS_LOCALES: Partial<Record<PageLang, Record<string, string
     "news.storm.metaTitle": `Stormar í Þýskalandi – Vindur og rigning í rauntíma`,
     "news.storm.metaDesc": `Fylgjumst með stormasömu veðri í Þýskalandi: vindasömustu og blautustu borgirnar núna, í rauntíma og uppfært á klukkutíma fresti.`,
     "news.storm.label": `Stormar í Þýskalandi`,
-    "news.storm.lead": `Vindasamasta borg Þýskalands núna er {city} með {value} km/h. Hér er rauntímalisti yfir vind og rigningu í {count} þýskum borgum, uppfært á klukkutíma fresti.`,
+    "news.storm.lead": `Vindasamasta borg Þýskalands núna er {city} með {value} km/klst. Hér er rauntímalisti yfir vind og rigningu í {count} þýskum borgum, uppfært á klukkutíma fresti.`,
   },
   fr: {
     "news.crumbHome": `Accueil`,

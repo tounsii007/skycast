@@ -89,7 +89,7 @@
  },
  "mugginess": {
   "q1": "Hvad måler ranglisten over {topic}?",
-  "a1": "Dugpunktet i °C, ikke den relative luftfugtighed – og på den forskel hviler siden. Relativ fugtighed er et forhold, der stiger om natten alene fordi luften køler af; 90 % ved daggry kan være helt behageligt. Dugpunktet måler, hvor meget vand luften faktisk holder: over omkring 20 °C føles det trykkende, uanset hvad termometeret siger.",
+  "a1": "Dugpunktet i °C, ikke den relative luftfugtighed – og på den forskel hviler siden. Relativ fugtighed er et forhold, der stiger om natten alene fordi luften køler af; 90 % ved daggry kan være helt behageligt. Dugpunktet måler, hvor meget vand luften faktisk holder: over omkring 20 °C føles det trykkende, uanset hvad termometeret siger.",
   "q2": "Hvor ofte ændrer {topic} sig?",
   "a2": "Hver time. Dugpunktet er langt mere stabilt hen over et døgn end den relative fugtighed, så denne rangliste driver snarere end springer – den ændrer sig, når luftmassen skifter, typisk med en front eller en søbrise, og ikke bare fordi solen er gået ned.",
   "q3": "Hvor kommer dugpunktet bag {topic} fra?",

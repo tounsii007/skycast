@@ -41,7 +41,7 @@ export const fa: ClimateChangeDict = {
     veryHot: "روزهای گرمای شدید", veryHotSub: "روزهای بالای 35 °C، در سال",
     summerDays: "روزهای تابستانی", summerDaysSub: "روزهای بالای 25 °C، در سال",
     tropicalNights: "شب‌های حاره‌ای", tropicalNightsSub: "شب‌های بالای 20 °C، در سال",
-    humidHeat: "روزهای تنش گرمایی", humidHeatSub: "بالای 30 °C با رطوبت ≥ 60 %، در سال",
+    humidHeat: "روزهای تنش گرمایی", humidHeatSub: "بالای 30 °C با رطوبت ≥ 60%، در سال",
     frostDays: "روزهای یخبندان", frostDaysSub: "شب‌های زیر 0 °C، در سال",
     iceDays: "روزهای یخی", iceDaysSub: "روزهای زیر 0 °C، در سال",
     annualRain: "بارش سالانه", annualRainSub: "مجموع در سال",

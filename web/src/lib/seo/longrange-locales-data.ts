@@ -983,7 +983,7 @@ export const LONGRANGE_LOCALES: Partial<Record<PageLang, Record<string, string>>
     "thRain": `المطر`,
     "outlookTitle": `توقعات الأسابيع 3–6 — المعتاد للموسم`,
     "outlookNote": `بعد أفق التوقعات الموثوق، هذا هو المعدّل المناخي لـ{city} — أي ما يكون عليه الطقس عادةً في تلك الفترة (ERA5 1991–2020)، وليس توقعًا يوميًا.`,
-    "outlookRain": `~{mm} مم مطر`,
+    "outlookRain": `~{mm} mm مطر`,
     "moreTitle": `المزيد عن {city}`,
     "linkForecast": `التوقعات الحالية`,
     "linkClimate": `المناخ والمعدّلات`,

@@ -71,7 +71,7 @@
     },
     "humidHeat": {
       "label": "Dni z obciążeniem cieplnym",
-      "sub": "≥ 30 °C przy wilgotności ≥ 60 %"
+      "sub": "≥ 30 °C przy wilgotności ≥ 60 %"
     },
     "aridity": {
       "label": "Bilans wodny",

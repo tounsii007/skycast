@@ -17,7 +17,7 @@ import type { Destination } from "@/lib/travel-data";
 import { comfortScore, destinationId, scoreLabel } from "@/lib/travel";
 import { pickAcrossContinents } from "@/lib/continents";
 import { sliceNearby, fetchNearbyCandidates } from "@/lib/nearby-slice";
-import { fmtSpeed, fmtTemp } from "@/lib/units";
+import { fmtSpeed, fmtTemp, speedUnit } from "@/lib/units";
 import { localizedCity } from "@/lib/place-i18n";
 import { localizedCondition } from "@/lib/weather-codes";
 import type { CurrentBrief } from "@/lib/open-meteo";
@@ -150,7 +150,7 @@ export function TravelCard({ worldwide, europe }: TravelCardProps) {
     { key: "nearby", label: t("travel.nearby") },
   ];
 
-  const spd = units === "imperial" ? "mph" : "km/h";
+  const spd = speedUnit(units, code);
 
   return (
     <GlassCard edge="breathe" className="group flex flex-col">

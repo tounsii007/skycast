@@ -71,7 +71,7 @@
     },
     "humidHeat": {
       "label": "Hőterhelési napok",
-      "sub": "≥ 30 °C, ≥ 60 % páratartalommal"
+      "sub": "≥ 30 °C, ≥ 60 % páratartalommal"
     },
     "aridity": {
       "label": "Vízmérleg",

@@ -89,7 +89,7 @@
  },
  "mugginess": {
   "q1": "Mida mõõdab {topic} edetabel?",
-  "a1": "Kastepunkti °C-des, mitte suhtelist õhuniiskust – ja sellel erinevusel leht püsibki. Suhteline õhuniiskus on suhtarv, mis öösel tõuseb juba sellepärast, et õhk jahtub; 90 % koidikul võib olla täiesti mõnus. Kastepunkt mõõdab, kui palju vett õhk tegelikult hoiab: umbes 20 °C-st kõrgemal muutub lämbeks, ükskõik mida termomeeter ütleb.",
+  "a1": "Kastepunkti °C-des, mitte suhtelist õhuniiskust – ja sellel erinevusel leht püsibki. Suhteline õhuniiskus on suhtarv, mis öösel tõuseb juba sellepärast, et õhk jahtub; 90 % koidikul võib olla täiesti mõnus. Kastepunkt mõõdab, kui palju vett õhk tegelikult hoiab: umbes 20 °C-st kõrgemal muutub lämbeks, ükskõik mida termomeeter ütleb.",
   "q2": "Kui tihti {topic} muutub?",
   "a2": "Iga tunni tagant. Kastepunkt on ööpäeva lõikes palju stabiilsem kui suhteline õhuniiskus, seega see edetabel triivib, mitte ei hüppa: ta muutub, kui õhumass vahetub, tavaliselt frondi või meretuulega, mitte lihtsalt sellepärast, et päike loojus.",
   "q3": "Kust tuleb {topic} taga olev kastepunkt?",

@@ -89,7 +89,7 @@
  },
  "mugginess": {
   "q1": "Mitä {topic} -lista mittaa?",
-  "a1": "Kastepistettä °C:na, ei suhteellista kosteutta – ja tähän eroon sivu nojaa. Suhteellinen kosteus on suhdeluku, joka nousee yöllä jo siksi että ilma viilenee; 90 % aamunkoitossa voi olla täysin miellyttävä. Kastepiste mittaa kuinka paljon vettä ilma todella pitää: yli noin 20 °C:n se käy tukalaksi, sanoi mittari mitä tahansa.",
+  "a1": "Kastepistettä °C:na, ei suhteellista kosteutta – ja tähän eroon sivu nojaa. Suhteellinen kosteus on suhdeluku, joka nousee yöllä jo siksi että ilma viilenee; 90 % aamunkoitossa voi olla täysin miellyttävä. Kastepiste mittaa kuinka paljon vettä ilma todella pitää: yli noin 20 °C:n se käy tukalaksi, sanoi mittari mitä tahansa.",
   "q2": "Kuinka usein {topic} muuttuu?",
   "a2": "Tunneittain. Kastepiste on vuorokauden mitassa paljon vakaampi kuin suhteellinen kosteus, joten tämä lista ajelehtii sen sijaan että hyppisi: se muuttuu kun ilmamassa vaihtuu, tyypillisesti rintaman tai merituulen mukana, eikä yksinkertaisesti siksi että aurinko laski.",
   "q3": "Mistä {topic} -listan kastepiste tulee?",

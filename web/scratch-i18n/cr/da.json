@@ -71,7 +71,7 @@
     },
     "humidHeat": {
       "label": "Varmestress-dage",
-      "sub": "≥ 30 °C ved ≥ 60 % luftfugtighed"
+      "sub": "≥ 30 °C ved ≥ 60 % luftfugtighed"
     },
     "aridity": {
       "label": "Vandbalance",

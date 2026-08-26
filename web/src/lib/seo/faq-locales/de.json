@@ -89,7 +89,7 @@
  },
  "mugginess": {
   "q1": "Was misst die Rangliste zu {topic}?",
-  "a1": "Den Taupunkt in °C, nicht die relative Feuchte – und an diesem Unterschied hängt die Seite. Die relative Feuchte ist ein Verhältnis, das über Nacht schon deshalb steigt, weil die Luft abkühlt; 90 % im Morgengrauen können vollkommen angenehm sein. Der Taupunkt misst, wie viel Wasser die Luft tatsächlich hält: Über etwa 20 °C wird es drückend, was auch immer das Thermometer sagt.",
+  "a1": "Den Taupunkt in °C, nicht die relative Feuchte – und an diesem Unterschied hängt die Seite. Die relative Feuchte ist ein Verhältnis, das über Nacht schon deshalb steigt, weil die Luft abkühlt; 90 % im Morgengrauen können vollkommen angenehm sein. Der Taupunkt misst, wie viel Wasser die Luft tatsächlich hält: Über etwa 20 °C wird es drückend, was auch immer das Thermometer sagt.",
   "q2": "Wie oft ändert sich {topic}?",
   "a2": "Stündlich. Der Taupunkt ist über einen Tag hinweg weit stetiger als die relative Feuchte, weshalb diese Rangliste driftet statt zu springen – sie ändert sich, wenn die Luftmasse wechselt, typischerweise mit einer Front oder einem Seewind, und nicht einfach, weil die Sonne untergegangen ist.",
   "q3": "Woher stammt der Taupunkt hinter {topic}?",

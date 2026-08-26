@@ -80,7 +80,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "أيام الإجهاد الحراري",
-        "sub": "≥ 30 °C مع رطوبة ≥ 60 %"
+        "sub": "≥ 30 °C مع رطوبة ≥ 60%"
       },
       "aridity": {
         "label": "الميزان المائي",
@@ -233,7 +233,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "Дни с топлинен стрес",
-        "sub": "≥ 30 °C при влажност ≥ 60 %"
+        "sub": "≥ 30 °C при влажност ≥ 60 %"
       },
       "aridity": {
         "label": "Воден баланс",
@@ -389,7 +389,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "Dies d'estrès per calor",
-        "sub": "≥ 30 °C amb humitat ≥ 60 %"
+        "sub": "≥ 30 °C amb humitat ≥ 60 %"
       },
       "aridity": {
         "label": "Balanç hídric",
@@ -545,7 +545,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "Dny s tepelnou zátěží",
-        "sub": "≥ 30 °C při vlhkosti ≥ 60 %"
+        "sub": "≥ 30 °C při vlhkosti ≥ 60 %"
       },
       "aridity": {
         "label": "Vodní bilance",
@@ -701,7 +701,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "Varmestress-dage",
-        "sub": "≥ 30 °C ved ≥ 60 % luftfugtighed"
+        "sub": "≥ 30 °C ved ≥ 60 % luftfugtighed"
       },
       "aridity": {
         "label": "Vandbalance",
@@ -857,7 +857,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "Ημέρες θερμικής καταπόνησης",
-        "sub": "≥ 30 °C με υγρασία ≥ 60 %"
+        "sub": "≥ 30 °C με υγρασία ≥ 60 %"
       },
       "aridity": {
         "label": "Υδατικό ισοζύγιο",
@@ -1013,7 +1013,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "Días de estrés por calor",
-        "sub": "≥ 30 °C con ≥ 60 % de humedad"
+        "sub": "≥ 30 °C con ≥ 60 % de humedad"
       },
       "aridity": {
         "label": "Balance hídrico",
@@ -1169,7 +1169,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "Kuumastressi päevad",
-        "sub": "≥ 30 °C ja ≥ 60 % õhuniiskus"
+        "sub": "≥ 30 °C ja ≥ 60 % õhuniiskus"
       },
       "aridity": {
         "label": "Veebilanss",
@@ -1328,7 +1328,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "روزهای تنش گرمایی",
-        "sub": "≥ 30 °C با رطوبت ≥ 60 %"
+        "sub": "≥ 30 °C با رطوبت ≥ 60%"
       },
       "aridity": {
         "label": "بیلان آب",
@@ -1481,7 +1481,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "Lämpökuormituspäivät",
-        "sub": "≥ 30 °C ja ≥ 60 % ilmankosteus"
+        "sub": "≥ 30 °C ja ≥ 60 % ilmankosteus"
       },
       "aridity": {
         "label": "Vesitase",
@@ -1637,7 +1637,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "Journées de stress thermique",
-        "sub": "≥ 30 °C avec ≥ 60 % d'humidité"
+        "sub": "≥ 30 °C avec ≥ 60 % d'humidité"
       },
       "aridity": {
         "label": "Bilan hydrique",
@@ -1793,7 +1793,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "Dani s toplinskim opterećenjem",
-        "sub": "≥ 30 °C uz vlažnost ≥ 60 %"
+        "sub": "≥ 30 °C uz vlažnost ≥ 60 %"
       },
       "aridity": {
         "label": "Vodna bilanca",
@@ -1949,7 +1949,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "Hőterhelési napok",
-        "sub": "≥ 30 °C, ≥ 60 % páratartalommal"
+        "sub": "≥ 30 °C, ≥ 60 % páratartalommal"
       },
       "aridity": {
         "label": "Vízmérleg",
@@ -2105,7 +2105,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "Hitaálagsdagar",
-        "sub": "≥ 30 °C við ≥ 60 % raka"
+        "sub": "≥ 30 °C við ≥ 60 % raka"
       },
       "aridity": {
         "label": "Vatnsjöfnuður",
@@ -2261,7 +2261,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "Giorni di stress da caldo",
-        "sub": "≥ 30 °C con umidità ≥ 60 %"
+        "sub": "≥ 30 °C con umidità ≥ 60 %"
       },
       "aridity": {
         "label": "Bilancio idrico",
@@ -2420,7 +2420,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "熱ストレス日",
-        "sub": "≥ 30 °C かつ湿度 ≥ 60 %"
+        "sub": "≥ 30 °C かつ湿度 ≥ 60%"
       },
       "aridity": {
         "label": "水収支",
@@ -2576,7 +2576,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "열스트레스일",
-        "sub": "≥ 30 °C 및 습도 ≥ 60 %"
+        "sub": "≥ 30 °C 및 습도 ≥ 60%"
       },
       "aridity": {
         "label": "물수지",
@@ -2729,7 +2729,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "Karščio streso dienos",
-        "sub": "≥ 30 °C esant ≥ 60 % drėgmei"
+        "sub": "≥ 30 °C esant ≥ 60 % drėgmei"
       },
       "aridity": {
         "label": "Vandens balansas",
@@ -2885,7 +2885,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "Karstuma stresa dienas",
-        "sub": "≥ 30 °C ar ≥ 60 % mitrumu"
+        "sub": "≥ 30 °C ar ≥ 60 % mitrumu"
       },
       "aridity": {
         "label": "Ūdens bilance",
@@ -3041,7 +3041,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "Varmestressdøgn",
-        "sub": "≥ 30 °C med ≥ 60 % luftfuktighet"
+        "sub": "≥ 30 °C med ≥ 60 % luftfuktighet"
       },
       "aridity": {
         "label": "Vannbalanse",
@@ -3197,7 +3197,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "Hittestress-dagen",
-        "sub": "≥ 30 °C bij ≥ 60 % luchtvochtigheid"
+        "sub": "≥ 30 °C bij ≥ 60 % luchtvochtigheid"
       },
       "aridity": {
         "label": "Waterbalans",
@@ -3353,7 +3353,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "Dni z obciążeniem cieplnym",
-        "sub": "≥ 30 °C przy wilgotności ≥ 60 %"
+        "sub": "≥ 30 °C przy wilgotności ≥ 60 %"
       },
       "aridity": {
         "label": "Bilans wodny",
@@ -3509,7 +3509,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "Dias de stress térmico",
-        "sub": "≥ 30 °C com humidade ≥ 60 %"
+        "sub": "≥ 30 °C com humidade ≥ 60 %"
       },
       "aridity": {
         "label": "Balanço hídrico",
@@ -3665,7 +3665,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "Zile de stres termic",
-        "sub": "≥ 30 °C cu umiditate ≥ 60 %"
+        "sub": "≥ 30 °C cu umiditate ≥ 60 %"
       },
       "aridity": {
         "label": "Bilanț hidric",
@@ -3821,7 +3821,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "Дни с тепловой нагрузкой",
-        "sub": "≥ 30 °C при влажности ≥ 60 %"
+        "sub": "≥ 30 °C при влажности ≥ 60 %"
       },
       "aridity": {
         "label": "Водный баланс",
@@ -3977,7 +3977,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "Dni s tepelnou záťažou",
-        "sub": "≥ 30 °C pri vlhkosti ≥ 60 %"
+        "sub": "≥ 30 °C pri vlhkosti ≥ 60 %"
       },
       "aridity": {
         "label": "Vodná bilancia",
@@ -4133,7 +4133,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "Dnevi s toplotno obremenitvijo",
-        "sub": "≥ 30 °C pri vlažnosti ≥ 60 %"
+        "sub": "≥ 30 °C pri vlažnosti ≥ 60 %"
       },
       "aridity": {
         "label": "Vodna bilanca",
@@ -4289,7 +4289,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "Värmestressdagar",
-        "sub": "≥ 30 °C med ≥ 60 % luftfuktighet"
+        "sub": "≥ 30 °C med ≥ 60 % luftfuktighet"
       },
       "aridity": {
         "label": "Vattenbalans",
@@ -4445,7 +4445,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "Isı stresi günleri",
-        "sub": "≥ 60 % nemde ≥ 30 °C"
+        "sub": "≥ 60 % nemde ≥ 30 °C"
       },
       "aridity": {
         "label": "Su dengesi",
@@ -4601,7 +4601,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "Дні з тепловим навантаженням",
-        "sub": "≥ 30 °C за вологості ≥ 60 %"
+        "sub": "≥ 30 °C за вологості ≥ 60 %"
       },
       "aridity": {
         "label": "Водний баланс",
@@ -4760,7 +4760,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "Ngày căng thẳng nhiệt",
-        "sub": "≥ 30 °C với độ ẩm ≥ 60 %"
+        "sub": "≥ 30 °C với độ ẩm ≥ 60 %"
       },
       "aridity": {
         "label": "Cân bằng nước",
@@ -4916,7 +4916,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "humidHeat": {
         "label": "热应激日",
-        "sub": "≥ 30 °C 且湿度 ≥ 60 %"
+        "sub": "≥ 30 °C 且湿度 ≥ 60%"
       },
       "aridity": {
         "label": "水量平衡",

@@ -41,7 +41,7 @@ export const zh: ClimateChangeDict = {
     veryHot: "极端高温日", veryHotSub: "每年高于 35 °C 的日数",
     summerDays: "夏日日数", summerDaysSub: "每年高于 25 °C 的日数",
     tropicalNights: "热带夜", tropicalNightsSub: "每年高于 20 °C 的夜数",
-    humidHeat: "湿热胁迫日", humidHeatSub: "每年高于 30 °C 且湿度 ≥ 60 % 的日数",
+    humidHeat: "湿热胁迫日", humidHeatSub: "每年高于 30 °C 且湿度 ≥ 60% 的日数",
     frostDays: "霜冻日", frostDaysSub: "每年低于 0 °C 的夜数",
     iceDays: "冰冻日", iceDaysSub: "每年低于 0 °C 的日数",
     annualRain: "年降水量", annualRainSub: "全年总量",

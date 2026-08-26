@@ -89,7 +89,7 @@
  },
  "mugginess": {
   "q1": "Che cosa misura la classifica di {topic}?",
-  "a1": "Il punto di rugiada in °C, non l'umidità relativa — ed è su questa differenza che si gioca la pagina. L'umidità relativa è un rapporto che di notte sale solo perché l'aria si raffredda; il 90 % all'alba può essere perfettamente confortevole. Il punto di rugiada misura quanta acqua l'aria contiene davvero: sopra i 20 °C circa diventa opprimente qualunque cosa dica il termometro.",
+  "a1": "Il punto di rugiada in °C, non l'umidità relativa — ed è su questa differenza che si gioca la pagina. L'umidità relativa è un rapporto che di notte sale solo perché l'aria si raffredda; il 90 % all'alba può essere perfettamente confortevole. Il punto di rugiada misura quanta acqua l'aria contiene davvero: sopra i 20 °C circa diventa opprimente qualunque cosa dica il termometro.",
   "q2": "Quanto spesso cambia {topic}?",
   "a2": "Ogni ora. Il punto di rugiada è molto più stabile lungo la giornata dell'umidità relativa, così questa classifica deriva invece di saltare: cambia quando cambia la massa d'aria, tipicamente all'arrivo di un fronte o di una brezza di mare, e non semplicemente perché è tramontato il sole.",
   "q3": "Da dove viene il punto di rugiada dietro {topic}?",

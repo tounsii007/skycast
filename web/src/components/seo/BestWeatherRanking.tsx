@@ -3,6 +3,7 @@
 // combined briefs batch for all three pools and passes the relevant slice here, so a city
 // page costs a single extra upstream call (not three) — keeps it light + 429-safe. Scores
 // with the same weatherScore() as /best-weather/<country>, sorts, shows the top few.
+import { speedUnit } from "@/lib/units";
 import Link from "next/link";
 import { ArrowDown, ArrowUp, Droplet, Wind } from "lucide-react";
 import { cityPath } from "@/lib/seo/place-format";
@@ -122,7 +123,7 @@ export function BestWeatherRanking({
                       <ArrowUp className="size-2.5 text-hot" aria-hidden="true" /><span className={hotCls("", r.tempMax)} style={hotStyle(r.tempMax)}>{round(r.tempMax)}°</span>
                       <ArrowDown className="ms-0.5 size-2.5 text-cold" aria-hidden="true" />{round(r.tempMin)}°
                     </span>
-                    <span className="inline-flex items-center gap-0.5"><Wind className="size-2.5" aria-hidden="true" />{round(r.windSpeed)} km/h</span>
+                    <span className="inline-flex items-center gap-0.5"><Wind className="size-2.5" aria-hidden="true" />{round(r.windSpeed)} {speedUnit("metric", lang)}</span>
                     <span className="inline-flex items-center gap-0.5"><Droplet className="size-2.5" aria-hidden="true" />{round(r.precip)}%</span>
                   </div>
                 </div>

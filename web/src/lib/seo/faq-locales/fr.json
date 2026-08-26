@@ -89,7 +89,7 @@
  },
  "mugginess": {
   "q1": "Que mesure le classement {topic} ?",
-  "a1": "Le point de rosée en °C, et non l'humidité relative — c'est sur cette différence que repose la page. L'humidité relative est un rapport qui monte la nuit du simple fait que l'air se refroidit ; 90 % à l'aube peuvent être parfaitement confortables. Le point de rosée mesure la quantité d'eau que l'air contient vraiment : au-delà d'environ 20 °C, l'air devient lourd quoi que dise le thermomètre.",
+  "a1": "Le point de rosée en °C, et non l'humidité relative — c'est sur cette différence que repose la page. L'humidité relative est un rapport qui monte la nuit du simple fait que l'air se refroidit ; 90 % à l'aube peuvent être parfaitement confortables. Le point de rosée mesure la quantité d'eau que l'air contient vraiment : au-delà d'environ 20 °C, l'air devient lourd quoi que dise le thermomètre.",
   "q2": "À quelle fréquence {topic} change-t-il ?",
   "a2": "Toutes les heures. Le point de rosée est bien plus stable sur une journée que l'humidité relative : ce classement dérive plutôt qu'il ne saute — il change quand la masse d'air change, typiquement à l'arrivée d'un front ou d'une brise de mer, et non simplement parce que le soleil s'est couché.",
   "q3": "D'où vient le point de rosée derrière {topic} ?",

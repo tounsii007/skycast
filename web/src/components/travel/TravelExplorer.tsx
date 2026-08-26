@@ -32,7 +32,7 @@ import type { CurrentBrief } from "@/lib/open-meteo";
 import type { GeoPlace } from "@/lib/types";
 import { ACCENTS, tint } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
-import { fmtNum, fmtSpeed, fmtTemp, tempColor } from "@/lib/units";
+import { fmtNum, fmtSpeed, fmtTemp, speedUnit, tempColor } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -631,7 +631,7 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
                                 warn.reason === "storm"
                                   ? localizedCondition(r.brief.weatherCode, code)
                                   : warn.reason === "wind"
-                                    ? `${fmtSpeed(r.brief.windSpeed, units, tag)} ${units === "imperial" ? "mph" : "km/h"}`
+                                    ? `${fmtSpeed(r.brief.windSpeed, units, tag)} ${speedUnit(units, tag)}`
                                     : warn.reason === "heat"
                                       ? fmtTemp(r.brief.tempMax, units, true, tag)
                                       : warn.reason === "cold"
@@ -716,7 +716,7 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
 
                   <div className="mt-3 flex items-center gap-3 border-t border-white/[0.05] pt-3 text-xs text-ink-dim">
                     <span className="flex shrink-0 items-center gap-1 whitespace-nowrap"><Umbrella className="size-3" />{fmtNum(r.brief.precipProbMax, tag)}%</span>
-                    <span className="flex shrink-0 items-center gap-1 whitespace-nowrap"><Wind className="size-3" />{fmtSpeed(r.brief.windSpeed, units, tag)} {units === "imperial" ? "mph" : "km/h"}</span>
+                    <span className="flex shrink-0 items-center gap-1 whitespace-nowrap"><Wind className="size-3" />{fmtSpeed(r.brief.windSpeed, units, tag)} {speedUnit(units, tag)}</span>
                     {r.dest.blurb && <span className="ms-auto min-w-0 truncate italic">{localizedBlurb(r.dest.blurb, code)}</span>}
                   </div>
                   </a>

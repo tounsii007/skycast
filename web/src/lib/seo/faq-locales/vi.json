@@ -89,7 +89,7 @@
  },
  "mugginess": {
   "q1": "Bảng xếp hạng {topic} đo điều gì?",
-  "a1": "Điểm sương theo °C, không phải độ ẩm tương đối — và chính khác biệt ấy quyết định trang này. Độ ẩm tương đối là một tỷ lệ, ban đêm nó tăng chỉ vì không khí nguội đi, nên 90 % lúc rạng sáng có thể hoàn toàn dễ chịu. Điểm sương đo lượng nước không khí thực sự đang giữ: trên khoảng 20 °C là thấy ngột ngạt, bất kể nhiệt kế nói gì.",
+  "a1": "Điểm sương theo °C, không phải độ ẩm tương đối — và chính khác biệt ấy quyết định trang này. Độ ẩm tương đối là một tỷ lệ, ban đêm nó tăng chỉ vì không khí nguội đi, nên 90 % lúc rạng sáng có thể hoàn toàn dễ chịu. Điểm sương đo lượng nước không khí thực sự đang giữ: trên khoảng 20 °C là thấy ngột ngạt, bất kể nhiệt kế nói gì.",
   "q2": "Bảng xếp hạng {topic} thay đổi thường xuyên đến mức nào?",
   "a2": "Mỗi giờ. Điểm sương ổn định hơn nhiều so với độ ẩm tương đối trong suốt một ngày, nên bảng xếp hạng này trôi dần chứ không nhảy vọt — nó đổi khi khối khí đổi, thường là lúc một front hay gió biển tới, chứ không phải chỉ vì mặt trời đã lặn.",
   "q3": "Điểm sương đứng sau {topic} lấy từ đâu?",

@@ -71,7 +71,7 @@
     },
     "humidHeat": {
       "label": "Dnevi s toplotno obremenitvijo",
-      "sub": "≥ 30 °C pri vlažnosti ≥ 60 %"
+      "sub": "≥ 30 °C pri vlažnosti ≥ 60 %"
     },
     "aridity": {
       "label": "Vodna bilanca",

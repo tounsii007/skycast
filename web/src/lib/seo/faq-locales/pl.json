@@ -89,7 +89,7 @@
  },
  "mugginess": {
   "q1": "Co mierzy ranking {topic}?",
-  "a1": "Punkt rosy w °C, a nie wilgotność względną – i na tej różnicy stoi cała strona. Wilgotność względna to stosunek, który rośnie nocą już z tego powodu, że powietrze się wychładza; 90 % o świcie może być całkiem znośne. Punkt rosy mierzy, ile wody powietrze naprawdę trzyma: powyżej mniej więcej 20 °C robi się parno, cokolwiek mówi termometr.",
+  "a1": "Punkt rosy w °C, a nie wilgotność względną – i na tej różnicy stoi cała strona. Wilgotność względna to stosunek, który rośnie nocą już z tego powodu, że powietrze się wychładza; 90 % o świcie może być całkiem znośne. Punkt rosy mierzy, ile wody powietrze naprawdę trzyma: powyżej mniej więcej 20 °C robi się parno, cokolwiek mówi termometr.",
   "q2": "Jak często zmienia się {topic}?",
   "a2": "Co godzinę. Punkt rosy jest w ciągu doby o wiele stabilniejszy niż wilgotność względna, więc ten ranking dryfuje zamiast skakać: zmienia się, gdy zmienia się masa powietrza, zwykle wraz z frontem albo bryzą morską, a nie po prostu dlatego, że zaszło słońce.",
   "q3": "Skąd pochodzi punkt rosy stojący za {topic}?",

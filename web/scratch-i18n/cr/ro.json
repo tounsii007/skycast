@@ -71,7 +71,7 @@
     },
     "humidHeat": {
       "label": "Zile de stres termic",
-      "sub": "≥ 30 °C cu umiditate ≥ 60 %"
+      "sub": "≥ 30 °C cu umiditate ≥ 60 %"
     },
     "aridity": {
       "label": "Bilanț hidric",

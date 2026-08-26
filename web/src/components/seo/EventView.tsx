@@ -18,7 +18,7 @@ import { localePath } from "@/lib/seo-url";
 import { useLocation } from "@/lib/location-context";
 import { Tip } from "@/components/ui/chart-tooltip";
 import { dtf } from "@/lib/intl-cache";
-import { fmtNum, fmtSpeed, fmtTemp, compass } from "@/lib/units";
+import { compass, fmtNum, fmtSpeed, fmtTemp, speedUnit } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -263,7 +263,7 @@ export function EventView({ slug, name, displayName, blurb, copy, city, countryC
             {([
               [t("ev.today"), `${fmtTemp(live.tempMin, units, false, tag)}–${fmtTemp(live.tempMax, units, true, tag)}`],
               [t("ev.rainChance"), `${fmtNum(round(live.precipProb), tag)}%`],
-              [t("ev.wind"), `${fmtSpeed(live.windSpeed, units, tag)} ${units === "imperial" ? "mph" : "km/h"} ${compass(live.windDir)}`],
+              [t("ev.wind"), `${fmtSpeed(live.windSpeed, units, tag)} ${speedUnit(units, tag)} ${compass(live.windDir)}`],
               [t("ev.uvIndex"), `${fmtNum(round(live.uv), tag)}`],
             ] as const).map(([k, v]) => (
               <div key={k} className="inset-surface rounded-2xl px-3 py-2.5">
@@ -309,7 +309,7 @@ export function EventView({ slug, name, displayName, blurb, copy, city, countryC
               [Sun, t("okt.avgHigh"), avgMax != null ? fmtTemp(avgMax, units, true, tag) : "—"],
               [Moon, t("okt.avgLow"), avgMin != null ? fmtTemp(avgMin, units, true, tag) : "—"],
               [Droplets, t("okt.rainChance"), avgRainProb != null ? `${fmtNum(round(avgRainProb), tag)}%` : "—"],
-              [Wind, t("okt.avgWind"), avgWind != null ? `${fmtSpeed(avgWind, units, tag)} ${units === "imperial" ? "mph" : "km/h"}` : "—"],
+              [Wind, t("okt.avgWind"), avgWind != null ? `${fmtSpeed(avgWind, units, tag)} ${speedUnit(units, tag)}` : "—"],
             ] as const).map(([Icon, k, v]) => (
               <div key={k} className="inset-surface rounded-2xl px-3 py-2.5">
                 <dt className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-ink-dim"><Icon className="size-3.5 text-brand" aria-hidden="true" />{k}</dt>

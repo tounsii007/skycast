@@ -1035,7 +1035,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Storm in Noord-Holland – de winderigste steden live",
         metaDesc: "Live windranglijst voor Noord-Holland: de winderigste steden van de Noordzeekust tot het IJsselmeer, gesorteerd op windstoten en elk uur bijgewerkt.",
         lead: (d) => d.city
-          ? `In Noord-Holland waait het nu het hardst in ${d.city} – ${round(d.value!)} km/u. Van de Noordzeekust tot het IJsselmeer toont deze live ranglijst de ${d.count} winderigste steden van de provincie, elk uur opnieuw gesorteerd.`
+          ? `In Noord-Holland waait het nu het hardst in ${d.city} – ${round(d.value!)} km/h. Van de Noordzeekust tot het IJsselmeer toont deze live ranglijst de ${d.count} winderigste steden van de provincie, elk uur opnieuw gesorteerd.`
           : "Hoe stormachtig is het tussen de Noordzeekust, Amsterdam en de Kop van Noord-Holland? Deze live ranglijst rangschikt de steden op windsnelheid zodra er weer metingen zijn.",
       },
       en: {
@@ -1112,7 +1112,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Storm in Zuid-Holland – de winderigste steden live",
         metaDesc: "Live windranglijst voor Zuid-Holland: de winderigste steden van de Randstad, van Rotterdam en Den Haag tot de Noordzeekust, elk uur bijgewerkt.",
         lead: (d) => d.city
-          ? `In Zuid-Holland staat de wind nu het strakst in ${d.city} – ${round(d.value!)} km/u. Van de kust bij Den Haag tot de haven van Rotterdam voert deze live ranglijst de ${d.count} winderigste steden van de dichtstbevolkte provincie aan, elk uur gesorteerd.`
+          ? `In Zuid-Holland staat de wind nu het strakst in ${d.city} – ${round(d.value!)} km/h. Van de kust bij Den Haag tot de haven van Rotterdam voert deze live ranglijst de ${d.count} winderigste steden van de dichtstbevolkte provincie aan, elk uur gesorteerd.`
           : "Hoe hard giert de wind over de Randstad en de Zuid-Hollandse kust? Deze live ranglijst rangschikt Rotterdam, Den Haag, Leiden en meer op windsnelheid zodra er metingen zijn.",
       },
       en: {
@@ -1188,7 +1188,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Storm in provincie Utrecht – de winderigste steden live",
         metaDesc: "Live windranglijst voor de provincie Utrecht: de winderigste steden in het hart van Nederland, van de stad Utrecht tot de Heuvelrug, elk uur bijgewerkt.",
         lead: (d) => d.city
-          ? `In de provincie Utrecht waait het nu het hardst in ${d.city} – ${round(d.value!)} km/u. In het hart van Nederland, van de domstad tot de Utrechtse Heuvelrug, voert deze live ranglijst de ${d.count} winderigste steden aan, elk uur gesorteerd.`
+          ? `In de provincie Utrecht waait het nu het hardst in ${d.city} – ${round(d.value!)} km/h. In het hart van Nederland, van de domstad tot de Utrechtse Heuvelrug, voert deze live ranglijst de ${d.count} winderigste steden aan, elk uur gesorteerd.`
           : "Hoe stormachtig is het in de provincie Utrecht? Deze live ranglijst rangschikt Utrecht, Amersfoort en meer op windsnelheid zodra er weer metingen zijn.",
       },
       en: {
@@ -1264,7 +1264,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Storm in Noord-Brabant – de winderigste steden live",
         metaDesc: "Live windranglijst voor Noord-Brabant: de winderigste steden van Eindhoven en Tilburg tot Breda en Den Bosch, elk uur bijgewerkt.",
         lead: (d) => d.city
-          ? `In Noord-Brabant waait het nu het hardst in ${d.city} – ${round(d.value!)} km/u. Over de Brabantse zandgronden en de Kempen voert deze live ranglijst de ${d.count} winderigste steden van de provincie aan, elk uur gesorteerd.`
+          ? `In Noord-Brabant waait het nu het hardst in ${d.city} – ${round(d.value!)} km/h. Over de Brabantse zandgronden en de Kempen voert deze live ranglijst de ${d.count} winderigste steden van de provincie aan, elk uur gesorteerd.`
           : "Hoe stormachtig is het in Brabant? Deze live ranglijst rangschikt Eindhoven, Tilburg, Breda en meer op windsnelheid zodra er metingen zijn.",
       },
       en: {
@@ -1340,7 +1340,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Storm in Gelderland – de winderigste steden live",
         metaDesc: "Live windranglijst voor Gelderland: de winderigste steden van de Veluwe tot de Achterhoek, langs Rijn en Waal, elk uur bijgewerkt.",
         lead: (d) => d.city
-          ? `In Gelderland waait het nu het hardst in ${d.city} – ${round(d.value!)} km/u. Van de bossen van de Veluwe tot de rivieren Rijn en Waal voert deze live ranglijst de ${d.count} winderigste steden van de grootste provincie aan, elk uur gesorteerd.`
+          ? `In Gelderland waait het nu het hardst in ${d.city} – ${round(d.value!)} km/h. Van de bossen van de Veluwe tot de rivieren Rijn en Waal voert deze live ranglijst de ${d.count} winderigste steden van de grootste provincie aan, elk uur gesorteerd.`
           : "Hoe stormachtig is het tussen de Veluwe, de Betuwe en de Achterhoek? Deze live ranglijst rangschikt Nijmegen, Arnhem, Apeldoorn en meer op windsnelheid zodra er metingen zijn.",
       },
       en: {
@@ -1415,7 +1415,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Storm in Limburg – de winderigste steden live",
         metaDesc: "Live windranglijst voor Nederlands Limburg: de winderigste steden langs de Maas en in het Heuvelland, van Maastricht tot Venlo, elk uur bijgewerkt.",
         lead: (d) => d.city
-          ? `In Limburg waait het nu het hardst in ${d.city} – ${round(d.value!)} km/u. Langs de Maas en over het Heuvelland voert deze live ranglijst de ${d.count} winderigste steden van de provincie aan, elk uur gesorteerd.`
+          ? `In Limburg waait het nu het hardst in ${d.city} – ${round(d.value!)} km/h. Langs de Maas en over het Heuvelland voert deze live ranglijst de ${d.count} winderigste steden van de provincie aan, elk uur gesorteerd.`
           : "Hoe stormachtig is het in Limburg, van Maastricht tot Venlo? Deze live ranglijst rangschikt de steden op windsnelheid zodra er weer metingen zijn.",
       },
       en: {
@@ -3275,7 +3275,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Óveður á Íslandi – hvassviðrasömustu staðirnir í rauntíma",
         metaDesc: "Rauntíma vindröðun fyrir Ísland: hvassviðrasömustu staðirnir þegar djúpar lægðir ganga yfir strendur og hálendi, uppfært á klukkustundar fresti.",
         lead: (d) => d.city
-          ? `Hvassasti staðurinn á Íslandi núna er ${d.city} með ${round(d.value!)} km/h. Þegar djúpar norður-atlantshafslægðir ganga yfir strendur og hálendi sýnir þessi rauntímaröðun ${d.count} hvassviðrasömustu staði landsins, uppfært á klukkustundar fresti.`
+          ? `Hvassasti staðurinn á Íslandi núna er ${d.city} með ${round(d.value!)} km/klst. Þegar djúpar norður-atlantshafslægðir ganga yfir strendur og hálendi sýnir þessi rauntímaröðun ${d.count} hvassviðrasömustu staði landsins, uppfært á klukkustundar fresti.`
           : "Hversu hvasst er á Íslandi núna – á suðurströndinni eða á hálendinu? Þegar mælingar berast raðar þessi rauntímaröðun Reykjavík, Akureyri, Vík, Höfn og fleirum eftir vindhraða.",
       },
     },
@@ -3299,7 +3299,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Uvær i Norge – de mest vindfulle stedene i sanntid",
         metaDesc: "Sanntids vindrangering for Norge: de mest vindfulle stedene når atlantiske stormer treffer vestkysten og fjellene, oppdatert hver time.",
         lead: (d) => d.city
-          ? `Det mest vindfulle stedet i Norge akkurat nå er ${d.city} med ${round(d.value!)} km/h. Når atlantiske stormer treffer vestkysten og fjellene, viser denne sanntidsrangeringen landets ${d.count} mest vindfulle steder, oppdatert hver time.`
+          ? `Det mest vindfulle stedet i Norge akkurat nå er ${d.city} med ${round(d.value!)} km/t. Når atlantiske stormer treffer vestkysten og fjellene, viser denne sanntidsrangeringen landets ${d.count} mest vindfulle steder, oppdatert hver time.`
           : "Hvor er det mest uvær i Norge akkurat nå – på vestkysten eller i fjellet? Når målingene er inne, sorterer denne sanntidsrangeringen Bergen, Ålesund, Bodø, Stavanger og flere etter vindstyrke.",
       },
     },

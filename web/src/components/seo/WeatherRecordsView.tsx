@@ -9,7 +9,7 @@ import { getBriefsSparse } from "@/lib/forecast-server";
 import { cachedJson, RANK_BRIEFS_TTL } from "@/lib/server/kv-cache";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { ACCENTS, tint } from "@/lib/colors";
-import { fmtNum } from "@/lib/units";
+import { fmtNum, speedUnit } from "@/lib/units";
 import { SITE_URL } from "@/lib/site";
 import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
 import { hasWeatherRecordsLocale } from "@/lib/seo/weather-records-i18n";
@@ -124,7 +124,7 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
   const extremes: Array<{ label: string; city: string; value: string; accent: string }> = [
     { label: p("records.ex.hottest"), city: localizedCity(hottest.name, lang), value: `${num(hottest.temp)} °C`, accent: ACCENTS.bad },
     { label: p("records.ex.coldest"), city: localizedCity(coldest.name, lang), value: `${num(coldest.temp)} °C`, accent: "#56b4e9" },
-    { label: p("records.ex.windiest"), city: localizedCity(windiest.name, lang), value: `${num(windiest.wind)} km/h`, accent: ACCENTS.warn },
+    { label: p("records.ex.windiest"), city: localizedCity(windiest.name, lang), value: `${num(windiest.wind)} ${speedUnit("metric", lang)}`, accent: ACCENTS.warn },
     { label: p("records.ex.wettest"), city: localizedCity(wettest.name, lang), value: `${num(wettest.precip)} %`, accent: ACCENTS.mod },
   ];
 

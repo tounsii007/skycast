@@ -71,7 +71,7 @@
     },
     "humidHeat": {
       "label": "Journées de stress thermique",
-      "sub": "≥ 30 °C avec ≥ 60 % d'humidité"
+      "sub": "≥ 30 °C avec ≥ 60 % d'humidité"
     },
     "aridity": {
       "label": "Bilan hydrique",

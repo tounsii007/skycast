@@ -71,7 +71,7 @@
     },
     "humidHeat": {
       "label": "Dani s toplinskim opterećenjem",
-      "sub": "≥ 30 °C uz vlažnost ≥ 60 %"
+      "sub": "≥ 30 °C uz vlažnost ≥ 60 %"
     },
     "aridity": {
       "label": "Vodna bilanca",

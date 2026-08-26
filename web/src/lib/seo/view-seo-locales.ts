@@ -2531,11 +2531,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     severe: {
-      lead: "Şiddetli hava görünümü, ulusal meteoroloji servislerinin resmi uyarılarını ve yeriniz için model tabanlı bir risk okumasını bir araya getirir; böylece tek bir bakış, önümüzdeki saatlerin dikkat gerektirip gerektirmediğini söyler. Etkin uyarılarla başlar, ardından fırtına, rüzgâr ve sıcak için temel riskle. Üç tema:",
+      lead: "Şiddetli hava görünümü, ulusal meteoroloji servislerinin resmî uyarılarını ve yeriniz için model tabanlı bir risk okumasını bir araya getirir; böylece tek bir bakış, önümüzdeki saatlerin dikkat gerektirip gerektirmediğini söyler. Etkin uyarılarla başlar, ardından fırtına, rüzgâr ve sıcak için temel riskle. Üç tema:",
       groups: [
-        { label: "Resmi uyarılar", text: "Ulusal servislerden (DWD, NWS, JMA ve Avrupa genelinde MeteoAlarm) gelen etkin uyarılar, ciddiyetleri ve kapsadıkları zaman penceresiyle." },
+        { label: "Resmî uyarılar", text: "Ulusal servislerden (DWD, NWS, JMA ve Avrupa genelinde MeteoAlarm) gelen etkin uyarılar, ciddiyetleri ve kapsadıkları zaman penceresiyle." },
         { label: "Fırtına ve rüzgâr riski", text: "Bir uyarı yayımlanmadan önce riskin büyüdüğünü görmek için fırtına enerjisi ve zararlı rüzgâr potansiyelinin model tabanlı okuması." },
-        { label: "Sıcak ve daha fazlası", text: "Daha eksiksiz bir tablo için resmi uyarıları tamamlayan ısı stresi ve diğer tehlike sinyalleri." },
+        { label: "Sıcak ve daha fazlası", text: "Daha eksiksiz bir tablo için resmî uyarıları tamamlayan ısı stresi ve diğer tehlike sinyalleri." },
       ],
     },
     travel: {
@@ -4735,7 +4735,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     aviation: [
       { q: "VFR, MVFR, IFR ve LIFR uçuş kategorileri ne anlama gelir?", a: "Uçuş koşullarını tahmini bulut tabanı ve görüşe göre sınıflandırır: VFR açık, MVFR sınırda, IFR alet gerektirir ve LIFR en kısıtlayıcıdır. Pano her zaman ikisinden daha kısıtlayıcı olanı gösterir." },
       { q: "Bulut tabanı ve görüş nasıl tahmin edilir?", a: "Open-Meteo aracılığıyla sayısal hava modeli çıktılarından gelir: tam konumunuz için bulut tabanının yüksekliği ve yatay görüş. Bunlar planlama için model tahminleridir, havaalanında gözlemlenen bir METAR değildir." },
-      { q: "Bu, resmi bir havacılık meteoroloji brifingin yerini alır mı?", a: "Hayır. Bu, tahmin modellerinden hesaplanan bir planlama yardımıdır. Uçuştan önce her zaman havacılık otoritenizden resmi METAR, TAF ve NOTAM brifingini alın." },
+      { q: "Bu, resmî bir havacılık meteoroloji brifingin yerini alır mı?", a: "Hayır. Bu, tahmin modellerinden hesaplanan bir planlama yardımıdır. Uçuştan önce her zaman havacılık otoritenizden resmî METAR, TAF ve NOTAM brifingini alın." },
       { q: "Veriler nereden gelir ve ne sıklıkla güncellenir?", a: "Open-Meteo aracılığıyla sayısal hava modeli verilerinden hesaplanır ve otomatik olarak güncellenir; seçilen yer için mevcut en son model çalıştırmasını yansıtır." },
     ],
     climate: [
@@ -4769,8 +4769,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Tahmin ne kadar ileriyi kapsar?", a: "Harita ve kartlar önümüzdeki üç günü kapsar – bugün, yarın ve öbür gün. Daha uzun bir ufuk için uzun vadeli tahmini, canlı yağmur radarı için hava haritasını kullanın." },
     ],
     severe: [
-      { q: "Resmi hava uyarıları nereden gelir?", a: "Uyarılar ulusal servislerden gelir – DWD (Almanya), NWS (ABD), JMA (Japonya) ve Avrupa genelinde MeteoAlarm – başka yerlerde türetilmiş sinyallerle. Her uyarı ciddiyetini ve kapsadığı zaman penceresini gösterir." },
-      { q: "Bu resmi bir uyarı hizmeti mi?", a: "Kolaylık için resmi uyarıları model tabanlı bir risk okumasının yanında toplar ve gösterir, ancak hayati önem taşıyan kararlarda her zaman ulusal meteoroloji servisinizin ve yerel makamların yönergelerini izleyin." },
+      { q: "Resmî hava uyarıları nereden gelir?", a: "Uyarılar ulusal servislerden gelir – DWD (Almanya), NWS (ABD), JMA (Japonya) ve Avrupa genelinde MeteoAlarm – başka yerlerde türetilmiş sinyallerle. Her uyarı ciddiyetini ve kapsadığı zaman penceresini gösterir." },
+      { q: "Bu resmî bir uyarı hizmeti mi?", a: "Kolaylık için resmî uyarıları model tabanlı bir risk okumasının yanında toplar ve gösterir, ancak hayati önem taşıyan kararlarda her zaman ulusal meteoroloji servisinizin ve yerel makamların yönergelerini izleyin." },
       { q: "Ne sıklıkla güncellenir?", a: "Yeriniz için otomatik olarak güncellenir, en son uyarıları alır ve model tabanlı riski en son model çalıştırmasından yeniden hesaplar." },
     ],
     travel: [

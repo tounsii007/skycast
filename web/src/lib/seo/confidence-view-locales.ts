@@ -31,7 +31,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "La probabilité de pluie est-elle la même que sur une prévision classique\u00a0?",
-        "a": "Elle est calculée de façon honnête\u00a0: la proportion de membres de l'ensemble qui produisent un jour pluvieux à cet endroit. Une probabilité de 70 % signifie qu'environ 7 membres sur 10 donnent de la pluie — une mesure directe de l'accord des modèles, et non le oui/non d'un seul passage. Les précipitations médianes attendues sont affichées à côté."
+        "a": "Elle est calculée de façon honnête\u00a0: la proportion de membres de l'ensemble qui produisent un jour pluvieux à cet endroit. Une probabilité de 70 % signifie qu'environ 7 membres sur 10 donnent de la pluie — une mesure directe de l'accord des modèles, et non le oui/non d'un seul passage. Les précipitations médianes attendues sont affichées à côté."
       }
     ]
   },
@@ -64,7 +64,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "¿Es la probabilidad de lluvia la misma que en un pronóstico normal?",
-        "a": "Se deriva de la forma honesta: la proporción de miembros del ensemble que producen un día lluvioso en este lugar. Una probabilidad del 70 % significa que aproximadamente 7 de cada 10 miembros dan lluvia — una medida directa del acuerdo entre modelos, no el sí/no de una sola pasada. La precipitación mediana esperada se muestra junto a ella."
+        "a": "Se deriva de la forma honesta: la proporción de miembros del ensemble que producen un día lluvioso en este lugar. Una probabilidad del 70 % significa que aproximadamente 7 de cada 10 miembros dan lluvia — una medida directa del acuerdo entre modelos, no el sí/no de una sola pasada. La precipitación mediana esperada se muestra junto a ella."
       }
     ]
   },
@@ -97,7 +97,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "La probabilità di pioggia è la stessa di una previsione normale?",
-        "a": "È ricavata nel modo onesto: la quota di membri dell'ensemble che producono una giornata piovosa in questo luogo. Una probabilità del 70% significa che circa 7 membri su 10 danno pioggia — una misura diretta dell'accordo dei modelli, non il sì/no di una singola esecuzione. La precipitazione mediana attesa è mostrata accanto."
+        "a": "È ricavata nel modo onesto: la quota di membri dell'ensemble che producono una giornata piovosa in questo luogo. Una probabilità del 70 % significa che circa 7 membri su 10 danno pioggia — una misura diretta dell'accordo dei modelli, non il sì/no di una singola esecuzione. La precipitazione mediana attesa è mostrata accanto."
       }
     ]
   },
@@ -130,7 +130,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "A probabilidade de chuva é a mesma que numa previsão normal?",
-        "a": "É obtida da forma honesta: a proporção de membros do ensemble que produzem um dia chuvoso neste local. Uma probabilidade de 70% significa que cerca de 7 em cada 10 membros dão chuva — uma medida direta da concordância dos modelos, não o sim/não de uma única execução. A precipitação mediana esperada é mostrada ao lado."
+        "a": "É obtida da forma honesta: a proporção de membros do ensemble que produzem um dia chuvoso neste local. Uma probabilidade de 70 % significa que cerca de 7 em cada 10 membros dão chuva — uma medida direta da concordância dos modelos, não o sim/não de uma única execução. A precipitação mediana esperada é mostrada ao lado."
       }
     ]
   },
@@ -163,7 +163,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Is de regenkans hetzelfde als op een normale verwachting?",
-        "a": "Hij wordt op de eerlijke manier afgeleid: het aandeel ensembleleden dat een natte dag oplevert op deze locatie. Een kans van 70% betekent dat ongeveer 7 op de 10 leden regen geven – een directe maat voor de overeenstemming tussen de modellen, niet het ja/nee van één enkele run. De mediane verwachte neerslag wordt ernaast getoond."
+        "a": "Hij wordt op de eerlijke manier afgeleid: het aandeel ensembleleden dat een natte dag oplevert op deze locatie. Een kans van 70 % betekent dat ongeveer 7 op de 10 leden regen geven – een directe maat voor de overeenstemming tussen de modellen, niet het ja/nee van één enkele run. De mediane verwachte neerslag wordt ernaast getoond."
       }
     ]
   },
@@ -196,7 +196,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Czy prawdopodobieństwo opadów jest takie samo jak w zwykłej prognozie?",
-        "a": "Jest wyliczane uczciwie: to odsetek członków zespołu, u których w danym miejscu wypada dzień z opadem. Prawdopodobieństwo 70% oznacza, że opady występują u mniej więcej 7 na 10 członków – bezpośrednia miara zgodności modeli, a nie odpowiedź „tak/nie” pojedynczego przebiegu. Obok pokazana jest mediana spodziewanych opadów."
+        "a": "Jest wyliczane uczciwie: to odsetek członków zespołu, u których w danym miejscu wypada dzień z opadem. Prawdopodobieństwo 70 % oznacza, że opady występują u mniej więcej 7 na 10 członków – bezpośrednia miara zgodności modeli, a nie odpowiedź „tak/nie” pojedynczego przebiegu. Obok pokazana jest mediana spodziewanych opadów."
       }
     ]
   },
@@ -229,7 +229,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Совпадает ли вероятность осадков с обычным прогнозом?",
-        "a": "Она получена честным способом: это доля членов ансамбля, у которых в этом месте выпадает день с осадками. Вероятность 70% означает, что осадки идут примерно у 7 из 10 членов — прямая мера согласия моделей, а не ответ «да/нет» одного прогона. Рядом показана медиана ожидаемых осадков."
+        "a": "Она получена честным способом: это доля членов ансамбля, у которых в этом месте выпадает день с осадками. Вероятность 70 % означает, что осадки идут примерно у 7 из 10 членов — прямая мера согласия моделей, а не ответ «да/нет» одного прогона. Рядом показана медиана ожидаемых осадков."
       }
     ]
   },
@@ -262,7 +262,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Чи збігається ймовірність опадів зі звичайним прогнозом?",
-        "a": "Вона отримана чесним способом: це частка членів ансамблю, у яких у цьому місці випадає день з опадами. Ймовірність 70% означає, що опади йдуть приблизно у 7 з 10 членів — пряма міра узгодженості моделей, а не відповідь «так/ні» одного прогону. Поряд показано медіану очікуваних опадів."
+        "a": "Вона отримана чесним способом: це частка членів ансамблю, у яких у цьому місці випадає день з опадами. Ймовірність 70 % означає, що опади йдуть приблизно у 7 з 10 членів — пряма міра узгодженості моделей, а не відповідь «так/ні» одного прогону. Поряд показано медіану очікуваних опадів."
       }
     ]
   },
@@ -295,7 +295,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Este probabilitatea de ploaie aceeași ca la o prognoză normală?",
-        "a": "Este derivată în mod onest: proporția membrilor ansamblului care produc o zi ploioasă în acest loc. O probabilitate de 70% înseamnă că aproximativ 7 din 10 membri dau ploaie — o măsură directă a acordului modelelor, nu răspunsul da/nu al unei singure rulări. Precipitațiile mediane așteptate sunt afișate alături."
+        "a": "Este derivată în mod onest: proporția membrilor ansamblului care produc o zi ploioasă în acest loc. O probabilitate de 70 % înseamnă că aproximativ 7 din 10 membri dau ploaie — o măsură directă a acordului modelelor, nu răspunsul da/nu al unei singure rulări. Precipitațiile mediane așteptate sunt afișate alături."
       }
     ]
   },
@@ -328,7 +328,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Είναι η πιθανότητα βροχής η ίδια όπως σε μια κανονική πρόγνωση;",
-        "a": "Προκύπτει με τον έντιμο τρόπο: το ποσοστό των μελών του συνόλου που δίνουν βροχερή μέρα σε αυτή την τοποθεσία. Μια πιθανότητα 70% σημαίνει ότι περίπου 7 στα 10 μέλη δίνουν βροχή — ένα άμεσο μέτρο της συμφωνίας των μοντέλων, όχι το ναι/όχι μιας μεμονωμένης εκτέλεσης. Το διάμεσο αναμενόμενο ύψος βροχής εμφανίζεται δίπλα."
+        "a": "Προκύπτει με τον έντιμο τρόπο: το ποσοστό των μελών του συνόλου που δίνουν βροχερή μέρα σε αυτή την τοποθεσία. Μια πιθανότητα 70 % σημαίνει ότι περίπου 7 στα 10 μέλη δίνουν βροχή — ένα άμεσο μέτρο της συμφωνίας των μοντέλων, όχι το ναι/όχι μιας μεμονωμένης εκτέλεσης. Το διάμεσο αναμενόμενο ύψος βροχής εμφανίζεται δίπλα."
       }
     ]
   },
@@ -361,7 +361,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Je pravděpodobnost srážek stejná jako u běžné předpovědi?",
-        "a": "Je odvozena poctivě: je to podíl členů ansámblu, u nichž v daném místě vychází den se srážkami. Pravděpodobnost 70 % znamená, že prší zhruba u 7 z 10 členů – přímá míra shody modelů, nikoli odpověď „ano/ne“ jediného běhu. Vedle je zobrazen medián očekávaných srážek."
+        "a": "Je odvozena poctivě: je to podíl členů ansámblu, u nichž v daném místě vychází den se srážkami. Pravděpodobnost 70 % znamená, že prší zhruba u 7 z 10 členů – přímá míra shody modelů, nikoli odpověď „ano/ne“ jediného běhu. Vedle je zobrazen medián očekávaných srážek."
       }
     ]
   },
@@ -394,7 +394,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Je pravdepodobnosť zrážok rovnaká ako pri bežnej predpovedi?",
-        "a": "Je odvodená poctivo: je to podiel členov ansámblu, u ktorých v danom mieste vychádza deň so zrážkami. Pravdepodobnosť 70 % znamená, že prší zhruba u 7 z 10 členov – priama miera zhody modelov, nie odpoveď „áno/nie“ jediného behu. Vedľa je zobrazený medián očakávaných zrážok."
+        "a": "Je odvodená poctivo: je to podiel členov ansámblu, u ktorých v danom mieste vychádza deň so zrážkami. Pravdepodobnosť 70 % znamená, že prší zhruba u 7 z 10 členov – priama miera zhody modelov, nie odpoveď „áno/nie“ jediného behu. Vedľa je zobrazený medián očakávaných zrážok."
       }
     ]
   },
@@ -427,7 +427,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "A csapadékvalószínűség ugyanaz, mint egy normál előrejelzésen?",
-        "a": "Becsületes módon származtatjuk: azon ensemble tagok aránya, amelyek csapadékos napot adnak ezen a helyen. A 70%-os valószínűség azt jelenti, hogy nagyjából 10 tagból 7 ad esőt – a modellek egyetértésének közvetlen mértéke, nem egyetlen futtatás igen/nem válasza. A várható medián csapadék mellette látható."
+        "a": "Becsületes módon származtatjuk: azon ensemble tagok aránya, amelyek csapadékos napot adnak ezen a helyen. A 70 %-os valószínűség azt jelenti, hogy nagyjából 10 tagból 7 ad esőt – a modellek egyetértésének közvetlen mértéke, nem egyetlen futtatás igen/nem válasza. A várható medián csapadék mellette látható."
       }
     ]
   },
@@ -460,7 +460,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Är regnsannolikheten densamma som på en vanlig prognos?",
-        "a": "Den härleds på det ärliga sättet: andelen ensemblemedlemmar som ger en regndag på den här platsen. En sannolikhet på 70 % betyder att ungefär 7 av 10 medlemmar ger regn – ett direkt mått på modellöverensstämmelse, inte en enda körnings ja/nej. Den förväntade mediannederbörden visas bredvid."
+        "a": "Den härleds på det ärliga sättet: andelen ensemblemedlemmar som ger en regndag på den här platsen. En sannolikhet på 70 % betyder att ungefär 7 av 10 medlemmar ger regn – ett direkt mått på modellöverensstämmelse, inte en enda körnings ja/nej. Den förväntade mediannederbörden visas bredvid."
       }
     ]
   },
@@ -493,7 +493,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Er regnsandsynligheden den samme som på en normal prognose?",
-        "a": "Den udledes på den ærlige måde: andelen af ensemblemedlemmer, der giver en regndag på dette sted. En sandsynlighed på 70 % betyder, at cirka 7 ud af 10 medlemmer giver regn – et direkte mål for modelenighed, ikke en enkelt kørsels ja/nej. Den forventede mediannedbør vises ved siden af."
+        "a": "Den udledes på den ærlige måde: andelen af ensemblemedlemmer, der giver en regndag på dette sted. En sandsynlighed på 70 % betyder, at cirka 7 ud af 10 medlemmer giver regn – et direkte mål for modelenighed, ikke en enkelt kørsels ja/nej. Den forventede mediannedbør vises ved siden af."
       }
     ]
   },
@@ -526,7 +526,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Onko sateen todennäköisyys sama kuin tavallisessa ennusteessa?",
-        "a": "Se johdetaan rehellisellä tavalla: niiden parvijäsenten osuutena, jotka tuottavat sadepäivän tässä paikassa. 70 %:n todennäköisyys tarkoittaa, että noin 7 jäsentä 10:stä tuottaa sadetta – suora mallien yksimielisyyden mittari, ei yhden ajon kyllä/ei. Odotettu sademäärän mediaani näytetään vieressä."
+        "a": "Se johdetaan rehellisellä tavalla: niiden parvijäsenten osuutena, jotka tuottavat sadepäivän tässä paikassa. 70 %:n todennäköisyys tarkoittaa, että noin 7 jäsentä 10:stä tuottaa sadetta – suora mallien yksimielisyyden mittari, ei yhden ajon kyllä/ei. Odotettu sademäärän mediaani näytetään vieressä."
       }
     ]
   },
@@ -559,7 +559,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Er nedbørssannsynligheten den samme som på en vanlig prognose?",
-        "a": "Den utledes på den ærlige måten: andelen ensemblemedlemmer som gir en nedbørsdag på dette stedet. En sannsynlighet på 70 % betyr at rundt 7 av 10 medlemmer gir nedbør – et direkte mål på modellenighet, ikke en enkelt kjørings ja/nei. Den forventede mediannedbøren vises ved siden av."
+        "a": "Den utledes på den ærlige måten: andelen ensemblemedlemmer som gir en nedbørsdag på dette stedet. En sannsynlighet på 70 % betyr at rundt 7 av 10 medlemmer gir nedbør – et direkte mål på modellenighet, ikke en enkelt kjørings ja/nei. Den forventede mediannedbøren vises ved siden av."
       }
     ]
   },
@@ -592,7 +592,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Същата ли е вероятността за валеж като при обикновена прогноза?",
-        "a": "Тя е изведена по честния начин: това е делът на членовете на ансамбъла, при които на това място се получава ден с валеж. Вероятност от 70% означава, че вали при приблизително 7 от 10 членове – пряка мярка за съгласието на моделите, а не отговор „да/не“ на едно изпълнение. До нея е показана медианата на очаквания валеж."
+        "a": "Тя е изведена по честния начин: това е делът на членовете на ансамбъла, при които на това място се получава ден с валеж. Вероятност от 70 % означава, че вали при приблизително 7 от 10 членове – пряка мярка за съгласието на моделите, а не отговор „да/не“ на едно изпълнение. До нея е показана медианата на очаквания валеж."
       }
     ]
   },
@@ -625,7 +625,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Je li vjerojatnost oborine ista kao u uobičajenoj prognozi?",
-        "a": "Izvedena je pošteno: to je udio članova ansambla kod kojih na ovom mjestu ispada kišni dan. Vjerojatnost od 70% znači da kiša pada kod otprilike 7 od 10 članova – izravna mjera slaganja modela, a ne odgovor „da/ne“ jednog prolaza. Uz nju je prikazan medijan očekivane oborine."
+        "a": "Izvedena je pošteno: to je udio članova ansambla kod kojih na ovom mjestu ispada kišni dan. Vjerojatnost od 70 % znači da kiša pada kod otprilike 7 od 10 članova – izravna mjera slaganja modela, a ne odgovor „da/ne“ jednog prolaza. Uz nju je prikazan medijan očekivane oborine."
       }
     ]
   },
@@ -658,7 +658,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Je verjetnost padavin enaka kot pri običajni napovedi?",
-        "a": "Izpeljana je pošteno: je delež članov ansambla, pri katerih na tem mestu nastopi dan s padavinami. Verjetnost 70 % pomeni, da dežuje pri približno 7 od 10 članov – neposredna mera ujemanja modelov, ne odgovor „da/ne“ enega samega zagona. Ob njej je prikazana mediana pričakovanih padavin."
+        "a": "Izpeljana je pošteno: je delež članov ansambla, pri katerih na tem mestu nastopi dan s padavinami. Verjetnost 70 % pomeni, da dežuje pri približno 7 od 10 članov – neposredna mera ujemanja modelov, ne odgovor „da/ne“ enega samega zagona. Ob njej je prikazana mediana pričakovanih padavin."
       }
     ]
   },
@@ -691,7 +691,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Ar lietaus tikimybė yra tokia pati kaip įprastoje prognozėje?",
-        "a": "Ji išvesta sąžiningu būdu: kaip ansamblio narių, prognozuojančių lietingą dieną šioje vietoje, dalis. 70 % tikimybė reiškia, kad maždaug 7 iš 10 narių prognozuoja lietų – tiesioginis modelių sutarimo matas, o ne vieno paleidimo taip/ne. Greta parodoma mediana tikėtinų kritulių."
+        "a": "Ji išvesta sąžiningu būdu: kaip ansamblio narių, prognozuojančių lietingą dieną šioje vietoje, dalis. 70 % tikimybė reiškia, kad maždaug 7 iš 10 narių prognozuoja lietų – tiesioginis modelių sutarimo matas, o ne vieno paleidimo taip/ne. Greta parodoma mediana tikėtinų kritulių."
       }
     ]
   },
@@ -724,7 +724,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Vai lietus varbūtība ir tāda pati kā parastā prognozē?",
-        "a": "Tā tiek atvasināta godīgā veidā: to ansambļa locekļu īpatsvars, kas dod lietainu dienu šajā vietā. 70% varbūtība nozīmē, ka aptuveni 7 no 10 locekļiem dod lietu – tiešs modeļu saskaņas mērs, nevis viena palaidiena jā/nē. Sagaidāmā nokrišņu mediāna ir parādīta blakus."
+        "a": "Tā tiek atvasināta godīgā veidā: to ansambļa locekļu īpatsvars, kas dod lietainu dienu šajā vietā. 70 % varbūtība nozīmē, ka aptuveni 7 no 10 locekļiem dod lietu – tiešs modeļu saskaņas mērs, nevis viena palaidiena jā/nē. Sagaidāmā nokrišņu mediāna ir parādīta blakus."
       }
     ]
   },
@@ -757,7 +757,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Kas saju tõenäosus on sama mis tavalisel prognoosil?",
-        "a": "See tuletatakse ausal viisil: nende ansambli liikmete osakaaluna, kes annavad selles kohas sajuse päeva. 70% tõenäosus tähendab, et ligikaudu 7 liiget 10-st annab vihma – mudelite üksmeele otsene mõõt, mitte üksikjooksu jah/ei. Oodatav mediaansademe hulk on näidatud kõrval."
+        "a": "See tuletatakse ausal viisil: nende ansambli liikmete osakaaluna, kes annavad selles kohas sajuse päeva. 70 % tõenäosus tähendab, et ligikaudu 7 liiget 10-st annab vihma – mudelite üksmeele otsene mõõt, mitte üksikjooksu jah/ei. Oodatav mediaansademe hulk on näidatud kõrval."
       }
     ]
   },
@@ -790,7 +790,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "La probabilitat de pluja és la mateixa que en una previsió normal?",
-        "a": "S'obté de la manera honesta: la proporció de membres de l'ensemble que produeixen un dia plujós en aquest lloc. Una probabilitat del 70% significa que aproximadament 7 de cada 10 membres donen pluja — una mesura directa de l'acord dels models, no el sí/no d'una única execució. La precipitació mediana esperada es mostra al costat."
+        "a": "S'obté de la manera honesta: la proporció de membres de l'ensemble que produeixen un dia plujós en aquest lloc. Una probabilitat del 70 % significa que aproximadament 7 de cada 10 membres donen pluja — una mesura directa de l'acord dels models, no el sí/no d'una única execució. La precipitació mediana esperada es mostra al costat."
       }
     ]
   },
@@ -823,7 +823,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Eru líkur á úrkomu þær sömu og á venjulegri spá?",
-        "a": "Þær eru leiddar á heiðarlegan hátt: hlutfall spástaka sem gefa úrkomudag á þessum stað. 70 % líkur þýða að um það bil 7 af hverjum 10 stökum gefa úrkomu – bein mæling á samræmi líkana, ekki já/nei einnar keyrslu. Væntanlegt miðgildi úrkomu er sýnt við hliðina."
+        "a": "Þær eru leiddar á heiðarlegan hátt: hlutfall spástaka sem gefa úrkomudag á þessum stað. 70 % líkur þýða að um það bil 7 af hverjum 10 stökum gefa úrkomu – bein mæling á samræmi líkana, ekki já/nei einnar keyrslu. Væntanlegt miðgildi úrkomu er sýnt við hliðina."
       }
     ]
   },
@@ -1054,7 +1054,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Xác suất mưa có giống như trong dự báo thông thường không?",
-        "a": "Nó được suy ra theo cách trung thực: tỷ lệ thành viên tổ hợp cho ra một ngày mưa tại địa điểm này. Xác suất 70% nghĩa là khoảng 7 trong 10 thành viên có mưa — một thước đo trực tiếp về mức đồng thuận của các mô hình, không phải câu có/không của một lần chạy. Trung vị lượng mưa dự kiến được hiển thị bên cạnh."
+        "a": "Nó được suy ra theo cách trung thực: tỷ lệ thành viên tổ hợp cho ra một ngày mưa tại địa điểm này. Xác suất 70 % nghĩa là khoảng 7 trong 10 thành viên có mưa — một thước đo trực tiếp về mức đồng thuận của các mô hình, không phải câu có/không của một lần chạy. Trung vị lượng mưa dự kiến được hiển thị bên cạnh."
       }
     ]
   }

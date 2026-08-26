@@ -89,7 +89,7 @@
  },
  "mugginess": {
   "q1": "Čo meria rebríček {topic}?",
-  "a1": "Rosný bod v °C, nie relatívnu vlhkosť – a na tomto rozdiele stránka stojí. Relatívna vlhkosť je pomer, ktorý v noci rastie už len preto, že vzduch chladne; 90 % za úsvitu môže byť úplne príjemných. Rosný bod meria, koľko vody vzduch skutočne drží: nad zhruba 20 °C začne byť dusno, nech teplomer hovorí čokoľvek.",
+  "a1": "Rosný bod v °C, nie relatívnu vlhkosť – a na tomto rozdiele stránka stojí. Relatívna vlhkosť je pomer, ktorý v noci rastie už len preto, že vzduch chladne; 90 % za úsvitu môže byť úplne príjemných. Rosný bod meria, koľko vody vzduch skutočne drží: nad zhruba 20 °C začne byť dusno, nech teplomer hovorí čokoľvek.",
   "q2": "Ako často sa {topic} mení?",
   "a2": "Každú hodinu. Rosný bod je počas dňa oveľa stálejší než relatívna vlhkosť, takže tento rebríček skôr plynie, než skáče: mení sa, keď sa mení vzduchová hmota, typicky s frontom alebo morským vánkom, a nie jednoducho preto, že zapadlo slnko.",
   "q3": "Odkiaľ pochádza rosný bod za {topic}?",

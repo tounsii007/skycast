@@ -5971,7 +5971,7 @@ export const SURFSPOT_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "Michoacán left point": "Michoacán sol noktası",
     "Guanacaste beachbreak": "Guanacaste kum dalgası",
     "South-Pacific beachbreak": "Güney Pasifik kum dalgası",
-    "Historic Peruvian point": "Tarihi Peru noktası",
+    "Historic Peruvian point": "Tarihî Peru noktası",
     "Peruvian big-wave reef": "Peru dev dalga resifi",
     "Santa Catarina beaches": "Santa Catarina sahilleri",
     "Sydney contest beach": "Sydney yarışma sahili",

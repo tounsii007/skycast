@@ -71,7 +71,7 @@
     },
     "humidHeat": {
       "label": "Hitaálagsdagar",
-      "sub": "≥ 30 °C við ≥ 60 % raka"
+      "sub": "≥ 30 °C við ≥ 60 % raka"
     },
     "aridity": {
       "label": "Vatnsjöfnuður",

@@ -89,7 +89,7 @@
  },
  "mugginess": {
   "q1": "¿Qué mide la clasificación de {topic}?",
-  "a1": "El punto de rocío en °C, no la humedad relativa — y en esa diferencia se juega la página. La humedad relativa es una razón que sube de noche simplemente porque el aire se enfría; un 90 % al amanecer puede resultar perfectamente cómodo. El punto de rocío mide cuánta agua contiene el aire de verdad: por encima de unos 20 °C resulta agobiante diga lo que diga el termómetro.",
+  "a1": "El punto de rocío en °C, no la humedad relativa — y en esa diferencia se juega la página. La humedad relativa es una razón que sube de noche simplemente porque el aire se enfría; un 90 % al amanecer puede resultar perfectamente cómodo. El punto de rocío mide cuánta agua contiene el aire de verdad: por encima de unos 20 °C resulta agobiante diga lo que diga el termómetro.",
   "q2": "¿Con qué frecuencia cambia {topic}?",
   "a2": "Cada hora. El punto de rocío es mucho más estable a lo largo del día que la humedad relativa, así que esta clasificación deriva en vez de dar saltos: cambia cuando cambia la masa de aire, normalmente al llegar un frente o una brisa marina, y no simplemente porque se haya puesto el sol.",
   "q3": "¿De dónde sale el punto de rocío de {topic}?",

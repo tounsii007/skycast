@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { speedUnit } from "@/lib/units";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Mountain, Snowflake, Thermometer, TrendingUp, Wind } from "lucide-react";
@@ -136,7 +137,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
     { label: t("freshSnow7d"), value: `${snow.freshSnow7dCm} cm`, icon: <Snowflake className="size-3.5" aria-hidden="true" />, accent: "#7cc5ff", tip: t("tipFresh") },
     { label: t("dayNightTemp"), value: `${round(snow.tempMax)}° / ${round(snow.tempMin)}°`, icon: <Thermometer className="size-3.5" aria-hidden="true" />, accent: ACCENTS.hot, tip: t("tipTemp") },
     { label: t("snowLine"), value: snow.freezingLevelM != null ? `${snow.freezingLevelM} m` : "—", icon: <Mountain className="size-3.5" aria-hidden="true" />, accent: ACCENTS.teal, tip: t("tipSnowLine") },
-    { label: t("wind"), value: `${snow.windSpeed} km/h${snow.windGustMax ? ` · ${t("gustSuffix", { n: snow.windGustMax })}` : ""}`, icon: <Wind className="size-3.5" aria-hidden="true" />, accent: ACCENTS.info, tip: t("tipWind") },
+    { label: t("wind"), value: `${snow.windSpeed} ${speedUnit("metric", lang)}${snow.windGustMax ? ` · ${t("gustSuffix", { n: snow.windGustMax })}` : ""}`, icon: <Wind className="size-3.5" aria-hidden="true" />, accent: ACCENTS.info, tip: t("tipWind") },
     { label: t("conditions"), value: cond, icon: <TrendingUp className="size-3.5" aria-hidden="true" />, accent: ACCENTS.mod },
   ];
 

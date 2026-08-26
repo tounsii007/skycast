@@ -8,10 +8,68 @@ import { stableCalendarTag, clockOptions } from "./intl-cache";
 const AQI_COLORS = ["#38e08a", "#ffd24c", "#ff9f43", "#ff5d6c", "#b06cff", "#d96073"];
 const UV_COLORS = ["#38e08a", "#ffd24c", "#ff9f43", "#ff5d6c", "#b06cff"];
 
-export function unitsFor(system: UnitSystem): Units {
+/**
+ * Metric unit LABELS per language.
+ *
+ * The prose is already native — a Russian summary says "15 км/ч", a Danish one
+ * "15 km/t" — so a measurement chip rendering "15 km/h" right above it breaks the
+ * page in two. Every entry below is read OFF the reviewed corpus rather than
+ * invented; the counts are the house form against the outliers at the time of
+ * writing (units survey, v1.23.17):
+ *
+ *   ru  км/ч 47:0   uk  км/год 47:0   bg  км/ч 44:3
+ *   da  km/t 27:19  nb  km/t   29:18  is  km/klst 32:15
+ *
+ * A language ABSENT here writes the SI symbol, and that is a positive finding, not
+ * a gap: el reads km/h 40:7 over χλμ/ώρα, nl 46:1 over km/u, ar 46:0 for speed, fa
+ * 32:11 for mm/cm. Do not add a language on the strength of a dictionary — add it
+ * when its own prose votes for it, and fix the prose outliers in the same pass.
+ *
+ * Imperial stays Latin (mph / in / mi) in every language: it is an anglophone
+ * system and the corpus carries no native spelling of it to read off.
+ */
+const METRIC_UNIT_LABELS: Record<string, { speed?: string; distance?: string; precip?: string; snow?: string }> = {
+  ru: { speed: "км/ч", distance: "км", precip: "мм", snow: "см" },
+  uk: { speed: "км/год", distance: "км", precip: "мм", snow: "см" },
+  bg: { speed: "км/ч", distance: "км", precip: "мм", snow: "см" },
+  da: { speed: "km/t" },
+  nb: { speed: "km/t" },
+  is: { speed: "km/klst" },
+};
+
+/** Accepts a bare code ("ru") or a BCP-47 tag ("ru-RU") — both name one language. */
+function langKey(lang?: string): string {
+  return lang ? lang.slice(0, 2).toLowerCase() : "";
+}
+
+/** Metric speed label ("km/h", "км/ч", "km/t"); imperial is always "mph". */
+export function speedUnit(system: UnitSystem, lang?: string): string {
+  if (system === "imperial") return "mph";
+  return METRIC_UNIT_LABELS[langKey(lang)]?.speed ?? "km/h";
+}
+
+/** Metric distance label ("km", "км"); imperial is always "mi". */
+export function distanceUnit(system: UnitSystem, lang?: string): string {
+  if (system === "imperial") return "mi";
+  return METRIC_UNIT_LABELS[langKey(lang)]?.distance ?? "km";
+}
+
+/** Metric precipitation label ("mm", "мм"); imperial is always "in". */
+export function precipUnit(system: UnitSystem, lang?: string): string {
+  if (system === "imperial") return "in";
+  return METRIC_UNIT_LABELS[langKey(lang)]?.precip ?? "mm";
+}
+
+/** Metric snow-depth label ("cm", "см"); imperial is always "in". */
+export function snowUnit(system: UnitSystem, lang?: string): string {
+  if (system === "imperial") return "in";
+  return METRIC_UNIT_LABELS[langKey(lang)]?.snow ?? "cm";
+}
+
+export function unitsFor(system: UnitSystem, lang?: string): Units {
   return system === "imperial"
     ? { system, temp: "°F", speed: "mph", distance: "mi" }
-    : { system, temp: "°C", speed: "km/h", distance: "km" };
+    : { system, temp: "°C", speed: speedUnit(system, lang), distance: distanceUnit(system, lang) };
 }
 
 export function toTemp(celsius: number, system: UnitSystem): number {
@@ -31,8 +89,11 @@ export function toPrecip(mm: number, system: UnitSystem): number {
   return system === "imperial" ? mm * 0.0393701 : mm;
 }
 
-/** Localised precipitation amount WITH its unit label ("12 mm" / "0.5 in").
- *  Imperial gets 2 decimals (inches are small); metric uses `maxFrac`. */
+/** Localised precipitation amount WITH its unit label ("12 mm" / "12 мм" / "0.5 in").
+ *  Imperial gets 2 decimals (inches are small); metric uses `maxFrac`.
+ *  `tag` doubles as the language for the unit label — a caller that already passes
+ *  it for the digits gets the localized label for free, and one that omits it keeps
+ *  the SI symbol, which is exactly the old behaviour. */
 export function fmtPrecip(mm: number, system: UnitSystem, tag?: string, maxFrac = 1): string {
   if (system === "imperial") {
     const v = Math.round(mm * 0.0393701 * 100) / 100;
@@ -40,7 +101,7 @@ export function fmtPrecip(mm: number, system: UnitSystem, tag?: string, maxFrac 
   }
   const p = 10 ** maxFrac;
   const v = Math.round(mm * p) / p;
-  return `${tag ? fmtNum(v, tag, { maximumFractionDigits: maxFrac }) : v} mm`;
+  return `${tag ? fmtNum(v, tag, { maximumFractionDigits: maxFrac }) : v} ${precipUnit(system, tag)}`;
 }
 
 // Intl.NumberFormat construction is expensive, so cache one formatter per

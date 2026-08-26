@@ -89,7 +89,7 @@
  },
  "mugginess": {
   "q1": "Wat meet de ranglijst van {topic}?",
-  "a1": "Het dauwpunt in °C, niet de relatieve vochtigheid – en op dat verschil draait de pagina. Relatieve vochtigheid is een verhouding die 's nachts al stijgt simpelweg omdat de lucht afkoelt; 90 % bij zonsopgang kan volmaakt aangenaam zijn. Het dauwpunt meet hoeveel water de lucht werkelijk vasthoudt: boven ongeveer 20 °C voelt het benauwd, wat de thermometer ook zegt.",
+  "a1": "Het dauwpunt in °C, niet de relatieve vochtigheid – en op dat verschil draait de pagina. Relatieve vochtigheid is een verhouding die 's nachts al stijgt simpelweg omdat de lucht afkoelt; 90 % bij zonsopgang kan volmaakt aangenaam zijn. Het dauwpunt meet hoeveel water de lucht werkelijk vasthoudt: boven ongeveer 20 °C voelt het benauwd, wat de thermometer ook zegt.",
   "q2": "Hoe vaak verandert {topic}?",
   "a2": "Elk uur. Het dauwpunt is over een dag veel stabieler dan de relatieve vochtigheid, waardoor deze ranglijst schuift in plaats van springt – ze verandert wanneer de luchtmassa verandert, doorgaans bij een front of een zeewind, en niet simpelweg omdat de zon onder is.",
   "q3": "Waar komt het dauwpunt achter {topic} vandaan?",

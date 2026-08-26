@@ -89,7 +89,7 @@
  },
  "mugginess": {
   "q1": "O que mede o ranking de {topic}?",
-  "a1": "O ponto de orvalho em °C, e não a humidade relativa — é nessa diferença que assenta a página. A humidade relativa é um rácio que sobe de noite só porque o ar arrefece; 90 % ao amanhecer podem ser perfeitamente confortáveis. O ponto de orvalho mede quanta água o ar contém de facto: acima de cerca de 20 °C torna-se abafado diga o que disser o termómetro.",
+  "a1": "O ponto de orvalho em °C, e não a humidade relativa — é nessa diferença que assenta a página. A humidade relativa é um rácio que sobe de noite só porque o ar arrefece; 90 % ao amanhecer podem ser perfeitamente confortáveis. O ponto de orvalho mede quanta água o ar contém de facto: acima de cerca de 20 °C torna-se abafado diga o que disser o termómetro.",
   "q2": "Com que frequência muda {topic}?",
   "a2": "De hora a hora. O ponto de orvalho é bem mais estável ao longo de um dia do que a humidade relativa, pelo que este ranking deriva em vez de saltar: muda quando muda a massa de ar, tipicamente com a chegada de uma frente ou de uma brisa marítima, e não simplesmente porque o sol se pôs.",
   "q3": "De onde vem o ponto de orvalho por trás de {topic}?",

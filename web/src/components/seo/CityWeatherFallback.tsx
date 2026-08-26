@@ -14,7 +14,7 @@ import { RefreshCw } from "lucide-react";
 import { getForecast } from "@/lib/open-meteo";
 import type { Forecast } from "@/lib/types";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
-import { compass, fmtNum, tempColor, fmtZoned, localizeDigits } from "@/lib/units";
+import { compass, fmtNum, fmtZoned, localizeDigits, speedUnit, tempColor } from "@/lib/units";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { CityHourly } from "@/app/(en)/weather/[...slug]/CityHourly";
 import { Cloud, Droplets, Eye, Gauge, SunMedium, Thermometer, Wind } from "lucide-react";
@@ -122,7 +122,7 @@ export function CityWeatherFallback({
   const today = fc.daily[0];
   const startIdx = Math.max(0, fc.hourly.findIndex((h) => h.time >= c.time));
   const hours = fc.hourly.slice(startIdx, startIdx + 24);
-  const kmh = lang === "nl" ? "km/u" : "km/h";
+  const kmh = speedUnit("metric", lang);
   const feels =
     Number.isFinite(c.apparentTemperature) && Math.abs(c.apparentTemperature - c.temperature) >= 1
       ? c.apparentTemperature

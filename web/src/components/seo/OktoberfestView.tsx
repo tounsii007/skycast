@@ -13,7 +13,7 @@ import { useLocale } from "@/lib/i18n";
 import { localePath } from "@/lib/seo-url";
 import { useLocation } from "@/lib/location-context";
 import { dtf } from "@/lib/intl-cache";
-import { fmtNum, fmtSpeed, fmtTemp, compass } from "@/lib/units";
+import { compass, fmtNum, fmtSpeed, fmtTemp, speedUnit } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition, weatherKind, kindAccent } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -236,7 +236,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
               [Sun, t("okt.avgHigh"), avgMax != null ? fmtTemp(avgMax, units, true, tag) : "—"],
               [Moon, t("okt.avgLow"), avgMin != null ? fmtTemp(avgMin, units, true, tag) : "—"],
               [Droplets, t("okt.rainChance"), avgRainProb != null ? `${fmtNum(round(avgRainProb), tag)}%` : "—"],
-              [Wind, t("okt.avgWind"), avgWind != null ? `${fmtSpeed(avgWind, units, tag)} ${units === "imperial" ? "mph" : "km/h"}` : "—"],
+              [Wind, t("okt.avgWind"), avgWind != null ? `${fmtSpeed(avgWind, units, tag)} ${speedUnit(units, tag)}` : "—"],
             ] as const).map(([Icon, k, v]) => (
               <div key={k} className="inset-surface rounded-2xl px-3 py-2.5">
                 <dt className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-ink-dim">
@@ -388,7 +388,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                     <span className="inline-flex items-center gap-1" title={t("okt.metricGust")}>
                       <Wind className="size-3.5 text-brand" aria-hidden="true" />{t("okt.metricGust")}:{" "}
-                      <span className="tnum">{d.windGustMax != null ? `${fmtSpeed(d.windGustMax, units, tag)} ${units === "imperial" ? "mph" : "km/h"}` : "—"}</span>
+                      <span className="tnum">{d.windGustMax != null ? `${fmtSpeed(d.windGustMax, units, tag)} ${speedUnit(units, tag)}` : "—"}</span>
                     </span>
                     <span className="inline-flex items-center gap-1" title={t("okt.metricSun")}>
                       <Sun className="size-3.5 text-hot" aria-hidden="true" />{t("okt.metricSun")}:{" "}

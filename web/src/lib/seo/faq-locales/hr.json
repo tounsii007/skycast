@@ -89,7 +89,7 @@
  },
  "mugginess": {
   "q1": "Što mjeri ljestvica {topic}?",
-  "a1": "Rosište u °C, a ne relativnu vlagu – i na toj razlici stranica počiva. Relativna vlaga omjer je koji noću raste već samo zato što se zrak hladi; 90 % u zoru može biti posve ugodno. Rosište mjeri koliko vode zrak doista drži: iznad otprilike 20 °C postaje sparno, što god termometar govorio.",
+  "a1": "Rosište u °C, a ne relativnu vlagu – i na toj razlici stranica počiva. Relativna vlaga omjer je koji noću raste već samo zato što se zrak hladi; 90 % u zoru može biti posve ugodno. Rosište mjeri koliko vode zrak doista drži: iznad otprilike 20 °C postaje sparno, što god termometar govorio.",
   "q2": "Koliko se često {topic} mijenja?",
   "a2": "Svakoga sata. Rosište je kroz dan mnogo postojanije od relativne vlage, pa ova ljestvica prije klizi nego skače: mijenja se kada se promijeni zračna masa, obično s frontom ili morskim povjetarcem, a ne naprosto zato što je sunce zašlo.",
   "q3": "Odakle dolazi rosište iza {topic}?",

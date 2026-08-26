@@ -5,7 +5,7 @@ import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
 import { getDayHistoryCached } from "@/lib/seo/history-day-server";
 import { classifyHistoryDate } from "@/lib/history-day";
 import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
-import { fmtNum } from "@/lib/units";
+import { fmtNum, speedUnit } from "@/lib/units";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import type { WeatherKind } from "@/lib/types";
 import { SITE_URL } from "@/lib/site";
@@ -144,7 +144,7 @@ export async function HistoryDateView({ city, date, lang }: { city: City; date: 
         highLabel={`${num(day.max)} °C`}
         lowLabel={`${num(day.min)} °C`}
         rainLabel={`${num(day.precip)} mm`}
-        windLabel={Number.isFinite(day.wind) ? `${num(day.wind)} km/h` : undefined}
+        windLabel={Number.isFinite(day.wind) ? `${num(day.wind)} ${speedUnit("metric", lang)}` : undefined}
         labels={{ high: s("dateHigh"), low: s("dateLow"), rain: s("dateRain"), wind: s("dateWind"), around: s("dateAround", { date: shortD(date, bcp) }) }}
         strip={day.strip.map((st) => ({ label: shortD(st.date, bcp), high: st.max, low: st.min, highLabel: `${num(st.max)}°`, focus: st.date === date }))}
       />

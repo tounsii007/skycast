@@ -16,7 +16,7 @@ import {
   type HazardKey,
   type Severe,
 } from "@/lib/severe";
-import { compass, fmtNum, fmtSpeed } from "@/lib/units";
+import { compass, fmtNum, fmtSpeed, speedUnit } from "@/lib/units";
 import type { UnitSystem } from "@/lib/types";
 import { ACCENTS, tint } from "@/lib/colors";
 import { cn } from "@/lib/cn";
@@ -73,7 +73,7 @@ function fmtRate(mmh: number, units: UnitSystem, tag: string): string {
 }
 /** Storm/steering speed in the user's unit system: km/h (metric) or mph (imperial). */
 function fmtWind(kmh: number, units: UnitSystem, tag: string): string {
-  return `${fmtSpeed(kmh, units, tag)} ${units === "imperial" ? "mph" : "km/h"}`;
+  return `${fmtSpeed(kmh, units, tag)} ${speedUnit(units, tag)}`;
 }
 
 export function SevereView() {
@@ -303,7 +303,7 @@ function PrecipNowcast({ sv, t, tag, units }: { sv: Severe; t: T; tag: string; u
           color={(v, i) => {
             const base = v <= 0 ? "rgba(120,150,210,0.18)" : v < 2.5 ? ACCENTS.info : v < 10 ? ACCENTS.warn : ACCENTS.bad;
             // Forecast (future) bars are muted so the observed past reads as real.
-            return i >= nc.nowIndex && v > 0 ? `color-mix(in srgb, ${base} 50%, transparent)` : base;
+            return i >= nc.nowIndex && v > 0 ? `color-mix(in srgb, ${base} 50 %, transparent)` : base;
           }}
           times={sv.nowcastTimes.map((x) => x.slice(11, 16))}
           height={72}
@@ -325,7 +325,7 @@ function PrecipNowcast({ sv, t, tag, units }: { sv: Severe; t: T; tag: string; u
         {nc.nowIndex > 0 && nc.nowIndex < nc.ratesMmH.length && (
           <div
             className="pointer-events-none absolute top-0 z-10 -translate-x-1/2"
-            style={{ left: `${(nc.nowIndex / nc.ratesMmH.length) * 100}%` }}
+            style={{ left: `${(nc.nowIndex / nc.ratesMmH.length) * 100} %` }}
             aria-hidden="true"
           >
             <div className="h-[72px] w-px bg-gradient-to-b from-ink/0 via-ink/50 to-ink/0" />

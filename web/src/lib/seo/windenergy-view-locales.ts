@@ -23,7 +23,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Qu'est-ce qu'un facteur de charge\u00a0?",
-        "a": "C'est la part de la puissance nominale d'une éolienne qu'elle produit réellement, compte tenu du vent. À 40 %, l'éolienne génère 40 % de son maximum. Il s'obtient en faisant passer le vent à hauteur de moyeu par une courbe de puissance générique\u00a0: en dessous de ~3 m/s il n'y a rien, la production monte fortement jusqu'à la puissance nominale vers ~12 m/s, et au-delà de ~25 m/s l'éolienne s'arrête pour se protéger."
+        "a": "C'est la part de la puissance nominale d'une éolienne qu'elle produit réellement, compte tenu du vent. À 40 %, l'éolienne génère 40 % de son maximum. Il s'obtient en faisant passer le vent à hauteur de moyeu par une courbe de puissance générique\u00a0: en dessous de ~3 m/s il n'y a rien, la production monte fortement jusqu'à la puissance nominale vers ~12 m/s, et au-delà de ~25 m/s l'éolienne s'arrête pour se protéger."
       },
       {
         "q": "Pourquoi utiliser le vent à 120 m plutôt qu'en surface\u00a0?",
@@ -56,7 +56,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "¿Qué es un factor de capacidad?",
-        "a": "Es la proporción de la potencia nominal de un aerogenerador que realmente produce, dado el viento. Al 40 %, el aerogenerador genera el 40 % de su máximo. Se obtiene haciendo pasar el viento a altura de buje por una curva de potencia genérica: por debajo de ~3 m/s no hay nada, la generación asciende con fuerza hasta la potencia nominal en torno a ~12 m/s, y por encima de ~25 m/s el aerogenerador se detiene para protegerse."
+        "a": "Es la proporción de la potencia nominal de un aerogenerador que realmente produce, dado el viento. Al 40 %, el aerogenerador genera el 40 % de su máximo. Se obtiene haciendo pasar el viento a altura de buje por una curva de potencia genérica: por debajo de ~3 m/s no hay nada, la generación asciende con fuerza hasta la potencia nominal en torno a ~12 m/s, y por encima de ~25 m/s el aerogenerador se detiene para protegerse."
       },
       {
         "q": "¿Por qué usar el viento a 120 m en lugar del de superficie?",
@@ -89,7 +89,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Che cos'è il fattore di capacità?",
-        "a": "È la quota della potenza nominale di un aerogeneratore che effettivamente produce, dato il vento. Al 40% l'aerogeneratore genera il 40% del suo massimo. Si ottiene facendo passare il vento all'altezza del mozzo attraverso una curva di potenza generica: sotto ~3 m/s non c'è nulla, la produzione sale ripidamente fino alla potenza nominale intorno ai ~12 m/s e oltre i ~25 m/s l'aerogeneratore si arresta per proteggersi."
+        "a": "È la quota della potenza nominale di un aerogeneratore che effettivamente produce, dato il vento. Al 40 % l'aerogeneratore genera il 40 % del suo massimo. Si ottiene facendo passare il vento all'altezza del mozzo attraverso una curva di potenza generica: sotto ~3 m/s non c'è nulla, la produzione sale ripidamente fino alla potenza nominale intorno ai ~12 m/s e oltre i ~25 m/s l'aerogeneratore si arresta per proteggersi."
       },
       {
         "q": "Perché usare il vento a 120 m anziché quello in superficie?",
@@ -122,7 +122,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "O que é um fator de capacidade?",
-        "a": "É a fração da potência nominal de uma turbina que ela efetivamente produz, dado o vento. A 40%, a turbina gera 40% do seu máximo. Obtém-se fazendo passar o vento à altura do cubo por uma curva de potência genérica: abaixo de ~3 m/s não há nada, a produção sobe acentuadamente até à potência nominal por volta dos ~12 m/s e, acima de ~25 m/s, a turbina para para se proteger."
+        "a": "É a fração da potência nominal de uma turbina que ela efetivamente produz, dado o vento. A 40 %, a turbina gera 40 % do seu máximo. Obtém-se fazendo passar o vento à altura do cubo por uma curva de potência genérica: abaixo de ~3 m/s não há nada, a produção sobe acentuadamente até à potência nominal por volta dos ~12 m/s e, acima de ~25 m/s, a turbina para para se proteger."
       },
       {
         "q": "Porquê usar o vento a 120 m em vez do vento à superfície?",
@@ -155,7 +155,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Wat is een capaciteitsfactor?",
-        "a": "Het is het aandeel van het nominale vermogen van een turbine dat deze bij de gegeven wind daadwerkelijk levert. Bij 40% wekt de turbine 40% van haar maximum op. Hij ontstaat door de wind op ashoogte door een generieke vermogenscurve te voeren: onder ~3 m/s is er niets, de opwekking stijgt steil tot het nominale vermogen bij ~12 m/s, en boven ~25 m/s valt de turbine stil om zichzelf te beschermen."
+        "a": "Het is het aandeel van het nominale vermogen van een turbine dat deze bij de gegeven wind daadwerkelijk levert. Bij 40 % wekt de turbine 40 % van haar maximum op. Hij ontstaat door de wind op ashoogte door een generieke vermogenscurve te voeren: onder ~3 m/s is er niets, de opwekking stijgt steil tot het nominale vermogen bij ~12 m/s, en boven ~25 m/s valt de turbine stil om zichzelf te beschermen."
       },
       {
         "q": "Waarom de wind op 120 m gebruiken in plaats van aan het grondniveau?",
@@ -188,7 +188,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Czym jest współczynnik wykorzystania mocy?",
-        "a": "To udział mocy znamionowej turbiny, jaki faktycznie wytwarza przy danym wietrze. Przy 40% turbina generuje 40% swojej maksymalnej mocy. Wynika on z przepuszczenia wiatru na wysokości piasty przez typową krzywą mocy: poniżej ~3 m/s nie ma nic, moc rośnie stromo do znamionowej przy ~12 m/s, a powyżej ~25 m/s turbina wyłącza się, aby się chronić."
+        "a": "To udział mocy znamionowej turbiny, jaki faktycznie wytwarza przy danym wietrze. Przy 40 % turbina generuje 40 % swojej maksymalnej mocy. Wynika on z przepuszczenia wiatru na wysokości piasty przez typową krzywą mocy: poniżej ~3 m/s nie ma nic, moc rośnie stromo do znamionowej przy ~12 m/s, a powyżej ~25 m/s turbina wyłącza się, aby się chronić."
       },
       {
         "q": "Dlaczego używa się wiatru na 120 m zamiast przy powierzchni?",
@@ -221,7 +221,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Что такое коэффициент использования мощности?",
-        "a": "Это доля номинальной мощности турбины, которую она фактически вырабатывает при данном ветре. При 40% турбина выдаёт 40% своего максимума. Он получается прогоном ветра на высоте ступицы через типовую кривую мощности: ниже ~3 м/с нет ничего, мощность круто растёт до номинальной при ~12 м/с, а выше ~25 м/с турбина отключается, чтобы защитить себя."
+        "a": "Это доля номинальной мощности турбины, которую она фактически вырабатывает при данном ветре. При 40 % турбина выдаёт 40 % своего максимума. Он получается прогоном ветра на высоте ступицы через типовую кривую мощности: ниже ~3 м/с нет ничего, мощность круто растёт до номинальной при ~12 м/с, а выше ~25 м/с турбина отключается, чтобы защитить себя."
       },
       {
         "q": "Почему используется ветер на 120 м, а не у поверхности?",
@@ -254,7 +254,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Що таке коефіцієнт використання потужності?",
-        "a": "Це частка номінальної потужності турбіни, яку вона фактично виробляє за даного вітру. За 40% турбіна видає 40% свого максимуму. Він отримується проганянням вітру на висоті маточини через типову криву потужності: нижче ~3 м/с немає нічого, потужність круто зростає до номінальної за ~12 м/с, а вище ~25 м/с турбіна вимикається, щоб захистити себе."
+        "a": "Це частка номінальної потужності турбіни, яку вона фактично виробляє за даного вітру. За 40 % турбіна видає 40 % свого максимуму. Він отримується проганянням вітру на висоті маточини через типову криву потужності: нижче ~3 м/с немає нічого, потужність круто зростає до номінальної за ~12 м/с, а вище ~25 м/с турбіна вимикається, щоб захистити себе."
       },
       {
         "q": "Чому використовується вітер на 120 м, а не біля поверхні?",
@@ -287,7 +287,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Ce este un factor de capacitate?",
-        "a": "Este cota din puterea nominală a unei turbine pe care aceasta o produce efectiv, în funcție de vânt. La 40%, turbina generează 40% din maximul său. Se obține trecând vântul de la înălțimea butucului printr-o curbă de putere generică: sub ~3 m/s nu există nimic, producția urcă abrupt până la puterea nominală în jur de ~12 m/s, iar peste ~25 m/s turbina se oprește pentru a se proteja."
+        "a": "Este cota din puterea nominală a unei turbine pe care aceasta o produce efectiv, în funcție de vânt. La 40 %, turbina generează 40 % din maximul său. Se obține trecând vântul de la înălțimea butucului printr-o curbă de putere generică: sub ~3 m/s nu există nimic, producția urcă abrupt până la puterea nominală în jur de ~12 m/s, iar peste ~25 m/s turbina se oprește pentru a se proteja."
       },
       {
         "q": "De ce să folosim vântul la 120 m în loc de cel de la suprafață?",
@@ -320,7 +320,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Τι είναι ο συντελεστής δυναμικότητας;",
-        "a": "Είναι το ποσοστό της ονομαστικής ισχύος μιας ανεμογεννήτριας που πράγματι παράγει, με δεδομένο τον άνεμο. Στο 40% η ανεμογεννήτρια παράγει το 40% του μεγίστου της. Προκύπτει περνώντας τον άνεμο του ύψους πλήμνης μέσα από μια τυπική καμπύλη ισχύος: κάτω από ~3 m/s δεν υπάρχει τίποτα, η παραγωγή ανεβαίνει απότομα έως την ονομαστική ισχύ γύρω στα ~12 m/s, και πάνω από ~25 m/s η ανεμογεννήτρια σταματά για να προστατευθεί."
+        "a": "Είναι το ποσοστό της ονομαστικής ισχύος μιας ανεμογεννήτριας που πράγματι παράγει, με δεδομένο τον άνεμο. Στο 40 % η ανεμογεννήτρια παράγει το 40 % του μεγίστου της. Προκύπτει περνώντας τον άνεμο του ύψους πλήμνης μέσα από μια τυπική καμπύλη ισχύος: κάτω από ~3 m/s δεν υπάρχει τίποτα, η παραγωγή ανεβαίνει απότομα έως την ονομαστική ισχύ γύρω στα ~12 m/s, και πάνω από ~25 m/s η ανεμογεννήτρια σταματά για να προστατευθεί."
       },
       {
         "q": "Γιατί να χρησιμοποιείται ο άνεμος στα 120 m αντί για τον άνεμο στην επιφάνεια;",
@@ -353,7 +353,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Co je to kapacitní faktor?",
-        "a": "Je to podíl jmenovitého výkonu turbíny, který při daném větru skutečně vyrobí. Při 40 % turbína vyrábí 40 % svého maxima. Vzniká proháněním větru ve výšce náboje běžnou výkonovou křivkou: pod ~3 m/s není nic, výkon strmě roste k jmenovitému při ~12 m/s a nad ~25 m/s se turbína odstaví, aby se chránila."
+        "a": "Je to podíl jmenovitého výkonu turbíny, který při daném větru skutečně vyrobí. Při 40 % turbína vyrábí 40 % svého maxima. Vzniká proháněním větru ve výšce náboje běžnou výkonovou křivkou: pod ~3 m/s není nic, výkon strmě roste k jmenovitému při ~12 m/s a nad ~25 m/s se turbína odstaví, aby se chránila."
       },
       {
         "q": "Proč se používá vítr ve 120 m místo u povrchu?",
@@ -386,7 +386,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Čo je to kapacitný faktor?",
-        "a": "Je to podiel menovitého výkonu turbíny, ktorý pri danom vetre skutočne vyrobí. Pri 40 % turbína vyrába 40 % svojho maxima. Vzniká preháňaním vetra vo výške náboja bežnou výkonovou krivkou: pod ~3 m/s nie je nič, výkon strmo rastie k menovitému pri ~12 m/s a nad ~25 m/s sa turbína odstaví, aby sa chránila."
+        "a": "Je to podiel menovitého výkonu turbíny, ktorý pri danom vetre skutočne vyrobí. Pri 40 % turbína vyrába 40 % svojho maxima. Vzniká preháňaním vetra vo výške náboja bežnou výkonovou krivkou: pod ~3 m/s nie je nič, výkon strmo rastie k menovitému pri ~12 m/s a nad ~25 m/s sa turbína odstaví, aby sa chránila."
       },
       {
         "q": "Prečo sa používa vietor v 120 m namiesto pri povrchu?",
@@ -419,7 +419,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Mi az a kapacitástényező?",
-        "a": "Ez a turbina névleges teljesítményének azon hányada, amelyet az adott szélnél valójában termel. 40%-nál a turbina a maximumának 40%-át termeli. Úgy adódik, hogy az agymagasságú szelet egy általános teljesítménygörbén futtatjuk át: ~3 m/s alatt semmi, a teljesítmény meredeken emelkedik a névleges értékig ~12 m/s-nál, és ~25 m/s felett a turbina leáll, hogy megvédje magát."
+        "a": "Ez a turbina névleges teljesítményének azon hányada, amelyet az adott szélnél valójában termel. 40 %-nál a turbina a maximumának 40 %-át termeli. Úgy adódik, hogy az agymagasságú szelet egy általános teljesítménygörbén futtatjuk át: ~3 m/s alatt semmi, a teljesítmény meredeken emelkedik a névleges értékig ~12 m/s-nál, és ~25 m/s felett a turbina leáll, hogy megvédje magát."
       },
       {
         "q": "Miért a 120 m-es szelet használjuk a felszín helyett?",
@@ -452,7 +452,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Vad är en kapacitetsfaktor?",
-        "a": "Det är den andel av en turbins märkeffekt som den faktiskt producerar, givet vinden. Vid 40 % genererar turbinen 40 % av sitt maximum. Den kommer från att köra vinden på navhöjd genom en generisk effektkurva: under ~3 m/s finns ingenting, effekten stiger brant till märkeffekt vid ~12 m/s, och över ~25 m/s stänger turbinen av sig själv för att skydda sig."
+        "a": "Det är den andel av en turbins märkeffekt som den faktiskt producerar, givet vinden. Vid 40 % genererar turbinen 40 % av sitt maximum. Den kommer från att köra vinden på navhöjd genom en generisk effektkurva: under ~3 m/s finns ingenting, effekten stiger brant till märkeffekt vid ~12 m/s, och över ~25 m/s stänger turbinen av sig själv för att skydda sig."
       },
       {
         "q": "Varför använda vinden på 120 m i stället för vid marken?",
@@ -485,7 +485,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Hvad er en kapacitetsfaktor?",
-        "a": "Det er den andel af en turbines mærkeeffekt, den faktisk producerer, givet vinden. Ved 40 % genererer turbinen 40 % af sit maksimum. Den fremkommer ved at køre vinden i navhøjde gennem en generisk effektkurve: under ~3 m/s er der intet, effekten stiger stejlt til mærkeeffekt ved ~12 m/s, og over ~25 m/s lukker turbinen ned for at beskytte sig selv."
+        "a": "Det er den andel af en turbines mærkeeffekt, den faktisk producerer, givet vinden. Ved 40 % genererer turbinen 40 % af sit maksimum. Den fremkommer ved at køre vinden i navhøjde gennem en generisk effektkurve: under ~3 m/s er der intet, effekten stiger stejlt til mærkeeffekt ved ~12 m/s, og over ~25 m/s lukker turbinen ned for at beskytte sig selv."
       },
       {
         "q": "Hvorfor bruge vinden i 120 m frem for ved jordoverfladen?",
@@ -518,7 +518,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Mikä on kapasiteettikerroin?",
-        "a": "Se on osuus turbiinin nimellistehosta, jonka se tosiasiassa tuottaa vallitsevalla tuulella. 40 %:ssa turbiini tuottaa 40 % maksimistaan. Se saadaan ajamalla napakorkeuden tuuli yleisen tehokäyrän läpi: alle ~3 m/s ei mitään, teho nousee jyrkästi nimellistehoon ~12 m/s:ssä, ja yli ~25 m/s turbiini pysähtyy suojatakseen itseään."
+        "a": "Se on osuus turbiinin nimellistehosta, jonka se tosiasiassa tuottaa vallitsevalla tuulella. 40 %:ssa turbiini tuottaa 40 % maksimistaan. Se saadaan ajamalla napakorkeuden tuuli yleisen tehokäyrän läpi: alle ~3 m/s ei mitään, teho nousee jyrkästi nimellistehoon ~12 m/s:ssä, ja yli ~25 m/s turbiini pysähtyy suojatakseen itseään."
       },
       {
         "q": "Miksi käyttää tuulta 120 m:ssä eikä maanpinnalla?",
@@ -551,7 +551,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Hva er en kapasitetsfaktor?",
-        "a": "Det er andelen av en turbins merkeeffekt den faktisk produserer, gitt vinden. Ved 40 % genererer turbinen 40 % av maksimum. Den kommer fra å kjøre vinden i navhøyde gjennom en generisk effektkurve: under ~3 m/s er det ingenting, effekten stiger bratt til merkeeffekt ved ~12 m/s, og over ~25 m/s stanser turbinen for å beskytte seg selv."
+        "a": "Det er andelen av en turbins merkeeffekt den faktisk produserer, gitt vinden. Ved 40 % genererer turbinen 40 % av maksimum. Den kommer fra å kjøre vinden i navhøyde gjennom en generisk effektkurve: under ~3 m/s er det ingenting, effekten stiger bratt til merkeeffekt ved ~12 m/s, og over ~25 m/s stanser turbinen for å beskytte seg selv."
       },
       {
         "q": "Hvorfor bruke vinden i 120 m i stedet for ved bakken?",
@@ -584,7 +584,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Какво е коефициент на използване на мощността?",
-        "a": "Това е делът от номиналната мощност на турбината, който тя действително произвежда при дадения вятър. При 40% турбината генерира 40% от максимума си. Той се получава чрез прекарване на вятъра на височина на главината през стандартна крива на мощността: под ~3 m/s няма нищо, мощността нараства стръмно до номиналната при ~12 m/s, а над ~25 m/s турбината спира, за да се предпази."
+        "a": "Това е делът от номиналната мощност на турбината, който тя действително произвежда при дадения вятър. При 40 % турбината генерира 40 % от максимума си. Той се получава чрез прекарване на вятъра на височина на главината през стандартна крива на мощността: под ~3 m/s няма нищо, мощността нараства стръмно до номиналната при ~12 m/s, а над ~25 m/s турбината спира, за да се предпази."
       },
       {
         "q": "Защо се използва вятърът на 120 m вместо при повърхността?",
@@ -617,7 +617,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Što je faktor kapaciteta?",
-        "a": "To je udio nazivne snage turbine koji ona stvarno proizvodi pri danom vjetru. Pri 40% turbina proizvodi 40% svog maksimuma. Dobiva se provlačenjem vjetra na visini glavčine kroz tipičnu krivulju snage: ispod ~3 m/s nema ničega, snaga strmo raste do nazivne pri ~12 m/s, a iznad ~25 m/s turbina se isključuje kako bi se zaštitila."
+        "a": "To je udio nazivne snage turbine koji ona stvarno proizvodi pri danom vjetru. Pri 40 % turbina proizvodi 40 % svog maksimuma. Dobiva se provlačenjem vjetra na visini glavčine kroz tipičnu krivulju snage: ispod ~3 m/s nema ničega, snaga strmo raste do nazivne pri ~12 m/s, a iznad ~25 m/s turbina se isključuje kako bi se zaštitila."
       },
       {
         "q": "Zašto se koristi vjetar na 120 m umjesto pri tlu?",
@@ -650,7 +650,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Kaj je faktor izkoriščenosti?",
-        "a": "To je delež nazivne moči turbine, ki ga ta pri danem vetru dejansko proizvede. Pri 40 % turbina proizvaja 40 % svojega maksimuma. Dobimo ga s pošiljanjem vetra na višini pesta skozi tipično krivuljo moči: pod ~3 m/s ni ničesar, moč strmo naraste do nazivne pri ~12 m/s, nad ~25 m/s pa se turbina zaustavi, da se zaščiti."
+        "a": "To je delež nazivne moči turbine, ki ga ta pri danem vetru dejansko proizvede. Pri 40 % turbina proizvaja 40 % svojega maksimuma. Dobimo ga s pošiljanjem vetra na višini pesta skozi tipično krivuljo moči: pod ~3 m/s ni ničesar, moč strmo naraste do nazivne pri ~12 m/s, nad ~25 m/s pa se turbina zaustavi, da se zaščiti."
       },
       {
         "q": "Zakaj se uporablja veter na 120 m namesto pri tleh?",
@@ -683,7 +683,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Kas yra apkrovos koeficientas?",
-        "a": "Tai vardinės turbinos galios dalis, kurią ji faktiškai pagamina esant tam tikram vėjui. Esant 40 % turbina gamina 40 % savo maksimalios galios. Jis gaunamas vėją stebulės aukštyje paleidžiant per tipinę galios kreivę: žemiau ~3 m/s – nieko, tada galia status kyla iki vardinės ties ~12 m/s, o virš ~25 m/s turbina išsijungia, kad apsisaugotų."
+        "a": "Tai vardinės turbinos galios dalis, kurią ji faktiškai pagamina esant tam tikram vėjui. Esant 40 % turbina gamina 40 % savo maksimalios galios. Jis gaunamas vėją stebulės aukštyje paleidžiant per tipinę galios kreivę: žemiau ~3 m/s – nieko, tada galia status kyla iki vardinės ties ~12 m/s, o virš ~25 m/s turbina išsijungia, kad apsisaugotų."
       },
       {
         "q": "Kodėl imamas vėjas 120 m aukštyje, o ne prie žemės?",
@@ -716,7 +716,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Kas ir jaudas koeficients?",
-        "a": "Tā ir daļa no turbīnas nominālās jaudas, ko tā faktiski saražo pie dotā vēja. Pie 40% turbīna saražo 40% no sava maksimuma. To iegūst, laižot rumbas augstuma vēju caur parastu jaudas līkni: zem ~3 m/s nav nekā, jauda strauji kāpj līdz nominālajai pie ~12 m/s, un virs ~25 m/s turbīna apstājas, lai sevi pasargātu."
+        "a": "Tā ir daļa no turbīnas nominālās jaudas, ko tā faktiski saražo pie dotā vēja. Pie 40 % turbīna saražo 40 % no sava maksimuma. To iegūst, laižot rumbas augstuma vēju caur parastu jaudas līkni: zem ~3 m/s nav nekā, jauda strauji kāpj līdz nominālajai pie ~12 m/s, un virs ~25 m/s turbīna apstājas, lai sevi pasargātu."
       },
       {
         "q": "Kāpēc izmantot vēju 120 m augstumā, nevis pie virsmas?",
@@ -749,7 +749,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Mis on võimsustegur?",
-        "a": "See on osa turbiini nimivõimsusest, mida ta antud tuulel tegelikult toodab. 40% juures toodab turbiin 40% oma maksimumist. See saadakse, lastes rummukõrguse tuule läbi üldise võimsuskõvera: alla ~3 m/s pole midagi, väljundvõimsus tõuseb järsult nimivõimsuseni ~12 m/s juures ja üle ~25 m/s seiskub turbiin enda kaitsmiseks."
+        "a": "See on osa turbiini nimivõimsusest, mida ta antud tuulel tegelikult toodab. 40 % juures toodab turbiin 40 % oma maksimumist. See saadakse, lastes rummukõrguse tuule läbi üldise võimsuskõvera: alla ~3 m/s pole midagi, väljundvõimsus tõuseb järsult nimivõimsuseni ~12 m/s juures ja üle ~25 m/s seiskub turbiin enda kaitsmiseks."
       },
       {
         "q": "Miks kasutada tuult 120 m kõrgusel, mitte maapinnal?",
@@ -782,7 +782,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Què és un factor de capacitat?",
-        "a": "És la proporció de la potència nominal d'un aerogenerador que realment produeix, tenint en compte el vent. Al 40%, l'aerogenerador genera el 40% del seu màxim. S'obté fent passar el vent a l'alçada de la boixa per una corba de potència genèrica: per sota de ~3 m/s no hi ha res, la generació puja amb força fins a la potència nominal cap als ~12 m/s i, per damunt de ~25 m/s, l'aerogenerador s'atura per protegir-se."
+        "a": "És la proporció de la potència nominal d'un aerogenerador que realment produeix, tenint en compte el vent. Al 40 %, l'aerogenerador genera el 40 % del seu màxim. S'obté fent passar el vent a l'alçada de la boixa per una corba de potència genèrica: per sota de ~3 m/s no hi ha res, la generació puja amb força fins a la potència nominal cap als ~12 m/s i, per damunt de ~25 m/s, l'aerogenerador s'atura per protegir-se."
       },
       {
         "q": "Per què usar el vent a 120 m en lloc del de superfície?",
@@ -815,7 +815,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Hvað er nýtingarstuðull?",
-        "a": "Það er hlutfallið af nafnafli vindmyllu sem hún framleiðir í raun, miðað við vindinn. Við 40% framleiðir vindmyllan 40% af hámarki sínu. Hann fæst með því að keyra nafhæðarvindinn í gegnum almennan aflferil: undir ~3 m/s er ekkert, aflið hækkar bratt upp í nafnafl við ~12 m/s, og yfir ~25 m/s stöðvast vindmyllan til að vernda sig."
+        "a": "Það er hlutfallið af nafnafli vindmyllu sem hún framleiðir í raun, miðað við vindinn. Við 40 % framleiðir vindmyllan 40 % af hámarki sínu. Hann fæst með því að keyra nafhæðarvindinn í gegnum almennan aflferil: undir ~3 m/s er ekkert, aflið hækkar bratt upp í nafnafl við ~12 m/s, og yfir ~25 m/s stöðvast vindmyllan til að vernda sig."
       },
       {
         "q": "Hvers vegna nota vindinn í 120 m frekar en við yfirborð?",
@@ -1046,7 +1046,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Hệ số công suất là gì?",
-        "a": "Đó là tỷ lệ công suất định mức mà một tuabin thực sự tạo ra ứng với gió hiện có. Ở mức 40%, tuabin đang phát 40% công suất tối đa. Nó được tính bằng cách đưa gió độ cao trục qua một đường cong công suất thông thường: dưới ~3 m/s thì không có gì, công suất tăng dốc đến định mức ở ~12 m/s, và trên ~25 m/s tuabin dừng lại để tự bảo vệ."
+        "a": "Đó là tỷ lệ công suất định mức mà một tuabin thực sự tạo ra ứng với gió hiện có. Ở mức 40 %, tuabin đang phát 40 % công suất tối đa. Nó được tính bằng cách đưa gió độ cao trục qua một đường cong công suất thông thường: dưới ~3 m/s thì không có gì, công suất tăng dốc đến định mức ở ~12 m/s, và trên ~25 m/s tuabin dừng lại để tự bảo vệ."
       },
       {
         "q": "Vì sao dùng gió ở 120 m thay vì ở mặt đất?",

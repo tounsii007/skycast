@@ -89,7 +89,7 @@
  },
  "mugginess": {
   "q1": "Ce măsoară clasamentul {topic}?",
-  "a1": "Punctul de rouă în °C, nu umiditatea relativă — și pe această deosebire stă pagina. Umiditatea relativă e un raport care urcă noaptea doar fiindcă aerul se răcește; 90 % în zori pot fi perfect plăcute. Punctul de rouă măsoară câtă apă ține aerul cu adevărat: peste circa 20 °C devine apăsător, orice ar spune termometrul.",
+  "a1": "Punctul de rouă în °C, nu umiditatea relativă — și pe această deosebire stă pagina. Umiditatea relativă e un raport care urcă noaptea doar fiindcă aerul se răcește; 90 % în zori pot fi perfect plăcute. Punctul de rouă măsoară câtă apă ține aerul cu adevărat: peste circa 20 °C devine apăsător, orice ar spune termometrul.",
   "q2": "Cât de des se schimbă {topic}?",
   "a2": "Din oră în oră. Punctul de rouă e mult mai așezat de-a lungul unei zile decât umiditatea relativă, așa că acest clasament derivă în loc să salte: se schimbă când se schimbă masa de aer, de obicei odată cu un front sau o briză de mare, și nu pur și simplu fiindcă a apus soarele.",
   "q3": "De unde vine punctul de rouă din spatele {topic}?",

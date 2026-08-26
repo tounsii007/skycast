@@ -89,7 +89,7 @@
  },
  "mugginess": {
   "q1": "Vad mäter listan över {topic}?",
-  "a1": "Daggpunkten i °C, inte den relativa luftfuktigheten – och på den skillnaden vilar sidan. Relativ fuktighet är ett förhållande som stiger på natten enbart för att luften kyls av; 90 % i gryningen kan vara fullkomligt behagligt. Daggpunkten mäter hur mycket vatten luften faktiskt håller: över ungefär 20 °C känns det tryckande, vad termometern än säger.",
+  "a1": "Daggpunkten i °C, inte den relativa luftfuktigheten – och på den skillnaden vilar sidan. Relativ fuktighet är ett förhållande som stiger på natten enbart för att luften kyls av; 90 % i gryningen kan vara fullkomligt behagligt. Daggpunkten mäter hur mycket vatten luften faktiskt håller: över ungefär 20 °C känns det tryckande, vad termometern än säger.",
   "q2": "Hur ofta ändras {topic}?",
   "a2": "Varje timme. Daggpunkten är långt jämnare över ett dygn än den relativa fuktigheten, så den här listan driver snarare än hoppar – den ändras när luftmassan byts, typiskt med en front eller en sjöbris, och inte bara för att solen gått ner.",
   "q3": "Varifrån kommer daggpunkten bakom {topic}?",

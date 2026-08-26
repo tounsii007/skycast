@@ -11,76 +11,76 @@ const Map<String, Map<String, String>> feedbackStrings = {
     "fb.community": "{p} % les trouvent justes",
   },
   "es": {
-    "fb.community": "El {p}% la ve acertada",
+    "fb.community": "El {p} % la ve acertada",
   },
   "it": {
-    "fb.community": "Il {p}% le trova giuste",
+    "fb.community": "Il {p} % le trova giuste",
   },
   "pt": {
-    "fb.community": "{p}% acham que está certa",
+    "fb.community": "{p} % acham que está certa",
   },
   "nl": {
-    "fb.community": "{p}% vindt het kloppen",
+    "fb.community": "{p} % vindt het kloppen",
   },
   "pl": {
-    "fb.community": "{p}% uważa ją za trafną",
+    "fb.community": "{p} % uważa ją za trafną",
   },
   "ru": {
-    "fb.community": "{p}% считают его точным",
+    "fb.community": "{p} % считают его точным",
   },
   "uk": {
-    "fb.community": "{p}% вважають його точним",
+    "fb.community": "{p} % вважають його точним",
   },
   "ro": {
-    "fb.community": "{p}% o consideră corectă",
+    "fb.community": "{p} % o consideră corectă",
   },
   "el": {
-    "fb.community": "Το {p}% τη βρίσκει σωστή",
+    "fb.community": "Το {p} % τη βρίσκει σωστή",
   },
   "cs": {
-    "fb.community": "{p}% ji považuje za přesnou",
+    "fb.community": "{p} % ji považuje za přesnou",
   },
   "sk": {
-    "fb.community": "{p}% ju považuje za presnú",
+    "fb.community": "{p} % ju považuje za presnú",
   },
   "hu": {
-    "fb.community": "{p}% szerint pontos",
+    "fb.community": "{p} % szerint pontos",
   },
   "sv": {
-    "fb.community": "{p}% tycker att den stämmer",
+    "fb.community": "{p} % tycker att den stämmer",
   },
   "da": {
-    "fb.community": "{p}% synes, den passer",
+    "fb.community": "{p} % synes, den passer",
   },
   "fi": {
-    "fb.community": "{p}% pitää sitä osuvana",
+    "fb.community": "{p} % pitää sitä osuvana",
   },
   "nb": {
-    "fb.community": "{p}% synes det stemmer",
+    "fb.community": "{p} % synes det stemmer",
   },
   "bg": {
-    "fb.community": "{p}% я смятат за точна",
+    "fb.community": "{p} % я смятат за точна",
   },
   "hr": {
-    "fb.community": "{p}% smatra je točnom",
+    "fb.community": "{p} % smatra je točnom",
   },
   "sl": {
-    "fb.community": "{p}% meni, da je točna",
+    "fb.community": "{p} % meni, da je točna",
   },
   "lt": {
-    "fb.community": "{p}% laiko ją tikslia",
+    "fb.community": "{p} % laiko ją tikslia",
   },
   "lv": {
-    "fb.community": "{p}% uzskata to par precīzu",
+    "fb.community": "{p} % uzskata to par precīzu",
   },
   "et": {
-    "fb.community": "{p}% peab seda täpseks",
+    "fb.community": "{p} % peab seda täpseks",
   },
   "ca": {
-    "fb.community": "El {p}% la troba encertada",
+    "fb.community": "El {p} % la troba encertada",
   },
   "is": {
-    "fb.community": "{p}% telja hana rétta",
+    "fb.community": "{p} % telja hana rétta",
   },
   "tr": {
     "fb.community": "%{p} doğru buluyor",
@@ -101,6 +101,6 @@ const Map<String, Map<String, String>> feedbackStrings = {
     "fb.community": "{p}%가 정확하다고 평가",
   },
   "vi": {
-    "fb.community": "{p}% cho là chính xác",
+    "fb.community": "{p} % cho là chính xác",
   },
 };
