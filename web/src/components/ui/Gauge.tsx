@@ -134,7 +134,16 @@ export function Gauge({
             <div className="tnum text-3xl font-semibold leading-none text-ink">{labelNode ?? label}</div>
           )}
           {sublabel && (
-            <div className="mt-1 text-xs font-medium" style={{ color }}>
+            // The sublabel sits BELOW the centre, where the ring's inner opening is a chord and
+            // not the full diameter — at 104px with a 9px ring there are only ~78px of clear
+            // space on that line. German "Ausgezeichnet" renders 83px at text-xs and crossed the
+            // arc on every outdoor card; English "Excellent" fit, which is why it survived review.
+            // Smaller type buys the margin (69px), and the width cap keeps a longer word in a
+            // future language from reaching the arc again — it wraps instead of overlapping.
+            <div
+              className="mx-auto mt-1 text-[10px] font-medium leading-tight [overflow-wrap:anywhere]"
+              style={{ color, maxWidth: Math.round(size * 0.7) }}
+            >
               {sublabel}
             </div>
           )}
