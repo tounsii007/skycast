@@ -725,13 +725,15 @@
   "context": "Niigata'daki Naeba'nın ormanları ve kayak pistleri arasına kurulan festival, dünyanın en güzel – ve en yağmurlu – festivallerinden biri sayılır; burada yağmurluk ve bot, sahne alacak isimler kadar önemlidir."
  },
  "full-force": {
-  "blurb": "Gräfenhainichen yakınındaki Ferropolis'te düzenlenen bir metal, hardcore ve punk festivali"
+  "blurb": "Gräfenhainichen yakınındaki Ferropolis'te düzenlenen bir metal, hardcore ve punk festivali",
+  "context": "Sular altında kalmış eski bir madenin yarımadasında, dev hurdaya çıkarılmış linyit ekskavatörlerinin sahnelerin üzerinde yükseldiği “City of Iron” müzesi Ferropolis'te düzenlenir."
  },
  "funchal-jazz-festival": {
   "blurb": "Madeira'da Funchal koyuna bakan Santa Catarina parkında düzenlenen bir caz festivali"
  },
  "fusion-festival": {
-  "blurb": "Lärz'deki eski bir havaalanında düzenlenen, ticarete sırtını dönmüş bir elektronik müzik ve sanat festivali"
+  "blurb": "Lärz'deki eski bir havaalanında düzenlenen, ticarete sırtını dönmüş bir elektronik müzik ve sanat festivali",
+  "context": "Mecklenburg'daki Lärz havaalanında düzenlenen festival, sponsorlardan ve basından bilinçli olarak kaçınır ve kendini tiyatro, sanat ve gün boyu süren dans pistlerinden oluşan bir “tatil komünizmi” olarak tanımlar."
  },
  "gala-festival": {
   "blurb": "Güney Londra'daki Peckham Rye Park'ta düzenlenen bir house ve disko festivali"
@@ -817,7 +819,8 @@
   "blurb": "İskoçya'nın üç günlük yılbaşı şenliği – meşaleli yürüyüş, sokak partisi ve Loony Dook"
  },
  "indian-wells-open": {
-  "blurb": "Indian Wells'te oynanan BNP Paribas Open – çölde tenis, sıcak günler ve soğuk geceler"
+  "blurb": "Indian Wells'te oynanan BNP Paribas Open – çölde tenis, sıcak günler ve soğuk geceler",
+  "context": "Her Mart ayında California'nın Coachella Valley bölgesindeki Indian Wells Tennis Garden'da düzenlenen turnuva, büyüklüğü nedeniyle sıklıkla “beşinci Grand Slam” olarak anılır."
  },
  "indianapolis-500": {
   "blurb": "“yarışın en büyük gösterisi” – Indianapolis Motor Speedway'de koşulan Indy 500"
@@ -845,6 +848,9 @@
  },
  "kongsberg-jazz": {
   "blurb": "eski gümüş madenciliği kasabası Kongsberg'de düzenlenen, köklü geçmişi olan bir caz festivali"
+ },
+ "ksour-festival-tataouine": {
+  "context": "Tunus'un güneyinin derinliklerindeki Tataouine bölgesinde düzenlenen festival, Star Wars'taki “Tatooine” adına ilham veren tepe üstü müstahkem tahıl ambarları (ksour) arasında Sahra ve Amazigh mirasını kutluyor."
  },
  "laneway-festival": {
   "context": "Şubat 2005’te Melbourne'ün merkezindeki dar bir servis sokağı olan Caledonian Lane'de başladı ve bu ölçeğe sığmaz oldu; Sidney ayağı o günden bu yana Rozelle'deki Sydney College of the Arts, the Domain ve Centennial Parklands gibi daha geniş açık alanlarda yapılıyor."
@@ -1141,6 +1147,9 @@
  },
  "paris-roubaix": {
   "blurb": "“Kuzeyin Cehennemi” – Roubaix Velodromu'na uzanan acımasız parke taşları, güne göre toz ya da çamur"
+ },
+ "parookaville": {
+  "context": "Weeze Havalimanı arazisi üzerine kurulan geçici “City of Dreams”, house ve EDM'in birden fazla sahnesinin yanı sıra kendi belediye başkanına, sokaklarına ve sahte kamu kurumlarına sahiptir."
  },
  "pori-jazz": {
   "blurb": "Avrupa'nın en tanınmış caz festivallerinden biri, Pori'deki Kirjurinluoto adasında"
@@ -1520,7 +1529,8 @@
   "blurb": "İsveç'in en eski kent festivali; Storsjön gölü kıyısındaki ada kenti Östersund'da"
  },
  "strade-bianche": {
-  "blurb": "Toskana'nın beyaz çakıl yolları; bitiş Siena'daki Piazza del Campo'da"
+  "blurb": "Toskana'nın beyaz çakıl yolları; bitiş Siena'daki Piazza del Campo'da",
+  "context": "İlk kez 2007'de koşulan görece genç bir yarış olup mart ayının başında, Siena kırsalının asfaltsız “sterrato” çakıl kesimleri boyunca, Piazza del Campo'daki bitişten önce gerçekleştirilir."
  },
  "strawberry-music-festival": {
   "blurb": "Modern Sky'ın Pekin, Şanghay ve başka şehirlerde düzenlediği büyük pop ve indie festivali",

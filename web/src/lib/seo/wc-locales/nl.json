@@ -827,8 +827,8 @@
     "title": "Hittegolf in China — Live temperaturen",
     "label": "China",
     "metaTitle": "Hittegolf in China — de heetste steden live",
-    "metaDesc": "Live hitteklassement voor China: de heetste steden van de 'ovensteden' in het Yangtze-bekken tot de Turpan-laagte, gerangschikt op temperatuur en elk uur bijgewerkt.",
-    "leadCity": "De heetste plek in China is nu {city} met {value} °C. Van de 'ovensteden' in het Yangtze-bekken tot de Turpan-laagte in Xinjiang zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "metaDesc": "Live hitteklassement voor China: de heetste steden van de “ovensteden” in het Yangtze-bekken tot de Turpan-laagte, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in China is nu {city} met {value} °C. Van de “ovensteden” in het Yangtze-bekken tot de Turpan-laagte in Xinjiang zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het nu het heetst in China — in het Yangtze-bekken of in de woestijn van Xinjiang? Zodra de metingen binnenkomen, rangschikt dit live klassement Chongqing, Wuhan, Xi'an, Turpan en meer op temperatuur."
   },
   "heatwave-colombia": {

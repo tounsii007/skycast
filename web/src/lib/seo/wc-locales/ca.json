@@ -827,8 +827,8 @@
     "title": "Onada de calor a la Xina — Temperatures en directe",
     "label": "Xina",
     "metaTitle": "Onada de calor a la Xina — les ciutats més caloroses en directe",
-    "metaDesc": "Rànquing de calor en directe de la Xina: les ciutats més caloroses, de les 'ciutats forn' de la conca del Iang-Tsé a la depressió de Turpan, ordenades per temperatura i actualitzades cada hora.",
-    "leadCity": "El punt més calorós de la Xina en aquest moment és {city}, amb {value} °C. De les 'ciutats forn' de la conca del Iang-Tsé fins a la depressió de Turpan, a Xinjiang, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "metaDesc": "Rànquing de calor en directe de la Xina: les ciutats més caloroses, de les «ciutats forn» de la conca del Iang-Tsé a la depressió de Turpan, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més calorós de la Xina en aquest moment és {city}, amb {value} °C. De les «ciutats forn» de la conca del Iang-Tsé fins a la depressió de Turpan, a Xinjiang, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor a la Xina ara mateix, a la conca del Iang-Tsé o al desert de Xinjiang? Quan arribin les lectures, aquest rànquing en directe ordenarà Chongqing, Wuhan, Xi'an, Turpan i més per temperatura."
   },
   "heatwave-colombia": {

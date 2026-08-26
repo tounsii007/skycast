@@ -2239,7 +2239,7 @@ export const BLURB_TR: Record<string, string> = {
   "Powder-white reef sand": "Toz beyazı resif kumu",
   "Powder-white south-island bay": "Toz beyazı güney adası körfezi",
   "Praslin granite icon": "Praslin granit ikonu",
-  "Pristine-reef 'sleeping lady'": "El değmemiş resif 'uyuyan hanım'",
+  "Pristine-reef 'sleeping lady'": "El değmemiş resif “uyuyan hanım”",
   "Private-curve resort sand": "Özel kavis tatil kumu",
   "Private-island resort sand": "Özel ada tatil kumu",
   "Private-island strand": "Özel ada sahili",

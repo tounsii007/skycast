@@ -819,8 +819,8 @@
     "title": "Ola de calor en China — Temperaturas en directo",
     "label": "China",
     "metaTitle": "Ola de calor en China — las ciudades más calurosas en directo",
-    "metaDesc": "Ranking de calor en directo para China: las ciudades más calurosas, desde las 'ciudades horno' de la cuenca del Yangtsé hasta la depresión de Turpan, ordenadas por temperatura y actualizadas cada hora.",
-    "leadCity": "El lugar más caluroso de China en este momento es {city}, con {value} °C. Desde las 'ciudades horno' de la cuenca del Yangtsé hasta la depresión de Turpan, en Sinkiang, este ranking en directo recoge las {count} ciudades más calurosas del país, con actualización horaria.",
+    "metaDesc": "Ranking de calor en directo para China: las ciudades más calurosas, desde las «ciudades horno» de la cuenca del Yangtsé hasta la depresión de Turpan, ordenadas por temperatura y actualizadas cada hora.",
+    "leadCity": "El lugar más caluroso de China en este momento es {city}, con {value} °C. Desde las «ciudades horno» de la cuenca del Yangtsé hasta la depresión de Turpan, en Sinkiang, este ranking en directo recoge las {count} ciudades más calurosas del país, con actualización horaria.",
     "leadEmpty": "¿Dónde hace más calor en China ahora mismo, en la cuenca del Yangtsé o en el desierto de Sinkiang? En cuanto lleguen los datos, este ranking en directo ordenará por temperatura a Chongqing, Wuhan, Xi'an, Turpan y muchas más."
   },
   "heatwave-colombia": {

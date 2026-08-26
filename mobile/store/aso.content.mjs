@@ -733,7 +733,7 @@ export const CONTENT = {
     features: [
       'Reaaliaikainen säätutka – animoitu sade, pilvet, lämpötila ja tuuli 8 karttatyylillä',
       'Tunti- ja 15 vrk ennuste – tarkka, hyperpaikallinen, tuntuu kuin -lämmöllä ja sateen todennäköisyydellä',
-      'Nowcast minuutilleen – «sade 12 min päästä» juuri siinä missä seisot',
+      'Nowcast minuutilleen – ”sade 12 min päästä” juuri siinä missä seisot',
       'Tekoälyn sääavustaja – kysy mitä tahansa ja saat selkeän vastauksen',
       'Ilmanlaatu ja siitepöly – EU-AQI, 24 tunnin trendi ja 4 päivän siitepölyennuste',
       'Rajuilmavaroitukset – viralliset varoitukset + älykkäät push-ilmoitukset',

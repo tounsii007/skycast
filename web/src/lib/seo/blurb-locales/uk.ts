@@ -1418,7 +1418,7 @@ const d: BlurbDict = {
   "Lagoon-side Simpson Bay strip": "Смуга Сімпсон-Бей біля лагуни",
   "Lagoon-side resort coast": "Курортне узбережжя біля лагуни",
   "Lagoon-side spit village": "Село на косі біля лагуни",
-  "Lagoon-snorkel 'The Rip'": "Снорклінг у лагуні 'The Rip'",
+  "Lagoon-snorkel 'The Rip'": "Снорклінг у лагуні «The Rip»",
   "Laguna resort coast": "Курортне узбережжя Лагуни",
   "Lahemaa-park bay": "Бухта парку Лахемаа",
   "Lahn cathedral town": "Соборне містечко на Лані",

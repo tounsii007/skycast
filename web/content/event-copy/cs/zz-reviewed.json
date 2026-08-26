@@ -57,6 +57,12 @@
   "blurb": "největší japonský festival pod širým nebem, v horách u lyžařského střediska Naeba – často deštivý",
   "context": "Koná se mezi lesy a sjezdovkami Naeby v prefektuře Niigata a proslul jako jeden z nejkrásnějších – a nejdeštivějších – festivalů světa, kde nepromokavé oblečení a holínky znamenají stejně jako program."
  },
+ "full-force": {
+  "context": "Koná se ve Ferropolis, muzeu „City of Iron“, kde se nad pódii tyčí obří vyřazená hnědouhelná rypadla, na poloostrově v zatopeném bývalém dole."
+ },
+ "fusion-festival": {
+  "context": "Pořádaný na letišti v Lärz v Meklenbursku se záměrně vyhýbá sponzorům a tisku a stylizuje se do „prázdninového komunismu“ divadla, umění a nepřetržitých tanečních parketů."
+ },
  "ghriba-pilgrimage-djerba": {
   "blurb": "každoroční židovská pouť k synagoze El Ghriba v Erriadhu na ostrově Džerba – jedna z nejstarších v Africe"
  },
@@ -105,6 +111,9 @@
  },
  "open-source-festival": {
   "context": "Obsazuje dostihové závodiště Grafenberg na východním okraji Düsseldorfu – jednodenní open-air představující každé léto začínající interprety indie, elektroniky a hip-hopu."
+ },
+ "parookaville": {
+  "context": "Postavené na pozemcích letiště Weeze má dočasné „City of Dreams“ vlastního starostu, ulice a napodobeniny městských institucí vedle několika pódií house a EDM."
  },
  "reveillon-rio": {
   "blurb": "silvestrovská oslava Réveillon na pláži Copacabana v Riu – jedna z největších novoročních oslav na světě"

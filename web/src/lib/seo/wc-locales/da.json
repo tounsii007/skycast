@@ -819,8 +819,8 @@
     "title": "Hedebølge i Kina — live-temperaturer",
     "label": "Kina",
     "metaTitle": "Hedebølge i Kina — de varmeste byer live",
-    "metaDesc": "Live-varmeranglisten for Kina: de hedeste byer fra Yangtze-bassinets 'ovnbyer' til Turpan-lavningen, sorteret efter temperatur og opdateret hver time.",
-    "leadCity": "Varmest i Kina lige nu er {city} med {value} °C. Fra Yangtze-bassinets 'ovnbyer' til Turpan-lavningen i Xinjiang oplister denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
+    "metaDesc": "Live-varmeranglisten for Kina: de hedeste byer fra Yangtze-bassinets „ovnbyer“ til Turpan-lavningen, sorteret efter temperatur og opdateret hver time.",
+    "leadCity": "Varmest i Kina lige nu er {city} med {value} °C. Fra Yangtze-bassinets „ovnbyer“ til Turpan-lavningen i Xinjiang oplister denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
     "leadEmpty": "Hvor er der varmest i Kina lige nu — i Yangtze-bassinet eller Xinjiangs ørken? Så snart målingerne kommer ind, sorterer denne live-rangliste Chongqing, Wuhan, Xi'an, Turpan og flere efter temperatur."
   },
   "heatwave-colombia": {

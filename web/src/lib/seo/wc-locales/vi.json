@@ -827,8 +827,8 @@
     "title": "Nắng nóng ở Trung Quốc — Nhiệt độ trực tiếp",
     "label": "Trung Quốc",
     "metaTitle": "Nắng nóng ở Trung Quốc — những thành phố nóng nhất trực tiếp",
-    "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Trung Quốc: các thành phố nóng nhất từ các 'thành phố lò lửa' ở lưu vực Trường Giang tới vùng trũng Turpan, sắp theo nhiệt độ và cập nhật mỗi giờ.",
-    "leadCity": "Nơi nóng nhất Trung Quốc hiện giờ là {city} với {value} °C. Từ các 'thành phố lò lửa' ở lưu vực Trường Giang tới vùng trũng Turpan ở Tân Cương, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
+    "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Trung Quốc: các thành phố nóng nhất từ các “thành phố lò lửa” ở lưu vực Trường Giang tới vùng trũng Turpan, sắp theo nhiệt độ và cập nhật mỗi giờ.",
+    "leadCity": "Nơi nóng nhất Trung Quốc hiện giờ là {city} với {value} °C. Từ các “thành phố lò lửa” ở lưu vực Trường Giang tới vùng trũng Turpan ở Tân Cương, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
     "leadEmpty": "Trung Quốc đang nóng nhất ở đâu — lưu vực Trường Giang hay sa mạc Tân Cương? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Trùng Khánh, Vũ Hán, Tây An, Turpan và nhiều nơi khác theo nhiệt độ."
   },
   "heatwave-colombia": {

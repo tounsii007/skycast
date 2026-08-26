@@ -1,11 +1,11 @@
 // AUTO-GENERATED — native pl travel-card taglines (blurbs). Keyed by the exact English
 // blurb. 3406 entries. Regenerate via scratchpad assemble_travel.py.
 export const BLURB_PL: Record<string, string> = {
-  "'Bitcoin Beach' surf town": "Surferskie miasteczko 'Bitcoin Beach'",
-  "'Crocodile' quiet shore": "Spokojny brzeg 'Crocodile'",
+  "'Bitcoin Beach' surf town": "Surferskie miasteczko „Bitcoin Beach”",
+  "'Crocodile' quiet shore": "Spokojny brzeg „Crocodile”",
   "'Endless-summer' surf point": "Surferski punkt niekończącego się lata",
   "'Go-slow' island beach": "Leniwa wyspiarska plaża",
-  "'Island of flowers' day trip": "Wycieczka na 'wyspę kwiatów'",
+  "'Island of flowers' day trip": "Wycieczka na „wyspę kwiatów”",
   "'Maldives of the Kingdom'": "Malediwy Królestwa",
   "'Queen of Goa beaches'": "Królowa plaż Goa",
   "18-km ancient sands": "18-kilometrowe odwieczne piaski",
@@ -539,7 +539,7 @@ export const BLURB_PL: Record<string, string> = {
   "Cable Beach": "Cable Beach",
   "Cabo de Gata coast": "Wybrzeże Cabo de Gata",
   "Cabot-Trail Cape-Breton cove": "Zatoczka Cape Breton przy Cabot Trail",
-  "Cagayan 'boracay of north'": "Cagayan, 'Boracay Północy'",
+  "Cagayan 'boracay of north'": "Cagayan, „Boracay Północy”",
   "Calabrian cliff sands": "Klifowe piaski Kalabrii",
   "Calanques city coast": "Miejskie wybrzeże Calanques",
   "Calanques coves": "Zatoczki Calanques",
@@ -705,7 +705,7 @@ export const BLURB_PL: Record<string, string> = {
   "Cleopatra Beach": "Plaża Kleopatry",
   "Cliff-and-cove Jebel Akhdar": "Jebel Akhdar z klifami i zatoczkami",
   "Cliff-and-forest isle": "Wysepka klifów i lasu",
-  "Cliff-backed 'French beach'": "'Francuska plaża' z klifami w tle",
+  "Cliff-backed 'French beach'": "„Francuska plaża” z klifami w tle",
   "Cliff-backed Atlantic strand": "Atlantycka plaża z klifami w tle",
   "Cliff-backed Bali surf": "Surfing Bali z klifami w tle",
   "Cliff-backed Ionian sand": "Joński piasek z klifami w tle",

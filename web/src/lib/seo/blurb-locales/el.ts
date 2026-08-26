@@ -671,7 +671,7 @@ const d: BlurbDict = {
   "Cleopatra Beach": "Παραλία Κλεοπάτρας",
   "Cliff-and-cove Jebel Akhdar": "Βράχια και όρμοι στο Τζέμπελ Αχντάρ",
   "Cliff-and-forest isle": "Νησί με βράχια και δάση",
-  "Cliff-backed 'French beach'": "'Γαλλική παραλία' με φόντο βράχια",
+  "Cliff-backed 'French beach'": "«Γαλλική παραλία» με φόντο βράχια",
   "Cliff-backed hidden cove": "Κρυφός όρμος με φόντο βράχια",
   "Cliff-cove Matrouh gem": "Στολίδι με βραχώδη όρμο στο Ματρούχ",
   "Cliff-cradled island cove": "Νησιωτικός όρμος αγκαλιασμένος από βράχια",

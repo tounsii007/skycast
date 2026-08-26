@@ -827,8 +827,8 @@
     "title": "Toplinski val u Kini — temperature uživo",
     "label": "Kina",
     "metaTitle": "Toplinski val u Kini — najtopliji gradovi uživo",
-    "metaDesc": "Ljestvica vrućine uživo za Kinu: najtopliji gradovi od 'gradova-peći' u bazenu Yangtzea do Turpanske depresije, poredani po temperaturi i osvježeni svakog sata.",
-    "leadCity": "Najtoplije mjesto u Kini trenutačno je {city} s {value} °C. Od 'gradova-peći' u bazenu Yangtzea do Turpanske depresije u Xinjiangu, ova ljestvica uživo prati {count} najtoplijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "metaDesc": "Ljestvica vrućine uživo za Kinu: najtopliji gradovi od „gradova-peći“ u bazenu Yangtzea do Turpanske depresije, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najtoplije mjesto u Kini trenutačno je {city} s {value} °C. Od „gradova-peći“ u bazenu Yangtzea do Turpanske depresije u Xinjiangu, ova ljestvica uživo prati {count} najtoplijih gradova u zemlji, uz osvježavanje svakog sata.",
     "leadEmpty": "Gdje je u Kini trenutačno najtoplije — u bazenu Yangtzea ili u pustinji Xinjianga? Čim stignu očitanja, ova ljestvica uživo slaže Chongqing, Wuhan, Xi'an, Turpan i druge gradove prema temperaturi."
   },
   "heatwave-colombia": {

@@ -827,8 +827,8 @@
     "title": "Vročinski val na Kitajskem — temperature v živo",
     "label": "Kitajska",
     "metaTitle": "Vročinski val na Kitajskem — najbolj vroča mesta v živo",
-    "metaDesc": "Živa lestvica vročine za Kitajsko: najbolj vroča mesta od 'mest pečic' v kotlini Jangceja do Turpanske kotline, razvrščena po temperaturi in posodobljena vsako uro.",
-    "leadCity": "Najbolj vroče je na Kitajskem trenutno v mestu {city}, kjer je {value} °C. Od 'mest pečic' v kotlini Jangceja do Turpanske kotline v Xinjiangu ta živa lestvica prikazuje {count} najbolj vročih mest v državi in se posodablja vsako uro.",
+    "metaDesc": "Živa lestvica vročine za Kitajsko: najbolj vroča mesta od „mest pečic“ v kotlini Jangceja do Turpanske kotline, razvrščena po temperaturi in posodobljena vsako uro.",
+    "leadCity": "Najbolj vroče je na Kitajskem trenutno v mestu {city}, kjer je {value} °C. Od „mest pečic“ v kotlini Jangceja do Turpanske kotline v Xinjiangu ta živa lestvica prikazuje {count} najbolj vročih mest v državi in se posodablja vsako uro.",
     "leadEmpty": "Kje je na Kitajskem trenutno najbolj vroče — v kotlini Jangceja ali v puščavi Xinjiang? Ko prispejo meritve, ta živa lestvica razvrsti Chongqing, Wuhan, Xi'an, Turpan in druga mesta po temperaturi."
   },
   "heatwave-colombia": {

@@ -459,7 +459,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
         "a": "Nej. Det är modellvägledning härledd från Open-Meteos prognosdata för att hjälpa dig förstå brandväderförhållanden. Officiella brandriskklassificeringar och eldningsförbud kommer från nationella myndigheter (till exempel en räddningstjänst eller skogsmyndighet) och har alltid företräde. Fatta aldrig beslut om säkerhet eller eldning enbart utifrån denna sida."
       },
       {
-        "q": "Varför spelar 'dagar sedan regn' så stor roll?",
+        "q": "Varför spelar ”dagar sedan regn” så stor roll?",
         "a": "Bränslefukten avgör om vegetationen antänds och bär elden vidare. En lång torrperiod torkar ut gräs, sly och förna oavsett dagens väder, så faran fortsätter att stiga även en lugn dag – vilket är varför poängen bär torkan i form av dagar sedan regn vidare genom prognosen."
       }
     ]
@@ -492,7 +492,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
         "a": "Nej. Det er modelvejledning afledt af Open-Meteos prognosedata for at hjælpe dig med at forstå brandvejrforhold. Officielle brandfarevurderinger og afbrændingsforbud kommer fra nationale myndigheder (for eksempel et beredskab eller en skovmyndighed) og har altid forrang. Træf aldrig beslutninger om sikkerhed eller afbrænding alene ud fra denne side."
       },
       {
-        "q": "Hvorfor betyder 'dage siden regn' så meget?",
+        "q": "Hvorfor betyder „dage siden regn“ så meget?",
         "a": "Brændselsfugten afgør, om vegetationen antændes og fører ilden videre. En lang tør periode udtørrer græs, krat og førne uanset dagens vejr, så faren bliver ved med at stige selv på en rolig dag – hvilket er grunden til, at scoren fører tørken i form af dage siden regn videre gennem udsigten."
       }
     ]
@@ -525,7 +525,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
         "a": "Ei. Se on Open-Meteon ennustetiedoista johdettu malliohjeistus, joka auttaa sinua ymmärtämään maastopalosään olosuhteita. Viralliset palovaaraluokitukset ja avotulen teon kiellot tulevat kansallisilta viranomaisilta (esimerkiksi pelastuslaitokselta tai metsäviranomaiselta) ja ovat aina ensisijaisia. Älä koskaan tee turvallisuutta tai avotulen tekoa koskevia päätöksiä pelkästään tämän sivun perusteella."
       },
       {
-        "q": "Miksi 'päiviä sateesta' on niin tärkeää?",
+        "q": "Miksi ”päiviä sateesta” on niin tärkeää?",
         "a": "Palavan aineksen kosteus ratkaisee, syttyykö kasvillisuus ja kantaako se paloa. Pitkä kuiva jakso kuivattaa ruohon, pensaikon ja karikkeen päivän säästä riippumatta, joten vaara jatkaa nousuaan jopa tyynenä päivänä – siksi pistemäärä kantaa sateesta kuluneiden päivien kuivuutta eteenpäin ennusteen läpi."
       }
     ]
@@ -558,7 +558,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
         "a": "Nei. Det er modellveiledning avledet fra Open-Meteos prognosedata for å hjelpe deg med å forstå brannværforhold. Offisielle brannfarevurderinger og bålforbud kommer fra nasjonale myndigheter (for eksempel et brannvesen eller en skogmyndighet) og har alltid forrang. Ta aldri beslutninger om sikkerhet eller bålbrenning ut fra denne siden alene."
       },
       {
-        "q": "Hvorfor betyr 'dager siden regn' så mye?",
+        "q": "Hvorfor betyr «dager siden regn» så mye?",
         "a": "Brenselfuktigheten avgjør om vegetasjonen antenner og fører ilden videre. En lang tørkeperiode tørker ut gress, kratt og strøfall uansett dagens vær, så faren fortsetter å stige selv på en rolig dag – som er grunnen til at scoren fører tørken i form av dager siden regn videre gjennom utsikten."
       }
     ]
@@ -723,7 +723,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
         "a": "Nē. Tā ir no Open-Meteo prognozes datiem atvasināta modeļa norāde, kas palīdz izprast ugunsbīstamos laikapstākļus. Oficiālos ugunsbīstamības novērtējumus un ugunskuru kurināšanas aizliegumus izdod valsts iestādes (piemēram, ugunsdzēsības dienests vai mežsaimniecības iestāde), un tiem vienmēr ir priekšroka. Nekad nepieņemiet lēmumus par drošību vai ugunskura kurināšanu, balstoties tikai uz šo lapu."
       },
       {
-        "q": "Kāpēc 'dienas kopš lietus' ir tik būtiskas?",
+        "q": "Kāpēc „dienas kopš lietus“ ir tik būtiskas?",
         "a": "Degmateriāla mitrums nosaka, vai veģetācija aizdegas un pārnes uguni. Ilgs sauss periods izžāvē zāli, krūmājus un nobiras neatkarīgi no dienas laikapstākļiem, tāpēc bīstamība turpina augt pat mierīgā dienā – tieši tāpēc rādītājs pārnes dienu kopš lietus sausumu uz priekšu cauri prognozei."
       }
     ]
@@ -756,7 +756,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
         "a": "Ei. See on Open-Meteo prognoosiandmetest tuletatud mudelipõhine juhis, mis aitab sul mõista tuleohtliku ilma tingimusi. Ametlikud tuleohu hinnangud ja tuletegemise keelud tulevad riiklikelt asutustelt (näiteks päästeametilt või metsandusametilt) ja on alati ülimuslikud. Ära kunagi tee ohutus- ega tuletegemise otsuseid ainuüksi selle lehe põhjal."
       },
       {
-        "q": "Miks on 'päevi vihmast' nii oluline?",
+        "q": "Miks on „päevi vihmast“ nii oluline?",
         "a": "Põlevmaterjali niiskus otsustab, kas taimestik süttib ja kannab tuld edasi. Pikk kuiv periood kuivatab rohu, võsa ja kõdu olenemata päeva ilmast, nii et oht kasvab isegi vaiksel päeval – seepärast kannab skoor vihmast möödunud päevade kuivust edasi läbi väljavaate."
       }
     ]
@@ -822,7 +822,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
         "a": "Nei. Þetta er líkanleiðsögn unnin úr spágögnum Open-Meteo til að hjálpa þér að skilja aðstæður gróðureldaveðurs. Opinbert mat á gróðureldahættu og bálbönn koma frá landsyfirvöldum (til dæmis slökkviliði eða skógræktaryfirvöldum) og hafa ávallt forgang. Taktu aldrei ákvarðanir um öryggi eða bálkyndingu eingöngu út frá þessari síðu."
       },
       {
-        "q": "Hvers vegna skiptir 'dagar frá rigningu' svona miklu máli?",
+        "q": "Hvers vegna skiptir „dagar frá rigningu“ svona miklu máli?",
         "a": "Raki eldsmatarins ræður því hvort gróður kviknar og ber eldinn áfram. Langur þurrkakafli þurrkar gras, kjarr og sinu óháð veðri dagsins, svo hættan heldur áfram að aukast jafnvel á lygnum degi – og þess vegna ber stigið þurrkinn í formi daga frá rigningu áfram í gegnum horfurnar."
       }
     ]
@@ -855,7 +855,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
         "a": "Hayır. Bu, yangın havası koşullarını anlamanıza yardımcı olmak için Open-Meteo tahmin verilerinden türetilmiş model rehberliğidir. Resmi yangın tehlike derecelendirmeleri ve yasaklar ulusal kurumlardan (örneğin bir itfaiye veya orman idaresi) gelir ve her zaman önceliklidir. Güvenlik veya ateş yakma kararlarını asla yalnızca bu sayfaya dayanarak vermeyin."
       },
       {
-        "q": "'Yağmurdan bu yana geçen gün' neden bu kadar önemli?",
+        "q": "“Yağmurdan bu yana geçen gün” neden bu kadar önemli?",
         "a": "Bitki örtüsünün tutuşup tutuşmayacağını ve yangını taşıyıp taşımayacağını yakıt nemi belirler. Uzun bir kurak dönem, günün havasından bağımsız olarak otu, çalıyı ve ölü örtüyü kurutur; bu yüzden tehlike sakin bir günde bile artmaya devam eder – puanın yağmurdan bu yana geçen gün kuruluğunu görünüm boyunca taşımasının nedeni budur."
       }
     ]
@@ -1053,7 +1053,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
         "a": "Không. Đây là tham chiếu từ mô hình được suy ra từ dữ liệu dự báo Open-Meteo nhằm giúp bạn hiểu điều kiện thời tiết cháy rừng. Các xếp hạng nguy cơ cháy và lệnh cấm chính thức đến từ cơ quan quốc gia (ví dụ lực lượng cứu hỏa hay cơ quan kiểm lâm) và luôn được ưu tiên. Đừng bao giờ đưa ra quyết định về an toàn hay đốt lửa chỉ dựa vào trang này."
       },
       {
-        "q": "Vì sao 'số ngày kể từ khi mưa' lại quan trọng đến vậy?",
+        "q": "Vì sao “số ngày kể từ khi mưa” lại quan trọng đến vậy?",
         "a": "Độ ẩm vật liệu cháy là yếu tố quyết định thảm thực vật có bắt lửa và duy trì đám cháy hay không. Một đợt khô kéo dài làm khô cỏ, cây bụi và lớp lá rụng bất kể thời tiết trong ngày, nên nguy cơ vẫn tăng ngay cả trong ngày lặng gió — đó là lý do điểm số mang độ khô theo số ngày kể từ khi mưa xuyên suốt dự báo."
       }
     ]

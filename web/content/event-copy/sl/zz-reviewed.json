@@ -29,6 +29,12 @@
  "festival-sfax": {
   "context": "Sfax, sredozemsko pristanišče v Gabeškem zalivu in glavno tunizijsko industrijsko in oljčno trgovsko središče, prireja svoj mednarodni festival vso poletno sezono."
  },
+ "full-force": {
+  "context": "Poteka v Ferropolisu, muzeju „City of Iron“, kjer se nad odri dvigajo velikanski upokojeni bagri za lignit, na polotoku v zalitem nekdanjem rudniku."
+ },
+ "fusion-festival": {
+  "context": "Prirejen na letališču v Lärzu v Mecklenburgu se namerno izogiba sponzorjem in tisku ter se predstavlja kot „počitniški komunizem“ gledališča, umetnosti in nepretrganih plesišč."
+ },
  "gnaoua-festival": {
   "context": "Prvič je bil izveden leta 1998 in se osredotoča na Gnaoua maâlems (mojstre glasbenike), katerih transna glasba izvira iz podsaharskih zasužnjenih skupnosti, ter prireja fuzijska sodelovanja z jazzom in drugimi mednarodnimi umetniki na odrih ob Atlantiku."
  },
@@ -89,6 +95,9 @@
  },
  "open-source-festival": {
   "context": "Zasede galopsko dirkališče Grafenberg na vzhodnem robu Düsseldorfa – enodnevni open-air, ki vsako poletje predstavlja debitantske indie, elektronske in hip-hop izvajalce."
+ },
+ "parookaville": {
+  "context": "Zgrajeno na zemljiščih letališča Weeze ima začasno „City of Dreams“ svojega župana, ulice in lažne mestne ustanove ob več odrih housa in EDM-a."
  },
  "riddu-riddu": {
   "blurb": "festival avtohtone samijske in cirkumpolarne glasbe ter kulture v Manndalnu na skrajnem severu"

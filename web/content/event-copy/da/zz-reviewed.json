@@ -91,7 +91,8 @@
   "blurb": "Skotlands tre dage lange nytårsfest – fakkeltog, gadefest og Loony Dook"
  },
  "indian-wells-open": {
-  "blurb": "BNP Paribas Open i Indian Wells – ørkentennis, varme dage og kolde nætter"
+  "blurb": "BNP Paribas Open i Indian Wells – ørkentennis, varme dage og kolde nætter",
+  "context": "Turneringen, der afholdes hver marts i Indian Wells Tennis Garden i Coachella Valley i California, kaldes på grund af sin størrelse ofte den „femte Grand Slam“."
  },
  "indianapolis-500": {
   "blurb": "»the Greatest Spectacle in Racing« – Indy 500 på Indianapolis Motor Speedway",
@@ -114,6 +115,9 @@
  },
  "juicy-beats": {
   "context": "Den breder sig ud over Dortmunds Westfalenpark, en stor landskabspark kronet af tårnet Florianturm, og fylder talrige scener med pop-, hiphop- og electroacts."
+ },
+ "ksour-festival-tataouine": {
+  "context": "Festivalen, der afholdes i Tataouine-regionen i Tunesiens dybe syd, fejrer den saharanske og amazighiske arv blandt de befæstede kornmagasiner på bakketoppene (ksour), der inspirerede navnet „Tatooine“ i Star Wars."
  },
  "london-marathon": {
   "context": "Den 26,2 engelske mil lange rute, der har været afholdt hvert forår siden 1981, passerer vartegn som Cutty Sark, Tower Bridge og Buckingham Palace og er en vigtig anledning til at samle penge ind til velgørenhed."

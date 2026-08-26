@@ -7,16 +7,22 @@ import { join, resolve } from "node:path";
 // August 2026 more than half of the German parenthetical dashes were the English em dash.
 // Sweeping that once fixes 12'198 places; this gate is what keeps them fixed.
 //
-// Four rules, each measured over the whole shipped corpus before it was turned on:
+// Seven rules, each measured over the whole shipped corpus before it was turned on:
 //
 //   DASH       18 languages set the parenthetical break with the EN dash " – " (de nl sv da nb
 //              is fi hu tr bg cs sk pl sl hr lv lt et); Japanese uses the doubled 2連ダーシ
 //              "——" without spaces; everyone else keeps " — ".
 //   QUOTES     Each language its own pair. The table below is the majority form measured in
 //              this repo, which matches the national norm in every case.
+//   STRAIGHT   … and never the typewriter apostrophe around a nickname. English is the one
+//              exception: there the straight pair is the consistent form (39 of them).
 //   DEGREE     "24 °C" with a space, never "24°C" — in every language, English included.
+//   NBSP       French keeps the protected space before ; : ? ! » and after «.
+//   PERCENT    "50 %" with a space — only for de, fr and tr, the three languages that
+//              actually have a house form (100 % spaced). The other 30 sit between 33 % and
+//              65 %, which is the absence of a convention, and picking one is a copy decision.
 //   HOMOGLYPH  No Latin letter inside a Cyrillic word. Invisible on screen; it breaks search,
-//              sorting and text-to-speech. Eight of these were shipped.
+//              sorting and text-to-speech. Thirteen of these were shipped.
 //
 // WHAT IS DELIBERATELY EXEMPT — do not "fix" these, they are correct:
 //   • English lookup KEYS. In the files that belong wholly to one language
@@ -45,7 +51,7 @@ const QUOTE: Record<string, string> = {
   // ("Golden Horn", "Queen of the Beaches"). The rule below cannot tell the two apart, so
   // Korean is measured by hand, not gated.
   fr: "«»", ru: "«»", uk: "«»", es: "«»", it: "«»", el: "«»", pt: "«»", nb: "«»",
-  ca: "«»", fa: "«»", ar: "«»", sv: "””",
+  ca: "«»", fa: "«»", ar: "«»", sv: "””", fi: "””",
 };
 const PAIRS = ["„“", "„”", "“”", "«»", "「」"];
 
@@ -96,8 +102,8 @@ function stringEnd(src: string, open: number): number {
 /** Every string literal in `text` that is a VALUE, i.e. not followed by a colon.
  *  Scanned, not matched: a regex loses phase on the first apostrophe inside a literal
  *  ("il n'y a donc") and then reports the gap between two strings as if it were one. */
-function valueLiterals(text: string): string[] {
-  const out: string[] = [];
+function valueLiterals(text: string): [string, string][] {
+  const out: [string, string][] = [];
   for (let i = 0; i < text.length; i++) {
     const c = text[i];
     if (c !== '"' && c !== "'" && c !== "`") continue;
@@ -105,7 +111,7 @@ function valueLiterals(text: string): string[] {
     const body = text.slice(i + 1, end - 1);
     let j = end;
     while (j < text.length && /\s/.test(text[j])) j++;
-    if (text[j] !== ":") out.push(body);
+    if (text[j] !== ":") out.push([body, c]);
     i = end - 1;
   }
   return out;
@@ -232,9 +238,54 @@ describe("localisation typography", () => {
       // does the key/value split itself.
       for (const [lang, text] of segments(p, src, false)) {
         if (lang !== "fr") continue;
-        for (const body of valueLiterals(text)) {
+        for (const [body] of valueLiterals(text)) {
           const m = OFFENDING.exec(body);
           if (m) bad.push(`[fr] ${p.split("/").slice(-2).join("/")}: …${body.slice(Math.max(0, m.index - 40), m.index + 18).replace(/\s+/g, " ")}…`);
+        }
+      }
+    }
+    expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
+  });
+
+  it("does not quote a nickname with the straight typewriter apostrophe", () => {
+    // The English source writes nicknames in straight single quotes ('Venice of Languedoc')
+    // and that is its consistent form — 39 of them, no typographic pair anywhere. German and
+    // French converted every one when translating (44:0 and 39:0); Swedish, Danish, Dutch and
+    // Turkish converted only some, so the same table carried both forms side by side.
+    // English is exempt; everyone else uses their own pair.
+    // The in-word apostrophe ("Phuket'te", "l'air") is not touched: the opener has to follow
+    // a space or the start, the closer to sit before a space or a punctuation mark.
+    const OPEN_CLOSE = /(^|[\s(«»„“”—–-])'([^']{2,70})'(?=[\s.,;:!?)»«„“”—–]|$)/u;
+    const bad: string[] = [];
+    for (const p of FILES) {
+      const src = readFileSync(p, "utf8");
+      for (const [lang, text] of segments(p, src, false)) {
+        if (lang === "en" || !QUOTE[lang]) continue;
+        for (const [body, delim] of valueLiterals(text)) {
+          // In a single-quoted Dart or JS literal the apostrophe is the delimiter, not text.
+          if (delim !== '"') continue;
+          const m = OPEN_CLOSE.exec(body);
+          if (m) bad.push(`[${lang}] ${p.split("/").slice(-2).join("/")}: ${m[0].trim().slice(0, 50)}`);
+        }
+      }
+    }
+    expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
+  });
+
+  it("keeps the space in front of the percent sign where the language has a rule for it", () => {
+    // Only three languages are gated, because only three have a house form to gate:
+    // German (DIN 5008), French and Turkish are at 100 % spaced; everyone else sits between
+    // 33 % and 65 %, which is not a convention but the absence of one. Picking a side for
+    // the remaining 30 languages is a copy decision, not a correction, and is left open.
+    const GATED = new Set(["de", "fr", "tr"]);
+    const bad: string[] = [];
+    for (const p of FILES) {
+      const src = readFileSync(p, "utf8").split("\\u00a0").join("\u00a0").split("\\u202f").join("\u202f");
+      for (const [lang, text] of segments(p, src, false)) {
+        if (!GATED.has(lang)) continue;
+        for (const [body] of valueLiterals(text)) {
+          const m = /[\d}]%/u.exec(body);
+          if (m) bad.push(`[${lang}] ${p.split("/").slice(-2).join("/")}: …${body.slice(Math.max(0, m.index - 34), m.index + 10).replace(/\s+/g, " ")}…`);
         }
       }
     }

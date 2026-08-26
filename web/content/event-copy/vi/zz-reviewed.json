@@ -14,14 +14,26 @@
  "formula-1-monza": {
   "blurb": "Grand Prix Ý tại Monza — “Đền thờ Tốc độ”, trường đua nhanh nhất của F1"
  },
+ "full-force": {
+  "context": "Được tổ chức tại Ferropolis, bảo tàng “City of Iron” nơi những cỗ máy xúc than non khổng lồ đã ngừng hoạt động sừng sững phía trên các sân khấu, trên một bán đảo giữa một mỏ cũ bị ngập nước."
+ },
+ "fusion-festival": {
+  "context": "Được tổ chức tại sân bay Lärz ở Mecklenburg, lễ hội cố tình tránh nhà tài trợ và báo chí, tự nhận mình là “holiday communism” gồm kịch, nghệ thuật và các sàn nhảy suốt ngày đêm."
+ },
  "greenroom-festival": {
   "context": "Được tổ chức từ năm 2005 tại Nhà kho Gạch đỏ bên bờ nước Yokohama, liên hoan khởi nguồn từ văn hóa lướt sóng và đặt âm nhạc bên cạnh phim ảnh và nghệ thuật trong một cuối tuần tháng Năm, xuyên suốt vận động dưới khẩu hiệu “Save The Ocean”."
  },
  "hornbill-festival": {
   "blurb": "“lễ hội của các lễ hội” của bang Nagaland tổ chức tại Kisama, giàu dân ca, điệu múa và tiếng trống của người Naga"
  },
+ "indian-wells-open": {
+  "context": "Được tổ chức vào tháng Ba hàng năm tại Indian Wells Tennis Garden ở Coachella Valley của California, giải thường được gọi là “Grand Slam thứ năm” nhờ quy mô của nó."
+ },
  "indianapolis-500": {
   "blurb": "“màn trình diễn vĩ đại nhất của làng đua xe” — giải Indy 500 tại Indianapolis Motor Speedway"
+ },
+ "ksour-festival-tataouine": {
+  "context": "Được tổ chức tại vùng Tataouine ở cực nam Tunisia, lễ hội tôn vinh di sản Sahara và Amazigh giữa những vựa lúa kiên cố trên đỉnh đồi (ksour) đã truyền cảm hứng cho cái tên hành tinh “Tatooine” trong Star Wars."
  },
  "milan-san-remo": {
   "blurb": "“La Primavera”, giải Monument một ngày dài nhất, từ Milano đến bờ biển Liguria ở San Remo"
@@ -35,7 +47,13 @@
  "paris-nice": {
   "blurb": "“Cuộc đua tới Mặt trời”, một giải đua nhiều chặng kéo dài một tuần từ vùng Paris đến Côte d'Azur"
  },
+ "parookaville": {
+  "context": "Được dựng trên khu đất của Sân bay Weeze, “City of Dreams” tạm thời này có thị trưởng riêng, đường phố và các cơ quan hành chính mô phỏng cùng nhiều sân khấu house và EDM."
+ },
  "smukfest": {
   "context": "Được mệnh danh là “lễ hội đẹp nhất Đan Mạch”, được tổ chức vào mỗi tháng Tám trong khu rừng sồi ở Skanderborg."
+ },
+ "strade-bianche": {
+  "context": "Là một cuộc đua tương đối trẻ, lần đầu tổ chức năm 2007, diễn ra vào đầu tháng Ba trên các đoạn đường sỏi “sterrato” chưa trải nhựa ở vùng nông thôn Siena trước khi về đích tại Piazza del Campo."
  }
 }

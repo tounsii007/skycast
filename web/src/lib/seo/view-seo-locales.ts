@@ -1561,7 +1561,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     travel: {
       lead: "Matkanäkymä vastaa eri kysymykseen kuin tavallinen ennuste: ei siihen, millainen sää on täällä, vaan siihen, missä on hyvä juuri nyt. Se järjestää kaupungit, rannat ja hiihtokeskukset reaaliaikaisten olojen mukaan ja antaa vertailla ehdokkaita, joten kohde tulee luoksesi. Kolme teemaa:",
       groups: [
-        { label: "Paras juuri nyt", text: "Reaaliaikaiset pikavalinnat «paras sää tänään» kaupunkien, rantojen ja hiihtokeskusten joukosta, jotta aurinkoinen kohde nousee esiin heti." },
+        { label: "Paras juuri nyt", text: "Reaaliaikaiset pikavalinnat ”paras sää tänään” kaupunkien, rantojen ja hiihtokeskusten joukosta, jotta aurinkoinen kohde nousee esiin heti." },
         { label: "Vertaile", text: "Aseta ehdokaskohteet rinnakkain matkan kannalta tärkeiden kriteerien mukaan – lämpö, aurinko ja sade." },
         { label: "Lähellä ja tutki", text: "Löydä paikkoja kiinnostuspisteen läheltä, järjestettynä sen mukaan, kuinka miellyttävä sää on ulkona olemiseen." },
       ],
