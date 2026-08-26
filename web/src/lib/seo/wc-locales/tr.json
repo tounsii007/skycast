@@ -325,7 +325,7 @@
     "metaTitle": "Ukrayna'da soğuk dalgası — en soğuk şehirlerin takibi",
     "metaDesc": "Ukrayna genelinde ayazın ne kadar sert ısırdığı, şehir şehir: ölçümler en soğuktan başlayarak sıralanır, kuzeydoğu ve Karpat vadileri genellikle en üsttedir.",
     "leadCity": "Ukrayna'nın en düşük değeri şu an {city} şehrine ait: {value} °C. Karasal hava kuzeydoğudan gelir; Polesya bataklıkları ile Sumy ve Çernihiv ovalarında onu yavaşlatacak hiçbir engel yoktur, Karpat vadileri ise kendi ayazını üretir. {count} şehir, saatten saate yeniden kurulan bir tabloda.",
-    "leadEmpty": "Ayaz önce kuzeydoğuyu ve Karpatların rüzgâr almayan vadilerini ısırır, Karadeniz kıyısı ise en son teslim olur. Rakamlar geldiğinde aşağıdaki sıralama Sumy, Çernihiv, Lviv ve İvano-Frankivsk'i en soğuktan yukarı doğru dizecek."
+    "leadEmpty": "Ayaz önce kuzeydoğuyu ve Karpatlar'ın rüzgâr almayan vadilerini ısırır, Karadeniz kıyısı ise en son teslim olur. Rakamlar geldiğinde aşağıdaki sıralama Sumy, Çernihiv, Lviv ve İvano-Frankivsk'i en soğuktan yukarı doğru dizecek."
   },
   "cold-snap-usa": {
     "title": "ABD'de Soğuk Hava Dalgası — Anlık Sıcaklıklar",
@@ -700,7 +700,7 @@
     "label": "Senegal",
     "metaTitle": "Senegal'de harmattan pusu — toz nerede en yoğun",
     "metaDesc": "Senegal'de şehir şehir çöl tozu: kış harmattan pusu şu an ne kadar ağır ve hangi yerler onun altında kalıyor, saat başı yenilenir.",
-    "leadCity": "{value} µg/m³ ile Senegal'in en yoğun harmattan tozu {city} üzerinde. Aralıktan şubata bu kuru kuzeydoğu rüzgârı batı Sahra'dan ve Moritanya kum denizlerinden ince kumu sürüklüyor, Louga ile Djolof üzerindeki göğü günlerce beyazlatıyor. {count} şehir, her saat yeni ölçümle.",
+    "leadCity": "{value} µg/m³ ile Senegal'in en yoğun harmattan tozu {city} üzerinde. Aralık'tan şubata bu kuru kuzeydoğu rüzgârı batı Sahra'dan ve Moritanya kum denizlerinden ince kumu sürüklüyor, Louga ile Djolof üzerindeki göğü günlerce beyazlatıyor. {count} şehir, her saat yeni ölçümle.",
     "leadEmpty": "Henüz toz verisi gelmedi. Geldiğinde bu sayfa Dakar, Thiès, Saint-Louis, Diourbel ve Touba'yı harmattanın üzerlerindeki havada tuttuğu Sahra kumuna göre sıralar."
   },
   "heatwave-afghanistan": {
@@ -1844,7 +1844,7 @@
     "label": "Macaristan",
     "metaTitle": "Macaristan'da polen — ambrosia sayımının en yüksek olduğu yer",
     "metaDesc": "Macaristan için canlı polen sıralaması: Büyük Ova ve Karpat Havzası'nın hangi şehirleri şu anda en ağır yükü taşıyor, her saat yeniden sayılıyor.",
-    "leadCity": "{value} tane/m³ ile Macaristan'ın en ağır polen yükünü şu anda {city} taşıyor. Avrupa'da hiçbir ülke ambrosia ile bu ülke gibi yaşamıyor: Büyük Ova'nın tarla kenarlarında kıtanın en sık ambrosia toplulukları duruyor ve ağustos ortasından itibaren Karpat Havzası — her yandan dağlarla kapanmış bir çanak — yükü rüzgârın süpürmesine izin vermek yerine şehirlerin üzerinde tutuyor. Martta kızılağaç ile huş, haziranda çayır otları takvimin geri kalanını dolduruyor. En çok etkilenen {count} şehir her saat yeniden sayılıyor.",
+    "leadCity": "{value} tane/m³ ile Macaristan'ın en ağır polen yükünü şu anda {city} taşıyor. Avrupa'da hiçbir ülke ambrosia ile bu ülke gibi yaşamıyor: Büyük Ova'nın tarla kenarlarında kıtanın en sık ambrosia toplulukları duruyor ve ağustos ortasından itibaren Karpat Havzası — her yandan dağlarla kapanmış bir çanak — yükü rüzgârın süpürmesine izin vermek yerine şehirlerin üzerinde tutuyor. Mart'ta kızılağaç ile huş, haziranda çayır otları takvimin geri kalanını dolduruyor. En çok etkilenen {count} şehir her saat yeniden sayılıyor.",
     "leadEmpty": "Ambrosia duyarlılığı Macaristan'da Avrupa'nın hemen her yerinden daha yaygın ve onu yetiştiren ova ağustosta tozumaya başlıyor. Sayımlar gelir gelmez Budapeşte, Szeged, Kecskemét, Debrecen, Pécs, Győr ve Miskolc burada en ağır yükten aşağıya doğru sıralanacak."
   },
   "pollen-japan": {

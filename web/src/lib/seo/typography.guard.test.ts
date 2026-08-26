@@ -357,4 +357,48 @@ describe("localisation typography", () => {
     }
     expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
   });
+  it("keeps the Turkish apostrophe between a proper noun and its case ending", () => {
+    // Turkish writes "Avrupa'nın", "ABD'de", "La Paz'ın" — but NOT before a derivational
+    // suffix ("Faslı" = Moroccan, correctly bare). No word list can decide that, and two
+    // earlier attempts proved it: a bare suffix list flagged 10'935 places because ordinary
+    // Turkish words end the same way, and "does this word appear with an apostrophe
+    // anywhere" fell for substrings (Blanc/Blanca, Lima/Limanı) and for derivations.
+    //
+    // What the corpus CAN settle is self-consistency: the SAME word with the SAME ending,
+    // written both ways. That is an inconsistency by construction, not a judgement call —
+    // 174 such pairs existed before the v1.23.21 sweep.
+    const T = "A-Za-zÇĞİIÖŞÜçğıöşüÂÎÛâîû";
+    const SUF = "(?:n?[dt][ae]ki|n?[dt][ae]n|n?[dt][ae]|[yn]?[ıiuü]n[ae]?|[yn][ae]|[yn][ıiuü])";
+    // These five carry BOTH senses for real, and the difference is semantic — it hangs on
+    // the naming word in front. Neither form is a defect; do not "unify" them.
+    //   "Kayalık Dağlar'da" (the Rockies) vs "dağlarda rüzgâr" (in the mountains)
+    //   "Dünya'nın Güneş'e en yakın" (the planet) vs "dünyanın herhangi bir noktası"
+    //   "Orta Doğu'nun" (the Middle East) vs "Doğunun canavarı" (the east)
+    //   "Büyük Ada'nın" (the Big Island) vs "adanın en sevilen plajı" (the island)
+    //   "Sarı Deniz" (the Yellow Sea) vs "denizin sıcağı" (the sea)
+    const DUAL_SENSE = new Set(["Ada", "Dağlar", "Deniz", "Doğu", "Dünya"]);
+    // Accidental look-alikes: the bare genitive -ın/-in/-un/-ün collides with everyday
+    // Turkish words. "Baskın" is "raid/dominant", NOT "Bask" + "ın".
+    const HOMONYM = new Set(["Baskın", "Karın", "Yakın", "Sakın", "Takın", "Bakın", "Çıkın", "Satın"]);
+
+    const withA = new Map<string, number>(), without = new Map<string, number>();
+    const rw = new RegExp(`(?<![${T}])([A-ZÇĞİÖŞÜ][${T}]*)['’](${SUF})(?![${T}])`, "gu");
+    const rn = new RegExp(`(?<![${T}])([A-ZÇĞİÖŞÜ][${T}]*?)(${SUF})(?![${T}])`, "gu");
+    for (const p of FILES) {
+      const src = readFileSync(p, "utf8");
+      for (const [lang, text] of segments(p, src)) {
+        if (lang !== "tr") continue;
+        let m: RegExpExecArray | null;
+        while ((m = rw.exec(text))) { const k = `${m[1]}|${m[2]}`; withA.set(k, (withA.get(k) ?? 0) + 1); }
+        while ((m = rn.exec(text))) { const k = `${m[1]}|${m[2]}`; without.set(k, (without.get(k) ?? 0) + 1); }
+      }
+    }
+    const bad: string[] = [];
+    for (const [k, n] of withA) {
+      const [w, s] = k.split("|");
+      if (DUAL_SENSE.has(w) || HOMONYM.has(w + s) || !without.has(k)) continue;
+      bad.push(`[tr] ${w}'${s} (${n}x) and ${w}${s} (${without.get(k)}x) both occur — one of them is wrong`);
+    }
+    expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
+  });
 });
