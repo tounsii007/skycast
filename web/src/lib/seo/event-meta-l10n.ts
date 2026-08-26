@@ -158,7 +158,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   ko: {
     titleTpl: "{name} 날씨: 예보와 평년 기후",
-    descTpl: "{country} {city} {name}({dates}) 날씨: 실시간 예보·평년 기후",
+    descTpl: "{country} {city} {name}({dates}) 날씨: 실시간 예보·평년 기후.",
     crumbTpl: "{name} 날씨",
     datasetTpl: "{name} 일별 날씨",
     datasetDescTpl: "{country} {city}에서 열리는 {name}의 전 일정에 대한 날짜별 평년 및 예보 날씨(최고·최저 기온, 강수량, 바람, 구름양).",
