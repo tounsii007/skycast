@@ -13,16 +13,35 @@ export interface CategorySitemapMeta {
 
 // Bump when the STRUCTURAL content of these page types materially changes (new copy, new
 // JSON-LD, layout). This is the honest "last editorial change" date — NOT the request time.
+// The epoch stays put until such a change lands — that is what makes it a signal — but it has to
+// actually MOVE when one does: a date that lags the corpus is the same broken signal as one that
+// runs ahead of it, only in the other direction.
 //
 // 2026-08-19: the previous value (2026-07-14) predated the site's own launch (06.08.2026), so
-// every structural page claimed a last change from three weeks before it could be fetched, while
-// the corpus had in fact been rewritten repeatedly since: the region label reached every per-city
-// title (v1.20.35), the event hub gained its intro + FAQ (v1.20.46/47), 330 summit blurbs were
-// restructured (v1.20.54), and the hreflang cluster of every secondary vertical changes with this
-// commit. The epoch stays put until the next such change — that is what makes it a signal.
-export const CONTENT_EPOCH = "2026-08-19";
+// every structural page claimed a last change from three weeks before it could be fetched.
+//
+// 2026-08-26: 296 commits had landed since that bump and the constant never moved with them, so
+// 147 of the index's 314 chunks still swore nothing had changed in a week — measured live on the
+// deployed sitemap that morning, index and chunks agreeing on a date both had outgrown. What in
+// fact changed in that week: 11 UV/pollen news topics plus a dozen country fog/mugginess/dryness
+// topics, each in 34 languages (v1.22.82–v1.23.0); the batch drift corrected across the whole
+// wc-locales surface; place exonyms that had been left English ("Rome" in Czech, Lithuanian and
+// eight more, v1.23.3); the typography house rules enforced app-wide and then pinned by a guard
+// (v1.23.7–v1.23.15); an index above the 8.606 airport pages (v1.22.86); and a parent hub for the
+// last three orphaned verticals (v1.22.91).
+export const CONTENT_EPOCH = "2026-08-26";
 
 // Categories whose pages embed a live forecast → genuinely fresh every day.
+//
+// This set is DELIBERATELY not "every page that renders a forecast". uv-index, rain-nowcast,
+// solar, heat-stress, fire-weather, farming-weather, wind-energy, mountain-weather, flood-risk,
+// forecast-confidence, surf-weather and soaring-weather re-render live numbers too, and every one
+// of them stays on the structural epoch above — ~180 chunks, ~700k URLs. Claiming a daily change
+// there would ask Google to recrawl the entire long tail every day, against a host whose crawl
+// rate it had already cut from 103k to 28k requests/day (that measurement lives in sitemap-http.ts).
+// What ranks on those pages is the structural copy, not a forecast row that moved by a degree, so
+// the epoch is the truthful date for them. The six below are the exception because they ARE the
+// freshness product — the per-city forecast and its time variants — the pages we WANT recrawled.
 const FORECAST_DRIVEN = new Set([
   "cities", // /weather/<country>/<city>
   "core", // app views (hourly/map/severe/…) render live data
