@@ -1,7 +1,7 @@
 {
  "heat": {
   "q1": "Ko mēra {topic} reitings?",
-  "a1": "Gaisa temperatūru tādu, kāda tā ir tieši tagad, katras pilsētas pašas koordinātēs, °C — nevis dienas prognozēto maksimumu un nevis no kaimiņu pilsētiņas aizņemtu stacijas rādījumu. Kārto no siltākā, tāpēc augšgalā stāv vieta, kas šobrīd ir viskarstākā, nevis tā, kurai virsotni gaida vēlāk.",
+  "a1": "Gaisa temperatūru tādu, kāda tā ir tieši tagad, katras pilsētas pašas koordinātēs, °C – nevis dienas prognozēto maksimumu un nevis no kaimiņu pilsētiņas aizņemtu stacijas rādījumu. Kārto no siltākā, tāpēc augšgalā stāv vieta, kas šobrīd ir viskarstākā, nevis tā, kurai virsotni gaida vēlāk.",
   "q2": "Cik bieži {topic} mainās?",
   "a2": "Tiešraides prognozes taktī, tas ir, aptuveni reizi stundā, un secība tiešām kustas: iekšzemes pilsēta, kas pēcpusdienā strauji kāpj, apsteidz piekrastes pilsētu, kas vadīja visu rītu. Nolasīts divreiz dienā, tas dod divus dažādus sarakstus.",
   "q3": "No kurienes nāk temperatūra aiz {topic}?",
@@ -9,7 +9,7 @@
  },
  "cold": {
   "q1": "Ko mēra {topic} reitings?",
-  "a1": "Pašreizējo gaisa temperatūru °C, no aukstākās — karstuma reitinga otru pusi, no tā paša lauka. Tā ir temperatūra ārā tajā mirklī, kad lasi, nevis nakts minimums: ziemas dienas aukstākā stunda parasti iekrīt rītausmā, tāpēc pusdienlaika reitings un tas pirms gaismas izskatās diezgan atšķirīgi.",
+  "a1": "Pašreizējo gaisa temperatūru °C, no aukstākās – karstuma reitinga otru pusi, no tā paša lauka. Tā ir temperatūra ārā tajā mirklī, kad lasi, nevis nakts minimums: ziemas dienas aukstākā stunda parasti iekrīt rītausmā, tāpēc pusdienlaika reitings un tas pirms gaismas izskatās diezgan atšķirīgi.",
   "q2": "Cik bieži {topic} mainās?",
   "a2": "Reizi stundā, kopā ar tiešraides prognozi. Aukstuma reitingi iet drīzāk diennakts nekā nedēļas ritmā, jo dziļākais aukstums naktī sakrājas aizsegtās ielejās un izklīst stundu divas pēc saullēkta.",
   "q3": "No kurienes nāk temperatūra aiz {topic}?",
@@ -17,23 +17,23 @@
  },
  "wind": {
   "q1": "Ko mēra {topic} reitings?",
-  "a1": "Nemainīgā vēja ātrumu km/h pie katras pilsētas tieši tagad — vienmērīgo vēju, nevis maksimālo brāzmu, kas parasti ir par trešdaļu līdz pusi augstāka. Kārto no stiprākā, tāpēc atklāta piekraste tās pašas vētras laikā parasti stāv virs iekšzemes pilsētas.",
+  "a1": "Nemainīgā vēja ātrumu km/h pie katras pilsētas tieši tagad – vienmērīgo vēju, nevis maksimālo brāzmu, kas parasti ir par trešdaļu līdz pusi augstāka. Kārto no stiprākā, tāpēc atklāta piekraste tās pašas vētras laikā parasti stāv virs iekšzemes pilsētas.",
   "q2": "Cik bieži {topic} mainās?",
   "a2": "Reizi stundā. Vējš no šiem reitingiem ir viskustīgākais: fronte, kas šķērso valsti, dažās stundās pārkārto visu sarakstu, kamēr paiet garām, un tas, kurš vada pie brokastīm, vakarā bieži ir tālu no virsotnes.",
   "q3": "No kurienes nāk vēja ātrums aiz {topic}?",
-  "a3": "No globālajiem modeļiem caur Open-Meteo, ar MET Norway augstas izšķirtspējas modeli tur, kur tas sedz apgabalu — kas vējam sver vairāk nekā vairumam lauku, jo reljefs to virza un rupjš tīkls nolīdzina tieši tās ielejas un ragus, kas to paātrina."
+  "a3": "No globālajiem modeļiem caur Open-Meteo, ar MET Norway augstas izšķirtspējas modeli tur, kur tas sedz apgabalu – kas vējam sver vairāk nekā vairumam lauku, jo reljefs to virza un rupjš tīkls nolīdzina tieši tās ielejas un ragus, kas to paātrina."
  },
  "uv": {
   "q1": "Ko mēra {topic} reitings?",
-  "a1": "UV indeksu tā diennakts maksimumā — virsotni, ko saule sasniedz ap saules pusdienlaiku, nevis vērtību tajā mirklī, kad atver lapu. Tas ir apzināti: skaitlis, pēc kura ir vērts plānot, ir tas, kuram tiksi pakļauts dienas vidū, un līdz brīdim, kad tas kļūst izmērāms, iedarbība jau ir notikusi.",
+  "a1": "UV indeksu tā diennakts maksimumā – virsotni, ko saule sasniedz ap saules pusdienlaiku, nevis vērtību tajā mirklī, kad atver lapu. Tas ir apzināti: skaitlis, pēc kura ir vērts plānot, ir tas, kuram tiksi pakļauts dienas vidū, un līdz brīdim, kad tas kļūst izmērāms, iedarbība jau ir notikusi.",
   "q2": "Cik bieži {topic} mainās?",
   "a2": "Virsotne ir diennakts skaitlis, ko atsvaidzina stundas prognozes ciklā, mainoties modeļa mākoņainībai. No dienas dienā tas kustas līdzi gadalaikam un saules augstumam, tāpēc reitings guļ daudz mierīgāk nekā vēja vai lietus saraksti.",
   "q3": "No kurienes nāk UV indekss aiz {topic}?",
-  "a3": "No prognozes modeļiem caur Open-Meteo, kas to atvasina no saules augstuma, ozona kolonnas un modelētās mākoņainības. Augstums to paceļ jūtami — aptuveni par desmitdaļu uz katriem tūkstoš metriem — un tāpēc kalnu apdzīvotās vietas stāv virs piekrastes tajā pašā platuma grādā."
+  "a3": "No prognozes modeļiem caur Open-Meteo, kas to atvasina no saules augstuma, ozona kolonnas un modelētās mākoņainības. Augstums to paceļ jūtami – aptuveni par desmitdaļu uz katriem tūkstoš metriem – un tāpēc kalnu apdzīvotās vietas stāv virs piekrastes tajā pašā platuma grādā."
  },
  "aqi": {
   "q1": "Ko mēra {topic} reitings?",
-  "a1": "Gaisa kvalitāti US AQI skalā, indeksā no 0 līdz 500, kas ņem tajā brīdī sliktāko piesārņotāju — parasti smalkās daļiņas vai ozonu — un ziņo tieši to. Pilsēta tādējādi var vadīt šo reitingu vasaras ozona pēcpusdienā un vadīt to atkal ziemā koku dūmu dēļ, pavisam citu iemeslu pēc.",
+  "a1": "Gaisa kvalitāti US AQI skalā, indeksā no 0 līdz 500, kas ņem tajā brīdī sliktāko piesārņotāju – parasti smalkās daļiņas vai ozonu – un ziņo tieši to. Pilsēta tādējādi var vadīt šo reitingu vasaras ozona pēcpusdienā un vadīt to atkal ziemā koku dūmu dēļ, pavisam citu iemeslu pēc.",
   "q2": "Cik bieži {topic} mainās?",
   "a2": "Reizi stundā. Gaisa kvalitātei ir izteikta diennakts gaita: satiksme virsotni sasniedz no rīta un vakarā, ozons uzkrājas saulainas pēcpusdienas gaitā, un ziemas inversija spēj visu noturēt dienām, reitingam gandrīz nepakustoties.",
   "q3": "No kurienes nāk gaisa dati aiz {topic}?",
@@ -41,7 +41,7 @@
  },
  "pollen": {
   "q1": "Ko mēra {topic} reitings?",
-  "a1": "Ziedputekšņu koncentrāciju gaisā no CAMS ziedputekšņu modeļa, no augstākās. Tas aptver sezonas galvenos alergēnos taksonus — bērzu un citus kokus pavasarī, graudzāles vasaras sākumā, ambroziju un vērmeli vēlu — tā ka pilsēta priekšgalā mainās ne tikai daudzumā, bet arī tajā, kuri ziedputekšņi to tur noliek.",
+  "a1": "Ziedputekšņu koncentrāciju gaisā no CAMS ziedputekšņu modeļa, no augstākās. Tas aptver sezonas galvenos alergēnos taksonus – bērzu un citus kokus pavasarī, graudzāles vasaras sākumā, ambroziju un vērmeli vēlu – tā ka pilsēta priekšgalā mainās ne tikai daudzumā, bet arī tajā, kuri ziedputekšņi to tur noliek.",
   "q2": "Cik bieži {topic} mainās?",
   "a2": "Reizi stundā prognozes ciklā, kaut arī zem tā rit sezonāls ritms. Diennakts ietvaros visvairāk nes sausas siltas pēcpusdienas ar vieglu vēsmu; lietus stundas laikā izmazgā gaisu un spēj pilsētu nolaist par vairākām vietām.",
   "q3": "No kurienes nāk ziedputekšņu dati aiz {topic}?",
@@ -49,15 +49,15 @@
  },
  "dust": {
   "q1": "Ko mēra {topic} reitings?",
-  "a1": "Tuksneša putekļu koncentrāciju µg/m³ — pašus modelētos minerālputekļus, nevis kopējo PM10. Tieši tajā ir šīs lapas jēga: PM10 met putekļus vienā kaudzē ar satiksmes un degšanas daļiņām, tā ka pilsētai var būt slikts PM10 un gandrīz nekādu putekļu, vai arī tā var atrasties zem īstas putekļu šleifas, ko vispārējs piesārņojuma indekss tikko pamana kā neparastu.",
+  "a1": "Tuksneša putekļu koncentrāciju µg/m³ – pašus modelētos minerālputekļus, nevis kopējo PM10. Tieši tajā ir šīs lapas jēga: PM10 met putekļus vienā kaudzē ar satiksmes un degšanas daļiņām, tā ka pilsētai var būt slikts PM10 un gandrīz nekādu putekļu, vai arī tā var atrasties zem īstas putekļu šleifas, ko vispārējs piesārņojuma indekss tikko pamana kā neparastu.",
   "q2": "Cik bieži {topic} mainās?",
   "a2": "Reizi stundā. Putekļu uzliesmojums ir ceļojošs notikums, nevis vietējs stāvoklis: šleifa, kas pacelta no tuksneša, spēj vienā naktī šķērsot jūru, uz dienu divām nolikt vairākas pilsētas reitinga priekšgalā un līdz nedēļas beigām pazust.",
   "q3": "No kurienes nāk putekļu dati aiz {topic}?",
-  "a3": "No Copernicus CAMS putekļu lauka caur Open-Meteo gaisa kvalitātes API — tā paša modeļa, kas seko Sahāras putekļiem virs Vidusjūras. Tā kā tas ir modelis, nevis mērījumu tīkls, tas sedz arī pašus izcelsmes apgabalus, kur zemes instrumentu ir maz."
+  "a3": "No Copernicus CAMS putekļu lauka caur Open-Meteo gaisa kvalitātes API – tā paša modeļa, kas seko Sahāras putekļiem virs Vidusjūras. Tā kā tas ir modelis, nevis mērījumu tīkls, tas sedz arī pašus izcelsmes apgabalus, kur zemes instrumentu ir maz."
  },
  "rain": {
   "q1": "Ko mēra {topic} reitings?",
-  "a1": "Stiprāko atsevišķo ceturtdaļstundu lietus, kas gaidāms aptuveni nākamajās trīs stundās, milimetros — virsotnes lietusgāzi, nevis perioda summu. To nolasa no modeļa 15 minūšu nokrišņu rindas, tāpēc pilsēta, kurai priekšā viena nikna desmit minūšu gāzma, stāv virs tās, kur visu pēcpusdienu gaidāms vienmērīgs viegls lietus.",
+  "a1": "Stiprāko atsevišķo ceturtdaļstundu lietus, kas gaidāms aptuveni nākamajās trīs stundās, milimetros – virsotnes lietusgāzi, nevis perioda summu. To nolasa no modeļa 15 minūšu nokrišņu rindas, tāpēc pilsēta, kurai priekšā viena nikna desmit minūšu gāzma, stāv virs tās, kur visu pēcpusdienu gaidāms vienmērīgs viegls lietus.",
   "q2": "Cik bieži {topic} mainās?",
   "a2": "Reizi stundā, un tas ir vietnes svārstīgākais reitings. Konvektīvā šūna nedzīvo ne stundu; virs pilsētas, kas tagad vada, nākamajā atjaunināšanā varbūt nenokritīs nekas, kamēr līdz tam sausa apdzīvota vieta ir pacēlusies pirmajā vietā.",
   "q3": "No kurienes nāk lietus prognoze aiz {topic}?",
@@ -65,15 +65,15 @@
  },
  "snow": {
   "q1": "Ko mēra {topic} reitings?",
-  "a1": "Svaigo sniegu centimetros, saskaitītu septiņu dienu logā — cik daudz jauna sniega ir nokritis, nevis cik dziļa ir sega uz zemes. Kūrorts ar divu metru pamatni un mierīgu nedēļu stāv zem apdzīvotas vietas, kas tikko vienā naktī saņēma 20 cm, un šīs lapas jautājumam tā ir pareizā atbilde.",
+  "a1": "Svaigo sniegu centimetros, saskaitītu septiņu dienu logā – cik daudz jauna sniega ir nokritis, nevis cik dziļa ir sega uz zemes. Kūrorts ar divu metru pamatni un mierīgu nedēļu stāv zem apdzīvotas vietas, kas tikko vienā naktī saņēma 20 cm, un šīs lapas jautājumam tā ir pareizā atbilde.",
   "q2": "Cik bieži {topic} mainās?",
   "a2": "Reizi stundā prognozes ciklā, bet septiņu dienu logs padara to lēnu: viena vienīga vētra spēj noturēt pilsētu priekšgalā vairākas dienas, un saraksts pa īstam apgriežas tikai ar nākamās sistēmas ierašanos.",
   "q3": "No kurienes nāk snigšana aiz {topic}?",
-  "a3": "No prognozes modeļiem caur Open-Meteo, ar MET Norway tur, kur tas sedz apgabalu — kas kalnos svarīgi, jo snigšana strauji atkarīga no augstuma, un rupjš tīkls noliek veselu ieleju vienā atzīmē, kādas tai nav."
+  "a3": "No prognozes modeļiem caur Open-Meteo, ar MET Norway tur, kur tas sedz apgabalu – kas kalnos svarīgi, jo snigšana strauji atkarīga no augstuma, un rupjš tīkls noliek veselu ieleju vienā atzīmē, kādas tai nav."
  },
  "warmNight": {
   "q1": "Ko mēra {topic} reitings?",
-  "a1": "Nakts minimumu °C, no siltākā — slieksni, zem kura pilsēta nenoslīd, nevis maksimumu, ko tā sasniedz. Tropiskā nakts, pēc vienošanās tāda, kas turas virs 20 °C, ir skaitlis, kas izšķir, vai cilvēki guļ, un vienīgais karstuma mērs, ko dienas maksimums nekad neparāda.",
+  "a1": "Nakts minimumu °C, no siltākā – slieksni, zem kura pilsēta nenoslīd, nevis maksimumu, ko tā sasniedz. Tropiskā nakts, pēc vienošanās tāda, kas turas virs 20 °C, ir skaitlis, kas izšķir, vai cilvēki guļ, un vienīgais karstuma mērs, ko dienas maksimums nekad neparāda.",
   "q2": "Cik bieži {topic} mainās?",
   "a2": "Tas atsvaidzinās reizi stundā līdz ar prognozi, bet pamatā esošais skaitlis attiecas uz vienu nakti. Tā reitings kustas lēnāk nekā dienas karstuma saraksts: blīvi apbūvēti centri un piekrastes tur siltumu nakti pēc nakts, kamēr iekšzemes apdzīvotās vietas atdziest paļāvīgi.",
   "q3": "No kurienes nāk minimālā temperatūra aiz {topic}?",
@@ -81,15 +81,15 @@
  },
  "feels": {
   "q1": "Ko mēra {topic} reitings?",
-  "a1": "Sajūtamo temperatūru °C — kāds gaiss šķiet, kad ieskaitīts mitrums, vējš un starojums, nevis to, ko rāda termometrs ēnā. Mitrā karstumā sajūtamā vērtība ir krietni virs faktiskās temperatūras, jo sviedri slikti iztvaiko, kad gaiss tāpat ir tuvu piesātinājumam.",
+  "a1": "Sajūtamo temperatūru °C – kāds gaiss šķiet, kad ieskaitīts mitrums, vējš un starojums, nevis to, ko rāda termometrs ēnā. Mitrā karstumā sajūtamā vērtība ir krietni virs faktiskās temperatūras, jo sviedri slikti iztvaiko, kad gaiss tāpat ir tuvu piesātinājumam.",
   "q2": "Cik bieži {topic} mainās?",
-  "a2": "Reizi stundā. Tas vienas pēcpusdienas laikā var atšķirties no tīrās temperatūras reitinga: kad jūras vējš uzņemas, sajūtamā vērtība krīt, kamēr izmērītā temperatūra turas — piekrastes pilsēta tātad slīd lejup šajā sarakstā, neatdzisusi ne par vienu grādu.",
+  "a2": "Reizi stundā. Tas vienas pēcpusdienas laikā var atšķirties no tīrās temperatūras reitinga: kad jūras vējš uzņemas, sajūtamā vērtība krīt, kamēr izmērītā temperatūra turas – piekrastes pilsēta tātad slīd lejup šajā sarakstā, neatdzisusi ne par vienu grādu.",
   "q3": "No kurienes nāk sajūtamā temperatūra aiz {topic}?",
   "a3": "To rēķina prognozes modeļi no temperatūras, relatīvā mitruma, vēja ātruma un starojuma, un piegādā Open-Meteo. Tā kā tā saloka četrus laukus vienā skaitlī, tā var būt augsta pavisam dažādu iemeslu dēļ divām pilsētām, kas reitingā stāv blakus."
  },
  "mugginess": {
   "q1": "Ko mēra {topic} reitings?",
-  "a1": "Rasas punktu °C, nevis relatīvo mitrumu — un uz šīs atšķirības lapa balstās. Relatīvais mitrums ir attiecība, kas naktī aug jau tāpēc vien, ka gaiss atdziest; 90 % rītausmā var būt pilnīgi patīkami. Rasas punkts mēra, cik daudz ūdens gaiss patiešām tur: virs aptuveni 20 °C kļūst smacīgi, lai ko termometrs rādītu.",
+  "a1": "Rasas punktu °C, nevis relatīvo mitrumu – un uz šīs atšķirības lapa balstās. Relatīvais mitrums ir attiecība, kas naktī aug jau tāpēc vien, ka gaiss atdziest; 90 % rītausmā var būt pilnīgi patīkami. Rasas punkts mēra, cik daudz ūdens gaiss patiešām tur: virs aptuveni 20 °C kļūst smacīgi, lai ko termometrs rādītu.",
   "q2": "Cik bieži {topic} mainās?",
   "a2": "Reizi stundā. Rasas punkts diennakts gaitā ir daudz noturīgāks nekā relatīvais mitrums, tāpēc šis reitings drīzāk dreifē nekā lēkā: tas mainās, kad nomainās gaisa masa, parasti ar fronti vai jūras vēju, nevis vienkārši tāpēc, ka saule norietējusi.",
   "q3": "No kurienes nāk rasas punkts aiz {topic}?",
@@ -97,9 +97,9 @@
  },
  "sea": {
   "q1": "Ko mēra {topic} reitings?",
-  "a1": "Jūras virsmas temperatūru °C ūdenī pie katras piekrastes pilsētas — peldūdens temperatūru, no siltākās. Iekšzemes pilsētām nav nekādas jūras vērtības, un tās no saraksta izkrīt pavisam, tāpēc šis reitings ir krasta līnija, nevis valsts.",
+  "a1": "Jūras virsmas temperatūru °C ūdenī pie katras piekrastes pilsētas – peldūdens temperatūru, no siltākās. Iekšzemes pilsētām nav nekādas jūras vērtības, un tās no saraksta izkrīt pavisam, tāpēc šis reitings ir krasta līnija, nevis valsts.",
   "q2": "Cik bieži {topic} mainās?",
-  "a2": "Tas atsvaidzinās reizi stundā, bet kustas lēni, jo ūdenim ir daudz lielāka siltumietilpība nekā gaisam. Jūras temperatūra no gadalaika atpaliek aptuveni mēnesi — tāpēc vasaras beigas peldēšanai pārspēj vasaras vidu, un tāpēc viena vienīga karsta nedēļa te gandrīz nav manāma.",
+  "a2": "Tas atsvaidzinās reizi stundā, bet kustas lēni, jo ūdenim ir daudz lielāka siltumietilpība nekā gaisam. Jūras temperatūra no gadalaika atpaliek aptuveni mēnesi – tāpēc vasaras beigas peldēšanai pārspēj vasaras vidu, un tāpēc viena vienīga karsta nedēļa te gandrīz nav manāma.",
   "q3": "No kurienes nāk jūras temperatūra aiz {topic}?",
   "a3": "No jūras prognozes tīkla caur Open-Meteo, ņemta katras piekrastes pilsētas pašas punktā. Tā ir atklātā virsmas ūdens temperatūra pie pilsētas, nevis kāda konkrēta slēgta līča, kas mierīgā saulainā dienā var būt par vairākiem grādiem siltāks."
  },
@@ -107,7 +107,7 @@
   "q1": "Ko mēra {topic} reitings?",
   "a1": "Šodien gaidāmās spožas saules stundas, no garākajām. Skaita laiku ar tiešu sauli, nevis mākoņu neesamību, tāpēc diena ar plāniem augstiem mākoņiem joprojām var iznākt laba, kamēr īsāka zem zema slēgta seguma nokļūst tuvu nullei.",
   "q2": "Cik bieži {topic} mainās?",
-  "a2": "Tas atsvaidzinās reizi stundā, bet skaitlis ir diennakts summa un dienas gaitā nostiprinās, nevis šūpojas. Gada griezumā reitingu nosaka dienas garums tikpat lielā mērā kā mākoņainība — vasaras vidū ziemeļu pilsēta spēj pārspēt Vidusjūras.",
+  "a2": "Tas atsvaidzinās reizi stundā, bet skaitlis ir diennakts summa un dienas gaitā nostiprinās, nevis šūpojas. Gada griezumā reitingu nosaka dienas garums tikpat lielā mērā kā mākoņainība – vasaras vidū ziemeļu pilsēta spēj pārspēt Vidusjūras.",
   "q3": "No kurienes nāk saules spīdēšanas ilgums aiz {topic}?",
   "a3": "No prognozes modeļu diennakts saules spīdēšanas ilguma lauka caur Open-Meteo, rēķināta katras pilsētas koordinātēs. Tas ir no starojuma un mākoņainības atvasināts modeļa lielums, nevis saules spīdēšanas mērītāja nolasījums."
  },
@@ -117,11 +117,11 @@
   "q2": "Cik bieži {topic} mainās?",
   "a2": "Reizi stundā prognozes ciklā, bet ar atmiņu: tā kā dienas bez lietus ieiet rādītājā, nedēļām žūstoša ainava paliek augstu arī mierīgā dienā, un viena vienīga slapja diena rādītāju strauji velk lejup.",
   "q3": "No kurienes nāk ievaddati aiz {topic}?",
-  "a3": "Visi četri nāk no prognozes modeļiem caur Open-Meteo un rādītājā tiek salikti šeit, nevis augšpus ķēdes. Joslas ir nostiprinātas — 20 mērens, 40 augsts, 60 ļoti augsts, 80 ekstrēms — tāpēc vērtību var salīdzināt starp divām valstīm, ko nacionāls ugunsgrēku indekss neļauj."
+  "a3": "Visi četri nāk no prognozes modeļiem caur Open-Meteo un rādītājā tiek salikti šeit, nevis augšpus ķēdes. Joslas ir nostiprinātas – 20 mērens, 40 augsts, 60 ļoti augsts, 80 ekstrēms – tāpēc vērtību var salīdzināt starp divām valstīm, ko nacionāls ugunsgrēku indekss neļauj."
  },
  "drought": {
   "q1": "Ko mēra {topic} reitings?",
-  "a1": "Dienu skaitu kopš pēdējā vērā ņemamā lietus — vismaz viena milimetra — skaitītu atpakaļ no tagadnes un kārtotu no garākā. Smidzināšana, kas samitrina ietvi, skaitītāju nenoliek uz nulli, jo arī tā nesniedzas līdz sakņu zonai.",
+  "a1": "Dienu skaitu kopš pēdējā vērā ņemamā lietus – vismaz viena milimetra – skaitītu atpakaļ no tagadnes un kārtotu no garākā. Smidzināšana, kas samitrina ietvi, skaitītāju nenoliek uz nulli, jo arī tā nesniedzas līdz sakņu zonai.",
   "q2": "Cik bieži {topic} mainās?",
   "a2": "Reizi stundā, kaut arī sausuma reitings pēc būtības ir lēns: pilsēta pa to kāpj pa dienai un pamet to vienā pēcpusdienā. Secība tāpēc parasti turas nedēļām un tad pēkšņi pārkārtojas, kad beidzot pāriet fronte.",
   "q3": "No kurienes nāk nokrišņu vēsture aiz {topic}?",
@@ -129,15 +129,15 @@
  },
  "windChill": {
   "q1": "Ko mēra {topic} reitings?",
-  "a1": "Sajūtamo temperatūru °C, no aukstākās — cik auksts gaiss šķiet uz atsegtas ādas, kad ieskaitīts vējš. Kustīgs gaiss norauj plāno silto slāni, ko ķermenis uztur, tāpēc −5 °C stiprā vējā ņem ādai siltumu apmēram tikpat ātri kā −15 °C bezvējā.",
+  "a1": "Sajūtamo temperatūru °C, no aukstākās – cik auksts gaiss šķiet uz atsegtas ādas, kad ieskaitīts vējš. Kustīgs gaiss norauj plāno silto slāni, ko ķermenis uztur, tāpēc −5 °C stiprā vējā ņem ādai siltumu apmēram tikpat ātri kā −15 °C bezvējā.",
   "q2": "Cik bieži {topic} mainās?",
-  "a2": "Reizi stundā, un tas kustas līdzi vējam, nevis temperatūrai. Ja auksta nakts norimst, šī reitinga vērtības var pacelties par desmit grādiem, termometram nemaz nepakustoties — tieši tāpēc tīrā aukstuma reitings ir atsevišķa lapa.",
+  "a2": "Reizi stundā, un tas kustas līdzi vējam, nevis temperatūrai. Ja auksta nakts norimst, šī reitinga vērtības var pacelties par desmit grādiem, termometram nemaz nepakustoties – tieši tāpēc tīrā aukstuma reitings ir atsevišķa lapa.",
   "q3": "No kurienes nāk vēja dzesēšanas vērtība aiz {topic}?",
   "a3": "Tā ir sajūtamā temperatūra, ko prognozes modeļi rēķina no temperatūras, vēja un mitruma, piegādāta caur Open-Meteo ar MET Norway rezervē. Jutīgais ieejas lielums ir vēja ātrums, stipri atkarīgs no reljefa: te tātad augstas izšķirtspējas modelis sver."
  },
  "frost": {
   "q1": "Ko mēra {topic} reitings?",
-  "a1": "Nakts minimumu °C, no aukstākā — to pašu lauku, ko tropisko nakšu reitings kārto pretēji. Salnai svarīgs nav diennakts vidējais, bet gan tas, vai minimums šķērso nulli, jo tieši šis slieksnis bojā ziedēšanu un plēš caurules.",
+  "a1": "Nakts minimumu °C, no aukstākā – to pašu lauku, ko tropisko nakšu reitings kārto pretēji. Salnai svarīgs nav diennakts vidējais, bet gan tas, vai minimums šķērso nulli, jo tieši šis slieksnis bojā ziedēšanu un plēš caurules.",
   "q2": "Cik bieži {topic} mainās?",
   "a2": "Tas atsvaidzinās reizi stundā, bet skaitlis apraksta nākamo nakti, tāpēc saprātīgais lasīšanas brīdis ir iepriekšējais vakars. Skaidras, bezvēja naktis dod asākās salnas; mākoņu slānis vai vēsma spēj noturēt pilsētu par vairākiem grādiem virs kaimiņiem.",
   "q3": "No kurienes nāk minimālā temperatūra aiz {topic}?",
@@ -145,10 +145,10 @@
  },
  "fog": {
   "q1": "Ko mēra {topic} reitings?",
-  "a1": "Horizontālo redzamību metros, no zemākās — vienīgo reitingu vietnē, kur uzvar mazs skaitlis. Zem 1000 m pēc vienošanās skaitās migla, zem 200 m bieza migla un slieksnis, no kura traucējumi uz ceļa un lidostā sākas pa īstam.",
+  "a1": "Horizontālo redzamību metros, no zemākās – vienīgo reitingu vietnē, kur uzvar mazs skaitlis. Zem 1000 m pēc vienošanās skaitās migla, zem 200 m bieza migla un slieksnis, no kura traucējumi uz ceļa un lidostā sākas pa īstam.",
   "q2": "Cik bieži {topic} mainās?",
   "a2": "Reizi stundā, un migla šajā ziņā ir neparasti strauja: upes ieleja spēj no skaidra pāriet uz 100 m stundas laikā pēc saulrieta un tikpat ātri pacelties priekšpusdienas vidū. Reitings, nolasīts plkst. 08:00, un tas plkst. 11:00 var nedalīt gandrīz nevienu pilsētu.",
   "q3": "No kurienes nāk redzamība aiz {topic}?",
-  "a3": "No prognozes modeļu redzamības lauka caur Open-Meteo, katras pilsētas pašas koordinātēs. Migla ir izteikti vietēja — ielejas dibens var būt 50 m, kamēr nogāze virs tā ir skaidra — tāpēc modelēta tīkla vērtība ir norāde par apkārtni, nevis nolasījums lidostā."
+  "a3": "No prognozes modeļu redzamības lauka caur Open-Meteo, katras pilsētas pašas koordinātēs. Migla ir izteikti vietēja – ielejas dibens var būt 50 m, kamēr nogāze virs tā ir skaidra – tāpēc modelēta tīkla vērtība ir norāde par apkārtni, nevis nolasījums lidostā."
  }
 }

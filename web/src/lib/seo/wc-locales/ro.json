@@ -827,8 +827,8 @@
     "title": "Val de căldură în China — temperaturi live",
     "label": "China",
     "metaTitle": "Val de căldură în China — cele mai fierbinți orașe live",
-    "metaDesc": "Clasament live al căldurii pentru China: cele mai fierbinți orașe, de la «orașele-cuptor» din bazinul Yangtze până la depresiunea Turpan, ordonate după temperatură și actualizate din oră în oră.",
-    "leadCity": "Cel mai fierbinte loc din China în acest moment este {city}, cu {value} °C. De la «orașele-cuptor» din bazinul Yangtze până la depresiunea Turpan din Xinjiang, acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
+    "metaDesc": "Clasament live al căldurii pentru China: cele mai fierbinți orașe, de la „orașele-cuptor” din bazinul Yangtze până la depresiunea Turpan, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai fierbinte loc din China în acest moment este {city}, cu {value} °C. De la „orașele-cuptor” din bazinul Yangtze până la depresiunea Turpan din Xinjiang, acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
     "leadEmpty": "Unde este cel mai cald în China acum — în bazinul Yangtze sau în deșertul din Xinjiang? De îndată ce sosesc datele, acest clasament live ordonează după temperatură orașe precum Chongqing, Wuhan, Xi'an, Turpan și altele."
   },
   "heatwave-colombia": {
@@ -1741,7 +1741,7 @@
     "metaTitle": "Zăpușeală în Japonia — unde apasă cel mai tare aerul",
     "metaDesc": "Clasament live al punctului de rouă pentru Japonia: unde aerul este cel mai apăsător acum, de la ploile tsuyu la nopțile de sfârșit de vară pe care marea le ține calde, actualizat din oră în oră.",
     "leadCity": "Nicăieri în Japonia aerul nu apasă mai tare decât la {city} chiar acum, cu un punct de rouă de {value} °C. Țara este înăbușitoare fiindcă este înconjurată: anticiclonul Pacificului împinge aer saturat spre nord peste curentul Kuroshio, iar chiar și coasta Mării Japoniei, unde föhnul usucă aerul trecând peste munți, își vede nopțile închise la loc de curentul cald Tsushima. {count} orașe, reordonate din oră în oră.",
-    "leadEmpty": "Faptul că «mushiatsui» este un cuvânt separat de «atsui» are un motiv: ce te ține treaz într-un august japonez este punctul de rouă, nu termometrul, iar marea îl ține sus mult după ce se termină ploile tsuyu. De îndată ce sosesc măsurătorile, clasamentul live așază Tokyo, Osaka, Nagoya, Fukuoka și altele după cât de apăsător este aerul."
+    "leadEmpty": "Faptul că „mushiatsui” este un cuvânt separat de „atsui” are un motiv: ce te ține treaz într-un august japonez este punctul de rouă, nu termometrul, iar marea îl ține sus mult după ce se termină ploile tsuyu. De îndată ce sosesc măsurătorile, clasamentul live așază Tokyo, Osaka, Nagoya, Fukuoka și altele după cât de apăsător este aerul."
   },
   "mugginess-panama": {
     "title": "Aer zăpușitor în Panama — clasament live al punctului de rouă",

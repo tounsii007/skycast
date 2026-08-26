@@ -1,7 +1,7 @@
 {
  "heat": {
   "q1": "Wat meet de ranglijst van {topic}?",
-  "a1": "De luchttemperatuur zoals die nu is, op de eigen coördinaten van elke stad, in °C — niet het verwachte dagmaximum en geen stationsmeting die van een buurgemeente is geleend. Er wordt gesorteerd op warmste eerst, dus bovenaan staat de plaats die op dit moment het heetst is, niet die waarvan later de hoogste piek wordt verwacht.",
+  "a1": "De luchttemperatuur zoals die nu is, op de eigen coördinaten van elke stad, in °C – niet het verwachte dagmaximum en geen stationsmeting die van een buurgemeente is geleend. Er wordt gesorteerd op warmste eerst, dus bovenaan staat de plaats die op dit moment het heetst is, niet die waarvan later de hoogste piek wordt verwacht.",
   "q2": "Hoe vaak verandert {topic}?",
   "a2": "Op het ritme van de live verwachting, ruwweg elk uur, en de volgorde beweegt echt: een stad in het binnenland die door de middag snel oploopt, gaat voorbij een kuststad die de hele ochtend bovenaan stond. Twee keer op een dag gelezen levert twee verschillende lijsten op.",
   "q3": "Waar komt de temperatuur achter {topic} vandaan?",
@@ -9,7 +9,7 @@
  },
  "cold": {
   "q1": "Wat meet de ranglijst van {topic}?",
-  "a1": "De huidige luchttemperatuur in °C, koudste eerst — de omkering van de hitteranglijst, uit hetzelfde veld. Het is de temperatuur buiten op het moment dat je leest, niet het nachtminimum: het koudste uur van een winterdag valt meestal rond zonsopgang, dus een ranglijst om twaalf uur en een van voor het licht zien er heel anders uit.",
+  "a1": "De huidige luchttemperatuur in °C, koudste eerst – de omkering van de hitteranglijst, uit hetzelfde veld. Het is de temperatuur buiten op het moment dat je leest, niet het nachtminimum: het koudste uur van een winterdag valt meestal rond zonsopgang, dus een ranglijst om twaalf uur en een van voor het licht zien er heel anders uit.",
   "q2": "Hoe vaak verandert {topic}?",
   "a2": "Elk uur, met de live verwachting. Kouderanglijsten volgen eerder een dag- dan een weekritme, want de diepste kou verzamelt zich 's nachts in beschutte dalen en lost een uur of twee na zonsopgang weer op.",
   "q3": "Waar komt de temperatuur achter {topic} vandaan?",
@@ -17,47 +17,47 @@
  },
  "wind": {
   "q1": "Wat meet de ranglijst van {topic}?",
-  "a1": "De aanhoudende windsnelheid in km/h bij elke stad op dit moment — de gestage wind, niet de piekstoot, die doorgaans nog een derde tot de helft hoger ligt. Er wordt gesorteerd op sterkste eerst, waardoor een blootgestelde kust onder dezelfde storm meestal boven een binnenstad staat.",
+  "a1": "De aanhoudende windsnelheid in km/h bij elke stad op dit moment – de gestage wind, niet de piekstoot, die doorgaans nog een derde tot de helft hoger ligt. Er wordt gesorteerd op sterkste eerst, waardoor een blootgestelde kust onder dezelfde storm meestal boven een binnenstad staat.",
   "q2": "Hoe vaak verandert {topic}?",
   "a2": "Elk uur. Wind is de beweeglijkste van deze ranglijsten: een front dat over een land trekt, herschikt de hele lijst binnen enkele uren terwijl het passeert, en wie bij het ontbijt bovenaan staat, zit tegen de avond vaak nergens in de buurt van de top.",
   "q3": "Waar komt de windsnelheid achter {topic} vandaan?",
-  "a3": "Uit de mondiale modellen via Open-Meteo, met het hoge-resolutiemodel van MET Norway waar dat het gebied dekt — wat bij wind meer telt dan bij de meeste velden, omdat het terrein hem stuurt en een grof rooster juist de dalen en landtongen gladstrijkt die hem versnellen."
+  "a3": "Uit de mondiale modellen via Open-Meteo, met het hoge-resolutiemodel van MET Norway waar dat het gebied dekt – wat bij wind meer telt dan bij de meeste velden, omdat het terrein hem stuurt en een grof rooster juist de dalen en landtongen gladstrijkt die hem versnellen."
  },
  "uv": {
   "q1": "Wat meet de ranglijst van {topic}?",
-  "a1": "De UV-index op zijn dagmaximum — de piek die de zon rond de zonnehoogste stand bereikt, niet de waarde op het moment dat je de pagina opent. Dat is met opzet: de zinvolle waarde om op te plannen is die waaraan je 's middags wordt blootgesteld, en tegen de tijd dat ze meetbaar is, is de blootstelling al gebeurd.",
+  "a1": "De UV-index op zijn dagmaximum – de piek die de zon rond de zonnehoogste stand bereikt, niet de waarde op het moment dat je de pagina opent. Dat is met opzet: de zinvolle waarde om op te plannen is die waaraan je 's middags wordt blootgesteld, en tegen de tijd dat ze meetbaar is, is de blootstelling al gebeurd.",
   "q2": "Hoe vaak verandert {topic}?",
   "a2": "De piek is een dagwaarde, bijgewerkt in de uurlijkse verwachtingscyclus zodra de bewolking in het model verandert. Van dag tot dag beweegt ze met het seizoen en de zonnestand, waardoor de ranglijst veel rustiger ligt dan de wind- of regenlijsten.",
   "q3": "Waar komt de UV-index achter {topic} vandaan?",
-  "a3": "Uit de verwachtingsmodellen via Open-Meteo, die hem afleiden uit de zonnehoogte, de ozonkolom en de gemodelleerde bewolking. Hoogte tilt hem merkbaar op — ruwweg een tiende meer per duizend meter — waardoor bergplaatsen op dezelfde breedte boven kustplaatsen uitkomen."
+  "a3": "Uit de verwachtingsmodellen via Open-Meteo, die hem afleiden uit de zonnehoogte, de ozonkolom en de gemodelleerde bewolking. Hoogte tilt hem merkbaar op – ruwweg een tiende meer per duizend meter – waardoor bergplaatsen op dezelfde breedte boven kustplaatsen uitkomen."
  },
  "aqi": {
   "q1": "Wat meet de ranglijst van {topic}?",
-  "a1": "De luchtkwaliteit op de US AQI-schaal, een index van 0 tot 500 die de op dat moment slechtste stof neemt — meestal fijnstof of ozon — en die ene rapporteert. Een stad kan deze ranglijst dus aanvoeren op een zomerse ozonmiddag en in de winter opnieuw door houtrook, om totaal andere redenen.",
+  "a1": "De luchtkwaliteit op de US AQI-schaal, een index van 0 tot 500 die de op dat moment slechtste stof neemt – meestal fijnstof of ozon – en die ene rapporteert. Een stad kan deze ranglijst dus aanvoeren op een zomerse ozonmiddag en in de winter opnieuw door houtrook, om totaal andere redenen.",
   "q2": "Hoe vaak verandert {topic}?",
   "a2": "Elk uur. Luchtkwaliteit heeft een uitgesproken dagverloop: verkeer piekt 's ochtends en 's avonds, ozon bouwt op door een zonnige middag, en een winterse inversie kan alles dagenlang vasthouden zonder dat de ranglijst noemenswaardig beweegt.",
   "q3": "Waar komen de luchtgegevens achter {topic} vandaan?",
-  "a3": "Van Copernicus CAMS, de Europese dienst voor atmosfeerbewaking, geleverd via de luchtkwaliteits-API van Open-Meteo. Het zijn gemodelleerde concentraties op een rooster en geen metingen van een specifieke meetpost langs de weg — ze beschrijven dus de lucht boven een stad en niet die op één kruispunt erin."
+  "a3": "Van Copernicus CAMS, de Europese dienst voor atmosfeerbewaking, geleverd via de luchtkwaliteits-API van Open-Meteo. Het zijn gemodelleerde concentraties op een rooster en geen metingen van een specifieke meetpost langs de weg – ze beschrijven dus de lucht boven een stad en niet die op één kruispunt erin."
  },
  "pollen": {
   "q1": "Wat meet de ranglijst van {topic}?",
-  "a1": "De pollenconcentratie in de lucht uit het CAMS-pollenmodel, hoogste eerst. Het dekt de belangrijkste allergene taxa van het seizoen — berk en andere bomen in het voorjaar, grassen in de vroege zomer, ambrosia en bijvoet laat — zodat de koploper niet alleen in hoeveelheid verandert maar ook in welk pollen het doet.",
+  "a1": "De pollenconcentratie in de lucht uit het CAMS-pollenmodel, hoogste eerst. Het dekt de belangrijkste allergene taxa van het seizoen – berk en andere bomen in het voorjaar, grassen in de vroege zomer, ambrosia en bijvoet laat – zodat de koploper niet alleen in hoeveelheid verandert maar ook in welk pollen het doet.",
   "q2": "Hoe vaak verandert {topic}?",
   "a2": "Elk uur in de verwachtingscyclus, al ligt daaronder een seizoensritme. Binnen een dag dragen droge warme middagen met een lichte bries het meest; regen wast de lucht binnen een uur schoon en kan een stad meerdere plaatsen laten zakken.",
   "q3": "Waar komen de pollengegevens achter {topic} vandaan?",
-  "a3": "Uit het Europese CAMS-pollenmodel via Open-Meteo, de enige bron in deze stapel die pollen voert — MET Norway modelleert ze niet. Het pollendomein van CAMS is Europa, waardoor de ranglijst zinvol is voor Europese steden en elders dun of leeg."
+  "a3": "Uit het Europese CAMS-pollenmodel via Open-Meteo, de enige bron in deze stapel die pollen voert – MET Norway modelleert ze niet. Het pollendomein van CAMS is Europa, waardoor de ranglijst zinvol is voor Europese steden en elders dun of leeg."
  },
  "dust": {
   "q1": "Wat meet de ranglijst van {topic}?",
-  "a1": "De woestijnstofconcentratie in µg/m³ — het gemodelleerde minerale stof zelf, niet het totale PM10. Precies daar zit het punt van de pagina: PM10 gooit stof op één hoop met verkeers- en verbrandingsdeeltjes, zodat een stad slecht PM10 kan hebben en nauwelijks stof, of onder een echte stofpluim kan liggen die een algemene vervuilingsindex amper als bijzonder registreert.",
+  "a1": "De woestijnstofconcentratie in µg/m³ – het gemodelleerde minerale stof zelf, niet het totale PM10. Precies daar zit het punt van de pagina: PM10 gooit stof op één hoop met verkeers- en verbrandingsdeeltjes, zodat een stad slecht PM10 kan hebben en nauwelijks stof, of onder een echte stofpluim kan liggen die een algemene vervuilingsindex amper als bijzonder registreert.",
   "q2": "Hoe vaak verandert {topic}?",
   "a2": "Elk uur. Een stofuitbraak is een reizende gebeurtenis en geen plaatselijke toestand: een pluim die van een woestijn is opgetild, kan 's nachts een zee oversteken, meerdere steden een dag of twee bovenaan de ranglijst zetten en tegen het eind van de week weer verdwenen zijn.",
   "q3": "Waar komen de stofgegevens achter {topic} vandaan?",
-  "a3": "Uit het stofveld van Copernicus CAMS via de luchtkwaliteits-API van Open-Meteo — hetzelfde model dat Saharastof over de Middellandse Zee volgt. Omdat het een model is en geen meetnet, dekt het ook de brongebieden zelf, waar grondinstrumenten dun gezaaid zijn."
+  "a3": "Uit het stofveld van Copernicus CAMS via de luchtkwaliteits-API van Open-Meteo – hetzelfde model dat Saharastof over de Middellandse Zee volgt. Omdat het een model is en geen meetnet, dekt het ook de brongebieden zelf, waar grondinstrumenten dun gezaaid zijn."
  },
  "rain": {
   "q1": "Wat meet de ranglijst van {topic}?",
-  "a1": "Het zwaarste enkele kwartier regen dat in ruwweg de komende drie uur wordt verwacht, in millimeters — de piekbui, niet het totaal over die periode. Hij wordt afgelezen van de 15-minuten-neerslagreeks van het model, waardoor een stad met één heftige bui van tien minuten boven een stad staat waar de hele middag gestage lichte regen valt.",
+  "a1": "Het zwaarste enkele kwartier regen dat in ruwweg de komende drie uur wordt verwacht, in millimeters – de piekbui, niet het totaal over die periode. Hij wordt afgelezen van de 15-minuten-neerslagreeks van het model, waardoor een stad met één heftige bui van tien minuten boven een stad staat waar de hele middag gestage lichte regen valt.",
   "q2": "Hoe vaak verandert {topic}?",
   "a2": "Elk uur, en het is de grilligste ranglijst van de site. Een buiencel leeft geen uur; boven de stad die nu bovenaan staat, valt bij de volgende ronde misschien niets meer, terwijl een tot dan toe droge plaats naar de eerste plek is opgeschoven.",
   "q3": "Waar komt de regenverwachting achter {topic} vandaan?",
@@ -65,15 +65,15 @@
  },
  "snow": {
   "q1": "Wat meet de ranglijst van {topic}?",
-  "a1": "Verse sneeuw in centimeters, opgeteld over een venster van zeven dagen — hoeveel nieuwe sneeuw er is gevallen, niet hoe diep het pak op de grond ligt. Een plaats met twee meter onderlaag en een rustige week staat onder een die net 20 cm in één nacht kreeg, en dat is voor de vraag van deze pagina het juiste antwoord.",
+  "a1": "Verse sneeuw in centimeters, opgeteld over een venster van zeven dagen – hoeveel nieuwe sneeuw er is gevallen, niet hoe diep het pak op de grond ligt. Een plaats met twee meter onderlaag en een rustige week staat onder een die net 20 cm in één nacht kreeg, en dat is voor de vraag van deze pagina het juiste antwoord.",
   "q2": "Hoe vaak verandert {topic}?",
   "a2": "Elk uur in de verwachtingscyclus, maar het venster van zeven dagen maakt hem traag: één storm kan een stad meerdere dagen bovenaan houden, en de lijst wordt pas echt herschikt als het volgende systeem aankomt.",
   "q3": "Waar komt de sneeuwval achter {topic} vandaan?",
-  "a3": "Uit de verwachtingsmodellen via Open-Meteo, met MET Norway waar dat het gebied dekt — wat in de bergen telt, want sneeuwval hangt steil van de hoogte af, en een grof rooster legt een heel dal op één hoogte die het niet heeft."
+  "a3": "Uit de verwachtingsmodellen via Open-Meteo, met MET Norway waar dat het gebied dekt – wat in de bergen telt, want sneeuwval hangt steil van de hoogte af, en een grof rooster legt een heel dal op één hoogte die het niet heeft."
  },
  "warmNight": {
   "q1": "Wat meet de ranglijst van {topic}?",
-  "a1": "Het nachtminimum in °C, warmste eerst — de laagste waarde waar de stad niet onder zakt, in plaats van het maximum dat ze haalt. Een tropennacht, per afspraak een die boven 20 °C blijft, is het cijfer dat bepaalt of mensen slapen, en het enige hittecijfer dat een dagmaximum nooit laat zien.",
+  "a1": "Het nachtminimum in °C, warmste eerst – de laagste waarde waar de stad niet onder zakt, in plaats van het maximum dat ze haalt. Een tropennacht, per afspraak een die boven 20 °C blijft, is het cijfer dat bepaalt of mensen slapen, en het enige hittecijfer dat een dagmaximum nooit laat zien.",
   "q2": "Hoe vaak verandert {topic}?",
   "a2": "Hij wordt elk uur met de verwachting bijgewerkt, maar het onderliggende cijfer geldt voor één nacht. De ranglijst beweegt trager dan de dag-hittelijst: dichtbebouwde centra en kusten houden hun warmte nacht na nacht vast, terwijl plaatsen in het binnenland betrouwbaar afkoelen.",
   "q3": "Waar komt het temperatuurminimum achter {topic} vandaan?",
@@ -81,25 +81,25 @@
  },
  "feels": {
   "q1": "Wat meet de ranglijst van {topic}?",
-  "a1": "De gevoelstemperatuur in °C — hoe de lucht aanvoelt zodra vocht, wind en straling zijn meegerekend, niet wat een thermometer in de schaduw aanwijst. In vochtige hitte ligt de gevoelswaarde flink boven de werkelijke temperatuur, omdat zweet slecht verdampt als de lucht toch al bijna verzadigd is.",
+  "a1": "De gevoelstemperatuur in °C – hoe de lucht aanvoelt zodra vocht, wind en straling zijn meegerekend, niet wat een thermometer in de schaduw aanwijst. In vochtige hitte ligt de gevoelswaarde flink boven de werkelijke temperatuur, omdat zweet slecht verdampt als de lucht toch al bijna verzadigd is.",
   "q2": "Hoe vaak verandert {topic}?",
-  "a2": "Elk uur. Hij kan binnen één middag van de kale temperatuurranglijst afwijken: trekt de zeewind aan, dan zakt de gevoelswaarde terwijl de gemeten temperatuur blijft staan — een kuststad zakt in deze lijst dus weg zonder ook maar één graad af te koelen.",
+  "a2": "Elk uur. Hij kan binnen één middag van de kale temperatuurranglijst afwijken: trekt de zeewind aan, dan zakt de gevoelswaarde terwijl de gemeten temperatuur blijft staan – een kuststad zakt in deze lijst dus weg zonder ook maar één graad af te koelen.",
   "q3": "Waar komt de gevoelstemperatuur achter {topic} vandaan?",
   "a3": "Ze wordt door de verwachtingsmodellen berekend uit temperatuur, relatieve vochtigheid, windsnelheid en straling, geleverd via Open-Meteo. Omdat ze vier velden in één getal vouwt, kan ze bij twee steden die naast elkaar in de ranglijst staan om heel verschillende redenen hoog zijn."
  },
  "mugginess": {
   "q1": "Wat meet de ranglijst van {topic}?",
-  "a1": "Het dauwpunt in °C, niet de relatieve vochtigheid — en op dat verschil draait de pagina. Relatieve vochtigheid is een verhouding die 's nachts al stijgt simpelweg omdat de lucht afkoelt; 90 % bij zonsopgang kan volmaakt aangenaam zijn. Het dauwpunt meet hoeveel water de lucht werkelijk vasthoudt: boven ongeveer 20 °C voelt het benauwd, wat de thermometer ook zegt.",
+  "a1": "Het dauwpunt in °C, niet de relatieve vochtigheid – en op dat verschil draait de pagina. Relatieve vochtigheid is een verhouding die 's nachts al stijgt simpelweg omdat de lucht afkoelt; 90 % bij zonsopgang kan volmaakt aangenaam zijn. Het dauwpunt meet hoeveel water de lucht werkelijk vasthoudt: boven ongeveer 20 °C voelt het benauwd, wat de thermometer ook zegt.",
   "q2": "Hoe vaak verandert {topic}?",
-  "a2": "Elk uur. Het dauwpunt is over een dag veel stabieler dan de relatieve vochtigheid, waardoor deze ranglijst schuift in plaats van springt — ze verandert wanneer de luchtmassa verandert, doorgaans bij een front of een zeewind, en niet simpelweg omdat de zon onder is.",
+  "a2": "Elk uur. Het dauwpunt is over een dag veel stabieler dan de relatieve vochtigheid, waardoor deze ranglijst schuift in plaats van springt – ze verandert wanneer de luchtmassa verandert, doorgaans bij een front of een zeewind, en niet simpelweg omdat de zon onder is.",
   "q3": "Waar komt het dauwpunt achter {topic} vandaan?",
   "a3": "Het wordt hier afgeleid uit de temperatuur en relatieve vochtigheid van het model voor elke stad, met de gebruikelijke Magnus-formule, op gegevens van Open-Meteo met MET Norway als terugval. Het wordt dus op de eigen coördinaten van elke stad berekend en niet van een regiokaart afgelezen."
  },
  "sea": {
   "q1": "Wat meet de ranglijst van {topic}?",
-  "a1": "De zeewatertemperatuur in °C in het water voor elke kuststad — zwemwatertemperatuur, warmste eerst. Steden in het binnenland dragen helemaal geen mariene waarde en vallen volledig uit de lijst, waardoor deze ranglijst een kustlijn is en geen land.",
+  "a1": "De zeewatertemperatuur in °C in het water voor elke kuststad – zwemwatertemperatuur, warmste eerst. Steden in het binnenland dragen helemaal geen mariene waarde en vallen volledig uit de lijst, waardoor deze ranglijst een kustlijn is en geen land.",
   "q2": "Hoe vaak verandert {topic}?",
-  "a2": "Hij wordt elk uur bijgewerkt maar beweegt traag, omdat water een veel grotere warmtecapaciteit heeft dan lucht. De zeetemperatuur loopt ruwweg een maand achter op het seizoen — daarom verslaat de nazomer de hoogzomer om te zwemmen, en daarom telt één hete week hier nauwelijks.",
+  "a2": "Hij wordt elk uur bijgewerkt maar beweegt traag, omdat water een veel grotere warmtecapaciteit heeft dan lucht. De zeetemperatuur loopt ruwweg een maand achter op het seizoen – daarom verslaat de nazomer de hoogzomer om te zwemmen, en daarom telt één hete week hier nauwelijks.",
   "q3": "Waar komt de zeetemperatuur achter {topic} vandaan?",
   "a3": "Uit het mariene verwachtingsrooster via Open-Meteo, bemonsterd op het eigen punt van elke kuststad. Het is de temperatuur van het open oppervlaktewater bij de stad en niet die van een bepaalde afgesloten baai, die op een windstille zonnige dag meerdere graden warmer kan zijn."
  },
@@ -107,7 +107,7 @@
   "q1": "Wat meet de ranglijst van {topic}?",
   "a1": "De uren felle zon die vandaag worden verwacht, langste eerst. Geteld wordt de tijd met directe zon en niet de afwezigheid van bewolking, waardoor een dag met dun hoog wolkendek nog goed kan scoren terwijl een kortere dag onder laag gesloten dek bijna nul haalt.",
   "q2": "Hoe vaak verandert {topic}?",
-  "a2": "Hij wordt elk uur bijgewerkt, maar het cijfer is een dagtotaal en zet zich in de loop van de dag vast in plaats van heen en weer te schommelen. Over het jaar wordt de ranglijst evenzeer door de daglengte bepaald als door de bewolking — midden in de zomer kan een noordelijke stad een mediterrane overtreffen.",
+  "a2": "Hij wordt elk uur bijgewerkt, maar het cijfer is een dagtotaal en zet zich in de loop van de dag vast in plaats van heen en weer te schommelen. Over het jaar wordt de ranglijst evenzeer door de daglengte bepaald als door de bewolking – midden in de zomer kan een noordelijke stad een mediterrane overtreffen.",
   "q3": "Waar komt de zonneschijnduur achter {topic} vandaan?",
   "a3": "Uit het dagelijkse zonneschijnduur-veld van de verwachtingsmodellen via Open-Meteo, berekend op de coördinaten van elke stad. Het is een uit straling en bewolking afgeleide modelgrootheid en geen aflezing van een zonneschijnmeter."
  },
@@ -117,11 +117,11 @@
   "q2": "Hoe vaak verandert {topic}?",
   "a2": "Elk uur in de verwachtingscyclus, maar met geheugen: omdat het aantal dagen sinds regen in de score zit, blijft een landschap dat al weken uitdroogt ook op een windstille dag hoog, en één natte dag trekt de score scherp omlaag.",
   "q3": "Waar komen de invoerwaarden achter {topic} vandaan?",
-  "a3": "Alle vier komen uit de verwachtingsmodellen via Open-Meteo en worden hier tot de score verrekend, niet stroomopwaarts. De banden liggen vast — 20 matig, 40 hoog, 60 zeer hoog, 80 extreem — waardoor een score tussen twee landen vergelijkbaar is, wat een nationale brandindex niet kan."
+  "a3": "Alle vier komen uit de verwachtingsmodellen via Open-Meteo en worden hier tot de score verrekend, niet stroomopwaarts. De banden liggen vast – 20 matig, 40 hoog, 60 zeer hoog, 80 extreem – waardoor een score tussen twee landen vergelijkbaar is, wat een nationale brandindex niet kan."
  },
  "drought": {
   "q1": "Wat meet de ranglijst van {topic}?",
-  "a1": "Het aantal dagen sinds de laatste noemenswaardige regen — minstens één millimeter — teruggeteld vanaf nu en gesorteerd op langste eerst. Een spatje motregen dat de stoep nat maakt, zet de telling niet terug, want het bereikt de wortelzone evenmin.",
+  "a1": "Het aantal dagen sinds de laatste noemenswaardige regen – minstens één millimeter – teruggeteld vanaf nu en gesorteerd op langste eerst. Een spatje motregen dat de stoep nat maakt, zet de telling niet terug, want het bereikt de wortelzone evenmin.",
   "q2": "Hoe vaak verandert {topic}?",
   "a2": "Elk uur, al is een droogteranglijst van nature traag: een stad klimt er dag na dag in omhoog en verlaat hem op één middag. De volgorde houdt daardoor vaak wekenlang stand en herschikt zich dan abrupt zodra er eindelijk een front overtrekt.",
   "q3": "Waar komt de neerslaggeschiedenis achter {topic} vandaan?",
@@ -129,26 +129,26 @@
  },
  "windChill": {
   "q1": "Wat meet de ranglijst van {topic}?",
-  "a1": "De gevoelstemperatuur in °C, koudste eerst — hoe koud de lucht aanvoelt op onbedekte huid zodra de wind is meegerekend. Bewegende lucht neemt het dunne warme laagje weg dat het lichaam onderhoudt, waardoor −5 °C bij stevige wind de huid ongeveer even snel warmte onttrekt als −15 °C bij windstilte.",
+  "a1": "De gevoelstemperatuur in °C, koudste eerst – hoe koud de lucht aanvoelt op onbedekte huid zodra de wind is meegerekend. Bewegende lucht neemt het dunne warme laagje weg dat het lichaam onderhoudt, waardoor −5 °C bij stevige wind de huid ongeveer even snel warmte onttrekt als −15 °C bij windstilte.",
   "q2": "Hoe vaak verandert {topic}?",
-  "a2": "Elk uur, en hij beweegt met de wind, niet met de temperatuur. Wordt een koude nacht windstil, dan kunnen de waarden van deze ranglijst tien graden stijgen zonder dat de thermometer zich verroert — precies daarom is de kale kouderanglijst een aparte pagina.",
+  "a2": "Elk uur, en hij beweegt met de wind, niet met de temperatuur. Wordt een koude nacht windstil, dan kunnen de waarden van deze ranglijst tien graden stijgen zonder dat de thermometer zich verroert – precies daarom is de kale kouderanglijst een aparte pagina.",
   "q3": "Waar komt de gevoelstemperatuur achter {topic} vandaan?",
-  "a3": "Het is de gevoelstemperatuur die de verwachtingsmodellen berekenen uit temperatuur, wind en vocht, geleverd via Open-Meteo met MET Norway als terugval. De gevoelige invoer is de windsnelheid, en die hangt sterk van het terrein af — een hoge-resolutiemodel telt hier dus."
+  "a3": "Het is de gevoelstemperatuur die de verwachtingsmodellen berekenen uit temperatuur, wind en vocht, geleverd via Open-Meteo met MET Norway als terugval. De gevoelige invoer is de windsnelheid, en die hangt sterk van het terrein af – een hoge-resolutiemodel telt hier dus."
  },
  "frost": {
   "q1": "Wat meet de ranglijst van {topic}?",
-  "a1": "Het nachtminimum in °C, koudste eerst — hetzelfde veld dat de tropennachtranglijst andersom sorteert. Voor vorst telt niet het daggemiddelde maar of het minimum onder nul duikt, want die drempel is wat bloesem beschadigt en leidingen laat springen.",
+  "a1": "Het nachtminimum in °C, koudste eerst – hetzelfde veld dat de tropennachtranglijst andersom sorteert. Voor vorst telt niet het daggemiddelde maar of het minimum onder nul duikt, want die drempel is wat bloesem beschadigt en leidingen laat springen.",
   "q2": "Hoe vaak verandert {topic}?",
   "a2": "Hij wordt elk uur bijgewerkt, maar het cijfer beschrijft de komende nacht, dus het zinvolle moment om te lezen is de avond ervoor. Heldere windstille nachten leveren de scherpste vorst; een wolkendek of een briesje kan een stad meerdere graden boven haar buren houden.",
   "q3": "Waar komt het temperatuurminimum achter {topic} vandaan?",
-  "a3": "Uit de mondiale modellen via Open-Meteo, met MET Norway als terugval, op de coördinaten van elke stad. Grondvorst kan optreden terwijl de luchttemperatuur een graad of twee boven nul blijft — deze ranglijst is dus een leidraad voor luchtminima en geen verwachting van rijp op het gras."
+  "a3": "Uit de mondiale modellen via Open-Meteo, met MET Norway als terugval, op de coördinaten van elke stad. Grondvorst kan optreden terwijl de luchttemperatuur een graad of twee boven nul blijft – deze ranglijst is dus een leidraad voor luchtminima en geen verwachting van rijp op het gras."
  },
  "fog": {
   "q1": "Wat meet de ranglijst van {topic}?",
-  "a1": "Het horizontale zicht in meters, laagste eerst — de enige ranglijst op de site waar een klein getal wint. Onder 1.000 m geldt per afspraak als mist, onder 200 m als dichte mist en als de drempel waarbij hinder op de weg en op luchthavens serieus begint.",
+  "a1": "Het horizontale zicht in meters, laagste eerst – de enige ranglijst op de site waar een klein getal wint. Onder 1.000 m geldt per afspraak als mist, onder 200 m als dichte mist en als de drempel waarbij hinder op de weg en op luchthavens serieus begint.",
   "q2": "Hoe vaak verandert {topic}?",
   "a2": "Elk uur, en mist is daarin ongewoon abrupt: een rivierdal kan binnen een uur na zonsondergang van helder naar 100 m gaan, en halverwege de ochtend net zo snel oplossen. Een om 08:00 en een om 11:00 gelezen ranglijst kunnen bijna geen stad gemeen hebben.",
   "q3": "Waar komt het zicht achter {topic} vandaan?",
-  "a3": "Uit het zichtveld van de verwachtingsmodellen via Open-Meteo, op de eigen coördinaten van elke stad. Mist is sterk plaatselijk — een dalbodem kan op 50 m zitten terwijl de helling erboven helder is — waardoor een gemodelleerde roosterwaarde een leidraad is voor de omgeving en geen meting op de luchthaven."
+  "a3": "Uit het zichtveld van de verwachtingsmodellen via Open-Meteo, op de eigen coördinaten van elke stad. Mist is sterk plaatselijk – een dalbodem kan op 50 m zitten terwijl de helling erboven helder is – waardoor een gemodelleerde roosterwaarde een leidraad is voor de omgeving en geen meting op de luchthaven."
  }
 }

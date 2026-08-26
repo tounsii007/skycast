@@ -1,7 +1,7 @@
 {
  "heat": {
   "q1": "Kaj meri lestvica {topic}?",
-  "a1": "Temperaturo zraka takšno, kakršna je prav zdaj, na lastnih koordinatah vsakega mesta, v °C — ne napovedanega dnevnega maksimuma in nobenega odčitka postaje, izposojenega iz sosednjega kraja. Razvršča se od najtoplejšega, tako da na vrhu stoji kraj, ki je v tem trenutku najbolj vroč, in ne tisti, kjer se vrh pričakuje pozneje.",
+  "a1": "Temperaturo zraka takšno, kakršna je prav zdaj, na lastnih koordinatah vsakega mesta, v °C – ne napovedanega dnevnega maksimuma in nobenega odčitka postaje, izposojenega iz sosednjega kraja. Razvršča se od najtoplejšega, tako da na vrhu stoji kraj, ki je v tem trenutku najbolj vroč, in ne tisti, kjer se vrh pričakuje pozneje.",
   "q2": "Kako pogosto se {topic} spreminja?",
   "a2": "V ritmu napovedi v živo, torej približno vsako uro, in vrstni red se resnično premika: mesto v notranjosti, ki popoldne hitro narašča, prehiti obalno, ki je vodilo vse dopoldne. Prebrana dvakrat na dan da dva različna seznama.",
   "q3": "Od kod prihaja temperatura za {topic}?",
@@ -9,7 +9,7 @@
  },
  "cold": {
   "q1": "Kaj meri lestvica {topic}?",
-  "a1": "Trenutno temperaturo zraka v °C, od najhladnejše — obrnjeno stran lestvice vročine, iz istega polja. To je temperatura zunaj v trenutku, ko berete, ne nočni minimum: najhladnejša ura zimskega dne pade običajno ob zori, zato opoldanska lestvica in tista pred svitom izgledata precej različno.",
+  "a1": "Trenutno temperaturo zraka v °C, od najhladnejše – obrnjeno stran lestvice vročine, iz istega polja. To je temperatura zunaj v trenutku, ko berete, ne nočni minimum: najhladnejša ura zimskega dne pade običajno ob zori, zato opoldanska lestvica in tista pred svitom izgledata precej različno.",
   "q2": "Kako pogosto se {topic} spreminja?",
   "a2": "Vsako uro, skupaj z napovedjo v živo. Lestvice mraza gredo bolj po dnevnem kot po tedenskem ritmu, kajti najgloblji mraz se čez noč zbira v zavetnih dolinah in se uro ali dve po sončnem vzhodu razide.",
   "q3": "Od kod prihaja temperatura za {topic}?",
@@ -17,23 +17,23 @@
  },
  "wind": {
   "q1": "Kaj meri lestvica {topic}?",
-  "a1": "Hitrost ustaljenega vetra v km/h pri vsakem mestu prav zdaj — stanoviten veter, ne sunek vrha, ki je običajno še za tretjino do polovico višji. Razvršča se od najmočnejšega, zato izpostavljena obala pod isto nevihto stoji praviloma nad mestom v notranjosti.",
+  "a1": "Hitrost ustaljenega vetra v km/h pri vsakem mestu prav zdaj – stanoviten veter, ne sunek vrha, ki je običajno še za tretjino do polovico višji. Razvršča se od najmočnejšega, zato izpostavljena obala pod isto nevihto stoji praviloma nad mestom v notranjosti.",
   "q2": "Kako pogosto se {topic} spreminja?",
   "a2": "Vsako uro. Veter je od teh lestvic najbolj gibljiv: fronta, ki prečka državo, prerazporedi ves seznam v nekaj urah, medtem ko gre mimo, in tisti, ki vodi ob zajtrku, je zvečer pogosto daleč od vrha.",
   "q3": "Od kod prihaja hitrost vetra za {topic}?",
-  "a3": "Iz globalnih modelov prek Open-Meteo, z visokoločljivostnim modelom MET Norway tam, kjer pokriva območje — kar pri vetru tehta več kot pri večini polj, ker ga vodi relief, groba mreža pa zgladi prav tiste doline in rtove, ki ga pospešujejo."
+  "a3": "Iz globalnih modelov prek Open-Meteo, z visokoločljivostnim modelom MET Norway tam, kjer pokriva območje – kar pri vetru tehta več kot pri večini polj, ker ga vodi relief, groba mreža pa zgladi prav tiste doline in rtove, ki ga pospešujejo."
  },
  "uv": {
   "q1": "Kaj meri lestvica {topic}?",
-  "a1": "UV-indeks v njegovem dnevnem maksimumu — vrh, ki ga sonce doseže okoli pravega poldneva, ne vrednosti v trenutku, ko odprete stran. To je namerno: številka, po kateri se splača načrtovati, je tista, ki ji boste izpostavljeni sredi dneva, in ko postane merljiva, se je izpostavljenost že zgodila.",
+  "a1": "UV-indeks v njegovem dnevnem maksimumu – vrh, ki ga sonce doseže okoli pravega poldneva, ne vrednosti v trenutku, ko odprete stran. To je namerno: številka, po kateri se splača načrtovati, je tista, ki ji boste izpostavljeni sredi dneva, in ko postane merljiva, se je izpostavljenost že zgodila.",
   "q2": "Kako pogosto se {topic} spreminja?",
   "a2": "Vrh je dnevna številka, osvežena v urnem ciklu napovedi, kakor se oblačnost v modelu spreminja. Iz dneva v dan se premika z letnim časom in višino sonca, zato lestvica leži veliko mirneje od seznamov vetra ali dežja.",
   "q3": "Od kod prihaja UV-indeks za {topic}?",
-  "a3": "Iz napovednih modelov prek Open-Meteo, ki ga izpeljujejo iz višine sonca, ozonskega stolpca in modelirane oblačnosti. Nadmorska višina ga občutno dvigne — grobo za desetino na vsakih tisoč metrov — in zato gorski kraji stojijo nad obalnimi na isti širini."
+  "a3": "Iz napovednih modelov prek Open-Meteo, ki ga izpeljujejo iz višine sonca, ozonskega stolpca in modelirane oblačnosti. Nadmorska višina ga občutno dvigne – grobo za desetino na vsakih tisoč metrov – in zato gorski kraji stojijo nad obalnimi na isti širini."
  },
  "aqi": {
   "q1": "Kaj meri lestvica {topic}?",
-  "a1": "Kakovost zraka na lestvici US AQI, indeksu od 0 do 500, ki vzame v danem trenutku najslabše onesnaževalo — običajno drobne delce ali ozon — in poroča prav njega. Mesto lahko tako to lestvico vodi v poletnem ozonskem popoldnevu in jo znova povede pozimi zaradi lesnega dima, iz povsem drugih razlogov.",
+  "a1": "Kakovost zraka na lestvici US AQI, indeksu od 0 do 500, ki vzame v danem trenutku najslabše onesnaževalo – običajno drobne delce ali ozon – in poroča prav njega. Mesto lahko tako to lestvico vodi v poletnem ozonskem popoldnevu in jo znova povede pozimi zaradi lesnega dima, iz povsem drugih razlogov.",
   "q2": "Kako pogosto se {topic} spreminja?",
   "a2": "Vsako uro. Kakovost zraka ima izrazit dnevni potek: promet vrhuni zjutraj in zvečer, ozon se nabira skozi sončno popoldne, zimska inverzija pa zna vse zadržati več dni, ne da bi se lestvica bistveno premaknila.",
   "q3": "Od kod prihajajo podatki o zraku za {topic}?",
@@ -41,7 +41,7 @@
  },
  "pollen": {
   "q1": "Kaj meri lestvica {topic}?",
-  "a1": "Koncentracijo cvetnega prahu v zraku iz peloidnega modela CAMS, od najvišje. Zajema glavne alergene taksone sezone — brezo in drugo drevje spomladi, trave v zgodnjem poletju, ambrozijo in pelin pozno — tako da se vodilno mesto ne spreminja le po količini, ampak tudi po tem, kateri pelod ga tja postavi.",
+  "a1": "Koncentracijo cvetnega prahu v zraku iz peloidnega modela CAMS, od najvišje. Zajema glavne alergene taksone sezone – brezo in drugo drevje spomladi, trave v zgodnjem poletju, ambrozijo in pelin pozno – tako da se vodilno mesto ne spreminja le po količini, ampak tudi po tem, kateri pelod ga tja postavi.",
   "q2": "Kako pogosto se {topic} spreminja?",
   "a2": "Vsako uro v ciklu napovedi, čeprav spodaj teče sezonski ritem. Znotraj dneva največ nosijo suha topla popoldneva z rahlim vetričem; dež izpere zrak v eni uri in zna mesto spustiti za več mest.",
   "q3": "Od kod prihajajo podatki o pelodu za {topic}?",
@@ -49,15 +49,15 @@
  },
  "dust": {
   "q1": "Kaj meri lestvica {topic}?",
-  "a1": "Koncentracijo puščavskega prahu v µg/m³ — sam modelirani mineralni prah, ne skupni PM10. Prav v tem je smisel te strani: PM10 meče prah na isti kup z delci iz prometa in zgorevanja, tako da ima lahko mesto slab PM10 in skoraj nič prahu, ali pa leži pod pravim prašnim pramenom, ki ga splošni indeks onesnaženosti komaj zabeleži kot nenavadnega.",
+  "a1": "Koncentracijo puščavskega prahu v µg/m³ – sam modelirani mineralni prah, ne skupni PM10. Prav v tem je smisel te strani: PM10 meče prah na isti kup z delci iz prometa in zgorevanja, tako da ima lahko mesto slab PM10 in skoraj nič prahu, ali pa leži pod pravim prašnim pramenom, ki ga splošni indeks onesnaženosti komaj zabeleži kot nenavadnega.",
   "q2": "Kako pogosto se {topic} spreminja?",
   "a2": "Vsako uro. Prašni dogodek je popotni pojav, ne krajevno stanje: pramen, dvignjen s puščave, zna čez noč prečkati morje, za dan ali dva postaviti več mest na čelo lestvice in do konca tedna izginiti.",
   "q3": "Od kod prihajajo podatki o prahu za {topic}?",
-  "a3": "Iz polja prahu Copernicus CAMS prek API-ja za kakovost zraka Open-Meteo — istega modela, ki spremlja saharski prah nad Sredozemljem. Ker gre za model, ne za merilno mrežo, pokriva tudi sama izvorna območja, kjer je prizemnih instrumentov malo."
+  "a3": "Iz polja prahu Copernicus CAMS prek API-ja za kakovost zraka Open-Meteo – istega modela, ki spremlja saharski prah nad Sredozemljem. Ker gre za model, ne za merilno mrežo, pokriva tudi sama izvorna območja, kjer je prizemnih instrumentov malo."
  },
  "rain": {
   "q1": "Kaj meri lestvica {topic}?",
-  "a1": "Najmočnejšo posamezno četrt ure dežja, pričakovano v približno naslednjih treh urah, v milimetrih — vrhunski naliv, ne seštevka za obdobje. Odčita se iz 15-minutnega niza padavin v modelu, tako da mesto z enim silovitim desetminutnim nalivom stoji nad tistim, kjer se vse popoldne pričakuje enakomeren rahel dež.",
+  "a1": "Najmočnejšo posamezno četrt ure dežja, pričakovano v približno naslednjih treh urah, v milimetrih – vrhunski naliv, ne seštevka za obdobje. Odčita se iz 15-minutnega niza padavin v modelu, tako da mesto z enim silovitim desetminutnim nalivom stoji nad tistim, kjer se vse popoldne pričakuje enakomeren rahel dež.",
   "q2": "Kako pogosto se {topic} spreminja?",
   "a2": "Vsako uro, in to je najbolj nestanovitna lestvica na strani. Konvektivna celica ne živi niti ure; nad mestom, ki zdaj vodi, pri naslednji osvežitvi morda ne pade nič, medtem ko se je dotlej suh kraj povzpel na prvo mesto.",
   "q3": "Od kod prihaja napoved dežja za {topic}?",
@@ -65,15 +65,15 @@
  },
  "snow": {
   "q1": "Kaj meri lestvica {topic}?",
-  "a1": "Svež sneg v centimetrih, sešteti v oknu sedmih dni — koliko novega snega je padlo, ne kako globoka je odeja na tleh. Središče z dvema metroma podlage in mirnim tednom stoji pod krajem, ki je pravkar čez noč dobil 20 cm, in za vprašanje te strani je to pravi odgovor.",
+  "a1": "Svež sneg v centimetrih, sešteti v oknu sedmih dni – koliko novega snega je padlo, ne kako globoka je odeja na tleh. Središče z dvema metroma podlage in mirnim tednom stoji pod krajem, ki je pravkar čez noč dobil 20 cm, in za vprašanje te strani je to pravi odgovor.",
   "q2": "Kako pogosto se {topic} spreminja?",
   "a2": "Vsako uro v ciklu napovedi, a okno sedmih dni jo naredi počasno: ena sama nevihta zna mesto držati na vrhu več dni, seznam pa se zares obrne šele s prihodom naslednjega sistema.",
   "q3": "Od kod prihaja sneženje za {topic}?",
-  "a3": "Iz napovednih modelov prek Open-Meteo, z MET Norway tam, kjer pokriva območje — kar v gorah šteje, kajti sneženje strmo zavisi od nadmorske višine, groba mreža pa celo dolino položi na eno koto, ki je nima."
+  "a3": "Iz napovednih modelov prek Open-Meteo, z MET Norway tam, kjer pokriva območje – kar v gorah šteje, kajti sneženje strmo zavisi od nadmorske višine, groba mreža pa celo dolino položi na eno koto, ki je nima."
  },
  "warmNight": {
   "q1": "Kaj meri lestvica {topic}?",
-  "a1": "Nočni minimum v °C, od najtoplejšega — prag, pod katerega mesto ne pade, namesto maksimuma, ki ga doseže. Tropska noč, po dogovoru tista, ki se drži nad 20 °C, je številka, ki odloča, ali ljudje spijo, in edina mera vročine, ki je dnevni maksimum nikoli ne pokaže.",
+  "a1": "Nočni minimum v °C, od najtoplejšega – prag, pod katerega mesto ne pade, namesto maksimuma, ki ga doseže. Tropska noč, po dogovoru tista, ki se drži nad 20 °C, je številka, ki odloča, ali ljudje spijo, in edina mera vročine, ki je dnevni maksimum nikoli ne pokaže.",
   "q2": "Kako pogosto se {topic} spreminja?",
   "a2": "Osvežuje se vsako uro z napovedjo, a številka v ozadju se nanaša na eno noč. Njena lestvica se premika počasneje od seznama dnevne vročine: gosto pozidana središča in obale držijo toploto noč za nočjo, medtem ko se kraji v notranjosti zanesljivo ohladijo.",
   "q3": "Od kod prihaja minimalna temperatura za {topic}?",
@@ -81,15 +81,15 @@
  },
  "feels": {
   "q1": "Kaj meri lestvica {topic}?",
-  "a1": "Občuteno temperaturo v °C — kakšen se zdi zrak, ko so upoštevani vlaga, veter in sevanje, ne kaj kaže termometer v senci. V vlažni vročini leži občutena vrednost občutno nad dejansko temperaturo, ker se znoj slabo izhlapeva, kadar je zrak tako ali tako blizu nasičenja.",
+  "a1": "Občuteno temperaturo v °C – kakšen se zdi zrak, ko so upoštevani vlaga, veter in sevanje, ne kaj kaže termometer v senci. V vlažni vročini leži občutena vrednost občutno nad dejansko temperaturo, ker se znoj slabo izhlapeva, kadar je zrak tako ali tako blizu nasičenja.",
   "q2": "Kako pogosto se {topic} spreminja?",
-  "a2": "Vsako uro. Od lestvice čiste temperature se lahko razide v enem samem popoldnevu: ko se okrepi morski vetrič, občutena vrednost pade, izmerjena temperatura pa drži — obalno mesto tako zdrsne po tem seznamu, ne da bi se ohladilo za eno samo stopinjo.",
+  "a2": "Vsako uro. Od lestvice čiste temperature se lahko razide v enem samem popoldnevu: ko se okrepi morski vetrič, občutena vrednost pade, izmerjena temperatura pa drži – obalno mesto tako zdrsne po tem seznamu, ne da bi se ohladilo za eno samo stopinjo.",
   "q3": "Od kod prihaja občutena temperatura za {topic}?",
   "a3": "Računajo jo napovedni modeli iz temperature, relativne vlage, hitrosti vetra in sevanja, dostavlja pa jo Open-Meteo. Ker štiri polja zloži v eno številko, je lahko visoka iz čisto različnih razlogov pri dveh mestih, ki na lestvici stojita drugo ob drugem."
  },
  "mugginess": {
   "q1": "Kaj meri lestvica {topic}?",
-  "a1": "Rosišče v °C, ne relativne vlage — in na tej razliki stran stoji. Relativna vlaga je razmerje, ki ponoči raste že zato, ker se zrak ohlaja; 90 % ob zori je lahko povsem prijetnih. Rosišče meri, koliko vode zrak dejansko drži: nad približno 20 °C postane soparno, karkoli pravi termometer.",
+  "a1": "Rosišče v °C, ne relativne vlage – in na tej razliki stran stoji. Relativna vlaga je razmerje, ki ponoči raste že zato, ker se zrak ohlaja; 90 % ob zori je lahko povsem prijetnih. Rosišče meri, koliko vode zrak dejansko drži: nad približno 20 °C postane soparno, karkoli pravi termometer.",
   "q2": "Kako pogosto se {topic} spreminja?",
   "a2": "Vsako uro. Rosišče je čez dan veliko stanovitnejše od relativne vlage, zato ta lestvica bolj drsi kot skače: spremeni se, ko se zamenja zračna masa, običajno s fronto ali morskim vetričem, in ne preprosto zato, ker je sonce zašlo.",
   "q3": "Od kod prihaja rosišče za {topic}?",
@@ -97,9 +97,9 @@
  },
  "sea": {
   "q1": "Kaj meri lestvica {topic}?",
-  "a1": "Temperaturo morske gladine v °C v vodi pred vsakim obalnim mestom — temperaturo za kopanje, od najtoplejše. Mesta v notranjosti ne nosijo nobene morske vrednosti in s seznama izpadejo v celoti, zato je ta lestvica obalna črta, ne država.",
+  "a1": "Temperaturo morske gladine v °C v vodi pred vsakim obalnim mestom – temperaturo za kopanje, od najtoplejše. Mesta v notranjosti ne nosijo nobene morske vrednosti in s seznama izpadejo v celoti, zato je ta lestvica obalna črta, ne država.",
   "q2": "Kako pogosto se {topic} spreminja?",
-  "a2": "Osvežuje se vsako uro, a se premika počasi, ker ima voda daleč večjo toplotno kapaciteto od zraka. Temperatura morja za letnim časom zaostaja približno mesec dni — zato pozno poletje premaga vrhunec poletja za kopanje, in zato se en sam vroč teden tu komaj pozna.",
+  "a2": "Osvežuje se vsako uro, a se premika počasi, ker ima voda daleč večjo toplotno kapaciteto od zraka. Temperatura morja za letnim časom zaostaja približno mesec dni – zato pozno poletje premaga vrhunec poletja za kopanje, in zato se en sam vroč teden tu komaj pozna.",
   "q3": "Od kod prihaja temperatura morja za {topic}?",
   "a3": "Iz morske napovedne mreže prek Open-Meteo, vzeta v lastni točki vsakega obalnega mesta. Gre za temperaturo odprte površinske vode blizu mesta, ne določenega zaprtega zaliva, ki je v mirnem sončnem dnevu lahko za več stopinj toplejši."
  },
@@ -107,7 +107,7 @@
   "q1": "Kaj meri lestvica {topic}?",
   "a1": "Ure jasnega sonca, pričakovane danes, od najdaljših. Šteje se čas z neposrednim soncem, ne odsotnost oblakov, zato dan s tanko visoko oblačnostjo še vedno lahko dobro odreže, medtem ko krajši dan pod nizko sklenjeno odejo pristane blizu ničle.",
   "q2": "Kako pogosto se {topic} spreminja?",
-  "a2": "Osvežuje se vsako uro, a številka je dnevni seštevek in se med dnevom ustali, namesto da bi nihala. Čez leto lestvico določa dolžina dneva prav toliko kot oblačnost — sredi poletja zna severno mesto prekositi sredozemskega.",
+  "a2": "Osvežuje se vsako uro, a številka je dnevni seštevek in se med dnevom ustali, namesto da bi nihala. Čez leto lestvico določa dolžina dneva prav toliko kot oblačnost – sredi poletja zna severno mesto prekositi sredozemskega.",
   "q3": "Od kod prihaja trajanje sončnega obsevanja za {topic}?",
   "a3": "Iz dnevnega polja trajanja sončnega obsevanja v napovednih modelih prek Open-Meteo, izračunanega na koordinatah vsakega mesta. Gre za modelirano količino, izpeljano iz sevanja in oblačnosti, ne za odčitek heliografa."
  },
@@ -117,11 +117,11 @@
   "q2": "Kako pogosto se {topic} spreminja?",
   "a2": "Vsako uro v ciklu napovedi, a s spominom: ker dnevi brez dežja vstopajo v oceno, ostane pokrajina, ki se suši tedne, visoko tudi v mirnem dnevu, en sam moker dan pa oceno ostro potegne navzdol.",
   "q3": "Od kod prihajajo vhodi za {topic}?",
-  "a3": "Vsi štirje pridejo iz napovednih modelov prek Open-Meteo in se v oceno zložijo tukaj, ne više v verigi. Pasovi so trdni — 20 zmerna, 40 visoka, 60 zelo visoka, 80 izjemna — zato je vrednost mogoče primerjati med dvema državama, česar nacionalni požarni indeks ne dopušča."
+  "a3": "Vsi štirje pridejo iz napovednih modelov prek Open-Meteo in se v oceno zložijo tukaj, ne više v verigi. Pasovi so trdni – 20 zmerna, 40 visoka, 60 zelo visoka, 80 izjemna – zato je vrednost mogoče primerjati med dvema državama, česar nacionalni požarni indeks ne dopušča."
  },
  "drought": {
   "q1": "Kaj meri lestvica {topic}?",
-  "a1": "Število dni od zadnjega omembe vrednega dežja — vsaj enega milimetra — šteto nazaj od zdaj in razvrščeno od najdaljšega. Rosenje, ki zmoči pločnik, števca ne ponastavi, kajti tudi ono ne seže do koreninske cone.",
+  "a1": "Število dni od zadnjega omembe vrednega dežja – vsaj enega milimetra – šteto nazaj od zdaj in razvrščeno od najdaljšega. Rosenje, ki zmoči pločnik, števca ne ponastavi, kajti tudi ono ne seže do koreninske cone.",
   "q2": "Kako pogosto se {topic} spreminja?",
   "a2": "Vsako uro, čeprav je lestvica suše po naravi počasna: mesto se po njej vzpenja dan za dnem, zapusti pa jo v enem samem popoldnevu. Vrstni red se zato običajno drži tedne, nato pa se naenkrat prerazporedi, ko končno prečka fronta.",
   "q3": "Od kod prihaja zgodovina padavin za {topic}?",
@@ -129,15 +129,15 @@
  },
  "windChill": {
   "q1": "Kaj meri lestvica {topic}?",
-  "a1": "Občuteno temperaturo v °C, od najhladnejše — kako mrzel se zdi zrak na nezaščiteni koži, ko je upoštevan veter. Gibajoč se zrak odtrga tanko toplo plast, ki jo telo vzdržuje, zato −5 °C ob ostrem vetru jemlje koži toploto približno tako hitro kot −15 °C v zatišju.",
+  "a1": "Občuteno temperaturo v °C, od najhladnejše – kako mrzel se zdi zrak na nezaščiteni koži, ko je upoštevan veter. Gibajoč se zrak odtrga tanko toplo plast, ki jo telo vzdržuje, zato −5 °C ob ostrem vetru jemlje koži toploto približno tako hitro kot −15 °C v zatišju.",
   "q2": "Kako pogosto se {topic} spreminja?",
-  "a2": "Vsako uro, in premika se z vetrom, ne s temperaturo. Če se mrzla noč umiri, lahko vrednosti te lestvice poskočijo za deset stopinj, ne da bi se termometer sploh premaknil — prav zato je lestvica čistega mraza samostojna stran.",
+  "a2": "Vsako uro, in premika se z vetrom, ne s temperaturo. Če se mrzla noč umiri, lahko vrednosti te lestvice poskočijo za deset stopinj, ne da bi se termometer sploh premaknil – prav zato je lestvica čistega mraza samostojna stran.",
   "q3": "Od kod prihaja vrednost vetrovnega hlajenja za {topic}?",
   "a3": "Gre za občuteno temperaturo, ki jo napovedni modeli računajo iz temperature, vetra in vlage, dostavljeno prek Open-Meteo z MET Norway kot rezervo. Občutljiv vhod je hitrost vetra, močno odvisna od reliefa: tu torej visokoločljivostni model šteje."
  },
  "frost": {
   "q1": "Kaj meri lestvica {topic}?",
-  "a1": "Nočni minimum v °C, od najhladnejšega — isto polje, ki ga lestvica tropskih noči razvršča obrnjeno. Za slano ni pomembno dnevno povprečje, ampak ali minimum prečka ničlo, kajti prav ta prag poškoduje cvetenje in razžene cevi.",
+  "a1": "Nočni minimum v °C, od najhladnejšega – isto polje, ki ga lestvica tropskih noči razvršča obrnjeno. Za slano ni pomembno dnevno povprečje, ampak ali minimum prečka ničlo, kajti prav ta prag poškoduje cvetenje in razžene cevi.",
   "q2": "Kako pogosto se {topic} spreminja?",
   "a2": "Osvežuje se vsako uro, a številka opisuje prihajajočo noč, zato je smiseln trenutek za branje večer prej. Jasne, mirne noči dajo najostrejšo slano; plast oblakov ali sapa zna mesto zadržati nekaj stopinj nad sosedi.",
   "q3": "Od kod prihaja minimalna temperatura za {topic}?",
@@ -145,10 +145,10 @@
  },
  "fog": {
   "q1": "Kaj meri lestvica {topic}?",
-  "a1": "Vodoravno vidljivost v metrih, od najnižje — edino lestvico na strani, kjer zmaga majhna številka. Pod 1000 m se po dogovoru šteje za meglo, pod 200 m za gosto meglo in za prag, od katerega se motnje na cesti in na letališču začnejo zares.",
+  "a1": "Vodoravno vidljivost v metrih, od najnižje – edino lestvico na strani, kjer zmaga majhna številka. Pod 1000 m se po dogovoru šteje za meglo, pod 200 m za gosto meglo in za prag, od katerega se motnje na cesti in na letališču začnejo zares.",
   "q2": "Kako pogosto se {topic} spreminja?",
   "a2": "Vsako uro, in megla je pri tem nenavadno sunkovita: rečna dolina zna preiti iz jasnine na 100 m v eni uri po sončnem zahodu in se enako hitro dvigniti sredi dopoldneva. Lestvica, prebrana ob 08:00, in tista ob 11:00 morda nimata skoraj nobenega skupnega mesta.",
   "q3": "Od kod prihaja vidljivost za {topic}?",
-  "a3": "Iz polja vidljivosti v napovednih modelih prek Open-Meteo, na lastnih koordinatah vsakega mesta. Megla je izrazito krajevna — dno doline je lahko na 50 m, medtem ko je pobočje nad njim jasno — zato modelirana vrednost z mreže služi kot vodilo za okolico, ne kot odčitek na letališču."
+  "a3": "Iz polja vidljivosti v napovednih modelih prek Open-Meteo, na lastnih koordinatah vsakega mesta. Megla je izrazito krajevna – dno doline je lahko na 50 m, medtem ko je pobočje nad njim jasno – zato modelirana vrednost z mreže služi kot vodilo za okolico, ne kot odčitek na letališču."
  }
 }

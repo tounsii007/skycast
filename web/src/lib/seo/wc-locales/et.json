@@ -827,8 +827,8 @@
     "title": "Kuumalaine Hiinas — temperatuurid reaalajas",
     "label": "Hiina",
     "metaTitle": "Kuumalaine Hiinas — kuumimad linnad reaalajas",
-    "metaDesc": "Reaalajas kuumaedetabel Hiina kohta: kuumimad linnad Jangtse jõe basseini „ahjulinnadest” Turpani nõoni, järjestatud temperatuuri järgi ja uuendatud iga tunni tagant.",
-    "leadCity": "Praegu on Hiinas kõige kuumem paik {city}, kus on {value} °C. Jangtse basseini „ahjulinnadest” Xinjiangi Turpani nõoni loetleb see reaalajas edetabel riigi {count} kuumimat linna, mida uuendatakse iga tunni tagant.",
+    "metaDesc": "Reaalajas kuumaedetabel Hiina kohta: kuumimad linnad Jangtse jõe basseini „ahjulinnadest“ Turpani nõoni, järjestatud temperatuuri järgi ja uuendatud iga tunni tagant.",
+    "leadCity": "Praegu on Hiinas kõige kuumem paik {city}, kus on {value} °C. Jangtse basseini „ahjulinnadest“ Xinjiangi Turpani nõoni loetleb see reaalajas edetabel riigi {count} kuumimat linna, mida uuendatakse iga tunni tagant.",
     "leadEmpty": "Kus on Hiinas praegu kõige kuumem — Jangtse basseinis või Xinjiangi kõrbes? Kui andmed saabuvad, järjestab see reaalajas edetabel temperatuuri järgi Chongqingi, Wuhani, Xi'ani, Turpani ja teised linnad."
   },
   "heatwave-colombia": {
@@ -1741,7 +1741,7 @@
     "metaTitle": "Lämbus Jaapanis — kus õhk on kõige raskem",
     "metaDesc": "Jaapani kastepunkti edetabel otse: kus õhk on praegu kõige rõhuvam, tsuyu vihmadest hilissuve öödeni, mida meri soojana hoiab, uueneb iga tund.",
     "leadCity": "Kusagil Jaapanis pole õhk praegu nii raske kui linnas {city}: kastepunkt {value} °C. Maa on lämbe sellepärast, et ta on ümbritsetud — Vaikse ookeani kõrgrõhkkond ajab küllastunud õhku põhja poole üle Kuroshio hoovuse ja isegi Jaapani mere rannikul, kus föön õhu mägede kohal kuivaks kraabib, sulgeb soe Tsushima hoovus ööd taas kinni. {count} linna, järjestus uueneb iga tund.",
-    "leadEmpty": "Sel, et „mushiatsui” on „atsui” kõrval omaette sõna, on põhjus: Jaapani augustis röövib une kastepunkt, mitte kraadiklaas, ja meri hoiab seda kõrgel ammu pärast tsuyu vihmade lõppu. Niipea kui mõõtmised saabuvad, seab see edetabel Tokyo, Osaka, Nagoya, Fukuoka ja teised ritta selle järgi, kui rõhuv õhk tundub."
+    "leadEmpty": "Sel, et „mushiatsui“ on „atsui“ kõrval omaette sõna, on põhjus: Jaapani augustis röövib une kastepunkt, mitte kraadiklaas, ja meri hoiab seda kõrgel ammu pärast tsuyu vihmade lõppu. Niipea kui mõõtmised saabuvad, seab see edetabel Tokyo, Osaka, Nagoya, Fukuoka ja teised ritta selle järgi, kui rõhuv õhk tundub."
   },
   "mugginess-panama": {
     "title": "Lämbe õhk Panamas — kastepunkti edetabel otse",

@@ -3714,7 +3714,7 @@ const OVERRIDES: Record<string, DescMap> = {
     ja: "{name}はネパールのクンブ地方に6,782メートルで達し、名は「雪の鞍」を意味する特徴的な鞍状の頂で、アマ・ダブラムとタムセルクの近くにそびえる。",
     ko: "{name}는 네팔 쿰부 지역에서 6,782미터에 이르며, 그 이름이 '눈의 안장'을 뜻하는 인상적인 안장 모양의 정상으로, 아마다블람과 탐세르쿠 인근에 솟아 있다.",
     vi: "{name} đạt 6.782 m ở vùng Khumbu của Nepal, một đỉnh núi hình yên ngựa nổi bật mà tên gọi có nghĩa là yên ngựa tuyết, vươn lên gần Ama Dablam và Thamserku.",
-    zh: "{name}海拔6,782米，位于尼泊尔的昆布地区，是一座轮廓鲜明的马鞍形山峰，其名意为「雪鞍」，耸立于阿玛达布拉姆与塔姆塞库附近。",
+    zh: "{name}海拔6,782米，位于尼泊尔的昆布地区，是一座轮廓鲜明的马鞍形山峰，其名意为“雪鞍”，耸立于阿玛达布拉姆与塔姆塞库附近。",
   },
   "biarchedi": {
     en: "{name} stands 6,781 m high in the Karakoram of Pakistan, a snowy peak rising south of the Baltoro glacier near the Masherbrum group.",

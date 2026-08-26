@@ -827,8 +827,8 @@
     "title": "Karstuma vilnis Ķīnā — temperatūra tiešraidē",
     "label": "Ķīna",
     "metaTitle": "Karstuma vilnis Ķīnā — karstākās pilsētas tiešraidē",
-    "metaDesc": "Karstuma reitings Ķīnai tiešraidē: karstākās pilsētas no Jandzi baseina «krāsns pilsētām» līdz Turfānas ieplakai, sakārtotas pēc temperatūras un atjaunotas ik stundu.",
-    "leadCity": "Šobrīd karstākā pilsēta Ķīnā ir {city} ar {value} °C. No Jandzi baseina «krāsns pilsētām» līdz Turfānas ieplakai Sjiņdzjanā šis tiešraides reitings uzskaita valsts {count} karstākās pilsētas, atjaunots ik stundu.",
+    "metaDesc": "Karstuma reitings Ķīnai tiešraidē: karstākās pilsētas no Jandzi baseina „krāsns pilsētām“ līdz Turfānas ieplakai, sakārtotas pēc temperatūras un atjaunotas ik stundu.",
+    "leadCity": "Šobrīd karstākā pilsēta Ķīnā ir {city} ar {value} °C. No Jandzi baseina „krāsns pilsētām“ līdz Turfānas ieplakai Sjiņdzjanā šis tiešraides reitings uzskaita valsts {count} karstākās pilsētas, atjaunots ik stundu.",
     "leadEmpty": "Kur Ķīnā pašlaik karstāks — Jandzi baseinā vai Sjiņdzjanas tuksnesī? Kad dati pienāks, šis tiešraides reitings sakārtos Čuncjinu, Uhaņu, Sjaņu, Turfānu un citas pilsētas pēc temperatūras."
   },
   "heatwave-colombia": {
@@ -1741,7 +1741,7 @@
     "metaTitle": "Smacīgums Japānā — kur gaiss ir vissmagākais",
     "metaDesc": "Japānas rasas punkta rangs tiešraidē: kur gaiss šobrīd ir vissmacīgākais, no cuju lietiem līdz vasaras beigu naktīm, ko jūra tur siltas, atjaunots ik stundu.",
     "leadCity": "Nekur Japānā gaiss šobrīd nav tik smags kā pilsētā {city}: rasas punkts {value} °C. Zeme ir smacīga tāpēc, ka to ieskauj jūra — Klusā okeāna augstspiediena apgabals dzen piesātinātu gaisu uz ziemeļiem pār Kurosio straumi, un pat Japānas jūras piekrastē, kur fēns gaisu ceļā pār kalniem izžāvē, siltā Cušimas straume naktis aizver atpakaļ. {count} pilsētas, pārkārtotas ik stundu.",
-    "leadEmpty": "Tam, ka «mušiacui» ir atsevišķs vārds blakus «acui», ir iemesls: japāņu augustā miegu atņem rasas punkts, nevis termometrs, un jūra to notur augstu ilgi pēc cuju lietu beigām. Tiklīdz pienāk mērījumi, šis rangs sakārto Tokiju, Osaku, Nagoju, Fukuoku un citas pēc tā, cik smacīgs jūtas gaiss."
+    "leadEmpty": "Tam, ka „mušiacui“ ir atsevišķs vārds blakus „acui“, ir iemesls: japāņu augustā miegu atņem rasas punkts, nevis termometrs, un jūra to notur augstu ilgi pēc cuju lietu beigām. Tiklīdz pienāk mērījumi, šis rangs sakārto Tokiju, Osaku, Nagoju, Fukuoku un citas pēc tā, cik smacīgs jūtas gaiss."
   },
   "mugginess-panama": {
     "title": "Smacīgs gaiss Panamā — rasas punkta reitings tiešraidē",

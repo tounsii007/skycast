@@ -1,7 +1,7 @@
 {
  "heat": {
   "q1": "Ką matuoja {topic} lentelė?",
-  "a1": "Oro temperatūrą tokią, kokia ji yra kaip tik dabar, kiekvieno miesto paties koordinatėse, °C — ne prognozuojamą dienos maksimumą ir jokio iš kaimyninio miestelio pasiskolinto stoties rodmens. Rikiuojama nuo šilčiausio, tad priekyje stovi vieta, kuri šią akimirką karščiausia, o ne ta, kurios viršūnės laukiama vėliau.",
+  "a1": "Oro temperatūrą tokią, kokia ji yra kaip tik dabar, kiekvieno miesto paties koordinatėse, °C – ne prognozuojamą dienos maksimumą ir jokio iš kaimyninio miestelio pasiskolinto stoties rodmens. Rikiuojama nuo šilčiausio, tad priekyje stovi vieta, kuri šią akimirką karščiausia, o ne ta, kurios viršūnės laukiama vėliau.",
   "q2": "Kaip dažnai {topic} keičiasi?",
   "a2": "Tiesioginės prognozės taktu, tai yra maždaug kas valandą, ir eilė iš tikrųjų juda: šalies gilumos miestas, popiet sparčiai kylantis, aplenkia pajūrio, kuris pirmavo visą rytą. Perskaityta dukart per dieną duoda du skirtingus sąrašus.",
   "q3": "Iš kur imama temperatūra už {topic}?",
@@ -9,7 +9,7 @@
  },
  "cold": {
   "q1": "Ką matuoja {topic} lentelė?",
-  "a1": "Dabartinę oro temperatūrą °C, nuo šalčiausios — karščio lentelės kitą pusę, iš to paties lauko. Tai temperatūra lauke tą akimirką, kai skaitai, o ne nakties minimumas: šalčiausia žiemos dienos valanda paprastai išpuola auštant, tad vidudienio lentelė ir ta prieš šviesą atrodo gana skirtingai.",
+  "a1": "Dabartinę oro temperatūrą °C, nuo šalčiausios – karščio lentelės kitą pusę, iš to paties lauko. Tai temperatūra lauke tą akimirką, kai skaitai, o ne nakties minimumas: šalčiausia žiemos dienos valanda paprastai išpuola auštant, tad vidudienio lentelė ir ta prieš šviesą atrodo gana skirtingai.",
   "q2": "Kaip dažnai {topic} keičiasi?",
   "a2": "Kas valandą, drauge su tiesiogine prognoze. Šalčio lentelės eina veikiau paros nei savaitės ritmu, nes giliausias šaltis naktį kaupiasi priedangoje esančiuose slėniuose ir išsisklaido valandą kitą po saulėtekio.",
   "q3": "Iš kur imama temperatūra už {topic}?",
@@ -17,23 +17,23 @@
  },
  "wind": {
   "q1": "Ką matuoja {topic} lentelė?",
-  "a1": "Pastovaus vėjo greitį km/val. prie kiekvieno miesto kaip tik dabar — tolygų vėją, ne viršūninį gūsį, kuris paprastai būna trečdaliu ar puse aukštesnis. Rikiuojama nuo stipriausio, tad atviras pajūris tos pačios audros metu paprastai stovi virš gilumos miesto.",
+  "a1": "Pastovaus vėjo greitį km/val. prie kiekvieno miesto kaip tik dabar – tolygų vėją, ne viršūninį gūsį, kuris paprastai būna trečdaliu ar puse aukštesnis. Rikiuojama nuo stipriausio, tad atviras pajūris tos pačios audros metu paprastai stovi virš gilumos miesto.",
   "q2": "Kaip dažnai {topic} keičiasi?",
   "a2": "Kas valandą. Vėjas iš šių lentelių judriausias: frontas, kertantis šalį, per kelias valandas pertvarko visą sąrašą, kol praeina, o tas, kuris pirmauja per pusryčius, vakare dažnai būna toli nuo viršaus.",
   "q3": "Iš kur imamas vėjo greitis už {topic}?",
-  "a3": "Iš globalių modelių per Open-Meteo, su MET Norway didelės skiriamosios gebos modeliu ten, kur jis dengia sritį — o tai vėjui sveria daugiau nei daugumai laukų, nes reljefas jį kreipia, o stambus tinklas nulygina būtent tuos slėnius ir iškyšulius, kurie jį įgreitina."
+  "a3": "Iš globalių modelių per Open-Meteo, su MET Norway didelės skiriamosios gebos modeliu ten, kur jis dengia sritį – o tai vėjui sveria daugiau nei daugumai laukų, nes reljefas jį kreipia, o stambus tinklas nulygina būtent tuos slėnius ir iškyšulius, kurie jį įgreitina."
  },
  "uv": {
   "q1": "Ką matuoja {topic} lentelė?",
-  "a1": "UV indeksą jo paros maksimume — viršūnę, kurią saulė pasiekia apie saulės vidurdienį, o ne reikšmę tą akimirką, kai atveri puslapį. Tai sąmoninga: skaičius, pagal kurį verta planuoti, yra tas, kuriam būsi paveiktas dienos viduryje, o kol jis tampa išmatuojamas, poveikis jau įvyko.",
+  "a1": "UV indeksą jo paros maksimume – viršūnę, kurią saulė pasiekia apie saulės vidurdienį, o ne reikšmę tą akimirką, kai atveri puslapį. Tai sąmoninga: skaičius, pagal kurį verta planuoti, yra tas, kuriam būsi paveiktas dienos viduryje, o kol jis tampa išmatuojamas, poveikis jau įvyko.",
   "q2": "Kaip dažnai {topic} keičiasi?",
   "a2": "Viršūnė yra paros skaičius, atnaujinamas valandiniame prognozės cikle, kintant modelio debesuotumui. Iš dienos į dieną jis juda kartu su metų laiku ir saulės aukščiu, tad lentelė guli daug ramiau nei vėjo ar lietaus sąrašai.",
   "q3": "Iš kur imamas UV indeksas už {topic}?",
-  "a3": "Iš prognozės modelių per Open-Meteo, kurie jį išveda iš saulės aukščio, ozono stulpelio ir modeliuoto debesuotumo. Aukštis jį pastebimai kelia — grubiai dešimtadaliu kas tūkstantį metrų — ir todėl kalnų gyvenvietės stovi virš pajūrio tos pačios platumos."
+  "a3": "Iš prognozės modelių per Open-Meteo, kurie jį išveda iš saulės aukščio, ozono stulpelio ir modeliuoto debesuotumo. Aukštis jį pastebimai kelia – grubiai dešimtadaliu kas tūkstantį metrų – ir todėl kalnų gyvenvietės stovi virš pajūrio tos pačios platumos."
  },
  "aqi": {
   "q1": "Ką matuoja {topic} lentelė?",
-  "a1": "Oro kokybę US AQI skalėje, indekse nuo 0 iki 500, kuris ima tuo metu blogiausią teršalą — paprastai smulkiąsias daleles arba ozoną — ir praneša būtent jį. Miestas todėl gali pirmauti šioje lentelėje vasaros ozono popietę ir pirmauti vėl žiemą dėl malkų dūmų, dėl visai kitų priežasčių.",
+  "a1": "Oro kokybę US AQI skalėje, indekse nuo 0 iki 500, kuris ima tuo metu blogiausią teršalą – paprastai smulkiąsias daleles arba ozoną – ir praneša būtent jį. Miestas todėl gali pirmauti šioje lentelėje vasaros ozono popietę ir pirmauti vėl žiemą dėl malkų dūmų, dėl visai kitų priežasčių.",
   "q2": "Kaip dažnai {topic} keičiasi?",
   "a2": "Kas valandą. Oro kokybė turi ryškią paros eigą: eismas viršūnę pasiekia rytą ir vakarą, ozonas kaupiasi per saulėtą popietę, o žiemos inversija sugeba viską išlaikyti dienų dienas, lentelei beveik nekrustelėjus.",
   "q3": "Iš kur imami oro duomenys už {topic}?",
@@ -41,7 +41,7 @@
  },
  "pollen": {
   "q1": "Ką matuoja {topic} lentelė?",
-  "a1": "Žiedadulkių koncentraciją ore iš CAMS žiedadulkių modelio, nuo didžiausios. Ji apima pagrindinius sezono alergeninius taksonus — beržą ir kitus medžius pavasarį, varpines ankstyvą vasarą, ambroziją ir kiečius vėlai — tad pirmaujantis miestas keičiasi ne tik kiekiu, bet ir tuo, kurios žiedadulkės jį ten pastato.",
+  "a1": "Žiedadulkių koncentraciją ore iš CAMS žiedadulkių modelio, nuo didžiausios. Ji apima pagrindinius sezono alergeninius taksonus – beržą ir kitus medžius pavasarį, varpines ankstyvą vasarą, ambroziją ir kiečius vėlai – tad pirmaujantis miestas keičiasi ne tik kiekiu, bet ir tuo, kurios žiedadulkės jį ten pastato.",
   "q2": "Kaip dažnai {topic} keičiasi?",
   "a2": "Kas valandą prognozės cikle, nors apačioje teka sezoninis ritmas. Per parą daugiausia neša sausos šiltos popietės su lengvu vėjeliu; lietus per valandą išplauna orą ir gali nuleisti miestą per kelias vietas.",
   "q3": "Iš kur imami žiedadulkių duomenys už {topic}?",
@@ -49,15 +49,15 @@
  },
  "dust": {
   "q1": "Ką matuoja {topic} lentelė?",
-  "a1": "Dykumos dulkių koncentraciją µg/m³ — pačias modeliuotas mineralines dulkes, o ne bendrą PM10. Kaip tik tame ir yra šio puslapio prasmė: PM10 meta dulkes į vieną krūvą su eismo ir degimo dalelėmis, tad miestas gali turėti blogą PM10 ir beveik jokių dulkių, arba gulėti po tikru dulkių šleifu, kurį bendras taršos indeksas vos pažymi kaip neįprastą.",
+  "a1": "Dykumos dulkių koncentraciją µg/m³ – pačias modeliuotas mineralines dulkes, o ne bendrą PM10. Kaip tik tame ir yra šio puslapio prasmė: PM10 meta dulkes į vieną krūvą su eismo ir degimo dalelėmis, tad miestas gali turėti blogą PM10 ir beveik jokių dulkių, arba gulėti po tikru dulkių šleifu, kurį bendras taršos indeksas vos pažymi kaip neįprastą.",
   "q2": "Kaip dažnai {topic} keičiasi?",
   "a2": "Kas valandą. Dulkių protrūkis yra keliaujantis įvykis, o ne vietinė būklė: nuo dykumos pakeltas šleifas per naktį gali kirsti jūrą, dienai kitai pastatyti kelis miestus lentelės priekyje ir iki savaitės pabaigos dingti.",
   "q3": "Iš kur imami dulkių duomenys už {topic}?",
-  "a3": "Iš Copernicus CAMS dulkių lauko per Open-Meteo oro kokybės API — to paties modelio, kuris seka Sacharos dulkes virš Viduržemio jūros. Kadangi tai modelis, o ne matavimų tinklas, jis dengia ir pačias kilmės sritis, kur antžeminių prietaisų reta."
+  "a3": "Iš Copernicus CAMS dulkių lauko per Open-Meteo oro kokybės API – to paties modelio, kuris seka Sacharos dulkes virš Viduržemio jūros. Kadangi tai modelis, o ne matavimų tinklas, jis dengia ir pačias kilmės sritis, kur antžeminių prietaisų reta."
  },
  "rain": {
   "q1": "Ką matuoja {topic} lentelė?",
-  "a1": "Stipriausią atskirą lietaus ketvirtį valandos, laukiamą maždaug artimiausias tris valandas, milimetrais — viršūninę liūtį, o ne laikotarpio sumą. Ji nuskaitoma iš modelio 15 minučių kritulių eilutės, tad miestas, kurio laukia viena nirši dešimties minučių liūtis, stovi virš to, kur visą popietę laukiama tolygaus silpno lietaus.",
+  "a1": "Stipriausią atskirą lietaus ketvirtį valandos, laukiamą maždaug artimiausias tris valandas, milimetrais – viršūninę liūtį, o ne laikotarpio sumą. Ji nuskaitoma iš modelio 15 minučių kritulių eilutės, tad miestas, kurio laukia viena nirši dešimties minučių liūtis, stovi virš to, kur visą popietę laukiama tolygaus silpno lietaus.",
   "q2": "Kaip dažnai {topic} keičiasi?",
   "a2": "Kas valandą, ir tai svyruojančiausia svetainės lentelė. Konvekcinė ląstelė negyvena nė valandos; virš miesto, kuris dabar pirmauja, per kitą atnaujinimą gal nenukris nieko, o iki tol sausa gyvenvietė bus pakilusi į pirmą vietą.",
   "q3": "Iš kur imama lietaus prognozė už {topic}?",
@@ -65,15 +65,15 @@
  },
  "snow": {
   "q1": "Ką matuoja {topic} lentelė?",
-  "a1": "Šviežią sniegą centimetrais, sudėtą per septynių dienų langą — kiek naujo sniego iškrito, o ne kokia gili danga ant žemės. Kurortas su dviejų metrų pagrindu ir ramia savaite stovi žemiau gyvenvietės, kuri ką tik per naktį gavo 20 cm, ir šio puslapio klausimui tai teisingas atsakymas.",
+  "a1": "Šviežią sniegą centimetrais, sudėtą per septynių dienų langą – kiek naujo sniego iškrito, o ne kokia gili danga ant žemės. Kurortas su dviejų metrų pagrindu ir ramia savaite stovi žemiau gyvenvietės, kuri ką tik per naktį gavo 20 cm, ir šio puslapio klausimui tai teisingas atsakymas.",
   "q2": "Kaip dažnai {topic} keičiasi?",
   "a2": "Kas valandą prognozės cikle, bet septynių dienų langas daro ją lėtą: viena vienintelė audra gali laikyti miestą priekyje kelias dienas, o sąrašas rimtai apsiverčia tik atėjus kitai sistemai.",
   "q3": "Iš kur imamas snigimas už {topic}?",
-  "a3": "Iš prognozės modelių per Open-Meteo, su MET Norway ten, kur jis dengia sritį — o kalnuose tai svarbu, nes snigimas stačiai priklauso nuo aukščio, o stambus tinklas padeda visą slėnį į vieną altitudę, kurios jis neturi."
+  "a3": "Iš prognozės modelių per Open-Meteo, su MET Norway ten, kur jis dengia sritį – o kalnuose tai svarbu, nes snigimas stačiai priklauso nuo aukščio, o stambus tinklas padeda visą slėnį į vieną altitudę, kurios jis neturi."
  },
  "warmNight": {
   "q1": "Ką matuoja {topic} lentelė?",
-  "a1": "Nakties minimumą °C, nuo šilčiausio — slenkstį, žemiau kurio miestas nenusileidžia, vietoj maksimumo, kurį jis pasiekia. Tropinė naktis, pagal susitarimą ta, kuri laikosi virš 20 °C, yra skaičius, lemiantis, ar žmonės miega, ir vienintelis karščio matas, kurio dienos maksimumas niekada nerodo.",
+  "a1": "Nakties minimumą °C, nuo šilčiausio – slenkstį, žemiau kurio miestas nenusileidžia, vietoj maksimumo, kurį jis pasiekia. Tropinė naktis, pagal susitarimą ta, kuri laikosi virš 20 °C, yra skaičius, lemiantis, ar žmonės miega, ir vienintelis karščio matas, kurio dienos maksimumas niekada nerodo.",
   "q2": "Kaip dažnai {topic} keičiasi?",
   "a2": "Ji atsinaujina kas valandą kartu su prognoze, bet pamatinis skaičius liečia vieną naktį. Jos lentelė juda lėčiau nei dieninio karščio sąrašas: tankiai užstatyti centrai ir pajūriai laiko šilumą naktį po nakties, o gilumos gyvenvietės atvėsta patikimai.",
   "q3": "Iš kur imama minimali temperatūra už {topic}?",
@@ -81,15 +81,15 @@
  },
  "feels": {
   "q1": "Ką matuoja {topic} lentelė?",
-  "a1": "Juntamą temperatūrą °C — kaip oras jaučiasi, kai įskaičiuota drėgmė, vėjas ir spinduliuotė, o ne tai, ką rodo termometras pavėsyje. Drėgname karštyje juntama reikšmė guli gerokai virš tikrosios temperatūros, nes prakaitas blogai garuoja, kai oras ir taip arti prisotinimo.",
+  "a1": "Juntamą temperatūrą °C – kaip oras jaučiasi, kai įskaičiuota drėgmė, vėjas ir spinduliuotė, o ne tai, ką rodo termometras pavėsyje. Drėgname karštyje juntama reikšmė guli gerokai virš tikrosios temperatūros, nes prakaitas blogai garuoja, kai oras ir taip arti prisotinimo.",
   "q2": "Kaip dažnai {topic} keičiasi?",
-  "a2": "Kas valandą. Ji gali išsiskirti su grynos temperatūros lentele per vieną popietę: sustiprėjus jūros vėjeliui, juntama reikšmė krinta, o išmatuota temperatūra laikosi — pajūrio miestas tad slysta žemyn šiame sąraše neatvėsęs nė vieno laipsnio.",
+  "a2": "Kas valandą. Ji gali išsiskirti su grynos temperatūros lentele per vieną popietę: sustiprėjus jūros vėjeliui, juntama reikšmė krinta, o išmatuota temperatūra laikosi – pajūrio miestas tad slysta žemyn šiame sąraše neatvėsęs nė vieno laipsnio.",
   "q3": "Iš kur imama juntama temperatūra už {topic}?",
   "a3": "Ją skaičiuoja prognozės modeliai iš temperatūros, santykinės drėgmės, vėjo greičio ir spinduliuotės, o tiekia Open-Meteo. Kadangi ji suklosto keturis laukus į vieną skaičių, ji gali būti didelė dėl visai skirtingų priežasčių dviejuose lentelėje greta stovinčiuose miestuose."
  },
  "mugginess": {
   "q1": "Ką matuoja {topic} lentelė?",
-  "a1": "Rasos tašką °C, o ne santykinę drėgmę — ir ant šio skirtumo puslapis laikosi. Santykinė drėgmė yra santykis, kuris naktį kyla vien todėl, kad oras vėsta; 90 % auštant gali būti visiškai malonu. Rasos taškas matuoja, kiek vandens oras iš tikrųjų laiko: virš maždaug 20 °C darosi tvanku, kad ir ką sakytų termometras.",
+  "a1": "Rasos tašką °C, o ne santykinę drėgmę – ir ant šio skirtumo puslapis laikosi. Santykinė drėgmė yra santykis, kuris naktį kyla vien todėl, kad oras vėsta; 90 % auštant gali būti visiškai malonu. Rasos taškas matuoja, kiek vandens oras iš tikrųjų laiko: virš maždaug 20 °C darosi tvanku, kad ir ką sakytų termometras.",
   "q2": "Kaip dažnai {topic} keičiasi?",
   "a2": "Kas valandą. Rasos taškas per parą kur kas pastovesnis nei santykinė drėgmė, tad ši lentelė veikiau slenka nei šokinėja: ji keičiasi, kai pasikeičia oro masė, paprastai su frontu ar jūros vėjeliu, o ne tiesiog todėl, kad nusileido saulė.",
   "q3": "Iš kur imamas rasos taškas už {topic}?",
@@ -97,9 +97,9 @@
  },
  "sea": {
   "q1": "Ką matuoja {topic} lentelė?",
-  "a1": "Jūros paviršiaus temperatūrą °C vandenyje priešais kiekvieną pajūrio miestą — maudymosi vandens temperatūrą, nuo šilčiausios. Gilumos miestai jokios jūrinės reikšmės neturi ir iš sąrašo iškrinta visiškai, tad ši lentelė yra pakrantės linija, o ne šalis.",
+  "a1": "Jūros paviršiaus temperatūrą °C vandenyje priešais kiekvieną pajūrio miestą – maudymosi vandens temperatūrą, nuo šilčiausios. Gilumos miestai jokios jūrinės reikšmės neturi ir iš sąrašo iškrinta visiškai, tad ši lentelė yra pakrantės linija, o ne šalis.",
   "q2": "Kaip dažnai {topic} keičiasi?",
-  "a2": "Ji atsinaujina kas valandą, bet juda lėtai, nes vandens šiluminė talpa kur kas didesnė nei oro. Jūros temperatūra nuo metų laiko atsilieka maždaug mėnesiu — todėl vasaros galas maudymuisi pranoksta vasaros vidurį, ir todėl viena vienintelė karšta savaitė čia beveik nesimato.",
+  "a2": "Ji atsinaujina kas valandą, bet juda lėtai, nes vandens šiluminė talpa kur kas didesnė nei oro. Jūros temperatūra nuo metų laiko atsilieka maždaug mėnesiu – todėl vasaros galas maudymuisi pranoksta vasaros vidurį, ir todėl viena vienintelė karšta savaitė čia beveik nesimato.",
   "q3": "Iš kur imama jūros temperatūra už {topic}?",
   "a3": "Iš jūrinio prognozės tinklo per Open-Meteo, paimta kiekvieno pajūrio miesto paties taške. Tai atviro paviršinio vandens temperatūra prie miesto, o ne konkrečios uždaros įlankos, kuri ramią saulėtą dieną gali būti keliais laipsniais šiltesnė."
  },
@@ -107,7 +107,7 @@
   "q1": "Ką matuoja {topic} lentelė?",
   "a1": "Šiandien laukiamas ryškios saulės valandas, nuo ilgiausių. Skaičiuojamas laikas su tiesiogine saule, o ne debesų nebuvimas, tad diena su plonais aukštais debesimis vis dar gali pasirodyti gerai, o trumpesnė po žemu ištisiniu sluoksniu atsiduria arti nulio.",
   "q2": "Kaip dažnai {topic} keičiasi?",
-  "a2": "Ji atsinaujina kas valandą, bet skaičius yra paros suma ir dienai bėgant nusistovi, o ne siūbuoja. Metų mastu lentelę lemia dienos ilgumas tiek pat, kiek debesuotumas — vasaros viduryje šiaurės miestas gali pranokti Viduržemio.",
+  "a2": "Ji atsinaujina kas valandą, bet skaičius yra paros suma ir dienai bėgant nusistovi, o ne siūbuoja. Metų mastu lentelę lemia dienos ilgumas tiek pat, kiek debesuotumas – vasaros viduryje šiaurės miestas gali pranokti Viduržemio.",
   "q3": "Iš kur imama saulės spindėjimo trukmė už {topic}?",
   "a3": "Iš prognozės modelių paros saulės spindėjimo trukmės lauko per Open-Meteo, apskaičiuota kiekvieno miesto koordinatėse. Tai iš spinduliuotės ir debesuotumo išvestas modelio dydis, o ne heliografo rodmuo."
  },
@@ -117,11 +117,11 @@
   "q2": "Kaip dažnai {topic} keičiasi?",
   "a2": "Kas valandą prognozės cikle, bet su atmintimi: kadangi dienos be lietaus įeina į rodiklį, savaites džiūstantis kraštovaizdis lieka aukštai net ramią dieną, o viena vienintelė šlapia diena rodiklį staigiai traukia žemyn.",
   "q3": "Iš kur imami įvesties duomenys už {topic}?",
-  "a3": "Visi keturi ateina iš prognozės modelių per Open-Meteo ir į rodiklį sudedami čia, o ne aukščiau grandinėje. Juostos yra įtvirtintos — 20 vidutinis, 40 aukštas, 60 labai aukštas, 80 ekstremalus — tad reikšmę galima lyginti tarp dviejų šalių, ko nacionalinis gaisrų indeksas neleidžia."
+  "a3": "Visi keturi ateina iš prognozės modelių per Open-Meteo ir į rodiklį sudedami čia, o ne aukščiau grandinėje. Juostos yra įtvirtintos – 20 vidutinis, 40 aukštas, 60 labai aukštas, 80 ekstremalus – tad reikšmę galima lyginti tarp dviejų šalių, ko nacionalinis gaisrų indeksas neleidžia."
  },
  "drought": {
   "q1": "Ką matuoja {topic} lentelė?",
-  "a1": "Dienų skaičių nuo paskutinio žymesnio lietaus — bent vieno milimetro — skaičiuojant atgal nuo dabar ir rikiuojant nuo ilgiausio. Dulksna, sudrėkinanti šaligatvį, skaitiklio neatstato, nes ir ji nepasiekia šaknų zonos.",
+  "a1": "Dienų skaičių nuo paskutinio žymesnio lietaus – bent vieno milimetro – skaičiuojant atgal nuo dabar ir rikiuojant nuo ilgiausio. Dulksna, sudrėkinanti šaligatvį, skaitiklio neatstato, nes ir ji nepasiekia šaknų zonos.",
   "q2": "Kaip dažnai {topic} keičiasi?",
   "a2": "Kas valandą, nors sausros lentelė iš prigimties lėta: miestas ja kopia po dieną ir palieka ją per vieną popietę. Todėl eilė paprastai laikosi savaites, o paskui staiga persitvarko, kai galiausiai pereina frontas.",
   "q3": "Iš kur imama kritulių istorija už {topic}?",
@@ -129,15 +129,15 @@
  },
  "windChill": {
   "q1": "Ką matuoja {topic} lentelė?",
-  "a1": "Juntamą temperatūrą °C, nuo šalčiausios — kaip šaltas oras atrodo nedengtai odai, kai įskaičiuotas vėjas. Judantis oras nuplėšia ploną šiltą sluoksnį, kurį palaiko kūnas, tad −5 °C stipriame vėjyje ima odai šilumą maždaug taip pat greitai kaip −15 °C štilyje.",
+  "a1": "Juntamą temperatūrą °C, nuo šalčiausios – kaip šaltas oras atrodo nedengtai odai, kai įskaičiuotas vėjas. Judantis oras nuplėšia ploną šiltą sluoksnį, kurį palaiko kūnas, tad −5 °C stipriame vėjyje ima odai šilumą maždaug taip pat greitai kaip −15 °C štilyje.",
   "q2": "Kaip dažnai {topic} keičiasi?",
-  "a2": "Kas valandą, ir ji juda su vėju, o ne su temperatūra. Jei šalta naktis nurimsta, šios lentelės reikšmės gali pakilti dešimčia laipsnių termometrui visai nekrustelėjus — kaip tik todėl gryno šalčio lentelė yra atskiras puslapis.",
+  "a2": "Kas valandą, ir ji juda su vėju, o ne su temperatūra. Jei šalta naktis nurimsta, šios lentelės reikšmės gali pakilti dešimčia laipsnių termometrui visai nekrustelėjus – kaip tik todėl gryno šalčio lentelė yra atskiras puslapis.",
   "q3": "Iš kur imama vėjo vėsinimo reikšmė už {topic}?",
   "a3": "Tai juntama temperatūra, kurią prognozės modeliai skaičiuoja iš temperatūros, vėjo ir drėgmės, tiekiama per Open-Meteo su MET Norway atsargoje. Jautrus įvesties dydis yra vėjo greitis, stipriai priklausantis nuo reljefo: čia tad didelės skiriamosios gebos modelis sveria."
  },
  "frost": {
   "q1": "Ką matuoja {topic} lentelė?",
-  "a1": "Nakties minimumą °C, nuo šalčiausio — tą patį lauką, kurį tropinių naktų lentelė rikiuoja atvirkščiai. Šalnai svarbu ne paros vidurkis, o tai, ar minimumas kerta nulį, nes kaip tik ši riba gadina žydėjimą ir plėšia vamzdžius.",
+  "a1": "Nakties minimumą °C, nuo šalčiausio – tą patį lauką, kurį tropinių naktų lentelė rikiuoja atvirkščiai. Šalnai svarbu ne paros vidurkis, o tai, ar minimumas kerta nulį, nes kaip tik ši riba gadina žydėjimą ir plėšia vamzdžius.",
   "q2": "Kaip dažnai {topic} keičiasi?",
   "a2": "Ji atsinaujina kas valandą, bet skaičius aprašo ateinančią naktį, tad protingas skaitymo metas yra ankstesnis vakaras. Giedros, ramios naktys duoda aštriausias šalnas; debesų sluoksnis ar vėjelis gali išlaikyti miestą keliais laipsniais virš kaimynų.",
   "q3": "Iš kur imama minimali temperatūra už {topic}?",
@@ -145,10 +145,10 @@
  },
  "fog": {
   "q1": "Ką matuoja {topic} lentelė?",
-  "a1": "Horizontalų matomumą metrais, nuo mažiausio — vienintelę svetainės lentelę, kurioje laimi mažas skaičius. Žemiau 1000 m pagal susitarimą laikoma rūku, žemiau 200 m tirštu rūku ir riba, nuo kurios trikdžiai kelyje ir oro uoste prasideda rimtai.",
+  "a1": "Horizontalų matomumą metrais, nuo mažiausio – vienintelę svetainės lentelę, kurioje laimi mažas skaičius. Žemiau 1000 m pagal susitarimą laikoma rūku, žemiau 200 m tirštu rūku ir riba, nuo kurios trikdžiai kelyje ir oro uoste prasideda rimtai.",
   "q2": "Kaip dažnai {topic} keičiasi?",
   "a2": "Kas valandą, ir rūkas šiuo atžvilgiu neįprastai staigus: upės slėnis per valandą po saulėlydžio gali pereiti iš giedros į 100 m ir taip pat greitai pakilti priešpiet. Lentelė, perskaityta 08:00, ir ta 11:00 gali neturėti beveik nė vieno bendro miesto.",
   "q3": "Iš kur imamas matomumas už {topic}?",
-  "a3": "Iš prognozės modelių matomumo lauko per Open-Meteo, kiekvieno miesto paties koordinatėse. Rūkas ryškiai vietinis — slėnio dugnas gali būti ties 50 m, kai šlaitas virš jo giedras — tad modeliuota tinklo reikšmė yra nuoroda apie apylinkę, o ne rodmuo oro uoste."
+  "a3": "Iš prognozės modelių matomumo lauko per Open-Meteo, kiekvieno miesto paties koordinatėse. Rūkas ryškiai vietinis – slėnio dugnas gali būti ties 50 m, kai šlaitas virš jo giedras – tad modeliuota tinklo reikšmė yra nuoroda apie apylinkę, o ne rodmuo oro uoste."
  }
 }

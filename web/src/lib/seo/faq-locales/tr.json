@@ -1,7 +1,7 @@
 {
  "heat": {
   "q1": "{topic} sıralaması neyi ölçer?",
-  "a1": "Havanın sıcaklığını tam şu andaki hâliyle, her şehrin kendi koordinatlarında, °C olarak — günün tahmin edilen en yükseğini değil, komşu kasabadan ödünç alınmış bir istasyon okumasını hiç değil. Sıralama en sıcaktan başlar; yani başta bu anda en sıcak olan yer durur, tepe noktası daha sonra beklenen yer değil.",
+  "a1": "Havanın sıcaklığını tam şu andaki hâliyle, her şehrin kendi koordinatlarında, °C olarak – günün tahmin edilen en yükseğini değil, komşu kasabadan ödünç alınmış bir istasyon okumasını hiç değil. Sıralama en sıcaktan başlar; yani başta bu anda en sıcak olan yer durur, tepe noktası daha sonra beklenen yer değil.",
   "q2": "{topic} ne sıklıkla değişir?",
   "a2": "Canlı tahminin temposunda, yani kabaca saat başı, ve sıra gerçekten oynar: öğleden sonra hızla yükselen bir iç bölge şehri, bütün sabah önde giden bir kıyı şehrini geçer. Günde iki kez okunduğunda iki ayrı liste verir.",
   "q3": "{topic} arkasındaki sıcaklık nereden gelir?",
@@ -9,7 +9,7 @@
  },
  "cold": {
   "q1": "{topic} sıralaması neyi ölçer?",
-  "a1": "Havanın şu anki sıcaklığını °C olarak, en soğuktan başlayarak — sıcak sıralamasının ters yüzü, aynı alandan. Bu, okuduğunuz anda dışarıdaki sıcaklıktır, gecenin en düşüğü değil: kış gününün en soğuk saati genellikle şafağa denk düşer, bu yüzden öğle vakti okunan sıralama ile gün ağarmadan önceki epeyce farklı görünür.",
+  "a1": "Havanın şu anki sıcaklığını °C olarak, en soğuktan başlayarak – sıcak sıralamasının ters yüzü, aynı alandan. Bu, okuduğunuz anda dışarıdaki sıcaklıktır, gecenin en düşüğü değil: kış gününün en soğuk saati genellikle şafağa denk düşer, bu yüzden öğle vakti okunan sıralama ile gün ağarmadan önceki epeyce farklı görünür.",
   "q2": "{topic} ne sıklıkla değişir?",
   "a2": "Saat başı, canlı tahminle birlikte. Soğuk sıralamaları haftalıktan çok günlük bir ritim izler, çünkü en derin soğuk gece boyunca korunaklı vadilerde birikir ve gün doğumundan bir iki saat sonra dağılır.",
   "q3": "{topic} arkasındaki sıcaklık nereden gelir?",
@@ -17,23 +17,23 @@
  },
  "wind": {
   "q1": "{topic} sıralaması neyi ölçer?",
-  "a1": "Her şehirde şu anki sürekli rüzgâr hızını km/sa olarak — düzenli rüzgârı, tepe hamlesini değil; hamle tipik olarak bunun üçte biri ile yarısı kadar üstündedir. Sıralama en kuvvetliden başlar, bu yüzden aynı fırtına altında açık bir kıyı kural olarak iç bölge şehrinin üstünde durur.",
+  "a1": "Her şehirde şu anki sürekli rüzgâr hızını km/sa olarak – düzenli rüzgârı, tepe hamlesini değil; hamle tipik olarak bunun üçte biri ile yarısı kadar üstündedir. Sıralama en kuvvetliden başlar, bu yüzden aynı fırtına altında açık bir kıyı kural olarak iç bölge şehrinin üstünde durur.",
   "q2": "{topic} ne sıklıkla değişir?",
   "a2": "Saat başı. Rüzgâr bu sıralamaların en hareketlisidir: bir ülkeyi geçen cephe, geçerken birkaç saat içinde bütün listeyi yeniden dizer ve kahvaltıda önde giden akşam sık sık tepeden uzaktadır.",
   "q3": "{topic} arkasındaki rüzgâr hızı nereden gelir?",
-  "a3": "Open-Meteo üzerinden küresel modellerden, alanı kapsadığı yerlerde MET Norway'in yüksek çözünürlüklü modeliyle — bu rüzgârda çoğu alandan daha çok tartar, çünkü araziye göre yön alır ve kaba bir ızgara, tam da onu hızlandıran vadileri ve burunları düzler."
+  "a3": "Open-Meteo üzerinden küresel modellerden, alanı kapsadığı yerlerde MET Norway'in yüksek çözünürlüklü modeliyle – bu rüzgârda çoğu alandan daha çok tartar, çünkü araziye göre yön alır ve kaba bir ızgara, tam da onu hızlandıran vadileri ve burunları düzler."
  },
  "uv": {
   "q1": "{topic} sıralaması neyi ölçer?",
-  "a1": "UV indeksini günlük en yüksek değerinde — güneşin güneş öğlesi civarında ulaştığı tepe noktasını, sayfayı açtığınız andaki değeri değil. Bu bilinçlidir: plan yapmaya değer sayı, gün ortasında maruz kalacağınız sayıdır; ölçülebilir hâle geldiğinde maruziyet çoktan gerçekleşmiştir.",
+  "a1": "UV indeksini günlük en yüksek değerinde – güneşin güneş öğlesi civarında ulaştığı tepe noktasını, sayfayı açtığınız andaki değeri değil. Bu bilinçlidir: plan yapmaya değer sayı, gün ortasında maruz kalacağınız sayıdır; ölçülebilir hâle geldiğinde maruziyet çoktan gerçekleşmiştir.",
   "q2": "{topic} ne sıklıkla değişir?",
   "a2": "Tepe değeri günlük bir sayıdır ve modeldeki bulutluluk değiştikçe saatlik tahmin döngüsünde tazelenir. Günden güne mevsimle ve güneşin yüksekliğiyle kayar, bu yüzden sıralama rüzgâr ya da yağmur listelerinden çok daha durgundur.",
   "q3": "{topic} arkasındaki UV indeksi nereden gelir?",
-  "a3": "Open-Meteo üzerinden tahmin modellerinden; bunlar indeksi güneşin yüksekliğinden, ozon sütunundan ve modellenmiş bulutluluktan türetir. Rakım onu hissedilir ölçüde yükseltir — kabaca her bin metrede onda bir kadar — ve dağ yerleşimleri bu yüzden aynı enlemdeki kıyı yerleşimlerinin üstünde durur."
+  "a3": "Open-Meteo üzerinden tahmin modellerinden; bunlar indeksi güneşin yüksekliğinden, ozon sütunundan ve modellenmiş bulutluluktan türetir. Rakım onu hissedilir ölçüde yükseltir – kabaca her bin metrede onda bir kadar – ve dağ yerleşimleri bu yüzden aynı enlemdeki kıyı yerleşimlerinin üstünde durur."
  },
  "aqi": {
   "q1": "{topic} sıralaması neyi ölçer?",
-  "a1": "Hava kalitesini US AQI ölçeğinde, o an en kötü kirleticiyi — genellikle ince partikülleri ya da ozonu — alıp tam olarak onu bildiren 0–500 arası bir indekste. Bir şehir böylece bu sıralamaya yazın ozonlu bir öğleden sonra başı çekebilir ve kışın odun dumanı yüzünden yeniden başı çekebilir, bambaşka nedenlerle.",
+  "a1": "Hava kalitesini US AQI ölçeğinde, o an en kötü kirleticiyi – genellikle ince partikülleri ya da ozonu – alıp tam olarak onu bildiren 0–500 arası bir indekste. Bir şehir böylece bu sıralamaya yazın ozonlu bir öğleden sonra başı çekebilir ve kışın odun dumanı yüzünden yeniden başı çekebilir, bambaşka nedenlerle.",
   "q2": "{topic} ne sıklıkla değişir?",
   "a2": "Saat başı. Hava kalitesinin belirgin bir günlük seyri vardır: trafik sabah ve akşam tepe yapar, ozon güneşli bir öğleden sonra boyunca birikir ve kış terselmesi her şeyi günlerce yerinde tutabilir, sıralama kayda değer biçimde kımıldamadan.",
   "q3": "{topic} arkasındaki hava verisi nereden gelir?",
@@ -41,23 +41,23 @@
  },
  "pollen": {
   "q1": "{topic} sıralaması neyi ölçer?",
-  "a1": "Havadaki polen derişimini CAMS'in polen modelinden, en yüksekten başlayarak. Mevsimin başlıca alerjen taksonlarını kapsar — ilkbaharda huş ve öteki ağaçlar, yaz başında buğdaygiller, geç dönemde ambrosia ve pelin — böylece başı çeken şehir yalnız miktarca değil, onu oraya taşıyan polen bakımından da değişir.",
+  "a1": "Havadaki polen derişimini CAMS'in polen modelinden, en yüksekten başlayarak. Mevsimin başlıca alerjen taksonlarını kapsar – ilkbaharda huş ve öteki ağaçlar, yaz başında buğdaygiller, geç dönemde ambrosia ve pelin – böylece başı çeken şehir yalnız miktarca değil, onu oraya taşıyan polen bakımından da değişir.",
   "q2": "{topic} ne sıklıkla değişir?",
   "a2": "Tahmin döngüsünde saat başı; altta ise mevsimlik bir ritim akar. Gün içinde en çok, hafif esintili kuru ve sıcak öğleden sonraları taşır; yağmur havayı bir saatte yıkar ve bir şehri birkaç sıra aşağı indirebilir.",
   "q3": "{topic} arkasındaki polen verisi nereden gelir?",
-  "a3": "Open-Meteo üzerinden CAMS'in Avrupa polen modelinden — bu yığında polen taşıyan tek kaynak: MET Norway onu modellemez. CAMS'in polen alanı Avrupa'dır, bu yüzden sıralama Avrupa şehirleri için anlamlıdır, başka yerlerde ince ya da boştur."
+  "a3": "Open-Meteo üzerinden CAMS'in Avrupa polen modelinden – bu yığında polen taşıyan tek kaynak: MET Norway onu modellemez. CAMS'in polen alanı Avrupa'dır, bu yüzden sıralama Avrupa şehirleri için anlamlıdır, başka yerlerde ince ya da boştur."
  },
  "dust": {
   "q1": "{topic} sıralaması neyi ölçer?",
-  "a1": "Çöl tozu derişimini µg/m³ olarak — modellenmiş mineral tozun kendisini, toplam PM10'u değil. Sayfanın anlamı tam da buradadır: PM10 tozu trafik ve yanma parçacıklarıyla aynı torbaya atar, dolayısıyla bir şehrin PM10'u kötü olup neredeyse hiç tozu bulunmayabilir ya da genel bir kirlilik indeksinin sıra dışı diye zar zor kaydettiği gerçek bir toz bulutunun altında olabilir.",
+  "a1": "Çöl tozu derişimini µg/m³ olarak – modellenmiş mineral tozun kendisini, toplam PM10'u değil. Sayfanın anlamı tam da buradadır: PM10 tozu trafik ve yanma parçacıklarıyla aynı torbaya atar, dolayısıyla bir şehrin PM10'u kötü olup neredeyse hiç tozu bulunmayabilir ya da genel bir kirlilik indeksinin sıra dışı diye zar zor kaydettiği gerçek bir toz bulutunun altında olabilir.",
   "q2": "{topic} ne sıklıkla değişir?",
   "a2": "Saat başı. Toz olayı yerel bir durum değil, yolculuk eden bir olaydır: bir çölden kaldırılan bulut bir gecede denizi aşabilir, bir iki günlüğüne birkaç şehri sıralamanın başına oturtabilir ve hafta sonuna kalmadan yok olabilir.",
   "q3": "{topic} arkasındaki toz verisi nereden gelir?",
-  "a3": "Copernicus CAMS'in toz alanından, Open-Meteo'nun hava kalitesi API'si üzerinden — Sahra tozunu Akdeniz üzerinde izleyen aynı modelden. Bir ölçüm ağı değil model olduğu için, yer aletlerinin seyrek olduğu kaynak bölgelerin kendisini de kapsar."
+  "a3": "Copernicus CAMS'in toz alanından, Open-Meteo'nun hava kalitesi API'si üzerinden – Sahra tozunu Akdeniz üzerinde izleyen aynı modelden. Bir ölçüm ağı değil model olduğu için, yer aletlerinin seyrek olduğu kaynak bölgelerin kendisini de kapsar."
  },
  "rain": {
   "q1": "{topic} sıralaması neyi ölçer?",
-  "a1": "Yaklaşık önümüzdeki üç saat içinde beklenen en şiddetli tek çeyrek saatlik yağmuru, milimetre olarak — tepe sağanağı, dönemin toplamını değil. Modelin 15 dakikalık yağış dizisinden okunur; bu yüzden tek bir sert on dakikalık sağanak bekleyen şehir, bütün öğleden sonra düzenli hafif yağmur bekleyenin üstünde durur.",
+  "a1": "Yaklaşık önümüzdeki üç saat içinde beklenen en şiddetli tek çeyrek saatlik yağmuru, milimetre olarak – tepe sağanağı, dönemin toplamını değil. Modelin 15 dakikalık yağış dizisinden okunur; bu yüzden tek bir sert on dakikalık sağanak bekleyen şehir, bütün öğleden sonra düzenli hafif yağmur bekleyenin üstünde durur.",
   "q2": "{topic} ne sıklıkla değişir?",
   "a2": "Saat başı ve sitenin en oynak sıralamasıdır. Konvektif bir hücre bir saat bile yaşamaz; şu an başı çeken şehrin üzerine bir sonraki güncellemede hiçbir şey düşmeyebilirken, o vakte dek kuru bir yerleşim birinciliğe yükselmiş olabilir.",
   "q3": "{topic} arkasındaki yağmur tahmini nereden gelir?",
@@ -65,15 +65,15 @@
  },
  "snow": {
   "q1": "{topic} sıralaması neyi ölçer?",
-  "a1": "Yedi günlük bir pencerede toplanmış taze karı santimetre olarak — ne kadar yeni kar yağdığını, yerdeki örtünün ne kadar derin olduğunu değil. İki metre tabanı olan ve sakin bir hafta geçiren bir merkez, bir gecede 20 cm alan bir yerleşimin altında durur; bu sayfanın sorusu için doğru cevap budur.",
+  "a1": "Yedi günlük bir pencerede toplanmış taze karı santimetre olarak – ne kadar yeni kar yağdığını, yerdeki örtünün ne kadar derin olduğunu değil. İki metre tabanı olan ve sakin bir hafta geçiren bir merkez, bir gecede 20 cm alan bir yerleşimin altında durur; bu sayfanın sorusu için doğru cevap budur.",
   "q2": "{topic} ne sıklıkla değişir?",
   "a2": "Tahmin döngüsünde saat başı, ama yedi günlük pencere onu yavaşlatır: tek bir fırtına bir şehri günlerce başta tutabilir ve liste ancak bir sonraki sistem geldiğinde gerçekten döner.",
   "q3": "{topic} arkasındaki kar yağışı nereden gelir?",
-  "a3": "Open-Meteo üzerinden tahmin modellerinden, alanı kapsadığı yerlerde MET Norway ile — bu dağlarda önemlidir, çünkü kar yağışı yüksekliğe dik biçimde bağlıdır ve kaba bir ızgara koca bir vadiyi sahip olmadığı tek bir kota koyar."
+  "a3": "Open-Meteo üzerinden tahmin modellerinden, alanı kapsadığı yerlerde MET Norway ile – bu dağlarda önemlidir, çünkü kar yağışı yüksekliğe dik biçimde bağlıdır ve kaba bir ızgara koca bir vadiyi sahip olmadığı tek bir kota koyar."
  },
  "warmNight": {
   "q1": "{topic} sıralaması neyi ölçer?",
-  "a1": "Gecenin en düşüğünü °C olarak, en sıcaktan başlayarak — şehrin altına inmediği eşiği, ulaştığı en yüksek değeri değil. Tropik gece, uzlaşı gereği 20 °C'nin üstünde kalan gece, insanların uyuyup uyumadığını belirleyen sayıdır ve gündüz en yükseğinin asla göstermediği tek sıcaklık ölçüsüdür.",
+  "a1": "Gecenin en düşüğünü °C olarak, en sıcaktan başlayarak – şehrin altına inmediği eşiği, ulaştığı en yüksek değeri değil. Tropik gece, uzlaşı gereği 20 °C'nin üstünde kalan gece, insanların uyuyup uyumadığını belirleyen sayıdır ve gündüz en yükseğinin asla göstermediği tek sıcaklık ölçüsüdür.",
   "q2": "{topic} ne sıklıkla değişir?",
   "a2": "Tahminle birlikte saat başı tazelenir, ama alttaki sayı tek bir geceyi anlatır. Sıralaması gündüz sıcağı listesinden daha yavaş oynar: sık yapılı merkezler ve kıyılar ısıyı gece ardına gece tutar, iç bölgedeki yerleşimler ise güvenilir biçimde soğur.",
   "q3": "{topic} arkasındaki en düşük sıcaklık nereden gelir?",
@@ -81,15 +81,15 @@
  },
  "feels": {
   "q1": "{topic} sıralaması neyi ölçer?",
-  "a1": "Hissedilen sıcaklığı °C olarak — nem, rüzgâr ve ışınım hesaba katıldığında havanın nasıl hissettirdiğini, gölgedeki bir termometrenin gösterdiğini değil. Nemli sıcakta hissedilen değer gerçek sıcaklığın epeyce üstünde durur, çünkü hava zaten doyuma yakınken ter kötü buharlaşır.",
+  "a1": "Hissedilen sıcaklığı °C olarak – nem, rüzgâr ve ışınım hesaba katıldığında havanın nasıl hissettirdiğini, gölgedeki bir termometrenin gösterdiğini değil. Nemli sıcakta hissedilen değer gerçek sıcaklığın epeyce üstünde durur, çünkü hava zaten doyuma yakınken ter kötü buharlaşır.",
   "q2": "{topic} ne sıklıkla değişir?",
-  "a2": "Saat başı. Tek bir öğleden sonrada salt sıcaklık sıralamasından ayrılabilir: deniz meltemi tazelendiğinde hissedilen değer düşerken ölçülen sıcaklık yerinde kalır — bir kıyı şehri böylece tek bir derece bile soğumadan bu listede aşağı kayar.",
+  "a2": "Saat başı. Tek bir öğleden sonrada salt sıcaklık sıralamasından ayrılabilir: deniz meltemi tazelendiğinde hissedilen değer düşerken ölçülen sıcaklık yerinde kalır – bir kıyı şehri böylece tek bir derece bile soğumadan bu listede aşağı kayar.",
   "q3": "{topic} arkasındaki hissedilen sıcaklık nereden gelir?",
   "a3": "Tahmin modelleri onu sıcaklık, bağıl nem, rüzgâr hızı ve ışınımdan hesaplar; Open-Meteo iletir. Dört alanı tek bir sayıya katladığı için, sıralamada yan yana duran iki şehirde epey farklı nedenlerle yüksek olabilir."
  },
  "mugginess": {
   "q1": "{topic} sıralaması neyi ölçer?",
-  "a1": "Çiy noktasını °C olarak, bağıl nemi değil — ve sayfa tam bu farkın üzerine kuruludur. Bağıl nem, sırf hava soğuduğu için gece yükselen bir orandır; şafakta %90 gayet rahat olabilir. Çiy noktası havanın gerçekte ne kadar su tuttuğunu ölçer: yaklaşık 20 °C'nin üstünde termometre ne derse desin bunaltıcı olur.",
+  "a1": "Çiy noktasını °C olarak, bağıl nemi değil – ve sayfa tam bu farkın üzerine kuruludur. Bağıl nem, sırf hava soğuduğu için gece yükselen bir orandır; şafakta %90 gayet rahat olabilir. Çiy noktası havanın gerçekte ne kadar su tuttuğunu ölçer: yaklaşık 20 °C'nin üstünde termometre ne derse desin bunaltıcı olur.",
   "q2": "{topic} ne sıklıkla değişir?",
   "a2": "Saat başı. Çiy noktası gün boyunca bağıl nemden çok daha durağandır, bu yüzden bu sıralama zıplamak yerine kayar: hava kütlesi değiştiğinde değişir, tipik olarak bir cephe ya da deniz meltemiyle, yalnızca güneş battığı için değil.",
   "q3": "{topic} arkasındaki çiy noktası nereden gelir?",
@@ -97,9 +97,9 @@
  },
  "sea": {
   "q1": "{topic} sıralaması neyi ölçer?",
-  "a1": "Her kıyı şehrinin önündeki sudaki deniz yüzeyi sıcaklığını °C olarak — deniz suyu sıcaklığını, en sıcaktan başlayarak. İç bölge şehirlerinin hiçbir deniz değeri yoktur ve listeden büsbütün düşerler; dolayısıyla bu sıralama bir kıyı şerididir, bir ülke değil.",
+  "a1": "Her kıyı şehrinin önündeki sudaki deniz yüzeyi sıcaklığını °C olarak – deniz suyu sıcaklığını, en sıcaktan başlayarak. İç bölge şehirlerinin hiçbir deniz değeri yoktur ve listeden büsbütün düşerler; dolayısıyla bu sıralama bir kıyı şerididir, bir ülke değil.",
   "q2": "{topic} ne sıklıkla değişir?",
-  "a2": "Saat başı tazelenir ama yavaş oynar, çünkü suyun ısı sığası havanınkinden çok daha büyüktür. Deniz sıcaklığı mevsimin yaklaşık bir ay gerisinden gelir — bu yüzden yüzmek için yaz sonu yazın ortasını yener ve bu yüzden tek bir sıcak hafta burada güçlükle fark edilir.",
+  "a2": "Saat başı tazelenir ama yavaş oynar, çünkü suyun ısı sığası havanınkinden çok daha büyüktür. Deniz sıcaklığı mevsimin yaklaşık bir ay gerisinden gelir – bu yüzden yüzmek için yaz sonu yazın ortasını yener ve bu yüzden tek bir sıcak hafta burada güçlükle fark edilir.",
   "q3": "{topic} arkasındaki deniz sıcaklığı nereden gelir?",
   "a3": "Open-Meteo üzerinden deniz tahmin ızgarasından, her kıyı şehrinin kendi noktasında örneklenerek. Bu, şehrin yakınındaki açık yüzey suyunun sıcaklığıdır, sakin ve güneşli bir günde birkaç derece daha sıcak olabilen belirli bir kapalı koyunki değil."
  },
@@ -107,7 +107,7 @@
   "q1": "{topic} sıralaması neyi ölçer?",
   "a1": "Bugün beklenen parlak güneş saatlerini, en uzundan başlayarak. Doğrudan güneşli zaman sayılır, bulutun yokluğu değil; bu yüzden ince yüksek bulutlu bir gün yine de iyi çıkabilirken, alçak ve kapalı bir örtü altındaki daha kısa bir gün sıfıra yakın kalır.",
   "q2": "{topic} ne sıklıkla değişir?",
-  "a2": "Saat başı tazelenir, ama sayı bir günlük toplamdır ve salınmak yerine gün ilerledikçe oturur. Yıl ölçeğinde sıralamayı gün uzunluğu da bulutluluk kadar belirler — yazın ortasında kuzeyli bir şehir bir Akdeniz şehrini geçebilir.",
+  "a2": "Saat başı tazelenir, ama sayı bir günlük toplamdır ve salınmak yerine gün ilerledikçe oturur. Yıl ölçeğinde sıralamayı gün uzunluğu da bulutluluk kadar belirler – yazın ortasında kuzeyli bir şehir bir Akdeniz şehrini geçebilir.",
   "q3": "{topic} arkasındaki güneşlenme süresi nereden gelir?",
   "a3": "Open-Meteo üzerinden tahmin modellerinin günlük güneşlenme süresi alanından, her şehrin koordinatlarında hesaplanarak. Işınım ve bulutluluktan türetilmiş modellenmiş bir büyüklüktür, bir güneşlenme ölçerin okuması değil."
  },
@@ -117,11 +117,11 @@
   "q2": "{topic} ne sıklıkla değişir?",
   "a2": "Tahmin döngüsünde saat başı, ama bellekli: yağmursuz günler puana girdiği için haftalardır kuruyan bir arazi sakin bir günde bile yüksek kalır, tek bir ıslak gün ise puanı sertçe aşağı çeker.",
   "q3": "{topic} arkasındaki girdiler nereden gelir?",
-  "a3": "Dördü de Open-Meteo üzerinden tahmin modellerinden gelir ve puana burada dönüştürülür, zincirin yukarısında değil. Bantlar sabittir — 20 orta, 40 yüksek, 60 çok yüksek, 80 aşırı — böylece bir değer iki ülke arasında karşılaştırılabilir; ulusal bir yangın indeksi buna izin vermez."
+  "a3": "Dördü de Open-Meteo üzerinden tahmin modellerinden gelir ve puana burada dönüştürülür, zincirin yukarısında değil. Bantlar sabittir – 20 orta, 40 yüksek, 60 çok yüksek, 80 aşırı – böylece bir değer iki ülke arasında karşılaştırılabilir; ulusal bir yangın indeksi buna izin vermez."
  },
  "drought": {
   "q1": "{topic} sıralaması neyi ölçer?",
-  "a1": "Son kayda değer yağmurdan — en az bir milimetre — bu yana geçen gün sayısını, şimdiden geriye sayarak ve en uzundan başlayarak. Kaldırımı ıslatan bir çisenti sayacı sıfırlamaz, çünkü o da kök bölgesine ulaşmaz.",
+  "a1": "Son kayda değer yağmurdan – en az bir milimetre – bu yana geçen gün sayısını, şimdiden geriye sayarak ve en uzundan başlayarak. Kaldırımı ıslatan bir çisenti sayacı sıfırlamaz, çünkü o da kök bölgesine ulaşmaz.",
   "q2": "{topic} ne sıklıkla değişir?",
   "a2": "Saat başı; gerçi kuraklık sıralaması doğası gereği yavaştır: bir şehir ona günde bir basamak tırmanır ve tek bir öğleden sonrada terk eder. Sıra bu yüzden çoğu kez haftalarca durur, sonra bir cephe nihayet geçtiğinde birden yeniden dizilir.",
   "q3": "{topic} arkasındaki yağış geçmişi nereden gelir?",
@@ -129,15 +129,15 @@
  },
  "windChill": {
   "q1": "{topic} sıralaması neyi ölçer?",
-  "a1": "Hissedilen sıcaklığı °C olarak, en soğuktan başlayarak — rüzgâr hesaba katıldığında havanın açık tende ne kadar soğuk hissettirdiğini. Hareketli hava, bedenin tuttuğu ince sıcak katmanı söküp alır; bu yüzden sert rüzgârda −5 °C, tenden ısıyı aşağı yukarı durgun havadaki −15 °C kadar hızlı çeker.",
+  "a1": "Hissedilen sıcaklığı °C olarak, en soğuktan başlayarak – rüzgâr hesaba katıldığında havanın açık tende ne kadar soğuk hissettirdiğini. Hareketli hava, bedenin tuttuğu ince sıcak katmanı söküp alır; bu yüzden sert rüzgârda −5 °C, tenden ısıyı aşağı yukarı durgun havadaki −15 °C kadar hızlı çeker.",
   "q2": "{topic} ne sıklıkla değişir?",
-  "a2": "Saat başı ve sıcaklıkla değil rüzgârla oynar. Soğuk bir gece durulursa bu sıralamanın değerleri termometre hiç kımıldamadan on derece yükselebilir — salt soğuk sıralamasının ayrı bir sayfa olmasının nedeni tam da budur.",
+  "a2": "Saat başı ve sıcaklıkla değil rüzgârla oynar. Soğuk bir gece durulursa bu sıralamanın değerleri termometre hiç kımıldamadan on derece yükselebilir – salt soğuk sıralamasının ayrı bir sayfa olmasının nedeni tam da budur.",
   "q3": "{topic} arkasındaki rüzgâr soğutması değeri nereden gelir?",
   "a3": "Bu, tahmin modellerinin sıcaklık, rüzgâr ve nemden hesapladığı hissedilen sıcaklıktır; Open-Meteo üzerinden, yedekte MET Norway ile iletilir. Duyarlı girdi, araziye kuvvetle bağlı olan rüzgâr hızıdır: burada yüksek çözünürlüklü bir model bu yüzden tartar."
  },
  "frost": {
   "q1": "{topic} sıralaması neyi ölçer?",
-  "a1": "Gecenin en düşüğünü °C olarak, en soğuktan başlayarak — tropik geceler sıralamasının ters yönde dizdiği aynı alanı. Don için günlük ortalama değil, en düşüğün sıfırı geçip geçmediği önemlidir; çünkü çiçeklenmeyi bozan ve boruları patlatan eşik odur.",
+  "a1": "Gecenin en düşüğünü °C olarak, en soğuktan başlayarak – tropik geceler sıralamasının ters yönde dizdiği aynı alanı. Don için günlük ortalama değil, en düşüğün sıfırı geçip geçmediği önemlidir; çünkü çiçeklenmeyi bozan ve boruları patlatan eşik odur.",
   "q2": "{topic} ne sıklıkla değişir?",
   "a2": "Saat başı tazelenir, ama sayı gelmekte olan geceyi anlatır; dolayısıyla okumak için akla yatkın an bir önceki akşamdır. Açık ve durgun geceler en keskin donları verir; bir bulut katmanı ya da hafif bir esinti bir şehri komşularının birkaç derece üstünde tutabilir.",
   "q3": "{topic} arkasındaki en düşük sıcaklık nereden gelir?",
@@ -145,10 +145,10 @@
  },
  "fog": {
   "q1": "{topic} sıralaması neyi ölçer?",
-  "a1": "Yatay görüşü metre olarak, en düşükten başlayarak — sitede küçük bir sayının kazandığı tek sıralama. 1.000 m'nin altı uzlaşı gereği sis sayılır, 200 m'nin altı yoğun sis ve yolda ile havalimanında aksamaların ciddi biçimde başladığı eşiktir.",
+  "a1": "Yatay görüşü metre olarak, en düşükten başlayarak – sitede küçük bir sayının kazandığı tek sıralama. 1.000 m'nin altı uzlaşı gereği sis sayılır, 200 m'nin altı yoğun sis ve yolda ile havalimanında aksamaların ciddi biçimde başladığı eşiktir.",
   "q2": "{topic} ne sıklıkla değişir?",
   "a2": "Saat başı ve sis bu konuda alışılmadık ölçüde ani: bir nehir vadisi gün batımından sonraki bir saat içinde açıktan 100 m'ye geçebilir ve kuşluk vakti aynı hızla kalkabilir. Saat 08.00'de okunan bir sıralama ile 11.00'de okunanın neredeyse hiçbir ortak şehri olmayabilir.",
   "q3": "{topic} arkasındaki görüş nereden gelir?",
-  "a3": "Open-Meteo üzerinden tahmin modellerinin görüş alanından, her şehrin kendi koordinatlarında. Sis kuvvetle yereldir — bir vadi tabanı 50 m'de olabilirken üstündeki yamaç açık olabilir — dolayısıyla modellenmiş bir ızgara değeri çevre için yol göstericidir, havalimanındaki bir okuma değil."
+  "a3": "Open-Meteo üzerinden tahmin modellerinin görüş alanından, her şehrin kendi koordinatlarında. Sis kuvvetle yereldir – bir vadi tabanı 50 m'de olabilirken üstündeki yamaç açık olabilir – dolayısıyla modellenmiş bir ızgara değeri çevre için yol göstericidir, havalimanındaki bir okuma değil."
  }
 }

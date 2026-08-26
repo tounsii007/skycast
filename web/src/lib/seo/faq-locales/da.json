@@ -1,7 +1,7 @@
 {
  "heat": {
   "q1": "Hvad måler ranglisten over {topic}?",
-  "a1": "Lufttemperaturen som den er lige nu, ved hver bys egne koordinater, i °C — ikke dagens forventede maksimum og ingen stationsmåling lånt fra nabobyen. Der sorteres varmest først, så øverst står det sted, der er varmest i dette øjeblik, ikke det, hvor toppen ventes højest senere.",
+  "a1": "Lufttemperaturen som den er lige nu, ved hver bys egne koordinater, i °C – ikke dagens forventede maksimum og ingen stationsmåling lånt fra nabobyen. Der sorteres varmest først, så øverst står det sted, der er varmest i dette øjeblik, ikke det, hvor toppen ventes højest senere.",
   "q2": "Hvor ofte ændrer {topic} sig?",
   "a2": "I takt med live-prognosen, altså cirka hver time, og rækkefølgen flytter sig virkelig: en indlandsby, der stiger hurtigt hen over eftermiddagen, overhaler en kystby, der lå forrest hele formiddagen. Læst to gange på en dag giver det to forskellige lister.",
   "q3": "Hvor kommer temperaturen bag {topic} fra?",
@@ -9,7 +9,7 @@
  },
  "cold": {
   "q1": "Hvad måler ranglisten over {topic}?",
-  "a1": "Den aktuelle lufttemperatur i °C, koldest først — omvendingen af varmeranglisten, ud af samme felt. Det er temperaturen udenfor i det øjeblik, du læser, ikke nattens minimum: den koldeste time på en vinterdag ligger som regel omkring daggry, så en rangliste ved middagstid og en før solopgang ser ret forskellige ud.",
+  "a1": "Den aktuelle lufttemperatur i °C, koldest først – omvendingen af varmeranglisten, ud af samme felt. Det er temperaturen udenfor i det øjeblik, du læser, ikke nattens minimum: den koldeste time på en vinterdag ligger som regel omkring daggry, så en rangliste ved middagstid og en før solopgang ser ret forskellige ud.",
   "q2": "Hvor ofte ændrer {topic} sig?",
   "a2": "Hver time, med live-prognosen. Kulderanglister følger snarere en døgnrytme end en ugerytme, for den dybeste kulde samler sig om natten i beskyttede dale og brænder af igen en time eller to efter solopgang.",
   "q3": "Hvor kommer temperaturen bag {topic} fra?",
@@ -17,47 +17,47 @@
  },
  "wind": {
   "q1": "Hvad måler ranglisten over {topic}?",
-  "a1": "Den vedvarende vindhastighed i km/h ved hver by lige nu — den stabile vind, ikke vindstødet, som typisk ligger en tredjedel til det halve højere igen. Der sorteres kraftigst først, så en udsat kyst under samme storm som regel står over en indlandsby.",
+  "a1": "Den vedvarende vindhastighed i km/h ved hver by lige nu – den stabile vind, ikke vindstødet, som typisk ligger en tredjedel til det halve højere igen. Der sorteres kraftigst først, så en udsat kyst under samme storm som regel står over en indlandsby.",
   "q2": "Hvor ofte ændrer {topic} sig?",
   "a2": "Hver time. Vind er den mest bevægelige af disse ranglister: en front, der krydser et land, omordner hele listen på få timer, mens den passerer, og den, der fører ved morgenmaden, er ofte langt fra toppen om aftenen.",
   "q3": "Hvor kommer vindhastigheden bag {topic} fra?",
-  "a3": "Fra de globale modeller gennem Open-Meteo, med MET Norways højopløselige model hvor den dækker området — hvilket tæller mere for vind end for de fleste felter, fordi terrænet styrer den, og et groft gitter udjævner netop de dale og pynter, der accelererer den."
+  "a3": "Fra de globale modeller gennem Open-Meteo, med MET Norways højopløselige model hvor den dækker området – hvilket tæller mere for vind end for de fleste felter, fordi terrænet styrer den, og et groft gitter udjævner netop de dale og pynter, der accelererer den."
  },
  "uv": {
   "q1": "Hvad måler ranglisten over {topic}?",
-  "a1": "UV-indekset ved dets daglige maksimum — den top, solen når omkring middag, ikke værdien i det øjeblik, du åbner siden. Det er med vilje: det tal, der er værd at planlægge efter, er det, du udsættes for midt på dagen, og når det er måleligt, er belastningen allerede sket.",
+  "a1": "UV-indekset ved dets daglige maksimum – den top, solen når omkring middag, ikke værdien i det øjeblik, du åbner siden. Det er med vilje: det tal, der er værd at planlægge efter, er det, du udsættes for midt på dagen, og når det er måleligt, er belastningen allerede sket.",
   "q2": "Hvor ofte ændrer {topic} sig?",
   "a2": "Toppen er et dagstal, opdateret i den timelige prognosecyklus, efterhånden som skydækket i modellen ændrer sig. Fra dag til dag flytter det sig med årstiden og solhøjden, så ranglisten ligger langt roligere end vind- eller regnlisterne.",
   "q3": "Hvor kommer UV-indekset bag {topic} fra?",
-  "a3": "Fra prognosemodellerne via Open-Meteo, som udleder det af solhøjden, ozonsøjlen og modelleret skydække. Højden løfter det mærkbart — groft en tiendedel mere per tusind meter — hvilket er grunden til, at bjergbyer ligger over kystbyer på samme breddegrad."
+  "a3": "Fra prognosemodellerne via Open-Meteo, som udleder det af solhøjden, ozonsøjlen og modelleret skydække. Højden løfter det mærkbart – groft en tiendedel mere per tusind meter – hvilket er grunden til, at bjergbyer ligger over kystbyer på samme breddegrad."
  },
  "aqi": {
   "q1": "Hvad måler ranglisten over {topic}?",
-  "a1": "Luftkvaliteten på US AQI-skalaen, et indeks fra 0 til 500, der tager det aktuelt værste stof — som regel fine partikler eller ozon — og rapporterer netop det. En by kan altså føre denne rangliste på en sommerlig ozoneftermiddag og igen om vinteren på grund af brænderøg, af helt andre grunde.",
+  "a1": "Luftkvaliteten på US AQI-skalaen, et indeks fra 0 til 500, der tager det aktuelt værste stof – som regel fine partikler eller ozon – og rapporterer netop det. En by kan altså føre denne rangliste på en sommerlig ozoneftermiddag og igen om vinteren på grund af brænderøg, af helt andre grunde.",
   "q2": "Hvor ofte ændrer {topic} sig?",
   "a2": "Hver time. Luftkvalitet har et markant døgnforløb: trafikken topper morgen og aften, ozon bygger op gennem en solrig eftermiddag, og en vinterinversion kan holde alt fast i dagevis, uden at ranglisten rykker sig synderligt.",
   "q3": "Hvor kommer luftdataene bag {topic} fra?",
-  "a3": "Fra Copernicus CAMS, den europæiske tjeneste for atmosfæreovervågning, leveret gennem Open-Meteos luftkvalitets-API. Det er modellerede koncentrationer på et gitter og ikke aflæsninger fra en bestemt måler ved en vej — de beskriver altså luften over en by og ikke luften ved ét kryds i den."
+  "a3": "Fra Copernicus CAMS, den europæiske tjeneste for atmosfæreovervågning, leveret gennem Open-Meteos luftkvalitets-API. Det er modellerede koncentrationer på et gitter og ikke aflæsninger fra en bestemt måler ved en vej – de beskriver altså luften over en by og ikke luften ved ét kryds i den."
  },
  "pollen": {
   "q1": "Hvad måler ranglisten over {topic}?",
-  "a1": "Pollenkoncentrationen i luften fra CAMS' pollenmodel, højest først. Den dækker sæsonens vigtigste allergene taksa — birk og andre træer om foråret, græsser i det tidlige sommer, ambrosia og bynke sent — så den førende by ikke bare skifter i mængde, men også i hvilket pollen der står bag.",
+  "a1": "Pollenkoncentrationen i luften fra CAMS' pollenmodel, højest først. Den dækker sæsonens vigtigste allergene taksa – birk og andre træer om foråret, græsser i det tidlige sommer, ambrosia og bynke sent – så den førende by ikke bare skifter i mængde, men også i hvilket pollen der står bag.",
   "q2": "Hvor ofte ændrer {topic} sig?",
   "a2": "Hver time i prognosecyklussen, selvom der ligger en sæsonrytme under. Inden for et døgn bærer tørre varme eftermiddage med let vind mest; regn vasker luften ren i løbet af en time og kan sende en by flere pladser ned.",
   "q3": "Hvor kommer pollendataene bag {topic} fra?",
-  "a3": "Fra den europæiske CAMS-pollenmodel gennem Open-Meteo, den eneste kilde i denne stak, der fører pollen — MET Norway modellerer det ikke. CAMS' pollendomæne er Europa, så ranglisten er meningsfuld for europæiske byer og tynd eller tom andre steder."
+  "a3": "Fra den europæiske CAMS-pollenmodel gennem Open-Meteo, den eneste kilde i denne stak, der fører pollen – MET Norway modellerer det ikke. CAMS' pollendomæne er Europa, så ranglisten er meningsfuld for europæiske byer og tynd eller tom andre steder."
  },
  "dust": {
   "q1": "Hvad måler ranglisten over {topic}?",
-  "a1": "Ørkenstøvkoncentrationen i µg/m³ — det modellerede mineralstøv selv, ikke det samlede PM10. Netop dér ligger sidens pointe: PM10 blander støv sammen med trafik- og forbrændingspartikler, så en by kan have dårlig PM10 og næsten intet støv, eller ligge under en ægte støvfane, som et almindeligt forureningsindeks knap registrerer som usædvanligt.",
+  "a1": "Ørkenstøvkoncentrationen i µg/m³ – det modellerede mineralstøv selv, ikke det samlede PM10. Netop dér ligger sidens pointe: PM10 blander støv sammen med trafik- og forbrændingspartikler, så en by kan have dårlig PM10 og næsten intet støv, eller ligge under en ægte støvfane, som et almindeligt forureningsindeks knap registrerer som usædvanligt.",
   "q2": "Hvor ofte ændrer {topic} sig?",
   "a2": "Hver time. Et støvudbrud er en rejsende begivenhed og ikke en lokal tilstand: en fane løftet fra en ørken kan krydse et hav på en nat, sætte flere byer i toppen af ranglisten en dag eller to og være væk ved ugens slutning.",
   "q3": "Hvor kommer støvdataene bag {topic} fra?",
-  "a3": "Fra Copernicus CAMS' støvfelt via Open-Meteos luftkvalitets-API — den samme model, der følger Saharastøv over Middelhavet. Fordi det er en model og ikke et målenet, dækker det også selve kildeområderne, hvor jordinstrumenter er tyndt sået."
+  "a3": "Fra Copernicus CAMS' støvfelt via Open-Meteos luftkvalitets-API – den samme model, der følger Saharastøv over Middelhavet. Fordi det er en model og ikke et målenet, dækker det også selve kildeområderne, hvor jordinstrumenter er tyndt sået."
  },
  "rain": {
   "q1": "Hvad måler ranglisten over {topic}?",
-  "a1": "Det kraftigste enkelte kvarter regn, der ventes i omtrent de næste tre timer, i millimeter — spidsbygen, ikke totalen for perioden. Det aflæses af modellens 15-minutters nedbørsserie, så en by med ét voldsomt ti-minutters skybrud står over en, der har jævn let regn hele eftermiddagen.",
+  "a1": "Det kraftigste enkelte kvarter regn, der ventes i omtrent de næste tre timer, i millimeter – spidsbygen, ikke totalen for perioden. Det aflæses af modellens 15-minutters nedbørsserie, så en by med ét voldsomt ti-minutters skybrud står over en, der har jævn let regn hele eftermiddagen.",
   "q2": "Hvor ofte ændrer {topic} sig?",
   "a2": "Hver time, og det er sidens mest ustadige rangliste. En bygecelle lever ikke en time; over byen, der ligger øverst nu, falder der måske intet ved næste opdatering, mens en indtil da tør by er rykket op på førstepladsen.",
   "q3": "Hvor kommer regnprognosen bag {topic} fra?",
@@ -65,15 +65,15 @@
  },
  "snow": {
   "q1": "Hvad måler ranglisten over {topic}?",
-  "a1": "Nysne i centimeter, lagt sammen over et vindue på syv dage — hvor meget ny sne der er faldet, ikke hvor dybt laget på jorden er. Et sted med to meter bund og en stille uge står under et, der lige har fået 20 cm på en nat, og det er det rigtige svar på sidens spørgsmål.",
+  "a1": "Nysne i centimeter, lagt sammen over et vindue på syv dage – hvor meget ny sne der er faldet, ikke hvor dybt laget på jorden er. Et sted med to meter bund og en stille uge står under et, der lige har fået 20 cm på en nat, og det er det rigtige svar på sidens spørgsmål.",
   "q2": "Hvor ofte ændrer {topic} sig?",
   "a2": "Hver time i prognosecyklussen, men vinduet på syv dage gør den træg: én storm kan holde en by i toppen i flere dage, og listen vender først for alvor, når det næste system ankommer.",
   "q3": "Hvor kommer snefaldet bag {topic} fra?",
-  "a3": "Fra prognosemodellerne via Open-Meteo, med MET Norway hvor den dækker området — hvilket tæller i bjergene, for snefald afhænger stejlt af højden, og et groft gitter lægger en hel dal i én højde, den ikke har."
+  "a3": "Fra prognosemodellerne via Open-Meteo, med MET Norway hvor den dækker området – hvilket tæller i bjergene, for snefald afhænger stejlt af højden, og et groft gitter lægger en hel dal i én højde, den ikke har."
  },
  "warmNight": {
   "q1": "Hvad måler ranglisten over {topic}?",
-  "a1": "Nattens minimum i °C, varmest først — den bund, byen ikke falder under, i stedet for det maksimum, den når. En tropenat, per konvention en der holder sig over 20 °C, er tallet, der afgør, om folk sover, og den ene varmestørrelse, et dagsmaksimum aldrig viser.",
+  "a1": "Nattens minimum i °C, varmest først – den bund, byen ikke falder under, i stedet for det maksimum, den når. En tropenat, per konvention en der holder sig over 20 °C, er tallet, der afgør, om folk sover, og den ene varmestørrelse, et dagsmaksimum aldrig viser.",
   "q2": "Hvor ofte ændrer {topic} sig?",
   "a2": "Den opdateres hver time med prognosen, men det underliggende tal gælder for én nat. Ranglisten flytter sig langsommere end dagvarmelisten: tætbebyggede centre og kyster holder på varmen nat efter nat, mens indlandsbyer køler pålideligt af.",
   "q3": "Hvor kommer minimumstemperaturen bag {topic} fra?",
@@ -81,25 +81,25 @@
  },
  "feels": {
   "q1": "Hvad måler ranglisten over {topic}?",
-  "a1": "Den følte temperatur i °C — hvordan luften føles, når fugt, vind og stråling er regnet med, ikke hvad et termometer i skyggen viser. I fugtig varme ligger den følte værdi et godt stykke over den faktiske temperatur, fordi sved fordamper dårligt, når luften i forvejen er nær mætning.",
+  "a1": "Den følte temperatur i °C – hvordan luften føles, når fugt, vind og stråling er regnet med, ikke hvad et termometer i skyggen viser. I fugtig varme ligger den følte værdi et godt stykke over den faktiske temperatur, fordi sved fordamper dårligt, når luften i forvejen er nær mætning.",
   "q2": "Hvor ofte ændrer {topic} sig?",
-  "a2": "Hver time. Den kan afvige fra den rene temperaturrangliste inden for én eftermiddag: friskner søbrisen op, falder den følte værdi, mens den målte temperatur holder — en kystby glider altså ned ad denne liste uden at køle en eneste grad.",
+  "a2": "Hver time. Den kan afvige fra den rene temperaturrangliste inden for én eftermiddag: friskner søbrisen op, falder den følte værdi, mens den målte temperatur holder – en kystby glider altså ned ad denne liste uden at køle en eneste grad.",
   "q3": "Hvor kommer den følte temperatur bag {topic} fra?",
   "a3": "Den beregnes af prognosemodellerne ud fra temperatur, relativ luftfugtighed, vindhastighed og stråling og leveres gennem Open-Meteo. Fordi den folder fire felter sammen til ét tal, kan den være høj af helt forskellige grunde for to byer, der står ved siden af hinanden på listen."
  },
  "mugginess": {
   "q1": "Hvad måler ranglisten over {topic}?",
-  "a1": "Dugpunktet i °C, ikke den relative luftfugtighed — og på den forskel hviler siden. Relativ fugtighed er et forhold, der stiger om natten alene fordi luften køler af; 90 % ved daggry kan være helt behageligt. Dugpunktet måler, hvor meget vand luften faktisk holder: over omkring 20 °C føles det trykkende, uanset hvad termometeret siger.",
+  "a1": "Dugpunktet i °C, ikke den relative luftfugtighed – og på den forskel hviler siden. Relativ fugtighed er et forhold, der stiger om natten alene fordi luften køler af; 90 % ved daggry kan være helt behageligt. Dugpunktet måler, hvor meget vand luften faktisk holder: over omkring 20 °C føles det trykkende, uanset hvad termometeret siger.",
   "q2": "Hvor ofte ændrer {topic} sig?",
-  "a2": "Hver time. Dugpunktet er langt mere stabilt hen over et døgn end den relative fugtighed, så denne rangliste driver snarere end springer — den ændrer sig, når luftmassen skifter, typisk med en front eller en søbrise, og ikke bare fordi solen er gået ned.",
+  "a2": "Hver time. Dugpunktet er langt mere stabilt hen over et døgn end den relative fugtighed, så denne rangliste driver snarere end springer – den ændrer sig, når luftmassen skifter, typisk med en front eller en søbrise, og ikke bare fordi solen er gået ned.",
   "q3": "Hvor kommer dugpunktet bag {topic} fra?",
   "a3": "Det udledes her af modellens temperatur og relative fugtighed for hver by, med den gængse Magnus-formel, på data fra Open-Meteo med MET Norway som reserve. Det beregnes altså ved hver bys egne koordinater og aflæses ikke af et regionalt kort."
  },
  "sea": {
   "q1": "Hvad måler ranglisten over {topic}?",
-  "a1": "Havoverfladetemperaturen i °C i vandet ud for hver kystby — badevandstemperatur, varmest først. Indlandsbyer bærer slet ingen marin værdi og falder helt ud af listen, så denne rangliste er en kystlinje og ikke et land.",
+  "a1": "Havoverfladetemperaturen i °C i vandet ud for hver kystby – badevandstemperatur, varmest først. Indlandsbyer bærer slet ingen marin værdi og falder helt ud af listen, så denne rangliste er en kystlinje og ikke et land.",
   "q2": "Hvor ofte ændrer {topic} sig?",
-  "a2": "Den opdateres hver time, men bevæger sig langsomt, fordi vand har langt større varmekapacitet end luft. Havtemperaturen halter cirka en måned efter årstiden — derfor slår sensommeren højsommeren til badning, og derfor slår en enkelt varm uge næsten ikke igennem her.",
+  "a2": "Den opdateres hver time, men bevæger sig langsomt, fordi vand har langt større varmekapacitet end luft. Havtemperaturen halter cirka en måned efter årstiden – derfor slår sensommeren højsommeren til badning, og derfor slår en enkelt varm uge næsten ikke igennem her.",
   "q3": "Hvor kommer havtemperaturen bag {topic} fra?",
   "a3": "Fra det marine prognosegitter gennem Open-Meteo, aflæst i hver kystbys eget punkt. Det er temperaturen i det åbne overfladevand nær byen og ikke i en bestemt lukket bugt, som på en stille solrig dag kan være flere grader varmere."
  },
@@ -107,7 +107,7 @@
   "q1": "Hvad måler ranglisten over {topic}?",
   "a1": "De timer med klart solskin, der ventes i dag, længst først. Der tælles tid med direkte sol og ikke fravær af skyer, så en dag med tynde høje skyer stadig kan score godt, mens en kortere dag under lavt lukket dække lander tæt på nul.",
   "q2": "Hvor ofte ændrer {topic} sig?",
-  "a2": "Den opdateres hver time, men tallet er en dagssum og sætter sig i løbet af dagen frem for at svinge frem og tilbage. Over året bestemmes ranglisten lige så meget af dagslængden som af skydækket — midt om sommeren kan en nordlig by overgå en middelhavsby.",
+  "a2": "Den opdateres hver time, men tallet er en dagssum og sætter sig i løbet af dagen frem for at svinge frem og tilbage. Over året bestemmes ranglisten lige så meget af dagslængden som af skydækket – midt om sommeren kan en nordlig by overgå en middelhavsby.",
   "q3": "Hvor kommer solskinstimerne bag {topic} fra?",
   "a3": "Fra prognosemodellernes daglige solskinsvarighedsfelt gennem Open-Meteo, beregnet ved hver bys koordinater. Det er en modelstørrelse udledt af stråling og skydække og ikke en aflæsning fra en solskinsautograf."
  },
@@ -117,11 +117,11 @@
   "q2": "Hvor ofte ændrer {topic} sig?",
   "a2": "Hver time i prognosecyklussen, men med hukommelse: fordi dage siden regn indgår i værdien, bliver et landskab, der har tørret i ugevis, liggende højt selv på en stille dag, og en enkelt våd dag trækker værdien skarpt ned.",
   "q3": "Hvor kommer inputtene bag {topic} fra?",
-  "a3": "Alle fire kommer fra prognosemodellerne gennem Open-Meteo og regnes sammen til værdien her, ikke opstrøms. Båndene ligger fast — 20 moderat, 40 høj, 60 meget høj, 80 ekstrem — så en værdi kan sammenlignes mellem to lande, hvilket et nationalt brandindeks ikke kan."
+  "a3": "Alle fire kommer fra prognosemodellerne gennem Open-Meteo og regnes sammen til værdien her, ikke opstrøms. Båndene ligger fast – 20 moderat, 40 høj, 60 meget høj, 80 ekstrem – så en værdi kan sammenlignes mellem to lande, hvilket et nationalt brandindeks ikke kan."
  },
  "drought": {
   "q1": "Hvad måler ranglisten over {topic}?",
-  "a1": "Antallet af dage siden sidste nævneværdige regn — mindst én millimeter — talt tilbage fra nu og sorteret længst først. En finregn, der gør fortovet vådt, nulstiller ikke tællingen, for den når heller ikke ned til rodzonen.",
+  "a1": "Antallet af dage siden sidste nævneværdige regn – mindst én millimeter – talt tilbage fra nu og sorteret længst først. En finregn, der gør fortovet vådt, nulstiller ikke tællingen, for den når heller ikke ned til rodzonen.",
   "q2": "Hvor ofte ændrer {topic} sig?",
   "a2": "Hver time, selvom en tørkerangliste af natur er langsom: en by klatrer op ad den én dag ad gangen og forlader den på en enkelt eftermiddag. Rækkefølgen holder derfor typisk i ugevis og omordner sig så brat, når en front endelig passerer.",
   "q3": "Hvor kommer nedbørshistorikken bag {topic} fra?",
@@ -129,26 +129,26 @@
  },
  "windChill": {
   "q1": "Hvad måler ranglisten over {topic}?",
-  "a1": "Den følte temperatur i °C, koldest først — hvor koldt luften føles på bar hud, når vinden er regnet med. Bevægende luft river det tynde varme lag væk, kroppen holder, så −5 °C i stiv vind tager varme fra huden omtrent lige så hurtigt som −15 °C i stille luft.",
+  "a1": "Den følte temperatur i °C, koldest først – hvor koldt luften føles på bar hud, når vinden er regnet med. Bevægende luft river det tynde varme lag væk, kroppen holder, så −5 °C i stiv vind tager varme fra huden omtrent lige så hurtigt som −15 °C i stille luft.",
   "q2": "Hvor ofte ændrer {topic} sig?",
-  "a2": "Hver time, og den flytter sig med vinden, ikke med temperaturen. Bliver en kold nat stille, kan denne ranglistes værdier stige ti grader, uden at termometeret rører sig — netop derfor er den rene kulderangliste en side for sig.",
+  "a2": "Hver time, og den flytter sig med vinden, ikke med temperaturen. Bliver en kold nat stille, kan denne ranglistes værdier stige ti grader, uden at termometeret rører sig – netop derfor er den rene kulderangliste en side for sig.",
   "q3": "Hvor kommer kuldeindekset bag {topic} fra?",
-  "a3": "Det er den følte temperatur, prognosemodellerne beregner af temperatur, vind og fugt, leveret via Open-Meteo med MET Norway som reserve. Den følsomme størrelse er vindhastigheden, og den afhænger stærkt af terrænet — en højopløselig model tæller altså her."
+  "a3": "Det er den følte temperatur, prognosemodellerne beregner af temperatur, vind og fugt, leveret via Open-Meteo med MET Norway som reserve. Den følsomme størrelse er vindhastigheden, og den afhænger stærkt af terrænet – en højopløselig model tæller altså her."
  },
  "frost": {
   "q1": "Hvad måler ranglisten over {topic}?",
-  "a1": "Nattens minimum i °C, koldest først — samme felt, som tropenatranglisten sorterer den anden vej. For frost tæller ikke døgngennemsnittet, men om bunden krydser nul, for netop den tærskel skader blomster og sprænger rør.",
+  "a1": "Nattens minimum i °C, koldest først – samme felt, som tropenatranglisten sorterer den anden vej. For frost tæller ikke døgngennemsnittet, men om bunden krydser nul, for netop den tærskel skader blomster og sprænger rør.",
   "q2": "Hvor ofte ændrer {topic} sig?",
   "a2": "Den opdateres hver time, men tallet beskriver den kommende nat, så det fornuftige tidspunkt at læse er aftenen før. Klare, vindstille nætter giver den skarpeste frost; et skylag eller en brise kan holde en by flere grader over naboerne.",
   "q3": "Hvor kommer minimumstemperaturen bag {topic} fra?",
-  "a3": "Fra de globale modeller via Open-Meteo, med MET Norway som reserve, ved hver bys koordinater. Jordfrost kan optræde, mens lufttemperaturen bliver en grad eller to over nul — denne rangliste er altså en rettesnor for luftminima og ikke en prognose for rim på græsset."
+  "a3": "Fra de globale modeller via Open-Meteo, med MET Norway som reserve, ved hver bys koordinater. Jordfrost kan optræde, mens lufttemperaturen bliver en grad eller to over nul – denne rangliste er altså en rettesnor for luftminima og ikke en prognose for rim på græsset."
  },
  "fog": {
   "q1": "Hvad måler ranglisten over {topic}?",
-  "a1": "Den vandrette sigtbarhed i meter, lavest først — sidens eneste rangliste, hvor et lille tal vinder. Under 1.000 m regnes per konvention som tåge, under 200 m som tæt tåge og som den tærskel, hvor forstyrrelser på vej og lufthavn for alvor begynder.",
+  "a1": "Den vandrette sigtbarhed i meter, lavest først – sidens eneste rangliste, hvor et lille tal vinder. Under 1.000 m regnes per konvention som tåge, under 200 m som tæt tåge og som den tærskel, hvor forstyrrelser på vej og lufthavn for alvor begynder.",
   "q2": "Hvor ofte ændrer {topic} sig?",
   "a2": "Hver time, og tåge er usædvanlig brat om det: en ådal kan gå fra klar til 100 m inden for en time efter solnedgang og lette lige så hurtigt midt på formiddagen. En rangliste læst kl. 08:00 og en kl. 11:00 kan næsten ikke have en by til fælles.",
   "q3": "Hvor kommer sigtbarheden bag {topic} fra?",
-  "a3": "Fra prognosemodellernes sigtbarhedsfelt gennem Open-Meteo, ved hver bys egne koordinater. Tåge er stærkt lokal — en dalbund kan ligge på 50 m, mens skråningen over den er klar — så en modelleret gitterværdi er en rettesnor for området og ikke en måling i lufthavnen."
+  "a3": "Fra prognosemodellernes sigtbarhedsfelt gennem Open-Meteo, ved hver bys egne koordinater. Tåge er stærkt lokal – en dalbund kan ligge på 50 m, mens skråningen over den er klar – så en modelleret gitterværdi er en rettesnor for området og ikke en måling i lufthavnen."
  }
 }

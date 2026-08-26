@@ -1,7 +1,7 @@
 {
  "heat": {
   "q1": "Hvað mælir listinn yfir {topic}?",
-  "a1": "Lofthitann eins og hann er núna, á eigin hnitum hverrar borgar, í °C — ekki spáð hámark dagsins og enga stöðvarmælingu að láni úr nágrannabænum. Raðað er heitast fyrst, svo efst stendur staðurinn sem er heitastur á þessari stundu, ekki sá þar sem hámarkið er væntanlega hæst síðar.",
+  "a1": "Lofthitann eins og hann er núna, á eigin hnitum hverrar borgar, í °C – ekki spáð hámark dagsins og enga stöðvarmælingu að láni úr nágrannabænum. Raðað er heitast fyrst, svo efst stendur staðurinn sem er heitastur á þessari stundu, ekki sá þar sem hámarkið er væntanlega hæst síðar.",
   "q2": "Hversu oft breytist {topic}?",
   "a2": "Í takt við beinu spána, það er um það bil á klukkutíma fresti, og röðin hreyfist raunverulega: borg inn til landsins sem hlýnar hratt yfir daginn fer fram úr strandborg sem leiddi allan morguninn. Lesið tvisvar á dag gefur tvo ólíka lista.",
   "q3": "Hvaðan kemur hitinn að baki {topic}?",
@@ -9,7 +9,7 @@
  },
  "cold": {
   "q1": "Hvað mælir listinn yfir {topic}?",
-  "a1": "Núverandi lofthita í °C, kaldast fyrst — andhverfu hitalistans, úr sama reit. Þetta er hitinn úti á því augnabliki sem þú lest, ekki lágmark næturinnar: kaldasta stund vetrardags er yfirleitt um dögun, svo listi um hádegi og listi fyrir sólarupprás líta talsvert ólíkt út.",
+  "a1": "Núverandi lofthita í °C, kaldast fyrst – andhverfu hitalistans, úr sama reit. Þetta er hitinn úti á því augnabliki sem þú lest, ekki lágmark næturinnar: kaldasta stund vetrardags er yfirleitt um dögun, svo listi um hádegi og listi fyrir sólarupprás líta talsvert ólíkt út.",
   "q2": "Hversu oft breytist {topic}?",
   "a2": "Á klukkutíma fresti, með beinu spánni. Kuldalistar fylgja frekar sólarhringstakti en vikutakti, því dýpsti kuldinn safnast saman um nótt í skjólgóðum dölum og eyðist aftur einni til tveimur stundum eftir sólarupprás.",
   "q3": "Hvaðan kemur hitinn að baki {topic}?",
@@ -17,47 +17,47 @@
  },
  "wind": {
   "q1": "Hvað mælir listinn yfir {topic}?",
-  "a1": "Viðvarandi vindhraða í km/klst. við hverja borg núna — jafna vindinn, ekki hviðuna, sem er yfirleitt þriðjungi til helmingi hærri til viðbótar. Raðað er sterkast fyrst, svo berskjölduð strönd stendur oftast ofar en borg inn til landsins í sama óveðri.",
+  "a1": "Viðvarandi vindhraða í km/klst. við hverja borg núna – jafna vindinn, ekki hviðuna, sem er yfirleitt þriðjungi til helmingi hærri til viðbótar. Raðað er sterkast fyrst, svo berskjölduð strönd stendur oftast ofar en borg inn til landsins í sama óveðri.",
   "q2": "Hversu oft breytist {topic}?",
   "a2": "Á klukkutíma fresti. Vindur er hreyfanlegastur þessara lista: skil sem ganga yfir land umraða öllum listanum á fáeinum klukkustundum meðan þau fara hjá, og sá sem leiðir við morgunverð er að kvöldi oft hvergi nærri toppnum.",
   "q3": "Hvaðan kemur vindhraðinn að baki {topic}?",
-  "a3": "Úr hnattrænu líkönunum gegnum Open-Meteo, með hánákvæmu líkani MET Norway þar sem það nær yfir svæðið — sem vegur þyngra fyrir vind en flest önnur svið, því landslagið stýrir honum og gróft reikninet jafnar út einmitt þá dali og nes sem auka hraðann."
+  "a3": "Úr hnattrænu líkönunum gegnum Open-Meteo, með hánákvæmu líkani MET Norway þar sem það nær yfir svæðið – sem vegur þyngra fyrir vind en flest önnur svið, því landslagið stýrir honum og gróft reikninet jafnar út einmitt þá dali og nes sem auka hraðann."
  },
  "uv": {
   "q1": "Hvað mælir listinn yfir {topic}?",
-  "a1": "UV-stuðulinn í dagshámarki sínu — toppinn sem sólin nær um hádegisbaug, ekki gildið á því augnabliki sem þú opnar síðuna. Það er af ásettu ráði: talan sem borgar sig að skipuleggja eftir er sú sem þú verður fyrir um miðjan dag, og þegar hún er mælanleg er álagið þegar orðið.",
+  "a1": "UV-stuðulinn í dagshámarki sínu – toppinn sem sólin nær um hádegisbaug, ekki gildið á því augnabliki sem þú opnar síðuna. Það er af ásettu ráði: talan sem borgar sig að skipuleggja eftir er sú sem þú verður fyrir um miðjan dag, og þegar hún er mælanleg er álagið þegar orðið.",
   "q2": "Hversu oft breytist {topic}?",
   "a2": "Toppurinn er dagstala sem uppfærist í klukkustundarspáhringnum eftir því sem skýjahula líkansins breytist. Frá degi til dags færist hann með árstíð og sólarhæð, svo listinn liggur mun kyrrari en vind- eða regnlistarnir.",
   "q3": "Hvaðan kemur UV-stuðullinn að baki {topic}?",
-  "a3": "Úr spálíkönunum um Open-Meteo, sem leiða hann af sólarhæð, ósonsúlunni og reiknaðri skýjahulu. Hæð yfir sjó lyftir honum merkjanlega — gróflega tíundi hluti í viðbót á hverja þúsund metra — og þess vegna standa fjallabæir ofar strandbæjum á sömu breiddargráðu."
+  "a3": "Úr spálíkönunum um Open-Meteo, sem leiða hann af sólarhæð, ósonsúlunni og reiknaðri skýjahulu. Hæð yfir sjó lyftir honum merkjanlega – gróflega tíundi hluti í viðbót á hverja þúsund metra – og þess vegna standa fjallabæir ofar strandbæjum á sömu breiddargráðu."
  },
  "aqi": {
   "q1": "Hvað mælir listinn yfir {topic}?",
-  "a1": "Loftgæði á kvarðanum US AQI, vísitölu frá 0 til 500 sem tekur það efni sem verst er hverju sinni — oftast fínt svifryk eða óson — og birtir einmitt það. Borg getur því leitt þennan lista á sumarlegum ósonsíðdegi og aftur að vetri vegna viðarreyks, af gjörólíkum ástæðum.",
+  "a1": "Loftgæði á kvarðanum US AQI, vísitölu frá 0 til 500 sem tekur það efni sem verst er hverju sinni – oftast fínt svifryk eða óson – og birtir einmitt það. Borg getur því leitt þennan lista á sumarlegum ósonsíðdegi og aftur að vetri vegna viðarreyks, af gjörólíkum ástæðum.",
   "q2": "Hversu oft breytist {topic}?",
   "a2": "Á klukkutíma fresti. Loftgæði hafa skýran dagsveiflu: umferð rís að morgni og kvöldi, óson byggist upp yfir sólríkt síðdegi, og vetrarhitahvarf getur haldið öllu föstu dögum saman án þess að listinn hreyfist að ráði.",
   "q3": "Hvaðan koma loftgögnin að baki {topic}?",
-  "a3": "Frá Copernicus CAMS, evrópsku þjónustunni fyrir andrúmsloftsvöktun, afhent um loftgæða-API Open-Meteo. Þetta eru reiknaðir styrkir á neti en ekki aflestrar af tilteknum mæli við götu — þeir lýsa því loftinu yfir borg og ekki loftinu á einum gatnamótum í henni."
+  "a3": "Frá Copernicus CAMS, evrópsku þjónustunni fyrir andrúmsloftsvöktun, afhent um loftgæða-API Open-Meteo. Þetta eru reiknaðir styrkir á neti en ekki aflestrar af tilteknum mæli við götu – þeir lýsa því loftinu yfir borg og ekki loftinu á einum gatnamótum í henni."
  },
  "pollen": {
   "q1": "Hvað mælir listinn yfir {topic}?",
-  "a1": "Frjókornastyrk í lofti úr frjókornalíkani CAMS, hæst fyrst. Hann nær yfir helstu ofnæmisvaldandi flokka árstíðarinnar — birki og önnur tré að vori, grös snemma sumars, ambrósíu og malurt seint — svo borgin í efsta sæti skiptir ekki bara um magn heldur líka um hvaða frjó standa að baki.",
+  "a1": "Frjókornastyrk í lofti úr frjókornalíkani CAMS, hæst fyrst. Hann nær yfir helstu ofnæmisvaldandi flokka árstíðarinnar – birki og önnur tré að vori, grös snemma sumars, ambrósíu og malurt seint – svo borgin í efsta sæti skiptir ekki bara um magn heldur líka um hvaða frjó standa að baki.",
   "q2": "Hversu oft breytist {topic}?",
   "a2": "Á klukkutíma fresti í spáhringnum, þótt árstíðatakti liggi undir. Innan sólarhrings bera þurr hlý síðdegi með léttri golu mest; regn þvær loftið hreint á innan við klukkustund og getur fellt borg um mörg sæti.",
   "q3": "Hvaðan koma frjókornagögnin að baki {topic}?",
-  "a3": "Úr evrópska frjókornalíkani CAMS gegnum Open-Meteo, einu heimildinni í þessum stafla sem heldur frjókornum — MET Norway reiknar þau ekki. Frjókornasvæði CAMS er Evrópa, svo listinn er marktækur fyrir evrópskar borgir og þunnur eða tómur annars staðar."
+  "a3": "Úr evrópska frjókornalíkani CAMS gegnum Open-Meteo, einu heimildinni í þessum stafla sem heldur frjókornum – MET Norway reiknar þau ekki. Frjókornasvæði CAMS er Evrópa, svo listinn er marktækur fyrir evrópskar borgir og þunnur eða tómur annars staðar."
  },
  "dust": {
   "q1": "Hvað mælir listinn yfir {topic}?",
-  "a1": "Eyðimerkurryksstyrk í µg/m³ — reiknaða steinefnarykið sjálft, ekki heildar-PM10. Þar liggur einmitt tilgangur síðunnar: PM10 hrærir ryki saman við umferðar- og brunaagnir, svo borg getur haft slæmt PM10 og næstum ekkert ryk, eða legið undir raunverulegum rykstrók sem almenn mengunarvísitala nemur varla sem óvenjulegan.",
+  "a1": "Eyðimerkurryksstyrk í µg/m³ – reiknaða steinefnarykið sjálft, ekki heildar-PM10. Þar liggur einmitt tilgangur síðunnar: PM10 hrærir ryki saman við umferðar- og brunaagnir, svo borg getur haft slæmt PM10 og næstum ekkert ryk, eða legið undir raunverulegum rykstrók sem almenn mengunarvísitala nemur varla sem óvenjulegan.",
   "q2": "Hversu oft breytist {topic}?",
   "a2": "Á klukkutíma fresti. Rykhrina er ferðalag frekar en staðbundið ástand: strókur sem lyftist af eyðimörk getur farið yfir haf á einni nóttu, sett margar borgir efst á listann í dag eða tvo og verið horfinn undir lok vikunnar.",
   "q3": "Hvaðan koma rykgögnin að baki {topic}?",
-  "a3": "Úr ryksviði Copernicus CAMS um loftgæða-API Open-Meteo — sama líkan og rekur Sahararyk yfir Miðjarðarhafið. Af því að þetta er líkan en ekki mælanet nær það líka yfir upprunasvæðin sjálf, þar sem jarðmælar eru strjálir."
+  "a3": "Úr ryksviði Copernicus CAMS um loftgæða-API Open-Meteo – sama líkan og rekur Sahararyk yfir Miðjarðarhafið. Af því að þetta er líkan en ekki mælanet nær það líka yfir upprunasvæðin sjálf, þar sem jarðmælar eru strjálir."
  },
  "rain": {
   "q1": "Hvað mælir listinn yfir {topic}?",
-  "a1": "Kröftugasta stöku stundarfjórðunginn af regni sem vænst er á næstu þremur klukkustundum eða svo, í millimetrum — hámarksskúrinn, ekki heildarmagn tímabilsins. Hann er lesinn af 15 mínútna úrkomuröð líkansins, svo borg með eina harða tíu mínútna dembu stendur ofar en sú sem fær jafna væga rigningu allt síðdegið.",
+  "a1": "Kröftugasta stöku stundarfjórðunginn af regni sem vænst er á næstu þremur klukkustundum eða svo, í millimetrum – hámarksskúrinn, ekki heildarmagn tímabilsins. Hann er lesinn af 15 mínútna úrkomuröð líkansins, svo borg með eina harða tíu mínútna dembu stendur ofar en sú sem fær jafna væga rigningu allt síðdegið.",
   "q2": "Hversu oft breytist {topic}?",
   "a2": "Á klukkutíma fresti, og þetta er óstöðugasti listi síðunnar. Skúraklakkur lifir ekki klukkustund; yfir borginni sem er efst núna fellur ef til vill ekkert við næstu uppfærslu, meðan staður sem var þurr hefur færst í fyrsta sæti.",
   "q3": "Hvaðan kemur regnspáin að baki {topic}?",
@@ -65,15 +65,15 @@
  },
  "snow": {
   "q1": "Hvað mælir listinn yfir {topic}?",
-  "a1": "Nýsnjó í sentimetrum, lagðan saman yfir sjö daga glugga — hversu mikill nýr snjór hefur fallið, ekki hversu djúpt lagið á jörðu er. Staður með tveggja metra undirlag og rólega viku stendur neðar en sá sem fékk 20 cm á einni nóttu, og það er rétta svarið við spurningu þessarar síðu.",
+  "a1": "Nýsnjó í sentimetrum, lagðan saman yfir sjö daga glugga – hversu mikill nýr snjór hefur fallið, ekki hversu djúpt lagið á jörðu er. Staður með tveggja metra undirlag og rólega viku stendur neðar en sá sem fékk 20 cm á einni nóttu, og það er rétta svarið við spurningu þessarar síðu.",
   "q2": "Hversu oft breytist {topic}?",
   "a2": "Á klukkutíma fresti í spáhringnum, en sjö daga glugginn gerir hann tregan: eitt óveður getur haldið borg á toppnum í marga daga, og listinn snýst ekki verulega fyrr en næsta kerfi kemur.",
   "q3": "Hvaðan kemur snjókoman að baki {topic}?",
-  "a3": "Úr spálíkönunum um Open-Meteo, með MET Norway þar sem það nær yfir svæðið — sem vegur í fjöllum, því snjókoma ræðst bratt af hæð, og gróft reikninet leggur heilan dal í eina hæð sem hann hefur ekki."
+  "a3": "Úr spálíkönunum um Open-Meteo, með MET Norway þar sem það nær yfir svæðið – sem vegur í fjöllum, því snjókoma ræðst bratt af hæð, og gróft reikninet leggur heilan dal í eina hæð sem hann hefur ekki."
  },
  "warmNight": {
   "q1": "Hvað mælir listinn yfir {topic}?",
-  "a1": "Lágmark næturinnar í °C, hlýjast fyrst — botninn sem borgin fer ekki niður fyrir, í stað hámarksins sem hún nær. Hitabeltisnótt, samkvæmt venju sú sem helst yfir 20 °C, er talan sem ræður hvort fólk sefur, og eina hitastærðin sem dagshámark sýnir aldrei.",
+  "a1": "Lágmark næturinnar í °C, hlýjast fyrst – botninn sem borgin fer ekki niður fyrir, í stað hámarksins sem hún nær. Hitabeltisnótt, samkvæmt venju sú sem helst yfir 20 °C, er talan sem ræður hvort fólk sefur, og eina hitastærðin sem dagshámark sýnir aldrei.",
   "q2": "Hversu oft breytist {topic}?",
   "a2": "Hann uppfærist á klukkutíma fresti með spánni, en undirliggjandi talan gildir fyrir eina nótt. Listinn hreyfist hægar en dagshitalistinn: þéttbyggðir miðbæir og strendur halda hitanum nótt eftir nótt, meðan staðir inn til landsins kólna áreiðanlega.",
   "q3": "Hvaðan kemur lágmarkshitinn að baki {topic}?",
@@ -81,25 +81,25 @@
  },
  "feels": {
   "q1": "Hvað mælir listinn yfir {topic}?",
-  "a1": "Skynjaðan hita í °C — hvernig loftið finnst þegar raki, vindur og geislun eru tekin með, ekki það sem mælir í skugga sýnir. Í rökum hita liggur skynjaða gildið talsvert ofar raunverulegum hita, því sviti gufar illa upp þegar loftið er hvort eð er nálægt mettun.",
+  "a1": "Skynjaðan hita í °C – hvernig loftið finnst þegar raki, vindur og geislun eru tekin með, ekki það sem mælir í skugga sýnir. Í rökum hita liggur skynjaða gildið talsvert ofar raunverulegum hita, því sviti gufar illa upp þegar loftið er hvort eð er nálægt mettun.",
   "q2": "Hversu oft breytist {topic}?",
-  "a2": "Á klukkutíma fresti. Hann getur skilið sig frá hreina hitalistanum á einu síðdegi: hvessi hafgolan fellur skynjaða gildið meðan mældi hitinn helst — strandborg rennur því niður þennan lista án þess að kólna um eina einustu gráðu.",
+  "a2": "Á klukkutíma fresti. Hann getur skilið sig frá hreina hitalistanum á einu síðdegi: hvessi hafgolan fellur skynjaða gildið meðan mældi hitinn helst – strandborg rennur því niður þennan lista án þess að kólna um eina einustu gráðu.",
   "q3": "Hvaðan kemur skynjaði hitinn að baki {topic}?",
   "a3": "Hann er reiknaður af spálíkönunum úr hita, rakastigi, vindhraða og geislun og afhentur gegnum Open-Meteo. Af því að hann fellir fjögur svið í eina tölu getur hann verið hár af gjörólíkum ástæðum fyrir tvær borgir sem standa hlið við hlið á listanum."
  },
  "mugginess": {
   "q1": "Hvað mælir listinn yfir {topic}?",
-  "a1": "Daggarmark í °C, ekki hlutfallslegan raka — og á þeim mun hvílir síðan. Hlutfallslegur raki er hlutfall sem hækkar um nótt einungis af því að loftið kólnar; 90 % í dögun geta verið fullkomlega þægileg. Daggarmarkið mælir hversu mikið vatn loftið heldur í raun: yfir um það bil 20 °C verður þungt í lofti, hvað sem mælirinn segir.",
+  "a1": "Daggarmark í °C, ekki hlutfallslegan raka – og á þeim mun hvílir síðan. Hlutfallslegur raki er hlutfall sem hækkar um nótt einungis af því að loftið kólnar; 90 % í dögun geta verið fullkomlega þægileg. Daggarmarkið mælir hversu mikið vatn loftið heldur í raun: yfir um það bil 20 °C verður þungt í lofti, hvað sem mælirinn segir.",
   "q2": "Hversu oft breytist {topic}?",
-  "a2": "Á klukkutíma fresti. Daggarmarkið er mun jafnara yfir sólarhringinn en hlutfallslegur raki, svo þessi listi rekur frekar en að stökkva — hann breytist þegar loftmassinn skiptist, dæmigert með skilum eða hafgolu, og ekki bara af því að sólin er sest.",
+  "a2": "Á klukkutíma fresti. Daggarmarkið er mun jafnara yfir sólarhringinn en hlutfallslegur raki, svo þessi listi rekur frekar en að stökkva – hann breytist þegar loftmassinn skiptist, dæmigert með skilum eða hafgolu, og ekki bara af því að sólin er sest.",
   "q3": "Hvaðan kemur daggarmarkið að baki {topic}?",
   "a3": "Það er leitt hér af hita og hlutfallslegum raka líkansins fyrir hverja borg, með hefðbundnu Magnus-formúlunni, á gögnum frá Open-Meteo með MET Norway til vara. Það er því reiknað á eigin hnitum hverrar borgar og ekki lesið af svæðiskorti."
  },
  "sea": {
   "q1": "Hvað mælir listinn yfir {topic}?",
-  "a1": "Yfirborðshita sjávar í °C í vatninu úti fyrir hverri strandborg — baðvatnshita, hlýjast fyrst. Borgir inn til landsins bera ekkert sjávargildi og detta alveg út af listanum, svo þessi listi er strandlengja en ekki land.",
+  "a1": "Yfirborðshita sjávar í °C í vatninu úti fyrir hverri strandborg – baðvatnshita, hlýjast fyrst. Borgir inn til landsins bera ekkert sjávargildi og detta alveg út af listanum, svo þessi listi er strandlengja en ekki land.",
   "q2": "Hversu oft breytist {topic}?",
-  "a2": "Hann uppfærist á klukkutíma fresti en hreyfist hægt, því vatn hefur mun meiri varmarýmd en loft. Sjávarhiti dregst um það bil mánuð aftur úr árstíðinni — þess vegna slær síðsumar hásumri við til sunds, og þess vegna skilar ein heit vika sér varla hér.",
+  "a2": "Hann uppfærist á klukkutíma fresti en hreyfist hægt, því vatn hefur mun meiri varmarýmd en loft. Sjávarhiti dregst um það bil mánuð aftur úr árstíðinni – þess vegna slær síðsumar hásumri við til sunds, og þess vegna skilar ein heit vika sér varla hér.",
   "q3": "Hvaðan kemur sjávarhitinn að baki {topic}?",
   "a3": "Úr sjávarspáneti gegnum Open-Meteo, lesið í eigin punkti hverrar strandborgar. Þetta er hiti opna yfirborðsvatnsins nærri borginni en ekki tiltekinnar lokaðrar víkur, sem getur verið nokkrum gráðum hlýrri á kyrrum sólardegi."
  },
@@ -107,7 +107,7 @@
   "q1": "Hvað mælir listinn yfir {topic}?",
   "a1": "Þær stundir bjartrar sólar sem vænst er í dag, lengst fyrst. Talin er sú stund sem sólin skín beint en ekki fjarvera skýja, svo dagur með þunnum háskýjum getur enn komið vel út meðan styttri dagur undir lágri samfelldri hulu lendir nærri núlli.",
   "q2": "Hversu oft breytist {topic}?",
-  "a2": "Hann uppfærist á klukkutíma fresti, en talan er dagssumma og festist eftir því sem líður á daginn í stað þess að sveiflast fram og til baka. Yfir árið ræðst listinn jafnmikið af daglengd og af skýjahulu — um hásumar getur norðlæg borg farið fram úr Miðjarðarhafsborg.",
+  "a2": "Hann uppfærist á klukkutíma fresti, en talan er dagssumma og festist eftir því sem líður á daginn í stað þess að sveiflast fram og til baka. Yfir árið ræðst listinn jafnmikið af daglengd og af skýjahulu – um hásumar getur norðlæg borg farið fram úr Miðjarðarhafsborg.",
   "q3": "Hvaðan koma sólskinsstundirnar að baki {topic}?",
   "a3": "Úr daglegu sviði spálíkananna fyrir sólskinsstundir gegnum Open-Meteo, reiknuðu á hnitum hverrar borgar. Þetta er reiknuð stærð leidd af geislun og skýjahulu og enginn aflestur af sólskinsmæli."
  },
@@ -117,11 +117,11 @@
   "q2": "Hversu oft breytist {topic}?",
   "a2": "Á klukkutíma fresti í spáhringnum, en með minni: af því að dagar frá rigningu ganga inn í gildið helst landslag sem hefur þornað vikum saman hátt jafnvel á kyrrum degi, og einn votur dagur dregur gildið snarlega niður.",
   "q3": "Hvaðan koma inntökin að baki {topic}?",
-  "a3": "Allir fjórir koma úr spálíkönunum gegnum Open-Meteo og eru reiknaðir saman í gildið hér, ekki framar í keðjunni. Böndin liggja föst — 20 meðal, 40 mikil, 60 mjög mikil, 80 gífurleg — svo bera má gildi saman milli tveggja landa, sem landsbundin eldavísitala getur ekki."
+  "a3": "Allir fjórir koma úr spálíkönunum gegnum Open-Meteo og eru reiknaðir saman í gildið hér, ekki framar í keðjunni. Böndin liggja föst – 20 meðal, 40 mikil, 60 mjög mikil, 80 gífurleg – svo bera má gildi saman milli tveggja landa, sem landsbundin eldavísitala getur ekki."
  },
  "drought": {
   "q1": "Hvað mælir listinn yfir {topic}?",
-  "a1": "Fjölda daga frá síðustu umtalsverðu rigningu — að minnsta kosti einum millimetra — talinn aftur frá núinu og raðað lengst fyrst. Úði sem vætir gangstéttina núllstillir ekki talninguna, því hann nær ekki niður í rótarlagið heldur.",
+  "a1": "Fjölda daga frá síðustu umtalsverðu rigningu – að minnsta kosti einum millimetra – talinn aftur frá núinu og raðað lengst fyrst. Úði sem vætir gangstéttina núllstillir ekki talninguna, því hann nær ekki niður í rótarlagið heldur.",
   "q2": "Hversu oft breytist {topic}?",
   "a2": "Á klukkutíma fresti, þótt þurrkalisti sé eðli sínu samkvæmt hægur: borg klifrar upp hann einn dag í senn og yfirgefur hann á einu síðdegi. Röðin helst því oft vikum saman og umraðast svo snögglega þegar skil ganga loksins yfir.",
   "q3": "Hvaðan kemur úrkomusagan að baki {topic}?",
@@ -129,26 +129,26 @@
  },
  "windChill": {
   "q1": "Hvað mælir listinn yfir {topic}?",
-  "a1": "Skynjaðan hita í °C, kaldast fyrst — hversu kalt loftið finnst á berri húð þegar vindurinn er tekinn með. Loft á hreyfingu rífur burt þunna hlýja lagið sem líkaminn heldur, svo −5 °C í hvössum vindi taka varma úr húð álíka hratt og −15 °C í logni.",
+  "a1": "Skynjaðan hita í °C, kaldast fyrst – hversu kalt loftið finnst á berri húð þegar vindurinn er tekinn með. Loft á hreyfingu rífur burt þunna hlýja lagið sem líkaminn heldur, svo −5 °C í hvössum vindi taka varma úr húð álíka hratt og −15 °C í logni.",
   "q2": "Hversu oft breytist {topic}?",
-  "a2": "Á klukkutíma fresti, og hann hreyfist með vindinum, ekki hitanum. Lygni kalda nótt geta gildin á þessum lista hækkað um tíu gráður án þess að mælirinn bifist — einmitt þess vegna er hreini kuldalistinn sérstök síða.",
+  "a2": "Á klukkutíma fresti, og hann hreyfist með vindinum, ekki hitanum. Lygni kalda nótt geta gildin á þessum lista hækkað um tíu gráður án þess að mælirinn bifist – einmitt þess vegna er hreini kuldalistinn sérstök síða.",
   "q3": "Hvaðan kemur vindkælingin að baki {topic}?",
-  "a3": "Þetta er skynjaði hitinn sem spálíkönin reikna úr hita, vindi og raka, afhentur um Open-Meteo með MET Norway til vara. Viðkvæma inntakið er vindhraðinn, og hann ræðst mjög af landslagi — hánákvæmt líkan vegur því hér."
+  "a3": "Þetta er skynjaði hitinn sem spálíkönin reikna úr hita, vindi og raka, afhentur um Open-Meteo með MET Norway til vara. Viðkvæma inntakið er vindhraðinn, og hann ræðst mjög af landslagi – hánákvæmt líkan vegur því hér."
  },
  "frost": {
   "q1": "Hvað mælir listinn yfir {topic}?",
-  "a1": "Lágmark næturinnar í °C, kaldast fyrst — sama reit og listinn yfir hitabeltisnætur raðar hina leiðina. Fyrir frost skiptir ekki dagsmeðaltalið máli heldur hvort botninn fer niður fyrir núll, því einmitt sá þröskuldur skemmir blóm og springur lagnir.",
+  "a1": "Lágmark næturinnar í °C, kaldast fyrst – sama reit og listinn yfir hitabeltisnætur raðar hina leiðina. Fyrir frost skiptir ekki dagsmeðaltalið máli heldur hvort botninn fer niður fyrir núll, því einmitt sá þröskuldur skemmir blóm og springur lagnir.",
   "q2": "Hversu oft breytist {topic}?",
   "a2": "Hann uppfærist á klukkutíma fresti, en talan lýsir komandi nótt, svo skynsamlegasti tíminn til að lesa er kvöldið áður. Heiðar, lognværar nætur gefa skarpasta frostið; skýjabreiða eða gola getur haldið borg nokkrum gráðum ofar nágrönnum sínum.",
   "q3": "Hvaðan kemur lágmarkshitinn að baki {topic}?",
-  "a3": "Úr hnattrænu líkönunum um Open-Meteo, með MET Norway til vara, á hnitum hverrar borgar. Jarðfrost getur orðið meðan lofthitinn helst gráðu eða tveimur yfir núlli — þessi listi er því vísbending um lofthitalágmörk en ekki spá um hrím á grasi."
+  "a3": "Úr hnattrænu líkönunum um Open-Meteo, með MET Norway til vara, á hnitum hverrar borgar. Jarðfrost getur orðið meðan lofthitinn helst gráðu eða tveimur yfir núlli – þessi listi er því vísbending um lofthitalágmörk en ekki spá um hrím á grasi."
  },
  "fog": {
   "q1": "Hvað mælir listinn yfir {topic}?",
-  "a1": "Lárétt skyggni í metrum, lægst fyrst — eina listann á síðunni þar sem lág tala vinnur. Undir 1.000 m telst samkvæmt venju þoka, undir 200 m þétt þoka og sá þröskuldur þar sem truflanir á vegum og flugvöllum byrja fyrir alvöru.",
+  "a1": "Lárétt skyggni í metrum, lægst fyrst – eina listann á síðunni þar sem lág tala vinnur. Undir 1.000 m telst samkvæmt venju þoka, undir 200 m þétt þoka og sá þröskuldur þar sem truflanir á vegum og flugvöllum byrja fyrir alvöru.",
   "q2": "Hversu oft breytist {topic}?",
   "a2": "Á klukkutíma fresti, og þoka er óvenju snögg í því: árdalur getur farið úr heiðskíru í 100 m innan klukkustundar eftir sólsetur og létt jafn hratt um miðjan morgun. Listi lesinn kl. 08:00 og annar kl. 11:00 geta varla átt eina borg sameiginlega.",
   "q3": "Hvaðan kemur skyggnið að baki {topic}?",
-  "a3": "Úr skyggnissviði spálíkananna gegnum Open-Meteo, á eigin hnitum hverrar borgar. Þoka er mjög staðbundin — dalbotn getur legið í 50 m meðan hlíðin ofan við er heiðskír — svo reiknað netgildi er vísbending um svæðið en engin mæling á flugvellinum."
+  "a3": "Úr skyggnissviði spálíkananna gegnum Open-Meteo, á eigin hnitum hverrar borgar. Þoka er mjög staðbundin – dalbotn getur legið í 50 m meðan hlíðin ofan við er heiðskír – svo reiknað netgildi er vísbending um svæðið en engin mæling á flugvellinum."
  }
 }
