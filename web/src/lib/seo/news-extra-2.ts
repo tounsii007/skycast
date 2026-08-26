@@ -450,6 +450,6 @@ export const NEWS_EXTRA_2_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.dust.label": "Avrupa Üzerinde Sahra Tozu",
     "news.dust.lead": "Avrupa'nın şu an en tozlu büyükşehri {city}, {value} µg/m³ çöl tozuyla. İşte {count} Avrupa şehri arasındaki canlı Sahra tozu sıralaması, saatlik güncellenir.",
     "news.dust.explainTitle": "Sahra tozu nereden gelir",
-    "news.dust.explainBody": "Sahra tozu, Kuzey Afrika üzerinde yükseklere savrulan ve rüzgârla kuzeye taşınan ince kumdur; kimi zaman gökyüzünü sütlü bir renge büründürür, kimi zaman «kan yağmuru» olarak arabaların üzerinde bir tabaka bırakır. Kirliliğin ötesinde, yoğun toz partikül seviyelerini yükseltir ve özellikle astım ya da alerjisi olanlarda gözleri, solunum yollarını ve akciğerleri tahriş edebilir. Tozun yoğun olduğu günlerde hassas grupların dışarıda geçirdikleri süreyi sınırlaması ve sonrasında tozu ciltten ve yüzeylerden yıkaması iyi olur.",
+    "news.dust.explainBody": "Sahra tozu, Kuzey Afrika üzerinde yükseklere savrulan ve rüzgârla kuzeye taşınan ince kumdur; kimi zaman gökyüzünü sütlü bir renge büründürür, kimi zaman “kan yağmuru” olarak arabaların üzerinde bir tabaka bırakır. Kirliliğin ötesinde, yoğun toz partikül seviyelerini yükseltir ve özellikle astım ya da alerjisi olanlarda gözleri, solunum yollarını ve akciğerleri tahriş edebilir. Tozun yoğun olduğu günlerde hassas grupların dışarıda geçirdikleri süreyi sınırlaması ve sonrasında tozu ciltten ve yüzeylerden yıkaması iyi olur.",
   },
 };

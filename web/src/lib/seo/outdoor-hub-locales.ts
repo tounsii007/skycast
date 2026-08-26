@@ -24,9 +24,9 @@ export const OUTDOOR_HUB_EN: Record<string, string> = {
 
 export const OUTDOOR_HUB_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   de: {
-    hubMetaTitle: "Outdoor-Wetter — Wandern, Laufen & Radfahren",
+    hubMetaTitle: "Outdoor-Wetter – Wandern, Laufen & Radfahren",
     hubMetaDesc:
-      "Ist das Wetter gut, um draußen zu sein? Live-Bewertungen für Wandern, Laufen, Radfahren, Camping und Grillen — weltweite Ranglisten und jede Stadt.",
+      "Ist das Wetter gut, um draußen zu sein? Live-Bewertungen für Wandern, Laufen, Radfahren, Camping und Grillen – weltweite Ranglisten und jede Stadt.",
   },
   es: {
     hubMetaTitle: "Tiempo al aire libre — senderismo y ciclismo",
@@ -49,12 +49,12 @@ export const OUTDOOR_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
       "Está bom tempo para estar lá fora? Pontuações em direto para caminhadas, corrida, ciclismo, campismo e grelhados: rankings mundiais e a sua cidade.",
   },
   nl: {
-    hubMetaTitle: "Buitenweer — wandelen, hardlopen en fietsen",
+    hubMetaTitle: "Buitenweer – wandelen, hardlopen en fietsen",
     hubMetaDesc:
       "Is het goed weer om buiten te zijn? Actuele scores voor wandelen, hardlopen, fietsen, kamperen en barbecueën: wereldwijde ranglijsten en elke stad.",
   },
   pl: {
-    hubMetaTitle: "Pogoda na dworze — piesze wędrówki i rower",
+    hubMetaTitle: "Pogoda na dworze – piesze wędrówki i rower",
     hubMetaDesc:
       "Czy pogoda sprzyja wyjściu na dwór? Oceny na żywo dla wędrówek, biegania, roweru, kempingu i grillowania: rankingi światowe i dowolne miasto.",
   },
@@ -79,72 +79,72 @@ export const OUTDOOR_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
       "Είναι καλός ο καιρός για έξω; Ζωντανές βαθμολογίες για πεζοπορία, τρέξιμο, ποδήλατο, κάμπινγκ και ψησταριά: παγκόσμιες κατατάξεις και κάθε πόλη.",
   },
   cs: {
-    hubMetaTitle: "Počasí na ven — turistika, běh a kolo",
+    hubMetaTitle: "Počasí na ven – turistika, běh a kolo",
     hubMetaDesc:
       "Je počasí dobré na pobyt venku? Živé hodnocení pro turistiku, běh, kolo, kempování a grilování: světové žebříčky a libovolné město.",
   },
   sk: {
-    hubMetaTitle: "Počasie na von — turistika, beh a bicykel",
+    hubMetaTitle: "Počasie na von – turistika, beh a bicykel",
     hubMetaDesc:
       "Je počasie dobré na pobyt vonku? Živé hodnotenie pre turistiku, beh, bicykel, kempovanie a grilovanie: svetové rebríčky a ľubovoľné mesto.",
   },
   hu: {
-    hubMetaTitle: "Szabadtéri időjárás — túra, futás és kerékpár",
+    hubMetaTitle: "Szabadtéri időjárás – túra, futás és kerékpár",
     hubMetaDesc:
       "Jó idő van a szabadban? Élő pontszámok túrázáshoz, futáshoz, kerékpározáshoz, kempingezéshez és grillezéshez: világranglisták és bármely város.",
   },
   sv: {
-    hubMetaTitle: "Utomhusväder — vandring, löpning och cykling",
+    hubMetaTitle: "Utomhusväder – vandring, löpning och cykling",
     hubMetaDesc:
       "Är vädret bra för att vara ute? Aktuella betyg för vandring, löpning, cykling, camping och grillning: världsrankningar och vilken stad du vill.",
   },
   da: {
-    hubMetaTitle: "Udendørsvejr — vandring, løb og cykling",
+    hubMetaTitle: "Udendørsvejr – vandring, løb og cykling",
     hubMetaDesc:
       "Er vejret godt til at være ude? Aktuelle scorer for vandring, løb, cykling, camping og grillning: verdensrangliste og enhver by du vælger.",
   },
   fi: {
-    hubMetaTitle: "Ulkoilusää — vaellus, juoksu ja pyöräily",
+    hubMetaTitle: "Ulkoilusää – vaellus, juoksu ja pyöräily",
     hubMetaDesc:
       "Onko sää hyvä ulkoiluun? Reaaliaikaiset pisteet vaellukselle, juoksulle, pyöräilylle, telttailulle ja grillaukselle: maailmanlistat ja mikä tahansa kaupunki.",
   },
   nb: {
-    hubMetaTitle: "Utendørsvær — fottur, løping og sykling",
+    hubMetaTitle: "Utendørsvær – fottur, løping og sykling",
     hubMetaDesc:
       "Er været bra for å være ute? Sanntidspoeng for fottur, løping, sykling, camping og grilling: verdensrangeringer og hvilken som helst by.",
   },
   is: {
-    hubMetaTitle: "Útivistarveður — göngur, hlaup og hjólreiðar",
+    hubMetaTitle: "Útivistarveður – göngur, hlaup og hjólreiðar",
     hubMetaDesc:
       "Er veðrið gott til að vera úti? Rauntímaeinkunnir fyrir göngur, hlaup, hjólreiðar, útilegu og grill: heimslistar og hvaða borg sem er.",
   },
   bg: {
-    hubMetaTitle: "Времето навън — туризъм, бягане и колоездене",
+    hubMetaTitle: "Времето навън – туризъм, бягане и колоездене",
     hubMetaDesc:
       "Добро ли е времето за навън? Оценки на живо за туризъм, бягане, колоездене, къмпинг и барбекю: световни класации и всеки град.",
   },
   hr: {
-    hubMetaTitle: "Vrijeme za van — planinarenje, trčanje i bicikl",
+    hubMetaTitle: "Vrijeme za van – planinarenje, trčanje i bicikl",
     hubMetaDesc:
       "Je li vrijeme dobro za boravak vani? Ocjene uživo za planinarenje, trčanje, bicikl, kampiranje i roštilj: svjetske ljestvice i bilo koji grad.",
   },
   sl: {
-    hubMetaTitle: "Vreme za zunaj — pohodništvo, tek in kolo",
+    hubMetaTitle: "Vreme za zunaj – pohodništvo, tek in kolo",
     hubMetaDesc:
       "Je vreme dobro za zunaj? Ocene v živo za pohodništvo, tek, kolesarjenje, kampiranje in žar: svetovne lestvice in poljubno mesto.",
   },
   lt: {
-    hubMetaTitle: "Orai lauke — žygiai, bėgimas ir dviratis",
+    hubMetaTitle: "Orai lauke – žygiai, bėgimas ir dviratis",
     hubMetaDesc:
       "Ar orai tinka būti lauke? Realaus laiko įvertinimai žygiams, bėgimui, dviračiui, stovyklavimui ir keptuvei: pasaulio reitingai ir bet kuris miestas.",
   },
   lv: {
-    hubMetaTitle: "Laiks ārā — pārgājieni, skriešana un ritenis",
+    hubMetaTitle: "Laiks ārā – pārgājieni, skriešana un ritenis",
     hubMetaDesc:
       "Vai laiks ir piemērots atrasties ārā? Reāllaika vērtējumi pārgājieniem, skriešanai, riteņbraukšanai, kempingam un grilam: pasaules topi un jebkura pilsēta.",
   },
   et: {
-    hubMetaTitle: "Väliilm — matkamine, jooksmine ja rattasõit",
+    hubMetaTitle: "Väliilm – matkamine, jooksmine ja rattasõit",
     hubMetaDesc:
       "Kas ilm sobib õues olemiseks? Reaalajas hinnangud matkamisele, jooksmisele, rattasõidule, telkimisele ja grillimisele: maailma edetabelid ja iga linn.",
   },
@@ -154,7 +154,7 @@ export const OUTDOOR_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
       "Fa bon temps per ser a fora? Puntuacions en directe per a senderisme, córrer, ciclisme, acampada i barbacoa: rànquings mundials i la teva ciutat.",
   },
   tr: {
-    hubMetaTitle: "Açık hava durumu — yürüyüş, koşu ve bisiklet",
+    hubMetaTitle: "Açık hava durumu – yürüyüş, koşu ve bisiklet",
     hubMetaDesc:
       "Dışarıda olmak için hava iyi mi? Yürüyüş, koşu, bisiklet, kamp ve mangal için canlı puanlar: dünya sıralamaları ve seçtiğiniz her şehir.",
   },
@@ -169,7 +169,7 @@ export const OUTDOOR_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
       "هوا برای بیرون بودن مناسب است؟ امتیازهای زنده برای پیاده‌روی، دویدن، دوچرخه‌سواری، کمپینگ و کباب: رتبه‌بندی جهانی و هر شهری که بخواهید.",
   },
   ja: {
-    hubMetaTitle: "アウトドアの天気 — ハイキング・ランニング・自転車",
+    hubMetaTitle: "アウトドアの天気——ハイキング・ランニング・自転車",
     hubMetaDesc:
       "外で過ごすのに良い天気？ハイキング、ランニング、サイクリング、キャンプ、バーベキューのリアルタイム評価。世界ランキングと任意の都市に対応。",
   },

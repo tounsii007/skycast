@@ -2555,7 +2555,7 @@ export const SUMMIT_LOCALES: Partial<Record<PageLang, Record<string, string>>> =
     "summit.visibility": "Redzamība",
     "summit.snowDepthLead": "Pašlaik virsotnē uz zemes ir aptuveni {depth} sniega.",
     "summit.scoresHeading": "Aktivitāšu vērtējumi",
-    "summit.scoresNote": "Katrs vērtējums novērtē nākamo pusotru dienu šajā virsotnē no 0 līdz 100, kopā izsverot temperatūru, vēju un brāzmas, nokrišņus, redzamību un pērkona negaisa risku – viens slikts faktors (vētra, pilnīga baltā migla, negaiss) velk visu vērtējumu uz leju, tieši tāpat kā tas sabojātu dienu kalnā. „Labākais” ir logs, kad apstākļi sasniedz maksimumu.",
+    "summit.scoresNote": "Katrs vērtējums novērtē nākamo pusotru dienu šajā virsotnē no 0 līdz 100, kopā izsverot temperatūru, vēju un brāzmas, nokrišņus, redzamību un pērkona negaisa risku – viens slikts faktors (vētra, pilnīga baltā migla, negaiss) velk visu vērtējumu uz leju, tieši tāpat kā tas sabojātu dienu kalnā. „Labākais“ ir logs, kad apstākļi sasniedz maksimumu.",
     "summit.act.hiking": "Pārgājieni",
     "summit.act.climbing": "Kāpšana",
     "summit.act.trailRunning": "Taku skriešana",

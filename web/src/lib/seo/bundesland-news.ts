@@ -7489,7 +7489,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaDesc: "Live vindrangliste for Danmark: hvor det blæser hårdest, når lavtrykkene trækker ind over Nordsøen, fra klitterne i Vestjylland til Øresund, opdateret hver time.",
         lead: (d) => d.city
           ? `Det blæser hårdest i Danmark ved ${d.city} lige nu, ${round(d.value!)} km/t. Ingenting bremser strygelængden på den kyst: et lavtryk over Nordsøen rammer de jyske klitter direkte og fortsætter tværs over landet til Øresund. ${d.count} byer, sorteret på ny hver time.`
-          : "Skagen, hvor Skagerrak møder Kattegat, plejer at vinde en dansk storm — men en vestenvind når Esbjerg og Hvide Sande først. Ranglisten sorterer dem efter vindhastighed, så snart målingerne er inde.",
+          : "Skagen, hvor Skagerrak møder Kattegat, plejer at vinde en dansk storm – men en vestenvind når Esbjerg og Hvide Sande først. Ranglisten sorterer dem efter vindhastighed, så snart målingerne er inde.",
       },
     },
   },
@@ -7512,8 +7512,8 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Kraftig regn i Danmark – de vådeste byer live",
         metaDesc: "Live regnrangliste for Danmark: hvor de næste to timer giver mest regn, fra et jysk skybrud til kloakkerne i København, opdateret hver time.",
         lead: (d) => d.city
-          ? `${d.city} får Danmarks kraftigste regn lige nu — ${round(d.value!)} mm ventes inden for to timer. Et skybrud når at gøre skade på minutter her: landet er fladt, så det, der falder, skal ned gennem kloakkerne i stedet for at løbe væk et andet sted hen. ${d.count} byer efter nedbør, time for time.`
-          : "Danmarks regnproblem er afvanding, ikke hældning — skybruddet den 2. juli 2011 lagde omkring 150 mm over København på cirka to timer. Så snart nowcastet er inde, sorterer ranglisten Aarhus, Odense, Aalborg, København og resten efter millimeter.",
+          ? `${d.city} får Danmarks kraftigste regn lige nu – ${round(d.value!)} mm ventes inden for to timer. Et skybrud når at gøre skade på minutter her: landet er fladt, så det, der falder, skal ned gennem kloakkerne i stedet for at løbe væk et andet sted hen. ${d.count} byer efter nedbør, time for time.`
+          : "Danmarks regnproblem er afvanding, ikke hældning – skybruddet den 2. juli 2011 lagde omkring 150 mm over København på cirka to timer. Så snart nowcastet er inde, sorterer ranglisten Aarhus, Odense, Aalborg, København og resten efter millimeter.",
       },
     },
   },
@@ -7560,8 +7560,8 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Sne i Danmark – de mest snefyldte byer live",
         metaDesc: "Live snerangliste for Danmark: hvor der falder mest frisk sne, fra Bornholm ude i Østersøen til de åbne marker i Jylland, opdateret hver time.",
         lead: (d) => d.city
-          ? `Det meste af Danmarks friske sne falder over ${d.city} — ${round(d.value!)} cm i den kommende uge. Dybden er kun det halve af historien på åbent dansk landbrugsland: uden læ bygger vinden fygningerne op igen omtrent lige så hurtigt, som plovene rydder dem. ${d.count} byer efter snefald.`
-          : "Bornholm ligger langt nok ude i Østersøen til at tage den fulde vægt af et snefald fra øst — fygningen lukkede øen af i dagevis i begyndelsen af 2010 — mens Jylland som regel får den mildere atlantiske udgave. Tallene rangordner byerne, så snart de er inde.",
+          ? `Det meste af Danmarks friske sne falder over ${d.city} – ${round(d.value!)} cm i den kommende uge. Dybden er kun det halve af historien på åbent dansk landbrugsland: uden læ bygger vinden fygningerne op igen omtrent lige så hurtigt, som plovene rydder dem. ${d.count} byer efter snefald.`
+          : "Bornholm ligger langt nok ude i Østersøen til at tage den fulde vægt af et snefald fra øst – fygningen lukkede øen af i dagevis i begyndelsen af 2010 – mens Jylland som regel får den mildere atlantiske udgave. Tallene rangordner byerne, så snart de er inde.",
       },
     },
   },
@@ -7584,7 +7584,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Vindavkjøling i Norge – de kaldeste følte temperaturene live",
         metaDesc: "Sanntidsrangering av vindavkjøling for Norge: hvor det kjennes kaldest når vinden er regnet med, fra Finnmarkskysten til fjellvidda, oppdatert hver time.",
         lead: (d) => d.city
-          ? `Med vinden regnet med er ${d.city} det kaldeste stedet i Norge, ${round(d.value!)} °C. På Finnmarkskysten er det sjelden gradestokken som er problemet — det er lufta fra Barentshavet som tar med seg den siste varmen. ${d.count} steder, rangert etter følt temperatur og oppdatert hver time.`
+          ? `Med vinden regnet med er ${d.city} det kaldeste stedet i Norge, ${round(d.value!)} °C. På Finnmarkskysten er det sjelden gradestokken som er problemet – det er lufta fra Barentshavet som tar med seg den siste varmen. ${d.count} steder, rangert etter følt temperatur og oppdatert hver time.`
           : "Gradestokken er feil måleinstrument på en utsatt norsk kyst: −10 °C med kuling bak seg tømmer en kropp fortere enn stille −30 °C i innlandet noen gang gjør. Denne rangeringen sorterer norske steder etter følt temperatur så snart vind og temperatur kommer inn sammen.",
       },
     },
@@ -7609,7 +7609,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaDesc: "Sanntids regnrangering for Norge: hvor de neste to timene gir mest regn når atlantisk fuktighet presses opp vestsiden, oppdatert hver time.",
         lead: (d) => d.city
           ? `Det våteste stedet i Norge denne timen er ${d.city}, med ${round(d.value!)} mm ventet innen to timer. Mekanismen er alltid den samme på denne kysten: fuktig atlanterhavsluft møter den første fjellveggen, har ingen annen vei enn opp, og opp betyr regn. ${d.count} steder, rangert på nytt hver time.`
-          : "Bergen får rundt 2 250 mm i året og hadde en gang 85 dager på rad uten en tørr dag — vestsiden vrir ut hver atlantisk front som når fram. Rangeringen sorterer Bergen, Ålesund, Florø, Stavanger og resten etter millimeter så snart nowcastet er inne.",
+          : "Bergen får rundt 2 250 mm i året og hadde en gang 85 dager på rad uten en tørr dag – vestsiden vrir ut hver atlantisk front som når fram. Rangeringen sorterer Bergen, Ålesund, Florø, Stavanger og resten etter millimeter så snart nowcastet er inne.",
       },
     },
   },
@@ -7633,7 +7633,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaDesc: "Sanntids frostrangering for Norge: hvor natta blir kaldest, fra innlandsdalene der kaldlufta samler seg til viddene i nord, oppdatert hver time.",
         lead: (d) => d.city
           ? `Hardest frost i Norge i natt er i ${d.city}, der minimumet når ${round(d.value!)} °C. Kald luft er tung og Norge er bygd av daler: en klar, vindstille natt renner den nedover liene og legger seg i bunnen, og det er derfor rekordene står i innlandet og aldri på kysten. ${d.count} steder rangert etter nattens minimum.`
-          : "Norges kulderekord, −51,4 °C, ble satt i Karasjok nyttårsdag 1886 på nøyaktig denne måten — klar natt, vindstille, og en dalbunn for kulda å samle seg i. Nattens minimumer rangeres så snart varslene er inne.",
+          : "Norges kulderekord, −51,4 °C, ble satt i Karasjok nyttårsdag 1886 på nøyaktig denne måten – klar natt, vindstille, og en dalbunn for kulda å samle seg i. Nattens minimumer rangeres så snart varslene er inne.",
       },
     },
   },
@@ -7656,7 +7656,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Storm i Sverige – de blåsigaste orterna live",
         metaDesc: "Liveranking efter vind för Sverige: var det blåser hårdast när atlantiska lågtryck drar in, från Skånes kust till Bottenvikens stränder, uppdaterad varje hel timme.",
         lead: (d) => d.city
-          ? `${d.city} tar Sveriges hårdaste vind just nu, ${round(d.value!)} km/h. De svenska stormar som gör skada kommer sydvästifrån och når skogsbältet före allt annat — Gudrun fällde omkring 75 miljoner kubikmeter virke på en enda januarinatt 2005. ${d.count} orter, sorterade efter vindhastighet.`
+          ? `${d.city} tar Sveriges hårdaste vind just nu, ${round(d.value!)} km/h. De svenska stormar som gör skada kommer sydvästifrån och når skogsbältet före allt annat – Gudrun fällde omkring 75 miljoner kubikmeter virke på en enda januarinatt 2005. ${d.count} orter, sorterade efter vindhastighet.`
           : "Den utsatta västkusten kring Göteborg brukar visa de högsta siffrorna, men det är Smålands skogar som får betala för en sydvästlig. Så snart mätvärdena finns sorterar rankingen de svenska orterna efter vindhastighet.",
       },
     },
@@ -7678,10 +7678,10 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         title: "Värmebölja i Sverige – live temperaturer",
         label: "Sverige",
         metaTitle: "Värmebölja i Sverige – de varmaste orterna live",
-        metaDesc: "Liveranking efter värme för Sverige: de varmaste orterna från Skånes slätter till Mälardalen — och hur långt norrut värmen når, uppdaterad varje hel timme.",
+        metaDesc: "Liveranking efter värme för Sverige: de varmaste orterna från Skånes slätter till Mälardalen – och hur långt norrut värmen når, uppdaterad varje hel timme.",
         lead: (d) => d.city
           ? `Sveriges varmaste ort just nu är ${d.city} med ${round(d.value!)} °C. Svensk värme handlar om långt dagsljus: på den här breddgraden ger midsommaren Stockholm över arton timmars sol, och de korta nätterna hinner aldrig riktigt lämna tillbaka värmen. ${d.count} orter rangordnade efter temperatur, uppdaterade varje timme.`
-          : "Sommaren 2018 sköt 30 °C förbi polcirkeln och satte skogarna i brand — svensk värme har inte varit enbart en sydlig historia på länge. Rankingen sorterar Malmö, Växjö, Stockholm, Uppsala och orter en bra bit längre norrut så snart mätvärdena kommer in.",
+          : "Sommaren 2018 sköt 30 °C förbi polcirkeln och satte skogarna i brand – svensk värme har inte varit enbart en sydlig historia på länge. Rankingen sorterar Malmö, Växjö, Stockholm, Uppsala och orter en bra bit längre norrut så snart mätvärdena kommer in.",
       },
     },
   },
@@ -7704,7 +7704,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Vindavkylning i Sverige – de kallaste upplevda temperaturerna live",
         metaDesc: "Liveranking av vindavkylning för Sverige: var det känns kallast när vinden räknas in, från Norrlands inland till den öppna Bottenvikskusten, uppdaterad varje hel timme.",
         lead: (d) => d.city
-          ? `Kallast känns det i Sverige vid ${d.city} just nu — ${round(d.value!)} °C med vinden inräknad. Norrlands inland levererar de låga talen, men det är den öppna Bottenvikskusten som gör en bara kall dag till en man inte kan stå stilla i. ${d.count} platser rangordnade efter upplevd temperatur.`
+          ? `Kallast känns det i Sverige vid ${d.city} just nu – ${round(d.value!)} °C med vinden inräknad. Norrlands inland levererar de låga talen, men det är den öppna Bottenvikskusten som gör en bara kall dag till en man inte kan stå stilla i. ${d.count} platser rangordnade efter upplevd temperatur.`
           : "Den svenska vintern har två helt olika ansikten: inlandets torra, stilla och mycket djupa kyla, och vinden från Bottniska viken som får ett mildare värde att kännas långt värre. Den här rankingen mäter det andra, så snart vind och temperatur landar tillsammans.",
       },
     },
@@ -7728,8 +7728,8 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Kraftigt regn i Sverige – de blötaste orterna live",
         metaDesc: "Liveranking efter regn för Sverige: var de närmaste två timmarna ger mest regn, från stillastående sommaråskväder i inlandet till atlantiska fronter på västkusten, uppdaterad varje hel timme.",
         lead: (d) => d.city
-          ? `Nowcasten lägger Sveriges kraftigaste regn på ${d.city}: ${round(d.value!)} mm inom två timmar. Sveriges värsta regn är inte den frontala sorten som blöter ner västkusten en hel dag — det är sommarovädret som slutar röra sig över en enda ort, som Gävle fick erfara i augusti 2021 med över 160 mm på en natt. ${d.count} orter, omsorterade varje timme.`
-          : "Ett stillastående åskväder kan lägga en månads regn på en svensk ort medan grannorten förblir torr — därför rangordnas det här ort för ort och inte länsvis. Siffrorna följer så snart nowcasten är inne.",
+          ? `Nowcasten lägger Sveriges kraftigaste regn på ${d.city}: ${round(d.value!)} mm inom två timmar. Sveriges värsta regn är inte den frontala sorten som blöter ner västkusten en hel dag – det är sommarovädret som slutar röra sig över en enda ort, som Gävle fick erfara i augusti 2021 med över 160 mm på en natt. ${d.count} orter, omsorterade varje timme.`
+          : "Ett stillastående åskväder kan lägga en månads regn på en svensk ort medan grannorten förblir torr – därför rangordnas det här ort för ort och inte länsvis. Siffrorna följer så snart nowcasten är inne.",
       },
     },
   },
@@ -7752,8 +7752,8 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Kuldakast á Íslandi – köldustu staðirnir í rauntíma",
         metaDesc: "Rauntímaröðun eftir kulda fyrir Ísland: hvar loftið er kaldast núna, frá hálendinu inn til landsins að ströndinni sem hafstraumurinn heldur mildri, uppfært á klukkustundar fresti.",
         lead: (d) => d.city
-          ? `Kaldasta loftið á Íslandi liggur núna yfir ${d.city}, ${round(d.value!)} °C. Ísland nær 66. breiddargráðu og ætti að vera miklu kaldara en það er — Irmingerstraumurinn heldur ströndinni ósanngjarnlega mildri, svo raunverulegi kuldinn býr inn til landsins, fjarri sjónum. ${d.count} staðir raðað eftir hita.`
-          : "Janúarmeðaltalið í Reykjavík er mildara en í Varsjá, borg tólf breiddargráðum sunnar — það er verk hafsins. Fjarri ströndinni breytist reikningsdæmið algjörlega, og listinn sýnir hversu mikið um leið og mælingar berast.",
+          ? `Kaldasta loftið á Íslandi liggur núna yfir ${d.city}, ${round(d.value!)} °C. Ísland nær 66. breiddargráðu og ætti að vera miklu kaldara en það er – Irmingerstraumurinn heldur ströndinni ósanngjarnlega mildri, svo raunverulegi kuldinn býr inn til landsins, fjarri sjónum. ${d.count} staðir raðað eftir hita.`
+          : "Janúarmeðaltalið í Reykjavík er mildara en í Varsjá, borg tólf breiddargráðum sunnar – það er verk hafsins. Fjarri ströndinni breytist reikningsdæmið algjörlega, og listinn sýnir hversu mikið um leið og mælingar berast.",
       },
     },
   },
@@ -7776,8 +7776,8 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Snjór á Íslandi – snjóþyngstu staðirnir í rauntíma",
         metaDesc: "Rauntímaröðun eftir snjó fyrir Ísland: hvar mestur nýsnjór fellur, frá Tröllaskaga norðanlands að fjallvegunum, uppfært á klukkustundar fresti.",
         lead: (d) => d.city
-          ? `Mesta snjókoman á Íslandi er við ${d.city} — ${round(d.value!)} cm í komandi viku. Norðrið fær bróðurpartinn: firðirnir á Tröllaskaga halda snjó fram á sumar, meðan Reykjavík á mildri suðvesturströndinni skiptist á rigningu og krapa allan veturinn. ${d.count} staðir raðað eftir snjókomu.`
-          : "Á Íslandi snýst spurningin sjaldan um dýptina heldur um hvaða veg snjórinn lokar — Öxnadalsheiði og norðanverðir fjallvegir loka í snjókomu sem höfuðborgin tæki varla eftir. Tölurnar raða stöðunum um leið og þær berast.",
+          ? `Mesta snjókoman á Íslandi er við ${d.city} – ${round(d.value!)} cm í komandi viku. Norðrið fær bróðurpartinn: firðirnir á Tröllaskaga halda snjó fram á sumar, meðan Reykjavík á mildri suðvesturströndinni skiptist á rigningu og krapa allan veturinn. ${d.count} staðir raðað eftir snjókomu.`
+          : "Á Íslandi snýst spurningin sjaldan um dýptina heldur um hvaða veg snjórinn lokar – Öxnadalsheiði og norðanverðir fjallvegir loka í snjókomu sem höfuðborgin tæki varla eftir. Tölurnar raða stöðunum um leið og þær berast.",
       },
     },
   },
@@ -7798,9 +7798,9 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         title: "Vindkæling á Íslandi – rauntímaröðun",
         label: "Ísland",
         metaTitle: "Vindkæling á Íslandi – kaldasta upplifaða hitastigið í rauntíma",
-        metaDesc: "Rauntímaröðun eftir vindkælingu fyrir Ísland: hvar kaldast er þegar vindurinn er talinn með — talan sem skiptir hér meira máli en hitamælirinn, uppfært á klukkustundar fresti.",
+        metaDesc: "Rauntímaröðun eftir vindkælingu fyrir Ísland: hvar kaldast er þegar vindurinn er talinn með – talan sem skiptir hér meira máli en hitamælirinn, uppfært á klukkustundar fresti.",
         lead: (d) => d.city
-          ? `${d.city} býr við hörðustu vindkælingu landsins núna: ${round(d.value!)} °C. Hitinn einn og sér segir sáralítið á þessari eyju — mild 2 °C með fullum stormi á eftir sér ná hlýjunni af manni hraðar en logn og −10 °C í skjóli. ${d.count} staðir, raðað eftir því hvernig það er í raun.`
+          ? `${d.city} býr við hörðustu vindkælingu landsins núna: ${round(d.value!)} °C. Hitinn einn og sér segir sáralítið á þessari eyju – mild 2 °C með fullum stormi á eftir sér ná hlýjunni af manni hraðar en logn og −10 °C í skjóli. ${d.count} staðir, raðað eftir því hvernig það er í raun.`
           : "Íslenskar veðurspár byrja á vindinum af ástæðu: hitamælirinn fer sjaldan mjög lágt, en vindurinn veldur nánast alltaf skaðanum. Þessi listi leggur tvennt saman um leið og báðar mælingar berast.",
       },
     },
@@ -7824,7 +7824,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Úrhelli á Íslandi – blautustu staðirnir í rauntíma",
         metaDesc: "Rauntímaröðun eftir úrkomu fyrir Ísland: hvar næstu tvær klukkustundir gefa mesta rigningu, frá suðurströndinni undir jöklunum að þurrara norðrinu, uppfært á klukkustundar fresti.",
         lead: (d) => d.city
-          ? `Núna rignir mest við ${d.city} — ${round(d.value!)} mm innan tveggja klukkustunda. Suðurströndin fær nánast allt: Atlantshafsloft gengur beint á Mýrdalsjökul og Vatnajökul og fellir vatnið á leiðinni upp, sem skilur norðrið eftir í regnskugganum. ${d.count} staðir, uppfært á klukkustundar fresti.`
+          ? `Núna rignir mest við ${d.city} – ${round(d.value!)} mm innan tveggja klukkustunda. Suðurströndin fær nánast allt: Atlantshafsloft gengur beint á Mýrdalsjökul og Vatnajökul og fellir vatnið á leiðinni upp, sem skilur norðrið eftir í regnskugganum. ${d.count} staðir, uppfært á klukkustundar fresti.`
           : "Vík í Mýrdal fær vel yfir 2.000 mm á ári meðan Akureyri, nokkur hundruð kílómetrum norðar bak við jöklana, fær brot af því. Listinn sýnir skiptinguna í dag um leið og spáin berst.",
       },
     },
@@ -8296,7 +8296,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaDesc: "Türkiye için canlı tropikal gece sıralaması: gece en düşük sıcaklığın şu anda en yüksek kaldığı yerler, Ege ve Akdeniz kıyılarından Anadolu yaylasına, saatlik güncellenir.",
         lead: (d) => d.city
           ? `Türkiye'de şu anda en sıcak gece ${d.city} şehrinde; en düşük sıcaklık yalnızca ${round(d.value!)} °C'ye iniyor. Bu sıralamayı enlemden çok yükselti belirler: Ege ve Akdeniz kıyıları sıcaklığını korurken Anadolu yaylası, karanlıkla birlikte gün boyu aldığı ısıyı geri verecek kadar yüksektedir. En sıcak ${d.count} yer, saatlik güncellenir.`
-          : "Türkiye'de geceler şu anda nerede en sıcak — Akdeniz kıyısında mı, Anadolu yaylasında mı? Ölçümler geldiğinde bu canlı sıralama İstanbul, İzmir, Antalya, Adana ve diğerlerini gece en düşük sıcaklığa göre sıralar.",
+          : "Türkiye'de geceler şu anda nerede en sıcak – Akdeniz kıyısında mı, Anadolu yaylasında mı? Ölçümler geldiğinde bu canlı sıralama İstanbul, İzmir, Antalya, Adana ve diğerlerini gece en düşük sıcaklığa göre sıralar.",
       },
     },
   },

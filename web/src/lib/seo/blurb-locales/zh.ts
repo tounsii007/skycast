@@ -515,7 +515,7 @@ const d: BlurbDict = {
   "Cable Beach": "电缆海滩",
   "Cabo de Gata coast": "加塔角海岸",
   "Cabot-Trail Cape-Breton cove": "卡伯特小径布雷顿角小湾",
-  "Cagayan 'boracay of north'": "卡加延「北方长滩岛」",
+  "Cagayan 'boracay of north'": "卡加延“北方长滩岛”",
   "Calabrian cliff sands": "卡拉布里亚崖沙滩",
   "Calanques city coast": "卡朗格城市海岸",
   "Calanques coves": "卡朗格小湾",

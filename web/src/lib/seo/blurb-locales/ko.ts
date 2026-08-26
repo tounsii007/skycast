@@ -3188,7 +3188,7 @@ const d: BlurbDict = {
   "Pinnacle cove": "석회암 첨탑 후미",
   "Cave-backed crescent": "동굴을 품은 초승달 해변",
   "Shifting golden horn": "움직이는 황금빛 모래곶",
-  "The Beach lagoon": "영화 「비치」의 석호",
+  "The Beach lagoon": "영화 “비치”의 석호",
   "Limestone cave shrine": "석회암 동굴 사원",
   "Surfer's rock gateway": "서퍼의 바위 관문",
   "T-Rex cliff cove": "티라노 절벽 후미",
