@@ -1,25 +1,25 @@
-Napoved, ki misli vnaprej — radar v živo, AI in profesionalna natančnost.
+Napoved, ki misli vnaprej – radar v živo, AI in profesionalna natančnost.
 
-Weathervio surove vremenske podatke spremeni v odločitve, na katere se lahko zanesete. Hiperlokalna urna in 15-dnevna napoved, celozaslonski animirani radar dežja, kakovost zraka in cvetni prah, opozorila pred hudim vremenom in pomočnik AI, ki pojasni, kaj namerava nebo — kjer koli na svetu, v 34 jezikih, brezplačno.
+Weathervio surove vremenske podatke spremeni v odločitve, na katere se lahko zanesete. Hiperlokalna urna in 15-dnevna napoved, celozaslonski animirani radar dežja, kakovost zraka in cvetni prah, opozorila pred hudim vremenom in pomočnik AI, ki pojasni, kaj namerava nebo – kjer koli na svetu, v 34 jezikih, brezplačno.
 
 VSE, KAR VAM LAHKO POVE NEBO
-• Vremenski radar v živo — animiran dež, oblaki, temperatura in veter v 8 slogih zemljevida
-• Urna in 15-dnevna napoved — natančna, hiperlokalna, z občutkom in verjetnostjo dežja
-• Nowcast iz minute v minuto — «dež čez 12 min» točno tam, kjer stojite
-• Vremenski pomočnik AI — vprašajte karkoli in dobite jasen odgovor
-• Kakovost zraka in cvetni prah — AQI (EU), 24-urni trend in 4-dnevna napoved cvetnega prahu
-• Opozorila pred hudim vremenom — uradna opozorila + pametna obvestila
-• Potovanja in raziskovanje — poiščite najboljše vreme v mestih, na plažah in smučiščih
-• Primerjava mest — dva kraja drug ob drugem, preden se odpravite
-• Pro napovedi — sonce, vetrna energija, letalstvo, kmetijstvo, tveganje požara in neviht
-• Zgodovinsko podnebje in dolgoročni obeti — rekordi in prihajajoča sezona
-• Pripomoček na začetnem zaslonu — vaše vreme na prvi pogled, vedno posodobljeno
-• Lep dizajn — vmesnik glassmorphism, svetlo in temno, ozadja, ki se odzivajo na vreme
+• Vremenski radar v živo – animiran dež, oblaki, temperatura in veter v 8 slogih zemljevida
+• Urna in 15-dnevna napoved – natančna, hiperlokalna, z občutkom in verjetnostjo dežja
+• Nowcast iz minute v minuto – „dež čez 12 min“ točno tam, kjer stojite
+• Vremenski pomočnik AI – vprašajte karkoli in dobite jasen odgovor
+• Kakovost zraka in cvetni prah – AQI (EU), 24-urni trend in 4-dnevna napoved cvetnega prahu
+• Opozorila pred hudim vremenom – uradna opozorila + pametna obvestila
+• Potovanja in raziskovanje – poiščite najboljše vreme v mestih, na plažah in smučiščih
+• Primerjava mest – dva kraja drug ob drugem, preden se odpravite
+• Pro napovedi – sonce, vetrna energija, letalstvo, kmetijstvo, tveganje požara in neviht
+• Zgodovinsko podnebje in dolgoročni obeti – rekordi in prihajajoča sezona
+• Pripomoček na začetnem zaslonu – vaše vreme na prvi pogled, vedno posodobljeno
+• Lep dizajn – vmesnik glassmorphism, svetlo in temno, ozadja, ki se odzivajo na vreme
 
 USTVARJENO ZA VSE, POVSOD
-• Svetovna pokritost — milijoni krajev, od prestolnice do vaše vasi
+• Svetovna pokritost – milijoni krajev, od prestolnice do vaše vasi
 • 34 jezikov, s polno podporo pisanju od desne proti levi
-• 100 % brezplačno — za ogled vremena ni potreben račun
+• 100 % brezplačno – za ogled vremena ni potreben račun
 
 Najprej zasebnost: le približna lokacija, brez sledenja, brez oglasov, ki vam sledijo. Vaša lokacija zapusti aplikacijo le za pridobitev napovedi.
 

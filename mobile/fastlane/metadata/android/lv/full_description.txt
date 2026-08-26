@@ -1,25 +1,25 @@
-Prognoze, kas domā uz priekšu — tiešraides radars, MI un profesionāla precizitāte.
+Prognoze, kas domā uz priekšu – tiešraides radars, MI un profesionāla precizitāte.
 
-Weathervio pārvērš neapstrādātus laikapstākļu datus lēmumos, uz kuriem varat paļauties. Hiperlokāla stundu un 15 dienu prognoze, pilnekrāna animēts lietus radars, gaisa kvalitāte un ziedputekšņi, bīstamu laikapstākļu brīdinājumi un MI palīgs, kas paskaidro, ko debesis grasās darīt — jebkur pasaulē, 34 valodās, bez maksas.
+Weathervio pārvērš neapstrādātus laikapstākļu datus lēmumos, uz kuriem varat paļauties. Hiperlokāla stundu un 15 dienu prognoze, pilnekrāna animēts lietus radars, gaisa kvalitāte un ziedputekšņi, bīstamu laikapstākļu brīdinājumi un MI palīgs, kas paskaidro, ko debesis grasās darīt – jebkur pasaulē, 34 valodās, bez maksas.
 
 VISS, KO DEBESIS VAR JUMS PATEIKT
-• Tiešraides laika radars — animēts lietus, mākoņi, temperatūra un vējš 8 kartes stilos
-• Stundu un 15 dienu prognoze — precīza, hiperlokāla, ar sajūtu temperatūru un lietus varbūtību
-• Nowcast minūti pēc minūtes — «lietus pēc 12 min» tieši tur, kur stāvat
-• MI laika palīgs — jautājiet jebko un saņemiet skaidru atbildi
-• Gaisa kvalitāte un ziedputekšņi — AQI (ES), 24 stundu tendence un 4 dienu ziedputekšņu prognoze
-• Bīstamu laikapstākļu brīdinājumi — oficiāli brīdinājumi + viedie paziņojumi
-• Ceļojumi un izpēte — atrodiet labākos laikapstākļus pilsētās, pludmalēs un slēpošanas kūrortos
-• Salīdziniet pilsētas — divas vietas blakus pirms došanās ceļā
-• Pro prognozes — saule, vēja enerģija, aviācija, lauksaimniecība, ugunsgrēku un vētru risks
-• Vēsturiskais klimats un ilgtermiņa prognoze — rekordi un gaidāmā sezona
-• Sākuma ekrāna logrīks — jūsu laikapstākļi vienā acu uzmetienā, vienmēr aktuāli
-• Skaists dizains — glassmorphism saskarne, gaišs un tumšs, uz laiku reaģējoši foni
+• Tiešraides laika radars – animēts lietus, mākoņi, temperatūra un vējš 8 kartes stilos
+• Stundu un 15 dienu prognoze – precīza, hiperlokāla, ar sajūtu temperatūru un lietus varbūtību
+• Nowcast minūti pēc minūtes – „lietus pēc 12 min“ tieši tur, kur stāvat
+• MI laika palīgs – jautājiet jebko un saņemiet skaidru atbildi
+• Gaisa kvalitāte un ziedputekšņi – AQI (ES), 24 stundu tendence un 4 dienu ziedputekšņu prognoze
+• Bīstamu laikapstākļu brīdinājumi – oficiāli brīdinājumi + viedie paziņojumi
+• Ceļojumi un izpēte – atrodiet labākos laikapstākļus pilsētās, pludmalēs un slēpošanas kūrortos
+• Salīdziniet pilsētas – divas vietas blakus pirms došanās ceļā
+• Pro prognozes – saule, vēja enerģija, aviācija, lauksaimniecība, ugunsgrēku un vētru risks
+• Vēsturiskais klimats un ilgtermiņa prognoze – rekordi un gaidāmā sezona
+• Sākuma ekrāna logrīks – jūsu laikapstākļi vienā acu uzmetienā, vienmēr aktuāli
+• Skaists dizains – glassmorphism saskarne, gaišs un tumšs, uz laiku reaģējoši foni
 
 RADĪTS IKVIENAM, VISUR
-• Pasaules mēroga pārklājums — miljoniem vietu, no galvaspilsētas līdz jūsu ciematam
+• Pasaules mēroga pārklājums – miljoniem vietu, no galvaspilsētas līdz jūsu ciematam
 • 34 valodas, ar pilnu labās-uz-kreiso rakstības atbalstu
-• 100% bez maksas — laikapstākļu skatīšanai konts nav vajadzīgs
+• 100% bez maksas – laikapstākļu skatīšanai konts nav vajadzīgs
 
 Vispirms privātums: tikai aptuvena atrašanās vieta, bez izsekošanas, bez reklāmām, kas jums seko. Jūsu atrašanās vieta pamet lietotni tikai prognozes iegūšanai.
 

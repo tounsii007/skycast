@@ -1,19 +1,19 @@
 Le previsioni che anticipano — radar live, IA e precisione professionale.
 
-Weathervio trasforma i dati meteo grezzi in decisioni concrete. Previsioni orarie e a 15 giorni iperlocali, radar della pioggia animato a schermo intero, qualità dell’aria e pollini, allerte meteo e un copilota IA che spiega cosa sta per fare il cielo — ovunque nel mondo, in 34 lingue, gratis.
+Weathervio trasforma i dati meteo grezzi in decisioni concrete. Previsioni orarie e a 15 giorni iperlocali, radar della pioggia animato a schermo intero, qualità dell'aria e pollini, allerte meteo e un copilota IA che spiega cosa sta per fare il cielo — ovunque nel mondo, in 34 lingue, gratis.
 
 TUTTO QUELLO CHE IL CIELO PUÒ DIRTI
 • Radar meteo live — pioggia, nuvole, temperatura e vento animati su 8 stili di mappa
 • Previsioni orarie e a 15 giorni — precise, iperlocali, con temperatura percepita e probabilità di pioggia
 • Nowcast al minuto — «pioggia tra 12 min», proprio dove sei
 • Copilota meteo IA — chiedi qualsiasi cosa e ottieni una risposta chiara
-• Qualità dell’aria e pollini — AQI (UE), andamento 24 h e previsione pollini a 4 giorni
+• Qualità dell'aria e pollini — AQI (UE), andamento 24 h e previsione pollini a 4 giorni
 • Allerte meteo — avvisi ufficiali + notifiche push intelligenti
 • Viaggi ed esplorazione — trova il meteo migliore tra città, spiagge e piste da sci
 • Confronta città — due luoghi affiancati prima di partire
 • Previsioni Pro — solare, eolico, aviazione, agricoltura, rischio incendi e temporali
 • Clima storico e tendenza a lungo termine — record e la stagione in arrivo
-• Widget nella schermata Home — il tuo meteo a colpo d’occhio, sempre aggiornato
+• Widget nella schermata Home — il tuo meteo a colpo d'occhio, sempre aggiornato
 • Design curato — interfaccia glassmorphism, chiaro e scuro, sfondi che reagiscono al meteo
 
 PENSATO PER TUTTI, OVUNQUE
@@ -21,6 +21,6 @@ PENSATO PER TUTTI, OVUNQUE
 • 34 lingue, con pieno supporto per la scrittura da destra a sinistra
 • 100% gratis — nessun account per controllare il meteo
 
-Privacy prima di tutto: solo posizione approssimativa, nessun tracciamento, nessuna pubblicità che ti insegue. La tua posizione lascia l’app solo per scaricare le previsioni.
+Privacy prima di tutto: solo posizione approssimativa, nessun tracciamento, nessuna pubblicità che ti insegue. La tua posizione lascia l'app solo per scaricare le previsioni.
 
 Scarica Weathervio e non farti più sorprendere dal cielo.

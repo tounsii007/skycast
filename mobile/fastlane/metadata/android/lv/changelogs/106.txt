@@ -1,5 +1,5 @@
 Jaunumi šajā versijā:
-• Lietus nowcast minūti pēc minūtes — redziet, kad lietus sākas un beidzas
+• Lietus nowcast minūti pēc minūtes – redziet, kad lietus sākas un beidzas
 • Ātrākas un uzticamākas prognozes
 • Uzlabota saskarne, plūstošākas animācijas, labāka pieejamība
 • 34 valodas un daudz labojumu

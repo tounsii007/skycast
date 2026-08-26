@@ -1,5 +1,5 @@
 Nyt i denne version:
-• Regn-nowcast minut for minut — se hvornår regnen begynder og stopper
+• Regn-nowcast minut for minut – se hvornår regnen begynder og stopper
 • Hurtigere, mere robuste prognoser
 • Forfinet brugerflade, blødere animationer, bedre tilgængelighed
 • 34 sprog og mange rettelser

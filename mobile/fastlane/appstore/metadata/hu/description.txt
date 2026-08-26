@@ -1,25 +1,25 @@
-Az előrejelzés, amely előre gondolkodik — élő radar, MI és profi pontosság.
+Az előrejelzés, amely előre gondolkodik – élő radar, MI és profi pontosság.
 
-A Weathervio a nyers időjárási adatokat olyan döntésekké alakítja, amelyekre építhet. Hiperlokális órás és 15 napos előrejelzés, teljes képernyős animált csapadékradar, levegőminőség és pollen, viharriasztások és egy MI-kopilot, amely elmagyarázza, mire készül az ég — a világ bármely pontján, 34 nyelven, ingyen.
+A Weathervio a nyers időjárási adatokat olyan döntésekké alakítja, amelyekre építhet. Hiperlokális órás és 15 napos előrejelzés, teljes képernyős animált csapadékradar, levegőminőség és pollen, viharriasztások és egy MI-kopilot, amely elmagyarázza, mire készül az ég – a világ bármely pontján, 34 nyelven, ingyen.
 
 MINDEN, AMIT AZ ÉG ELÁRULHAT NEKED
-• Élő időjárás-radar — animált csapadék, felhőzet, hőmérséklet és szél 8 térképstíluson
-• Órás és 15 napos előrejelzés — pontos, hiperlokális, hőérzettel és esővalószínűséggel
-• Percről percre nowcast — „eső 12 perc múlva" pontosan ott, ahol állsz
-• MI időjárás-kopilot — kérdezz bármit, és világos választ kapsz
-• Levegőminőség és pollen — EU-AQI, 24 órás trend és 4 napos pollen-előrejelzés
-• Viharriasztások — hivatalos figyelmeztetések + okos push-értesítések
-• Utazás és felfedezés — találd meg a legjobb időt városokban, tengerparton és síterepeken
-• Városok összehasonlítása — két hely egymás mellett, mielőtt útnak indulsz
-• Pro előrejelzések — nap, szélenergia, repülés, mezőgazdaság, tűz- és viharkockázat
-• Történelmi éghajlat és hosszú távú kitekintés — rekordok és a közelgő évszak
-• Kezdőképernyő-widget — az időjárásod egy pillantásra, mindig friss
-• Gyönyörű kialakítás — glassmorphism felület, világos és sötét, időjárásra reagáló hátterek
+• Élő időjárás-radar – animált csapadék, felhőzet, hőmérséklet és szél 8 térképstíluson
+• Órás és 15 napos előrejelzés – pontos, hiperlokális, hőérzettel és esővalószínűséggel
+• Percről percre nowcast – „eső 12 perc múlva" pontosan ott, ahol állsz
+• MI időjárás-kopilot – kérdezz bármit, és világos választ kapsz
+• Levegőminőség és pollen – EU-AQI, 24 órás trend és 4 napos pollen-előrejelzés
+• Viharriasztások – hivatalos figyelmeztetések + okos push-értesítések
+• Utazás és felfedezés – találd meg a legjobb időt városokban, tengerparton és síterepeken
+• Városok összehasonlítása – két hely egymás mellett, mielőtt útnak indulsz
+• Pro előrejelzések – nap, szélenergia, repülés, mezőgazdaság, tűz- és viharkockázat
+• Történelmi éghajlat és hosszú távú kitekintés – rekordok és a közelgő évszak
+• Kezdőképernyő-widget – az időjárásod egy pillantásra, mindig friss
+• Gyönyörű kialakítás – glassmorphism felület, világos és sötét, időjárásra reagáló hátterek
 
 MINDENKINEK, MINDENHOL
-• Világméretű lefedettség — több millió hely, a fővárostól a falusi otthonodig
+• Világméretű lefedettség – több millió hely, a fővárostól a falusi otthonodig
 • 34 nyelv, teljes jobbról balra írás támogatással
-• 100% ingyenes — nem kell fiók az időjárás megnézéséhez
+• 100% ingyenes – nem kell fiók az időjárás megnézéséhez
 
 Előbb a magánélet: csak hozzávetőleges helyzet, nyomon követés nélkül, tolakodó hirdetések nélkül. A helyzeted csak az előrejelzés lekéréséhez hagyja el az alkalmazást.
 

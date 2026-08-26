@@ -1,26 +1,26 @@
 La météo qui anticipe — radar en direct, IA et précision professionnelle.
 
-Weathervio transforme les données météo brutes en décisions concrètes. Prévisions horaires et sur 15 jours hyper-locales, radar de pluie animé plein écran, qualité de l’air et pollen, alertes d’intempéries et un copilote IA qui explique ce que le ciel s’apprête à faire — partout dans le monde, en 34 langues, gratuitement.
+Weathervio transforme les données météo brutes en décisions concrètes. Prévisions horaires et sur 15 jours hyper-locales, radar de pluie animé plein écran, qualité de l'air et pollen, alertes d'intempéries et un copilote IA qui explique ce que le ciel s'apprête à faire — partout dans le monde, en 34 langues, gratuitement.
 
 TOUT CE QUE LE CIEL PEUT VOUS DIRE
 • Radar météo en direct — pluie, nuages, température et vent animés sur 8 styles de carte
 • Prévisions horaires & 15 jours — précises, hyper-locales, avec ressenti et risque de pluie
-• Nowcast à la minute — « pluie dans 12 min », exactement là où vous êtes
-• Copilote météo IA — posez n’importe quelle question, obtenez une réponse claire
-• Qualité de l’air & pollen — indice AQI (UE), tendance sur 24 h et prévision pollen sur 4 jours
-• Alertes d’intempéries — avertissements officiels + notifications push intelligentes
-• Voyage & exploration — trouvez la meilleure météo : villes, plages et stations de ski
+• Nowcast à la minute — « pluie dans 12 min », exactement là où vous êtes
+• Copilote météo IA — posez n'importe quelle question, obtenez une réponse claire
+• Qualité de l'air & pollen — indice AQI (UE), tendance sur 24 h et prévision pollen sur 4 jours
+• Alertes d'intempéries — avertissements officiels + notifications push intelligentes
+• Voyage & exploration — trouvez la meilleure météo : villes, plages et stations de ski
 • Comparer des villes — deux lieux côte à côte avant de partir
 • Prévisions Pro — solaire, éolien, aviation, agriculture, risque incendie & orage
 • Climat historique & tendance longue durée — records et saison à venir
-• Widget d’écran d’accueil — votre météo en un coup d’œil, toujours à jour
+• Widget d'écran d'accueil — votre météo en un coup d'œil, toujours à jour
 • Un design soigné — interface glassmorphism, clair & sombre, fonds réactifs à la météo
 
 CONÇU POUR TOUS, PARTOUT
 • Couverture mondiale — des millions de lieux, de la capitale à votre village
-• 34 langues, avec prise en charge complète de l’écriture de droite à gauche
-• 100 % gratuit — aucun compte requis pour consulter la météo
+• 34 langues, avec prise en charge complète de l'écriture de droite à gauche
+• 100 % gratuit — aucun compte requis pour consulter la météo
 
-La confidentialité d’abord : localisation approximative uniquement, aucun suivi, aucune publicité qui vous poursuit. Votre position ne quitte l’app que pour récupérer votre prévision.
+La confidentialité d'abord : localisation approximative uniquement, aucun suivi, aucune publicité qui vous poursuit. Votre position ne quitte l'app que pour récupérer votre prévision.
 
 Téléchargez Weathervio et ne soyez plus jamais surpris par le ciel.

@@ -1,5 +1,5 @@
-Novetats d’aquesta versió:
-• Nowcast de pluja minut a minut — mira quan comença i s’atura la pluja
+Novetats d'aquesta versió:
+• Nowcast de pluja minut a minut — mira quan comença i s'atura la pluja
 • Previsions més ràpides i fiables
 • Interfície refinada, animacions més suaus, millor accessibilitat
 • 34 idiomes i moltes correccions

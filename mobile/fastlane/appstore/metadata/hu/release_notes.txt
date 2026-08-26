@@ -1,5 +1,5 @@
 Újdonságok ebben a verzióban:
-• Percről percre csapadék-nowcast — lásd, mikor kezdődik és áll el az eső
+• Percről percre csapadék-nowcast – lásd, mikor kezdődik és áll el az eső
 • Gyorsabb, megbízhatóbb előrejelzések
 • Csiszolt felület, simább animációk, jobb akadálymentesség
 • 34 nyelv és számos javítás

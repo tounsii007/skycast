@@ -1,6 +1,6 @@
-Nouveautés de cette version :
-• Nowcast pluie à la minute — voyez quand la pluie commence et s’arrête
+Nouveautés de cette version :
+• Nowcast pluie à la minute — voyez quand la pluie commence et s'arrête
 • Prévisions plus rapides et plus fiables
 • Interface affinée, animations plus fluides, meilleure accessibilité
 • 34 langues et de nombreuses corrections
-Merci d’utiliser Weathervio !
+Merci d'utiliser Weathervio !

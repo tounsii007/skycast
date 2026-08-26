@@ -5,7 +5,7 @@ Weathervio biến dữ liệu thời tiết thô thành những quyết định 
 TẤT CẢ NHỮNG GÌ BẦU TRỜI CÓ THỂ NÓI VỚI BẠN
 • Radar thời tiết trực tiếp — mưa, mây, nhiệt độ và gió động trên 8 kiểu bản đồ
 • Dự báo theo giờ & 15 ngày — chính xác, siêu địa phương, kèm nhiệt độ cảm nhận và khả năng mưa
-• Nowcast theo từng phút — «mưa sau 12 phút», ngay nơi bạn đứng
+• Nowcast theo từng phút — “mưa sau 12 phút”, ngay nơi bạn đứng
 • Trợ lý thời tiết AI — hỏi bất cứ điều gì, nhận câu trả lời rõ ràng
 • Chất lượng không khí & phấn hoa — AQI (EU), xu hướng 24 giờ và dự báo phấn hoa 4 ngày
 • Cảnh báo thời tiết nguy hiểm — cảnh báo chính thức + thông báo đẩy thông minh

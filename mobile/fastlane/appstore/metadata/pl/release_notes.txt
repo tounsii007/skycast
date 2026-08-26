@@ -1,5 +1,5 @@
 Nowości w tej wersji:
-• Nowcast deszczu co do minuty — zobacz, kiedy zacznie i przestanie padać
+• Nowcast deszczu co do minuty – zobacz, kiedy zacznie i przestanie padać
 • Szybsze, bardziej niezawodne prognozy
 • Dopracowany interfejs, płynniejsze animacje, lepsza dostępność
 • 34 języki i wiele poprawek

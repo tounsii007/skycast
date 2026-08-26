@@ -1,25 +1,25 @@
-Prognoza, która myśli naprzód — radar na żywo, AI i profesjonalna dokładność.
+Prognoza, która myśli naprzód – radar na żywo, AI i profesjonalna dokładność.
 
-Weathervio zamienia surowe dane pogodowe w decyzje, na których możesz polegać. Hiperlokalna prognoza godzinowa i 15-dniowa, pełnoekranowy animowany radar deszczu, jakość powietrza i pyłki, ostrzeżenia o groźnej pogodzie oraz asystent AI, który wyjaśnia, co zamierza zrobić niebo — na całym świecie, w 34 językach, za darmo.
+Weathervio zamienia surowe dane pogodowe w decyzje, na których możesz polegać. Hiperlokalna prognoza godzinowa i 15-dniowa, pełnoekranowy animowany radar deszczu, jakość powietrza i pyłki, ostrzeżenia o groźnej pogodzie oraz asystent AI, który wyjaśnia, co zamierza zrobić niebo – na całym świecie, w 34 językach, za darmo.
 
 WSZYSTKO, CO NIEBO MOŻE CI POWIEDZIEĆ
-• Radar pogody na żywo — animowany deszcz, chmury, temperatura i wiatr na 8 stylach mapy
-• Prognoza godzinowa i 15-dniowa — precyzyjna, hiperlokalna, z temperaturą odczuwalną i szansą deszczu
-• Nowcast co do minuty — „deszcz za 12 min", dokładnie tam, gdzie jesteś
-• Asystent pogodowy AI — zapytaj o cokolwiek i uzyskaj jasną odpowiedź
-• Jakość powietrza i pyłki — AQI (UE), trend 24-godzinny i 4-dniowa prognoza pyłków
-• Ostrzeżenia o groźnej pogodzie — oficjalne alerty + inteligentne powiadomienia push
-• Podróże i odkrywanie — najlepsza pogoda w miastach, na plażach i w ośrodkach narciarskich
-• Porównaj miasta — dwa miejsca obok siebie, zanim wyruszysz
-• Prognozy Pro — solar, energia wiatrowa, lotnictwo, rolnictwo, ryzyko pożaru i burzy
-• Klimat historyczny i prognoza długoterminowa — rekordy i nadchodząca pora roku
-• Widżet na ekranie głównym — pogoda na pierwszy rzut oka, zawsze aktualna
-• Piękny wygląd — interfejs glassmorphism, jasny i ciemny, tła reagujące na pogodę
+• Radar pogody na żywo – animowany deszcz, chmury, temperatura i wiatr na 8 stylach mapy
+• Prognoza godzinowa i 15-dniowa – precyzyjna, hiperlokalna, z temperaturą odczuwalną i szansą deszczu
+• Nowcast co do minuty – „deszcz za 12 min", dokładnie tam, gdzie jesteś
+• Asystent pogodowy AI – zapytaj o cokolwiek i uzyskaj jasną odpowiedź
+• Jakość powietrza i pyłki – AQI (UE), trend 24-godzinny i 4-dniowa prognoza pyłków
+• Ostrzeżenia o groźnej pogodzie – oficjalne alerty + inteligentne powiadomienia push
+• Podróże i odkrywanie – najlepsza pogoda w miastach, na plażach i w ośrodkach narciarskich
+• Porównaj miasta – dwa miejsca obok siebie, zanim wyruszysz
+• Prognozy Pro – solar, energia wiatrowa, lotnictwo, rolnictwo, ryzyko pożaru i burzy
+• Klimat historyczny i prognoza długoterminowa – rekordy i nadchodząca pora roku
+• Widżet na ekranie głównym – pogoda na pierwszy rzut oka, zawsze aktualna
+• Piękny wygląd – interfejs glassmorphism, jasny i ciemny, tła reagujące na pogodę
 
 STWORZONY DLA WSZYSTKICH, WSZĘDZIE
-• Zasięg światowy — miliony miejsc, od stolicy po Twoją wieś
+• Zasięg światowy – miliony miejsc, od stolicy po Twoją wieś
 • 34 języki, z pełną obsługą pisma od prawej do lewej
-• 100% za darmo — bez konta, aby sprawdzić pogodę
+• 100% za darmo – bez konta, aby sprawdzić pogodę
 
 Prywatność przede wszystkim: tylko przybliżona lokalizacja, brak śledzenia, brak nachalnych reklam. Twoja lokalizacja opuszcza aplikację tylko po to, by pobrać prognozę.
 

@@ -1,25 +1,25 @@
-Prognozė, kuri mąsto į priekį — tiesioginis radaras, DI ir profesionalus tikslumas.
+Prognozė, kuri mąsto į priekį – tiesioginis radaras, DI ir profesionalus tikslumas.
 
-Weathervio neapdorotus orų duomenis paverčia sprendimais, kuriais galite pasitikėti. Hiperlokali valandinė ir 15 dienų prognozė, viso ekrano animuotas lietaus radaras, oro kokybė ir žiedadulkės, pavojingų orų įspėjimai ir DI pagalbininkas, paaiškinantis, ką dangus ketina daryti — bet kur pasaulyje, 34 kalbomis, nemokamai.
+Weathervio neapdorotus orų duomenis paverčia sprendimais, kuriais galite pasitikėti. Hiperlokali valandinė ir 15 dienų prognozė, viso ekrano animuotas lietaus radaras, oro kokybė ir žiedadulkės, pavojingų orų įspėjimai ir DI pagalbininkas, paaiškinantis, ką dangus ketina daryti – bet kur pasaulyje, 34 kalbomis, nemokamai.
 
 VISKAS, KĄ DANGUS GALI JUMS PASAKYTI
-• Tiesioginis orų radaras — animuotas lietus, debesys, temperatūra ir vėjas 8 žemėlapio stiliuose
-• Valandinė ir 15 dienų prognozė — tiksli, hiperlokali, su juntama temperatūra ir lietaus tikimybe
-• Nowcast minutė po minutės — «lietus po 12 min» būtent ten, kur stovite
-• DI orų pagalbininkas — klauskite bet ko ir gaukite aiškų atsakymą
-• Oro kokybė ir žiedadulkės — AQI (ES), 24 val. tendencija ir 4 dienų žiedadulkių prognozė
-• Pavojingų orų įspėjimai — oficialūs įspėjimai + išmanieji pranešimai
-• Kelionės ir tyrinėjimas — raskite geriausius orus miestuose, paplūdimiuose ir slidinėjimo kurortuose
-• Palyginkite miestus — dvi vietos greta prieš išvykstant
-• Pro prognozės — saulė, vėjo energija, aviacija, žemės ūkis, gaisrų ir audrų rizika
-• Istorinis klimatas ir ilgalaikė perspektyva — rekordai ir ateinantis sezonas
-• Pradžios ekrano valdiklis — jūsų orai vienu žvilgsniu, visada nauji
-• Gražus dizainas — glassmorphism sąsaja, šviesi ir tamsi, į orus reaguojantys fonai
+• Tiesioginis orų radaras – animuotas lietus, debesys, temperatūra ir vėjas 8 žemėlapio stiliuose
+• Valandinė ir 15 dienų prognozė – tiksli, hiperlokali, su juntama temperatūra ir lietaus tikimybe
+• Nowcast minutė po minutės – „lietus po 12 min“ būtent ten, kur stovite
+• DI orų pagalbininkas – klauskite bet ko ir gaukite aiškų atsakymą
+• Oro kokybė ir žiedadulkės – AQI (ES), 24 val. tendencija ir 4 dienų žiedadulkių prognozė
+• Pavojingų orų įspėjimai – oficialūs įspėjimai + išmanieji pranešimai
+• Kelionės ir tyrinėjimas – raskite geriausius orus miestuose, paplūdimiuose ir slidinėjimo kurortuose
+• Palyginkite miestus – dvi vietos greta prieš išvykstant
+• Pro prognozės – saulė, vėjo energija, aviacija, žemės ūkis, gaisrų ir audrų rizika
+• Istorinis klimatas ir ilgalaikė perspektyva – rekordai ir ateinantis sezonas
+• Pradžios ekrano valdiklis – jūsų orai vienu žvilgsniu, visada nauji
+• Gražus dizainas – glassmorphism sąsaja, šviesi ir tamsi, į orus reaguojantys fonai
 
 SUKURTA VISIEMS IR VISUR
-• Pasaulinė aprėptis — milijonai vietų, nuo sostinės iki jūsų kaimo
+• Pasaulinė aprėptis – milijonai vietų, nuo sostinės iki jūsų kaimo
 • 34 kalbos, su visiška rašymo iš dešinės į kairę palaikymu
-• 100 % nemokama — orams peržiūrėti paskyros nereikia
+• 100 % nemokama – orams peržiūrėti paskyros nereikia
 
 Pirmiausia privatumas: tik apytikslė vieta, jokio sekimo, jokių jus persekiojančių reklamų. Jūsų vieta palieka programėlę tik prognozei gauti.
 

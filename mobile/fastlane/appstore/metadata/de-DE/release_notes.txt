@@ -1,5 +1,5 @@
 Neu in dieser Version:
-• Minutengenauer Regen-Nowcast — sieh genau, wann Regen beginnt und aufhört
+• Minutengenauer Regen-Nowcast – sieh genau, wann Regen beginnt und aufhört
 • Schnellere, robustere Vorhersagen mit smarteren Wiederholungen
 • Verfeinerte Glas-Oberfläche, flüssigere Animationen, bessere Barrierefreiheit
 • 34 Sprachen und zahlreiche Fehlerbehebungen

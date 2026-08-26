@@ -1,25 +1,25 @@
-Die Vorhersage, die mitdenkt — Live-Radar, KI-Einblick, Profi-Genauigkeit.
+Die Vorhersage, die mitdenkt – Live-Radar, KI-Einblick, Profi-Genauigkeit.
 
-Weathervio macht aus rohen Wetterdaten Entscheidungen, auf die du dich verlassen kannst. Hyperlokale Stunden- und 15-Tage-Vorhersage, ein bildschirmfüllendes animiertes Regenradar, Luftqualität und Pollen, Unwetterwarnungen und ein KI-Copilot, der erklärt, was der Himmel als Nächstes vorhat — überall auf der Welt, in 34 Sprachen, kostenlos.
+Weathervio macht aus rohen Wetterdaten Entscheidungen, auf die du dich verlassen kannst. Hyperlokale Stunden- und 15-Tage-Vorhersage, ein bildschirmfüllendes animiertes Regenradar, Luftqualität und Pollen, Unwetterwarnungen und ein KI-Copilot, der erklärt, was der Himmel als Nächstes vorhat – überall auf der Welt, in 34 Sprachen, kostenlos.
 
 ALLES, WAS DER HIMMEL DIR SAGEN KANN
-• Live-Wetterradar — animierter Regen, Wolken, Temperatur & Wind auf 8 Kartenstilen
-• Stunden- & 15-Tage-Vorhersage — präzise, hyperlokal, mit gefühlter Temperatur & Regenwahrscheinlichkeit
-• Minutengenauer Nowcast — „Regen beginnt in 12 Min." genau an deinem Standort
-• KI-Wetter-Copilot — frag alles, erhalte eine klare, menschliche Antwort
-• Luftqualität & Pollen — EU-AQI, 24-Stunden-Trend und 4-Tage-Pollenausblick
-• Unwetterwarnungen — amtliche Warnungen + smarte Push-Benachrichtigungen
-• Reisen & Entdecken — bestes Wetter in Städten, an Stränden und in Skigebieten finden
-• Städte vergleichen — zwei Orte nebeneinander sehen, bevor du losfährst
-• Profi-Vorhersagen — Solar, Windenergie, Luftfahrt, Landwirtschaft, Brand- & Sturmrisiko
-• Klima-Historie & Langfrist-Ausblick — Trends, Rekorde und die kommende Saison
-• Startbildschirm-Widget — dein Wetter auf einen Blick, immer aktuell
-• Schön gestaltet — Glasmorphismus-UI, hell & dunkel, wetterreaktive Hintergründe
+• Live-Wetterradar – animierter Regen, Wolken, Temperatur & Wind auf 8 Kartenstilen
+• Stunden- & 15-Tage-Vorhersage – präzise, hyperlokal, mit gefühlter Temperatur & Regenwahrscheinlichkeit
+• Minutengenauer Nowcast – „Regen beginnt in 12 Min." genau an deinem Standort
+• KI-Wetter-Copilot – frag alles, erhalte eine klare, menschliche Antwort
+• Luftqualität & Pollen – EU-AQI, 24-Stunden-Trend und 4-Tage-Pollenausblick
+• Unwetterwarnungen – amtliche Warnungen + smarte Push-Benachrichtigungen
+• Reisen & Entdecken – bestes Wetter in Städten, an Stränden und in Skigebieten finden
+• Städte vergleichen – zwei Orte nebeneinander sehen, bevor du losfährst
+• Profi-Vorhersagen – Solar, Windenergie, Luftfahrt, Landwirtschaft, Brand- & Sturmrisiko
+• Klima-Historie & Langfrist-Ausblick – Trends, Rekorde und die kommende Saison
+• Startbildschirm-Widget – dein Wetter auf einen Blick, immer aktuell
+• Schön gestaltet – Glasmorphismus-UI, hell & dunkel, wetterreaktive Hintergründe
 
 FÜR ALLE, ÜBERALL GEMACHT
-• Weltweite Abdeckung — Millionen Orte, von der Hauptstadt bis zu deinem Dorf
+• Weltweite Abdeckung – Millionen Orte, von der Hauptstadt bis zu deinem Dorf
 • 34 Sprachen, inklusive vollständiger Rechts-nach-links-Unterstützung
-• 100 % kostenlos — kein Konto nötig, um das Wetter zu prüfen
+• 100 % kostenlos – kein Konto nötig, um das Wetter zu prüfen
 
 Datenschutz zuerst: nur grober Standort, kein Tracking, keine dich verfolgende Werbung. Dein Standort verlässt die App nur, um deine Vorhersage zu laden.
 

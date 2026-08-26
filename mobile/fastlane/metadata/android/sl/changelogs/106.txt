@@ -1,5 +1,5 @@
 Novo v tej različici:
-• Nowcast dežja iz minute v minuto — poglejte, kdaj dež začne in preneha
+• Nowcast dežja iz minute v minuto – poglejte, kdaj dež začne in preneha
 • Hitrejše in zanesljivejše napovedi
 • Izpiljen vmesnik, tekočejše animacije, boljša dostopnost
 • 34 jezikov in številni popravki

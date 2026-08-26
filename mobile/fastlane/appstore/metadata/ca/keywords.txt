@@ -1,1 +1,1 @@
-temps,radar del temps,previsió del temps,radar de pluja,mapa del temps,qualitat de l’aire,pol·len
+temps,radar del temps,previsió del temps,radar de pluja,mapa del temps,qualitat de l'aire,pol·len

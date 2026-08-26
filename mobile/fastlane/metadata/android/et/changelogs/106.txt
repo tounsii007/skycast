@@ -1,5 +1,5 @@
 Selle versiooni uuendused:
-• Vihma nowcast minuti täpsusega — näe, millal vihm algab ja lõpeb
+• Vihma nowcast minuti täpsusega – näe, millal vihm algab ja lõpeb
 • Kiiremad ja töökindlamad prognoosid
 • Viimistletud liides, sujuvamad animatsioonid, parem ligipääsetavus
 • 34 keelt ja palju parandusi

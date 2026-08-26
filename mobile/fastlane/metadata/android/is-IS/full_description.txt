@@ -1,25 +1,25 @@
-Spáin sem hugsar fram í tímann — bein ratsjá, gervigreind og fagleg nákvæmni.
+Spáin sem hugsar fram í tímann – bein ratsjá, gervigreind og fagleg nákvæmni.
 
-Weathervio breytir hráum veðurgögnum í ákvarðanir sem þú getur treyst. Ofurstaðbundin spá á klukkustundar fresti og til 15 daga, hreyfimynduð regnratsjá í fullri skjástærð, loftgæði og frjókorn, viðvaranir um óveður og gervigreindaraðstoð sem útskýrir hvað himinninn er að fara að gera — hvar sem er í heiminum, á 34 tungumálum, ókeypis.
+Weathervio breytir hráum veðurgögnum í ákvarðanir sem þú getur treyst. Ofurstaðbundin spá á klukkustundar fresti og til 15 daga, hreyfimynduð regnratsjá í fullri skjástærð, loftgæði og frjókorn, viðvaranir um óveður og gervigreindaraðstoð sem útskýrir hvað himinninn er að fara að gera – hvar sem er í heiminum, á 34 tungumálum, ókeypis.
 
 ALLT SEM HIMININN GETUR SAGT ÞÉR
-• Bein veðurratsjá — hreyfimynduð rigning, ský, hiti og vindur á 8 kortastílum
-• Spá á klst. fresti & 15 daga — nákvæm, ofurstaðbundin, með upplifðum hita og rigningarlíkum
-• Nowcast mínútu fyrir mínútu — «rigning eftir 12 mín» einmitt þar sem þú stendur
-• Gervigreindar-veðuraðstoð — spurðu að hverju sem er og fáðu skýrt svar
-• Loftgæði og frjókorn — EU-AQI, 24 klst. þróun og 4 daga frjókornaspá
-• Óveðursviðvaranir — opinberar viðvaranir + snjallar ýtitilkynningar
-• Ferðast og kanna — finndu besta veðrið í borgum, á ströndum og skíðasvæðum
-• Bera saman borgir — tveir staðir hlið við hlið áður en þú leggur af stað
-• Pro-spár — sól, vindorka, flug, landbúnaður, elds- og þrumuhætta
-• Sögulegt loftslag og langtímahorfur — met og komandi árstíð
-• Græja á heimaskjá — veðrið þitt í einni sýn, alltaf uppfært
-• Fallega hannað — glassmorphism-viðmót, ljóst og dökkt, veðurviðbrögð í bakgrunni
+• Bein veðurratsjá – hreyfimynduð rigning, ský, hiti og vindur á 8 kortastílum
+• Spá á klst. fresti & 15 daga – nákvæm, ofurstaðbundin, með upplifðum hita og rigningarlíkum
+• Nowcast mínútu fyrir mínútu – „rigning eftir 12 mín“ einmitt þar sem þú stendur
+• Gervigreindar-veðuraðstoð – spurðu að hverju sem er og fáðu skýrt svar
+• Loftgæði og frjókorn – EU-AQI, 24 klst. þróun og 4 daga frjókornaspá
+• Óveðursviðvaranir – opinberar viðvaranir + snjallar ýtitilkynningar
+• Ferðast og kanna – finndu besta veðrið í borgum, á ströndum og skíðasvæðum
+• Bera saman borgir – tveir staðir hlið við hlið áður en þú leggur af stað
+• Pro-spár – sól, vindorka, flug, landbúnaður, elds- og þrumuhætta
+• Sögulegt loftslag og langtímahorfur – met og komandi árstíð
+• Græja á heimaskjá – veðrið þitt í einni sýn, alltaf uppfært
+• Fallega hannað – glassmorphism-viðmót, ljóst og dökkt, veðurviðbrögð í bakgrunni
 
 GERT FYRIR ALLA, ALLS STAÐAR
-• Heimshylning — milljónir staða, frá höfuðborg til þorpsins þíns
+• Heimshylning – milljónir staða, frá höfuðborg til þorpsins þíns
 • 34 tungumál, með fullum stuðningi við hægri-til-vinstri
-• 100% ókeypis — enginn aðgangur til að sjá veðrið
+• 100% ókeypis – enginn aðgangur til að sjá veðrið
 
 Friðhelgi fyrst: aðeins gróf staðsetning, engin rakning, engar auglýsingar sem elta þig. Staðsetning þín fer aðeins úr forritinu til að sækja spána þína.
 

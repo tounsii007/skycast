@@ -1,25 +1,25 @@
-Prognosen der tænker forud — live-radar, AI og professionel præcision.
+Prognosen der tænker forud – live-radar, AI og professionel præcision.
 
-Weathervio forvandler rå vejrdata til beslutninger, du kan handle på. Hyperlokal prognose pr. time og 15 dage, en fuldskærms animeret regnradar, luftkvalitet og pollen, varsler om voldsomt vejr og en AI-copilot, der forklarer, hvad himlen er ved at gøre — overalt på Jorden, på 34 sprog, gratis.
+Weathervio forvandler rå vejrdata til beslutninger, du kan handle på. Hyperlokal prognose pr. time og 15 dage, en fuldskærms animeret regnradar, luftkvalitet og pollen, varsler om voldsomt vejr og en AI-copilot, der forklarer, hvad himlen er ved at gøre – overalt på Jorden, på 34 sprog, gratis.
 
 ALT, HVAD HIMLEN KAN FORTÆLLE DIG
-• Live vejrradar — animeret regn, skyer, temperatur og vind på 8 kortstile
-• Prognose pr. time & 15 dage — præcis, hyperlokal, med føles-som og regnrisiko
-• Nowcast minut for minut — «regn om 12 min», lige der hvor du står
-• AI-vejrcopilot — spørg om hvad som helst og få et klart svar
-• Luftkvalitet & pollen — EU-AQI, 24-timers tendens og 4-dages pollenudsigt
-• Varsler om voldsomt vejr — officielle varsler + smarte push-notifikationer
-• Rejs & udforsk — find det bedste vejr i byer, på strande og skisportssteder
-• Sammenlign byer — to steder side om side, før du tager af sted
-• Pro-prognoser — sol, vindenergi, luftfart, landbrug, brand- og tordenrisiko
-• Historisk klima & langtidsudsigt — rekorder og den kommende sæson
-• Widget på startskærmen — dit vejr med et blik, altid opdateret
-• Smukt designet — glassmorphism-brugerflade, lys & mørk, vejrreaktive baggrunde
+• Live vejrradar – animeret regn, skyer, temperatur og vind på 8 kortstile
+• Prognose pr. time & 15 dage – præcis, hyperlokal, med føles-som og regnrisiko
+• Nowcast minut for minut – „regn om 12 min“, lige der hvor du står
+• AI-vejrcopilot – spørg om hvad som helst og få et klart svar
+• Luftkvalitet & pollen – EU-AQI, 24-timers tendens og 4-dages pollenudsigt
+• Varsler om voldsomt vejr – officielle varsler + smarte push-notifikationer
+• Rejs & udforsk – find det bedste vejr i byer, på strande og skisportssteder
+• Sammenlign byer – to steder side om side, før du tager af sted
+• Pro-prognoser – sol, vindenergi, luftfart, landbrug, brand- og tordenrisiko
+• Historisk klima & langtidsudsigt – rekorder og den kommende sæson
+• Widget på startskærmen – dit vejr med et blik, altid opdateret
+• Smukt designet – glassmorphism-brugerflade, lys & mørk, vejrreaktive baggrunde
 
 LAVET TIL ALLE, OVERALT
-• Global dækning — millioner af steder, fra hovedstaden til din landsby
+• Global dækning – millioner af steder, fra hovedstaden til din landsby
 • 34 sprog, med fuld understøttelse af højre-mod-venstre
-• 100 % gratis — ingen konto for at tjekke vejret
+• 100 % gratis – ingen konto for at tjekke vejret
 
 Privatliv først: kun omtrentlig placering, ingen sporing, ingen reklamer der følger dig. Din placering forlader kun appen for at hente din prognose.
 

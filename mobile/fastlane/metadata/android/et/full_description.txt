@@ -1,25 +1,25 @@
-Prognoos, mis mõtleb ette — otseradar, tehisintellekt ja professionaalne täpsus.
+Prognoos, mis mõtleb ette – otseradar, tehisintellekt ja professionaalne täpsus.
 
-Weathervio muudab toored ilmaandmed otsusteks, mille peale võid kindel olla. Hüperlokaalne tunni- ja 15 päeva prognoos, täisekraani animeeritud vihmaradar, õhukvaliteet ja õietolm, ohtliku ilma hoiatused ning tehisintellekti abiline, kes selgitab, mida taevas kohe tegema hakkab — kõikjal maailmas, 34 keeles, tasuta.
+Weathervio muudab toored ilmaandmed otsusteks, mille peale võid kindel olla. Hüperlokaalne tunni- ja 15 päeva prognoos, täisekraani animeeritud vihmaradar, õhukvaliteet ja õietolm, ohtliku ilma hoiatused ning tehisintellekti abiline, kes selgitab, mida taevas kohe tegema hakkab – kõikjal maailmas, 34 keeles, tasuta.
 
 KÕIK, MIDA TAEVAS SULLE ÖELDA SAAB
-• Otseülekande ilmaradar — animeeritud vihm, pilved, temperatuur ja tuul 8 kaardistiilis
-• Tunni- ja 15 päeva prognoos — täpne, hüperlokaalne, tajutava temperatuuri ja vihmatõenäosusega
-• Nowcast minuti täpsusega — «vihm 12 min pärast» just seal, kus seisad
-• Tehisintellekti ilmaabiline — küsi mida tahes ja saa selge vastus
-• Õhukvaliteet ja õietolm — AQI (EL), 24 tunni trend ja 4 päeva õietolmuprognoos
-• Ohtliku ilma hoiatused — ametlikud hoiatused + nutikad teavitused
-• Reisimine ja avastamine — leia parim ilm linnades, randades ja suusakuurortides
-• Võrdle linnu — kaks kohta kõrvuti enne teeleasumist
-• Pro-prognoosid — päike, tuuleenergia, lennundus, põllumajandus, tulekahju- ja tormirisk
-• Ajalooline kliima ja pikaajaline väljavaade — rekordid ja saabuv hooaeg
-• Avakuva vidin — sinu ilm ühe pilguga, alati värske
-• Ilus disain — glassmorphism-liides, hele ja tume, ilmale reageerivad taustad
+• Otseülekande ilmaradar – animeeritud vihm, pilved, temperatuur ja tuul 8 kaardistiilis
+• Tunni- ja 15 päeva prognoos – täpne, hüperlokaalne, tajutava temperatuuri ja vihmatõenäosusega
+• Nowcast minuti täpsusega – „vihm 12 min pärast“ just seal, kus seisad
+• Tehisintellekti ilmaabiline – küsi mida tahes ja saa selge vastus
+• Õhukvaliteet ja õietolm – AQI (EL), 24 tunni trend ja 4 päeva õietolmuprognoos
+• Ohtliku ilma hoiatused – ametlikud hoiatused + nutikad teavitused
+• Reisimine ja avastamine – leia parim ilm linnades, randades ja suusakuurortides
+• Võrdle linnu – kaks kohta kõrvuti enne teeleasumist
+• Pro-prognoosid – päike, tuuleenergia, lennundus, põllumajandus, tulekahju- ja tormirisk
+• Ajalooline kliima ja pikaajaline väljavaade – rekordid ja saabuv hooaeg
+• Avakuva vidin – sinu ilm ühe pilguga, alati värske
+• Ilus disain – glassmorphism-liides, hele ja tume, ilmale reageerivad taustad
 
 LOODUD KÕIGILE, KÕIKJAL
-• Ülemaailmne kate — miljoneid kohti, pealinnast sinu külani
+• Ülemaailmne kate – miljoneid kohti, pealinnast sinu külani
 • 34 keelt, täieliku paremalt vasakule kirja toega
-• 100% tasuta — ilma vaatamiseks pole kontot vaja
+• 100% tasuta – ilma vaatamiseks pole kontot vaja
 
 Esmalt privaatsus: ainult ligikaudne asukoht, jälgimiseta, ilma jälitavate reklaamideta. Sinu asukoht lahkub rakendusest ainult prognoosi toomiseks.
 

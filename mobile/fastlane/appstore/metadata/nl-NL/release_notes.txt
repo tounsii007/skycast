@@ -1,5 +1,5 @@
 Nieuw in deze versie:
-• Regen-nowcast per minuut — zie wanneer regen begint en stopt
+• Regen-nowcast per minuut – zie wanneer regen begint en stopt
 • Snellere, betrouwbaardere verwachtingen
 • Verfijnde interface, vloeiendere animaties, betere toegankelijkheid
 • 34 talen en veel verbeteringen

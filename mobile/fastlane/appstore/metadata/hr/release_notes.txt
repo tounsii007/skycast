@@ -1,5 +1,5 @@
 Novo u ovoj verziji:
-• Nowcast kiše iz minute u minutu — vidite kada kiša počinje i prestaje
+• Nowcast kiše iz minute u minutu – vidite kada kiša počinje i prestaje
 • Brže i pouzdanije prognoze
 • Dotjerano sučelje, glađe animacije, bolja pristupačnost
 • 34 jezika i mnogo ispravaka

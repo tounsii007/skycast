@@ -1,5 +1,5 @@
 Uutta tässä versiossa:
-• Sateen nowcast minuutilleen — näe milloin sade alkaa ja loppuu
+• Sateen nowcast minuutilleen – näe milloin sade alkaa ja loppuu
 • Nopeammat, vakaammat ennusteet
 • Hiottu käyttöliittymä, sulavammat animaatiot, parempi saavutettavuus
 • 34 kieltä ja monia korjauksia

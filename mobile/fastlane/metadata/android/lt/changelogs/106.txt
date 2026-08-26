@@ -1,5 +1,5 @@
 Kas nauja šioje versijoje:
-• Lietaus nowcast minutė po minutės — matykite, kada lietus prasideda ir baigiasi
+• Lietaus nowcast minutė po minutės – matykite, kada lietus prasideda ir baigiasi
 • Greitesnės ir patikimesnės prognozės
 • Patobulinta sąsaja, sklandesnės animacijos, geresnis prieinamumas
 • 34 kalbos ir daug pataisymų
