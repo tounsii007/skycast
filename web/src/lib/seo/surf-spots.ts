@@ -440,6 +440,23 @@ export function resolveSurfSpot(slug: string): SurfSpot | null {
 
 /** The `n` curated breaks nearest a coordinate (great-circle), excluding the origin — powers the
  *  "more surf spots nearby" list. Each carries its country so same-named spots stay distinct. */
+/** Same ranking as nearbySurfSpots, but KEEPS the distance it already computed. An inland page
+ *  telling a visitor to "try a coastal town nearby" is far more useful when it says how far away
+ *  that town is — Marburg to Scheveningen is a different proposition than Hamburg to Sylt. */
+export function nearbySurfSpotsWithKm(lat: number, lon: number, n: number, excludeName?: string): Array<{ spot: SurfSpot; km: number }> {
+  const R = (d: number) => (d * Math.PI) / 180;
+  const dist = (b: SurfSpot) => {
+    const dLat = R(b.lat - lat);
+    const dLon = R(b.lon - lon);
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(R(lat)) * Math.cos(R(b.lat)) * Math.sin(dLon / 2) ** 2;
+    return 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 6371;
+  };
+  return SURF_SPOTS.filter((d) => d.name !== excludeName)
+    .map((d) => ({ spot: d, km: dist(d) }))
+    .sort((a, b) => a.km - b.km)
+    .slice(0, Math.max(0, n));
+}
+
 export function nearbySurfSpots(lat: number, lon: number, n: number, excludeName?: string): SurfSpot[] {
   const R = (d: number) => (d * Math.PI) / 180;
   const dist = (b: SurfSpot) => {

@@ -6,13 +6,14 @@
 // friendly "coastal view" notice rather than an empty page.
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
-import { countryName, cityPath } from "@/lib/seo/place-format";
+import { countryName, cityPath, countrySlug } from "@/lib/seo/place-format";
+import { tstr } from "@/lib/i18n-server";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { topCitiesOf } from "@/lib/db/seo";
 import { citySecondaryIndexable, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getSurfCached } from "@/lib/seo/surf-cached";
-import { nearbySurfSpots } from "@/lib/seo/surf-spots";
+import { nearbySurfSpots, nearbySurfSpotsWithKm } from "@/lib/seo/surf-spots";
 import { slugify } from "@/lib/slug";
 import { hasSurfData } from "@/lib/seo/data-quality";
 import { compass, fmtNum } from "@/lib/units";
@@ -65,16 +66,34 @@ export async function SurfWeather({ city, lang, slug }: { city: City; lang: Page
           <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
             {ps(lang, "common.weatherForecast")}
           </Link>
-          {nearbySurfSpots(city.lat, city.lon, 3).map((sp) => (
-            <Link
-              key={sp.name}
-              href={`${prefix}/surf-spots/${slugify(sp.name)}`}
-              className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink"
-            >
-              {localizedCity(sp.name, lang)}
-            </Link>
-          ))}
+          {/* Two more exits that do not depend on the coast: this city's hourly page and its
+              country hub. On an inland page these are the only per-place links there can be. */}
+          <Link href={`${prefix}${cityPath(city)}/hourly`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+            {tstr(lang, "page.hourlyTitle")}
+          </Link>
+          <Link href={`${prefix}/country/${countrySlug(city.countryCode)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+            {country}
+          </Link>
         </div>
+        {/* The breaks themselves, as a LIST with distances rather than three bare chips. An inland
+            page is by definition a dead end for its own topic, so what it offers instead is the
+            whole content it has: naming the distance turns "try somewhere coastal" into a decision
+            the visitor can actually make, and six entries give Googlebot six ways onward instead of
+            three. Measured before this: 266 visible words on every inland city — Marburg, Berlin,
+            Munich, Vienna, Bern, Prague, Hamburg all rendered the identical stub. */}
+        <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+          {nearbySurfSpotsWithKm(city.lat, city.lon, 6).map(({ spot, km }) => (
+            <li key={spot.name}>
+              <Link
+                href={`${prefix}/surf-spots/${slugify(spot.name)}`}
+                className="inset-surface flex items-center justify-between gap-3 rounded-2xl px-4 py-2.5 text-sm text-ink-soft transition hover:text-ink"
+              >
+                <span className="min-w-0 truncate">{localizedCity(spot.name, lang)}</span>
+                <span className="tnum shrink-0 text-xs text-ink-dim">{fmtNum(Math.round(km), bcp, { maximumFractionDigits: 0 })} km</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     );
   }
