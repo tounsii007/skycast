@@ -55,7 +55,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "niseko": {
     en: "{name} sits under the cone of Mount Yotei on Hokkaido, where Siberian air crossing the Sea of Japan drops around 14 m of light, dry snow in an average season.",
     de: "{name} liegt auf Hokkaido unterhalb des Kegels des Yotei; sibirische Luft, die das Japanische Meer überquert, bringt hier in einer durchschnittlichen Saison rund 14 m leichten, trockenen Schnee.",
-    fr: "{name} se trouve sur Hokkaidō, au pied du cône du mont Yōtei ; l'air sibérien qui traverse la mer du Japon y dépose environ 14 m de neige légère et sèche en saison moyenne.",
+    fr: "{name} se trouve sur Hokkaidō, au pied du cône du mont Yōtei ; l'air sibérien qui traverse la mer du Japon y dépose environ 14 m de neige légère et sèche en saison moyenne.",
     es: "{name} se sitúa en Hokkaidō, al pie del cono del monte Yōtei; el aire siberiano que cruza el mar del Japón deja allí unos 14 m de nieve ligera y seca en una temporada media.",
     it: "{name} si trova a Hokkaidō, ai piedi del cono del monte Yōtei; l'aria siberiana che attraversa il mar del Giappone vi scarica circa 14 m di neve leggera e asciutta in una stagione media.",
     pt: "{name} fica em Hokkaido, ao pé do cone do monte Yōtei; o ar siberiano que atravessa o mar do Japão deixa ali cerca de 14 m de neve leve e seca numa época média.",
@@ -91,7 +91,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "queenstown-remarkables": {
     en: "{name} rises straight off Lake Wakatipu on New Zealand's South Island, a Southern Hemisphere resort whose season runs from June to October while the Alps are green.",
     de: "{name} steigt auf der Südinsel Neuseelands direkt vom Lake Wakatipu auf – ein Skigebiet der Südhalbkugel, dessen Saison von Juni bis Oktober läuft, während die Alpen grün sind.",
-    fr: "{name} s'élève directement au-dessus du lac Wakatipu, sur l'île du Sud néo-zélandaise : une station de l'hémisphère sud dont la saison court de juin à octobre, quand les Alpes sont vertes.",
+    fr: "{name} s'élève directement au-dessus du lac Wakatipu, sur l'île du Sud néo-zélandaise : une station de l'hémisphère sud dont la saison court de juin à octobre, quand les Alpes sont vertes.",
     es: "{name} se alza directamente sobre el lago Wakatipu, en la Isla Sur de Nueva Zelanda: una estación del hemisferio sur cuya temporada va de junio a octubre, cuando los Alpes están verdes.",
     it: "{name} si erge direttamente sul lago Wakatipu, nell'Isola del Sud neozelandese: una stazione dell'emisfero australe la cui stagione va da giugno a ottobre, quando le Alpi sono verdi.",
     pt: "{name} ergue-se diretamente sobre o lago Wakatipu, na Ilha do Sul da Nova Zelândia: uma estância do hemisfério sul cuja época decorre de junho a outubro, quando os Alpes estão verdes.",
@@ -127,7 +127,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "cortina-dampezzo": {
     en: "{name} lies in a broad bowl ringed by the pale limestone walls of the Dolomites, host of the 1956 Winter Olympics and again in 2026, with skiing spread across Tofana, Faloria and Cinque Torri.",
     de: "{name} liegt in einem weiten Talkessel, umringt von den hellen Kalkwänden der Dolomiten; Gastgeber der Winterspiele 1956 und erneut 2026, mit Skigebieten an Tofana, Faloria und Cinque Torri.",
-    fr: "{name} occupe une large cuvette cernée par les parois calcaires claires des Dolomites ; hôte des Jeux d'hiver de 1956 et de nouveau en 2026, avec un ski réparti entre Tofana, Faloria et Cinque Torri.",
+    fr: "{name} occupe une large cuvette cernée par les parois calcaires claires des Dolomites ; hôte des Jeux d'hiver de 1956 et de nouveau en 2026, avec un ski réparti entre Tofana, Faloria et Cinque Torri.",
     es: "{name} ocupa una amplia cubeta rodeada por las pálidas paredes calizas de los Dolomitas; sede de los Juegos de Invierno de 1956 y de nuevo en 2026, con esquí repartido entre Tofana, Faloria y Cinque Torri.",
     it: "{name} si adagia in un'ampia conca cinta dalle chiare pareti calcaree delle Dolomiti; sede dei Giochi invernali del 1956 e di nuovo nel 2026, con lo sci diviso tra Tofana, Faloria e Cinque Torri.",
     pt: "{name} ocupa uma bacia larga cercada pelas paredes calcárias claras das Dolomitas; anfitriã dos Jogos de Inverno de 1956 e de novo em 2026, com o esqui repartido por Tofana, Faloria e Cinque Torri.",
@@ -235,7 +235,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "chamonix": {
     en: "{name} lies in the valley beneath Mont Blanc, where the Aiguille du Midi cable car reaches 3,842 m and the Vallée Blanche glacier run drops more than 2,700 vertical metres back to town.",
     de: "{name} liegt im Tal unterhalb des Mont Blanc: Die Seilbahn auf die Aiguille du Midi erreicht 3.842 m, und die Gletscherabfahrt Vallée Blanche verliert auf dem Weg zurück ins Tal über 2.700 Höhenmeter.",
-    fr: "{name} s'étire dans la vallée au pied du mont Blanc : le téléphérique de l'Aiguille du Midi atteint 3 842 m et la descente glaciaire de la Vallée Blanche perd plus de 2 700 mètres de dénivelé jusqu'à la ville.",
+    fr: "{name} s'étire dans la vallée au pied du mont Blanc : le téléphérique de l'Aiguille du Midi atteint 3 842 m et la descente glaciaire de la Vallée Blanche perd plus de 2 700 mètres de dénivelé jusqu'à la ville.",
     es: "{name} se extiende en el valle al pie del Mont Blanc: el teleférico de la Aiguille du Midi alcanza los 3.842 m y el descenso glaciar del Vallée Blanche pierde más de 2.700 metros de desnivel hasta la localidad.",
     it: "{name} si stende nella valle ai piedi del Monte Bianco: la funivia dell'Aiguille du Midi tocca i 3.842 m e la discesa glaciale della Vallée Blanche perde oltre 2.700 metri di dislivello fino al paese.",
     pt: "{name} estende-se no vale aos pés do Monte Branco: o teleférico da Aiguille du Midi chega aos 3842 m e a descida glaciar do Vallée Blanche perde mais de 2700 metros de desnível até à vila.",

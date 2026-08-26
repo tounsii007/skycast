@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 // scripts/lib/wc-typography.mjs writes the house typographic rules down, but the only place
@@ -50,10 +50,13 @@ const QUOTE: Record<string, string> = {
 const PAIRS = ["„“", "„”", "“”", "«»", "「」"];
 
 function walk(dir: string, out: string[] = []): string[] {
-  for (const e of readdirSync(dir)) {
+  let entries: string[];
+  try { entries = readdirSync(dir); } catch { return out; }
+  for (const e of entries) {
     const p = join(dir, e);
     if (statSync(p).isDirectory()) walk(p, out);
-    else if (/\.tsx?$/.test(e) && !/\.test\./.test(e)) out.push(p.replace(/\\/g, "/"));
+    else if (/\.(tsx?|dart|mjs)$/.test(e) && !/\.test\./.test(e) && !/\.g\.dart$/.test(e))
+      out.push(p.replace(/\\/g, "/"));
   }
   return out;
 }
@@ -90,6 +93,24 @@ function stringEnd(src: string, open: number): number {
   return src.length;
 }
 
+/** Every string literal in `text` that is a VALUE, i.e. not followed by a colon.
+ *  Scanned, not matched: a regex loses phase on the first apostrophe inside a literal
+ *  ("il n'y a donc") and then reports the gap between two strings as if it were one. */
+function valueLiterals(text: string): string[] {
+  const out: string[] = [];
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c !== '"' && c !== "'" && c !== "`") continue;
+    const end = stringEnd(text, i);
+    const body = text.slice(i + 1, end - 1);
+    let j = end;
+    while (j < text.length && /\s/.test(text[j])) j++;
+    if (text[j] !== ":") out.push(body);
+    i = end - 1;
+  }
+  return out;
+}
+
 /** In a whole-language file only the value half of `"key": "value"` is that language. */
 function valuesOnly(text: string): string {
   return text.split("\n").map((l) => {
@@ -103,9 +124,10 @@ function valuesOnly(text: string): string {
 /** Every (language, text) segment a file carries — with the English key half stripped.
  *  A `de: { … }` block holds `"Jaws — Maui tow-in": "Jaws – Maui-Tow-in"`: English key,
  *  German value, two different dashes, and only the second one is German. */
-function segments(path: string, src: string): [string, string][] {
-  const whole = path.match(/(?:^|\/|-)([a-z]{2})\.tsx?$/);
-  if (whole && LANGS.has(whole[1])) return [[whole[1], valuesOnly(src)]];
+function segments(path: string, src: string, strip = true): [string, string][] {
+  const whole = path.match(/(?:^|\/|-)([a-z]{2})\.(?:tsx?|dart|mjs)$/);
+  const cut = (t: string) => (strip ? valuesOnly(t) : t);
+  if (whole && LANGS.has(whole[1])) return [[whole[1], cut(src)]];
   const out: [string, string][] = [];
   const re = /[\n{,]\s*(["']?)([a-z]{2})\1\s*:\s*/g;
   let m: RegExpExecArray | null;
@@ -113,15 +135,36 @@ function segments(path: string, src: string): [string, string][] {
     const lang = m[2];
     if (!LANGS.has(lang)) continue;
     const after = re.lastIndex, c = src[after];
-    if (c === "{") out.push([lang, valuesOnly(src.slice(after, blockEnd(src, after)))]);
+    if (c === "{") out.push([lang, cut(src.slice(after, blockEnd(src, after)))]);
     else if (c === '"' || c === "'" || c === "`") out.push([lang, src.slice(after, stringEnd(src, after))]);
   }
   return out;
 }
 
-const FILES = walk(LIB);
+// Die mobile App faellt unter dieselben Regeln, hat aber keinen eigenen Testlauf dafuer:
+// CI fuehrt `flutter analyze` und `flutter test` aus, und keines von beiden sieht
+// Typografie. Der Store-Eintrag ist ausgerechnet der Text, den Nutzer VOR der Installation
+// lesen — er trug 323 falsche Striche, bis das hier gemessen wurde. Fehlt das Verzeichnis
+// (Teil-Checkout), bleibt der Waechter auf der Web-Flaeche.
+const MOBILE = resolve(__dirname, "..", "..", "..", "..", "mobile");
+const FILES = [
+  ...walk(LIB),
+  ...walk(join(MOBILE, "lib", "core", "l10n")),
+  ...walk(join(MOBILE, "lib", "features", "ai", "domain")),
+  ...walk(join(MOBILE, "store")),
+];
 
 describe("localisation typography", () => {
+  // Ein Waechter, der nichts mehr liest, ist gruen und wertlos. Diese Zeile faellt aus,
+  // sobald der Dateilauf ins Leere greift — etwa weil ein Verzeichnis umzieht.
+  it("actually reads the corpus it claims to guard", () => {
+    expect(FILES.length).toBeGreaterThan(600);   // sind zurzeit 700
+    if (existsSync(join(MOBILE, "store"))) {
+      expect(FILES.some((f) => f.includes("/mobile/store/"))).toBe(true);
+      expect(FILES.some((f) => f.includes("/mobile/lib/core/l10n/"))).toBe(true);
+    }
+  });
+
   it("sets the parenthetical dash the way each language does", () => {
     const bad: string[] = [];
     for (const p of FILES) {
@@ -168,6 +211,34 @@ describe("localisation typography", () => {
       }
     }
     expect(bad.slice(0, 12).join("\n")).toBe("");
+  });
+
+  it("keeps the French protected space in front of ; : ? ! » and after «", () => {
+    // French sets a non-breaking space before the two-part punctuation marks and inside
+    // guillemets. The copilot tables have carried it at 100 % all along; the rest of the
+    // surface was at 88 % (721 : 99) until this was swept.
+    //
+    // FALLE: some sources write the space as the ESCAPE "\u00a0". Read raw, the character
+    // in front of the semicolon is then the digit 0 — the rule would fire and insert a
+    // SECOND space. The escapes are resolved before measuring.
+    // Measured on the string LITERALS, not on the raw segment: `{ clear: "dégagé" }` puts a
+    // structural colon right after the key, and a text-level rule would flag every one.
+    const OFFENDING = /[^\s\u00a0\u202f][ ]?[;?!»]|[^\s\u00a0\u202f][ ]?:(?![\d/])|«[ ][^\s\u00a0\u202f]/u;
+    const bad: string[] = [];
+    for (const p of FILES) {
+      const src = readFileSync(p, "utf8").split("\\u00a0").join("\u00a0").split("\\u202f").join("\u202f");
+      // RAW segment: valuesOnly() cuts each line at '": "' and leaves the quotes
+      // unbalanced, which throws the literal scanner out of phase. valueLiterals()
+      // does the key/value split itself.
+      for (const [lang, text] of segments(p, src, false)) {
+        if (lang !== "fr") continue;
+        for (const body of valueLiterals(text)) {
+          const m = OFFENDING.exec(body);
+          if (m) bad.push(`[fr] ${p.split("/").slice(-2).join("/")}: …${body.slice(Math.max(0, m.index - 40), m.index + 18).replace(/\s+/g, " ")}…`);
+        }
+      }
+    }
+    expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
   });
 
   it("has no Latin letter hiding inside a Cyrillic word", () => {

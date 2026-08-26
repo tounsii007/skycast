@@ -401,7 +401,7 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "{city} se trouve à {lat}, où l'écart entre le jour le plus long et le plus court atteint {swing} heures — la mesure la plus simple de la netteté avec laquelle l'année se découpe ici en saisons.",
       "À {lat}, le soleil de midi atteint {maxElev}° au-dessus de {city} au solstice de {solsticeMonth} et {eqElev}° à l'équinoxe\u00a0; c'est dans cette amplitude que s'inscrivent les chiffres mois par mois ci-dessous.",
       "L'année à {city} va de {maxDay} heures de jour à {minDay} — un écart de {swing} heures — et plus il est large, plus le choix du mois compte.",
-      "{city} est assez proche de l'équateur pour que la durée du jour n'y varie presque pas : environ {maxDay} heures toute l'année. Le choix du mois se joue donc sur la pluie et l'humidité, non sur la lumière.",
+      "{city} est assez proche de l'équateur pour que la durée du jour n'y varie presque pas : environ {maxDay} heures toute l'année. Le choix du mois se joue donc sur la pluie et l'humidité, non sur la lumière.",
     ],
     flood: [
       "Le système dans lequel s'inscrit {city}, c'est {belt}. Ce qu'un cours d'eau transporte ici est déterminé d'abord par ce système — le régime de pluies qui l'alimente — et seulement ensuite par le temps des derniers jours.",
@@ -438,7 +438,7 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Le temps passé dehors à {city} est borné par la lumière du jour avant de l'être par la météo. À {lat}, le jour le plus long dure {maxDay} heures et le plus court {minDay} — un écart de {swing} heures qui revient chaque année, quoi que dise la prévision.",
       "Le cadre dans lequel s'inscrit tout projet ici est fixe\u00a0: {city} se trouve à {lat}, la lumière utile va donc de {minDay} heures au jour le plus court de l'année à {maxDay} au plus long. Vers {solsticeMonth} la fenêtre est à son maximum, et c'est alors la prévision, non l'horloge, qui décide de la journée.",
       "À {lat}, la durée du jour à {city} varie de {swing} heures entre les deux extrémités de l'année — {minDay} à l'une, {maxDay} à l'autre. C'est la part d'un projet en plein air que personne n'a à prévoir\u00a0; tout le reste est la météo posée par-dessus.",
-      "À quelques degrés de l'équateur, la durée du jour à {city} ne bouge quasiment pas — environ {maxDay} heures, mois après mois. La saison ne pèse donc pas sur un projet en plein air : ce qui change ici, c'est la pluie et la chaleur, pas la lumière.",
+      "À quelques degrés de l'équateur, la durée du jour à {city} ne bouge quasiment pas — environ {maxDay} heures, mois après mois. La saison ne pèse donc pas sur un projet en plein air : ce qui change ici, c'est la pluie et la chaleur, pas la lumière.",
     ],
     tomorrow: [
       "Jusqu'où demain peut monter entre la nuit et l'après-midi tient d'abord à la hauteur du soleil, avant de tenir à la masse d'air\u00a0: à {lat}, le soleil de midi atteint {maxElev}° vers {solsticeMonth} et {eqElev}° aux équinoxes. Une journée claire en haut de cette plage chauffe bien plus fort qu'une journée claire en bas.",
@@ -449,12 +449,12 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Deux jours côte à côte occupent pratiquement le même point de l'année\u00a0: ce qui sépare samedi de dimanche à {city}, c'est donc la météo qui passe, pas la saison. Le cadre autour des deux\u00a0: {lat}, avec une durée du jour comprise entre {minDay} et {maxDay} heures sur l'année.",
       "Un week-end est le plus court intervalle sur lequel la saison reste pratiquement constante. À {lat}, la durée du jour à {city} varie de {swing} heures entre les deux extrémités de l'année, mais sur une seule paire de jours cette courbe bouge à peine — la différence entre les deux relève du temps qu'il fait, point.",
       "Les deux jours partagent le même réglage saisonnier. {city} se situe à {lat}, où le jour dure au plus {maxDay} heures et au moins {minDay}\u00a0; vers {solsticeMonth}, un week-end bénéficie de la plus large fenêtre de lumière de toute l'année.",
-      "À {lat}, la durée du jour à {city} ne change presque pas d'un bout à l'autre de l'année — environ {maxDay} heures. Sur un seul week-end, elle est fixe : ce qui sépare les deux jours tient au temps qu'il fait, et à rien d'autre.",
+      "À {lat}, la durée du jour à {city} ne change presque pas d'un bout à l'autre de l'année — environ {maxDay} heures. Sur un seul week-end, elle est fixe : ce qui sépare les deux jours tient au temps qu'il fait, et à rien d'autre.",
     ],
     faq: [
-      "Presque toutes les questions que l'on se pose sur le temps qu'il fait ici tiennent à un seul fait : {city} se trouve à {lat}, où le jour passe de {minDay} heures au cœur de l'hiver à {maxDay} au cœur de l'été. Cette amplitude est le cadre que chaque réponse ci-dessous vient remplir.",
-      "{city} se trouve à {lat}, dans {belt}. C'est cette circulation que décrivent les réponses ci-dessous : elle fixe la vitesse à laquelle le temps traverse la région, et avec elle l'échéance jusqu'à laquelle on peut encore le prévoir.",
-      "Les questions ci-dessous changent d'un jour à l'autre ; le cadre qui les entoure, non. Le soleil de midi culmine à {maxElev}° sur {city} et se tient à {eqElev}° aux équinoxes, pour une durée du jour comprise entre {minDay} et {maxDay} heures.",
+      "Presque toutes les questions que l'on se pose sur le temps qu'il fait ici tiennent à un seul fait : {city} se trouve à {lat}, où le jour passe de {minDay} heures au cœur de l'hiver à {maxDay} au cœur de l'été. Cette amplitude est le cadre que chaque réponse ci-dessous vient remplir.",
+      "{city} se trouve à {lat}, dans {belt}. C'est cette circulation que décrivent les réponses ci-dessous : elle fixe la vitesse à laquelle le temps traverse la région, et avec elle l'échéance jusqu'à laquelle on peut encore le prévoir.",
+      "Les questions ci-dessous changent d'un jour à l'autre ; le cadre qui les entoure, non. Le soleil de midi culmine à {maxElev}° sur {city} et se tient à {eqElev}° aux équinoxes, pour une durée du jour comprise entre {minDay} et {maxDay} heures.",
     ],
   },
   it: {

@@ -354,7 +354,7 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqWeatherToday: (c) => `Quel temps fait-il aujourd'hui à ${c}\u00a0?`,
     faqTempNow: (c) => `Quelle température fait-il à ${c} en ce moment\u00a0?`,
     faqRain: (c) => `Va-t-il pleuvoir aujourd'hui à ${c}\u00a0?`,
-    faqTempA: (c, t, cond, f) => `Il fait actuellement ${t} °C à ${c} — ${cond}${f != null ? `, ressenti ${f} °C` : ""}.`,
+    faqTempA: (c, t, cond, f) => `Il fait actuellement ${t} °C à ${c} — ${cond}${f != null ? `, ressenti ${f} °C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Il y a aujourd'hui ${p} % de risque de pluie à ${c} — mieux vaut prévoir un parapluie.` : `La pluie est peu probable à ${c} aujourd'hui\u00a0: la probabilité de précipitations n'est que de ${p} %, le temps devrait rester sec.`),
     faqTodayA: (c, cond, tmin, tmax, p) => `Aujourd'hui à ${c}\u00a0: ${cond}, avec des températures entre ${tmin} et ${tmax} °C et ${p} % de probabilité de précipitations. La bande horaire ci-dessus montre à quel moment de la journée se placent la chaleur et les éventuelles averses, ce qui compte souvent plus que l'amplitude quotidienne seule.`,
     faqTomorrowQ: (c) => `Quel temps fera-t-il demain à ${c}\u00a0?`,

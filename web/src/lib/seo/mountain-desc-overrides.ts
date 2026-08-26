@@ -11,7 +11,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "gasherbrum-i": {
     en: "{name} rises to 8,080 m in the Karakoram of Pakistan, one of the fourteen eight-thousanders and, after K2, the range's second-highest peak. Also known as Hidden Peak, it sits deep among the Gasherbrum glaciers.",
     de: "{name} erhebt sich auf 8.080 m im Karakorum in Pakistan und ist einer der vierzehn Achttausender sowie nach dem K2 der zweithöchste Gipfel des Gebirges. Auch Hidden Peak genannt, liegt er tief zwischen den Gasherbrum-Gletschern.",
-    fr: "{name} culmine à 8 080 m dans le Karakoram, au Pakistan, et compte parmi les quatorze sommets de plus de huit mille mètres ; après le K2, c'est le deuxième plus haut sommet du massif. Également appelé Hidden Peak, il se dresse au cœur des glaciers du Gasherbrum.",
+    fr: "{name} culmine à 8 080 m dans le Karakoram, au Pakistan, et compte parmi les quatorze sommets de plus de huit mille mètres ; après le K2, c'est le deuxième plus haut sommet du massif. Également appelé Hidden Peak, il se dresse au cœur des glaciers du Gasherbrum.",
     es: "{name} se eleva hasta los 8.080 m en el Karakoram de Pakistán y es uno de los catorce ochomiles; después del K2, es la segunda cumbre más alta de la cordillera. Conocido también como Hidden Peak, se alza en lo más profundo de los glaciares del Gasherbrum.",
     it: "{name} si eleva a 8.080 m nel Karakoram, in Pakistan, ed è uno dei quattordici ottomila; dopo il K2, è la seconda vetta più alta della catena. Noto anche come Hidden Peak, sorge nel cuore dei ghiacciai del Gasherbrum.",
     pt: "{name} eleva-se a 8.080 m no Karakoram, no Paquistão, e é um dos catorze oito mil; depois do K2, é o segundo cume mais alto da cordilheira. Também conhecido como Hidden Peak, ergue-se no coração dos glaciares do Gasherbrum.",
@@ -47,7 +47,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "broad-peak": {
     en: "At 8,051 m, {name} is the twelfth-highest mountain on Earth, standing in the Karakoram close to K2 above the Concordia glacier junction in Pakistan. Its long, broad summit ridge gives the peak its name.",
     de: "Mit 8.051 m ist {name} der zwölfthöchste Berg der Erde und steht im Karakorum nahe dem K2 oberhalb des Gletscherknotens Concordia in Pakistan. Sein langer, breiter Gipfelgrat gab dem Berg seinen Namen.",
-    fr: "Avec ses 8 051 m, {name} est la douzième plus haute montagne de la Terre ; il se dresse dans le Karakoram, tout près du K2, au-dessus de la confluence glaciaire de Concordia, au Pakistan. Sa longue et large arête sommitale lui a donné son nom.",
+    fr: "Avec ses 8 051 m, {name} est la douzième plus haute montagne de la Terre ; il se dresse dans le Karakoram, tout près du K2, au-dessus de la confluence glaciaire de Concordia, au Pakistan. Sa longue et large arête sommitale lui a donné son nom.",
     es: "Con 8.051 m, {name} es la duodécima montaña más alta de la Tierra y se levanta en el Karakoram, muy cerca del K2, sobre la confluencia glaciar de Concordia, en Pakistán. Su larga y ancha arista cimera le da nombre.",
     it: "Con i suoi 8.051 m, {name} è la dodicesima montagna più alta della Terra e sorge nel Karakoram, vicinissimo al K2, sopra la confluenza glaciale di Concordia, in Pakistan. La lunga e ampia cresta sommitale dà il nome alla vetta.",
     pt: "Com 8.051 m, {name} é a décima segunda montanha mais alta da Terra e ergue-se no Karakoram, bem perto do K2, acima da confluência glaciar de Concordia, no Paquistão. A sua longa e larga crista cimeira dá nome ao pico.",
@@ -299,7 +299,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "dhaulagiri-ii": {
     en: "{name} stands 7,751 m high in the Dhaulagiri massif of the Nepalese Himalaya, the second summit of the range west of the deep Kali Gandaki gorge, with a prominence of nearly 2,400 m.",
     de: "{name} ist 7.751 m hoch im Dhaulagiri-Massiv des nepalesischen Himalaya, der zweite Gipfel der Kette westlich der tiefen Kali-Gandaki-Schlucht, mit einer Schartenhöhe von fast 2.400 m.",
-    fr: "{name} atteint 7 751 m dans le massif du Dhaulagiri, dans l'Himalaya népalais ; c'est le deuxième sommet de la chaîne à l'ouest des profondes gorges de la Kali Gandaki, avec une proéminence de près de 2 400 m.",
+    fr: "{name} atteint 7 751 m dans le massif du Dhaulagiri, dans l'Himalaya népalais ; c'est le deuxième sommet de la chaîne à l'ouest des profondes gorges de la Kali Gandaki, avec une proéminence de près de 2 400 m.",
     es: "{name} mide 7.751 m en el macizo del Dhaulagiri, en el Himalaya nepalí; es la segunda cumbre de la cadena al oeste del profundo desfiladero del Kali Gandaki, con una prominencia de casi 2.400 m.",
     it: "{name} è alto 7.751 m nel massiccio del Dhaulagiri, nell'Himalaya nepalese; è la seconda vetta della catena a ovest della profonda gola del Kali Gandaki, con una prominenza di quasi 2.400 m.",
     pt: "{name} tem 7.751 m no maciço do Dhaulagiri, nos Himalaias nepaleses; é o segundo cume da cadeia a oeste do profundo desfiladeiro do Kali Gandaki, com uma proeminência de quase 2.400 m.",
@@ -911,7 +911,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "nanda-devi-east": {
     en: "{name} is the 7,434 m eastern summit of the Nanda Devi twin-peak massif in the Garhwal Himalaya of Uttarakhand, India, rising on the rim of the remote Nanda Devi Sanctuary.",
     de: "{name} ist mit 7.434 m der östliche Gipfel des Nanda-Devi-Doppelmassivs im Garhwal-Himalaya von Uttarakhand, Indien, und erhebt sich am Rand des abgelegenen Nanda-Devi-Heiligtums.",
-    fr: "{name} est le sommet oriental, haut de 7 434 m, du massif à double cime du Nanda Devi, dans l'Himalaya du Garhwal, en Uttarakhand, en Inde ; il se dresse sur le pourtour du sanctuaire isolé du Nanda Devi.",
+    fr: "{name} est le sommet oriental, haut de 7 434 m, du massif à double cime du Nanda Devi, dans l'Himalaya du Garhwal, en Uttarakhand, en Inde ; il se dresse sur le pourtour du sanctuaire isolé du Nanda Devi.",
     es: "{name} es la cumbre oriental, de 7.434 m, del macizo de doble cima del Nanda Devi, en el Himalaya de Garhwal, en Uttarakhand, India, y se alza en el borde del remoto Santuario del Nanda Devi.",
     it: "{name} è la cima orientale, alta 7.434 m, del massiccio a doppia vetta del Nanda Devi, nell'Himalaya del Garhwal, in Uttarakhand, India, e si erge sul bordo del remoto Santuario del Nanda Devi.",
     pt: "{name} é o cume oriental, de 7.434 m, do maciço de dupla cimeira do Nanda Devi, no Himalaia de Garhwal, em Uttarakhand, Índia, erguendo-se na orla do remoto Santuário do Nanda Devi.",
@@ -1019,7 +1019,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "momhil-sar": {
     en: "{name} rises to 7,414 m in the Hispar Muztagh of the Pakistani Karakoram, a glaciated peak above the Momhil and Hispar glaciers north of the Hunza valley.",
     de: "{name} erhebt sich auf 7.414 m im Hispar Muztagh des pakistanischen Karakorum, ein vergletscherter Gipfel über den Gletschern von Momhil und Hispar nördlich des Hunza-Tals.",
-    fr: "{name} s'élève à 7 414 m dans le Hispar Muztagh du Karakoram pakistanais ; ce sommet englacé domine les glaciers de Momhil et de Hispar, au nord de la vallée de Hunza.",
+    fr: "{name} s'élève à 7 414 m dans le Hispar Muztagh du Karakoram pakistanais ; ce sommet englacé domine les glaciers de Momhil et de Hispar, au nord de la vallée de Hunza.",
     es: "{name} se eleva hasta los 7.414 m en el Hispar Muztagh del Karakórum pakistaní; esta cumbre glaciada domina los glaciares de Momhil e Hispar, al norte del valle de Hunza.",
     it: "{name} si eleva a 7.414 m nell'Hispar Muztagh del Karakorum pakistano; questa vetta glaciale domina i ghiacciai del Momhil e dell'Hispar, a nord della valle di Hunza.",
     pt: "{name} eleva-se a 7.414 m no Hispar Muztagh do Karakorum paquistanês; este cume glaciado domina os glaciares de Momhil e Hispar, a norte do vale de Hunza.",
@@ -1091,7 +1091,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "haramosh": {
     en: "{name} stands 7,409 m high east of Gilgit in the Pakistani Karakoram, a steeply glaciated peak rising more than 2,200 m above its surroundings near the Indus river.",
     de: "{name} ist 7.409 m hoch östlich von Gilgit im pakistanischen Karakorum, ein steil vergletscherter Gipfel, der sich mehr als 2.200 m über seine Umgebung nahe dem Indus erhebt.",
-    fr: "{name} s'élève à 7 409 m à l'est de Gilgit, dans le Karakoram pakistanais ; ce sommet aux pentes fortement englacées domine de plus de 2 200 m les environs, près du fleuve Indus.",
+    fr: "{name} s'élève à 7 409 m à l'est de Gilgit, dans le Karakoram pakistanais ; ce sommet aux pentes fortement englacées domine de plus de 2 200 m les environs, près du fleuve Indus.",
     es: "{name} se alza a 7.409 m al este de Gilgit, en el Karakórum pakistaní; es una cumbre intensamente glaciada que se eleva más de 2.200 m sobre su entorno, cerca del río Indo.",
     it: "{name} si erge a 7.409 m a est di Gilgit, nel Karakorum pakistano; è una vetta fortemente glaciata che si innalza per oltre 2.200 m sui dintorni, presso il fiume Indo.",
     pt: "{name} eleva-se a 7.409 m a leste de Gilgit, no Karakorum paquistanês; é um cume fortemente glaciado que se ergue mais de 2.200 m acima dos arredores, junto ao rio Indo.",
@@ -1127,7 +1127,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "istor-o-nal": {
     en: "One of the highest peaks of the Hindu Kush, {name} reaches 7,403 m in the Chitral district of Pakistan, a broad massif of several summits close to Tirich Mir.",
     de: "Als einer der höchsten Gipfel des Hindukusch erreicht {name} 7.403 m im Distrikt Chitral in Pakistan, ein breites Massiv aus mehreren Gipfeln nahe dem Tirich Mir.",
-    fr: "L'un des plus hauts sommets de l'Hindou Kouch, {name} atteint 7 403 m dans le district de Chitral, au Pakistan ; c'est un vaste massif à plusieurs cimes, proche du Tirich Mir.",
+    fr: "L'un des plus hauts sommets de l'Hindou Kouch, {name} atteint 7 403 m dans le district de Chitral, au Pakistan ; c'est un vaste massif à plusieurs cimes, proche du Tirich Mir.",
     es: "Una de las cumbres más altas del Hindú Kush, {name} alcanza los 7.403 m en el distrito de Chitral, en Pakistán; es un amplio macizo de varias cimas, próximo al Tirich Mir.",
     it: "Una delle cime più alte dell'Hindu Kush, {name} raggiunge i 7.403 m nel distretto di Chitral, in Pakistan; è un ampio massiccio dalle diverse vette, vicino al Tirich Mir.",
     pt: "Um dos cumes mais altos do Hindu Kush, {name} atinge 7.403 m no distrito de Chitral, no Paquistão; é um vasto maciço de várias cimeiras, próximo do Tirich Mir.",
@@ -1163,7 +1163,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "ghent-kangri": {
     en: "{name} reaches 7,401 m in the Saltoro Mountains of the eastern Karakoram, a glaciated peak in the disputed region near the Siachen Glacier.",
     de: "{name} erreicht 7.401 m in den Saltoro-Bergen des östlichen Karakorum, ein vergletscherter Gipfel in der umstrittenen Region nahe dem Siachen-Gletscher.",
-    fr: "{name} atteint 7 401 m dans les monts Saltoro, dans le Karakoram oriental ; ce sommet englacé se dresse dans la région disputée proche du glacier de Siachen.",
+    fr: "{name} atteint 7 401 m dans les monts Saltoro, dans le Karakoram oriental ; ce sommet englacé se dresse dans la région disputée proche du glacier de Siachen.",
     es: "{name} alcanza los 7.401 m en los montes Saltoro del Karakórum oriental; es una cumbre glaciada situada en la disputada región cercana al glaciar de Siachen.",
     it: "{name} raggiunge i 7.401 m nei monti Saltoro del Karakorum orientale; è una vetta glaciale situata nella contesa regione vicina al ghiacciaio del Siachen.",
     pt: "{name} atinge 7.401 m nos montes Saltoro do Karakorum oriental; é um cume glaciado situado na disputada região próxima do glaciar de Siachen.",
@@ -1235,7 +1235,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "sherpi-kangri": {
     en: "{name} reaches 7,380 m in the Saltoro Mountains of the eastern Karakoram, a remote glaciated peak on the ridges west of the Siachen Glacier.",
     de: "{name} erreicht 7.380 m in den Saltoro-Bergen des östlichen Karakorum, ein abgelegener vergletscherter Gipfel auf den Graten westlich des Siachen-Gletschers.",
-    fr: "{name} atteint 7 380 m dans les monts Saltoro, dans le Karakoram oriental ; c'est un sommet englacé et isolé, situé sur les arêtes à l'ouest du glacier de Siachen.",
+    fr: "{name} atteint 7 380 m dans les monts Saltoro, dans le Karakoram oriental ; c'est un sommet englacé et isolé, situé sur les arêtes à l'ouest du glacier de Siachen.",
     es: "{name} alcanza los 7.380 m en los montes Saltoro del Karakórum oriental; es una remota cumbre glaciada situada en las aristas al oeste del glaciar de Siachen.",
     it: "{name} raggiunge i 7.380 m nei monti Saltoro del Karakorum orientale; è una remota vetta glaciale posta sulle creste a ovest del ghiacciaio del Siachen.",
     pt: "{name} atinge 7.380 m nos montes Saltoro do Karakorum oriental; é um remoto cume glaciado situado nas cristas a oeste do glaciar de Siachen.",
@@ -1271,7 +1271,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "churen-himal": {
     en: "{name} rises to 7,371 m in the Dhaulagiri Himal of western Nepal, a cluster of summits set among the icefields west of Dhaulagiri itself.",
     de: "{name} erhebt sich auf 7.371 m im Dhaulagiri Himal im Westen Nepals, eine Ansammlung von Gipfeln inmitten der Eisfelder westlich des Dhaulagiri selbst.",
-    fr: "{name} s'élève à 7 371 m dans le Dhaulagiri Himal, dans l'ouest du Népal ; c'est un groupe de sommets niché parmi les champs de glace à l'ouest du Dhaulagiri lui-même.",
+    fr: "{name} s'élève à 7 371 m dans le Dhaulagiri Himal, dans l'ouest du Népal ; c'est un groupe de sommets niché parmi les champs de glace à l'ouest du Dhaulagiri lui-même.",
     es: "{name} se eleva hasta los 7.371 m en el Dhaulagiri Himal, en el oeste de Nepal; es un grupo de cumbres enclavado entre los campos de hielo al oeste del propio Dhaulagiri.",
     it: "{name} si eleva a 7.371 m nel Dhaulagiri Himal, nel Nepal occidentale; è un insieme di cime incastonato tra i campi di ghiaccio a ovest dello stesso Dhaulagiri.",
     pt: "{name} eleva-se a 7.371 m no Dhaulagiri Himal, no oeste do Nepal; é um conjunto de cumes encaixado entre os campos de gelo a oeste do próprio Dhaulagiri.",
@@ -1307,7 +1307,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "labuche-kang": {
     en: "{name} reaches 7,367 m in Tibet, China, the high point of its own compact range and, with a prominence of nearly 2,000 m, one of the more isolated seven-thousanders of the Himalaya.",
     de: "{name} erreicht 7.367 m in Tibet, China, und ist der höchste Punkt seiner eigenen kompakten Kette; mit einer Schartenhöhe von fast 2.000 m zählt er zu den isolierteren Siebentausendern des Himalaya.",
-    fr: "{name} atteint 7 367 m au Tibet, en Chine ; point culminant de sa propre chaîne compacte, il figure, avec une proéminence de près de 2 000 m, parmi les sept mille les plus isolés de l'Himalaya.",
+    fr: "{name} atteint 7 367 m au Tibet, en Chine ; point culminant de sa propre chaîne compacte, il figure, avec une proéminence de près de 2 000 m, parmi les sept mille les plus isolés de l'Himalaya.",
     es: "{name} alcanza los 7.367 m en el Tíbet, China; punto culminante de su propia y compacta cordillera, con una prominencia de casi 2.000 m figura entre los sietemiles más aislados del Himalaya.",
     it: "{name} raggiunge i 7.367 m in Tibet, Cina; punto più alto della propria compatta catena, con una prominenza di quasi 2.000 m è uno dei settemila più isolati dell'Himalaya.",
     pt: "{name} atinge 7.367 m no Tibete, China; ponto culminante da sua própria e compacta cadeia, com uma proeminência de quase 2.000 m figura entre os sete mil mais isolados do Himalaia.",
@@ -1415,7 +1415,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "gimmigela-chuli": {
     en: "Known as The Twins, {name} reaches 7,350 m immediately north of Kangchenjunga on the Nepal-India border, a pair of icy summits linked by a high saddle.",
     de: "Als The Twins bekannt, erreicht {name} 7.350 m unmittelbar nördlich des Kangchendzönga auf der Grenze zwischen Nepal und Indien, ein Paar eisiger Gipfel, die ein hoher Sattel verbindet.",
-    fr: "Connu sous le nom de The Twins, {name} atteint 7 350 m immédiatement au nord du Kangchenjunga, sur la frontière Népal-Inde ; il s'agit de deux sommets glacés reliés par un haut col.",
+    fr: "Connu sous le nom de The Twins, {name} atteint 7 350 m immédiatement au nord du Kangchenjunga, sur la frontière Népal-Inde ; il s'agit de deux sommets glacés reliés par un haut col.",
     es: "Conocido como The Twins, {name} alcanza los 7.350 m inmediatamente al norte del Kangchenjunga, en la frontera Nepal-India; se trata de un par de cumbres heladas unidas por un alto collado.",
     it: "Note come The Twins, {name} raggiunge i 7.350 m immediatamente a nord del Kangchenjunga, sul confine Nepal-India; si tratta di due cime ghiacciate collegate da un'alta sella.",
     pt: "Conhecido como The Twins, {name} atinge 7.350 m imediatamente a norte do Kangchenjunga, na fronteira Nepal-Índia; trata-se de dois cumes gelados ligados por um alto colo.",
@@ -1451,7 +1451,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "saraghrar": {
     en: "{name} is a vast massif reaching 7,338 m in the Hindu Kush of Chitral, Pakistan, its many summits spread across a broad plateau of glaciers and rock towers.",
     de: "{name} ist ein weitläufiges Massiv, das 7.338 m im Hindukusch von Chitral, Pakistan, erreicht; seine zahlreichen Gipfel verteilen sich über ein breites Plateau aus Gletschern und Felstürmen.",
-    fr: "{name} est un vaste massif atteignant 7 338 m dans l'Hindou Kouch de Chitral, au Pakistan ; ses nombreux sommets se répartissent sur un large plateau de glaciers et de tours rocheuses.",
+    fr: "{name} est un vaste massif atteignant 7 338 m dans l'Hindou Kouch de Chitral, au Pakistan ; ses nombreux sommets se répartissent sur un large plateau de glaciers et de tours rocheuses.",
     es: "{name} es un vasto macizo que alcanza los 7.338 m en el Hindú Kush de Chitral, Pakistán; sus numerosas cumbres se reparten sobre una amplia meseta de glaciares y torres de roca.",
     it: "{name} è un vasto massiccio che raggiunge i 7.338 m nell'Hindu Kush di Chitral, in Pakistan; le sue numerose vette si distribuiscono su un ampio altopiano di ghiacciai e torri di roccia.",
     pt: "{name} é um vasto maciço que atinge 7.338 m no Hindu Kush de Chitral, no Paquistão; os seus numerosos cumes distribuem-se por um amplo planalto de glaciares e torres de rocha.",
@@ -1487,7 +1487,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "bojohagur-duanasir": {
     en: "{name} rises to 7,329 m in the Batura Muztagh of the Pakistani Karakoram, a steep peak standing beside Ultar Sar directly above the Hunza valley.",
     de: "{name} erhebt sich auf 7.329 m im Batura Muztagh des pakistanischen Karakorum, ein steiler Gipfel neben dem Ultar Sar direkt über dem Hunza-Tal.",
-    fr: "{name} s'élève à 7 329 m dans le Batura Muztagh du Karakoram pakistanais ; ce sommet abrupt se dresse aux côtés de l'Ultar Sar, directement au-dessus de la vallée de Hunza.",
+    fr: "{name} s'élève à 7 329 m dans le Batura Muztagh du Karakoram pakistanais ; ce sommet abrupt se dresse aux côtés de l'Ultar Sar, directement au-dessus de la vallée de Hunza.",
     es: "{name} se eleva hasta los 7.329 m en el Batura Muztagh del Karakórum pakistaní; es una empinada cumbre que se alza junto al Ultar Sar, directamente sobre el valle de Hunza.",
     it: "{name} si eleva a 7.329 m nel Batura Muztagh del Karakorum pakistano; è una ripida vetta che sorge accanto all'Ultar Sar, direttamente sopra la valle di Hunza.",
     pt: "{name} eleva-se a 7.329 m no Batura Muztagh do Karakorum paquistanês; é um cume íngreme que se ergue ao lado do Ultar Sar, diretamente sobre o vale de Hunza.",
@@ -1523,7 +1523,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "baltoro-kangri": {
     en: "Also called the Golden Throne, {name} reaches 7,312 m southeast of Concordia in the Pakistani Karakoram, a broad snowy massif near Chogolisa at the head of the Baltoro glacier.",
     de: "Auch Golden Throne genannt, erreicht {name} 7.312 m südöstlich von Concordia im pakistanischen Karakorum, ein breites, verschneites Massiv nahe der Chogolisa am oberen Ende des Baltoro-Gletschers.",
-    fr: "Également appelé Golden Throne, {name} atteint 7 312 m au sud-est de Concordia, dans le Karakoram pakistanais ; c'est un vaste massif enneigé, proche du Chogolisa, à la naissance du glacier du Baltoro.",
+    fr: "Également appelé Golden Throne, {name} atteint 7 312 m au sud-est de Concordia, dans le Karakoram pakistanais ; c'est un vaste massif enneigé, proche du Chogolisa, à la naissance du glacier du Baltoro.",
     es: "Llamado también Golden Throne, {name} alcanza los 7.312 m al sureste de Concordia, en el Karakórum pakistaní; es un amplio macizo nevado próximo al Chogolisa, en la cabecera del glaciar del Baltoro.",
     it: "Chiamato anche Golden Throne, {name} raggiunge i 7.312 m a sud-est di Concordia, nel Karakorum pakistano; è un ampio massiccio innevato vicino al Chogolisa, alla testata del ghiacciaio del Baltoro.",
     pt: "Também chamado Golden Throne, {name} atinge 7.312 m a sudeste de Concordia, no Karakorum paquistanês; é um amplo maciço nevado próximo do Chogolisa, na cabeceira do glaciar do Baltoro.",
@@ -1559,7 +1559,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "gyala-peri": {
     en: "{name} rises to 7,294 m in southeastern Tibet, China, at the northern end of the great bend of the Yarlung Tsangpo, facing Namcha Barwa across the gorge with a prominence of nearly 2,950 m.",
     de: "{name} erhebt sich auf 7.294 m im Südosten Tibets, China, am Nordende der großen Schleife des Yarlung Tsangpo, dem Namcha Barwa jenseits der Schlucht gegenüber, mit einer Schartenhöhe von fast 2.950 m.",
-    fr: "{name} s'élève à 7 294 m dans le sud-est du Tibet, en Chine, à l'extrémité nord de la grande boucle du Yarlung Tsangpo ; il fait face au Namcha Barwa par-delà les gorges et présente une proéminence de près de 2 950 m.",
+    fr: "{name} s'élève à 7 294 m dans le sud-est du Tibet, en Chine, à l'extrémité nord de la grande boucle du Yarlung Tsangpo ; il fait face au Namcha Barwa par-delà les gorges et présente une proéminence de près de 2 950 m.",
     es: "{name} se eleva hasta los 7.294 m en el sureste del Tíbet, China, en el extremo norte del gran meandro del Yarlung Tsangpo; se enfrenta al Namcha Barwa a través del desfiladero y presenta una prominencia de casi 2.950 m.",
     it: "{name} si eleva a 7.294 m nel Tibet sud-orientale, in Cina, all'estremità settentrionale della grande ansa dello Yarlung Tsangpo; fronteggia il Namcha Barwa oltre la gola e presenta una prominenza di quasi 2.950 m.",
     pt: "{name} eleva-se a 7.294 m no sudeste do Tibete, China, no extremo norte da grande curva do Yarlung Tsangpo; fica frente ao Namcha Barwa do outro lado da garganta e apresenta uma proeminência de quase 2.950 m.",
@@ -1595,7 +1595,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "porong-ri": {
     en: "{name} reaches 7,292 m in the Langtang Himal of Tibet, China, a glaciated peak on the northern flank of the Shishapangma massif.",
     de: "{name} erreicht 7.292 m im Langtang Himal in Tibet, China, ein vergletscherter Gipfel an der Nordflanke des Shishapangma-Massivs.",
-    fr: "{name} atteint 7 292 m dans le Langtang Himal, au Tibet, en Chine ; ce sommet englacé se dresse sur le flanc nord du massif du Shishapangma.",
+    fr: "{name} atteint 7 292 m dans le Langtang Himal, au Tibet, en Chine ; ce sommet englacé se dresse sur le flanc nord du massif du Shishapangma.",
     es: "{name} alcanza los 7.292 m en el Langtang Himal del Tíbet, China; es una cumbre glaciada situada en el flanco norte del macizo del Shishapangma.",
     it: "{name} raggiunge i 7.292 m nel Langtang Himal del Tibet, Cina; è una vetta glaciale posta sul versante settentrionale del massiccio dello Shishapangma.",
     pt: "{name} atinge 7.292 m no Langtang Himal do Tibete, China; é um cume glaciado situado no flanco norte do maciço do Shishapangma.",
@@ -1631,7 +1631,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "muztagh-tower": {
     en: "{name} rises to 7,284 m near the Baltoro glacier in the Pakistani Karakoram, a sheer rock tower long thought unclimbable until it was finally scaled in 1956.",
     de: "{name} erhebt sich auf 7.284 m nahe dem Baltoro-Gletscher im pakistanischen Karakorum, ein schroffer Felsturm, der lange als unbesteigbar galt, bis er 1956 schließlich bezwungen wurde.",
-    fr: "{name} s'élève à 7 284 m près du glacier du Baltoro, dans le Karakoram pakistanais ; cette tour rocheuse vertigineuse fut longtemps jugée inaccessible avant d'être enfin gravie en 1956.",
+    fr: "{name} s'élève à 7 284 m près du glacier du Baltoro, dans le Karakoram pakistanais ; cette tour rocheuse vertigineuse fut longtemps jugée inaccessible avant d'être enfin gravie en 1956.",
     es: "{name} se eleva hasta los 7.284 m cerca del glaciar del Baltoro, en el Karakórum pakistaní; esta escarpada torre de roca se consideró durante mucho tiempo inescalable, hasta que finalmente fue conquistada en 1956.",
     it: "{name} si eleva a 7.284 m presso il ghiacciaio del Baltoro, nel Karakorum pakistano; questa scoscesa torre di roccia fu a lungo ritenuta inscalabile, finché non venne infine conquistata nel 1956.",
     pt: "{name} eleva-se a 7.284 m junto ao glaciar do Baltoro, no Karakorum paquistanês; esta escarpada torre de rocha foi durante muito tempo considerada inescalável, até ser finalmente conquistada em 1956.",
@@ -2027,7 +2027,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "masang-gang": {
     en: "{name} rises to 7,194 m in the Lunana region of northern Bhutan, one of the highest summits of the Bhutanese Himalaya, standing among glaciers near the Tibetan border.",
     de: "{name} erhebt sich auf 7.194 m in der Region Lunana im Norden Bhutans, einer der höchsten Gipfel des bhutanischen Himalaya, inmitten von Gletschern nahe der tibetischen Grenze.",
-    fr: "{name} s'élève à 7 194 m dans la région de Lunana, au nord du Bhoutan; l'un des plus hauts sommets de l'Himalaya bhoutanais, il se dresse au milieu des glaciers près de la frontière tibétaine.",
+    fr: "{name} s'élève à 7 194 m dans la région de Lunana, au nord du Bhoutan ; l'un des plus hauts sommets de l'Himalaya bhoutanais, il se dresse au milieu des glaciers près de la frontière tibétaine.",
     es: "{name} se eleva hasta los 7.194 m en la región de Lunana, al norte de Bután; una de las mayores cumbres del Himalaya butanés, se alza entre glaciares cerca de la frontera tibetana.",
     it: "{name} si innalza fino a 7.194 m nella regione del Lunana, nel nord del Bhutan; una delle vette più alte dell'Himalaya bhutanese, si erge tra i ghiacciai presso il confine tibetano.",
     pt: "{name} eleva-se a 7.194 m na região de Lunana, no norte do Butão; um dos cumes mais altos do Himalaia butanês, ergue-se entre glaciares junto à fronteira tibetana.",
@@ -2603,7 +2603,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "kun": {
     en: "{name} rises to 7,077 m in the Zanskar Range of Ladakh, India, one of the two main summits of the Nun Kun massif above the Suru valley in the western Himalaya.",
     de: "{name} erhebt sich auf 7.077 m in der Zanskar-Kette von Ladakh, Indien, einer der beiden Hauptgipfel des Nun-Kun-Massivs über dem Suru-Tal im westlichen Himalaya.",
-    fr: "{name} culmine à 7 077 m dans la chaîne du Zanskar, au Ladakh, en Inde ; c'est l'un des deux sommets principaux du massif du Nun Kun, dominant la vallée de la Suru dans l'Himalaya occidental.",
+    fr: "{name} culmine à 7 077 m dans la chaîne du Zanskar, au Ladakh, en Inde ; c'est l'un des deux sommets principaux du massif du Nun Kun, dominant la vallée de la Suru dans l'Himalaya occidental.",
     es: "{name} se alza hasta los 7.077 m en la cordillera del Zanskar, en Ladakh, India, y es una de las dos cumbres principales del macizo del Nun Kun, sobre el valle del Suru, en el Himalaya occidental.",
     it: "{name} si innalza a 7.077 m nella catena dello Zanskar, in Ladakh, India, ed è una delle due cime principali del massiccio del Nun Kun, sopra la valle del Suru, nell'Himalaya occidentale.",
     pt: "{name} eleva-se a 7.077 m na cordilheira do Zanskar, em Ladakh, Índia, sendo um dos dois cumes principais do maciço do Nun Kun, acima do vale do Suru, no Himalaia ocidental.",
@@ -2675,7 +2675,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "dunagiri": {
     en: "{name} stands 7,066 m high in the Garhwal Himalaya of Uttarakhand, India, a steep peak on the northwestern approaches to the Nanda Devi Sanctuary.",
     de: "{name} ist 7.066 m hoch im Garhwal-Himalaya von Uttarakhand, Indien, ein steiler Gipfel an den nordwestlichen Zugängen zum Nanda-Devi-Heiligtum.",
-    fr: "{name} s'élève à 7 066 m dans l'Himalaya du Garhwal, dans l'Uttarakhand, en Inde ; c'est un sommet escarpé situé sur les abords nord-ouest du sanctuaire de la Nanda Devi.",
+    fr: "{name} s'élève à 7 066 m dans l'Himalaya du Garhwal, dans l'Uttarakhand, en Inde ; c'est un sommet escarpé situé sur les abords nord-ouest du sanctuaire de la Nanda Devi.",
     es: "{name} se eleva 7.066 m en el Himalaya de Garhwal, en Uttarakhand, India; es un pico escarpado en las estribaciones noroccidentales del santuario de Nanda Devi.",
     it: "{name} si erge a 7.066 m nell'Himalaya del Garhwal, nell'Uttarakhand, India; è una cima ripida sulle propaggini nord-occidentali del santuario del Nanda Devi.",
     pt: "{name} ergue-se a 7.066 m no Himalaia de Garhwal, em Uttarakhand, Índia; é um pico íngreme nas abordagens noroeste do santuário de Nanda Devi.",
@@ -2747,7 +2747,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "zongophu-kang": {
     en: "Also known as Table Mountain, {name} rises to 7,060 m in the remote Lunana region of northern Bhutan, a flat-topped summit deep in the Bhutanese Himalaya.",
     de: "Auch als Table Mountain bekannt, erhebt sich {name} auf 7.060 m in der abgelegenen Region Lunana im Norden Bhutans, ein flachgipfliger Berg tief im bhutanischen Himalaya.",
-    fr: "Également appelé Table Mountain, {name} s'élève à 7 060 m dans la région reculée du Lunana, au nord du Bhoutan ; c'est un sommet au plateau plat, niché au cœur de l'Himalaya bhoutanais.",
+    fr: "Également appelé Table Mountain, {name} s'élève à 7 060 m dans la région reculée du Lunana, au nord du Bhoutan ; c'est un sommet au plateau plat, niché au cœur de l'Himalaya bhoutanais.",
     es: "Conocido también como Table Mountain, {name} se alza hasta los 7.060 m en la remota región de Lunana, al norte de Bután; es una cima de cumbre plana enclavada en lo más profundo del Himalaya butanés.",
     it: "Noto anche come Table Mountain, {name} si innalza a 7.060 m nella remota regione di Lunana, nel nord del Bhutan; è una cima dalla sommità piatta, incastonata nel cuore dell'Himalaya bhutanese.",
     pt: "Também conhecido como Table Mountain, {name} eleva-se a 7.060 m na remota região de Lunana, no norte do Butão; é um cume de topo plano, encravado no coração do Himalaia butanês.",
@@ -2819,7 +2819,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "link-sar": {
     en: "{name} stands 7,041 m high in the Masherbrum Mountains of the Pakistani Karakoram, a steep peak near K6 and K7 that was first climbed only in 2019.",
     de: "{name} ist 7.041 m hoch in den Masherbrum-Bergen des pakistanischen Karakorum, ein steiler Gipfel nahe dem K6 und K7, der erst 2019 zum ersten Mal bestiegen wurde.",
-    fr: "{name} culmine à 7 041 m dans les montagnes du Masherbrum, au Karakoram pakistanais ; ce pic escarpé, proche du K6 et du K7, n'a été gravi pour la première fois qu'en 2019.",
+    fr: "{name} culmine à 7 041 m dans les montagnes du Masherbrum, au Karakoram pakistanais ; ce pic escarpé, proche du K6 et du K7, n'a été gravi pour la première fois qu'en 2019.",
     es: "{name} se eleva 7.041 m en las montañas del Masherbrum, en el Karakórum pakistaní; es un pico escarpado próximo al K6 y al K7 que no fue escalado por primera vez hasta 2019.",
     it: "{name} si erge a 7.041 m nelle montagne del Masherbrum, nel Karakorum pakistano; è una cima ripida vicina al K6 e al K7, salita per la prima volta soltanto nel 2019.",
     pt: "{name} ergue-se a 7.041 m nas montanhas do Masherbrum, no Karakoram paquistanês; é um pico íngreme junto ao K6 e ao K7, escalado pela primeira vez apenas em 2019.",
@@ -2855,7 +2855,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "kohe-urgunt": {
     en: "{name} rises to 7,038 m in the Hindu Kush of northeastern Afghanistan, a glaciated peak in the high mountains near the border with Pakistan.",
     de: "{name} erhebt sich auf 7.038 m im Hindukusch im Nordosten Afghanistans, ein vergletscherter Gipfel in den Hochbergen nahe der Grenze zu Pakistan.",
-    fr: "{name} s'élève à 7 038 m dans l'Hindou Kouch, au nord-est de l'Afghanistan ; c'est un sommet englacé des hautes montagnes proches de la frontière avec le Pakistan.",
+    fr: "{name} s'élève à 7 038 m dans l'Hindou Kouch, au nord-est de l'Afghanistan ; c'est un sommet englacé des hautes montagnes proches de la frontière avec le Pakistan.",
     es: "{name} se alza hasta los 7.038 m en el Hindú Kush, al noreste de Afganistán; es una cima glaciada de las altas montañas cercanas a la frontera con Pakistán.",
     it: "{name} si innalza a 7.038 m nell'Hindu Kush, nel nord-est dell'Afghanistan; è una vetta glaciale tra le alte montagne prossime al confine con il Pakistan.",
     pt: "{name} eleva-se a 7.038 m no Hindu Kush, no nordeste do Afeganistão; é um cume glaciado das altas montanhas próximas da fronteira com o Paquistão.",
@@ -2927,7 +2927,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "spantik": {
     en: "Also called Golden Peak, {name} rises to 7,027 m in the Karakoram of Pakistan above the Nagar valley, well known among climbers for the elegant Golden Pillar on its northwest face.",
     de: "Auch Golden Peak genannt, erhebt sich {name} auf 7.027 m im Karakorum Pakistans über dem Nagar-Tal und ist bei Bergsteigern für den eleganten Golden Pillar an seiner Nordwestwand bekannt.",
-    fr: "Aussi appelé Golden Peak, {name} s'élève à 7 027 m dans le Karakoram pakistanais, au-dessus de la vallée du Nagar ; il est renommé chez les alpinistes pour l'élégant Golden Pillar de sa face nord-ouest.",
+    fr: "Aussi appelé Golden Peak, {name} s'élève à 7 027 m dans le Karakoram pakistanais, au-dessus de la vallée du Nagar ; il est renommé chez les alpinistes pour l'élégant Golden Pillar de sa face nord-ouest.",
     es: "Llamado también Golden Peak, {name} se alza hasta los 7.027 m en el Karakórum pakistaní, sobre el valle de Nagar, y es muy conocido entre los montañeros por el elegante Golden Pillar de su cara noroeste.",
     it: "Detto anche Golden Peak, {name} si innalza a 7.027 m nel Karakorum pakistano, sopra la valle del Nagar, ed è ben noto tra gli alpinisti per l'elegante Golden Pillar della sua parete nord-ovest.",
     pt: "Também chamado Golden Peak, {name} eleva-se a 7.027 m no Karakoram paquistanês, acima do vale de Nagar, e é bem conhecido entre os alpinistas pelo elegante Golden Pillar da sua face noroeste.",
@@ -2963,7 +2963,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "tserim-kang": {
     en: "{name} reaches 7,024 m in the northern Bhutanese Himalaya, a glaciated peak standing near Jichu Drake and Chomolhari close to the Tibetan border.",
     de: "{name} erreicht 7.024 m im nördlichen bhutanischen Himalaya, ein vergletscherter Gipfel nahe dem Jichu Drake und dem Chomolhari an der tibetischen Grenze.",
-    fr: "{name} atteint 7 024 m dans l'Himalaya du nord du Bhoutan ; c'est un sommet englacé qui se dresse près du Jichu Drake et du Chomolhari, à proximité de la frontière tibétaine.",
+    fr: "{name} atteint 7 024 m dans l'Himalaya du nord du Bhoutan ; c'est un sommet englacé qui se dresse près du Jichu Drake et du Chomolhari, à proximité de la frontière tibétaine.",
     es: "{name} alcanza los 7.024 m en el Himalaya del norte de Bután; es un pico glaciado que se yergue cerca del Jichu Drake y el Chomolhari, próximo a la frontera tibetana.",
     it: "{name} raggiunge i 7.024 m nell'Himalaya settentrionale del Bhutan; è una vetta glaciale che si erge presso il Jichu Drake e il Chomolhari, vicino al confine tibetano.",
     pt: "{name} atinge 7.024 m no Himalaia setentrional do Butão; é um cume glaciado que se ergue perto do Jichu Drake e do Chomolhari, junto à fronteira tibetana.",
@@ -2999,7 +2999,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "jieqinnalagangri": {
     en: "{name} stands 7,018 m high in the Himalaya of Tibet, China, a glaciated peak in the ranges east of the Shishapangma massif.",
     de: "{name} ist 7.018 m hoch im Himalaya von Tibet, China, ein vergletscherter Gipfel in den Ketten östlich des Shishapangma-Massivs.",
-    fr: "{name} s'élève à 7 018 m dans l'Himalaya du Tibet, en Chine ; c'est un sommet englacé des chaînes situées à l'est du massif du Shishapangma.",
+    fr: "{name} s'élève à 7 018 m dans l'Himalaya du Tibet, en Chine ; c'est un sommet englacé des chaînes situées à l'est du massif du Shishapangma.",
     es: "{name} se eleva 7.018 m en el Himalaya del Tíbet, China; es un pico glaciado situado en las cordilleras al este del macizo del Shishapangma.",
     it: "{name} si erge a 7.018 m nell'Himalaya del Tibet, Cina; è una vetta glaciale delle catene a est del massiccio dello Shishapangma.",
     pt: "{name} ergue-se a 7.018 m no Himalaia do Tibete, China; é um cume glaciado das cadeias a leste do maciço do Shishapangma.",
@@ -3035,7 +3035,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "peak-revolution": {
     en: "{name} reaches 6,974 m in the Yazgulem Range of the Pamir in Tajikistan, a heavily glaciated peak deep in one of the range's most remote sections.",
     de: "{name} erreicht 6.974 m in der Jasgulem-Kette des Pamir in Tadschikistan, ein stark vergletscherter Gipfel tief in einem der abgelegensten Abschnitte der Kette.",
-    fr: "{name} atteint 6 974 m dans la chaîne du Yazgulem, au Pamir, au Tadjikistan ; c'est un sommet fortement englacé, enfoui dans l'un des secteurs les plus reculés de la chaîne.",
+    fr: "{name} atteint 6 974 m dans la chaîne du Yazgulem, au Pamir, au Tadjikistan ; c'est un sommet fortement englacé, enfoui dans l'un des secteurs les plus reculés de la chaîne.",
     es: "{name} alcanza los 6.974 m en la cordillera del Yazgulem, en el Pamir de Tayikistán; es un pico fuertemente glaciado, oculto en uno de los sectores más remotos de la cadena.",
     it: "{name} raggiunge i 6.974 m nella catena dello Yazgulem, nel Pamir, in Tagikistan; è una cima fortemente glaciata, immersa in uno dei settori più remoti della catena.",
     pt: "{name} atinge 6.974 m na cordilheira do Yazgulem, no Pamir, no Tajiquistão; é um pico fortemente glaciado, no interior de um dos setores mais remotos da cadeia.",
@@ -3071,7 +3071,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "ulugh-muztagh": {
     en: "{name} rises to 6,973 m in the Kunlun mountains on the northern edge of the Tibetan Plateau in China, one of the most remote high peaks on Earth with a prominence of nearly 2,700 m.",
     de: "{name} erhebt sich auf 6.973 m im Kunlun-Gebirge am Nordrand des Tibetischen Hochlands in China, einer der abgelegensten hohen Gipfel der Erde, mit einer Schartenhöhe von fast 2.700 m.",
-    fr: "{name} s'élève à 6 973 m dans les monts Kunlun, en bordure nord du plateau tibétain, en Chine ; c'est l'un des hauts sommets les plus reculés de la planète, avec une proéminence de près de 2 700 m.",
+    fr: "{name} s'élève à 6 973 m dans les monts Kunlun, en bordure nord du plateau tibétain, en Chine ; c'est l'un des hauts sommets les plus reculés de la planète, avec une proéminence de près de 2 700 m.",
     es: "{name} se alza hasta los 6.973 m en las montañas del Kunlun, en el borde septentrional de la meseta tibetana, en China; es una de las altas cumbres más remotas de la Tierra, con una prominencia de casi 2.700 m.",
     it: "{name} si innalza a 6.973 m nei monti Kunlun, sul margine settentrionale dell'altopiano tibetano, in Cina; è una delle alte vette più remote della Terra, con una prominenza di quasi 2.700 m.",
     pt: "{name} eleva-se a 6.973 m nos montes Kunlun, na orla setentrional do planalto tibetano, na China; é um dos altos picos mais remotos da Terra, com uma proeminência de quase 2.700 m.",
@@ -3107,7 +3107,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "dorje-lakpa": {
     en: "{name} reaches 6,966 m in the Jugal Himal northeast of Kathmandu, Nepal, a striking peak whose long ridge is clearly visible from the Kathmandu valley.",
     de: "{name} erreicht 6.966 m im Jugal Himal nordöstlich von Kathmandu, Nepal, ein markanter Gipfel, dessen langer Grat vom Kathmandu-Tal aus gut zu sehen ist.",
-    fr: "{name} atteint 6 966 m dans le Jugal Himal, au nord-est de Katmandou, au Népal ; ce sommet remarquable présente une longue arête bien visible depuis la vallée de Katmandou.",
+    fr: "{name} atteint 6 966 m dans le Jugal Himal, au nord-est de Katmandou, au Népal ; ce sommet remarquable présente une longue arête bien visible depuis la vallée de Katmandou.",
     es: "{name} alcanza los 6.966 m en el Jugal Himal, al noreste de Katmandú, Nepal; es un pico llamativo cuya larga arista se aprecia con claridad desde el valle de Katmandú.",
     it: "{name} raggiunge i 6.966 m nel Jugal Himal, a nord-est di Kathmandu, Nepal; è una cima imponente la cui lunga cresta è ben visibile dalla valle di Kathmandu.",
     pt: "{name} atinge 6.966 m no Jugal Himal, a nordeste de Katmandu, no Nepal; é um pico marcante cuja longa crista é bem visível a partir do vale de Katmandu.",
@@ -3143,7 +3143,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "sepu-kangri": {
     en: "{name} rises to 6,956 m as the highest peak of the eastern Nyenchen Tanglha range in Tibet, China, a remote massif rising over 2,250 m above the surrounding highlands.",
     de: "{name} erhebt sich auf 6.956 m als höchster Gipfel der östlichen Nyenchen-Tanglha-Kette in Tibet, China, ein abgelegenes Massiv, das über 2.250 m über das umliegende Hochland aufragt.",
-    fr: "{name} s'élève à 6 956 m et forme le plus haut sommet de la partie orientale de la chaîne du Nyenchen Tanglha, au Tibet, en Chine ; ce massif reculé se dresse à plus de 2 250 m au-dessus des hauts plateaux environnants.",
+    fr: "{name} s'élève à 6 956 m et forme le plus haut sommet de la partie orientale de la chaîne du Nyenchen Tanglha, au Tibet, en Chine ; ce massif reculé se dresse à plus de 2 250 m au-dessus des hauts plateaux environnants.",
     es: "{name} se eleva hasta los 6.956 m como la cumbre más alta de la parte oriental de la cordillera del Nyenchen Tanglha, en el Tíbet, China; es un macizo remoto que se alza más de 2.250 m sobre las tierras altas circundantes.",
     it: "{name} si innalza a 6.956 m come vetta più alta della parte orientale della catena del Nyenchen Tanglha, in Tibet, Cina; è un massiccio remoto che si eleva di oltre 2.250 m sopra gli altopiani circostanti.",
     pt: "{name} eleva-se a 6.956 m como o pico mais alto da parte oriental da cordilheira do Nyenchen Tanglha, no Tibete, China; é um maciço remoto que se ergue mais de 2.250 m acima das terras altas circundantes.",
@@ -3215,7 +3215,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "k7": {
     en: "{name} stands 6,934 m high in the Masherbrum Mountains of the Pakistani Karakoram, a steep granite peak rising above the Charakusa valley.",
     de: "{name} ist 6.934 m hoch in den Masherbrum-Bergen des pakistanischen Karakorum, ein steiler Granitgipfel über dem Charakusa-Tal.",
-    fr: "{name} culmine à 6 934 m dans les montagnes du Masherbrum, au Karakoram pakistanais ; c'est un sommet de granite escarpé qui domine la vallée de la Charakusa.",
+    fr: "{name} culmine à 6 934 m dans les montagnes du Masherbrum, au Karakoram pakistanais ; c'est un sommet de granite escarpé qui domine la vallée de la Charakusa.",
     es: "{name} se eleva 6.934 m en las montañas del Masherbrum, en el Karakórum pakistaní; es un escarpado pico de granito que domina el valle de Charakusa.",
     it: "{name} si erge a 6.934 m nelle montagne del Masherbrum, nel Karakorum pakistano; è una ripida cima di granito che domina la valle della Charakusa.",
     pt: "{name} ergue-se a 6.934 m nas montanhas do Masherbrum, no Karakoram paquistanês; é um íngreme pico de granito que domina o vale de Charakusa.",
@@ -3323,7 +3323,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "lunkho-e-dosare": {
     en: "{name} reaches 6,901 m on the border between Afghanistan and Pakistan, one of the higher summits of the eastern Hindu Kush near the Wakhan corridor.",
     de: "{name} erreicht 6.901 m auf der Grenze zwischen Afghanistan und Pakistan, einer der höheren Gipfel des östlichen Hindukusch nahe dem Wachan-Korridor.",
-    fr: "{name} atteint 6 901 m à la frontière entre l'Afghanistan et le Pakistan ; c'est l'un des plus hauts sommets de l'Hindou Kouch oriental, près du corridor du Wakhan.",
+    fr: "{name} atteint 6 901 m à la frontière entre l'Afghanistan et le Pakistan ; c'est l'un des plus hauts sommets de l'Hindou Kouch oriental, près du corridor du Wakhan.",
     es: "{name} alcanza los 6.901 m en la frontera entre Afganistán y Pakistán; es una de las cumbres más altas del Hindú Kush oriental, cerca del corredor de Wakhan.",
     it: "{name} raggiunge i 6.901 m al confine tra Afghanistan e Pakistan; è una delle vette più alte dell'Hindu Kush orientale, vicino al corridoio del Wakhan.",
     pt: "{name} atinge 6.901 m na fronteira entre o Afeganistão e o Paquistão; é um dos cumes mais altos do Hindu Kush oriental, perto do corredor de Wakhan.",
@@ -3359,7 +3359,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "kangchengyao": {
     en: "{name} rises to 6,889 m in northern Sikkim, India, a broad glaciated massif on the high plateau near Gurudongmar in the eastern Himalaya.",
     de: "{name} erhebt sich auf 6.889 m im Norden Sikkims, Indien, ein breites vergletschertes Massiv auf dem Hochplateau nahe dem Gurudongmar im östlichen Himalaya.",
-    fr: "{name} s'élève à 6 889 m au nord du Sikkim, en Inde ; c'est un vaste massif englacé du haut plateau, proche du Gurudongmar, dans l'Himalaya oriental.",
+    fr: "{name} s'élève à 6 889 m au nord du Sikkim, en Inde ; c'est un vaste massif englacé du haut plateau, proche du Gurudongmar, dans l'Himalaya oriental.",
     es: "{name} se alza hasta los 6.889 m en el norte de Sikkim, India; es un amplio macizo glaciado de la altiplanicie, próximo al Gurudongmar, en el Himalaya oriental.",
     it: "{name} si innalza a 6.889 m nel nord del Sikkim, India; è un ampio massiccio glaciale dell'altopiano, presso il Gurudongmar, nell'Himalaya orientale.",
     pt: "{name} eleva-se a 6.889 m no norte de Siquim, Índia; é um amplo maciço glaciado do planalto, próximo do Gurudongmar, no Himalaia oriental.",
@@ -3431,7 +3431,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "peak-rossiya": {
     en: "{name} stands 6,875 m high in the Yazgulem Range of the Pamir in Tajikistan, a glaciated peak among the remote icefields of the central Pamir.",
     de: "{name} ist 6.875 m hoch in der Jasgulem-Kette des Pamir in Tadschikistan, ein vergletscherter Gipfel inmitten der abgelegenen Eisfelder des zentralen Pamir.",
-    fr: "{name} culmine à 6 875 m dans la chaîne du Yazgulem, au Pamir, au Tadjikistan ; c'est un sommet englacé au milieu des champs de glace reculés du Pamir central.",
+    fr: "{name} culmine à 6 875 m dans la chaîne du Yazgulem, au Pamir, au Tadjikistan ; c'est un sommet englacé au milieu des champs de glace reculés du Pamir central.",
     es: "{name} se eleva 6.875 m en la cordillera del Yazgulem, en el Pamir de Tayikistán; es un pico glaciado entre los remotos campos de hielo del Pamir central.",
     it: "{name} si erge a 6.875 m nella catena dello Yazgulem, nel Pamir, in Tagikistan; è una vetta glaciale tra i remoti campi di ghiaccio del Pamir centrale.",
     pt: "{name} ergue-se a 6.875 m na cordilheira do Yazgulem, no Pamir, no Tajiquistão; é um cume glaciado entre os remotos campos de gelo do Pamir central.",
@@ -3575,7 +3575,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "reo-purgyil": {
     en: "{name} stands 6,816 m high on the border between Himachal Pradesh, India and Tibet, the highest mountain in Himachal Pradesh, rising above the Spiti and Sutlej valleys.",
     de: "{name} ist 6.816 m hoch auf der Grenze zwischen Himachal Pradesh, Indien, und Tibet, der höchste Berg von Himachal Pradesh, der sich über den Tälern von Spiti und Sutlej erhebt.",
-    fr: "{name} s'élève à 6 816 m sur la frontière entre l'Himachal Pradesh, en Inde, et le Tibet ; c'est la plus haute montagne de l'Himachal Pradesh, dominant les vallées du Spiti et de la Sutlej.",
+    fr: "{name} s'élève à 6 816 m sur la frontière entre l'Himachal Pradesh, en Inde, et le Tibet ; c'est la plus haute montagne de l'Himachal Pradesh, dominant les vallées du Spiti et de la Sutlej.",
     es: "{name} se alza a 6.816 m en la frontera entre Himachal Pradesh, India, y el Tíbet; es la montaña más alta de Himachal Pradesh y domina los valles del Spiti y del Sutlej.",
     it: "{name} si erge a 6.816 m sul confine tra l'Himachal Pradesh, in India, e il Tibet; è la montagna più alta dell'Himachal Pradesh e domina le valli dello Spiti e del Sutlej.",
     pt: "{name} eleva-se a 6.816 m na fronteira entre Himachal Pradesh, na Índia, e o Tibete; é a montanha mais alta de Himachal Pradesh e domina os vales do Spiti e do Sutlej.",

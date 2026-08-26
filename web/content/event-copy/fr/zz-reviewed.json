@@ -4,7 +4,7 @@
  },
  "abu-simbel-sun-festival": {
   "blurb": "l'aube, deux fois par an, où la lumière du soleil atteint le sanctuaire intérieur du temple de Ramsès II",
-  "context": "Se produisant autour du 22 février et du 22 octobre, l'alignement illumine les statues de Ramsès II et de deux dieux tout en laissant dans l'ombre Ptah, associé au monde souterrain ; les temples ont été déplacés dans les années 1960 pour échapper au lac Nasser.",
+  "context": "Se produisant autour du 22 février et du 22 octobre, l'alignement illumine les statues de Ramsès II et de deux dieux tout en laissant dans l'ombre Ptah, associé au monde souterrain ; les temples ont été déplacés dans les années 1960 pour échapper au lac Nasser.",
   "name": "Fête du Soleil d'Abou Simbel"
  },
  "afrikaburn": {
@@ -15,7 +15,7 @@
  },
  "ahellil-gourara": {
   "blurb": "un festival d'ahellil, le chant zénète des oasis du Gourara inscrit à l'UNESCO, à Timimoun",
-  "context": "Organisées par le ministère de la Culture dans l'oasis de Timimoun, ses éditions de décembre réunissent une vingtaine de troupes locales ; l'ahellil est porté par un soliste accompagné d'une flûte de roseau, auquel répond un cercle d'hommes qui frappent dans leurs mains et avancent à pas lents."
+  "context": "Organisées par le ministère de la Culture dans l'oasis de Timimoun, ses éditions de décembre réunissent une vingtaine de troupes locales ; l'ahellil est porté par un soliste accompagné d'une flûte de roseau, auquel répond un cercle d'hommes qui frappent dans leurs mains et avancent à pas lents."
  },
  "akbank-jazz-festival": {
   "blurb": "l'un des plus anciens festivals de jazz de Turquie, à Istanbul",
@@ -25,11 +25,14 @@
   "blurb": "un festival de musique arabe et de musiques du monde dans le centre historique d'Amman",
   "context": "Lancé en 2009 par l'Al Balad Theater, il donne ses concerts dans le centre d'Amman, au théâtre romain du IIe siècle élevé sous Antonin le Pieux et dans le petit odéon voisin, avec une programmation largement consacrée aux artistes du monde arabe."
  },
+ "albuquerque-balloon-fiesta": {
+  "context": "Organisée sur neuf jours chaque mois d'octobre au Balloon Fiesta Park, la fête lance des centaines de montgolfières lors d'ascensions collectives, favorisées par l'« Albuquerque Box », une superposition de vents contraires qui permet aux pilotes de revenir vers leur point de départ."
+ },
  "all-points-east": {
   "blurb": "un festival de musique de plusieurs jours à Victoria Park, dans l'est de Londres"
  },
  "amman-jazz-festival": {
-  "context": "Seul grand rendez-vous jazz de Jordanie, fondé par Lama Hazboun et organisé depuis le début des années 2010, il tombe en général en septembre ou en octobre ; l'édition 2023 s'est ouverte à la National Orthodox School de Shmaisani avec des musiciens internationaux, régionaux et jordaniens."
+  "context": "Seul grand rendez-vous jazz de Jordanie, fondé par Lama Hazboun et organisé depuis le début des années 2010, il tombe en général en septembre ou en octobre ; l'édition 2023 s'est ouverte à la National Orthodox School de Shmaisani avec des musiciens internationaux, régionaux et jordaniens."
  },
  "amstel-gold-race": {
   "blurb": "l'unique classique cycliste néerlandaise de la trempe des Monuments, sur les courtes côtes du Limbourg",
@@ -44,7 +47,7 @@
   "context": "Donné sur environ six soirées de décembre à l'Opéra d'Alger, à Ouled Fayet, il réunit des associations algériennes et des ensembles venus de huit à quatorze pays, et propose des master classes de rebab, de kwitra et de oud aux jeunes musiciens."
  },
  "andalouse-tlemcen": {
-  "context": "Le gharnati tient son nom de Grenade, dont les réfugiés ont porté le répertoire jusqu'à la Tlemcen zianide ; le Palais de la culture de la ville porte le nom d'Abdelkrim Dali, né à Tlemcen en 1914, maître du gharnati comme de la sanaa d'Alger."
+  "context": "Le gharnati tient son nom de Grenade, dont les réfugiés ont porté le répertoire jusqu'à la Tlemcen zianide ; le Palais de la culture de la ville porte le nom d'Abdelkrim Dali, né à Tlemcen en 1914, maître du gharnati comme de la sanaa d'Alger."
  },
  "ankara-music-festival": {
   "context": "Fondé en 1984 et organisé par la Sevda-Cenap And Music Foundation, née en 1973, il remplit le mois d'avril de concerts dans des salles de la capitale comme le Bilkent Concert Hall, et appartient à l'Association européenne des festivals."
@@ -54,18 +57,21 @@
   "name": "Carnaval d'Aoussou"
  },
  "arena-di-verona": {
-  "blurb": "de grands opéras en plein air dans l'amphithéâtre romain de Vérone tout au long de l'été"
+  "blurb": "de grands opéras en plein air dans l'amphithéâtre romain de Vérone tout au long de l'été",
+  "context": "L'Arène est un amphithéâtre romain du Ier siècle, et son festival lyrique a débuté en 1913 pour marquer le centenaire de la naissance de Giuseppe Verdi ; Aïda en est la production emblématique."
  },
  "aspendos-opera-ballet": {
   "blurb": "de l'opéra et du ballet dans le théâtre romain admirablement conservé d'Aspendos, près d'Antalya",
-  "context": "L'Opéra et Ballet national de Turquie l'organise depuis 1994 dans le théâtre romain du IIe siècle d'Aspendos, à l'est d'Antalya, près de Serik ; les représentations sont données à la nuit tombée dans l'auditorium à ciel ouvert, dont les gradins de pierre sont conservés presque intacts."
+  "context": "L'Opéra et Ballet national de Turquie l'organise depuis 1994 dans le théâtre romain du IIe siècle d'Aspendos, à l'est d'Antalya, près de Serik ; les représentations sont données à la nuit tombée dans l'auditorium à ciel ouvert, dont les gradins de pierre sont conservés presque intacts."
  },
  "athens-marathon": {
   "blurb": "l'Authentique — de Marathon au stade panathénaïque, le tracé originel du marathon",
+  "context": "Surnommé « l'Authentique », il se court chaque année en novembre le long du parcours original du marathon, de la ville de Marathon jusqu'au stade panathénaïque en marbre d'Athènes.",
   "name": "Marathon d'Athènes"
  },
  "atp-finals-turin": {
-  "blurb": "la finale de saison en salle du circuit ATP, à l'Inalpi Arena de Turin"
+  "blurb": "la finale de saison en salle du circuit ATP, à l'Inalpi Arena de Turin",
+  "context": "Organisé chaque novembre, il réunit les huit meilleurs joueurs de simple et les huit meilleures paires de la saison dans un format de poules avant les phases à élimination directe ; Turin accueille l'épreuve depuis 2021."
  },
  "australian-open": {
   "blurb": "le premier tournoi du Grand Chelem de l'année, à Melbourne Park, souvent écrasant de chaleur",
@@ -79,21 +85,21 @@
  },
  "azimuth-alula": {
   "blurb": "un festival de musique électronique et d'arts au milieu des canyons désertiques d'AlUla",
-  "context": "Azimuth a été créé sur trois jours en mars 2020, avec Jean-Michel Jarre et The Chainsmokers à l'affiche ; les éditions suivantes ont basculé sur un créneau de septembre, avec des scènes installées parmi les affleurements de grès de la vallée d'AlUla."
+  "context": "Azimuth a été créé sur trois jours en mars 2020, avec Jean-Michel Jarre et The Chainsmokers à l'affiche ; les éditions suivantes ont basculé sur un créneau de septembre, avec des scènes installées parmi les affleurements de grès de la vallée d'AlUla."
  },
  "bahrain-music-festival": {
   "context": "Ses concerts du soir se répartissent entre les salles de Manama, au premier rang desquelles le Théâtre national ouvert en 2012 à côté du Musée national de Bahreïn, dont l'auditorium principal compte 1 001 places, clin d'œil aux Mille et Une Nuits."
  },
  "bahrain-national-day": {
   "blurb": "la fête nationale, célébrée par des concerts, des musiques traditionnelles et des feux d'artifice dans tout le royaume",
-  "context": "Fixée au 16 décembre, elle commémore l'accession d'Issa ben Salmane Al Khalifa au pouvoir en 1961, et non l'indépendance que Bahreïn a proclamée en août 1971 ; à Manama, bâtiments, rues et voitures se couvrent de drapeaux et de guirlandes lumineuses."
+  "context": "Fixée au 16 décembre, elle commémore l'accession d'Issa ben Salmane Al Khalifa au pouvoir en 1961, et non l'indépendance que Bahreïn a proclamée en août 1971 ; à Manama, bâtiments, rues et voitures se couvrent de drapeaux et de guirlandes lumineuses."
  },
  "bahrain-summer-festival": {
   "context": "Organisé au plus fort de l'été, quand les températures diurnes dépassent 40 degrés Celsius et que l'humidité du Golfe repousse la vie à l'intérieur ou après le coucher du soleil, il remplit de pièces de théâtre, de projections de films et d'ateliers pour enfants les salles climatisées, les musées et les centres commerciaux."
  },
  "balad-beast": {
   "blurb": "un festival pluridisciplinaire de musique et d'arts dans le quartier historique d'Al-Balad, à Djeddah",
-  "context": "Le festival investit les ruelles et les cours d'Al-Balad, la vieille ville de Djeddah inscrite par l'UNESCO en 2014 sous le nom de « Djeddah historique, porte de La Mecque », où les maisons de pierre corallienne portent des moucharabiehs de bois sculpté appelés roshan."
+  "context": "Le festival investit les ruelles et les cours d'Al-Balad, la vieille ville de Djeddah inscrite par l'UNESCO en 2014 sous le nom de « Djeddah historique, porte de La Mecque », où les maisons de pierre corallienne portent des moucharabiehs de bois sculpté appelés roshan."
  },
  "baradero-musica-popular": {
   "context": "Né en 1965, il se déroule sur des soirées successives de février à l'Anfiteatro Municipal Pedro Carossi de la ville, et se distingue des autres festivals folkloriques argentins en faisant monter sur la même scène des chanteurs de tango, des groupes folkloriques et des troupes de danse."
@@ -103,6 +109,9 @@
  },
  "bayreuth-festival": {
   "blurb": "le festival d'opéra Richard Wagner au Festspielhaus de Bayreuth"
+ },
+ "bbc-proms": {
+  "context": "Fondée en 1895 et gérée par la BBC depuis 1927, cette saison de huit semaines propose des concerts quotidiens ; elle tient son nom du parterre debout où l'on déambule et se clôt par la célèbre Last Night."
  },
  "benny-more-festival": {
   "context": "Cienfuegos et la voisine Santa Isabel de las Lajas — la ville sucrière où Moré est né en 1919 et où il est enterré — se partagent la programmation, qui associe des concerts d'orchestres populaires cubains à des concours de danse et de chorégraphie."
@@ -116,6 +125,42 @@
  "berlin-marathon": {
   "blurb": "l'un des six World Marathon Majors, réputé plat et rapide, en plein cœur de Berlin"
  },
+ "blended-festival-dubai": {
+  "context": "La première édition a rempli l'amphithéâtre de Dubai Media City pendant deux jours, les 1er et 2 mai 2014, en mêlant blues, jazz, soul et folk ; Aloe Blacc, Elvis Costello, Lemar, Mel C et les Backstreet Boys figuraient parmi les premières affiches."
+ },
+ "boryeong-mud-festival": {
+  "context": "Organisé depuis 1998 sur la plage de Daecheon, à quelque 200 km au sud de Séoul, il puise dans la boue grise des vasières environnantes, également vendue en cosmétiques ; bassins, toboggans et une prison de boue s'alignent en juillet le long du front de mer."
+ },
+ "buenos-aires-jazz": {
+  "context": "Le ministère de la Culture de la ville le programme sur quatre jours chaque mois de novembre ; l'Usina del Arte, dans le quartier de La Boca, en est le pôle principal, et concerts, masterclasses et jam-sessions débordent dans les centres culturels d'autres quartiers."
+ },
+ "buenos-aires-marathon": {
+  "context": "Créée en 1984, la course part et arrive près du planétarium, à l'angle de l'Avenida Figueroa Alcorta et de Dorrego, et traverse Núñez, Recoleta, Retiro, Puerto Madero et La Boca ; elle porte un label World Athletics depuis 2021."
+ },
+ "canadian-open-tennis": {
+  "context": "Créé en 1881, son volet torontois se joue sur dur au Sobeys Stadium, sur le campus de l'université York, au nord de la ville ; depuis 2021, le tableau féminin se tient à Toronto les années paires et le tableau masculin les années impaires."
+ },
+ "cape-town-jazz-festival": {
+  "blurb": "« le plus grand rassemblement d'Afrique », un festival de jazz majeur au Cap"
+ },
+ "cape-town-marathon": {
+  "context": "Le parcours s'élance près du Cape Town Stadium et traverse le centre-ville, Woodstock, Salt River et Mowbray jusqu'aux faubourgs sud, avant de faire demi-tour pour arriver à Green Point ; il tire son origine d'une course organisée en 1994 depuis Mutual Park, à Pinelands."
+ },
+ "cappadox": {
+  "context": "Organisé pour la première fois en mai 2015, il a été créé par l'organisateur stambouliote Pozitif et a pour base le village perché d'Uçhisar ; il associe des concerts dans les vallées cappadociennes à des randonnées guidées, à un programme d'art contemporain assuré de 2015 à 2018 et à des rendez-vous gastronomiques."
+ },
+ "carnaval-de-bahidora": {
+  "context": "Il se tient chaque mois de février depuis 2013 à Las Estacas, un parc naturel privé des basses terres chaudes du Morelos, où une rivière alimentée par des sources reste assez claire pour s'y baigner entre deux concerts ; le camping sur place fait partie de la formule."
+ },
+ "carnaval-de-cajamarca": {
+  "blurb": "« le plus grand carnaval du Pérou » — coplas, música et danse dans la ville andine de Cajamarca"
+ },
+ "carnaval-de-guaranda": {
+  "context": "Guaranda est la capitale de la province de Bolívar, dans les Andes à l'ouest du Chimborazo ; un Taita Carnaval est proclamé plusieurs semaines à l'avance, comparsas et chars emplissent le défilé du dimanche, et les coplas se chantent au milieu de la farine et de l'eau lancées et de l'eau-de-vie de canne pájaro azul."
+ },
+ "carnaval-de-la-habana": {
+  "context": "Le carnaval de La Havane a depuis longtemps quitté les semaines précédant le carême pour l'été et se tient désormais en août : les comparsas en costume dansent devant des chars décorés le long du Malecón, où des tribunes payantes sont installées au pied du mur de mer."
+ },
  "carnaval-de-oruro": {
   "blurb": "un chef-d'œuvre de l'UNESCO — la grande procession de diablada et de musique dans la ville minière d'Oruro"
  },
@@ -123,7 +168,26 @@
   "blurb": "le carnaval le plus exubérant de Cuba — files de conga et musique dans les rues de Santiago"
  },
  "carnaval-de-tarija": {
-  "blurb": "le carnaval chapaco des vallées du Sud — coplas, erke et violon à Tarija"
+  "blurb": "le carnaval chapaco des vallées du Sud — coplas, erke et violon à Tarija",
+  "context": "Le jeudi des compadres tombe deux jeudis avant le carnaval et celui des comadres le jeudi suivant, chacun marqué par l'échange de corbeilles décorées garnies de fruits, de pain et de basilic ; les comparsas dansent ensuite à travers la ville et les villages de la vallée alentour."
+ },
+ "carnival-recife-olinda": {
+  "context": "Le Galo da Madrugada, fondé en 1978, s'élance du quartier de São José le samedi de carnaval, son coq géant juché sur le pont Duarte Coelho ; Olinda lui répond avec ses marionnettes de deux mètres, conduites par O Homem da Meia-Noite le long de ses ladeiras."
+ },
+ "carnival-salvador": {
+  "context": "Trois circuits le portent : Dodô, quatre kilomètres de trios elétricos entre Barra et Ondina ; Osmar, l'itinéraire plus ancien de cinq kilomètres allant de Campo Grande à la Praça Castro Alves ; et Batatinha, dans le centre historique, qui n'admet aucun camion sonorisé."
+ },
+ "ceremonia-festival": {
+  "context": "La première édition s'est tenue en septembre 2013 au Centro Dinámico Pegaso, un site événementiel situé à l'extérieur de Toluca, dans l'État de Mexico ; depuis 2022, le festival a lieu chaque printemps au Parque Bicentenario, à Mexico."
+ },
+ "chicago-marathon": {
+  "context": "Disputée chaque mois d'octobre, la course serpente à travers 29 quartiers et revient à Grant Park ; plusieurs records du monde de marathon ont été établis sur son parcours plat."
+ },
+ "christmas-market-nuremberg": {
+  "context": "Il s'ouvre chaque année avec le Christkind, une jeune femme costumée, récitant un prologue depuis le balcon de la Frauenkirche ; ses étals en bois sont surnommés la « petite ville de bois et d'étoffe »."
+ },
+ "cologne-carnival": {
+  "context": "Centré sur l'Altstadt, il culmine le Rosenmontag avec un grand défilé de chars à travers la ville ; les fêtards se saluent au cri de « Kölle Alaaf »."
  },
  "dubai-jazz-festival": {
   "context": "Créé en 2003 et installé pour l'essentiel à l'amphithéâtre de plein air de Dubai Media City, avec un intermède à Dubai Festival City, il a depuis longtemps débordé du jazz pour accueillir des têtes d'affiche pop, rock et soul plusieurs soirs durant."
@@ -162,7 +226,7 @@
  },
  "edc-mexico": {
   "blurb": "la version mexicaine de l'Electric Daisy Carnival, un immense festival nocturne d'EDM sur l'Autódromo",
-  "context": "Insomniac a implanté l'Electric Daisy Carnival à l'Autódromo Hermanos Rodríguez les 15 et 16 mars 2014 ; les éditions se tiennent désormais au tournant de février et mars, les sets s'enchaînant du crépuscule jusqu'au petit matin au milieu des manèges de fête foraine."
+  "context": "Insomniac a implanté l'Electric Daisy Carnival à l'Autódromo Hermanos Rodríguez les 15 et 16 mars 2014 ; les éditions se tiennent désormais au tournant de février et mars, les sets s'enchaînant du crépuscule jusqu'au petit matin au milieu des manèges de fête foraine."
  },
  "edinburgh-festival-fringe": {
   "blurb": "le plus grand festival artistique du monde, qui envahit Édimbourg tout au long du mois d'août",
@@ -183,13 +247,14 @@
   "blurb": "un festival de musique électronique sur Randall's Island, à New York"
  },
  "enkutatash-ethiopian-new-year": {
-  "context": "Célébré le 1er meskerem, soit le 11 septembre la plupart des années et le 12 septembre avant les années bissextiles grégoriennes, il attire les fidèles à l'église Raguel, sur le mont Entoto, au-dessus d'Addis-Abeba ; les familles partagent le doro wat et les fillettes, vêtues de neuf, distribuent des marguerites jaunes adey abeba."
+  "context": "Célébré le 1er meskerem, soit le 11 septembre la plupart des années et le 12 septembre avant les années bissextiles grégoriennes, il attire les fidèles à l'église Raguel, sur le mont Entoto, au-dessus d'Addis-Abeba ; les familles partagent le doro wat et les fillettes, vêtues de neuf, distribuent des marguerites jaunes adey abeba."
  },
  "entrada-universitaria": {
   "context": "Organisée par les étudiants de l'Universidad Mayor de San Andrés, elle a vu le jour en 1988 et occupe aujourd'hui un samedi de fin juillet, des dizaines de fraternités facultaires dansant la morenada, la diablada et l'auqui auqui à travers la ville."
  },
  "epizode-festival": {
-  "blurb": "un long festival de musique électronique sur les plages de l'île de Phú Quốc"
+  "blurb": "un long festival de musique électronique sur les plages de l'île de Phú Quốc",
+  "context": "Phú Quốc se trouve dans le golfe de Thaïlande, plus près des côtes cambodgiennes que du continent vietnamien ; le festival investit les clubs de plage de Bãi Trường, au sud de la ville principale de Dương Đông, et dure onze ou douze jours à cheval sur le passage à la nouvelle année."
  },
  "estereo-picnic": {
   "context": "Né le 24 avril 2010 sous la forme d'une journée unique, il est devenu un rendez-vous de trois ou quatre jours et a tenu ses éditions de 2019 à 2023 au Club Briceño 18, à Sopó, au nord de la capitale, avant de s'installer en 2024 au Parque Simón Bolívar."
@@ -213,13 +278,14 @@
   "blurb": "la foire d'avril de Séville — casetas, flamenco et chevaux, deux semaines après la Semaine sainte"
  },
  "feria-de-la-chinita": {
-  "context": "Elle se déroule dans les jours qui précèdent le 18 novembre, fête de la Vierge de Chiquinquirá, dont l'image serait apparue, selon la tradition, sur une planchette de bois ramassée par une femme au bord du lac en 1709 ; la basilique la conserve."
+  "context": "Elle se déroule dans les jours qui précèdent le 18 novembre, fête de la Vierge de Chiquinquirá, dont l'image serait apparue, selon la tradition, sur une planchette de bois ramassée par une femme au bord du lac en 1709 ; la basilique la conserve."
  },
  "feria-del-sol-merida": {
   "blurb": "la grande foire andine de Mérida, avec des concerts de têtes d'affiche pendant la période du carnaval",
-  "context": "Mérida se situe à quelque 1 600 mètres d'altitude dans les Andes vénézuéliennes. Créée en décembre 1968, la foire a été déplacée dès 1969 à la semaine du carnaval pour échapper aux pluies ; les corridas remplissent la Plaza Monumental Román Eduardo Sandia et une reine y est couronnée."
+  "context": "Mérida se situe à quelque 1 600 mètres d'altitude dans les Andes vénézuéliennes. Créée en décembre 1968, la foire a été déplacée dès 1969 à la semaine du carnaval pour échapper aux pluies ; les corridas remplissent la Plaza Monumental Román Eduardo Sandia et une reine y est couronnée."
  },
  "festa-de-sao-joao-campina-grande": {
+  "blurb": "« le plus grand São João du monde » — forró, quadrilha et feux de joie à Campina Grande",
   "context": "Le Parque do Povo accueille un village scénographique construit pour l'occasion et des scènes en plein air dédiées au forró et à la quadrilha tout au long du mois de juin, dans une ville du Paraíba perchée à environ 550 mètres sur le plateau de la Borborema."
  },
  "festa-do-peao-barretos": {
@@ -227,14 +293,15 @@
   "context": "Organisé dans la seconde quinzaine d'août au cœur du pays d'élevage du nord de l'État de São Paulo, le rodéo se tient dans une arène signée Oscar Niemeyer, inaugurée en 1989 et d'une capacité d'environ 35 000 places, les concerts sertanejos prenant ensuite le relais."
  },
  "festival-bizerte": {
-  "blurb": "le festival d'été des arts et de la musique de Bizerte, ville portuaire du Nord"
+  "blurb": "le festival d'été des arts et de la musique de Bizerte, ville portuaire du Nord",
+  "context": "Bizerte, sur la côte méditerranéenne au nord de Tunis, est la ville la plus septentrionale du continent africain ; son festival international anime le vieux port de concerts et de spectacles estivaux."
  },
  "festival-cervantino": {
   "blurb": "le premier festival d'arts et de musique d'Amérique latine, dans la ville coloniale de Guanajuato",
-  "context": "Il est né des entremeses, courtes pièces de Cervantès jouées sur les places de Guanajuato à partir de 1953 sous la direction d'Enrique Ruelas, avant de devenir un festival international en 1972 ; chaque mois d'octobre, le théâtre, la danse et la musique envahissent les places, les ruelles et les théâtres coloniaux."
+  "context": "Il est né des entremeses, courtes pièces de Cervantès jouées sur les places de Guanajuato à partir de 1953 sous la direction d'Enrique Ruelas, avant de devenir un festival international en 1972 ; chaque mois d'octobre, le théâtre, la danse et la musique envahissent les places, les ruelles et les théâtres coloniaux."
  },
  "festival-de-coros-santiago": {
-  "context": "Il s'organise autour de l'Orfeón Santiago, chœur fondé en 1960 par Electo Silva et dirigé par lui pendant plus de quarante ans ; tous les deux ans, il réunit chorales cubaines et ensembles invités dans les salles et les églises de la ville."
+  "context": "Il s'organise autour de l'Orfeón Santiago, chœur fondé en 1960 par Electo Silva et dirigé par lui pendant plus de quarante ans ; tous les deux ans, il réunit chorales cubaines et ensembles invités dans les salles et les églises de la ville."
  },
  "festival-de-la-trova": {
   "context": "Organisé depuis 1964, il occupe la période du 15 au 19 mars et s'achève le jour anniversaire de la naissance de Pepe Sánchez, que Cuba célèbre comme la Journée du troubadour. Les chanteurs se produisent à la Casa de la Trova, dans la Calle Heredia, sur la Plaza Aguilera et au Balcón de Velázquez."
@@ -243,47 +310,111 @@
   "context": "Créé en février 1999, il se tient sur un week-end au Parque de Exposições, en périphérie de la ville, et mêle l'axé et d'autres artistes bahianais à la pop brésilienne au plus fort de l'été austral."
  },
  "festival-del-charango": {
-  "context": "La foire se tient depuis 1984 à Aiquile, bourgade située à quelque 200 kilomètres au sud-est de Cochabamba, entre la fin octobre et le début novembre ; outre les catégories d'interprétation, elle décerne un prix distinct aux luthiers de l'instrument."
+  "context": "La foire se tient depuis 1984 à Aiquile, bourgade située à quelque 200 kilomètres au sud-est de Cochabamba, entre la fin octobre et le début novembre ; outre les catégories d'interprétation, elle décerne un prix distinct aux luthiers de l'instrument."
+ },
+ "festival-del-danzon": {
+  "context": "C'est à Matanzas que « Las Alturas de Simpson » de Miguel Faílde, tenu pour le premier danzón, fut joué le 1er janvier 1879 au Liceo Artístico y Literario, devenu la Sala de Conciertos José White ; on le danse toujours en couple dans les salles de la ville."
+ },
+ "festival-jazz-la-paz": {
+  "context": "Connu sous le nom de Festijazz, il a vu le jour en 1987 et se tient chaque mois de septembre, réunissant des musiciens boliviens et des invités des Amériques, d'Europe, d'Asie et d'Afrique ; à partir de 2009, il s'est étendu à Cochabamba et à d'autres villes du pays."
+ },
+ "festival-longina": {
+  "context": "Organisé à Santa Clara chaque mois de janvier depuis 1996, il tient son nom de la chanson « Longina » de Corona et s'ouvre le 9 janvier par un pèlerinage au cimetière de Caibarién, où reposent le compositeur et Longina O'Farrill."
+ },
+ "festival-marvin": {
+  "context": "Lancé en 2011 par le magazine musical Marvin, il fonctionne avec un billet unique au mois de mai : les groupes jouent l'après-midi et la nuit dans des bars, des clubs et de petites salles distants de quelques rues, que le public rejoint à pied."
+ },
+ "festival-nuevas-bandas": {
+  "context": "Fondé à Caracas en 1991 pour faire connaître les groupes pop de la ville, il est porté par la Fundación Nuevas Bandas que dirige Félix Allueva ; Los Amigos Invisibles, Zapato 3, Caramelos de Cianuro et Rawayana y sont tous passés."
+ },
+ "festival-rai-oran": {
+  "context": "Les concerts se donnent en plein air au Théâtre de verdure qui porte le nom de Cheb Hasni, de son vrai nom Hasni Chakroun, le chanteur de raï abattu à Oran en 1994 ; le premier festival de raï s'est tenu dans la ville en 1985."
+ },
+ "fete-de-la-musique-amman": {
+  "context": "Portée par l'Institut français de Jordanie avec l'ambassade de France et Friends of Jordan Festivals, l'édition d'Amman propose une soirée gratuite de cinq heures au parc Salah Al-Din, scène ouverte comprise ; la journée mondiale est née à Paris en 1982."
+ },
+ "fiesta-de-la-musica-quito": {
+  "context": "L'édition de Quito est organisée par l'Alianza Francesa, qui la porte depuis plus de vingt-cinq ans ; concerts gratuits, ateliers et rencontres se répartissent sur plusieurs jours de juin autour du 21, dans le sillage de la Fête de la Musique née en France en 1982."
+ },
+ "fiesta-de-la-tirana": {
+  "context": "Le village se trouve dans la Pampa del Tamarugal, à l'intérieur des terres depuis Iquique, et ses célébrations se déroulent du 10 au 20 juillet environ, culminant le 16, jour de la Virgen del Carmen ; les diabladas masquées dansent sur la place, devant l'église du sanctuaire."
+ },
+ "fiesta-de-la-vendimia": {
+  "context": "La fête remonte à 1936 et se déploie sur plusieurs jours : les défilés de chars décorés de la Vía Blanca et du Carrousel dans les rues, puis l'acte central dans le Parque General San Martín, qui s'achève par le couronnement de la reine des vendanges."
+ },
+ "fiesta-de-san-juan": {
+  "context": "Curiepe, dans le Barlovento à l'est de Caracas, a été fondée vers 1721 par des Noirs libres. Des tambours du 23 juin, la veillée se prolonge jusqu'à la procession du 25 ; la mina et la curbata sont frappées avec des baguettes appelées laures."
+ },
+ "fiesta-de-san-roque": {
+  "context": "Les chunchos sont des promesantes qui dansent pour accomplir un vœu fait pour la santé d'un proche ; sous des coiffes de plumes voilées de soie, une longue flèche empennée à la main, ils escortent le saint à travers Tarija en août et en septembre."
  },
  "fiesta-del-chamame": {
   "context": "Dix nuits de janvier dans l'Anfiteatro Mario del Tránsito Cocomarola, qui porte le nom du bandonéoniste ayant façonné le genre, rassemblent musiciens et danseurs de Corrientes et des provinces voisines, ainsi que des délégations du Paraguay, de l'Uruguay et du Brésil."
  },
+ "fiesta-del-gran-poder": {
+  "context": "L'entrada folklorique remonte à 1974, lorsque les fraternités du quartier de Ch'ijini, au-dessus du centre, ont formé leur association ; en 1975, elle a gagné El Prado pour la première fois, et le parcours dépasse aujourd'hui les six kilomètres."
+ },
+ "fiesta-del-tambor": {
+  "context": "Fondé et dirigé par le batteur Giraldo Piloto, il porte le sous-titre « Guillermo Barreto in Memoriam » en mémoire du percussionniste et organise à La Havane des concours de batterie, de tumbadora, de bongó, de pailas et de batá, aux côtés de cours de danse et de concerts."
+ },
+ "fiesta-mama-negra": {
+  "context": "Latacunga s'étend au pied du volcan Cotopaxi, et la procession est rattachée à un vœu formulé après une éruption du XVIIIe siècle ; la Mama Negra elle-même, un homme costumé à cheval, ouvre la marche avec l'Ángel de la Estrella, le Rey Moro, l'Abanderado et le Capitán."
+ },
+ "fiestas-de-quito": {
+  "context": "La date rappelle la fondation espagnole de la ville, le 6 décembre 1534 ; les orchestres parcourent les rues à bord des chivas, ces bus aux flancs ouverts, le canelazo se vend au coin des rues, on dispute des tournois de cartes de cuarenta et la rue coloniale La Ronda se remplit chaque soir."
+ },
+ "formula-1-abu-dhabi": {
+  "context": "Disputé depuis 2009 sur le circuit de Yas Marina, dessiné par Hermann Tilke sur l'île de Yas, il commence de jour et s'achève sous les projecteurs ; la piste passe sous l'hôtel W Abu Dhabi, et la sortie des stands emprunte un tunnel sous le tracé."
+ },
+ "formula-1-australia": {
+  "context": "La Formule 1 y court depuis 1996 sur un circuit temporaire qui emprunte les routes publiques autour du lac d'Albert Park, juste au sud du centre-ville ; grillages, passerelles et tribunes sont montés environ deux mois à l'avance et demandent quelque six semaines de démontage."
+ },
+ "formula-1-bahrain": {
+  "context": "Disputé pour la première fois en 2004, première course de Formule 1 au Moyen-Orient, le circuit dessiné par Tilke se trouve en plein désert au sud de Manama, où un adhésif pulvérisé sur le sable alentour l'empêche d'envahir l'asphalte ; la course se déroule sous les projecteurs depuis 2014."
+ },
  "formula-1-brazil": {
-  "context": "L'Autódromo José Carlos Pace se trouve à l'extrême sud de São Paulo, un tracé court de 4,309 kilomètres parcouru dans le sens inverse des aiguilles d'une montre ; la piste plonge dès la ligne des stands dans le S de Senna et la pluie s'invite souvent en pleine course."
+  "context": "L'Autódromo José Carlos Pace se trouve à l'extrême sud de São Paulo, un tracé court de 4,309 kilomètres parcouru dans le sens inverse des aiguilles d'une montre ; la piste plonge dès la ligne des stands dans le S de Senna et la pluie s'invite souvent en pleine course."
  },
  "formula-1-canada": {
-  "context": "Aménagé sur l'île Notre-Dame, une terre gagnée sur le Saint-Laurent pour l'Expo 67, il accueille la course depuis 1978 et a été rebaptisé en l'honneur de Gilles Villeneuve en 1982 ; le muret de la dernière chicane est connu sous le nom de mur des Champions."
+  "context": "Aménagé sur l'île Notre-Dame, une terre gagnée sur le Saint-Laurent pour l'Expo 67, il accueille la course depuis 1978 et a été rebaptisé en l'honneur de Gilles Villeneuve en 1982 ; le muret de la dernière chicane est connu sous le nom de mur des Champions."
  },
  "formula-1-china": {
-  "context": "Le circuit international de Shanghai repose sur d'anciens marais remblayés au sol meuble, dans le district de Jiading, au nord-ouest du centre ; dessiné par Hermann Tilke et inauguré en 2004, son tracé reprend la forme du caractère 上, et les virages 1 à 3 s'enroulent en une spirale de plus en plus serrée."
+  "context": "Le circuit international de Shanghai repose sur d'anciens marais remblayés au sol meuble, dans le district de Jiading, au nord-ouest du centre ; dessiné par Hermann Tilke et inauguré en 2004, son tracé reprend la forme du caractère 上, et les virages 1 à 3 s'enroulent en une spirale de plus en plus serrée."
  },
  "formula-1-hungary": {
   "blurb": "le Grand Prix de Hongrie sur le Hungaroring, près de Budapest, souvent la course la plus chaude de l'année"
  },
  "formula-1-japan": {
-  "context": "Ouvert en 1962 comme piste d'essais de Honda et dessiné par l'architecte néerlandais John Hugenholtz, Suzuka se croise lui-même par un pont ; il accueille le Grand Prix du Japon depuis 1987, hormis en 2007 et 2008, disputés sur le Fuji Speedway."
+  "context": "Ouvert en 1962 comme piste d'essais de Honda et dessiné par l'architecte néerlandais John Hugenholtz, Suzuka se croise lui-même par un pont ; il accueille le Grand Prix du Japon depuis 1987, hormis en 2007 et 2008, disputés sur le Fuji Speedway."
  },
  "formula-1-madrid": {
   "blurb": "le nouveau Grand Prix de Madrid sur le circuit Madring, autour de l'IFEMA, pour ses débuts en 2026"
  },
  "formula-1-mexico": {
   "blurb": "le Grand Prix de Mexico sur l'Autódromo Hermanos Rodríguez, en altitude",
-  "context": "Le circuit se situe à environ 2 240 mètres, le plus haut du calendrier, et l'air raréfié prive les moteurs d'une partie de leur puissance ; le tracé traverse le stade de baseball autrefois appelé Foro Sol avant de rejoindre l'ancienne Peraltada. La course y est revenue en 2015."
+  "context": "Le circuit se situe à environ 2 240 mètres, le plus haut du calendrier, et l'air raréfié prive les moteurs d'une partie de leur puissance ; le tracé traverse le stade de baseball autrefois appelé Foro Sol avant de rejoindre l'ancienne Peraltada. La course y est revenue en 2015."
  },
  "formula-1-monza": {
-  "blurb": "le Grand Prix d'Italie à Monza — le « temple de la vitesse », le circuit le plus rapide de la Formule 1",
+  "blurb": "le Grand Prix d'Italie à Monza — le « temple de la vitesse », le circuit le plus rapide de la Formule 1",
+  "context": "Son Autodromo Nazionale, inauguré en 1922, figure parmi les plus anciens circuits construits à cet effet au monde ; la course de septembre est un rendez-vous à domicile pour Ferrari et ses tifosi.",
   "name": "Grand Prix de Formule 1 d'Italie"
  },
+ "formula-1-netherlands": {
+  "context": "Le circuit des dunes en bord de mer a fait son retour au calendrier de la Formule 1 en 2021 et est réputé pour ses virages relevés ; il s'agit de la course à domicile du champion néerlandais Max Verstappen, attirant d'immenses foules vêtues d'orange."
+ },
  "formula-1-qatar": {
-  "context": "Le circuit de Lusail a été inauguré le 30 septembre 2004 pour la moto et s'est doté d'un éclairage permanent en 2007 ; la Formule 1 y est arrivée en 2021, courant de nuit sur un tracé de seize virages et d'environ 5,4 kilomètres."
+  "context": "Le circuit de Lusail a été inauguré le 30 septembre 2004 pour la moto et s'est doté d'un éclairage permanent en 2007 ; la Formule 1 y est arrivée en 2021, courant de nuit sur un tracé de seize virages et d'environ 5,4 kilomètres."
  },
  "formula-1-saudi-arabia": {
   "blurb": "le Grand Prix d'Arabie saoudite sur le rapide circuit urbain de la corniche de Djeddah",
-  "context": "Disputé pour la première fois le 5 décembre 2021, le circuit de la corniche de Djeddah, long de 6,174 km, compte 27 virages et reste le tracé urbain le plus rapide de la Formule 1 ; la course s'est depuis déplacée au printemps et se court de nuit sous les projecteurs.",
+  "context": "Disputé pour la première fois le 5 décembre 2021, le circuit de la corniche de Djeddah, long de 6,174 km, compte 27 virages et reste le tracé urbain le plus rapide de la Formule 1 ; la course s'est depuis déplacée au printemps et se court de nuit sous les projecteurs.",
   "name": "Grand Prix de Formule 1 d'Arabie saoudite"
  },
  "formula-1-silverstone": {
   "blurb": "le Grand Prix de Grande-Bretagne à Silverstone, l'un des circuits les plus rapides et les plus chargés d'histoire de la Formule 1"
+ },
+ "formula-1-singapore": {
+  "context": "La Formule 1 y a couru pour la première fois en 2008, première épreuve nocturne de la discipline, sur un circuit urbain éclairé longeant le Padang et franchissant le pont Anderson ; une refonte du tracé en 2023 a supprimé quatre virages et raccourci le tour."
  },
  "formula-1-spain": {
   "blurb": "le Grand Prix d'Espagne sur le circuit de Barcelona-Catalunya",
@@ -296,23 +427,28 @@
   "blurb": "un marathon d'automne rapide qui s'achève par un sprint sur tapis rouge dans un stade, à Francfort"
  },
  "frontera-festival": {
-  "context": "Lancé en 2013 par l'organisateur santiaguin Transistor comme un rendez-vous panlatino-américain, il a réuni pour sa première édition 28 groupes sur trois scènes à l'hippodrome du Club Hípico ; en 2017, il avait déménagé à La Florida."
+  "context": "Lancé en 2013 par l'organisateur santiaguin Transistor comme un rendez-vous panlatino-américain, il a réuni pour sa première édition 28 groupes sur trois scènes à l'hippodrome du Club Hípico ; en 2017, il avait déménagé à La Florida."
  },
  "fuji-rock-festival": {
   "context": "Installé au milieu des forêts et des pistes de ski de Naeba, à Niigata, il passe pour l'un des plus beaux festivals du monde — et l'un des plus pluvieux —, où les imperméables et les bottes comptent autant que l'affiche."
  },
+ "full-force": {
+  "context": "Organisé à Ferropolis, le musée « City of Iron » où de gigantesques excavatrices à lignite désaffectées dominent les scènes, sur une péninsule au milieu d'une ancienne mine inondée."
+ },
  "fusion-festival": {
-  "blurb": "un festival de musique électronique et d'arts hostile à toute logique commerciale, sur un ancien aérodrome à Lärz"
+  "blurb": "un festival de musique électronique et d'arts hostile à toute logique commerciale, sur un ancien aérodrome à Lärz",
+  "context": "Organisé sur l'aérodrome de Lärz en Mecklembourg, il évite délibérément les sponsors et la presse, se présentant comme un « communisme de vacances » fait de théâtre, d'art et de pistes de danse ouvertes en continu."
  },
  "ghriba-pilgrimage-djerba": {
   "blurb": "le pèlerinage juif annuel à la synagogue de la Ghriba, à Erriadh, à Djerba — l'un des plus anciens d'Afrique"
  },
  "gion-matsuri-kyoto": {
   "blurb": "le festival d'un mois de Kyoto, dont les processions de chars du Yamaboko Junkō sont le point culminant",
-  "context": "Fête du sanctuaire Yasaka, dont l'origine remonte à un rituel contre la peste de 869, elle occupe tout le mois de juillet ; les hauts chars hoko et les plus petits yama sont tirés dans les rues du centre les 17 et 24 juillet, après les soirées yoiyama où la circulation est fermée."
+  "context": "Fête du sanctuaire Yasaka, dont l'origine remonte à un rituel contre la peste de 869, elle occupe tout le mois de juillet ; les hauts chars hoko et les plus petits yama sont tirés dans les rues du centre les 17 et 24 juillet, après les soirées yoiyama où la circulation est fermée."
  },
  "giro-ditalia": {
   "blurb": "le Giro — trois semaines à travers l'Italie, de la douceur printanière à la neige des grands cols",
+  "context": "L'un des trois grands tours du cyclisme, couru pour la première fois en 1909 ; son leader porte la maglia rosa, teintée comme les pages roses de La Gazzetta dello Sport, le journal qui a fondé l'épreuve.",
   "name": "Tour d'Italie"
  },
  "gnaoua-festival": {
@@ -325,7 +461,7 @@
   "blurb": "le plus grand open air de rock et de metal de Suisse, sur l'aérodrome d'Interlaken"
  },
  "greenroom-festival": {
-  "context": "Organisé depuis 2005 aux entrepôts de briques rouges du front de mer de Yokohama, il est né de la culture surf et associe musique, cinéma et art le temps d'un week-end de mai, sous la bannière « Save The Ocean »."
+  "context": "Organisé depuis 2005 aux entrepôts de briques rouges du front de mer de Yokohama, il est né de la culture surf et associe musique, cinéma et art le temps d'un week-end de mai, sous la bannière « Save The Ocean »."
  },
  "groove-on-the-grass": {
   "blurb": "un festival de plein air d'une journée, entre musique électronique et concerts, sur les pelouses de l'Emirates Golf Club",
@@ -354,14 +490,15 @@
   "blurb": "l'un des plus grands festivals de metal du monde, à Clisson, près de Nantes"
  },
  "hellow-festival": {
-  "context": "Fondé en 2008 sous le nom de Hellow Fest, il a changé plusieurs fois de site à Monterrey, du parc des canyons de La Huasteca au stade de baseball puis, depuis 2015, au Parque Fundidora ; les affiches d'août penchent désormais vers l'électro et le hip-hop."
+  "context": "Fondé en 2008 sous le nom de Hellow Fest, il a changé plusieurs fois de site à Monterrey, du parc des canyons de La Huasteca au stade de baseball puis, depuis 2015, au Parque Fundidora ; les affiches d'août penchent désormais vers l'électro et le hip-hop."
  },
  "honolulu-marathon": {
   "blurb": "un marathon chaud et humide, couru à l'aube le long de Waikiki et de Diamond Head, à Honolulu",
   "name": "Marathon d'Honolulu"
  },
  "hornbill-festival": {
-  "context": "Le village patrimonial de Kisama se trouve à une douzaine de kilomètres de Kohima ; des morungs bâtis dans le style des différentes tribus du Nagaland y entourent une arène centrale. Le festival s'est tenu pour la première fois en décembre 2000 et court aujourd'hui du 1er au 10."
+  "blurb": "le « festival des festivals » du Nagaland, à Kisama, riche en chants, en danses et en percussions naga",
+  "context": "Le village patrimonial de Kisama se trouve à une douzaine de kilomètres de Kohima ; des morungs bâtis dans le style des différentes tribus du Nagaland y entourent une arène centrale. Le festival s'est tenu pour la première fois en décembre 2000 et court aujourd'hui du 1er au 10."
  },
  "hozo-festival": {
   "context": "Les scènes s'installent sur le boulevard de 670 mètres qui descend de l'hôtel de ville jusqu'à la rivière Saïgon, dans le district 1, piétonnisé en 2015. La programmation de décembre place la pop et le hip-hop vietnamiens aux côtés d'artistes invités de l'étranger."
@@ -377,10 +514,11 @@
  },
  "indian-wells-open": {
   "blurb": "le BNP Paribas Open d'Indian Wells — du tennis dans le désert, des journées chaudes et des nuits froides",
+  "context": "Disputé chaque mois de mars à l'Indian Wells Tennis Garden, dans la Coachella Valley en Californie, il est souvent surnommé le « cinquième Grand Chelem » en raison de son envergure.",
   "name": "Open d'Indian Wells"
  },
  "indianapolis-500": {
-  "blurb": "« le plus grand spectacle de la course automobile » — l'Indy 500 sur l'Indianapolis Motor Speedway",
+  "blurb": "« le plus grand spectacle de la course automobile » — l'Indy 500 sur l'Indianapolis Motor Speedway",
   "name": "500 miles d'Indianapolis"
  },
  "inmusic-festival": {
@@ -390,7 +528,7 @@
   "context": "La reconstitution moderne remonte à 1944, à l'initiative de Humberto Vidal Unda, sur un texte en quechua de Faustino Espinoza Navarro tiré de la chronique de Garcilaso de la Vega. Elle se déroule chaque 24 juin, du Qorikancha jusqu'à l'esplanade de Sacsayhuamán."
  },
  "inti-raymi-ecuador": {
-  "context": "Célébrée autour du solstice de juin dans la province d'Imbabura, elle s'ouvre par des bains rituels à la cascade de Peguche, près d'Otavalo ; des groupes costumés dansent ensuite de communauté en communauté jusqu'à la toma de la plaza de Cotacachi, dans les jours qui entourent le 24 juin."
+  "context": "Célébrée autour du solstice de juin dans la province d'Imbabura, elle s'ouvre par des bains rituels à la cascade de Peguche, près d'Otavalo ; des groupes costumés dansent ensuite de communauté en communauté jusqu'à la toma de la plaza de Cotacachi, dans les jours qui entourent le 24 juin."
  },
  "into-the-great-wide-open": {
   "blurb": "un festival intimiste de musique indie et d'arts sur l'île de Vlieland, dans la mer des Wadden"
@@ -404,16 +542,17 @@
  },
  "isle-of-wight-festival": {
   "blurb": "un festival de rock et de pop devenu un classique, à Seaclose Park, à Newport, sur l'île de Wight",
+  "context": "L'événement fait revivre les célèbres festivals de l'île de 1968 à 1970, dont l'édition de 1970 attira une foule immense et accueillit Jimi Hendrix ; la version moderne revient chaque juin à Seaclose Park, au bord de la River Medina.",
   "name": "Festival de l'île de Wight"
  },
  "istanbul-jazz-festival": {
   "blurb": "le célèbre festival de jazz de l'İKSV, dans des lieux répartis dans tout Istanbul",
-  "context": "Organisé chaque mois de juillet depuis 1994 par l'İKSV, il déborde largement du jazz vers le rock, la pop, le blues et le reggae ; parmi ses lieux figurent le théâtre de plein air de Harbiye, le palais d'Esma Sultan, l'embarcadère de Kabataş et des jardins de consulats.",
+  "context": "Organisé chaque mois de juillet depuis 1994 par l'İKSV, il déborde largement du jazz vers le rock, la pop, le blues et le reggae ; parmi ses lieux figurent le théâtre de plein air de Harbiye, le palais d'Esma Sultan, l'embarcadère de Kabataş et des jardins de consulats.",
   "name": "Festival de jazz d'Istanbul"
  },
  "istanbul-music-festival": {
   "blurb": "le festival international de musique classique de l'İKSV, dans les lieux historiques d'Istanbul",
-  "context": "L'İKSV l'organise depuis 1973, lorsqu'il a vu le jour sous la forme plus large du Festival d'Istanbul, avant de prendre son nom actuel en 1994 ; la programmation classique passe des églises byzantines aux palais et demeures ottomans et aux salles de concert traditionnelles, et suscite des créations.",
+  "context": "L'İKSV l'organise depuis 1973, lorsqu'il a vu le jour sous la forme plus large du Festival d'Istanbul, avant de prendre son nom actuel en 1994 ; la programmation classique passe des églises byzantines aux palais et demeures ottomans et aux salles de concert traditionnelles, et suscite des créations.",
   "name": "Festival de musique d'Istanbul"
  },
  "italian-open-rome": {
@@ -426,7 +565,7 @@
  },
  "jahan-e-khusrau": {
   "blurb": "un festival de musique soufie en l'honneur d'Amir Khusrau, à New Delhi",
-  "context": "Lancé en 2001 par le cinéaste Muzaffar Ali, ce rendez-vous de trois jours consacré à la musique soufie commémore l'anniversaire de la mort du poète Amir Khusrau ; longtemps accueilli à l'Arab ki Sarai, près du tombeau de Humayun, il s'est récemment déplacé à Sunder Nursery."
+  "context": "Lancé en 2001 par le cinéaste Muzaffar Ali, ce rendez-vous de trois jours consacré à la musique soufie commémore l'anniversaire de la mort du poète Amir Khusrau ; longtemps accueilli à l'Arab ki Sarai, près du tombeau de Humayun, il s'est récemment déplacé à Sunder Nursery."
  },
  "janadriyah-festival": {
   "blurb": "le festival national du patrimoine et de la culture, près de Riyad, avec ses musiques populaires et sa danse du sabre, l'ardah",
@@ -439,7 +578,7 @@
   "blurb": "un festival de jazz d'avant-garde dans les jardins Gulbenkian, à Lisbonne"
  },
  "jazz-lima": {
-  "context": "Les musiciens péruviens mêlent volontiers le jazz aux rythmes locaux : le festejo et le landó afro-péruviens, portés par le cajón, un tambour en forme de caisse que les Africains réduits en esclavage sur la côte fabriquaient à partir de caisses d'expédition au début du XIXe siècle."
+  "context": "Les musiciens péruviens mêlent volontiers le jazz aux rythmes locaux : le festejo et le landó afro-péruviens, portés par le cajón, un tambour en forme de caisse que les Africains réduits en esclavage sur la côte fabriquaient à partir de caisses d'expédition au début du XIXe siècle."
  },
  "jazz-plaza": {
   "blurb": "le festival international de jazz de La Havane, l'un des plus importants d'Amérique latine",
@@ -467,13 +606,15 @@
   "context": "Organisée depuis 1966 et centrée sur El Cornito, la ferme de Las Tunas liée au poète du XIXe siècle Juan Cristóbal Nápoles Fajardo, elle tourne autour de la décima, strophe de dix vers, avec des concours d'improvisateurs chanteurs et le couronnement de la Flor de Birama."
  },
  "junction-2": {
-  "blurb": "un festival techno sous les voies aériennes de Boston Manor Park, dans l'ouest de Londres"
+  "blurb": "un festival techno sous les voies aériennes de Boston Manor Park, dans l'ouest de Londres",
+  "context": "Le cadre de Boston Manor Park, sous les piliers de béton de l'autoroute surélevée M4, confère à ce festival de techno une toile de fond industrielle singulière ; il a été lancé en 2016."
  },
  "jz-festival": {
   "context": "Fondé en 2005 par Ren Yuqing, qui dirige le JZ Club, il est né de la petite scène des clubs de jazz de Shanghai et occupe aujourd'hui les week-ends d'octobre sur des scènes de plein air dans les parcs de Pudong, tandis que les concerts en club se poursuivent dans toute la ville."
  },
  "kaleidoscope-festival": {
-  "blurb": "un festival de musique et d'arts d'une journée, dans le parc d'Alexandra Palace, au nord de Londres"
+  "blurb": "un festival de musique et d'arts d'une journée, dans le parc d'Alexandra Palace, au nord de Londres",
+  "context": "Alexandra Palace, le « People's Palace » victorien depuis lequel la BBC a réalisé en 1936 les premières émissions de télévision régulières en haute définition au monde, se dresse dans un parc au sommet d'une colline dont le domaine accueille ce festival d'une journée."
  },
  "kampnagel-sommerfestival": {
   "blurb": "un festival d'été international de performance et de musique, à Kampnagel, à Hambourg"
@@ -481,14 +622,143 @@
  "karneval-der-kulturen": {
   "blurb": "l'immense fête de rue multiculturelle de Berlin et son défilé, le week-end de la Pentecôte"
  },
+ "katara-dhow-festival": {
+  "context": "Le festival investit la plage et l'esplanade du village culturel de Katara, ouvert partiellement en octobre 2010 ; des boutres en bois viennent s'amarrer le long du rivage, et le sable accueille des démonstrations de pêche aux perles et de construction navale traditionnelle."
+ },
+ "kentucky-derby": {
+  "blurb": "« les deux minutes les plus palpitantes du sport » — la Run for the Roses, à Churchill Downs",
+  "context": "Courue pour la première fois en 1875 et disputée le premier samedi de mai à Churchill Downs, cette course de 1¼ mile réservée aux pur-sang de trois ans est surnommée la « Run for the Roses »."
+ },
+ "ksour-festival-tataouine": {
+  "context": "Organisé dans la région de Tataouine, dans l'extrême sud de la Tunisie, le festival célèbre le patrimoine saharien et amazigh au milieu des greniers fortifiés perchés (ksour) qui ont inspiré le nom de « Tatooine » dans Star Wars."
+ },
+ "laneway-festival": {
+  "context": "Il est né en février 2005 dans Caledonian Lane, une étroite ruelle de service du centre de Melbourne, avant de devenir trop grand pour ce cadre ; l'étape de Sydney s'est depuis tenue sur de vastes sites en plein air, dont le Sydney College of the Arts à Rozelle, le Domain et les Centennial Parklands."
+ },
+ "lboulevard-festival": {
+  "context": "Fondé en 1999 par Hicham Bahou et Mohamed Merhari et porté par l'association EAC-L'Boulvart, il s'est tenu sur des terrains de sport casablancais et aux anciens abattoirs ; la programmation de septembre associe les têtes d'affiche du soir au Tremplin, un concours diurne ouvert aux groupes de rap, de rock et de fusion sans maison de disques."
+ },
+ "les-dunes-electroniques": {
+  "context": "Le site désertique d'Ong Jmel a servi de décor à Mos Espa dans les films Star Wars ; le festival se tient en hiver au milieu des dunes à l'ouest de Tozeur."
+ },
+ "liege-bastogne-liege": {
+  "blurb": "« la Doyenne », le plus ancien des Monuments — une classique ardennaise accidentée, souvent froide et pluvieuse"
+ },
+ "lim-festival": {
+  "context": "Son jour principal tombe le treizième jour du premier mois lunaire, juste après le Tết, sur la colline de Lim et ses abords, à Tiên Du : chanteurs et chanteuses se répondent deux à deux depuis une barque sur l'étang, tandis que se tiennent alentour des joutes de lutte, des parties d'échecs et des balançoires."
+ },
+ "lollapalooza-brasil": {
+  "context": "L'édition brésilienne a débuté au Jockey Club en 2012 avant de gagner le circuit d'Interlagos en 2014, où les scènes s'installent à l'intérieur et autour de la piste ; elle a lieu en mars ou au début d'avril, lorsque la saison des pluies faiblit."
+ },
+ "lollapalooza-chile": {
+  "context": "Premier Lollapalooza organisé hors des États-Unis, il s'est ouvert le 2 avril 2011 au Parque O'Higgins, au sud du centre-ville ; il s'est tenu au Parque Bicentenario de Cerrillos de 2022 à 2025 avant d'y revenir."
+ },
+ "lollapalooza-india": {
+  "context": "La première édition asiatique du festival s'est déroulée sur deux jours en janvier 2023 au Mahalaxmi Racecourse, dans le sud de Bombay, en collaboration avec BookMyShow ; toutes les éditions suivantes sont revenues en janvier sur la pelouse du même hippodrome."
+ },
+ "machaca-fest": {
+  "context": "Créé en 2011 à la Plaza de Toros Monumental, il a déménagé en 2013 au Parque Fundidora, une ancienne aciérie devenue parc public ; il se tient désormais en juin et doit son nom au bœuf séché et effiloché du nord du Mexique."
+ },
+ "magnetic-fields": {
+  "context": "Dix années durant, le festival a occupé Alsisar Mahal, un fort-palais reconverti de la région du Shekhawati, dans le district de Jhunjhunu ; à partir de 2026, il s'installe à Khetri, tout près, où les nuits claires du Rajasthan deviennent très froides sitôt le soleil couché."
+ },
+ "malouf-constantine": {
+  "context": "Ses nuits de septembre se déroulent au théâtre régional qui porte depuis 2017 le nom de Mohamed Tahar Fergani, un an après la mort de ce chanteur de malouf constantinois ; le malouf est la branche orientale de la tradition andalouse algérienne."
+ },
+ "marrakesh-marathon": {
+  "context": "Couru pour la première fois en 1987 et disputé un dimanche de fin janvier, il part et arrive au pied de la Koutoubia et suit un parcours plat longeant les remparts, des avenues bordées de palmiers et des oliveraies ; un semi-marathon se tient le même matin."
+ },
+ "matamoros-son": {
+  "context": "C'est à Santiago que Miguel Matamoros, Siro Rodríguez et Rafael Cueto ont fondé le Trío Matamoros, le 8 mai 1925 ; le festival leur rend hommage par des concerts de son à la Casa de la Trova et tout au long de la Calle Heredia."
+ },
+ "mawazine": {
+  "blurb": "l'un des plus grands festivals de musique du monde, « Rythmes du monde », dans toute la ville de Rabat"
+ },
+ "mdlbeast-soundstorm": {
+  "context": "Créé en décembre 2019, le festival phare de MDLBEAST se tient en plein désert, à Banban, au nord de Riyad, et s'inscrit désormais dans la Riyadh Season ; l'édition 2023 s'est déroulée du 14 au 16 décembre."
+ },
+ "mdlbeast-xp": {
+  "context": "La conférence professionnelle de MDLBEAST se tient dans le JAX District, à Diriyah, un alignement d'entrepôts reconvertis de la périphérie nord-ouest de Riyad qui abrite aussi des galeries d'art ; tables rondes et ateliers y côtoient des concerts vitrines avant Soundstorm."
+ },
+ "medusa-festival": {
+  "context": "Organisé sur les plages de Cullera, au sud de Valence, le Medusa est l'un des plus grands événements de musique dance d'Espagne ; en 2022, une tempête de vent a fait s'effondrer une partie de la scène principale."
+ },
+ "metrock": {
+  "context": "Créé en 2013 au parc de Wakasu, dans l'arrondissement de Kōtō, où il est resté jusqu'en 2024 avant de gagner le parc Sea Forest, sur la baie de Tokyo ; une édition d'Osaka est venue s'y ajouter en 2016, et toutes deux se tiennent sur un week-end de mai."
+ },
+ "mexico-city-marathon": {
+  "context": "Couru pour la première fois en 1983, il emprunte depuis 2019 un parcours inversé : le départ est donné à Ciudad Universitaria, au sud, puis la course remonte vers le nord par Insurgentes et le Paseo de la Reforma jusqu'au Zócalo, tout du long au-dessus de 2 200 mètres d'altitude."
+ },
+ "midi-music-festival": {
+  "context": "La première édition s'est tenue les 30 avril et 1er mai 2000 dans la salle de l'école de musique Midi, à Pékin, portée pour l'essentiel par les groupes de l'établissement ; elle est passée en plein air, au parc international de sculpture de Pékin, en 2004."
+ },
+ "milan-san-remo": {
+  "blurb": "« La Primavera », le plus long des Monuments d'un jour, de Milan à San Remo, sur la côte ligure",
+  "context": "Avec environ 290 km, c'est la plus longue course professionnelle d'un jour, disputée en mars ; l'issue se joue souvent dans les ascensions tardives de la Cipressa et du Poggio, au-dessus de la côte."
+ },
+ "misiones-de-chiquitos": {
+  "context": "Biennal depuis 1996, il se joue dans les églises restaurées des missions jésuites des basses terres de la Chiquitania et puise dans le fonds mis au jour lors de cette restauration : des milliers de pages de musique sacrée qui y furent copiées aux XVIIe et XVIIIe siècles."
+ },
+ "modern-sky-festival": {
+  "context": "La première édition s'est déroulée sur trois jours au parc de Haidian, en octobre 2007, avec quatre scènes, plus d'une centaine de groupes et les Yeah Yeah Yeahs en tête d'affiche ; il reste la vitrine propre du label, distincte de sa marque Strawberry, plus vaste."
+ },
+ "musica-contemporanea-habana": {
+  "context": "Convoqué par l'UNEAC depuis 1984, il réunit une semaine durant compositeurs et ensembles cubains et étrangers autour de créations et de concerts de musique nouvelle dans les salles de La Havane ; le compositeur Harold Gramatges compte parmi les figures qui en ont façonné les premières éditions."
+ },
+ "musica-sacra-quito": {
+  "context": "La Fundación Teatro Nacional Sucre l'organise depuis le début des années 2000 et en a dépassé la vingtième édition ; les concerts investissent les églises, les cloîtres et les salles patrimoniales du centre colonial de Quito, inscrit par l'UNESCO en 1978."
+ },
+ "naadam-mongolia": {
+  "blurb": "la fête nationale mongole des « trois jeux virils » — lutte, course de chevaux et tir à l'arc",
+  "context": "Célébré du 11 au 13 juillet, il s'ouvre par une cérémonie au stade national d'Oulan-Bator, où 512 lutteurs s'affrontent dans un tableau à élimination directe ; les courses de chevaux se disputent en pleine campagne, hors de la ville, montées par des enfants."
+ },
+ "nanning-folk-song-festival": {
+  "context": "Né en mars 1993 sous le nom de Festival international du chant populaire du Guangxi, il a été rebaptisé en 1999 avec l'accord des autorités centrales et régionales ; il se tient désormais en octobre ou en novembre à Nanning, capitale de la région autonome zhuang du Guangxi."
+ },
+ "new-years-eve-sydney": {
+  "context": "Organisé par la municipalité de Sydney autour de Port Jackson, il commence par un tir à 21 heures, avant celui de minuit ; tous deux partent de barges, de l'Opéra et du pont, dont le tablier laisse tomber une cascade d'environ 1 100 feux dorés."
+ },
+ "nh7-weekender": {
+  "blurb": "« le festival de musique le plus joyeux » — un festival indépendant multigenre dont l'édition mère se tient à Pune"
+ },
+ "nha-trang-sea-festival": {
+  "context": "Nha Trang occupe une baie abritée de la côte centre-sud, dans la province de Khánh Hòa ; le programme biennal de défilés et de scènes en plein air se concentre sur la place 2 Tháng 4 et sur la promenade du bord de mer, le long de la rue Trần Phú, généralement au début de l'été."
+ },
+ "oasis-festival-marrakech": {
+  "context": "Lancé en 2015, il investit le temps d'un week-end de septembre un complexe hôtelier de la campagne, aux abords de Marrakech : les têtes d'affiche house et techno jouent au bord de la piscine dans la journée, puis sur des scènes en plein air à la nuit tombée, et des artistes marocains partagent l'affiche."
+ },
+ "obon-japan": {
+  "context": "Le 16 août, pour clore l'Obon, cinq brasiers sont allumés tour à tour à partir de 20 heures sur les collines qui entourent Kyoto : le caractère dai sur deux d'entre elles, les mots myō et hō, un bateau et un portail torii, afin de renvoyer chez eux les esprits venus en visite."
+ },
+ "oktoberfest": {
+  "context": "Tout a commencé en 1810 avec les festivités du mariage du prince héritier Louis et de la princesse Thérèse, dont la prairie porte le nom ; le maire perce le premier fût sous la tente Schottenhamel pour donner le coup d'envoi, et des manèges tournent entre les tentes à bière."
+ },
  "osaka-marathon": {
-  "context": "Couru pour la première fois en 2011, il s'élance depuis 2019 du parc du château d'Osaka, où il fait également son arrivée, avec une boucle par les arrondissements centraux ; en 2022, il a absorbé le marathon Mainichi du lac Biwa, épreuve de longue tradition, qui lui fournit son plateau masculin d'élite."
+  "context": "Couru pour la première fois en 2011, il s'élance depuis 2019 du parc du château d'Osaka, où il fait également son arrivée, avec une boucle par les arrondissements centraux ; en 2022, il a absorbé le marathon Mainichi du lac Biwa, épreuve de longue tradition, qui lui fournit son plateau masculin d'élite."
+ },
+ "pacific-music-festival": {
+  "context": "Leonard Bernstein l'a fondé en 1990 comme académie d'été pour de jeunes instrumentistes venus du monde entier ; répétitions et concerts se partagent entre le Sapporo Concert Hall Kitara et la scène en plein air du Sapporo Art Park."
+ },
+ "palio-di-siena": {
+  "context": "Une seconde édition, le Palio dell'Assunta, se tient le 16 août ; chaque cheval et jockey représente l'une des contrade historiques de Sienne, ou quartiers de la ville, faisant trois fois le tour du Campo."
  },
  "paris-nice": {
-  "context": "Course à étapes d'une semaine disputée en mars de la région parisienne jusqu'à Nice, sur la Côte d'Azur, Paris–Nice est surnommée « la Course au soleil »."
+  "blurb": "« la Course au soleil », une épreuve à étapes d'une semaine, de la région parisienne à la Côte d'Azur",
+  "context": "Course à étapes d'une semaine disputée en mars de la région parisienne jusqu'à Nice, sur la Côte d'Azur, Paris–Nice est surnommée « la Course au soleil »."
  },
  "paris-roubaix": {
-  "context": "Classique d'un jour sur les pavés disputée chaque avril jusqu'au vélodrome de Roubaix, Paris–Roubaix est surnommée « L'Enfer du Nord » pour ses secteurs pavés impitoyables."
+  "blurb": "« l'Enfer du Nord » — des pavés impitoyables jusqu'au vélodrome de Roubaix, poussière ou boue selon le jour",
+  "context": "Classique d'un jour sur les pavés disputée chaque avril jusqu'au vélodrome de Roubaix, Paris–Roubaix est surnommée « L'Enfer du Nord » pour ses secteurs pavés impitoyables."
+ },
+ "parookaville": {
+  "blurb": "un immense festival de musique électronique et sa « ville », sur l'aérodrome de Weeze, à la frontière néerlandaise",
+  "context": "Construite sur le terrain de l'aéroport de Weeze, la « City of Dreams » temporaire dispose de son propre maire, de ses rues et d'institutions civiques factices aux côtés de plusieurs scènes de house et d'EDM."
+ },
+ "parranda-de-san-pedro": {
+  "context": "Le 29 juin, les parranderos de Guatire et de Guarenas, la ville voisine, parcourent les rues le visage noirci, en redingote et en chapeau, en frappant l'une contre l'autre des cotizas, des sandales de cuir ; un homme incarne María Ignacia et porte une poupée qui figure sa fille Rosa Ignacia."
+ },
+ "pentaport-rock-festival": {
+  "context": "Il descend du Tri-port Rock Festival, manifestation organisée à Songdo en 1999 et annulée dès sa première année ; relancé sous son nom actuel en 2006, il occupe désormais trois jours sur des sites en plein air d'Incheon, fin juillet ou début août."
  },
  "pinkpop-festival": {
   "context": "Organisé depuis 1970, généralement durant le week-end de la Pentecôte au début de l'été, il figure parmi les plus anciens festivals pop annuels au monde et se tient depuis longtemps dans la région du Limbourg, au sud des Pays-Bas."
@@ -499,6 +769,39 @@
  "positivus-festival": {
   "context": "L'un des plus grands festivals de musique des pays baltes, organisé depuis longtemps chaque été sur la côte, à Salacgrīva, dans le nord de la Lettonie."
  },
+ "primavera-habana": {
+  "context": "Fondé en 1981 par le compositeur Juan Blanco sous le nom de « Primavera en Varadero », ce festival international de musique électroacoustique s'est ensuite installé dans la capitale, où il se tient désormais tous les deux ans dans les salles de concert de La Havane."
+ },
+ "pujllay-tarabuco": {
+  "context": "Célébrée le troisième dimanche de mars, elle commémore la victoire des Yampara sur les troupes royalistes à Jumbate, le 12 mars 1816 ; on dresse dans le village une pukara, tour de bois garnie de pain, de fruits et de viande, autour de laquelle on danse."
+ },
+ "pulso-gnp": {
+  "context": "La première édition s'est tenue en juin 2018 sur le terrain de l'ancien aéroport de Querétaro ; depuis 2023, le festival s'est déplacé à l'Autódromo de Querétaro, à El Marqués, avec des affiches mêlant rock mexicain et artistes internationaux."
+ },
+ "qatar-national-day": {
+  "context": "La loi no 11 de 2007 a fixé la fête nationale au 18 décembre, date de l'accession de Jassim bin Mohammed Al Thani en 1878 ; le site de Darb Al Saai a quitté Al Sadd pour un terrain de 150 000 mètres carrés à Umm Salal Mohammed."
+ },
+ "quest-festival": {
+  "context": "Le site est le Sơn Tinh Camp, au bord d'un lac dans les collines boisées à l'ouest de Hanoï ; les tentes y sont montées pour trois jours et plusieurs scènes se partagent le programme avec des ateliers, des projections de films et de grandes installations artistiques, généralement en novembre."
+ },
+ "quilmes-rock": {
+  "context": "Baptisé du nom de la brasserie qui le finance, le festival a vu le jour en 2003 sur un terrain annexe du Monumental de River Plate ; après une longue interruption, il est revenu en 2022 sur le site de Tecnópolis, à Villa Martelli, au nord de la ville."
+ },
+ "quitofest": {
+  "context": "Organisé pour la première fois en 2003 dans le Parque La Carolina, il s'est ensuite fixé au Parque Itchimbía, au-dessus de la vieille ville, et a également investi le Parque Bicentenario, sur le site de l'ancien aéroport ; l'entrée y est le plus souvent, mais pas toujours, gratuite."
+ },
+ "ravolution-festival": {
+  "context": "C'est une marque vietnamienne de musique électronique, née dans le pays, qui existe depuis plus de dix ans ; les éditions récentes se sont tenues en plein air sur des terrains de stade à Thủ Đức, de l'autre côté de la rivière Saïgon, à l'est du centre du district 1, et non au cœur de la ville."
+ },
+ "redfestdxb": {
+  "context": "Lancé en 2013 par le promoteur Done Events en collaboration avec Virgin Radio Dubaï 104.4, il occupe l'amphithéâtre de Dubai Media City deux soirs de février ; Jessie J, Rita Ora et Sean Paul y ont été têtes d'affiche."
+ },
+ "reveillon-rio": {
+  "context": "La foule se rassemble sur tout l'arc de la plage de Copacabana, en grande partie vêtue de blanc, tandis que les feux d'artifice sont tirés depuis des barges ancrées au large ; beaucoup entrent dans les vagues pour y déposer des fleurs à Iemanjá à minuit."
+ },
+ "rhythm-and-vines": {
+  "context": "Trois amis de l'université d'Otago l'ont lancé le 31 décembre 2003 comme une fête d'une seule nuit pour environ 1 800 personnes, au domaine viticole de Waiohika Estate, près de Gisborne ; il est ensuite devenu un événement de plusieurs jours attirant des dizaines de milliers de festivaliers."
+ },
  "rocking-the-daisies": {
   "context": "Installé sur le domaine viticole de Cloof, aux abords de Darling, à environ 75 kilomètres au nord du Cap, dans la région viticole du Swartland, il occupe un week-end d'octobre sur une exploitation en activité, avec campings et emplacements de glamping au milieu des vignes."
  },
@@ -506,16 +809,20 @@
   "blurb": "un festival gratuit de musique chilienne soutenu par l'État, sur le front de mer de Valparaíso",
   "context": "Créé en 2004 dans l'ancienne prison de Valparaíso devenue le Parque Cultural, il est organisé gratuitement par le programme Escuelas de Rock du ministère de la Culture et s'est également tenu au Muelle Barón et au Parque Italia."
  },
+ "roland-garros": {
+  "context": "Baptisé du nom de l'aviateur Roland Garros, le site parisien a ouvert en 1928 et reste le seul Grand Chelem encore disputé sur terre battue ; Rafael Nadal y a remporté le titre en simple messieurs un record de quatorze fois."
+ },
  "rolling-loud-thailand": {
   "blurb": "l'édition asiatique du festival de hip-hop Rolling Loud, près de Pattaya",
-  "context": "Né à Miami en 2015, Rolling Loud a donné sa première édition asiatique au Legend Siam, parc à thème culturel situé aux abords de Pattaya, dans la province de Chonburi, du 13 au 15 avril 2023 ; la deuxième édition thaïlandaise s'est tenue du 22 au 24 novembre 2024."
+  "context": "Né à Miami en 2015, Rolling Loud a donné sa première édition asiatique au Legend Siam, parc à thème culturel situé aux abords de Pattaya, dans la province de Chonburi, du 13 au 15 avril 2023 ; la deuxième édition thaïlandaise s'est tenue du 22 au 24 novembre 2024."
  },
  "romerias-de-mayo": {
   "blurb": "un festival de jeunesse consacré aux arts et à la musique, à Holguín, dans l'est de Cuba",
   "context": "Relancé en 1994 par les jeunes artistes de l'Asociación Hermanos Saíz, il s'ouvre chaque 3 mai par l'ascension de la Loma de la Cruz, la colline en escaliers qui domine Holguín au nord et que couronne une croix depuis la fin du XVIIIe siècle."
  },
  "rose-parade-pasadena": {
-  "blurb": "le défilé de chars fleuris du Tournament of Roses, à Pasadena, le jour de l'An"
+  "blurb": "le défilé de chars fleuris du Tournament of Roses, à Pasadena, le jour de l'An",
+  "context": "Organisé à Pasadena le jour de l'An depuis 1890, le Tournament of Roses met en scène des chars recouverts de fleurs ; lorsque le 1er janvier tombe un dimanche, il est reporté au 2 janvier."
  },
  "roskilde-festival": {
   "blurb": "l'un des plus grands festivals de musique d'Europe, dans les champs aux abords de Roskilde"
@@ -528,6 +835,9 @@
  },
  "ruisrock": {
   "blurb": "l'un des plus anciens festivals de rock d'Europe, sur l'île de Ruissalo, au large de Turku"
+ },
+ "sahara-festival-douz": {
+  "blurb": "courses de dromadaires, folklore et traditions bédouines à Douz, « la porte du Sahara »"
  },
  "san-fermin-pamplona": {
   "context": "Le festival se déroule du 6 au 14 juillet en l'honneur de saint Fermin, et ses lâchers de taureaux au petit matin, sur un parcours de 875 mètres jusqu'aux arènes, ont été popularisés à l'international par le roman d'Ernest Hemingway The Sun Also Rises."
@@ -546,7 +856,7 @@
   "blurb": "un festival de blues sur l'île açorienne de Santa Maria, au milieu de l'Atlantique"
  },
  "sapporo-snow-festival": {
-  "context": "Il est né en 1950, lorsque des lycéens de la ville ont élevé six statues de neige dans le parc Odori ; la manifestation, qui dure une semaine en février, se répartit aujourd'hui sur trois sites — Odori lui-même, les sculptures de glace de Susukino et la halle Tsudome."
+  "context": "Il est né en 1950, lorsque des lycéens de la ville ont élevé six statues de neige dans le parc Odori ; la manifestation, qui dure une semaine en février, se répartit aujourd'hui sur trois sites — Odori lui-même, les sculptures de glace de Susukino et la halle Tsudome."
  },
  "saptak-festival": {
   "context": "Organisé depuis 1980 par l'école de musique Saptak, fondée par Nandan et Manju Mehta avec d'autres musiciens, il se tient du 1er au 13 janvier sur le campus du L. D. Arts College d'Ahmedabad, en face de l'IIM Ahmedabad."
@@ -565,19 +875,19 @@
   "blurb": "l'un des plus grands festivals de musique en plein air gratuits de Hesse, dans les douves du château de Darmstadt"
  },
  "seiji-ozawa-matsumoto": {
-  "context": "Seiji Ozawa l'a fondé en 1992 sous le nom de Saito Kinen Festival, en hommage à son maître Hideo Saito, avant qu'il ne soit rebaptisé en son propre honneur en 2015 ; l'orchestre se réunit à la fin de chaque été dans la ville-château de Matsumoto."
+  "context": "Seiji Ozawa l'a fondé en 1992 sous le nom de Saito Kinen Festival, en hommage à son maître Hideo Saito, avant qu'il ne soit rebaptisé en son propre honneur en 2015 ; l'orchestre se réunit à la fin de chaque été dans la ville-château de Matsumoto."
  },
  "selvamonos": {
   "context": "Organisé depuis 2009 à 1 814 mètres d'altitude dans la forêt de nuages de Pasco, il commence par plusieurs journées d'ateliers gratuits et de concerts de rue à Oxapampa — ville fondée en 1891 par des migrants tyroliens et rhénans —, puis se poursuit par deux jours de concerts au Fundo Cemayu."
  },
  "semanas-musicales-frutillar": {
-  "context": "Fondé en 1968, il se déroule du 27 janvier au 5 février environ et propose une trentaine à une quarantaine de concerts classiques ; il a pour cadre depuis 2011 le Teatro del Lago, la salle inaugurée en novembre 2010 au bord de l'eau."
+  "context": "Fondé en 1968, il se déroule du 27 janvier au 5 février environ et propose une trentaine à une quarantaine de concerts classiques ; il a pour cadre depuis 2011 le Teatro del Lago, la salle inaugurée en novembre 2010 au bord de l'eau."
  },
  "seoul-marathon": {
-  "context": "Organisé par le quotidien Dong-A Ilbo, il existe depuis 1931 et se court sur la distance complète du marathon depuis 1964 ; à la mi-mars, le parcours part de la place Gwanghwamun vers le sud-est pour s'achever dans l'enceinte du stade principal des Jeux olympiques de 1988, à Jamsil."
+  "context": "Organisé par le quotidien Dong-A Ilbo, il existe depuis 1931 et se court sur la distance complète du marathon depuis 1964 ; à la mi-mars, le parcours part de la place Gwanghwamun vers le sud-est pour s'achever dans l'enceinte du stade principal des Jeux olympiques de 1988, à Jamsil."
  },
  "shanghai-masters": {
-  "context": "Le centre de Qizhong se trouve à Maqiao, dans le district de Minhang, à l'extrême sud-ouest de la ville ; son court principal, ouvert en 2005, est coiffé d'un toit de huit pétales coulissants qui se referme à la manière du magnolia, la fleur emblème de Shanghai."
+  "context": "Le centre de Qizhong se trouve à Maqiao, dans le district de Minhang, à l'extrême sud-ouest de la ville ; son court principal, ouvert en 2005, est coiffé d'un toit de huit pétales coulissants qui se referme à la manière du magnolia, la fleur emblème de Shanghai."
  },
  "shop-qatar": {
   "context": "La première édition s'est tenue du 7 janvier au 7 février 2017 sous l'égide de l'office du tourisme du Qatar, avec une trentaine de boutiques éphémères réparties dans cinq centres commerciaux participants, des tirages au sort hebdomadaires et une cérémonie de clôture dotée d'un gros lot."
@@ -587,20 +897,25 @@
   "context": "Un festival de musique urbaine organisé dans le parc de Kaisaniemi, au centre d'Helsinki."
  },
  "simple-life-festival": {
-  "blurb": "un festival décontracté d'auteurs-compositeurs et d'art de vivre, organisé à Shanghai"
+  "blurb": "un festival décontracté d'auteurs-compositeurs et d'art de vivre, organisé à Shanghai",
+  "context": "Lancé en décembre 2006 au Huashan 1914 Creative Park de Taipei par le compositeur Jonathan Lee et le fondateur de label Landy Chang, il associe des auteurs-compositeurs de langue mandarine à un marché de petits artisans ; les éditions shanghaïennes ont commencé en 2014."
  },
  "singapore-marathon": {
-  "context": "Créée en décembre 1982, l'épreuve a tenté un départ en soirée en 2019, mais elle s'élance désormais vers 4 h 30, si bien qu'une grande partie de la course se déroule dans l'obscurité ; la chaleur et l'humidité laissent malgré tout les temps d'arrivée loin derrière ceux des marathons des villes tempérées."
+  "context": "Créée en décembre 1982, l'épreuve a tenté un départ en soirée en 2019, mais elle s'élance désormais vers 4 h 30, si bien qu'une grande partie de la course se déroule dans l'obscurité ; la chaleur et l'humidité laissent malgré tout les temps d'arrivée loin derrière ceux des marathons des villes tempérées."
  },
  "singapore-national-day": {
   "blurb": "le défilé de la fête nationale de Singapour et le feu d'artifice de Marina Bay",
-  "context": "Singapour s'est séparée de la Malaisie le 9 août 1965, et la National Day Parade commémore cette date chaque année depuis 1966 par un défilé, un survol de l'armée de l'air, la récitation du serment national et un feu d'artifice ; le lieu alterne entre le Padang et Marina Bay."
+  "context": "Singapour s'est séparée de la Malaisie le 9 août 1965, et la National Day Parade commémore cette date chaque année depuis 1966 par un défilé, un survol de l'armée de l'air, la récitation du serment national et un feu d'artifice ; le lieu alterne entre le Padang et Marina Bay."
  },
  "siren-call": {
   "blurb": "un festival indie et alternatif dans l'enceinte de l'abbaye de Neumünster, à Luxembourg"
  },
+ "smukfest": {
+  "blurb": "un festival très aimé, dans les hêtraies de Skanderborg (« le beau festival »)",
+  "context": "Surnommé « le plus beau festival du Danemark », il se tient chaque mois d'août dans les hêtraies de Skanderborg."
+ },
  "sole-dxb": {
-  "context": "Fondé en 2010 par quatre amis de Dubaï, il a connu sa première édition en février 2011 dans un entrepôt d'Al Quoz, autour de la projection d'un film sur les sneakers ; il se tient depuis 2014 dans le Dubai Design District, généralement sur trois jours."
+  "context": "Fondé en 2010 par quatre amis de Dubaï, il a connu sa première édition en février 2011 dans un entrepôt d'Al Quoz, autour de la projection d'un film sur les sneakers ; il se tient depuis 2014 dans le Dubai Design District, généralement sur trois jours."
  },
  "solidays": {
   "blurb": "un festival de musique caritatif à l'hippodrome de Longchamp, à Paris"
@@ -614,13 +929,67 @@
  },
  "songkran-thailand": {
   "blurb": "la fête de l'eau du Nouvel An thaï, célébrée dans tout le pays à dates fixes",
-  "context": "Célébré du 13 au 15 avril, il commence par de l'eau parfumée versée sur les statues du Bouddha et sur les mains des aînés en signe de bénédiction ; à Bangkok, des rues entières se livrent aux batailles d'eau, parmi lesquelles Khao San Road et Silom."
+  "context": "Célébré du 13 au 15 avril, il commence par de l'eau parfumée versée sur les statues du Bouddha et sur les mains des aînés en signe de bénédiction ; à Bangkok, des rues entières se livrent aux batailles d'eau, parmi lesquelles Khao San Road et Silom."
+ },
+ "soudah-season": {
+  "context": "La Soudah Season est un programme estival sur le Jabal Soudah, au-dessus d'Abha, officiellement le point le plus haut d'Arabie saoudite à 3 015 m, même si un relevé de 2018 l'a placé légèrement en dessous du Jabal Ferwa voisin ; les nuages enveloppent souvent les pentes couvertes de genévriers."
+ },
+ "south-facing-festival": {
+  "context": "Les concerts se déroulent au Crystal Palace Bowl, un amphithéâtre naturel au bord d'un lac situé dans le parc historique de Crystal Palace Park ; cette série estivale a été lancée en 2021."
+ },
+ "splendour-in-the-grass": {
+  "context": "Créé en 2001 près de Byron Bay, puis accueilli à Woodford, dans le Queensland, en 2010 et 2011, il s'est fixé en 2013 à North Byron Parklands, à Yelgun ; sa date de fin juillet tombe en plein hiver subtropical, et l'édition 2024 a été annulée."
  },
  "stagecoach": {
   "context": "Un festival de musique country à l'Empire Polo Club d'Indio, en Californie, organisé le week-end suivant Coachella, fin avril, sur le même site désertique."
  },
+ "strade-bianche": {
+  "context": "Course relativement jeune disputée pour la première fois en 2007, elle se court début mars sur les secteurs de graviers non revêtus, le « sterrato », de la campagne siennoise, avant l'arrivée sur la Piazza del Campo."
+ },
+ "summer-sonic": {
+  "context": "Le volet tokyoïte occupe le Zozo Marine Stadium et les halls attenants du Makuhari Messe, à Chiba ; depuis 2002, il se déroule en même temps qu'une édition à Osaka, la plupart des artistes jouant dans une ville le samedi et dans l'autre le dimanche."
+ },
+ "sunburn-festival": {
+  "context": "La première édition s'est tenue sur la plage de Candolim les 28 et 29 décembre 2007 ; après trois années à Pune, le festival est revenu à Goa, et les éditions récentes ont investi le terrain dégagé qui domine la plage de Vagator, dans les tout derniers jours de décembre."
+ },
+ "sydney-marathon": {
+  "context": "Couru pour la première fois en avril 2000 comme épreuve test des Jeux olympiques de Sydney, il suit un parcours en ligne qui part de North Sydney, franchit le Harbour Bridge et s'achève à l'Opéra ; sa date est passée de la mi-septembre à la fin août en 2025."
+ },
+ "taif-season": {
+  "context": "Taïf s'élève à 1 879 m dans les monts Sarat et sert depuis longtemps de villégiature estivale au royaume ; la saison investit notamment le parc Al-Rudaf, parmi les affleurements de granit au sud de la ville, et le site historique du souk Okaz, au nord."
+ },
+ "tecate-live-out": {
+  "context": "La première édition s'est tenue le 12 décembre 2015 au Parque Fundidora, avec The Strokes en tête d'affiche ; le festival s'est depuis installé à l'automne, toujours largement porté par des artistes internationaux de rock et de pop."
+ },
+ "tecate-pal-norte": {
+  "context": "Né en 2012 sous la forme d'un festival de rock d'une seule journée au Parque Diego Rivera, il a déménagé en 2013 au Parque Fundidora, où un haut fourneau conservé de l'ancienne aciérie domine le site ; il s'étend désormais sur trois jours au printemps."
+ },
+ "timgad-festival": {
+  "context": "Lancé en 1967 et interrompu de 1986 à 1996, il n'utilise plus le théâtre romain mais un théâtre moderne de 6 000 places élevé à côté du site en 2010 ; l'affiche de juillet va de la chanson chaouie et du raï au rap et au reggae."
+ },
+ "tomorrowland-brasil": {
+  "context": "Il se tient au Parque Maeda, domaine agricole et de loisirs aux abords d'Itu, à une centaine de kilomètres de São Paulo ; après les éditions de 2015 et 2016, il s'est interrompu avant de revenir en octobre 2023, et se déroule depuis chaque mois d'octobre."
+ },
  "ultra-europe": {
   "context": "L'édition européenne du festival de musique électronique dance Ultra, organisée chaque été sur la côte dalmate à Split."
+ },
+ "ultra-korea": {
+  "context": "L'édition coréenne a vu le jour sur deux jours en août 2012, est passée au mois de juin l'année suivante et s'étend sur trois jours depuis 2016 ; elle se tient dans le complexe sportif de Jamsil, dont le stade olympique fut l'enceinte principale des Jeux de 1988."
+ },
+ "venice-carnival": {
+  "context": "Les festivités montent en puissance durant les semaines précédant le Carême et s'achèvent le Mardi gras ; l'un des temps forts est le « Volo dell'Angelo », lorsqu'un personnage costumé descend par un câble depuis le Campanile jusqu'à la Piazza San Marco."
+ },
+ "vina-del-mar": {
+  "context": "Organisé pour la première fois du 21 au 28 février 1960, il se joue devant un amphithéâtre de 15 000 places dans le parc de la Quinta Vergara, dont le public est surnommé « el monstruo » pour son pouvoir d'exiger des rappels ou de huer un artiste jusqu'à le chasser de la scène."
+ },
+ "vive-latino": {
+  "context": "La première édition s'est tenue sur deux jours en novembre 1998 au Foro Sol, le stade situé dans l'enceinte de l'Autódromo, avec 42 artistes à l'affiche ; le festival s'est depuis installé sur un week-end de mars et attire des groupes de toute l'Amérique latine et d'Espagne."
+ },
+ "vivo-x-el-rock": {
+  "context": "La première édition s'est déroulée le 25 mai 2013 au Plaza Norte de Lima, avec des groupes péruviens uniquement ; les artistes internationaux sont venus plus tard, en même temps que des sites plus vastes comme l'Estadio San Marcos et jusqu'à quatre scènes dans la même journée."
+ },
+ "wacken-open-air": {
+  "context": "Organisé dans un village d'à peine deux mille habitants en pleine campagne du Schleswig-Holstein, le W :O :A attire environ 75 000 fans de metal et affiche régulièrement complet bien à l'avance."
  },
  "waterworks-festival": {
   "blurb": "un festival de musique électronique à Gunnersbury Park, dans l'ouest de Londres"
@@ -634,15 +1003,15 @@
  },
  "wimbledon": {
   "blurb": "le plus ancien tournoi de tennis du monde, disputé sur gazon à l'All England Club",
-  "context": "Le site se trouve Church Road, dans le quartier de Wimbledon, au sud-ouest de Londres, où le club est installé depuis 1922 ; la quinzaine s'ouvre le dernier lundi de juin ou le premier de juillet, et le Centre Court est doté d'un toit rétractable depuis 2009."
+  "context": "Le site se trouve Church Road, dans le quartier de Wimbledon, au sud-ouest de Londres, où le club est installé depuis 1922 ; la quinzaine s'ouvre le dernier lundi de juin ou le premier de juillet, et le Centre Court est doté d'un toit rétractable depuis 2009."
  },
  "winter-at-tantora": {
   "blurb": "un festival de patrimoine et de musique à AlUla, avec des concerts de têtes d'affiche dans la salle Maraya, tout en miroirs",
-  "context": "Il a ouvert le 20 décembre 2018 et tire son nom d'un cadran solaire de la vieille ville d'AlUla qui marquait le changement de saison ; les concerts se tiennent à Maraya, homologué en 2019 comme le plus grand bâtiment recouvert de miroirs au monde."
+  "context": "Il a ouvert le 20 décembre 2018 et tire son nom d'un cadran solaire de la vieille ville d'AlUla qui marquait le changement de saison ; les concerts se tiennent à Maraya, homologué en 2019 comme le plus grand bâtiment recouvert de miroirs au monde."
  },
  "wonderfruit": {
   "blurb": "un festival d'art, de musique et de développement durable aux Fields, près de Pattaya",
-  "context": "Lancé en décembre 2014 dans la province de Chonburi, dans l'arrière-pays de Pattaya, il associe la musique à des installations artistiques et architecturales, des conférences, des ateliers et des banquets de la ferme à la table ; l'édition de décembre a été interrompue par le deuil royal en 2016, puis par la pandémie."
+  "context": "Lancé en décembre 2014 dans la province de Chonburi, dans l'arrière-pays de Pattaya, il associe la musique à des installations artistiques et architecturales, des conférences, des ateliers et des banquets de la ferme à la table ; l'édition de décembre a été interrompue par le deuil royal en 2016, puis par la pandémie."
  },
  "woodstaco": {
   "context": "Né près de Curicó en 2008 d'une réunion entre amis, ce festival de rock estival de trois jours a changé plusieurs fois de site rural à travers la région du Maule et plante aujourd'hui son campement sur le domaine Trapiche San Manuel, à Catillo, près de Parral."
@@ -655,14 +1024,14 @@
  },
  "yamor-festival": {
   "blurb": "la fête des récoltes d'Otavalo, avec musique et danses andines et le yamor, la boisson traditionnelle",
-  "context": "Otavalo s'étend au pied du volcan Imbabura, près du lac San Pablo ; la fête est née d'une initiative de jeunes du cru au début des années 1950, et le yamor lui-même est une chicha fermentée à partir de sept variétés de maïs, dont le chulpi, le canguil, le morocho et la jora germée."
+  "context": "Otavalo s'étend au pied du volcan Imbabura, près du lac San Pablo ; la fête est née d'une initiative de jeunes du cru au début des années 1950, et le yamor lui-même est une chicha fermentée à partir de sept variétés de maïs, dont le chulpi, le canguil, le morocho et la jora germée."
  },
  "yosakoi-matsuri": {
   "context": "Créé en 1954 par la chambre de commerce de Kōchi pour rivaliser avec l'Awa Odori de Tokushima, il se déroule du 9 au 12 août et réunit quelque deux cents équipes dont les danseurs portent tous des naruko, des claquoirs en bois autrefois utilisés pour éloigner les oiseaux des rizières."
  },
  "zeytinli-rock-festival": {
   "blurb": "le plus grand festival de rock de Turquie, au bord de la mer Égée, à Zeytinli, près d'Edremit",
-  "context": "Organisé pour la première fois en 2005 sur le littoral égéen d'Edremit, c'est un festival de plusieurs jours avec camping, à la fin du mois d'août ; interrompu de 2009 à 2013, il a repris en 2014 avant d'être bloqué par la préfecture de district en 2022."
+  "context": "Organisé pour la première fois en 2005 sur le littoral égéen d'Edremit, c'est un festival de plusieurs jours avec camping, à la fin du mois d'août ; interrompu de 2009 à 2013, il a repris en 2014 avant d'être bloqué par la préfecture de district en 2022."
  },
  "zhangbei-grassland-festival": {
   "context": "Organisé pour la première fois sur trois jours en août 2009 sur les prairies de Bashang, dans le district de Zhangbei rattaché à Zhangjiakou, au nord du Hebei et au nord-ouest de Pékin, le site se situe à près de 1 400 mètres, assez haut pour que les nuits restent froides au cœur de l'été."

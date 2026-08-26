@@ -1787,7 +1787,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaDesc: "Classement du vent en direct pour l'Ontario\u00a0: les villes les plus venteuses, des rives des Grands Lacs jusqu'au Grand Nord, mis à jour chaque heure.",
         lead: (d) => d.city
           ? `En Ontario, la ville la plus venteuse est actuellement ${d.city} avec ${round(d.value!)} km/h. Des rives des Grands Lacs jusqu'au Grand Nord, ce classement en direct présente les ${d.count} villes les plus venteuses de la province, remis à jour chaque heure.`
-          : "Quelle est la force du vent de Toronto à Ottawa? Ce classement en direct trie les villes de l'Ontario selon le vent dès que les relevés arrivent.",
+          : "Quelle est la force du vent de Toronto à Ottawa ? Ce classement en direct trie les villes de l'Ontario selon le vent dès que les relevés arrivent.",
       },
     },
   },
@@ -1810,7 +1810,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaDesc: "Classement de la chaleur en direct pour l'Ontario\u00a0: les villes les plus chaudes, des basses terres des Grands Lacs jusqu'à l'intérieur, mis à jour chaque heure.",
         lead: (d) => d.city
           ? `En Ontario, la ville la plus chaude est actuellement ${d.city} avec ${round(d.value!)} °C. Des basses terres humides des Grands Lacs jusqu'à l'intérieur, ce classement en direct présente les ${d.count} villes les plus chaudes de la province, mis à jour chaque heure.`
-          : "Où fait-il le plus chaud en Ontario — le corridor des Grands Lacs ou l'intérieur? Ce classement en direct trie les villes selon la température dès que les relevés arrivent.",
+          : "Où fait-il le plus chaud en Ontario — le corridor des Grands Lacs ou l'intérieur ? Ce classement en direct trie les villes selon la température dès que les relevés arrivent.",
       },
     },
   },
@@ -1834,7 +1834,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaDesc: "Classement du vent en direct pour le Québec\u00a0: les villes les plus venteuses, du Saint-Laurent jusqu'aux vastes étendues du Nord, mis à jour chaque heure.",
         lead: (d) => d.city
           ? `Au Québec, la ville la plus venteuse est actuellement ${d.city} avec ${round(d.value!)} km/h. Du Saint-Laurent jusqu'aux vastes étendues du Nord, ce classement en direct présente les ${d.count} villes les plus venteuses de la province, mis à jour chaque heure.`
-          : "Quelle est la force du vent de Montréal à Québec? Ce classement en direct trie les villes de la province selon le vent dès que les relevés arrivent.",
+          : "Quelle est la force du vent de Montréal à Québec ? Ce classement en direct trie les villes de la province selon le vent dès que les relevés arrivent.",
       },
     },
   },
@@ -1857,7 +1857,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaDesc: "Classement de la chaleur en direct pour le Québec\u00a0: les villes les plus chaudes, le long du Saint-Laurent et dans le sud habité, mis à jour chaque heure.",
         lead: (d) => d.city
           ? `Au Québec, la ville la plus chaude est actuellement ${d.city} avec ${round(d.value!)} °C. Le long du Saint-Laurent et dans le sud habité, ce classement en direct présente les ${d.count} villes les plus chaudes de la province, mis à jour chaque heure.`
-          : "Où fait-il le plus chaud au Québec — Montréal ou la vallée du Saint-Laurent? Ce classement en direct trie les villes selon la température dès que les relevés arrivent.",
+          : "Où fait-il le plus chaud au Québec — Montréal ou la vallée du Saint-Laurent ? Ce classement en direct trie les villes selon la température dès que les relevés arrivent.",
       },
     },
   },
@@ -1881,7 +1881,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaDesc: "Classement du vent en direct pour la Colombie-Britannique\u00a0: les villes les plus venteuses, de la côte du Pacifique à l'intérieur en passant par la chaîne Côtière, mis à jour chaque heure.",
         lead: (d) => d.city
           ? `En Colombie-Britannique, la ville la plus venteuse est actuellement ${d.city} avec ${round(d.value!)} km/h. De la côte du Pacifique à l'intérieur, en passant par la chaîne Côtière, ce classement en direct présente les ${d.count} villes les plus venteuses de la province, mis à jour chaque heure.`
-          : "Quelle est la force du vent de Vancouver jusqu'à l'intérieur de l'Okanagan? Ce classement en direct trie les villes selon le vent dès que les relevés arrivent.",
+          : "Quelle est la force du vent de Vancouver jusqu'à l'intérieur de l'Okanagan ? Ce classement en direct trie les villes selon le vent dès que les relevés arrivent.",
       },
     },
   },
@@ -1904,7 +1904,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaDesc: "Classement de la chaleur en direct pour la Colombie-Britannique\u00a0: les villes les plus chaudes, de la côte à l'Okanagan et à l'intérieur sud, mis à jour chaque heure.",
         lead: (d) => d.city
           ? `En Colombie-Britannique, la ville la plus chaude est actuellement ${d.city} avec ${round(d.value!)} °C. Loin de la côte fraîche, l'Okanagan et l'intérieur sud se réchauffent vite — ce classement en direct présente les ${d.count} villes les plus chaudes de la province, mis à jour chaque heure.`
-          : "Où fait-il le plus chaud en Colombie-Britannique — la côte ou l'intérieur de l'Okanagan? Ce classement en direct trie les villes selon la température dès que les relevés arrivent.",
+          : "Où fait-il le plus chaud en Colombie-Britannique — la côte ou l'intérieur de l'Okanagan ? Ce classement en direct trie les villes selon la température dès que les relevés arrivent.",
       },
     },
   },
@@ -1928,7 +1928,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaDesc: "Classement du vent en direct pour l'Alberta\u00a0: les villes les plus venteuses, des contreforts des Rocheuses aux Prairies balayées par les vents chinook, mis à jour chaque heure.",
         lead: (d) => d.city
           ? `En Alberta, la ville la plus venteuse est actuellement ${d.city} avec ${round(d.value!)} km/h. Des contreforts des Rocheuses — où soufflent les vents chinook — jusqu'aux vastes Prairies, ce classement en direct présente les ${d.count} villes les plus venteuses de la province, mis à jour chaque heure.`
-          : "Quelle est la force du vent des contreforts de Calgary jusqu'aux Prairies? Ce classement en direct trie les villes selon le vent dès que les relevés arrivent.",
+          : "Quelle est la force du vent des contreforts de Calgary jusqu'aux Prairies ? Ce classement en direct trie les villes selon le vent dès que les relevés arrivent.",
       },
     },
   },
@@ -1951,7 +1951,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaDesc: "Classement de la chaleur en direct pour l'Alberta\u00a0: les villes les plus chaudes des Prairies ensoleillées et des prairies du sud, mis à jour chaque heure.",
         lead: (d) => d.city
           ? `En Alberta, la ville la plus chaude est actuellement ${d.city} avec ${round(d.value!)} °C. Dans les Prairies ensoleillées et les prairies du sud, ce classement en direct présente les ${d.count} villes les plus chaudes de la province, mis à jour chaque heure.`
-          : "Où fait-il le plus chaud en Alberta — les prairies du sud ou les villes des Prairies? Ce classement en direct trie les villes selon la température dès que les relevés arrivent.",
+          : "Où fait-il le plus chaud en Alberta — les prairies du sud ou les villes des Prairies ? Ce classement en direct trie les villes selon la température dès que les relevés arrivent.",
       },
     },
   },
@@ -1975,7 +1975,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaDesc: "Classement du vent en direct pour le Manitoba\u00a0: les villes les plus venteuses des vastes Prairies sous un grand ciel, mis à jour chaque heure.",
         lead: (d) => d.city
           ? `Au Manitoba, la ville la plus venteuse est actuellement ${d.city} avec ${round(d.value!)} km/h. Sur les vastes Prairies, sous un ciel immense, ce classement en direct présente les ${d.count} villes les plus venteuses de la province, mis à jour chaque heure.`
-          : "Quelle est la force du vent sur les Prairies du Manitoba, depuis Winnipeg? Ce classement en direct trie les villes selon le vent dès que les relevés arrivent.",
+          : "Quelle est la force du vent sur les Prairies du Manitoba, depuis Winnipeg ? Ce classement en direct trie les villes selon le vent dès que les relevés arrivent.",
       },
     },
   },
@@ -1998,7 +1998,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaDesc: "Classement de la chaleur en direct pour le Manitoba\u00a0: les villes les plus chaudes des Prairies du sud, où la chaleur estivale peut grimper, mis à jour chaque heure.",
         lead: (d) => d.city
           ? `Au Manitoba, la ville la plus chaude est actuellement ${d.city} avec ${round(d.value!)} °C. Sur les Prairies du sud, où la chaleur estivale peut grimper fort, ce classement en direct présente les ${d.count} villes les plus chaudes de la province, mis à jour chaque heure.`
-          : "Où fait-il le plus chaud au Manitoba, sur les Prairies du sud? Ce classement en direct trie les villes selon la température dès que les relevés arrivent.",
+          : "Où fait-il le plus chaud au Manitoba, sur les Prairies du sud ? Ce classement en direct trie les villes selon la température dès que les relevés arrivent.",
       },
     },
   },
@@ -2031,7 +2031,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaDesc: "Classement de la chaleur en direct pour la Tunisie\u00a0: les villes les plus chaudes, du littoral méditerranéen jusqu'au sud saharien, mis à jour chaque heure.",
         lead: (d) => d.city
           ? `En Tunisie, la ville la plus chaude est actuellement ${d.city} avec ${round(d.value!)} °C. Du littoral méditerranéen jusqu'aux portes du Sahara, ce classement en direct présente les ${d.count} villes les plus chaudes du pays, mis à jour chaque heure.`
-          : "Où fait-il le plus chaud en Tunisie — sur le littoral ou dans le sud saharien? Ce classement en direct trie Tunis, Sfax, Sousse et d'autres villes selon la température dès que les relevés arrivent.",
+          : "Où fait-il le plus chaud en Tunisie — sur le littoral ou dans le sud saharien ? Ce classement en direct trie Tunis, Sfax, Sousse et d'autres villes selon la température dès que les relevés arrivent.",
       },
       de: {
         title: "Hitze in Tunesien – Live-Temperaturen",
@@ -2169,7 +2169,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaDesc: "Classement de la chaleur en direct pour le Maroc\u00a0: les villes les plus chaudes, du littoral atlantique jusqu'au sud saharien en passant par l'Atlas, mis à jour chaque heure.",
         lead: (d) => d.city
           ? `Au Maroc, la ville la plus chaude est actuellement ${d.city} avec ${round(d.value!)} °C. Du littoral atlantique aux chaînes de l'Atlas jusqu'au sud saharien, ce classement en direct présente les ${d.count} villes les plus chaudes du pays, mis à jour chaque heure.`
-          : "Où fait-il le plus chaud au Maroc — sur le littoral atlantique ou dans les plaines présahariennes? Ce classement en direct trie Marrakech, Casablanca, Fès et d'autres villes selon la température dès que les relevés arrivent.",
+          : "Où fait-il le plus chaud au Maroc — sur le littoral atlantique ou dans les plaines présahariennes ? Ce classement en direct trie Marrakech, Casablanca, Fès et d'autres villes selon la température dès que les relevés arrivent.",
       },
     },
   },
@@ -2304,7 +2304,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaDesc: "Classement de la chaleur en direct pour le Luxembourg\u00a0: les villes les plus chaudes, de la vallée de la Moselle à la capitale et à l'Éislek, mises à jour chaque heure.",
         lead: (d) => d.city
           ? `Au Luxembourg, la ville la plus chaude est actuellement ${d.city} avec ${round(d.value!)} °C. De la vallée abritée de la Moselle à la capitale et à l'Éislek, ce classement en direct présente les ${d.count} villes les plus chaudes du Grand-Duché, mis à jour chaque heure.`
-          : "Où fait-il le plus chaud au Luxembourg — dans la vallée de la Moselle ou dans la capitale? Ce classement en direct trie Luxembourg, Esch-sur-Alzette, Differdange et d'autres selon la température dès que les relevés arrivent.",
+          : "Où fait-il le plus chaud au Luxembourg — dans la vallée de la Moselle ou dans la capitale ? Ce classement en direct trie Luxembourg, Esch-sur-Alzette, Differdange et d'autres selon la température dès que les relevés arrivent.",
       },
       de: {
         title: "Hitze in Luxemburg – Live-Temperaturen",
@@ -2418,7 +2418,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaDesc: "Classement de la chaleur en direct pour l'Algérie\u00a0: les villes les plus chaudes, du littoral méditerranéen jusqu'au sud saharien, mis à jour chaque heure.",
         lead: (d) => d.city
           ? `En Algérie, la ville la plus chaude est actuellement ${d.city} avec ${round(d.value!)} °C. Du littoral méditerranéen aux hauts plateaux jusqu'au sud saharien, ce classement en direct présente les ${d.count} villes les plus chaudes du pays, mis à jour chaque heure.`
-          : "Où fait-il le plus chaud en Algérie — sur le littoral ou dans le sud saharien? Ce classement en direct trie Alger, Oran, Constantine, Ouargla et d'autres selon la température dès que les relevés arrivent.",
+          : "Où fait-il le plus chaud en Algérie — sur le littoral ou dans le sud saharien ? Ce classement en direct trie Alger, Oran, Constantine, Ouargla et d'autres selon la température dès que les relevés arrivent.",
       },
     },
   },
@@ -2442,7 +2442,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaDesc: "Classement de la chaleur en direct pour la France\u00a0: les villes les plus chaudes, de la vallée du Rhône au sud méditerranéen et au Sud-Ouest, mis à jour chaque heure.",
         lead: (d) => d.city
           ? `En France, la ville la plus chaude est actuellement ${d.city} avec ${round(d.value!)} °C. De la vallée du Rhône au sud méditerranéen et aux plaines du Sud-Ouest, ce classement en direct présente les ${d.count} villes les plus chaudes du pays, mis à jour chaque heure.`
-          : "Où fait-il le plus chaud en France — dans la vallée du Rhône ou dans le sud méditerranéen? Ce classement en direct trie Paris, Marseille, Lyon, Toulouse et d'autres selon la température dès que les relevés arrivent.",
+          : "Où fait-il le plus chaud en France — dans la vallée du Rhône ou dans le sud méditerranéen ? Ce classement en direct trie Paris, Marseille, Lyon, Toulouse et d'autres selon la température dès que les relevés arrivent.",
       },
     },
   },
@@ -2523,7 +2523,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaDesc: "Classement de la chaleur en direct pour la Suisse\u00a0: les villes les plus chaudes, du Tessin au sud des Alpes aux vallées du Rhône et du Rhin, mis à jour chaque heure.",
         lead: (d) => d.city
           ? `En Suisse, la ville la plus chaude est actuellement ${d.city} avec ${round(d.value!)} °C. Du Tessin ensoleillé au sud des Alpes aux vallées du Rhône et du Rhin, ce classement en direct présente les ${d.count} villes les plus chaudes du pays, mis à jour chaque heure.`
-          : "Où fait-il le plus chaud en Suisse — au Tessin au sud des Alpes ou dans la vallée du Rhône? Ce classement en direct trie Genève, Zurich, Bâle, Lugano et d'autres selon la température dès que les relevés arrivent.",
+          : "Où fait-il le plus chaud en Suisse — au Tessin au sud des Alpes ou dans la vallée du Rhône ? Ce classement en direct trie Genève, Zurich, Bâle, Lugano et d'autres selon la température dès que les relevés arrivent.",
       },
       it: {
         title: "Ondata di caldo in Svizzera — temperature in diretta",
@@ -8341,10 +8341,10 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         title: "Nuits tropicales en France — classement en direct",
         label: "France",
         metaTitle: "Nuits tropicales en France — où les nuits restent les plus chaudes en direct",
-        metaDesc: "Classement des nuits tropicales en direct pour la France : où la température minimale nocturne reste la plus élevée en ce moment, du littoral méditerranéen au centre de Paris, actualisé toutes les heures.",
+        metaDesc: "Classement des nuits tropicales en direct pour la France : où la température minimale nocturne reste la plus élevée en ce moment, du littoral méditerranéen au centre de Paris, actualisé toutes les heures.",
         lead: (d) => d.city
           ? `La nuit la plus chaude en France en ce moment est à ${d.city}, où le minimum ne descend qu'à ${round(d.value!)} °C. On parle de nuit tropicale lorsque la température ne passe jamais sous 20 °C, et c'est autant un problème parisien que méditerranéen : la pierre et le zinc restituent toute la nuit la chaleur emmagasinée dans la journée. Voici les ${d.count} endroits les plus chauds, actualisés toutes les heures.`
-          : "Où les nuits sont-elles les plus chaudes en France en ce moment — sur le littoral méditerranéen ou dans le centre de Paris ? Dès que les relevés arrivent, ce classement en direct trie Paris, Marseille, Lyon, Nice et d'autres selon le minimum nocturne.",
+          : "Où les nuits sont-elles les plus chaudes en France en ce moment — sur le littoral méditerranéen ou dans le centre de Paris ? Dès que les relevés arrivent, ce classement en direct trie Paris, Marseille, Lyon, Nice et d'autres selon le minimum nocturne.",
       },
     },
   },
@@ -8608,10 +8608,10 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         title: "Gel en France — classement en direct",
         label: "France",
         metaTitle: "Gel en France — les nuits les plus froides en direct",
-        metaDesc: "Classement du gel en direct pour la France : où le minimum de cette nuit descend le plus bas, des vallées de l'est aux vignobles, actualisé toutes les heures.",
+        metaDesc: "Classement du gel en direct pour la France : où le minimum de cette nuit descend le plus bas, des vallées de l'est aux vignobles, actualisé toutes les heures.",
         lead: (d) => d.city
           ? `La nuit la plus froide en France en ce moment est à ${d.city}, avec un minimum de ${round(d.value!)} °C. Le gel qui compte vraiment ici est le gel tardif : une nuit d'avril sous zéro, après le débourrement, coûte plus cher qu'un hiver entier de fortes gelées, et c'est pourquoi les vignerons allument des bougies entre les rangs quand une nuit claire et calme est annoncée. ${d.count} villes, actualisé toutes les heures.`
-          : "Une gelée française se juge à sa date, pas à son intensité. Un janvier sous zéro n'a rien d'exceptionnel ; le même relevé en avril, après le débourrement, fait la différence entre un millésime et une perte sèche. Dès que les relevés arrivent, le classement trie Paris, Lyon, Strasbourg, Clermont-Ferrand et d'autres selon le minimum nocturne.",
+          : "Une gelée française se juge à sa date, pas à son intensité. Un janvier sous zéro n'a rien d'exceptionnel ; le même relevé en avril, après le débourrement, fait la différence entre un millésime et une perte sèche. Dès que les relevés arrivent, le classement trie Paris, Lyon, Strasbourg, Clermont-Ferrand et d'autres selon le minimum nocturne.",
       },
     },
   },
