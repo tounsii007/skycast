@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { compareFaq, compareHowAnswer, type CompareHowSide } from "./compare-faq-i18n";
+import { compareBetterAnswer, compareFaq, compareHowAnswer, compareTempAnswer, type CompareHowSide } from "./compare-faq-i18n";
 import { clockGap, formatHours, utcOffsetHours } from "./tz-offset";
 import { TRANSLATION_LANGS, BCP47 } from "./i18n-seo";
 
@@ -117,5 +117,77 @@ describe("clock offsets", () => {
     // Arabic and Persian keep Latin digits, like every other figure on those pages.
     expect(formatHours(6, "ar")).toMatch(/6/);
     expect(formatHours(6, "fa")).toMatch(/6/);
+  });
+});
+
+describe("the 'which is better' and 'what is the temperature' answers", () => {
+  const A = { label: "Aplace", score: "70", condition: "Clear sky" };
+  const B = { label: "Bplace", score: "52", condition: "Light rain" };
+
+  it("closes with what the sky is doing on both sides", () => {
+    const a = compareBetterAnswer("en", A, B, true);
+    expect(a).toContain("Clear sky");
+    expect(a).toContain("Light rain");
+    expect(a).toContain("70");
+    // …and the tie branch gets it too.
+    expect(compareBetterAnswer("en", A, B, null)).toContain("Light rain");
+  });
+
+  it("drops the condition sentence when the data has none", () => {
+    const bare = compareBetterAnswer("en", { ...A, condition: "" }, B, true);
+    expect(bare).not.toContain("Light rain");
+    expect(bare).toBe(compareFaq("en").aBetterWin.replace("{w}", "Aplace").replace("{l}", "Bplace").replace("{sw}", "70").replace("{sl}", "52"));
+  });
+
+  it("differs between two pairs with the same scores but a different sky", () => {
+    const one = compareBetterAnswer("en", A, B, true);
+    const two = compareBetterAnswer("en", { ...A, condition: "Overcast" }, { ...B, condition: "Snow" }, true);
+    expect(one).not.toBe(two);
+  });
+
+  it("says when the felt gap and the measured gap pull apart", () => {
+    const f = (v: number) => `${Math.round(v)} C`;
+    // 2 K on the thermometer, 9 K in how it feels — wind, not temperature.
+    // "wind and humidity" also occurs in the base answer, so match on a phrase only the extra
+    // sentence has.
+    const MARK = "on the thermometer";
+    const wide = compareTempAnswer("en", { label: "A", temp: 10, apparent: 2 }, { label: "B", temp: 12, apparent: 13 }, f);
+    expect(wide).toContain(MARK);
+    // …and stays quiet when the two gaps agree.
+    const narrow = compareTempAnswer("en", { label: "A", temp: 10, apparent: 9 }, { label: "B", temp: 16, apparent: 15 }, f);
+    expect(narrow).not.toContain(MARK);
+  });
+
+  it("picks the same/different-temperature branch on the half-degree threshold", () => {
+    const f = (v: number) => `${Math.round(v)} C`;
+    expect(compareTempAnswer("en", { label: "A", temp: 10, apparent: 10 }, { label: "B", temp: 10.2, apparent: 10.2 }, f))
+      .toContain("almost the same temperature");
+    expect(compareTempAnswer("en", { label: "A", temp: 10, apparent: 10 }, { label: "B", temp: 16, apparent: 16 }, f))
+      .not.toContain("almost the same temperature");
+  });
+
+  it("ships both new sentences in every SEO language with English's placeholders", () => {
+    const gaps: string[] = [];
+    const en = compareFaq("en");
+    for (const lang of LANGS) {
+      const t = compareFaq(lang);
+      for (const k of ["aBetterCond", "aTempFeels"] as const) {
+        if (!t[k]?.trim()) gaps.push(`${lang}.${k} missing`);
+        else if (tokens(t[k]) !== tokens(en[k])) gaps.push(`${lang}.${k}: ${tokens(t[k])}`);
+      }
+    }
+    expect(gaps).toEqual([]);
+  });
+
+  it("leaves no placeholder unfilled in any language", () => {
+    const f = (v: number) => `${Math.round(v)} C`;
+    const leaks: string[] = [];
+    for (const lang of LANGS) {
+      const one = compareBetterAnswer(lang, A, B, true);
+      const two = compareBetterAnswer(lang, A, B, null);
+      const three = compareTempAnswer(lang, { label: "A", temp: 10, apparent: 2 }, { label: "B", temp: 12, apparent: 13 }, f);
+      for (const x of [one, two, three]) if (/\{\w+\}/.test(x)) leaks.push(`${lang}: ${x.match(/\{\w+\}/)![0]}`);
+    }
+    expect(leaks).toEqual([]);
   });
 });

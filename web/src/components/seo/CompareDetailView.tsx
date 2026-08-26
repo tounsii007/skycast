@@ -10,13 +10,14 @@ import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { getBriefsDirect, reverseGeocodeDirect } from "@/lib/forecast-server";
 import { canonicalCityName, localizedCity } from "@/lib/place-i18n";
+import { localizedCondition } from "@/lib/weather-codes";
 import { weatherScore } from "@/lib/seo/weather-score";
 import type { City } from "@/lib/world-cities";
 import { SITE_URL } from "@/lib/site";
 import { isSeoLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
 import { tstr } from "@/lib/i18n-server";
 import { trailLd, faqLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { compareFaq, compareHowAnswer } from "@/lib/seo/compare-faq-i18n";
+import { compareBetterAnswer, compareFaq, compareHowAnswer, compareTempAnswer } from "@/lib/seo/compare-faq-i18n";
 import { clockGap, formatHours, utcOffsetHours } from "@/lib/seo/tz-offset";
 import { compareQaItems } from "@/lib/seo/compare-qa-i18n";
 import { SHOWCASE_PAIRS, SHOWCASE_CANONICAL, isIndexableComparePair, holidayComparePool, sampleHolidayCompare, holidayLabel, isrRotationSeed } from "@/lib/seo/compare-pairs";
@@ -234,17 +235,22 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
   const faqs = [
     {
       q: interp(fq.qBetter, { a: aLoc, b: bLoc }),
-      a: winner
-        ? interp(fq.aBetterWin, { w: winner.loc, l: winner.city === a ? bLoc : aLoc, sw: String(Math.max(sa, sb)), sl: String(Math.min(sa, sb)) })
-        : interp(fq.aBetterTie, { a: aLoc, b: bLoc, sa: String(sa), sb: String(sb) }),
+      // Same builders as the rendered page — the FAQPage node may only list what the page shows.
+      a: compareBetterAnswer(
+        lang,
+        { label: aLoc, score: String(sa), condition: localizedCondition(ba.weatherCode, inLanguage) },
+        { label: bLoc, score: String(sb), condition: localizedCondition(bb.weatherCode, inLanguage) },
+        winner ? winner.city === a : null,
+      ),
     },
     {
       q: interp(fq.qTemp, { a: aLoc, b: bLoc }),
-      a: interp(Math.abs(ba.temperature - bb.temperature) < 0.5 ? fq.aTempSame : fq.aTempDiff, {
-        a: aLoc, b: bLoc, ta: degC(ba.temperature), tb: degC(bb.temperature),
-        fa: degC(ba.apparentTemperature), fb: degC(bb.apparentTemperature),
-        diff: degC(Math.abs(ba.temperature - bb.temperature)),
-      }),
+      a: compareTempAnswer(
+        lang,
+        { label: aLoc, temp: ba.temperature, apparent: ba.apparentTemperature },
+        { label: bLoc, temp: bb.temperature, apparent: bb.apparentTemperature },
+        degC,
+      ),
     },
     {
       q: interp(fq.qHow, { a: aLoc, b: bLoc }),

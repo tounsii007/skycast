@@ -13,7 +13,7 @@ import { ArrowLeftRight, Check, CloudSun, Crown, Droplets, Globe2, Share2, SunMe
 import type { LucideIcon } from "lucide-react";
 import { compareShareText } from "@/lib/share";
 import { compareQA, compareQaItems } from "@/lib/seo/compare-qa-i18n";
-import { compareFaq, compareHowAnswer } from "@/lib/seo/compare-faq-i18n";
+import { compareBetterAnswer, compareFaq, compareHowAnswer, compareTempAnswer } from "@/lib/seo/compare-faq-i18n";
 import { clockGap, formatHours } from "@/lib/seo/tz-offset";
 import { compareMonth } from "@/lib/seo/compare-month-i18n";
 import { monthName } from "@/lib/seo/month-name";
@@ -225,16 +225,23 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
   const faqs = [
     {
       q: interp(fq.qBetter, { a: aName, b: bName }),
-      a: winner
-        ? interp(fq.aBetterWin, { w: localizedCity(winner.name, code), l: localizedCity((winner === a ? b : a).name, code), sw: fmtNum(Math.max(a.score, b.score), tag), sl: fmtNum(Math.min(a.score, b.score), tag) })
-        : interp(fq.aBetterTie, { a: aName, b: bName, sa: fmtNum(a.score, tag), sb: fmtNum(b.score, tag) }),
+      // Shared builder: the answer closes with what the sky is doing on both sides, which is the
+      // most varied fact the live data carries and was nowhere in the prose. See compare-faq-i18n.
+      a: compareBetterAnswer(
+        code,
+        { label: aName, score: fmtNum(a.score, tag), condition: localizedCondition(a.code, code) },
+        { label: bName, score: fmtNum(b.score, tag), condition: localizedCondition(b.code, code) },
+        winner ? winner === a : null,
+      ),
     },
     {
       q: interp(fq.qTemp, { a: aName, b: bName }),
-      a: interp(Math.abs(a.temp - b.temp) < 0.5 ? fq.aTempSame : fq.aTempDiff, {
-        a: aName, b: bName, ta: tmp(a.temp), tb: tmp(b.temp),
-        fa: tmp(a.apparent), fb: tmp(b.apparent), diff: tmp(Math.abs(a.temp - b.temp)),
-      }),
+      a: compareTempAnswer(
+        code,
+        { label: aName, temp: a.temp, apparent: a.apparent },
+        { label: bName, temp: b.temp, apparent: b.apparent },
+        tmp,
+      ),
     },
     {
       q: interp(fq.qHow, { a: aName, b: bName }),
