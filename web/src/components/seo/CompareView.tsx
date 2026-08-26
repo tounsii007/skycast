@@ -217,7 +217,7 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
   // steers clear of the "key questions" block below (warmer / drier / calmer / lower UV /
   // nicer overall) so the page does not answer the same intent twice. The server emits the
   // SAME four as FAQPage JSON-LD in CompareDetailView; keep the two in step.
-  const fq = compareFaq(code);
+  const fq = compareFaq(t);
   // Same instant, different time of day. The offsets come from the server (CompareSide), so this
   // is pure arithmetic here and cannot drift between the server render and hydration.
   const gapRaw = clockGap(aName, a.utcOffsetHours, bName, b.utcOffsetHours);
@@ -228,7 +228,7 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
       // Shared builder: the answer closes with what the sky is doing on both sides, which is the
       // most varied fact the live data carries and was nowhere in the prose. See compare-faq-i18n.
       a: compareBetterAnswer(
-        code,
+        t,
         { label: aName, score: fmtNum(a.score, tag), condition: localizedCondition(a.code, code) },
         { label: bName, score: fmtNum(b.score, tag), condition: localizedCondition(b.code, code) },
         winner ? winner === a : null,
@@ -237,7 +237,7 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
     {
       q: interp(fq.qTemp, { a: aName, b: bName }),
       a: compareTempAnswer(
-        code,
+        t,
         { label: aName, temp: a.temp, apparent: a.apparent },
         { label: bName, temp: b.temp, apparent: b.apparent },
         tmp,
@@ -249,7 +249,7 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
       // compareHowAnswer: which measure the two actually differ on, and whether "the same
       // moment" is the same time of day in both.
       a: compareHowAnswer(
-        code,
+        t,
         { label: aName, temp: a.temp, precip: a.precip, wind: a.wind, humidity: a.humidity, uv: a.uv },
         { label: bName, temp: b.temp, precip: b.precip, wind: b.wind, humidity: b.humidity, uv: b.uv },
         { temp: t("cmp.temperature"), rain: t("cmp.rain"), wind: t("m.wind"), humidity: t("m.humidity"), uv: t("m.uvIndex") },
@@ -263,11 +263,11 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
   // "Key questions" enrichment — ONE page answers several related intents (warmer? less rain?
   // calmer? lower UV? nicer climate?) with data-backed one-liners + an overall recommendation, so
   // a single strong page covers the long-tail instead of many thin per-question pages.
-  const qaT = compareQA(code);
+  const qaT = compareQA(t);
   const nm = (x: CompareSide) => localizedCity(x.name, code);
   // Built by the shared builder so the FAQPage node the route emits lists exactly these answers.
   const qaSide = (x: CompareSide, label: string) => ({ label, temp: x.temp, precip: x.precip, wind: x.wind, uv: x.uv, humidity: x.humidity, score: x.score });
-  const { items: qa, aWins, bWins } = compareQaItems(code, tag, units, qaSide(a, nm(a)), qaSide(b, nm(b)));
+  const { items: qa, aWins, bWins } = compareQaItems(t, tag, units, qaSide(a, nm(a)), qaSide(b, nm(b)));
   // The recommendation says how the five measures SPLIT rather than repeating the comfort score
   // the verdict above and the first FAQ answer both already give. See compare-qa-i18n's header.
   const qaRecommend = tie
@@ -281,7 +281,7 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
 
   // "When to go?" — month-by-month climate comparison. SSR renders a stable month (January) to
   // avoid a hydration mismatch; the client selects the current month on mount.
-  const monthT = compareMonth(code);
+  const monthT = compareMonth(t);
   // `null` = the visitor has not picked a month yet, so show January while hydrating (matching the
   // server HTML) and the current month once past it. A click pins a real month and stops the swap.
   const [pickedMonth, setSelMonth] = useState<number | null>(null);
@@ -543,7 +543,7 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
               </section>
             )}
             {continents.map((cont, i) => {
-              const heading = continentHeading(code, cont);
+              const heading = continentHeading(t, cont);
               // Over-draw, then trim: `pill` drops the two compared cities and anything the
               // country block already showed, so a plain slice would come back short.
               const pills = ringPick(CONTINENT_CITIES[cont], perBlock + 6, seed + i * 7919)

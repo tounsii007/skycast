@@ -152,6 +152,10 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // TEMPORAER (nur zum Messen im Worktree): das node_modules ist eine Junction auf den
+  // Haupt-Checkout, und Turbopack lehnt einen Symlink ab, der aus der FS-Wurzel zeigt.
+  // Per Env geschaltet, damit die Datei unveraendert committet bleibt.
+  ...(process.env.WORKTREE_TP_ROOT ? { turbopack: { root: process.env.WORKTREE_TP_ROOT } } : {}),
   ...redisCache,
   // Self-contained server bundle (.next/standalone/server.js) for a slim runtime
   // container image — see the root Dockerfile.

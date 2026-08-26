@@ -25,6 +25,7 @@
 // The Europe heading is the string CompareView already shipped, so nothing reviewed changes.
 import type { Continent } from "@/lib/continents";
 import { stableHash } from "./stable-hash";
+import type { Dict } from "./compare-faq-i18n";
 
 /** A suggestion pill: canonical English city name + ISO-3166 alpha-2 country code. The name is
  *  slugified into the compare token and localized for display, exactly as before. */
@@ -105,53 +106,10 @@ export const CONTINENT_CITIES: Record<Continent, readonly SuggestCity[]> = {
   ],
 };
 
-export type ContinentHeadings = Record<Continent, string>;
-
-/**
- * Section heading per language and continent. Seven finished phrases each — see the header note
- * on why this is not a `{continent}` template. Missing languages fall back to English, the same
- * local-table pattern as compare-qa-i18n / compare-suggest-i18n (no app-i18n coverage-gate key).
- */
-export const CONTINENT_HEADING: Record<string, ContinentHeadings> = {
-  en: { Europe: "More European comparisons", Africa: "More comparisons in Africa", Asia: "More comparisons in Asia", "N.America": "More comparisons in North America", "S.America": "More comparisons in South America", Oceania: "More comparisons in Oceania", Other: "More comparisons worldwide" },
-  de: { Europe: "Weitere Vergleiche in Europa", Africa: "Weitere Vergleiche in Afrika", Asia: "Weitere Vergleiche in Asien", "N.America": "Weitere Vergleiche in Nordamerika", "S.America": "Weitere Vergleiche in Südamerika", Oceania: "Weitere Vergleiche in Ozeanien", Other: "Weitere Vergleiche weltweit" },
-  fr: { Europe: "Autres comparaisons en Europe", Africa: "Autres comparaisons en Afrique", Asia: "Autres comparaisons en Asie", "N.America": "Autres comparaisons en Amérique du Nord", "S.America": "Autres comparaisons en Amérique du Sud", Oceania: "Autres comparaisons en Océanie", Other: "Autres comparaisons dans le monde" },
-  es: { Europe: "Más comparaciones en Europa", Africa: "Más comparaciones en África", Asia: "Más comparaciones en Asia", "N.America": "Más comparaciones en América del Norte", "S.America": "Más comparaciones en América del Sur", Oceania: "Más comparaciones en Oceanía", Other: "Más comparaciones en todo el mundo" },
-  it: { Europe: "Altri confronti in Europa", Africa: "Altri confronti in Africa", Asia: "Altri confronti in Asia", "N.America": "Altri confronti in Nord America", "S.America": "Altri confronti in Sud America", Oceania: "Altri confronti in Oceania", Other: "Altri confronti nel mondo" },
-  pt: { Europe: "Mais comparações na Europa", Africa: "Mais comparações na África", Asia: "Mais comparações na Ásia", "N.America": "Mais comparações na América do Norte", "S.America": "Mais comparações na América do Sul", Oceania: "Mais comparações na Oceania", Other: "Mais comparações pelo mundo" },
-  nl: { Europe: "Meer vergelijkingen in Europa", Africa: "Meer vergelijkingen in Afrika", Asia: "Meer vergelijkingen in Azië", "N.America": "Meer vergelijkingen in Noord-Amerika", "S.America": "Meer vergelijkingen in Zuid-Amerika", Oceania: "Meer vergelijkingen in Oceanië", Other: "Meer vergelijkingen wereldwijd" },
-  pl: { Europe: "Więcej porównań w Europie", Africa: "Więcej porównań w Afryce", Asia: "Więcej porównań w Azji", "N.America": "Więcej porównań w Ameryce Północnej", "S.America": "Więcej porównań w Ameryce Południowej", Oceania: "Więcej porównań w Oceanii", Other: "Więcej porównań na świecie" },
-  ru: { Europe: "Другие сравнения по Европе", Africa: "Другие сравнения по Африке", Asia: "Другие сравнения по Азии", "N.America": "Другие сравнения по Северной Америке", "S.America": "Другие сравнения по Южной Америке", Oceania: "Другие сравнения по Океании", Other: "Другие сравнения по всему миру" },
-  uk: { Europe: "Інші порівняння в Європі", Africa: "Інші порівняння в Африці", Asia: "Інші порівняння в Азії", "N.America": "Інші порівняння у Північній Америці", "S.America": "Інші порівняння у Південній Америці", Oceania: "Інші порівняння в Океанії", Other: "Інші порівняння у світі" },
-  ro: { Europe: "Mai multe comparații în Europa", Africa: "Mai multe comparații în Africa", Asia: "Mai multe comparații în Asia", "N.America": "Mai multe comparații în America de Nord", "S.America": "Mai multe comparații în America de Sud", Oceania: "Mai multe comparații în Oceania", Other: "Mai multe comparații din întreaga lume" },
-  el: { Europe: "Περισσότερες συγκρίσεις στην Ευρώπη", Africa: "Περισσότερες συγκρίσεις στην Αφρική", Asia: "Περισσότερες συγκρίσεις στην Ασία", "N.America": "Περισσότερες συγκρίσεις στη Βόρεια Αμερική", "S.America": "Περισσότερες συγκρίσεις στη Νότια Αμερική", Oceania: "Περισσότερες συγκρίσεις στην Ωκεανία", Other: "Περισσότερες συγκρίσεις σε όλο τον κόσμο" },
-  cs: { Europe: "Další srovnání v Evropě", Africa: "Další srovnání v Africe", Asia: "Další srovnání v Asii", "N.America": "Další srovnání v Severní Americe", "S.America": "Další srovnání v Jižní Americe", Oceania: "Další srovnání v Oceánii", Other: "Další srovnání po celém světě" },
-  sk: { Europe: "Ďalšie porovnania v Európe", Africa: "Ďalšie porovnania v Afrike", Asia: "Ďalšie porovnania v Ázii", "N.America": "Ďalšie porovnania v Severnej Amerike", "S.America": "Ďalšie porovnania v Južnej Amerike", Oceania: "Ďalšie porovnania v Oceánii", Other: "Ďalšie porovnania z celého sveta" },
-  hu: { Europe: "További európai összehasonlítások", Africa: "További afrikai összehasonlítások", Asia: "További ázsiai összehasonlítások", "N.America": "További észak-amerikai összehasonlítások", "S.America": "További dél-amerikai összehasonlítások", Oceania: "További óceániai összehasonlítások", Other: "További összehasonlítások a világ minden tájáról" },
-  sv: { Europe: "Fler jämförelser i Europa", Africa: "Fler jämförelser i Afrika", Asia: "Fler jämförelser i Asien", "N.America": "Fler jämförelser i Nordamerika", "S.America": "Fler jämförelser i Sydamerika", Oceania: "Fler jämförelser i Oceanien", Other: "Fler jämförelser i hela världen" },
-  da: { Europe: "Flere sammenligninger i Europa", Africa: "Flere sammenligninger i Afrika", Asia: "Flere sammenligninger i Asien", "N.America": "Flere sammenligninger i Nordamerika", "S.America": "Flere sammenligninger i Sydamerika", Oceania: "Flere sammenligninger i Oceanien", Other: "Flere sammenligninger i hele verden" },
-  fi: { Europe: "Lisää vertailuja Euroopassa", Africa: "Lisää vertailuja Afrikassa", Asia: "Lisää vertailuja Aasiassa", "N.America": "Lisää vertailuja Pohjois-Amerikassa", "S.America": "Lisää vertailuja Etelä-Amerikassa", Oceania: "Lisää vertailuja Oseaniassa", Other: "Lisää vertailuja ympäri maailmaa" },
-  nb: { Europe: "Flere sammenligninger i Europa", Africa: "Flere sammenligninger i Afrika", Asia: "Flere sammenligninger i Asia", "N.America": "Flere sammenligninger i Nord-Amerika", "S.America": "Flere sammenligninger i Sør-Amerika", Oceania: "Flere sammenligninger i Oseania", Other: "Flere sammenligninger i hele verden" },
-  bg: { Europe: "Още сравнения в Европа", Africa: "Още сравнения в Африка", Asia: "Още сравнения в Азия", "N.America": "Още сравнения в Северна Америка", "S.America": "Още сравнения в Южна Америка", Oceania: "Още сравнения в Океания", Other: "Още сравнения от цял свят" },
-  hr: { Europe: "Više usporedbi u Europi", Africa: "Više usporedbi u Africi", Asia: "Više usporedbi u Aziji", "N.America": "Više usporedbi u Sjevernoj Americi", "S.America": "Više usporedbi u Južnoj Americi", Oceania: "Više usporedbi u Oceaniji", Other: "Više usporedbi iz cijeloga svijeta" },
-  sl: { Europe: "Več primerjav v Evropi", Africa: "Več primerjav v Afriki", Asia: "Več primerjav v Aziji", "N.America": "Več primerjav v Severni Ameriki", "S.America": "Več primerjav v Južni Ameriki", Oceania: "Več primerjav v Oceaniji", Other: "Več primerjav z vsega sveta" },
-  lt: { Europe: "Daugiau palyginimų Europoje", Africa: "Daugiau palyginimų Afrikoje", Asia: "Daugiau palyginimų Azijoje", "N.America": "Daugiau palyginimų Šiaurės Amerikoje", "S.America": "Daugiau palyginimų Pietų Amerikoje", Oceania: "Daugiau palyginimų Okeanijoje", Other: "Daugiau palyginimų visame pasaulyje" },
-  lv: { Europe: "Vairāk salīdzinājumu Eiropā", Africa: "Vairāk salīdzinājumu Āfrikā", Asia: "Vairāk salīdzinājumu Āzijā", "N.America": "Vairāk salīdzinājumu Ziemeļamerikā", "S.America": "Vairāk salīdzinājumu Dienvidamerikā", Oceania: "Vairāk salīdzinājumu Okeānijā", Other: "Vairāk salīdzinājumu visā pasaulē" },
-  et: { Europe: "Veel võrdlusi Euroopas", Africa: "Veel võrdlusi Aafrikas", Asia: "Veel võrdlusi Aasias", "N.America": "Veel võrdlusi Põhja-Ameerikas", "S.America": "Veel võrdlusi Lõuna-Ameerikas", Oceania: "Veel võrdlusi Okeaanias", Other: "Veel võrdlusi kogu maailmast" },
-  ca: { Europe: "Més comparacions a Europa", Africa: "Més comparacions a l'Àfrica", Asia: "Més comparacions a l'Àsia", "N.America": "Més comparacions a l'Amèrica del Nord", "S.America": "Més comparacions a l'Amèrica del Sud", Oceania: "Més comparacions a Oceania", Other: "Més comparacions arreu del món" },
-  is: { Europe: "Fleiri samanburðir í Evrópu", Africa: "Fleiri samanburðir í Afríku", Asia: "Fleiri samanburðir í Asíu", "N.America": "Fleiri samanburðir í Norður-Ameríku", "S.America": "Fleiri samanburðir í Suður-Ameríku", Oceania: "Fleiri samanburðir í Eyjaálfu", Other: "Fleiri samanburðir um allan heim" },
-  tr: { Europe: "Avrupa'da daha fazla karşılaştırma", Africa: "Afrika'da daha fazla karşılaştırma", Asia: "Asya'da daha fazla karşılaştırma", "N.America": "Kuzey Amerika'da daha fazla karşılaştırma", "S.America": "Güney Amerika'da daha fazla karşılaştırma", Oceania: "Okyanusya'da daha fazla karşılaştırma", Other: "Dünya genelinde daha fazla karşılaştırma" },
-  ar: { Europe: "مزيد من المقارنات في أوروبا", Africa: "مزيد من المقارنات في أفريقيا", Asia: "مزيد من المقارنات في آسيا", "N.America": "مزيد من المقارنات في أمريكا الشمالية", "S.America": "مزيد من المقارنات في أمريكا الجنوبية", Oceania: "مزيد من المقارنات في أوقيانوسيا", Other: "مزيد من المقارنات حول العالم" },
-  fa: { Europe: "مقایسه‌های بیشتر در اروپا", Africa: "مقایسه‌های بیشتر در آفریقا", Asia: "مقایسه‌های بیشتر در آسیا", "N.America": "مقایسه‌های بیشتر در آمریکای شمالی", "S.America": "مقایسه‌های بیشتر در آمریکای جنوبی", Oceania: "مقایسه‌های بیشتر در اقیانوسیه", Other: "مقایسه‌های بیشتر در سراسر جهان" },
-  ja: { Europe: "ヨーロッパの他の比較", Africa: "アフリカの他の比較", Asia: "アジアの他の比較", "N.America": "北アメリカの他の比較", "S.America": "南アメリカの他の比較", Oceania: "オセアニアの他の比較", Other: "世界各地の他の比較" },
-  zh: { Europe: "更多欧洲对比", Africa: "更多非洲对比", Asia: "更多亚洲对比", "N.America": "更多北美洲对比", "S.America": "更多南美洲对比", Oceania: "更多大洋洲对比", Other: "更多全球对比" },
-  ko: { Europe: "유럽의 다른 비교", Africa: "아프리카의 다른 비교", Asia: "아시아의 다른 비교", "N.America": "북아메리카의 다른 비교", "S.America": "남아메리카의 다른 비교", Oceania: "오세아니아의 다른 비교", Other: "전 세계의 다른 비교" },
-  vi: { Europe: "Thêm so sánh ở châu Âu", Africa: "Thêm so sánh ở châu Phi", Asia: "Thêm so sánh ở châu Á", "N.America": "Thêm so sánh ở Bắc Mỹ", "S.America": "Thêm so sánh ở Nam Mỹ", Oceania: "Thêm so sánh ở châu Đại Dương", Other: "Thêm so sánh trên toàn thế giới" },
-};
-
-/** The heading for `continent` in `lang`, falling back to English. */
-export function continentHeading(lang: string, continent: Continent): string {
-  return (CONTINENT_HEADING[lang] ?? CONTINENT_HEADING.en)[continent] ?? CONTINENT_HEADING.en[continent];
+/** The heading for `continent`, read out of the caller's dictionary. The seven phrases per
+ *  language live in i18n-extra (COMPARE_CONT_EXTRA) so the table stays off the client. */
+export function continentHeading(t: Dict, continent: Continent): string {
+  return t(`ccont.${continent}`);
 }
 
 /** Stable 32-bit hash of the pair, so every page keeps the same suggestions across crawls. */

@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { monthName } from "./month-name";
 import { compareMonth } from "./compare-month-i18n";
+import { tstr } from "@/lib/i18n-server";
 import { TRANSLATION_LANGS, BCP47 } from "./i18n-seo";
 
 const LANGS = ["en", ...TRANSLATION_LANGS] as const;
@@ -51,7 +52,7 @@ describe("month names for the comparison surfaces", () => {
     const BAD = /(?:^|[\s(])(?:w|v|u|dla|для|в|у|για)\s+\{month\}/i;
     const offenders: string[] = [];
     for (const lang of ["pl", "cs", "sk", "hr", "sl", "ru", "uk", "lt", "lv", "el"]) {
-      const t = compareMonth(lang);
+      const t = compareMonth((k: string) => tstr(lang, k));
       for (const k of ["pick", "pickTie"] as const) {
         if (BAD.test(t[k])) offenders.push(`${lang}.${k}: ${t[k]}`);
       }

@@ -11,7 +11,15 @@ import type { CompareSide } from "./CompareView";
 // links are present. The client-only deps (hooks, motion, icons, picker) are stubbed to trivial
 // pass-throughs so the assertions are about CompareView's own output.
 
-vi.mock("@/lib/i18n", () => ({ useLocale: () => ({ t: (k: string) => k, code: "en", tag: "en" }) }));
+// The FAQ/key-question copy moved into the app dictionary (i18n-extra) so the 34-language
+// tables stop travelling in the client bundle. The mock therefore has to resolve REAL
+// strings, exactly as the root layout does in production — a `(k) => k` stub would make
+// this test assert raw keys and hide the very regression it exists to catch.
+vi.mock("@/lib/i18n", async () => {
+  const { mergedDict } = await import("@/lib/i18n-dict");
+  const EN = mergedDict("en");
+  return { useLocale: () => ({ t: (k: string) => EN[k] ?? k, code: "en", tag: "en" }) };
+});
 vi.mock("@/lib/location-context", () => ({ useLocation: () => ({ units: "metric" }) }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: () => {} }) }));
 vi.mock("framer-motion", () => ({
@@ -43,9 +51,9 @@ describe("CompareView — core content is server-rendered (crawlable)", () => {
     // Both cities
     expect(html).toContain("Lisbon");
     expect(html).toContain("Porto");
-    // Metric table rows (labels come through the mocked t() as their keys)
-    expect(html).toContain("cmp.temperature");
-    expect(html).toContain("cmp.condition");
+    // Metric table rows, by their rendered English labels
+    expect(html).toContain("Temperature");
+    expect(html).toContain("Condition");
     // Crawlable forecast links to each city (server prop `path`)
     expect(html).toContain('href="/weather/portugal/lisbon"');
     expect(html).toContain('href="/weather/portugal/porto"');

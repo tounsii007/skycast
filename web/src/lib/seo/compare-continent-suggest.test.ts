@@ -1,8 +1,12 @@
 import { describe, it, expect } from "vitest";
-import { CONTINENT_CITIES, CONTINENT_HEADING, continentHeading, pairSeed, ringPick } from "./compare-continent-suggest";
+import { CONTINENT_CITIES, continentHeading, pairSeed, ringPick } from "./compare-continent-suggest";
+import { tstr } from "@/lib/i18n-server";
 import { continentOf, type Continent } from "@/lib/continents";
 import { TRANSLATION_LANGS } from "./i18n-seo";
 import { slugify, countrySlugFromCode } from "@/lib/slug";
+
+// The seven phrases per language live in i18n-extra now; a test reads them like a server component.
+const dict = (lang: string) => (key: string) => tstr(lang, key);
 
 const LANGS = ["en", ...TRANSLATION_LANGS] as const;
 const CONTINENTS: Continent[] = ["Europe", "Africa", "N.America", "S.America", "Asia", "Oceania", "Other"];
@@ -53,9 +57,12 @@ describe("compare continent suggestions", () => {
   it("ships all seven headings in every SEO language", () => {
     const gaps: string[] = [];
     for (const lang of LANGS) {
-      const h = CONTINENT_HEADING[lang];
-      if (!h) { gaps.push(`${lang} missing`); continue; }
-      for (const c of CONTINENTS) if (!h[c]?.trim()) gaps.push(`${lang}.${c}`);
+      const t = dict(lang);
+      // tstr answers the raw key when a language is missing one, so an unresolved key IS the gap.
+      for (const c of CONTINENTS) {
+        const v = t(`ccont.${c}`);
+        if (!v.trim() || v === `ccont.${c}`) gaps.push(`${lang}.${c}`);
+      }
     }
     expect(gaps).toEqual([]);
   });
@@ -63,9 +70,9 @@ describe("compare continent suggestions", () => {
   it("keeps the Europe heading each language already shipped", () => {
     // The old SUGGEST_LABELS.euro strings were reviewed copy; the move to a continent table
     // must not quietly retranslate them.
-    expect(continentHeading("de", "Europe")).toBe("Weitere Vergleiche in Europa");
-    expect(continentHeading("tr", "Europe")).toBe("Avrupa'da daha fazla karşılaştırma");
-    expect(continentHeading("hu", "Europe")).toBe("További európai összehasonlítások");
+    expect(continentHeading(dict("de"), "Europe")).toBe("Weitere Vergleiche in Europa");
+    expect(continentHeading(dict("tr"), "Europe")).toBe("Avrupa'da daha fazla karşılaştırma");
+    expect(continentHeading(dict("hu"), "Europe")).toBe("További európai összehasonlítások");
   });
 
   it("writes each heading as a finished phrase, never a placeholder", () => {
@@ -74,7 +81,7 @@ describe("compare continent suggestions", () => {
     const leaks: string[] = [];
     for (const lang of LANGS) {
       for (const c of CONTINENTS) {
-        const s = CONTINENT_HEADING[lang]?.[c];
+        const s = dict(lang)(`ccont.${c}`);
         if (s && /\{\w+\}/.test(s)) leaks.push(`${lang}.${c}: ${s}`);
       }
     }
@@ -82,7 +89,7 @@ describe("compare continent suggestions", () => {
   });
 
   it("falls back to English for an unknown language", () => {
-    expect(continentHeading("xx", "Africa")).toBe(CONTINENT_HEADING.en.Africa);
+    expect(continentHeading(dict("xx"), "Africa")).toBe(dict("en")("ccont.Africa"));
   });
 
   it("rotates the window per pair but stays stable for one pair", () => {

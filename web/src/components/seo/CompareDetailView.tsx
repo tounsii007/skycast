@@ -228,7 +228,10 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
   const winner = Math.abs(sa - sb) < 4 ? null : sa > sb ? { loc: aLoc, city: a } : { loc: bLoc, city: b };
   // Must mirror CompareView's rendered FAQ one-to-one (same four questions, same branch
   // choices) — the FAQPage node may only list what the page actually shows.
-  const fq = compareFaq(lang);
+  // The same lookup the view uses, only server-side: the strings live in i18n-extra now, so
+  // the 34-language tables no longer travel in the client bundle.
+  const tr = (key: string) => tstr(lang, key);
+  const fq = compareFaq(tr);
   const degC = (v: number) => `${round(v)} °C`;
   const clockRaw = clockGap(aLoc, utcOffsetHours(ba.timezone), bLoc, utcOffsetHours(bb.timezone));
   const howClock = clockRaw ? { ...clockRaw, hours: formatHours(clockRaw.hours, inLanguage) } : null;
@@ -237,7 +240,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
       q: interp(fq.qBetter, { a: aLoc, b: bLoc }),
       // Same builders as the rendered page — the FAQPage node may only list what the page shows.
       a: compareBetterAnswer(
-        lang,
+        tr,
         { label: aLoc, score: String(sa), condition: localizedCondition(ba.weatherCode, inLanguage) },
         { label: bLoc, score: String(sb), condition: localizedCondition(bb.weatherCode, inLanguage) },
         winner ? winner.city === a : null,
@@ -246,7 +249,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
     {
       q: interp(fq.qTemp, { a: aLoc, b: bLoc }),
       a: compareTempAnswer(
-        lang,
+        tr,
         { label: aLoc, temp: ba.temperature, apparent: ba.apparentTemperature },
         { label: bLoc, temp: bb.temperature, apparent: bb.apparentTemperature },
         degC,
@@ -257,7 +260,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
       // Same builder as the rendered page, so the FAQPage node cannot state a different method —
       // or a different "widest gap" — from the paragraph the reader sees.
       a: compareHowAnswer(
-        lang,
+        tr,
         { label: aLoc, temp: ba.temperature, precip: ba.precipProbMax, wind: ba.windSpeed, humidity: ba.humidity, uv: ba.uvIndexMax },
         { label: bLoc, temp: bb.temperature, precip: bb.precipProbMax, wind: bb.windSpeed, humidity: bb.humidity, uv: bb.uvIndexMax },
         { temp: tstr(lang, "cmp.temperature"), rain: tstr(lang, "cmp.rain"), wind: tstr(lang, "m.wind"), humidity: tstr(lang, "m.humidity"), uv: tstr(lang, "m.uvIndex") },
@@ -270,7 +273,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
     // always omitted: four questions were advertised where nine were shown. Same builder as
     // CompareView, so the two cannot describe different pages. Metric units, like degC above —
     // the structured data states one canonical unit rather than the reader's preference.
-    ...compareQaItems(lang, inLanguage, "metric",
+    ...compareQaItems(tr, inLanguage, "metric",
       { label: aLoc, temp: ba.temperature, precip: ba.precipProbMax, wind: ba.windSpeed, uv: ba.uvIndexMax, humidity: ba.humidity, score: sa },
       { label: bLoc, temp: bb.temperature, precip: bb.precipProbMax, wind: bb.windSpeed, uv: bb.uvIndexMax, humidity: bb.humidity, score: sb },
     ).items,
