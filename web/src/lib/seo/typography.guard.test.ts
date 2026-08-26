@@ -499,4 +499,42 @@ describe("localisation typography", () => {
     }
     expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
   });
+  it("keeps the Korean descriptions in one register", () => {
+    // Korean runs three registers and all three are correct language; the question is only
+    // whether one surface holds one of them. 합니다체 (…습니다) and 해요체 (…요) address the
+    // reader; 한다체 (…다) is the encyclopedic voice. The description surfaces are the
+    // encyclopedic ones, and before v1.23.29 they disagreed with themselves:
+    //
+    //   mountain 125 sentences 100 % 한다체 · ski 12 · surf 20   — already consistent
+    //   beach 1213 at 44 % 합니다체                                — split
+    //   event-copy field c: 한다체 301 · 해요체 263 · 합니다체 155  — three voices, one genre
+    //
+    // The beach split sat on exactly the same 537 entries as the Japanese one did, with zero
+    // mismatches across 1213 blurbs — one shared batch carried into both languages.
+    //
+    // News, FAQ and UI are NOT gated: they address the reader and are 합니다체 by design
+    // (wc-locales 1682:98, faq 140:0). Nor is the polite imperative 세요 a register signal —
+    // 확인하세요 is how every call to action is written.
+    const SURFACES = /(?:(?:beach|mountain|ski|surf)-desc-overrides\.ts|event-copy\/ko\.ts)$/;
+    const bad: string[] = [];
+    for (const p of FILES) {
+      if (!SURFACES.test(p)) continue;
+      const src = readFileSync(p, "utf8");
+      for (const [lang, text] of segments(p, src, false)) {
+        if (lang !== "ko") continue;
+        for (const [body] of valueLiterals(text)) {
+          for (const raw of body.split(/(?<=[.!?])/)) {
+            const t = raw.trim().replace(/[.!?"'“”’)\]]+$/u, "");
+            if (!t || !/[가-힣]/.test(t)) continue;
+            if (/(?:세요|십시오)$/.test(t)) continue;         // höflicher Imperativ
+            const polite = /니다$/.test(t) ? "합니다체" : /요$/.test(t) ? "해요체" : null;
+            if (!polite) continue;
+            bad.push(`[ko] ${polite} in a 한다체 surface — ${p.split("/").slice(-2).join("/")}: …${t.slice(-34)}`);
+            break;
+          }
+        }
+      }
+    }
+    expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
+  });
 });
