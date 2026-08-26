@@ -28,6 +28,7 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
+import { windSiteParagraph } from "@/lib/seo/wind-site-facts";
 import type { City } from "@/lib/world-cities";
 
 /** Capacity-factor → generation-rating key + accent colour. Storm shutdown (wind ≥ cut-out) is its
@@ -80,6 +81,20 @@ export async function WindEnergy({ city, lang, slug }: { city: City; lang: PageL
     hub: kmh(cur.hubWindKmh),
     height: `${data.hubHeightM} m`,
     cf: pct(cur.capacityFactor),
+  });
+
+  // What is true of THIS site rather than of wind pages in general — shear against the 10 m wind,
+  // elevation, whether the week has one wind or several, how far output swings. Measured
+  // 26.08.2026, 82 % of a wind-energy page stood word for word on every other one; this is the
+  // part that does not. See lib/seo/wind-site-facts.
+  const siteStory = windSiteParagraph(lang as PageLang, {
+    name: cityName,
+    elevationM: data.elevationM,
+    hubHeightM: data.hubHeightM,
+    hubWindKmh: cur.hubWindKmh,
+    surfaceWindKmh: cur.surfaceWindKmh,
+    dayDirections: data.days.map((d) => d.windDirDominant),
+    dayCapacity: data.days.map((d) => d.capacityFactorMean),
   });
 
   // ── Turbine power-curve samples (0 → 28 m/s). cf(v) via the shared model, so the illustration
@@ -161,6 +176,9 @@ export async function WindEnergy({ city, lang, slug }: { city: City; lang: PageL
       </nav>
 
       <ViewHero view="windenergy" eyebrow={p("breadcrumb")} title={p("h1", { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+      {/* Server-rendered, so it is in the crawlable HTML: what this SITE does, as opposed
+          to what a wind page says. See lib/seo/wind-site-facts. */}
+      {siteStory && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{siteStory}</p>}
 
       {/* Evergreen per-place paragraph — derived from latitude, so it is exact everywhere,
           stable across crawls and genuinely about THIS city. */}

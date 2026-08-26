@@ -124,20 +124,32 @@ for (const name of names) {
     }
   }
   js.sort((a, b) => a - b);
+
+  // The shingles this family puts on (nearly) every one of its pages. Careful: that set is NOT
+  // the floor. It contains the site chrome AND the family's own boilerplate prose — and the
+  // boilerplate is precisely what should go, so treating it as immovable would let the guiltiest
+  // views declare themselves optimal. The floor is computed after the loop, from what these sets
+  // have in COMMON ACROSS FAMILIES: that intersection is the navigation, the footer and the shell,
+  // which no amount of writing removes.
+  const seen = new Map();
+  for (const s of sh) for (const g of s) seen.set(g, (seen.get(g) ?? 0) + 1);
+  const ubiquitous = new Set([...seen].filter(([, n]) => n >= masked.length * 0.95).map(([g]) => g));
+  const avg = sh.reduce((s, x) => s + x.size, 0) / sh.length;
+
   rows.push({
     name,
     pool: urls.length * chunks.length,
     pages: masked.length,
-    templates: groups.size,
-    largest: Math.max(...groups.values()),
     median: js.length ? js[js.length >> 1] : 0,
     max: js.length ? js[js.length - 1] : 0,
+    ubiquitous,
+    avg,
     words: Math.round(masked.reduce((s, m) => s + m.split(" ").length, 0) / masked.length),
   });
   const r = rows[rows.length - 1];
   console.log(
-    `${name.padEnd(20)} pool ~${String(r.pool).padStart(7)}  templates ${String(r.templates).padStart(3)}/${r.pages}` +
-    `  largest ${String(r.largest).padStart(3)}  jaccard ${r.median.toFixed(3)}/${r.max.toFixed(3)}  ${r.words}w`,
+    `${name.padEnd(20)} pool ~${String(r.pool).padStart(7)}  jaccard ${r.median.toFixed(3)}` +
+    `  own-boilerplate ${r.ubiquitous.size}/${Math.round(avg)} shingles  ${r.words}w`,
   );
 }
 
@@ -151,15 +163,37 @@ for (const name of names) {
 // The absolute values are inflated by nav and footer, which every page shares. That is fine for
 // RANKING families against each other, which is what this is for; it is not comparable with
 // compare-duplication-audit.mjs, which reads only the comparison view's own prose blocks.
-const HEALTHY = 0.45; // the primary city page, /weather/<country>/<city> — prose written from data
-rows.sort((a, b) => b.median - a.median);
-console.log("\n── most template-like first ──");
+// THE SITE CHROME, measured rather than assumed: what the per-family "on every page" sets have in
+// common across DIFFERENT views is the navigation, the footer and the shell — the part no view can
+// write away. A shingle that is ubiquitous in one family only is that family's own boilerplate.
+const CHROME_FAMILIES = 3; // in at least this many families before it counts as site-wide
+const tally = new Map();
+for (const r of rows) for (const g of r.ubiquitous) tally.set(g, (tally.get(g) ?? 0) + 1);
+const chrome = [...tally.values()].filter((n) => n >= Math.min(CHROME_FAMILIES, rows.length)).length;
+
+// A page of L shingles that shares ONLY the chrome with its sibling scores chrome/(2L − chrome).
+// So the SAME chrome costs a short page far more than a long one: it is a fixed number of
+// shingles divided by however much unique writing surrounds it.
+const target = (avg) => (avg > chrome ? chrome / (2 * avg - chrome) : 1);
+
 for (const r of rows) {
-  const priority = Math.max(0, r.median - HEALTHY) * r.pool;
+  r.target = target(r.avg);
+  r.gap = Math.max(0, r.median - r.target);
+}
+// Rank by removable repetition — the gap above the view's own reachable target, times the pool.
+// A view whose pages are simply SHORT carries a high target and is not thereby guilty.
+rows.sort((a, b) => b.gap * b.pool - a.gap * a.pool);
+console.log(`\nsite chrome: ${chrome} shingles present on 95%+ of the pages of ${Math.min(CHROME_FAMILIES, rows.length)}+ families\n`);
+console.log("── most removable repetition first ──");
+console.log(`${"family".padEnd(20)} ${"now".padStart(6)} ${"target".padStart(6)} ${"gap".padStart(6)}  ${"URLs".padStart(7)}  removable`);
+for (const r of rows) {
   console.log(
-    `${r.median.toFixed(3)}  ${r.name.padEnd(20)} ~${String(r.pool).padStart(7)} URLs · ${String(r.words).padStart(4)} words` +
-    `${priority > 0 ? ` · priority ${Math.round(priority).toLocaleString("en")}` : ""}`,
+    `${r.name.padEnd(20)} ${r.median.toFixed(3).padStart(6)} ${r.target.toFixed(3).padStart(6)} ${r.gap.toFixed(3).padStart(6)}` +
+    `  ${String(r.pool).padStart(7)}  ${Math.round(r.gap * r.pool).toLocaleString("en")}`,
   );
 }
-console.log("\npriority = (median − 0.45) × pool: how much repeated prose a family actually serves.");
-console.log("reference — /weather-compare measured 0.629 here BEFORE the v1.23.23 fix reached production.");
+console.log("\nnow    = median pairwise overlap after masking names and digits");
+console.log("target = two pages sharing ONLY the site chrome, at this view's page length —");
+console.log("         the best it can reach without shortening the shell");
+console.log("gap    = repeated PROSE above that: the part writing can remove");
+console.log("removable = gap × pool: how much of it the family actually serves");
