@@ -6,8 +6,8 @@ import { SITE_URL } from "@/lib/site";
 // for model training. They honor robots.txt, so a blanket Disallow makes them back off within days
 // and frees a large share of the frontend/SSR load at NO cost in real visitors. The nginx aibots
 // throttle stays as a backstop for any that ignore this. NOTE: `Applebot-Extended` is the
-// AI-TRAINING agent — distinct from `Applebot` (search), which is blocked separately and for a
-// different reason, see BLOCKED_SEARCH_CRAWLERS below.
+// AI-TRAINING agent — distinct from `Applebot` (search), which is ALLOWED and rate-limited instead;
+// see APPLEBOT_CRAWL_DELAY_SECONDS below. Allowing the search agent never implies allowing this one.
 //
 // NO GOOGLE AGENT BELONGS IN THIS LIST — standing operator decision, 2026-08-21. `Google-Extended`
 // was removed from it, and `Google-CloudVertexBot` is whitelisted in nginx's $heavy_bot rather than
@@ -51,16 +51,34 @@ const AI_CRAWLERS = [
   "Webzio-Extended",
 ];
 
-// SEARCH crawlers blocked by explicit operator decision. Kept apart from AI_CRAWLERS on purpose,
-// because the trade is genuinely different: disallowing these DOES cost visibility, where the list
-// above costs none.
+// Applebot — Apple's SEARCH crawler (Siri, Spotlight, Safari suggestions), ALLOWED again by
+// operator decision on 2026-08-26. It had been disallowed outright because it was the heaviest load
+// source on the server by a wide margin: 44,060 requests in a single day, 3.5× Googlebot's volume.
 //
-// Applebot feeds Siri, Spotlight and Safari suggestions, so we give those up. What bought the
-// decision was load: it was the heaviest source on the server by a wide margin — 44,060 requests in
-// a single day, 3.5× Googlebot's volume — and a dedicated ~600/h nginx cap was already turning away
-// 61% of it without the remainder getting light. Enforced in deploy/nginx.conf via $block_ua (403);
-// this entry is the cooperative half, and the half Apple actually reads.
-const BLOCKED_SEARCH_CRAWLERS = ["Applebot"];
+// Load is now the rate limiter's job, not robots.txt's. deploy/nginx.conf runs a dedicated
+// `applebot` limit_req zone (15 r/m, burst 30) that caps Apple near 21.6k/day, and its $block_ua
+// 403 was already dropped on 2026-08-19. The Disallow here was the half that still bound, because
+// it is the half Apple READS: it obeyed and fell to ~6 requests/day, so lifting the 403 alone
+// changed nothing. `crawlDelay: 20` is the cooperative counterpart to the zone — Apple honours it,
+// so the ceiling is reached by agreement instead of by rejection.
+//
+// A named user-agent group REPLACES the "*" group for that agent, so this rule has to restate the
+// /api/ and /search? disallows. Applebot-Extended is a DIFFERENT agent (AI training) and stays in
+// AI_CRAWLERS above — allowing search never implied allowing training.
+const APPLEBOT_CRAWL_DELAY_SECONDS = 20;
+
+// The paths every ALLOWED crawler is kept out of. Shared so the "*" group and the named Applebot
+// group cannot drift apart — a named group replaces "*" entirely, so whatever is missing here is
+// silently permitted for that agent.
+//
+// /search carries robots: { index:false } — but a URL blocked here is never FETCHED, so that noindex
+// could not be read, and a blocked-but-linked URL is exactly the state Google indexes URL-only.
+// Blocking and noindexing the same URL are alternatives, not partners. What actually needed blocking
+// was the QUERY space (/search?q=…, one URL per term), not the page itself — so the bare path is
+// crawlable and its noindex is finally honoured. "?" is a literal in robots.txt (only * and $ are
+// special), and the /*/search? form covers the localized twins, which the old "/search" prefix never
+// matched in the first place.
+const SHARED_DISALLOW = ["/api/", "/search?", "/*/search?"];
 
 // Backlink / SEO-index crawlers. A third category again, because the trade differs from both lists
 // above: these are not training data collectors and not search engines — they walk the whole tree to
@@ -91,8 +109,8 @@ const BLOCKED_SEO_CRAWLERS = [
  *    (no SEO value + upstream rate limits) and the query-driven /search utility.
  *  • AI-training crawlers (AI_CRAWLERS): fully disallowed — see the note above; big resource relief,
  *    no traffic loss. The remaining SEARCH engines (Googlebot/Bingbot/DuckDuckGo) keep the `*` rule.
- *  • BLOCKED_SEARCH_CRAWLERS: also fully disallowed, but as a deliberate visibility trade — see
- *    the note on that list.
+ *  • Applebot: allowed, with a crawl-delay — see the note on APPLEBOT_CRAWL_DELAY_SECONDS. Its load
+ *    is bounded by the nginx `applebot` limit_req zone, not by this file.
  *  • BLOCKED_SEO_CRAWLERS: backlink-index crawlers, disallowed for the same reason as AI_CRAWLERS —
  *    full-tree walks that send no visitors — see the note on that list.
  *
@@ -104,23 +122,18 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        // /search carries robots: { index:false } — but a URL blocked here is never FETCHED, so
-        // that noindex could not be read, and a blocked-but-linked URL is exactly the state Google
-        // indexes URL-only. Blocking and noindexing the same URL are alternatives, not partners.
-        // What actually needed blocking was the QUERY space (/search?q=…, one URL per term), not
-        // the page itself — so the bare path is now crawlable and its noindex is finally honoured.
-        // "?" is a literal in robots.txt (only * and $ are special), and the /*/search? form covers
-        // the localized twins, which the old "/search" prefix never matched in the first place.
-        disallow: ["/api/", "/search?", "/*/search?"],
-
+        disallow: SHARED_DISALLOW,
       },
       {
         userAgent: AI_CRAWLERS,
         disallow: "/",
       },
       {
-        userAgent: BLOCKED_SEARCH_CRAWLERS,
-        disallow: "/",
+        // Named group — so it must repeat SHARED_DISALLOW; Apple reads THIS group and ignores "*".
+        userAgent: "Applebot",
+        allow: "/",
+        disallow: SHARED_DISALLOW,
+        crawlDelay: APPLEBOT_CRAWL_DELAY_SECONDS,
       },
       {
         userAgent: BLOCKED_SEO_CRAWLERS,
