@@ -119,6 +119,30 @@ export async function GET(req: Request, ctx: { params: Promise<{ file: string }>
 
   const entries = await entriesFor(category, chunk);
   if (entries === null) return new Response("Not found", { status: 404 });
+
+  // A chunk INSIDE the valid range that comes back empty is a failed fetch, not a state — and the
+  // most expensive kind of failure this route can have, because it is invisible. An empty list
+  // renders a syntactically perfect `<urlset>`, answers 200, and `revalidate = 86400` then freezes
+  // that answer for a day; Google reads "this file holds nothing" and drops what it held before.
+  //
+  // Measured live on 2026-08-27: ten of the 34 `cities` chunks were serving 209-byte empty files,
+  // among them cities-0 — the one that carries the LARGEST cities, because the list is ordered by
+  // population. Berlin, Paris, London, New York, Tokyo, Shanghai, Cairo, Istanbul: none of them
+  // were in the sitemap. Roughly 40,000 URLs, and the most valuable ones. The data was never the
+  // problem — the API answered `/sitemap/paths?limit=4` with Shanghai, Beijing, Shenzhen, Guangzhou
+  // throughout. One transient empty read had been cached, and nothing ever said otherwise.
+  //
+  // 503 + no-store is the honest answer: it tells the crawler to come back rather than to forget,
+  // and it keeps the bad read out of the cache so the next request re-fetches. The `count > 0`
+  // guard matters as much here as it does for the 410 above — count 0 means "the store did not
+  // answer", and turning that into 503 across every chunk would take the whole sitemap down over a
+  // backend blip. Only a chunk the index CLAIMS exists may fail this way.
+  if (entries.length === 0 && count > 0 && chunk < count) {
+    return new Response(`Sitemap chunk ${file} resolved to zero entries — refusing to serve it as empty`, {
+      status: 503,
+      headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
+    });
+  }
   // Truthful freshness: forecast-driven categories are daily/today; structural pages carry
   // their editorial epoch + weekly/monthly changefreq (not "today" on every ISR rebuild).
   const { lastmod, changefreq } = categorySitemapMeta(category, now);
