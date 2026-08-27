@@ -25,26 +25,23 @@ const MIN_WORDS = 25;
 
 /** Measured 2026-08-27, after the placeholder-free-block campaign. Only ever revise DOWNWARD. */
 const BUDGET: Record<string, number> = {
-  news: 952,
-  rhub: 553,
-  surfspot: 191,
-  summit: 171,
-  records: 140,
-  heatstress: 111,
-  windenergy: 83,
-  soaring: 81,
-  nowcast: 74,
-  surf: 74,
-  fire: 63,
-  home: 58,
-  solar: 57,
-  river: 48,
-  farming: 47,
-  best: 47,
-  mountain: 41,
-  flood: 38,
-  uv: 27,
-  confidence: 25,
+  news: 952,        // 100 % — one explainer per topic, on every country's page for that topic
+  rhub: 553,        //  67 % — 2,042 region hubs x six verticals
+  heatstress: 111,  //  73 %
+  nowcast: 74,      //  64 %
+  surf: 74,         //  56 %
+  summit: 61,       //  30 %
+  windenergy: 56,   //  36 %
+  soaring: 53,      //  30 %
+  river: 48,        //  38 %
+  farming: 47,      //  35 %
+  best: 47,         // 100 %
+  mountain: 41,     //  35 %
+  surfspot: 38,     //  28 %
+  flood: 38,        //  22 % — the remainder is an authority disclaimer, correctly invariant
+  fire: 35,         //  23 % — likewise
+  solar: 32,        //  36 %
+  records: 31,      // 100 %
 };
 
 function englishProse(): Array<[string, string]> {
@@ -71,13 +68,28 @@ function englishProse(): Array<[string, string]> {
   return out;
 }
 
+/** A key that renders on ONE page per language rather than across a pool.
+ *
+ *  This is the correction that makes the number mean anything. `records.hub.faqA1` and
+ *  `surfspot.hubIntro` are hub copy: one URL each, so an invariant wording there is not
+ *  repetition, it is just the page. Counting them put 1,143 words into the first version of this
+ *  budget that no reader ever sees twice. The marker is a `hub` SEGMENT or a camelCase `hubX`
+ *  after the view name — never a match inside the view name itself, or `rhub.*` (2,042 region
+ *  hubs, a real pool) would vanish from the ledger along with them.
+ */
+function singlePage(key: string): boolean {
+  const segs = key.split(".");
+  if (segs[0] === "home") return true; // one page, full stop
+  return segs.slice(1).some((s) => s === "hub" || /^hub[A-Z]/.test(s));
+}
+
 /** view → [invariant words, place-specific words] over its prose blocks. */
 function weigh(): Map<string, [number, number]> {
   const by = new Map<string, [number, number]>();
   for (const [key, value] of englishProse()) {
     if (!PROSE_KEY.test(key)) continue;
     const words = value.split(/\s+/).filter(Boolean).length;
-    if (words < MIN_WORDS) continue;
+    if (words < MIN_WORDS || singlePage(key)) continue;
     const view = key.slice(0, key.indexOf("."));
     const row = by.get(view) ?? [0, 0];
     row[value.includes("{") ? 1 : 0] += words;
@@ -93,6 +105,8 @@ describe("invariant prose budget", () => {
     // A ratchet that stops finding prose is green and worthless.
     expect(englishProse().length).toBeGreaterThan(500);
     expect([...measured.values()].reduce((s, [i]) => s + i, 0)).toBeGreaterThan(1000);
+    // …and it must still see the region hubs, the pool the singlePage rule sits closest to.
+    expect(measured.get("rhub")?.[0] ?? 0).toBeGreaterThan(0);
   });
 
   it("never carries more identical-on-every-page prose than it does today", () => {
