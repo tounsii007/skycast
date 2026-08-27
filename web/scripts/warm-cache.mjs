@@ -20,6 +20,7 @@
 //   --vertical-limit=N  top-N slugs per vertical (event/beach/ski) to warm (default 300)
 //   --skip-sitemaps   don't warm the /sitemaps/<cat>-<n>.xml chunks (default: warm them)
 //   --skip-locale-roots  don't warm `/` and the 33 localized roots (default: warm them)
+//   --skip-news       don't warm the /weather-news/<topic> pages (default: warm them)
 //   --warm-bot-paths  ALSO warm the content paths Googlebot crawled recently (from the nginx
 //                     access log at $NGINX_LOG_DIR, default /logs/nginx) — targets the cold heavy
 //                     verticals that surface as 5xx in Search Console. Off by default.
@@ -156,6 +157,35 @@ async function sitemapChunkUrls() {
 // untouched. Enabled with --warm-bot-paths (the compose warmer passes it).
 
 const LOG_DIR = (process.env.NGINX_LOG_DIR || "/logs/nginx").replace(/\/+$/, "");
+
+/**
+ * Every `/weather-news/<topic>` the hub links to.
+ *
+ * These pages are in a bind no other leg can undo. `indexableNewsSlugs` lists a topic in the
+ * sitemap only once its ranking sits in the cache — deliberately, because on 2026-08-25 the
+ * unfiltered list advertised 384 URLs of which 376 answered `noindex`. But the warmer's other legs
+ * read FROM the sitemap, so a topic that is missing there is never warmed, its ranking never
+ * caches, and it can never appear. Measured 2026-08-27: the hub linked 444 topics, 412 of them
+ * answering 200 with no `noindex` — and `news-0.xml` was an empty 209-byte file.
+ *
+ * Reading the hub instead of the sitemap is what breaks the circle: the hub lists what EXISTS,
+ * the sitemap lists what is READY, and warming the former is precisely what makes the latter fill.
+ * Script-blocks are stripped first — the RSC payload embeds these same paths as data, and matching
+ * those would warm URLs the page does not actually offer.
+ */
+async function newsTopicUrls() {
+  const url = `${SITE}/weather-news`;
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+    if (!res.ok) { log(`news hub ${res.status} from ${url} — skipping news warm`); return []; }
+    const html = (await res.text()).replace(/<script[\s\S]*?<\/script>/gi, " ");
+    const slugs = [...html.matchAll(/href="\/weather-news\/([a-z0-9-]+)"/g)].map((m) => m[1]);
+    return [...new Set(slugs)].map((s) => `${SITE}/weather-news/${s}`);
+  } catch (e) {
+    log(`news hub failed (${e?.name || e}) — skipping news warm`);
+    return [];
+  }
+}
 
 /** A path worth warming: a real page, not an asset / API / OG image / sitemap (warmed elsewhere). */
 function isWarmablePath(u) {
@@ -327,6 +357,15 @@ async function main() {
     for (const s of be) urls.push(`${SITE}/beach-weather/${s}`);
     for (const s of sk) urls.push(`${SITE}/ski-weather/${s}`);
     log(`+ verticals: ${ev.length}/${events.length} events, ${be.length}/${beaches.length} beaches, ${sk.length}/${ski.length} ski`);
+  }
+  // Warm the WEATHER-NEWS topics. Ordered BEFORE the sitemap leg on purpose: each of these primes a
+  // ranking that `indexableNewsSlugs` then finds, so the chunk warmed moments later can already
+  // carry them. `--skip-news` disables this leg. See newsTopicUrls() for why the hub, not the
+  // sitemap, is the source.
+  if (!("skip-news" in args)) {
+    const news = await newsTopicUrls();
+    for (const u of news) urls.push(u);
+    log(`+ ${news.length} weather-news topics`);
   }
   // Warm the LOCALE ROOTS — every legged above builds bare/English paths, so a localized entry
   // point was only ever warmed by accident, when --warm-bot-paths happened to catch it in the
