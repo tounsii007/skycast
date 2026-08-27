@@ -325,6 +325,28 @@ export async function resolveCityServer(segments: string[]): Promise<City | null
   const viaSlug = await resolveViaCountrySlug(segments);
   if (viaSlug) return viaSlug;
 
+  // RETIRED DEDUP SUFFIX. An earlier loader generation disambiguated two same-named places by
+  // numbering them — "brondbyvester-2", "avedore-5", "frederiksberg-4" — and the current one does
+  // not: duplicates share one slug and the resolver ranks them by population. The numbered URLs
+  // were served long enough for Google to index them, and they are now hard 404s: 143 pages in
+  // GSC's "Nicht gefunden (404)" on 2026-08-27, five of the ten freshest examples this exact
+  // shape, none of them in `slug_redirect` (the glyph migration recorded renames, not the numbers
+  // that fell away). A 404 evicts a URL from the index; recovering the base slug hands its signals
+  // to the page that inherited the place, whose canonical this request then declares.
+  //
+  // Only ever reached AFTER the direct lookup failed, which is what makes it safe: 7,866 places
+  // legitimately END in a number (Sector 3 / RO, Lyon 03 / FR, Marseille 13 / FR, Stadtbezirk 9 /
+  // DE) and every one of them resolves on its own slug, so none of them can be stripped here. The
+  // base must still contain a letter, so a purely numeric store slug (the non-Latin places are
+  // slugged by id) is never cut apart, and the retry goes straight to the store rather than back
+  // through this function — deterministic, no recursion, no second geocode.
+  const lastSeg = segments[segments.length - 1] ?? "";
+  const dedup = /^(.*[a-z].*)-[1-9][0-9]?$/.exec(lastSeg);
+  if (dedup) {
+    const base = await resolveCityDbRetrying([...segments.slice(0, -1), dedup[1]]);
+    if (base) return base;
+  }
+
   const countrySeg = segments.length > 1 ? segments[0] : null;
   // When the country slug maps to known ISO code(s) (even ones the Java tier indexes under a
   // different name), match the geocode hit by that CODE — more reliable than re-deriving the
