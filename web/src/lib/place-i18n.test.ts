@@ -24,7 +24,10 @@ describe("localizedRegion — admin1 names for ar/fa", () => {
   });
 
   it("returns the raw name when nothing matches, and handles empty input", () => {
-    expect(localizedRegion("Uttar Pradesh", "ar")).toBe("Uttar Pradesh");
+    // Bewusst ein Name, den es nicht gibt: jede echte Region kann irgendwann in die Tabelle
+    // wandern und den Test dann aus dem falschen Grund umkippen — so geschehen mit dem
+    // vorherigen Beispiel "Uttar Pradesh" (v1.23.51).
+    expect(localizedRegion("Nirgendwoland", "ar")).toBe("Nirgendwoland");
     expect(localizedRegion("", "fa")).toBe("");
     expect(localizedRegion(undefined, "ar")).toBe("");
     // LTR locales are unaffected (no exonym → unchanged).

@@ -120,4 +120,19 @@ describe("localizedRegion", () => {
       }
     }
   });
+
+  // Der `db`-Alias existiert nur, damit die Zeile unter der Schreibweise der Ortsdatenbank
+  // gefunden wird. Wenn er das nicht leistet, ist er wirkungslos — und genau das faellt sonst
+  // niemandem auf, weil die Zeile ja weiterhin unter ihrem `en` antwortet.
+  it("findet jede Zeile auch unter ihrer Datenbank-Schreibweise", () => {
+    for (const row of EU_REGION_EXONYMS) {
+      if (!row.db) continue;
+      expect(row.db, `${row.en}: db ist identisch mit en und damit ueberfluessig`).not.toBe(row.en);
+      for (const lang of NON_LATIN) {
+        const out = localizedRegion(row.db, lang);
+        expect(/[A-Za-z]/.test(out), `${row.en} via db="${row.db}" [${lang}] liefert ${out}`).toBe(false);
+      }
+      expect(localizedRegion(row.db, "de"), `${row.db} [de]`).toBe(row.de);
+    }
+  });
 });

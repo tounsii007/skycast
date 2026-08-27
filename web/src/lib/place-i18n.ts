@@ -863,6 +863,16 @@ for (const entry of [...REGION_EXONYMS, ...EU_REGION_EXONYMS]) {
   REGION_LOOKUP.set(entry.en.toLowerCase(), entry);
   const foldedEn = normKey(entry.en);
   if (foldedEn) REGION_LOOKUP.set(foldedEn, entry);
+  // `db` ist die Schreibweise der Ortsdatenbank (siehe place-region-exonyms) und beansprucht
+  // seinen Schluessel aus demselben Grund wie `en`: die deklarierende Zeile ist die reichere.
+  // Ohne das Ueberschreiben haelt eine magere Zeile ihn fest — "Rheinland-Pfalz" steht oben in
+  // REGION_EXONYMS nur mit en+de, also lief der Alias der 33-sprachigen Zeile ins Leere und die
+  // Region blieb in jeder Sprache englisch, obwohl die Uebersetzung danebenlag.
+  if (entry.db) {
+    REGION_LOOKUP.set(entry.db.toLowerCase(), entry);
+    const foldedDb = normKey(entry.db);
+    if (foldedDb) REGION_LOOKUP.set(foldedDb, entry);
+  }
 }
 
 // Administrative-level qualifier on an English admin1 ("… Region", "… Province",
