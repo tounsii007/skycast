@@ -46,7 +46,7 @@ export function MountainRegionHub({
   const rtl = isRtlLang(lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, `summit.${k}`, vars);
-  const m = (v: number) => `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} m`;
+  const m = (v: number) => `${fmtNum(Math.round(v), bcp, { maximumFractionDigits: 0 })} m`;
 
   // Country names are localized on the SERVER. They used to be gated on a mount effect, to hide
   // the handful of regions whose Intl.DisplayNames spelling differs between Node and the browser
@@ -71,10 +71,30 @@ export function MountainRegionHub({
   // Three region-specific questions, rendered on the page AND fed to the FAQPage node below.
   // Every question interpolates the region, so the hub for Spain and the hub for Portugal do
   // not repeat the same three sentences under two URLs.
-  const faqs = ([1, 2, 3] as const).map((i) => ({
-    q: ps(lang, `rhub.mountain.faqQ${i}`, { region: regionName }),
-    a: ps(lang, `rhub.mountain.faqA${i}`, { region: regionName }),
-  }));
+  // Question 2 states the lapse rate — about 6 °C per 1,000 m — and then never applies it to the
+  // list standing right underneath, whose summit heights have been there all along. The spread is
+  // derived FROM the stated rule, not from a model, which is why the sentence says "on that rule
+  // alone". Silent under 500 m of spread, where the answer would be about three degrees and the
+  // list is effectively one altitude band.
+  const LAPSE_C_PER_KM = 6;
+  const summits = peaks.map((p) => p.summitM).filter((v) => Number.isFinite(v));
+  const band = summits.length >= 2 ? { low: Math.min(...summits), high: Math.max(...summits) } : null;
+  const elevSpan = band && band.high - band.low >= 500 ? band : null;
+
+  const faqs = ([1, 2, 3] as const).map((i) => {
+    const a = ps(lang, `rhub.mountain.faqA${i}`, { region: regionName });
+    return {
+      q: ps(lang, `rhub.mountain.faqQ${i}`, { region: regionName }),
+      a: i === 2 && elevSpan
+        ? `${a} ${ps(lang, "rhub.mountain.faqA2Site", {
+            region: regionName,
+            low: m(elevSpan.low),
+            high: m(elevSpan.high),
+            delta: `${fmtNum(Math.round(((elevSpan.high - elevSpan.low) / 1000) * LAPSE_C_PER_KM), bcp, { maximumFractionDigits: 0 })} °C`,
+          })}`
+        : a,
+    };
+  });
 
   // ItemList + BreadcrumbList JSON-LD — the crawlable structured record of this region's peaks.
   const ld = regionHubLd({

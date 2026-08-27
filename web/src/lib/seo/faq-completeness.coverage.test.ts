@@ -90,6 +90,8 @@ describe("FAQ copy is natively translated in every SEO language", () => {
       // /soaring-weather question 2 and /river-weather question 2: the day's deepening and
       // the river's seasonal swing, both named only in the site clause.
       morning: "800 m", gain: "1400 m", highMonth: "May", lowMonth: "September",
+      // mountain region hubs, question 2: the list's altitude band and the spread the lapse rate implies.
+      low: "1200 m", high: "4800 m", delta: "22 °C",
       // beach region hubs, question 3: the latitude span the answer appeals to.
       south: "36.0° N", north: "43.8° N",
       // /best-weather question 1: how far apart the two ends of the ranking sit today.

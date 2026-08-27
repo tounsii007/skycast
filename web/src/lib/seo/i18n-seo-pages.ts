@@ -1246,6 +1246,7 @@ const EN: Record<string, string> = {
   "rhub.mountain.faqA1": "This page lists the named summits in {region} that the forecast resolves at altitude — a model grid point high enough to describe the peak rather than the valley below it. It is a curated list, not every named top in the range.",
   "rhub.mountain.faqQ2": "How is a summit forecast in {region} different from the valley forecast?",
   "rhub.mountain.faqA2": "Temperature falls roughly 6 °C for every 1,000 m of ascent, and wind strengthens sharply above the ridge line. A summit page estimates conditions at the top rather than at the nearest town, which is where the two forecasts usually part company.",
+  "rhub.mountain.faqA2Site": "The list for {region} runs from {low} to {high}, so on that rule alone the two ends sit about {delta} apart.",
   "rhub.mountain.faqQ3": "Can I use the {region} mountain pages to plan a climb?",
   "rhub.mountain.faqA3": "Use them to see the weather, not to judge the mountain. They carry no avalanche bulletin, no route condition and no local knowledge — always read the official mountain-safety report for the range before setting out.",
   "rhub.besttime.faqQ1": "Which destinations in {region} are listed here?",
