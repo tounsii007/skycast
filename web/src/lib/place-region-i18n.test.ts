@@ -15,6 +15,17 @@ describe("localizedRegion", () => {
     expect(localizedRegion("Andalusia", "nl")).toBe("Andalusië");
   });
 
+  // Die Ortsdatenbank fuehrt admin1 teils OHNE Diakritika. Der exakte Lookup lief deshalb ins
+  // Leere, und auf /country/germany stand in jeder Sprache "Baden-Wurttemberg" — ein Name, den es
+  // weder auf Deutsch noch auf Englisch gibt (gemessen 27.08.2026). normKey faengt das ab.
+  it("findet die Zeile auch, wenn die Quelle die Diakritika verloren hat", () => {
+    expect(localizedRegion("Baden-Wurttemberg", "de")).toBe("Baden-Württemberg");
+    expect(localizedRegion("Baden-Wurttemberg", "fr")).toBe("Bade-Wurtemberg");
+    expect(localizedRegion("Baden-Wurttemberg", "pl")).toBe("Badenia-Wirtembergia");
+    // Die exakte Schreibweise darf davon unberuehrt bleiben.
+    expect(localizedRegion("Baden-Württemberg", "de")).toBe("Baden-Württemberg");
+  });
+
   it("strips the English administrative wrapper the source data adds", () => {
     expect(localizedRegion("State of Berlin", "de")).toBe("Berlin");
     expect(localizedRegion("State of Berlin", "en")).toBe("Berlin");

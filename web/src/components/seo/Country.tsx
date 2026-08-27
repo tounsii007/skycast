@@ -8,7 +8,7 @@ import { getBriefsSparse } from "@/lib/forecast-server";
 import { cachedJson, RANK_BRIEFS_TTL } from "@/lib/server/kv-cache";
 import { airportsOf, airportPath } from "@/lib/seo/airports";
 import { trailLd, countryLd, itemListLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry, localizedRegion } from "@/lib/place-i18n";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { tstr } from "@/lib/i18n-server";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
@@ -109,9 +109,14 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
         <section className="rounded-3xl glass p-5" aria-label={ps(lang, "country.regions", { country })}>
           <h2 className="text-sm font-semibold text-ink">{ps(lang, "country.regions", { country })}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
+            {/* localizedRegion, nicht r.name: die Ortsdatenbank fuehrt admin1 auf ENGLISCH, und
+                Intl.DisplayNames kennt keine Verwaltungsebenen. Ungefiltert stand hier auf JEDER
+                Sprachfassung "Bavaria", "Lower Saxony", "North Rhine-Westphalia" — und "State of
+                Berlin", was in keiner Sprache der Name der Region ist. Dieselbe Funktion raeumt
+                auch den englischen Verwaltungszusatz weg ("Free State of Saxony" -> "Sachsen"). */}
             {regions.map((r) => (
               <Link key={r.slug} href={`${prefix}/weather/${cs}/${r.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
-                {r.name}
+                {localizedRegion(r.name, lang)}
               </Link>
             ))}
           </div>
@@ -125,9 +130,14 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
         <section className="rounded-3xl glass p-5" aria-label={ps(lang, "country.airports", { country })}>
           <h2 className="text-sm font-semibold text-ink">{ps(lang, "country.airports", { country })}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
+            {/* Der Flughafendatensatz ist englisch: auf /de/country/germany stand "Munich (MUC)".
+                localizedCity trifft nur den eindeutigen Fall — Munich -> München, Nuremberg ->
+                Nürnberg, Vienna -> Wien — und laesst zusammengesetzte Namen ("Frankfurt Main",
+                "Leipzig–Altenburg") unberuehrt, weil sie in keiner Ortstabelle stehen. Kein
+                Ratespiel also, sondern derselbe kuratierte Abgleich wie bei den Staedtelisten. */}
             {airports.map((a) => (
               <Link key={a.iata} href={`${prefix}${airportPath(a)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
-                {a.name} ({a.iata})
+                {localizedCity(a.name, lang)} ({a.iata})
               </Link>
             ))}
           </div>

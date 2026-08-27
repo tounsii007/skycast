@@ -845,8 +845,24 @@ for (const entry of [...REGION_EXONYMS, ...EU_REGION_EXONYMS]) {
   for (const spelling of Object.values(entry)) {
     const key = spelling.toLowerCase();
     if (!REGION_LOOKUP.has(key)) REGION_LOOKUP.set(key, entry);
+    // ZUSAETZLICH unter normKey ablegen — dieselbe Faltung, die die Stadttabelle seit jeher gegen
+    // abweichende Transliterationen absichert. Fuer Regionen fehlte sie, und die Ortsdatenbank
+    // fuehrt admin1 teils ohne Akzente: sie liefert "Baden-Wurttemberg", die Tabelle steht unter
+    // "Baden-Württemberg", der exakte Lookup ging ins Leere. Auf /country/germany stand deshalb in
+    // JEDER Sprache "Baden-Wurttemberg" — ein Name, den es weder auf Deutsch noch auf Englisch gibt
+    // (gemessen 27.08.2026). Betrifft jede Region mit Diakritika im englischen Namen: Île-de-France,
+    // Provence-Alpes-Côte d'Azur, Málaga. Nur setzen, wenn frei — eine exakte Schreibweise gewinnt.
+    const folded = normKey(spelling);
+    if (folded && folded !== key && !REGION_LOOKUP.has(folded)) REGION_LOOKUP.set(folded, entry);
   }
+  // Der en-Schluessel wird UEBERSCHRIEBEN, nicht nur belegt: dieselbe Region steht in beiden
+  // Tabellen, und die spaetere (EU_REGION_EXONYMS, alle 33 Sprachen) muss die fruehere schlagen,
+  // die fuer die Bundeslaender nur en+de fuehrt. Der gefaltete Schluessel braucht dieselbe Regel —
+  // sonst haelt ihn der magere Eintrag fest, und "Baden-Wurttemberg" antwortet auf Franzoesisch
+  // mit dem englischen Namen statt mit "Bade-Wurtemberg".
   REGION_LOOKUP.set(entry.en.toLowerCase(), entry);
+  const foldedEn = normKey(entry.en);
+  if (foldedEn) REGION_LOOKUP.set(foldedEn, entry);
 }
 
 // Administrative-level qualifier on an English admin1 ("… Region", "… Province",
@@ -879,7 +895,10 @@ export function localizedRegion(name: string | undefined, locale: string): strin
     const v = e[locale] ?? e[base_lang(locale)] ?? e.en;
     return v && !REGION_PREFIX.test(v) ? v : undefined;
   };
-  const entry = REGION_LOOKUP.get(raw.toLowerCase());
+  // Exakt zuerst, dann gefaltet: normKey vereinheitlicht Diakritika UND Trennzeichen, sodass die
+  // Schreibweise der Ortsdatenbank ("Baden-Wurttemberg") die kuratierte Zeile ("Baden-Württemberg")
+  // findet. Ohne den zweiten Griff blieb der Name in jeder Sprache unuebersetzt stehen.
+  const entry = REGION_LOOKUP.get(raw.toLowerCase()) ?? REGION_LOOKUP.get(normKey(raw));
   if (entry) {
     const v = pick(entry);
     if (v) return v;
