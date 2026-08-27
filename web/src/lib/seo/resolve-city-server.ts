@@ -314,16 +314,31 @@ export async function resolveCityServer(segments: string[]): Promise<City | null
   const dataset = await resolveCityDbRetrying(segments);
   if (dataset) return dataset;
 
+  // DETERMINISTIC country-slug recovery for the Intl-vs-Java name mismatch (Kinshasa /
+  // congo-kinshasa …): resolve the city from the DB by ISO code so a lone transient geocode
+  // blip can't 404 it. Runs BEFORE the live geocode so the popular-cities links always work.
+  //
+  // AND BEFORE THE POOL, which is where it belongs: the pool answers with a coordinate STUB
+  // (name + lat/lon + pop 0, no slug, no region, no timezone), and pop 0 lands in tier D, i.e.
+  // noindex. For the ~24 countries whose Intl slug is not the store's, the store 404s on the
+  // canonical URL, so the stub was answering for places the store knows perfectly well — and it
+  // did so on the CANONICAL URL. Measured live on 2026-08-27:
+  // /weather/the-netherlands/amsterdam served lat 52.37403, the North Holland breadcrumb, a full
+  // hreflang cluster and `index`, and named /weather/netherlands/amsterdam as its canonical —
+  // while that URL served the stub's lat 52.3676, no region, no alternates and `noindex, follow`.
+  // Istanbul, Ankara and Hong Kong were in the same state, across every vertical (13 of them for
+  // Hong Kong), and a canonical URL that is noindex takes the whole place out of the index.
+  //
+  // The pool exists for destinations the store does NOT have ("Tayrona", "Nevis (Pinney's)"), so
+  // asking the store first is also what its own docstring describes; nothing that the pool
+  // legitimately owns can be taken away by a lookup that answers null for it.
+  const viaSlug = await resolveViaCountrySlug(segments);
+  if (viaSlug) return viaSlug;
+
   // Curated travel destination linked from the AQI/pollen lists (exact coords) — before the fuzzy
   // geocode, so "Tayrona"/"Nevis (Pinney's)" resolve to their real spot, not a same-named mismatch.
   const pooled = poolFallback(segments);
   if (pooled) return pooled;
-
-  // DETERMINISTIC country-slug recovery for the Intl-vs-Java name mismatch (Kinshasa /
-  // congo-kinshasa …): resolve the city from the DB by ISO code so a lone transient geocode
-  // blip can't 404 it. Runs BEFORE the live geocode so the popular-cities links always work.
-  const viaSlug = await resolveViaCountrySlug(segments);
-  if (viaSlug) return viaSlug;
 
   // RETIRED DEDUP SUFFIX. An earlier loader generation disambiguated two same-named places by
   // numbering them — "brondbyvester-2", "avedore-5", "frederiksberg-4" — and the current one does

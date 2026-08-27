@@ -8,10 +8,18 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 const resolveCityDb = vi.fn();
 const topCitiesOf = vi.fn();
 const geocodeDirect = vi.fn();
-vi.mock("@/lib/db/seo", () => ({
-  resolveCityDb: (...a: unknown[]) => resolveCityDb(...a),
-  topCitiesOf: (...a: unknown[]) => topCitiesOf(...a),
-}));
+vi.mock("@/lib/db/seo", async (importOriginal) => {
+  // storeCountrySlug is a pure lookup over the bundled country roster — keep the REAL one, like
+  // the sibling resolver tests do. It became reachable here once the store recovery moved ahead of
+  // the travel-pool fallback: before that, "germany/marburg" was answered by the POOL (Marburg is
+  // a travel-data town), so this file asserted a country code the geocode leg never produced.
+  const actual = await importOriginal<typeof import("@/lib/db/seo")>();
+  return {
+    storeCountrySlug: actual.storeCountrySlug,
+    resolveCityDb: (...a: unknown[]) => resolveCityDb(...a),
+    topCitiesOf: (...a: unknown[]) => topCitiesOf(...a),
+  };
+});
 vi.mock("@/lib/forecast-server", () => ({ geocodeDirect: (...a: unknown[]) => geocodeDirect(...a) }));
 
 import { resolveCityAny } from "./resolve-city-server";
