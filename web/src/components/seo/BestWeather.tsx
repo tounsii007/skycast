@@ -95,7 +95,21 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
     );
   }
 
-  const faqs = [1, 2, 3].map((n) => ({ q: ps(lang, `best.faqQ${n}`, { country }), a: ps(lang, `best.faqA${n}`, { country }) }));
+  // How far apart the two ends of THIS ranking actually are today. The first answer explains the
+  // 0-100 score and that the cities run best to worst, in 47 words with no placeholder at all —
+  // the same paragraph under every country. The individual scores sit in the list; nobody
+  // subtracts them. Silent below three cities, where "the spread" is not a ranking, and below two
+  // points, where it is rounding.
+  const spread = ranked.length >= 3
+    ? Math.round(ranked[0].score) - Math.round(ranked[ranked.length - 1].score)
+    : 0;
+  const faqs = [1, 2, 3].map((n) => {
+    const a = ps(lang, `best.faqA${n}`, { country });
+    return {
+      q: ps(lang, `best.faqQ${n}`, { country }),
+      a: n === 1 && spread >= 2 ? `${a} ${ps(lang, "best.faqA1Site", { span: fmtNum(spread, bcp) })}` : a,
+    };
+  });
   const ld = jsonLdScript([
     trailLd([
       { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },

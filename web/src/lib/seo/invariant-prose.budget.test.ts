@@ -42,7 +42,7 @@ const BUDGET: Record<string, [words: number, sharePct: number]> = {
   soaring: [53, 27],
   river: [48, 32],
   farming: [47, 31],
-  best: [47, 100],
+  best: [47, 70],
   mountain: [41, 32],
   surfspot: [38, 28],
   flood: [38, 22],        // the remainder is an authority disclaimer, correctly invariant

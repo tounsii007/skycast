@@ -90,6 +90,8 @@ describe("FAQ copy is natively translated in every SEO language", () => {
       // /soaring-weather question 2 and /river-weather question 2: the day's deepening and
       // the river's seasonal swing, both named only in the site clause.
       morning: "800 m", gain: "1400 m", highMonth: "May", lowMonth: "September",
+      // /best-weather question 1: how far apart the two ends of the ranking sit today.
+      span: "31",
       // /heat-stress question 3: how long this place holds its highest level ({level} exists above).
       hours: "6 hours",
       // /surf-weather question 2: the swell share the answer asks the reader to weigh.
