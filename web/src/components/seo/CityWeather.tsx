@@ -38,7 +38,7 @@ import { ForecastFeedback } from "@/components/seo/ForecastFeedback";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { AirportPlanes } from "./AirportPlanes";
 import { factLevel, factDescriptor, type FactMetric } from "@/lib/seo/fact-levels";
-import { citySecondaryIndexable } from "@/lib/seo/robots";
+import { citySecondaryIndexable, SECONDARY_CITY_MIN_POP } from "@/lib/seo/robots";
 import { cityVerticalLinks } from "@/lib/seo/city-vertical-links";
 import { LevelBar } from "@/components/seo/LevelBar";
 import { buildWeatherInsights } from "@/lib/weather/insights/engine";
@@ -129,7 +129,16 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // briefs batch (one upstream call, not three) fetched alongside the main forecast, so the extra
   // cost is light + 429-safe (getBriefsDirect falls back to met.no).
   const [nearCandidates, bwWorld, bwEurope] = await Promise.all([
-    nearbyCities(city, NEAR_CANDIDATES),
+    // Inhabitants floor, or "nearby" degenerates into the page city's OWN districts. Measured on
+    // 2026-08-27, /weather/italy/florence offered eleven neighbours and every one was a Florence
+    // quarter — Isolotto, Legnaia, Novoli, Soffiano, Torcicoda … Those rows carry population 0, so
+    // each chip is an internal link Google discards as noindex, and "best weather nearby" ranks
+    // twelve readings of the same weather station. With the floor the same page reaches Prato,
+    // Pistoia, Siena, Lucca, Arezzo and Pisa — real towns with their own forecast and their own
+    // indexable page. NearbyInView has done this since v1.23.18; the weather view is the busiest
+    // one that had been left out. The API widens its radius ladder (1.6°→5°→12°) whenever a floor
+    // is set, so a small town still gets neighbours instead of an empty strip.
+    nearbyCities(city, NEAR_CANDIDATES, SECONDARY_CITY_MIN_POP),
     topWorldCities(10),
     topEuropeCities(10),
   ]);

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { topCitiesOf, nearestCityToCoord, nearbyCities, looseCitySlug } from "@/lib/db/seo";
 import { countryName } from "@/lib/seo/place-format";
-import { citySecondaryIndexable } from "@/lib/seo/robots";
+import { citySecondaryIndexable, SECONDARY_CITY_MIN_POP } from "@/lib/seo/robots";
 import type { City } from "@/lib/world-cities";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { Flag } from "@/components/ui/Flag";
@@ -25,7 +25,12 @@ export async function CitySuggestions({ lat, lon, basePath, heading, lang = "en"
     pool = (await topCitiesOf(cc, 24)).filter(citySecondaryIndexable);
   } else {
     const a = await nearestCityToCoord(lat, lon);
-    pool = a ? (await nearbyCities(a, 24)).filter(citySecondaryIndexable) : [];
+    // Floor passed to the query, not just applied after it: around a big city the 24 nearest rows
+    // are its own districts, they all fail the filter below, and this fallback branch hands back an
+    // empty list — the very "eight suggestions, none of them shown" case the filter was meant to
+    // prevent. Asking for populated places instead keeps the list full. The filter stays: the floor
+    // approximates indexability, citySecondaryIndexable decides it.
+    pool = a ? (await nearbyCities(a, 24, SECONDARY_CITY_MIN_POP)).filter(citySecondaryIndexable) : [];
   }
   const seen = new Set<string>();
   const withSlugs = await Promise.all(pool.map(async (c) => ({ c, slug: await looseCitySlug(c) })));
